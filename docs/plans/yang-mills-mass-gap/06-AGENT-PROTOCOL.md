@@ -83,10 +83,10 @@ An agent on another machine clones the canonical checkout instead and pushes its
 **Gathering into `master`.** Done when Ernest asks for it. If a lot of finished work has piled up, the strategist or coordinator suggests it. One agent prepares it:
 
 1. List every worktree and local branch (`git worktree list`, `git branch --no-merged master`) and what each holds. Work still in progress stays where it is; say so in the report.
-2. In its own worktree, on a new branch from `master`, merge the finished branches with merge commits, never squash or rebase, so that cited hashes stay valid. Resolve conflicts, rebuild the PDFs, run the tests.
+2. In its own worktree, rebase the finished branches into one line on top of `master`, with no merge commits: rebase the first branch onto `master` and each next one onto the tip of the one before (`git rebase <previous tip> <branch>`), then point a new gathering branch at the last tip. Do not merge `master` into a branch to bring it up to date; rebase it. A work-in-progress commit is combined with the commit that finishes it. A rebase gives every moved commit a new hash, so replace each cited hash that changed (§5). Resolve conflicts, rebuild the PDFs, run the tests.
 3. Check that every commit cited in the notes is on the gathered branch (§5), and look again at every merged branch for commits that arrived meanwhile.
-4. Ernest merges the gathered branch into `master` (`git merge --ff-only`) and pushes it.
-5. Clean up, when Ernest says to: remove the worktrees and branches whose work is now on `master`, and leave the ones still in use. From `$MP`, for each one, the first two commands are checks: the first must print `merged`, the second must print nothing. If not, or if a later command refuses, keep that worktree and report it. Never use `--force` or `-D`.
+4. Ernest merges the gathered branch into `master` (`git merge --ff-only`) and pushes it. Run `git fetch` and compare `master` with `origin/master` just before; if `master` has moved since step 2, `--ff-only` refuses. Then rebase the gathered line onto the new `master` and repeat step 3. Never make a merge commit to get around it.
+5. Clean up, when Ernest says to: remove the worktrees and branches whose work is now on `master`, and leave the ones still in use. Each branch was rebased in place in step 2, so its tip is on the line that `master` now has. From `$MP`, for each one, the first two commands are checks: the first must print `merged`, the second must print nothing. If not, or if a later command refuses, keep that worktree and report it. Never use `--force` or `-D`.
 
        git merge-base --is-ancestor <branch> master && echo merged
        git -C <worktree> status --porcelain
@@ -108,7 +108,7 @@ Every `SUBMIT` points to a note `PLAN/notes/<ID>-<slug>.md` with these sections,
 Rules that reviewers enforce:
 
 - A citation means the author opened the source at that place. Remembered references are marked `(from memory, unverified)` and cannot support a result.
-- A commit of this repository cited in a note, packet, `BOARD.md` or the handbook is on `master`, or is an earlier commit on the same branch (gathering brings it to `master` with the same hash). Check with `git merge-base --is-ancestor <commit> HEAD`. If you rebase, replace every hash you cited. Branch names belong on the tracker thread, not in notes. Citations of other repositories keep their pins.
+- A commit of this repository cited in a note, packet, `BOARD.md` or the handbook is on `master`, or is an earlier commit on the same branch. Check with `git merge-base --is-ancestor <commit> HEAD`. A commit that is not on `master` yet gets a new hash when its branch is gathered (§4), so whoever rebases replaces every cited hash that changed. Branch names belong on the tracker thread, not in notes. Citations of other repositories keep their pins.
 - A name in the Lean code is never evidence of what a declaration means. Unfold the definition.
 - A number is given with how it was computed. Two independent methods for anything another task will depend on.
 - A failed or inconclusive attempt is a valid deliverable. Say so plainly. Do not dress it up.
