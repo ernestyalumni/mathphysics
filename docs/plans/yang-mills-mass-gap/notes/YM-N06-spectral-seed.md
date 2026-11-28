@@ -101,7 +101,7 @@ The bound passes 1/80 (log-linear interpolation between neighboring couplings) a
 
 1. **Holds.** The crossings lie in [1.7, 2.1] and agree within 3% (allowed: 15%); the couplings 2.208, 2.353, 2.442 are near the predicted 2.20, 2.33, 2.43.
 2. **Holds, without content.** At n = 4 the bound is 0.010 at β = 2.2 against the direct 0.177(100), and 0.150 at β = 2.3 against the direct 2.15(9). At β = 2.3 the bound is a factor of 14 below the direct value: three torelons and one glueball are a small part of the spectral sum there.
-3. **Holds where it is a test.** With Teper's string tensions (β = 2.2, 2.3, 2.4, 2.5) the ratio of aE_T to a²σL − π/(3L) is 1.058, 0.964, 0.981, 0.971, 0.995 and 0.999. At the other couplings no independent scale exists, so nothing is tested.
+3. **Holds where it is a test.** With Teper's string tensions (β = 2.2, 2.3, 2.4, 2.5) the ratio of aE_T to a²σL − π/(3L) is 1.07, 0.96, 0.98, 0.97, 0.995 and 1.00 (the first with the table value 0.467; `reduction.txt` used 0.469). At the other couplings no independent scale exists, so nothing is tested.
 
 ### The estimate with momentum states (labeled an estimate in the pre-registration)
 
