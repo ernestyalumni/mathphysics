@@ -71,6 +71,12 @@ fn main() {
     let (mut lo, mut hi) = (0.0f64, 1.0f64);
     for _ in 0..200 { let mid = 0.5 * (lo + hi); if delta(mid) > target { hi = mid } else { lo = mid } }
     println!("# Delta(1) = 1/7480 at beta = {:.10e}; elementary bound 192 beta gives beta = {:.10e}; ratio {:.4}", lo, target / 192.0, lo / (target / 192.0));
+    // The short-side cost kappa(1) = 2 log Z(2,2,2,1) - log Z(2,2,2,2) = -log P4 (seed of the short-side recurrence,
+    // kappa <= 1/80; equal in every direction by symmetry).
+    let kappa = |b: f64| 2.0 * z2221.log_z(b) - z2222.log_z(b);
+    let (mut lo, mut hi) = (0.0f64, 1.0f64);
+    for _ in 0..200 { let mid = 0.5 * (lo + hi); if kappa(mid) > 1.0 / 80.0 { hi = mid } else { lo = mid } }
+    println!("# kappa(1) = 1/80 at beta = {:.10e} (kappa(1) = {:.6e} there; Delta(1) = {:.4})", lo, kappa(lo), delta(lo));
     // leading small-beta coefficient: Delta(1) = c beta + O(beta^2), c = 2 <w> on 2^4 (log Z(1^4) = 0 if rank 0)
     let mean_w: f64 = z2222.a.iter().map(|&(w, c)| w as f64 * c as f64).sum::<f64>() / (2f64).powi(z2222.rank as i32);
     println!("# mean frustrated plaquettes on 2^4 at beta = 0: {mean_w}; so Delta(1) = {:.4} beta + O(beta^2) when Z(1^4) = 1", 2.0 * mean_w);

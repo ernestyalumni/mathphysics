@@ -856,9 +856,11 @@ for even $n\ge4$, $\Delta_\beta(n)\le2^{-10}$ implies
 $m_{\mathrm{lat}}(\beta)\ge\frac{\log2}{n}$ on the dyadic circumferences
 $2^kn$ and their local limits; a separate estimate makes the defect small on
 a box of bounded physical size, and the renormalization map carries the test
-to all cutoffs. For Wilson lattice gauge theory the first statement holds in
-the four-dimensional form of Theorem~\ref{ym:thm:recurrence}; a small defect
-on a box of bounded physical size is open.
+to all cutoffs. For Wilson lattice gauge theory a quadratic recurrence holds in four
+dimensions, Theorem~\ref{ym:thm:recurrence}. It is driven not by the whole
+defect but by a single doubling cost, that of the one short side of a box
+$(n,2n,2n,2n)$; that cost is at most $\Delta_\beta(n)$. A small value of it on
+a box of bounded physical size is open.
 
 \paragraph{Doubling costs.} For sides $x=(x_1,x_2,x_3,x_4)$ with
 $x_i\ge1$, write $F(x)=\log Z(x_1,x_2,x_3,x_4)$ and let $D_ix$ be $x$ with
@@ -876,24 +878,29 @@ applies and
  p_i(x)=-\log\mathsf P(x_i)\ \ge\ 0 .
 \end{equation}
 \begin{lemma}[One doubling]\label{ym:lem:one-doubling}
-If $p_i(x)\le\frac14$, then $p_i(D_ix)\le4\,p_i(x)^2$.
+If $p_i(x)\le\frac19$, then $p_i(D_ix)\le\frac{29}{50}\,p_i(x)^2$.
 \end{lemma}
 \begin{proof}
-Fix the transverse torus and write $t=x_i$, $p=p_i(x)$, $s=s_t$. By
-Eq.~\eqref{ym:purity-bounds},
+Fix the transverse torus and write $t=x_i$, $p=p_i(x)$, $s=s_t$ and
+$y=e^p-1=\frac1{\mathsf P(t)}-1$. By Eq.~\eqref{ym:purity-bounds},
+$s\le y$, $s_{2t}\le s^2$ and
 \begin{equation}
- s\ \le\ \frac{1}{\mathsf P(t)}-1=e^{p}-1=\int_0^pe^u\,du\ \le\ p\,e^{p}.
+ 1+y=\frac{(1+s)^2}{1+s_{2t}}\ \ge\ \frac{(1+s)^2}{1+s^2}
+ =1+\frac{2s}{1+s^2},
 \end{equation}
-$D_ix$ has the same transverse torus and time extent $2t$, so
-$p_i(D_ix)=-\log\mathsf P(2t)$. Eq.~\eqref{ym:purity-bounds} at $2t$, and
-$s_{2t}\le s^2$ from Eq.~\eqref{ym:purity-bounds} at $t$, give
-\begin{align}
- p_i(D_ix)=\log\frac{1}{\mathsf P(2t)}
- &\le\log\big(1+2s_{2t}+s_{2t}^2\big)=2\log(1+s_{2t})\le2s_{2t}\notag\\
- &\le2s^2\le2p^2e^{2p}\le4p^2,
-\end{align}
-the last step because $e^{2p}\le e^{1/2}<2$ for $p\le\frac14$.
+so $2s\le y(1+s^2)\le y(1+y^2)$, that is $s\le\frac y2(1+y^2)$. For
+$0\le p\le\frac19$ the Taylor series of $e^p$ gives
+$y\le1.0578\,p\le0.1176$, hence $1+y^2\le1.0139$ and
+$s\le0.5363\,p$. $D_ix$ has the same transverse torus and time extent $2t$,
+so $p_i(D_ix)=-\log\mathsf P(2t)$, and Eq.~\eqref{ym:purity-bounds} at $2t$
+gives
+\begin{equation}
+ p_i(D_ix)\le\log\big(1+2s_{2t}+s_{2t}^2\big)=2\log(1+s_{2t})\le2s_{2t}
+ \le2s^2\le2\,(0.5363)^2p^2\le\frac{29}{50}\,p^2 .
+\end{equation}
 \end{proof}
+For a single excited level, $s_{2t}=s^2$ and $p\approx2s$, so
+$p_i(D_ix)\approx\frac12p^2$: the constant cannot fall below $\frac12$.
 \begin{lemma}[Commuting doublings]\label{ym:lem:commuting}
 For $i\ne j$,
 \begin{equation}\label{ym:commuting-doublings}
@@ -927,69 +934,87 @@ the sides $j$ with $x_j=2n$, then side $i$, then the rest. Hence
  p_i(x)\le\Delta_\beta(n)\qquad\text{when }x_i=n\text{ and }x_j\in\{n,2n\}
  \text{ for }j\ne i.
 \end{equation}
-\begin{theorem}[Defect recurrence]\label{ym:thm:recurrence}
+\paragraph{The short side.} For a direction $i$ let $b^i(n)$ be the box
+with side $n$ in direction $i$ and $2n$ in the other three. Its cost of
+doubling side $i$ is
+\begin{equation}\label{ym:short-cost}
+ \kappa_{\beta,i}(n)=p_i\big(b^i(n)\big)
+ =2\log Z\big(b^i(n)\big)-\log Z(2n,2n,2n,2n),
+ \qquad \kappa_\beta(n)=\max_i\kappa_{\beta,i}(n).
+\end{equation}
+It is the term of Eq.~\eqref{ym:defect-path} with weight $1$ when side $i$ is
+doubled last, so by Eq.~\eqref{ym:cost-cube}
+\begin{equation}\label{ym:short-le-defect}
+ 0\ \le\ \kappa_\beta(n)\ \le\ \Delta_\beta(n).
+\end{equation}
+By Eq.~\eqref{ym:cost-nonneg}, $\kappa_{\beta,i}(n)=-\log\mathsf P(n)$ for the
+transfer operator in direction $i$ on the spatial torus of side $2n$.
+\begin{theorem}[Short-side recurrence]\label{ym:thm:recurrence}
 For every compact $G\subset U(m)$, $\beta\ge0$ and $n\ge1$,
 \begin{equation}\label{ym:recurrence}
- \Delta_\beta(n)\le\eta_*:=\frac{1}{7480}\quad\Longrightarrow\quad
- \Delta_\beta(2n)\le c_1\,\Delta_\beta(n)^2,\qquad c_1=3740=\frac{1}{2\eta_*}.
+ \kappa_\beta(n)\le\eta_*:=\frac{1}{80}\quad\Longrightarrow\quad
+ \kappa_\beta(2n)\le c_1\,\kappa_\beta(n)^2,\qquad c_1=40=\frac{1}{2\eta_*}.
 \end{equation}
 \end{theorem}
-The argument extends the two-direction rectangle identity of
+The rectangle induction extends the two-direction rectangle identity of
 \cite{OpenAIO4Sharp2026} to the four directions of the hypercube; it was
-first written out in an independent review of these notes.
+first written out, for the whole defect, in an independent review of these
+notes.
 \begin{proof}
-Write $\delta=\Delta_\beta(n)$. We show: if $x_i=n$, every other side is $n$,
-$2n$ or $4n$, and exactly $j$ of them equal $4n$ ($0\le j\le3$), then
+Write $\kappa=\kappa_\beta(n)$. Call $(i,x)$ \emph{short} if $x_i=n$ and every
+other side of $x$ is $2n$ or $4n$. We show: if $(i,x)$ is short and exactly
+$j$ of the other sides equal $4n$ ($0\le j\le3$), then
 \begin{equation}\label{ym:cost-induction}
- p_i(x)\le A_j:=3^j\delta .
+ p_i(x)\le A_j,\qquad A_0=\kappa,\quad
+ A_{j}=2A_{j-1}+\tfrac{29}{50}A_{j-1}^2 .
 \end{equation}
-For $j=0$ this is Eq.~\eqref{ym:cost-cube}. For $j\ge1$ choose $h$ with
-$x_h=4n$ and let $y$ be $x$ with side $h$ halved, so $x=D_hy$ and $y_h=2n$.
-Eq.~\eqref{ym:commuting-doublings} for the pair $(i,h)$ at $y$, with
-$p_h(y)\ge0$, gives
+For $j=0$, $x=b^i(n)$ and this is the definition of $\kappa$. For $j\ge1$
+choose $h$ with $x_h=4n$ and let $y$ be $x$ with side $h$ halved, so $x=D_hy$
+and $y_h=2n$. Eq.~\eqref{ym:commuting-doublings} for the pair $(i,h)$ at $y$,
+with $p_h(y)\ge0$, gives
 \begin{equation}
  p_i(x)=p_i(D_hy)=2p_i(y)-2p_h(y)+p_h(D_iy)\le2p_i(y)+p_h(D_iy).
 \end{equation}
-$y$ has $y_i=n$ and $j-1$ sides of length $4n$, so $p_i(y)\le A_{j-1}$. Side
-$h$ of $D_iy$ has length $2n$; let $z$ be $D_iy$ with side $h$ halved, so
-$D_iy=D_hz$, $z_h=n$, side $i$ of $z$ is $2n$, and $z$ has $j-1$ sides of
-length $4n$. Eq.~\eqref{ym:cost-induction} in direction $h$ gives
-$p_h(z)\le A_{j-1}$, and $A_{j-1}\le9\delta\le\frac14$, so by
-Lemma~\ref{ym:lem:one-doubling}
-\begin{equation}
- p_h(D_iy)=p_h(D_hz)\le4p_h(z)^2\le4A_{j-1}^2\le A_{j-1}.
-\end{equation}
-Together, $p_i(x)\le2A_{j-1}+A_{j-1}=3A_{j-1}=A_j$.
+$(i,y)$ is short with $j-1$ sides $4n$, so $p_i(y)\le A_{j-1}$. Side $h$ of
+$D_iy$ has length $2n$; let $z$ be $D_iy$ with side $h$ halved, so
+$D_iy=D_hz$. Then $z_h=n$, side $i$ of $z$ is $2n$, and the other sides of $z$
+are those of $x$: $(h,z)$ is short with $j-1$ sides $4n$, and
+$p_h(z)\le A_{j-1}$. Below we check $A_{j-1}\le\frac19$, so
+Lemma~\ref{ym:lem:one-doubling} gives
+$p_h(D_iy)=p_h(D_hz)\le\frac{29}{50}A_{j-1}^2$, and
+Eq.~\eqref{ym:cost-induction} follows. The induction never uses a side of
+length $n$ in a second direction: the class of short pairs is closed under it.
 
-Now apply Eq.~\eqref{ym:defect-path} at side $2n$:
-$\Delta_\beta(2n)=8p_1(y^0)+4p_2(y^1)+2p_3(y^2)+p_4(y^3)$ with
+For $\kappa\le\frac1{80}$,
 \begin{equation}
- y^0=(2n,2n,2n,2n),\quad y^1=(4n,2n,2n,2n),\quad y^2=(4n,4n,2n,2n),\quad
- y^3=(4n,4n,4n,2n).
+ A_1\le2.01\,\kappa,\qquad A_2\le4.05\,\kappa,\qquad A_3\le8.22\,\kappa
+ \le0.1028<\tfrac19 ;
 \end{equation}
-Side $k$ of $y^{k-1}$ has length $2n$, so $y^{k-1}=D_kw^{k-1}$ with
+for instance $A_3\le2(4.05\kappa)+\frac{29}{50}(4.05\kappa)^2\le8.22\kappa$
+because $\frac{29}{50}\,16.41\,\kappa\le0.12$. Finally, $b^i(2n)$ has side $2n$ in direction $i$
+and $4n$ in the others, so $b^i(2n)=D_iw$ where $w$ has side $n$ in direction
+$i$ and $4n$ in the others; $(i,w)$ is short with $j=3$. Lemma~\ref{ym:lem:one-doubling} gives
 \begin{equation}
- w^0=(n,2n,2n,2n),\quad w^1=(4n,n,2n,2n),\quad w^2=(4n,4n,n,2n),\quad
- w^3=(4n,4n,4n,n),
+ \kappa_{\beta,i}(2n)=p_i(D_iw)\le\tfrac{29}{50}A_3^2
+ \le\tfrac{29}{50}(8.22)^2\kappa^2\le40\,\kappa^2 .
 \end{equation}
-which have $0,1,2,3$ sides of length $4n$. By Eq.~\eqref{ym:cost-induction},
-$p_k(w^{k-1})\le A_{k-1}\le27\delta\le\frac14$, since
-$27\eta_*=\frac{27}{7480}<\frac14$. Lemma~\ref{ym:lem:one-doubling} gives
-$p_k(y^{k-1})=p_k(D_kw^{k-1})\le4A_{k-1}^2$, and
-\begin{align}
- \Delta_\beta(2n)&\le8\cdot4A_0^2+4\cdot4A_1^2+2\cdot4A_2^2+4A_3^2
- =4\delta^2\big(8+4\cdot9+2\cdot81+729\big)\notag\\
- &=4\cdot935\,\delta^2=3740\,\delta^2 .
-\end{align}
 \end{proof}
-\begin{conjecture}[Small defect at a bounded physical scale]\label{ym:conj:defect}
+For a gas of independent excitations, doubling the three transverse sides
+multiplies $s$ by $8$ and doubling the time extent squares it, so
+$\kappa(2n)\approx\frac12(8\kappa)^2=32\kappa^2$: up to the corrections in
+$A_j$, the constant $40$ is the natural one. By
+Eq.~\eqref{ym:short-le-defect}, $\Delta_\beta(n)\le\eta_*$ is a sufficient
+seed.
+\begin{conjecture}[Small short-side cost at a bounded physical scale]\label{ym:conj:defect}
 There is a finite physical length $\ell_*>0$ such that, for every
 sufficiently small spacing $a$ along the scaling trajectory, there is an
-integer $n\ge1$ with $a n\le\ell_*$ and $\Delta_{\beta(a)}(n)\le\eta_*$,
-the same bare parameters entering both boxes of Eq.~\eqref{ym:defect}.
+integer $n\ge1$ with $a n\le\ell_*$ and $\kappa_{\beta(a)}(n)\le\eta_*$,
+the same bare parameters entering both boxes of Eq.~\eqref{ym:short-cost}.
 \end{conjecture}
+By Eq.~\eqref{ym:short-le-defect} the same statement with $\Delta$ in place of
+$\kappa$ implies it.
 \begin{proposition}[Conditional lattice gap]\label{ym:prop:conditional-gap}
-If $\Delta_\beta(n)\le\eta_*$ for some $n\ge1$, then for every $k\ge0$ the two
+If $\kappa_\beta(n)\le\eta_*$ for some $n\ge1$, then for every $k\ge0$ the two
 largest eigenvalues of $\mathsf T$ on the spatial torus of side $2^{k+1}n$
 satisfy
 \begin{equation}\label{ym:conditional-gap}
@@ -999,16 +1024,17 @@ satisfy
 \end{equation}
 \end{proposition}
 \begin{proof}
-Put $\delta_k=\Delta_\beta(2^kn)\ge0$. Then $c_1\delta_0\le\frac12$, and if
+Put $\delta_k=\kappa_\beta(2^kn)\ge0$. Then $c_1\delta_0\le\frac12$, and if
 $c_1\delta_k\le\frac12$ then $\delta_k\le\eta_*$ and
 Eq.~\eqref{ym:recurrence} gives
 \begin{equation}
  c_1\delta_{k+1}\le c_1\cdot c_1\delta_k^2=(c_1\delta_k)^2\le\tfrac14 .
 \end{equation}
 By induction $c_1\delta_k\le(c_1\delta_0)^{2^k}\le2^{-2^k}$ for all $k$.
-For $0\le x\le1$, convexity of $e^x$ gives $e^x-1\le(e-1)x\le2x$. Apply
-Eq.~\eqref{ym:gap-from-defect} at side $2^kn$, with $r=\lambda_2/\lambda_1$
-on the spatial torus of side $2^{k+1}n$:
+For $0\le x\le1$, convexity of $e^x$ gives $e^x-1\le(e-1)x\le2x$. In the
+time direction, $\delta_k\ge-\log\mathsf P(2^kn)$ for the transfer operator on
+the spatial torus of side $2^{k+1}n$, so by Eq.~\eqref{ym:purity-bounds}, with
+$r=\lambda_2/\lambda_1$ there,
 \begin{equation}
  \big(r^n\big)^{2^k}=r^{2^kn}\le e^{\delta_k}-1\le2\delta_k
  \le\frac{2}{c_1}\,2^{-2^k}\le\Big(\frac12\Big)^{2^k},
@@ -1024,9 +1050,9 @@ $\frac{1}{2^kn}$, and no positivity of the defects is needed.
 \begin{proposition}[Strong-coupling seed]\label{ym:prop:strong-seed}
 For every compact $G\subset U(m)$, $\beta\ge0$ and $n\ge1$,
 \begin{equation}\label{ym:strong-seed}
- \Delta_\beta(n)\le192\,\beta\,n^4 .
+ \kappa_\beta(n)\le\Delta_\beta(n)\le192\,\beta\,n^4 .
 \end{equation}
-Hence $\Delta_\beta(n)\le\eta_*$ for $0\le\beta\le\frac{1}{7480\cdot192\,n^4}$,
+Hence $\kappa_\beta(n)\le\eta_*$ for $0\le\beta\le\frac{1}{80\cdot192\,n^4}$,
 and Eq.~\eqref{ym:conditional-gap} holds at those couplings.
 \end{proposition}
 \begin{proof}
@@ -1050,8 +1076,9 @@ $\log Z(2n,2n,2n,2n)\ge-2\beta P(2n,2n,2n,2n)$ from below:
 \begin{equation}
  \Delta_\beta(n)\le16\cdot0+2\beta\cdot6\,(2n)^4=192\,\beta\,n^4 .
 \end{equation}
-For $\beta\le\frac{1}{7480\cdot192\,n^4}$ the right side is at most
-$\frac1{7480}=\eta_*$, and Proposition~\ref{ym:prop:conditional-gap} applies.
+The first inequality is Eq.~\eqref{ym:short-le-defect}. For
+$\beta\le\frac{1}{80\cdot192\,n^4}$ the right side is at most
+$\frac1{80}=\eta_*$, and Proposition~\ref{ym:prop:conditional-gap} applies.
 \end{proof}
 This is the regime in which convergent strong-coupling expansions already give
 a mass gap \cite{OsterwalderSeiler1978}. Proposition~\ref{ym:prop:strong-seed}
@@ -1442,8 +1469,17 @@ $n$, $\beta$ & $u$ & Eq.~\eqref{ym:num-strong-coupling} & measured\\\hline
 2, 1.0 & 0.240 & 1.295 & 1.456(31)
 \end{tabular}
 \end{center}
-Equation~\eqref{ym:num-strong-coupling} equals $\frac1{7480}$ at
-$\beta=0.0972$ for $n=2$ and $\beta=1.355$ for $n=4$.
+Equation~\eqref{ym:num-strong-coupling} equals $\eta_*=\frac1{80}$ at
+$\beta=0.303$ for $n=2$ and $\beta=1.915$ for $n=4$. The same surfaces on the
+box $(n,2n,2n,2n)$ give for the short-side cost of
+Eq.~\eqref{ym:short-cost}
+\begin{equation}\label{ym:num-strong-coupling-short}
+ \kappa_\beta(n)\approx2\big(12n^2u^{2n^2}+24n^3u^{4n}\big),
+\end{equation}
+the $12n^2$ flat tori that contain the short direction, of area $2n^2$, and
+the $24n^3$ tubes around it. This equals $\frac1{80}$ at $\beta=1.124$ for
+$n=2$ and $\beta=2.173$ for $n=4$. These are crossings of truncated formulas,
+not thresholds.
 
 \paragraph{The abelian counter-model.} For $G=U(1)$ the same construction
 applies, and Proposition~\ref{ym:sc-prop:positivity} holds. At large $\beta$
@@ -1460,7 +1496,7 @@ The larger-box increment is large at $\beta=1.6$; without its baseline
 this is not a measurement of the change under doubling. The integrand of Eq.~\eqref{ym:num-integration} is the same at $n=2$ and
 $n=4$ within $3\%$ ($17.84(4)$ and $18.3(2)$ at $\beta=1.6$). For $SU(2)$ at
 $\beta=1.6$--$2.0$, $\Delta_\beta(2)$ grows from $13$ to $44$ while
-$\Delta_\beta(4)-\Delta_1(4)$ is zero within errors up to $\beta=1.8$. A gapless theory admits no seed $\Delta_\beta(n)\le\frac1{7480}$,
+$\Delta_\beta(4)-\Delta_1(4)$ is zero within errors up to $\beta=1.8$. A gapless theory admits no seed $\kappa_\beta(n)\le\frac1{80}$,
 once the finite-volume bound of Proposition~\ref{ym:prop:defect} is carried to
 the infinite-volume state, so this is where an argument must use the
 non-abelian group.
@@ -1519,21 +1555,21 @@ chosen after the fact) gives $0.484(17)$, equal to $2aE_T$ within errors. That
 the failing fits at $L\le12$ come from this mixing is a hypothesis: the pair
 operator itself was not measured.
 
-No defect is measured here. The chain gives a necessary condition for a seed.
-In the telescope of Eq.~\eqref{ym:defect-telescope} at side $n$, take time
-as the first doubled direction, with weight $8$ in
-$\Delta_\beta(n)=-\log(\mathsf P_1^{\,8}\mathsf P_2^{\,4}\mathsf P_3^{\,2}
-\mathsf P_4)$, so $-8\log\mathsf P_1\le\Delta_\beta(n)$. By
-Eq.~\eqref{ym:purity-bounds},
-$e^{-n\mathsf m(n)}\le s_n\le\frac1{\mathsf P_1}-1$, where $\mathsf m(n)$ is
-the transfer gap on the spatial torus of side $n$. Hence
-$\Delta_\beta(n)\le\frac1{7480}$ requires
+No short-side cost is measured here. The chain gives a necessary condition
+for a seed. By Eq.~\eqref{ym:cost-nonneg}, $\kappa_\beta(n)=-\log\mathsf P(n)$
+for the transfer operator in the short direction on the spatial torus of side
+$2n$. Write $y=e^{\kappa_\beta(n)}-1$ and let $\mathsf m(2n)$ be the transfer
+gap on that torus. The proof of Lemma~\ref{ym:lem:one-doubling} gives
+$s_n\le\frac y2(1+y^2)$ with no restriction on $y$, and
+$e^{-n\mathsf m(2n)}\le s_n$. Hence $\kappa_\beta(n)\le\frac1{80}$ requires
 \begin{equation}\label{ym:num-necessary}
- n\,\mathsf m(n)\ \ge\ -\log\big(e^{1/59840}-1\big)=10.9994:
+ n\,\mathsf m(2n)\ \ge\ -\log\Big(\frac y2\,(1+y^2)\Big)=5.0688,
+ \qquad y=e^{1/80}-1 :
 \end{equation}
-a seed box is at least about eleven of its own correlation lengths wide. A
-certified upper bound on $\mathsf m(n)$ below $\frac{10.9994}{n}$ would exclude
-that $n$; effective masses from finite fits are not such a certificate.
+the short side of a seed box is at least about five correlation lengths of
+its transverse torus. A certified upper bound on $\mathsf m(2n)$ below
+$\frac{5.0688}{n}$ would exclude that $n$; effective masses from finite fits
+are not such a certificate.
 
 \subsection{Topology of center vortices and monopoles}\label{ym:num-topology}
 \paragraph{Vortex sheets.} After direct maximal center gauge

@@ -482,27 +482,31 @@ as the sum of four such costs with weights $8,4,2,1$
 (Eq.~\eqref{ym:defect-telescope}). Thus a small defect cannot conceal
 a large cost in one direction by cancellation against the others.
 
-A \emph{seed} is an inequality at one starting size, $\Delta_\beta(n)\le
-1/7480$, not an initial field configuration. What makes that particular
+One of the four costs is enough. Let $\kappa_\beta(n)$ be the cost of
+doubling the short side of the box $(n,2n,2n,2n)$,
+Eq.~\eqref{ym:short-cost}. It is the term of weight $1$ in the sum above
+when that side is doubled last, so $0\le\kappa_\beta(n)\le\Delta_\beta(n)$.
+
+A \emph{seed} is an inequality at one starting size, $\kappa_\beta(n)\le
+1/80$, not an initial field configuration. What makes that particular
 test useful is Theorem~\ref{ym:thm:recurrence}. Put
-$h_k=3740\,\Delta_\beta(2^kn)$. In the seed range it gives
+$h_k=40\,\kappa_\beta(2^kn)$. In the seed range it gives
 \begin{equation}\label{ym:guide-iterate}
  h_0\le\tfrac12,\qquad h_{k+1}\le h_k^2,
  \qquad h_k\le(\tfrac12)^{2^k}.
 \end{equation}
 The speed of this decay matters: the time interval in the purity test
-also doubles. Take time as the \emph{first} doubled side of a cube of side
-$N=2^kn$. Its transverse side is still $N$. Equations~\eqref{ym:guide-purity}
-and \eqref{ym:defect-telescope} give, for $r_N=\lambda_2/\lambda_1$,
+also doubles. Take time as the short side of the box $(N,2N,2N,2N)$ with
+$N=2^kn$. Its transverse side is $2N$. Equation~\eqref{ym:guide-purity}
+gives, for $r_{2N}=\lambda_2/\lambda_1$ on the spatial torus of side $2N$,
 \begin{equation}\label{ym:guide-first-axis}
- r_N^N\le\mathsf P^{-1}-1\le e^{\Delta_\beta(N)/8}-1.
+ r_{2N}^N\le\mathsf P^{-1}-1=e^{\kappa_\beta(N)}-1.
 \end{equation}
 Since $e^x-1\le2x$ for $0\le x\le1$, Eq.~\eqref{ym:guide-iterate}
 bounds the right side of Eq.~\eqref{ym:guide-first-axis} by
-$2^{-2^k}/(4\cdot3740)$. Taking the $2^k$-th root gives $r_N^n\le1/2$.
-The exponent in this last bound is the \emph{starting} side $n$ at every
-volume. Choosing time last instead gives the $2^{k+1}n$ transverse side
-in Eq.~\eqref{ym:conditional-gap}.
+$2h_k/40\le2^{-2^k}/20$. Taking the $2^k$-th root gives $r_{2N}^n\le1/2$,
+which is Eq.~\eqref{ym:conditional-gap}. The exponent in this last bound is
+the \emph{starting} side $n$ at every volume.
 
 \paragraph{A seed one can actually check.}
 On the $1^4$ sign torus every plaquette is a commutator of signs, hence $+1$
@@ -516,17 +520,22 @@ In Eq.~\eqref{ym:guide-enumerator}, $\langle w\rangle_0=48$. It follows that
  =-\left.\frac{\partial\log Z_\beta(2^4)}{\partial\beta}\right|_{\beta=0}
  =2\langle w\rangle_0=96.
 \end{equation}
-Evaluating the same finite sum gives the crossing $\Delta_\beta(1)=1/7480$
-at $\beta\simeq1.3926034652\times10^{-6}$. The much cheaper sufficient
-bound $\Delta_\beta(n)\le192\beta n^4$ of Eq.~\eqref{ym:strong-seed}
-certifies $\beta\le1/(7480\cdot192)$ at $n=1$. The bound has exactly twice
-the slope in Eq.~\eqref{ym:guide-first-seed}; the positive crossing
-couplings are only \emph{approximately} in that ratio.
+The sufficient bound $\Delta_\beta(n)\le192\beta n^4$ of
+Eq.~\eqref{ym:strong-seed} has exactly twice the slope in
+Eq.~\eqref{ym:guide-first-seed}. Since $\kappa_\beta(1)\le\Delta_\beta(1)$,
+it certifies the seed $\kappa_\beta(1)\le1/80$ for
+$\beta\le1/(80\cdot192)\simeq6.51\times10^{-5}$. The seed itself holds much
+further. Evaluating the finite sums of Eq.~\eqref{ym:guide-enumerator} for
+the boxes $(1,2,2,2)$ and $2^4$ gives the crossing $\kappa_\beta(1)=1/80$ at
+$\beta\simeq2.2784\times10^{-2}$, about $350$ times the certified coupling.
+At that coupling $\Delta_\beta(1)\simeq2.16$: the whole defect is far from
+small where its short-side term already passes the test.
 
-For the four-dimensional sign model the whole finite statement has an
-independently checked formal proof: for any integer $n\ge1$, a single
-$0\le\beta\le 1/(7480\cdot192\,n^4)$, every time direction and every
-$k\ge0$, $r_{2^kn}^{\,n}\le1/2$. The trace representation, positivity and
+For the four-dimensional sign model the whole finite statement has a
+formal proof, checked by the Lean kernel with only its three standard
+axioms: for any integer $n\ge1$, a single
+$0\le\beta\le 1/(80\cdot192\,n^4)$, every time direction and every
+$k\ge0$, $r_{2^{k+1}n}^{\,n}\le1/2$. The trace representation, positivity and
 seed are derived from the lattice rather than supplied as hypotheses.
 If $r_N>0$ this gives $-\log r_N\ge(\log2)/n$ in lattice units; if
 $r_N=0$ the ratio statement already applies without taking a logarithm.
