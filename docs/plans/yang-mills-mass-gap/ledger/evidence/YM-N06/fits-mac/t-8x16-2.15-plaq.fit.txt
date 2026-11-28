@@ -1,0 +1,29 @@
+t-8x16-2.15-8441-plaq.tsv: 800000 measurements, 20 bins of 40000
+t-8x16-2.15-8442-plaq.tsv: 800000 measurements, 20 bins of 40000
+T=16 replicas=2 bins=40 measurements=1600000
+variational vector (levels 0,4,8,16 APE; C(0)-normalized): [41.0400, 164.9809, -75.5569, 83.9109], lambda(0,1) = 0.16879 -> m = 1.7791
+effective mass    t=0: 1.779(1) t=1: 1.668(6) t=2: 1.631(34) t=3: 1.450(123) t=4: 1.246(466) t=5: 1.678(2081) t=6: -0.901(2148) t=7: NaN(NaN)
+cosh eff. mass    t=0: 1.779(1) t=1: 1.668(6) t=2: 1.631(34) t=3: 1.450(123) t=4: 1.247(464) t=5: 1.679(2070) t=6: NaN(NaN) t=7: NaN(NaN)
+one-state cosh fits, correlated (jackknife covariance):
+  [1,2]: am = 1.6678(63)  chi2/dof = - (dof 0)
+  [1,3]: am = 1.6684(63)  chi2/dof = 1.16 (dof 1)
+  [1,4]: am = 1.6700(62)  chi2/dof = 1.85 (dof 2)
+  [1,5]: am = 1.6708(61)  chi2/dof = 1.43 (dof 3)
+  [2,3]: am = 1.6314(342)  chi2/dof = - (dof 0)
+  [2,4]: am = 1.6224(339)  chi2/dof = 1.75 (dof 1)
+  [2,5]: am = 1.6252(341)  chi2/dof = 1.25 (dof 2)
+  [2,6]: am = 1.6274(320)  chi2/dof = 0.84 (dof 3)
+  [3,4]: am = 1.4502(1232)  chi2/dof = - (dof 0)
+  [3,5]: am = 1.4343(1159)  chi2/dof = 0.14 (dof 1)
+  [3,6]: am = 1.4344(1158)  chi2/dof = 0.07 (dof 2)
+  [3,7]: am = 1.4249(1138)  chi2/dof = 0.24 (dof 3)
+  [4,5]: am = 1.2465(4645)  chi2/dof = - (dof 0)
+  [4,6]: am = 1.3041(4043)  chi2/dof = 0.06 (dof 1)
+  [4,7]: am = 1.3188(4564)  chi2/dof = 0.34 (dof 2)
+  [4,8]: am = 1.3142(4166)  chi2/dof = 0.63 (dof 3)
+  [5,6]: am = 1.6792(20698)  chi2/dof = - (dof 0)
+  [5,7]: am = 1.3080(33291)  chi2/dof = 0.67 (dof 1)
+  [5,8]: am = 2.2852(66680)  chi2/dof = 0.88 (dof 2)
+  [6,7]: am = 0.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)
+  [6,8]: am = 0.0100(9232)  chi2/dof = 1.54 (dof 1)  (fit at the edge of the search range: noise)
+  [7,8]: am = 4.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)

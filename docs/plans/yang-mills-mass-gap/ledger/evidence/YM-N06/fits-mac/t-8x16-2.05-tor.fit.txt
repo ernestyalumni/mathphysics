@@ -1,0 +1,29 @@
+t-8x16-2.05-8421-tor.tsv: 800000 measurements, 20 bins of 40000
+t-8x16-2.05-8422-tor.tsv: 800000 measurements, 20 bins of 40000
+T=16 replicas=2 bins=40 measurements=1600000
+variational vector (levels 0,4,8,16 APE; C(0)-normalized): [3.2683, 16.5717, -2.2080, 1.1484], lambda(0,1) = 0.03369 -> m = 3.3906
+effective mass    t=0: 3.391(5) t=1: 3.549(191) t=2: NaN(NaN) t=3: 0.364(977) t=4: 0.425(1946) t=5: -0.566(1915) t=6: NaN(NaN) t=7: -1.390(1109)
+cosh eff. mass    t=0: 3.391(5) t=1: 3.549(191) t=2: NaN(NaN) t=3: 0.387(NaN) t=4: 0.461(NaN) t=5: NaN(NaN) t=6: NaN(NaN) t=7: NaN(NaN)
+one-state cosh fits, correlated (jackknife covariance):
+  [1,2]: am = 3.5490(1913)  chi2/dof = - (dof 0)
+  [1,3]: am = 3.6210(1983)  chi2/dof = 3.23 (dof 1)
+  [1,4]: am = 3.6123(1964)  chi2/dof = 1.85 (dof 2)
+  [1,5]: am = 3.6154(1917)  chi2/dof = 1.23 (dof 3)
+  [2,3]: am = 4.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)
+  [2,4]: am = 4.0100(0)  chi2/dof = 3.55 (dof 1)  (fit at the edge of the search range: noise)
+  [2,5]: am = 4.0100(0)  chi2/dof = 1.78 (dof 2)  (fit at the edge of the search range: noise)
+  [2,6]: am = 4.0100(0)  chi2/dof = 1.87 (dof 3)  (fit at the edge of the search range: noise)
+  [3,4]: am = 0.3871(8403)  chi2/dof = - (dof 0)
+  [3,5]: am = 0.4115(5064)  chi2/dof = 0.00 (dof 1)
+  [3,6]: am = 0.2757(3458)  chi2/dof = 0.13 (dof 2)
+  [3,7]: am = 0.4546(3028)  chi2/dof = 0.94 (dof 3)
+  [4,5]: am = 0.4613(17819)  chi2/dof = - (dof 0)
+  [4,6]: am = 0.0100(4997)  chi2/dof = 0.14 (dof 1)  (fit at the edge of the search range: noise)
+  [4,7]: am = 0.6260(4244)  chi2/dof = 1.33 (dof 2)
+  [4,8]: am = 0.9806(6090)  chi2/dof = 2.68 (dof 3)
+  [5,6]: am = 0.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)
+  [5,7]: am = 1.0279(6385)  chi2/dof = 2.23 (dof 1)
+  [5,8]: am = 1.1014(15346)  chi2/dof = 4.00 (dof 2)
+  [6,7]: am = 4.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)
+  [6,8]: am = 4.0100(0)  chi2/dof = 5.54 (dof 1)  (fit at the edge of the search range: noise)
+  [7,8]: am = 0.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)

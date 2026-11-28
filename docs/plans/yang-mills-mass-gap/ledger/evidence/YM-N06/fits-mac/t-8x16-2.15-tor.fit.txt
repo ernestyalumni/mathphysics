@@ -1,0 +1,29 @@
+t-8x16-2.15-8441-tor.tsv: 800000 measurements, 20 bins of 40000
+t-8x16-2.15-8442-tor.tsv: 800000 measurements, 20 bins of 40000
+T=16 replicas=2 bins=40 measurements=1600000
+variational vector (levels 0,4,8,16 APE; C(0)-normalized): [1.4091, 11.4522, 0.7631, 1.1496], lambda(0,1) = 0.09759 -> m = 2.3269
+effective mass    t=0: 2.327(2) t=1: 2.199(16) t=2: 2.205(143) t=3: 0.742(313) t=4: 0.875(821) t=5: NaN(NaN) t=6: -1.246(NaN) t=7: -0.826(1040)
+cosh eff. mass    t=0: 2.327(2) t=1: 2.199(16) t=2: 2.205(143) t=3: 0.744(309) t=4: 0.879(801) t=5: NaN(NaN) t=6: NaN(NaN) t=7: NaN(NaN)
+one-state cosh fits, correlated (jackknife covariance):
+  [1,2]: am = 2.1986(164)  chi2/dof = - (dof 0)
+  [1,3]: am = 2.1986(164)  chi2/dof = 0.00 (dof 1)
+  [1,4]: am = 2.1941(163)  chi2/dof = 4.16 (dof 2)
+  [1,5]: am = 2.1918(163)  chi2/dof = 4.18 (dof 3)
+  [2,3]: am = 2.2048(1434)  chi2/dof = - (dof 0)
+  [2,4]: am = 2.0856(1309)  chi2/dof = 7.64 (dof 1)
+  [2,5]: am = 2.0339(1231)  chi2/dof = 5.49 (dof 2)
+  [2,6]: am = 2.0370(1227)  chi2/dof = 3.68 (dof 3)
+  [3,4]: am = 0.7439(3086)  chi2/dof = - (dof 0)
+  [3,5]: am = 0.7746(2217)  chi2/dof = 0.02 (dof 1)
+  [3,6]: am = 0.8397(2012)  chi2/dof = 0.28 (dof 2)
+  [3,7]: am = 0.9328(1913)  chi2/dof = 0.72 (dof 3)
+  [4,5]: am = 0.8789(8005)  chi2/dof = - (dof 0)
+  [4,6]: am = 1.0800(6828)  chi2/dof = 0.41 (dof 1)
+  [4,7]: am = 1.2131(5015)  chi2/dof = 0.96 (dof 2)
+  [4,8]: am = 1.1576(4141)  chi2/dof = 1.07 (dof 3)
+  [5,6]: am = 4.0100(23732)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)
+  [5,7]: am = 4.0100(16772)  chi2/dof = 1.27 (dof 1)  (fit at the edge of the search range: noise)
+  [5,8]: am = 4.0100(24597)  chi2/dof = 1.19 (dof 2)  (fit at the edge of the search range: noise)
+  [6,7]: am = 0.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)
+  [6,8]: am = 0.0100(0)  chi2/dof = 1.00 (dof 1)  (fit at the edge of the search range: noise)
+  [7,8]: am = 0.0100(0)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)

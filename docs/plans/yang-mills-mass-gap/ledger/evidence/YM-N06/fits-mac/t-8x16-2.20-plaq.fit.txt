@@ -1,0 +1,29 @@
+t-8x16-2.20-8451-plaq.tsv: 800000 measurements, 20 bins of 40000
+t-8x16-2.20-8452-plaq.tsv: 800000 measurements, 20 bins of 40000
+T=16 replicas=2 bins=40 measurements=1600000
+variational vector (levels 0,4,8,16 APE; C(0)-normalized): [34.5583, 180.9238, -66.7522, 113.9654], lambda(0,1) = 0.19673 -> m = 1.6259
+effective mass    t=0: 1.626(1) t=1: 1.519(4) t=2: 1.532(23) t=3: 1.715(117) t=4: 3.933(NaN) t=5: -2.251(NaN) t=6: 0.100(721) t=7: 0.290(1213)
+cosh eff. mass    t=0: 1.626(1) t=1: 1.519(4) t=2: 1.532(23) t=3: 1.715(117) t=4: 3.933(NaN) t=5: NaN(NaN) t=6: 0.266(NaN) t=7: 0.799(NaN)
+one-state cosh fits, correlated (jackknife covariance):
+  [1,2]: am = 1.5187(45)  chi2/dof = - (dof 0)
+  [1,3]: am = 1.5188(45)  chi2/dof = 0.36 (dof 1)
+  [1,4]: am = 1.5164(43)  chi2/dof = 2.00 (dof 2)
+  [1,5]: am = 1.5175(42)  chi2/dof = 2.39 (dof 3)
+  [2,3]: am = 1.5322(230)  chi2/dof = - (dof 0)
+  [2,4]: am = 1.5390(224)  chi2/dof = 2.92 (dof 1)
+  [2,5]: am = 1.5426(223)  chi2/dof = 2.92 (dof 2)
+  [2,6]: am = 1.5371(219)  chi2/dof = 3.55 (dof 3)
+  [3,4]: am = 1.7150(1167)  chi2/dof = - (dof 0)
+  [3,5]: am = 1.7014(1052)  chi2/dof = 3.21 (dof 1)
+  [3,6]: am = 1.7343(1072)  chi2/dof = 3.27 (dof 2)
+  [3,7]: am = 1.7475(1080)  chi2/dof = 2.38 (dof 3)
+  [4,5]: am = 3.9332(19132)  chi2/dof = - (dof 0)
+  [4,6]: am = 4.0100(0)  chi2/dof = 2.22 (dof 1)  (fit at the edge of the search range: noise)
+  [4,7]: am = 4.0100(3446)  chi2/dof = 1.61 (dof 2)  (fit at the edge of the search range: noise)
+  [4,8]: am = 4.0100(2615)  chi2/dof = 1.07 (dof 3)  (fit at the edge of the search range: noise)
+  [5,6]: am = 0.0100(89196)  chi2/dof = - (dof 0)  (fit at the edge of the search range: noise)
+  [5,7]: am = 0.0100(0)  chi2/dof = 1.74 (dof 1)  (fit at the edge of the search range: noise)
+  [5,8]: am = 0.0100(0)  chi2/dof = 0.93 (dof 2)  (fit at the edge of the search range: noise)
+  [6,7]: am = 0.2657(9792)  chi2/dof = - (dof 0)
+  [6,8]: am = 0.3682(7468)  chi2/dof = 0.06 (dof 1)
+  [7,8]: am = 0.7987(18326)  chi2/dof = - (dof 0)
