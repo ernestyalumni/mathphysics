@@ -6,9 +6,10 @@
 //!
 //! For each momentum class of each channel (G: 0++ plaquette operator, P: torelon) the correlator matrix C_ij(t) is the
 //! mean of A_ij(t), minus <B_i><B_j> for G at zero momentum only. As in `glueball_fit`: jackknife over contiguous bins
-//! within each replica, all replicas pooled; C(1) v = lambda C(0) v solved on the full sample and v held fixed;
-//! projected correlator c(t) = v^T C(t) v; effective masses E_t = -ln c(t+1)/c(t). If C(0) is not positive definite
-//! the most smeared level alone is used and the class is marked `1lvl`.
+//! within each replica, all replicas pooled; C(1) v = lambda C(0) v solved on the full sample and again in every
+//! jackknife sample; projected correlator c(t) = v^T C(t) v; effective masses E_t = -ln c(t+1)/c(t). If C(0) is not
+//! positive definite in the full sample or in a jackknife sample, the most smeared level alone is used throughout
+//! and the class is marked `1lvl`.
 //!
 //! For a correlator of the form sum_k A_k exp(-E_k t) with A_k >= 0, every E_t is at least the lowest energy of the
 //! class, so sum over classes of (multiplicity) exp(-n E_t) is at most the contribution of those states to s_n.
@@ -331,12 +332,31 @@ fn main() {
             Some(v) => (v, false),
             None => ([0.0, 0.0, 0.0, 1.0], true),
         };
-        let corr = |c: &Vec<M4>| -> Vec<f64> { c.iter().map(|m| project(m, &v)).collect() };
+        let corr = |c: &Vec<M4>, v: &[f64; LEVELS]| -> Vec<f64> { c.iter().map(|m| project(m, v)).collect() };
+        // the variational vector is solved again in every jackknife sample (as in `glueball_fit` since YM-O07)
+        let mut one_level = one_level;
         let jk = bins.iter().map(|b| {
             let bj = mean(&all.b, Some((&b.b, b.n)));
-            eff(&corr(&matrices(&mean(sum(&all), Some((sum(b), b.n))), if vacuum { Some(&bj) } else { None }, h.tmax)))
-        }).collect();
-        Class { full: eff(&corr(&full)), jk, one_level }
+            let c = matrices(&mean(sum(&all), Some((sum(b), b.n))), if vacuum { Some(&bj) } else { None }, h.tmax);
+            let vb = if one_level { None } else { variational_vector(&c[0], &c[1]) };
+            match vb {
+                Some(vb) => eff(&corr(&c, &vb)),
+                None => {
+                    one_level = true;
+                    [f64::NAN; 3]
+                }
+            }
+        }).collect::<Vec<_>>();
+        if one_level {
+            // C(0) failed to be positive definite in the full sample or in a jackknife sample: one level throughout
+            let v1 = [0.0, 0.0, 0.0, 1.0];
+            let jk = bins.iter().map(|b| {
+                let bj = mean(&all.b, Some((&b.b, b.n)));
+                eff(&corr(&matrices(&mean(sum(&all), Some((sum(b), b.n))), if vacuum { Some(&bj) } else { None }, h.tmax), &v1))
+            }).collect();
+            return Class { full: eff(&corr(&full, &v1)), jk, one_level };
+        }
+        Class { full: eff(&corr(&full, &v)), jk, one_level }
     };
     let g: Vec<Class> = (0..h.g.len()).map(|c| analyse(&|b: &Bin| &b.g[c], c == 0)).collect();
     let p: Vec<Class> = (0..h.p.len()).map(|c| analyse(&|b: &Bin| &b.p[c], false)).collect();

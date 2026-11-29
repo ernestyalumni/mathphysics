@@ -31,3 +31,13 @@ If prediction 2 fails downward (the measured band is below half the free band), 
 ## Check of the program (2026-11-28, before the run)
 
 `dispersion_scan 8 16 2.2 100 400 5 77 20` and `torelon_scan 8 16 2.2 100 400 5 77` give the same configurations. `dispersion_fit 4 20` at zero momentum prints E_0 = 1.6454(697), E_1 = 1.7388(3479), E_2 = 1.1285(10681); `glueball_fit 16 20` on the plaquette stream prints 1.645(70), 1.739(348), 1.129(1068). The torelon at zero momentum agrees within errors only (1.8185(492) against 1.797(87)), as expected: `torelon_scan` averages the three directions before forming the correlator, `dispersion_scan` after. At the first measurement the program checks Parseval's identity for the Fourier transform and stops if it fails.
+
+## Addendum of 2026-11-29, before any file of the run was read
+
+The audit corrections of YM-O07 were merged into `master` after this pre-registration was written. Two of them apply here, and both are adopted before the analysis.
+
+1. **Jackknife.** `dispersion_fit` now solves the variational problem again in every jackknife sample, as `glueball_fit` does since YM-O07, instead of holding the vector of the full sample fixed. On the check streams above it prints E_1 = 1.7388(3441) at zero momentum; the corrected `glueball_fit 16 20` prints `[1,2]: am = 1.7388(3441)` for the two-point cosh fit on the same stream.
+2. **Interpretation.** On a lattice with periodic time an effective mass is not an upper bound on an energy (YM-O07: c(t) = e^{−Et} + e^{−E(16−t)} at E = 0.2 gives −log[c(2)/c(1)] = 0.1722). The sums of this note are therefore exploratory statistics, not bounds, and "excluded" in the predictions means that the statistic is above 1/80 at that sampled point. Where a class has E·(T − 4) below 5, so that the periodic image changes E_1 by more than about e^{−5}, the report says so.
+
+The runs, the classes, the fallback rule, the predictions and the primary quantity are unchanged.
+
