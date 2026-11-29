@@ -1555,21 +1555,212 @@ chosen after the fact) gives $0.484(17)$, equal to $2aE_T$ within errors. That
 the failing fits at $L\le12$ come from this mixing is a hypothesis: the pair
 operator itself was not measured.
 
-No short-side cost is measured here. The chain gives a necessary condition
-for a seed. By Eq.~\eqref{ym:cost-nonneg}, $\kappa_\beta(n)=-\log\mathsf P(n)$
-for the transfer operator in the short direction on the spatial torus of side
-$2n$. Write $y=e^{\kappa_\beta(n)}-1$ and let $\mathsf m(2n)$ be the transfer
-gap on that torus. The proof of Lemma~\ref{ym:lem:one-doubling} gives
-$s_n\le\frac y2(1+y^2)$ with no restriction on $y$, and
-$e^{-n\mathsf m(2n)}\le s_n$. Hence $\kappa_\beta(n)\le\frac1{80}$ requires
+\subsection{The short-side cost as a sum over excited states}\label{ym:num-trace}
+By Eq.~\eqref{ym:cost-nonneg}, $\kappa_\beta(n)=-\log\mathsf P(n)$ for the
+transfer operator in the short direction on the spatial torus of side $2n$.
+Insert $\mathsf P(n)=\frac{1+q_n}{(1+s_n)^2}$ of
+Eq.~\eqref{ym:purity-bounds} and $q_n=\sum_{j\ge2}r_j^2=s_{2n}$:
+\begin{align}
+ \kappa_\beta(n)&=2\log(1+s_n)-\log(1+s_{2n}),\label{ym:num-kappa-trace}\\
+ s_t&=\sum_{j\ge2}\Big(\frac{\lambda_j}{\lambda_1}\Big)^t
+ =\sum_{j\ge2}e^{-tE_j},\qquad E_j=\log\frac{\lambda_1}{\lambda_j},\notag
+\end{align}
+where a term with $\lambda_j=0$ is zero. The cost is a function of the
+energies $E_j$ of all excited states of that torus, each counted with its
+multiplicity.
+
+\paragraph{Two lower bounds.} By Eq.~\eqref{ym:purity-bounds},
+$s_{2n}\le s_n^2$, so
+\begin{align}
+ \kappa_\beta(n)&\ \ge\ 2\log(1+s_n)-\log(1+s_n^2)=F(s_n),\qquad
+ F(s)=\log\frac{(1+s)^2}{1+s^2},\label{ym:num-F}\\
+ \frac{dF}{ds}&=\frac{2}{1+s}-\frac{2s}{1+s^2}
+ =\frac{2(1+s^2)-2s(1+s)}{(1+s)(1+s^2)}
+ =\frac{2(1-s)}{(1+s)(1+s^2)} .\notag
+\end{align}
+$F$ increases on $[0,1]$ from $F(0)=0$ to $F(1)=\log2$. Next, with the weights
+$a_j=\frac{\lambda_j^n}{Z(n)}$, for which $\sum_ja_j=1$ and
+$a_j\le a_1=\frac{1}{1+s_n}$,
+\begin{equation}\label{ym:num-largest-weight}
+ \mathsf P(n)=\frac{Z(2n)}{Z(n)^2}=\sum_ja_j^2\ \le\ a_1\sum_ja_j
+ =\frac{1}{1+s_n},\qquad \kappa_\beta(n)\ \ge\ \log(1+s_n).
+\end{equation}
+Let $0\le s_{\rm low}\le s_n$. If $s_n\le1$, Eq.~\eqref{ym:num-F} gives
+$\kappa_\beta(n)\ge F(s_n)\ge F(s_{\rm low})$. If $s_n>1$,
+Eq.~\eqref{ym:num-largest-weight} gives $\kappa_\beta(n)>\log2=F(1)$. In both
+cases
+\begin{equation}\label{ym:num-lower}
+ \kappa_\beta(n)\ \ge\ F\big(\min(s_{\rm low},1)\big):
+\end{equation}
+every excited state entered in $s_{\rm low}$ with an upper bound on its energy
+gives a lower bound on the cost.
+
+\paragraph{A necessary condition for a seed.} Let
+$\kappa_\beta(n)\le\frac1{80}<\log2$. Then $s_n\le1$ by
+Eq.~\eqref{ym:num-largest-weight} and $F(s_n)\le\frac1{80}$ by
+Eq.~\eqref{ym:num-F}. With $y=e^{1/80}-1$,
+\begin{align}
+ &\frac{(1+s)^2}{1+s^2}=1+y\iff 1+2s+s^2=1+s^2+y+ys^2
+ \iff ys^2-2s+y=0,\notag\\
+ &s_*=\frac{1-\sqrt{1-y^2}}{y}=0.0062895,\label{ym:num-threshold}
+\end{align}
+the root in $[0,1]$, and $F(s_n)\le\frac1{80}$ is $s_n\le s_*$. One term of
+$s_n$ is $e^{-n\mathsf m(2n)}$, with $\mathsf m(2n)$ the transfer gap of
+Eq.~\eqref{ym:transfer-gap} on that torus. Hence
 \begin{equation}\label{ym:num-necessary}
- n\,\mathsf m(2n)\ \ge\ -\log\Big(\frac y2\,(1+y^2)\Big)=5.0688,
- \qquad y=e^{1/80}-1 :
+ \kappa_\beta(n)\le\frac1{80}\quad\Longrightarrow\quad s_n\le s_*
+ \quad\Longrightarrow\quad
+ n\,\mathsf m(2n)\ \ge\ \log\frac{1}{s_*}=5.0689 :
 \end{equation}
 the short side of a seed box is at least about five correlation lengths of
-its transverse torus. A certified upper bound on $\mathsf m(2n)$ below
-$\frac{5.0688}{n}$ would exclude that $n$; effective masses from finite fits
-are not such a certificate.
+its transverse torus. Three states of one energy $E$ need
+$3e^{-nE}\le s_*$, that is $nE\ge\log\frac{3}{s_*}=6.1675$. A gap alone does
+not bound the sum from above. It enters through
+\begin{equation}\label{ym:num-gap-and-trace}
+ e^{-n\mathsf m}\ \le\ s_n=\sum_{j\ge2}
+ \Big(\frac{\lambda_j}{\lambda_1}\Big)^{n-1}\frac{\lambda_j}{\lambda_1}
+ \ \le\ e^{-(n-1)\mathsf m}\,s_1,\qquad
+ s_1=\frac{\operatorname{Tr}\mathsf T}{\lambda_1}-1,
+\end{equation}
+and $s_1$ counts every excited state of the torus. A certified upper bound on
+$\mathsf m(2n)$ below $\frac{5.0689}{n}$ would exclude that $n$; effective
+masses from finite fits are not such a certificate.
+
+\paragraph{Direct integration.} For the boxes $b=(n,2n,2n,2n)$ and
+$(2n,2n,2n,2n)$ of Eq.~\eqref{ym:short-cost},
+$N_P(2n,2n,2n,2n)=2\,N_P(b)$, and the steps that lead to
+Eq.~\eqref{ym:num-integration} give
+\begin{equation}\label{ym:num-integration-short}
+ \kappa_\beta(n)=N_P(2n,2n,2n,2n)\int_0^\beta\Big(\langle a_0\rangle_{b}
+ -\langle a_0\rangle_{(2n)^4}\Big)\,d\beta' .
+\end{equation}
+For $SU(2)$ at $n=4$, from ten pairs of scans:
+\begin{center}
+\begin{tabular}{ccccc}
+$\beta$ & 1.6 & 2.2 & 2.3 & 2.4\\\hline
+$\kappa_\beta(4)$ & 0.044(54) & 0.177(100) & 2.15(9) & 6.43(11)
+\end{tabular}
+\end{center}
+The error is the error of a plaquette average times
+$N_P(8,8,8,8)=24576$, accumulated along the path in $\beta$. It is four to
+nine times $\eta_*=0.0125$, and at $n=8$ the same error needs $16$ times the
+updates. The integration resolves the growth of the cost between $\beta=2.2$
+and $2.3$, the coupling of the $N_t=4$ thermal transition, and not a seed.
+
+\paragraph{Torelons and the scalar glueball.} The spectral sum of
+Eq.~\eqref{ym:num-kappa-trace} is bounded from below by the states whose
+energies are measured in Section~\ref{ym:num-glueball}: the three torelons of
+the spatial torus of side $2n$, one for each direction, of energy $E_T(2n)$,
+and the scalar glueball at zero momentum, of energy $m_0(2n)$,
+\begin{equation}\label{ym:num-slow}
+ s_n\ \ge\ s_{\rm low}=3\,e^{-nE_T(2n)}+e^{-n\,m_0(2n)} .
+\end{equation}
+The lattices are $(2n)^3\times16$ with time along the long axis and the
+operators of Section~\ref{ym:num-glueball}. If the projected correlator is
+$c(t)=\sum_kA_ke^{-E_kt}$ with $A_k\ge0$, then
+\begin{equation}\label{ym:num-effective-mass}
+ \frac{c(2)}{c(1)}=\frac{\sum_k\big(A_ke^{-E_k}\big)e^{-E_k}}
+ {\sum_kA_ke^{-E_k}}\ \le\ e^{-E_{\min}},\qquad
+ -\log\frac{c(2)}{c(1)}\ \ge\ E_{\min},
+\end{equation}
+a weighted mean of the factors $e^{-E_k}$; the periodic images
+$A_ke^{-E_k(16-t)}$ change this by less than the statistical error at the
+energies below. Each energy in the table is this effective mass, and
+$s_{\rm low}$ is evaluated with each energy raised by two jackknife errors.
+The physical scale is taken from the torelon on the same lattice, by solving
+$E_T(L)=\sigma L-\frac{\pi}{3L}$ for $\sigma$ at $L=2n$:
+\begin{equation}\label{ym:num-own-scale}
+ a^2\sigma=\frac{1}{L}\Big(aE_T(L)+\frac{\pi}{3L}\Big),\qquad L=2n .
+\end{equation}
+Where \cite{Teper1998}, Table~10, has a value, the two agree: $a\sqrt\sigma=
+0.366$, $0.2653$, $0.1880$ here against $0.3687(22)$, $0.2660(21)$,
+$0.1881(28)$ at $\beta=2.3$, $2.4$, $2.5$.
+\begin{center}
+\begin{tabular}{cccccccc}
+$n$ & $\beta$ & measurements & $aE_T(2n)$ & $am_0(2n)$ & $s_{\rm low}$ &
+ $F(s_{\rm low})$ & $n\,a\sqrt\sigma$\\\hline
+4 & 2.00 & $1.6\times10^6$ & 3.85(49) & 2.161(16) & 0.00016 & 0.0003 & 2.82\\
+4 & 2.05 & $1.6\times10^6$ & 3.55(19) & 2.009(13) & 0.00029 & 0.0006 & 2.71\\
+4 & 2.10 & $1.6\times10^6$ & 2.668(38) & 1.849(9) & 0.00062 & 0.0012 & 2.37\\
+4 & 2.15 & $1.6\times10^6$ & 2.199(16) & 1.668(6) & 0.00161 & 0.0032 & 2.16\\
+4 & 2.20 & $1.6\times10^6$ & 1.723(7) & 1.519(4) & 0.00511 & 0.0102 & 1.93\\
+4 & 2.25 & $1.6\times10^6$ & 1.299(3) & 1.372(3) & 0.02026 & 0.0397 & 1.69\\
+4 & 2.30 & $1.6\times10^6$ & 0.924(1) & 1.226(2) & 0.08117 & 0.1495 & 1.45\\
+6 & 2.25 & $2.0\times10^5$ & 2.100(37) & 1.366(10) & 0.00025 & 0.0005 & 2.56\\
+6 & 2.30 & $2.0\times10^5$ & 1.517(16) & 1.221(11) & 0.00085 & 0.0017 & 2.19\\
+6 & 2.35 & $2.0\times10^5$ & 1.085(4) & 1.097(4) & 0.00558 & 0.0111 & 1.88\\
+6 & 2.40 & $2.0\times10^5$ & 0.740(3) & 0.975(3) & 0.03691 & 0.0711 & 1.58\\
+8 & 2.35 & $1.1\times10^5$ & 1.536(16) & 1.086(8) & 0.00016 & 0.0003 & 2.53\\
+8 & 2.40 & $1.1\times10^5$ & 1.061(7) & 0.968(6) & 0.00095 & 0.0019 & 2.12\\
+8 & 2.45 & $1.1\times10^5$ & 0.730(4) & 0.861(4) & 0.00914 & 0.0181 & 1.78\\
+8 & 2.50 & $1.1\times10^5$ & 0.500(2) & 0.769(3) & 0.05525 & 0.1045 & 1.50
+\end{tabular}
+\end{center}
+Interpolating $\log F(s_{\rm low})$ linearly in $n\,a\sqrt\sigma$ between
+neighboring couplings, $F(s_{\rm low})=\frac1{80}$ at
+\begin{center}
+\begin{tabular}{cccc}
+$n$ & 4 & 6 & 8\\\hline
+$\beta$ & 2.208 & 2.353 & 2.442\\
+$n\,a\sqrt\sigma$ & 1.89 & 1.86 & 1.84
+\end{tabular}
+\end{center}
+By Eq.~\eqref{ym:num-lower}, at these three sizes
+$\kappa_\beta(n)>\frac1{80}$ whenever the short side $an$ is below about
+$\frac{1.85}{\sqrt\sigma}$. The three values agree within $3\%$ while the
+lattice spacing halves. This is the necessary direction only: the states
+left out of Eq.~\eqref{ym:num-slow} raise $s_n$.
+
+\paragraph{Momentum states.} A glueball of momentum
+$\mathbf p=\frac{2\pi}{2n}\mathbf k$, $\mathbf k\in\{0,\dots,2n-1\}^3$, is
+another eigenstate of $\mathsf T$ and another term of $s_n$. Assume the free
+lattice dispersion relation for its energy,
+\begin{align}
+ \cosh E(\mathbf p)&=\cosh m_0+\sum_{i=1}^3\big(1-\cos p_i\big),
+ \label{ym:num-dispersion}\\
+ s_{\rm est}&=3\,e^{-nE_T(2n)}+\sum_{\mathbf k\in\{0,\dots,2n-1\}^3}
+ e^{-nE(2\pi\mathbf k/2n)},\notag
+\end{align}
+with the central values of the energies. This is an estimate of part of
+$s_n$, not a bound. At $n=4$, $\beta=2.0$, where $am_0=2.161$, the $8^3=512$
+energies lie between $2.161$ and
+$\operatorname{arcosh}(\cosh2.161+6)=3.032$, and
+\begin{equation}\label{ym:num-multiplicity}
+ e^{-4(2.161)}=1.76\times10^{-4},\qquad
+ \sum_{\mathbf k\in\{0,\dots,7\}^3}e^{-4E(2\pi\mathbf k/8)}
+ =1.49\times10^{-2},
+\end{equation}
+$85$ times the single term. The ratio is $36$ at $n=6$, $\beta=2.25$ and $27$
+at $n=8$, $\beta=2.35$.
+\begin{center}
+\begin{tabular}{cccccccc}
+$n$, $\beta$ & 4, 2.00 & 4, 2.10 & 4, 2.20 & 6, 2.25 & 6, 2.30 & 8, 2.35 &
+ 8, 2.40\\\hline
+$n\,a\sqrt\sigma$ & 2.82 & 2.37 & 1.93 & 2.56 & 2.19 & 2.53 & 2.12\\
+$F(s_{\rm est})$ & 0.029 & 0.066 & 0.150 & 0.020 & 0.036 & 0.0090 & 0.019
+\end{tabular}
+\end{center}
+At $n=4$ and $n=6$, $F(s_{\rm est})>\frac1{80}$ at every measured coupling.
+At $n=8$ it equals $\frac1{80}$ at $n\,a\sqrt\sigma=2.35$ ($\beta=2.372$), and
+at $2.42$ when the two transverse momenta of each torelon are summed in the
+same way. With the continuum relation $E(\mathbf p)^2=m_0^2+\mathbf p^2$ and
+$\frac{m_0}{\sqrt\sigma}$ between $3.5$ and $3.9$ the same sum equals
+$\frac1{80}$ at a short side between $\frac{2.27}{\sqrt\sigma}$ and
+$\frac{2.16}{\sqrt\sigma}$. At $n=4$, $\beta=2.2$ the estimate $0.150$ agrees
+with $0.177(100)$ from Eq.~\eqref{ym:num-integration-short}, the one point
+where both exist below the thermal coupling. The truncated formula
+Eq.~\eqref{ym:num-strong-coupling-short} gives $0.005$ at $n=4$, $\beta=2.0$,
+a sixth of the estimate: its glueball energy $-4\log u=3.35$ is far above the
+measured $2.161$.
+
+The estimate does not scale between $n=4$ and $n=8$, although the bound from
+four states does. On a coarse lattice the momentum states fill a band that is
+narrow compared with $m_0$, and each counts in the trace. For
+Conjecture~\ref{ym:conj:defect} these numbers point to $n\ge8$ with a short side
+$an$ of about $\frac{2.2}{\sqrt\sigma}$ to $\frac{2.4}{\sqrt\sigma}$ and
+transverse sides twice that, and the quantity an argument must bound is
+$s_n$ of Eq.~\eqref{ym:num-kappa-trace}, not the gap. The $2^{++}$ states and
+the sectors with two or three units of flux are in neither sum.
 
 \subsection{Topology of center vortices and monopoles}\label{ym:num-topology}
 \paragraph{Vortex sheets.} After direct maximal center gauge
