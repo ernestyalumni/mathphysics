@@ -82,6 +82,7 @@ Tracker items: YM-O01 = local:9, T01 = 10, T02 = 11, T05 = 12, G02 = 13.
 | [YM-N04](tasks/YM-N04.md) | Z₂ monopole density at weak coupling | T2 | blocked:G04 (monopole tools in `Rust/lattice-gauge/src/monopole.rs`) |
 | [YM-N06](tasks/YM-N06.md) | Conditional spectral-formula evaluation on the short-side cost κ(n), n = 4, 6, 8 | T2 | archived experiment complete; interpretation corrected under YM-O07. The fixed-`+2SE` central crossings 1.890, 1.856, 1.839 and momentum-model results are exploratory sampled-range statistics, not certified bounds, scaling uncertainties, or seed existence/nonexistence results. Production uncertainty requires the raw paired streams. The same note preserves the November 28 preregistration for n = 16 (32³ × 16, β = 2.55 to 2.70), recorded as running on master. |
 | [YM-O07](notes/YM-O07-audit-corrections.md) | Codex audit corrections: N06 interpretation, nested fitter, SU(2) characters, manuscript and provenance | T2 | **in-review**, local:28; implementation independently reviewed by Codex and rebased for integration. Synthetic validation and archived-fit replay are complete. Production reanalysis requires the paired streams. |
+| [YM-N07](tasks/YM-N07.md) | The glueball and torelon bands at every lattice momentum, n = 4, 6, 8: the excited trace without a dispersion assumption | T2 | pre-registered 2026-11-28 (`notes/YM-N07-dispersion.md`), running |
 | YM-R06, R07, W01, W02 | Literature and watch packets (wave 1b above) | T1–T2 | ready |
 
 
