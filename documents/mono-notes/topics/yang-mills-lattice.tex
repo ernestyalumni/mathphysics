@@ -1245,8 +1245,11 @@ every temperature, and this drives the exponential decay of correlations
 For $G=SU(2)$ and every $\beta\ge0$,
 $F_\beta(n,n;n,n)\to0$ as $n\to\infty$.
 \end{conjecture}
-The relation between Conjecture~\ref{ym:conj:twist}, with a rate, and
-Conjecture~\ref{ym:conj:defect} is open. Two
+Proposition~\ref{ym:prop:sectors} relates
+Conjecture~\ref{ym:conj:twist} to Conjecture~\ref{ym:conj:defect}: a seed
+bounds the twist free energies of the seed box in the planes through its
+short direction (Eq.~\eqref{ym:num-twist-seed}), and those twist free energies
+bound one of three parts of the short-side cost. Two
 differences from the spin model are already visible in
 Eq.~\eqref{ym:twist-ratio}. The signs of $\operatorname{tr}U_p$ are not
 those of a ferromagnetic system: a configuration can have an odd number of
@@ -1640,6 +1643,146 @@ where $s_1$ includes every excited state with its one-step spectral weight.
 A certified upper bound on $\mathsf m(2n)$ below $\frac{K_*}{n}$ would exclude a
 seed at that $n$.
 
+\paragraph{Symmetry sectors.} Let $\gamma$ be a measure-preserving map of the
+configurations of the transverse torus with
+$\mathsf T(\gamma U,\gamma U')=\mathsf T(U,U')$. Then $(gf)(U)=f(\gamma^{-1}U)$
+is unitary and commutes with $\mathsf T$. For $G=SU(2)$ there are two
+families. For a transverse direction $j$, the \emph{center flip} $\gamma_j$
+multiplies by $-1$ every link $U(\mathbf x,j)$ with $x^j=0$. A plaquette in a
+transverse plane $(j,l)$ contains two such links or none, and a plaquette
+joining two slices contains $U(\mathbf x,j)$ and $U'(\mathbf x,j)$, both
+flipped or neither, as in Lemma~\ref{ym:lem:twist-move}; so the kernel is
+invariant. The three flips commute and square to the identity; write
+$\gamma^k=\prod_j\gamma_j^{k_j}$ for $k\in\mathbb F_2^3$. The second family is
+the translations $\tau_a$ of the transverse torus, $a\in(\mathbb Z_{2n})^3$.
+As maps of configurations a flip and a translation do not commute:
+$\tau_a\gamma_j\tau_a^{-1}$ flips the links with $x^j=a^j$. The two flips
+differ by the gauge transformation
+$U(\mathbf x,l)\mapsto\Omega(\mathbf x)U(\mathbf x,l)\Omega(\mathbf x+e_l)^{-1}$
+with $\Omega(\mathbf x)=-1$ for $0<x^j\le a^j$ and $\Omega(\mathbf x)=1$
+otherwise. For every gauge transformation $\Omega$ of a slice,
+$\mathsf T(U^\Omega,U')=\mathsf T(U,U')$: in the plaquette
+$W=U(\mathbf x,j)V(\mathbf x+e_j)U'(\mathbf x,j)^{-1}V(\mathbf x)^{-1}$ of
+Eq.~\eqref{ym:transfer-kernel} substitute
+$V(\mathbf x)\to\Omega(\mathbf x)V(\mathbf x)$, which leaves Haar measure and
+the trace invariant. Hence $\mathsf T=\mathsf T\Pi=\Pi\mathsf T$ with $\Pi$
+the projection onto the gauge-invariant functions; flips and translations
+preserve that subspace, and on it the flips at different hyperplanes are the
+same operator. On the gauge-invariant functions the $\gamma^k$ and $\tau_a$
+therefore form the abelian group
+$\Gamma=\mathbb Z_2^3\times(\mathbb Z_{2n})^3$ of order $8(2n)^3$, and since
+$\mathsf T=\Pi\mathsf T\Pi$ the traces below may be taken on that subspace or
+on the whole space. For $g\in\Gamma$ put
+\begin{equation}\label{ym:num-glued}
+ Z_g(n)=\operatorname{Tr}\big(g\,\mathsf T^{\,n}\big)
+ =\int\mathsf T^{\,n}(\gamma^{-1}U,U)\,dU\ >0,\qquad
+ z_g(n)=\frac{Z_g(n)}{Z(n)},\qquad
+ w(n)=\frac{1}{|\Gamma|}\sum_{g\in\Gamma}z_g(n).
+\end{equation}
+$Z_g(n)$ is the integral of the Boltzmann weight over the configurations of
+the box whose last slice is identified with the first after applying
+$\gamma$. For $\gamma^k$ it is the twisted partition function $Z_\beta[\Sigma]$
+of Eq.~\eqref{ym:twisted-Z}, with $\Sigma$ the union over the $j$ with $k_j=1$
+of the sets of Eq.~\eqref{ym:thooft-surface} for the plane of the short
+direction and $j$. For $\tau_a$ it is the partition function of the torus
+sheared by $a$. The integrand is positive, so $Z_g(n)>0$.
+\begin{proposition}[Symmetry sectors]\label{ym:prop:sectors}
+Let $\Gamma$ be a finite abelian group of such unitaries on a closed
+subspace that contains the range of $\mathsf T$, with characters $\chi$, and
+$P_\chi=\frac{1}{|\Gamma|}\sum_g\overline{\chi(g)}\,g$,
+$t_\chi(n)=\operatorname{Tr}\big(P_\chi\mathsf T^{\,n}\big)$. Then
+\begin{equation}\label{ym:num-sector-traces}
+ t_\chi(n)=\frac{1}{|\Gamma|}\sum_g\overline{\chi(g)}\,Z_g(n),\qquad
+ 0\le t_\chi(n)\le t_1(n)=w(n)\,Z(n),\qquad \sum_\chi t_\chi(n)=Z(n),
+\end{equation}
+where $1$ is the trivial character, and with $\kappa(n)=-\log\mathsf P(n)$ for
+this operator:
+\begin{align}
+ &\lambda_1^n\le w(n)\,Z(n),\qquad s_n\ \ge\ \frac{1}{w(n)}-1,\qquad
+ \kappa(n)\ \ge\ F\Big(\min\Big(\frac{1}{w(n)}-1,\,1\Big)\Big);
+ \label{ym:num-sector-lower}\\
+ &\kappa(n)\le\frac1{80}\quad\Longrightarrow\quad
+ 1-w(n)\ \le\ \frac{s_*}{1+s_*}\approx0.006250;\label{ym:num-sector-seed}\\
+ &\kappa(n)=\kappa_\Gamma(n)-2\log w(n)+\log w(2n),\qquad
+ \kappa_\Gamma(n)=2\log t_1(n)-\log t_1(2n)\ \ge0,\label{ym:num-sector-split}
+\end{align}
+and therefore $\kappa(n)\le\kappa_\Gamma(n)+2\log\frac{1}{w(n)}$.
+\end{proposition}
+\begin{proof}
+The $P_\chi$ are orthogonal projections that commute with $\mathsf T$ and sum
+to the identity. The first formula is linearity of the trace, and
+$P_\chi\mathsf T^{\,n}=P_\chi\mathsf T^{\,n}P_\chi$ is nonnegative, so
+$t_\chi(n)\ge0$. Since $t_\chi(n)$ is real, $|\chi(g)|=1$ and $Z_g(n)>0$,
+\begin{equation}
+ t_\chi(n)=\frac{1}{|\Gamma|}\sum_g\operatorname{Re}\overline{\chi(g)}\,Z_g(n)
+ \ \le\ \frac{1}{|\Gamma|}\sum_gZ_g(n)=t_1(n)=w(n)\,Z(n).
+\end{equation}
+The eigenspace of $\lambda_1>0$ is finite dimensional and invariant under the
+commuting unitaries $g$, so it contains a common eigenvector, with some
+character $\chi_1$; hence $\lambda_1^n\le t_{\chi_1}(n)\le w(n)Z(n)$. With
+$Z(n)=\lambda_1^n(1+s_n)$ this is $1+s_n\ge\frac{1}{w(n)}$, and
+Eq.~\eqref{ym:num-lower} gives the bound on $\kappa(n)$. If
+$\kappa(n)\le\frac1{80}$, then $s_n\le s_*$ by
+Eq.~\eqref{ym:num-necessary}, so $\frac{1}{w(n)}\le1+s_*$ and
+$1-w(n)\le1-\frac{1}{1+s_*}=\frac{s_*}{1+s_*}$. For the last line,
+$Z(n)=\frac{t_1(n)}{w(n)}$ and $Z(2n)=\frac{t_1(2n)}{w(2n)}$, so
+\begin{equation}
+ \kappa(n)=2\log Z(n)-\log Z(2n)
+ =2\log t_1(n)-2\log w(n)-\log t_1(2n)+\log w(2n).
+\end{equation}
+$\kappa_\Gamma(n)$ is minus the logarithm of the purity of the nonnegative
+trace-class operator $P_1\mathsf TP_1$, which is at most $1$ by
+Proposition~\ref{ym:prop:purity}, and $\log w(2n)\le0$.
+\end{proof}
+Here $w(2n)$ is formed with the same group on the box with the short side
+doubled. No positivity of the lowest eigenvector is used, only that of the
+glued partition functions. For the center flips alone, $w=\frac18\big(1+
+\sum_{k\ne0}z_k\big)$, so $1-w=\frac18\sum_{k\ne0}(1-z_k)$ and
+Eq.~\eqref{ym:num-sector-seed} reads
+\begin{equation}\label{ym:num-twist-seed}
+ \kappa(n)\le\frac1{80}\quad\Longrightarrow\quad
+ \sum_{k\ne0}\Big(1-\frac{Z_\beta[\Sigma^k]}{Z_\beta[\emptyset]}\Big)
+ \ \le\ \frac{8s_*}{1+s_*}\approx0.0500 :
+\end{equation}
+on a seed box every twist free energy of Eq.~\eqref{ym:twist-free-energy} in a
+plane through the short direction is at most $-\log0.95\approx0.0513$. This is the
+part of Conjecture~\ref{ym:conj:defect} that a statement like
+Conjecture~\ref{ym:conj:twist} addresses. The sectors of the center flips are
+those of the electric flux $e\in\mathbb F_2^3$, with weights
+$w_e=\frac{t_e}{Z}$, and
+$\sum_{k\ne0}(1-z_k)=\sum_{k\ne0}\sum_e\big(1-(-1)^{k\cdot e}\big)w_e
+=8\sum_{e\ne0}w_e$, since each $e\ne0$ has $k\cdot e$ odd for four of the
+eight $k$: a seed leaves the sectors of nonzero flux a total weight of at most
+$0.625\%$. The converse direction needs two more parts,
+by Eq.~\eqref{ym:num-sector-split}: the sectors of nonzero momentum, through
+the sheared partition functions in $w(n)$, and the cost $\kappa_\Gamma(n)$ of
+the invariant sector.
+
+For $G=\{\pm1\}$ the enumerators of the boxes $(1,2,2,2)$ and $(2,2,2,2)$
+with the three classes of twists are exact, and with $\Gamma$ the center
+flips:
+\begin{center}
+\begin{tabular}{ccccc}
+$\beta$ & $\kappa_\beta(1)$ & $\kappa_\Gamma(1)$ & $-2\log w(1)+\log w(2)$ &
+ $\sum_{k\ne0}(1-z_k)$\\\hline
+0.01 & $2.4015\times10^{-3}$ & $8.40\times10^{-7}$ & $2.4007\times10^{-3}$ &
+ $9.597\times10^{-3}$\\
+0.0227842 & $1.2500\times10^{-2}$ & $2.27\times10^{-5}$ &
+ $1.2477\times10^{-2}$ & $4.977\times10^{-2}$\\
+0.1 & 0.25604 & $8.69\times10^{-3}$ & 0.24735 & 0.9349\\
+0.44 & 4.7567 & 2.2422 & 2.5145 & 6.726\\
+1.0 & 2.1102 & $3.07\times10^{-2}$ & 2.0795 & 6.998\\
+3.0 & 2.0794 & $3.2\times10^{-9}$ & 2.0794 & 7.000
+\end{tabular}
+\end{center}
+At the crossing $\kappa_\beta(1)=\frac1{80}$ the flux sectors carry all but
+$0.2\%$ of the cost, and the sum of Eq.~\eqref{ym:num-twist-seed} is $0.04977$
+of the allowed $0.0500$. As $\beta\to\infty$ the eight flux sectors become
+degenerate, $w\to\frac18$ on both boxes, and
+$\kappa_\beta(1)\to-2\log\frac18+\log\frac18=3\log2$ with
+$\kappa_\Gamma\to0$. In every row the sixteen sector traces are nonnegative
+and $t_e(2)\le t_e(1)^2$.
+
 \paragraph{Direct integration.} For the boxes $b=(n,2n,2n,2n)$ and
 $(2n,2n,2n,2n)$ of Eq.~\eqref{ym:short-cost},
 $N_P(2n,2n,2n,2n)=2\,N_P(b)$, and the steps that lead to
@@ -1778,6 +1921,15 @@ dispersion relation and the included states. The $2^{++}$ states and the
 sectors with two or three units of flux are absent from both sums. To certify
 a seed, one needs an upper bound on $\kappa_\beta(n)$, which can be obtained
 from an upper bound on the entire excited trace in Eq.~\eqref{ym:num-kappa-trace}.
+In the terms of Proposition~\ref{ym:prop:sectors} with
+$\Gamma=\mathbb Z_2^3\times(\mathbb Z_{2n})^3$, the torelons lie in the
+sectors of nonzero flux, the glueball at $\mathbf k\ne0$ in the sectors of
+nonzero momentum, and the glueball at rest in the invariant sector. In the
+momentum-state model at $n=8$, $\beta=2.35$ these contribute
+$1.4\times10^{-5}$, $4.3\times10^{-3}$ and $1.7\times10^{-4}$ to
+$s_{\rm est}$: the model value of $1-w(n)$ is $4.3\times10^{-3}$ against the
+$6.25\times10^{-3}$ of Eq.~\eqref{ym:num-sector-seed}, and all but $0.3\%$ of
+it comes from the sheared partition functions, not from the twists.
 
 \subsection{Topology of center vortices and monopoles}\label{ym:num-topology}
 \paragraph{Vortex sheets.} After direct maximal center gauge
