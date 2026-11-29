@@ -415,6 +415,8 @@ pub fn audit(st: &Statement, p: &Paper, formalizer: bool, trials: usize, seed: u
     json!({
         "lean": st.name,
         "informal": p.name,
+        // PASS covers only the enumerated mappings and finite seeded trials;
+        // it is not a semantic-equivalence proof or kernel verification.
         "verdict": if flags.is_empty() { "PASS" } else { "FLAGGED" },
         "flags": flags,
         "weaker": s.weaker > 0,

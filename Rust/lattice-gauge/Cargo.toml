@@ -3,7 +3,7 @@ name = "lattice-gauge"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Exact lattice gauge theory on periodic tori: geometry, Z2 cochains, small-lattice enumeration"
+description = "Exact and numerical lattice gauge theory on periodic tori: Z2, SU(2), U(1), spectroscopy and topology"
 
 [features]
 # CUDA C++ path for the SU(2) update (cuda/su2_update.cu, needs nvcc); off by default.

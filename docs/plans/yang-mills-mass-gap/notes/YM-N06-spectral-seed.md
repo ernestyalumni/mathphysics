@@ -1,6 +1,8 @@
-# YM-N06: spectral lower bound on the short-side cost κ(n)
+# YM-N06: conditional spectral lower bound on the short-side cost κ(n)
 
 Label: pre-registration of 2026-11-27 (everything down to "What it cannot show"), followed by the results of 2026-11-28; unreviewed. Author: Claude Fable 5.2 (strategist).
+
+**Audit correction, 2026-11-28 (YM-O07).** The spectral algebra is retained, but the archived finite-period effective masses and their +2-jackknife-error offsets are not certified energy upper bounds. Consequently the archived numbers below are conditional evaluations and exploratory crossings, not certified lower bounds on κ, confidence intervals, or exclusions of seeds. The blanket exclusion of n = 4, 6 for all β ≥ 2 is withdrawn. Archived fit outputs and measurements are preserved unchanged. Raw correlator streams are not present in the repository, so production uncertainty and correlations remain unresolved; `resample.py` supplies a paired path for future raw data, with cross-ensemble index sharing only under an explicit independently justified alignment group, and is validated only on synthetic data here.
 
 ## Why the direct measurement stalls
 
@@ -21,9 +23,13 @@ Two lower bounds follow.
 1. Σ x_i² ≤ (Σ x_i)² for nonnegative x_i gives s_{2n} ≤ s_n², hence κ(n) ≥ F(s_n) with F(s) = log[(1+s)²/(1+s²)]. F′(s) = 2(1−s)/[(1+s)(1+s²)], so F increases on [0,1] and F(1) = log 2.
 2. With weights a_i = λ_iⁿ/Tr 𝖳ⁿ, the purity is Σ a_i² ≤ a₀ Σ a_i = a₀ = 1/(1 + s_n), hence κ(n) ≥ log(1 + s_n).
 
-Together: if 0 ≤ s_low ≤ s_n, then κ(n) ≥ F(min(s_low, 1)). (If s_n ≤ 1 use bound 1 and monotonicity. If s_n > 1, bound 2 gives κ(n) > log 2 = F(1).) Every state put into s_low with an upper bound on its energy therefore gives a lower bound on κ(n). For small s, F(s) = 2s − 2s² + O(s³).
+Together: **if** 0 ≤ s_low ≤ s_n, then κ(n) ≥ F(min(s_low, 1)). (If s_n ≤ 1 use bound 1 and monotonicity. If s_n > 1, bound 2 gives κ(n) > log 2 = F(1).) An exhaustive spectrum is not needed for such a lower sum. For any subset S of distinct excited eigenstates, with justified multiplicities d_i and genuine energy upper bounds U_i ≥ E_i,
 
-**Necessary condition for the seed.** κ(n) ≤ 1/80 forces F(s_n) ≤ 1/80, that is s_n ≤ 0.00629. A single level of energy m then needs n·m ≥ 5.07. The three unit-flux torelon states of energy E_T need n·E_T ≥ 6.17.
+  s_low = Σ_{i∈S} d_i exp(−n U_i) ≤ s_n.
+
+The trace is basis independent, so no operator normalization is required. A finite-sample estimate or a statistical offset is not a genuine energy upper bound. For small s, F(s) = 2s − 2s² + O(s³).
+
+**Necessary condition for the seed.** κ(n) ≤ 1/80 forces F(s_n) ≤ 1/80, that is s_n ≤ 0.00629. A single level of energy m then needs n·m ≥ 5.07. The three unit-flux torelon states of energy E_T need n·E_T ≥ 6.17. If a valid included-state lower sum gives F(min(s_low, 1)) > 1/80, then κ(n) > 1/80 and the seed is excluded at that coupling. A value at or below 1/80 does not decide. Conversely, certifying the seed requires an upper bound on κ(n), for example by controlling the entire excited trace; a lower bound on κ(n) cannot certify existence.
 
 ## Runs
 
@@ -35,21 +41,31 @@ SU(2) Wilson action, `examples/torelon_scan.rs` (one heat-bath and two over-rela
 | 6 | 12³ × 16 | 2.25, 2.30, 2.35, 2.40 | 1 × 200,000 | desktop RTX 3060 |
 | 8 | 16³ × 16 | 2.35, 2.40, 2.45, 2.50 | 1 × 110,000 | desktop RTX 3060 |
 
-States included: the three unit-flux torelons (one per spatial direction, energy E_T(2n)) and the zero-momentum 0++ glueball (energy m₀(2n)),
+The archived truncated-state model includes the three unit-flux torelons (one per spatial direction, energy E_T(2n)) and the zero-momentum 0++ glueball (energy m₀(2n)). Its plug-in sum, not a certified lower sum, is
 
-  s_low = 3 e^{−n E_T} + e^{−n m₀}.
+  s_est = 3 e^{−n E_T} + e^{−n m₀}.
 
-## Analysis, fixed now
+## Archived analysis and its corrected interpretation
 
-`glueball_fit 16 20` on the `-tor` and `-plaq` streams. Primary energy for the bound: the effective mass −ln c(2)/c(1) of the variationally projected correlator plus two jackknife errors. An effective mass of a positive correlator lies above the lowest energy in its channel, so this underestimates s. Secondary: the fit windows [2,5] and [1,3] as printed. An upper *estimate*, not a bound, adds glueball momentum states with the free lattice dispersion and is labeled as such.
+The archived analysis ran `glueball_fit 16 20` on the `-tor` and `-plaq` streams. It used the periodic log ratio −ln[c(2)/c(1)], added two archived jackknife errors, and inserted the result into s_off = 3 exp[−n(E_T + 2δE_T)] + exp[−n(m₀ + 2δm₀)]. Secondary windows were [2,5] and [1,3]. The archived fitter held the variational vector and inverse covariance fixed across deletions; the current fitter instead refits both, including a new variational vector for every double deletion in its nested covariance. The archived outputs were not regenerated.
 
-## Predictions
+The old statement that a positive periodic correlator makes this log ratio an upper bound on the lowest energy is false. For the exact one-state periodic correlator
+
+  C(t) = exp(−Et) + exp[−E(T−t)],   T = 16,
+
+the ratio at t = 1 is 0.172196674134 < E for E = 0.2 and 0.498435781316 < E for E = 0.5. Thus even an exact noiseless log ratio can underestimate the energy. Moreover, adding two statistical errors does not create a deterministic upper bound or a calibrated confidence interval. We therefore write F(min(s_off, 1)) only as the value that would be a lower bound **if** the displayed energy offsets were genuine upper bounds for the included distinct states and their multiplicities were justified independently. Exhaustiveness of the truncated model is not required for that conditional lower-bound direction.
+
+Adding momentum states through a free lattice dispersion is a separate exploratory spectral model, not an upper estimate or a certified bound.
+
+## Historical pre-registered predictions
+
+These were numerical expectations, not existence criteria. A heuristic crossing or its absence cannot decide whether a seed exists.
 
 1. s_low reaches 0.00629 at n·a√σ between 1.7 and 2.1 for n = 4, 6 and 8, that is near β ≈ 2.20, 2.33 and 2.43 (a√σ from Teper, hep-th/9812187). The three crossings agree in units of n·a√σ within 15%.
-2. At n = 4, β = 2.2 the lower bound is below the direct estimate 0.157(104) plus two errors, and at β = 2.3 it is below 2.13.
+2. At n = 4, β = 2.2 the conditional spectral value is below the direct estimate 0.157(104) plus two errors, and at β = 2.3 it is below 2.13.
 3. E_T(L) lies within 15% of σL − π/(3L) wherever L·a√σ ≥ 2.5.
 
-If prediction 1 fails, with the crossings drifting in n·a√σ by more than 30% from n = 4 to n = 8, the statement that the seed can hold from a fixed physical size on loses its numerical support.
+If prediction 1 fails, with the crossings drifting in n·a√σ by more than 30% from n = 4 to n = 8, that describes only failure of the historical heuristic crossing pattern. It does not disprove a fixed-physical-size seed or remove its mathematical possibility.
 
 ## Remark for YM-N02 (unreviewed)
 
@@ -57,19 +73,19 @@ The states with nonzero electric flux e ∈ ℤ₂³ contribute Σ_{e≠0} Tr_e 
 
 ## What it cannot show
 
-Monte Carlo certifies nothing. The bound is a necessary condition for the seed: it says below which physical size κ ≤ 1/80 fails, not where it holds. States left out (momentum states, 2++, sectors with two or three units of flux) only raise κ.
+Monte Carlo certifies nothing. Even with certified energy upper bounds, a valid spectral lower bound would supply only a necessary condition for a seed, never evidence that a seed holds. Without those bounds the numerical evaluations do not exclude a seed at any coupling. States left out (momentum states, 2++, sectors with two or three units of flux) make a truncated lower sum weaker; a heuristic model that adds some of them remains incomplete.
 
 ## Results (2026-11-28)
 
-All fifteen runs finished with the planned number of measurements. Fit outputs, the reduction scripts and their printed tables are in `ledger/evidence/YM-N06/`; `analyze.py` and `analyze2.py` reproduce `reduction.txt` and `crossings.txt` from the fit files.
+All fifteen runs finished with the planned number of measurements. Fit outputs and their original printed tables are preserved in `ledger/evidence/YM-N06/`. The corrected scripts require separate output paths and write `reduction-audit.json` and `crossings-audit.json`; they do not overwrite the historical `reduction.json`, `reduction.txt`, `crossings.json`, or `crossings.txt`. Their printed numbers are a replay of archived central fits and printed errors, not a new raw-data analysis.
 
-**Deviation from the pre-registration.** The scale. Teper's Table 10 has no entry at β = 2.25, 2.35 and 2.45, and the value I quoted for β = 2.2 was from memory (the table gives 0.467(10) on 8³×10, 0.3687(22) at 2.3, 0.2660(21) at 2.4 on 16⁴, 0.1834(26) and 0.1881(28) at 2.5). The tables below therefore use the scale measured on the same lattice, a²σ = (aE_T + π/(3L))/L with L = 2n. It agrees with Teper's values where both exist: 0.481 against 0.467(10), 0.366 against 0.3687(22), 0.2653 against 0.2660(21), 0.1880 against 0.1881(28). With Teper's values and interpolation in log a√σ the three crossings below are 1.84, 1.86 and 1.84.
+**Deviation from the pre-registration.** The scale. Teper's Table 10 has no entry at β = 2.25, 2.35 and 2.45, and the value I quoted for β = 2.2 was from memory (the table gives 0.467(10) on 8³×10, 0.3687(22) at 2.3, 0.2660(21) at 2.4 on 16⁴, 0.1834(26) and 0.1881(28) at 2.5). The crossing tables below therefore use the same-energy-derived scale a²σ = (aE_T + π/(3L))/L with L = 2n. This leading Nambu–Goto inversion is statistically and physically dependent on the measured torelon energy entering the spectral sum; it is not an independent scale calibration. The separate `analyze.py` comparison uses Teper table values where available and explicitly flagged logarithmic interpolation/extrapolation elsewhere. At tabulated couplings the two scale conventions give the following numerical comparison: 0.481 against 0.467(10), 0.366 against 0.3687(22), 0.2653 against 0.2660(21), 0.1880 against 0.1881(28). With Teper's values and interpolation in log a√σ the three crossings below are 1.84, 1.86 and 1.84.
 
-### The lower bound
+### Conditional spectral-formula evaluations
 
-Energies are the pre-registered effective masses −ln c(2)/c(1); the bound uses each energy plus two jackknife errors.
+Energies are the archived effective masses −ln c(2)/c(1). The offset uses each central energy plus two archived jackknife errors. The column F(s_off) is not an observed κ and is a lower bound on κ only under the missing certification premises.
 
-| n | β | aE_T(2n) | am₀(2n) | s_low | κ(n) ≥ | n·a√σ |
+| n | β | aE_T(2n) | am₀(2n) | s_off (+2SE offset) | conditional F(s_off) | n·a√σ (same energy) |
 |---:|---:|---:|---:|---:|---:|---:|
 | 4 | 2.00 | 3.85(49) | 2.161(16) | 0.00016 | 0.0003 | 2.82 |
 | 4 | 2.05 | 3.55(19) | 2.009(13) | 0.00029 | 0.0006 | 2.71 |
@@ -87,7 +103,7 @@ Energies are the pre-registered effective masses −ln c(2)/c(1); the bound uses
 | 8 | 2.45 | 0.730(4) | 0.861(4) | 0.00914 | 0.0181 | 1.78 |
 | 8 | 2.50 | 0.500(2) | 0.769(3) | 0.05525 | 0.1045 | 1.50 |
 
-The bound passes 1/80 (log-linear interpolation between neighboring couplings) at
+The conditional offset curve crosses 1/80 (log-linear interpolation between neighboring sampled couplings) at the following archived central-fit values. These are fixed-offset exploratory statistics; the +2SE shift was not propagated through the crossing and is not an interval.
 
 | n | β | n·a√σ |
 |---:|---:|---:|
@@ -95,15 +111,15 @@ The bound passes 1/80 (log-linear interpolation between neighboring couplings) a
 | 6 | 2.353 | 1.86 |
 | 8 | 2.442 | 1.84 |
 
-**Reading.** For n = 4, 6 and 8 the seed κ(n) ≤ 1/80 fails whenever the short side is below about 1.85/√σ (the transverse sides are twice that). The three crossings agree within 3% although the lattice spacing halves. This is the necessary condition only.
+**Reading.** If the included-state energy upper bounds and multiplicities were independently certified, a value strictly above 1/80 would exclude the corresponding seed at that sampled coupling; a value at or below 1/80 would not decide. The present offsets are not energy upper bounds, so the archived output neither certifies nor excludes a seed. In particular, the sampled ranges are only n = 4: β = 2.00–2.30, n = 6: β = 2.25–2.40, and n = 8: β = 2.35–2.50; nothing here covers all β ≥ 2. The three central crossing values have range/mean = (1.890 − 1.839)/1.861666… ≈ 2.7395%. This descriptive spread is not a scaling-precision measurement: raw-data uncertainties, cross-ensemble correlations, scale systematics, fit-window bias, and the leading Nambu–Goto truncation were not propagated.
 
-### Predictions
+### Historical predictions: numerical comparison only
 
-1. **Holds.** The crossings lie in [1.7, 2.1] and agree within 3% (allowed: 15%); the couplings 2.208, 2.353, 2.442 are near the predicted 2.20, 2.33, 2.43.
-2. **Holds, without content.** At n = 4 the bound is 0.010 at β = 2.2 against the direct 0.177(100), and 0.150 at β = 2.3 against the direct 2.15(9). At β = 2.3 the bound is a factor of 14 below the direct value: three torelons and one glueball are a small part of the spectral sum there.
-3. **Holds where it is a test.** With Teper's string tensions (β = 2.2, 2.3, 2.4, 2.5) the ratio of aE_T to a²σL − π/(3L) is 1.07, 0.96, 0.98, 0.97, 0.995 and 1.00 (the first with the table value 0.467; `reduction.txt` used 0.469). At the other couplings no independent scale exists, so nothing is tested.
+1. The exploratory crossings lie in [1.7, 2.1], with couplings 2.208, 2.353, 2.442 near the historical expectations 2.20, 2.33, 2.43. This is not validated scaling or a seed prediction.
+2. At n = 4 the conditional offset value is 0.010 at β = 2.2 against the direct 0.177(100), and 0.150 at β = 2.3 against the direct 2.15(9). These compare different quantities; they do not bound the direct measurement or quantify the missing states.
+3. With independent Teper-scale inputs at available tabulated couplings, the historical ratios of aE_T to a²σL − π/(3L) are 1.07, 0.96, 0.98, 0.97, 0.995 and 1.00 (the first uses the table value 0.467; historical `reduction.txt` used 0.469). Interpolated or extrapolated couplings are not independent scale tests. These comparisons do not validate the dispersion or Nambu–Goto truncations.
 
-### The estimate with momentum states (labeled an estimate in the pre-registration)
+### The exploratory momentum-state model (labeled an estimate in the pre-registration)
 
 Adding the glueball states of nonzero momentum on the (2n)³ torus with the free lattice dispersion cosh E(p) = cosh m₀ + Σᵢ(1 − cos pᵢ) gives:
 
@@ -117,23 +133,25 @@ Adding the glueball states of nonzero momentum on the (2n)³ torus with the free
 | 8 | 2.35 | 2.53 | 0.0090 |
 | 8 | 2.40 | 2.12 | 0.019 |
 
-- At n = 4 and n = 6 the estimate stays above 1/80 over the whole measured range. At n = 8 it passes 1/80 at n·a√σ = 2.35 (β = 2.372); with the transverse momenta of the torelons added (not pre-registered) at 2.42.
-- So the estimate does **not** scale between n = 4 and n = 8. The reason is the counting, not the gap: the 8³ torus at β = 2.0 has 512 momentum states in a band that is narrow compared with am₀ ≈ 2.2, and each of them counts in the trace. The seed is a statement about the whole excited trace, and a mass gap alone does not bound it.
+- **Within the sampled outputs only**, the glueball-momentum model stays above 1/80 for n = 4 and n = 6. At n = 8 its conditional curve crosses 1/80 at n·a√σ = 2.35 (β = 2.372); adding transverse torelon momenta (not pre-registered) gives a heuristic crossing at 2.42. No crossing at n = 4 or 6 in these sampled ranges is not evidence of absence elsewhere, and the n = 8 crossing is not evidence that a seed exists.
+- The model does not exhibit a common crossing across n = 4, 6 and 8 in the sampled output. One visible feature is the counting: the 8³ torus at β = 2.0 has 512 momentum states in a band narrow compared with am₀ ≈ 2.2. This is a property of the heuristic truncated model, not a determination of the full trace or of the gap.
 - With the continuum dispersion E(p)² = m₀² + p² and m₀/√σ between 3.5 and 3.9, the same sum passes 1/80 at a short side of 2.27 to 2.16 in units of 1/√σ. The n = 8 value 2.35 is 4% to 9% above that.
 - At n = 4, β = 2.2 the estimate (0.150, or 0.204 with torelon momenta) agrees with the direct measurement 0.177(100). This is the only point where the two can be compared; at β = 2.3 the direct value 2.15(9) is far above any of these sums, at the deconfinement coupling of N_t = 4.
 - The truncated strong-coupling formula κ ≈ 2(12n²u^{2n²} + 24n³u^{4n}) gives 0.005 at n = 4, β = 2.0, a factor of 6 below the estimate: its glueball energy −4 log u = 3.35 is far above the measured am₀ = 2.16.
 
 ### What follows for the program
 
-- A seed at n = 4 or n = 6 is not available anywhere in the scaling window β ≥ 2.0; if it exists there it sits at stronger coupling. The numerical target for Conjecture "small short-side cost at a bounded physical scale" is n ≥ 8 with a short side of about 2.2 to 2.4 in units of 1/√σ (about one fermi, transverse sides two).
-- The quantity to control in a proof is the excited trace Σ e^{−nE} of the short-direction transfer operator on the (2n)³ torus, with its momentum multiplicities, not the gap.
-- Next measurement, if wanted: n = 16 (32³ × 16 at β ≈ 2.6 to 2.7) to test whether the estimated crossing settles near 2.2 to 2.3; and the 2++ channel, which this estimate leaves out.
+- The archived numerical output neither certifies nor excludes a seed at n = 4, 6 or 8. The former blanket statement for n = 4, 6 and all β ≥ 2.0 was outside both the certified mathematics and the sampled ranges. The heuristic n = 8 crossing is an exploratory model output, not a numerical target whose existence has been established.
+- For certified exclusion, the quantity to control is a justified lower sum over included distinct states in the excited trace Σ exp(−nE) of the short-direction transfer operator on the (2n)³ torus, not merely a fitted gap. Establishing F(min(s_low, 1)) as a bound requires the energy-upper-bound and multiplicity premises stated above. Certified existence instead needs an upper bound on κ(n), for example from an upper bound on the entire excited trace.
+- Production crossing uncertainties remain **not done**. A future analysis must recover the raw paired streams, document block alignment and autocorrelation choices, propagate the same-energy scale and energy estimates jointly, and separately report independent Teper-scale comparisons. `resample.py` implements that paired block-bootstrap route without inventing missing cross-ensemble correlations. No new ensemble was run for this correction.
 
 ### Practical note
 
-`glueball_fit` stops with a parse error on a stream whose last line is incomplete, which happens while `torelon_scan` is still writing or after it is killed. Drop the last line first.
+The current fitter rejects an incomplete final measurement rather than editing the input stream. Use only completed, preserved raw files; prepare derived equal-size blocking inputs separately when pooled replicas have unequal lengths.
 
 ## n = 16: pre-registration (2026-11-28, before any data of this run)
+
+**Interpretation after YM-O07.** The preregistration below is preserved as written. Its “lower bound” means the exploratory spectral statistic formed from periodic-time fit estimates and fixed statistical offsets. Only a certified lower bound strictly above 1/80 can exclude a seed. The thermal-contamination estimate and the expected exclusion at β = 2.70 are hypotheses of the preregistration. A crossing alone does not decide the fixed-physical-size conjecture. Any change in the fitter or uncertainty calculation should be recorded separately from the preregistered procedure.
 
 **Why.** The lower bound passed 1/80 at n·a√σ = 1.890, 1.856, 1.839 for n = 4, 6, 8, and the estimate with glueball momentum states passed it only at n = 8, at 2.35 (2.42 with torelon momenta). The statement that the seed can hold from a fixed physical short side on rests on three sizes within a factor of two. This run doubles n once more.
 

@@ -1,4 +1,4 @@
-//! Exact lattice gauge theory on periodic tori.
+//! Exact and numerical lattice gauge theory on periodic tori.
 //!
 //! The Z2 and geometry modules use integer arithmetic; the SU(2) modules use f64. Conventions follow the Wilson lattice
 //! gauge theory of `documents/mono-notes/topics/yang-mills-lattice.tex`: sites of

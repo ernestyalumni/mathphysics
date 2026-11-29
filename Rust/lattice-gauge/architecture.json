@@ -156,7 +156,7 @@
   {
     "filename": "glueball_rust.prompt",
     "filepath": "src/glueball.rs",
-    "description": "Zero-momentum 0++ glueball operators (APE-smeared spatial plaquettes) and correlators: the lattice mass gap",
+    "description": "Zero-momentum 0++ glueball operators (APE-smeared spatial plaquettes) and correlators for finite-volume spectroscopy",
     "reason": "Yang-Mills program task YM-N01 follow-on (lattice mass gap baseline); written by hand, prompt first",
     "dependencies": [
       "torus_rust.prompt",
@@ -235,7 +235,7 @@
     "filename": "glued_rust.prompt",
     "filepath": "src/glued.rs",
     "description": "Block-gluing estimator of the hypercubic defect (integration over a gluing parameter)",
-    "reason": "Yang-Mills program: test of the defect recurrence ym:conj:recurrence at n = 8; written by hand, prompt first",
+    "reason": "Yang-Mills program YM-F03: numerical block-gluing estimator for the hypercubic defect and the proved recurrence ym:thm:recurrence; written by hand, prompt first",
     "dependencies": [
       "torus_rust.prompt",
       "su2_rust.prompt",

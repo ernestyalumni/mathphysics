@@ -39,6 +39,43 @@ fn recurrence_and_asymptotics() {
 }
 
 #[test]
+fn absolute_wilson_partition_function_has_the_action_constant() {
+    let beta = 0.7;
+    let plaquettes = 3_u64;
+    let shifted = torus_log_z_2d(beta, plaquettes);
+    let absolute = shifted - beta * plaquettes as f64;
+
+    // Direct character-sum convention: Z_abs = exp(-beta V) sum_n b_n(beta)^V.
+    let character_sum: f64 = (1..=15)
+        .map(|n| (2.0 * bessel_i(n, beta) / beta).powi(plaquettes as i32)).sum();
+    let direct = -beta * plaquettes as f64 + character_sum.ln();
+    assert!((absolute - direct).abs() < 1e-12, "absolute={absolute}, direct={direct}");
+    assert_eq!(torus_log_z_2d(0.0, plaquettes) - 0.0 * plaquettes as f64, 0.0);
+
+    // The leading absolute derivative is -V, unlike the shifted character sum.
+    let h = 1e-4;
+    let log_z = |b| torus_log_z_2d(b, plaquettes) - b * plaquettes as f64;
+    let derivative = (log_z(h) - log_z(0.0)) / h;
+    assert!((derivative + plaquettes as f64).abs() < 0.0002);
+}
+
+#[test]
+fn twisted_torus_includes_half_integer_representations() {
+    let beta = 4.0;
+    let plaquettes = 4_i32;
+    let mut untwisted = 0.0;
+    let mut twisted = 0.0;
+    for n in 1..=31 {
+        let weight = (2.0 * bessel_i(n, beta) / beta).powi(plaquettes);
+        untwisted += weight;
+        twisted += if n % 2 == 0 { -weight } else { weight };
+    }
+    let expected = twisted / untwisted;
+    let actual = torus_twist_2d(beta, plaquettes as u64).0;
+    assert!((actual - expected).abs() < 1e-12, "actual={actual}, direct character sum={expected}");
+}
+
+#[test]
 fn two_dimensional_limits() {
     for &b in &[1e-3, 1e-2] {
         assert!(rel(plaquette_2d_infinite(b), b / 4.0) < 1e-4);

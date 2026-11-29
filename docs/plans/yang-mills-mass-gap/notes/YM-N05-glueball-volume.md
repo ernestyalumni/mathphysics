@@ -2,6 +2,8 @@
 
 Label: reviewed by Codex (YM-O05, `notes/YM-O05-codex-review-2026-11-22.md` §4–5: all eight fit outputs reproduced byte for byte); corrections applied 2026-11-23. The torelon section was added after that review and is unreviewed. It answers YM-O04 §3: fit windows chosen before the new runs, binned-jackknife covariance, correlated fits, volume varied. Code: `Rust/lattice-gauge/examples/glueball_cpu.rs` and `glueball_fit.rs`; the GPU streams come from `glueball_gpu`. Raw streams and fit outputs are kept privately (about 770 MB), not in the repository.
 
+**Archived-estimator correction (YM-O07, 2026-11-28).** Every number below was produced by the historical frozen-vector/frozen-inverse-covariance jackknife described under Method. The current fitter refits the variational vector at every outer deletion and independently at every double deletion used to re-estimate that deletion's covariance. It also requires equal pooled block sizes and positive-definite covariance matrices. Archived outputs have not been regenerated or relabeled with new uncertainties; the private raw streams were unavailable to this audit. Production reanalysis therefore remains unresolved, and the historical fit errors must not be presented as the new nested-jackknife estimator.
+
 ## Method
 
 - **Operators.** Zero-momentum spatial plaquettes after 0, 4, 8 and 16 APE steps (α = 0.5).
@@ -63,12 +65,14 @@ Earlier single streams with the same fit and 40 bins: at β = 2.3 on 10³×16, [
 
 No defect was measured in this scan, so it gives no statement about where a seed holds.
 
-What the chain does give is a necessary condition (YM-O05 §5):
+### Historical whole-defect condition
+
+The following is the earlier whole-defect argument, not the current transverse-torus short-side condition. It is retained for provenance (YM-O05 §5):
 - In the defect telescope at side n, take time as the first doubled direction. Its cost p carries weight 8, so 8p ≤ Δ(n).
 - The purity bound gives e^{−n m_box} ≤ e^p − 1, where m_box is the true first excitation of the transfer operator on the spatial torus of side n.
 - So a seed Δ(n) ≤ 1/7480 requires n · m_box ≥ −log(e^{1/59840} − 1) = 10.9994.
 
-A seed box must therefore be at least about eleven of its own correlation lengths wide.
+Within that historical whole-defect argument, a seed box must therefore be at least about eleven of its own correlation lengths wide. The current short-side condition instead uses the first excitation on the transverse torus of side 2n and the exact constant 5.068759099897536862… (about 5.07), derived in the manuscript.
 - A certified upper bound on m_box below 10.9994/n would exclude that n. Effective masses from finite-T fits are not such a certificate.
 - Passing the condition bounds neither the multiplicities nor the defect.
 - The scan does not test the conditional-gap chain, which is proved.

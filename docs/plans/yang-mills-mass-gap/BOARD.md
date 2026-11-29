@@ -2,7 +2,7 @@
 
 Status values: `ready` (can be claimed now), `blocked:<reason>`, `claimed`, `in-review`, `done`. The tracker thread is authoritative for who holds a claim; this file is the summary. Updated by the coordinator or strategist only.
 
-Last updated: 2026-11-16 (strategist, session 3). Local GPU model serving on the desktop is blocked: `notes/local-models.md` §3a.
+Last updated: 2026-11-28 for YM-O07/local:28. Codex completed the independent review of the YM-O07 working changes. Older rows are retained as history; the tracker thread remains authoritative. The historical local-GPU serving note is at `notes/local-models.md` §3a, not a current global capability statement.
 
 ## Wave 1 — ready now (reading and analysis; no installs, no code in the product crates)
 
@@ -80,7 +80,8 @@ Tracker items: YM-O01 = local:9, T01 = 10, T02 = 11, T05 = 12, G02 = 13.
 | [YM-N02](tasks/YM-N02.md) | Twist ratios on vortex containers | T3/T2 | blocked:G04; low priority (estimator ready: `examples/twist_z.rs`) |
 | [YM-N03](tasks/YM-N03.md) | Defect criterion in solvable models | T2 | SU(2) n = 2, 4 and U(1) n = 2, 4 measured; recurrence proved (YM-O03 §1); see `notes/YM-N03-defect-measurement.md` |
 | [YM-N04](tasks/YM-N04.md) | Z₂ monopole density at weak coupling | T2 | blocked:G04 (monopole tools in `Rust/lattice-gauge/src/monopole.rs`) |
-| [YM-N06](tasks/YM-N06.md) | Spectral lower bound on the short-side cost κ(n) from torelon and glueball energies, n = 4, 6, 8 | T2 | done 2026-11-28 (`notes/YM-N06-spectral-seed.md`): the lower bound passes 1/80 at a short side of 1.89, 1.86, 1.84 in units of 1/√σ for n = 4, 6, 8; with momentum states the estimate stays above 1/80 at n = 4 and 6 and passes it near 2.35 at n = 8; unreviewed. The mono-notes carry it (Section "The short-side cost as a sum over excited states"). n = 16 (32³ × 16, β = 2.55 to 2.70) pre-registered 2026-11-28 in the same note, running |
+| [YM-N06](tasks/YM-N06.md) | Conditional spectral-formula evaluation on the short-side cost κ(n), n = 4, 6, 8 | T2 | archived experiment complete; interpretation corrected under YM-O07. The fixed-`+2SE` central crossings 1.890, 1.856, 1.839 and momentum-model results are exploratory sampled-range statistics, not certified bounds, scaling uncertainties, or seed existence/nonexistence results. Production uncertainty requires the raw paired streams. The same note preserves the November 28 preregistration for n = 16 (32³ × 16, β = 2.55 to 2.70), recorded as running on master. |
+| [YM-O07](notes/YM-O07-audit-corrections.md) | Codex audit corrections: N06 interpretation, nested fitter, SU(2) characters, manuscript and provenance | T2 | **in-review**, local:28; implementation independently reviewed by Codex and rebased for integration. Synthetic validation and archived-fit replay are complete. Production reanalysis requires the paired streams. |
 | YM-R06, R07, W01, W02 | Literature and watch packets (wave 1b above) | T1–T2 | ready |
 
 

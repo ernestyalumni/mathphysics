@@ -259,7 +259,7 @@ Ernest, 2026-11-21: "we've gotta automate this, really can't rely upon me", then
   - **MISSING:** an informal conjunct has no Lean conjunct matching it (formalizer statements only; for the reference theorems, coverage is reported across the set).
   - **UNMATCHED:** an informal variable has no Lean counterpart.
   - **UNDECIDED:** fewer than 50 instances decided.
-  - **PASS:** none of the above. A note, **WEAKER**, records Lean hypotheses that hold where the informal ones fail.
+  - **PASS:** none of the above under the enumerated variable mappings and finite seeded instance search. It is not a proof of semantic equivalence, an exhaustive instance check, or a Lean kernel verification; undetected mutants below are explicit counterexamples to treating it as such. A note, **WEAKER**, records Lean hypotheses that hold where the informal ones fail.
 - **Hypothesis scan.** Each hypothesis of each informal statement is dropped in turn, and a counterexample is searched for. The result is compared with the hand list above: λ₂ > 0 is needed; `P(n) > 1/2` and `Δ < log 2` are not.
 - **Self-check of the informal statements.** Any instance satisfying an informal statement's hypotheses but not its conclusion is reported as an error in the statement (or in my predicate). For `casimir_su`, this tests `K(X,Y) = 2N tr(XY)` exactly on su(N), for N = 2–4, which none of the Lean theorems states.
 

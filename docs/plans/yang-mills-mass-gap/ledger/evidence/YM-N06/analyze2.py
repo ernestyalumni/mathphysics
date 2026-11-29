@@ -1,42 +1,116 @@
 #!/usr/bin/env python3
-"""YM-N06: crossings in physical units with the scale measured on the same lattices, and momentum-state estimates."""
-import json, math, itertools
+"""Exploratory YM-N06 crossing replay using same-energy-derived lattice scales.
+
+All inputs are archived central values and their printed fit errors.  No raw
+streams are read here, so no production uncertainty or cross-ensemble
+correlation is propagated.  The two-standard-error offset is not an upper
+confidence bound.  Momentum crossings are evaluations of a heuristic spectral
+model, never evidence for or against existence of a seed.
+"""
+import argparse
+import ast
+import itertools
+import json
+import math
 from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--reduction", type=Path, required=True, help="reduction-audit.json from analyze.py")
+parser.add_argument("--output-dir", type=Path, required=True, help="separate directory for crossings-audit.json")
+args = parser.parse_args()
 base = Path(__file__).resolve().parent
-rows = json.load(open(base / 'reduction.json'))
-F = lambda s: math.log((1 + s) ** 2 / (1 + s * s))
-ev = lambda x: eval(x) if isinstance(x, str) else x
-TH = 1 / 80
-def disp_sum(m, n, L, dims):
-    """sum over lattice momenta in `dims` directions of exp(-n E(p)), cosh E = cosh m + sum (1 - cos p_i)."""
-    tot = 0.0
-    for k in itertools.product(range(L), repeat=dims):
-        c = math.cosh(m) + sum(1 - math.cos(2 * math.pi * ki / L) for ki in k)
-        tot += math.exp(-n * math.acosh(c))
-    return tot
+resolved_output = args.output_dir.resolve()
+if resolved_output == base or base in resolved_output.parents:
+    parser.error("--output-dir must be separate from the archived evidence directory")
+args.output_dir.mkdir(parents=True, exist_ok=True)
+out_path = args.output_dir / "crossings-audit.json"
+if out_path.exists():
+    parser.error(f"refusing to overwrite {out_path}")
+rows = json.loads(args.reduction.read_text())
+required = {"s_plus2se", "F_plus2se_conditional"}
+if any(not required.issubset(row) for row in rows):
+    parser.error("the input lacks corrected offset labels; run the current analyze.py first")
+
+def F(s):
+    return math.log((1 + s) ** 2 / (1 + s * s))
+
+
+def value(pair):
+    return ast.literal_eval(pair) if isinstance(pair, str) else pair  # legacy archived tuple representation only
+
+
+THRESHOLD = 1 / 80
+
+
+def disp_sum(mass, n, L, dims):
+    """Sum exp(-n E(p)) over lattice momenta, with cosh E=cosh m+sum(1-cos p_i)."""
+    total = 0.0
+    for momenta in itertools.product(range(L), repeat=dims):
+        cosh_energy = math.cosh(mass) + sum(1 - math.cos(2 * math.pi * k / L) for k in momenta)
+        total += math.exp(-n * math.acosh(cosh_energy))
+    return total
+
+
 out = []
-for r in rows:
-    n, L = r['n'], r['L']
-    ET, m0 = ev(r['ET']), ev(r['m0'])
-    sig = (ET[0] + math.pi / (3 * L)) / L          # leading Nambu-Goto, from our own torelon energy
-    x = n * math.sqrt(sig)
-    s0 = 3 * math.exp(-n * (ET[0] + 2 * ET[1])) + math.exp(-n * (m0[0] + 2 * m0[1]))
-    sg = 3 * math.exp(-n * ET[0]) + disp_sum(m0[0], n, L, 3)              # pre-registered estimate
-    sgt = 3 * disp_sum(ET[0], n, L, 2) + disp_sum(m0[0], n, L, 3)         # exploratory: torelon transverse momenta too
-    out.append(dict(n=n, beta=r['beta'], x=x, asig=math.sqrt(sig), bound=F(min(s0, 1)), est=F(min(sg, 1)), est2=F(min(sgt, 1)), nET=n * ET[0], nm=n * m0[0]))
-print('n beta  a*sqrt(sigma)_own  n*a*sqrt(sigma)  n*E_T  n*m0  bound  est(glueball momenta)  est2(+torelon momenta)')
-for o in out: print(f"{o['n']} {o['beta']:.2f}  {o['asig']:.4f}  {o['x']:.3f}  {o['nET']:.2f}  {o['nm']:.2f}  {o['bound']:.5f}  {o['est']:.5f}  {o['est2']:.5f}")
+for row in rows:
+    n, L = row["n"], row["L"]
+    ET, m0 = value(row["ET"]), value(row["m0"])
+    # Leading Nambu-Goto inversion from the same measured torelon energy.
+    # This is not an independent Teper-scale comparison.
+    sigma = (ET[0] + math.pi / (3 * L)) / L
+    x = n * math.sqrt(sigma)
+    s_plus = row["s_plus2se"]
+    glueball_momenta = 3 * math.exp(-n * ET[0]) + disp_sum(m0[0], n, L, 3)
+    all_momenta = 3 * disp_sum(ET[0], n, L, 2) + disp_sum(m0[0], n, L, 3)
+    out.append(dict(
+        n=n, beta=row["beta"], x=x, asig=math.sqrt(sigma),
+        F_plus2se_conditional=F(min(s_plus, 1)),
+        F_glueball_momentum_model=F(min(glueball_momenta, 1)),
+        F_transverse_momentum_model=F(min(all_momenta, 1)),
+        nET=n * ET[0], nm=n * m0[0],
+    ))
+
+print("n beta  a*sqrt(sigma)_same-energy  n*a*sqrt(sigma)  n*E_T  n*m0  conditional_F(+2SE)  F(glueball-momentum model)  F(+torelon-momentum model)")
+print("Exploratory central-value replay only: no production uncertainty, certified energy upper bound, or seed-existence inference.")
+for item in out:
+    print(f"{item['n']} {item['beta']:.2f}  {item['asig']:.4f}  {item['x']:.3f}  {item['nET']:.2f}  {item['nm']:.2f}  "
+          f"{item['F_plus2se_conditional']:.5f}  {item['F_glueball_momentum_model']:.5f}  {item['F_transverse_momentum_model']:.5f}")
+
+
 def crossing(n, key):
-    pts = sorted([(o['x'], o[key], o['beta']) for o in out if o['n'] == n])
-    for (x1, v1, b1), (x2, v2, b2) in zip(pts, pts[1:]):
-        if (v1 - TH) * (v2 - TH) <= 0:
-            t = (math.log(TH) - math.log(v1)) / (math.log(v2) - math.log(v1))
-            return x1 + t * (x2 - x1), b1 + t * (b2 - b1)
+    """First log-linear crossing in the sampled range, or None (not nonexistence)."""
+    points = sorted(
+        ((item["x"], item[key], item["beta"]) for item in out if item["n"] == n),
+        key=lambda point: point[2],
+    )
+    for (x1, v1, b1), (x2, v2, b2) in zip(points, points[1:]):
+        if v1 <= 0 or v2 <= 0:
+            continue
+        if v1 == THRESHOLD:
+            return x1, b1
+        if v2 == THRESHOLD:
+            return x2, b2
+        if (v1 - THRESHOLD) * (v2 - THRESHOLD) < 0:
+            fraction = (math.log(THRESHOLD) - math.log(v1)) / (math.log(v2) - math.log(v1))
+            return x1 + fraction * (x2 - x1), b1 + fraction * (b2 - b1)
     return None
-print('\ncrossing of 1/80 (log-linear interpolation between neighboring couplings): n  x=n*a*sqrt(sigma)  beta')
-res = {}
-for key in ('bound', 'est', 'est2'):
+
+
+print("\nSampled-range crossings of 1/80 (log-linear interpolation): n  x=n*a*sqrt(sigma)_same-energy  beta")
+results = {}
+for key in ("F_plus2se_conditional", "F_glueball_momentum_model", "F_transverse_momentum_model"):
     for n in (4, 6, 8):
-        c = crossing(n, key); res[(key, n)] = c
-        print(key, n, 'none' if not c else f'{c[0]:.3f}  {c[1]:.3f}')
-json.dump({f'{k[0]}-{k[1]}': v for k, v in res.items()}, open(base / 'crossings.json', 'w'), indent=1)
+        found = crossing(n, key)
+        results[f"{key}-{n}"] = found
+        print(key, n, "none in sampled range" if not found else f"{found[0]:.3f}  {found[1]:.3f}")
+
+payload = {
+    "status": "exploratory central-value replay; not a certified bound and not production uncertainty",
+    "scale": "leading Nambu-Goto inversion of the same measured torelon energy; independent of Teper-scale inputs only in provenance, not statistically",
+    "uncertainty": "not propagated in this replay; use resample.py with paired raw blocks and only independently justified cross-ensemble alignment groups",
+    "crossing_interpretation": "a sampled-range heuristic crossing only; neither seed existence nor nonexistence follows",
+    "crossings": results,
+}
+with out_path.open("x") as stream:
+    stream.write(json.dumps(payload, indent=1) + "\n")
+print(f"\nwrote new replay: {out_path}")

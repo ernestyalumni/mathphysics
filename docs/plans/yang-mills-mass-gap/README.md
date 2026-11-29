@@ -21,6 +21,7 @@ Original request, verbatim: [request.txt](request.txt). Amendment of 2026-11-15:
 | 0 | [HANDOFF.md](HANDOFF.md) | Current state and next actions. Always current. |
 | 0a | [SOURCES.md](SOURCES.md) | The five source repositories, their pins, which task needs which, how to clone them, Lean in Docker. |
 | 0b | `documents/mono-notes/topics/yang-mills-lattice.tex` (Section "Lattice Yang–Mills theory" of `master.pdf`) | The mathematics: definitions, derivations, the theorem, the mass-gap reduction with proofs, conjectures, and a map to Lean declarations. |
+| 0c | [YM-O07 audit corrections](notes/YM-O07-audit-corrections.md) | Correction and independent review receipt: conditional N06 interpretation, nested fitter, SU(2) character sectors/action convention, exact short-side condition, tests, external build artifacts, and unresolved production uncertainty. |
 | 1 | [01-WHAT-OPENAI-PROVED.md](01-WHAT-OPENAI-PROVED.md) | The theorem, the proof architecture, the non-claims, where each piece lives in the four source repos. |
 | 2 | [02-MILLENNIUM-PRIZE-STATUS.md](02-MILLENNIUM-PRIZE-STATUS.md) | Answer to "is this half the prize?" and what a prize-grade result needs. |
 | 3 | [03-MASS-GAP-STRATEGY.md](03-MASS-GAP-STRATEGY.md) | The research plan: target statements, routes, ranking, kill criteria. |

@@ -957,9 +957,7 @@ For every compact $G\subset U(m)$, $\beta\ge0$ and $n\ge1$,
 \end{equation}
 \end{theorem}
 The rectangle induction extends the two-direction rectangle identity of
-\cite{OpenAIO4Sharp2026} to the four directions of the hypercube; it was
-first written out, for the whole defect, in an independent review of these
-notes.
+\cite{OpenAIO4Sharp2026} to the four directions of the hypercube.
 \begin{proof}
 Write $\kappa=\kappa_\beta(n)$. Call $(i,x)$ \emph{short} if $x_i=n$ and every
 other side of $x$ is $2n$ or $4n$. We show: if $(i,x)$ is short and exactly
@@ -1110,12 +1108,12 @@ by the stipulated physical-size bound, not by leading-logarithm scaling alone. T
  time slice, acting by multiplication, the centered time correlation is
  \begin{equation}\label{ym:finite-correlation}
   C_k(t)=\Big\langle A\Omega_k,\Big(\frac{\mathsf T}{\lambda_1}\Big)^tA\Omega_k
-  \Big\rangle-\langle\Omega_k,A\Omega_k\rangle^2
+  \Big\rangle-|\langle\Omega_k,A\Omega_k\rangle|^2
   =\sum_{j\ge2}\Big(\frac{\lambda_j}{\lambda_1}\Big)^t
   \big|\langle\psi_j,A\Omega_k\rangle\big|^2,
  \end{equation}
- where the $j=1$ term of the expansion of $A\Omega_k$ cancels the subtracted
- square. Each ratio is at most $r_k$ and
+ where the absolute square cancels the vacuum term for complex $A$. Each ratio
+ is at most $r_k$ and
  $\sum_j|\langle\psi_j,A\Omega_k\rangle|^2=\|A\Omega_k\|^2\le\|A\|^2$, so
  \begin{equation}\label{ym:finite-correlation-bound}
   0\le C_k(t)\le\|A\|^2\,r_k^{\,t}\le\|A\|^2\,2^{-t/n}
@@ -1397,8 +1395,20 @@ Simpson integration on a grid of step $0.1$ in $\beta$ and jackknife errors.
 The quoted statistical errors do not bound integration bias from the finite grid.
 
 \paragraph{Check in two dimensions.} For $SU(2)$ on a two-dimensional torus with
-$V$ plaquettes, $Z=\sum_{j}\big(\frac{2I_{2j+1}(\beta)}{\beta}\big)^V$, normalized
-as in Eq.~\eqref{ym:num-integration}. The square defect
+$V$ plaquettes, the partition function with the extensive action constant removed is
+\begin{equation}\label{ym:num-2d-characters}
+ Z_{\rm shifted}=\sum_{j=0,1/2,1,\ldots}
+ \Big(\frac{2I_{2j+1}(\beta)}{\beta}\Big)^V
+ =\sum_{n=1}^{\infty}\Big(\frac{2I_n(\beta)}{\beta}\Big)^V,
+ \qquad n=2j+1.
+\end{equation}
+Thus every positive integer $n$ occurs, including the even $n$ associated with
+half-integer spin. For the absolute partition function with the Wilson action of
+Eq.~\eqref{ym:wilson-partition},
+\begin{equation}\label{ym:num-2d-action-constant}
+ Z_{\rm abs}=e^{-\beta V}Z_{\rm shifted}.
+\end{equation}
+This common factor cancels from the equal-coupling square defect. The square defect
 $4\log Z(n,n)-\log Z(2n,2n)$ at $n=2$:
 \begin{center}
 \begin{tabular}{cccccc}
@@ -1509,8 +1519,12 @@ links. With $C_{ij}(t)=\langle O_i(t_0)O_j(t_0+t)\rangle-\langle O_i\rangle
 \langle O_j\rangle$, let $v$ be the eigenvector of $C(1)v=\lambda C(0)v$ with
 the largest $\lambda$, and $c(t)=v^{\mathsf T}C(t)v$. A one-state fit
 $c(t)=A\big(e^{-mt}+e^{-m(T-t)}\big)$ is made over each window, with the
-jackknife covariance. The window $[2,5]$ is used if its $\chi^2$ per degree of
-freedom is below $2$, otherwise $[3,6]$ under the same condition. At $\beta=2.5$
+jackknife covariance. For the archived numbers below, the variational vector
+and inverse covariance were held fixed across deletions. A fully nested
+analysis instead re-estimates both on every deletion; no regenerated
+uncertainties are claimed here. The window $[2,5]$ is used if its $\chi^2$
+per degree of freedom is below $2$, otherwise $[3,6]$ under the same
+condition. At $\beta=2.5$
 (and the reference values of \cite{Teper1998}, Table~10):
 \begin{center}
 \begin{tabular}{cccc}
@@ -1602,7 +1616,7 @@ Eq.~\eqref{ym:num-F}. With $y=e^{1/80}-1$,
 \begin{align}
  &\frac{(1+s)^2}{1+s^2}=1+y\iff 1+2s+s^2=1+s^2+y+ys^2
  \iff ys^2-2s+y=0,\notag\\
- &s_*=\frac{1-\sqrt{1-y^2}}{y}=0.0062895,\label{ym:num-threshold}
+ &s_*=\frac{1-\sqrt{1-y^2}}{y}=\frac{y}{1+\sqrt{1-y^2}}\approx0.00628947,\label{ym:num-threshold}
 \end{align}
 the root in $[0,1]$, and $F(s_n)\le\frac1{80}$ is $s_n\le s_*$. One term of
 $s_n$ is $e^{-n\mathsf m(2n)}$, with $\mathsf m(2n)$ the transfer gap of
@@ -1610,11 +1624,11 @@ Eq.~\eqref{ym:transfer-gap} on that torus. Hence
 \begin{equation}\label{ym:num-necessary}
  \kappa_\beta(n)\le\frac1{80}\quad\Longrightarrow\quad s_n\le s_*
  \quad\Longrightarrow\quad
- n\,\mathsf m(2n)\ \ge\ \log\frac{1}{s_*}=5.0689 :
+ n\,\mathsf m(2n)\ \ge\ K_*:=\log\frac{1}{s_*}\approx5.06888 .
 \end{equation}
-the short side of a seed box is at least about five correlation lengths of
+The short side of a seed box is at least about $5.07$ correlation lengths of
 its transverse torus. Three states of one energy $E$ need
-$3e^{-nE}\le s_*$, that is $nE\ge\log\frac{3}{s_*}=6.1675$. A gap alone does
+$3e^{-nE}\le s_*$, that is $nE\ge\log\frac{3}{s_*}\approx6.16749$. A gap alone does
 not bound the sum from above. It enters through
 \begin{equation}\label{ym:num-gap-and-trace}
  e^{-n\mathsf m}\ \le\ s_n=\sum_{j\ge2}
@@ -1622,9 +1636,9 @@ not bound the sum from above. It enters through
  \ \le\ e^{-(n-1)\mathsf m}\,s_1,\qquad
  s_1=\frac{\operatorname{Tr}\mathsf T}{\lambda_1}-1,
 \end{equation}
-and $s_1$ counts every excited state of the torus. A certified upper bound on
-$\mathsf m(2n)$ below $\frac{5.0689}{n}$ would exclude that $n$; effective
-masses from finite fits are not such a certificate.
+where $s_1$ includes every excited state with its one-step spectral weight.
+A certified upper bound on $\mathsf m(2n)$ below $\frac{K_*}{n}$ would exclude a
+seed at that $n$.
 
 \paragraph{Direct integration.} For the boxes $b=(n,2n,2n,2n)$ and
 $(2n,2n,2n,2n)$ of Eq.~\eqref{ym:short-cost},
@@ -1647,26 +1661,31 @@ nine times $\eta_*=0.0125$, and at $n=8$ the same error needs $16$ times the
 updates. The integration resolves the growth of the cost between $\beta=2.2$
 and $2.3$, the coupling of the $N_t=4$ thermal transition, and not a seed.
 
-\paragraph{Torelons and the scalar glueball.} The spectral sum of
-Eq.~\eqref{ym:num-kappa-trace} is bounded from below by the states whose
-energies are measured in Section~\ref{ym:num-glueball}: the three torelons of
-the spatial torus of side $2n$, one for each direction, of energy $E_T(2n)$,
-and the scalar glueball at zero momentum, of energy $m_0(2n)$,
+\paragraph{Torelons and the scalar glueball.} For three distinct torelon
+states of energy $E_T(2n)$ and a scalar glueball of energy $m_0(2n)$, certified
+upper bounds $U_T\ge E_T(2n)$ and $U_0\ge m_0(2n)$ would give
 \begin{equation}\label{ym:num-slow}
- s_n\ \ge\ s_{\rm low}=3\,e^{-nE_T(2n)}+e^{-n\,m_0(2n)} .
+ s_n\ \ge\ s_{\rm low}=3\,e^{-nU_T}+e^{-nU_0} .
 \end{equation}
-The lattices are $(2n)^3\times16$ with time along the long axis and the
-operators of Section~\ref{ym:num-glueball}. If the projected correlator is
-$c(t)=\sum_kA_ke^{-E_kt}$ with $A_k\ge0$, then
+The lattices used to estimate these energies are $(2n)^3\times16$.
+For a vacuum correlator of the form $c(t)=\sum_k A_k e^{-E_kt}$ with
+$A_k\ge0$, the ratio is a weighted mean of the factors $e^{-E_k}$, so
 \begin{equation}\label{ym:num-effective-mass}
  \frac{c(2)}{c(1)}=\frac{\sum_k\big(A_ke^{-E_k}\big)e^{-E_k}}
  {\sum_kA_ke^{-E_k}}\ \le\ e^{-E_{\min}},\qquad
- -\log\frac{c(2)}{c(1)}\ \ge\ E_{\min},
+ -\log\frac{c(2)}{c(1)}\ \ge\ E_{\min}.
 \end{equation}
-a weighted mean of the factors $e^{-E_k}$; the periodic images
-$A_ke^{-E_k(16-t)}$ change this by less than the statistical error at the
-energies below. Each energy in the table is this effective mass, and
-$s_{\rm low}$ is evaluated with each energy raised by two jackknife errors.
+The bound does not carry over to periodic time. For example,
+$c(t)=e^{-Et}+e^{-E(16-t)}$ at $E=0.2$ gives
+$-\log[c(2)/c(1)]\approx0.17220<E$. The archived analysis uses periodic
+effective masses $\widehat E_T$, $\widehat m_0$ and their jackknife errors
+$\delta E_T$, $\delta m_0$ to form the exploratory statistic
+\begin{equation}\label{ym:num-soff}
+ s_{\rm off}=3e^{-n(\widehat E_T+2\delta E_T)}
+              +e^{-n(\widehat m_0+2\delta m_0)}.
+\end{equation}
+The offsets quantify a shift of the input estimates without certifying
+upper bounds on the energies.
 The physical scale is taken from the torelon on the same lattice, by solving
 $E_T(L)=\sigma L-\frac{\pi}{3L}$ for $\sigma$ at $L=2n$:
 \begin{equation}\label{ym:num-own-scale}
@@ -1677,8 +1696,8 @@ Where \cite{Teper1998}, Table~10, has a value, the two agree: $a\sqrt\sigma=
 $0.1881(28)$ at $\beta=2.3$, $2.4$, $2.5$.
 \begin{center}
 \begin{tabular}{cccccccc}
-$n$ & $\beta$ & measurements & $aE_T(2n)$ & $am_0(2n)$ & $s_{\rm low}$ &
- $F(s_{\rm low})$ & $n\,a\sqrt\sigma$\\\hline
+$n$ & $\beta$ & measurements & $aE_T(2n)$ & $am_0(2n)$ & $s_{\rm off}$ &
+ $F(\min(s_{\rm off},1))$ & $n\,a\sqrt\sigma$\\\hline
 4 & 2.00 & $1.6\times10^6$ & 3.85(49) & 2.161(16) & 0.00016 & 0.0003 & 2.82\\
 4 & 2.05 & $1.6\times10^6$ & 3.55(19) & 2.009(13) & 0.00029 & 0.0006 & 2.71\\
 4 & 2.10 & $1.6\times10^6$ & 2.668(38) & 1.849(9) & 0.00062 & 0.0012 & 2.37\\
@@ -1696,8 +1715,8 @@ $n$ & $\beta$ & measurements & $aE_T(2n)$ & $am_0(2n)$ & $s_{\rm low}$ &
 8 & 2.50 & $1.1\times10^5$ & 0.500(2) & 0.769(3) & 0.05525 & 0.1045 & 1.50
 \end{tabular}
 \end{center}
-Interpolating $\log F(s_{\rm low})$ linearly in $n\,a\sqrt\sigma$ between
-neighboring couplings, $F(s_{\rm low})=\frac1{80}$ at
+Interpolating $\log F(\min(s_{\rm off},1))$ between neighboring sampled
+couplings and interpolating the derived scale at the same fraction, $F(\min(s_{\rm off},1))=\frac1{80}$ at
 \begin{center}
 \begin{tabular}{cccc}
 $n$ & 4 & 6 & 8\\\hline
@@ -1705,16 +1724,16 @@ $\beta$ & 2.208 & 2.353 & 2.442\\
 $n\,a\sqrt\sigma$ & 1.89 & 1.86 & 1.84
 \end{tabular}
 \end{center}
-By Eq.~\eqref{ym:num-lower}, at these three sizes
-$\kappa_\beta(n)>\frac1{80}$ whenever the short side $an$ is below about
-$\frac{1.85}{\sqrt\sigma}$. The three values agree within $3\%$ while the
-lattice spacing halves. This is the necessary direction only: the states
-left out of Eq.~\eqref{ym:num-slow} raise $s_n$.
+These are crossings of a statistic. A seed would be excluded at a sampled
+coupling if a certified lower bound from Eq.~\eqref{ym:num-lower} exceeded
+$\frac1{80}$. The table supplies neither certified energy upper bounds nor
+crossing uncertainties. The $3\%$ spread describes central crossing values
+with a scale derived from the same torelon data.
 
 \paragraph{Momentum states.} A glueball of momentum
-$\mathbf p=\frac{2\pi}{2n}\mathbf k$, $\mathbf k\in\{0,\dots,2n-1\}^3$, is
-another eigenstate of $\mathsf T$ and another term of $s_n$. Assume the free
-lattice dispersion relation for its energy,
+$\mathbf p=\frac{2\pi}{2n}\mathbf k$, $\mathbf k\in\{0,\dots,2n-1\}^3$,
+adds one term per momentum in the exploratory model. The model assumes the
+free lattice dispersion relation,
 \begin{align}
  \cosh E(\mathbf p)&=\cosh m_0+\sum_{i=1}^3\big(1-\cos p_i\big),
  \label{ym:num-dispersion}\\
@@ -1737,10 +1756,10 @@ at $n=8$, $\beta=2.35$.
 $n$, $\beta$ & 4, 2.00 & 4, 2.10 & 4, 2.20 & 6, 2.25 & 6, 2.30 & 8, 2.35 &
  8, 2.40\\\hline
 $n\,a\sqrt\sigma$ & 2.82 & 2.37 & 1.93 & 2.56 & 2.19 & 2.53 & 2.12\\
-$F(s_{\rm est})$ & 0.029 & 0.066 & 0.150 & 0.020 & 0.036 & 0.0090 & 0.019
+$F(\min(s_{\rm est},1))$ & 0.029 & 0.066 & 0.150 & 0.020 & 0.036 & 0.0090 & 0.019
 \end{tabular}
 \end{center}
-At $n=4$ and $n=6$, $F(s_{\rm est})>\frac1{80}$ at every measured coupling.
+At $n=4$ and $n=6$, $F(\min(s_{\rm est},1))>\frac1{80}$ at every measured coupling.
 At $n=8$ it equals $\frac1{80}$ at $n\,a\sqrt\sigma=2.35$ ($\beta=2.372$), and
 at $2.42$ when the two transverse momenta of each torelon are summed in the
 same way. With the continuum relation $E(\mathbf p)^2=m_0^2+\mathbf p^2$ and
@@ -1753,14 +1772,12 @@ Eq.~\eqref{ym:num-strong-coupling-short} gives $0.005$ at $n=4$, $\beta=2.0$,
 a sixth of the estimate: its glueball energy $-4\log u=3.35$ is far above the
 measured $2.161$.
 
-The estimate does not scale between $n=4$ and $n=8$, although the bound from
-four states does. On a coarse lattice the momentum states fill a band that is
-narrow compared with $m_0$, and each counts in the trace. For
-Conjecture~\ref{ym:conj:defect} these numbers point to $n\ge8$ with a short side
-$an$ of about $\frac{2.2}{\sqrt\sigma}$ to $\frac{2.4}{\sqrt\sigma}$ and
-transverse sides twice that, and the quantity an argument must bound is
-$s_n$ of Eq.~\eqref{ym:num-kappa-trace}, not the gap. The $2^{++}$ states and
-the sectors with two or three units of flux are in neither sum.
+The momentum-state model has no observed threshold crossing at $n=4$ or
+$n=6$ over their sampled couplings. Its $n=8$ crossings reflect the assumed
+dispersion relation and the included states. The $2^{++}$ states and the
+sectors with two or three units of flux are absent from both sums. To certify
+a seed, one needs an upper bound on $\kappa_\beta(n)$, which can be obtained
+from an upper bound on the entire excited trace in Eq.~\eqref{ym:num-kappa-trace}.
 
 \subsection{Topology of center vortices and monopoles}\label{ym:num-topology}
 \paragraph{Vortex sheets.} After direct maximal center gauge

@@ -2,9 +2,22 @@
 
 **Branches (2026-11-25).** `master` is the one gold version; all earlier program branches are merged or superseded and deleted. Work in worktrees as usual; work is gathered into `master` from time to time, when Ernest asks. Rules: [06-AGENT-PROTOCOL.md](06-AGENT-PROTOCOL.md) §4. Branch names in the log below are history.
 
-Last updated: 2026-11-16 UTC, Codex follow-up and strategist sessions 4–6 (see the log). At the time of the follow-up, the shared checkout was `master` at 16e44a3 with uncommitted published copies; follow-up sources were on `ym/YM-O02-codex-b7f4`. The program branch `feat/yang-mills-mass-gap-program` subsequently incorporated that branch through 38f0423 and the strategist's launcher fix. One read-only research/review subagent ran at Ernest's request. The Mac daily source collector was scheduled; it does not launch a model.
+Last updated: 2026-11-28 UTC, YM-O07 audit corrections and independent Codex review. The older session summaries below are retained as history, not as the current capability inventory.
 
-## Session 3 (2026-11-15/16): local models — read `notes/local-models.md`
+## Current state (2026-11-28, YM-O07/local:28)
+
+- **Review state.** Codex completed independent review and resolved the overlap with the spectral section added on master. The correction branch is ready for fast-forward integration. The implementation report is `notes/YM-O07-audit-corrections.md`.
+- **Numerical interpretation.** YM-N06 now separates its valid conditional spectral inequality from uncertified finite-period effective masses and statistical `+2SE` offsets. All archived crossings are exploratory central-value analyses over their sampled coupling ranges. They neither establish nor exclude seeds, and production crossing uncertainty remains unresolved without the raw paired streams and justified correlation/block information. A reusable paired block-bootstrap route exists and has synthetic validation only.
+- **Manuscript corrections.** The transverse-torus short-side condition uses the sharp trace threshold and approximately `5.07` correlation lengths; `10.9994` is retained only for the different historical whole-defect argument. Complex-observable centering subtracts an absolute square. The two-dimensional SU(2) character formula states `Z_abs = exp(-βV) Z_shifted` and includes every positive `n = 2j+1`.
+- **Current lattice tooling.** The crate now contains exact torus/Z₂/spectral tools, Philox random numbers, SU(2) character/update/Wilson modules, U(1), statistics, glueball operators, monopole/vortex/instanton topology, block gluing, and an optional CUDA path. These capabilities supersede the historical “No SU(2) code, no Monte Carlo, no CUDA” line below. Fourteen source units are registered in the manual prompt-first PDD graph; no prompt regeneration is claimed. See `Rust/lattice-gauge/README.md` and `PDD.md` there.
+- **Fitter and validation.** The current standalone glueball fitter uses nested refitting of both variational vectors and covariances and rejects invalid fits/covariances. It marks bad diagnostics/windows unavailable without discarding valid earlier output, and errors if no window is valid. The focused fitter suite passes seven tests and the character suite five; the reviewer-supplied periodic NumPy/SciPy fixture matched at printed precision and its per-operator constant-shifted fixture gave byte-identical analysis output before the final diagnostic/window-validation changes. Synthetic N06 resampling validation passes. Codex reran the final fitter, archive replay, and bootstrap checks and verified both PDF hashes and all build input hashes. See the YM-O07 report for details.
+- **Preserved provenance.** Archived fits, measurements and printed outputs were not overwritten or regenerated. N05's historical frozen-vector/frozen-inverse-covariance errors remain labeled as such. Generated replay, test and PDF artifacts are outside Git.
+
+### Historical follow-up context (2026-11-16)
+
+At the time of the follow-up, the shared checkout was `master` at 16e44a3 with uncommitted published copies; follow-up sources were on `ym/YM-O02-codex-b7f4`. The program branch `feat/yang-mills-mass-gap-program` subsequently incorporated that branch through 38f0423 and the strategist's launcher fix. One read-only research/review subagent ran at Ernest's request. The Mac daily source collector was scheduled; it does not launch a model.
+
+## Historical session 3 (2026-11-15/16): local models — read `notes/local-models.md`
 
 - **GPU containers on the desktop:** `nvidia-container-toolkit` was purged on 2026-11-11, so claw-work's launcher and every other GPU container fail. Ernest must reinstall it (sudo). **Workaround that works today, no sudo:** `bin/ym-local-llm start <model> <alias> <context>` passes the RTX 3060 into the llama.cpp container by hand and serves `http://127.0.0.1:8081/v1`.
 - **Probe with known answers** of the three 9B profiles (`ledger/evidence/local-model-probe/probe.py`; results in the note, sections 4 and 4a). All three read a whole 20-page paper and answer factual questions correctly in about 20 seconds, catch one-line errors, and never flagged a correct proof. All miscalculate. Only Qwen3.8 distill Q5 sometimes caught a multi-step bookkeeping error.
@@ -22,7 +35,7 @@ Last updated: 2026-11-16 UTC, Codex follow-up and strategist sessions 4–6 (see
 4. Harnesses: Pi, Hermes Agent, Codex, Claude Code, Grok Build; local Qwen3.5 models when he is away (`06` §12, `prompts/launch.md`).
 5. Direction: win with new tools (Rust symbolic and exact computation), do not rely completely on Lean (`03` §11, `05` §"Tools as the discovery loop").
 
-## State
+## Historical state at session 2 (superseded by the current-state inventory above)
 
 **Done in session 2**
 
@@ -49,7 +62,7 @@ Last updated: 2026-11-16 UTC, Codex follow-up and strategist sessions 4–6 (see
 - Nothing contributed upstream.
 - The strategist has still **not** read: N1 beyond §2's start, N2 beyond §1 (its Eq. (1.6) and the claims around it are quoted from §1), N3, the unit outlines, or the classical lattice literature. The statement that the Wilson transfer operator is nonnegative in the form used by Prop. `ym:prop:defect` is a hypothesis in the notes, not something we established.
 
-## Next actions, in order
+## Historical next actions from session 2, in order
 
 1. **Reviews first.** Give YM-G02 (the new proofs) to a T3 model of a different family with a red-team instruction; give the three Rust units and YM-O01 to T2 reviewers. Tracker items 9–13.
 2. **Wave 1** reading packets (items 1–8), strongest model on YM-R01, two families on YM-A03.

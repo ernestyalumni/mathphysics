@@ -1,10 +1,13 @@
 //! Modified Bessel functions and the SU(2) character expansion of the Wilson weight.
 //!
-//! Convention: action S = beta sum_p (1 - a0(U_p)) with a0 = (1/2) tr U, so the plaquette weight is
-//! exp(beta a0(U)) up to a constant. Its character expansion is
+//! Convention: action S = beta sum_p (1 - a0(U_p)) with a0 = (1/2) tr U.  Thus the absolute
+//! Wilson partition function includes exp(-beta V): Z_abs = exp(-beta V) Z_shifted, where
+//! Z_shifted uses the plaquette weight exp(beta a0(U)).  Its character expansion is
 //!     exp(beta a0(U)) = sum_j c_j(beta) chi_j(U),   c_j = (2j+1) 2 I_{2j+1}(beta) / beta,
 //! j = 0, 1/2, 1, ... . On a closed surface of Euler characteristic chi with V plaquettes,
-//! integrating every link gives Z = sum_j (2j+1)^chi (c_j/(2j+1))^V; for the torus chi = 0.
+//! integrating every link gives Z_shifted = sum_j (2j+1)^chi (c_j/(2j+1))^V; for the torus chi = 0.
+//! The public functions below return the shifted convention.  At beta=0, Z_abs=Z_shifted=1.
+//! For square defects the constant cancels because 4 V(n) = V(2n).
 
 /// e^{-x} I_n(x) for integer n >= 0 and 0 <= x <= 600, by the power series
 /// sum_k (x/2)^{2k+n} / (k! (k+n)!), whose terms are all positive (no cancellation).
@@ -113,8 +116,9 @@ pub fn torus_twist_2d(beta: f64, plaquettes: u64) -> (f64, f64) {
     (ztw / z, num / ztw)
 }
 
-/// log Z of the untwisted 2D torus with V plaquettes, normalized so that Z = 1 at beta = 0 (Haar
-/// measure of mass 1): Z = sum_n b_n^V, b_n = 2 I_n(beta)/beta.
+/// Shifted log Z of the untwisted 2D torus with V plaquettes, normalized so that Z = 1 at beta = 0
+/// (Haar measure of mass 1): Z_shifted = sum_n b_n^V, b_n = 2 I_n(beta)/beta.  For the absolute
+/// Wilson action S = beta sum_p(1-a0), use log Z_abs = torus_log_z_2d(beta,V) - beta*V.
 pub fn torus_log_z_2d(beta: f64, plaquettes: u64) -> f64 {
     if beta == 0.0 {
         return 0.0;
