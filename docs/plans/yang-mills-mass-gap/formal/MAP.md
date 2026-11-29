@@ -2,7 +2,7 @@
 
 This file maps the Yang–Mills handbook to the Lean in this directory: `documents/mono-notes/topics/yang-mills-lattice.tex`, by equation and theorem label. The handbook does not name code, so the map lives here.
 
-**Running the check.** All Lean is checked by `formal/check.sh --strict`, in Docker with no network. It allows no `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+**Running the check.** All Lean is checked by `formal/check.sh --strict`, in Docker with no network. It allows no `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`. Since YM-R11 the check compiles with `autoImplicit` and `relaxedAutoImplicit` off, so an unbound name in a statement is an error and not a new implicit variable.
 
 ## Main results
 
@@ -27,6 +27,7 @@ This file maps the Yang–Mills handbook to the Lean in this directory: `documen
 | Prop. `ym:prop:strong-seed` | `seed_of_wilson_bound`, `seed_strong_coupling`, `conditional_gap_strong_coupling` | the plaquette bound on `log Z(x)` for every box |
 | `ym:finite-correlation-bound` and the infinite-volume hypothesis | structure `LocalLimit`, theorem `LocalLimit.decay` | `finite_bound` and `tendsto` are fields, i.e. assumptions |
 | Prop. `ym:prop:casimir-sun` | `trace_sandwich`, `trace_adjoint_comp`, `casimir_of_killing`, `slope_values` | matrix identities over a commutative ring; restriction to su(N) and complexification are not formalised |
+| not in the handbook: mesh bound in the coupling (`notes/YM-R11-rh-techniques-transfer.md` §3.4) | `mesh_bound`, `mesh_bound_of_le` | abstract functions `f`, `g`; convexity of `f` and of `x ↦ M/2·x² − g x` are hypotheses; no partition function appears |
 
 ## Not formalised
 

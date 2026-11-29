@@ -1,0 +1,14 @@
+OK   YMFormal.Purity
+OK   YMFormal.Defect
+OK   YMFormal.ConditionalGap
+OK   YMFormal.Casimir
+OK   YMFormal.RankOne
+OK   YMFormal.Rectangle
+OK   YMFormal.Seed
+OK   YMFormal.Doubling
+OK   YMFormal.MatrixSpectrum
+OK   YMFormal.Layer
+OK   YMFormal.Z2
+OK   YMFormal.ShortSide
+OK   YMFormal.Mesh
+OK   axioms: 125 theorems, only propext, Classical.choice, Quot.sound

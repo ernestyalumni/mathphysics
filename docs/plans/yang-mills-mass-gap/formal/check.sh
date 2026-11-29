@@ -11,7 +11,7 @@ strict=0
 if [ "${1:-}" = "--strict" ]; then strict=1; shift; fi
 modules=("$@")
 if [ ${#modules[@]} -eq 0 ]; then
-  modules=(YMFormal.Purity YMFormal.Defect YMFormal.ConditionalGap YMFormal.Casimir YMFormal.RankOne YMFormal.Rectangle YMFormal.Seed YMFormal.Doubling YMFormal.MatrixSpectrum YMFormal.Layer YMFormal.Z2 YMFormal.ShortSide)
+  modules=(YMFormal.Purity YMFormal.Defect YMFormal.ConditionalGap YMFormal.Casimir YMFormal.RankOne YMFormal.Rectangle YMFormal.Seed YMFormal.Doubling YMFormal.MatrixSpectrum YMFormal.Layer YMFormal.Z2 YMFormal.ShortSide YMFormal.Mesh)
 fi
 docker run --rm --network none -u "$(id -u):$(id -g)" -v "$here":/work -w /work \
   --entrypoint bash "$image" -c '
@@ -23,7 +23,7 @@ status=0
 for module in "$@"; do
   source=${module//./\/}.lean
   mkdir -p "build/$(dirname "$source")"
-  output=$(lean -R /work -o "build/${module//./\/}.olean" "$source" 2>&1); code=$?
+  output=$(lean -DautoImplicit=false -DrelaxedAutoImplicit=false -R /work -o "build/${module//./\/}.olean" "$source" 2>&1); code=$?
   printf "%s\n" "$output"
   if [ $code -ne 0 ]; then echo "FAIL $module"; status=1; continue; fi
   if [ "$strict" = 1 ] && grep -q "declaration uses .sorry." <<<"$output"; then

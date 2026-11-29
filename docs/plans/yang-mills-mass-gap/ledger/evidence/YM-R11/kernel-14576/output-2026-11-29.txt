@@ -1,0 +1,15 @@
+== ym-lean:4.32.0
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+'bad' does not depend on any axioms
+'boom' does not depend on any axioms
+lean exit 0
+AFFECTED ym-lean:4.32.0
+== claw-work/lean-agent:lean4.35.0-mathlib
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Bug.lean:57:0: error: (kernel) invalid projection
+  w.1
+Bug.lean:58:33: error(lean.unknownIdentifier): Unknown identifier `bad`
+Bug.lean:59:14: error(lean.unknownIdentifier): Unknown constant `bad`
+'boom' depends on axioms: [sorryAx]
+lean exit 1
+REJECTED claw-work/lean-agent:lean4.35.0-mathlib
