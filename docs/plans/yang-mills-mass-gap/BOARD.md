@@ -80,7 +80,7 @@ Tracker items: YM-O01 = local:9, T01 = 10, T02 = 11, T05 = 12, G02 = 13.
 | [YM-N02](tasks/YM-N02.md) | Twist ratios on vortex containers | T3/T2 | blocked:G04; low priority (estimator ready: `examples/twist_z.rs`) |
 | [YM-N03](tasks/YM-N03.md) | Defect criterion in solvable models | T2 | SU(2) n = 2, 4 and U(1) n = 2, 4 measured; recurrence proved (YM-O03 §1); see `notes/YM-N03-defect-measurement.md` |
 | [YM-N04](tasks/YM-N04.md) | Z₂ monopole density at weak coupling | T2 | blocked:G04 (monopole tools in `Rust/lattice-gauge/src/monopole.rs`) |
-| [YM-N06](tasks/YM-N06.md) | Spectral lower bound on the short-side cost κ(n) from torelon and glueball energies, n = 4, 6, 8 | T2 | done 2026-11-28 (`notes/YM-N06-spectral-seed.md`): the lower bound passes 1/80 at a short side of 1.89, 1.86, 1.84 in units of 1/√σ for n = 4, 6, 8; with momentum states the estimate stays above 1/80 at n = 4 and 6 and passes it near 2.35 at n = 8; unreviewed |
+| [YM-N06](tasks/YM-N06.md) | Spectral lower bound on the short-side cost κ(n) from torelon and glueball energies, n = 4, 6, 8 | T2 | done 2026-11-28 (`notes/YM-N06-spectral-seed.md`): the lower bound passes 1/80 at a short side of 1.89, 1.86, 1.84 in units of 1/√σ for n = 4, 6, 8; with momentum states the estimate stays above 1/80 at n = 4 and 6 and passes it near 2.35 at n = 8; unreviewed. The mono-notes carry it (Section "The short-side cost as a sum over excited states"). n = 16 (32³ × 16, β = 2.55 to 2.70) pre-registered 2026-11-28 in the same note, running |
 | YM-R06, R07, W01, W02 | Literature and watch packets (wave 1b above) | T1–T2 | ready |
 
 

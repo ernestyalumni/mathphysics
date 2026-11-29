@@ -132,3 +132,27 @@ Adding the glueball states of nonzero momentum on the (2n)³ torus with the free
 ### Practical note
 
 `glueball_fit` stops with a parse error on a stream whose last line is incomplete, which happens while `torelon_scan` is still writing or after it is killed. Drop the last line first.
+
+## n = 16: pre-registration (2026-11-28, before any data of this run)
+
+**Why.** The lower bound passed 1/80 at n·a√σ = 1.890, 1.856, 1.839 for n = 4, 6, 8, and the estimate with glueball momentum states passed it only at n = 8, at 2.35 (2.42 with torelon momenta). The statement that the seed can hold from a fixed physical short side on rests on three sizes within a factor of two. This run doubles n once more.
+
+**Runs.** The same `torelon_scan` binary (same sha256 as in `ledger/evidence/YM-N06/BINARIES-desktop.sha256`), 32³ × 16, time as the long direction, updates on the RTX 3060. 10,000 thermalization updates from a hot start, a measurement every 10 updates. β = 2.55, 2.60, 2.65, 2.70; two replicas of 16,000 measurements each (seeds 8641 to 8644 and 8651 to 8654). A measurement costs 3.6 s of one CPU thread, measured beforehand on throwaway streams that are not analyzed; that fixes the statistics for about 20 hours.
+
+**Analysis, fixed now.** `glueball_fit 16 20` on the two replicas of each `-tor` and `-plaq` stream.
+
+- Primary, as before: the effective mass −ln c(2)/c(1) of the projected correlator plus two jackknife errors, for E_T and m₀; s_low = 3 e^{−n E_T} + e^{−n m₀} with n = 16; scale a²σ = (aE_T + π/(3L))/L with L = 32.
+- Secondary A, the same physical time separation as the primary at n = 8, since the lattice spacing is about half: the effective mass −ln c(3)/c(2) plus two errors.
+- Secondary B: the fit window [2,5].
+- Estimates with momentum states exactly as in `analyze2.py` (free lattice dispersion).
+- Crossings of 1/80 by log-linear interpolation between neighboring couplings, in the variable x = n·a√σ.
+
+**Predictions.**
+
+1. The lower bound (primary) passes 1/80 at x between 1.70 and 1.90. With secondary A it passes between 1.75 and 1.93, within 5% of 1.839.
+2. The estimate with glueball momentum states passes 1/80 at x between 2.15 and 2.40, and not above the n = 8 value 2.354 by more than its interpolation error. Finer lattices have more momentum states below a fixed energy, but the free-dispersion sum converges to its continuum value, which gave 2.16 to 2.27 for m₀/√σ = 3.9 to 3.5.
+3. E_T(32) lies within 5% of σL − π/(3L) with √σ from Teper's Table 10 at β = 2.6 and 2.7 (a√σ = 0.1326(30), 0.1005(20)).
+
+If the primary crossing lies outside 1.66 to 2.03, more than 10% from 1.84, the fixed-physical-size statement fails at this size. If the 16 APE steps of the operator basis no longer project onto the ground states at this lattice spacing, the primary and secondary A crossings will differ by more than 5%; that is reported as a limitation of the operators, not as a result about κ.
+
+**Known limitation, stated before the run.** The time extent 16 equals n. Thermal terms in the correlators are of relative order s₁₆, below 1% wherever the seed is not already excluded. At β = 2.70 the lattice is at about 0.88 of the deconfinement temperature for time extent 16 (critical coupling 2.7395(100), Teper, Table 14), so that point is expected to be excluded and is not used for energies beyond that statement.
