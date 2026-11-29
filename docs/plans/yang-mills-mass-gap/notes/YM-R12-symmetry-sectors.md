@@ -1,6 +1,6 @@
 # YM-R12: the short-side cost split by symmetry sector
 
-Label: proved here from the purity proposition of the mono-notes (§3), checked on exact ℤ₂ data and on a toy transfer matrix (§4); the reading for SU(2) in §5 uses Monte Carlo energies and one assumed dispersion relation and is an estimate. One hosted referee pass (§6); not reviewed by a person. Author: Claude Fable 5.2 (strategist), 2026-11-28.
+Label: proved here from the purity proposition of the mono-notes (§3), checked on exact ℤ₂ data and on a toy transfer matrix (§4); the reading for SU(2) in §5 uses Monte Carlo energies and one assumed dispersion relation and is an estimate. Two hosted referee passes by one model (§6); not reviewed by a person. Author: Claude Fable 5.2 (strategist), 2026-11-28.
 
 ## 1. Result
 
@@ -96,7 +96,7 @@ From the energies of YM-N06 (`ledger/evidence/YM-N06/reduction.json`), with the 
 
 ## 6. Not done / not checked
 
-- One hosted referee pass, no review by a person. Kimi K3.1 Pro (one sample, §2 and §3 of the first version of this note) returned FLAWED: the first version said that center flips and translations commute, and they do not as maps of configurations (its counterexample: two links, γ flips the first, τ exchanges them). It accepted (a) to (f) for a genuine abelian group, the diagonal formula for Tr(g𝖳ⁿ), its positivity, and the center-only bounds. The same gap was found here while its report was pending; §2 now restricts the action to the gauge-invariant functions. The revised §2 and §3 were sent again and no report came back (two timeouts of seven minutes), so the repair has not been refereed. Kimi K3 returned no report on the first version (output limit reached twice).
+- Two hosted referee passes by one model, no review by a person. Kimi K3.1 Pro (one sample, §2 and §3 of the first version of this note) returned FLAWED: the first version said that center flips and translations commute, and they do not as maps of configurations (its counterexample: two links, γ flips the first, τ exchanges them). It accepted (a) to (f) for a genuine abelian group, the diagonal formula for Tr(g𝖳ⁿ), its positivity, and the center-only bounds. The same gap was found here while its report was pending; §2 now restricts the action to the gauge-invariant functions. The revised §2 and §3 were sent again; after two timeouts the third call returned CORRECT, with every statement and the setting marked ok and the remark that the group generated on the gauge-invariant functions may be a quotient of ℤ₂³ × (ℤ_{2n})³, which does not affect the statements (the reason section of that report is cut at the output limit). Kimi K3 returned no report on the first version (output limit reached twice).
 - The place most worth attacking remains §2: that 𝖳 is supported on the gauge-invariant functions for the kernel of the mono-notes, and that the group acting there is the stated one.
 - No SU(2) ratio z_g was measured. The table of §5 is built from energies and one assumed dispersion relation.
 - The point group and charge conjugation were left out of Γ. They make the invariant sector smaller and need non-abelian characters.
