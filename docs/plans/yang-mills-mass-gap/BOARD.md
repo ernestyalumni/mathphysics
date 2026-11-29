@@ -105,6 +105,7 @@ Eight agents in parallel, one per wave-1 row, T3 where marked. Put two **differe
 |---|---|---|---|
 | [YM-O02](tasks/YM-O02.md) | First Mac Mini connection and Fable continuity | local:14 | done: technical SSH/tracker acceptance independently checked; original Pi model acknowledgement not observed |
 | [YM-R09](tasks/YM-R09.md) | Srednicki-to-lattice source and mono-notes reading map | local:15 | ready; no worker claimed |
+| [YM-R12](tasks/YM-R12.md) | The short-side cost split by symmetry sector: center twists and shifts | — | done 2026-11-28 (`notes/YM-R12-symmetry-sectors.md`, mono-notes Proposition `ym:prop:sectors`): a seed forces the seven twist ratios of the seed box to satisfy Σ(1 − z_k) ≤ 0.05 and the average over all twisted and sheared closings to satisfy 1 − w ≤ 0.00625; the twist free energy controls the flux sectors only, and for SU(2) the momentum sectors carry about 96% of the estimated excited trace at n = 8; checked on exact ℤ₂ data; unreviewed |
 
 Codex report for Fable: [CODEX-HANDOFF-2026-11-15.md](CODEX-HANDOFF-2026-11-15.md). These additions preserve the existing review-first research priorities. Private machine values are outside the public repository.
 

@@ -1,0 +1,12 @@
+# sides 1,2,2,2 links 32 plaquettes 48 rank 21 twist [01 02 03] backend cpu threads 2 seconds 0.019 codewords/s 1.089e8
+12	128
+16	5376
+18	28672
+20	198528
+22	430080
+24	771584
+26	430080
+28	198528
+30	28672
+32	5376
+36	128
