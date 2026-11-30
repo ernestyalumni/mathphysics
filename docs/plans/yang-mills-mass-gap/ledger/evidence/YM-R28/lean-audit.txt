@@ -1,0 +1,24 @@
+Full offline Lean 4.35 suite, strict mode
+OK   YMFormal.Purity
+OK   YMFormal.Defect
+OK   YMFormal.ConditionalGap
+OK   YMFormal.Casimir
+OK   YMFormal.RankOne
+OK   YMFormal.Rectangle
+OK   YMFormal.Seed
+OK   YMFormal.Doubling
+OK   YMFormal.MatrixSpectrum
+OK   YMFormal.Layer
+OK   YMFormal.Z2
+OK   YMFormal.ShortSide
+OK   YMFormal.Mesh
+OK   YMFormal.ReplicaSwap
+OK   YMFormal.PhaseFilter
+OK   YMFormal.VacuumLimit
+OK   YMFormal.TransverseSign
+OK   YMFormal.DiskMoments
+OK   YMFormal.CollisionSeed
+OK   YMFormal.WeightApproximation
+OK   YMFormal.SlabComparison
+OK   YMFormal.BoundaryCovariance
+OK   axioms: 180 theorems, only propext, Classical.choice, Quot.sound
