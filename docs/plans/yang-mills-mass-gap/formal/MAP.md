@@ -47,3 +47,7 @@ Replica exchange for the short-side seed is developed in [YM-R13](../notes/YM-R1
 `YMFormal.centered_vacuum_moment_limit`, in the module `YMFormal.VacuumLimit`, gives the scalar-centered passage in R08. The strict finite covariance lemma in `YMFormal.TransverseSign` is `YMFormal.strict_opposite_covariance`; `YMFormal.strict_countable_opposite_covariance` checks the countable sign from a witnessed strict pair and the four stated summability assumptions.
 
 `YMFormal.bounded_product_difference` in `YMFormal.DiskMoments` controls the error in a product of bounded submoments in [R18](../notes/YM-R18-anisotropic-window.md).
+
+## Wider F03 seed
+
+`YMFormal.CollisionSeed` proves the sharp successive-purity estimate, a 44κ² recurrence for κ≤1/45, and the ensuing dyadic lattice spectral bound under a rectangular trace representation. `transfer_gap_of_wide_seed` and `transfer_gap_of_excited_seed` cover every excited index; `z2_all_ratios_of_wide_seed` discharges the representation for the finite Z₂ Wilson system. [Derivation and scope](../notes/YM-R21-wider-short-side-seed.md).

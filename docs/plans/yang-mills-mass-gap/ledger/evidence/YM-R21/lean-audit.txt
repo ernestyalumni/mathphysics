@@ -1,0 +1,3 @@
+
+OK   YMFormal.CollisionSeed
+OK   axioms: 16 theorems, only propext, Classical.choice, Quot.sound
