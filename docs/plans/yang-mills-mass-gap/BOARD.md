@@ -57,7 +57,7 @@ Tracker items: YM-O01 = local:9, T01 = 10, T02 = 11, T05 = 12, G02 = 13.
 | ID | Title | Tier | Status | Tracker |
 |---|---|---|---|---|
 | [YM-W04](tasks/YM-W04.md) | Read the Faizal–Shabir mass-gap claim (arXiv:2606.19362), locate its crossover step | T3 | ready | local:19 |
-| YM-G02 addendum | Review the transfer-positivity sketch (`notes/spectral-theory-study-route.md` §3, claim C23) together with the G02 proofs | T3, non-Claude | ready | local:13 |
+| YM-G02 addendum | Review the transfer-positivity sketch (`notes/spectral-theory-study-route.md` §3, claim C23) together with the G02 proofs | T3, non-Claude | C23 reviewed by Codex, 2026-11-30 | local:13 |
 
 ## Ready now, no approvals needed (all decisions were taken on 2026-11-15)
 
@@ -90,6 +90,8 @@ Tracker items: YM-O01 = local:9, T01 = 10, T02 = 11, T05 = 12, G02 = 13.
 ## Suggested first launch
 
 Eight agents in parallel, one per wave-1 row, T3 where marked. Put two **different** model families on YM-A03. Give YM-R01 to the strongest model available: G03 and G04, which decide the primary route, both wait on it. One coordinator pass after the first SUBMIT, then reviewers from a different family for each.
+
+[YM-R13 replica exchange](notes/YM-R13-replica-swap.md) and [slice information](notes/YM-R13-boundary-information.md) give sufficient estimates for the short-side seed. Finite algebra is kernel-checked. The Wilson specialization on paper awaits independent review, and the cutoff-uniform SU(2) estimate remains open.
 
 ## Dependency sketch
 

@@ -37,3 +37,5 @@ This file maps the Yang–Mills handbook to the Lean in this directory: `documen
 - **The steps after `ym:physical-gap`.**
 
 For the Z₂ gauge group all of the finite-volume steps are formalised, with no hypotheses: the trace formula in every direction (`z2Z_eq_partition`), positivity (`transfer_posSemidef`), the two doubling hypotheses (`doubling_cost_nonneg`, `doubling_cost_estimate`), the seed (`z2F_bounds`) and the conclusion (`z2_gap`). See `notes/YM-F02-z2-end-to-end.md`.
+
+Replica exchange for the short-side seed is developed in [YM-R13](../notes/YM-R13-replica-swap.md). The module `YMFormal.ReplicaSwap` checks the range and finite involution identity for the bounded discrepancy, and the finite marginalization inequality for Hellinger affinity. The same module derives the negative-log-purity bound in terms of twice the relative entropy to an arbitrary positive normalized product law.

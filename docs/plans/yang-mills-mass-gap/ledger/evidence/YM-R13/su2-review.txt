@@ -1,0 +1,1 @@
+OK: a_j > 0 and a_j = 2(2j+1) I_{2j+1}(beta)/beta for beta in {0.5, 2, 8}, j = 0..3

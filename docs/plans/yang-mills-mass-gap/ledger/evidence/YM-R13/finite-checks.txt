@@ -1,0 +1,14 @@
+n= 2 endpoint affinity=0.610726644 one-slice path affinity=0.610726644
+n= 4 endpoint affinity=0.796864592 one-slice path affinity=0.660502050
+n= 8 endpoint affinity=0.967508317 one-slice path affinity=0.698089820
+n=16 endpoint affinity=0.999436096 one-slice path affinity=0.704684496
+n=32 endpoint affinity=0.999999841 one-slice path affinity=0.704799967
+n=64 endpoint affinity=1.000000000 one-slice path affinity=0.704800000
+neutral control n=2: purity=0.505509600, twist ratio=1
+neutral control n=4: purity=0.521560620, twist ratio=1
+neutral control n=8: purity=0.579259560, twist ratio=1
+n= 16 independent columns=32768: first certified block width=none
+n= 32 independent columns=262144: first certified block width=none
+n= 64 independent columns=2097152: first certified block width=19
+n=128 independent columns=16777216: first certified block width=21
+n=256 independent columns=134217728: first certified block width=23

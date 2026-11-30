@@ -1,0 +1,3 @@
+
+OK   YMFormal.ReplicaSwap
+OK   axioms: 7 theorems, only propext, Classical.choice, Quot.sound

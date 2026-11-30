@@ -1,0 +1,5 @@
+2 bits, epsilon=1/2: purity=17/25, mutual information=0.368064207 nats
+3 bits, epsilon=1/2: purity=17/25, mutual information=0.368064207 nats
+4 bits, epsilon=1/2: purity=17/25, mutual information=0.368064207 nats
+Free oscillator, omega*t=pi: mutual information=0.086481697, cost=0.086481697
+Massive Gaussian, mu=48, n>=24: cost = information <= 70720000/12126315789 < 1/160
