@@ -1,0 +1,5 @@
+# Fixed physical compound sources and their reflected second moments
+
+**Conjectured source identification to check.** For the pinned four-dimensional Wilson family, form a compound smooth test from a reflected test and an integer-time translate of a second test. Check pointwise on configurations that its finite cutoff discretization is the product of the two calibrated sources with the reflection and conjugation in the original convention. Move the *whole compound* a fixed integer distance into the strict positive half-space. Reflect this test against itself using the pinned mixed Gram theorem. Determine whether the normalized second moment then has an ordered limit at one fixed separated physical placement, even when cutoff source norms grow. Retain volume-dependent mesh thresholds and inspect the right-closed tie in centered lattice representatives.
+
+Use the exact source pin and an offline Docker kernel. Treat claims about a continuum gap, identification with the normalized transfer operator, and uniform C44 seeds as separate hypotheses. No gauge-field measurements enter this task.
