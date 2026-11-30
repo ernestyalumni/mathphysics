@@ -1,0 +1,3 @@
+# Simultaneous regulator choices for a finite list of Wilson words
+
+**Conjectured implication to check.** The positivity-to-spectrum criterion on smooth sources requires a finite linear combination of words. Check that the original elementary kernels can be chosen once per word, retained in every pair and every reflected four-word control, and evaluated at one common quadrature. The physical width and relocation must be fixed before selecting volume and mesh. The continuum tests used to bound the four-word moments may depend on the pair and its shift. Require existence of a joint choice and allow every kernel representative with the specified localization. Separately state any remaining step from entrywise control to centered quadratic forms.
