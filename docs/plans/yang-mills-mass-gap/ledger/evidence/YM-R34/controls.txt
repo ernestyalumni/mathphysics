@@ -1,0 +1,12 @@
+transverse-side strip-width bulk-spatial-stars single-neighbor-witnesses
+4 4 192 3456
+4 6 576 10368
+6 4 648 11664
+6 6 1944 34992
+beta tau-lower tau-upper full-row-18-certificate spatial-row-12-certificate
+1/10 0.042416577636 0.042416577637 below-one below-one
+2/15 0.056529811158 0.056529811159 above-one below-one
+1/4 0.105718106352 0.105718106353 above-one above-one
+1 0.401239897674 0.401239897675 above-one above-one
+2 0.693281929280 0.693281929281 above-one above-one
+3 0.859168952232 0.859168952233 above-one above-one
