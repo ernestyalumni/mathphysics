@@ -1,0 +1,29 @@
+tmp/t-32x16-2.60-8642-tor.tsv: 16000 measurements, 20 bins of 800
+tmp/t-32x16-2.60-8652-tor.tsv: 16000 measurements, 20 bins of 800
+T=16 replicas=2 bins=40 measurements=32000
+variational vector (levels 0,4,8,16 APE; C(0)-normalized): [-0.4714, 24.0357, -50.2284, 49.9730], lambda(0,1) = 0.42150 -> m = 0.8639
+effective mass    t=0: 0.864(3) t=1: 0.717(6) t=2: 0.645(13) t=3: 0.571(19) t=4: 0.525(35) t=5: 0.419(46) t=6: 0.314(68) t=7: 0.092(85)
+cosh eff. mass    t=0: 0.864(3) t=1: 0.717(6) t=2: 0.646(13) t=3: 0.578(18) t=4: 0.549(31) t=5: 0.498(38) t=6: 0.501(64) t=7: 0.435(207)
+one-state cosh fits, correlated (jackknife covariance):
+  [1,2]: am = 0.7174(62)  chi2/dof = - (dof 0)
+  [1,3]: am = 0.7190(65)  chi2/dof = 34.10 (dof 1)
+  [1,4]: am = 0.7147(66)  chi2/dof = 29.93 (dof 2)
+  [1,5]: am = 0.7147(66)  chi2/dof = 20.02 (dof 3)
+  [2,3]: am = 0.6462(130)  chi2/dof = - (dof 0)
+  [2,4]: am = 0.6309(127)  chi2/dof = 12.55 (dof 1)
+  [2,5]: am = 0.6373(130)  chi2/dof = 9.08 (dof 2)
+  [2,6]: am = 0.6190(126)  chi2/dof = 11.74 (dof 3)
+  [3,4]: am = 0.5776(182)  chi2/dof = - (dof 0)
+  [3,5]: am = 0.5737(180)  chi2/dof = 0.83 (dof 1)
+  [3,6]: am = 0.5562(140)  chi2/dof = 1.79 (dof 2)
+  [3,7]: am = 0.5557(139)  chi2/dof = 1.24 (dof 3)
+  [4,5]: am = 0.5494(311)  chi2/dof = - (dof 0)
+  [4,6]: am = 0.5286(208)  chi2/dof = 0.91 (dof 1)
+  [4,7]: am = 0.5280(207)  chi2/dof = 0.49 (dof 2)
+  [4,8]: am = 0.5289(206)  chi2/dof = 0.36 (dof 3)
+  [5,6]: am = 0.4976(383)  chi2/dof = - (dof 0)
+  [5,7]: am = 0.4982(361)  chi2/dof = 0.00 (dof 1)
+  [5,8]: am = 0.4993(362)  chi2/dof = 0.06 (dof 2)
+  [6,7]: am = 0.5006(637)  chi2/dof = - (dof 0)
+  [6,8]: am = 0.4965(630)  chi2/dof = 0.11 (dof 1)
+  [7,8]: am = 0.4353(2068)  chi2/dof = - (dof 0)

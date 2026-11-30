@@ -1,0 +1,40 @@
+
+primary: eff. mass t = 1 to 2
+beta   meas | E_T | m0 | a sqrt(sigma) own | x = n a sqrt(sigma) | n E_T | n m0 | F(+2 err) | F(central) | F model, free lattice | F model + torelon momenta | F relativistic bands
+2.55  32000 | 0.9570(0.0100) | 0.7290(0.0070) | 0.1759 | 2.814 | 15.31 | 11.66 | 0.00001 | 0.00002 | 0.00049 | 0.00051 | 0.00042
+2.60  32000 | 0.7170(0.0060) | 0.6890(0.0070) | 0.1531 | 2.449 | 11.47 | 11.02 | 0.00008 | 0.00010 | 0.00091 | 0.00141 | 0.00121
+2.65  32000 | 0.5220(0.0040) | 0.6720(0.0050) | 0.1317 | 2.107 | 8.35 | 10.75 | 0.00128 | 0.00146 | 0.00248 | 0.01006 | 0.00929
+2.70  32000 | 0.3910(0.0030) | 0.6920(0.0070) | 0.1151 | 1.841 | 6.26 | 11.07 | 0.01043 | 0.01148 | 0.01225 | 0.05489 | 0.05245
+  crossing of 1/80, F(+2 err): none in the sampled range (below, below, below, below)
+  crossing of 1/80, F(central): none in the sampled range (below, below, below, below)
+  crossing of 1/80, model, free lattice dispersion: none in the sampled range (below, below, below, below)
+  crossing of 1/80, model with torelon momenta: x = 2.073, beta = 2.656
+  crossing of 1/80, relativistic bands (not pre-registered): x = 2.061, beta = 2.659
+
+secondary A: eff. mass t = 2 to 3
+beta   meas | E_T | m0 | a sqrt(sigma) own | x = n a sqrt(sigma) | n E_T | n m0 | F(+2 err) | F(central) | F model, free lattice | F model + torelon momenta | F relativistic bands
+2.55  32000 | 0.8510(0.0270) | 0.6540(0.0100) | 0.1662 | 2.659 | 13.62 | 10.46 | 0.00004 | 0.00006 | 0.00137 | 0.00144 | 0.00123
+2.60  32000 | 0.6450(0.0130) | 0.6240(0.0130) | 0.1455 | 2.328 | 10.32 | 9.98 | 0.00019 | 0.00029 | 0.00224 | 0.00362 | 0.00319
+2.65  32000 | 0.4610(0.0070) | 0.5920(0.0100) | 0.1242 | 1.987 | 7.38 | 9.47 | 0.00311 | 0.00390 | 0.00689 | 0.02408 | 0.02253
+2.70  32000 | 0.3250(0.0040) | 0.5980(0.0090) | 0.1057 | 1.692 | 5.20 | 9.57 | 0.02880 | 0.03269 | 0.03536 | 0.12898 | 0.12464
+  crossing of 1/80, F(+2 err): x = 1.803, beta = 2.681
+  crossing of 1/80, F(central): x = 1.825, beta = 2.677
+  crossing of 1/80, model, free lattice dispersion: x = 1.880, beta = 2.668
+  crossing of 1/80, model with torelon momenta: x = 2.105, beta = 2.633
+  crossing of 1/80, relativistic bands (not pre-registered): x = 2.090, beta = 2.635
+
+secondary B: fit window [2,5]
+beta   meas | E_T | m0 | a sqrt(sigma) own | x = n a sqrt(sigma) | n E_T | n m0 | F(+2 err) | F(central) | F model, free lattice | F model + torelon momenta | F relativistic bands
+2.55  32000 | 0.8166(0.0247) | 0.6578(0.0091) | 0.1629 | 2.607 | 13.07 | 10.52 | 0.00005 | 0.00007 | 0.00131 | 0.00143 | 0.00122
+2.60  32000 | 0.6373(0.0172) | 0.6000(0.0179) | 0.1447 | 2.315 | 10.20 | 9.60 | 0.00021 | 0.00036 | 0.00305 | 0.00458 | 0.00405
+2.65  32000 | 0.4529(0.0108) | 0.5873(0.0126) | 0.1232 | 1.971 | 7.25 | 9.40 | 0.00313 | 0.00443 | 0.00760 | 0.02674 | 0.02507
+2.70  32000 | 0.3430(0.0078) | 0.5865(0.0144) | 0.1084 | 1.734 | 5.49 | 9.38 | 0.01925 | 0.02467 | 0.02781 | 0.10396 | 0.10008
+  crossing of 1/80, F(+2 err): x = 1.790, beta = 2.688
+  crossing of 1/80, F(central): x = 1.828, beta = 2.680
+  crossing of 1/80, model, free lattice dispersion: x = 1.880, beta = 2.669
+  crossing of 1/80, model with torelon momenta: x = 2.119, beta = 2.628
+  crossing of 1/80, relativistic bands (not pre-registered): x = 2.102, beta = 2.631
+
+Nambu-Goto check: E_T(L) against sigma L - pi/(3L) with a sqrt(sigma) = 0.1326(30) at beta 2.60, 0.1005(20) at 2.70
+beta 2.60: E_T = 0.7170(0.0060), formula 0.5299, ratio 1.353
+beta 2.70: E_T = 0.3910(0.0030), formula 0.2905, ratio 1.346

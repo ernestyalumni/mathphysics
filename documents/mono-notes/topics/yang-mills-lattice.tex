@@ -1870,8 +1870,76 @@ $n\,a\sqrt\sigma$ & 1.89 & 1.86 & 1.84
 These are crossings of a statistic. A seed would be excluded at a sampled
 coupling if a certified lower bound from Eq.~\eqref{ym:num-lower} exceeded
 $\frac1{80}$. The table supplies neither certified energy upper bounds nor
-crossing uncertainties. The $3\%$ spread describes central crossing values
-with a scale derived from the same torelon data.
+crossing uncertainties.
+
+The variable $x=n\,a\sqrt\sigma$ defined through
+Eq.~\eqref{ym:num-own-scale} is a function of $n\,aE_T$ alone. With $L=2n$,
+\begin{equation}\label{ym:num-own-scale-identity}
+ x^2=n^2a^2\sigma=\frac{n^2}{2n}\Big(aE_T+\frac{\pi}{6n}\Big)
+ =\frac12\Big(n\,aE_T+\frac\pi6\Big),\qquad
+ 3\,e^{-nE_T}=3\,e^{\pi/6-2x^2}.
+\end{equation}
+The torelon term is therefore the same function of $x$ for every $n$, every
+coupling and every estimate of $E_T$. Alone it equals $s_*$ at
+\begin{equation}\label{ym:num-torelon-crossing}
+ n\,aE_T=\log\frac{3}{s_*}=6.167,\qquad
+ x_T=\sqrt{\tfrac12\big(6.167+\tfrac\pi6\big)}=1.829 .
+\end{equation}
+A glueball term $e^{-rx}$ with $r=m_0/\sqrt\sigma$ moves the solution of
+\begin{equation}\label{ym:num-two-state-curve}
+ 3\,e^{\pi/6-2x^2}+e^{-rx}=s_*
+\end{equation}
+to $x=1.872$, $1.859$, $1.852$, $1.846$ for $r=3.4$, $3.6$, $3.74$, $3.9$,
+and the offsets $2\,\delta E_T$ move the crossing down by
+$n\,\delta E_T/(2x)$. The values $1.89$, $1.86$, $1.84$ are fixed by
+Eq.~\eqref{ym:num-own-scale} to within a few percent, so their agreement
+does not test scaling. The test is the crossing in a scale that does not
+come from $E_T$. With $a\sqrt\sigma$ from \cite{Teper1998}, Table~10,
+interpolated in $\log a\sqrt\sigma$ between tabulated couplings, the three
+crossings are at $n\,a\sqrt\sigma=1.84$, $1.86$, $1.84$.
+
+\paragraph{The same statistic at $n=16$.} The lattices are $32^3\times16$ at
+$\beta=2.55$, $2.60$, $2.65$, $2.70$, with $3.2\times10^4$ measurements at
+each coupling. The operators are smeared with at most $16$ steps at every
+coupling, so their physical size shrinks with the lattice spacing. With
+$a\sqrt\sigma=0.1326(30)$ and $0.1005(20)$ at $\beta=2.60$ and $2.70$
+\cite{Teper1998}, the ratio of the estimated torelon energy to
+$\sigma L-\frac{\pi}{3L}$ at $L=32$ is
+\begin{center}
+\begin{tabular}{cccccc}
+$\beta$ & $-\log\frac{c(2)}{c(1)}$ & $-\log\frac{c(3)}{c(2)}$ &
+ $t=3$ & $t=4$ & fit on $4\le t\le8$\\\hline
+2.60 & 1.353 & 1.217 & 1.091(34) & 1.036(58) & 0.998(45)\\
+2.70 & 1.346 & 1.119 & 1.057(14) & 0.971(17) & 0.981(19)
+\end{tabular}
+\end{center}
+The columns $t=3$ and $t=4$ are effective masses from the ratio
+$c(t+1)/c(t)$ of the periodic form $\cosh[E(8-t)]$, and the last column is a
+fit of that form. The formula carries the error of the scale, $4.8\%$ and
+$4.4\%$. At $n=4,6,8$ the first column was between $0.96$ and $1.07$. The
+glueball estimate $-\log[c(2)/c(1)]$ is $am_0=0.73$, $0.69$, $0.67$, $0.69$
+at the four couplings, while $a\sqrt\sigma$ falls by a factor $1.57$. From
+separation $4$ on the torelon energy agrees with
+$\sigma L-\frac{\pi}{3L}$ within the errors.
+
+With the energies from $-\log[c(2)/c(1)]$ the statistic
+$F(\min(s_{\rm off},1))$ is $0.0104$ at $\beta=2.70$ and has no crossing in
+the sampled range. With $-\log[c(3)/c(2)]$ it crosses at $\beta=2.681$. In
+the scale of \cite{Teper1998} these are $n\,a\sqrt\sigma<1.61$ and $1.69$.
+With the energies from the fit on $4\le t\le8$, a window chosen after the
+data were seen, the statistic at the central energies crosses at
+$\beta=2.654$, where $n\,a\sqrt\sigma=1.83$, with $0.02$ from the errors of
+the energies and $0.04$ from the scale.
+\begin{center}
+\begin{tabular}{ccccc}
+$n$ & 4 & 6 & 8 & 16\\\hline
+$n\,a\sqrt\sigma$ \cite{Teper1998} & 1.84 & 1.86 & 1.84 & 1.83
+\end{tabular}
+\end{center}
+The four values agree with Eq.~\eqref{ym:num-two-state-curve}: the torelon
+of length $2n\approx3.7/\sqrt\sigma$ follows $\sigma L-\frac{\pi}{3L}$, and
+the glueball at rest is a small correction. They contain no information on
+the states left out of $s_{\rm off}$.
 
 \paragraph{Momentum states.} A glueball of momentum
 $\mathbf p=\frac{2\pi}{2n}\mathbf k$, $\mathbf k\in\{0,\dots,2n-1\}^3$,

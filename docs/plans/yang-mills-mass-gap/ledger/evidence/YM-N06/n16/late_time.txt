@@ -1,0 +1,56 @@
+1. Energy estimates against the independent scale
+   torelon: E_T / (sigma L - pi/(3L)); the formula carries the scale error, 4.8% at 2.60 and 4.4% at 2.70
+   beta 2.60: formula 0.5299(0.0255) | log ratio t=1: 1.353 | log ratio t=2: 1.217 | log ratio t=3: 1.078 | cosh t=3: 1.091(0.034) | cosh t=4: 1.036(0.058) | cosh t=5: 0.940(0.072) | cosh t=6: 0.945(0.121) | fit [3, 6]: 1.050(0.031) chi2/dof 1.79 | fit [4, 7]: 0.996(0.044) chi2/dof 0.49 | fit [4, 8]: 0.998(0.045) chi2/dof 0.36 | fit [5, 8]: 0.942(0.072) chi2/dof 0.06
+   beta 2.70: formula 0.2905(0.0129) | log ratio t=1: 1.346 | log ratio t=2: 1.119 | log ratio t=3: 0.929 | cosh t=3: 1.057(0.014) | cosh t=4: 0.971(0.017) | cosh t=5: 0.998(0.028) | cosh t=6: 0.981(0.038) | fit [3, 6]: 1.042(0.023) chi2/dof 18.44 | fit [4, 7]: 0.978(0.019) chi2/dof 0.62 | fit [4, 8]: 0.981(0.019) chi2/dof 0.67 | fit [5, 8]: 0.994(0.027) chi2/dof 0.74
+   glueball: m0 / sqrt(sigma) with the same scale (interpolated at 2.55 and 2.65)
+   beta 2.55: a sqrt(sigma) = 0.1579 | t=1: 4.62 | t=2: 4.14 | fit [3, 6]: 4.13(0.16) chi2/dof 1.10 | fit [4, 7]: 3.98(0.20) chi2/dof 3.50 | fit [4, 8]: 4.01(0.21) chi2/dof 2.99 | fit [5, 8]: 4.35(0.35) chi2/dof 3.79
+   beta 2.60: a sqrt(sigma) = 0.1326 | t=1: 5.20 | t=2: 4.71 | fit [3, 6]: 4.11(0.14) chi2/dof 2.99 | fit [4, 7]: 3.73(0.19) chi2/dof 0.37 | fit [4, 8]: 3.98(0.21) chi2/dof 4.26 | fit [5, 8]: 4.14(0.32) chi2/dof 6.17
+   beta 2.65: a sqrt(sigma) = 0.1154 | t=1: 5.82 | t=2: 5.13 | fit [3, 6]: 4.63(0.18) chi2/dof 2.34 | fit [4, 7]: 4.19(0.23) chi2/dof 0.63 | fit [4, 8]: 4.19(0.25) chi2/dof 0.47 | fit [5, 8]: 4.34(0.30) chi2/dof 0.31
+   beta 2.70: a sqrt(sigma) = 0.1005 | t=1: 6.89 | t=2: 5.95 | fit [3, 6]: 5.03(0.20) chi2/dof 8.10 | fit [4, 7]: 4.48(0.21) chi2/dof 2.27 | fit [4, 8]: 4.47(0.23) chi2/dof 1.77 | fit [5, 8]: 4.09(0.28) chi2/dof 0.33
+
+2. The same-energy variable is a function of n E_T alone: x^2 = (n E_T + pi/6)/2
+   torelon term alone reaches s* = 0.0062895 at n E_T = 6.167, that is x = 1.829, for every n
+   beta 2.55: n a sqrt(sigma) from the scale definition 2.8139, sqrt((n E_T + pi/6)/2) = 2.8139
+   beta 2.60: n a sqrt(sigma) from the scale definition 2.4490, sqrt((n E_T + pi/6)/2) = 2.4490
+   beta 2.65: n a sqrt(sigma) from the scale definition 2.1066, sqrt((n E_T + pi/6)/2) = 2.1066
+   beta 2.70: n a sqrt(sigma) from the scale definition 1.8411, sqrt((n E_T + pi/6)/2) = 1.8411
+   two-state continuum curve 3 exp(pi/6 - 2 x^2) + exp(-r x) = s*, with r = m0/sqrt(sigma):
+   r = 3.4: x = 1.872
+   r = 3.6: x = 1.859
+   r = 3.74: x = 1.852
+   r = 3.9: x = 1.846
+   r = 6.0: x = 1.829
+
+3. Pre-registered statistics, crossing restated in the independent scale (n a sqrt(sigma), Teper)
+   scale at the sampled couplings: 2.55: x = 2.527, 2.60: x = 2.122, 2.65: x = 1.847, 2.70: x = 1.608
+   primary, t = 1
+     F(+2 err)              at beta 2.55, 2.60, 2.65, 2.70: 0.00001, 0.00008, 0.00128, 0.01043 | crossing: none; below 1/80 through beta 2.70, so x < 1.608
+     F(central)             at beta 2.55, 2.60, 2.65, 2.70: 0.00002, 0.00010, 0.00146, 0.01148 | crossing: none; below 1/80 through beta 2.70, so x < 1.608
+   secondary A, t = 2
+     F(+2 err)              at beta 2.55, 2.60, 2.65, 2.70: 0.00004, 0.00019, 0.00311, 0.02880 | crossing: beta = 2.681, x = 1.694
+     F(central)             at beta 2.55, 2.60, 2.65, 2.70: 0.00006, 0.00029, 0.00390, 0.03269 | crossing: beta = 2.677, x = 1.712
+   secondary B, window [2,5]
+     F(+2 err)              at beta 2.55, 2.60, 2.65, 2.70: 0.00005, 0.00021, 0.00313, 0.01925 | crossing: beta = 2.688, x = 1.662
+     F(central)             at beta 2.55, 2.60, 2.65, 2.70: 0.00007, 0.00036, 0.00443, 0.02467 | crossing: beta = 2.680, x = 1.699
+
+4. Not pre-registered: the same statistic with energies from later fit windows; and with relativistic bands
+   beta 2.55: [3, 6]: E_T 0.7248(0.0425) m0 0.6523(0.0250) | [4, 7]: E_T 0.6664(0.0879) m0 0.6279(0.0318) | [4, 8]: E_T 0.6548(0.0884) m0 0.6340(0.0326) | [5, 8]: E_T 0.5565(0.1301) m0 0.6876(0.0545)
+   beta 2.60: [3, 6]: E_T 0.5562(0.0163) m0 0.5444(0.0182) | [4, 7]: E_T 0.5280(0.0231) m0 0.4943(0.0256) | [4, 8]: E_T 0.5289(0.0238) m0 0.5271(0.0273) | [5, 8]: E_T 0.4993(0.0380) m0 0.5487(0.0428)
+   beta 2.65: [3, 6]: E_T 0.4282(0.0079) m0 0.5346(0.0208) | [4, 7]: E_T 0.4017(0.0112) m0 0.4841(0.0269) | [4, 8]: E_T 0.3983(0.0104) m0 0.4836(0.0285) | [5, 8]: E_T 0.4027(0.0171) m0 0.5013(0.0344)
+   beta 2.70: [3, 6]: E_T 0.3028(0.0066) m0 0.5052(0.0199) | [4, 7]: E_T 0.2841(0.0056) m0 0.4506(0.0212) | [4, 8]: E_T 0.2849(0.0056) m0 0.4497(0.0227) | [5, 8]: E_T 0.2886(0.0077) m0 0.4107(0.0281)
+   window [3, 6]
+     F(+2 err)              at beta 2.55, 2.60, 2.65, 2.70: 0.00004, 0.00067, 0.00512, 0.03781 | crossing: beta = 2.672, x = 1.736
+     F(central)             at beta 2.55, 2.60, 2.65, 2.70: 0.00011, 0.00115, 0.00671, 0.04670 | crossing: beta = 2.666, x = 1.767
+     F relativistic bands   at beta 2.55, 2.60, 2.65, 2.70: 0.00163, 0.01038, 0.03706, 0.16839 | crossing: beta = 2.607, x = 2.079
+   window [4, 7]
+     F(+2 err)              at beta 2.55, 2.60, 2.65, 2.70: 0.00004, 0.00094, 0.00712, 0.05254 | crossing: beta = 2.664, x = 1.776
+     F(central)             at beta 2.55, 2.60, 2.65, 2.70: 0.00023, 0.00202, 0.01051, 0.06306 | crossing: beta = 2.655, x = 1.822
+     F relativistic bands   at beta 2.55, 2.60, 2.65, 2.70: 0.00271, 0.01795, 0.05612, 0.21543 | crossing: beta = 2.590, x = 2.194
+   window [4, 8]
+     F(+2 err)              at beta 2.55, 2.60, 2.65, 2.70: 0.00004, 0.00077, 0.00767, 0.05188 | crossing: beta = 2.663, x = 1.783
+     F(central)             at beta 2.55, 2.60, 2.65, 2.70: 0.00025, 0.00170, 0.01105, 0.06232 | crossing: beta = 2.654, x = 1.829
+     F relativistic bands   at beta 2.55, 2.60, 2.65, 2.70: 0.00277, 0.01421, 0.05828, 0.21378 | crossing: beta = 2.596, x = 2.151
+   window [5, 8]
+     F(+2 err)              at beta 2.55, 2.60, 2.65, 2.70: 0.00002, 0.00068, 0.00573, 0.04634 | crossing: beta = 2.669, x = 1.754
+     F(central)             at beta 2.55, 2.60, 2.65, 2.70: 0.00085, 0.00234, 0.01015, 0.06015 | crossing: beta = 2.656, x = 1.817
+     F relativistic bands   at beta 2.55, 2.60, 2.65, 2.70: 0.00585, 0.01649, 0.05322, 0.21520 | crossing: beta = 2.587, x = 2.223

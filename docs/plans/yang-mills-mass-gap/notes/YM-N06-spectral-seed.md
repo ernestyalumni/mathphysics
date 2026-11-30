@@ -1,6 +1,6 @@
 # YM-N06: conditional spectral lower bound on the short-side cost κ(n)
 
-Label: pre-registration of 2026-11-27 (everything down to "What it cannot show"), followed by the results of 2026-11-28; unreviewed. Author: Claude Fable 5.2 (strategist).
+Label: pre-registration of 2026-11-27 (everything down to "What it cannot show"), followed by the results of 2026-11-28 and the n = 16 results of 2026-11-29; unreviewed. Author: Claude Fable 5.2 (strategist).
 
 **Audit correction, 2026-11-28 (YM-O07).** The spectral algebra is retained, but the archived finite-period effective masses and their +2-jackknife-error offsets are not certified energy upper bounds. Consequently the archived numbers below are conditional evaluations and exploratory crossings, not certified lower bounds on κ, confidence intervals, or exclusions of seeds. The blanket exclusion of n = 4, 6 for all β ≥ 2 is withdrawn. Archived fit outputs and measurements are preserved unchanged. Raw correlator streams are not present in the repository, so production uncertainty and correlations remain unresolved; `resample.py` supplies a paired path for future raw data, with cross-ensemble index sharing only under an explicit independently justified alignment group, and is validated only on synthetic data here.
 
@@ -181,3 +181,94 @@ If the primary crossing lies outside 1.66 to 2.03, more than 10% from 1.84, the 
 2. **Jackknife (YM-O07).** The fits will be made twice: with the pinned binary named in the pre-registration, and with the corrected `glueball_fit` of `master`, which refits the variational vector in every jackknife sample. Both are reported; the second is the one to read.
 3. **Reading (YM-O07).** "Bound" and "lower bound" in the predictions mean the statistic F at the energies plus two jackknife errors. None of it is a certified bound.
 4. **Prediction 2 after YM-N07.** The momentum-state model uses the free lattice dispersion relation, which the measured glueball energies do not follow (YM-N07: they follow sqrt(m² + p²) to 1% on the finer lattices, and the measured band is 0.34 to 0.62 of the model). The prediction is evaluated as written. Beside it the script prints the same sum with relativistic bands for the glueball and the torelons, labeled as not pre-registered; at n = 8 that variant crosses at x = 2.27, and the bands measured in YM-N07 cross at 2.23.
+
+## n = 16: results (2026-11-29)
+
+All eight streams finished with 16,000 measurements each. The run took 26.3 hours instead of 20, because the GPU was shared with other runs (5.9 s per measurement). The fits were made twice with `glueball_fit 16 20`, once with the pinned binary and once with the corrected fitter; the effective masses agree to every printed digit, and the errors of the window fits are 1.0 to 2.1 times larger with the corrected fitter. The numbers below are from the corrected fits. Fit outputs, both reductions, the checksums of the sixteen raw streams and of the binaries are in `ledger/evidence/YM-N06/n16/`. Everything here is a statistic of sampled correlators in the sense of YM-O07; nothing is a certified bound.
+
+### The pre-registered statistics
+
+x (same energy) is n·a√σ with a²σ = (aE_T + π/(3L))/L. x (Teper) uses a√σ = 0.1326(30) at β = 2.60 and 0.1005(20) at 2.70 from Teper's Table 10, and logarithmic interpolation at 2.55 (with 0.1881(28) at β = 2.50) and at 2.65.
+
+| Estimator | β | aE_T(32) | am₀(32) | x (same energy) | x (Teper) | F(+2 err) |
+|---|---:|---:|---:|---:|---:|---:|
+| primary, −ln c(2)/c(1) | 2.55 | 0.957(10) | 0.729(7) | 2.814 | 2.53 | 0.00001 |
+| | 2.60 | 0.717(6) | 0.689(7) | 2.449 | 2.12 | 0.00008 |
+| | 2.65 | 0.522(4) | 0.672(5) | 2.107 | 1.85 | 0.00128 |
+| | 2.70 | 0.391(3) | 0.692(7) | 1.841 | 1.61 | 0.01043 |
+| secondary A, −ln c(3)/c(2) | 2.55 | 0.851(27) | 0.654(10) | 2.659 | 2.53 | 0.00004 |
+| | 2.60 | 0.645(13) | 0.624(13) | 2.328 | 2.12 | 0.00019 |
+| | 2.65 | 0.461(7) | 0.592(10) | 1.987 | 1.85 | 0.00311 |
+| | 2.70 | 0.325(4) | 0.598(9) | 1.692 | 1.61 | 0.02880 |
+| secondary B, window [2,5] | 2.55 | 0.817(25) | 0.658(9) | 2.607 | 2.53 | 0.00005 |
+| | 2.60 | 0.637(17) | 0.600(18) | 2.315 | 2.12 | 0.00021 |
+| | 2.65 | 0.453(11) | 0.587(13) | 1.971 | 1.85 | 0.00313 |
+| | 2.70 | 0.343(8) | 0.587(14) | 1.734 | 1.61 | 0.01925 |
+
+Crossings of 1/80, by log-linear interpolation between neighboring couplings:
+
+| Statistic | Primary | Secondary A | Secondary B |
+|---|---:|---:|---:|
+| F(+2 err), x (same energy) | none: below 1/80 at all four couplings | 1.803 (β = 2.681) | 1.790 (β = 2.688) |
+| F(+2 err), x (Teper) | below 1.61 | 1.69 | 1.66 |
+| free-dispersion model, glueball momenta, x (same energy) | none: 0.01225 at β = 2.70 | 1.880 (β = 2.668) | 1.880 (β = 2.669) |
+| the same with torelon momenta | 2.073 (β = 2.656) | 2.105 (β = 2.633) | 2.119 (β = 2.628) |
+| relativistic bands, not pre-registered | 2.061 (β = 2.659) | 2.090 (β = 2.635) | 2.102 (β = 2.631) |
+
+### The predictions
+
+1. **First half not decided, second half holds.** The primary statistic stays below 1/80 through β = 2.70, where x = 1.841 and F = 0.0104, so its crossing lies below x = 1.841 and was not bracketed. Continuing the last two points log-linearly would put it at x = 1.82, β = 2.704; that is an extrapolation. With secondary A the crossing is at 1.803, inside [1.75, 1.93]. The next subsection shows that neither half could have failed by much.
+2. **Fails.** The glueball-momentum model does not reach 1/80 in the sampled range with the primary energies and crosses at 1.880 with secondary A. Both are below the predicted interval [2.15, 2.40].
+3. **Fails.** With the primary estimator, aE_T(32) is 1.353 times σL − π/(3L) at β = 2.60 and 1.346 times at β = 2.70, against a predicted 5%.
+
+The falsifier (primary crossing outside 1.66 to 2.03) is not triggered. The operator clause compares the primary and secondary A crossings; with the extrapolated primary value they differ by 1%, so its trigger is not met either. The operators nevertheless do not project onto the ground states at these couplings, as the table of the next subsection shows. The trigger was badly chosen, for the reason that follows.
+
+### The same-energy variable is an identity
+
+With L = 2n,
+
+  x² = n² a²σ = n² (aE_T + π/(6n))/(2n) = (n·aE_T + π/6)/2,
+
+so the torelon term of the statistic is
+
+  3 e^{−n E_T} = 3 exp(π/6 − 2x²)
+
+for every n, every coupling and every estimator of E_T, by algebra. Alone it reaches s = 0.00629 at n·E_T = 6.167, that is at x = 1.829. The glueball term at rest moves the crossing up: the two-state curve 3 exp(π/6 − 2x²) + exp(−r x) = 0.00629 with r = m₀/√σ is solved by x = 1.872, 1.859, 1.852, 1.846 for r = 3.4, 3.6, 3.74, 3.9. Adding two errors to E_T moves it down by about n·δE_T/(2x).
+
+The archived crossings 1.890, 1.856, 1.839 at n = 4, 6, 8, and 1.80 here, are therefore fixed to within a few percent by the definition of the scale. Their agreement is not a test of scaling, and prediction 1, its falsifier and the trigger of the operator clause were written in a variable that cannot move. The test is the crossing in an independent scale. With Teper's values the earlier crossings are 1.84, 1.86, 1.84 at n = 4, 6, 8. At n = 16 the pre-registered statistics cross below 1.61 (primary), at 1.69 (secondary A) and at 1.66 (secondary B): 8% to more than 12% lower.
+
+### Why the early-time estimators are too high at this lattice spacing
+
+Ratio of the torelon energy estimate to σL − π/(3L) with Teper's scale (the formula carries the scale error, 4.8% at β = 2.60 and 4.4% at 2.70), and the glueball estimate in units of √σ:
+
+| β | −ln c(2)/c(1) | −ln c(3)/c(2) | cosh, t = 3 | cosh, t = 4 | window [4,8] | window [5,8] |
+|---:|---:|---:|---:|---:|---:|---:|
+| torelon, 2.60 | 1.353 | 1.217 | 1.091(34) | 1.036(58) | 0.998(45) | 0.942(72) |
+| torelon, 2.70 | 1.346 | 1.119 | 1.057(14) | 0.971(17) | 0.981(19) | 0.994(27) |
+| m₀/√σ, 2.55 | 4.62 | 4.14 | | | 4.01(21) | 4.35(35) |
+| m₀/√σ, 2.60 | 5.20 | 4.71 | | | 3.98(21) | 4.14(32) |
+| m₀/√σ, 2.65 | 5.82 | 5.13 | | | 4.19(25) | 4.34(30) |
+| m₀/√σ, 2.70 | 6.89 | 5.95 | | | 4.47(23) | 4.09(28) |
+
+From separation 4 on the torelon energy agrees with the Nambu–Goto value within the errors. At separation 1 it is 35% above, and the glueball estimate does not scale at all: am₀ = 0.73, 0.69, 0.67, 0.69 over a range in which a√σ falls by a factor of 1.57. The operator basis has at most 16 smearing steps at every coupling, so its physical size shrinks with the lattice spacing; at n = 4, 6, 8 the same estimator gave ratios 0.96 to 1.07. The glueball estimate keeps falling through separation 4. In the late windows it is 4.0 to 4.5 in units of √σ with errors of 5% to 8%, against the 3.4 to 3.9 used for the continuum estimate, and at the two finest couplings 16 time slices are only 1.6 to 1.85 in units of 1/√σ, so a plateau cannot be confirmed. Energies read too high make the statistic too small and move its crossing to finer lattices, which is the shift seen in the independent scale.
+
+### Later windows (not pre-registered, written after the fits were read)
+
+`late_time.py` evaluates the same two-state statistic with energies from later fit windows, and the same sum with relativistic bands E(p)² = E(0)² + p² for the glueball and the three torelons.
+
+| Window | F(+2 err): β, x (Teper) | F(central): β, x (Teper) | relativistic bands: β, x (Teper) |
+|---|---:|---:|---:|
+| [3,6] | 2.672, 1.74 | 2.666, 1.77 | 2.607, 2.08 |
+| [4,7] | 2.664, 1.78 | 2.655, 1.82 | 2.590, 2.19 |
+| [4,8] | 2.663, 1.78 | 2.654, 1.83 | 2.596, 2.15 |
+| [5,8] | 2.669, 1.75 | 2.656, 1.82 | 2.587, 2.22 |
+
+With windows starting at separation 4 or 5 the two-state statistic crosses at x = 1.82 to 1.83 in Teper's scale (central energies; about 0.02 from the energy errors and 0.04 from the scale), against 1.84, 1.86, 1.84 at n = 4, 6, 8. The offset version is lower, 1.75 to 1.78, because two errors of aE_T are now 0.33 in the exponent. The sum with relativistic bands crosses at 2.15 to 2.22, against the measured-band crossings 2.70, 2.43, 2.23 at n = 4, 6, 8 (YM-N07) and the continuum estimate 2.16 to 2.31.
+
+### What this says and does not say
+
+- At n = 16 the pre-registered estimators are not usable: the operator basis does not reach the ground states at separations 1 and 2. Predictions 2 and 3 fail for that reason, not because of anything about κ.
+- The agreement of the two-state crossings across n in the same-energy variable was built into the variable. In an independent scale, and with energies read where the torelon correlator has flattened, the four sizes give 1.84, 1.86, 1.84 and 1.82 to 1.83. That is the statement that the torelon of length 2n ≈ 3.7/√σ follows the Nambu–Goto formula and that the glueball term is a small correction; the selection of the windows at n = 16 was made after seeing the data.
+- The two-state statistic leaves out every moving state. With relativistic bands the crossing sits near 2.2 at n = 16, as at n = 8; this run measured no moving state, and the glueball energies entering those bands may still lie above the ground state at the two finest couplings, which would make the band sum too small.
+- The thermal terms were estimated in the pre-registration as below 1%. With the late-window energies and bands the excited trace is about 0.03 at β = 2.65 and 0.12 at β = 2.70, so the two finest points carry thermal contamination of that relative order.
+- A run that could decide the n = 16 crossing needs smearing that grows with the lattice (the number of steps scaling as 1/a², up to about 64 here), a time extent of at least 32, and the momentum projections of YM-N07. None of that has been run.
