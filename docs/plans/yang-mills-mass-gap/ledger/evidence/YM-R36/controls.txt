@@ -1,0 +1,10 @@
+excited-ratios accepted-margin rejected-margin
+0 24 0
+1/100 24 0
+1/4,1/4 24 0
+4/5,1/7 20 4
+99/100,1/8 0 24
+1,0 0 24
+cases 144 passing 92 outside 52
+same-period centered comparisons and normalization cross-checks 432
+all decisions use exact rational arithmetic
