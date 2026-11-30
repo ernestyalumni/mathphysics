@@ -1,0 +1,5 @@
+'YangMills.PeriodSelection.dyadic_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.dyadic_period_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.constructionRunPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistence_regular_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistence_dyadic_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
