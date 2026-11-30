@@ -1,0 +1,29 @@
+# A complete excited-trace estimate for the first continuous SU(2) Wilson cube
+
+**Conjectured analytic result under the program review standard. Reproduced interval computations.** At spatial size 2×2×2, with time period one in the short box, the paper estimate below gives a complete excited trace less than 1/90 for isotropic 0≤β≤59/1000. The explicit upper endpoint is 0.010818869 rounded upward. Coordinate symmetry gives the same estimate in every direction. This supplies a finite strong-coupling example for the widened short-side criterion. A weak-coupling sequence at bounded physical size and a continuum transfer remain open. Strong-coupling lattice decay is already known. [Conditional F03 theorem](YM-R21-wider-short-side-seed.md).
+
+## Comparison of physical and electric spectra
+
+Use normalized Haar measure on the 24 independent continuous SU(2) spatial links. Let a(U)=tr(U)/2 and b₁=∫exp(βa(U))dU=2I₁(β)/β, with b₁(0)=1. The link convolution K with normalized kernel exp(βa(UV⁻¹))/b₁ has eigenvalue one on constants and eigenvalue I_d(β)/I₁(β) on the matrix coefficients of dimension d. It is a positive trace-class contraction, by positivity and factorial decay of these coefficients with multiplicity d². B=K⊗²⁴ denotes the product over all links. Let G project onto invariance under independent SU(2) gauge transformations at the eight vertices, and H onto the larger space invariant under the eight copies of the subgroup Q₈. Both commute with B by centrality of the one-link convolution; G≤H. The subgroup only changes the space in the electric comparison.
+
+Write W=exp[−βΣₚ(1−a(Uₚ))], over the 24 spatial faces, and put M=√W acting by multiplication. Up to a positive scalar per time slice, integrating the temporal links gives T=MGBM. The nonzero spectrum agrees with the physical transfer because M commutes with G. Taking the trace of its t-th power gives the Wilson partition function of the periodic t-slice box in this normalization. Constants per time slice cancel in its purity. This includes t=1, where the same spatial link occurs on both diagonal sides of a temporal plaquette. [Directional-transfer audit](YM-G02-C23-codex-2026-11-30.md).
+
+Factor T=XX* with X=MGB¹ᐟ². The nonzero eigenvalues with multiplicity agree with those of X*X=B¹ᐟ²GM²GB¹ᐟ². Since M²≤1, this operator is at most GB≤HB. Compact positive min–max compares each eigenvalue in decreasing order, adding zeros if necessary. The constant eigenvalue one of HB is its largest. Removing index zero on both sides gives Σⱼ≥₁ λⱼ(T)≤Tr(HB)−1, including possible degeneracy. Testing X*X on the normalized constant gives λ₀(T)≥∫W≥exp(−24β). The last inequality is Jensen's inequality: at spatial period two each plaquette still uses four distinct Haar links, hence has zero mean half-trace. Thus
+
+    s₁(T) = Σⱼ≥₁ λⱼ(T)/λ₀(T) ≤ exp(24β)[Tr(HB)−1].
+
+The countable scalar summation step is kernel-checked as `YMFormal.excited_trace_majorization`, conditional on spectral domination and the lower bound on the leading eigenvalue. Neon independently derived the operator comparison, and Kimi derived the Haar edge factor. All excited eigenvalues enter on the left. No projected correlator fits enter this estimate.
+
+## Computing the comparison trace
+
+Condition on the eight subgroup gauges. For an edge joining half-traces c and d of the endpoint gauges, integrate U over the continuous link. Haar conjugation rotates its noncentral quaternion direction uniformly on the two-sphere. The twisted diagonal kernel integral equals
+
+    exp(βcd) sinhc(β√(1−c²)√(1−d²))/b₁,       sinhc x = sinh(x)/x.
+
+At zero argument the continuous value is one. The vertex values −1,0,1 occur with multiplicities 1,6,1. There are twelve neighbor pairs, each joined by two distinct periodic links. After the link integrations their factors multiply. Put k=2Σ_edges cᵤcᵥ and ℓ twice the number of edges with both values zero, summing here over twelve pairs. Each vertex tuple has multiplicity 6 to the number of its zeros. Flipping signs on the odd bipartite class exchanges k with −k at fixed ℓ and multiplicity. Dividing the weighted sum of cosh(kβ)sinhc(β)^ℓ by 8⁸b₁²⁴ gives Tr(HB).
+
+A second calculation uses the edge characters Σ_d (I_d/I₁)χ_d(c)χ_d(d) through d=32, adds an absolute factorial tail and sums the odd vertices before the even ones. Its intervals intersect the independently rounded elementary-function intervals throughout both grids. Expanding the subgroup trace at zero gives 1+3β²/4+O(β⁴). [Grid and derivation controls](../ledger/evidence/YM-R23/design.md) · [Character implementation](../ledger/evidence/YM-R23/character_control.py) · [Primary results](../ledger/evidence/YM-R23/su2-cube-grid.tsv).
+
+Monotonicity extends the endpoint test to the entire interval. On each tensor product of edge Peter–Weyl blocks, B is scalar and H contributes a fixed nonnegative integer multiplicity. Each I_d/I₁ is a product of consecutive ratios Iₖ₊₁/Iₖ, each increasing in β because it is a tilted mean with derivative a variance. The constant term is one, including the β=0 limit. Every other term is nonnegative and nondecreasing, as is exp(24β). [Bessel-ratio derivation](YM-R16-sheet-seed.md).
+
+At β=.05 the upper estimate 0.006250526 narrowly exceeds 1/160. It still gives κ≤2log(1+s₁)<1/80. At β=.051 through .059 the registered refined upper estimates establish κ≤1/45 using the same logarithmic comparison and no longer certify the older 1/80. They allow the actual cost to be smaller. At .060 the upper estimate 0.011462719 also exceeds exp(1/90)−1, so this method leaves the new criterion undecided there. The source integrals, projection and min–max comparison are paper mathematics. Independent model reviews of specific steps and matching rational enclosures do not kernel-check that operator argument. [Secondary design](../ledger/evidence/YM-R23/refinement-design.md) · [All refined results](../ledger/evidence/YM-R23/refinement.tsv).

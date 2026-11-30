@@ -1,0 +1,3 @@
+# Positive polynomial truncation controls
+
+For the normalized continuous SU(2) Wilson weight, test positive Taylor truncations of orders 1, 3, 7, 15 and 31 on a periodic two-dimensional sheet of area 8 and its double. Fix β=12/5 and 4. Compute the cost from the exact finite character expansion at each order. Enclose the untruncated cost through positive Bessel series and a rigorous tail estimate. Test the predicted signed partition enclosures, the resulting absolute cost error and convergence on these controls. For four-dimensional volume accounting, find orders guaranteeing per-face relative error 1/(69120 n⁴) using a positive rational tail majorant on (n,β)=(4,2.04),(6,2.27),(8,2.37),(16,2.6),(32,3),(64,4). These are deterministic controls and planning inputs.

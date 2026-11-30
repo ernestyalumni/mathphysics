@@ -1,0 +1,2 @@
+All 13 independent character-tensor enclosures overlap the conjugacy-integral enclosures.
+Maximum width of the independent intervals is below 1e-38.

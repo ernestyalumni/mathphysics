@@ -133,3 +133,5 @@ These extend the research agenda, not the Millennium prize conditions. [Roadmap]
 | [YM-E05](tasks/YM-E05.md) | Curved-manifold existence specification | local:26 | ready: definition/source milestone |
 
 R14 has four kernel-checked lemmas and exact controls. Its open task is the finite-to-continuum identification of vacuum moments along a calibrated sequence. A03's independent Codex pass is frozen in the tracker pending the blind Claude pass. [R14](notes/YM-R14-phase-gap.md) · [A03](notes/YM-A03-spec-redteam-codex.md).
+
+R21 has a kernel-checked wider conditional F03 criterion. R22 supplies a certified truncation budget and a finite contraction target. R23 supplies a continuous SU(2) strong-coupling example, with the operator comparison awaiting independent review as a whole. The weak-coupling seed remains open. [R21](notes/YM-R21-wider-short-side-seed.md) · [R22](notes/YM-R22-positive-truncation.md) · [R23](notes/YM-R23-continuous-cube.md).

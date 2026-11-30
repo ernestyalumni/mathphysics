@@ -1,0 +1,3 @@
+OK   YMFormal.WeightApproximation
+OK   axioms: 6 theorems, only propext, Classical.choice, Quot.sound
+Full default audit including this module: 165 theorems, same axiom allowlist.
