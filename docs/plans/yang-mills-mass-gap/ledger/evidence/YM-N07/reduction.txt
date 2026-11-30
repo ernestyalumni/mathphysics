@@ -1,0 +1,68 @@
+seed line: s* = 0.0062895, F(s*) = 1/80 = 0.0125
+
+Table 1. Sums printed by dispersion_fit (jackknife errors) and the recomputation from the class tables.
+n  L  beta  meas   | four states | free model  | G band E_1 | G+P bands E_1 (primary) | F at s-2err | side | G/free | on E_0 | recomputed
+4   8 2.000  840000 | 0.000169    | 0.01443(0.00091) | 0.004947(0.000090) | 0.004951(0.000090) | 0.00950 | below | 0.343 |  22 | 0.004951
+4   8 2.100  840000 | 0.000700    | 0.03540(0.00111) | 0.013268(0.000134) | 0.013759(0.000142) | 0.02659 | above | 0.375 |  15 | 0.013759
+6  12 2.250  400000 | 0.000288    | 0.00992(0.00026) | 0.004675(0.000039) | 0.004763(0.000039) | 0.00933 | below | 0.471 |  32 | 0.004764
+6  12 2.300  400000 | 0.000920    | 0.01741(0.00037) | 0.008850(0.000061) | 0.010467(0.000064) | 0.02046 | above | 0.508 |  29 | 0.010466
+8  16 2.350  340000 | 0.000175    | 0.00434(0.00012) | 0.002447(0.000017) | 0.002554(0.000017) | 0.00503 | below | 0.564 |  49 | 0.002554
+8  16 2.400  340000 | 0.001003    | 0.00943(0.00018) | 0.005884(0.000032) | 0.008645(0.000039) | 0.01699 | above | 0.624 |  52 | 0.008644
+
+Table 2. Lowest momentum classes: E_1 against the free lattice relation cosh E = cosh m + sum(1 - cos p)
+and against sqrt(m^2 + p^2), m = E_1 at zero momentum. Deviations in percent.
+n=4 beta=2.000 k=(0, 0, 1): E_1 = 2.2833(0.0104)  free 2.2381 (+2.0%)  continuum 2.3104 (-1.2%)  E_2 = 2.2633(0.1003)
+n=4 beta=2.000 k=(0, 1, 1): E_1 = 2.3847(0.0120)  free 2.2994 (+3.7%)  continuum 2.4402 (-2.3%)  E_2 = 2.3900(0.0974)
+n=4 beta=2.000 k=(1, 1, 1): E_1 = 2.4659(0.0142)  free 2.3570 (+4.6%)  continuum 2.5635 (-3.8%)  E_2 = 2.3466(0.1309)
+n=4 beta=2.000 k=(0, 0, 2): E_1 = 2.5210(0.0173)  free 2.3799 (+5.9%)  continuum 2.6811 (-6.0%)  E_2 = 2.4642(0.2063)
+n=4 beta=2.100 k=(0, 0, 1): E_1 = 1.9768(0.0075)  free 1.9285 (+2.5%)  continuum 1.9981 (-1.1%)  E_2 = 1.9658(0.0363)
+n=4 beta=2.100 k=(0, 1, 1): E_1 = 2.0828(0.0062)  free 2.0118 (+3.5%)  continuum 2.1469 (-3.0%)  E_2 = 2.0539(0.0574)
+n=4 beta=2.100 k=(1, 1, 1): E_1 = 2.2102(0.0080)  free 2.0884 (+5.8%)  continuum 2.2861 (-3.3%)  E_2 = 2.2207(0.0701)
+n=4 beta=2.100 k=(0, 0, 2): E_1 = 2.2687(0.0134)  free 2.1185 (+7.1%)  continuum 2.4172 (-6.1%)  E_2 = 2.3309(0.1138)
+n=6 beta=2.250 k=(0, 0, 1): E_1 = 1.4599(0.0033)  free 1.4348 (+1.7%)  continuum 1.4614 (-0.1%)  E_2 = 1.4528(0.0145)
+n=6 beta=2.250 k=(0, 1, 1): E_1 = 1.5477(0.0034)  free 1.5000 (+3.2%)  continuum 1.5524 (-0.3%)  E_2 = 1.5271(0.0096)
+n=6 beta=2.250 k=(1, 1, 1): E_1 = 1.6251(0.0043)  free 1.5608 (+4.1%)  continuum 1.6383 (-0.8%)  E_2 = 1.6718(0.0221)
+n=6 beta=2.250 k=(0, 0, 2): E_1 = 1.6996(0.0053)  free 1.6029 (+6.0%)  continuum 1.7199 (-1.2%)  E_2 = 1.6584(0.0331)
+n=6 beta=2.300 k=(0, 0, 1): E_1 = 1.3385(0.0030)  free 1.3133 (+1.9%)  continuum 1.3386 (-0.0%)  E_2 = 1.3284(0.0092)
+n=6 beta=2.300 k=(0, 1, 1): E_1 = 1.4364(0.0023)  free 1.3877 (+3.5%)  continuum 1.4373 (-0.1%)  E_2 = 1.4327(0.0096)
+n=6 beta=2.300 k=(1, 1, 1): E_1 = 1.5212(0.0035)  free 1.4564 (+4.4%)  continuum 1.5297 (-0.6%)  E_2 = 1.5049(0.0170)
+n=6 beta=2.300 k=(0, 0, 2): E_1 = 1.5977(0.0051)  free 1.5035 (+6.3%)  continuum 1.6168 (-1.2%)  E_2 = 1.5613(0.0220)
+n=8 beta=2.350 k=(0, 0, 1): E_1 = 1.1699(0.0021)  free 1.1476 (+1.9%)  continuum 1.1605 (+0.8%)  E_2 = 1.1558(0.0059)
+n=8 beta=2.350 k=(0, 1, 1): E_1 = 1.2348(0.0018)  free 1.1997 (+2.9%)  continuum 1.2251 (+0.8%)  E_2 = 1.2188(0.0065)
+n=8 beta=2.350 k=(1, 1, 1): E_1 = 1.2923(0.0023)  free 1.2487 (+3.5%)  continuum 1.2865 (+0.5%)  E_2 = 1.2834(0.0086)
+n=8 beta=2.350 k=(0, 0, 2): E_1 = 1.3537(0.0036)  free 1.2881 (+5.1%)  continuum 1.3451 (+0.6%)  E_2 = 1.3323(0.0131)
+n=8 beta=2.400 k=(0, 0, 1): E_1 = 1.0537(0.0015)  free 1.0379 (+1.5%)  continuum 1.0498 (+0.4%)  E_2 = 1.0230(0.0048)
+n=8 beta=2.400 k=(0, 1, 1): E_1 = 1.1314(0.0012)  free 1.0973 (+3.1%)  continuum 1.1209 (+0.9%)  E_2 = 1.1098(0.0035)
+n=8 beta=2.400 k=(1, 1, 1): E_1 = 1.1995(0.0019)  free 1.1525 (+4.1%)  continuum 1.1877 (+1.0%)  E_2 = 1.1683(0.0052)
+n=8 beta=2.400 k=(0, 0, 2): E_1 = 1.2634(0.0027)  free 1.1966 (+5.6%)  continuum 1.2509 (+1.0%)  E_2 = 1.2292(0.0094)
+
+Table 3. Sensitivity, not pre-registered: the same sum with E_2 where its error is at most 0.1 (then E_1, then E_0).
+Central values only. Classes with E_1 (T - 4) < 5 are counted (periodic image above e^-5).
+n=4 beta=2.000: s = 0.004933 (1.00 x primary), 1 classes on E_2, 0 classes with E_1 (T-4) < 5, side below
+n=4 beta=2.100: s = 0.014837 (1.08 x primary), 5 classes on E_2, 0 classes with E_1 (T-4) < 5, side above
+n=6 beta=2.250: s = 0.005247 (1.10 x primary), 16 classes on E_2, 0 classes with E_1 (T-4) < 5, side below
+n=6 beta=2.300: s = 0.011480 (1.10 x primary), 24 classes on E_2, 0 classes with E_1 (T-4) < 5, side above
+n=8 beta=2.350: s = 0.002978 (1.17 x primary), 42 classes on E_2, 0 classes with E_1 (T-4) < 5, side below
+n=8 beta=2.400: s = 0.010794 (1.25 x primary), 48 classes on E_2, 0 classes with E_1 (T-4) < 5, side above
+
+Table 4. Crossing of s* by log-linear interpolation in beta, per n, and the short side in units of 1/sqrt(sigma).
+Scale (a): YM-N06 comparison table (* interpolated, ** extrapolated). Scale (b): Nambu-Goto with the measured
+zero-momentum torelon E_1 at each coupling, sigma = (E_T + pi/(3L))/L, log-interpolated to the crossing.
+n=4 primary: beta = 2.0234, n a sqrt(sigma) = 2.865** (a), 2.702 (b)
+n=4 e2_variant: beta = 2.0221, n a sqrt(sigma) = 2.874** (a), 2.708 (b)
+n=4 free: no crossing between the sampled couplings (above, above)
+n=4 secondary: beta = 2.0810, n a sqrt(sigma) = 2.496** (a), 2.462 (b)
+n=6 primary: beta = 2.2677, n a sqrt(sigma) = 2.393* (a), 2.430 (b)
+n=6 e2_variant: beta = 2.2616, n a sqrt(sigma) = 2.428* (a), 2.475 (b)
+n=6 free: no crossing between the sampled couplings (above, above)
+n=6 secondary: no crossing between the sampled couplings (below, below)
+n=8 primary: beta = 2.3870, n a sqrt(sigma) = 2.221* (a), 2.226 (b)
+n=8 e2_variant: beta = 2.3790, n a sqrt(sigma) = 2.279* (a), 2.287 (b)
+n=8 free: beta = 2.3739, n a sqrt(sigma) = 2.317* (a), 2.328 (b)
+n=8 secondary: no crossing between the sampled couplings (below, below)
+
+Predictions of the pre-registration (2026-11-28):
+1. primary above 1/80 at n = 4 (2.00, 2.10) and n = 6 (2.25, 2.30): n=4 2.00 0.00950 FAILS, n=4 2.10 0.02659 ok, n=6 2.25 0.00933 FAILS, n=6 2.30 0.02046 ok
+2. G band (E_1) between 0.5 and 2 times the free model: n=4 2.00 0.343 FAILS, n=4 2.10 0.375 FAILS, n=6 2.25 0.471 FAILS, n=6 2.30 0.508 ok, n=8 2.35 0.564 ok, n=8 2.40 0.624 ok
+3. three lowest nonzero classes within 5% of the free relation: n=4 2.00 max 4.6% ok, n=4 2.10 max 5.8% FAILS, n=6 2.25 max 4.1% ok, n=6 2.30 max 4.4% ok, n=8 2.35 max 3.5% ok, n=8 2.40 max 4.1% ok
+4. n = 8: primary at 2.40 = 0.01699 ok; F of the G band at 2.35 = 0.00488, predicted in [0.006, 0.014]: FAILS

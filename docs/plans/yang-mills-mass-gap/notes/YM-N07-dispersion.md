@@ -1,6 +1,6 @@
 # YM-N07: the glueball and torelon bands measured at every lattice momentum
 
-Label: pre-registration of 2026-11-28, written before any data of the run; unreviewed. Author: Claude Fable 5.2 (strategist). Results follow when the run ends.
+Label: pre-registration of 2026-11-28, written before any data of the run; results of 2026-11-29 and the pre-registration of the follow-up runs are at the end; unreviewed. Author: Claude Fable 5.2 (strategist).
 
 **Why.** YM-N06 found that the estimate of the short-side cost with glueball momentum states stays above 1/80 at n = 4 and 6 and passes it only at n = 8. That estimate assumes the free lattice dispersion relation cosh E(p) = cosh m₀ + Σ(1 − cos p_i) for the glueball at every momentum of the (2n)³ torus. The assumption carries the conclusion: at n = 4, β = 2.0 the 512 momentum states give 85 times the zero-momentum term. This run measures the energies instead.
 
@@ -41,3 +41,83 @@ The audit corrections of YM-O07 were merged into `master` after this pre-registr
 
 The runs, the classes, the fallback rule, the predictions and the primary quantity are unchanged.
 
+
+## Results (2026-11-29)
+
+Label: Monte Carlo statistics of sampled correlators at six sampled couplings, read under the rules of YM-O07; not bounds; unreviewed by a person. Evidence: `ledger/evidence/YM-N07/` (the six fit outputs, `reduce.py`, `reduction.txt`, `reduction.json`).
+
+**Runs.** All eight jobs ended normally. The fits use 840,000 measurements at each n = 4 coupling (300 bins of 3000 make 40 jackknife bins of 7, so 20 bins are unused), 400,000 at each n = 6 coupling and 340,000 at each n = 8 coupling. No class has E_1·(T − 4) below 5, so the periodic image stays below e^{−5} everywhere.
+
+**Sums.** s is the sum of e^{−nE} over the listed states; the seed line is s* = 0.00629, F(s*) = 1/80. "Primary" is the pre-registered quantity: glueball and torelon bands with E_1, falling back to E_0 by the fixed rule.
+
+| n | β | four states at rest | free-dispersion model | measured G band | primary: G and P bands | F at s − 2 err | side of 1/80 | G band / model | classes on E_0 |
+|---|------|----------|-------------|--------------|---------------|---------|-------|-------|----|
+| 4 | 2.00 | 0.000169 | 0.01443(91) | 0.004947(90) | 0.004951(90) | 0.00950 | below | 0.343 | 22 of 50 |
+| 4 | 2.10 | 0.000700 | 0.03540(111) | 0.013268(134) | 0.013759(142) | 0.02659 | above | 0.375 | 15 of 50 |
+| 6 | 2.25 | 0.000288 | 0.00992(26) | 0.004675(39) | 0.004763(39) | 0.00933 | below | 0.471 | 32 of 112 |
+| 6 | 2.30 | 0.000920 | 0.01741(37) | 0.008850(61) | 0.010467(64) | 0.02046 | above | 0.508 | 29 of 112 |
+| 8 | 2.35 | 0.000175 | 0.00434(12) | 0.002447(17) | 0.002554(17) | 0.00503 | below | 0.564 | 49 of 210 |
+| 8 | 2.40 | 0.001003 | 0.00943(18) | 0.005884(32) | 0.008645(39) | 0.01699 | above | 0.624 | 52 of 210 |
+
+**The four predictions.**
+1. Fails at two of four points. The primary value is below 1/80 at n = 4, β = 2.00 (0.00950) and at n = 6, β = 2.25 (0.00933), and above it at β = 2.10 and 2.30.
+2. Fails downward at three of six points: the measured glueball band is 0.343, 0.375 and 0.471 of the free-dispersion sum at the three coarsest points, and 0.508 to 0.624 at the others.
+3. Holds at five of six points and fails at n = 4, β = 2.10 (5.8% at momentum (1,1,1)). At all six points E_1 lies above the free relation, by 1.5 to 5.8% for the three lowest nonzero momenta.
+4. The first half holds (0.01699 at β = 2.40). The second half fails downward: the glueball band at β = 2.35 gives F = 0.00488, below the predicted interval [0.006, 0.014].
+
+Three of the four predictions fail, all in the same direction: the free lattice dispersion relation puts the moving glueball too low, so the model of YM-N06 overcounts the momentum states.
+
+**What the glueball does instead.** With m = E_1 at rest, the energies at the lowest momenta follow sqrt(m² + p²), p = 2πk/L:
+
+| n | β | (0,0,1) | (0,1,1) | (1,1,1) | (0,0,2) |
+|---|------|-------|-------|-------|-------|
+| 4 | 2.00 | −1.2% | −2.3% | −3.8% | −6.0% |
+| 4 | 2.10 | −1.1% | −3.0% | −3.3% | −6.1% |
+| 6 | 2.25 | −0.1% | −0.3% | −0.8% | −1.2% |
+| 6 | 2.30 | −0.0% | −0.1% | −0.6% | −1.2% |
+| 8 | 2.35 | +0.8% | +0.8% | +0.5% | +0.6% |
+| 8 | 2.40 | +0.4% | +0.9% | +1.0% | +1.0% |
+
+(E_1 of the class against sqrt(m² + p²); the statistical errors are 0.1 to 0.6%.) The same energies exceed the free lattice relation cosh E = cosh m + Σ(1 − cos p) by 1.5 to 7.1%. On the two finer lattices the moving glueball is a relativistic particle to 1%.
+
+**Consequence for YM-N06.** The pre-registration fixed it: where prediction 2 fails downward and the primary value is below 1/80, the statement "no seed at n = 4 and 6 in the scaling window" is withdrawn. YM-O07 had already withdrawn it as a claim about the theory; the data now show it was not even a property of the measured states, only of the dispersion model. With the measured bands the statistic lies on opposite sides of the seed line at the two couplings of every n.
+
+**Where the statistic crosses the line.** Linear interpolation of log s in β between the two couplings (two points per n, so no error is attached):
+
+| n | crossing β | n·a√σ, scale (a) | n·a√σ, scale (b) | with E_2 where usable |
+|---|-------|---------|-------|-------|
+| 4 | 2.023 | 2.87 (extrapolated) | 2.70 | β = 2.022 |
+| 6 | 2.268 | 2.39 | 2.43 | β = 2.262 |
+| 8 | 2.387 | 2.22 | 2.23 | β = 2.379 |
+
+Scale (a) is the comparison table of YM-N06 `analyze.py` (a√σ at β = 2.2, 2.3, 2.4, 2.5, logarithmic interpolation; below 2.2 it is an extrapolation). Scale (b) is the Nambu–Goto formula σ = (E_T + π/(3L))/L with the torelon at rest measured in the same run. The short side at the crossing falls from about 2.7 to 2.2 as the lattice gets finer. A continuum model with relativistic bands for the scalar glueball and for the torelons (`continuum_estimate.py`) gives s = s* at a short side of 2.19 for m = 3.74 √σ (the SU(2) continuum value as I recall it from Teper, hep-th/9812187; not re-read today) and 2.16 to 2.31 for m between 3.9 and 3.4 √σ; the ratio measured here at n = 8 is 3.5 to 3.7. In that model the glueball band is 14 to 15 times its term at rest; the measured ratios at n = 8 are 15.1 and 12.8. So the n = 8 crossing is where the continuum model puts it, and the n = 4 value sits at a coupling where neither scale is reliable.
+
+**Sensitivity, not pre-registered.** E_1 is not a plateau. Replacing E_1 by E_2 wherever E_2 has an error of at most 0.1 multiplies s by 1.00, 1.08, 1.10, 1.10, 1.17, 1.25 at the six points (central values only) and changes no side.
+
+**Cross-check of the two update codes.** The CPU runs here and the GPU runs of YM-N06 share two lattices. Glueball at rest, E_1: 16³, β = 2.35: 1.0920(47) here, 1.086(8) there; β = 2.40: 0.9736(34) here, 0.968(6) there. Different seeds, machines and code paths agree within one error.
+
+**What this does and does not say.**
+- It is not evidence that a seed exists at n = 4 or 6. The sum covers two operator families. The 2⁺⁺ glueballs, excited scalars, states of two or three units of flux, torelons moving along their own axis and all multi-particle states are left out, and each of them raises s. The energies inserted are effective masses at time separation 1 to 2, which sit above the plateau (the E_2 column), so s is biased low; and a statistic is not a bound.
+- It does remove the reason YM-N06 gave for looking only at n ≥ 8. The measured states do not exclude a seed at n = 4 for β near 2.0 or at n = 6 for β near 2.25.
+- The momentum states still carry the sum: the four states at rest are 3 to 12% of the primary value.
+
+**Sector split with the measured bands (YM-R12).** At n = 8, β = 2.35 the primary sum 0.002554 divides into 0.000107 from the torelons (sectors of nonzero flux), 0.002286 from the glueball at nonzero momentum (zero flux, nonzero momentum) and 0.000161 from the glueball at rest (invariant sector). The states outside the invariant sector carry 0.00239, against the 0.00625 that a seed allows for 1 − w, and 96% of that comes from the momentum sectors. YM-R12 quoted 4.3e-3 and "all but 0.3%" from the model; the measured bands halve the first number and leave the conclusion that the sheared partition functions carry it.
+
+## YM-N07b: follow-up runs, pre-registered 2026-11-29
+
+Written after the six fits above were read and before any file of the runs below existed. Run directories keep the same text (`PREREGISTRATION.md`).
+
+**Runs.** Same program, update schedule, smearing and thermalization.
+1. Mac, CPU, low priority, eight jobs, about 11 hours: couplings inside the pairs above. n = 4: β = 2.04 and 2.07, 600,000 measurements each (seeds 8761, 8762). n = 6: β = 2.27 and 2.285, 240,000 each (seeds 8771, 8772). n = 8: β = 2.37 and 2.385, two replicas of 110,000 each (seeds 8781, 8783 and 8782, 8784).
+2. Laptop, RTX 3070, eight streams: n = 12, 24³ × 16, β = 2.47 (seeds 8741 to 8744) and 2.52 (seeds 8745 to 8748), bins of 100 measurements; each stream stops after 10 hours of wall time and all complete bins count.
+3. Desktop, RTX 3060, eight streams, started when the n = 16 run of YM-N06 releases the card: the same two couplings, seeds 8751 to 8754 and 8755 to 8758, same stopping rule.
+
+**Analysis.** `dispersion_fit` with 40 jackknife bins per coupling; primary statistic as above. At n = 12 the laptop and desktop streams are fitted separately first, then together.
+
+**Predictions.**
+1. Each of the six new values of s is within 15% of the log-linear interpolation of its pair: 0.00745 (n = 4, β = 2.04), 0.01013 (2.07), 0.00653 (n = 6, 2.27), 0.00826 (2.285), 0.00416 (n = 8, 2.37), 0.00600 (2.385).
+2. With four couplings per n the crossing lies in β [2.00, 2.04] for n = 4, [2.25, 2.285] for n = 6, [2.37, 2.40] for n = 8.
+3. n = 12: s(2.47) < s* < s(2.52) in the combined fit; the two machines agree within three combined errors at each coupling; the interpolated crossing lies at n·a√σ in [2.1, 2.5] on scale (a). Falsifier: both couplings on the same side of s*.
+4. n = 12: for the three lowest nonzero momenta E_1 is within 3% of sqrt(E_1(0)² + p²).
+
+**Limits stated in advance.** The n = 12 runs have about a tenth of the n = 8 statistics per coupling, so more classes fall back to E_0, which lowers s; the report gives their number. GPU streams and CPU streams are different Markov chains of the same algorithm.

@@ -1,0 +1,4 @@
+m/sqrt(sigma) = 3.4: s = s* at x = 2.309; glueball band 0.00545 (14.0 x rest), torelon band 0.00084 (7.1 x rest)
+m/sqrt(sigma) = 3.6: s = s* at x = 2.231; glueball band 0.00469 (14.4 x rest), torelon band 0.00160 (6.6 x rest)
+m/sqrt(sigma) = 3.74: s = s* at x = 2.191; glueball band 0.00409 (14.8 x rest), torelon band 0.00220 (6.4 x rest)
+m/sqrt(sigma) = 3.9: s = s* at x = 2.156; glueball band 0.00341 (15.3 x rest), torelon band 0.00288 (6.2 x rest)
