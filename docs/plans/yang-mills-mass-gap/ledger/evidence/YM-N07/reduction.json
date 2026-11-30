@@ -23,7 +23,8 @@
    "secondary_F_low": 0.00556,
    "e2_variant": 0.004933322425530095,
    "e2_classes": 1,
-   "light_classes": 0
+   "light_classes": 0,
+   "convexity": 0.004639593738720785
   },
   {
    "n": 4,
@@ -47,7 +48,8 @@
    "secondary_F_low": 0.01506,
    "e2_variant": 0.014836611972589462,
    "e2_classes": 5,
-   "light_classes": 0
+   "light_classes": 0,
+   "convexity": 0.0021691345009206965
   },
   {
    "n": 6,
@@ -71,7 +73,8 @@
    "secondary_F_low": 0.00413,
    "e2_variant": 0.005246670683302101,
    "e2_classes": 16,
-   "light_classes": 0
+   "light_classes": 0,
+   "convexity": 0.0005614889518675355
   },
   {
    "n": 6,
@@ -95,7 +98,8 @@
    "secondary_F_low": 0.00877,
    "e2_variant": 0.011479821971592358,
    "e2_classes": 24,
-   "light_classes": 0
+   "light_classes": 0,
+   "convexity": 0.00037885662967958696
   },
   {
    "n": 8,
@@ -119,7 +123,8 @@
    "secondary_F_low": 0.00152,
    "e2_variant": 0.0029781389103445497,
    "e2_classes": 42,
-   "light_classes": 0
+   "light_classes": 0,
+   "convexity": 0.00024397643358516077
   },
   {
    "n": 8,
@@ -143,7 +148,8 @@
    "secondary_F_low": 0.00558,
    "e2_variant": 0.010794354034908173,
    "e2_classes": 48,
-   "light_classes": 0
+   "light_classes": 0,
+   "convexity": 0.00012190496775722064
   }
  ],
  "dispersion": [

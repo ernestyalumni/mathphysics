@@ -61,6 +61,15 @@ n=8 e2_variant: beta = 2.3790, n a sqrt(sigma) = 2.279* (a), 2.287 (b)
 n=8 free: beta = 2.3739, n a sqrt(sigma) = 2.317* (a), 2.328 (b)
 n=8 secondary: no crossing between the sampled couplings (below, below)
 
+Table 5. Convexity, not pre-registered: e^{-nE} is convex in E, so a noisy E inflates the term on average.
+For Gaussian noise of size err the factor is exp(n^2 err^2 / 2). Weighted over the classes of the primary sum:
+n=4 beta=2.000: expected inflation of s 0.46%, largest single-class factor 1.078
+n=4 beta=2.100: expected inflation of s 0.22%, largest single-class factor 1.075
+n=6 beta=2.250: expected inflation of s 0.06%, largest single-class factor 1.189
+n=6 beta=2.300: expected inflation of s 0.04%, largest single-class factor 1.178
+n=8 beta=2.350: expected inflation of s 0.02%, largest single-class factor 1.365
+n=8 beta=2.400: expected inflation of s 0.01%, largest single-class factor 1.369
+
 Predictions of the pre-registration (2026-11-28):
 1. primary above 1/80 at n = 4 (2.00, 2.10) and n = 6 (2.25, 2.30): n=4 2.00 0.00950 FAILS, n=4 2.10 0.02659 ok, n=6 2.25 0.00933 FAILS, n=6 2.30 0.02046 ok
 2. G band (E_1) between 0.5 and 2 times the free model: n=4 2.00 0.343 FAILS, n=4 2.10 0.375 FAILS, n=6 2.25 0.471 FAILS, n=6 2.30 0.508 ok, n=8 2.35 0.564 ok, n=8 2.40 0.624 ok

@@ -67,7 +67,7 @@ Label: Monte Carlo statistics of sampled correlators at six sampled couplings, r
 
 Three of the four predictions fail, all in the same direction: the free lattice dispersion relation puts the moving glueball too low, so the model of YM-N06 overcounts the momentum states.
 
-**What the glueball does instead.** With m = E_1 at rest, the energies at the lowest momenta follow sqrt(m² + p²), p = 2πk/L:
+**What the glueball does instead.** With m = E_1 at rest, the energies at the lowest momenta are compared with sqrt(m² + p²), p = 2πk/L:
 
 | n | β | (0,0,1) | (0,1,1) | (1,1,1) | (0,0,2) |
 |---|------|-------|-------|-------|-------|
@@ -78,7 +78,7 @@ Three of the four predictions fail, all in the same direction: the free lattice 
 | 8 | 2.35 | +0.8% | +0.8% | +0.5% | +0.6% |
 | 8 | 2.40 | +0.4% | +0.9% | +1.0% | +1.0% |
 
-(E_1 of the class against sqrt(m² + p²); the statistical errors are 0.1 to 0.6%.) The same energies exceed the free lattice relation cosh E = cosh m + Σ(1 − cos p) by 1.5 to 7.1%. On the two finer lattices the moving glueball is a relativistic particle to 1%.
+(E_1 of the class against sqrt(m² + p²); the statistical errors are 0.1 to 0.6%.) The same energies exceed the free lattice relation cosh E = cosh m + Σ(1 − cos p) by 1.5 to 7.1%. On the two finer lattices the moving glueball is a relativistic particle to about 1%. At n = 4 it is not: the energies lie 1 to 6% below the relativistic relation and 2 to 7% above the free lattice one.
 
 **Consequence for YM-N06.** The pre-registration fixed it: where prediction 2 fails downward and the primary value is below 1/80, the statement "no seed at n = 4 and 6 in the scaling window" is withdrawn. YM-O07 had already withdrawn it as a claim about the theory; the data now show it was not even a property of the measured states, only of the dispersion model. With the measured bands the statistic lies on opposite sides of the seed line at the two couplings of every n.
 
@@ -97,11 +97,13 @@ Scale (a) is the comparison table of YM-N06 `analyze.py` (a√σ at β = 2.2, 2.
 **Cross-check of the two update codes.** The CPU runs here and the GPU runs of YM-N06 share two lattices. Glueball at rest, E_1: 16³, β = 2.35: 1.0920(47) here, 1.086(8) there; β = 2.40: 0.9736(34) here, 0.968(6) there. Different seeds, machines and code paths agree within one error.
 
 **What this does and does not say.**
-- It is not evidence that a seed exists at n = 4 or 6. The sum covers two operator families. The 2⁺⁺ glueballs, excited scalars, states of two or three units of flux, torelons moving along their own axis and all multi-particle states are left out, and each of them raises s. The energies inserted are effective masses at time separation 1 to 2, which sit above the plateau (the E_2 column), so s is biased low; and a statistic is not a bound.
+- It is not evidence that a seed exists at n = 4 or 6. The sum covers two operator families. The 2⁺⁺ glueballs, excited scalars, states of two or three units of flux, torelons moving along their own axis and all multi-particle states are left out, and each of them raises s. A statistic is not a bound, and its biases do not all point one way. Downward: the energies inserted are effective masses at time separation 1 to 2, which sit above those at 2 to 3 (the E_2 column; up to 25% in s), and the fallback to E_0 raises the energy of the noisy classes. Upward: e^{−nE} is convex, so noise in E inflates each term on average (0.01 to 0.5% of s here, Table 5 of `reduction.txt`), and the periodic image lowers effective masses (below e^{−5} here). Choosing the variational vector on the same sample tends to lower E_0 and raise E_1. The downward effects are the larger ones in these runs, but the net bias is not measured.
 - It does remove the reason YM-N06 gave for looking only at n ≥ 8. The measured states do not exclude a seed at n = 4 for β near 2.0 or at n = 6 for β near 2.25.
 - The momentum states still carry the sum: the four states at rest are 3 to 12% of the primary value.
 
 **Sector split with the measured bands (YM-R12).** At n = 8, β = 2.35 the primary sum 0.002554 divides into 0.000107 from the torelons (sectors of nonzero flux), 0.002286 from the glueball at nonzero momentum (zero flux, nonzero momentum) and 0.000161 from the glueball at rest (invariant sector). The states outside the invariant sector carry 0.00239, against the 0.00625 that a seed allows for 1 − w, and 96% of that comes from the momentum sectors. YM-R12 quoted 4.3e-3 and "all but 0.3%" from the model; the measured bands halve the first number and leave the conclusion that the sheared partition functions carry it.
+
+**Hosted referee passes (2026-11-29; one sample each; the pre-registration and this Results section as first written).** DeepSeek V4 Pro: SOUND. It confirms the reading of the four predictions and calls the comparison of the n = 4 crossing in string units not meaningful. Gemini 4 Argon: OVERSTATED. It confirms the arithmetic of the tables, the four readings, the crossings and the rest-state fractions, and objects to three things: that "follow sqrt(m² + p²)" is false at n = 4 (accepted; the wording above is changed); that biases toward larger s exist, namely convexity under noise, the periodic image and the choice of the variational vector (accepted; now stated and sized above); and that the n = 4 crossing in string units means little (already marked). Asked for the one measurement that would change the conclusion most, DeepSeek names a direct measurement of κ(n) and Argon the 2⁺⁺ band. Kimi K3.1 Pro gave no report in three calls (output limit twice, one timeout). Gemini 4 Neon gave no output on this prompt in three calls of 4 to 8 minutes, though it answers a one-word prompt. No person has reviewed the section.
 
 ## YM-N07b: follow-up runs, pre-registered 2026-11-29
 

@@ -162,6 +162,19 @@ for n in sorted({f["n"] for f in fits}):
         cross.append(dict(n=n, statistic=name, beta=bc, x_table=n * a, table_flag=flag, x_torelon=n * ang))
         print(f"n={n} {name}: beta = {bc:.4f}, n a sqrt(sigma) = {n * a:.3f}{flag} (a), {n * ang:.3f} (b)")
 
+print("\nTable 5. Convexity, not pre-registered: e^{-nE} is convex in E, so a noisy E inflates the term on average.")
+print("For Gaussian noise of size err the factor is exp(n^2 err^2 / 2). Weighted over the classes of the primary sum:")
+for f, row in zip(fits, report):
+    n = f["n"]
+    tot = infl = worst = 0.0
+    for r, w in [(r, 1) for r in f["G"]] + [(r, 3) for r in f["P"]]:
+        e, name = pick(r, ("E1", "E0"))
+        term = w * r["mult"] * math.exp(-n * e)
+        factor = math.exp((n * r[name][1]) ** 2 / 2)
+        tot, infl, worst = tot + term, infl + term * (factor - 1), max(worst, factor)
+    row.update(convexity=infl / tot)
+    print(f"n={n} beta={f['beta']:.3f}: expected inflation of s {100 * infl / tot:.2f}%, largest single-class factor {worst:.3f}")
+
 print("\nPredictions of the pre-registration (2026-11-28):")
 p1 = [r for r in report if r["n"] in (4, 6)]
 print("1. primary above 1/80 at n = 4 (2.00, 2.10) and n = 6 (2.25, 2.30): "
