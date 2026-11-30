@@ -1,0 +1,6 @@
+300 test functions; gauge invariance under a random gauge transformation: max deviation 4.00e-15
+flip at hyperplane c against c': max deviation over all i, c, c' and functions 0.00e+00
+translation then flip against flip then translation: the configurations differ in 64 of 64 cases; max deviation of the gauge-invariant functions 0.00e+00
+loops whose trace changes sign under the flip in direction 0 (odd winding): 79 of 200, so the flip is not the identity
+control, trace of an open path (not gauge invariant): |f(tau gamma U) - f(gamma tau U)| = 2.151
+PASS
