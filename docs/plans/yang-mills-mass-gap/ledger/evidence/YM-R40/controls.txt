@@ -1,0 +1,9 @@
+transverse-side strip-width central-links observer-and-neighbor-witnesses
+4 4 192 3456
+4 6 576 10368
+6 4 648 11664
+6 6 1944 34992
+exact noncommuting quaternion gauge checks 2048
+beta degree simple-row-lower delta-lower delta-upper
+1/6 18 2485/2432 0.056889800090 0.056889800091
+1/4 12 651/640 0.085192125664 0.085192125665
