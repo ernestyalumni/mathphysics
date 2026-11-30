@@ -1,0 +1,7 @@
+'YM.Extraction.Banks.normalized_drive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Extraction.Banks.strip_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Extraction.Banks.strip_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Extraction.Banks.strip_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Extraction.Banks.strip_matrix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Extraction.Banks.strip_sample_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Extraction.Banks.strip_half_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
