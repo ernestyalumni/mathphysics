@@ -1915,21 +1915,84 @@ Eq.~\eqref{ym:num-strong-coupling-short} gives $0.005$ at $n=4$, $\beta=2.0$,
 a sixth of the estimate: its glueball energy $-4\log u=3.35$ is far above the
 measured $2.161$.
 
-The momentum-state model has no observed threshold crossing at $n=4$ or
-$n=6$ over their sampled couplings. Its $n=8$ crossings reflect the assumed
-dispersion relation and the included states. The $2^{++}$ states and the
-sectors with two or three units of flux are absent from both sums. To certify
+\paragraph{Measured bands.} The energies at nonzero momentum can be measured
+instead of modeled. With $a_i(\mathbf x,t)$ the smeared plaquette operators on
+$L^3\times T$, $L=2n$,
+\begin{equation}\label{ym:num-momentum-operator}
+ o_i(\mathbf k,t)=\frac1{L^3}\sum_{\mathbf x}e^{-i\mathbf p\cdot\mathbf x}\,
+ a_i(\mathbf x,t),\qquad \mathbf p=\frac{2\pi}{L}\mathbf k,
+\end{equation}
+and likewise for the Polyakov loop of each direction with a momentum
+$\mathbf q$ in the two transverse directions. Each momentum is a separate
+sector of the transfer operator, so the lowest states reached at different
+momenta are distinct terms of the excited trace:
+\begin{equation}\label{ym:num-band-sum}
+ s_{\rm band}=3\sum_{\mathbf q}e^{-nE_T(\mathbf q)}
+ +\sum_{\mathbf k}e^{-nE_G(\mathbf k)} .
+\end{equation}
+Momenta related by permutations and reflections of the axes are averaged. The
+energy inserted is the effective mass between time separations $1$ and $2$ of
+the variational correlator, and the one between $0$ and $1$ where the former
+has a jackknife error above $0.1$. Below, $s_{\rm est}$ is the glueball sum of
+Eq.~\eqref{ym:num-dispersion} with the same mass at rest.
+\begin{center}
+\begin{tabular}{ccccccc}
+$n$, $\beta$ & 4, 2.00 & 4, 2.10 & 6, 2.25 & 6, 2.30 & 8, 2.35 & 8, 2.40\\\hline
+$s_{\rm band}$ & 0.00495(9) & 0.01376(14) & 0.00476(4) & 0.01047(6) &
+ 0.00255(2) & 0.00865(4)\\
+$s_{\rm est}$ & 0.0144(9) & 0.0354(11) & 0.0099(3) & 0.0174(4) & 0.0043(1) &
+ 0.0094(2)\\
+glueball band$/s_{\rm est}$ & 0.34 & 0.37 & 0.47 & 0.51 & 0.56 & 0.62\\
+$F(s_{\rm band})$ & 0.0099 & 0.0271 & 0.0095 & 0.0207 & 0.0051 & 0.0171
+\end{tabular}
+\end{center}
+The measured glueball band is between a third and two thirds of the model's.
+The measured energies lie above Eq.~\eqref{ym:num-dispersion}, by $1.5\%$ to
+$7\%$ at the four lowest nonzero momenta, and follow the relativistic relation
+\begin{equation}\label{ym:num-relativistic}
+ E_G(\mathbf p)^2=m_0^2+\mathbf p^2
+\end{equation}
+within $1.2\%$ at $n=6$ and $n=8$ and within $6\%$ at $n=4$. At each $n$ the
+value $s_{\rm band}$ is below $s_*=0.00629$ at the smaller coupling and above
+it at the larger one. Linear interpolation of $\log s_{\rm band}$ in $\beta$
+gives
+\begin{equation}\label{ym:num-band-crossing}
+ s_{\rm band}=s_*\quad\text{at}\quad
+ \beta=2.023,\ 2.268,\ 2.387\qquad(n=4,\ 6,\ 8),\qquad
+ n\,a\sqrt\sigma=2.70,\ 2.43,\ 2.23,
+\end{equation}
+with $a\sqrt\sigma$ from $E_T(L)=\sigma L-\frac{\pi}{3L}$ and the torelon at
+rest of the same runs. With Eq.~\eqref{ym:num-relativistic} for the glueball at
+$m_0=3.74\sqrt\sigma$, and the same relation for the torelons of length
+$2\ell$ with energy $2\sigma\ell-\frac{\pi}{6\ell}$ at rest, the two bands sum
+to $s_*$ at a short side $\ell=\frac{2.19}{\sqrt\sigma}$.
+
+The numbers $s_{\rm band}$ are statistics of sampled correlators at sampled
+couplings. On a lattice with periodic time an effective mass is not a bound on
+an energy; the values between separations $1$ and $2$ lie above those between
+$2$ and $3$, which raise the six sums by factors between $1.00$ and $1.25$
+without changing a side of $s_*$; and two points per $n$ carry no error on the
+crossing.
+
+The model of Eq.~\eqref{ym:num-dispersion} has no crossing of
+$\frac1{80}$ at $n=4$ or $n=6$ over the sampled couplings, and the measured
+bands cross at every $n$: the difference is the dispersion relation. Neither
+sum decides whether a seed exists. The $2^{++}$ states, the excited scalars,
+the states of several particles and the
+sectors with two or three units of flux are absent from both sums, and each
+of them raises $s_n$. To certify
 a seed, one needs an upper bound on $\kappa_\beta(n)$, which can be obtained
 from an upper bound on the entire excited trace in Eq.~\eqref{ym:num-kappa-trace}.
 In the terms of Proposition~\ref{ym:prop:sectors} with
 $\Gamma=\mathbb Z_2^3\times(\mathbb Z_{2n})^3$, the torelons lie in the
 sectors of nonzero flux, the glueball at $\mathbf k\ne0$ in the sectors of
 nonzero momentum, and the glueball at rest in the invariant sector. In the
-momentum-state model at $n=8$, $\beta=2.35$ these contribute
-$1.4\times10^{-5}$, $4.3\times10^{-3}$ and $1.7\times10^{-4}$ to
-$s_{\rm est}$: the model value of $1-w(n)$ is $4.3\times10^{-3}$ against the
-$6.25\times10^{-3}$ of Eq.~\eqref{ym:num-sector-seed}, and all but $0.3\%$ of
-it comes from the sheared partition functions, not from the twists.
+measured bands at $n=8$, $\beta=2.35$ these contribute
+$1.1\times10^{-4}$, $2.3\times10^{-3}$ and $1.6\times10^{-4}$ to
+$s_{\rm band}$: the part of $1-w(n)$ carried by these states is
+$2.4\times10^{-3}$ against the $6.25\times10^{-3}$ of
+Eq.~\eqref{ym:num-sector-seed}, and $96\%$ of it comes from the sheared
+partition functions, not from the twists.
 
 \subsection{Topology of center vortices and monopoles}\label{ym:num-topology}
 \paragraph{Vortex sheets.} After direct maximal center gauge
