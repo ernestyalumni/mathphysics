@@ -15,6 +15,8 @@ Ernest transferred strategy and coordination to Codex. R12 and the first N07 red
 
 The independent C23 review accepted the finite-volume transfer identity, including time one and the rank-one convention. R13 now has a sufficient information estimate, exact finite-group controls and an upper bound using conditional log-density widths. Obtaining those widths uniformly for SU(2) at bounded physical size remains open. [Transfer review](notes/YM-G02-C23-codex-2026-11-30.md) · [Conditional estimate and proof-worker results](notes/YM-R13-conditional-information.md).
 
+R14 maps the sufficient mixed-vacuum gap to every reconstructed phase. The finite thermal comparison isolates the reflected vacuum correlation and bounds the doubly excited block by the full-period excited trace. The required full trace estimate and its matching to the mixed continuum vacuum are open. A03 has a separate independent statement audit; its second-family comparison is pending. [Phase transfer and thermal estimate](notes/YM-R14-phase-gap.md) · [Public interface audit](notes/YM-A03-spec-redteam-codex.md).
+
 ## Earlier handoff
 
 Last updated: 2026-11-28 UTC, YM-O07 audit corrections and independent Codex review. The older session summaries below are retained as history, not as the current capability inventory.

@@ -131,3 +131,5 @@ These extend the research agenda, not the Millennium prize conditions. [Roadmap]
 | [YM-E03](tasks/YM-E03.md) | Gauge–matter existence / ultraviolet assumptions | local:24 | ready: definition/source milestone |
 | [YM-E04](tasks/YM-E04.md) | Matter infrared phases / chiral symmetry | local:25 | ready: definition/source milestone |
 | [YM-E05](tasks/YM-E05.md) | Curved-manifold existence specification | local:26 | ready: definition/source milestone |
+
+R14 has four kernel-checked lemmas and exact controls. Its open task is the finite-to-continuum identification of vacuum moments along a calibrated sequence. A03's independent Codex pass is frozen in the tracker pending the blind Claude pass. [R14](notes/YM-R14-phase-gap.md) · [A03](notes/YM-A03-spec-redteam-codex.md).
