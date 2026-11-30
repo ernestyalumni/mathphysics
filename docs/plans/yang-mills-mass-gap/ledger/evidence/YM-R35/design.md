@@ -1,0 +1,5 @@
+# Match the pinned Wilson sources to cyclic transfer kernels
+
+**Conjectured source identification to check.** The original source already contains finite-width cylinder selection, time reversal, a chronological Wilson kernel trace and product quadrature at fixed cutoff. Use the actual declarations in `YM/Slice/Resident`, `YM/Slice/Ordered`, `YM/Slice/Calendar` and `YM/TimeKernel/Trace`. Match the R33 fixed-width stems to those continuous source kernels. Test the adjoint orientation at the time-zero plane and the original bare coupling and partition divisor at all positive periods where the blocks fit. Establish explicitly which first, two-source and reflected moments the same finite quadrature approximates. A compact continuous cyclic integral can also be approximated without first defining a trace-class operator for a nonsymmetric insertion.
+
+Use the network-isolated original Lean source and deterministic mathematical controls. Keep each approximation fixed at one finite regulator before taking the ordered mesh and volume limits. Carry the uniform physical seed separately.
