@@ -1,0 +1,13 @@
+Original project pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464
+Original Lean 4.32.0, local offline Docker, using existing compiled imports
+'YM.OS.Chamber.cutoff_unique_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OS.Chamber.centered_bound_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OS.Chamber.cutoff_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OS.Chamber.cutoff_ground_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OS.Spread.Resolution.selected_words_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OS.Spread.Resolution.spectrum_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OS.Chamber.heat_forms_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OS.Chamber.selected_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.EveryPhase.boundary_band_from_mixed_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.EveryPhase.chamber_band_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.EveryPhase.boundary_band_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
