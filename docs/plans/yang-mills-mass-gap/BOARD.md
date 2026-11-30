@@ -14,8 +14,8 @@ Tracker items: YM-R01 = local:1, R02 = 2, R03 = 3, R04 = 4, R05 = 5, R08 = 6, A0
 | [YM-R02](tasks/YM-R02.md) | Digest N2 §2: defect ⇒ gap | T3 | ready | — | all |
 | [YM-R03](tasks/YM-R03.md) | Digest N2 §3, §9: mixing and transport | T3 | ready | — | all |
 | [YM-R04](tasks/YM-R04.md) | Digest N3 §8, §§12–15: gap and uniqueness | T3 | ready | — | all |
-| [YM-R05](tasks/YM-R05.md) | Define the unit-scale class 𝒞(β̄) from the Lean | T3 | ready | — | all |
-| [YM-R08](tasks/YM-R08.md) | Infrared end of the Lean: IV.1, V.1, V.3 | T2–T3 | ready | — | all |
+| [YM-R05](tasks/YM-R05.md) | Define the unit-scale class 𝒞(β̄) from the Lean | T3 | in-review | — | all |
+| [YM-R08](tasks/YM-R08.md) | Infrared end of the Lean: IV.1, V.1, V.3 | T2–T3 | in-review | — | all |
 | [YM-A03](tasks/YM-A03.md) | Red-team the formal statement (run twice, independently) | T3 | ready | — | all |
 | [YM-A04](tasks/YM-A04.md) | Independent transcription of the public theorem | T3 | ready | — | not the same agent as A03 |
 

@@ -1,0 +1,1 @@
+66 boundary pairs; all 14 nonempty proper subsets vanish and all four-wall contractions equal the predicted product divided by 64.
