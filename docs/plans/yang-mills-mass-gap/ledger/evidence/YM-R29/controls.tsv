@@ -1,0 +1,3 @@
+spatial_L	max_action_error	max_moment_error	max_force_observer_error
+2	5.329e-15	4.954e-15	2.354e-14
+4	1.243e-14	3.697e-13	6.914e-12
