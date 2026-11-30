@@ -1,0 +1,10 @@
+side selected-squares disjoint-used-edges remaining-edges
+4 16 64 128
+6 54 216 432
+8 128 512 1024
+10 250 1000 2000
+16 1024 4096 8192
+32 8192 32768 65536
+finite quaternion square at exp(beta)=2; partition plus, minus, max crossed score 10481/8192 325/256 2
+normalized endpoint cross ratio for that finite square 109851361/108160000
+Haar cap lower bound 1/32768 energy margin per site 5/32
