@@ -10,8 +10,8 @@ MODULES=[("YM-R26","ChamberGap"),("YM-R26","BoundaryGap"),
          ("YM-R30","SmearedWords"),("YM-R30","SmearedBand")]
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+def main(modules=MODULES, description=__doc__):
+    parser=argparse.ArgumentParser(description=description)
     parser.add_argument("checkout",type=Path)
     parser.add_argument("--image",default="ym-lean:4.32.0")
     args=parser.parse_args()
@@ -22,12 +22,12 @@ def main():
              "--cap-drop","ALL","--security-opt","no-new-privileges","--cpus","1",
              "--memory","4g","--memory-swap","4g","--tmpfs","/tmp:size=128m",
              "--mount",f"type=bind,src={tree},dst=/work,readonly"]
-    for peer in sorted({peer for peer,_ in MODULES}):
+    for peer in sorted({peer for peer,_ in modules}):
         command.extend(["--mount",f"type=bind,src={HERE.parent / peer},dst=/{peer},readonly"])
     script=["set -eu","export LEAN_PATH=/tmp:/work/.lake/build/lib/lean",
             'for pkg in /work/.lake/packages/*/.lake/build/lib/lean; do LEAN_PATH="$LEAN_PATH:$pkg"; done']
     expected=set()
-    for peer,module in MODULES:
+    for peer,module in modules:
         source=(HERE.parent/peer/(module+".lean")).read_text()
         names=re.findall(r"^#print axioms (\w+)$",source,re.MULTILINE)
         if not names or expected.intersection(names):

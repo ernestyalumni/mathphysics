@@ -1,0 +1,3 @@
+Independent period-two sums agree for 65536 fields Z 1588071927137/2 first 2 255/353
+period 12 source width 1 reflected gap 1 vacuum real width 0.005709732988850001 imag width 0.0032763022874896675 upper squared error 1.0857467818626005e-05 lower variance bound 2.9302732814192636
+period 12 source width 4 reflected gap 1 vacuum real width 0.02688574985662271 imag width 0.0025138766944411426 upper squared error 2.5212180070762304 lower variance bound 57.62206343664865
