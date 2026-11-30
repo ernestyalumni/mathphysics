@@ -1,0 +1,6 @@
+== start 2026-11-30T01:31:51Z  Darwin arm64  rustc 1.94.0 (4a4ef493e 2026-03-02)
+export sha256 f1268ab018d662f25a108f054fdce7ad2ca791ea7d96a0329effc9ce4206d43c
+nanoda_bin sha256 ce41bcc2d636f2375ddc2fabc123a554d4974a11805c59212007205b44bbcd9e
+== nanoda, 4 thread(s): 2026-11-30T01:32:21Z
+nanoda exit 143 at 2026-11-30T02:46:11Z
+peak rss kB (sampled every 30 s): 27435648

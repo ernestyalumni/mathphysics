@@ -1,0 +1,136 @@
+######## control-accept.log
+info: comparator_control: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+[landrun:warn] 2026/11/29 03:22:11 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+⚠ [2/3] Built Challenge (424ms)
+warning: Challenge.lean:1:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:12 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+[landrun:warn] 2026/11/29 03:22:13 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+✔ [2/3] Built Solution (376ms)
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:13 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+[landrun:warn] 2026/11/29 03:22:14 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+PEAK_RSS_KB 719644
+######## control-definition_mismatch.log
+info: comparator_control: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+[landrun:warn] 2026/11/29 03:22:22 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+⚠ [2/3] Built Challenge (407ms)
+warning: Challenge.lean:2:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:23 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+[landrun:warn] 2026/11/29 03:22:23 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+✔ [2/3] Built Solution (395ms)
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:24 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+uncaught exception: Const does not match between challenge and target 'reference'
+Command exited with non-zero status 1
+PEAK_RSS_KB 720320
+######## control-forbidden_axiom.log
+info: comparator_control: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+[landrun:warn] 2026/11/29 03:22:18 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+⚠ [2/3] Built Challenge (399ms)
+warning: Challenge.lean:1:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:19 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+[landrun:warn] 2026/11/29 03:22:20 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+✔ [2/3] Built Solution (402ms)
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:21 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+uncaught exception: Illegal axiom detected: 'unapproved'
+Command exited with non-zero status 1
+PEAK_RSS_KB 720196
+######## control-kernel_14576_closed.log
+info: comparator_control: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+[landrun:warn] 2026/11/29 03:22:31 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+⚠ [2/3] Built Challenge (395ms)
+warning: Challenge.lean:1:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:31 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, boom, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+[landrun:warn] 2026/11/29 03:22:32 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+✔ [2/3] Built Solution (1.6s)
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:34 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, boom, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+[landrun:warn] 2026/11/29 03:22:35 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+
+thread 'thread_0' (585) panicked at src/tc.rs:504:13:
+Invalid projection: W != C
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'thread_3' (588) panicked at src/tc.rs:504:13:
+Invalid projection: W != C
+
+thread 'thread_2' (587) panicked at src/tc.rs:504:13:
+Invalid projection: W != C
+
+thread 'thread_1' (586) panicked at src/tc.rs:504:13:
+Invalid projection: W != C
+nanoda kernel rejected the solution
+Running Lean default kernel on solution.
+Lean default kernel rejects the solution
+uncaught exception: nanoda exited with 101
+Command exited with non-zero status 1
+PEAK_RSS_KB 1591840
+######## control-kernel_14576.log
+info: comparator_control: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+[landrun:warn] 2026/11/29 03:22:25 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+⚠ [2/3] Built Challenge (409ms)
+warning: Challenge.lean:1:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:26 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, boom, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+[landrun:warn] 2026/11/29 03:22:27 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+✔ [2/3] Built Solution (1.5s)
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:28 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, boom, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+uncaught exception: Constant not found in solution 'C'
+Command exited with non-zero status 1
+PEAK_RSS_KB 1590040
+######## control-statement_mismatch.log
+info: comparator_control: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+[landrun:warn] 2026/11/29 03:22:15 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+⚠ [2/3] Built Challenge (401ms)
+warning: Challenge.lean:1:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:15 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+[landrun:warn] 2026/11/29 03:22:16 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+✔ [2/3] Built Solution (404ms)
+Build completed successfully (3 jobs).
+[landrun:warn] 2026/11/29 03:22:17 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, comparatorSmoke, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+uncaught exception: Challenge and solution theorem statement do not match: 'comparatorSmoke'
+Command exited with non-zero status 1
+PEAK_RSS_KB 720068

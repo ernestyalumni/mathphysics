@@ -1,0 +1,15 @@
+== sandboxed lake build Solution: 2026-11-29T11:52:03Z
+build exit 0
+== sandboxed export of 34 names from Solution: 2026-11-29T11:55:28Z
+export exit 0
+EXPORT_PEAK_RSS_KB 14826500 SECONDS 1274.00
+f1268ab018d662f25a108f054fdce7ad2ca791ea7d96a0329effc9ce4206d43c  solution.export
+3222392184 solution.export
+58577075 solution.export
+== nanoda, 4 thread(s): 2026-11-29T12:17:06Z
+nanoda exit 137
+Command terminated by signal 9
+NANODA_PEAK_RSS_KB 16734232 SECONDS 1095.38
+[landrun:warn] 2026/11/29 12:17:06 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+cgroup memory.events: low 0 high 0 max 10926 oom 1 oom_kill 1 oom_group_kill 0 
+== done, status 1: 2026-11-29T12:35:22Z

@@ -1,0 +1,5 @@
+Nov 28 20:00:56 <host> kernel: containerd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=-999
+Nov 28 20:00:56 <host> kernel: Free swap  = 176kB
+Nov 28 20:00:56 <host> kernel: Total swap = 4194296kB
+Nov 28 20:00:56 <host> kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=containerd.service,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-5583f2afa273fb78c150127ffb43e85f3302807bcbce0ae44607f46e1329cfc0.scope,task=nanoda_bin,pid=2002731,uid=1000
+Nov 28 20:00:56 <host> kernel: Out of memory: Killed process 2002731 (nanoda_bin) total-vm:15539112kB, anon-rss:12052484kB, file-rss:640kB, shmem-rss:0kB, UID:1000 pgtables:23904kB oom_score_adj:0

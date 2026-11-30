@@ -1,0 +1,45 @@
+# Tools of YM-A02, recorded 2026-11-30T02:47:44Z. Paths are relative to the work directory's tools/.
+image ym-a02:1  sha256:6b0494aa6e04eade35678fd568e0591fe4f7dd1e7b111f416c4b6bb3b59f1763  (built from docker/a02/Dockerfile on top of ym-lean:4.32.0 sha256:9ea0c10d5dee68ca90dec74db08fc6c0f8057096a4fb5611f035f0fda9cb92a1)
+
+directory              revision                                   origin
+comparator-4.34.0      d03acab154d269c06e60e4de7e4cc85deebff94b   https://github.com/leanprover/comparator.git (through a local clone)
+comparator-4.35.0      e3dcf3083fc53d44b27a4431fabf7d43181583f5   https://github.com/leanprover/comparator.git (through a local clone)
+lean4export-4.32.0     4e7915201d3f9f04470d9eae002fa695f7cdc589   https://github.com/leanprover/lean4export.git (through a local clone)
+landrun                573aa723afb16bb1da2dbe24fc00df46cd0ad13b   https://github.com/Zouuup/landrun.git
+nanoda_lib             0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929   https://github.com/ammkrn/nanoda_lib.git
+
+lean-toolchain files:
+  comparator-4.34.0: leanprover/lean4:v4.34.0
+  comparator-4.35.0: leanprover/lean4:v4.35.0
+  lean4export-4.32.0: leanprover/lean4:v4.32.0
+
+lean4export revision required by each Comparator (lake-manifest.json), used only to build Comparator's parser library:
+  comparator-4.34.0: 076e8e57707e813375e8f9da8bf989799ace9680
+  comparator-4.35.0: 5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe
+
+binaries (sha256):
+8efd5e1532b5e47d5ed5ead9ea42483068fbba81ad76e486ff8d2dbcf76e00f2  comparator-4.34.0/.lake/build/bin/comparator
+3300f5a725ae8dcbfb88b3eb0c605c5737ec8e02bc3033f80665a182d997b023  comparator-4.35.0/.lake/build/bin/comparator
+e57369980b0b81228580ce08066fb9bd738e717e002673a143f4956d217266b0  lean4export-4.32.0/.lake/build/bin/lean4export
+f0d3d566603241b6c5284c2c73dab953e3944a5c14342d74d1fcf59a704a243a  /usr/local/bin/landrun
+cd99d77b0c6f834867883e6c8d6a76ea303172f36e02f2052d2c65bffacf0867  /usr/local/bin/nanoda_bin
+
+group's pins (verification/tool-pins.json):
+{
+  "tools": [
+    {
+      "name": "comparator",
+      "url": "https://github.com/leanprover/comparator.git",
+      "revision": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+      "toolchain": "leanprover/lean4:v4.34.0"
+    },
+    {
+      "name": "lean4export",
+      "url": "https://github.com/leanprover/lean4export.git",
+      "revision": "4e7915201d3f9f04470d9eae002fa695f7cdc589",
+      "toolchain": "leanprover/lean4:v4.32.0"
+    }
+  ],
+  "mode": "upstream-development-launcher",
+  "external_kernel": false
+}

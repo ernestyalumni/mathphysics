@@ -32,3 +32,10 @@ Paths are relative to `repos/`. `O` = `yang-mills-group/OpenAI-YM-20261028@3456e
 - **Ledger:** claim C27 records the limit of our local kernel evidence.
 
 GAP: no one has checked whether the group knew of issue 14576 when it chose its Comparator pin. The pin is later than the fix, which is what matters for the result.
+
+## Update 2026-11-30 (YM-A02)
+
+- "What follows" item 1 is resolved: Comparator with the kernel of Lean 4.35.0, on Linux with the real `landrun`, accepts `YangMills.jointExistence` and the two review targets (`notes/YM-A02-isolated-comparator.md`, claim C31).
+- "What follows" item 2, first sentence, is now reproduced instead of inferred: the Lean 4.34.0 kernel, the 4.35.0 kernel and nanoda all reject a closed variant of the reproducer (claim C32). Comparator stops the verbatim reproducer earlier, because its export is not closed.
+- The second kernel proposed for YM-A02 gave no verdict on the main theorem (claim C33).
+- Item 3 and the YM-A03 action are unchanged: the `vintage` command has still not been examined.

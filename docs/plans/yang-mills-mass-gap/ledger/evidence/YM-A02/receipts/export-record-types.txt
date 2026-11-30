@@ -1,0 +1,9 @@
+# Record types of the export of YangMills.jointExistence (first JSON key of each line), 2026-11-30
+# sha256 f1268ab018d662f25a108f054fdce7ad2ca791ea7d96a0329effc9ce4206d43c, 3222392184 bytes, 58577075 lines
+axiom 3
+def 35829
+inductive 3389
+opaque 58
+quot 4
+thm 141671
+# sum of declaration records: 180954. nanoda numbers constructors and recursors separately, so its indices run higher.

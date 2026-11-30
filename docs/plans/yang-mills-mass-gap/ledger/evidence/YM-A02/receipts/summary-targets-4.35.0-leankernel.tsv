@@ -1,0 +1,4 @@
+utc	judge	name	exit	seconds	peak_rss_kb	verdict
+2026-11-29T18:51:14Z	4.35.0	comparator-submission-leankernel	0	4393	12518084	PASS
+2026-11-29T20:46:10Z	4.35.0	comparator-acceptance-leankernel	0	6896	12335224	PASS
+2026-11-29T22:31:57Z	4.35.0	comparator-ope-leankernel	0	6346	12709224	PASS

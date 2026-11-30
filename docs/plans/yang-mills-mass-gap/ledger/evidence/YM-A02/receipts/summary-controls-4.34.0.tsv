@@ -1,0 +1,7 @@
+utc	judge	name	exit	seconds	peak_rss_kb	verdict
+2026-11-29T03:22:14Z	4.34.0	control-accept	0	3	719644	PASS
+2026-11-29T03:22:18Z	4.34.0	control-statement_mismatch	1	4	720068	PASS
+2026-11-29T03:22:22Z	4.34.0	control-forbidden_axiom	1	4	720196	PASS
+2026-11-29T03:22:25Z	4.34.0	control-definition_mismatch	1	3	720320	PASS
+2026-11-29T03:22:30Z	4.34.0	control-kernel_14576	1	5	1590040	PASS
+2026-11-29T03:22:36Z	4.34.0	control-kernel_14576_closed	1	6	1591840	PASS

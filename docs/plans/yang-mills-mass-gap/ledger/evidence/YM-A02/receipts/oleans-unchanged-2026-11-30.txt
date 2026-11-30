@@ -1,0 +1,7 @@
+# After all Comparator runs of YM-A02: the compiled files of the submission copy against the hash list taken
+# before the first run (ledger/evidence/YM-A01/oleans.sha256.gz). Command, in the submission copy:
+#   find .lake/build -name '*.olean' -newer <hash list> | wc -l ; find .lake/build -name '*.olean' | wc -l ; sha256sum -c --quiet <hash list>
+olean files newer than the hash list: 0
+olean files: 9470
+sha256sum -c exit 0 at 2026-11-30T02:55:27Z; lines of output: 0
+(sha256sum -c --quiet prints one line per file that fails; it printed none)

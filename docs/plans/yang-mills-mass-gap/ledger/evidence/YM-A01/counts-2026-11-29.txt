@@ -1,0 +1,21 @@
+modules built, session 1      7035
+modules built, session 2      2435
+distinct modules built        9470
+modules built more than once  0
+error lines                   0
+warnings                      2453
+files with warnings           1063
+deprecation warnings          66
+`sorry` warnings              [('Challenge.lean', 5, 8)]
+group: warnings               2453 (summary says 2453)
+group: files with warnings    1063 (summary says 1063)
+warnings only in our build    0
+warnings only in the group's  0
+warning group (ours, classified by the group's category of the same warning)
+   1955  Unused variables, section variables, or simp arguments
+    403  Unused/unreachable tactics, unnecessary focus or simpa
+     66  Deprecated declarations
+     26  Other linter messages and tactic suggestions
+      2  Exponentiation left unevaluated at a configured threshold
+      1  Challenge.lean sorry
+      0  not in the group's list

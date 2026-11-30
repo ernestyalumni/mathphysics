@@ -1,0 +1,11 @@
+stage: "integrity"
+status: "passed"
+started_utc: "2026-11-29T02:32:05.334425+00:00"
+finished_utc: "2026-11-29T02:32:12.082886+00:00"
+platform: "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+source: "<repos>/yang-mills-work/OpenAI-YM-20261028-a01"
+source_build_present_at_start: true
+input_manifest_hashes: {"provenance/package-files.json": "dbfae791e08c90190d1e4d9f26ffb15ac6729ebe78ca59abaf72c4a51935b861", "provenance/review-imports.json": "f1045a64c01149afb0c0c9d97714ded36e725373ce0f127a3e477e0584860507", "provenance/october-import.json": "1ee2d290dfa6786ccd7888a4db7be48cbb55aad72a53e2533b2e1834b2ff1bb8"}
+integrity_before: {"submission_files": 9508, "review_modules": 43, "submission_manifest_sha256": "7b4aefb2b7554495342c87ae9123e3e4137d02f0c03a08ed3eefe5988f4d9329", "passed": true}
+integrity_after: {"submission_files": 9508, "review_modules": 43, "submission_manifest_sha256": "7b4aefb2b7554495342c87ae9123e3e4137d02f0c03a08ed3eefe5988f4d9329", "passed": true}
+os_correspondence: {"passed": true, "limitation": "Text correspondence after documented normalization; full upstream projects are not jointly compiled."} ['OSInnerProduct', 'OsterwalderSchraderAxioms', 'OSArityLinearGrowthCondition', 'BorchersSequence']

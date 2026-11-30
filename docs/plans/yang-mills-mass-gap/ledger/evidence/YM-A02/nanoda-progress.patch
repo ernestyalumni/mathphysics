@@ -1,0 +1,17 @@
+diff --git a/src/tc.rs b/src/tc.rs
+index d1a9f94..3babd24 100644
+--- a/src/tc.rs
++++ b/src/tc.rs
+@@ -166,7 +166,12 @@ impl<'p> ExportFile<'p> {
+                                 loop {
+                                     let idx = task_num.fetch_add(1, Relaxed);
+                                     if let Some((_, declar)) = self.declars.get_index(idx) {
++                                        // YM-A02 diagnostic build: report start and end of every declaration
++                                        let name = self.with_ctx(|ctx| format!("{:?}", ctx.debug_print(declar.info().name)));
++                                        let t0 = std::time::Instant::now();
++                                        eprintln!("S {} {}", idx, name);
+                                         self.check_declar(declar);
++                                        eprintln!("D {} {:.1}", idx, t0.elapsed().as_secs_f64());
+                                     } else {
+                                         break
+                                     }

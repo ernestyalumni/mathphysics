@@ -63,8 +63,8 @@ Tracker items: YM-O01 = local:9, T01 = 10, T02 = 11, T05 = 12, G02 = 13.
 
 | ID | Title | Tier | Status |
 |---|---|---|---|
-| [YM-A01](tasks/YM-A01.md) | Clean rebuild on Linux, in Docker | T2 | ready (after O01 review); many hours of CPU |
-| [YM-A02](tasks/YM-A02.md) | Comparator with real isolation; second kernel | T2–T3 | blocked:YM-A01 |
+| [YM-A01](tasks/YM-A01.md) | Clean rebuild on Linux, in Docker | T2 | receipts reviewed by Codex 2026-11-30 (see the PI handoff) (`notes/YM-A01-linux-rebuild.md`, tracker local:29): 9,470 modules, 0 errors, the 2,453 warnings identical to the group's as a set, 250,319 / 100,168 declarations reproduced; one minor finding (three stale cells in the shipped usage table) |
+| [YM-A02](tasks/YM-A02.md) | Comparator with real isolation; second kernel | T2–T3 | receipts reviewed by Codex 2026-11-30 (see the PI handoff) (`notes/YM-A02-isolated-comparator.md`, tracker local:30): the three targets pass with the Lean 4.35.0 kernel under real `landrun`; six controls pass on two judges; nanoda gave **no verdict** on the main theorem (open question to Ernest: rerun on the Mac) |
 | [YM-T04](tasks/YM-T04.md) | `lean-graph` query tool | T2 | ready |
 | [YM-T10](tasks/YM-T10.md) | Exact small-lattice evaluation | T2–T3 | ready; first slice exists (`Rust/lattice-gauge/src/z2_gauge.rs`): extend to Z_N, transfer-matrix method, SU(2) characters |
 | [YM-T11](tasks/YM-T11.md) | Calculus on words of group elements | T3 | blocked:YM-R01 |

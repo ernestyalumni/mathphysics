@@ -1,0 +1,20 @@
+diagnostic nanoda_bin sha256 8c75bb86c564026f457313fb1fdcabdc876ed2280e5de5b94a7f33afe9ed3059
+export sha256 f1268ab018d662f25a108f054fdce7ad2ca791ea7d96a0329effc9ce4206d43c
+start 2026-11-30T02:52:34Z
+exit 137 at 2026-11-30T03:03:35Z
+cgroup memory.events: low 0 high 0 max 179 oom 4 oom_kill 1 oom_group_kill 0 
+declarations started 187365, finished 187361, highest index started 187364
+slowest finished:
+      11.2 s  #180587  YM.Trace.Pilot.glitter'
+       9.3 s  #180718  YM.Trace.Pilot.roadway
+       9.1 s  #180698  YM.Trace.Pilot.loom_bij
+       8.2 s  #167264  YM.Trace.Pilot.lace_h
+       5.2 s  #140662  YM.Push.Mark.potage
+       4.2 s  #164418  YM.Trace.Shelves.Larch._proof_3
+       3.0 s  #164445  YM.StressFlux.vectorProjection_onto
+       3.0 s  #164505  YM.StressFlux.tensorProjection_onto
+started and not finished:
+  #178358  YM.PhysicalNext.Repeat.Luna.uniformE
+  #186447  YM.Pert.Align.key_orb
+  #187042  YM.Pert.Align.orbit_eq
+  #187364  YM.Pert.Bare.tensor_jet

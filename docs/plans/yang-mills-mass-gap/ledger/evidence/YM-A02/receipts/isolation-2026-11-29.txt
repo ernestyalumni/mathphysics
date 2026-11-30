@@ -1,0 +1,18 @@
+date        2026-11-29T17:38:51Z
+kernel      6.8.0-149-generic
+landrun     landrun version 0.2.0   sha256 f0d3d566603241b6c5284c2c73dab953e3944a5c14342d74d1fcf59a704a243a
+uid         1000
+CapEff      0000000000000000   (0 = no capabilities)
+NoNewPrivs  1
+interfaces  lo   (network none: loopback only)
+
+write into the directory given as writable           plain: allowed                landrun: allowed                OK
+write into a sibling directory                       plain: allowed                landrun: denied (EACCES)        OK
+write into the project's .lake (Docker: rw)          plain: allowed                landrun: denied (EACCES)        OK
+write into /tmp                                      plain: allowed                landrun: denied (EACCES)        OK
+TCP connect to 127.0.0.1                             plain: allowed                landrun: denied (EACCES)        OK
+connect to a UNIX socket (not covered, ABI v4)       plain: allowed                landrun: allowed                OK
+
+UNIX sockets visible in the container, outside the run directory:
+  (end of list)
+status 0

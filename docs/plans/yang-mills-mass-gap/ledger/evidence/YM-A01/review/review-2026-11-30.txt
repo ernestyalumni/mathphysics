@@ -1,0 +1,66 @@
+stage review | status passed | started 2026-11-30T02:43:37.897345+00:00 | finished 2026-11-30T03:38:26.737492+00:00
+platform Linux-6.8.0-149-generic-x86_64-with-glibc2.36
+lean Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+dependency pins checked: plausible@e12c1910fe, LeanSearchClient@c5d5b8fe6e, importGraph@7e9612bf0b, proofwidgets@6e311e2a84, aesop@a7dbf0c63b, Qq@38d591e778, batteries@023ce7d62a, Cli@88679d088c, mathlib@81a5d257c8
+integrity before: {"submission_files": 9508, "review_modules": 43, "submission_manifest_sha256": "7b4aefb2b7554495342c87ae9123e3e4137d02f0c03a08ed3eefe5988f4d9329", "passed": true}
+integrity after:  {"submission_files": 9508, "review_modules": 43, "submission_manifest_sha256": "7b4aefb2b7554495342c87ae9123e3e4137d02f0c03a08ed3eefe5988f4d9329", "passed": true}
+review modules compiled: 43; warnings or errors in their output: 0; fresh objects: True
+the 13 audited endpoints and their axioms:
+   YMReview.Acceptance.finite_law_on_family ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.Acceptance.lattice_and_scale ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.Acceptance.phase_and_os ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.Acceptance.translation_ward ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.Acceptance.operator_content ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.Acceptance.leading_trace ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.Acceptance.accepted_of_source ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.Acceptance.combined_acceptance ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.OPE.from_source ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.OPE.phase_difference ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.OPE.constructed ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.OPE.channel_assembly ['propext', 'Classical.choice', 'Quot.sound']
+   YMReview.OPE.single_field ['propext', 'Classical.choice', 'Quot.sound']
+all axiom reports in the review modules: 96; with an axiom outside the three permitted: 0
+module, exit code, seconds:
+   review-ClusterCore 0 715.804
+   review-ClusterCones 0 5.837
+   review-SourceScalar 0 4.976
+   review-ClusterKernel 0 4.888
+   review-YangMills.OSRecon.Vendored.Spacetime 0 5.277
+   review-YangMills.OSRecon.Vendored.TensorProduct 0 9.131
+   review-YangMills.OSRecon.Vendored.ZeroDiagonal 0 7.283
+   review-YangMills.OSRecon.Vendored.OSConj 0 7.751
+   review-YangMills.OSRecon.Vendored.Axioms 0 6.884
+   review-Coordinates 0 6.067
+   review-ImportedCenterWeights 0 4.049
+   review-ImportedDiagonalFlatBounds 0 8.99
+   review-TargetKernel 0 5.071
+   review-ClusterTarget 0 4.845
+   review-Temperedness 0 8.797
+   review-ClusterDomination 0 6.093
+   review-ImportedSchwartzDomain 0 4.469
+   review-ImportedSchwartzProduct 0 9.515
+   review-ClusterSchwartz 0 5.77
+   review-Invariance 0 5.35
+   review-ReflectionTransport 0 6.802
+   review-ImportedSchwartzCutoffs 0 8.678
+   review-ImportedReflectionApproximation 0 5.825
+   review-ReflectionPositivity 0 4.872
+   review-YangMills.OSRecon.Growth 0 7.261
+   review-ArityGrowth 0 10.332
+   review-RemainingObligations 0 1994.843
+   review-CompleteOS 0 243.922
+   review-ImportedAFGauge 0 3.667
+   review-ImportedAFSpecification 0 4.042
+   review-AFSourceBridge 0 12.086
+   review-CommonScaleAudit 0 4.225
+   review-NonzeroPhysicalObservable 0 14.095
+   review-TwoPointPhysicalObservable 0 15.298
+   review-CompletenessAudit 0 4.317
+   review-WardFormulationAudit 0 4.371
+   review-ImportedLGTData 0 8.306
+   review-LGTWilsonBridge 0 14.795
+   review-AcceptanceSpec 0 15.017
+   review-CombinedAcceptance 0 13.208
+   review-AxiomAudit 0 10.189
+   review-OPESpec 0 7.545
+   review-OPECheck 0 13.198
