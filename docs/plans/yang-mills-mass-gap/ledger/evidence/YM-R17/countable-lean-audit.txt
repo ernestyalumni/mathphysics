@@ -1,0 +1,3 @@
+
+OK   YMFormal.TransverseSign
+OK   axioms: 4 theorems, only propext, Classical.choice, Quot.sound

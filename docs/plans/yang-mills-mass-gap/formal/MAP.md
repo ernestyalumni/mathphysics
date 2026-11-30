@@ -44,6 +44,6 @@ Replica exchange for the short-side seed is developed in [YM-R13](../notes/YM-R1
 
 `YMFormal.PhaseFilter` contains `phase_response_zero`, `phase_filter_zero`, `phase_moment_interval_zero`, and `thermal_excited_block_le`. They address continuous phase responses, dense filters, exclusion of a spectral interval by moments, and the doubly excited contribution to a finite thermal trace. The application requires an independent physical gap or full excited-trace estimate and identification of the continuum vacuum moments. [Derivation](../notes/YM-R14-phase-gap.md).
 
-`YMFormal.centered_vacuum_moment_limit`, in the module `YMFormal.VacuumLimit`, gives the scalar-centered passage in R08. The strict finite covariance lemma in `YMFormal.TransverseSign` is `YMFormal.strict_opposite_covariance`; R17 uses a countable version with a witnessed strict pair.
+`YMFormal.centered_vacuum_moment_limit`, in the module `YMFormal.VacuumLimit`, gives the scalar-centered passage in R08. The strict finite covariance lemma in `YMFormal.TransverseSign` is `YMFormal.strict_opposite_covariance`; `YMFormal.strict_countable_opposite_covariance` checks the countable sign from a witnessed strict pair and the four stated summability assumptions.
 
 `YMFormal.bounded_product_difference` in `YMFormal.DiskMoments` controls the error in a product of bounded submoments in [R18](../notes/YM-R18-anisotropic-window.md).
