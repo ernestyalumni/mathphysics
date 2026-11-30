@@ -1,0 +1,2 @@
+1008 complex rational comparisons, 84 two-state diagonal equality cases, 1008 invariant scalar shifts.
+Counterexample to replacing u by u^2: u=1/16, squared error=4/289, variance=64/289, u^2 variance=1/1156.

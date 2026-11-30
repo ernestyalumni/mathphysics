@@ -1,0 +1,3 @@
+OK   YMFormal.SlabComparison
+OK   axioms: 9 theorems, only propext, Classical.choice, Quot.sound
+Full integrated audit: 174 theorems, same allowlist.
