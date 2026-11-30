@@ -9,7 +9,7 @@ Label: proved here from the purity proposition of the mono-notes (§3), checked 
    κ(n) = κ_Γ(n) − 2 log w(n) + log w(2n),
 
    where κ_Γ(n) ≥ 0 is the same cost computed in the invariant sector alone and w(2n) belongs to the doubled box.
-2. **What the seed needs.** F(min(1/w(n) − 1, 1)) ≤ κ(n). So κ(n) ≤ 1/80 forces 1 − w(n) ≤ 0.00625: averaged over all gluings g, the partition function of the seed box changes by at most 0.625%. For the center alone: the seven twist ratios satisfy Σ_{k≠0} (1 − z_k) ≤ 0.0500, so every twist free energy in a plane through the short direction is at most 0.0513.
+2. **What the seed needs.** F(min(1/w(n) − 1, 1)) ≤ κ(n). So κ(n) ≤ 1/80 forces 1 − w(n) < 0.006251: averaged over all gluings g, the partition function of the seed box changes by less than 0.6251%. For the center alone: the seven twist ratios satisfy Σ_{k≠0} (1 − z_k) < 0.050002, so every twist free energy in a plane through the short direction is at most 0.0513.
 3. **What the ratios give.** κ(n) ≤ κ_Γ(n) + 2 log(1/w(n)). If 1 − w(n) ≤ 0.003 and the invariant sector has κ_Γ(n) ≤ 0.006, then κ(n) ≤ 1/80.
 4. **So the two conjectures are related as follows.** The seed implies the twist statement on the seed box, with the rate in item 2. The twist statement does not imply the seed: it controls the nonzero electric-flux sectors only. Two more parts remain, the nonzero-momentum sectors (shifts) and the invariant sector.
 5. **Which part binds.** For ℤ₂ at strong coupling the flux part is everything: at the exact crossing κ(1) = 1/80 (β = 0.0227842), Σ_k (1 − z_k) = 0.04977 of the allowed 0.05000. For SU(2) in the scaling window the estimate of YM-N06 says the opposite: at n = 8, β = 2.35 the flux sectors carry 0.3% of the excited trace and the nonzero-momentum sectors 96%.
@@ -46,11 +46,11 @@ This uses positivity of the glued partition functions only, not a positive groun
 
 *Proof.* The eigenspace of λ₁ > 0 is finite dimensional and invariant under the commuting unitaries of Γ, so it contains a common eigenvector ψ with some character χ₁. Then t_{χ₁}(n) ≥ λ₁ⁿ, and (b) gives λ₁ⁿ ≤ w(n) Z(n). Since Z(n) = λ₁ⁿ(1 + s_n), s_n ≥ 1/w(n) − 1. The last step is the bound κ(n) ≥ F(min(s_low, 1)) for every s_low ≤ s_n (mono-notes, Section "The short-side cost as a sum over excited states"). ∎
 
-**(d) Seed.** If κ(n) ≤ 1/80 then 1 − w(n) ≤ s_*/(1 + s_*) = 0.006250, with s_* = 0.0062895 the root of F(s) = 1/80.
+**(d) Seed.** If κ(n) ≤ 1/80 then 1 − w(n) ≤ s_*/(1 + s_*) ≈ 0.00625016, with s_* = 0.0062895 the root of F(s) = 1/80.
 
 *Proof.* κ(n) ≤ 1/80 < log 2 gives s_n ≤ s_* (same section), and 1/w − 1 ≤ s_n. ∎
 
-For a subgroup the same holds with its own average. For the center ℤ₂³: 1 − w = (1/8) Σ_{k≠0} (1 − z_k), so Σ_{k≠0} (1 − z_k) ≤ 8 s_*/(1 + s_*) = 0.0500, each 1 − z_k ≤ 0.0500, and each twist free energy −log z_k ≤ −log 0.95 = 0.0513.
+For a subgroup the same holds with its own average. For the center ℤ₂³: 1 − w = (1/8) Σ_{k≠0} (1 − z_k), so Σ_{k≠0} (1 − z_k) ≤ 8 s_*/(1 + s_*) < 0.050002, each 1 − z_k < 0.050002, and each twist free energy −log z_k < −log(1 − 0.050002) < 0.0513.
 
 **(e) Exact split and upper bound.** With κ_Γ(n) := 2 log t_1(n) − log t_1(2n),
 
@@ -60,7 +60,7 @@ For a subgroup the same holds with its own average. For the center ℤ₂³: 1 �
 
 Here w(2n) is formed with the same group on the box whose short side is doubled, the cube (2n)⁴.
 
-**(f) In terms of electric flux.** For the center, the weights of the flux sectors e ∈ 𝔽₂³ are w_e = t_e/Z, and 1 − z_k = 2 Σ_{e: k·e odd} w_e. Each e ≠ 0 is odd for four of the eight k, so Σ_{k≠0} (1 − z_k) = 8 Σ_{e≠0} w_e: the seed allows the nonzero-flux sectors a total weight of 0.625%.
+**(f) In terms of electric flux.** For the center, the weights of the flux sectors e ∈ 𝔽₂³ are w_e = t_e/Z, and 1 − z_k = 2 Σ_{e: k·e odd} w_e. Each e ≠ 0 is odd for four of the eight k, so Σ_{k≠0} (1 − z_k) = 8 Σ_{e≠0} w_e: the seed allows the nonzero-flux sectors a total weight below 0.6251%.
 
 ## 4. Checks
 
@@ -92,7 +92,7 @@ From the energies of YM-N06 (`ledger/evidence/YM-N06/reduction.json`), with the 
 
 - The momentum sectors carry 89% to 99% of the estimated excited trace at these points. The center flux is at most 6% and the invariant sector 1% to 5%.
 - So the condition that binds is insensitivity to shifts: |Γ|⁻¹ Σ_a (1 − z_a) small over the (2n)³ sheared closings of the box. A proof of the vanishing twist free energy would settle the smallest of the three parts.
-- **Wilson loops** (source-claims): Kovács and Tomboulis, hep-lat/0002004, Eq. (4), state for a reflection-positive plaquette action and a rectangular loop C in a plane with sides L₁, L₂ that ⟨tr U[C]⟩ ≤ (1 − Z(−1)/Z)^{A_C/(L₁L₂)}, and cite Tomboulis and Yaffe, Commun. Math. Phys. 100 (1985) 313. Read through a fetching subagent in the HTML of the arXiv paper; the original was not opened, and the normalization of the trace was not checked. With item (d), a seed box would give ⟨tr U[C]⟩ ≤ 0.05^{A_C/(2n²)} for loops in the planes through its short direction.
+- **Wilson loops** (source-claims): Kovács and Tomboulis, hep-lat/0002004, Eq. (4), state for a reflection-positive plaquette action and a rectangular loop C in a plane with sides L₁, L₂ that ⟨tr U[C]⟩ ≤ (1 − Z(−1)/Z)^{A_C/(L₁L₂)}, and cite Tomboulis and Yaffe, Commun. Math. Phys. 100 (1985) 313. Read through a fetching subagent in the HTML of the arXiv paper; the original was not opened, and the normalization of the trace was not checked. With item (d), a seed box would give ⟨tr U[C]⟩ ≤ 0.050002^{A_C/(2n²)} for loops in the planes through its short direction.
 
 ## 6. Not done / not checked
 

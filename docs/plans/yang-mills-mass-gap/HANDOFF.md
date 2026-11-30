@@ -2,6 +2,12 @@
 
 **Branches (2026-11-25).** `master` is the one gold version; all earlier program branches are merged or superseded and deleted. Work in worktrees as usual; work is gathered into `master` from time to time, when Ernest asks. Rules: [06-AGENT-PROTOCOL.md](06-AGENT-PROTOCOL.md) §4. Branch names in the log below are history.
 
+## Current state, 2026-11-30 UTC
+
+Ernest transferred strategy and coordination to Codex. R12 and the first N07 reduction reached master at `35cbb5c`. The prior numerical lead owns the existing N07b runs through explicit release. **Conjectured:** uniform smallness of the short-side cost at bounded physical size. **Inconclusive:** the measured bands and the fine-lattice early-time estimates leave that input open. The conditional short-side recurrence and its spectral hypotheses are mapped in `formal/MAP.md`. The ranked weekly plan and independent branch review are in [the PI handoff](notes/YM-PI-2026-11-30.md).
+
+## Earlier handoff
+
 Last updated: 2026-11-28 UTC, YM-O07 audit corrections and independent Codex review. The older session summaries below are retained as history, not as the current capability inventory.
 
 ## Current state (2026-11-28, YM-O07/local:28)
