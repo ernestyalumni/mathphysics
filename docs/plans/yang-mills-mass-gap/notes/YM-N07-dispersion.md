@@ -121,3 +121,5 @@ Written after the six fits above were read and before any file of the runs below
 4. n = 12: for the three lowest nonzero momenta E_1 is within 3% of sqrt(E_1(0)² + p²).
 
 **Limits stated in advance.** The n = 12 runs have about a tenth of the n = 8 statistics per coupling, so more classes fall back to E_0, which lowers s; the report gives their number. GPU streams and CPU streams are different Markov chains of the same algorithm.
+
+**Deviations, recorded 2026-11-29 before any file of these runs was analyzed.** Under eight streams the laptop GPU sat at 89 °C with the driver's thermal slowdown active and the CPU at 96 °C. Streams 8743, 8744, 8747 and 8748 were stopped by hand 20 minutes after launch, with two complete bins each; those bins are set aside and not analyzed. The laptop contributes two streams per coupling (seeds 8741, 8742 and 8745, 8746), fitted with `dispersion_fit 12 20`; the combined n = 12 fit uses `dispersion_fit 12 4` on ten streams per coupling.
