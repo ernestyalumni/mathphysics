@@ -1,0 +1,16 @@
+target	requested route	first judgment	feedback judgment
+fiber marginalization	deepseek/deepseek-v4-pro	passed	unneeded
+fiber marginalization	google/gemini-4-neon	passed	unneeded
+fiber marginalization	moonshotai/kimi-k3.1-pro	passed	unneeded
+Jensen entropy bound	deepseek/deepseek-v4-pro	compiler_error	compiler_error
+Jensen entropy bound	google/gemini-4-neon	passed	unneeded
+Jensen entropy bound	moonshotai/kimi-k3.1-pro	passed	unneeded
+Gram identity	deepseek/deepseek-v4-pro	compiler_error	compiler_error
+Gram identity	google/gemini-4-neon	passed	unneeded
+Gram identity	moonshotai/kimi-k3.1-pro	passed	unneeded
+positive radius slack	deepseek/deepseek-v4-pro	no valid submission	compiler_error
+positive radius slack	google/gemini-4-neon	passed	unneeded
+positive radius slack	moonshotai/kimi-k3.1-pro	compiler_error	passed
+conditional entropy width	deepseek/deepseek-v4-pro	compiler_error	compiler_error
+conditional entropy width	google/gemini-4-neon	passed	unneeded
+conditional entropy width	moonshotai/kimi-k3.1-pro	compiler_error	passed

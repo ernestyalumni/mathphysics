@@ -13,6 +13,8 @@ Codex holds PI coordination. [The 52-packet register](notes/YM-O08-consolidation
 
 Ernest transferred strategy and coordination to Codex. R12 and the first N07 reduction reached master at `35cbb5c`. The prior numerical lead owns the existing N07b runs through explicit release. **Conjectured:** uniform smallness of the short-side cost at bounded physical size. **Inconclusive:** the measured bands and the fine-lattice early-time estimates leave that input open. The conditional short-side recurrence and its spectral hypotheses are mapped in `formal/MAP.md`. The ranked weekly plan and independent branch review are in [the PI handoff](notes/YM-PI-2026-11-30.md).
 
+The independent C23 review accepted the finite-volume transfer identity, including time one and the rank-one convention. R13 now has a sufficient information estimate, exact finite-group controls and an upper bound using conditional log-density widths. Obtaining those widths uniformly for SU(2) at bounded physical size remains open. [Transfer review](notes/YM-G02-C23-codex-2026-11-30.md) · [Conditional estimate and proof-worker results](notes/YM-R13-conditional-information.md).
+
 ## Earlier handoff
 
 Last updated: 2026-11-28 UTC, YM-O07 audit corrections and independent Codex review. The older session summaries below are retained as history, not as the current capability inventory.

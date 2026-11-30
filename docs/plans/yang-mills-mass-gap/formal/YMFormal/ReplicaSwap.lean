@@ -137,4 +137,20 @@ theorem replica_purity_le_twice_information {ι κ : Type*} [Fintype ι] [Fintyp
   norm_num at hlog
   linarith only [he, hlog]
 
+/-- A normalized positive likelihood ratio with bounded log oscillation has small
+relative entropy. Here f is log(reference density / true density) under the true law. -/
+theorem replica_conditional_entropy_oscillation {Ω : Type*} [MeasurableSpace Ω]
+    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (f : Ω → ℝ)
+    (a b : ℝ) (hab : a ≤ b) (hm : AEMeasurable f μ)
+    (hb : ∀ᵐ ω ∂μ, f ω ∈ Set.Icc a b)
+    (hn : (∫ ω, Real.exp (f ω) ∂μ) = 1) :
+    -(∫ ω, f ω ∂μ) ≤ (b-a)^2/8 := by
+  have h := (ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc hm hb).mgf_le 1
+  have split (x y : ℝ) : Real.exp (x-y) = Real.exp x * Real.exp (-y) := by
+    rw [Real.exp_sub, Real.exp_neg, div_eq_mul_inv]
+  simp only [ProbabilityTheory.mgf, one_mul, split, MeasureTheory.integral_mul_const, hn] at h
+  have hlog := Real.exp_le_exp.mp h
+  norm_num [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hab)] at hlog
+  linarith
+
 end YMFormal
