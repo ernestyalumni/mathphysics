@@ -1,0 +1,1 @@
+complete and interrupted fixtures passed; all 10 structural corruptions rejected
