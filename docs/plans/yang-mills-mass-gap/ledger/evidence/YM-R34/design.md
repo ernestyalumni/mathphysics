@@ -1,0 +1,5 @@
+# Does the one-link influence criterion survive the physical bare trajectory?
+
+**Conjectured obstruction to test.** On a genuine four-dimensional SU(2) Wilson strip with an unconstrained spatial slice and its two neighbors, compute a lower bound on each actual single-link total-variation influence. Construct the conditioning fields explicitly on the plaquette star. Vary a single neighbor while arranging the other five staples in a regular pentagon inside one SU(2) torus. Check whether antipodal one-link posteriors result for all 18 neighboring links. Compare the full row and its 12 in-slice neighbors, including the possibility of positive weights in a row-sum criterion.
+
+Use the normalized fundamental trace, product Haar, side at least four and b≥4. Check the deterministic geometry on transverse sides 4 and 6 and strip lengths 4 and 6. Preselect β=1/10, 2/15, 1/4, 1, 2 and 3 for analytic interval checks of the exact hemisphere statistic. Preserve all noncrossing outcomes. A failure of the worst-case single-link criterion would leave blocking, observable-dependent estimates and a physical mass gap open.
