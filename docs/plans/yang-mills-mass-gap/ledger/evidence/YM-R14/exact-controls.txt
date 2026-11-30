@@ -1,0 +1,2 @@
+Matched moments for degrees 0 through 2 in the explicit pair and all degrees 1–30 in the general construction.
+All 230 finite thermal block decompositions and 19 sharp midpoint controls passed.
