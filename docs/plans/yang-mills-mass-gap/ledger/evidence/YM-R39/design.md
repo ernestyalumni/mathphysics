@@ -1,0 +1,3 @@
+# First and shifted second source moments on the same family
+
+**Conjectured identification to test.** Tie the one-source vacuum amplitude and zero- and positive-integer-time two-source Gram entry of the original smeared test vectors directly to one common finite Wilson matrix construction. On a fixed physical width d, use D and E for the same field insertions in all products. Prove convergence along mesh then volume with a refining inner quadrature. Include the bounded reflected control for a single insertion through the same source at a fixed positive physical separation. Record what is still required to turn these scalar moment identifications into a statement about the full four-dimensional mass gap.
