@@ -1,0 +1,7 @@
+# Independent finite-coupling replication
+
+**Preregistered exploratory statistics.** The 2,048-draw paired pilot at β=0.025 missed its three-standard-error gate. Keep its result separate. Before seeing new draws, fix the original finite_pilot.py implementation at fdfe771, the same 2³×4 box, β=0.025, and seeds 293000 through 293031 inclusive. Use 2,048 independent draws per seed. Allocate even and odd seeds to separate workers. Record their NumPy versions. Recover an interrupted seed from its beginning, and count it once. Do not add seeds after inspecting results.
+
+The principal quantity is split minus raw on matched draws. Pool the 2,048 groups of 32. Report the mean and the larger of (i) the standard error among all group means and (ii) the standard error among the 32 independent seed means. Prespecify operational equivalence as the entire interval mean ± 2.05 times this standard error falling inside ±1/24000, one percent of the earlier precision target 1/240. This interval is a finite-sample diagnostic with approximate coverage. Report even/odd worker summaries without using them as additional decision gates. Pool the single-draw variance from receipt means, standard deviations and counts. Retain the original ratio threshold of four. A partial run has no final decision.
+
+The result concerns the observer on a very small strong-coupling lattice. It cannot certify the physical seed, the true purity, or uniform statistical error on increasing volume.
