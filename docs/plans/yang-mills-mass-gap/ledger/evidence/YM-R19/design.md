@@ -1,0 +1,3 @@
+# Controls for the conditioned partition argument
+
+Check the polymer inequality at t=1/300 by rational bounds. Retain the first passing multiple of four between n=16 and n=512 for an independent strong-coupling short-side upper bound at β≤log(301/300)/2. The bound to evaluate is (12V/21)2^(−floor(n/4)), V=16n⁴; this test concerns an isotropic model at strong coupling. Check the two-environment example's moment generating series through order four in exact rational arithmetic. For mixture volumes 64, 256, 1024 and 4096 also locate a complex zero in the first quadrant, report its residual in the ratio equation and compare with (96π/V)^(1/4). The numerical zero location is a diagnostic of the exact analytic argument in R19.
