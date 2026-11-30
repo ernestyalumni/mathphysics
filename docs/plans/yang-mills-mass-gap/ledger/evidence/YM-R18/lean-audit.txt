@@ -1,0 +1,3 @@
+
+OK   YMFormal.DiskMoments
+OK   axioms: 1 theorems, only propext, Classical.choice, Quot.sound

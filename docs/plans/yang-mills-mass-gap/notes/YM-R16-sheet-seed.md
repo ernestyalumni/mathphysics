@@ -1,6 +1,6 @@
 # An all-representation Wilson seed in two dimensions and a transverse-multiplicity test
 
-**Conjectured application to comparison strategies; a finite-volume paper proof in the models specified below, pending independent review. Reproduced numerical enclosures.** In two-dimensional SU(2) Wilson theory one can prove a short-side cost below 1/80 along an entire continuum scaling sequence. A four-dimensional anisotropic model made of uncoupled two-dimensional sheets has a calculable multiplicity penalty. The first change when all omitted orientations are restored is evaluated at fixed volume in [R17](YM-R17-transverse-response.md). Control at isotropic coupling remains open.
+**Conjectured finite-volume result, with a paper derivation pending independent review. Reproduced numerical enclosures.** In two-dimensional SU(2) Wilson theory one can prove a short-side cost below 1/80 along an entire continuum scaling sequence. A four-dimensional anisotropic model made of uncoupled two-dimensional sheets has a calculable multiplicity penalty. The first change when all omitted orientations are restored is evaluated at fixed volume in [R17](YM-R17-transverse-response.md). Control at isotropic coupling remains open.
 
 ## A uniform estimate for a single sheet
 

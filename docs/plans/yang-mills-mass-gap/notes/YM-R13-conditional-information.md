@@ -1,6 +1,6 @@
 # A sufficient estimate using one-link conditional laws
 
-**Scope.** Proposed proof on paper for strictly positive, normalized densities on finite-dimensional compact product spaces, with the positive reference measures used in C23. This is a route to an upper bound on the slice information in YM-R13. A numerical estimate of a conditional law has exploratory status. No cutoff-uniform Wilson estimate is known.
+**Conjectured.** Proposed proof on paper for strictly positive, normalized densities on finite-dimensional compact product spaces, with the positive reference measures used in C23. This is a route to an upper bound on the slice information in YM-R13. A numerical estimate of a conditional law has exploratory status. No cutoff-uniform Wilson estimate is known.
 
 ## An upper bound that keeps discarded information
 

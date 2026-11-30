@@ -1,0 +1,5 @@
+# Fixed controls for the small transverse-coupling argument
+
+1. Enumerate Q₈ handle pairs and independent boundary conjugations, without using the character sum for that enumeration. Use the unshifted rational face weights 4 at the identity, 1 at minus the identity, and 2 on the other six elements. Compare the resulting density for one, two and three holes with the independent character formula on all boundary tuples. Check normalization against open disks of areas 1, 2 and 1 when those boundaries are included, with three complement plaquettes.
+2. Check the marked-coordinate lifting and the extensivity count in a periodic toy grid. Compare a short cycle and its double for small ordered multisets, with repeated sites, plaquette orientations, patterns across a seam and disconnected patterns. Compare to counts obtained by lifting relative displacements on the infinite grid.
+3. Keep the two controls distinct. Neither proves a four-dimensional uniform bound. The proposed argument also uses analytic truncation, Haar-link bounded differences and an increasing Taylor order. Its independent review remains open.

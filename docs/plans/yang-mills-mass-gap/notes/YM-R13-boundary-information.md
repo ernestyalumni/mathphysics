@@ -1,6 +1,6 @@
 # Slice mutual information as a sufficient seed estimate
 
-**Status.** Proposed finite-volume argument on paper, pending independent review. This note derives a sufficient information estimate and evaluates two controls. The finite composed inequality against any normalized positive product law is **kernel-checked** in `YMFormal.replica_purity_le_twice_information`. For the product of marginals its right side is twice the mutual information. The parity control and the last Gaussian rational comparison are **reproduced**. Establishing that estimate uniformly for four-dimensional Wilson SU(2) remains open.
+**Conjectured.** Proposed finite-volume argument on paper, pending independent review. This note derives a sufficient information estimate and evaluates two controls. The finite composed inequality against any normalized positive product law is **kernel-checked** in `YMFormal.replica_purity_le_twice_information`. For the product of marginals its right side is twice the mutual information. The parity control and the last Gaussian rational comparison are **reproduced**. Establishing that estimate uniformly for four-dimensional Wilson SU(2) remains open.
 
 ## The joint law on two boundary slices
 
