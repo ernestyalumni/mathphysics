@@ -1,0 +1,5 @@
+binary 1 1 purity 1
+binary 2 1 purity 41/50
+binary 3 1 purity 17/25
+binary 5 1 purity 97/169
+49 nontrivial lumping pairs on a positive Gram matrix; strict certificates in all cases

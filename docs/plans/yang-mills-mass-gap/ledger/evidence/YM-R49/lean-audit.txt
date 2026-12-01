@@ -1,0 +1,3 @@
+'YM.Independent.CoarsePurity.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.CoarsePurity.coarse_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.CoarsePurity.binary_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
