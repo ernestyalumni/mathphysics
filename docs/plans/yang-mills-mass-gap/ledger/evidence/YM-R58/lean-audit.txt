@@ -1,0 +1,7 @@
+'YM.OpenSeam.old_join_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OpenSeam.new_join_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OpenSeam.local_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OpenSeam.signed_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OpenSeam.signed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OpenSeam.switch_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.OpenSeam.switch_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
