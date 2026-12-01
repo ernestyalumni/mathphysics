@@ -32,7 +32,7 @@ theorem row_move (a v : ℕ → ℕ → G) (t n : ℕ) :
     rw [sum_range_succ]
     calc
       _ ≤ d (walk (a t) (n+1)*v (n+1) t) (walk (a t) n*(v n t*a (t+1) n))+
-          d (walk (a t) n*(v n t*a (t+1) n)) (v 0 t*walk (a (t+1)) (n+1)) := tri .. 
+          d (walk (a t) n*(v n t*a (t+1) n)) (v 0 t*walk (a (t+1)) (n+1)) := tri ..
       _ = face d a v t n+d (walk (a t) n*v n t) (v 0 t*walk (a (t+1)) n) := by
         simp only [walk,mul_assoc,left,face]
         rw [←mul_assoc,←mul_assoc,right]
