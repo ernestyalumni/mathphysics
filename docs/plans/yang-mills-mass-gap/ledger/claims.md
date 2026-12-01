@@ -87,6 +87,7 @@ Every claim the program relies on. One row each. Labels as in `README.md` §"Tru
 | C80 | Replacing one old closing transfer by the open splice measures O(s+t)/(O(s) Z(t)). Its bounded signed-label expectation is (q−1)/(q+1); good q can coexist with exponentially rare ensemble switches. | kernel-checked finite contractions and label inequalities; finite control reproduced; compact seam realization conjectured | YM-R58 | [Open seam measurement](../notes/YM-R58-open-seam-observer.md) |
 | C81 | For every original compact Wilson gauge group at any fixed 0≤β≤1/4320, the (1,2,2,2) seed holds and all its dyadic descendants satisfy the F03 decay envelope. | kernel-checked unconditional fixed-bare-coupling lattice statement; physical scaling seed open | YM-R59 | [Strong-coupling control](../notes/YM-R59-positive-coupling-control.md) |
 | C82 | The true starting-box Wilson cost at fixed bare coupling obeys κ≤(24β)², so all dyadic short boxes obey the F03 envelope whenever 0≤β and (24β)²≤1/45. | kernel-checked original compact Wilson; SU(2) matching refinement conjectured | YM-R60 | [Centered temporal price](../notes/YM-R60-centered-starting-box.md) |
+| C83 | For three center signs the finite joint-label purity is the mean squared affinity over the eight shifts of the difference law. The preregistered n=4, β=2.4 experiment flagged the proposed seed. | kernel-checked finite geometry; compact realization conjectured; exploratory statistics | YM-R61 | [Joint center table](../notes/YM-R61-three-winding-seed-test.md) |
 
 ## Independent consolidation of December 1
 
