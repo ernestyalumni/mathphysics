@@ -1,0 +1,3 @@
+# Centering the temporal action in the original positive-coupling seed
+
+**Conjectured improvement.** If every spatial edge has distinct endpoints, the mean temporal plaquette price over the temporal site gauges is independent of the two spatial endpoint fields. Use Haar invariance to establish the common mean. Compare the centered temporal exponential to one by Jensen's inequality and Hoeffding's lemma. Cancel the resulting common linear term between the one- and two-step partitions. Seek an explicit nonzero seed interval stronger than the linear bound in R59. Any additional improvement that partitions the edges into matchings must account for dependence at shared endpoints. The target is a fixed bare-coupling baseline on the actual regulator.
