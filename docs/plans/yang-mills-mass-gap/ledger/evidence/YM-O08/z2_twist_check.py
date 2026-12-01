@@ -46,6 +46,19 @@ def main(walsh):
         assert Fraction(second, first**2) == purity
     lower = sum(Fraction(-1, 80)**j / factorial(j) for j in range(6))
     upper = lower + Fraction(1, 80)**6 / factorial(6)
+    # At each time the eight character traces resolve all flux sectors.
+    # In a sector of weight w the sharp sector-weight-only ceiling is w^2.
+    def character_traces(values):
+        return [sum((-1)**((k & e).bit_count()) * values[k] for k in range(8)) / 8 for e in range(8)]
+    t1 = character_traces(z)
+    t2 = character_traces([partition(2222, names[k.bit_count()]) for k in range(8)])
+    assert all(0 <= b <= a*a for a, b in zip(t1, t2))
+    sector_ceiling = sum(a*a for a in t1) / z[0]**2
+    neutral_loss = (t1[0]**2-t2[0]) / z[0]**2
+    charged_loss = sum(a*a-b for a,b in zip(t1[1:], t2[1:])) / z[0]**2
+    assert sector_ceiling == purity + neutral_loss + charged_loss
+    assert purity + charged_loss < lower and upper < sector_ceiling
+    print(f'all-sector weight ceiling {float(sector_ceiling):.12f}; neutral purity loss {float(neutral_loss):.12f}; charged purity loss {float(charged_loss):.12f}')
     envelope = w*w + (1-w)**2
     assert w > Fraction(1, 2) and purity < lower < upper < envelope
     print(f'face weight {WEIGHT}; sum of seven twist deficits {float(8*(1-w)):.12f}')
