@@ -42,7 +42,7 @@ Write F,G for the two MGFs of X. On the complex disk |z|≤1/4, |F−1| and |G�
 
     F−G = (log F−log G) × ∫₀¹ exp[t log F+(1−t)log G] dt
 
-has second factor of magnitude at most exp(1/4). Cauchy's estimate and the previous coefficient bound give |[zᵏ](F−G)|≤4 exp(1/4) 4ᵏ δ_K up to order K. To evaluate the MGFs of S, substitute z=λM. Since λM=O(n^(5/2)), the sum of these first K errors is at most δ_K exp[O(n log n)].
+has second factor of magnitude at most exp(1/4). Cauchy's estimate and the previous coefficient bound give `|[zᵏ](F−G)|`≤4 exp(1/4) 4ᵏ δ_K up to order K. To evaluate the MGFs of S, substitute z=λM. Since λM=O(n^(5/2)), the sum of these first K errors is at most δ_K exp[O(n log n)].
 
 For the higher coefficients work directly with the MGFs of S. Condition on every active link. Each omitted plaquette has conditional half-trace mean zero, since it contains a distinct independent Haar link appearing just once. Each of the 2V spectator links affects at most six omitted plaquettes by at most 2 apiece. The conditional bounded-differences estimate therefore gives E exp(tS)≤exp(36V t²) for real t of either sign. Explicitly, expose the independent links one by one. Each conditional martingale difference has mean zero and range width ≤12. The log MGF for a variable of width w has second derivative equal to a tilted variance ≤w²/4, hence its centered log MGF is at most t²w²/8. Iterate over the 2V links. The bound survives averaging over the active sheets, and |E exp(zS)|≤exp(36V |z|²) for complex z.
 

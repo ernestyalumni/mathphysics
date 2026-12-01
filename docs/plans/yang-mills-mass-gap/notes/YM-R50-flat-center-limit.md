@@ -3,7 +3,7 @@
 **Conjectured Wilson theorem, with a paper derivation and kernel-checked finite and limiting steps.** At every fixed even short time $n\ge2$ and transverse cube $(2n)^3$, the proposed weak-coupling limit bound is
 $$\limsup_{\beta\to\infty} P_\beta(n)\ \le\ 1/4,\qquad
 \liminf_{\beta\to\infty}\kappa_\beta(n)\ \ge\ \log 4.$$
-In particular a successful four-direction seed at increasing positive bare coupling must use unbounded lattice sizes. The statement gives no obstruction to using an increasing number of steps at fixed positive *physical* length. The constant $1/4$ bounds all subsequential limits; identifying the actual limit would require more information about the Wilson weights near the flat locus.
+In particular a successful four-direction seed as $\beta\to\infty$ must use unbounded even short periods. The same conclusion for arbitrary short periods follows under R56’s four-axis recursion: a seed at $n$ gives one at even $2n$ at the same coupling. A bounded sequence would contain a subsequence with one fixed even size. The statement gives no obstruction to using an increasing number of steps at fixed positive *physical* length. The constant $1/4$ bounds all subsequential limits; identifying the actual limit would require more information about the Wilson weights near the flat locus.
 
 ## Concentration and center orbits
 

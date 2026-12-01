@@ -19,7 +19,7 @@ On a one-site spatial torus, two period-one copies have six spatial and six temp
 
 ## An overlap obstruction
 
-For one stationary two-state chain with uniform stationary law and transition matrix P having diagonal (1+r)/2 and off-diagonal (1−r)/2, let n grow. At a cut, the endpoints of each missing edge have limiting joint weights P(x,y)/2 upon restoring that edge. Changing both replica edges exchanges their outgoing partners. The direct Hellinger overlap of the two unblocked path ensembles tends to
+For one stationary two-state chain with uniform stationary law and transition matrix P having diagonal (1+r)/2 and off-diagonal (1−r)/2 with |r|<1, let n grow. At r=1 the two-state transition is the identity and the joined/disjoint ratio is 1/2 at every period. At a cut, the endpoints of each missing edge have limiting joint weights P(x,y)/2 upon restoring that edge. Changing both replica edges exchanges their outgoing partners. The direct Hellinger overlap of the two unblocked path ensembles tends to
 
     (1/4) Σ_{x,u} [Σ_y √(P(x,y)P(u,y))]² = 1−r²/2.
 

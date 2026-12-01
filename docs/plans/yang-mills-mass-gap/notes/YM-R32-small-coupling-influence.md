@@ -24,7 +24,7 @@ Each of the E left temporal plaquettes in the endpoint force difference has thre
 
 **Kernel-checked.** The declarations `covariance_budget`, `influence_step`, `influence_distance_super`, `influence_covariance`, `influence_strip_covariance`, `influence_cubic_tail` and `influence_purity_seed` check the finite oscillation comparison, constants, limiting decay and logarithmic threshold. The compact Wilson single-link comparison, identification of the force oscillations and the integrated R28 comparison above are paper arguments. [Formal hypotheses](../formal/YMFormal/Influence.lean).
 
-**Reproduced.** Enumerating the free-link dependency graph on transverse side four gives left-to-right distances 0, 1 and 2 for b=2,3,4 and maximum row multiplicities 16,18,18. For the physical rectangle shape the exact rational scan gives the following first sufficient b for this estimate. The failing previous width was checked in each case. [Exact checker](../ledger/evidence/YM-R32/influence.py) · [Results](../ledger/evidence/YM-R32/controls.txt).
+**Reproduced.** Enumerating the free-link dependency graph on transverse side four gives left-to-right distances 0, 1 and 2 for b=2,3,4 and maximum row multiplicities 16,18,18. For the physical rectangle shape the exact rational scan gives the following first sufficient b under the checker’s conservative rational deficit threshold 1/46. The preceding width misses that threshold in each case. [Exact checker](../ledger/evidence/YM-R32/influence.py) · [Results](../ledger/evidence/YM-R32/controls.txt).
 
 | Bare β | 1/100 | 1/40 | 1/25 | 1/20 | 11/200 |
 |---|---:|---:|---:|---:|---:|

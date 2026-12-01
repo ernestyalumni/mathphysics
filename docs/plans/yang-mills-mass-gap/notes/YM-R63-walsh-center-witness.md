@@ -1,4 +1,4 @@
-# A sharper necessary condition from the eight center sectors
+# A sharper necessary condition from the eight winding-sign differences
 
 **Kernel-checked finite theorem.** Let $p$ be any law on the three-bit difference table, $r$ the simultaneous mean of the three coordinate signs, and $P_c$ the R61 coarse purity. If $P_c\ge e^{-1/45}$, then $|r|<61/500=0.122$. Here $r$ is the average of the three coordinate means. The means can differ. This extends the R62 observable and lowers its necessary threshold. The compact Wilson identification retains the status stated in R49.
 

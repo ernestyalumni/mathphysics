@@ -1,6 +1,6 @@
 # A positive, all-state purity observable from conditional endpoints
 
-**Conjectured Wilson application. Reproduced finite controls.** Let $A=T^{n/2}$ be the strictly positive symmetric half-period kernel on a compact slice with Haar reference measure. Write $Z=\mathrm{Tr}(A^2)$, $h(x)=A^2(x,x)/Z$, and $p_x(y)=A(x,y)^2/[Z h(x)]$. Draw $X,U$ independently from $h$. The affinity $H(x,u)=\int\sqrt{p_x(y)p_u(y)}\,dy$ is in $[0,1]$. Symmetry and positivity give $H(x,u)=A^2(x,u)/[Z\sqrt{h(x)h(u)}]$. Consequently
+**Conjectured Wilson application. Reproduced finite controls.** For the native Wilson half-slab take even $n\ge2$. Let $A=T^{n/2}$ be the strictly positive symmetric half-period kernel on a compact slice with Haar reference measure. Write $Z=\mathrm{Tr}(A^2)$, $h(x)=A^2(x,x)/Z$, and $p_x(y)=A(x,y)^2/[Z h(x)]$. Draw $X,U$ independently from $h$. The affinity $H(x,u)=\int\sqrt{p_x(y)p_u(y)}\,dy$ is in $[0,1]$. Symmetry and positivity give $H(x,u)=A^2(x,u)/[Z\sqrt{h(x)h(u)}]$. Consequently
 $$P=\mathrm{Tr}(A^4)/Z^2=\mathbb E[H^2],\qquad
 Q=\mathbb E H,\qquad Q^2\le P\le Q.$$
 In particular $- \log Q\le\kappa\le-2\log Q$. The all-state R21 threshold follows from $1-Q\le 1-\exp(-1/90)$. A certified $Q<\exp(-1/45)$ would instead falsify the seed on that box. Estimating a few conditional laws or observing a fit supplies neither decision. Compared with the R13 mutual information test, this quantity also supplies a necessary condition. The loss $1-Q$ is the integral over $y$ of the variance over $X$ of $\sqrt{p_X(y)}$.
