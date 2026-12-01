@@ -1,0 +1,3 @@
+# The original Wilson four-direction seed recurrence
+
+**Conjectured interface.** Apply the established four-direction recursion to the single product-Haar Wilson partition on arbitrary positive periods. Use the trace collision inequality to discharge both one-direction hypotheses, with the smaller coefficient for the transverse swaps and the wider interval for the final doubling. Deduce the dyadic original rectangle estimate at every scale from a single four-direction seed at the same bare coupling. Compare the resulting scale condition to the exact original filter premise of R48. Absolute seed existence is a distinct physical conjecture.
