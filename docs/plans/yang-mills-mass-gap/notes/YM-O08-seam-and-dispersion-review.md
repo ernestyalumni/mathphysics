@@ -35,3 +35,18 @@ Thus the existential reference condition alone has a pointwise solution at paper
 * Reproducing a reducer with the same executable establishes the reported computation. It does not validate equilibrium or truncation. The cross-hardware same-seed jobs are tests of deterministic reproducibility. Only the fresh pre-registered Mac chains address predictions 1 and 2.
 
 **Unchecked.** Equilibration across all slow modes, the unobserved spectrum, absolute physical scale calibration, continuum extrapolation and an independent implementation of the full correlator fitter. No seed conclusion follows at either coupling.
+
+## Does a longer loop improve each stage?
+
+R66 line 9 accurately reports its tabulated cases. The following two-site control disproves the extension to every positive definite transfer, even with a passing overall seed. Give each site uniform reference measure and half-weights $(1,2)$, use spatial bond $c=3$, temporal bond $d=1$, and local temporal matrices
+$$g_0=\begin{pmatrix}1&2\\2&5\end{pmatrix},\qquad g_1=\begin{pmatrix}3&1\\1&3\end{pmatrix}.$$
+Their determinants are 1 and 8, with positive leading diagonal entries. The full transfer is a positive diagonal conjugation of the tensor product. Take $s=2$, short time 2, long time 4 and replace site 0 first. Direct summation over the two open steps, periodic path and hybrid joins gives the three unnormalized sums below, with one common uniform-measure factor suppressed in each row.
+
+| Time | Original | First site replaced | Both replaced |
+|---|---:|---:|---:|
+| 2 | 30084804800365 | 29354414152205 | 30005493035213 |
+| 4 | 142680225709285907629 | 139192882177089229085 | 142467241083507205085 |
+
+**Reproduced.** The overall ratios are both greater than $90/91>e^{-1/90}$. The total ratio increases with loop length, while the first stage ratio decreases. In cost notation $D_1(2)-D_1(4)\approx-0.0001680412$. A separate integer enumeration reproduced the source model's sums and checked both signs by cross multiplication. A proof must permit negative local thermal differences even when the *total* thermal cost has the expected sign. [Standalone enumeration](../ledger/evidence/YM-O08/stage_sign.rs).
+
+At the level of the whole transfer there is a useful distinction. **Conjectured, paper derivation.** At fixed spatial volume and dressing, let $a_i$ be normalized open spectral weights, $p_i$ the normalized periodic weights and $p_0$ maximal. The global ratio is $q=\sum_i a_i p_i$. If $q>1/2$, both $p_0>1/2$ and $a_0>1/2$: otherwise the two-group upper estimate $p_0a_0+(1-p_0)(1-a_0)$ or simply $\max_i p_i$ precludes it. For a longer loop tilt $p_i$ by $b_i=(\lambda_i/\lambda_0)^{T-t}\in[0,1]$. The change in the ratio, multiplied by $\sum_i p_i b_i$, equals $\sum_{i>0}p_i(1-b_i)(q-a_i)\ge0$. This sign applies to the global ratio at fixed dressing. The construction above demonstrates why the same reasoning cannot be used for the hybrid stages.
