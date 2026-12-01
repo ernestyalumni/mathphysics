@@ -58,7 +58,9 @@ __device__ uint32_t next_u32(Stream &s) {
 __device__ double next_open01(Stream &s) {
     uint64_t hi = next_u32(s), lo = next_u32(s);
     uint64_t bits = ((hi << 32) | lo) >> 11;
-    return ((double)bits + 0.5) * (1.0 / 9007199254740992.0);
+    constexpr double step = 1.0 / 9007199254740992.0;
+    // Keep the highest rounded midpoint inside the same open interval as Rust.
+    return fmin(((double)bits + 0.5) * step, 1.0 - step);
 }
 __device__ double next_gaussian(Stream &s) {
     double r1 = next_open01(s), r2 = next_open01(s);

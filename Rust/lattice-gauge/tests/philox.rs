@@ -13,6 +13,27 @@ fn known_answer_vectors() {
 }
 
 #[test]
+fn extreme_midpoints_stay_inside_the_open_interval() {
+    // Key-zero blocks whose first 64 bits are all ones or all zeros.
+    let cases = [
+        ([199, 1_411_392_972, 1_650_719_739, 1_565_984_944], u32::MAX, 0x000a_1893, 1.0_f64.to_bits() - 1),
+        ([152, 3_899_135_660, 143_965_576, 3_128_593_021], 0, 0x011b_c828, (2.0_f64).powi(-54).to_bits()),
+    ];
+    for (counter, input_word, next_word, expected_bits) in cases {
+        assert_eq!(philox4x32(counter, [0, 0]), [input_word, input_word, next_word, 0]);
+        let [block, sweep, link, replica] = counter;
+        let mut stream = Stream::new(0, sweep, link, replica);
+        for _ in 0..4 * block {
+            stream.next_u32();
+        }
+        assert_eq!(stream.next_f64_open01().to_bits(), expected_bits);
+        // Both cases consume exactly two words.
+        assert_eq!(stream.next_u32(), next_word);
+        assert_eq!(stream.next_u32(), 0);
+    }
+}
+
+#[test]
 fn uniform_moments() {
     let mut s = Stream::new(12345, 7, 99, 3);
     let n = 1_000_000;

@@ -57,12 +57,14 @@ impl Stream {
         x
     }
 
-    /// Uniform in the open interval (0, 1), with 53 random bits; never 0 or 1.
+    /// Convert 53 random input bits to a binary64 sample strictly inside (0, 1).
     pub fn next_f64_open01(&mut self) -> f64 {
         let hi = self.next_u32() as u64;
         let lo = self.next_u32() as u64;
         let bits = ((hi << 32) | lo) >> 11;
-        (bits as f64 + 0.5) * (1.0 / (1u64 << 53) as f64)
+        const STEP: f64 = 1.0 / (1u64 << 53) as f64;
+        // The highest midpoint rounds to 1.0 under ties-to-even.
+        ((bits as f64 + 0.5) * STEP).min(1.0 - STEP)
     }
 
     /// Standard normal by Box-Muller (one value per call; the second is discarded for simplicity).
