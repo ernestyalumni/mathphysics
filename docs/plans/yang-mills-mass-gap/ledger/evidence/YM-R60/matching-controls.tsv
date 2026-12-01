@@ -1,0 +1,5 @@
+beta	8th-power upper passes exp(1/45)	8th-power lower exceeds exp(1/45)
+1/161	True	False
+31/1250	True	False
+249/10000	False	True
+3/100	False	True
