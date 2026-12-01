@@ -1,0 +1,8 @@
+'YM.CenterWalsh.shift_xor' depends on axioms: [propext, Quot.sound]
+'YM.CenterWalsh.transform_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CenterWalsh.transform_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CenterWalsh.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CenterWalsh.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CenterWalsh.exp_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CenterWalsh.resolvent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CenterWalsh.spin_seed_test' depends on axioms: [propext, Classical.choice, Quot.sound]

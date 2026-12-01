@@ -89,6 +89,7 @@ Every claim the program relies on. One row each. Labels as in `README.md` §"Tru
 | C82 | The true starting-box Wilson cost at fixed bare coupling obeys κ≤(24β)², so all dyadic short boxes obey the F03 envelope whenever 0≤β and (24β)²≤1/45. | kernel-checked original compact Wilson; SU(2) matching refinement conjectured | YM-R60 | [Centered temporal price](../notes/YM-R60-centered-starting-box.md) |
 | C83 | For three center signs the finite joint-label purity is the mean squared affinity over the eight shifts of the difference law. The preregistered n=4, β=2.4 experiment flagged the proposed seed. | kernel-checked finite geometry; compact realization conjectured; exploratory statistics | YM-R61 | [Joint center table](../notes/YM-R61-three-winding-seed-test.md) |
 | C84 | For a three-bit difference law with equal coordinate means r, coarse purity is at most 1−7r²/8. A fresh 12-chain primary replication flags the n=4, β=2.4 seed threshold. | kernel-checked finite inequality; exploratory statistics | YM-R62 | [Seven-shift linear witness](../notes/YM-R62-seven-shift-winding.md) |
+| C85 | Any three-bit center-difference law with coarse purity at least exp(−1/45) has absolute average coordinate correlation below 61/500. Coordinate isotropy is unnecessary. | kernel-checked exact finite theorem; compact Wilson identification conjectured | YM-R63 | [Walsh spectral test](../notes/YM-R63-walsh-center-witness.md) |
 
 ## Independent consolidation of December 1
 
