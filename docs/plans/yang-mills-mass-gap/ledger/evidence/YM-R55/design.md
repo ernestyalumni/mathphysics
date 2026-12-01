@@ -1,0 +1,3 @@
+# One Wilson partition for all four time-axis choices
+
+**Conjectured interface.** Start with one product Haar integral over all positively oriented links on four independent finite periods. Cut at an arbitrary coordinate, verify the change of variables preserves the full probability law, and identify its original plaquette action with the sliced action of R54. The target is an equality with the *same* scalar partition for each permitted time axis. The independent lengths, temporal link gauges, plaquette inversions, periodic wrap and normalization must all be visible. A possible separate application is the four-direction seed recurrence. No weak-coupling seed estimate is assumed.
