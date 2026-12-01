@@ -329,3 +329,183 @@ def column_stage_sums(lad, s, t, order):
         labels = [int(i in order[:j]) for i in range(lad.N)]
         sums.append(cols.weight(labels))
     return sums
+
+
+# ----------------------------------------------------------------------------- temporal windows (method T)
+def window_stage_blocks(lad, s, t, order, w, T=None):
+    """Slice-level blocks of half-width w around the seam (design.md, C2 and C3).
+
+    Block: slices x_{s-w+1..s}, y_{0..w-1}, y_{t-w..t-1}. Boundary datum (xi, ups, ups') =
+    (x_{s-w}, y_w, y_{t-w-1}). For each stage j returns the exact conditional ratio r_j on the boundary
+    space, its law under the stage measure j-1 at loop length t (and T), and derived quantities.
+    """
+    n, N = lad.n, lad.N
+    assert 0 <= w <= s and t >= 2 * w + 2
+    KD = time_tables(lad)
+    Xp = frac_pow(KD, w)
+    Yn = [[sum(Xp[a][m] * lad.K[m][b] for m in range(n)) for b in range(n)] for a in range(n)]
+    Ps = frac_pow(KD, s - w)
+    alpha = [lad.mu[a] * sum(Ps[a]) for a in range(n)]
+    hyb = lad.stages(order)
+    # block sums S[j][xi][ups][ups'] for the stage weights j = 0..N
+    S = [[[[F(0)] * n for _ in range(n)] for _ in range(n)] for _ in range(N + 1)]
+    for xi in range(n):
+        for up2 in range(n):
+            for j in range(N + 1):
+                V = [F(0)] * n
+                table = hyb[j]
+                for x in range(n):
+                    left = Xp[xi][x]
+                    if left == 0:
+                        continue
+                    row = table[x]
+                    for y2 in range(n):
+                        right = Xp[up2][y2]
+                        if right:
+                            V[row[y2]] += left * right
+                for up in range(n):
+                    S[j][xi][up][up2] = sum(V[z] * Yn[z][up] for z in range(n) if V[z])
+
+    def exterior(length):
+        Pm = frac_pow(KD, length - 2 * w - 1)
+        return [[[alpha[xi] * lad.mu[up] * Pm[up][up2] for up2 in range(n)] for up in range(n)] for xi in range(n)]
+
+    triples = [(a, b, c2) for a in range(n) for b in range(n) for c2 in range(n)]
+    ext_t = exterior(t)
+    ext_T = exterior(T) if T else None
+    out = []
+    for j in range(1, N + 1):
+        r = {tr: S[j][tr[0]][tr[1]][tr[2]] / S[j - 1][tr[0]][tr[1]][tr[2]] for tr in triples}
+
+        def law(ext):
+            weights = {tr: ext[tr[0]][tr[1]][tr[2]] * S[j - 1][tr[0]][tr[1]][tr[2]] for tr in triples}
+            total = sum(weights.values())
+            return {tr: v / total for tr, v in weights.items()}, total
+
+        P, total = law(ext_t)
+        q = sum(P[tr] * r[tr] for tr in triples)
+        rmin, rmax = min(r.values()), max(r.values())
+        assert rmin <= q <= rmax
+        item = {"q": q, "D": -flog(q), "rmin": rmin, "rmax": rmax, "total": total,
+                "sup": -flog(rmin), "inf": -flog(rmax),
+                "KL": -fsum(float(P[tr]) * flog(r[tr] / q) for tr in triples),
+                "chi2": float(sum(P[tr] * r[tr] * r[tr] for tr in triples) / (q * q) - 1)}
+        # best good-set bound: D_j <= eps - log(1 - delta(eps)), delta = P(r < exp(-eps)) under stage j-1
+        best = None
+        mass_below = F(0)
+        for value in sorted(set(r.values())):
+            keep = 1 - mass_below                      # good set {r >= value}
+            bound = -flog(value) - flog(keep)
+            best = bound if best is None else min(best, bound)
+            mass_below += sum(P[tr] for tr in triples if r[tr] == value)
+        item["good"] = best
+        if T:
+            PT, _ = law(ext_T)
+            qT = sum(PT[tr] * r[tr] for tr in triples)
+            tau = sum(abs(P[tr] - PT[tr]) for tr in triples) / 2
+            registered = 1 - (rmax / rmin - 1) * tau
+            sharper = 1 - (rmax - rmin) * tau / qT
+            # the same bound with tau replaced by the total variation between the laws of the scalar r_j
+            law_t, law_T = defaultdict(F), defaultdict(F)
+            for tr in triples:
+                law_t[r[tr]] += P[tr]
+                law_T[r[tr]] += PT[tr]
+            tau_push = sum(abs(law_t[value] - law_T[value]) for value in law_t) / 2
+            push = 1 - (rmax - rmin) * tau_push / qT
+            assert q / qT >= push >= sharper >= registered  # the two-factor inequalities, exactly
+            item.update({"qT": qT, "DT": -flog(qT), "tau": tau, "tau_push": tau_push,
+                         "two_registered": -flog(registered) if registered > 0 else float("inf"),
+                         "two_sharper": -flog(sharper) if sharper > 0 else float("inf"),
+                         "two_push": -flog(push) if push > 0 else float("inf")})
+        out.append(item)
+    return out
+
+
+# ----------------------------------------------------------------------------- homogeneous ring (method S)
+class Ring:
+    """Column transfer on a homogeneous ring; contiguous stages R_j = {0..j-1}. Integer matrices, one scale."""
+
+    def __init__(self, site, c, d, s, t):
+        cols = Columns(Ladder([site] * 3, c=c, d=d), s, t)
+        raw = {(a, b): cols.transfer(0, a, b) for a in (0, 1) for b in (0, 1)}
+        common = 1
+        for matrix in raw.values():
+            for row in matrix:
+                for entry in row:
+                    common = lcm(common, entry.denominator)
+        self.T = {key: [[int(entry * common) for entry in row] for row in matrix] for key, matrix in raw.items()}
+        self.nc = cols.nc
+        self._powers = {0: [identity(self.nc)], 1: [identity(self.nc)]}
+
+    def power(self, label, n):
+        cache = self._powers[label]
+        while len(cache) <= n:
+            cache.append(mm(cache[-1], self.T[(label, label)]))
+        return cache[n]
+
+    def chain(self, labels, start, count):
+        """Product of the bond transfers leaving columns start, start+1, ..., start+count-1 (mod N)."""
+        N = len(labels)
+        acc = identity(self.nc)
+        for m in range(start, start + count):
+            acc = mm(acc, self.T[(labels[m % N], labels[(m + 1) % N])])
+        return acc
+
+    def weights(self, N):
+        """Integer stage sums W_0..W_N (common scale)."""
+        A, B, C, D = self.T[(1, 1)], self.T[(1, 0)], self.T[(0, 0)], self.T[(0, 1)]
+        values = [trace(self.power(0, N))]
+        for j in range(1, N):
+            X = mm(self.power(1, j - 1), B)
+            Y = mm(self.power(0, N - j - 1), D)
+            values.append(sum(sum(map(mul, row, column)) for row, column in zip(X, zip(*Y))))
+        values.append(trace(self.power(1, N)))
+        return values
+
+    def stage_dist(self, N, j):
+        """Law of rho_j under the stage measure j-1, by a three-column insertion."""
+        labels = [1] * (j - 1) + [0] * (N - j + 1)
+        i = j - 1
+        p, nx = (i - 1) % N, (i + 1) % N
+        env = self.chain(labels, nx, N - 2)
+        Lp, Ln = labels[p], labels[nx]
+        old_in, old_out = self.T[(Lp, 0)], self.T[(0, Ln)]
+        new_in, new_out = self.T[(Lp, 1)], self.T[(1, Ln)]
+        dist = defaultdict(int)
+        for u in range(self.nc):
+            for v in range(self.nc):
+                a_old, a_new = old_in[u][v], new_in[u][v]
+                for x in range(self.nc):
+                    e = env[x][u]
+                    old = a_old * old_out[v][x]
+                    dist[(a_new * new_out[v][x], old)] += old * e
+        return dist
+
+    def block(self, N, j, ell):
+        """Spatial block: columns within ell of the replaced one. Returns r on the boundary pair and its law."""
+        labels_old = [1] * (j - 1) + [0] * (N - j + 1)
+        labels_new = [1] * j + [0] * (N - j)
+        i = j - 1
+        p, nx = i - ell - 1, i + ell + 1
+        assert N >= 2 * ell + 3
+        M_old = self.chain(labels_old, p % N, 2 * ell + 2)
+        M_new = self.chain(labels_new, p % N, 2 * ell + 2)
+        env = self.chain(labels_old, nx % N, N - 2 * ell - 2)
+        pairs = [(u, v) for u in range(self.nc) for v in range(self.nc)]
+        weights = {(u, v): M_old[u][v] * env[v][u] for u, v in pairs}
+        total = sum(weights.values())
+        r = {(u, v): F(M_new[u][v], M_old[u][v]) for u, v in pairs}
+        q = F(sum(M_new[u][v] * env[v][u] for u, v in pairs), total)
+        rmin, rmax = min(r.values()), max(r.values())
+        assert rmin <= q <= rmax
+        kl = -fsum(weights[pr] / total * flog(r[pr] / q) for pr in pairs)
+        chi2 = float(F(sum(weights[pr] * r[pr] * r[pr] for pr in pairs), total) / (q * q) - 1)
+        best, below = None, 0
+        by_value = defaultdict(int)
+        for pr in pairs:
+            by_value[r[pr]] += weights[pr]
+        for value in sorted(by_value):
+            bound = -flog(value) - flog(F(total - below, total))
+            best = bound if best is None else min(best, bound)
+            below += by_value[value]
+        return {"q": q, "D": -flog(q), "sup": -flog(rmin), "inf": -flog(rmax), "KL": kl, "chi2": chi2, "good": best}
