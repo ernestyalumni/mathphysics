@@ -1203,6 +1203,29 @@ the signs over the faces of each cube is $+1$. The twist free energy is
 \begin{equation}\label{ym:twist-free-energy}
  F_\beta(n_1,n_2;n_3,n_4)=-\log\frac{Z_\beta[\Sigma_{12}]}{Z_\beta[\emptyset]}.
 \end{equation}
+The twisted partition function and its free energy are 't~Hooft's
+\cite{tHooft1979}. On the lattice, Mack and Petkova compared $SU(2)$ with
+its center $\mathbb Z_2$ and distinguished the phases of the $SU(2)$ model by
+the behavior of 't~Hooft's disorder parameter \cite{MackPetkova1979}.
+Tomboulis and Yaffe proved that the twist free energy bounds the
+Wilson loop \cite{TomboulisYaffe1985}. For $G=SU(2)$, a rectangular loop $C$
+of area $A_C$ in the plane $(1,2)$, with a representative of the twist sheet
+moved to pierce the spanning rectangle, and
+$F_v=F_\beta(n_1,n_2;n_3,n_4)$, the inequality reads, in the form quoted by
+Kanazawa \cite[Eq.~(1)]{Kanazawa2008},
+\begin{equation}\label{ym:tomboulis-yaffe}
+ \big\langle W(C)\big\rangle\ \le\
+ 2\Big(\frac12\big(1-e^{-F_v}\big)\Big)^{A_C/(n_1n_2)}.
+\end{equation}
+If $F_v\le c\,e^{-\rho\,n_1n_2}$, then $1-e^{-F_v}\le c\,e^{-\rho\,n_1n_2}$ and
+the right side is at most $2\big(\frac c2\big)^{A_C/(n_1n_2)}e^{-\rho A_C}$: an
+area-law upper bound on the Wilson loop. With uniform constants in the
+thermodynamic limit, this gives a string tension at least $\rho$ when the
+tension limit exists. A twist free energy that vanishes exponentially
+in the area of the twisted plane is therefore a sufficient condition for
+confinement of static fundamental charges. Using reflection positivity,
+$Z_\beta[\Sigma]\le Z_\beta[\emptyset]$, so $F_\beta\ge0$
+\cite{TomboulisYaffe1985,Kanazawa2008}.
 \paragraph{Example: $G=\{\pm1\}$ in two dimensions.}
 Take $G=\{\pm1\}\subset U(1)$, $m=1$, on the two-dimensional torus with sides
 $(L,L)$, $L\ge2$: $P=L^2$ plaquettes, $2P$ links, each link in exactly two plaquettes.
@@ -1255,6 +1278,27 @@ Eq.~\eqref{ym:twist-ratio}. The signs of $\operatorname{tr}U_p$ are not
 those of a ferromagnetic system: a configuration can have an odd number of
 negative plaquettes on the faces of a cube. And the twist is carried by a
 surface, so the planar crossing arguments have no direct counterpart.
+
+Conjecture~\ref{ym:conj:twist}, at the exponential rate that
+Eq.~\eqref{ym:tomboulis-yaffe} needs, is the statement Tomboulis set out to
+prove for $d\le4$ and every coupling \cite{Tomboulis2007}. The argument
+interpolates between upper and lower bounds on the partition function under
+approximate decimations and proposes to carry the ratio
+$\frac{Z_\beta[\Sigma]}{Z_\beta[\emptyset]}$ from the original coupling to
+strong coupling. Ito and Seiler located the gap in one inequality between
+derivatives of the logarithms of the untwisted and the sign-averaged
+partition functions, $\frac12\big(Z_\beta[\emptyset]+Z_\beta[\Sigma]\big)$:
+it holds where the strong-coupling expansion converges and is not proved at
+large $\beta$ \cite{ItoSeiler2007}. They also observed that the decimation
+does not distinguish abelian from nonabelian groups, while four-dimensional
+$U(1)$ theory has a deconfined phase at weak coupling. Tomboulis replied that
+the argument invokes the inequality only at strong coupling
+\cite{Tomboulis2007Reply}; Ito and Seiler maintained the objection and listed
+the steps they consider unproved \cite{ItoSeiler2008}. We know of no later
+resolution. The same two tests apply to the chain of this section: its
+strong-coupling seed is Proposition~\ref{ym:prop:strong-seed}, its
+weak-coupling seed is Conjecture~\ref{ym:conj:defect}, and any argument for
+the latter must fail for $G=U(1)$.
 
 \subsection{Positivity of the transfer operator}\label{ym:sc-positivity}
 Proposition~\ref{ym:prop:defect} uses that the operator $\mathsf T$ of
@@ -1748,7 +1792,17 @@ on a seed box every twist free energy of Eq.~\eqref{ym:twist-free-energy} in a
 plane through the short direction is less than $-\log(1-0.050002)<0.0513$. This is the
 part of Conjecture~\ref{ym:conj:defect} that a statement like
 Conjecture~\ref{ym:conj:twist} addresses. The sectors of the center flips are
-those of the electric flux $e\in\mathbb F_2^3$, with weights
+those of the electric flux $e\in\mathbb F_2^3$ of 't~Hooft
+\cite{tHooft1979}: the character sum of Eq.~\eqref{ym:num-sector-traces} over
+the temporal twists is his Fourier transform from twisted partition functions
+to fixed electric flux, measured on the lattice for $SU(2)$ by de~Forcrand and
+von~Smekal \cite{deForcrandvonSmekal2002}. The decomposition of a transfer
+trace into the sectors of a finite abelian symmetry group, the positivity of
+the sector traces and the twisted and sheared partition functions are
+standard. What the proposition adds are the inequalities that tie them to
+the short-side cost $\kappa(n)$: Eqs.~\eqref{ym:num-sector-lower},
+\eqref{ym:num-sector-seed} and \eqref{ym:num-sector-split}, and
+Eq.~\eqref{ym:num-twist-seed} above. The sectors have weights
 $w_e=\frac{t_e}{Z}$, and
 $\sum_{k\ne0}(1-z_k)=\sum_{k\ne0}\sum_e\big(1-(-1)^{k\cdot e}\big)w_e
 =8\sum_{e\ne0}w_e$, since each $e\ne0$ has $k\cdot e$ odd for four of the
