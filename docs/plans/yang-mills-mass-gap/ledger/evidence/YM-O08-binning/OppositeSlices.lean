@@ -47,7 +47,7 @@ theorem slab_symm (β : ℝ) (k : ℕ) (x y : Leaf G a n) :
     simpa [starred,op] using h
   exact (congrArg Complex.re h').symm
 
-private lemma density_cont (β : ℝ) (b k : ℕ) :
+lemma density_cont (β : ℝ) (b k : ℕ) :
     Continuous (fun p : Raw G a n b k => Real.exp (-β*stripEnergy a p.1 p.2)) := by
   simp_rw [strip_integrand]
   apply continuous_finsetProd
