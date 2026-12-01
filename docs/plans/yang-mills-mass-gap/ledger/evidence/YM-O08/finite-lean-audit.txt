@@ -1,0 +1,4 @@
+'YM.Review.Seam.abs_sum_mul_le_half_range_mul_sum_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Review.Seam.importance_weights_log_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Review.Seam.log_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Review.Seam.finite_law_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
