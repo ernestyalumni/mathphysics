@@ -48,10 +48,14 @@ fn flip(field: &mut Lattice, axis: usize) {
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     let linear = args.len() == 4 && args[3] == "linear";
-    assert!(args.len() == 3 || linear, "usage: three-windings CELL REPLICA [linear]");
+    let midpoint = args.len() == 4 && args[3] == "midpoint";
+    assert!(args.len() == 3 || linear || midpoint, "usage: three-windings CELL REPLICA [linear|midpoint]");
     let cell: usize = args[1].parse().unwrap();
     let replica: usize = args[2].parse().unwrap();
-    let (n, beta, seed) = if linear {
+    let (n, beta, seed) = if midpoint {
+        assert!(cell == 0 && replica < 12);
+        (4, 2.375, 108701 + replica as u64)
+    } else if linear {
         assert!(replica < 12);
         let (n,beta) = [(4,2.4),(4,2.35),(4,2.50)][cell];
         (n,beta,107401 + 20*cell as u64 + replica as u64)
