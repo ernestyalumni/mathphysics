@@ -1,0 +1,6 @@
+torus modulus 2 classes 8 at orbit size 4 and 8: 0 8
+torus modulus 4 classes 36 at orbit size 4 and 8: 28 8
+torus modulus 6 classes 112 at orbit size 4 and 8: 0 112
+torus modulus 8 classes 260 at orbit size 4 and 8: 28 232
+torus modulus 12 classes 868 at orbit size 4 and 8: 28 840
+torus modulus 16 classes 2052 at orbit size 4 and 8: 28 2024

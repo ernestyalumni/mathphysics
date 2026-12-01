@@ -1,0 +1,6 @@
+'YM.Independent.CoarsePurity.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.CoarsePurity.coarse_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.CoarsePurity.binary_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.CoarsePurity.quotient_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.CoarsePurity.partition_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.CoarsePurity.limit_purity_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
