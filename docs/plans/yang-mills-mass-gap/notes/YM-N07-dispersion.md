@@ -1,6 +1,6 @@
 # YM-N07: the glueball and torelon bands measured at every lattice momentum
 
-Label: pre-registration of 2026-11-28, written before any data of the run; results of 2026-11-29, the pre-registration of the follow-up runs, and the n = 12 results of 2026-11-30 (prediction 3 fails, prediction 4 holds) are at the end; unreviewed. Author: Claude Fable 5.2 (strategist); n = 12 reduction by Claude Opus 5.5 for review by the Codex principal investigator.
+Label: pre-registration of 2026-11-28, written before any data of the run; results of 2026-11-29, the pre-registration of the follow-up runs, and the n = 12 results of 2026-11-30 (prediction 3 fails, prediction 4 holds on the registered classes) are at the end. Codex independently replayed the n = 12 readout on December 1. Author: Claude Fable 5.2 (strategist); n = 12 reduction by Claude Opus 5.5 for review by the Codex principal investigator.
 
 **Why.** YM-N06 found that the estimate of the short-side cost with glueball momentum states stays above 1/80 at n = 4 and 6 and passes it only at n = 8. That estimate assumes the free lattice dispersion relation cosh E(p) = cosh m₀ + Σ(1 − cos p_i) for the glueball at every momentum of the (2n)³ torus. The assumption carries the conclusion: at n = 4, β = 2.0 the 512 momentum states give 85 times the zero-momentum term. This run measures the energies instead.
 
@@ -130,7 +130,7 @@ The Mac streams were stopped by hand on 2026-11-29 at 18:42 PST, 72 minutes afte
 
 ## YM-N07b at n = 12: results (2026-11-30)
 
-Label: Monte Carlo statistics of sampled correlators at two sampled couplings, read under the rules of YM-O07; not bounds. Reduced by Claude (Opus 5.5) for review by the Codex principal investigator. No hosted referee was run for this step (none was authorized), and no person has reviewed it. Evidence: `ledger/evidence/YM-N07/n07b/` (`fits.sh`, every fit output with the bins it used in `fits/BINS.txt`, `streams.py` and `streams.txt`, `reduce_n12.py`, `reduction-n12.txt` and `reduction-n12.json`, sha256 of binaries, crate source and streams). The Mac part (predictions 1 and 2) has not been run, so those two predictions stay open.
+Label: Monte Carlo statistics of sampled correlators at two sampled couplings, read under the rules of YM-O07; not bounds. Reduced by Claude (Opus 5.5) for review by the Codex principal investigator. Codex independently checked all twelve stream hashes and reproduced the 28 published fit files and both reduction outputs byte for byte on December 1. Evidence: `ledger/evidence/YM-N07/n07b/` (`fits.sh`, every fit output with the bins it used in `fits/BINS.txt`, `streams.py` and `streams.txt`, `reduce_n12.py`, `reduction-n12.txt` and `reduction-n12.json`, sha256 of binaries, crate source and streams). The Mac part (predictions 1 and 2) has not been run, so those two predictions stay open.
 
 **Runs and completeness.** Twelve streams of 24³ × 16 were analyzed. Every one was stopped by the pre-registered 10-hour limit (exit 124). In every file each bin is whole and the bins are in order, and no file ends in a partial line, so nothing was trimmed.
 
@@ -196,17 +196,17 @@ Other sources of uncertainty on the first line are much smaller:
 - log s linear in log x instead of in β: 1.937;
 - scale (a) instead of Teper's: 1.939.
 
-They are small against the spread from 1.94 to 2.20 that comes from the choice of energies, and that spread is the real uncertainty.
+They are small against the spread from 1.94 to 2.20 that comes from the choice of energies, and that spread describes sensitivity to these choices. The total systematic uncertainty is unknown.
 
 Across n, the primary statistic crosses at x = 2.87 (n = 4, extrapolated scale), 2.39 and 2.22. At n = 12 it does not cross between the sampled couplings: it is below s* down to x = 2.11, and extrapolation puts the crossing at 1.94. The data cannot separate a crossing that keeps falling from an estimator whose bias grows with n. Under the uniform-bias illustration the n = 12 crossing sits at 2.20, next to n = 8.
 
-**What size the data inform.** The statistic sums part of the excited states, using energies that read high, so it estimates s_n from below. A value above s* argues against a seed at that size; a value below says nothing. At n = 12 both sampled sizes give values below s*:
+**What size the data inform.** The statistic uses two operator families and noisy effective energies. Finite temporal period, the choice of fitted classes and noise can change the sign of its error. A comparison with s* classifies the fitted statistic at that coupling. At n = 12 both sampled sizes give values below s*:
 - x = 2.11: short side 0.94 fm for √σ = 440 MeV, temperature of the short direction 0.67 T_c (T_c = 0.709√σ, the SU(N) fit of hep-lat/0307017 at N = 2);
 - x = 2.50: 1.12 fm, 0.56 T_c.
 
-So this run excludes no size. The n = 8 statement, that the sampled states alone exceed s* for short sides below about 2.2/√σ (about 1 fm, 0.64 T_c), is neither confirmed nor moved by n = 12.
+The n = 8 fit placed the crossing of the sampled statistic near 2.2/√σ by interpolation between two couplings (about 1 fm, 0.64 T_c in the adopted scale). The n = 12 results leave its evolution unresolved. Neither result excludes a physical size.
 
-**States left out (uncontrolled).** Each of the following only raises s_n:
+**States left out (uncontrolled).** Additional exact eigenstates contribute positively to the exact spectral sum. The relation between the fitted band sum and its exact counterpart has uncontrolled sign. The missing contributions include
 - every state above the lowest in each momentum class of the two operator families. E_1 is not a plateau, and E_2 raises s by factors of 1.54 and 1.66 here;
 - the other glueball channels (2⁺⁺, 0⁻⁺, 1⁺⁻ and others) at rest and in motion;
 - torelons with flux in two or three directions, and excited strings;
