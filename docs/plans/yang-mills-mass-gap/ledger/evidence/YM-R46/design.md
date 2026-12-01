@@ -1,0 +1,3 @@
+# Relating one spectral basis to the actual Wilson moments
+
+**Conjectured implication.** Start with the normalized spectral basis and the complete excited mass supplied by the R43 rectangle test. For any elementary slab or ordered composite insertion, identify its variance in exactly that basis. Establish an error bound in terms of the original, unnormalized periodic trace ratio and its reflected trace, including all time-duration factors. In particular, use the same two elementary coordinates to compute the vacuum entry of their ordered product. Check the equality on the original kernel and permit arbitrary finite quadrature dimension. The uniform four-direction Wilson seed remains an input.
