@@ -1,0 +1,98 @@
+# B0  N=2 (Pref,Pref) c=1 d=1 s=2 t=3: independent limit  [s=2 t=3]
+q = 15625/35721 = 0.437417765460093	D = -log q = 0.826866555515
+order (0, 1): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 0.25 (differs from q: True); staged old factor dropped 0.25 (differs: True); half weight omitted 0.43741776546 (differs: False)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.661375661376	0.413433277757	0.413433277757	0.372611464968	0.18	0.300955	0.213233803	0.858792064	1.04629742	-0.175777966	2.19722
+2	1	0.661375661376	0.413433277757	0.826866555515	0.372611464968	0.18	0.300955	0.213233803	0.858792064	1.04629742	-0.175777966	2.19722
+
+# B1  N=2 (Pref,Pref) c=3/2 d=1 s=2 t=3  [s=2 t=3]
+q = 12022472979761/24925463635761 = 0.482336984998431	D = -log q = 0.729112270214
+order (0, 1): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 0.669655850461 (differs from q: True); staged old factor dropped 0.30668107914 (differs: True); half weight omitted 0.477322496324 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.611115771822	0.492468858508	0.492468858508	0.364676450167	0.128419	0.310344	0.212384862	0.847290822	1.23047515	-0.107564006	2.60269
+2	1	0.789272683243	0.236643411706	0.729112270214	0.412373970758	0.128419	0.368634	0.16138167	0.893209818	0.748656005	-0.20023152	2.60269
+
+# B2  N=3 (P58,Pref,Pb) c=(3/2,5/4,2) d=1 s=1 t=2  [s=1 t=2]
+q = 1866908309582490656/4757140175757500125 = 0.392443409403049	D = -log q = 0.935362932019
+order (0, 1, 2): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 2.36279630392 (differs from q: True); staged old factor dropped 0.585979463884 (differs: True); half weight omitted 0.394053932439 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.618349369806	0.480701657949	0.480701657949	0.381486846931	0.0688776	0.31148	0.181411888	0.865442281	1.18537902	-0.0173067709	3.29584
+2	1	0.700272874735	0.35628519885	0.836986856799	0.405173812376	0.105629	0.363374	0.15857711	0.88855654	0.930269614	-0.058935454	2.82583
+3	2	0.906307999674	0.0983760752205	0.935362932019	0.437702074865	0.1298	0.36455	0.122180284	0.922962562	0.453198075	-0.228871017	2.59027
+
+# B3  N=3 Pref c=1 d=2 s=1 t=3  [s=1 t=3]
+q = 4057719875/24970483656 = 0.162500652005793	D = -log q = 1.81707326488
+order (0, 1, 2): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 0.7975 (differs from q: True); staged old factor dropped 0.101201920487 (differs: True); half weight omitted 0.162500652006 (differs: False)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.541977616951	0.612530575533	0.612530575533	0.342911753914	0.0525931	0.324259	0.225946292	0.798929262	1.78391443	-0.0923047527	3.58352
+2	1	0.545242422034	0.606524772147	1.21905534768	0.343563269954	0.0525931	0.323574	0.226263738	0.800096324	1.76526851	-0.100728235	3.58352
+3	2	0.549900504958	0.598017917197	1.81707326488	0.344351882302	0.0525931	0.322601	0.226960932	0.801184931	1.74386839	-0.113938706	3.58352
+
+# B4  N=4 (P58,Pb,Pref,P58) c=3/2 d=4/3 s=1 t=2  [s=1 t=2]
+q = 34243089591542998072146425/170746606043806825984625692 = 0.200549166890952	D = -log q = 1.6066958409
+order (0, 1, 2, 3): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 6.54272725328 (differs from q: True); staged old factor dropped 0.400545534583 (differs: True); half weight omitted 0.205149641988 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.514040860341	0.66545252186	0.66545252186	0.336761410123	0.0525931	0.288389	0.223456522	0.809228905	1.69739937	-0.03418893	3.58352
+2	1	0.740382129507	0.300588834842	0.966041356702	0.4120813347	0.0855424	0.342601	0.153584773	0.897193914	0.808326877	-0.10307801	3.06027
+3	2	0.671503395368	0.398236206638	1.36427756334	0.397215244188	0.0525931	0.372191	0.166946401	0.869627495	1.15987523	-0.0495484304	3.58352
+4	3	0.784727874838	0.242418277556	1.6066958409	0.420143583024	0.0525931	0.381736	0.145163886	0.896205065	0.808516718	-0.161056686	3.58352
+order (0, 2, 1, 3): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 6.54272725328 (differs from q: True); staged old factor dropped 0.406696761387 (differs: True); half weight omitted 0.202243423682 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.514040860341	0.66545252186	0.66545252186	0.336761410123	0.0525931	0.288389	0.223456522	0.809228905	1.69739937	-0.03418893	3.58352
+2	2	0.597452019001	0.515081301327	1.18053382319	0.37232705405	0.0525931	0.348711	0.191845024	0.840443783	1.45239409	-0.017858178	3.58352
+3	1	0.832149022887	0.183743740153	1.36427756334	0.430993671373	0.0855424	0.373813	0.129619485	0.915066623	0.600258103	-0.160810215	3.06027
+4	3	0.784727874838	0.242418277556	1.6066958409	0.420143583024	0.0525931	0.381736	0.145163886	0.896205065	0.808516718	-0.161056686	3.58352
+
+# B5  N=3 Pref c=4 d=1 s=2 t=3  [s=2 t=3]
+q = 11940904691955295377125/23783140586904417247653 = 0.502074343307303	D = -log q = 0.689007076018
+order (0, 1, 2): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 1461.06170215 (differs from q: True); staged old factor dropped 0.357662552616 (differs: True); half weight omitted 0.541627632019 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.506984073406	0.679275689285	0.679275689285	0.336416219342	0.013698	0.331789	0.220137796	0.761188255	2.48440685	-0.000124204161	4.96981
+2	1	0.986497151044	0.0135948414666	0.692870530751	0.493201848793	0.013698	0.492351	0.0135500989	0.988928857	0.0895810545	-0.0358389632	4.96981
+3	2	1.0038709275	-0.00386345473356	0.689007076018	0.495350446001	0.013698	0.494716	0.00929537644	0.992061573	0.037648393	-0.0553607458	4.96981
+
+# B6  N=2 (P58,Pb) c=3/2 d=5/4, edge lengths  [s=0 t=1]
+q = 4787/15450 = 0.309838187702265	D = -log q = 1.17170509293
+order (0, 1): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 0.561042741201 (differs from q: True); staged old factor dropped 0.625756418554 (differs: True); half weight omitted 0.330120906149 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.546116504854	0.604922947145	0.604922947145	0.384482165829	0.105629	0.302983	0.144856093	0.890425677	1.16187367	0.232684113	2.82583
+2	1	0.567348148148	0.566782145788	1.17170509293	0.398598593481	0.165289	0.279708	0.126604355	0.910558187	0.999683607	0.254316947	2.30259
+
+# B6  N=2 (P58,Pb) c=3/2 d=5/4, edge lengths  [s=0 t=2]
+q = 4887235/12672702 = 0.385650589747948	D = -log q = 0.952823527372
+order (0, 1): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 0.581735484546 (differs from q: True); staged old factor dropped 0.631417183905 (differs: True); half weight omitted 0.416671707465 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.612756656	0.489787394128	0.489787394128	0.379943653446	0.105629	0.293646	0.182458588	0.871563315	1.1143431	-4.33680869e-19	2.82583
+2	1	0.629369890922	0.463036133244	0.952823527372	0.382156389178	0.165289	0.25547	0.183945363	0.878094446	1.01352315	-0.0294647437	2.30259
+
+# B6  N=2 (P58,Pb) c=3/2 d=5/4, edge lengths  [s=1 t=1]
+q = 977447/2465305 = 0.396481165616425	D = -log q = 0.925126740633
+order (0, 1): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 0.78242949283 (differs from q: True); staged old factor dropped 0.843088683718 (differs: True); half weight omitted 0.392167798883 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.576032174518	0.551591761308	0.551591761308	0.398294042401	0.105629	0.307658	0.131045736	0.903910985	1.04322798	0.227493328	2.82583
+2	1	0.688296909714	0.373534979325	0.925126740633	0.439313763862	0.165289	0.318567	0.0872858032	0.943990653	0.651506598	0.183337461	2.30259
+
+# B7  N=2 three-state (P3a,P3u) c=3/2 d=1 s=1 t=2  [s=1 t=2]
+q = 3644477291/10805132718 = 0.337291302764727	D = -log q = 1.08680832211
+order (0, 1): E = T = S as rationals, product of stage ratios = q: True
+controls: whole old seam omitted 0.316102308861 (differs from q: True); staged old factor dropped 0.163558184284 (differs: True); half weight omitted 0.335705979099 (differs: True)
+stage	site	q_j	D_j	accumulated -log	sw_j	floor 1/(2cosh^2(Delta/2))	floor P(rho=1)/(1+q_j)	v_j	BC_j	U_j	L_j	max|log rho|
+1	0	0.598014248565	0.514140698284	0.514140698284	0.370381816976	0.142012	0.301233	0.195957305	0.862328811	1.15971834	-0.0285530714	2.48491
+2	1	0.564018839976	0.572667623829	1.08680832211	0.351660682423	0.142012	0.260997	0.218973184	0.846325632	1.2501668	-0.0824933924	2.48491
+
+# Outcome of the registered predictions for stage 2
+1. E = T = S and exact telescoping in every case and order: True (asserted)
+2. B0 stages equal the isolated one-site ratio and switch probability: True
+3. both wrong estimators differ from q in B1, B2, B4-B7: True; half-weight control equals q where no half weight changes (B0, B3): True
+4. smallest stage switch probability over all B cases: 0.336416219 at B5 s=2 t=3 order (0, 1, 2) stage 1; all >= 0.1: True
+6. observer variance over interacting stages: [0.00929538, 0.226961]; inside [0.15, 0.6]: False
