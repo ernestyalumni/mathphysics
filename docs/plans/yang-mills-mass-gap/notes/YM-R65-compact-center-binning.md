@@ -1,0 +1,10 @@
+# Coarse purity for continuous compact boundary fields
+
+**Kernel-checked compact integral inequality.** Let the two boundary fields live on a second-countable compact space with finite Borel measures $\mu,\nu$. Let $A(x,y)$ be nonnegative and continuous. For finite measurable partitions $S_i,T_j$ define $h_{ij}=\int_{S_i\times T_j} A(x,y)^2\,d\mu(x)d\nu(y)$ and $M_{ij}=\sqrt{h_{ij}}$. Then
+$$\int A(x,y)A(z,w)A(z,y)A(x,w)\,d\mu(x)d\nu(y)d\mu(z)d\nu(w)
+\;\le\;\sum_{i,k}\left(\sum_j M_{ij}M_{kj}\right)^2.$$
+When $\int A^2=1$, the $h_{ij}$ form a probability table. The left side is the quartic integral for the purity of the normalized kernel and the right side is $\mathrm{Tr}[(MM^\mathsf{T})^2]$. The proof handles discontinuous indicator bins by restricting the measures, which preserves continuity of the amplitude. Zero-mass bins need no separate case.
+
+On a single four-bin cell, group the parallel factors and the crossed factors. Cauchy–Schwarz bounds their integral by the geometric mean of their squared integrals. The parallel square splits into two independent masses. Fubini first over $(z,w)$, then over $(x,y)$, factors the crossed square into the other two masses. Finite measure sums reassemble the cells, and finite algebra gives the displayed Gram purity. [Continuous four-cell bound](../ledger/evidence/YM-R65/IntegralCell.lean) · [Finite measure sums](../ledger/evidence/YM-R65/CompactBins.lean) · [Measurable partition theorem](../ledger/evidence/YM-R65/MeasuredBins.lean) · [Offline replay](../ledger/evidence/YM-R65/lean-audit.txt).
+
+**Conjectured remaining identification.** For the original regulator, apply this result to the normalized half-period Wilson amplitude. The source-level equality between its squared kernel and the simulated opposite-slice law, the winding observables' exact center action, and the equality of its quartic integral to the original partition ratio still require a single checked composition. R65 discharges the infinite-dimensional binning step in R49, R61 and R63. Sampling error and equilibration remain separate issues for every experiment.

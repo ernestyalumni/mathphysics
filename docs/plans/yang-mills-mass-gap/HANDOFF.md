@@ -23,6 +23,12 @@ R14 maps the sufficient mixed-vacuum gap to every reconstructed phase. The finit
 
 **Reproduced finite computation / inconclusive for the scaling family.** The center-winding sign is a one-sided test for failure of the seed. The strengthened independent-chain campaign found a flag on the smallest tested box. Absence of that flag at larger boxes gives no upper bound on the total excitation. A separate exact finite control shows that the new open-ratio sampler can mix extremely slowly even when the true ratio passes the test. [Winding falsifier](notes/YM-R49-winding-seed-falsifier.md) · [Seam observable and overlap](notes/YM-R58-open-seam-observer.md).
 
+**Kernel-checked fixed-coupling control.** At every fixed nonnegative bare coupling with $(24\beta)^2\le1/45$, the original continuous Wilson regulator satisfies the starting estimate and all its dyadic descendants. The clean replay checked 213 declarations. Reaching a running-coupling seed on a bounded physical box remains the priority. [Centered temporal action](notes/YM-R60-centered-starting-box.md).
+
+**Exploratory finite-box evidence.** The eight-cell center observable flagged $n=4,\ \beta=2.4$. Twelve fresh chains reproduced the flag with a linear observable. Walsh concentration and a weighted Cauchy–Schwarz inequality then lowered the necessary absolute mean correlation to $0.122$ on the finite center table. The preregistered midpoint experiment at $\beta=2.375$ flagged this sharper threshold and missed its stricter between-thresholds criterion. A passing observable at a larger box cannot establish full purity. [Three-direction measurement](notes/YM-R61-three-winding-seed-test.md) · [Independent linear replication](notes/YM-R62-seven-shift-winding.md) · [Sharper threshold](notes/YM-R63-walsh-center-witness.md) · [Prospective midpoint comparison](notes/YM-R64-midpoint-center-test.md).
+
+**Kernel-checked continuous binning.** The four-boundary purity integral of any nonnegative continuous amplitude on a compact second-countable boundary space is bounded above by the Gram purity of any finite Borel observation. The next source check is to identify the measured Wilson half-period law and its center action with that amplitude. [Compact partition theorem](notes/YM-R65-compact-center-binning.md).
+
 ## Earlier handoff
 
 Last updated: 2026-11-28 UTC, YM-O07 audit corrections and independent Codex review. The older session summaries below are retained as history, not as the current capability inventory.

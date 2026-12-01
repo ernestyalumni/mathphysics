@@ -1,0 +1,6 @@
+'YM.CompactCenter.parallel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CompactCenter.crossed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CompactCenter.integral_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CompactCenter.compact_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CompactCenter.table_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.CompactCenter.partition_purity' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -91,6 +91,7 @@ Every claim the program relies on. One row each. Labels as in `README.md` §"Tru
 | C84 | For a three-bit difference law with equal coordinate means r, coarse purity is at most 1−7r²/8. A fresh 12-chain primary replication flags the n=4, β=2.4 seed threshold. | kernel-checked finite inequality; exploratory statistics | YM-R62 | [Seven-shift linear witness](../notes/YM-R62-seven-shift-winding.md) |
 | C85 | Any three-bit center-difference law with coarse purity at least exp(−1/45) has absolute average coordinate correlation below 61/500. Coordinate isotropy is unnecessary. | kernel-checked exact finite theorem; compact Wilson identification conjectured | YM-R63 | [Walsh spectral test](../notes/YM-R63-walsh-center-witness.md) |
 | C86 | At n=4 and β=2.375, the 12-chain interval exceeds 0.122 but its upper end exceeds 0.15848. The sharper diagnostic flags the cell and the stricter prespecified between-thresholds criterion was missed. | exploratory statistics; prespecified discrimination inconclusive | YM-R64 | [Midpoint comparison](../notes/YM-R64-midpoint-center-test.md) |
+| C87 | For every nonnegative continuous compact boundary amplitude, any finite Borel partition bounds the four-point purity integral above by the joint cell table’s Gram purity. | kernel-checked compact integral comparison; identification of the original sampled Wilson law remains open | YM-R65 | [Compact binning](../notes/YM-R65-compact-center-binning.md) |
 
 ## Independent consolidation of December 1
 
