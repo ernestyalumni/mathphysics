@@ -1,0 +1,3 @@
+# Transfer positivity with independent transverse lattice lengths
+
+**Conjectured interface.** Extend the pinned Wilson temporal kernel to an arbitrary finite spatial graph with a gauge-invariant spatial plaquette weight, including a three-dimensional torus of unequal positive periods. Keep one site gauge per spatial vertex, shared by every incident temporal plaquette. Show that the unaveraged kernel is positive definite on spatial link fields, and that the physical temporal Haar integral is its positive projection. Prove the cyclic trace approximation for each independent temporal duration. Identify any remaining work needed to compare the same rectangular partition after choosing a different time axis; no continuum seed estimate is assumed.
