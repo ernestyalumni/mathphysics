@@ -1,0 +1,6 @@
+# pinned binaries used for the desktop streams and for every fit (run directory bin/)
+0e7b94848c8b701dba1c1099618629e823007fa6082601f0c807bbc50f47a8a9  dispersion_scan
+6590b7f8cd75bbc688a4f1798c17295d6f18e859d7853a1ab3d56d5616ec2e86  dispersion_fit
+# laptop build of the same source (crate copy on the laptop, examples/), used for the laptop streams only
+a9acab916b3b6f21d27079303b687e16cb188e4d798c07dca104af3d1cfddac4  laptop/dispersion_scan
+d9e5fa46771355fa4f748983dbf0020a802879a2917ddc3d21d5445f17a01980  laptop/dispersion_fit

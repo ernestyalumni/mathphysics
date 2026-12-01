@@ -1,0 +1,69 @@
+1. Completeness. Exit 124 is the pre-registered 10-hour stop (timeout); 143 a stream stopped by hand.
+   laptop  beta 2.47 seed 8741: exit 124, 240 bins of 100 = 24000 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   laptop  beta 2.47 seed 8742: exit 124, 240 bins of 100 = 24000 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   laptop  beta 2.52 seed 8745: exit 124, 240 bins of 100 = 24000 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   laptop  beta 2.52 seed 8746: exit 124, 240 bins of 100 = 24000 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.47 seed 8751: exit 124, 122 bins of 100 = 12200 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.47 seed 8752: exit 124, 122 bins of 100 = 12200 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.47 seed 8753: exit 124, 124 bins of 100 = 12400 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.47 seed 8754: exit 124, 122 bins of 100 = 12200 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.52 seed 8755: exit 124, 123 bins of 100 = 12300 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.52 seed 8756: exit 124, 123 bins of 100 = 12300 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.52 seed 8757: exit 124, 122 bins of 100 = 12200 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   desktop beta 2.52 seed 8758: exit 124, 123 bins of 100 = 12300 measurements after 2000 thermalization updates (every 5 updates); bins contiguous True; every bin whole (455 G, 91 P, 1 GB lines) True; file ends with a newline True
+   Streams stopped by hand before analysis (laptop 8743, 8744, 8747, 8748 after 20 minutes) are not in the run
+   directories read here and are not analyzed.
+
+2. Thermalization: mean of the first 10 bins (the first 1000 measurements, 5000 updates after the
+   thermalization) against the mean of the bins from 20 on; difference in units of the combined error
+   (blocks of 10 bins; the first 10 bins form one block, so its error is that of a typical block). And the
+   lag-one autocorrelation of the bin means over the whole stream.
+   plaq:
+     laptop  2.47 8741: first 0.6459036  later 0.6458744(41e-7)  z +1.48  lag-1 autocorrelation +0.050
+     laptop  2.47 8742: first 0.6458738  later 0.6458783(33e-7)  z -0.28  lag-1 autocorrelation -0.036
+     laptop  2.52 8745: first 0.6558519  later 0.6558352(29e-7)  z +1.18  lag-1 autocorrelation -0.003
+     laptop  2.52 8746: first 0.6558273  later 0.6558329(38e-7)  z -0.31  lag-1 autocorrelation +0.012
+     desktop 2.47 8751: first 0.6459084  later 0.6458773(55e-7)  z +1.70  lag-1 autocorrelation +0.019
+     desktop 2.47 8752: first 0.6458790  later 0.6458802(57e-7)  z -0.07  lag-1 autocorrelation -0.092
+     desktop 2.47 8753: first 0.6458838  later 0.6458742(32e-7)  z +0.89  lag-1 autocorrelation -0.110
+     desktop 2.47 8754: first 0.6458855  later 0.6458851(53e-7)  z +0.03  lag-1 autocorrelation +0.047
+     desktop 2.52 8755: first 0.6558386  later 0.6558209(48e-7)  z +1.12  lag-1 autocorrelation -0.008
+     desktop 2.52 8756: first 0.6558470  later 0.6558245(53e-7)  z +1.27  lag-1 autocorrelation -0.045
+     desktop 2.52 8757: first 0.6558146  later 0.6558277(51e-7)  z -0.77  lag-1 autocorrelation +0.091
+     desktop 2.52 8758: first 0.6558351  later 0.6558339(40e-7)  z +0.09  lag-1 autocorrelation +0.013
+   plaq16:
+     laptop  2.47 8741: first 0.9979332  later 0.9979325(4e-7)  z +0.37  lag-1 autocorrelation +0.076
+     laptop  2.47 8742: first 0.9979314  later 0.9979327(4e-7)  z -0.64  lag-1 autocorrelation -0.086
+     laptop  2.52 8745: first 0.9982799  later 0.9982805(5e-7)  z -0.26  lag-1 autocorrelation -0.021
+     laptop  2.52 8746: first 0.9982819  later 0.9982795(3e-7)  z +1.78  lag-1 autocorrelation -0.047
+     desktop 2.47 8751: first 0.9979296  later 0.9979327(9e-7)  z -1.09  lag-1 autocorrelation -0.034
+     desktop 2.47 8752: first 0.9979347  later 0.9979331(7e-7)  z +0.65  lag-1 autocorrelation +0.143
+     desktop 2.47 8753: first 0.9979305  later 0.9979332(7e-7)  z -1.10  lag-1 autocorrelation +0.096
+     desktop 2.47 8754: first 0.9979338  later 0.9979331(7e-7)  z +0.33  lag-1 autocorrelation -0.058
+     desktop 2.52 8755: first 0.9982804  later 0.9982802(8e-7)  z +0.05  lag-1 autocorrelation +0.144
+     desktop 2.52 8756: first 0.9982825  later 0.9982793(6e-7)  z +1.53  lag-1 autocorrelation +0.085
+     desktop 2.52 8757: first 0.9982789  later 0.9982799(8e-7)  z -0.37  lag-1 autocorrelation +0.112
+     desktop 2.52 8758: first 0.9982834  later 0.9982804(7e-7)  z +1.35  lag-1 autocorrelation -0.073
+   tor16:
+     laptop  2.47 8741: first 0.0056206  later 0.0056528(83e-7)  z -0.80  lag-1 autocorrelation +0.004
+     laptop  2.47 8742: first 0.0055874  later 0.0056436(80e-7)  z -1.46  lag-1 autocorrelation -0.033
+     laptop  2.52 8745: first 0.0072092  later 0.0072033(109e-7)  z +0.11  lag-1 autocorrelation -0.036
+     laptop  2.52 8746: first 0.0071450  later 0.0071943(131e-7)  z -0.78  lag-1 autocorrelation -0.040
+     desktop 2.47 8751: first 0.0056188  later 0.0056602(177e-7)  z -0.71  lag-1 autocorrelation +0.252
+     desktop 2.47 8752: first 0.0057640  later 0.0056459(113e-7)  z +3.15  lag-1 autocorrelation +0.082
+     desktop 2.47 8753: first 0.0055165  later 0.0056526(93e-7)  z -4.42  lag-1 autocorrelation +0.042
+     desktop 2.47 8754: first 0.0056288  later 0.0056708(157e-7)  z -0.81  lag-1 autocorrelation +0.134
+     desktop 2.52 8755: first 0.0073246  later 0.0071975(99e-7)  z +3.87  lag-1 autocorrelation +0.005
+     desktop 2.52 8756: first 0.0072046  later 0.0072098(168e-7)  z -0.09  lag-1 autocorrelation +0.006
+     desktop 2.52 8757: first 0.0071417  later 0.0072050(237e-7)  z -0.80  lag-1 autocorrelation +0.129
+     desktop 2.52 8758: first 0.0072128  later 0.0072337(277e-7)  z -0.23  lag-1 autocorrelation +0.026
+
+3. Replica consistency: stream means over all bins, and chi^2 per degree of freedom about their weighted mean
+   beta 2.47 plaq  : 8741 0.6458749(40)  8742 0.6458784(31)  8751 0.6458827(58)  8752 0.6458798(47)  8753 0.6458758(29)  8754 0.6458848(44)  | mean 0.6458784  chi2/dof 0.86 (5 dof)
+   beta 2.47 plaq16: 8741 0.9979324(4)  8742 0.9979327(4)  8751 0.9979328(9)  8752 0.9979333(6)  8753 0.9979330(6)  8754 0.9979332(6)  | mean 0.9979328  chi2/dof 0.46 (5 dof)
+   beta 2.47 tor16 : 8741 0.0056505(78)  8742 0.0056411(77)  8751 0.0056525(155)  8752 0.0056586(137)  8753 0.0056414(137)  8754 0.0056670(134)  | mean 0.0056493  chi2/dof 0.75 (5 dof)
+   beta 2.52 plaq  : 8745 0.6558351(29)  8746 0.6558322(35)  8755 0.6558230(42)  8756 0.6558267(48)  8757 0.6558264(43)  8758 0.6558357(37)  | mean 0.6558311  chi2/dof 1.86 (5 dof)
+   beta 2.52 plaq16: 8745 0.9982804(4)  8746 0.9982796(3)  8755 0.9982801(7)  8756 0.9982797(6)  8757 0.9982801(7)  8758 0.9982807(6)  | mean 0.9982799  chi2/dof 0.89 (5 dof)
+   beta 2.52 tor16 : 8745 0.0072005(104)  8746 0.0071924(122)  8755 0.0072069(135)  8756 0.0072023(155)  8757 0.0071989(203)  8758 0.0072342(231)  | mean 0.0072021  chi2/dof 0.55 (5 dof)
+
+Largest |z| of section 2 over 36 stream-observable pairs: 4.42; number above 2: 3; above 3: 3

@@ -1,0 +1,134 @@
+# stderr of every dispersion_fit call in fits.sh: complete bins per stream and jackknife bins used
+== combined-7/d-24x16-2.47.fit.txt
+laptop/d-24x16-2.47-8741-disp.tsv: 240 complete bins of 100 measurements, 7 jackknife bins of 34
+laptop/d-24x16-2.47-8742-disp.tsv: 240 complete bins of 100 measurements, 7 jackknife bins of 34
+desktop/d-24x16-2.47-8751-disp.tsv: 122 complete bins of 100 measurements, 7 jackknife bins of 17
+desktop/d-24x16-2.47-8752-disp.tsv: 122 complete bins of 100 measurements, 7 jackknife bins of 17
+desktop/d-24x16-2.47-8753-disp.tsv: 124 complete bins of 100 measurements, 7 jackknife bins of 17
+desktop/d-24x16-2.47-8754-disp.tsv: 122 complete bins of 100 measurements, 7 jackknife bins of 17
+== combined-7/d-24x16-2.52.fit.txt
+laptop/d-24x16-2.52-8745-disp.tsv: 240 complete bins of 100 measurements, 7 jackknife bins of 34
+laptop/d-24x16-2.52-8746-disp.tsv: 240 complete bins of 100 measurements, 7 jackknife bins of 34
+desktop/d-24x16-2.52-8755-disp.tsv: 123 complete bins of 100 measurements, 7 jackknife bins of 17
+desktop/d-24x16-2.52-8756-disp.tsv: 123 complete bins of 100 measurements, 7 jackknife bins of 17
+desktop/d-24x16-2.52-8757-disp.tsv: 122 complete bins of 100 measurements, 7 jackknife bins of 17
+desktop/d-24x16-2.52-8758-disp.tsv: 123 complete bins of 100 measurements, 7 jackknife bins of 17
+== combined/d-24x16-2.47.fit.txt
+laptop/d-24x16-2.47-8741-disp.tsv: 240 complete bins of 100 measurements, 4 jackknife bins of 60
+laptop/d-24x16-2.47-8742-disp.tsv: 240 complete bins of 100 measurements, 4 jackknife bins of 60
+desktop/d-24x16-2.47-8751-disp.tsv: 122 complete bins of 100 measurements, 4 jackknife bins of 30
+desktop/d-24x16-2.47-8752-disp.tsv: 122 complete bins of 100 measurements, 4 jackknife bins of 30
+desktop/d-24x16-2.47-8753-disp.tsv: 124 complete bins of 100 measurements, 4 jackknife bins of 31
+desktop/d-24x16-2.47-8754-disp.tsv: 122 complete bins of 100 measurements, 4 jackknife bins of 30
+== combined/d-24x16-2.52.fit.txt
+laptop/d-24x16-2.52-8745-disp.tsv: 240 complete bins of 100 measurements, 4 jackknife bins of 60
+laptop/d-24x16-2.52-8746-disp.tsv: 240 complete bins of 100 measurements, 4 jackknife bins of 60
+desktop/d-24x16-2.52-8755-disp.tsv: 123 complete bins of 100 measurements, 4 jackknife bins of 30
+desktop/d-24x16-2.52-8756-disp.tsv: 123 complete bins of 100 measurements, 4 jackknife bins of 30
+desktop/d-24x16-2.52-8757-disp.tsv: 122 complete bins of 100 measurements, 4 jackknife bins of 30
+desktop/d-24x16-2.52-8758-disp.tsv: 123 complete bins of 100 measurements, 4 jackknife bins of 30
+== desktop-5/d-24x16-2.47.fit.txt
+desktop/d-24x16-2.47-8751-disp.tsv: 122 complete bins of 100 measurements, 5 jackknife bins of 24
+desktop/d-24x16-2.47-8752-disp.tsv: 122 complete bins of 100 measurements, 5 jackknife bins of 24
+desktop/d-24x16-2.47-8753-disp.tsv: 124 complete bins of 100 measurements, 5 jackknife bins of 24
+desktop/d-24x16-2.47-8754-disp.tsv: 122 complete bins of 100 measurements, 5 jackknife bins of 24
+== desktop-5/d-24x16-2.52.fit.txt
+desktop/d-24x16-2.52-8755-disp.tsv: 123 complete bins of 100 measurements, 5 jackknife bins of 24
+desktop/d-24x16-2.52-8756-disp.tsv: 123 complete bins of 100 measurements, 5 jackknife bins of 24
+desktop/d-24x16-2.52-8757-disp.tsv: 122 complete bins of 100 measurements, 5 jackknife bins of 24
+desktop/d-24x16-2.52-8758-disp.tsv: 123 complete bins of 100 measurements, 5 jackknife bins of 24
+== desktop/d-24x16-2.47.fit.txt
+desktop/d-24x16-2.47-8751-disp.tsv: 122 complete bins of 100 measurements, 10 jackknife bins of 12
+desktop/d-24x16-2.47-8752-disp.tsv: 122 complete bins of 100 measurements, 10 jackknife bins of 12
+desktop/d-24x16-2.47-8753-disp.tsv: 124 complete bins of 100 measurements, 10 jackknife bins of 12
+desktop/d-24x16-2.47-8754-disp.tsv: 122 complete bins of 100 measurements, 10 jackknife bins of 12
+== desktop/d-24x16-2.52.fit.txt
+desktop/d-24x16-2.52-8755-disp.tsv: 123 complete bins of 100 measurements, 10 jackknife bins of 12
+desktop/d-24x16-2.52-8756-disp.tsv: 123 complete bins of 100 measurements, 10 jackknife bins of 12
+desktop/d-24x16-2.52-8757-disp.tsv: 122 complete bins of 100 measurements, 10 jackknife bins of 12
+desktop/d-24x16-2.52-8758-disp.tsv: 123 complete bins of 100 measurements, 10 jackknife bins of 12
+== half1/d-24x16-2.47.fit.txt
+trimmed/half1-d-24x16-2.47-8741-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half1-d-24x16-2.47-8742-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half1-d-24x16-2.47-8751-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half1-d-24x16-2.47-8752-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half1-d-24x16-2.47-8753-disp.tsv: 62 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half1-d-24x16-2.47-8754-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+== half1/d-24x16-2.52.fit.txt
+trimmed/half1-d-24x16-2.52-8745-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half1-d-24x16-2.52-8746-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half1-d-24x16-2.52-8755-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half1-d-24x16-2.52-8756-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half1-d-24x16-2.52-8757-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half1-d-24x16-2.52-8758-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+== half2/d-24x16-2.47.fit.txt
+trimmed/half2-d-24x16-2.47-8741-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half2-d-24x16-2.47-8742-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half2-d-24x16-2.47-8751-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half2-d-24x16-2.47-8752-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half2-d-24x16-2.47-8753-disp.tsv: 62 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half2-d-24x16-2.47-8754-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+== half2/d-24x16-2.52.fit.txt
+trimmed/half2-d-24x16-2.52-8745-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half2-d-24x16-2.52-8746-disp.tsv: 120 complete bins of 100 measurements, 4 jackknife bins of 30
+trimmed/half2-d-24x16-2.52-8755-disp.tsv: 62 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half2-d-24x16-2.52-8756-disp.tsv: 62 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half2-d-24x16-2.52-8757-disp.tsv: 61 complete bins of 100 measurements, 4 jackknife bins of 15
+trimmed/half2-d-24x16-2.52-8758-disp.tsv: 62 complete bins of 100 measurements, 4 jackknife bins of 15
+== laptop/d-24x16-2.47.fit.txt
+laptop/d-24x16-2.47-8741-disp.tsv: 240 complete bins of 100 measurements, 20 jackknife bins of 12
+laptop/d-24x16-2.47-8742-disp.tsv: 240 complete bins of 100 measurements, 20 jackknife bins of 12
+== laptop/d-24x16-2.52.fit.txt
+laptop/d-24x16-2.52-8745-disp.tsv: 240 complete bins of 100 measurements, 20 jackknife bins of 12
+laptop/d-24x16-2.52-8746-disp.tsv: 240 complete bins of 100 measurements, 20 jackknife bins of 12
+== skip20/d-24x16-2.47.fit.txt
+trimmed/skip20-d-24x16-2.47-8741-disp.tsv: 220 complete bins of 100 measurements, 4 jackknife bins of 55
+trimmed/skip20-d-24x16-2.47-8742-disp.tsv: 220 complete bins of 100 measurements, 4 jackknife bins of 55
+trimmed/skip20-d-24x16-2.47-8751-disp.tsv: 102 complete bins of 100 measurements, 4 jackknife bins of 25
+trimmed/skip20-d-24x16-2.47-8752-disp.tsv: 102 complete bins of 100 measurements, 4 jackknife bins of 25
+trimmed/skip20-d-24x16-2.47-8753-disp.tsv: 104 complete bins of 100 measurements, 4 jackknife bins of 26
+trimmed/skip20-d-24x16-2.47-8754-disp.tsv: 102 complete bins of 100 measurements, 4 jackknife bins of 25
+== skip20/d-24x16-2.52.fit.txt
+trimmed/skip20-d-24x16-2.52-8745-disp.tsv: 220 complete bins of 100 measurements, 4 jackknife bins of 55
+trimmed/skip20-d-24x16-2.52-8746-disp.tsv: 220 complete bins of 100 measurements, 4 jackknife bins of 55
+trimmed/skip20-d-24x16-2.52-8755-disp.tsv: 103 complete bins of 100 measurements, 4 jackknife bins of 25
+trimmed/skip20-d-24x16-2.52-8756-disp.tsv: 103 complete bins of 100 measurements, 4 jackknife bins of 25
+trimmed/skip20-d-24x16-2.52-8757-disp.tsv: 102 complete bins of 100 measurements, 4 jackknife bins of 25
+trimmed/skip20-d-24x16-2.52-8758-disp.tsv: 103 complete bins of 100 measurements, 4 jackknife bins of 25
+== stream/d-24x16-2.47-s8741.fit.txt
+laptop/d-24x16-2.47-8741-disp.tsv: 240 complete bins of 100 measurements, 40 jackknife bins of 6
+== stream/d-24x16-2.47-s8742.fit.txt
+laptop/d-24x16-2.47-8742-disp.tsv: 240 complete bins of 100 measurements, 40 jackknife bins of 6
+== stream/d-24x16-2.47-s8751.fit.txt
+desktop/d-24x16-2.47-8751-disp.tsv: 122 complete bins of 100 measurements, 40 jackknife bins of 3
+== stream/d-24x16-2.47-s8752.fit.txt
+desktop/d-24x16-2.47-8752-disp.tsv: 122 complete bins of 100 measurements, 40 jackknife bins of 3
+== stream/d-24x16-2.47-s8753.fit.txt
+desktop/d-24x16-2.47-8753-disp.tsv: 124 complete bins of 100 measurements, 40 jackknife bins of 3
+== stream/d-24x16-2.47-s8754.fit.txt
+desktop/d-24x16-2.47-8754-disp.tsv: 122 complete bins of 100 measurements, 40 jackknife bins of 3
+== stream/d-24x16-2.52-s8745.fit.txt
+laptop/d-24x16-2.52-8745-disp.tsv: 240 complete bins of 100 measurements, 40 jackknife bins of 6
+== stream/d-24x16-2.52-s8746.fit.txt
+laptop/d-24x16-2.52-8746-disp.tsv: 240 complete bins of 100 measurements, 40 jackknife bins of 6
+== stream/d-24x16-2.52-s8755.fit.txt
+desktop/d-24x16-2.52-8755-disp.tsv: 123 complete bins of 100 measurements, 40 jackknife bins of 3
+== stream/d-24x16-2.52-s8756.fit.txt
+desktop/d-24x16-2.52-8756-disp.tsv: 123 complete bins of 100 measurements, 40 jackknife bins of 3
+== stream/d-24x16-2.52-s8757.fit.txt
+desktop/d-24x16-2.52-8757-disp.tsv: 122 complete bins of 100 measurements, 40 jackknife bins of 3
+== stream/d-24x16-2.52-s8758.fit.txt
+desktop/d-24x16-2.52-8758-disp.tsv: 123 complete bins of 100 measurements, 40 jackknife bins of 3
+== trimmed copies for half1, half2, skip20 (trimmed.log)
+laptop/d-24x16-2.47-8741-disp.tsv: 240 complete bins; half1 bins 0..119, half2 bins 120..239; skip20 bins 20..239
+laptop/d-24x16-2.47-8742-disp.tsv: 240 complete bins; half1 bins 0..119, half2 bins 120..239; skip20 bins 20..239
+laptop/d-24x16-2.52-8745-disp.tsv: 240 complete bins; half1 bins 0..119, half2 bins 120..239; skip20 bins 20..239
+laptop/d-24x16-2.52-8746-disp.tsv: 240 complete bins; half1 bins 0..119, half2 bins 120..239; skip20 bins 20..239
+desktop/d-24x16-2.47-8751-disp.tsv: 122 complete bins; half1 bins 0..60, half2 bins 61..121; skip20 bins 20..121
+desktop/d-24x16-2.47-8752-disp.tsv: 122 complete bins; half1 bins 0..60, half2 bins 61..121; skip20 bins 20..121
+desktop/d-24x16-2.47-8753-disp.tsv: 124 complete bins; half1 bins 0..61, half2 bins 62..123; skip20 bins 20..123
+desktop/d-24x16-2.47-8754-disp.tsv: 122 complete bins; half1 bins 0..60, half2 bins 61..121; skip20 bins 20..121
+desktop/d-24x16-2.52-8755-disp.tsv: 123 complete bins; half1 bins 0..60, half2 bins 61..122; skip20 bins 20..122
+desktop/d-24x16-2.52-8756-disp.tsv: 123 complete bins; half1 bins 0..60, half2 bins 61..122; skip20 bins 20..122
+desktop/d-24x16-2.52-8757-disp.tsv: 122 complete bins; half1 bins 0..60, half2 bins 61..121; skip20 bins 20..121
+desktop/d-24x16-2.52-8758-disp.tsv: 123 complete bins; half1 bins 0..60, half2 bins 61..122; skip20 bins 20..122

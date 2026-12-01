@@ -1,0 +1,113 @@
+YM-N07b, n = 12, lattice 24^3 x 16. Seed line s* = 0.0062895, F(s*) = 1/80.
+Primary statistic (pre-registered): glueball and torelon bands with E_1, falling back to E_0 by the fixed rule.
+
+Table 1. Sums printed by dispersion_fit, per fit set (jackknife errors). First three sets pre-registered.
+set         beta  repl jk  measurements | four states | free model     | G band E_1      | primary (G+P, E_1) | F at s-2err | G/free | classes on E_0 | recomputed
+laptop      2.47    2  40     48000    | 0.000052    | 0.001118(0.000071) | 0.000815(0.000011) | 0.000869(0.000011) | 0.00169     | 0.729  | 283 of 546     | 0.000869
+laptop      2.52    2  40     48000    | 0.000417    | 0.002920(0.000144) | 0.001985(0.000019) | 0.003362(0.000030) | 0.00658     | 0.680  | 274 of 546     | 0.003362
+desktop     2.47    4  40     48000    | 0.000059    | 0.001254(0.000069) | 0.000826(0.000010) | 0.000881(0.000010) | 0.00172     | 0.659  | 271 of 546     | 0.000881
+desktop     2.52    4  40     48000    | 0.000403    | 0.002719(0.000146) | 0.001943(0.000023) | 0.003294(0.000032) | 0.00644     | 0.715  | 278 of 546     | 0.003294
+combined    2.47    6  24     96400    | 0.000056    | 0.001184(0.000049) | 0.000821(0.000008) | 0.000876(0.000008) | 0.00172     | 0.693  | 223 of 546     | 0.000876
+combined    2.52    6  24     96000    | 0.000410    | 0.002818(0.000109) | 0.001964(0.000020) | 0.003327(0.000028) | 0.00652     | 0.697  | 226 of 546     | 0.003327
+combined-7  2.47    6  42     95200    | 0.000056    | 0.001188(0.000052) | 0.000820(0.000007) | 0.000875(0.000007) | 0.00172     | 0.690  | 223 of 546     | 0.000875
+combined-7  2.52    6  42     95200    | 0.000410    | 0.002811(0.000113) | 0.001964(0.000017) | 0.003329(0.000025) | 0.00653     | 0.699  | 222 of 546     | 0.003329
+desktop-5   2.47    4  20     48000    | 0.000059    | 0.001254(0.000070) | 0.000826(0.000010) | 0.000881(0.000010) | 0.00172     | 0.659  | 269 of 546     | 0.000881
+desktop-5   2.52    4  20     48000    | 0.000403    | 0.002719(0.000136) | 0.001943(0.000024) | 0.003294(0.000033) | 0.00644     | 0.715  | 275 of 546     | 0.003294
+half1       2.47    6  24     48000    | 0.000056    | 0.001195(0.000076) | 0.000829(0.000010) | 0.000884(0.000010) | 0.00173     | 0.694  | 273 of 546     | 0.000884
+half1       2.52    6  24     48000    | 0.000413    | 0.002947(0.000174) | 0.001992(0.000024) | 0.003363(0.000035) | 0.00656     | 0.676  | 281 of 546     | 0.003364
+half2       2.47    6  24     48000    | 0.000056    | 0.001172(0.000056) | 0.000812(0.000011) | 0.000867(0.000011) | 0.00169     | 0.693  | 279 of 546     | 0.000867
+half2       2.52    6  24     48000    | 0.000408    | 0.002677(0.000110) | 0.001940(0.000024) | 0.003296(0.000031) | 0.00645     | 0.725  | 273 of 546     | 0.003295
+skip20      2.47    6  24     84400    | 0.000054    | 0.001144(0.000058) | 0.000818(0.000009) | 0.000873(0.000009) | 0.00171     | 0.715  | 236 of 546     | 0.000872
+skip20      2.52    6  24     84000    | 0.000404    | 0.002783(0.000114) | 0.001960(0.000020) | 0.003322(0.000028) | 0.00651     | 0.704  | 232 of 546     | 0.003322
+
+Prediction 3 (pre-registered): s(2.47) < s* < s(2.52) in the combined fit; the machines agree within three
+combined errors at each coupling; the interpolated crossing lies at n a sqrt(sigma) in [2.1, 2.5] on scale (a).
+Falsifier: both couplings on the same side of s*.
+  combined, beta 2.47: s = 0.000876(0.000008), below s*; (s* - s)/err = 677; F at s - 2 err = 0.00172 against 1/80 = 0.0125
+  combined, beta 2.52: s = 0.003327(0.000028), below s*; (s* - s)/err = 106; F at s - 2 err = 0.00652 against 1/80 = 0.0125
+  machines, beta 2.47: laptop 0.000869(0.000011), desktop 0.000881(0.000010), difference 0.81 combined errors: ok
+  machines, beta 2.52: laptop 0.003362(0.000030), desktop 0.003294(0.000032), difference 1.55 combined errors: ok
+  crossing: none between the sampled couplings; x(2.47) = 2.504, x(2.52) = 2.106** on scale (a)
+  Prediction 3: FAILS: the falsifier is triggered (both couplings below s*).
+
+Prediction 4 (pre-registered): for the three lowest nonzero momentum classes, E_1 within 3% of
+sqrt(E_1(0)^2 + p^2), p = 2 pi k / 24. Deviation (E_1 / that - 1), error from E_1 of the class alone.
+  combined beta 2.47: m = 0.8301  (0, 0, 1): +0.4(0.3)%  (0, 1, 1): +0.5(0.1)%  (1, 1, 1): +0.9(0.3)%  (0, 0, 2): +1.1(0.2)%
+  combined beta 2.52: m = 0.7523  (0, 0, 1): +0.8(0.2)%  (0, 1, 1): +1.9(0.2)%  (1, 1, 1): +1.8(0.2)%  (0, 0, 2): +2.2(0.2)%
+  laptop   beta 2.47: m = 0.8358  (0, 0, 1): -0.1(0.4)%  (0, 1, 1): -0.2(0.3)%  (1, 1, 1): +0.4(0.3)%  (0, 0, 2): +0.7(0.3)%
+  laptop   beta 2.52: m = 0.7483  (0, 0, 1): +0.9(0.3)%  (0, 1, 1): +2.2(0.3)%  (1, 1, 1): +1.9(0.4)%  (0, 0, 2): +2.7(0.3)%
+  desktop  beta 2.47: m = 0.8242  (0, 0, 1): +0.8(0.3)%  (0, 1, 1): +1.2(0.2)%  (1, 1, 1): +1.4(0.3)%  (0, 0, 2): +1.7(0.4)%
+  desktop  beta 2.52: m = 0.7563  (0, 0, 1): +0.7(0.3)%  (0, 1, 1): +1.5(0.3)%  (1, 1, 1): +1.6(0.3)%  (0, 0, 2): +1.8(0.4)%
+  Prediction 4 (combined fit, three lowest classes, both couplings): largest |deviation| 1.9%: holds. (0,0,2) is shown for comparison and is not part of the prediction.
+
+Table 2. Classes on E_0 (the fallback rule), combined fit: count by channel, the lowest momentum that falls back,
+and the weight of the fallback classes in s under E_0 and under the free-dispersion energy of the class.
+  beta 2.47 G: 186 of 455 classes, 4969 of 13824 momenta; lowest (6, 6, 6); weight with E_0 6.16e-15, with the free energy 4.56e-09
+  beta 2.47 P: 37 of 91 classes, 215 of 576 momenta; lowest (7, 7); weight with E_0 5.81e-16, with the free energy 7.44e-09
+  beta 2.52 G: 190 of 455 classes, 5237 of 13824 momenta; lowest (0, 8, 8); weight with E_0 4.30e-15, with the free energy 5.35e-09
+  beta 2.52 P: 36 of 91 classes, 211 of 576 momenta; lowest (2, 10); weight with E_0 1.79e-15, with the free energy 2.60e-08
+
+Table 3. Sensitivity, not pre-registered (central values, combined fit). Variants of the energy rule:
+  E_1      the primary rule (recomputed from the class table)
+  E_2      E_2 where its error is at most 0.1, then E_1, then E_0 (E_1 is not a plateau)
+  fill     E_1; classes that fall back take the free-dispersion energy instead of E_0 (generous)
+  E_2+fill both
+  torelon  illustration only: every energy of the primary rule divided by the ratio of the measured torelon at rest
+           (E_1) to its Nambu-Goto value on the Teper scale at the same coupling (Table 5)
+  beta 2.47: E_1 0.000876 (below)  E_2 0.001346 (below)  fill 0.000876 (below)  E_2+fill 0.001346 (below)  torelon 0.001795 (below)   [torelon ratio 1.0643]
+  beta 2.52: E_1 0.003327 (below)  E_2 0.005521 (below)  fill 0.003327 (below)  E_2+fill 0.005521 (below)  torelon 0.009458 (above)   [torelon ratio 1.1088]
+
+Table 4. Checks of the primary value, not pre-registered: difference in combined jackknife errors.
+  half1 vs half2 (first half against second half of every stream (independent samples)):
+     beta 2.47: 0.000884(0.000010) vs 0.000867(0.000011), +1.14
+     beta 2.52: 0.003363(0.000035) vs 0.003296(0.000031), +1.43
+  skip20 vs combined (first 20 bins dropped against all bins (same data mostly)):
+     beta 2.47: 0.000873(0.000009) vs 0.000876(0.000008), -0.25
+     beta 2.52: 0.003322(0.000028) vs 0.003327(0.000028), -0.13
+  combined-7 vs combined (42 jackknife bins against the registered 24):
+     beta 2.47: 0.000875(0.000007) vs 0.000876(0.000008), -0.09
+     beta 2.52: 0.003329(0.000025) vs 0.003327(0.000028), +0.05
+  desktop-5 vs desktop (20 jackknife bins against the registered 40):
+     beta 2.47: 0.000881(0.000010) vs 0.000881(0.000010), +0.00
+     beta 2.52: 0.003294(0.000033) vs 0.003294(0.000032), +0.00
+
+Table 5. Each stream alone (dispersion_fit 12 40; more classes fall back, which lowers s): primary s, and the
+zero-momentum E_1 of the glueball and of the torelon. chi^2 per degree of freedom about the weighted mean.
+  beta 2.47 primary s       : 8741 0.00087(0.00002)  8742 0.00087(0.00002)  8751 0.00088(0.00002)  8752 0.00086(0.00002)  8753 0.00089(0.00002)  8754 0.00090(0.00003)  | chi2/dof 0.41
+  beta 2.47 glueball E_1(0) : 8741 0.83430(0.01050)  8742 0.83740(0.00810)  8751 0.81530(0.01420)  8752 0.82440(0.01540)  8753 0.82990(0.01240)  8754 0.82740(0.01380)  | chi2/dof 0.44
+  beta 2.47 torelon E_1(0)  : 8741 1.07470(0.00950)  8742 1.06800(0.00810)  8751 1.05870(0.01280)  8752 1.06500(0.00880)  8753 1.06900(0.01450)  8754 1.05340(0.01180)  | chi2/dof 0.48
+  beta 2.52 primary s       : 8745 0.00338(0.00005)  8746 0.00334(0.00004)  8755 0.00337(0.00006)  8756 0.00326(0.00006)  8757 0.00327(0.00006)  8758 0.00330(0.00005)  | chi2/dof 0.93
+  beta 2.52 glueball E_1(0) : 8745 0.75050(0.00860)  8746 0.74620(0.00810)  8755 0.73530(0.01210)  8756 0.75340(0.01150)  8757 0.76000(0.01200)  8758 0.77710(0.01190)  | chi2/dof 1.47
+  beta 2.52 torelon E_1(0)  : 8745 0.76610(0.00450)  8746 0.77380(0.00320)  8755 0.76540(0.00540)  8756 0.76710(0.00680)  8757 0.77970(0.00750)  8758 0.77060(0.00660)  | chi2/dof 0.93
+
+Table 6. States at rest against an independent scale, n = 4 to 12 (Teper scale; ** extrapolated).
+Torelon: E/(sigma L - pi/(3L)); glueball: m/sqrt(sigma); E_1 and E_2 effective masses.
+  n= 4 beta 2.00 x = 3.031**: torelon E_1 0.853(0.081) E_2 - | glueball E_1 2.87(0.03) E_2 2.97(0.30)
+  n= 4 beta 2.10 x = 2.384**: torelon E_1 1.002(0.015) E_2 1.488(0.890) | glueball E_1 3.08(0.02) E_2 3.11(0.14)
+  n= 6 beta 2.25 x = 2.496* : torelon E_1 1.056(0.009) E_2 1.049(0.078) | glueball E_1 3.28(0.02) E_2 3.22(0.06)
+  n= 6 beta 2.30 x = 2.214  : torelon E_1 0.991(0.004) E_2 0.986(0.013) | glueball E_1 3.34(0.01) E_2 3.33(0.05)
+  n= 8 beta 2.35 x = 2.506* : torelon E_1 1.018(0.004) E_2 0.988(0.017) | glueball E_1 3.49(0.02) E_2 3.45(0.04)
+  n= 8 beta 2.40 x = 2.128  : torelon E_1 1.000(0.002) E_2 0.973(0.005) | glueball E_1 3.66(0.01) E_2 3.51(0.03)
+  n=12 beta 2.47 x = 2.504* : torelon E_1 1.064(0.004) E_2 0.998(0.012) | glueball E_1 3.98(0.02) E_2 3.88(0.06)
+  n=12 beta 2.52 x = 2.105* : torelon E_1 1.109(0.003) E_2 1.050(0.005) | glueball E_1 4.29(0.03) E_2 3.97(0.04)
+
+Table 7. Where the statistic crosses s*, n = 4 to 12. n = 4, 6, 8 from YM-N07 (reduction.json, primary);
+n = 12 from the combined fit. Statistical error on beta from the two jackknife errors; x = n a sqrt(sigma).
+  n= 4: beta 2.0234 interpolated; x = 2.865 (a), 2.865** (Teper)
+  n= 6: beta 2.2677 interpolated; x = 2.393 (a), 2.393* (Teper)
+  n= 8: beta 2.3870 interpolated; x = 2.221 (a), 2.221* (Teper)
+  n=12 primary  : beta 2.5439(0.0005) EXTRAPOLATED; x = 1.939** (a), 1.936* (Teper), statistical range 1.933 to 1.940, Teper scale error 1.8% (0.035); log s linear in log x instead: 1.937
+  n=12 E_2      : beta 2.5246(0.0003) EXTRAPOLATED; x = 2.073** (a), 2.071* (Teper), statistical range 2.069 to 2.073, Teper scale error 1.7% (0.035); log s linear in log x instead: 2.071
+  n=12 fill     : beta 2.5439(0.0005) EXTRAPOLATED; x = 1.939** (a), 1.936* (Teper), statistical range 1.933 to 1.940, Teper scale error 1.8% (0.035); log s linear in log x instead: 1.937
+  n=12 E_2+fill : beta 2.5246(0.0003) EXTRAPOLATED; x = 2.073** (a), 2.071* (Teper), statistical range 2.069 to 2.073, Teper scale error 1.7% (0.035); log s linear in log x instead: 2.071
+  n=12 torelon  : beta 2.5077(0.0002) interpolated; x = 2.198** (a), 2.197* (Teper), statistical range 2.195 to 2.199, Teper scale error 1.5% (0.034); log s linear in log x instead: 2.197
+
+Table 8. The physical size, for a short side x / sqrt(sigma): spatial box 2x / sqrt(sigma); temperature of the
+short direction T = sqrt(sigma)/x; T/T_c with T_c = 0.709 sqrt(sigma) (SU(2), hep-lat/0307017 fit);
+lengths in fm for the conventional sqrt(sigma) = 440 MeV.
+  x = 2.87: short side 1.29 fm, box 2.57 fm, T/T_c = 0.49
+  x = 2.39: short side 1.07 fm, box 2.14 fm, T/T_c = 0.59
+  x = 2.22: short side 1.00 fm, box 1.99 fm, T/T_c = 0.64
+  x = 2.10: short side 0.94 fm, box 1.89 fm, T/T_c = 0.67
+  x = 2.50: short side 1.12 fm, box 2.25 fm, T/T_c = 0.56
+  x = 1.94: short side 0.87 fm, box 1.74 fm, T/T_c = 0.73

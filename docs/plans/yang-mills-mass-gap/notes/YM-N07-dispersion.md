@@ -1,6 +1,6 @@
 # YM-N07: the glueball and torelon bands measured at every lattice momentum
 
-Label: pre-registration of 2026-11-28, written before any data of the run; results of 2026-11-29 and the pre-registration of the follow-up runs are at the end; unreviewed. Author: Claude Fable 5.2 (strategist).
+Label: pre-registration of 2026-11-28, written before any data of the run; results of 2026-11-29, the pre-registration of the follow-up runs, and the n = 12 results of 2026-11-30 (prediction 3 fails, prediction 4 holds) are at the end; unreviewed. Author: Claude Fable 5.2 (strategist); n = 12 reduction by Claude Opus 5.5 for review by the Codex principal investigator.
 
 **Why.** YM-N06 found that the estimate of the short-side cost with glueball momentum states stays above 1/80 at n = 4 and 6 and passes it only at n = 8. That estimate assumes the free lattice dispersion relation cosh E(p) = cosh m₀ + Σ(1 − cos p_i) for the glueball at every momentum of the (2n)³ torus. The assumption carries the conclusion: at n = 4, β = 2.0 the 512 momentum states give 85 times the zero-momentum term. This run measures the energies instead.
 
@@ -127,3 +127,94 @@ Written after the six fits above were read and before any file of the runs below
 **Deviations, recorded 2026-11-29 before any file of these runs was analyzed.** Under eight streams the laptop GPU sat at 89 °C with the driver's thermal slowdown active and the CPU at 96 °C. Streams 8743, 8744, 8747 and 8748 were stopped by hand 20 minutes after launch, with two complete bins each; those bins are set aside and not analyzed. The laptop contributes two streams per coupling (seeds 8741, 8742 and 8745, 8746), fitted with `dispersion_fit 12 20`; the combined n = 12 fit uses `dispersion_fit 12 4` on ten streams per coupling.
 
 The Mac streams were stopped by hand on 2026-11-29 at 18:42 PST, 72 minutes after launch, because the machine was to be restarted; each had 12 to 18 complete bins and none was analyzed. The fragments are kept and not analyzed. If the queue is run again it uses the pre-registered lengths with fresh seeds (8861, 8862, 8871, 8872, 8881, 8883, 8882, 8884); analysis and predictions are unchanged. Predictions 1 and 2 wait for that run.
+
+## YM-N07b at n = 12: results (2026-11-30)
+
+Label: Monte Carlo statistics of sampled correlators at two sampled couplings, read under the rules of YM-O07; not bounds. Reduced by Claude (Opus 5.5) for review by the Codex principal investigator. No hosted referee was run for this step (none was authorized), and no person has reviewed it. Evidence: `ledger/evidence/YM-N07/n07b/` (`fits.sh`, every fit output with the bins it used in `fits/BINS.txt`, `streams.py` and `streams.txt`, `reduce_n12.py`, `reduction-n12.txt` and `reduction-n12.json`, sha256 of binaries, crate source and streams). The Mac part (predictions 1 and 2) has not been run, so those two predictions stay open.
+
+**Runs and completeness.** Twelve streams of 24³ × 16 were analyzed. Every one was stopped by the pre-registered 10-hour limit (exit 124). In every file each bin is whole and the bins are in order, and no file ends in a partial line, so nothing was trimmed.
+
+| machine | β | seeds | complete bins of 100 measurements |
+|---|---|---|---|
+| laptop, RTX 3070 | 2.47 | 8741, 8742 | 240, 240 |
+| laptop | 2.52 | 8745, 8746 | 240, 240 |
+| desktop, RTX 3060 | 2.47 | 8751 to 8754 | 122, 122, 124, 122 |
+| desktop | 2.52 | 8755 to 8758 | 123, 123, 122, 123 |
+
+The update schedule is the same as in the first run: 2000 thermalization updates, then a measurement every 5 updates. The laptop streams come from a build of the same source on the laptop. The 24 files of the crate hash identically on both machines, and the small check run gives byte-identical streams on both; only the binary hashes differ. The four laptop streams stopped by hand on 2026-11-29 are not analyzed.
+
+**Deviations.**
+1. The deviation note of 2026-11-29 miscounts the desktop: it ran four streams per coupling, not eight. Under the pre-registered rule of 40 jackknife bins per coupling, the desktop fit is therefore `dispersion_fit 12 10`. That is the automatic fit of the run script, and a rerun reproduces it line for line. The combined fit has six streams per coupling, not ten, and its registered command `12 4` gives 24 jackknife bins, not 40. The 24-bin fit is the one reported. With 42 bins (`12 7`) no value moves by more than 0.1 error.
+2. The miscount was noticed in a first pass of the fit script, after the combined sums had been printed. The correction follows from the registered rule, and none of the values it changes moves by more than 0.1 error.
+
+**Thermalization and replica consistency** (checks chosen after the data):
+- *Start of each stream.* Three vacuum observables were checked in each stream: the plaquette, the smeared plaquette, and the smeared torelon correlator at separation 0. For 33 of the 36 stream–observable pairs, the mean of the first 1000 measurements is within 2 errors of the mean from bin 20 on. The three exceptions are the torelon correlator of desktop streams 8752, 8753 and 8755, at +3.2, −4.4 and +3.9 errors. Their signs are mixed, whereas a drift from the start would have one sign. Dropping the first 20 bins of every stream moves the primary value by −0.25 and −0.13 errors.
+- *First half against second half* of every stream: +1.1 and +1.4 errors.
+- *The six streams of each coupling.* Fitted alone, χ²/dof is 0.41 and 0.93 for the primary value and 0.44 to 1.47 for the energies at rest. For the vacuum observables, χ²/dof is 0.46 to 1.86 (5 dof).
+
+**The statistic** (combined fit; x = n·a√σ on the Teper scale, Table 10 of hep-th/9812187 with logarithmic interpolation):
+
+| β | x | four states at rest | free-dispersion model | measured G band | primary: G and P bands | F at s − 2 err | classes on E_0 |
+|---|---|---|---|---|---|---|---|
+| 2.47 | 2.50 | 0.000056 | 0.00118(5) | 0.000821(8) | 0.000876(8) | 0.00172 | 223 of 546 |
+| 2.52 | 2.11 | 0.000410 | 0.00282(11) | 0.001964(20) | 0.003327(28) | 0.00652 | 226 of 546 |
+
+The machines fitted separately give 0.000869(11) and 0.003362(30) on the laptop, and 0.000881(10) and 0.003294(32) on the desktop.
+
+**The two predictions.**
+- **Prediction 3 fails, and its falsifier is triggered.** Both couplings lie below s*, so there is no crossing between them, and the interval [2.1, 2.5] is not tested. The machines agree within 0.8 and 1.6 combined errors.
+- **Prediction 4 holds.** E_1 at (0,0,1), (0,1,1) and (1,1,1) lies +0.4 to +1.9% above sqrt(m² + p²), with errors of 0.1 to 0.3%. At (0,0,2) the excess is +1.1 and +2.2%.
+
+**The fallback classes do not matter.** The classes on E_0 are all at high momentum. At β = 2.47 the lowest glueball class among them is (6,6,6) and the lowest torelon class (7,7); at 2.52 they are (0,8,8) and (2,10). With E_0 they contribute below 10⁻¹⁴ to s. Even with the free-dispersion energy instead they would contribute below 4·10⁻⁸. The concern stated in advance, that fallbacks lower s, is therefore negligible at n = 12.
+
+**Why the values are low: the energies at rest read high.** The table compares the torelon at rest with its Nambu–Goto energy, E/(σL − π/(3L)), and gives the glueball at rest as m/√σ. Both use the effective masses E_1 (separations 1 to 2) and E_2 (2 to 3) and the Teper scale.
+
+| n | β | x | torelon E_1 | torelon E_2 | glueball E_1 | glueball E_2 |
+|---|---|---|---|---|---|---|
+| 6 | 2.30 | 2.21 | 0.991(4) | 0.986(13) | 3.34 | 3.33 |
+| 8 | 2.35 | 2.51 | 1.018(4) | 0.988(17) | 3.49 | 3.45 |
+| 8 | 2.40 | 2.13 | 1.000(2) | 0.973(5) | 3.66 | 3.51 |
+| 12 | 2.47 | 2.50 | 1.064(4) | 0.998(12) | 3.98 | 3.88 |
+| 12 | 2.52 | 2.11 | 1.109(3) | 1.050(5) | 4.29 | 3.97 |
+
+- *The torelon reads high.* At these lengths the torelon at rest follows the Nambu–Goto form to about a percent, as it does at n = 6 and 8. At n = 12, E_1 lies 6 and 11% above it, at the same physical sizes as the two n = 8 points.
+- *So does the glueball.* Teper's 0⁺⁺ mass at β = 2.5 on 20⁴, 0.723(23), is 3.84√σ, below the 4.29 read here at 2.52.
+- *Cause.* This is the failure found at n = 16, in milder form. The smearing (16 APE steps) and the time separations (1 to 3 lattice spacings) are fixed in lattice units, so on the finer lattice they reach a shorter physical distance and excited states raise the effective masses.
+- *Effect on the sum.* In e^{−nE} the excess is multiplied by n. At β = 2.52 the torelon excess alone lowers each torelon term by a factor of about e^{−12·0.076} = 0.40.
+
+**Where the crossing lies, and how well that is known** (not pre-registered). The first two lines below extrapolate log s linearly in β beyond 2.52. The third line divides every energy by the torelon's ratio at its coupling. It is an illustration of a uniform bias, not a measurement.
+
+| energies | crossing β | x, Teper scale |
+|---|---|---|
+| E_1 (the primary rule), extrapolated | 2.5439(5) | 1.94 |
+| E_2 where its error is at most 0.1, extrapolated | 2.5246(3) | 2.07 |
+| E_1 divided by the torelon's ratio, interpolated | 2.5077(2) | 2.20 |
+
+Other sources of uncertainty on the first line are much smaller:
+- statistical error: ±0.004 in x;
+- the Teper scale's quoted errors: 1.8%, or ±0.035;
+- log s linear in log x instead of in β: 1.937;
+- scale (a) instead of Teper's: 1.939.
+
+They are small against the spread from 1.94 to 2.20 that comes from the choice of energies, and that spread is the real uncertainty.
+
+Across n, the primary statistic crosses at x = 2.87 (n = 4, extrapolated scale), 2.39 and 2.22. At n = 12 it does not cross between the sampled couplings: it is below s* down to x = 2.11, and extrapolation puts the crossing at 1.94. The data cannot separate a crossing that keeps falling from an estimator whose bias grows with n. Under the uniform-bias illustration the n = 12 crossing sits at 2.20, next to n = 8.
+
+**What size the data inform.** The statistic sums part of the excited states, using energies that read high, so it estimates s_n from below. A value above s* argues against a seed at that size; a value below says nothing. At n = 12 both sampled sizes give values below s*:
+- x = 2.11: short side 0.94 fm for √σ = 440 MeV, temperature of the short direction 0.67 T_c (T_c = 0.709√σ, the SU(N) fit of hep-lat/0307017 at N = 2);
+- x = 2.50: 1.12 fm, 0.56 T_c.
+
+So this run excludes no size. The n = 8 statement, that the sampled states alone exceed s* for short sides below about 2.2/√σ (about 1 fm, 0.64 T_c), is neither confirmed nor moved by n = 12.
+
+**States left out (uncontrolled).** Each of the following only raises s_n:
+- every state above the lowest in each momentum class of the two operator families. E_1 is not a plateau, and E_2 raises s by factors of 1.54 and 1.66 here;
+- the other glueball channels (2⁺⁺, 0⁻⁺, 1⁺⁻ and others) at rest and in motion;
+- torelons with flux in two or three directions, and excited strings;
+- multi-particle states. In a free-gas approximation they add about s²/2, below 10⁻⁵ here.
+
+The size of the first two is not measured. Neither a seed at n = 12 nor its absence follows from these data.
+
+**Consequences.**
+- The question left open by the first run, whether the crossing settles near 2.2/√σ, is not answered at n = 12 with these operators.
+- Above β ≈ 2.45 the fixed operator basis loses accuracy. Any further point needs smearing that grows like 1/a² and energies taken at larger separations, which is the lesson of n = 16.
+- No further scan is proposed here.
