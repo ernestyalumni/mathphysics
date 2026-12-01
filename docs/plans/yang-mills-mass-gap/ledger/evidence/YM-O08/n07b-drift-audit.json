@@ -1,0 +1,378 @@
+{
+  "results": {
+    "2.47": {
+      "primary": 0.0008761603109814955,
+      "comparisons": {
+        "first": {
+          "frozen_sum": 0.0008844157706938958,
+          "delta_from_full": 8.25545971240029e-06,
+          "relative_to_full_percent": 0.9422316451600425,
+          "groups": 12,
+          "samples": 48200,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008844157706938958,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 49,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 277,
+            "use_E1 -> threshold": 46,
+            "threshold -> threshold": 207,
+            "threshold -> use_E1": 3,
+            "threshold -> unavailable": 4,
+            "unavailable -> threshold": 3,
+            "unavailable -> unavailable": 6
+          }
+        },
+        "second": {
+          "frozen_sum": 0.0008682864853728636,
+          "delta_from_full": -7.873825608631954e-06,
+          "relative_to_full_percent": -0.8986740793829737,
+          "groups": 12,
+          "samples": 48200,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008682864853728636,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 54,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 270,
+            "use_E1 -> threshold": 53,
+            "threshold -> threshold": 206,
+            "threshold -> use_E1": 1,
+            "threshold -> unavailable": 7,
+            "unavailable -> unavailable": 7,
+            "unavailable -> threshold": 2
+          }
+        },
+        "omit_8741": {
+          "frozen_sum": 0.0008783673233334919,
+          "delta_from_full": 2.207012351996434e-06,
+          "relative_to_full_percent": 0.2518959514982009,
+          "groups": 20,
+          "samples": 72400,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008783673233334919,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 22,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 303,
+            "use_E1 -> threshold": 20,
+            "threshold -> threshold": 211,
+            "threshold -> use_E1": 2,
+            "unavailable -> unavailable": 8,
+            "unavailable -> threshold": 1,
+            "threshold -> unavailable": 1
+          }
+        },
+        "omit_8742": {
+          "frozen_sum": 0.0008786229810280896,
+          "delta_from_full": 2.462670046594114e-06,
+          "relative_to_full_percent": 0.2810752799148563,
+          "groups": 20,
+          "samples": 72400,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008786229810280896,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 28,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 297,
+            "use_E1 -> threshold": 26,
+            "threshold -> threshold": 210,
+            "threshold -> use_E1": 2,
+            "threshold -> unavailable": 2,
+            "unavailable -> unavailable": 9
+          }
+        },
+        "omit_8751": {
+          "frozen_sum": 0.0008755672225210403,
+          "delta_from_full": -5.930884604552281e-07,
+          "relative_to_full_percent": -0.06769177432733016,
+          "groups": 20,
+          "samples": 84400,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008755672225210403,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 15,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 311,
+            "threshold -> threshold": 210,
+            "threshold -> use_E1": 3,
+            "use_E1 -> threshold": 12,
+            "unavailable -> unavailable": 7,
+            "threshold -> unavailable": 1,
+            "unavailable -> threshold": 2
+          }
+        },
+        "omit_8752": {
+          "frozen_sum": 0.0008785706311991141,
+          "delta_from_full": 2.4103202176185877e-06,
+          "relative_to_full_percent": 0.2751003654706169,
+          "groups": 20,
+          "samples": 84400,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008785706311991141,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 12,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 312,
+            "threshold -> threshold": 213,
+            "use_E1 -> threshold": 11,
+            "unavailable -> unavailable": 6,
+            "threshold -> use_E1": 1,
+            "unavailable -> threshold": 3
+          }
+        },
+        "omit_8753": {
+          "frozen_sum": 0.0008734642348197326,
+          "delta_from_full": -2.696076161762934e-06,
+          "relative_to_full_percent": -0.307714938461744,
+          "groups": 20,
+          "samples": 84000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008734642348197326,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 13,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 312,
+            "threshold -> threshold": 211,
+            "use_E1 -> threshold": 11,
+            "threshold -> use_E1": 2,
+            "unavailable -> threshold": 1,
+            "unavailable -> unavailable": 8,
+            "threshold -> unavailable": 1
+          }
+        },
+        "omit_8754": {
+          "frozen_sum": 0.0008732680898421764,
+          "delta_from_full": -2.892221139319095e-06,
+          "relative_to_full_percent": -0.33010182075916683,
+          "groups": 20,
+          "samples": 84400,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0008732680898421764,
+          "comparable_full_partial_sum": 0.0008761603109814955,
+          "category_changes": 16,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 309,
+            "threshold -> threshold": 209,
+            "use_E1 -> threshold": 14,
+            "threshold -> unavailable": 3,
+            "threshold -> use_E1": 2,
+            "unavailable -> threshold": 2,
+            "unavailable -> unavailable": 7
+          }
+        }
+      },
+      "half_difference": {
+        "defined": true,
+        "second_minus_first_on_shared_classes": -1.6129285321032243e-05,
+        "percent_of_full_sum_on_shared_classes": -1.8409057245430163,
+        "baseline_weight_outside_shared_classes": 0.0,
+        "combined_classes_evaluable": 546,
+        "shared_first": 0.0008844157706938958,
+        "shared_second": 0.0008682864853728636
+      }
+    },
+    "2.52": {
+      "primary": 0.0033271553829808797,
+      "comparisons": {
+        "first": {
+          "frozen_sum": 0.003363397642037062,
+          "delta_from_full": 3.6242259056182453e-05,
+          "relative_to_full_percent": 1.0892866393186642,
+          "groups": 12,
+          "samples": 48000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.003363397642037062,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 53,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 268,
+            "use_E1 -> threshold": 52,
+            "threshold -> threshold": 218,
+            "threshold -> use_E1": 1,
+            "threshold -> unavailable": 2,
+            "unavailable -> unavailable": 3,
+            "unavailable -> threshold": 2
+          }
+        },
+        "second": {
+          "frozen_sum": 0.0032925976161007633,
+          "delta_from_full": -3.455776688011643e-05,
+          "relative_to_full_percent": -1.0386580397443081,
+          "groups": 12,
+          "samples": 48000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0032925976161007633,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 49,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 272,
+            "use_E1 -> threshold": 48,
+            "threshold -> threshold": 211,
+            "threshold -> unavailable": 9,
+            "threshold -> use_E1": 1,
+            "unavailable -> unavailable": 5
+          }
+        },
+        "omit_8745": {
+          "frozen_sum": 0.003309472394791864,
+          "delta_from_full": -1.7682988189015626e-05,
+          "relative_to_full_percent": -0.5314746729133223,
+          "groups": 20,
+          "samples": 72000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.003309472394791864,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 21,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 300,
+            "use_E1 -> threshold": 20,
+            "threshold -> threshold": 219,
+            "threshold -> use_E1": 1,
+            "threshold -> unavailable": 1,
+            "unavailable -> unavailable": 5
+          }
+        },
+        "omit_8746": {
+          "frozen_sum": 0.0033226352515477705,
+          "delta_from_full": -4.520131433109233e-06,
+          "relative_to_full_percent": -0.13585573599089132,
+          "groups": 20,
+          "samples": 72000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0033226352515477705,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 25,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 297,
+            "use_E1 -> threshold": 23,
+            "threshold -> threshold": 215,
+            "threshold -> use_E1": 2,
+            "threshold -> unavailable": 4,
+            "unavailable -> unavailable": 5
+          }
+        },
+        "omit_8755": {
+          "frozen_sum": 0.003321964692169212,
+          "delta_from_full": -5.190690811667821e-06,
+          "relative_to_full_percent": -0.15600987072077632,
+          "groups": 20,
+          "samples": 84000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.003321964692169212,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 7,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 313,
+            "threshold -> threshold": 220,
+            "use_E1 -> threshold": 7,
+            "threshold -> unavailable": 1,
+            "unavailable -> threshold": 1,
+            "unavailable -> unavailable": 4
+          }
+        },
+        "omit_8756": {
+          "frozen_sum": 0.0033379674588885915,
+          "delta_from_full": 1.0812075907711775e-05,
+          "relative_to_full_percent": 0.32496456170991844,
+          "groups": 20,
+          "samples": 84000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0033379674588885915,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 5,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 317,
+            "threshold -> threshold": 219,
+            "use_E1 -> threshold": 3,
+            "threshold -> use_E1": 2,
+            "unavailable -> unavailable": 4,
+            "unavailable -> threshold": 1
+          }
+        },
+        "omit_8757": {
+          "frozen_sum": 0.0033367798729139406,
+          "delta_from_full": 9.624489933060879e-06,
+          "relative_to_full_percent": 0.28927082823640365,
+          "groups": 20,
+          "samples": 84000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0033367798729139406,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 9,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 313,
+            "use_E1 -> threshold": 7,
+            "threshold -> threshold": 218,
+            "threshold -> use_E1": 2,
+            "threshold -> unavailable": 1,
+            "unavailable -> unavailable": 4,
+            "unavailable -> threshold": 1
+          }
+        },
+        "omit_8758": {
+          "frozen_sum": 0.0033317123282277815,
+          "delta_from_full": 4.556945246901763e-06,
+          "relative_to_full_percent": 0.13696220111064017,
+          "groups": 20,
+          "samples": 84000,
+          "undefined_classes": [],
+          "missing_baseline_weight": 0.0,
+          "evaluable_partial_sum": 0.0033317123282277815,
+          "comparable_full_partial_sum": 0.0033271553829808797,
+          "category_changes": 7,
+          "changed_one_level_policy": 0,
+          "policy_reason_counts": {
+            "use_E1 -> use_E1": 315,
+            "threshold -> threshold": 219,
+            "use_E1 -> threshold": 5,
+            "threshold -> use_E1": 2,
+            "unavailable -> unavailable": 5
+          }
+        }
+      },
+      "half_difference": {
+        "defined": true,
+        "second_minus_first_on_shared_classes": -7.080002593629888e-05,
+        "percent_of_full_sum_on_shared_classes": -2.1279446790629724,
+        "baseline_weight_outside_shared_classes": 0.0,
+        "combined_classes_evaluable": 546,
+        "shared_first": 0.003363397642037062,
+        "shared_second": 0.0032925976161007633
+      }
+    }
+  },
+  "runtime_seconds": 39.90218452102272,
+  "design_sha256": "c9c3ad7ed9fa0e473c6ae7d1a0f2818dd982a159e7d4f07bbe70d9ed5d5010ea",
+  "code_sha256": "29f0cd8c160fa8c96a62de95d0b2438f797e506fedf56a1487215740c709b382"
+}
