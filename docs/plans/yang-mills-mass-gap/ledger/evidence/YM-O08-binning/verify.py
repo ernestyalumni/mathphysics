@@ -22,6 +22,7 @@ MODULES = [
     ("YM-O08-binning", "OppositeSlices"),
     ("YM-O08-binning", "WilsonBins"),
     ("YM-O08-binning", "FullLinkSlices"),
+    ("YM-O08-binning", "WindingBins"),
 ]
 
 if __name__ == "__main__":
