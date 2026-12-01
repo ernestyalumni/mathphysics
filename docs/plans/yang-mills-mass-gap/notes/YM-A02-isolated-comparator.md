@@ -9,7 +9,7 @@ Paths are relative to `repos/`. `O` = `yang-mills-group/OpenAI-YM-20261028@3456e
 1. **All three recorded targets pass Comparator on Linux, with the real `landrun` and the kernel of Lean 4.35.0.** For each, Comparator matched the statement against the reference, checked the axioms, replayed the whole export in the kernel and printed `Your solution is okay!`.
 2. **The label kernel-checked for `YangMills.jointExistence` no longer rests on the review group's run alone.** That run used the Lean 4.34.0 kernel on macOS without isolation. Ours uses a later kernel, on another platform, with Landlock enforced. This closes the limit recorded in claim C27.
 3. **Six controls pass on both judges** (Comparator built with Lean 4.34.0, the group's pin, and with 4.35.0), each with nanoda as a second kernel: the group's four, and two built from the public proof of `False` that the submission's own Lean 4.32.0 accepts (Lean issue 14576). Both kernels of both judges reject that proof.
-4. **Second kernel: nanoda reads the Lean 4.32.0 export and decides the controls, but gave no verdict on the main theorem.** It ran out of memory twice on the 31 GB desktop. On the 64 GB Mac it ran 74 minutes, reached 27.4 GB, and was stopped at Ernest's request before finishing. A diagnostic run names the obstacle: nanoda gets through 187,361 declarations in minutes without rejecting any, and then stays in one, the lemma `YM.PhysicalNext.Repeat.Luna.uniformE`, whose proof is a single `rfl`.
+4. **Second kernel: nanoda reads the Lean 4.32.0 export and decides the controls, but gave no verdict on the main theorem.** It ran out of memory twice on the 31 GB desktop. The 64 GB run was stopped at Ernest’s request after 74 minutes. Its sampled RSS reached 27.4 GB and the process sample reports a physical footprint of 58.7G. A separate diagnostic run completed 187,361 declarations and had four outstanding at termination. The earliest was `YM.PhysicalNext.Repeat.Luna.uniformE`, whose proof uses `rfl`. The long run did not name its active declaration.
 5. **Isolation was real, with two limits that matter.** The sandbox denies writes outside its directory and denies TCP (probe in `RC/isolation-2026-11-29.txt`). But this kernel's Landlock version does not restrict UNIX sockets, and the 9,470 project modules were *not compiled* under the sandbox: they were compiled in YM-A01 and only replayed here (§3.4).
 
 ## 2. Labels
@@ -22,7 +22,7 @@ Paths are relative to `repos/`. `O` = `yang-mills-group/OpenAI-YM-20261028@3456e
 | The Lean 4.34.0 and 4.35.0 kernels and nanoda 0.4.32 reject the closed variant of the issue-14576 reproducer | reproduced |
 | nanoda on `YangMills.jointExistence` | **no verdict** (out of memory twice; stopped once) |
 | Every attempt of nanoda ended without a rejection: no declaration it finished was refused | reproduced (empty error output in all four runs) |
-| The declaration nanoda stays in is `YM.PhysicalNext.Repeat.Luna.uniformE` | reproduced for the diagnostic run on the desktop; for the Mac run it is an inference from the thread count |
+| The earliest of four unfinished declarations in the capped diagnostic run was `YM.PhysicalNext.Repeat.Luna.uniformE` | reproduced from the progress log. Which declaration occupied the final worker on the larger machine is unknown. |
 | Why nanoda is slow on it | not established (§3.5 gives a guess) |
 | Landlock restricts filesystem writes and TCP in our container | reproduced (probe) |
 | UNIX sockets are not restricted by Landlock here | reproduced (probe); mitigated by the container, see §3.4 |
@@ -111,7 +111,7 @@ On the export of `YangMills.jointExistence` (3,222,392,184 bytes, 58,577,075 lin
 |---|---|---|---|
 | 1. inside Comparator, 4 threads | desktop | 20 GB for the container | killed after 13 min at 12.1 GB by the **host's** out-of-memory killer; Comparator held another 7.2 GB (`RC/host-oom-2026-11-29T0400Z.txt`) |
 | 2. alone on a saved export, 4 threads | desktop | 16 GB | killed by the container limit after 18 min at 16.7 GB (`RC/nanoda-standalone-linux/`) |
-| 3. alone, 4 threads | Mac, 64 GB, no sandbox | none | stopped by me after 74 min at Ernest's request (he restarted the Mac); sampled peak 27.4 GB; no output (`RC/nanoda-standalone-mac/`) |
+| 3. alone, 4 threads | Mac, 64 GB, no sandbox | none | stopped by me after 74 min at Ernest's request (he restarted the Mac); sampled peak RSS 27.4 GB, sampled physical footprint 58.7G; no output (`RC/nanoda-standalone-mac/`) |
 | 4. diagnostic build, 4 threads | desktop | 7 GB | killed by the limit after 11 min, as intended; see below |
 
 For attempts 2 and 3 the export was written to a file by `EV/nanoda_standalone.sh`, which repeats Comparator's sandboxed build and export calls. Attempt 3 used the same nanoda source, built on macOS (`EV/nanoda_bigmem.sh`); nanoda only reads the export there.
@@ -138,7 +138,7 @@ The diagnostic identifies `uniformE` as the earliest outstanding declaration at 
 
 It is reached by the headline result `YM.Nonperturbative.continuum_with_position_tests` (the submission's usage table). Its proof is `rfl` between two terms built from different arguments: the kernel has to establish the equality by unfolding definitions. The Lean kernel does this inside its 45-minute replay of the whole export. My guess, not checked: the two kernels choose differently which side to unfold first, and nanoda's choice leads through a very large intermediate term. Nothing here suggests that the lemma is wrong; a kernel that rejected it would stop with an error, and nanoda has not.
 
-**Outcome for item 4.** A second kernel exists for this export format and works on small inputs. On the main theorem it has neither accepted nor rejected. What stands between it and a verdict is one declaration, known by name.
+**Outcome for item 4.** A second kernel exists for this export format and decides the controls. Its verdict on the main theorem remains open. The diagnostic identifies four unfinished declarations. A declaration-level trace from the larger run would be needed to identify its final worker’s task.
 
 `lean4lean` was not tried.
 
@@ -156,7 +156,7 @@ It is reached by the headline result `YM.Nonperturbative.continuum_with_position
 - The three targets on the group's exact judge (v4.34.0) with real isolation.
 - A rebuild of the project inside the sandbox.
 - nanoda on the exports of the second and third targets.
-- Why nanoda does not get through `uniformE`, and whether it ever would.
+- Whether `uniformE` was the limiting declaration in the long run, and whether that run would eventually finish.
 - `lean4lean`, and any kernel not built on the Lean runtime other than nanoda.
 - Whether Lean 4.35.0 contains every kernel fix released after 4.32.0 was not checked against the release notes one by one; 4.35.0 is later than all the fixes named in `ledger/findings/YM-R11-lean-4.32.0-kernel.md`.
 - The exporter is trusted (§2).
