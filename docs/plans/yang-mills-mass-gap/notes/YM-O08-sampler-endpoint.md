@@ -1,0 +1,11 @@
+# Review of the binary64 open-interval conversion
+
+**Reproduced.** At the frozen revision `92e1918`, the open-interval guarantee in `Rust/lattice-gauge/src/philox.rs:61–65` fails on a reachable input. The CUDA counterpart uses the same arithmetic in `Rust/lattice-gauge/cuda/su2_update.cu:58–61`. The review concerns conversion to a floating-point sample. The integer Philox round function passes its three Random123 known-answer vectors.
+
+For input integer $b=2^{53}-1$, the exact midpoint $b+1/2$ lies halfway between two binary64 numbers. Round-to-nearest, ties-to-even gives $2^{53}$. Scaling by $2^{-53}$ therefore returns exactly 1. For each smaller input the result is interior, and the smallest input gives $2^{-54}$. Under a uniform 53-bit *input* exactly one integer triggers the upper endpoint. The set of distinct rounded binary64 values already has unequal multiplicities.
+
+A deterministic public-API fixture uses key zero, sweep 1411392972, link identifier 1650719739 and replica identifier 1565984944. Block 199 produces the four hexadecimal words `ffffffff ffffffff 000a1893 00000000`. After consuming 796 words, the frozen Rust `Stream::next_f64_open01` returns binary64 bits `3ff0000000000000`. These are numerical fixture identifiers, independent of the experimental seeds. The million-draw moment test seldom exercises this case.
+
+**Prospective instrument correction.** On local branch `ym/YM-O08-codex-open01` at `6f94ae8`, clamp the rounded midpoint to the binary64 predecessor of one, $1-2^{-53}$. This changes only the offending input. The integer stream, number and order of words consumed, and all interior results are preserved. The managed prompt specifies the boundary rule for both implementations. The Rust regression also checks an actual stream that delivers the smallest input. The 63-test offline CPU suite passed. The CUDA code and device test binary compiled. Historical reproducibility checks use the frozen arithmetic.
+
+**Unchecked.** A reachable boundary is a source-level error. The fixture alone does not establish that a studied trajectory reached it or that any reported statistic changed. The registered GPU and Mac measurements retain their original executables.
