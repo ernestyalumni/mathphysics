@@ -1,0 +1,3 @@
+# Bounded arithmetic-mixture observer
+
+Before generating controls, also test the exact equal-prior mixture of the open-plus-cycle and concatenated-open assignments. On a common link array the signed conditional probability of the seam label is (w_new−w_old)/(w_new+w_old). Its stationary expectation is (q−1)/(q+1). Record its exact variance, mean conditional label-switch probability, geometric-bracket width, and both missing-old-seam and missing-endpoint controls. Replicated independent-site product models with 1, 4, 16, 64 and 256 sites test whether near-seed values of q can coexist with difficult switching. This is a finite control of the proposed estimator and a diagnosis of overlap. It supplies no statistical certification for the Wilson family.
