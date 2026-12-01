@@ -1,0 +1,14 @@
+[package]
+name = "exact-transfer"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Exact rational transfer chains: open and periodic moments, staged seam replacement, block-conditional ratios"
+
+[profile.release]
+overflow-checks = true
+
+[dependencies]
+num-bigint = "=0.4.6"
+num-rational = "=0.4.2"
+num-traits = "=0.2.19"

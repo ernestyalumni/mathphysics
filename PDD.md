@@ -7,6 +7,7 @@ Registered PDD scopes use nested configuration and architecture files:
 - `Rust/physics-contracts`: typed metadata contracts and JSON validation CLI.
 - `Rust/lattice-gauge`: fourteen manually adopted, prompt-first units covering exact torus/Z2/spectral tools, random numbers, SU(2) characters and updates, Wilson and U(1) Monte Carlo, statistics, glueball operators, topology, monopoles and block gluing; full regeneration remains unverified. Three additional native modules and the examples are outside its prompt graph. See its PDD.md and `architecture.json` for the exact ownership boundary.
 - `Rust/physics-tools`: bounded JSON bridge to existing exact QFT operations.
+- `Rust/exact-transfer`: three manually written units (exact arithmetic helpers, the staged-seam ladder, column transfer) for finite transfer-matrix controls; prompts written with the code, regeneration unverified. See its PDD.md.
 - `TypeScript/physics-workbench`: six bounded browser TS/CSS units, including PDF.js rendering; manually implemented, automated regeneration unverified. See its PDD.md.
 
 Run commands from the applicable unit directory. Initial agent implementation and path/preprocessing checks do not imply a successful full PDD regeneration; inspect each unit's evidence.

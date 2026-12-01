@@ -1,0 +1,32 @@
+[
+  {
+    "filename": "exact_rust.prompt",
+    "filepath": "src/exact.rs",
+    "description": "Shared exact arithmetic for finite transfer checks: rationals, integer matrices on a common scale, accurate logarithms, Python-compatible number formats",
+    "reason": "Yang-Mills program packet YM-R66; Ernest's request of 2026-11-30 for Rust-first code and a shared library for repeated routines",
+    "dependencies": [],
+    "priority": 1,
+    "tags": ["rust", "manual-adoption", "yang-mills"],
+    "interface": {"type": "module"}
+  },
+  {
+    "filename": "ladder_rust.prompt",
+    "filepath": "src/ladder.rs",
+    "description": "Staged seam replacement on an interacting ladder: enumeration, transfer in time, stage statistics, block-conditional budgets",
+    "reason": "Yang-Mills program packet YM-R66",
+    "dependencies": ["exact_rust.prompt"],
+    "priority": 2,
+    "tags": ["rust", "manual-adoption", "yang-mills"],
+    "interface": {"type": "module"}
+  },
+  {
+    "filename": "column_rust.prompt",
+    "filepath": "src/column.rs",
+    "description": "Transfer along the ring for the same stage weights, homogeneous rings of many sites, spatial blocks",
+    "reason": "Yang-Mills program packet YM-R66",
+    "dependencies": ["exact_rust.prompt", "ladder_rust.prompt"],
+    "priority": 3,
+    "tags": ["rust", "manual-adoption", "yang-mills"],
+    "interface": {"type": "module"}
+  }
+]

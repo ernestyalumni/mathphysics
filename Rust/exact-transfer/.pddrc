@@ -1,0 +1,11 @@
+version: "1.0"
+contexts:
+  exact:
+    paths: ["prompts/exact_rust.prompt", "src/exact.rs", "tests/checks.rs"]
+    defaults: {prompts_dir: prompts, generate_output_path: src/exact.rs, test_output_path: tests/, default_language: rust}
+  ladder:
+    paths: ["prompts/ladder_rust.prompt", "src/ladder.rs", "tests/checks.rs"]
+    defaults: {prompts_dir: prompts, generate_output_path: src/ladder.rs, test_output_path: tests/, default_language: rust}
+  column:
+    paths: ["prompts/column_rust.prompt", "src/column.rs", "tests/checks.rs"]
+    defaults: {prompts_dir: prompts, generate_output_path: src/column.rs, test_output_path: tests/, default_language: rust}
