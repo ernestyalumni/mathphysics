@@ -1,0 +1,3 @@
+# An explicit positive-coupling starting box in original Wilson normalization
+
+**Conjectured interface.** Obtain an unconditional, nonzero interval of fixed bare couplings on which the original compact Wilson box with short period one and transverse periods two satisfies the full one-direction seed. First use only the range [0,2] of the plaquette price and the common spatial half action in the temporal kernel. Propagate the verified starting value by the original four-direction recurrence. Provide the explicit attained coupling and decay envelope. The construction is a finite-regulator strong-coupling control; a physical scaling family with growing bare coupling is a separate problem.
