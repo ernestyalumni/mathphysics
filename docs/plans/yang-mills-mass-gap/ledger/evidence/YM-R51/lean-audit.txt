@@ -1,0 +1,5 @@
+'YM.Independent.WilsonStrips.row_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.WilsonStrips.rectangle_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.WilsonStrips.small_trace_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.WilsonStrips.boltzmann_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Independent.WilsonStrips.growth_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

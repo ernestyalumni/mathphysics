@@ -1,0 +1,8 @@
+commutator scalar minus homogeneous Fricke polynomial: zero identically (eight variables).
+beta=2^p ; largest even n certified using log(2)<1
+20 0
+32 6
+48 98
+64 1492
+80 22780
+128 83957752

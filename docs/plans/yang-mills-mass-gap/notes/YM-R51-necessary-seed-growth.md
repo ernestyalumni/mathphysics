@@ -1,0 +1,23 @@
+# A necessary growth rate for a weak-coupling short-side seed
+
+**Conjectured compact Wilson theorem.** With half-trace SU(2) normalization, periodic time $n$ even and spatial sides $2n$, put
+$$e_\beta=\sqrt{\frac{96+8\log32+12\log\beta}{\beta}}\qquad(\beta\ge1).$$
+The paper argument below gives $P\le31/32$ and $\kappa>1/45$ whenever $n^2 e_\beta\le1/64$. A successful seed would therefore require
+$$n>\frac18\left(\frac{\beta}{96+8\log32+12\log\beta}\right)^{1/4}.$$
+This is a necessary lattice-size condition. Above the threshold the estimate leaves both outcomes possible. The constants make it ineffective at the simulation couplings near 2.4. It gives no lower bound on the physical mass. [Exact scalar checks](../ledger/evidence/YM-R51/trace-controls.txt).
+
+## One plaquette estimate uniform in volume
+
+Write $V=n(2n)^3$ for the four-volume in sites and $S=\sum_p(1-\tfrac12\mathrm{ReTr}\,U_p)$, with $6V$ faces and $4V$ links. Use Euclidean chord distance on $S^3$; multiplication on either side preserves it and one face costs half its squared chord to the identity. A Haar cap of chord radius $r\le1$ has mass at least $r^3/32$. Indeed its polar angle extends at least to $r$, the radial density is $2\sin^2\theta/\pi$, and $\sin\theta\ge\theta/2$ on $[0,1]$.
+
+Under product Haar, place all links in caps of radius $\beta^{-1/2}$. Every plaquette then has chord at most $4/\sqrt\beta$, so on this event $S\le48V/\beta$. The partition function is at least $\exp(-48V)(32\beta^{3/2})^{-4V}$. For the normalized Gibbs density $\rho=e^{-\beta S}/Z$, positivity of relative entropy gives $\beta\mathbb E S\le-\log Z$. The pointwise inequality $\rho\beta S\le-\rho\log Z+1-\rho$ also gives this directly by integration. Translation invariance within each orientation makes the expected contribution of one face at most $\mathbb E S/V$, even though the short time and long space directions need not be exchangeable. Cauchy–Schwarz now gives mean chord at most $e_\beta$ for every plaquette.
+
+## Three center-odd observers
+
+At one site on the first time boundary take the direction-one and direction-two spatial winding holonomies $U,V'$ based at that site. Write $x,y,z$ for the normalized real traces of $U,V',UV'$. Each is odd under at least one exact spatial center flip, as is $f(s)=\max(-1,\min(1,3s))$ applied to it. Form the corresponding observables at the opposite time. Apply the R49 binary bound with independent random signs at each endpoint having conditional mean $f(s)$. The resulting binary correlation is exactly $\mathbb E[f(s_0) f(s_{n/2})]$ and each sign is balanced.
+
+Call the first-boundary event $\max(|x|,|y|,|z|)<1/3$ bad. The SU(2) Fricke identity gives the scalar part of the commutator as $2(x^2+y^2+z^2-2xyz)-1$. On the bad event the commutator chord is at least one. The $(2n)\times(2n)$ spatial square on the universal cover compares $UV'$ with $V'U$ at its periodic basepoint. Moving one rectangle boundary path to the other changes the holonomy by at most the sum of its face chords, without commuting any factors. Its expected chord is at most $4n^2 e_\beta$. This also bounds the bad-event probability. On the complementary event at least one of the three clipped squared observables is one.
+
+Identify the holonomies on the second boundary using the same vertical transport at the basepoint. The winding cylinder has $2n\cdot(n/2)=n^2$ faces, so each of the two single-word mean chords is at most $n^2 e_\beta$; for the product use the triangle inequality twice to give $2n^2 e_\beta$. The half trace is 1-Lipschitz for chord distance and clipping after multiplication by three is 3-Lipschitz. Replacing the second factor in each squared first-boundary observation by its opposite-boundary value therefore costs at most $12n^2 e_\beta$ in the sum of the three correlations. The sum is at least $1-16n^2 e_\beta$. At the stated threshold one correlation is at least $1/4$, and R49 gives $P\le1-(1/4)^2/2=31/32$. Finally $-\log P\ge1-P\ge1/32>1/45$.
+
+**Verification scope.** The rectangular path comparison for a bi-invariant distance, the small-trace commutator threshold, the entropy sign, and the last numerical implication are kernel-checked. The homogeneous quaternion polynomial identity is checked exactly in eight real variables. The Haar cap estimate, identification with the Wilson plaquette and spatial winding paths, integration, and the compact binary-observer application are written arguments pending independent review. The argument uses every orientation only through translation and a nonnegative total action. [Lean strip proof](../ledger/evidence/YM-R51/Stokes.lean) · [Scalar proof](../ledger/evidence/YM-R51/Growth.lean) · [Polynomial check](../ledger/evidence/YM-R51/trace_controls.py).
