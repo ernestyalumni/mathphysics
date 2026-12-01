@@ -1,0 +1,3 @@
+# Three-center Walsh certificate for the short-box seed
+
+**Proposed analytic test.** Investigate a sharper necessary condition on the average three-bit spin using concentration of the Walsh spectrum and weighted Cauchy–Schwarz. On the eight-cell difference law compare the Hellinger amplitude with the uniform vector and optimize the single observable f=(s₁+s₂+s₃)/3 by a fixed resolvent. Check the exact sign table, the purity polynomial and the numerical threshold with rational arithmetic and an independently compiled Lean certificate. This is a mathematical follow-up motivated by the R61 and R62 results. Any comparison with those chains is retrospective. No new simulation or new primary verdict is defined here.
