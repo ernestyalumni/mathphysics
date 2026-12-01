@@ -1,5 +1,10 @@
 # HANDOFF — Yang–Mills program
 
+## December 1 independent consolidation
+
+Codex holds PI coordination. [The 52-packet register](notes/YM-O08-consolidation-register.md) gives the scope of each review and identifies the pending ones. The combined candidate contains the independently reviewed Claude packets R66, N07b and L01. The longer Codex PI series remains on its own branch pending independent review. [Seam and dispersion verdict](notes/YM-O08-seam-and-dispersion-review.md) · [Literature verdict](notes/YM-O08-literature-review.md) · [Exact twist control](notes/YM-O08-seed-geometry-control.md) · [Recovered winding experiment](notes/YM-O08-winding-recovery.md).
+
+
 **Branches (2026-11-25).** `master` is the one gold version; all earlier program branches are merged or superseded and deleted. Work in worktrees as usual; work is gathered into `master` from time to time, when Ernest asks. Rules: [06-AGENT-PROTOCOL.md](06-AGENT-PROTOCOL.md) §4. Branch names in the log below are history.
 
 ## Current state, 2026-11-30 UTC
