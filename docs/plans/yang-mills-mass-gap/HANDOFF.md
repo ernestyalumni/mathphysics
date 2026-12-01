@@ -17,6 +17,12 @@ The independent C23 review accepted the finite-volume transfer identity, includi
 
 R14 maps the sufficient mixed-vacuum gap to every reconstructed phase. The finite thermal comparison isolates the reflected vacuum correlation and bounds the doubly excited block by the full-period excited trace. The required full trace estimate and its matching to the mixed continuum vacuum are open. A03 has a separate independent statement audit; its second-family comparison is pending. [Phase transfer and thermal estimate](notes/YM-R14-phase-gap.md) · [Public interface audit](notes/YM-A03-spec-redteam-codex.md).
 
+### November 30 evening research update
+
+**Kernel-checked conditional result.** On an ordered original Wilson family with diverging dyadic physical periods, a frequent four-direction seed at one fixed physical length suffices to exclude the selected energy band below $\log(45/44)/L$, under the original hierarchy and attachment assumptions. The proof identifies every rectangular transfer with one four-dimensional Wilson partition and discharges the F03 doubling hypotheses for that partition. Axis symmetry and free-boundary positivity reduce a sufficient test to a single ratio $O_{s+t}/(O_s Z_t)\ge e^{-1/90}$. A full original-source replay checked 198 declarations. The existence of that physical seed remains **conjectured**. [F03 on original boxes](notes/YM-R56-original-wilson-seed-to-band.md) · [One-ratio criterion](notes/YM-R57-one-open-ratio.md).
+
+**Reproduced finite computation / inconclusive for the scaling family.** The center-winding sign is a one-sided test for failure of the seed. The strengthened independent-chain campaign found a flag on the smallest tested box. Absence of that flag at larger boxes gives no upper bound on the total excitation. A separate exact finite control shows that the new open-ratio sampler can mix extremely slowly even when the true ratio passes the test. [Winding falsifier](notes/YM-R49-winding-seed-falsifier.md) · [Seam observable and overlap](notes/YM-R58-open-seam-observer.md).
+
 ## Earlier handoff
 
 Last updated: 2026-11-28 UTC, YM-O07 audit corrections and independent Codex review. The older session summaries below are retained as history, not as the current capability inventory.
