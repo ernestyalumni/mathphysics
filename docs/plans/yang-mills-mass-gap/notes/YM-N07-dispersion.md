@@ -163,7 +163,7 @@ The machines fitted separately give 0.000869(11) and 0.003362(30) on the laptop,
 
 **The two predictions.**
 - **Prediction 3 fails, and its falsifier is triggered.** Both couplings lie below s*, so there is no crossing between them, and the interval [2.1, 2.5] is not tested. The machines agree within 0.8 and 1.6 combined errors.
-- **Prediction 4 holds.** E_1 at (0,0,1), (0,1,1) and (1,1,1) lies +0.4 to +1.9% above sqrt(m² + p²), with errors of 0.1 to 0.3%. At (0,0,2) the excess is +1.1 and +2.2%.
+- **Prediction 4 holds.** E_1 at (0,0,1), (0,1,1) and (1,1,1) lies +0.4 to +1.9% above sqrt(m² + p²), at the two couplings. Refitting each moving energy with its rest energy in the same 24 delete-group samples gives standard errors of 0.41 to 0.58 percentage points on these excesses. The three-percent criterion applies to point estimates. At (0,0,2) the excess is +1.1 and +2.2%.
 
 **The fallback classes do not matter.** The classes on E_0 are all at high momentum. At β = 2.47 the lowest glueball class among them is (6,6,6) and the lowest torelon class (7,7); at 2.52 they are (0,8,8) and (2,10). With E_0 they contribute below 10⁻¹⁴ to s. Even with the free-dispersion energy instead they would contribute below 4·10⁻⁸. The concern stated in advance, that fallbacks lower s, is therefore negligible at n = 12.
 
