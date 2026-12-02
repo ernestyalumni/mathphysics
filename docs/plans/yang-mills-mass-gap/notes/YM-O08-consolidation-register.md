@@ -59,6 +59,8 @@ Independent Claude reviews cover ten Codex packets. Independent Codex review cov
 | R65 | Compact Borel binning | Outstanding | The original R65 compact integral is formalized. A later Codex composition at `17e9ced` identifies the original full-link opposite-slice law, doubled-time strip quartic and exact-real winding bins. Hold for cross-family source review. Sampling and the physical seed remain open. |
 | R66 | Interacting staged seam | Codex O08 | Accept with corrections. Rust and Python tables agree. Separate three total-variation bounds, their domains and their actual numbers. |
 
+The [December 1 numerical readout](YM-O08-day-readout.md) records the fresh dispersion predictions, independent fits and final cross-hardware replay coverage.
+
 ## Reproduction and merge decisions
 
 - Thirty-one archived arithmetic output files from R16 through R60 matched their replay byte for byte. The R60 offline Docker replay returned 213 named declaration checks, R63 returned eight and R65 returned six. Some packets occur in more than one dependency replay. These are counts within a run. The reports in each packet list the names. The fresh replay checks the formal statements as written. Across the Lean 4.32 queues, 267 distinct names passed. A separate pinned Lean 4.35 suite checked 206 declarations with only the three ordinary axioms. The two counts have different scopes. Another machine independently reproduced all 15 assigned arithmetic output files.
