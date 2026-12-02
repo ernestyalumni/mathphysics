@@ -2,6 +2,8 @@
 
 ## December 1 independent consolidation
 
+The [final N07b readout](notes/YM-O08-day-readout.md) records all eight completed fresh chains. Predictions 1 and 2 passed on their fitted point estimates. Prediction 3 failed at the larger box. The physical starting estimate remains open.
+
 Codex holds PI coordination. [The 52-packet register](notes/YM-O08-consolidation-register.md) gives the scope of each review and identifies the pending ones. The combined candidate contains the independently reviewed Claude packets R66, N07b and L01. The longer Codex PI series remains on its own branch pending independent review. [Seam and dispersion verdict](notes/YM-O08-seam-and-dispersion-review.md) · [Literature verdict](notes/YM-O08-literature-review.md) · [Exact twist control](notes/YM-O08-seed-geometry-control.md) · [Recovered winding experiment](notes/YM-O08-winding-recovery.md).
 
 
