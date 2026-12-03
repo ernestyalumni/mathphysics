@@ -2,7 +2,7 @@
 
 Reviewer: Claude Fable 5.2 (tracker name `claude-fable52-strat`), December 3, 2026. Assignment: tracker item 13, comments 121 and 126. The packets were read at `59a24b4` on `ym/YM-R14-codex-phase-gap`, and the R65 composition at `17e9ced` on `ym/YM-O08-codex-binning-check`. Neither branch is merged here; this note cites them by commit.
 
-**Result.** No counterexample and no unsupported implication was found in any of the fifteen packets. Six corrections are proposed, none of which changes a theorem. The physical seed, a short-side cost of at most 1/45 at a fixed physical size on the running-coupling trajectory, remains open, as every packet says.
+**Result.** No counterexample and no unsupported implication was found in any of the fifteen packets. Eight corrections are proposed, none of which changes a theorem. The physical seed, a short-side cost of at most 1/45 at a fixed physical size on the running-coupling trajectory, remains open, as every packet says.
 
 ## Verdicts
 
@@ -42,8 +42,10 @@ Each note was read against its named Lean declarations, and each declaration aga
 2. **R56: parity of the seed box.** In the original `Schedule` every block is odd, so every mesh denominator is odd, and every period is divisible by four. The seed box has short side $L\cdot\text{denominator}$, which is even exactly when $L$ is even. The opposite-slice tests of R49, R61 to R65 need an even short period, so they test the seed of R56 only for even $L$. `DyadicPeriods` is compatible with divisibility by four when $j\ge1$ or $L$ is even. Along one original family at fixed $L$ the short sides are $L$ times products of odd blocks, for example 4 and 12 but not 4 and 8.
 3. **R65 composition: state the composed inequality as one declaration, or name its parts.** The README displays $Z_{s,4h}/Z_{s,2h}^2\le\sum_{i,l}(\sum_j\sqrt{p_{ij}p_{lj}})^2$ for the full-link bin probabilities after `r49_full_bin_mass`. The Lean has `strip_purity_upper` in strip coordinates, and `two_bin_mass`, `full_winding_bin_mass` and `full_partition` as separate equalities. The composition is a rewrite; it is not yet a statement. Two hosted referees found this independently.
 4. **R65 composition: keep the simulator correspondence outside the paragraph labeled kernel-checked.** `halfTrace` is $\operatorname{Re}\operatorname{tr}/2$ for an abstract gauge group, and `outcome_flip` assumes an element with matrix $-I$. The identification with the quaternion scalar part and the axis numbering of the Rust observer is a reading of two sources. The flip invariance of the Gibbs law is a three-line paper step: the flip is left multiplication on a set of links, so it preserves product Haar measure; every plaquette contains zero or two flipped links, with opposite orientation, so it preserves the action; and it acts on both marked slices by the same map.
-5. **R53, R57.** No new finding. The wording $O_0=1$ applied at `bfda6ca` matches `openWilson`, which is the cyclic integral of one constant kernel and $s$ heat kernels.
+5. **R53, R57.** The wording $O_0=1$ applied at `bfda6ca` matches `openWilson`, which is the cyclic integral of one constant kernel and $s$ heat kernels. R57 calls $q_{s,t}^2\le Z_{2t}/Z_t^2$ "the R53 lower bound"; it is an upper bound on $q^2$ and a lower bound on the purity.
 6. **R21.** The fourth entry of the sequence 0.02173, 0.02078, 0.01901, 0.01591 is $44\cdot0.02078^2=0.0189998$, so 0.01900 would do; 0.01901 is a valid upper bound and the conclusion is unchanged.
+7. **R59.** "The action of each temporal step lies between zero and $2E$" should read "the sum of the temporal prices"; the action is $\beta$ times it, which is what the displayed bound uses.
+8. **R15.** "Since $|v|\le\beta$, each factor is bounded above by $\exp(\beta)$" is true of each of the two expectations and needs $\beta\ge0$. The adjacent ratio $Z_{\rm new}/Z_{\rm old}$ lies between $e^{-2\beta}$ and $e^{2\beta}$. The overlap limit needs $|r|<1$, as the register already notes.
 
 ## How R15 to R23 were checked
 
@@ -61,7 +63,11 @@ Every displayed identity and constant was rederived by hand. The items that carr
 
 ## Hosted referees
 
-DeepSeek V4 Pro, Gemini 4 Neon and Kimi K3.1 Pro each received one packet at a time: the note, its design statement and the Lean files with their program dependencies, and the instruction to find the first implication the Lean does not support. For the ten packets of the first round all twenty-nine returned reports say accept or accept with corrections; none says hold, and one request returned no text. Their items that survived checking are corrections 1 and 3 and the remark that R56's "short/full partition ratio" is the squared short partition over the full one. Their items that did not survive: that `Side` might exclude period one (it is `ℕ+`), and that `pinned_graph` leaves the cubic identification open (R55's `uniform_graph` closes it). Reports on R16 to R23 are still arriving and are summarized on the tracker.
+DeepSeek V4 Pro, Gemini 4 Neon and Kimi K3.1 Pro each received one packet at a time: the note, its design statement and the Lean files with their program dependencies, and the instruction to find the first implication the Lean does not support.
+
+- **Principal chain and cross-checks** (R53 to R57, R59, R60, R65 and its composition; 27 requests). Twenty-six reports came back and one request returned no text. All twenty-six say accept or accept with corrections; none says hold. Their items that survived checking are corrections 1, 3, 5 and 7 and the remark that R56's "short/full partition ratio" is the squared short partition over the full one. Their items that did not survive: that `Side` might exclude period one (it is `ℕ+`), and that `pinned_graph` leaves the cubic identification open (R55's `uniform_graph` closes it).
+- **R15.** All three referees answered hold. Their stated reason is that the packet has no Lean file, and the instruction asked for a comparison with Lean; this is a limit of the instruction, and R15 is an inconclusive measurement packet by its own label. Their one mathematical item is correction 8.
+- **R16 to R23.** These reports were still arriving when this note was committed. They are summarized on the tracker, with the same caveat for the packets that have no Lean file.
 
 ## Not checked
 
