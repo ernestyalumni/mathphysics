@@ -74,8 +74,8 @@ fn standard_error(values: &[f64]) -> f64 {
 
 struct Chain {
     replica: usize,
-    /// per level: (sign correlation by axis, sum xy by axis, sum xx by axis, ties, pairs, complete)
-    levels: BTreeMap<usize, ([f64; 3], [f64; 3], [f64; 3], u64, u64)>,
+    /// per level: (sign correlation by axis, sum xy by axis, sum xx by axis, ties, pairs, counts by difference pattern)
+    levels: BTreeMap<usize, ([f64; 3], [f64; 3], [f64; 3], u64, u64, [i64; 8])>,
     complete: bool,
 }
 
@@ -113,9 +113,18 @@ fn read_chain(path: &Path, replica: usize) -> Option<Chain> {
             let signed: i64 = counts.iter().enumerate().map(|(k, &c)| if k & (1 << axis) != 0 { -c } else { c }).sum();
             *value = signed as f64 / pairs as f64;
         }
-        levels.insert(level, (sign, xy, xx, ties, pairs as u64));
+        levels.insert(level, (sign, xy, xx, ties, pairs as u64, counts));
     }
     Some(Chain { replica, levels, complete })
+}
+
+/// Coarse purity of the eight-sector table with difference law `counts / total`: with v_x = sqrt(p_x),
+/// P_c = (1/8) sum_d (sum_x v_x v_{x xor d})^2. The full purity is at most P_c, so the short-side cost is at
+/// least -log P_c. Not a registered statistic of YM-N08; the plug-in value is biased downward at finite samples.
+fn coarse_purity(counts: &[i64; 8]) -> f64 {
+    let total: i64 = counts.iter().sum();
+    let v: Vec<f64> = counts.iter().map(|&c| (c as f64 / total as f64).sqrt()).collect();
+    (0..8).map(|d| (0..8).map(|x| v[x] * v[x ^ d]).sum::<f64>().powi(2)).sum::<f64>() / 8.0
 }
 
 fn report(folder: &Path) {
@@ -153,6 +162,20 @@ fn report(folder: &Path) {
             let difference = if hot.is_empty() || cold.is_empty() { f64::NAN } else { mean(&hot) - mean(&cold) };
             println!("{line}\n             SE {se:.6}  95% [{low:.6}, {high:.6}]  hot-cold {difference:+.6}  flag {}  below {}", low > THRESHOLD, high < THRESHOLD);
             println!("             chains {}", values.iter().map(|v| format!("{v:.6}")).collect::<Vec<_>>().join(" "));
+            let purities: Vec<f64> = used.iter().map(|c| coarse_purity(&c.levels[&level].5)).collect();
+            let mut pooled = [0i64; 8];
+            for c in &used {
+                for k in 0..8 {
+                    pooled[k] += c.levels[&level].5[k];
+                }
+            }
+            let (pm, pse, pp) = (mean(&purities), standard_error(&purities), coarse_purity(&pooled));
+            println!(
+                "             coarse purity (unregistered): chain mean {pm:.6} SE {pse:.6} upper 95% {:.6}; pooled {pp:.6}, -log pooled {:.6}; seed line {:.6}",
+                pm + t * pse,
+                -pp.ln(),
+                (-1.0f64 / 45.0).exp()
+            );
         }
     }
 }
