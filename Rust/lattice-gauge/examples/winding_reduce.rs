@@ -59,6 +59,12 @@ fn cells() -> Vec<(String, usize, f64, f64)> {
             out.push((format!("{label}{n}"), n, coupling(size / n as f64), size));
         }
     }
+    // Second addendum of December 3 (cells 16 to 19): the same two sizes at n = 8 and 12.
+    for n in [8usize, 12] {
+        for (label, size) in [("D", 1.65), ("E", 1.75)] {
+            out.push((format!("{label}{n}"), n, coupling(size / n as f64), size));
+        }
+    }
     out
 }
 
