@@ -67,11 +67,11 @@ DeepSeek V4 Pro, Gemini 4 Neon and Kimi K3.1 Pro each received one packet at a t
 
 - **Principal chain and cross-checks** (R53 to R57, R59, R60, R65 and its composition; 27 requests). Twenty-six reports came back and one request returned no text. All twenty-six say accept or accept with corrections; none says hold. Their items that survived checking are corrections 1, 3, 5 and 7 and the remark that R56's "short/full partition ratio" is the squared short partition over the full one. Their items that did not survive: that `Side` might exclude period one (it is `ℕ+`), and that `pinned_graph` leaves the cubic identification open (R55's `uniform_graph` closes it).
 - **R15.** All three referees answered hold. Their stated reason is that the packet has no Lean file, and the instruction asked for a comparison with Lean; this is a limit of the instruction, and R15 is an inconclusive measurement packet by its own label. Their one mathematical item is correction 8.
-- **R16 to R23.** These reports were still arriving when this note was committed. They are summarized on the tracker, with the same caveat for the packets that have no Lean file.
+- **R16 to R23.** These packets have no Lean file, so they were sent a second time with an instruction to audit the mathematics alone. The outcome is in the last section of [the upstream review](YM-O09-claude-upstream-review.md): no error found, and two reported gaps that do not survive checking.
 
 ## Not checked
 
-- The upstream packets that R56 composes with: R26, R30, R31, R33, R35, R37 to R48. In particular `boundary_band_from_rectangles` (R48) was read as a statement only.
+- The upstream packets that R56 composes with (R25, R26, R30, R31, R33, R35, R37 to R48) are reviewed separately in [the upstream review](YM-O09-claude-upstream-review.md). In this note `boundary_band_from_rectangles` (R48) was read as a statement only.
 - Whether the hypotheses of correction 1 can be instantiated from the original construction.
 - The cluster enumeration of R17 (5, 35, 355, 4,400 classes), the finite-group controls, and the placement bijection of R18 beyond its statement.
 - The Lean replays: an offline replay of the R56, R57, R60, R65 and binning verifiers was started for this review and had not finished when this note was committed. Its result is on the tracker.
