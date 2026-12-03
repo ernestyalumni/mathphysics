@@ -1,0 +1,30 @@
+# Does the center-winding condition fail at a fixed physical size, independently of the lattice spacing?
+
+**Preregistered exploratory simulation, written before any configuration of this study existed.** R61 to R64 measured the opposite-slice correlation $r$ of three winding signs on the short Wilson box $n\times(2n)^3$ at $n=4$ only. Under the binning theorem of R65 and the sector inequality of R63, a short-side cost $\kappa\le1/45$ requires $|r|<0.122$ for the three signs of any measurable function of one time slice that is odd under the three center flips. This study asks whether the failure seen at $n=4$, $\beta=2.375$ belongs to the physical size of the box. It uses $n=4,6,8,12$ at three fixed values of $x=n\,a\sqrt\sigma$.
+
+**Scale.** $a\sqrt\sigma$ is the comparison table used since YM-N06 (Teper, hep-th/9812187, Table 10): 0.4690, 0.3690, 0.2660, 0.1881, 0.1326, 0.1005 at $\beta=2.2,\dots,2.7$, interpolated linearly in its logarithm. Size A is the size of the R64 cell, $x=4\,a\sqrt\sigma(2.375)=1.1547$. Sizes B and C are $x=1.35$ and $x=1.55$. `winding_reduce design` prints the twelve cells:
+
+| cell | n | β | cell | n | β | cell | n | β |
+|---|---|---|---|---|---|---|---|---|
+| A4 | 4 | 2.3750 | B4 | 4 | 2.3273 | C4 | 4 | 2.2796 |
+| A6 | 6 | 2.4934 | B6 | 6 | 2.4483 | C6 | 6 | 2.4084 |
+| A8 | 8 | 2.5757 | B8 | 8 | 2.5310 | C8 | 8 | 2.4915 |
+| A12 | 12 | 2.7157 | B12 | 12 | 2.6593 | C12 | 12 | 2.6095 |
+
+The coupling of A12 lies 0.016 above the last table entry and uses the last slope. Its size carries that extrapolation.
+
+**Instrument.** `Rust/lattice-gauge/examples/winding_scale.rs`. On each time slice and for each spatial axis, sum the half trace of the once-winding line over the $(2n)^2$ transverse positions and record its sign. Three smearing levels are measured on the same configurations: 0, $n^2/4$ and $n^2/2$ steps of APE smearing ($\alpha=0.5$) that use the spatial links of that slice only. Level 0 is the R61 instrument. The primary level is $n^2/2$, a fixed smearing radius in physical units. Every level is a function of one slice and is odd under the center flips, which the program checks on the first measured configuration of every chain. Exact zeros are counted and left out.
+
+**Chains.** Cells with $n\le8$: eight chains, replicas 0 to 7, even replicas hot and odd replicas cold, seed $120000+100\cdot\text{cell index}+\text{replica}$ with cells indexed 0 to 11 in the order A4, A6, A8, A12, B4, …, C12. One update is a heat-bath sweep and one over-relaxation sweep. Burn-in 2,000 updates; one measurement after every update; 20,000, 16,000 and 10,000 measurements at $n=4,6,8$. Cells with $n=12$: four chains, replicas 0 to 3, GPU updates of one heat-bath and two over-relaxation sweeps, burn-in 2,000, a measurement every second update, 2,500 measurements (2,000 for A12). Replicas 0 to 3 of the small cells and B12, C12 run on one machine, replicas 4 to 7 and A12 on another.
+
+**Statistic and decision.** `winding_reduce report`. For each chain and level, $\hat r$ is the mean over measurements, slice pairs $(t,t+n/2)$ and the three axes of the product of signs. A cell reports the equal-weight mean of its chain values, the interchain standard error and the two-sided 95% Student interval (7 or 3 degrees of freedom). A level *flags* when the whole interval lies above 0.122. A cell with a missing or incomplete chain at the cutoff, 16:00 UTC on December 3, has no registered verdict and is reported as partial. The three levels are three instruments on the same data, so their intervals are not independent tests.
+
+**Predictions.**
+
+1. *Replication.* Level 0 of A4 agrees with R64's $0.152032\pm0.003579$: the difference is at most 2.2 combined standard errors. (R64 used heat-bath sweeps only; the equilibrium law is the same.)
+2. *The bare instrument weakens toward the continuum.* At size A the level-0 value decreases from $n=4$ to 6 to 8, and at $n=8$ it does not flag.
+3. *The smeared instrument is scale-stable.* At size A the primary level flags at $n=4$, 6 and 8, and its values at these three $n$ lie within 25% of their mean. A12 is reported with its scale caveat.
+4. At every $n$ the primary value decreases with the size: $r(A)>r(B)>r(C)$.
+5. *Location of the frontier.* A two-parameter-free model gives the expected values. Treat the winding sum as Gaussian with linear correlation $c^2\rho$, where $\rho=2e^{-u/2}/(1+e^{-u})$ is the periodic correlation of the lightest flux state at half the period with $u=2x^2-\pi/6$ (string energy with the Lüscher term on the length $2n$), and $c^2=0.8$ is an assumed overlap; then $r=(2/\pi)\arcsin(c^2\rho)$, which is 0.326, 0.209 and 0.119 at A, B and C. Prediction: at C the primary value lies in $[0.06,0.18]$ at each $n\le8$, so the frontier $r=0.122$ lies near $x=1.55$; at B it lies in $[0.15,0.27]$.
+
+A failed prediction is reported as failed. None of these statistics bounds the seed from above: absence of a flag proves nothing, and a flag is an exploratory finite-sample statement about one box under the identification of R65, whose cross-family review is in progress.
