@@ -1,0 +1,7 @@
+'YM.EveryPhase.almanac_band_from_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.EveryPhase.final_band_from_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.EveryPhase.final_band_from_wilson_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.DyadicPeriods.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.dyadic_order_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.EveryPhase.seed_band_on_period_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.EveryPhase.funded_band_from_wilson_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
