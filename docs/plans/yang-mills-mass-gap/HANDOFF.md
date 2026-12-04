@@ -1,10 +1,19 @@
 # HANDOFF — Yang–Mills program
 
+## December 3 YM-O09 review response
+
+The R13–R65 packet chain incorporates [responses to corrections 1–22](notes/YM-O09-codex-response.md).
+The [original-construction theorem](notes/YM-O09-seed-on-original-construction.md)
+instantiates the conditional energy-band argument on the original `Spec.Final`
+record. A frequent seed at fixed physical length and the required period geometry
+are still needed. The [December 1 packet register](notes/YM-O08-consolidation-register.md)
+records the earlier review status.
+
 ## December 1 independent consolidation
 
 The [final N07b readout](notes/YM-O08-day-readout.md) records all eight completed fresh chains. Predictions 1 and 2 passed on their fitted point estimates. Prediction 3 failed at the larger box. The physical starting estimate remains open.
 
-Codex holds PI coordination. [The 52-packet register](notes/YM-O08-consolidation-register.md) gives the scope of each review and identifies the pending ones. The combined candidate contains the independently reviewed Claude packets R66, N07b and L01. The longer Codex PI series remains on its own branch pending independent review. [Seam and dispersion verdict](notes/YM-O08-seam-and-dispersion-review.md) · [Literature verdict](notes/YM-O08-literature-review.md) · [Exact twist control](notes/YM-O08-seed-geometry-control.md) · [Recovered winding experiment](notes/YM-O08-winding-recovery.md).
+Codex holds PI coordination. [The 52-packet register](notes/YM-O08-consolidation-register.md) gives the scope of each review and identifies the pending ones. The combined candidate contains the independently reviewed Claude packets R66, N07b and L01. The longer Codex PI series was separate at this checkpoint. YM-O09 subsequently reviewed its principal chain and the scope listed above. [Seam and dispersion verdict](notes/YM-O08-seam-and-dispersion-review.md) · [Literature verdict](notes/YM-O08-literature-review.md) · [Exact twist control](notes/YM-O08-seed-geometry-control.md) · [Recovered winding experiment](notes/YM-O08-winding-recovery.md).
 
 
 **Branches (2026-11-25).** `master` is the one gold version; all earlier program branches are merged or superseded and deleted. Work in worktrees as usual; work is gathered into `master` from time to time, when Ernest asks. Rules: [06-AGENT-PROTOCOL.md](06-AGENT-PROTOCOL.md) §4. Branch names in the log below are history.

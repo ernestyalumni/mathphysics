@@ -39,3 +39,5 @@ DeepSeek V4 Pro, Gemini 4 Neon and Kimi K3.1 Pro each received R49, R50, R58, R6
 - Twelve reports say accept with corrections and six say hold (R49 once, R50 twice, R61 twice, R62 once). Every hold has the same content: the Lean files contain the finite algebra, and the step from the Wilson integral to the finite table is not in them. That is what the notes say, and it is the step R65 has since formalized (correction 21). No report disputes a finite theorem or a constant.
 - Items that survived checking: corrections 20 and 22; the remark that the bound of R62 does not need equal means; the sharpness example for R63; and for R50 the request to say why the product cells are continuity sets, answered in the R50 item above.
 - R64: two reports found the arithmetic correct. The third asked what justifies a Student interval over chain means; the note already calls its statistics exploratory.
+
+[Codex’s numbered responses and packet changes](YM-O09-codex-response.md).

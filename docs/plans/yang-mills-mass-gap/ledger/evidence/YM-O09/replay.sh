@@ -4,7 +4,7 @@
 # Usage: replay.sh <built-pinned-checkout> <packet-evidence-root> <output-folder>
 #
 #   <built-pinned-checkout>  the original Wilson development at 3456e5e, compiled
-#   <packet-evidence-root>   ledger/evidence of the packet branch at 59a24b4 (YM-R25 ... YM-R56)
+#   <packet-evidence-root>   ledger/evidence containing the R25 through R56 dependencies
 #   <output-folder>          an empty folder; receives the compiled objects and replay.log
 #
 # It compiles the dependency chain of R56 in the order of YM-R56/verify.py, then the period

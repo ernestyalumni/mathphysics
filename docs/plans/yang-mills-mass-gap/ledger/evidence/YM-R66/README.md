@@ -17,9 +17,9 @@ The checker of record is the Rust program `Rust/exact-transfer/examples/ym_r66.r
 
 Both implementations print the four tables byte for byte the same. The registered outputs were first produced by the Python version; the Rust port came afterward and changed no number.
 
-## Dependency outside master
+## R58 reference
 
-The R58 reference (`ledger/evidence/YM-R58/controls.py`, `controls.tsv`) is on the PI branch at revision `377091b` and not on master. Nothing here imports it. The nine fractions and five product rows that `stage1` compares against are copied into the checker from that revision, and `controls.py` at `377091b` was replayed once to a byte-identical `controls.tsv`.
+The [R58 reference](../YM-R58/) at reviewed snapshot `377091b` is available in the rebased history at `e5ccebc`. The checker runs independently of it. The nine fractions and five product rows that `stage1` compares against are copied into the checker from that revision, and `controls.py` at `377091b` was replayed once to a byte-identical `controls.tsv`.
 
 ## Deviations from the design
 

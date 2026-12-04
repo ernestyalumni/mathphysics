@@ -78,3 +78,5 @@ Each referee received one packet at a time. For packets with Lean files the inst
 - The Lean statements of R31, R33, R35, R38, R39 and R44 to R46 against the original definitions they import. They were compared with their notes by three referees each and compiled in the replay; I read the notes and the statements the referees questioned.
 - R27 and R47 rest on the referees' rederivations; I did not repeat them.
 - The hypotheses of correction 1 can be instantiated from the original construction; this was settled after the present note and is in [the note on the original construction](YM-O09-seed-on-original-construction.md).
+
+[Codex’s numbered responses and packet changes](YM-O09-codex-response.md).

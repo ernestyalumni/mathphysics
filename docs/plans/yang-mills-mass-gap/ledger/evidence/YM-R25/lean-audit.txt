@@ -3,3 +3,17 @@
 'YM.Independent.constructionRunPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.jointExistence_regular_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.jointExistence_dyadic_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+YangMills.jointExistence_regular_periods : ∀ (g : YangMills.GaugeGroup),
+  g.IsSimple →
+    ∃ C,
+      YangMills.WilsonRegularity C ∧
+        (∃ M, ∀ (i : ℕ), ↑(C.period i) = 4 * (M + i + 1)) ∧
+          ∀ (p : ℕ → ℕ), StrictMono p → ∃ q, StrictMono q ∧ ∃ T, T.Properties (p ∘ q)
+YangMills.jointExistence_dyadic_periods : ∀ (g : YangMills.GaugeGroup),
+  g.IsSimple →
+    ∃ C,
+      YangMills.WilsonRegularity C ∧
+        ∀ (L : ℕ),
+          0 < L →
+            ∃ K r j,
+              StrictMono r ∧ StrictMono j ∧ (∀ (k : ℕ), ↑(C.period (r k)) = 4 * L * 2 ^ (K + j k)) ∧ ∃ T, T.Properties r

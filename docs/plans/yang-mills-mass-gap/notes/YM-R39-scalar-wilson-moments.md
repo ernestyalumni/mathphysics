@@ -1,6 +1,6 @@
 # Wilson vacuum amplitudes and shifted pairs on common finite matrices
 
-**Kernel-checked in the pinned source project.** Fix two original smooth positive-time Wilson test words f and g and an integer physical shift s≥0. For sufficiently large common physical widths d, at every sufficiently late volume and sufficiently fine mesh, there are original continuous slabs D and E of width d times the mesh denominator. For **every** such pair of representatives, one sufficiently fine quadrature approximates all four continuum values to any prescribed positive tolerance. [Precise quantifiers](../ledger/evidence/YM-R39/Joined.lean) · [59-declaration source replay](../ledger/evidence/YM-R39/verify.py).
+**Kernel-checked in the pinned source project.** Fix two original smooth positive-time Wilson test words f and g and an integer physical shift s≥0. Choose a sufficiently large common physical width d and a positive tolerance. On eventually late volumes and then eventually fine meshes, there are original slab representatives D and E of width d times the mesh denominator. For each admitted pair, the pinned common quadrature sequence eventually approximates all four continuum values within that tolerance. At a fixed finite regulator, the inner quadrature limit is that regulator’s own Wilson moment. [Precise quantifiers](../ledger/evidence/YM-R39/Joined.lean) · [59-declaration source replay](../ledger/evidence/YM-R39/verify.py).
 
 | Normalized finite trace | Original limiting value |
 |---|---|

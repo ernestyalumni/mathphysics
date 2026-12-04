@@ -11,7 +11,7 @@ Change one plaquette at a time in a fixed order. Intermediate actions are positi
     Z_new/Z_old = E_mid[exp(v)] / E_mid[exp(−v)],
     κ = log[Z(n)²/Z(2n)] = −Σ_stages log[Z_new/Z_old].
 
-The Wilson action's constant per plaquette cancels. Since |v|≤β, each factor is bounded above by exp(β). The midpoint identities require accurate ensemble averages and their joint uncertainty. Expecting κ to be small gives no guarantee that the adjacent log ratios, their variances, or autocorrelation times are small. This specializes the program's existing block-gluing idea to a single short direction and replaces quadrature in the gluing parameter with exact adjacent normalization identities.
+The Wilson action's constant per plaquette cancels. For β≥0, |v|≤β, so each midpoint expectation lies between exp(−β) and exp(β). Their quotient Z_new/Z_old lies between exp(−2β) and exp(2β). The midpoint identities require accurate ensemble averages and their joint uncertainty. Expecting κ to be small gives no guarantee that the adjacent log ratios, their variances, or autocorrelation times are small. This specializes the program's existing block-gluing idea to a single short direction and replaces quadrature in the gluing parameter with exact adjacent normalization identities.
 
 ## Exact checks at finite gauge group
 

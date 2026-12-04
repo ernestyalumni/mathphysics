@@ -21,9 +21,19 @@ def main():
     tree = args.checkout.resolve()
     if subprocess.check_output(["git", "-C", str(tree), "rev-parse", "HEAD"], text=True).strip() != PIN:
         parser.error("checkout does not match the project pin")
+    status = subprocess.check_output(
+        ["git", "-C", str(tree), "status", "--porcelain", "--untracked-files=no"], text=True
+    )
+    if status.strip():
+        parser.error("tracked files of the pinned checkout are modified")
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "PeriodAudit.lean"
         subprocess.run([sys.executable, str(HERE / "generate.py"), str(tree), str(source)], check=True)
+        with source.open("a") as stream:
+            stream.write(
+                "\n#check @YangMills.jointExistence_regular_periods\n"
+                "#check @YangMills.jointExistence_dyadic_periods\n"
+            )
         script = """set -eu
 export LEAN_PATH=/tmp:/work/.lake/build/lib/lean
 for pkg in /work/.lake/packages/*/.lake/build/lib/lean; do LEAN_PATH="$LEAN_PATH:$pkg"; done
@@ -44,6 +54,9 @@ nice -n 15 lean -j 1 /audit/PeriodAudit.lean
     declarations = re.findall(r"^'([^']+)' depends on axioms: \[([^\]]+)\]$", run.stdout, re.M)
     if len(declarations) != len(EXPECTED) or {n for n, _ in declarations} != EXPECTED or "warning:" in run.stdout:
         raise ValueError("incomplete or non-clean audit")
+    for name in ("jointExistence_regular_periods", "jointExistence_dyadic_periods"):
+        if not re.search(rf"^@?YangMills\.{name}\b", run.stdout, re.M):
+            raise ValueError(f"missing public statement for {name}")
     for name, axioms in declarations:
         if not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
             raise ValueError(f"unexpected axiom in {name}")

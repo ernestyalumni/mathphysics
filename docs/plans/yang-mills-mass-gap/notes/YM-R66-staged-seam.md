@@ -87,7 +87,7 @@ A separate caution for any numerical campaign: the stage costs themselves are do
     ./verify.sh            # Rust crate tests, then the four tables against the stored ones (about 2 min)
     ./verify.sh --python   # also the standard-library Python validator (about 3 more min)
 
-Checker: `Rust/exact-transfer` (library) and `Rust/exact-transfer/examples/ym_r66.rs`. The R58 inputs were read at revision `377091b` of the PI branch, which is not on master; that hash will change when the branch is gathered. The design with cases and predictions was committed before any output (`1a74869` on this branch).
+Checker: `Rust/exact-transfer` (library) and `Rust/exact-transfer/examples/ym_r66.rs`. The [R58 controls](../ledger/evidence/YM-R58/) were read at snapshot `377091b` and are available in the rebased history at `e5ccebc`. The design with cases and predictions was committed before any output, with the equivalent integrated design commit at `85c73cf`.
 
 ## 8. Not done, not checked
 

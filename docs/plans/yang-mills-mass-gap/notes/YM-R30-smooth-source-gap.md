@@ -12,7 +12,7 @@ The same positive source g(y) enters both H_0 and H_s. Its integration coordinat
 
     Re H_{2τ} − |b|² ≤ q² (Re H_0 − |b|²).
 
-Then the joint Minkowski momentum projection of the attached selected theory on 0 < p₀ ≤ e vanishes for every e satisfying q < exp(−τe). For q=1/2 this excludes all positive energies strictly below log(2)/τ. The original attachment and the character resolution, including their hypotheses, are the ones in R26. [Final declaration](../ledger/evidence/YM-R30/SmearedBand.lean) · [R26](YM-R26-source-chamber.md).
+Then the joint Minkowski momentum projection of the attached selected theory on 0 < p₀ ≤ e vanishes for every e satisfying q < exp(−τe). For q=1/2 this excludes all positive energies strictly below log(2)/τ. The theorem uses the attachment and character-resolution hypotheses of R26 on `timeAxis`, including `Homogeneous`, and additionally assumes `B.Smooth`. [Final declaration](../ledger/evidence/YM-R30/SmearedBand.lean) · [R26](YM-R26-source-chamber.md).
 
 ## Why the test class suffices
 

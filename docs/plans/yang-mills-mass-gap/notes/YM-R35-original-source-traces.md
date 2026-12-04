@@ -2,7 +2,7 @@
 
 **Kernel-checked at the pinned construction.** The original finite-volume Wilson law, with its normalized Haar measure and original inverse coupling parameter β, admits one common finite matrix approximation for the smeared one-point function, a shifted two-source function and a reflected four-source control. At each fixed regulator the approximation converges as the spatial slice quadrature is refined. Each insertion may be complex and may depend on the cutoff. [Fifty-declaration replay](../ledger/evidence/YM-R35/verify.py) · [Declaration receipt](../ledger/evidence/YM-R35/lean-audit.txt).
 
-Let K be the matrix obtained by sampling the original one-step Wilson heat kernel, and let A and B be the matrices obtained by sampling two original source kernels. Each matrix entry carries the square root of the Haar-cell mass at each end. All matrices in a calculation use the same tags and cell masses. N is the full period in lattice steps. The three expressions below are divided by tr(Kᴺ). Exponents are in native lattice steps.
+Let K be the matrix obtained by sampling the original one-step Wilson heat kernel, and let A and B be the matrices obtained by sampling two original source kernels. Each matrix entry carries the square root of the Haar-cell mass at each end. All matrices in a calculation use the same tags and cell masses. N is the full period in lattice steps. The three expressions below are divided by the sampled trace tr(Kᴺ), which converges to the finite Wilson partition along the pinned quadrature sequence. Exponents are in native lattice steps.
 
 | Source moment | Unnormalized numerator |
 |---|---|
