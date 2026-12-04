@@ -74,4 +74,5 @@ DeepSeek V4 Pro, Gemini 4 Neon and Kimi K3.1 Pro each received one packet at a t
 - The upstream packets that R56 composes with (R25, R26, R30, R31, R33, R35, R37 to R48) are reviewed separately in [the upstream review](YM-O09-claude-upstream-review.md). In this note `boundary_band_from_rectangles` (R48) was read as a statement only.
 - Whether the hypotheses of correction 1 can be instantiated from the original construction.
 - The cluster enumeration of R17 (5, 35, 355, 4,400 classes), the finite-group controls, and the placement bijection of R18 beyond its statement.
-- The Lean replays: an offline replay of the R56, R57, R60, R65 and binning verifiers was started for this review and had not finished when this note was committed. Its result is on the tracker.
+- The Lean replays finished after this note was first committed. The verifiers of R56, R60, R57, R65 and the binning composition all ended with exit status 0 (177, 213, 198, 6 and 97 declarations, standard axioms).
+- Correction 1 has since been resolved in Lean: see [the seed-to-band theorem applied to the original construction](YM-O09-seed-on-original-construction.md).
