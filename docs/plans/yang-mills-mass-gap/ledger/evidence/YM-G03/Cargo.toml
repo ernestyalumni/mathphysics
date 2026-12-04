@@ -1,0 +1,12 @@
+[package]
+name = "ym-g03-evidence"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+lie-groups = { path = "../../../../../../Rust/lie-groups" }
+qft-symbolics = { path = "../../../../../../Rust/qft-symbolics" }
+
+[profile.release]
+overflow-checks = true
