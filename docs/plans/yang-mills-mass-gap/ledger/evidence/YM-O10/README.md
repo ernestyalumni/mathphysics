@@ -1,27 +1,39 @@
-# YM-O10: the packet chain compiled against the November source
+# YM-O10: the band theorem on the November source and on its public theorem
 
-This folder records how the chain from the rectangle premise to the energy band (packets R26 to R56 and the files of [YM-O09](../YM-O09/README.md)) was compiled against OpenAI's second submission, `LEAN2` at `c1bb5a5` in [SOURCES.md](../../../SOURCES.md). The mathematical content is in [the note](../../../notes/YM-O10-november-submission.md).
+This folder records the compilation of the chain from the rectangle premise to the energy band (packets R26 to R56 and the files of [YM-O09](../YM-O09/README.md)) against OpenAI's second submission, `LEAN2` at `c1bb5a5` in [SOURCES.md](../../../SOURCES.md), and three new Lean files that attach the conclusion to the public existence theorem of that submission. The mathematical content is in [the note](../../../notes/YM-O10-november-submission.md).
 
 ## Files
 
 | File | Content |
 |---|---|
-| `closure.sh` | Computes the transitive import closure of a list of modules inside a source tree, and the dependency level of each module. |
-| `closure-409-levels.txt` | The closure of the eleven original modules imported by the packets, together with `YM.Spec.Closed`: 409 modules in 49 levels. |
-| `port-chain.sh` | First pass, run inside the offline container: compiles the 409 modules from the November source, then the packet chain in the order of `YM-R56/verify.py`. |
-| `port-final.sh` | Second pass: compiles `FinalBand`, `FinalSeed` and `DyadicOrder` of YM-O09 against the objects of the first pass. |
-| `lean-audit.txt` | The 183 axiom reports printed by the two passes. |
+| `PublicBand.lean` | `public_phase_band_from_rectangles`, `public_phase_band_from_wilson_seed`: the band is empty for the public Wightman theory of every vacuum sector of `IssuedExistencePhase.VacuumReconstruction.phases`. |
+| `SeedForms.lean` | `SeedAlong`, `DyadicAlong`: the seed and the period hypothesis along a sequence of volumes, with the lemmas that carry them to an extraction order and to subsequences. |
+| `ExistenceBand.lean` | `jointExistence_band_from_rectangles`, `jointExistence_band_from_seed`, `jointExistence_band_from_uniform_seed`: the November existence theorem with a conditional band clause for the same construction. |
+| `closure.sh` | Computes the import closure of a list of modules inside a source tree and the dependency level of each module, from the parsed header of every file. |
+| `closure-9997-levels.txt` | The closure of `Comparators.Existence.Solution`: 9,997 modules in 516 levels. |
+| `closure-409-levels.txt` | The closure of the eleven original modules imported by the packets, together with `YM.Spec.Closed`: 409 modules in 49 levels, all contained in the 9,997. |
+| `replay.sh`, `replay-inner.sh` | Single-pass replay: the 9,997 modules, the packet chain, the three files of YM-O09 that do not need the October top level, and the three files of this folder. |
+| `port-chain.sh`, `port-final.sh` | The two passes of the first verification (409 modules and the packet chain), as run. |
+| `lean-audit.txt` | The 192 axiom reports printed by the runs described below. |
 
 ## What was run
 
-Both passes ran in the image `ym-lean:4.32.0` without network access, with a read-only root file system. The mounted inputs were the `lean/` directory of `LEAN2` at `c1bb5a5` (read-only), the compiled Mathlib packages of the October build (read-only; the two submissions pin the same Mathlib revision `81a5d25` and the same Lean 4.32.0), this `ledger/evidence` tree at `7f1a737` (read-only), `closure-409-levels.txt`, and an output folder. Each of the 409 modules was compiled with the options of the November `lakefile.toml`, `maxHeartbeats = 0` and `maxRecDepth = 4096`.
+All runs used the image `ym-lean:4.32.0` without network access and with a read-only root file system. The mounted inputs were the `lean/` directory of `LEAN2` at `c1bb5a5` (read-only), the compiled Mathlib packages of the October build (read-only; the two submissions pin the same Mathlib revision `81a5d25` and the same Lean 4.32.0), this `ledger/evidence` tree (read-only), and an output folder. Every module of the November source was compiled with the options of its `lakefile.toml`, `maxHeartbeats = 0` and `maxRecDepth = 4096`.
+
+1. **First verification.** `port-chain.sh` compiled the 409 modules and the packet chain from `YM-R42/TraceWords` through `YM-R56/WilsonSeedBand` and `YM-R25/PeriodArithmetic` (178 axiom reports), and stopped at `YM-R25/DyadicFamily`, which imports the public statement of the October submission. `port-final.sh` compiled `FinalBand`, `FinalSeed` and `DyadicOrder` of YM-O09 (5 reports).
+2. **The existence closure.** All 9,997 modules of the closure of `Comparators.Existence.Solution` were compiled, level by level, reusing the 409 objects of the first verification. No module log contains an error or a use of `sorry`, and no file of the closure declares an axiom. The run was interrupted once: an earlier version of `closure.sh` recognized only imports that begin a line, eight files of the source indent an import, and one module was therefore scheduled before one of its dependencies. The corrected script yields the same 9,997 modules with two further dependency edges, and the run was continued from the objects already compiled.
+3. **The files of this folder.** `PublicBand`, `SeedForms` and `ExistenceBand` were compiled against these objects and the packet chain: 9 axiom reports, no error and no warning.
 
 ## Outcome
 
-- **First pass.** All 409 modules compiled without error or warning. The packet chain compiled from `YM-R42/TraceWords` through `YM-R56/WilsonSeedBand` and `YM-R25/PeriodArithmetic`: 178 axiom reports. The pass then stopped at `YM-R25/DyadicFamily`, with the message `unknown module prefix 'ChallengeSpec'`. That file imports the public statement of the October submission, which the November source no longer contains.
-- **Second pass.** `FinalBand`, `FinalSeed` and `DyadicOrder` compiled without error or warning: 5 axiom reports.
-- **Axioms.** Each of the 183 reports lists `propext`, `Classical.choice` and `Quot.sound`, or a subset.
+Each of the 192 reports lists `propext`, `Classical.choice` and `Quot.sound`, or a subset of them.
 
-Not compiled against the November source: `YM-R25/DyadicFamily`, the companion file generated by `YM-R25/generate.py`, and `SeedOnFamily` and `FundedBand` of YM-O09. All four depend on the October top-level existence proof.
+Not compiled against the November source: `YM-R25/DyadicFamily`, the companion file generated by `YM-R25/generate.py`, and `SeedOnFamily` and `FundedBand` of YM-O09. All four depend on the October top-level existence proof. `ExistenceBand.lean` replaces the last two: it addresses the Wilson family of the November public theorem directly. The period formula of that family (the content of the R25 audit) has not been established for the November source.
 
-A single-pass replay from an empty output folder has not yet been run for this folder.
+## Replay
+
+The runs above were made in several passes. A single-pass replay from an empty output folder with `replay.sh` was started on December 4, 2026; its result will be recorded here. Usage:
+
+```
+bash replay.sh <checkout of LEAN2> <compiled Lake packages> <empty output folder>
+```
