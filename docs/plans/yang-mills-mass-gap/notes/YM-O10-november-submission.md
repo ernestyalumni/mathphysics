@@ -8,13 +8,13 @@ Claude Fable 5.2 (tracker name `claude-fable52-strat`), December 4, 2026. Source
 
 1. the chain of this program from the rectangle premise to the energy band compiles without modification (packets R26 to R56, and `almanac_band_from_rectangles`, `final_band_from_rectangles`, `final_band_from_wilson_seed` of YM-O09);
 2. the band is empty in the public Wightman theory of every vacuum sector of the November construction, under the same premise (`public_phase_band_from_rectangles`);
-3. the November existence theorem holds with an additional conditional clause for the same construction (`jointExistence_band_from_rectangles`, `jointExistence_band_from_seed`, `jointExistence_band_from_uniform_seed`).
+3. the assembly of the November existence proof, applied to any funded Wilson run, yields the existence statement together with a conditional band clause for the same construction (`realizes_with_band`; for OpenAI's run, `jointExistence_band_from_rectangles`, `jointExistence_band_from_seed`, `jointExistence_band_from_uniform_seed`);
+4. the Wilson run can be selected, by OpenAI's selection argument, with the period formula $\text{period}_i=4(M+i+1)$ retained (`constructionRunPeriod`), and for that run the seed is the only premise that remains (`jointExistence_gap_from_seed`, `jointExistence_gap_from_eventual_seed`);
+5. the band statement implies the mass gap in its conventional form, for vectors orthogonal to the vacuum, in every public Wightman theory that satisfies `W0` (`WightmanTheory.gap_of_band`, `jointExistence_mass_gap_from_seed`).
 
-The 192 declarations reported depend only on `propext`, `Classical.choice` and `Quot.sound`. [Lean files, scripts and axiom reports](../ledger/evidence/YM-O10/README.md).
+The 201 declarations reported depend only on `propext`, `Classical.choice` and `Quot.sound`. [Lean files, scripts and axiom reports](../ledger/evidence/YM-O10/README.md).
 
 **Conjectured.** The premise of these theorems, the short-side seed at one fixed physical length. Nothing in this note bears on its truth.
-
-**Not yet established for the November source.** The period formula of the Wilson family (the content of the R25 audit on the October source). Without it, the period hypothesis of the theorems below is not known to be satisfiable.
 
 ## The November statement
 
@@ -101,7 +101,7 @@ theorem public_phase_band_from_rectangles (F : YM.Spec.Final C f S) (Q : ...)
 
 ### The existence theorem with the band clause
 
-The witness of `YangMills.jointExistence` is not accessible from outside its proof, and the phase reconstruction is stored only as a `Nonempty`. A statement about "the theory of the existence theorem" must therefore be proved together with it. `ExistenceBand.lean` repeats the 76 lines of `Comparators/Existence/Solution.lean` and changes one thing: the statement proved for each requested volume sequence carries, besides the continuum limit, the conclusion (1) for the hierarchy that is returned. The Wilson family, the choice of subsequences and every field of the continuum limit are those of the original proof.
+The witness of `YangMills.jointExistence` is not accessible from outside its proof, and the phase reconstruction is stored only as a `Nonempty`. A statement about "the theory of the existence theorem" must therefore be proved together with it. The theorem `realizes_with_band` of `ExistenceBand.lean` repeats the assembly of `Comparators/Existence/Solution.lean` for an arbitrary funded Wilson run $R$ and changes one thing: the statement proved for each requested volume sequence carries, besides the continuum limit, the conclusion (1) for the hierarchy that is returned. The choice of subsequences and every field of the continuum limit are those of the original proof. Applied to `fundedRun` at penalty 1 it gives the statement for OpenAI's own run.
 
 For a hierarchy $T$, write $\mathrm{BandEmpty}(T,b)$ for the conjunction of
 
@@ -120,24 +120,49 @@ $$\kappa_a(N,p)=2\log Z(\text{short}_a)-\log Z(\text{cube})=-\log\frac{Z(\text{c
 
 where the cube has $2L\cdot\text{denominator}(N)$ sites in each direction, the box $\text{short}_a$ has half as many in direction $a$, and $Z$ is the Wilson partition function of the box at coupling $\beta(N,p)$ (`shortCost` and `logBox` of R56).
 
-Two further forms are proved.
+Two further forms are proved for the same run.
 
 - `jointExistence_band_from_seed` weakens the second hypothesis to "frequently in $k$, and then for all sufficiently fine $N$", and the first to "eventually $2\cdot2^{j_k}L$ with $j_k\to\infty$". Both must then be stated along the volumes $p\circ\text{indices}$ of the limit that the construction returns, since a property that holds only frequently does not pass to subsequences.
 - `jointExistence_band_from_rectangles` has the rectangle premise in place of the seed. It also records that `run.family` is `wilsonFamily` of the family of `fundedRun` at penalty 1, the family used by OpenAI's proof.
 
+### The period formula, and the seed as the only premise
+
+The first hypothesis of the theorem above can be met only if the family has infinitely many periods of the form $2\cdot2^jL$. The statement of `constructionRun`, from which `fundedRun` is chosen, says nothing about periods, and a term chosen from an existence statement has no provable property beyond what that statement implies. The periods are nevertheless fixed inside the selection argument: `Wait.engine` (`Pane/Divisors.lean`, identical in the two submissions) constructs the levels with $\text{period}_i=4(M+i+1)$ by definition.
+
+`period_companion.py` therefore generates, from the pinned source, copies of four declarations with one conjunct added to each statement and the corresponding component added to each proof: `Wait.engine`, `selectClockWithWindowRequest`, `selectRunWithWindowRequest` with its corollary, and `constructionRun`. The method is that of the October audit R25; in November the selection files were reorganized, and the same fragments are found in `YM/Integration/PeriodSelection`. The result is
+
+```lean
+theorem constructionRunPeriod {G : Gauge} (hG : G.Simple) {b : ℝ} (hb : 0 < b) :
+    ∃ (R : Run G) (T : Campaign R) (_W : Campaign.Pillars R T),
+      (∃ M0 : ℕ, ∀ i, (R.family.S.period i).val = 4*(M0+i+1)) ∧
+      R.family.path.levels.clock.kernel.penalty = b ∧
+      R2I.Funded (garment10 G) R T ∧ ActualRunNativeComponentRecipe.Attached R
+```
+
+and `realizes_with_band` applies to the run chosen from it. For every positive integer $L$ the lemma `dyadic_request` of R25 then supplies volume indices $p_k$ with $\text{period}(p_k)=2\cdot2^{K+k+1}L$.
+
+**Theorem (kernel-checked; `jointExistence_gap_from_eventual_seed`).** For every gauge group $g$ with simple Lie algebra there exist `free` and `run` with `run.Realizes free` such that, for every positive integer $L$: if for all sufficiently large volume indices $i$, and then for all sufficiently fine cutoffs $N$,
+
+$$\beta(N,i)\ge0\qquad\text{and}\qquad\kappa_a(N,i)\le\frac1{45}\quad\text{for each direction } a,$$
+
+then there is a strictly increasing sequence $p$ of volume indices such that $\mathrm{BandEmpty}(T,b)$ holds for the continuum limit $T$ that `run` returns for $p$ and for every $b<\log(45/44)/L$.
+
+`jointExistence_gap_from_seed` is the more explicit form: it names $K$ and $p$, states $\text{period}(p_k)=2\cdot2^{K+k+1}L$, and requires the seed only along $p$. `jointExistence_periods_band_from_rectangles` states existence, the period formula of the public family, and the rectangle clause.
+
+The run of these three theorems is the one chosen from `constructionRunPeriod`, not `fundedRun`. Both are choices from existence statements proved by the same argument. The public theorem asserts existence only, so the theorems here strengthen it as it stands: there is a construction with every property that `YangMills.jointExistence` asserts for which, in addition, the seed implies the band statement.
+
 ### What the theorem does and does not say
 
 1. **It is conditional.** The seed is the open problem of this program. The theorem transfers it to the public objects; it does not make it more plausible.
-2. **The period hypothesis may be unsatisfiable.** It requires infinitely many periods of the form $2\cdot2^{j}L$. For the October family the audit of R25 gave $\text{period}_i=4(M+i+1)$, which meets the requirement for every $L$. That audit has not been transferred to November (see below). Until it is, the theorem is not known to be nonvacuous.
-3. **The conclusion is (1), not yet the conventional statement.** With the three clauses of `W0` displayed above, (1) implies that the spectral measure is carried by $\{0\}\cup\{p_0>b\}$ and that the spectral subspace of $\{0\}$ is the line of the vacuum, hence that the energy on the orthogonal complement of the vacuum is bounded below by $b$. This last step is standard and has not been formalized here.
+2. **The period hypothesis is discharged for the companion run, not for `fundedRun`.** For the run chosen from `constructionRunPeriod` the periods are $4(M+i+1)$ and the hypothesis is met for every $L$. For `fundedRun` itself no period formula is provable, for the reason given above; the three theorems for that run keep the period hypothesis.
+3. **The conclusion in conventional form is also kernel-checked.** `GapForm.lean` proves, from the three clauses of `W0` displayed above and nothing else, that (1) implies $\mu_\psi\{p:\ p_0\le b\}=0$ for every vector $\psi$ orthogonal to the vacuum, where $\mu_\psi(S)=\langle\psi,E(S)\psi\rangle$ (`WightmanTheory.gap_of_band`). The argument: the spectrum condition removes the complement of the forward cone; the band is empty by hypothesis; a point of the cone with $p_0=0$ is the origin; and the range of $E\{0\}$ consists of translation-invariant vectors, which are multiples of the vacuum. `jointExistence_mass_gap_from_seed` states the existence theorem with this conclusion, for the theory of the limit and for every vacuum sector.
 4. **One phase reconstruction.** The clause for the vacuum sectors holds for the reconstruction `phases F Q L reconstructed` used by OpenAI's proof. The public statement asserts only that a reconstruction exists. Whether every `Reconstruction.Phases T` has the same spectral measures has not been examined; the fields `PhaseSource` tie each phase theory to the character correlations of $T$, which suggests that it does up to unitary equivalence.
 5. **The partition functions are not yet the public ones.** The lattice data in the hypotheses are public. The box partition functions are those that R37 and R56 assemble from the original slice laws, not the public `wilsonLaw`.
 6. **A gap in every sector is not uniqueness.** The theorem gives the same lower bound in every vacuum sector of every limit that satisfies the hypotheses. It does not bound the number of sectors and does not show that different volume sequences give the same limit.
 
-## What remains to be transferred
+## What remains
 
-- **The period formula.** R25 obtained $\text{period}_i=4(M+i+1)$ from a companion file that `YM-R25/generate.py` writes out of nine files of the October source. Two of them no longer exist (`Continuum.lean`, `Headlines.lean`); two were rewritten (`YM/Integration/NativePreselectedPostnumericPeriodClock.lean` and `...PeriodRun.lean`, which now import a new `YM.Integration.PeriodSelection`); and the October top-level files `Construction.lean` and `Solution.lean` have no counterpart at the same place. The audit must be redone for the November source, preferably as a proof from the properties that `constructionRun` exposes, so that it applies to `fundedRun` without a patched copy. The result needed is a statement about `run.family.period` for the family of `jointExistence_band_from_rectangles`.
-- **The conventional form of the conclusion** (item 3 above).
+- **Review.** `ExistenceBand.lean`, `ExistencePeriods.lean` and `period_companion.py` have not been read by anyone but their author. The questions for a reviewer are whether a hypothesis can be met trivially, whether a conclusion holds vacuously, and whether each replacement made by the generator changes only what it is said to change.
 - **The seed in terms of the public Wilson law** (item 5 above).
 
 ## What does not change

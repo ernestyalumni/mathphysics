@@ -20,20 +20,24 @@ import SeedForms
 # The November existence theorem with a conditional band clause
 
 `YangMills.jointExistence` of the November 4 source asserts `∃ free run, run.Realizes free`.
-The proof below is that proof (`Comparators/Existence/Solution.lean`, 76 lines) with one change:
-the statement proved for every requested sequence of volumes carries, besides the continuum limit,
-the conclusion of `public_phase_band_from_rectangles` for the record `Spec.Final` from which the
-limit is built. The Wilson family and the fields of the continuum limit are those of the original
-proof. The additional clause is conditional on the rectangle premise, respectively on the
-short-side seed; neither is proved here.
+`realizes_with_band` below is the assembly of that proof (`Comparators/Existence/Solution.lean`,
+76 lines) for an arbitrary funded Wilson run, with one change: the statement proved for every
+requested sequence of volumes carries, besides the continuum limit, the conclusion of
+`public_phase_band_from_rectangles` for the record `Spec.Final` from which the limit is built.
+The fields of the continuum limit are those of the original proof. The additional clause is
+conditional on the rectangle premise, respectively on the short-side seed; neither is proved here.
 
-Attribution. The import list and the proof body of `jointExistence_band_from_rectangles` are
-adapted from `lean/Comparators/Existence/Solution.lean` of the repository
-`yang-mills-group/OpenAI-YM-20261104` at revision `c1bb5a5566b2bad9d593980d470439f815895317`,
-released under the Apache License 2.0 (see `LICENSE` and `NOTICE` there). Changes made here: the
-statement of the theorem and of the auxiliary `each`; the last three components of the anonymous
-constructor that closes `each`, with the lines that prove the third; the final `refine` and the
-two bullets that close the theorem. Everything else in this file is new.
+The three theorems `jointExistence_band_from_*` apply the assembly to `fundedRun` at penalty 1,
+the run of the original proof.
+
+Attribution. The import list and the proof body of `realizes_with_band` are adapted from
+`lean/Comparators/Existence/Solution.lean` of the repository `yang-mills-group/OpenAI-YM-20261104`
+at revision `c1bb5a5566b2bad9d593980d470439f815895317`, released under the Apache License 2.0 (see
+`LICENSE` and `NOTICE` there). Changes made here: the run, its campaign, its pillars and the proof
+that it is funded are hypotheses instead of being obtained from `constructionRun`; the statement
+of the theorem and of the auxiliary `each`; the last three components of the anonymous constructor
+that closes `each`, with the lines that prove the third; the final `refine` and the two bullets
+that close the theorem. Everything else in this file is new.
 -/
 set_option autoImplicit false
 set_option maxRecDepth 4096
@@ -47,10 +51,6 @@ open YangMills YangMills.Wilson YM.Spec YM.OPE.Orbits YM.Nonperturbative
 
 namespace YangMills
 
-/-- The lattice family on which the November existence proof is built. -/
-def existenceFamily {g : GaugeGroup} (simple : g.IsSimple) : YM.Family g.core :=
-  (YM.Independent.fundedRun (GaugeGroup.coreSimple simple) (zero_lt_one' ℝ)).family
-
 /-- The public energy–momentum measure has no mass in the band `0 < E ≤ b`, for the Wightman
 theory of the hierarchy and for the Wightman theory of every vacuum sector of one phase
 reconstruction of it. -/
@@ -60,20 +60,23 @@ def BandEmpty {g : GaugeGroup} {C : WilsonFamily g} (T : Hierarchy C) (b : ℝ) 
     (P.phaseTheory i).2.energyMomentum.projection
       {p : Spacetime | 0 < p timeAxis ∧ p timeAxis ≤ b} = 0
 
-/-- The existence theorem with the rectangle premise. The premise refers to the lattice family
-of the proof and to an extraction order whose volumes are those of the continuum limit. -/
-theorem jointExistence_band_from_rectangles (g : GaugeGroup) (simple : g.IsSimple) :
+/-- The assembly of the November existence proof for a funded Wilson run `R`, with the rectangle
+premise attached. The premise refers to the lattice family of `R` and to an extraction order whose
+volumes are those of the continuum limit. -/
+theorem realizes_with_band {g : GaugeGroup} (simple : g.IsSimple)
+    (R : YM.PhysicalNext.Repeat.Legato.Run g.core)
+    (T : YM.PhysicalNext.Repeat.Legato.Campaign R)
+    (W : YM.PhysicalNext.Repeat.Legato.Campaign.Pillars R T)
+    (funded : YM.PhysicalNext.Repeat.Legato.R2I.Funded
+      (YM.PhysicalNext.Repeat.Daisy.Charity.RG12.garment10 g.core) R T) :
     ∃ (free : Maxwell.Reference g) (run : Wilson.Construction g),
-      run.Realizes free ∧ run.family = wilsonFamily (existenceFamily simple) ∧
+      run.Realizes free ∧ run.family = wilsonFamily R.family ∧
       ∀ (p : ℕ → ℕ) (increasing : StrictMono p), ∃ f : YM.Extraction.Order,
         f.per.choose = p ∘ (run.refine p increasing).indices ∧
-        ∀ n : ℕ, YM.Extraction.Banks.RectanglesAtScale (existenceFamily simple) f timeAxis n →
+        ∀ n : ℕ, YM.Extraction.Banks.RectanglesAtScale R.family f timeAxis n →
           ∀ b : ℝ, (44/45:ℝ) < Real.exp (-(n:ℝ)*b) →
             BandEmpty (run.refine p increasing).hierarchy b := by
   let nativeSimple := GaugeGroup.coreSimple simple
-  have one : (0 : ℝ) < 1 := by norm_num
-  let R := YM.Independent.fundedRun nativeSimple one
-  obtain ⟨_, W, _, funded, _⟩ := (YM.Independent.constructionRun nativeSimple one).choose_spec
   have broad := YM.R2IGoals.fromFunded.{0} W nativeSimple funded
   obtain ⟨points, fixed, outer⟩ := LeanPointReturns.nativeReturns R nativeSimple broad.jewel.fullMesh
   let B := maxwellReference g
@@ -127,6 +130,42 @@ theorem jointExistence_band_from_rectangles (g : GaugeGroup) (simple : g.IsSimpl
   · intro p hp
     exact (each ⟨p, hp⟩).choose_spec.2
 
+/-- From the rectangle clause of `realizes_with_band` to the seed along the volumes of the
+limit: dyadic periods and a seed that holds frequently in the volume, and then for all
+sufficiently fine cutoffs, empty the band. -/
+theorem band_of_seed_along {g : GaugeGroup} (C : YM.Family g.core)
+    (choice : (p : ℕ → ℕ) → StrictMono p → VolumeChoice (wilsonFamily C))
+    (band : ∀ (p : ℕ → ℕ) (increasing : StrictMono p), ∃ f : YM.Extraction.Order,
+      f.per.choose = p ∘ (choice p increasing).indices ∧
+      ∀ n : ℕ, YM.Extraction.Banks.RectanglesAtScale C f timeAxis n →
+        ∀ b : ℝ, (44/45:ℝ) < Real.exp (-(n:ℝ)*b) → BandEmpty (choice p increasing).hierarchy b)
+    (p : ℕ → ℕ) (increasing : StrictMono p) {L : ℕ} (hL : 0 < L)
+    (shape : YM.GraphWilson.DyadicAlong C (p ∘ (choice p increasing).indices) L)
+    (seed : YM.GraphWilson.SeedAlong C (p ∘ (choice p increasing).indices) L)
+    (b : ℝ) (hb : (44/45:ℝ) < Real.exp (-(L:ℝ)*b)) :
+    BandEmpty (choice p increasing).hierarchy b := by
+  obtain ⟨f, hf, rect⟩ := band p increasing
+  exact rect L (YM.GraphWilson.rectangles_from_seed C f timeAxis hL
+    (shape.periods hf) (seed.seed hf)) b hb
+
+/-- The lattice family on which the November existence proof is built. -/
+def existenceFamily {g : GaugeGroup} (simple : g.IsSimple) : YM.Family g.core :=
+  (YM.Independent.fundedRun (GaugeGroup.coreSimple simple) (zero_lt_one' ℝ)).family
+
+/-- The existence theorem with the rectangle premise, for the run of the original proof. -/
+theorem jointExistence_band_from_rectangles (g : GaugeGroup) (simple : g.IsSimple) :
+    ∃ (free : Maxwell.Reference g) (run : Wilson.Construction g),
+      run.Realizes free ∧ run.family = wilsonFamily (existenceFamily simple) ∧
+      ∀ (p : ℕ → ℕ) (increasing : StrictMono p), ∃ f : YM.Extraction.Order,
+        f.per.choose = p ∘ (run.refine p increasing).indices ∧
+        ∀ n : ℕ, YM.Extraction.Banks.RectanglesAtScale (existenceFamily simple) f timeAxis n →
+          ∀ b : ℝ, (44/45:ℝ) < Real.exp (-(n:ℝ)*b) →
+            BandEmpty (run.refine p increasing).hierarchy b := by
+  obtain ⟨T, W, _, funded, _⟩ :=
+    (YM.Independent.constructionRun (GaugeGroup.coreSimple simple) (zero_lt_one' ℝ)).choose_spec
+  exact realizes_with_band simple
+    (YM.Independent.fundedRun (GaugeGroup.coreSimple simple) (zero_lt_one' ℝ)) T W funded
+
 /-- The existence theorem with the short-side seed, stated with the public lattice data of the
 Wilson family. For every sequence of volumes `p`, let `v` be the volumes of the continuum limit
 that the construction returns. If the periods along `v` are eventually `2·2^j·L` with `j → ∞`,
@@ -152,13 +191,7 @@ theorem jointExistence_band_from_seed (g : GaugeGroup) (simple : g.IsSimple) :
   subst same
   refine ⟨free, ⟨_, choice⟩, real, ?_⟩
   intro p increasing L hL shape seed b hb
-  obtain ⟨f, hf, rect⟩ := band p increasing
-  have shape' : YM.GraphWilson.DyadicAlong (existenceFamily simple)
-      (p ∘ (choice p increasing).indices) L := shape
-  have seed' : YM.GraphWilson.SeedAlong (existenceFamily simple)
-      (p ∘ (choice p increasing).indices) L := seed
-  exact rect L (YM.GraphWilson.rectangles_from_seed (existenceFamily simple) f timeAxis hL
-    (shape'.periods hf) (seed'.seed hf)) b hb
+  exact band_of_seed_along (existenceFamily simple) choice band p increasing hL shape seed b hb
 
 /-- The same theorem with premises on the requested volumes only. If every period along `p` is
 `2·2^j·L`, and if for all large volumes of `p` and all fine cutoffs the short-side cost at physical
@@ -181,16 +214,12 @@ theorem jointExistence_band_from_uniform_seed (g : GaugeGroup) (simple : g.IsSim
   subst same
   refine ⟨free, ⟨_, choice⟩, real, ?_⟩
   intro p increasing L hL shape seed b hb
-  obtain ⟨f, hf, rect⟩ := band p increasing
-  have shape' : YM.GraphWilson.DyadicAlong (existenceFamily simple)
-      (p ∘ (choice p increasing).indices) L :=
-    YM.GraphWilson.DyadicAlong.of_forall increasing shape (choice p increasing).increasing
-  have seed' : YM.GraphWilson.SeedAlong (existenceFamily simple)
-      (p ∘ (choice p increasing).indices) L :=
-    YM.GraphWilson.SeedAlong.of_eventually seed (choice p increasing).increasing
-  exact rect L (YM.GraphWilson.rectangles_from_seed (existenceFamily simple) f timeAxis hL
-    (shape'.periods hf) (seed'.seed hf)) b hb
+  exact band_of_seed_along (existenceFamily simple) choice band p increasing hL
+    (YM.GraphWilson.DyadicAlong.of_forall increasing shape (choice p increasing).increasing)
+    (YM.GraphWilson.SeedAlong.of_eventually seed (choice p increasing).increasing) b hb
 
+#print axioms realizes_with_band
+#print axioms band_of_seed_along
 #print axioms jointExistence_band_from_rectangles
 #print axioms jointExistence_band_from_seed
 #print axioms jointExistence_band_from_uniform_seed

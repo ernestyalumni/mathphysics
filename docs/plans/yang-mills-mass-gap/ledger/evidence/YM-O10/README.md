@@ -1,6 +1,6 @@
 # YM-O10: the band theorem on the November source and on its public theorem
 
-This folder records the compilation of the chain from the rectangle premise to the energy band (packets R26 to R56 and the files of [YM-O09](../YM-O09/README.md)) against OpenAI's second submission, `LEAN2` at `c1bb5a5` in [SOURCES.md](../../../SOURCES.md), and three new Lean files that attach the conclusion to the public existence theorem of that submission. The mathematical content is in [the note](../../../notes/YM-O10-november-submission.md).
+This folder records the compilation of the chain from the rectangle premise to the energy band (packets R26 to R56 and the files of [YM-O09](../YM-O09/README.md)) against OpenAI's second submission, `LEAN2` at `c1bb5a5` in [SOURCES.md](../../../SOURCES.md), and the Lean files that attach the conclusion to the public existence theorem of that submission. The mathematical content is in [the note](../../../notes/YM-O10-november-submission.md).
 
 ## Files
 
@@ -8,32 +8,37 @@ This folder records the compilation of the chain from the rectangle premise to t
 |---|---|
 | `PublicBand.lean` | `public_phase_band_from_rectangles`, `public_phase_band_from_wilson_seed`: the band is empty for the public Wightman theory of every vacuum sector of `IssuedExistencePhase.VacuumReconstruction.phases`. |
 | `SeedForms.lean` | `SeedAlong`, `DyadicAlong`: the seed and the period hypothesis along a sequence of volumes, with the lemmas that carry them to an extraction order and to subsequences. |
-| `ExistenceBand.lean` | `jointExistence_band_from_rectangles`, `jointExistence_band_from_seed`, `jointExistence_band_from_uniform_seed`: the November existence theorem with a conditional band clause for the same construction. |
+| `ExistenceBand.lean` | `realizes_with_band`: the assembly of the November existence proof for an arbitrary funded Wilson run, with a conditional band clause. `jointExistence_band_from_rectangles`, `jointExistence_band_from_seed`, `jointExistence_band_from_uniform_seed`: the same for the run of the original proof. |
+| `period_companion.py` | Generates `PeriodCompanion.lean` from the pinned source: four declarations of the source with the period formula added to each statement, ending in `constructionRunPeriod`. Adapted from `YM-R25/generate.py`. The generated file is not stored here. |
+| `ExistencePeriods.lean` | `jointExistence_periods_band_from_rectangles`, `jointExistence_gap_from_seed`, `jointExistence_gap_from_eventual_seed`: existence for the run of the companion, with the period formula, and with the seed as the only premise of the band clause. |
 | `closure.sh` | Computes the import closure of a list of modules inside a source tree and the dependency level of each module, from the parsed header of every file. |
 | `closure-9997-levels.txt` | The closure of `Comparators.Existence.Solution`: 9,997 modules in 516 levels. |
 | `closure-409-levels.txt` | The closure of the eleven original modules imported by the packets, together with `YM.Spec.Closed`: 409 modules in 49 levels, all contained in the 9,997. |
-| `replay.sh`, `replay-inner.sh` | Single-pass replay: the 9,997 modules, the packet chain, the three files of YM-O09 that do not need the October top level, and the three files of this folder. |
+| `replay.sh`, `replay-inner.sh` | Single-pass replay: the 9,997 modules, the packet chain, the three files of YM-O09 that do not need the October top level, the generated companion, and the five Lean files of this folder. |
 | `port-chain.sh`, `port-final.sh` | The two passes of the first verification (409 modules and the packet chain), as run. |
-| `lean-audit.txt` | The 192 axiom reports printed by the runs described below. |
+| `GapForm.lean` | `WightmanTheory.gap_of_band`: in a public Wightman theory that satisfies `W0`, an empty band implies that the spectral measure of every vector orthogonal to the vacuum gives no mass to the energies at or below `b`. `jointExistence_mass_gap_from_seed`: the existence theorem with this conclusion. |
+| `lean-audit.txt` | The 201 axiom reports of the packet chain and of this folder, as written by `replay-inner.sh`. |
 
 ## What was run
 
-All runs used the image `ym-lean:4.32.0` without network access and with a read-only root file system. The mounted inputs were the `lean/` directory of `LEAN2` at `c1bb5a5` (read-only), the compiled Mathlib packages of the October build (read-only; the two submissions pin the same Mathlib revision `81a5d25` and the same Lean 4.32.0), this `ledger/evidence` tree (read-only), and an output folder. Every module of the November source was compiled with the options of its `lakefile.toml`, `maxHeartbeats = 0` and `maxRecDepth = 4096`.
+All runs used the image `ym-lean:4.32.0` without network access and with a read-only root file system. The mounted inputs were the `lean/` directory of `LEAN2` at `c1bb5a5` (read-only), the compiled Mathlib packages of the October build (read-only; the two submissions pin the same Mathlib revision `81a5d25` and the same Lean 4.32.0), this `ledger/evidence` tree (read-only), and an output folder. Every module of the November source, and the generated companion, was compiled with the options of the source's `lakefile.toml`, `maxHeartbeats = 0` and `maxRecDepth = 4096`.
 
 1. **First verification.** `port-chain.sh` compiled the 409 modules and the packet chain from `YM-R42/TraceWords` through `YM-R56/WilsonSeedBand` and `YM-R25/PeriodArithmetic` (178 axiom reports), and stopped at `YM-R25/DyadicFamily`, which imports the public statement of the October submission. `port-final.sh` compiled `FinalBand`, `FinalSeed` and `DyadicOrder` of YM-O09 (5 reports).
 2. **The existence closure.** All 9,997 modules of the closure of `Comparators.Existence.Solution` were compiled, level by level, reusing the 409 objects of the first verification. No module log contains an error or a use of `sorry`, and no file of the closure declares an axiom. The run was interrupted once: an earlier version of `closure.sh` recognized only imports that begin a line, eight files of the source indent an import, and one module was therefore scheduled before one of its dependencies. The corrected script yields the same 9,997 modules with two further dependency edges, and the run was continued from the objects already compiled.
-3. **The files of this folder.** `PublicBand`, `SeedForms` and `ExistenceBand` were compiled against these objects and the packet chain: 9 axiom reports, no error and no warning.
+3. **The files of this folder.** `PublicBand`, `SeedForms`, `ExistenceBand`, the generated `PeriodCompanion`, `ExistencePeriods` and `GapForm` were compiled against these objects and the packet chain: 18 axiom reports, no error and no warning.
 
 ## Outcome
 
-Each of the 192 reports lists `propext`, `Classical.choice` and `Quot.sound`, or a subset of them.
+Each of the 201 reports lists `propext`, `Classical.choice` and `Quot.sound`, or a subset of them.
 
-Not compiled against the November source: `YM-R25/DyadicFamily`, the companion file generated by `YM-R25/generate.py`, and `SeedOnFamily` and `FundedBand` of YM-O09. All four depend on the October top-level existence proof. `ExistenceBand.lean` replaces the last two: it addresses the Wilson family of the November public theorem directly. The period formula of that family (the content of the R25 audit) has not been established for the November source.
+Not compiled against the November source: `YM-R25/DyadicFamily`, the companion file generated by `YM-R25/generate.py`, and `SeedOnFamily` and `FundedBand` of YM-O09. All four depend on the October top-level existence proof. `period_companion.py`, `ExistenceBand.lean` and `ExistencePeriods.lean` take their place for the November source.
 
 ## Replay
 
-The runs above were made in several passes. A single-pass replay from an empty output folder with `replay.sh` was started on December 4, 2026; its result will be recorded here. Usage:
+The runs above were made in several passes. The single-pass replay from an empty output folder is
 
 ```
 bash replay.sh <checkout of LEAN2> <compiled Lake packages> <empty output folder>
 ```
+
+It was started on December 4, 2026; its result will be recorded here.

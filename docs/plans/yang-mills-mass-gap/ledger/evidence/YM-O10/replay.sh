@@ -18,6 +18,8 @@ bash "$here/closure.sh" "$src/lean" "$out/order" Comparators.Existence.Solution
 cmp "$out/order/levels.txt" "$here/closure-9997-levels.txt" || { echo "module order differs from the recorded one"; exit 1; }
 python3 -I -c 'import sys; from runpy import run_path; sys.stdout.write(run_path(sys.argv[1])["portable_source"]())' \
   "$evidence/YM-R42/portable.py" > "$out/src/Portable.lean"
+rm -f "$out/src/PeriodCompanion.lean"
+python3 -I "$here/period_companion.py" "$src" "$out/src/PeriodCompanion.lean"
 docker run -d --pull never --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
   --cpus "${CPUS:-8}" --memory "${MEMORY:-20g}" --memory-swap "${MEMORY:-20g}" --tmpfs /tmp:size=64m \
   --env JOBS="${JOBS:-6}" --name "$name" \

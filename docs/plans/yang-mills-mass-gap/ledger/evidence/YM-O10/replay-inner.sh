@@ -2,7 +2,8 @@
 # Runs inside the offline Lean container; started by replay.sh.
 # Stage 1: the import closure of the November existence proof, level by level (/order/levels.txt).
 # Stage 2: the packet chain from the rectangle premise to the energy band, and three files of YM-O09.
-# Stage 3: PublicBand, SeedForms and ExistenceBand of this folder.
+# Stage 3: PublicBand, SeedForms and ExistenceBand of this folder; the generated period companion
+#          (/out/src/PeriodCompanion.lean, compiled with the options of the source); ExistencePeriods, GapForm.
 # A module whose compiled object exists is skipped, so an interrupted replay can be continued.
 set -u
 exec >> /out/replay.log 2>&1
@@ -40,13 +41,14 @@ echo "=== stage 1 finished $(date -u): $passed modules"
 
 export LEAN_PATH="/out/chain:/out/lib$PK"
 build() {
-  echo "=== $1/$2"
-  if [ -f "/out/chain/$2.olean" ]; then echo "have $2"; return 0; fi
-  ( cd "$1" && nice -n 15 lean -j 1 -o "/out/chain/$2.olean.part" "$2.lean" > "/out/chain/$2.log" 2>&1 )
+  dir=$1; name=$2; shift 2
+  echo "=== $dir/$name"
+  if [ -f "/out/chain/$name.olean" ]; then echo "have $name"; return 0; fi
+  ( cd "$dir" && nice -n 15 lean -j 1 "$@" -o "/out/chain/$name.olean.part" "$name.lean" > "/out/chain/$name.log" 2>&1 )
   code=$?
-  cat "/out/chain/$2.log"
-  if [ $code -ne 0 ]; then rm -f "/out/chain/$2.olean.part"; echo "=== FAILED at $1/$2 $(date -u)"; exit 1; fi
-  mv "/out/chain/$2.olean.part" "/out/chain/$2.olean"
+  cat "/out/chain/$name.log"
+  if [ $code -ne 0 ]; then rm -f "/out/chain/$name.olean.part"; echo "=== FAILED at $dir/$name $(date -u)"; exit 1; fi
+  mv "/out/chain/$name.olean.part" "/out/chain/$name.olean"
 }
 E=/evidence
 build /out/src Portable
@@ -67,16 +69,19 @@ build $E/YM-R25 PeriodArithmetic
 for m in FinalBand FinalSeed DyadicOrder; do build $E/YM-O09 $m; done
 echo "=== stage 2 finished $(date -u)"
 for m in PublicBand SeedForms ExistenceBand; do build $E/YM-O10 $m; done
+build /out/src PeriodCompanion -D maxHeartbeats=0 -D maxRecDepth=4096
+build $E/YM-O10 ExistencePeriods
+build $E/YM-O10 GapForm
 echo "=== stage 3 finished $(date -u)"
 
 cat /out/chain/*.log | grep -E 'depends on axioms|does not depend on any axioms' | sort > /out/lean-audit.txt
 {
   echo "modules of the existence closure compiled: $(find /out/lib -name '*.olean' | wc -l)"
-  echo "errors in their logs: $(cat /out/log/*.log | grep -c 'error')"
+  echo "error messages in their logs: $(cat /out/log/*.log | grep -c ': error')"
   echo "uses of sorry in their logs: $(cat /out/log/*.log | grep -c -i 'sorry')"
   echo "axiom reports of the chain and of this folder: $(wc -l < /out/lean-audit.txt)"
   echo "of these, reports naming an axiom other than propext, Classical.choice, Quot.sound: $(sed 's/.*depends on axioms: //' /out/lean-audit.txt | grep -v 'does not depend' | tr -d '[] ' | tr ',' '\n' | grep -v -x -e propext -e Classical.choice -e Quot.sound -e '' | wc -l)"
-  echo "warnings or errors in the chain and in this folder: $(cat /out/chain/*.log | grep -c -E 'warning|error')"
+  echo "warning or error messages in the chain and in this folder: $(cat /out/chain/*.log | grep -c -E ': warning|: error')"
 } > /out/summary.txt
 cat /out/summary.txt
 echo "=== replay finished $(date -u)"
