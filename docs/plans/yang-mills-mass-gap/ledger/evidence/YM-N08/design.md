@@ -40,3 +40,22 @@ A failed prediction is reported as failed. None of these statistics bounds the s
 **Second addendum of December 3, 15:00 UTC, registered before any configuration of its cells existed and before any cell at sizes C, D or E had been read.** (a) Sizes D and E at the two finer lattices: cells D8, E8, D12, E12, indexed 16 to 19 in that order, with the couplings printed by `winding_reduce design` and the same seed rule. D8 and E8: eight chains with the $n=8$ protocol. D12 and E12: four chains, replicas 0 to 3, with the $n=12$ protocol and 2,000 measurements. (b) The $n=12$ cells B12 and C12 receive replicas 4 to 7 on the second machine, with the registered protocol, so that they have eight chains from two machines; A12 runs there as first registered, replicas 0 to 3. The owner of the second machine confirmed that its temperature is acceptable, so it returns to four chains and deviation (b) of the first addendum is withdrawn. The cutoff for the cells and replicas of this addendum is 03:30 UTC on December 4; the cutoff of the original cells stays 23:59 UTC on December 3.
 
 7. *Prediction for the second addendum.* At each of the sizes C, D and E the primary values at $n=4,6,8,12$ lie within 15% of their mean, as they did within 2% at sizes A and B for the cells read so far. Consequently the size at which the primary level stops flagging is the same at all four lattice spacings within the spacing of the sizes.
+
+**Third addendum of December 4, 2026, 18:10 UTC, registered before any configuration of its cells existed: the decay law beyond the frontier.** The registered study located the size at which the primary level stops flagging, between $x=1.61$ and 1.64. This addendum asks how the winding correlation decays at larger sizes, where a seed is not excluded: sizes F, G and H are $x=1.90$, 2.05 and 2.20, at $n=6$, 8 and 12. The size $n=4$ is omitted because its couplings would lie below the scale table. Cells, indexed 20 to 28 in this order, with couplings from the same interpolation rule (which reproduces the registered couplings of D8, D12 and E12):
+
+| cell | n | β | cell | n | β | cell | n | β |
+|---|---|---|---|---|---|---|---|---|
+| F6 | 6 | 2.3467 | G6 | 6 | 2.3235 | H6 | 6 | 2.3019 |
+| F8 | 8 | 2.4327 | G8 | 8 | 2.4108 | H8 | 8 | 2.3898 |
+| F12 | 12 | 2.5493 | G12 | 12 | 2.5275 | H12 | 12 | 2.5073 |
+
+Seeds, update schedules, burn-in, measurement counts, smearing levels and the reduction are those registered for the same $n$: eight chains at $n=6$ and 8 (16,000 and 10,000 measurements), four chains at $n=12$ (2,000 measurements, GPU). Machines: laptop CPU and GPU, desktop GPU, and a third machine (Apple silicon, CPU) for part of the $n=8$ chains; a chain is identified by its cell and replica, not by its machine. Cutoff for a registered reading: 12:00 UTC on December 5. Cells or replicas missing at the cutoff are reported as missing.
+
+Let $s=\sin(\pi r/2)$ for the primary level, the quantity that the Gaussian model identifies with the linear correlation of the winding sums. With the flux state of prediction 5, $\log s=-x^2+\text{const}$ for $x\gtrsim1.6$: the string energy on the length $2n$ times half the period $n/2$ is $x^2$ in units of the string tension, and the Lüscher term does not depend on $x$.
+
+8. *Ordering and sign.* At $n=6$ and at $n=8$: $r(E)>r(F)>r(G)>r(H)>0$ for the cell means.
+9. *Area law.* At $n=6$ and at $n=8$, the least-squares slope of $\log s$ against $x^2$ through the five sizes D, E, F, G, H (cell means, equal weights) lies in $[-1.3,-0.8]$.
+10. *Values.* The model with overlap $c^2=1$ gives $r=0.0447$, 0.0247 and 0.0131 at F, G and H (it gives 0.108 and 0.077 at D and E, where the registered study found 0.10 to 0.12 and 0.066 to 0.084). Prediction: at $n=6$ and 8 the primary means at F, G and H lie within 30% of these three values.
+11. *Scale stability.* At each of F and G the primary means at $n=6$ and $n=8$ differ by at most 25% of their mean. The $n=12$ cells are reported with their intervals and enter no prediction, because four chains of 2,000 measurements are not expected to resolve values below 0.03.
+
+As before, none of these statistics bounds the seed from above. A confirmed area law would say that the part of the purity defect carried by the center sectors falls as $e^{-x^2}$ and is below one part in a hundred from about $x=2.2$; it says nothing about the sector of zero flux.
