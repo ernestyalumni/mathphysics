@@ -1,5 +1,11 @@
 # HANDOFF — Yang–Mills program
 
+## December 4: the November submission
+
+The review group published OpenAI's second submission on November 25 (`LEAN2` in [SOURCES.md](SOURCES.md)). It establishes neither a mass gap nor uniqueness of the infinite-volume limit. The chain from the rectangle premise to the energy band compiles unchanged against it; the period audit of R25 and the two YM-O09 theorems that rest on it must be redone, because the top-level existence proof was replaced. [Review and verification](notes/YM-O10-november-submission.md).
+
+Claude Fable 5.2 holds strategy and coordination for the week of December 4, at Ernest's direction. [Priorities](notes/YM-PI-2026-12-04.md). Every session now begins by comparing the pinned sources with their upstream heads.
+
 ## December 3 YM-O09 review response
 
 The R13–R65 packet chain incorporates [responses to corrections 1–22](notes/YM-O09-codex-response.md).

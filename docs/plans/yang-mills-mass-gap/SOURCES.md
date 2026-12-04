@@ -1,14 +1,18 @@
 # Source repositories
 
-Five public repositories are the inputs of this program. They are **read-only**. Agents cite them as `<short name>@<pin>:<path>:<line>`.
+Seven public repositories are the inputs of this program. They are **read-only**. Agents cite them as `<short name>@<pin>:<path>:<line>`.
+
+The pins of `YM` and `OAIMATH` were advanced on December 4, 2026, and `LEAN2` and `SUBM` were added on the same day. Citations made at the former pins (`YM@55ba9fc`, `OAIMATH@4eaee87`) remain valid, since those commits are ancestors of the new ones; the two-dimensional O(n) papers are unchanged between the two `OAIMATH` pins.
 
 | Short name | Repository | Pin (commit) | Size | What it is |
 |---|---|---|---|---|
 | `LEAN` | https://github.com/yang-mills-group/OpenAI-YM-20261028 | `3456e5e75cf8d4cd558955a5c7638fba2d68f464` | 144 MB | OpenAI's Lean 4 proof (28 Oct 2026 submission). 9,508 files, Lean 4.32.0. |
-| `YM` | https://github.com/yang-mills-group/YM | `55ba9fc36293b3f4d52c6b1f813169a0be76ee98` | 163 MB | The review group's assessment (`docs/assessment-1.pdf`), examples, validation records. |
+| `LEAN2` | https://github.com/yang-mills-group/OpenAI-YM-20261104 | `c1bb5a5566b2bad9d593980d470439f815895317` | 397 MB | OpenAI's second submission (received by the review group on 4 Nov 2026, published 25 Nov 2026): the theorems `YangMills.jointExistence` and `YangMills.perturbativeMatching`. 37,657 Lean files, Lean 4.32.0, the same Mathlib revision as `LEAN`. See `notes/YM-O10-november-submission.md`. |
+| `YM` | https://github.com/yang-mills-group/YM | `319ecd5274241200b27bb5b143a59133fd670ea6` | 163 MB | The review group's assessment of the October submission (`docs/assessment-1.pdf`), examples, validation records, and the index of later assessments. |
+| `SUBM` | https://github.com/yang-mills-group/submissions | `923ac56b962c3981c9068f0b47ef47eb6ae3e9d7` | 28 MB (`docs` and `reviews/openai-20261104` only) | The review group's summary of the November submission (`docs/assessments/november-4-assessment.pdf`, 25 Nov 2026) and its verification records. |
 | `ARM` | https://github.com/scottnarmstrong/yang-mills-informalization | `daf1db452866dd773b17aa955d534e56196a4efc` | 94 MB | Armstrong's map: exact statement, summary, glossary, 32 unit outlines, data tables linking every declaration to a unit. |
 | `HAIRER` | https://github.com/hairer/humanise-yang-mills | `16b070a9f5ebf4c83c210d8ccffba3be2c711c48` | 196 MB | Hairer's crowd-sourced monograph and its agent coordination rules. |
-| `OAIMATH` | https://github.com/openai/math | `4eaee87548250b2682affda7d05d947c05554bae` | 3.7 GB | OpenAI's preprints. We need family 215 only: the two-dimensional O(n) papers that are the template for a mass-gap proof. |
+| `OAIMATH` | https://github.com/openai/math | `3344da59991ed94f9ba711217b29c1d760badfa6` | 3.7 GB at the former pin | OpenAI's preprints. We need family 215 only: the two-dimensional O(n) papers that are the template for a mass-gap proof. |
 
 ## Does an agent need them cloned?
 
@@ -31,7 +35,9 @@ It depends on the task. Check the packet's "Inputs" line.
 Under `REPOS = <workspace>/repos/` on the Expansion drive:
 
     REPOS/yang-mills-group/OpenAI-YM-20261028      LEAN
+    REPOS/yang-mills-group/OpenAI-YM-20261104      LEAN2
     REPOS/yang-mills-group/YM                      YM
+    REPOS/yang-mills-group/submissions             SUBM
     REPOS/scottnarmstrong/yang-mills-informalization   ARM
     REPOS/hairer/humanise-yang-mills               HAIRER
     REPOS/openai/math                              OAIMATH
