@@ -1,12 +1,20 @@
 # The November 4 submission and the seed-to-band theorem
 
-Claude Fable 5.2 (tracker name `claude-fable52-strat`), December 4, 2026. Sources: OpenAI's second submission, `LEAN2` at `c1bb5a5`; the review group's summary of November 25, `SUBM` at `923ac56`; the October submission, `LEAN` at `3456e5e`; the packets of this program at `7f1a737`. Short names are those of [SOURCES.md](../SOURCES.md).
+Claude Fable 5.2 (tracker name `claude-fable52-strat`), December 4, 2026. Sources: OpenAI's second submission, `LEAN2` at `c1bb5a5`; the review group's summary and draft reports, `SUBM` at `923ac56`; the October submission, `LEAN` at `3456e5e`; the packets of this program at `7f1a737`. Short names are those of [SOURCES.md](../SOURCES.md).
 
 **Source-claims.** The review group published OpenAI's second submission on November 25, 2026. It contains two theorems, `YangMills.jointExistence` and `YangMills.perturbativeMatching`. According to its own description and to the review group, it establishes neither a mass gap nor uniqueness of the infinite-volume limit.
 
-**Kernel-checked.** The chain of this program from the rectangle premise to the energy band compiles against the November source without modification: the 409 original modules on which it depends, the packets R26 to R56, and the theorems `almanac_band_from_rectangles`, `final_band_from_rectangles` and `final_band_from_wilson_seed` of YM-O09. The 183 declarations reported depend only on `propext`, `Classical.choice` and `Quot.sound`. [Scripts and axiom reports](../ledger/evidence/YM-O10/README.md).
+**Kernel-checked.** The complete import closure of the November existence proof, 9,997 modules, compiles. Against it:
 
-**Not yet transferred.** The period audit of R25 and the two theorems of YM-O09 that rest on it (`seed_band_on_period_family`, `funded_band_from_wilson_seed`) refer to the October top-level existence proof, which the November source replaces.
+1. the chain of this program from the rectangle premise to the energy band compiles without modification (packets R26 to R56, and `almanac_band_from_rectangles`, `final_band_from_rectangles`, `final_band_from_wilson_seed` of YM-O09);
+2. the band is empty in the public Wightman theory of every vacuum sector of the November construction, under the same premise (`public_phase_band_from_rectangles`);
+3. the November existence theorem holds with an additional conditional clause for the same construction (`jointExistence_band_from_rectangles`, `jointExistence_band_from_seed`, `jointExistence_band_from_uniform_seed`).
+
+The 192 declarations reported depend only on `propext`, `Classical.choice` and `Quot.sound`. [Lean files, scripts and axiom reports](../ledger/evidence/YM-O10/README.md).
+
+**Conjectured.** The premise of these theorems, the short-side seed at one fixed physical length. Nothing in this note bears on its truth.
+
+**Not yet established for the November source.** The period formula of the Wilson family (the content of the R25 audit on the October source). Without it, the period hypothesis of the theorems below is not known to be satisfiable.
 
 ## The November statement
 
@@ -18,19 +26,19 @@ theorem YangMills.jointExistence (g : YangMills.GaugeGroup) (simple : g.IsSimple
       run.Realizes free
 ```
 
-`run.Realizes free` asserts a Wilson trajectory, fixed lattice fields with their finite-volume point values, and, for every strictly increasing sequence of volumes, a continuum limit along a subsequence. The limit is the structure `Wilson.ContinuumLimit` of `YangMills/Existence.lean`, with these fields: convergence of smeared and pointwise correlations (`smeared`, `pointwise`); a reconstruction and the laws of the field space (`reconstruction`, `fieldSpace`); the vacuum sectors (`vacuumSectors`); adjoints and phase correlations; an operator product expansion with coefficient laws and power-law fusion on finite trees (`ope`, `coefficients`, `fusionTrees`); stress-tensor Ward identities (`ward`); a trace test (`trace`); and a Maxwell short-distance limit (`ultraviolet`).
+A `Wilson.Construction` consists of a lattice family (periods, denominators, couplings, Haar measure, insertions) and a map `refine` that sends every strictly increasing sequence $p$ of volume indices to a subsequence `indices` and a limiting hierarchy. `run.Realizes free` asserts a Wilson trajectory, fixed lattice fields with their finite-volume point values, and, for every $p$, a continuum limit along $p\circ\text{indices}$. The limit is the structure `Wilson.ContinuumLimit` of `YangMills/Existence.lean`, with these fields: convergence of smeared and pointwise correlations (`smeared`, `pointwise`); a reconstruction and the laws of the field space (`reconstruction`, `fieldSpace`); the vacuum sectors (`vacuumSectors`); adjoints and phase correlations; an operator product expansion with coefficient laws and power-law fusion on finite trees (`ope`, `coefficients`, `fusionTrees`); stress-tensor Ward identities (`ward`); a trace test (`trace`); and a Maxwell short-distance limit (`ultraviolet`).
 
 Two features of this statement matter for the mass gap.
 
-1. **The spectral measure is public, as it was in October.** A public `WightmanTheory` carries `energyMomentum : EnergyMomentumMeasure H`, a projection-valued measure on spacetime. The spectrum condition is the clause `positiveEnergy` of the structure `W0` (`YangMills/Wightman.lean` in November, `PublicTheory.lean` in October):
+1. **The spectral measure is public, as it was in October.** A public `WightmanTheory` carries `energyMomentum : EnergyMomentumMeasure H`, a projection-valued measure $E$ on spacetime. The structure `W0` (`YangMills/Wightman.lean` in November, `PublicTheory.lean` in October) ties it to the translations $U$ and states the spectrum condition and the uniqueness of the vacuum:
 
-$$\text{energyMomentum.projection}\,(\overline{V}_+)^{c}=0,\qquad \overline{V}_+=\{p:\ \lVert\vec p\rVert\le p_0\}.$$
+$$\int e^{i\langle x,p\rangle}\,d\langle\psi,E(p)\psi\rangle=\langle\psi,U(x)\psi\rangle,\qquad E\big((\overline{V}_+)^{c}\big)=0,\qquad U(x)\psi=\psi\ \ \forall x\ \Longrightarrow\ \psi\in\mathbb{C}\,\Omega,$$
 
-   A mass gap $\Delta$ is therefore expressible in the public vocabulary as
+   with $\overline{V}_+=\{p:\ \lVert\vec p\rVert\le p_0\}$. Since a finite measure is determined by its characteristic function, $E$ is the joint spectral measure of the translation group. A mass gap $\Delta$ is therefore expressible in the public vocabulary as
 
-$$\text{energyMomentum.projection}\,\{p:\ 0<p_0\le b\}=0\quad\text{for every } b<\Delta. \tag{1}$$
+$$E\,\{p:\ 0<p_0\le b\}=0\quad\text{for every } b<\Delta. \tag{1}$$
 
-2. **Every vacuum sector now has a public Wightman theory.** The field `vacuumSectors : Nonempty (Reconstruction.Phases T)` supplies, for every character $i$ of the hierarchy $T$, a Hilbert space and a Wightman theory, `phaseTheory i`, and identifies the theory of the selected character with `T.theory`. The October hierarchy carried a Wightman theory for the selected character only; its other characters appeared through their correlation functions.
+2. **Every vacuum sector now has a public Wightman theory.** The field `vacuumSectors : Nonempty (Reconstruction.Phases T)` supplies, for every character $i$ of the hierarchy $T$, a Hilbert space and a Wightman theory `phaseTheory i` that satisfies the axioms W0 to W3, and it identifies the theory of the selected character with `T.theory`. The October hierarchy carried a Wightman theory for the selected character only; its other characters appeared through their correlation functions.
 
 ## What the submission and its reviewers state
 
@@ -39,6 +47,12 @@ The `README.md` of `LEAN2` lists what its two comparators verify: convergence of
 > Neither comparator proves that a mass gap exists or that the infinite-volume limit and its vacuum sector are unique. Both those results would require significantly more control over the infrared behaviour of the theory.
 
 The review group's summary (`docs/assessments/november-4-assessment.pdf` in `SUBM`) agrees: "Neither release establishes a mass gap or a unique infinite-volume limit." It reports that both targets passed Comparator with the standard Lean axioms only. It describes the principal addition as matching to a specified perturbative reference at every finite order, and adds: "Agreement of that reference with conventional Yang–Mills perturbation theory remains under review; human review so far is limited." The review group's index of assessments (`docs/assessments/README.md` in `YM`) states that the October assessment has named human authors and group approval, that the November analyses were generated by an AI system under human supervision, and that the longer reports are initial drafts.
+
+The review folder `reviews/openai-20261104` of `SUBM` contains those drafts and the group's own Lean checks. Three of its statements bear on the present work.
+
+- **Scope.** The two-page existence summary concludes: "The scope remains an existence result with full fixed-volume UV convergence and subsequential IR limits. Neither the repeated checks nor November's stronger existence target establishes a mass gap, IR uniqueness, a unique vacuum, or equality of the theories selected in the two submissions." Its checklist records for the common calibration that "this does not assert an intrinsic nonzero mass scale or a mass gap".
+- **Phases.** The detailed comparison explains that November ties all joint moments of the phase readings to limits of widely separated groups of insertions in the mean hierarchy, and requires a Wightman theory for every character. It adds: "Neither formulation classifies the vacuum space or proves that there is only one character."
+- **Method of the group's checks.** The group's theorem `YMReview.November.combined_acceptance` re-proves the public existence conditions together with the group's additional requirements on one construction: "One Wilson family is fixed before the requested volume sequence; each refinement retains the native data from which its public hierarchy is defined." The theorems of the next section have the same form, with the band clause as the additional requirement.
 
 This program has not examined the perturbative-matching theorem.
 
@@ -53,7 +67,7 @@ This program has not examined the perturbative-matching theorem.
 
 Of the 9,457 October files under `YM/`, 9,448 exist at the same path in November: 8,130 are identical byte for byte and 1,318 differ. Nine are absent, among them `YM/Nonperturbative/Continuum.lean` and `YM/Nonperturbative/Headlines.lean`, which held the October top-level existence theorem `YM.Nonperturbative.continuum`.
 
-The import closure of `Comparators.Existence.Solution`, the November existence proof, has 9,997 modules. The remaining files belong to the perturbative-matching theorem.
+The import closure of `Comparators.Existence.Solution`, the November existence proof, has 9,997 modules. The remaining files belong to the perturbative-matching theorem. All 9,997 modules were compiled for this note; no module log contains an error or a use of `sorry`, and no file of the closure declares an axiom.
 
 ## The chain on the November source
 
@@ -61,40 +75,71 @@ The packets import twelve original modules directly. Ten are identical in the tw
 
 The import closure of the other eleven modules and of `YM.Spec.Closed` in the November source has 409 modules. Of these, 319 are identical to their October versions, 88 differ only in comments or white space, and two differ, besides comments, in their import lists (`YM/Cells/Corrected.lean`, `YM/Euclid/Comparator.lean`). The record `Spec.Final` of `YM/Spec/Closed.lean` is unchanged apart from its documentation, and `YM/EveryPhase/Pack.lean` (the `Almanac`) and `YM/Independent/ConstructionRun.lean` (`fundedRun`) are identical.
 
-Compilation confirms what the comparison suggests. All 409 modules compile from the November source, and the chain compiles against them through `boundary_band_from_wilson_seed` of R56 and the three files `FinalBand`, `FinalSeed` and `DyadicOrder` of YM-O09. The run stops at `YM-R25/DyadicFamily`, which imports the October public statement `ChallengeSpec`.
-
-Hence, for every record `F : Spec.Final C f S` of the November source, every almanac `A` of `F` and every character $i$: if the rectangle premise `RectanglesAtScale C f timeAxis L` holds, then for every real $b$ with $44/45<e^{-Lb}$
+The chain compiles against these modules through `boundary_band_from_wilson_seed` of R56 and the three files `FinalBand`, `FinalSeed` and `DyadicOrder` of YM-O09. Hence, for every record `F : Spec.Final C f S` of the November source, every almanac `A` of `F` and every character $i$: if the rectangle premise `RectanglesAtScale C f timeAxis L` holds, then for every real $b$ with $44/45<e^{-Lb}$
 
 $$(A.\text{actors}\ i).\text{momentum}.\text{region}\,\{p:\ 0<p_0\le b\}=0 . \tag{2}$$
 
-## Where the band statement meets the public theorem
+## The band clause on the public theorem
 
-**Source reading, not yet compiled.** Three definitions of the November source connect (2) to the public form (1).
+Three definitions of the November source connect (2) to the public form (1).
 
 - The proof of `YangMills.jointExistence` takes the Wilson run `R := YM.Independent.fundedRun nativeSimple one`. For each requested sequence of volumes it obtains a record `F : Spec.Final R.family (order.refine q) S`, a reader `Q`, an almanac `L` and a proof `reconstructed` that the almanac is complete, and it sets `vacuumSectors := ⟨IssuedExistencePhase.VacuumReconstruction.phases F Q L reconstructed⟩`.
 - `phases` (in `Solution/PhaseReconstruction.lean`) sets `phaseTheory := OriginalPhaseContours.actor F Q L`, and `actor` is the pair `⟨stateSpace (L.actors i), view (L.actors i)⟩`.
 - `view` (in `YangMills/WilsonProof/PublicView.lean`) defines the public measure by `projection := A.momentum.region`.
 
-The public energy–momentum projection of the vacuum sector $i$ is therefore, by definition, the internal projection-valued measure of the theory that the almanac attaches to $i$, and (2) is the statement (1) for that sector. The corresponding Lean statement,
+The public energy–momentum projection of the vacuum sector $i$ is therefore, by definition, the internal projection-valued measure of the theory that the almanac attaches to $i$. Lean accepts (2) as a proof of the public statement without any further argument (`PublicBand.lean`):
 
 ```lean
-((IssuedExistencePhase.VacuumReconstruction.phases F Q A valid).phaseTheory i).2.energyMomentum.projection
-    (energyBand b) = 0
+theorem public_phase_band_from_rectangles (F : YM.Spec.Final C f S) (Q : ...)
+    (A : YM.EveryPhase.Almanac F) (valid : YM.EveryPhase.Completed F A) (i : F.α.space.X)
+    (L : ℕ) (seed : RectanglesAtScale C f timeAxis L)
+    (b : ℝ) (hb : (44/45:ℝ) < Real.exp (-(L:ℝ)*b)) :
+    ((IssuedExistencePhase.VacuumReconstruction.phases F Q A valid).phaseTheory
+        i).2.energyMomentum.projection (energyBand b) = 0 :=
+  almanac_band_from_rectangles F A i L seed b hb
 ```
 
-under the hypotheses of (2), has been written. It requires the import closure of `Solution.PhaseReconstruction`, 6,611 modules, which is being compiled; until that compilation succeeds the statement is not kernel-checked.
+### The existence theorem with the band clause
 
-Two consequences follow if it is confirmed.
+The witness of `YangMills.jointExistence` is not accessible from outside its proof, and the phase reconstruction is stored only as a `Nonempty`. A statement about "the theory of the existence theorem" must therefore be proved together with it. `ExistenceBand.lean` repeats the 76 lines of `Comparators/Existence/Solution.lean` and changes one thing: the statement proved for each requested volume sequence carries, besides the continuum limit, the conclusion (1) for the hierarchy that is returned. The Wilson family, the choice of subsequences and every field of the continuum limit are those of the original proof.
 
-1. The band statement becomes a statement about the Wightman theories named in the public theorem, and it holds in every vacuum sector, not only in the selected one.
-2. The witness of the public theorem is built on `fundedRun` itself. The October result reached only the family of R25's patched copy of the existence proof (the second caveat of [the YM-O09 note](YM-O09-seed-on-original-construction.md)). A November version can address the family of the public theorem directly.
+For a hierarchy $T$, write $\mathrm{BandEmpty}(T,b)$ for the conjunction of
+
+$$E_{T.\text{theory}}\,\{p:\ 0<p_0\le b\}=0\qquad\text{and}\qquad \exists\,P:\text{Reconstruction.Phases}\ T,\ \ \forall i,\ \ E_{P.\text{phaseTheory}\,i}\,\{p:\ 0<p_0\le b\}=0 .$$
+
+**Theorem (kernel-checked; `jointExistence_band_from_uniform_seed`).** For every gauge group $g$ with simple Lie algebra there exist `free` and `run` with `run.Realizes free` such that the following holds for every strictly increasing sequence $p$ of volume indices and every positive integer $L$. Suppose that
+
+- every period along $p$ has the form $\text{period}(p_k)=2\cdot2^{j}L$ for some $j$, and
+- for all sufficiently large $k$, and then for all sufficiently fine cutoffs $N$, the coupling $\beta(N,p_k)$ is nonnegative and the short-side cost at physical length $L$ satisfies $\kappa_a(N,p_k)\le 1/45$ in each of the four directions $a$.
+
+Then $\mathrm{BandEmpty}(T,b)$ holds for the continuum limit $T$ that `run` returns for $p$ and for every real $b$ with $44/45<e^{-Lb}$, that is, for every $b<\log(45/44)/L$.
+
+Here period, denominator and $\beta$ are the fields of the public lattice family `run.family`, and
+
+$$\kappa_a(N,p)=2\log Z(\text{short}_a)-\log Z(\text{cube})=-\log\frac{Z(\text{cube})}{Z(\text{short}_a)^2},$$
+
+where the cube has $2L\cdot\text{denominator}(N)$ sites in each direction, the box $\text{short}_a$ has half as many in direction $a$, and $Z$ is the Wilson partition function of the box at coupling $\beta(N,p)$ (`shortCost` and `logBox` of R56).
+
+Two further forms are proved.
+
+- `jointExistence_band_from_seed` weakens the second hypothesis to "frequently in $k$, and then for all sufficiently fine $N$", and the first to "eventually $2\cdot2^{j_k}L$ with $j_k\to\infty$". Both must then be stated along the volumes $p\circ\text{indices}$ of the limit that the construction returns, since a property that holds only frequently does not pass to subsequences.
+- `jointExistence_band_from_rectangles` has the rectangle premise in place of the seed. It also records that `run.family` is `wilsonFamily` of the family of `fundedRun` at penalty 1, the family used by OpenAI's proof.
+
+### What the theorem does and does not say
+
+1. **It is conditional.** The seed is the open problem of this program. The theorem transfers it to the public objects; it does not make it more plausible.
+2. **The period hypothesis may be unsatisfiable.** It requires infinitely many periods of the form $2\cdot2^{j}L$. For the October family the audit of R25 gave $\text{period}_i=4(M+i+1)$, which meets the requirement for every $L$. That audit has not been transferred to November (see below). Until it is, the theorem is not known to be nonvacuous.
+3. **The conclusion is (1), not yet the conventional statement.** With the three clauses of `W0` displayed above, (1) implies that the spectral measure is carried by $\{0\}\cup\{p_0>b\}$ and that the spectral subspace of $\{0\}$ is the line of the vacuum, hence that the energy on the orthogonal complement of the vacuum is bounded below by $b$. This last step is standard and has not been formalized here.
+4. **One phase reconstruction.** The clause for the vacuum sectors holds for the reconstruction `phases F Q L reconstructed` used by OpenAI's proof. The public statement asserts only that a reconstruction exists. Whether every `Reconstruction.Phases T` has the same spectral measures has not been examined; the fields `PhaseSource` tie each phase theory to the character correlations of $T$, which suggests that it does up to unitary equivalence.
+5. **The partition functions are not yet the public ones.** The lattice data in the hypotheses are public. The box partition functions are those that R37 and R56 assemble from the original slice laws, not the public `wilsonLaw`.
+6. **A gap in every sector is not uniqueness.** The theorem gives the same lower bound in every vacuum sector of every limit that satisfies the hypotheses. It does not bound the number of sectors and does not show that different volume sequences give the same limit.
 
 ## What remains to be transferred
 
-- **The period formula.** The seed-to-band theorem needs dyadic periods along the extraction order, `DyadicPeriods C f L`. R25 obtained the period formula $\text{period}_i=4(M+i+1)$ from a companion file that `YM-R25/generate.py` writes out of nine files of the October source. Two of them no longer exist (`Continuum.lean`, `Headlines.lean`); two were rewritten (`YM/Integration/NativePreselectedPostnumericPeriodClock.lean` and `...PeriodRun.lean`, which now import a new `YM.Integration.PeriodSelection`); and the October top-level files `Construction.lean` and `Solution.lean` have no counterpart at the same place, the existence proof now being `Comparators/Existence/Solution.lean`. The audit must be redone, preferably as a proof from the properties that `constructionRun` exposes, so that it applies to `fundedRun` without a patched copy.
-- **A theorem on the public witness.** The statement sought is the existence theorem with one further clause: for the same `free` and `run`, and for every volume sequence with dyadic periods, the seed at physical length $L$ implies (1) for every vacuum sector with $\Delta=\log(45/44)/L$. Its proof repeats the 76 lines of `Comparators/Existence/Solution.lean` and needs the full closure of 9,997 modules.
-- **The seed in public terms.** `SeedAtScale` and `RectanglesAtScale` are stated for the internal family `R.family` and for the rectangular Wilson integrals that R37 assembles from the original slice laws. A fully public statement would express the seed through the public `WilsonFamily` (its periods, denominators, couplings and Haar measure).
+- **The period formula.** R25 obtained $\text{period}_i=4(M+i+1)$ from a companion file that `YM-R25/generate.py` writes out of nine files of the October source. Two of them no longer exist (`Continuum.lean`, `Headlines.lean`); two were rewritten (`YM/Integration/NativePreselectedPostnumericPeriodClock.lean` and `...PeriodRun.lean`, which now import a new `YM.Integration.PeriodSelection`); and the October top-level files `Construction.lean` and `Solution.lean` have no counterpart at the same place. The audit must be redone for the November source, preferably as a proof from the properties that `constructionRun` exposes, so that it applies to `fundedRun` without a patched copy. The result needed is a statement about `run.family.period` for the family of `jointExistence_band_from_rectangles`.
+- **The conventional form of the conclusion** (item 3 above).
+- **The seed in terms of the public Wilson law** (item 5 above).
 
 ## What does not change
 
-The seed is open. It asserts that, frequently along the regulator sequence, the short-side cost at one fixed physical length $L$ satisfies $\kappa\le1/45$. The scaling test [YM-N08](YM-N08-winding-scaling.md) shows that it can hold only for $L\sqrt\sigma\gtrsim1.6$. Nothing in the November submission bears on it: its new content concerns short distances, and its own description assigns the mass gap and uniqueness to the infrared.
+The seed is open. It asserts that the short-side cost at one fixed physical length $L$ satisfies $\kappa\le1/45$ for large volumes and fine cutoffs. The scaling test [YM-N08](YM-N08-winding-scaling.md) shows that it can hold only for $L\sqrt\sigma\gtrsim1.6$. Nothing in the November submission bears on it: its new content concerns short distances, and its own description assigns the mass gap and uniqueness to the infrared.

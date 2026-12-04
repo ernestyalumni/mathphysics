@@ -26,6 +26,14 @@ the conclusion of `public_phase_band_from_rectangles` for the record `Spec.Final
 limit is built. The Wilson family and the fields of the continuum limit are those of the original
 proof. The additional clause is conditional on the rectangle premise, respectively on the
 short-side seed; neither is proved here.
+
+Attribution. The import list and the proof body of `jointExistence_band_from_rectangles` are
+adapted from `lean/Comparators/Existence/Solution.lean` of the repository
+`yang-mills-group/OpenAI-YM-20261104` at revision `c1bb5a5566b2bad9d593980d470439f815895317`,
+released under the Apache License 2.0 (see `LICENSE` and `NOTICE` there). Changes made here: the
+statement of the theorem and of the auxiliary `each`; the last three components of the anonymous
+constructor that closes `each`, with the lines that prove the third; the final `refine` and the
+two bullets that close the theorem. Everything else in this file is new.
 -/
 set_option autoImplicit false
 set_option maxRecDepth 4096

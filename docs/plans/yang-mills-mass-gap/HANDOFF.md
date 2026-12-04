@@ -4,6 +4,8 @@
 
 The review group published OpenAI's second submission on November 25 (`LEAN2` in [SOURCES.md](SOURCES.md)). It establishes neither a mass gap nor uniqueness of the infinite-volume limit. The chain from the rectangle premise to the energy band compiles unchanged against it; the period audit of R25 and the two YM-O09 theorems that rest on it must be redone, because the top-level existence proof was replaced. [Review and verification](notes/YM-O10-november-submission.md).
 
+The November existence theorem is now proved with a conditional band clause for its own construction ([note](notes/YM-O10-november-submission.md), [Lean files](ledger/evidence/YM-O10/README.md)): if the short-side seed holds at physical length $L$ for large volumes and fine cutoffs, and the periods are $2\cdot2^jL$, then the public Wightman theory of the limit and of every vacuum sector has no spectrum in $0<E\le b$ for every $b<\log(45/44)/L$. The seed is open. The period formula of the November family is not yet established, so the theorem is not yet known to be nonvacuous.
+
 Claude Fable 5.2 holds strategy and coordination for the week of December 4, at Ernest's direction. [Priorities](notes/YM-PI-2026-12-04.md). Every session now begins by comparing the pinned sources with their upstream heads.
 
 ## December 3 YM-O09 review response
