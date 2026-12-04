@@ -1,0 +1,281 @@
+threshold 0.122; a flag needs the whole 95% Student interval above it
+
+cell A4: n=4 beta=2.3750 size=1.1547; chains found 8 complete 8
+  level   0: r = 0.148873  axes 0.148063 0.148006 0.150550  linear 0.225002  pairs 640000 ties 0
+             SE 0.001206  95% [0.146021, 0.151725]  hot-cold -0.005129  flag true  below false
+             chains 0.148117 0.152833 0.145300 0.149767 0.143967 0.154017 0.147850 0.149133
+             coarse purity (unregistered): chain mean 0.967146 SE 0.000522 upper 95% 0.968381; pooled 0.967203, -log pooled 0.033347; seed line 0.978023
+  level   4: r = 0.387529  axes 0.389175 0.383250 0.390163  linear 0.550167  pairs 640000 ties 0
+             SE 0.001583  95% [0.383786, 0.391272]  hot-cold -0.004242  flag true  below false
+             chains 0.387683 0.393433 0.388533 0.393817 0.382517 0.388067 0.382900 0.383283
+             coarse purity (unregistered): chain mean 0.792854 SE 0.001532 upper 95% 0.796477; pooled 0.792964, -log pooled 0.231978; seed line 0.978023
+  level   8: r = 0.419885  axes 0.422137 0.415006 0.422512  linear 0.589686  pairs 640000 ties 0
+             SE 0.001308  95% [0.416794, 0.422977]  hot-cold -0.001962  flag true  below false
+             chains 0.421683 0.423733 0.422783 0.424500 0.415467 0.417100 0.415683 0.418133
+             coarse purity (unregistered): chain mean 0.760458 SE 0.001374 upper 95% 0.763708; pooled 0.760581, -log pooled 0.273673; seed line 0.978023
+
+cell A6: n=6 beta=2.4934 size=1.1547; chains found 8 complete 8
+  level   0: r = 0.051319  axes 0.052104 0.049953 0.051901  linear 0.077257  pairs 768000 ties 0
+             SE 0.000912  95% [0.049163, 0.053476]  hot-cold +0.001097  flag false  below true
+             chains 0.054042 0.052125 0.047653 0.047153 0.053597 0.052639 0.052181 0.051167
+             coarse purity (unregistered): chain mean 0.995983 SE 0.000134 upper 95% 0.996299; pooled 0.996054, -log pooled 0.003954; seed line 0.978023
+  level   9: r = 0.375247  axes 0.369474 0.378005 0.378260  linear 0.530013  pairs 768000 ties 0
+             SE 0.002119  95% [0.370236, 0.380257]  hot-cold +0.004236  flag true  below false
+             chains 0.377278 0.375833 0.368542 0.365486 0.383444 0.372875 0.380194 0.378319
+             coarse purity (unregistered): chain mean 0.804776 SE 0.002009 upper 95% 0.809527; pooled 0.804969, -log pooled 0.216951; seed line 0.978023
+  level  18: r = 0.411913  axes 0.406422 0.413990 0.415328  linear 0.577164  pairs 768000 ties 0
+             SE 0.002040  95% [0.407089, 0.416738]  hot-cold +0.003757  flag true  below false
+             chains 0.415319 0.413250 0.403722 0.404125 0.419861 0.409222 0.416264 0.413542
+             coarse purity (unregistered): chain mean 0.768393 SE 0.002059 upper 95% 0.773262; pooled 0.768606, -log pooled 0.263176; seed line 0.978023
+
+cell A8: n=8 beta=2.5757 size=1.1547; chains found 8 complete 8
+  level   0: r = 0.014256  axes 0.013719 0.013900 0.015150  linear 0.021302  pairs 640000 ties 0
+             SE 0.000876  95% [0.012184, 0.016328]  hot-cold +0.003313  flag false  below true
+             chains 0.016117 0.014850 0.014967 0.012833 0.014400 0.009850 0.018167 0.012867
+             coarse purity (unregistered): chain mean 0.999581 SE 0.000036 upper 95% 0.999666; pooled 0.999690, -log pooled 0.000310; seed line 0.978023
+  level  16: r = 0.361971  axes 0.373800 0.352300 0.359813  linear 0.514267  pairs 640000 ties 0
+             SE 0.003951  95% [0.352628, 0.371314]  hot-cold -0.002425  flag true  below false
+             chains 0.369150 0.373300 0.348183 0.341967 0.365200 0.368633 0.360500 0.368833
+             coarse purity (unregistered): chain mean 0.817001 SE 0.003708 upper 95% 0.825770; pooled 0.817470, -log pooled 0.201541; seed line 0.978023
+  level  32: r = 0.401171  axes 0.414881 0.391619 0.397012  linear 0.564861  pairs 640000 ties 0
+             SE 0.003860  95% [0.392044, 0.410297]  hot-cold -0.006367  flag true  below false
+             chains 0.406233 0.413167 0.384717 0.385317 0.401383 0.408350 0.399617 0.410583
+             coarse purity (unregistered): chain mean 0.779014 SE 0.003927 upper 95% 0.788299; pooled 0.779565, -log pooled 0.249019; seed line 0.978023
+
+cell A12: n=12 beta=2.7157 size=1.1547; chains found 4 complete 4
+  level   0: r = 0.003625  axes 0.000292 0.007292 0.003292  linear 0.001045  pairs 96000 ties 0
+             SE 0.002811  95% [-0.005322, 0.012572]  hot-cold +0.000472  flag false  below true
+             chains -0.002667 0.005556 0.010389 0.001222
+             coarse purity (unregistered): chain mean 0.999760 SE 0.000032 upper 95% 0.999863; pooled 0.999943, -log pooled 0.000057; seed line 0.978023
+  level  36: r = 0.378097  axes 0.383208 0.366250 0.384833  linear 0.540348  pairs 96000 ties 0
+             SE 0.011121  95% [0.342704, 0.413491]  hot-cold -0.028194  flag true  below false
+             chains 0.356111 0.375389 0.371889 0.409000
+             coarse purity (unregistered): chain mean 0.800126 SE 0.010366 upper 95% 0.833115; pooled 0.801463, -log pooled 0.221316; seed line 0.978023
+  level  72: r = 0.418125  axes 0.421583 0.401375 0.431417  linear 0.595157  pairs 96000 ties 0
+             SE 0.011244  95% [0.382342, 0.453908]  hot-cold -0.026361  flag true  below false
+             chains 0.396111 0.413056 0.413778 0.449556
+             coarse purity (unregistered): chain mean 0.760050 SE 0.011285 upper 95% 0.795964; pooled 0.761317, -log pooled 0.272705; seed line 0.978023
+
+cell B4: n=4 beta=2.3273 size=1.3500; chains found 8 complete 8
+  level   0: r = 0.085229  axes 0.088731 0.082881 0.084075  linear 0.131728  pairs 640000 ties 0
+             SE 0.001408  95% [0.081900, 0.088559]  hot-cold -0.001175  flag false  below true
+             chains 0.088967 0.087033 0.080817 0.080300 0.088000 0.089917 0.080783 0.086017
+             coarse purity (unregistered): chain mean 0.989039 SE 0.000354 upper 95% 0.989875; pooled 0.989128, -log pooled 0.010932; seed line 0.978023
+  level   4: r = 0.268840  axes 0.269094 0.271356 0.266069  linear 0.404022  pairs 640000 ties 0
+             SE 0.001516  95% [0.265255, 0.272424]  hot-cold -0.003171  flag true  below false
+             chains 0.271983 0.270200 0.265800 0.266933 0.267167 0.267050 0.264067 0.277517
+             coarse purity (unregistered): chain mean 0.896179 SE 0.001169 upper 95% 0.898943; pooled 0.896315, -log pooled 0.109463; seed line 0.978023
+  level   8: r = 0.294854  axes 0.297056 0.295175 0.292331  linear 0.437063  pairs 640000 ties 0
+             SE 0.001623  95% [0.291016, 0.298692]  hot-cold -0.004342  flag true  below false
+             chains 0.298800 0.298183 0.295133 0.294600 0.288283 0.294367 0.288517 0.300950
+             coarse purity (unregistered): chain mean 0.876357 SE 0.001292 upper 95% 0.879411; pooled 0.876489, -log pooled 0.131831; seed line 0.978023
+
+cell B6: n=6 beta=2.4483 size=1.3500; chains found 8 complete 8
+  level   0: r = 0.027234  axes 0.025880 0.026609 0.029214  linear 0.039342  pairs 768000 ties 0
+             SE 0.000711  95% [0.025554, 0.028915]  hot-cold -0.001927  flag false  below true
+             chains 0.025375 0.028431 0.029111 0.029500 0.026917 0.026444 0.023681 0.028417
+             coarse purity (unregistered): chain mean 0.998818 SE 0.000065 upper 95% 0.998971; pooled 0.998881, -log pooled 0.001120; seed line 0.978023
+  level   9: r = 0.262422  axes 0.258844 0.258422 0.270000  linear 0.390668  pairs 768000 ties 0
+             SE 0.002156  95% [0.257324, 0.267520]  hot-cold -0.004115  flag true  below false
+             chains 0.258833 0.259264 0.265681 0.262681 0.250431 0.269458 0.266514 0.266514
+             coarse purity (unregistered): chain mean 0.900728 SE 0.001532 upper 95% 0.904350; pooled 0.900935, -log pooled 0.104322; seed line 0.978023
+  level  18: r = 0.292750  axes 0.288266 0.289927 0.300057  linear 0.431864  pairs 768000 ties 0
+             SE 0.002305  95% [0.287300, 0.298200]  hot-cold -0.003840  flag true  below false
+             chains 0.293361 0.287681 0.295458 0.292528 0.280458 0.302917 0.294042 0.295556
+             coarse purity (unregistered): chain mean 0.877863 SE 0.001787 upper 95% 0.882090; pooled 0.878075, -log pooled 0.130024; seed line 0.978023
+
+cell B8: n=8 beta=2.5310 size=1.3500; chains found 8 complete 8
+  level   0: r = 0.006917  axes 0.006987 0.007444 0.006319  linear 0.009663  pairs 640000 ties 0
+             SE 0.001377  95% [0.003660, 0.010174]  hot-cold -0.001083  flag false  below true
+             chains 0.004350 0.002250 0.012683 0.007567 0.005250 0.012083 0.003217 0.007933
+             coarse purity (unregistered): chain mean 0.999835 SE 0.000047 upper 95% 0.999947; pooled 0.999922, -log pooled 0.000078; seed line 0.978023
+  level  16: r = 0.257431  axes 0.261256 0.252787 0.258250  linear 0.384131  pairs 640000 ties 0
+             SE 0.002887  95% [0.250604, 0.264258]  hot-cold +0.000029  flag true  below false
+             chains 0.251067 0.264350 0.259800 0.242817 0.265917 0.256867 0.253000 0.265633
+             coarse purity (unregistered): chain mean 0.904028 SE 0.002069 upper 95% 0.908921; pooled 0.904462, -log pooled 0.100414; seed line 0.978023
+  level  32: r = 0.287990  axes 0.293419 0.284519 0.286031  linear 0.428769  pairs 640000 ties 0
+             SE 0.003003  95% [0.280890, 0.295090]  hot-cold +0.002204  flag true  below false
+             chains 0.287650 0.295167 0.292883 0.270067 0.294000 0.288517 0.281833 0.293800
+             coarse purity (unregistered): chain mean 0.881308 SE 0.002287 upper 95% 0.886716; pooled 0.881804, -log pooled 0.125785; seed line 0.978023
+
+cell B12: n=12 beta=2.6593 size=1.3500; chains found 8 complete 8
+  level   0: r = -0.003661  axes -0.007167 -0.001133 -0.002683  linear -0.002426  pairs 240000 ties 0
+             SE 0.001585  95% [-0.007410, 0.000088]  hot-cold -0.001922  flag false  below true
+             chains -0.004267 0.001556 -0.009600 -0.010578 -0.000267 0.000267 -0.004356 -0.002044
+             coarse purity (unregistered): chain mean 0.999775 SE 0.000029 upper 95% 0.999843; pooled 0.999953, -log pooled 0.000047; seed line 0.978023
+  level  36: r = 0.264706  axes 0.250950 0.271483 0.271683  linear 0.393019  pairs 240000 ties 0
+             SE 0.005622  95% [0.251412, 0.277999]  hot-cold +0.008389  flag true  below false
+             chains 0.275022 0.278844 0.271556 0.228978 0.271511 0.263200 0.257511 0.271022
+             coarse purity (unregistered): chain mean 0.898060 SE 0.003769 upper 95% 0.906972; pooled 0.898833, -log pooled 0.106658; seed line 0.978023
+  level  72: r = 0.302722  axes 0.288733 0.309433 0.310000  linear 0.442187  pairs 240000 ties 0
+             SE 0.006065  95% [0.288380, 0.317064]  hot-cold +0.004333  flag true  below false
+             chains 0.313067 0.320178 0.314356 0.267067 0.301600 0.302667 0.290533 0.312311
+             coarse purity (unregistered): chain mean 0.868507 SE 0.004562 upper 95% 0.879295; pooled 0.869404, -log pooled 0.139948; seed line 0.978023
+
+cell C4: n=4 beta=2.2796 size=1.5500; chains found 8 complete 8
+  level   0: r = 0.038379  axes 0.039319 0.037531 0.038288  linear 0.059500  pairs 640000 ties 0
+             SE 0.001154  95% [0.035650, 0.041109]  hot-cold +0.004875  flag false  below true
+             chains 0.039400 0.034983 0.040583 0.040033 0.041483 0.035100 0.041800 0.033650
+             coarse purity (unregistered): chain mean 0.997680 SE 0.000126 upper 95% 0.997978; pooled 0.997789, -log pooled 0.002214; seed line 0.978023
+  level   4: r = 0.147073  axes 0.147656 0.145556 0.148006  linear 0.229746  pairs 640000 ties 0
+             SE 0.001571  95% [0.143358, 0.150788]  hot-cold -0.002121  flag true  below false
+             chains 0.149617 0.145483 0.149700 0.152617 0.137517 0.146883 0.147217 0.147550
+             coarse purity (unregistered): chain mean 0.967930 SE 0.000651 upper 95% 0.969468; pooled 0.968021, -log pooled 0.032502; seed line 0.978023
+  level   8: r = 0.158712  axes 0.159756 0.157644 0.158737  linear 0.246358  pairs 640000 ties 0
+             SE 0.001829  95% [0.154388, 0.163037]  hot-cold -0.004517  flag true  below false
+             chains 0.160000 0.162933 0.161133 0.165500 0.148817 0.155733 0.155867 0.159717
+             coarse purity (unregistered): chain mean 0.962761 SE 0.000836 upper 95% 0.964738; pooled 0.962887, -log pooled 0.037819; seed line 0.978023
+
+cell C6: n=6 beta=2.4084 size=1.5500; chains found 8 complete 8
+  level   0: r = 0.009882  axes 0.010010 0.009495 0.010141  linear 0.017267  pairs 768000 ties 0
+             SE 0.000945  95% [0.007647, 0.012116]  hot-cold -0.002340  flag false  below true
+             chains 0.006139 0.013056 0.011653 0.010833 0.005722 0.011236 0.011333 0.009083
+             coarse purity (unregistered): chain mean 0.999780 SE 0.000027 upper 95% 0.999844; pooled 0.999848, -log pooled 0.000152; seed line 0.978023
+  level   9: r = 0.149854  axes 0.151823 0.147792 0.149948  linear 0.233966  pairs 768000 ties 0
+             SE 0.001056  95% [0.147356, 0.152352]  hot-cold +0.000674  flag true  below false
+             chains 0.152792 0.144403 0.152583 0.151542 0.146833 0.151306 0.148556 0.150819
+             coarse purity (unregistered): chain mean 0.966753 SE 0.000454 upper 95% 0.967826; pooled 0.966839, -log pooled 0.033724; seed line 0.978023
+  level  18: r = 0.165911  axes 0.167964 0.164005 0.165766  linear 0.257197  pairs 768000 ties 0
+             SE 0.001101  95% [0.163308, 0.168515]  hot-cold -0.000420  flag true  below false
+             chains 0.166708 0.161792 0.166847 0.169569 0.161403 0.168917 0.167847 0.164208
+             coarse purity (unregistered): chain mean 0.959401 SE 0.000516 upper 95% 0.960622; pooled 0.959484, -log pooled 0.041360; seed line 0.978023
+
+cell C8: n=8 beta=2.4915 size=1.5500; chains found 8 complete 8
+  level   0: r = 0.000208  axes -0.000794 0.000244 0.001175  linear 0.003168  pairs 640000 ties 0
+             SE 0.001042  95% [-0.002256, 0.002672]  hot-cold +0.002450  flag false  below true
+             chains 0.002883 0.000417 0.002950 -0.000017 0.002667 -0.005333 -0.002767 0.000867
+             coarse purity (unregistered): chain mean 0.999922 SE 0.000016 upper 95% 0.999960; pooled 0.999993, -log pooled 0.000007; seed line 0.978023
+  level  16: r = 0.150271  axes 0.150781 0.146956 0.153075  linear 0.233093  pairs 640000 ties 0
+             SE 0.003669  95% [0.141596, 0.158946]  hot-cold +0.015450  flag true  below false
+             chains 0.168467 0.151650 0.157133 0.139933 0.154200 0.141167 0.152183 0.137433
+             coarse purity (unregistered): chain mean 0.966309 SE 0.001637 upper 95% 0.970180; pooled 0.966637, -log pooled 0.033932; seed line 0.978023
+  level  32: r = 0.168535  axes 0.170288 0.165150 0.170169  linear 0.259844  pairs 640000 ties 0
+             SE 0.004070  95% [0.158912, 0.178159]  hot-cold +0.015813  flag true  below false
+             chains 0.191483 0.167883 0.176017 0.160900 0.170017 0.159283 0.168250 0.154450
+             coarse purity (unregistered): chain mean 0.957825 SE 0.002019 upper 95% 0.962600; pooled 0.958204, -log pooled 0.042695; seed line 0.978023
+
+cell C12: n=12 beta=2.6095 size=1.5500; chains found 8 complete 8
+  level   0: r = -0.000956  axes -0.004633 0.003850 -0.002083  linear -0.000758  pairs 240000 ties 0
+             SE 0.001855  95% [-0.005341, 0.003430]  hot-cold +0.002711  flag false  below true
+             chains 0.000756 -0.006044 0.007644 -0.002133 -0.009067 -0.002978 0.002267 0.001911
+             coarse purity (unregistered): chain mean 0.999747 SE 0.000050 upper 95% 0.999864; pooled 0.999964, -log pooled 0.000036; seed line 0.978023
+  level  36: r = 0.137483  axes 0.143867 0.128033 0.140550  linear 0.212957  pairs 240000 ties 0
+             SE 0.004411  95% [0.127053, 0.147914]  hot-cold -0.018167  flag true  below false
+             chains 0.135733 0.143289 0.124667 0.145022 0.125378 0.136178 0.127822 0.161778
+             coarse purity (unregistered): chain mean 0.971307 SE 0.001823 upper 95% 0.975618; pooled 0.971958, -log pooled 0.028442; seed line 0.978023
+  level  72: r = 0.156839  axes 0.163800 0.145900 0.160817  linear 0.241433  pairs 240000 ties 0
+             SE 0.004578  95% [0.146014, 0.167664]  hot-cold -0.018900  flag true  below false
+             chains 0.154044 0.160800 0.145378 0.159956 0.146800 0.160933 0.143333 0.183467
+             coarse purity (unregistered): chain mean 0.962994 SE 0.002159 upper 95% 0.968099; pooled 0.963630, -log pooled 0.037048; seed line 0.978023
+
+cell D4: n=4 beta=2.2535 size=1.6500; chains found 8 complete 8
+  level   0: r = 0.020242  axes 0.021056 0.020913 0.018756  linear 0.035567  pairs 640000 ties 0
+             SE 0.000966  95% [0.017957, 0.022527]  hot-cold -0.000908  flag false  below true
+             chains 0.019283 0.021667 0.021450 0.016067 0.021483 0.024467 0.016933 0.020583
+             coarse purity (unregistered): chain mean 0.999287 SE 0.000063 upper 95% 0.999437; pooled 0.999382, -log pooled 0.000618; seed line 0.978023
+  level   4: r = 0.096817  axes 0.097756 0.093850 0.098844  linear 0.150486  pairs 640000 ties 0
+             SE 0.001126  95% [0.094154, 0.099479]  hot-cold -0.000142  flag false  below true
+             chains 0.096150 0.096500 0.094800 0.102733 0.096450 0.096333 0.099583 0.091983
+             coarse purity (unregistered): chain mean 0.985942 SE 0.000315 upper 95% 0.986686; pooled 0.986016, -log pooled 0.014083; seed line 0.978023
+  level   8: r = 0.101604  axes 0.101856 0.099000 0.103956  linear 0.158721  pairs 640000 ties 0
+             SE 0.000842  95% [0.099612, 0.103596]  hot-cold -0.001442  flag false  below true
+             chains 0.099283 0.103267 0.098417 0.105283 0.102100 0.100167 0.103733 0.100583
+             coarse purity (unregistered): chain mean 0.984544 SE 0.000259 upper 95% 0.985158; pooled 0.984621, -log pooled 0.015498; seed line 0.978023
+
+cell D6: n=6 beta=2.3898 size=1.6500; chains found 8 complete 8
+  level   0: r = 0.006432  axes 0.004724 0.005964 0.008609  linear 0.010253  pairs 768000 ties 0
+             SE 0.000870  95% [0.004376, 0.008489]  hot-cold +0.004003  flag false  below true
+             chains 0.009000 0.004208 0.006153 0.004972 0.009208 0.003069 0.009375 0.005472
+             coarse purity (unregistered): chain mean 0.999862 SE 0.000020 upper 95% 0.999909; pooled 0.999930, -log pooled 0.000070; seed line 0.978023
+  level   9: r = 0.108033  axes 0.104021 0.109474 0.110604  linear 0.170344  pairs 768000 ties 0
+             SE 0.000675  95% [0.106437, 0.109629]  hot-cold -0.000823  flag false  below true
+             chains 0.109000 0.107347 0.108500 0.109861 0.108417 0.110319 0.104569 0.106250
+             coarse purity (unregistered): chain mean 0.982497 SE 0.000221 upper 95% 0.983019; pooled 0.982606, -log pooled 0.017547; seed line 0.978023
+  level  18: r = 0.118269  axes 0.114120 0.120026 0.120661  linear 0.187062  pairs 768000 ties 0
+             SE 0.001240  95% [0.115338, 0.121201]  hot-cold -0.003503  flag false  below true
+             chains 0.117250 0.115667 0.116333 0.124889 0.117944 0.122236 0.114542 0.117292
+             coarse purity (unregistered): chain mean 0.979121 SE 0.000441 upper 95% 0.980164; pooled 0.979214, -log pooled 0.021005; seed line 0.978023
+
+cell E4: n=4 beta=2.2290 size=1.7500; chains found 8 complete 8
+  level   0: r = 0.013265  axes 0.013362 0.012406 0.014025  linear 0.019505  pairs 640000 ties 0
+             SE 0.000920  95% [0.011090, 0.015439]  hot-cold +0.000113  flag false  below true
+             chains 0.012533 0.013567 0.014267 0.009467 0.016517 0.013400 0.009967 0.016400
+             coarse purity (unregistered): chain mean 0.999677 SE 0.000042 upper 95% 0.999777; pooled 0.999731, -log pooled 0.000269; seed line 0.978023
+  level   4: r = 0.061894  axes 0.060519 0.061000 0.064162  linear 0.099111  pairs 640000 ties 0
+             SE 0.000498  95% [0.060716, 0.063071]  hot-cold -0.000388  flag false  below true
+             chains 0.061367 0.064833 0.062950 0.060367 0.060800 0.061383 0.061683 0.061767
+             coarse purity (unregistered): chain mean 0.994196 SE 0.000089 upper 95% 0.994407; pooled 0.994261, -log pooled 0.005756; seed line 0.978023
+  level   8: r = 0.065485  axes 0.064238 0.065356 0.066863  linear 0.103092  pairs 640000 ties 0
+             SE 0.000819  95% [0.063550, 0.067421]  hot-cold -0.001454  flag false  below true
+             chains 0.065417 0.065083 0.064583 0.065067 0.065183 0.063700 0.063850 0.071000
+             coarse purity (unregistered): chain mean 0.993509 SE 0.000171 upper 95% 0.993914; pooled 0.993585, -log pooled 0.006436; seed line 0.978023
+
+cell E6: n=6 beta=2.3719 size=1.7500; chains found 8 complete 8
+  level   0: r = 0.004486  axes 0.006635 0.003219 0.003604  linear 0.006972  pairs 768000 ties 0
+             SE 0.000904  95% [0.002348, 0.006624]  hot-cold -0.002083  flag false  below true
+             chains -0.000444 0.005139 0.006056 0.005847 0.004667 0.002972 0.003500 0.008153
+             coarse purity (unregistered): chain mean 0.999897 SE 0.000021 upper 95% 0.999947; pooled 0.999952, -log pooled 0.000048; seed line 0.978023
+  level   9: r = 0.073559  axes 0.075047 0.076146 0.069484  linear 0.116338  pairs 768000 ties 0
+             SE 0.001534  95% [0.069931, 0.077187]  hot-cold -0.000111  flag false  below true
+             chains 0.068986 0.078417 0.078639 0.066250 0.074292 0.073944 0.072097 0.075847
+             coarse purity (unregistered): chain mean 0.991796 SE 0.000338 upper 95% 0.992596; pooled 0.991895, -log pooled 0.008138; seed line 0.978023
+  level  18: r = 0.079252  axes 0.081281 0.082781 0.073693  linear 0.125289  pairs 768000 ties 0
+             SE 0.001508  95% [0.075687, 0.082817]  hot-cold +0.003003  flag false  below true
+             chains 0.077889 0.083444 0.085958 0.072000 0.080944 0.076778 0.078222 0.078778
+             coarse purity (unregistered): chain mean 0.990475 SE 0.000360 upper 95% 0.991327; pooled 0.990594, -log pooled 0.009450; seed line 0.978023
+
+cell D8: n=8 beta=2.4734 size=1.6500; chains found 8 complete 8
+  level   0: r = 0.001635  axes 0.002731 0.002919 -0.000744  linear 0.002664  pairs 640000 ties 0
+             SE 0.000602  95% [0.000211, 0.003060]  hot-cold +0.000254  flag false  below true
+             chains 0.004017 0.000667 0.003183 0.001750 0.000533 0.000283 -0.000683 0.003333
+             coarse purity (unregistered): chain mean 0.999925 SE 0.000011 upper 95% 0.999953; pooled 0.999980, -log pooled 0.000020; seed line 0.978023
+  level  16: r = 0.107815  axes 0.113469 0.103025 0.106950  linear 0.166050  pairs 640000 ties 0
+             SE 0.001390  95% [0.104528, 0.111102]  hot-cold +0.002646  flag false  below true
+             chains 0.102250 0.102867 0.111833 0.107283 0.111317 0.110450 0.111150 0.105367
+             coarse purity (unregistered): chain mean 0.982428 SE 0.000468 upper 95% 0.983534; pooled 0.982674, -log pooled 0.017477; seed line 0.978023
+  level  32: r = 0.119006  axes 0.124375 0.114544 0.118100  linear 0.185682  pairs 640000 ties 0
+             SE 0.001922  95% [0.114461, 0.123551]  hot-cold +0.002162  flag false  below false
+             chains 0.112600 0.111050 0.121117 0.123150 0.126033 0.122550 0.120600 0.114950
+             coarse purity (unregistered): chain mean 0.978634 SE 0.000711 upper 95% 0.980316; pooled 0.978947, -log pooled 0.021278; seed line 0.978023
+
+cell E8: n=8 beta=2.4564 size=1.7500; chains found 8 complete 8
+  level   0: r = 0.000927  axes 0.000569 -0.000650 0.002863  linear 0.001743  pairs 640000 ties 0
+             SE 0.000866  95% [-0.001120, 0.002974]  hot-cold +0.003071  flag false  below true
+             chains 0.000417 0.000033 0.004867 -0.001033 0.000833 -0.002750 0.003733 0.001317
+             coarse purity (unregistered): chain mean 0.999930 SE 0.000010 upper 95% 0.999955; pooled 0.999991, -log pooled 0.000009; seed line 0.978023
+  level  16: r = 0.076256  axes 0.077794 0.076762 0.074213  linear 0.120542  pairs 640000 ties 0
+             SE 0.001487  95% [0.072740, 0.079773]  hot-cold +0.004487  flag false  below true
+             chains 0.074967 0.078767 0.078583 0.069283 0.077367 0.075383 0.083083 0.072617
+             coarse purity (unregistered): chain mean 0.991151 SE 0.000348 upper 95% 0.991974; pooled 0.991301, -log pooled 0.008737; seed line 0.978023
+  level  32: r = 0.084346  axes 0.085069 0.085706 0.082263  linear 0.132846  pairs 640000 ties 0
+             SE 0.001893  95% [0.079870, 0.088821]  hot-cold +0.003833  flag false  below true
+             chains 0.078283 0.083400 0.089217 0.076767 0.084183 0.084717 0.093367 0.084833
+             coarse purity (unregistered): chain mean 0.989170 SE 0.000493 upper 95% 0.990336; pooled 0.989364, -log pooled 0.010693; seed line 0.978023
+
+cell D12: n=12 beta=2.5896 size=1.6500; chains found 4 complete 4
+  level   0: r = -0.000083  axes 0.002542 0.002333 -0.005125  linear 0.001332  pairs 96000 ties 0
+             SE 0.003366  95% [-0.010795, 0.010629]  hot-cold +0.008722  flag false  below true
+             chains 0.000167 -0.000833 0.008389 -0.008056
+             coarse purity (unregistered): chain mean 0.999680 SE 0.000063 upper 95% 0.999880; pooled 0.999913, -log pooled 0.000087; seed line 0.978023
+  level  36: r = 0.092208  axes 0.097958 0.088208 0.090458  linear 0.141867  pairs 96000 ties 0
+             SE 0.009256  95% [0.062751, 0.121666]  hot-cold +0.009083  flag false  below true
+             chains 0.118000 0.083056 0.075500 0.092278
+             coarse purity (unregistered): chain mean 0.986620 SE 0.002695 upper 95% 0.995196; pooled 0.987229, -log pooled 0.012853; seed line 0.978023
+  level  72: r = 0.101375  axes 0.104750 0.102000 0.097375  linear 0.158960  pairs 96000 ties 0
+             SE 0.011561  95% [0.064584, 0.138166]  hot-cold +0.013139  flag false  below false
+             chains 0.133444 0.086722 0.082444 0.102889
+             coarse purity (unregistered): chain mean 0.983896 SE 0.003703 upper 95% 0.995680; pooled 0.984644, -log pooled 0.015475; seed line 0.978023
+
+cell E12: n=12 beta=2.5728 size=1.7500; chains found 4 complete 4
+  level   0: r = -0.005069  axes -0.006875 -0.013208 0.004875  linear -0.002923  pairs 96000 ties 0
+             SE 0.002531  95% [-0.013123, 0.002984]  hot-cold +0.000083  flag false  below true
+             chains -0.010389 -0.002000 0.000333 -0.008222
+             coarse purity (unregistered): chain mean 0.999524 SE 0.000070 upper 95% 0.999747; pooled 0.999854, -log pooled 0.000146; seed line 0.978023
+  level  36: r = 0.062861  axes 0.066750 0.063167 0.058667  linear 0.101525  pairs 96000 ties 0
+             SE 0.005105  95% [0.046614, 0.079108]  hot-cold -0.010667  flag false  below true
+             chains 0.057722 0.058222 0.057333 0.078167
+             coarse purity (unregistered): chain mean 0.993602 SE 0.001028 upper 95% 0.996874; pooled 0.994045, -log pooled 0.005973; seed line 0.978023
+  level  72: r = 0.072917  axes 0.080500 0.076208 0.062042  linear 0.115211  pairs 96000 ties 0
+             SE 0.002645  95% [0.064500, 0.081334]  hot-cold -0.007278  flag false  below true
+             chains 0.066667 0.073611 0.071889 0.079500
+             coarse purity (unregistered): chain mean 0.991474 SE 0.000568 upper 95% 0.993282; pooled 0.991850, -log pooled 0.008183; seed line 0.978023
