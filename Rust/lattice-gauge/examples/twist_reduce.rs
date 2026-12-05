@@ -235,8 +235,47 @@ fn main() {
         Some("report") if args.len() == 6 => {
             report_label(Path::new(&args[2]), &args[3], args[4].parse().unwrap(), args[5].parse().ok(), 1);
         }
+        Some("scalar") if args.len() == 3 => {
+            // Model of the addendum: the winding line of the short direction as a free real scalar field of
+            // mass M on the three-torus of side 2n, antiperiodic along the twisted axes. With v = 2 n M =
+            // 2 x^2 sqrt(1 - 2 pi / (3 x^2)) and A(l) = (1 + v l) exp(-v l) / (2 pi l^3),
+            //     -log r_k = sum over w in Z^3 with k.w odd of A(|w|).
+            let x: f64 = args[2].parse().unwrap();
+            let pi = std::f64::consts::PI;
+            let inside = 1.0 - 2.0 * pi / (3.0 * x * x);
+            if inside <= 0.0 {
+                println!("x={x}: below the Hagedorn size sqrt(2 pi / 3) = 1.447; no value");
+                return;
+            }
+            let v = 2.0 * x * x * inside.sqrt();
+            let mut sums = [0.0f64; 3];
+            for a in -30i32..=30 {
+                for b in -30i32..=30 {
+                    for c in -30i32..=30 {
+                        if a == 0 && b == 0 && c == 0 {
+                            continue;
+                        }
+                        let l = ((a * a + b * b + c * c) as f64).sqrt();
+                        let amplitude = (1.0 + v * l) * (-v * l).exp() / (2.0 * pi * l * l * l);
+                        for (planes, sum) in sums.iter_mut().enumerate() {
+                            let parity = match planes { 0 => a, 1 => a + b, _ => a + b + c };
+                            if parity.rem_euclid(2) == 1 {
+                                *sum += amplitude;
+                            }
+                        }
+                    }
+                }
+            }
+            println!("x={x} v={v:.5}");
+            for (planes, sum) in sums.iter().enumerate() {
+                println!("  {} twisted plane(s): -log r = {sum:.5}   r = {:.5}   1 - r = {:.5}", planes + 1, (-sum).exp(), 1.0 - (-sum).exp());
+            }
+            let (r1, r2, r3) = ((-sums[0]).exp(), (-sums[1]).exp(), (-sums[2]).exp());
+            let weights = (1.0 + 3.0 * r1 * r1 + 3.0 * r2 * r2 + r3 * r3) / 8.0;
+            println!("  sum of squared sector weights = {weights:.5}; lower bound for the cost = {:.5}", -weights.ln());
+        }
         _ => {
-            eprintln!("usage: twist_reduce nodes | jobs <cells> <axes> <first replica> <replicas> | report <folder> [<label> <beta> <size>]");
+            eprintln!("usage: twist_reduce nodes | jobs <cells> <axes> <first replica> <replicas> | report <folder> [<label> <beta> <size>] | scalar <size>");
             std::process::exit(2);
         }
     }

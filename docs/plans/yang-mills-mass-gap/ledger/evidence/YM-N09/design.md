@@ -57,3 +57,21 @@ Every label has 24 runs: 12 nodes, replicas 0 (hot start) and 1 (cold start). Se
 6. *More twisted planes cost more.* $r_3<r_2<r_1$ at C4 and at B4.
 
 **What this can and cannot show.** A violation is a statistical statement that the seed inequality fails on that one lattice box. It does not contradict the seed as a premise, which concerns one fixed physical length and all fine cutoffs; it locates the lengths at which the premise can hold. Satisfying the condition proves nothing about the seed, since the zero-flux sector also contributes to $\kappa$. Sizes rest on the scale table; $n=4$ and 6 are coarse lattices. A failed prediction is reported as failed.
+
+## Addendum, registered December 5, 2026, 21:38 UTC
+
+Written after the reading of the four labels E4-a0, D4-a0, C4-a0 and B4-a0 ([report](report-n4.txt)) and before any file of the other seven labels was opened; those runs were in progress or finished on their machines, and only their counts of completed runs had been looked at.
+
+**First reading.** $1-r_1=0.680(11)$, $0.290(12)$, $0.151(8)$, $0.0644(54)$ at $x=1.35$, 1.55, 1.65, 1.75. Predictions 1, 3 and 5 hold on these cells, and E4 violates the one-ratio condition as well. The first half of prediction 2 holds. Its second half fails at all four cells: the values are 3.2, 3.3, 2.8 and 2.1 times the model with all transverse momenta, outside the registered factor 2.
+
+**A model that was not registered and fits the first reading.** Take the twisted axis as the time direction. The states odd under the flip are then those of odd winding around the short direction, and the lightest is a string of length $n$ with the Nambu–Goto ground energy $M$, $nM=x^2\sqrt{1-2\pi/(3x^2)}$, which exists only above the Hagedorn size $x^2=2\pi/3$, $x=1.447$. Treat this winding line as a free real scalar field of mass $M$ on the spatial three-torus of side $2n$; a center twist makes the field antiperiodic along the twisted axes. With $v=2nM$ and $A(\ell)=(1+v\ell)e^{-v\ell}/(2\pi\ell^3)$,
+$$-\log r_k=\sum_{w\in\mathbb Z^3,\ k\cdot w\ \mathrm{odd}}A(\lvert w\rvert).$$
+`twist_reduce scalar <x>` evaluates it. It gives $1-r_1=0.3124$, 0.1446, 0.0683 at $x=1.55$, 1.65, 1.75, against the measured 0.290(12), 0.151(8), 0.0644(54). In the other channel the same sum contains the flux states of every direction, diagonal ones included, and their excited levels, which the registered model left out.
+
+**Further predictions.**
+
+7. *Finer lattice.* At C6, $1-r_1$ lies within 25% of 0.3124, that is in $[0.234,0.391]$. At D6, if complete, it lies within 25% of 0.1446, that is in $[0.108,0.181]$.
+8. *Two and three planes.* At C4, $1-r_2$ lies within 20% of 0.3886 and $1-r_3$ within 20% of 0.4294, that is in $[0.311,0.466]$ and $[0.343,0.515]$. Both lie below the values $1-r_1^2$ and $1-r_1^3$ of independent axes, computed from the measured $r_1$, by more than two standard errors.
+9. *Below the Hagedorn size.* At B6, $1-r_1>0.5$. No value is predicted for B4 with two and three planes beyond prediction 6.
+
+In this model the bound from the three ratios passes $1/45$ at $x=2.03$ and the one-ratio condition at $x=1.90$. This study does not test those two numbers.
