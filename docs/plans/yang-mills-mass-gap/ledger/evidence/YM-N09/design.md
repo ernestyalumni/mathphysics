@@ -75,3 +75,22 @@ $$-\log r_k=\sum_{w\in\mathbb Z^3,\ k\cdot w\ \mathrm{odd}}A(\lvert w\rvert).$$
 9. *Below the Hagedorn size.* At B6, $1-r_1>0.5$. No value is predicted for B4 with two and three planes beyond prediction 6.
 
 In this model the bound from the three ratios passes $1/45$ at $x=2.03$ and the one-ratio condition at $x=1.90$. This study does not test those two numbers.
+
+## Second addendum, registered December 5, 2026, 23:32 UTC
+
+Written before any configuration of the cell below exists.
+
+**GPU path.** Commit `cb140c9` (written by Codex) adds the coupling signs to the CUDA update and an option `gpu` to `twist_node`: the updates run on the GPU, and the two estimators are computed on the CPU from the links after every update. Checks made before this registration: the five comparison tests of the crate pass on both GPUs used (over-relaxation bitwise, heat bath within $10^{-9}$ per component after paired sweeps, each with and without coupling signs); the output of the CPU program is unchanged byte for byte; the four-dimensional validation case of the first registration ($4^3\times2$, $\beta=1.8$, 12 nodes, two replicas of 150,000 updates, new seeds) gives on the GPU $\log r=-0.28572\pm0.00330$ (primary estimator), against $-0.28518\pm0.00340$ on the CPU and $-0.28356\pm0.00613$ with `twist_z`. A GPU run is not bitwise equal to the CPU run with the same seed: the heat bath agrees to rounding only, and the trajectories separate.
+
+**Cell.** F6-a0: $n=6$, $\beta=2.3467$, $x=1.90$ (coupling as registered for YM-N08), one twisted plane. 96 runs: 12 nodes, replicas 0 to 7 (even: hot start, odd: cold start), 875,000 updates each after a burn-in of 3,000, seeds as printed by `twist_reduce jobs F6 0 0 8`. Replicas 0 to 3 run on the desktop GPU and replicas 4 to 7 on the laptop GPU, three runs at a time on each. The expected standard error of $1-r_1$ is about 0.004, from the error at C6 scaled by the number of updates.
+
+**Reading.** `twist_reduce report`, as before. The cell is read once, when all 96 runs are complete. If a machine has to be given up before that, the cell is read with the replicas that are complete at every node, and the note says so.
+
+**Values for comparison at $x=1.90$.** One state: 0.0025. The model of the first registration (all transverse momenta, Lüscher energy): about 0.012. The scalar model of the first addendum: 0.0219.
+
+**Predictions.**
+
+10. $1-r_1$ at F6 agrees with the scalar model within 20% after two standard errors are allowed: $\lvert(1-r_1)-0.0219\rvert\le0.0044+2\,\mathrm{SE}$.
+11. $1-r_1$ at F6 exceeds the one-state value 0.0025 by more than two standard errors.
+
+Not predicted: on which side of the necessary bound 0.02222 the value lies. The model value is at the bound, so this cell is not expected to decide it; it tests the model at the size where the model places the bound.
