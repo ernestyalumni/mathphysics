@@ -1,6 +1,7 @@
 //! One quadrature node of the center-twist ratio on the short Wilson box (YM-N09).
 //!
 //! Usage: twist_node <sides> <beta> <axes> <z> <seed> <replica> <burn> <meas> <overrelax> <block> <out.tsv>
+//! With the `cuda` feature, append `gpu` to run the updates on the GPU and measure X on the CPU.
 //!
 //! `sides` is either one even integer n, for the lattice (2n)^3 x n, or a comma-separated list of even
 //! side lengths (for tests). The last direction is called time. SU(2) Wilson action with a coupling
@@ -24,6 +25,8 @@
 //! by `overrelax` over-relaxation sweeps. X is recorded after every update that follows the first
 //! `burn` updates.
 use lattice_gauge::character::bessel_i_scaled;
+#[cfg(feature = "cuda")]
+use lattice_gauge::cuda::GpuLattice;
 use lattice_gauge::su2::Quaternion;
 use lattice_gauge::wilson::Lattice;
 use std::io::Write;
@@ -52,10 +55,52 @@ fn stack_sums(l: &Lattice, stack: &[(usize, usize)], time: usize) -> (f64, f64) 
     (plain, integrated)
 }
 
+enum Updates {
+    Cpu,
+    #[cfg(feature = "cuda")]
+    Gpu(GpuLattice),
+}
+
+impl Updates {
+    fn run(&mut self, lattice: &mut Lattice, count: usize, overrelax: usize) {
+        match self {
+            Self::Cpu => {
+                for _ in 0..count {
+                    lattice.update(overrelax);
+                }
+            }
+            #[cfg(feature = "cuda")]
+            Self::Gpu(gpu) => {
+                for _ in 0..count {
+                    gpu.update(overrelax).unwrap();
+                }
+                gpu.download_into(&mut lattice.links).unwrap();
+                lattice.sweep = gpu.sweep;
+            }
+        }
+    }
+
+    fn reunitarize(&self, lattice: &mut Lattice) {
+        lattice.reunitarize();
+        #[cfg(feature = "cuda")]
+        if let Self::Gpu(gpu) = self {
+            gpu.upload(&lattice.links).unwrap();
+        }
+    }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
-    if a.len() != 12 {
-        eprintln!("usage: twist_node <sides> <beta> <axes> <z> <seed> <replica> <burn> <meas> <overrelax> <block> <out.tsv>");
+    #[cfg(feature = "cuda")]
+    let use_gpu = a.len() == 13 && a[12] == "gpu";
+    #[cfg(not(feature = "cuda"))]
+    let use_gpu = false;
+    if a.len() != 12 && !use_gpu {
+        let usage = "usage: twist_node <sides> <beta> <axes> <z> <seed> <replica> <burn> <meas> <overrelax> <block> <out.tsv>";
+        #[cfg(feature = "cuda")]
+        eprintln!("{usage} [gpu]");
+        #[cfg(not(feature = "cuda"))]
+        eprintln!("{usage}");
         std::process::exit(2);
     }
     let sides: Vec<usize> = if a[1].contains(',') {
@@ -90,19 +135,23 @@ fn main() {
     }
     l.plaquette_sign = Some(sign);
 
+    let mut updates = Updates::Cpu;
+    #[cfg(feature = "cuda")]
+    if use_gpu {
+        updates = Updates::Gpu(GpuLattice::from_cpu(&l).unwrap());
+    }
+
     let started = Instant::now();
     let mut out = std::io::BufWriter::new(std::fs::File::create(&a[11]).unwrap());
     writeln!(out, "# twist_node sides={sides:?} beta={beta} axes={} z={z} seed={seed} replica={replica} burn={burn} meas={meas} overrelax={overrelax} block={block} stack={}", a[3], stack.len()).unwrap();
     writeln!(out, "block\tplain\tintegrated").unwrap();
-    for _ in 0..burn {
-        l.update(overrelax);
-    }
-    l.reunitarize();
+    updates.run(&mut l, burn, overrelax);
+    updates.reunitarize(&mut l);
     let (mut plain, mut integrated) = (0.0, 0.0);
     for step in 0..meas {
-        l.update(overrelax);
+        updates.run(&mut l, 1, overrelax);
         if step % 500 == 499 {
-            l.reunitarize();
+            updates.reunitarize(&mut l);
         }
         let (p, i) = stack_sums(&l, &stack, time);
         plain += p;

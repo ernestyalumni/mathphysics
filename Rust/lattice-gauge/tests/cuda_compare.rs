@@ -19,9 +19,7 @@ fn differing(a: &[Quaternion], b: &[Quaternion], tol: f64) -> (usize, f64) {
     (n, max)
 }
 
-#[test]
-fn gpu_matches_cpu_link_by_link() {
-    let mut cpu = Lattice::hot(&[6, 4, 4, 8], 2.3, 42, 1).unwrap();
+fn compare_heat_bath_and_overrelaxation(mut cpu: Lattice) {
     let mut gpu = GpuLattice::from_cpu(&cpu).unwrap();
     for step in 0..3 {
         cpu.sweep_with(Update::HeatBath);
@@ -35,6 +33,50 @@ fn gpu_matches_cpu_link_by_link() {
         eprintln!("after update {}: {} of {} links differ by more than 1e-8; max difference {:.2e}", step + 1, flips, g.len(), max);
         assert_eq!(flips, 0, "a heat-bath accept decision differs between CPU and GPU");
         assert!(max < 1e-9, "drift {max:.2e} larger than expected after {} updates", step + 1);
+    }
+}
+
+#[test]
+fn gpu_matches_cpu_link_by_link() {
+    compare_heat_bath_and_overrelaxation(Lattice::hot(&[6, 4, 4, 8], 2.3, 42, 1).unwrap());
+}
+
+fn twisted_hot_lattice() -> Lattice {
+    let mut cpu = Lattice::hot(&[8, 8, 8, 4], 2.3, 42, 1).unwrap();
+    let t = &cpu.torus;
+    let mut signs = vec![1.0; t.plaquette_count()];
+    for site in 0..t.site_count() {
+        if t.site_coordinate(site, 3) == 0 {
+            for (axis, coupling) in [(0, -1.0), (1, 0.37)] {
+                if t.site_coordinate(site, axis) == 0 {
+                    signs[t.plaquette_index(site, axis, 3)] = coupling;
+                }
+            }
+        }
+    }
+    cpu.plaquette_sign = Some(signs);
+    cpu
+}
+
+#[test]
+fn twisted_gpu_matches_cpu_link_by_link() {
+    compare_heat_bath_and_overrelaxation(twisted_hot_lattice());
+}
+
+#[test]
+fn twisted_overrelaxation_is_bitwise() {
+    let mut cpu = twisted_hot_lattice();
+    let mut gpu = GpuLattice::from_cpu(&cpu).unwrap();
+    for sweep in 1..=4 {
+        cpu.sweep_with(Update::OverRelax);
+        gpu.sweep_with(Update::OverRelax).unwrap();
+        for (link, (device, host)) in gpu.download().unwrap().iter().zip(&cpu.links).enumerate() {
+            assert_eq!(
+                device.a.map(f64::to_bits),
+                host.a.map(f64::to_bits),
+                "twisted over-relaxation differs bitwise at link {link} after sweep {sweep}"
+            );
+        }
     }
 }
 

@@ -7,7 +7,16 @@ use crate::wilson::{Lattice, Update};
 use std::os::raw::{c_int, c_void};
 
 extern "C" {
-    fn lg_cuda_init(n_sites: c_int, d: c_int, nb: *const c_int, class_links: *const c_int, offsets: *const c_int, n_classes: c_int, out: *mut *mut c_void) -> c_int;
+    fn lg_cuda_init(
+        n_sites: c_int,
+        d: c_int,
+        nb: *const c_int,
+        class_links: *const c_int,
+        offsets: *const c_int,
+        n_classes: c_int,
+        plaquette_sign: *const f64,
+        out: *mut *mut c_void,
+    ) -> c_int;
     fn lg_cuda_upload(h: *mut c_void, links: *const f64) -> c_int;
     fn lg_cuda_download(h: *mut c_void, links: *mut f64) -> c_int;
     fn lg_cuda_sweep(h: *mut c_void, kind: c_int, beta: f64, seed: u64, sweep: u32, replica: u32) -> c_int;
@@ -29,11 +38,16 @@ fn check(code: c_int, what: &str) -> Result<(), String> {
 }
 
 impl GpuLattice {
-    /// Copy geometry, update classes, links and counters from a CPU lattice.
+    /// Copy geometry, update classes, links, optional plaquette couplings and counters from a CPU lattice.
     pub fn from_cpu(l: &Lattice) -> Result<Self, String> {
         let t = &l.torus;
         let d = t.dimension();
         let n = t.site_count();
+        let plaquette_sign = match &l.plaquette_sign {
+            Some(sign) if sign.len() == t.plaquette_count() => sign.as_ptr(),
+            Some(_) => return Err("expected one coupling per plaquette".into()),
+            None => std::ptr::null(),
+        };
         let mut nb = Vec::with_capacity(n * d * 2);
         for site in 0..n {
             for dir in 0..d {
@@ -49,7 +63,21 @@ impl GpuLattice {
             offsets.push(flat.len() as c_int);
         }
         let mut handle = std::ptr::null_mut();
-        check(unsafe { lg_cuda_init(n as c_int, d as c_int, nb.as_ptr(), flat.as_ptr(), offsets.as_ptr(), classes.len() as c_int, &mut handle) }, "init")?;
+        check(
+            unsafe {
+                lg_cuda_init(
+                    n as c_int,
+                    d as c_int,
+                    nb.as_ptr(),
+                    flat.as_ptr(),
+                    offsets.as_ptr(),
+                    classes.len() as c_int,
+                    plaquette_sign,
+                    &mut handle,
+                )
+            },
+            "init",
+        )?;
         let g = GpuLattice { handle, n_links: l.links.len(), beta: l.beta, seed: l.seed, replica: l.replica, sweep: l.sweep };
         g.upload(&l.links)?;
         Ok(g)
@@ -62,8 +90,14 @@ impl GpuLattice {
 
     pub fn download(&self) -> Result<Vec<Quaternion>, String> {
         let mut links = vec![Quaternion::ZERO; self.n_links];
-        check(unsafe { lg_cuda_download(self.handle, links.as_mut_ptr() as *mut f64) }, "download")?;
+        self.download_into(&mut links)?;
         Ok(links)
+    }
+
+    /// Copy the current device links into a preallocated host buffer.
+    pub fn download_into(&self, links: &mut [Quaternion]) -> Result<(), String> {
+        assert_eq!(links.len(), self.n_links);
+        check(unsafe { lg_cuda_download(self.handle, links.as_mut_ptr() as *mut f64) }, "download")
     }
 
     /// One sweep; increments the sweep counter, as `Lattice::sweep_with`.

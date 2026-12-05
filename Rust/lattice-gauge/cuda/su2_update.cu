@@ -106,8 +106,8 @@ __device__ Q overrelax(Q u, Q staple) {
 
 // ---- lattice ---------------------------------------------------------------------------------------
 // nb[(site * d + dir) * 2 + forward] = neighbour site; links[site * d + dir].
-__global__ void update_class(Q *links, const int *nb, const int *class_links, int count, int d, int kind,
-                             double beta, uint64_t seed, uint32_t sweep, uint32_t replica) {
+__global__ void update_class(Q *links, const int *nb, const int *class_links, const double *plaquette_sign,
+                             int count, int d, int kind, double beta, uint64_t seed, uint32_t sweep, uint32_t replica) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= count) return;
     int link = class_links[i];
@@ -121,6 +121,14 @@ __global__ void update_class(Q *links, const int *nb, const int *class_links, in
         int x_mu_mnu = nb[(x_mu * d + nu) * 2 + 0];
         Q up = qmul(qmul(links[x_mu * d + nu], qconj(links[x_nu * d + mu])), qconj(links[site * d + nu]));
         Q down = qmul(qmul(qconj(links[x_mu_mnu * d + nu]), qconj(links[x_mnu * d + mu])), links[x_mnu * d + nu]);
+        if (plaquette_sign) {
+            // Torus::plaquette_index: planes are in lexicographic order within each site.
+            int first = min(mu, nu), second = max(mu, nu);
+            int plane = first * (2 * d - first - 1) / 2 + (second - first - 1);
+            size_t plane_count = d * (d - 1) / 2;
+            up = qscale(up, plaquette_sign[site * plane_count + plane]);
+            down = qscale(down, plaquette_sign[x_mnu * plane_count + plane]);
+        }
         w = qadd(qadd(w, up), down);
     }
     if (kind == 0) {
@@ -151,24 +159,45 @@ __global__ void plaquette_sum(const Q *links, const int *nb, int n_sites, int d,
 struct Handle {
     int n_links, d, n_classes;
     Q *links; int *nb; int *class_links;
+    double *plaquette_sign;
     int *offsets; // host copy, n_classes + 1
 };
 
 extern "C" {
 
+void lg_cuda_free(void *hp);
+
 // Returns 0 on success, a CUDA error code otherwise.
 int lg_cuda_init(int n_sites, int d, const int *nb, const int *class_links, const int *offsets, int n_classes,
-                 void **out) {
+                 const double *plaquette_sign, void **out) {
     Handle *h = (Handle *)calloc(1, sizeof(Handle));
+    if (!h) return (int)cudaErrorMemoryAllocation;
     h->n_links = n_sites * d; h->d = d; h->n_classes = n_classes;
     h->offsets = (int *)malloc(sizeof(int) * (n_classes + 1));
+    if (!h->offsets) {
+        free(h);
+        return (int)cudaErrorMemoryAllocation;
+    }
     for (int c = 0; c <= n_classes; ++c) h->offsets[c] = offsets[c];
     cudaError_t e;
-    if ((e = cudaMalloc(&h->links, sizeof(Q) * h->n_links))) return (int)e;
-    if ((e = cudaMalloc(&h->nb, sizeof(int) * n_sites * d * 2))) return (int)e;
-    if ((e = cudaMalloc(&h->class_links, sizeof(int) * offsets[n_classes]))) return (int)e;
-    if ((e = cudaMemcpy(h->nb, nb, sizeof(int) * n_sites * d * 2, cudaMemcpyHostToDevice))) return (int)e;
-    if ((e = cudaMemcpy(h->class_links, class_links, sizeof(int) * offsets[n_classes], cudaMemcpyHostToDevice))) return (int)e;
+    size_t nb_bytes = sizeof(int) * n_sites * d * 2;
+    size_t class_bytes = sizeof(int) * offsets[n_classes];
+    if ((e = cudaMalloc(&h->links, sizeof(Q) * h->n_links)) ||
+        (e = cudaMalloc(&h->nb, nb_bytes)) ||
+        (e = cudaMalloc(&h->class_links, class_bytes)) ||
+        (e = cudaMemcpy(h->nb, nb, nb_bytes, cudaMemcpyHostToDevice)) ||
+        (e = cudaMemcpy(h->class_links, class_links, class_bytes, cudaMemcpyHostToDevice))) {
+        lg_cuda_free(h);
+        return (int)e;
+    }
+    if (plaquette_sign && d > 1) {
+        size_t sign_bytes = sizeof(double) * n_sites * (d * (d - 1) / 2);
+        if ((e = cudaMalloc(&h->plaquette_sign, sign_bytes)) ||
+            (e = cudaMemcpy(h->plaquette_sign, plaquette_sign, sign_bytes, cudaMemcpyHostToDevice))) {
+            lg_cuda_free(h);
+            return (int)e;
+        }
+    }
     *out = h;
     return 0;
 }
@@ -189,8 +218,8 @@ int lg_cuda_sweep(void *hp, int kind, double beta, uint64_t seed, uint32_t sweep
     for (int c = 0; c < h->n_classes; ++c) {
         int count = h->offsets[c + 1] - h->offsets[c];
         int threads = 128, blocks = (count + threads - 1) / threads;
-        update_class<<<blocks, threads>>>(h->links, h->nb, h->class_links + h->offsets[c], count, h->d, kind, beta,
-                                          seed, sweep, replica);
+        update_class<<<blocks, threads>>>(h->links, h->nb, h->class_links + h->offsets[c], h->plaquette_sign,
+                                          count, h->d, kind, beta, seed, sweep, replica);
     }
     return (int)cudaDeviceSynchronize();
 }
@@ -214,6 +243,7 @@ void lg_cuda_free(void *hp) {
     Handle *h = (Handle *)hp;
     if (!h) return;
     cudaFree(h->links); cudaFree(h->nb); cudaFree(h->class_links);
+    if (h->plaquette_sign) cudaFree(h->plaquette_sign);
     free(h->offsets); free(h);
 }
 
