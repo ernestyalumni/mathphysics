@@ -20,7 +20,8 @@ variable {g : YangMills.GaugeGroup} {C : YM.Family g.core} {f : YM.Extraction.Or
   {S : YM.Table C.book}
 
 /-- Under the rectangle premise at physical length `L`, the public Wightman theory of every
-vacuum sector has no spectrum in the band `0 < E ≤ b`, for every `b < log(45/44)/L`. -/
+vacuum sector has no spectrum in the band `0 < E ≤ b`, for every `b < log(45/44)/L` when `L > 0`
+(for `L = 0` the premise is false). -/
 theorem public_phase_band_from_rectangles (F : YM.Spec.Final C f S)
     (Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns F.room.kernel.spin)
     (A : YM.EveryPhase.Almanac F) (valid : YM.EveryPhase.Completed F A) (i : F.α.space.X)

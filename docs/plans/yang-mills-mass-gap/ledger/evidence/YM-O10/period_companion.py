@@ -1,8 +1,9 @@
 """Generate the period companion of the November existence proof from exact Git objects.
 
 Adapted from YM-R25/generate.py, which did the same for the October source. The companion repeats
-four declarations of the source with one conjunct added to each statement: the periods of the
-selected lattice family are 4(M+i+1). The source checkout is only read.
+five declarations of the source with one conjunct added to each statement (the periods of the
+selected lattice family are 4(M+i+1)), and copies one private lemma of the clock file unchanged
+because it is not visible outside its module. The source checkout is only read.
 
   Wait.engine                          ->  Wait.engine_with_exact_periods
   selectClockWithWindowRequest         ->  periodClock
