@@ -19,6 +19,9 @@ pub struct Lattice {
     pub sweep: u32,
     pub threads: usize,
     classes: Vec<Vec<usize>>, // link indices per (direction, parity)
+    /// neighbors[2 (site d + mu)] is the site one step forward along mu and the next entry the site one
+    /// step backward: the values of `Torus::neighbor`, tabulated for the staple sum.
+    neighbors: Vec<u32>,
     /// Optional coupling sign z_p = +-1 per plaquette (Torus::plaquette_index): S = beta sum_p (1 - z_p a0(U_p)).
     /// A centre twist sets z_p = -1 on one stack of plaquettes.
     pub plaquette_sign: Option<Vec<f64>>,
@@ -52,7 +55,17 @@ impl Lattice {
         }
         let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
         let links = vec![Quaternion::IDENTITY; torus.link_count()];
-        Ok(Lattice { torus, links, beta, seed, replica, sweep: 0, threads, classes, plaquette_sign: None })
+        if torus.site_count() > u32::MAX as usize {
+            return Err("too many sites".into());
+        }
+        let mut neighbors = Vec::with_capacity(2 * torus.link_count());
+        for site in 0..torus.site_count() {
+            for mu in 0..d {
+                neighbors.push(torus.neighbor(site, mu, true) as u32);
+                neighbors.push(torus.neighbor(site, mu, false) as u32);
+            }
+        }
+        Ok(Lattice { torus, links, beta, seed, replica, sweep: 0, threads, classes, neighbors, plaquette_sign: None })
     }
 
     /// Hot start: Haar-random links from the stream with sweep = u32::MAX.
@@ -76,15 +89,18 @@ impl Lattice {
     /// Staple sum W for link (site, mu): the local action is beta a0(U(site,mu) W).
     pub fn staple(&self, site: usize, mu: usize) -> Quaternion {
         let t = &self.torus;
-        let x_mu = t.neighbor(site, mu, true);
+        let d = t.dimension();
+        let forward = |s: usize, direction: usize| self.neighbors[2 * (s * d + direction)] as usize;
+        let backward = |s: usize, direction: usize| self.neighbors[2 * (s * d + direction) + 1] as usize;
+        let x_mu = forward(site, mu);
         let mut w = Quaternion::ZERO;
-        for nu in 0..t.dimension() {
+        for nu in 0..d {
             if nu == mu {
                 continue;
             }
-            let x_nu = t.neighbor(site, nu, true);
-            let x_mnu = t.neighbor(site, nu, false);
-            let x_mu_mnu = t.neighbor(x_mu, nu, false);
+            let x_nu = forward(site, nu);
+            let x_mnu = backward(site, nu);
+            let x_mu_mnu = backward(x_mu, nu);
             // upper: U(x+mu,nu) U(x+nu,mu)^dagger U(x,nu)^dagger
             let mut up = self.link(x_mu, nu).mul(self.link(x_nu, mu).conj()).mul(self.link(site, nu).conj());
             // lower: U(x+mu-nu,nu)^dagger U(x-nu,mu)^dagger U(x-nu,nu)
@@ -108,34 +124,34 @@ impl Lattice {
             let threads = self.threads.max(1).min((indices.len() / 2048).max(1));
             let chunk = (indices.len() + threads - 1) / threads;
             let this = &*self;
-            let new_values: Vec<(usize, Quaternion)> = std::thread::scope(|s| {
-                let handles: Vec<_> = indices
-                    .chunks(chunk.max(1))
-                    .map(|part| {
-                        s.spawn(move || {
-                            part.iter()
-                                .map(|&link| {
-                                    let site = link / d;
-                                    let mu = link % d;
-                                    let w = this.staple(site, mu);
-                                    let mut stream = Stream::new(this.seed, this.sweep, link as u32, this.replica);
-                                    let u = match update {
-                                        Update::HeatBath => su2::heat_bath(w, this.beta, &mut stream),
-                                        Update::HeatBathBroken => su2::heat_bath_broken(w, this.beta, &mut stream),
-                                        Update::OverRelax => su2::overrelax(this.links[link], w),
-                                        Update::Cool => {
-                                            let n = w.norm_sq();
-                                            if n < 1e-300 { this.links[link] } else { w.conj().scale(1.0 / n.sqrt()) }
-                                        }
-                                    };
-                                    (link, u)
-                                })
-                                .collect::<Vec<_>>()
-                        })
-                    })
-                    .collect();
-                handles.into_iter().flat_map(|h| h.join().expect("update thread panicked")).collect()
-            });
+            let new_link = move |link: usize| {
+                let site = link / d;
+                let mu = link % d;
+                let w = this.staple(site, mu);
+                let mut stream = Stream::new(this.seed, this.sweep, link as u32, this.replica);
+                let u = match update {
+                    Update::HeatBath => su2::heat_bath(w, this.beta, &mut stream),
+                    Update::HeatBathBroken => su2::heat_bath_broken(w, this.beta, &mut stream),
+                    Update::OverRelax => su2::overrelax(this.links[link], w),
+                    Update::Cool => {
+                        let n = w.norm_sq();
+                        if n < 1e-300 { this.links[link] } else { w.conj().scale(1.0 / n.sqrt()) }
+                    }
+                };
+                (link, u)
+            };
+            // With one thread the class is updated in place of a spawned thread; the values are the same.
+            let new_values: Vec<(usize, Quaternion)> = if threads == 1 {
+                indices.iter().map(|&link| new_link(link)).collect()
+            } else {
+                std::thread::scope(|s| {
+                    let handles: Vec<_> = indices
+                        .chunks(chunk.max(1))
+                        .map(|part| s.spawn(move || part.iter().map(|&link| new_link(link)).collect::<Vec<_>>()))
+                        .collect();
+                    handles.into_iter().flat_map(|h| h.join().expect("update thread panicked")).collect()
+                })
+            };
             for (link, u) in new_values {
                 self.links[link] = u;
             }
