@@ -33,7 +33,7 @@ Tracker items: YM-R01 = local:1, R02 = 2, R03 = 3, R04 = 4, R05 = 5, R08 = 6, A0
 | ID | Title | Tier | Status | Depends on |
 |---|---|---|---|---|
 | [YM-G02](tasks/YM-G02.md) | Defect ⇒ gap lemma for lattice gauge theory | T3 | ready (see above) | — |
-| [YM-G03](tasks/YM-G03.md) | Gauge fourth variation: is there a positive square? (run twice) | T3 | in-review (December 5: [first derivation](notes/YM-G03-gauge-fourth-variation-codex.md) by Codex, conclusion "undecided", the direct form fails; the independent second derivation is owed) | R01 |
+| [YM-G03](tasks/YM-G03.md) | Gauge fourth variation: is there a positive square? (run twice) | T3 | in-review (December 5: [first derivation](notes/YM-G03-gauge-fourth-variation-codex.md) by Codex, conclusion "undecided", the direct form fails; its two decisive computations were confirmed blind by Kimi K3.1 Pro; a second derivation of the whole note is owed) | R01 |
 | [YM-G04](tasks/YM-G04.md) | Embedded Z₂ gauge theory and frustration | T3 | blocked:YM-R01 | R01 |
 | [YM-G05](tasks/YM-G05.md) | Warm-up lemma: clustering collapses the phases | T3+T2 | blocked:YM-R08 | R08 |
 | [YM-G06](tasks/YM-G06.md) | Feasibility of a computer-assisted finite-size criterion | T3 | blocked:YM-R02,R07 | R02, R07 |
