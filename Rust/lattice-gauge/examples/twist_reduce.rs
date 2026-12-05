@@ -112,6 +112,29 @@ fn flux_weight(x: f64, momenta: bool) -> f64 {
     total
 }
 
+/// Added after the first reading; not part of the registered design. The weight of the sectors that
+/// are odd under the center flip of one axis, in the crossed channel: the twisted axis (length 2n) is
+/// taken as time, and the lightest odd states are a string wound once around the short direction
+/// (length n) with the Nambu-Goto ground energy E, n E = x^2 sqrt(1 - 2 pi / (3 x^2)), at the
+/// transverse momenta 2 pi m / (2n), m in Z^2. Returns sum_m exp(-sqrt(v^2 + 4 pi^2 |m|^2)) with
+/// v = 2 n E, or None below the Hagedorn size x^2 = 2 pi / 3. Windings of the world sheet around the
+/// transverse directions (diagonal flux in the other channel) are included by the discrete momenta.
+fn dual_weight(x: f64) -> Option<f64> {
+    let pi = std::f64::consts::PI;
+    let inside = 1.0 - 2.0 * pi / (3.0 * x * x);
+    if inside <= 0.0 {
+        return None;
+    }
+    let v = 2.0 * x * x * inside.sqrt();
+    let mut total = 0.0;
+    for a in -40i32..=40 {
+        for b in -40i32..=40 {
+            total += (-(v * v + 4.0 * pi * pi * (a * a + b * b) as f64).sqrt()).exp();
+        }
+    }
+    Some(total)
+}
+
 fn report_label(folder: &Path, label: &str, beta: f64, size: Option<f64>, axes_count: usize) -> Option<f64> {
     let rule = gauss_legendre(NODES);
     let mut rows = Vec::new();
@@ -162,6 +185,12 @@ fn report_label(folder: &Path, label: &str, beta: f64, size: Option<f64>, axes_c
             })
             .collect();
         println!("  models at x={x:.2} (independent axes): {}", line.join("; "));
+        if axes_count == 1 {
+            match dual_weight(x) {
+                Some(q) => println!("  not registered, crossed channel (string of length n, Nambu-Goto ground energy): 1 - r = {:.5}", 2.0 * q / (1.0 + q)),
+                None => println!("  not registered, crossed channel: x is below the Hagedorn size sqrt(2 pi / 3) = 1.447"),
+            }
+        }
     }
     result
 }
