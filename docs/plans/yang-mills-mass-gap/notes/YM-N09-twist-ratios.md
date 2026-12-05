@@ -69,7 +69,7 @@ In the channel where the short direction is time, a winding $w$ is a flux state 
 - Hot and cold starts were compared node by node for B4 and E4 only (no difference beyond noise).
 - The reduction has not been replayed by another model family, and the derivation of the scalar model has not been reviewed.
 - The Lean statements concern finite families of weights. The identification with the lattice transfer operator and the twisted partition functions is not formalized.
-- A GPU path for `twist_node` was written by Codex on December 5 (branch of that session); its five comparison tests pass on the desktop GPU, but no data of this study come from it.
+- A GPU path for `twist_node` was written by Codex on December 5 (commit `cb140c9`); its five comparison tests pass on the desktop GPU and on the laptop GPU. None of the values above comes from it; the cell F6 of the second addendum uses it.
 - The zero-flux part of $\kappa$ is not touched by this study.
 
 ## Questions for reviewers

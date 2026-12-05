@@ -39,7 +39,7 @@ T denotes theorem, P physics-level argument, S speculation, within each paragrap
 
 ### Comparison after the independent draft
 
-Independent draft `b660374`. Comparison texts at `78f1deb`.
+Independent draft `abd9b70`. Comparison texts at `78f1deb`.
 
 **T.** Q01, lines 34–51, gives a sufficient pair of estimates. Its equal division of the entropy budget is optional. A product of oppositely wound line operators is center neutral. R12, lines 55–78, already gives the two-period identity for the invariant sector and checks the sector square inequality numerically. The extension below uses its charged versions simultaneously. T19, lines 7–24, 76, correctly distinguishes the lifting obstruction from integer charge. Untwisted boundary conditions sum over electric sectors. A complex theta weight defeats the elementary positivity proof, without proving failure of reflection positivity in every formulation.
 

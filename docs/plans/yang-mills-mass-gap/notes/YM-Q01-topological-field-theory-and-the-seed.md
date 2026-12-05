@@ -97,7 +97,7 @@ Q2, Q3, Q8 and Q9 have not been started.
 
 ## Independent double check, December 5, and corrections to this note
 
-At the owner's request the question whether topology, cohomology or differential topology can constrain the seed or the gap was put, in neutral wording with both positions stated, to three model families: Kimi K3.1 Pro, Gemini 4 Neon, and Codex (model gpt-6.2-astra), which wrote its own assessment before reading this note (its note is YM-Q07, on its own branch until gathered).
+At the owner's request the question whether topology, cohomology or differential topology can constrain the seed or the gap was put, in neutral wording with both positions stated, to three model families: Kimi K3.1 Pro, Gemini 4 Neon, and Codex (model gpt-6.2-astra), which wrote its own assessment before reading this note ([its note](YM-Q07-topology-double-check-codex.md)).
 
 **Where all three agree with this note.** The invariants of cohomological field theories, anomaly matching, index theorems, the Witten index, Morse and Floer theory and the cohomology of the lattice cochain complex give no inequality for pure Yang–Mills theory at $\theta=0$. A curvature bound of Bakry–Émery or Lichnerowicz type has the form a geometric proof would take, but needs $\mathrm{Ric}+\mathrm{Hess}\,V\ge K>0$ with $K$ uniform in the lattice spacing, and no such estimate is known; computing it is the open dynamical problem in another form.
 
