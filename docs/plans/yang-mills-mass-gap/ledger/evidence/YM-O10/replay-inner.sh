@@ -5,6 +5,8 @@
 # Stage 3: PublicBand, SeedForms and ExistenceBand of this folder; the generated period companion
 #          (/out/src/PeriodCompanion.lean, compiled with the options of the source); ExistencePeriods, GapForm.
 # A module whose compiled object exists is skipped, so an interrupted replay can be continued.
+# The script stops on a failed worker pipeline or a failed rename, and announces completion only
+# after replay-verify.sh has checked every expected object, log and axiom report.
 set -u
 exec >> /out/replay.log 2>&1
 echo "=== start $(date -u)"
@@ -24,7 +26,12 @@ one() {
 export -f one
 passed=0
 for lev in $(awk '{print $1}' /order/levels.txt | uniq); do
-  awk -v l="$lev" '$1==l{print $2}' /order/levels.txt | xargs -P "${JOBS:-6}" -I{} bash -c 'one {}' > /out/level.txt
+  awk -v l="$lev" '$1==l{print $2}' /order/levels.txt > /out/level-mods.txt
+  xargs -P "${JOBS:-6}" -I{} bash -c 'one {}' < /out/level-mods.txt > /out/level.txt
+  status=$?
+  if [ $status -ne 0 ] || [ "$(wc -l < /out/level.txt)" -ne "$(wc -l < /out/level-mods.txt)" ]; then
+    echo "=== stage 1 FAILED at level $lev: worker pipeline status $status, $(wc -l < /out/level.txt) of $(wc -l < /out/level-mods.txt) modules reported $(date -u)"; exit 1
+  fi
   if grep -q '^FAIL' /out/level.txt; then
     grep '^FAIL' /out/level.txt | awk '{print $2}' > /out/retry.txt
     echo "level $lev: retrying $(wc -l < /out/retry.txt) modules one at a time"
@@ -48,7 +55,7 @@ build() {
   code=$?
   cat "/out/chain/$name.log"
   if [ $code -ne 0 ]; then rm -f "/out/chain/$name.olean.part"; echo "=== FAILED at $dir/$name $(date -u)"; exit 1; fi
-  mv "/out/chain/$name.olean.part" "/out/chain/$name.olean"
+  mv "/out/chain/$name.olean.part" "/out/chain/$name.olean" && [ -s "/out/chain/$name.olean" ] || { echo "=== FAILED to store the object of $dir/$name $(date -u)"; exit 1; }
 }
 E=/evidence
 build /out/src Portable
@@ -84,4 +91,4 @@ cat /out/chain/*.log | grep -E 'depends on axioms|does not depend on any axioms'
   echo "warning or error messages in the chain and in this folder: $(cat /out/chain/*.log | grep -c -E ': warning|: error')"
 } > /out/summary.txt
 cat /out/summary.txt
-echo "=== replay finished $(date -u)"
+if bash /evidence/YM-O10/replay-verify.sh /out; then echo "=== replay finished $(date -u)"; else echo "=== replay FAILED verification $(date -u)"; exit 1; fi

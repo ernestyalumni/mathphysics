@@ -42,7 +42,13 @@ The runs above were made in several passes. The single-pass replay from an empty
 bash replay.sh <checkout of LEAN2> <compiled Lake packages> <empty output folder>
 ```
 
-It was started on December 4, 2026; its result will be recorded here.
+**Result.** One pass, from an empty folder, started on December 4, 2026 at 18:01:11 UTC and ended on December 5 at 03:05:07 UTC, on one desktop machine (six parallel Lean processes; the same machine also ran other jobs). Source `LEAN2` at `c1bb5a5`; packets as in this tree; the Lean files of this folder as of commit `1bc16a1`. No module needed a retry.
+
+- Stage 1: 9,997 modules compiled; no error message and no use of `sorry` in their logs.
+- Stages 2 and 3: the 60 modules of the packet chain and of this folder compiled without a warning or an error message; 201 axiom reports, none naming an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The reports are identical to `lean-audit.txt`.
+- `replay-verify.sh` passed on the output folder (every object and log present; counts as above).
+
+The replay ran the script as it stood before the corrections listed below. After it ended, the corrected `replay-inner.sh`, which stops on a failed worker pipeline or rename and ends with `replay-verify.sh`, was run on the same folder: every object was found present and the verification passed.
 
 ## Corrections after review (December 4)
 
@@ -50,4 +56,4 @@ The [Codex review](../../../notes/YM-O10-codex-review.md) found three defects in
 
 - `closure.sh` silently dropped imports written with quoted names or with carriage returns, mishandled a relative output folder, and produced empty levels when there was no edge. It now stops with an error on unsupported header syntax, makes its paths absolute, and sorts in the C locale. On the pinned source the corrected script and an independent scan by the reviewer agree on the same 75,822 internal edges. `closure-9997-levels.txt` was regenerated in the C locale; it contains the same pairs of level and module as before, in a different order inside each level.
 - `replay.sh` compared the module order byte for byte, which depended on the caller's locale. The comparison is now made on output that `closure.sh` produces in the C locale.
-- `replay-inner.sh` ignored the status of the worker pipeline and of the final rename, so that it could announce completion with a build product missing. The replay started on December 4 runs the uncorrected script, which cannot be edited while it runs. Its output is therefore accepted only after `replay-verify.sh` passes on it; the correction of `replay-inner.sh` itself follows when that replay has ended.
+- `replay-inner.sh` ignored the status of the worker pipeline and of the final rename, so that it could announce completion with a build product missing. The replay of December 4 ran the uncorrected script, which could not be edited while it ran; its output was accepted after `replay-verify.sh` passed on it. `replay-inner.sh` now checks the status of the worker pipeline and of every rename, and announces completion only after `replay-verify.sh` has passed.
