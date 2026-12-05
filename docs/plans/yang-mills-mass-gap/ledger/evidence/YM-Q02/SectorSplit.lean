@@ -27,7 +27,7 @@ namespace YM.SectorSplit
 open Finset
 open scoped BigOperators Classical
 
-variable {ι : Type*} [Fintype ι] {E : Type*} [Fintype E]
+variable {ι : Type*} [Fintype ι] {E : Type*}
 
 /-- Weight of sector `e`. -/
 def sectorWeight (a : ι → ℝ) (label : ι → E) (e : E) : ℝ := ∑ j, if label j = e then a j else 0
@@ -45,19 +45,18 @@ theorem sum_sq_le_sq_sum (b : ι → ℝ) (nonneg : ∀ j, 0 ≤ b j) : ∑ j, b
         exact mul_le_mul_of_nonneg_left (Finset.single_le_sum (fun i _ => nonneg i) (Finset.mem_univ j)) (nonneg j)
     _ = (∑ j, b j) ^ 2 := by rw [← Finset.sum_mul, sq]
 
-theorem sum_sectorWeight (a : ι → ℝ) (label : ι → E) : ∑ e, sectorWeight a label e = ∑ j, a j := by
+theorem sum_sectorWeight [Fintype E] (a : ι → ℝ) (label : ι → E) : ∑ e, sectorWeight a label e = ∑ j, a j := by
   unfold sectorWeight
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp
 
-theorem purity_eq_sum_sectors (a : ι → ℝ) (label : ι → E) : ∑ j, a j ^ 2 = ∑ e, sectorSquare a label e := by
+theorem purity_eq_sum_sectors [Fintype E] (a : ι → ℝ) (label : ι → E) : ∑ j, a j ^ 2 = ∑ e, sectorSquare a label e := by
   unfold sectorSquare
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp
 
-omit [Fintype E] in
 theorem sectorSquare_nonneg (a : ι → ℝ) (label : ι → E) (e : E) : 0 ≤ sectorSquare a label e := by
   unfold sectorSquare
   refine Finset.sum_nonneg fun j _ => ?_
@@ -65,7 +64,6 @@ theorem sectorSquare_nonneg (a : ι → ℝ) (label : ι → E) (e : E) : 0 ≤ 
   · exact sq_nonneg _
   · exact le_refl _
 
-omit [Fintype E] in
 theorem sectorSquare_le (a : ι → ℝ) (label : ι → E) (nonneg : ∀ j, 0 ≤ a j) (e : E) :
     sectorSquare a label e ≤ sectorWeight a label e ^ 2 := by
   have h := sum_sq_le_sq_sum (fun j => if label j = e then a j else 0)
@@ -77,12 +75,12 @@ theorem sectorSquare_le (a : ι → ℝ) (label : ι → E) (nonneg : ∀ j, 0 �
   rw [rewrite]
   exact h
 
-theorem purity_le (a : ι → ℝ) (label : ι → E) (nonneg : ∀ j, 0 ≤ a j) :
+theorem purity_le [Fintype E] (a : ι → ℝ) (label : ι → E) (nonneg : ∀ j, 0 ≤ a j) :
     ∑ j, a j ^ 2 ≤ ∑ e, sectorWeight a label e ^ 2 := by
   rw [purity_eq_sum_sectors a label]
   exact Finset.sum_le_sum fun e _ => sectorSquare_le a label nonneg e
 
-theorem sectorSquare_le_purity (a : ι → ℝ) (label : ι → E) (e : E) : sectorSquare a label e ≤ ∑ j, a j ^ 2 := by
+theorem sectorSquare_le_purity [Fintype E] (a : ι → ℝ) (label : ι → E) (e : E) : sectorSquare a label e ≤ ∑ j, a j ^ 2 := by
   rw [purity_eq_sum_sectors a label]
   exact Finset.single_le_sum (fun e' _ => sectorSquare_nonneg a label e') (Finset.mem_univ e)
 
@@ -117,18 +115,18 @@ theorem purity_pos (mu : ι → ℝ) (pos : 0 < ∑ j, mu j) : 0 < ∑ j, prob m
   simp [each] at one
 
 /-- Lower bound of YM-Q01 (1): the cost is at least `-log (sum_e w_e^2)`. -/
-theorem cost_ge_flux (mu : ι → ℝ) (label : ι → E) (nonneg : ∀ j, 0 ≤ mu j) (pos : 0 < ∑ j, mu j) :
+theorem cost_ge_flux [Fintype E] (mu : ι → ℝ) (label : ι → E) (nonneg : ∀ j, 0 ≤ mu j) (pos : 0 < ∑ j, mu j) :
     -Real.log (∑ e, sectorWeight (prob mu) label e ^ 2) ≤ cost mu := by
   rw [cost_eq mu]
   exact neg_le_neg (Real.log_le_log (purity_pos mu pos) (purity_le (prob mu) label (prob_nonneg mu nonneg)))
 
-theorem cost_le_sector (mu : ι → ℝ) (label : ι → E) (e : E) (square : 0 < sectorSquare (prob mu) label e) :
+theorem cost_le_sector [Fintype E] (mu : ι → ℝ) (label : ι → E) (e : E) (square : 0 < sectorSquare (prob mu) label e) :
     cost mu ≤ -Real.log (sectorSquare (prob mu) label e) := by
   rw [cost_eq mu]
   exact neg_le_neg (Real.log_le_log square (sectorSquare_le_purity (prob mu) label e))
 
 /-- Upper bound of YM-Q01 (1): `cost <= -2 log w_e - log pi_e` for every sector with positive weight. -/
-theorem cost_le_flux_plus_sector (mu : ι → ℝ) (label : ι → E) (e : E)
+theorem cost_le_flux_plus_sector [Fintype E] (mu : ι → ℝ) (label : ι → E) (e : E)
     (weight : 0 < sectorWeight (prob mu) label e) (square : 0 < sectorSquare (prob mu) label e) :
     cost mu ≤ -2 * Real.log (sectorWeight (prob mu) label e) - Real.log (sectorPurity (prob mu) label e) := by
   have h := cost_le_sector mu label e square
@@ -149,7 +147,6 @@ theorem sectorPurity_le_one (a : ι → ℝ) (label : ι → E) (nonneg : ∀ j,
 
 /-- The sector square is the purity inside the sector times the squared sector weight. Divided by the
 purity this reads `P v_e = pi_e w_e^2`, with `v_e` the weight of the sector at the doubled period. -/
-omit [Fintype E] in
 theorem sectorSquare_eq (a : ι → ℝ) (label : ι → E) (e : E) (weight : sectorWeight a label e ≠ 0) :
     sectorSquare a label e = sectorPurity a label e * sectorWeight a label e ^ 2 := by
   unfold sectorPurity
