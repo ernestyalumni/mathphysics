@@ -65,6 +65,12 @@ fn cells() -> Vec<(String, usize, f64, f64)> {
             out.push((format!("{label}{n}"), n, coupling(size / n as f64), size));
         }
     }
+    // Third addendum of December 4 (cells 20 to 28): three larger sizes at n = 6, 8 and 12.
+    for n in [6usize, 8, 12] {
+        for (label, size) in [("F", 1.90), ("G", 2.05), ("H", 2.20)] {
+            out.push((format!("{label}{n}"), n, coupling(size / n as f64), size));
+        }
+    }
     out
 }
 

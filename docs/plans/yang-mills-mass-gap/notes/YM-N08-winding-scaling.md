@@ -59,3 +59,28 @@ The seed of R56 asks for $\kappa\le1/45$ on boxes of short side $L$ in the famil
 ## Limits
 
 The statistics are exploratory: a flag is a statement about chain means on one box, under the identification of R65. Absence of a flag proves nothing about the seed. The physical sizes rest on an interpolated scale table; near $x=1.7$ a 1% change of scale moves $r$ by about 7%, so the spread seen across $n$ at $x=1.65$ and 1.75 corresponds to scale differences of one to two percent between couplings. The $n=12$ cells at $x=1.155$, 1.65 and 1.75 have four chains. No box with $n>12$ was run.
+
+## Third addendum: the decay law beyond the frontier (December 4 and 5)
+
+Registered on December 4 at 18:10 UTC, before any configuration of its cells existed ([design](../ledger/evidence/YM-N08/design.md), third addendum). All nine cells and all 60 chains finished by 00:22 UTC on December 5, before the cutoff, without a failed chain. [Reduction output](../ledger/evidence/YM-N08/report-third-addendum.txt). Chains ran on three machines (two x86-64, one Apple silicon, the last built from the same source); a chain is identified by its cell and replica.
+
+**Exploratory statistics.** Primary level, mean of the chain values with the 95% interval; eight chains per cell at $n=6$ and 8, four at $n=12$.
+
+| $x$ | $n=6$ | $n=8$ | $n=12$ | model, $c^2=1$ |
+|---|---|---|---|---|
+| 1.90 | 0.0445 [0.0427, 0.0463] | 0.0465 [0.0420, 0.0510] | 0.0526 [0.0390, 0.0663] | 0.0447 |
+| 2.05 | 0.0225 [0.0208, 0.0241] | 0.0216 [0.0181, 0.0251] | 0.0270 [0.0236, 0.0303] | 0.0247 |
+| 2.20 | 0.0096 [0.0075, 0.0116] | 0.0122 [0.0106, 0.0139] | 0.0122 [0.0027, 0.0216] | 0.0131 |
+
+The four registered predictions:
+
+8. *Ordering and sign.* Holds at $n=6$ and at $n=8$: $0.0793>0.0445>0.0225>0.0096>0$ and $0.0843>0.0465>0.0216>0.0122>0$.
+9. *Area law.* Holds. With $s=\sin(\pi r/2)$, the least-squares slope of $\log s$ against $x^2$ through the sizes D to H is $-1.17$ at $n=6$ and $-1.10$ at $n=8$; the registered window was $[-1.3,-0.8]$ and the flux model gives $-1$.
+10. *Values.* Holds. The six means at $n=6$ and 8 differ from the model values by $-0.4\%$, $+4\%$ (F), $-9\%$, $-12\%$ (G), $-27\%$ and $-7\%$ (H); the registered window was 30%.
+11. *Scale stability.* Holds. At F the two means differ by 4% of their mean, at G by 4%.
+
+The $n=12$ cells entered no prediction; their intervals contain the values found at $n=6$ and 8 at sizes F and H, and at G the $n=12$ interval lies slightly above the $n=6$ mean.
+
+**What this says.** Between $x=1.65$ and $x=2.2$ the winding correlation falls by a factor of twelve and follows the law $e^{-x^2}$ of a single state of electric flux of energy $\sigma\cdot2L$ propagating over half the period, with overlap close to one, at two lattice spacings. The unregistered coarse purity of the eight sign sectors, which bounds the purity from above by R65, has $-\log$ equal to 0.0030, 0.0008 and 0.0001 to 0.0002 at the three sizes, against the seed line $1/45=0.0222$. The necessary condition from the center sectors therefore holds with a wide margin from $x=1.9$ on.
+
+**What it does not say.** These statistics bound the seed from below only. In the decomposition of [the note on bundle topology](YM-Q01-topological-field-theory-and-the-seed.md), they concern the left inequality. The right inequality needs the sector weight $w_0$ itself and the purity $\pi_0$ of the sector of zero flux, which this instrument does not measure. If the single-flux model is taken at face value for the weights as well, the three sectors of one unit of flux have weight about $e^{-(2x^2-\pi/6)}$ each, which gives $-2\log w_0\approx0.008$ at $x=1.9$ and 0.002 at $x=2.05$, against a budget of $1/90=0.011$ (an estimate, not a measurement).
