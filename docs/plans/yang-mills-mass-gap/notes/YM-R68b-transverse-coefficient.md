@@ -11,6 +11,8 @@ Turn on all five inactive Wilson plaquette orientations of the decoupled four-di
 
 ## Evidence
 
+The earlier SU(2) calculation in `YM-R17-transverse-response.md` derives the positive common-coupling quartic sign, counts connected shapes, and bounds the coefficient at logarithmically running coupling. The present Z₂ control resolves the five orientation variables separately and checks the first small-period exceptions by exact incidence enumeration.
+
 Give every link its own probability-Haar sign. Use a factor \(1+aU_p\) on every (0,1) plaquette, \(0<a<1\), and \(1+t_{ij}U_p\) on each remaining orientation. Every coupling is translation-invariant. Exponential Wilson factors give the same \(\kappa\) because the per-face \(\cosh g_{ij}\) contributions cancel under doubling. Write \(A=L_0L_1\), \(V=\prod_iL_i\), and
 \[
  m_A=\frac{a+a^{A-1}}{1+a^A}.

@@ -92,6 +92,8 @@ The discarded planes contribute exponent 128 and the retained planes 16. In this
 
 ### The native SU(2) Wilson plane also obstructs that inference
 
+The earlier `YM-R16-sheet-seed.md` gives the SU(2) torus character formula, bounds the stack's transverse multiplicity, and shows that its cost tends to zero along logarithmic running on increasing boxes. The fixed-box argument here isolates what a normalized block can deduce without such a scale estimate.
+
 The same stack can use \(k_\beta(g)=\exp(\beta\chi_{1/2}(g)/2)\) on active plaquettes. Write \(k_\beta=\sum_j d_j a_j\chi_j\), \(a_j=d_j^{-1}\int k_\beta\chi_j\,dg\), \(d_j=2j+1\), with \(j=0,\tfrac12,\ldots\). All \(a_j\ge0\). Indeed the exponential series is a positive combination of tensor powers of the fundamental character, and each tensor power decomposes into nonnegative integer multiplicities. Evaluating at the identity gives \(\sum d_j^2a_j=e^\beta\), which justifies uniform absolute summation. Also \(a_j\le a_0\) by \(|\chi_j|\le d_j\).
 
 On a closed periodic plane of A fine faces, expand the characters and integrate the edge matrices. Each shared link forces matching representation labels and contributes \(1/d_j\) by Schur orthogonality. Connectedness makes the label common to all faces. The contraction gives one free dimension factor per vertex. Thus the dimension exponent is \(F-E+V=0\) and \(Z_A=\sum_j a_j^A\). This argument applies to the regular periodic grids used here, with distinct adjacent faces. It gives
