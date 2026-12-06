@@ -226,3 +226,57 @@ pub fn run() -> bool {
     );
     all_ok
 }
+
+/// Comparison with the first derivation (added after commit 1; not part of the
+/// derivation above). Its three-bond path: both endpoints pinned to e1, unit couplings,
+/// F_x = (t1+t3) a at the first free site and F_y = (t2+t4) b at the second.
+pub fn comparison_path() {
+    println!("-- O(3) three-bond path of the first derivation --");
+    let k = 6;
+    let e1 = [qi(1), qi(0), qi(0)];
+    let c = |v: &[Q; 3]| -> [Poly; 3] {
+        [Poly::constant(v[0].clone()), Poly::constant(v[1].clone()), Poly::constant(v[2].clone())]
+    };
+    let s = |base: usize| -> [Poly; 3] { [Poly::var(base), Poly::var(base + 1), Poly::var(base + 2)] };
+    let g = Graph {
+        spins: vec![c(&e1), s(0), s(3), c(&e1)],
+        edges: vec![(0, 1, qi(1)), (1, 2, qi(1)), (2, 3, qi(1))],
+    };
+    let mut m = Moments::new(&[(0, 3), (3, 3)]);
+    let (a, b) = (gen(1), gen(2));
+    let f: [[Q; 4]; 4] = [
+        [qi(0), qi(1), qi(0), qi(0)],
+        [qi(0), qi(0), qi(1), qi(0)],
+        [qi(0), qi(1), qi(0), qi(0)],
+        [qi(0), qi(0), qi(1), qi(0)],
+    ];
+    let gens = [a.clone(), b.clone(), a, b];
+    let pot = |x: usize| -> TR<Mat3<Q>> {
+        TR::linear(&[
+            (1, gens[0].scale(&f[0][x])),
+            (2, gens[1].scale(&f[1][x])),
+            (3, gens[2].scale(&f[2][x])),
+            (4, gens[3].scale(&f[3][x])),
+        ])
+    };
+    let mut lin = Vec::new();
+    let mut bf = Vec::new();
+    for (x, y, _) in &g.edges {
+        let (fx, fy) = (pot(*x), pot(*y));
+        let df = fy.sub(&fx);
+        let prod = fx.exp_nil().mul(&df.exp_nil()).mul(&fy.neg().exp_nil());
+        lin.push(df);
+        bf.push(prod.log_unip(true));
+    }
+    let eb = bf[1].exp_nil();
+    println!("  middle bond: D_12 B = c/2: {}", bf[1].0[mask(&[1, 2])].sub(&gen(3).scale(&q(1, 2))).is_zero());
+    println!("  middle bond: D_1234 B = 0: {}", bf[1].0[ALL].is_zero());
+    println!("  middle bond: D_1234 (exp B)_11 = {}", eb.0[ALL].0[0][0]);
+    let w = w_of_twist(&g, &lin, k, &mut m);
+    println!("  D_1234 W(dF) = {}", ser_fmt(&w[ALL]));
+    let field = |s: usize| -> Vec<Mat3<Q>> { bf.iter().map(|x| x.0[s].clone()).collect() };
+    let p1 = d2w(&g, &field(mask(&[1, 2])), &field(mask(&[3, 4])), k, &mut m);
+    let p2 = d2w(&g, &field(mask(&[1, 4])), &field(mask(&[2, 3])), k, &mut m);
+    let sum: Vec<Q> = p1.iter().zip(p2.iter()).map(|(x, y)| x + y).collect();
+    println!("  sum of the two commutator Hessians = {}", ser_fmt(&sum));
+}

@@ -241,3 +241,51 @@ Since the corner response R is gradient-invariant and obeys the corner form of (
 **(iii) Deformations on the gauge quotient.** A gauge-invariant deformation with an exact Ward identity induced by a change of variables has the form S∘Φ − S + log J_Φ with Φ gauge-covariant, or infinitesimally Y(S) + div Y for a gauge-covariant vector field Y. **Proposition D** (conjectured; it rests on the solvability of the weighted Poisson equation e^{−S}div(e^S∇ψ) = g on a compact connected manifold for g of mean zero, which I quote from memory, unverified): every smooth gauge-invariant function of Gibbs mean zero is of this form with Y = ∇ψ, ψ gauge-invariant. So first-order Ward identities on the quotient carry no structure by themselves; structure needs a finite-dimensional source space with a group action, which is (i). The gauge-invariant rigid sources are the central ones, M_c ∈ {±1}: their classes form H²(Λ;Z₂), the 't Hooft fluxes, and they admit no derivatives.
 
 **(iv) Conjecture.** Any source family for which an analogue of N1's family inequality improves on (2.6) by a factor tending to zero with the container size must be configuration-dependent, and the extra terms of §5 (the 13|24 pairing and ⟨X(C₁₂₃₄)⟩, and the difference between configuration-dependent and fixed responses) must then be controlled by an independent estimate, for instance smallness of U_p − 1 at weak coupling. I have no such estimate; the computations above show that at order b these terms are of the same size as the N1-type pairings.
+
+## 8. Comparison with the first derivation
+
+Written after commit 1 (the derivation above, with its code and recorded output). I then read `PLAN/notes/YM-G03-gauge-fourth-variation-codex.md` (the first derivation), its recorded output `PLAN/ledger/evidence/YM-G03/exact.txt`, and the G03b note `PLAN/notes/YM-G03b-source-families-codex.md` on its own branch. Sections 1–7 are unchanged; reading these notes revealed no error in them. The run script was changed in a separate commit (it now stops on a failed build); the recorded output was regenerated with it and differs from commit 1's only in timings and one removed compiler warning.
+
+Their checkable numbers were recomputed with this crate in a separate section, `run.sh compare`, recorded in `PLAN/ledger/evidence/YM-G03-second/compare_output.txt`. Values marked "recomputed" come from there; "by hand" means I rederived them on paper from definitions.
+
+### 8.1 The first derivation, item by item
+
+| Item (first derivation) | Their value or claim | Mine | Status |
+|---|---|---|---|
+| O(3): (2.10)–(2.12) and the second-variation identity | proved; checked through β⁵ on their path | proved and checked through b⁶ on a different path (§2) | agree |
+| Single free bond: ⟨X²⟩ = −⟨H₂⟩ = (2/3)β(coth β − 1/β), coefficients 2/9, −2/135 | as stated | by hand: X = β e₁·(s_y × s_x), so ⟨X²⟩ = (β²/3)(1 − ⟨z²⟩) with z = s_x·s_y and ⟨z²⟩ = 1 − 2(coth β − 1/β)/β, giving their formula | agree |
+| Three-bond path pinned to e₁: cross-color D²B = c/2, D₁₂₃₄B = 0 | as stated | recomputed: D₁₂B = c/2, D₁₂₃₄B = 0 | agree |
+| same path: D₁₂₃₄(exp B)₁₁ | −1/2 | recomputed: −1/2 | agree |
+| same path: D₁₂₃₄W(dF) = sum of the two commutator Hessians | −β³/18 + β⁵/90 + O(β⁶) | recomputed: −b³/18 + b⁵/90 + 8b⁶/2025, equal to the sum of the pairings through b⁶ | agree (one more order) |
+| Local SU(2) derivatives H₂, H₃, H₄ | formulas via A² = −\|A\|² | same H₂ (= −bτ(U_p)\|L\|², used in §4) | agree |
+| Trace control at P = (1,1,1,1)/2: D₁H, D₁₃H, D₁₂₃H, D₁₂₃₄H | −1/2, −1/2, 1/6, 1/6 | recomputed: −1/2, −1/2, 1/6, 1/6 | agree |
+| Ward identity with acceleration, their (1)–(2): 0 = ⟨X(C′)² + H₂(C′,C′) + X(C″)⟩, C″ = Σ_{j<k}[Y_j,Y_k] | proved | (4.1), with C″ = Σ_{i<j}[κ_i,κ_j]; checked exactly through b⁴ (§4) | agree (left versus right insertions; same structure) |
+| T1: second variation along the linear covariant coboundary is strictly negative | for their direction E = Im V/\|Im V\| (left multiplication of U, V fixed), for every β > 0; series begins −β/3; Haar moment 1/3 | for the constant direction a = e₁ on U (right multiplication): exact series −b/3 + b²/36 + b³/72 − 31b⁴/8640, values at b = ½, 1, 2 negative with error bounds; their moment 1/3 checked by hand: (8/3)E[v₀²(1−v₀²)] = (8/3)(1/4 − 1/8) = 1/3 | agree on the conclusion and on the leading coefficient −1/3 for a unit direction; the two directions differ, so higher coefficients are not comparable |
+| Mixed fourth coefficient of the induced log at U = 1, V = (3+4e₃)/5, L on U | −448/625 e₃ | recomputed: (0, 0, 0, −448/625) | agree |
+| Half-turns rotate the background and give no cancellation | stated | joint equivariance checked exactly (§5) | agree |
+| Item-2 verdict | undecided (the linear covariant coboundary violates the required second-variation Ward identity) | absent (counterexample) | **differ** |
+
+Two differences of method, neither a contradiction. (i) Their second-variation direction is gauge-equivariant: it descends to the gauge quotient and leaves the Wilson action invariant (P(t) = e^{tE}Pe^{−tE}, so X(C′) = 0 pointwise). Mine is a fixed-color right multiplication: an identity upstairs, not a change of variables on the quotient. The packet's W(B) and its assumed identity are defined upstairs, so both are legitimate tests, and theirs shows that the failure is not an artifact of a non-equivariant direction. (ii) They prove strict negativity for every β > 0; I have the exact series and values at three couplings, with the quadratic form λ(b)(|a|² + |c|² − a·c) for all constant directions.
+
+On the verdict. The first derivation stops when the second-variation identity fails and does not write the family decomposition. I go one step further and test the direct analogue of (2.15) and of Proposition 2.2 for fixed plaquette twists: on T1 every untransported cost vanishes while R(Q,Q̄) = 16 r₁(b) > 0 (§6(a)), and similarly on T2. That decides the direct analogue negatively, hence "absent (counterexample)". For the configuration-dependent reading I agree that nothing is decided by a sign: the extra terms of (5.1) are nonzero, but I have no sign counterexample for them (they were positive in my six real examples). I therefore keep my verdict, with the scope stated in §6. The G03b note (below) proves r_p(b) > 0 on every finite two-dimensional torus and every b > 0, which extends my counterexample to all couplings.
+
+### 8.2 The G03b note, item by item
+
+| Item (G03b) | Their value or claim | Mine | Status |
+|---|---|---|---|
+| 1. Link-induced sources factor into transported increments; Ward identities include the Haar Jacobian; their (2) is the counterpart of N1 (2.10) | proved | §3: κ-factorization of e^{B^U} checked exactly; §5: C^U is the special case of their (2) with right multiplication by e^{−F} and zero Jacobian; Proposition D is the infinitesimal form | agree |
+| 2. Commutator score square 2σ_C², cancelled in mean by the remainder 2Cσ_C; table of coefficients; pointwise values (0, 4) and (6272/15625, −2556/625) | proved, exact | not recomputed (different construction: configuration-dependent flows with vanishing nested bracket). The leading entries 1 and 2 follow from their stated div B = 2h, div C = −2k and E[h²] = E[k²] = 1/4, so that check is not independent | not independently checked; consistent with my finding (§6) that the square exists but the identity it would feed carries no information |
+| 3. External plaquette Hessian strictly negative definite on every finite 2D torus, (8a) | proved | my r₁, r₂ (moment series, §4 and `chars`) agree with their (8a) to twelve digits at b = 0.25, 1, 4 (recomputed) | agree; their result is for all tori and all b > 0 |
+| 3. T2 zero-flux coboundary: curvature −β²/8, diagonal entry −1/16 at degree two | as stated | D²W(dA e₁, dA e₁) = −(1/8)η²b² + (31/3456)η²b⁴ + …, r₂ = b²/16 + … (§4) | agree exactly |
+| 3. One cell: Z(1) > Z(−1); linear part β cos θ/4 | proved | ⟨τ⟩ = 1/4 + …; Z₁(b) − Z₁(−b) = 2(cosh b − I₀(b))/b > 0, since (2k)! < 4^k (k!)² for k ≥ 1 (by hand, from my closed form) | agree |
+| 4. One cell: density p(u) = ½ + arcsin(u)/π of u = τ(UVU⁻¹V⁻¹) | proved | equivalent to my class-angle density (π − θ) sin θ/π with u = cos θ | agree |
+| 4. Moments (1/4, 1/3, 5/32, 1/5) | exact | recomputed: 1/4, 1/3, 5/32, 1/5 | agree |
+| 4. r = x/4 − x³/64 + O(x⁵), Δ = x/2 − x³/48 + O(x⁵) | exact | recomputed from Z₁: r = (cosh x − I₀(x))/sinh x = x/4 − x³/64 + 17x⁵/11520 + …; Δ = 2 artanh r = x/2 − x³/48 by hand | agree |
+| 4. Positivity of sector coefficients and the differential inequality (9)–(10) | proved | not checked | outside this packet |
+| 5. R1 obstructed in its direct link-Ward formulation; 5% probability | proved (obstruction); speculation (probability) | §6 and §7: direct analogue fails; rigid families give no gain (Lemma B) | agree on the obstruction; I give no probability |
+
+Where my derivation adds to the two notes: the exact second-variation series and quadratic form on T1 (§4); the order-b values of all terms of the gauge form (5.1) of (2.14), including the non-vanishing 13|24 pairing and ⟨X(C₁₂₃₄)⟩ (§5); the explicit counterexample to the direct analogue of (2.15) and (2.8) (§6); and the corner-twist family with Lemmas A and B (§§3, 7), which neither note considers. G03b's remark that treating the four occurrences of a link as independent unknowns loses the lift constraint does not apply to corner twists: there each link end carries one increment, common to all corners at that end, and the sources are corner insertions, not plaquette insertions.
+
+Where they add to mine: strict negativity for all couplings (first derivation, for an equivariant direction; G03b (8a), for every fixed face direction on every two-dimensional torus), the flow-commutator square and its exact cancellation, and the sector analysis of the stack coupling.
+
+Labels after the comparison: the items marked "agree" with "recomputed" were now computed independently by two model families with named checks; under the README definition they qualify as **verified** once the review of this packet confirms the comparison. I have not changed the labels in §§1–7.

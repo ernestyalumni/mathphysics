@@ -3,8 +3,10 @@
 # Build output stays in ./target (ignored by git); compiler messages go to stderr.
 # The recorded output is output.txt (stdout of this script).
 # Sections (any subset may be passed): o3 pointwise second rule second-quad finite-b
-# chars corner fourth-real fourth. With no argument every section runs (about 6 minutes
-# on 12 cores; the quadrature sections are multithreaded).
+# chars corner fourth-real fourth compare. With no argument every section except
+# compare runs (about 6 minutes on 12 cores; the quadrature sections are
+# multithreaded). The section compare (added after the derivation was committed) runs
+# only when named: `run.sh compare > compare_output.txt`.
 # Exit status: nonzero if the build fails (the executable is then not run) or if any
 # check fails.
 set -euo pipefail

@@ -1,5 +1,6 @@
 mod alg;
 mod chars;
+mod compare;
 mod corner;
 mod engine;
 mod field;
@@ -59,6 +60,10 @@ fn main() {
     if want("fourth") {
         ok &= numerics::fourth_order_haar();
         stamp("fourth");
+    }
+    if args.iter().any(|a| a == "compare") {
+        compare::run();
+        stamp("compare");
     }
     println!("ALL CHECKS: {}", if ok { "PASS" } else { "FAIL" });
     if !ok {
