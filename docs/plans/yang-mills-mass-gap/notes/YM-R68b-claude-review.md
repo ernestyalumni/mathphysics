@@ -4,7 +4,7 @@ Request R-12. Reviewer session `claude-opus55-r68b-review`. Author: Codex. This 
 
 ## Result
 
-1. **Part A verdict: `changes` (minor; no mathematical error found).** The numbered changes are A-3, A-4, A-6 and A-7 below. Every numerical claim of part A was recomputed by a method different from the author's and agrees exactly.
+1. **Part A verdict: `changes` (minor; no mathematical error found).** The numbered changes are A-3, A-4, A-6 and A-7 below. Every numerical claim of part A was recomputed and agrees exactly. The stack and formula (4) were recomputed by a program whose method differs from the author's. The 2×2 purity 257/289 and the tag moments 1/8, 0 and 1/64 were checked by hand.
 2. On a pulled-back fine input, the pinned November kernel at any two lifts of a coarse site sees the *same* expanded configuration. It therefore has the same tag law and the same tag-to-frame map at both lifts, and the tags at the two lifts are independent. The equalities of expansion, frames, connectors, predictions and site-tag masses at a lift and at its projection are proved in Lean against the compiled November objects (**kernel-checked**: `R68bReview.expand_lift`, `frames_lift`, `connector_lift`, `prediction_lift`, `frameMass_lift`). On the minimizing branch the frame ignores the tag, and both lifts receive the identical selected frame. On the fallback branch they receive independent frames. (**source-claims** for this branch description; A-1.)
 3. The selected minimizing frame is a function of the score function alone, and the selected bond element of the bond cost alone, with no uniqueness hypothesis (**kernel-checked**: `R68bReview.selected_congr`, `best_congr`). The score reads only links of the patch box of radius (J+3)L. Agreement on that box therefore fixes the selected frame without `frame_unique` (**source-claims**: route-in-box argument by hand; A-2). The footprint hypothesis of the collar estimate (3) needs the base coarse side to exceed 2J+6 ≥ 14 plus the extent of H (A-3).
 4. The decoupled four-dimensional Z₂ stack was integrated independently, by GF(2) kernels of the raw four-dimensional incidence. This gives 144 planes on each box, of which 128 are discarded and 16 retained. The plane masses are 257/256 and 65537/65536, and the purity is (65537/66049)^144. The bound κ ≥ 73728/66049 holds, with κ = 1.120611190848, and the scalar carries exactly 128/144 = 8/9 of κ in the stated representation. (**verified**: author's numbers, second family, `stack_check.rs`.)
@@ -17,7 +17,7 @@ Request R-12. Reviewer session `claude-opus55-r68b-review`. Author: Codex. This 
 
 | Statement | Label |
 | --- | --- |
-| Result 1, 7 (verdicts) | review judgments |
+| Result 1, 7 (verdicts) | review verdicts, not truth claims; their supporting statements carry the labels in the rows below |
 | Result 2, 3: lift equalities and choice congruence | kernel-checked (seven named declarations in `LiftKernel.lean`, axioms propext, Classical.choice, Quot.sound only) |
 | Result 2, 3: branch description, footprint of the score, quantitative footprint condition | source-claims (definitions read at the pinned lines below) |
 | Result 4 (stack numbers, 8/9 split) | verified (independent exact recomputation by a second model family) |
