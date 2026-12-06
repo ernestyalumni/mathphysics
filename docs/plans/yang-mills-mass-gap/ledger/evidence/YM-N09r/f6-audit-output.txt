@@ -1,0 +1,198 @@
+# f6_audit (YM-N09r): independent reduction of one twist label; standard library only
+
+## A. Gauss-Legendre rule of 12 points, by bisection
+largest error of the moments x^0 .. x^23: 8.88e-16; largest asymmetry of nodes and weights: 0.00e0
+  node  0  z = -0.981560634246719  w = 0.047175336386512
+  node  1  z = -0.904117256370475  w = 0.106939325995318
+  node  2  z = -0.769902674194305  w = 0.160078328543346
+  node  3  z = -0.587317954286617  w = 0.203167426723066
+  node  4  z = -0.367831498998180  w = 0.233492536538355
+  node  5  z = -0.125233408511469  w = 0.249147045813403
+  node  6  z = +0.125233408511469  w = 0.249147045813403
+  node  7  z = +0.367831498998180  w = 0.233492536538355
+  node  8  z = +0.587317954286617  w = 0.203167426723066
+  node  9  z = +0.769902674194305  w = 0.160078328543346
+  node 10  z = +0.904117256370475  w = 0.106939325995318
+  node 11  z = +0.981560634246719  w = 0.047175336386512
+
+## B. Jobs and files
+machine 0: 48 job lines, 48 files read and checked; run files in the folder not in the job list: 0; partial files: 0
+machine 1: 48 job lines, 48 files read and checked; run files in the folder not in the job list: 0; partial files: 0
+label F6-a0, beta 2.3467; 96 runs; nodes {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}; replicas {0, 1, 2, 3, 4, 5, 6, 7}
+distinct seeds: 96; seed = 146010000 + 100 node + replica for every job: true
+distinct data fingerprints (FNV-1a of the rows): 96
+every run at node k has a partner at node 11-k with exactly the opposite z (as written in the job lines): true
+problems found: 0
+final plaquette, mean over runs: even replicas (hot start) 0.614462, odd replicas (cold start) 0.614014
+machine 0: run time per run from 2515 s to 2734 s
+machine 1: run time per run from 2902 s to 3519 s
+
+## C. Registered reduction, recomputed (same column format as twist_reduce report)
+F6-a0: beta=2.3467 nodes=12
+   k        z        w  runs blocks        plain        se   tau   integrated        se   tau
+   0 -0.98156 0.04718     8  70000   -88.072082  0.001606  0.54   -88.071099  0.001190  0.53
+   1 -0.90412 0.10694     8  70000   -85.238878  0.001683  0.53   -85.239445  0.001277  0.53
+   2 -0.76990 0.16008     8  70000   -79.558318  0.001933  0.55   -79.557440  0.001500  0.52
+   3 -0.58732 0.20317     8  70000   -69.698006  0.002330  0.54   -69.697226  0.001951  0.54
+   4 -0.36783 0.23349     8  70000   -52.589409  0.003218  0.54   -52.589158  0.002904  0.55
+   5 -0.12523 0.24915     8  70000   -21.671644  0.004846  0.54   -21.671155  0.004584  0.54
+   6 +0.12523 0.24915     8  70000   +21.692805  0.004827  0.53   +21.693021  0.004572  0.53
+   7 +0.36783 0.23349     8  70000   +52.604557  0.003209  0.54   +52.605517  0.002915  0.55
+   8 +0.58732 0.20317     8  70000   +69.694752  0.002421  0.58   +69.696730  0.002006  0.56
+   9 +0.76990 0.16008     8  70000   +79.565190  0.001885  0.52   +79.566309  0.001519  0.53
+  10 +0.90412 0.10694     8  70000   +85.243304  0.001758  0.57   +85.243575  0.001328  0.56
+  11 +0.98156 0.04718     8  70000   +88.075697  0.001611  0.55   +88.075639  0.001189  0.53
+  even part (X at z plus X at -z), integrated estimator:
+     z=0.12523: +0.021866 +- 0.006474
+     z=0.36783: +0.016360 +- 0.004114
+     z=0.58732: -0.000495 +- 0.002799
+     z=0.76990: +0.008868 +- 0.002135
+     z=0.90412: +0.004130 +- 0.001842
+     z=0.98156: +0.004540 +- 0.001682
+       plain: log r = -0.02321 +- 0.00512   r = 0.97705   1 - r = +0.02295 +- 0.00500
+  integrated: log r = -0.02638 +- 0.00470   r = 0.97396   1 - r = +0.02604 +- 0.00458
+F6: one ratio only: lower bound for the cost = 0.02603
+unrounded: log r1 = -0.02638270 +- 0.00469933; 1 - r1 = 0.02603771 +- 0.00457697
+
+## D. Error of the integrated estimator under several methods
+node   naive      registered  tau   bin 25     bin 125    bin 625    bin 4375   replica    replica/registered
+   0  0.001151   0.001190   0.53  0.001162   0.001132   0.001097   0.001118   0.001357   1.14
+   1  0.001244   0.001277   0.53  0.001233   0.001167   0.001106   0.001245   0.001014   0.79
+   2  0.001465   0.001500   0.52  0.001459   0.001490   0.001509   0.001154   0.001362   0.91
+   3  0.001879   0.001951   0.54  0.001889   0.001874   0.001717   0.001509   0.001323   0.68
+   4  0.002768   0.002904   0.55  0.002760   0.002698   0.002644   0.001854   0.002075   0.71
+   5  0.004427   0.004584   0.54  0.004429   0.004480   0.004779   0.004836   0.004381   0.96
+   6  0.004444   0.004572   0.53  0.004427   0.004347   0.004319   0.003993   0.003830   0.84
+   7  0.002770   0.002915   0.55  0.002835   0.002815   0.002939   0.003599   0.004138   1.42
+   8  0.001891   0.002006   0.56  0.001914   0.001966   0.001991   0.002204   0.002284   1.14
+   9  0.001469   0.001519   0.53  0.001486   0.001490   0.001353   0.001440   0.001558   1.03
+  10  0.001253   0.001328   0.56  0.001289   0.001283   0.001273   0.001583   0.001430   1.08
+  11  0.001155   0.001189   0.53  0.001175   0.001137   0.001127   0.000946   0.001105   0.93
+error of log r1 (integrated estimator):
+  naive (no autocorrelation factor)            0.00453
+  registered (sqrt(2 tau), tau largest of 8)   0.00470
+  sqrt(2 tau) with tau the mean over 8 runs    0.00456
+  binned, bins of    1 blocks (   100 updates)  0.00453
+  binned, bins of    2 blocks (   200 updates)  0.00455
+  binned, bins of    5 blocks (   500 updates)  0.00456
+  binned, bins of   10 blocks (  1000 updates)  0.00456
+  binned, bins of   25 blocks (  2500 updates)  0.00454
+  binned, bins of   50 blocks (  5000 updates)  0.00456
+  binned, bins of  125 blocks ( 12500 updates)  0.00452
+  binned, bins of  250 blocks ( 25000 updates)  0.00459
+  binned, bins of  625 blocks ( 62500 updates)  0.00461
+  binned, bins of 1250 blocks (125000 updates)  0.00461
+  binned, bins of 4375 blocks (437500 updates)  0.00456
+  binned, bins of 8750 blocks (875000 updates)  0.00452
+  replica level (between runs, 8 per node)     0.00452   effective degrees of freedom 30
+  sum over nodes of (replica/registered)^2 = 11.73 for 12 nodes (chi-square with 84 degrees of freedom divided by 7 has mean 12, sd 1.85)
+whole-label estimates from one replica index at every node (8 independent estimates):
+  replica 0: log r1 = -0.02510
+  replica 1: log r1 = -0.02247
+  replica 2: log r1 = -0.03010
+  replica 3: log r1 = -0.01759
+  replica 4: log r1 = -0.03813
+  replica 5: log r1 = -0.01408
+  replica 6: log r1 = -0.03029
+  replica 7: log r1 = -0.03329
+  mean -0.02638, standard deviation 0.00811, error of the mean 0.00287 (7 degrees of freedom)
+
+## E. Plain against integrated estimator
+node  correlation of block means  var(integrated)/var(plain)  mean(plain - integrated)  registered se  replica se  z (replica)
+   0        0.7959                    0.5551                 -0.000982             0.000967       0.000713    -1.38
+   1        0.8123                    0.5776                 +0.000567             0.000973       0.001093    +0.52
+   2        0.8433                    0.6287                 -0.000878             0.001039       0.000795    -1.10
+   3        0.8856                    0.7024                 -0.000780             0.001073       0.000528    -1.48
+   4        0.9335                    0.8007                 -0.000251             0.001143       0.001161    -0.22
+   5        0.9688                    0.8937                 -0.000489             0.001201       0.001155    -0.42
+   6        0.9690                    0.8949                 -0.000216             0.001166       0.001103    -0.20
+   7        0.9333                    0.8050                 -0.000961             0.001156       0.000768    -1.25
+   8        0.8861                    0.7034                 -0.001978             0.001088       0.000875    -2.26
+   9        0.8436                    0.6303                 -0.001118             0.001010       0.001043    -1.07
+  10        0.8135                    0.5798                 -0.000271             0.000993       0.001060    -0.26
+  11        0.7974                    0.5607                 +0.000057             0.000966       0.001024    +0.06
+log r (plain) - log r (integrated) = +0.00317
+  registered convention (larger of the two errors, 0.00512): 0.62 errors
+  error of the difference from the paired block series, registered rule: 0.00165: 1.92 errors
+  error of the difference, replica level: 0.00145: 2.19 errors
+  chi-square of the 12 node differences (registered errors): 8.2 for 12 degrees of freedom
+  implied correlation of the two estimates of log r: 0.947
+  least-variance combination (not registered): weight -0.260 on plain: log r = -0.02721 +- 0.00468, 1 - r = 0.02684
+
+## F. Splits of the integrated estimator
+(node z below is a t statistic: with 8 runs per node it has 7 degrees of freedom, and the sum of 12 squares has mean 16.8 and standard deviation 9.7;
+ with 4 runs per node, 3 degrees of freedom, mean 36 and a standard deviation that is not finite)
+halves (blocks 0-4374 against 4375-8749), paired within each run: log r1 -0.02297 and -0.02980; paired difference (second minus first) -0.00683 +- 0.00856 (-0.80 errors, between-run error per node with 8 runs, 26 effective degrees of freedom); largest node |z| 1.85; sum of node z^2 16.0 for 12
+  node z: k0 +0.16, k1 -0.26, k2 +0.05, k3 +0.84, k4 +1.06, k5 +1.85, k6 -1.12, k7 +1.28, k8 -1.65, k9 -0.79, k10 -1.67, k11 +1.27
+first quarter (blocks 0-2186) against the rest, paired within each run: log r1 -0.01856 and -0.02899; paired difference (second minus first) -0.01042 +- 0.01035 (-1.01 errors, between-run error per node with 8 runs, 29 effective degrees of freedom); largest node |z| 3.22; sum of node z^2 23.0 for 12
+  node z: k0 -0.24, k1 -0.37, k2 +0.33, k3 +0.33, k4 +0.15, k5 +3.22, k6 -0.75, k7 +0.27, k8 -0.98, k9 -2.34, k10 -2.00, k11 +1.04
+first eighth (blocks 0-1092) against the rest, paired within each run: log r1 -0.03255 and -0.02550; paired difference (second minus first) +0.00705 +- 0.01387 (+0.51 errors, between-run error per node with 8 runs, 28 effective degrees of freedom); largest node |z| 1.83; sum of node z^2 10.7 for 12
+halves, hot starts only: log r1 -0.02741 and -0.03440; paired difference (second minus first) -0.00700 +- 0.01028 (-0.68 errors, between-run error per node with 4 runs, 14 effective degrees of freedom); largest node |z| 2.53; sum of node z^2 21.0 for 12
+halves, cold starts only: log r1 -0.01853 and -0.02519; paired difference (second minus first) -0.00667 +- 0.01413 (-0.47 errors, between-run error per node with 4 runs, 8 effective degrees of freedom); largest node |z| 1.71; sum of node z^2 11.0 for 12
+first quarter against the rest, hot starts only: log r1 -0.02898 and -0.03155; paired difference (second minus first) -0.00257 +- 0.01517 (-0.17 errors, between-run error per node with 4 runs, 11 effective degrees of freedom); largest node |z| 3.94; sum of node z^2 36.0 for 12
+first quarter against the rest, cold starts only: log r1 -0.00815 and -0.02643; paired difference (second minus first) -0.01828 +- 0.01545 (-1.18 errors, between-run error per node with 4 runs, 7 effective degrees of freedom); largest node |z| 2.14; sum of node z^2 12.0 for 12
+hot (even replicas) against cold (odd replicas), whole runs: log r1 -0.03091 +- 0.00662 and -0.02186 +- 0.00661 (registered errors); difference -0.00905: -0.97 combined registered errors, -1.02 combined replica-level errors (3 degrees of freedom per node and group); largest node |z| 1.60; sum of node z^2 8.3 for 12
+hot against cold, first quarter of each run only: log r1 -0.02898 +- 0.01357 and -0.00815 +- 0.01320 (registered errors); difference -0.02082: -1.10 combined registered errors, -0.98 combined replica-level errors (3 degrees of freedom per node and group); largest node |z| 1.62; sum of node z^2 6.9 for 12
+hot against cold, last three quarters of each run: log r1 -0.03155 +- 0.00769 and -0.02643 +- 0.00771 (registered errors); difference -0.00512: -0.47 combined registered errors, -0.61 combined replica-level errors (3 degrees of freedom per node and group); largest node |z| 1.66; sum of node z^2 6.0 for 12
+machine 0 (replicas 0-3) against machine 1 (replicas 4-7): log r1 -0.02382 +- 0.00660 and -0.02895 +- 0.00657 (registered errors); difference +0.00513: +0.55 combined registered errors, +0.54 combined replica-level errors (3 degrees of freedom per node and group); largest node |z| 1.86; sum of node z^2 10.3 for 12
+two by two (start, machine), whole runs, registered errors:
+  hot,  machine 0: log r1 = -0.02760 +- 0.00921   (2 runs per node)
+  cold, machine 0: log r1 = -0.02003 +- 0.00930   (2 runs per node)
+  hot,  machine 1: log r1 = -0.03421 +- 0.00929   (2 runs per node)
+  cold, machine 1: log r1 = -0.02369 +- 0.00921   (2 runs per node)
+
+## G. Bootstrap over the runs of each node (20000 resamples, fixed seed)
+1 - r1: bootstrap mean 0.02604, standard deviation 0.00411 (times sqrt(8/7): 0.00439); 2.5% and 97.5% points 0.01797, 0.03414; fraction at or below the one-ratio bound 0.1738
+
+## H. Quadrature: shapes fitted to the six even-part values (exploratory)
+even part g(z) = <X>_z + <X>_-z: z, g, registered error, replica-level error
+  0.12523  +0.021866  0.006474  0.005819
+  0.36783  +0.016360  0.004114  0.004629
+  0.58732  -0.000495  0.002799  0.002639
+  0.76990  +0.008868  0.002135  0.002069
+  0.90412  +0.004130  0.001842  0.001753
+  0.98156  +0.004540  0.001682  0.001749
+rule value of int_0^1 g = 0.011242 (log r1 = -beta times it = -0.02638)
+the one-ratio bound corresponds to int_0^1 g = 0.009577; a change of -0.001665 in the integral would reach it
+fits with registered errors:
+  shape             width(best)  chi2   eps(best)   eps over chi2 <= min + 1      width range        1 - r1 corrected (best; range)
+  Lorentz + const   0.258        11.43  -0.00301   [-0.06827, -0.00007]        [0.118, 0.433]     0.02612; [0.02604, 0.02792]
+  Lorentz           0.414        12.59  -0.00011   [-0.00099, -0.00000]        [0.318, 0.571]     0.02604; [0.02604, 0.02606]
+  Gauss + const     0.238        10.24  -0.00000   [-0.00005, -0.00000]        [0.193, 0.300]     0.02604; [0.02604, 0.02604]
+  Gauss             0.588        15.58  -0.00000   [-0.00000, +0.00000]        [0.491, 0.753]     0.02604; [0.02604, 0.02604]
+  Lorentz + const with the width fixed at 0.19 (the shapes fitted at B6 and C6): chi2 11.68, eps -0.01356, 1 - r1 corrected 0.02639
+  Lorentz + const with the width fixed at 0.22 (the shapes fitted at B6 and C6): chi2 11.51, eps -0.00697, 1 - r1 corrected 0.02622
+fits with replica-level errors:
+  shape             width(best)  chi2   eps(best)   eps over chi2 <= min + 1      width range        1 - r1 corrected (best; range)
+  Lorentz + const   0.220        12.00  -0.00680   [-0.76591, -0.00019]        [0.012, 0.384]     0.02621; [0.02604, 0.10658]
+  Lorentz           0.407        13.67  -0.00013   [-0.00104, -0.00001]        [0.316, 0.554]     0.02604; [0.02604, 0.02606]
+  Gauss + const     0.227        10.78  -0.00000   [-0.00015, -0.00000]        [0.179, 0.284]     0.02604; [0.02604, 0.02604]
+  Gauss             0.588        17.07  -0.00000   [-0.00000, +0.00000]        [0.491, 0.770]     0.02604; [0.02604, 0.02604]
+  Lorentz + const with the width fixed at 0.19 (the shapes fitted at B6 and C6): chi2 12.05, eps -0.01337, 1 - r1 corrected 0.02639
+  Lorentz + const with the width fixed at 0.22 (the shapes fitted at B6 and C6): chi2 12.00, eps -0.00687, 1 - r1 corrected 0.02622
+narrow dip needed to bring the value to the one-ratio bound (pure Lorentz dip -h/(1+z^2/z0^2) not seen by the rule):
+  width 0.02: depth h = 0.0702; it lowers g at the innermost node by 0.0017 (seen in the data) and g(0) to about -0.0466
+  width 0.05: depth h = 0.0476; it lowers g at the innermost node by 0.0065 (seen in the data) and g(0) to about -0.0192
+  width 0.08: depth h = 0.0556; it lowers g at the innermost node by 0.0161 (seen in the data) and g(0) to about -0.0176
+  width 0.10: depth h = 0.0697; it lowers g at the innermost node by 0.0272 (seen in the data) and g(0) to about -0.0207
+
+## I. Conditions and predictions at x = 1.90
+one-ratio necessary condition: (1 + r1^2)/2 >= exp(-1/45), i.e. 1 - r1 <= 0.022224, log r1 >= -0.022475
+three-ratio necessary condition: (1 + 3 r1^2 + 3 r2^2 + r3^2)/8 >= exp(-1/45) = 0.978023
+  largest Parseval sum compatible with the measured r1 and nonnegative sector weights (grid): 0.974301 at w = (0.9870, 0.0000, 0.0000, 0.0130); (1 + r1^2)/2 = 0.974301
+  the same under w1 >= w2 and w1 >= w3 (each one-flux sector at least as heavy as each two- and three-flux sector): 0.954784 at w = (0.9771, 0.0033, 0.0032, 0.0032); (1 + 7 r1^2)/8 = 0.955027
+  under that ordering the three-ratio condition requires 1 - r1 <= 0.012638, log r1 >= -0.012719
+distance of the measured log r1 = -0.02638 from each bound, in standard errors of log r1 (positive: the measurement lies on the violating side):
+  registered                     error 0.00470: one-ratio +0.83 (one-sided normal probability of an excess at least this large if the true value were at the bound: 0.203); three-ratio under the ordering +2.91 (0.0018)
+  replica level                  error 0.00452: one-ratio +0.86 (one-sided normal probability of an excess at least this large if the true value were at the bound: 0.194); three-ratio under the ordering +3.02 (0.0013)
+  bins of 625 blocks             error 0.00461: one-ratio +0.85 (one-sided normal probability of an excess at least this large if the true value were at the bound: 0.198); three-ratio under the ordering +2.97 (0.0015)
+  whole-label replica estimates  error 0.00287: one-ratio +1.36 (one-sided normal probability of an excess at least this large if the true value were at the bound: 0.086); three-ratio under the ordering +4.77 (0.0000)
+registered decision rule: 1 - r1 +- 1.96 SE = [0.01707, 0.03501] against 0.02222: undecided
+at the same central value the error would have to shrink by 0.43, that is 5.5 times the statistics, for the rule to decide
+models at x = 1.90 (recomputed here): one state 1 - r1 = 0.00247; all transverse momenta 0.01204
+scalar model: 1 - r1 = 0.02189, 1 - r2 = 0.03757, 1 - r3 = 0.04991; Parseval sum 0.943953 (needs 0.978023); lower bound for the cost 0.05768
+measured r1 with the model's r2, r3: Parseval sum 0.940913; lower bound for the cost 0.06090
+prediction 10 (|(1 - r1) - 0.0219| <= 0.0044 + 2 SE): deviation 0.00414, allowance 0.01355: holds; with the model value recomputed (0.02189): deviation 0.00415, 20% band 0.00438
+  with the replica-level error (0.00440) the allowance is 0.01320: holds
+prediction 11 (1 - r1 above 0.00247 by more than 2 SE): 5.14 registered SE, 5.35 replica-level SE
+prediction 1 (estimators within 3 errors, error the larger of the two): 0.62; with the paired error 1.92
