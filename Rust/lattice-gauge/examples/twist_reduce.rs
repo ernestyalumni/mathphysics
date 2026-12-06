@@ -3,6 +3,10 @@
 //! Usage: twist_reduce nodes
 //!        twist_reduce jobs <cells, e.g. B4,C4> <axes, e.g. 0> <first replica> <replicas>
 //!        twist_reduce report <folder> [<label> <beta> <size> <runs per node>]
+//!        twist_reduce inner-nodes | inner-jobs <first replica> <replicas> | inner <folder> <runs per node> [<F6 folder>]
+//!
+//! The `inner` forms belong to YM-N09c (nine signed nodes on the inner interval of F6; see
+//! `report_inner`). They leave the output of `nodes`, `jobs` and `report` unchanged.
 //!
 //! The ratio r = Z(twisted)/Z(untwisted) is obtained from log r = -beta int_{-1}^{1} <X>_z dz, where
 //! X is the sum of a0 over the twist stacks and z their coupling sign (see `twist_node`). The integral
@@ -66,6 +70,135 @@ fn gauss_legendre(count: usize) -> Vec<(f64, f64)> {
 
 fn seed(cell: usize, axes: &str, node: usize, replica: usize) -> u64 {
     140_000_000 + 1_000_000 * cell as u64 + 10_000 * axes.len() as u64 + 100 * node as u64 + replica as u64
+}
+
+/// YM-N09c, an exploratory cell registered on December 6, 2026: the inner interval [-a, a] of F6,
+/// a = the innermost positive node of the 12-point rule (written with 12 decimals, as in the F6 job
+/// lines), sampled at nine signed nodes -a, -3/32, -2/32, -1/32, 0, 1/32, 2/32, 3/32, a.
+const INNER_LABEL: &str = "F6in-a0";
+const INNER_CELL: usize = 6;
+
+fn inner_nodes() -> Vec<f64> {
+    let a: f64 = format!("{:.12}", gauss_legendre(NODES)[NODES / 2].0).parse().unwrap();
+    let h = 1.0 / 32.0;
+    vec![-a, -3.0 * h, -2.0 * h, -h, 0.0, h, 2.0 * h, 3.0 * h, a]
+}
+
+/// Composite trapezoid weights t on [-a, a] over the nine nodes (a node shared by two intervals is
+/// counted once, with the sum of its two half-widths), and the contrast weights d = t - a at the two
+/// end nodes and d = t elsewhere. D = sum_j d_j <X>_{z_j} is the trapezoid integral of <X> over
+/// [-a, a] minus 2a times the mean of the two end values; sum_j d_j = 0.
+fn inner_weights(z: &[f64]) -> (Vec<f64>, Vec<f64>) {
+    let m = z.len();
+    let mut t = vec![0.0; m];
+    for j in 0..m - 1 {
+        let h = z[j + 1] - z[j];
+        t[j] += h / 2.0;
+        t[j + 1] += h / 2.0;
+    }
+    let a = z[m - 1];
+    let mut d = t.clone();
+    d[0] -= a;
+    d[m - 1] -= a;
+    (t, d)
+}
+
+/// Seeds of YM-N09c: disjoint from every seed of YM-N09, which lie in [140 000 000, 150 000 000), and
+/// from the seeds 156 010 000 + 100 node (replica 0) that the pre-registration smoke test used.
+fn inner_seed(node: usize, replica: usize) -> u64 {
+    156_020_000 + 100 * node as u64 + replica as u64
+}
+
+/// Reading of YM-N09c (`expected` complete runs per node are registered); optional F6 folder for the
+/// comparison of the end nodes with the F6 nodes at the same z.
+fn report_inner(folder: &Path, expected: usize, f6: Option<&Path>) {
+    let beta = CELLS[INNER_CELL].2;
+    let z = inner_nodes();
+    let (t, d) = inner_weights(&z);
+    let mut rows = Vec::new();
+    for node in 0..z.len() {
+        let runs: Vec<(usize, (Vec<f64>, Vec<f64>))> =
+            (0..64).filter_map(|r| read_run(&folder.join(format!("{INNER_LABEL}-k{node}-r{r}.tsv"))).map(|run| (r, run))).collect();
+        if runs.is_empty() {
+            println!("{INNER_LABEL}: node {node} has no complete run; no result");
+            return;
+        }
+        rows.push(runs);
+    }
+    println!("{INNER_LABEL}: beta={beta:.4}, nine nodes on [-a, a], a = {:.12}", z[z.len() - 1]);
+    let fewest = rows.iter().map(Vec::len).min().unwrap();
+    let most = rows.iter().map(Vec::len).max().unwrap();
+    if fewest != expected || most != expected {
+        println!("  PARTIAL, DESCRIPTIVE ONLY: the nodes have between {fewest} and {most} complete runs; {expected} are registered");
+    }
+    println!("   j        z    trapezoid     contrast  runs blocks        plain        se   tau   integrated        se   tau");
+    let mut stats = Vec::new();
+    for (j, runs) in rows.iter().enumerate() {
+        let plain: Vec<Vec<f64>> = runs.iter().map(|r| r.1 .0.clone()).collect();
+        let integrated: Vec<Vec<f64>> = runs.iter().map(|r| r.1 .1.clone()).collect();
+        let (p, i) = (summary(&plain), summary(&integrated));
+        println!(
+            "  {j:>2} {:+.5} {:.10} {:+.10} {:>5} {:>6} {:+12.6} {:9.6} {:5.2} {:+12.6} {:9.6} {:5.2}",
+            z[j], t[j], d[j], runs.len(), plain.iter().map(Vec::len).sum::<usize>(), p.0, p.1, p.2, i.0, i.1, i.2
+        );
+        stats.push((p, i));
+    }
+    let mid = z.len() / 2;
+    println!("  even part g(z) = X(z) + X(-z), integrated estimator (g(0) = 2 X(0)):");
+    for j in mid..z.len() {
+        let (a, b) = (stats[j].1, stats[z.len() - 1 - j].1);
+        let (g, e) = if j == mid { (2.0 * a.0, 2.0 * a.1) } else { (a.0 + b.0, (a.1 * a.1 + b.1 * b.1).sqrt()) };
+        println!("     z={:.5}: {g:+.6} +- {e:.6}", z[j]);
+    }
+    for (name, pick) in [("plain", 0usize), ("integrated", 1)] {
+        let value = |s: &((f64, f64, f64), (f64, f64, f64))| if pick == 0 { s.0 } else { s.1 };
+        let total: f64 = stats.iter().zip(&t).map(|(s, w)| w * value(s).0).sum();
+        let ends = z[z.len() - 1] * (value(&stats[0]).0 + value(&stats[z.len() - 1]).0);
+        let contrast: f64 = stats.iter().zip(&d).map(|(s, w)| w * value(s).0).sum();
+        let error: f64 = stats.iter().zip(&d).map(|(s, w)| (w * value(s).1).powi(2)).sum::<f64>().sqrt();
+        println!(
+            "  {name:>10}: inner trapezoid integral T = {total:+.6}; end-pair constant C = {ends:+.6}; D = T - C = {contrast:+.6} +- {error:.6} (blocked); -beta D = {:+.6} +- {:.6}",
+            -beta * contrast,
+            beta * error
+        );
+    }
+    // Replica-based error: D from the runs of one replica index at every node; replicas independent.
+    let replicas: Vec<usize> = rows[0].iter().map(|r| r.0).filter(|r| rows.iter().all(|runs| runs.iter().any(|x| x.0 == *r))).collect();
+    let per_replica: Vec<f64> = replicas
+        .iter()
+        .map(|r| {
+            rows.iter().zip(&d).map(|(runs, w)| w * mean(&runs.iter().find(|x| x.0 == *r).unwrap().1 .1)).sum::<f64>()
+        })
+        .collect();
+    if per_replica.len() >= 2 {
+        let m = mean(&per_replica);
+        let sd = (per_replica.iter().map(|v| (v - m) * (v - m)).sum::<f64>() / (per_replica.len() as f64 - 1.0)).sqrt();
+        let list: Vec<String> = replicas.iter().zip(&per_replica).map(|(r, v)| format!("r{r} {v:+.6}")).collect();
+        println!("  integrated, replica-based: {}; mean {m:+.6} +- {:.6} ({} replicas, {} degrees of freedom)", list.join(", "), sd / (per_replica.len() as f64).sqrt(), per_replica.len(), per_replica.len() - 1);
+    }
+    if let Some(f6) = f6 {
+        println!("  end nodes against F6 at the same z (integrated estimator; F6 nodes 5 and 6, all complete runs):");
+        let mut f6_values = Vec::new();
+        for (j, k) in [(0usize, NODES / 2 - 1), (z.len() - 1, NODES / 2)] {
+            let runs: Vec<Vec<f64>> = (0..64).filter_map(|r| read_run(&f6.join(format!("F6-a0-k{k}-r{r}.tsv")))).map(|run| run.1).collect();
+            let old = summary(&runs);
+            let new = stats[j].1;
+            println!(
+                "     z={:+.5}: new {:+.6} +- {:.6}; F6 ({} runs) {:+.6} +- {:.6}; difference {:+.6} +- {:.6}",
+                z[j], new.0, new.1, runs.len(), old.0, old.1, new.0 - old.0, (new.1 * new.1 + old.1 * old.1).sqrt()
+            );
+            f6_values.push(old);
+        }
+        let (n0, n1) = (stats[0].1, stats[z.len() - 1].1);
+        let (o0, o1) = (f6_values[0], f6_values[1]);
+        println!(
+            "     even part g(a): new {:+.6} +- {:.6}; F6 {:+.6} +- {:.6}",
+            n0.0 + n1.0,
+            (n0.1 * n0.1 + n1.1 * n1.1).sqrt(),
+            o0.0 + o1.0,
+            (o0.1 * o0.1 + o1.1 * o1.1).sqrt()
+        );
+    }
 }
 
 /// Block means (plain, integrated) of one run; None if the file is missing or not complete.
@@ -244,6 +377,27 @@ fn main() {
             let axes_count = args[3].rsplit("-a").next().map(str::len).unwrap_or(1);
             report_label(Path::new(&args[2]), &args[3], args[4].parse().unwrap(), args[5].parse().ok(), axes_count, args[6].parse().unwrap());
         }
+        Some("inner-nodes") => {
+            let z = inner_nodes();
+            let (t, d) = inner_weights(&z);
+            println!("node\tz\ttrapezoid\tcontrast");
+            for j in 0..z.len() {
+                println!("{j}\t{:+.12}\t{:.12}\t{:+.12}", z[j], t[j], d[j]);
+            }
+            println!("sum\t\t{:.12}\t{:+.12}", t.iter().sum::<f64>(), d.iter().sum::<f64>());
+        }
+        Some("inner-jobs") if args.len() == 4 => {
+            let (first, replicas): (usize, usize) = (args[2].parse().unwrap(), args[3].parse().unwrap());
+            let (_, n, beta, _) = CELLS[INNER_CELL];
+            for replica in first..first + replicas {
+                for (node, z) in inner_nodes().iter().enumerate() {
+                    println!("{INNER_LABEL} {n} {beta:.4} 0 {node} {z:+.12} {} {replica}", inner_seed(node, replica));
+                }
+            }
+        }
+        Some("inner") if args.len() == 4 || args.len() == 5 => {
+            report_inner(Path::new(&args[2]), args[3].parse().unwrap(), args.get(4).map(Path::new));
+        }
         Some("scalar") if args.len() == 3 => {
             // Model of the addendum: the winding line of the short direction as a free real scalar field of
             // mass M on the three-torus of side 2n, antiperiodic along the twisted axes. With v = 2 n M =
@@ -284,7 +438,7 @@ fn main() {
             println!("  sum of squared sector weights = {weights:.5}; lower bound for the cost = {:.5}", -weights.ln());
         }
         _ => {
-            eprintln!("usage: twist_reduce nodes | jobs <cells> <axes> <first replica> <replicas> | report <folder> [<label> <beta> <size> <runs per node>] | scalar <size>");
+            eprintln!("usage: twist_reduce nodes | jobs <cells> <axes> <first replica> <replicas> | report <folder> [<label> <beta> <size> <runs per node>] | scalar <size> | inner-nodes | inner-jobs <first replica> <replicas> | inner <folder> <runs per node> [<F6 folder>]");
             std::process::exit(2);
         }
     }
