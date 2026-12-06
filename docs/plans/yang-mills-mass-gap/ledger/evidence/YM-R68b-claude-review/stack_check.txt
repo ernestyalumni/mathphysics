@@ -1,0 +1,18 @@
+box fine [6, 12, 12, 12] coarse [2, 4, 4, 4]
+  fine faces-only components (faces, kernel dim) -> count: {(72, 1): 144}
+  components (faces, coarse edges) -> count: {(0, 1): 256, (72, 0): 128, (72, 16): 16}
+  retained plane F(V) at pattern 0: kernel sum = formula (4) = 760833/524288
+  retained plane F(V) at pattern 1: kernel sum = formula (4) = 601263/524288
+  retained plane F(V) at pattern 2: kernel sum = formula (4) = 461457/524288
+box fine [12, 12, 12, 12] coarse [4, 4, 4, 4]
+  fine faces-only components (faces, kernel dim) -> count: {(144, 1): 144}
+  components (faces, coarse edges) -> count: {(0, 1): 512, (144, 0): 128, (144, 32): 16}
+  retained plane F(V) at pattern 0: kernel sum = formula (4) = 1021782012993/549755813888
+  retained plane F(V) at pattern 1: kernel sum = formula (4) = 852857804943/549755813888
+  retained plane F(V) at pattern 2: kernel sum = formula (4) = 358033834433/549755813888
+plane masses: B 257/256, D 65537/65536; planes B 144, D 144
+single-plane purity 65537/66049
+discarded planes B 128, D 128; retained planes B 16, D 16
+scalar share of kappa = 128/144
+kappa >= 144(1 - 65537/66049) = 73728/66049
+kappa = 144 ln(66049/65537) = 1.120611190848

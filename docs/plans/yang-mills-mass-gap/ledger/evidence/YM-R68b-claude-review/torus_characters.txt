@@ -1,0 +1,55 @@
+Q8: |G| = 8, class function k = [7, 1, 2, 3, 5]
+  irrep dim 1: a = 7/2
+  irrep dim 1: a = -1/2
+  irrep dim 1: a = 0/1
+  irrep dim 1: a = 1/1
+  irrep dim 2: a = 3/4
+  A=1 torus 1x1: Z = 19/4 (raw = gauge-fixed) = sum a^A
+  A=2 torus 1x2: Z = 225/16 (raw = gauge-fixed) = sum a^A
+  A=2 torus 2x1: Z = 225/16 (raw = gauge-fixed) = sum a^A
+  A=3 torus 1x3: Z = 2827/64 (raw = gauge-fixed) = sum a^A
+  A=3 torus 3x1: Z = 2827/64 (raw = gauge-fixed) = sum a^A
+  A=4 torus 1x4: Z = 38769/256 (raw = gauge-fixed) = sum a^A
+  A=4 torus 2x2: Z = 38769/256 (raw = gauge-fixed) = sum a^A
+  A=4 torus 4x1: Z = 38769/256 (raw = gauge-fixed) = sum a^A
+  A=5 torus 1x5: Z = 539059/1024 (gauge-fixed) = sum a^A
+  A=5 torus 5x1: Z = 539059/1024 (gauge-fixed) = sum a^A
+  A=6 torus 1x6: Z = 7534425/4096 (gauge-fixed) = sum a^A
+  A=6 torus 2x3: Z = 7534425/4096 (gauge-fixed) = sum a^A
+  A=6 torus 3x2: Z = 7534425/4096 (gauge-fixed) = sum a^A
+  A=6 torus 6x1: Z = 7534425/4096 (gauge-fixed) = sum a^A
+  A=7 torus 1x7: Z = 105431947/16384 (gauge-fixed) = sum a^A
+  A=7 torus 7x1: Z = 105431947/16384 (gauge-fixed) = sum a^A
+  A=8 torus 1x8: Z = 1475861409/65536 (gauge-fixed) = sum a^A
+  A=8 torus 2x4: Z = 1475861409/65536 (gauge-fixed) = sum a^A
+  A=8 torus 4x2: Z = 1475861409/65536 (gauge-fixed) = sum a^A
+  A=8 torus 8x1: Z = 1475861409/65536 (gauge-fixed) = sum a^A
+  all shapes agree with exponent 0; exponents -2,-1,1,2 are excluded at every area
+S3: |G| = 6, class function k = [5, 2, 1]
+  irrep dim 1: a = 13/6
+  irrep dim 1: a = 1/6
+  irrep dim 2: a = 2/3
+  A=1 torus 1x1: Z = 3/1 (raw = gauge-fixed) = sum a^A
+  A=2 torus 1x2: Z = 31/6 (raw = gauge-fixed) = sum a^A
+  A=2 torus 2x1: Z = 31/6 (raw = gauge-fixed) = sum a^A
+  A=3 torus 1x3: Z = 377/36 (raw = gauge-fixed) = sum a^A
+  A=3 torus 3x1: Z = 377/36 (raw = gauge-fixed) = sum a^A
+  A=4 torus 1x4: Z = 1601/72 (raw = gauge-fixed) = sum a^A
+  A=4 torus 2x2: Z = 1601/72 (raw = gauge-fixed) = sum a^A
+  A=4 torus 4x1: Z = 1601/72 (raw = gauge-fixed) = sum a^A
+  A=5 torus 1x5: Z = 62053/1296 (gauge-fixed) = sum a^A
+  A=5 torus 5x1: Z = 62053/1296 (gauge-fixed) = sum a^A
+  A=6 torus 1x6: Z = 805151/7776 (gauge-fixed) = sum a^A
+  A=6 torus 2x3: Z = 805151/7776 (gauge-fixed) = sum a^A
+  A=6 torus 3x2: Z = 805151/7776 (gauge-fixed) = sum a^A
+  A=6 torus 6x1: Z = 805151/7776 (gauge-fixed) = sum a^A
+  A=7 torus 1x7: Z = 1162313/5184 (gauge-fixed) = sum a^A
+  A=7 torus 7x1: Z = 1162313/5184 (gauge-fixed) = sum a^A
+  A=8 torus 1x8: Z = 135966043/279936 (gauge-fixed) = sum a^A
+  A=8 torus 2x4: Z = 135966043/279936 (gauge-fixed) = sum a^A
+  A=8 torus 4x2: Z = 135966043/279936 (gauge-fixed) = sum a^A
+  A=8 torus 8x1: Z = 135966043/279936 (gauge-fixed) = sum a^A
+  A=9 torus 1x9: Z = 1767460253/1679616 (gauge-fixed) = sum a^A
+  A=9 torus 3x3: Z = 1767460253/1679616 (gauge-fixed) = sum a^A
+  A=9 torus 9x1: Z = 1767460253/1679616 (gauge-fixed) = sum a^A
+  all shapes agree with exponent 0; exponents -2,-1,1,2 are excluded at every area

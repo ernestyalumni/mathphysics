@@ -1,0 +1,29 @@
+[6, 12, 12, 12] (orientation order 02,03,12,13,23)
+  [0, 2, 0, 2, 0] fills Some([1, 1]): 10368
+  [2, 0, 2, 0, 0] fills Some([1, 1]): 10368
+[12, 12, 12, 12] (orientation order 02,03,12,13,23)
+  [0, 2, 0, 2, 0] fills Some([1, 1]): 20736
+  [2, 0, 2, 0, 0] fills Some([1, 1]): 20736
+[3, 5, 5, 5] (orientation order 02,03,12,13,23)
+  [0, 2, 0, 2, 0] fills Some([1, 1]): 375
+  [0, 3, 0, 0, 0] fills None: 125
+  [2, 0, 2, 0, 0] fills Some([1, 1]): 375
+  [3, 0, 0, 0, 0] fills None: 125
+[5, 5, 2, 2] (orientation order 02,03,12,13,23)
+  [0, 0, 0, 0, 4] fills Some([]): 25
+  [0, 2, 0, 2, 0] fills Some([1, 1]): 100
+  [2, 0, 2, 0, 0] fills Some([1, 1]): 100
+[5, 6, 2, 3] (orientation order 02,03,12,13,23)
+  [0, 2, 0, 2, 0] fills Some([1, 1]): 180
+  [2, 0, 2, 0, 0] fills Some([1, 1]): 180
+[4, 6, 3, 3] (orientation order 02,03,12,13,23)
+  [0, 2, 0, 2, 0] fills Some([1, 1]): 216
+  [0, 4, 0, 0, 0] fills None: 54
+  [2, 0, 2, 0, 0] fills Some([1, 1]): 216
+  [4, 0, 0, 0, 0] fills None: 54
+[5, 5, 1, 5] (orientation order 02,03,12,13,23)
+  [0, 0, 2, 0, 2] fills Some([]): 125
+  [0, 2, 0, 2, 0] fills Some([1, 1]): 125
+  [2, 0, 0, 0, 2] fills Some([]): 125
+  [2, 0, 2, 0, 0] fills Some([]): 125
+quartic coefficient of kappa (common t): enumeration 45.9072309530, closed form 45.9072309530, m_A - m_2A direct 5.975890968636e-4 factored 5.975890968636e-4
