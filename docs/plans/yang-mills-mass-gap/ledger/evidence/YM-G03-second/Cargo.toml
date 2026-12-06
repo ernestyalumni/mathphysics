@@ -1,0 +1,15 @@
+[package]
+name = "g03-second"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "YM-G03 second derivation: exact fourth-variation checks for the O(3) model and SU(2) lattice gauge theory"
+
+[dependencies]
+qft-symbolics = { path = "../../../../../../Rust/qft-symbolics" }
+num-bigint = "=0.4.6"
+num-rational = "=0.4.2"
+num-traits = "=0.2.19"
+
+[profile.release]
+overflow-checks = true
