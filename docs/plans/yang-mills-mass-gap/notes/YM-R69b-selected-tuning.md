@@ -76,4 +76,6 @@ The example uses an anisotropic finite group and uncentered defects. It does not
 
 ## Resume here
 
+The companion note `YM-R69b-reset-tail.md` identifies the signed residual with the origin Hessian sum and controls its large-support tail uniformly through the UV cutoff.
+
 For the actual run compare the two retained coarse responses at one projected bare root and look for an inverse modulus on that arc. In parallel, bound the integrated normalized covariance on the larger box for a fixed nonunit native word and compare its terminal inverse vectors. Either a direct moment comparison or an estimate on the product of sensitivity and tuning difference can pay the tuning part of a dyadic comparison.

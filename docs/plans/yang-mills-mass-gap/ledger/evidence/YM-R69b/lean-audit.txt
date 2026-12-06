@@ -1,0 +1,4 @@
+'YM.R69b.split_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R69b.native_reset_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R69b.local_reset_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R69b.forecast_le' depends on axioms: [propext, Classical.choice, Quot.sound]
