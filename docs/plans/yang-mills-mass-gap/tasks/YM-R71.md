@@ -1,0 +1,3 @@
+# YM-R71. Slowly vanishing magnetic coupling in an electric Wilson lattice
+
+Derive or refute a full-trace SU(2) cover estimate at temporal coupling of order log t and spatial coupling of order its reciprocal, with the same growing geometry as the isotropic periodic seed. Construct a locally normalized integral on temporal slabs, retain the gauge projection at every cut, bound the small factors with explicit constants, and cancel common connected placements across the time double. Check a finite model from both link and coarse slab descriptions and confirm a nontrivial winding term. Report the anisotropy and limitations explicitly.

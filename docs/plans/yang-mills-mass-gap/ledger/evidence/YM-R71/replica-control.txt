@@ -1,0 +1,10 @@
+S3 simultaneous-conjugacy orbits 11 widths (2, 3, 2, 3, 2)
+short log coefficients 1..4 167247152/18110547 -1460314029901058719/188923341680184384 129125362592889103813323521/13686020235584153020392192 -967488012080607107352291657732123457/71384058063215388210529368474918912
+2 short log - double log, coefficients 0..5 0 0 0 0 0 4734578257439990931827/535475251337913969159168
+independent antisymmetric leading trace 4734578257439990931827/535475251337913969159168
+cross-cut local mixed cumulant -14975635954885/1642613283537408 on both periods
+disconnected bundle cumulant 0
+first winding single-link cumulant: base 1/2048 double path 0
+five independent rational slab-mark specializations: every single cut gives exact factorization
+full interaction partition: slab = fine gauge-projected 3212756570871804481/12173449145352192
+omitting interface gauge projections gives 9688147942567805033/36520347436056576

@@ -1,0 +1,9 @@
+finite SU2 example: both mark bounds < delta and cost < 2^(-750)
+spatial_weight=0 slab_lengths=(2, 3, 2, 2, 3) short_time=12
+short_Z=281474976710657/281474976710656
+first_nonzero_log_coefficient_degree=20 coefficient=1/140737488355328
+direct flux traces agree at both periods; all 5 missing-slab identities pass
+spatial_weight=1/3 slab_lengths=(2, 3, 2, 2, 3) short_time=12
+short_Z=163327169054793252017/149587343098087735296
+first_nonzero_log_coefficient_degree=5 coefficient=11175723008/6731656365763916015625
+direct flux traces agree at both periods; all 5 missing-slab identities pass
