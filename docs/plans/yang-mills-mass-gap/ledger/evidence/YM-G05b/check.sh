@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Usage: bash check.sh PACKAGES O10_REPLAY OUT
+# Usage, from this folder:          bash check.sh PACKAGES O10_REPLAY OUT
+#    or, from the plan directory:   bash ledger/evidence/YM-G05b/check.sh PACKAGES O10_REPLAY OUT
+# The script finds the YM-G05, YM-R57 and YM-G05b sources from its own location; relative
+# arguments are resolved against the caller's working directory.
 # PACKAGES is the compiled Lake package directory, O10_REPLAY a verified November replay (its
 # chain/ and lib/ folders are used), OUT a new output folder that must not exist yet.
 # Outside the container: refuses an existing OUT, and checks that the proof of the named dyadic
