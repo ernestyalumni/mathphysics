@@ -13,8 +13,8 @@
 //! [4] The cycle bounds of E9.4(ii) for k = 2 and k = 3 tags, and an alternative bound that needs
 //!     no condition on k: |log(K~/K^2)| <= Delta(M) <= min_e 2 log(rho_e) prod_{f != e} tau_f.
 //!     For k = 2, K^2 - K~ = 2 det M exactly, so a coupled winding cycle always breaks the identity.
-//! [5] For k = 3 the hypothesis of E9.2 is not necessary: a coupled winding self-loop with the
-//!     positive circulant table circ(2,4,1) gives K~ = K^2 on the time double cover.
+//! [5] For k = 3 the hypothesis of E9.2 is not necessary: a coupled winding self-loop, and a coupled
+//!     winding 2-cycle, with positive tables give K~ = K^2 on the time double cover.
 //!
 //! Standard library only. Exact integer arithmetic for every partition function; floating point
 //! only for eigenvalues and logarithms in [4]. Written separately from the author's witness and
@@ -807,31 +807,52 @@ fn part4() {
 fn part5() {
     println!();
     println!("[5] The hypothesis of E9.2 is sufficient, not necessary (k = 3)");
-    // one site, a time self-loop with the positive circulant table C = circ(2, 4, 1): the loop
-    // winds once and couples (C has rank 3), yet e_2(C) = 0 gives tr C^2 = (tr C)^2.
-    let c = vec![2u32, 4, 1, 1, 2, 4, 4, 1, 2];
-    assert!(!table_rank_one(&c, 3));
-    let base = Torus { t: 1, s: 1 };
-    let md = Model {
-        k: 3,
-        m: vec![vec![1, 1, 1]],
-        w: vec![c, vec![1; 9]],
-    };
-    let z = z_brute(base, &md);
-    let (c2, m2) = lift(base, &md, 2, 1);
-    let z2 = z_brute(c2, &m2);
-    let (c3, m3) = lift(base, &md, 3, 1);
-    let z3 = z_brute(c3, &m3);
-    println!(
-        "    1 x 1 torus, coupled time self-loop circ(2,4,1), uniform masses: K = {}, time double cover K~ = {} = K^2, time triple cover K~ = {} != K^3 = {}",
-        z.to_u128(),
-        z2.to_u128(),
-        z3.to_u128(),
-        z.pow(3).to_u128()
-    );
-    assert_eq!(z, Nat::small(6));
-    assert_eq!(z2, z.pow(2));
-    assert_ne!(z3, z.pow(3));
+    // (a) one site, a time self-loop with the positive circulant table C = circ(2, 4, 1): the loop
+    //     winds once and couples (C has rank 3), yet e_2(C) = 0 gives tr C^2 = (tr C)^2.
+    // (b) two sites on the 2 x 1 torus, time edges 0 -> 1 with table A = circ(2,4,1) and 1 -> 0
+    //     with B = [[2,2,1],[2,1,1],[1,1,1]]: a coupled 2-cycle winding once in time, and
+    //     e_2(A B) = 0 again.
+    let a = vec![2u32, 4, 1, 1, 2, 4, 4, 1, 2];
+    let b = vec![2u32, 2, 1, 2, 1, 1, 1, 1, 1];
+    assert!(!table_rank_one(&a, 3) && !table_rank_one(&b, 3));
+    for (name, base, md, k_expected) in [
+        (
+            "1 x 1 torus, coupled time self-loop circ(2,4,1)",
+            Torus { t: 1, s: 1 },
+            Model {
+                k: 3,
+                m: vec![vec![1, 1, 1]],
+                w: vec![a.clone(), vec![1; 9]],
+            },
+            6u64,
+        ),
+        (
+            "2 x 1 torus, coupled time 2-cycle (circ(2,4,1), [[2,2,1],[2,1,1],[1,1,1]])",
+            Torus { t: 2, s: 1 },
+            Model {
+                k: 3,
+                m: vec![vec![1, 1, 1]; 2],
+                w: vec![a.clone(), b.clone(), vec![1; 9], vec![1; 9]],
+            },
+            28,
+        ),
+    ] {
+        let z = z_brute(base, &md);
+        let (c2, m2) = lift(base, &md, 2, 1);
+        let z2 = z_brute(c2, &m2);
+        let (c3, m3) = lift(base, &md, 3, 1);
+        let z3 = z_brute(c3, &m3);
+        println!(
+            "    {name}, uniform masses: K = {}, time double cover K~ = {} = K^2, time triple cover K~ = {} != K^3 = {}",
+            z.to_u128(),
+            z2.to_u128(),
+            z3.to_u128(),
+            z.pow(3).to_u128()
+        );
+        assert_eq!(z, Nat::small(k_expected));
+        assert_eq!(z2, z.pow(2));
+        assert_ne!(z3, z.pow(3));
+    }
 }
 
 fn main() {
