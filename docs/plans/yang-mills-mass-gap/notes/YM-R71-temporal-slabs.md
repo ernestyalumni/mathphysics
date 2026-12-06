@@ -83,7 +83,7 @@ This disk is in the common parameter that multiplies the local marks. It is obta
 
 ### Exact cancellation below one mark per time slab
 
-Give every mark in slab \(b\) the same parameter \(z_b\). After integrating its vertex gauges and conditional bridges at fixed left and right cut configurations, the slab has an integral kernel \(T_b(x,y;z_b)\). Setting \(z_b=0\) makes this kernel identically one. On the independent normalized Haar boundary space this is the rank-one projection onto constants. Assemble the ordered product \(T=T_0\cdots T_{m-1}\). The short and double partition polynomials are its cyclic integrals for one and two repetitions of the same labeled list. If any one slab parameter is zero, the two cyclic integrals obey the exact identity
+Give every mark in slab \(b\) the same parameter \(z_b\). On the double both copies of slab \(b\) carry that identical parameter. Setting it to zero cuts both copies. After integrating its vertex gauges and conditional bridges at fixed left and right cut configurations, the slab has an integral kernel \(T_b(x,y;z_b)\). Setting \(z_b=0\) makes this kernel identically one. On the independent normalized Haar boundary space this is the rank-one projection onto constants. Assemble the ordered product \(T=T_0\cdots T_{m-1}\). The short and double partition polynomials are its cyclic integrals for one and two repetitions of the same labeled list. If any one slab parameter is zero, the two cyclic integrals obey the exact identity
 \[
              Z_{\mathrm{double}}=Z_{\mathrm{short}}^2.
 \]
