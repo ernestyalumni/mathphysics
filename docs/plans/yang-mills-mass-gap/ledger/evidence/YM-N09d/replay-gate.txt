@@ -1,0 +1,39 @@
+# replay_check gate <original folder> <replay folder> 3e-9, desktop (replicas 0-1) then laptop (replicas 2-3); December 6, 2026
+F6in-a0-k0-r0.tsv: max |diff| plain 5.507e-12, integrated 5.574e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k0-r1.tsv: max |diff| plain 5.517e-12, integrated 5.606e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k1-r0.tsv: max |diff| plain 5.400e-12, integrated 5.372e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k1-r1.tsv: max |diff| plain 5.453e-12, integrated 5.649e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k2-r0.tsv: max |diff| plain 5.192e-12, integrated 5.610e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k2-r1.tsv: max |diff| plain 5.384e-12, integrated 5.551e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k3-r0.tsv: max |diff| plain 2.299e-12, integrated 4.572e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k3-r1.tsv: max |diff| plain 3.483e-12, integrated 9.832e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k4-r0.tsv: max |diff| plain 9.321e-13, integrated 7.758e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k4-r1.tsv: max |diff| plain 8.964e-13, integrated 8.136e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k5-r0.tsv: max |diff| plain 2.322e-12, integrated 2.153e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k5-r1.tsv: max |diff| plain 9.956e-13, integrated 8.011e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k6-r0.tsv: max |diff| plain 5.508e-12, integrated 5.365e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k6-r1.tsv: max |diff| plain 5.475e-12, integrated 5.521e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k7-r0.tsv: max |diff| plain 5.357e-12, integrated 5.707e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k7-r1.tsv: max |diff| plain 5.681e-12, integrated 5.603e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k8-r0.tsv: max |diff| plain 5.471e-12, integrated 5.606e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k8-r1.tsv: max |diff| plain 5.638e-12, integrated 5.606e-12; blocks outside 3e-9: 0; PASS
+18 files, 0 failed
+F6in-a0-k0-r2.tsv: max |diff| plain 5.578e-12, integrated 5.610e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k0-r3.tsv: max |diff| plain 5.507e-12, integrated 5.642e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k1-r2.tsv: max |diff| plain 5.500e-12, integrated 5.558e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k1-r3.tsv: max |diff| plain 5.308e-12, integrated 5.542e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k2-r2.tsv: max |diff| plain 5.770e-12, integrated 5.587e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k2-r3.tsv: max |diff| plain 5.491e-12, integrated 5.521e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k3-r2.tsv: max |diff| plain 1.180e-12, integrated 8.917e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k3-r3.tsv: max |diff| plain 1.105e-12, integrated 8.527e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k4-r2.tsv: max |diff| plain 8.802e-13, integrated 8.855e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k4-r3.tsv: max |diff| plain 8.731e-13, integrated 8.393e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k5-r2.tsv: max |diff| plain 3.165e-12, integrated 9.566e-13; blocks outside 3e-9: 0; PASS
+F6in-a0-k5-r3.tsv: max |diff| plain 2.890e-12, integrated 2.244e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k6-r2.tsv: max |diff| plain 5.642e-12, integrated 5.437e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k6-r3.tsv: max |diff| plain 5.301e-12, integrated 5.564e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k7-r2.tsv: max |diff| plain 5.613e-12, integrated 5.617e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k7-r3.tsv: max |diff| plain 5.363e-12, integrated 5.500e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k8-r2.tsv: max |diff| plain 5.713e-12, integrated 5.567e-12; blocks outside 3e-9: 0; PASS
+F6in-a0-k8-r3.tsv: max |diff| plain 5.464e-12, integrated 5.592e-12; blocks outside 3e-9: 0; PASS
+18 files, 0 failed

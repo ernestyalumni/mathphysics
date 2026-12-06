@@ -1,0 +1,7 @@
+# reduce manifest.txt (inner_reweight.rs at 76dc9cb), on the 36 matched chains; December 6, 2026, 17:40 UTC
+matched 36/36; max reaggregation error 5.770e-12
+quantity	estimate	replica_group_SE	batch_SE
+inner_log_ratio	-0.0069667155	0.0033176198	0.0035183091
+minus_plain_trapezoid	0.0002487102	0.0002265272	0.0001585215
+minus_integrated_trapezoid	0.0006118443	0.0004525147	0.0008375084
+minimum weight ESS fraction 0.9020212 at node 5 (0.031250000000), left tilt
