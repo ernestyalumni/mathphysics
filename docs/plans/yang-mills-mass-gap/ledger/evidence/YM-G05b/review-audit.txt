@@ -1,0 +1,8 @@
+'YangMills.jointExistence_on_dyadic_requests_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistence_from_periodicPurity_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistence_on_dyadic_requests_of_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistence_from_periodicPurity_of_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.gap_of_named_periodicPurity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.diagonalClustering_of_named_periodicPurity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ReviewG05b.shared_coarsest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ReviewG05b.joint_caller' depends on axioms: [propext, Classical.choice, Quot.sound]
