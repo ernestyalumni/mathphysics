@@ -33,3 +33,23 @@ equivalently $D=\tfrac h2g(0)+h\,g(\tfrac1{32})+h\,g(\tfrac1{16})+\tfrac{h+h'}2g
 **Reading.** Once, when all 36 runs are complete: `twist_reduce inner <folder> 4 <F6 folder>`. Nothing is read before completion, and partial results are not used to stop or extend the campaign. If the cap stops it first, the reading is made with the complete runs, marked by the reducer as descriptive, and no extension is scheduled.
 
 **Not predicted.** No value of $D$ is predicted.
+
+## Readout (December 6, 2026, 16:48 UTC)
+
+**Integrity.** All 36 runs are complete and none was excluded: desktop 15:58:30 to 16:42:44 UTC, laptop 15:58:47 to 16:47:58 UTC, no failure, no run cut, both error logs empty. Every file passed the registered checks (header against its job line, 1,500 consecutive block rows, three numerical fields, completion marker last); the 36 seed and replica pairs are distinct; the laptop files copied to the desktop are identical to the originals by checksum. Nothing was read before all 36 runs were complete. Report: [report-n09c.txt](../ledger/evidence/YM-N09c/report-n09c.txt), from `twist_reduce inner <folder> 4 <F6 folder>` at `38db700`.
+
+**Primary diagnostic** (link-integrated estimator):
+$$D=T-C=0.003229-0.006712=-0.0035\pm0.0028\ \text{(blocked)},\qquad \pm0.0020\ \text{(replica-based, 3 degrees of freedom)}.$$
+The four replica values are $D_r=-0.0036,\ +0.0013,\ -0.0031,\ -0.0084$. The plain estimator gives $D=-0.0028\pm0.0030$. The blocked error, 0.0028, is the one expected in the registration (0.0027). As a change of $\log r$ relative to an integrand flat at its end value on $[-a,a]$, $-\beta D=+0.0082\pm0.0067$.
+
+- **No inner peak is seen.** $D$ is 1.2 blocked errors from zero, on the side opposite to a peak (a peak makes $D>0$). The even part on $[0,a]$ is $g=-0.009(35)$, $0.050(26)$, $-0.014(25)$, $0.045(24)$, $0.054(22)$ at $z=0$, $1/32$, $1/16$, $3/32$, $a$: no rise toward $z=0$.
+- **Upper limit.** At two blocked errors, $D<0.0022$, so an inner excess at the resolution of this grid (structure wider than about $1/32$) adds less than about 0.005 to $-\log r_1$. That is comparable to the statistical error of F6 itself, 0.0047.
+- **The F6 reading is not revised.** $-\beta D$ is not a correction to the registered F6 value: the 12-point rule does not assume a flat integrand on $[-a,a]$, and the registration states that nothing here changes the F6 classification.
+
+**End nodes against F6** (separately, as registered). At $z=-a$: $-21.6701(160)$ here against $-21.6712(46)$ in F6, a difference of $+0.0010(166)$. At $z=+a$: $+21.7237(154)$ against $+21.6930(46)$, a difference of $+0.0307(160)$, that is 1.9 combined errors. The even sum $g(a)$ is $0.054(22)$ here against $0.0219(65)$ in F6, 1.4 combined errors apart.
+
+**Exploratory, not registered.** The contrast weight of each end node is $-0.1095$, so the upward deviation of the new value at $+a$ accounts for nearly all of the central value of $D$. Replacing the two new end values by the more precise F6 values (arithmetic from the printed lines: $D'=D+0.1094917\,(0.053597-0.021866)$, with the end-node variances exchanged) gives $D'=-0.00001\pm0.0016$, $-\beta D'=0.0000\pm0.0038$. This mixes two campaigns and was chosen after the reading, so it is a description, not a result.
+
+**Labels.** The integrity counts and the readout of $D$: measured, with the registered rules. The interpretation of $-\beta D$ as a change of $\log r$: conditional on the outer interval being represented correctly by the 12-point rule, not tested here. The substitution of the F6 end values: exploratory.
+
+**Not done / limits.** A peak narrower than $1/32$, or one centered between nodes, is not resolved; no finite grid bounds an arbitrarily narrow peak. The replica-based error has three degrees of freedom. The halves of each run were not compared. The outer interval $\lvert z\rvert>a$ is not tested here. The matched replay with recording interval 1 (YM-N09d) uses these same 36 chains; it is reported separately.
