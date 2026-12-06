@@ -10,6 +10,8 @@ On the entire spatial three-torus, the same support constraint bounds the comple
 
 This covers positive spatial coupling of order 1/(βt³) at β proportional to log t for a sufficiently small constant. The isotropic sequence γ=β lies outside the estimate.
 
+The companion note YM-R67b-electric-bridge-window.md strengthens this window by conditioning on the temporal seam.
+
 ## Labels
 
 **Reproduced.** Exact Z₂ partition numerators, quadrature agreement with the SU(2) spin sum, elementary cycle counts, and the arithmetic steps in the explicit positive-coupling example below.

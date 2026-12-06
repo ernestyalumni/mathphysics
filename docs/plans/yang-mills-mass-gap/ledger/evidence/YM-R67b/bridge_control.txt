@@ -1,0 +1,4 @@
+Q8 seam=[0, 0, 0, 0] n=5 normalizer_numerator=4075406360538605264306176 C(1)=0.000248138592 variance=1.252485915449
+Q8 seam=[1, 2, 3, 4] n=5 normalizer_numerator=4064219956967462440861696 C(1)=0.000242443065 variance=1.252426782353
+Q8 seam=[4, 0, 4, 0] n=5 normalizer_numerator=4053148007371248890023936 C(1)=0.000236924528 variance=1.252370323340
+SU2 t=128 beta=5 lambda=2^-21: rational steps for kappa < 1/80 passed
