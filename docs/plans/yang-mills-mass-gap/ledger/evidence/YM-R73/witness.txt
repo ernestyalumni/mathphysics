@@ -1,0 +1,7 @@
+== One Z2 square, u = 1/2, equal widths: first period with zeros inside |z| < r (certified)
+v=1/3 w=1 |z_b|~1.5586659: m=2 slabs (t=2) is the first period with zeros of Z_short in |z|<2: 4 zero(s) (certified); nearest ~+1.669709-0.806470i certified 4 zero(s) in 1.8542697 <= |z| < 1.8542734
+v=9/10 w=4 |z_b|~1.9608238: m=8 slabs (t=32) is the first period with zeros of Z_short in |z|<2: 2 zero(s) (certified); nearest ~-0.237300+1.979537i certified 2 zero(s) in 1.9937075 <= |z| < 1.9937115
+v=1/2 w=24 |z_b|~1.7482897: m=2 slabs (t=48) is the first period with zeros of Z_short in |z|<2: 2 zero(s) (certified); nearest ~-1.629872+0.974521i certified 2 zero(s) in 1.8989912 <= |z| < 1.8989950
+v=9/10 w=12 |z_b|~0.9842998: m=6 slabs (t=72) is the first period with zeros of Z_short in |z|<1: 2 zero(s) (certified); nearest ~-0.648149-0.756198i certified 2 zero(s) in 0.9959564 <= |z| < 0.9959584
+v=9/10 w=16 |z_b|~0.7190305: m=1 slabs (t=16) is the first period with zeros of Z_short in |z|<1: 1 zero(s) (certified); nearest ~-0.817495+0.000000i certified 1 zero(s) in 0.8174937 <= |z| < 0.8174953
+v=2/3 w=24 |z_b|~0.9215643: m=2 slabs (t=48) is the first period with zeros of Z_short in |z|<1: 2 zero(s) (certified); nearest ~-0.862602-0.443075i certified 2 zero(s) in 0.9697399 <= |z| < 0.9697418

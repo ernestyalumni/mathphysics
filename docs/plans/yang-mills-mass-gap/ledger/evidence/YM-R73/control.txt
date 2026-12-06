@@ -7,7 +7,7 @@ S3 v=1 widths (2,3,2,3,2): Z_short(1) = 3212756570871804481/12173449145352192; d
 Z2 square u=1/2 v=1/3 widths (2,3,2,2,3) | m=5 | deg Zs=25 Zd=50 | deg gcd(Zs,Zd)=0 | defect zero below degree 5; [z^5] = 11175723008/6731656365763916015625
     Z_short   deg   25  nearest ~+2.544316+1.695637i, +2.544316-1.695637i |z|~3.0575687  certified 2 zero(s) in 3.057565629 <= |z| < 3.057571709; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     Z_double  deg   50  nearest ~+2.524800-1.695010i, +2.524800+1.695010i |z|~3.0409990  certified 2 zero(s) in 3.040995955 <= |z| < 3.041002095; zeros in |z|<1: 0, in |z|<2: 0 (certified)
-    radius of log(Zs^2/Zd) about 0: ~3.0409990 (nearest singularity: zero of Z_double); kappa at z=1: 1.443290e-15
+    radius of log(Zs^2/Zd) about 0: ~3.0409990 (nearest singularity: zero of Z_double); kappa at z=1: 1.450216e-15
 S3 1x1 torus v=1 widths (2,3,2,3,2) | m=5 | deg Zs=15 Zd=30 | deg gcd(Zs,Zd)=0 | defect zero below degree 5; [z^5] = 4734578257439990931827/535475251337913969159168
     Z_short   deg   15  nearest ~-0.394563+0.000000i |z|~0.3945631  certified 1 zero(s) in 0.394562721 <= |z| < 0.394563496; zeros in |z|<1: 5, in |z|<2: 5 (certified)
     Z_double  deg   30  nearest ~-0.386756+0.022146i, -0.386756-0.022146i |z|~0.3873894  certified 2 zero(s) in 0.387389004 <= |z| < 0.387389779; zeros in |z|<1: 10, in |z|<2: 10 (certified)

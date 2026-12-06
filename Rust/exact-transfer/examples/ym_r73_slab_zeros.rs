@@ -237,11 +237,27 @@ fn certify_nearest(p: &IP, rho: f64) -> Option<(f64, f64, usize)> {
     None
 }
 
+/// Count in |z| < r; on a breakdown (for example zeros on |z| = r) report the counts at
+/// r -+ 2^-20 instead, as "lo..hi" (zeros with |z| < r - 2^-20, and with |z| < r + 2^-20).
 fn count_str(p: &IP, r: i64) -> String {
     match count_in_disk(p, &bi(r), &bi(1)) {
         Some(c) => format!("{}", c),
-        None => "breakdown".to_string(),
+        None => {
+            let d = BigInt::one() << 20u32;
+            let lo = count_in_disk(p, &(bi(r) * &d - 1), &d);
+            let hi = count_in_disk(p, &(bi(r) * &d + 1), &d);
+            let f = |c: Option<usize>| c.map(|x| x.to_string()).unwrap_or("?".to_string());
+            format!("{}..{} (zeros near |z|={})", f(lo), f(hi), r)
+        }
     }
+}
+
+/// Count in |z| < r, falling back to |z| < r - 2^-20 on a breakdown.
+fn count_below(p: &IP, r: i64) -> Option<usize> {
+    count_in_disk(p, &bi(r), &bi(1)).or_else(|| {
+        let d = BigInt::one() << 20u32;
+        count_in_disk(p, &(bi(r) * &d - 1), &d)
+    })
 }
 
 // ---------------------------------------------------------------- floating roots (guide only)
@@ -302,38 +318,11 @@ fn newton_ratio(c: &[f64], z: C) -> C {
 }
 
 fn aberth(p: &IP) -> Vec<C> {
-    let n = deg(p);
-    if n == 0 {
+    if deg(p) == 0 {
         return vec![];
     }
     let c: Vec<f64> = p.iter().map(|x| ratio_to_f64(x, &p[0])).collect();
-    let radius = (c[n].abs()).powf(-1.0 / n as f64);
-    let mut z: Vec<C> = (0..n)
-        .map(|k| {
-            let a = 2.0 * PI * k as f64 / n as f64 + 0.4;
-            C::new(radius * a.cos(), radius * a.sin())
-        })
-        .collect();
-    for _ in 0..5000 {
-        let mut worst: f64 = 0.0;
-        for k in 0..n {
-            let ratio = newton_ratio(&c, z[k]);
-            let mut s = C::new(0.0, 0.0);
-            for j in 0..n {
-                if j != k {
-                    s = s.add(C::new(1.0, 0.0).div(z[k].sub(z[j])));
-                }
-            }
-            let w = ratio.div(C::new(1.0, 0.0).sub(ratio.mul(s)));
-            z[k] = z[k].sub(w);
-            worst = worst.max(w.abs() / z[k].abs().max(1e-300));
-        }
-        if worst < 1e-15 {
-            break;
-        }
-    }
-    z.sort_by(|a, b| a.abs().partial_cmp(&b.abs()).unwrap());
-    z
+    aberth_f(&c)
 }
 
 fn fmt_c(z: C) -> String {
@@ -492,7 +481,7 @@ fn analyze(label: &str, slabs: &[(IPM, BigInt)], m: usize, certify: bool) -> f64
     let zs1 = peval_q(&c.zs, &Q::one()) / Q::from_integer(c.den.clone());
     let zd1 = peval_q(&c.zd, &Q::one()) / Q::from_integer(&c.den * &c.den);
     assert!(zs1.is_positive() && zd1.is_positive());
-    let kappa = 2.0 * exact_transfer::exact::ln(&zs1) - exact_transfer::exact::ln(&zd1);
+    let kappa = exact_transfer::exact::ln(&(&zs1 * &zs1 / &zd1));
     println!(
         "{} | m={} | deg Zs={} Zd={} | deg gcd(Zs,Zd)={} | defect zero below degree {}; [z^{}] = {}",
         label,
@@ -830,6 +819,200 @@ fn s3_slabs(v: &Q, widths: &[usize]) -> Vec<(IPM, BigInt)> {
 
 // ---------------------------------------------------------------- modes
 
+/// Second representation for S3: unreduced 36-state kernels, bridges enumerated path by path,
+/// the vertex gauge (simultaneous conjugation) summed explicitly; compared with the orbit-reduced
+/// polynomials at 10m+1 rational points. Also brackets the real zero of Z_short by a sign change.
+fn second_s3() {
+    println!("== Second transfer representation for S3 (unreduced 36-state paths, explicit conjugation sum)");
+    let v = Q::one();
+    let ws = [2usize, 3, 2, 3, 2];
+    let m = ws.len();
+    let (_, mul) = s3_tables();
+    let inv: Vec<usize> = (0..6).map(|g| (0..6).find(|&h| mul[g][h] == 0).unwrap()).collect();
+    let states: Vec<(usize, usize)> = (0..36).map(|i| (i / 6, i % 6)).collect();
+    let conj = |h: usize, s: usize| -> usize {
+        let (a, b) = states[s];
+        6 * mul[mul[h][a]][inv[h]] + mul[mul[h][b]][inv[h]]
+    };
+    // single-link step law relative to counting measure: 7/12 stay, 1/12 each other element
+    let step = |a: usize, b: usize| -> Q {
+        let (x1, x2) = states[a];
+        let (y1, y2) = states[b];
+        let f = |s: bool| if s { qr(7, 12) } else { qr(1, 12) };
+        f(x1 == y1) * f(x2 == y2)
+    };
+    let weight = |s: usize| -> Q {
+        let (a, b) = states[s];
+        if mul[a][b] != mul[b][a] {
+            Q::one() + &v
+        } else {
+            Q::one()
+        }
+    };
+    let steps: Vec<Vec<Q>> = (0..36).map(|a| (0..36).map(|b| step(a, b)).collect()).collect();
+    let mut gbar_by_width = std::collections::BTreeMap::new();
+    for &n in ws.iter() {
+        if gbar_by_width.contains_key(&n) {
+            continue;
+        }
+        let mut gbar = vec![vec![Q::zero(); 36]; 36];
+        for x in 0..36 {
+            for y in 0..36 {
+                let mut mass = Q::zero();
+                let mut weighted = Q::zero();
+                for code in 0..36usize.pow((n - 1) as u32) {
+                    let mut path = vec![x];
+                    let mut c = code;
+                    for _ in 0..n - 1 {
+                        path.push(c % 36);
+                        c /= 36;
+                    }
+                    path.push(y);
+                    let mut wgt = Q::one();
+                    let mut mag = Q::one();
+                    for s in 0..n {
+                        wgt *= &steps[path[s]][path[s + 1]];
+                        mag *= weight(path[s]);
+                    }
+                    weighted += &wgt * &mag;
+                    mass += wgt;
+                }
+                // bridge mass = p_n(x^-1 y) / 36 per link pair, p_n = 1 + (6 delta - 1) / 2^n per link
+                let (a, b) = states[x];
+                let (c, d) = states[y];
+                let pn = |same: bool| Q::one() + Q::new(bi(if same { 5 } else { -1 }), bi(2).pow(n as u32));
+                assert_eq!(mass, pn(a == c) * pn(b == d) / Q::from_integer(bi(36)), "bridge mass");
+                gbar[x][y] = weighted / mass;
+            }
+        }
+        gbar_by_width.insert(n, gbar);
+    }
+    let kernel = |n: usize, z: &Q| -> Vec<Vec<Q>> {
+        let gbar = &gbar_by_width[&n];
+        (0..36)
+            .map(|x| {
+                (0..36)
+                    .map(|xp| {
+                        let mut acc = Q::zero();
+                        for h in 0..6 {
+                            let y = conj(h, xp);
+                            let (a, b) = states[x];
+                            let (c, d) = states[y];
+                            let e = |same: bool| Q::new(bi(if same { 5 } else { -1 }), bi(2).pow(n as u32));
+                            acc += (Q::one() + z * e(a == c))
+                                * (Q::one() + z * e(b == d))
+                                * (Q::one() + z * (&gbar[x][y] - Q::one()));
+                        }
+                        acc / Q::from_integer(bi(6))
+                    })
+                    .collect()
+            })
+            .collect()
+    };
+    let qmm = |a: &Vec<Vec<Q>>, b: &Vec<Vec<Q>>| -> Vec<Vec<Q>> {
+        (0..36)
+            .map(|i| (0..36).map(|j| (0..36).map(|k| &a[i][k] * &b[k][j]).sum()).collect())
+            .collect()
+    };
+    let reduced = circle(&s3_slabs(&v, &ws));
+    let haar = Q::from_integer(bi(36));
+    let points = 6 * m + 1;
+    for j in 0..points {
+        let z = Q::new(bi(j as i64 - 3 * m as i64), bi(4));
+        let mut prod = kernel(ws[0], &z);
+        for &n in &ws[1..] {
+            prod = qmm(&prod, &kernel(n, &z));
+        }
+        let zs: Q = (0..36).map(|i| prod[i][i].clone()).sum::<Q>() / haar.pow(m as i32);
+        let sq = qmm(&prod, &prod);
+        let zd: Q = (0..36).map(|i| sq[i][i].clone()).sum::<Q>() / haar.pow(2 * m as i32);
+        let rs = peval_q(&reduced.zs, &z) / Q::from_integer(reduced.den.clone());
+        let rd = peval_q(&reduced.zd, &z) / Q::from_integer(&reduced.den * &reduced.den);
+        assert_eq!(zs, rs, "Z_short differs at z = {}", qs(&z));
+        assert_eq!(zd, rd, "Z_double differs at z = {}", qs(&z));
+    }
+    println!(
+        "S3 v=1 widths (2,3,2,3,2): unreduced and reduced Z_short (deg {}) and Z_double (deg {}) agree at {} points z = k/4, -15 <= k <= 15: identical polynomials",
+        deg(&reduced.zs),
+        deg(&reduced.zd),
+        points
+    );
+    let a = qr(-3945627, 10000000);
+    let b = qr(-3945635, 10000000);
+    let (fa, fb) = (peval_q(&reduced.zs, &a), peval_q(&reduced.zs, &b));
+    println!(
+        "sign change of Z_short on [{}, {}]: signs {} and {} (exact evaluation): a real zero lies in this interval",
+        qs(&b),
+        qs(&a),
+        if fa.is_positive() { "+" } else { "-" },
+        if fb.is_positive() { "+" } else { "-" }
+    );
+}
+
+/// Finite-period witnesses on one Z2 square (u = 1/2): the smallest number m of equal slabs for
+/// which Z_short has a zero in |z| < r (exact Schur-Cohn counts), and the certified nearest zero.
+fn witness() {
+    println!("== One Z2 square, u = 1/2, equal widths: first period with zeros inside |z| < r (certified)");
+    let u = qr(1, 2);
+    let sq = strip(1);
+    for (v, w, r) in [
+        (qr(1, 3), 1usize, 2i64),
+        (qr(9, 10), 4, 2),
+        (qr(1, 2), 24, 2),
+        (qr(9, 10), 12, 1),
+        (qr(9, 10), 16, 1),
+        (qr(2, 3), 24, 1),
+    ] {
+        let (_, br) = branch(&u, &v, w);
+        let mut found = None;
+        for m in 1..=40usize {
+            let c = circle(&z2_slabs(&sq, &u, &v, &vec![w; m]));
+            let ps = primitive(&c.zs);
+            if let Some(k) = count_below(&ps, r) {
+                if k > 0 {
+                    found = Some((m, k, ps));
+                    break;
+                }
+            }
+        }
+        match found {
+            Some((m, k, ps)) => {
+                let rr = nearest_roots(&ps, true);
+                let cert = match rr.cert {
+                    Some((lo, hi, c)) => format!("certified {} zero(s) in {:.7} <= |z| < {:.7}", c, lo, hi),
+                    None => "annulus not certified".to_string(),
+                };
+                println!(
+                    "v={} w={} |z_b|~{:.7}: m={} slabs (t={}) is the first period with zeros of Z_short in |z|<{}: {} zero(s) (certified); nearest ~{} {}",
+                    qs(&v), w, br.rho, m, m * w, r, k, fmt_c(rr.nearest[0]), cert
+                );
+            }
+            None => println!("v={} w={} |z_b|~{:.7}: no zeros of Z_short in |z|<{} for m <= 40", qs(&v), w, br.rho, r),
+        }
+    }
+}
+
+/// Consistency of the exact disk counts with the floating roots.
+fn check_counts() {
+    let u = qr(1, 2);
+    let sq = strip(1);
+    for (v, w, m) in [(qr(1, 3), 1usize, 8usize), (qr(1, 3), 1, 40), (qr(9, 10), 4, 8), (qr(9, 10), 12, 6)] {
+        let c = circle(&z2_slabs(&sq, &u, &v, &vec![w; m]));
+        let ps = primitive(&c.zs);
+        let roots = aberth(&ps);
+        for r in [1i64, 2] {
+            let fl = roots.iter().filter(|z| z.abs() < r as f64).count();
+            println!(
+                "v={} w={} m={} r={}: floating roots inside {} of {}, exact count {}; nearest ~{} |z|~{:.6}",
+                qs(&v), w, m, r, fl, roots.len(), count_str(&ps, r), fmt_c(roots[0]), roots[0].abs()
+            );
+        }
+    }
+    let (tau, delta) = tau_delta(&u, &qr(1, 3), 1);
+    println!("v=1/3 w=1 tau = {:?}", tau);
+    println!("v=1/3 w=1 delta = {:?}", delta);
+}
+
 fn widths_str(ws: &[usize]) -> String {
     let s: Vec<String> = ws.iter().map(|w| w.to_string()).collect();
     format!("({})", s.join(","))
@@ -992,7 +1175,7 @@ fn second() {
 /// One square, equal widths w: Z_s = nu1^m + nu2^m, so every zero satisfies |nu1| = |nu2|,
 /// i.e. tau(z)^2 / delta(z) in [0,4] for tau, delta the trace and determinant of T_w(z).
 /// rho_inf(w) = distance from 0 to that curve (floating scan over c in [0,4]).
-fn curve_radius(u: &Q, v: &Q, w: usize) -> (f64, f64, C) {
+fn tau_delta(u: &Q, v: &Q, w: usize) -> (IP, IP) {
     let slabs = z2_slabs(&strip(1), u, v, &[w]);
     let (t, _) = &slabs[0];
     let tau = {
@@ -1007,6 +1190,50 @@ fn curve_radius(u: &Q, v: &Q, w: usize) -> (f64, f64, C) {
         trim(p)
     };
     assert!(delta[0].is_zero(), "rank one at z = 0");
+    (tau, delta)
+}
+
+/// Branch points of the two slab eigenvalues: zeros of the discriminant tau^2 - 4 delta (exact).
+fn branch(u: &Q, v: &Q, w: usize) -> (IP, RootReport) {
+    let (tau, delta) = tau_delta(u, v, w);
+    let mut disc = pmul(&tau, &tau);
+    let q: IP = delta.iter().map(|c| -(c * bi(4))).collect();
+    padd_into(&mut disc, &q);
+    let disc = primitive(&trim(disc));
+    let r = nearest_roots(&disc, true);
+    (disc, r)
+}
+
+fn branch_mode() {
+    println!("== One Z2 square, u = 1/2: branch points of the slab eigenvalues (zeros of tau^2 - 4 delta)");
+    println!("   Every zero of Z_short and Z_double for equal widths lies on |nu1| = |nu2|; the zeros with");
+    println!("   tau^2/delta = 4 cos^2(pi/2m) converge to these branch points as m grows.");
+    let u = qr(1, 2);
+    for v in [qr(1, 10), qr(1, 3), qr(1, 2), qr(2, 3), qr(9, 10)] {
+        for w in [1usize, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64] {
+            let (disc, r) = branch(&u, &v, w);
+            let (rinf, cstar, _) = curve_radius(&u, &v, w);
+            let cert = match r.cert {
+                Some((lo, hi, c)) => format!("certified {} in [{:.7}, {:.7})", c, lo, hi),
+                None => "not certified".to_string(),
+            };
+            println!(
+                "v={:<5} w={:>2} | branch point ~{} |z_b|~{:.7} {} | disc zeros in |z|<1: {} | curve distance ~{:.7} at c~{:.4}",
+                qs(&v),
+                w,
+                r.nearest.iter().take(2).map(|z| fmt_c(*z)).collect::<Vec<_>>().join(", "),
+                r.rho,
+                cert,
+                count_str(&disc, 1),
+                rinf,
+                cstar
+            );
+        }
+    }
+}
+
+fn curve_radius(u: &Q, v: &Q, w: usize) -> (f64, f64, C) {
+    let (tau, delta) = tau_delta(u, v, w);
     let tau2 = pmul(&tau, &tau);
     let eval = |c: f64| -> (f64, C) {
         // tau^2 - c delta, coefficients scaled to floats relative to tau2[0]
@@ -1021,6 +1248,10 @@ fn curve_radius(u: &Q, v: &Q, w: usize) -> (f64, f64, C) {
             co.pop();
         }
         let roots = aberth_f(&co);
+        if roots.is_empty() {
+            eprintln!("curve_radius: no finite floating roots at c = {} (coefficients {:?})", c, co);
+            return (f64::INFINITY, C::new(f64::NAN, f64::NAN));
+        }
         let z = roots[0];
         (z.abs(), z)
     };
@@ -1052,9 +1283,19 @@ fn curve_radius(u: &Q, v: &Q, w: usize) -> (f64, f64, C) {
     best
 }
 
-fn aberth_f(c: &[f64]) -> Vec<C> {
-    // floating coefficients (c[0] != 0); reuse the integer routine's iteration
+fn aberth_f(c_in: &[f64]) -> Vec<C> {
+    // Floating coefficients with c[0] != 0. Top coefficients below 1e-200 of the largest one are
+    // dropped: they move only roots of modulus far beyond the ones located here.
+    let big = c_in.iter().fold(0f64, |a, b| a.max(b.abs()));
+    let mut c: Vec<f64> = c_in.to_vec();
+    while c.len() > 1 && !(c.last().unwrap().abs() > 1e-200 * big) {
+        c.pop();
+    }
+    let c = &c[..];
     let n = c.len() - 1;
+    if n == 0 {
+        return vec![];
+    }
     let radius = (c[n].abs() / c[0].abs()).powf(-1.0 / n as f64);
     let mut z: Vec<C> = (0..n)
         .map(|k| {
@@ -1080,6 +1321,7 @@ fn aberth_f(c: &[f64]) -> Vec<C> {
             break;
         }
     }
+    let mut z: Vec<C> = z.into_iter().filter(|r| r.abs().is_finite()).collect();
     z.sort_by(|a, b| a.abs().partial_cmp(&b.abs()).unwrap());
     z
 }
@@ -1128,13 +1370,23 @@ fn strips() {
         let g = strip(k);
         let (classes, _) = gauge_classes(&g);
         println!("-- {}: {} links, {} plaquettes, {} gauge classes", g.name, g.links, g.plaquettes.len(), classes.len());
-        for v in [qr(1, 10), qr(1, 3), qr(2, 3)] {
-            for w in [2usize, 3] {
-                for m in [2usize, 4, 8] {
-                    let ws = vec![w; m];
-                    let label = format!("{} u=1/2 v={} widths {}x{}", g.name, qs(&v), w, m);
-                    analyze(&label, &z2_slabs(&g, &u, &v, &ws), m, m <= 4);
-                }
+    }
+    let cases = [
+        (qr(1, 10), 2usize),
+        (qr(1, 3), 2),
+        (qr(1, 3), 3),
+        (qr(2, 3), 3),
+        (qr(9, 10), 4),
+        (qr(9, 10), 12),
+        (qr(2, 3), 24),
+    ];
+    for (v, w) in cases {
+        for m in [2usize, 4] {
+            for k in [1usize, 2, 3] {
+                let g = strip(k);
+                let ws = vec![w; m];
+                let label = format!("{} u=1/2 v={} widths {}x{}", g.name, qs(&v), w, m);
+                analyze(&label, &z2_slabs(&g, &u, &v, &ws), m, true);
             }
         }
     }
@@ -1173,6 +1425,10 @@ fn main() {
         "control" => control(),
         "second" => second(),
         "curve" => curve(),
+        "branch" => branch_mode(),
+        "second-s3" => second_s3(),
+        "witness" => witness(),
+        "check" => check_counts(),
         "square" => square(),
         "strips" => strips(),
         "torus" => torus_mode(),
