@@ -1,5 +1,15 @@
-=== ActionScalar
+# Lean 4.32.0 in ym-lean:4.32.0, offline, against the compiled November replay (pin c1bb5a5).
+# bash check.sh PACKAGES REPLAY_LIB ActionScalar   (19 s, no errors or warnings)
 'YM.R75.heading_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YM.R75.pages_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YM.R75.step_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YM.R75.two_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+# bash check.sh PACKAGES REPLAY_LIB RunFirstStep   (52 s, no errors; three unused-variable lint
+# warnings, all in the copied helper lemmas seekD and dozeD)
+'YM.R75.heading_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R75.pages_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R75.step_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R75.two_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.PhysicalNext.Repeat.Cub.ledgerHereD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.PhysicalNext.Repeat.Legato.Bandage.Boutique.ticketsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.PhysicalNext.Repeat.Legato.Bandage.Boutique.boutique_two_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
