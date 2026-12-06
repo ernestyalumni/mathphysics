@@ -1,0 +1,49 @@
+YM-R72 two adjacent SU(2) squares; basis truncated at K >= 1.0000e-16
+check 1: chi_1/2 matrix elements, 6j formula vs Clebsch-Gordan sums: 455 elements, max |diff| = 5.8842e-15
+check 2 (reduction to one square) beta 1.000000 lambda 1.000000: nu0 1.131189 vs 1.131189 (rel 1.9629e-16), nu1/nu0 0.002948 vs 0.002948, <psi_0,h_lambda x 1> 0.999999 vs 0.999999
+check 2 (reduction to one square) beta 4.000000 lambda 4.000000: nu0 6.618983 vs 6.618983 (rel 6.7093e-16), nu1/nu0 0.039117 vs 0.039117, <psi_0,h_lambda x 1> 0.993422 vs 0.993422
+check 2 (reduction to one square) beta 4.000000 lambda 0.200000: nu0 1.007317 vs 1.007317 (rel 2.2043e-16), nu1/nu0 0.185870 vs 0.185870, <psi_0,h_lambda x 1> 0.999738 vs 0.999738
+-- equal bare couplings lambda = beta --
+beta 0.500000 lambda 0.500000 | basis    17 | nu0 1.064182 nu1/nu0 2.2724e-4 nu2/nu0 2.2714e-4 (E_1 8.389497) | one square: nu1/nu0 2.2714e-4 | Weyl 5.4366e-8 | comm 3.3205e-15 | <000|V|000> - (2I_1/l)^2 = -8.8818e-16
+    overlaps with the two-square vacuum: h=1 x h=1 0.984621 (floor 0.174704) | best h_mu x h_mu 1.000000 at mu 0.500232 (floor 8.5601e-8) | phi_0 x phi_0 1.000000 (floor 1.0216e-7) | best product f x g 1.000000 (floor 9.8843e-8) | one-square nu0 1.031592
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 0.500232; its square 1.000000 (two-square best h_mu x h_mu 1.000000; ratio 1.000000)
+beta 1.000000 lambda 1.000000 | basis    34 | nu0 1.279592 nu1/nu0 0.002967 nu2/nu0 0.002948 (E_1 5.820347) | one square: nu1/nu0 0.002948 | Weyl 1.4778e-7 | comm 7.2048e-15 | <000|V|000> - (2I_1/l)^2 = 4.4409e-16
+    overlaps with the two-square vacuum: h=1 x h=1 0.940755 (floor 0.339086) | best h_mu x h_mu 1.000000 at mu 1.006432 (floor 1.9875e-5) | phi_0 x phi_0 1.000000 (floor 2.0822e-5) | best product f x g 1.000000 (floor 1.9830e-5) | one-square nu0 1.131189
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 1.006413; its square 1.000000 (two-square best h_mu x h_mu 1.000000; ratio 1.000000)
+beta 2.000000 lambda 2.000000 | basis    73 | nu0 2.670649 nu1/nu0 0.023143 nu2/nu0 0.021901 (E_1 3.766072) | one square: nu1/nu0 0.021912 | Weyl 1.0920e-6 | comm 1.1021e-14 | <000|V|000> - (2I_1/l)^2 = 0
+    overlaps with the two-square vacuum: h=1 x h=1 0.783608 (floor 0.621256) | best h_mu x h_mu 0.999998 at mu 2.126274 (floor 0.001742) | phi_0 x phi_0 0.999998 (floor 0.001884) | best product f x g 0.999999 (floor 0.001697) | one-square nu0 1.633693
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 2.123336; its square 1.000000 (two-square best h_mu x h_mu 0.999998; ratio 0.999999)
+beta 4.000000 lambda 4.000000 | basis   168 | nu0 44.461623 nu1/nu0 0.045897 nu2/nu0 0.038988 (E_1 3.081362) | one square: nu1/nu0 0.039117 | Weyl 5.9619e-5 | comm 2.0111e-14 | <000|V|000> - (2I_1/l)^2 = 1.0658e-14
+    overlaps with the two-square vacuum: h=1 x h=1 0.417238 (floor 0.908797) | best h_mu x h_mu 0.999766 at mu 4.963662 (floor 0.021610) | phi_0 x phi_0 0.999769 (floor 0.021500) | best product f x g 0.999796 (floor 0.020195) | one-square nu0 6.618983
+    one square at the same couplings: best <h_mu, phi_0> 0.999987 at mu 4.918378; its square 0.999974 (two-square best h_mu x h_mu 0.999766; ratio 0.999792)
+beta 6.000000 lambda 6.000000 | basis   291 | nu0 1659.152239 nu1/nu0 0.044446 nu2/nu0 0.035571 (E_1 3.113487) | one square: nu1/nu0 0.035263 | Weyl 0.003255 | comm 3.4539e-14 | <000|V|000> - (2I_1/l)^2 = 1.1369e-13
+    overlaps with the two-square vacuum: h=1 x h=1 0.239327 (floor 0.970939) | best h_mu x h_mu 0.999423 at mu 7.896320 (floor 0.033972) | phi_0 x phi_0 0.999420 (floor 0.034052) | best product f x g 0.999461 (floor 0.032843) | one-square nu0 40.191840
+    one square at the same couplings: best <h_mu, phi_0> 0.999982 at mu 7.812148; its square 0.999965 (two-square best h_mu x h_mu 0.999423; ratio 0.999458)
+beta 8.000000 lambda 8.000000 | basis   433 | nu0 7.6073e4 nu1/nu0 0.043914 nu2/nu0 0.033952 (E_1 3.125525) | one square: nu1/nu0 0.033406 | Weyl 0.177722 | comm 4.9666e-14 | <000|V|000> - (2I_1/l)^2 = 1.8190e-12
+    overlaps with the two-square vacuum: h=1 x h=1 0.158193 (floor 0.987408) | best h_mu x h_mu 0.999213 at mu 10.788067 (floor 0.039673) | phi_0 x phi_0 0.999194 (floor 0.040145) | best product f x g 0.999239 (floor 0.039009) | one-square nu0 271.321404
+    one square at the same couplings: best <h_mu, phi_0> 0.999988 at mu 10.668214; its square 0.999975 (two-square best h_mu x h_mu 0.999213; ratio 0.999237)
+beta 12.000000 lambda 12.000000 | basis   771 | nu0 1.9207e8 nu1/nu0 0.043664 nu2/nu0 0.032601 (E_1 3.131237) | one square: nu1/nu0 0.031866 | Weyl 529.782443 | comm 8.2952e-14 | <000|V|000> - (2I_1/l)^2 = 3.3528e-8
+    overlaps with the two-square vacuum: h=1 x h=1 0.087409 (floor 0.996173) | best h_mu x h_mu 0.998977 at mu 16.538744 (floor 0.045231) | phi_0 x phi_0 0.998941 (floor 0.046016) | best product f x g 0.998990 (floor 0.044941) | one-square nu0 1.3592e4
+    one square at the same couplings: best <h_mu, phi_0> 0.999994 at mu 16.348678; its square 0.999987 (two-square best h_mu x h_mu 0.998977; ratio 0.998989)
+beta 16.000000 lambda 16.000000 | basis  1159 | nu0 5.2844e11 nu1/nu0 0.043604 nu2/nu0 0.032004 (E_1 3.132601) | one square: nu1/nu0 0.031188 | Weyl 1.5793e6 | comm 1.3758e-13 | <000|V|000> - (2I_1/l)^2 = 4.3869e-5
+    overlaps with the two-square vacuum: h=1 x h=1 0.057163 (floor 0.998365) | best h_mu x h_mu 0.998848 at mu 22.275993 (floor 0.047981) | phi_0 x phi_0 0.998805 (floor 0.048870) | best product f x g 0.998856 (floor 0.047821) | one-square nu0 7.1187e5
+    one square at the same couplings: best <h_mu, phi_0> 0.999996 at mu 22.016159; its square 0.999993 (two-square best h_mu x h_mu 0.998848; ratio 0.998856)
+-- weak magnetic coupling lambda = 1/(1+beta) and 0.1/(1+beta) --
+beta 1.000000 lambda 0.500000 | basis    34 | nu0 1.064587 nu1/nu0 0.003231 nu2/nu0 0.003226 (E_1 5.734860) | one square: nu1/nu0 0.003226 | Weyl 5.4366e-8 | comm 7.0662e-15 | <000|V|000> - (2I_1/l)^2 = -8.8818e-16
+    overlaps with the two-square vacuum: h=1 x h=1 0.984435 (floor 0.175751) | best h_mu x h_mu 1.000000 at mu 0.503307 (floor 5.5076e-6) | phi_0 x phi_0 1.000000 (floor 5.5699e-6) | best product f x g 1.000000 (floor 5.4951e-6) | one-square nu0 1.031788
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 0.503305; its square 1.000000 (two-square best h_mu x h_mu 1.000000; ratio 1.000000)
+beta 1.000000 lambda 0.050000 | basis    34 | nu0 1.000629 nu1/nu0 0.003327 nu2/nu0 0.003327 (E_1 5.705537) | one square: nu1/nu0 0.003327 | Weyl 2.2103e-8 | comm 6.6276e-15 | <000|V|000> - (2I_1/l)^2 = -1.3323e-15
+    overlaps with the two-square vacuum: h=1 x h=1 0.999842 (floor 0.017794) | best h_mu x h_mu 1.000000 at mu 0.050334 (floor 2.9802e-8) | phi_0 x phi_0 1.000000 (floor 5.5755e-8) | best product f x g 1.000000 (floor 5.5755e-8) | one-square nu0 1.000315
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 0.050334; its square 1.000000 (two-square best h_mu x h_mu 1.000000; ratio 1.000000)
+beta 4.000000 lambda 0.200000 | basis   168 | nu0 1.014689 nu1/nu0 0.186202 nu2/nu0 0.185870 (E_1 1.680922) | one square: nu1/nu0 0.185870 | Weyl 2.9836e-8 | comm 1.7491e-14 | <000|V|000> - (2I_1/l)^2 = -4.4409e-16
+    overlaps with the two-square vacuum: h=1 x h=1 0.994701 (floor 0.102810) | best h_mu x h_mu 1.000000 at mu 0.292004 (floor 4.5070e-4) | phi_0 x phi_0 1.000000 (floor 3.8790e-4) | best product f x g 1.000000 (floor 3.8734e-4) | one-square nu0 1.007317
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 0.291944; its square 1.000000 (two-square best h_mu x h_mu 1.000000; ratio 1.000000)
+beta 4.000000 lambda 0.020000 | basis   168 | nu0 1.000146 nu1/nu0 0.187499 nu2/nu0 0.187495 (E_1 1.673984) | one square: nu1/nu0 0.187495 | Weyl 2.0816e-8 | comm 1.7746e-14 | <000|V|000> - (2I_1/l)^2 = -1.3323e-15
+    overlaps with the two-square vacuum: h=1 x h=1 0.999947 (floor 0.010334) | best h_mu x h_mu 1.000000 at mu 0.029231 (floor 4.5644e-6) | phi_0 x phi_0 1.000000 (floor 3.9236e-6) | best product f x g 1.000000 (floor 3.9235e-6) | one-square nu0 1.000073
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 0.029231; its square 1.000000 (two-square best h_mu x h_mu 1.000000; ratio 1.000000)
+beta 16.000000 lambda 0.058824 | basis  1159 | nu0 1.004522 nu1/nu0 0.677498 nu2/nu0 0.677071 (E_1 0.389349) | one square: nu1/nu0 0.677071 | Weyl 2.2497e-8 | comm 6.4231e-14 | <000|V|000> - (2I_1/l)^2 = -4.4409e-16
+    overlaps with the two-square vacuum: h=1 x h=1 0.994143 (floor 0.108070) | best h_mu x h_mu 0.999999 at mu 0.306987 (floor 0.001374) | phi_0 x phi_0 1.000000 (floor 9.9389e-4) | best product f x g 1.000000 (floor 9.9337e-4) | one-square nu0 1.002258
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 0.306895; its square 1.000000 (two-square best h_mu x h_mu 0.999999; ratio 1.000000)
+beta 16.000000 lambda 0.005882 | basis  1159 | nu0 1.000045 nu1/nu0 0.679170 nu2/nu0 0.679165 (E_1 0.386884) | one square: nu1/nu0 0.679165 | Weyl 2.0237e-8 | comm 6.5339e-14 | <000|V|000> - (2I_1/l)^2 = 4.4409e-16
+    overlaps with the two-square vacuum: h=1 x h=1 0.999941 (floor 0.010885) | best h_mu x h_mu 1.000000 at mu 0.030788 (floor 1.3944e-5) | phi_0 x phi_0 1.000000 (floor 1.0086e-5) | best product f x g 1.000000 (floor 1.0086e-5) | one-square nu0 1.000023
+    one square at the same couplings: best <h_mu, phi_0> 1.000000 at mu 0.030788; its square 1.000000 (two-square best h_mu x h_mu 1.000000; ratio 1.000000)

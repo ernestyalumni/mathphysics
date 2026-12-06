@@ -1,0 +1,212 @@
+YM-R72 one-square slab references; delta = 1/(100*257^2) = 1.5140e-7
+-- equal bare couplings lambda = beta --
+
+=== beta = 0.5  lambda = 0.5  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.031592  lambda_1/lambda_0 = 2.2714e-4  E_1 = 8.389958  truncation bound 0
+method 2: lambda_0 = 1.031592  lambda_1/lambda_0 = 2.2714e-4  lambda_2/lambda_0 = 1.0728e-8  (|diff| lambda_0 rel 1.2699e-14, ratio 4.2338e-17)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 0.500234   mu_inf (best floor) = 0.500232
+kernel-residual floors (w -> inf): h=1 0.462300  h_lambda 2.3193e-4  h_mu1 2.4051e-6  h_mu_inf 5.3611e-9
+log-oscillations: osc log psi_0 = 0.500232   min_mu osc log(psi_0/h_mu) = 5.3611e-9
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.992281 | 0.992281  h_lambda 1.000000 | 1.000000  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 0.500232  overlap 1.000000  spectral floor sqrt(1-a^2) = 0
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.123984   2.3415e-4   2.2709e-4   2.2709e-4   2.2709e-4 |    0.462117   9.3711e-4    0.001054   9.3711e-4    0.001053 |  0.500000
+    2 |    0.124012   5.7091e-5   5.9461e-7   5.1592e-8   5.1591e-8 |    0.462299   2.3187e-4   2.4578e-6   2.1286e-7   2.3922e-7 |  0.500232
+    4 |    0.124012   5.7091e-5   5.9237e-7   1.3603e-9  2.6616e-15 |    0.462300   2.3193e-4   2.4051e-6   5.3611e-9  1.4739e-14 |  0.500232
+    8 |    0.124012   5.7091e-5   5.9237e-7   1.3603e-9  7.0843e-30 |    0.462300   2.3193e-4   2.4051e-6   5.3611e-9  3.6221e-15 |  0.500232
+   16 |    0.124012   5.7091e-5   5.9237e-7   1.3603e-9  5.0188e-59 |    0.462300   2.3193e-4   2.4051e-6   5.3611e-9  3.8580e-15 |  0.500232
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu 3  psi_0 3  EY floor 2
+
+=== beta = 1  lambda = 1  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.131189  lambda_1/lambda_0 = 0.002948  E_1 = 5.826620  truncation bound 0
+method 2: lambda_0 = 1.131189  lambda_1/lambda_0 = 0.002948  lambda_2/lambda_0 = 2.0926e-6  (|diff| lambda_0 rel 7.8517e-16, ratio 6.9389e-18)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 1.006679   mu_inf (best floor) = 1.006415
+kernel-residual floors (w -> inf): h=1 0.764275  h_lambda 0.006415  h_mu1 2.6441e-4  h_mu_inf 4.0227e-6
+log-oscillations: osc log psi_0 = 1.006415   min_mu osc log(psi_0/h_mu) = 4.0227e-6
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.969926 | 0.969926  h_lambda 0.999999 | 0.999999  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 1.006413  overlap 1.000000  spectral floor sqrt(1-a^2) = 9.4019e-7
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.242711    0.003302    0.002940    0.002939    0.002939 |    0.761594    0.013314    0.016653    0.013314    0.016520 |  1.000000
+    2 |    0.243397    0.001509   6.3289e-5   8.7040e-6   8.6908e-6 |    0.764267    0.006396   2.8354e-4   3.9304e-5   4.8871e-5 |  1.006396
+    4 |    0.243399    0.001509   6.2690e-5   1.0586e-6  7.5531e-11 |    0.764275    0.006415   2.6441e-4   4.0228e-6  4.2473e-10 |  1.006415
+    8 |    0.243399    0.001509   6.2690e-5   1.0586e-6  5.7049e-21 |    0.764275    0.006415   2.6441e-4   4.0227e-6  3.4694e-15 |  1.006415
+   16 |    0.243399    0.001509   6.2690e-5   1.0586e-6  3.2546e-41 |    0.764275    0.006415   2.6441e-4   4.0227e-6  3.9135e-15 |  1.006415
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 3  EY floor 3
+
+=== beta = 2  lambda = 2  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.633693  lambda_1/lambda_0 = 0.021912  E_1 = 3.820726  truncation bound 0
+method 2: lambda_0 = 1.633693  lambda_1/lambda_0 = 0.021912  lambda_2/lambda_0 = 1.9495e-4  (|diff| lambda_0 rel 7.2035e-15, ratio 1.2143e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 2.145909   mu_inf (best floor) = 2.124853
+kernel-residual floors (w -> inf): h=1 0.971865  h_lambda 0.124208  h_mu1 0.021053  h_mu_inf 0.001409
+log-oscillations: osc log psi_0 = 2.124853   min_mu osc log(psi_0/h_mu) = 0.001409
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.885420 | 0.885420  h_lambda 0.999698 | 0.999698  h_mu1 0.999990 | 0.999990  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 2.123336  overlap 1.000000  spectral floor sqrt(1-a^2) = 2.6686e-4
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.455834    0.032228    0.021876    0.021444    0.021442 |    0.964028    0.140386    0.211054    0.140386    0.200973 |  2.000000
+    2 |    0.464584    0.024586    0.004472   5.8341e-4   4.7990e-4 |    0.971692    0.121147    0.024159    0.003241    0.004795 |  2.121745
+    4 |    0.464792    0.024593    0.004448   4.0076e-4   2.3053e-7 |    0.971864    0.124207    0.021055    0.001410   2.3070e-6 |  2.124848
+    8 |    0.464792    0.024593    0.004448   4.0076e-4  5.3142e-14 |    0.971865    0.124208    0.021053    0.001409  5.3313e-13 |  2.124853
+   16 |    0.464792    0.024593    0.004448   4.0076e-4  2.8241e-27 |    0.971865    0.124208    0.021053    0.001409  4.5612e-15 |  2.124853
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 5  EY floor 5
+
+=== beta = 4  lambda = 4  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 6.618983  lambda_1/lambda_0 = 0.039117  E_1 = 3.241201  truncation bound 0
+method 2: lambda_0 = 6.618983  lambda_1/lambda_0 = 0.039117  lambda_2/lambda_0 = 0.001903  (|diff| lambda_0 rel 1.8920e-14, ratio 7.0083e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 5.846296   mu_inf (best floor) = 5.085219
+kernel-residual floors (w -> inf): h=1 0.999923  h_lambda 0.795126  h_mu1 0.641711  h_mu_inf 0.079829
+log-oscillations: osc log psi_0 = 5.085219   min_mu osc log(psi_0/h_mu) = 0.079999
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.648781 | 0.648781  h_lambda 0.993422 | 0.993422  h_mu1 0.995122 | 0.995122  h_mu_inf 0.999808 | 0.999808
+best spectral member: mu_op = 4.918378  overlap 0.999987  spectral floor sqrt(1-a^2) = 0.005089
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.741049    0.116365    0.101951    0.041729    0.037644 |    0.999329    0.674075    0.951396    0.674075    0.876575 |  4.000000
+    2 |    0.760170    0.114347    0.098515    0.019602    0.001528 |    0.999909    0.762259    0.688296    0.096400    0.093855 |  4.993017
+    4 |    0.760974    0.114511    0.098649    0.019575   2.3413e-6 |    0.999923    0.795077    0.641790    0.079843   1.5092e-4 |  5.084917
+    8 |    0.760975    0.114511    0.098649    0.019575  5.4817e-12 |    0.999923    0.795126    0.641711    0.079829  3.5336e-10 |  5.085219
+   16 |    0.760975    0.114511    0.098649    0.019575  3.0049e-23 |    0.999923    0.795126    0.641711    0.079829  5.3291e-15 |  5.085219
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 7  EY floor 5
+
+=== beta = 8  lambda = 8  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 271.321404  lambda_1/lambda_0 = 0.033406  E_1 = 3.399017  truncation bound 3.6945e-258
+method 2: lambda_0 = 271.321404  lambda_1/lambda_0 = 0.033406  lambda_2/lambda_0 = 0.001367  (|diff| lambda_0 rel 1.7808e-14, ratio 1.3184e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 21.115717   mu_inf (best floor) = 12.204091
+kernel-residual floors (w -> inf): h=1 1.000000  h_lambda 0.999554  h_mu1 1.000000  h_mu_inf 0.585365
+log-oscillations: osc log psi_0 = 12.204091   min_mu osc log(psi_0/h_mu) = 0.670585
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.400650 | 0.400650  h_lambda 0.985493 | 0.985493  h_mu1 0.920105 | 0.920105  h_mu_inf 0.996746 | 0.996746
+best spectral member: mu_op = 10.668215  overlap 0.999988  spectral floor sqrt(1-a^2) = 0.004975
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.908274    0.167350    0.381849    0.084318    0.032326 |    1.000000    0.991789    1.000000    0.991789    0.999877 |  8.000000
+    2 |    0.915968    0.169534    0.391302    0.080521    0.001115 |    1.000000    0.998774    1.000000    0.598298    0.483979 | 11.351340
+    4 |    0.916231    0.169715    0.391671    0.080601   1.2454e-6 |    1.000000    0.999553    1.000000    0.585324   6.8200e-4 | 12.202727
+    8 |    0.916231    0.169715    0.391671    0.080601  1.5510e-12 |    1.000000    0.999554    1.000000    0.585365  8.4934e-10 | 12.204091
+   16 |    0.916231    0.169715    0.391671    0.080601  2.4055e-24 |    1.000000    0.999554    1.000000    0.585365  7.9936e-15 | 12.204091
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 7  EY floor 5
+
+=== beta = 16  lambda = 16  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 7.1187e5  lambda_1/lambda_0 = 0.031188  E_1 = 3.467709  truncation bound 3.6455e-188
+method 2: lambda_0 = 7.1187e5  lambda_1/lambda_0 = 0.031188  lambda_2/lambda_0 = 0.001062  (|diff| lambda_0 rel 2.1587e-14, ratio 2.5327e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 83.746464   mu_inf (best floor) = 27.363778
+kernel-residual floors (w -> inf): h=1 1.000000  h_lambda 1.000000  h_mu1 1.000000  h_mu_inf 0.985390
+log-oscillations: osc log psi_0 = 27.363778   min_mu osc log(psi_0/h_mu) = 2.455940
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.241076 | 0.241076  h_lambda 0.981607 | 0.981607  h_mu1 0.733580 | 0.733580  h_mu_inf 0.991336 | 0.991336
+best spectral member: mu_op = 22.016158  overlap 0.999996  spectral floor sqrt(1-a^2) = 0.002714
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.967802    0.187612    0.667680    0.130871    0.030245 |    1.000000    0.999999    1.000000    0.999999    1.000000 | 16.000000
+    2 |    0.970423    0.190738    0.679219    0.131230   9.7177e-4 |    1.000000    1.000000    1.000000    0.983805    0.948226 | 23.815789
+    4 |    0.970506    0.190915    0.679603    0.131351   9.4618e-7 |    1.000000    1.000000    1.000000    0.985375    0.002753 | 27.358273
+    8 |    0.970506    0.190915    0.679604    0.131352  8.9525e-13 |    1.000000    1.000000    1.000000    0.985390   2.6061e-9 | 27.363778
+   16 |    0.970506    0.190915    0.679604    0.131352  8.0147e-25 |    1.000000    1.000000    1.000000    0.985390  8.8818e-15 | 27.363778
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 7  EY floor 5
+
+=== beta = 32  lambda = 32  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 5.9527e12  lambda_1/lambda_0 = 0.030266  E_1 = 3.497739  truncation bound 1.2746e-120
+method 2: lambda_0 = 5.9527e12  lambda_1/lambda_0 = 0.030266  lambda_2/lambda_0 = 9.5457e-4  (|diff| lambda_0 rel 2.3132e-14, ratio 4.1980e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 337.060983   mu_inf (best floor) = 58.466391
+kernel-residual floors (w -> inf): h=1 1.000000  h_lambda 1.000000  h_mu1 1.000000  h_mu_inf 0.999996
+log-oscillations: osc log psi_0 = 58.466391   min_mu osc log(psi_0/h_mu) = 6.607652
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.144096 | 0.144096  h_lambda 0.979708 | 0.979708  h_mu1 0.516284 | 0.516284  h_mu_inf 0.986624 | 0.986624
+best spectral member: mu_op = 44.658309  overlap 0.999999  spectral floor sqrt(1-a^2) = 0.001392
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.988622    0.196784    0.848312    0.160909    0.029377 |    1.000000    1.000000    1.000000    1.000000    1.000000 | 32.000000
+    2 |    0.989535    0.200255    0.856170    0.162869   9.1518e-4 |    1.000000    1.000000    1.000000    0.999995    0.999868 | 48.837100
+    4 |    0.989564    0.200430    0.856417    0.163012   8.3908e-7 |    1.000000    1.000000    1.000000    0.999996    0.011030 | 58.444329
+    8 |    0.989564    0.200430    0.856418    0.163012  7.0406e-13 |    1.000000    1.000000    1.000000    0.999996   9.2878e-9 | 58.466391
+   16 |    0.989564    0.200430    0.856418    0.163012  4.9570e-25 |    1.000000    1.000000    1.000000    0.999996  1.4211e-14 | 58.466391
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 8  EY floor 5
+
+-- weak magnetic coupling lambda = 1/(1+beta) and 0.1/(1+beta) --
+
+=== beta = 1  lambda = 0.5  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.031788  lambda_1/lambda_0 = 0.003226  E_1 = 5.736531  truncation bound 0
+method 2: lambda_0 = 1.031788  lambda_1/lambda_0 = 0.003226  lambda_2/lambda_0 = 2.2943e-6  (|diff| lambda_0 rel 1.0760e-15, ratio 1.3010e-17)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 0.503340   mu_inf (best floor) = 0.503305
+kernel-residual floors (w -> inf): h=1 0.464712  h_lambda 0.003305  h_mu1 3.4589e-5  h_mu_inf 1.0721e-6
+log-oscillations: osc log psi_0 = 0.503305   min_mu osc log(psi_0/h_mu) = 1.0721e-6
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.992187 | 0.992187  h_lambda 1.000000 | 1.000000  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 0.503305  overlap 1.000000  spectral floor sqrt(1-a^2) = 2.4576e-7
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.124402    0.003316    0.003216    0.003216    0.003216 |    0.462117    0.013314    0.014983    0.013314    0.014966 |  0.500000
+    2 |    0.124760   8.1348e-4   1.3488e-5   1.0407e-5   1.0407e-5 |    0.464704    0.003294   6.5651e-5   4.2966e-5   4.8357e-5 |  0.503294
+    4 |    0.124761   8.1343e-4   8.5834e-6   2.7210e-7  1.0830e-10 |    0.464712    0.003305   3.4589e-5   1.0723e-6  5.0324e-10 |  0.503305
+    8 |    0.124761   8.1343e-4   8.5834e-6   2.7210e-7  1.1729e-20 |    0.464712    0.003305   3.4589e-5   1.0721e-6  3.3393e-15 |  0.503305
+   16 |    0.124761   8.1343e-4   8.5834e-6   2.7210e-7  1.3756e-40 |    0.464712    0.003305   3.4589e-5   1.0721e-6  3.7834e-15 |  0.503305
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 4  EY floor 3
+
+=== beta = 1  lambda = 0.05  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.000315  lambda_1/lambda_0 = 0.003327  E_1 = 5.705554  truncation bound 0
+method 2: lambda_0 = 1.000315  lambda_1/lambda_0 = 0.003327  lambda_2/lambda_0 = 2.3666e-6  (|diff| lambda_0 rel 1.1099e-15, ratio 1.7998e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 0.050334   mu_inf (best floor) = 0.050334
+kernel-residual floors (w -> inf): h=1 0.050291  h_lambda 3.3392e-4  h_mu1 3.5563e-8  h_mu_inf 1.0960e-8
+log-oscillations: osc log psi_0 = 0.050334   min_mu osc log(psi_0/h_mu) = 1.0960e-8
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.999921 | 0.999921  h_lambda 1.000000 | 1.000000  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 0.050334  overlap 1.000000  spectral floor sqrt(1-a^2) = 0
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.012972    0.003317    0.003316    0.003316    0.003316 |    0.049958    0.013314    0.013481    0.013314    0.013481 |  0.050000
+    2 |    0.012582   8.4198e-5   1.1072e-5   1.1072e-5   1.1072e-5 |    0.050290   3.3280e-4   4.4881e-5   4.4301e-5   4.4863e-5 |  0.050333
+    4 |    0.012582   8.3468e-5   9.2654e-9   2.7404e-9  1.2258e-10 |    0.050291   3.3392e-4   3.5490e-8   1.1205e-8  4.9672e-10 |  0.050334
+    8 |    0.012582   8.3468e-5   9.2647e-9   2.7404e-9  1.5027e-20 |    0.050291   3.3392e-4   3.5563e-8   1.0960e-8  2.6619e-15 |  0.050334
+   16 |    0.012582   8.3468e-5   9.2647e-9   2.7404e-9  2.2581e-40 |    0.050291   3.3392e-4   3.5563e-8   1.0960e-8  2.7461e-15 |  0.050334
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 4  best h_mu 3  psi_0 3  EY floor 3
+
+=== beta = 4  lambda = 0.2  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.007317  lambda_1/lambda_0 = 0.185870  E_1 = 1.682708  truncation bound 0
+method 2: lambda_0 = 1.007317  lambda_1/lambda_0 = 0.185870  lambda_2/lambda_0 = 0.013568  (|diff| lambda_0 rel 2.4027e-14, ratio 3.8858e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 0.292315   mu_inf (best floor) = 0.292055
+kernel-residual floors (w -> inf): h=1 0.284025  h_lambda 0.091795  h_mu1 7.9384e-4  h_mu_inf 6.5580e-4
+log-oscillations: osc log psi_0 = 0.292055   min_mu osc log(psi_0/h_mu) = 6.5580e-4
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.997348 | 0.997348  h_lambda 0.999738 | 0.999738  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 0.291944  overlap 1.000000  spectral floor sqrt(1-a^2) = 1.6276e-4
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.167935    0.157881    0.156737    0.156737    0.156737 |    0.725032    0.674075    0.698482    0.674075    0.698416 |  0.200000
+    2 |    0.077835    0.040056    0.033394    0.033394    0.033394 |    0.268259    0.173223    0.151670    0.139915    0.151542 |  0.268296
+    4 |    0.072705    0.022902    0.001196    0.001192    0.001192 |    0.283178    0.090882    0.005442    0.004852    0.005312 |  0.291134
+    8 |    0.072782    0.022898   1.8707e-4   1.6507e-4   1.4245e-6 |    0.284024    0.091794   7.9156e-4   6.5861e-4   6.3432e-6 |  0.292042
+   16 |    0.072782    0.022898   1.8707e-4   1.6507e-4  2.0293e-12 |    0.284025    0.091795   7.9384e-4   6.5580e-4  9.0360e-12 |  0.292055
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 11  EY floor 10
+
+=== beta = 4  lambda = 0.02  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.000073  lambda_1/lambda_0 = 0.187495  E_1 = 1.674002  truncation bound 0
+method 2: lambda_0 = 1.000073  lambda_1/lambda_0 = 0.187495  lambda_2/lambda_0 = 0.013672  (|diff| lambda_0 rel 2.0649e-14, ratio 5.5511e-16)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 0.029231   mu_inf (best floor) = 0.029231
+kernel-residual floors (w -> inf): h=1 0.029223  h_lambda 0.009231  h_mu1 6.7315e-6  h_mu_inf 6.5999e-6
+log-oscillations: osc log psi_0 = 0.029231   min_mu osc log(psi_0/h_mu) = 6.5999e-6
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.999973 | 0.999973  h_lambda 0.999997 | 0.999997  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 0.029231  overlap 1.000000  spectral floor sqrt(1-a^2) = 1.6491e-6
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.158007    0.157903    0.157891    0.157891    0.157891 |    0.679494    0.674075    0.676585    0.674075    0.676585 |  0.020000
+    2 |    0.034686    0.034034    0.033961    0.033961    0.033961 |    0.153533    0.143754    0.141578    0.140404    0.141578 |  0.026836
+    4 |    0.007402    0.002615    0.001234    0.001234    0.001234 |    0.029129    0.009512    0.004991    0.004944    0.004991 |  0.029137
+    8 |    0.007308    0.002308   1.6656e-6   1.6512e-6   1.5273e-6 |    0.029223    0.009231   9.6572e-6   9.6548e-6   6.1687e-6 |  0.029231
+   16 |    0.007308    0.002308   1.6525e-6   1.6501e-6  2.3326e-12 |    0.029223    0.009231   6.7315e-6   6.5999e-6  9.4218e-12 |  0.029231
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 11  EY floor 10
+
+=== beta = 16  lambda = 0.058823529411764705  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.002258  lambda_1/lambda_0 = 0.677071  E_1 = 0.389979  truncation bound 4.3510e-195
+method 2: lambda_0 = 1.002258  lambda_1/lambda_0 = 0.677071  lambda_2/lambda_0 = 0.356193  (|diff| lambda_0 rel 2.1047e-14, ratio 1.1102e-15)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 0.307891   mu_inf (best floor) = 0.307419
+kernel-residual floors (w -> inf): h=1 0.298088  h_lambda 0.243598  h_mu1 0.002955  h_mu_inf 0.002709
+log-oscillations: osc log psi_0 = 0.307419   min_mu osc log(psi_0/h_mu) = 0.002709
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.997069 | 0.997069  h_lambda 0.998086 | 0.998086  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 0.306895  overlap 1.000000  spectral floor sqrt(1-a^2) = 6.7051e-4
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.405116    0.404633    0.403722    0.403722    0.403722 |    0.999999    0.999999    0.999999    0.999999    0.999999 |  0.058824
+    2 |    0.317768    0.316580    0.314329    0.314329    0.314329 |    0.995176    0.994884    0.995608    0.994633    0.995606 |  0.106919
+    4 |    0.184329    0.180703    0.173659    0.173659    0.173659 |    0.786194    0.774699    0.774671    0.748560    0.774576 |  0.183429
+    8 |    0.084541    0.072732    0.042298    0.042297    0.042297 |    0.306766    0.279887    0.198193    0.179957    0.197966 |  0.270066
+   16 |    0.076385    0.061754    0.001962    0.001951    0.001947 |    0.296345    0.241800    0.009190    0.007999    0.008954 |  0.305508
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 >16  EY floor >16
+
+=== beta = 16  lambda = 0.0058823529411764705  (grid G = 256, characters N = 120) ===
+method 1: lambda_0 = 1.000023  lambda_1/lambda_0 = 0.679165  E_1 = 0.386891  truncation bound 4.1267e-195
+method 2: lambda_0 = 1.000023  lambda_1/lambda_0 = 0.679165  lambda_2/lambda_0 = 0.357117  (|diff| lambda_0 rel 1.9984e-14, ratio 5.2180e-15)
+references: mu_1 = lambda(1+rho_2^4)/(1-rho_2^4) = 0.030789   mu_inf (best floor) = 0.030789
+kernel-residual floors (w -> inf): h=1 0.030779  h_lambda 0.024901  h_mu1 2.7474e-5  h_mu_inf 2.7236e-5
+log-oscillations: osc log psi_0 = 0.030789   min_mu osc log(psi_0/h_mu) = 2.7236e-5
+overlap <h,psi_0> (method 1 | method 2):  h=1 0.999970 | 0.999970  h_lambda 0.999981 | 0.999981  h_mu1 1.000000 | 1.000000  h_mu_inf 1.000000 | 1.000000
+best spectral member: mu_op = 0.030788  overlap 1.000000  spectral floor sqrt(1-a^2) = 6.8076e-6
+    w |      op h=1    op h_lam    op h_mu1  op h_muinf       op EY |     sup h=1   sup h_lam   sup h_mu1    sup best    sup psi0 |   best mu
+    1 |    0.404480    0.404475    0.404466    0.404466    0.404466 |    0.999999    0.999999    0.999999    0.999999    0.999999 |  0.005882
+    2 |    0.315696    0.315684    0.315662    0.315662    0.315662 |    0.994691    0.994659    0.994740    0.994634    0.994740 |  0.010692
+    4 |    0.175548    0.175510    0.175439    0.175439    0.175439 |    0.752707    0.751429    0.751426    0.748704    0.751426 |  0.018343
+    8 |    0.043929    0.043716    0.043309    0.043309    0.043309 |    0.193723    0.190890    0.182513    0.180688    0.182513 |  0.027016
+   16 |    0.007949    0.006541    0.002045    0.002045    0.002045 |    0.030582    0.024704    0.008298    0.008199    0.008298 |  0.030591
+first width with kernel residual <= 1.5140e-7:  h=1 >16  h_lambda >16  h_mu1 >16  best h_mu >16  psi_0 >16  EY floor >16
