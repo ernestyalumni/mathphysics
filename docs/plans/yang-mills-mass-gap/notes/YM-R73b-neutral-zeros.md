@@ -65,6 +65,8 @@ From Rust/exact-transfer with BUILD pointing to an existing scratch build direct
     "$BUILD/release/examples/ym_r73_slab_zeros" neutral > "$BUILD/neutral.txt"
     cmp "$BUILD/neutral.txt" ../../docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R73b/neutral.txt
 
+The same source at d858425 was built offline on two independent machines, with rustc 1.97.1 and 1.91.1 respectively. Both outputs matched the committed receipt byte for byte. Its SHA-256 is `0e9541158db9a6fbd806c83578df5577e131936be7290aa0317a702efea66ecd`.
+
 ## Not done / not checked
 
 This is a fixed Z₂ spatial torus with the particular R71/R73 marking. A nonreal zero inside the Taylor disk about the electric reference is compatible with a zero-free neighborhood of the physical interval [0,1]. The calculation provides no shrinking-distance lower bound, growing-volume result, continuous SU(2) seed, or continuum mass gap. The four-sector and face-expansion arguments remain available for independent review.
