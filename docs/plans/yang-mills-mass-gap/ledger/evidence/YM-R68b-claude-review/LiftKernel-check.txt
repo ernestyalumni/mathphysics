@@ -1,0 +1,9 @@
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+'R68bReview.expand_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68bReview.frames_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68bReview.connector_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68bReview.prediction_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68bReview.frameMass_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68bReview.selected_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68bReview.best_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftKernel compiled; every printed axiom list is within propext, Classical.choice, Quot.sound.

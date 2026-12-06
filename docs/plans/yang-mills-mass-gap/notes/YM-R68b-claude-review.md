@@ -5,8 +5,8 @@ Request R-12. Reviewer session `claude-opus55-r68b-review`. Author: Codex. This 
 ## Result
 
 1. **Part A verdict: `changes` (minor; no mathematical error found).** The numbered changes are A-3, A-4, A-6 and A-7 below. Every numerical claim of part A was recomputed by a method different from the author's and agrees exactly.
-2. On a pulled-back fine input, the pinned November kernel at any two lifts of a coarse site sees the *same* expanded configuration, so it has the same tag law and the same tag-to-frame map; the tags at the two lifts are independent. On the minimizing branch the frame ignores the tag and both lifts receive the identical selected frame. On the fallback branch they receive independent frames. (**source-claims**, read at the cited lines; see A-1, A-2.)
-3. The minimizer depends on the fine field only through the score function on the patch box (radius (J+3)L), and `Classical.choose` is congruent in its predicate. Agreement on the patch box therefore fixes the selected frame without `frame_unique`. The footprint hypothesis of the collar estimate (3) needs the base coarse side to exceed 2J+6 ≥ 14 plus the extent of H. (**source-claims**; A-2, A-3.)
+2. On a pulled-back fine input, the pinned November kernel at any two lifts of a coarse site sees the *same* expanded configuration. It therefore has the same tag law and the same tag-to-frame map at both lifts, and the tags at the two lifts are independent. The equalities of expansion, frames, connectors, predictions and site-tag masses at a lift and at its projection are proved in Lean against the compiled November objects (**kernel-checked**: `R68bReview.expand_lift`, `frames_lift`, `connector_lift`, `prediction_lift`, `frameMass_lift`). On the minimizing branch the frame ignores the tag, and both lifts receive the identical selected frame. On the fallback branch they receive independent frames. (**source-claims** for this branch description; A-1.)
+3. The selected minimizing frame is a function of the score function alone, and the selected bond element of the bond cost alone, with no uniqueness hypothesis (**kernel-checked**: `R68bReview.selected_congr`, `best_congr`). The score reads only links of the patch box of radius (J+3)L. Agreement on that box therefore fixes the selected frame without `frame_unique` (**source-claims**: route-in-box argument by hand; A-2). The footprint hypothesis of the collar estimate (3) needs the base coarse side to exceed 2J+6 ≥ 14 plus the extent of H (A-3).
 4. The decoupled four-dimensional Z₂ stack was integrated independently, by GF(2) kernels of the raw four-dimensional incidence. This gives 144 planes on each box, of which 128 are discarded and 16 retained. The plane masses are 257/256 and 65537/65536, and the purity is (65537/66049)^144. The bound κ ≥ 73728/66049 holds, with κ = 1.120611190848, and the scalar carries exactly 128/144 = 8/9 of κ in the stated representation. (**verified**: author's numbers, second family, `stack_check.rs`.)
 5. The closed-torus formula Z_A = Σ_ρ a_ρ^A (dimension exponent F−E+V = 0) holds exactly on every torus shape of area ≤ 8 for Q₈ and ≤ 9 for S₃. This includes 1×A tori, so the note's restriction to grids with distinct adjacent faces is unnecessary. Exponents ±1 and ±2 are excluded. The SU(2) statement itself has a paper derivation only. (**reproduced** on finite groups; SU(2) case **conjectured** under the program standard.)
 6. For SU(2) on the pair B=(6,12,12,12), D=(12,12,12,12), the decoupled-stack cost crosses 1/45 at β ≈ 11.891. The note's sufficient condition (a_{1/2}/a_0)^72 > 1/2 needs β > 156.31. At β ∈ [2,3] the stack cost is below 10⁻¹⁵. "Sufficiently large coupling" in the note means large β. (**reproduced**, floating point by two methods, not interval-certified.)
@@ -18,7 +18,8 @@ Request R-12. Reviewer session `claude-opus55-r68b-review`. Author: Codex. This 
 | Statement | Label |
 | --- | --- |
 | Result 1, 7 (verdicts) | review judgments |
-| Result 2, 3 (kernel at lifts, footprint, choice congruence) | source-claims (definitions read at the pinned lines below; no Lean check in this review) |
+| Result 2, 3: lift equalities and choice congruence | kernel-checked (seven named declarations in `LiftKernel.lean`, axioms propext, Classical.choice, Quot.sound only) |
+| Result 2, 3: branch description, footprint of the score, quantitative footprint condition | source-claims (definitions read at the pinned lines below) |
 | Result 4 (stack numbers, 8/9 split) | verified (independent exact recomputation by a second model family) |
 | Result 5 (torus formula, finite groups) | reproduced; the SU(2) formula itself remains conjectured |
 | Result 6 (SU(2) thresholds) | reproduced (floating point, two methods agreeing to 3×10⁻¹³ in the coefficient ratios) |
@@ -52,6 +53,22 @@ done
 
 Running times were 0.8 s, 60 s, 0.5 s and 0.14 s. Each program asserts its own checks and stops on the first failure.
 
+The Lean check runs offline in `ym-lean:4.32.0`. It takes two arguments: the compiled Mathlib package directory, and a verified November replay whose `lib/` holds `YM/RG/Block.olean`:
+
+```sh
+bash ledger/evidence/YM-R68b-claude-review/check.sh <packages> <november-replay>
+```
+
+It compiles `LiftKernel.lean` with `-DwarningAsError=true` and requires every printed axiom list to lie within propext, Classical.choice and Quot.sound. The output is in `LiftKernel-check.txt`; the run took 6 s. The file defines the following:
+- coordinate reduction `reduce : Site m →+ Site n` for n ∣ m;
+- `pullback`, which composes a configuration with `reduce`;
+- `coverStep`, the same patch and kernel on the larger torus.
+
+It proves:
+- `expand_lift`: expandAt at the embedded lift of x equals expandAt at the embedded projection, for the pulled-back field;
+- `frames_lift`, `connector_lift`, `prediction_lift` and `frameMass_lift`: the same equality for these quantities whenever the tags at a lift agree with those at its projection;
+- `selected_congr` and `best_congr`: equal score functions give equal `Patch.selected`, and equal bond costs give equal `Patch.best`, with no use of `Branches`.
+
 ### A-1. What the November kernel does on two lifts of a fixed input
 
 Source locations opened in this session, all at the pin above:
@@ -82,7 +99,7 @@ The note's derivation of (1) and (2) is correct. The omitted noise integrals are
 
 `selected U = (min_exists U).choose` (Patch.lean:118–123). Its predicate `minimizing U` (Patch.lean:115–116) depends on U only through `score U` (Patch.lean:108–109). The score is built from `via` along `route x y l` between patch points (Patch.lean:99–100; Box.lean:36–44). An axis route between two points of `box r` stays in `box r`, since each coordinate moves monotonically between its endpoint values. The footprint of `selected`, `usesMin`, `eligible` (via `axialCost` and `facesum`) and the axial frames is therefore contained in the links of the patch box of radius (J+3)L about `embed x` (Patch.lean:44–47,96–149).
 
-If U and U′ agree there, then `minimizing U = minimizing U′` by function and propositional extensionality. Proof irrelevance then makes `Classical.choose` return the same frame. `Branches.frame_unique` is therefore sufficient for the note's claim in (3) but not needed. The same applies to `best` (Patch.lean:153–163). The connector of an edge reads the two endpoint patches and one straight path of length L. That path lies in the union of the two boxes, so the footprint C named in (3) is correct.
+If U and U′ agree there, then `minimizing U = minimizing U′` by function and propositional extensionality. Proof irrelevance then makes `Classical.choose` return the same frame. This step is kernel-checked as `R68bReview.selected_congr`; the patch-box footprint of `score` is the by-hand part. `Branches.frame_unique` is therefore sufficient for the note's claim in (3) but not needed. The same applies to `best` (Patch.lean:153–163). The connector of an edge reads the two endpoint patches and one straight path of length L. That path lies in the union of the two boxes, so the footprint C named in (3) is correct.
 
 ### A-3. The footprint hypothesis of (3), quantified (change requested)
 
@@ -207,7 +224,9 @@ quartic coefficient of kappa (common t): enumeration 45.9072309530, closed form 
 
 ## Not done / not checked
 
-- No Lean statement of the lift identities or of choice congruence was compiled in this review. Result 2 and 3 rest on reading the definitions.
+- The Lean file proves the pointwise lift identities and choice congruence only. It does not prove the following:
+  - that `score` reads only patch-box links: the route-in-box argument was done by hand;
+  - the marginal formula (1) or the sheet product (2) as statements about measures.
 - The measure-theoretic steps of (1)–(3) were checked on paper only. The Markov contraction in (3) and the claim that the native diagonal is null were not formalized.
 - The SU(2) numbers are floating point without interval enclosure, so the threshold 11.891 is not certified. The SU(2) formula itself was tested only through finite subgroups and the sum rule.
 - Part B: no remainder estimate, no isotropic statement and no SU(2) extension; the author lists the same limits. My enumeration covers degree ≤ 4 only.
