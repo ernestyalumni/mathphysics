@@ -55,3 +55,18 @@ For the one-site control an independent identity gives 4Σρ_d² = 2[I₀(2β)�
 Run `python3 cycle_control.py` in `ledger/evidence/YM-R78a`. The control compares the two compact formulas by rational interval arithmetic, enumerates the shortest cycles on small periodic cubic graphs, and builds a finite two-state transfer from the raw vertex gauge sum of a four-edge Z₂ square at nonzero magnetic coupling. The finite-group control checks an independent implementation of the support and trace algebra. Its numerical value belongs to a different group.
 
 Status: finite-volume paper derivation with reproducible controls. The bare trajectory, increasing L and m, and the real physical endpoint require a uniform estimate on the full marked defect. The first coefficient and finite examples leave that estimate open.
+
+## A compact endpoint check including the whole Taylor remainder
+
+On the isolated square the full magnetic and electric transfer can also be enclosed directly at z=1. Set β=λ=1 and m=2. In the character basis K has diagonal ρ_d⁴ including the vacuum. The positive multiplication operator V=exp(τ) has entries
+
+    V_de = Σ_{k=|d−e|+1, step 2}^{d+e−1} 2k I_k(1).
+
+The compact Wilson traces are Tr[(VK)^n]. To control truncation at representation dimension D, use S=V^(1/2) K V^(1/2) and replace K by K restricted to d≤D, extended by zero, giving S_D. Then S−S_D is positive and its trace norm is at most 3Σ_{d>D}ρ_d⁴, since ||V||≤e<3. Both operator norms are at most 3. A telescoping expansion of the n-th powers bounds the trace error by n·3ⁿΣ_{d>D}ρ_d⁴. Positivity and eigenvalue monotonicity give Tr S_Dⁿ≤Tr Sⁿ. Cyclicity identifies Tr S_Dⁿ with the power trace of the D-dimensional matrix of VK after truncation. For this sign of λ the entries of that matrix are nonnegative, so outward entrywise bounds can be propagated through its powers.
+
+At D=8, exact rational bounds on the Bessel series and the discarded dimensions give
+
+    0.9999826185930443 ≤ Z₄/Z₂² ≤ 0.9999826185930444,
+    0.000017381558 ≤ H₂(1) ≤ 0.000017381559 < 1/45.
+
+The cost enclosure uses the positive series of −log(1−x), with x=1−Z₄/Z₂². Run `python3 -B square_endpoint.py` alongside the cycle check. This is a nonperturbative endpoint bound for a single open spatial square with periodic time. The four-dimensional periodic cubic graph calculation above controls its leading coefficient only.
