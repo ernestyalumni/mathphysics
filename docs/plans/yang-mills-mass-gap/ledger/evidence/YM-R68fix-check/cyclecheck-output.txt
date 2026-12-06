@@ -1,0 +1,33 @@
+[1] Winding toy: site signs of mass 1/2, edge factor 1 + eta V_e t_x t_y on an n-cycle
+    eta = 1/2, n = 3, V = 1: K = 9/8, K^2 = 81/64, K~(connected) = 65/64, K~(trivial) = 81/64, K^2 - K~ = 1/4
+    eta = 1/2, n = 3, V = (-1,1,1): K = 7/8, K^2 = 49/64, K~(connected) = 65/64
+    eta = 1/2, n = 4, V = 1: K = 17/16, K^2 = 289/256, K~(connected) = 257/256, K~(trivial) = 289/256, K^2 - K~ = 1/8
+    2016 cases (eta = 1/2, 1/3, 2/5, 3/4; n = 3..8; every V in {+1,-1}^n): brute force = transfer = closed form;
+    trivial cover gives K^2 exactly; K^2 - K~(connected) = 2 eta^n V_C in every case
+
+[2] Seam-cut bound E9.4(i) on random tag models, time double cover (d = 2), F = time edges leaving the last slice
+    base 3x3, k = 2: 8 models, every edge coupling; K~ != K^2 in all; bound holds in all; cut model gives K~' = K'^2 exactly; max |log(K~/K^2)| / (2 log rho_F) = 0.0120; cover also by brute force
+    base 4x3, k = 2: 8 models, every edge coupling; K~ != K^2 in all; bound holds in all; cut model gives K~' = K'^2 exactly; max |log(K~/K^2)| / (2 log rho_F) = 0.0037
+    base 3x3, k = 3: 6 models, every edge coupling; K~ != K^2 in all; bound holds in all; cut model gives K~' = K'^2 exactly; max |log(K~/K^2)| / (2 log rho_F) = 0.0055
+
+[3] A coupled cycle of homology class (2,1) on the 2 x 5 torus, k = 2
+    8 random coupled tables on the 9 cycle edges, all other edges constant:
+    time double cover (4x5): K~ = K^2 exactly in 8/8
+    space double cover (2x10): K~ != K^2 in 8/8
+    time triple cover (6x5): K~ != K^3 in 8/8
+
+[4] Cycle bounds E9.4(ii) on an n-cycle with k tags, connected double cover
+  k = 2: 1500 random instances (n = 3..7, masses 1..3, tables 1..6); complex subdominant pairs in 0
+    |l_i/l_0| <= prod tanh(Delta(A_e)/4) <= r = prod (rho_e-1)/(rho_e+1) in all; min (r - |q|) = -1.903e-16
+    note's bound (1+r^2)/(1+r)^2 <= K~/K^2 <= (1+r^2)/(1-r)^2 holds in all 1500 instances
+    |log(K~/K^2)| <= Delta(M) <= min_e 2 log(rho_e) prod_(f!=e) tau_f in all; max ratio to the last bound = 0.2197
+    exact: K^2 - K~ = 2 det M = 2 prod_e det(D_e A_e) in all; K~ != K^2 in all 1077 instances whose every edge couples
+  k = 3: 1500 random instances (n = 3..7, masses 1..3, tables 1..6); complex subdominant pairs in 148
+    |l_i/l_0| <= prod tanh(Delta(A_e)/4) <= r = prod (rho_e-1)/(rho_e+1) in all; min (r - |q|) = 8.500e-3
+    note's bound (1-2r^2)/(1+2r)^2 <= K~/K^2 <= (1+2r^2)/(1-2r)^2 holds in all 1500 instances with 2r < 1
+    |log(K~/K^2)| <= Delta(M) <= min_e 2 log(rho_e) prod_(f!=e) tau_f in all; max ratio to the last bound = 0.0973
+
+[5] The hypothesis of E9.2 is sufficient, not necessary (k = 3)
+    1 x 1 torus, coupled time self-loop circ(2,4,1), uniform masses: K = 6, time double cover K~ = 36 = K^2, time triple cover K~ = 363 != K^3 = 216
+
+all checks passed
