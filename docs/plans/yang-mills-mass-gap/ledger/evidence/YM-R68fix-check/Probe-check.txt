@@ -1,0 +1,57 @@
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+'R68fix.density_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fix.density_of_minimizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fix.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fix.density_lift_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@R68fix.density_lift_pow : ∀ {G : YM.Gauge} {c f c' f' : YM.Lattice.Side} (S : YM.RG.StepData c f)
+  (hsz : ↑f' = ↑c' * ↑S.patch.L) (hc : ↑c ∣ ↑c') (hf : ↑f ∣ ↑f') (β : ℝ) (U : YM.Wilson.Config G f)
+  (V : YM.Wilson.Config G c),
+  (∀ (x : YM.Lattice.Site c), S.patch.usesMin S.kernel (YM.Lattice.expandAt (S.ratio.embed x) U)) →
+    (R68fix.coverStep S c' f' hsz).density β (R68fix.pullback hf U) (R68fix.pullback hc V) =
+      S.density β U V ^ R68fix.degree hc
+@R68fix.density_of_minimizing : ∀ {G : YM.Gauge} {c f : YM.Lattice.Side} {S : YM.RG.StepData c f} (β : ℝ)
+  {U : YM.Wilson.Config G f} (V : YM.Wilson.Config G c),
+  (∀ (x : YM.Lattice.Site c), S.patch.usesMin S.kernel (YM.Lattice.expandAt (S.ratio.embed x) U)) →
+    ∀ (s₀ : S.SitesChoice), S.density β U V = ∏ e, R68fix.edgeFactor S β U s₀ V e
+@R68fix.density_factor : ∀ {G : YM.Gauge} {c f : YM.Lattice.Side} (S : YM.RG.StepData c f) (β : ℝ)
+  (U : YM.Wilson.Config G f) (V : YM.Wilson.Config G c),
+  S.density β U V = ∑ s, R68fix.siteMass S U s * ∏ e, R68fix.edgeFactor S β U s V e
+def R68fix.degree : {m n : YM.Lattice.Side} → ↑n ∣ ↑m → ℕ :=
+fun {m n} h => {x | (R68fix.reduce h) x = 0}.card
+def R68fix.pullback : {G : YM.Gauge} →
+  {m n : YM.Lattice.Side} → ↑n ∣ ↑m → YM.Wilson.Config G n → YM.Wilson.Config G m :=
+fun {G} {m n} h U e => U ((R68fix.reduce h) e.1, e.2)
+def R68fix.reduce : {m n : YM.Lattice.Side} → ↑n ∣ ↑m → YM.Lattice.Site m →+ YM.Lattice.Site n :=
+fun {m n} h => { toFun := fun x i => (ZMod.castHom h (ZMod ↑n)) (x i), map_zero' := ⋯, map_add' := ⋯ }
+def R68fix.coverStep : {c f : YM.Lattice.Side} →
+  (S : YM.RG.StepData c f) → (c' f' : YM.Lattice.Side) → ↑f' = ↑c' * ↑S.patch.L → YM.RG.StepData c' f' :=
+fun {c f} S c' f' hsz => { patch := S.patch, kernel := S.kernel, sizes := hsz }
+def R68fix.edgeFactor : {G : YM.Gauge} →
+  {c f : YM.Lattice.Side} →
+    (S : YM.RG.StepData c f) →
+      ℝ → YM.Wilson.Config G f → S.SitesChoice → YM.Wilson.Config G c → YM.Lattice.Edge (YM.Lattice.Site c) → ℝ :=
+fun {G} {c f} S β U s V e =>
+  ∑ r,
+    S.patch.predictorMass S.kernel (S.connector U s e) r *
+      ((S.penaltyZ β G)⁻¹ * S.penaltyWeight β (V e * (S.patch.predict S.kernel (S.connector U s e) r)⁻¹))
+def R68fix.siteMass : {G : YM.Gauge} →
+  {c f : YM.Lattice.Side} → (S : YM.RG.StepData c f) → YM.Wilson.Config G f → S.SitesChoice → ℝ :=
+fun {G} {c f} S U s => ∏ x, S.patch.frameMass S.kernel (YM.Lattice.expandAt (S.ratio.embed x) U) (s x)
+def YM.RG.StepData.density : {c f : YM.Lattice.Side} →
+  YM.RG.StepData c f → {G : YM.Gauge} → ℝ → YM.Wilson.Config G f → YM.Wilson.Config G c → ℝ :=
+fun {c f} S {G} β U V => ∑ t, S.likelihood U t * S.noise β (S.prediction U t) V
+def YM.RG.StepData.likelihood : {c f : YM.Lattice.Side} →
+  (S : YM.RG.StepData c f) → {G : YM.Gauge} → YM.Wilson.Config G f → S.Choices → ℝ :=
+fun {c f} S {G} U t =>
+  (∏ x, S.patch.frameMass S.kernel (YM.Lattice.expandAt (S.ratio.embed x) U) (t.1 x)) *
+    ∏ e, S.patch.predictorMass S.kernel (S.connector U t.1 e) (t.2 e)
+def YM.RG.StepData.noise : {c f : YM.Lattice.Side} →
+  YM.RG.StepData c f → {G : YM.Gauge} → ℝ → YM.Wilson.Config G c → YM.Wilson.Config G c → ℝ :=
+fun {c f} S {G} β Q V => ∏ b, (S.penaltyZ β G)⁻¹ * S.penaltyWeight β (V b * (Q b)⁻¹)
+def YM.RG.Patch.usesMin : YM.RG.Patch → {G : YM.Gauge} → YM.RG.KernelChoices → YM.Wilson.CoverConfig G → Prop :=
+fun P {G} C U =>
+  ∀ (l k : YM.Lattice.Order) (x y : P.Points), G.chord (P.via (P.axial U (P.center, l)) U x y k) < C.frame_cut
+'R68fixCheck.degree_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fixCheck.usesMin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fixCheck.lift_pow_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftFactor and Probe compiled; every printed axiom list is within propext, Classical.choice, Quot.sound.
