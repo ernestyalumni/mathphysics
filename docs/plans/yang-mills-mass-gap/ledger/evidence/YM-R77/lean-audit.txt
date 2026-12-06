@@ -1,0 +1,19 @@
+# bash check.sh PACKAGES REPLAY_LIB ActionReflection  (offline ym-lean:4.32.0, 1 CPU, about 10 s wall)
+# ActionReflection.lean SHA-256 c1ad7ccc650493e16600bb1da6061ef657dd59d0dc1387cd36e0c10daec42ce6
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+=== ActionReflection
+'YM.R77.family_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.family_beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.cylinder_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.centered_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.gram_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.row_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.bare_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.bare_action_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.pull_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.mean_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.shifted_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.form_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.flip_axis' depends on axioms: [propext, Quot.sound]
+'YM.R77.midpoint_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
