@@ -1,0 +1,22 @@
+A. 2x1 torus, right insertions exp(t1 X), exp(t2 X) on the two faces, |X|=1.
+   Coefficients of beta^0..beta^6, probability Haar, unnormalized.
+   Z        Haar polynomial integration [1, 0, 5/16, 0, 11/288, 0, 31/12288]
+            characters                  [1, 0, 5/16, 0, 11/288, 0, 31/12288]
+   H11      Haar [0, 0, -1/16, 0, -13/864, 0, -163/110592]
+   H22      Haar [0, 0, -1/16, 0, -13/864, 0, -163/110592]
+   H12      Haar [0, 0, -1/16, 0, -13/864, 0, -163/110592]  (common tree frame)
+   -kappa   characters [0, 0, -1/16, 0, -13/864, 0, -163/110592]
+   direction (X,-X), common tree frame:          [0, 0, 0, 0, 0, 0, 0]
+   direction (X,-X), independent vertex frames:  [0, 0, -1/8, 0, -13/432, 0, -163/55296]
+   polynomial sizes: F 32 terms, F^2 396 terms
+B. 3x2 torus, comb tree (Y(0,0), X(0,j), X(1,j) set to 1), left increment by a fixed g.
+   config 1: interior vertical links exact; wrapping X(2,0): insertion on face (2,1) = [1/5, -14/15, -2/15, 4/15], trace 533/2835 vs deterministic 1373/2835
+   config 2: interior vertical links exact; wrapping X(2,0): insertion on face (2,1) = [1/5, -38/245, -22/245, -236/245], trace -1466/6125 vs deterministic -254/6125
+C. One cell by disk moments, coefficients of beta^0..beta^4, unnormalized Haar.
+   1x1 D2 square [1, -1/2, 11/24, -7/96, 31/960]  remainder [-1, 1/2, -11/24, 7/96, -31/960]
+   1x1 D4 square [2, -1, 11/12, -7/48, 31/480]  remainder [-2, 1, -11/12, 7/48, -31/480]
+D. Normalized one-face curvature -D2W on L x L tori (independent vertex frames), double precision.
+   a_m: Bessel ratio vs character series, max relative difference 4.4e-16
+   beta=1: a_1=0.2402  L=1: 2.906e-1  L=2: 3.324e-3  L=4: 1.227e-10  L=8: 2.270e-40
+   beta=2: a_1=0.4331  L=1: 6.308e-1  L=2: 3.482e-2  L=4: 1.534e-6  L=8: 5.539e-24
+   beta=4: a_1=0.6580  L=1: 1.348e0  L=2: 1.883e-1  L=4: 1.235e-3  L=8: 2.336e-12
