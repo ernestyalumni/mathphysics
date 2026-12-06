@@ -1,0 +1,14 @@
+3x3 interior Haar sum, boundary sign 1 polynomial [1, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+3x3 interior Haar sum, boundary sign -1 polynomial [1, 0, 0, 0, 0, 0, 0, 0, 0, -1]
+4D stack, row traces 257/256 65537/65536 single-sheet purity 65537/66049
+4D purity exponent 144 scalar exponent 128 active exponent 16 cost lower bound 73728/66049
+2x2, 256 native link states, mass 17/16
+  noisy density at output mask 0: 657/512
+  noisy density at output mask 1: 543/512
+  noisy density at output mask 45: 657/512
+2x4, 65536 native link states, mass 257/256
+  noisy density at output mask 0: 760833/524288
+  noisy density at output mask 1: 601263/524288
+  noisy density at output mask 45: 552033/524288
+native cover purity 257/289 lower bound on cost 32/289
+tag winding control, base / lifted half / full double: 1/8 0 1/64
