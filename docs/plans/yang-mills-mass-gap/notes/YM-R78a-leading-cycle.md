@@ -8,6 +8,10 @@ Consider a finite spatial graph with normalized Haar SU(2) links and identical w
 
 This includes a four-dimensional periodic Wilson box with spatial graph (Z/LZ)³, L≥5. There g=4 and N_g=3L³. The result allows the magnetic coupling to equal β at the physical endpoint. The coefficient is independent of the magnetic coupling. It is strictly positive. The remainder here is a Taylor germ at fixed volume and time period. No estimate for that remainder at z=1 or along a continuum tuning follows from this calculation.
 
+## Size of the leading coefficient on running boxes
+
+R71 uses the one-link bound ρ_d ≤ exp[−(d−1)α], with α=asinh(3/(2β)). For the leading coefficient this gives the explicit upper bound 2N_g/(exp(gmα)−1). On a four-dimensional box with spatial side L=2m and β=O(log m), it therefore goes to zero at most as a polynomial prefactor times exp(−c m/log m) for some c>0. This estimates one Taylor coefficient, whose degree itself grows with m. Controlling the accumulated higher degrees at z=1 is a separate requirement. If a complex domain estimate of the R74 type becomes available for this marking, its power of the conformal factor is 4m on these cubic graphs.
+
 ## The marked transfer
 
 Use an orientation for each edge of the spatial graph. The boundary Hilbert space is the vertex-gauge-invariant subspace of L² of the product link Haar measure. At each edge e, J_e denotes independent Haar averaging on that edge and K_e denotes convolution with the normalized Wilson class density exp(βτ)/a₀, with τ half the fundamental trace. Set
