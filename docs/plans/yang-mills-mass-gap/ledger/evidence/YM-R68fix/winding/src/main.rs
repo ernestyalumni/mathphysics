@@ -12,7 +12,11 @@
 //! density on time, space and full double covers of a 3 x 2 coarse torus is compared with the
 //! d-th power of the base density for every base output.
 //!
-//! Part C checks the corrected bounds: the seam-cut bound and the cycle (Birkhoff) bound.
+//! Part C checks the corrected bounds: the seam-cut bound, the cycle (Birkhoff) bound, the exact
+//! two-tag identity K^2 - K~ = 2 c^2 det M and the k-free cross-ratio bound over cyclic rotations.
+//!
+//! Part D recomputes the scope examples of the independent check: three tags on a twisted 2-cycle
+//! with K~ = K^2, and a coupled (2,1) cycle on the 2 x 5 torus under three covers.
 //!
 //! Standard library only; every rational operation is checked for overflow.
 
@@ -400,12 +404,12 @@ fn zb_brute(g: &Graph, im: &IntModel) -> Big {
             s[x] = c % k;
             c /= k;
         }
+        if (0..n).any(|x| im.m[x][s[x]] == 0) {
+            continue;
+        }
         let mut term = Big::from(1);
         for x in 0..n {
             term = term.mul(&Big::from(im.m[x][s[x]]));
-        }
-        if term.is_zero() {
-            continue;
         }
         for (e, &(a, b)) in g.edges.iter().enumerate() {
             term = term.mul(&Big::from(im.w[e][s[a]][s[b]]));
@@ -1120,6 +1124,8 @@ fn part_c(scenarios: &[(String, Block)]) {
     let active = blk.active();
     assert_eq!(active, vec![true, false, true, false, true, false]);
     let (mut worst_gap, mut max_ratio_dev) = (f64::INFINITY, 0.0f64);
+    let (mut coupled_outputs, mut fixed_rotation_exceeds) = (0usize, 0usize);
+    let (mut max_bound_use, mut max_log_over_delta) = (0.0f64, 0.0f64);
     for v in &outputs {
         let im = scaled(&blk.tag_model(&base, v));
         let k = zb_transfer(t, s, dirs, &im);
@@ -1144,8 +1150,10 @@ fn part_c(scenarios: &[(String, Block)]) {
                 inert_const = inert_const.mul(&Big::from(im.m[x][0] + im.m[x][1]));
             }
         }
-        let mut m: BigMat = vec![vec![Big::from(1), Big::from(0)], vec![Big::from(0), Big::from(1)]];
-        let mut r_bound = 1.0f64;
+        // slice factors X_ti = D_ti W_ti and their oscillations rho_ti
+        let mut xs: Vec<BigMat> = Vec::new();
+        let mut rhos: Vec<f64> = Vec::new();
+        let mut all_couple = true;
         for ti in 0..t {
             let x = ti * s; // active site (ti, 0)
             let y = x + 1; // inert neighbor (ti, 1)
@@ -1159,13 +1167,54 @@ fn part_c(scenarios: &[(String, Block)]) {
             }
             let we: BigMat =
                 (0..2).map(|a| (0..2).map(|b| Big::from(im.w[2 * x][a][b])).collect()).collect();
-            m = bmat_mul(&bmat_mul(&m, &d), &we);
+            all_couple &= coupling(&im, &base, 2 * x);
+            xs.push(bmat_mul(&d, &we));
             let (hi, lo) = extremes(&im, 2 * x, x, (x + s) % 6);
-            let rho = hi as f64 / lo as f64;
-            r_bound *= (rho - 1.0) / (rho + 1.0);
+            rhos.push(hi as f64 / lo as f64);
         }
+        let taus: Vec<f64> = rhos.iter().map(|r| (r - 1.0) / (r + 1.0)).collect();
+        let r_bound: f64 = taus.iter().product();
+        let m = bmat_mul(&bmat_mul(&xs[0], &xs[1]), &xs[2]);
         assert_eq!(k, inert_const.mul(&btrace(&m)));
         assert_eq!(kc, inert_const.pow(2).mul(&btrace(&bmat_mul(&m, &m))));
+        // two tags: K^2 - K~ = 2 c^2 det M exactly (unsigned form), so K~ != K^2 when det M != 0
+        let c2 = inert_const.pow(2).mul(&Big::from(2));
+        assert_eq!(
+            k.pow(2).add(&c2.mul(&m[0][1].mul(&m[1][0]))),
+            kc.add(&c2.mul(&m[0][0].mul(&m[1][1])))
+        );
+        if all_couple {
+            coupled_outputs += 1;
+            assert!(kc != k.pow(2), "two tags on one coupled winding cycle must break the identity");
+        }
+        // k-free bound: |log(K~/K^2)| <= Delta(M_rot) for every cyclic rotation (exact, via the
+        // cross ratio of the 2 x 2 matrix), and Delta(M_e) <= 2 log rho_e prod_(f != e) tau_f when
+        // the edge e is the rightmost factor (floating point, Birkhoff contraction (B1)).
+        let k2 = k.pow(2);
+        let mut min_delta = f64::INFINITY;
+        for (rot, e_last) in [((0, 1, 2), 2usize), ((1, 2, 0), 0), ((2, 0, 1), 1)] {
+            let mr = bmat_mul(&bmat_mul(&xs[rot.0], &xs[rot.1]), &xs[rot.2]);
+            let (p, q2) = (mr[0][0].mul(&mr[1][1]), mr[0][1].mul(&mr[1][0]));
+            let (num, den) = if p.cmpb(&q2) != Ordering::Less { (p, q2) } else { (q2, p) };
+            // e^-Delta <= kc / k^2 <= e^Delta, cross-multiplied with e^Delta = num / den
+            assert!(kc.mul(&num).cmpb(&k2.mul(&den)) != Ordering::Less);
+            assert!(kc.mul(&den).cmpb(&k2.mul(&num)) != Ordering::Greater);
+            let delta = num.ln() - den.ln();
+            min_delta = min_delta.min(delta);
+            let bound = 2.0 * rhos[e_last].ln()
+                * (0..t).filter(|&f| f != e_last).map(|f| taus[f]).product::<f64>();
+            assert!(delta <= bound + 1e-12, "Delta(M_e) bound violated");
+            max_bound_use = max_bound_use.max(delta / bound);
+            if rot == (0, 1, 2) {
+                let min_all = (0..t)
+                    .map(|e| 2.0 * rhos[e].ln() * (0..t).filter(|&f| f != e).map(|f| taus[f]).product::<f64>())
+                    .fold(f64::INFINITY, f64::min);
+                if delta > min_all + 1e-12 {
+                    fixed_rotation_exceeds += 1;
+                }
+            }
+        }
+        max_log_over_delta = max_log_over_delta.max((kc.ln() - k2.ln()).abs() / min_delta);
         // eigenvalues of the 2 x 2 positive matrix M (floating point)
         let mf: Vec<Vec<f64>> = m.iter().map(|r| r.iter().map(|b| b.f()).collect()).collect();
         let (tr, det) = (mf[0][0] + mf[1][1], mf[0][0] * mf[1][1] - mf[0][1] * mf[1][0]);
@@ -1184,8 +1233,15 @@ fn part_c(scenarios: &[(String, Block)]) {
         worst_gap,
         max_ratio_dev
     );
+    println!(
+        "    exact: K^2 - K~ = 2 c^2 det M at all outputs; all three cycle edges couple at {coupled_outputs} outputs, and K~ != K^2 at each of them"
+    );
+    println!(
+        "    k-free bound: e^-Delta(M_rot) <= K~/K^2 <= e^Delta(M_rot) exactly for every rotation; Delta(M_e) <= 2 log rho_e prod_(f!=e) tau_f (rightmost e) at all outputs, max ratio {:.4}; max |log(K~/K^2)| / min_rot Delta = {:.4}; fixed rotation exceeds min_e bound at {} outputs",
+        max_bound_use, max_log_over_delta, fixed_rotation_exceeds
+    );
 
-    // C3. Toy cycle: the Birkhoff bound is attained.
+    // C3. Toy cycle: the Birkhoff bound is attained; the k-free bound for comparison.
     let eta = Q::new(1, 2);
     let rho = Q::one().add(eta).div(Q::one().sub(eta));
     let r = rho.sub(Q::one()).div(rho.add(Q::one())).pow(3);
@@ -1194,12 +1250,133 @@ fn part_c(scenarios: &[(String, Block)]) {
         "  toy 3-cycle: rho = {rho}, r = ((rho-1)/(rho+1))^3 = {r}, (1+r^2)/(1+r)^2 = {lower} = K~/K^2 = (65/64)/(81/64)"
     );
     assert_eq!(lower, Q::new(65, 81));
+    // M is proportional to [[1+r, 1-r], [1-r, 1+r]]: Delta(M) = 2 log((1+r)/(1-r)) = 2 log(9/7)
+    let delta_toy = 2.0 * (9.0f64 / 7.0).ln();
+    let bound_toy = 2.0 * 3.0f64.ln() * 0.25;
+    let log_toy = (65.0f64 / 81.0).ln().abs();
+    println!(
+        "  toy 3-cycle, k-free bound: |log(K~/K^2)| = {log_toy:.4} <= Delta(M) = 2 log(9/7) = {delta_toy:.4} <= 2 log(rho) tau^2 = {bound_toy:.4}"
+    );
+    assert!(log_toy <= delta_toy && delta_toy <= bound_toy);
+}
+
+// ---------------------------------------------------------------- part D: scope of the hypothesis
+
+fn small(b: &Big) -> u128 {
+    assert!(b.0.len() <= 2);
+    b.0[0] as u128 + if b.0.len() == 2 { (b.0[1] as u128) << 64 } else { 0 }
+}
+
+fn part_d() {
+    println!();
+    println!("[D] Scope of the hypothesis (examples of the independent check, recomputed)");
+
+    // D1. Three tags on a coupled 2-cycle winding the time direction: twisted, yet K~ = K^2.
+    let base = ring(2);
+    let a: Vec<Vec<u64>> = vec![vec![2, 4, 1], vec![1, 2, 4], vec![4, 1, 2]]; // circ(2,4,1)
+    let b: Vec<Vec<u64>> = vec![vec![2, 2, 1], vec![2, 1, 1], vec![1, 1, 1]];
+    let im = IntModel { k: 3, m: vec![vec![1; 3]; 2], w: vec![a, b] };
+    assert!(coupling(&im, &base, 0) && coupling(&im, &base, 1));
+    let k = zb_brute(&base, &im);
+    assert_eq!(small(&k), 28);
+    for deg in [2usize, 3] {
+        let cover = ring(2 * deg);
+        let (sp, ep) = projection(2, 1, deg, 1, 1);
+        check_cover(&base, &cover, &sp, &ep, deg);
+        let twisted = !trivially_covered(&base, &cover, &sp, &ep, &[true, true], &[false, false], deg);
+        assert!(twisted);
+        let kc = zb_brute(&cover, &lift_int(&im, &sp, &ep));
+        println!(
+            "  three tags, tables circ(2,4,1) and [[2,2,1],[2,1,1],[1,1,1]] on a coupled time 2-cycle: time {deg}-fold cover twisted: {twisted}; K = {}, K~ = {}, K^{deg} = {}",
+            small(&k),
+            small(&kc),
+            small(&k.pow(deg as u32))
+        );
+        if deg == 2 {
+            assert_eq!(small(&kc), 784);
+        } else {
+            assert!(kc != k.pow(3));
+        }
+    }
+
+    // D2. A coupled cycle of homology class (2,1) on the 2 x 5 torus (time side 2, space side 5).
+    let (t, s, dirs) = (2usize, 5usize, 2usize);
+    let base = torus(t, s, dirs);
+    let mut cyc_sites = Vec::new();
+    let mut cyc_edges = Vec::new();
+    let (mut ti, mut si) = (0usize, 0usize);
+    for dir in [0usize, 1, 0, 1, 0, 1, 0, 1, 1] {
+        let x = ti * s + si;
+        cyc_sites.push(x);
+        cyc_edges.push(x * dirs + dir);
+        if dir == 0 {
+            ti = (ti + 1) % t;
+        } else {
+            si = (si + 1) % s;
+        }
+    }
+    assert_eq!((ti, si), (0, 0));
+    let mut sorted = cyc_sites.clone();
+    sorted.sort();
+    sorted.dedup();
+    assert_eq!(sorted.len(), 9, "the (2,1) cycle is simple");
+    let active: Vec<bool> = (0..base.sites).map(|x| cyc_sites.contains(&x)).collect();
+    let excluded: Vec<bool> = (0..base.edges.len()).map(|e| !cyc_edges.contains(&e)).collect();
+    let covers = [("time double cover 4x5", 2usize, 1usize), ("space double cover 2x10", 1, 2), ("time triple cover 6x5", 3, 1)];
+    let mut equal = [0usize; 3];
+    let seeds = 8u64;
+    for seed in 0..seeds {
+        let mut rng = Lcg(1000 + seed);
+        let w: Vec<Vec<Vec<u64>>> = (0..base.edges.len())
+            .map(|e| {
+                if excluded[e] {
+                    vec![vec![1, 1], vec![1, 1]]
+                } else {
+                    loop {
+                        let tb: Vec<Vec<u64>> =
+                            (0..2).map(|_| (0..2).map(|_| rng.next() % 9 + 1).collect()).collect();
+                        if tb[0][0] * tb[1][1] != tb[0][1] * tb[1][0] {
+                            break tb;
+                        }
+                    }
+                }
+            })
+            .collect();
+        let m: Vec<Vec<u64>> = (0..base.sites).map(|x| if active[x] { vec![1, 1] } else { vec![1, 0] }).collect();
+        let im = IntModel { k: 2, m, w };
+        let k = zb_brute(&base, &im);
+        assert_eq!(k, zb_transfer(t, s, dirs, &im));
+        for (ic, &(_, a, bb)) in covers.iter().enumerate() {
+            let cover = torus(a * t, bb * s, dirs);
+            let (sp, ep) = projection(t, s, a, bb, dirs);
+            let deg = a * bb;
+            check_cover(&base, &cover, &sp, &ep, deg);
+            let imc = lift_int(&im, &sp, &ep);
+            let kc = if bb == 1 { zb_transfer(a * t, s, dirs, &imc) } else { zb_brute(&cover, &imc) };
+            if kc == k.pow(deg as u32) {
+                equal[ic] += 1;
+            }
+        }
+    }
+    for (ic, &(name, a, bb)) in covers.iter().enumerate() {
+        let cover = torus(a * t, bb * s, dirs);
+        let (sp, ep) = projection(t, s, a, bb, dirs);
+        let untwisted = trivially_covered(&base, &cover, &sp, &ep, &active, &excluded, a * bb);
+        println!(
+            "  coupled (2,1) cycle on the 2x5 torus, {name}: cycle lifts to closed walks: {untwisted}; K~ = K^d at {}/{seeds} random coupled tables",
+            equal[ic]
+        );
+        if untwisted {
+            assert_eq!(equal[ic], seeds as usize);
+        }
+    }
 }
 
 fn main() {
     part_a();
     let scenarios = part_b();
     part_c(&scenarios);
+    part_d();
     println!();
     println!("all checks passed");
 }
