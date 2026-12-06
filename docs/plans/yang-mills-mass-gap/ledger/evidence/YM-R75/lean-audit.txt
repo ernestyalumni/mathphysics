@@ -1,0 +1,5 @@
+=== ActionScalar
+'YM.R75.heading_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R75.pages_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R75.step_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R75.two_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
