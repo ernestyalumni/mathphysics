@@ -2,19 +2,19 @@
 
 ## Result
 
-A single periodic partition-function inequality at a fixed physical length implies that the November construction has a continuum limit with one vacuum character and a positive energy gap. The phase measure in this hierarchy is the Dirac probability at its selected character. It suffices for the inequality to hold at arbitrarily fine cutoffs in each of arbitrarily large dyadic volume rows. The proof uses the scalar vacuum subtraction inside the existing lattice-to-continuum argument.
+For each admitted group with simple Lie algebra there exists a Wilson construction realizing the November specification with the following property. Fix a positive integer physical length $L$ and one axis. If the periodic partition ratio reaches the stated threshold at arbitrarily fine cutoffs in each of infinitely many compatible volume rows, some strictly increasing volume request yields a continuum hierarchy with one vacuum character, its Dirac phase law, and a positive spectral gap above the vacuum. The proof uses the scalar vacuum subtraction inside the existing lattice-to-continuum argument.
 
-There is also a test phrased entirely in terms of the public Wilson correlations. A reconstructed hierarchy with its observable phase law has a single phase if and only if two far-separated copies of each separated word factorize, with the first copy reflected and adjointed. This statement concerns one hierarchy. Comparing different choices of continuum limit remains open.
+For a reconstructed hierarchy with its observable phase law, let $m(w)$ be the unselected continuum reading of a separated Wilson word $w$. The hierarchy has a single phase if and only if the mixed reading of the reflected and adjointed first copy followed by a far-translated second copy tends to $|m(w)|^2$ for every such word. This statement concerns one hierarchy. Comparing different choices of continuum limit remains open.
 
 ## Labels
 
-**Kernel-checked, conditional on the stated inputs.** The seed implication on the mixed chamber, the Dirac law, the public two-copy characterization, the one-axis periodic ratio criterion, and the joint existence statements are the declarations printed in the [verification receipt](../ledger/evidence/YM-G05/lean-audit.txt). The Wilson seed along the chosen volume sequence is **conjectured**. Independent review of these new declarations is pending.
+**Kernel-checked, conditional on the stated inputs.** The seed implication on the mixed chamber, the Dirac law, the public two-copy characterization, the one-axis periodic ratio criterion, and the joint existence statements are the declarations printed in the [axiom report](../ledger/evidence/YM-G05/lean-audit.txt). The periodic purity premise on infinitely many compatible rows and infinitely many cutoffs in each is **conjectured**.
 
 ## Evidence
 
 ### What carries through the seed proof
 
-Fix a group admitted by the November existence theorem with simple Lie algebra, one positive integer physical length $L$, and one lattice axis. Let $P_i$ be the physical period in row $i$, $d_N$ the inverse mesh width, $t=Ld_N$, and $\beta_{Ni}$ the actual coupling of the constructed family. Write $Z_{\rm cube}$ for the ordinary periodic Wilson partition function on a cube of side $2t$ in all four directions, and $Z_{\rm short}$ for the same integral with the specified axis shortened to $t$. Both use the same coupling and normalized product Haar measure. Define $\mathcal P_{Ni}=Z_{\rm cube}/Z_{\rm short}^2$. The sufficient estimate is
+Fix a group admitted by the November existence theorem with simple Lie algebra, one positive integer physical length $L$, and one lattice axis. Let $P_i$ be the physical period in row $i$, $d_N$ the inverse mesh width, $t=Ld_N$, and $\beta_{Ni}$ the coupling of the family in this existential statement. The proof uses the family of the period companion. The final theorem does not expose its name as an equality, so applying a bound proved specifically for that family needs an identification of the witness. Write $Z_{\rm cube}$ for the ordinary periodic Wilson partition function on a cube of side $2t$ in all four directions, and $Z_{\rm short}$ for the same integral with the specified axis shortened to $t$. Both use the same coupling and normalized product Haar measure. Define $\mathcal P_{Ni}=Z_{\rm cube}/Z_{\rm short}^2$. The sufficient estimate is
 $$
   \forall i_0\ \exists i\ge i_0,\ j\ge0:\quad
   P_i=2^{j+1}L,\qquad
@@ -36,7 +36,7 @@ These are existing steps in the proof of the energy band. In particular they hol
 
 If $u$ is heat-fixed, let $v=u-\langle\Omega,u\rangle\Omega$. It is heat-fixed and orthogonal to $\Omega$, so the inequality gives $\|v\|^2\le q^2\|v\|^2$ and hence $v=0$. The vacuum compression algebra now acts on the line $\mathbb C\Omega$. Every element acts by a scalar, and every unital complex character agrees on those scalars. The resolution identifies its phase points injectively with such characters and already supplies a selected point. Its probability measure is therefore the Dirac measure at that point. In the November public hierarchy the character type, measure and selected character are exactly these data. [Ground line and character injectivity](../ledger/evidence/YM-R26/ChamberGap.lean) · [Public Wilson-seed specialization](../ledger/evidence/YM-G05/SeedCollapse.lean)
 
-The public existence statement chooses the refined hierarchy once, retaining its continuum-limit evidence and both conditional conclusions together. For every $b<\log(45/44)/L$, the energy measure of a vacuum-orthogonal vector vanishes on $p_0\le b$ in the returned theory and in each sector of the stated reconstruction. The proof uses the published hierarchy of the extracted final record and the period companion of YM-O10. Two separate existential statements would allow different witnesses. [Joint theorem](../ledger/evidence/YM-G05/PhaseExistence.lean) · [Spectral conclusion](../ledger/evidence/YM-O10/GapForm.lean)
+The public existence statement chooses the refined hierarchy once, retaining its continuum-limit evidence and both conditional conclusions together. For every $b<\log(45/44)/L$, the energy measure of a vacuum-orthogonal vector vanishes on $p_0\le b$ in the returned theory. For each such $b$, there exists a phase reconstruction of that hierarchy in which the same exclusion holds in every sector. The proof uses the published hierarchy of the extracted final record and the period companion of YM-O10. Two separate existential statements would allow different witnesses. [Joint theorem](../ledger/evidence/YM-G05/PhaseExistence.lean) · [Spectral conclusion](../ledger/evidence/YM-O10/GapForm.lean)
 
 ### The two-copy variance in the public hierarchy
 
@@ -67,7 +67,7 @@ A two-state example shows the logical distinction between one phase in each limi
 
 ## Not done / not checked
 
-No proof that the periodic ratio meets the threshold with the stated recurrence is known here. The existence statement retains a selected refinement of a dyadic request. Equality of the limiting correlation tables produced by different volume requests, different refinements, or different bare-coupling tunings requires a comparison across those choices. No such comparison enters the single-phase proof. The G05 check reuses compiled dependencies and does not repeat the 9,997-module November build.
+No proof that the periodic ratio meets the threshold with the stated recurrence is known here. The final one-axis theorem returns a strictly increasing request. The preceding frequent-rows theorem also records that each requested row is dyadic and recurrent. The proof uses that stronger witness. Equality of the limiting correlation tables produced by different volume requests, different refinements, or different bare-coupling tunings requires a comparison across those choices. No such comparison enters the single-phase proof. The G05 check reuses compiled dependencies and does not repeat the 9,997-module November build.
 
 ## Resume here
 
