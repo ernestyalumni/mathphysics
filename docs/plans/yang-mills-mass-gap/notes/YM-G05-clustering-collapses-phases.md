@@ -2,19 +2,30 @@
 
 ## Result
 
-Under the short-side seed, the November construction admits a continuum limit whose public space of vacuum characters consists of one point. Its phase measure is the Dirac probability at its selected character. The conditional energy gap holds in that same hierarchy. The proof uses the scalar vacuum subtraction inside the existing lattice-to-continuum argument.
+A single periodic partition-function inequality at a fixed physical length implies that the November construction has a continuum limit with one vacuum character and a positive energy gap. The phase measure in this hierarchy is the Dirac probability at its selected character. It suffices for the inequality to hold at arbitrarily fine cutoffs in each of arbitrarily large dyadic volume rows. The proof uses the scalar vacuum subtraction inside the existing lattice-to-continuum argument.
 
 There is also a test phrased entirely in terms of the public Wilson correlations. A reconstructed hierarchy with its observable phase law has a single phase if and only if two far-separated copies of each separated word factorize, with the first copy reflected and adjointed. This statement concerns one hierarchy. Comparing different choices of continuum limit remains open.
 
 ## Labels
 
-**Kernel-checked, conditional on the stated inputs.** The seed implication on the mixed chamber, the Dirac law, the public two-copy characterization, and the joint existence statement are the declarations printed in the [verification receipt](../ledger/evidence/YM-G05/lean-audit.txt). The Wilson seed along the chosen volume sequence is **conjectured**. Independent review of these new declarations is pending.
+**Kernel-checked, conditional on the stated inputs.** The seed implication on the mixed chamber, the Dirac law, the public two-copy characterization, the one-axis periodic ratio criterion, and the joint existence statements are the declarations printed in the [verification receipt](../ledger/evidence/YM-G05/lean-audit.txt). The Wilson seed along the chosen volume sequence is **conjectured**. Independent review of these new declarations is pending.
 
 ## Evidence
 
 ### What carries through the seed proof
 
-Fix a compact gauge group admitted by the November existence theorem with simple Lie algebra. For each positive integer physical length $L$, the construction in the companion selects a strictly increasing volume request $p(k)$ with periods $2\cdot2^{K+k+1}L$. Suppose that for all sufficiently large $k$, and at each such $k$ for all sufficiently fine meshes $N$, the coupling is nonnegative and the directional short-side cost at length $L$ is at most $1/45$ in **all four directions**. The fine-mesh threshold may depend on $k$. This is a premise on partition functions. It is the only additional hypothesis of the conditional clause in the public existence corollary. [Seed and period definitions](../ledger/evidence/YM-R56/WilsonSeedBand.lean) · [Volume and mesh quantifiers](../ledger/evidence/YM-O10/SeedForms.lean)
+Fix a group admitted by the November existence theorem with simple Lie algebra, one positive integer physical length $L$, and one lattice axis. Let $P_i$ be the physical period in row $i$, $d_N$ the inverse mesh width, $t=Ld_N$, and $\beta_{Ni}$ the actual coupling of the constructed family. Write $Z_{\rm cube}$ for the ordinary periodic Wilson partition function on a cube of side $2t$ in all four directions, and $Z_{\rm short}$ for the same integral with the specified axis shortened to $t$. Both use the same coupling and normalized product Haar measure. Define $\mathcal P_{Ni}=Z_{\rm cube}/Z_{\rm short}^2$. The sufficient estimate is
+$$
+  \forall i_0\ \exists i\ge i_0,\ j\ge0:\quad
+  P_i=2^{j+1}L,\qquad
+  \forall N_0\ \exists N\ge N_0:\quad
+  \mathcal P_{Ni}\ge e^{-1/45}.
+$$
+All indices are natural numbers. The bare intervals of the constructed trajectory imply $\beta_{Ni}\ge0$. The short-side cost on the chosen axis is $-\log \mathcal P_{Ni}$. Axis-permutation invariance makes it the same on every axis. Thus the scalar inequality at one regulator is equivalent to the four simultaneous directional inequalities there. [One-axis equivalence and joint theorem](../ledger/evidence/YM-G05/PeriodicSeed.lean) · [Axis permutation of the Wilson integral](../ledger/evidence/YM-R57/IsotropicBox.lean)
+
+Choose a strictly increasing request $p$ from the compatible rows witnessing this estimate. Every further volume refinement of $p$ retains it. For the resulting mixed table $S$, the public smeared convergence proof carries ordered convergence along the **full cutoff sequence** at those refined volumes. The fused filter maps the iterated filter (volume first, cutoff second) to the regulator indices. If the good pairs failed to recur in that filter, eventually in the volume every sufficiently fine cutoff would violate the seed. This contradicts the good cutoffs in the selected rows. Applying the rectangle proof with that full-cutoff order and the same $S$ preserves the reconstruction and vacuum characters of the returned hierarchy. The cutoff subsequences may therefore depend on the row. The original eventual-seed theorem on the preassigned dyadic request also follows. [Public construction and filter argument](../ledger/evidence/YM-G05/PhaseExistence.lean) · [Original volume and mesh formulation](../ledger/evidence/YM-O10/SeedForms.lean)
+
+In the pinned November source, the full-cutoff premise is the type of `wilsonLimit` in `LEAN2@c1bb5a5:lean/YangMills/WilsonProof/NativeSupport/HierarchyBridge.lean:29`. The original refinement supplies this premise for its selected table in `LEAN2@c1bb5a5:lean/Comparators/Existence/Solution.lean:42` and uses it at line 58. The order of the two filters and the index map are specified in `LEAN2@c1bb5a5:lean/YM/Extraction/Inherited.lean:27`. The two-sided bare interval is specified in `LEAN2@c1bb5a5:lean/YangMills/CutoffTrajectory.lean:38`. [Source register](../SOURCES.md)
 
 Let $C$ be the Osterwalder–Schrader chamber of the **mixed** limiting table of a compatible extraction, $\Omega$ its normalized empty word, and $E(t)$ its heat semigroup. Write $q=44/45$. The Wilson recurrence gives the rectangle estimates at time scale $L$. On finite sums of smeared words the rectangle proof gives an inequality centered at the *scalar* vacuum mean. The extension to the actual chamber gives
 $$
@@ -48,14 +59,16 @@ The source declarations opened for this calculation are in $\mathrm{LEAN2}$ at t
 
 ### Checks and a scope control
 
-From the evidence directory, run `bash check.sh PACKAGES O10_REPLAY` with the compiled packages and a verified November replay. The checker compiles the four G05 modules into a fresh directory in the offline Lean image, treats warnings as errors, and inspects their axiom reports. It reuses the existing November dependencies. [Checker](../ledger/evidence/YM-G05/check.sh) · [November dependency replay](../ledger/evidence/YM-O10/README.md)
+From the evidence directory, run `bash check.sh PACKAGES O10_REPLAY` with the compiled packages and a verified November replay. The checker compiles five G05 modules and the existing R57 axis-permutation proof into a fresh directory in the offline Lean image, treats warnings as errors, and inspects every requested axiom report. It reuses the existing November dependencies. [Checker](../ledger/evidence/YM-G05/check.sh) · [November dependency replay](../ledger/evidence/YM-O10/README.md)
+
+For an index-level check of the two quantifiers, suppose that the good cutoffs in row $i$ are $N=2^i(2m+1)$ for $m\ge0$. Each row has arbitrarily fine good cutoffs even though two distinct rows never share one. Conversely, a single diagonal $N=i$ meets arbitrarily large pairs of indices while the good set misses the iterated tail $N>i$. These examples concern filters alone. A sequence $\mathcal P_{Ni}=e^{-1/45}-1/(N+2)$ also illustrates why equality of a row's limit with the threshold need not witness the inequality.
 
 A two-state example shows the logical distinction between one phase in each limit and agreement between limits. Alternate the two positive transfer matrices $\mathrm{diag}(1,1/100)$ and $\mathrm{diag}(1/100,1)$ on a fixed space. Both have purity $10001/10201$ at one period and hence cost $\log(10201/10001)\le 200/10001<1/45$. Each has a single ground line, while the vacuum expectation of the fixed first-coordinate projection alternates between 1 and 0. This finite spectral example tests the inference from purity and simplicity alone. The Wilson construction places additional constraints on families.
 
 ## Not done / not checked
 
-The seed has no cutoff-uniform proof. The existence statement retains a selected refinement of a dyadic request. Equality of the limiting correlation tables produced by different volume requests, different refinements, or different bare-coupling tunings requires a comparison across those choices. No such comparison enters the single-phase proof. The G05 check reuses compiled dependencies and does not repeat the 9,997-module November build.
+No proof that the periodic ratio meets the threshold with the stated recurrence is known here. The existence statement retains a selected refinement of a dyadic request. Equality of the limiting correlation tables produced by different volume requests, different refinements, or different bare-coupling tunings requires a comparison across those choices. No such comparison enters the single-phase proof. The G05 check reuses compiled dependencies and does not repeat the 9,997-module November build.
 
 ## Resume here
 
-Review the joint theorem's quantifiers and the identifications of the mixed chamber, public character type and phase measure. For uniqueness across extractions, the first separate target is a bound comparing the same normalized Wilson observable in two tuned volume rows that tends to zero as both volumes grow.
+Review the two nested recurrence quantifiers, the full-cutoff order for the same mixed table, and the identifications of the public character type and measure. The analytic target is a lower bound on the periodic purity for arbitrarily large compatible volume rows and arbitrarily fine cutoffs in each at a single fixed physical length. For uniqueness across extractions, the first separate target is a bound comparing the same normalized Wilson observable in two tuned volume rows that tends to zero as both volumes grow.

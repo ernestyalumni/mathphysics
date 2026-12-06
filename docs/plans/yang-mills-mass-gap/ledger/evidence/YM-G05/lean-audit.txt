@@ -1,5 +1,6 @@
 Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 'YangMills.dirac_of_single_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.singlePhase_of_ordered_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.singlePhase_of_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.singlePhase_of_wilson_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Wilson.ObservablePhases.signature_eq_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,5 +10,21 @@ Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c
 'YangMills.Wilson.ObservablePhases.singlePhase_of_diagonal_clustering' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'YangMills.seed_of_recurrent_full_mesh_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistence_on_dyadic_requests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.jointExistence_singlePhase_and_gap_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
-All four fresh modules and their axiom reports passed.
+'YangMills.jointExistence_singlePhase_and_gap_from_frequent_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YM.GraphWilson.rotate_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.rotated_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.symmetric_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.rotate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.rotated_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.short_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistence_from_periodicPurity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Wilson.WilsonTrajectory.beta_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.periodicPurity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.periodicPurity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.recurrentRow_iff_periodicPurity' depends on axioms: [propext, Classical.choice, Quot.sound]
+All five G05 modules, the R57 axis invariance module, and their axiom reports passed.
