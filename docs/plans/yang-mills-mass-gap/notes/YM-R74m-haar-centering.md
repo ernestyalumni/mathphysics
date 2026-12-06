@@ -73,7 +73,7 @@ The contribution of all four **separate** square marks is exactly
 \(\sum_{S}(zc^{-2})^{|S|}(1-z)^{4-|S|}G_S\).
 Multiplying by the eight electric marks and summing over the eight native target states of each orbit gives the transfer. Representatives are identified by three plaquette parities and two cycle parities. For the exact slice mean \(c^{-2}=9\sqrt{97}/97\); calculations use the integer basis \(1,\sqrt{97}\). Balanced integer polynomial encoding is bounded before multiplication using coefficient \(\ell^1\) norms. The quadratic Routh routine forms the fraction-free rows of Hurwitz minors, checks every division in that basis, and determines signs by comparison of integer squares. The specialization \(\sqrt{97}\mapsto20\bmod101\) gives relatively prime polynomials with both degrees preserved for each case. Their resultant therefore cannot vanish in characteristic zero.
 
-Run `python3 ledger/evidence/YM-R74m/torus.py` from this plan directory. The rational brackets, sign-tested disk counts and direct masses are in `ledger/evidence/YM-R74m/torus.txt`.
+For each scalar the checker also evaluates two marked transfer entries by summing all 256 middle slices and all eight native target states, at signed parameters \(2/3\) and \(-1/3\). These entries agree with the character calculation, including the radical component for the finite-volume mean. Run `python3 ledger/evidence/YM-R74m/torus.py` from this plan directory. The rational brackets, sign-tested disk counts and direct masses are in `ledger/evidence/YM-R74m/torus.txt`.
 
 ## Not done / not checked
 
@@ -81,4 +81,4 @@ These disks have no uniform transverse-volume or running-coupling estimate. Fini
 
 ## Resume here
 
-The finite test registered in the first revision is complete. A direct cross-check would evaluate the symmetric quadratic-field transfer at rational marking parameters from explicit middle-slice configurations and compare the coefficients or endpoint values with the Walsh construction.
+The finite tests are complete. A volume-uniform extension requires lower bounds on the distance from the physical segment to roots as the spatial torus grows, together with an upper bound for the continued logarithm.

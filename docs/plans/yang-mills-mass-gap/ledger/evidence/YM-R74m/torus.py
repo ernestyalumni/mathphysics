@@ -261,6 +261,39 @@ def direct_fine_masses():
     return [F(roots.core.tr(roots.core.compose([transfer]*n)),den**n) for n in (4,8)]
 
 
+def raw_midpoint_check(components, scale, alpha, ad):
+    factor = (F(alpha[0],ad), F(alpha[1],ad))
+    for i,j,z in [(0,17,F(2,3)), (11,29,F(-1,3))]:
+        x = reps[i]
+        total = [F(0),F(0)]
+        for y in range(256):
+            if signature(y) != j:
+                continue
+            dis = pop(x^y)
+            electric = (1-z/4)**dis*(1+z/4)**(8-dis)
+            path_sum = [F(0),F(0)]
+            path_mass = 0
+            for h in range(256):
+                jump = 3**(16-pop(x^h)-pop(h^y))
+                path_mass += jump
+                marked = QONE
+                for face in faces:
+                    weight = F((3+2*sign(x,face))*(3+2*sign(h,face)),9)
+                    marked = qmul(marked,(1-z+z*factor[0]*weight,z*factor[1]*weight))
+                for axis in range(2):
+                    path_sum[axis] += jump*marked[axis]
+            for axis in range(2):
+                total[axis] += electric*path_sum[axis]/(256*path_mass)
+        reduced = [F(0),F(0)]
+        power = QONE
+        for k in range(5):
+            value = sum(c*z**n for n,c in enumerate(components[k][i][j]))/scale
+            for axis in range(2):
+                reduced[axis] += power[axis]*value
+            power = qmul(power,factor)
+        assert reduced == total
+
+
 def main():
     # Search several small primes for a nondegenerate homomorphism of the quadratic field.
     primes = (101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199)
@@ -272,6 +305,8 @@ def main():
                                   ("local RMS",(9,0),13,F(169,81)),
                                   ("full slice Haar",(0,9),97,F(97,81))]:
         pair = mass(components,ma,ad,scale)
+        raw_midpoint_check(components,scale,ma,ad)
+        print(name,"two signed-mark entries match direct native midpoint sums",flush=True)
         native = []
         for i,(p,den) in enumerate(pair):
             geom = ("short","double")[i]

@@ -1,13 +1,16 @@
+single-face Haar two signed-mark entries match direct native midpoint sums
 single-face Haar short N(1),N(2) 2 10 N(1/2;33/64,3/4) 0 2
 single-face Haar short nearest annulus 3883/4096 1943/2048 center-half annulus 20631/32768 41277/65536
 single-face Haar double N(1),N(2) 2 16 N(1/2;33/64,3/4) 0 4
 single-face Haar double nearest annulus 1871/2048 3745/4096 center-half annulus 39807/65536 19911/32768
 single-face Haar coprimality specialization 101 20
+local RMS two signed-mark entries match direct native midpoint sums
 local RMS short N(1),N(2) 2 6 N(1/2;33/64,3/4) 0 2
 local RMS short nearest annulus 997/1024 3991/4096 center-half annulus 37947/65536 18981/32768
 local RMS double N(1),N(2) 2 10 N(1/2;33/64,3/4) 0 4
 local RMS double nearest annulus 3943/4096 1973/2048 center-half annulus 18801/32768 37617/65536
 local RMS coprimality specialization 101 20
+full slice Haar two signed-mark entries match direct native midpoint sums
 full slice Haar short N(1),N(2) 2 8 N(1/2;33/64,3/4) 0 2
 full slice Haar short nearest annulus 1955/2048 3913/4096 center-half annulus 40227/65536 20121/32768
 full slice Haar double N(1),N(2) 2 16 N(1/2;33/64,3/4) 0 4
