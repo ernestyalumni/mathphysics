@@ -6,6 +6,7 @@
 //!     cargo run --release --offline --example ym_r71_review_b -- group 2t theta
 //!     cargo run --release --offline --example ym_r71_review_b -- group q8 square
 //!     cargo run --release --offline --example ym_r71_review_b -- group 2t square
+//!     cargo run --release --offline --example ym_r71_review_b -- group q8 square 1,3,2,4,1   (optional widths)
 //!     cargo run --release --offline --example ym_r71_review_b -- bessel
 //!
 //! Identities are asserted; measured quantities are printed. The `bessel` part is a floating-point
@@ -880,7 +881,7 @@ fn first_nonzero(v: &[Q]) -> Option<usize> {
     v.iter().position(|x| !x.is_zero())
 }
 
-fn group(gname: &str, cname: &str) {
+fn group(gname: &str, cname: &str, widths: Option<&String>) {
     let model = Model::new(make_group(gname), make_complex(cname));
     let no = model.reps.len();
     println!(
@@ -895,7 +896,11 @@ fn group(gname: &str, cname: &str) {
         model.big_n,
         no
     );
-    let list: Vec<usize> = vec![2, 3, 2, 4, 2];
+    let list: Vec<usize> = match widths {
+        Some(text) => text.split(',').map(|w| w.parse().expect("slab width")).collect(),
+        None => vec![2, 3, 2, 4, 2],
+    };
+    assert!(list.len() == 5 && list.iter().all(|&w| (1..=4).contains(&w)) && list[0] + list[list.len() - 1] <= 4);
     let m = list.len();
     let t: usize = list.iter().sum();
     let wmax = 4;
@@ -1118,7 +1123,7 @@ fn main() {
     match args.get(1).map(|s| s.as_str()) {
         Some("constants") => constants(),
         Some("graph") => graph(),
-        Some("group") => group(&args[2], &args[3]),
+        Some("group") => group(&args[2], &args[3], args.get(4)),
         Some("bessel") => bessel(),
         _ => eprintln!("usage: constants | graph | group q8|2t theta|square | bessel"),
     }

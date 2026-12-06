@@ -80,3 +80,19 @@ short list [2, 3, 2, 4, 2] (t = 13), double = list twice
 Bessel ratio bound r_k < exp(-asinh((k+1/2)/beta)): largest ratio r_k/bound = 0.999694 (floating point)
 beta=5, w=65: sup|p_w - 1| = 2.0082e-9 (attained at the identity), series bound 1.8008e-8
 beta=5, w=80: sup|p_w - 1| = 1.4349e-11 (attained at the identity), series bound 2.1346e-10
+== group q8 square 1,3,2,4,1
+group q8 (order 8, 5 classes), complex square (4 vertices, 4 links, 1 plaquettes): 4096 link states, 5 gauge orbits
+slab kernels for widths 1..4: explicit average over independent vertex gauges = orbit sum; marks off = constant kernel; sum of degrees = full kernel
+short list [1, 3, 2, 4, 1] (t = 11), double = list twice
+  slab product at z=1 equals the fine projected transfer at t and 2t (also for the rotated, seam-merged [1, 3, 2, 4, 2, 3, 2, 4, 1] and permuted [1, 3, 2, 4, 1, 1, 2, 3, 4, 1] doubles)
+  Z_t = 2.302037499000443e-1, Z_2t = 5.299376646804214e-2, Z_t^2/Z_2t - 1 = 1.585645e-38 (exact rational, kappa = log of 1 plus this)
+  single closing seam (one gauge projection per period) reproduces Z_t and Z_2t; no projection gives Z_t = 2.302037503291907e-1 instead
+  short log coefficients 1..4 are nonzero: -1.228252e0 -1.831753e-1 -4.119586e-2 -1.117241e-2
+  2 log Z_short - log Z_double: coefficients 0..4 vanish; degree 5 = 0
+  defect vanishes through degree 10
+  independent value 2 Tr prod_b(D_b Q) agrees exactly; D_b Q nonzero for the slabs: [false, true, true, true, false]
+  doubled list rotated by three slabs (copy seam moved inside): identical series
+  seam-merged double [1, 3, 2, 4, 2, 3, 2, 4, 1]: same Z(1), but the defect is already nonzero at degree 1 (-1.562860e-2)
+  permuted second copy double [1, 3, 2, 4, 1, 1, 2, 3, 4, 1]: same Z(1), but the defect is already nonzero at degree 2 (2.975569e-7)
+  every single slab parameter set to zero (others complex): Z_double = Z_short^2 exactly, 5 of 5 cuts
+  cutting one copy only (unshared parameters): factorization fails at 5 of 5 cuts
