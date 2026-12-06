@@ -53,4 +53,3 @@ with tempfile.TemporaryDirectory(prefix="ym-fifo-") as td:
     got=[float(line.split()[1]) for line in out.splitlines()[2:5]]
     assert max(abs(x-y) for x,y in zip(got,[total,total-plain,total-plain+beta*(z[-1]-z[0])*.125])) < 1e-9
     print("passed independent finite-stream prediction on all 5,400,000 configuration rows")
-

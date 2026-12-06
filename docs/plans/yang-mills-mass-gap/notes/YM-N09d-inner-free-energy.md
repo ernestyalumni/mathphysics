@@ -38,3 +38,4 @@ The reduction source is `ledger/evidence/YM-N09d/inner_reweight.rs` relative to 
 
 The synthetic full-length stream control exercises the real input path on 36 chains and 5,400,000 observations with an exactly enumerable distribution. It is separate from Wilson data. The three-state check supplies the nonzero sign test. Output from both is archived in `ledger/evidence/YM-N09d/controls.txt`.
 
+A second implementation tested the joint estimators on 36 synthetic trajectories with nonzero between-chain and between-batch variance. Its three estimates, both sets of jackknife errors and minimum effective-size fraction agreed with the Rust calculation within 3×10⁻¹⁵. Passing both block comparisons bounds the difference between the original and replay linear log-trapezoid by 2aβ times the reaggregation tolerance, less than 1.764×10⁻⁹. It does not determine the exponential moment within any block.
