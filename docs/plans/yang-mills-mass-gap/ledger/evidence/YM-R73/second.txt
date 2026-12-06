@@ -1,0 +1,2 @@
+== Second transfer representation (unreduced 16-state paths, explicit gauge sum)
+Z2 square u=1/2 v=1/3 widths (2,3,2,2,3): unreduced and reduced Z_short (deg 25) and Z_double (deg 50) agree at 51 points z = k/3, -25 <= k <= 25: identical polynomials
