@@ -22,6 +22,9 @@ pub struct Lattice {
     /// neighbors[2 (site d + mu)] is the site one step forward along mu and the next entry the site one
     /// step backward: the values of `Torus::neighbor`, tabulated for the staple sum.
     neighbors: Vec<u32>,
+    /// Side lengths for which `neighbors` was tabulated. `torus` is a public field; if it is replaced
+    /// by another geometry, `staple` falls back to `Torus::neighbor` (found in the Codex review of YM-N09).
+    tabulated_sides: Vec<usize>,
     /// Optional coupling sign z_p = +-1 per plaquette (Torus::plaquette_index): S = beta sum_p (1 - z_p a0(U_p)).
     /// A centre twist sets z_p = -1 on one stack of plaquettes.
     pub plaquette_sign: Option<Vec<f64>>,
@@ -65,7 +68,8 @@ impl Lattice {
                 neighbors.push(torus.neighbor(site, mu, false) as u32);
             }
         }
-        Ok(Lattice { torus, links, beta, seed, replica, sweep: 0, threads, classes, neighbors, plaquette_sign: None })
+        let tabulated_sides = torus.side_lengths().to_vec();
+        Ok(Lattice { torus, links, beta, seed, replica, sweep: 0, threads, classes, neighbors, tabulated_sides, plaquette_sign: None })
     }
 
     /// Hot start: Haar-random links from the stream with sweep = u32::MAX.
@@ -90,8 +94,9 @@ impl Lattice {
     pub fn staple(&self, site: usize, mu: usize) -> Quaternion {
         let t = &self.torus;
         let d = t.dimension();
-        let forward = |s: usize, direction: usize| self.neighbors[2 * (s * d + direction)] as usize;
-        let backward = |s: usize, direction: usize| self.neighbors[2 * (s * d + direction) + 1] as usize;
+        let tabulated = self.tabulated_sides.as_slice() == t.side_lengths();
+        let forward = |s: usize, direction: usize| if tabulated { self.neighbors[2 * (s * d + direction)] as usize } else { t.neighbor(s, direction, true) };
+        let backward = |s: usize, direction: usize| if tabulated { self.neighbors[2 * (s * d + direction) + 1] as usize } else { t.neighbor(s, direction, false) };
         let x_mu = forward(site, mu);
         let mut w = Quaternion::ZERO;
         for nu in 0..d {
