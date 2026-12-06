@@ -3,16 +3,16 @@
 - Author: Claude Opus 5.5 subagent (session `claude-opus55-r69`), for the PI's request R-5 (local tracker item 36).
 - Date: December 6, 2026. Base: the revised R04 digest (`notes/YM-R04-n3-gap-and-uniqueness.md`), target §3.12(c) item II.2.
 - Sources: `LEAN2` = `yang-mills-group/OpenAI-YM-20261104@c1bb5a5566b2bad9d593980d470439f815895317`, Lean files under `lean/`; citations `LEAN2:<path>:<lines>` name lines of that file at that pin. Files of this repository under `ledger/evidence/` are cited as `R56/BoxRules.lean:<lines>` and so on, as in R04 §3.0.
-- Status: first report (sections 3.1–3.9 and 3.11); the soluble control of §3.10 is in progress. Not reviewed.
+- Status: complete deliverable (first report at the previous commit of this branch, then the soluble control of §3.10). Not reviewed.
 
 ## 1. Result
 
 1. **Exact telescope.** For the separated word W of §3.2 and two suitable volumes p < q, the full-cutoff rows satisfy A_p − A_q = lim_N (V_N + B_N + I_N): V_N changes the torus at the fixed tuning (β_{N,p}, insertions of p); B_N changes the bare coupling from β_{N,p} to β_{N,q} on the torus of q with the insertions of p held fixed; I_N changes the insertions. The insertions of volume p are those of volume q with coefficient vector moved by M_{N,p,q} = T_{N,q}T_{N,p}^{−1} (T = the `terminal` readout maps), so I_N is exactly a difference of *tuned* moments of volume q. Only limsup bounds of the three terms are needed; none of the mixed quantities needs a continuum limit.
 2. **Coupling response.** For the β-independent Wilson energy, β ↦ μ^β_Λ[F] is real-analytic on every finite torus and its derivative is the signed sum Σ_P Cov_β(F, w_P) over all 6|Λ| plaquettes, w_P = Re tr U_P/(n+1). The selected insertions exist only at the selected tunings, so no derivative in β of the observable is available; B_N and I_N are kept as finite differences. The best global bound, sd(F)·(|δβ|·|ΔE|)^{1/2}, grows with the number of plaquettes; only a local, uniform-in-N bound K on the integrated response can work.
-3. **Volume at fixed tuning.** With N → ∞ taken first at fixed (p, q), the volume-dependent cutoff threshold of the seed is harmless: on the seed's dyadic class the four-axis doubling of the cube of p at coupling β_{N,p} has error at most Σ_{j=0}^{3} 4(e^{c_jA_k} − 1)(2Q_k^{(j)})^{1/2}, c_j = 1, 2.013, 4.08, 8.38, A_k = (44/45)^{2^k}/44, by a moment form of the torus–cylinder comparison proved here (Lemma V). The moments Q^{(j)} are reflected moments; by recursion they reduce to tuned reflected rows of the cube of p with at most 32 insertion points. A bound on those rows uniform along the class is the only volume input not in hand.
-4. **Tuning.** The November data give |β_{N,p} − β_{N,q}| ≤ 2D_N with D_N = Σ_{m<N} drift_{m+1}, the same for all volumes, nondecreasing in N, not shown bounded; nothing relates T_{N,p} to T_{N,q}. The explicit missing estimate is summable tuning stability on the class: Σ_k (K̄σ_k + ‖A‖μ_k(2+μ_k)) < ∞ with σ_k = limsup_N |β_{N,p_k} − β_{N,p_{k+1}}| and μ_k = limsup_N ‖M_{N,p_k,p_{k+1}} − 1‖. In four dimensions a fixed offset of the bare coupling is (heuristically) a fixed change of the physical unit, so σ_k → 0 is needed and a common bare interval cannot suffice.
+3. **Volume at fixed tuning.** With N → ∞ taken first at fixed (p, q), the volume-dependent cutoff threshold of the seed is harmless: on the seed's dyadic class the four-axis doubling of the cube of p at coupling β_{N,p} has error at most Σ_{j=0}^{3} 4(e^{c_jA_k} − 1)(2Q_k^{(j)})^{1/2}, c_j = 1, 2.013, 4.08, 8.38, A_k = (44/45)^{2^k}/44, by a moment form of the torus–cylinder comparison proved here (Lemma V). The moments Q^{(j)} are reflected moments; by recursion they reduce to tuned reflected rows of the cube of p with at most 32 insertion points. A bound on those rows uniform along the class is the only volume input not in hand, apart from the standard transfer-matrix facts behind Lemma V, which were not checked in Lean (GAP, §3.7).
+4. **Tuning.** The November data give |β_{N,p} − β_{N,q}| ≤ 2D_N with D_N = Σ_{m<N} drift_{m+1}, the same for all volumes, nondecreasing in N, not shown bounded; nothing relates T_{N,p} to T_{N,q}. The explicit missing estimate is summable tuning stability on the class: Σ_k (K̄σ_k + ‖A_{p_{k+1}}‖μ_k(2+μ_k)‖u‖²) < ∞ with σ_k = limsup_N |β_{N,p_k} − β_{N,p_{k+1}}| and μ_k = limsup_N ‖M_{N,p_k,p_{k+1}} − 1‖. In four dimensions a fixed offset of the bare coupling is (heuristically) a fixed change of the physical unit, so σ_k → 0 is needed and a common bare interval cannot suffice.
 5. **Conditional statement.** Seed premise on 𝒟(L), the uniform reflected-row bound (Q̄), and summable tuning stability imply that the rows of every separated word are Cauchy along 𝒟(L); then every request inside 𝒟(L) yields the same separated correlations. One observable yields only its own value; one dyadic class does not reach requests outside it.
-6. **Soluble control.** In progress (§3.10): two-dimensional U(1) Wilson theory on tori, exact.
+6. **Soluble control.** Two-dimensional U(1) Wilson theory on tori, computed exactly in Rust (§3.10): with κ_j = 2 + sin(log(j+2)) on the dyadic class P_j = 4·2^j, every row converges in the cutoff, the bare couplings κ_j/a² lie in one band of the public form, successive differences tend to zero, every limit has a unique vacuum and a gap, and the rows have the cluster set [1/36, 1/4]; the volume term vanishes, so the failure is in the tuning terms alone. The identity of item 2 is confirmed to 10^{−8}; the global bound grows like the inverse mesh while the true coupling term converges. A volume-dependent normalization Z_j = 2κ_j makes the control word constant while the theories still differ (Wilson loop): B and I can cancel, and one observable carries no identification.
 
 ## 2. Labels
 
@@ -23,13 +23,19 @@
 | 3 | **conjectured** (paper proof of Lemma V, §3.7; transfer-matrix facts assumed, not checked in Lean) | The cost bounds used are local steps of kernel-checked proofs (`R56/BoxRules.lean:209–237`, `R56/WilsonDyadic.lean:30–32`), statements read; the seed premise is read at `O10/ExistenceBand.lean:200–211`. |
 | 4 | **source-claims** for the bound 2D_N (derived from the fields of `History.Selected` read at `LEAN2`); **conjectured** for what is missing; the four-dimensional scale statement is a heuristic (asymptotic scaling, from memory, unverified). | §3.9. |
 | 5 | **conjectured** | §3.8, §3.11. |
-| 6 | to be filled | §3.10. |
+| 6 | **reproduced** for the computed numbers (exact formulas, two independent methods for the transforms, the character formula checked against a direct integral, evidence `ledger/evidence/YM-R69/control.txt`); the joint law of the plaquette angles and the cluster set of κ_j are elementary arguments written in §3.10 (**conjectured** by the README standard, as natural-language proofs). | §3.10. |
 
 ## 3. Evidence
 
 ### 3.0 Commands
 
-All reading was done with the Read tool or with `sed -n`, `grep -n` on the pinned checkout; `git -C <LEAN2 checkout> rev-parse HEAD` printed `c1bb5a5566b2bad9d593980d470439f815895317`. Nothing was compiled for §§3.1–3.9.
+All reading was done with the Read tool or with `sed -n`, `grep -n` on the pinned checkout; `git -C <LEAN2 checkout> rev-parse HEAD` printed `c1bb5a5566b2bad9d593980d470439f815895317`. Nothing was compiled for §§3.1–3.9; no Lean was run.
+
+The control of §3.10, from `ledger/evidence/YM-R69`:
+
+    ./run.sh <private target directory>     # cargo build --offline --release; runs the binary; writes control.txt
+
+Output `control.txt`, 133 lines, SHA-256 `94936fff6bd93a2769d592d1d97a1e6c7a6895d15388451d454eb98fe16337f8`; wall time 4.2 s on one core. Decisive lines: "[1] worst relative difference: rho 1.099e-13, u_hat 1.804e-12"; "[2] worst relative difference: 9.226e-11"; "[3] worst relative difference: 9.664e-9"; in [6] the rows "1000000    1.154718e-8   0.2500000000   0.0277777778   0.896003"; in [7] "729   +5.977668389887701e-3   3.814615589283216e1   5.232669e-2".
 
 ### 3.1 The objects at the pin
 
@@ -128,7 +134,7 @@ Applied to B_j (the cube of side P = period(p) doubled in j axes) and B_{j+1} = 
 
   limsup_N |V_N(p_k,p_{k+1})| ≤ Σ_{j=0}^{3} 4(e^{c_jA_k} − 1)(2 Q̄_k^{(j)})^{1/2},  Q̄_k^{(j)} := limsup_N Q_{i_j}(W; B_j at tuning p_k).   (3.7.2)
 
-The prefactors are doubly exponentially small and summable in k. For j = 0 the moment is a tuned four-point reflected row of the cube of p_k, which converges as N → ∞ (reflected tokens exist: `starToken`, `reflection`, `LEAN2:lean/YangMills/LatticeFields.lean:60–66`; signed moves, `Family.rotated`, `LEAN2:lean/YM/Source/Construction.lean:87–97`). For j ≥ 1 it lives on a rectangle; applying (3.7.1) to it in the axes already doubled reduces it, after at most three steps, to tuned reflected rows of the cube of p_k with at most 2·2⁴ = 32 insertion points, plus doubly exponentially small errors. If the period ratio of adjacent members is 2^r, the r doublings in between are on cubes at the same tuning and add r terms of the same form.
+Lemma V is applied with the slab of W in each axis widened by a margin of one physical unit on each side, so that W and its mirror image have disjoint supports; with the test of §3.2 this needs period(p) > 2(6 + 2) = 16, and the class below is restricted to such periods. The prefactors are doubly exponentially small and summable in k. For j = 0 the moment is a tuned four-point reflected row of the cube of p_k, which converges as N → ∞ (reflected tokens exist: `starToken`, `reflection`, `LEAN2:lean/YangMills/LatticeFields.lean:60–66`; signed moves, `Family.rotated`, `LEAN2:lean/YM/Source/Construction.lean:87–97`). For j ≥ 1 it lives on a rectangle; applying (3.7.1) to it in the axes already doubled reduces it, after at most three steps, to tuned reflected rows of the cube of p_k with at most 2·2⁴ = 32 insertion points, plus doubly exponentially small errors. If the period ratio of adjacent members is 2^r, the r doublings in between are on cubes at the same tuning and add r terms of the same form.
 
 GAP: the transfer-matrix facts (positivity, trace class, simple top eigenvalue, slab operators, reflection positivity in every coordinate direction on rectangular tori) are standard for the Wilson action but were not checked against a Lean statement; R54 has positivity for finite samples (`graph_positive`, cited in R04 §3.12(b)), which I did not reopen.
 
@@ -157,9 +163,30 @@ From `Selected.reaches` (β(N,p,0) = bar), the drift bound in `Transfer` for eve
 
 D_N does not depend on the volume; it is nondecreasing (`drift_ge`, `LEAN2:lean/YM/RG/History.lean:52`); `Fits.driftSmall` bounds each term by log(block_m)/J(m+1)² (line 105), which does not make the sum bounded without further information on the calendar. This is a common bare interval. It gives no σ(p,q) → 0, and by §3.6 (heuristically) an interval of fixed width corresponds to a range of physical units. `WilsonTrajectory.bare` gives a much wider interval. Nothing read relates T_{N,p} to T_{N,q}. Since the bare value at (N,p) is whatever the selected history at (N,p) carries, and the selection is by `choose`, (T-β) and (T-X) are statements about the actual selected run; whether that run has them is the subject of the complementary task R69b and is not determined here.
 
-### 3.10 Soluble control (in progress)
+### 3.10 Soluble control: two-dimensional U(1) Wilson theory on tori
 
-Two-dimensional U(1) Wilson theory on L×L tori, exact through the character expansion. To be filled with a Rust computation: fixed-volume convergence, a common bare interval, successive differences tending to zero, a unique vacuum with a gap in every limit, and nevertheless two cluster points of the rows; the volume term at fixed tuning; the identity (3.6.1); and a normalization that makes every separated local word constant while the coupling oscillates.
+**Model and exact formula.** On an ℓ×ℓ torus with V = ℓ² plaquettes, the plaquette map from link angles to plaquette angles is a homomorphism of compact abelian groups onto the subgroup {Σ_P θ_P ≡ 0 mod 2π} (the image is a closed connected subgroup of dimension 2V − (V+1) = V − 1, the dimension of that subgroup), so it pushes Haar measure to Haar measure. Writing the latter as Σ_k e^{ikΣθ_P}Π dθ_P/2π, for distinct plaquettes P ∈ S and functions h_P,
+
+  E[Π_{P∈S} h_P(θ_P)] = Σ_{k∈ℤ} Π_{P∈S} ĥ_P(k) I_k(β)^{V−|S|} / Σ_k I_k(β)^V,  ĥ(k) = (2π)^{−1}∫ h(θ)e^{β cos θ}e^{ikθ}dθ.
+
+The Wilson energy of one plaquette is u = 1 − cos θ (n + 1 = 1). The transfer operator in either direction has eigenvalue ratios ρ_k^ℓ, ρ_k = I_k/I_0, k ∈ ℤ, consistent with Tr T^ℓ = Σ_k I_k^V. The control word is the separated two-point word of the insertion O = u(θ_{P(x)})/a² with the fixed normalization a^{−2}; for separated tests its row is (∫f)(∫g)·γ, γ := lim_N a^{−4}E[u_1u_2] (distinct plaquettes; the two-point function does not depend on their positions). Continuum tuning: physical period P, a = 1/den, β = κ/a², κ the inverse physical coupling (superrenormalizable: power-law tuning in place of the logarithm of four dimensions).
+
+**Program.** `ledger/evidence/YM-R69/` (Rust, no dependencies), `run.sh <target-dir>`, output `control.txt` (133 lines). Runtime 4 s on one core. Transforms by a cancellation-free backward recurrence for d_j = 1 − I_j/I_{j−1} and, independently, by trapezoid quadrature of e^{β(cos θ−1)}.
+
+**Checks of the method.**
+- [1] Recurrence against quadrature for β from 0.7 to 1.6·10⁶ and k = 0, 1, 2, 5: worst relative difference 1.1·10^{−13} for ρ_k and 1.8·10^{−12} for the transform of u.
+- [2] The character formula against a direct five-dimensional trapezoid integral over the gauge-fixed links of the 2×2 torus (32⁵ points), five moments including a diagonal and an adjacent pair and two three-plaquette moments, β = 0.5 and 1.3: worst relative difference 9.2·10^{−11}. The diagonal and adjacent pairs agree, as the formula says.
+- [3] The signed response (3.6.1), d/dβ E[u_1u_2] = −Σ_P Cov(u_1u_2, u_P), against a Richardson central difference of the exact formula, for (ℓ, β) from (2, 0.7) to (16, 60): worst relative difference 9.7·10^{−9} (the size of the difference error). The response splits into the contact terms P ∈ {P_1, P_2} and the distant ones; here the distant part is 0.6 % to 7.1 % of the total and comes from the flux constraint only, because the plane theory is ultralocal. In four dimensions the distant plaquettes carry the infrared part of K (§3.6).
+
+**What the control shows.**
+- [4] Fixed tuning κ ∈ {1, 2, 3}, den = 3, …, 729, P = 4, …, 64: γ_N → 1/(4κ²) with error of order a² (at den = 729: 2.4·10^{−7}, 2.9·10^{−8}, 8.7·10^{−9}), and max_P |γ_N(P) − γ_N(2P)| ≤ 6.3·10^{−10}, 4.2·10^{−9}, 4.3·10^{−9} at den = 729, decreasing like a². The continuum row does not depend on the period: the volume term V vanishes in the limit for every pair of volumes.
+- [5] Every fixed-tuning limit is pure with a gap: the top transfer eigenvalue (k = 0) is simple and the physical gap −P·den²·log ρ_1 → P/(2κ) (2.0000019 against 2 at P = 4, κ = 1, den = 729).
+- [6] Tuned sequence on the dyadic class P_j = 4·2^j with κ_j = 2 + sin(log(j+2)), β_{N,j} = κ_j·den² ∈ [den², 3den²], inside the band [c/2, 2c] of the form of `WilsonTrajectory.bare` with c = 2den². For j = 0, …, 12 each row converges in N (against 1/(4κ_j²): relative differences at most 2·10^{−5} at den = 81 and 4·10^{−7} at den = 729). The limit rows A_j = 1/(4κ_j²), streamed to j = 4·10⁷: for every J ∈ {10, …, 10⁶}, sup_{j≥J} A_j = 0.25 and inf_{j≥J} A_j = 1/36, while max_{j≥J}|A_{j+1} − A_j| = 3.3·10^{−3}, …, 1.2·10^{−8} and Σ_{j<J}|A_{j+1} − A_j| = 0.017, …, 0.896 keeps growing. Since log(j+2) → ∞ with steps tending to zero, κ_j has every point of [1,3] as a cluster value (elementary), so the rows have the cluster set [1/36, 1/4].
+- So fixed-volume cutoff convergence, a common bare interval of the public form, successive differences tending to zero, and a pure limit with a gap in every row hold together, and sup_{i,j≥I}|A_i − A_j| = 2/9 for every I. The failure is entirely in the tuning terms B + I, since V vanishes.
+- [7] The global change-of-measure bound for the coupling term between rows j = 0 and j = 1 on the torus P = 8: the actual B_N converges to 1/(4κ_0²) − 1/(4κ_1²) = 5.9777·10^{−3}, while the bound sup_s sd_s(F)(|δβ||ΔE|)^{1/2} equals 0.0523·den (0.47 at den = 9, 38.1 at den = 729). This is the growth stated in §3.6. (The supremum over s is taken over five points of the interval; this is an illustration, not a bound.)
+- Normalization as a counterterm. With the volume-dependent normalization Z_j = 2κ_j of the insertion, the row of the control word is 1.0000004 (den = 729) for every j: the insertion term cancels the coupling term exactly in the limit, and this word has constant rows although the tuning oscillates. [8] The Wilson loop of physical area 1 (a nonlocal observable, outside the token class) still separates the limits: 0.84645 at j = 3 (κ = 2.9993) and 0.60769 at j = 100 (κ = 1.0038), against e^{−1/(2κ)}.
+
+What the control does not test: Lemma V and the volume term (V vanishes identically here), logarithmic tuning, and any interplay of a mis-tuned insertion with propagating degrees of freedom.
 
 ### 3.11 What one observable or one dyadic class would imply
 
@@ -168,7 +195,7 @@ Two-dimensional U(1) Wilson theory on L×L tori, exact through the character exp
 
 ## 4. Not done / not checked
 
-- §3.10 is not yet done.
+- The control is two-dimensional and ultralocal: it isolates the tuning terms and does not exercise Lemma V or a volume term; no four-dimensional or logarithmically tuned control was computed.
 - The tuning of the actual run (whether σ and μ are small) was not traced into the construction; R69b covers it.
 - The transfer-matrix facts behind Lemma V were not checked in Lean; the recursion of §3.7 to 32-point words was described, not written out with its slab widths.
 - The heuristic size of the response in four dimensions rests on asymptotic scaling from memory.
