@@ -1,0 +1,13 @@
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+'YangMills.dirac_of_single_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.singlePhase_of_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.singlePhase_of_wilson_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Wilson.ObservablePhases.signature_eq_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Wilson.ObservablePhases.diagonal_clustering_iff_singlePhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.Wilson.ObservablePhases.singlePhase_of_diagonal_clustering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.jointExistence_singlePhase_and_gap_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+All four fresh modules and their axiom reports passed.
