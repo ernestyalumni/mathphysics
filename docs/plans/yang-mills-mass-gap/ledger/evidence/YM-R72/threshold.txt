@@ -1,0 +1,3 @@
+isotropic best-family kernel floor crosses 1.5140e-7 at beta = 0.705723 (floor 1.5140e-7 at mu = 0.706960; G = 128)
+isotropic best-family kernel floor crosses 0.010000 at beta = 2.668530 (floor 0.010000 at mu = 3.014905; G = 128)
+isotropic best-family kernel floor crosses 0.500000 at beta = 7.345388 (floor 0.500000 at mu = 10.998705; G = 128)
