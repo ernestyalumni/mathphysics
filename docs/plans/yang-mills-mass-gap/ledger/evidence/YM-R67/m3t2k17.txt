@@ -1,0 +1,40 @@
+# YM-R67 cover_z2: Z2 gauge theory, B = 2x3x3, D = 4x3x3, series in u = tanh(beta) through order 17
+# flux states 1024 (dim Z_1 = 10), spatial plaquette subsets 512
+CHECK transfer trace = slice enumeration of closed sets, B and D, orders 0..17: pass
+# gray: plaquettes 54 rank 34 cycle dimension 20
+CHECK Gray-code enumeration of the 2-cycle space of B = slice enumeration, orders 0..17: pass
+# polymers with at most 17 plaquettes: B 6299 (minimal size 6), D 4267 (minimal size 6)
+# columns: order | Z_B coeff | Z_D coeff | n*[u^n]log Z_B | n*[u^n]log Z_D | n*kappa_n (transfer) | 2*R_B,n | 2*R_D,n | 2*lift_B,n | 2*lift_D,n | 2*cut_B,n | 2*cut_D,n | 2*R_B,n singles | 2*R_D,n singles
+# (cluster columns in units of 1/2; lift = trivial-monodromy B clusters / deck-free D clusters; cut = those lifting clusters that meet the cut)
+1	0	0	0	0	0	0	0	0	0	0	0	0	0
+2	0	0	0	0	0	0	0	0	0	0	0	0	0
+3	0	0	0	0	0	0	0	0	0	0	0	0	0
+4	0	0	0	0	0	0	0	0	0	0	0	0	0
+5	0	0	0	0	0	0	0	0	0	0	0	0	0
+6	24	36	144	216	72	12	0	36	72	36	72	12	0
+7	0	0	0	0	0	0	0	0	0	0	0	0	0
+8	9	0	72	0	144	18	0	0	0	0	0	18	0
+9	2	4	18	36	0	0	0	4	8	2	4	0	0
+10	144	108	1440	1080	1800	216	72	72	144	72	144	216	72
+11	0	0	0	0	0	0	0	0	0	0	0	0	0
+12	459	552	2052	-1152	5256	408	-60	-66	-132	-66	-132	666	300
+13	36	72	468	936	0	0	0	72	144	72	144	0	0
+14	1062	468	11844	6552	17136	1548	648	144	288	144	288	1944	648
+15	132	264	1260	1800	720	48	0	120	240	120	240	72	0
+16	3897	3213	6408	-10800	23616	1125	-702	-324	-648	-324	-648	6750	3330
+17	990	1152	16524	19584	13464	1008	432	936	1872	936	1872	1044	432
+CHECK cluster sum over all clusters = log transfer trace, B and D: pass
+CHECK lifting bijection (deck-free D clusters = 2 x trivial-monodromy B clusters, also on the cut): pass
+CHECK kappa(transfer) = 2 R_B - R_D (non-lifting clusters): pass
+LEADING kappa = (72/6) u^6 + O(u^7)
+LEADING B winding polymers of size 6: 6 (6 in a nonzero flux sector, 0 flux-free); slabs occupied: {2}
+LEADING D deck-meeting polymers of size 6: 0; single-polymer part of 2R_B at this order: 12
+NOTE first nonzero order of log Z_B: 6 (coefficient 144/6); kappa vanishes below order 6
+FULL u=0.05	kappa(dense transfer)=1.882208038234e-7	series through order 17=1.882208108094e-7	difference=-6.986e-15	u^18=3.815e-24
+FULL u=0.1	kappa(dense transfer)=1.219845043555e-5	series through order 17=1.219845044352e-5	difference=-7.971e-15	u^18=1.000e-18
+FULL u=0.15	kappa(dense transfer)=1.423992032720e-4	series through order 17=1.423992017101e-4	difference=1.562e-12	u^18=1.478e-15
+FULL u=0.2	kappa(dense transfer)=8.345191151196e-4	series through order 17=8.345188722278e-4	difference=2.429e-10	u^18=2.621e-13
+
+real	0m23.370s
+user	0m23.239s
+sys	0m0.093s

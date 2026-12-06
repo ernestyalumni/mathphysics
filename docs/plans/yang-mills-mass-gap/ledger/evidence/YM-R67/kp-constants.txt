@@ -1,0 +1,18 @@
+# eps threshold for positive decay: max_x x e^(-a(x))/80 = 0.004791
+# general group (eps = e^(2beta)-1): beta < 0.002390;  centered price (eps = e^beta - 1): beta < 0.004780
+general	beta=0.0005	eps=1.000500e-3	t=2:8.769e-5	t=3:5.820e-7	t=4:2.667e-9	t=5:1.000e-11	t=6:3.309e-14	t=7:1.004e-16	t=8:2.860e-19	t=9:7.765e-22	t=10:2.030e-24	t=11:5.147e-27	t=12:1.273e-29
+  first certified t = 2 at x = 0.5329 (a = 0.34219, b = 1.55352); bound <= 1/45 for all t in [2,200] at this x: true
+general	beta=0.001	eps=2.002001e-3	t=2:2.254e-2	t=3:2.398e-3	t=4:1.762e-4	t=5:1.060e-5	t=6:5.619e-7	t=7:2.733e-8	t=8:1.248e-9	t=9:5.433e-11	t=10:2.277e-12	t=11:9.257e-14	t=12:3.670e-15
+  first certified t = 3 at x = 0.5500 (a = 0.36667, b = 0.86708); bound <= 1/45 for all t in [3,200] at this x: true
+general	beta=0.0015	eps=3.004505e-3	t=2:5.800e-1	t=3:3.131e-1	t=4:1.167e-1	t=5:3.559e-2	t=6:9.573e-3	t=7:2.362e-3	t=8:5.472e-4	t=9:1.208e-4	t=10:2.569e-5	t=11:5.297e-6	t=12:1.065e-6
+  first certified t = 6 at x = 0.5664 (a = 0.39188, b = 0.46528); bound <= 1/45 for all t in [6,200] at this x: true
+general	beta=0.002	eps=4.008011e-3	t=2:5.816e0	t=3:9.942e0	t=4:1.173e1	t=5:1.134e1	t=6:9.656e0	t=7:7.545e0	t=8:5.535e0	t=9:3.870e0	t=10:2.606e0	t=11:1.702e0	t=12:1.084e0
+  no t <= 12 certified
+centered	beta=0.0005	eps=5.001250e-4	t=2:3.419e-7	t=3:1.417e-10	t=4:4.054e-14	t=5:9.494e-18	t=6:1.961e-21	t=7:3.714e-25	t=8:6.606e-29	t=9:1.120e-32	t=10:1.828e-36	t=11:2.894e-40	t=12:4.468e-44
+  first certified t = 2 at x = 0.5329 (a = 0.34219, b = 2.24692); bound <= 1/45 for all t in [2,200] at this x: true
+centered	beta=0.001	eps=1.000500e-3	t=2:8.769e-5	t=3:5.820e-7	t=4:2.667e-9	t=5:1.000e-11	t=6:3.309e-14	t=7:1.004e-16	t=8:2.860e-19	t=9:7.765e-22	t=10:2.030e-24	t=11:5.147e-27	t=12:1.273e-29
+  first certified t = 2 at x = 0.5329 (a = 0.34219, b = 1.55352); bound <= 1/45 for all t in [2,200] at this x: true
+centered	beta=0.0015	eps=1.501126e-3	t=2:2.252e-3	t=3:7.574e-5	t=4:1.759e-6	t=5:3.344e-8	t=6:5.604e-10	t=7:8.616e-12	t=8:1.244e-13	t=9:1.711e-15	t=10:2.267e-17	t=11:2.913e-19	t=12:3.650e-21
+  first certified t = 2 at x = 0.5329 (a = 0.34219, b = 1.14781); bound <= 1/45 for all t in [2,200] at this x: true
+centered	beta=0.002	eps=2.002001e-3	t=2:2.254e-2	t=3:2.398e-3	t=4:1.762e-4	t=5:1.060e-5	t=6:5.619e-7	t=7:2.733e-8	t=8:1.248e-9	t=9:5.433e-11	t=10:2.277e-12	t=11:9.257e-14	t=12:3.670e-15
+  first certified t = 3 at x = 0.5500 (a = 0.36667, b = 0.86708); bound <= 1/45 for all t in [3,200] at this x: true
