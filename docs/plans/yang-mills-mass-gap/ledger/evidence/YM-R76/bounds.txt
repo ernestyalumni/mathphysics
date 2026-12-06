@@ -1,0 +1,21 @@
+torus 2x2: edges 8 faces 4 cycles 32 sector size 8
+  Tr T^1: degree <= 12, height bound 25^12 (56 bits)
+  Tr T^2: degree <= 24, height bound 25^24 (112 bits)
+  Tr T^4: degree <= 48, height bound 25^48 (223 bits)
+  Tr T^8: degree <= 96, height bound 25^96 (446 bits)
+  plan: 97 points x 9 primes = 873 evaluations, about 9.22e3 modular products each
+  memory per thread about 0.0 MB
+torus 2x3: edges 12 faces 6 cycles 128 sector size 32
+  Tr T^1: degree <= 18, height bound 25^18 (84 bits)
+  Tr T^2: degree <= 36, height bound 25^36 (168 bits)
+  Tr T^4: degree <= 72, height bound 25^72 (335 bits)
+  Tr T^8: degree <= 144, height bound 25^144 (669 bits)
+  plan: 145 points x 12 primes = 1740 evaluations, about 5.49e5 modular products each
+  memory per thread about 0.1 MB
+torus 3x3: edges 18 faces 9 cycles 1024 sector size 256
+  Tr T^1: degree <= 27, height bound 25^27 (126 bits)
+  Tr T^2: degree <= 54, height bound 25^54 (251 bits)
+  Tr T^4: degree <= 108, height bound 25^108 (502 bits)
+  Tr T^8: degree <= 216, height bound 25^216 (1004 bits)
+  plan: 217 points x 18 primes = 3906 evaluations, about 2.71e8 modular products each
+  memory per thread about 8.4 MB

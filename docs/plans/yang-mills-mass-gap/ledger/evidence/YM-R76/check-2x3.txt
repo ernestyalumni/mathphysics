@@ -1,0 +1,4 @@
+check 2x3: jmax 8 primes 1 points z=0..3
+  dual T(1) equals V K V K entrywise in all four sectors, mod each prime: ok
+  dual T(0) equals the projector onto the empty cycle: ok
+  dual and primal sector traces agree: 64 comparisons (4 sectors, j in {1,2,4,8} up to 8, 4 points, 1 primes)

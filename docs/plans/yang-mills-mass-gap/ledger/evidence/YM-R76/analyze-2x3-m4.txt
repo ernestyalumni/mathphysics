@@ -1,0 +1,63 @@
+analyze 2x3 m = 4 (short Tr T^4, double Tr T^8)
+  (0,0): Zs(1) = 2.6280343104e1, Zd(1) = 6.9065642587e2, kappa(1) = 1.125397e-8; origin orders 0 and 0; degrees 72 and 144
+  (1,0): Zs(1) = 9.0030674777e-1, Zd(1) = 8.1055198840e-1, kappa(1) = 3.105044e-7; origin orders 8 and 16; degrees 72 and 144
+  (0,1): Zs(1) = 6.9058829436e-3, Zd(1) = 4.7691209607e-5, kappa(1) = 2.017847e-7; origin orders 12 and 24; degrees 72 and 144
+  (1,1): Zs(1) = 1.6205145840e-3, Zd(1) = 2.6260675127e-6, kappa(1) = 1.574813e-9; origin orders 12 and 24; degrees 72 and 144
+  phys: Zs(1) = 2.7189176249e1, Zd(1) = 6.9146702817e2, kappa(1) = 6.682246e-2; origin orders 0 and 0; degrees 72 and 144
+  phys: coefficients of 2 log Zs - log Zd: [1] 0 [2] 0 [3] 0 [4] 2.010995e-7 [5] -5.720164e-8
+  sectors (1,0) and (0,1) identical: false
+  (0,0): gcd(Zs, Zd) after removing z^0 and z^0: degree 0 mod p = 2305843009213690627 (hence 1 over Q)
+    (0,0) short: degree 72 (+origin 0), Aberth 5000 it (last rel. corr 6.3e-12, max |p/p'| 3.3e-11); min|z| 0.985177; zeros in |z|<1: 2, |z|<2: 24
+      nearest-to-[0,1] #1: z = +0.888902207830 -0.424766918997i, dist 0.424766919, |z| 0.985177
+      nearest-to-[0,1] #2: z = +0.888902207830 +0.424766918997i, dist 0.424766919, |z| 0.985177
+      nearest-to-[0,1] #3: z = +0.915400275039 +0.506265732008i, dist 0.506265732, |z| 1.046070
+      nearest-to-[0,1] #4: z = +0.915400275039 -0.506265732008i, dist 0.506265732, |z| 1.046070
+    (0,0) double: degree 144 (+origin 0), Aberth 5000 it (last rel. corr 3.0e-5, max |p/p'| 6.1e-5); min|z| 0.979537; zeros in |z|<1: 4, |z|<2: 48
+      nearest-to-[0,1] #1: z = +0.886316478702 -0.417055318601i, dist 0.417055319, |z| 0.979537
+      nearest-to-[0,1] #2: z = +0.886316478702 +0.417055318601i, dist 0.417055319, |z| 0.979537
+      nearest-to-[0,1] #3: z = +0.893181382053 -0.437571881991i, dist 0.437571882, |z| 0.994607
+      nearest-to-[0,1] #4: z = +0.893181382053 +0.437571881991i, dist 0.437571882, |z| 0.994607
+  (1,0): gcd(Zs, Zd) after removing z^8 and z^16: degree 0 mod p = 2305843009213690627 (hence 1 over Q)
+    (1,0) short: degree 64 (+origin 8), Aberth 5000 it (last rel. corr 9.1e-12, max |p/p'| 3.7e-11); min|z| 0.586629; zeros in |z|<1: 6, |z|<2: 24
+      nearest-to-[0,1] #1: z = +0.279127008578 +0.515966934620i, dist 0.515966935, |z| 0.586629
+      nearest-to-[0,1] #2: z = +0.279127008578 -0.515966934620i, dist 0.515966935, |z| 0.586629
+      nearest-to-[0,1] #3: z = +0.647750738077 +0.640700752123i, dist 0.640700752, |z| 0.911086
+      nearest-to-[0,1] #4: z = +0.647750738077 -0.640700752123i, dist 0.640700752, |z| 0.911086
+    (1,0) double: degree 128 (+origin 16), Aberth 5000 it (last rel. corr 4.1e-5, max |p/p'| 1.1e-4); min|z| 0.458988; zeros in |z|<1: 12, |z|<2: 48
+      nearest-to-[0,1] #1: z = +0.069941700230 +0.453627365757i, dist 0.453627366, |z| 0.458988
+      nearest-to-[0,1] #2: z = +0.069941700230 -0.453627365757i, dist 0.453627366, |z| 0.458988
+      nearest-to-[0,1] #3: z = +0.426200343729 +0.597820671563i, dist 0.597820672, |z| 0.734191
+      nearest-to-[0,1] #4: z = +0.426200343729 -0.597820671563i, dist 0.597820672, |z| 0.734191
+  (0,1): gcd(Zs, Zd) after removing z^12 and z^24: degree 0 mod p = 2305843009213690627 (hence 1 over Q)
+    (0,1) short: degree 60 (+origin 12), Aberth 5000 it (last rel. corr 1.4e-10, max |p/p'| 3.2e-9); min|z| 0.588577; zeros in |z|<1: 8, |z|<2: 22
+      nearest-to-[0,1] #1: z = +0.359583713319 -0.465964457003i, dist 0.465964457, |z| 0.588577
+      nearest-to-[0,1] #2: z = +0.359583713319 +0.465964457003i, dist 0.465964457, |z| 0.588577
+      nearest-to-[0,1] #3: z = +0.576013190716 -0.572692969457i, dist 0.572692969, |z| 0.812261
+      nearest-to-[0,1] #4: z = +0.576013190716 +0.572692969457i, dist 0.572692969, |z| 0.812261
+    (0,1) double: degree 120 (+origin 24), Aberth 5000 it (last rel. corr 9.0e-3, max |p/p'| 2.2e-1); min|z| 0.498678; zeros in |z|<1: 18, |z|<2: 46
+      nearest-to-[0,1] #1: z = +0.196988581298 -0.458121001938i, dist 0.458121002, |z| 0.498678
+      nearest-to-[0,1] #2: z = +0.196988581298 +0.458121001938i, dist 0.458121002, |z| 0.498678
+      nearest-to-[0,1] #3: z = +0.455140012112 +0.479282647945i, dist 0.479282648, |z| 0.660957
+      nearest-to-[0,1] #4: z = +0.455140012112 -0.479282647946i, dist 0.479282648, |z| 0.660957
+  (1,1): gcd(Zs, Zd) after removing z^12 and z^24: degree 0 mod p = 2305843009213690627 (hence 1 over Q)
+    (1,1) short: degree 60 (+origin 12), Aberth 5000 it (last rel. corr 5.7e-11, max |p/p'| 1.2e-9); min|z| 0.212055; zeros in |z|<1: 16, |z|<2: 26
+      nearest-to-[0,1] #1: z = -0.189654722203 +0.094860236267i, dist 0.212055130, |z| 0.212055
+      nearest-to-[0,1] #2: z = -0.189654722203 -0.094860236267i, dist 0.212055130, |z| 0.212055
+      nearest-to-[0,1] #3: z = -0.070423005698 -0.268467382000i, dist 0.277550239, |z| 0.277550
+      nearest-to-[0,1] #4: z = -0.070423005698 +0.268467382000i, dist 0.277550239, |z| 0.277550
+    (1,1) double: degree 120 (+origin 24), Aberth 5000 it (last rel. corr 7.2e-3, max |p/p'| 1.7e-1); min|z| 0.195991; zeros in |z|<1: 32, |z|<2: 56
+      nearest-to-[0,1] #1: z = -0.093767935198 -0.172104216962i, dist 0.195990528, |z| 0.195991
+      nearest-to-[0,1] #2: z = -0.093767935197 +0.172104216963i, dist 0.195990528, |z| 0.195991
+      nearest-to-[0,1] #3: z = -0.217165897909 +0.051394911354i, dist 0.223164657, |z| 0.223165
+      nearest-to-[0,1] #4: z = -0.217165897981 -0.051394913143i, dist 0.223164657, |z| 0.223165
+  phys: gcd(Zs, Zd) after removing z^0 and z^0: degree 0 mod p = 2305843009213690627 (hence 1 over Q)
+    phys short: degree 72 (+origin 0), Aberth 5000 it (last rel. corr 1.4e-12, max |p/p'| 6.2e-12); min|z| 0.992983; zeros in |z|<1: 2, |z|<2: 28
+      nearest-to-[0,1] #1: z = +0.943998802123 -0.438167396899i, dist 0.438167397, |z| 1.040733
+      nearest-to-[0,1] #2: z = +0.943998802123 +0.438167396899i, dist 0.438167397, |z| 1.040733
+      nearest-to-[0,1] #3: z = +0.881456777027 -0.457219116301i, dist 0.457219116, |z| 0.992983
+      nearest-to-[0,1] #4: z = +0.881456777027 +0.457219116301i, dist 0.457219116, |z| 0.992983
+    phys double: degree 144 (+origin 0), Aberth 5000 it (last rel. corr 2.1e-7, max |p/p'| 1.2e-6); min|z| 0.973638; zeros in |z|<1: 4, |z|<2: 54
+      nearest-to-[0,1] #1: z = +0.899327725040 -0.407671186358i, dist 0.407671186, |z| 0.987414
+      nearest-to-[0,1] #2: z = +0.899327725040 +0.407671186358i, dist 0.407671186, |z| 0.987414
+      nearest-to-[0,1] #3: z = +0.873523421223 +0.430031852872i, dist 0.430031853, |z| 0.973638
+      nearest-to-[0,1] #4: z = +0.873523421223 -0.430031852872i, dist 0.430031853, |z| 0.973638
