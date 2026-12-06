@@ -2,7 +2,7 @@
 
 **Source-claims** for the declaration trace, from direct inspection of `LEAN2` at `c1bb5a5`. **Conjectured** for the proposed rectangular statements and for every estimate that the trace shows to be absent. The quantity is the ordinary periodic Wilson ratio at one bare coupling $\beta$,
 $$\kappa=2\log Z(t;2t,2t,2t)-\log Z(2t;2t,2t,2t),\qquad t=L\cdot\mathrm{den}(N),$$
-and the seed of R56 asks $\kappa\le 1/45$. Write $B_1$ for the short torus $t\times(2t)^3$ and $B_2=(2t)^4$ for its double time cover. Status of this file: first report; the numerical one-step test of the Evidence section E7 is still to be added.
+and the seed of R56 asks $\kappa\le 1/45$. Write $B_1$ for the short torus $t\times(2t)^3$ and $B_2=(2t)^4$ for its double time cover.
 
 ## Result
 
@@ -11,8 +11,9 @@ and the seed of R56 asks $\kappa\le 1/45$. Write $B_1$ for the short torus $t\ti
 3. Exact pushes preserve integrals, so $\kappa$ is unchanged by blocking at every depth. With representations on both boxes, $\kappa=\kappa^{\rm str}_m-D_m$: $D_m$ is a sum of one-step defects of the flat-field normalization, and $\kappa^{\rm str}_m$ is the comparison of the stripped level-$m$ integrals. Blocking moves $\kappa$ between these terms; it cannot make it small.
 4. The only cover comparisons in the source are exact lift identities for local or periodized objects and the F933 period-limit estimates. The latter concern cubic $M$-fold covers, the Gaussian one-step determinant and its second derivatives only. The source excludes the zeroth-order term (the normalization) explicitly and has no estimate on the final integral.
 5. The first declaration needing extension is `Lattice.Site`. The first places where the cube enters the meaning, not only the type, are `Nonwrapping`, `Activities.Valid.moves`, `PathData.inChannels` and `Calendar.Fits.sizeT`. Their rectangular statements are given in E7. Under the time double cover the class of lawful activities is not lift-stable as stated: supports of time extent in $[t/10,t/5)$ change status.
-6. First unavailable estimates. At the first blocking step: a cover bound $|\delta_k|\le C\,|\Lambda^{B_1}_k|\,e^{-c\,t_k}$ for the one-step normalization defect, with $t_k=L\,\mathrm{den}(k)$. At the end: $\kappa^{\rm str}_0\le 1/45+D_0$ for the stripped level-0 integrals on $L\times(2L)^3$ and $(2L)^4$ at coupling $\bar\beta$. The second estimate is the seed itself up to the exponentially small $D_0$. It fails in any regime where the box Hamiltonian at scale $L$ has a state with $L\,\Delta E<3.79$.
+6. First unavailable estimates. At the first blocking step: an absolute cover bound for the one-step normalization defect $\delta_k$, decaying exponentially in the short side $t_k=L\,\mathrm{den}(k)$ measured in level-$k$ units, at a rate set by the conditional mass of the step. At the end: $\kappa^{\rm str}_0\le 1/45+D_0$ for the stripped level-0 integrals on $L\times(2L)^3$ and $(2L)^4$ at coupling $\bar\beta$. The second estimate is the seed itself up to the exponentially small $D_0$. It fails in any regime where the box Hamiltonian at scale $L$ has a state with $L\,\Delta E<3.79$.
 7. No proof at any blocking depth $0\le m\le N$. The calendar's feasibility conditions end at level 0, and the source has no estimate at physical scales beyond the unit scale.
+8. A single Gaussian blocking step was tested on the rectangular pair in four dimensions (scalar field, block 3, Bloch decomposition checked against dense Cholesky and the transfer matrix to $10^{-11}$). The defect $\delta$ is of order one when the short side is one or two blocks. It then decays exponentially, at about $0.2$, $0.9$ and $2.6$ per coarse unit for kernel stiffness $a=1,9,81$. Throughout, $\kappa^{\rm str}=\kappa+\delta$ while $\kappa$ stays at its continuum value. That value reaches $1/45$ only at $mL=6.99$.
 
 ## Labels
 
@@ -21,6 +22,7 @@ and the seed of R56 asks $\kappa\le 1/45$. Write $B_1$ for the short torus $t\ti
 - 5: **source-claims** for the locations; **conjectured** for the proposed statements.
 - 6: **conjectured** for the scaling of $\delta_k$; **conjectured** (paper inequality) for the bound $\kappa\ge\log(1+\sum_{n\ge1}(\lambda_n/\lambda_0)^t)$ and its consequence.
 - 7: **source-claims** for the absence of estimates; the verdict is a reading, not a theorem.
+- 8: **reproduced** (three independent computations agree; the fine $\kappa$ converges to the closed continuum formula). It is a model of one step, not a statement about the Wilson family.
 
 ## Evidence
 
@@ -133,21 +135,36 @@ To compare two boxes the history needs a new clause in `Selected`, for a rectang
 
 One blocking step, analytically. `push_integral` needs only Fubini and `IsKernel.total`, so it holds for `RStepData` verbatim. The lift lemmas `traveller`, `expansion`, `quadratic_price`, `unc` and `revenue` use only `Window.rooted` and `Window.fold`, so they hold for the rectangular window $x\mapsto(x_0\bmod t,x_1,x_2,x_3)$ with $M=2$. Away from frame-tag ties the kernel density is a product of local factors, so $\tilde K(\mathrm{lift}\,U,\mathrm{lift}\,V)=K(U,V)^2$ there. These identities hold only on lifted configurations. The cover integral runs over all of $\mathrm{Config}(B_2)$, and its comparison is $\delta_k$.
 
-One blocking step, numerically: **pending** (Gaussian one-step model on $B_1,B_2$ in four dimensions; it measures $\delta$ against the short side and checks $\kappa^{\rm str}=\kappa+D$).
+One blocking step, numerically. The model is a real scalar field with action $\tfrac12\phi(-\Delta+\mu^2)\phi$ on the fine boxes $3T\times(6T)^3$ and $(6T)^4$. The step is a mass-preserving Gaussian kernel $K(\phi,\psi)=(a/2\pi)^{n_c/2}e^{-\frac a2|\psi-C\phi|^2}$, where $C$ averages over $3^4$ sites; it is the analogue of the `noise` factor of `Block.lean:63–67`. The coarse boxes are $T\times(2T)^3$ and $(2T)^4$, and $\mu=mL/(3T)$ keeps $mL$ fixed. With $M=A+aC^{\mathsf T}C$ and $H=a-a^2CM^{-1}C^{\mathsf T}$, the three quantities of E3 are
+$$\kappa=-\log\det A_1+\tfrac12\log\det A_2,\quad \delta=\log\det M_1-\tfrac12\log\det M_2,\quad \kappa^{\rm str}=-\log\det H_1+\tfrac12\log\det H_2 .$$
+Method 1 uses Bloch decomposition over coarse momenta and the matrix determinant lemma (rank one per momentum). It also splits the cover's time momenta into periodic and antiperiodic ones, so $\delta$ is computed without cancellation of large sums. Method 2 is the fine transfer matrix, $\kappa=\sum_{\mathbf k}[-2\log(1-e^{-t\omega})+\log(1-e^{-2t\omega})]$ with $\cosh\omega=1+\tfrac12(\hat{\mathbf k}^2+\mu^2)$. Method 3 is dense Cholesky for $d=2$ ($T\le4$), $d=3$ ($T\le2$) and $d=4$ ($T=1$, 1296 fine sites). The three agree to $7\times10^{-12}$ absolute or better, and the dense values satisfy $|\kappa^{\rm str}-\delta-\kappa|\le10^{-11}$. Selected four-dimensional values ($a=1$):
+
+| $mL$ | $T$ | $\kappa$ | $\delta$ | $\kappa^{\rm str}$ | continuum $\kappa$ |
+|---|---|---|---|---|---|
+| 1 | 1 | 2.770 | −2.712 | 0.058 | 1.626 |
+| 1 | 4 | 1.671 | −1.108 | 0.563 | |
+| 1 | 8 | 1.637 | −0.509 | 1.129 | |
+| 4 | 1 | 0.811 | −0.807 | 0.0045 | 0.227 |
+| 4 | 8 | 0.232 | −0.127 | 0.105 | |
+| 8 | 8 | 0.0104 | −0.0071 | 0.0033 | 0.0096 |
+
+The local decay rate $\log(\delta(T)/\delta(T+1))$ for $mL=1$ is about $0.2$ at $a=1$ ($T\le10$), $0.75$–$0.9$ at $a=9$, and $2.3$–$2.8$ at $a=81$. At $a=729$, $\delta$ alternates in sign while its modulus falls by a factor of about four per coarse unit. Values below $10^{-9}$ are at the rounding level. The continuum $\kappa$ equals $1/45$ at $mL^*=5.16$, $5.99$ and $6.99$ for $d=2,3,4$. The test confirms E3 numerically. Blocking moves $\kappa$ into $\delta$ when the short side is about one block, and into $\kappa^{\rm str}$ when it is many blocks; the total stays fixed by the infrared spectrum at scale $L$. It also shows that $\delta$ is not small when the short side is a few blocks. A cover bound for the normalization therefore needs $t_k$ large compared with the inverse conditional mass of the step.
+
+Commands: `cargo build --release --offline` in the crate, then `ym-r68-blockstep all` (about 20 s, one thread, desktop CPU, build output outside the repository). [Source](../ledger/evidence/YM-R68/blockstep/src/main.rs) · [Output](../ledger/evidence/YM-R68/blockstep-output.txt).
 
 ### E8. First unavailable estimates and their scaling
 
-(a) *First step, normalization.* Needed: $|\delta_k|\le C\,|\Lambda^{B_1}_k|\,e^{-c\,t_k}$, with $t_k=L\,\mathrm{den}(k)$ the short side in level-$k$ units. The rate $c$ is set by the mass of the conditional fluctuation field at the coarse scale. The sum is dominated by $k=0$: $|D_0|\lesssim 8L^4e^{-cL}$. The source proves the analogue for the second derivative under cubic covers only (E6).
+(a) *First step, normalization.* Needed: an absolute bound $|\delta_k|\le C_k\,e^{-c\,t_k}$, with $t_k=L\,\mathrm{den}(k)$ the short side in level-$k$ units, $C_k$ at most polynomial in $|\Lambda^{B_1}_k|$, and $c$ the conditional mass of the step in coarse units. The model of E7 has exactly this form, with $c$ growing with the kernel stiffness. In the source the stiffness is $\beta\cdot$`penalty` (`Block.lean:48`), large at weak coupling. Since $t_k\ge L\ge100(\mathrm{coverSize}\,0+1)$ on the short box, the sum $D_0=\sum_k\delta_k$ would be dominated by $k=0$ and be negligible. The source proves the analogue for the second derivative under cubic covers only (E6). The zeroth-order version, with masks and the forced gas included, is the first estimate missing in a blocking proof.
 
 (b) *Final integral.* Needed: $\kappa^{\rm str}_0\le 1/45+D_0$, i.e. the comparison of the stripped level-0 integrals on $L\times(2L)^3$ and $(2L)^4$ at coupling $\bar\beta$. By E3 this equals $\kappa+D_0$, so it is the seed itself up to (a). The source has no estimate of this kind. Its estimates are all stated under `smallField` at couplings $\hat\beta_m\ge\bar\beta$, and level 0 is the last level.
 
-(c) *Why (b) is not a weak-coupling estimate.* Let $T\ge0$ be the transfer operator on the spatial $(2t)^3$ box with eigenvalues $\lambda_0\ge\lambda_1\ge\cdots$. Put $r_n=(\lambda_n/\lambda_0)^t$, $a=\sum_{n\ge1}r_n$ and $b=\sum_{n\ge1}r_n^2\le a$. Then
-$$\kappa=2\log(1+a)-\log(1+b)\ \ge\ \log(1+a).$$
-The seed therefore forces $a\le e^{1/45}-1=0.02247$. In physical units every excited state must satisfy $L\,\Delta E\ge 3.79$, and the Boltzmann weights must sum, with multiplicity, to below $0.0225$. At weak coupling on the scale $L$ the free spectrum violates this. There are $78$ two-gluon color-singlet modes with $L\Delta E=2\pi$, which give $a\approx0.15$ (heuristic count), and the zero-momentum sector lies lower. R51 gives a paper proof of $\kappa>1/45$ for the Wilson action whenever $n^2e_\beta\le1/64$. Hence (b) requires the level-0 theory to be gapped at scale $L$ in absolute terms. That is infrared input beyond the unit scale, where the calendar stops (`Fits.smallField`, `delayed`, `sizeT` are stated only for $m\in\mathbb N$).
+(c) *Why (b) is not a weak-coupling estimate.* For $\beta\ge0$ let $\mathcal T\ge0$ be the transfer operator on the spatial $(2t)^3$ box, restricted to gauge-invariant states, with eigenvalues $\lambda_0\ge\lambda_1\ge\cdots$. Then $Z(B_1)=\mathrm{Tr}\,\mathcal T^t$ and $Z(B_2)=\mathrm{Tr}\,\mathcal T^{2t}$. Put $r_n=(\lambda_n/\lambda_0)^t$, $\sigma_1=\sum_{n\ge1}r_n$ and $\sigma_2=\sum_{n\ge1}r_n^2\le\sigma_1$. Then
+$$\kappa=2\log(1+\sigma_1)-\log(1+\sigma_2)\ \ge\ \log(1+\sigma_1).$$
+The seed therefore forces $\sigma_1\le e^{1/45}-1=0.02247$. In physical units every excited state must satisfy $L\,\Delta E\ge 3.79$, and the Boltzmann weights must sum, with multiplicity, to below $0.0225$. At weak coupling on the scale $L$ the free spectrum violates this. There are $78$ two-gluon color-singlet modes with $L\Delta E=2\pi$, which give $\sigma_1\approx0.15$ (heuristic count), and the zero-momentum sector lies lower. R51 gives a paper proof of $\kappa>1/45$ for the Wilson action whenever $n^2e_\beta\le1/64$. Hence (b) requires the level-0 theory to be gapped at scale $L$ in absolute terms. That is infrared input beyond the unit scale, where the calendar stops (`Fits.smallField`, `delayed`, `sizeT` are stated only for $m\in\mathbb N$).
 
 ## Not done / not checked
 
-- The numerical one-step test of E7 (next commit).
+- The one-step model of E7 is Gaussian and scalar. It has no gauge zero modes, masks, flags or forced gas, and it uses a Gaussian kernel instead of the frame and predictor kernel of `Block.lean`.
 - No Lean check: the rectangular statements of E7 are proposals on paper. The lift lemmas were read, not recompiled for a rectangular window.
 - The internal F933 hypotheses (`Sealed`, `Shelter`, `Reserved` at the actual runs) were not traced to their producers. Whether their constants are uniform in the depth was not checked.
 - Callers of the F933 results inside `PhysicalNext/RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP` and `MergeProof` were located but not read.
@@ -161,4 +178,4 @@ The seed therefore forces $a\le e^{1/45}-1=0.02247$. In physical units every exc
 
 ## Resume here
 
-Done: trace (E2), invariance and splitting (E3), source cover theorems (E6), rectangular statements (E7), estimates (E8). Next: a Rust Gaussian one-step model in four dimensions, crate under `ledger/evidence/YM-R68/`. It computes $\kappa$, $\delta$ and $\kappa^{\rm str}$ in closed form by Bloch decomposition and the Sherman–Morrison identity, with a brute-force dense check on small boxes.
+Done: trace (E2), invariance and splitting (E3), source cover theorems (E6), rectangular statements and the one-step test (E7), estimates (E8). Next, if the strategist wants the blocking route kept alive: prove E8(a) for the Gaussian part of one actual step at zeroth order by `Shingle.deficit` applied to $\log M$ under a rectangular window. Then read the F933 producers (`Sealed`, `Shelter`) to see whether their decay constants are uniform in depth.
