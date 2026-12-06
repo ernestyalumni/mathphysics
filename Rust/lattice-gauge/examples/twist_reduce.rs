@@ -2,7 +2,7 @@
 //!
 //! Usage: twist_reduce nodes
 //!        twist_reduce jobs <cells, e.g. B4,C4> <axes, e.g. 0> <first replica> <replicas>
-//!        twist_reduce report <folder> [<label> <beta> <size>]
+//!        twist_reduce report <folder> [<label> <beta> <size> <runs per node>]
 //!
 //! The ratio r = Z(twisted)/Z(untwisted) is obtained from log r = -beta int_{-1}^{1} <X>_z dz, where
 //! X is the sum of a0 over the twist stacks and z their coupling sign (see `twist_node`). The integral
@@ -135,7 +135,9 @@ fn dual_weight(x: f64) -> Option<f64> {
     Some(total)
 }
 
-fn report_label(folder: &Path, label: &str, beta: f64, size: Option<f64>, axes_count: usize) -> Option<f64> {
+/// `expected` is the registered number of complete runs per node. A label that has another number at
+/// some node is printed with a warning and returns no ratio, so that it cannot enter a combined bound.
+fn report_label(folder: &Path, label: &str, beta: f64, size: Option<f64>, axes_count: usize, expected: usize) -> Option<f64> {
     let rule = gauss_legendre(NODES);
     let mut rows = Vec::new();
     for node in 0..NODES {
@@ -151,6 +153,12 @@ fn report_label(folder: &Path, label: &str, beta: f64, size: Option<f64>, axes_c
         rows.push((runs.len(), plain.iter().map(Vec::len).sum::<usize>(), summary(&plain), summary(&integrated)));
     }
     println!("\n{label}: beta={beta:.4} nodes={NODES}");
+    let fewest = rows.iter().map(|row| row.0).min().unwrap();
+    let most = rows.iter().map(|row| row.0).max().unwrap();
+    let complete = fewest == expected && most == expected;
+    if !complete {
+        println!("  PARTIAL, NOT A REGISTERED READING: the nodes have between {fewest} and {most} complete runs; {expected} are registered");
+    }
     println!("   k        z        w  runs blocks        plain        se   tau   integrated        se   tau");
     for (node, (runs, blocks, p, i)) in rows.iter().enumerate() {
         println!(
@@ -192,7 +200,7 @@ fn report_label(folder: &Path, label: &str, beta: f64, size: Option<f64>, axes_c
             }
         }
     }
-    result
+    if complete { result } else { None }
 }
 
 fn main() {
@@ -223,7 +231,7 @@ fn main() {
             println!("necessary for a short-side cost of at most 1/45: (1 + r^2)/2 >= exp(-1/45) for every twist, that is 1 - r <= {threshold:.5};");
             println!("with the three ratios r1, r2, r3 of one, two and three twisted planes: (1 + 3 r1^2 + 3 r2^2 + r3^2)/8 >= exp(-1/45) = {:.5}", (-1.0f64 / 45.0).exp());
             for (name, _, beta, x) in CELLS {
-                let ratios: Vec<Option<f64>> = AXES.iter().map(|axes| report_label(folder, &format!("{name}-a{axes}"), beta, Some(x), axes.len())).collect();
+                let ratios: Vec<Option<f64>> = AXES.iter().map(|axes| report_label(folder, &format!("{name}-a{axes}"), beta, Some(x), axes.len(), if name == "F6" { 8 } else { 2 })).collect();
                 if let [Some(r1), Some(r2), Some(r3)] = ratios[..] {
                     let sum = (1.0 + 3.0 * r1 * r1 + 3.0 * r2 * r2 + r3 * r3) / 8.0;
                     println!("{name}: sum of squared sector weights = {sum:.5}; lower bound for the cost = {:.5}; w_0 = {:.5}", -sum.ln(), (1.0 + 3.0 * r1 + 3.0 * r2 + r3) / 8.0);
@@ -232,8 +240,9 @@ fn main() {
                 }
             }
         }
-        Some("report") if args.len() == 6 => {
-            report_label(Path::new(&args[2]), &args[3], args[4].parse().unwrap(), args[5].parse().ok(), 1);
+        Some("report") if args.len() == 7 => {
+            let axes_count = args[3].rsplit("-a").next().map(str::len).unwrap_or(1);
+            report_label(Path::new(&args[2]), &args[3], args[4].parse().unwrap(), args[5].parse().ok(), axes_count, args[6].parse().unwrap());
         }
         Some("scalar") if args.len() == 3 => {
             // Model of the addendum: the winding line of the short direction as a free real scalar field of
@@ -275,7 +284,7 @@ fn main() {
             println!("  sum of squared sector weights = {weights:.5}; lower bound for the cost = {:.5}", -weights.ln());
         }
         _ => {
-            eprintln!("usage: twist_reduce nodes | jobs <cells> <axes> <first replica> <replicas> | report <folder> [<label> <beta> <size>] | scalar <size>");
+            eprintln!("usage: twist_reduce nodes | jobs <cells> <axes> <first replica> <replicas> | report <folder> [<label> <beta> <size> <runs per node>] | scalar <size>");
             std::process::exit(2);
         }
     }

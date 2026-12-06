@@ -94,3 +94,11 @@ Written before any configuration of the cell below exists.
 11. $1-r_1$ at F6 exceeds the one-state value 0.0025 by more than two standard errors.
 
 Not predicted: on which side of the necessary bound 0.02222 the value lies. The model value is at the bound, so this cell is not expected to decide it; it tests the model at the size where the model places the bound.
+
+## Record after the review (December 6, 2026)
+
+Nothing above is altered. For the record:
+
+- The heading of the first addendum gives 21:38 UTC; its commit is at 21:37:25 UTC. The heading of the second addendum gives 23:32 UTC; its commit is at 23:31:24 UTC, and the first run of F6 started at 23:31:39 UTC.
+- "Identical byte for byte" in the first registration means: identical apart from the line that records the elapsed time.
+- The runs of F6 were stopped at 23:42 UTC December 5, before any of their files was read, after the cross-family review questioned the quadrature on the finer lattice. An exploratory pilot at C6 (twelve GPU runs at $\lvert z\rvert\le0.2$, reported in the note) showed the even part to be flat below the innermost node. F6 was restarted unchanged at 00:44 UTC December 6, with the registered nodes, seeds and run lengths. The six interrupted partial files are not used.
