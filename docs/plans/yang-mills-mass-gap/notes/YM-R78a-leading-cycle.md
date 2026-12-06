@@ -53,6 +53,8 @@ Here C runs over elementary unoriented square cycles. For distinct C and p, each
 
 It is strictly positive at positive electric coupling. The same expression has value zero at λ=0. The absolute value of the per-cycle bracket is at most exp(|λ|)−exp(−|λ|), since both expectations of the single-face exponential use probability measures. Hence the magnitude of this next coefficient is at most m exp(|λ|) times the leading coefficient. Along L=2m, λ=β=O(log m), both coefficients decay with a polynomial prefactor times exp(−c m/log m). The cancellation of the remote plaquettes is essential for the stated local formula. No uniform summation in the Taylor degree is being used.
 
+The ratio of this coefficient to the leading one is m times a positive weighted average of the single-plaquette character sums. For λ>0 every term in that average is at least 6 I₃(λ)/λ, coming from j=1. Thus even at fixed positive magnetic coupling, a bound of the next coefficient by a fixed multiple of its predecessor fails as m increases. This observation concerns two neighboring coefficients. It does not determine the radius of the full germ.
+
 Run `python3 -B cycle_magnetic.py` alongside the other checks for rational enclosures of the coefficient and a direct shared-edge check in the permutation group on three letters. At β=λ=1, m=2, L=5 the degree-nine coefficient is 0.002210399703907772 to the precision shown.
 
 ## Finite checks and interpretation
