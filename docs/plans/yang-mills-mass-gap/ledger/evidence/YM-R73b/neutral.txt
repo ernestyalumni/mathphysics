@@ -1,0 +1,9 @@
+Z2 2x2 torus, u=1/2 v=2/3 w=2. Four 8x8 polynomial blocks agree in link-orbit and electric-cycle bases at 13 points (degree <=12).
+Neutral short (2 slabs) and double (4 slabs): degrees 24 48, gcd degree 0 over Q.
+center 0/1 radius 1/1: neutral short 2, double 4
+center 3/4 radius 2/4: neutral short 0, double 0
+center 15/20 radius 12/20: neutral short 0, double 2
+center 6/8 radius 5/8: neutral short 2, double 2
+physical neutral exp(kappa): strictly between 1 and 1 + 13/1000000
+radius 1/1000000 at (721107+567139i)/1000000: neutral double 1, neutral short 0, full double 0.
+radius 1/1000000 at (716467+567534i)/1000000: full double 1, full short 0, each individual sector double 0.

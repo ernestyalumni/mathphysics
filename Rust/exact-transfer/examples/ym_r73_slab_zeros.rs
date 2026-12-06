@@ -15,6 +15,9 @@
 //! Numbers marked "~" come from a floating-point Aberth iteration and only locate roots.
 //! Statements marked "certified" are exact Schur-Cohn counts of zeros in |z| < r at rational r
 //! (a completed count also excludes zeros on |z| = r).
+#[path = "support/ym_r73b_neutral.rs"]
+mod neutral;
+
 use std::env;
 use std::f64::consts::PI;
 
@@ -1522,6 +1525,7 @@ fn main() {
         "second-s3" => second_s3(),
         "witness" => witness(),
         "check" => check_counts(),
+        "neutral" => neutral::run(),
         "square" => square(),
         "strips" => strips(),
         "torus" => torus_mode(),
