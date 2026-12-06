@@ -92,3 +92,7 @@ The [review](YM-N09-codex-review.md) replayed all ten reductions line for line, 
 - **Lean wrapper (finding 16).** `check.sh` now propagates the status of Lean, requires nine axiom reports, refuses an output folder that already holds a result, and reuses the Walsh object only against a recorded checksum of its source.
 
 **The cell F6.** After reading finding 7 the author stopped the runs of the second addendum eleven minutes after their start, before any file was read, in order to redesign the quadrature. The pilot then showed that the registered rule is adequate, and the cell was restarted unchanged, with the same seeds, at 00:44 UTC December 6. The six interrupted partial files are not used.
+
+## D6, read December 6, 04:47 UTC
+
+The cell D6 ($n=6$, $\beta=2.3898$, $x=1.65$, one plane) is complete: 24 runs, four on the Mac mini (arm64) and ten each on the desktop and laptop CPUs, as recorded above ([report](../ledger/evidence/YM-N09/report-d6.txt)). Primary estimator: $1-r_1=0.158(13)$; plain estimator $0.159(14)$ (prediction 1 holds). The second half of prediction 7 holds: the registered window is $[0.108,0.181]$ around the model value 0.1446. Against D4 at the coarser spacing, $0.151(8)$, the ratio is 1.04. The one-ratio necessary condition is violated (lower bound for the cost 0.157). With D6, every registered prediction of the first registration and its first addendum has been read; all hold except the second half of prediction 2.
