@@ -1,0 +1,70 @@
+== Certified corridors on the pinned S3 example (m = 5); marks sup norms c=1: ["5/4", "5/4", "694/243", "5/8", "5/8", "18167/3042", "5/4", "5/4", "694/243", "5/8", "5/8", "18167/3042", "5/4", "5/4", "694/243"]
+   marks sup norms c=3/2: ["5/4", "5/4", "1561/2187", "5/8", "5/8", "43769/41067", "5/4", "5/4", "1561/2187", "5/8", "5/8", "43769/41067", "5/4", "5/4", "1561/2187"]
+c=1 D(1/2, 33/64), margin 0.0156: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 2112/2113 ~0.999527, rho^m ~9.976359e-1; A_+ <= 0.004274 (points ~0.004231); A_- <= 0.001871 (points ~0.001851); 95010 arcs, 37.4 s
+    oracle bounds: kappa <= 4.264646e-3 (strip), 4.268518e-3 (one-sided), 4.268518e-3 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~1.08; strip vs 1/45: below
+    a priori bound on this disk: K_s = 14.8772 (rhat = 65/64), best r ~0.9995: kappa <= 1.2574e5 (3.20e7 x kappa)
+c=1 D(9/20, 173/256), margin 0.1258: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 1107200/1153729 ~0.959671, rho^m ~8.139755e-1; A_+ <= 0.006913 (points ~0.006844); A_- <= 0.003994 (points ~0.003954); 59429 arcs, 25.9 s
+    oracle bounds: kappa <= 5.823423e-3 (strip), 6.203784e-3 (one-sided), 6.203787e-3 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~1.48; strip vs 1/45: below
+    a priori bound on this disk: K_s = 15.8064 (rhat = 1441/1280), best r ~0.9597: kappa <= 1.5365e3 (3.91e5 x kappa)
+c=1 D(1/2, 5/8), margin 0.1250: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 40/41 ~0.975610, rho^m ~8.838543e-1; A_+ <= 0.006890 (points ~0.006822); A_- <= 0.003529 (points ~0.003494); 62846 arcs, 24.4 s
+    oracle bounds: kappa <= 6.198207e-3 (strip), 6.465614e-3 (one-sided), 6.465616e-3 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~1.58; strip vs 1/45: below
+    a priori bound on this disk: K_s = 15.8000 (rhat = 9/8), best r ~0.9756: kappa <= 2.5602e3 (6.51e5 x kappa)
+c=1 D(1/2, 3/4), margin 0.2500: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 12/13 ~0.923077, rho^m ~6.701769e-1; A_+ <= 0.011213 (points ~0.011102); A_- <= 0.006546 (points ~0.006481); 38130 arcs, 14.5 s
+    oracle bounds: kappa <= 7.896088e-3 (strip), 8.998397e-3 (one-sided), 8.998419e-3 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~2.01; strip vs 1/45: below
+    a priori bound on this disk: K_s = 16.7856 (rhat = 5/4), best r ~0.9231: kappa <= 8.3944e2 (2.13e5 x kappa)
+c=1 D(1/2, 7/8), margin 0.3750: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 56/65 ~0.861538, rho^m ~4.746499e-1; A_+ <= 0.345579 (points ~0.342184); A_- <= 0.699289 (points ~0.692483); 648 arcs, 0.3 s
+    oracle bounds: kappa <= 2.118766e-1 (strip), 2.224654e-1 (one-sided), 2.235248e-1 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~53.85; strip vs 1/45: above
+    a priori bound on this disk: K_s = 17.7071 (rhat = 11/8), best r ~0.8616: kappa <= 4.7619e2 (1.21e5 x kappa)
+c=1 D(3/4, 9/8), margin 0.3750: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 24/31 ~0.774194, rho^m ~2.781299e-1; A_+ <= 0.349220 (points ~0.345781); A_- <= 0.699269 (points ~0.692483); 662 arcs, 0.3 s
+    oracle bounds: kappa <= 1.390103e-1 (strip), 1.519854e-1 (one-sided), 1.533418e-1 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~35.33; strip vs 1/45: above
+    a priori bound on this disk: K_s = 20.8951 (rhat = 15/8), best r ~0.7742: kappa <= 3.2837e2 (8.35e4 x kappa)
+c=1 D(1, 43/32), margin 0.3438: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 32/43 ~0.744186, rho^m ~2.282483e-1; A_+ <= 0.167379 (points ~0.165726); A_- <= 0.109463 (points ~0.108382); 3221 arcs, 1.2 s
+    oracle bounds: kappa <= 4.038062e-2 (strip), 6.220904e-2 (one-sided), 6.235747e-2 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~10.26; strip vs 1/45: above
+    a priori bound on this disk: K_s = 23.3568 (rhat = 75/32), best r ~0.7442: kappa <= 3.1851e2 (8.10e4 x kappa)
+c=1 D(3/2, 59/32), margin 0.3438: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 1888/2713 ~0.695909, rho^m ~1.632153e-1; A_+ <= 0.552312 (points ~0.546848); A_- <= 0.496734 (points ~0.491843); 1148 arcs, 0.5 s
+    oracle bounds: kappa <= 1.091370e-1 (strip), 1.549940e-1 (one-sided), 1.598336e-1 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~27.74; strip vs 1/45: above
+    a priori bound on this disk: K_s = 27.5353 (rhat = 107/32), best r ~0.7926: kappa <= 2.9146e2 (7.41e4 x kappa)
+c=3/2 D(1/2, 33/64), margin 0.0156: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 2112/2113 ~0.999527, rho^m ~9.976359e-1; A_+ <= 0.004320 (points ~0.004277); A_- <= 0.002099 (points ~0.002078); 22247 arcs, 9.1 s
+    oracle bounds: kappa <= 4.311386e-3 (strip), 4.314845e-3 (one-sided), 4.314845e-3 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~1.10; strip vs 1/45: below
+    a priori bound on this disk: K_s = 9.9861 (rhat = 65/64), best r ~0.9995: kappa <= 8.4403e4 (2.15e7 x kappa)
+c=3/2 D(1/2, 3/4), margin 0.2500: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 12/13 ~0.923077, rho^m ~6.701769e-1; A_+ <= 0.012939 (points ~0.012812); A_- <= 0.009044 (points ~0.008954); 9225 arcs, 3.4 s
+    oracle bounds: kappa <= 9.355683e-3 (strip), 1.038410e-2 (one-sided), 1.038414e-2 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~2.38; strip vs 1/45: below
+    a priori bound on this disk: K_s = 11.5620 (rhat = 5/4), best r ~0.9231: kappa <= 5.7821e2 (1.47e5 x kappa)
+c=3/2 D(1/5, 269/256), margin 0.2508: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 1721600/2071169 ~0.831221, rho^m ~3.968109e-1; A_+ <= 0.013409 (points ~0.013276); A_- <= 0.014124 (points ~0.013984); 9698 arcs, 4.0 s
+    oracle bounds: kappa <= 6.520431e-3 (strip), 7.618577e-3 (one-sided), 7.618648e-3 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~1.66; strip vs 1/45: below
+    a priori bound on this disk: K_s = 11.5670 (rhat = 1601/1280), best r ~0.8313: kappa <= 2.5103e2 (6.38e4 x kappa)
+c=3/2 D(2/5, 283/256), margin 0.5055: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 1811200/2395441 ~0.756103, rho^m ~2.471182e-1; A_+ <= 0.036884 (points ~0.036519); A_- <= 0.035706 (points ~0.035353); 4857 arcs, 2.1 s
+    oracle bounds: kappa <= 1.126026e-2 (strip), 1.461715e-2 (one-sided), 1.461876e-2 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~2.86; strip vs 1/45: below
+    a priori bound on this disk: K_s = 13.1069 (rhat = 1927/1280), best r ~0.7562: kappa <= 1.8875e2 (4.80e4 x kappa)
+c=3/2 D(1/2, 5/4), margin 0.7500: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 20/29 ~0.689655, rho^m ~1.560127e-1; A_+ <= 0.172042 (points ~0.170357); A_- <= 0.080247 (points ~0.079452); 2541 arcs, 1.0 s
+    oracle bounds: kappa <= 2.286200e-2 (strip), 4.643671e-2 (one-sided), 4.658130e-2 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~5.81; strip vs 1/45: above
+    a priori bound on this disk: K_s = 14.4481 (rhat = 7/4), best r ~0.7957: kappa <= 1.4711e2 (3.74e4 x kappa)
+c=3/2 D(1/2, 21/16), margin 0.8125: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 336/505 ~0.665347, rho^m ~1.303886e-1; A_+ <= 0.389970 (points ~0.386125); A_- <= 0.108022 (points ~0.106964); 1389 arcs, 0.6 s
+    oracle bounds: kappa <= 2.889327e-2 (strip), 8.996495e-2 (one-sided), 9.151411e-2 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~7.34; strip vs 1/45: above
+    a priori bound on this disk: K_s = 14.7722 (rhat = 29/16), best r ~0.8044: kappa <= 1.2818e2 (3.26e4 x kappa)
+c=3/2 D(0, 3/2), margin 0.5000: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 2/3 ~0.666667, rho^m ~1.316872e-1; A_+ <= 0.540395 (points ~0.535175); A_- <= 0.302779 (points ~0.299817); 640 arcs, 0.2 s
+    oracle bounds: kappa <= 6.733679e-2 (strip), 1.257647e-1 (one-sided), 1.299000e-1 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~17.12; strip vs 1/45: above
+    a priori bound on this disk: K_s = 13.0755 (rhat = 3/2), best r ~0.8040: kappa <= 1.1449e2 (2.91e4 x kappa)
+c=3/2 D(1/4, 11/8), margin 0.6250: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 88/133 ~0.661654, rho^m ~1.268105e-1; A_+ <= 0.369349 (points ~0.365817); A_- <= 0.161734 (points ~0.160145); 900 arcs, 0.4 s
+    oracle bounds: kappa <= 3.764762e-2 (strip), 8.313260e-2 (one-sided), 8.443067e-2 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~9.57; strip vs 1/45: above
+    a priori bound on this disk: K_s = 13.7777 (rhat = 13/8), best r ~0.8054: kappa <= 1.1655e2 (2.96e4 x kappa)
+c=3/2 D(1, 5/4), margin 0.2500: zeros of Z_s, Z_d in the closed disk: Some(0), Some(0)
+    rho = 4/5 ~0.800000, rho^m ~3.276800e-1; A_+ <= 0.180638 (points ~0.178851); A_- <= 0.172652 (points ~0.170943); 2026 arcs, 0.7 s
+    oracle bounds: kappa <= 7.195915e-2 (strip), 8.916533e-2 (one-sided), 8.934991e-2 (ratio form); exact kappa = 3.934237e-3; strip/kappa ~18.29; strip vs 1/45: above
+    a priori bound on this disk: K_s = 16.8618 (rhat = 9/4), best r ~0.8001: kappa <= 3.0354e2 (7.72e4 x kappa)

@@ -2,7 +2,7 @@
 //!
 //! From Rust/exact-transfer:
 //!     cargo run --release --offline --example ym_r74_segment_corridor -- <mode>
-//! Modes: check, roots, scan, certify, family.
+//! Modes: check, illustration, probe, roots, scan, certify, crosscheck, family.
 //!
 //! Model: the S3 two-holonomy model of YM-R71 on the one-plaquette torus, marked as in YM-R73
 //! (`ym_r73_slab_zeros.rs`, whose S3 slab kernel is reproduced here with one extra scalar `c`
@@ -18,11 +18,15 @@
 //!     kappa = H(1) <= (2W/pi) arctan( s sin b / (1 - s cos b) ),  W = A_+ + A_-,  b = pi A_- / W,
 //! and the one-sided form kappa <= 2 A_+ s / (1 + s).
 //!
+//! A priori form (Borel-Caratheodory): with K = sum over the marks of the short circle of
+//! ln(1 + Rhat sup|f_i|), Rhat = sup |z| on the corridor, and q < r < 1,
+//!     kappa <= (4 A(r)/pi) arctan((q/r)^m),   A(r) = 2K (1+r)/(1-r).
+//!
 //! "certified" below means: zero-freeness of the closed disk by an exact Schur-Cohn count after an
-//! exact Taylor shift, and A_+- by exact complex-rational evaluation at rational points of the
-//! circle with a second-order Taylor remainder on every arc. Logarithms and arctangents of the
-//! resulting exact rational bounds are taken in double precision with an added margin 1e-9.
-//! Numbers marked "~" are floating-point guidance.
+//! exact Taylor shift, and A_+- by exact evaluation at rational points of the circle, where the full
+//! exact Taylor expansion of each polynomial at each point (Gaussian integers) bounds the variation
+//! on every arc. Logarithms and arctangents of the resulting exact rational bounds are taken in
+//! double precision with an added margin 1e-9. Numbers marked "~" are floating-point guidance.
 use std::collections::HashMap;
 use std::env;
 use std::f64::consts::PI;
@@ -888,6 +892,15 @@ fn check() {
             count_in_shifted_disk(p, &half, &qr(3, 4))
         );
     }
+    // Positive test of the shifted count: the ARM calculation's brackets for the distance from 1/2
+    // to the nearest zero (original marking).
+    println!(
+        "c=1 shifted counts about 1/2: Z_s in D(1/2,29313/32768): {:?}, in D(1/2,7329/8192): {:?}; Z_d in D(1/2,3633/4096): {:?}, in D(1/2,29067/32768): {:?}",
+        count_in_shifted_disk(&ps1, &half, &qr(29313, 32768)),
+        count_in_shifted_disk(&ps1, &half, &qr(7329, 8192)),
+        count_in_shifted_disk(&pd1, &half, &qr(3633, 4096)),
+        count_in_shifted_disk(&pd1, &half, &qr(29067, 32768))
+    );
     // Self-test of the boundary certificate on a pair with a known answer: zs = (3+z)^2,
     // zd = (2+z)^4, so 2 log|zs| - log|zd| = 2 log((10 + 6 cos t)/(5 + 4 cos t)) on |z| = 1, which
     // decreases in cos t: maximum 2 log 4 at z = -1, minimum 2 log(16/9) at z = 1.
@@ -1001,7 +1014,7 @@ fn ratio_bound(a_plus: f64, s: f64) -> f64 {
 /// Floating scan of disks D(c0, R) (guide): oracle bounds from sampled A_+- in three margin classes,
 /// and the a priori bound.
 fn scan() {
-    let etas = [0.125f64, 0.25, 0.5];
+    let etas = [0.125f64, 0.25, 0.5, 0.75];
     for (label, scale) in [("c=1", Q::one()), ("c=3/2", qr(3, 2))] {
         let c = pinned(&scale);
         let m = c.m as i32;
@@ -1128,8 +1141,9 @@ fn certify(which: &str) {
     }
 }
 
-const CORRIDORS_C1: [((i64, i64), (i64, i64)); 7] = [
+const CORRIDORS_C1: [((i64, i64), (i64, i64)); 8] = [
     ((1, 2), (33, 64)),
+    ((9, 20), (173, 256)),
     ((1, 2), (5, 8)),
     ((1, 2), (3, 4)),
     ((1, 2), (7, 8)),
@@ -1138,14 +1152,32 @@ const CORRIDORS_C1: [((i64, i64), (i64, i64)); 7] = [
     ((3, 2), (59, 32)),
 ];
 
-const CORRIDORS_C32: [((i64, i64), (i64, i64)); 6] = [
+const CORRIDORS_C32: [((i64, i64), (i64, i64)); 9] = [
     ((1, 2), (33, 64)),
     ((1, 2), (3, 4)),
+    ((1, 5), (269, 256)),
+    ((2, 5), (283, 256)),
+    ((1, 2), (5, 4)),
     ((1, 2), (21, 16)),
     ((0, 1), (3, 2)),
     ((1, 4), (11, 8)),
     ((1, 1), (5, 4)),
 ];
+
+/// Second method for the boundary extremes: dense double-precision sampling of Re H on each
+/// certified circle (independent of the exact Taylor certificate; guidance, a lower estimate of the
+/// true extremes, so it must not exceed the certified A_+-).
+fn crosscheck() {
+    for (label, scale, list) in [("c=1", Q::one(), &CORRIDORS_C1[..]), ("c=3/2", qr(3, 2), &CORRIDORS_C32[..])] {
+        let c = pinned(&scale);
+        let fp = FloatPair::new(&c);
+        for (c0, r) in list {
+            let (c0f, rf) = (c0.0 as f64 / c0.1 as f64, r.0 as f64 / r.1 as f64);
+            let (hi, lo) = float_extremes(&fp, c0f, rf, 200000);
+            println!("{} D({}/{}, {}/{}): sampled ~max Re H {:.6}, ~max -Re H {:.6} (200001 points)", label, c0.0, c0.1, r.0, r.1, hi, -lo);
+        }
+    }
+}
 
 /// Equal widths 2, growing m, at a fixed disk: exact zero counts in the closed disk, the a priori
 /// bound (Theorem 2 of the note) against the exact kappa_m, and the oracle bound for small m.
@@ -1303,6 +1335,7 @@ fn main() {
         "family" => family(args.get(2).map(|s| s.as_str()).unwrap_or("all")),
         "illustration" => illustration(),
         "probe" => probe(),
+        "crosscheck" => crosscheck(),
         _ => panic!("unknown mode {}", mode),
     }
 }

@@ -1,0 +1,12 @@
+m=6 deg Z_d=36: floating root -0.713182+0.053791i (|z-1/2|~1.21437): |Z_d| there / min over 4 neighbors at 1e-2 = 7.463e-6
+m=6 deg Z_d=36: floating root -0.712321+0.155471i (|z-1/2|~1.22225): |Z_d| there / min over 4 neighbors at 1e-2 = 7.296e-6
+m=6 deg Z_d=36: floating root -0.719685+0.238238i (|z-1/2|~1.24273): |Z_d| there / min over 4 neighbors at 1e-2 = 1.203e-5
+m=6 deg Z_d=36: floating root -0.751714+0.288266i (|z-1/2|~1.28448): |Z_d| there / min over 4 neighbors at 1e-2 = 2.303e-5
+m=10 deg Z_d=60: floating root -0.626194+0.081021i (|z-1/2|~1.12910): |Z_d| there / min over 4 neighbors at 1e-2 = 1.843e0
+m=10 deg Z_d=60: floating root -0.645521+0.146369i (|z-1/2|~1.15483): |Z_d| there / min over 4 neighbors at 1e-2 = 1.975e0
+m=10 deg Z_d=60: floating root -0.648806+0.233499i (|z-1/2|~1.17230): |Z_d| there / min over 4 neighbors at 1e-2 = 2.093e0
+m=10 deg Z_d=60: floating root -0.682114+0.261523i (|z-1/2|~1.21070): |Z_d| there / min over 4 neighbors at 1e-2 = 2.354e0
+m=12 deg Z_d=72: floating root -0.545081+0.036459i (|z-1/2|~1.04572): |Z_d| there / min over 4 neighbors at 1e-2 = 1.918e0
+m=12 deg Z_d=72: floating root -0.560125+0.113162i (|z-1/2|~1.06615): |Z_d| there / min over 4 neighbors at 1e-2 = 1.965e0
+m=12 deg Z_d=72: floating root -0.554663+0.183995i (|z-1/2|~1.07059): |Z_d| there / min over 4 neighbors at 1e-2 = 1.946e0
+m=12 deg Z_d=72: floating root -0.586012+0.263009i (|z-1/2|~1.11741): |Z_d| there / min over 4 neighbors at 1e-2 = 1.940e0

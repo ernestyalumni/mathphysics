@@ -1,0 +1,12 @@
+== Pinned S3 one-cell example (v = 1, widths (2,3,2,3,2), m = 5): replay of YM-R73 and of the PI's ARM calculation
+c=1: deg Zs=15 Zd=30; Z_s(1) = 3212756570871804481/12173449145352192; defect zero below degree 5: true; [z^5] = 4734578257439990931827/535475251337913969159168
+c=1: Z_d(1) = 30843828394152184147366808771704515841/444578592283428041483027157614592; kappa = log(Z_s(1)^2/Z_d(1)) = 3.934237286056e-3
+c=3/2: Z_s(1) = 3212756570871804481/1579460446107205632; Z_d(1) = 30843828394152184147366808771704515841/7484085902451519080029070374597558272; kappa = 3.934237286056e-3; defect zero below degree 5: true; [z^5] = 59349604145519356572222205/20326678789019452691708385792
+exact ratio Z_s(1)^2/Z_d(1) identical for c=1 and c=3/2: true
+c=3/2 Z_s: zeros in |z|<26793/16384: Some(0), in |z|<53589/32768: Some(2); Z_d: zeros in |z|<50733/32768: Some(0), in |z|<3171/2048: Some(2)
+c=1 Z_s: zeros in D(1/2,33/64): Some(0), in D(1/2,3/4): Some(0)
+c=1 Z_d: zeros in D(1/2,33/64): Some(0), in D(1/2,3/4): Some(0)
+c=3/2 Z_s: zeros in D(1/2,33/64): Some(0), in D(1/2,3/4): Some(0)
+c=3/2 Z_d: zeros in D(1/2,33/64): Some(0), in D(1/2,3/4): Some(0)
+c=1 shifted counts about 1/2: Z_s in D(1/2,29313/32768): Some(0), in D(1/2,7329/8192): Some(1); Z_d in D(1/2,3633/4096): Some(0), in D(1/2,29067/32768): Some(2)
+self-test: toy pair on |z|=1: max certified <= 2.772616435 (points 2.772588722, exact 2.772588722); max of the negative certified <= -1.150716787 (points -1.150728290, exact -1.150728290); 6309 arcs

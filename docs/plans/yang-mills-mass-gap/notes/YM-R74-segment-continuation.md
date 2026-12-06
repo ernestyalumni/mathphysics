@@ -7,14 +7,14 @@ Request R-18 of the PI. Base: `020cc19`, the YM-R73 draft with the exact short a
 1. **Corridor inequality.** Let \(\Omega\supset[0,1]\) be simply connected with no zero of \(Z_{\rm s}Z_{\rm d}\), let \(H=2\log Z_{\rm s}-\log Z_{\rm d}\) be the branch with \(H(0)=0\), and let \(q=|\varphi^{-1}(1)|\) for the conformal map \(\varphi:\mathbb D\to\Omega\), \(\varphi(0)=0\). If \(-A_-\le\operatorname{Re}H\le A_+\) on \(\Omega\), then \(\kappa\le\frac{2W}{\pi}\arctan\frac{q^m\sin b}{1-q^m\cos b}\) with \(W=A_++A_-\), \(b=\pi A_-/W\). With an upper bound alone, \(\kappa\le 2A_+q^m/(1+q^m)\). For a disk \(D(c,R)\), \(q=R/(R^2+c(1-c))\).
 2. **A priori form.** Zero-freeness and the trivial growth \(|Z(B;z)|\le\prod_{i\in B}(1+|z|\,\|f_i\|_\infty)\) give, by Borel–Carathéodory, \(\kappa\le\frac{48}{\pi}Kmq^m\) for \(m\ge2\), \(q<1-1/m\). Here \(K=\sum_{i\in B_{\rm s}}\log(1+\hat R\|f_i\|_\infty)\le M\log(1+\hat RF)\), with \(M\propto|\Lambda|m\) marks, \(\hat R=\sup_\Omega|z|\) and \(F\) the largest mark norm. Spatial volume and mark size enter only through \(\log K\). The only nonuniform input is \(q\).
 3. **Lower bounds on \(q\).** A zero at distance \(a\) from \(0\) or from \(1\) forces \(q\ge1+2a-2\sqrt{a(1+a)}\ge1-2\sqrt a\) (Koebe). With Lemma B of YM-R72, a bound of form 2 with \(q\) uniform in the spatial box implies the gap \(E_1\ell\ge\log(1/q)\) at slab width \(\ell\).
-4. **Pinned S3 example (\(m=5\), \(\kappa=3.934237\cdot10^{-3}\)), certified.** Every tested disk with margin at most \(1/4\) about \([0,1]\) is zero-free in both markings. With the exact boundary extremes of \(\operatorname{Re}H\), item 1 gives \(\kappa\le4.27\cdot10^{-3}\) on \(D(\frac12,\frac{33}{64})\) and \(7.90\cdot10^{-3}\) on \(D(\frac12,\frac34)\). For margins of at least \(1/2\) it exceeds \(1/45\); the best certified value is \(2.89\cdot10^{-2}\). The a priori form 2 is at least \(1.1\cdot10^2\) on every certified disk. On **every** admissible corridor it is at least \(2.86\) in the original marking and \(3.07\cdot10^{-2}\) in the Haar-mean marking. This is the first failed inequality: the a priori bound cannot reach \(1/45\) at \(m=5\).
-5. **Growing \(m\).** FAMILY-RESULT
+4. **Pinned S3 example (\(m=5\), \(\kappa=3.934237\cdot10^{-3}\)), certified.** All tested disks are zero-free, in both markings. With the exact boundary extremes of \(\operatorname{Re}H\), item 1 gives \(\kappa\le4.265\cdot10^{-3}\) on \(D(\frac12,\frac{33}{64})\) and \(\kappa\le7.90\cdot10^{-3}\) on \(D(\frac12,\frac34)\). In the Haar-mean marking the bound stays below \(1/45\) up to a margin of about \(\frac12\) around the segment (\(\kappa\le1.13\cdot10^{-2}\) on \(D(\frac25,\frac{283}{256})\), margin \(0.506\)) and exceeds it at margin \(\frac34\) (\(2.29\cdot10^{-2}\) on \(D(\frac12,\frac54)\), the best disk found with that margin). These bounds use exact boundary values, which no a priori estimate supplies. The a priori form 2 is at least \(1.1\cdot10^2\) on every certified disk. On every admissible corridor it is at least \(2.86\) (original marking) and \(3.07\cdot10^{-2}\) (Haar-mean marking). This is the first failed inequality: Theorem 2 cannot reach \(1/45\) at \(m=5\) on any corridor.
+5. **Growing \(m\) (equal widths 2).** In the original marking, \(D(\frac12,\frac65)\) (\(q=\frac{120}{169}\)) is certified zero-free for \(m=2,4,5,6,8,10,12,16\) but not for \(m=3\). The a priori bound falls from \(2.5\cdot10^2\) (\(m=6\)) to \(60\) (\(m=16\)), while \(\kappa_{16}=1.08\cdot10^{-7}\). If the disk stayed zero-free, the bound would reach \(1/45\) at \(m=46\). In the Haar-mean marking, \(D(0,\frac32)\) is zero-free for \(m\le10\) but contains two zeros of \(Z_{\rm d}\) at \(m=12\) and \(16\). A corridor must therefore be uniform in the period as well as in the volume.
 6. **What could be uniform.** Only \(q\), the conformal size of a zero-free corridor for the marked slab polynomials with bounded \(\hat R\). The boundary supremum of \(\operatorname{Re}H\) is then controlled extensively, and that suffices. By item 3, a uniform \(q\) presupposes a uniform gap at width \(\ell\) and a marking whose zeros stay at distance of order one from \(0\) and \(1\). Nothing here establishes it for any growing family.
 
 ## Labels
 
 - Items 1–3 and Theorems 1, 2, Lemmas 3, 4 below: **conjectured** under the program's convention (paper proofs from the Schwarz lemma, Borel–Carathéodory, and the Koebe quarter and growth theorems; the classical theorems are used from memory, unverified as to textbook location; not kernel-checked).
-- Item 4 and the certified rows of §6: **reproduced** (exact arithmetic). Zero-freeness: exact Schur–Cohn counts after an exact Taylor shift. Boundary extremes: exact Gaussian-integer Taylor data at rational boundary points with exact remainder sums. Logarithms and arctangents of the resulting exact rational bounds are evaluated in double precision with a margin \(10^{-9}\). The values of \(q\) are exact rationals. The universal lower bounds in item 4 combine certified distances to the nearest zeros with Lemma 3 and a monotone grid bound evaluated in double precision with a relative margin \(10^{-9}\).
+- Item 4 and the certified rows of §6: **reproduced** (exact arithmetic; the boundary extremes also by a second, floating method). Zero-freeness: exact Schur–Cohn counts after an exact Taylor shift. Boundary extremes: exact Gaussian-integer Taylor data at rational boundary points with exact remainder sums. Logarithms and arctangents of the resulting exact rational bounds are evaluated in double precision with a margin \(10^{-9}\). The values of \(q\) are exact rationals. The universal lower bounds in item 4 combine certified distances to the nearest zeros with Lemma 3 and a monotone grid bound evaluated in double precision with a relative margin \(10^{-9}\).
 - Item 5: certified zero counts and exact \(\kappa_m\) (**reproduced**); a priori bounds as in item 4; the extrapolated thresholds are **conjectured** arithmetic.
 - Item 6: **conjectured**. The comparison with complete analyticity in §8 is from memory, unverified.
 - Floating root locations and the floating scan (§6) are guidance only.
@@ -39,7 +39,7 @@ along any path in \(\Omega\). Then \(H(0)=0\), \(e^H=Z_{\rm s}^2/Z_{\rm d}\), an
 \[
 q=\frac{|\zeta_1-\zeta_0|}{|1-\bar\zeta_0\zeta_1|}=\frac{R}{R^2+c(1-c)} .
 \]
-For \(c=\frac12\) this is \(R/(R^2+\frac14)\): \(q=\frac{12}{13}\) at \(R=\frac34\) and \(q=\frac{2112}{2113}\) at \(R=\frac{33}{64}\). In exact arithmetic, \(q^m\le1/45\) first holds at \(m=48\) and \(m=8042\), respectively (`illustration.txt`). This confirms the PI's figures.
+An explicit map with \(\varphi(0)=0\) and \(\varphi(q)=1\) is \(\varphi(w)=(R^2-c^2)w/(R-cw)\). For \(c=\frac12\), \(q=R/(R^2+\frac14)\): \(q=\frac{12}{13}\) at \(R=\frac34\) and \(q=\frac{2112}{2113}\) at \(R=\frac{33}{64}\). In exact arithmetic, \(q^m\le1/45\) first holds at \(m=48\) and \(m=8042\), respectively (`illustration.txt`). This confirms the PI's figures.
 
 ### 2. Theorem 1 (corridor inequality)
 
@@ -75,13 +75,13 @@ and for \(m\ge2\), \(q<1-1/m\),
 \]
 both equal to \(A(r)\). Apply Theorem 1(b) to \(w\mapsto H(\varphi(rw))\), for which \(1\) sits at modulus \(q/r\). For the second display take \(r=1-1/m\) and use \(\arctan x\le x\) and \((2m-1)(m/(m-1))^m\le6m\). Equality holds at \(m=2\). For \(3\le m\le6\) the values are \(5.63m,5.53m,5.49m,5.47m\), and for \(m\ge7\) the bound \(e(2m-1)/(m-1)\le13e/6<6\) applies. \(\square\)
 
-*Volume and \(m\).* \(K\le M\log(1+\hat RF)\) with \(M=n_{\rm c}|\Lambda|m\) marks (YM-R71: \(n_{\rm c}=6\), \(|\Lambda|=(2t)^3\)). In YM-R71's Wilson marks the magnetic norm is at most \(e^{\lambda w}-1\), so \(\log(1+\hat RF)\le\lambda w_{\max}+\log(1+\hat R)\). Thus
+*Volume and \(m\).* \(K\le M\log(1+\hat RF)\) with \(M=n_{\rm c}|\Lambda|m\) marks (YM-R71: \(n_{\rm c}=6\), \(|\Lambda|=(2t)^3\)). Since \(1+\hat RF\le(1+\hat R)(1+F)\), and YM-R71's magnetic marks have norm at most \(e^{\lambda w}-1\), \(\log(1+\hat RF)\le\lambda w_{\max}+\log(1+\hat R)\) whenever the magnetic marks dominate. Thus
 \[
 \kappa\le\frac{48}{\pi}\,n_{\rm c}\,|\Lambda|\,m^2\,\big(\lambda w_{\max}+\log(1+\hat R)\big)\,q^m .
 \]
 Along the YM-R71 geometry \(|\Lambda|=(2t)^3\), \(m\approx t/\ell\), this tends to zero as soon as \(q\le\bar q<1\) and \(\hat R\) are uniform and \(t/\ell\gg\log t/\log(1/\bar q)\). The spatial volume, the period and the mark size cost only logarithms in \(m\). For comparison, YM-R71's cluster bound \(|\log Z(B;z)|\le|B|\) on \(|z|\le2\) gives \(\Omega=D(0,2)\), \(q=\frac12\), \(|\operatorname{Re}H|\le4M\), and Theorem 1(b) gives \(\kappa\le\frac{16M}{\pi}\arctan2^{-m}\le5.1M2^{-m}\), slightly better than YM-R71's \(8M2^{-m}\).
 
-The PI's caution that a zero-free set alone does not control its logarithm is right in the following sense. Zero-freeness together with the trivial growth controls \(\log Z\) in the interior only extensively, with constant \(2K\) and the loss \((1+r)/(1-r)\). It gives no small bound. In the pinned example (§6) the exact boundary extremes of \(\operatorname{Re}H\) are \(10^{-2}\) to \(10^{0}\), whereas \(A(r)\ge2K\ge20\).
+The PI's caution that a zero-free set alone does not control its logarithm is right in the following sense. Zero-freeness together with the trivial growth controls \(\log Z\) in the interior only extensively, with constant \(2K\) and the loss \((1+r)/(1-r)\). It gives no small bound. Likewise, Jensen's formula with \(\log|Z(0)|=0\) bounds the number of zeros in \(D(0,\rho)\) by \(K(R)/\log(R/\rho)\) for \(\rho<R\), which is again extensive. It does not keep zeros away from the segment. In the pinned example (§6) the certified boundary extremes of \(\operatorname{Re}H\) lie between \(2\cdot10^{-3}\) and \(0.7\), whereas \(A(r)\ge2K\ge19.7\).
 
 ### 4. Lower bounds on \(q\)
 
@@ -105,24 +105,80 @@ A corridor with \(q\) uniform in the spatial box is therefore at least a uniform
 
 - *Zero-free closed disk.* For \(c=c_n/c_d\), \(R=R_n/R_d\), the integer polynomial \(D^np(c+R\zeta)\), \(D=c_dR_d\), is formed by Horner's rule. YM-R73's Schur–Cohn recursion (exact integers, content removed) counts its zeros in \(|\zeta|<1\). A completed count of \(0\) also excludes zeros on \(|\zeta|=1\).
 - *Boundary extremes of \(\operatorname{Re}H\).* The upper semicircle is covered by two charts, \(z=c\pm R(\pm(1-t^2)+2it)/(1+t^2)\) with dyadic \(t\in[0,1]\). Conjugate symmetry (real coefficients) covers the lower half. At \(z=w/D\), \(w\) a Gaussian integer, the program forms \(\tilde p(y)=D^np(y/D)\) and its exact Taylor shift \(\tilde p(w+y)=\sum e_ky^k\), so \(p(z+h)=D^{-n}\sum e_k(Dh)^k\). It stores integer-square-root bounds on \(|e_0|\), an upper bound on \(|e_1|\), and \(|\operatorname{Re}e_k|+|\operatorname{Im}e_k|\) for \(k\ge2\). Every point of an arc of angle at most \(\pi\) lies within \(\frac\pi4\cdot\)chord \(<\frac{79}{100}\cdot\)chord of an endpoint. With \(\delta\) a dyadic upper bound for this, the remainder \(\sum_{k\ge1}m_k(D\delta)^k\) is summed exactly. The arc bounds are \(2\ln U_{\rm s}-\ln L_{\rm d}\) for \(\operatorname{Re}H\) and \(\ln U_{\rm d}-2\ln L_{\rm s}\) for \(-\operatorname{Re}H\), where \(U,L\) are the exact upper and lower bounds of \(|Z|\) on the arc. The scales \(D^n\) cancel because \(\deg Z_{\rm d}=2\deg Z_{\rm s}\), which is asserted. Arcs are bisected until each bound lies within \(1\%\) (absolute floor \(2\cdot10^{-5}\)) of the largest exact point value. The reported \(A_\pm\) are the largest arc bounds plus \(10^{-9}\).
-- *Self-test.* For \(Z_{\rm s}=(3+z)^2\), \(Z_{\rm d}=(2+z)^4\) on \(|z|=1\), the exact extremes \(2\ln4\) and \(2\ln\frac{16}9\) are enclosed: \(2.772865\) against \(2.772589\), and \(-1.150717\) against \(-1.150728\) (`check.txt`).
-- *Replays.* The original marking reproduces YM-R73 exactly: \(Z_{\rm s}(1)=3212756570871804481/12173449145352192\) and \([z^5]H=4734578257439990931827/535475251337913969159168\) (asserted). The Haar-mean marking divides every fine commutator factor by its Haar mean \(3/2\). It reproduces the PI's ARM annuli: no zero of \(Z_{\rm s}\) in \(|z|<26793/16384\) and two in \(|z|<53589/32768\); none of \(Z_{\rm d}\) in \(|z|<50733/32768\) and two in \(|z|<3171/2048\). It also reproduces the zero-free disks \(D(\frac12,\frac{33}{64})\) and \(D(\frac12,\frac34)\) for all four polynomials. The exact ratio \(Z_{\rm s}(1)^2/Z_{\rm d}(1)\) is identical in the two markings (asserted).
+- *Self-test.* For \(Z_{\rm s}=(3+z)^2\), \(Z_{\rm d}=(2+z)^4\) on \(|z|=1\), the exact extremes \(2\ln4\) and \(2\ln\frac{16}9\) are enclosed: \(2.772616\) against \(2.772589\), and \(-1.150717\) against \(-1.150728\) (`check.txt`).
+- *Replays.* The original marking reproduces YM-R73 exactly: \(Z_{\rm s}(1)=3212756570871804481/12173449145352192\) and \([z^5]H=4734578257439990931827/535475251337913969159168\) (asserted). The Haar-mean marking divides every fine commutator factor by its Haar mean \(3/2\). It reproduces the PI's ARM annuli: no zero of \(Z_{\rm s}\) in \(|z|<26793/16384\) and two in \(|z|<53589/32768\); none of \(Z_{\rm d}\) in \(|z|<50733/32768\) and two in \(|z|<3171/2048\). It also reproduces the zero-free disks \(D(\frac12,\frac{33}{64})\) and \(D(\frac12,\frac34)\) for all four polynomials. The shifted count is also tested positively: in the original marking it reproduces the ARM brackets for the distance from \(\frac12\) to the nearest zero, namely no zero of \(Z_{\rm s}\) in \(D(\frac12,\frac{29313}{32768})\) and one in \(D(\frac12,\frac{7329}{8192})\), and no zero of \(Z_{\rm d}\) in \(D(\frac12,\frac{3633}{4096})\) and two in \(D(\frac12,\frac{29067}{32768})\). The exact ratio \(Z_{\rm s}(1)^2/Z_{\rm d}(1)\) is identical in the two markings (asserted).
 
 ### 6. The pinned S3 one-cell example
 
 The example is the S3 two-holonomy model of YM-R71 on the one-plaquette torus: \(v=1\), widths \((2,3,2,3,2)\), \(m=5\), \(\deg Z_{\rm s}=15\), \(\deg Z_{\rm d}=30\), exact \(\kappa=3.934237286\cdot10^{-3}\). Each slab carries two electric marks of norm \(5/2^w\) and one bridge-averaged magnetic mark. The magnetic norms are \(694/243\) (\(w=2\)) and \(18167/3042\) (\(w=3\)) in the original marking, and \(1561/2187\) and \(43769/41067\) in the Haar-mean marking (exact maxima over boundary data). "Margin" is the largest \(\eta\) with \(D(0,\eta),D(1,\eta)\) inside the disk. "Strip" and "one-sided" are Theorem 1(b) and (a) with the certified exact boundary extremes. "A priori" is Theorem 2 on the same disk, minimized over \(r\).
 
-CERTIFY-TABLE
+| marking | disk | margin | \(q\) | \(A_+\le\) | \(A_-\le\) | strip bound | one-sided | a priori |
+|---|---|---|---|---|---|---|---|---|
+| original | \(D(1/2,33/64)\) | 0.0156 | 2112/2113 | 0.004274 | 0.001871 | 4.264646e-3 | 4.268518e-3 | 1.2574e5 |
+| original | \(D(9/20,173/256)\) | 0.1258 | 1107200/1153729 | 0.006913 | 0.003994 | 5.823423e-3 | 6.203784e-3 | 1.5365e3 |
+| original | \(D(1/2,5/8)\) | 0.1250 | 40/41 | 0.006890 | 0.003529 | 6.198207e-3 | 6.465614e-3 | 2.5602e3 |
+| original | \(D(1/2,3/4)\) | 0.2500 | 12/13 | 0.011213 | 0.006546 | 7.896088e-3 | 8.998397e-3 | 8.3944e2 |
+| original | \(D(1/2,7/8)\) | 0.3750 | 56/65 | 0.345579 | 0.699289 | 2.118766e-1 | 2.224654e-1 | 4.7619e2 |
+| original | \(D(3/4,9/8)\) | 0.3750 | 24/31 | 0.349220 | 0.699269 | 1.390103e-1 | 1.519854e-1 | 3.2837e2 |
+| original | \(D(1,43/32)\) | 0.3438 | 32/43 | 0.167379 | 0.109463 | 4.038062e-2 | 6.220904e-2 | 3.1851e2 |
+| original | \(D(3/2,59/32)\) | 0.3438 | 1888/2713 | 0.552312 | 0.496734 | 1.091370e-1 | 1.549940e-1 | 2.9146e2 |
+| Haar-mean | \(D(1/2,33/64)\) | 0.0156 | 2112/2113 | 0.004320 | 0.002099 | 4.311386e-3 | 4.314845e-3 | 8.4403e4 |
+| Haar-mean | \(D(1/2,3/4)\) | 0.2500 | 12/13 | 0.012939 | 0.009044 | 9.355683e-3 | 1.038410e-2 | 5.7821e2 |
+| Haar-mean | \(D(1/5,269/256)\) | 0.2508 | 1721600/2071169 | 0.013409 | 0.014124 | 6.520431e-3 | 7.618577e-3 | 2.5103e2 |
+| Haar-mean | \(D(2/5,283/256)\) | 0.5055 | 1811200/2395441 | 0.036884 | 0.035706 | 1.126026e-2 | 1.461715e-2 | 1.8875e2 |
+| Haar-mean | \(D(1/2,5/4)\) | 0.7500 | 20/29 | 0.172042 | 0.080247 | 2.286200e-2 | 4.643671e-2 | 1.4711e2 |
+| Haar-mean | \(D(1/2,21/16)\) | 0.8125 | 336/505 | 0.389970 | 0.108022 | 2.889327e-2 | 8.996495e-2 | 1.2818e2 |
+| Haar-mean | \(D(0,3/2)\) | 0.5000 | 2/3 | 0.540395 | 0.302779 | 6.733679e-2 | 1.257647e-1 | 1.1449e2 |
+| Haar-mean | \(D(1/4,11/8)\) | 0.6250 | 88/133 | 0.369349 | 0.161734 | 3.764762e-2 | 8.313260e-2 | 1.1655e2 |
+| Haar-mean | \(D(1,5/4)\) | 0.2500 | 4/5 | 0.180638 | 0.172652 | 7.195915e-2 | 8.916533e-2 | 3.0354e2 |
+
+All disks are closed and certified zero-free for both polynomials (`certify.txt`). The exact value is \(\kappa=3.934237\cdot10^{-3}\) and \(1/45=2.222\cdot10^{-2}\). The arc refinement used between \(640\) and \(95010\) arcs per circle; the whole run takes about two minutes. *Second method* (`crosscheck.txt`): dense double-precision sampling of \(\operatorname{Re}H\) at \(200001\) points of each circle, through a separate floating evaluation path. Its extremes agree with the exact point maxima to about four digits and lie below every certified \(A_\pm\), by at most \(1\%\).
 
 *Floating geometry* (`roots.txt`, guidance). Original marking: the zeros nearest the origin form a cluster near the negative axis. \(Z_{\rm s}\) has a real zero at \(-0.39456\) and zeros at \(-0.534\pm0.166i\), \(-0.653\pm0.160i\); \(Z_{\rm d}\) has zeros at \(-0.3868\pm0.0221i\) and four more pairs with \(|z|<0.70\). The remaining zeros have \(|z|>2.9\). Haar-mean marking: the nearest zeros are \(0.7372\pm1.3615i\) (\(Z_{\rm d}\)) and \(0.7327\pm1.4621i\) (\(Z_{\rm s}\)).
 
 *Certified Koebe floors and the universal failure.* The certified distances of the nearest zero of \(Z_{\rm s}Z_{\rm d}\) are \(\le0.3873896\) from \(0\) and \(\le1.3869339\) from \(1\) (original), and \(\le1.5482815\) and \(\le1.3866676\) (Haar-mean). Lemma 3 gives \(q\ge0.308546\) and \(q\ge0.134921\) for every admissible corridor, so \(q^5\ge2.80\cdot10^{-3}\) and \(\ge4.47\cdot10^{-5}\). Every corridor contains \(1\), so \(\hat R\ge1\) and \(K\ge K(1)=\sum\log(1+\|f_i\|_\infty)\), which is \(14.7403\) and \(9.8747\). Theorem 2's bound is increasing in \(K\) and \(q\) for each \(r\). A monotone grid bound over \(r\) gives, for **every** simply connected zero-free corridor, a priori bound \(\ge2.862\) (original) and \(\ge3.065\cdot10^{-2}\) (Haar-mean), both above \(1/45=2.222\cdot10^{-2}\).
 
-*The degenerate optimum of the boundary-extreme form.* The floating scan (`scan.txt`) minimizes Theorem 1(b) over disks. Without a margin constraint the minimum is \(\approx\kappa\), attained by disks whose boundary passes next to \(z=1\). As the disk shrinks to the segment, \(q\to1\) and the bound tends to \(A_+\to\max_{[0,1]}H=\kappa\); the inequality then restates the value at \(1\). The scan therefore reports margin classes. The best floating values are \(5.8\cdot10^{-3}\) and \(7.8\cdot10^{-3}\) (original, margins \(\ge\frac18,\frac14\); no zero-free disk has margin \(\frac12\), since a zero lies at distance \(0.387\) from \(0\)), and \(5.1\cdot10^{-3}\), \(6.5\cdot10^{-3}\), \(1.12\cdot10^{-2}\) (Haar-mean, margins \(\ge\frac18,\frac14,\frac12\)).
+*The degenerate optimum of the boundary-extreme form.* The floating scan (`scan.txt`) minimizes Theorem 1(b) over disks. Without a margin constraint the minimum is \(\approx\kappa\), attained by disks whose boundary passes next to \(z=1\). As the disk shrinks to the segment, \(q\to1\) and the bound tends to \(A_+\to\max_{[0,1]}H=\kappa\); the inequality then restates the value at \(1\). The scan therefore reports margin classes. The best floating values are \(5.8\cdot10^{-3}\) and \(7.8\cdot10^{-3}\) in the original marking (margins \(\ge\frac18,\frac14\); no zero-free disk has margin \(\frac12\), since a zero lies at distance \(0.387\) from \(0\)). In the Haar-mean marking they are \(5.1\cdot10^{-3}\), \(6.5\cdot10^{-3}\), \(1.12\cdot10^{-2}\) and \(2.32\cdot10^{-2}\) (margins \(\ge\frac18,\frac14,\frac12,\frac34\)). The scan optima were rounded to dyadic radii and certified (table). As the margin grows, the boundary approaches the zeros and \(A_\pm\) grow from \(10^{-2}\) to order \(10^{-1}\). That growth, not \(q\), limits the boundary-extreme form.
 
 ### 7. Growing \(m\) at fixed disks
 
-FAMILY-TABLE
+The S3 model with \(v=1\) and \(m\) slabs of width \(2\) has \(t=2m\), and \(\kappa_m\) depends only on \(t\); at \(m=6\) it equals the pinned value. The disks were chosen from the zero-free region at small \(m\). "Zeros in the closed disk" are exact Schur–Cohn counts. "Void" means the disk is not zero-free and the bound does not apply. The boundary-extreme bound was computed for \(m\le6\) only (`family.txt`).
+
+Original marking, disk \(D(1/2,6/5)\), \(q=120/169\):
+
+| \(m\) | \(t\) | \(\kappa_m\) (exact) | zeros of \(Z_{\rm s}\), \(Z_{\rm d}\) in the closed disk | \(K\) | a priori bound | boundary-extreme strip bound |
+|---|---|---|---|---|---|---|
+| 2 | 4 | 3.426810e-1 | 0, 0 | 8.092 | 9.5473e1 | 1.2547e0 |
+| 3 | 6 | 1.058866e-1 | 1, 0 | 12.139 | void | void |
+| 4 | 8 | 3.438809e-2 | 0, 0 | 16.185 | 1.9092e2 | 5.3770e-1 |
+| 5 | 10 | 1.152119e-2 | 0, 0 | 20.231 | 2.3287e2 | 3.3927e-1 |
+| 6 | 12 | 3.934237e-3 | 0, 0 | 24.277 | 2.4855e2 | 2.1587e-1 |
+| 8 | 16 | 4.727366e-4 | 0, 0 | 32.370 | 2.2958e2 | not run |
+| 10 | 20 | 5.782213e-5 | 0, 0 | 40.462 | 1.8217e2 | not run |
+| 12 | 24 | 7.117508e-6 | 0, 0 | 48.554 | 1.3249e2 | not run |
+| 16 | 32 | 1.084172e-7 | 0, 0 | 64.739 | 5.9894e1 | not run |
+
+Extrapolation (not certified): with \(K\) linear in \(m\), Theorem 2 on this disk first gives \(\le1/45\) at \(m=46\) (\(t=92\)).
+
+Haar-mean marking, disk \(D(0,3/2)\), \(q=2/3\):
+
+| \(m\) | \(t\) | \(\kappa_m\) (exact) | zeros of \(Z_{\rm s}\), \(Z_{\rm d}\) in the closed disk | \(K\) | a priori bound | boundary-extreme strip bound |
+|---|---|---|---|---|---|---|
+| 2 | 4 | 3.426810e-1 | 0, 0 | 5.680 | 5.6807e1 | 7.4374e-1 |
+| 3 | 6 | 1.058866e-1 | 0, 0 | 8.520 | 8.5204e1 | 2.9169e-1 |
+| 4 | 8 | 3.438809e-2 | 0, 0 | 11.360 | 1.1263e2 | 2.4527e-1 |
+| 5 | 10 | 1.152119e-2 | 0, 0 | 14.200 | 1.2433e2 | 1.0737e-1 |
+| 6 | 12 | 3.934237e-3 | 0, 0 | 17.040 | 1.2219e2 | 1.3546e-1 |
+| 8 | 16 | 4.727366e-4 | 0, 0 | 22.720 | 9.7942e1 | not run |
+| 10 | 20 | 5.782213e-5 | 0, 0 | 28.400 | 6.8188e1 | not run |
+| 12 | 24 | 7.117508e-6 | 0, 2 | 34.080 | void | void |
+| 16 | 32 | 1.084172e-7 | 0, 2 | 45.439 | void | void |
+
+Extrapolation (not certified): with \(K\) linear in \(m\), Theorem 2 on this disk first gives \(\le1/45\) at \(m=37\) (\(t=74\)).
+
+Three observations, all finite. First, the a priori bound decreases only once \(q^m\) beats the linear growth of \(K\) and the loss \((1+r)/(1-r)\); at \(m=16\) it is still \(60\), against \(\kappa_{16}=1.08\cdot10^{-7}\). Second, a fixed disk is not automatically zero-free for all periods: \(D(\frac12,\frac65)\) fails at \(m=3\) (one zero of \(Z_{\rm s}\)), and \(D(0,\frac32)\) fails from \(m=12\) on (two zeros of \(Z_{\rm d}\)). Third, \(\kappa_m\) decreases by a factor of about \(0.351\) per slab between \(m=8\) and \(16\) (floating ratio of exact values). By the mechanism of Lemma 4, every corridor that serves all large \(m\) in this family has \(q\gtrsim0.35\). The certified disks have \(q=0.71\) and \(0.67\).
+
+*A check of the floating guide* (`probe.txt`). At degree \(\ge60\) the double-precision Aberth iteration reports spurious zeros of \(Z_{\rm d}\) inside \(D(\frac12,\frac65)\) at \(m=10,12\). At each such point the exact \(|Z_{\rm d}|\) is about twice its minimum over four neighbors at distance \(10^{-2}\); at genuine zeros (\(m=6\)) the ratio is \(10^{-5}\). The exact counts stand, and floating locations are not reported beyond degree \(40\).
 
 ### 8. What could be uniform, and comparison with YM-R20 and YM-R71
 
@@ -138,7 +194,7 @@ The candidate estimate is therefore a volume-uniform zero-free neighborhood of \
 
 1. A uniform gap at slab width \(\ell\) (Lemma 4). At isotropy \(\ell\) must then exceed a fixed multiple of the correlation length.
 2. A marking whose zeros stay at distance of order one from \(0\) and \(1\) (Lemma 3). The original marking fails this in YM-R73's one-square scans as \(w\) grows; the Haar-mean marking repairs it in the pinned example.
-3. No pinching of the segment by conjugate zero pairs as the spatial box grows. YM-R73's \(2\times2\) torus has zeros at \(0.72\pm0.57i\). YM-R74m reports that every tested scalar normalization of that torus keeps zeros inside the unit disk, while \(D(\frac12,\frac{33}{64})\) stays zero-free. That disk has \(q=2112/2113\). By Theorem 2 it would need \(m\gtrsim2113\log(Km)\), about \(2\cdot10^4\) slabs.
+3. No pinching of the segment by conjugate zero pairs as the spatial box grows. YM-R73's \(2\times2\) torus has zeros at \(0.72\pm0.57i\). YM-R74m reports that every tested scalar normalization of that torus keeps zeros inside the unit disk, while \(D(\frac12,\frac{33}{64})\) stays zero-free. That disk has \(q=2112/2113\). There Theorem 2 reaches \(1/45\) only if \(m\log\frac{2113}{2112}\ge\log(45\cdot15.3\,Km)\). The eight electric marks of norm \(u^2=\frac14\) per width-two slab already give \(K\ge m\), so this requires more than \(5\cdot10^4\) slabs.
 
 For finite-range spin systems, Dobrushin and Shlosman's complete analyticity relates uniform zero-free neighborhoods for complex local perturbations to strong mixing (from memory, unverified). An analogue for the interpolating slab measures \(z\in[0,1]\) is the conceivable route to a uniform \(q\). It is open for lattice gauge theory, and by Lemma 4 it is at least as strong as a uniform gap.
 
@@ -157,13 +213,15 @@ $B check        > check.txt          # replays, ARM annuli, self-test; a few sec
 $B illustration > illustration.txt   # q^m <= 1/45 thresholds, exact
 $B roots        > roots.txt          # floating roots, certified Koebe floors, universal a priori floor; about 35 s
 $B scan         > scan.txt           # floating scan of disks (guidance); about 10 s
-$B certify      > certify.txt        # certified corridors, both markings; about 5 min
-$B family       > family.txt         # growing m at fixed disks; FAMILY-TIME
+$B certify      > certify.txt        # certified corridors, both markings; about 2 min
+$B crosscheck   > crosscheck.txt     # second method for the boundary extremes (floating sampling); 1 s
+$B probe        > probe.txt          # exact test of floating roots at high degree; 1 s
+$B family       > family.txt         # growing m at fixed disks; about 65 s
 ```
 
 ## Not done / not checked
 
-- No growing-volume statement of any kind. The models are the one-cell S3 example and its equal-width family. The Z2 strips and tori were not treated (the Z2 and S3 scalar normalization belongs to the Mac worker, YM-R74m).
+- No growing-volume statement of any kind. The models are the one-cell S3 example and its equal-width family. The Z2 strips and tori were not treated. Scalar normalization of the finite S3 and Z2 cases is assigned to another worker (YM-R74m); the Haar-mean marking is used here only as input. The loss of zero-freeness of \(D(0,\frac32)\) at \(m=12\) in that marking (§7) is reported for that worker to check.
 - Only disks were certified. Polynomial or slit-type corridors (§2, last paragraph) could approach the Koebe floor more closely. The universal lower bounds of §6 already cover every corridor for Theorem 2 as stated.
 - Theorem 2 uses the supremum of the trivial growth bound. A Poisson-integral version using the \(|z|\)-dependent bound along the boundary would lower \(K\) by a modest factor. It cannot remove the extensive constant.
 - The textbook locations of the Schwarz lemma, Borel–Carathéodory, and Koebe's quarter and growth theorems were not opened in this session.
@@ -173,4 +231,8 @@ $B family       > family.txt         # growing m at fixed disks; FAMILY-TIME
 ## Questions for the strategist
 
 1. Theorem 2 reduces every slab-continuation route to one estimate: a volume-uniform zero-free corridor of bounded conformal size \(q\). By Lemma 4 that estimate contains a uniform gap at width \(\ell\). Should the next packet test \(q\) directly in the smallest closed geometry with nearly degenerate sectors (\(3\times3\) Z2 torus, dual representation), with the marking fixed in advance? The issue is whether conjugate zero pairs pinch \([0,1]\) as the side grows.
-2. The Haar-mean marking moves the S3 zeros away from \(0\), but YM-R74m finds that it does not do so on the \(2\times2\) torus. Is a marking with a *volume-dependent* reference law (the YM-R72 question) the only way to keep the Koebe floor of Lemma 3 bounded away from one?
+2. The Haar-mean marking moves the S3 zeros away from \(0\), but YM-R74m finds that it does not do so on the \(2\times2\) torus, and §7 finds that it does not do so uniformly in \(m\). Is a marking with a *volume-dependent* reference law (the YM-R72 question) the only way to keep the Koebe floor of Lemma 3 bounded away from one?
+
+## Resume here
+
+Done: Theorems 1 and 2, Lemmas 3 and 4, exact certificates on the pinned example in both markings, the universal failure of the a priori form at \(m=5\), and the equal-width family to \(m=16\). Next, if wanted: (i) certify polynomial corridors (§2, last paragraph) that follow the zero-free region of the equal-width family, to test whether some fixed corridor is zero-free for all certified \(m\) in the original marking; (ii) replace the supremum \(K\) by the Poisson integral of \(\sum_i\log(1+|z|\|f_i\|_\infty)\) over the corridor boundary; (iii) carry Theorem 2 to the \(2\times2\) Z2 torus once a marking is fixed there.
