@@ -31,3 +31,10 @@ This comparison tests a source of integration error over [−a,a] only. It canno
 
 Take a three-state measure on X=−1,0,2 with unnormalized weights 3,2,1. In units where the tilt is k log 2, use simulation nodes k=−2,0,2 and joining points k=−2,−1,1,2. The exact endpoint partition functions are 225/16 and 75/4. At every node the ratio Aᵢ/Bᵢ is the ratio of the two neighboring joining-point partition functions. Multiplying Bᵢ/Aᵢ gives 3/4, including the endpoint factors. This tests both signs and unequal node means.
 
+
+## Replay command and interpretation
+
+The reduction source is `ledger/evidence/YM-N09d/inner_reweight.rs` relative to the plan. Build with `rustc --edition 2021 -O -Dwarnings inner_reweight.rs -o reduce`. Run `./reduce --check` for the exact three-state control. For a matched replay run `./reduce manifest.txt`, where each whitespace-separated row has node index, replica index, registered seed, single-update TSV path, and original 100-update TSV path. Paths may be relative to the manifest directory. Each node/replica pair must occur exactly once with seed 156020000 + 100 × node + replica, as registered for YM-N09c at 38db700. The reducer verifies the final printed plaquette and both block columns. Retain the device and executable identity in the private provenance record. Aggregated outputs do not uniquely determine a microscopic trajectory. The two numerical contrasts pair the reweighted and trapezoid observations *within* the fine stream. Agreement of its aggregates with the archived data checks that connection at the resolution the archive supports.
+
+The synthetic full-length stream control exercises the real input path on 36 chains and 5,400,000 observations with an exactly enumerable distribution. It is separate from Wilson data. The three-state check supplies the nonzero sign test. Output from both is archived in `ledger/evidence/YM-N09d/controls.txt`.
+

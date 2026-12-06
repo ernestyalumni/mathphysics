@@ -1,0 +1,8 @@
+exact three-state endpoint ratio 3/4; floating log ratio -0.287682072452
+matched 36/36; max reaggregation error 0.000e0
+quantity	estimate	replica_group_SE	batch_SE
+inner_log_ratio	-0.0000000000	0.3793663322	0.0000000000
+minus_plain_trapezoid	-0.0000000000	0.0001198439	0.0000000000
+minus_integrated_trapezoid	0.0734713099	0.0001198439	0.0000000000
+minimum weight ESS fraction 0.9968820 at node 7 (0.093750000000), right tilt
+passed independent finite-stream prediction on all 5,400,000 configuration rows
