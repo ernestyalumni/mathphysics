@@ -1100,35 +1100,66 @@ struct Enclosure {
 /// are the eigenvalues of diag(z) - w 1^T, hence lie in the union of the disks
 /// |z - z_i| <= n |w_i|, and a union of k of these disks disjoint from the others holds
 /// exactly k zeros. All quantities below are exact (dyadic z_i, integer coefficients).
-fn enclose(a: &[BigInt], roots: &[Cx], s: u64) -> Enclosure {
+fn enclose(a: &[BigInt], roots: &[Cx], s: u64, refine: usize) -> Enclosure {
     let n = a.len() - 1;
     assert_eq!(roots.len(), n);
-    let centers: Vec<(BigInt, BigInt)> = roots.iter().map(|r| (fixed(r.re, s), fixed(r.im, s))).collect();
+    let mut centers: Vec<(BigInt, BigInt)> = roots.iter().map(|r| (fixed(r.re, s), fixed(r.im, s))).collect();
     let lead = &a[n];
-    let mut radii = Vec::with_capacity(n);
-    for i in 0..n {
-        let (xi, yi) = &centers[i];
-        let (pr, pi) = eval_scaled(a, xi, yi, s); // 2^{sn} p(z_i)
-        let (mut gr, mut gi) = (BigInt::one(), BigInt::zero()); // 2^{s(n-1)} prod (z_i - z_j)
-        for j in 0..n {
-            if j == i {
-                continue;
+    // exact Weierstrass corrections: 2^s w_i = P conj(G) / (a_n |G|^2), returned as (re, im, den)
+    let corrections = |centers: &Vec<(BigInt, BigInt)>| -> Vec<(BigInt, BigInt, BigInt)> {
+        (0..n)
+            .map(|i| {
+                let (xi, yi) = &centers[i];
+                let (pr, pi) = eval_scaled(a, xi, yi, s); // 2^{sn} p(z_i)
+                let (mut gr, mut gi) = (BigInt::one(), BigInt::zero()); // 2^{s(n-1)} prod (z_i - z_j)
+                for j in 0..n {
+                    if j == i {
+                        continue;
+                    }
+                    let dr = xi - &centers[j].0;
+                    let di = yi - &centers[j].1;
+                    let nr = &gr * &dr - &gi * &di;
+                    let ni = &gr * &di + &gi * &dr;
+                    gr = nr;
+                    gi = ni;
+                }
+                let gg = &gr * &gr + &gi * &gi;
+                assert!(!gg.is_zero(), "coincident approximations");
+                (&pr * &gr + &pi * &gi, &pi * &gr - &pr * &gi, lead * gg)
+            })
+            .collect()
+    };
+    // a few exact Weierstrass (Durand-Kerner) steps sharpen the double-precision roots
+    // stop once every correction is below 2^(40-s); `refine` caps the number of steps
+    for _ in 0..refine {
+        let c = corrections(&centers);
+        let mut small = true;
+        let tol = BigInt::one() << 40u32;
+        for i in 0..n {
+            let dx = &c[i].0 / &c[i].2;
+            let dy = &c[i].1 / &c[i].2;
+            if dx.abs() > tol || dy.abs() > tol {
+                small = false;
             }
-            let dr = xi - &centers[j].0;
-            let di = yi - &centers[j].1;
-            let nr = &gr * &dr - &gi * &di;
-            let ni = &gr * &di + &gi * &dr;
-            gr = nr;
-            gi = ni;
+            centers[i].0 -= dx;
+            centers[i].1 -= dy;
         }
-        let gg = &gr * &gr + &gi * &gi;
-        assert!(!gg.is_zero(), "coincident approximations");
-        // |w_i| = |P| / (2^s |a_n| |G|);  R = n |w_i| 2^s = n |P| / (|a_n| |G|)
-        let num = (&pr * &pr + &pi * &pi) * BigInt::from((n * n) as u64);
-        let den = lead * lead * &gg;
-        let q = (&num + &den - BigInt::one()) / &den; // ceil
-        radii.push(isqrt_ceil(&q) + BigInt::one());
+        if small {
+            break;
+        }
     }
+    let c = corrections(&centers);
+    // R_i 2^s >= n |w_i| 2^s = n sqrt(re^2 + im^2) / den
+    let nn = BigInt::from((n * n) as u64);
+    let radii = c
+        .iter()
+        .map(|(re, im, den)| {
+            let num = (re * re + im * im) * &nn;
+            let d2 = den * den;
+            let q = (&num + &d2 - BigInt::one()) / &d2;
+            isqrt_ceil(&q) + BigInt::one()
+        })
+        .collect();
     Enclosure { centers, radii, s }
 }
 
@@ -1351,7 +1382,8 @@ fn main() {
             let pf = read_polys(&args[2]);
             let m: usize = args[3].parse().unwrap();
             let hs: Vec<usize> = if args.len() > 4 { args[4..].iter().map(|x| x.parse().unwrap()).collect() } else { (0..5).collect() };
-            let s: u64 = 100;
+            let s: u64 = 192;
+            let refine: usize = std::env::var("YM_R76_REFINE").ok().map(|v| v.parse().unwrap()).unwrap_or(60);
             let unit = |v: &BigInt| ratio_to_f64(v, &(BigInt::one() << s));
             println!("enclose {}x{} m = {}: disks |z - z_i| <= n|w_i| from exact Weierstrass corrections", pf.l1, pf.l2, m);
             for h in hs {
@@ -1362,11 +1394,14 @@ fn main() {
                     let big = strip.iter().max().unwrap();
                     let a: Vec<f64> = strip.iter().map(|c| ratio_to_f64(c, big)).collect();
                     let (roots, _, _) = aberth(&a);
-                    let enc = enclose(&strip, &roots, s);
+                    let enc = enclose(&strip, &roots, s, refine);
                     let one = BigInt::one() << s;
                     let mut best_lb: Option<(BigInt, usize)> = None;
                     let mut near: Option<(f64, usize)> = None;
                     let mut rmax = BigInt::zero();
+                    let mut mod_lb: Option<BigInt> = None;
+                    let mut inside = [0usize; 2];
+                    let mut straddle = [0usize; 2];
                     for i in 0..n {
                         let (x, y) = &enc.centers[i];
                         let lb = dist_seg_lb(x, y, s) - &enc.radii[i];
@@ -1380,7 +1415,22 @@ fn main() {
                         if enc.radii[i] > rmax {
                             rmax = enc.radii[i].clone();
                         }
+                        let mlb = isqrt_floor(&(x * x + y * y)) - &enc.radii[i];
+                        if mod_lb.as_ref().map_or(true, |b| &mlb < b) {
+                            mod_lb = Some(mlb);
+                        }
+                        // disks entirely inside |z| < 1 and |z| < 2 (certified counts if none straddles)
+                        let modub = isqrt_ceil(&(x * x + y * y)) + &enc.radii[i];
+                        for (k, rad) in [1u64, 2].iter().enumerate() {
+                            let rr = BigInt::from(*rad) << s;
+                            if modub < rr {
+                                inside[k] += 1;
+                            } else if isqrt_floor(&(x * x + y * y)) - &enc.radii[i] <= rr {
+                                straddle[k] += 1;
+                            }
+                        }
                     }
+                    let mod_lb = mod_lb.unwrap();
                     let (lb, ilb) = best_lb.unwrap();
                     let (_, inear) = near.unwrap();
                     // isolation of the nearest disk
@@ -1412,7 +1462,17 @@ fn main() {
                         d + ri
                     };
                     println!(
-                        "  {} {}: degree {} (+ z^{}); max disk radius {:.2e}; all zeros at distance >= {:.12} from [0,1] (attained at disk {}); nearest disk z = {:+.12} {:+.12}i radius {:.2e}, isolated: {}{} [{:.1} s]",
+                        "  {} {}: all nonzero zeros have |z| >= {:.9}; zeros in |z|<1: {}{}, in |z|<2: {}{}",
+                        tag_name(h),
+                        kind,
+                        unit(&mod_lb),
+                        inside[0],
+                        if straddle[0] == 0 { "" } else { " (a disk straddles |z|=1)" },
+                        inside[1],
+                        if straddle[1] == 0 { "" } else { " (a disk straddles |z|=2)" }
+                    );
+                    println!(
+                        "  {} {}: degree {} (+ z^{}); max disk radius {:.2e}; all zeros at distance >= {:.12} from [0,1] (attained at disk {}); nearest disk z = {:+.15} {:+.15}i radius {:.2e}, isolated: {}{} [{:.1} s]",
                         tag_name(h),
                         kind,
                         n,
@@ -1420,11 +1480,11 @@ fn main() {
                         unit(&rmax),
                         unit(&lb),
                         if ilb == inear { "nearest".to_string() } else { format!("{:+.6}{:+.6}i", roots[ilb].re, roots[ilb].im) },
-                        roots[inear].re,
-                        roots[inear].im,
+                        unit(xi),
+                        unit(yi),
                         unit(ri),
                         isolated,
-                        if isolated { format!(" -> exactly one zero there, distance in [{:.12}, {:.12}]", unit(&(dist_seg_lb(xi, yi, s) - ri)), unit(&ub)) } else { String::new() },
+                        if isolated { format!(" -> exactly one zero there, distance in [{:.15}, {:.15}]", unit(&(dist_seg_lb(xi, yi, s) - ri)), unit(&ub)) } else { String::new() },
                         start.elapsed().as_secs_f64()
                     );
                 }
@@ -1462,6 +1522,19 @@ fn main() {
             );
             println!("  distance of the zero to [0,1]: {:.15} +- 2^-{}", dist_segment(cf), rbits);
             println!("  |zero| = {:.15} +- 2^-{}", cf.abs(), rbits);
+            // which other sector traces vanish in the disk?
+            let mut line = String::from("  other traces nonzero on the closed disk:");
+            for hh in 0..5 {
+                for (kk, jj) in [("short", js), ("double", jd)] {
+                    if hh == h {
+                        continue;
+                    }
+                    let (_, other) = trim(pf.get(hh, jj));
+                    let (ok, _) = certify_nonzero(&other, &cert);
+                    line += &format!(" {} {} {};", tag_name(hh), kk, if ok { "yes" } else { "NOT CERTIFIED" });
+                }
+            }
+            println!("{}", line);
         }
         _ => {
             eprintln!("usage: see the header of ym_r76_sector_square.rs");

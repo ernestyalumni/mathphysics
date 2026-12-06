@@ -1,0 +1,36 @@
+certify 3x3 m=2 sector phys short zero near +1.029973+0.307709i
+  center c = 1.0299734967536012959309448236879411826304 + 0.3077085356285485729340225705726751184203 i (exact dyadic, 2^-400)
+  radius r = 2^-240
+  Rouche: exactly one zero of the short trace in |z-c| < r: CERTIFIED [deg 54 log2|p(c)| -183.0 log2|p'(c)| 218.0 log2 p''(rho+r) 223.0 (scaled units)]
+  other trace nonzero on |z-c| <= r: CERTIFIED (log2 |other(c)| = 426.0 in scaled units)
+  distance of the zero to [0,1]: 0.309164929133794 +- 2^-240
+  |zero| = 1.074955788352947 +- 2^-240
+  other traces nonzero on the closed disk: (0,0) short yes; (0,0) double yes; (1,0) short yes; (1,0) double yes; (0,1) short yes; (0,1) double yes; (1,1) short yes; (1,1) double yes;
+
+real	0m0.091s
+user	0m0.089s
+sys	0m0.002s
+certify 3x3 m=2 sector (0,0) short zero near +1.036746+0.348394i
+  center c = 1.0367460614086129164931721298257192968274 + 0.3483944158047543725918251791774603866213 i (exact dyadic, 2^-400)
+  radius r = 2^-240
+  Rouche: exactly one zero of the short trace in |z-c| < r: CERTIFIED [deg 54 log2|p(c)| -183.0 log2|p'(c)| 218.0 log2 p''(rho+r) 223.0 (scaled units)]
+  other trace nonzero on |z-c| <= r: CERTIFIED (log2 |other(c)| = 424.0 in scaled units)
+  distance of the zero to [0,1]: 0.350326907320836 +- 2^-240
+  |zero| = 1.093718914900079 +- 2^-240
+  other traces nonzero on the closed disk: (1,0) short yes; (1,0) double yes; (0,1) short yes; (0,1) double yes; (1,1) short yes; (1,1) double yes; phys short yes; phys double yes;
+certify 3x3 m=2 sector phys double zero near +1.019067+0.335622i
+  center c = 1.0190673474780429781067016931603691023922 + 0.3356224502062357480192123792334359360195 i (exact dyadic, 2^-400)
+  radius r = 2^-240
+  Rouche: exactly one zero of the double trace in |z-c| < r: CERTIFIED [deg 108 log2|p(c)| 30.0 log2|p'(c)| 430.0 log2 p''(rho+r) 440.0 (scaled units)]
+  other trace nonzero on |z-c| <= r: CERTIFIED (log2 |other(c)| = 213.0 in scaled units)
+  distance of the zero to [0,1]: 0.336163639946806 +- 2^-240
+  |zero| = 1.072912246075312 +- 2^-240
+  other traces nonzero on the closed disk: (0,0) short yes; (0,0) double yes; (1,0) short yes; (1,0) double yes; (0,1) short yes; (0,1) double yes; (1,1) short yes; (1,1) double yes;
+certify 3x3 m=2 sector (0,0) double zero near +1.026356-0.327359i
+  center c = 1.0263563787234254747322192555262206299925 + -0.3273591750344046023910685342450599942157 i (exact dyadic, 2^-400)
+  radius r = 2^-240
+  Rouche: exactly one zero of the double trace in |z-c| < r: CERTIFIED [deg 108 log2|p(c)| 30.0 log2|p'(c)| 430.0 log2 p''(rho+r) 441.0 (scaled units)]
+  other trace nonzero on |z-c| <= r: CERTIFIED (log2 |other(c)| = 212.0 in scaled units)
+  distance of the zero to [0,1]: 0.328418465039070 +- 2^-240
+  |zero| = 1.077298215734840 +- 2^-240
+  other traces nonzero on the closed disk: (1,0) short yes; (1,0) double yes; (0,1) short yes; (0,1) double yes; (1,1) short yes; (1,1) double yes; phys short yes; phys double yes;

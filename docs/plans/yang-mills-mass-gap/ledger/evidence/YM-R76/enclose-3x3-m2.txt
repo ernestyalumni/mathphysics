@@ -1,0 +1,21 @@
+enclose 3x3 m = 2: disks |z - z_i| <= n|w_i| from exact Weierstrass corrections
+  (0,0) short: all nonzero zeros have |z| >= 1.093718915; zeros in |z|<1: 0, in |z|<2: 20
+  (0,0) short: degree 54 (+ z^0); max disk radius 1.21e-56; all zeros at distance >= 0.350326907321 from [0,1] (attained at disk +1.036746-0.348394i); nearest disk z = +1.036746061408613 +0.348394415804754i radius 8.76e-57, isolated: true -> exactly one zero there, distance in [0.350326907320836, 0.350326907320836] [0.3 s]
+  (0,0) double: all nonzero zeros have |z| >= 1.077298216; zeros in |z|<1: 0, in |z|<2: 38
+  (0,0) double: degree 108 (+ z^0); max disk radius 2.23e-56; all zeros at distance >= 0.328418465039 from [0,1] (attained at disk nearest); nearest disk z = +1.026356378723426 -0.327359175034405i radius 1.75e-56, isolated: true -> exactly one zero there, distance in [0.328418465039070, 0.328418465039070] [1.6 s]
+  (1,0) short: all nonzero zeros have |z| >= 0.845971592; zeros in |z|<1: 4, in |z|<2: 18
+  (1,0) short: degree 48 (+ z^6); max disk radius 1.00e-56; all zeros at distance >= 0.443826830944 from [0,1] (attained at disk +0.720198-0.443827i); nearest disk z = +0.720198360331760 +0.443826830944019i radius 8.44e-57, isolated: true -> exactly one zero there, distance in [0.443826830944019, 0.443826830944019] [0.2 s]
+  (1,0) double: all nonzero zeros have |z| >= 0.669134959; zeros in |z|<1: 12, in |z|<2: 36
+  (1,0) double: degree 96 (+ z^12); max disk radius 2.13e-56; all zeros at distance >= 0.466825948055 from [0,1] (attained at disk nearest); nearest disk z = +0.479390370860701 -0.466825948054688i radius 1.19e-56, isolated: true -> exactly one zero there, distance in [0.466825948054688, 0.466825948054688] [1.2 s]
+  (0,1) short: all nonzero zeros have |z| >= 0.845971592; zeros in |z|<1: 4, in |z|<2: 18
+  (0,1) short: degree 48 (+ z^6); max disk radius 1.00e-56; all zeros at distance >= 0.443826830944 from [0,1] (attained at disk +0.720198-0.443827i); nearest disk z = +0.720198360331760 +0.443826830944019i radius 8.44e-57, isolated: true -> exactly one zero there, distance in [0.443826830944019, 0.443826830944019] [0.2 s]
+  (0,1) double: all nonzero zeros have |z| >= 0.669134959; zeros in |z|<1: 12, in |z|<2: 36
+  (0,1) double: degree 96 (+ z^12); max disk radius 2.13e-56; all zeros at distance >= 0.466825948055 from [0,1] (attained at disk nearest); nearest disk z = +0.479390370860701 -0.466825948054688i radius 1.19e-56, isolated: true -> exactly one zero there, distance in [0.466825948054688, 0.466825948054688] [1.0 s]
+  (1,1) short: all nonzero zeros have |z| >= 0.086117873; zeros in |z|<1: 12, in |z|<2: 20
+  (1,1) short: degree 48 (+ z^6); max disk radius 9.08e-57; all zeros at distance >= 0.086117873191 from [0,1] (attained at disk nearest); nearest disk z = -0.039214831274691 +0.076671279440666i radius 8.92e-57, isolated: true -> exactly one zero there, distance in [0.086117873191174, 0.086117873191174] [0.1 s]
+  (1,1) double: all nonzero zeros have |z| >= 0.065575581; zeros in |z|<1: 22, in |z|<2: 46
+  (1,1) double: degree 96 (+ z^12); max disk radius 1.93e-56; all zeros at distance >= 0.065575580698 from [0,1] (attained at disk nearest); nearest disk z = -0.047628211178065 +0.045074497044395i radius 1.86e-56, isolated: true -> exactly one zero there, distance in [0.065575580697600, 0.065575580697600] [1.2 s]
+  phys short: all nonzero zeros have |z| >= 1.074955788; zeros in |z|<1: 0, in |z|<2: 20
+  phys short: degree 54 (+ z^0); max disk radius 1.08e-56; all zeros at distance >= 0.309164929134 from [0,1] (attained at disk nearest); nearest disk z = +1.029973496753601 +0.307708535628549i radius 8.28e-57, isolated: true -> exactly one zero there, distance in [0.309164929133794, 0.309164929133794] [0.3 s]
+  phys double: all nonzero zeros have |z| >= 1.072912246; zeros in |z|<1: 0, in |z|<2: 42
+  phys double: degree 108 (+ z^0); max disk radius 2.18e-56; all zeros at distance >= 0.336163639947 from [0,1] (attained at disk nearest); nearest disk z = +1.019067347478043 +0.335622450206236i radius 1.72e-56, isolated: true -> exactly one zero there, distance in [0.336163639946806, 0.336163639946806] [1.6 s]
