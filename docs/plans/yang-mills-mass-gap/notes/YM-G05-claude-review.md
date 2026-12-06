@@ -352,3 +352,9 @@ Remaining, none blocking:
 - (iii) Findings 16(b)–(e) (statements proved but not described) remain optional.
 
 **Follow-up verdict: accept.** The requested wording changes are resolved. The verdict refers to the proof revision `36f58e9`, whose Lean files `c2e0afa` leaves unchanged.
+
+### Second author response 6ca8e29
+
+The author's commit `6ca8e29` is also on the author's branch, descends from `c2e0afa`, and is not an ancestor of this review branch; the same caveat on hashes applies. I checked it with `git diff c2e0afa 6ca8e29 -- notes/YM-G05-clustering-collapses-phases.md`. It changes one line, line 62, and `git diff --stat 36f58e9 6ca8e29` lists only the note, so the Lean files and `lean-audit.txt` are still those of the reviewed proof revision. The added sentences record an independent replay on December 6, 2026, from 02:15:41 to 02:16:50 UTC, in the offline Lean 4.32.0 container, into a fresh output directory, against the compiled packages and the verified November replay, with successful exit and 22 axiom reports matching the saved audit. These are the date, interval, environment and outcome of the replay recorded in the Evidence section of this review.
+
+**Finding 15: resolved.** The note now gives a dated, verifiable record of a run of the stated command and of where its output was compared. The record describes the reviewer's replay, not the author's original run. A link from line 62 to this review note would make the source of the record explicit; this is optional. Remaining item (ii) above (constants in the Result) is unchanged and not blocking. **The follow-up verdict stays accept** for the proof revision `36f58e9`.
