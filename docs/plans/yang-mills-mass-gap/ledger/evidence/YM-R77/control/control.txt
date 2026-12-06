@@ -1,0 +1,33 @@
+[A] two-dimensional Z2 Wilson theory, periodic 3x3 torus, A = 9 plaquettes, all 2^18 link configurations
+  beta 0.30  <eta> 2.913600753037e-1 (formula, max abs dev 6.5e-13)  connected, 72 ordered pairs: min 1.490987786531e-4 max 1.490987786533e-4  c_A(s) 1.490987784348e-4 (max rel dev 1.5e-9)  spread (max-min)/min 1.4e-12
+  beta 0.70  <eta> 6.155456462233e-1 (formula, max abs dev 2.8e-12)  connected, 72 ordered pairs: min 1.161465540740e-2 max 1.161465540740e-2  c_A(s) 1.161465540574e-2 (max rel dev 1.4e-10)  spread (max-min)/min 3.2e-13
+  beta 1.20  <eta> 8.932261148461e-1 (formula, max abs dev 5.1e-13)  connected, 72 ordered pairs: min 1.824743371263e-2 max 1.824743371263e-2  c_A(s) 1.824743371279e-2 (max rel dev 9.2e-12)  spread (max-min)/min 3.9e-13
+
+[B] three-dimensional Z2 Wilson theory, temporal-gauge transfer matrix on gauge-invariant states; observable: one spatial plaquette; separations s_g = 2, s_h = 4
+[B1] rows: positivity and logarithmic convexity
+  row   2x2x12 beta 0.7000: invariant states 32, Jacobi residual 4.0e-15, G(s)<0 for 0 of 11 separations, min_s [G(s-1)G(s+1)-G(s)^2]/G(s)^2 = 9.287e-3
+      G(1..6) = 1.195214e-2 1.099379e-3 2.355736e-4 1.563015e-4 1.486165e-4 1.479312e-4   shape r = G(4)/G(2) = 1.4217256339e-1
+  row   2x4x24 beta 0.7000: invariant states 512, Jacobi residual 7.9e-14, G(s)<0 for 0 of 23 separations, min_s [G(s-1)G(s+1)-G(s)^2]/G(s)^2 = 2.494e-5
+      G(1..6) = 2.015175e-2 2.986931e-3 6.988805e-4 2.854377e-4 1.988375e-4 1.795936e-4   shape r = G(4)/G(2) = 9.5562182562e-2
+  row   2x4x24 beta 0.7200: invariant states 512, Jacobi residual 8.6e-14, G(s)<0 for 0 of 23 separations, min_s [G(s-1)G(s+1)-G(s)^2]/G(s)^2 = 1.088e-5
+      G(1..6) = 1.503960e-2 2.122356e-3 5.040226e-4 2.302233e-4 1.765298e-4 1.653449e-4   shape r = G(4)/G(2) = 1.0847530845e-1
+  row   2x2x12 beta 0.3000: invariant states 32, Jacobi residual 2.1e-14, G(s)<0 for 0 of 11 separations, min_s [G(s-1)G(s+1)-G(s)^2]/G(s)^2 = 6.331e-2
+      G(1..6) = 6.899659e-3 6.322199e-5 6.736531e-7 7.958116e-9 9.996394e-11 2.832531e-12   shape r = G(4)/G(2) = 1.2587576488e-4
+  row   2x4x24 beta 0.3000: invariant states 512, Jacobi residual 4.0e-13, G(s)<0 for 0 of 23 separations, min_s [G(s-1)G(s+1)-G(s)^2]/G(s)^2 = 1.354e-2
+      G(1..6) = 6.627705e-3 5.195519e-5 4.346765e-7 3.839955e-9 3.545545e-11 3.390619e-13   shape r = G(4)/G(2) = 7.3908974101e-5
+  row   2x4x24 beta 0.3100: invariant states 512, Jacobi residual 4.2e-13, G(s)<0 for 0 of 23 separations, min_s [G(s-1)G(s+1)-G(s)^2]/G(s)^2 = 1.456e-2
+      G(1..6) = 7.457716e-3 6.654266e-5 6.362166e-7 6.443780e-9 6.838754e-11 7.531839e-13   shape r = G(4)/G(2) = 9.6836820413e-5
+[B2] cross product, volume term V and tuning term W
+  pair: p = 2x2x12 at b_p 0.7000, q = 2x4x24 at b_q 0.7200
+      Delta 7.862493e-8  V 1.530577e-7  W -8.186060e-8  identity residual |lhs-rhs|/|lhs| 6.6e-16
+      r_p 1.42172563e-1  r_q(b_p) 9.55621826e-2  r_q(b_q) 1.08475308e-1  volume part r_p-r_q(b_p) 4.661e-2  tuning part r_q(b_p)-r_q(b_q) -1.291e-2
+      |Delta| 7.862e-8; references D_p(g) 1.099e-3, D_q(g) 2.122e-3; |r_p-r_q| 3.370e-2; |log r_p - log r_q| 0.2705
+  pair: p = 2x2x12 at b_p 0.3000, q = 2x4x24 at b_q 0.3100
+      Delta 1.221657e-13  V 1.706959e-13  W -7.926699e-14  identity residual |lhs-rhs|/|lhs| 1.2e-16
+      r_p 1.25875765e-4  r_q(b_p) 7.39089741e-5  r_q(b_q) 9.68368204e-5  volume part r_p-r_q(b_p) 5.197e-5  tuning part r_q(b_p)-r_q(b_q) -2.293e-5
+      |Delta| 1.222e-13; references D_p(g) 6.322e-5, D_q(g) 6.654e-5; |r_p-r_q| 2.904e-5; |log r_p - log r_q| 0.2623
+[B3] coupling sensitivity of the shape on the large torus (central difference)
+  beta 0.710: d log r_q / d beta = 6.360418  (d log G(s_g)/d beta -17.113539, d log G(s_h)/d beta -10.753121)
+  beta 0.305: d log r_q / d beta = 27.016298  (d log G(s_g)/d beta 24.743735, d log G(s_h)/d beta 51.760033)
+[B4] affine change of the observable, a*eta + c with a = 3, c = 5, on the first pair
+  Delta(a,c)/Delta(1,0) = 80.999999999992 (a^4 = 81); shape ratio change -1.1e-13

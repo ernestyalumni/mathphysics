@@ -1,0 +1,11 @@
+[package]
+name = "ym-r77-control"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Finite Z2 Wilson controls for the normalized action shape across volumes and tunings (YM-R77)"
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
