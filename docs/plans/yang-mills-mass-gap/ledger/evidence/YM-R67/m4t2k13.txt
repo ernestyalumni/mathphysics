@@ -1,0 +1,30 @@
+# YM-R67 cover_z2: Z2 gauge theory, B = 2x4x4, D = 4x4x4, series in u = tanh(beta) through order 13
+# flux states 131072 (dim Z_1 = 17), spatial plaquette subsets 65536
+CHECK transfer trace = slice enumeration of closed sets, B and D, orders 0..13: pass
+# polymers with at most 13 plaquettes: B 632 (minimal size 6), D 640 (minimal size 6)
+# columns: order | Z_B coeff | Z_D coeff | n*[u^n]log Z_B | n*[u^n]log Z_D | n*kappa_n (transfer) | 2*R_B,n | 2*R_D,n | 2*lift_B,n | 2*lift_D,n | 2*cut_B,n | 2*cut_D,n | 2*R_B,n singles | 2*R_D,n singles
+# (cluster columns in units of 1/2; lift = trivial-monodromy B clusters / deck-free D clusters; cut = those lifting clusters that meet the cut)
+1	0	0	0	0	0	0	0	0	0	0	0	0	0
+2	0	0	0	0	0	0	0	0	0	0	0	0	0
+3	0	0	0	0	0	0	0	0	0	0	0	0	0
+4	0	0	0	0	0	0	0	0	0	0	0	0	0
+5	0	0	0	0	0	0	0	0	0	0	0	0	0
+6	32	64	192	384	0	0	0	64	128	64	128	0	0
+7	0	0	0	0	0	0	0	0	0	0	0	0	0
+8	24	0	192	0	384	48	0	0	0	0	0	48	0
+9	0	0	0	0	0	0	0	0	0	0	0	0	0
+10	64	192	640	1920	-640	0	128	128	256	128	256	0	128
+11	0	0	0	0	0	0	0	0	0	0	0	0	0
+12	800	1824	3456	-2688	9600	736	-128	-160	-320	-160	-320	896	512
+13	0	0	0	0	0	0	0	0	0	0	0	0	0
+CHECK cluster sum over all clusters = log transfer trace, B and D: pass
+CHECK lifting bijection (deck-free D clusters = 2 x trivial-monodromy B clusters, also on the cut): pass
+CHECK kappa(transfer) = 2 R_B - R_D (non-lifting clusters): pass
+LEADING kappa = (384/8) u^8 + O(u^9)
+LEADING B winding polymers of size 8: 24 (8 in a nonzero flux sector, 16 flux-free); slabs occupied: {2}
+LEADING D deck-meeting polymers of size 8: 0; single-polymer part of 2R_B at this order: 48
+NOTE first nonzero order of log Z_B: 6 (coefficient 192/6); kappa vanishes below order 8
+
+real	3m43.227s
+user	3m42.216s
+sys	0m0.875s
