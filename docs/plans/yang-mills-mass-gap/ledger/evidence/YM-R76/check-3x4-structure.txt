@@ -1,0 +1,4 @@
+check 3x4: jmax 2 primes 1 points z = 0, 1, ... (0 points)
+  dual T(1) equals V K V K entrywise in all four sectors, mod each prime: ok
+  dual T(0) equals the projector onto the empty cycle: ok
+  dual and primal sector traces agree: 0 comparisons (4 sectors, j in {1,2,4,8} up to 2, 0 points, 1 primes)

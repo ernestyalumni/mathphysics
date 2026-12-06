@@ -1,0 +1,5 @@
+check 2x2: jmax 8 primes 1 points z = 0, 1, ... (97 points)
+  dual T(1) equals V K V K entrywise in all four sectors, mod each prime: ok
+  Kronecker (butterfly) and dense filling tables agree at z = 0, 1, 2, 3, -1: ok
+  dual T(0) equals the projector onto the empty cycle: ok
+  dual and primal sector traces agree: 1552 comparisons (4 sectors, j in {1,2,4,8} up to 8, 97 points, 1 primes)

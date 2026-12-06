@@ -30,8 +30,24 @@ use std::time::Instant;
 // ---------------------------------------------------------------------------------------------
 // Modular arithmetic modulo primes below 2^61.
 
+/// Reduction of any u128 modulo p = 2^61 - c with c < 2^12 (all primes used here), by two
+/// folds 2^61 = c (mod p) and one final subtraction.
+#[inline]
+fn red128(x: u128, p: u64) -> u64 {
+    let c = ((1u64 << 61) - p) as u128;
+    debug_assert!(c < 4096);
+    let mask = (1u128 << 61) - 1;
+    let t = (x >> 61) * c + (x & mask);
+    let r = ((t >> 61) * c + (t & mask)) as u64;
+    if r >= p {
+        r - p
+    } else {
+        r
+    }
+}
+#[inline]
 fn mulm(a: u64, b: u64, p: u64) -> u64 {
-    ((a as u128 * b as u128) % p as u128) as u64
+    red128(a as u128 * b as u128, p)
 }
 fn addm(a: u64, b: u64, p: u64) -> u64 {
     let s = a + b;
@@ -104,6 +120,7 @@ fn primes(count: usize) -> Vec<u64> {
     let mut out = Vec::new();
     let mut n = (1u64 << 61) - 1;
     while out.len() < count {
+        assert!((1u64 << 61) - n < 4096);
         if is_prime(n) {
             out.push(n);
         }
@@ -114,7 +131,6 @@ fn primes(count: usize) -> Vec<u64> {
 
 /// Dot product of two equal-length slices mod p, with delayed reduction.
 fn dotm(a: &[u64], b: &[u64], p: u64) -> u64 {
-    let p128 = p as u128;
     let mut s: u64 = 0;
     let mut k = 0;
     let n = a.len();
@@ -124,7 +140,7 @@ fn dotm(a: &[u64], b: &[u64], p: u64) -> u64 {
         for t in k..end {
             acc += a[t] as u128 * b[t] as u128;
         }
-        s = addm(s, (acc % p128) as u64, p);
+        s = addm(s, red128(acc, p), p);
         k = end;
     }
     s
@@ -268,7 +284,7 @@ fn weights(p: u64) -> Weights {
 
 /// Returns the four sector matrices T_h(z), each n x n with n = 2^(nf-1); state S <-> cycle
 /// rep(h) + dS, S a subset of the first nf-1 faces.
-fn dual_point(t: &Torus, z: u64, p: u64, w: &Weights) -> Vec<Vec<u64>> {
+fn dual_point_dense(t: &Torus, z: u64, p: u64, w: &Weights) -> Vec<Vec<u64>> {
     let nf = t.nf;
     let full = 1usize << nf;
     let n = full >> 1;
@@ -332,6 +348,59 @@ fn dual_point(t: &Torus, z: u64, p: u64, w: &Weights) -> Vec<Vec<u64>> {
         for s in 0..n {
             for sp in 0..n {
                 tm[s * n + sp] = g[(s ^ sp) * n + sp];
+            }
+        }
+        out.push(tm);
+    }
+    out
+}
+
+/// Same matrices as `dual_point_dense`, using that prod_p M[F_p][S1_p] is a Kronecker product:
+/// for each column S', the vector H[S'][.] is multiplied by the tensor power of M face by face
+/// (|F| 2^|F| operations instead of 4^|F|), then the two fillings F and F^c are added.
+fn dual_point(t: &Torus, z: u64, p: u64, w: &Weights) -> Vec<Vec<u64>> {
+    let nf = t.nf;
+    let full = 1usize << nf;
+    let n = full >> 1;
+    let zv = mulm(z, w.v, p);
+    let zv2 = mulm(zv, w.v, p);
+    let u2 = mulm(w.u, w.u, p);
+    let zu2 = mulm(z, u2, p);
+    let alpha = mulm(w.u, invm(addm(1, u2, p), p), p);
+    let hb = mulm(alpha, addm(1, zu2, p), p);
+    // M[F_p][S1_p]
+    let (m00, m01, m10, m11) = (1u64, zv2, zv, zv);
+    let mut hbp = vec![1u64; t.ne + 1];
+    let mut zp = vec![1u64; t.ne + 1];
+    for k in 1..=t.ne {
+        hbp[k] = mulm(hbp[k - 1], hb, p);
+        zp[k] = mulm(zp[k - 1], zu2, p);
+    }
+    let bd1: Vec<u32> = (0..full as u32).map(|s| t.bd(s)).collect();
+    let bc: Vec<u64> = bd1.iter().map(|b| hbp[b.count_ones() as usize]).collect();
+    let mut out = Vec::with_capacity(4);
+    let mut y = vec![0u64; full];
+    for h in 0..4 {
+        let rep = t.rep(h);
+        let mut tm = vec![0u64; n * n]; // T[S][S'] = G[S xor S'][S']
+        for sp in 0..n {
+            let cp = rep ^ bd1[sp];
+            for s1 in 0..full {
+                y[s1] = mulm(bc[s1], zp[(cp & !bd1[s1]).count_ones() as usize], p);
+            }
+            for q in 0..nf {
+                let bit = 1usize << q;
+                for i in 0..full {
+                    if i & bit == 0 {
+                        let a0 = y[i];
+                        let a1 = y[i | bit];
+                        y[i] = addm(mulm(m00, a0, p), mulm(m01, a1, p), p);
+                        y[i | bit] = addm(mulm(m10, a0, p), mulm(m11, a1, p), p);
+                    }
+                }
+            }
+            for f in 0..n {
+                tm[(f ^ sp) * n + sp] = addm(y[f], y[f ^ (full - 1)], p);
             }
         }
         out.push(tm);
@@ -1177,7 +1246,9 @@ fn main() {
             let pl = plan(&t, jmax);
             let n = 1usize << (t.nf - 1);
             let full = 1usize << t.nf;
-            let mut mults = 4 * (n * full * n) + full * full * t.nf;
+            // Kronecker build: per sector and column, 2^|F| entries of H and |F| 2^(|F|-1)
+            // butterflies of four products each; then n^3 per matrix product.
+            let mut mults = 4 * n * (full + t.nf * full * 2) + 4 * n * n;
             mults += 4 * if jmax >= 8 { 2 * n * n * n } else if jmax >= 4 { n * n * n } else { 0 };
             println!(
                 "torus {}x{}: edges {} faces {} cycles {} sector size {}",
@@ -1201,7 +1272,7 @@ fn main() {
             );
             println!(
                 "  memory per thread about {:.1} MB",
-                ((n * full) * 3 + full * full + 6 * n * n) as f64 * 8.0 / 1e6
+                (full + 6 * n * n) as f64 * 8.0 / 1e6
             );
         }
         "check" => {
@@ -1216,6 +1287,11 @@ fn main() {
             for &p in &ps {
                 let w = weights(p);
                 let tm = dual_point(&t, 1, p, &w);
+                if t.nf <= 9 {
+                    for z in [0u64, 1, 2, 3, p - 1] {
+                        assert_eq!(dual_point(&t, z, p, &w), dual_point_dense(&t, z, p, &w), "butterfly != dense");
+                    }
+                }
                 let fine = dual_fine_vkvk(&t, p, &w);
                 for h in 0..4 {
                     assert_eq!(tm[h], fine[h], "T(1) != VKVK in sector {}", h);
@@ -1232,6 +1308,9 @@ fn main() {
                 }
             }
             println!("  dual T(1) equals V K V K entrywise in all four sectors, mod each prime: ok");
+            if t.nf <= 9 {
+                println!("  Kronecker (butterfly) and dense filling tables agree at z = 0, 1, 2, 3, -1: ok");
+            }
             println!("  dual T(0) equals the projector onto the empty cycle: ok");
             // 2. dual vs primal sector traces
             let start = Instant::now();
