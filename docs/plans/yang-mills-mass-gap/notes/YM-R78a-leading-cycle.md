@@ -40,6 +40,21 @@ On the isolated four-edge cycle with its single plaquette, the gauge-invariant c
 
 Indeed the first two powers in ∧²T are z⁴S and z⁵(F⊗I+I⊗F)S on the antisymmetric subspace. The linear term of Z₄ is 4⟨1,F1⟩. Taking the quotient gives the displayed difference. The SU(2) product rule χ_d²=Σ_{j=0}^{d−1}χ_{2j+1} expresses the bracket as Σ_{j=1}^{d−1}∫exp(λτ)χ_{2j+1} dU. Each term equals 2(2j+1)I_{2j+1}(λ)/λ, positive for real λ≠0. Thus the magnetic coupling contributes at the very next degree on this geometry. A direct computation on the full one-variable character space independently gives the degree-eight result. Neither computation estimates the sum of all higher terms.
 
+## The first magnetic correction on the four-dimensional periodic box
+
+For L≥5 and m≥2 the coefficient at degree 4m+1 also has an explicit expression. Write F=M′(0)=Σ_p F_p, with F_p=exp(λτ(U_p))−1. In the fixed electric basis every eigenvalue of ∧²E(z) is an exact monomial. Denote its coefficient at degree five by U. The range of U is orthogonal to that of the degree-four coefficient S. Consequently the coefficient at degree five in ∧²T is U+(F⊗I+I⊗F)S, and the term containing U has zero trace against S^(m−1). Expanding the m-th power under the trace gives m Tr[(F⊗I+I⊗F)S^m] at degree 4m+1. The linear term of Z_{2m} is 2m⟨1,F1⟩. In the log defect these terms combine to give
+
+    [z^(4m+1)]H_m = 2m Σ_{C,d≥2} ρ_d^(4m)
+                     (⟨χ_d(U_C),Fχ_d(U_C)⟩−⟨1,F1⟩).
+
+Here C runs over elementary unoriented square cycles. For distinct C and p, each contains an edge absent from the other. Condition on all links except one such edge in each cycle. Those two edges are independent Haar variables and each appears just once in its own holonomy. The two conditional holonomies are independent Haar, so the contribution of F_p cancels for p≠C. The surviving term is exactly the one-square integral above. Thus for λ≠0 the coefficient equals
+
+    2m (3L³) Σ_{d≥2} ρ_d^(4m) Σ_{j=1}^{d−1} 2(2j+1) I_{2j+1}(λ)/λ.
+
+It is strictly positive at positive electric coupling. The same expression has value zero at λ=0. The absolute value of the per-cycle bracket is at most exp(|λ|)−exp(−|λ|), since both expectations of the single-face exponential use probability measures. Hence the magnitude of this next coefficient is at most m exp(|λ|) times the leading coefficient. Along L=2m, λ=β=O(log m), both coefficients decay with a polynomial prefactor times exp(−c m/log m). The cancellation of the remote plaquettes is essential for the stated local formula. No uniform summation in the Taylor degree is being used.
+
+Run `python3 -B cycle_magnetic.py` alongside the other checks for rational enclosures of the coefficient and a direct shared-edge check in the permutation group on three letters. At β=λ=1, m=2, L=5 the degree-nine coefficient is 0.002210399703907772 to the precision shown.
+
 ## Finite checks and interpretation
 
 With β=1 and m=2, exact rational enclosures from the positive Bessel series give the following rounded coefficients.
