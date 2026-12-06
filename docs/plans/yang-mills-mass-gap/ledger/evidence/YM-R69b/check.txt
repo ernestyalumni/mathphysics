@@ -2,3 +2,5 @@
 2x3 torus, z=1/3: mean=17/65, d(mean)/d(beta)=-3078/4225
 2x3 torus, z=1/4: mean=1412/8177, d(mean)/d(beta)=-34588928/66863329
 12 exact checks of the period-uniform cutoff bound
+imposed dyadic limit difference = 33/4624
+4x2 to 2x1 exact blocking: all 16 coarse link configurations agree

@@ -4,7 +4,7 @@ from collections import Counter
 from fractions import Fraction
 
 
-def link_histogram(width, height):
+def lattice_masks(width, height):
     area = width * height
 
     def plaquette_mask(x, y):
@@ -13,7 +13,12 @@ def link_histogram(width, height):
         up = ((y + 1) % height) * width + x % width
         return (1 << here) ^ (1 << (area + right)) ^ (1 << up) ^ (1 << (area + here))
 
-    faces = [plaquette_mask(x, y) for y in range(height) for x in range(width)]
+    return [plaquette_mask(x, y) for y in range(height) for x in range(width)]
+
+
+def link_histogram(width, height):
+    area = width * height
+    faces = lattice_masks(width, height)
     tallies = Counter()
     for links in range(1 << (2 * area)):
         defects = [(mask & links).bit_count() % 2 for mask in faces]
@@ -48,6 +53,26 @@ def parity_moment_and_slope(area, z):
     return numerator / partition, slope
 
 
+def check_block_law():
+    # 4x2 -> 2x1, keeping the products along every length-two coarse edge.
+    fine_faces = lattice_masks(4, 2)
+    coarse_faces = lattice_masks(2, 1)
+    horizontal = [(1 << x) | (1 << (x + 1)) for x in (0, 2)]
+    vertical = [(1 << (8 + x)) | (1 << (12 + x)) for x in (0, 2)]
+    coarse_edges = horizontal + vertical
+    marginal = Counter()
+    for links in range(1 << 16):
+        defects = sum((face & links).bit_count() % 2 for face in fine_faces)
+        coarse = sum(((edge & links).bit_count() % 2) << i for i, edge in enumerate(coarse_edges))
+        marginal[coarse] += 2 ** (8 - defects)
+    # Fine z=1/2 gives s=1/3, hence s'=1/81 and z'=40/41.
+    assert len(marginal) == 16
+    for links, mass in marginal.items():
+        defects = sum((face & links).bit_count() % 2 for face in coarse_faces)
+        assert Fraction(mass, marginal[0]) == Fraction(40, 41) ** defects
+    print("4x2 to 2x1 exact blocking: all 16 coarse link configurations agree")
+
+
 def main():
     faces = 6
     tallies = link_histogram(2, 3)
@@ -60,13 +85,16 @@ def main():
     checks = 0
     for denominator in (1, 3, 9):
         for period in (4, 8):
-            for rate in (Fraction(1, 8), Fraction(1, 16)):
+            for rate in (Fraction(1, 8), Fraction(2, 17)):
                 z = rate / denominator**2
                 area = (period * denominator) ** 2
                 moment = denominator**4 * parity_moment_and_slope(area, z)[0]
                 assert abs(moment - 4 * rate**2) <= 8 * rate**3 / denominator**2
                 checks += 1
     print(f"{checks} exact checks of the period-uniform cutoff bound")
+    assert 4 * (Fraction(1, 8)**2 - Fraction(2, 17)**2) == Fraction(33, 4624)
+    print("imposed dyadic limit difference = 33/4624")
+    check_block_law()
 
 
 if __name__ == "__main__":
