@@ -530,6 +530,8 @@ fn main() {
         std::process::exit(2);
     }
     let rule = gauss_legendre_by_bisection(NODES);
+    // One-ratio bound: (1 + r^2)/2 >= exp(-1/45), that is r >= threshold_r.
+    let threshold_r = (2.0 * (-1.0f64 / 45.0).exp() - 1.0).sqrt();
     println!("# f6_audit (YM-N09r): independent reduction of one twist label; standard library only");
 
     // ---- A. The rule.
@@ -809,6 +811,20 @@ fn main() {
     paired((0, half), (half, blocks), "halves, cold starts only", &|r| r.replica % 2 == 1, false);
     paired((0, quarter), (quarter, blocks), "first quarter against the rest, hot starts only", &|r| r.replica % 2 == 0, false);
     paired((0, quarter), (quarter, blocks), "first quarter against the rest, cold starts only", &|r| r.replica % 2 == 1, false);
+    // A longer burn-in, not registered: the first quarter of every run dropped.
+    {
+        let s: Vec<NodeStat> = all_runs.iter().map(|r| node_stat(r, 1, quarter, blocks)).collect();
+        let m: Vec<f64> = s.iter().map(|x| x.mean).collect();
+        let (l, e_reg) = log_ratio(beta, &rule, &m, &s.iter().map(|x| x.registered).collect::<Vec<_>>());
+        let e_rep = log_ratio(beta, &rule, &m, &s.iter().map(|x| x.replica).collect::<Vec<_>>()).1;
+        let r = l.exp();
+        println!(
+            "first quarter of every run dropped (a longer burn-in; not registered): log r1 = {l:+.5} +- {e_reg:.5} (registered rule), +- {e_rep:.5} (replica level); 1 - r1 = {:.5} +- {:.5}; distance to the one-ratio bound {:+.2} registered errors",
+            1.0 - r,
+            r * e_reg,
+            ((threshold_r).ln() - l) / e_reg
+        );
+    }
     // Unpaired groups of runs.
     let group = |filter_a: &dyn Fn(&Run) -> bool, filter_b: &dyn Fn(&Run) -> bool, title: &str, from: usize, to: usize| {
         let a = by_node(filter_a);
@@ -850,7 +866,6 @@ fn main() {
     println!("\n## G. Bootstrap over the runs of each node (20000 resamples, fixed seed)");
     let run_means: Vec<Vec<f64>> = all_runs.iter().map(|r| r.iter().map(|x| mean(&x.integrated)).collect()).collect();
     let mut rng = SplitMix(0x5eed_f6_2026_1206);
-    let threshold_r = (2.0 * (-1.0f64 / 45.0).exp() - 1.0).sqrt();
     let mut samples: Vec<f64> = Vec::with_capacity(20000);
     for _ in 0..20000 {
         let m: Vec<f64> = run_means
@@ -965,6 +980,15 @@ fn main() {
         wmax_o[0], wmax_o[1], wmax_o[2], wmax_o[3], (1.0 + 7.0 * r1 * r1) / 8.0
     );
     println!("  under that ordering the three-ratio condition requires 1 - r1 <= {:.6}, log r1 >= {:.6}", 1.0 - r_ordered, r_ordered.ln());
+    let se_r1 = r1 * ei;
+    let cost_one = -((1.0 + r1 * r1) / 2.0).ln();
+    let cost_ordered = -((1.0 + 7.0 * r1 * r1) / 8.0).ln();
+    println!(
+        "  estimated lower bounds for the cost of this box (first-order errors from the registered error of r1): one ratio {cost_one:.5} +- {:.5}; three ratios under the ordering {cost_ordered:.5} +- {:.5}; 1/45 = {:.5}",
+        2.0 * r1 / (1.0 + r1 * r1) * se_r1,
+        14.0 * r1 / (1.0 + 7.0 * r1 * r1) * se_r1,
+        1.0 / 45.0
+    );
     let methods: Vec<(&str, f64)> = vec![
         ("registered", ei),
         ("replica level", error_of(&replica_errors)),
