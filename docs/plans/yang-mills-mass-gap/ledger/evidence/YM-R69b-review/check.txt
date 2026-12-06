@@ -1,0 +1,26 @@
+1. Separated two-plaquette word, exact polynomial identities
+   2x3 layer, marked plaquettes (0, 0) and (1, 0): 4096 configurations, fiber size 128, partition = c E_6(z) and marked = c z^2 E_4(z) coefficientwise
+   2x3 layer, marked plaquettes (0, 0) and (1, 2): 4096 configurations, fiber size 128, partition = c E_6(z) and marked = c z^2 E_4(z) coefficientwise
+   3x3 layer, marked plaquettes (0, 0) and (1, 0): 262144 configurations, fiber size 1024, partition = c E_9(z) and marked = c z^2 E_7(z) coefficientwise
+   3x3 layer, marked plaquettes (0, 0) and (2, 2): 262144 configurations, fiber size 1024, partition = c E_9(z) and marked = c z^2 E_7(z) coefficientwise
+   4x2 layer, marked plaquettes (0, 0) and (2, 1): 65536 configurations, fiber size 512, partition = c E_8(z) and marked = c z^2 E_6(z) coefficientwise
+   4x3 layer, marked plaquettes (0, 0) and (1, 0): 16777216 configurations, fiber size 8192, partition = c E_12(z) and marked = c z^2 E_10(z) coefficientwise
+   4x3 layer, marked plaquettes (0, 0) and (2, 2): 16777216 configurations, fiber size 8192, partition = c E_12(z) and marked = c z^2 E_10(z) coefficientwise
+   3x4 layer, marked plaquettes (1, 1) and (2, 1): 16777216 configurations, fiber size 8192, partition = c E_12(z) and marked = c z^2 E_10(z) coefficientwise
+2. Exact block renormalization of the layer model
+   4x2 fine -> 2x1 coarse (block 2x2, q = 4 fine plaquettes per coarse plaquette): all 16 coarse link configurations have weight proportional to prod_f [(1+z)^4 + eta_f (1-z)^4] with one constant (0 sectors have zero weight)
+   3x3 fine -> 1x1 coarse (block 3x3, q = 9 fine plaquettes per coarse plaquette): all 4 coarse link configurations have weight proportional to prod_f [(1+z)^9 + eta_f (1-z)^9] with one constant (0 sectors have zero weight)
+   6x2 fine -> 2x1 coarse (block 3x2, q = 6 fine plaquettes per coarse plaquette): all 16 coarse link configurations have weight proportional to prod_f [(1+z)^6 + eta_f (1-z)^6] with one constant (0 sectors have zero weight)
+   6x2 fine -> 2x2 coarse (block 3x1, q = 3 fine plaquettes per coarse plaquette): all 256 coarse link configurations have weight proportional to prod_f [(1+z)^3 + eta_f (1-z)^3] with one constant (0 sectors have zero weight)
+   6x2 fine -> 3x1 coarse (block 2x2, q = 4 fine plaquettes per coarse plaquette): all 64 coarse link configurations have weight proportional to prod_f [(1+z)^4 + eta_f (1-z)^4] with one constant (0 sectors have zero weight)
+   3x4 fine -> 1x2 coarse (block 3x2, q = 6 fine plaquettes per coarse plaquette): all 16 coarse link configurations have weight proportional to prod_f [(1+z)^6 + eta_f (1-z)^6] with one constant (0 sectors have zero weight)
+3. Scalar example against the native per-step cap 1/64
+   note's first-step residual (log 2)/4 = 0.173287; cap 1/64 = 0.015625; ratio = 11.090
+   rescaled pair lambda = 1/8 and (1/8)exp(-1/16): residual 0.015625 (= 1/64), h0 = 1.055346, limits 4 lambda^2 = 0.062500 and 0.055156, difference 0.007344
+4. Threshold period for the common chart of retained supports (illustrative clocks)
+   bar = 2, slope constant 0.05: smallest period (multiple of 4) is P0 = 364
+   bar = 2, slope constant 0.5: smallest period (multiple of 4) is P0 = 364
+   bar = 10, slope constant 0.05: smallest period (multiple of 4) is P0 = 2084
+   bar = 10, slope constant 0.5: smallest period (multiple of 4) is P0 = 2084
+   bar = 300, slope constant 0.05: smallest period (multiple of 4) is P0 = 13404
+   bar = 300, slope constant 0.5: smallest period (multiple of 4) is P0 = 13404
