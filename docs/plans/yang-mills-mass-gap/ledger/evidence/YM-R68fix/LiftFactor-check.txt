@@ -1,0 +1,6 @@
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+'R68fix.density_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fix.density_of_minimizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fix.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R68fix.density_lift_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftFactor compiled; every printed axiom list is within propext, Classical.choice, Quot.sound.
