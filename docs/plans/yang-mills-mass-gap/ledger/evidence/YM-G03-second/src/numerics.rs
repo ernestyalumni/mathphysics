@@ -5,7 +5,7 @@ use crate::alg::{mask, Quat, ALL, TR};
 use crate::chars;
 use crate::engine::powers;
 use crate::field::{qf, qi, Ring, Q};
-use crate::gauge::{exp_b_t1, exp_c_t1, kappas, pattern_t1, pattern_values, plaq, second_order_wv, sum4, wv, TQ};
+use crate::gauge::{exp_b_t1, exp_c_t1, kappas, pattern_t1, pattern_values, second_order_wv, sum4, wv, TQ};
 use crate::hopf::{integrate2, s3_rule, taylor_tail, S3Rule};
 use crate::poly::Moments;
 

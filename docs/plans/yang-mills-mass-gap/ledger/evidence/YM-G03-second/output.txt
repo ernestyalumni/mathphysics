@@ -1,4 +1,3 @@
-warning: unused import: `plaq`
 == O(3) acceptance check (N1 Section 2) ==
 [a,b] = c: PASS
 (2.11) DB_e = 0 and D_rs B_e = S(f_r,f_s)_e [g_r,g_s] on every edge, all pairs r<s: PASS
@@ -14,7 +13,7 @@ Lemma 2.1 display: D^2W((df)g,(df)g) for g = generator 3 vanishes through b^6: P
 gradient invariance R(h, df) = 0 through b^6: PASS
   (non-vacuity) D^2W(hc,hc) = -R(h,h) = [b^0] 0, [b^1] 0, [b^2] 0, [b^3] -1/108, [b^4] 0, [b^5] 7/2160, [b^6] 568/893025
 O(3) acceptance: PASS (all identities exact)
-[o3 done at 1.4s]
+[o3 done at 1.5s]
 
 == Gauge, pointwise exact (rational unit quaternions) ==
 U = (1/5, 2/5, 2/5, 4/5), |U|^2 = 1; V = (2/9, 4/9, 5/9, 2/3), |V|^2 = 1
@@ -60,7 +59,7 @@ RESULT C_1234 nonzero at (U,V): true; C_13 nonzero: true; C_24 nonzero: true
   at the trivial configuration B_p1,1234 = (0, 0, 0, 0)
 RESULT T2: B_1234 nonzero at a generic configuration: true; zero at U=1: true
 gauge pointwise checks: PASS
-[pointwise done at 1.4s]
+[pointwise done at 1.6s]
 
 == Gauge T1, second variation, exact (series in b) ==
 <tau(U_p)> = [b^0] 1/4, [b^1] 13/48, [b^2] -1/32, [b^3] -121/11520, [b^4] 1/288
@@ -98,12 +97,12 @@ quadratic form of the assumed-identity defect: lUU = [b^0] 0, [b^1] -1/3, [b^2] 
   a.c = 0 case gives no cross term (gauge invariance of the form): PASS
 RESULT assumed second-variation identity fails on T1: true
 gauge second-order exact checks: PASS
-[second done at 7.2s]
+[second done at 7.4s]
 
 == Quadrature rule check (exactness on monomials) ==
 degree <= 10: 363 nodes, max |rule - exact| over all monomials = 6.11e-16
 degree <= 18: 1805 nodes, max |rule - exact| over all monomials = 6.00e-15
-[rule done at 7.4s]
+[rule done at 7.5s]
 
 == Gauge T1, second order: quadrature in (U,V) against the exact (W,V) moments ==
   E[H2 tau^0]: exact -0.333333333333333, quadrature -0.333333333333333
@@ -117,7 +116,7 @@ degree <= 18: 1805 nodes, max |rule - exact| over all monomials = 6.00e-15
   E[XG tau^2]: exact +0.069444444444444, quadrature +0.069444444444444
   max difference 1.7e-16
 second-order cross-check (two independent derivations of the integrand): PASS
-[second-quad done at 8.3s]
+[second-quad done at 8.5s]
 
 == Gauge T1, second order at finite b (A = e1 on U) ==
 b = 0.5: <H_2> = -0.2873558651, <X^2> = +0.1291312316, <X(sum[k,k])> = +0.1582246335
@@ -130,7 +129,7 @@ b = 2: <H_2> = -2.0524668537, <X^2> = +1.5492974351, <X(sum[k,k])> = +0.50316941
    assumed <H_2 + X^2> = -0.5031694185 (error <= 5.2e-6); honest sum = -5.55e-16
    second rule (degrees +4): assumed = -0.5031694185, diff 1.1e-15
 RESULT the assumed identity fails at b = 0.5, 1, 2 beyond the error bound: true
-[finite-b done at 160.9s]
+[finite-b done at 178.0s]
 
 == Class functions by character expansion (T1, T2) ==
 T1 <tau> = [b^0] 1/4, [b^1] 13/48, [b^2] -1/32, [b^3] -121/11520, [b^4] 1/288, [b^5] 757/1935360, [b^6] -359/1105920, [b^7] 11/1638400, [b^8] 5333/206438400
@@ -161,12 +160,12 @@ RESULT r1(b) > 0 and r2(b) > 0 at all listed b: true
   T2 E[tau1^2 tau2^2]: characters +0.069444444444444, quadrature +0.069444444444445
   T2 E[tau1^3 tau2^1]: characters +0.031250000000000, quadrature +0.031250000000000
 character formulas: PASS
-[chars done at 161.7s]
+[chars done at 178.9s]
 
 == Corner twists on T1 (valid source family): N1 structure ==
 corner (2.11): DB = 0, D_rs B_c = S(p_r,p_s)_c [g_r,g_s]: PASS
 corner (2.12): D_1234 B_c = 0 at every corner: PASS
-corner (2.10): W(dp) = W(B), all 16 coefficients through b^4: PASS  [0.8s]
+corner (2.10): W(dp) = W(B), all 16 coefficients through b^4: PASS  [0.9s]
   D^4 W(dp) = [b^0] 0, [b^1] -1, [b^2] -7/36, [b^3] 1/36, [b^4] 61/8640
 corner (2.14): D^4 W = D^2W(B_12,B_34) + D^2W(B_14,B_23): PASS
   pairing 12|34 = [b^0] 0, [b^1] -99/8, [b^2] -77/32, [b^3] 11/32, [b^4] 671/7680
@@ -177,7 +176,7 @@ base-corner response D^2W(e3,e3) = [b^0] 0, [b^1] -1/4, [b^2] -7/144, [b^3] 1/14
   equals -r1(b) from the character expansion: PASS
 corner-2 twist response D^2W = [b^0] 0, [b^1] -1/4, [b^2] -7/144, [b^3] 1/144, [b^4] 61/34560; cross D^2W(c0,c2) = [b^0] 0, [b^1] -1/4, [b^2] -7/144, [b^3] 1/144, [b^4] 61/34560
 corner model checks: PASS
-[corner done at 163.1s]
+[corner done at 180.4s]
 
 == Gauge T1, diagonal fourth variation for one real link function, order b ==
 f = ( 1, 0): C_1234 term +0.888888888889, 13|24 -0.166666666667, 12|34 -0.250000000000, 14|23 -0.250000000000, total (e^L)_1234 +0.222222222222
@@ -188,11 +187,11 @@ f = ( 2, 1): C_1234 term +9.777777777778, 13|24 -0.611111111111, 12|34 -3.583333
 f = ( 1,-3): C_1234 term +107.555555555556, 13|24 -49.500000000000, 12|34 -10.250000000000, 14|23 -10.250000000000, total (e^L)_1234 +37.555555555556
   (N1 analogue: every column vanishes, since S(f,f) = 0 and (2.12) holds.)
 RESULT extra terms (C_1234 + 13|24) take both signs over this family: false
-[fourth-real done at 240.7s]
+[fourth-real done at 267.6s]
 
 == Gauge T1, fourth order (a,b,a,b), Haar level (order b), quadrature ==
-rule degrees (U 10, V 18): 363 x 1805 nodes, 13.0s
-rule degrees (U 14, V 22): 900 x 3174 nodes, 62.5s
+rule degrees (U 10, V 18): 363 x 1805 nodes, 14.2s
+rule degrees (U 14, V 22): 900 x 3174 nodes, 65.3s
   E[tau(U_p B_1234)]          (B = change-of-variables twist)                                     = -0.740740740740740  (second rule -0.740740740740740, diff 0.0e0)
   E[tau(U_p C_1234)]          (mixed fourth-order coefficient, analogue of D_1234 B in (2.12))    = +3.629629629629628  (second rule +3.629629629629626, diff 2.2e-15)
   E[tau(U_p sym(C_13 C_24))]  (pairing 13|24, zero in N1)                                         = -0.138888888888888  (second rule -0.138888888888889, diff 3.3e-16)
@@ -205,7 +204,7 @@ rule degrees (U 14, V 22): 900 x 3174 nodes, 62.5s
   check: C_1234 term + three pairings = -0.425925925925926 vs (e^C)_1234 term -0.425925925925926
   mean squares (non-vanishing of the integrands): E[tau(U_p B_1234)^2] = 281.497566, E[tau(U_p C_1234)^2] = 1816.801270
 fourth-order quadrature checks: PASS
-[fourth done at 316.2s]
+[fourth done at 347.1s]
 
 ALL CHECKS: PASS
 exit 0

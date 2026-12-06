@@ -61,4 +61,7 @@ fn main() {
         stamp("fourth");
     }
     println!("ALL CHECKS: {}", if ok { "PASS" } else { "FAIL" });
+    if !ok {
+        std::process::exit(1);
+    }
 }
