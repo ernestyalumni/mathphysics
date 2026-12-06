@@ -1,0 +1,67 @@
+[A1] theta graph, temporal walls only: rho by Miller recurrence, (i,j,k) sum to label 80
+  intertwiner dimensions: bivalent delta_ab, trivalent triangle+parity (labels <= 12) ok
+  beta=   1 t=2 Z_t=1.000022194570 cost=0.000044388402 strong-h upper=1.000142
+  beta=   1 t=3 Z_t=1.000000073758 cost=0.000000147517 strong-h upper=1.000001
+  beta=   1 t=4 Z_t=1.000000000245 cost=0.000000000491 strong-h upper=1.000000
+  beta=   4 t=2 Z_t=1.078180487450 cost=0.148036255346 strong-h upper=1.129379
+  beta=   4 t=3 Z_t=1.013748772679 cost=0.027223012191 strong-h upper=1.026392
+  beta=   4 t=4 Z_t=1.002516679255 cost=0.005023976829 strong-h upper=1.005835
+  beta=  12 t=2 Z_t=2.321776116986 cost=1.409853589337 strong-h upper=3.234796
+  beta=  12 t=3 Z_t=1.607163417209 cost=0.854780533341 strong-h upper=1.857561
+  beta=  12 t=4 Z_t=1.316282310505 cost=0.517136835017 strong-h upper=1.410477
+  largest difference from the author's printed values: 4.81e-13
+  omitted-label tail constant = 9.347e-23 (< 1e-22); sum_b rho_b(12)^2 = 2.7492 (< 34)
+[A2] Z2 two squares: exact integer trace route and the min-max bound
+  Tr[(64D)(9C)]^m * 2^m equals the author's surface numerators (10 rows) ok
+  s_m <= (1+v)^(2m)(2u^(4m)+u^(6m)) on u,v in tenths, m=1..8 ok; max ratio 1.0000
+[A3] magnetic comparison on one spatial square (F=1), continuous SU(2), labels <= 60
+  beta=1 gamma= 0.1: lambda0=1.001259 >= int V=1.001251; s_4=1.221e-10 <= e^(4 gamma)(Tr B^4-1)=1.831e-10
+  beta=1 gamma=   1: lambda0=1.131189 >= int V=1.130318; s_4=7.553e-11 <= e^(4 gamma)(Tr B^4-1)=6.701e-9
+  beta=1 gamma=   3: lambda0=2.646918 >= int V=2.635580; s_4=4.398e-12 <= e^(4 gamma)(Tr B^4-1)=1.998e-5
+  beta=1 gamma=  10: lambda0=539.392913 >= int V=534.197661; s_4=1.184e-15 <= e^(4 gamma)(Tr B^4-1)=2.889e7
+  beta=2 gamma= 0.1: lambda0=1.001342 >= int V=1.001251; s_4=1.525e-6 <= e^(4 gamma)(Tr B^4-1)=2.289e-6
+  beta=2 gamma=   1: lambda0=1.139797 >= int V=1.130318; s_4=8.960e-7 <= e^(4 gamma)(Tr B^4-1)=8.376e-5
+  beta=2 gamma=   3: lambda0=2.757517 >= int V=2.635580; s_4=4.258e-8 <= e^(4 gamma)(Tr B^4-1)=2.497e-1
+  beta=2 gamma=  10: lambda0=589.840827 >= int V=534.197661; s_4=9.873e-12 <= e^(4 gamma)(Tr B^4-1)=3.611e11
+  beta=5 gamma= 0.1: lambda0=1.002164 >= int V=1.001251; s_4=5.085e-3 <= e^(4 gamma)(Tr B^4-1)=7.669e-3
+  beta=5 gamma=   1: lambda0=1.221149 >= int V=1.130318; s_4=1.969e-3 <= e^(4 gamma)(Tr B^4-1)=2.807e-1
+  beta=5 gamma=   3: lambda0=3.698602 >= int V=2.635580; s_4=3.986e-5 <= e^(4 gamma)(Tr B^4-1)=8.367e2
+  beta=5 gamma=  10: lambda0=1030.084507 >= int V=534.197661; s_4=1.688e-8 <= e^(4 gamma)(Tr B^4-1)=1.210e15
+[A4] connected edge sets containing a fixed vertex, periodic side 4
+  k=1: rooted connected sets        6 (36^k = 3.600e1); with min degree >= 2: 0
+  k=2: rooted connected sets       45 (36^k = 1.296e3); with min degree >= 2: 0
+  k=3: rooted connected sets      380 (36^k = 4.666e4); with min degree >= 2: 0
+  k=4: rooted connected sets     3390 (36^k = 1.680e6); with min degree >= 2: 15
+  k=5: rooted connected sets    31296 (36^k = 6.047e7); with min degree >= 2: 0
+  k=6: rooted connected sets   294617 (36^k = 2.177e9); with min degree >= 2: 240
+  k=7: rooted connected sets  2807460 (36^k = 7.836e10); with min degree >= 2: 180
+[A4] connected edge sets containing a fixed vertex, periodic side 6
+  k=1: rooted connected sets        6 (36^k = 3.600e1); with min degree >= 2: 0
+  k=2: rooted connected sets       45 (36^k = 1.296e3); with min degree >= 2: 0
+  k=3: rooted connected sets      380 (36^k = 4.666e4); with min degree >= 2: 0
+  k=4: rooted connected sets     3402 (36^k = 1.680e6); with min degree >= 2: 12
+  k=5: rooted connected sets    31614 (36^k = 6.047e7); with min degree >= 2: 0
+  k=6: rooted connected sets   300962 (36^k = 2.177e9); with min degree >= 2: 135
+[A5/B3] t=128, beta=5 examples: exact integer chains and actual values
+  part A, gamma=1/(4F)=4.967e-9: y=3.661e-17, z=1.464e-16, A=1.296e-50, s_t bound=1.024e-36 (claimed < 2^-35=2.910e-11)
+  part B, gamma=2^-21: rho_1=0.719341, h=0.267755, eps_64=2.792e-9, B_t/t=0.4328, magnetic term=0.002537 (< 3/256=0.011719)
+  integer chains of both examples ok
+[B1] continuous SU(2), one spatial square: exact log M_n and averaged variance vs the bridge bounds
+  beta=1 n= 4: E[Y^2]=1.0067 <= B_n=24.7416; gamma=0.1: log M_n=5.0323e-3 <= 2.451e0
+  beta=1 n= 8: E[Y^2]=2.0134 <= B_n=5.4971; gamma=0.1: log M_n=1.0065e-2 <= 2.697e0
+  beta=1 n=16: E[Y^2]=4.0267 <= B_n=4.0721; gamma=0.1: log M_n=2.0129e-2 <= 4.902e1
+  beta=2 n= 8: E[Y^2]=2.1459 <= B_n=48.5943; gamma=0.1: log M_n=1.0727e-2 <= 2.384e1
+  beta=2 n=16: E[Y^2]=4.2918 <= B_n=9.4041; gamma=0.1: log M_n=2.1454e-2 <= 1.132e2
+  beta=2 n=32: E[Y^2]=8.5836 <= B_n=8.6088; gamma=0.1: log M_n=4.2907e-2 <= 6.236e4
+  beta=5 n=32: E[Y^2]=13.8506 <= B_n=100.7814; gamma=0.1: log M_n=6.9189e-2 <= 7.301e5
+  beta=5 n=48: E[Y^2]=20.7759 <= B_n=34.3903; gamma=0.1: log M_n=1.0378e-1 <= 1.499e8
+  beta=5 n=64: E[Y^2]=27.7012 <= B_n=29.4329; gamma=0.1: log M_n=1.3838e-1 <= 7.723e10
+[B2] Z2 two squares (shared edge in two plaquettes): exact log M_n vs 2 F gamma^2 e^(4 gamma n) B_n
+  all rows ok; largest ratio log M_n / bound = 0.1442
+[A6/B4] growth of the sufficient conditions along beta = log t
+  log2 t | A: 4t alpha - t gamma F - log N at gamma=c/(beta t^3), c=0.2 / c=0.3 | B: gamma_B (bound=1/160) | gamma_B * F | gamma_A=0.2/(beta t^3)
+       7 |       12.603 /      -50.711 | 7.577e-7 | 3.814e1 | 1.966e-8
+      10 |      147.628 /     -206.929 | 1.013e-8 | 2.611e2 | 2.687e-11
+      14 |     1954.934 /    -2097.143 | 3.370e-11 | 3.557e3 | 4.686e-15
+      20 |    89841.933 /   -91691.115 | 6.894e-15 | 1.908e5 | 1.251e-20
+      30 | 61695158.648 / -62231401.726 | 5.361e-21 | 1.593e8 | 7.769e-30
