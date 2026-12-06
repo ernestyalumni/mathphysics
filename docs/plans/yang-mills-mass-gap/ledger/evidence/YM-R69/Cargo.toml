@@ -1,0 +1,11 @@
+[package]
+name = "ym-r69-evidence"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Exact two-dimensional U(1) Wilson control for the cross-volume comparison of tuned rows (YM-R69)"
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
