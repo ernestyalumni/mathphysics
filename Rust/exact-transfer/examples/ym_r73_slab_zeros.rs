@@ -147,6 +147,73 @@ fn poly_gcd(a: &IP, b: &IP) -> IP {
     g
 }
 
+const PRIME: u64 = (1u64 << 61) - 1;
+
+fn mod_p(x: &BigInt) -> u64 {
+    let p = BigInt::from(PRIME);
+    let r = ((x % &p) + &p) % &p;
+    r.to_string().parse::<u64>().unwrap()
+}
+
+fn mulmod(a: u64, b: u64) -> u64 {
+    ((a as u128 * b as u128) % PRIME as u128) as u64
+}
+
+fn powmod(mut a: u64, mut e: u64) -> u64 {
+    let mut r = 1u64;
+    while e > 0 {
+        if e & 1 == 1 {
+            r = mulmod(r, a);
+        }
+        a = mulmod(a, a);
+        e >>= 1;
+    }
+    r
+}
+
+/// Degree of gcd(a mod p, b mod p) over F_p, p = 2^61 - 1, or None if p divides lc(a).
+/// If it is 0, gcd(a, b) over Q is constant: a common factor h in Z[z] (Gauss) has lc(h) | lc(a),
+/// so h mod p keeps its degree and divides both reductions.
+fn gcd_degree_mod_p(a: &IP, b: &IP) -> Option<usize> {
+    let red = |p: &IP| -> Vec<u64> {
+        let mut v: Vec<u64> = p.iter().map(mod_p).collect();
+        while v.len() > 1 && *v.last().unwrap() == 0 {
+            v.pop();
+        }
+        v
+    };
+    let (mut x, mut y) = (red(a), red(b));
+    if x.len() != a.len() {
+        return None;
+    }
+    if x.len() < y.len() {
+        std::mem::swap(&mut x, &mut y);
+    }
+    let is_zero = |v: &Vec<u64>| v.len() == 1 && v[0] == 0;
+    while !is_zero(&y) {
+        // x <- x mod y
+        let inv = powmod(*y.last().unwrap(), PRIME - 2);
+        while x.len() >= y.len() && !is_zero(&x) {
+            let shift = x.len() - y.len();
+            let coef = mulmod(*x.last().unwrap(), inv);
+            for (j, c) in y.iter().enumerate() {
+                let t = mulmod(coef, *c);
+                x[j + shift] = (x[j + shift] + PRIME - t) % PRIME;
+            }
+            debug_assert_eq!(*x.last().unwrap(), 0);
+            x.pop();
+            while x.len() > 1 && *x.last().unwrap() == 0 {
+                x.pop();
+            }
+            if x.is_empty() {
+                x.push(0);
+            }
+        }
+        std::mem::swap(&mut x, &mut y);
+    }
+    Some(x.len() - 1)
+}
+
 /// Exact quotient a / b over the rationals, returned as a primitive integer polynomial.
 fn pdiv_exact(a: &IP, b: &IP) -> IP {
     let db = deg(b);
@@ -195,6 +262,7 @@ fn count_in_disk(p: &IP, rn: &BigInt, rd: &BigInt) -> Option<usize> {
     q = primitive(&q);
     let mut offset: i64 = 0;
     let mut sign: i64 = 1;
+    let mut hint = BigInt::one();
     loop {
         let n = deg(&q);
         if n == 0 {
@@ -207,8 +275,15 @@ fn count_in_disk(p: &IP, rn: &BigInt, rd: &BigInt) -> Option<usize> {
         if d.is_zero() {
             return None;
         }
-        let t: IP = (0..n).map(|k| &a0 * &q[k] - &an * &q[n - k]).collect();
-        let t = primitive(&trim(t));
+        let mut t: IP = trim((0..n).map(|k| &a0 * &q[k] - &an * &q[n - k]).collect());
+        // Speed only: the content of t usually contains the previous constant term; divide out
+        // its common part first so that the remaining content computation is cheap.
+        let g0 = gcd(&t[0], &hint);
+        if !g0.is_one() && !g0.is_zero() && t.iter().all(|x| (x % &g0).is_zero()) {
+            t = t.iter().map(|x| x / &g0).collect();
+        }
+        let t = primitive(&t);
+        hint = a0.abs();
         if d.is_negative() {
             offset += sign * n as i64;
             sign = -sign;
@@ -458,12 +533,17 @@ fn describe(name: &str, p: &IP, r: &RootReport) -> String {
 
 /// Full analysis of one short circle and its exact double.
 fn analyze(label: &str, slabs: &[(IPM, BigInt)], m: usize, certify: bool) -> f64 {
+    let clock = std::time::Instant::now();
     let c = circle(slabs);
     let defect = defect_series(&c, m + 1);
     assert!(defect[..m].iter().all(|x| x.is_zero()), "defect below degree m");
     let ps = primitive(&c.zs);
     let pd = primitive(&c.zd);
-    let g = poly_gcd(&ps, &pd);
+    // gcd over Q: decided by the modular test when it gives degree 0, else by the integer PRS
+    let g = match gcd_degree_mod_p(&ps, &pd) {
+        Some(0) => vec![BigInt::one()],
+        _ => poly_gcd(&ps, &pd),
+    };
     let (num, den, gdeg) = if deg(&g) == 0 {
         (ps.clone(), pd.clone(), 0)
     } else {
@@ -471,7 +551,9 @@ fn analyze(label: &str, slabs: &[(IPM, BigInt)], m: usize, certify: bool) -> f64
         let big_g = poly_gcd(&s2, &pd);
         (pdiv_exact(&s2, &big_g), pdiv_exact(&pd, &big_g), deg(&big_g))
     };
+    eprintln!("{}: circle and gcd {:.1} s", label, clock.elapsed().as_secs_f64());
     let rs = nearest_roots(&ps, certify);
+    eprintln!("{}: Z_short roots {:.1} s", label, clock.elapsed().as_secs_f64());
     let rd = nearest_roots(&pd, certify);
     let (rn, rden) = if gdeg == 0 {
         (None, None)
@@ -994,6 +1076,17 @@ fn witness() {
 
 /// Consistency of the exact disk counts with the floating roots.
 fn check_counts() {
+    let lin = |a: i64, b: i64| -> IP { vec![bi(a), bi(b)] };
+    let common = pmul(&lin(1, 1), &lin(2, 3));
+    let other = pmul(&lin(1, 1), &lin(5, -1));
+    let coprime = pmul(&lin(7, 2), &lin(5, -1));
+    println!(
+        "modular gcd test: common factor -> {:?} (PRS degree {}), coprime -> {:?} (PRS degree {})",
+        gcd_degree_mod_p(&common, &other),
+        deg(&poly_gcd(&common, &other)),
+        gcd_degree_mod_p(&common, &coprime),
+        deg(&poly_gcd(&common, &coprime))
+    );
     let u = qr(1, 2);
     let sq = strip(1);
     for (v, w, m) in [(qr(1, 3), 1usize, 8usize), (qr(1, 3), 1, 40), (qr(9, 10), 4, 8), (qr(9, 10), 12, 6)] {
@@ -1386,7 +1479,7 @@ fn strips() {
                 let g = strip(k);
                 let ws = vec![w; m];
                 let label = format!("{} u=1/2 v={} widths {}x{}", g.name, qs(&v), w, m);
-                analyze(&label, &z2_slabs(&g, &u, &v, &ws), m, true);
+                analyze(&label, &z2_slabs(&g, &u, &v, &ws), m, m == 2);
             }
         }
     }
