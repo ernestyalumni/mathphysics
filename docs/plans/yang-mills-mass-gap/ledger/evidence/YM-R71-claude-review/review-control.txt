@@ -1,0 +1,40 @@
+A. dependency graph of the marks (exact enumeration)
+  side 4 slabs 4: max degree electric 40, square 86; max marks per cut link 10, per vertex gauge 18, per bridge 4
+  side 5 slabs 4: max degree electric 40, square 86; max marks per cut link 10, per vertex gauge 18, per bridge 4
+  side 6 slabs 5: max degree electric 40, square 86; max marks per cut link 10, per vertex gauge 18, per bridge 4
+  side 6 slabs 8: max degree electric 40, square 86; max marks per cut link 10, per vertex gauge 18, per bridge 4
+B. constants (exact rationals unless marked floating)
+  cluster sum 2e delta/(1-2e delta D^2) < a/2: ratio 4.475013e-4
+  sum_(j>=1) (j+1)^2 q^j at q=1/4 equals 53/27 <= 10q
+  example: m=819, last slab 96; electric/delta 2.672e-3, magnetic/delta 4.921e-1; 8M = 88522754275594469376 < 2^69, so kappa < 2^-750
+  floating: log(32/delta) = 19.169058, ell(beta=5) = 65
+  floating: inf over beta of (1+beta) log(1+delta)/(2 ell) ~ 5.9237e-9 near beta 9.977e5; large-beta limit 3 log(1+delta)/(4 log(32/delta)) = 5.9237e-9
+  floating: largest isotropic coupling lambda=beta inside (2) ~ 3.7847e-8 (log(1+delta)/4 = 3.7851e-8)
+  analytic constant from asinh(x) >= x/sqrt(1+x^2): c = log(1+delta)/(2(1+log(32/delta))) = 3.7533e-9
+  floating: beta 1: ell 17, smallest t with 8M 2^-m < 1/45 is 833 (m = 49), lambda_max = 4.4530e-9
+  floating: beta 5: ell 65, smallest t with 8M 2^-m < 1/45 is 3640 (m = 56), lambda_max = 1.1646e-9
+  floating: beta 20: ell 256, smallest t with 8M 2^-m < 1/45 is 15872 (m = 62), lambda_max = 2.9571e-10
+C. Bessel ratio bound I_d/I_1 <= exp(-(d-1) asinh(3/(2 beta))) (floating)
+  beta   0.01: max over d=2..40 of ratio/bound = 0.750005208
+  beta    0.1: max over d=2..40 of ratio/bound = 0.750519758
+  beta    0.5: max over d=2..40 of ratio/bound = 0.762384226
+  beta      1: max over d=2..40 of ratio/bound = 0.793305980
+  beta      2: max over d=2..40 of ratio/bound = 0.866254853
+  beta      5: max over d=2..40 of ratio/bound = 0.966815790
+  beta     10: max over d=2..40 of ratio/bound = 0.991869235
+  beta     20: max over d=2..40 of ratio/bound = 0.998037518
+  beta     50: max over d=2..40 of ratio/bound = 0.999694145
+  beta    100: max over d=2..40 of ratio/bound = 0.999924259
+  beta    200: max over d=2..40 of ratio/bound = 0.999981157
+D. Z2 one-square model, brute-force bridges and explicit vertex gauges
+  D0 slab traces at z=1 equal Tr[(VKP)^t] and Tr[(VKP)^(2t)], t=12: Z_short = 163327169054793252017/149587343098087735296
+     without any gauge projection the trace is 163549699122708610225/149587343098087735296 (differs)
+  D1 one projection per circle: same traces, and every tied single cut factorizes
+  D2 tied cut: Z_double = Z_short^2 for all 5 slabs;
+     zeroing only the first copy: Z_double/Z_short^2 = [1.004032418528, 0.995448082140, 1.000881050762, 0.997763880783, 1.005344006264]
+  D3 widths [2, 3, 2, 2, 3]: 2 log Z_short - log Z_double first nonzero at degree 5, coefficient 11175723008/6731656365763916015625
+     along z_b = c_b z with c = (2/3,-1/4,3/5,-2/5,1/3): degree-5 coefficient / prod c_b equals the same value
+  D4 double = list + reversed list [3, 2, 2, 3, 2]: same Z at z=1, first nonzero log defect at degree 2 (m = 5): -1072462709149696/10770650185222265625
+  D4 double = list + rotated by two list [2, 2, 3, 2, 3]: same Z at z=1, first nonzero log defect at degree 5 (m = 5): -210643224305040621568/66277200122050440125885009765625
+  D5 spatial weight 0: first nonzero degree 20, coefficient 1/140737488355328 = 2 u^(4t)
+all assertions passed

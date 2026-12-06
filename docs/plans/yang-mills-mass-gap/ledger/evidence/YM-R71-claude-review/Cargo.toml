@@ -1,0 +1,15 @@
+[package]
+name = "ym-r71-review"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+
+[profile.release]
+overflow-checks = true
+
+[workspace]
