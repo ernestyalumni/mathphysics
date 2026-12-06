@@ -1,0 +1,14 @@
+Coefficients of beta^0, beta^1, beta^2 with unnormalized Wilson weight
+1x1 D2  square [1, -1/2, 11/24]  remainder [-1, 1/2, -11/24]  sum [0, 0, 0]
+1x1 D4  square [2, -1, 11/12]  remainder [-2, 1, -11/12]  sum [0, 0, 0]
+2x1 D2  square [1, 0, 3/8]  remainder [-1, 0, -3/8]  sum [0, 0, 0]
+2x1 D4  square [2, 0, 3/4]  remainder [-2, 0, -3/4]  sum [0, 0, 0]
+1x1x1 D2  square [1, -5/12, 61/48]  remainder [-1, 5/12, -61/48]  sum [0, 0, 0]
+1x1x1 D4  square [2, -1/6, 149/72]  remainder [-2, 1/6, -149/72]  sum [0, 0, 0]
+cell beta=1 k=0 D4 square 0 remainder 4
+cell beta=1 k=4/5 D4 square 6272/15625 remainder -2556/625
+2x1 external-source Hessian beta^2 diagonals -1/16, -1/16; opposite-face curvature -1/8
+cell Haar scalar moments [1, 1/4, 1/3, 5/32, 1/5]
+cell t-/t+ coefficients x, x^3: 1/4, -1/64
+cell log Z(x)-log Z(-x) coefficients x, x^3: 1/2, -1/48
+direct four-flow Jacobian and action jets matched on 72 link nodes x 3 tori x 3 couplings

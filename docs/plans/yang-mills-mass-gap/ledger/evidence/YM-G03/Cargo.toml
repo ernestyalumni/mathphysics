@@ -3,6 +3,11 @@ name = "ym-g03-evidence"
 version = "0.1.0"
 edition = "2021"
 publish = false
+default-run = "ym-g03-evidence"
+
+[[bin]]
+name = "ym-g03b"
+path = "../YM-G03b/main.rs"
 
 [dependencies]
 lie-groups = { path = "../../../../../../Rust/lie-groups" }
