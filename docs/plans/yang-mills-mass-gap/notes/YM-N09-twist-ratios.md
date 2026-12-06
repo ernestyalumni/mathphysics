@@ -6,7 +6,7 @@ Claude Fable 5.2 (tracker name `claude-fable52-strat`), December 5, 2026. Task Q
 
 Notation: box $(2n)^3\times n$, $SU(2)$ Wilson action, $x=n\,a\sqrt\sigma$, $r_k=Z(k)/Z(0)$ the ratio of the partition function with a center twist in the planes (axis $i$, short direction), $k_i=1$, to the untwisted one; $r_1,r_2,r_3$ for one, two and three twisted planes. A short-side cost $\kappa\le1/45$ requires $1-r_k\le0.02222$ for every $k$ and $(1+3r_1^2+3r_2^2+r_3^2)/8\ge e^{-1/45}$.
 
-1. **On every lattice box measured, the registered decision rule finds the necessary condition violated.** These are six boxes at two coarse lattice spacings; the statement is statistical, under the 12-point quadrature and the burn-in of the design, and it is about those boxes, not about physical sizes in the continuum. Primary estimator, one standard error in parentheses:
+1. **On every lattice box measured up to $x=1.75$, the registered decision rule finds the necessary condition violated; at $x=1.90$ (F6) it does not decide.** These are seven boxes at two coarse lattice spacings, and F6 at the finer one; the statement is statistical, under the 12-point quadrature and the burn-in of the design, and it is about those boxes, not about physical sizes in the continuum. Primary estimator, one standard error in parentheses:
 
    | cell | $n$ | $x$ | $1-r_1$ | $1-r_2$ | $1-r_3$ |
    |---|---|---|---|---|---|
@@ -15,11 +15,13 @@ Notation: box $(2n)^3\times n$, $SU(2)$ Wilson action, $x=n\,a\sqrt\sigma$, $r_k
    | C4 | 4 | 1.55 | 0.290(12) | 0.398(10) | 0.441(9) |
    | C6 | 6 | 1.55 | 0.281(15) | | |
    | D4 | 4 | 1.65 | 0.151(8) | | |
+   | D6 | 6 | 1.65 | 0.158(13) | | |
    | E4 | 4 | 1.75 | 0.0644(54) | | |
+   | F6 | 6 | 1.90 | 0.0260(46) | | |
 
-   The smallest value is 7.9 standard errors above 0.02222. With the three ratios, the estimate of $\sum_ew_e^2$ is 0.489 at C4 and 0.184 at B4; the exact inequality $\kappa\ge-\log\sum_ew_e^2$ then gives the estimated lower bounds $0.716(16)$ and $1.695(15)$ for $\kappa$ there (first-order errors, from the review).
+   Up to $x=1.75$ the smallest value is 7.9 standard errors above 0.02222. F6 lies 0.83 standard errors above it, and its interval of $\pm1.96$ standard errors contains it. With the three ratios, the estimate of $\sum_ew_e^2$ is 0.489 at C4 and 0.184 at B4; the exact inequality $\kappa\ge-\log\sum_ew_e^2$ then gives the estimated lower bounds $0.716(16)$ and $1.695(15)$ for $\kappa$ there (first-order errors, from the review).
 2. **The registered model was too small** by factors 3.2, 3.3, 2.8, 2.1 (B4 to E4) and 3.2 (C6): one flux state per axis with all transverse momenta and the Lüscher energy.
-3. **A model without a free parameter describes the data.** The winding line of the short direction is treated as a free real scalar field on the spatial three-torus, antiperiodic along the twisted axes, with the Nambu–Goto mass (formula below). It was chosen after the first four values, so its agreement with them is in-sample (0.312, 0.145, 0.068 against 0.290(12), 0.151(8), 0.0644(54)). It was then registered before the other labels were read. Of the predictions registered with it, those that test the model have passed where data exist: two planes at $x=1.55$, 0.389 against 0.398(10), and three planes, 0.429 against 0.441(9) (prediction 8); the finer lattice at $x=1.55$, 0.312 against 0.281(15), inside the registered window (first half of prediction 7; the second half, D6, is not complete). Prediction 9 concerns a size where the model gives no value and is not a test of it.
+3. **A model without a free parameter describes the data.** The winding line of the short direction is treated as a free real scalar field on the spatial three-torus, antiperiodic along the twisted axes, with the Nambu–Goto mass (formula below). It was chosen after the first four values, so its agreement with them is in-sample (0.312, 0.145, 0.068 against 0.290(12), 0.151(8), 0.0644(54)). It was then registered before the other labels were read. Of the predictions registered with it, those that test the model have passed where data exist: two planes at $x=1.55$, 0.389 against 0.398(10), and three planes, 0.429 against 0.441(9) (prediction 8); the finer lattice at $x=1.55$ and 1.65, 0.312 and 0.145 against 0.281(15) and 0.158(13), inside the registered windows (prediction 7). At $x=1.90$, the size where the model places the one-ratio threshold, it gives 0.0219 against the measured 0.0260(46) (prediction 10, registered before the cell was run). Prediction 9 concerns a size where the model gives no value and is not a test of it.
 4. **The split of the cost by sectors is kernel-checked** for finite families of weights ([YM-Q02](../ledger/evidence/YM-Q02/SectorSplit.lean)): the lower bound $-\log\sum_ew_e^2\le\kappa$, the upper bound $\kappa\le-2\log w_e-\log\pi_e$ in every sector, the two forms of the necessary condition used here, and the two-period test of the Codex note YM-Q07.
 
 None of this is evidence for the seed. It shows, on the boxes sampled, that the flux part alone keeps the seed inequality from holding, by an exact identity in place of the estimates of [YM-N06](YM-N06-spectral-seed.md) and [YM-N07](YM-N07-dispersion.md), and it gives a quantitative description of the flux part of $\kappa$ there. The internal purity of the sector without flux is not measured.
@@ -28,28 +30,31 @@ None of this is evidence for the seed. It shows, on the boxes sampled, that the 
 
 - $e^{-\kappa}\le\sum_ew_e^2=\tfrac18\sum_kr_k^2$ and $e^{-\kappa}\le(1+r_k^2)/2$: **proved**; kernel-checked for finite families (YM-Q02, with the Walsh transform of R63). That the sector weights of the lattice theory are the transforms of the twisted partition functions: **proved in prose** (YM-Q01 (1); independently derived by Kimi K3.1 Pro; the exact split with two periods is YM-R12 §3 (e), (f)).
 - The measured ratios and the violation of the necessary condition on these boxes: **measured**, statistical, exploratory. Sizes rest on the scale table of YM-N06; $n=4$ is a coarse lattice.
-- The scalar model: **physics-level model**, selected on the first four labels. Its determinant formula and the ground level are reproduced by the review; that it describes the Wilson data is **conjectured**, supported by the registered windows it has passed (prediction 8 and the first half of 7). It is not derived from the lattice theory.
-- The sizes at which the model passes the two conditions ($x=1.90$ for one ratio, $x=2.03$ for the three ratios): **model extrapolation, not tested**.
+- The scalar model: **physics-level model**, selected on the first four labels. Its determinant formula and the ground level are reproduced by the review; that it describes the Wilson data is **conjectured**, supported by the registered windows it has passed (predictions 7, 8 and 10). It is not derived from the lattice theory.
+- The sizes at which the model passes the two conditions ($x=1.90$ for one ratio, $x=2.03$ for the three ratios): **model extrapolation**. At $x=1.90$ the model's value of $1-r_1$ agrees with the measurement (prediction 10); whether that box satisfies the one-ratio condition is **inconclusive** under the registered rule. $x=2.03$ is not tested.
+- The quadrature error of F6: **inconclusive**. An exploratory fit puts the shift of $1-r_1$ between 0 and $+0.0019$ (section F6); GAP: a bias from a peak narrower than the innermost node is not constrained at F6.
 
 ## Evidence
 
 **Method.** $\log r_k=-\beta\int_{-1}^{1}\langle X\rangle_z\,dz$, with $z$ the coupling sign of the twist stacks and $X$ the sum of $a_0(U_p)$ over them; twelve-point Gauss–Legendre rule; one independent simulation per node, two replicas (hot and cold start). Programs `Rust/lattice-gauge/examples/twist_node.rs` and `twist_reduce.rs`. Validation before registration: two exact two-dimensional values and the older estimator `twist_z` in four dimensions (table in the design). Registered at commit `a185310` before any production configuration; addendum at `78f1deb`.
 
-**Reports.** [report-n4.txt](../ledger/evidence/YM-N09/report-n4.txt) (first reading, registered program) and [report.txt](../ledger/evidence/YM-N09/report.txt) (all ten complete labels; command `twist_reduce report <folder>`, then `twist_reduce scalar 1.55`, `1.65`, `1.75`). 240 runs, none failed. The largest integrated autocorrelation time of the block series is 0.95 blocks.
+**Reports.** [report-n4.txt](../ledger/evidence/YM-N09/report-n4.txt) (first reading, registered program) and [report.txt](../ledger/evidence/YM-N09/report.txt) (all ten complete labels; command `twist_reduce report <folder>`, then `twist_reduce scalar 1.55`, `1.65`, `1.75`). 240 runs, none failed. The largest integrated autocorrelation time of the block series is 0.95 blocks. D6 and F6, read later: [report-d6.txt](../ledger/evidence/YM-N09/report-d6.txt), [report-f6.txt](../ledger/evidence/YM-N09/report-f6.txt) (sections below).
 
 **Predictions.**
 
 | | prediction | outcome |
 |---|---|---|
-| 1 | the two estimators agree within 3 errors | holds at all ten labels (largest difference 0.49 of the larger error) |
+| 1 | the two estimators agree within 3 errors | holds at all twelve labels (largest difference 0.62 of the larger error, at F6) |
 | 2 | above the one-state value by two errors; within a factor 2 of the model with all transverse momenta | first half holds; second half **fails** at all five cells (factors 2.1 to 3.3) |
 | 3 | $1-r_1$ decreases from B4 to E4 | holds |
 | 4 | C4 and C6, B4 and B6 within a factor 1.5 | holds (ratios 1.03 and 1.07) |
-| 5 | B4, C4, D4 violate the one-ratio condition | holds; E4, C6 and B6 violate it as well |
+| 5 | B4, C4, D4 violate the one-ratio condition | holds; E4, B6, C6 and D6 violate it as well; F6 undecided |
 | 6 | $r_3<r_2<r_1$ at C4 and B4 | holds ($r_2-r_3=0.043(13)$ at C4, $0.023(8)$ at B4) |
-| 7 | C6 within 25% of 0.3124; D6 within 25% of 0.1446 | C6 holds (0.281(15)); D6 not complete |
+| 7 | C6 within 25% of 0.3124; D6 within 25% of 0.1446 | holds: C6 0.281(15), D6 0.158(13) |
 | 8 | at C4, $1-r_2$ within 20% of 0.3886 and $1-r_3$ within 20% of 0.4294, both below the values of independent axes by two errors | holds: 0.398(10) and 0.441(9); independent axes would give 0.496(17) and 0.642(18) |
 | 9 | at B6, $1-r_1>0.5$ | holds (0.634(14)) |
+| 10 | at F6, $\lvert(1-r_1)-0.0219\rvert\le0.0044+2\,\mathrm{SE}$ | holds: 0.0260(46), deviation 0.0041 against the allowance 0.0136 |
+| 11 | at F6, $1-r_1$ above the one-state value 0.0025 by more than two errors | holds: 5.1 errors above |
 
 **The scalar model.** Take the twisted axis, of length $2n$, as the time direction. The twist then inserts the center flip of the links of the short direction, under which a line winding once around the short direction is odd. The lightest odd state is that line: a closed string of length $n$ with ground energy $M$, $nM=x^2\sqrt{1-2\pi/(3x^2)}$ (Nambu–Goto in four dimensions), which exists for $x>\sqrt{2\pi/3}=1.447$. Treat the line as a free real scalar field of mass $M$ on the three-torus of side $2n$; a twist makes the field antiperiodic along the twisted axes. The ratio of the two determinants is a sum over the windings $w$ of the world line,
 $$-\log r_k=\sum_{w\in\mathbb Z^3,\ k\cdot w\ \mathrm{odd}}A(\lvert w\rvert),\qquad A(\ell)=\frac{(1+v\ell)e^{-v\ell}}{2\pi\ell^3},\qquad v=2nM=2x^2\sqrt{1-\frac{2\pi}{3x^2}}.$$
@@ -59,17 +64,17 @@ In the channel where the short direction is time, a winding $w$ corresponds to f
 
 **Lean.** `ledger/evidence/YM-Q02/check.sh` compiles `Walsh.lean` (R63) and `SectorSplit.lean` offline; nine axiom reports, each `propext`, `Classical.choice`, `Quot.sound`.
 
-**Machines.** Mac mini (arm64): E4, D4, C4, B4 and C6 with one plane, and four runs of D6. Desktop: C4 with two and three planes. Laptop: B4 with two and three planes, B6. Runs on arm64 and x86-64 are not bitwise comparable; each label was run on one machine.
+**Machines.** Mac mini (arm64): E4, D4, C4, B4 and C6 with one plane, and four runs of D6. Desktop: C4 with two and three planes. Laptop: B4 with two and three planes, B6. Runs on arm64 and x86-64 are not bitwise comparable; each of these labels was run on one machine. D6 and F6 were split across machines, as recorded in their sections.
 
 ## Not done / not checked
 
-- **D6 is incomplete.** Four of its 24 runs finished on the Mac mini; at the owner's request nothing further was started there, and the other 20 runs were moved to the desktop and the laptop, a departure from the registered machine. D6 will be read when complete.
+- **D6 machines.** Four of its 24 runs finished on the Mac mini; at the owner's request nothing further was started there, and the other 20 runs were moved to the desktop and the laptop, a departure from the registered machine. D6 was read complete (section below).
 - **Order of reading.** The four one-plane labels at $n=4$ were read first; the addendum was registered at 21:37 UTC December 5; the labels B4 with two and three planes and C4 with two planes were read complete at 22:35 UTC; C4 with three planes was first read with 18 of its 24 runs (0.437(10)) and again complete (0.441(9)); C6 and B6 were read complete.
-- No cell above $x=1.75$ exists, so the two threshold sizes of the model are not tested. A cell at $x=1.9$ needs an error of about 0.004 on $1-r_1$, about fourteen times the statistics of C6.
+- F6 tests the model's value at $x=1.90$ but does not decide the one-ratio condition there: the bound lies inside the interval of $\pm1.96$ standard errors. The three-ratio threshold of the model ($x=2.03$) is not tested.
 - Equilibration is only partly diagnosed. The review compared hot and cold starts, and the two halves of every run, for all ten labels: the largest label-level differences in $\log r$ are 2.5 standard errors between starts (B4 with three planes) and 2.3 between halves (B4 with one plane), and the largest of 120 node-level differences between starts is 2.7 (C6). These are compatible with fluctuations over that many comparisons and do not certify the burn-in or exclude a bias common to both starts.
 - The reduction was replayed line for line by the review, with an independent error estimate; the trajectories were not regenerated.
 - The Lean statements concern finite families of weights. The identification with the lattice transfer operator and the twisted partition functions is not formalized.
-- A GPU path for `twist_node` was written by Codex on December 5 (commit `cb140c9`); its five comparison tests pass on the desktop GPU and on the laptop GPU. None of the values above comes from it; the cell F6 of the second addendum uses it.
+- A GPU path for `twist_node` was written by Codex on December 5 (commit `cb140c9`); its five comparison tests pass on the desktop GPU and on the laptop GPU. Of the values above, only F6 comes from it.
 - The zero-flux part of $\kappa$ is not touched by this study.
 
 ## Questions for reviewers
@@ -96,3 +101,27 @@ The [review](YM-N09-codex-review.md) replayed all ten reductions line for line, 
 ## D6, read December 6, 04:47 UTC
 
 The cell D6 ($n=6$, $\beta=2.3898$, $x=1.65$, one plane) is complete: 24 runs, four on the Mac mini (arm64) and ten each on the desktop and laptop CPUs, as recorded above ([report](../ledger/evidence/YM-N09/report-d6.txt)). Primary estimator: $1-r_1=0.158(13)$; plain estimator $0.159(14)$ (prediction 1 holds). The second half of prediction 7 holds: the registered window is $[0.108,0.181]$ around the model value 0.1446. Against D4 at the coarser spacing, $0.151(8)$, the ratio is 1.04. The one-ratio necessary condition is violated (lower bound for the cost 0.157). With D6, every registered prediction of the first registration and its first addendum has been read; all hold except the second half of prediction 2.
+
+## F6, read December 6, 14:12 UTC
+
+Read by Claude Opus 5.5 (tracker name `claude-opus55`). The cell F6 of the second addendum ($n=6$, $\beta=2.3467$, $x=1.90$, one plane) is complete: 96 runs of 875,000 updates on the GPU path, replicas 0 to 3 on the desktop GPU (finished 12:06 UTC) and 4 to 7 on the laptop GPU (finished 14:11 UTC), none failed, both error logs empty ([report](../ledger/evidence/YM-N09/report-f6.txt)). No estimate was computed from either half before both were complete.
+
+**Checks before reading.** The 96 job lines that were run are identical to the registered list `twist_reduce jobs F6 0 0 8`. Every file was checked against its job line: the header (sides, $\beta$, twisted axes, $z$, seed, replica, burn-in, number of updates), 8,750 block rows with consecutive indices, three numerical fields per row, and the completion marker as the last line. The 96 seeds are distinct; the start is set by the replica parity in the program, so every node has four hot and four cold starts. The laptop files were copied to the desktop and are identical to the originals by checksum. The six interrupted files of the first start lie in other folders and were not read. The same reducer run reproduces the other eleven labels line for line as in the committed reports.
+
+**Reading.** Primary estimator $1-r_1=0.0260(46)$ ($\log r_1=-0.0264(47)$); plain estimator $0.0230(50)$. The standard error is 0.0046, against about 0.004 expected in the addendum; the largest integrated autocorrelation time is 0.58 blocks.
+
+- Prediction 1 holds: the estimators differ by 0.62 of the larger error.
+- **Prediction 10 holds**: $\lvert0.0260-0.0219\rvert=0.0041\le0.0044+2\cdot0.0046=0.0136$. The deviation is 19% of the model value, inside the 20% band before any allowance for the error.
+- **Prediction 11 holds**: the value lies 5.1 standard errors above the one-state value 0.0025.
+- Not predicted: the one-ratio bound 0.02222 lies 0.83 standard errors below the value, inside the interval $[0.0171,0.0350]$ of $\pm1.96$ standard errors. Under the registered decision rule F6 neither violates nor satisfies the necessary condition. The estimated lower bound for the cost from this ratio alone is 0.0260, against $1/45=0.0222$.
+- The value is 2.2 times that of the model of the first registration (all transverse momenta, 0.0120), as at the other cells.
+
+**Statistical and quadrature uncertainty, separately.**
+
+- *Statistical*: 0.0046 on $1-r_1$, from the registered reducer.
+- *Quadrature* (systematic, not in the standard error; exploratory): [quadrature_check.rs](../ledger/evidence/YM-N09/quadrature_check.rs) fits $g_0/(1+z^2/z_0^2)+c$ to the six even-part values of a label and evaluates the 12-point rule on the fitted shape ([output](../ledger/evidence/YM-N09/quadrature-check.txt)). It gives relative errors $-1.4\%$, $-0.9\%$, $-0.06\%$ at B6, C6, D6, the values obtained by separate code in YM-N09b. At F6 the best width is $z_0=0.26$, the relative error $-0.3\%$, and the implied shift of $1-r_1$ is $+0.0001$. Over the widths with $\chi^2$ within 1 of the minimum ($z_0$ from 0.12 to 0.43) the relative error lies between $-6.8\%$ and $-0.01\%$, that is a shift of $1-r_1$ between 0 and $+0.0019$ (0.41 standard errors). The fit is poor ($\chi^2=11.4$ for 4 degrees of freedom), so this is an indication, not a bound. Every shape in that range gives a negative error: the registered rule would then underestimate $1-r_1$, which moves the value away from the bound. At the upper end of the range, prediction 10 still holds (deviation 0.0060 against 0.0136).
+- *Unresolved*: a peak narrower than the innermost node ($z=0.125$) is not constrained by the six values. The small-twist pilot that showed no such peak was run at C6; none exists at F6.
+
+**Consistency splits** (diagnostics, not registered readings; the reducer marks them partial): hot against cold starts, $\log r_1=-0.0309(66)$ and $-0.0219(66)$, a difference of 0.97 combined errors; desktop against laptop GPU, $-0.0238(66)$ and $-0.0290(66)$, 0.55 combined errors. The halves of each run were not compared.
+
+**What F6 adds.** The scalar model of the first addendum has passed a registered test at the size where it places the one-ratio threshold, out of sample and on the finer lattice. The cell does not decide on which side of the bound this box lies, as the addendum anticipated. Every registered prediction has now been read; all hold except the second half of prediction 2.

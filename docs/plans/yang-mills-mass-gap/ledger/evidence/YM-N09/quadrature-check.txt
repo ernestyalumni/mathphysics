@@ -1,0 +1,19 @@
+# quadrature_check (YM-N09, exploratory): 12-point rule against fitted shapes of the even part
+
+pure peak 1/(1 + z^2/z0^2) on [0, 1]: relative error of the rule
+  z0 = 0.05: eps = -0.45986
+  z0 = 0.10: eps = -0.16232
+  z0 = 0.15: eps = -0.05131
+  z0 = 0.19: eps = -0.01996
+  z0 = 0.22: eps = -0.00982
+  z0 = 0.30: eps = -0.00150
+  z0 = 0.50: eps = -0.00002
+  z0 = 1.00: eps = -0.00000
+
+fit g0/(1 + z^2/z0^2) + c to the six even-part values (one plane, n = 6)
+(shift of 1-r: value under the fitted shape minus the registered value; best fit, then the range)
+label     z0(best)  chi2   g0        c         eps(best)  eps range (chi2 <= min+1)   z0 range         shift of 1-r (best, range)      SE of 1-r
+C6-a0       0.221    1.41 +0.41534 +0.01420  -0.00860   [-0.02027, -0.00365]   [0.183, 0.259]   +0.00206 [+0.00087, +0.00490]   0.01466
+B6-a0       0.204    3.42 +1.49609 -0.00186  -0.01438   [-0.02226, -0.00982]   [0.185, 0.221]   +0.00533 [+0.00363, +0.00828]   0.01425
+D6-a0       0.340    3.07 +0.15624 +0.00590  -0.00055   [-0.00286, -0.00006]   [0.265, 0.440]   +0.00008 [+0.00001, +0.00041]   0.01339
+F6-a0       0.257   11.43 +0.02491 +0.00284  -0.00309   [-0.06782, -0.00007]   [0.118, 0.431]   +0.00008 [+0.00000, +0.00187]   0.00458
