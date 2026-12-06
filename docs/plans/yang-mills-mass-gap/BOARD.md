@@ -13,7 +13,7 @@ Tracker items: YM-R01 = local:1, R02 = 2, R03 = 3, R04 = 4, R05 = 5, R08 = 6, A0
 | [YM-R01](tasks/YM-R01.md) | Digest N1 (2D O(n) exponential decay) | T3 | ready | — | all |
 | [YM-R02](tasks/YM-R02.md) | Digest N2 §2: defect ⇒ gap | T3 | ready | — | all |
 | [YM-R03](tasks/YM-R03.md) | Digest N2 §3, §9: mixing and transport | T3 | ready | — | all |
-| [YM-R04](tasks/YM-R04.md) | Digest N3 §8, §§12–15: gap and uniqueness | T3 | ready | — | all |
+| [YM-R04](tasks/YM-R04.md) | Digest N3 §8, §§12–15: gap and uniqueness | T3 | in-review (December 5: [digest](notes/YM-R04-n3-gap-and-uniqueness.md) by a Claude subagent, with a section on uniqueness under the seed; review by another family owed) | — | all |
 | [YM-R05](tasks/YM-R05.md) | Define the unit-scale class 𝒞(β̄) from the Lean | T3 | in-review | — | all |
 | [YM-R08](tasks/YM-R08.md) | Infrared end of the Lean: IV.1, V.1, V.3 | T2–T3 | in-review | — | all |
 | [YM-A03](tasks/YM-A03.md) | Red-team the formal statement (run twice, independently) | T3 | ready | — | all |
@@ -23,7 +23,7 @@ Tracker items: YM-R01 = local:1, R02 = 2, R03 = 3, R04 = 4, R05 = 5, R08 = 6, A0
 
 | ID | Title | Tier | Status |
 |---|---|---|---|
-| [YM-R06](tasks/YM-R06.md) | Tomboulis 2007 and Ito–Seiler | T2 | ready |
+| [YM-R06](tasks/YM-R06.md) | Tomboulis 2007 and Ito–Seiler | T2 | in-review (December 5: [digest](notes/YM-R06-tomboulis-ito-seiler.md) by a Claude subagent, with a section on the flux part of the seed; review by another family owed) |
 | [YM-R07](tasks/YM-R07.md) | Literature baseline table | T2 | ready |
 | [YM-W01](tasks/YM-W01.md) | Upstream watch (recurring) | T1 | ready |
 | [YM-W02](tasks/YM-W02.md) | Jaffe–Witten text and Clay rules, quoted | T1–T2 | ready |
