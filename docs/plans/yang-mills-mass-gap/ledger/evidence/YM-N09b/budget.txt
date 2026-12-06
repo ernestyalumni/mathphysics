@@ -1,0 +1,182 @@
+# three_ratio_budget (YM-N09b): design and costing only; no simulation is started
+threshold exp(-1/45) = 0.978023; one-ratio bound 1 - r <= 0.02222
+
+## 1. Completed labels, primary (link-integrated) estimator
+label     n     x    beta   -log r     error   tau_max   updates   K_eq    K_ney  (K_ney/K_eq)^2  g(0.368)/g(0.125)
+B4-a0     4  1.35 2.3273   1.13972   0.03299    0.95      960000  32.319  24.548     0.577          0.71
+B4-a01    4  1.35 2.3273   1.57913   0.02876    0.60     1920000  39.855  31.992     0.644          1.17
+B4-a012   4  1.35 2.3273   1.69524   0.02768    0.59     2880000  46.981  38.787     0.682          1.55
+C4-a0     4  1.55 2.2796   0.34250   0.01691    0.63     2400000  26.204  21.023     0.644          0.80
+C4-a01    4  1.55 2.2796   0.50788   0.01593    0.62     4800000  34.900  28.885     0.685          1.23
+C4-a012   4  1.55 2.2796   0.58179   0.01533    0.60     7200000  41.142  35.125     0.729          1.65
+D4-a0     4  1.65 2.2535   0.16402   0.00946    0.59     5760000  22.703  18.751     0.682          0.58
+E4-a0     4  1.75 2.2290   0.06658   0.00572    0.55    14400000  21.698  18.105     0.696          0.74
+B6-a0     6  1.35 2.4483   1.00636   0.03898    0.60     2400000  60.385  40.559     0.451          0.30
+C6-a0     6  1.55 2.4084   0.33048   0.02040    0.59     6240000  50.951  36.330     0.508          0.39
+D6-a0     6  1.65 2.3898   0.17151   0.01589    0.58     9120000  47.991  35.053     0.533          0.64
+
+Per-update standard deviation s at the nodes (mean of -z and +z), n = 6:
+label    z=0.125 z=0.368 z=0.587 z=0.770 z=0.904 z=0.982
+B6-a0      18.36    7.52    4.64    3.47    2.99    2.84
+C6-a0      15.12    7.47    4.74    3.75    3.08    2.98
+D6-a0      13.96    7.72    4.82    3.74    3.14    2.94
+
+## 1b. Exploratory small-twist pilot at C6 (GPU path, one run per node)
+  z=0.005: g = +0.4275 +- 0.0653; s = 17.87; seconds per update per run: 2.866e-3, 2.866e-3
+  z=0.015: g = +0.4050 +- 0.0656; s = 17.94; seconds per update per run: 3.934e-3, 3.935e-3
+  z=0.030: g = +0.4370 +- 0.0676; s = 18.52; seconds per update per run: 2.865e-3, 2.867e-3
+  z=0.060: g = +0.4661 +- 0.0651; s = 17.81; seconds per update per run: 3.934e-3, 3.991e-3
+  z=0.090: g = +0.3829 +- 0.0574; s = 15.73; seconds per update per run: 2.871e-3, 2.871e-3
+  z=0.200: g = +0.2721 +- 0.0429; s = 11.75; seconds per update per run: 3.991e-3, 3.992e-3
+  desktop card, three runs at a time (progress log of the pilot): 2.868 ms per update per run, 1046 updates per second per card
+
+## 1c. Even part g(z): fit g0 / (1 + z^2/z0^2) + c; relative error of the 12-point rule for the fitted shape
+label      points   z0    chi2   g0       c       GL12 error (best)  range for chi2 <= min + 1
+B4-a0         6   0.516   1.07 +0.9895 -0.0673  -0.0000            [-0.0000, -0.0000]
+B4-a01        6   3.409  33.29 +7.0705 -6.1878  -0.0000            [-0.0000, +0.0000]
+B4-a012       6   4.000 209.50 +4.7510 -3.8875  -0.0000            [-0.0000, -0.0000]
+C4-a0         6   0.683   2.76 +0.2487 -0.0150  -0.0000            [-0.0000, -0.0000]
+C4-a01        6   4.000   7.92 +1.6308 -1.3712  -0.0000            [-0.0000, -0.0000]
+C4-a012       6   0.164  16.41 -0.2608 +0.3096  +0.0089            [+0.0021, +0.0687]
+D4-a0         6   0.301   0.16 +0.1129 +0.0293  -0.0009            [-0.0058, -0.0001]
+E4-a0         6   0.449   0.55 +0.0467 +0.0058  -0.0000            [-0.0009, -0.0000]
+B6-a0         6   0.204   3.42 +1.4961 -0.0019  -0.0144            [-0.0223, -0.0098]
+C6-a0         6   0.221   1.41 +0.4153 +0.0142  -0.0086            [-0.0203, -0.0037]
+D6-a0         6   0.340   3.07 +0.1562 +0.0059  -0.0006            [-0.0029, -0.0001]
+C6+pilot     12   0.221   2.85 +0.4271 +0.0134  -0.0087            [-0.0143, -0.0052]
+
+## 1d. Rules for the even part on [0, 1]: relative error for the pure peak 1/(1 + z^2/z0^2)
+rule                                               z0=0.02  z0=0.03  z0=0.05  z0=0.1   z0=0.2   z0=0.36 
+GL12 on [-1,1] (registered, 6 pairs)               -0.76464 -0.65392 -0.45986 -0.16232 -0.01575 -0.00038
+GL6 on [0,0.25] + GL6 on [0.25,1] (12 pairs)       +0.01856 +0.00047 -0.00083 +0.00002 +0.00000 -0.00000
+GL4 on [0,0.1],[0.1,0.35],[0.35,1] (12 pairs)      +0.00796 -0.00083 -0.00032 +0.00001 -0.00000 +0.00001
+  pilot s at |z| <= 0.2 relative to C6 s at z = 0.125: 1.098
+  Neyman cost relative to GL12, s(z) from D6: 1.000   GL12 on [-1,1] (registered, 6 pairs)
+  Neyman cost relative to GL12, s(z) from D6: 1.008   GL6 on [0,0.25] + GL6 on [0.25,1] (12 pairs)
+  Neyman cost relative to GL12, s(z) from D6: 1.007   GL4 on [0,0.1],[0.1,0.35],[0.35,1] (12 pairs)
+
+## 2. Variance per update relative to one plane (K_ney^2 ratios, n = 4)
+  B4: two planes 1.698, three planes 2.497
+  C4: two planes 1.888, three planes 2.792
+  planning ratios of K (larger of B4, C4): 1.374, 1.671
+
+## 3. Measured -log r against the scalar model (x >= 1.55)
+  C4-a0    measured 0.34250 +- 0.01691, model 0.37460, log(measured/model) = -0.0896
+  C4-a01   measured 0.50788 +- 0.01593, model 0.49207, log(measured/model) = +0.0316
+  C4-a012  measured 0.58179 +- 0.01533, model 0.56097, log(measured/model) = +0.0364
+  D4-a0    measured 0.16402 +- 0.00946, model 0.15620, log(measured/model) = +0.0489
+  E4-a0    measured 0.06658 +- 0.00572, model 0.07070, log(measured/model) = -0.0601
+  C6-a0    measured 0.33048 +- 0.02040, model 0.37460, log(measured/model) = -0.1253
+  D6-a0    measured 0.17151 +- 0.01589, model 0.15620, log(measured/model) = +0.0935
+  rms of log(measured/model) = 0.0763; mean statistical part = 0.0623; excess = 0.0441
+
+## 4. Scalar model at x = 2.05 (cell G6, n = 6, beta = 2.3235)
+  -log r = 0.00678, 0.01244, 0.01735; 1 - r = 0.00676, 0.01237, 0.01720
+  -log r2 / -log r1 = 1.835, -log r3 / -log r1 = 2.558 (independent axes: 2, 3)
+  U = 0.981467; U - threshold = +0.003444; -log U = 0.018707
+  sector weights w0 = 0.990678, w1 = 2.851e-3, w2 = 2.405e-4, w3 = 4.771e-5 (multiplicities 1, 3, 3, 1)
+  purity of the zero-flux sector needed for kappa <= 1/45: pi_0 >= 0.99649 (necessary), pi_0 >= 0.99652 (sufficient)
+  that is -log pi_0 <= 0.00352 (necessary) or 0.00349 (sufficient), against 1/45 = 0.02222
+  check of the one-plane minimum: closed form 0.9798589, grid 0.9798589
+  r1 alone decides U >= threshold if 1 - r1 <= 0.00738; U < threshold if 1 - r1 > 0.02222
+  r1, r2 bound r3 to [0.98087, 0.98318] (model r3 = 0.98280); U in [0.980995, 0.981561]
+  statistic                     value      - threshold   c1      c2      c3     sum c_j l_j   model crossing x
+  1P lower bound (r1 only)     0.979859 +0.001836   2.9394  0.0000  0.0000   0.01994      2.0390
+  1P upper bound (r1 only)     0.993263 +0.015241   0.9865  0.0000  0.0000   0.00669      1.8980
+  2P lower bound (r1, r2)      0.980995 +0.002972   0.9835  0.9738  0.0000   0.01879      2.0311
+  2P upper bound (r1, r2)      0.981561 +0.003538   0.0075  1.4598  0.0000   0.01822      2.0268
+  3P U (r1, r2, r3)            0.981467 +0.003444   0.7399  0.7316  0.2415   0.01831      2.0276
+  d log l_j / d log x at x = 2.05: -16.45 -15.82 -15.34; dU/dx = 0.1418; d log(1 - U) / d log x = -15.69
+  scale error 0.5%: U(x - dx) = 0.979958, U(x + dx) = 0.982868  (dx = 0.0102)
+  scale error 1.0%: U(x - dx) = 0.978335, U(x + dx) = 0.984170  (dx = 0.0205)
+  scale error 2.0%: U(x - dx) = 0.974713, U(x + dx) = 0.986500  (dx = 0.0410)
+
+## 4b. Scale: x = n a sqrt(sigma) from the comparison table, three interpolations
+  F6 beta = 2.3467: x = 1.9002 (linear in log, registered), 1.9210 (quadratic 2.2-2.4, +1.09%), 1.9047 (quadratic 2.3-2.5, +0.24%)
+  G6 beta = 2.3235: x = 2.0501 (linear in log, registered), 2.0663 (quadratic 2.2-2.4, +0.79%), 2.0536 (quadratic 2.3-2.5, +0.17%)
+
+## 5. Planning constants at G6 (per-update K for -log r, n = 6)
+  one plane, Neyman over nodes: K = 35.053 (D6, upper planning value), 31.547 (0.9 x D6, lower)
+  one plane, equal updates per node: K = 47.991 (D6)
+
+## 6. Updates and card-hours needed (cell G6, model truth, Neyman over nodes and over labels)
+  card rates: RTX 3060 2500/s (executor's figure), 1046/s (C6 pilot); RTX 3070 1154/s; both cards 3654/s
+  The call 'satisfies' uses the lower bounds; eps is a coherent relative quadrature bias of every -log r_j,
+  subtracted from the margin as eps sum c_j l_j. K = D6 value; with 0.9 x D6 every cost is multiplied by 0.81.
+  statistic                     eps   margin    power  sigma needed  updates      3060 h (nominal)  3060 h (pilot rate)  days on both cards
+  1P lower bound (r1 only)     0.00 0.001836  0.5  0.000937       1.210e10         1344              3212            38.3
+  1P lower bound (r1 only)     0.00 0.001836  0.8  0.000655       2.472e10         2747              6563            78.3
+  1P lower bound (r1 only)     0.00 0.001836  0.9  0.000566       3.309e10         3677              8786           104.8
+  1P lower bound (r1 only)     0.02 0.001437  0.5  0.000733       1.974e10         2194              5242            62.5
+  1P lower bound (r1 only)     0.02 0.001437  0.8  0.000513       4.034e10         4482             10710           127.8
+  1P lower bound (r1 only)     0.02 0.001437  0.9  0.000443       5.400e10         6000             14338           171.1
+  1P lower bound (r1 only)     0.05 0.000839  0.5  0.000428       5.791e10         6435             15377           183.4
+  1P lower bound (r1 only)     0.05 0.000839  0.8  0.000300       1.183e11        13147             31417           374.8
+  1P lower bound (r1 only)     0.05 0.000839  0.9  0.000259       1.584e11        17601             42059           501.8
+  2P lower bound (r1, r2)      0.00 0.002972  0.5  0.001516        2.880e9          320               765             9.1
+  2P lower bound (r1, r2)      0.00 0.002972  0.8  0.001061        5.884e9          654              1562            18.6
+  2P lower bound (r1, r2)      0.00 0.002972  0.9  0.000917        7.877e9          875              2092            25.0
+  2P lower bound (r1, r2)      0.02 0.002596  0.5  0.001325        3.774e9          419              1002            12.0
+  2P lower bound (r1, r2)      0.02 0.002596  0.8  0.000927        7.711e9          857              2047            24.4
+  2P lower bound (r1, r2)      0.02 0.002596  0.9  0.000801       1.032e10         1147              2741            32.7
+  2P lower bound (r1, r2)      0.05 0.002032  0.5  0.001037        6.157e9          684              1635            19.5
+  2P lower bound (r1, r2)      0.05 0.002032  0.8  0.000725       1.258e10         1398              3340            39.8
+  2P lower bound (r1, r2)      0.05 0.002032  0.9  0.000627       1.684e10         1871              4472            53.3
+  3P U (r1, r2, r3)            0.00 0.003444  0.5  0.001757        1.837e9          204               488             5.8
+  3P U (r1, r2, r3)            0.00 0.003444  0.8  0.001229        3.753e9          417               997            11.9
+  3P U (r1, r2, r3)            0.00 0.003444  0.9  0.001062        5.024e9          558              1334            15.9
+  3P U (r1, r2, r3)            0.02 0.003078  0.5  0.001570        2.300e9          256               611             7.3
+  3P U (r1, r2, r3)            0.02 0.003078  0.8  0.001099        4.699e9          522              1248            14.9
+  3P U (r1, r2, r3)            0.02 0.003078  0.9  0.000949        6.291e9          699              1670            19.9
+  3P U (r1, r2, r3)            0.05 0.002528  0.5  0.001290        3.408e9          379               905            10.8
+  3P U (r1, r2, r3)            0.05 0.002528  0.8  0.000902        6.963e9          774              1849            22.1
+  3P U (r1, r2, r3)            0.05 0.002528  0.9  0.000780        9.322e9         1036              2475            29.5
+  three planes: sigma(U) sqrt(N) = 75.310 (Neyman, D6), 67.779 (Neyman, 0.9 D6), 103.107 (equal updates per node, D6)
+  Neyman fractions of the updates over one, two, three planes: 0.344, 0.468, 0.188
+
+## 7. Allocations: three planes, D6 planning constant, eps = 0.02
+  one RTX 3060, 3 days             updates 6.480e8: sigma(U) = 0.00296, sigma(-log r1, r2, r3) = 0.00235, 0.00277, 0.00531; margin/sigma = 1.04; power at the model = 0.179
+  one RTX 3060, 7 days             updates 1.512e9: sigma(U) = 0.00194, sigma(-log r1, r2, r3) = 0.00154, 0.00181, 0.00348; margin/sigma = 1.59; power at the model = 0.355
+  both cards, 7 days               updates 2.210e9: sigma(U) = 0.00160, sigma(-log r1, r2, r3) = 0.00127, 0.00150, 0.00287; margin/sigma = 1.92; power at the model = 0.485
+  both cards, 14 days              updates 4.420e9: sigma(U) = 0.00113, sigma(-log r1, r2, r3) = 0.00090, 0.00106, 0.00203; margin/sigma = 2.72; power at the model = 0.775
+  both cards, 7 days, pilot rate   updates 9.248e8: sigma(U) = 0.00248, sigma(-log r1, r2, r3) = 0.00196, 0.00232, 0.00444; margin/sigma = 1.24; power at the model = 0.237
+
+## 8. Outcome probabilities at G6 under the model with normalization and scale uncertainty
+  l_j = l_j^model(x (1 + delta)) (1 + eta), eta ~ N(0, s_eta^2), delta ~ N(0, s_x^2); a call needs the 95% interval plus 0.02 sum c_j l_j to clear the threshold
+  The no-run option has P(undecided) = 1 at the box; its column is the model-based P(U < thr).
+  s_eta  s_x    sd(U)     P(U < thr) | one week, both cards: P(satisfies) P(violates) P(undecided) | perfect flux data: P(|U - thr| < 0.02 sum c l)
+  0.05   0.005  0.00173   0.031      |            0.487          0.002          0.511     |   0.031
+  0.08   0.005  0.00207   0.058      |            0.491          0.005          0.504     |   0.043
+  0.15   0.005  0.00312   0.139      |            0.496          0.026          0.478     |   0.058
+  0.05   0.010  0.00310   0.148      |            0.490          0.033          0.478     |   0.057
+  0.08   0.010  0.00331   0.162      |            0.493          0.040          0.467     |   0.055
+  0.15   0.010  0.00408   0.203      |            0.501          0.067          0.432     |   0.056
+  0.05   0.020  0.00626   0.294      |            0.494          0.157          0.349     |   0.045
+  0.08   0.020  0.00639   0.296      |            0.496          0.160          0.344     |   0.042
+  0.15   0.020  0.00687   0.303      |            0.504          0.171          0.325     |   0.042
+
+## 8b. Projection: calibration of the model by the registered F6 reading (F6 not read)
+  F6: model 1 - r1 = 0.02189, registered expected error 0.004, relative 0.183; d log l1 / d log x = -14.77 at 1.90; d log(1 - U) / d log x = -15.69 at 2.05
+  s_eta  s_x    relative sd of 1 - U at G6: before F6   after F6 (scale common to both cells)   after F6 (independent scale)
+  0.05   0.005           0.093                 0.084                                    0.092
+  0.05   0.010           0.165                 0.125                                    0.164
+  0.05   0.020           0.318                 0.166                                    0.318
+  0.08   0.005           0.112                 0.096                                    0.108
+  0.08   0.010           0.176                 0.130                                    0.174
+  0.08   0.020           0.324                 0.166                                    0.323
+  0.15   0.005           0.169                 0.125                                    0.143
+  0.15   0.010           0.217                 0.142                                    0.201
+  0.15   0.020           0.348                 0.168                                    0.343
+  model 1 - U at G6 = 0.01853; margin U - threshold = 0.00344 = 0.186 of 1 - U
+
+## 9. Small-twist pilot: updates for an error of g at one small z equal to a quarter of the planning value g(0) = 2 (-log r) / beta
+  G6 (3 plane(s), x = 2.05): -log r = 0.01735, g(0) planning value 0.01494, s = 25.94; 9.654e7 updates per node, 21.5 card-hours (3060 nominal) per value of z
+  G6 (1 plane(s), x = 2.05): -log r = 0.00678, g(0) planning value 0.00584, s = 15.53; 2.263e8 updates per node, 50.3 card-hours (3060 nominal) per value of z
+  F6 (1 plane(s), x = 1.9): -log r = 0.02213, g(0) planning value 0.01886, s = 15.53; 2.169e7 updates per node, 4.8 card-hours (3060 nominal) per value of z
+  E6 (1 plane(s), x = 1.75): -log r = 0.07070, g(0) planning value 0.05962, s = 15.53; 2.170e6 updates per node, 0.5 card-hours (3060 nominal) per value of z
+
+## 10. Pilot costs (card-hours on the RTX 3060 at the nominal rate and at the C6 pilot rate)
+  small-twist pilot at D6 (z = 0.01, 0.03, 0.06, 0.09; error of g 0.015 against the registered g(0.125) = 0.138 +- 0.023): 2.143e6 updates per node, 1.9 h, 4.6 h
+  variance pilot at G6 (three labels, 12 nodes, hot and cold replica, 50,000 updates after 3,000): 3.816e6 updates, 0.4 h, 1.0 h
+  Neyman share of the updates of one label at each pair of nodes (D6 profile), |z| = 0.125: 0.474  0.368: 0.246  0.587: 0.134  0.770: 0.082  0.904: 0.046  0.982: 0.019  
+  F6 value of 1 - r1 at which the model rescaled by F6 puts G6 at the threshold: 0.0259 (model at F6: 0.0219)
