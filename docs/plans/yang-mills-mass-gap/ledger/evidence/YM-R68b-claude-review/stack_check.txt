@@ -16,3 +16,4 @@ discarded planes B 128, D 128; retained planes B 16, D 16
 scalar share of kappa = 128/144
 kappa >= 144(1 - 65537/66049) = 73728/66049
 kappa = 144 ln(66049/65537) = 1.120611190848
+tag model: base 3-cycle density 9/8, its square 81/64, lifted 6-cycle density 65/64

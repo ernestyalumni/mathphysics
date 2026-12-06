@@ -236,3 +236,18 @@ quartic coefficient of kappa (common t): enumeration 45.9072309530, closed form 
 
 1. Does the intended rectangular schedule keep the short coarse side above 2J+6 at every level where a cover comparison is required? If not, the collar estimate (3) needs a replacement on the coarsest short boxes.
 2. Should the Z₂ transverse note be folded into R17 as its exactly solvable control, given that the mechanism is the same tube term?
+
+## Comparison with the independent audit YM-R68 (read after the part A verdict was committed)
+
+YM-R68 was read at its final commit `7ac52f4` (author-branch commit, not an ancestor of this branch; blob of `notes/YM-R68-blocked-box-comparison.md` cited by path only). That note and the part A note were produced independently.
+
+- **Agreement: invariance and splitting.** R68 E3 writes κ = κ^str_m − D_m with −D_m = 2|Λ^{B₁}_m|(v^{B₁}_m − v^{B₂}_m). This is the note's (5), κ = 2|B|(v_B−v_D) + 2 log Ẑ_B − log Ẑ_D, in other notation, so the two derivations agree. Both say that blocking moves κ between the scalar and the stripped integral but cannot make it small. R68's Gaussian one-step test shows the defect is of order one when the short side is one or two blocks. That is the same phenomenon as the Z₂ stack, where the B short side is two coarse units and the scalar carries 8/9.
+- **Agreement: cubic typing and History.** Both find that `Site n` is cubic, that `path_shared` is the only clause linking boxes, and that `partition_eq` holds along one trajectory.
+- **Agreement: footprint on the short side.** R68 E2 and E8(a) require the short side to satisfy the `sizeT` condition. My A-3 asks for the analogous patch condition, short coarse side > 2J+6, for the collar estimate (3).
+- **Correction to R68 (FINDING).** R68 E2 (Block.lean row) and E7 state that "away from frame-tag ties the kernel density is a product of local factors, so K̃(lift U, lift V) = K(U,V)² there". Ties are the wrong qualifier, and the identity is false off the minimizing branches.
+  1. Non-unique minimizers do not randomize anything. `Patch.selected` and `Patch.best` are functions of the score and the bond cost (kernel-checked, `selected_congr`, `best_congr`). R68's open item "the frame-tag tie set … was not shown to be null" is therefore unnecessary.
+  2. Tags are random only on the fallback branches: `usesMin` false gives uniform eligible axial tags, and `usesBest` false gives convolution-weighted bond tags. There the density is a sum over tag fields of products of local factors, which is a partition function of a tag model on the coarse graph. On a cover with winding cycles (every time loop of the time double cover winds) it is not the square of the base one. The note's three-edge control already shows this. With site signs t and edge factors 1+ηV_e t_xt_y, the base density is 1+η³V₁V₂V₃ and the lifted density is 1+η⁶, so at η = 1/2 and V ≡ 1 one has K̃ = 65/64 ≠ (9/8)² = 81/64. These values were summed by brute force over all tags in `stack_check.rs`; the last line of `stack_check.txt` records them.
+  3. The correct statement is A-1's sharpening. If every patch is on the minimizing branch and every connector on the `usesBest` branch, the tags are inert and K̃(lift U, lift V) = K(U,V)^d holds for any cover.
+
+  This changes none of R68's conclusions, which rest on the normalization defect δ_k over all of Config(B₂), not on lifted configurations.
+- **Complementary.** R68 E8(c) shows that the seed forces an absolute level-0 spectral condition, L ΔE ≥ 3.79. R68b and this review show by explicit models that no property of a normalized block can supply the seed. The two statements point to the same missing input: an infrared estimate for the measure itself.

@@ -408,4 +408,32 @@ fn main() {
     println!("kappa >= {total}(1 - {pn}/{pd}) = {ln}/{ld}");
     let kappa = total as f64 * ((pd as f64) / (pn as f64)).ln();
     println!("kappa = {total} ln({pd}/{pn}) = {kappa:.12}");
+    tag_cover_density();
+}
+
+/// Active random site tags break K~(lift U, lift V) = K(U,V)^2 on a winding cycle:
+/// density E_t prod_e (1 + eta V_e t_x t_y) with fair sign tags, eta = 1/2, all V_e = +1,
+/// summed by brute force on a 3-cycle and on its connected double cover, the 6-cycle.
+fn tag_cover_density() {
+    let density = |n: usize| -> (i128, i128) {
+        // numerator over 2^n (tags) * 2^n (eta factors)
+        let mut num = 0i128;
+        for tags in 0u32..(1u32 << n) {
+            let mut w = 1i128;
+            for x in 0..n {
+                let tx = if tags >> x & 1 == 1 { -1 } else { 1 };
+                let ty = if tags >> ((x + 1) % n) & 1 == 1 { -1 } else { 1 };
+                w *= 2 + tx * ty; // 2 (1 + t_x t_y / 2)
+            }
+            num += w;
+        }
+        (num, 1i128 << (2 * n))
+    };
+    let (nb, db) = density(3);
+    let (nd, dd) = density(6);
+    let (bn, bd) = reduce(nb as u128, db as u128);
+    let (dn, ddn) = reduce(nd as u128, dd as u128);
+    let (sn, sd) = reduce((nb * nb) as u128, (db * db) as u128);
+    println!("tag model: base 3-cycle density {bn}/{bd}, its square {sn}/{sd}, lifted 6-cycle density {dn}/{ddn}");
+    assert_eq!((bn, bd, sn, sd, dn, ddn), (9, 8, 81, 64, 65, 64));
 }
