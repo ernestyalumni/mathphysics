@@ -1,4 +1,5 @@
-probability of the miss event = 1367631/1953125 = 0.700227072
+continuous-position miss probability = 1367631/1953125 = 0.700227072
+52-bit position miss probability > 0.70022707199996
 lower bound on true shape SE = 0.0110907268
 upper bound on pre-floor ideal pilot shape SE on that event = 0.0028194725
 registered shape floor = 0.003; maximal SE at the scalar-model gate = 0.0099653337
