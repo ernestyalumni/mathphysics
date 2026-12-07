@@ -1,0 +1,6 @@
+directed periodic trace 9 2 exact agreement, backward sign negative
+directed periodic trace 17 4 exact agreement, backward sign negative
+directed periodic trace 40 6 exact agreement, backward sign negative
+saturated true gap, finite-period stencil -320/325521
+two basis diagonals 9/50 sum-vector form -6/125
+inverse-square massless control, difference ratio at 100 101/105
