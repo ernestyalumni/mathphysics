@@ -1,0 +1,3 @@
+word 0 raw mean = conditional mean 20020/114557 raw variance 166829436981/682411924948 conditional variance 94916509345/682411924948 fraction retained 94916509345/166829436981 fixed probability 910645/1489241
+word 1 raw mean = conditional mean -873/61412 raw variance 14193234/235714609 conditional variance 14193234/235714609 fraction retained 1 fixed probability 1
+word 2 raw mean = conditional mean 0 raw variance 14841/245648 conditional variance 425/18896 fraction retained 325/873 fixed probability 425/1181
