@@ -1,0 +1,12 @@
+control 0 0 mean 9/2 second 187/8 quadrature 0.9999999999993747
+control 0 1 mean 5 second 217/8 quadrature 0.9999999999993747
+control 0 2 mean 11/2 second 255/8 quadrature 0.9999999999993747
+control 0 3 mean 6 second 301/8 quadrature 0.9999999999993747
+control 0 4 mean 11/2 second 251/8 quadrature 0.9999999999993747
+control 1/64 0 mean 9/2 second 187/8 quadrature 0.932457550636252
+control 1/64 1 mean 5 second 217/8 quadrature 0.9250883061488885
+control 1/64 2 mean 11/2 second 255/8 quadrature 0.9178334835214704
+control 1/64 3 mean 6 second 301/8 quadrature 0.9106908726009225
+control 1/64 4 mean 11/2 second 251/8 quadrature 0.9177770064887133
+isolated face 1 direct 0.9883822837654895 closed 0.9883822837658514
+isolated face -1 direct 0.9806907097479294 closed 0.9806907097481183

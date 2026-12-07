@@ -1,0 +1,20 @@
+moment order 0 completed
+moment order 1 completed
+moment order 2 completed
+moment order 3 completed
+moment order 4 completed
+moment order 5 completed
+moment order 6 completed
+moment order 7 completed
+moment order 8 completed
+moment order 9 completed
+moment order 10 completed
+moment order 11 completed
+moment order 12 completed
+moment order 13 completed
+moment order 14 completed
+beta 1/4 order 14 s 0 exact-moment enclosure [0.356827054572, 0.356827055243]
+beta 1/4 order 14 s 1 exact-moment enclosure [0.305529426466, 0.305529427136]
+beta 1/4 order 14 s 2 exact-moment enclosure [0.265826897506, 0.265826898177]
+beta 1/4 order 14 s 3 exact-moment enclosure [0.234644875374, 0.234644876045]
+beta 1/4 order 14 s 4 exact-moment enclosure [0.261224504229, 0.261224504899]

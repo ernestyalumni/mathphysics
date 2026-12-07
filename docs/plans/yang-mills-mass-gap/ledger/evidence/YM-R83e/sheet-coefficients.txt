@@ -1,0 +1,2 @@
+I_s I0 - I1^2 at s 2 coefficients through degree 4 0 0 1/4 -353/144 2393/192
+I_s I0 - I1^2 at s 4 coefficients through degree 4 0 0 0 -1/12 25/32
