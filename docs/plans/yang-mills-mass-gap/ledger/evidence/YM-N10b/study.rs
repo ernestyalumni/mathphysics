@@ -126,6 +126,9 @@ fn jobs(ds: &Draws, stage: &str, n: [usize; 8], desktop_panels: usize) -> Vec<Jo
             }
         }
     }
+    if stage == "confirm" {
+        result.sort_by_key(|q| (q.p, q.j, q.s));
+    }
     result
 }
 fn manifest(js: &[Job]) {
@@ -280,13 +283,25 @@ fn choose(p: &Pilot, speed: [f64; 2], seconds: f64) -> Option<Plan> {
 }
 fn d6_ok(file: &str) -> bool {
     let mut map = BTreeMap::new();
-    for s in fs::read_to_string(file).unwrap().lines().skip(1) {
-        let a: Vec<_> = s.split_whitespace().collect();
-        map.insert(
-            a[0].to_owned(),
-            (a[1].parse::<f64>().unwrap(), a[2].parse::<f64>().unwrap()),
+    let body = fs::read_to_string(file).unwrap();
+    let mut lines = body.lines();
+    assert_eq!(lines.next(), Some("statistic\tvalue\tse_10500\tse_21000"));
+    for line in lines {
+        let fields: Vec<_> = line.split_ascii_whitespace().collect();
+        assert_eq!(fields.len(), 4);
+        let value = fields[1].parse::<f64>().unwrap();
+        let error = fields[2].parse::<f64>().unwrap();
+        let alternate = fields[3].parse::<f64>().unwrap();
+        assert!(
+            value.is_finite()
+                && error.is_finite()
+                && alternate.is_finite()
+                && error >= 0.
+                && alternate >= 0.
         );
+        assert!(map.insert(fields[0].to_owned(), (value, error)).is_none());
     }
+    assert!((0.0..=1.00000001).contains(&map["minimum_ess_fraction"].0));
     let high = ["g_int_z001", "g_int_z003", "g_int_z006", "g_int_z009"]
         .iter()
         .any(|key| {
@@ -295,6 +310,46 @@ fn d6_ok(file: &str) -> bool {
         });
     let (diff, se) = map["L_minus_P"];
     !high && map["minimum_ess_fraction"].0 >= 0.5 && diff.abs() <= 0.001 + 2. * se
+}
+fn partial_confirmation(root: &Path, list: &[Job]) {
+    let mut count = [0; PANELS];
+    let mut sums = [[0.; 2]; PANELS];
+    for job in list {
+        if !root
+            .join(&job.device)
+            .join(format!("{}.tsv", job.name()))
+            .is_file()
+        {
+            continue;
+        }
+        let c = read(root, job);
+        count[job.p] += 1;
+        let weight = BETA * (EDGE[job.j + 1] - EDGE[job.j]);
+        sums[job.p][0] += weight * c.integrated;
+        sums[job.p][1] += weight * c.plain;
+        println!(
+            "signed_chain\t{}\t{}\t{:.10}\t{:.10}",
+            job.name(),
+            job.device,
+            c.integrated,
+            c.plain
+        );
+    }
+    let mut complete = Vec::new();
+    for p in 0..PANELS {
+        println!("panel_count_{p}\t{} of 16", count[p]);
+        if count[p] == 16 {
+            println!("complete_panel_{p}\t{:.10}\t{:.10}", sums[p][0], sums[p][1]);
+            complete.push(sums[p][0]);
+        }
+    }
+    if !complete.is_empty() {
+        println!("descriptive_complete_panel_mean\t{:.10}", avg(&complete));
+    }
+    println!(
+        "complete_panels\t{} of {PANELS}\ndecision\tdescriptive_only",
+        complete.len()
+    );
 }
 fn confirmation(root: &Path, js: Vec<Job>, desktop: usize) {
     let mut panels = [[0.; 4]; PANELS];
@@ -317,6 +372,18 @@ fn confirmation(root: &Path, js: Vec<Job>, desktop: usize) {
     {
         let xs = panels.iter().map(|a| a[i]).collect::<Vec<_>>();
         let m = avg(&xs);
+        if i == 0 {
+            let variance = xs.iter().map(|v| (v - m).powi(2)).sum::<f64>() / PANELS as f64;
+            let min = xs.iter().copied().reduce(f64::min).unwrap();
+            let max = xs.iter().copied().reduce(f64::max).unwrap();
+            println!("panel_range\t{min:.10}\t{max:.10}");
+            if variance > 0. {
+                let skew = xs.iter().map(|v| (v - m).powi(3)).sum::<f64>()
+                    / PANELS as f64
+                    / variance.powf(1.5);
+                println!("panel_sample_skewness\t{skew:.8}");
+            }
+        }
         let se = (cov(&xs, &xs) / PANELS as f64).sqrt();
         println!(
             "{name}\t{m:.10}\t{se:.10}\t[{:.10},{:.10}]",
@@ -407,7 +474,19 @@ fn control(ds: &Draws) {
     assert!(choose(&ok, [5000., 5000.], 50000.).is_some());
     assert!(choose(&ok, [5000., 5000.], 10.).is_none());
     assert!(choose(&bad, [5000., 5000.], 50000.).is_none());
+    let r = choose(&ok, [5000., 5000.], 1635.3).unwrap();
+    assert_eq!(
+        r.n,
+        [14500, 14500, 29000, 34700, 34700, 34700, 34700, 34700]
+    );
+    assert_eq!(r.total, 14_816_000);
+    assert!((r.sec_a - 1635.2).abs() < 1e-8);
+    assert!(choose(&ok, [5000., 5000.], 1635.1).is_none());
     println!("synthetic_power_time_and_shape_gates\tpass");
+    println!(
+        "synthetic_boundary\tretained={}\tSE={:.10}\tdevice_seconds={:.2}",
+        r.total, r.stat_se, r.sec_a
+    );
 }
 fn main() {
     let a: Vec<_> = env::args().collect();
@@ -422,7 +501,13 @@ fn main() {
                 a[5].parse::<f64>().unwrap() * 0.90,
                 a[6].parse::<f64>().unwrap() * 0.90,
             ];
-            let available = a[7].parse::<f64>().unwrap() - 900.;
+            let seconds = a[7].parse::<f64>().unwrap();
+            assert!(
+                speed.iter().all(|v| v.is_finite() && *v > 0.)
+                    && seconds.is_finite()
+                    && seconds >= 0.
+            );
+            let available = seconds - 900.;
             println!("D6_pass\t{success}\nshape_se\t{:.10}\nspeed_discounted\t{:.4}\t{:.4}\nseconds_available_after_reserve\t{available:.2}",pilot.shape,speed[0],speed[1]);
             println!(
                 "K_undiscounted\t{:.8}",
@@ -437,7 +522,7 @@ fn main() {
                 println!("decision\tNO_GO");
             }
         }
-        "confirm-jobs" | "confirm-analysis" => {
+        "confirm-jobs" | "confirm-analysis" | "partial-analysis" => {
             let r = fs::read_to_string(&a[3]).unwrap();
             let kv: BTreeMap<_, _> = r.lines().filter_map(|l| l.split_once('\t')).collect();
             assert_eq!(kv["decision"], "GO");
@@ -451,6 +536,8 @@ fn main() {
             let js = jobs(&ds, "confirm", n, d);
             if a[1] == "confirm-jobs" {
                 manifest(&js)
+            } else if a[1] == "partial-analysis" {
+                partial_confirmation(Path::new(&a[4]), &js)
             } else {
                 confirmation(Path::new(&a[4]), js, d)
             }

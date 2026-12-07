@@ -1,0 +1,2 @@
+native event and manifest replay: 10000 and 5000 updates/s
+partial-panel fixture: 17 signed chains, one complete panel, descriptive only

@@ -21,12 +21,27 @@ def summarize(manifest,root):
     samples=np.full((8,3,2,2,20),np.nan)
     for job in load(manifest):
         j,p,s,r=[int(job[key]) for key in ("stratum","panel","sign","start")]
-        if j==8:
-            continue
+        expected_seed=2073000000+1000*j+100*p+10*s+r
+        assert int(job["seed"])==expected_seed and job["start"] in ("0","1")
+        assert job["name"]==f"pilot-j{j}-p{p:02d}-s{s}-r{r}"
+        assert job["device"]==("desktop" if r==(j+p+s)%2 else "laptop")
         path=Path(root)/job["device"]/(job["name"]+".tsv")
+        with path.open("rb") as source:
+            h=source.readline().decode().strip()
+            assert h.startswith("# twist_node sides=[12, 12, 12, 6] beta=2.3467 axes=012 ")
+            fields=dict(word.split("=",1) for word in h.split() if "=" in word)
+            assert int(fields["seed"])==expected_seed and int(fields["replica"])==r
+            assert abs(float(fields["z"])-float(job["z"]))<1e-15
+            assert [fields[k] for k in ("burn","meas","overrelax","block","stack")]==["3000","20000","1","100","432"]
+            assert source.readline().decode().strip()=="block\tplain\tintegrated"
+            source.seek(-200,2)
+            assert source.read().splitlines()[-1].startswith(b"# done seconds=")
         data=np.loadtxt(path,skiprows=2)
         assert data.shape==(200,3) and np.array_equal(data[:,0],np.arange(200))
-        samples[j,p,s,r]=data[:,2].reshape(20,10).mean(axis=1)
+        assert np.isfinite(data).all() and np.max(np.abs(data[:,1:]))<=432.000001
+        if j!=8:
+            assert not np.isfinite(samples[j,p,s,r]).any()
+            samples[j,p,s,r]=data[:,2].reshape(20,10).mean(axis=1)
     assert np.isfinite(samples).all()
     within=1000*samples.var(axis=4,ddof=1).mean(axis=(1,3)).sum(axis=1)
     shape_means=samples.mean(axis=4).sum(axis=2)
@@ -41,6 +56,9 @@ def gate(within,shape,speeds,seconds,d6):
     difference,se=stats["L_minus_P"]
     valid=valid and stats["minimum_ess_fraction"][0]>=.5 and abs(difference)<=.001+2*se
     speed=.90*np.array(speeds)
+    assert np.isfinite(speed).all() and (speed>0).all() and math.isfinite(seconds) and seconds>=0
+    assert all(math.isfinite(v) and math.isfinite(e) and e>=0 for v,e in stats.values())
+    assert len(stats)==len(raw) and 0<=stats["minimum_ess_fraction"][0]<=1.00000001
     ndesktop=max(1,min(31,math.floor(.5+32*speed[0]/speed.sum())))
     weights=np.diff(EDGES)*np.sqrt(within)
     chosen=("NO_GO",None,None,None)

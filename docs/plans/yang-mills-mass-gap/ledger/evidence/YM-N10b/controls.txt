@@ -1,3 +1,4 @@
 torus_beta_2_faces_4	exact=0.0703956555	dense=0.0703956559	randomized=0.0703164481	se=0.0000899556
 torus_beta_4_faces_8	exact=0.0703375052	dense=0.0703375056	randomized=0.0701737908	se=0.0002248856
 synthetic_power_time_and_shape_gates	pass
+synthetic_boundary	retained=14816000	SE=0.0099473516	device_seconds=1635.20

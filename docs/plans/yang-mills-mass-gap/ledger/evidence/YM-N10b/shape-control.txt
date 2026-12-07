@@ -1,0 +1,5 @@
+pure normal with estimated panel variance: power 0.7970882887
+zero hits: pilot 0.8573750000; confirmation 0.1937114845
+model standard error of sample mean from Markov noise 0.0086391324
+feature 0.5: shape SE 0.0067809517, rejection 0.7519892318, coverage 0.9449818435
+feature 1.0: shape SE 0.0135619034, rejection 0.3802511671, coverage 0.8950611559
