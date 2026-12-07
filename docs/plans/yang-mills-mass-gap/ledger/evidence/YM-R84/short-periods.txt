@@ -1,0 +1,7 @@
+scale-free F lower with absolute error 1/10000 0.00124362768
+scale-free upper bound on u32 0.007083879319879868
+unshifted-filter bound on u32 0.07336544561859097
+period 16 exp(H) 1.0582830129178686
+period 32 exp(H) 1.0008258570398259
+equal shorter purity 11/27 opposite H8 threshold sides
+PASS
