@@ -1,0 +1,10 @@
+one-link ratio enclosure rounded outward: 0.2401937238 0.2401937239
+one changing-list ratio at the first winding inclusion exceeds 104444124661091303
+n=  2  finite-list root=0.0016614706
+n=  8  finite-list root=0.0027977450
+n= 15  finite-list root=0.0030339803
+n= 16  finite-list root=0.0504739406
+n= 32  finite-list root=0.0539628976
+n=128  finite-list root=0.0567369908
+n=512  finite-list root=0.0574525167
+plaquette-only edge=0.0033284851; full and eventual two-word edge=0.0576930250

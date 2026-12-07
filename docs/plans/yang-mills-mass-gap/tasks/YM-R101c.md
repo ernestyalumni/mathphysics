@@ -1,0 +1,3 @@
+# YM-R101c. A single sequence of finite positive Wilson correlators for the physical spectral edge
+
+Determine whether a countable dense family of single native words can be combined into one fixed, reproducible, positive diagnostic whose exponential rate equals the bottom of the nonzero spectrum. Check arbitrarily slowly increasing finite dictionaries, sparse schedules, deterministic truncation error, and what finite-range data cannot establish. Use the genuine November joint momentum projection, preserve word-dependent constants, and verify the main conditional implication in Lean if possible. Distinguish an analytic rate premise from measurements.

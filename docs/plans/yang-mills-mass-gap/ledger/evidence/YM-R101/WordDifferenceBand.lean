@@ -25,16 +25,13 @@ private lemma boltz_step (n : ℕ) (t : ℝ≥0) (p : E4) : boltz (n • t) p = 
   congr 1
   ring
 
-/-- One exponential upper bound per word, with its own prefactor, eliminates
-a band for the entire OS space. No common word prefactor is assumed. -/
-theorem word_difference_band (t d : ℝ≥0) (ht : 0 < t) (q b : ℝ) (hq : 0 ≤ q)
-    (hb : q < Real.exp (-(t:ℝ)*b))
-    (words : ∀ w : Future L timeAxis, ∃ K : ℝ, ∀ n : ℕ,
-      oneCorrelation C w (d+n • t) - oneCorrelation C w (d+n • t+t) ≤ K*q^n) :
-    C.flow.ℚmeasure.region (energyBand b) = 0 := by
-  apply C.GNS.by_bud
-  intro w
-  change C.flow.ℚmeasure.region (energyBand b) (C.GNS.plant w) = 0
+/-- An eventual rate estimate on one actual word kills its projection into
+the prescribed positive band. The prefactor may depend on that word. -/
+theorem one_word_band_of_eventually (w : Future L timeAxis) (t d : ℝ≥0)
+    (ht : 0 < t) (q b K : ℝ) (hq : 0 ≤ q) (hb : q < Real.exp (-(t:ℝ)*b))
+    (bounds : ∀ᶠ n : ℕ in atTop, oneCorrelation C w (d+n • t) -
+      oneCorrelation C w (d+n • t+t) ≤ K*q^n) :
+    C.flow.ℚmeasure.region (energyBand b) (C.GNS.plant w) = 0 := by
   apply (C.flow.ℚmeasure.null_pair (measurable_energyBand b) _).mp
   let μ := C.flow.ℚmeasure.diagonal (C.GNS.plant w)
   let r := Real.exp (-(t:ℝ)*b)
@@ -58,12 +55,11 @@ theorem word_difference_band (t d : ℝ≥0) (ht : 0 < t) (q b : ℝ) (hq : 0 �
     filter_upwards [C.flow.bright (C.GNS.plant w)] with p hp
     rw [decomp]
     exact mul_nonneg (Real.exp_pos _).le (sub_nonneg.mpr (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr t.property) hp)))
-  obtain ⟨K,hK⟩ := words w
-  have upper (n : ℕ) : r^n * (∫ p, g p ∂μ) ≤ K*q^n := by
+  have upper : ∀ᶠ n : ℕ in atTop, r^n * (∫ p, g p ∂μ) ≤ K*q^n := by
+    filter_upwards [bounds] with n hK
     have ba := congrArg Complex.re (boltzmann C.flow (C.GNS.plant w) (d+n • t))
     have bb := congrArg Complex.re (boltzmann C.flow (C.GNS.plant w) (d+n • t+t))
     change oneCorrelation C w _ = ∫ p, boltz _ p ∂μ at ba bb
-    specialize hK n
     rw [ba,bb,← integral_sub (hi _) (hi _)] at hK
     apply le_trans _ hK
     rw [← integral_const_mul]
@@ -80,13 +76,14 @@ theorem word_difference_band (t d : ℝ≥0) (ht : 0 < t) (q b : ℝ) (hq : 0 �
       simpa only [g,indicator_of_mem h] using mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr.le hrx n) hp
     · simp only [g,indicator_of_notMem h,mul_zero]
       exact mul_nonneg (pow_nonneg (Real.exp_pos _).le _) hp
-  have negligible (n : ℕ) : (∫ p, g p ∂μ) ≤ K*(q/r)^n := by
+  have negligible : ∀ᶠ n : ℕ in atTop, (∫ p, g p ∂μ) ≤ K*(q/r)^n := by
+    filter_upwards [upper] with n hn
     rw [div_pow, ← mul_div_assoc, le_div_iff₀ (pow_pos hr n), mul_comm]
-    exact upper n
+    exact hn
   have decay := tendsto_pow_atTop_nhds_zero_of_lt_one (div_nonneg hq hr.le) ((div_lt_one hr).mpr hb)
   have gz : (∫ p, g p ∂μ) = 0 := by
     refine le_antisymm ?_ (integral_nonneg gp)
-    simpa only [mul_zero] using ge_of_tendsto' (decay.const_mul K) negligible
+    simpa only [mul_zero] using ge_of_tendsto (decay.const_mul K) negligible
   have gae := (integral_eq_zero_iff_of_nonneg_ae (Eventually.of_forall gp) gi).mp gz
   have excluded : ∀ᵐ p ∂μ, p ∉ energyBand b := by
     filter_upwards [gae] with p hp h
@@ -94,6 +91,19 @@ theorem word_difference_band (t d : ℝ≥0) (ht : 0 < t) (q b : ℝ) (hq : 0 �
     exact (fpos p h.1).ne' hh
   change μ (energyBand b) = 0
   simpa only [ae_iff, not_not, setOf_mem_eq] using excluded
+
+/-- One exponential upper bound per word, with its own prefactor, eliminates
+a band for the entire OS space. No common word prefactor is assumed. -/
+theorem word_difference_band (t d : ℝ≥0) (ht : 0 < t) (q b : ℝ) (hq : 0 ≤ q)
+    (hb : q < Real.exp (-(t:ℝ)*b))
+    (words : ∀ w : Future L timeAxis, ∃ K : ℝ, ∀ n : ℕ,
+      oneCorrelation C w (d+n • t) - oneCorrelation C w (d+n • t+t) ≤ K*q^n) :
+    C.flow.ℚmeasure.region (energyBand b) = 0 := by
+  apply C.GNS.by_bud
+  intro w
+  change C.flow.ℚmeasure.region (energyBand b) (C.GNS.plant w) = 0
+  obtain ⟨K,hK⟩ := words w
+  exact one_word_band_of_eventually C w t d ht q b K hq hb (Eventually.of_forall hK)
 
 variable {F : Family G} {U : Table F.book} {T : Table F.book}
     {X : Wightman U} {R : U.Rotation} {W : Surface U} {s : U.RealSpin}
@@ -111,6 +121,7 @@ theorem attached_word_difference_band (I : Attachment X V J) (H : FieldCore W R 
   rw [I.projections H _ (measurable_energyBand b), word_difference_band V t d ht q b hq hb words]
   simp
 
+#print axioms one_word_band_of_eventually
 #print axioms oneCorrelation_eq
 #print axioms word_difference_band
 #print axioms attached_word_difference_band
