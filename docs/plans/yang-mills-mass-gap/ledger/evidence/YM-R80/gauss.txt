@@ -1,0 +1,31 @@
+YM-R80 Gaussian limit (closed forms, f64)
+t_3 = 0.208712152522  t_4 = q = 0.171572875254  t_5 = 0.145898033750
+checks: (5-sqrt21)/2 = 0.208712152522, 3-2sqrt2 = 0.171572875254, (7-3sqrt5)/2 = 0.145898033750
+ratio t3^2       = 0.0435607626   energy = 3.133598
+ratio t3 t5      = 0.0304506927   energy = 3.491647
+ratio t5^2       = 0.0212862363   energy = 3.849695
+ratio square q^2 = 0.0294372515   energy = 3.525494
+soft/square ratio t3^2/q^2 = 1.479784; gap difference = 0.391896
+B_inf^2 rectangle = 0.0032856098 (B = 0.05732024); square = 0.0008673033 (B = 0.02945001)
+m = 2: H_m rectangle = 6.5557823029e-3 (from Z-tilde: 6.5557823029e-3), square = 1.7331039882e-3, 2 B^m = 6.5712e-3
+m = 3: H_m rectangle = 2.4107681996e-4 (from Z-tilde: 2.4107681996e-4), square = 5.1017805258e-5, 2 B^m = 3.7666e-4
+m = 4: H_m rectangle = 9.3314880142e-6 (from Z-tilde: 9.3314880145e-6), square = 1.5018239652e-6, 2 B^m = 2.1590e-5
+m = 5: H_m rectangle = 3.7479705274e-7 (from Z-tilde: 3.7479705291e-7), square = 4.4209569694e-8, 2 B^m = 1.2376e-6
+m = 6: H_m rectangle = 1.5445291174e-8 (from Z-tilde: 1.5445291209e-8), square = 1.3014083136e-9, 2 B^m = 7.0938e-8
+open 1-by-n strips: mu_1 = 4 - 2 cos(pi/(n+1)), lowest singlet ratio t(mu_1)^2, gap
+n =   1: mu_1 = 4.00000000  ratio = 0.02943725  gap = 3.525494
+n =   2: mu_1 = 3.00000000  ratio = 0.04356076  gap = 3.133598
+n =   3: mu_1 = 2.58578644  ratio = 0.05269609  gap = 2.943214
+n =   4: mu_1 = 2.38196601  ratio = 0.05833185  gap = 2.841607
+n =   5: mu_1 = 2.26794919  ratio = 0.06190615  gap = 2.782136
+n =   6: mu_1 = 2.19806226  ratio = 0.06426959  gap = 2.744669
+n =   8: mu_1 = 2.12061476  ratio = 0.06705825  gap = 2.702194
+n =  10: mu_1 = 2.08101405  ratio = 0.06855834  gap = 2.680070
+n =  20: mu_1 = 2.02233835  ratio = 0.07088013  gap = 2.646765
+n = 100: mu_1 = 2.00096744  ratio = 0.07175669  gap = 2.634474
+n = inf: mu_1 = 2  ratio = 0.07179677 (7-4sqrt3 = 0.07179677)  gap = 2.633916
+open L-by-L grid, L =  2: mu_min = 2.00000000  gap = 2.633916  (2 sqrt2 pi/(L+1) = 2.961922)
+open L-by-L grid, L =  4: mu_min = 0.76393202  gap = 1.696723  (2 sqrt2 pi/(L+1) = 1.777153)
+open L-by-L grid, L =  8: mu_min = 0.24122952  gap = 0.972688  (2 sqrt2 pi/(L+1) = 0.987307)
+open L-by-L grid, L = 16: mu_min = 0.06810760  gap = 0.520479  (2 sqrt2 pi/(L+1) = 0.522692)
+open L-by-L grid, L = 32: mu_min = 0.01811231  gap = 0.268961  (2 sqrt2 pi/(L+1) = 0.269266)

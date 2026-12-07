@@ -1,0 +1,14 @@
+YM-R80 shared-edge check: group dic3 of order 12, weight (a/b)^(2(1-tau)) with a/b = 1/2
+class counts by 2(1-tau) = 0..4: [1, 2, 6, 2, 1]
+method 1 (seven-link transfer, union-find orbits): 44 gauge orbits of G^7
+Z_1: seven-link 2375660.908353075385094 | reduced 2375660.908353075385094 | equal: true
+Z_2: seven-link 5282231721068.445312500000000 | reduced 5282231721068.445312500000000 | equal: true
+Z_3: seven-link 12132636793499179008.000000000000000 | reduced 12132636793499179008.000000000000000 | equal: true
+Z_4: seven-link 27878549282241841020796928.000000000000000 | reduced 27878549282241841020796928.000000000000000 | equal: true
+Z_1 exact (reduced) = 3152749094119/1327104
+Z_2 exact (reduced) = 6781954840705501767729109321/1283918464548864
+method 3 (period-one lattice, brute force over n^8 = 429981696 terms): Z_1 = 2375660.908353075385094 | equals method 1: true | equals method 2: true
+purity Z_2/Z_1^2 = 0.935941158724962 (H_1 = 0.066202669091); Z_4/Z_2^2 = 0.999160537009442 (H_2 = 0.000839815537)
+control (shared-link kernel replaced by 1): Z_2/Z_1^2 = 0.996439893128113 (differs: true), Z_4/Z_2^2 = 0.999994235506054 (differs: true)
+control (shared-link kernel replaced by k*k): Z_2/Z_1^2 = 0.976030536099563 (differs: true), Z_4/Z_2^2 = 0.999893301508523 (differs: true)
+control (residual color average omitted): Z_2/Z_1^2 = 0.807332397773741 (differs: true), Z_4/Z_2^2 = 0.997376170697869 (differs: true)
