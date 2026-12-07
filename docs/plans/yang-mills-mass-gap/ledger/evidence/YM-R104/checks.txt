@@ -1,0 +1,9 @@
+SU(2) fundamental four-cycle supports on side 4: 240
+SU(2) fundamental four-cycle supports on side 5: 375
+SU(2) fundamental four-cycle supports on side 6: 648
+full binary two-square cover m=3: first term 4 u^12
+full binary two-square cover m=4: first term 4 u^16
+full binary two-square cover m=5: first term 4 u^20
+full binary two-square cover m=7: first term 4 u^28
+projected quaternion electric multiplicities through grade five: [(0, 1), (4, 2)]
+all 64 noncommutative doublet contraction identities passed
