@@ -1,0 +1,9 @@
+SU(2) gamma=1, d=2: Haar and Bessel enclosures agree within 1e-20 near 0.240193723870.
+SU(2) gamma=1, d=3: Haar and Bessel enclosures agree within 1e-20 near 0.039225104520.
+SU(2) two-face disk, fixed +/-identity boundary: inner loop 0.433127426722 and exactly zero; direct truncated Haar moments agree with fusion within 1e-29.
+SU(2) gamma<=1, four-link Fourier cut d<=12: rigorous sup error below 7.46520753619e-10.
+Paired block redraws, either latent sign: overlap mean 4/9.
+Four-link parity experiment: chi-square bound is attained, marginal contribution 192/6497.
+Exact sign enumeration: 4096 configurations, 13 counts.
+Two separated loops: native two-dimensional root z=9/10; periods 5,6.
+Window conditional gap 0.162941473518; torus difference 0.019083977785; exact rational identities passed.
