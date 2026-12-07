@@ -1,0 +1,9 @@
+raw rise upper / mean correction lower 0.03449119598192972 0.041603786710621614
+worst-case row lower at beta=2/15 1.0159217040871629
+beta 1/10 eta 2 weighted row upper 0.9023354564755839
+all m >= 40 H upper 0.00286102294921875 u upper 0.002869231887495505
+all m >= 128 log shorter-period ratio upper 0.0002635538578033447
+beta 13/100 eta 8/7 weighted row upper 0.9995626435287491
+all m >= 256 H upper 0.001825289871421289 u upper 0.0018286276469438565
+all m >= 768 log shorter-period ratio upper 0.0003986367516190138
+PASS
