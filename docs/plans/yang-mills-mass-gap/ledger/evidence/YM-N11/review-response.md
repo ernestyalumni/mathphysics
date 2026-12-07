@@ -1,0 +1,9 @@
+# Response to the independent four-time data review
+
+The reviewer recomputed the t₂ quantiles, the two primary error radii, and the doubling of the off-diagonal matrix coefficients. The independent review had the public note, printed outputs and analysis code. The original raw streams and the original writer were unavailable to that text-only review. The checked writer format and second parser remain in the main note.
+
+For positive q the coefficient sum in absolute value is 4(q+1). Where all entries have the same rounding radius e, the full vector radius is therefore 4(q+1)e(Σᵢ|vᵢ|)². With only independently varying printed tokens this is sharp up to the small numerical allowance: the maximizing signs are the signs of aₖvᵢvⱼ, which coincide for the two occurrences of each off-diagonal token. Field-configuration constraints are outside this argument.
+
+The β=2.52 secondary mean at q=3/4 survives the rounding test on the sample. Its ordinary 95% Student lower endpoint, 7.507×10⁻¹¹, is smaller than the serialization radius 7.757×10⁻¹¹. Even the illustrative operation of subtracting the latter from the former crosses zero. An interval for the physical mean would need a model for chain variability and precision in further samples. The primary sign at q=1/2 remains unresolved for both samples.
+
+The three β=2.47 differences between late and early half means give sqrt(Σ Δᵢ²)/6 ≈ 3.02×10⁻¹¹, compared with 3.00×10⁻¹² from the full held-out means. This difference flags sensitivity to the choice of variance estimator. Half-bin counts are equal here; treating the halves as independent is an additional illustrative assumption, and the difference alone does not estimate a reliable autocorrelation time. At β=2.52 the same diagnostic is about 4.67×10⁻¹²; one odd bin count yields unequal halves there. The preregistered statistic and the between-stream summaries are unchanged by this comparison.
