@@ -83,6 +83,22 @@ python3 ward_cubes.py "$BUILD/cube-tensors.txt"
 
 The registered CPU measurement reader uses the existing Wilson heat bath. The independent-chain design predates its first simulation. The estimator uses only $m,v,w$ and is gauge invariant. The transfer argument and rational coefficient above do not depend on these samples.
 
+### Registered finite-volume readout
+
+Forty completed chains at two starting conditions supplied 3,200 bins and 320,000 post-warm-up measurements. The fixed estimator and all raw chain hashes are in the evidence directory. The table gives the one-link Hessian and the registered independent-chain 99% intervals. All four cells passing their controls resolve a negative sign. The remaining cell is descriptive.
+
+| spatial and time side | β | primary | interval | controls |
+| ---: | ---: | ---: | --- | --- |
+| 4 | 1.0 | −0.01545 | [−0.01634, −0.01455] | passed |
+| 4 | 2.0 | −0.85058 | [−0.85576, −0.84540] | passed |
+| 4 | 2.4 | −2.46532 | [−2.47196, −2.45868] | descriptive |
+| 4 | 3.0 | −4.14743 | [−4.15495, −4.13990] | passed |
+| 6 | 2.4 | −2.40054 | [−2.40331, −2.39777] | passed |
+
+At side four and β=2.4 the disjoint-plane symmetry control differed from zero by 6.65 estimated standard errors, exceeding the registered threshold of four. The hot/cold and split-chain primary contrasts passed there. We retained all five cells and made no supplementary sampling decision. The printed intervals quantify sampling variability under the independent-chain analysis. Signs and sizes in the sampled cells supply no bounds on a continuum trajectory.
+
+The chain command is `ward-measures CELL REPLICA`, cells numbered 0 to 4 in table order and replicas 0 to 7. Compile with `cargo build --locked --offline --release` in the evidence directory, redirecting each chain to `cellCELL-repREPLICA.tsv` in the raw directory, and use `python3 ward_reduce.py RAW_DIRECTORY`. The rerun uses one CPU thread. The per-chain half summaries retain the sufficient data for the reported diagnostics.
+
 ## Not done / not checked
 
 The source used here is a deterministic right plaquette insertion in independently averaged base frames, precisely the literal source-family prescription. A common tree frame changes the source. Configuration-dependent changes of links and approximate Ward comparisons have different terms. The joint weak-coupling, growing-box, renormalized infrared problem remains open. In particular these results do not bound long-distance physical Wilson correlations or prove a mass gap.
