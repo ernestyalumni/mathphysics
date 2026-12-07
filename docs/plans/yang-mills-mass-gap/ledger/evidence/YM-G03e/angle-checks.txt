@@ -1,0 +1,8 @@
+beta=0.75, trial x=-1,-.3,.4,1; finite-radius convolution and limiting pointwise identity within 1e-30, J=1.273641021
+beta=2.5, trial x=-1,-.3,.4,1; finite-radius convolution and limiting pointwise identity within 1e-30, J=0.2644327802
+beta=7.0, trial x=-1,-.3,.4,1; finite-radius convolution and limiting pointwise identity within 1e-30, J=0.03494844217
+beta=10: beta^2 J=1.65208491, beta^2 E(1-cos theta)=3.31189961
+beta=50: beta^2 J=1.53020545, beta^2 E(1-cos theta)=2.65386281
+beta=250: beta^2 J=1.50600885, beta^2 E(1-cos theta)=2.53015906
+beta=2000: beta^2 J=1.50075014, beta^2 E(1-cos theta)=2.50375250
+4D beta=.16, period 32, lag 16: uniform normalized-angle covariance bound 8.81219614e-07; mixture-implied plaquette covariance bound 3.427623994e-05
