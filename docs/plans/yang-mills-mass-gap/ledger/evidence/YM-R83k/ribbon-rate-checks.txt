@@ -1,0 +1,5 @@
+open patch r,b 2 3 unit-chord rectangles 544 max area 11
+open patch r,b 4 6 unit-chord rectangles 3132 max area 22
+transverse lengths (17, 13) r,b 2 3 targets 221 boundary faces 266
+transverse lengths (29, 35) r,b 4 6 targets 1015 boundary faces 1140
+six-sheet rectangular cutoff (37, 31, 35, 29) r,b 2 3 lost/total targets 3499 6514
