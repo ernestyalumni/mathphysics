@@ -1,0 +1,8 @@
+closed nonbacktracking returns per site for lengths 1..12 [0, 0, 0, 24, 0, 264, 0, 4584, 0, 88566, 0, 1752096]
+cubic beta 13/100 z 11/200 connected 0.11713839718149743 u1 upper 0.12427501541733721
+beta 0.13 period-4 certificate margin 0.001086419946577098
+cubic beta 3/20 z 71/1000 connected 0.3331223690972757 u1 upper 0.3953180318313146
+beta 0.15 u5 upper 0.009654574149625752
+one cell beta 1 radial expectation upper 0.5772095112039215 u18 upper 0.010308338439437554
+one cell beta 2 u1 upper 402.42879349273545 u288 upper 0.014589082368837278
+PASS
