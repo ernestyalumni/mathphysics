@@ -1,0 +1,5 @@
+shared edge: 80 connected supports, 256 vacuum paths
+  mixed logarithmic source derivative = 62101143437939347920576211216800000/1025181868454777214490904077194304198101364801
+separated: 14 connected supports, 256 vacuum paths
+  mixed logarithmic source derivative = 0
+free same-square three-step covariance = 1/531441

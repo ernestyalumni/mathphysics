@@ -1,0 +1,4 @@
+b=0.1: isolated-square physical gap in [5.9991103163, 6.0008896837]
+b=0.01: isolated-square physical gap in [5.9999911027, 6.0000088973]
+b=0.001: isolated-square physical gap in [5.9999999109, 6.0000000891]
+upper bound on incompatibility sum / size = 33/388
