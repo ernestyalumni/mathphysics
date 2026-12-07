@@ -1,0 +1,5 @@
+certified universal exponents C0 < 22.68, cold ratio <= exp(-0.9 W), rank-four cover slope < -1 at beta >= 512 W
+(2, 1) sites 2 selected independent signed plaquettes 1 straight holonomies 2 exhaustive states 1728
+(2, 2, 2, 2) sites 16 selected independent signed plaquettes 45 straight holonomies 4 exhaustive states 0
+(4, 4, 4, 2) sites 128 selected independent signed plaquettes 381 straight holonomies 4 exhaustive states 0
+(6, 6, 6, 3) sites 648 selected independent signed plaquettes 1941 straight holonomies 4 exhaustive states 0
