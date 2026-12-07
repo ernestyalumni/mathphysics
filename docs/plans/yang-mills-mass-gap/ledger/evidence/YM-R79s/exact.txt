@@ -1,0 +1,125 @@
+beta=1 D=18 L=64 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.446389965896534, 0.446389965896535]   rho_2 in [0.240193723870089, 0.240193723870090]
+tails: sum_(i>D) rho^4 <= 6.228e-91  S1 <= 1.6201  ||T|| <= 1.7161  added to Tr T^2: 3.463e-90, to Tr T^4: 2.040e-89
+Tr T^2 in [1.001550152145, 1.001550152146]
+Tr T^4 in [1.003085, 1.003086]
+purity Z4/Z2^2 in [0.999982618593044, 0.999982618593045]
+H_2 = -log purity in [0.000017381558, 0.000017381559]
+eta_1(T) >= 1.000770427  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 1.000770427168)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.000008690, 0.000008691]; B <= 0.002949; B < 0.03: true
+float: eta_2/eta_1 = 0.002948025  eta_3/eta_1 = 0.000002093  B = 0.002948026
+float: a_1 = 2 e^-b I_1/b = 4.158208307e-1; eigenvalues of A = a_1 T: 4.161411904e-1 1.226794545e-3 8.708013230e-7
+G, flat vector on dimensions 2..2: Rayleigh >= 0.0029520  (> 3.72411: false;  lambda^2 (4/5)^8 > 2: false)
+||G|| >= 0.0029525  (exact Rayleigh of the float top vector; float ||G|| = 0.002952569, next 0.000002094; ||G||/eta_1(T) = 0.002950296)
+Tr G^2 in [0.000008717667, 0.000008717668];  [z^8] H_2 = 2 Tr G^2 >= 0.000017435335
+radius of the germ of H_2 at z = 0: R <= 4.6782  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [0.000768154285, 0.000768154286], tau in [0.000013843575, 0.000013843576]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [4.048964, 4.048965]
+float: Z_4(w) coefficients 1.000000e0 3.072617e-3 1.261206e-5 4.253475e-8 1.916445e-10 (expect 1 and 4 alpha = 3.072617e-3); |z| of its zeros: 4.048959 4.048959 4.048970 4.048970; |Z_4| at the zero of Z_2: 1.259e0
+
+beta=8 D=29 L=68 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.935235493529438, 0.935235493529439]   rho_2 in [0.819249410355620, 0.819249410355621]
+tails: sum_(i>D) rho^4 <= 1.083e-67  S1 <= 8.2770  ||T|| <= 18.3927  added to Tr T^2: 3.297e-65, to Tr T^4: 2.230e-62
+Tr T^2 in [7.374436404059, 7.374436404060]
+Tr T^4 in [54.261001, 54.261002]
+purity Z4/Z2^2 in [0.997769304127082, 0.997769304127083]
+H_2 = -log purity in [0.002233187574, 0.002233187582]
+eta_1(T) >= 2.714074826  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 2.714074826295)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.001117217, 0.001117841]; B <= 0.033435; B < 0.03: false
+float: eta_2/eta_1 = 0.033406092  eta_3/eta_1 = 0.001367025  B = 0.033434126
+float: a_1 = 2 e^-b I_1/b = 3.353562332e-2; eigenvalues of A = a_1 T: 9.101819105e-2 3.040562051e-3 1.244241280e-4
+G, flat vector on dimensions 2..2: Rayleigh >= 0.0389418  (> 3.72411: false;  lambda^2 (4/5)^8 > 2: false)
+||G|| >= 0.1651796  (exact Rayleigh of the float top vector; float ||G|| = 0.165179670, next 0.004804137; ||G||/eta_1(T) = 0.060860397)
+Tr G^2 in [0.027307449495, 0.027307449496];  [z^8] H_2 = 2 Tr G^2 >= 0.054614898990
+radius of the germ of H_2 at z = 0: R <= 1.7104  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [1.638445701497, 1.638445701498], tau in [3.097545001064, 3.097545001065]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [0.868206, 0.868207]
+float: Z_4(w) coefficients 1.000000e0 6.553783e0 1.687849e1 2.024806e1 9.580665e0 (expect 1 and 4 alpha = 6.553783e0); |z| of its zeros: 0.864525 0.864525 0.872063 0.872063; |Z_4| at the zero of Z_2: 1.005e-2
+
+beta=32 D=46 L=94 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.984248915536986, 0.984248915536987]   rho_2 in [0.953503151453227, 0.953503151453228]
+tails: sum_(i>D) rho^4 <= 3.856e-54  S1 <= 32.2561  ||T|| <= 149.2830  added to Tr T^2: 3.714e-50, to Tr T^4: 1.655e-45
+Tr T^2 in [299.841089577333, 299.841089577334]
+Tr T^4 in [89740.108820, 89740.108821]
+purity Z4/Z2^2 in [0.998169503737813, 0.998169503737814]
+H_2 = -log purity in [0.001832173664, 0.001832173668]
+eta_1(T) >= 17.307986861  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 17.307986861549)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.000916506, 0.000916927]; B <= 0.030281; B < 0.03: false
+float: eta_2/eta_1 = 0.030265728  eta_3/eta_1 = 0.000954571  B = 0.030280794
+float: a_1 = 2 e^-b I_1/b = 4.355559159e-3; eigenvalues of A = a_1 T: 7.538596070e-2 2.281610995e-3 7.196126269e-5
+G, flat vector on dimensions 2..5: Rayleigh >= 0.3526585  (> 3.72411: false;  lambda^2 (4/5)^8 > 2: false)
+||G|| >= 1.1882950  (exact Rayleigh of the float top vector; float ||G|| = 1.188295096, next 0.026811555; ||G||/eta_1(T) = 0.068655882)
+Tr G^2 in [1.412764671652, 1.412764671653];  [z^8] H_2 = 2 Tr G^2 >= 2.825529343305
+radius of the germ of H_2 at z = 0: R <= 1.0445  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [15.633019893163, 15.633019893164], tau in [267.575049791006, 267.575049791007]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [0.497243, 0.497244]
+float: Z_4(w) coefficients 1.000000e0 6.253208e1 1.509890e3 1.669506e4 7.147163e4 (expect 1 and 4 alpha = 6.253208e1); |z| of its zeros: 0.494811 0.494811 0.499798 0.499798; |Z_4| at the zero of Z_2: 4.208e-3
+
+beta=64 D=60 L=122 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.992156493548811, 0.992156493548812]   rho_2 in [0.976655513396514, 0.976655513396515]
+tails: sum_(i>D) rho^4 <= 2.051e-48  S1 <= 64.2530  ||T|| <= 428.7700  added to Tr T^2: 1.130e-43, to Tr T^4: 4.156e-38
+Tr T^2 in [2233.327132657812, 2233.327132657813]
+Tr T^4 in [4978874.753931, 4978874.753932]
+purity Z4/Z2^2 in [0.998220574930721, 0.998220574930722]
+H_2 = -log purity in [0.001781010124, 0.001781010127]
+eta_1(T) >= 47.237044193  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 47.237044193391)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.000890901, 0.000891299]; B <= 0.029855; B < 0.03: true
+float: eta_2/eta_1 = 0.029840783  eta_3/eta_1 = 0.000908509  B = 0.029854623
+float: a_1 = 2 e^-b I_1/b = 1.549192010e-3; eigenvalues of A = a_1 T: 7.317925144e-2 2.183726148e-3 6.648400445e-5
+G, flat vector on dimensions 4..8: Rayleigh >= 1.5471058  (> 3.72411: false;  lambda^2 (4/5)^8 > 2: false)
+||G|| >= 3.3070331  (exact Rayleigh of the float top vector; float ||G|| = 3.307033166, next 0.072089704; ||G||/eta_1(T) = 0.070009316)
+Tr G^2 in [10.941669006360, 10.941669006361];  [z^8] H_2 = 2 Tr G^2 >= 21.883338012721
+radius of the germ of H_2 at z = 0: R <= 0.8087  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [44.309818121798, 44.309818121799], tau in [2143.707496414214, 2143.707496414215]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [0.383357, 0.383358]
+float: Z_4(w) coefficients 1.000000e0 1.772393e2 1.211897e4 3.791228e5 4.587455e6 (expect 1 and 4 alpha = 1.772393e2); |z| of its zeros: 0.381474 0.381474 0.385335 0.385335; |Z_4| at the zero of Z_2: 3.966e-3
+
+beta=128 D=80 L=162 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.996086060261160, 0.996086060261161]   rho_2 in [0.988304318856056, 0.988304318856057]
+tails: sum_(i>D) rho^4 <= 5.153e-44  S1 <= 128.2515  ||T|| <= 1229.5040  added to Tr T^2: 1.625e-38, to Tr T^4: 4.913e-32
+Tr T^2 in [17246.503447216005, 17246.503447216006]
+Tr T^4 in [296919832.388900, 296919832.388901]
+purity Z4/Z2^2 in [0.998244871354679, 0.998244871354680]
+H_2 = -log purity in [0.001756670685, 0.001756670689]
+eta_1(T) >= 131.268256779  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 131.268256779031)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.000878721, 0.000879108]; B <= 0.029650; B < 0.03: true
+float: eta_2/eta_1 = 0.029636459  eta_3/eta_1 = 0.000887053  B = 0.029649743
+float: a_1 = 2 e^-b I_1/b = 5.493482628e-4; eigenvalues of A = a_1 T: 7.211198882e-2 2.137143965e-3 6.396712386e-5
+G, flat vector on dimensions 5..11: Rayleigh >= 3.7241114  (> 3.72411: true;  lambda^2 (4/5)^8 > 2: true)
+||G|| >= 9.2792359  (exact Rayleigh of the float top vector; float ||G|| = 9.279235915, next 0.198937190; ||G||/eta_1(T) = 0.070689108)
+Tr G^2 in [86.143821997596, 86.143821997597];  [z^8] H_2 = 2 Tr G^2 >= 172.287643995192
+radius of the germ of H_2 at z = 0: R <= 0.6248  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [124.795155672758, 124.795155672759], tau in [16995.913135870488, 16995.913135870489]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [0.295942, 0.295943]
+float: Z_4(w) coefficients 1.000000e0 4.991806e2 9.611486e4 8.465659e6 2.883576e8 (expect 1 and 4 alpha = 4.991806e2); |z| of its zeros: 0.294488 0.294488 0.297468 0.297468; |Z_4| at the zero of Z_2: 3.923e-3
+
+beta=256 D=108 L=218 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.998044960154938, 0.998044960154939]   rho_2 in [0.994146369513010, 0.994146369513011]
+tails: sum_(i>D) rho^4 <= 1.943e-40  S1 <= 256.2507  ||T|| <= 3516.4854  added to Tr T^2: 3.501e-34, to Tr T^4: 8.660e-27
+Tr T^2 in [135569.718320285085, 135569.718320285086]
+Tr T^4 in [18347108671.922514, 18347108671.922515]
+purity Z4/Z2^2 in [0.998256728081032, 0.998256728081033]
+H_2 = -log purity in [0.001744793183, 0.001744793186]
+eta_1(T) >= 368.037291304  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 368.037291304595)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.000872777, 0.000873159]; B <= 0.029550; B < 0.03: true
+float: eta_2/eta_1 = 0.029536229  eta_3/eta_1 = 0.000876687  B = 0.029549249
+float: a_1 = 2 e^-b I_1/b = 1.945103401e-4; eigenvalues of A = a_1 T: 7.158705869e-2 2.114411780e-3 6.275942701e-5
+G, flat vector on dimensions 8..16: Rayleigh >= 11.3492923  (> 3.72411: true;  lambda^2 (4/5)^8 > 2: true)
+||G|| >= 26.1415612  (exact Rayleigh of the float top vector; float ||G|| = 26.141561273, next 0.555876527; ||G||/eta_1(T) = 0.071029653)
+Tr G^2 in [683.690428452987, 683.690428452988];  [z^8] H_2 = 2 Tr G^2 >= 1367.380856905974
+radius of the germ of H_2 at z = 0: R <= 0.4823  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [351.528182267656, 351.528182267657], tau in [134865.661955749772, 134865.661955749773]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [0.228434, 0.228435]
+float: Z_4(w) coefficients 1.000000e0 1.406113e3 7.626522e5 1.892261e8 1.815712e10 (expect 1 and 4 alpha = 1.406113e3); |z| of its zeros: 0.227313 0.227313 0.229612 0.229612; |Z_4| at the zero of Z_2: 3.929e-3
+
+beta=128 D=100 L=202 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.996086060261160, 0.996086060261161]   rho_2 in [0.988304318856056, 0.988304318856057]
+tails: sum_(i>D) rho^4 <= 4.552e-67  S1 <= 128.2515  ||T|| <= 1229.5040  added to Tr T^2: 1.436e-61, to Tr T^4: 4.340e-55
+Tr T^2 in [17246.503447216005, 17246.503447216006]
+Tr T^4 in [296919832.388900, 296919832.388901]
+purity Z4/Z2^2 in [0.998244871354679, 0.998244871354680]
+H_2 = -log purity in [0.001756670685, 0.001756670689]
+eta_1(T) >= 131.268256779  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 131.268256779031)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.000878721, 0.000879108]; B <= 0.029650; B < 0.03: true
+float: eta_2/eta_1 = 0.029636459  eta_3/eta_1 = 0.000887053  B = 0.029649743
+float: a_1 = 2 e^-b I_1/b = 5.493482628e-4; eigenvalues of A = a_1 T: 7.211198882e-2 2.137143965e-3 6.396712386e-5
+G, flat vector on dimensions 5..11: Rayleigh >= 3.7241114  (> 3.72411: true;  lambda^2 (4/5)^8 > 2: true)
+||G|| >= 9.2792359  (exact Rayleigh of the float top vector; float ||G|| = 9.279235915, next 0.198937190; ||G||/eta_1(T) = 0.070689108)
+Tr G^2 in [86.143821997596, 86.143821997597];  [z^8] H_2 = 2 Tr G^2 >= 172.287643995192
+radius of the germ of H_2 at z = 0: R <= 0.6248  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [124.795155672758, 124.795155672759], tau in [16995.913135870488, 16995.913135870489]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [0.295942, 0.295943]
+float: Z_4(w) coefficients 1.000000e0 4.991806e2 9.611486e4 8.465659e6 2.883576e8 (expect 1 and 4 alpha = 4.991806e2); |z| of its zeros: 0.294488 0.294488 0.297468 0.297468; |Z_4| at the zero of Z_2: 3.923e-3
