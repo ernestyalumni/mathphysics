@@ -1,0 +1,15 @@
+L=3: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=4: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=5: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=6: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=7: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=8: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=9: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=10: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=11: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=12: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=13: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=14: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+L=15: four closed supports through marked face, twelve sourced cubes; vertex square histogram [(0, 3), (2, 9)]
+coefficient of beta^6 in d_t^2 log Z: -9/512
+independent two-color tensor integration: -9/512
