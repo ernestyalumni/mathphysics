@@ -1,0 +1,62 @@
+--- a/docs/plans/yang-mills-mass-gap/notes/YM-R70-magnetic-response.md
++++ b/docs/plans/yang-mills-mass-gap/notes/YM-R70-magnetic-response.md
+@@ -6,7 +6,7 @@
+ \[
+   \kappa(\lambda)=2\log Z_t(\lambda)-\log Z_{2t}(\lambda).
+ \]
+-This cost is even in \(\lambda\). Its second derivative at the electric point \(\lambda=0\) has an explicit single-plaquette contribution and a trace remainder over **every** excited state. Both tend to zero as \(t\to\infty\) if \(\beta=O(\log t)\). A center-sign estimate extends vanishing cost to spatial couplings of order \(\sqrt{\log t}/(t\sqrt F)\) with a sufficiently small constant, where \(F=3(2t)^3\). For finite \(\lambda\), the difference of the two connected spatial-action variances integrates to the exact change in the cost. The signed integral up to the isotropic coupling remains to be estimated.
++This cost is even in \(\lambda\). Its second derivative at the electric point \(\lambda=0\) has an explicit single-plaquette contribution and a trace remainder over **every** excited state. Both tend to zero as \(t\to\infty\) if \(0<\beta\le c_0\log t\) for a fixed \(c_0\). A center-sign estimate shows that the time-direction cost tends to zero for spatial couplings \(|\lambda|\,t\sqrt F\le c\sqrt{\log t}\) with any fixed \(c<1/\sqrt8\), where \(F=3(2t)^3\); the remainder is \(O(t^{4c^2-1/2}\log t)\). For \(c<1/4\) the same estimates control the cost in all four axis directions of these boxes. The boxes are anisotropic, with bare coupling \(g_0^2=4/\sqrt{\beta\lambda}\to\infty\), and are not regulators of the construction. None of these statements is the seed, which asks for the cost in every axis direction at the regulator's own isotropic coupling, frequently along the regulator sequence at one fixed physical length. For finite \(\lambda\), the difference of the two connected spatial-action variances integrates to the exact change in the cost. The signed integral up to the isotropic coupling remains to be estimated.
+ 
+ ## Labels
+ 
+@@ -67,7 +67,7 @@
+      =\frac{1+e^{-n\alpha}}{(1-e^{-n\alpha})^3}-1 .
+  \tag{3}
+ \]
+-For \(0<\beta\le c\log t\) and fixed \(c>0\), \(e^{-t\alpha}\) decays faster than any inverse power of \(t\). Hence \(F u_t\to0\), \(E_t,E_{2t}\) decay faster than any inverse power, \(h^t\le e^{-4t\alpha}\), and \(H_\infty\le 2/(1-e^{-4\alpha})=O(1+\beta)\). Inserting these bounds in (2) proves \(\kappa''(0)\to0\). Also \(0\le\kappa(0)\le2\log(1+E_t)\to0\) by the same trace. The estimate takes the full growing spatial torus and imposes no restriction to center-charged states.
++For \(0<\beta\le c_0\log t\) and fixed \(c_0>0\), \(e^{-t\alpha}\) decays faster than any inverse power of \(t\). Hence \(F u_t\to0\), \(E_t,E_{2t}\) decay faster than any inverse power, \(h^t\le e^{-4t\alpha}\), and \(H_\infty\le 2/(1-e^{-4\alpha})=O(1+\beta)\). Inserting these bounds in (2) proves \(\kappa''(0)\to0\). Also \(0\le\kappa(0)\le2\log(1+E_t)\to0\) by the same trace. The estimate takes the full growing spatial torus and imposes no restriction to center-charged states.
+ 
+ ### Exact finite control of the sign
+ 
+@@ -75,20 +75,20 @@
+ \[
+    -108378480992/1054430560747\quad\text{and}\quad 30202624/19088161 .
+ \]
+-These positive transfer operators share \(h,C\), even field dependence and the same vacuum. The sign of the second derivative of the cover cost does not follow from those properties alone. A sign determination for the Wilson model would require further structure.
++These positive transfer operators share \(h,C\), even field dependence and the same vacuum. The sign of the second derivative of the cover cost does not follow from those properties alone. It is not even constant in \(t\) for one transfer: for \(b=1/2\) it is negative at \(t=1,2\) and positive for \(3\le t\le12\), and for the positive four-state transfer \(aI+(1-a)J/4\) with the same field it first becomes positive at \(t=4,7,15\) for \(a=1/4,1/2,3/4\) (exact; [review](YM-R70-claude-review.md), finding 9, and `ledger/evidence/YM-R71fix/endpoints.txt`). A sign determination for the Wilson model would require further structure.
+ 
+ The Rust program in `ledger/evidence/YM-R70/response.rs` differentiates the matrix product with exact integer arithmetic and checks against an independent spectral formula for five periods. The script `ledger/evidence/YM-R70/paths.py` enumerates all \(4^4\) and \(4^8\) periodic paths at \(t=4\), without diagonalizing or multiplying matrices. Run `rustc -C overflow-checks=yes response.rs -o /tmp/ym-r70-response` from the evidence directory, then run the binary. Run `python3 paths.py` for the enumeration. Recorded results are in `response.txt` and `paths.txt`.
+ 
+ ### Interpolation to the physical action
+ 
+-Let \(S_n=\sum_{s=0}^{n-1} A(U_s)\). At finite volume bounded differentiation in the Wilson integral yields \((\log Z_n)''(\lambda)=\operatorname{Var}_{n,\beta,\lambda}(S_n)\) for every real \(\lambda\). Thus
++Let \(S_n=\sum_{s=0}^{n-1} A(U_s)\). At finite volume bounded differentiation in the Wilson integral yields \((\log Z_n)''(\lambda)=\operatorname{Var}_{n,\beta,\lambda}(S_n)\) for every real \(\lambda\). Hold the temporal coupling \(\beta\) fixed, so that \(\kappa(\beta)\) below is the cost of the isotropic box, at spatial coupling \(\lambda=\beta\). Thus
+ \[
+  \kappa(\beta)=\kappa(0)+\int_0^\beta(\beta-\lambda)
+  \left[2\operatorname{Var}_{t,\beta,\lambda}(S_t)
+              -\operatorname{Var}_{2t,\beta,\lambda}(S_{2t})\right]\,d\lambda .
+  \tag{4}
+ \]
+-A sufficient test for the seed is that this **signed** integral be at most \(1/45-\kappa(0)\) on the regulator pairs required by the frequent-period criterion. Volume-extensive contributions common to the two boxes have to be subtracted with their correct multiplicities. Controlling the variance of one box by itself at finite positive coupling would discard this cancellation.
++At a pair (mesh, period) of the regulator sequence, with \(t\) equal to the fixed physical length \(L\) times the mesh denominator and \(\beta\) the regulator's coupling at that pair, the time-direction part of the seed is equivalent to this **signed** integral being at most \(1/45-\kappa(0)\). On the isotropic box the four axis costs coincide by a permutation of the axes, so this is then the whole condition at that pair. The seed `SeedAtScale` asks for it frequently along the regulator's filter, period index outside and mesh index inside (see the entry on R56 in `notes/YM-O09-claude-series-review.md`). Volume-extensive contributions common to the two boxes have to be subtracted with their correct multiplicities. Controlling the variance of one box by itself at finite positive coupling would discard this cancellation.
+ 
+ ### A uniform real-coupling estimate from independent center signs
+ 
+@@ -110,13 +110,15 @@
+ \[
+  0\le\mathbb E_0e^{sX}-1\le\sqrt{2}\,|s|\sqrt\delta\,e^{4s^2}.
+ \]
+-Here \(\mathbb E_0e^{2|sX|}\le\mathbb E_0(e^{2sX}+e^{-2sX})\le2e^{8s^2}\). Take \(\beta=O(\log t)\) and \(|\lambda|t\sqrt F\le c\sqrt{\log t}\), where \(c<1/\sqrt8\). The last display tends to zero. Since \(M_{2t}\ge1\), \(0\le\kappa(\lambda)\le\kappa(0)+2\log M_t\to0\). Nonnegativity follows by comparing the square of the positive transfer trace to the trace at twice the period. Thus this calculation proves the seed on a growing sequence with three temporal and three nonzero, vanishing spatial couplings in this window. Equations (4) and (5) compare different aspects of the departure from the electric endpoint.
++Here \(\mathbb E_0e^{2|sX|}\le\mathbb E_0(e^{2sX}+e^{-2sX})\le2e^{8s^2}\). Take \(0<\beta\le c_0\log t\) and \(|\lambda|t\sqrt F\le c\sqrt{\log t}\), where \(c<1/\sqrt8\). The last display is \(O(t^{4c^2-1/2}\log t)\) and tends to zero. Since \(M_{2t}\ge1\), \(0\le\kappa(\lambda)\le\kappa(0)+2\log M_t\to0\). Nonnegativity follows by comparing the square of the positive transfer trace to the trace at twice the period. Thus \(\kappa\to0\), hence \(\kappa\le1/45\) for all large \(t\), in the time direction of the anisotropic boxes with temporal coupling \(\beta\le c_0\log t\) and spatial couplings in this window.
++
++The same estimates apply to the three spatial doublings of these boxes. Doubling spatial axis \(a\) compares period \(2t\) on the spatial torus with sides \(t,2t,2t\) to period \(2t\) on the cube of side \(2t\); the short torus has \(F/2\) squares. Order the axes in the center sign so that the side \(t\) does not enter it. With \(s=\lambda t\sqrt F\), (5) gives \(\kappa_a(\lambda)\le\kappa_a(0)+8s^2\), against \(\kappa(\lambda)\le\kappa(0)+4s^2\) in the time direction, and the variance step runs with \(\sqrt2\,s\) in place of \(s\) and \(\delta_a\le H_\infty/(8t)+(F/2)E_{2t}\), so its remainder is \(O(t^{8c^2-1/2}\log t)\). Here \(\kappa_a(0)\le2\log(1+E)\to0\) by (3) at period \(2t\) with \(F/2\) links. The cost tends to zero in all four axis directions for \(c<1/4\); for \(1/4\le c<1/\sqrt8\) only the time direction is controlled. These boxes are not regulators of the construction. Their bare coupling \(g_0^2=4/\sqrt{\beta\lambda}\) tends to infinity, and the statement is not the seed. Equations (4) and (5) compare different aspects of the departure from the electric endpoint.
+ 
+ 
+ 
+ ## Not done / not checked
+ 
+-Equations (1)–(3) evaluate or bound only the electric endpoint. They impose no upper bound on the integral (4) up to \(\lambda=\beta\). The paper argument is for SU(2). It does not establish the isotropic seed, a continuum mass gap, or agreement across tuned limits. The finite sign control is an abstract four-state model.
++Equations (1)–(3) evaluate or bound only the electric endpoint. They impose no upper bound on the integral (4) up to \(\lambda=\beta\). The paper argument is for SU(2). It does not establish the isotropic seed, a continuum mass gap, or agreement across tuned limits. The four-axis remark after (5) is a paper derivation without independent review. The large-\(t\) sign of \(\kappa''(0)\) for the Wilson transfer is not determined. The finite sign control is an abstract four-state model.
+ 
+ ## Resume here
+ 
