@@ -1,0 +1,5 @@
+strict concavity, interior maximizer and positive optimal derivative on [2,8], 113 interval cells
+t times 100000000 = 457244173, optimized F = [-3.27966888947284766e-11 +/- 5.34e-30], c = [0.284371483575630097 +/- 4.58e-19]
+t times 100000000 = 457244174, optimized F = [5.50113144991879611e-11 +/- 4.26e-29], c = [0.284371483033398154 +/- 4.74e-19]
+exact-root upper-tail step threshold times 100000000 = 302631696 302631697
+at t=5, c=1/4, F = [0.00341918092562420437 +/- 3.71e-21], margin / sum absolute coefficients = [0.00163892143186888801 +/- 4.66e-21]

@@ -1,0 +1,2 @@
+generalized Ritz root 4.572441733735
+target eigenvalue 0.975192615002
