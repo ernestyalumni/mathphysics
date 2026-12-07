@@ -1,0 +1,16 @@
+certify 3x4 m=2 sector phys short zero near +1.069268+0.249318i
+  center c = 1.0692680957083653943370080930669064159445 + 0.2493177569410959700639849239385290600267 i (exact dyadic, 2^-400)
+  radius r = 2^-240
+  Rouche: exactly one zero of the short trace in |z-c| < r: CERTIFIED [deg 72 log2|p(c)| -111.0 log2|p'(c)| 290.0 log2 p''(rho+r) 296.0 (scaled units)]
+  other trace nonzero on |z-c| <= r: FAILED (log2 |other(c)| = NaN in scaled units)
+  distance of the zero to [0,1]: 0.258761305084827 +- 2^-240
+  |zero| = 1.097949727640539 +- 2^-240
+  other traces nonzero on the closed disk: (0,0) short yes; (1,0) short yes; (0,1) short yes; (1,1) short yes;
+certify 3x4 m=2 sector (0,0) short zero near +1.086486-0.281286i
+  center c = 1.0864859202550469367075938356707895311194 + -0.2812864544435962464314151617214090669950 i (exact dyadic, 2^-400)
+  radius r = 2^-240
+  Rouche: exactly one zero of the short trace in |z-c| < r: CERTIFIED [deg 72 log2|p(c)| -111.0 log2|p'(c)| 290.0 log2 p''(rho+r) 296.0 (scaled units)]
+  other trace nonzero on |z-c| <= r: FAILED (log2 |other(c)| = NaN in scaled units)
+  distance of the zero to [0,1]: 0.294281980175157 +- 2^-240
+  |zero| = 1.122307321710905 +- 2^-240
+  other traces nonzero on the closed disk: (1,0) short yes; (0,1) short yes; (1,1) short yes; phys short yes;

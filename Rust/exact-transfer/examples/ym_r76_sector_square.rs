@@ -710,6 +710,28 @@ fn eval_all(t: &Torus, ps: &[u64], points: usize, jmax: usize, threads: usize) -
     out.into_inner().unwrap()
 }
 
+/// Dual traces at one point z for every prime, primes distributed over threads.
+fn eval_one(t: &Torus, ps: &[u64], z: u64, jmax: usize, threads: usize) -> Vec<Vec<[u64; 4]>> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::Mutex;
+    let next = AtomicUsize::new(0);
+    let out: Mutex<Vec<Vec<[u64; 4]>>> = Mutex::new(vec![Vec::new(); ps.len()]);
+    std::thread::scope(|sc| {
+        for _ in 0..threads {
+            sc.spawn(|| loop {
+                let k = next.fetch_add(1, Ordering::SeqCst);
+                if k >= ps.len() {
+                    break;
+                }
+                let w = weights(ps[k]);
+                let r = dual_traces(t, z, ps[k], &w, jmax);
+                out.lock().unwrap()[k] = r;
+            });
+        }
+    });
+    out.into_inner().unwrap()
+}
+
 /// Integer polynomials N_{h,j} = D^j Tr_h T^j, indexed [sector][j index].
 fn exact_polys(t: &Torus, jmax: usize, threads: usize) -> Vec<Vec<Vec<BigUint>>> {
     let pl = plan(t, jmax);
@@ -782,6 +804,87 @@ impl Cx {
     fn scale(self, s: f64) -> Cx {
         Cx::new(self.re * s, self.im * s)
     }
+}
+
+/// The sector matrices T_h(z) in complex double precision, by the same Kronecker build as
+/// `dual_point`. Every operation is + or x on values whose absolute-value images are the same
+/// program at |z| (all weights are positive), so the forward error of any output is at most
+/// ((1+eps)^K - 1) times its value at |z|, eps = 2.83 * 2^-53, K = the operation depth.
+fn dual_point_c(t: &Torus, z: Cx) -> Vec<Vec<Cx>> {
+    let nf = t.nf;
+    let full = 1usize << nf;
+    let n = full >> 1;
+    let (u, v) = (0.5f64, 2.0f64 / 3.0);
+    let zv = z.scale(v);
+    let zv2 = zv.scale(v);
+    let zu2 = z.scale(u * u);
+    let alpha = u / (1.0 + u * u);
+    let hb = Cx::new(1.0, 0.0).add(zu2).scale(alpha);
+    let (m00, m01, m10, m11) = (Cx::new(1.0, 0.0), zv2, zv, zv);
+    let mut hbp = vec![Cx::new(1.0, 0.0); t.ne + 1];
+    let mut zp = vec![Cx::new(1.0, 0.0); t.ne + 1];
+    for k in 1..=t.ne {
+        hbp[k] = hbp[k - 1].mul(hb);
+        zp[k] = zp[k - 1].mul(zu2);
+    }
+    let bd1: Vec<u32> = (0..full as u32).map(|s| t.bd(s)).collect();
+    let mut out = Vec::with_capacity(4);
+    let mut y = vec![Cx::new(0.0, 0.0); full];
+    for h in 0..4 {
+        let rep = t.rep(h);
+        let mut tm = vec![Cx::new(0.0, 0.0); n * n];
+        for sp in 0..n {
+            let cp = rep ^ bd1[sp];
+            for s1 in 0..full {
+                y[s1] = hbp[bd1[s1].count_ones() as usize].mul(zp[(cp & !bd1[s1]).count_ones() as usize]);
+            }
+            for q in 0..nf {
+                let bit = 1usize << q;
+                for i in 0..full {
+                    if i & bit == 0 {
+                        let (a0, a1) = (y[i], y[i | bit]);
+                        y[i] = m00.mul(a0).add(m01.mul(a1));
+                        y[i | bit] = m10.mul(a0).add(m11.mul(a1));
+                    }
+                }
+            }
+            for f in 0..n {
+                tm[(f ^ sp) * n + sp] = y[f].add(y[f ^ (full - 1)]);
+            }
+        }
+        out.push(tm);
+    }
+    out
+}
+fn matmul_c(a: &[Cx], b: &[Cx], n: usize) -> Vec<Cx> {
+    let mut bt = vec![Cx::new(0.0, 0.0); n * n];
+    for i in 0..n {
+        for j in 0..n {
+            bt[j * n + i] = b[i * n + j];
+        }
+    }
+    let mut c = vec![Cx::new(0.0, 0.0); n * n];
+    for i in 0..n {
+        for j in 0..n {
+            let (mut re, mut im) = (0.0f64, 0.0f64);
+            for k in 0..n {
+                let (x, y) = (a[i * n + k], bt[j * n + k]);
+                re += x.re * y.re - x.im * y.im;
+                im += x.re * y.im + x.im * y.re;
+            }
+            c[i * n + j] = Cx::new(re, im);
+        }
+    }
+    c
+}
+fn trace_sq_c(a: &[Cx], n: usize) -> Cx {
+    let mut s = Cx::new(0.0, 0.0);
+    for i in 0..n {
+        for j in 0..n {
+            s = s.add(a[i * n + j].mul(a[j * n + i]));
+        }
+    }
+    s
 }
 
 /// Newton correction p(z)/p'(z), evaluated on the reversed polynomial when |z| > 1.
@@ -1466,7 +1569,11 @@ fn main() {
             let unit = |v: &BigInt| ratio_to_f64(v, &(BigInt::one() << s));
             println!("enclose {}x{} m = {}: disks |z - z_i| <= n|w_i| from exact Weierstrass corrections", pf.l1, pf.l2, m);
             for h in hs {
-                for (kind, j) in [("short", m), ("double", 2 * m)] {
+                let kinds: Vec<(&str, usize)> = [("short", m), ("double", 2 * m)]
+                    .into_iter()
+                    .filter(|(_, j)| pf.polys.iter().any(|(_, jj, _)| jj == j))
+                    .collect();
+                for (kind, j) in kinds {
                     let start = Instant::now();
                     let (ord, strip) = trim(pf.get(h, j));
                     let n = strip.len() - 1;
@@ -1569,6 +1676,87 @@ fn main() {
                 }
             }
         }
+        "ctrace" => {
+            // ctrace L1 L2 re im Zs1 Zd1: Tr_h T^2 and Tr_h T^4 at z = re + i im in complex double
+            // precision with a rigorous forward error bound; Zs1, Zd1 are upper bounds for the
+            // physical Tr T^2(1), Tr T^4(1) (from `value`), used to bound the |z| images.
+            let t = Torus::new(args[2].parse().unwrap(), args[3].parse().unwrap());
+            let z = Cx::new(args[4].parse().unwrap(), args[5].parse().unwrap());
+            let zs1: f64 = args[6].parse().unwrap();
+            let zd1: f64 = args[7].parse().unwrap();
+            let n = 1usize << (t.nf - 1);
+            let mats = dual_point_c(&t, z);
+            let mut s2 = Cx::new(0.0, 0.0);
+            let mut s4 = Cx::new(0.0, 0.0);
+            for (h, tm) in mats.iter().enumerate() {
+                let a = trace_sq_c(tm, n);
+                let t2 = matmul_c(tm, tm, n);
+                let b = trace_sq_c(&t2, n);
+                println!("  {}: Tr T^2 = {:+.12e} {:+.12e}i, Tr T^4 = {:+.12e} {:+.12e}i", tag_name(h), a.re, a.im, b.re, b.im);
+                s2 = s2.add(a);
+                s4 = s4.add(b);
+            }
+            // depth: build <= 60, T^2 entries + n + 1, trace sums + n^2 + 1, sector sum + 4
+            let k = (60 + n + 1 + n * n + 1 + 4) as f64;
+            let eps = 2.83 * f64::EPSILON / 2.0;
+            let gamma = ((1.0 + eps).ln() * k).exp_m1() * 1.01;
+            let rho = z.abs().max(1.0);
+            let deg2 = (2 * (t.ne + t.nf)) as i32;
+            let err2 = gamma * rho.powi(deg2) * zs1;
+            let err4 = gamma * rho.powi(2 * deg2) * zd1;
+            println!(
+                "ctrace {}x{} at z = {:+.17} {:+.17}i: physical Tr T^2 = {:+.12e} {:+.12e}i (|.| {:.6e}, error <= {:.3e}); Tr T^4 = {:+.12e} {:+.12e}i (|.| {:.6e}, error <= {:.3e}); gamma_K = {:.3e}",
+                t.l1, t.l2, z.re, z.im, s2.re, s2.im, s2.abs(), err2, s4.re, s4.im, s4.abs(), err4, gamma
+            );
+            // nonvanishing of the physical Tr T^4 on |w - z| <= delta, delta >= distance from z to
+            // the exact center plus the Rouche radius: |P(w) - P(z)| <= delta P'(rho + delta) and
+            // P'(x) <= deg x^(deg-1) P(1) for x >= 1 (nonnegative coefficients).
+            let delta = 4.0 * f64::EPSILON * z.abs().max(1.0);
+            let d4 = 2 * deg2;
+            let lip = delta * d4 as f64 * (rho + delta).powi(d4 - 1) * zd1;
+            println!(
+                "  Tr T^4 nonzero within {:.1e} of z: |value| {:.6e} > error {:.3e} + variation {:.3e}: {}",
+                delta,
+                s4.abs(),
+                err4,
+                lip,
+                if s4.abs() > (err4 + lip) * 1.000001 { "CERTIFIED" } else { "NOT CERTIFIED" }
+            );
+        }
+        "value" => {
+            // value L1 L2 threads: exact Tr_h T^j(1), j = 1, 2, 4, and kappa(1) for m = 1, 2
+            let t = Torus::new(args[2].parse().unwrap(), args[3].parse().unwrap());
+            let threads: usize = args[4].parse().unwrap();
+            let pl = plan(&t, 4);
+            let ps = primes(pl.nprimes);
+            let vals = eval_one(&t, &ps, 1, 4, threads);
+            let d = BigInt::from_biguint(Sign::Plus, scale_d(&t));
+            println!("value {}x{} at z = 1 ({} primes, last one a check)", t.l1, t.l2, ps.len());
+            let mut tot = [BigInt::zero(), BigInt::zero(), BigInt::zero()];
+            for h in 0..4 {
+                let mut line = format!("  {}:", tag_name(h));
+                for (ji, &j) in [1usize, 2, 4].iter().enumerate() {
+                    let dj = d.pow(j as u32).to_biguint().unwrap();
+                    let res: Vec<u64> = ps.iter().enumerate().map(|(pi, &p)| mulm(vals[pi][h][[0, 1, 2][ji]], (&dj % p).to_u64().unwrap(), p)).collect();
+                    let k = ps.len() - 1;
+                    let x = crt(&res[..k], &ps[..k]);
+                    assert!(x <= height_bound(&t, j));
+                    assert_eq!((&x % ps[k]).to_u64().unwrap(), res[k]);
+                    let xi = BigInt::from_biguint(Sign::Plus, x);
+                    line += &format!(" Tr T^{} = {:.10e}", j, ratio_to_f64(&xi, &d.pow(j as u32)));
+                    tot[ji] += &xi;
+                }
+                println!("{}", line);
+            }
+            println!(
+                "  phys: Tr T = {:.10e}, Tr T^2 = {:.10e}, Tr T^4 = {:.10e}; kappa(1) m=1: {:.7e}, m=2: {:.7e}",
+                ratio_to_f64(&tot[0], &d),
+                ratio_to_f64(&tot[1], &d.pow(2)),
+                ratio_to_f64(&tot[2], &d.pow(4)),
+                ln_ratio(&(&tot[0] * &tot[0]), &tot[1]),
+                ln_ratio(&(&tot[1] * &tot[1]), &tot[2])
+            );
+        }
         "certify" => {
             // certify FILE m sector kind re im [rbits]
             let pf = read_polys(&args[2]);
@@ -1578,12 +1766,13 @@ fn main() {
             let c0 = Cx::new(args[6].parse().unwrap(), args[7].parse().unwrap());
             let rbits: u64 = args.get(8).map(|s| s.parse().unwrap()).unwrap_or(200);
             let (js, jd) = (m, 2 * m);
+            let has_d = pf.polys.iter().any(|(hh, jj, _)| *hh == h && *jj == jd);
             let (_, ss) = trim(pf.get(h, js));
-            let (_, sd) = trim(pf.get(h, jd));
+            let sd = if has_d { trim(pf.get(h, jd)).1 } else { ss.clone() };
             let (p, q) = if kind == "short" { (&ss, &sd) } else { (&sd, &ss) };
             let s = rbits + 160;
             let cert = certify_zero(p, c0, s, rbits);
-            let (nz, log2q) = certify_nonzero(q, &cert);
+            let (nz, log2q) = if has_d { certify_nonzero(q, &cert) } else { (false, f64::NAN) };
             let cre = dec(&cert.x, s, 40);
             let cim = dec(&cert.y, s, 40);
             let cf = Cx::new(ratio_to_f64(&cert.x, &(BigInt::one() << s)), ratio_to_f64(&cert.y, &(BigInt::one() << s)));
@@ -1605,7 +1794,7 @@ fn main() {
             let mut line = String::from("  other traces nonzero on the closed disk:");
             for hh in 0..5 {
                 for (kk, jj) in [("short", js), ("double", jd)] {
-                    if hh == h {
+                    if hh == h || !pf.polys.iter().any(|(a, b, _)| *a == hh && *b == jj) {
                         continue;
                     }
                     let (_, other) = trim(pf.get(hh, jj));

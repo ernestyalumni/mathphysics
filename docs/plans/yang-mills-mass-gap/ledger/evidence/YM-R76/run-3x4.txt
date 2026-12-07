@@ -1,0 +1,5 @@
+torus 3x4: 73 points, 7 primes
+poly done in 955.2 s
+	User time (seconds): 2821.78
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:55.18
+	Maximum resident set size (kbytes): 396168
