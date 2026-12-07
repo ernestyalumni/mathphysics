@@ -1,0 +1,3 @@
+# YM-R83i. Leading connected response of two center sheets on growing compact Wilson tori
+
+Use all six physical SU(2) Wilson plaquettes on a rectangular four-torus with extents at least three. At fixed finite geometry, determine the first possible Taylor contribution about β=0 to the connected response of adjacent and disjoint coordinate-flux sources. Classify the minimum-area mod-two surfaces and verify the SU(2) character integration with an independent exact check. Seek a precise cancellation order for a disjoint pair. Distinguish finite-volume Taylor coefficients from any uniform lower bound on the connected response along the continuum trajectory. Independent finite combinatoric and group calculations only; keep the existing precision campaign unperturbed.
