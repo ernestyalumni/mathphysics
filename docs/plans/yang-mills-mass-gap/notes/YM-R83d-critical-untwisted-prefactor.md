@@ -2,15 +2,15 @@
 
 ## Result
 
-Let W be the number of spacetime sites of a fixed rectangular four-dimensional torus and D′ the product of the positive eigenvalues of its scalar periodic nearest-neighbor graph Laplacian. Normalize the electric Wilson density to have unit Haar integral, and use the shifted nonnegative isotropic Wilson action. The full untwisted trace obeys
+Fix a rectangular four-dimensional torus with all extents at least two. Let W be its number of spacetime sites and D′ the product of the positive eigenvalues of its scalar periodic nearest-neighbor graph Laplacian. Normalize the electric Wilson density to have unit Haar integral, and use the shifted nonnegative isotropic Wilson action. As β→∞ with these extents fixed, the full untwisted trace obeys
 
-    Z₀ ~ W^(3/2) β^(3/2) log β / [2^(9/2) √π (D′)³].
+    Z₀ = W^(3/2) β^(3/2) [log β + O_box(1)] / [2^(9/2) √π (D′)³].
 
 This determines the bounded term in the complete temporal cover cost and the absolute scales of all nonzero temporal center twists. At the periodic seed aspect L=2m, after first taking β→∞ at each fixed box and then L→∞, H_m−(3/2)log β−log log β approaches 8.3765869662…, and β^(3/2)log β times the single-plane twist ratio approaches 0.00431419432…. The thermal aspects and the order of limits are part of these statements.
 
 ## Labels
 
-**Conjectured** for the paper proof of the compact critical prefactor and its physical consequences, pending independent mathematical review. **Reproduced** for the integer gauge-chart and Hodge checks, the four seed-aspect scalar determinant comparisons, and the outward-rounded products. The main input from YM-R83b is the limit coefficient for its reduced four-holonomy integral. The nonzero-flux input is the finite projective saddle calculation of YM-R83c.
+**Conjectured** for the paper proof of the compact critical prefactor and its physical consequences, with the leading coefficient and the single-sheet amplitude independently re-derived. The fixed-box remainder below is an author extension. **Reproduced** for the integer gauge-chart and Hodge checks, local tree-gauge ratios, the four seed-aspect scalar determinant comparisons, and the outward-rounded products. The localization uses the YM-R81 action comparison and the YM-R83b largest-radius estimate on r≥η. YM-R83b supplies the reduced four-holonomy coefficient. The sphere argument below derives the local constant separately. YM-R83c supplies the nonzero-flux projective saddle. YM-R83e gives an independent one-cell bound on its twisted numerator.
 
 ## Evidence
 
@@ -28,7 +28,7 @@ Use vertex gauges g_x with g at a selected basepoint fixed to I. Equip vertex an
 
     U_{x,i} = g_x exp[i(a_i+v_{x,i})·σ] g_{x+i}⁻¹.
 
-The derivative at a=v=0 is the direct sum of the pinned gradient, the constant embeddings and the identity on v. The anchored group acts freely. At the identity-background orbit the chart is one to one in g, and its derivative is invertible at every g by gauge invariance. One common small product neighborhood works around the compact anchored gauge group. Indeed any sequences with coincident images and both transverse coordinates tending to zero have subsequences approaching the same anchored group element and then lie in a single inverse-function neighborhood. The image contains an open neighborhood of the orbit. There is no global gauge quotient of the constant color vectors in this chart; their common orientation is integrated. Center translation supplies the same coordinates and volume for all 16 singular orbits.
+The derivative at a=v=0 is the direct sum of the pinned gradient, the constant embeddings and the identity on v. The anchored group acts freely. At the identity-background orbit the chart is one to one in g, and its derivative is invertible at every g by gauge invariance. One common small product neighborhood works around the compact anchored gauge group. Indeed any sequences with coincident images and both transverse coordinates tending to zero have subsequences approaching the same anchored group element and then lie in a single inverse-function neighborhood. The image contains an open neighborhood of the orbit. There is no global gauge quotient of the constant color vectors in this chart; their common orientation is integrated. Center translation supplies the same coordinates and volume for all 16 singular orbits. Choose the constant-link chart radius below π/(2 max_i N_i) and shrink further for injectivity and positivity of the transverse Hessian. The constant link angle π/N_i already gives holonomy −I in direction i. These choices depend on the box.
 
 On the section g=I, translation invariance of the *full* action implies ∂_v S(a,0)=0 for all constant a. Each derivative with respect to a link logarithm at (a,0) is independent of its site for any fixed direction, and each v has zero site sum. This is an exact stationarity condition even when the four constant link values do not commute. At the origin, the Hessian on v is d₁* d₁ for the ordinary plaquette curl, with no zero modes. In fact each nonzero scalar momentum has three transverse spacetime polarizations, each in three Lie algebra colors. Smoothness and fixed finite volume make the v Hessian uniformly positive on a neighborhood of a=v=0.
 
@@ -60,15 +60,37 @@ Combining the factors gives the critical coefficient in the δ convention:
 
 This multiplies δ⁻³log(1/δ). Since log(1/δ)=½ log β, the coefficient for β^(3/2)log β is K W^(3/2)/(D′)³ with K=1/[2^(9/2)√π].
 
+### A fixed-box relative error bound
+
+The preceding small-neighborhood estimate proves a relative o(1). A radial decomposition yields a quantitative bound. Write the four imaginary link vectors as a 3×4 matrix Y=rΩ with Ω on the unit sphere S¹¹ and put x=δ/√(2W). The polynomial f(Ω)=Σ_{i<j}|Ω_i×Ω_j|² vanishes on the rank-one submanifold M={n sᵀ: n∈S², s∈S³}, with (n,s) and (−n,−s) identified. The map is locally isometric for the product metric, so vol M=4π³. Its six-dimensional normal space inside S¹¹ at n sᵀ consists of N with nᵀN=0 and Ns=0. In frames with n and s on their first axes, the linearized 2×2 minors are precisely these six coordinates. Thus f is |N|²+O(|N|³) in normal coordinates, uniformly along compact M.
+
+For 0<η≤1 the angular integral is
+
+    ∫_{S¹¹} exp(−f/η²) dΩ = 4π⁶ η⁶ + O(η⁷).
+
+In a fixed normal tube rescale N=ηu. The smooth volume density differs from its zero-normal value by O(|N|). Both the action and its quadratic part are bounded below by c|N|², so their exponential difference after rescaling is bounded by Cη|u|³ exp(−c|u|²). The complement pays exp(−c′/η²). The six Gaussian directions contribute π³.
+
+Integrate first over a fixed centered Y-ball of radius R inside the chart. The part of the chart outside this ball costs O_box(x⁶) by the largest-radius estimate. The region r<√x has volume O(x⁶). For √x≤r≤R take η=x/r². The leading angular term integrates to 4π⁶x⁶ log(R/√x), and the angular error integrates to O(x⁷ ∫ r⁻³ dr)=O(x⁶). A smooth amplitude differing by O(r) from its central value costs another O_box(x⁶), since the radial measure is bounded by Cx⁶ dr/r here. This accounts for the chart factor and the local change from a to Y. The unweighted local integral is 2π⁶x⁶ log(1/x)+O_box(x⁶).
+
+The same Taylor and Gaussian-difference estimate in v gives the previous transverse integral a uniform O_box(δ) error inside its brackets. Its contribution relative to the leading singular term is O_box(δ). The electric normalizer has the same or better relative accuracy by one-link Laplace expansion. Together with the localized complement O_box(δ⁻³), this proves the O_box(1) inside the logarithmic bracket of the result. It gives an upper bound of order 1/log β for the relative error. A limiting additive constant and a generic nonzero correction of order 1/log β remain unproved.
+
 ### Separate small-complex checks
 
 On the one-site four-torus, which is used here only as a normalization control, the shifted integral is exactly A₄(δ/√2) and there are three electric normalizers. Consequently Z₀=A₄(δ/√2)/J_β³ has the stated coefficient with W=D′=1. This check uses no nonzero-mode Gaussian Jacobian.
 
 Doubling that control only in time gives a second check. In temporal root gauge there are six spatial link variables, three per slice, and one final holonomy. Near each central background remove its seam signs. Split the final holonomy between the two time bonds by its local square root. Write the three pairs of spatial logarithms as a_i±v_i/2. This linear change has unit Jacobian and exchanging the two slices fixes v=0. At the origin the temporal action on v is Σ|v_i|², so its nine-dimensional integral gives π^(9/2)δ⁹. The new constant temporal per-link angle is half the root holonomy angle, giving a Jacobian eight. The constant action doubles from the one-site control; its critical integral is multiplied by 2⁻³. Relative to the one-time case the three extra spatial Haar densities and three extra electric normalizers therefore give the coefficient ratio 2^(−9/2)×8×2⁻³=√2/32. The periodic scalar Laplacian has W=2 and D′=4, for which W^(3/2)/(D′)³ is the same number. The ordinary finite boxes in the table use positive extents at least two.
 
+Both one-cell and two-slice geometries have extent-one self-loops and serve as out-of-hypothesis controls. The two-slice Gaussian calculation above is by hand. The original integer identity for it evaluates only the final arithmetic.
+
+An independent normal-form calculation fixes a spanning tree exactly to I. Each remaining chord retains Haar probability. At the origin let P send an edge field to its chord values after subtracting the unique pinned vertex gradient that cancels its tree values. Choose columns C spanning the constant link fields and independent integer plaquette boundaries V spanning their coexact complement to gradients. The tree-gauge chart is the tree projection of the same translation-stationary section. Its linearized matrix per color is T=[PC,PV]. With B the curl restricted to chords, the normal Hessian in the V coefficients is G=(BPV)ᵀ(BPV), since curls annihilate gradients. These coordinates need no separate gauge-orbit metric factor. The extra 3(W−1) chord Haar densities cancel the extra electric normalizers and transverse Gaussian powers relative to one site. The square of the full coefficient ratio to one site is
+
+    [det(TᵀT)/det G]³ / W⁶.
+
+The final W⁻⁶ comes from squaring the critical integral's W⁻³. On 1×1×1×2 the determinant pair (256,512) gives ratio √2/32. On 2×2×1×1 two different trees both give (2²²,2³⁰), hence ratio 2⁻¹⁸. Here W=4 and D′=4·4·8=128. The second control distinguishes the powers of W and D′ because D′≠W². The comparison evaluates relative local coefficients and shares the one-site absolute normalization.
+
 ### Complete cover and absolute electric-flux amplitudes
 
-Write D′_m for the scalar periodic determinant with its zero mode omitted and D_t for the determinant with antiperiodic time on the same spatial lattice. The periodic spectrum on 2m time steps is the union of the periodic and antiperiodic spectra on m steps. Thus D′_{2m}=D′_m D_t. Write L for the spatial side, ω for the single spatial scalar dispersion with cosh ω=1+2Σ_i sin²(π k_i/L), and
+Define H_m=2 log Z₀(m)−log Z₀(2m) on the same spatial box. Write D′_m for the scalar periodic determinant with its zero mode omitted and D_t for the determinant with antiperiodic time on the same spatial lattice. The periodic spectrum on 2m time steps is the union of the periodic and antiperiodic spectra on m steps. Thus D′_{2m}=D′_m D_t. Write L for the spatial side, ω for the single spatial scalar dispersion with cosh ω=1+2Σ_i sin²(π k_i/L), and
 
     Φ_n(L)=∏_{k≠0} tanh²(n ω_k/2).
 
@@ -76,11 +98,11 @@ The scalar periodic circle's nonzero determinant at zero spatial momentum is n²
 
     lim [H_m−(3/2)log β−log log β] = log(2^(9/2)/√π)−3 log Φ_m(L).
 
-For a single temporal center twist, YM-R83c gives the normalized twisted trace limit 2/(D_t D_q D_{q+t}), where q is the associated spatial sign vector. Its last two determinants combine to the periodic doubled-time box with spatial sign q. At L=2m that box is a hypercube. Comparing its determinant with the untwisted pseudodeterminant in the direction of the newly inserted sign gives D′_{2m}/(D_qD_{q+t})=(L²/4)Φ_{2m}(L). Hence
+Let r₁=Z_B(m)/Z₀(m) for one specified temporal plane B on the short box. Its three possible plane choices on a spatial cube have the same value. The formula below gives the amplitude for one such choice. For this twist, YM-R83c gives the normalized twisted trace limit 2/(D_t D_q D_{q+t}), where q is the associated spatial sign vector. Its last two determinants combine to the periodic doubled-time box with spatial sign q. At L=2m that box is a hypercube. Comparing its determinant with the untwisted pseudodeterminant in the direction of the newly inserted sign gives D′_{2m}/(D_qD_{q+t})=(L²/4)Φ_{2m}(L). Hence
 
     lim β^(3/2)log β · r₁ = (√π/8) Φ_m(L)² Φ_{2m}(L).
 
-The corresponding amplitudes for two and three temporal sheets use the consecutive scalar ratios of YM-R83c. These limit amplitudes are dimensionless. Each limit displayed so far in this section takes β→∞ at fixed L,m.
+The corresponding amplitudes for two and three temporal sheets use the consecutive scalar ratios of YM-R83c. These limit amplitudes are dimensionless. Each limit displayed so far in this section takes β→∞ at fixed L,m. The cover offset has O_box(1/log β) additive error. The rescaled sheet amplitude has O_box(1/log β) relative error because the rank-two twisted numerator has a compact smooth minimum set with positive normal Hessian and hence relative error O_box(δ) by the same Gaussian estimate. On the extent-one control YM-R83e independently brackets 64Z₁ between 0.99437527 and 1.00566015 at β=10⁸, with limit one. This checks the one-cell numerator. The absolute untwisted prefactor K still has no independent finite-β numerical validation.
 
 In the ordered large-box limit Φ_m becomes ∏_{j∈ℤ³, j≠0}tanh²(π|j|/2), and Φ_{2m} becomes ∏tanh²(π|j|). The zero momentum is excluded in each. The summable dispersion bound and rigorous positive logarithmic series are the same as in YM-R83c, now with integer untwisted momenta and cutoff 12. The scale-dependent intervals below are rounded centers; full outward bounds are stored in the evidence.
 
@@ -97,12 +119,13 @@ In the ordered large-box limit Φ_m becomes ∏_{j∈ℤ³, j≠0}tanh²(π|j|/2
 
 From `ledger/evidence/YM-R83d/`, with the neighboring `YM-R83c/` evidence directory present, run
 
+    python3 tree_normal.py
     python3 critical_jacobian.py
     python3 critical_products.py
     python3 amplitude_crosscheck.py
 
-The first program selects an independent set of integer curl columns, constructs the entire anchored chart Jacobian on a two-dimensional and two four-dimensional periodic grids, and verifies its determinant using independent metric Gram factors. It also lifts the harmonic kernel directly in the Hodge matrix to check the power of D′. The last program separately verifies all four L=4 values using integer scalar graph determinants, including the anchored untwisted cofactor. The interval products and integer matrices follow different computational routes.
+The tree-gauge program computes the two local ratios above from integer incidence matrices and preserves repeated self-loop terms. The gauge-chart program selects an independent set of integer curl columns, constructs the entire anchored chart Jacobian on a two-dimensional and two four-dimensional periodic grids, and verifies its determinant using independent metric Gram factors. It also lifts the harmonic kernel directly in the Hodge matrix to check the power of D′. The last program separately verifies all four L=4 values using integer scalar graph determinants, including the anchored untwisted cofactor. The interval and integer routes share the same K. Their agreement tests the scalar determinant products. No script independently computes K.
 
 ## Not done / not checked
 
-No bound on the size dependence of the Laplace remainder or of the regular-stratum contribution is available. The subleading relative correction could converge slowly. The constants give the exact proposed endpoint of a fixed-box experiment; the infinite-size entries are subsequent limits of those endpoints. They do not give an absolute twist ratio or mass gap on the physical running trajectory.
+The O_box(1/log β) relative bound has no controlled dependence on the box. A two-β difference quotient for β^(−3/2)Z₀ has error O_box(1/log(β₂/β₁)) and targets the coefficient if the logarithmic separation diverges. Convergence for a fixed β₂/β₁ would require additional control. The constants give the exact proposed endpoint of a fixed-box experiment; the infinite-size entries are subsequent limits of those endpoints. They do not give an absolute twist ratio or mass gap on the physical running trajectory.
