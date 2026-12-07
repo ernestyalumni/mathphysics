@@ -1,0 +1,12 @@
+[package]
+name = "ym-r85-periods"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+num-bigint = "=0.4.6"
+
+[[bin]]
+name = "periods"
+path = "periods.rs"

@@ -1,0 +1,7 @@
+all four Wilson directions, normalized Haar 1 1 match
+all four Wilson directions, normalized Haar 2 1 match
+all four Wilson directions, normalized Haar 1 2 match
+all four Wilson directions, normalized Haar 2 2 match
+all four Wilson directions, normalized Haar 4 1 match
+base 1 1 exp(mixed difference) 244140625/653948032 approximately 0.3733333736831247
+base 4 1 exp(mixed difference) 9253205091591405073531492594280157043047348149761/8286701933061754589171113504473151688035743448072 approximately 1.1166330304066516
