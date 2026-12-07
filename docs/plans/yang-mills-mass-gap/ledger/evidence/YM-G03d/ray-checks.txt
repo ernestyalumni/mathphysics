@@ -1,0 +1,4 @@
+Q8 one-by-3 tube: opposite-face insertion divided by beta^2 = 48/4943 > 0
+Q8 one-by-4 tube: opposite-face insertion divided by beta^2 = 144/83605 > 0
+Q8 one-by-5 tube: opposite-face insertion divided by beta^2 = 432/1420103 > 0
+Backward translation scalar identity: all 512 quaternion triples matched
