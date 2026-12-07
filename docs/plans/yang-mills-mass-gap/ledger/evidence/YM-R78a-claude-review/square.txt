@@ -1,0 +1,71 @@
+isolated square, beta = lambda = 1, characters d <= 12; ||D - D_N||_1 <= 3.935e-54
+  check V_11 = int exp(tau) = 2 I_1(1): [1.130318207984970e0, 1.130318207984970e0]  (closed [1.130318207984970e0, 1.130318207984970e0])
+  YM-R78a closed forms (truncated at d <= 12): degree 8 [2.215763775763264e-5, 2.215763775763279e-5]  degree 9 [5.894399210420699e-6, 5.894399210420746e-6]
+m = 2 slabs; Z_short formal degree 10, Z_double formal degree 20
+  z = 1: Z_short [1.279599755526483e0, 1.279599755526501e0]  Z_double [1.637347074452908e0, 1.637347074453004e0]
+  z = 1: Z_double / Z_short^2 [9.999826185930006e-1, 9.999826185930880e-1]
+  z = 1: kappa = 2 log Z_short - log Z_double [1.738155797016346e-5, 1.738155805786960e-5]
+  [z^0] F  contains 0 (width 2.0e-323)
+  [z^1] F  contains 0 (width 4.6e-14)
+  [z^2] F  contains 0 (width 3.1e-14)
+  [z^3] F  contains 0 (width 1.5e-14)
+  [z^4] F  contains 0 (width 7.5e-15)
+  [z^5] F  contains 0 (width 4.1e-15)
+  [z^6] F  contains 0 (width 2.7e-15)
+  [z^7] F  contains 0 (width 1.8e-15)
+  [z^8] F  [2.215763775705774e-5, 2.215763775820508e-5]
+  [z^9] F  [5.894399210057651e-6, 5.894399210784820e-6]
+  [z^10] F  [-1.343194120724024e-5, -1.343194120677617e-5]
+  [z^11] F  [1.660280398275996e-6, 1.660280398575026e-6]
+Z_short: degree 10; floating zeros (locate only), by modulus:
+    -2.269630285 -1.114084757 i   |z| = 2.528320881
+    -2.269630285 +1.114084757 i   |z| = 2.528320881
+    -0.376751965 +2.815937168 i   |z| = 2.841028718
+    -0.376751965 -2.815937168 i   |z| = 2.841028718
+    +2.671688019 +1.628406579 i   |z| = 3.128837621
+    +2.671688019 -1.628406579 i   |z| = 3.128837621
+    +3.286292451 +4.892343024 i   |z| = 5.893618442
+    +3.286292451 -4.892343024 i   |z| = 5.893618442
+    -7.084435716 -4.849895582 i   |z| = 8.585494544
+    -7.084435716 +4.849895582 i   |z| = 8.585494544
+  certified zeros in |z| < 1: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 1.5: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 2: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 3: Schur-Cohn Some(4), Rouche Some(4)
+  certified: no zero in |z| < 2.528318353, 2 zero(s) in |z| < 2.528323409
+Z_double: degree 20; floating zeros (locate only), by modulus:
+    -2.101122532 -1.009058547 i   |z| = 2.330861439
+    -2.101122532 +1.009058547 i   |z| = 2.330861439
+    -0.221193750 +2.521921345 i   |z| = 2.531603039
+    -0.221193750 -2.521921345 i   |z| = 2.531603039
+    +2.613620421 -1.433374146 i   |z| = 2.980867851
+    +2.613620421 +1.433374146 i   |z| = 2.980867851
+    -2.736644520 +1.416177980 i   |z| = 3.081360624
+    -2.736644520 -1.416177980 i   |z| = 3.081360624
+    +2.756497875 -2.003186841 i   |z| = 3.407497330
+    +2.756497875 +2.003186841 i   |z| = 3.407497330
+    -1.001414639 +3.301246662 i   |z| = 3.449791414
+    -1.001414639 -3.301246662 i   |z| = 3.449791414
+    +2.904643400 +3.687692316 i   |z| = 4.694254776
+    +2.904643400 -3.687692316 i   |z| = 4.694254776
+    -5.710402616 +3.507316027 i   |z| = 6.701489667
+    -5.710402616 -3.507316027 i   |z| = 6.701489667
+    +3.733676853 -5.622953624 i   |z| = 6.749662977
+    +3.733676853 +5.622953624 i   |z| = 6.749662977
+    -7.783460055 +5.549867349 i   |z| = 9.559460132
+    -7.783460055 -5.549867349 i   |z| = 9.559460132
+  certified zeros in |z| < 1: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 1.5: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 2: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 3: Schur-Cohn Some(6), Rouche None
+  certified: no zero in |z| < 2.330859108, 2 zero(s) in |z| < 2.330863770
+tail inequality: |[z^k] F| <= (20 rho_s^-k + 20 rho_d^-k)/k with rho_s = 2.528318353, rho_d = 2.330859108
+  sum of c_k through k = 3: [-4.598014677337228e-14, 4.553909332960518e-14]  tail bound 4.991e-1  enclosure of kappa [-4.991045705978750e-1, 4.991045705978746e-1]  contains direct enclosure: true
+  sum of c_k through k = 6: [-5.312734640780009e-14, 5.270080772061714e-14]  tail bound 2.054e-2  enclosure of kappa [-2.054457455489174e-2, 2.054457455489132e-2]  contains direct enclosure: true
+  sum of c_k through k = 12: [1.822889990254090e-5, 1.822890001299971e-5]  tail bound 5.971e-5  enclosure of kappa [-4.147786037998162e-5, 7.793566029552224e-5]  contains direct enclosure: true
+  sum of c_k through k = 16: [1.740550646152592e-5, 1.740550657229358e-5]  tail bound 1.441e-6  enclosure of kappa [1.596476860346854e-5, 1.884624443035096e-5]  contains direct enclosure: true
+  sum of c_k through k = 20: [1.738098467803338e-5, 1.738098478886309e-5]  tail bound 3.741e-8  enclosure of kappa [1.734357329034873e-5, 1.741839617654774e-5]  contains direct enclosure: true
+  sum of c_k through k = 24: [1.738156127332464e-5, 1.738156138416747e-5]  tail bound 1.021e-9  enclosure of kappa [1.738053981526647e-5, 1.738258284222564e-5]  contains direct enclosure: true
+  c_13 = [-1.067681352856319e-6, -1.067681352727571e-6]
+  c_16 = [7.447597614866277e-8, 7.447597618661993e-8]
+  c_20 = [-2.340439324553910e-9, -2.340439316715968e-9]

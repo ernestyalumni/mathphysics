@@ -1,0 +1,67 @@
+basis checks: Gegenbauer radial orthogonality, unit-norm characters, Legendre orthogonality: exact
+harmonic degree N = 10, Taylor order K = 30, dimension 506
+bound ||D - D_N||_1 <= 4.511e-12; ||V - V_K||_inf <= 1.100e-23; ||D_N||_1 <= 3.5078
+one-cell torus, m = 3: closed forms c_m [5.567187325349021e-2, 5.567187325349067e-2]  c_(m+1) [5.379853073735319e-2, 5.379853073735377e-2]
+m = 3 slabs; Z_short formal degree 9, Z_double formal degree 18
+  z = 1: Z_short [3.260069932167551e0, 3.260069932713098e0]  Z_double [9.629782797167017e0, 9.629782819924465e0]
+  z = 1: Z_double / Z_short^2 [9.060718938449686e-1, 9.060718962894784e-1]
+  z = 1: kappa = 2 log Z_short - log Z_double [9.863662035975562e-2, 9.863662305767648e-2]
+  [z^0] F  contains 0 (width 2.0e-323)
+  [z^1] F  contains 0 (width 5.0e-10)
+  [z^2] F  contains 0 (width 3.5e-9)
+  [z^3] F  [5.567186496810785e-2, 5.567188153886452e-2]
+  [z^4] F  [5.379850007139669e-2, 5.379856140331924e-2]
+  [z^5] F  [-6.594004790313844e-3, -6.593811783864366e-3]
+  [z^6] F  [-4.356536685602969e-3, -4.355936981507237e-3]
+Z_short: degree 9; floating zeros (locate only), by modulus:
+    -1.550908707 -0.000000000 i   |z| = 1.550908707
+    -2.059317858 -0.000000000 i   |z| = 2.059317858
+    -1.544990338 +1.481768388 i   |z| = 2.140708458
+    -1.544990338 -1.481768388 i   |z| = 2.140708458
+    +1.613438057 +2.054510453 i   |z| = 2.612316130
+    +1.613438057 -2.054510453 i   |z| = 2.612316130
+    -3.134880706 -0.000000000 i   |z| = 3.134880706
+    +1.680121966 +2.932724912 i   |z| = 3.379894263
+    +1.680121966 -2.932724912 i   |z| = 3.379894263
+  certified zeros in |z| < 1: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 1.5: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 2: Schur-Cohn Some(1), Rouche Some(1)
+  certified zeros in |z| < 3: Schur-Cohn Some(6), Rouche Some(6)
+  certified: no zero in |z| < 1.550893198, 1 zero(s) in |z| < 1.550924216
+  sign change on the real axis: Z_short(-1.5509085521) in [1.628031498501769e-8, 2.527708720112543e-8], Z_short(-1.5509088623) in [-2.527707931854195e-8, -1.628029933087305e-8]
+Z_double: degree 18; floating zeros (locate only), by modulus:
+    -1.501787205 +0.000000000 i   |z| = 1.501787205
+    -1.637088390 +0.000000000 i   |z| = 1.637088390
+    -1.971611188 +0.210826300 i   |z| = 1.982851080
+    -1.971611188 -0.210826300 i   |z| = 1.982851080
+    -1.995267590 +0.972703896 i   |z| = 2.219739990
+    -1.995267590 -0.972703896 i   |z| = 2.219739990
+    -1.192029379 -2.031492942 i   |z| = 2.355397549
+    -1.192029379 +2.031492942 i   |z| = 2.355397549
+    +0.523160283 +2.461544842 i   |z| = 2.516525321
+    +0.523160283 -2.461544842 i   |z| = 2.516525321
+    +2.457042043 +1.302898571 i   |z| = 2.781114936
+    +2.457042043 -1.302898571 i   |z| = 2.781114936
+    -2.553879867 +1.854379307 i   |z| = 3.156109153
+    -2.553879867 -1.854379307 i   |z| = 3.156109153
+    +0.180282490 +3.502282249 i   |z| = 3.506919264
+    +0.180282490 -3.502282249 i   |z| = 3.506919264
+    +3.117195589 -1.742393619 i   |z| = 3.571112413
+    +3.117195589 +1.742393619 i   |z| = 3.571112413
+  certified zeros in |z| < 1: Schur-Cohn Some(0), Rouche Some(0)
+  certified zeros in |z| < 1.5: Schur-Cohn None, Rouche None
+  certified zeros in |z| < 2: Schur-Cohn None, Rouche None
+  certified zeros in |z| < 3: Schur-Cohn None, Rouche None
+  sign change on the real axis: Z_double(-1.5017870553) in [-4.369484263300195e-7, 4.377385819376301e-7], Z_double(-1.5017873557) in [-4.377391153997934e-7, 4.369489632338742e-7]
+  nearest-zero annulus not certified
+  certified zero-free disk |z| < 1.201429764
+tail inequality: |[z^k] F| <= (18 rho_s^-k + 18 rho_d^-k)/k with rho_s = 1.550893198, rho_d = 1.201429764
+  sum of c_k through k = 3: [5.567186298028561e-2, 5.567188352669010e-2]  tail bound 1.507e1  enclosure of kappa [-1.501641169507084e1, 1.512775544157781e1]  contains direct enclosure: true
+  sum of c_k through k = 6: [9.851982157576543e-2, 9.852069616463778e-2]  tail bound 4.580e0  enclosure of kappa [-4.481752759302187e0, 4.678793277042590e0]  contains direct enclosure: true
+  sum of c_k through k = 12: [9.810992766186313e-2, 9.918515878195884e-2]  tail bound 7.730e-1  enclosure of kappa [-6.748899276094414e-1, 8.721850140532634e-1]  contains direct enclosure: true
+  sum of c_k through k = 16: [2.408429117030037e-2, 1.731919312489087e-1]  tail bound 2.807e-1  enclosure of kappa [-2.565810292452023e-1, 4.538572516644114e-1]  contains direct enclosure: true
+  sum of c_k through k = 20: [-1.098183946989409e1, 1.117911424029148e1]  tail bound 1.086e-1  enclosure of kappa [-1.109046270951526e1, 1.128773747991266e1]  contains direct enclosure: true
+  sum of c_k through k = 24: [-1.718861594963956e3, 1.719058868602241e3]  tail bound 4.373e-2  enclosure of kappa [-1.718905326413396e3, 1.719102600051681e3]  contains direct enclosure: true
+  c_13 = [-1.305123011679067e-3, 1.276761817703188e-3]
+  c_16 = [-5.299911986391010e-2, 5.300444058494117e-2]
+  c_20 = [-7.922004401712472e0, 7.922007979340279e0]

@@ -201,10 +201,10 @@ The program asserts the exact orthogonality, the unit norms, the agreement of mo
 - No kernel check. The reduction (2), the cut statements, the closed forms and Lemma Z are paper derivations.
 - The identification of \(\sin^l\theta\,C^{(l+1)}_{p-l}(\cos\theta)Y_{lm}\) with the degree-\(p\) harmonics is cited from memory. It is tested indirectly: by the exact unit norm of the characters, by the agreement of moments with characters, and by the Monte Carlo endpoint at \(\lambda=1\) and \(\lambda=0\).
 - Logarithms use the platform `ln`, widened by eight ulps. The enclosure of \(\kappa\) assumes that this widening suffices (the C library documents a smaller error, from memory, unverified). The enclosure of \(R(1)\) does not use logarithms.
-- Only one cell, \(\beta=\lambda=1\), width one and two slabs were treated. GAP: the general formula \(c_m=4\sum_{p\ge1}\rho_p^m\) for \(m\) width-one slabs follows from the degree-\(m\) identity \(2\operatorname{Tr}\prod_b(QD_bQ)\) of the second YM-R71 review together with \(QD_bQ=C\). It is not checked here for \(m>2\).
+- Only one cell at \(\beta=\lambda=1\) and width one were treated. The general formula \(c_m=4\sum_{p\ge1}\rho_p^m\) for \(m\) width-one slabs follows from the degree-\(m\) identity \(2\operatorname{Tr}\prod_b(QD_bQ)\) of the second YM-R71 review together with \(QD_bQ=C\). Added after the checkpoint: it is checked at \(m=3\) in `ledger/evidence/YM-R78a-claude-review/site-m3.txt`, where \([z^3]H_3\in[0.0556718649,0.0556718816]\) against \(0.05567187325\). The next coefficient \(12\sum_p\rho_p^3(\langle\chi_{p+1}^2,V\rangle-\mu)=0.05379853074\) is also checked there, and \(H_3(1)\in[0.0986366203,0.0986366231]\). Larger \(m\) were not checked.
 - Width two (one interior bridge slice) was not computed. At width two the magnetic mark of the interior slice would enter the degree-\(m\) coefficient.
 - Nothing is uniform in spatial volume or period. The zero-free radius 1.52 concerns this one control and supports no growing-volume statement.
-- No comparison with YM-R78a; that is the next step after this checkpoint.
+- The comparison with YM-R78a is in `notes/YM-R78a-claude-review.md`, written after this checkpoint. Where the geometries coincide (one site, two self-loops), the coefficients agree.
 
 ## Questions for the strategist
 

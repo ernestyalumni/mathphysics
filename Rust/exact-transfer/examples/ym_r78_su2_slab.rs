@@ -1197,6 +1197,227 @@ fn zeros_and_tail(zs: &[Iv], zd: &[Iv], kappa: Iv) {
 }
 
 // ------------------------------------------------------------------------------------------
+// Generic marked analysis for m slabs (used for the YM-R78a review)
+
+fn pmat_mul(a: &[M], b: &[M]) -> Vec<M> {
+    let n = a[0].len();
+    let mut c: Vec<M> = (0..a.len() + b.len() - 1).map(|_| zeros(n)).collect();
+    for (i, x) in a.iter().enumerate() {
+        for (j, y) in b.iter().enumerate() {
+            let p = matmul(x, y);
+            for r in 0..n {
+                for s in 0..n {
+                    c[i + j][r][s] = c[i + j][r][s].add(p[r][s]);
+                }
+            }
+        }
+    }
+    c
+}
+
+/// T'(z) = (Delta + z Y) E(z), E(z) = diag(z^{e_j}); returns the polynomial coefficients of
+/// Z_short = Tr T'^m and Z_double = Tr T'^{2m}, enclosed with the Cauchy truncation bound
+/// (trace-norm tail tau at |z| = 1, dropped states with exponents in [e_lo, e_hi], ||M_z|| <=
+/// 1 + R (v_sup - 1), ||D(z)|| <= 1 for R <= r_max, Taylor part eps of V), and the endpoint
+/// traces at z = 1 with their bounds.
+struct MarkedInput {
+    delta: Vec<Iv>,
+    e: Vec<usize>,
+    y: M,
+    x1: M,
+    tau: f64,
+    e_lo: i32,
+    e_hi: i32,
+    eps: f64,
+    dtr: f64,
+    v_sup: f64,
+    r_max: f64,
+}
+
+fn marked_analysis(inp: &MarkedInput, m: usize, show_upto: usize) {
+    let dim = inp.delta.len();
+    let emax = *inp.e.iter().max().unwrap();
+    let mut t: Vec<M> = (0..=emax + 1).map(|_| zeros(dim)).collect();
+    for i in 0..dim {
+        for j in 0..dim {
+            if i == j {
+                t[inp.e[j]][i][j] = t[inp.e[j]][i][j].add(inp.delta[j]);
+            }
+            t[inp.e[j] + 1][i][j] = t[inp.e[j] + 1][i][j].add(inp.y[i][j]);
+        }
+    }
+    let mut pm = t.clone();
+    for _ in 1..m {
+        pm = pmat_mul(&pm, &t);
+    }
+    let zs_poly: Vec<Iv> = pm.iter().map(trace).collect();
+    let mut zd_poly = vec![Iv::zero(); 2 * pm.len() - 1];
+    for a in 0..pm.len() {
+        for b in 0..pm.len() {
+            zd_poly[a + b] = zd_poly[a + b].add(trace_prod(&pm[a], &pm[b]));
+        }
+    }
+    // trim trailing coefficients that are exactly zero (formal degree = number of marks)
+    let radii = [0.125f64, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0];
+    let cerr = |nn: i32, k: usize| -> f64 {
+        radii
+            .iter()
+            .filter(|&&r| r <= inp.r_max)
+            .map(|&r| {
+                let mz = (1.0 + r * (inp.v_sup - 1.0)) * (1.0 + 1e-15);
+                let drop = r.powi(inp.e_lo).max(r.powi(inp.e_hi));
+                let r2 = r.max(1.0).powi(inp.e_hi);
+                trunc_err(nn, mz, 1.0, drop * inp.tau, r * inp.eps, r2 * inp.dtr) / r.powi(k as i32) * (1.0 + 1e-12)
+            })
+            .fold(f64::INFINITY, f64::min)
+    };
+    let zs_c: Vec<Iv> = zs_poly.iter().enumerate().map(|(k, x)| x.pm(cerr(m as i32, k))).collect();
+    let zd_c: Vec<Iv> = zd_poly.iter().enumerate().map(|(k, x)| x.pm(cerr(2 * m as i32, k))).collect();
+    let deg_s = zs_poly.iter().rposition(|x| !(x.lo == 0.0 && x.hi == 0.0)).unwrap();
+    let deg_d = zd_poly.iter().rposition(|x| !(x.lo == 0.0 && x.hi == 0.0)).unwrap();
+    let zs_c = zs_c[..=deg_s].to_vec();
+    let zd_c = zd_c[..=deg_d].to_vec();
+    println!("m = {} slabs; Z_short formal degree {}, Z_double formal degree {}", m, deg_s, deg_d);
+    // endpoint
+    let mut xp = inp.x1.clone();
+    for _ in 1..m {
+        xp = matmul(&xp, &inp.x1);
+    }
+    let zs1 = trace(&xp).pm(trunc_err(m as i32, inp.v_sup, 1.0, inp.tau, inp.eps, inp.dtr));
+    let zd1 = trace_prod(&xp, &xp).pm(trunc_err(2 * m as i32, inp.v_sup, 1.0, inp.tau, inp.eps, inp.dtr));
+    let ratio = zs1.sqr().div(zd1);
+    let kappa = ratio.ln();
+    println!("  z = 1: Z_short {}  Z_double {}", show(zs1), show(zd1));
+    println!("  z = 1: Z_double / Z_short^2 {}", show(zd1.div(zs1.sqr())));
+    println!("  z = 1: kappa = 2 log Z_short - log Z_double {}", show(kappa));
+    let mut zs_ext = zs_c.clone();
+    zs_ext.resize(zd_c.len().max(show_upto + 1), Iv::zero());
+    let mut zd_ext = zd_c.clone();
+    zd_ext.resize(zd_c.len().max(show_upto + 1), Iv::zero());
+    let ls = log_series(&zs_ext);
+    let ld = log_series(&zd_ext);
+    for k in 0..=show_upto {
+        let f = Iv::exact(2.0).mul(ls[k]).sub(ld[k]);
+        if !f.contains(0.0) || k + 3 >= show_upto {
+            println!("  [z^{}] F  {}", k, show(f));
+        } else {
+            println!("  [z^{}] F  contains 0 (width {:.1e})", k, f.hi - f.lo);
+        }
+    }
+    zeros_and_tail(&zs_c, &zd_c, kappa);
+}
+
+/// The isolated four-edge square (YM-R78a): gauge-invariant functions are class functions of the
+/// holonomy; basis chi_d, d = 1..dmax. E(z) = diag(1, z^4 r_d^4), r_d = I_d(1)/I_1(1), and V has
+/// the finite character entries V_de = sum_{k=|d-e|+1, step 2}^{d+e-1} 2k I_k(1).
+fn run_square(dmax: usize, m: usize) {
+    let c = constants(dmax * 2 + 4);
+    let mut v = zeros(dmax);
+    for d in 1..=dmax {
+        for e in 1..=dmax {
+            let mut lo = Q::zero();
+            let mut hi = Q::zero();
+            let mut k = d.abs_diff(e) + 1;
+            while k <= d + e - 1 {
+                lo += qi(2 * k as i64) * &c.il[k].0;
+                hi += qi(2 * k as i64) * &c.il[k].1;
+                k += 2;
+            }
+            v[d - 1][e - 1] = Iv::hull_q(&lo, &hi);
+        }
+    }
+    // r_d = rho_{d-1} in this program's indexing
+    let delta: Vec<Iv> = (0..dmax).map(|i| c.rho[i].sqr().sqr()).collect();
+    let e: Vec<usize> = (0..dmax).map(|i| if i == 0 { 0 } else { 4 }).collect();
+    let sd: Vec<Iv> = delta.iter().map(|x| x.sqrt()).collect();
+    let mut y = zeros(dmax);
+    let mut x1 = zeros(dmax);
+    for i in 0..dmax {
+        for j in 0..dmax {
+            let w = if i == j { v[i][j].sub(Iv::one()) } else { v[i][j] };
+            y[i][j] = sd[i].mul(w).mul(sd[j]);
+            x1[i][j] = sd[i].mul(v[i][j]).mul(sd[j]);
+        }
+    }
+    // tail: sum_{d > dmax} r_d^4 with r_d <= e^{1/4} / (2^d d! I_1(1)), ratio <= 1/(2(d+1))^4
+    let e14 = exp_q(&Q::new(BigInt::one(), BigInt::from(4)), 60).1;
+    let first = &e14 / (qb(pow2(dmax + 1) * fact(dmax + 1)) * &c.ib[1].0);
+    let first4 = qpow(&first, 4);
+    let tau_q = first4 * Q::new(BigInt::from(16 * (dmax + 2).pow(4)), BigInt::from(16 * (dmax + 2).pow(4) - 1));
+    let tau = Iv::from_q(&tau_q).hi;
+    let v_sup = Iv::from_q(&c.e_lambda.1).hi;
+    let d_trace = delta.iter().fold(Iv::zero(), |s, x| s.add(*x)).hi + tau;
+    println!("isolated square, beta = lambda = 1, characters d <= {}; ||D - D_N||_1 <= {:.3e}", dmax, tau);
+    let a0 = closed_forms(&c, 28).a0;
+    println!("  check V_11 = int exp(tau) = 2 I_1(1): {}  (closed {})", show(v[0][0]), show(a0));
+    assert!(v[0][0].overlaps(a0));
+    // closed forms of YM-R78a for comparison: 2 sum r_d^{4m}, 2m sum r_d^{4m} sum_{j=1}^{d-1} 2(2j+1) I_{2j+1}(1)
+    let mut lead = Iv::zero();
+    let mut next = Iv::zero();
+    for d in 2..=dmax {
+        let r = c.rho[d - 1];
+        let mut rp = Iv::one();
+        for _ in 0..4 * m {
+            rp = rp.mul(r);
+        }
+        lead = lead.add(Iv::exact(2.0).mul(rp));
+        let mut b = Iv::zero();
+        for j in 1..d {
+            let k = 2 * j + 1;
+            b = b.add(Iv::exact(2.0 * k as f64).mul(Iv::hull_q(&c.il[k].0, &c.il[k].1)));
+        }
+        next = next.add(Iv::exact(2.0 * m as f64).mul(rp).mul(b));
+    }
+    println!("  YM-R78a closed forms (truncated at d <= {}): degree {} {}  degree {} {}", dmax, 4 * m, show(lead), 4 * m + 1, show(next));
+    let inp = MarkedInput { delta, e, y, x1, tau, e_lo: 4, e_hi: 4, eps: 0.0, dtr: d_trace, v_sup, r_max: 4.0 };
+    marked_analysis(&inp, m, 4 * m + 3);
+}
+
+/// The one-cell torus of this packet with m width-one slabs.
+fn run_site(n: usize, kt: usize, m: usize) {
+    let c = constants(n + 30);
+    let t = build_transfer(&c, n, kt, true);
+    let dim = t.states.len();
+    let sd: Vec<Iv> = t.d.iter().map(|x| x.sqrt()).collect();
+    let mut y = zeros(dim);
+    let mut x1 = zeros(dim);
+    for i in 0..dim {
+        for j in 0..dim {
+            let w = if i == j { t.v[i][j].sub(Iv::one()) } else { t.v[i][j] };
+            y[i][j] = sd[i].mul(w).mul(sd[j]);
+            x1[i][j] = sd[i].mul(t.v[i][j]).mul(sd[j]);
+        }
+    }
+    // closed forms: c_m = 4 sum rho_p^m, c_{m+1} = 4 m sum rho_p^m (<chi_{p+1}^2, V> - mu)
+    let cl = closed_forms(&c, 28);
+    let mut lead = Iv::zero();
+    let mut next = Iv::zero();
+    for p in 1..=28 {
+        let mut rp = Iv::one();
+        for _ in 0..m {
+            rp = rp.mul(c.rho[p]);
+        }
+        lead = lead.add(Iv::exact(4.0).mul(rp));
+        next = next.add(Iv::exact(4.0 * m as f64).mul(rp).mul(cl.chi2v[p].sub(cl.mu)));
+    }
+    println!("one-cell torus, m = {}: closed forms c_m {}  c_(m+1) {}", m, show(lead), show(next));
+    let inp = MarkedInput {
+        delta: t.d.clone(),
+        e: t.e.clone(),
+        y,
+        x1,
+        tau: t.tau_n,
+        e_lo: 1,
+        e_hi: 2,
+        eps: t.eps_v,
+        dtr: t.d_trace,
+        v_sup: t.v_sup,
+        r_max: 4.0,
+    };
+    marked_analysis(&inp, m, m + 3);
+}
+
+// ------------------------------------------------------------------------------------------
 // Floating spectrum (exploratory)
 
 fn jacobi_eigenvalues(a: &mut Vec<Vec<f64>>) -> Vec<f64> {
@@ -1478,6 +1699,17 @@ fn main() {
             let n: usize = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(6);
             let k: usize = args.get(3).map(|s| s.parse().unwrap()).unwrap_or(30);
             run_spectrum(n, k);
+        }
+        "square" => {
+            let d: usize = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(12);
+            let m: usize = args.get(3).map(|s| s.parse().unwrap()).unwrap_or(2);
+            run_square(d, m);
+        }
+        "site" => {
+            let n: usize = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(6);
+            let k: usize = args.get(3).map(|s| s.parse().unwrap()).unwrap_or(30);
+            let m: usize = args.get(4).map(|s| s.parse().unwrap()).unwrap_or(3);
+            run_site(n, k, m);
         }
         "mc" => {
             let samples: u64 = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(10_000_000);
