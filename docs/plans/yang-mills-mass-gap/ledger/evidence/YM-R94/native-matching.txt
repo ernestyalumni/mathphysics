@@ -1,0 +1,5 @@
+SU2 one-link first and second Ward identities through order 24: pass
+active Z2 local torus: insert, retune, collar, total -0.12195121951219512 -0.22414041960230455 0.0006016956038974473 -0.3454899435106022
+averaged ordered-energy Wasserstein distance 0.1800232288037166
+physical area calibrator 5/4 on both tori; middle loops 8/57 8200/65537
+PASS
