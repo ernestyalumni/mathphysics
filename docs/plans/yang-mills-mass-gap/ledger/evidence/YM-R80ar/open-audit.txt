@@ -1,0 +1,54 @@
+YM-R80ar controls (primes 2^61-1, 10^18+3, 10^18-11 verified by deterministic Miller-Rabin)
+
+[1] open box cochain complexes: d(d)=0 and Betti numbers over Z/1000000007
+  sides [1, 2]: V=6 E=7 F=2 Q=E-V+1=2 betti=[1, 0, 0] (H_1=0: ker B = im D; b_2 = number of omitted 3-cells)
+  sides [1, 6]: V=14 E=19 F=6 Q=E-V+1=6 betti=[1, 0, 0] (H_1=0: ker B = im D; b_2 = number of omitted 3-cells)
+  sides [2, 2]: V=9 E=12 F=4 Q=E-V+1=4 betti=[1, 0, 0] (H_1=0: ker B = im D; b_2 = number of omitted 3-cells)
+  sides [1, 1, 1]: V=8 E=12 F=6 Q=E-V+1=5 betti=[1, 0, 1] (H_1=0: ker B = im D; b_2 = number of omitted 3-cells)
+  sides [2, 2, 2]: V=27 E=54 F=36 Q=E-V+1=28 betti=[1, 0, 8] (H_1=0: ker B = im D; b_2 = number of omitted 3-cells)
+  sides [4, 4, 4]: V=125 E=300 F=240 Q=E-V+1=176 betti=[1, 0, 64] (H_1=0: ker B = im D; b_2 = number of omitted 3-cells)
+  sides [2, 3, 4]: V=60 E=133 F=98 Q=E-V+1=74 betti=[1, 0, 24] (H_1=0: ker B = im D; b_2 = number of omitted 3-cells)
+
+[2] full Gaussian Hessian (chords + pinned temporal links, final color rotation) vs twisted oscillators
+  sides [1, 2]: transverse spectrum [3, 5]; det[D|C] = +-1; periods [1, 2, 3, 4] x 4 rotations x 3 primes agree
+  sides [2, 2]: transverse spectrum [2, 4, 4, 6]; det[D|C] = +-1; periods [1, 2, 3] x 4 rotations x 3 primes agree
+  sides [1, 1, 1]: transverse spectrum [4, 4, 4, 6, 6]; det[D|C] = +-1; periods [1, 2, 3] x 4 rotations x 3 primes agree
+  sides [1, 2, 2]: transverse spectrum [2, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 8, 8]; det[D|C] = +-1; periods [1, 2, 3] x 4 rotations x 3 primes agree
+  sides [2, 2, 2]: transverse spectrum [2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 7, 9, 9]; det[D|C] = +-1; periods [2, 3] x 4 rotations x 3 primes agree
+  180 modular determinant identities hold; every determinant is nonzero
+
+[3] curl Gram B^T B by Jacobi rotations vs tensor-mode formula (V-1 zeros + transverse modes)
+  sides [1, 2]: E=7 max|deviation|=1.8e-15; lowest positive mu=3.000000000000 multiplicity 1
+  sides [1, 3]: E=10 max|deviation|=3.1e-15; lowest positive mu=2.585786437627 multiplicity 1
+  sides [1, 6]: E=19 max|deviation|=1.9e-14; lowest positive mu=2.198062264195 multiplicity 1
+  sides [2, 2]: E=12 max|deviation|=8.9e-15; lowest positive mu=2.000000000000 multiplicity 1
+  sides [4, 4]: E=40 max|deviation|=5.2e-14; lowest positive mu=0.763932022500 multiplicity 1
+  sides [1, 1, 1]: E=12 max|deviation|=2.2e-14; lowest positive mu=4.000000000000 multiplicity 3; equals 8 sin^2(pi/(2(L+1))) = 4.000000000000
+  sides [1, 2, 2]: E=33 max|deviation|=8.0e-14; lowest positive mu=2.000000000000 multiplicity 1
+  sides [2, 2, 2]: E=54 max|deviation|=1.5e-13; lowest positive mu=2.000000000000 multiplicity 3; equals 8 sin^2(pi/(2(L+1))) = 2.000000000000
+  sides [3, 3, 3]: E=144 max|deviation|=5.2e-13; lowest positive mu=1.171572875254 multiplicity 3; equals 8 sin^2(pi/(2(L+1))) = 1.171572875254
+  sides [4, 4, 4]: E=300 max|deviation|=1.2e-12; lowest positive mu=0.763932022500 multiplicity 3; equals 8 sin^2(pi/(2(L+1))) = 0.763932022500
+  sides [2, 3, 4]: E=133 max|deviation|=3.3e-13; lowest positive mu=0.967752448877 multiplicity 1
+
+[4] color-singlet counts and Gaussian H_m by Weyl integration (256 and 512 nodes)
+  singlets in Sym^N of three degenerate color-vector modes, N=0..3: ["1.0000000000", "-0.0000000000", "6.0000000000", "1.0000000000"]
+  singlets in Sym^N of two color-vector modes, N=0..4: ["1.0000000000", "-0.0000000000", "3.0000000000", "0.0000000000", "6.0000000000"]
+  strip 1x2: W_2 Weyl = 1.003285609849021, closed form = 1.003285609849020
+  strip 1x2: W_3 Weyl = 1.000120549536813, closed form = 1.000120549536813
+  strip 1x2: W_4 Weyl = 1.000004665761765, closed form = 1.000004665761765
+  strip 1x2: limiting H_2 = 0.0065557823; W_2 - 1 = 0.0032856098; sqrt(W_2 - 1) = 0.05732024; a^2 = 0.0435607626
+  shared-link variants at m=2: two squares sharing the rung H_2 = 0.0065557823; sharing only a corner (mu=4,4, one color projection) H_2 = 0.0051993120; disjoint squares (two projections) H_2 = 0.0034662080
+  open-cube lower bound log(1+6 exp(-sqrt2 pi)) = 0.0681929760; 1/45 = 0.0222222222
+  limiting Gaussian H_m (columns: m, cube L=2m, cube L=2m-1, plate 2m x 2m, strip 1 x 2m, |quadrature change|):
+    m=2  20.12363746   6.04499613   0.63249935   0.0247753318   2.7e-15
+    m=3  12.36869210   5.22782675   0.32606936   0.0022701145   4.4e-15
+    m=4   7.28585056   3.51496954   0.19436948   0.0001891387   2.7e-15
+    m=5   4.87865598   2.57970512   0.14138399   0.0000152645   2.7e-15
+    m=6   3.74291114   2.13951896   0.11664466   0.0000012160   2.7e-15
+    m=7   3.14630052   1.91945419   0.10306812   0.0000000962   5.3e-15
+    m=8   2.79211446   1.79677836   0.09461191   0.0000000076   2.7e-15
+  fixed cube L=4, growing period (columns: m, H_m):
+    m= 2 2.0123637456e1
+    m= 4 9.1835995542e-2
+    m= 8 2.3553055930e-5
+    m=16 2.0772716880e-11

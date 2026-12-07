@@ -1,0 +1,11 @@
+[package]
+name = "ym-r80ar-evidence"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+algebraic-topology = { path = "../../../../../../Rust/algebraic-topology" }
+
+[profile.release]
+overflow-checks = true
