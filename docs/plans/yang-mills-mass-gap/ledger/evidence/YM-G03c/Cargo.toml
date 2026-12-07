@@ -1,0 +1,12 @@
+[package]
+name = "wilson-ward-response"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+lattice-gauge = { path = "../../../../../../Rust/lattice-gauge" }
+
+[[bin]]
+name = "ward-measures"
+path = "ward_measures.rs"
