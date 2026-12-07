@@ -1,0 +1,7 @@
+SU2 beta=1.25, area=6: Cov(O,O)=0.0006446595741, Cov(x,x)=0.0003230192856, Cov(O,x)=-0.0004563247858, Cov(O,O)/r^area=0.999191795
+SU2 beta=2.5, area=9: Cov(O,O)=0.002213429981, Cov(x,x)=0.0001547265415, Cov(O,x)=-0.0005852064471, Cov(O,O)/r^area=0.996529926
+SU2 beta=3.5, area=12: Cov(O,O)=0.003056886046, Cov(x,x)=6.411759066e-05, Cov(O,x)=-0.0004427156527, Cov(O,O)/r^area=0.994854313
+SU2 beta=3.5, area=36: Cov(O,O)=2.90107704e-08, Cov(x,x)=6.08635266e-10, Cov(O,x)=-4.2020207e-09, Cov(O,O)/r^area=0.999999942
+three-state beta=1 slow overlap lies between -1.735072379104 and -1.735072379104
+4D SU2 period 32, lag 16, beta 0.16: two-temporal-face covariance <= 4.115347268e-07
+closed Wilson cube 1024-scaled leading coefficients: +0.9999999975, +0.9999999958, -0.9999999967

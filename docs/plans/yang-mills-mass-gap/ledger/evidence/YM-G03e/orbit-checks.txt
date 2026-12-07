@@ -1,0 +1,4 @@
+proper color rotations 24, independent rotation pairs 576
+multicolor local observations -1456/1875, 298004/105625
+fourth derivative of the full formal log integral = covariance = -2599546571552/836748046875
+all mixed powers with one local derivative vanished at the registered orders
