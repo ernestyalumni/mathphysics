@@ -1,0 +1,2 @@
+weight=1/4, exp(gluing cost correction)=8837171466825361/5614465490322529, sign=positive
+weight=3/4, exp(gluing cost correction)=9591595158250218790681/10448924314033963358953, sign=negative
