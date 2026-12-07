@@ -75,7 +75,7 @@ $$
  \limsup_{\beta\to\infty}\frac{\max(h_\parallel,h_\perp)}{\beta}
  \le -\frac{1}{3L^4}<0 .
 $$
-In particular the full Hessian is strictly negative definite at all sufficiently large couplings on that box. The bound $1/(3L^4)$ and the threshold are volume-dependent. The argument leaves the intermediate-coupling sign of $h_\perp$ open. The uniform estimates in these notes concern $h_0$ and the ordinary one-link coboundary.
+In particular the full Hessian is strictly negative definite at all sufficiently large couplings on that box. The bound $1/(3L^4)$ and the threshold are volume-dependent. A separate full-orientation argument in `YM-G03d-full-orientation-sign.md` subsequently bounds both eigenvalues at every positive coupling. The uniform estimates in these notes concern $h_0$ and the ordinary one-link coboundary.
 
 ## Checks and scope
 

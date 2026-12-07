@@ -93,4 +93,4 @@ The displayed constants are $B\simeq66.22038$ and $b\simeq0.01889628$. The coeff
 
 ## Scope
 
-The lower and upper bounds concern the local source in the finite-volume Wilson functional. They do not identify the coefficient of $\beta$ along growing boxes. A continuum-field normalization, a renormalized source family, the other orientation eigenvalue, and decay of physical correlations require further arguments.
+The lower and upper bounds concern the local source in the finite-volume Wilson functional. They do not identify the coefficient of $\beta$ along growing boxes. The subsequent full-orientation paper extends this estimate to every original-frame direction. The source-scope note gives the resulting lattice-spacing-weighted example. A renormalized source family and decay of physical correlations require further arguments.
