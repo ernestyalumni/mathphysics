@@ -1,0 +1,3 @@
+# YM-G03c. Isotropic four-dimensional test of the external-source Ward Hessian
+
+Resolve the previously open finite isotropic four-dimensional question for deterministically inserted face sources with independent vertex frames. Use an ordinary link coboundary on a noncollapsed periodic space-time torus. Compute an exact coefficient of its source Hessian with the Wilson action and prove whether the direct zero-flux Ward identity can hold on an open bare interval. Recheck by a second representation and apply review C1–C5 to the original source-family note. Separate an exact obstruction from every approximate infrared estimate and from a common-tree-frame construction.
