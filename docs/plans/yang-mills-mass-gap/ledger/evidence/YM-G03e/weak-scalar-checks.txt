@@ -1,0 +1,6 @@
+displacement (1,1,1,1): mixed kernel -1.408791459583e-03, scalar coefficient/free limit 0.197967030
+displacement (2,2,2,2): mixed kernel -1.505077737094e-04, scalar coefficient/free limit 0.578438613
+displacement (4,4,4,4): mixed kernel -1.146522322868e-05, scalar coefficient/free limit 0.859299201
+displacement (8,8,8,8): mixed kernel -7.581658497815e-07, scalar coefficient/free limit 0.961939549
+displacement (16,16,16,16): mixed kernel -4.807874620720e-08, scalar coefficient/free limit 0.990297257
+displacement (32,32,32,32): mixed kernel -3.015924234309e-09, scalar coefficient/free limit 0.997562530
