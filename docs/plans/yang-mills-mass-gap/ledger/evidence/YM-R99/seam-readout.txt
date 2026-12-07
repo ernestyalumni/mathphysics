@@ -1,0 +1,3 @@
+fixed exterior 1 measured local TV 0.008154438143152587 reweighted contrast 162/83521
+fixed exterior 3 measured local TV 0.14119510788922185 reweighted contrast 162/83521
+PASS
