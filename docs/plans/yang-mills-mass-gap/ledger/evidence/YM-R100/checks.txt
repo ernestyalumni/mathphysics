@@ -1,0 +1,8 @@
+13,824 shared-link samples; scalar and adjoint squared norms 1/4 3/4
+diagonal pieces: repeated 1/60 adjacent -1/21 disjoint -1/24
+vacuum-subtracted onsite -11/840 nearest hopping -1/168
+uniform band's dimensionless quadratic shift -71/840
+L=5, 375 plaquettes, 70125 distinct pair signatures, row degree 12
+two largest adjacency eigenvalues 10.069037729787953 11.999999999999991
+L=6, 648 plaquettes, 209628 distinct pair signatures, row degree 12
+two largest adjacency eigenvalues 10.623475382979809 12.0
