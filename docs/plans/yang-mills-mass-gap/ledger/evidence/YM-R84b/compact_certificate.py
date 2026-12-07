@@ -103,6 +103,12 @@ def main():
     L = 10
     counts = nonbacktracking_counts(L, 12)
     assert counts == count_by_tails(L, 12)
+    # A length <=12 lift cannot wind in the 29-cube. Differences count the
+    # 10-cube returns with nonzero winding, independently via the tail recursion.
+    unwrapped = count_by_tails(29, 12)
+    winding = [counts[k]-unwrapped[k] for k in (9,11)]
+    assert winding == [6,1296]
+    print('nonzero winding returns per site at lengths 10 and 12', winding)
     assert counts[:6] == [0,0,0,24,0,264]
     print('closed nonbacktracking returns per site for lengths 1..12', counts)
     a = cubic(F(13,100), F(55,1000), L, counts)

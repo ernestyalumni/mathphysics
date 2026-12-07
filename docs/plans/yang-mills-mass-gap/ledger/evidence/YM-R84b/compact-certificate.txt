@@ -1,3 +1,4 @@
+nonzero winding returns per site at lengths 10 and 12 [6, 1296]
 closed nonbacktracking returns per site for lengths 1..12 [0, 0, 0, 24, 0, 264, 0, 4584, 0, 88566, 0, 1752096]
 cubic beta 13/100 z 11/200 connected 0.11713839718149743 u1 upper 0.12427501541733721
 beta 0.13 period-4 certificate margin 0.001086419946577098
