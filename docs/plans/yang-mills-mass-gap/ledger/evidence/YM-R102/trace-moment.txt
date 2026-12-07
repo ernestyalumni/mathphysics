@@ -1,0 +1,5 @@
+null orbit: 10 symmetric coefficients, constraint rank 9, kernel k tensor k, trace 0
+timelike orbit: three exact boosts retain conservation, metric trace 1 and a00=-|p|^2/(3s)
+generalized free control: infrared coefficient pi/45, ultraviolet coefficient 384 pi A
+radial integral=2/15; shell coefficient=4/15; time moments=32,192 (units of pi/s^2)
+spectral bound coefficient=18 sqrt(5)/35; free scalar C,F coefficients=6,48 (units of pi^-4)
