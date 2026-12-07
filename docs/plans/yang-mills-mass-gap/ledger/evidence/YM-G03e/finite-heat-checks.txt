@@ -1,0 +1,7 @@
+beta=0.6, D=4: Gauss nodes=8, compressed=3, largest multiplier errors 1.497e-109, 1.497e-109; min weight 0.2052
+beta=0.6, D=5: Gauss nodes=12, compressed=4, largest multiplier errors 2.363e-107, 2.363e-107; min weight 0.1619
+beta=2.5, D=4: Gauss nodes=8, compressed=3, largest multiplier errors 2.528e-109, 2.528e-109; min weight 0.0616
+beta=2.5, D=5: Gauss nodes=12, compressed=4, largest multiplier errors 1.038e-108, 1.038e-108; min weight 0.08395
+beta=7, D=4: Gauss nodes=8, compressed=3, largest multiplier errors 1.690e-108, 1.690e-108; min weight 0.05867
+beta=7, D=5: Gauss nodes=12, compressed=4, largest multiplier errors 3.105e-106, 3.105e-106; min weight 0.002467
+conditional spin tails and 8th moments checked on all 199 nontrivial dimensions through 200
