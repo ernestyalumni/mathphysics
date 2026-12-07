@@ -1,0 +1,6 @@
+noncommuting latitude product; dimension 2 mean 2016/138125
+noncommuting latitude product; dimension 3 mean 1500037/330205078125
+noncommuting latitude product; dimension 4 mean -166151428128/227960205078125
+four-link SU2 projected score upper at b=1 0.16707795381776147
+two character bounds on all 1,989 rational samples: pass
+PASS
