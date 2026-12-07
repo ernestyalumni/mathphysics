@@ -271,6 +271,47 @@ theorem midpoint_convex (R : Run G) (N q d : ℕ) (t : ℝ) (ht : 0 ≤ t) (v : 
   (log_convex R N q d t ht v C s f τ (τ + k • step C.pos + k • step C.pos) (k • step C.pos)
     (by rw [flip_axis]; abel) h₁ h₂).2.2.2
 
+/-! Two volumes at their own selected tunings in one statement. -/
+
+/-- The connected smear of the common bare field on the torus of `(N,q)` in the Wilson law at
+coupling `t`. At `t = R.family.beta N q` this is the expression of `bareSmear`. -/
+def bareAt (R : Run G) (N q : ℕ) (t : ℝ) (y : R.family.label 4)
+    (test : Site (R.family.side N q) → Site (R.family.side N q) → ℂ) : ℂ :=
+  ∑ i, ∑ j, test i j * moment t (fun U =>
+    (initial (R.family.localSection 4) R.family.path N q y i U -
+        moment t (initial (R.family.localSection 4) R.family.path N q y i)) *
+      (initial (R.family.localSection 4) R.family.path N q y j U -
+        moment t (initial (R.family.localSection 4) R.family.path N q y j)))
+
+/-- At the selected tuning of the row, `bareAt` is the expression of `bareSmear` (R69b), whose
+Wilson means are `omega N q`. -/
+theorem bareAt_selected (R : Run G) (N q : ℕ) (y : R.family.label 4)
+    (test : Site (R.family.side N q) → Site (R.family.side N q) → ℂ) :
+    bareAt R N q (R.tuning.beta q N) y test =
+      let f := initial (R.family.localSection 4) R.family.path N q y
+      ∑ i, ∑ j, test i j * R.family.omega N q (fun U =>
+        (f i U - R.family.omega N q (f i)) * (f j U - R.family.omega N q (f j))) := by
+  rw [← family_beta]
+  rfl
+
+/-- The division-free cross product of the two actual rows, each at its own selected tuning,
+splits into a same-coupling two-torus term `V` and a same-torus two-coupling term `W`. -/
+theorem split (R : Run G) (N p q : ℕ) (y : R.family.label 4)
+    (hp gp : Site (R.family.side N p) → Site (R.family.side N p) → ℂ)
+    (hq gq : Site (R.family.side N q) → Site (R.family.side N q) → ℂ) :
+    let bp := R.tuning.beta p N
+    let bq := R.tuning.beta q N
+    let Δ := bareAt R N p bp y hp * bareAt R N q bq y gq -
+      bareAt R N q bq y hq * bareAt R N p bp y gp
+    let V := bareAt R N p bp y hp * bareAt R N q bp y gq -
+      bareAt R N q bp y hq * bareAt R N p bp y gp
+    let W := bareAt R N q bp y hq * bareAt R N q bq y gq -
+      bareAt R N q bq y hq * bareAt R N q bp y gq
+    bareAt R N q bp y gq * Δ = bareAt R N q bq y gq * V + bareAt R N p bp y gp * W := by
+  intro bp bq Δ V W
+  simp only [Δ, V, W]
+  ring
+
 end YM.R77
 
 #print axioms YM.R77.family_beta
@@ -288,3 +329,5 @@ end YM.R77
 #print axioms YM.R77.log_convex
 #print axioms YM.R77.flip_axis
 #print axioms YM.R77.midpoint_convex
+#print axioms YM.R77.bareAt_selected
+#print axioms YM.R77.split

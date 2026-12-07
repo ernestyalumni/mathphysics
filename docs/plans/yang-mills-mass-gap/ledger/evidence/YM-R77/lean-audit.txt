@@ -1,5 +1,5 @@
 # bash check.sh PACKAGES REPLAY_LIB ActionReflection  (offline ym-lean:4.32.0, 1 CPU, about 10 s wall)
-# ActionReflection.lean SHA-256 c1ad7ccc650493e16600bb1da6061ef657dd59d0dc1387cd36e0c10daec42ce6
+# ActionReflection.lean SHA-256 09236c855a50254ad68daf61b27a9bd1aadda7777e3b3aa6e4320423694e15bc
 Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 === ActionReflection
 'YM.R77.family_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,3 +17,5 @@ Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c
 'YM.R77.log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YM.R77.flip_axis' depends on axioms: [propext, Quot.sound]
 'YM.R77.midpoint_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.bareAt_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.R77.split' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,40 +16,28 @@ action cylinder at site \(x\), and \(D_\rho(t;h)\) the connected smear of \(\iot
 
 ## Result
 
-1. **Tuning input.** The Wilson coupling of every row of period \(p\) is the retained root:
-   `R.family.beta N p = R.tuning.beta p N`, and it is positive. Its value is fixed only by choice;
-   the source relates two periods only through period-independent bounds. No kernel-checked
-   statement contains the Wilson laws of two volumes. **kernel-checked** (`YM.R77.family_beta`,
-   `YM.R77.family_beta_pos`); **source-claims** for the absence of a cross-period relation.
-2. **Objects.** The action token is \(\langle 4,y\rangle\), \(y=F.\mathrm{coords}(\texttt{Trace.square4}\ G)\);
-   the common smear normalization is the native \(a_N^{8}\,t(\mathrm{place}\,x,\mathrm{place}\,x')\)
-   of `Extraction.Order.smears`; there is no native separation parameter, and a separation is the
+1. The tuning input is accessible only as chosen terms: every row's Wilson coupling is the retained
+   root, `R.family.beta N p = R.tuning.beta p N > 0`, and the source relates two periods only by
+   period-independent bounds. **kernel-checked** (`family_beta`, `family_beta_pos`); **source-claims**.
+2. Token \(\langle4,y\rangle\), \(y=F.\mathrm{coords}(\texttt{Trace.square4}\ G)\); smear normalization
+   \(a_N^8\,t(\mathrm{place}\,x,\mathrm{place}\,x')\) of `Extraction.Order.smears`; a separation is the
    support of the test. **source-claims**.
-3. **Volume and tuning terms.** With \(\Delta=D_p(b_p;h)D_q(b_q;g)-D_q(b_q;h)D_p(b_p;g)\),
-   \(V\) the same-coupling two-torus cross product and \(W\) the same-torus two-coupling cross product,
-   \(D_q(b_p;g)\,\Delta=D_q(b_q;g)\,V+D_p(b_p;g)\,W\) identically. All three are homogeneous of degree
-   four in the insertion scale \(s\), so \(s\) never enters a normalized comparison; only \(W\) carries
-   the tuning, through the signed three-point coupling response. **conjectured** (algebra and the
-   finite-volume susceptibility formula, on paper).
-4. **Genuine inequality (no gap assumed).** On every actual row, at its selected coupling and at
-   every nonnegative coupling, centered smears of the bare action placed in the open half of any
-   native cut have nonnegative reflected correlations, satisfy the Cauchy–Schwarz inequality, and
-   the reflected correlation \(H(\tau)\) of a smear translated by \(\tau\) along the cut axis satisfies
-   \(\|H(\tau+\sigma)\|^2\le H(\tau)H(\tau+2\sigma)\). **kernel-checked** (`YM.R77.bare_action_gram`,
-   `YM.R77.row_gram`, `YM.R77.log_convex`, `YM.R77.midpoint_convex`). Consequently a far reflected
-   reference is bounded below by a nearer one times a power of the one-step shape. **conjectured**
-   (one line of algebra from the kernel-checked statement).
-5. **Ratio inference.** \(|r_p-r_q|=|\Delta|/|D_p(g)D_q(g)|\). An absolute bound on \(\Delta\) never
-   yields a ratio bound: the affine insertion freedom and an exact two-dimensional family with
-   identical normalized shapes but arbitrary absolute normalizations and different tunings are
-   countermodels. A ratio bound does follow from a bound on \(\Delta\) relative to near reflected
-   references together with a lower bound on the one-step reflected shape in each row.
-   **conjectured** (paper proofs; exact formulas).
-6. **First unproved estimate.** A cutoff-uniform, dyadically summable bound on the same-torus
-   tuning term \(W\) relative to its two reference correlations, that is, on the change of the
-   larger box's normalized shape between the two selected couplings. The source supplies no
-   decaying bound on \(|b_p-b_q|\), and no a priori bound on the normalized three-point response.
-   GAP. **inconclusive**.
+3. After removing \(s\), \(D_q(b_p;g)\,\Delta=D_q(b_q;g)\,V+D_p(b_p;g)\,W\) on the actual rows at their own
+   tunings: \(V\) (two tori, one coupling) is the volume term, \(W\) (one torus, two couplings) the
+   tuning term. **kernel-checked** (`split`). \(W\) is the integrated signed three-point coupling
+   response. **conjectured**.
+4. Genuine inequality, no gap assumed: on every actual row and at every coupling \(t\ge0\), reflected
+   correlations of centered bare action smears are nonnegative, obey Cauchy–Schwarz, and are
+   logarithmically convex in the separation, \(\|H(\tau+\sigma)\|^2\le H(\tau)H(\tau+2\sigma)\).
+   **kernel-checked** (`row_gram`, `bare_action_gram`, `log_convex`, `midpoint_convex`). Hence a far
+   reflected reference is at least a near one times a power of the one-step shape. **conjectured**.
+5. An absolute bound on \(\Delta\) never gives a ratio bound (affine freedom; an exact two-dimensional
+   family with identical shapes, arbitrary normalizations and different tunings; a three-dimensional
+   \(\mathbb Z_2\) control with \(|\Delta|=1.2\cdot10^{-13}\) and a 26% log-shape difference). A bound relative
+   to near references plus a one-step shape lower bound does. **conjectured**; **reproduced** (controls).
+6. First unproved estimate: a cutoff-uniform, dyadically summable bound on \(W\) relative to its two
+   references. The source has no decaying bound on \(|b_p-b_q|\), and the shape moves with the coupling
+   at an order-one rate. GAP. **inconclusive**.
 
 ## Labels
 
@@ -57,9 +45,9 @@ action cylinder at site \(x\), and \(D_\rho(t;h)\) the connected smear of \(\iot
 |---|---|---|
 | 1 | kernel-checked; source-claims | §1, §7 |
 | 2 | source-claims | §2 |
-| 3 | conjectured | §3 |
+| 3 | kernel-checked (the identity); conjectured (integral form of \(W\), heuristic size) | §3, §7 |
 | 4 | kernel-checked (displayed statements); conjectured (consequence) | §4, §7 |
-| 5 | conjectured; the two-dimensional formulas are elementary and written out | §5 |
+| 5 | conjectured (paper arguments); reproduced (controls, two methods in two dimensions) | §5 |
 | 6 | inconclusive (GAP) | §6 |
 
 ## Evidence
@@ -148,7 +136,11 @@ so \(\Delta^{\mathrm{nat}}=(\gamma_{N,p}\gamma_{N,q})^{-2}\Delta\). The vanishin
 normalized difference \(r_p-r_q=\Delta/(D_p(b_p;g)D_q(b_q;g))\), \(r_\rho=D_\rho(h)/D_\rho(g)\), are the same
 in every prescription; the size of \(\Delta\) is not. The insertion term of the absolute comparison
 (the change of terminal matrices) is absent from the shape: both rows use one bare field, and the
-period-dependent scalars \(\gamma\) cancel from each ratio.
+period-dependent scalars \(\gamma\) cancel from each ratio. For the absolute native rows the factor
+\((\gamma_{N,q}/\gamma_{N,p})^2\) remains. By `forward_scalar`, \(\gamma_{N,\rho}\) is the action coefficient
+of the terminal map of \(\rho\), which is R-20's coefficient; R-20's note (YM-R75, not on this branch;
+commit on the tracker) bounds the difference of the logarithms of the two scalars only by a quantity
+of order \(10^{-15}(N-R.t(4))\), which grows with \(N\). The shape does not need that comparison.
 
 **Exact split.** Put
 \[
@@ -162,6 +154,11 @@ Expanding both sides gives the polynomial identity
 D_q(b_p;g)\,\Delta=D_q(b_q;g)\,V+D_p(b_p;g)\,W ,
 \]
 equivalently \(r_p-r_q=[r_p-r_q(b_p)]+[r_q(b_p)-r_q(b_q)]\) wherever the three references are nonzero.
+`YM.R77.split` states it for `bareAt R N ρ t y`, the connected bare smear at coupling \(t\), with
+\(b_\rho\) literally `R.tuning.beta ρ N`; `YM.R77.bareAt_selected` shows that at the row's own tuning
+`bareAt` is the expression of `bareSmear` in R69b. This is, as far as found, the first kernel-checked
+statement in which the Wilson laws of two volumes at their own selected tunings occur together; its
+content is algebraic.
 The multiplier \(D_q(b_p;g)\) is the reference correlation of the larger torus at the smaller torus's
 tuning. By §4 it is nonnegative for a reflected reference, since \(b_p>0\). The finite Wilson law
 exists at every real coupling (`Wilson/Law.lean:58–99`), so every term is defined; no theory of the
@@ -263,6 +260,34 @@ correlation is exponentially small in the area, and the theories differ (\(\lang
 when \(s_p\neq s_q\)). The rows satisfy §4 (positivity; log-convexity holds with equality). So exact
 agreement of normalized shapes across volumes reconstructs neither the absolute field normalization
 nor the tuning. The analogous exchangeability holds in R69b's layered four-dimensional control.
+Control [A] enumerates all \(2^{18}\) link configurations of the \(3\times3\) torus at
+\(\beta=0.3,0.7,1.2\): the 72 ordered pairs of distinct plaquettes have one connected correlation
+(relative spread at most \(1.4\cdot10^{-12}\)), equal to \(c_9(\tanh\beta)\) to relative accuracy
+\(1.5\cdot10^{-9}\), and \(\langle\eta_f\rangle\) agrees with the formula to \(3\cdot10^{-12}\).
+
+**Countermodel 3 (different shapes, small references; finite control [B]).** Three-dimensional
+\(\mathbb Z_2\) Wilson theory with weight \(\exp(\beta\sum_P\eta_P)\) on periodic \(L_x\times L_y\times T\),
+computed exactly from the temporal-gauge transfer matrix restricted to gauge-invariant states (32
+states for \(2\times2\), 512 for \(2\times4\)) and diagonalized by Jacobi rotations (relative residual at
+most \(5\cdot10^{-13}\)). The observable is one spatial plaquette, the separations are \(s_g=2\),
+\(s_h=4\) time steps, and the rows are \(p=2\times2\times12\) and \(q=2\times4\times24\) (two of the three
+periods doubled). Results (`ledger/evidence/YM-R77/control/control.txt`):
+
+- In all six rows \(G(s)>0\) for \(0<s<T\) and \(\min_s[G(s-1)G(s+1)-G(s)^2]/G(s)^2\ge1.0\cdot10^{-5}\):
+  positivity and logarithmic convexity, as `log_convex` asserts for the actual rows.
+- \(b_p=0.70,\ b_q=0.72\): \(r_p=0.1422\), \(r_q(b_p)=0.0956\), \(r_q(b_q)=0.1085\); volume part
+  \(+4.66\cdot10^{-2}\), tuning part \(-1.29\cdot10^{-2}\); the split identity holds to \(7\cdot10^{-16}\).
+- \(b_p=0.30,\ b_q=0.31\): references \(D_p(g)=6.3\cdot10^{-5}\), \(D_q(g)=6.7\cdot10^{-5}\);
+  \(|\Delta|=1.2\cdot10^{-13}\), while \(|\log r_p-\log r_q|=0.262\). An absolute bound on the cleared
+  product as small as \(10^{-13}\) is thus compatible with an order-one relative difference of shapes.
+- On the larger torus \(\partial_\beta\log r_q=6.36\) at \(\beta=0.71\) and \(27.0\) at \(\beta=0.305\)
+  (central differences, step \(10^{-4}\)): a coupling offset of \(0.02\) moves the logarithmic shape
+  by about \(0.13\) in the first case. The shape detects the tuning at first order.
+- Replacing the observable by \(3\eta+5\) multiplies \(\Delta\) by \(81.000000000\) and changes the shapes
+  by \(10^{-13}\) (homogeneity of degree four; the constant is removed by centering).
+
+The control uses tiny tori, so its volume terms are large; it demonstrates the logic, not the size
+of any term in four dimensions.
 
 **When a ratio bound is legitimate.** Suppose, for reflected tests, a normalized bound
 \(|\Delta|\le\varepsilon\,H_p(\tau_0)H_q(\tau_0)\) relative to a near reference \(\tau_0\) (a scale-free statement),
@@ -283,14 +308,18 @@ half, and the larger torus:
 \qquad \sum_k e_k<\infty .
 \]
 Equivalently, the normalized shape of the larger torus changes by a summable amount between the two
-selected couplings. Available bounds fail quantitatively: the source gives \(|b_p-b_q|\le N/32\)
-(on this branch), and the only a priori bound on the logarithmic coupling derivative of a moment is
-the oscillation of the Wilson energy, of order \(6(P_qd_N)^4\) times the maximal plaquette price
-(`Wilson/Law.lean:29`). For a reflected correlation even this fails, since the integrand
-\(X\,\Theta\bar X\) has no pointwise sign. By the heuristic of §3 the coefficient of \(|b_p-b_q|\) is
-of order one, so the estimate requires the selected tunings themselves to differ summably; this is
-the tuning comparison of R69b, not a consequence of removing the normalization. GAP. The next
-estimates are the normalized same-coupling volume term \(V\) and the one-step shape lower bound of §5.
+selected couplings. Available bounds fail quantitatively. The source gives \(|b_p-b_q|\le N/32\)
+(`notes/YM-R69b-selected-tuning.md`). For the response, the only a priori bounds are absolute:
+\(|K_q(t;h)|\le4\|X\|_\infty\|Y\|_\infty\operatorname{osc}(S_q)\) for the two smeared fields \(X,Y\), with
+\(\operatorname{osc}(S_q)\) of order \(6(P_qd_N)^4\) times the maximal plaquette price (`Wilson/Law.lean:29`);
+this grows like \(d_N^4\) and carries the insertion scale through sup norms. The logarithmic coupling
+derivative of a moment of a pointwise nonnegative function is bounded by \(\operatorname{osc}(S_q)\), but a
+connected reflected correlation is not such a moment (\(X\,\Theta\bar X\) has no pointwise sign), so
+even that volume-extensive relative bound is unavailable; a relative bound needs a lower bound on the
+reference. By the heuristic of §3 and by control [B] the coefficient of \(|b_p-b_q|\) is of order
+one, so the estimate requires the selected tunings themselves to differ summably; this is the tuning
+comparison of R69b, not a consequence of removing the normalization. GAP. The next estimates are the
+normalized same-coupling volume term \(V\) and the one-step shape lower bound of §5.
 
 ### 7. Replay
 
@@ -305,18 +334,33 @@ of the pinned build and `REPLAY_LIB` the `lib` directory of the private YM-O10 r
 bash check.sh PACKAGES REPLAY_LIB ActionReflection
 ```
 
-Output (offline `ym-lean:4.32.0`, one CPU, about 10 s): no errors, no warnings, and fifteen axiom
+Output (offline `ym-lean:4.32.0`, one CPU, about 10 s): no errors, no warnings, and seventeen axiom
 reports, each `[propext, Classical.choice, Quot.sound]` (`flip_axis`: `[propext, Quot.sound]`),
 recorded in `ledger/evidence/YM-R77/lean-audit.txt` with the file's SHA-256.
+
+The finite controls are a dependency-free Rust crate. From
+`docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R77/control`, with a private target directory:
+
+```sh
+./run.sh <private target directory>   # cargo build --offline --release; runs; writes control.txt
+```
+
+Output `control.txt`, 33 lines; wall time 4.6 min on one core (the 512-state Jacobi
+diagonalizations dominate). Decisive lines are quoted in §5.
 
 ## Not done / not checked
 
 - No estimate of \(V\), \(W\) or the one-step shape on the actual rows; no value of any actual row.
 - The derivative formula \(\partial_tD=-K\) and the integral form of \(W\) are not kernel-checked.
 - The geometric statement that a test of physical separation \(\ell\) is realized by native cuts and
-  translations at every cutoff (parity of \(d_N\ell\)) is described, not formalized.
-- The order-one coefficient of the tuning response is a heuristic from asymptotic scaling.
-- Countermodel 2 uses \(\mathbb Z_2\) in two dimensions, not a simple compact Lie group in four.
+  translations at every cutoff (parity of \(d_N\ell\)) is described, not formalized. The Lean
+  statements use translations by `k • step C.pos` on the lattice; their physical reading is in §2.
+- The order-one coefficient of the tuning response is a heuristic from asymptotic scaling in four
+  dimensions; the controls show it only in three-dimensional \(\mathbb Z_2\) on tiny tori.
+- Countermodels 2 and 3 use \(\mathbb Z_2\) in two and three dimensions, not a simple compact Lie group
+  in four; the three-dimensional observable is one spatial plaquette, not the full action density.
+- The kernel-checked inequalities concern reflected test pairs; general separated pairs that are not
+  mirror images have no sign or convexity statement.
 
 ## Questions for the strategist
 
@@ -326,6 +370,10 @@ recorded in `ledger/evidence/YM-R77/lean-audit.txt` with the file's SHA-256.
 
 ## Resume here
 
-Done: accessibility, objects, the exact split, the kernel-checked reflection inequalities, the ratio
-analysis and the exact two-dimensional countermodel. In progress: a finite three-dimensional
-transfer-matrix control with nontrivial shapes.
+Done: accessibility, objects, the exact split (kernel-checked), the kernel-checked reflection
+inequalities, the ratio analysis, the exact two-dimensional countermodel and the three-dimensional
+control. Next concrete step: on one torus, bound the normalized two-coupling cross product \(W\) for
+reflected tests; a first attempt would kernel-check \(\partial_tD=-K\) from `Wilson/Law.lean:110`
+(`moment_formula`) by dominated differentiation, and then look for a relative bound on
+\(K/D\) for reflected references using the reflection-positive structure of the energy split
+\(S=S_++\Theta S_++S_0\).
