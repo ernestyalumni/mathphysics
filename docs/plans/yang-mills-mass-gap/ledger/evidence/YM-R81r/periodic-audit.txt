@@ -1,0 +1,40 @@
+part1 shape=(3,3,3,2) V=54 links=216 tree_edges=53 chords=163 seam_chords_per_axis=[18,18,18,27] commutator_faces_per_plane(01,02,03,12,13,23)=[6,6,9,6,9,9] nontrivial_faces=45 max_angle_error=5.55e-17
+part1 shape=(3,3,3,3) V=81 links=324 tree_edges=80 chords=244 seam_chords_per_axis=[27,27,27,27] commutator_faces_per_plane(01,02,03,12,13,23)=[9,9,9,9,9,9] nontrivial_faces=54 max_angle_error=5.55e-17
+part1 shape=(3,3,3,4) V=108 links=432 tree_edges=107 chords=325 seam_chords_per_axis=[36,36,36,27] commutator_faces_per_plane(01,02,03,12,13,23)=[12,12,9,12,9,9] nontrivial_faces=63 max_angle_error=2.08e-17
+part1 shape=(4,4,4,2) V=128 links=512 tree_edges=127 chords=385 seam_chords_per_axis=[32,32,32,64] commutator_faces_per_plane(01,02,03,12,13,23)=[8,8,16,8,16,16] nontrivial_faces=72 max_angle_error=2.43e-17
+part2 shape=(3,3,3,2) random probes=576 S/D in [0.0535, 4.4472] (minimum at near-central(1e-2) eps=1e0 mode=1)
+part2 shape=(3,3,3,2) minimum S/D by scale: eps=1e0: all 0.0535, central kinds 0.0535; eps=1e-1: all 0.1105, central kinds 0.1105; eps=1e-3: all 0.1087, central kinds 0.1129; eps=1e-6: all 0.1024, central kinds 0.1315
+part2 shape=(3,3,3,2) hill-climb start=central eps=1e-3: minimum S/D=1.1202 maximum S/D=4.7381
+part2 shape=(3,3,3,2) hill-climb start=near-central(1e-5) eps=1e-3: minimum S/D=0.8160 maximum S/D=4.5034
+part2 shape=(3,3,3,2) hill-climb start=commuting eps=1e-2: minimum S/D=0.5449 maximum S/D=4.5944
+part2 shape=(3,3,3,2) hill-climb start=generic eps=1e-1: minimum S/D=1.2978 maximum S/D=3.8655
+part2 shape=(3,3,3,3) random probes=576 S/D in [0.0489, 4.5050] (minimum at commuting eps=1e0 mode=1)
+part2 shape=(3,3,3,3) minimum S/D by scale: eps=1e0: all 0.0489, central kinds 0.0498; eps=1e-1: all 0.0788, central kinds 0.0788; eps=1e-3: all 0.0760, central kinds 0.1004; eps=1e-6: all 0.0819, central kinds 0.0819
+part2 shape=(3,3,3,3) hill-climb start=central eps=1e-3: minimum S/D=1.5804 maximum S/D=3.9882
+part2 shape=(3,3,3,3) hill-climb start=near-central(1e-5) eps=1e-3: minimum S/D=1.6013 maximum S/D=3.9882
+part2 shape=(3,3,3,3) hill-climb start=commuting eps=1e-2: minimum S/D=1.6224 maximum S/D=4.1623
+part2 shape=(3,3,3,3) hill-climb start=generic eps=1e-1: minimum S/D=2.1294 maximum S/D=4.2262
+part2 shape=(3,3,3,4) random probes=576 S/D in [0.0325, 5.9339] (minimum at near-central(1e-2) eps=1e0 mode=1)
+part2 shape=(3,3,3,4) minimum S/D by scale: eps=1e0: all 0.0325, central kinds 0.0325; eps=1e-1: all 0.0609, central kinds 0.0609; eps=1e-3: all 0.0605, central kinds 0.0727; eps=1e-6: all 0.0653, central kinds 0.0681
+part2 shape=(3,3,3,4) hill-climb start=central eps=1e-3: minimum S/D=1.8367 maximum S/D=3.9050
+part2 shape=(3,3,3,4) hill-climb start=near-central(1e-5) eps=1e-3: minimum S/D=1.1584 maximum S/D=3.7436
+part2 shape=(3,3,3,4) hill-climb start=commuting eps=1e-2: minimum S/D=1.6301 maximum S/D=3.9996
+part2 shape=(3,3,3,4) hill-climb start=generic eps=1e-1: minimum S/D=2.2766 maximum S/D=3.7566
+part2 shape=(4,4,4,2) random probes=576 S/D in [0.0247, 7.1995] (minimum at near-central(1e-2) eps=1e0 mode=1)
+part2 shape=(4,4,4,2) minimum S/D by scale: eps=1e0: all 0.0247, central kinds 0.0247; eps=1e-1: all 0.0522, central kinds 0.0601; eps=1e-3: all 0.0526, central kinds 0.0652; eps=1e-6: all 0.0478, central kinds 0.0493
+part2 shape=(4,4,4,2) hill-climb start=central eps=1e-3: minimum S/D=2.0350 maximum S/D=3.9424
+part2 shape=(4,4,4,2) hill-climb start=near-central(1e-5) eps=1e-3: minimum S/D=1.9047 maximum S/D=3.8549
+part2 shape=(4,4,4,2) hill-climb start=commuting eps=1e-2: minimum S/D=2.0315 maximum S/D=4.1396
+part2 shape=(4,4,4,2) hill-climb start=generic eps=1e-1: minimum S/D=2.3804 maximum S/D=4.1164
+part3 control delta=0.5: plain A/delta^6=0.48036 +- 0.00107, importance A/delta^6=0.48390 +- 0.00248
+part3 control delta=0.3: plain A/delta^6=0.64303 +- 0.00556, importance A/delta^6=0.64928 +- 0.00340
+part3 delta=1e-2: A/delta^6=1.41017 +- 0.00459  A/delta^6-(2/pi^2)log(1/delta)=0.47697
+part3 delta=1e-3: A/delta^6=1.87899 +- 0.00541  A/delta^6-(2/pi^2)log(1/delta)=0.47918 slope_vs_log(1/delta)=0.2036 +- 0.0031
+part3 delta=1e-4: A/delta^6=2.35819 +- 0.00623  A/delta^6-(2/pi^2)log(1/delta)=0.49179 slope_vs_log(1/delta)=0.2081 +- 0.0036
+part3 delta=1e-5: A/delta^6=2.81159 +- 0.00697  A/delta^6-(2/pi^2)log(1/delta)=0.47859 slope_vs_log(1/delta)=0.1969 +- 0.0041
+part3 delta=1e-6: A/delta^6=3.29458 +- 0.00775  A/delta^6-(2/pi^2)log(1/delta)=0.49497 slope_vs_log(1/delta)=0.2098 +- 0.0045
+part3 delta=1e-7: A/delta^6=3.74326 +- 0.00849  A/delta^6-(2/pi^2)log(1/delta)=0.47705 slope_vs_log(1/delta)=0.1949 +- 0.0050
+part3 delta=1e-8: A/delta^6=4.22069 +- 0.00922  A/delta^6-(2/pi^2)log(1/delta)=0.48788 slope_vs_log(1/delta)=0.2073 +- 0.0054
+part3 delta=1e-9: A/delta^6=4.68494 +- 0.00995  A/delta^6-(2/pi^2)log(1/delta)=0.48553 slope_vs_log(1/delta)=0.2016 +- 0.0059
+part3 delta=1e-10: A/delta^6=5.16871 +- 0.01075  A/delta^6-(2/pi^2)log(1/delta)=0.50269 slope_vs_log(1/delta)=0.2101 +- 0.0064
+part3 predicted log coefficient 2/pi^2=0.20264
