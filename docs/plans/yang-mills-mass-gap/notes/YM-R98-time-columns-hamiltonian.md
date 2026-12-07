@@ -4,7 +4,7 @@
 
 There is a spatial-volume-uniform estimate for compact SU(2) at **arbitrarily large temporal coupling** if the spatial plaquette coupling is small enough. Write ℓ=⌈6(1+βₜ)⌉. For 0≤βₛℓ≤1/64 the full physical Wilson transfer on a periodic spatial cube of side L≥4 has every nonleading eigenvalue at most 2^(−1/ℓ) times its leading eigenvalue. The sector projection is included.
 
-Consequently the actual continuous-time Hamiltonian on that spatial lattice, with unit-sphere electric Laplacian coefficient 1/(2B) and spatial magnetic coefficient b, has E₁−E₀≥log(2)/(6B) whenever b≥0, B>0 and bB<1/384. This bound holds uniformly in L. A partition-function comparison also controls the sum over all states at large physical time. These statements keep the spatial lattice spacing fixed.
+Consequently the actual continuous-time Hamiltonian on that spatial lattice, with unit-sphere electric Laplacian coefficient 1/(2B) and spatial magnetic coefficient b, has E₁−E₀≥log(2)/(6B) whenever b≥0, B>0 and bB<1/384. This bound holds uniformly in L. A partition-function comparison also controls the sum over all states at large physical time. These statements keep the spatial lattice spacing fixed. On the isotropic line the column criterion reaches only β≤1/448, where ℓ=7 for positive β in that interval. YM-R96 covers a larger isotropic interval.
 
 ## Labels
 
@@ -24,7 +24,7 @@ For example combine I_{j−1}=I'_j+jI_j/x and I_{j+1}=I'_j−jI_j/x with x²I''+
 
     α_d ≤ exp[−(d−1) asinh(1/βₜ)] ≤ exp[−(d−1)/(1+βₜ)].
 
-The last inequality follows by integrating 1/√(1+u²)≥1/(1+u) over [0,1/βₜ], or by bounding the integrand from below by its endpoint value. On one block of ℓ bonds use the character expansion and |χ_d|≤d to obtain the density estimate
+For y=1/βₜ, the decreasing integrand in asinh(y) gives asinh(y)≥y/√(1+y²)=1/√(1+βₜ²)≥1/(1+βₜ). On one block of ℓ bonds use the character expansion and |χ_d|≤d to obtain the density estimate
 
     ‖k^{*ℓ}−1‖∞ ≤ S(e^(−6)),       S(x)=(1+x)/(1−x)³−1.
 
@@ -67,7 +67,7 @@ Put J_h=(T_h−K_h)/h. Since (W_h−1)/h→V/2 in norm and K_h→1 strongly, J_h
 
 No estimate in this conclusion depends on L. The proof of resolvent convergence is at each fixed L; it does not exchange the spatial and temporal limits.
 
-The physical trace comparison also passes to any fixed time T>0. Choose integers m with mh→T. In decreasing order λ_j(T_h)≤exp(h‖V‖)λ_j(K_h), by the variational characterization of the squared singular values of W_h K_h^(1/2). Physical eigenvalues obey the same upper majorization by the full-space list. For small h the Peter–Weyl products raised to power m are bounded by exp[−T Σₑ(dₑ−1)/(2B)] with multiplicities ∏ₑdₑ², a summable majorant at fixed L. Removing the largest J values leaves at most the sum outside any chosen J basis states. Thus the sorted trace tails are uniform as J→∞. The finite leading eigenvalues converge after taking their mth power, yielding the desired time-T Hamiltonian traces. In particular,
+The physical trace comparison also passes to any fixed time T>0. Choose integers m with mh→T. In decreasing order λ_j(T_h)≤exp(h‖V‖)λ_j(K_h), by the variational characterization of the squared singular values of W_h K_h^(1/2). Physical eigenvalues obey the same upper majorization by the full-space list. For small h, mh≤2T and mh/(B+h)≥T/(2B). Including the magnetic factor, the sorted eigenvalue bounds are therefore majorized by the decreasing rearrangement of exp[2T‖V‖−T Σₑ(dₑ−1)/(2B)] with multiplicities ∏ₑdₑ², a summable majorant at fixed L. Removing the largest J values leaves at most the sum outside any chosen J basis states. Thus the sorted trace tails are uniform as J→∞. The finite leading eigenvalues converge after taking their mth power, yielding the desired time-T Hamiltonian traces. In particular,
 
     log [(Tr_phys e^(−TH))² / Tr_phys e^(−2TH)]
       ≤ 4N S(e^(−T/B)) + 3264 b T L³ exp[−T log(2)/(12B)].
