@@ -2,7 +2,7 @@
 //!
 //! From Rust/exact-transfer:
 //!     cargo run --release --offline --example ym_r73r_zero_audit -- <mode>
-//! Modes: selftest, control, normalize, s3norm, witness, equimodular, branch.
+//! Modes: selftest, control, normalize, s3norm, s3m8, witness, equimodular, branch.
 //!
 //! This program shares no code with ym_r73_slab_zeros.rs. It works on the unreduced cut
 //! configurations, averages the vertex gauge explicitly at the far end of each slab, obtains the
@@ -1123,6 +1123,14 @@ fn main() {
         "equimodular" => equimodular(),
         "branch" => branch(),
         "s3norm" => s3norm(),
+        "s3m8" => {
+            // the two S3 rows (m = 8 equal slabs) whose floating radii changed after 020cc19
+            println!("== S3, eight equal slabs, c = 1: exact brackets for the rows of s3.txt that moved");
+            for (v, w) in [(qq(1, 3), 3usize), (Q::one(), 2)] {
+                let (zs, zd) = circle(&s3_pair(&v), &vec![w; 8], &Q::one());
+                analyze(&format!("S3 v={} widths {}x8", qs(&v), w), &zs, &zd, 8);
+            }
+        }
         _ => panic!("unknown mode {}", mode),
     }
 }

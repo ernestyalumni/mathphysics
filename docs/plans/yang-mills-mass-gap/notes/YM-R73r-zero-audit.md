@@ -4,7 +4,27 @@ Request R-19 of the PI (2026-12-06 15:50 UTC), kind: review. Reviewer: claude-r7
 
 ## Result
 
-**Initial verdict on YM-R73 at `020cc19`: `changes`.** Every reported number that I replayed or recomputed is correct, and the algebra of the one-square Lemma is correct. Two of the six Result items draw a conclusion that the data do not support, because the zeros in \(z\) depend on a free scalar normalization of the marks that leaves the cover defect \(\kappa\) unchanged.
+**Initial verdict on YM-R73 at `020cc19`: `changes`.** Every number I replayed or recomputed is correct, and so is the algebra of the one-square Lemma. Results 1 and 3, and in part 6, draw conclusions that hold only for one choice of mark normalization: the zeros in \(z\) move under a scalar normalization that leaves \(\kappa\) exactly unchanged.
+
+1. Seven R73 outputs replay byte for byte; an independent program (other representation, Hermite inertia counts, gcd over \(\mathbb Q\)) reproduces both decisive controls, the witnesses and the branch rows. (**reproduced**)
+2. S3 control: the radius is \(0.38739\) at R73's normalization but \(1.54828\) with the Haar-centered slice weight and \(1.59245\) at \(c=7/5\), at identical \(\kappa\); for \(c\ge5/4\) neither polynomial has a zero in \(|z|<1\). The \(|z|\le2\) criterion fails at every scanned \(c\). (**reproduced**)
+3. One \(\mathbb Z_2\) square: \(|z_b|^{-2}\to(s-1)^2+4s\sigma^2\) as \(w\to\infty\), with \(s=(\lambda_0/c)^w\) and \(\sigma^2=1-\langle1,r\rangle\langle l,1\rangle\). At \(c=1\) this reproduces every R73 branch entry with \(w\ge12\). At \(c=\lambda_0\) the exact radius is \(2.25328\) at \(v=9/10\) for \(w=12,24,64\), so R73's "no uniform radius" is an artifact of \(c=1\). (formula **conjectured**; numbers **reproduced**)
+4. What survives is an overlap condition: over all scalar normalizations, a large-width radius \(\ge1\) needs \(\sigma^2<\tfrac12\), and \(\ge2\) needs \(\sigma^2\le0.067\). In the symmetric convention \(\sigma\) is YM-R72's floor for the constant reference. (**conjectured**)
+5. Smaller items: the two exact signs are stated in reverse order; Schur–Cohn breakdowns without a zero on the circle are mislabeled (no committed number affected); at \(v=0\) the discriminant zeros are double, not branch points; the distance of the zeros from \([0,1]\) closes in the equimodular limit; `strips.txt` is missing. (**reproduced**)
+6. YM-R72 at `70b31fd`: Lemmas A and B re-derived and the threshold replayed (`accept`, wording changes). Its correlated-reference obstruction is a reduction resting on product references, on the open status of three-dimensional mixing (from memory), and on R71's \(\delta\). (**conjectured** re-derivations)
+
+## Labels
+
+- Result items 1, 2, 5 and the numbers in 3 (detailed findings E0.1–E0.4 and E0.6): **reproduced** (exact rational arithmetic; zero counts certified by Sylvester inertia, with nonsingular Bezoutian matrices; gcds by Euclid over \(\mathbb Q\); floating roots only describe locations).
+- The large-width formula (Result 3, E0.4) and the optimization over normalizations (Result 4, E0.5): **conjectured** (paper derivation by one reviewer, §E4). The identification of \(\sigma\) with YM-R72's floor in the symmetric convention: **conjectured**; the value \(\sigma^2_{\rm sym}=0.3035\) at \(v=9/10\) is a hand computation with `bc`, not part of the program.
+- The expectation that the overlap decays in growing volume: **conjectured** (no growing-volume computation here).
+- YM-R72 remarks: Lemmas A and B and the uniform-width bound of §R2 are re-derived by one reviewer, hence **conjectured** (paper proofs); the threshold replay is **reproduced**; the rest is reading.
+
+## Evidence
+
+All paths are relative to the plan directory of the worktree unless they start with `Rust/`. Build output went to a private folder outside the repository. Times are on one desktop core.
+
+### E0. The findings in detail
 
 1. **Replay.** At `020cc19` the R73 program reproduces `control.txt`, `second.txt`, `second-s3.txt`, `witness.txt`, `branch.txt`, `s3.txt` and `torus.txt` byte for byte (`ledger/evidence/YM-R73r/replay.txt`). (**reproduced**)
 2. **Independent recomputation, one Abelian and one non-Abelian control.** A separate program builds the slab matrices on the unreduced cut configurations, averages the vertex gauge at the far end of each slab, and obtains the magnetic bridge moment as a ratio of matrix powers. It certifies zero counts by the inertia of the Hermite–Schur–Cohn Bezoutian matrix rather than by the Schur–Cohn recursion, and it computes the gcd by Euclid's algorithm over \(\mathbb Q\) rather than modulo a prime. For the \(\mathbb Z_2\) control and the S3 control it reproduces \(Z_{\rm s}(1)\) and the first defect coefficient exactly, finds \(\gcd(Z_{\rm s},Z_{\rm d})=1\), brackets every nearest zero inside the R73 annulus, and gives the same counts in \(|z|<1\) and \(|z|<2\): 0, 0 and 0, 0 for \(\mathbb Z_2\); 5, 5 and 10, 10 for S3. The witness rows and seven branch-table rows also agree. (**reproduced**)
@@ -14,17 +34,6 @@ Request R-19 of the PI (2026-12-06 15:50 UTC), kind: review. Reviewer: claude-r7
 6. **Smaller items.** (a) The note states the two exact signs of \(Z_{\rm s}\) in reverse order. They are \(-\) at \(-789127/2000000\) and \(+\) at \(-3945627/10000000\), because the program prints the signs in the opposite order to the interval endpoints. The sign change stands. (b) The modular-gcd argument is correct, and the code checks the hypothesis \(p\nmid\operatorname{lc}(Z_{\rm s})\). (c) The Schur–Cohn recursion can fail without a zero on the circle. In the R73 `check` run, at \(v=1/3,w=1,m=8\) and \(r=2\), the counts at \(2\pm2^{-20}\) agree, yet the output says "zeros near \(|z|=2\)". The fallback in `count_below` would report a count in \(|z|<r-2^{-20}\) as a count in \(|z|<r\). No committed evidence line uses the fallback. (d) At \(v=0\), \(\tau^2-4\delta\) is a perfect square, and its zeros are crossings of analytic eigenvalues, not branch points. (e) The Result 5 distance from \([0,1]\) is not uniform in the couplings. In the equimodular limit \(u\to1\) at \(v=0\), the zeros of \(Z_{\rm s}\) approach \(z=1\). (f) The draft cites `strips.txt`, which is missing, and keeps a placeholder `STRIPS-TABLE`. (**reproduced** where numerical)
 
 YM-R72 at `70b31fd` (separate section at the end): its Lemmas A and B are correct, and I re-derived them, with two precision remarks. Its "correlated-reference obstruction" is a reduction, not a no-go result. It rests on (i) product references in the two-square numerics, (ii) the open status of strong mixing for the three-dimensional weak-coupling Wilson measure, cited from memory, and (iii) the R71 constant \(\delta_{\rm R71}\). The side-\(2t\) consequence is heuristic, as YM-R72 itself labels it.
-
-## Labels
-
-- Findings 1, 2, 3 and the numbers in 4 and 6: **reproduced** (exact rational arithmetic; zero counts certified by Sylvester inertia, with nonsingular Bezoutian matrices; gcds by Euclid over \(\mathbb Q\); floating roots only describe locations).
-- The large-width formula of finding 4 and the optimization of finding 5: **conjectured** (paper derivation by one reviewer, §E4). The identification of \(\sigma\) with YM-R72's floor in the symmetric convention: **conjectured**; the value \(\sigma^2_{\rm sym}=0.3035\) at \(v=9/10\) is a hand computation with `bc`, not part of the program.
-- The expectation that the overlap decays in growing volume: **conjectured** (no growing-volume computation here).
-- YM-R72 remarks: Lemmas A and B and the uniform-width bound of §R2 are re-derived by one reviewer, hence **conjectured** (paper proofs); the threshold replay is **reproduced**; the rest is reading.
-
-## Evidence
-
-All paths are relative to the plan directory of the worktree unless they start with `Rust/`. Build output went to a private folder outside the repository. Times are on one desktop core.
 
 ### E1. Replay of YM-R73 at `020cc19`
 
@@ -194,13 +203,31 @@ Read in full at the pin. Replayed: `one_square threshold` reproduces `threshold.
 
 **R6. Side \(2t\).** The bond-factor multiplication \(0.9984^{N_b}\) is a heuristic, labeled conjectured in YM-R72; nothing in the note bounds torus marks by the toy floors. This survives as stated.
 
-**R7. Relation to YM-R73.** Finding 5 above identifies the large-width zero-free radius of the R71 mark split with a function of \(\sigma\). In the symmetric convention \(\sigma\) is exactly YM-R72's operator floor for \(h=1\). For one SU(2) square at \(\lambda=\beta=4\), YM-R72 reports that floor as \(0.761\), so \(\sigma^2=0.58>\tfrac12\). If the formula of E4 is transferred to SU(2) in that convention, no scalar normalization would give a large-width radius of one or more. This transfer is **conjectured**: SU(2) was not computed here, and R73's left-included convention would give a different \(\sigma\).
+**R7. Relation to YM-R73.** Result 4 (E0.5) identifies the large-width zero-free radius of the R71 mark split with a function of \(\sigma\). In the symmetric convention \(\sigma\) is exactly YM-R72's operator floor for \(h=1\). For one SU(2) square at \(\lambda=\beta=4\), YM-R72 reports that floor as \(0.761\), so \(\sigma^2=0.58>\tfrac12\). If the formula of E4 is transferred to SU(2) in that convention, no scalar normalization would give a large-width radius of one or more. This transfer is **conjectured**: SU(2) was not computed here, and R73's left-included convention would give a different \(\sigma\).
 
 **Verdict on YM-R72:** `accept` for Lemmas A and B and the algebra of §1. Wording changes: (1) state that the "iff" is in operator norm; (2) state the uniform-in-\(w\) bound R2 or say that the floors are limits; (3) in the Result, call the correlated-reference statement a reduction conditional on route (ii).
 
+## Review of the YM-R73 author diff `020cc19..4872b31` (read after the initial verdict)
+
+The branch gained one commit after the pin, `4872b31` ("YM-R73 correction: 1x2 strip radius at v=9/10, w=12, m=4"). I read it only after the initial verdict above was committed (`a35a1ed`).
+
+**D1. Program.** The floating root finder gains Smith's complex division and Newton-polygon starting points, and every scan line gains a guard that compares the floating roots with the exact counts in \(|z|<1\) and \(|z|<2\). There is a new mode `bracket` and a case selector for `strips`. The exact parts (`circle`, `count_in_disk`, `gcd_degree_mod_p`, the slab constructions) are unchanged. This is an improvement; accept.
+
+**D2. Evidence.** I compared the files with conjugate signs normalized. `torus.txt` and `witness.txt` change only in the order of conjugate roots, and `branch.txt` also in the sign of printed zero real parts. In `s3.txt` two uncertified floating radii at \(m=8\) move: \((v,w)=(1/3,3)\) from \(1.5419661\) to \(1.5426671\), and \((1,2)\) from \(0.7137665\) to \(0.7142883\). The note's S3 table still prints the old values \(1.5420\) and \(0.7138\). The exact disk counts in \(|z|<1\) and \(|z|<2\) of these rows are identical in both files, so the table's counts stand. My exact bracket of the two radii (`ym_r73r_zero_audit s3m8`, degree 48) had not finished when this section was committed. GAP: which of the two floating values is right is open here.
+
+**D3. Note.**
+- Result 1 now says that the S3 control lies outside the small-mark hypothesis of R71 (electric marks up to \(5/4\), square marks up to \(7\)). This is true and helpful. It does not state the normalization dependence of E0.3, so that change request stands.
+- Lemma (d) is restated without the degree hypothesis and proved by Hurwitz's theorem. This is correct: every zero of the locally uniform limit is a limit of zeros.
+- Result 3 now reads "first has zeros at \(m=8\)" and "stays below one for all large \(m\)". This fixes the wording point of E5, and my counts for the next three periods agree. The conclusion "no uniform radius as the slab accumulates magnetic weight" is unchanged, so E0.4 stands.
+- The `STRIPS-TABLE` placeholder is replaced by a table with evidence `strips-a/b/c.txt`, all at \(c=1\). The \(1\times2\) correction rests on exact counts that the new `bracket` mode recomputes (`bracket.txt`). \(Z_{\rm d}\) has 0 zeros in \(|z|<437/512\) and 2 in \(|z|<219/256\). \(Z_{\rm s}\) has 0 in \(|z|<0.883998\) and 2 in \(|z|<89/100\). The modular gcd has degree 0. The finer radii \(448089/524288\) and \(224045/262144\) are marked provisional and are absent from `bracket.txt`; the note should either add them or quote only \([437/512,219/256)\). I did not recompute the strips: two plaquettes sharing a link need joint bridge moments, and my program handles one plaquette.
+- Result 4 still asserts that "the radius decreases with the spatial graph" without naming the normalization. No normalization test exists for strips or the torus.
+- The sign-order sentence (E0.6(a)) and Result 6 are unchanged.
+
+**Verdict on the final author diff:** `changes`. Requested: (1) the normalization statement of E0.3–E0.5 in Results 1, 3, 4 and 6; (2) the corrected sign order; (3) the stale S3 \(m=8\) entries; (4) either complete or drop the provisional finer radii of the \(1\times2\) correction.
+
 ## Not done / not checked
 
-- R73's final author diff (after `020cc19`) is not reviewed in this initial verdict; see the later section if present.
+- R73's author diff was reviewed by reading and by comparing evidence; the new strip outputs were not replayed.
 - The \(2\times2\) torus was not recomputed independently. The program handles one-plaquette models only, because the torus needs joint moments of four plaquette marks. The R73 torus output replays byte for byte. No normalization test was run on the torus.
 - No interval enclosure of floating roots; locations are descriptive. The large-width formula has no error bound in \(w\).
 - SU(2) was not computed; no growing-volume computation of \(\sigma^2\).
