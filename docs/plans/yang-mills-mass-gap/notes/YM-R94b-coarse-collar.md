@@ -26,9 +26,9 @@ Start with the normalized finest Wilson measure and push through the recorded st
 
 Even after all links outside S at level j are observed, the conditional density on S is a mixture of products of s such translated kernels. Conditioning changes the mixing distribution. It leaves the product law at fixed H intact. Since the Wilson price is in [0,2], each such density f on S obeys
 
-    a ≤ f ≤ C,       a = exp(−2Γs),       C = exp(2Γs).                     (1)
+    a ≤ f ≤ C,       a = exp(−2Γs),       C = exp(Γs).                     (1)
 
-This holds for the marginal and for almost every conditioning exterior. Any two such laws have total variation at most 1−a and density ratio at most C/a. These constants depend on the retained resolution and number of observed links. They need not survive j→∞ or growth of S. The fine-link distinguishability of YM-R94 concerns a growing number of coordinates at a finer resolution.
+Jensen gives ∫exp(γτ)≥1. This holds for the marginal and for the everywhere-defined posterior conditional on other same-level links. The companion note `YM-R94b-tag-free-calibration.md` gives the conditional constants, fine-term identity and an actual source-based, tag-free calibration. Any two such laws have total variation at most 1−a and density ratio at most C/a. These constants depend on the retained resolution and number of observed links. They need not survive j→∞ or growth of S. The fine-link distinguishability of YM-R94 concerns a growing number of coordinates at a finer resolution.
 
 ### Measuring a retained coefficient separately from the exterior
 
