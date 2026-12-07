@@ -1,0 +1,8 @@
+noncommuting finite-gauge bijection: recovered 768 links from exact inverse
+pure gauge with different patch frames: {'target': 16, 'returning': 16, 'boundary': 16} bridge cost 48 interior cost 32
+physical pi insertion, initial negative sheet 0 new target cost zero, return cost 32
+physical pi insertion, initial negative sheet 1 new target cost zero, return cost 32
+return width 1 bridge cost per target 2 bridge upper 2.23370055014 physical return 2
+return width 2 bridge cost per target 1.58578643763 bridge upper 1.61685027507 physical return 2
+return width 4 bridge cost per target 1.30448186995 bridge upper 1.30842513753 physical return 1.17157287525
+return width 8 bridge cost per target 1.15371775677 bridge upper 1.15421256877 physical return 0.60896373991

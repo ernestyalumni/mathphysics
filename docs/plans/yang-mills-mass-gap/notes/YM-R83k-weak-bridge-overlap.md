@@ -3,11 +3,11 @@
 ## Result
 
 The positive whole-sheet estimator of YM-R83j can have exponentially rare overlap even when its physical twist ratio has zero classical action rate. At any fixed box, for the untwisted and a purely temporal twist, each endpoint's good-event probability is exp(−βk+o(β)), where k is the size of the minimal dual sheet.
-There is a separate joint bound under the untwisted physical Wilson measure on bounded-aspect growing dyadic four-tori. For any nonzero flux difference and β tending to infinity, the negative logarithm of the good-event probability divided by βk has lower limit at least 1 and upper limit at most 2. This includes logarithmic growth of β on these boxes. It concerns the sampling event. It does not assign that exponent to the physical partition ratio.
+There is a separate joint bound under the untwisted physical Wilson measure on bounded-aspect growing dyadic four-tori. For any nonzero flux difference and β tending to infinity, the negative logarithm of the untwisted good-event probability divided by βk tends to **1**. A separate Haar-preserving comparison gives **0** for the limit of |log[Z(B′)/Z(B)]|/(βk) between any two closed flux sectors on these boxes. This includes logarithmic growth of β. It leaves both finite and divergent physical flux free energies below that bare-area scale possible.
 
 ## Labels
 
-**Conjectured** for the original finite-box and co-growing proofs, pending independent review. **Reproduced** for the exact mixed-template reflection tests in a finite gauge model and the separate mod-two cochain/interior counts.
+**Conjectured** for the original finite-box and co-growing proofs, pending independent review. **Reproduced** for the exact mixed-template reflection tests in a finite gauge model, the mod-two cochain/interior counts and the noncommuting finite ribbon replay.
 
 ## Evidence
 
@@ -71,16 +71,64 @@ The elementary opposite bound Pr₀(G)≥exp(−2βk) follows by forcing the can
 
 For bounded-aspect dyadic growing tori with β→∞, keep any fixed b=2^j. It eventually divides all extents with even block counts, H_b/β→1, and log W=o(βk). The above sum gives liminf[−log Pr₀(G)/(βk)]≥θ_b. Let j tend to infinity to get the bound 1. The pointwise lower probability gives limsup≤2. Rectangular sequences admitting those same block divisibilities and negligible log W/(βk) satisfy the same conclusion. No growth assumption relates β to L beyond what is stated. The proof uses untwisted neutral site-reflection positivity; it does not give the same joint estimate in an arbitrary frustrated background.
 
-Thus a whole-sheet sample from the neutral endpoint requires at least exp[(1−o(1))βk] independent draws in mean to observe this particular event. This can be exponentially more expensive than the per-toggle event probabilities of YM-R83j. It does not determine the ratio of two such small probabilities or the corresponding physical free energy.
+Thus a whole-sheet sample from the neutral endpoint requires at least exp[(1−o(1))βk] independent draws in mean to observe this particular event. This can be exponentially more expensive than the per-toggle event probabilities of YM-R83j. Determining the scale of the physical partition ratio requires the additional comparison below.
+
+### Matching co-growing upper exponent by a Haar-preserving local change
+
+A local construction sharpens the preceding elementary upper exponent 2 to 1 for the untwisted reference on bounded-aspect growing dyadic boxes. It also yields a separate comparison for the *physical* partitions on the scale βk. Write L_min and L_max for the least and greatest extents, with L_max/L_min bounded and L_min→∞ throughout this section. It is enough to use dyadic boxes, so any fixed dyadic patch edge b eventually divides the transverse extents.
+
+First control the local curvature used by the comparison. For any closed background B, YM-R83f gives a reference toron V with S_B(V)≤C on bounded-aspect boxes, with C independent of L and B: its cost is bounded by (π²/2)W Σ_{i<j}1/(LᵢLⱼ)². In independent angular balls of radius 1/(4√β) around those links, the signed plaquette chordal distance increases by at most 1/√β. Squaring the triangle inequality gives S_B(U)≤2C+6W/β there. The Haar ball probability used above implies
+
+    −log I_B(β) ≤ 2βC + W [6 + 4 log(24π³) + 6 log β].
+
+Since −log I_B is concave and vanishes at zero, β E_B S_B ≤ −log I_B. Within each plaquette orientation the mean signed curvature cost is translation independent: translating the closed B changes it by a center coboundary, absorbed by translating and changing link signs. Each single signed cost consequently has expectation at most E_B S_B/W. Define
+
+    ε_L,β = 2C/W + [6 + 4 log(24π³) + 6 log β]/β.
+
+It tends to zero jointly. In any fixed open rectangular patch, choose link signs trivializing the restriction of B (the patch is contractible) and gauge-fix a spanning tree. Every resulting chord Ũ is a based contractible Wilson loop of the sign-trivialized field. A finite plaquette filling, the chordal triangle inequality and Cauchy–Schwarz give E_B d(I,Ũ)≤C_patch √ε_L,β. The constant can depend on all patch dimensions, which are held fixed when taking the joint limit. This is an unconditional mean estimate under the original ensemble, with no assumption about its exterior-conditioned fields.
+
+For one marked orientation (i,j), use its canonical targets p with xᵢ=xⱼ=0 and arbitrary transverse position. Choose an integer r≥1 and a b×b partition of the two transverse coordinates. For each transverse patch Q use the vertex set xᵢ∈{0,1}, xⱼ∈{0,…,r+1}, x_perp∈Q, with Q consisting of b sites on each side. The selected edges are only the i-links with xᵢ=0 and xⱼ=1,…,r. An internal spanning tree avoids all of them: connect vertices within each of the two i-layers by j and transverse links, then join the layers at j=0. Let g_x be its tree transport, using the sign-trivialized field in background B, so the internal transformed links g_x Ũ_raw g_y⁻¹ are close to I in the expectation just established.
+
+Fix α∈{π/2,π} and, on a selected i-link at j=s, multiply the original link on the left by
+
+    g_x⁻¹ exp[iσ₃ α(r+1−s)/r] g_x.
+
+Leave other links untouched. All g_x are determined by unaffected tree links. Conditional on these original tree variables, the transformation of the original product Haar measure consists of independent left translations, with an explicit inverse obtained by negating the angles. This exact volume preservation is a property of Haar measure before reweighting; the proof does not assume that the Wilson measure is invariant under this change.
+
+In the fixed tree frame, each internal modified plaquette is the ordered product of the prescribed phase links interleaved with original near-identity chord links. Its trace differs in mean absolute value from that of the phase-only plaquette by ≤C_{r,b}√ε_L,β, by the product chordal triangle inequality. The same bound holds for absolute trace. The target face at j=0 has angle −α in the phase-only field. The r return faces have angles α/r; all other internal faces have zero curvature. The return cost per target is ≤α²/(2r). The number of affected internal faces is at most C r per target, already absorbed in the fixed C_{r,b}. Across transverse patch boundaries use the unconditional bound 2 on the shifted action: there are at most 4r/b crossing faces per target (two ends on each transverse axis). All plaquette costs outside the affected ribbons agree with the original ones, except separately counted marked targets from discarded patches.
+
+For several marked orientations take the same canonical representatives simultaneously. Discard any patch whose vertex set intersects a patch of a *different* marked orientation, together with its potential boundary neighbors if needed for the crossing accounting. The retained trees and modified links are then disjoint. For fixed r,b, a neighborhood of the two intersecting sheets has at least three constrained coordinates because the orientations differ. It has O_{r,b}(L_max) sites, or O_{r,b}(1) for complementary pairs. Enlarging by the fixed patch diameter preserves that bound. Thus only O_{r,b}(L_max) target faces are lost, out of k=Θ(L_min²). Give every lost target the worst-case extra action 2. Neighbor seams and cutoffs of the retained patches still obey the bound from their four individual edges. Finite-size boundary cases disappear once all extents exceed the fixed patch dimensions.
+
+For an untwisted reference and the common event, force this one canonical D inactive and use α=π/2. At each retained target its bridge term 1+|τ| is 1 in the phase-only configuration. Subtracting the original nonnegative costs on affected plaquettes only improves the upper estimate. If F is the product change of variables and S_* is the modified action on canonical D, Jensen gives
+
+    Pr₀(G) ≥ Pr₀(D inactive) = E₀ exp{−β[S_*(F(U))−S₀(U)]},
+    limsup_{L,β→∞} −log Pr₀(G)/(βk) ≤ 1 + π²/(8r) + 8r/b.
+
+Here the displayed limsup is along the chosen bounded-aspect dyadic family for each fixed r,b; the local mean errors and discarded fraction vanish along that family. First increase b through powers of two at fixed r, then let r→∞. Together with the independent chessboard lower bound this proves the *joint* estimate
+
+    −log Pr₀(G)/(βk) → 1.
+
+For the physical comparison Z(B′)/Z(B), represent Δ=B+B′ by the same canonical sheet and apply the identical ribbons with α=π in background B. At a retained target the *new signed physical* term is 1+τ in its sign-trivialized chart and its phase-only value is zero. All other estimates are unchanged with return cost π²/(2r). Haar preservation and Jensen now give
+
+    limsup_{L,β→∞} −log[Z(B′)/Z(B)]/(βk) ≤ π²/(2r)+8r/b.
+
+Repeat from B′ to B using its own signed local curvature estimate, then take b→∞ followed by r→∞. Therefore on this scale
+
+    |log[Z(B′)/Z(B)]|/(βk) → 0.
+
+This last conclusion concerns the actual joint-limit partition ratio, but only after division by the *bare coupling times dual area*. It allows a free energy of order k or any other o(βk) scale. By the exact common-mass ratio in YM-R83j, for the specific comparison between 0 and any B, Pr_B(G) has the same leading −log/(βk) limit 1 as Pr₀(G). The proof does not require reflection positivity of that twisted endpoint. None of these statements gives its neutral spectral gap.
+
+The separate replay `ribbon_check.py` in the evidence directory verifies the exact inverse on 768 noncommuting finite-group links and counts all 16 targets, 16 returns and 16 boundary plaquettes on a nonconstant pure-gauge background with independent anchored frames. It also checks the phase increments exactly and the return-cost bound at four widths. The same exact test changes a neutral field into a prescribed single-sheet action and reverses a projectively flat single-sheet background, with zero target cost in each direction at angle π. Its output is in `ribbon-checks.txt`.
 
 ### Independent finite checks
 
 From `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R83k` run
 
     python3 chessboard_control.py
+    python3 ribbon_check.py
 
 The result is in `chessboard-checks.txt`. The first check uses a genuine periodic 2×2×2 finite Z₂ gauge integral at exp(−2β)=1/2. It enumerates all 16,384 distinct plaquette-curvature configurations from the link boundary map. Four block templates include a single face, two orientations, three orientations and the empty test. All 32 predetermined mixed assignments obey the full product of disseminated-template norms, strictly, by exact rational summation with all powers kept integral. The test checks the transverse flip of a local template under odd block parity. The second check constructs three cohomology classes on 4⁴, both with and without a deterministic link coboundary. Their support-area floors, and the exact average retained fraction 1/4 across the 16 translations of b=2, are checked by enumeration.
 
 ## Not done / not checked
 
-The joint bounds leave a factor of two between the upper and lower exponents. Fixed-box equality for a purely temporal twist does not fill that gap. No joint upper estimate for the physical ratio, practical Markov-chain mixing result, or continuum mass gap follows. The original positive-Haar four-dimensional proof is analytic; the independent finite chessboard replay uses a finite gauge group. Cross-family review is pending.
+The bounded-aspect dyadic joint result fixes the leading sampling-event exponent and gives a physical-ratio bound only on scale βk. The sign of a general frustrated free energy, its actual size on scale k or smaller, and its connection to neutral excitations remain open. The estimates are asymptotic and provide no Markov-chain mixing result. The continuous four-dimensional results use an analytic argument; the independent exact finite replays use finite gauge groups and fixed classical constructions. Cross-family review is pending.
