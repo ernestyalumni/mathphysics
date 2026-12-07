@@ -1,0 +1,17 @@
+r=51/50 sign-test margin lower 0.004394737
+raw-rise upper 0.036184899 recenter lower 0.039718007
+3*pi/56 enclosed in 0.168299606 0.168299607
+axial 14-neighbor lower obstruction threshold in (0.1685785270,0.1685785271)
+incidence (4, 4, 4, 8) time offsets (-1,0,1): (1,12,1)
+incidence (4, 5, 6, 9) time offsets (-1,0,1): (1,12,1)
+beta=1/10 theta=11.474797 ratio upper 0.087147512 all m >= 19, physical H_m upper 0.010688023
+beta=13/100 theta=5.956694 ratio upper 0.167878357 all m >= 27, physical H_m upper 0.015487781
+beta=7/50 theta=4.613190 ratio upper 0.216769741 all m >= 33, physical H_m upper 0.010244829
+beta=4/25 theta=2.289424 ratio upper 0.436791089 all m >= 65, physical H_m upper 0.021554543
+beta=1/6 theta=1.445240 ratio upper 0.691926601 all m >= 167, physical H_m upper 0.016238675
+beta=21/125 theta=1.170986 ratio upper 0.853981175 all m >= 433, physical H_m upper 0.021408334
+Z2 2x1x1x2, weights 4:1, Haar-normalized
+Direct 65,536-field partition: 1588071927137/2
+Gauge-projected transfer trace: 1588071927137/2
+Unprojected temporal-gauge trace: 1300149538081
+1,221 field directions/radii; largest sampled directional MAD 0.424413306414; Haar 0.424413181578

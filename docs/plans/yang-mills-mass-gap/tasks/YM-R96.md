@@ -1,0 +1,3 @@
+# YM-R96. Temporal spectral contraction on Wilson cylinders
+
+Starting from the actual isotropic SU(2) Wilson one-link conditional on S³, derive a volume-independent spectral radius bound on the full gauge-invariant transfer for all spatial periods at least four at fixed sufficiently small β. Keep spatial and temporal link oscillations separate and solve the optimal time tilt of this comparison. Identify which observables see the charged and neutral sectors. Independently certify finite constants and an exact model. Identify the obstruction as β rises. Distinguish a cutoff-scale bound from a continuum result.
