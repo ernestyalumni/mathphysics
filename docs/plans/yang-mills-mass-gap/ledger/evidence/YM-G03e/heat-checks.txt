@@ -1,0 +1,14 @@
+beta=0.6, 14 normalized moments and 105 Hausdorff checks; E(1-Y)=0.345633574
+  torus area 6: J^2 Var(C)/Var(u)=1.0000029184945
+  torus area 24: J^2 Var(C)/Var(u)=1.0000000000000
+  torus area 72: J^2 Var(C)/Var(u)=1.0000000000000
+beta=2.5, 14 normalized moments and 105 Hausdorff checks; E(1-Y)=0.236019969
+  torus area 6: J^2 Var(C)/Var(u)=1.0059017796360
+  torus area 24: J^2 Var(C)/Var(u)=1.0000000001078
+  torus area 72: J^2 Var(C)/Var(u)=1.0000000000000
+beta=7, 14 normalized moments and 105 Hausdorff checks; E(1-Y)=0.045646282
+  torus area 6: J^2 Var(C)/Var(u)=1.0458063740243
+  torus area 24: J^2 Var(C)/Var(u)=1.0000623213858
+  torus area 72: J^2 Var(C)/Var(u)=1.0000000000009
+beta=2000: beta^2 E(1-Y)=1.502251875
+universal 4D E(C_e^2)/beta^2 bound for beta>=1 = 10.061796495
