@@ -1,0 +1,5 @@
+24 twisted Gaussian Hessian determinants agree exactly
+100 singlet bidegrees agree with the three invariant generators
+limiting H2 in [0.00655577, 0.00655580]
+limiting first excited ratio in [0.04356076, 0.04356077]
+limiting squared relative excited Hilbert-Schmidt norm below 0.00328561
