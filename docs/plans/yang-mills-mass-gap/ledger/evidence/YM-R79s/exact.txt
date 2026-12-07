@@ -16,6 +16,24 @@ radius of the germ of H_2 at z = 0: R <= 4.6782  (R^8 Tr G^2 <= 2)
 Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [0.000768154285, 0.000768154286], tau in [0.000013843575, 0.000013843576]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [4.048964, 4.048965]
 float: Z_4(w) coefficients 1.000000e0 3.072617e-3 1.261206e-5 4.253475e-8 1.916445e-10 (expect 1 and 4 alpha = 3.072617e-3); |z| of its zeros: 4.048959 4.048959 4.048970 4.048970; |Z_4| at the zero of Z_2: 1.259e0
 
+beta=4 D=24 L=66 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
+I1/I0 in [0.863522611024550, 0.863522611024551]   rho_2 in [0.658047267359359, 0.658047267359360]
+tails: sum_(i>D) rho^4 <= 4.459e-75  S1 <= 4.3161  ||T|| <= 6.7934  added to Tr T^2: 2.615e-73, to Tr T^4: 2.413e-71
+Tr T^2 in [1.842705966598, 1.842705966599]
+Tr T^4 in [3.385181, 3.385182]
+purity Z4/Z2^2 in [0.996941866776070, 0.996941866776071]
+H_2 = -log purity in [0.003062818846, 0.003062818869]
+eta_1(T) >= 1.356423250  (exact Rayleigh quotient of a rounded float eigenvector; float eta_1 = 1.356423250721)
+B^2 = sum_(j>=2) (eta_j/eta_1)^2 in [0.001532582, 0.001533756]; B <= 0.039164; B < 0.03: false
+float: eta_2/eta_1 = 0.039116869  eta_3/eta_1 = 0.001903075  B = 0.039163185
+float: a_1 = 2 e^-b I_1/b = 8.937541975e-2; eigenvalues of A = a_1 T: 1.212308974e-1 4.742173147e-3 2.307114340e-4
+G, flat vector on dimensions 2..2: Rayleigh >= 0.0550821  (> 3.72411: false;  lambda^2 (4/5)^8 > 2: false)
+||G|| >= 0.0700851  (exact Rayleigh of the float top vector; float ||G|| = 0.070085141, next 0.002649366; ||G||/eta_1(T) = 0.051669080)
+Tr G^2 in [0.004918953430, 0.004918953431];  [z^8] H_2 = 2 Tr G^2 >= 0.009837906860
+radius of the germ of H_2 at z = 0: R <= 2.1191  (R^8 Tr G^2 <= 2)
+Z_2(w) = 1 + 2 alpha w + tau w^2: alpha in [0.339329102383, 0.339329102384], tau in [0.164047761831, 0.164047761832]; alpha^2 < tau, so all 8 zeros of Z_2(z) lie on |z| = tau^(-1/8) in [1.253512, 1.253513]
+float: Z_4(w) coefficients 1.000000e0 1.357316e0 7.788346e-1 2.221349e-1 2.689530e-2 (expect 1 and 4 alpha = 1.357316e0); |z| of its zeros: 1.251208 1.251208 1.255917 1.255917; |Z_4| at the zero of Z_2: 5.367e-2
+
 beta=8 D=29 L=68 grid=2^-400  (continued-fraction Bessel ratios; positive character sums)
 I1/I0 in [0.935235493529438, 0.935235493529439]   rho_2 in [0.819249410355620, 0.819249410355621]
 tails: sum_(i>D) rho^4 <= 1.083e-67  S1 <= 8.2770  ||T|| <= 18.3927  added to Tr T^2: 3.297e-65, to Tr T^4: 2.230e-62
