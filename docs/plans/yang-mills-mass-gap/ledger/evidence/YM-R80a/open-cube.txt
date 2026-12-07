@@ -1,0 +1,2 @@
+L=1 edges=12 gradient-kernel=7 positive-spectrum=[(4, 3), (6, 2)]: three shifted determinants agree
+L=2 edges=54 gradient-kernel=26 positive-spectrum=[(2, 3), (3, 2), (4, 6), (5, 6), (6, 3), (7, 6), (9, 2)]: three shifted determinants agree
