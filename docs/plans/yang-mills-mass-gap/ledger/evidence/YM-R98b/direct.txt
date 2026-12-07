@@ -1,0 +1,5 @@
+four oriented faces, twelve distinct neighbors, 24 signed edits, 5 target values per edit
+s=0.18 t=0.18 direct Haar chain vs character series, n=0..23, max error 1.4e-17
+s=0.2 t=3 direct Haar chain vs character series, n=0..23, max error 1.4e-17
+s=2 t=16 direct Haar chain vs character series, n=0..23, max error 9.4e-16
+fixed equal endpoint bridge: radius 4 TV 0.3271389494, radius 20 0.3273860907, bulk 0.3273860907
