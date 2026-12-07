@@ -1,0 +1,4 @@
+first nonzero log-cover coefficient (direct): 28567323/1142440000
+coupled covariance coefficient: 28567323/1142440000
+diagonal-only coefficient: 28256283/1142440000
+cross-face correction: 972/3570125

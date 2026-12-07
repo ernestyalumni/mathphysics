@@ -1,0 +1,5 @@
+beta=1 D=12 H2=[0.000017381,0.000017382]  covariance Rayleigh >= 0.00295 (dimensions 2..2)
+beta=8 D=16 H2=[0.002233183,0.002233190]  covariance Rayleigh >= 0.03894 (dimensions 2..2)
+beta=32 D=28 H2=[0.001832171,0.001832175]  covariance Rayleigh >= 0.35265 (dimensions 2..5)
+beta=64 D=44 H2=[0.001781008,0.001781012]  covariance Rayleigh >= 1.54710 (dimensions 4..8)
+beta=128 D=76 H2=[0.001756668,0.001756672]  covariance Rayleigh >= 3.72411 (dimensions 5..11)

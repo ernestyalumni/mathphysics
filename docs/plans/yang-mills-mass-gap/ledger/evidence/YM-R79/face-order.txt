@@ -1,0 +1,3 @@
+L=5: 248 distinct faces each contain one fresh Haar edge; M-k=3
+L=6: 430 distinct faces each contain one fresh Haar edge; M-k=3
+L=7: 684 distinct faces each contain one fresh Haar edge; M-k=3
