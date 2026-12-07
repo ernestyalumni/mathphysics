@@ -219,8 +219,61 @@ fn control() {
     assert!((val("g_int_z001").2 - g_se).abs() < 1e-12);
     println!("two-state exact log ratio {exact:.12}; linear paired-error control {g_se:.12}");
 }
+fn partial(roots: &[String]) {
+    let mut means = [
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+    ];
+    for k in 0..8 {
+        for r in 0..2 {
+            let file = Path::new(&roots[usize::from(r != k % 2)]).join(format!("k{k}-r{r}.tsv"));
+            if !file.is_file() {
+                continue;
+            }
+            let chunks = read(&file, k, r);
+            let x: Vec<_> = chunks.iter().map(|s| s[1] / CHUNK as f64).collect();
+            let n = x.len() as f64;
+            let m = x.iter().sum::<f64>() / n;
+            let v = x.iter().map(|q| (q - m).powi(2)).sum::<f64>() / (n * (n - 1.));
+            means[k].push((m, v));
+            println!("completed_node\t{k}\t{r}\t{m:.10}\t{:.10}", v.sqrt());
+        }
+    }
+    for k in 4..8 {
+        let lo = &means[7 - k];
+        let hi = &means[k];
+        if lo.is_empty() || hi.is_empty() {
+            continue;
+        }
+        let mut m = 0.;
+        let mut v = 0.;
+        for reps in [lo, hi] {
+            let n = reps.len() as f64;
+            m += reps.iter().map(|a| a.0).sum::<f64>() / n;
+            v += reps.iter().map(|a| a.1).sum::<f64>() / (n * n);
+        }
+        println!(
+            "descriptive_g\t{:.2}\t{}\t{}\t{m:.10}\t{:.10}",
+            Z[k],
+            lo.len(),
+            hi.len(),
+            v.sqrt()
+        );
+    }
+    println!("decision\tdescriptive_only");
+}
 fn main() {
     let a = env::args().collect::<Vec<_>>();
+    if a.len() == 4 && a[1] == "partial" {
+        partial(&a[2..]);
+        return;
+    }
     if a.len() == 2 && a[1] == "control" {
         control();
         return;
