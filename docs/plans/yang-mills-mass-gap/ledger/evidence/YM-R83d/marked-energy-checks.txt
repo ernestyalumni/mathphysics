@@ -1,0 +1,3 @@
+(4, 4, 4, 2) W 128 spatial/temporal total orientation means 2801/28 2561/28 source Hessians / beta -2575/5376 -2815/5376 sum and variance 1149/2 complementary covariance -1/12
+(6, 6, 6, 3) W 648 spatial/temporal total orientation means 4906101/10010 2409307/5005 source Hessians / beta -1607873/3243240 -2455553/4864860 sum and variance 5829/2 complementary covariance -1/12
+(4, 4, 4, 4) W 256 spatial/temporal total orientation means 767/4 767/4 source Hessians / beta -769/1536 -769/1536 sum and variance 2301/2 complementary covariance -1/12
