@@ -112,7 +112,65 @@ def slow_modes():
           + ", ".join(f"{float(x):.9f}" for x in ratios))
 
 
+def nontrivial_train():
+    q, b, signal, d = F(1,2), F(1,3), F(2,3), F(1,2)
+    phases = [(F(1,4), F(3,4), 0),(F(3,4),F(1,4),1)]
+    def exp_read(lam, time, marks):
+        ans = 0
+        for signs in product((-1,1),repeat=len(time)):
+            mass=F(1,2)
+            for i in range(len(time)-1):
+                mass *= (1+signs[i]*signs[i+1]*lam**(time[i+1]-time[i]))/2
+            for sign,(offset,slope) in zip(signs,marks):
+                mass *= offset+slope*sign
+            ans += mass
+        return ans
+    goal=F(-1,256)
+    previous=None
+    for R in (2,4,8,16,64):
+        numerator=denominator=0
+        for x,weight,mean in phases:
+            far=(mean,d)
+            central=(b,signal)
+            vals=[exp_read(x,[-R,-1,1+t,R+t], [far,central,central,far])
+                  for t in range(4)]
+            num=cubic(q,vals)
+            den=exp_read(x,[-R,R],[far,far])
+            assert num == (q-x)*(1-x)**2*(mean*signal*x+b*d*x**R)**2
+            assert den == mean**2+d**2*x**(2*R)
+            numerator+=weight*num
+            denominator+=weight*den
+        assert numerator!=F(1,4)*goal and denominator!=F(1,4)
+        ratio=numerator/denominator
+        err=abs(ratio-goal)
+        if previous is not None:
+            assert err<previous
+        previous=err
+        print(f"Nonfactorizing infinite-line train R={R:2d}: "
+              f"normalized stencil {float(ratio):.12f}, error {float(err):.3g}.")
+
+
+def null_phase():
+    # Lebesgue phase chi; x=3/4-chi/2, continuous central reading.
+    # P_m=(1-chi)^m is available from an additional mark of mean chi.
+    from math import factorial
+    for m in (0,4,256):
+        num=0
+        for i,c in enumerate((F(1,2),-2,F(5,2),-1)):
+            k=i+2
+            for j in range(k+1):
+                beta=F(factorial(j)*factorial(2*m),factorial(2*m+j+1))
+                num+=F(4,9)*c*comb(k,j)*F(3,4)**(k-j)*F(-1,2)**j*beta
+        den=F(1,2*m+1)
+        value=num/den
+        print(f"Zero-mass point, m={m:3d}: normalization {den}, "
+              f"normalized stencil {float(value):.12f}.")
+    assert abs(value-F(-1,256))<F(1,10**5)
+
+
 if __name__ == "__main__":
     ultraviolet()
     phase_localization()
     slow_modes()
+    nontrivial_train()
+    null_phase()

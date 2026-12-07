@@ -7,3 +7,11 @@ Period  32: normalized marked stencil -0.003938892284; absolute error 3.26e-05.
 Period 128: normalized marked stencil -0.003906250000; absolute error 3.31e-17.
 Period 256: normalized marked stencil -0.003906250000; absolute error 3.37e-33.
 First eight independent slow modes, ratios at 0,4,16,64,256: 0.516129032, 0.569504701, 0.810286629, 0.942223914, 0.984615037
+Nonfactorizing infinite-line train R= 2: normalized stencil -0.005048510830, error 0.00114.
+Nonfactorizing infinite-line train R= 4: normalized stencil -0.004656890565, error 0.000751.
+Nonfactorizing infinite-line train R= 8: normalized stencil -0.004160885080, error 0.000255.
+Nonfactorizing infinite-line train R=16: normalized stencil -0.003932295357, error 2.6e-05.
+Nonfactorizing infinite-line train R=64: normalized stencil -0.003906250026, error 2.63e-11.
+Zero-mass point, m=  0: normalization 1, normalized stencil 0.000000000000.
+Zero-mass point, m=  4: normalization 1/9, normalized stencil -0.003734806860.
+Zero-mass point, m=256: normalization 1/513, normalized stencil -0.003911132540.
