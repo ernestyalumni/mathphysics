@@ -439,9 +439,392 @@ fn run_gauss() {
     }
 }
 
+// ---------------------------------------------------------------- SU(2) spin-network transfer (f64)
+//
+// Basis |a,J,b> (doubled spins of the left path, the shared link and the right path; triangle
+// rule, a+J+b even), orthonormal. K|a,J,b> = rho_{a+1}^3 rho_{J+1} rho_{b+1}^3 |a,J,b>. The
+// multiplication by chi_k(A) has the nonnegative elements
+//     <a',J',b| chi_k(A) |a,J,b> = sqrt(d_a d_a' d_J d_J') {a J b; J' a' k}^2,
+// taken from the unmerged two-square calculation of YM-R72 and checked here again against
+// explicit Clebsch-Gordan sums. V_A = exp((beta/2) chi_{1/2}(A)) is summed as a Taylor series with
+// nonnegative terms on an extended domain; V = V_A V_B. The transfer is A = K^{1/2} V K^{1/2}
+// (same nonzero spectrum as T_beta), truncated to the states with K >= eps.
+
+#[path = "../../lattice-gauge/src/character.rs"]
+#[allow(dead_code)]
+mod character;
+use character::bessel_i_scaled;
+use std::collections::HashMap;
+
+struct LogFact {
+    t: Vec<f64>,
+}
+impl LogFact {
+    fn new(n: usize) -> Self {
+        let mut t = vec![0.0; n + 1];
+        for k in 1..=n {
+            t[k] = t[k - 1] + (k as f64).ln();
+        }
+        LogFact { t }
+    }
+    fn f(&self, n: i64) -> f64 {
+        assert!(n >= 0);
+        self.t[n as usize]
+    }
+}
+
+fn tri(a: i64, b: i64, c: i64) -> bool {
+    a >= 0 && b >= 0 && c >= 0 && a + b >= c && a + c >= b && b + c >= a && (a + b + c) % 2 == 0
+}
+
+/// Wigner 6j symbol, doubled arguments, Racah sum.
+fn six_j(lf: &LogFact, j: [i64; 6]) -> f64 {
+    let [j1, j2, j3, j4, j5, j6] = j;
+    if !(tri(j1, j2, j3) && tri(j1, j5, j6) && tri(j4, j2, j6) && tri(j4, j5, j3)) {
+        return 0.0;
+    }
+    let delta = |a: i64, b: i64, c: i64| -> f64 {
+        0.5 * (lf.f((a + b - c) / 2) + lf.f((a - b + c) / 2) + lf.f((-a + b + c) / 2) - lf.f((a + b + c) / 2 + 1))
+    };
+    let pre = delta(j1, j2, j3) + delta(j1, j5, j6) + delta(j4, j2, j6) + delta(j4, j5, j3);
+    let al = [(j1 + j2 + j3) / 2, (j1 + j5 + j6) / 2, (j4 + j2 + j6) / 2, (j4 + j5 + j3) / 2];
+    let be = [(j1 + j2 + j4 + j5) / 2, (j2 + j3 + j5 + j6) / 2, (j3 + j1 + j6 + j4) / 2];
+    let tmin = *al.iter().max().unwrap();
+    let tmax = *be.iter().min().unwrap();
+    let mut s = 0.0;
+    for t in tmin..=tmax {
+        let mut l = lf.f(t + 1) + pre;
+        for a in al {
+            l -= lf.f(t - a);
+        }
+        for b in be {
+            l -= lf.f(b - t);
+        }
+        let term = l.exp();
+        s += if t % 2 == 0 { term } else { -term };
+    }
+    s
+}
+
+/// Clebsch-Gordan coefficient <j1 m1 j2 m2 | J M>, doubled arguments, Racah formula.
+fn cg(lf: &LogFact, j1: i64, m1: i64, j2: i64, m2: i64, jj: i64, mm: i64) -> f64 {
+    if m1 + m2 != mm || !tri(j1, j2, jj) || m1.abs() > j1 || m2.abs() > j2 || mm.abs() > jj {
+        return 0.0;
+    }
+    if (j1 + m1) % 2 != 0 || (j2 + m2) % 2 != 0 || (jj + mm) % 2 != 0 {
+        return 0.0;
+    }
+    let h = |x: i64| -> i64 { x / 2 };
+    let pre = 0.5
+        * (((jj + 1) as f64).ln() + lf.f(h(j1 + j2 - jj)) + lf.f(h(j1 - j2 + jj)) + lf.f(h(-j1 + j2 + jj))
+            - lf.f(h(j1 + j2 + jj) + 1)
+            + lf.f(h(j1 + m1))
+            + lf.f(h(j1 - m1))
+            + lf.f(h(j2 + m2))
+            + lf.f(h(j2 - m2))
+            + lf.f(h(jj + mm))
+            + lf.f(h(jj - mm)));
+    let mut s = 0.0;
+    let kmin = 0.max(-h(jj - j2 + m1)).max(-h(jj - j1 - m2));
+    let kmax = h(j1 + j2 - jj).min(h(j1 - m1)).min(h(j2 + m2));
+    for k in kmin..=kmax {
+        let args = [k, h(j1 + j2 - jj) - k, h(j1 - m1) - k, h(j2 + m2) - k, h(jj - j2 + m1) + k, h(jj - j1 - m2) + k];
+        let l: f64 = args.iter().map(|&x| lf.f(x)).sum();
+        let term = (pre - l).exp();
+        s += if k % 2 == 0 { term } else { -term };
+    }
+    s
+}
+
+/// <a',J',b| chi_{1/2}(A) |a,J,b> from the 6j formula.
+fn x_half(lf: &LogFact, ap: i64, jp: i64, a: i64, j: i64, s: i64) -> f64 {
+    if !(tri(a, j, s) && tri(ap, jp, s)) || (ap - a).abs() != 1 || (jp - j).abs() != 1 {
+        return 0.0;
+    }
+    let w = six_j(lf, [a, j, s, jp, ap, 1]);
+    (((a + 1) * (ap + 1) * (j + 1) * (jp + 1)) as f64).sqrt() * w * w
+}
+
+/// The same element from explicit Clebsch-Gordan sums: chi_{1/2}(A) psi_{aJb} expanded with the
+/// isometry V_1 (x) V_a -> V_a', then the overlap with psi_{a'J'b}, normalized.
+fn x_half_cg(lf: &LogFact, ap: i64, jp: i64, a: i64, j: i64, b: i64) -> f64 {
+    if !(tri(a, j, b) && tri(ap, jp, b)) {
+        return 0.0;
+    }
+    let mut total = 0.0;
+    for s in [-1i64, 1] {
+        for al in (-a..=a).step_by(2) {
+            for alp in (-a..=a).step_by(2) {
+                let (be, bep) = (s + al, s + alp);
+                if be.abs() > ap || bep.abs() > ap {
+                    continue;
+                }
+                let c1 = cg(lf, 1, s, a, al, ap, be);
+                let c2 = cg(lf, 1, s, a, alp, ap, bep);
+                if c1 == 0.0 || c2 == 0.0 {
+                    continue;
+                }
+                for ga in (-b..=b).step_by(2) {
+                    for gap in (-b..=b).step_by(2) {
+                        if al + ga != alp + gap || (al + ga).abs() > j {
+                            continue;
+                        }
+                        let pj = cg(lf, a, al, b, ga, j, al + ga) * cg(lf, a, alp, b, gap, j, alp + gap);
+                        if be + ga != bep + gap || (be + ga).abs() > jp {
+                            continue;
+                        }
+                        let pjp = cg(lf, ap, be, b, ga, jp, be + ga) * cg(lf, ap, bep, b, gap, jp, bep + gap);
+                        total += pj * pjp * c1 * c2;
+                    }
+                }
+            }
+        }
+    }
+    let raw = total / (((ap + 1) * (b + 1)) as f64);
+    let n = ((j + 1) as f64 / ((a + 1) * (b + 1)) as f64).sqrt();
+    let np = ((jp + 1) as f64 / ((ap + 1) * (b + 1)) as f64).sqrt();
+    raw / (n * np)
+}
+
+/// exp(t chi_{1/2}) on the pairs (x, y) = (path spin, shared spin) with spectator s, restricted to
+/// x <= xin, computed on the extended domain x <= xin + ext (nonnegative Taylor terms).
+struct Fs {
+    index: HashMap<(i64, i64), usize>,
+    m: Vec<Vec<f64>>,
+}
+
+fn build_fs(lf: &LogFact, s: i64, xin: i64, ext: i64, t: f64) -> Fs {
+    let xe = xin + ext;
+    let mut dom: Vec<(i64, i64)> = Vec::new();
+    for x in 0..=xe {
+        for y in (x - s).abs()..=(x + s) {
+            if tri(x, y, s) {
+                dom.push((x, y));
+            }
+        }
+    }
+    let idx: HashMap<(i64, i64), usize> = dom.iter().enumerate().map(|(k, &v)| (v, k)).collect();
+    let nbr: Vec<Vec<(usize, f64)>> = dom
+        .iter()
+        .map(|&(x, y)| {
+            let mut v = Vec::new();
+            for dx in [-1i64, 1] {
+                for dy in [-1i64, 1] {
+                    if let Some(&k) = idx.get(&(x + dx, y + dy)) {
+                        let e = x_half(lf, x + dx, y + dy, x, y, s);
+                        if e != 0.0 {
+                            v.push((k, e));
+                        }
+                    }
+                }
+            }
+            v
+        })
+        .collect();
+    let inner: Vec<(i64, i64)> = dom.iter().cloned().filter(|&(x, _)| x <= xin).collect();
+    let index: HashMap<(i64, i64), usize> = inner.iter().enumerate().map(|(k, &v)| (v, k)).collect();
+    let n = dom.len();
+    let mut m = vec![vec![0.0; inner.len()]; inner.len()];
+    for (ci, c) in inner.iter().enumerate() {
+        let mut term = vec![0.0; n];
+        term[idx[c]] = 1.0;
+        let mut acc = term.clone();
+        let mut k = 0.0;
+        loop {
+            k += 1.0;
+            let mut next = vec![0.0; n];
+            for (i, row) in nbr.iter().enumerate() {
+                let ti = term[i];
+                if ti == 0.0 {
+                    continue;
+                }
+                for &(j, e) in row {
+                    next[j] += e * ti * t / k;
+                }
+            }
+            let sn: f64 = next.iter().sum();
+            let sa: f64 = acc.iter().sum();
+            for i in 0..n {
+                acc[i] += next[i];
+            }
+            term = next;
+            if (sn < 1e-18 * sa && k > 4.0 * t + 10.0) || k > 3000.0 {
+                break;
+            }
+        }
+        for (ri, r) in inner.iter().enumerate() {
+            m[ri][ci] = acc[idx[r]];
+        }
+    }
+    Fs { index, m }
+}
+
+fn rho(beta: f64, n: i64) -> f64 {
+    bessel_i_scaled(n as u32, beta) / bessel_i_scaled(1, beta)
+}
+
+fn matvec(a: &[Vec<f64>], v: &[f64]) -> Vec<f64> {
+    a.iter().map(|row| row.iter().zip(v).map(|(x, y)| x * y).sum()).collect()
+}
+
+/// Top `count` eigenvalues of a symmetric positive matrix by deflated power iteration.
+fn top_eigen(a: &[Vec<f64>], count: usize, iters: usize) -> Vec<f64> {
+    let n = a.len();
+    let mut found: Vec<(f64, Vec<f64>)> = Vec::new();
+    for _ in 0..count.min(n) {
+        let mut v: Vec<f64> = (0..n).map(|i| 1.0 + 0.001 * ((i * 7919 % 101) as f64)).collect();
+        let mut lam = 0.0;
+        for _ in 0..iters {
+            for (_, u) in &found {
+                let d: f64 = u.iter().zip(&v).map(|(x, y)| x * y).sum();
+                for i in 0..n {
+                    v[i] -= d * u[i];
+                }
+            }
+            let w = matvec(a, &v);
+            let norm = w.iter().map(|x| x * x).sum::<f64>().sqrt();
+            let vn = v.iter().map(|x| x * x).sum::<f64>().sqrt();
+            lam = w.iter().zip(&v).map(|(x, y)| x * y).sum::<f64>() / (vn * vn);
+            v = w.iter().map(|x| x / norm).collect();
+        }
+        for (_, u) in &found {
+            let d: f64 = u.iter().zip(&v).map(|(x, y)| x * y).sum();
+            for i in 0..n {
+                v[i] -= d * u[i];
+            }
+        }
+        let vn = v.iter().map(|x| x * x).sum::<f64>().sqrt();
+        let v: Vec<f64> = v.iter().map(|x| x / vn).collect();
+        found.push((lam, v));
+    }
+    found.into_iter().map(|(l, _)| l).collect()
+}
+
+fn run_spectrum(eps: f64, betas: &[f64]) {
+    let lf = LogFact::new(4000);
+    println!("YM-R80 two-square SU(2) transfer at lambda = beta, spin-network basis truncated at K >= {:.1e}", eps);
+    let mut count = 0;
+    let mut maxdiff: f64 = 0.0;
+    for a in 0..=6i64 {
+        for b in 0..=6i64 {
+            for j in 0..=12i64 {
+                for ap in [a - 1, a + 1] {
+                    for jp in [j - 1, j + 1] {
+                        if ap < 0 || jp < 0 || !tri(a, j, b) || !tri(ap, jp, b) {
+                            continue;
+                        }
+                        let d = (x_half(&lf, ap, jp, a, j, b) - x_half_cg(&lf, ap, jp, a, j, b)).abs();
+                        maxdiff = maxdiff.max(d);
+                        count += 1;
+                    }
+                }
+            }
+        }
+    }
+    println!("check: chi_1/2 elements, 6j formula vs Clebsch-Gordan sums: {} elements, max |diff| = {:.3e}", count, maxdiff);
+    let (t3, t5, q) = (t_of(3.0), t_of(5.0), t_of(4.0));
+    println!("Gaussian limits: r2 -> t3^2 = {:.6}, r3 -> t3 t5 = {:.6}, r4 -> t5^2 = {:.6}, r5 -> t3^4 = {:.6}; B^2 -> {:.7}; H_2 -> {:.7}; square r -> {:.6}",
+        t3 * t3, t3 * t5, t5 * t5, t3.powi(4),
+        1.0 / ((1.0 - t3.powi(4)) * (1.0 - (t3 * t5).powi(2)) * (1.0 - t5.powi(4))) - 1.0,
+        [t3 * t3, t3 * t5, t5 * t5].iter().map(|x| ((1.0 + x * x) / (1.0 - x * x)).ln()).sum::<f64>(),
+        q * q);
+    for &beta in betas {
+        let r = |n: i64| rho(beta, n);
+        let mut xmax = 0i64;
+        while r(xmax + 2).powi(3) >= eps {
+            xmax += 1;
+        }
+        let mut basis = Vec::new();
+        let mut kappa = Vec::new();
+        for a in 0..=xmax {
+            for b in 0..=xmax {
+                for j in (a - b).abs()..=(a + b) {
+                    if !tri(a, j, b) {
+                        continue;
+                    }
+                    let k = r(a + 1).powi(3) * r(j + 1) * r(b + 1).powi(3);
+                    if k >= eps {
+                        basis.push((a, j, b));
+                        kappa.push(k);
+                    }
+                }
+            }
+        }
+        let n = basis.len();
+        let xin = basis.iter().map(|s| s.0.max(s.2)).max().unwrap();
+        let ext = (6.0 * beta + 30.0) as i64;
+        let f: Vec<Fs> = (0..=xin).map(|s| build_fs(&lf, s, xin, ext, 0.5 * beta)).collect();
+        let get = |fs: &Fs, row: (i64, i64), col: (i64, i64)| -> f64 {
+            match (fs.index.get(&row), fs.index.get(&col)) {
+                (Some(&i), Some(&j)) => fs.m[i][j],
+                _ => 0.0,
+            }
+        };
+        let mut v = vec![vec![0.0; n]; n];
+        for (i, &(ap, jp, bp)) in basis.iter().enumerate() {
+            for (k, &(a, j, b)) in basis.iter().enumerate() {
+                // V_A V_B: |a,J,b> -> V_B (spectator a) -> |a,Y,b'> -> V_A (spectator b') -> |a',J',b'>
+                let mut s1 = 0.0;
+                for y in (a - bp).abs()..=(a + bp) {
+                    if !tri(a, y, bp) {
+                        continue;
+                    }
+                    s1 += get(&f[bp as usize], (ap, jp), (a, y)) * get(&f[a as usize], (bp, y), (b, j));
+                }
+                v[i][k] = s1;
+            }
+        }
+        let mut asym: f64 = 0.0;
+        for i in 0..n {
+            for k in 0..i {
+                let s = v[i][k].abs().max(v[k][i].abs());
+                if s > 1e-200 {
+                    asym = asym.max((v[i][k] - v[k][i]).abs() / s);
+                }
+            }
+        }
+        let d: Vec<f64> = kappa.iter().map(|k| k.sqrt()).collect();
+        let amat: Vec<Vec<f64>> = (0..n).map(|i| (0..n).map(|k| d[i] * 0.5 * (v[i][k] + v[k][i]) * d[k]).collect()).collect();
+        let eig = top_eigen(&amat, 7, 900);
+        let frob: f64 = amat.iter().map(|row| row.iter().map(|x| x * x).sum::<f64>()).sum();
+        let l0 = eig[0];
+        let rr: Vec<f64> = eig.iter().map(|x| x / l0).collect();
+        let b2 = frob / (l0 * l0) - 1.0;
+        let head2: f64 = rr[1..].iter().map(|x| x * x).sum();
+        let head4: f64 = rr[1..].iter().map(|x| x.powi(4)).sum();
+        let tail4 = rr[rr.len() - 1].powi(2) * (b2 - head2).max(0.0);
+        let h2_lo = 2.0 * b2.ln_1p() - (head4 + tail4).ln_1p();
+        let h2_hi = 2.0 * b2.ln_1p() - head4.ln_1p();
+        // single square at the same coupling: A_de = rho_d^2 rho_e^2 e^{-beta}[I_{|d-e|} - I_{d+e}]
+        let dsq = (2 * xmax + 8) as usize;
+        let sq: Vec<Vec<f64>> = (1..=dsq)
+            .map(|dd| {
+                (1..=dsq)
+                    .map(|ee| {
+                        let diff = if dd > ee { dd - ee } else { ee - dd };
+                        r(dd as i64).powi(2)
+                            * r(ee as i64).powi(2)
+                            * (bessel_i_scaled(diff as u32, beta) - bessel_i_scaled((dd + ee) as u32, beta))
+                    })
+                    .collect()
+            })
+            .collect();
+        let se = top_eigen(&sq, 2, 900);
+        println!(
+            "beta {:>5.1} | basis {:>5} | r2 {:.6} r3 {:.6} r4 {:.6} r5 {:.6} r6 {:.6} r7 {:.6} | B^2 {:.7} (B {:.5}) | H_2 in [{:.7}, {:.7}] | square r {:.6} | V asym {:.1e}",
+            beta, n, rr[1], rr[2], rr[3], rr[4], rr[5], rr[6], b2, b2.sqrt(), h2_lo, h2_hi, se[1] / se[0], asym
+        );
+    }
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
+        Some("spectrum") => {
+            let eps: f64 = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(1e-22);
+            let betas: Vec<f64> = args[3..].iter().map(|s| s.parse().unwrap()).collect();
+            run_spectrum(eps, &betas);
+        }
         Some("shared-edge") => {
             let name = args.get(2).map(|s| s.as_str()).unwrap_or("q8");
             let a: u128 = args.get(3).map(|s| s.parse().unwrap()).unwrap_or(1);
@@ -449,6 +832,6 @@ fn main() {
             run_shared_edge(name, a, b);
         }
         Some("gauss") => run_gauss(),
-        _ => eprintln!("usage: ym_r80_coupled_squares shared-edge GROUP A B | gauss"),
+        _ => eprintln!("usage: ym_r80_coupled_squares shared-edge GROUP A B | gauss | spectrum EPS BETA..."),
     }
 }

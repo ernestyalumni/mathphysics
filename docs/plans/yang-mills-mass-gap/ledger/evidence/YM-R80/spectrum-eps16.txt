@@ -1,0 +1,6 @@
+YM-R80 two-square SU(2) transfer at lambda = beta, spin-network basis truncated at K >= 1.0e-16
+check: chi_1/2 elements, 6j formula vs Clebsch-Gordan sums: 455 elements, max |diff| = 5.884e-15
+Gaussian limits: r2 -> t3^2 = 0.043561, r3 -> t3 t5 = 0.030451, r4 -> t5^2 = 0.021286, r5 -> t3^4 = 0.001898; B^2 -> 0.0032856; H_2 -> 0.0065558; square r -> 0.029437
+beta   4.0 | basis   168 | r2 0.045897 r3 0.038988 r4 0.016952 r5 0.002314 r6 0.002206 r7 0.001536 | B^2 0.0039273 (B 0.06267) | H_2 in [0.0078324, 0.0078324] | square r 0.039117 | V asym 2.0e-14
+beta   8.0 | basis   433 | r2 0.043914 r3 0.033952 r4 0.020999 r5 0.002111 r6 0.001746 r7 0.001286 | B^2 0.0035327 (B 0.05944) | H_2 in [0.0070478, 0.0070478] | square r 0.033406 | V asym 4.9e-14
+beta  16.0 | basis  1159 | r2 0.043604 r3 0.032004 r4 0.021388 r5 0.001978 r6 0.001487 r7 0.001081 | B^2 0.0033919 (B 0.05824) | H_2 in [0.0067674, 0.0067674] | square r 0.031188 | V asym 1.4e-13
