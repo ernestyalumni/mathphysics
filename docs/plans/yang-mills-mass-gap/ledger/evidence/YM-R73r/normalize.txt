@@ -1,0 +1,34 @@
+== Normalization: magnetic slice weight divided by a constant c on every slice of both copies
+-- S3 control (v=1, widths 2,3,2,3,2), c = 1: Z_s(1)^2/Z_d(1) identical to c=1: true
+S3 v=1 c=1 | deg Zs=15 Zd=30 | gcd over Q: degree 0 | defect zero below degree 5: true | [z^5] = 4734578257439990931827/535475251337913969159168 | kappa(1) = 3.934237e-3
+    Z_short  deg  15  nearest ~-0.394563-0.000000i  exact: no zero in |z| <= 0.394563084, 1 zero(s) in |z| < 0.394563127; zeros in |z|<1: 5, |z|<2: 5
+    Z_double deg  30  nearest ~-0.386756+0.022146i, -0.386756-0.022146i  exact: no zero in |z| <= 0.387389356, 2 zero(s) in |z| < 0.387389397; zeros in |z|<1: 10, |z|<2: 10
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [0.3873894, 0.3873894]
+-- S3 control (v=1, widths 2,3,2,3,2), c = 5/4: Z_s(1)^2/Z_d(1) identical to c=1: true
+S3 v=1 c=5/4 | deg Zs=15 Zd=30 | gcd over Q: degree 0 | defect zero below degree 5: true | [z^5] = 270602723959476633853314496411/65365631266835201313375000000000 | kappa(1) = 3.934237e-3
+    Z_short  deg  15  nearest ~-1.215208+0.000000i  exact: no zero in |z| <= 1.215208208, 1 zero(s) in |z| < 1.215208295; zeros in |z|<1: 0, |z|<2: 6
+    Z_double deg  30  nearest ~-1.078742+0.220860i, -1.078742-0.220860i  exact: no zero in |z| <= 1.101118723, 2 zero(s) in |z| < 1.101118822; zeros in |z|<1: 0, |z|<2: 10
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [1.1011187, 1.1011188]
+-- S3 control (v=1, widths 2,3,2,3,2), c = 3/2: Z_s(1)^2/Z_d(1) identical to c=1: true
+S3 v=1 c=3/2 | deg Zs=15 Zd=30 | gcd over Q: degree 0 | defect zero below degree 5: true | [z^5] = 59349604145519356572222205/20326678789019452691708385792 | kappa(1) = 3.934237e-3
+    Z_short  deg  15  nearest ~+0.732672-1.462087i, +0.732672+1.462087i  exact: no zero in |z| <= 1.635392139, 2 zero(s) in |z| < 1.635392272; zeros in |z|<1: 0, |z|<2: 2
+    Z_double deg  30  nearest ~+0.737164+1.361529i, +0.737164-1.361529i  exact: no zero in |z| <= 1.548279906, 2 zero(s) in |z| < 1.548280077; zeros in |z|<1: 0, |z|<2: 4
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [1.5482799, 1.5482801]
+-- S3 control (v=1, widths 2,3,2,3,2), c = 7/4: Z_s(1)^2/Z_d(1) identical to c=1: true
+S3 v=1 c=7/4 | deg Zs=15 Zd=30 | gcd over Q: degree 0 | defect zero below degree 5: true | [z^5] = 9164203663365838133434573999627/3705833371397863373680950385104384 | kappa(1) = 3.934237e-3
+    Z_short  deg  15  nearest ~+1.130267-1.076749i, +1.130267+1.076749i  exact: no zero in |z| <= 1.561054710, 2 zero(s) in |z| < 1.561054844; zeros in |z|<1: 0, |z|<2: 2
+    Z_double deg  30  nearest ~+1.076415+1.027165i, +1.076415-1.027165i  exact: no zero in |z| <= 1.487863350, 2 zero(s) in |z| < 1.487863464; zeros in |z|<1: 0, |z|<2: 4
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [1.4878634, 1.4878635]
+-- S3 control (v=1, widths 2,3,2,3,2), c = 2: Z_s(1)^2/Z_d(1) identical to c=1: true
+S3 v=1 c=2 | deg Zs=15 Zd=30 | gcd over Q: degree 0 | defect zero below degree 5: true | [z^5] = 355649688800463711787855/156664759248578258405425152 | kappa(1) = 3.934237e-3
+    Z_short  deg  15  nearest ~+1.283665+0.762752i, +1.283665-0.762752i  exact: no zero in |z| <= 1.493179496, 2 zero(s) in |z| < 1.493179604; zeros in |z|<1: 0, |z|<2: 4
+    Z_double deg  30  nearest ~+1.231079+0.754504i, +1.231079-0.754504i  exact: no zero in |z| <= 1.443894856, 2 zero(s) in |z| < 1.443894972; zeros in |z|<1: 0, |z|<2: 6
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [1.4438949, 1.4438950]
+
+== One Z2 square, u=1/2: branch points (zeros of 2 Tr A^2 - (Tr A)^2) with c = 1 and c ~ lambda0
+v=9/10 w=12 lambda0~1.051203: | c=1: |z_b| in [0.9842997, 0.9842998) (2 zero(s)) ~-0.621428+0.763331i | c=lambda0: |z_b| in [2.2532807, 2.2532809) (2 zero(s)) ~+0.499987+2.197109i
+v=2/3 w=24 lambda0~1.028748: | c=1: |z_b| in [0.9215643, 0.9215643) (2 zero(s)) ~-0.730577+0.561727i | c=lambda0: |z_b| in [2.9415474, 2.9415477) (2 zero(s)) ~+0.499984+2.898744i
+v=1/2 w=48 lambda0~1.016380: | c=1: |z_b| in [0.8051387, 0.8051388) (2 zero(s)) ~-0.717991+0.364331i | c=lambda0: |z_b| in [3.8481014, 3.8481018) (2 zero(s)) ~+0.499679+3.815522i
+v=9/10 w=24 lambda0~1.051203: | c=1: |z_b| in [0.4078377, 0.4078378) (2 zero(s)) ~-0.330757+0.238603i | c=lambda0: |z_b| in [2.2532823, 2.2532825) (2 zero(s)) ~+0.499951+2.197119i
+v=9/10 w=64 lambda0~1.051203: | c=1: |z_b| in [0.0424915, 0.0424915) (2 zero(s)) ~-0.037962+0.019089i | c=lambda0: |z_b| in [2.2532642, 2.2532644) (2 zero(s)) ~+0.499869-2.197119i
+v=1/3 w=64 lambda0~1.007350: | c=1: |z_b| in [1.5679214, 1.5679216) (2 zero(s)) ~-1.409129+0.687557i | c=lambda0: |z_b| in [5.6911436, 5.6911441) (2 zero(s)) ~+0.500439+5.669099i

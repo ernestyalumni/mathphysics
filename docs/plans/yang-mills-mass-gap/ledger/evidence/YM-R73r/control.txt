@@ -1,0 +1,13 @@
+== Independent recomputation of the two YM-R73 decisive controls
+Z2 square u=1/2 v=1/3 widths (2,3,2,2,3): Z_short(1) = 163327169054793252017/149587343098087735296
+Z2 square u=1/2 v=1/3 widths (2,3,2,2,3) | deg Zs=25 Zd=50 | gcd over Q: degree 0 | defect zero below degree 5: true | [z^5] = 11175723008/6731656365763916015625 | kappa(1) = 1.450216e-15
+    Z_short  deg  25  nearest ~+2.544316+1.695637i, +2.544316-1.695637i  exact: no zero in |z| <= 3.057568574, 2 zero(s) in |z| < 3.057568807; zeros in |z|<1: 0, |z|<2: 0
+    Z_double deg  50  nearest ~+2.524800+1.695010i, +2.524800-1.695010i  exact: no zero in |z| <= 3.040998882, 2 zero(s) in |z| < 3.040999185; zeros in |z|<1: 0, |z|<2: 0
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [3.0409989, 3.0409992]
+S3 v=1 widths (2,3,2,3,2): Z_short(1) = 3212756570871804481/12173449145352192
+S3 v=1 widths (2,3,2,3,2) | deg Zs=15 Zd=30 | gcd over Q: degree 0 | defect zero below degree 5: true | [z^5] = 4734578257439990931827/535475251337913969159168 | kappa(1) = 3.934237e-3
+    Z_short  deg  15  nearest ~-0.394563-0.000000i  exact: no zero in |z| <= 0.394563084, 1 zero(s) in |z| < 0.394563127; zeros in |z|<1: 5, |z|<2: 5
+    Z_double deg  30  nearest ~-0.386756+0.022146i, -0.386756-0.022146i  exact: no zero in |z| <= 0.387389356, 2 zero(s) in |z| < 0.387389397; zeros in |z|<1: 10, |z|<2: 10
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [0.3873894, 0.3873894]
+    sign of Z_short at -789127/2000000 and -3945627/10000000: - and +; real zeros of Z_short in |z|<1/2: Z_short(-1/2) = -
+    Z_double at -789127/2000000 is positive (nonzero)

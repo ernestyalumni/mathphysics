@@ -1,0 +1,23 @@
+Replay of YM-R73 at 020cc19 (ym_r73_slab_zeros, built offline in a private folder), compared with
+ledger/evidence/YM-R73/ by cmp:
+
+control    identical   17.5 s
+second     identical   28.1 s
+witness    identical    9.8 s
+branch     identical   21.0 s
+s3         identical   40.8 s
+torus      identical  251.1 s
+second-s3  identical  243.5 s
+check      (no committed file)  602 s; decisive line:
+  v=1/3 w=1 m=8 r=2: floating roots inside 18 of 32, exact count 18..18 (zeros near |z|=2); nearest ~-0.000000+1.586155i |z|~1.586155
+  v=1/3 w=1 tau = [96, 0, 0, 0, 6]
+  v=1/3 w=1 delta = [0, 0, 0, 0, 576, 0, -64]
+
+grep -c "zeros near" ledger/evidence/YM-R73/*.txt: 0 in every committed file (no Schur-Cohn fallback
+in the committed evidence).
+
+Replay of YM-R72 at 70b31fd (sources extracted with git archive, rustc -O --edition 2021, private
+build folder), compared with ledger/evidence/YM-R72/ at 70b31fd by cmp:
+
+one_square threshold   identical   12.4 s
+two_squares 1e-16 0.5,1,2,4,6,8,12,16   identical   80.1 s (compared with two-squares-eps16.txt)

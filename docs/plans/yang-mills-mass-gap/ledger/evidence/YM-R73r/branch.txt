@@ -1,0 +1,8 @@
+== One Z2 square, u=1/2, c=1: nearest zero of tau^2 - 4 delta = 2 Tr A^2 - (Tr A)^2
+v=1/10 w=8: deg tau 5 deg disc 10 gcd(disc, disc') degree 0; nearest ~-1.311059-18.580341i, -1.311059+18.580341i; |z_b| in [18.6265378, 18.6265395) (2 zero(s))
+v=1/3 w=2: deg tau 5 deg disc 10 gcd(disc, disc') degree 0; nearest ~+0.078138+2.762264i, +0.078138-2.762264i; |z_b| in [2.7633686, 2.7633689) (2 zero(s))
+v=9/10 w=4: deg tau 5 deg disc 10 gcd(disc, disc') degree 0; nearest ~-0.213843+1.949128i, -0.213843-1.949128i; |z_b| in [1.9608237, 1.9608239) (2 zero(s))
+v=9/10 w=12: deg tau 5 deg disc 10 gcd(disc, disc') degree 0; nearest ~-0.621428+0.763331i, -0.621428-0.763331i; |z_b| in [0.9842997, 0.9842998) (2 zero(s))
+v=2/3 w=24: deg tau 5 deg disc 10 gcd(disc, disc') degree 0; nearest ~-0.730577+0.561727i, -0.730577-0.561727i; |z_b| in [0.9215643, 0.9215643) (2 zero(s))
+v=1/2 w=48: deg tau 5 deg disc 10 gcd(disc, disc') degree 0; nearest ~-0.717991+0.364331i, -0.717991-0.364331i; |z_b| in [0.8051387, 0.8051388) (2 zero(s))
+v=9/10 w=64: deg tau 5 deg disc 10 gcd(disc, disc') degree 0; nearest ~-0.037962+0.019089i, -0.037962-0.019089i; |z_b| in [0.0424915, 0.0424915) (2 zero(s))

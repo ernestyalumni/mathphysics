@@ -1,0 +1,11 @@
+== Self-test of the Hermite inertia count against polynomials with known zeros
+  (z-1/2)(z-3)                             r=1       count Some(1) (expected Some(1))
+  (z+1/3)^2 (z-5/2)                        r=1       count Some(2) (expected Some(2))
+  conj pair |z|^2=1/2 times (z-2)          r=1       count Some(2) (expected Some(2))
+  conj pair |z|^2=1/2 at r=7/10            r=7/10    count Some(0) (expected Some(0))
+  conj pair |z|^2=1/2 at r=71/100          r=71/100  count Some(2) (expected Some(2))
+  (z-1)(z-1/3): zero on the circle         r=1       count None (expected None)
+  (z-1/2)(z-2): reciprocal pair            r=1       count None (expected None)
+  (z-1/2)^3 (z+3/2)^2 (z-1/5)              r=1       count Some(4) (expected Some(4))
+  gcd((z-1)(z-2), (z-2)(z+5)) = ["-2", "1"]
+self-test passed

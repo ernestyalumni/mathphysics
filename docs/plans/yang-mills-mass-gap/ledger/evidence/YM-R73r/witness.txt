@@ -1,0 +1,8 @@
+== One Z2 square, u=1/2, equal widths: counts of zeros of Z_short in |z|<r for m = 1..first
+v=9/10 w=4 r=2: counts for m=1..11: [0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2]
+v=1/2 w=24 r=2: counts for m=1..5: [0, 2, 2, 2, 4]
+v=9/10 w=12 r=1: counts for m=1..9: [0, 0, 0, 0, 0, 2, 2, 2, 2]
+v=9/10 w=16 r=1: counts for m=1..4: [1, 2, 3, 4]
+v=2/3 w=24 r=1: counts for m=1..5: [0, 2, 2, 2, 4]
+v=9/10 w=12 m=3: gcd(Zs,Zd) degree 0; zeros of Z_double in |z|<1: 2; of Z_short: 0
+v=9/10 w=12: gcd(tau, delta) degree 0
