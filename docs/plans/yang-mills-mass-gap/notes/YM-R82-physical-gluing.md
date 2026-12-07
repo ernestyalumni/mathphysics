@@ -8,19 +8,20 @@ Request R-36 of the PI (2026-12-07 03:57 UTC), kind: constructive derivation. Ba
    Δ_m := H_m(Λ) + H_m(F) − H_m(Λ₁) − H_m(Λ₂) = 2 log G_m − log G_{2m},  G_n = ∫ f₁⁽ⁿ⁾ f₂⁽ⁿ⁾ dμ_n^F,
    where μ_n^F is the normalized law of the complete face spacetime field of the face block alone and f_i⁽ⁿ⁾ is the density of the face marginal of Λ_i with respect to it. Every block partition function cancels identically. Gauge classes of the face field, including all Polyakov-loop and face-winding sectors, are summed. (§2)
 2. **m and 2m on one space.** The face fields at period 2m and at two periods m are the same configurations under the same Haar measure. Their laws differ by the normalized face cut twist X, and the side densities differ by normalized conditional purities Y_i, which gives the positive form exp(−Δ_m) = E_ν[X Y₁ Y₂] with three separate normalizations and an exact four-term signed expansion. (§3)
-3. **Two exact inequalities.** Reflection across F gives G_n(Λ)² ≤ G_n(D₁)G_n(D₂) and G_n(D_i) ≥ 1 for the mirror doubles D_i, hence H_m(Λ) = ½[H_m(D₁)+H_m(D₂)] + J_{2m} − 2J_m with J ≥ 0. Positivity of the transfer gives H_{2m} ≤ 2(e^{H_m}−1)². With seven gluings per dyadic step this propagates the seed upward when every gluing obeys Δ ≤ 0.39 (H₁+H₂). (§4)
-4. **The sign Δ_m ≤ 0 is false.** For two Z₂ squares glued along one rung at w=1/2, m=2, exp(−Δ₂) < 1 exactly, Δ₂ = 1.40366·10⁻⁵. The SU(2) Gaussian strip limit gives Δ₂ = 0.003089. (§5)
-5. **The falsifiable estimate Δ_m ≤ H_m(Λ₁)+H_m(Λ₂) is false at fixed blocks.** For the two Z₂ squares the exact comparison fails at w=1/4 for every m from 7 to 10, with Δ₇/(H₁+H₂)=1.170, and at w=1/10 for m=9,10. In the SU(2) Gaussian strip limit it fails from m=3 on, with ratio 1.363. Whenever gluing lowers the first gap, Δ_m/(H₁+H₂) grows geometrically in m, so no constant independent of m exists. (§5, §6)
-6. **The boundary fluctuation.** The gluing correction enters only through the dependence of the side densities on the face field. Two sources are exhibited: in SU(2) the shared face color frame (the Polyakov-loop sector) creates color-singlet pairs with one quantum on each side, which carry 60% of Δ₂ in the Gaussian strip limit; in Z₂ and in SU(2) the shared face lowers mode energies. A configuration-wise comparison of the m and 2m face laws cannot control it, because E[X²] grows like (2w²)⁻¹ per face edge. The missing estimate is a bound on the period defect log G_{2m} − 2 log G_m of the cross-face free energy, stated in §7. (§3, §6, §7)
+3. **Two exact inequalities.** Reflection across F gives G_n(Λ)² ≤ G_n(D₁)G_n(D₂) and G_n(D_i) ≥ 1 for the mirror doubles D_i, hence H_m(Λ) = ½[H_m(D₁)+H_m(D₂)] + J_{2m} − 2J_m with J ≥ 0. Positivity of the transfer gives H_{2m} ≤ 2(e^{H_m}−1)². With seven gluings per dyadic step this propagates the seed on open cubes upward when every gluing obeys H(glued) ≤ 1.39 (H₁+H₂). (§4)
+4. **Δ_m has no fixed sign.** The proposed sign Δ_m ≤ 0 is false. For two Z₂ squares glued along one rung at w=1/2, m=2, exp(−Δ₂) < 1 exactly, with Δ₂ = 1.40366·10⁻⁵, and Δ_m>0 in all 130 Z₂ strip rows; the SU(2) Gaussian strip limit gives Δ₂ = 0.003089. The reverse sign is also false. For two Z₂ cubes glued along a square at w=1/4, Δ₃ = −3.397·10⁻⁴ and Δ₄ = −3.418·10⁻⁵ exactly. (§5)
+5. **The falsifiable estimate H_m(Λ) ≤ 2[H_m(Λ₁)+H_m(Λ₂)] is false at fixed blocks.** It is relative gluing constant one; for the strips it is the same as Δ_m ≤ H₁+H₂, since H_m(F)=0 there. For the two Z₂ squares the exact comparison fails at w=1/4 for every m from 7 to 10, with ratio 1.170 at m=7, and at w=1/10 for m=9,10. In the SU(2) Gaussian strip limit it fails from m=3 on, with ratio 1.363. It holds in all asymmetric-strip and all cube rows computed. Whenever gluing lowers the first gap the ratio grows geometrically in m, so no constant independent of m exists. (§5, §6)
+6. **The boundary fluctuation.** The gluing correction enters only through the dependence of the side densities on the face field. In SU(2) the shared face color frame, the Polyakov-loop sector, creates color-singlet pairs with one quantum on each side; they carry 60% of Δ₂ in the Gaussian strip limit. In Z₂ and in SU(2) the shared face also lowers mode energies, and in Z₂ electric loops crossing the face become cheap. A configuration-wise comparison of the m and 2m face laws cannot control any of this, because E[X²] grows like (2w²)⁻¹ per face edge. (§3, §6)
+7. **Missing estimate.** On open cubes at the seed aspect, the period-doubling defect of the cross-face generating functional must satisfy log G_{2ℓ} − 2 log G_ℓ ≥ −H_ℓ(F) − 0.39(H₁+H₂) at all dyadic scales from a first scale with a physical seed up to L. It cannot start in the Gaussian regime, and together with that seed it implies a gap above that scale. So gluing transports the seed along β of order log L but does not create it. (§7)
 
 ## Labels
 
 - Items 1, 2 and the identities and inequalities of item 3: **conjectured** under the program convention (elementary paper proofs, not kernel-checked). The identity of item 1 and the inequalities of item 3 are **reproduced** exactly in Z₂ on two squares, the asymmetric strip family and two cubes.
-- Item 4 and the Z₂ statements of item 5: **reproduced** (exact rational arithmetic; three independent contractions agree on every partition function used for the two squares; signs and comparisons decided exactly).
+- The Z₂ statements of items 4 and 5: **reproduced**. They use exact rational arithmetic, and signs and comparisons are decided exactly. For the two squares three independent contractions agree on every partition function; the strips and cubes use the character contraction, which agrees with the raw link-basis contraction where both were run.
 - SU(2) Gaussian-limit numbers in items 4, 5 and 6: **conjectured**. They are evaluated in floating point from the limiting formulas of YM-R80a, which are themselves conjectured paper derivations.
-- The growth statement of item 5: **conjectured** (paper argument below; the hypothesis that gluing lowers the first gap is checked only in the examples).
+- The growth statement of item 5: **conjectured**. The paper argument is in §6; the hypothesis that gluing lowers the first gap is checked only in the examples.
 - The bound on E[X²] in item 6: **reproduced** exactly for one face edge at m=1,2; its extension to larger faces is **conjectured**.
-- Item 6 as a description of the obstruction and §7: **conjectured**.
+- Item 6 as a description of the mechanisms, and item 7: **conjectured**.
 
 ## Evidence
 
@@ -86,7 +87,7 @@ For a symmetric gluing J≡0. The inequality G_n(D)≥1, that is Z_n(D)Z_n(F)≥
 
     H_{2m} ≤ 2 log(1+s_{2m}) ≤ 2 s_m² ≤ 2 (e^{H_m} − 1)².      (4.2)
 
-**(c) Propagation.** Let Λ_ℓ be the open cube of side ℓ (all boundary links integrated) and y(ℓ)=H_{ℓ/2}(Λ_ℓ), which has the aspect of the seed (side 2t, period t). Assemble Λ_{2ℓ} from eight copies of Λ_ℓ by seven gluings in three rounds, along each axis in turn, at period ℓ. Suppose every one of these gluings satisfies Δ_ℓ ≤ c(H_ℓ(first)+H_ℓ(second)). Dropping H(F)≥0, each round multiplies the bound by 2(1+c), so H_ℓ(Λ_{2ℓ}) ≤ 8(1+c)³H_ℓ(Λ_ℓ). By (4.2), H_ℓ(Λ_ℓ) ≤ 2(e^{y(ℓ)}−1)². Hence
+**(c) Propagation.** Let Λ_ℓ be the open cube of side ℓ (all boundary links integrated) and y(ℓ)=H_{ℓ/2}(Λ_ℓ), which has the aspect of the seed (side 2t, period t). Assemble Λ_{2ℓ} from eight copies of Λ_ℓ by seven gluings in three rounds, along each axis in turn, at period ℓ. Suppose every one of these gluings satisfies H_ℓ(glued) ≤ (1+c)(H_ℓ(first)+H_ℓ(second)), that is Δ'_ℓ := Δ_ℓ − H_ℓ(F) ≤ c(H₁+H₂). Since H(F)≥0, this follows from Δ_ℓ ≤ c(H₁+H₂). Each round then multiplies the bound by 2(1+c), so H_ℓ(Λ_{2ℓ}) ≤ 8(1+c)³H_ℓ(Λ_ℓ). By (4.2), H_ℓ(Λ_ℓ) ≤ 2(e^{y(ℓ)}−1)². Hence
 
     y(2ℓ) ≤ 16 (1+c)³ (e^{y(ℓ)} − 1)².      (4.3)
 
@@ -122,7 +123,20 @@ Each orbit has 2^{2n−1}=8 elements. The weights do not depend on P, and G₂=E
 
 **Asymmetric strips** (`strips.txt`). The gluings are 1×3=1×1∪1×2 and 1×4=1×2∪1×2 along a rung, at the same five couplings, m=1,…,8. Δ_m>0 in all 80 rows and Δ_m ≤ H₁+H₂ in all of them; the largest ratio is 0.943, at w=1/4, m=8, for 1×3. The inequalities G_n(1,2)² ≤ G_n(D₁)G_n(D₂) and G_n(D_i) ≥ 1 of §4(a), with D₁=1×2 and D₂=1×4, hold exactly in all 40 cases at both n=m and n=2m. Identity (4.1) holds to floating resolution. The angle term J_{2m}−2J_m has no fixed sign. It is negative at w=1/2 and 1/4 for all m, positive at w=1/100 for all m, and at w=1/10 positive for m=1 and negative for m≥2. At w=9/10 it is at floating resolution.
 
-**Two cubes glued along a square** (`cubes.txt`). In progress.
+**Two cubes glued along a square** (`cubes.txt`). Λ is the open 2×1×1 box: 20 links, 11 plaquettes, 2⁹ gauge-invariant characters. Λ₁ and Λ₂ are unit cubes with 2⁵ characters, and F is the unit square, so H_m(F)>0. The computation is exact, by the character transfer, at five couplings and m=1,…,4. Here Δ'_m=Δ_m−H_m(F)=H_m(Λ)−H_m(Λ₁)−H_m(Λ₂).
+
+| w | m | H_m(Λ) | H_m(F) | H_m(cube) | Δ_m | Δ'_m/(H₁+H₂) |
+|---|---|---|---|---|---|---|
+| 9/10 | 4 | 7.5442e−20 | 6.8573e−21 | 4.1149e−20 | +1.6843e−24 | −0.0833 |
+| 1/2 | 1 | 0.33669 | 0.021648 | 0.16749 | +0.023356 | +0.0051 |
+| 1/2 | 4 | 4.3780e−7 | 2.8686e−8 | 2.2267e−7 | +2.1156e−8 | −0.0169 |
+| 1/4 | 2 | 0.14941 | 0.011228 | 0.080306 | +2.7190e−5 | −0.0697 |
+| 1/4 | 3 | 0.015888 | 8.4809e−4 | 0.0085380 | **−3.3974e−4** | −0.0696 |
+| 1/4 | 4 | 0.0021370 | 6.3749e−5 | 0.0011175 | **−3.4180e−5** | −0.0438 |
+| 1/10 | 4 | 5.5644e−7 | 9.4131e−5 | 5.0084e−7 | +9.3686e−5 | −0.4445 |
+| 1/100 | 4 | 4.0106e−15 | 1.9870e−8 | 3.0111e−15 | +1.9870e−8 | −0.3340 |
+
+At w=1/4, m=3 and 4, exp(−Δ_m)>1 exactly, so Δ_m<0: **the reverse sign Δ_m ≥ 0 is false as well**. Δ'_m<0 in 19 of the 20 rows; the exception is w=1/2, m=1. H_m(Λ) ≤ 2(H₁+H₂) holds exactly in all 20. G_n(double) ≥ 1 holds exactly for n=1,…,8 at every coupling. At w=1/10 and 1/100 the face alone has a larger H_m than a cube, and Δ_m is dominated by H_m(F) (Δ_m/(H₁+H₂) up to 3.3·10⁶). This is why the estimate for propagation must be stated for Δ'_m, not for Δ_m (§4(c), §7). At w=1/2 the ratio Δ'_m/(H₁+H₂) increases from m=2 to m=4, as §6 predicts once the glued gap is lower.
 
 **SU(2), Gaussian limit of the two-square strip** (`gauss.txt`, floating point). The YM-R80a limits are H_m(square)=ℓ(r^{2m}) with r+1/r=6, and H_m(strip)=ℓ(a^{2m})+ℓ((ab)^m)+ℓ(b^{2m}) with a+1/a=5, b+1/b=7, where ℓ(x)=log((1+x)/(1−x)). Here r² is the one-square ratio exp(−2 arccosh 3) of YM-R72 §5, and H_m(F)=0.
 
@@ -146,7 +160,7 @@ The right side tends to infinity geometrically whenever r(Λ) > max_i r(Λ_i), t
 
 **What the side densities carry.** By (2.2) and (3.2), Δ_m sees the face field only through the dependence of f₁ and f₂ on it. Two mechanisms are visible.
 
-(i) *The shared color frame (SU(2)).* In the Gaussian limit of YM-R80a an open block has one color rotation g, the temporal holonomy at the root after tree gauge, and integrating g projects onto global color singlets. Each square has its own g. In the glued strip both sides see the same g, which belongs to the face field of (2.2). The joint projection admits the singlet with one quantum in each normal mode, the term ℓ((ab)^m), which has no counterpart in the product of the two squares. At m=2 it equals 1.8545·10⁻³, that is 60.0% of Δ₂. The remainder, ℓ(a^{2m})+ℓ(b^{2m})−2ℓ(r^{2m}), comes from the splitting of the two face-coupled modes μ=4,4 into μ=3,5 (the matrix BBᵀ of YM-R80a). In the transfer language of §2, the side densities depend on the class of the face Polyakov loop through its nontrivial representation sectors, that is through static color charges at the face. This is the boundary sector that couples the two sides.
+(i) *The shared color frame (SU(2)).* In the Gaussian limit of YM-R80a an open block has one color rotation g, the temporal holonomy at the root after tree gauge, and integrating g projects onto global color singlets. Each square has its own g. In the glued strip both sides see the same g, which belongs to the face field of (2.2). The joint projection admits the singlet with one quantum in each normal mode, the term ℓ((ab)^m), which has no counterpart in the product of the two squares. At m=2 it equals 1.8545·10⁻³, that is 60.0% of Δ₂. Its share is 84% at m=1 and falls to 6% at m=8, where the lowered mode a² dominates. The remainder, ℓ(a^{2m})+ℓ(b^{2m})−2ℓ(r^{2m}), comes from the splitting of the two face-coupled modes μ=4,4 into μ=3,5 (the matrix BBᵀ of YM-R80a). In the transfer language of §2, the side densities depend on the class of the face Polyakov loop through its nontrivial representation sectors, that is through static color charges at the face. This is the boundary sector that couples the two sides.
 
 (ii) *Shared flux (Z₂).* For Z₂ and open blocks the side densities do not depend on the Polyakov loop. They depend on the face temporal plaquettes (table in §5), and the new low states of the glued block are electric loops that cross the face, as in the u⁶ term above.
 
@@ -160,20 +174,60 @@ is exactly the period-doubling defect of this generating functional. The linear 
 
 ### 7. The missing estimate along β of order log L
 
-Interim: being written; see Resume here.
+The quantity that propagation needs is not Δ_m but Δ'_m := Δ_m − H_m(F) = H_m(Λ) − H_m(Λ₁) − H_m(Λ₂). In the cubes of §5 the face term can dominate Δ_m (w=1/10), while Δ'_m is negative. In the variables of (2.2) the estimate reads as follows.
 
-### 8. Commands
+**(M)** Let β be of order log L, and let ℓ₀ ≤ ℓ ≤ L/2 be dyadic. For each of the seven gluings that assemble Λ_{2ℓ} from eight copies of Λ_ℓ at period ℓ,
 
-Interim: see Resume here.
+    log G_{2ℓ} − 2 log G_ℓ ≥ −H_ℓ(F) − 0.39 [H_ℓ(first) + H_ℓ(second)],
+
+that is H_ℓ(glued) ≤ 1.39 [H_ℓ(first) + H_ℓ(second)]. In addition y(ℓ₀) ≤ 1/45.
+
+By (4.3), (M) gives y(ℓ) ≤ 1/45 at every dyadic scale from ℓ₀ to L on open cubes. What is known about it:
+
+1. It concerns only the face generating functionals G_n: the period-doubling defect of a process on the (2+1)-dimensional face spacetime, with all bulk normalizations removed. Its right side is a thermal quantity of the blocks, not a sum over face plaquettes. A bound per face plaquette would grow like ℓ² and could not suffice.
+2. It must be used at the fixed seed aspect. At fixed blocks it fails once m is large (§6), and its relative constant 1.39 is exceeded by the two Z₂ squares and by the Gaussian strip at moderate periods (§5).
+3. It cannot start in the perturbative regime. At fixed ℓ=2m and β→∞ the open cube has lim H_m ≥ log(1+6e^{−√2π}) > 1/45 (YM-R80a open cube), and the Gaussian theory tends to a scale-invariant limit as ℓ grows. So y(ℓ₀) ≤ 1/45 requires ℓ₀ beyond the scale where the compact theory leaves its Gaussian regime. Along β of order log L this is a nonperturbative input at some scale ℓ₀ ≤ L. (Argued, **conjectured**.)
+4. A seed propagated to all dyadic scales by (4.3) decays doubly exponentially, which by Lemma B of YM-R72 certifies a gap at that β. So (M) together with a seed at one scale is not weaker than a gap above ℓ₀. Gluing transports a seed; it does not create one.
+5. The step from the open cube to the periodic torus of the seed is a self-gluing along three pairs of opposite faces and is still missing (§4(c)).
+
+Thus the exact missing estimate on this line is (M) in its face form, at the scales between the first scale where the physical seed holds and L. The fixed-box low-temperature asymptotics of YM-R81 are not used anywhere here and do not bear on (M).
+
+### 8. Relation to earlier work
+
+- *YM-R13 (boundary information).* R13 conditions on the two opposite time slices of one block and bounds κ=H_m by twice their mutual information. The Hellinger affinity step there is the time-direction analog of the face Cauchy–Schwarz in §4(a). The present identity conditions on a spatial face at all times and compares different blocks; it is not a bound on one block. R13's Z₂ observation that single bare links carry no information across slices has a counterpart here: Z₂ side densities do not depend on the face Polyakov loop (§2, §5).
+- *YM-R72 (shared link).* R72 measured the ground-state non-product residual carried by the shared link of two squares, with best product floor 0.0561 in the Gaussian limit. Δ_m measures instead the thermal (second Rényi) gluing correction of the same geometry. In the Gaussian limit §6 decomposes it into the shared-frame cross singlet and the splitting of the face-coupled modes. YM-R80a already lists the mixed color singlet in the strip spectrum.
+- *YM-R68 and its repair.* These concern lift identities for blocked kernels under temporal covers, in time rather than across a spatial face, and do not overlap with §2–§4.
+- *YM-R73r, YM-R74m, YM-R74mr.* Scalar changes of marks leave the purity unchanged (YM-R74mr item 1). Nothing here uses marks; all statements concern the physical ratio itself.
+- The identity is the inclusion–exclusion form of the Markov property of the lattice gauge field across a codimension-one face. §4(a) is reflection positivity through a plane of sites, and §3 is the replica (swap) representation of the second Rényi entropy. All three are standard (from memory, unverified as citations). As far as the program notes listed above go, their combination into (2.3) and (3.1) for H_m, the m/2m face twist, the propagation threshold (4.3) and the counterexamples of §5 are new.
+
+### 9. Commands
+
+From `Rust/exact-transfer`. Build output goes to a private folder; everything runs single-threaded, at low priority, behind the shared lock.
+
+    cargo build --offline -j 1 --release --example ym_r82_gluing --target-dir <private>
+    <private>/release/examples/ym_r82_gluing selftest > selftest.txt   # seconds
+    <private>/release/examples/ym_r82_gluing strip    > strip.txt      # about 2 min
+    <private>/release/examples/ym_r82_gluing strips   > strips.txt     # seconds
+    <private>/release/examples/ym_r82_gluing cubes    > cubes.txt      # about 3 min
+    <private>/release/examples/ym_r82_gluing gauss    > gauss.txt      # instant
+
+The outputs are in `ledger/evidence/YM-R82/`. Every Z₂ row asserts identity (2.3) in exact arithmetic. The program stops with an assertion if any two contractions disagree, if G_n(double) < 1 in `cubes`, or if a face-twist moment differs from its formula.
 
 ## Not done / not checked
 
-Interim version. The two-cube rows and §7 are in progress.
+- No SU(2) computation at finite β. The SU(2) numbers are Gaussian-limit evaluations of the YM-R80a formulas in floating point. The spin-network code of YM-R72 for two squares could give the finite-β Δ_m.
+- No finite nonabelian group (S₃, Q₈) was tested; the shared-color-frame mechanism is seen only in the Gaussian limit.
+- (M) was not tested at the seed aspect on growing blocks. The largest block is the 2×1×1 box, at m ≤ 4.
+- The open-to-periodic self-gluing, and faces with spatial cycles (periodic sectors with windings), are described but not computed.
+- The growth of E[X²] for faces with plaquettes was not computed. The extension beyond one face edge is a product argument that ignores the face plaquette couplings.
+- No kernel check of the identity or of the inequalities.
+- The statement that gluing lowers the first gap is checked only through the growth of the ratios in the examples, not proved in general.
 
 ## Questions for the strategist
 
-None yet.
+1. Is a finite-β SU(2) test of Δ_m on two squares wanted, reusing the YM-R72 spin-network basis? It would show whether the 60% cross-singlet share of the Gaussian limit survives at β of 4 to 16.
+2. Since (M) with a seed at one scale is at least a gap statement above that scale, should the gluing route be kept only as a propagation tool after a seed is obtained elsewhere?
 
 ## Resume here
 
-Interim commit: identity (§2), the m/2m form (§3), the inequalities (§4) and the strip tests (§5) are written. Next: two-cube rows, §7, commands, not-done list.
+Done: identity (§2), the m/2m form and signed expansion (§3), reflection and time-doubling inequalities with the propagation threshold (§4), exact Z₂ tests on strips and cubes and the Gaussian SU(2) strip (§5), the mechanisms (§6), and the missing estimate (§7). Next, if wanted: (a) finite-β SU(2) two squares from the YM-R72 code, to get Δ_m and its cross-singlet share; (b) the self-gluing identity for the torus; (c) Δ'_m for the 2×2×1 box built from two 2×1×1 boxes, which needs 2¹⁶ states and therefore a symmetry reduction.

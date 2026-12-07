@@ -1,0 +1,15 @@
+selftest strip 1x1  w = 1/2: Z_1..Z_6 agree (raw = char); Z_1 = 123/512
+selftest strip 1x2  w = 1/2: Z_1..Z_6 agree (raw = char); Z_1 = 5049/65536
+selftest edge       w = 1/2: Z_1..Z_6 agree (raw = char); Z_1 = 3/4
+selftest box 1x1x0  w = 1/2: Z_1..Z_6 agree (raw = char); Z_1 = 123/512
+selftest strip 1x1  w = 1/4: Z_1..Z_6 agree (raw = char); Z_1 = 1765/16384
+selftest strip 1x2  w = 1/4: Z_1..Z_6 agree (raw = char); Z_1 = 637625/33554432
+selftest edge       w = 1/4: Z_1..Z_6 agree (raw = char); Z_1 = 5/8
+selftest box 1x1x0  w = 1/4: Z_1..Z_6 agree (raw = char); Z_1 = 1765/16384
+selftest strip 1x1  w = 2/3: Z_1..Z_6 agree (raw = char); Z_1 = 1565/3888
+selftest strip 1x2  w = 2/3: Z_1..Z_6 agree (raw = char); Z_1 = 489875/2519424
+selftest edge       w = 2/3: Z_1..Z_6 agree (raw = char); Z_1 = 5/6
+selftest box 1x1x0  w = 2/3: Z_1..Z_6 agree (raw = char); Z_1 = 1565/3888
+selftest edge: Z_n = c^n with c = (1+w)/2, so H_m(edge) = 0 exactly
+selftest cube: 8 vertices, 12 edges, 6 plaquettes, cycle rank 5
+selftest two cubes: 12 vertices, 20 edges, 11 plaquettes, cycle rank 9

@@ -1,0 +1,51 @@
+Two unit cubes glued along a unit square (Z_2). Face = the square: four edges, four vertices, one plaquette.
+
+w = 9/10
+  box 2x1x1 = cube u_square cube
+    Delta' = Delta_m - H(face) = H(glued) - H1 - H2; the last column is the exact test of H(glued) <= 2(H1 + H2).
+    m  H(glued)        H(face)         H(first)        H(second)       Delta_m         sign  Delta/(H1+H2)  Delta<=H1+H2  sign'  Delta'/(H1+H2)  H<=2(H1+H2)
+    1  0.00016988052   1.5304091e-05   9.2503989e-05   9.2503989e-05   1.7663271e-07   +     0.00095473     true          -      -0.0817665     true
+    2  1.2883366e-09   1.171094e-10    7.0271404e-10   7.0271404e-10   1.7956774e-14   +     1.27767e-05    true          -      -0.0833137     true
+    3  9.858624e-15    8.9613332e-16   5.3772961e-15   5.3772961e-15   1.6514807e-19   +     1.53561e-05    true          -      -0.0833103     true
+    4  7.5442164e-20   6.8573056e-21   4.1148893e-20   4.1148893e-20   1.6842946e-24   +     2.04659e-05    true          -      -0.0833026     true
+    G_n(double) >= 1 for n = 1..8 (exact)
+
+w = 1/2
+  box 2x1x1 = cube u_square cube
+    Delta' = Delta_m - H(face) = H(glued) - H1 - H2; the last column is the exact test of H(glued) <= 2(H1 + H2).
+    m  H(glued)        H(face)         H(first)        H(second)       Delta_m         sign  Delta/(H1+H2)  Delta<=H1+H2  sign'  Delta'/(H1+H2)  H<=2(H1+H2)
+    1  0.33668507      0.02164847      0.1674887       0.1674887       0.023356145     +     0.0697245      true          +      0.00509788     true
+    2  0.0031630769    0.00023949431   0.0016581809    0.0016581809    8.620945e-05    +     0.0259952      true          -      -0.0462208     true
+    3  3.6502884e-05   2.6212308e-06   1.8921082e-05   1.8921082e-05   1.2819515e-06   +     0.0338763      true          -      -0.0353912     true
+    4  4.3780171e-07   2.8685633e-08   2.226656e-07    2.226656e-07    2.1156137e-08   +     0.0475065      true          -      -0.0169076     true
+    G_n(double) >= 1 for n = 1..8 (exact)
+
+w = 1/4
+  box 2x1x1 = cube u_square cube
+    Delta' = Delta_m - H(face) = H(glued) - H1 - H2; the last column is the exact test of H(glued) <= 2(H1 + H2).
+    m  H(glued)        H(face)         H(first)        H(second)       Delta_m         sign  Delta/(H1+H2)  Delta<=H1+H2  sign'  Delta'/(H1+H2)  H<=2(H1+H2)
+    1  1.7828283       0.13926972      0.94134768      0.94134768      0.03940269      +     0.0209289      true          -      -0.0530447     true
+    2  0.14941013      0.011228073     0.080305508     0.080305508     2.7189729e-05   +     0.000169289    true          -      -0.0697392     true
+    3  0.015888118     0.00084808618   0.0085379711    0.0085379711    -0.00033973782  -     -0.0198957     true          -      -0.0695613     true
+    4  0.0021369876    6.3749259e-05   0.0011174586    0.0011174586    -3.4180298e-05  -     -0.0152938     true          -      -0.043818      true
+    G_n(double) >= 1 for n = 1..8 (exact)
+
+w = 1/10
+  box 2x1x1 = cube u_square cube
+    Delta' = Delta_m - H(face) = H(glued) - H1 - H2; the last column is the exact test of H(glued) <= 2(H1 + H2).
+    m  H(glued)        H(face)         H(first)        H(second)       Delta_m         sign  Delta/(H1+H2)  Delta<=H1+H2  sign'  Delta'/(H1+H2)  H<=2(H1+H2)
+    1  0.41871052      0.15231656      0.27654613      0.27654613      0.017934813     +     0.0324264      true          -      -0.242964      true
+    2  0.004201832     0.013627297     0.0031731465    0.0031731465    0.011482836     +     1.80938        false         -      -0.337908      true
+    3  4.6527373e-05   0.0011358662    3.777254e-05    3.777254e-05    0.0011068485    +     14.6515        false         -      -0.384111      true
+    4  5.5643614e-07   9.4131477e-05   5.0083763e-07   5.0083763e-07   9.3686237e-05   +     93.5296        false         -      -0.444494      true
+    G_n(double) >= 1 for n = 1..8 (exact)
+
+w = 1/100
+  box 2x1x1 = cube u_square cube
+    Delta' = Delta_m - H(face) = H(glued) - H1 - H2; the last column is the exact test of H(glued) <= 2(H1 + H2).
+    m  H(glued)        H(face)         H(first)        H(second)       Delta_m         sign  Delta/(H1+H2)  Delta<=H1+H2  sign'  Delta'/(H1+H2)  H<=2(H1+H2)
+    1  0.0040475897    0.019768702     0.0029976517    0.0029976517    0.017820989     +     2.97249        false         -      -0.324873      true
+    2  4.0018116e-07   0.00019932841   3.0014785e-07   3.0014785e-07   0.00019912829   +     331.717        false         -      -0.33336       true
+    3  4.0049427e-11   1.9902301e-06   3.0052308e-11   3.0052308e-11   1.9902101e-06   +     33112.4        false         -      -0.333671      true
+    4  4.0105894e-15   1.9869867e-08   3.0110547e-15   3.0110547e-15   1.9869865e-08   +     3.29949e+06    false         -      -0.334022      true
+    G_n(double) >= 1 for n = 1..8 (exact)
