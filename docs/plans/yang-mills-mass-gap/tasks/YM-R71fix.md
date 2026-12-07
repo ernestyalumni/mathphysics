@@ -1,0 +1,5 @@
+# YM-R71fix. Close the magnetic-response and anisotropic proof reviews
+
+Read both reviews of YM-R71 (the first with changes C1 to C5, the second with changes (1) to (5)). Make precise the window, the repeated slab parameters, the constants and every requested change in a proposed correction of the YM-R71 note against its author revision, and recheck the numerical endpoints in exact arithmetic. In a separate section audit YM-R70 at its reviewed revision together with its review: identify the wording that conflates a time-direction threshold on anisotropic boxes with the isotropic seed at fixed physical length, and quantify any normalization issue. Give the YM-R70 change as replacement text or a patch, without modifying the YM-R70 branch. Record the information independence of the two YM-R71 reviews and which statements have a paper proof or a machine proof. Keep the isotropic conclusion open.
+
+Deliverable: a correction commit to `notes/YM-R71-temporal-slabs.md` and the note `notes/YM-R71fix-review-closure.md`, including the separable YM-R70 change. Lightweight desktop CPU only.

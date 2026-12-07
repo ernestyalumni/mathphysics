@@ -1,0 +1,43 @@
+== YM-R71 constants (D = 256, delta = 1/(100(D+1)^2), a = 1/(D+1))
+disk |z|<=2, paper form with e<2.7183: departure/(a/2) = 4.4721e-04
+disk |z|<=2, paper form with e<2.72: departure/(a/2) = 4.4750e-04
+E1 = (514/513)^257 = 1.649524e+00
+departure at radius 2 with E1 (theta_eff) = 5.163886e-07
+eta(2) = theta_eff/(1-theta_eff), |log Z(B;z)| <= eta|B| on |z|<=2 = 5.163889e-07
+departure at radius 60 (induction closes; it fails at 61) = 8.337523e-04
+eta(60) = 8.344480e-04
+largest closing radius theta/(delta E1 (1 + theta D^2)) = 6.062262e+01
+L = log(32/delta) in (19.16905, 19.16906)
+c1 = log(1+delta)/(2(1+L)) in (3.753341e-09, 3.753344e-09)
+c2 = 1/270800900 (admissible, since L < 96/5 gives ell < (101/5)(1+beta)) = 3.692750e-09
+upper bound of |lambda| beta on the window, 3 log(1+delta)/(4L) = 5.923719e-09
+lower bound of g0^2 = 4/sqrt(beta |lambda|) on the window = 5.197120e+04
+anisotropy xi0 = sqrt(beta/|lambda|): no bound from the window alone
+beta1 = 3/(2 sinh L) (ell = 1 below) = 1.419401e-08
+beta2 = 3/(2 sinh(L/2)) in (2.063541e-04, 2.063541e-04) (ell <= 2 below)
+isotropic slice: lambda = beta lies in the window exactly for 0 < beta <= log(1+delta)/4 in (3.785068e-08, 3.785069e-08)
+R19 isotropic interval endpoint log(301/300)/2 is at least = 1.663889e-03
+== YM-R71 finite example t = 65536, beta = 5, lambda = 2^-31
+slabs: m = 819, m-1 slabs of 80 and a last slab of 96
+electric mark bound (1+q)/(1-q)^3 - 1 at q = (3/4)^80, divided by delta = 2.671944e-03
+magnetic bound x/(1-x), x = 160/2^31: ratio to delta = 4.9210e-01
+magnetic bound x/(1-x), x = 96/2^31: ratio to delta = 2.9526e-01
+8M = 384 t^3 m = 88522754275594469376, 2^66 <= 8M < 2^67, so kappa < 2^(67-819) = 2^-752
+with eta(2): 8 eta M < 2^46 so kappa < 2^-773
+recipe (1) at beta = 5: ell = 65 (64 < L/alpha <= 65)
+window at beta = 5 with ell = 65: log(1+delta)/130 is at least = 1.164636e-09
+first t with 8M 2^-m < 1/45 (paper constants): t = 3640, m = 56
+first t with 8 eta(2) M 2^-m < 1/45: t = 2080, m = 32
+first t with 4 eta(60) M 60^-m 60/59 < 1/45: t = 390, m = 6
+at t = 128 and beta = 5, recipe (1) gives m = 1: no estimate
+== YM-R70 finite sign controls (kappa''(0) = 2 D_t - D_2t)
+author's model b = 1/16: t = 2, kappa''(0) = -48248/67267
+author's model b = 1/16: t = 4, kappa''(0) = -108378480992/1054430560747
+author's model b = 1/16: signs t = 1..12: ------------
+author's model b = 1/2: t = 2, kappa''(0) = -7904/7225
+author's model b = 1/2: t = 4, kappa''(0) = 30202624/19088161
+author's model b = 1/2: signs t = 1..12: --++++++++++
+Potts a = 1/4: signs t = 1..20: ---+++++++++++++++++; first positive t = 4
+Potts a = 1/2: signs t = 1..20: ------++++++++++++++; first positive t = 7
+Potts a = 3/4: signs t = 1..20: --------------++++++; first positive t = 15
+ALL ASSERTIONS PASSED
