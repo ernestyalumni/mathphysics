@@ -1,0 +1,10 @@
+matched 36/36; max reaggregation error 5.770e-12
+quantity	estimate	replica_group_SE	batch_SE
+inner_log_ratio	-0.0069667155	0.0033176198	0.0035183091
+minus_plain_trapezoid	0.0002487102	0.0002265272	0.0001585215
+minus_integrated_trapezoid	0.0006118443	0.0004525147	0.0008375084
+endpoint_rectangle_plain	-0.0138712030	0.0032786637	0.0061609716
+endpoint_rectangle_integrated	-0.0157514802	0.0042248941	0.0059524462
+minus_endpoint_rectangle_plain	0.0069044875	0.0042629482	0.0063786002
+minus_endpoint_rectangle_integrated	0.0087847647	0.0044184780	0.0062260786
+minimum weight ESS fraction 0.9020212 at node 5 (0.031250000000), left tilt

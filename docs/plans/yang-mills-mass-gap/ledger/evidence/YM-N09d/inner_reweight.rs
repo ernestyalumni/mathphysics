@@ -186,8 +186,9 @@ fn estimate(
     d: &Data,
     rep: Option<usize>,
     omit: Option<(usize, usize, usize)>,
-) -> ([f64; 3], (f64, usize, &'static str)) {
+) -> ([f64; 7], (f64, usize, &'static str)) {
     let (mut l, mut trap, mut integrated) = (0., 0., 0.);
+    let (mut rect_plain, mut rect_integrated) = (0., 0.);
     let mut least = (f64::INFINITY, 0, "");
     for i in 0..X.len() {
         let mut s = Stats::default();
@@ -210,6 +211,10 @@ fn estimate(
         }
         let factor = 1. / n as f64;
         l += s.minus.ln() - s.plus.ln();
+        if i == 0 || i == X.len() - 1 {
+            rect_plain -= BETA * A * factor * s.plain;
+            rect_integrated -= BETA * A * factor * s.integrated;
+        }
         let w = geometry(i).2;
         trap -= BETA * w * factor * s.plain;
         integrated -= BETA * w * factor * s.integrated;
@@ -220,16 +225,27 @@ fn estimate(
             }
         }
     }
-    ([l, l - trap, l - integrated], least)
+    (
+        [
+            l,
+            l - trap,
+            l - integrated,
+            rect_plain,
+            rect_integrated,
+            l - rect_plain,
+            l - rect_integrated,
+        ],
+        least,
+    )
 }
-fn jack_variance(values: &[[f64; 3]]) -> [f64; 3] {
+fn jack_variance(values: &[[f64; 7]]) -> [f64; 7] {
     let n = values.len() as f64;
     array::from_fn(|k| {
         let mean = values.iter().map(|x| x[k]).sum::<f64>() / n;
         (n - 1.) / n * values.iter().map(|x| (x[k] - mean).powi(2)).sum::<f64>()
     })
 }
-fn run(file: &Path) -> Result<()> {
+fn run(file: &Path, endpoints: bool) -> Result<()> {
     let parent = file.parent().unwrap_or(Path::new("."));
     let mut d = Data::new();
     for row in std::fs::read_to_string(file)
@@ -265,7 +281,7 @@ fn run(file: &Path) -> Result<()> {
     let (value, ess) = estimate(&d, None, None);
     let group: Vec<_> = (0..4).map(|r| estimate(&d, Some(r), None).0).collect();
     let v = jack_variance(&group);
-    let mut vb = [0.; 3];
+    let mut vb = [0.; 7];
     for &(i, r) in d.keys() {
         let b: Vec<_> = (0..NB)
             .map(|k| estimate(&d, None, Some((i, r, k))).0)
@@ -283,8 +299,13 @@ fn run(file: &Path) -> Result<()> {
         "inner_log_ratio",
         "minus_plain_trapezoid",
         "minus_integrated_trapezoid",
+        "endpoint_rectangle_plain",
+        "endpoint_rectangle_integrated",
+        "minus_endpoint_rectangle_plain",
+        "minus_endpoint_rectangle_integrated",
     ]
     .iter()
+    .take(if endpoints { 7 } else { 3 })
     .enumerate()
     {
         println!(
@@ -338,7 +359,14 @@ fn main() -> io::Result<()> {
     } else if arg.is_empty() {
         Err("usage: reduce --check | MANIFEST".into())
     } else {
-        run(Path::new(&arg))
+        if arg == "--endpoint" {
+            env::args()
+                .nth(2)
+                .ok_or("expected replay manifest".into())
+                .and_then(|f| run(Path::new(&f), true))
+        } else {
+            run(Path::new(&arg), false)
+        }
     };
     result.map_err(io::Error::other)
 }
