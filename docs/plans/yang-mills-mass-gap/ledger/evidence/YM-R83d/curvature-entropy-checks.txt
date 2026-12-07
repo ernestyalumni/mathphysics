@@ -1,0 +1,3 @@
+3D periodic Z2, q 4 single < dissemination < full moment in all three orientations
+3D periodic Z2, q 9 single < dissemination < full moment in all three orientations
+255 rational single-face tests: centered quadratic and both inverse branches
