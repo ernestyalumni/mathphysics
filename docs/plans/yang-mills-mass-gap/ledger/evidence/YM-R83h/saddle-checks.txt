@@ -1,0 +1,6 @@
+triangle-pendant SO3 orbit count 8 radial Hessian 2 6 6 12
+det orbit metric 63/4 orientation elementary symmetric polynomials 1 46 808 6768 27216 42336
+normalized leading coefficient squared 1/2268 approximate coefficient 0.0209980262782904
+complete SO3 orbit count 16 radial Hessian 32/3 32/3 32/3 32/3
+det orbit metric 512/27 orientation elementary symmetric polynomials 1 32 10240/27 1507328/729 11534336/2187 33554432/6561
+normalized leading coefficient squared 19683/16777216 approximate coefficient 0.034251981302021256

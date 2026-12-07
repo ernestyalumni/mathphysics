@@ -1,0 +1,4 @@
+triangle-pendant fixed-chart Jacobian squared 1/8 positive principal minors 3 6 27 24 336
+normalized orientation determinant 2688 coefficient squared 1/2268
+complete fixed-chart Jacobian squared 1024/729 positive principal minors 32/9 6656/729 126976/2187 7340032/59049 67108864/177147
+normalized orientation determinant 65536/243 coefficient squared 19683/16777216

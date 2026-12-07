@@ -1,0 +1,6 @@
+raw signed-plaquette second-order checks: 64 hard probes, 1024 regular-branch probes
+soft ray h 0.1 exact/quartic 0.9717647058823529
+soft ray h 0.01 exact/quartic 0.9997157030639492
+soft ray h 0.0001 exact/quartic 0.9999999715686276
+soft ray h 1E-8 exact/quartic 0.9999999999999997
+soft integral closed 14.1690499959 direct quadrature 14.1690499959 coefficient 0.0397590455001
