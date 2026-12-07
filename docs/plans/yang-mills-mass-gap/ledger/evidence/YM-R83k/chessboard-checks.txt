@@ -1,0 +1,8 @@
+three-dimensional periodic gauge check 16384 center curvatures, mixed chessboard tests 32 strict 32
+single-template fully disseminated averages 1 18336688/304777633 1/256 1146043/4876442128
+4^4 cochain 1 marked planes, coboundary 0 support 16 area floor 16 max interior after translation 4
+4^4 cochain 1 marked planes, coboundary 1 support 784 area floor 16 max interior after translation 206
+4^4 cochain 2 marked planes, coboundary 0 support 32 area floor 32 max interior after translation 8
+4^4 cochain 2 marked planes, coboundary 1 support 790 area floor 32 max interior after translation 208
+4^4 cochain 6 marked planes, coboundary 0 support 96 area floor 96 max interior after translation 24
+4^4 cochain 6 marked planes, coboundary 1 support 794 area floor 96 max interior after translation 212
