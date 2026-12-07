@@ -1,0 +1,4 @@
+full cover offset: direct untwisted cofactor and separate temporal-twist determinant agree
+absolute amplitude 1 agrees after squaring against exact scalar graph determinants
+absolute amplitude 2 agrees after squaring against exact scalar graph determinants
+absolute amplitude 3 agrees after squaring against exact scalar graph determinants
