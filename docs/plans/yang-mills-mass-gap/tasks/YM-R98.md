@@ -1,0 +1,3 @@
+# YM-R98. Time-column comparison for anisotropic Wilson SU(2)
+
+At arbitrary temporal coupling, condition on the complete worldlines of spatial neighbors in the auxiliary axial transfer. Use exact compact rotor convolution over a physical time block and small magnetic plaquette strength to bound the full Wilson transfer spectrum uniformly in spatial size. Determine whether this gives a nonzero gap above the ground for the genuine continuous-time lattice Hamiltonian with fixed spatial mesh in a strong-coupling regime. State quantitatively what prevents removing that remaining spatial cutoff. Supply independent checks, especially of the block couplings and operator limit.

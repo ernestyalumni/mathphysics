@@ -1,0 +1,14 @@
+uniform rational majorants (rounded up)
+kernel deviation 0.01005651
+block disagreement 0.07242979
+weighted row sum 0.87704893
+boundary prefactor 16.26663302
+Hamiltonian regime bB < 1/384, energy times B >= log(2)/6
+128 distinct conditional path laws, 32 interiors enumerated per law
+896 boundary-to-site and 4480 perturbation-to-site rational inequalities passed
+32-mode compact class-function rotor; target energies -6.35782709179325e-07 1.5000002543129802
+a=0.1250000 ell=54 (1-lambda)/a=-5.99918875e-07,1.44600491 log gap=1.594934522
+a=0.0625000 ell=102 (1-lambda)/a=-6.1677283e-07,1.47496269 log gap=1.547438228
+a=0.0312500 ell=198 (1-lambda)/a=-6.2605227e-07,1.48789939 log gap=1.523602438
+a=0.0156250 ell=390 (1-lambda)/a=-6.30865259e-07,1.49404739 log gap=1.511763151
+a=0.0078125 ell=774 (1-lambda)/a=-6.33311487e-07,1.49704744 log gap=1.505871431
