@@ -90,4 +90,16 @@ if __name__ == '__main__':
     lower = cone_row(s, s)
     print('elementary cone lower at 0.181', show(lower, lower))
     assert lower > 1
-    assert 12*normalized(2, Q(1))[0] > 1
+    def transport_row(x):
+        rlo,rhi=normalized(2,x)
+        return 3*x*(1+rlo)/(1-rlo), 3*x*(1+rhi)/(1-rhi)
+    a,b=Q(1,4),Q(1,3)
+    assert transport_row(a)[1]<1<transport_row(b)[0]
+    for _ in range(29):
+        mid=(a+b)/2
+        lo,hi=transport_row(mid)
+        if hi<1: a=mid
+        else:
+            assert lo>1
+            b=mid
+    print('W1 linear-readout isotropic crossing',show(a,b))
