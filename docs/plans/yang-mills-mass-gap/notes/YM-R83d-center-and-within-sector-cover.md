@@ -4,6 +4,8 @@
 
 On every finite periodic four-dimensional fundamental SU(2) Wilson lattice the full temporal cover cost splits into two nonnegative costs. Their derivatives along the isotropic coupling path are differences of the average one-face energy in three positive ensembles. The middle ensemble consists of two short replicas with a shared center twist. The positive angle measure of YM-G03e expresses each of these differences exactly in terms of its original face-source responses. To prove a small cover cost on a growing box one must control the *volume-scaled, coupling-integrated difference* of these means.
 
+For every fixed periodic four-dimensional seed box and every tolerance between zero and log 8, a positive-coupling interval passes the center-only test and fails the full test. Such intervals occur also on a joint growing sequence if the temporal aspect may vary.
+
 A genuine two-dimensional compact SU(2) Wilson control separates the two costs at the numerical tolerance 1/45. On the finite 1024×512 torus at β=175195, the center cost lies below the tolerance and the full cost above it. This separation persists on a growing sequence with fixed aspect and A/β→2log(192/43), where A is the short area. The four-dimensional comparison is exact at finite size. The two-dimensional example addresses the logical inference from center purity to full purity.
 
 **Conjectured** for the new paper deductions pending independent review. **Reproduced** for exact-arithmetic enclosures at the finite and limiting control points.
@@ -42,6 +44,24 @@ At the lower endpoint one can start with b>0 and take the limit using the bounde
 For example, at fixed β and short box the sector test H_c≤c reads Σ_{q≠0}r_q²≥8exp(−c)−1, with r_q=Z_q/Z. The full requirement is H_c+H_w≤c. Along a growing-box trajectory, upper bounds on the two signed integrals with total at most c/(2P) suffice. The same bound on their integrated positive parts would be stronger. Neither positivity of the endpoint costs nor the angular mixture alone gives that estimate.
 
 On a fixed box the marked action laws give a separate derivative check. YM-R83d has β E_S Σ(1−τ_p)→(9W−3)/2, and on the double the limit is (18W−3)/2. Thus βH′→3/2. Every nontrivial purely temporal q has a compact projective Morse–Bott minimum and a finite nonzero normalized limit in YM-R83c. Its raw shifted integral is therefore proportional to β^{−9W/2}; the coupling ratio I_q((1−t)β)/I_q(β) gives β E_q Σ(1−x_p)→9W/2. As Z_q/Z→0 for q≠0, κ_0→1 and βH_c′→0. The fixed-box 3/2 slope is supplied by H_w. This does not commute with the growing-box calculation.
+
+### A strict four-dimensional center-pass / full-fail interval
+
+Fix any finite periodic spatial cubic Wilson box with side L≥2 and integer m≥2. At each β>0 the within-sector cost is strictly positive. To see this, let K be the product normalized electric convolution on spatial links restricted to the physical subspace, and M_s the shifted magnetic multiplier. The symmetric Wilson transfer is √M_s K √M_s and its nonzero spectrum in each center sector agrees with that of √K M_s √K. Each SU(2) electric eigenvalue I_d(β)/I_1(β) is positive at β>0. Moreover 1≥M_s≥a I with a=exp(−6βL³), since there are 3L³ spatial plaquettes of cost at most two. Thus √K M_s √K≥aK on the neutral subspace.
+
+The constant and the trace of one elementary spatial plaquette are linearly independent neutral electric eigenvectors with eigenvalues 1 and ρ₂⁴, where ρ_d=I_d(β)/I_1(β). The four positively or inversely oriented links of this plaquette are distinct even at L=2. Haar integration over one link gives zero mean for its trace. A spatial center flip changes its four-link product by an even sign. By the variational principle the largest two neutral transfer eigenvalues are at least a and aρ₂⁴. In particular
+
+    M−Z_D = 2 Σ_e Σ_{i<j} λ_{e,i}^m λ_{e,j}^m ≥ 2 a^{2m} ρ₂^{4m} > 0.
+
+Here M is the two-replica partition above, and λ are eigenvalues of the original transfer. A quantitative finite lower bound follows from M≤Z² and the upper comparison √K M_s √K≤K. On all ungauged links the trace of K^m is [Σ_{d≥1}d²ρ_d^m]^{3L³}. The sum converges by the Bessel series. Therefore
+
+    H_w ≥ (M−Z_D)/M ≥ 2 a^{2m} ρ₂^{4m} / [Σ_d d²ρ_d^m]^{6L³}.
+
+This bound proves strict separation at every positive coupling. Its constants can become extremely small with size.
+
+The finite compact integrals make H and H_c continuous in β≥0. Both equal zero at β=0. The fixed-box projective and untwisted limits of YM-R83c,d imply H_c→log 8 as β→∞. For any tolerance 0<c<log 8, let β_* be the first crossing H_c(β_*)=c. It is finite and positive. There H=c+H_w>c, so by continuity there is an open interval immediately below β_* on which **H_c<c<H**. No monotonicity of either function is required. This gives a genuine four-dimensional separation on each individual seed-aspect geometry L=2m. The locations and widths as L grows are uncontrolled.
+
+There is also a joint growing sequence at unconstrained temporal aspect. Choose any L_j→∞ and any b_j→∞. At fixed (L_j,b_j), the finite Wilson transfer has a strictly positive normalized ground eigenfunction and a simple top eigenvalue: its integral kernel on gauge-invariant spatial variables is positivity improving and compact. Center invariance puts this unique positive eigenfunction in the neutral sector. The trace is finite at positive period, so as m→∞ its normalized power tends in trace norm to that vacuum projector by the eigenvalue expansion. Choose m_j≥L_j large enough that H_c(b_j)<c on this space-time box. At fixed (L_j,m_j) the β→∞ limit is still log 8, hence a first level-c crossing after b_j exists. The strict interval preceding it contains a coupling β_j>b_j with H_c<c<H. This proves joint divergence of L_j,m_j,β_j *with no prescribed aspect*. It gives no running-coupling or uniform entropy margin on the physical seed trajectory.
 
 ## A compact Wilson control on growing two-dimensional tori
 
