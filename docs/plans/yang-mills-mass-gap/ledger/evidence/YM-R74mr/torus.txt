@@ -1,0 +1,31 @@
+2x2 Z2 torus, u = 1/2, v = 2/3, width two: 32 gauge orbits of 8 configurations each.
+Slab by direct sums over all 256 midpoint slices for each of 32 x 256 pairs of ends.
+Checked: A(z=0) is the constant kernel 1/32; at z=1 every entry is alpha^4 times a constant (alpha = c^-2).
+YM-R74m weights(): all 66560 coefficients of the 5 x 32 x 32 component polynomials agree exactly.
+Independent fine transfer: Tr B^4 = 1064856735286362497/184884258895036416, Tr B^8 = 856937444144951774219397797772802817/34182189187166852111368841966125056
+[single] Z_s (deg 24), Z_d (deg 48) equal the YM-R74m polynomials coefficient by coefficient; 101 does not divide its denominators.
+[single] Z_s(1) = 1064856735286362497/184884258895036416, Z_d(1) = 856937444144951774219397797772802817/34182189187166852111368841966125056; times slice mass^t: the fine-transfer traces; purity 856937444144951774219397797772802817/1133919866684730292245738069688075009
+[single] short leading coefficient: rational part 1 radical part 0 (signs), ~6.014440e-11 after scaling; image mod (101, 20) = 9, (101, 81) = 9
+[single] double leading coefficient: rational part 1 radical part 0 (signs), ~3.589894e-21 after scaling; image mod (101, 20) = 34, (101, 81) = 34
+[single] gcd over F_p, 100 < p < 3000, both sqrt 97: 398 specializations, 398 keep both degrees, 398 coprime, 0 with a shared factor; first coprime Some((101, 20)); shared (p, s, gcd degree) []; degree dropped (p, s) []
+[single] control: after multiplying both by z^2 + sqrt97 z - 3 every degree-preserving specialization finds the shared factor (44 of 44).
+[single] short: N(1) 2 N(2) 10 N(1/2;33/64) 0 N(1/2;3/4) 2; nearest zero in [3883/4096, 1943/2048) (2 zeros below the upper end); distance from 1/2 in [20631/32768, 41277/65536); conjugate counts N(1) 2 N(2) 10, norm by Schur-Cohn 4 20
+[single] double: N(1) 2 N(2) 16 N(1/2;33/64) 0 N(1/2;3/4) 4; nearest zero in [1871/2048, 3745/4096) (2 zeros below the upper end); distance from 1/2 in [39807/65536, 19911/32768); conjugate counts N(1) 2 N(2) 16, norm by Schur-Cohn 4 32
+[rms] Z_s (deg 24), Z_d (deg 48) equal the YM-R74m polynomials coefficient by coefficient; 101 does not divide its denominators.
+[rms] Z_s(1) = 1064856735286362497/3503536769037500416, Z_d(1) = 856937444144951774219397797772802817/12274769891997727533618998089200173056; times slice mass^t: the fine-transfer traces; purity 856937444144951774219397797772802817/1133919866684730292245738069688075009
+[rms] short leading coefficient: rational part 1 radical part 0 (signs), ~3.626220e-12 after scaling; image mod (101, 20) = 51, (101, 81) = 51
+[rms] double leading coefficient: rational part 1 radical part 0 (signs), ~1.299453e-23 after scaling; image mod (101, 20) = 89, (101, 81) = 89
+[rms] gcd over F_p, 100 < p < 3000, both sqrt 97: 398 specializations, 398 keep both degrees, 398 coprime, 0 with a shared factor; first coprime Some((101, 20)); shared (p, s, gcd degree) []; degree dropped (p, s) []
+[rms] control: after multiplying both by z^2 + sqrt97 z - 3 every degree-preserving specialization finds the shared factor (44 of 44).
+[rms] short: N(1) 2 N(2) 6 N(1/2;33/64) 0 N(1/2;3/4) 2; nearest zero in [997/1024, 3991/4096) (2 zeros below the upper end); distance from 1/2 in [37947/65536, 18981/32768); conjugate counts N(1) 2 N(2) 6, norm by Schur-Cohn 4 12
+[rms] double: N(1) 2 N(2) 10 N(1/2;33/64) 0 N(1/2;3/4) 4; nearest zero in [3943/4096, 1973/2048) (2 zeros below the upper end); distance from 1/2 in [18801/32768, 37617/65536); conjugate counts N(1) 2 N(2) 10, norm by Schur-Cohn 4 20
+[full] Z_s (deg 24), Z_d (deg 48) equal the YM-R74m polynomials coefficient by coefficient; 101 does not divide its denominators.
+[full] Z_s(1) = 1064856735286362497/380230366633394176, Z_d(1) = 856937444144951774219397797772802817/144575131710165355126685014190718976; times slice mass^t: the fine-transfer traces; purity 856937444144951774219397797772802817/1133919866684730292245738069688075009
+[full] short leading coefficient: rational part 1 radical part -1 (signs), ~2.890418e-11 after scaling; image mod (101, 20) = 62, (101, 81) = 27
+[full] double leading coefficient: rational part 1 radical part -1 (signs), ~8.288317e-22 after scaling; image mod (101, 20) = 31, (101, 81) = 15
+[full] gcd over F_p, 100 < p < 3000, both sqrt 97: 398 specializations, 397 keep both degrees, 396 coprime, 1 with a shared factor; first coprime Some((101, 20)); shared (p, s, gcd degree) [(823, 624, 1)]; degree dropped (p, s) [(487, 222)]
+[full] at p = 823 the other square root s = 199 gives gcd degree 0
+[full] control: after multiplying both by z^2 + sqrt97 z - 3 every degree-preserving specialization finds the shared factor (44 of 44).
+[full] short: N(1) 2 N(2) 8 N(1/2;33/64) 0 N(1/2;3/4) 2; nearest zero in [1955/2048, 3913/4096) (2 zeros below the upper end); distance from 1/2 in [40227/65536, 20121/32768); conjugate counts N(1) 8 N(2) 8, norm by Schur-Cohn 10 16
+[full] double: N(1) 2 N(2) 16 N(1/2;33/64) 0 N(1/2;3/4) 4; nearest zero in [1901/2048, 3805/4096) (2 zeros below the upper end); distance from 1/2 in [39177/65536, 4899/8192); conjugate counts N(1) 16 N(2) 16, norm by Schur-Cohn 18 32
+Common purity equals YM-R74m: 856937444144951774219397797772802817/1133919866684730292245738069688075009; native masses equal its printed values.

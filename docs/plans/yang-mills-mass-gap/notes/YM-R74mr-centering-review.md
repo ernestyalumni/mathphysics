@@ -6,7 +6,7 @@ Program: `Rust/exact-transfer/examples/ym_r74mr_centering_review.rs`, written fr
 
 ## Result
 
-**Verdict on YM-R74m at `2ff69f9`: accept**, with three optional clarifications (Finding list, items 1–3). **Verdict on YM-R73b at `c993ffe`: accept**, with two optional additions (items 4–5). Every numerical claim of both notes was reproduced by an independent program; the attempts to falsify the joint midpoint implementation and the coprimality certificate over \(\mathbb Q(\sqrt{97})\) failed.
+**Verdict on YM-R74m at `2ff69f9`: accept**, with optional clarifications (Findings 1–3 and 6). **Verdict on YM-R73b at `c993ffe`: accept**, with two optional additions (Findings 4–5). Finding 7 corrects one sentence of YM-R74. Every numerical claim of both notes was reproduced by an independent program; the attempts to falsify the joint midpoint implementation and the coprimality certificate over \(\mathbb Q(\sqrt{97})\) failed.
 
 1. **Scaling and purity.** If every fine spatial factor of plaquette \(p\) is divided by \(c_p>0\) on both copies, the physical masses become \(C^{-t}Z_{\rm s}(1)\) and \(C^{-2t}Z_{\rm d}(1)\), \(C=\prod_pc_p\), so the purity \(Z_{\rm d}(1)/Z_{\rm s}(1)^2\) is unchanged; the value at \(z=0\), the rank-one cut and the YM-R71 cancellation below degree \(m\) are unchanged; the zeros move (§E1). (**conjectured**, paper derivation; the slab-level identity behind it is **reproduced** exactly for the torus and S3.)
 2. **Winding term.** On a closed surface the Haar mean of a slice weight contains, besides the open-face value, contributions of the nontrivial representations whose characters run around the whole surface: \(1+v^F\) on every \(\mathbb Z_2\) lattice torus (the \(v^F\) term is the fundamental class, the only nonempty face set without mod-2 boundary), and \(3/2=11/6-1/3\) on the S3 one-cell torus, where the face holonomy \([a,b]\) of the two winding links is not Haar distributed (§E2). (Derivation **conjectured**; the means **reproduced** for five \(\mathbb Z_2\) tori and the S3 cell.)
@@ -14,7 +14,7 @@ Program: `Rust/exact-transfer/examples/ym_r74mr_centering_review.rs`, written fr
 4. **Disjoint disks and nonvanishing sectors (2×2 torus, \(c=1\)).** The neutral double zero \(\approx0.721106911932+0.567138768090i\) and the full double zero \(\approx0.716467367831+0.567533759874i\) are \(4.656\times10^{-3}\) apart; each lies in its YM-R73b disk of radius \(10^{-6}\) and in a certified disk of radius \(10^{-13}\) that contains exactly one zero of its own trace. In both small disks every other trace is zero-free: the four sector shorts, the four sector doubles, and the full short (at the neutral zero also the full double). The full zero is a cancellation mainly between the neutral and the two single-winding sectors (§E8). (**reproduced**)
 5. **Interpolation singularity versus physical endpoint.** For every positive scalar, every factor \(1+xf\) is at least \(1-x\) on \([0,1]\), so \(Z_{\rm s},Z_{\rm d}\) and the neutral traces are positive there and their logarithms are real-analytic on a neighborhood of \([0,1]\). The zeros inside \(|z|<1\) are singularities of the auxiliary interpolation: they limit the Taylor expansion about the electric reference \(z=0\), not the positive endpoint value. On the 2×2 torus \(D(\tfrac12,\tfrac{33}{64})\supset[0,1]\) is zero-free for the neutral and full traces and, after the forced zeros at \(z=0\) are removed, for every sector trace (§E3, §E8). (Positivity **conjectured**, paper; disks **reproduced**.)
 6. **The YM-R74 periods.** In the S3 family with equal widths two and the Haar-mean scalar \(3/2\), \(Z_{\rm d}\) has exactly two zeros in the closed disk \(|z|\le\tfrac32\) at \(m=12\) and \(m=16\), as YM-R74 reported, and also at \(m=11,13,14,15\); it has none for \(m\le10\), and \(Z_{\rm s}\) has none for \(m\le16\). The nearest-zero radius of \(\operatorname{Tr}A^n\) decreases, not monotonically, from \(1.7509\) (\(n=4\)) to \(1.4961\) (\(n=32\)); it stays above one in the computed range (§E9). (**reproduced**)
-7. TORUSSCAN (§E10). (**reproduced**)
+7. **Other scalars on the 2×2 torus.** Over 32 rational per-face scalars \(\alpha=c^{-2}\in[\frac1{20},\frac{13}{10}]\), both polynomials are zero-free on the closed unit disk exactly for the tested \(\alpha\le\frac{39}{100}\), far from every centering choice (\(\alpha=1\), \(0.914\), \(0.692\), and the Perron choice \(\approx0.818\), all of which keep two zeros of each inside). There the radius of \(\log(Z_{\rm s}^2/Z_{\rm d})\) is below \(1.0117\), and the zeros approach \([0,1]\): the exact distance from \(\frac12\) to the nearest zero of \(Z_{\rm d}\) falls from \(0.607\) (\(\alpha=1\)) to \(0.533\) (\(\alpha=\frac3{10}\)) and \(0.506\) (\(\alpha=\frac1{20}\)). No tested scalar gives a Taylor radius above one together with a zero-free disk \(D(\frac12,r)\), \(r\ge0.55\), about the segment (§E10). (**reproduced**; locations floating)
 
 ## Labels
 
@@ -47,8 +47,10 @@ Program: `Rust/exact-transfer/examples/ym_r74mr_centering_review.rs`, written fr
 1. (R74m, optional.) The S3 statement that Haar centering "restores convergence of the marked log defect at \(z=1\)" is correct for the three schedules of total time 12. In the equal-width family the zero-free disk about \(0\) shrinks with the period (§E9; YM-R74 §7). A sentence saying that the restored radius is not shown to be uniform in the period would prevent a misreading.
 2. (R74m, optional.) The identity \(\int\prod_p(1+v\varphi_p)=1+v^F\) needs only a closed connected two-dimensional cell complex: \(\partial S=0\) mod 2 forces \(S\in H_2(\Sigma;\mathbb Z_2)=\{\varnothing,\Sigma\}\). The hypothesis "two distinct faces incident to each link" is not needed (the \(1\times1\) and \(1\times2\) tori also give \(1+v^F\)), and "closed planar torus" should read "closed two-dimensional lattice torus".
 3. (R74m, optional.) The coprimality sentence is correct. It may help to record why the degree check is essential: for the slice-Haar polynomials a specialization at \((487,\sqrt{97}\mapsto222)\) loses a degree, and one at \((823,624)\) has a shared linear factor although the polynomials are coprime over \(\mathbb Q(\sqrt{97})\).
-4. (R73b, optional.) The non-neutral sector traces vanish at \(z=0\) to order exactly 4 (short) and 8 (double), because the sector blocks vanish to order two. Their individual logarithms are therefore singular at the reference point, and only the neutral sector and the full trace have the normalization \(S(0)=D(0)=1\). Apart from \(z=0\), every sector trace is zero-free on \(D(\frac12,\frac{33}{64})\). Stating this would make clear in which sense the sectors are compared.
-5. (R73b, register.) The Labels paragraph uses the word "receipt"; the program's register uses "record" or "evidence".
+4. (R73b, optional.) The non-neutral sector traces vanish at \(z=0\) to order exactly 4 (short) and 8 (double); at \(z=0\) the slab is the rank-one projection onto the neutral constants, so every non-neutral block vanishes there. Their individual logarithms are therefore singular at the reference point, and only the neutral sector and the full trace have the normalization \(S(0)=D(0)=1\). Apart from \(z=0\), every sector trace is zero-free on \(D(\frac12,\frac{33}{64})\). Stating this would make clear in which sense the sectors are compared.
+5. (R73b, register.) The Labels paragraph refers to `neutral.txt` with a word outside the program's register; "record" or "evidence" is the agreed term.
+6. (R74m, information.) The torus conclusion is correct for the three tested scalars, and the note already says that they do not exhaust positive normalizations. The scan of §E10 shows what lies beyond them: scalars with \(\alpha\le\frac{39}{100}\) clear the closed unit disk, but only by moving the zeros toward \(z=1\). Adding this sentence would keep the torus result from being read as "no scalar works" or as "some scalar works without cost".
+7. (YM-R74, correction to a sentence.) "\(D(0,\frac32)\) fails from \(m=12\) on" should read "from \(m=11\) on"; \(m=11\) was not computed there (§E9).
 
 ## Evidence
 
@@ -92,7 +94,7 @@ Every mark satisfies \(f\ge-1\) for every \(c>0\) (electric: \(p_w\ge0\); square
 
 ### E4. The YM-R73b Fourier representation, re-derived
 
-With ends \(x,y\), midpoint \(U\), \(s_e=x_ey_e\), \(b_e=x_eU_e\): the conditional law of \(U_e\) is proportional to \((1+ux_eU_e)(1+uU_ey_e)\), so \(\mathbb E[b_e\mid x,y]=u(1+s_e)/(1+u^2s_e)\), i.e. \(\frac45\) or \(0\) at \(u=\frac12\). Since \(\varphi_p(U)=F_p\prod_{e\in\partial p}b_e\), the marked face factor is \(1+zvF_p+z(vF_p+v^2)\prod_{\partial p}b_e\). Expanding over the face set \(S\) carrying the last term and averaging each edge factor \((1+zu^2s_e)\), the character \(\chi_b(s)\) and the conditional mean over uniform \(s_e\) gives \(u(1+zu^2)/(1+u^2)\) on \(\partial S\) (both for \(e\in b\) and \(e\notin b\)), \(zu^2\) on \(b\setminus\partial S\), and \(1\) elsewhere, which is \(H_b(S)\). Expanding the remaining \(F_p\) factors over \(A\) and averaging \(\chi_a\chi_b\chi_{\partial A}\) over \(x\) forces \(\partial A=a\oplus b\); the per-face factors are \(1\), \(zv\) (\(p\notin S\)) and \(zv^2\), \(zv\) (\(p\in S\)) for \(p\notin A\), \(p\in A\), which is the matrix \(M\). On the torus \(\partial A=a\oplus b\) has the two solutions \(A\), \(A^c\) when \(a,b\) are homologous and none otherwise. This agrees with YM-R73b. I did not rerun its code path; the sector traces were instead computed by projectors (§E8).
+With ends \(x,y\), midpoint \(U\), \(s_e=x_ey_e\), \(b_e=x_eU_e\): the conditional law of \(U_e\) is proportional to \((1+ux_eU_e)(1+uU_ey_e)\), so \(\mathbb E[b_e\mid x,y]=u(1+s_e)/(1+u^2s_e)\), i.e. \(\frac45\) or \(0\) at \(u=\frac12\). Since \(\varphi_p(U)=F_p\prod_{e\in\partial p}b_e\), the marked face factor is \(1+zvF_p+z(vF_p+v^2)\prod_{\partial p}b_e\). Expanding over the face set \(S\) carrying the last term and averaging each edge factor \((1+zu^2s_e)\), the character \(\chi_b(s)\) and the conditional mean over uniform \(s_e\) gives \(u(1+zu^2)/(1+u^2)\) on \(\partial S\) (both for \(e\in b\) and \(e\notin b\)), \(zu^2\) on \(b\setminus\partial S\), and \(1\) elsewhere, which is \(H_b(S)\). Expanding the remaining \(F_p\) factors over \(A\) and averaging \(\chi_a\chi_b\chi_{\partial A}\) over \(x\) forces \(\partial A=a\oplus b\); the per-face factors are \(1\), \(zv\) (\(p\notin S\)) and \(zv^2\), \(zv\) (\(p\in S\)) for \(p\notin A\), \(p\in A\), which is the matrix \(M\). On the torus \(\partial A=a\oplus b\) has the two solutions \(A\), \(A^c\) when \(a,b\) are homologous and none otherwise. This agrees with YM-R73b. Its code, which compares the two representations at 13 points, was replayed (§E5) but not re-implemented; my sector traces come from projectors instead (§E8).
 
 ### E5. Replays and the independent torus transfer
 
@@ -114,7 +116,7 @@ Independent program:
     $R torus <dump> > torus.txt   # 53 s
     $R sectors > sectors.txt      # 5 s
     $R s3 > s3.txt                # 9 s
-    $R torus-scan > torus-scan.txt  # 2.5 min
+    $R torus-scan > torus-scan.txt  # 4 min
     $R family > family.txt        # 6.5 min
 
 The torus slab is built by summing, for each of the 32 orbit representatives \(x\) and each of the 256 right ends \(y\), the bridge weight \(\prod_e(2+x_eh_e)(2+h_ey_e)\) times \(\prod_p\bigl(9(1-z)+\alpha z\,(3W_p(x))(3W_p(h))\bigr)\) over all 256 midpoints \(h\), with the electric factor \((1\pm z/4)\), the bridge normalization \(\prod_en_e\) (\(n_e=10\) or \(6\)), \(9^4\) and the Haar prior \(\frac1{256}\); \(\alpha=c^{-2}\) is kept as a second variable. The dump script only imports the YM-R74m module and prints its data. Decisive lines of `torus.txt`:
@@ -170,7 +172,7 @@ S3, equal widths two, \(c=\frac32\); \(Z_{\rm s}(m)=\operatorname{Tr}A^m\), \(Z_
 |---|---|---|---|---|---|---|---|
 | \(Z_{\rm s}\), \(Z_{\rm d}\) | 0, 0 | 0, 2 | 0, 2 | 0, 2 | 0, 2 | 0, 2 | 0, 2 |
 
-The YM-R74 values of \(\kappa_m\) are reproduced to seven digits at \(m=2,\dots,6,8,10,12,16\), and \(Z_{\rm s}(1)^2/Z_{\rm d}(1)\) is identical in the \(c=1\) marking. Certified nearest-zero brackets of \(\operatorname{Tr}A^n\) (exact bisection to \(2^{-16}\); two zeros, a conjugate pair, below each upper end; lower ends shown):
+The YM-R74 values of \(\kappa_m\) are reproduced to their printed seven digits at \(m=2,\dots,6,8,10,12,16\), and \(Z_{\rm s}(1)^2/Z_{\rm d}(1)\) is identical in the \(c=1\) marking. Certified nearest-zero brackets of \(\operatorname{Tr}A^n\) (exact bisection to \(2^{-16}\); none below each lower end and two below each upper end; lower ends shown):
 
 | \(n\) | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 28 | 32 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -180,7 +182,21 @@ The YM-R74 values of \(\kappa_m\) are reproduced to seven digits at \(m=2,\dots,
 
 ### E10. Scalars on the 2×2 torus (`torus-scan.txt`)
 
-TORUSSCANTEXT
+The bivariate slab of §E5 is specialized at rational \(\alpha=c^{-2}\); the purity does not depend on \(\alpha\). For each \(\alpha\) the program gives the exact count in \(|z|\le1\) (Routh and Schur–Cohn agree), the exact count in \(D(\frac12,\frac{33}{64})\), an exact bracket of the nearest-zero modulus, an exact bracket of the distance from \(\frac12\) to the nearest zero (\(D(\frac12,r)\supset[0,1]\) iff \(r>\frac12\)), and a floating location, printed only when it agrees with the exact bracket. The one-step Perron eigenvalue is \(\lambda_0\approx1.493878\). Selected rows for \(Z_{\rm d}\) (\(Z_{\rm s}\) behaves alike):
+
+| \(\alpha\) | zeros in \(\lvert z\rvert\le1\) | nearest modulus | location | distance from \(\frac12\) |
+|---|---|---|---|---|
+| \(1/20\) | 0 | \([1.0049,1.0059)\) | (floating unreliable) | \([0.5059,0.5069)\) |
+| \(1/5\) | 0 | \([1.0107,1.0117)\) | \(0.9983-0.1608i\) | \([0.5234,0.5244)\) |
+| \(3/10\) | 0 | \([1.0069,1.0078)\) | \(0.9796+0.2335i\) | \([0.5331,0.5341)\) |
+| \(39/100\) | 0 | \([1.0000,1.0010)\) | \(0.9563+0.2933i\) | \([0.5419,0.5429)\) |
+| \(2/5\) | 2 | \([0.9991,1.0000)\) | \(0.9534+0.2996i\) | \([0.5429,0.5438)\) |
+| \(9/13\) (RMS) | 2 | \([0.9631,0.9641)\) | \(0.8486+0.4558i\) | \([0.5730,0.5740)\) |
+| \(0.8182\) (Perron) | 2 | \([0.9436,0.9446)\) | \(0.7960-0.5073i\) | \([0.5866,0.5876)\) |
+| \(1\) | 2 | \([0.9135,0.9144)\) | \(0.7165+0.5675i\) | \([0.6071,0.6080)\) |
+| \(13/10\) | 12 | \([0.7034,0.7043)\) | \(-0.5379-0.4544i\) | \([0.6392,0.6401)\) |
+
+As \(\alpha\) decreases from one, the zero pair slides along a curve with modulus between \(0.91\) and \(1.015\) toward \(z=1\); for \(\alpha\ge\frac{23}{20}\) other zeros near the negative axis become nearest. In the limit \(\alpha\to0\) every square factor tends to \(1-z\), so zeros must accumulate at \(z=1\). The floating Aberth locations contradict the exact brackets at \(\alpha\le\frac3{20}\) for \(Z_{\rm d}\) and are not used there.
 
 ## Not done / not checked
 
@@ -192,8 +208,8 @@ TORUSSCANTEXT
 
 ## Questions for the strategist
 
-1. YM-R73r (finding 4) shows that on one square the Perron scalar \(c=\lambda_0\) removes the width drift that the Haar mean leaves. On the 2×2 torus, TORUSQUESTION
-2. Should the next normalization test use a volume-dependent reference (YM-R72) rather than scalars, given that no positive scalar changes the purity and the torus zeros are not removed by the tested scalars?
+1. YM-R73r (finding 4) shows that on one square the Perron scalar \(c=\lambda_0\) removes the width drift that the Haar mean leaves. On the 2×2 torus the Perron scalar keeps two zeros of each polynomial inside the unit disk, and the scalars that clear the disk push the zero pair toward \(z=1\) (§E10). Is this pair a consequence of the nearly degenerate winding sectors noted in YM-R73, which a scalar cannot separate? If so, the next normalization test would be a sector-resolved reference that removes the winding sectors from the reference law, rather than another scalar.
+2. Should such a test use a volume-dependent reference (YM-R72) from the outset, since every scalar leaves the purity unchanged and only moves the auxiliary zeros?
 
 ## Resume here
 

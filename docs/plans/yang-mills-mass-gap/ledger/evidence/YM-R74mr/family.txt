@@ -1,0 +1,30 @@
+S3, equal widths 2, Haar-mean scalar c = 3/2; Z_s(m) = Tr A^m, Z_d(m) = Tr A^(2m). Closed disk |z| <= 3/2:
+  m =  2: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~3.426810e-1 (YM-R74 value reproduced)
+  m =  3: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~1.058866e-1 (YM-R74 value reproduced)
+  m =  4: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~3.438809e-2 (YM-R74 value reproduced)
+  m =  5: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~1.152119e-2 (YM-R74 value reproduced)
+  m =  6: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~3.934237e-3 (YM-R74 value reproduced)
+  m =  7: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~1.359040e-3
+  m =  8: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~4.727366e-4 (YM-R74 value reproduced)
+  m =  9: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~1.651260e-4
+  m = 10: zeros of Z_s 0, Z_d 0 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~5.782213e-5 (YM-R74 value reproduced)
+  m = 11: zeros of Z_s 0, Z_d 2 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~2.027770e-5
+  m = 12: zeros of Z_s 0, Z_d 2 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~7.117508e-6 (YM-R74 value reproduced)
+  m = 13: zeros of Z_s 0, Z_d 2 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~2.499575e-6
+  m = 14: zeros of Z_s 0, Z_d 2 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~8.780927e-7
+  m = 15: zeros of Z_s 0, Z_d 2 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~3.085285e-7
+  m = 16: zeros of Z_s 0, Z_d 2 (Routh = Schur-Cohn; no zero on |z| = 3/2); kappa_m ~1.084172e-7 (YM-R74 value reproduced)
+Nearest zero of Tr A^n (c = 3/2), certified bracket [lo, hi) with the number of zeros below hi:
+  n =  4: [114747/65536, 28687/16384) ~[1.750900, 1.750916), 2 zeros
+  n =  6: [102173/65536, 51087/32768) ~[1.559036, 1.559052), 2 zeros
+  n =  8: [49901/32768, 99803/65536) ~[1.522858, 1.522873), 2 zeros
+  n = 10: [50019/32768, 100039/65536) ~[1.526459, 1.526474), 2 zeros
+  n = 12: [98799/65536, 6175/4096) ~[1.507553, 1.507568), 2 zeros
+  n = 14: [98717/65536, 49359/32768) ~[1.506302, 1.506317), 2 zeros
+  n = 16: [49289/32768, 98579/65536) ~[1.504181, 1.504196), 2 zeros
+  n = 18: [6145/4096, 98321/65536) ~[1.500244, 1.500259), 2 zeros
+  n = 20: [98329/65536, 49165/32768) ~[1.500381, 1.500397), 2 zeros
+  n = 22: [49107/32768, 98215/65536) ~[1.498627, 1.498642), 2 zeros
+  n = 24: [49079/32768, 98159/65536) ~[1.497772, 1.497787), 2 zeros
+  n = 28: [49043/32768, 98087/65536) ~[1.496674, 1.496689), 2 zeros
+  n = 32: [49025/32768, 98051/65536) ~[1.496124, 1.496140), 2 zeros

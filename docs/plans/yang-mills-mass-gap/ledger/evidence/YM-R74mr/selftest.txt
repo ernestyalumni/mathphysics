@@ -1,0 +1,1 @@
+selftest: Routh, Schur-Cohn, shifted counts, modular gcd and Rouche controls pass

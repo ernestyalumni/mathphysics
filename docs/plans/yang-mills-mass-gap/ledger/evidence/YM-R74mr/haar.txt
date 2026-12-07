@@ -1,0 +1,13 @@
+Z2 closed tori, slice weight prod_p (1 + v phi_p), v = 2/3, mean over independent links:
+  1x1: F = 1, mean 5/3 = 1 + v^F
+  1x2: F = 2, mean 13/9 = 1 + v^F
+  2x2: F = 4, mean 97/81 = 1 + v^F
+  2x3: F = 6, mean 793/729 = 1 + v^F
+  3x3: F = 9, mean 20195/19683 = 1 + v^F
+  S3 trivial: d = 1, mean of chi([a,b]) = 1/1, hat W = 11/6
+  S3 sign: d = 1, mean of chi([a,b]) = 1/1, hat W = -1/6
+  S3 standard: d = 2, mean of chi([a,b]) = 1/2, hat W = -1/3
+S3 one-cell torus, W = 1 + [ab != ba]: closed mean 3/2 = open-face mean 11/6 + winding terms -1/3
+  max |c^-2 W W - 1| at c = 1: 16/9
+  max |c^-2 W W - 1| at c^2 = 1 + v^2: 12/13
+  max |c^-2 W W - 1| at c^4 = 1 + v^4: ~1.538365

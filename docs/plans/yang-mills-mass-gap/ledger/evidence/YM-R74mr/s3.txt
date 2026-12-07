@@ -1,0 +1,21 @@
+S3 one-cell model: 36 holonomy pairs, 11 simultaneous-conjugacy orbits; link step keeps with probability 1/2, else redraws Haar.
+Checked: at z = 1 the c = 3/2 slab equals (2/3)^w times the c = 1 slab, entrywise.
+[2, 3, 2, 3, 2] c=1: gcd(Z_s, Z_d) over F_p (100 < p < 400): 44 of 44 degree-preserving specializations coprime; shared at []
+[2, 3, 2, 3, 2] c=1 short: degree 15, N(1) 5, N(2) 5 (Schur-Cohn agrees); nearest zero in [12927/32768, 6465/16384) with 1 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [29313/32768, 7329/8192)
+[2, 3, 2, 3, 2] c=1 double: degree 30, N(1) 10, N(2) 10 (Schur-Cohn agrees); nearest zero in [12693/32768, 1587/4096) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [3633/4096, 29067/32768)
+[2, 3, 2, 3, 2] c=3/2: gcd(Z_s, Z_d) over F_p (100 < p < 400): 44 of 44 degree-preserving specializations coprime; shared at []
+[2, 3, 2, 3, 2] c=3/2 short: degree 15, N(1) 0, N(2) 2 (Schur-Cohn agrees); nearest zero in [26793/16384, 53589/32768) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [24255/16384, 48513/32768)
+[2, 3, 2, 3, 2] c=3/2 double: degree 30, N(1) 0, N(2) 4 (Schur-Cohn agrees); nearest zero in [50733/32768, 3171/2048) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [45285/32768, 5661/4096)
+[2, 2, 2, 2, 2, 2] c=1: gcd(Z_s, Z_d) over F_p (100 < p < 400): 44 of 44 degree-preserving specializations coprime; shared at []
+[2, 2, 2, 2, 2, 2] c=1 short: degree 18, N(1) 6, N(2) 6 (Schur-Cohn agrees); nearest zero in [23535/32768, 11769/16384) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [19905/16384, 39813/32768)
+[2, 2, 2, 2, 2, 2] c=1 double: degree 36, N(1) 12, N(2) 12 (Schur-Cohn agrees); nearest zero in [23433/32768, 5859/8192) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [2487/2048, 39795/32768)
+[2, 2, 2, 2, 2, 2] c=3/2: gcd(Z_s, Z_d) over F_p (100 < p < 400): 42 of 42 degree-preserving specializations coprime; shared at []
+[2, 2, 2, 2, 2, 2] c=3/2 short: degree 18, N(1) 0, N(2) 4 (Schur-Cohn agrees); nearest zero in [12771/8192, 51087/32768) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [87/64, 44547/32768)
+[2, 2, 2, 2, 2, 2] c=3/2 double: degree 36, N(1) 0, N(2) 8 (Schur-Cohn agrees); nearest zero in [24699/16384, 49401/32768) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [21201/16384, 42405/32768)
+[3, 3, 3, 3] c=1: gcd(Z_s, Z_d) over F_p (100 < p < 400): 42 of 42 degree-preserving specializations coprime; shared at []
+[3, 3, 3, 3] c=1 short: degree 12, N(1) 4, N(2) 4 (Schur-Cohn agrees); nearest zero in [11367/32768, 5685/16384) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [13329/16384, 26661/32768)
+[3, 3, 3, 3] c=1 double: degree 24, N(1) 8, N(2) 8 (Schur-Cohn agrees); nearest zero in [11361/32768, 2841/8192) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [26517/32768, 3315/4096)
+[3, 3, 3, 3] c=3/2: gcd(Z_s, Z_d) over F_p (100 < p < 400): 42 of 42 degree-preserving specializations coprime; shared at []
+[3, 3, 3, 3] c=3/2 short: degree 12, N(1) 0, N(2) 2 (Schur-Cohn agrees); nearest zero in [28023/16384, 56049/32768) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [26949/16384, 53901/32768)
+[3, 3, 3, 3] c=3/2 double: degree 24, N(1) 0, N(2) 4 (Schur-Cohn agrees); nearest zero in [51921/32768, 12981/8192) with 2 below; D(1/2,33/64), D(1/2,3/4) zero-free; distance from 1/2 in [24651/16384, 49305/32768)
+Native masses identical for all six schedule-scalar pairs; purity 30843828394152184147366808771704515841/30965414351039868146809270179275038083 equals YM-R74m.
