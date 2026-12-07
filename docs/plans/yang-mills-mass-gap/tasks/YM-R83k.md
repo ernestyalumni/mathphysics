@@ -1,0 +1,3 @@
+# YM-R83k. Uniform rare overlap of the positive whole-sheet estimator
+
+Analyze the good event of YM-R83j under the physical periodic untwisted SU(2) Wilson ensemble at weak coupling. Derive its fixed-box Laplace variational problem, construct equality cases for temporal sheets, and seek a bound along growing even/dyadic rectangular tori with β tending to infinity, including logarithmic tuning. Give the positive site-reflection inequality, local block dissemination, wrap multiplicities and assumptions explicitly. Independently test multiple local patterns and dual-sheet counts with a genuine finite lattice. Distinguish the event probability, the physical partition ratio, and the independent-sampling cost of plaquette telescoping. Do not access production logs.
