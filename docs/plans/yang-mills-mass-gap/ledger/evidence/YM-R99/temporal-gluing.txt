@@ -1,0 +1,7 @@
+Two-stage periodic control, 4096 fine configurations: reflected expectation = two-seam squared mean = 6561/819400.
+Conditioning on one seam leaves covariance 26040609/6714163600; overlapping tag correction near plane 52227/3277600.
+One boundary-sign change, exact TV on interior output 81/1300.
+Compact one-face rotated boundary: direct shift and one-plaquette conditional-score series agree through coefficient 30.
+Exact multistep recurrence and uniform buffer checked on 128 schedules.
+All 255 nonempty masks on the 8-site circle satisfy both connected-cover diameter charges.
+Same compact one-output noise and marginal; two central-predictor posteriors give exact coarse corner odds 289/64 and 1.
