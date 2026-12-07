@@ -2,7 +2,7 @@
 
 ## Result
 
-At fixed rectangular four-torus size, every rank-two center twist of the defining SU(2) Wilson action has a finite, strictly positive weak-coupling partition limit after the usual electric normalization. That limit is exactly two divided by three signed scalar lattice determinants. Rank-four twists have a strictly positive minimum shifted action. On the original periodic spatial box each nonzero purely temporal twist ratio is therefore of order β^(−3/2)/log β; all eight physical electric-flux sectors approach equal weight. Each sector's own purity divided by the complete purity tends to eight. In the subsequent large-box limit at the seed aspect L=2m, the ratios between successive temporal twists tend to 0.685090521277… and 0.814714522323…. The purely magnetic twist has a separate, finite ordered-limit cover cost.
+At fixed rectangular four-torus size, every rank-two center twist of the defining SU(2) Wilson action has a finite, strictly positive weak-coupling partition limit after the usual electric normalization. That limit is exactly two divided by three signed scalar lattice determinants. Rank-four twists have a strictly positive minimum shifted action. As β→∞ at each fixed original periodic box, every nonzero purely temporal twist ratio has order β^(−3/2)/log β and all eight physical electric-flux sectors approach weight 1/8. Each sector's own purity divided by the complete purity tends to eight. In the subsequent large-box limit at the seed aspect L=2m, the ratios between successive temporal twists tend to 0.685090521277… and 0.814714522323…. The purely magnetic twist has a separate, finite ordered-limit cover cost.
 
 ## Labels
 
