@@ -223,7 +223,35 @@ The branch gained one commit after the pin, `4872b31` ("YM-R73 correction: 1x2 s
 - Result 4 still asserts that "the radius decreases with the spatial graph" without naming the normalization. No normalization test exists for strips or the torus.
 - The sign-order sentence (E0.6(a)) and Result 6 are unchanged.
 
-**Verdict on the final author diff:** `changes`. Requested: (1) the normalization statement of E0.3–E0.5 in Results 1, 3, 4 and 6; (2) the corrected sign order; (3) the stale S3 \(m=8\) entries; (4) either complete or drop the provisional finer radii of the \(1\times2\) correction.
+**Verdict on the author diff at `4872b31`:** `changes`. Requested: (1) the normalization statement of E0.3–E0.5 in Results 1, 3, 4 and 6; (2) the corrected sign order; (3) the stale S3 \(m=8\) entries; (4) either complete or drop the provisional finer radii of the \(1\times2\) correction.
+
+## Review of the final YM-R73 commit `d54fe1c` (`020cc19..d54fe1c`)
+
+`d54fe1c` changes only the note and `bracket.txt`.
+
+- **F1.** The finer \(1\times2\) bracket is now recounted in `bracket.txt`: \(Z_{\rm d}\) has 0 zeros in \(|z|<448089/524288\) and 2 in \(|z|<224045/262144\). With the modular gcd of degree 0 and \(Z_{\rm s}\) zero-free below \(0.883998\), the radius at \((9/10,12,4)\) on the \(1\times2\) strip is a conjugate pair of zeros of \(Z_{\rm d}\) with modulus in \([448089/524288,224045/262144)\). This satisfies request (4). I did not recount it with my own program, which handles one plaquette only.
+- **F2.** Result 4 is restated with the strip numbers \(1.0103, 0.88222, 0.82147\) at \((9/10,12,2)\) and drops "S3 radius 1.54 at \(v=1/3\)". All of these are radii for \(c=1\). The sentence "at fixed slab data the radius decreases with the spatial graph" still does not name the normalization.
+- **F3.** The note adds a Resume section that lists "the unshifted magnetic normalization" as future work. Results 1, 3 and 6 still do not state that the radius depends on a scalar normalization that leaves \(\kappa\) unchanged (E0.3–E0.5). Request (1) stands.
+- **F4.** The sign-order sentence (line 60 at `d54fe1c`) is unchanged. Request (2) stands.
+- **F5. New: the two S3 entries at \(m=8\) are wrong in the third or fourth digit in both versions.** Exact Hermite brackets (`ledger/evidence/YM-R73r/s3m8.txt`, 1473 s; degree 48) give the following.
+  - \((v,w)=(1/3,3)\): no zero of \(Z_{\rm d}\) in \(|z|\le1.543399514\), and 2 zeros in \(|z|<1.543399558\). \(Z_{\rm s}\) is zero-free up to \(1.548566715\). The radius is therefore \(1.54340\), against the note's \(1.5420\) and the later floating value \(1.5427\).
+  - \((1,2)\): the radius is \(0.714533\) (\(Z_{\rm d}\); \(Z_{\rm s}\) zero-free to \(0.716722\)), against \(0.7138\) and \(0.7143\).
+
+  Both rows are marked "not certified" in `s3.txt`, but the note's table presents them as values. The disk counts in \(|z|<1\) and \(|z|<2\) agree in all three computations. My own floating roots for these degree-48 polynomials were also unreliable: the exact counts exclude the floating candidate \(-1.465\) of \(Z_{\rm d}\). This explains why the fast path failed and exact bisection was needed. Request (3) stands, with the exact values.
+
+**Verdict on the final author diff `d54fe1c`:** `changes`. Requests (1)–(3) stand; (4) is met.
+
+## Comparison with the PI's ARM work and YM-R74m (read after `a35a1ed`)
+
+Material read: the executor's summary of the PI's 15:52 note (I did not open the PI queue file); YM-R74m at `2ff69f9` (`notes/YM-R74m-haar-centering.md`, `ledger/evidence/YM-R74m/s3.tsv`); the tracker comments on items 42 and 13 that cite them. The PI and YM-R74m use an independent method: a Cayley transform with integer Routh rows in Python, on a different machine for the PI. Mine is Hermite inertia in Rust.
+
+- **C1. S3 normalization (my E0.3): confirmed independently.** The PI's bracket for the doubled polynomial of the five-slab control at the Haar mean \(c=3/2\) is \([50733/32768,3171/2048]=[1.548248,1.548340]\). It contains my bracket \([1.5482799,1.5482801]\) (`normalize.txt`). The short polynomial also agrees: YM-R74m gives \([26793/16384,53589/32768]\) and I give \([1.6353921,1.6353923]\). At \(c=1\), YM-R74m gives \([12693/32768,1587/4096]\ni0.3873894\) and \([12927/32768,6465/16384]\ni0.3945631\) with multiplicity one. The counts agree in every row: 5/10 → 0/0 in \(|z|<1\), and 5/10 → 2/4 in \(|z|<2\). The exact invariance of the physical ratio is confirmed by both. On the other two YM-R74m schedules, \(2^6\) and \(3^4\), my `segment.txt` reproduces the counts and brackets that had finished when this was written (for example, \(2^6\), \(c=1\), short: \([0.718232,0.718248)\) against \([23535/32768,11769/16384]\)).
+- **C2. Disks about the physical segment.** YM-R74m and the PI report \(D(\tfrac12,\tfrac34)\) and \(D(\tfrac12,\tfrac{33}{64})\) zero-free for all twelve S3 polynomials, including the original marking. My shifted Hermite counts give 0 in both disks for each row completed in `segment.txt`. The distances from \(\tfrac12\) agree: \(0.89437\)–\(0.89474\) against YM-R74m's \([29313/32768,7329/8192]\), and \(0.88690\)–\(0.88722\) against \([3633/4096,29067/32768]\). This confirms the reading of R73 Result 5 and of my E0.6(e): at fixed couplings the obstruction concerns the disk about \(0\), not a neighborhood of \([0,1]\).
+- **C3. Large width and the overlap condition (my E0.4–E0.5): not tested by the PI or YM-R74m.** These stand on my computation alone: the closed form reproduces R73's branch table, and at \(c=\lambda_0\) the radius is \(2.25328\) uniformly in \(w\). There is no disagreement. YM-R74m tests width 2 only, where the rank-two limit does not apply.
+- **C4. The \(2\times2\) torus under local normalizations (YM-R74m).** The single-face mean, the local RMS and the exact slice Haar mean \(1+v^F\) all leave zeros inside the unit disk. This is consistent with my E0.5, which says that scalar normalization removes the drift but not the mismatch between the mark-free boundary state and the vacuum. YM-R74m did not test the Perron normalization \(c^F=\lambda_0\) (the transfer eigenvalue, not the Haar mean), and its note says the tested families do not exhaust positive normalizations. I did not compute the torus. The torus claim and my one-square claim are about different normalizations and widths, so they do not conflict.
+- **C5. Disagreements: none on any number.** One difference of emphasis: YM-R74m calls Haar centering a restoration of convergence at \(z=1\) on the S3 schedules. By E0.4–E0.5 and the S3 large-width rows (\(c=3/2\) gives \(1.066\) at \(w=8\) and \(0.550\) at \(w=16\)), Haar centering alone does not survive large widths. Only the Perron normalization does, at \(1.746\). The YM-R74m statement is correct for the fixed schedules it tests.
+
+**Which of my initial findings survive.** E0.1 and E0.2 survive, and the five-slab control numbers are also confirmed by YM-R74m. E0.3 survives and is confirmed independently by the PI's ARM work and YM-R74m. E0.4 and E0.5 survive; others neither confirmed nor contradicted them. Of E0.6, items (a)–(e) survive, and (f) is resolved by the author (`strips-a/b/c.txt`). The YM-R72 verdict is unchanged. New since the initial verdict: F5, the exact S3 \(m=8\) radii.
 
 ## Not done / not checked
 
@@ -233,6 +261,9 @@ The branch gained one commit after the pin, `4872b31` ("YM-R73 correction: 1x2 s
 - SU(2) was not computed; no growing-volume computation of \(\sigma^2\).
 - Of the YM-R72 programs only `one_square threshold` and the two-square truncation run were replayed; the grid runs `one-square-G128/G256` were not.
 - Normalizations other than one scalar per slice (per-mark constants, electric rescaling, placement of the slice weight) were analyzed only in the large-width limit by hand.
+- `segment.txt` was still running at the final commit. The committed copy holds the rows finished by then: the five-slab schedule at both \(c\), and the first \(2^6\) row. The remaining \(2^6\) and \(3^4\) rows of YM-R74m were not reproduced.
+- The YM-R74m torus computations and the PI's ARM outputs were not replayed. They were compared only through their published brackets.
+- The program runs on desktop CPU only. Process times were up to 25 min per mode (`s3m8`). Time stamps: computations through 16:27 UTC on 2026-12-06; the commits on 2026-12-07 from 02:51 UTC, after the day window.
 
 ## Questions for the strategist
 

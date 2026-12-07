@@ -2,7 +2,7 @@
 //!
 //! From Rust/exact-transfer:
 //!     cargo run --release --offline --example ym_r73r_zero_audit -- <mode>
-//! Modes: selftest, control, normalize, s3norm, s3m8, witness, equimodular, branch.
+//! Modes: selftest, control, normalize, s3norm, s3m8, segment, witness, equimodular, branch.
 //!
 //! This program shares no code with ym_r73_slab_zeros.rs. It works on the unreduced cut
 //! configurations, averages the vertex gauge explicitly at the far end of each slab, obtains the
@@ -1123,6 +1123,41 @@ fn main() {
         "equimodular" => equimodular(),
         "branch" => branch(),
         "s3norm" => s3norm(),
+        "segment" => {
+            // the three S3 schedules of YM-R74m at c = 1 and c = 3/2: disk counts about 0 and about 1/2
+            println!("== S3 (v=1), three schedules, c = 1 and 3/2: zeros about 0 and in disks about z = 1/2");
+            let shift = |p: &P, a: &Q| -> P {
+                // coefficients of p(z + a) by Horner's rule in the variable z
+                let mut acc: P = vec![Q::zero()];
+                for c in p.iter().rev() {
+                    acc = padd(&pmul(&acc, &vec![a.clone(), Q::one()]), &vec![c.clone()]);
+                }
+                acc
+            };
+            for ws in [vec![2usize, 3, 2, 3, 2], vec![2; 6], vec![3; 4]] {
+                for c in [Q::one(), qq(3, 2)] {
+                    let (zs, zd) = circle(&s3_pair(&Q::one()), &ws, &c);
+                    for (name, p) in [("Z_short", &zs), ("Z_double", &zd)] {
+                        let near = nearest_modulus(p, 16);
+                        let sh = shift(p, &qq(1, 2));
+                        let cen = nearest_modulus(&sh, 12);
+                        println!(
+                            "widths {:?} c={} {}: deg {}; |z|<1: {}, |z|<2: {}; nearest |z| in {}; zeros in D(1/2,33/64): {:?}, D(1/2,3/4): {:?}; nearest |z-1/2| in {}",
+                            ws,
+                            qs(&c),
+                            name,
+                            pdeg(p),
+                            count_str(p, 1),
+                            count_str(p, 2),
+                            near.map(|(l, h, k)| format!("[{:.6},{:.6}) ({})", to_f64(&l), to_f64(&h), k)).unwrap_or("failed".into()),
+                            hermite_count(&sh, &qq(33, 64)),
+                            hermite_count(&sh, &qq(3, 4)),
+                            cen.map(|(l, h, k)| format!("[{:.5},{:.5}) ({})", to_f64(&l), to_f64(&h), k)).unwrap_or("failed".into())
+                        );
+                    }
+                }
+            }
+        }
         "s3m8" => {
             // the two S3 rows (m = 8 equal slabs) whose floating radii changed after 020cc19
             println!("== S3, eight equal slabs, c = 1: exact brackets for the rows of s3.txt that moved");

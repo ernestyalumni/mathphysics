@@ -1,0 +1,13 @@
+== S3 (v=1), three schedules, c = 1 and 3/2: zeros about 0 and in disks about z = 1/2
+widths [2, 3, 2, 3, 2] c=1 Z_short: deg 15; |z|<1: 5, |z|<2: 5; nearest |z| in [0.394558,0.394569) (1); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [0.89437,0.89474) (1)
+widths [2, 3, 2, 3, 2] c=1 Z_double: deg 30; |z|<1: 10, |z|<2: 10; nearest |z| in [0.387384,0.387395) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [0.88690,0.88722) (2)
+widths [2, 3, 2, 3, 2] c=3/2 Z_short: deg 15; |z|<1: 0, |z|<2: 2; nearest |z| in [1.635379,1.635417) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.48026,1.48077) (2)
+widths [2, 3, 2, 3, 2] c=3/2 Z_double: deg 30; |z|<1: 0, |z|<2: 4; nearest |z| in [1.548263,1.548295) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.38182,1.38235) (2)
+widths [2, 2, 2, 2, 2, 2] c=1 Z_short: deg 18; |z|<1: 6, |z|<2: 6; nearest |z| in [0.718232,0.718248) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.21477,1.21519) (2)
+widths [2, 2, 2, 2, 2, 2] c=1 Z_double: deg 36; |z|<1: 12, |z|<2: 12; nearest |z| in [0.715203,0.715210) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.21429,1.21442) (2)
+widths [2, 2, 2, 2, 2, 2] c=3/2 Z_short: deg 18; |z|<1: 0, |z|<2: 4; nearest |z| in [1.559028,1.559072) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.35922,1.35965) (2)
+widths [2, 2, 2, 2, 2, 2] c=3/2 Z_double: deg 36; |z|<1: 0, |z|<2: 8; nearest |z| in [1.507553,1.507589) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.29379,1.29439) (2)
+widths [3, 3, 3, 3] c=1 Z_short: deg 12; |z|<1: 4, |z|<2: 4; nearest |z| in [0.346952,0.346959) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [0.81343,0.81373) (2)
+widths [3, 3, 3, 3] c=1 Z_double: deg 24; |z|<1: 8, |z|<2: 8; nearest |z| in [0.346723,0.346730) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [0.80909,0.80938) (2)
+widths [3, 3, 3, 3] c=3/2 Z_short: deg 12; |z|<1: 0, |z|<2: 2; nearest |z| in [1.710407,1.710448) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.64463,1.64516) (2)
+widths [3, 3, 3, 3] c=3/2 Z_double: deg 24; |z|<1: 0, |z|<2: 4; nearest |z| in [1.584521,1.584559) (2); zeros in D(1/2,33/64): Some(0), D(1/2,3/4): Some(0); nearest |z-1/2| in [1.50442,1.50495) (2)

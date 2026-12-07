@@ -1,0 +1,9 @@
+== S3, eight equal slabs, c = 1: exact brackets for the rows of s3.txt that moved
+S3 v=1/3 widths 3x8 | deg Zs=24 Zd=48 | gcd over Q: degree 0 | defect zero below degree 8: true | [z^8] = 5991995353230932541944246447838431983363486601893507505/7398478367220620998377081099919756069234549786736214203695104 | kappa(1) = 9.980833e-7
+    Z_short  deg  24  nearest ~-1.539818-0.164378i, -1.539818+0.164378i  exact: no zero in |z| <= 1.548566715, 2 zero(s) in |z| < 1.548566815; zeros in |z|<1: 0, |z|<2: 8
+    Z_double deg  48  nearest ~-1.465045-0.000000i  exact: no zero in |z| <= 1.543399514, 2 zero(s) in |z| < 1.543399558; zeros in |z|<1: 0, |z|<2: 16
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [1.5433995, 1.5433997]
+S3 v=1 widths 2x8 | deg Zs=24 Zd=48 | gcd over Q: degree 0 | defect zero below degree 8: true | [z^8] = 10306767901566375876288264338713/28128737855836262274317099739389952 | kappa(1) = 4.727366e-4
+    Z_short  deg  24  nearest ~-0.712190-0.080475i, -0.712190+0.080475i  exact: no zero in |z| <= 0.716722328, 2 zero(s) in |z| < 0.716722389; zeros in |z|<1: 8, |z|<2: 8
+    Z_double deg  48  nearest ~-0.686401+0.045987i  exact: no zero in |z| <= 0.714533193, 2 zero(s) in |z| < 0.714533218; zeros in |z|<1: 16, |z|<2: 16
+    radius of log(Zs^2/Zd) about 0 (gcd 1): in [0.7145332, 0.7145333]
