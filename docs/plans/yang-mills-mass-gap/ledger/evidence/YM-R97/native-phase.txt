@@ -1,0 +1,9 @@
+Trace transform, separation 1r: threshold 0.003644595114
+Trace transform, separation 3r: threshold 0.086247127110
+Trace transform, separation 31r: threshold 0.734730491474
+Initial exact threshold 311021/85337600; scaled q=1/200 form 578335/429981696.
+Two-phase test: plain mixed stencil 1/512, selected stencil -1/256.
+Period  32: normalized marked stencil -0.003938892284; absolute error 3.26e-05.
+Period 128: normalized marked stencil -0.003906250000; absolute error 3.31e-17.
+Period 256: normalized marked stencil -0.003906250000; absolute error 3.37e-33.
+First eight independent slow modes, ratios at 0,4,16,64,256: 0.516129032, 0.569504701, 0.810286629, 0.942223914, 0.984615037
