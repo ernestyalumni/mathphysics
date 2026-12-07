@@ -1,0 +1,2 @@
+bare signed scalar determinant agrees L=4 ratios 2 / 1 [0.573094338818, 0.573094338819]
+bare signed scalar determinant agrees L=4 ratios 3 / 2 [0.692969574873, 0.692969574874]
