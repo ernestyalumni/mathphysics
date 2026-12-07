@@ -8,13 +8,13 @@ In a prescribed nonzero magnetic flux, the eight electric-sector weights pair un
 
 ## Labels
 
-**Conjectured** for the original proof and its volume-independent classical estimates, pending independent mathematical review. **Reproduced** for the exact permutation census, Gram witnesses, integer/quaternion slab checks and rational flux-sheet construction in the evidence.
+**Conjectured** for the original proof and its volume-independent classical estimates, with the original classical inequalities, census, and fixed-volume slope independently re-derived. The refinements below include additional author deductions. **Reproduced** for the exact permutation census, Gram witnesses, integer/quaternion slab checks and rational flux-sheet construction in the evidence.
 
 ## Evidence
 
 ### The closed sheet and physical normalization
 
-Take distinct positive links (x,i) on the periodic hyperrectangle with extents L₁,…,L₄≥1, Haar probability and six positive oriented coordinate plaquettes per site. Write W=∏Lᵢ and Aᵢⱼ=LᵢLⱼ. A plaquette sign σ_p∈{±1} is a closed two-cochain, meaning its product round every elementary cube equals +1. The product of σ over an entire (i,j) coordinate plane is then (−1)^Bij, independent of its transverse location. For instance, multiplying cube identities across a plane cancels its side faces in pairs and translates the plane by one transverse link. The resulting symmetric matrix B has diagonal zero over the field of two elements. A change by a central coboundary can be absorbed by changing the corresponding link signs. Thus the partition function depends only on B. The canonical sheet in a direction pair is negative at plaquettes with both xᵢ=Lᵢ−1 and xⱼ=Lⱼ−1 when Bᵢⱼ=1; all transverse coordinates are included. Multiplication superposes these sheets.
+Take distinct positive links (x,i) on the periodic hyperrectangle with extents L₁,…,L₄≥1, Haar probability and six positive oriented coordinate plaquettes per site. Write W=∏Lᵢ and Aᵢⱼ=LᵢLⱼ. A plaquette sign σ_p∈{±1} is a closed two-cochain, meaning its product round every elementary cube equals +1. The product of σ over an entire (i,j) coordinate plane is then (−1)^Bij, independent of its transverse location. For instance, multiplying cube identities across a plane cancels its side faces in pairs and translates the plane by one transverse link. The resulting alternating matrix B is symmetric with diagonal zero over the field of two elements. A change by a central coboundary can be absorbed by changing the corresponding link signs. Thus the partition function depends only on B. The canonical sheet in a direction pair is negative at plaquettes with both xᵢ=Lᵢ−1 and xⱼ=Lⱼ−1 when Bᵢⱼ=1; all transverse coordinates are included. Multiplication superposes these sheets.
 
 Use τ(U)=Re tr U/2 and S_B(U)=Σ_p (1−σ_pτ(U_p)). The six plaquette types remain distinct even at extent one. The comparisons below use I_B=∫exp(−βS_B)dU and r_B=I_B/I₀. Any common electric normalization cancels in r_B.
 
@@ -31,7 +31,7 @@ A mod-two alternating 4×4 matrix is nondegenerate precisely when B₁₂B₃₄
 | Triangle with a pendant edge | 12 | 3/2 |
 | Complete graph on four vertices | 1 | 4/3 |
 
-For two disjoint edges take negatives (1,2),(3,4). With all four radii one set u=|n₁·n₂|, v=|n₃·n₄| and form A=n₁n₁ᵀ+n₂n₂ᵀ, B′=n₃n₃ᵀ+n₄n₄ᵀ. The leading eigenvalues are 1±u and 1±v, so tr(AB′)≤2+2uv. The half action is 4+u²+v²−tr(AB′)≥2. With the first pair unit orthogonal and the remaining pair central the full action equals 2.
+For two disjoint edges take negatives (1,2),(3,4). With all four radii one set u=|n₁·n₂|, v=|n₃·n₄| and form A=n₁n₁ᵀ+n₂n₂ᵀ, B′=n₃n₃ᵀ+n₄n₄ᵀ. The leading eigenvalues are 1±u and 1±v, so tr(AB′)≤2+2uv. The half action is 4+u²+v²−tr(AB′)≥2+(u−v)², so the entire all-unit branch costs at least four. At any strictly positive radii the multi-affine interpolation gives that all-unit corner positive weight. A minimizing configuration of cost two therefore has at least one central link. With the first pair unit orthogonal and the remaining pair central the full action equals 2.
 
 For the three-edge path relabel the positive edges as 12,23,34 (its complement is also a path). Set u=sin angle(n₂,n₃)≥0. The 12 and 13 terms together are 1+n₁ᵀ(P₃−P₂)n₁ with Pᵢ=nᵢnᵢᵀ and have lower bound 1−u, since the projector difference has eigenvalues 0,±u. The 34 and 24 terms give the same bound. The positive 23 edge gives u² and the negative 14 edge gives a nonnegative term. Thus the half action is ≥u²+2(1−u)≥1. Parallel directions n₁=n₂, n₃=n₄ perpendicular to the first pair attain equality.
 
@@ -52,6 +52,13 @@ Summing over i<j on the left produces the one-cell action on four based holonomi
 
     b(B) ≤ Σ_{i<j} (Aᵢⱼ²/W) Sᵢⱼ,     min S_B ≥ b(B) W / max_{i<j} Aᵢⱼ².
 
+Retaining the orientation weights before summing gives the stronger rectangular bound
+
+    min S_B ≥ W min_{V∈SU(2)⁴} Σ_{i<j} c_ij(V)/Aᵢⱼ²,
+    c_ij(V)=1−(−1)^Bij τ([V_i,V_j]).
+
+Indeed Σ_x c_ij(W(x))≤Aᵢⱼ²Sᵢⱼ. Equality with the coarser estimate can persist on unequal rectangles. For two disjoint negative pairs with one of largest area, set both holonomies of that pair to I and choose perpendicular unit imaginary holonomies on the other negative pair. The only positive cost is two on the largest area. The weighted relaxation then equals 2W/max A².
+
 For a hypercube the multiplier is exactly one and for extents (L,L,L,L/2) it is 1/2 on the final lower bound. The critical dimension four enters in this cancellation.
 
 ### A stronger hypercube bound from SU(2) geodesic length
@@ -65,7 +72,13 @@ The function Φ_A is increasing and convex on 0≤c≤2. In the interior its der
 
     min S_B ≥ 6 L⁴ [1−cos(arccos(1−b(B)/6)/L²)].
 
-This quantity tends to 3 arccos(1−b(B)/6)². For the complete negative graph, the regular tetrahedron makes all six one-cell costs equal, so Jensen's step over the six directions is sharp in the relaxed four-holonomy problem. Saturation by a large lattice connection remains open.
+Before applying Jensen, one obtains on every rectangular box
+
+    min S_B ≥ W min_{V∈SU(2)⁴} Σ_{i<j} Φ_{Aᵢⱼ}(c_ij(V)).
+
+For each orientation the basepoint sum of rectangle plaquette costs is Aᵢⱼ Sᵢⱼ; this cancels the factor Aᵢⱼ on the right of the rectangle inequality. On a hypercube, L⁴Φ_{L²}(c)→[arccos(1−c)]²/2 uniformly for 0≤c≤2 by Taylor's theorem on θ∈[0,π]. Consequently the unaveraged lower bound tends to half the minimum of the sum of the six squared angles. The displayed Jensen bound tends to 3 arccos(1−b(B)/6)².
+
+The unaveraged relaxation is strictly stronger for the disjoint, path and triangle-with-pendant classes on a hypercube of side L>1 and in its limiting constant. Strict convexity follows from strict decrease of t cot t on (0,π), including for the limiting cost θ²/2. Equality would require a one-cell action minimizer with six identical costs b(B)/6. For disjoint edges a minimizing tuple has a central link, which forces incident costs to be zero or two. The same observation excludes a central link in any equal-cost minimizing tuple for the other classes. With all radii positive, the all-unit corner has positive interpolation weight and must minimize for these same directions. For the path the projector equalities require n₂⊥n₃ and n₁ parallel to n₂, n₄ parallel to n₃. The positive 12 and 34 costs vanish at every choice of radii in these directions. For the triangle with pendant edge no radius can be less than one at a minimizer, since some zero-radius corner would then have positive interpolation weight and cost at least two. At a minimizing unit tuple its negative pairs involving the fourth, normal direction have zero cost. These exclusions and compactness give the strict inequalities. The three sharper numerical minimum values are open. For the complete negative graph, the regular tetrahedron makes all six one-cell costs equal, so Jensen's step over the six directions is sharp in the relaxed four-holonomy problem. Saturation by a large lattice connection remains open.
 
 ### Periodic upper construction and the fixed-box rate
 
@@ -78,13 +91,19 @@ Set the remaining angles to zero and add all pair contributions. The unsigned (i
 
     min S_B ≤ W Σ_{i<j:Bᵢⱼ=1} [1−cos(π/Aᵢⱼ)].
 
-At hypercubic side L this tends to (# negative coordinate pairs)π²/2. Combined with the lower bound this controls classical flux penalties throughout the fixed-aspect family.
+Another upper bound sets every positive i-link on its coordinate seam to V_i and all other links to I. Only intersections of two seams contribute, with W/Aᵢⱼ faces of each orientation, so
+
+    min S_B ≤ min_{V∈SU(2)⁴} Σ_{i<j} (W/Aᵢⱼ)c_ij(V).
+
+On a hypercube this is L²b(B). At L=2 it improves the diffuse abelian construction for all four classes, giving 8, 8, 6 and 16/3 in table order. At L=3 it remains better for the triangle-with-pendant and complete classes, and at L=4 for the complete class only. At L≥5 the diffuse bound is smaller in all four classes: its per-negative-pair cost is at most π²/2, whereas the seam bound grows as L²b(B). These comparisons concern two trial fields.
+
+For the diffuse upper construction at hypercubic side L the action tends to (# negative coordinate pairs)π²/2. For two complementary negative pairs this limit is π²; choosing matching flux orientations gives a self-dual constant abelian curvature in the continuum normalization. With all pairs marked the analogous self-dual lift requires opposite signs on the 13 and 24 components and matching signs on 12/34 and 14/23. Such sign choices preserve the mod-two twist. These are consistency checks on trial fields. They give no topological lower action bound for arbitrary compact lattice links.
 
 On each fixed torus compactness, full Haar support, and continuity give −β⁻¹ log I_B→min S_B. The upper integral bound is exp(−β min S_B); every open sublevel neighborhood of a minimizer has positive Haar measure and gives the converse limit. The untwisted minimum is zero, so the same rate applies to r_B. Under a double cover in direction four the pullback has entries B′ᵢ₄=0 for i<4 and B′ᵢⱼ=Bᵢⱼ on the spatial block. Nondegeneracy of B forces at least one spatial entry nonzero, so B′ has rank two. It has a signed flat representative: express B′ as u∧v over the two-element field and take constant based seam holonomies i^{u_k}j^{v_k} in the quaternion group, using seam links and identity interiors. These have the required commutators. A link-sign change matches any other representative of the closed sheet in this class. Hence min S_B′=0 and for each fixed short box
 
     lim_{β→∞} [2 log r_short(B)−log r_double(B′)]/β = −2 min S_short(B).
 
-Only the slope is bounded uniformly in side length at bounded aspect. This particular twisted-sector comparison has a different trace from the full untwisted transfer of the mass-gap seed.
+The estimates bound the fixed-box slope uniformly from below in magnitude at bounded aspect. They do not interchange increasing the side lengths with β→∞. For doubled boxes with all extents at least two, the independent rank-two numerator and critical untwisted denominator of YM-R83c,d give r_double(B′)∼C_box β^(−3/2)/log β with C_box>0; this lies below the exponential scale measured here. A thermodynamic-first limit or its disagreement with the fixed-box-first limit would require more information. The uniform small-coupling region of YM-R83j controls some fixed β, not all large fixed β. This particular twisted-sector comparison has a different trace from the full untwisted transfer of the mass-gap seed.
 
 ### Electric-flux pairing in a prescribed magnetic background
 
@@ -117,9 +136,12 @@ From `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R83f` run
 
     python3 flux_barrier.py
     python3 flux_fourier.py
+    python3 barrier_refinements.py
+
+The last program enumerates the seam-face multiplicities, uses rational bounds on the cosine to compare both upper constructions, and gives an unequal rectangular example attaining the coarse weighted relaxation. Its results are in `refinement-checks.txt`.
 
 The outputs are in `barrier-checks.txt` and `fourier-checks.txt`. The second program independently sums the eight character projections, compares all 189 rational examples against the closed four-coefficient variation formula, checks its sharp constants, and enumerates the odd-sector one-cell rates. The program enumerates all 64 masks, groups nondegenerate ones under all 24 axis permutations, and computes explicit rational Gram witnesses. An exhaustive integer computation over 14,641 four-link configurations selected from one center element and ten rational rays recovers all four minima. This finite search checks attainability; the separate continuous matrix arguments establish the global lower bounds. It verifies every signed plaquette of the upper construction by rational arithmetic in units of π on extents (1,1,1,1), (2,2,2,2), and (2,3,2,4). A separate nonabelian check uses deterministically generated quaternion-group links and checks the full signed group element of every based-rectangle word in all twelve geometry/flux combinations, followed by its individual and averaged inequalities. These finite checks complement the estimates for arbitrary continuous links and extents.
 
 ## Not done / not checked
 
-The true large-L minimum is undetermined between the lower and upper bounds. No entropy estimate here controls a flux ratio uniformly in β and volume together. The pulled-back rank-two partition has vanishing classical rate; this argument does not determine its prefactor or its impact on the complete physical seed. Independent cross-family review of the proof remains open.
+The true large-L minimum is undetermined between the lower and upper bounds. No entropy estimate here controls a flux ratio uniformly in β and volume together. The pulled-back rank-two ratio has vanishing classical rate, and its fixed-box asymptotic uses the separate YM-R83c,d results. Its impact on the complete physical seed and the thermodynamic-first order remain open. Independent review re-derived the original classical chain. The strict nontetrahedral relaxation and the additional scope statements are author refinements.

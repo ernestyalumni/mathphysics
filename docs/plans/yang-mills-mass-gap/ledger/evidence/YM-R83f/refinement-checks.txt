@@ -1,0 +1,5 @@
+L 2 seam smaller in disjoint/path/paw/complete [1, 1, 1, 1]
+L 3 seam smaller in disjoint/path/paw/complete [0, 0, 1, 1]
+L 4 seam smaller in disjoint/path/paw/complete [0, 0, 0, 1]
+L 5 seam smaller in disjoint/path/paw/complete [0, 0, 0, 0]
+unequal rectangular disjoint weighted relaxation equals coarse bound: 3/4
