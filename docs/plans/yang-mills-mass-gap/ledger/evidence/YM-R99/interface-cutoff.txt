@@ -1,0 +1,5 @@
+SU2 b=2, D=24: grouped high-label partial upper 3.3047875077779916e-22 local rigorous relative envelope 3.254303338119044e-06
+adjacent cuts None TV 927/17644 crossing mark change 327/4411
+adjacent cuts (1, -1) TV 183/3740 crossing mark change 59/935
+finite Q8 transfer TL/L 153239/275684 79460081/282300416
+PASS
