@@ -1,4 +1,6 @@
 raw_one_slice_traces 13321712872556855296 13278909856627255118603384827659943936
+small_possible_flux=[1] neutral_above_strict_lower_cut=Some(1)
+large_possible_flux_classes=[1] separated_neutral=true neutral_ratio_upper_x1e12=15811477672
 weight=4 small_block=64 large_block=16384 neutral_above_cut=Some(1)
 small_ratio_lower_x1e12=991866438357 odd_cut_ratio_upper_x1e12=991866438359 large_ratio_lower_x1e12=982576517120
 large_ratio_above_full_small=false

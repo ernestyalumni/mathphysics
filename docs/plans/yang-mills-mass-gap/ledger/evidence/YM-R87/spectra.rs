@@ -354,6 +354,15 @@ fn main() {
         .max_by(|l, r| l.cmp(r))
         .unwrap()
         .clone();
+    let contenders: Vec<_> = odd_bounds.iter().enumerate()
+        .filter(|(_, (_, upper))| upper.cmp(&best_low) != Ordering::Less)
+        .map(|(index, _)| index + 1)
+        .collect();
+    let lower_cut = Ratio {
+        top: &best_low.top * n(10).pow(12),
+        bot: &best_low.bot * (n(10).pow(12) + n(1)),
+    };
+    let neutral_above_lower_cut = small.count_above(&lower_cut);
     odd_bounds.sort_by(|(_, l), (_, r)| l.cmp(r));
     let best_high = &odd_bounds.last().unwrap().1;
     // One millionth of a part per million slack avoids exact degeneracies.
@@ -384,14 +393,23 @@ fn main() {
     } else {
         magnetic_deleted
     };
+    let separated_neutral = neutral_upper.cmp(&large_odd_lower) == Ordering::Less;
+    let neutral_ratio_upper = neutral_upper.div(&large_ground_lower);
+    let mut large_contenders = Vec::new();
     let mut full_upper = neutral_upper;
     for sector in [1, 3, 7] {
         let upper = Sector::new(&b, sector, s).bounds().1;
+        if upper.cmp(&large_odd_lower) != Ordering::Less {
+            large_contenders.push(sector);
+        }
         if upper.cmp(&full_upper) == Ordering::Greater {
             full_upper = upper;
         }
     }
     let full_ratio_upper = full_upper.div(&large_ground_lower);
+    println!("small_possible_flux={contenders:?} neutral_above_strict_lower_cut={neutral_above_lower_cut:?}");
+    println!("large_possible_flux_classes={large_contenders:?} separated_neutral={separated_neutral} neutral_ratio_upper_x1e12={}",
+             neutral_ratio_upper.upper_digits());
     println!(
         "weight={s} small_block={} large_block={} neutral_above_cut={above:?}",
         small.labels.len(),
