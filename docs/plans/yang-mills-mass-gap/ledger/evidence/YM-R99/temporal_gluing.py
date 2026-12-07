@@ -1,7 +1,7 @@
 """Independent rational controls for the multistep temporal bridge and seam scores."""
 from collections import defaultdict
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from math import comb, factorial
 
 
@@ -115,33 +115,40 @@ def support_control():
 
 
 def cover_control():
-    # Exhaustively compute the native connected-ball cover number in a
-    # periodic one-coordinate slice and check the two diameter charges.
-    n, B = 8, 1
-    def dist(i,j):
+    # Enumerate covering centers, independently of the claimed diameter bound.
+    # A periodic bit mask is one connected arc iff it has at most two transitions.
+    n=29
+    circle=(1<<n)-1
+    def turn(mask, count):
+        return ((mask<<count)|(mask>>(n-count)))&circle
+    def distance(i,j):
         return min((i-j)%n,(j-i)%n)
-    def subset(mask):
-        return {i for i in range(n) if mask & (1<<i)}
-    boxes = []
-    for mask in range(1, 1<<n):
-        centers = subset(mask)
-        halo = {i for i in range(n) if min(dist(i,c) for c in centers)<=B}
-        reached = {next(iter(halo))}
-        for _ in range(n):
-            reached |= {i for i in halo if any(dist(i,j)<=1 for j in reached)}
-        if reached == halo:
-            boxes.append((len(centers),halo))
-    for mask in range(1,1<<n):
-        sites = subset(mask)
-        k = min(count for count,halo in boxes if sites<=halo)
-        inspected = {i for i in range(n) if min(dist(i,c) for c in sites)<=1}
-        for p in inspected:
-            for r in inspected:
-                assert dist(p,r)-2 <= (2*B+1)*k
-            for o in sites:
-                assert dist(o,p)-1 <= (2*B+1)*k
-    print("All 255 nonempty masks on the 8-site circle satisfy both "
-          "connected-cover diameter charges.")
+    balls=[turn((1<<0)|(1<<1)|(1<<(n-1)),i) for i in range(n)]
+    sites=[{0,r} for r in range(1,14)]
+    sites += [{0,2,r} for r in range(4,13)] + [{0,24,26},{0,1,28}]
+    masks=[sum(1<<j for j in target) for target in sites]
+    covers={}
+    all_covers={}
+    for count in range(1,6):
+        for chosen in combinations(balls,count):
+            halo=0
+            for ball in chosen:
+                halo |= ball
+            all_covers.setdefault(halo,count)
+            if (halo^turn(halo,1)).bit_count()<=2:
+                covers.setdefault(halo,count)
+    for target,mask in zip(sites,masks):
+        k=min(cost for halo,cost in covers.items() if mask&halo==mask)
+        expanded={i for i in range(n) if any(distance(i,j)<=1 for j in target)}
+        for e in expanded:
+            assert all(distance(e,f)-2<=3*k for f in expanded)
+            assert all(distance(e,o)-1<=3*k for o in target)
+        if target=={0,12}:
+            naive=min(cost for halo,cost in all_covers.items() if mask&halo==mask)
+            assert (k,naive)==(5,2)
+            assert distance(28,13)-2>3*naive and distance(28,12)-1>3*naive
+    print(f"Connected-cover charges on {len(sites)} masks of a 29-site circle; "
+          "both fail without connectivity at the 0,12 witness (5 vs 2 balls).")
 
 
 def posterior_control():

@@ -3,5 +3,5 @@ Conditioning on one seam leaves covariance 26040609/6714163600; overlapping tag 
 One boundary-sign change, exact TV on interior output 81/1300.
 Compact one-face rotated boundary: direct shift and one-plaquette conditional-score series agree through coefficient 30.
 Exact multistep recurrence and uniform buffer checked on 128 schedules.
-All 255 nonempty masks on the 8-site circle satisfy both connected-cover diameter charges.
+Connected-cover charges on 24 masks of a 29-site circle; both fail without connectivity at the 0,12 witness (5 vs 2 balls).
 Same compact one-output noise and marginal; two central-predictor posteriors give exact coarse corner odds 289/64 and 1.
