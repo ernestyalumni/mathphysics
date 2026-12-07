@@ -787,6 +787,108 @@ fn mode_gauss() {
     println!("  As m grows, Delta/(H1+H2) ~ (a^2/r^2)^m / 2 with a^2/r^2 = {}.", fmt_g(a * a / (r * r), 8));
 }
 
+// ------------------------------------------------------------------ Gaussian limit on open boxes (R-37)
+
+/// Color-vector oscillator modes of the open box with lx, ly, lz edges per side (YM-R80a open cube):
+/// for a multi-index k with p >= 2 nonzero entries, multiplicity p - 1 and mu = sum 4 sin^2(pi k_i / (2(L_i + 1))).
+fn box_modes(lx: usize, ly: usize, lz: usize) -> Vec<(f64, usize)> {
+    let s2 = |k: usize, l: usize| {
+        let x = (std::f64::consts::PI * k as f64 / (2.0 * (l as f64 + 1.0))).sin();
+        4.0 * x * x
+    };
+    let mut modes = Vec::new();
+    for kx in 0..=lx {
+        for ky in 0..=ly {
+            for kz in 0..=lz {
+                let p = [kx, ky, kz].iter().filter(|&&k| k > 0).count();
+                if p >= 2 {
+                    modes.push((s2(kx, lx) + s2(ky, ly) + s2(kz, lz), p - 1));
+                }
+            }
+        }
+    }
+    modes
+}
+
+/// log W_n = log of the vacuum-normalized Gaussian partition function with one global color projection:
+/// W_n = int (2/pi) sin^2 phi prod_modes [(1-q)(1 - 2q cos 2phi + q^2)]^(-mult) dphi, q = r(mu)^n,
+/// r + 1/r = 2 + mu. Trapezoid rule on the periodic integrand with `nodes` points, in logarithms.
+fn log_w(modes: &[(f64, usize)], n: usize, nodes: usize) -> f64 {
+    let ratio = |mu: f64| {
+        let t = 2.0 + mu;
+        (t - (t * t - 4.0).sqrt()) / 2.0
+    };
+    let qs: Vec<(f64, f64)> = modes.iter().map(|&(mu, mult)| (ratio(mu).powi(n as i32), mult as f64)).collect();
+    let mut logs = Vec::with_capacity(nodes);
+    for j in 0..nodes {
+        let phi = std::f64::consts::PI * (j as f64 + 0.5) / nodes as f64;
+        let mut value = (2.0 * phi.sin() * phi.sin()).ln();
+        let c = (2.0 * phi).cos();
+        for &(q, mult) in &qs {
+            value -= mult * ((1.0 - q).ln() + (1.0 - 2.0 * q * c + q * q).ln());
+        }
+        logs.push(value);
+    }
+    let top = logs.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+    top + (logs.iter().map(|v| (v - top).exp()).sum::<f64>() / nodes as f64).ln()
+}
+
+fn h_gauss(modes: &[(f64, usize)], m: usize, nodes: usize) -> f64 {
+    2.0 * log_w(modes, m, nodes) - log_w(modes, 2 * m, nodes)
+}
+
+fn mode_gauss_boxes() {
+    println!("SU(2) Gaussian limit (beta -> infinity at fixed box and period) on open boxes, one global color projection.");
+    println!("H_m = 2 log W_m - log W_2m, W_n by a periodic trapezoid rule in the class angle (2048 and 4096 nodes).");
+    // validation against closed forms and published values
+    let a = (5.0 - 21f64.sqrt()) / 2.0;
+    let b = (7.0 - 3.0 * 5f64.sqrt()) / 2.0;
+    let r = 3.0 - 8f64.sqrt();
+    let l = |x: f64| 2.0 * x.atanh();
+    for m in 1..=4usize {
+        let mi = m as i32;
+        let strip = h_gauss(&box_modes(2, 1, 0), m, 2048);
+        let closed = l((a * a).powi(mi)) + l((a * b).powi(mi)) + l((b * b).powi(mi));
+        let square = h_gauss(&box_modes(1, 1, 0), m, 2048);
+        let closed_square = l((r * r).powi(mi));
+        println!(
+            "  check m = {m}: strip {} vs closed form {} ; square {} vs closed form {}",
+            fmt_g(strip, 12),
+            fmt_g(closed, 12),
+            fmt_g(square, 12),
+            fmt_g(closed_square, 12)
+        );
+    }
+    for (side, m) in [(4usize, 2usize), (16, 8)] {
+        let cube = box_modes(side, side, side);
+        println!(
+            "  check open cube L = {side}, m = {m}: H_m = {} (2048 nodes), {} (4096 nodes)",
+            fmt_g(h_gauss(&cube, m, 2048), 8),
+            fmt_g(h_gauss(&cube, m, 4096), 8)
+        );
+    }
+    println!();
+    println!("Doubling: glued = (2L)xLxL, halves = LxLxL, face = LxL plate; Delta' = H(glued) - 2 H(half), c = Delta'/(2 H(half)).");
+    println!("    L  m   H(glued)        H(half)         H(face)         Delta_m         Delta'_m        c");
+    for side in [1usize, 2, 3, 4, 6, 8] {
+        for m in [side, 2 * side] {
+            let glued = box_modes(2 * side, side, side);
+            let half = box_modes(side, side, side);
+            let face = box_modes(side, side, 0);
+            let (hg, hh, hf) = (h_gauss(&glued, m, 4096), h_gauss(&half, m, 4096), h_gauss(&face, m, 4096));
+            println!(
+                "    {side}  {m:<2}  {:<14}  {:<14}  {:<14}  {:<14}  {:<14}  {}",
+                fmt_g(hg, 8),
+                fmt_g(hh, 8),
+                fmt_g(hf, 8),
+                fmt_g(hg + hf - 2.0 * hh, 8),
+                fmt_g(hg - 2.0 * hh, 8),
+                fmt_g((hg - 2.0 * hh) / (2.0 * hh), 6)
+            );
+        }
+    }
+}
+
 fn main() {
     let mode = env::args().nth(1).unwrap_or_else(|| "selftest".to_string());
     match mode.as_str() {
@@ -795,8 +897,9 @@ fn main() {
         "strips" => mode_strips(),
         "cubes" => mode_cubes(),
         "gauss" => mode_gauss(),
+        "gauss-boxes" => mode_gauss_boxes(),
         _ => {
-            eprintln!("usage: ym_r82_gluing selftest|strip|strips|cubes|gauss");
+            eprintln!("usage: ym_r82_gluing selftest|strip|strips|cubes|gauss|gauss-boxes");
             std::process::exit(2);
         }
     }
