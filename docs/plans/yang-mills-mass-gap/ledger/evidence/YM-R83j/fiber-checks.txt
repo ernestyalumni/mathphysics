@@ -1,0 +1,5 @@
+seed 17 q 2 absolute double-traces [1, 1, 1, 2, 2, 2, 1, 1, 1, 0, 0, 0] center syndromes 8 Z1/Z0 17/8 P0(G) 1 P1(G) 8/17
+seed 35 q 3/2 absolute double-traces [2, 0, 1, 0, 0, 2, 0, 0, 1, 0, 2, 0] center syndromes 8 Z1/Z0 1 P0(G) 1 P1(G) 1
+seed 77 q 2 absolute double-traces [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 2, 0] center syndromes 8 Z1/Z0 1 P0(G) 1 P1(G) 1
+seed 106 q 3/2 absolute double-traces [1, 1, 0, 0, 0, 0, 1, 1, 0, 2, 2, 2] center syndromes 8 Z1/Z0 5184/9409 P0(G) 1024/9409 P1(G) 16/81
+seed 106 q 3/2 absolute double-traces [1, 1, 0, 0, 0, 0, 1, 1, 0, 2, 2, 2] center syndromes 8 Z1/Z0 72/97 P0(G) 72/97 P1(G) 1
