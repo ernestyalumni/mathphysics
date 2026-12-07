@@ -1,0 +1,3 @@
+# YM-R98c. Spatial thermodynamic limit of the strong-coupling continuous-time Wilson rotor theory
+
+Starting from the checked R98 time-column estimates on the physical SU(2) transfer, determine whether they imply a unique positive infinite-volume Euclidean Gibbs path law at fixed spatial mesh, with explicit spatial and time correlations, and a simple vacuum and gap after reconstruction in that law. Keep arbitrary spatial exteriors and both temporal pins, remove the temporal lattice spacing, justify continuity and explain the observable algebra and the scope of uniqueness. Test the proposed combined contraction and boundary exponent independently. No claim about removing the spatial mesh.

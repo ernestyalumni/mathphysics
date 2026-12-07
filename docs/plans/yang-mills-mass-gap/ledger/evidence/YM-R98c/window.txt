@@ -1,0 +1,4 @@
+epsilon upper: less than 1/98; span mismatch below 3/40
+time row at most 15/17; combined row at most 15/16; pin constant 32
+all 36 oriented spatial neighbor displacements checked
+finite-strip space/time supersolution checked over 12 spans and three side depths

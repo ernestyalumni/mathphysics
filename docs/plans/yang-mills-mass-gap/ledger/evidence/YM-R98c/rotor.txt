@@ -1,0 +1,2 @@
+nine compact free-link heat integrals recover plaquette covariance exp(-6t/B)/4
+interacting projected binary square: Hamiltonian gap 5.6188610946, temporal approximation errors from 0.002978 to 1.201e-05
