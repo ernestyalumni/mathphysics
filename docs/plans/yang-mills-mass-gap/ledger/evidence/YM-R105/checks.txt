@@ -1,0 +1,6 @@
+generalized free scalar, gaps 1 and 0; equal readings at distances 1 and 2
+alternative basis weight 1 in [3276/10000,3278/10000]
+alternative basis weight 2 in [3407/10000,3410/10000]
+alternative basis weight 3 in [3293/10000,3296/10000]
+both models have five visible independent scalars and equal sum of fourth powers of mass
+two-level control: vacuum quadratic -2187/200000 thermal quadratic 1275750/143046721
