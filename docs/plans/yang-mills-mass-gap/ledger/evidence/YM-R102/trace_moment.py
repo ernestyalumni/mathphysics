@@ -83,6 +83,10 @@ def constants():
     shell_coefficient = 2 * radial  # units of pi/s^2
     assert shell_coefficient == Q(4, 15)
     assert (120 * shell_coefficient, 720 * shell_coefficient) == (32, 192)
+    # Sharp radial lower constant in the energy variable: 2*pi*5! = 240*pi.
+    full_coefficient = 9 * shell_coefficient / (2 * factorial(5))
+    assert full_coefficient == Q(1, 100)
+    print('complete positive-time inverse moment coefficient=1/100 times r^6 C00(r)')
     annulus_lower = 2 * (2**3 - 1) * Q(1, 3)  # units of pi/sqrt(5)
     assert 9 * shell_coefficient / annulus_lower == Q(18, 35)
     # Two 4D radial Laplacians on r^-4, Wick factor 1/8, trace factors 1/4.
