@@ -1,0 +1,3 @@
+# YM-G03d. Uniform electric curvature of the fixed-frame Wilson face source
+
+Starting from YM-G03c at 07a3575, determine whether a single temporal face and a single ordinary link coboundary have strictly negative curvature bounded away from zero uniformly in the spatial volume. Treat all beta > 0 and examine the joint growing-volume, weak-bare-coupling regime. Provide a finite transfer argument, explicit constants, an independent single-square control, and the precise connection to the fixed-frame Ward claim. State separately what follows for the remaining orientation eigenspace and what follows for physical long-distance correlations.

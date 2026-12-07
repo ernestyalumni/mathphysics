@@ -1,0 +1,16 @@
+L=3 square packing 14 among 81 faces
+L=4 square packing 44 among 192 faces
+L=5 square packing 69 among 375 faces
+L=6 square packing 138 among 648 faces
+L=7 square packing 192 among 1029 faces
+L=8 square packing 312 among 1536 faces
+open square beta=0.5 n=3 single-link curvature magnitude 1.43498746e-05, rotation 1.43498746e-05, heat 1.43498763e-05
+open square beta=0.5 n=8 single-link curvature magnitude 1.43498629e-05, rotation 1.43498629e-05, heat 1.43498608e-05
+cubic uniform floor beta=0.5: 3.446811357e-12
+open square beta=1.5 n=3 single-link curvature magnitude 0.00675387074, rotation 0.00675387073, heat 0.00675387072
+open square beta=1.5 n=8 single-link curvature magnitude 0.00675265178, rotation 0.00675265177, heat 0.00675265177
+cubic uniform floor beta=1.5: 2.243293581e-09
+open square beta=4.0 n=3 single-link curvature magnitude 0.294834502, rotation 0.294834502, heat 0.294834502
+open square beta=4.0 n=8 single-link curvature magnitude 0.29478264, rotation 0.29478264, heat 0.29478264
+cubic uniform floor beta=4.0: 1.839628905e-07
+weak-bare-coupling limit of the floor: 7.986635187e-06
