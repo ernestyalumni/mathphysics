@@ -47,10 +47,18 @@ def angular_identity():
         choices.append(row)
         deterministic = quaternion_mul(deterministic,frame if sign>0 else inverse(frame))
     values = {d:F(0) for d in range(2,5)}
+    left = (F(4,5),F(3,5),0,0)
+    right = (F(5,13),F(12,13),0,0)
+    def separated(transport):
+        return quaternion_mul(quaternion_mul(left,transport),
+                              quaternion_mul(right,inverse(transport)))[0]
+    singlet = left[0]*right[0]
+    separated_sum = F(0)
     for links in product(*choices):
         hol = identity
         for link in links:
             hol = quaternion_mul(hol,link)
+        separated_sum += separated(hol)
         for d in values:
             values[d] += multiplier(hol[0],d)
     for d,actual in values.items():
@@ -59,6 +67,25 @@ def angular_identity():
             predicted *= multiplier(x,d)
         assert actual/6**4 == predicted and predicted != 0
         print('noncommuting latitude product; dimension', d, 'mean', predicted)
+
+    adjoint = separated(deterministic)-singlet
+    for x,_ in roots:
+        adjoint *= multiplier(x,3)
+    assert adjoint and singlet and separated_sum/6**4 == singlet + adjoint
+    print('separated return-line direct mean; singlet + adjoint',singlet,adjoint)
+
+
+def contact_control():
+    # S² signed axes integrate the linear and quadratic angular moments exactly.
+    spectator = (F(5,13),0,F(12,13),0)
+    x,y = F(-3,5),F(4,5)
+    pivots = []
+    for axis,sign in product(range(3),(-1,1)):
+        matrix=(x,*(sign*y if j==axis else F(0) for j in range(3)))
+        numerator=matrix[0]*spectator[0]-quaternion_mul(matrix,spectator)[0]
+        pivots.append(numerator/(y*F(12,13)))
+    assert sum(pivots)==0 and sum(t*t for t in pivots)/6==F(1,3)
+    print('contact reading first two angular moments: 0, 1/3')
 
 
 def single_link_response():
@@ -102,6 +129,7 @@ def angular_bounds():
 
 if __name__ == '__main__':
     angular_identity()
+    contact_control()
     single_link_response()
     angular_bounds()
     print('PASS')

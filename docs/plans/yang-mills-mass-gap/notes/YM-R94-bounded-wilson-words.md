@@ -22,6 +22,16 @@ For all t>0 one has 0≤tρ′(t)≤1−ρ(t). Positivity is the variance identi
 
 The sum is the probability of exactly one failure for independent Bernoulli trials of success probabilities ρ_i. The derivative of a constant zero factor with |H_e|=0 is zero. With H=P_B u, equation (2) bounds |Cov_b(F,H | V)| by 1/b independently of the number of stars, the loop length, V, and the collar. Integrating this conditional derivative over actual roots b≤b′ costs at most log(b′/b), tending to zero by the uniform relative running in YM-R69b. Upon averaging over the complement, the law of total covariance leaves Cov_b(G_b(V),E_b[H|V] | ξ). In that second covariance the effective energy is the untouched plaquette cost plus Σ over all exposed links of (6−|H_e|ρ(b|H_e|)). This is an explicit remaining term for fixed-size probes.
 
+### Exactly independent local angles
+
+A single deep interior link gives a nonconstant bounded local control even at fixed spacing. Let q be its unit quaternion and H its staple sum in the convention q·H=Re(qH*), where the star is quaternion conjugation. The matrix A=qH* transforms by conjugation at the base vertex. Choose an elementary based plaquette B there avoiding q, with all its links strictly inside the cube. Put
+
+    D = [Re(A)Re(B)−Re(AB)] / [|Im A| |Im B|].
+
+This is the dot product of the two unit imaginary directions. Given all off-q links and q·H, the direction of Im A is uniform on S². Hence D is exactly uniform on [−1,1] and independent of the whole off-q configuration and the scalar energy u at each collar. Specify an arbitrary value at zero denominator. At every fixed collar the original interior law has positive density against product Haar. With all six stars fully interior and side at least four, a link specific to one staple has a nonatomic Haar coordinate, so H=0 has probability zero. A free coordinate of B likewise makes its two central values null. Given H≠0, Im A=0 requires q=±H/|H|, another null event. These establish the required almost-everywhere statements also after disintegration over u.
+
+The unnormalized numerator is a polynomial combination of ordinary Wilson traces: A is the sum of the six incident based plaquette matrices in the appropriate orientations. Its conditional mean vanishes identically as an almost-everywhere function of the off-link variables and energy. It has positive conditional variance whenever the two imaginary norms are positive, since the uniform D has variance 1/3. This observable tests a contact fluctuation. Its centered correlation with every off-link spectator is zero already on the lattice.
+
 ## Suppression in scalar-energy cells
 
 Choose E from the loop itself. At most 18 other links share a plaquette with any link. Greedy selection gives k≥ceil(m/19) plaquette-disjoint loop links. Assume k≥4 below. Given V, the independent central variables Z_e have real parts X_e. Conditioning additionally on all X_e leaves independent uniform conjugacy classes. The whole energy H is determined by V and the X_e because every exposed contribution is 6−|H_e|X_e. Given these data, the law of W is the convolution of the k conjugacy classes, translated by the product in which the exposed links have been replaced by their unit predictors. Conjugation by deterministic intervening factors and reversal preserve each central class.
