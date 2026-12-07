@@ -1,0 +1,5 @@
+s=2 full traces match, direct small spectrum 0.814284861495, D_m<0 for m>=10
+s=3 full traces match, direct small spectrum 0.972227649358, D_m<0 for m>=260
+s=4 full traces match, direct small spectrum 0.991866438357, D_m<0 for m>=1326
+s=5 full traces match, direct small spectrum 0.996745256929, D_m<0 for m>=3623
+s=8 full traces match, direct small spectrum 0.999510422066, D_m<0 for m>=25276

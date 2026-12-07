@@ -1,0 +1,5 @@
+raw_one_slice_traces 2678571139072 834928485723516436480000
+weight=2 small_block=64 large_block=16384 neutral_above_cut=Some(1)
+small_ratio_lower_x1e12=814284861495 odd_cut_ratio_upper_x1e12=814284861496 large_ratio_lower_x1e12=223144751956
+large_ratio_above_full_small=false
+large_full_ratio_upper_x1e12=223144751957 large_full_below_small=true

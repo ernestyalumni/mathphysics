@@ -1,0 +1,12 @@
+[package]
+name = "ym-r87-spectra"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+num-bigint = "=0.4.6"
+
+[[bin]]
+name = "spectra"
+path = "spectra.rs"
