@@ -13,11 +13,18 @@ using I=std::int64_t;
 using W=__int128_t;
 using Row=std::array<I,5>;
 using Sum=std::array<W,5>;
-const I Q=I(1)<<44, STEP=I(1)<<29;
+#ifndef YM_HAAR_BITS
+#define YM_HAAR_BITS 44
+#endif
+#ifndef YM_HAAR_GRID_BITS
+#define YM_HAAR_GRID_BITS 15
+#endif
+constexpr int value_bits=YM_HAAR_BITS, index_bits=value_bits-YM_HAAR_GRID_BITS;
+constexpr I Q=I(1)<<value_bits, STEP=I(1)<<index_bits;
 static_assert((W(-1)>>1)==-1,"requires an arithmetic signed right shift");
 static I mul(I a,I b){
     // Floor of the exact signed 128-bit product, also for negative azimuths.
-    return I((W(a)*b)>>44);
+    return I((W(a)*b)>>value_bits);
 }
 struct Node { I v,w; };
 struct Polar { I z,t,w; };
@@ -31,9 +38,9 @@ static Row divide(const Sum &a,I den){
 }
 static I eval(const std::vector<I> &table,I u){
     if(u<=0) return table.front();
-    size_t index=size_t(u>>29);
+    size_t index=size_t(u>>index_bits);
     if(index>=table.size()-1) return table.back();
-    return table[index]+I((W(table[index+1]-table[index])*(u&(STEP-1)))>>29);
+    return table[index]+I((W(table[index+1]-table[index])*(u&(STEP-1)))>>index_bits);
 }
 static I area(I d){
     d=std::max(-Q,std::min(Q,d));
@@ -74,7 +81,7 @@ int main(int argc,char **argv){
                 const I u=beta2*s+mul(I(j)*STEP-beta2*s,a.v);
                 sum+=W(eval(expval,u))*a.w;
             }
-            g[s][j]=I(sum>>44);
+            g[s][j]=I(sum>>value_bits);
         }
     }
     for(int i=first;i<np;i+=stride){

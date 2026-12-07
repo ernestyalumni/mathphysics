@@ -3,12 +3,13 @@ from array import array
 from fractions import Fraction as F
 from pathlib import Path
 import sys
+import os
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'YM-R83c'))
 import center_response as cf
 
-BITS=44
+BITS=int(os.environ.get('YM_HAAR_BITS','44'))
 Q=1<<BITS
-GRID=1<<15
+GRID=1<<int(os.environ.get('YM_HAAR_GRID_BITS','15'))
 
 
 def bound_round(ab,den,weight=False):
