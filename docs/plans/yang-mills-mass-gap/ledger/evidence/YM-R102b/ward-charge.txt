@@ -3,4 +3,6 @@ band detector squared norm=33/64, unnormalized charge matrix element=67/384
 dyadic mode 1: preimage-bound=1, relative-bound needed at least 1
 dyadic mode 4: preimage-bound=1, relative-bound needed at least 11390625
 dyadic mode 8: preimage-bound=1, relative-bound needed at least 274941996890625
+null Euclidean coefficient=240*pi*sigma0; optimal variance/Euc. limit=pi^4/30
+dyadic charge error factor=9/7; sharp free null-pole variance coefficient=pi^2*kappa^2
 even free spectator: energy density E^3/(48*pi^4) reproduces the Wick two-point

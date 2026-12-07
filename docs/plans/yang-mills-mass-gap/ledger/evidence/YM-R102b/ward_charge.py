@@ -55,6 +55,17 @@ def moment_bounds():
         print(f'dyadic mode {n}: preimage-bound=1, relative-bound needed at least {relative_lower}')
     # Unimproved Gaussian Wick contraction, times the 3! Laplace factor.
     assert Q(1,48)*factorial(3) == 2*Q(1,4)**2
+    # Geometric scale overlap is 1+2 sum_{n>=1} 2^(-3n).
+    assert 1 + 2 * Q(1, 8)/(1-Q(1, 8)) == Q(9, 7)
+    # Gaussian shell transform: 15*pi/8 times 4^3; null Gamma integral=2.
+    assert Q(15,8) * 4**3 * factorial(2) == 240
+    # Direct Delta^2 in three space dimensions on |x|^4, with 1/4 prefactor.
+    assert Q(4*(4+1)*2*(2+1), 4) == 30
+    assert Q(2**6, 8*240) == Q(1,30)
+    print('null Euclidean coefficient=240*pi*sigma0; optimal variance/Euc. limit=pi^4/30')
+    # (2*pi)^6/(8*pi) times (2*pi)^-3 gives pi^2.
+    assert Q(2**6, 8*2**3) == 1
+    print('dyadic charge error factor=9/7; sharp free null-pole variance coefficient=pi^2*kappa^2')
     print('even free spectator: energy density E^3/(48*pi^4) reproduces the Wick two-point')
 
 
