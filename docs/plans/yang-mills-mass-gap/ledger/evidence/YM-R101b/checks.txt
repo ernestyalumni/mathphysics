@@ -1,0 +1,7 @@
+j= 1  x=            2/3  determinant=9.00205761e-04  condition lower=35
+j= 3  x=            8/9  determinant=1.77818422e-04  condition lower=298
+j= 6  x=          64/65  determinant=4.18286008e-06  condition lower=16730
+j=10  x=      1024/1025  determinant=1.73169446e-08  condition lower=4223084
+j=14  x=    16384/16385  determinant=6.78923609e-11  condition lower=1080194010
+j=20  x=1048576/1048577  determinant=1.65792673e-14  condition lower=4424229254106
+Finite distinct times resolve both modes; conditioning diverges as the time window shrinks.
