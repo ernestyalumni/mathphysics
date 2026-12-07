@@ -1,0 +1,9 @@
+# heat-bath Monte Carlo of the 3D SU(2) Wilson law exp(beta sum_p tau(U_p)) on (Z/8Z)^3, cold start
+# 2000 thermalization sweeps, 16000 measurement sweeps in 8 batches, all 3L^3 plaquettes per sweep, seed 20261207
+# Lambda1 = top eigenvalue of rho_d^2 rho_e^2 Cov(chi_d(U_p), chi_e(U_p)), rho at the same beta; histogram of theta_p with 65536 bins
+# columns: beta | beta E(1-cos) | beta E theta^2 | Lambda1 (all) | batch mean +- s.e. | Lambda1 isolated-square law at beta | at 3beta/2 | 2^(-1/8) Lambda1^(-1/4) (m=2)
+beta=   2.50 dmax=  8 | 1.13264 | 2.65115 | 3.22854e-2 | 3.22854e-2 +- 1.7e-5 | 3.65479e-2 | 2.27330e-2 | 2.16331
+beta=   4.00 dmax= 10 | 1.09076 | 2.37985 | 4.95637e-2 | 4.95636e-2 +- 3.3e-5 | 7.00851e-2 | 4.07612e-2 | 1.94348
+beta=  16.00 dmax= 18 | 1.01512 | 2.06735 | 2.82781e-1 | 2.82781e-1 +- 1.1e-4 | 4.34383e-1 | 2.75247e-1 | 1.25750
+beta=  32.00 dmax= 25 | 1.00706 | 2.03204 | 7.72431e-1 | 7.72431e-1 +- 3.4e-4 | 1.18830e0 | 7.62940e-1 | 0.97815
+beta=  64.00 dmax= 35 | 1.00285 | 2.01451 | 2.14775e0 | 2.14774e0 +- 7.7e-4 | 3.30703e0 | 2.13689e0 | 0.75749

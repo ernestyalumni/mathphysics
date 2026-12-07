@@ -1,0 +1,12 @@
+# face-to-edge boundary map of the periodic cubic graph (Z/LZ)^3 and an independent fresh-edge selection
+L=4: E0=P=192 V=64 | rank d2 over F2 = 126 (2L^3-2 = 126), over F_p = 126 | rank d1 over F2 = 63, over F_p = 63 | b1 = (E0 - rank d1) - rank d2 = 3
+      BFS selection: 15 + 96 + 15 = 126 faces, one fresh edge each, all edges revealed; F2 rank of the selected faces = 126; M = 129, M - k = 3
+L=5: E0=P=375 V=125 | rank d2 over F2 = 248 (2L^3-2 = 248), over F_p = 248 | rank d1 over F2 = 124, over F_p = 124 | b1 = (E0 - rank d1) - rank d2 = 3
+      BFS selection: 24 + 200 + 24 = 248 faces, one fresh edge each, all edges revealed; F2 rank of the selected faces = 248; M = 251, M - k = 3
+L=6: E0=P=648 V=216 | rank d2 over F2 = 430 (2L^3-2 = 430), over F_p = 430 | rank d1 over F2 = 215, over F_p = 215 | b1 = (E0 - rank d1) - rank d2 = 3
+      BFS selection: 35 + 360 + 35 = 430 faces, one fresh edge each, all edges revealed; F2 rank of the selected faces = 430; M = 433, M - k = 3
+L=7: E0=P=1029 V=343 | rank d2 over F2 = 684 (2L^3-2 = 684), over F_p = -1 | rank d1 over F2 = 342, over F_p = -1 | b1 = (E0 - rank d1) - rank d2 = 3
+      BFS selection: 48 + 588 + 48 = 684 faces, one fresh edge each, all edges revealed; F2 rank of the selected faces = 684; M = 687, M - k = 3
+L=8: E0=P=1536 V=512 | rank d2 over F2 = 1022 (2L^3-2 = 1022), over F_p = -1 | rank d1 over F2 = 511, over F_p = -1 | b1 = (E0 - rank d1) - rank d2 = 3
+      BFS selection: 63 + 896 + 63 = 1022 faces, one fresh edge each, all edges revealed; F2 rank of the selected faces = 1022; M = 1025, M - k = 3
+(F_p: p = 2^31-1; -1 means not computed)

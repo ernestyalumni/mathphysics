@@ -1,0 +1,55 @@
+# isolated SU(2) square, electric marks J+z(K-J) on its four edges, full magnetic reference exp(beta tau(U_C)), period m = 2
+# basis h, rho_d^2 h chi_d (d>=2); Z_n(z) = Tr (D_y Gamma)^n with y = z^4, D_y = diag(1,y,...,y)
+# Bessel check: e^-1 I_0(1) = 0.4657596075936429, e^-1 I_1(1) = 0.2079104153497106 (tables: 0.4657596075936404, 0.2079104153497085)
+beta=    0.5 dmax=  6 | Lambda1=2.271433e-4 Lambda1/beta^1.5=0.00064 | TrG^m=5.159407e-8 | Lambda_top=1.000014e0 c_P=1.00000 c_P/beta^0.375=1.29684
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 2.1e-17, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 1.8e-16, min rel. distance Z_m vs Z_2m roots 6.953e-1 | H_m(1) = 0.0000001032
+      radius R (c=1) = 8.021889 <= Newton (E0/(2TrG^m))^(1/4m) = 8.882880 <= (2/Lambda1^m)^(1/4m) = 8.882880 | singularities in |w-1/2|<=1/2: 0 of 24
+      transported radius R_c: c=c_P 8.021693, 10c_P 1.096320, 1e3c_P 1.000879, 1e6c_P 1.000001; sup over c in [1e-3,1e9] = 8.021889 at c=1.000e0
+beta=    1.0 dmax=  7 | Lambda1=2.952569e-3 Lambda1/beta^1.5=0.00295 | TrG^m=8.717668e-6 | Lambda_top=1.000770e0 c_P=1.00019 c_P/beta^0.375=1.00019
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 0.0e0, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 3.6e-17, min rel. distance Z_m vs Z_2m roots 5.628e-1 | H_m(1) = 0.0000173816
+      radius R (c=1) = 4.048959 <= Newton (E0/(2TrG^m))^(1/4m) = 4.678199 <= (2/Lambda1^m)^(1/4m) = 4.678200 | singularities in |w-1/2|<=1/2: 0 of 24
+      transported radius R_c: c=c_P 4.046737, 10c_P 1.082692, 1e3c_P 1.000765, 1e6c_P 1.000001; sup over c in [1e-3,1e9] = 4.048959 at c=1.000e0
+beta=    2.0 dmax=  9 | Lambda1=2.311258e-2 Lambda1/beta^1.5=0.00817 | TrG^m=5.342315e-4 | Lambda_top=1.027068e0 c_P=1.00670 c_P/beta^0.375=0.77627
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 8.5e-16, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 7.5e-17, min rel. distance Z_m vs Z_2m roots 3.559e-1 | H_m(1) = 0.0009598769
+      radius R (c=1) = 2.119381 <= Newton (E0/(2TrG^m))^(1/4m) = 2.796807 <= (2/Lambda1^m)^(1/4m) = 2.796834 | singularities in |w-1/2|<=1/2: 0 of 24
+      transported radius R_c: c=c_P 2.107007, 10c_P 1.060228, 1e3c_P 1.000571, 1e6c_P 1.000001; sup over c in [1e-3,1e9] = 2.119381 at c=1.000e0
+beta=    4.0 dmax= 11 | Lambda1=7.008514e-2 Lambda1/beta^1.5=0.00876 | TrG^m=4.918953e-3 | Lambda_top=1.356423e0 c_P=1.07919 c_P/beta^0.375=0.64169
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 0.0e0, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 6.2e-17, min rel. distance Z_m vs Z_2m roots 1.882e-1 | H_m(1) = 0.0030628189
+      radius R (c=1) = 1.251208 <= Newton (E0/(2TrG^m))^(1/4m) = 2.119067 <= (2/Lambda1^m)^(1/4m) = 2.119446 | singularities in |w-1/2|<=1/2: 0 of 24
+      transported radius R_c: c=c_P 1.250522, 10c_P 1.031612, 1e3c_P 1.000315, 1e6c_P 1.000000; sup over c in [1e-3,1e9] = 1.252536 at c=1.047e0
+beta=    8.0 dmax= 15 | Lambda1=1.651797e-1 Lambda1/beta^1.5=0.00730 | TrG^m=2.730745e-2 | Lambda_top=2.714075e0 c_P=1.28353 c_P/beta^0.375=0.58850
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 0.0e0, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 4.8e-17, min rel. distance Z_m vs Z_2m roots 1.223e-1 | H_m(1) = 0.0022331876
+      radius R (c=1) = 0.864525 <= Newton (E0/(2TrG^m))^(1/4m) = 1.710384 <= (2/Lambda1^m)^(1/4m) = 1.710565 | singularities in |w-1/2|<=1/2: 0 of 24
+      transported radius R_c: c=c_P 0.928740, 10c_P 1.005956, 1e3c_P 1.000074, 1e6c_P 1.000000; sup over c in [1e-3,1e9] = 1.009133 at c=5.248e0
+beta=   16.0 dmax= 20 | Lambda1=4.343825e-1 Lambda1/beta^1.5=0.00679 | TrG^m=1.887997e-1 | Lambda_top=6.583322e0 c_P=1.60181 c_P/beta^0.375=0.56633
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 0.0e0, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 7.6e-17, min rel. distance Z_m vs Z_2m roots 1.038e-1 | H_m(1) = 0.0019457962
+      radius R (c=1) = 0.646125 <= Newton (E0/(2TrG^m))^(1/4m) = 1.343163 <= (2/Lambda1^m)^(1/4m) = 1.343262 | singularities in |w-1/2|<=1/2: 8 of 24
+      transported radius R_c: c=c_P 0.786791, 10c_P 0.986503, 1e3c_P 0.999881, 1e6c_P 1.000000; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
+beta=   32.0 dmax= 28 | Lambda1=1.188295e0 Lambda1/beta^1.5=0.00656 | TrG^m=1.412765e0 | Lambda_top=1.730799e1 c_P=2.03968 c_P/beta^0.375=0.55607
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 4.2e-15, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 3.8e-17, min rel. distance Z_m vs Z_2m roots 9.838e-2 | H_m(1) = 0.0018321737
+      radius R (c=1) = 0.494811 <= Newton (E0/(2TrG^m))^(1/4m) = 1.044408 <= (2/Lambda1^m)^(1/4m) = 1.044474 | singularities in |w-1/2|<=1/2: 12 of 24
+      transported radius R_c: c=c_P 0.707937, 10c_P 0.972097, 1e3c_P 0.999732, 1e6c_P 1.000000; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
+beta=   64.0 dmax= 39 | Lambda1=3.307033e0 Lambda1/beta^1.5=0.00646 | TrG^m=1.094167e1 | Lambda_top=4.723704e1 c_P=2.62163 c_P/beta^0.375=0.55113
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 0.0e0, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 9.7e-17, min rel. distance Z_m vs Z_2m roots 9.693e-2 | H_m(1) = 0.0017810101
+      radius R (c=1) = 0.381474 <= Newton (E0/(2TrG^m))^(1/4m) = 0.808618 <= (2/Lambda1^m)^(1/4m) = 0.808666 | singularities in |w-1/2|<=1/2: 12 of 24
+      transported radius R_c: c=c_P 0.658202, 10c_P 0.961349, 1e3c_P 0.999617, 1e6c_P 1.000000; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
+beta=  128.0 dmax= 55 | Lambda1=9.279236e0 Lambda1/beta^1.5=0.00641 | TrG^m=8.614382e1 | Lambda_top=1.312683e2 c_P=3.38485 c_P/beta^0.375=0.54870
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 1.7e-14, [y^m]H/(2TrG^m) = 0.999999999999 | root residual 5.8e-17, min rel. distance Z_m vs Z_2m roots 9.666e-2 | H_m(1) = 0.0017566707
+      radius R (c=1) = 0.294488 <= Newton (E0/(2TrG^m))^(1/4m) = 0.624778 <= (2/Lambda1^m)^(1/4m) = 0.624814 | singularities in |w-1/2|<=1/2: 12 of 24
+      transported radius R_c: c=c_P 0.624595, 10c_P 0.953254, 1e3c_P 0.999529, 1e6c_P 1.000000; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
+beta=  256.0 dmax= 77 | Lambda1=2.614156e1 Lambda1/beta^1.5=0.00638 | TrG^m=6.836904e2 | Lambda_top=3.680373e2 c_P=4.37999 c_P/beta^0.375=0.54750
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 1.8e-14, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 3.8e-17, min rel. distance Z_m vs Z_2m roots 9.670e-2 | H_m(1) = 0.0017447932
+      radius R (c=1) = 0.227313 <= Newton (E0/(2TrG^m))^(1/4m) = 0.482249 <= (2/Lambda1^m)^(1/4m) = 0.482276 | singularities in |w-1/2|<=1/2: 12 of 24
+      transported radius R_c: c=c_P 0.600936, 10c_P 0.947117, 1e3c_P 0.999461, 1e6c_P 0.999999; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
+beta=  512.0 dmax=109 | Lambda1=7.379315e1 Lambda1/beta^1.5=0.00637 | TrG^m=5.447873e3 | Lambda_top=1.036420e3 c_P=5.67393 c_P/beta^0.375=0.54690
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 0.0e0, [y^m]H/(2TrG^m) = 1.000000000000 | root residual 5.7e-17, min rel. distance Z_m vs Z_2m roots 9.678e-2 | H_m(1) = 0.0017389253
+      radius R (c=1) = 0.175402 <= Newton (E0/(2TrG^m))^(1/4m) = 0.372049 <= (2/Lambda1^m)^(1/4m) = 0.372070 | singularities in |w-1/2|<=1/2: 12 of 24
+      transported radius R_c: c=c_P 0.583847, 10c_P 0.942443, 1e3c_P 0.999408, 1e6c_P 0.999999; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
+beta= 1024.0 dmax=154 | Lambda1=2.085122e2 Lambda1/beta^1.5=0.00636 | TrG^m=4.349675e4 | Lambda_top=2.925036e3 c_P=7.35416 c_P/beta^0.375=0.54660
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 4.9e-14, [y^m]H/(2TrG^m) = 0.999999999998 | root residual 4.7e-17, min rel. distance Z_m vs Z_2m roots 9.684e-2 | H_m(1) = 0.0017360089
+      radius R (c=1) = 0.135307 <= Newton (E0/(2TrG^m))^(1/4m) = 0.286960 <= (2/Lambda1^m)^(1/4m) = 0.286976 | singularities in |w-1/2|<=1/2: 12 of 24
+      transported radius R_c: c=c_P 0.571288, 10c_P 0.938872, 1e3c_P 0.999368, 1e6c_P 0.999999; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
+beta= 2048.0 dmax=218 | Lambda1=5.894700e2 Lambda1/beta^1.5=0.00636 | TrG^m=3.476299e5 | Lambda_top=8.264221e3 c_P=9.53456 c_P/beta^0.375=0.54645
+      series: max_(k<m)|[y^k]H|/(2TrG^m)^(k/m) = 1.3e-14, [y^m]H/(2TrG^m) = 1.000000000001 | root residual 2.2e-17, min rel. distance Z_m vs Z_2m roots 9.688e-2 | H_m(1) = 0.0017345550
+      radius R (c=1) = 0.104359 <= Newton (E0/(2TrG^m))^(1/4m) = 0.221304 <= (2/Lambda1^m)^(1/4m) = 0.221316 | singularities in |w-1/2|<=1/2: 12 of 24
+      transported radius R_c: c=c_P 0.561947, 10c_P 0.936137, 1e3c_P 0.999337, 1e6c_P 0.999999; sup over c in [1e-3,1e9] = 1.000000 at c=1.000e9
