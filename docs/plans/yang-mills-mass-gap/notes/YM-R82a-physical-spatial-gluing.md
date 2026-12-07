@@ -32,3 +32,15 @@ Consider a two-state interface with the same positive one-step weight K for both
 At m=2 the quantity exp(H_glued−2H_half+H_Σ) is strictly greater than 1 at q=1/4 and strictly less than 1 at q=3/4. Run `python3 -B ledger/evidence/YM-R82a/gluing_sign.py` from the plan directory. The program computes the exact fractions by complete cyclic path summation, independently checks both time periods by the transfer recurrence, and verifies the boundary identity. The fractions are in `ledger/evidence/YM-R82a/gluing-sign.txt`.
 
 The finite examples delimit what follows from positivity and reflection alone. The sign and quantitative size of the boundary variance difference for the Wilson action at physical scale remain open. The R13 boundary information calculation compares temporal endpoints. Here the conditional law is the entire spatial interface through Euclidean time, and the bulk-canceled quantity directly compares two temporal periods.
+
+## Strict positive excess for a compact Wilson rectangle
+
+There is a physical SU(2) example on which simple spatial subadditivity fails, for all periods at sufficiently large coupling. Take each half to be one isolated open square, reflected across their common spatial edge; the union is the open 1-by-2 rectangle of YM-R80a. On the interface graph of one edge with both endpoint gauges imposed, every gauge-invariant function is constant. Its physical transfer therefore has one eigenvalue and H_Σ=0. Use the physical square spectrum of YM-R79 and rectangle spectrum of YM-R80a.
+
+Let r(μ) be the root in (0,1) of r+r⁻¹=2+μ, set a=r(3), b=r(5), and q=r(4). For f_m(x)=log[(1+x^m)/(1−x^m)] the weak-coupling limit of the exact gluing correction at fixed m is
+
+    f_m(a²)+f_m(ab)+f_m(b²)−2f_m(q²) > 0.
+
+Indeed log r(μ)=−arcosh(1+μ/2) is strictly convex and decreasing on μ>0. Thus a²>ab>q². The mixed singlet in the rectangle is essential to this comparison. At m=2 the rectangle cost is about 0.006556 and twice the square cost is about 0.003466.
+
+This sign extends to all m≥2 simultaneously at sufficiently large β. From the two-square moment argument its first excited to vacuum ratio eventually exceeds 0.042. For any positive transfer the purity is at most the vacuum probability, giving H_rectangle≥log(1+0.042^m)≥0.042^m/2. The full single-square estimate gives 2H_square≤4(0.03)^m. Since (0.042/0.03)^7>8, the excess is positive for every m≥7. Each of the five remaining fixed m has a strictly positive limiting excess by the displayed expression, so a common finite β threshold exists. This conclusion depends on the two underlying compact paper proofs pending review. It supplies no lower or upper sign bound for all Wilson geometries. It rules out using H_glued≤2H_half−H_Σ without a positive error term even for this pair of small physical blocks.
