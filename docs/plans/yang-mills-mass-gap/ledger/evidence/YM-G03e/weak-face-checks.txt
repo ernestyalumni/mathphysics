@@ -1,0 +1,14 @@
+unit 4-cube displacement (0, 0, 0, 0): P=17/24, Wilson coefficient=289/384, orbital coefficient=289/864
+unit 4-cube displacement (0, 0, 1, 0): P=1/8, Wilson coefficient=3/128, orbital coefficient=1/96
+unit 4-cube displacement (0, 0, 1, 1): P=1/24, Wilson coefficient=1/384, orbital coefficient=1/864
+unit 4-cube ranks: vertices 16, edges 32, faces 24, curl 17
+infinite axis r= 1: P=6.887474584050e-02, pi^2 r^4 P=0.679766495
+infinite axis r= 2: P=1.115271766024e-02, pi^2 r^4 P=1.761166581
+infinite axis r= 4: P=6.053962622984e-04, pi^2 r^4 P=1.529605533
+infinite axis r= 8: P=2.702320736013e-05, pi^2 r^4 P=1.092437468
+infinite axis r=16: P=1.577289402429e-06, pi^2 r^4 P=1.020213489
+infinite axis r=32: P=9.710315115681e-08, pi^2 r^4 P=1.004923454
+infinite axis r=64: P=6.046599550547e-09, pi^2 r^4 P=1.001223072
+direct four-dimensional Fourier grid n=16: P_perp=1.1145891486e-02, P_parallel=-1.1161150275e-02
+direct four-dimensional Fourier grid n=24: P_perp=1.1151278166e-02, P_parallel=-1.1154292248e-02
+direct four-dimensional Fourier grid n=32: P_perp=1.1152252671e-02, P_parallel=-1.1153206345e-02
