@@ -62,8 +62,23 @@ Finally $r=(\log z_1)'$ is increasing by the variance of $\tau$. Convexity gives
 
 A stronger weak-coupling estimate, including linear order when $L^3\ge\log\beta$, is in `notes/YM-G03d-growing-electric-curvature.md`.
 
+## Fixed-box corollary for all six face orientations
+
+At each vertex, for any single fixed color, YM-G03c section 2 identifies the covariance eigenvalues for the six imaginary plaquette components as $(v+2w)/3$ and $(v-2w)/3$, each threefold. Here $v=\mathbb E|\operatorname{Im}P_{01}|^2$, and $w=\mathbb E(\operatorname{Im}P_{01}\cdot\operatorname{Im}P_{02})$. Both eigenvalues are nonnegative by the definition of covariance. Their sum is $2v/3$, so either is at most $2v/3$ irrespective of the sign of $w$. With $m=\mathbb E\tau(P_{01})$ in the four-dimensional Wilson law and $h_0=-\beta m+\beta^2v/3$, the full original-frame source Hessian therefore obeys
+$$
+ \max(h_\parallel,h_\perp)\le-\beta m+2\beta^2v/3=2h_0+\beta m .
+$$
+The covariance across distinct vertices vanishes by their independent gauge frames, and orthogonal colors at a vertex have identical blocks. Thus this bound covers the whole real face-and-color Hessian.
+
+For each fixed $L\ge3$, YM-G03c section 4 gives $m\to1$ and $h_0/\beta\to-1/2-1/(6L^4)$, using its stated fixed-box partition asymptotic. Substitution yields
+$$
+ \limsup_{\beta\to\infty}\frac{\max(h_\parallel,h_\perp)}{\beta}
+ \le -\frac{1}{3L^4}<0 .
+$$
+In particular the full Hessian is strictly negative definite at all sufficiently large couplings on that box. The bound $1/(3L^4)$ and the threshold are volume-dependent. The argument leaves the intermediate-coupling sign of $h_\perp$ open. The uniform estimates in these notes concern $h_0$ and the ordinary one-link coboundary.
+
 ## Checks and scope
 
 The standalone `ledger/evidence/YM-G03d/square_control.py` checks the overlap count and the heat-kernel envelope, and independently compares an actual compact single-square transfer, a temporal heat derivative, and a single-link rotation. Run the script with Python 3 and NumPy from its evidence directory and compare with `checks.txt`. On an open spatial square gauge invariance leaves one loop character $\chi_d$ for each $d$. Its magnetic matrix is $I_{|d-e|}-I_{d+e}$, checked by direct radial Haar quadrature. The program rotates one edge through its $d$ magnetic weights and differentiates the separate four-edge heat trace, dividing by four and the temporal length. The numerical representation truncation is a control for factors. The volume-independent inequality above uses the full compact transfer.
 
-This lower bound applies to an original-frame microscopic source of fixed lattice norm. Along any growing boxes with $\beta\to\infty$, an error asserted to vanish uniformly for all unit link directions in this norm conflicts with the bound. The argument gives no sign for $h_\perp$ by itself. Norms that suppress microscopic sources, sources on a gauge quotient, blocked or averaged insertions, physical long-distance correlations, and the continuum mass gap require separate estimates.
+This lower bound applies to an original-frame microscopic source of fixed lattice norm. Along any growing boxes with $\beta\to\infty$, an error asserted to vanish uniformly for all unit link directions in this norm conflicts with the bound. The fixed-box corollary controls $h_\perp$ in its stated asymptotic regime. Norms that suppress microscopic sources, sources on a gauge quotient, blocked or averaged insertions, physical long-distance correlations, and the continuum mass gap require separate estimates.
