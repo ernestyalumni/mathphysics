@@ -1,0 +1,6 @@
+r=1/2, predictor amplitude=2/5, one-copy mean=1/160, paired overlap=1/4
+r=3/4, predictor amplitude=32/405, one-copy mean=1/160, paired overlap=9/16
+4096 quaternion tests agree for all four-coordinate densities; Haar mass=1.
+signed marked gas: termwise absolute expansion=13581/5005, product bound verified.
+bridge fine L1=2, reflected variance=5/4, noisy past cycle overlap=1/16
+bridge fine L1=100000, reflected variance=5/4, noisy past cycle overlap=1/16
