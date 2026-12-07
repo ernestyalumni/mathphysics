@@ -1,0 +1,7 @@
+transverse 3 3 1 simple 42 bouquet 9 separate 0 connected multiplicity 51
+transverse 3 3 2 simple 84 bouquet 18 separate 18 connected multiplicity 102
+transverse 3 4 1 simple 96 bouquet 12 separate 0 connected multiplicity 108
+transverse 4 4 1 simple 248 bouquet 16 separate 0 connected multiplicity 264
+binary tetrahedral group size 24 band checks 18 single/double winding-character moments 1 2
+L 3 GF(2) rank of 12/34 plaquette boundary span 144 excluded two-mixed-face closures 1296
+L 4 GF(2) rank of 12/34 plaquette boundary span 480 excluded two-mixed-face closures 7680
