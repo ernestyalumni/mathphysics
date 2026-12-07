@@ -1,0 +1,5 @@
+2^4 conditional Gaussian ranks 141 147 and averaged Hessian eigenvalues [0.33333333 0.33333333 0.33333333 0.6875     0.6875     0.6875    ]
+L=2: mixed entry 17/192, curvature eigenvalues 1/3 and 11/16
+L=3: mixed entry 17/162, curvature eigenvalues 71/243 and 173/243
+L=4: mixed entry 769/7168, curvature eigenvalues 769/2688 and 3845/5376
+ordered cubic-volume limit t=0.107781313540, Hessian eigenvalues 0.284437372920, 0.715562627080
