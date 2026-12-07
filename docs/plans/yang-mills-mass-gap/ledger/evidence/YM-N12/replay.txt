@@ -1,0 +1,1 @@
+independent centered covariance replay: 32 stream contrasts; largest absolute deviation 2.2318e-23
