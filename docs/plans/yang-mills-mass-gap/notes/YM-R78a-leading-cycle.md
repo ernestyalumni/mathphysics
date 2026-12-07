@@ -6,7 +6,11 @@ Consider a finite spatial graph with normalized Haar SU(2) links and identical w
 
     H_m(z) = 2 N_g Σ_{d≥2} [I_d(β)/I₁(β)]^(gm) z^(gm) + O(z^(gm+1)).
 
-This includes a four-dimensional periodic Wilson box with spatial graph (Z/LZ)³, L≥5. There g=4 and N_g=3L³. The result allows the magnetic coupling to equal β at the physical endpoint. The coefficient is independent of the magnetic coupling. It is strictly positive. The remainder here is a Taylor germ at fixed volume and time period. No estimate for that remainder at z=1 or along a continuum tuning follows from this calculation.
+This includes a four-dimensional periodic Wilson box with spatial graph (Z/LZ)³, L≥5. There g=4 and N_g=3L³. The coefficient formula holds for every finite real λ, including λ=β, as a Taylor expansion about z=0. The coefficient is independent of the magnetic coupling. It is strictly positive. The remainder here is a Taylor germ at fixed volume and time period. No estimate for that remainder at z=1 or along a continuum tuning follows from this calculation.
+
+## Labels
+
+**Conjectured** under the program’s paper-proof convention for the general coefficient formulas and the running-coupling bounds. **Reproduced** for the finite numerical enclosures. The independent Opus review of revision 4b36123 reproduced the arithmetic and the finite square transfer and requested clarifications of the scope.
 
 ## Size of the leading coefficient on running boxes
 
@@ -24,7 +28,7 @@ In the second formula M acts by multiplication. This is the left-slice conventio
 
 ## Why the shortest spatial cycle determines the power
 
-In the Peter–Weyl decomposition on each edge, the trivial representation contributes eigenvalue 1 to E(z). A representation of dimension d≥2 contributes z ρ_d, where ρ_d=I_d(β)/I₁(β). Gauge invariance couples incident representation indices with an invariant tensor at each vertex. A vertex with just one incident nontrivial representation has no such tensor. Therefore the support of a nonconstant state contains a cycle. A self-loop counts twice at its vertex, and a pair of parallel edges can form a cycle of length two. At exactly g supported edges, the support is one shortest cycle. Its degree-two intertwiners force the same representation around the cycle, allowing duals on reversed edges. For each d there is one state, the character of the loop holonomy. Its electric eigenvalue is z^g ρ_d^g. In particular the degeneracy per cycle is one for each representation. On the cubic torus with L≥5 a closed walk of length four cannot wind. Each simple cycle of length four is the boundary of one elementary spatial plaquette.
+In the Peter–Weyl decomposition on each edge, the trivial representation contributes eigenvalue 1 to E(z). A representation of dimension d≥2 contributes z ρ_d, where ρ_d=I_d(β)/I₁(β). Gauge invariance couples incident representation indices with an invariant tensor at each vertex. A vertex with just one incident nontrivial representation has no such tensor. Therefore the support of a nonconstant state contains a cycle. A self-loop counts twice at its vertex, and a pair of parallel edges can form a cycle of length two. At exactly g supported edges, the support is one shortest cycle. Its degree-two intertwiners force the same representation around the cycle, allowing duals on reversed edges. For each d there is one state, the character of the loop holonomy. Its electric eigenvalue is z^g ρ_d^g. In particular the degeneracy per cycle is one for each representation. On the cubic torus with L≥5 a closed walk of length four cannot wind. Each simple cycle of length four is the boundary of one elementary spatial plaquette. At L=5 there are also 3L² unoriented straight winding cycles of length five. Lifting the walk to the infinite cube shows that every one of its five steps must lie along the same axis. At L>5 an odd closed walk of length five could neither close in the lift nor wind. The degree-five states on L=5 have electric support orthogonal to the degree-four states. The trace against S^(m−1) therefore removes them at degree 4m+1 for m≥2.
 
 For any trace-class operator B,
 
@@ -53,7 +57,7 @@ Here C runs over elementary unoriented square cycles. For distinct C and p, each
 
 It is strictly positive at positive electric coupling. The same expression has value zero at λ=0. The absolute value of the per-cycle bracket is at most exp(|λ|)−exp(−|λ|), since both expectations of the single-face exponential use probability measures. Hence the magnitude of this next coefficient is at most m exp(|λ|) times the leading coefficient. Along L=2m, λ=β=O(log m), both coefficients decay with a polynomial prefactor times exp(−c m/log m). The cancellation of the remote plaquettes is essential for the stated local formula. No uniform summation in the Taylor degree is being used.
 
-The ratio of this coefficient to the leading one is m times a positive weighted average of the single-plaquette character sums. For λ>0 every term in that average is at least 6 I₃(λ)/λ, coming from j=1. Thus even at fixed positive magnetic coupling, a bound of the next coefficient by a fixed multiple of its predecessor fails as m increases. This observation concerns two neighboring coefficients. It does not determine the radius of the full germ.
+The ratio of this coefficient to the leading one is m times a positive weighted average of the single-plaquette character sums. For λ>0 every term in that average is at least 6 I₃(λ)/λ, coming from j=1. Thus even at fixed positive magnetic coupling, a bound of the next coefficient by a fixed multiple of its predecessor fails as m increases. Differentiating the m-th power of the per-slab transfer under the trace supplies the factor m. This explains why a bound on successive coefficients can fail even when the series converges at z=1. A bound on the complete per-slab transfer would address a different question.
 
 Run `python3 -B cycle_magnetic.py` alongside the other checks for rational enclosures of the coefficient and a direct shared-edge check in the permutation group on three letters. At β=λ=1, m=2, L=5 the degree-nine coefficient is 0.002210399703907772 to the precision shown.
 
@@ -73,6 +77,12 @@ Run `python3 cycle_control.py` in `ledger/evidence/YM-R78a`. The control compare
 
 Status: finite-volume paper derivation with reproducible controls. The bare trajectory, increasing L and m, and the real physical endpoint require a uniform estimate on the full marked defect. The first coefficient and finite examples leave that estimate open.
 
+## Comparison with the independent compact transfer
+
+On the isolated square at β=λ=1 and m=2, the sum of the degree-eight and degree-nine coefficients exceeds H₂(1) by 61.39%. The independent transfer gives c₁₀ between −0.000013431942 and −0.000013431940. The ordering is c₉ < |c₁₀| < c₈. On the one-site commutator torus the first two terms overshoot its own endpoint by 18.57% at m=2 and 10.98% at m=3. These percentages compare each sum with the endpoint on the same geometry.
+
+For that torus the magnetic bracket for a character on a single loop is (2/λ)Σ_{n≥2}(min(d,n)−1)I_n(λ), by continuity at λ=0. Conditional Haar integration over the other loop gives E_Y χ_n([X,Y])=χ_n(X)²/n. The SU(2) character product rule gives ∫χ_d²χ_n²=min(d,n). Subtracting the vacuum term gives the bracket. Putting it into the two-loop coefficient yields [z³]H₂=0.1532243330 and [z⁴]H₃=0.0537985307 at unit couplings. The interval transfer inputs are in the review at 48dbdc8, in ledger/evidence/YM-R78a-claude-review and ledger/evidence/YM-R78.
+
 ## A compact endpoint check including the whole Taylor remainder
 
 On the isolated square the full magnetic and electric transfer can also be enclosed directly at z=1. Set β=λ=1 and m=2. In the character basis K has diagonal ρ_d⁴ including the vacuum. The positive multiplication operator V=exp(τ) has entries
@@ -86,4 +96,8 @@ At D=8, exact rational bounds on the Bessel series and the discarded dimensions 
     0.9999826185930443 ≤ Z₄/Z₂² ≤ 0.9999826185930444,
     0.000017381558 ≤ H₂(1) ≤ 0.000017381559 < 1/45.
 
-The cost enclosure uses the positive series of −log(1−x), with x=1−Z₄/Z₂². Run `python3 -B square_endpoint.py` alongside the cycle check. This is a nonperturbative endpoint bound for a single open spatial square with periodic time. The four-dimensional periodic cubic graph calculation above controls its leading coefficient only.
+The cost enclosure uses the positive series of −log(1−x), with x=1−Z₄/Z₂². Run `python3 -B square_endpoint.py` alongside the cycle check. This is a nonperturbative endpoint bound for a single open spatial square with periodic time. The four-dimensional periodic cubic graph calculation above controls its first two nonzero coefficients for positive couplings.
+
+## Not done
+
+The complete physical endpoint on the periodic cubic spatial graph remains open. This derivation gives no uniform estimate of its accumulated higher degrees and no proof of the continuum periodic seed.
