@@ -1,0 +1,1 @@
+105 independent log traces checked. Largest distance from a certified interval 6.841e-15 at L=16, shape=222, h=1.
