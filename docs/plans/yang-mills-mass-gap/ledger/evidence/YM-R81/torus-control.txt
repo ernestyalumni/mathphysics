@@ -1,0 +1,4 @@
+shape=(3, 3, 3, 2) edges=216, chords=163, winding=4, other chords=159, maximum tested filling=51
+shape=(3, 3, 3, 4) edges=432, chords=325, winding=4, other chords=321, maximum tested filling=81
+shape=(4, 4, 4, 2) edges=512, chords=385, winding=4, other chords=381, maximum tested filling=93
+25 exact quaternion Wilson commutator identities agree
