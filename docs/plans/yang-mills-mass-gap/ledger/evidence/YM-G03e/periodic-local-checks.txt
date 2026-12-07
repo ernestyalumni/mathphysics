@@ -1,0 +1,4 @@
+displacement (0, 0, 0, 0) scalar 1253/512 nonzero-mode 1157/512 complementary -1/3072
+displacement (0, 0, 0, 1) scalar 177/512 nonzero-mode 177/512 complementary -1/3072
+displacement (1, 1, 1, 1) scalar 5/512 nonzero-mode 5/512 complementary -1/3072
+576 independent local covariance comparisons, global scalar variance 141/2
