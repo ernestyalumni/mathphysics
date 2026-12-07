@@ -1,0 +1,10 @@
+Monte Carlo over the original link variables: 200000000 samples per estimate, seed 78, two threads
+E[exp(tau)]                 1.1303645 +- 0.0000396   closed 2 I_1(1) = 1.1303182080
+E[exp(tau([x1,x2]))]        1.4522659 +- 0.0000472   closed e - I_0(1) = 1.4522159507
+Z_2 / a_0^4 (t = 2)         2.5254967 +- 0.0003663
+same at lambda = 0          1.1255420 +- 0.0001080
+Z_4 / a_0^8 (t = 4)         4.5876854 +- 0.0013150
+same at lambda = 0          1.0067065 +- 0.0001609
+kappa = 2 log Z_2 - log Z_4 0.329500 +- 0.000408 (independent samples, delta method)
+exact lambda = 0, t = 2: sum (min(p,q)+1)(rho_p rho_q)^t = 1.1255354710
+exact lambda = 0, t = 4: sum (min(p,q)+1)(rho_p rho_q)^t = 1.0066838952

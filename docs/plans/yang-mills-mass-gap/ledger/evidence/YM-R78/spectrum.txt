@@ -1,0 +1,25 @@
+basis checks: Gegenbauer radial orthogonality, unit-norm characters, Legendre orthogonality: exact
+harmonic degree N = 6, Taylor order K = 30, dimension 140
+bound ||D - D_N||_1 <= 8.730e-7; ||V - V_K||_inf <= 1.100e-23; ||D_N||_1 <= 3.5078
+floating eigenvalues of D^(1/2) V D^(1/2) (z = 1 transfer, exploratory):
+  nu_1 = 1.458293710554  ratio to nu_1 1.000000000
+  nu_2 = 0.426901676524  ratio to nu_1 0.292740532
+  nu_3 = 0.426901676524  ratio to nu_1 0.292740532
+  nu_4 = 0.117341016742  ratio to nu_1 0.080464598
+  nu_5 = 0.097440190669  ratio to nu_1 0.066817946
+  nu_6 = 0.074112510768  ratio to nu_1 0.050821388
+  nu_7 = 0.063545507596  ratio to nu_1 0.043575246
+  nu_8 = 0.019156034107  ratio to nu_1 0.013135923
+  nu_9 = 0.019156034107  ratio to nu_1 0.013135923
+  nu_10 = 0.017797123227  ratio to nu_1 0.012204073
+  nu_11 = 0.017797123227  ratio to nu_1 0.012204073
+  nu_12 = 0.008423229005  ratio to nu_1 0.005776085
+  from the spectrum: kappa = 0.329127382849
+  sector (p mod 2, q mod 2, l mod 2) = (0, 0, 0), dim 30: top 1.4582937106 0.0741125108
+  sector (p mod 2, q mod 2, l mod 2) = (1, 0, 0), dim 20: top 0.4269016765 0.0191560341
+  sector (p mod 2, q mod 2, l mod 2) = (0, 1, 0), dim 20: top 0.4269016765 0.0191560341
+  sector (p mod 2, q mod 2, l mod 2) = (1, 1, 0), dim 14: top 0.1173410167 0.0025235328
+  sector (p mod 2, q mod 2, l mod 2) = (0, 0, 1), dim 14: top 0.0031675736 0.0000414031
+  sector (p mod 2, q mod 2, l mod 2) = (1, 0, 1), dim 14: top 0.0177971232 0.0004011143
+  sector (p mod 2, q mod 2, l mod 2) = (0, 1, 1), dim 14: top 0.0177971232 0.0004011143
+  sector (p mod 2, q mod 2, l mod 2) = (1, 1, 1), dim 14: top 0.0974401907 0.0023174461
