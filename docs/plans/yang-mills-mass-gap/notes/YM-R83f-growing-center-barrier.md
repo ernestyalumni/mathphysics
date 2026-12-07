@@ -4,6 +4,7 @@
 
 For the physical isotropic Wilson action on any hypercubic four-torus, nondegenerate center flux forces total shifted action at least 4/3, uniformly in the linear size. The sharper constants for its four coordinate-permutation classes are 2, 2, 3/2 and 4/3. All four are attained on the one-cell torus. The estimates extend to arbitrary rectangular extents by explicit area factors.
 Every fixed-box twisted partition ratio has a large-β exponential rate given by its minimum action. Doubling a time period removes the temporal part of a rank-four mod-two twist and leaves a flat rank-two class. The connected cover comparison for this prescribed twist therefore has a strictly negative linear-in-β term. Its magnitude stays bounded below on bounded-aspect families.
+In a prescribed nonzero magnetic flux, the eight electric-sector weights pair under translation by the magnetic vector at a rate set by the lightest rank-four classical twist. An exact four-point Fourier formula determines their total variation distance at every coupling.
 
 ## Labels
 
@@ -85,13 +86,39 @@ On each fixed torus compactness, full Haar support, and continuity give −β⁻
 
 Only the slope is bounded uniformly in side length at bounded aspect. This particular twisted-sector comparison has a different trace from the full untwisted transfer of the mass-gap seed.
 
+### Electric-flux pairing in a prescribed magnetic background
+
+Let m=(B₂₃,B₃₁,B₁₂)≠0 and e=(B₁₄,B₂₄,B₃₄), with entries in the field of two elements. Write r_e=Z(e,m)/Z(0,m) on the fixed lattice at the specified period. The magnetic Wilson transfer is a positive electric kernel sandwiched by positive magnetic factors, and commutes with the three spatial center translations. A temporal twist inserts their product labeled by e in its trace. Projection onto the eight simultaneous characters therefore gives probabilities p_f≥0, Σp_f=1, with
+
+    r_e=Σ_f (−1)^(e·f) p_f,     p_f=(1/8) Σ_e (−1)^(e·f) r_e.
+
+Each r_e is positive because its plaquette-sign integral has strictly positive integrand. The Pfaffian of the corresponding flux matrix is e·m. Rank-four twists are exactly the four odd ones. Thus for the translated weights p'_f=p_{f+m},
+
+    p_f−p'_f=(1/4) Σ_{e·m=1} (−1)^(e·f)r_e,       p_0−p_m=(1/4) Σ_{e·m=1} r_e>0.
+
+There is a sharp four-point formula. Arrange the four positive r_e as a≥b≥c≥d. Total variation T=(1/2)Σ_f|p_f−p'_f| satisfies
+
+    T = max{a,(a+b+c−d)/2},        a ≤ T ≤ 3a/2.
+
+For the lower bound the ±1 character test gives a Fourier difference of 2r_e; the dual factor 1/2 gives r_e. For the formula, pair f with f+m. On a complement to the line spanned by m, the four odd characters, after a common row sign, form the complete two-dimensional Walsh table. Hence 4T is the sum a+b+c+d and the absolute values of the three two-versus-two sums. Permuting a,b,c,d merely permutes those three absolute values. The sums a+b−c−d and a−b+c−d are nonnegative, so the remaining absolute value |a−b−c+d| gives the formula. The lower constant is attained when all four positive coefficients coincide. The upper constant is attained among nonnegative Fourier coefficients at (a,a,a,0) and approached with positive fourth coefficient. Taking a sufficiently small and the even nontrivial coefficients zero gives genuine nonnegative normalized probabilities. These are sharp transform constants; attainability inside the Wilson family is a separate question.
+
+Because the purely magnetic denominator has zero minimum, for every fixed lattice
+
+    lim_{β→∞} −β⁻¹ log T = lim_{β→∞} −β⁻¹ log(p₀−p_m)
+                           = min_{e·m=1} min S_(e,m).
+
+This rate is bounded below by 4/3 on every hypercube and by the rectangular factor above more generally. At one cell the rate is 3/2 for magnetic Hamming weights one and two, and 4/3 for weight three. The four odd sheets have action minima {2,2,2,3/2}, {2,2,3/2,3/2}, and {3/2,3/2,3/2,4/3} respectively. The magnetic denominator is shared in each comparison.
+
+For m=(1,1,1), the three single temporal flips give the triangle-with-pendant graph and the triple temporal flip gives the complete graph. At small positive β the four-negative plaquette integral exceeds the six-negative integral: their slopes at β=0 are −13/2 and −15/2 from Eτ=1/4. At large β the complete graph has smaller action rate. Continuity forces at least one exchange of the dominant odd temporal twist. This concerns flux pairing in a fixed magnetic background; the equality of specific energy eigenvalues would require additional period information.
+
 ### Independent finite checks
 
 From `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R83f` run
 
     python3 flux_barrier.py
+    python3 flux_fourier.py
 
-The output is in `barrier-checks.txt`. The program enumerates all 64 masks, groups nondegenerate ones under all 24 axis permutations, and computes explicit rational Gram witnesses. An exhaustive integer computation over 14,641 four-link configurations selected from one center element and ten rational rays recovers all four minima. This finite search checks attainability; the separate continuous matrix arguments establish the global lower bounds. It verifies every signed plaquette of the upper construction by rational arithmetic in units of π on extents (1,1,1,1), (2,2,2,2), and (2,3,2,4). A separate nonabelian check uses deterministically generated quaternion-group links and checks the full signed group element of every based-rectangle word in all twelve geometry/flux combinations, followed by its individual and averaged inequalities. These finite checks complement the estimates for arbitrary continuous links and extents.
+The outputs are in `barrier-checks.txt` and `fourier-checks.txt`. The second program independently sums the eight character projections, compares all 189 rational examples against the closed four-coefficient variation formula, checks its sharp constants, and enumerates the odd-sector one-cell rates. The program enumerates all 64 masks, groups nondegenerate ones under all 24 axis permutations, and computes explicit rational Gram witnesses. An exhaustive integer computation over 14,641 four-link configurations selected from one center element and ten rational rays recovers all four minima. This finite search checks attainability; the separate continuous matrix arguments establish the global lower bounds. It verifies every signed plaquette of the upper construction by rational arithmetic in units of π on extents (1,1,1,1), (2,2,2,2), and (2,3,2,4). A separate nonabelian check uses deterministically generated quaternion-group links and checks the full signed group element of every based-rectangle word in all twelve geometry/flux combinations, followed by its individual and averaged inequalities. These finite checks complement the estimates for arbitrary continuous links and extents.
 
 ## Not done / not checked
 

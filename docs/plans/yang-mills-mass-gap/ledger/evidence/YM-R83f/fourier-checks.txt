@@ -1,0 +1,8 @@
+magnetic bits 1 Hamming weight 1 odd temporal sheet rates 3/2 x 1, 2 x 3
+magnetic bits 2 Hamming weight 1 odd temporal sheet rates 3/2 x 1, 2 x 3
+magnetic bits 3 Hamming weight 2 odd temporal sheet rates 3/2 x 2, 2 x 2
+magnetic bits 4 Hamming weight 1 odd temporal sheet rates 3/2 x 1, 2 x 3
+magnetic bits 5 Hamming weight 2 odd temporal sheet rates 3/2 x 2, 2 x 2
+magnetic bits 6 Hamming weight 2 odd temporal sheet rates 3/2 x 2, 2 x 2
+magnetic bits 7 Hamming weight 3 odd temporal sheet rates 4/3 x 1, 3/2 x 3
+exact positive-probability transforms 189 sharp TV/max witnesses 1 3/2
