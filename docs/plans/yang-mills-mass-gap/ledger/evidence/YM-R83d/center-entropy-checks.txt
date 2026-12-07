@@ -1,0 +1,4 @@
+dihedral order eight q 2 A 2 positive middle and both matched energy derivatives verified exactly
+dihedral order eight q 7 A 3 positive middle and both matched energy derivatives verified exactly
+limit A/beta=2log(192/43) center [0.022214745241,0.022214745242] full [0.022227401647,0.022227401648] budget 1/45
+finite 1024x512 beta=175195 center [0.022213679981,0.022214832102] full [0.022226336001,0.022227487757] budget 1/45
