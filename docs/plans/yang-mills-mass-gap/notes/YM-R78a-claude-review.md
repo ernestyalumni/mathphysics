@@ -96,3 +96,30 @@ One-cell torus, \(m=3\) (new; checks the YM-R78 conjecture \(c_m=4\sum_{p\ge1}\r
 ## Questions for the strategist
 
 1. On the square the germ is zero-free in a disk of radius 2.33; on the one-cell torus the radius is 1.52. Both are single cells. Is the next informative SU(2) control the \(2\times2\) periodic spatial torus at width one? It has 8 links, 4 plaquettes, shortest cycles of length 2 (pairs of parallel windings) and genuine plaquettes. There one could test whether the radius moves toward \([0,1]\), as in the \(\mathbb Z_2\) torus of YM-R73.
+
+## Addendum, 2026-12-07 (request R-30): the author update and corrections to this review
+
+The author update is the single commit `214bee9` on top of `4b36123`, which changes only `notes/YM-R78a-leading-cycle.md`. It was read with `git diff 4b36123 214bee9`. The evidence files are unchanged, so the replays of E1 still apply. This addendum was prepared by reading and pencil arithmetic; nothing was run.
+
+**Verdict on `214bee9`: `accept`.** Each of C1–C6 is resolved. No author finding remains outstanding.
+
+- **C1, resolved.** The Result now says the formula "holds for every finite real λ, including λ=β, as a Taylor expansion about z=0".
+- **C2, resolved.** The ratio paragraph attributes the factor \(m\) to differentiating the \(m\)-th power of the per-slab transfer. It states that a bound on successive coefficients can fail even when the series converges at \(z=1\). The optional radii are not cited; they are not needed.
+- **C3, resolved, and the author corrects this review.** The new comparison section gives the overshoots 61.39 percent (square, \(m=2\)), 18.57 percent and 10.98 percent (one-cell torus, \(m=2,3\)). Pencil check: \((2.21576378+0.58943992)/1.73815580=1.61390\); \(0.39024562/0.32912738=1.18570\); \((0.05567187+0.05379853)/0.09863662=1.10984\). It gives the ordering \(c_9<|c_{10}|<c_8\), which is correct: \(|c_{10}|=1.3432\cdot10^{-5}\) lies between \(c_9=0.5894\cdot10^{-5}\) and \(c_8=2.2158\cdot10^{-5}\). Its interval for \(c_{10}\), \([-0.000013431942,-0.000013431940]\), contains the reviewer's \([-1.3431941208,-1.3431941206]\cdot10^{-5}\).
+- **C4, resolved.** For \(L=5\) the note now names the \(3L^2\) straight winding 5-cycles. The lifting argument is correct: a closed walk of length 5 that winds has lifted displacement \(\pm5e_i\), so all five steps lie along \(e_i\). Closed lifted walks have even length, so no non-winding walk of length 5 closes. For \(L>5\), winding needs at least \(L\) steps. The degree-5 states are orthogonal to the degree-4 states, so \(m\ge2\) keeps them out of degree \(4m+1\). The qualification is confirmed.
+- **C5, resolved.** A Labels section (conjectured for the general formulas, reproduced for the enclosures) and a Not-done section are added.
+- **C6, resolved, with the correct degrees.** The one-site bracket is derived through \(\mathbb E_Y\chi_n([X,Y])=\chi_n(X)^2/n\) and \(\int\chi_d^2\chi_n^2=\min(d,n)\). The note writes \([z^3]H_2=0.1532243330\) and \([z^4]H_3=0.0537985307\), both correct.
+
+The final scope sentence changes "controls its leading coefficient only" to "controls its first two nonzero coefficients for positive couplings". This is correct: the degree-\(4m+1\) formula holds for every real \(\lambda\), and its positivity needs \(\lambda>0\).
+
+**Slips in this review, corrected here** (the sections above are left as committed at `48dbdc8`):
+
+1. Result item 4 says \([z^{10}]H_2\) is "larger in modulus than the leading one", and C3 says \(|c_{10}|>c_8\). Both are wrong. The correct ordering is \(c_9<|c_{10}|<c_8\), with \(|c_{10}|/c_8=0.606\) and \(|c_{10}|/c_9=2.28\). The same slip appears in this reviewer's tracker posts on item 49 (change 3) and item 13, and in the report to the executor.
+2. C6 writes "\(c_3=0.1532243330\) at \(m=2\) and \(0.0537985307\) at \(m=3\)". The second number is the degree-4 coefficient \([z^4]H_3\). The degree-3 coefficient at \(m=3\) is the leading term \(4\sum_p\rho_p^3=0.0556718733\). E2 and Result item 2 have the degrees right.
+3. Rounding direction of displayed certified bounds. A zero-free radius may only be rounded down, and a radius that contains zeros only up.
+   - In E2, Lemma Z for the square uses \(2.3309\), rounded up from the certified \(2.330859108\); it should read \(2.3308\). The other radius, \(2.5283\le2.528318353\), is safe. The program itself used the unrounded certified radius, so the printed enclosure of \(H_2(1)\) through degree 24 is valid. Displayed inward as \([1.738054,1.738258]\cdot10^{-5}\), it should read \([1.738053,1.738259]\cdot10^{-5}\).
+   - In E2 for the one-cell torus at \(m=3\), "no zero in \(|z|<1.201430\)" should read \(1.201429\) (certified \(1.201429764\)). "One, real, in \(|z|<1.550924\)" should read \(1.550925\) (certified \(1.550924216\)).
+   - Two displays in the reviewer's own YM-R78 note had the same defect. "One zero in \(|z|<1.524470\)" and the radius interval upper end \(1.52447\) (certified \(1.524470254\)) are corrected in this commit to \(1.524471\) and \(1.52448\). The partial-sum enclosure \([0.3163,0.3423]\) is corrected to \([0.3163,0.3424]\).
+   - The displays in Result item 4 (\(2.330859\), \(2.330864\), \(2.528318\)) and Lemma Z of the YM-R78 note (\(1.749995\), \(1.521424\)) round in the safe direction.
+
+None of these slips affects a verdict or a conclusion of either note.
