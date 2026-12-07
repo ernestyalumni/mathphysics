@@ -35,12 +35,16 @@ def susceptibility_check():
 
 
 def certify(beta, eta, min_time, min_short_time):
+    # Every interpolated staple field must stay inside the radius in (3).
+    assert 0 < beta <= F(2,15)
+    assert eta > 1 and min_time >= 4 and min_short_time//8 >= 2
     skew_row = 12 + eta**2 + eta**-2 + 2*(eta+eta**-1)
     comparison = F(4,3)*beta*skew_row/F(157,50)
     assert comparison < 1
     m = min_time
     h = 1536*beta*m**4*eta**(3-m)
     assert F(m+1,m)**4 < eta
+    assert 0 <= h < 1
     u = h/(1-h)
     assert u < F(1,90)
     b = min_short_time//8
