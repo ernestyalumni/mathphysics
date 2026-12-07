@@ -87,6 +87,22 @@ c++ -O2 -std=c++17 spherical_check.cpp -o "$OUT/spherical_check"
 
 The first checker independently enumerates space-time incidences on two genuine four-tori. The second enumerates all 65,536 link configurations on a 2×1×1×2 Z₂ Wilson torus and compares its normalized partition with both transfer traces. The projected trace agrees exactly; the unprojected trace differs. This tests the distinction between a periodic Wilson partition and the auxiliary axial model. The separate S³ quadrature tests the analytic susceptibility estimate numerically and is not used for the proof. Outputs are in `checks.txt`.
 
+### 5. Independent review and a sharper single-link influence
+
+The independent derivation reproduced the gauge projection, the full auxiliary spectral bound, the strip comparison and the thresholds in the table. The simple top eigenvector of the auxiliary positive kernel is gauge invariant. The proof bounds each nonleading eigenvalue in the full auxiliary space, including any physical center sector. A fundamental single-link harmonic need not itself be a gauge-invariant state. The spectral comparison uses no lower bound for a particular charged eigenvalue of the interacting transfer.
+
+The review identified unused margin in the directional susceptibility. At radius 51/50 the two certified rational constants in section 2 give
+$$
+ \operatorname{MAD}_e(h)\le \mu_0-c(h\cdot e)^2,\qquad c=3533/10^6 .
+$$
+A change along the segment $h+sv$, $0\le s\le1$, has $|v|\le2\beta$ and $e=v/|v|$ when $v\ne0$. The integrated square of its component along $e$ is at least $|v|^2/12$, attained for the centered segment. Integrating the total variation derivative gives the improved single-link influence
+$$
+ k(\beta)\le \beta\mu_0-c\beta^3/3 .
+$$
+The bound before maximization is $|v|(\mu_0-c|v|^2/12)/2$, increasing over the admissible segment lengths. The equation $14(\beta\mu_0-c\beta^3/3)=1$ has its first positive root in $(0.168312837,0.168312838)$. At smaller positive isotropic couplings the strip proof applies with this improved influence. The table retains its original conservative constants. The explicit legal single-link variation at 0.1685785271 leaves a small interval where this comparison is undecided.
+
+For arbitrary tilt radius the same review improves the earlier fallback. The tangential variance is $m(r)/r=Z'(r)/(rZ(r))$, a decreasing weighted mean of $1/[2(j+2)]$ with weights proportional to $(r^2/4)^j/[j!(j+1)!]$. Its derivative in $r^2/4$ has the sign of the covariance of this decreasing sequence with $j$. The longitudinal variance $m'(r)$ is bounded above by the same quantity. For $r\ge51/50$, the rational upper bound at $51/50$ is $0.239821546$. Cauchy–Schwarz then bounds all directional MADs by 0.4898, and the inner region already obeys the stronger Haar value. These two refinements do not approach the weak-coupling continuum trajectory.
+
 ## Not done / not checked
 
 These are fixed bare-coupling estimates. Their uniformity in spatial volume does not give control along logarithmic Wilson tuning. The small interval between the sufficient threshold and the worst-case obstruction has not been settled. The exact low-volume Z₂ comparison checks the gauge-projection identity only. No computational finite-group test certifies the four-dimensional SU(2) continuum theory.

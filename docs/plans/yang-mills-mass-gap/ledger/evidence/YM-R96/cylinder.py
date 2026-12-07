@@ -62,6 +62,30 @@ def mad_bound():
     left,right=F(1685785270,10**10),F(1685785271,10**10)
     assert 14*center_tv_bounds(left)[1] < 1 < 14*center_tv_bounds(right)[0]
     print("axial 14-neighbor lower obstruction threshold in (0.1685785270,0.1685785271)")
+    c = F(3533, 10**6)
+    assert recenter - rise > c
+    # The refined row bound is increasing throughout the verified field range.
+    assert lo - c * (r / 6)**2 > 0
+    def row(beta, mu):
+        return 14 * (beta * mu - c * beta**3 / 3)
+    left, right = F(16830,100000), F(16834,100000)
+    for _ in range(35):
+        mid = (left+right)/2
+        if row(mid,hi) < 1:
+            left = mid
+        elif row(mid,lo) > 1:
+            right = mid
+        else:
+            break
+    assert row(left,hi) < 1 < row(right,lo) and 6*right < r
+    print("segment-refined sufficient threshold in", decimals(left)[0], decimals(right)[1])
+    # m(r)/r is a decreasing weighted average of 1/[2(j+2)].
+    x = r*r/4
+    weights = [x**j/(factorial(j)*factorial(j+1)) for j in range(12)]
+    tail = weights[-1]*x/(12*13)/(1-x/(13*14))
+    upper_var = (sum(w/F(2*(j+2)) for j,w in enumerate(weights))+tail/4)/sum(weights)
+    assert upper_var < F(4898,10000)**2
+    print("global directional MAD upper 0.4898; outer-region variance upper", decimals(upper_var)[1])
     return hi
 
 
@@ -76,6 +100,7 @@ def threshold(beta, theta):
 
 def temporal_root(beta, mad):
     # A rational feasible time tilt certified with an upper bound on k.
+    assert 0 < beta and 6*beta <= F(51,50)
     k = beta*mad
     if 14*k>=1:
         return None

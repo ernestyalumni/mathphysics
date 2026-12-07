@@ -2,6 +2,8 @@ r=51/50 sign-test margin lower 0.004394737
 raw-rise upper 0.036184899 recenter lower 0.039718007
 3*pi/56 enclosed in 0.168299606 0.168299607
 axial 14-neighbor lower obstruction threshold in (0.1685785270,0.1685785271)
+segment-refined sufficient threshold in 0.168312837 0.168312838
+global directional MAD upper 0.4898; outer-region variance upper 0.239821546
 incidence (4, 4, 4, 8) time offsets (-1,0,1): (1,12,1)
 incidence (4, 5, 6, 9) time offsets (-1,0,1): (1,12,1)
 beta=1/10 theta=11.474797 ratio upper 0.087147512 all m >= 19, physical H_m upper 0.010688023
