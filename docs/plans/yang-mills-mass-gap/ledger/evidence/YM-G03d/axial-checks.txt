@@ -1,0 +1,12 @@
+L=3: 42 open and 10 wrapping face coordinates, 26 gauge coordinates, 3 winding coordinates; forward/inverse checks passed
+L=4: 108 open and 18 wrapping face coordinates, 63 gauge coordinates, 3 winding coordinates; forward/inverse checks passed
+L=5: 220 open and 28 wrapping face coordinates, 124 gauge coordinates, 3 winding coordinates; forward/inverse checks passed
+S3 projected tetrahedron 0: tree 1 exactly, full 1.276992000, bound 27
+S3 projected tetrahedron 1: tree 1 exactly, full 0.802368000, bound 27
+S3 projected tetrahedron 2: tree 1 exactly, full 0.866880000, bound 27
+S3 projected tetrahedron 3: tree 1 exactly, full 0.866880000, bound 27
+beta=1e+04, L=3, exponent 0.94545455, single-face floor 2.1391075
+beta=1e+08, L=3, exponent 0.94545455, single-face floor 12759.949
+beta=1e+08, L=8, exponent 0.99707317, single-face floor 27327.158
+beta=1e+20, L=4, exponent 0.97674419, single-face floor 1.0447431e+16
+B=66.220379386, b=0.018896277, tuned linear floor coefficient 6.09116766e-05

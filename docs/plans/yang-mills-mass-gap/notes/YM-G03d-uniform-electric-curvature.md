@@ -60,6 +60,8 @@ For a single translated spatial link $e$, YM-G03c identifies $Z(\theta)/Z(0)=\op
 
 Finally $r=(\log z_1)'$ is increasing by the variance of $\tau$. Convexity gives that $\log z_1/\beta$ also increases. Exponential tilting on the compact group concentrates $\tau$ at one as $\beta\to\infty$, so both tend to one. The function $g/[2\log(64/g)]$ is increasing over the displayed range.
 
+A stronger weak-coupling estimate, including linear order when $L^3\ge\log\beta$, is in `notes/YM-G03d-growing-electric-curvature.md`.
+
 ## Checks and scope
 
 The standalone `ledger/evidence/YM-G03d/square_control.py` checks the overlap count and the heat-kernel envelope, and independently compares an actual compact single-square transfer, a temporal heat derivative, and a single-link rotation. Run the script with Python 3 and NumPy from its evidence directory and compare with `checks.txt`. On an open spatial square gauge invariance leaves one loop character $\chi_d$ for each $d$. Its magnetic matrix is $I_{|d-e|}-I_{d+e}$, checked by direct radial Haar quadrature. The program rotates one edge through its $d$ magnetic weights and differentiates the separate four-edge heat trace, dividing by four and the temporal length. The numerical representation truncation is a control for factors. The volume-independent inequality above uses the full compact transfer.
