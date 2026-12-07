@@ -1,0 +1,27 @@
+nondegenerate cocycles by number of planes [(2, 3), (3, 12), (4, 12), (6, 1)]
+exact all-unit witnesses, path/paw/tetrahedron 2 3/2 4/3
+independent exact finite subgroup/ray minima over 14641 tuples 2 2 3/2 4/3
+exact rational toron check (1, 1, 1, 1) 2 planes 6 plaquettes
+nonabelian rectangle average (1, 1, 1, 1) 2 one-cell cap 2 average 10 weighted action 10 exact based words 6
+exact rational toron check (1, 1, 1, 1) 3 planes 6 plaquettes
+nonabelian rectangle average (1, 1, 1, 1) 3 one-cell cap 2 average 4 weighted action 4 exact based words 6
+exact rational toron check (1, 1, 1, 1) 4 planes 6 plaquettes
+nonabelian rectangle average (1, 1, 1, 1) 4 one-cell cap 3/2 average 2 weighted action 2 exact based words 6
+exact rational toron check (1, 1, 1, 1) 6 planes 6 plaquettes
+nonabelian rectangle average (1, 1, 1, 1) 6 one-cell cap 4/3 average 2 weighted action 2 exact based words 6
+exact rational toron check (2, 2, 2, 2) 2 planes 96 plaquettes
+nonabelian rectangle average (2, 2, 2, 2) 2 one-cell cap 2 average 19/4 weighted action 100 exact based words 96
+exact rational toron check (2, 2, 2, 2) 3 planes 96 plaquettes
+nonabelian rectangle average (2, 2, 2, 2) 3 one-cell cap 2 average 7 weighted action 104 exact based words 96
+exact rational toron check (2, 2, 2, 2) 4 planes 96 plaquettes
+nonabelian rectangle average (2, 2, 2, 2) 4 one-cell cap 3/2 average 25/4 weighted action 102 exact based words 96
+exact rational toron check (2, 2, 2, 2) 6 planes 96 plaquettes
+nonabelian rectangle average (2, 2, 2, 2) 6 one-cell cap 4/3 average 31/4 weighted action 102 exact based words 96
+exact rational toron check (2, 3, 2, 4) 2 planes 288 plaquettes
+nonabelian rectangle average (2, 3, 2, 4) 2 one-cell cap 2 average 71/12 weighted action 4189/12 exact based words 288
+exact rational toron check (2, 3, 2, 4) 3 planes 288 plaquettes
+nonabelian rectangle average (2, 3, 2, 4) 3 one-cell cap 2 average 35/6 weighted action 4273/12 exact based words 288
+exact rational toron check (2, 3, 2, 4) 4 planes 288 plaquettes
+nonabelian rectangle average (2, 3, 2, 4) 4 one-cell cap 3/2 average 27/4 weighted action 4297/12 exact based words 288
+exact rational toron check (2, 3, 2, 4) 6 planes 288 plaquettes
+nonabelian rectangle average (2, 3, 2, 4) 6 one-cell cap 4/3 average 89/12 weighted action 1423/4 exact based words 288
