@@ -1,0 +1,4 @@
+L=1: 32 edges, distinct strips at every edge, longest 3, largest nonempty holonomy angle/sum of face angles 1.000000000
+L=2: 216 edges, distinct strips at every edge, longest 6, largest nonempty holonomy angle/sum of face angles 1.000000000
+L=3: 768 edges, distinct strips at every edge, longest 9, largest nonempty holonomy angle/sum of face angles 1.000000000
+L=4: 2000 edges, distinct strips at every edge, longest 12, largest nonempty holonomy angle/sum of face angles 1.000000000
