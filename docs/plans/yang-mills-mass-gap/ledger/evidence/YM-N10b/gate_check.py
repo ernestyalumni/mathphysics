@@ -43,19 +43,42 @@ def gate(within,shape,speeds,seconds,d6):
     speed=.90*np.array(speeds)
     ndesktop=max(1,min(31,math.floor(.5+32*speed[0]/speed.sum())))
     weights=np.diff(EDGES)*np.sqrt(within)
+    chosen=("NO_GO",None,None,None)
+    best=None
+    required_power=None
     for budget in range(100000,70000001,100000):
         n=np.maximum(5000,100*np.ceil(budget*weights/(weights.sum()*2*32*100))).astype(int)
         se=math.sqrt((1.1*BETA)**2*np.sum(np.diff(EDGES)**2*within/(32*n))+shape**2)
         required=2*(n.sum()+8*3000)*np.array([ndesktop,32-ndesktop])/speed
-        if valid and (2*32*n.sum()<=70000000) and (0.05119485-0.0224747583)/se>=2.882 and max(required)<=seconds-900:
-            return "GO",ndesktop,n.tolist(),se
-    return "NO_GO",None,None,None
+        retained=2*32*int(n.sum())
+        if retained>70000000:
+            continue
+        fits=max(required)<=seconds-900
+        reaches=(0.05119485-0.0224747583)/se>=2.882
+        if fits and (best is None or best[1]>se):
+            best=(retained,se,max(required))
+        if reaches and required_power is None:
+            required_power=(retained,se,max(required))
+        if valid and reaches and fits and chosen[0]=="NO_GO":
+            chosen=("GO",ndesktop,n.tolist(),se)
+    return chosen,valid,best,required_power
 
 def main():
     within,shape=summarize(sys.argv[1],sys.argv[2])
-    decision=gate(within,shape,list(map(float,sys.argv[4:6])),float(sys.argv[6]),sys.argv[3])
+    decision,d6pass,best,required=gate(within,shape,list(map(float,sys.argv[4:6])),float(sys.argv[6]),sys.argv[3])
     k=BETA*math.sqrt(2)*np.dot(np.diff(EDGES),np.sqrt(within))
     print(f"K\t{k:.8f}\nshape_se\t{shape:.10f}\ndecision\t{decision[0]}")
+    print(f"D6_pass_independent\t{d6pass}")
+    if best is not None:
+        n,se,seconds=best
+        power=0.5*(1+math.erf(((.05119485-.0224747583)/se-2.04)/math.sqrt(2)))
+        print(f"best_timed_retained\t{n}\nbest_timed_SE\t{se:.10f}\nbest_timed_power\t{power:.8f}")
+    else:
+        print("best_timed_power\tno complete minimum-length design fits")
+    if required is not None:
+        print(f"least_powered_retained\t{required[0]}\nleast_powered_seconds\t{required[2]:.2f}")
+    else:
+        print("least_powered_retained\tno 80%-power design under 70 million")
     if decision[0]=="GO":
         print("desktop_panels\t"+str(decision[1]))
         print("lengths\t"+",".join(map(str,decision[2])))
