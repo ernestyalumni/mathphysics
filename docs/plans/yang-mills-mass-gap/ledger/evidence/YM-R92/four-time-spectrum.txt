@@ -1,0 +1,10 @@
+electric beta=1 rho2, rho3 0.240193723870089 0.039225104519641
+four-time plaquette form lower at q=1/50 0.000465698965083633
+t 2 full trace in [1.19989807,1.19989809]
+t 2 neutral trace in [1.00463788,1.00463790]
+t 4 full trace in [1.01005931,1.01005932]
+t 4 neutral trace in [1.00000710,1.00000711]
+isotropic Z2 w=1/3 neutral upper 0.0653777085203859 charged lower 0.7670719501346615
+isotropic SU2 beta=1/2 neutral upper 0.03208559217622949 charged lower 0.05050456545791776
+isotropic SU2 beta=1 ordering factor lower 1.0426436607026708
+PASS
