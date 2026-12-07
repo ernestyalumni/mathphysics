@@ -1,0 +1,5 @@
+# Thermal comparison after independent review
+
+R52 reproduced the four-time operator criterion, the reverse-transition sign and the inverse-square bound for temporal wrapping. Its forward-only counterexample makes the remaining matching requirement explicit. Let T have three eigenvalues 1, 1/10 and 9/100, set q=1/5, and choose a one-way transition from the first excited level to the second. In vacuum this insertion gives zero. In the normalized periodic trace the nonzero forward ratio is 9/10, so at s=2 the signed form is (9/10)²(1−9/10)²(1/5−9/10) p₁=−567 p₁/100000, where p₁=(1/10)^M/Tr(T^M)>0. The reverse term is zero. Both actual vacuum excitations already have ratio below q.
+
+Thus suppressing reverse wrapping on its own cannot identify the forward finite-temperature term with a vacuum four-time form. The independent physical input is a bound on the full correlators together with their convergence in the indicated order to the same chamber. If the matching holds directly, no separate reverse-term estimate is necessary to pass the inequality to that chamber. The result about the native joint spectral band applies after this identification.
