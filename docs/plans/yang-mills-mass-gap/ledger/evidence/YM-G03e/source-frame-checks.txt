@@ -1,0 +1,2 @@
+24 proper signed rotations: one-pair mean 0 variance 154/3 equals Frobenius norm squared/3
+two-site projected quadratic: mean 734/83 variance 76768/20667
