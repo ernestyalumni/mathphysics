@@ -18,9 +18,9 @@ Reproduce from the repository root, with MANIFEST replaced by the archived five-
 
 ```sh
 plan=docs/plans/yang-mills-mass-gap
-rustc --edition 2021 -O -Dwarnings "$plan/ledger/evidence/YM-N09d/inner_reweight.rs" -o /tmp/ym_n09e
-/tmp/ym_n09e --check
-/tmp/ym_n09e --endpoint MANIFEST
+rustc --edition 2021 -O -Dwarnings "$plan/ledger/evidence/YM-N09d/inner_reweight.rs" -o ym_n09e
+./ym_n09e --check
+./ym_n09e --endpoint MANIFEST
 OPENBLAS_NUM_THREADS=1 python3 "$plan/ledger/evidence/YM-N09e/paired_check.py" MANIFEST
 ```
 
