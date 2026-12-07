@@ -1,0 +1,2 @@
+independent complete-chain replay: 32 seeds, 128 checks
+maximum absolute difference against printed decimal calculation: 5.0822e-20
