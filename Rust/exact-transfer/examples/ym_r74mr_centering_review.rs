@@ -8,6 +8,8 @@
 //!     haar       slice Haar means on closed tori, and the S3 one-cell torus
 //!     torus F    2x2 Z2 torus, three scalars; F is the dump written by dump_r74m_torus.py
 //!     sectors    2x2 Z2 torus with c = 1: center-sector traces by projectors (YM-R73b claims)
+//!     torus-scan 2x2 Z2 torus: zeros for rational per-face scalars alpha = c^-2 (counts exact,
+//!                root locations by a floating Aberth iteration, guidance only)
 //!     s3         S3 one-cell model, the three YM-R74m schedules and both scalars
 //!     family     S3, equal widths two, Haar-mean scalar 3/2 (the YM-R74 periods m = 2..16)
 //!
@@ -1477,14 +1479,23 @@ fn sectors() {
         assert_eq!(sc, vec![Some(expect[0]), Some(expect[1])]);
         println!("  neutral: center {} radius {}: S {}, D {} (Routh and Schur-Cohn agree)", qs(&center), qs(&r), expect[0], expect[1]);
     }
+    let order = |p: &P2| p.iter().take_while(|c| c.is_zero()).count();
+    let strip = |p: &P2| -> P2 { p[order(p)..].to_vec() };
     for eta in 0..4 {
+        let (ps, pd) = (&sector_s[eta], &sector_d[eta]);
         println!(
-            "  sector {}: zeros in |z|<1: S {}, D {}; in D(1/2,33/64): S {}, D {}",
+            "  sector {}: order at z = 0: S {}, D {}; zeros in |z|<1: S {}, D {}; in D(1/2,33/64): S {}, D {}; after removing z^order, in D(1/2,33/64): S {}, D {}; in D(1/2,3/4): S {}, D {}",
             names[eta],
-            fmt_count(count_disk(&sector_s[eta], &Q::one())),
-            fmt_count(count_disk(&sector_d[eta], &Q::one())),
-            fmt_count(count_at(&sector_s[eta], &qr(1, 2), &qr(33, 64))),
-            fmt_count(count_at(&sector_d[eta], &qr(1, 2), &qr(33, 64))),
+            order(ps),
+            order(pd),
+            fmt_count(count_disk(ps, &Q::one())),
+            fmt_count(count_disk(pd, &Q::one())),
+            fmt_count(count_at(ps, &qr(1, 2), &qr(33, 64))),
+            fmt_count(count_at(pd, &qr(1, 2), &qr(33, 64))),
+            fmt_count(count_at(&strip(ps), &qr(1, 2), &qr(33, 64))),
+            fmt_count(count_at(&strip(pd), &qr(1, 2), &qr(33, 64))),
+            fmt_count(count_at(&strip(ps), &qr(1, 2), &qr(3, 4))),
+            fmt_count(count_at(&strip(pd), &qr(1, 2), &qr(3, 4))),
         );
     }
     println!(
@@ -1814,6 +1825,127 @@ fn family() {
     }
 }
 
+/// Floating Aberth iteration for a polynomial with rational integer coefficients (guidance only).
+fn aberth(p: &[BigInt]) -> Vec<(f64, f64)> {
+    let n = p.len() - 1;
+    let big = p.iter().map(|c| c.bits()).max().unwrap();
+    let shift = BigInt::one() << (big.saturating_sub(60)) as usize;
+    let c: Vec<f64> = p.iter().map(|x| ratio_to_f64(x, &shift)).collect();
+    let mul = |a: (f64, f64), b: (f64, f64)| (a.0 * b.0 - a.1 * b.1, a.0 * b.1 + a.1 * b.0);
+    let div = |a: (f64, f64), b: (f64, f64)| {
+        let d = b.0 * b.0 + b.1 * b.1;
+        ((a.0 * b.0 + a.1 * b.1) / d, (a.1 * b.0 - a.0 * b.1) / d)
+    };
+    let eval = |z: (f64, f64)| {
+        let mut v = (0.0, 0.0);
+        let mut dv = (0.0, 0.0);
+        for k in (0..=n).rev() {
+            dv = mul(dv, z);
+            dv = (dv.0 + v.0, dv.1 + v.1);
+            v = mul(v, z);
+            v = (v.0 + c[k], v.1);
+        }
+        (v, dv)
+    };
+    let rad = (c[0].abs() / c[n].abs()).powf(1.0 / n as f64);
+    let mut z: Vec<(f64, f64)> = (0..n)
+        .map(|k| {
+            let t = 2.0 * std::f64::consts::PI * (k as f64 + 0.25) / n as f64;
+            (rad * t.cos(), rad * t.sin())
+        })
+        .collect();
+    for _ in 0..2000 {
+        let mut moved = 0.0f64;
+        for k in 0..n {
+            let (v, dv) = eval(z[k]);
+            if v.0 == 0.0 && v.1 == 0.0 {
+                continue;
+            }
+            let ratio = div(v, dv);
+            let mut s = (0.0, 0.0);
+            for j in 0..n {
+                if j != k {
+                    let r = div((1.0, 0.0), (z[k].0 - z[j].0, z[k].1 - z[j].1));
+                    s = (s.0 + r.0, s.1 + r.1);
+                }
+            }
+            let den = (1.0 - mul(ratio, s).0, -mul(ratio, s).1);
+            let w = div(ratio, den);
+            z[k] = (z[k].0 - w.0, z[k].1 - w.1);
+            moved = moved.max((w.0 * w.0 + w.1 * w.1).sqrt());
+        }
+        if moved < 1e-14 {
+            break;
+        }
+    }
+    z.sort_by(|a, b| (a.0.hypot(a.1)).partial_cmp(&b.0.hypot(b.1)).unwrap());
+    z
+}
+
+/// Scan of the per-face scalar on the 2x2 torus: alpha = c^{-2} rational. The purity does not
+/// depend on alpha; the zeros do.
+fn torus_scan() {
+    let (t, reps, class_of, a) = torus_setup();
+    let fine = torus_fine(&t, &reps, &class_of);
+    let fl: Vec<Vec<f64>> = fine.iter().map(|r| r.iter().map(qf).collect()).collect();
+    let mut vec_ = vec![1.0f64; 32];
+    let mut lambda = 0.0;
+    for _ in 0..5000 {
+        let w: Vec<f64> = (0..32).map(|i| (0..32).map(|j| fl[i][j] * vec_[j]).sum()).collect();
+        let norm = w.iter().map(|x| x * x).sum::<f64>().sqrt();
+        lambda = norm / vec_.iter().map(|x| x * x).sum::<f64>().sqrt();
+        vec_ = w.iter().map(|x| x / norm).collect();
+    }
+    println!(
+        "2x2 torus: Perron eigenvalue of the one-step transfer ~{lambda:.6}; the per-slice choice prod_p c_p = lambda0 is alpha = lambda0^(-1/2) ~{:.6}",
+        lambda.powf(-0.5)
+    );
+    let mut alphas: Vec<Q> = vec![qr(1, 20), qr(1, 10), qr(3, 20), qr(1, 5), qr(1, 4)];
+    alphas.extend((30..=130).step_by(5).map(|k| qr(k, 100)));
+    alphas.extend([qr(36, 100), qr(37, 100), qr(38, 100), qr(39, 100)]);
+    alphas.push(qr((lambda.powf(-0.5) * 10000.0).round() as i64, 10000));
+    alphas.push(qr(9, 13));
+    for al in alphas {
+        let pows: Vec<(Q, Q)> = (0..5).map(|k| (num_traits::pow(al.clone(), k), Q::zero())).collect();
+        let (m, _) = specialized_matrix(&a, &pows);
+        let m2 = mmul(&m, &m);
+        let zs = trace(&m2);
+        let zd = trace_prod(&m2, &m2);
+        let cell = |p: &P2| -> String {
+            assert_eq!(count_disk(p, &Q::one()), schur_cohn(&rational_part(p), &Q::one()));
+            let n1 = fmt_count(count_disk(p, &Q::one()));
+            let h = fmt_count(count_at(p, &qr(1, 2), &qr(33, 64)));
+            let bracket = nearest_bracket(p, qr(1, 64), qr(4, 1), 12);
+            let near = match &bracket {
+                Some((lo, hi, _)) => format!("[{:.4}, {:.4})", qf(lo), qf(hi)),
+                None => "n/a".to_string(),
+            };
+            // exact distance from 1/2 to the nearest zero: D(1/2, r) contains [0,1] iff r > 1/2
+            let shifted = shift(&ptrim(p.clone()), &bi(1), &bi(2));
+            let half = match nearest_bracket(&shifted, qr(1, 64), qr(4, 1), 12) {
+                Some((lo, hi, _)) => format!("[{:.4}, {:.4})", qf(&lo), qf(&hi)),
+                None => "n/a".to_string(),
+            };
+            let roots = aberth(&rational_part(p));
+            let z0 = roots[0];
+            let modulus = z0.0.hypot(z0.1);
+            let consistent = match &bracket {
+                Some((lo, hi, _)) => modulus > qf(lo) - 1e-3 && modulus < qf(hi) + 1e-3,
+                None => false,
+            };
+            let location = if consistent {
+                format!("~{:.4}{:+.4}i", z0.0, z0.1)
+            } else {
+                "floating location contradicts the exact bracket (ill-conditioned)".to_string()
+            };
+            format!(
+                "N(1) {n1}, N(1/2;33/64) {h}, nearest modulus {near} {location}, distance from 1/2 {half}"
+            )
+        };
+        println!("  alpha = c^-2 = {} (~{:.4}): Z_s {}; Z_d {}", qs(&al), qf(&al), cell(&zs), cell(&zd));
+    }
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
@@ -1823,6 +1955,7 @@ fn main() {
         "haar" => haar(),
         "torus" => torus_mode(args.get(2).expect("dump file")),
         "sectors" => sectors(),
+        "torus-scan" => torus_scan(),
         "s3" => s3_mode(),
         "family" => family(),
         _ => panic!("unknown mode"),

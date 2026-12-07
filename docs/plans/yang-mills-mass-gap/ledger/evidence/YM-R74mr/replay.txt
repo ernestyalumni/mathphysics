@@ -1,0 +1,17 @@
+YM-R74mr replays of the reviewed evidence at the PI's pins (2026-12-07 UTC, one desktop core).
+
+YM-R74m at 2ff69f9 (base of this branch), from the plan directory:
+  python3 -B ledger/evidence/YM-R74m/torus.py    > <out>   real 1m7.6s; cmp with ledger/evidence/YM-R74m/torus.txt: identical
+  python3 -B ledger/evidence/YM-R74m/s3_routh.py > <out>   real 0m16.1s; cmp with ledger/evidence/YM-R74m/s3.tsv: identical
+
+YM-R73b at c993ffe (not an ancestor of this branch; sources exported, not checked out):
+  git archive --format=tar -o <tar> c993ffe Rust/exact-transfer docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R73b
+  tar -x -f <tar> -C <src>
+  cd <src>/Rust/exact-transfer
+  cargo build --release --offline --example ym_r73_slab_zeros --target-dir <build>
+  <build>/release/examples/ym_r73_slab_zeros neutral > <out>   real 0m3.4s
+  cmp with <src>/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R73b/neutral.txt: identical
+  sha256: 0e9541158db9a6fbd806c83578df5577e131936be7290aa0317a702efea66ecd (the value recorded in the YM-R73b note)
+
+The dump of the YM-R74m torus data used by `ym_r74mr_centering_review torus` was produced twice
+(dump_r74m_torus.py) and the two files are identical.
