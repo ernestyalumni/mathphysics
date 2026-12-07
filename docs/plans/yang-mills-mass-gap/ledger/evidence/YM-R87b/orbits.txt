@@ -1,0 +1,5 @@
+s=2 direct-orbit and cycle traces identical, D1 sign -1, D1 -0.188353390042, all m >= 2 negative (one/two-moment cuts [3, 2])
+s=3 direct-orbit and cycle traces identical, D1 sign -1, D1 -1.77321922948, all m >= 39 negative (one/two-moment cuts [57, 39])
+s=4 direct-orbit and cycle traces identical, D1 sign -1, D1 -2.67996317381, all m >= 205 negative (one/two-moment cuts [232, 205])
+s=5 direct-orbit and cycle traces identical, D1 sign -1, D1 -2.69424912195, all m >= 563 negative (one/two-moment cuts [591, 563])
+s=8 direct-orbit and cycle traces identical, D1 sign -1, D1 -2.40605339753, all m >= 3940 negative (one/two-moment cuts [3967, 3940])

@@ -1,0 +1,5 @@
+s=2 upper bulk second moments in units of 1e-10: 613927629, 1180376651; positive []; all other positive integer periods negative
+s=3 upper bulk second moments in units of 1e-10: 1046970809, 671553410; positive [[4, 16]]; all other positive integer periods negative
+s=4 upper bulk second moments in units of 1e-10: 917891001, 57504868; positive [[7, 75]]; all other positive integer periods negative
+s=5 upper bulk second moments in units of 1e-10: 537992727, 9160568; positive [[12, 200]]; all other positive integer periods negative
+s=8 upper bulk second moments in units of 1e-10: 105943104, 204406; positive [[35, 1375]]; all other positive integer periods negative
