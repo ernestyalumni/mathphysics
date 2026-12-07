@@ -1,5 +1,9 @@
 SU2 one-link first and second Ward identities through order 24: pass
 active Z2 local torus: insert, retune, collar, total -0.12195121951219512 -0.22414041960230455 0.0006016956038974473 -0.3454899435106022
 averaged ordered-energy Wasserstein distance 0.1800232288037166
+active Z2 local torus: insert, retune, collar, total -0.310253499810821 -0.06943098631264416 -0.017800814351915824 -0.39748530047538105
+averaged ordered-energy Wasserstein distance 0.031190293984228647
+direct 4D collar, conditional forest, independent faces and disjoint stars: sides 2 to 5
+compact pinned SU2 stars; W1 from b=1 to 2 and P Var(u) at b=3/2 0.11512305281954538 0.10363831776585418
 physical area calibrator 5/4 on both tori; middle loops 8/57 8200/65537
 PASS

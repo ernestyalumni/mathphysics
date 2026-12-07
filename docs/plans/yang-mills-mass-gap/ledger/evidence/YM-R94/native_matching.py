@@ -1,7 +1,7 @@
 """Exact tests of local SU(2) calibration and two-volume disintegration."""
 from collections import Counter
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from math import comb, factorial
 
 
@@ -52,9 +52,9 @@ def torus(L,w):
     return {xs:F(a,Z) for xs,a in masses.items()}, F(num0,Z), F(num1,Z)
 
 
-def window_control():
-    p,mp,_ = torus(4,F(1,2))
-    q,_,mq = torus(5,F(1,3))
+def window_control(wp_in=F(1,2),wq_in=F(1,3)):
+    p,mp,_ = torus(4,wp_in)
+    q,_,mq = torus(5,wq_in)
     cells = Counter()
     obs0,obs1 = Counter(),Counter()
     for x in product(range(8),repeat=4):
@@ -67,8 +67,8 @@ def window_control():
         allowed = [s for s in range(10) if (xi,s) in cells]
         P = sum(p[xi,s] for s in allowed)
         Q = sum(q[xi,s] for s in allowed)
-        freqp = [cells[xi,s]*F(1,2)**s for s in allowed]
-        freqq = [cells[xi,s]*F(1,3)**s for s in allowed]
+        freqp = [cells[xi,s]*wp_in**s for s in allowed]
+        freqq = [cells[xi,s]*wq_in**s for s in allowed]
         normp, normq = sum(freqp),sum(freqq)
         distp,distq = {},{}
         for s,wp,wq in zip(allowed,freqp,freqq):
@@ -115,8 +115,78 @@ def area_check():
     print('physical area calibrator 5/4 on both tori; middle loops',loop(3,9),loop(3,16))
 
 
+def collar_geometry():
+    for n in range(2, 6):
+        def step(x, direction):
+            return tuple(v + int(i == direction) for i,v in enumerate(x))
+        interior = {(x,i) for x in product(range(n+1), repeat=4)
+                    for i in range(4) if x[i] < n}
+        points = product(range(-1,n+1), repeat=4)
+        candidates = [(x,i,j) for x in points for i,j in combinations(range(4),2)]
+        parity = Counter(sum(x)%2 for x in product(range(1,n), repeat=3))
+        color = max(parity, key=parity.get)
+        stars = {(x,0) for x,i in interior if i==0 and all(0<v<n for v in x[1:])
+                 and sum(x[1:])%2==color}
+        internal = boundary = time_faces = 0
+        star_face_count = Counter()
+        for x,i,j in candidates:
+            edges = {(x,i), (step(x,i),j), (step(x,j),i), (x,j)}
+            count = len(edges & interior)
+            if count:
+                assert count in (1,4)
+                directions = edges & stars
+                assert len(directions) <= 1
+                star_face_count.update(directions)
+                internal += int(count==4)
+                boundary += int(count==1)
+                time_faces += int(count==4 and i==0)
+        assert len(interior)==4*n*(n+1)**3
+        assert internal==6*n**2*(n+1)**2 and boundary==24*n*(n+1)**2
+        assert time_faces==3*n**2*(n+1)**2
+        assert len(stars)==n*(((n-1)**3+1)//2)
+        assert set(star_face_count)==stars and set(star_face_count.values())=={6}
+        forest={(x,0) for x,i in interior if i==0 and x[0]<n-1
+                and all(0<v<n for v in x[1:])}
+        assert len(forest)==(n-1)**4
+        assert len(interior)-len(forest)-time_faces==10*n**3+3*n**2+8*n-1
+    print('direct 4D collar, conditional forest, independent faces and disjoint stars: sides 2 to 5')
+
+
+def conditional_stars():
+    # All other 4D links are pinned to identity. Each active link sees six
+    # aligned staples. Its Haar integral is one semicircle integral.
+    def moments(x, degree=3):
+        cut=80
+        error = F(x**(cut+1),factorial(cut+1))/(1-F(x,cut+2))
+        raw = [sum(haar_moment(k+j,1)*F(x**k,factorial(k))
+                   for k in range(cut+1)) for j in range(degree+1)]
+        return [(v/(raw[0]+error), (v+error)/raw[0]) for v in raw]
+
+    r1=moments(6)[1]
+    r2=moments(12)[1]
+    wlo,whi=r2[0]-r1[1],r2[1]-r1[0]
+    assert wlo > r1[1]**2/12 and whi < F(1,4)
+    b=F(3,2)
+    _,r,m2,m3=moments(9)
+    vlo,vhi=6*(m2[0]-r[1]**2),6*(m2[1]-r[0]**2)
+    assert vlo > r[1]**2/(6*b*b)
+    # Independent raw-moment evaluation of E[W H] = E[J] at the midpoint.
+    def linear_combination(terms,constant):
+        intervals=[(min(c*lo,c*hi),max(c*lo,c*hi)) for c,(lo,hi) in terms]
+        return tuple(constant+sum(pair[i] for pair in intervals) for i in range(2))
+    residual=linear_combination([(-216*b-108,r),(-216*b+144,m2),
+                                 (216*b,m3)], 216*b-36)
+    assert residual[0] <= 0 <= residual[1] and residual[1]-residual[0]<F(1,10**24)
+    print('compact pinned SU2 stars; W1 from b=1 to 2 and P Var(u) at b=3/2',
+          float(wlo),float(vlo))
+    assert whi-wlo<F(1,10**24) and vhi-vlo<F(1,10**24)
+
+
 if __name__ == '__main__':
     ward_series()
     window_control()
+    window_control(F(1,9),F(1,16))
+    collar_geometry()
+    conditional_stars()
     area_check()
     print('PASS')
