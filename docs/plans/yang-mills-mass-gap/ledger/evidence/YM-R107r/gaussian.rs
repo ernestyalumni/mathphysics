@@ -81,6 +81,21 @@ fn cost(n: u32, sides: [u32; 3], pi: &BigInt, one: &BigInt) -> BigInt {
     result
 }
 
+// The winding line selects its axial color and zero momentum along the line.
+// The slice sum also sets p2=0. The remaining small momentum is antiperiodic.
+fn periodic_correlator(time_length: usize, thickness: usize, lag: usize) -> f64 {
+    let mut result = 0.0;
+    for t in 0..time_length {
+        let p_time = std::f64::consts::TAU * t as f64 / time_length as f64;
+        for m in 0..thickness {
+            let p_small = std::f64::consts::PI * (2 * m + 1) as f64 / thickness as f64;
+            result +=
+                (p_time * lag as f64).cos() / (4.0 - 2.0 * p_time.cos() - 2.0 * p_small.cos());
+        }
+    }
+    result
+}
+
 fn main() {
     let one = BigInt::from(10u32).pow(80);
     let pi = 16 * atan_inverse(&one, 5) - 4 * atan_inverse(&one, 239);
@@ -106,5 +121,10 @@ fn main() {
             &digits[..split],
             &digits[split..]
         );
+    }
+    println!("L1 l lag finite-period Gaussian effective mass");
+    for (l, lag) in [(2, 0), (4, 3)] {
+        let mass = (periodic_correlator(16, l, lag) / periodic_correlator(16, l, lag + 1)).ln();
+        println!("16 {l} {lag} {mass:.9}");
     }
 }

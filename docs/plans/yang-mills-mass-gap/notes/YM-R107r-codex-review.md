@@ -2,17 +2,17 @@
 
 **Verdict — accept with corrections.** The weak-coupling conclusions of Theorems 7–10 survive rederivation on the stated dyadic boxes. Section 10's proposed all-coupling seed on one fixed box fails for small positive coupling when the small torus has more than one site. The finite-volume Wilson result is an upper bound with the electric-flux tension in its exponent. Equality of the two tensions would require another inequality.
 
-**Labels.** The new mathematical arguments have the program label **conjectured** pending kernel or human review. The following is an independent paper derivation by `codex-r107r` of the note at `8ab1ae9`. A replay of the author's interval script was byte-identical to the committed report (**reproduced**).
+**Labels.** The new mathematical arguments have the program label **conjectured** pending kernel checking or acceptance by a named human expert. The following is an independent paper derivation by `codex-r107r` of the note at `8ab1ae9`. A replay of the author's interval script was byte-identical to the committed report (**reproduced**).
 
 ## Findings
 
 1. **Substantive.** Section 10, item 2 conflates strong-coupling control of the full partition function with purity inside the odd sector. At fixed positive integer time extent and spatial circumference, the odd cost tends to $\log(\ell_3\ell_4)$ as $\beta\downarrow0$. For $(\ell_3,\ell_4)=(2,2)$ this excludes the suggested seed for every fixed starting size sufficiently close to zero. At zero coupling $A_1=0$ for either thickness. Restrict the certification proposal to a specified compact interval with a strict margin, and give a separate argument for the odd sector wherever that margin fails.
 2. **Minor.** Section 1 should specify a weak-coupling seed for the *flux-resolved twisted* partition functions. The periodic four-dimensional seed remains open. Describe Theorem 10 as a Wilson area-law upper bound. Its proof supplies no matching lower bound on the Wilson expectation.
-3. **Minor.** The interval script compares directed interval endpoints internally, then rounds both endpoints to the nearest 15 significant digits for display. A displayed singleton is a rounded value. Retain the Boolean threshold check and print outward-rounded endpoints if the report is to give literal decimal enclosures.
+3. **Minor.** The interval script compares directed interval endpoints internally, then rounds both endpoints to the nearest 15 significant digits for display. A displayed singleton is a rounded value. Expanding each of the five rounded centers by one unit in its last place gives a conservative decimal interval. Retain the Boolean threshold check and print outward-rounded endpoints if the report is to give literal decimal enclosures.
 4. **Minor.** In §6 the representative with links on the last coordinate cuts realizes the plaquette stack at the *last* pair of coordinates. For the signs in §3 put the special links on edges leaving coordinate zero, as in the example code, or first translate the stack by a central change of variables. A gauge transformation alone preserves the signed central plaquette values.
-5. **Minor.** Section 9 correctly identifies the obstruction to doubling a twisted side within this argument. The transfer construction in that slicing produces a trace with a center insertion. An absolute assertion of impossibility of *any* positive trace representation requires a separate argument. At $\beta=0$, for example, $Z_a=1$ has a rank-one representation.
+5. **Minor.** Section 9 correctly identifies the obstruction to doubling a twisted side within this argument. The transfer construction in that slicing produces a trace with a center insertion. The signed trace itself only establishes loss of the construction. The determinant counterexample below excludes a positive trace representation in a concrete weak-coupling family. At $\beta=0$, for example, $Z_a=1$ has a rank-one representation.
 6. **Minor.** Qualify “order $1/\ell$” as a lower bound of order $1/n$ on the specified circles. The Gaussian frequency identifies a physical scale. The estimates give neither a matching upper bound on the interacting sector gap nor a uniform onset in growing thickness.
-7. **Minor.** Section 8's $\ell=4$ masses at $\beta=32,16,8$ come from `corr-hot.report.txt`, while the $\beta=64$ row comes from `corr-ordered.report.txt`. Mark the starts in the table, in view of the subsequent caution about frozen defects. A common seed alone also does not guarantee the cross-platform identical lines claimed in the evidence README.
+7. **Minor.** Section 8's $\ell=4$ masses at $\beta=32,16,8$ come from `corr-hot.report.txt`, while the $\beta=64$ row comes from `corr-ordered.report.txt`. Mark the starts in the table, in view of the subsequent caution about frozen defects. Give the finite-lag Gaussian comparator 0.75852 at thickness four alongside the lowest frequency 0.74782. A common seed alone also does not guarantee the cross-platform identical lines claimed in the evidence README.
 8. **Minor.** Round the reduced integration values once for the Section 8 table. Direct rounding changes the cost at coupling 10 and the displayed standard error at 12 by one unit in their last displayed place.
 
 ## The strong-coupling endpoint
@@ -130,6 +130,8 @@ For a periodic $U(1)$ link field the product of all oriented plaquettes in a coo
 
 Along a twisted direction a degree-two pullback squares the central flux to one. Slicing there gives a temporal center insertion $C$ in $\operatorname{Tr}(C T^s)$, and opposite signs in its spectral expansion. Gluing two copies removes the insertion. Keeping one insertion on a larger box remains possible, but the fixed positive-power trace used in Proposition 4 has then been lost. This accounts for the qualification to §9 in finding 5. At fixed aspect ratio $n=C\ell$ the gap lower bound in physical units scales as $1/(Ca_{\rm lat}\ell)$. It can vanish as the small torus decompactifies. Already free adjoint waves with these twisted momenta have a scale of this order in a massless infinite-volume theory. A four-dimensional gap would require additional uniform infrared control in that limit. The “first seed” language should identify the newly treated observable. The unprojected twisted cost itself tends to at least $\log2$, and periodic four-dimensional scaling boxes have different boundary conditions and are outside this result.
 
+There is also a direct weak-coupling counterexample to signed-direction positivity. Set $\ell_3=\ell_4=1$ and double $\ell_3$, keeping $L_1,L_2$ fixed. For $L_1=L_2=1$ the three color factors of $D_0$ are $(4,4,8)$ at length one and $(32,4,36)$ at length two. Thus the limiting $Z_a(2)/Z_a(1)^2$ in this direction is $128^2/(2\cdot4608)=16/9$, whereas positive trace powers require this ratio to be at most one. For the sectors it is $32/9$. The violation persists for arbitrary fixed large sides when $\beta$ is sufficiently large. Indeed, write $z=1+(1-\cos p_1)+(1-\cos p_2)$. The periodic and antiperiodic color partners with $p_4=\pi$ give a joint determinant ratio $1-(z+2)^{-2}$. The remaining color, antiperiodic along 3 with $p_4=0$, contributes $(1+1/z)^2$. Their product exceeds one for each $z\ge1$, and the zero large-plane momentum alone contributes $32/9$ before the orbit factor $1/2$. This gives a finite-box test of the precise limitation in §9.
+
 **Sources opened.** The November 4 construction's README (public source pin `c1bb5a5`) and the November 25 assessment (`yang-mills-group/submissions@923ac56:docs/assessments/november-4-assessment.tex:33`) describe existence and short-distance matching. Their stated results do not include this twisted-tube theorem. There is a direct predecessor for the recurrence mechanism in `openai/math@3344da599`, *Sharp mass bounds for the two-dimensional O(4) model*, §2, `build/sections/finite-volume.tex:53`–150. Its transfer-purity squaring and commuting doublings refer to a different model and finite-volume criterion. The classical electric-flux to Wilson-loop bound is displayed in arXiv:0707.2179v1, §6.1, equations (6.3)–(6.4), opened in text. It provides an antecedent for the implication from electric to Wilson confinement. Its reference background and hypothesis differ from this seed calculation.
 
 **Sources identified at second hand.** The November v3 and December 8 v4 of preprint 202611.1282 concern a full periodic purity statistic at small Wilson $\beta$ in the passages identified for comparison. Hexagon 2610.00341v7 concerns strong-coupling or conditional block estimates in the cited results. The July and August Karcher-blocking submissions concern cutoff and continuum claims. None of those *reported statements* supplies a weak-coupling flux-projected seed at fixed transverse twist. Their full texts were not independently opened in this review, so absence elsewhere in them is **inconclusive**. From memory, unverified: work on twisted compactification by Tanizaki and Ünsal treats fractional topological excitations and semiclassical confinement on $\mathbb R^2\times T^2$. I do not know a reference giving these finite-lattice hypotheses, recurrence, and explicit bound together. No assertion of publication priority follows.
@@ -161,12 +163,31 @@ For the integration, index $\beta$ in integer tenths and build one coefficient $
 | 10 | 4.8765 (0.0153) | 4.87647483 (0.01532575) | 4.877(15) | 4.876(15) |
 | 12 | 4.8801 (0.0155) | 4.88012417 (0.01545456) | 4.880(16) | 4.880(15) |
 
-The two-point intercept $2K(12)-K(6)=4.90000583$ reproduces $4.9000$, and its $1/\beta$ coefficient is $-0.23858000$ against $-0.239$. The simulation measures the unprojected finite-$\beta$ cost. Neither the quadrature truncation error nor the asymptotic extrapolation bias is included in its reported standard error.
+The two-point intercept $2K(12)-K(6)=4.90000583$ reproduces $4.9000$, and its $1/\beta$ coefficient is $-0.23858000$ against $-0.239$. Using the shared-node weights of the two cumulative integrals gives an intercept standard error of 0.01745958, consistent with the reported estimate of about 0.02. All TI job lines start from hot links. They provide no ordered-start TI comparison to diagnose a common sampling bias. The simulation measures the unprojected finite-$\beta$ cost. Neither the quadrature truncation error nor the asymptotic extrapolation bias is included in its reported standard error.
+
+**Ordered correlators.** Both selected job lines used $400{,}000$ updates after the original warm-up. The quoted mass is $\log[C(0)/C(1)]$. The comparison column divides the absolute difference by the two quoted standard errors added in quadrature. It is a descriptive scale because the two runs use the same seeded update code.
+
+| $\beta$ | Winding channel | Author | Replay | Difference in combined SE |
+|---:|---|---:|---:|---:|
+| 64 | $P_3$ | 1.3145(10) | 1.3140(10) | 0.35 |
+| 64 | $P_4$ | 1.3139(11) | 1.3130(11) | 0.58 |
+| 8 | $P_3$ | 1.2917(10) | 1.2903(10) | 0.99 |
+| 8 | $P_4$ | 1.2917(10) | 1.2909(9) | 0.59 |
+
+The two $P_3$ results in §8 are statistically consistent across machines. The compact receipt `masses.txt` also gives every printed effective mass for both winding channels and the connected energy channel at lags 0–7. At long lags a ratio can change sign in the full or jackknife sample. Those undefined masses provide no test of agreement. At $\ell=2$, $1.317-0.16/\beta$ describes a large-$\beta$ trend. At $\beta=6,8$ its deviations from the author's $P_3$ means are 0.0077 and 0.0053, respectively, compared with reported errors of 0.0009 and 0.0010. It is unsuitable as a fit at the precision of the full table.
+
+For a finite-lag Gaussian comparison the winding line projects onto its axial color. Summing along the wound axis sets its momentum to zero, and the slice sum sets $p_2=0$. The transverse link component then has covariance proportional to the inverse scalar Laplacian. With $L_1=16$ the simulation's same-transverse-position correlator is proportional to
+$$
+ C_\ell(u)=\sum_{j=0}^{15}\sum_{m=0}^{\ell-1}
+ \frac{\cos(2\pi j u/16)}
+ {4-2\cos(2\pi j/16)-2\cos((2m+1)\pi/\ell)} .
+$$
+The Rust sum gives $\log[C_2(0)/C_2(1)]=1.316957888$ and $\log[C_4(3)/C_4(4)]=0.758520001$. At $\ell=4$ both transverse frequencies contribute at lag three, and there is backward propagation around the time circle. The $0.7478$ in §8 is the lowest frequency. The finite-lag value is the Gaussian comparator for the reported $0.7643(99)$ at $\beta=64$.
 
 ## Evidence and review status
 
-The deterministic receipts and the two independent derivations of the strong-coupling endpoint are complete. Fresh-chain comparisons are pending.
+The two ordered correlator replays and the independent numerical checks above are complete. The 22 energy-chain comparisons are pending.
 
 ## Not done / not checked
 
-This checkpoint contains no stochastic agreement claim. No Lean build, human review or continuum-limit argument was undertaken.
+This checkpoint includes both correlator comparisons. The TI replay is still in progress. No Lean build, human review or continuum-limit argument was undertaken.

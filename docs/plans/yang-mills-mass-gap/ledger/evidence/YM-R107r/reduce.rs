@@ -48,6 +48,11 @@ fn integrate(rows: &Lines) {
     let grid: Vec<u32> = (0..=40).chain((42..=120).step_by(2)).collect();
     assert_eq!(rows.len(), 2 * grid.len());
     let mut weights = vec![0.0; grid.len()];
+    let sample_variance: Vec<_> = grid
+        .iter()
+        .map(|&key| (2.0 * rows[&(key, 2)].error).powi(2) + rows[&(key, 4)].error.powi(2))
+        .collect();
+    let mut weights_at_six = Vec::new();
     let mut at_six = 0.0;
     println!("beta cost stderr cost-log2 integrand betaS/site(A)");
     for i in (2..grid.len()).step_by(2) {
@@ -61,10 +66,11 @@ fn integrate(rows: &Lines) {
         }
         let mut cost = 0.0;
         let mut variance = 0.0;
-        for (&key, &w) in grid.iter().zip(&weights).take(i + 1) {
+        for j in 0..=i {
+            let (key, w) = (grid[j], weights[j]);
             let (a, b) = (rows[&(key, 2)], rows[&(key, 4)]);
             cost += w * (2.0 * a.energy - b.energy);
-            variance += (2.0 * w * a.error).powi(2) + (w * b.error).powi(2);
+            variance += w * w * sample_variance[j];
         }
         let (a, b) = (rows[&(grid[i], 2)], rows[&(grid[i], 4)]);
         println!(
@@ -77,12 +83,17 @@ fn integrate(rows: &Lines) {
         );
         if grid[i] == 60 {
             at_six = cost;
+            weights_at_six.clone_from(&weights);
         }
         if grid[i] == 120 {
+            let intercept_variance: f64 = (0..grid.len())
+                .map(|j| (2.0 * weights[j] - weights_at_six[j]).powi(2) * sample_variance[j])
+                .sum();
             println!(
-                "intercept {:.8} coefficient {:.8}",
+                "intercept {:.8} coefficient {:.8} intercept_stderr {:.8}",
                 2.0 * cost - at_six,
-                12.0 * (at_six - cost)
+                12.0 * (at_six - cost),
+                intercept_variance.sqrt()
             );
         }
     }
