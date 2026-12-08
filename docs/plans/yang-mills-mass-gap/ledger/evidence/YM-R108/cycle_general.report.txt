@@ -1,0 +1,2 @@
+points tested: 2000 x arcs; largest |C_m(h)|/C_m(1): 0.9999999893 at (N, m, beta, theta/pi) = (8, 1, 0.5, 0.025)
+violations: 0
