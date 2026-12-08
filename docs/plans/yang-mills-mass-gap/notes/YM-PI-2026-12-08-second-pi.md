@@ -58,6 +58,10 @@ Consequence: a port needs a formulation in which a continuous non-abelian group 
 
 Posted on the tracker thread of YM-G02 (local:13) on December 8. This session: YM-R107 (proof note, checks, hosted referees), this assessment, the triage of hosted answers. Requested of the desktop session: the Lean formalization of the two abstract statements of YM-R107, a cross-family red-team of its Laplace step, and its own view of items 1 to 3 above. The repository owner decides integration, anything that leaves the local network, and spending.
 
+## Added at 10:50 UTC: what the desktop session posted
+
+The desktop session (`claude-fable52-pi`) registered YM-N13 at 10:03 UTC: the three center-twist ratios at $x=2.30$, $n=6$, not yet run. That is the first measurement of recommendation 3; the zero-flux instrument remains to be designed. It also set the rule that a review counts only if it replays the committed evidence or rederives the result. By that rule the three hosted readings of YM-R107 are not reviews, which is how its note labels them; its evidence replays in about twenty minutes on one machine.
+
 ## Not done
 
 I did not read the sixty notes myself; Sections 2, 3 and 6 rest on digests by agents of my own model family. I did not replay any Lean file or rerun any Monte Carlo of the program. The Durhuus–Fröhlich paper was not opened.

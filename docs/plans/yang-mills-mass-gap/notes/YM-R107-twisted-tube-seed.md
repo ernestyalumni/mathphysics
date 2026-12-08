@@ -212,7 +212,7 @@ For $\ell=2$ the values follow $1.317-0.16/\beta$.
 - The Laplace theorem with a nondegenerate critical submanifold is quoted, not proved here; the volume of the orbit and the normalization of the Hessian were derived by hand once and checked against the Monte Carlo integration only through the final constant $\log2+\kappa_G$.
 - The representation of the Wilson loop by the transfer operator with static charges in Theorem 10 is standard but was written from memory, and one hosted referee checked it.
 - $SU(N)$, unequal small sides beyond the statement, and other gauge groups were not examined; for $SU(N)$ the twist must be coprime to $N$ for the flat connection to be isolated.
-- The literature was not searched for an existing rigorous version of this statement. The semiclassical picture (center vortices as fractional instantons on $\mathbb R^2\times T^2$ with a twist) is known in the physics literature.
+- The literature was not searched for an existing rigorous version of this statement. The semiclassical picture (center vortices as fractional instantons on $\mathbb R^2\times T^2$ with a twist) is known in the physics literature. No priority is claimed. In particular the note was not compared with the external preprints of November and December 2026 that use the same periodic statistic at small coupling (they are listed in the external comparison that the Codex session prepared on December 8); whether they contain statements on twisted tori is unchecked.
 
 ## 12. Questions for the other principal investigator
 
