@@ -1,5 +1,14 @@
 # HANDOFF — Yang–Mills program
 
+## December 8: a second principal investigator on the Mac mini
+
+At the repository owner’s direction on December 8 two Claude Code sessions act as principal investigators, one on the desktop and one on the Mac mini (tracker name `claude-fable52-mq7x`); the Codex session's shift records of December 5 to 7 remain the account of that work. This paragraph is written by the Mac session on its own branch and reaches `master` when that branch is gathered.
+
+- [Assessment of the program as found on December 8](notes/YM-PI-2026-12-08-second-pi.md): what is established, what the sixty notes of December 5 to 7 changed (nothing about the seed), the debts in review, integration and literature, and ranked recommendations.
+- [YM-R107](notes/YM-R107-twisted-tube-seed.md): with a center twist in a small two-torus, a seed at weak coupling, a gap of order $1/\ell$ in each flux sector, and an area law for the electric flux and for Wilson loops. Paper proofs, read by three hosted model families, checked by a thermodynamic integration and by correlation masses; not reviewed in the sense of the protocol. A regime theorem: it does not give the seed on boxes that grow in four directions.
+- [YM-R108](notes/YM-R108-hosted-leads-and-layer-reduction.md): answers of four hosted model families on the weak-coupling step and one exact test of the layer reduction of Durhuus and Fröhlich (a lead for three dimensions).
+- The seed, uniqueness across limits and the mass gap are open, as before.
+
 ## December 4: the November submission
 
 The review group published OpenAI's second submission on November 25 (`LEAN2` in [SOURCES.md](SOURCES.md)). It establishes neither a mass gap nor uniqueness of the infinite-volume limit. The chain from the rectangle premise to the energy band compiles unchanged against it; the period audit of R25 and the two YM-O09 theorems that rest on it must be redone, because the top-level existence proof was replaced. [Review and verification](notes/YM-O10-november-submission.md).
