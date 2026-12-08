@@ -1,0 +1,14 @@
+mu0 = 0.424413181578388
+(A) max over grid of MAD - mu0            = -4.93038e-32 at (t,s) = (0.0, 0.0)
+(B) max over grid of MAD - (mu0 - c t^2)  = -4.93038e-32 at (t,s) = (0.0, 0.0)
+second-order coefficient along e (exact):  -0.034483571  -> needs k2 <= -c: True
+  t=0.05 s=0: (MAD - mu0)/t^2 = -0.034475367
+  t=0.2 s=0: (MAD - mu0)/t^2 = -0.034352761
+  t=0.5 s=0: (MAD - mu0)/t^2 = -0.033681337
+  t=1.02 s=0: (MAD - mu0)/t^2 = -0.031365831
+  t=0 s=0.2: MAD - mu0 = -0.00042340533
+  t=0 s=0.5: MAD - mu0 = -0.0026137497
+  t=0 s=1.02: MAD - mu0 = -0.010399202
+(C) max MAD over sampled |h| in [1.5, 20]:  0.4033252 (claimed bound 0.4898; Haar value 0.42441318 )
+root of 14 E sign(Y) = 1: 0.168578527037 (note: in (0.1685785270, 0.1685785271))
+3 pi / 56 = 0.168299606442 ; root of 14 (beta mu0 - c beta^3/3) = 1: 0.168312837216
