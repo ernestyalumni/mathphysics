@@ -1,0 +1,39 @@
+# Evidence for YM-R107
+
+Note: [notes/YM-R107-twisted-tube-seed.md](../../../notes/YM-R107-twisted-tube-seed.md). Everything here was run on the Mac mini (M4 Pro) on December 8, 2026, on the branch that adds `Rust/lattice-gauge/examples/twisted_tube.rs`. Monte Carlo values are exploratory statistics, never bounds.
+
+## Files
+
+| File | Content |
+|---|---|
+| `kappa_gauss.py` | $\kappa_G$ and the lowest frequencies in double precision |
+| `kappa_gauss_interval.py`, `kappa_gauss_interval.out` | enclosures of $\kappa_G$ by interval arithmetic (mpmath `iv`, 60 digits) |
+| `jobs_ti_n2.txt`, `ti_n2.out`, `ti_reduce.py`, `ti_n2.reduced.txt` | thermodynamic integration on the boxes $(2,4;2,2)$ and $(4,4;2,2)$: job list, raw lines, reducer, result |
+| `jobs_corr.txt`, `corr.out` | correlations, hot starts, 18 runs |
+| `jobs_corr2.txt`, `corr2.out` | correlations, starts from the twist-eating connection, 8 runs |
+
+## Commands
+
+    # numbers
+    python3 kappa_gauss.py
+    uv run --with mpmath python kappa_gauss_interval.py
+
+    # Monte Carlo (from Rust/lattice-gauge, with an external target directory)
+    export CARGO_TARGET_DIR=/tmp/mathphysics-rust-target
+    cargo build --release --offline --example twisted_tube
+    xargs -P 8 -L 1 $CARGO_TARGET_DIR/release/examples/twisted_tube < jobs_ti_n2.txt > ti_n2.out
+    python3 ti_reduce.py ti_n2.out 2,4,2,2 4,4,2,2 4.19928849799471
+    xargs -P 8 -L 1 $CARGO_TARGET_DIR/release/examples/twisted_tube < jobs_corr.txt  > corr.out
+    xargs -P 8 -L 1 $CARGO_TARGET_DIR/release/examples/twisted_tube < jobs_corr2.txt > corr2.out
+
+Each job is one process with one thread; the seed is in the job line, so a rerun reproduces the lines exactly. The integration took 15 minutes on 8 cores, each correlation set under 4 minutes.
+
+## What was read
+
+1. `ti_n2.reduced.txt`: the unprojected cost at $\beta=12$ is $4.880\pm0.016$ and its two-point extrapolation $4.900$; Theorem 8 predicts $\log2+\kappa_G=4.89244$.
+2. `corr2.out`: effective mass of the small-direction Polyakov loop, $\ell=2$: $1.3145(10)$, $1.3119(8)$, $1.3052(12)$, $1.2917(10)$, $1.2826(9)$ at $\beta=64,32,16,8,6$; prediction $1.3170$ at $\beta=\infty$. $\ell=4$ at $\beta=64$: $0.764(10)$ at time distance 3, prediction $0.7478$.
+3. `corr.out`: the same mass for $\beta$ down to $1.4$ (hot starts). The lines for $\ell=2$ at $\beta=16$ and $32$ are invalid: the energy correlation (`EE`) does not decay, a frozen defect; they are kept as the record of that failure.
+
+## Not done
+
+No independent implementation; the update is the crate's. No run at $\ell=1$ (a link that is a loop is not linear in the action, so the heat bath does not apply). The flux-resolved costs themselves were not measured, only the unprojected one, which contains them through the constant $\log2$. Autocorrelation was estimated by the crate's `tau_int` and binned jackknife with 40 bins; no further error analysis.
