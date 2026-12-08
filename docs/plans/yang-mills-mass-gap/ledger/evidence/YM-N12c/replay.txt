@@ -1,0 +1,1 @@
+centered four-lag replay: 32 seeds, 192 means/halves; maximum absolute disagreement 4.87044e-21
