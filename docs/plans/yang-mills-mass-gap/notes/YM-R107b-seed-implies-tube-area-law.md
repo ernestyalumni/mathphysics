@@ -7,17 +7,19 @@ This note is about the periodic theory, the object of the program. It uses the a
 ## 1. Result
 
 Take $SU(2)$ Wilson lattice gauge theory at any $\beta>0$ on the periodic lattice with sides $(L_1,L_2,\ell_3,\ell_4)$, and let $Z$ be its partition function. Suppose that at one $n$
-$$\kappa:=2\log Z(n,2n,\ell_3,\ell_4)-\log Z(2n,2n,\ell_3,\ell_4)\ \le\ \tfrac1{38}.$$
-For $\ell_3=\ell_4=2n$ this is the short-side cost of the program, and the seed is $\kappa\le\frac1{45}$. Put $c(\kappa)=-\log(e^\kappa-1)-\frac{34}{25}\kappa$; $c\ge3.58$ on $(0,\frac1{38}]$, $c\ge\frac{15}4$ on $(0,\frac1{45}]$, and $c=\log(1/\kappa)+O(\kappa)$. Then on every lattice $2^mn\times2^{m+1}n\times\ell_3\times\ell_4$, $m\ge0$, with $|B_m|=2\cdot4^mn^2$ the area of the large plane:
+$$\kappa:=2\log Z(n,2n,\ell_3,\ell_4)-\log Z(2n,2n,\ell_3,\ell_4)\ \le\ \tfrac1{19}.$$
+For $\ell_3=\ell_4=2n$ this is the short-side cost of the program, and the seed is $\kappa\le\frac1{45}$. Put $y=e^\kappa-1$ and
+$$c(\kappa)=\log\frac2y-\log(1+y^2)-\tfrac{17}{25}\kappa ,$$
+so that $c=\log(2/\kappa)+O(\kappa)$, $c\ge3.57$ on $(0,\frac1{19}]$ and $c\ge4.47$ on $(0,\frac1{45}]$. Then on every lattice $2^mn\times2^{m+1}n\times\ell_3\times\ell_4$, $m\ge0$, with $|B_m|=2\cdot4^mn^2$ the area of the large plane:
 
 1. **Electric flux.** The ratio $\rho$ of the partition functions with one unit and with no unit of electric flux through the second direction satisfies $-\log\rho\ge c(\kappa)\,|B_m|/(2n^2)$.
 2. **Center vortex.** The partition function $Z^v$ with a center vortex through the plane $(1,2)$ satisfies $0<1-Z^v/Z\le2\exp\big(-c(\kappa)|B_m|/(2n^2)\big)$.
-3. **Flux energy.** On the spatial torus $L\times\ell_3\times\ell_4$ with $L=2^{m+1}n$, the lowest state with one unit of electric flux around the first side lies above the vacuum by at least $(c(\kappa)-2\kappa)\,L/(2n^2)$ per lattice unit of time.
+3. **Flux energy.** On the spatial torus $L\times\ell_3\times\ell_4$ with $L=2^{m+1}n$, the lowest state with one unit of electric flux around the first side lies above the lowest state without flux by at least $(c(\kappa)-\kappa)\,L/(2n^2)$ per lattice unit of time.
 4. **Wilson loops.** On the lattice $L\times L\times\ell_3\times\ell_4$, for $1\le T\le L$ and $1\le R\le L/2$: $\ \langle W(R\times T)\rangle\le9^{T/L}\exp\big(-c(\kappa)\,RT/(2n^2)\big)$.
 
-With the seed of the program ($\ell_3=\ell_4=2n$, $\kappa\le\frac1{45}$) the three constants are $\frac{15}{8n^2}$, $\frac{37}{20n^2}$ and $\frac{15}{8n^2}$: **if the seed holds at $n$, electric flux is linearly confined in the tube of width $2n$, with a string tension of at least $1.85/n^2$, and Wilson loops in that tube obey an area law with constant $1.875/n^2$.**
+With the seed of the program ($\ell_3=\ell_4=2n$, $\kappa\le\frac1{45}$) every constant is at least $\frac{11}{5n^2}$: **if the seed holds at $n$, electric flux is linearly confined in the tube of width $2n$ with a string tension of at least $2.2/n^2$, and Wilson loops in that tube obey an area law with the same constant.**
 
-The first step, that the seed makes the flux sector light at the seed box, is the necessary condition already recorded in YM-R63 and YM-Q01. What is new is the second step: the flux free energy is multiplied by four when the area is, with a loss that is bounded once and for all, and only the purity of the sector without flux is needed for it.
+The first step, a bound for $\rho$ at the seed box, is the one-plane necessary condition of YM-N09 in another variable. What is new is the second step: the flux free energy is multiplied by four when the area is, with a loss that is bounded once and for all, and only the purity of the sector without flux is needed for it. The result is sharp up to $O(\kappa)$ in the constant (Section 6).
 
 Not obtained: a bound that is uniform in the width of the tube (Section 6).
 
@@ -27,22 +29,21 @@ Not obtained: a bound that is uniform in the width of the tube (Section 6).
 |---|---|
 | Lemmas 1, 1′, 2 of YM-R107 without the twist of the small plane; Lemma A below ($A_1>0$) | proved (paper); the nonnegativity of the kinetic kernel is the program's claim C23 |
 | The abstract inequality behind item 1 | **kernel-checked**: `YMR107.area_law_at` and `YMR107.area_law_seed` in `ledger/evidence/YM-R107/TwoDirectionAt.lean` (Lean 4.35.0, mathlib `56a0058`; axioms `propext`, `Classical.choice`, `Quot.sound`; strict gate of the local tool: checked) |
-| Theorem 1 (items 1 to 3) | proved here from the above; the three operator facts of Step 1 are elementary |
+| Theorem 1 (items 1 to 3) | proved here from the above; Step 1 uses only that each sector is the trace of the powers of a nonnegative operator |
 | Theorem 2 (item 4) | proved here; Step 1 is the Hölder argument of Theorem 10 of YM-R107, read there by one hosted referee |
-| Constants | certified by interval arithmetic (`seed_constants_interval.py`) |
+| Constants | certified by interval arithmetic (`seed_constants_interval.py`); the theorem checked on an exactly solvable model (`twod_exact_check.py`) |
 | The seed itself | open; nothing here bears on it |
 
 ## 3. Setting, and what is taken from YM-R107
 
 $G=SU(2)$, $a_0(U)=\frac12\operatorname{tr}U$, action $\beta\sum_pa_0(U_p)$, normalized Haar measure, periodic lattice with sides $(L_1,L_2,\ell_3,\ell_4)$. $\Sigma_{12}$ is the stack of the plaquettes of the plane $(1,2)$ with $(x_1,x_2)=(0,0)$, one for each $(x_3,x_4)$. $Z^v$ is the partition function with the sign of $\beta$ reversed on $\Sigma_{12}$ (a center vortex through the plane $(1,2)$; equivalently a twist of that plane). Put
 $$A_0=\tfrac12(Z+Z^v),\qquad A_1=\tfrac12(Z-Z^v),\qquad\rho=\frac{A_1}{A_0},\qquad\frac{Z^v}{Z}=\frac{1-\rho}{1+\rho},$$
-functions of $(L_1,L_2)$ at fixed $\beta,\ell_3,\ell_4$. These are the objects of YM-R107 with all signs $+1$ on the stack of the small plane.
+functions of $(L_1,L_2)$ at fixed $\beta,\ell_3,\ell_4$. These are the objects of YM-R107 with all signs $+1$ on the stack of the small plane. $Z^v>0$, so $\rho<1$.
 
 The proofs of Lemmas 1, 1′ and 2 of YM-R107 use the twist of the small plane only through the remark that it enters a multiplication operator by a positive function. They hold verbatim without it:
 
 - **(T)** For each of the directions $i\in\{1,2\}$ and each fixed length of the other, $Z=\operatorname{Tr}\mathsf T^{L_i}$ and $A_e=\operatorname{Tr}(\mathsf P_e\mathsf T)^{L_i}$, where $\mathsf T=\mathsf M\mathsf K\mathsf M$ is nonnegative and trace class on $L^2$ of the links of a slice, $\mathsf C$ is the unitary involution that changes the sign of the links of the other large direction that leave one hyperplane, $[\mathsf C,\mathsf T]=0$ and $\mathsf P_e=\frac12(1+(-1)^e\mathsf C)$.
 - **(S)** $Z$, $Z^v$, $A_0$, $A_1$ are symmetric under $L_1\leftrightarrow L_2$.
-- **(V)** The kernel of $\mathsf T$ is continuous and strictly positive, so its largest eigenvalue $\lambda$ is simple with a strictly positive eigenfunction $\Omega$. $\mathsf C\Omega$ is a positive eigenfunction for the same eigenvalue, hence $\mathsf C\Omega=\Omega$: the vacuum lies in the sector $e=0$, and $\lambda$ is the largest eigenvalue of $\mathsf P_0\mathsf T$.
 
 **Lemma A.** $A_1>0$ on every box, for every $\beta>0$.
 
@@ -52,39 +53,38 @@ The proofs of Lemmas 1, 1′ and 2 of YM-R107 use the twist of the small plane o
 
 By (T), (S), Lemma A and Lemma 3 of YM-R107 (the purity bounds of the manuscript, kernel-checked there), the functions $F_e=\log A_e$ of $(L_1,L_2)$ satisfy the hypotheses that `TwoDirection.lean` calls `TwoDir`: symmetry; nonnegative doubling costs $p^{(e)}_i(x)=2F_e(x)-F_e(D_ix)$; and $p^{(e)}_i(D_ix)\le\frac{29}{50}p^{(e)}_i(x)^2$ whenever $p^{(e)}_i(x)\le\frac19$. Write $\kappa^{(e)}(n)=p_1^{(e)}(n,2n)$ and $B_m=(2^mn,2^{m+1}n)$.
 
-**The abstract statement (kernel-checked).** Let $F_0,F_1:\mathbb N^2\to\mathbb R$ satisfy `TwoDir`, let $\kappa^{(0)}(n)\le2\kappa$ with $\kappa\le\frac1{38}$, and let $v\le F_0(n,2n)-F_1(n,2n)$. Then for every $m\ge0$
-$$F_0(B_m)-F_1(B_m)\ \ge\ 4^m\big(v-\tfrac{34}{25}\kappa\big).$$
-This is `YMR107.area_law_seed`. No smallness is assumed for $F_1$: the costs of $F_1$ enter the recursion $F_0(B_{k+1})-F_1(B_{k+1})=4\big(F_0(B_k)-F_1(B_k)\big)-\big(2\kappa^{(0)}_k+s^{(0)}_k\big)+\big(2\kappa^{(1)}_k+s^{(1)}_k\big)$ with a favorable sign.
+**The abstract statement (kernel-checked).** Let $F_0,F_1:\mathbb N^2\to\mathbb R$ satisfy `TwoDir`, let $\kappa^{(0)}(n)\le\kappa\le\frac1{19}$, and let $v\le F_0(n,2n)-F_1(n,2n)$. Then for every $m\ge0$
+$$F_0(B_m)-F_1(B_m)\ \ge\ 4^m\big(v-\tfrac{17}{25}\kappa\big).$$
+This is `YMR107.area_law_seed` with $\kappa/2$ in the place of its parameter (equivalently `YMR107.area_law_at` with $k=0$ and $q=\frac{12}5\kappa$). No smallness is assumed for $F_1$: the costs of $F_1$ enter the recursion $F_0(B_{k+1})-F_1(B_{k+1})=4\big(F_0(B_k)-F_1(B_k)\big)-\big(2\kappa^{(0)}_k+s^{(0)}_k\big)+\big(2\kappa^{(1)}_k+s^{(1)}_k\big)$ with a favorable sign.
 
 ## 4. The flux sector
 
-**Theorem 1.** Let $\beta>0$, $\ell_3,\ell_4,n\ge1$ and $\kappa=2\log Z(n,2n,\ell_3,\ell_4)-\log Z(2n,2n,\ell_3,\ell_4)\le\frac1{38}$. Then $\kappa>0$ and for every $m\ge0$:
+**Theorem 1.** Let $\beta>0$, $\ell_3,\ell_4,n\ge1$ and $\kappa=2\log Z(n,2n,\ell_3,\ell_4)-\log Z(2n,2n,\ell_3,\ell_4)\le\frac1{19}$. Then $\kappa>0$ and for every $m\ge0$:
 
-(a) $-\log\rho(B_m)\ge4^m\,c(\kappa)$, with $c(\kappa)=-\log(e^\kappa-1)-\frac{34}{25}\kappa$;
+(a) $-\log\rho(B_m)\ge4^m\,c(\kappa)$, with $c(\kappa)=\log\frac2y-\log(1+y^2)-\frac{17}{25}\kappa$ and $y=e^\kappa-1$;
 
 (b) $0<1-Z^v(B_m)/Z(B_m)\le2e^{-4^mc(\kappa)}$;
 
-(c) with $\lambda^{(e)}$ the largest eigenvalue of $\mathsf P_e\mathsf T$ on the slice $L\times\ell_3\times\ell_4$, $L=2^{m+1}n$, and $\epsilon(L)=\log(\lambda^{(0)}/\lambda^{(1)})$: $\ \epsilon(L)\ge\big(c(\kappa)-2\kappa\big)\dfrac{L}{2n^2}$.
+(c) with $\lambda^{(e)}$ the largest eigenvalue of $\mathsf P_e\mathsf T$ on the slice $L\times\ell_3\times\ell_4$, $L=2^{m+1}n$, and $\epsilon(L)=\log(\lambda^{(0)}/\lambda^{(1)})$: $\ \epsilon(L)\ge\big(c(\kappa)-\kappa\big)\dfrac{L}{2n^2}$.
 
-*Proof.* Step 1, at the box $(n,2n)$. Take direction 1 as time; $\mathsf T$ acts on the slice $2n\times\ell_3\times\ell_4$, and $Z(t)=\operatorname{Tr}\mathsf T^t$, $A_e(t)=\operatorname{Tr}(\mathsf P_e\mathsf T)^t$ are the quantities on the box $(t,2n)$. Three facts:
+*Proof.* Step 1, at the box $(n,2n)$. Write $a_e=A_e(n,2n)$ and $b_e=A_e(2n,2n)$. By (T), $b_e\le a_e^2$ for $e=0,1$: the trace of the square of a nonnegative trace-class operator is at most the square of its trace. Since $Z=A_0+A_1$,
+$$e^{-\kappa}=\frac{b_0+b_1}{(a_0+a_1)^2}\le\frac{a_0^2+a_1^2}{(a_0+a_1)^2}=\frac{1+\rho^2}{(1+\rho)^2},\qquad\rho=\rho(n,2n).$$
+Hence $2\rho\le y(1+\rho^2)$. With $0<\rho<1$ (Lemma A) this gives $\kappa>0$, then $\rho\le y$, then
+$$\rho(n,2n)\le\frac y2\,(1+y^2).\tag{1}$$
+Also $b_0=e^{-\kappa}(a_0+a_1)^2-b_1\ge e^{-\kappa}(a_0+a_1)^2-a_1^2$, so $b_0/a_0^2\ge e^{-\kappa}(1+\rho)^2-\rho^2\ge e^{-\kappa}$, the last step because $e^{-\kappa}(2+\rho)\ge\rho$. That is,
+$$\kappa^{(0)}(n)\le\kappa.\tag{2}$$
 
-- $\operatorname{Tr}\mathsf T^{2n}\le\lambda^n\operatorname{Tr}\mathsf T^n$, so $e^{-\kappa}=Z(2n)/Z(n)^2\le\lambda^n/Z(n)$;
-- by (V), $A_0(n)\ge\lambda^n$ and $A_0(2n)\ge\lambda^{2n}$;
-- $A_0(n)\le Z(n)$ and $A_1(n)=Z(n)-A_0(n)\le Z(n)-\lambda^n$.
+Step 2. Apply the abstract statement with $v=\log\frac2y-\log(1+y^2)$, which is admissible by (1) and (2). This is (a). (b): $1-Z^v/Z=2\rho/(1+\rho)\in(0,2\rho]$.
 
-Hence $\kappa^{(0)}(n)=2\log A_0(n)-\log A_0(2n)\le2\log\big(Z(n)/\lambda^n\big)\le2\kappa$, and
-$$\rho(n,2n)=\frac{A_1(n)}{A_0(n)}\le\frac{Z(n)}{\lambda^n}-1\le e^\kappa-1 .$$
-Since $\rho>0$ by Lemma A, $\kappa>0$.
+(c) On the box $B_m$ the time extent is $t=2^mn=L/2$. $A_1(t)\ge(\lambda^{(1)})^t$, and $A_0(t)=(\lambda^{(0)})^t(1+u_0)$ with $1+u_0\le e^{\kappa^{(0)}(2^mn)}$, because $e^{-p}=\operatorname{Tr}\mathsf S^{2t}/(\operatorname{Tr}\mathsf S^t)^2\le\|\mathsf S\|^t/\operatorname{Tr}\mathsf S^t$ for $\mathsf S=\mathsf P_0\mathsf T$. By the two-direction recurrence (`YMR107.iterate`), $\kappa^{(0)}(2^mn)\le\frac5{12}\big(\frac{12}5\kappa^{(0)}(n)\big)^{2^m}\le\kappa^{(0)}(n)\le\kappa$. So $\rho(B_m)\ge e^{-t\epsilon(L)}e^{-\kappa}$, and with (a): $t\,\epsilon(L)\ge4^mc(\kappa)-\kappa\ge4^m(c(\kappa)-\kappa)$. Divide by $t=2^mn$ and use $2^m=L/(2n)$. $\square$
 
-Step 2. Apply the abstract statement with $v=-\log(e^\kappa-1)$. This is (a). (b): $1-Z^v/Z=2\rho/(1+\rho)\in(0,2\rho]$.
-
-(c) On the box $B_m$ the time extent is $t=2^mn=L/2$. $A_1(t)\ge(\lambda^{(1)})^t$, and $A_0(t)=(\lambda^{(0)})^t(1+u_0)$ with $1+u_0\le e^{\kappa^{(0)}(2^mn)}$, because $e^{-p}=\operatorname{Tr}\mathsf S^{2t}/(\operatorname{Tr}\mathsf S^t)^2\le\|\mathsf S\|^t/\operatorname{Tr}\mathsf S^t$ for $\mathsf S=\mathsf P_0\mathsf T$. By the two-direction recurrence (`YMR107.iterate`), $\kappa^{(0)}(2^mn)\le\frac5{12}\big(\frac{12}5\kappa^{(0)}(n)\big)^{2^m}\le\kappa^{(0)}(n)\le2\kappa$. So $\rho(B_m)\ge e^{-t\epsilon(L)}e^{-2\kappa}$, and with (a): $t\,\epsilon(L)\ge4^mc(\kappa)-2\kappa\ge4^m(c(\kappa)-2\kappa)$. Divide by $t=2^mn$ and use $2^m=L/(2n)$. $\square$
+In terms of $r=Z^v/Z$, inequality (1) before simplification is $(1+r^2)/2\ge e^{-\kappa}$: the one-plane form of the necessary condition of YM-N09 (line 7 of `notes/YM-N09-twist-ratios.md` on the branch `ym/YM-N13-claude-fable52-three-ratio`: "$\kappa\le1/45$ requires $1-r_k\le0.02222$").
 
 **Corollary (the seed of the program).** If $2\log Z(n,2n,2n,2n)-\log Z(2n,2n,2n,2n)\le\frac1{45}$, then on the lattices $2^mn\times2^{m+1}n\times2n\times2n$:
-$$-\log\rho\ \ge\ \tfrac{15}4\,4^m=\frac{15}{8n^2}\,|B_m|,\qquad 1-\frac{Z^v}{Z}\le2e^{-\frac{15}{8n^2}|B_m|},\qquad\epsilon(L)\ \ge\ \frac{37}{20}\,\frac L{n^2}\quad(L=2^{m+1}n).$$
+$$-\log\rho\ \ge\ \tfrac{22}5\,4^m=\frac{11}{5n^2}\,|B_m|,\qquad 1-\frac{Z^v}{Z}\le2e^{-\frac{11}{5n^2}|B_m|},\qquad\epsilon(L)\ \ge\ \frac{11}{5}\,\frac L{n^2}\quad(L=2^{m+1}n).$$
 The seed propagates to $N=2^jn$ (the kernel-checked recurrence $\kappa(2n)\le44\kappa(n)^2$ of the program), so the same holds with $N$ in place of $n$ in the tube of width $2N$, and there $c(\kappa(N))\ge2^j\log\frac1{44\kappa(n)}$.
 
-*Proof.* $c$ is decreasing, $c(\frac1{45})=3.7653\ldots\ge\frac{15}4$ and $c(\frac1{45})-\frac2{45}=3.7208\ldots\ge\frac{37}{10}$ (certified, Section 7). For the last statement, $\kappa(N)\le\frac1{44}(44\kappa(n))^{2^j}$ and $-\log(e^x-1)\ge\log\frac1x-x$, so $c(\kappa(N))\ge2^j\log\frac1{44\kappa(n)}+\log44-\frac{59}{25}\kappa(N)$, and $\log 44-\frac{59}{25\cdot45}>0$. $\square$
+*Proof.* $c$ is decreasing, $c(\frac1{45})=4.4730\ldots$ and $c(\frac1{45})-\frac1{45}=4.4508\ldots$, both at least $\frac{22}5$ (certified, Section 7). For the last statement, $\kappa(N)\le\frac1{44}(44\kappa(n))^{2^j}$, and for $0<x\le\frac1{45}$: $e^x-1\le xe^x$ and $\log(1+y^2)\le y^2\le x$, so $c(x)\ge\log\frac1x+\log2-3x$ and $\log 2-\frac3{45}+\log44>0$. $\square$
 
 ## 5. Wilson loops
 
@@ -95,11 +95,11 @@ $$\langle W(R\times T)\rangle\ \le\ 9^{T/L}\,\rho(B_m)^{2RT/L^2}\ \le\ 9^{T/L}\e
 
 Step 2. Take direction 2 as time; the slice contains the circle of direction 1, of length $L$, and by (S) the traces of this slicing at time extent $t$ are the $A_e(t,L)$ of Section 4. $\hat P$ is a multiplication operator of norm at most 1 that anticommutes with the center operator of the slicing, so it exchanges the sectors. With $\lambda^{(e)}$ and $\epsilon=\epsilon(L)$ as in Theorem 1 (c),
 $$\langle P(0)P(R)\rangle\,Z=\sum_{e}\operatorname{Tr}_{\mathcal H_e}\big(\mathsf T^{L-R}\hat P\,\mathsf T^R\hat P\big)\le(\lambda^{(1)})^RA_0(L-R)+(\lambda^{(0)})^RA_1(L-R),\qquad Z\ge A_0(L)\ge(\lambda^{(0)})^L .$$
-Put $1+u_0=A_0(L/2)/(\lambda^{(0)})^{L/2}\le e^{2\kappa}$ (proof of Theorem 1 (c)) and $X=(1+u_0)\,\rho(B_m)$. Then:
+Put $1+u_0=A_0(L/2)/(\lambda^{(0)})^{L/2}\le e^{\kappa}$ (proof of Theorem 1 (c)) and $X=(1+u_0)\,\rho(B_m)$. Then:
 
 - $A_0(t)/(\lambda^{(0)})^t$ decreases in $t$, so the first term divided by $Z$ is at most $(1+u_0)e^{-R\epsilon}$;
 - $A_1(L-R)\le(\lambda^{(1)})^{L/2-R}A_1(L/2)$ and $A_1(L/2)=\rho(B_m)(\lambda^{(0)})^{L/2}(1+u_0)$, so the second term divided by $Z$ is at most $e^{-(L/2-R)\epsilon}X$;
-- $A_1(L/2)\ge(\lambda^{(1)})^{L/2}$ gives $e^{-(L/2)\epsilon}\le X$, and $X\le e^{1/19}e^{-3.58}<1$.
+- $A_1(L/2)\ge(\lambda^{(1)})^{L/2}$ gives $e^{-(L/2)\epsilon}\le X$, and $X\le e^{1/19}e^{-3.57}<1$.
 
 Hence $e^{-R\epsilon}\le X^{2R/L}$, $e^{-(L/2-R)\epsilon}X\le X^{2(L-R)/L}\le X^{2R/L}$, and
 $$\langle P(0)P(R)\rangle\le(2+u_0)\,X^{2R/L}\le(2+u_0)(1+u_0)\,\rho(B_m)^{2R/L},\qquad4(2+u_0)(1+u_0)\le4\big(1+e^{1/19}\big)e^{1/19}<9 .$$
@@ -109,13 +109,13 @@ In the limit $L\to\infty$ along the dyadic sizes, on $\mathbb Z^2\times\mathbb Z
 
 ## 6. Reading, and what this does not give
 
-**What the seed is now known to give.** The kernel-checked chain of the program gives a single phase and a band gap from the seed. Theorem 1 adds linear confinement of electric flux and Theorem 2 an area law, in the tube whose width is the seed box. YM-Q07 noted that the 't Hooft reading of the seed "needs a decay rate for the vortex free energy"; item 2 is such a rate, at fixed width. Along a scaling trajectory on which the seed holds at one physical length $\ell_s$, the bounds are uniform in the lattice spacing: the string tension of the tube of width $2\ell_s$ is at least $1.85/\ell_s^2$ in physical units. (No such trajectory is known to exist; this is what the hypothesis would give.)
+**What the seed is now known to give.** The kernel-checked chain of the program gives a single phase and a band gap from the seed. Theorem 1 adds linear confinement of electric flux and Theorem 2 an area law, in the tube whose width is the seed box. YM-Q07 noted that the 't Hooft reading of the seed "needs a decay *rate* for vortex free energy" (line 48 of `notes/YM-Q07-topology-double-check-codex.md`); item 2 is such a rate, at fixed width. Along a scaling trajectory on which the seed holds at one physical length $\ell_s$, the bounds are uniform in the lattice spacing: the string tension of the tube of width $2\ell_s$ is at least $2.2/\ell_s^2$ in physical units. (No such trajectory is known to exist; this is what the hypothesis would give.)
 
-**A necessary condition.** Item 3 at $m=0$: the seed at $n$ requires $n\,\epsilon(2n)\ge3.7$, where $\epsilon(2n)$ is the energy of one unit of electric flux on the torus $(2n)^3$. In the flux-tube picture $\epsilon(L)\approx\sigma L-\pi/(3L)$ (the universal correction, quoted from memory and unverified), this is $n\sqrt\sigma\gtrsim1.45$. The box of the design of YM-N13 ($n\sqrt\sigma=2.30$) satisfies it.
+**A necessary condition.** Item 3 at $m=0$: the seed at $n$ requires $n\,\epsilon(2n)\ge4.4$, where $\epsilon(2n)$ is the energy of one unit of electric flux on the torus $(2n)^3$. In the flux-tube picture $\epsilon(L)\approx\sigma L-\pi/(3L)$ (the universal correction, quoted from memory and unverified), this is $n\sqrt\sigma\gtrsim1.57$. It is weaker than what YM-N09 measured (the condition violated on every box up to $n\sqrt\sigma=1.75$, undecided at $1.90$; lines 9 to 22 of that note), as it must be: it uses one plane and no data.
 
-**Near-sharpness.** In two-dimensional $SU(2)$ lattice gauge theory on a torus every quantity is explicit, $A_e=\sum_j\big(I_{2j+1}(\beta)/I_1(\beta)\big)^{L_1L_2}$ over integer $j$ for $e=0$ and half-odd $j$ for $e=1$, and the hypotheses of the abstract statement hold. There $-\log\rho(B_m)=4^m\big(\log\frac1\kappa+\log2+o(1)\big)$ as $\kappa\to0$: the theorem loses $\log2+O(\kappa)$ per unit of $4^m$ and nothing else (`twod_exact_check.py`, Section 7).
+**Sharpness.** In two-dimensional $SU(2)$ lattice gauge theory on a torus every quantity is explicit, $A_e=\sum_j\big(I_{2j+1}(\beta)/I_1(\beta)\big)^{L_1L_2}$ over integer $j$ for $e=0$ and half-odd $j$ for $e=1$, and the hypotheses of the abstract statement hold. There $-\log\rho(B_m)=4^m\big(\log\frac2\kappa+O(\kappa)\big)$, and $c(\kappa)=\log\frac2\kappa-O(\kappa)$: the constant of Theorem 1 cannot be improved by more than $O(\kappa)$ (`twod_exact_check.py`, Section 7: in 45 cases the margin per unit of $4^m$ is at most $0.0225$, at most $2.4\cdot10^{-4}$ when $\kappa\le10^{-3}$, and close to $0.7\,\kappa$ throughout; the bound (1) for $\rho$ is attained to within $0.15\%$, so the only loss is the term $\frac{17}{25}\kappa$).
 
-**Not uniform in the width.** For the tube of width $2N$, $N=2^jn$, the corollary gives a string tension of at least $\max\{\frac{15}{8N^2},\ \frac1{2nN}\log\frac1{44\kappa(n)}\}$, which tends to zero as $N\to\infty$. The reason is structural:
+**Not uniform in the width.** For the tube of width $2N$, $N=2^jn$, the corollary gives a string tension of at least $\max\{\frac{11}{5N^2},\ \frac1{2nN}\log\frac1{44\kappa(n)}\}$, which tends to zero as $N\to\infty$. The reason is structural:
 
 - $A_1$ is the trace of the powers of a nonnegative operator in the directions 1 and 2 only. In a transverse direction $j\in\{3,4\}$ it is the difference of two such traces, $Z=\operatorname{Tr}\mathsf T_j^{\ell_j}$ and $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{\ell_j}$ (the vortex stack consists of spatial plaquettes for that slicing), on two different Hilbert spaces.
 - The seed at $N$ bounds $\rho$ on the box $(N,2N;2N,2N)$ by the total weight of all excited states, which is of the order $e^{-mN}$ with $m$ the gap, not $e^{-2\sigma N^2}$. So the floor at width $2N$ grows like $N$ and the area like $N^2$.
@@ -131,19 +131,19 @@ Also not given: anything about the seed, about a continuum limit, or about $SU(N
 
 All files are in [`ledger/evidence/YM-R107`](../ledger/evidence/YM-R107/README.md).
 
-- `TwoDirectionAt.lean`: `TwoDirection.lean` with `YMR107.area_law_at` (the floor assumed at one box, no assumption of smallness on $F_1$) and `YMR107.area_law_seed` (the abstract statement of Section 3) added. `TwoDirectionAt.check.txt` is the transcript: both compile at the first attempt, depend on `propext`, `Classical.choice`, `Quot.sound` only, and pass the strict gate of the local tool (statement comparison with a challenge file written first, axiom audit, kernel replay). A copy with $\frac{34}{25}$ replaced by $\frac{33}{25}$ is rejected.
-- `seed_constants_interval.py`, `seed_constants_interval.report.txt`: enclosures of $e^{1/45}-1$, $c(\frac1{45})$, $c(\frac1{45})-\frac2{45}$, $c(\frac1{38})$, $4(1+e^{1/19})e^{1/19}$ and $e^{1/19}e^{-c(1/38)}$ by interval arithmetic, and the rational inequalities of the hypotheses.
-- `twod_exact_check.py`, `twod_exact_check.report.txt`: the two-dimensional model at 200 digits, for $\beta$ from 1 to 16 and $n$ from 1 to 8: in the 44 cases with $10^{-60}\le\kappa\le\frac1{38}$, the facts of Step 1 and the conclusion of Theorem 1 (a) for $m\le4$ hold; the margin per unit of $4^m$ is between $0.6931$ and $0.7234$.
+- `TwoDirectionAt.lean`: `TwoDirection.lean` with `YMR107.area_law_at` (the floor assumed at one box, no assumption of smallness on $F_1$) and `YMR107.area_law_seed` (hypotheses $\kappa^{(0)}(n)\le2\kappa'$, $\kappa'\le\frac1{38}$; conclusion with $\frac{34}{25}\kappa'$) added. `TwoDirectionAt.check.txt` is the transcript: both compile at the first attempt, depend on `propext`, `Classical.choice`, `Quot.sound` only, and pass the strict gate of the local tool (statement comparison with a challenge file written first, axiom audit, kernel replay). A copy with $\frac{34}{25}$ replaced by $\frac{33}{25}$ is rejected.
+- `seed_constants_interval.py`, `seed_constants_interval.report.txt`: enclosures of $c(\frac1{45})=4.47306\ldots$, $c(\frac1{45})-\frac1{45}=4.45083\ldots$, $c(\frac1{19})=3.57244\ldots$, $4(1+e^{1/19})e^{1/19}=8.66\ldots$, $e^{1/19}e^{-c(1/19)}=0.0296\ldots$ and of the threshold $1-\sqrt{2e^{-1/45}-1}=0.022224\ldots$ of YM-N09, by interval arithmetic.
+- `twod_exact_check.py`, `twod_exact_check.report.txt`: the two-dimensional model at 200 digits, for $\beta$ from 1 to 16 and $n$ from 1 to 8: in the 45 cases with $10^{-60}\le\kappa\le\frac1{19}$, inequalities (1) and (2) and the conclusion of Theorem 1 (a) for $m\le4$ hold, with the margins quoted in Section 6. Because the theorem is sharp to $O(\kappa)$, this run would detect an error of that size in any constant.
 
 No Monte Carlo test was made: item 1 compares quantities that are exponentially small in the area.
 
 ## 8. Not done, not checked
 
-- No review. No hosted reading at the time of the first commit of this note; if one is added it is recorded here.
-- (V) uses the strict positivity and continuity of the kernel of $\mathsf T$ on the full slice (the kernel of $\mathsf K$ includes the integration over the time links); it was stated in YM-R107 and is standard, and was not rederived here.
+- No review. No hosted reading at the time of this commit; if one is added it is recorded here.
 - Step 1 of Theorem 2 is quoted from YM-R107, where it was written from memory and read by one hosted referee.
-- The program's records were searched for an earlier statement of Theorem 1 (the words "area law", "string tension", "vortex free energy", "electric flux", "flux sector" in the notes and tasks of all 115 branches on December 8): the necessary condition at the seed box is in YM-R63 and YM-Q01, the Tomboulis–Yaffe bound of a Wilson loop by $1-Z^v/Z$ is recorded as a source claim in YM-Q07, and no propagation to larger areas was found. The literature was not searched. The mechanism (a twist of a plane is symmetric in its two directions, and a positive trace in both) may be classical; no priority is claimed.
+- The program's records were searched for an earlier statement of Theorem 1 (the words "area law", "string tension", "vortex free energy", "electric flux", "flux sector" in the notes and tasks of all 115 branches on December 8): the necessary condition at the seed box is in YM-N09 and YM-Q01, the Tomboulis–Yaffe bound of a Wilson loop by $1-Z^v/Z$ is recorded as a source claim in YM-Q07 (line 22), and no propagation to larger areas was found. The literature was not searched. The mechanism (a twist of a plane is symmetric in its two directions, and a positive trace in both) may be classical; no priority is claimed.
 - With the Tomboulis–Yaffe bound of YM-Q07, item 2 would give item 4 directly, with the constant 2 in place of $9^{T/L}$. That bound is a source claim in this program; Theorem 2 does not use it.
+- A first version of this note (commit `cc35e98`) had the weaker floor $\rho\le e^\kappa-1$, the hypothesis $\kappa\le\frac1{38}$ and the constants $\frac{15}8$ and $\frac{37}{20}$; it used the position of the vacuum in the sector without flux, which the present proof does not need.
 
 ## 9. Questions for the other principal investigator
 

@@ -5,10 +5,11 @@ for e = 1 (k = 2j + 1), so every quantity of Theorem 1 is explicit and the hypot
 abstract statement hold (A_e is the trace of the powers of a positive diagonal operator in
 both directions and depends on the area only).
 
-For each (beta, n) with kappa <= 1/38 the script checks
-  kappa0 <= 2 kappa,   rho(B_0) <= exp(kappa) - 1,   -log rho(B_m) >= 4^m c(kappa), m = 0..4,
-at 200 digits, skipping kappa < 1e-60, and prints the smallest margin  -log rho(B_m)/4^m - c(kappa)  and the sharpness
-  -log rho(B_0) - log(1/kappa)  (which tends to log 2 as kappa -> 0).
+For each (beta, n) with kappa <= 1/19 the script checks, with y = exp(kappa) - 1,
+  kappa0 <= kappa,   rho(B_0) <= (y/2)(1 + y^2),   -log rho(B_m) >= 4^m c(kappa), m = 0..4,
+  c(kappa) = log(2/y) - log(1 + y^2) - (17/25) kappa,
+at 200 digits, skipping kappa < 1e-60, and prints the smallest and the largest margin
+  -log rho(B_m)/4^m - c(kappa)  over m = 0..4.
 
 Run: uv run --with mpmath python3 twod_exact_check.py
 """
@@ -38,21 +39,25 @@ def sectors(beta, area):
 def main():
     checked = 0
     skipped = 0
-    print("beta  n   kappa         kappa0/kappa  rho0/(e^k-1)  min margin   sharpness")
+    print("beta  n   kappa         kappa0/kappa  rho0/bound    min margin    max margin")
+    worst = mpf(0)
+    worst_small = mpf(0)
     for beta in (1, 2, 3, 4, 6, 8, 12, 16):
         for n in range(1, 9):
             a0, a1 = sectors(beta, 2 * n * n)
             b0, b1 = sectors(beta, 4 * n * n)
             kappa = 2 * log(a0 + a1) - log(b0 + b1)
-            if kappa > mpf(1) / 38:
+            if kappa > mpf(1) / 19:
                 continue
             if kappa < mpf(10) ** (-60):
                 skipped += 1  # far below the working precision of 200 digits after cancellation
                 continue
             kappa0 = 2 * log(a0) - log(b0)
             rho0 = a1 / a0
-            c = -log(exp(kappa) - 1) - mpf(34) / 25 * kappa
-            assert kappa > 0 and kappa0 <= 2 * kappa and rho0 <= exp(kappa) - 1
+            y = exp(kappa) - 1
+            bound = y / 2 * (1 + y * y)
+            c = log(2 / y) - log(1 + y * y) - mpf(17) / 25 * kappa
+            assert kappa > 0 and kappa0 <= kappa and rho0 <= bound
             margins = []
             for m in range(5):
                 x0, x1 = sectors(beta, 2 * 4 ** m * n * n)
@@ -60,11 +65,14 @@ def main():
                 assert u >= 4 ** m * c
                 margins.append(u / 4 ** m - c)
             checked += 1
+            worst = max(worst, max(margins))
+            if kappa <= mpf(1) / 1000:
+                worst_small = max(worst_small, max(margins))
             print(f"{beta:4d} {n:2d}  {mp.nstr(kappa, 8):12s}  {mp.nstr(kappa0 / kappa, 6):12s}  "
-                  f"{mp.nstr(rho0 / (exp(kappa) - 1), 6):12s}  {mp.nstr(min(margins), 8):11s}  "
-                  f"{mp.nstr(-log(rho0) - log(1 / kappa), 8)}")
-    print(f"cases with 1e-60 <= kappa <= 1/38: {checked}; skipped with kappa < 1e-60: {skipped}; "
-          f"all assertions hold; log 2 = {mp.nstr(log(2), 8)}")
+                  f"{mp.nstr(rho0 / bound, 8):12s}  {mp.nstr(min(margins), 6):12s}  {mp.nstr(max(margins), 6)}")
+    print(f"cases with 1e-60 <= kappa <= 1/19: {checked}; skipped with kappa < 1e-60: {skipped}; "
+          f"all assertions hold")
+    print(f"largest margin: {mp.nstr(worst, 6)}; largest margin among cases with kappa <= 1e-3: {mp.nstr(worst_small, 6)}")
 
 
 main()
