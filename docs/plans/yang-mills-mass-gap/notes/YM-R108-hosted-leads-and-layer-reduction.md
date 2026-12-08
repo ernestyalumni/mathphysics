@@ -31,7 +31,7 @@ Answers were obtained from GPT-6.2, Grok 4.7, Kimi K3.1 Pro and Gemini 4 Neon (f
 
 **Exact test on the smallest frustrated system** (`ledger/evidence/YM-R108/cycle_diamagnetic.py`). Four spins on a cycle, external field of holonomy $h$ with $a_0(h)=\cos\theta$. With $f=\sum_jc_j\chi_j$, $c_j=2d_jI_{d_j}(\beta)/\beta$, $d_j=2j+1$:
 $$Z(h)=\sum_j\frac{c_j^4}{d_j^3}\chi_j(h),\qquad C(h)=\big\langle a_0(V_1PV_3^{-1})\big\rangle_h=\frac1{Z(h)}\sum_k\frac{b_kc_k^2}{d_k^2}\chi_k(h),\quad b_k=\tfrac12\Big(\frac{c_{k-1/2}^2}{d_{k-1/2}}+\frac{c_{k+1/2}^2}{d_{k+1/2}}\Big),$$
-where $P$ is the transport along either path between opposite sites. The inequality $|C(h)|\le C(1)$ holds at all 16,000 points of the scan $\beta\in(0,40]$, $\theta\in(0,\pi]$ (40 digits). The ratio $|C(h)|/C(1)$ decreases monotonically in $\theta$ on the scan and vanishes at $h=-1$. $Z(h)\le Z(1)$ holds trivially.
+where $P$ is the transport along either path between opposite sites. The inequality $|C(h)|\le C(1)$ holds at all 16,000 points of the scan $\beta\in(0,40]$, $\theta\in(0,\pi]$ (40 digits; output in `cycle_diamagnetic.report.txt`). On a grid of twelve couplings and one hundred angles the ratio $|C(h)|/C(1)$ decreases in $\theta$ at every step (`monotone_check.py`), and it vanishes at $h=-1$. $Z(h)\le Z(1)$ holds trivially.
 
 So the smallest case does not kill the lead. It is far from the statement needed (a two-dimensional lattice, a rough external field, decay at all $\beta$), and the proof of the two-dimensional theorem uses a ferromagnetic structure that an external field destroys.
 

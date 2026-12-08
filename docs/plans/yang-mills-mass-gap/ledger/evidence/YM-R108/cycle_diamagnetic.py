@@ -33,28 +33,29 @@ def ZN(beta, theta, dmax=400):
         N += b * c[d] ** 2 * chi(d, theta) / mp.mpf(d) ** 2
     return Z, N
 
-print("%6s %8s %14s %14s %12s %10s" % ("beta", "theta/pi", "Z(h)/Z(1)", "C(h)", "C(1)", "|C(h)|<=C(1)"))
-worst = None
-for beta in (0.5, 1, 2, 4, 8, 16, 32, 64):
-    Z1, N1 = ZN(beta, 0)
-    C1 = N1 / Z1
-    for frac in (0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 1.0):
-        th = mp.pi * frac
-        Z, N = ZN(beta, th)
-        C = N / Z
-        ok = abs(C) <= C1
-        if worst is None or abs(C) / C1 > worst[0]:
-            worst = (abs(C) / C1, beta, frac)
-        if frac in (0.25, 0.5, 0.9, 0.99, 1.0):
-            print("%6g %8.2f %14s %14s %12s %10s" % (beta, frac, mp.nstr(Z / Z1, 6), mp.nstr(C, 8), mp.nstr(C1, 8), ok))
-print("largest |C(h)|/C(1) on the grid: %s at beta=%g theta/pi=%g" % (mp.nstr(worst[0], 8), worst[1], worst[2]))
-# fine scan for violations
-viol = []
-for beta in [0.25 * k for k in range(1, 161)]:
-    Z1, N1 = ZN(beta, 0, 200); C1 = N1 / Z1
-    for i in range(1, 101):
-        th = mp.pi * i / 100
-        Z, N = ZN(beta, th, 200)
-        if Z <= 0: viol.append(("Z<=0", beta, i / 100)); continue
-        if abs(N / Z) > C1 * (1 + mp.mpf(10) ** (-20)): viol.append((mp.nstr(abs(N / Z) / C1, 8), beta, i / 100))
-print("violations on the fine scan (beta in (0,40], theta in (0,pi]):", len(viol), viol[:10])
+if __name__ == "__main__":
+    print("%6s %8s %14s %14s %12s %10s" % ("beta", "theta/pi", "Z(h)/Z(1)", "C(h)", "C(1)", "|C(h)|<=C(1)"))
+    worst = None
+    for beta in (0.5, 1, 2, 4, 8, 16, 32, 64):
+        Z1, N1 = ZN(beta, 0)
+        C1 = N1 / Z1
+        for frac in (0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 1.0):
+            th = mp.pi * frac
+            Z, N = ZN(beta, th)
+            C = N / Z
+            ok = abs(C) <= C1
+            if worst is None or abs(C) / C1 > worst[0]:
+                worst = (abs(C) / C1, beta, frac)
+            if frac in (0.25, 0.5, 0.9, 0.99, 1.0):
+                print("%6g %8.2f %14s %14s %12s %10s" % (beta, frac, mp.nstr(Z / Z1, 6), mp.nstr(C, 8), mp.nstr(C1, 8), ok))
+    print("largest |C(h)|/C(1) on the grid: %s at beta=%g theta/pi=%g" % (mp.nstr(worst[0], 8), worst[1], worst[2]))
+    # fine scan for violations
+    viol = []
+    for beta in [0.25 * k for k in range(1, 161)]:
+        Z1, N1 = ZN(beta, 0, 200); C1 = N1 / Z1
+        for i in range(1, 101):
+            th = mp.pi * i / 100
+            Z, N = ZN(beta, th, 200)
+            if Z <= 0: viol.append(("Z<=0", beta, i / 100)); continue
+            if abs(N / Z) > C1 * (1 + mp.mpf(10) ** (-20)): viol.append((mp.nstr(abs(N / Z) / C1, 8), beta, i / 100))
+    print("violations on the fine scan (beta in (0,40], theta in (0,pi]):", len(viol), viol[:10])
