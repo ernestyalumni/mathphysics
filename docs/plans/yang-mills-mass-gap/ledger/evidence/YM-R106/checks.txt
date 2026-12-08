@@ -1,0 +1,5 @@
+rare positive-weight phase: first forward ratio above 3/5 at n = 59
+continuum characters n=10: n³ D_n = 4.6096482
+continuum characters n=100: n³ D_n = 7.5393033
+continuum characters n=1000: n³ D_n = 7.9521993
+every tested open neighborhood of 3/4 has weight; its singleton has none
