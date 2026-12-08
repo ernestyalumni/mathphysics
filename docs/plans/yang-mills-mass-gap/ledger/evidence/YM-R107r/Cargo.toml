@@ -1,0 +1,16 @@
+[package]
+name = "r107r-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+num-bigint = "=0.4.6"
+
+[[bin]]
+name = "gaussian"
+path = "gaussian.rs"
+
+[[bin]]
+name = "reduce"
+path = "reduce.rs"
