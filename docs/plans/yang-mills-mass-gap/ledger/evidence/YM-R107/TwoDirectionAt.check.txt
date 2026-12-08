@@ -1,0 +1,237 @@
+YM-R107b / TwoDirectionAt.lean: kernel-check transcript
+======================================================
+
+Checked file : TwoDirectionAt.lean (this directory)
+SHA-256      : 5d012cf6d92e0e6e51edb2ab880fcfffa75f77d1a0ae743f90a505fe43b9fdf4
+Run          : 2026-12-08, about 15:07 UTC, Apple Silicon Mac, Docker Desktop, linux/arm64 container
+Tooling      : the offline container of the `lean-proof` tool (no network inside the container,
+               source directory mounted read-only). Lean was never run on the host.
+By           : the session `claude-fable52-mq7x` itself (the transcript TwoDirection.check.txt
+               of the first file was made by a subagent of that session).
+
+WHAT THE FILE IS
+----------------
+TwoDirection.lean (SHA-256 fc5ec88e24880cf2b7e8c8084ce9f82230819428396df6e430be07417468669b), unchanged except for the first lines of its header
+comment, with two theorems added at the end of the namespace and two `#print axioms` lines:
+
+  YMR107.area_law_at    the area-law lower bound with the floor `v` assumed at the single box
+                        (2^k n, 2^(k+1) n), and with no smallness assumption on F1;
+  YMR107.area_law_seed  its case k = 0 in the form used for the periodic theory:
+                        kappa F0 n <= 2 kappa, kappa <= 1/38, floor v at the box (n, 2n);
+                        conclusion 4^m (v - (34/25) kappa) <= F0 - F1 at (2^m n, 2^(m+1) n).
+
+RESULT
+------
+* Exit status 0, no errors. The two new theorems and the three old ones each depend only on
+  [propext, Classical.choice, Quot.sound].
+* The only warnings are the two unused-variable warnings of the old theorem `area_law`
+  (explained in TwoDirection.check.txt).
+* Strict gate (independent statement comparison, axiom audit and kernel replay) for the two new
+  theorems: model_proof_status = "checked", exit status 0.
+* Both proofs compiled at the first attempt; the statements were fixed before that and were not
+  changed. The challenge and the solution were generated from the same statement text.
+
+TOOLCHAIN
+---------
+Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc), mathlib commit
+56a005855ea17e0b0958f73ec801ae140b0a1679, image
+sha256:afe4501f07b1b75084abc50a56b1cae287672e0e6a337d8dd28a1427af5217dc
+(tag claw-work/lean-agent:lean4.35.0-mathlib).
+
+COMMANDS
+--------
+<work> is a private scratch directory outside every Git tree that holds TwoDirectionAt.lean,
+Challenge.lean (appendix A) and manifest.json (appendix B). Docker Desktop was started for the
+run and stopped afterwards.
+
+    claw-lean doctor
+    claw-lean-container --input-dir <work> check Challenge.lean
+    claw-lean-container --input-dir <work> check TwoDirectionAt.lean
+    claw-lean check --manifest <work>/manifest.json --output <new report directory>
+
+COMPILER OUTPUT (solution phase of the strict gate; the raw check printed the same lines)
+---------------------------------------------------------------------------------------
+    Solution.lean:229:31: warning: Variable name `hk1` is not explicitly referenced.
+    
+    Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      [apply] _hk1
+    
+    Note: This linter can be disabled with `set_option linter.unusedVariables false`
+    Solution.lean:230:37: warning: Variable name `hq1` is not explicitly referenced.
+    
+    Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      [apply] _hq1
+    
+    Note: This linter can be disabled with `set_option linter.unusedVariables false`
+    'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.area_law_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.area_law_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STRICT GATE
+-----------
+report.json, without the copy of the manifest:
+
+    {
+      "schema_version": 1,
+      "model_proof_status": "checked",
+      "source_correspondence_status": "unproved",
+      "source_mapping_status": "caller_supplied_not_validated",
+      "specification_review_status": "not_attested",
+      "trust_boundary": "Immutable selected image, pinned upstream imports/exporter/comparator/kernel, local Docker daemon and host OS; independent challenge meaning is not established by this tool",
+      "image_id": "sha256:afe4501f07b1b75084abc50a56b1cae287672e0e6a337d8dd28a1427af5217dc",
+      "image_pins": {
+        "lean_archive_sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+        "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "lean_version": "4.35.0",
+        "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "mathlib_manifest_sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147",
+        "platform": "linux/arm64",
+        "schema_version": 1,
+        "ubuntu": "ubuntu@sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9"
+      },
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_audit": "pinned_primitive_guard_and_upstream_comparator_accepted_under_listed_axioms",
+      "source_hashes": {
+        "challenge_sha256": "f3025de3e8e88277443d2a7609650acad01554dcf0801996566c7871fe685013",
+        "solution_sha256": "5d012cf6d92e0e6e51edb2ab880fcfffa75f77d1a0ae743f90a505fe43b9fdf4"
+      },
+      "limits": {
+        "image": "claw-work/lean-agent:lean4.35.0-mathlib",
+        "timeout_ms": 120000,
+        "memory_mib": 4096,
+        "cpus": 2,
+        "max_output_bytes": 67108864
+      },
+      "phases": [
+        {
+          "name": "challenge",
+          "status": "success",
+          "exit_code": 0,
+          "wall_ms": 2796,
+          "stdout_bytes": 22673684,
+          "stderr_bytes": 110
+        },
+        {
+          "name": "solution",
+          "status": "success",
+          "exit_code": 0,
+          "wall_ms": 4840,
+          "stdout_bytes": 31369075,
+          "stderr_bytes": 1042
+        },
+        {
+          "name": "judge",
+          "status": "success",
+          "exit_code": 0,
+          "wall_ms": 5331,
+          "stdout_bytes": 208,
+          "stderr_bytes": 112
+        }
+      ],
+      "finding": "Expected model statements accepted by independent comparison, axiom audit and kernel replay. Source correspondence remains unproved"
+    }
+
+judge phase, stdout:
+    Running Lean default kernel on solution
+    Lean default kernel accepts the solution
+    Your solution is okay!
+    Running Lean default kernel on solution
+    Lean default kernel accepts the solution
+    Your solution is okay!
+
+judge phase, stderr:
+    WARNING: Sandbox disabled, this run is not trustworthy.
+    WARNING: Sandbox disabled, this run is not trustworthy.
+
+The judge runs twice (the pinned-primitive guard, then the comparison of the challenge with the
+solution). Its "Sandbox disabled" line is expected with this toolkit and is a statement about
+isolation, not about the proof; see TwoDirection.check.txt.
+
+CONTROL
+-------
+A copy of the file in which the constant 34/25 of `area_law_seed` is replaced by 33/25, in the
+statement and in the one line of the proof that uses it, is rejected:
+
+    Control.lean:314:79: error: unsolved goals
+    'YMR107.area_law_seed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+This shows that the checker does not accept that proof for a different constant. It does not
+show that 34/25 is the best constant.
+
+WHAT IS ESTABLISHED
+-------------------
+The two statements, exactly as written, follow from the hypotheses packaged in `TwoDir`.
+Not established: that a lattice model satisfies `TwoDir`, that `kappa F0 n <= 2 kappa` or the
+floor hold for it (these are paper arguments of the note YM-R107b), or that the statements are
+the right ones for the physics. specification_review_status = "not_attested".
+
+APPENDIX A: Challenge.lean (SHA-256 f3025de3e8e88277443d2a7609650acad01554dcf0801996566c7871fe685013)
+---------------------------------------------------------------------------------------------
+    import Mathlib.Basic.Real.Basic
+    import Mathlib.Tactic
+    
+    set_option autoImplicit false
+    
+    namespace YMR107
+    
+    /-- Cost of doubling the first / second side. -/
+    def p1 (F : ℕ → ℕ → ℝ) (x y : ℕ) : ℝ := 2 * F x y - F (2 * x) y
+    def p2 (F : ℕ → ℕ → ℝ) (x y : ℕ) : ℝ := 2 * F x y - F x (2 * y)
+    
+    /-- Hypotheses, required only on positive side lengths. -/
+    structure TwoDir (F : ℕ → ℕ → ℝ) : Prop where
+      symm : ∀ x y, 0 < x → 0 < y → F x y = F y x
+      nonneg1 : ∀ x y, 0 < x → 0 < y → 0 ≤ p1 F x y
+      nonneg2 : ∀ x y, 0 < x → 0 < y → 0 ≤ p2 F x y
+      doubling1 : ∀ x y, 0 < x → 0 < y → p1 F x y ≤ 1/9 → p1 F (2 * x) y ≤ (29/50) * (p1 F x y)^2
+      doubling2 : ∀ x y, 0 < x → 0 < y → p2 F x y ≤ 1/9 → p2 F x (2 * y) ≤ (29/50) * (p2 F x y)^2
+    
+    def kappa (F : ℕ → ℕ → ℝ) (n : ℕ) : ℝ := p1 F n (2 * n)
+    
+    /-- Area-law lower bound with the floor `v` assumed at the single box `(2^k n, 2^(k+1) n)`, and with
+    no smallness assumption on `F1`. -/
+    theorem area_law_at (F0 F1 : ℕ → ℕ → ℝ) (h0 : TwoDir F0) (h1 : TwoDir F1) (n : ℕ) (hn : 0 < n) (q v : ℝ)
+        (hk0 : kappa F0 n ≤ 1/19)
+        (hq0 : (12/5) * kappa F0 n ≤ q) (hq : q ≤ 12/95)
+        (k m : ℕ) (hkm : k ≤ m)
+        (hv : v ≤ F0 (2^k * n) (2^(k+1) * n) - F1 (2^k * n) (2^(k+1) * n)) :
+        4^(m-k) * (v - (17/60) * q^(2^k)) ≤ F0 (2^m * n) (2^(m+1) * n) - F1 (2^m * n) (2^(m+1) * n) := by
+      sorry
+    
+    /-- The form used for the periodic theory: `kappa F0 n ≤ 2 κ` with `κ ≤ 1/38`, and a floor `v` at
+    the box `(n, 2n)`. -/
+    theorem area_law_seed (F0 F1 : ℕ → ℕ → ℝ) (h0 : TwoDir F0) (h1 : TwoDir F1) (n : ℕ) (hn : 0 < n) (κ v : ℝ)
+        (hκ : κ ≤ 1/38) (hk0 : kappa F0 n ≤ 2 * κ)
+        (hv : v ≤ F0 n (2 * n) - F1 n (2 * n)) (m : ℕ) :
+        4^m * (v - (34/25) * κ) ≤ F0 (2^m * n) (2^(m+1) * n) - F1 (2^m * n) (2^(m+1) * n) := by
+      sorry
+    
+    end YMR107
+
+APPENDIX B: manifest.json (SHA-256 1c513b603634d3fb1d37d96f3e0deb348b11dd6aeb00de01ad97ebc013c0ff48)
+---------------------------------------------------------------------------------------------
+    {
+      "schema_version": 1,
+      "challenge": "Challenge.lean",
+      "solution": "TwoDirectionAt.lean",
+      "theorems": [
+        "YMR107.area_law_at",
+        "YMR107.area_law_seed"
+      ],
+      "intended_properties": [
+        "area_law_at: if TwoDir F0, TwoDir F1, 0 < n, kappa F0 n <= 1/19, (12/5) kappa F0 n <= q <= 12/95 and v <= F0 - F1 at the single box (2^k n, 2^(k+1) n), then 4^(m-k) (v - (17/60) q^(2^k)) <= F0 - F1 at the box (2^m n, 2^(m+1) n) for every m >= k. No smallness assumption on F1.",
+        "area_law_seed: if TwoDir F0, TwoDir F1, 0 < n, kappa F0 n <= 2 kappa with kappa <= 1/38, and v <= F0 - F1 at the box (n, 2n), then 4^m (v - (34/25) kappa) <= F0 - F1 at the box (2^m n, 2^(m+1) n) for every m."
+      ],
+      "assumptions": [
+        "Abstract real analysis about arbitrary F : Nat -> Nat -> Real; the TwoDir hypotheses are assumed, never derived from a lattice model",
+        "No physical validity, source correspondence or completeness of the specification is claimed"
+      ],
+      "source_mapping": [],
+      "specification_reviewed": false
+    }

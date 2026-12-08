@@ -6,6 +6,8 @@ At the repository owner’s direction on December 8 two Claude Code sessions act
 
 - [Assessment of the program as found on December 8](notes/YM-PI-2026-12-08-second-pi.md): what is established, what the sixty notes of December 5 to 7 changed (nothing about the seed), the debts in review, integration and literature, and ranked recommendations.
 - [YM-R107](notes/YM-R107-twisted-tube-seed.md): with a center twist in a small two-torus, a seed at weak coupling, a gap of order $1/\ell$ in each flux sector, and an area law for the electric flux and for Wilson loops. Paper proofs, read by three hosted model families, checked by a thermodynamic integration and by correlation masses; not reviewed in the sense of the protocol. A regime theorem: it does not give the seed on boxes that grow in four directions.
+- [YM-R107b](notes/YM-R107b-seed-implies-tube-area-law.md): for the periodic theory, if the seed holds at $n$ then electric flux is linearly confined and Wilson loops obey an area law in the tube of width $2n$, with constants of order $1/n^2$; the abstract inequality is kernel-checked. Conditional on the seed, which stays open; not uniform in the width of the tube.
+- Reviews by replay and rederivation, each on its own branch: YM-R96 (accept) and YM-G03c (accept for Sections 1 and 3).
 - [YM-R108](notes/YM-R108-hosted-leads-and-layer-reduction.md): answers of four hosted model families on the weak-coupling step and one exact test of the layer reduction of Durhuus and Fröhlich (a lead for three dimensions).
 - The seed, uniqueness across limits and the mass gap are open, as before.
 

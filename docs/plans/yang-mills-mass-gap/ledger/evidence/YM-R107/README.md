@@ -1,11 +1,15 @@
-# Evidence for YM-R107
+# Evidence for YM-R107 and YM-R107b
 
-Note: [notes/YM-R107-twisted-tube-seed.md](../../../notes/YM-R107-twisted-tube-seed.md). Everything here was run on the Mac mini (M4 Pro) on December 8, 2026, on the branch that adds `Rust/lattice-gauge/examples/twisted_tube.rs`. Monte Carlo values are exploratory statistics, never bounds.
+Notes: [notes/YM-R107-twisted-tube-seed.md](../../../notes/YM-R107-twisted-tube-seed.md) and [notes/YM-R107b-seed-implies-tube-area-law.md](../../../notes/YM-R107b-seed-implies-tube-area-law.md). Everything here was run on the Mac mini (M4 Pro) on December 8, 2026, on the branch that adds `Rust/lattice-gauge/examples/twisted_tube.rs`. Monte Carlo values are exploratory statistics, never bounds.
 
 ## Files
 
 | File | Content |
 |---|---|
+| `TwoDirection.lean`, `TwoDirection.check.txt` | Lean 4.35.0 proof of the abstract Proposition 4 and Theorem 7 (a), and the transcript of its check (commands, versions, compiler output, axioms, statement comparison) |
+| `TwoDirectionAt.lean`, `TwoDirectionAt.check.txt` | YM-R107b: the same file with `YMR107.area_law_at` (floor at one box, no smallness assumed for the second function) and `YMR107.area_law_seed` added; transcript with the strict gate, the challenge file and the manifest |
+| `seed_constants_interval.py`, `seed_constants_interval.report.txt` | YM-R107b: certified constants ($c(\frac1{45})\ge\frac{15}4$ and the others) |
+| `twod_exact_check.py`, `twod_exact_check.report.txt` | YM-R107b: exact check of Theorem 1 on two-dimensional $SU(2)$ lattice gauge theory, 44 cases at 200 digits |
 | `kappa_gauss.py` | $\kappa_G$ and the lowest frequencies in double precision |
 | `kappa_gauss_interval.py`, `kappa_gauss_interval.report.txt` | enclosures of $\kappa_G$ by interval arithmetic (mpmath `iv`, 60 digits) |
 | `jobs_ti_n2.txt`, `ti_n2.lines.txt`, `ti_reduce.py`, `ti_n2.reduced.txt` | thermodynamic integration on the boxes $(2,4;2,2)$ and $(4,4;2,2)$: job list, raw lines, reducer, result |
@@ -14,7 +18,14 @@ Note: [notes/YM-R107-twisted-tube-seed.md](../../../notes/YM-R107-twisted-tube-s
 
 ## Commands
 
+    # Lean (offline container of the lean-proof tool; Docker must be running)
+    claw-lean-container --input-dir <directory holding a copy of TwoDirection.lean> check TwoDirection.lean
+
+    claw-lean check --manifest <directory>/manifest.json --output <new report directory>   # strict gate; manifest and challenge are in TwoDirectionAt.check.txt
+
     # numbers
+    uv run --with mpmath python3 seed_constants_interval.py
+    uv run --with mpmath python3 twod_exact_check.py
     python3 kappa_gauss.py
     uv run --with mpmath python kappa_gauss_interval.py
 
@@ -26,7 +37,7 @@ Note: [notes/YM-R107-twisted-tube-seed.md](../../../notes/YM-R107-twisted-tube-s
     xargs -P 8 -L 1 $CARGO_TARGET_DIR/release/examples/twisted_tube < jobs_corr.txt  > corr-hot.report.txt
     xargs -P 8 -L 1 $CARGO_TARGET_DIR/release/examples/twisted_tube < jobs_corr2.txt > corr-ordered.report.txt
 
-Each job is one process with one thread; the seed is in the job line, so a rerun reproduces the lines exactly. The integration took 15 minutes on 8 cores, each correlation set under 4 minutes.
+Each job is one process with one thread and the seed is in the job line. A rerun on the same machine reproduces the lines exactly; on another architecture the chains differ in the last digits and then diverge (seen on December 8 when the chains of YM-G03c, made on x86-64 Linux, were rerun on this arm64 machine), so across platforms a rerun is an independent realization. The integration took 15 minutes on 8 cores, each correlation set under 4 minutes.
 
 ## What was read
 

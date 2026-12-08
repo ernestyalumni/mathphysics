@@ -1,0 +1,331 @@
+YM-R107 / TwoDirection.lean: kernel-check transcript
+====================================================
+
+Checked file : TwoDirection.lean (this directory)
+SHA-256      : fc5ec88e24880cf2b7e8c8084ce9f82230819428396df6e430be07417468669b
+Final run    : 2026-12-08T14:50:38Z (UTC), Apple Silicon Mac, Docker Desktop, linux/arm64 container
+Paths        : the local scratch directory is written <work>, its parent <scratch> (replaced
+               by the principal investigator before the commit; nothing else was edited)
+Tooling      : the `lean-proof` skill's offline container (no network inside the container,
+               source directory mounted read-only). Lean was never run on the host.
+
+RESULT
+------
+* The file compiles: exit status 0, no errors.
+* Each of the three main theorems depends only on [propext, Classical.choice, Quot.sound]
+  (section 4). No proof placeholder, no extra assumption, no compiler oracle is involved.
+* Two linter warnings, neither relevant to soundness: the hypotheses `hk1` and `hq1` of
+  `area_law` are part of the requested statement but are not needed by the proof, which
+  discards them in its first line (`clear hk1 hq1`). See note 2.
+* Strict gate (independent statement comparison, axiom audit and kernel replay):
+  model_proof_status = "checked", exit status 0 (section 5).
+
+1. TOOLCHAIN, AS REPORTED BY THE TOOL
+-------------------------------------
+$ claw-lean --version
+    claw-lean-agent 0.1.0
+
+$ claw-lean-container version
+    Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+    Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+
+$ claw-lean-container metadata
+    {
+      "schema_version": 1,
+      "platform": "linux/arm64",
+      "ubuntu": "ubuntu@sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9",
+      "lean_version": "4.35.0",
+      "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "lean_archive_sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+      "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "mathlib_manifest_sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+    }
+
+$ claw-lean doctor
+    {
+      "image_id": "sha256:afe4501f07b1b75084abc50a56b1cae287672e0e6a337d8dd28a1427af5217dc",
+      "model_source_boundary": "Model checks do not prove source correspondence",
+      "network": "Local Docker daemon only; review containers have no network",
+      "pins": {
+        "lean_archive_sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+        "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "lean_version": "4.35.0",
+        "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "mathlib_manifest_sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147",
+        "platform": "linux/arm64",
+        "schema_version": 1,
+        "ubuntu": "ubuntu@sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9"
+      },
+      "schema_version": 1
+    }
+
+So: Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc), mathlib commit
+56a005855ea17e0b0958f73ec801ae140b0a1679, image
+sha256:afe4501f07b1b75084abc50a56b1cae287672e0e6a337d8dd28a1427af5217dc
+(tag claw-work/lean-agent:lean4.35.0-mathlib).
+
+2. COMMANDS
+-----------
+The work directory is a private scratch directory outside every Git tree. It holds
+TwoDirection.lean (byte-identical to the file in this directory, same SHA-256 as above),
+Challenge.lean (appendix B) and manifest.json (appendix A).
+
+    # prerequisite: Docker Desktop was not running, so the first `claw-lean doctor` failed with
+    # "Image is absent/unreadable"; it was started as the skill's SETUP.md prescribes
+    docker desktop start
+    claw-lean doctor
+
+    # toolchain identity
+    claw-lean-container version
+    claw-lean-container metadata
+
+    # raw elaboration of the file (section 3)
+    claw-lean-container --input-dir <work> check TwoDirection.lean
+
+    # strict gate (section 5)
+    claw-lean check --manifest <work>/manifest.json --output <scratch>/ymr107-report-1
+
+Defaults in force: 2 CPUs, 4096 MiB, 120 s per phase. The raw run takes about 2.5 s.
+
+3. FULL COMPILER OUTPUT OF THE FINAL SUCCESSFUL RUN
+---------------------------------------------------
+$ claw-lean-container --input-dir <work> check TwoDirection.lean
+    /input/TwoDirection.lean:226:31: warning: Variable name `hk1` is not explicitly referenced.
+
+    Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      [apply] _hk1
+
+    Note: This linter can be disabled with `set_option linter.unusedVariables false`
+    /input/TwoDirection.lean:227:37: warning: Variable name `hq1` is not explicitly referenced.
+
+    Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      [apply] _hq1
+
+    Note: This linter can be disabled with `set_option linter.unusedVariables false`
+    'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+    [exit status: 0]
+
+4. #print axioms
+----------------
+These are the last three lines of the output above.
+
+    'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+5. STRICT GATE
+--------------
+`claw-lean check` elaborates Challenge.lean and TwoDirection.lean in two separate containers,
+exports the three named theorems with everything they depend on, and a third container compares
+the statements and definitions of the two exports, audits the axioms of the solution and replays
+its declarations with the Lean kernel.
+
+$ claw-lean check --manifest <work>/manifest.json --output <scratch>/ymr107-report-1
+    {
+      "schema_version": 1,
+      "model_proof_status": "checked",
+      "source_correspondence_status": "unproved",
+      "source_mapping_status": "caller_supplied_not_validated",
+      "specification_review_status": "not_attested",
+      "trust_boundary": "Immutable selected image, pinned upstream imports/exporter/comparator/kernel, local Docker daemon and host OS; independent challenge meaning is not established by this tool",
+      "image_id": "sha256:afe4501f07b1b75084abc50a56b1cae287672e0e6a337d8dd28a1427af5217dc",
+      "image_pins": {
+        "lean_archive_sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+        "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "lean_version": "4.35.0",
+        "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "mathlib_manifest_sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147",
+        "platform": "linux/arm64",
+        "schema_version": 1,
+        "ubuntu": "ubuntu@sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9"
+      },
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_audit": "pinned_primitive_guard_and_upstream_comparator_accepted_under_listed_axioms",
+      "manifest": {
+        "schema_version": 1,
+        "challenge": "Challenge.lean",
+        "solution": "TwoDirection.lean",
+        "theorems": [
+          "YMR107.recurrence",
+          "YMR107.iterate",
+          "YMR107.area_law"
+        ],
+        "intended_properties": [
+          "Theorem A (recurrence): if TwoDir F, 0 < n and kappa F n <= 1/19, then kappa F (2n) <= (12/5) (kappa F n)^2",
+          "Theorem B (iterate): under the same hypotheses, kappa F (2^k n) <= (5/12) ((12/5) kappa F n)^(2^k) for every k",
+          "Theorem C (area_law): if TwoDir F0, TwoDir F1, 0 < n, kappa Fe n <= 1/19, (12/5) kappa Fe n <= q <= 12/95 and v <= F0 x y - F1 x y on all positive boxes, then 4^(m-k) (v - (17/60) q^(2^k)) <= F0 (2^m n) (2^(m+1) n) - F1 (2^m n) (2^(m+1) n) for every k <= m"
+        ],
+        "assumptions": [
+          "Abstract real analysis about arbitrary F : Nat -> Nat -> Real; the TwoDir hypotheses are assumed, never derived from a lattice model",
+          "No physical validity, source correspondence or completeness of the specification is claimed"
+        ],
+        "source_mapping": [],
+        "specification_reviewed": false
+      },
+      "source_hashes": {
+        "challenge_sha256": "1060269bb85c1f848bdb05ccc84edf8e0b479df5c6b64c517b35ba3ed07e4700",
+        "solution_sha256": "fc5ec88e24880cf2b7e8c8084ce9f82230819428396df6e430be07417468669b"
+      },
+      "limits": {
+        "image": "claw-work/lean-agent:lean4.35.0-mathlib",
+        "timeout_ms": 120000,
+        "memory_mib": 4096,
+        "cpus": 2,
+        "max_output_bytes": 67108864
+      },
+      "phases": [
+        {
+          "name": "challenge",
+          "status": "success",
+          "exit_code": 0,
+          "wall_ms": 2621,
+          "stdout_bytes": 22673342,
+          "stderr_bytes": 165
+        },
+        {
+          "name": "solution",
+          "status": "success",
+          "exit_code": 0,
+          "wall_ms": 4245,
+          "stdout_bytes": 31118559,
+          "stderr_bytes": 880
+        },
+        {
+          "name": "judge",
+          "status": "success",
+          "exit_code": 0,
+          "wall_ms": 5296,
+          "stdout_bytes": 208,
+          "stderr_bytes": 112
+        }
+      ],
+      "finding": "Expected model statements accepted by independent comparison, axiom audit and kernel replay. Source correspondence remains unproved"
+    }
+    [exit status: 0]
+
+judge phase, stdout:
+    Running Lean default kernel on solution
+    Lean default kernel accepts the solution
+    Your solution is okay!
+    Running Lean default kernel on solution
+    Lean default kernel accepts the solution
+    Your solution is okay!
+
+judge phase, stderr:
+    WARNING: Sandbox disabled, this run is not trustworthy.
+    WARNING: Sandbox disabled, this run is not trustworthy.
+
+The judge prints its verdict twice because it runs twice: first the pinned-primitive guard,
+then the comparison of the challenge with the solution. Its "Sandbox disabled" line is expected
+with this toolkit: the comparator's own nested sandbox is switched off and the judge runs
+instead inside a separate container without network that sees only the two exports (the
+toolkit's docs/SECURITY.md). It is a statement about isolation, not about the proof.
+
+NOTES
+-----
+1. Deviations from the requested statements.
+   (a) `recurrence` and `iterate`: the request listed their binders starting at
+       `(h : TwoDir F)`. With `autoImplicit false` the function has to be bound, so both take
+       `{F : ℕ → ℕ → ℝ}` as an implicit argument. The meaning is unchanged.
+   (b) The definitions (`p1`, `p2`, `TwoDir`, `kappa`) and the statement of `area_law` are
+       character for character those of the request.
+   (c) Imports are `Mathlib.Basic.Real.Basic` and `Mathlib.Tactic` rather than `import Mathlib`
+       (the skill asks for narrow imports; the umbrella import can exceed the container's
+       memory budget). In this mathlib revision the older name `Mathlib.Data.Real.Basic` still
+       works but prints a deprecation warning that names `Mathlib.Basic.Real.Basic`; another
+       mathlib revision may need the older name, or `import Mathlib`.
+
+2. `hk1 : kappa F1 n ≤ 1/19` and `hq1 : (12/5) * kappa F1 n ≤ q` are not needed for `area_law`.
+   The lower bound uses the smallness of `kappa F0` only; for `F1` it uses nothing beyond
+   `nonneg1` and `nonneg2`. The proof begins with `clear hk1 hq1`, so the rest of it provably
+   cannot depend on them. The two linter warnings in section 3 are the compiler saying the
+   same thing; they were left visible on purpose, and the statement was not altered.
+
+3. What is established: the three statements, exactly as written in TwoDirection.lean, follow
+   from the hypotheses packaged in `TwoDir`, in Lean 4.35.0 with the pinned mathlib.
+   What is not: that any lattice model satisfies `TwoDir`, or that these statements are the
+   right ones for the physics. The gate records specification_review_status = "not_attested":
+   whether Challenge.lean says what is intended is a matter for a human reader. It was written
+   from the request, import line of note 1(c) included, before any proof was attempted, and
+   was not changed afterwards.
+
+4. Runs. Challenge.lean was elaborated twice (the second time after the import change), one
+   probe file with `#check` commands only was run to confirm lemma names, and TwoDirection.lean
+   was checked three times: the first draft compiled at once; the second run added
+   `clear hk1 hq1` and one docstring sentence; the third is the unchanged file, rerun to capture
+   section 3. The strict gate was run once, on the same bytes.
+
+APPENDIX A: manifest.json (SHA-256 2ca9c8b66c5d4d392bbf5f36ebecc1cc8b346565644d6f14012767335b5f6189)
+---------------------------------------------------------------------------------------------
+    {
+      "schema_version": 1,
+      "challenge": "Challenge.lean",
+      "solution": "TwoDirection.lean",
+      "theorems": [
+        "YMR107.recurrence",
+        "YMR107.iterate",
+        "YMR107.area_law"
+      ],
+      "intended_properties": [
+        "Theorem A (recurrence): if TwoDir F, 0 < n and kappa F n <= 1/19, then kappa F (2n) <= (12/5) (kappa F n)^2",
+        "Theorem B (iterate): under the same hypotheses, kappa F (2^k n) <= (5/12) ((12/5) kappa F n)^(2^k) for every k",
+        "Theorem C (area_law): if TwoDir F0, TwoDir F1, 0 < n, kappa Fe n <= 1/19, (12/5) kappa Fe n <= q <= 12/95 and v <= F0 x y - F1 x y on all positive boxes, then 4^(m-k) (v - (17/60) q^(2^k)) <= F0 (2^m n) (2^(m+1) n) - F1 (2^m n) (2^(m+1) n) for every k <= m"
+      ],
+      "assumptions": [
+        "Abstract real analysis about arbitrary F : Nat -> Nat -> Real; the TwoDir hypotheses are assumed, never derived from a lattice model",
+        "No physical validity, source correspondence or completeness of the specification is claimed"
+      ],
+      "source_mapping": [],
+      "specification_reviewed": false
+    }
+
+APPENDIX B: Challenge.lean (SHA-256 1060269bb85c1f848bdb05ccc84edf8e0b479df5c6b64c517b35ba3ed07e4700)
+-----------------------------------------------------------------------------------------------
+Statement-only file for the strict gate. The three placeholders below exist in this challenge
+file only; TwoDirection.lean contains none.
+
+    import Mathlib.Basic.Real.Basic
+    import Mathlib.Tactic
+
+    set_option autoImplicit false
+
+    namespace YMR107
+
+    /-- Cost of doubling the first / second side. -/
+    def p1 (F : ℕ → ℕ → ℝ) (x y : ℕ) : ℝ := 2 * F x y - F (2 * x) y
+    def p2 (F : ℕ → ℕ → ℝ) (x y : ℕ) : ℝ := 2 * F x y - F x (2 * y)
+
+    /-- Hypotheses, required only on positive side lengths. -/
+    structure TwoDir (F : ℕ → ℕ → ℝ) : Prop where
+      symm : ∀ x y, 0 < x → 0 < y → F x y = F y x
+      nonneg1 : ∀ x y, 0 < x → 0 < y → 0 ≤ p1 F x y
+      nonneg2 : ∀ x y, 0 < x → 0 < y → 0 ≤ p2 F x y
+      doubling1 : ∀ x y, 0 < x → 0 < y → p1 F x y ≤ 1/9 → p1 F (2 * x) y ≤ (29/50) * (p1 F x y)^2
+      doubling2 : ∀ x y, 0 < x → 0 < y → p2 F x y ≤ 1/9 → p2 F x (2 * y) ≤ (29/50) * (p2 F x y)^2
+
+    def kappa (F : ℕ → ℕ → ℝ) (n : ℕ) : ℝ := p1 F n (2 * n)
+
+    theorem recurrence {F : ℕ → ℕ → ℝ} (h : TwoDir F) (n : ℕ) (hn : 0 < n) (hk : kappa F n ≤ 1/19) :
+        kappa F (2 * n) ≤ (12/5) * (kappa F n)^2 := by
+      sorry
+
+    theorem iterate {F : ℕ → ℕ → ℝ} (h : TwoDir F) (n : ℕ) (hn : 0 < n) (hk : kappa F n ≤ 1/19)
+        (k : ℕ) :
+        kappa F (2^k * n) ≤ (5/12) * ((12/5) * kappa F n)^(2^k) := by
+      sorry
+
+    theorem area_law (F0 F1 : ℕ → ℕ → ℝ) (h0 : TwoDir F0) (h1 : TwoDir F1) (n : ℕ) (hn : 0 < n) (q v : ℝ)
+        (hk0 : kappa F0 n ≤ 1/19) (hk1 : kappa F1 n ≤ 1/19)
+        (hq0 : (12/5) * kappa F0 n ≤ q) (hq1 : (12/5) * kappa F1 n ≤ q) (hq : q ≤ 12/95)
+        (hv : ∀ x y, 0 < x → 0 < y → v ≤ F0 x y - F1 x y)
+        (k m : ℕ) (hkm : k ≤ m) :
+        4^(m-k) * (v - (17/60) * q^(2^k)) ≤ F0 (2^m * n) (2^(m+1) * n) - F1 (2^m * n) (2^(m+1) * n) := by
+      sorry
+
+    end YMR107
