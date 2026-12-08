@@ -42,6 +42,13 @@ A complete recalculation of the β=4 native rule uses, from the same directory,
 
 The 44-bit default and the original native results remain directly reproducible on the YM-R83e submission. Each tile in the precision receipt is a complete conditional sum. The independent integer replay uses the actual output weights rather than a floating-point reconstruction.
 
-## Not done / not checked
+## Registered β=6 and β=5 follow-up
 
-At this checkpoint the registered β=6 degree-46 run has begun and β=5 degree 40 remains scheduled subject to time. Those values are not inferred from partial tiles. Neither this fixed cell nor its scalar interpolation scheme gives a growing-volume gap bound.
+All 24 tiles at β=6 and degree 46 completed. Their summed interval for 32 exp(12) Z_D is [2.047865438, 2.095982974], with relative width below 2.350%, inside the registered 25% target. The single-sheet diagnostic 64 Z₁ is in [1.615023820, 1.615024418]. Both amplitudes decreased from their β=4 values. These two observations concern a single fixed cell. The bounds use the same analytic error enclosure as the β=4 calculation and inherit its review status.
+
+The independent packed-tile replay reproduced the displayed endpoints exactly. From the evidence directory, run
+
+    YM_HAAR_BITS=52 python3 -B ../YM-R83e/tiles.py unpack beta6-tiles.txt cases6 q6
+    python3 -B extrema.py cases6/q6
+
+The time limit stopped the β=5 degree-40 calculation after tiles 0 through 13 of 21. The completed integer tiles and nodes are in `beta5-partial-tiles.txt`. A β=5 full-cell interval remains undetermined.
