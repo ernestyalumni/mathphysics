@@ -2,7 +2,8 @@
 
 **Verdict — accept with corrections.** The weak-coupling conclusions of Theorems 7–10 survive rederivation on the stated dyadic boxes. Section 10's proposed all-coupling seed on one fixed box fails for small positive coupling when the small torus has more than one site. The finite-volume Wilson result is an upper bound with the electric-flux tension in its exponent. Equality of the two tensions would require another inequality.
 
-**Labels.** The new mathematical arguments have the program label **conjectured** pending kernel checking or acceptance by a named human expert. The following is an independent paper derivation by `codex-r107r` of the note at `8ab1ae9`. A replay of the author's interval script was byte-identical to the committed report (**reproduced**).
+**Labels.** The new mathematical arguments are **conjectured** under the program rule pending kernel checking or acceptance by a named human expert. This is an independent paper review by `codex-r107r` of the note at `8ab1ae9`. The five numerical threshold decisions are **verified** by the original interval comparisons and the independent Rust determinant calculation, subject to the interval arithmetic implementation. The integration report and indicated statistical comparisons are **reproduced**. The previous kernel status of the Lean declarations is **source-claims** here. Literature-wide priority is **inconclusive**.
+
 
 ## Findings
 
@@ -58,7 +59,7 @@ Write $r=Z_b/Z_a$, $\rho=A_1/A_0$ and $h=\beta\ell_3\ell_4$. Dividing the two bl
 
 Take $q=(12/5)\max_e b_0^{(e)}$. Put $d_k=2^k$, $B_k=(d_kn,2d_kn)$ and $b_*=\max_e b_k^{(e)}$. The two doublings give a residual $E_k=\log\rho(B_{k+1})-4\log\rho(B_k)$, the difference between $2b_k^{(e)}+s_k^{(e)}$ for $e=0,1$, where $0\le s_k^{(e)}\le c(b_k^{(e)})^2$. Both quantities being subtracted lie in $[0,2b_*+cb_*^2]$. Thus $|E_k|\le2.04(5/12)q^{d_k}=0.85q^{d_k}$. With $a_k=-\log\rho(B_k)/|B_k|$, the successive differences have absolute values bounded by $0.85q^{d_k}/(8\,4^kn^2)$. This is summable, with tail at most $0.107(4/3)q^{d_k}/(4^kn^2)<0.15q^{d_k}/(4^kn^2)$ for $q>0$.
 
-The resulting $\sigma$ is at least $(e^{-2h}-0.15q^{d_k})/(4^kn^2)$ for *each* $k$. This answers the floor question: after multiplication by area the tail error tends to zero whereas the lower bound on the unnormalized free energy stays positive at fixed $\beta$. For the explicit bound choose the first $k$ with $q^{2^k}\le3e^{-2h}$. It exists, the numerator is at least $0.55 e^{-2h}$, and if $k>0$ then $2^{k-1}<(2h-\log3)/\log(1/q)\le h$. For $q=0$ take $k=0$. Thus $4^k\le4\max(1,h^2)$ and $\sigma\ge e^{-2h}/[8n^2\max(1,h^2)]$ with room to spare.
+The resulting $\sigma$ is at least $(e^{-2h}-0.15q^{d_k})/(4^kn^2)$ for *each* $k$. This answers the floor question: after multiplication by area the tail error tends to zero whereas the lower bound on the unnormalized free energy stays positive at fixed $\beta$. Equivalently, if the limit vanished, the tail estimate would give an unnormalized free energy at most $0.30q^{d_k}$, contradicting the floor as $k\to\infty$. Here the coupling is fixed before the area limit. For the explicit bound choose the first $k$ with $q^{2^k}\le3e^{-2h}$. It exists, the numerator is at least $0.55 e^{-2h}$, and if $k>0$ then $2^{k-1}<(2h-\log3)/\log(1/q)\le h$. For $q=0$ take $k=0$. Thus $4^k\le4\max(1,h^2)$ and $\sigma\ge e^{-2h}/[8n^2\max(1,h^2)]$ with room to spare.
 
 At $t=2^kn$, $L=2t$, let $\lambda_e$ be the block top and $\epsilon(L)=\log(\lambda_0/\lambda_1)$ with the subscript here denoting **flux**. By the excited-sum bound, $A_e(t,L)=\lambda_e^t(1+u_e)$ with $0\le\log(1+u_e)\le b_k^{(e)}$. Hence $|\epsilon(L)/L-a_k|\le(5/24)q^{d_k}/(4^kn^2)$. Adding $0.15$ gives less than $0.4$ as required. On any circumference, $A_1(t,L)\le A_0(t,L)$ for every $t$ gives $\lambda_1\le\lambda_0$ on taking $t$th roots. This sign is used again in Theorem 10.
 
@@ -163,7 +164,7 @@ For the integration, index $\beta$ in integer tenths and build one coefficient $
 | 10 | 4.8765 (0.0153) | 4.87647483 (0.01532575) | 4.877(15) | 4.876(15) |
 | 12 | 4.8801 (0.0155) | 4.88012417 (0.01545456) | 4.880(16) | 4.880(15) |
 
-The two-point intercept $2K(12)-K(6)=4.90000583$ reproduces $4.9000$, and its $1/\beta$ coefficient is $-0.23858000$ against $-0.239$. Using the shared-node weights of the two cumulative integrals gives an intercept standard error of 0.01745958, consistent with the reported estimate of about 0.02. All TI job lines start from hot links. They provide no ordered-start TI comparison to diagnose a common sampling bias. The simulation measures the unprojected finite-$\beta$ cost. Neither the quadrature truncation error nor the asymptotic extrapolation bias is included in its reported standard error.
+The original reducer also reproduces the committed report byte for byte. The two-point intercept $2K(12)-K(6)=4.90000583$ reproduces $4.9000$, and its $1/\beta$ coefficient is $-0.23858000$ against $-0.239$. Using the shared-node weights of the two cumulative integrals gives an intercept standard error of 0.01745958, consistent with the reported estimate of about 0.02. All TI job lines start from hot links. They provide no ordered-start TI comparison to diagnose a common sampling bias. The simulation measures the unprojected finite-$\beta$ cost. Neither the quadrature truncation error nor the asymptotic extrapolation bias is included in its reported standard error.
 
 **Ordered correlators.** Both selected job lines used $400{,}000$ updates after the original warm-up. The quoted mass is $\log[C(0)/C(1)]$. The comparison column divides the absolute difference by the two quoted standard errors added in quadrature. It is a descriptive scale because the two runs use the same seeded update code.
 
@@ -184,10 +185,28 @@ $$
 $$
 The Rust sum gives $\log[C_2(0)/C_2(1)]=1.316957888$ and $\log[C_4(3)/C_4(4)]=0.758520001$. At $\ell=4$ both transverse frequencies contribute at lag three, and there is backward propagation around the time circle. The $0.7478$ in §8 is the lowest frequency. The finite-lag value is the Gaussian comparator for the reported $0.7643(99)$ at $\beta=64$.
 
-## Evidence and review status
+## Fresh energy chains
 
-The two ordered correlator replays and the independent numerical checks above are complete. The 22 energy-chain comparisons are pending.
+The replay used coupling indices $0,8,\ldots,80$ on both boxes with the original seeds, 5,000 warm-up updates and one million measured updates. The columns give the two reported energies and $z=(E_{\rm replay}-E_{\rm author})/\sqrt{s_{\rm author}^2+s_{\rm replay}^2}$. The two individual errors per comparison are in `ledger/evidence/YM-R107r/energies.txt`. All energies below retain the full output precision.
+
+| $\beta$ | $L_1=2$ author | Replay | $z$ | $L_1=4$ author | Replay | $z$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.0 | -0.011906 | -0.011906 | 0.000 | 0.002497 | 0.002497 | 0.000 |
+| 0.8 | 37.676196 | 37.682013 | 0.614 | 75.127335 | 75.126666 | -0.047 |
+| 1.6 | 75.128757 | 75.135333 | 0.451 | 147.923267 | 147.950277 | 1.534 |
+| 2.4 | 120.816716 | 120.819830 | 0.237 | 240.228667 | 240.245195 | 0.661 |
+| 3.2 | 142.562453 | 142.555126 | -1.116 | 285.210398 | 285.210132 | -0.028 |
+| 4.0 | 153.499337 | 153.499126 | -0.039 | 307.009188 | 307.010007 | 0.115 |
+| 5.6 | 165.144725 | 165.146040 | 0.343 | 330.283088 | 330.286413 | 0.724 |
+| 7.2 | 171.347787 | 171.345131 | -1.017 | 342.689827 | 342.688739 | -0.302 |
+| 8.8 | 175.212345 | 175.211812 | -0.250 | 350.420965 | 350.419777 | -0.374 |
+| 10.4 | 177.855946 | 177.855520 | -0.198 | 355.708338 | 355.705805 | -1.030 |
+| 12.0 | 179.778950 | 179.779475 | 0.350 | 359.558158 | 359.558853 | 0.253 |
+
+Both complete printed rows at zero coupling are byte-identical. At all 20 positive-coupling entries the energies differ. The largest absolute standardized difference is 1.534 on the larger box at $\beta=1.6$. These reruns are statistically consistent at the reported precision. The data only compare printed summaries and cannot establish bit identity of microscopic configurations. All reported fresh chains ran under the shared CPU lock at nice 19 after an initial unlocked batch was discarded and restarted.
 
 ## Not done / not checked
 
-This checkpoint includes both correlator comparisons. The TI replay is still in progress. No Lean build, human review or continuum-limit argument was undertaken.
+No Lean build, kernel check of the new arguments, or human expert acceptance. The deterministic reductions used all 162 committed TI lines. The fresh simulations cover 22 of those lines and two of the eight ordered correlator jobs. I did not independently implement the heat bath, audit mpmath's directed rounding, or establish equilibration or rigorous Monte Carlo error bars.
+
+The weakest quantitative step is the onset of the seed. The fixed-box Laplace proof supplies a relative remainder of order $1/\beta$ without a numerical remainder constant. The review therefore certifies no particular finite $\beta$ by this argument. The finite-$\beta$ projected costs, optimal tension, continuum scaling trajectory, growing transverse torus, and a four-dimensional mass gap remain outside the checks. For the literature, the primary sources opened and the second-hand comparisons are identified above.

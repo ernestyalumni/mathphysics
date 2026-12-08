@@ -1,6 +1,6 @@
 # YM-R107r evidence
 
-The review concerns the materials at `8ab1ae9`. Run the following from the repository root with `OUT` set to an absolute private scratch directory, `PYTHON` to the supplied interpreter with mpmath, and `CPU_LOCK` to the shared CPU lock. `BUILD_CPU` defaults to CPU 0. The script contains the exact build, selection and replay commands. It uses the offline Cargo cache and acquires the lock separately for each pair of single-threaded chains.
+The review concerns the materials at `8ab1ae9`. Run the following from the repository root with `OUT` set to an absolute private scratch directory, `PYTHON` to the supplied interpreter with mpmath, and `CPU_LOCK` to the shared CPU lock. `BUILD_CPU` defaults to CPU 0. The script contains the exact build, selection and replay commands. The resource sample before the reported run was obtained with `ym-mon -1`. It uses the offline Cargo cache and acquires the lock separately for each pair of single-threaded chains.
 
 ```sh
 E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R107r
@@ -19,7 +19,7 @@ nice -n 19 awk -f "$E/masses.awk" "$A/corr-ordered.report.txt" \
     "$OUT/cases/7001.txt" "$OUT/cases/7004.txt" > "$OUT/masses.txt"
 ```
 
-The correlator receipt is `masses.txt` (48 effective-mass entries). The energy reducer sorts paired estimates by coupling and time extent. The energy difference is divided by the quadrature sum of the two reported errors. Shared seeds and a common update implementation preclude interpreting that column as an independent-chain hypothesis test.
+The stochastic receipts are `energies.txt` (all 22 paired energy estimates) and `masses.txt` (48 effective-mass entries). The energy reducer sorts the comparisons by coupling and time extent. The energy difference is divided by the quadrature sum of the two reported errors. Shared seeds and a common update implementation preclude interpreting that column as an independent-chain hypothesis test.
 
 The original reducer can also be checked against its committed report.
 
