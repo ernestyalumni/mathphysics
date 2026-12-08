@@ -21,7 +21,8 @@
 //! Standard errors: for each node the block means of all replicas are pooled; the error of the mean
 //! is the standard deviation over blocks divided by the square root of their number, multiplied by
 //! sqrt(2 tau) when the integrated autocorrelation time tau of the block series exceeds 1/2.
-use lattice_gauge::stats::{mean, tau_int};
+use lattice_gauge::stats::mean;
+use lattice_gauge::twist::{gauss_legendre, read_run, scalar_model, summary};
 use std::path::Path;
 
 const NODES: usize = 12;
@@ -39,34 +40,6 @@ const CELLS: [(&str, usize, f64, f64); 10] = [
     ("D6", 6, 2.3898, 1.65),
 ];
 const AXES: [&str; 3] = ["0", "01", "012"];
-
-/// Gauss-Legendre nodes (increasing) and weights on [-1, 1].
-fn gauss_legendre(count: usize) -> Vec<(f64, f64)> {
-    let n = count as f64;
-    let mut rule: Vec<(f64, f64)> = (0..count)
-        .map(|i| {
-            let mut x = (std::f64::consts::PI * (i as f64 + 0.75) / (n + 0.5)).cos();
-            let mut derivative = 0.0;
-            for _ in 0..100 {
-                let (mut p0, mut p1) = (1.0, x);
-                for k in 2..=count {
-                    let p2 = ((2 * k - 1) as f64 * x * p1 - (k - 1) as f64 * p0) / k as f64;
-                    p0 = p1;
-                    p1 = p2;
-                }
-                derivative = n * (x * p1 - p0) / (x * x - 1.0);
-                let step = p1 / derivative;
-                x -= step;
-                if step.abs() < 1e-15 {
-                    break;
-                }
-            }
-            (x, 2.0 / ((1.0 - x * x) * derivative * derivative))
-        })
-        .collect();
-    rule.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
-    rule
-}
 
 fn seed(cell: usize, axes: &str, node: usize, replica: usize) -> u64 {
     140_000_000 + 1_000_000 * cell as u64 + 10_000 * axes.len() as u64 + 100 * node as u64 + replica as u64
@@ -199,33 +172,6 @@ fn report_inner(folder: &Path, expected: usize, f6: Option<&Path>) {
             (o0.1 * o0.1 + o1.1 * o1.1).sqrt()
         );
     }
-}
-
-/// Block means (plain, integrated) of one run; None if the file is missing or not complete.
-fn read_run(path: &Path) -> Option<(Vec<f64>, Vec<f64>)> {
-    let text = std::fs::read_to_string(path).ok()?;
-    if !text.lines().any(|line| line.starts_with("# done")) {
-        return None;
-    }
-    let (mut plain, mut integrated) = (Vec::new(), Vec::new());
-    for line in text.lines() {
-        if line.starts_with('#') || line.starts_with("block") {
-            continue;
-        }
-        let f: Vec<&str> = line.split('\t').collect();
-        plain.push(f[1].parse().ok()?);
-        integrated.push(f[2].parse().ok()?);
-    }
-    Some((plain, integrated))
-}
-
-/// Mean, standard error and autocorrelation time of pooled block series.
-fn summary(series: &[Vec<f64>]) -> (f64, f64, f64) {
-    let all: Vec<f64> = series.iter().flatten().copied().collect();
-    let m = mean(&all);
-    let variance = all.iter().map(|v| (v - m) * (v - m)).sum::<f64>() / (all.len() as f64 - 1.0);
-    let tau = series.iter().map(|s| tau_int(s, 6.0)).fold(0.5, f64::max);
-    (m, (variance / all.len() as f64 * (2.0 * tau).max(1.0)).sqrt(), tau)
 }
 
 /// Unnormalized weight of one unit of flux along one axis, relative to the sector without flux:
@@ -404,31 +350,10 @@ fn main() {
             // 2 x^2 sqrt(1 - 2 pi / (3 x^2)) and A(l) = (1 + v l) exp(-v l) / (2 pi l^3),
             //     -log r_k = sum over w in Z^3 with k.w odd of A(|w|).
             let x: f64 = args[2].parse().unwrap();
-            let pi = std::f64::consts::PI;
-            let inside = 1.0 - 2.0 * pi / (3.0 * x * x);
-            if inside <= 0.0 {
+            let Some((v, sums)) = scalar_model(x) else {
                 println!("x={x}: below the Hagedorn size sqrt(2 pi / 3) = 1.447; no value");
                 return;
-            }
-            let v = 2.0 * x * x * inside.sqrt();
-            let mut sums = [0.0f64; 3];
-            for a in -30i32..=30 {
-                for b in -30i32..=30 {
-                    for c in -30i32..=30 {
-                        if a == 0 && b == 0 && c == 0 {
-                            continue;
-                        }
-                        let l = ((a * a + b * b + c * c) as f64).sqrt();
-                        let amplitude = (1.0 + v * l) * (-v * l).exp() / (2.0 * pi * l * l * l);
-                        for (planes, sum) in sums.iter_mut().enumerate() {
-                            let parity = match planes { 0 => a, 1 => a + b, _ => a + b + c };
-                            if parity.rem_euclid(2) == 1 {
-                                *sum += amplitude;
-                            }
-                        }
-                    }
-                }
-            }
+            };
             println!("x={x} v={v:.5}");
             for (planes, sum) in sums.iter().enumerate() {
                 println!("  {} twisted plane(s): -log r = {sum:.5}   r = {:.5}   1 - r = {:.5}", planes + 1, (-sum).exp(), 1.0 - (-sum).exp());
