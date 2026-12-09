@@ -1,0 +1,48 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+{
+  "schema_version": 1,
+  "platform": "linux/amd64",
+  "ubuntu": "ubuntu@sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9",
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lean_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_manifest_sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+}
+fc5ec88e24880cf2b7e8c8084ce9f82230819428396df6e430be07417468669b  /src/TwoDirection.lean
+5d012cf6d92e0e6e51edb2ab880fcfffa75f77d1a0ae743f90a505fe43b9fdf4  /src/TwoDirectionAt.lean
+/tmp/out/TwoDirection.lean:226:31: warning: Variable name `hk1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/out/TwoDirection.lean:227:37: warning: Variable name `hq1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED TwoDirection.lean
+/tmp/out/TwoDirectionAt.lean:229:31: warning: Variable name `hk1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/out/TwoDirectionAt.lean:230:37: warning: Variable name `hq1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED TwoDirectionAt.lean
+REPLAY DONE
