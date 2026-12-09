@@ -1,0 +1,19 @@
+[package]
+name = "ym-r98br-check"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Independent exact-rational and interval check of the YM-R98b column obstruction"
+publish = false
+
+[[bin]]
+name = "r98br_check"
+path = "src/main.rs"
+
+[profile.release]
+overflow-checks = true
+
+[dependencies]
+num-bigint = "=0.4.6"
+num-rational = "=0.4.2"
+num-traits = "=0.2.19"

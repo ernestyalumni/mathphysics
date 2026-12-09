@@ -1,0 +1,45 @@
+== pi (Euler, 4 atan 1/2 + 4 atan 1/3): [3.141592653589793238462643383279, 3.141592653589793238462643383280]
+== (A) c_0 identity L_1/I_1 = character series: exact for the coefficients of s^2 .. s^82 (41 coefficients)
+== (B) independent routes to c_0 (Beta series) and c_1 (closed convolution)
+s=9/50 t=9/50: c_0 characters [0.076250306440360, 0.076250306440361] Beta [0.076250306440360, 0.076250306440361] | c_1 characters [0.003428488602883, 0.003428488602884] closed [0.003428488602883, 0.003428488602884]
+s=4/5 t=7/5: c_0 characters [0.327386090733660, 0.327386090733661] Beta [0.327386090733660, 0.327386090733661] | c_1 characters [0.107314009004031, 0.107314009004032] closed [0.107314009004031, 0.107314009004032]
+s=1/1 t=1/1: c_0 characters [0.401239897674591, 0.401239897674592] Beta [0.401239897674591, 0.401239897674592] | c_1 characters [0.097910867679508, 0.097910867679509] closed [0.097910867679508, 0.097910867679509]
+s=3/1 t=3/1: c_0 characters [0.859168952232956, 0.859168952232957] Beta [0.859168952232956, 0.859168952232957] | c_1 characters [0.538377270962117, 0.538377270962118] closed [0.538377270962117, 0.538377270962118]
+== (C) J(beta, beta) by continued-fraction Bessel ratios and absolute tails
+beta=4/25: J [0.881417086849, 0.881417086850]
+beta=21/125: J [0.929053870709, 0.929053870710]
+beta=17/100: J [0.941017184806, 0.941017184807]
+beta=9/50: J [1.001159179318, 1.001159179319]
+beta=361/2000: J [1.004180535809, 1.004180535810]
+beta=181/1000: J [1.007203251713, 1.007203251714]
+beta=19/100: J [1.061844849299, 1.061844849300]
+beta=1/1: J [7.907827192290, 7.907827192291]
+beta=3/1: J [40.484290544434, 40.484290544435]
+beta=3: J >= 40.48 certified (lower end [40.484290544434, 40.484290544435])
+== (D) isotropic crossing J = 1 in [0.1798081093298, 0.1798081093305]
+    contained in the author's bracket [0.179808108, 0.179808110]: yes
+== (E) W1 linear-readout isotropic crossing in [0.2886128598014, 0.2886128598027]
+== (F) J(beta,beta) strictly increasing on beta = 0.05, 0.10, ..., 3.00: true
+== (G) continuous-time scaling, B = 1; limit 64 b B/(3 pi)
+b=1/384 limit [0.017683, 0.017684]: h=1/10 J [0.016865, 0.016866] h=1/100 J [0.017596, 0.017597] h=1/1000 J [0.017675, 0.017676] h=1/10000 J [0.017682, 0.017683]
+b=7/50 limit [0.950685, 0.950686]: h=1/10 J [0.906663, 0.906664] h=1/100 J [0.945962, 0.945963] h=1/1000 J [0.950210, 0.950211] h=1/10000 J [0.950637, 0.950638]
+b=3/20 limit [1.018591, 1.018592]: h=1/10 J [0.971423, 0.971424] h=1/100 J [1.013530, 1.013531] h=1/1000 J [1.018082, 1.018083] h=1/10000 J [1.018540, 1.018541]
+b=1/1 limit [6.790610, 6.790611]: h=1/10 J [6.473299, 6.473300] h=1/100 J [6.756842, 6.756843] h=1/1000 J [6.787217, 6.787218] h=1/10000 J [6.790271, 6.790272]
+    necessary bB < 3 pi/64 = [0.147262155, 0.147262156]; sufficient (YM-R98) bB < 1/384 = 0.002604166..; ratio 56.5487
+== (H) YM-R98 consistency at its boundary beta_s ell = 1/64 (float delta, interval c_n)
+beta_t=1/10 ell=7 beta_s=1/448: max_n c_n/(tanh(beta_s) delta^floor(n/ell)) = 0.4244; J [0.011950, 0.011951] <= 12 tanh(beta_s) sum delta^.. = 0.377496 <= 48 beta_s ell/(1-2 delta) = 0.877049
+beta_t=1/1 ell=12 beta_s=1/768: max_n c_n/(tanh(beta_s) delta^floor(n/ell)) = 0.4244; J [0.010824, 0.010825] <= 12 tanh(beta_s) sum delta^.. = 0.388657 <= 48 beta_s ell/(1-2 delta) = 0.877049
+beta_t=10/1 ell=66 beta_s=1/4224: max_n c_n/(tanh(beta_s) delta^floor(n/ell)) = 0.4244; J [0.015331, 0.015332] <= 12 tanh(beta_s) sum delta^.. = 0.401441 <= 48 beta_s ell/(1-2 delta) = 0.877049
+beta_t=100/1 ell=606 beta_s=1/38784: max_n c_n/(tanh(beta_s) delta^floor(n/ell)) = 0.4244; J [0.017421, 0.017422] <= 12 tanh(beta_s) sum delta^.. = 0.403973 <= 48 beta_s ell/(1-2 delta) = 0.877049
+== (I) smallest window K with 12 sum_{|n|<K} (1-|n|/K) c_n > 1 (lower ends)
+beta=181/1000: K = Some(13); c_0 [0.076672308, 0.076672309] c_1 [0.003466584, 0.003466585]
+beta=19/100: K = Some(2); c_0 [0.080469111, 0.080469112] c_1 [0.003818838, 0.003818839]
+beta=1/1: K = Some(1); c_0 [0.401239897, 0.401239898] c_1 [0.097910867, 0.097910868]
+beta=3/1: K = Some(1); c_0 [0.859168952, 0.859168953] c_1 [0.538377270, 0.538377271]
+== (J) exhibited exterior on periodic cubic slices, exact Hurwitz arithmetic
+L=2: plaquettes containing e = 4, distinct neighbor links = 10  -> construction not available (negative control)
+L=3: plaquettes containing e = 4, distinct neighbor links = 12  -> 24 signed edits: field exactly +-1 at time 0, 0 elsewhere; one differing link-time coordinate in a 9-time strip; slice action identity for 24 units; 576 readout equalities
+L=4: plaquettes containing e = 4, distinct neighbor links = 12  -> 24 signed edits: field exactly +-1 at time 0, 0 elsewhere; one differing link-time coordinate in a 9-time strip; slice action identity for 24 units; 576 readout equalities
+L=5: plaquettes containing e = 4, distinct neighbor links = 12  -> 24 signed edits: field exactly +-1 at time 0, 0 elsewhere; one differing link-time coordinate in a 9-time strip; slice action identity for 24 units; 576 readout equalities
+L=6: plaquettes containing e = 4, distinct neighbor links = 12  -> 24 signed edits: field exactly +-1 at time 0, 0 elsewhere; one differing link-time coordinate in a 9-time strip; slice action identity for 24 units; 576 readout equalities
+done
