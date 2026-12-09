@@ -9,6 +9,7 @@ Reviewer: Claude Opus 5.5 (tracker name `claude-r96r`). Author of the note under
 1. (**reproduced**) The committed evidence of YM-R96 replays byte for byte: the concatenated output of `cylinder.py`, `axial_check.py` and `spherical_check` has the same SHA-256 as `ledger/evidence/YM-R96/checks.txt` (`0f8e4bc0…`), under Python 3.10.12 and the system C++ compiler.
 2. (**conjectured**, paper rederivation) Sections 1, 2, 3 and 5 of the note were rederived step by step on paper; no step fails. Details follow in the final version.
 3. (**reproduced**, exact rational arithmetic) The Section 4 threshold, recomputed with an independent program (Euler's formula for π, closed Beta-function moments): 14·E_{βe}sign(Y) = 1 has its root in [0.1685785270372, 0.1685785270373], inside the note's interval (0.1685785270, 0.1685785271). The six rows of the table (θ, ratio bound, threshold) are reproduced exactly, and the thresholds 19, 27, 33, 65, 167, 433 are the smallest m₀ for which the stated formula is ≤ 1/45 for every m ≥ m₀. Output: `ledger/evidence/YM-R96r/check.txt`.
+4. (**reproduced**, outward-rounded rational interval arithmetic; the disk reduction behind it is a paper step, **conjectured**) The direction of the inequality behind `spherical_check.cpp` is certified over the whole range used by the theorem: E_h|Y − E_hY| ≤ μ₀ − 0.006222|h|² for all |h| ≤ 51/50 and all unit e. This implies the note's bound μ₀ and its refinement μ₀ − (3533/10⁶)(h·e)². The route differs from the author's chain (see Evidence).
 
 ## Labels
 

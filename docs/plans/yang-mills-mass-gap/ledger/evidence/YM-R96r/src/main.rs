@@ -477,6 +477,234 @@ fn part5_6(mu0: &Iv) {
 }
 
 // ---------------------------------------------------------------------------
+// Part 8: a direct certificate of the direction of the deviation inequality,
+//     E_h|Y - E_h Y| <= mu0   for all |h| <= 51/50 and unit e,
+// by a route different from the author's chain of estimates.
+//
+// Disk reduction. Write r = |h|, x = cos^2(angle(h, e)). Haar measure on S^3
+// projects to the uniform measure on the unit disk of the plane spanned by h
+// and e. With y1 along h, (Y, Yp) along e and its normal in that plane,
+// y1 = c Y - s Yp (c^2 = x, s^2 = 1 - x), the tilted law on the disk has
+// density exp(r y1) / (pi Z(r)). Hence, exactly,
+//   Z        = sum_k r^(2k) M(2k,0)/(2k)!,
+//   E_0[e^(r y1)|Y|]     = sum_k r^(2k)/(2k)!     mu0 alpha_k(x),
+//   E_0[e^(r y1) sign Y] = c sum_k r^(2k+1)/(2k+1)! mu0 beta_k(x),
+//   mu = E_h Y = c Z'(r)/Z(r),
+// with alpha_k, beta_k polynomials in x and (1-x) whose coefficients are the
+// rational disk moments R(p,q) = E|w|^p z^q / mu0 (p odd, q even).
+// With the exact identity E|Y-mu| = E|Y| - mu E sign Y + 2 int_0^mu (mu-y) f(y) dy
+// and the single estimate 2 int_0^mu (mu-y) f(y) dy <= fmax mu^2, where
+// fmax = (2/(pi Z)) exp(r x m1) sinhc(r sqrt(1-x)) bounds the density of Y on
+// [0, mu], one gets  E|Y-mu| - mu0 <= r^2 Phi(r, x)  with Phi given below as
+// convergent series. Phi is enclosed on boxes in (r, x) with outward-rounded
+// rational intervals; division by r^2 is done on the series, so the zero
+// margin at h = 0 causes no loss.
+
+fn binom(n: u32, k: u32) -> BigInt {
+    factorial(n) / (factorial(k) * factorial(n - k))
+}
+
+/// R(p, q) = E[|w|^p z^q] / mu0 for (w, z) uniform on the unit disk, p odd,
+/// q even: (2/(pi(q+1))) B((p+1)/2, (q+3)/2) / mu0.
+fn disk_odd_ratio(p: u32, q: u32) -> Q {
+    assert!(p % 2 == 1 && q % 2 == 0);
+    let n = (p + 1) / 2;
+    let m = q / 2 + 1;
+    let mut den = BigInt::one();
+    for i in 0..n {
+        den *= BigInt::from(2 * m + 2 * i + 1);
+    }
+    let b = Q::new(factorial(n - 1) * pow_big(2, n), den);
+    b * rq(3, 2 * (q as i64 + 1))
+}
+
+struct MadSeries {
+    alpha: Vec<Vec<Q>>,
+    beta: Vec<Vec<Q>>,
+    mk: Vec<Q>,
+    zc: Vec<Q>,
+    zpc: Vec<Q>,
+    inv_even: Vec<Q>,
+    inv_odd: Vec<Q>,
+}
+
+const KTERMS: usize = 16;
+
+fn mad_series() -> MadSeries {
+    let mut s = MadSeries {
+        alpha: Vec::new(),
+        beta: Vec::new(),
+        mk: Vec::new(),
+        zc: Vec::new(),
+        zpc: Vec::new(),
+        inv_even: Vec::new(),
+        inv_odd: Vec::new(),
+    };
+    for k in 0..KTERMS as u32 {
+        s.alpha.push(
+            (0..=k)
+                .map(|l| Q::from_integer(binom(2 * k, 2 * l)) * disk_odd_ratio(2 * l + 1, 2 * k - 2 * l))
+                .collect(),
+        );
+        s.beta.push(
+            (0..=k)
+                .map(|l| Q::from_integer(binom(2 * k + 1, 2 * l + 1)) * disk_odd_ratio(2 * l + 1, 2 * k - 2 * l))
+                .collect(),
+        );
+        s.mk.push(even_moment(k));
+        s.zc.push(Q::new(BigInt::one(), pow_big(4, k) * factorial(k) * factorial(k + 1)));
+        s.zpc.push(Q::new(BigInt::one(), BigInt::from(2) * pow_big(4, k) * factorial(k) * factorial(k + 2)));
+        s.inv_even.push(fq(2 * k).recip());
+        s.inv_odd.push(fq(2 * k + 1).recip());
+    }
+    // Consistency of the disk reduction with the S^3 Haar moments (part 1):
+    // along h (x = 1) the disk moment E|w|^(2k+1) equals E|Y|^(2k+1) on S^3.
+    for k in 0..KTERMS as u32 {
+        assert_eq!(disk_odd_ratio(2 * k + 1, 0), odd_ratio(k));
+    }
+    // alpha_1(x) = (1-x)/5 + 2x/5 and beta_0 = 1.
+    assert_eq!(s.alpha[1][0], rq(1, 5));
+    assert_eq!(s.alpha[1][1], rq(2, 5));
+    assert_eq!(s.beta[0][0], Q::one());
+    // Z'(r)/r coefficients agree with differentiating Z.
+    for k in 1..KTERMS {
+        assert_eq!(&s.zc[k] * iq(2 * k as i64), s.zpc[k - 1].clone());
+    }
+    s
+}
+
+/// Sum over k >= kk of y^(k + shift) / (2k + odd)!, bounded geometrically; y = upper end.
+fn series_tail(y: &Q, kk: usize, shift: i64, odd: u32) -> Q {
+    let n = 2 * kk as u32 + odd;
+    let e = (kk as i64 + shift) as u32;
+    let ratio = y / iq(((n + 1) * (n + 2)) as i64);
+    assert!(ratio < Q::one());
+    round_up(&(powq(y, e) / fq(n) / (Q::one() - ratio)))
+}
+
+/// Upper bound of Phi(r, x) on the box r in [r], x in [x].
+fn phi_upper(r: &Iv, x: &Iv, s: &MadSeries, mu0: &Iv) -> Q {
+    let kk = KTERMS;
+    let zero = || Iv::point(Q::zero());
+    let y = r.pow_nn(2);
+    let omx = Iv::new(Q::one() - &x.hi, Q::one() - &x.lo);
+    let yp: Vec<Iv> = (0..=kk).map(|k| y.pow_nn(k)).collect();
+    let xp: Vec<Iv> = (0..=kk).map(|l| x.pow_nn(l)).collect();
+    let op: Vec<Iv> = (0..=kk).map(|l| omx.pow_nn(l)).collect();
+    let bern = |coef: &Vec<Q>, k: usize| -> Iv {
+        let mut acc = zero();
+        for l in 0..=k {
+            acc = acc.add(&xp[l].mul(&op[k - l]).scale(&coef[l]));
+        }
+        acc.tidy()
+    };
+    let yh = y.hi.clone();
+    // P = sum_{k>=1} r^(2k-2) mu0 (alpha_k(x) - M(2k,0)) / (2k)!, the series of
+    // (E_0[e^(r y1)|Y|] - mu0 Z)/r^2; each |mu0 alpha_k - mu0 M(2k,0)| <= 1.
+    let mut p = zero();
+    for k in 1..kk {
+        let a = bern(&s.alpha[k], k).sub(&Iv::point(s.mk[k].clone())).mul(mu0);
+        p = p.add(&a.mul(&yp[k - 1]).scale(&s.inv_even[k])).tidy();
+    }
+    let tp = series_tail(&yh, kk, -1, 0);
+    p = p.add(&Iv::new(-tp.clone(), tp));
+    // X = x mu0 sum_k r^(2k) beta_k(x)/(2k+1)!;  x mu0 beta_k <= 1.
+    let mut sb = zero();
+    for k in 0..kk {
+        sb = sb.add(&bern(&s.beta[k], k).mul(&yp[k]).scale(&s.inv_odd[k])).tidy();
+    }
+    let xt = x.mul(mu0).mul(&sb).add(&Iv::new(Q::zero(), series_tail(&yh, kk, 0, 1))).tidy();
+    // Z and Z'/r (coefficients at most 1/(2k)!).
+    let mut z = zero();
+    let mut zp = zero();
+    for k in 0..kk {
+        z = z.add(&yp[k].scale(&s.zc[k])).tidy();
+        zp = zp.add(&yp[k].scale(&s.zpc[k])).tidy();
+    }
+    let tz = series_tail(&yh, kk, 0, 0);
+    z = z.add(&Iv::new(Q::zero(), tz.clone()));
+    zp = zp.add(&Iv::new(Q::zero(), tz));
+    let zinv = z.recip().tidy();
+    let m = zp.mul(&zinv).tidy(); // m1(r)/r
+    let main = p.sub(&m.mul(&xt)).mul(&zinv).tidy();
+    // fmax = (3/2) mu0 / Z * exp(r^2 x m) * sinhc(r sqrt(1-x)).
+    let arg = y.mul(x).mul(&m).tidy();
+    let mut e = zero();
+    for n in 0..20u32 {
+        e = e.add(&arg.pow_nn(n as usize).scale(&fq(n).recip())).tidy();
+    }
+    let eh = &arg.hi;
+    let etail = powq(eh, 20) / fq(20) / (Q::one() - eh / iq(21));
+    e = e.add(&Iv::new(Q::zero(), round_up(&etail)));
+    let w = y.mul(&omx).tidy();
+    let mut sh = zero();
+    for k in 0..kk {
+        sh = sh.add(&w.pow_nn(k).scale(&s.inv_odd[k])).tidy();
+    }
+    sh = sh.add(&Iv::new(Q::zero(), series_tail(&w.hi, kk, 0, 1)));
+    let fmax = mu0.scale(&rq(3, 2)).mul(&zinv).mul(&e).mul(&sh).tidy();
+    let total = main.add(&fmax.mul(x).mul(&m.mul(&m))).tidy();
+    total.hi
+}
+
+fn certify_box(r: Iv, x: Iv, depth: u32, s: &MadSeries, mu0: &Iv, worst: &mut Q, leaves: &mut usize) -> bool {
+    let u = phi_upper(&r, &x, s, mu0);
+    if u.is_negative() {
+        *leaves += 1;
+        if u > *worst {
+            *worst = u;
+        }
+        return true;
+    }
+    if depth == 0 {
+        println!("    FAILED box r in [{}, {}], x in [{}, {}]: upper {}",
+            decimal(&r.lo, 6, false), decimal(&r.hi, 6, true), decimal(&x.lo, 6, false), decimal(&x.hi, 6, true), decimal(&u, 6, true));
+        return false;
+    }
+    let rm = (&r.lo + &r.hi) / iq(2);
+    let xm = (&x.lo + &x.hi) / iq(2);
+    let halves_r = [Iv::new(r.lo.clone(), rm.clone()), Iv::new(rm, r.hi.clone())];
+    let halves_x = [Iv::new(x.lo.clone(), xm.clone()), Iv::new(xm, x.hi.clone())];
+    let mut ok = true;
+    for hr in &halves_r {
+        for hx in &halves_x {
+            ok &= certify_box(hr.clone(), hx.clone(), depth - 1, s, mu0, worst, leaves);
+        }
+    }
+    ok
+}
+
+fn part8(mu0: &Iv) {
+    println!("[8] Direct certificate of the direction: E_h|Y - E_h Y| - mu0 <= Phi |h|^2 with Phi < 0, all |h| <= 51/50, all e");
+    let s = mad_series();
+    println!("    PASS: disk moments R(2k+1,0) = S^3 moments E|Y|^(2k+1)/mu0 for k < {}; Z' coefficients consistent", KTERMS);
+    // Second-order coefficients at h -> 0 (tiny boxes), against the exact values
+    // -1/(30 pi) (e orthogonal to h) and -13/(120 pi) (e along h).
+    let tiny = rq(1, 1_000_000);
+    let at0 = phi_upper(&Iv::new(Q::zero(), tiny.clone()), &Iv::new(Q::zero(), tiny.clone()), &s, mu0);
+    let at1 = phi_upper(&Iv::new(Q::zero(), tiny.clone()), &Iv::new(Q::one() - &tiny, Q::one()), &s, mu0);
+    println!("    Phi upper near h = 0: e orthogonal {} (exact -1/(30 pi) = -0.010610330), e along h {} (exact -13/(120 pi) = -0.034483571)",
+        decimal(&at0, 9, true), decimal(&at1, 9, true));
+    let rmax = rq(51, 50);
+    let (nr, nx) = (34i64, 32i64);
+    let mut worst = iq(-1);
+    let mut leaves = 0usize;
+    let mut ok = true;
+    for i in 0..nr {
+        let r = Iv::new(&rmax * rq(i, nr), &rmax * rq(i + 1, nr));
+        for j in 0..nx {
+            let x = Iv::new(rq(j, nx), rq(j + 1, nx));
+            ok &= certify_box(r.clone(), x, 4, &s, mu0, &mut worst, &mut leaves);
+        }
+    }
+    assert!(ok, "certificate failed");
+    println!("    PASS: {} boxes cover [0, 51/50] x [0, 1]; certified sup Phi <= {}", leaves, decimal(&worst, 9, true));
+    assert!(worst < -rq(3533, 1_000_000));
+    println!("    hence MAD_e(h) <= mu0 - {} |h|^2 <= mu0 - (3533/10^6)(h.e)^2: the direction of the inequality and Section 5's c, certified",
+        decimal(&(-&worst), 9, false));
+}
+
+// ---------------------------------------------------------------------------
 // Part 7: exact Z2 test of the gauge-projection identity Z_T = Tr (A P)^T.
 
 fn z2_case(spatial: [usize; 3], period: usize, sqrt_ws: u64, wt: u64) {
@@ -737,8 +965,8 @@ fn tv(h: (f64, f64), hp: (f64, f64), gl: &(Vec<f64>, Vec<f64>)) -> f64 {
     cap(h1, h2, c1, gl) / zh - cap(p1, p2, c1, gl) / zp
 }
 
-fn part8() {
-    println!("[8] EXPLORATORY (f64, not a certificate): worst-case single-link influence over legal exteriors");
+fn part9() {
+    println!("[9] EXPLORATORY (f64, not a certificate): worst-case single-link influence over legal exteriors");
     let gl = gauss_legendre(64);
     for r in [0.0, 0.5, 1.02] {
         let rel = (cap(r, 0.0, -1.0, &gl) / z_s3(r) - 1.0).abs();
@@ -800,6 +1028,7 @@ fn main() {
     part3_4(&mu0, &pi);
     part5_6(&mu0);
     part7();
-    part8();
+    part8(&mu0);
+    part9();
     println!("ALL EXACT ASSERTIONS PASSED");
 }

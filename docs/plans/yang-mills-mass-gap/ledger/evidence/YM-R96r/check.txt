@@ -52,7 +52,12 @@ YM-R96r independent check of YM-R96 (pin ddee775)
     spatial 3x1x1, period 2, weights spatial 9:1, temporal 5:1: direct (16777216 fields) Z = 28584794176497239138562897
         Tr (A P)^T equal: true; unprojected Tr A^T = 79193937964393990400280813 (differs: true)
     PASS: projected trace equals the direct partition in all three cases; the unprojected trace never does
-[8] EXPLORATORY (f64, not a certificate): worst-case single-link influence over legal exteriors
+[8] Direct certificate of the direction: E_h|Y - E_h Y| - mu0 <= Phi |h|^2 with Phi < 0, all |h| <= 51/50, all e
+    PASS: disk moments R(2k+1,0) = S^3 moments E|Y|^(2k+1)/mu0 for k < 16; Z' coefficients consistent
+    Phi upper near h = 0: e orthogonal -0.010610204 (exact -1/(30 pi) = -0.010610330), e along h -0.034483422 (exact -13/(120 pi) = -0.034483571)
+    PASS: 1088 boxes cover [0, 51/50] x [0, 1]; certified sup Phi <= -0.006222365
+    hence MAD_e(h) <= mu0 - 0.006222365 |h|^2 <= mu0 - (3533/10^6)(h.e)^2: the direction of the inequality and Section 5's c, certified
+[9] EXPLORATORY (f64, not a certificate): worst-case single-link influence over legal exteriors
     beta=0.168300000: E sign = 0.071310945913; max TV over 30988 exteriors = 0.071310945913 at a/beta=0.0, b/beta=0.0, |w-w'|/2=1.00; 14*max = 0.998353243; perturbed max 0.071310940882; proof bound k = 0.071423124430
     beta=0.168450000: E sign = 0.071374293063; max TV over 30988 exteriors = 0.071374293063 at a/beta=0.0, b/beta=0.0, |w-w'|/2=1.00; 14*max = 0.999240103; perturbed max 0.071374288019; proof bound k = 0.071486771383
     beta=0.168578527: E sign = 0.071428571413; max TV over 30988 exteriors = 0.071428571413 at a/beta=0.0, b/beta=0.0, |w-w'|/2=1.00; 14*max = 1.000000000; perturbed max 0.071428566357; proof bound k = 0.071541307041
