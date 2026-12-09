@@ -29,14 +29,19 @@ def kappa(n, L2, l3, l4):
 
 threshold = iv.mpf(1) / 19
 
-def show(x):
-    return mpmath.nstr(mpmath.mpf(x), 15)
+def outward(x, upper, digits=30):
+    """decimal string of an endpoint, rounded downward (lower endpoint) or upward (upper endpoint)"""
+    scaled = mpmath.mpf(x) * mpmath.mpf(10) ** digits
+    n = int(mpmath.ceil(scaled)) if upper else int(mpmath.floor(scaled))
+    sign = "-" if n < 0 else ""
+    n = abs(n)
+    return "%s%d.%0*d" % (sign, n // 10 ** digits, digits, n % 10 ** digits)
 
 print("threshold 1/19 = 0.0526315789...")
 for (n, l) in ((4, 1), (5, 1), (6, 2), (7, 2), (8, 3), (9, 3), (9, 4), (10, 4), (12, 5), (14, 6)):
     k = kappa(n, 2 * n, l, l)
-    print("n=%2d l=%d  kappa_G in [%s, %s]  width %s  certified < 1/19: %s" % (n, l, show(k.a), show(k.b), mpmath.nstr(mpmath.mpf(k.b) - mpmath.mpf(k.a), 3), k.b < threshold.a))
+    print("n=%2d l=%d  kappa_G in [%s, %s]  width %s  certified < 1/19: %s" % (n, l, outward(k.a, False), outward(k.b, True), mpmath.nstr(mpmath.mpf(k.b) - mpmath.mpf(k.a), 3), k.b < threshold.a))
 # the two boxes used in the Monte Carlo integration (no threshold)
 for (n, l) in ((2, 2), (4, 2)):
     k = kappa(n, 2 * n, l, l)
-    print("n=%2d l=%d  kappa_G in [%s, %s]" % (n, l, show(k.a), show(k.b)))
+    print("n=%2d l=%d  kappa_G in [%s, %s]" % (n, l, outward(k.a, False), outward(k.b, True)))

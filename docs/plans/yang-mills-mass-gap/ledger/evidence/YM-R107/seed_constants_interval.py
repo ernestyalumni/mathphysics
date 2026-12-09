@@ -19,8 +19,17 @@ def c(k):
     return iv.log(2 / y) - iv.log(1 + y * y) - iv.mpf(17) / 25 * k
 
 
+def outward(x, upper, digits=30):
+    """decimal string of an endpoint, rounded downward (lower endpoint) or upward (upper endpoint)"""
+    scaled = mp.mpf(x) * mp.mpf(10) ** digits
+    n = int(mp.ceil(scaled)) if upper else int(mp.floor(scaled))
+    sign = "-" if n < 0 else ""
+    n = abs(n)
+    return "%s%d.%0*d" % (sign, n // 10 ** digits, digits, n % 10 ** digits)
+
+
 def show(label, x):
-    print(f"{label}: [{mp.nstr(mp.mpf(x.a), 30)}, {mp.nstr(mp.mpf(x.b), 30)}]")
+    print(f"{label}: [{outward(x.a, False)}, {outward(x.b, True)}]")
 
 
 k45 = iv.mpf(1) / 45

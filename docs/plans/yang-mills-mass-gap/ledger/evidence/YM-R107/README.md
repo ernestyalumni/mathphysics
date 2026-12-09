@@ -41,7 +41,7 @@ Each job is one process with one thread and the seed is in the job line. A rerun
 
 ## What was read
 
-1. `ti_n2.reduced.txt`: the unprojected cost at $\beta=12$ is $4.880\pm0.016$ and its two-point extrapolation $4.900$; Theorem 8 predicts $\log2+\kappa_G=4.89244$.
+1. `ti_n2.reduced.txt`: the unprojected cost at $\beta=12$ is $4.880\pm0.015$ and its two-point extrapolation $4.900$; Theorem 8 predicts $\log2+\kappa_G=4.89244$.
 2. `corr-ordered.report.txt`: effective mass of the small-direction Polyakov loop, $\ell=2$: $1.3145(10)$, $1.3119(8)$, $1.3052(12)$, $1.2917(10)$, $1.2826(9)$ at $\beta=64,32,16,8,6$; prediction $1.3170$ at $\beta=\infty$. $\ell=4$ at $\beta=64$: $0.764(10)$ at time distance 3, prediction $0.7478$.
 3. `corr-hot.report.txt`: the same mass for $\beta$ down to $1.4$ (hot starts). The lines for $\ell=2$ at $\beta=16$ and $32$ are invalid: the energy correlation (`EE`) does not decay, a frozen defect; they are kept as the record of that failure.
 
