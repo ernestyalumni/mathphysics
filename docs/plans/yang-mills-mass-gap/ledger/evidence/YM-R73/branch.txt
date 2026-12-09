@@ -1,63 +1,63 @@
 == One Z2 square, u = 1/2: branch points of the slab eigenvalues (zeros of tau^2 - 4 delta)
    Every zero of Z_short and Z_double for equal widths lies on |nu1| = |nu2|; the zeros with
    tau^2/delta = 4 cos^2(pi/2m) converge to these branch points as m grows.
-v=1/10  w= 1 | branch point ~-0.000000-1.826367i, +0.000000+1.826367i |z_b|~1.8263675 certified 2 in [1.8263656, 1.8263693) | disc zeros in |z|<1: 0 | curve distance ~1.8263675 at c~4.0000
+v=1/10  w= 1 | branch point ~+0.000000+1.826367i, -0.000000-1.826367i |z_b|~1.8263675 certified 2 in [1.8263656, 1.8263693) | disc zeros in |z|<1: 0 | curve distance ~1.8263675 at c~4.0000
 v=1/10  w= 2 | branch point ~+0.016125+3.438142i, +0.016125-3.438142i |z_b|~3.4381797 certified 2 in [3.4381763, 3.4381832) | disc zeros in |z|<1: 0 | curve distance ~3.4381797 at c~4.0000
 v=1/10  w= 3 | branch point ~+0.078354+5.972991i, +0.078354-5.972991i |z_b|~5.9735045 certified 2 in [5.9734985, 5.9735104) | disc zeros in |z|<1: 0 | curve distance ~5.9735045 at c~4.0000
 v=1/10  w= 4 | branch point ~+0.189395+9.660720i, +0.189395-9.660720i |z_b|~9.6625768 certified 2 in [9.6625671, 9.6625865) | disc zeros in |z|<1: 0 | curve distance ~9.6625768 at c~4.0000
 v=1/10  w= 6 | branch point ~-0.213403-17.795015i, -0.213403+17.795015i |z_b|~17.7962947 certified 2 in [17.7962769, 17.7963125) | disc zeros in |z|<1: 0 | curve distance ~17.7962947 at c~4.0000
-v=1/10  w= 8 | branch point ~-1.311059-18.580341i, -1.311059+18.580341i |z_b|~18.6265386 certified 2 in [18.6265200, 18.6265572) | disc zeros in |z|<1: 0 | curve distance ~18.6265386 at c~4.0000
+v=1/10  w= 8 | branch point ~-1.311059+18.580341i, -1.311059-18.580341i |z_b|~18.6265386 certified 2 in [18.6265200, 18.6265572) | disc zeros in |z|<1: 0 | curve distance ~18.6265386 at c~4.0000
 v=1/10  w=12 | branch point ~-2.253450+18.350458i, -2.253450-18.350458i |z_b|~18.4883028 certified 2 in [18.4882843, 18.4883213) | disc zeros in |z|<1: 0 | curve distance ~18.4883028 at c~4.0000
 v=1/10  w=16 | branch point ~-3.109752+18.041621i, -3.109752-18.041621i |z_b|~18.3076660 certified 2 in [18.3076478, 18.3076844) | disc zeros in |z|<1: 0 | curve distance ~18.3076660 at c~4.0000
-v=1/10  w=24 | branch point ~-4.666356-17.213966i, -4.666356+17.213966i |z_b|~17.8352322 certified 2 in [17.8352143, 17.8352500) | disc zeros in |z|<1: 0 | curve distance ~17.8352322 at c~4.0000
+v=1/10  w=24 | branch point ~-4.666356+17.213966i, -4.666356-17.213966i |z_b|~17.8352322 certified 2 in [17.8352143, 17.8352500) | disc zeros in |z|<1: 0 | curve distance ~17.8352322 at c~4.0000
 v=1/10  w=32 | branch point ~-5.972967+16.175097i, -5.972967-16.175097i |z_b|~17.2426825 certified 2 in [17.2426653, 17.2426997) | disc zeros in |z|<1: 0 | curve distance ~17.2426825 at c~4.0000
 v=1/10  w=48 | branch point ~-7.782185+13.796091i, -7.782185-13.796091i |z_b|~15.8396500 certified 2 in [15.8396342, 15.8396659) | disc zeros in |z|<1: 0 | curve distance ~15.8396500 at c~4.0000
 v=1/10  w=64 | branch point ~-8.658366+11.440179i, -8.658366-11.440179i |z_b|~14.3472994 certified 2 in [14.3472850, 14.3473137) | disc zeros in |z|<1: 0 | curve distance ~14.3472994 at c~4.0000
 v=1/3   w= 1 | branch point ~+0.000000+1.558666i, +0.000000-1.558666i |z_b|~1.5586659 certified 2 in [1.5586643, 1.5586674) | disc zeros in |z|<1: 0 | curve distance ~1.5586659 at c~4.0000
-v=1/3   w= 2 | branch point ~+0.078138-2.762264i, +0.078138+2.762264i |z_b|~2.7633688 certified 2 in [2.7633660, 2.7633715) | disc zeros in |z|<1: 0 | curve distance ~2.7633688 at c~4.0000
+v=1/3   w= 2 | branch point ~+0.078138+2.762264i, +0.078138-2.762264i |z_b|~2.7633688 certified 2 in [2.7633660, 2.7633715) | disc zeros in |z|<1: 0 | curve distance ~2.7633688 at c~4.0000
 v=1/3   w= 3 | branch point ~+0.274835+4.168426i, +0.274835-4.168426i |z_b|~4.1774765 certified 2 in [4.1774723, 4.1774806) | disc zeros in |z|<1: 0 | curve distance ~4.1774765 at c~4.0000
 v=1/3   w= 4 | branch point ~+0.248983+5.239923i, +0.248983-5.239923i |z_b|~5.2458352 certified 2 in [5.2458299, 5.2458404) | disc zeros in |z|<1: 0 | curve distance ~5.2458352 at c~4.0000
 v=1/3   w= 6 | branch point ~-0.772945+5.363332i, -0.772945-5.363332i |z_b|~5.4187430 certified 2 in [5.4187376, 5.4187484) | disc zeros in |z|<1: 0 | curve distance ~5.4187430 at c~4.0000
 v=1/3   w= 8 | branch point ~-1.204485+5.104315i, -1.204485-5.104315i |z_b|~5.2445038 certified 2 in [5.2444986, 5.2445090) | disc zeros in |z|<1: 0 | curve distance ~5.2445038 at c~4.0000
-v=1/3   w=12 | branch point ~-1.779354-4.534327i, -1.779354+4.534327i |z_b|~4.8709571 certified 2 in [4.8709522, 4.8709619) | disc zeros in |z|<1: 0 | curve distance ~4.8709571 at c~4.0000
+v=1/3   w=12 | branch point ~-1.779354+4.534327i, -1.779354-4.534327i |z_b|~4.8709571 certified 2 in [4.8709522, 4.8709619) | disc zeros in |z|<1: 0 | curve distance ~4.8709571 at c~4.0000
 v=1/3   w=16 | branch point ~-2.131964+3.922870i, -2.131964-3.922870i |z_b|~4.4647710 certified 2 in [4.4647665, 4.4647754) | disc zeros in |z|<1: 0 | curve distance ~4.4647710 at c~4.0000
 v=1/3   w=24 | branch point ~-2.356543-2.830305i, -2.356543+2.830305i |z_b|~3.6829232 certified 2 in [3.6829195, 3.6829268) | disc zeros in |z|<1: 0 | curve distance ~3.6829232 at c~4.0000
-v=1/3   w=32 | branch point ~-2.248572+2.034356i, -2.248572-2.034356i |z_b|~3.0322728 certified 2 in [3.0322697, 3.0322758) | disc zeros in |z|<1: 0 | curve distance ~3.0322728 at c~4.0000
-v=1/3   w=48 | branch point ~-1.804256+1.124139i, -1.804256-1.124139i |z_b|~2.1258006 certified 2 in [2.1257984, 2.1258027) | disc zeros in |z|<1: 0 | curve distance ~2.1258006 at c~4.0000
-v=1/3   w=64 | branch point ~-1.409129+0.687557i, -1.409129-0.687557i |z_b|~1.5679215 certified 2 in [1.5679200, 1.5679231) | disc zeros in |z|<1: 0 | curve distance ~1.5679215 at c~4.0000
-v=1/2   w= 1 | branch point ~-0.000000+1.433345i, +0.000000-1.433345i |z_b|~1.4333455 certified 2 in [1.4333441, 1.4333469) | disc zeros in |z|<1: 0 | curve distance ~1.4333455 at c~4.0000
-v=1/2   w= 2 | branch point ~+1.960977+1.391556i, +1.960977-1.391556i |z_b|~2.4045499 certified 2 in [2.4045475, 2.4045523) | disc zeros in |z|<1: 0 | curve distance ~2.4045499 at c~4.0000
-v=1/2   w= 3 | branch point ~+0.384290-3.429863i, +0.384290+3.429863i |z_b|~3.4513239 certified 2 in [3.4513205, 3.4513274) | disc zeros in |z|<1: 0 | curve distance ~3.4513239 at c~4.0000
-v=1/2   w= 4 | branch point ~+0.021082-3.673656i, +0.021082+3.673656i |z_b|~3.6737167 certified 2 in [3.6737130, 3.6737204) | disc zeros in |z|<1: 0 | curve distance ~3.6737167 at c~4.0000
+v=1/3   w=32 | branch point ~-2.248572-2.034356i, -2.248572+2.034356i |z_b|~3.0322728 certified 2 in [3.0322697, 3.0322758) | disc zeros in |z|<1: 0 | curve distance ~3.0322728 at c~4.0000
+v=1/3   w=48 | branch point ~-1.804256-1.124139i, -1.804256+1.124139i |z_b|~2.1258006 certified 2 in [2.1257984, 2.1258027) | disc zeros in |z|<1: 0 | curve distance ~2.1258006 at c~4.0000
+v=1/3   w=64 | branch point ~-1.409129-0.687557i, -1.409129+0.687557i |z_b|~1.5679215 certified 2 in [1.5679200, 1.5679231) | disc zeros in |z|<1: 0 | curve distance ~1.5679215 at c~4.0000
+v=1/2   w= 1 | branch point ~+0.000000+1.433345i, +0.000000-1.433345i |z_b|~1.4333455 certified 2 in [1.4333441, 1.4333469) | disc zeros in |z|<1: 0 | curve distance ~1.4333455 at c~4.0000
+v=1/2   w= 2 | branch point ~+1.960977-1.391556i, +1.960977+1.391556i |z_b|~2.4045499 certified 2 in [2.4045475, 2.4045523) | disc zeros in |z|<1: 0 | curve distance ~2.4045499 at c~4.0000
+v=1/2   w= 3 | branch point ~+0.384290+3.429863i, +0.384290-3.429863i |z_b|~3.4513239 certified 2 in [3.4513205, 3.4513274) | disc zeros in |z|<1: 0 | curve distance ~3.4513239 at c~4.0000
+v=1/2   w= 4 | branch point ~+0.021082+3.673656i, +0.021082-3.673656i |z_b|~3.6737167 certified 2 in [3.6737130, 3.6737204) | disc zeros in |z|<1: 0 | curve distance ~3.6737167 at c~4.0000
 v=1/2   w= 6 | branch point ~-0.739376+3.365929i, -0.739376-3.365929i |z_b|~3.4461798 certified 2 in [3.4461764, 3.4461833) | disc zeros in |z|<1: 0 | curve distance ~3.4461798 at c~4.0000
 v=1/2   w= 8 | branch point ~-1.041950+3.052903i, -1.041950-3.052903i |z_b|~3.2258140 certified 2 in [3.2258108, 3.2258173) | disc zeros in |z|<1: 0 | curve distance ~3.2258140 at c~4.0000
-v=1/2   w=12 | branch point ~-1.356906-2.438492i, -1.356906+2.438492i |z_b|~2.7905981 certified 2 in [2.7905953, 2.7906009) | disc zeros in |z|<1: 0 | curve distance ~2.7905981 at c~4.0000
-v=1/2   w=16 | branch point ~-1.440339+1.901670i, -1.440339-1.901670i |z_b|~2.3855657 certified 2 in [2.3855633, 2.3855681) | disc zeros in |z|<1: 0 | curve distance ~2.3855657 at c~4.0000
+v=1/2   w=12 | branch point ~-1.356906+2.438492i, -1.356906-2.438492i |z_b|~2.7905981 certified 2 in [2.7905953, 2.7906009) | disc zeros in |z|<1: 0 | curve distance ~2.7905981 at c~4.0000
+v=1/2   w=16 | branch point ~-1.440339-1.901670i, -1.440339+1.901670i |z_b|~2.3855657 certified 2 in [2.3855633, 2.3855681) | disc zeros in |z|<1: 0 | curve distance ~2.3855657 at c~4.0000
 v=1/2   w=24 | branch point ~-1.305234-1.163134i, -1.305234+1.163134i |z_b|~1.7482897 certified 2 in [1.7482880, 1.7482914) | disc zeros in |z|<1: 0 | curve distance ~1.7482897 at c~4.0000
-v=1/2   w=32 | branch point ~-1.080441+0.749020i, -1.080441-0.749020i |z_b|~1.3146796 certified 2 in [1.3146783, 1.3146809) | disc zeros in |z|<1: 0 | curve distance ~1.3146796 at c~4.0000
-v=1/2   w=48 | branch point ~-0.717991+0.364331i, -0.717991-0.364331i |z_b|~0.8051388 certified 2 in [0.8051379, 0.8051395) | disc zeros in |z|<1: 2 | curve distance ~0.8051388 at c~4.0000
-v=1/2   w=64 | branch point ~-0.490244+0.206156i, -0.490244-0.206156i |z_b|~0.5318267 certified 2 in [0.5318261, 0.5318272) | disc zeros in |z|<1: 2 | curve distance ~0.5318267 at c~4.0000
-v=2/3   w= 1 | branch point ~+0.000000+1.338519i, -0.000000-1.338519i |z_b|~1.3385189 certified 2 in [1.3385176, 1.3385203) | disc zeros in |z|<1: 0 | curve distance ~1.3385189 at c~4.0000
+v=1/2   w=32 | branch point ~-1.080441-0.749020i, -1.080441+0.749020i |z_b|~1.3146796 certified 2 in [1.3146783, 1.3146809) | disc zeros in |z|<1: 0 | curve distance ~1.3146796 at c~4.0000
+v=1/2   w=48 | branch point ~-0.717991-0.364331i, -0.717991+0.364331i |z_b|~0.8051388 certified 2 in [0.8051379, 0.8051395) | disc zeros in |z|<1: 2 | curve distance ~0.8051388 at c~4.0000
+v=1/2   w=64 | branch point ~-0.490244-0.206156i, -0.490244+0.206156i |z_b|~0.5318267 certified 2 in [0.5318261, 0.5318272) | disc zeros in |z|<1: 2 | curve distance ~0.5318267 at c~4.0000
+v=2/3   w= 1 | branch point ~+0.000000+1.338519i, +0.000000-1.338519i |z_b|~1.3385189 certified 2 in [1.3385176, 1.3385203) | disc zeros in |z|<1: 0 | curve distance ~1.3385189 at c~4.0000
 v=2/3   w= 2 | branch point ~+1.686225+1.354271i, +1.686225-1.354271i |z_b|~2.1627312 certified 2 in [2.1627291, 2.1627334) | disc zeros in |z|<1: 0 | curve distance ~2.1627312 at c~4.0000
-v=2/3   w= 3 | branch point ~+0.420460+2.806169i, +0.420460-2.806169i |z_b|~2.8374938 certified 2 in [2.8374909, 2.8374966) | disc zeros in |z|<1: 0 | curve distance ~2.8374938 at c~4.0000
-v=2/3   w= 4 | branch point ~-0.128390+2.738732i, -0.128390-2.738732i |z_b|~2.7417399 certified 2 in [2.7417371, 2.7417426) | disc zeros in |z|<1: 0 | curve distance ~2.7417399 at c~4.0000
+v=2/3   w= 3 | branch point ~+0.420460-2.806169i, +0.420460+2.806169i |z_b|~2.8374938 certified 2 in [2.8374909, 2.8374966) | disc zeros in |z|<1: 0 | curve distance ~2.8374938 at c~4.0000
+v=2/3   w= 4 | branch point ~-0.128390-2.738732i, -0.128390+2.738732i |z_b|~2.7417399 certified 2 in [2.7417371, 2.7417426) | disc zeros in |z|<1: 0 | curve distance ~2.7417399 at c~4.0000
 v=2/3   w= 6 | branch point ~-0.668215+2.334540i, -0.668215-2.334540i |z_b|~2.4282893 certified 2 in [2.4282869, 2.4282917) | disc zeros in |z|<1: 0 | curve distance ~2.4282893 at c~4.0000
 v=2/3   w= 8 | branch point ~-0.867126+2.004993i, -0.867126-2.004993i |z_b|~2.1844691 certified 2 in [2.1844670, 2.1844713) | disc zeros in |z|<1: 0 | curve distance ~2.1844691 at c~4.0000
 v=2/3   w=12 | branch point ~-0.992073-1.441741i, -0.992073+1.441741i |z_b|~1.7500929 certified 2 in [1.7500911, 1.7500946) | disc zeros in |z|<1: 0 | curve distance ~1.7500929 at c~4.0000
 v=2/3   w=16 | branch point ~-0.944692-1.031546i, -0.944692+1.031546i |z_b|~1.3987603 certified 2 in [1.3987589, 1.3987617) | disc zeros in |z|<1: 0 | curve distance ~1.3987603 at c~4.0000
-v=2/3   w=24 | branch point ~-0.730577+0.561727i, -0.730577-0.561727i |z_b|~0.9215643 certified 2 in [0.9215634, 0.9215652) | disc zeros in |z|<1: 2 | curve distance ~0.9215643 at c~4.0000
-v=2/3   w=32 | branch point ~-0.540570+0.336318i, -0.540570-0.336318i |z_b|~0.6366517 certified 2 in [0.6366511, 0.6366524) | disc zeros in |z|<1: 2 | curve distance ~0.6366517 at c~4.0000
-v=2/3   w=48 | branch point ~-0.302050+0.147578i, -0.302050-0.147578i |z_b|~0.3361753 certified 2 in [0.3361750, 0.3361757) | disc zeros in |z|<1: 2 | curve distance ~0.3361753 at c~4.0000
-v=2/3   w=64 | branch point ~-0.176567+0.075913i, -0.176567-0.075913i |z_b|~0.1921942 certified 2 in [0.1921940, 0.1921944) | disc zeros in |z|<1: 2 | curve distance ~0.1921942 at c~4.0000
-v=9/10  w= 1 | branch point ~+0.000000+1.237745i, +0.000000-1.237745i |z_b|~1.2377450 certified 2 in [1.2377438, 1.2377463) | disc zeros in |z|<1: 0 | curve distance ~1.2377450 at c~4.0000
+v=2/3   w=24 | branch point ~-0.730577-0.561727i, -0.730577+0.561727i |z_b|~0.9215643 certified 2 in [0.9215634, 0.9215652) | disc zeros in |z|<1: 2 | curve distance ~0.9215643 at c~4.0000
+v=2/3   w=32 | branch point ~-0.540570-0.336318i, -0.540570+0.336318i |z_b|~0.6366517 certified 2 in [0.6366511, 0.6366524) | disc zeros in |z|<1: 2 | curve distance ~0.6366517 at c~4.0000
+v=2/3   w=48 | branch point ~-0.302050-0.147578i, -0.302050+0.147578i |z_b|~0.3361753 certified 2 in [0.3361750, 0.3361757) | disc zeros in |z|<1: 2 | curve distance ~0.3361753 at c~4.0000
+v=2/3   w=64 | branch point ~-0.176567-0.075913i, -0.176567+0.075913i |z_b|~0.1921942 certified 2 in [0.1921940, 0.1921944) | disc zeros in |z|<1: 2 | curve distance ~0.1921942 at c~4.0000
+v=9/10  w= 1 | branch point ~-0.000000+1.237745i, +0.000000-1.237745i |z_b|~1.2377450 certified 2 in [1.2377438, 1.2377463) | disc zeros in |z|<1: 0 | curve distance ~1.2377450 at c~4.0000
 v=9/10  w= 2 | branch point ~+1.415674+1.318484i, +1.415674-1.318484i |z_b|~1.9345630 certified 2 in [1.9345611, 1.9345650) | disc zeros in |z|<1: 0 | curve distance ~1.9345630 at c~4.0000
-v=9/10  w= 3 | branch point ~+0.311961-2.148053i, +0.311961+2.148053i |z_b|~2.1705875 certified 2 in [2.1705853, 2.1705896) | disc zeros in |z|<1: 0 | curve distance ~2.1705875 at c~4.0000
-v=9/10  w= 4 | branch point ~-0.213843-1.949128i, -0.213843+1.949128i |z_b|~1.9608238 certified 2 in [1.9608218, 1.9608257) | disc zeros in |z|<1: 0 | curve distance ~1.9608238 at c~4.0000
+v=9/10  w= 3 | branch point ~+0.311961+2.148053i, +0.311961-2.148053i |z_b|~2.1705875 certified 2 in [2.1705853, 2.1705896) | disc zeros in |z|<1: 0 | curve distance ~2.1705875 at c~4.0000
+v=9/10  w= 4 | branch point ~-0.213843+1.949128i, -0.213843-1.949128i |z_b|~1.9608238 certified 2 in [1.9608218, 1.9608257) | disc zeros in |z|<1: 0 | curve distance ~1.9608238 at c~4.0000
 v=9/10  w= 6 | branch point ~-0.553074+1.518555i, -0.553074-1.518555i |z_b|~1.6161375 certified 2 in [1.6161359, 1.6161391) | disc zeros in |z|<1: 0 | curve distance ~1.6161375 at c~4.0000
 v=9/10  w= 8 | branch point ~-0.643586+1.207423i, -0.643586-1.207423i |z_b|~1.3682370 certified 2 in [1.3682356, 1.3682383) | disc zeros in |z|<1: 0 | curve distance ~1.3682370 at c~4.0000
-v=9/10  w=12 | branch point ~-0.621428+0.763331i, -0.621428-0.763331i |z_b|~0.9842998 certified 2 in [0.9842988, 0.9843008) | disc zeros in |z|<1: 2 | curve distance ~0.9842998 at c~4.0000
-v=9/10  w=16 | branch point ~-0.519234+0.497394i, -0.519234-0.497394i |z_b|~0.7190305 certified 2 in [0.7190298, 0.7190312) | disc zeros in |z|<1: 2 | curve distance ~0.7190305 at c~4.0000
-v=9/10  w=24 | branch point ~-0.330757+0.238603i, -0.330757-0.238603i |z_b|~0.4078378 certified 2 in [0.4078373, 0.4078382) | disc zeros in |z|<1: 2 | curve distance ~0.4078378 at c~4.0000
+v=9/10  w=12 | branch point ~-0.621428-0.763331i, -0.621428+0.763331i |z_b|~0.9842998 certified 2 in [0.9842988, 0.9843008) | disc zeros in |z|<1: 2 | curve distance ~0.9842998 at c~4.0000
+v=9/10  w=16 | branch point ~-0.519234-0.497394i, -0.519234+0.497394i |z_b|~0.7190305 certified 2 in [0.7190298, 0.7190312) | disc zeros in |z|<1: 2 | curve distance ~0.7190305 at c~4.0000
+v=9/10  w=24 | branch point ~-0.330757-0.238603i, -0.330757+0.238603i |z_b|~0.4078378 certified 2 in [0.4078373, 0.4078382) | disc zeros in |z|<1: 2 | curve distance ~0.4078378 at c~4.0000
 v=9/10  w=32 | branch point ~-0.209212+0.129479i, -0.209212-0.129479i |z_b|~0.2460377 certified 2 in [0.2460374, 0.2460379) | disc zeros in |z|<1: 2 | curve distance ~0.2460377 at c~4.0000
-v=9/10  w=48 | branch point ~-0.087368+0.046645i, -0.087368-0.046645i |z_b|~0.0990401 certified 2 in [0.0990400, 0.0990402) | disc zeros in |z|<1: 2 | curve distance ~0.0990401 at c~4.0000
-v=9/10  w=64 | branch point ~-0.037962+0.019089i, -0.037962-0.019089i |z_b|~0.0424915 certified 2 in [0.0424914, 0.0424916) | disc zeros in |z|<1: 2 | curve distance ~0.0424915 at c~4.0000
+v=9/10  w=48 | branch point ~-0.087368-0.046645i, -0.087368+0.046645i |z_b|~0.0990401 certified 2 in [0.0990400, 0.0990402) | disc zeros in |z|<1: 2 | curve distance ~0.0990401 at c~4.0000
+v=9/10  w=64 | branch point ~-0.037962-0.019089i, -0.037962+0.019089i |z_b|~0.0424915 certified 2 in [0.0424914, 0.0424916) | disc zeros in |z|<1: 2 | curve distance ~0.0424915 at c~4.0000

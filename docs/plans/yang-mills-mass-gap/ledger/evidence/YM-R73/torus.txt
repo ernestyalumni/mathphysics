@@ -1,6 +1,6 @@
 == Z2 2x2 periodic torus: 8 links, 4 plaquettes, 32 gauge classes
 Z2 2x2 periodic torus u=1/2 v=1/10 widths 2x2 | m=2 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 128/244140625
-    Z_short   deg   24  nearest ~+2.229989-1.074936i, +2.229989+1.074936i |z|~2.4755482  certified 2 zero(s) in 2.475545704 <= |z| < 2.475550652; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_short   deg   24  nearest ~+2.229989+1.074936i, +2.229989-1.074936i |z|~2.4755482  certified 2 zero(s) in 2.475545704 <= |z| < 2.475550652; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     Z_double  deg   48  nearest ~+2.534724-0.651299i, +2.534724+0.651299i |z|~2.6170627  certified 2 zero(s) in 2.617060065 <= |z| < 2.617065251; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     radius of log(Zs^2/Zd) about 0: ~2.4755482 (nearest singularity: zero of Z_short); kappa at z=1: 3.317053e-2
 Z2 2x2 periodic torus u=1/2 v=1/10 widths 2x4 | m=4 | deg Zs=48 Zd=96 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 2048/59604644775390625
@@ -13,7 +13,7 @@ Z2 2x2 periodic torus u=1/2 v=1/3 widths 2x2 | m=2 | deg Zs=24 Zd=48 | deg gcd(Z
     radius of log(Zs^2/Zd) about 0: ~1.5684594 (nearest singularity: zero of Z_short); kappa at z=1: 7.069287e-2
 Z2 2x2 periodic torus u=1/2 v=1/3 widths 2x4 | m=4 | deg Zs=48 Zd=96 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 524288/1001129150390625
     Z_short   deg   48  nearest ~+1.346979+0.903375i, +1.346979-0.903375i |z|~1.6218627  not certified; zeros in |z|<1: 0, in |z|<2: 6 (certified)
-    Z_double  deg   96  nearest ~+1.366614+0.841348i, +1.366614-0.841348i |z|~1.6048360  not certified; zeros in |z|<1: 0, in |z|<2: 10 (certified)
+    Z_double  deg   96  nearest ~+1.366614-0.841348i, +1.366614+0.841348i |z|~1.6048360  not certified; zeros in |z|<1: 0, in |z|<2: 10 (certified)
     radius of log(Zs^2/Zd) about 0: ~1.6048360 (nearest singularity: zero of Z_double); kappa at z=1: 1.055232e-3
 Z2 2x2 periodic torus u=1/2 v=2/3 widths 2x2 | m=2 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 32768/31640625
     Z_short   deg   24  nearest ~+0.752592+0.576767i, +0.752592-0.576767i |z|~0.9481853  certified 2 zero(s) in 0.948184371 <= |z| < 0.948186219; zeros in |z|<1: 2, in |z|<2: 10 (certified)

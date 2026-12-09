@@ -1,30 +1,30 @@
 == S3 on the one-plaquette torus (two holonomies, commutator weight 1 + v[ab != ba])
 S3 1x1 torus v=1/10 widths 2x2 | m=2 | deg Zs=6 Zd=12 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 42898906867/86093442000
     Z_short   deg    6  nearest ~-0.935649-2.307590i, -0.935649+2.307590i |z|~2.4900627  certified 2 zero(s) in 2.490060151 <= |z| < 2.490065157; zeros in |z|<1: 0, in |z|<2: 0 (certified)
-    Z_double  deg   12  nearest ~-2.357289+1.505153i, -2.357289-1.505153i |z|~2.7968369  certified 2 zero(s) in 2.796834171 <= |z| < 2.796839714; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_double  deg   12  nearest ~-2.357289-1.505153i, -2.357289+1.505153i |z|~2.7968369  certified 2 zero(s) in 2.796834171 <= |z| < 2.796839714; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     radius of log(Zs^2/Zd) about 0: ~2.4900627 (nearest singularity: zero of Z_short); kappa at z=1: 4.411311e-1
 S3 1x1 torus v=1/10 widths 2x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 18414603153175971799099/592966460432589120000000
-    Z_short   deg   12  nearest ~-2.357289+1.505153i, -2.357289-1.505153i |z|~2.7968369  certified 2 zero(s) in 2.796834171 <= |z| < 2.796839714; zeros in |z|<1: 0, in |z|<2: 0 (certified)
-    Z_double  deg   24  nearest ~-2.730494+0.853791i, -2.730494-0.853791i |z|~2.8608663  certified 2 zero(s) in 2.860863388 <= |z| < 2.860869110; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_short   deg   12  nearest ~-2.357289-1.505153i, -2.357289+1.505153i |z|~2.7968369  certified 2 zero(s) in 2.796834171 <= |z| < 2.796839714; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_double  deg   24  nearest ~-2.730494-0.853791i, -2.730494+0.853791i |z|~2.8608663  certified 2 zero(s) in 2.860863388 <= |z| < 2.860869110; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     radius of log(Zs^2/Zd) about 0: ~2.7968369 (nearest singularity: zero of Z_short); kappa at z=1: 2.791562e-2
 S3 1x1 torus v=1/10 widths 2x8 | m=8 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 8; [z^8] = 849877385650577755433902400028352147506463957/7032184463959065568579274934847488000000000000000
-    Z_short   deg   24  nearest ~-2.730494+0.853791i, -2.730494-0.853791i |z|~2.8608663  not certified; zeros in |z|<1: 0, in |z|<2: 0 (certified)
-    Z_double  deg   48  nearest ~-2.895133+0.479208i, -2.895133-0.479208i |z|~2.9345250  not certified; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_short   deg   24  nearest ~-2.730494-0.853791i, -2.730494+0.853791i |z|~2.8608663  not certified; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_double  deg   48  nearest ~-2.895133-0.479208i, -2.895133+0.479208i |z|~2.9345250  not certified; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     radius of log(Zs^2/Zd) about 0: ~2.8608663 (nearest singularity: zero of Z_short); kappa at z=1: 1.048007e-4
 S3 1x1 torus v=1/10 widths 3x2 | m=2 | deg Zs=6 Zd=12 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 98882982284248091/799858345104000000
     Z_short   deg    6  nearest ~-2.977299+4.352874i, -2.977299-4.352874i |z|~5.2736914  certified 2 zero(s) in 5.273686111 <= |z| < 5.273696661; zeros in |z|<1: 0, in |z|<2: 0 (certified)
-    Z_double  deg   12  nearest ~-3.678305-1.461983i, -3.678305+1.461983i |z|~3.9581967  certified 2 zero(s) in 3.958192706 <= |z| < 3.958200634; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_double  deg   12  nearest ~-3.678305+1.461983i, -3.678305-1.461983i |z|~3.9581967  certified 2 zero(s) in 3.958192706 <= |z| < 3.958200634; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     radius of log(Zs^2/Zd) about 0: ~3.9581967 (nearest singularity: zero of Z_double); kappa at z=1: 1.127890e-1
 S3 1x1 torus v=1/10 widths 3x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 196407507969630009356966833620209/102363739557201529723330560000000000
-    Z_short   deg   12  nearest ~-3.678305-1.461983i, -3.678305+1.461983i |z|~3.9581967  certified 2 zero(s) in 3.958192706 <= |z| < 3.958200634; zeros in |z|<1: 0, in |z|<2: 0 (certified)
-    Z_double  deg   24  nearest ~-3.815094+0.768627i, -3.815094-0.768627i |z|~3.8917512  certified 2 zero(s) in 3.891747296 <= |z| < 3.891755044; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_short   deg   12  nearest ~-3.678305+1.461983i, -3.678305-1.461983i |z|~3.9581967  certified 2 zero(s) in 3.958192706 <= |z| < 3.958200634; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_double  deg   24  nearest ~-3.815094-0.768627i, -3.815094+0.768627i |z|~3.8917512  certified 2 zero(s) in 3.891747296 <= |z| < 3.891755044; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     radius of log(Zs^2/Zd) about 0: ~3.8917512 (nearest singularity: zero of Z_double); kappa at z=1: 1.698894e-3
 S3 1x1 torus v=1/10 widths 3x8 | m=8 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 8; [z^8] = 188795575674026703183133034715069381621197330224970457866270368321/403012891389791739556655693659511905079214578073600000000000000000000000
-    Z_short   deg   24  nearest ~-3.815094+0.768627i, -3.815094-0.768627i |z|~3.8917512  not certified; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_short   deg   24  nearest ~-3.815094-0.768627i, -3.815094+0.768627i |z|~3.8917512  not certified; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     Z_double  deg   48  nearest ~-3.913043-0.398516i, -3.913043+0.398516i |z|~3.9332841  not certified; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     radius of log(Zs^2/Zd) about 0: ~3.8917512 (nearest singularity: zero of Z_short); kappa at z=1: 4.187849e-7
 S3 1x1 torus v=1/3 widths 2x2 | m=2 | deg Zs=6 Zd=12 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 1744820354/3486784401
-    Z_short   deg    6  nearest ~-1.773022+1.740028i, -1.773022-1.740028i |z|~2.4842110  certified 2 zero(s) in 2.484208584 <= |z| < 2.484213531; zeros in |z|<1: 0, in |z|<2: 0 (certified)
+    Z_short   deg    6  nearest ~-1.773022-1.740028i, -1.773022+1.740028i |z|~2.4842110  certified 2 zero(s) in 2.484208584 <= |z| < 2.484213531; zeros in |z|<1: 0, in |z|<2: 0 (certified)
     Z_double  deg   12  nearest ~-1.654847-0.605939i, -1.654847+0.605939i |z|~1.7622940  certified 2 zero(s) in 1.762292266 <= |z| < 1.762295783; zeros in |z|<1: 0, in |z|<2: 2 (certified)
     radius of log(Zs^2/Zd) about 0: ~1.7622940 (nearest singularity: zero of Z_double); kappa at z=1: 3.939213e-1
 S3 1x1 torus v=1/3 widths 2x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 12285801091292778973/389045294689821721632
@@ -33,34 +33,34 @@ S3 1x1 torus v=1/3 widths 2x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defec
     radius of log(Zs^2/Zd) about 0: ~1.7405700 (nearest singularity: zero of Z_double); kappa at z=1: 2.577844e-2
 S3 1x1 torus v=1/3 widths 2x8 | m=8 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 8; [z^8] = 156427428559593813273017914760749251337/1210849930562321803805353658010691973947392
     Z_short   deg   24  nearest ~-1.709444+0.327696i, -1.709444-0.327696i |z|~1.7405700  not certified; zeros in |z|<1: 0, in |z|<2: 2 (certified)
-    Z_double  deg   48  nearest ~-1.751865+0.172246i, -1.751866-0.172246i |z|~1.7603129  not certified; zeros in |z|<1: 0, in |z|<2: 6 (certified)
+    Z_double  deg   48  nearest ~-1.751866-0.172246i, -1.751866+0.172246i |z|~1.7603129  not certified; zeros in |z|<1: 0, in |z|<2: 6 (certified)
     radius of log(Zs^2/Zd) about 0: ~1.7405700 (nearest singularity: zero of Z_short); kappa at z=1: 1.423644e-4
 S3 1x1 torus v=1/3 widths 3x2 | m=2 | deg Zs=6 Zd=12 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 75163292773421/583096733580816
-    Z_short   deg    6  nearest ~-1.521400+0.560909i, -1.521400-0.560909i |z|~1.6215045  certified 2 zero(s) in 1.621502876 <= |z| < 1.621506095; zeros in |z|<1: 0, in |z|<2: 2 (certified)
+    Z_short   deg    6  nearest ~-1.521400-0.560909i, -1.521400+0.560909i |z|~1.6215045  certified 2 zero(s) in 1.621502876 <= |z| < 1.621506095; zeros in |z|<1: 0, in |z|<2: 2 (certified)
     Z_double  deg   12  nearest ~-1.528607-0.327351i, -1.528607+0.327351i |z|~1.5632655  certified 2 zero(s) in 1.563263893 <= |z| < 1.563266993; zeros in |z|<1: 0, in |z|<2: 4 (certified)
     radius of log(Zs^2/Zd) about 0: ~1.5632655 (nearest singularity: zero of Z_double); kappa at z=1: 1.005417e-1
 S3 1x1 torus v=1/3 widths 3x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 3041063575771673185396368593/1360007202850468453942412903424
     Z_short   deg   12  nearest ~-1.528607-0.327351i, -1.528607+0.327351i |z|~1.5632655  certified 2 zero(s) in 1.563263893 <= |z| < 1.563266993; zeros in |z|<1: 0, in |z|<2: 4 (certified)
-    Z_double  deg   24  nearest ~-1.539818+0.164378i, -1.539818-0.164378i |z|~1.5485668  certified 2 zero(s) in 1.548565209 <= |z| < 1.548568308; zeros in |z|<1: 0, in |z|<2: 8 (certified)
+    Z_double  deg   24  nearest ~-1.539818-0.164378i, -1.539818+0.164378i |z|~1.5485668  certified 2 zero(s) in 1.548565209 <= |z| < 1.548568308; zeros in |z|<1: 0, in |z|<2: 8 (certified)
     radius of log(Zs^2/Zd) about 0: ~1.5485668 (nearest singularity: zero of Z_double); kappa at z=1: 1.830427e-3
 S3 1x1 torus v=1/3 widths 3x8 | m=8 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 8; [z^8] = 5991995353230932541944246447838431983363486601893507505/7398478367220620998377081099919756069234549786736214203695104
-    Z_short   deg   24  nearest ~-1.539818+0.164378i, -1.539818-0.164378i |z|~1.5485668  not certified; zeros in |z|<1: 0, in |z|<2: 8 (certified)
-    Z_double  deg   48  nearest ~-1.539617+0.085091i |z|~1.5419661  not certified; zeros in |z|<1: 0, in |z|<2: 16 (certified)
-    radius of log(Zs^2/Zd) about 0: ~1.5419661 (nearest singularity: zero of Z_double); kappa at z=1: 9.980833e-7
+    Z_short   deg   24  nearest ~-1.539818-0.164378i, -1.539818+0.164378i |z|~1.5485668  not certified; zeros in |z|<1: 0, in |z|<2: 8 (certified)
+    Z_double  deg   48  nearest ~-1.540387+0.083841i |z|~1.5426671  not certified; zeros in |z|<1: 0, in |z|<2: 16 (certified)
+    radius of log(Zs^2/Zd) about 0: ~1.5426671 (nearest singularity: zero of Z_double); kappa at z=1: 9.980833e-7
 S3 1x1 torus v=1 widths 2x2 | m=2 | deg Zs=6 Zd=12 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 24372236/43046721
-    Z_short   deg    6  nearest ~-0.715062+0.276307i, -0.715062-0.276307i |z|~0.7665893  certified 2 zero(s) in 0.766588509 <= |z| < 0.766590059; zeros in |z|<1: 2, in |z|<2: 2 (certified)
-    Z_double  deg   12  nearest ~-0.704796+0.157914i, -0.704796-0.157914i |z|~0.7222704  certified 2 zero(s) in 0.722269654 <= |z| < 0.722271085; zeros in |z|<1: 4, in |z|<2: 4 (certified)
+    Z_short   deg    6  nearest ~-0.715062-0.276307i, -0.715062+0.276307i |z|~0.7665893  certified 2 zero(s) in 0.766588509 <= |z| < 0.766590059; zeros in |z|<1: 2, in |z|<2: 2 (certified)
+    Z_double  deg   12  nearest ~-0.704796-0.157914i, -0.704796+0.157914i |z|~0.7222704  certified 2 zero(s) in 0.722269654 <= |z| < 0.722271085; zeros in |z|<1: 4, in |z|<2: 4 (certified)
     radius of log(Zs^2/Zd) about 0: ~0.7222704 (nearest singularity: zero of Z_double); kappa at z=1: 3.426810e-1
 S3 1x1 torus v=1 widths 2x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 2681143420959685/59296646043258912
-    Z_short   deg   12  nearest ~-0.704796+0.157914i, -0.704796-0.157914i |z|~0.7222704  certified 2 zero(s) in 0.722269654 <= |z| < 0.722271085; zeros in |z|<1: 4, in |z|<2: 4 (certified)
-    Z_double  deg   24  nearest ~-0.712190+0.080475i, -0.712190-0.080475i |z|~0.7167224  certified 2 zero(s) in 0.716721654 <= |z| < 0.716723084; zeros in |z|<1: 8, in |z|<2: 8 (certified)
+    Z_short   deg   12  nearest ~-0.704796-0.157914i, -0.704796+0.157914i |z|~0.7222704  certified 2 zero(s) in 0.722269654 <= |z| < 0.722271085; zeros in |z|<1: 4, in |z|<2: 4 (certified)
+    Z_double  deg   24  nearest ~-0.712190-0.080475i, -0.712190+0.080475i |z|~0.7167224  certified 2 zero(s) in 0.716721654 <= |z| < 0.716723084; zeros in |z|<1: 8, in |z|<2: 8 (certified)
     radius of log(Zs^2/Zd) about 0: ~0.7167224 (nearest singularity: zero of Z_double); kappa at z=1: 3.438809e-2
 S3 1x1 torus v=1 widths 2x8 | m=8 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 8; [z^8] = 10306767901566375876288264338713/28128737855836262274317099739389952
-    Z_short   deg   24  nearest ~-0.712190+0.080475i, -0.712190-0.080475i |z|~0.7167224  not certified; zeros in |z|<1: 8, in |z|<2: 8 (certified)
-    Z_double  deg   48  nearest ~-0.712587-0.041026i |z|~0.7137665  not certified; zeros in |z|<1: 16, in |z|<2: 16 (certified)
-    radius of log(Zs^2/Zd) about 0: ~0.7137665 (nearest singularity: zero of Z_double); kappa at z=1: 4.727366e-4
+    Z_short   deg   24  nearest ~-0.712190-0.080475i, -0.712190+0.080475i |z|~0.7167224  not certified; zeros in |z|<1: 8, in |z|<2: 8 (certified)
+    Z_double  deg   48  nearest ~-0.713139-0.040495i |z|~0.7142883  not certified; zeros in |z|<1: 16, in |z|<2: 16 (certified)
+    radius of log(Zs^2/Zd) about 0: ~0.7142883 (nearest singularity: zero of Z_double); kappa at z=1: 4.727366e-4
 S3 1x1 torus v=1 widths 3x2 | m=2 | deg Zs=6 Zd=12 | deg gcd(Zs,Zd)=0 | defect zero below degree 2; [z^2] = 266708516177/799858345104
-    Z_short   deg    6  nearest ~-0.315036+0.149269i, -0.315036-0.149269i |z|~0.3486098  certified 2 zero(s) in 0.348609507 <= |z| < 0.348610163; zeros in |z|<1: 2, in |z|<2: 2 (certified)
+    Z_short   deg    6  nearest ~-0.315036-0.149269i, -0.315036+0.149269i |z|~0.3486098  certified 2 zero(s) in 0.348609507 <= |z| < 0.348610163; zeros in |z|<1: 2, in |z|<2: 2 (certified)
     Z_double  deg   12  nearest ~-0.291588-0.188026i, -0.291588+0.188026i |z|~0.3469543  certified 2 zero(s) in 0.346953988 <= |z| < 0.346954644; zeros in |z|<1: 4, in |z|<2: 4 (certified)
     radius of log(Zs^2/Zd) about 0: ~0.3469543 (nearest singularity: zero of Z_double); kappa at z=1: 1.058866e-1
 S3 1x1 torus v=1 widths 3x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defect zero below degree 4; [z^4] = 63851071411493192644721/2559093488930038243083264
@@ -69,5 +69,5 @@ S3 1x1 torus v=1 widths 3x4 | m=4 | deg Zs=12 Zd=24 | deg gcd(Zs,Zd)=0 | defect 
     radius of log(Zs^2/Zd) about 0: ~0.3467272 (nearest singularity: zero of Z_double); kappa at z=1: 3.934237e-3
 S3 1x1 torus v=1 widths 3x8 | m=8 | deg Zs=24 Zd=48 | deg gcd(Zs,Zd)=0 | defect zero below degree 8; [z^8] = 4059327484164888747988226355450057327505427537/26195837940336463071182620087868273830148947574784
     Z_short   deg   24  nearest ~-0.284713-0.197885i, -0.284713+0.197885i |z|~0.3467272  not certified; zeros in |z|<1: 8, in |z|<2: 8 (certified)
-    Z_double  deg   48  nearest ~-0.282926-0.200340i, -0.282926+0.200340i |z|~0.3466749  not certified; zeros in |z|<1: 16, in |z|<2: 16 (certified)
+    Z_double  deg   48  nearest ~-0.282926+0.200340i, -0.282926-0.200340i |z|~0.3466749  not certified; zeros in |z|<1: 16, in |z|<2: 16 (certified)
     radius of log(Zs^2/Zd) about 0: ~0.3466749 (nearest singularity: zero of Z_double); kappa at z=1: 7.117508e-6

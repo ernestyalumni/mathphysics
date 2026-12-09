@@ -8,16 +8,16 @@ The packet answers the second question that the first independent review of YM-R
 
 ## Result
 
-1. **Obstruction at a YM-R71 control.** In the exact S3 control of YM-R71 the series of \(\log(Z_{\rm s}^2/Z_{\rm d})\) about \(z=0\) has radius \(0.387389\ldots<1\): \(\gcd(Z_{\rm s},Z_{\rm d})=1\), and the nearest singularity is a conjugate pair of zeros of \(Z_{\rm d}\). \(Z_{\rm s}\) has a real zero in \([-0.3945635,-0.3945627]\); the two polynomials have 5 and 10 zeros in \(|z|<1\). The physical value is \(\kappa=3.93\cdot10^{-3}\). The \(\mathbb Z_2\) control of YM-R71 is zero-free on \(|z|\le2\), with radius \(3.04100\).
+1. **Obstruction at a YM-R71 control.** In the exact S3 control of YM-R71 the series of \(\log(Z_{\rm s}^2/Z_{\rm d})\) about \(z=0\) has radius \(0.387389\ldots<1\): \(\gcd(Z_{\rm s},Z_{\rm d})=1\), and the nearest singularity is a conjugate pair of zeros of \(Z_{\rm d}\). \(Z_{\rm s}\) has a real zero in \([-0.3945635,-0.3945627]\); the two polynomials have 5 and 10 zeros in \(|z|<1\). The physical value is \(\kappa=3.93\cdot10^{-3}\). This control lies outside the small-mark hypothesis of YM-R71: its electric marks reach \(5/4\) at \(w=2\), and its square marks are bounded only by \(2^w-1=7\) at \(w=3\). The \(\mathbb Z_2\) control of YM-R71 is zero-free on \(|z|\le2\), with radius \(3.04100\).
 2. **Mechanism on one square.** For \(m\) slabs of equal width, \(Z_{\rm s}=\nu_1^m+\nu_2^m\) and \(Z_{\rm d}=\nu_1^{2m}+\nu_2^{2m}\), where \(\nu_{1,2}(z)\) are the eigenvalues of the slab kernel. Hence every zero lies on \(|\nu_1|=|\nu_2|\), a common zero requires both eigenvalues to vanish (and the tested polynomials are coprime), and as \(m\to\infty\) some zeros converge to the eigenvalue branch points \(\tau^2=4\delta\). The nearest simple branch point bounds the limiting radius from above under the lemma’s hypotheses. In the tested rows the floating curve scan places the minimum there; the global minimum is uncertified.
-3. **No uniform radius as the slab accumulates magnetic weight.** At temporal weight \(u=1/2\) and fixed magnetic weight \(v\), \(|z_b|\) first grows with the width \(w\) and then decreases roughly geometrically. Certified values: \(|z_b|=0.98430\) at \((v,w)=(9/10,12)\), \(0.92156\) at \((2/3,24)\), and \(0.80514\) at \((1/2,48)\). At \((9/10,4)\), \(Z_{\rm s}\) has zeros in \(|z|<2\) from \(m=8\) on. At \((9/10,12)\) it has zeros in \(|z|<1\) from \(m=6\), so the log-ratio radius is below one from \(m=3\). In these cases the electric marks are at most \(1/16\).
-4. **Spatial size.** At fixed slab data the radius decreases with the spatial graph. At \((v,w,m)=(2/3,2,2)\) it is \(2.2196\) on one square and \(0.91401\) on the \(2\times2\) periodic \(\mathbb Z_2\) torus, where the nearest zeros lie at \(0.716\pm0.568i\). The S3 radius is \(0.347\) at \(v=1,w=3\) and \(1.54\) at \(v=1/3\).
+3. **No uniform radius as the slab accumulates magnetic weight.** At temporal weight \(u=1/2\) and fixed magnetic weight \(v\), \(|z_b|\) first grows with the width \(w\) and then decreases roughly geometrically. Certified values: \(|z_b|=0.98430\) at \((v,w)=(9/10,12)\), \(0.92156\) at \((2/3,24)\), and \(0.80514\) at \((1/2,48)\). At \((9/10,4)\), \(Z_{\rm s}\) first has zeros in \(|z|<2\) at \(m=8\). At \((9/10,12)\) it first has zeros in \(|z|<1\) at \(m=6\), so the log-ratio radius is already below one at \(m=3\) and stays below one for all large \(m\). In these cases the electric marks are at most \(1/16\).
+4. **Spatial size.** At fixed slab data the radius decreases with the spatial graph, in every tested row of the strips \(1\times1\), \(1\times2\), \(1\times3\). At \((v,w,m)=(9/10,12,2)\) it is \(1.0103\), \(0.88222\) and \(0.82147\), so size alone moves it below one. At \((9/10,12,4)\) on the \(1\times2\) strip it lies in \([448089/524288,224045/262144)\) (corrected; see Evidence). At \((2/3,2,2)\) it is \(2.2196\) on one square and \(0.91401\) on the \(2\times2\) periodic torus, whose nearest zeros lie at \(0.716\pm0.568i\). The S3 radius is \(0.347\) at \(v=1,w=3\).
 5. **The physical ratio.** On \([0,1]\) every factor \(1+xf\) is nonnegative, so \(Z_{\rm s},Z_{\rm d}>0\) and \(\log(Z_{\rm s}^2/Z_{\rm d})\) is real-analytic there. On one square the curve \(|\nu_1|=|\nu_2|\) keeps a positive distance from \([0,1]\) for all \(m\), and \(0\le\kappa\le2r^m\) with \(r=\nu_2(1)/\nu_1(1)\). The obstructions above therefore concern the disk about \(0\), not the segment \([0,1]\).
 6. **Missing step for SU(2).** Estimate (5) of YM-R71 requires, uniformly in the side \(2t\) and the period, a zero-free disk of radius larger than one, or a neighborhood of \([0,1]\) with conformal control. On one square equimodularity constrains the zeros. In higher dimension several eigenvalues can cancel in a trace, including eigenvalues from different center sectors. A uniform Taylor-tail estimate also needs control of the analytic logarithm on the chosen contour, for instance via a bound on the complete normalized excited trace. Finite-size data certify no growing-volume bound.
 
 ## Labels
 
-- Items 1, 3 and 4, numbers: **reproduced**. The polynomials are exact and have rational coefficients. Nearest-zero annuli, disk counts and \(\gcd=1\) are certified exactly (Schur–Cohn counts, a modular gcd test and a sign change). Zero locations and the word "roughly geometric" are floating-point.
+- Items 1, 3 and 4, numbers: **reproduced**. The polynomials are exact and have rational coefficients. Nearest-zero annuli, disk counts and \(\gcd=1\) are certified exactly (Schur–Cohn counts, a modular gcd test and a sign change). Zero locations, the strip entries marked *, and the word "roughly geometric" are floating-point candidates only. The corrected \(1\times2\) bracket in item 4 is **reproduced**: the PI's exact counts on an ARM build, recounted here.
 - Item 2 and the positivity statements of item 5: **conjectured** (elementary paper proofs below, not kernel-checked). That the branch point is the nearest point of the curve \(|\nu_1|=|\nu_2|\) is **reproduced** only by a floating scan, not enclosed.
 - Item 6: **conjectured**. Away from one square it rests on the accumulation of zeros on equimodular sets (Beraha–Kahane–Weiss, from memory, unverified).
 
@@ -73,11 +73,11 @@ Second transfer representation:
 - (a) \(\operatorname{Tr}M=\tau^{\epsilon}\prod_{k=0}^{\lfloor m/2\rfloor-1}\big(\tau^2-4\cos^2\tfrac{(2k+1)\pi}{2m}\,\delta\big)\) with \(\epsilon=m\bmod2\). The same holds for \(\operatorname{Tr}M^2\) with \(m\) replaced by \(2m\).
 - (b) Every zero of \(\operatorname{Tr}M\) or \(\operatorname{Tr}M^2\) satisfies \(|\nu_1|=|\nu_2|\), that is, \(\tau^2=c\delta\) for some \(c\in[0,4]\).
 - (c) \(\operatorname{Tr}M\) and \(\operatorname{Tr}M^2\) have a common zero only where \(\tau=\delta=0\).
-- (d) If \(\deg(\tau^2-c\delta)\) is constant near \(c=4\), then as \(m\to\infty\) the zeros of the \(k=0\) factor converge to the zeros of \(\tau^2-4\delta\).
+- (d) As \(m\to\infty\), every zero of \(\tau^2-4\delta\) is a limit of zeros of the \(k=0\) factor.
 
-*Proof.* \(\nu_1^m+\nu_2^m=\prod_{\omega^m=-1}(\nu_1-\omega\nu_2)\). Pairing \(\omega\) with \(\bar\omega\) gives \(\nu_1^2+\nu_2^2-2\operatorname{Re}\omega\,\nu_1\nu_2=\tau^2-(2+2\operatorname{Re}\omega)\delta\). For odd \(m\), \(\omega=-1\) is unpaired and gives \(\tau\). This proves (a); (b) follows from \(\nu_1^m=-\nu_2^m\). For (c), \(\mu_1+\mu_2=0=\mu_1^2+\mu_2^2\) forces \(\mu_1=\mu_2=0\). For (d), roots depend continuously on the coefficients. \(\square\)
+*Proof.* \(\nu_1^m+\nu_2^m=\prod_{\omega^m=-1}(\nu_1-\omega\nu_2)\). Pairing \(\omega\) with \(\bar\omega\) gives \(\nu_1^2+\nu_2^2-2\operatorname{Re}\omega\,\nu_1\nu_2=\tau^2-(2+2\operatorname{Re}\omega)\delta\). For odd \(m\), \(\omega=-1\) is unpaired and gives \(\tau\). This proves (a); (b) follows from \(\nu_1^m=-\nu_2^m\). For (c), \(\mu_1+\mu_2=0=\mu_1^2+\mu_2^2\) forces \(\mu_1=\mu_2=0\). For (d), \(\tau^2-c_m\delta\to\tau^2-4\delta\) uniformly on compact sets, and Hurwitz's theorem applies. \(\square\)
 
-On one square \(T_w(0)\) has rank one, so \(\delta(0)=0\) and the curve avoids a neighborhood of \(0\). For equal widths the radius at period \(m\) is therefore at least \(\operatorname{dist}(0,\{|\nu_1|=|\nu_2|\})\) for every \(m\), and its limit superior is at most \(|z_b|\). The floating scan over \(c\in[0,4]\) (4001 grid values with golden-section refinement) finds the minimum at \(c=4\), the branch point, in every tested case. The scans also show the expected approach: at \(v=1/3,w=2\) the radii \(3.011,2.836,2.794,2.771\) for \(m=1,2,4,8\) decrease toward \(|z_b|=2.76337\).
+On one square \(T_w(0)\) has rank one, so \(\delta(0)=0\) and the curve avoids a neighborhood of \(0\). For equal widths the radius at period \(m\) is therefore at least \(\operatorname{dist}(0,\{|\nu_1|=|\nu_2|\})\) for every \(m\), and its limit superior is at most \(|z_b|\). The floating scan over \(c\in[0,4]\) (4001 grid values with golden-section refinement) finds the minimum at \(c=4\), the branch point, in every tested case. The scans also show the expected approach. At \(v=1/3,w=2\) the nearest zeros of \(Z_{\rm s}\) for \(m=2,4,8\) have moduli \(3.0113,2.8358,2.7944\) (`strips-a.txt`, \(1\times1\) rows), decreasing toward \(|z_b|=2.76337\).
 
 For \(x\in[0,1]\), every factor \(1+xf\) is at least \(1-x\), because \(1+f\ge0\) for each mark. Hence \(T_w(x)\) is entrywise positive, \(\nu_1(x)>|\nu_2(x)|\) by Perron–Frobenius, and the curve does not meet \([0,1]\). At \(z=1\), \(T_w(1)\) is similar to a positive definite matrix, so \(r=\nu_2(1)/\nu_1(1)\in[0,1)\) and \(\kappa=\log\frac{(1+r^m)^2}{1+r^{2m}}\in[0,2r^m]\).
 
@@ -111,7 +111,7 @@ At large \(w\) the branch points lie in \(\operatorname{Re}z<0\) and approach \(
 | \((9/10,16)\), \(r=1\) | 0.71903 | \(m=1\) (\(t=16\)) | \(-0.81750\) (real), \([0.8174937,0.8174953)\) |
 | \((2/3,24)\), \(r=1\) | 0.92156 | \(m=2\) (\(t=48\)) | \(-0.8626\pm0.4431i\), \([0.9697399,0.9697418)\) |
 
-For equal widths \(Z_{\rm d}\) at period \(m\) is \(Z_{\rm s}\) at period \(2m\), so the log-ratio radius at \((9/10,12)\) is below one from \(m=3\). By the Lemma, some zero converges to \(z_b\), so the radius stays below \(|z_b|+\varepsilon\) for all large \(m\).
+For equal widths \(Z_{\rm d}\) at period \(m\) is \(Z_{\rm s}\) at period \(2m\), so at \((9/10,12)\) the log-ratio radius is already below one at \(m=3\). By part (d) of the Lemma and the certified \(|z_b|<1\), it is below one for all sufficiently large \(m\). Smaller periods were not tested for monotonicity.
 
 ### S3 (`s3.txt`)
 
@@ -126,11 +126,42 @@ Radius of \(\log(Z_{\rm s}^2/Z_{\rm d})\) for \(m\) equal slabs. \(\gcd=1\) thro
 | 1 | 2 | 0.7223 | 0.7167 | 0.7138 | 16, 16 |
 | 1 | 3 | 0.3470 | 0.3467 | 0.3467 | 16, 16 |
 
-The nearest zeros lie in \(\operatorname{Re}z<0\), close to the negative axis.
+The nearest zeros lie in \(\operatorname{Re}z<0\). At \(v=1\) they are close to the negative axis.
 
-### Spatial size (`strips.txt`, `torus.txt`)
+### Spatial size (`strips-a.txt`, `strips-b.txt`, `strips-c.txt`, `torus.txt`)
 
-STRIPS-TABLE
+The open strips \(1\times k\) (\(k\) adjacent squares in a row; \(3k+1\) links, \(k\) plaquettes, \(2^k\) gauge classes) at \(u=1/2\) give the following radii of \(\log(Z_{\rm s}^2/Z_{\rm d})\). The letter marks whether the nearest singularity is a zero of \(Z_{\rm s}\) (s) or \(Z_{\rm d}\) (d). Annuli are certified for \(m=2\); disk counts are certified throughout.
+
+| \(v\) | \(w\) | \(m\) | \(1\times1\) | \(1\times2\) | \(1\times3\) |
+|---|---|---|---|---|---|
+| 1/10 | 2 | 2 | 3.7587 d | 3.4540 s | 3.3168 s |
+| 1/10 | 2 | 4 | 3.5468 d | 3.3416 d | 3.2577 d |
+| 1/3 | 2 | 2 | 2.8358 d | 2.5762 d | 2.4766 d |
+| 1/3 | 2 | 4 | 2.7944 d | 2.5349 d | 2.4325 d |
+| 1/3 | 3 | 2 | 4.3409 d | 3.8712 d | 3.6896 d |
+| 1/3 | 3 | 4 | 4.2171 d | 3.7918 d | 3.6274 d |
+| 2/3 | 3 | 2 | 2.9841 d | 2.6270 d | 2.3269 d |
+| 2/3 | 3 | 4 | 2.8737 d | 2.5379 d | 2.2687 d |
+| 9/10 | 4 | 2 | 2.0975 d | 1.7279 d | 1.6373 d |
+| 9/10 | 4 | 4 | 1.9937 d | 1.6604 d | 1.5816 d |
+| 9/10 | 12 | 2 | 1.0103 d | 0.88222 s | 0.82147 s |
+| 9/10 | 12 | 4 | 0.99087 d* | [0.8546619, 0.8546639] d† | 0.83059 d* |
+| 2/3 | 24 | 2 | 0.93493 d | 0.84174 d | 0.80440 s |
+| 2/3 | 24 | 4 | 0.92498 d* | 0.82984 d* | 0.80669 d* |
+
+Entries marked * are floating candidates for the nearest zero, not certified moduli. For them only the exact counts in \(|z|<1\) and \(|z|<2\) are certified, and the floating roots reproduce those counts. The entry † is certified; see the correction below.
+
+In every row the radius decreases as the strip grows. At \((v,w,m)=(9/10,12,2)\) one square is zero-free on \(|z|\le1\) (radius \(1.0103\)), while \(Z_{\rm d}\) has 8 zeros in \(|z|<1\) on the \(1\times2\) strip and 12 on the \(1\times3\) strip (exact counts). In that row the size alone moves the radius below one.
+
+*Correction (\(1\times2\) strip, \(v=9/10\), \(w=12\), \(m=4\)).* An intermediate run of this program used a floating root finder whose complex division underflowed. For this \(Z_{\rm d}\) (degree 72) it returned no finite roots, so the radius would have been attributed to the nearest zero of \(Z_{\rm s}\), near \(0.88400\). The PI's independent exact counts, on an ARM build, isolated the nearest zero modulus of \(Z_{\rm d}\) first in \([0.853515625,0.85546875]\) and then in \([448089/524288,\,224045/262144]=[0.8546619,0.8546639]\). There are zero roots below the lower radius, two below the upper radius, and the short radius exceeds \(0.883998\). The certified statements, all recounted by `$B bracket` (`bracket.txt`), are:
+
+- \(Z_{\rm d}\) has 0 zeros in \(|z|<448089/524288\) and in \(|z|<437/512\), 2 in \(|z|<224045/262144\) and in \(|z|<219/256\), and 16 in \(|z|<1\).
+- \(Z_{\rm s}\) has 0 zeros in \(|z|<441999/500000=0.883998\), 0 in \(|z|<219/256\), and 2 in \(|z|<89/100\).
+- \(\gcd(Z_{\rm s},Z_{\rm d})\) is constant (modular test), so the two zeros of \(Z_{\rm d}\) do not cancel against \(Z_{\rm s}^2\).
+
+The recount at the PI's finer radii agrees: \(Z_{\rm d}\) has 0 zeros in \(|z|<448089/524288\) and 2 in \(|z|<224045/262144\). Hence the radius of \(\log(Z_{\rm s}^2/Z_{\rm d})\) in this case is a conjugate pair of zeros of \(Z_{\rm d}\), with modulus in \([448089/524288,\,224045/262144)\). The corrected finder's floating candidate, \(-0.5634\pm0.6427i\) with modulus \(0.8546623\), is a guide only.
+
+The corrected finder uses Smith's complex division and Newton-polygon starting points. Each scan line now also checks that the floating roots reproduce the exact counts in \(|z|<1\) and \(|z|<2\). When they do not, the line carries a bracketed note. In the final outputs every such note reports agreement of both counts. The floating lists lack only roots of large modulus, whose top coefficients were dropped as numerically negligible.
 
 The \(2\times2\) periodic torus (8 links, 4 plaquettes, 32 gauge classes) at \(w=2\), compared with one square:
 
@@ -143,7 +174,7 @@ The \(2\times2\) periodic torus (8 links, 4 plaquettes, 32 gauge classes) at \(w
 | 2/3 | 2 | 2.2196 | 0.91401 | \(0.7165\pm0.5675i\) (\(Z_{\rm d}\)), \([0.914012,0.914014)\) | 2, 16 |
 | 2/3 | 4 | 2.1767 | 0.90987 | \(0.7194\pm0.5571i\) (\(Z_{\rm d}\)) | 6, 32 |
 
-On the torus the nearest zeros lie in \(\operatorname{Re}z>0\). At \(v=2/3\) they are \(0.57\) from the positive axis. The physical values \(\kappa(1)\) are \(0.280\) and \(0.0213\) at \(m=2,4\), much larger than on the square: the torus has nearly degenerate holonomy sectors. The torus is the only closed spatial graph tested. It is also the only case in which zeros approach the half-plane that contains the physical segment.
+On the torus the nearest zeros lie in \(\operatorname{Re}z>0\). At \(v=2/3\) they are \(0.57\) from the positive axis. The physical values \(\kappa(1)\) are \(0.280\) and \(0.0213\) at \(m=2,4\), much larger than on the square: the torus has nearly degenerate holonomy sectors. The torus is the only closed spatial graph tested. It is also the only tested case with a radius below one set by zeros in \(\operatorname{Re}z>0\). Every other radius below one is set by zeros in \(\operatorname{Re}z<0\) (floating locations).
 
 ### Commands
 
@@ -159,7 +190,10 @@ $B branch    > branch.txt      # about 20 s
 $B witness   > witness.txt     # about 1 min
 $B s3        > s3.txt          # about 1 min
 $B torus     > torus.txt       # a few minutes
-$B strips    > strips.txt
+$B strips 0,1,2,3 > strips-a.txt   # strip cases by index; the chunks
+$B strips 4,5     > strips-b.txt   # ran in parallel, the last one is
+$B strips 6       > strips-c.txt   # the slowest (tens of minutes)
+$B bracket d > bracket-d.txt; $B bracket s > bracket-s.txt   # concatenated as bracket.txt
 ```
 
 `$B check` compares the exact counts with the floating roots and tests the modular gcd against the remainder sequence. Timing lines go to standard error. In the scans, "not certified" marks an annulus that was not attempted (large \(m\)); the disk counts at \(r=1,2\) are certified in every row.
@@ -178,3 +212,11 @@ $B strips    > strips.txt
 
 1. On the \(2\times2\) torus the nearest zeros move into \(\operatorname{Re}z>0\) (\(0.72\pm0.56i\) at \(v=2/3\)). Should a dual-representation computation on \(3\times3\) and \(4\times4\) tori test whether they approach \([0,1]\) as the side grows? If they pinch the segment, no domain adapted to \([0,1]\) can replace the disk, for that interpolation. This would locate an obstruction to the analytic continuation step.
 2. If they stay away, should estimate (5) be restated on a conformal image of a neighborhood of \([0,1]\)? Such a route needs a volume-uniform neighborhood and a bound on the logarithm on its contour. A transfer approach must also control the number and weights of excited contributions.
+
+## Resume here
+
+Done: exact short and doubled polynomials for the YM-R71 finite models; certified radii, counts and non-cancellation; the one-square structure and branch points; scans in magnetic weight, width and period; strips \(1\times1\) to \(1\times3\) and the \(2\times2\) torus; second representations for the \(\mathbb Z_2\) and S3 controls; the correction of the \(1\times2\) strip radius. Next, in order of value:
+
+- a flux (dual) representation for \(\mathbb Z_2\) on \(L\times L\) tori, \(L=3,4\), to follow the zeros in \(\operatorname{Re}z>0\);
+- the scan at \(u\) close to one;
+- the unshifted magnetic normalization.

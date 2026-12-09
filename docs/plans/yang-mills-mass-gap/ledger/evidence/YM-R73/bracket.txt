@@ -1,0 +1,13 @@
+== 1x2 strip, u=1/2, v=9/10, widths 12x4: exact counts near the nearest zeros
+deg Z_short 36, deg Z_double 72, gcd degree mod 2^61-1: Some(0)
+Z_double zeros in |z| < 448089/524288 = 0.854661942: Some(0) (exact)
+Z_double zeros in |z| < 224045/262144 = 0.854663849: Some(2) (exact)
+Z_double zeros in |z| < 437/512 = 0.853515625: Some(0) (exact)
+Z_double zeros in |z| < 219/256 = 0.855468750: Some(2) (exact)
+Z_double zeros in |z| < 1/1 = 1.000000000: Some(16) (exact)
+Z_double floating candidates for the nearest zeros (not a certificate): ~-0.563425-0.642651i, -0.563425+0.642651i |z|~0.8546623
+Z_short zeros in |z| < 441999/500000 = 0.883998000: Some(0) (exact)
+Z_short zeros in |z| < 219/256 = 0.855468750: Some(0) (exact)
+Z_short zeros in |z| < 89/100 = 0.890000000: Some(2) (exact)
+Z_short zeros in |z| < 1/1 = 1.000000000: Some(8) (exact)
+Z_short floating candidates for the nearest zeros (not a certificate): ~-0.558826-0.684958i, -0.558826+0.684958i |z|~0.8839992

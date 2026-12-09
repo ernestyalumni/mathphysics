@@ -360,8 +360,16 @@ impl C {
         C::new(self.re * o.re - self.im * o.im, self.re * o.im + self.im * o.re)
     }
     fn div(self, o: C) -> C {
-        let d = o.re * o.re + o.im * o.im;
-        C::new((self.re * o.re + self.im * o.im) / d, (self.im * o.re - self.re * o.im) / d)
+        // Smith's algorithm: avoids underflow and overflow of |o|^2
+        if o.re.abs() >= o.im.abs() {
+            let r = o.im / o.re;
+            let d = o.re + o.im * r;
+            C::new((self.re + self.im * r) / d, (self.im - self.re * r) / d)
+        } else {
+            let r = o.re / o.im;
+            let d = o.re * r + o.im;
+            C::new((self.re * r + self.im) / d, (self.im * r - self.re) / d)
+        }
     }
     fn scale(self, s: f64) -> C {
         C::new(self.re * s, self.im * s)
@@ -500,6 +508,7 @@ fn defect_series(c: &Circle, order: usize) -> Vec<Q> {
 }
 
 struct RootReport {
+    all: Vec<C>,
     nearest: Vec<C>,
     rho: f64,
     cert: Option<(f64, f64, usize)>,
@@ -508,12 +517,12 @@ struct RootReport {
 fn nearest_roots(p: &IP, certify: bool) -> RootReport {
     let roots = aberth(p);
     if roots.is_empty() {
-        return RootReport { nearest: vec![], rho: f64::INFINITY, cert: None };
+        return RootReport { all: vec![], nearest: vec![], rho: f64::INFINITY, cert: None };
     }
     let rho = roots[0].abs();
     let nearest: Vec<C> = roots.iter().cloned().filter(|z| z.abs() < rho * (1.0 + 1e-6)).collect();
     let cert = if certify { certify_nearest(p, rho) } else { None };
-    RootReport { nearest, rho, cert }
+    RootReport { all: roots, nearest, rho, cert }
 }
 
 fn describe(name: &str, p: &IP, r: &RootReport) -> String {
@@ -522,15 +531,25 @@ fn describe(name: &str, p: &IP, r: &RootReport) -> String {
         Some((lo, hi, c)) => format!("certified {} zero(s) in {:.9} <= |z| < {:.9}", c, lo, hi),
         None => "not certified".to_string(),
     };
+    let (c1, c2) = (count_str(p, 1), count_str(p, 2));
+    // Guard: the floating roots must reproduce the exact counts, else the location is unreliable.
+    let f1 = r.all.iter().filter(|z| z.abs() < 1.0).count().to_string();
+    let f2 = r.all.iter().filter(|z| z.abs() < 2.0).count().to_string();
+    let guard = if r.all.len() == deg(p) && f1 == c1 && f2 == c2 {
+        String::new()
+    } else {
+        format!(" [floating roots disagree: {} of {} finite, {} and {} inside]", r.all.len(), deg(p), f1, f2)
+    };
     format!(
-        "    {:<9} deg {:>4}  nearest ~{} |z|~{:.7}  {}; zeros in |z|<1: {}, in |z|<2: {} (certified)",
+        "    {:<9} deg {:>4}  nearest ~{} |z|~{:.7}  {}; zeros in |z|<1: {}, in |z|<2: {} (certified){}",
         name,
         deg(p),
         locs.join(", "),
         r.rho,
         cert,
-        count_str(p, 1),
-        count_str(p, 2)
+        c1,
+        c2,
+        guard
     )
 }
 
@@ -1109,6 +1128,32 @@ fn check_counts() {
     println!("v=1/3 w=1 delta = {:?}", delta);
 }
 
+/// Correction check for the 1x2 strip at u = 1/2, v = 9/10, widths 12 x 4. The bracket
+/// [448089/524288, 224045/262144] for the nearest zero of Z_double, and the bound 0.883998 for
+/// Z_short, were first obtained by the PI's independent exact counts; this mode recounts them.
+/// Second argument: "d" (Z_double), "s" (Z_short) or absent (both).
+fn bracket() {
+    println!("== 1x2 strip, u=1/2, v=9/10, widths 12x4: exact counts near the nearest zeros");
+    let c = circle(&z2_slabs(&strip(2), &qr(1, 2), &qr(9, 10), &vec![12usize; 4]));
+    let ps = primitive(&c.zs);
+    let pd = primitive(&c.zd);
+    println!("deg Z_short {}, deg Z_double {}, gcd degree mod 2^61-1: {:?}", deg(&ps), deg(&pd), gcd_degree_mod_p(&ps, &pd));
+    let which = env::args().nth(2).unwrap_or_default();
+    let radii_d: [(i64, i64); 5] = [(448089, 524288), (224045, 262144), (437, 512), (219, 256), (1, 1)];
+    let radii_s: [(i64, i64); 4] = [(441999, 500000), (219, 256), (89, 100), (1, 1)];
+    for (name, p, radii) in [("Z_double", &pd, &radii_d[..]), ("Z_short", &ps, &radii_s[..])] {
+        if !which.is_empty() && !name.to_lowercase().ends_with(&which) && !(which == "d" && name == "Z_double") && !(which == "s" && name == "Z_short") {
+            continue;
+        }
+        for &(n, d) in radii {
+            let cnt = count_in_disk(p, &bi(n), &bi(d));
+            println!("{} zeros in |z| < {}/{} = {:.9}: {:?} (exact)", name, n, d, n as f64 / d as f64, cnt);
+        }
+        let r = nearest_roots(p, false);
+        println!("{} floating candidates for the nearest zeros (not a certificate): ~{} |z|~{:.7}", name, r.nearest.iter().take(2).map(|z| fmt_c(*z)).collect::<Vec<_>>().join(", "), r.rho);
+    }
+}
+
 fn widths_str(ws: &[usize]) -> String {
     let s: Vec<String> = ws.iter().map(|w| w.to_string()).collect();
     format!("({})", s.join(","))
@@ -1392,13 +1437,35 @@ fn aberth_f(c_in: &[f64]) -> Vec<C> {
     if n == 0 {
         return vec![];
     }
-    let radius = (c[n].abs() / c[0].abs()).powf(-1.0 / n as f64);
-    let mut z: Vec<C> = (0..n)
-        .map(|k| {
-            let a = 2.0 * PI * k as f64 / n as f64 + 0.4;
-            C::new(radius * a.cos(), radius * a.sin())
-        })
-        .collect();
+    // Initial points from the Newton polygon (upper convex hull of (k, log|c_k|)): for each hull
+    // edge from i to j, j - i points on the circle of radius (|c_i|/|c_j|)^(1/(j-i)).
+    let logs: Vec<f64> = c.iter().map(|x| if *x == 0.0 { f64::NEG_INFINITY } else { x.abs().ln() }).collect();
+    let mut hull: Vec<usize> = vec![];
+    for k in 0..=n {
+        if !logs[k].is_finite() {
+            continue;
+        }
+        while hull.len() >= 2 {
+            let (a, b) = (hull[hull.len() - 2], hull[hull.len() - 1]);
+            let cross = (b - a) as f64 * (logs[k] - logs[a]) - (k - a) as f64 * (logs[b] - logs[a]);
+            if cross >= 0.0 {
+                hull.pop();
+            } else {
+                break;
+            }
+        }
+        hull.push(k);
+    }
+    let mut z: Vec<C> = Vec::with_capacity(n);
+    for e in hull.windows(2) {
+        let (i, j) = (e[0], e[1]);
+        let radius = ((logs[i] - logs[j]) / (j - i) as f64).exp();
+        for q in 0..(j - i) {
+            let a = 2.0 * PI * q as f64 / (j - i) as f64 + 0.4 + i as f64;
+            z.push(C::new(radius * a.cos(), radius * a.sin()));
+        }
+    }
+    assert_eq!(z.len(), n);
     for _ in 0..5000 {
         let mut worst: f64 = 0.0;
         for k in 0..n {
@@ -1476,7 +1543,14 @@ fn strips() {
         (qr(9, 10), 12),
         (qr(2, 3), 24),
     ];
-    for (v, w) in cases {
+    // optional second argument: comma-separated case indices (default: all)
+    let pick: Option<Vec<usize>> = env::args().nth(2).map(|a| a.split(',').map(|x| x.parse().unwrap()).collect());
+    for (index, (v, w)) in cases.into_iter().enumerate() {
+        if let Some(p) = &pick {
+            if !p.contains(&index) {
+                continue;
+            }
+        }
         for m in [2usize, 4] {
             for k in [1usize, 2, 3] {
                 let g = strip(k);
@@ -1526,6 +1600,7 @@ fn main() {
         "witness" => witness(),
         "check" => check_counts(),
         "neutral" => neutral::run(),
+        "bracket" => bracket(),
         "square" => square(),
         "strips" => strips(),
         "torus" => torus_mode(),
