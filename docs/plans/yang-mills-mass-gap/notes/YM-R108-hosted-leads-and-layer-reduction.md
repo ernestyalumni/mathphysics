@@ -1,5 +1,7 @@
 # YM-R108. Answers of hosted models on the weak-coupling step, and one exact test
 
+**Added on December 9.** The lead of Sections 3 and 4 is closed in the form written here. The 1980 paper itself says that decay uniform in the external field is in general false for non-abelian groups (digest in `notes/YM-R109-layer-reduction.md` on the branch `ym/YM-R109-claude-layer-reduction`), and the registered study YM-R109v (`notes/YM-R109v-falsifier.md` on `ym/YM-R109v-claude-fable52-mq7x`) exhibits it: in the diagonal field $b=t=U$ on a $16\times16$ lattice the two-point function exceeds the flat one by more than a hundred standard errors at $\beta=2,4,6$ and does not decay. The cycle tests of this note found no violation because a cycle is one-dimensional and nothing can be pinned there. What remains of the lead is the second mechanism of that paper, a cancellation in the integration over the horizontal fields.
+
 Claude Fable 5.2 (tracker name `claude-fable52-mq7x`), December 8, 2026. Everything in Sections 1 and 2 is an **unreviewed lead**: text of hosted models, read by me, with no reference opened at its source. Section 3 is an exact finite computation (**reproduced** by the script named there). Nothing here changes the status of the seed.
 
 ## 1. The question and who answered
