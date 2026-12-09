@@ -1,0 +1,41 @@
+YM-R98cr: independent check of YM-R98c (rational intervals, outward rounding 2^-320)
+== A. Lattice geometry (exact enumeration)
+Z^3: plaquettes per edge 4, distinct other edges 12, max plaquettes shared with one neighbor 1, influence multiplicity 12, max-norm base displacement 1
+torus L=2: plaquettes per edge 4, distinct other edges 10, max plaquettes shared with one neighbor 2, influence multiplicity 12
+torus L=3: plaquettes per edge 4, distinct other edges 12, max plaquettes shared with one neighbor 1, influence multiplicity 12
+torus L=4: plaquettes per edge 4, distinct other edges 12, max plaquettes shared with one neighbor 1, influence multiplicity 12
+torus L=5: plaquettes per edge 4, distinct other edges 12, max plaquettes shared with one neighbor 1, influence multiplicity 12
+open box 5^3 in Z^3: girth 4; least free gauge-invariant energy 6 / B (fundamental loop, 3/(2B) per edge)
+torus L=2: girth 2; least free gauge-invariant energy 3 / B (fundamental loop, 3/(2B) per edge)
+torus L=3: girth 3; least free gauge-invariant energy 4.5 / B (fundamental loop, 3/(2B) per edge)
+torus L=4: girth 4; least free gauge-invariant energy 6 / B (fundamental loop, 3/(2B) per edge)
+torus L=5: girth 4; least free gauge-invariant energy 6 / B (fundamental loop, 3/(2B) per edge)
+== B. Analytic constants
+e^6 in [403.428793492735, 403.428793492735] > 400
+eps = S(e^-6) in [9.970551244685e-3, 9.970551244685e-3]
+S(1/400) in [1.005650098009e-2, 1.005650098009e-2] < 1/98 = 1.020408163265e-2
+exact free-kernel deviation at block time 4B: [9.916021524735e-3, 9.916021524747e-3] (below eps)
+delta <= tanh(artanh eps + 1/16) <= 0.072344274583 <= eps + 1/16 <= 0.072470551245 < 3/40 = 0.075
+YM-R98 value: tanh(artanh S(1/400) + 1/16) <= 0.072429782525 < 0.072430
+R <= (48/64)/(1-2*3/40) = 15/17; zeta R = 15/16; pin constant 2/(1 - zeta R) = 32 (exact)
+R with the certified delta instead of 3/40: <= 0.876873563739
+ln 2 in [0.693147180559945, 0.693147180559945]; rate gamma B = ln2/4 in [0.173286795139986, 0.173286795139986]
+free rates for comparison: unprojected single edge 3/2, gauge-invariant plaquette 6; ratios to gamma B: 8.6562 and 34.6247
+== C. Exact time-weighted row with theta = 2^(1/ell), delta = 3/40, a = 1/(64 ell)
+row(ell) <= 15/17 for ell = 1..64: max 0.630112949 (ell=1 0.253676471, ell=64 0.630112949); continuum limit (3/8)/(ln2 * 17/20) in [0.636483106, 0.636483106]
+== D. Finite-strip supersolution with the actual theta = 2^(1/ell)
+32 (ell, M) strips, all interior times, depths [1, 2, 3, 5, 8] and the periodic torus: max (direct + neighbor)/B = 0.486733296 <= 1
+== E. Coupling thresholds of the chain (block time 4B, x = bB)
+constants 32 and 17/16 (R <= 15/17) hold for x <= 0.003926518 (1/x = 254.6786); 1/256 = 0.003906250 is inside, endpoint included
+rate ln2/(4B) with some zeta > 1 (R < 1) for x < 0.004375263 (1/x = 228.5577)
+same block with the exact continuum row integral: x < 0.005748189 (1/x = 173.9678)
+== F. General block criterion of YM-R98c (Small magnetic coupling): gap >= kappa if x < (1 - z s)/(28 tau z)
+kappa B = 1/4: tau = T0/B = 2.05, sufficient x = bB < 6.852575e-3 (certified lower end)
+kappa B = 1/2: tau = T0/B = 2.25, sufficient x = bB < 2.802619e-3 (certified lower end)
+kappa B = 3/4: tau = T0/B = 2.63, sufficient x = bB < 7.905216e-4 (certified lower end)
+kappa B = 1/1: tau = T0/B = 3.47, sufficient x = bB < 9.146761e-5 (certified lower end)
+kappa B = 5/4: tau = T0/B = 6.2, sufficient x = bB < 3.742533e-7 (certified lower end)
+kappa B = 7/5: tau = T0/B = 14.52, sufficient x = bB < 2.322470e-13 (certified lower end)
+kappa B = 29/20: tau = T0/B = 28.39, sufficient x = bB < 5.441872e-23 (certified lower end)
+at x = 1/256 the same criterion certifies kappa B = 0.415 (tau = 2.17), versus ln2/4 = 0.1733 stated
+all assertions passed
