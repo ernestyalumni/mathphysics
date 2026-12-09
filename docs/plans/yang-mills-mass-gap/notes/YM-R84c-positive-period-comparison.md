@@ -10,19 +10,31 @@ the following bound holds for all such cubes:
 
     0 ≤ log(1+u_m) ≤ H_m ≤ 1536 β m⁴ η^(−m+3).                      (2)
 
-Such an η exists for every β<π/24. The full seed H_m≤1/45 follows at every sufficiently large m. In particular β=1/10 works for all m≥40, with u_m<0.00287. At β=13/100 all m≥256 satisfy u_m<0.00183. The YM-R84 test using only periods strictly shorter than m also passes for all m≥128 and m≥768, respectively. The input here is an explicit bound on the effect of temporal boundary conditions on plaquette expectations.
+Such an η exists for every β<π/24. The full seed H_m≤1/45 follows at every sufficiently large m for each fixed β. In particular β=1/10 works for all m≥40, with u_m<0.00287. At β=13/100 all m≥256 satisfy u_m<0.00183. The YM-R84 test using only periods strictly shorter than m also passes for all m≥128 and m≥768, respectively. Under (1), for every spatial side L≥3, periods 4≤a≤a′ and 0≤v≤β, the plaquette expectations obey
 
-YM-R67, “The periodic purity defect as a sum over clusters that do not lift to the doubled torus,” §§1–4, previously gave uniformity on these growing boxes by an absolutely convergent wrapping-cluster series, including decay for a centered Wilson price at β<0.00478. That proof detects clusters with at least 4m plaquettes. Here the local Gibbs conditional and a comparison of different periods extend the certified coupling range. The estimate does not count individual wrapping surfaces.
+    |e_a(v)−e_{a′}(v)| ≤ 16 η^(−a+3).                               (4)
 
-## Single-link influence
+The same bound holds for the central plaquette with any pair of exterior configurations in the common strip.
 
-Use probability Haar, τ=tr/2 and the action Σ_p(1−τ_p). Identify a link U with its unit quaternion q∈S³. With every other link fixed its density is proportional to exp(h·q), where h is β times the sum of six unit staple vectors. A change to one neighboring link in one of these staples changes h by at most 2β. There are 18 such neighbors. The extents used here are at least four, so each occupies one incidence. For a unit vector e put Y=e·q. The derivative of this density in direction e has total variation norm (using half of L¹) equal to E_h|Y−E_hY|/2. We use
+YM-R67, “The periodic purity defect as a sum over clusters that do not lift to the doubled torus,” (off-master comparison, `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md:7,42–51`), previously gave uniformity on these growing boxes by an absolutely convergent wrapping-cluster series, including decay for a centered Wilson price at β<0.00478. That proof detects clusters with at least 4m plaquettes. Here the local Gibbs conditional and a comparison of different periods extend the certified coupling range. The estimate does not count individual wrapping surfaces.
+
+## Labels
+
+**Conjectured** under the program convention for the paper derivations and physical consequences. **Verified** for the explicitly bounded numerical constants.
+
+[YM-R84cr](YM-R84cr-review.md) — accept with changes, 2026-12-09 UTC.
+
+## Evidence
+
+### Single-link influence
+
+Use probability Haar, τ=tr/2 and the action Σ_p(1−τ_p). Identify a link U with its unit quaternion q∈S³. With every other link fixed its density is proportional to exp(h·q), where h is β times the sum of six unit staple vectors. A change to one neighboring link in one of these staples changes h by at most 2β. There are 18 such neighbors. Each occupies one incidence for spatial sides at least three and the periods considered here. For a unit vector e put Y=e·q. The derivative of this density in direction e has total variation norm (using half of L¹) equal to E_h|Y−E_hY|/2. We use
 
     E_h|Y−E_hY| ≤ μ₀=4/(3π)     for |h|≤4/5.                       (3)
 
 Consequently each one-link total variation influence is at most k(v)=4v/(3π) at coupling v≤β, since 6β<4/5. Telescoping changes of several neighbors adds their bounds. The unweighted row sum is at most 18k(v)<1.
 
-### Proof of (3)
+#### Proof of (3)
 
 Let r=4/5, t=h·e≥0 by reflection, s²=|h|²−t², and μ=E_hY. Under Haar the density of Y is f₀(y)=(2/π)√(1−y²). The conditional sphere at y gives
 
@@ -42,7 +54,7 @@ Next the ratio E_h sign(Y)/μ for t>0 is the reciprocal of the mean of |Y| under
 
 The coefficient (d−p)exp(−r²/4)/16 exceeds 0.041, larger than a. This proves (3), including t=0 by continuity. The checker proves both decimal inequalities by rational series enclosures. A simpler bound E_h|Y−E_hY|≤1/2 follows from the directional susceptibility and would give the smaller interval β<1/9.
 
-## Comparing two time circles
+### Comparing two time circles
 
 Compare periods a≤a′ at the same transverse size and coupling, with a≥4. Center the time coordinate on a given plaquette. An oriented link has its half-integer or integer temporal midpoint t. Take inside links with |t|<T=a/2−1. Every neighboring midpoint is displaced by at most one, so the inside links and all the local data needed for their conditional Hamiltonian embed in both time circles. Given any two exterior configurations, couple the inside Gibbs measures. Let p_e be the resulting probability of disagreement at link e and put p_e≤1 outside. There exists a coupling satisfying
 
@@ -54,7 +66,7 @@ For a temporal link the neighbor sum of η^(2t_f)/η^(2t_e) is 6+6(η+η⁻¹). 
 
 Every link of the plaquette has midpoint within 1/2 of its center. Its disagreement probability is at most 2η^(−a+3). The shifted plaquette action is in [0,2] and uses four links. Its two expectations differ by at most 16η^(−a+3), uniformly in both exteriors. Averaging the exteriors and then averaging over plaquettes yields the same bound on |e_a(v)−e_{a′}(v)|, where e_t is mean shifted action per plaquette.
 
-## Full trace and shorter-time bounds
+### Full trace and shorter-time bounds
 
 There are P=6L³ plaquettes per time slice. In probability Haar normalization all shifted integrals start at one at v=0. Per-slice transfer scalars cancel. Integrating the exact derivative
 
@@ -71,16 +83,16 @@ For a test involving exclusively shorter periods put b=⌊m/8⌋ and n=4b. The u
 
 At the two indicated shorter-period thresholds this is <0.00027 and <0.00040 respectively. The last majorant decreases for all larger b. Both numbers are below 1/50≤log(50/49), so F(0,49/50)>0 and u_m<0.0071 by the shorter-time test. The R84b estimate at positive β on a single 10³ cube and the present bound at all sufficiently large cubes use independent comparisons.
 
-## Exact obstruction on logarithmic tuning
+### Exact obstruction on logarithmic tuning
 
 For any one of the 18 neighbors of a fixed link choose the other five staple vectors to sum to zero. This is possible since the six three-link staples at the fixed link use disjoint external links: three unit vectors can form an equilateral triangle and two can cancel. Set the two remaining factors of the chosen staple to the identity and switch its neighbor from I to −I. The two conditionals then have densities exp(±βY)/Z(β). Their total variation is E₀ sinh(β|Y|)/Z(β), equivalently E_{βe} sign(Y). It increases in β by the positive covariance of sign(Y) and Y. At β=2/15 each influence is at least β μ₀ exp(−β²/8), so the sum of the exact worst-case influences exceeds 1.0159. Each supremum may use its own exterior, as in the definition of the influence matrix. The construction applies to every row, and continuity gives the same limiting lower bound over neighborhoods of the chosen exteriors. This excludes every positive diagonal weighting on the full finite link graph. Indeed the entrywise influence matrix C dominates c times its adjacency matrix, where c≥(2/15)μ₀ exp(−1/450) for β≥2/15. For any positive weights w take a link e minimizing w. Its weighted row sum (Cw)_e/w_e is at least 18c>1. Equivalently the spectral radius of C is at least 18c by positivity. This argument concerns worst-case single-link influences.
 
 In particular the genuine single-link worst-case comparison fails along any eventually unbounded β, including logarithmic tuning. The lower example has adversarial exterior links. It gives no lower bound on H_m at those couplings. Extending the estimate would require a different comparison, for example control averaged over actual boundaries or contraction after grouping links. The fixed β here does not follow the required continuum trajectory.
 
-## Labels and evidence
+### Reproduction
 
-**Conjectured** under the program convention for the paper derivations and physical consequences. **Reproduced** for the explicitly bounded numerical constants. From the plan directory run `python3 -B ledger/evidence/YM-R84c/time_comparison.py`. The output is in `ledger/evidence/YM-R84c/time-comparison.txt`. Only rational arithmetic and elementary series tails enter its inequalities.
+From the plan directory run `python3 -B ledger/evidence/YM-R84c/time_comparison.py`. The output is in `ledger/evidence/YM-R84c/time-comparison.txt`. Only rational arithmetic and elementary series tails enter its inequalities.
 
 ## Not done / not checked
 
-The independent review reproduced the constants and the pressure comparison. The checker enforces the field-radius assumption of (3) and the domain of the rational upper bound on exp(h)−1. The link coupling and the pressure comparison have not been formalized. No cutoff-uniform positive-period estimate has been obtained at intermediate or logarithmically increasing coupling on growing original-aspect cubes.
+The checker enforces the field-radius assumption of (3) and the domain of the rational upper bound on exp(h)−1. The link coupling and the pressure comparison have not been formalized. No cutoff-uniform positive-period estimate has been obtained at intermediate or logarithmically increasing coupling on growing original-aspect cubes.
