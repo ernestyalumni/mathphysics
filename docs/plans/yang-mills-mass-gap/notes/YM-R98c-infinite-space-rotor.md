@@ -2,13 +2,22 @@
 
 ## Result
 
-On the cubic spatial lattice with its mesh fixed, let the electric rotor Hamiltonian be $-\sum_e\Delta_{S^3,e}/(2B)$ and the magnetic potential $-b\sum_p\tau(U_p)$, where $B>0$ and $b\ge0$. For **$bB<1/256$**, the finite physical periodic theories have a unique local Euclidean thermodynamic limit. The corresponding continuous-path local Gibbs specification is unique among probability laws with these specifications. Its reconstructed gauge-invariant Hilbert space has a simple vacuum, contains non-vacuum states, and has no energy in $(0,\log(2)/(4B))$. Both Euclidean time and spatial distance admit exponential boundary comparisons independent of volume. For each $\kappa<3/(2B)$ the same argument gives an energy gap at least $\kappa$ for all sufficiently small $bB$, with the smallness threshold depending only on $\kappa B$.
+On the cubic spatial lattice with its mesh fixed, let the electric rotor Hamiltonian be $-\sum_e\Delta_{S^3,e}/(2B)$ and the magnetic potential $-b\sum_p\tau(U_p)$, where $B>0$ and $b\ge0$. For **$bB<1/256$**, the finite physical periodic theories have a unique local Euclidean thermodynamic limit as the spatial side $L$ and thermal period $T$ tend jointly to infinity in any manner. The corresponding continuous-path local Gibbs specification is unique among probability laws with these specifications. Its reconstructed gauge-invariant Hilbert space has a simple vacuum, contains non-vacuum states, and has no energy in $(0,\log(2)/(4B))$. Both Euclidean time and spatial distance admit exponential boundary comparisons independent of volume. For each $\kappa<3/(2B)$ the same argument gives an energy gap at least $\kappa$ for all sufficiently small $bB$, with the smallness threshold depending only on $\kappa B$.
+
+Two gap statements distinguish the Hilbert spaces and volumes.
+
+1. In the infinite lattice reconstruction the comparison applies to all bounded continuous words. The physical gap is at least the unprojected gap, which is at least $\log(2)/(4B)$.
+2. At finite volume, uniformly on periodic cubes of side $L\ge4$ and for $0\le bB\le1/256$, the physical excitation gap $E_1-E_0$ is at least $\log(2)/(4B)$.
+
+Here $\tau=\tfrac12\operatorname{Re}\operatorname{tr}$. The anisotropic Wilson couplings $\beta_t=B/h$, $\beta_s=bh$ give $B=\beta a$, $b=\beta/a$ and $bB=\beta^2=16/g^4$ in the tree-level Kogut–Susskind convention at spatial mesh $a$ and time step $h$. Thus $\xi=a/h\to\infty$ and the gap bound in physical units is $\log(2)/(4\beta a)$.
 
 The limiting law and reconstruction here are for the continuous-time lattice rotor theory. Their uniqueness holds in that setting. This result does not remove the spatial cutoff or identify the limiting theory of a different sequence of bare couplings.
 
 ## Labels
 
-**Conjectured** under the program convention for the new extension of YM-R98, independently rederived on paper in the cross-family review. The result has no Lean formalization here. **Reproduced** for the quantitative constants, finite-strip comparison tests, free compact plaquette correlation and independent gauge-projected control. The fixed-spatial-mesh Hamiltonian was obtained from the actual Wilson transfer in YM-R98, including its physical site-gauge projection. The use of its exact heat semigroup here improves the finite-volume estimate as well.
+**Conjectured** under the program convention for the extension of YM-R98. The result has no Lean formalization here. **Verified** for the quantitative constants by the exact enclosures in YM-R98cr. **Reproduced** for the finite-strip comparison tests, free compact plaquette correlation and independent gauge-projected control. The fixed-spatial-mesh Hamiltonian was obtained from the actual Wilson transfer in YM-R98, including its physical site-gauge projection. The use of its exact heat semigroup here improves the finite-volume estimate as well.
+
+[YM-R98cr](YM-R98cr-review.md) — accept with changes, 2026-12-09 UTC.
 
 ## Evidence
 
@@ -21,7 +30,7 @@ $$
 \delta\le\tanh(\operatorname{artanh}\epsilon+4bh\ell)
       \le\epsilon+4bh\ell<3/40 .
 $$
-For a single neighbor edit at one time, the initial-site disagreement probability is at most $a=\tanh(bh)$. Propagation to an offset $n$ costs $D(n)=\delta^{\lfloor|n|/\ell\rfloor}$. With a changed temporal pin the same bound starts from probability one. The forward and backward bridge constructions couple all observed sites simultaneously. For several edits, gluing the successive couplings gives their sum as a sitewise mismatch upper bound. The strict inequality in $bB<1/256$ accommodates the ceiling in $\ell$.
+For a single neighbor edit at one time, the initial-site disagreement probability is at most $a=\tanh(bh)$. Propagation to an offset $n$ costs $D(n)=\delta^{\lfloor|n|/\ell\rfloor}$. With a changed temporal pin the same bound starts from probability one. The forward and backward bridge constructions couple all observed sites simultaneously. For several edits, gluing the successive couplings gives their sum as a sitewise mismatch upper bound. For the finite-volume gap at the endpoint $bB=1/256$, take $h=4B/q$ with $q$ a positive integer. Then $\ell=q$ and $bh\ell=4bB=1/64$ exactly. The fixed-volume heat-product limit along these steps gives the same time exponent.
 
 Choose $\theta=2^{1/\ell}$ and spatial tilt $\zeta=17/16$. Each of the twelve neighboring spatial edge bases is within max-norm distance one, including diagonally offset base sites. The time-weighted spatial row therefore satisfies
 $$
@@ -61,7 +70,7 @@ More generally take a positive physical block time $T_0$ with $\ell=\lceil T_0/h
 
 ### Physical and unprojected rates
 
-The independent review recomputed the threshold, the comparison constant 32, the spatial weight 17/16, and the limiting temporal exponent. The cylinder coupling bounds all bounded temporal-gauge observables. Applying the same reflection argument to the unprojected local path law bounds its vacuum generator as well. At zero magnetic coupling a single-edge fundamental matrix coefficient in this larger space has energy $3/(2B)$; this limits what an all-observables comparison can yield. On the infinite cubic lattice the minimum **gauge-invariant** free excitation has energy $6/B$. Indeed every active edge costs at least $3/(2B)$ and any nonconstant finite spin network has a cycle with at least four edges. A fundamental elementary plaquette attains that cost; the spin-network basis and closure extend the lower bound. For the finite-volume improvement use periodic spatial side at least four under the YM-R98 geometric hypotheses. At fixed spatial size apply its transfer-eigenfunction argument to the eigenfunction divided by the strictly positive ground state, first taking the long thermal period and then the long separation. The uniform temporal exponent survives this order of limits.
+The cylinder coupling bounds all bounded temporal-gauge observables. Applying the same reflection argument to the unprojected local path law bounds its vacuum generator as well. At zero magnetic coupling a single-edge fundamental matrix coefficient in this larger space has energy $3/(2B)$; this limits what an all-observables comparison can yield. On the infinite cubic lattice the minimum **gauge-invariant** free excitation has energy $6/B$. Indeed every active edge costs at least $3/(2B)$ and any nonconstant finite spin network has a cycle with at least four edges. A fundamental elementary plaquette attains that cost; the spin-network basis and closure extend the lower bound. For the finite-volume improvement use periodic spatial side at least four under the YM-R98 geometric hypotheses. At fixed spatial size apply its transfer-eigenfunction argument to the eigenfunction divided by the strictly positive ground state, first taking the long thermal period and then the long separation. The uniform temporal exponent survives this order of limits.
 
 ### Reproduction
 
@@ -72,7 +81,7 @@ python3 bulk_window.py
 OPENBLAS_NUM_THREADS=1 python3 bulk_rotor.py
 ~~~
 
-The rational checker tests signed spatial displacements and the boundary supersolution in finite strips with both pins and spatial edges. The compact check integrates the actual SU(2) heat kernel against its fundamental character. A separate four-edge binary Wilson square is projected on its two gauge orbits before comparing time discretizations with its continuous-time Hamiltonian. These controls test the constants and constructions. The infinite-volume conclusion uses the mathematical comparisons above.
+The rational checker tests signed spatial displacements and the boundary supersolution in finite strips with both pins and spatial edges at the smaller weight $\theta=1+1/(2\ell)$. [YM-R98cr, part D](../ledger/evidence/YM-R98cr/check.txt) encloses the strip check at the theorem’s weight $\theta=2^{1/\ell}$. The compact check integrates the actual SU(2) heat kernel against its fundamental character. A separate four-edge binary Wilson square is projected on its two gauge orbits before comparing time discretizations with its continuous-time Hamiltonian. These controls test the constants and constructions. The infinite-volume conclusion uses the mathematical comparisons above.
 
 ## Not done / not checked
 
