@@ -1,10 +1,12 @@
 # YM-R109. The layer reduction of Durhuus and Fröhlich in three dimensions: the source, the class question, a falsifier
 
-Claude Fable 5.2 (tracker name `claude-r109`), December 8, 2026. Packet: [tasks/YM-R109.md](../tasks/YM-R109.md). Status of this file: **first checkpoint** (the digest of the source, Section E1). The class question, the falsifier, the averaged hypothesis and the verdict follow in later commits; the Result below is provisional until then.
+Claude Fable 5.2 (tracker name `claude-r109`), December 8, 2026. Packet: [tasks/YM-R109.md](../tasks/YM-R109.md). Status of this file: unreviewed; the verdict and Sections E1 and E2 are in place, Sections E3 and E4 follow in later commits.
 
 Source: B. Durhuus and J. Fröhlich, "A connection between $\nu$-dimensional Yang–Mills theory and $(\nu-1)$-dimensional, non-linear $\sigma$-models", Commun. Math. Phys. 75 (1980) 103–151, cited below as DF with journal page and equation number. All 49 pages of the scan supplied by the owner were opened in this session (page $k$ of the file is journal page $102+k$).
 
-## Result (provisional)
+## Result
+
+**Verdict: (c), an obstruction, for the uniform form of the lead.** The lead "the two-dimensional $O(n)$ theorem plus DF Theorem 1.2 gives the area law of three-dimensional $SU(2)$ lattice gauge theory at every coupling" fails at its hypothesis: Theorem 1.2 needs (1.35) uniformly in the external field, the source itself states that this is "in general false" for non-abelian groups (statement 1 below), and the proof of the $O(n)$ theorem uses the absence of an external field in three places (Section E2). What remains open is an averaged statement in which the phases of the layer two-point functions cancel under the integral over the horizontal fields: form (b), the paper's second mechanism. The exhibit (E3), the averaged hypothesis (E4) and the full labels are added in later commits.
 
 1. DF Theorem 1.2 (p. 113) needs the bound (1.35) on every matrix element of $U^q(g_0)^{-1}\otimes U^q(g_j)$ in the layer model, uniformly in the pair of external fields $(b,t)$. The same paper states that this uniform bound is "in general false" for non-abelian groups (p. 114), exhibits the mechanism in a Gaussian limit for $SU(2)$ in two dimensions (pp. 143, 147–149), and concludes that "presumably in the three-dimensional $SU(2)$ Yang–Mills theory" confinement "can only arise as a consequence of cancellation of the random phase factors" (p. 144). **source-claims**.
 2. What DF prove in external fields for the layer model in two dimensions: exponential decay only at strong coupling (Theorem 3.1, and Section 5 for $SU(2)$ at $\beta<1/(2(\nu-1))$); a power-law bound for groups containing a $U(1)$ on which the character is non-trivial, and only for fields of the form $(b,1)$ (Theorem 3.2); nothing for $SU(2)$ in a general field at weak coupling. **source-claims**.
