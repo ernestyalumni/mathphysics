@@ -1,0 +1,29 @@
+values at separation (8,8) [diagonal] and (1,0); one standard error in parentheses
+beta start  C_flat(8,8)      C_diag(8,8)      C_left(8,8)      E_diag(8,8)      E_diag(1,0)      E_flat(8,8)      E_left(8,8)
+  2  hot   0.1668(0.0017)   0.3744(0.0004)   0.0001(0.0002)   0.3744(0.0004)   0.3975(0.0003)   0.0417(0.0017)   0.0000(0.0001) 
+           reading 2: (C_diag - C_flat)/error = +120.3 -> True;  reading 3: True  [E = C/4 checks: flat -0.02, left -0.10 standard errors]
+  2  cold  0.1662(0.0020)   0.3738(0.0003)   0.0004(0.0002)   0.3737(0.0003)   0.3970(0.0002)   0.0419(0.0019)   0.0001(0.0001) 
+           reading 2: (C_diag - C_flat)/error = +104.3 -> True;  reading 3: True  [E = C/4 checks: flat +0.17, left +0.02 standard errors]
+  4  hot   0.5941(0.0007)   0.7123(0.0001)   0.0036(0.0005)   0.7123(0.0001)   0.7146(0.0001)   0.1651(0.0089)   0.0011(0.0003) 
+           reading 2: (C_diag - C_flat)/error = +167.7 -> True;  reading 3: True  [E = C/4 checks: flat +1.88, left +0.49 standard errors]
+  4  cold  0.5945(0.0007)   0.7124(0.0001)   0.0037(0.0006)   0.7124(0.0001)   0.7147(0.0001)   0.1658(0.0117)   0.0012(0.0003) 
+           reading 2: (C_diag - C_flat)/error = +175.3 -> True;  reading 3: True  [E = C/4 checks: flat +1.47, left +0.67 standard errors]
+  6  hot   0.7292(0.0006)   0.8102(0.0001)   0.0136(0.0008)   0.8102(0.0001)   0.8111(0.0001)   0.1767(0.0127)   0.0036(0.0003) 
+           reading 2: (C_diag - C_flat)/error = +142.6 -> True;  reading 3: True  [E = C/4 checks: flat -0.44, left +0.56 standard errors]
+  6  cold  0.7295(0.0005)   0.8102(0.0001)   0.0125(0.0012)   0.8102(0.0001)   0.8111(0.0001)   0.1883(0.0131)   0.0036(0.0007) 
+           reading 2: (C_diag - C_flat)/error = +166.9 -> True;  reading 3: True  [E = C/4 checks: flat +0.45, left +0.66 standard errors]
+
+beta = 2: reading 2 (violation, both replicas) True; reading 3 (no decay, both replicas) True
+beta = 4: reading 2 (violation, both replicas) True; reading 3 (no decay, both replicas) True
+beta = 6: reading 2 (violation, both replicas) True; reading 3 (no decay, both replicas) True
+
+decay of E along the diagonal, hot replicas (r = 1 .. 8):
+  beta=2 flat: 0.118 0.081 0.063 0.053 0.047 0.044 0.042 0.042
+  beta=2 diag: 0.386 0.377 0.375 0.375 0.374 0.374 0.374 0.374
+  beta=2 left: -0.000 -0.000 0.000 -0.000 -0.000 -0.000 -0.000 0.000
+  beta=4 flat: 0.204 0.187 0.177 0.172 0.169 0.167 0.165 0.165
+  beta=4 diag: 0.713 0.712 0.712 0.712 0.712 0.712 0.712 0.712
+  beta=4 left: -0.001 -0.002 0.001 -0.001 -0.001 -0.000 -0.001 0.001
+  beta=6 flat: 0.204 0.192 0.185 0.182 0.179 0.178 0.177 0.177
+  beta=6 diag: 0.810 0.810 0.810 0.810 0.810 0.810 0.810 0.810
+  beta=6 left: -0.001 -0.002 0.003 -0.002 -0.000 -0.002 -0.002 0.004

@@ -1,0 +1,10 @@
+# layer_falsifier lx=8 ly=1 beta=2 field=flat seed=1099001 therm=3000 sweeps=200000 start=hot theta=0.000000
+C_axis 1 0.435015 0.000467
+C_axis 2 0.192618 0.000544
+C_axis 3 0.094418 0.000622
+C_axis 4 0.068388 0.000763
+E_axis 1 0.108372 0.000245
+E_axis 2 0.047811 0.000332
+E_axis 3 0.023567 0.000360
+E_axis 4 0.017034 0.000391
+# done
