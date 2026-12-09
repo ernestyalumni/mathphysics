@@ -98,5 +98,14 @@ def main():
         print(f"{label}: s = {s6:.5f}, F(s) = {math.log((1 + s6) ** 2 / (1 + s6 * s6)):.5f}")
     print(f"sites of the spectroscopy lattice 16^3 x 40: {16 ** 3 * 40}")
 
+    # block 4: validation cells (added on December 9 with the revision): the model value of the excited
+    # trace without flux, which enters the factor c = 1 + S^c of the validation
+    print("\nblock 4: validation cells, scalar band with the free lattice dispersion")
+    for label, n, beta, m in (("E4 (x = 1.75)", 4, 2.2290, 1.519 + (1.372 - 1.519) * (2.2290 - 2.20) / 0.05),
+                              ("F6 (x = 1.90)", 6, 2.3467, 1.221 + (1.097 - 1.221) * (2.3467 - 2.30) / 0.05)):
+        sl, cl, _ = band(n, m, True)
+        sc, cc, _ = band(n, m, False)
+        print(f"{label}: n = {n}, beta = {beta}, a m0 = {m:.4f}: s = {sl:.4f} (lattice), {sc:.4f} (continuum)")
+
 
 main()

@@ -22,3 +22,7 @@ five spin-two states at a m = 1.536 (1.5 times the scalar mass, a guess): lattic
 lower sum p^2<=6, scalar only, lattice dispersion: s = 0.00492, F(s) = 0.00980
 the same with the continuum dispersion: s = 0.00372, F(s) = 0.00740
 sites of the spectroscopy lattice 16^3 x 40: 163840
+
+block 4: validation cells, scalar band with the free lattice dispersion
+E4 (x = 1.75): n = 4, beta = 2.229, a m0 = 1.4337: s = 0.0958 (lattice), 0.0304 (continuum)
+F6 (x = 1.90): n = 6, beta = 2.3467, a m0 = 1.1052: s = 0.0287 (lattice), 0.0149 (continuum)

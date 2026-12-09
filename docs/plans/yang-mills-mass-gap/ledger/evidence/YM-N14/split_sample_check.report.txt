@@ -1,0 +1,5 @@
+relative noise of the t0 correlator (full sample) | naive/true: mean, share above 1 | split/true: mean | exact bound of the frozen subspace/true: mean | split limit valid: share | mean limit/true
+0.002  (3000 trials)   naive 0.4084, 0.000   split 0.4064   frozen exact 0.4043   valid 1.0000   limit 0.3511
+0.005  (3000 trials)   naive 1.6956, 0.012   split 3.9763   frozen exact 0.3983   valid 1.0000   limit -80.3414
+0.010  (2995 trials)   naive 454.4335, 0.074   split 2026559617.4377   frozen exact 0.3813   valid 1.0000   limit -4255632864377496576.0000
+0.020  (2973 trials)   naive 853.4005, 0.232   split 208291190.0469   frozen exact 0.3521   valid 1.0000   limit -498086078914680454740180992.0000

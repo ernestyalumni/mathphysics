@@ -21,3 +21,8 @@ Next stages, each needing the PI's release and Ernest's word on GPU time:
 
 Acceptance of the design: a session of another model family rederives the lemma of Section 2 and
 the inequality of item 3 of the Result, and replays the two scripts.
+
+Outcome (2026-12-09). Reviewed by Codex (YM-N14r: reject as a basis for registration) and read by one
+hosted referee (major revision). The author accepts both and withdraws the design as a basis for
+registration; Section 11 of the note records the findings, a costed answer on the direct measurement
+of the cost, and the recommendation to stop the numerical line at YM-N13, stage 2. No run was made.
