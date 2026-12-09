@@ -8,6 +8,8 @@ At fixed Wilson coupling 0<β<3π/56, the full gauge-invariant transfer on every
 
 **Conjectured** under the program's standard for new paper arguments, pending external mathematical review. **Reproduced** for the exact rational certificates and the separate 65,536-field finite enumeration in `ledger/evidence/YM-R96`. **Inconclusive** for a continuum trajectory or a positive physical mass independent of the cutoff.
 
+[YM-R96r](YM-R96r-review.md) — accept with changes, 2026-12-09 UTC. [YM-R96r (mq7x)](YM-R96r-claude-review.md) — accept with two evidence findings, 2026-12-08 UTC.
+
 ## Evidence
 
 ### 1. Moving the gauge projection outside the transfer
@@ -76,7 +78,7 @@ Both parities at each stated threshold are checked. Multiplying by (1+2/m)⁴/θ
 
 In the axial model the other five unit fields of any one neighbor can sum to zero, by choosing an equilateral triple and a canceling pair. The four spatial staples depend on disjoint sets of external links, and each of the two vertical copies is its own variable. A selected link can flip its staple sign by changing I to −I. The two conditionals are then opposite spherical tilts ±βe, of variation E_{βe}sign(Y). Each of the fourteen suprema admits such an exterior. The increasing function 14 E_{βe}sign(Y) crosses 1 in (0.1685785270,0.1685785271). The exact checker bounds its two Haar moment series and controls their positive tails. Above the crossing even the unweighted worst-case comparison in these variables fails. The same obstruction applies to a positive reweighting of all sites on a torus since the actual influence matrix dominates this constant times the fourteen-regular adjacency matrix.
 
-Run the following from `ledger/evidence/YM-R96`.
+Run the following from `ledger/evidence/YM-R96` using Python 3.10 or later (`axial_check.py` uses `int.bit_count`). Set `OUT` to an existing writable scratch directory for the executable.
 
 ~~~bash
 python3 cylinder.py
@@ -85,13 +87,13 @@ c++ -O2 -std=c++17 spherical_check.cpp -o "$OUT/spherical_check"
 "$OUT/spherical_check"
 ~~~
 
-The first checker independently enumerates space-time incidences on two genuine four-tori. The second enumerates all 65,536 link configurations on a 2×1×1×2 Z₂ Wilson torus and compares its normalized partition with both transfer traces. The projected trace agrees exactly; the unprojected trace differs. This tests the distinction between a periodic Wilson partition and the auxiliary axial model. The separate S³ quadrature tests the analytic susceptibility estimate numerically and is not used for the proof. Outputs are in `checks.txt`.
+The first checker independently enumerates space-time incidences on two genuine four-tori. The second enumerates all 65,536 link configurations on a 2×1×1×2 Z₂ Wilson torus and compares its normalized partition with both transfer traces. The projected trace agrees exactly; the unprojected trace differs. This tests the distinction between a periodic Wilson partition and the auxiliary axial model. The separate S³ midpoint quadrature accepts a two-sided error of 2×10⁻⁷. Its sampled maximum exceeds the Haar value by about 1.25×10⁻⁷ at zero tilt. The directional inequality follows from Section 2 and was checked independently by the interval certificate in [YM-R96r, part 8](../ledger/evidence/YM-R96r/check.txt). Outputs are in `checks.txt`.
 
-### 5. Independent review and a sharper single-link influence
+### 5. A sharper single-link influence
 
-The independent derivation reproduced the gauge projection, the full auxiliary spectral bound, the strip comparison and the thresholds in the table. The simple top eigenvector of the auxiliary positive kernel is gauge invariant. The proof bounds each nonleading eigenvalue in the full auxiliary space, including any physical center sector. A fundamental single-link harmonic need not itself be a gauge-invariant state. The spectral comparison uses no lower bound for a particular charged eigenvalue of the interacting transfer.
+The simple top eigenvector of the auxiliary positive kernel is gauge invariant. The proof bounds each nonleading eigenvalue in the full auxiliary space, including any physical center sector. A fundamental single-link harmonic need not itself be a gauge-invariant state. The spectral comparison uses no lower bound for a particular charged eigenvalue of the interacting transfer.
 
-The review identified unused margin in the directional susceptibility. At radius 51/50 the two certified rational constants in section 2 give
+At radius 51/50 the two certified rational constants in section 2 give
 $$
  \operatorname{MAD}_e(h)\le \mu_0-c(h\cdot e)^2,\qquad c=3533/10^6 .
 $$
@@ -101,7 +103,7 @@ $$
 $$
 The bound before maximization is $|v|(\mu_0-c|v|^2/12)/2$, increasing over the admissible segment lengths. The equation $14(\beta\mu_0-c\beta^3/3)=1$ has its first positive root in $(0.168312837,0.168312838)$. At smaller positive isotropic couplings the strip proof applies with this improved influence. The table retains its original conservative constants. The explicit legal single-link variation at 0.1685785271 leaves a small interval where this comparison is undecided.
 
-For arbitrary tilt radius the same review improves the earlier fallback. The tangential variance is $m(r)/r=Z'(r)/(rZ(r))$, a decreasing weighted mean of $1/[2(j+2)]$ with weights proportional to $(r^2/4)^j/[j!(j+1)!]$. Its derivative in $r^2/4$ has the sign of the covariance of this decreasing sequence with $j$. The longitudinal variance $m'(r)$ is bounded above by the same quantity. For $r\ge51/50$, the rational upper bound at $51/50$ is $0.239821546$. Cauchy–Schwarz then bounds all directional MADs by 0.4898, and the inner region already obeys the stronger Haar value. These two refinements do not approach the weak-coupling continuum trajectory.
+The variance estimate also improves the bound for arbitrary tilt radius. The tangential variance is $m(r)/r=Z'(r)/(rZ(r))$, a decreasing weighted mean of $1/[2(j+2)]$ with weights proportional to $(r^2/4)^j/[j!(j+1)!]$. Its derivative in $r^2/4$ has the sign of the covariance of this decreasing sequence with $j$. The longitudinal variance $m'(r)$ is bounded above by the same quantity. For $r\ge51/50$, the rational upper bound at $51/50$ is $0.239821546$. Cauchy–Schwarz then bounds all directional MADs by 0.4898, and the inner region already obeys the stronger Haar value. These two refinements do not approach the weak-coupling continuum trajectory.
 
 ## Not done / not checked
 
