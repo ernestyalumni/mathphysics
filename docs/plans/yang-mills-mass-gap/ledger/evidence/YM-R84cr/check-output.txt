@@ -1,0 +1,99 @@
+YM-R84cr independent check of YM-R84c (exact rationals unless stated)
+
+== 1. pi and mu0 = 4/(3 pi) ==
+pi in [3.141592653589793238462643383279, 3.141592653589793238462643383279] (Machin, outward to 1e-40)
+mu0 = 4/(3 pi) in [0.42441318157838756205, 0.42441318157838756205]
+pi/24 in [0.130899693899574, 0.130899693899574]
+
+== 2. incidences and neighbor sums on periodic lattices ==
+extents [4, 4, 4, 6]: 1536 links, 2304 plaquettes, 18 distinct neighbors each: true
+  temporal link: displacement (half units) -> count {-1: 6, 0: 6, 1: 6}
+  spatial link:  displacement (half units) -> count {-2: 1, -1: 2, 0: 12, 1: 2, 2: 1}
+extents [3, 3, 3, 4]: 432 links, 648 plaquettes, 18 distinct neighbors each: true
+  temporal link: displacement (half units) -> count {-1: 6, 0: 6, 1: 6}
+  spatial link:  displacement (half units) -> count {-2: 1, -1: 2, 0: 12, 1: 2, 2: 1}
+extents [3, 4, 5, 5]: 1200 links, 1800 plaquettes, 18 distinct neighbors each: true
+  temporal link: displacement (half units) -> count {-1: 6, 0: 6, 1: 6}
+  spatial link:  displacement (half units) -> count {-2: 1, -1: 2, 0: 12, 1: 2, 2: 1}
+extents [2, 4, 4, 4]: 512 links, 768 plaquettes, 18 distinct neighbors each: false
+  temporal link: displacement (half units) -> count {-1: 6, 0: 6, 1: 6}
+  spatial link:  displacement (half units) -> count {-2: 1, -1: 2, 0: 12, 1: 2, 2: 1}
+extent 2 in one direction breaks the single-incidence count (as the note's extent condition requires)
+neighbor sums: temporal 6+6w, spatial 12+eta^2+eta^-2+2w = (w+1)^2+9, difference (w-2)^2: verified at eta in {2, 8/7, 3/2, 1.15}
+
+== 3. condition (1), worked cases and the largest admissible eta ==
+beta 1/10 eta 2: (4 beta/(3 pi)) S(eta) in [0.9018780, 0.9018780]  (author's upper bound 0.90234 uses pi >= 3.14)
+beta 13/100 eta 8/7: (4 beta/(3 pi)) S(eta) in [0.9990559, 0.9990559]  (author's upper bound 0.99957 uses pi >= 3.14)
+pi/24 - 13/100 >= 0.0008996 ; 18 * (13/100) * mu0 <= 0.9931268
+largest admissible eta at beta=1/10:   [2.399207318023, 2.399207318023]
+largest admissible eta at beta=13/100: [1.154559979483, 1.154559979483]
+  eta = 1.15455: condition (1) at beta=13/100 holds
+  eta = 1.15456: condition (1) at beta=13/100 fails
+  eta = 1.15457: condition (1) at beta=13/100 fails
+beta mu0 at 13/100 in [0.0551737136, 0.0551737136]
+
+== 4. bound (2): constant, worked thresholds, monotonicity, optimal thresholds ==
+2 * 6 * 2^3 * 16 = 1536 (2m from the derivative, P = 6(2m)^3, 16 from four links x 2 x range 2)
+beta 1/10 eta 2 m >= 40: H <= 0.002861022 (exact 375/131072), u <= h/(1-h) = 0.002869231 < 0.00287; (1+1/m)^4 = 1.103812 < eta
+beta 13/100 eta 8/7 m >= 256: H <= 0.001825289 (exact large fraction), u <= h/(1-h) = 0.001828627 < 0.00183; (1+1/m)^4 = 1.015716 < eta
+beta 1/10 eta=2 (2.000000): majorant of H_m <= 1/45 for all m >= 37
+beta 1/10 eta=eta_max(1/10) rounded down to 1e-6 (2.399207): majorant of H_m <= 1/45 for all m >= 29
+beta 13/100 eta=8/7 (1.142857): majorant of H_m <= 1/45 for all m >= 235
+beta 13/100 eta=eta_max(13/100) rounded down to 1e-6 (1.154559): majorant of H_m <= 1/45 for all m >= 216
+
+== 5. shorter-period test of YM-R84 (b = floor(m/8), n = 4b, c = 0, kappa = 49/50) ==
+((50/49)^4 - 1)^2 = 0.00708387 < 0.0071; then H_m <= 2 log(1+u) <= 2u < 1/45: true
+beta 1/10 eta 2: note's majorant at b = 16 is 2.635538e-4 (< 1/50); max of exact bound over m in [128, 1728) is 2.577828e-4
+   exact per-m bound < 1/50 for all m >= 112; < 1/50 + 1/5000 <= log(50/49) for all m >= 112 (scanned to 1727, decreasing tail)
+beta 13/100 eta 8/7: note's majorant at b = 96 is 3.986367e-4 (< 1/50); max of exact bound over m in [768, 2368) is 3.970976e-4
+   exact per-m bound < 1/50 for all m >= 688; < 1/50 + 1/5000 <= log(50/49) for all m >= 680 (scanned to 2367, decreasing tail)
+
+== 6. exact maximal solution of the disagreement inequalities on the time chain ==
+beta 1/10 (k <= 0.042441318157838), eta 2:
+   a =  4: sharpest bound 2*sum p* =      2.64166e0   note 16 eta^(3-a) =      8.00000e0   ratio 0.3302   decay per unit period -
+   a =  5: sharpest bound 2*sum p* =      1.33151e0   note 16 eta^(3-a) =      4.00000e0   ratio 0.3329   decay per unit period -
+   a =  6: sharpest bound 2*sum p* =     4.61299e-1   note 16 eta^(3-a) =      2.00000e0   ratio 0.2306   decay per unit period 2.393026
+   a =  8: sharpest bound 2*sum p* =     7.84235e-2   note 16 eta^(3-a) =     5.00000e-1   ratio 0.1568   decay per unit period 2.425316
+   a = 10: sharpest bound 2*sum p* =     1.33219e-2   note 16 eta^(3-a) =     1.25000e-1   ratio 0.1066   decay per unit period 2.426268
+   a = 12: sharpest bound 2*sum p* =     2.26298e-3   note 16 eta^(3-a) =     3.12500e-2   ratio 0.0724   decay per unit period 2.426295
+   a = 16: sharpest bound 2*sum p* =     6.52990e-5   note 16 eta^(3-a) =     1.95312e-3   ratio 0.0334   decay per unit period 2.426296
+   a = 20: sharpest bound 2*sum p* =     1.88421e-6   note 16 eta^(3-a) =     1.22070e-4   ratio 0.0154   decay per unit period 2.426296
+   a = 24: sharpest bound 2*sum p* =     5.43695e-8   note 16 eta^(3-a) =     7.62939e-6   ratio 0.0071   decay per unit period 2.426296
+   a = 32: sharpest bound 2*sum p* =    4.52694e-11   note 16 eta^(3-a) =     2.98023e-8   ratio 0.0015   decay per unit period 2.426296
+   a = 40: sharpest bound 2*sum p* =    3.76925e-14   note 16 eta^(3-a) =    1.16415e-10   ratio 0.0003   decay per unit period 2.426296
+   closed form: asymptotic decay of p* per unit period x* = 2.426296; note's eta_max = 2.399207; note's eta = 2
+beta 13/100 (k <= 0.055173713605190), eta 8/7:
+   a =  4: sharpest bound 2*sum p* =      7.68025e0   note 16 eta^(3-a) =      1.40000e1   ratio 0.5486   decay per unit period -
+   a =  5: sharpest bound 2*sum p* =      7.34715e0   note 16 eta^(3-a) =      1.22500e1   ratio 0.5998   decay per unit period -
+   a =  6: sharpest bound 2*sum p* =      6.83765e0   note 16 eta^(3-a) =      1.07187e1   ratio 0.6379   decay per unit period 1.059826
+   a =  8: sharpest bound 2*sum p* =      5.73160e0   note 16 eta^(3-a) =      8.20654e0   ratio 0.6984   decay per unit period 1.092234
+   a = 10: sharpest bound 2*sum p* =      4.60361e0   note 16 eta^(3-a) =      6.28313e0   ratio 0.7327   decay per unit period 1.115805
+   a = 12: sharpest bound 2*sum p* =      3.59639e0   note 16 eta^(3-a) =      4.81052e0   ratio 0.7476   decay per unit period 1.131399
+   a = 16: sharpest bound 2*sum p* =      2.10006e0   note 16 eta^(3-a) =      2.81984e0   ratio 0.7447   decay per unit period 1.143955
+   a = 20: sharpest bound 2*sum p* =      1.19590e0   note 16 eta^(3-a) =      1.65293e0   ratio 0.7235   decay per unit period 1.151156
+   a = 24: sharpest bound 2*sum p* =     6.75450e-1   note 16 eta^(3-a) =     9.68922e-1   ratio 0.6971   decay per unit period 1.153521
+   a = 32: sharpest bound 2*sum p* =     2.14163e-1   note 16 eta^(3-a) =     3.32930e-1   ratio 0.6433   decay per unit period 1.154399
+   a = 40: sharpest bound 2*sum p* =     6.78063e-2   note 16 eta^(3-a) =     1.14397e-1   ratio 0.5927   decay per unit period 1.154608
+   closed form: asymptotic decay of p* per unit period x* = 1.154631; note's eta_max = 1.154560; note's eta = 8/7
+
+== 7. constants in the proof of (3), r = 4/5 ==
+E Y^2 = 1/4, E Y^4 = 1/8, E|Y| = mu0, E|Y|^3 = (2/5) mu0, E|Y|^5 = (8/35) mu0; E|Y|^(2j+1) <= (8/35) mu0 for j >= 2
+a in [0.03447371, 0.03447371]   (note: a < 0.035)
+d = 4 mu0 r / sinh r in [1.52923435, 1.52923435]
+p = (2/pi) exp(r^2/4) in [0.74708022, 0.74708022]
+(d - p) exp(-r^2/4)/16 in [0.04165673, 0.04165673]   (note: > 0.041)
+net coefficient of t^2 in E_h|Y - E_h Y| - mu0 is <= -0.00718302 < 0
+6 pi/24 = pi/4 <= 0.78539816 < 4/5
+
+== 8. the worst-case obstruction: g(beta) = E_0 sinh(beta|Y|)/Z(beta) ==
+18 g(2/15) in [1.0175366, 1.0175366]  (note: > 1.0159 from the cruder beta mu0 exp(-beta^2/8))
+18 g(beta) = 1 at beta_c in [0.131030771115, 0.131030771116]; 18 g > 1 for all beta >= 0.131030771116 (g increasing)
+beta_c - pi/24 in [0.000131077, 0.000131077]: the single-link worst-case method is confined to beta < 0.131030
+
+== 9. NUMERICAL ONLY (f64 Simpson): sup of E_h|Y - E_h Y| over |h| <= R ==
+h = 0: E|Y| = 0.424413181578 vs mu0 = 0.424413181578; Var = 0.250000000000 vs 1/4
+R = 0.8: max E|Y - EY| = 0.424413181578 at (t, s) = (0.000, 0.000); max Var = 0.250000000000; min of mu0 + a t^2 - E|Y| = -1.887e-15
+R = 2.0: max E|Y - EY| = 0.424413181578 at (t, s) = (0.000, 0.000); max Var = 0.250000000000
+R = 6.0: max E|Y - EY| = 0.424413181578 at (t, s) = (0.000, 0.000); max Var = 0.250000000000
+
+PASS
