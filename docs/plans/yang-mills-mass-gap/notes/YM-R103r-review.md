@@ -1,6 +1,6 @@
 # YM-R103r. Independent review of YM-R103 (physical rotor gap by a gauge-invariant slab expansion)
 
-Reviewed object: commit `f5977b2`, note `notes/YM-R103-physical-rotor-gap.md` (cited below as R103:line), evidence `ledger/evidence/YM-R103/`. Reviewer: Claude Opus 5.5 (session `claude-r103r`); the author is Codex, so this is the cross-family review. Method: rederivation of every step on paper, replay of the committed controls, and an independent exact check in Rust (`ledger/evidence/YM-R103r/check/`).
+Reviewed object: commit `4f62b30`, note `notes/YM-R103-physical-rotor-gap.md` (cited below as R103:line), evidence `ledger/evidence/YM-R103/`. Reviewer: Claude Opus 5.5 (session `claude-r103r`); the author is Codex, so this is the cross-family review. Method: rederivation of every step on paper, replay of the committed controls, and an independent exact check in Rust (`ledger/evidence/YM-R103r/check/`).
 
 ## Result
 
@@ -23,7 +23,7 @@ What it does not give. The theory is the continuous-time Kogut–Susskind-type r
 
 ### 1. The theory and its normalization
 
-R103:5 takes the Hamiltonian of YM-R98 (`f5977b2:docs/plans/yang-mills-mass-gap/notes/YM-R98-time-columns-hamiltonian.md:57-59`), in which $\tau(U)=\operatorname{Tr}U/2=\cos\theta$ (same file, lines 17 and 61) and the Laplacian has eigenvalue $-(d^2-1)$ on dimension $d$. A fundamental link therefore costs $e=3/(2B)$, an elementary fundamental plaquette costs $4e=6/B$, and $BH=-\sum\Delta/2-bB\sum\tau$ depends on $bB$ alone (R103:18). The perturbation $-b\sum_p\operatorname{Tr}U_p/2$ of R103:5 is the same as the $-b\sum_p\tau(U_p)$ of YM-R98c (`f5977b2:.../notes/YM-R98c-infinite-space-rotor.md:5`). All checked; consistent.
+R103:5 takes the Hamiltonian of YM-R98 (`4f62b30:docs/plans/yang-mills-mass-gap/notes/YM-R98-time-columns-hamiltonian.md:57-59`), in which $\tau(U)=\operatorname{Tr}U/2=\cos\theta$ (same file, lines 17 and 61) and the Laplacian has eigenvalue $-(d^2-1)$ on dimension $d$. A fundamental link therefore costs $e=3/(2B)$, an elementary fundamental plaquette costs $4e=6/B$, and $BH=-\sum\Delta/2-bB\sum\tau$ depends on $bB$ alone (R103:18). The perturbation $-b\sum_p\operatorname{Tr}U_p/2$ of R103:5 is the same as the $-b\sum_p\tau(U_p)$ of YM-R98c (`4f62b30:.../notes/YM-R98c-infinite-space-rotor.md:5`). All checked; consistent.
 
 ### 2. Rederivation, step by step
 
@@ -50,7 +50,7 @@ R103:5 takes the Hamiltonian of YM-R98 (`f5977b2:docs/plans/yang-mills-mass-gap/
 
 ### 3. Replay of the committed evidence
 
-From `ledger/evidence/YM-R103` at `f5977b2`, single thread, `nice -n 19`, behind the shared lock:
+From `ledger/evidence/YM-R103` at `4f62b30`, single thread, `nice -n 19`, behind the shared lock:
 
     python3 support_gas.py     -> output identical to support-gas.txt (diff empty)
     python3 electric_square.py -> output identical to electric-square.txt (diff empty)

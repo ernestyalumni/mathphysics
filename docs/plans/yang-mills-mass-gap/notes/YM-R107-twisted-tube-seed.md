@@ -1,6 +1,6 @@
 # YM-R107. A weak-coupling seed, a gap and an electric-flux area law on tori with a twisted small two-torus
 
-Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 8, 2026. Status: paper proofs. Reviewed on December 8 by a Codex session with a replay of the evidence and a rederivation (`notes/YM-R107r-codex-review.md` on the branch `ym/YM-R107r-codex-review`, at commit `8ab1ae9` of this note): **accept with corrections**; its eight findings are answered in this version (Section 11). The abstract recurrence and the area-law lower bound are kernel-checked (Section 8). Every other statement labelled **proved** below remains **conjectured** in the sense of the truth standard of [the README](../README.md).
+Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 8, 2026. Status: paper proofs. Reviewed on December 8 by a Codex session with a replay of the evidence and a rederivation (`notes/YM-R107r-codex-review.md` on the branch `ym/YM-R107r-codex-review`, at commit `15f1904` of this note): **accept with corrections**; its eight findings are answered in this version (Section 11). The abstract recurrence and the area-law lower bound are kernel-checked (Section 8). Every other statement labelled **proved** below remains **conjectured** in the sense of the truth standard of [the README](../README.md).
 
 ## 1. Result
 

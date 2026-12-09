@@ -64,7 +64,7 @@ gives (2). For the normalized thermal eigenvalues at period m, their squared sum
 
 For β=1/10 take η=2. For β=13/100 take η=8/7. Condition (1) holds with upper bounds 0.90234 and 0.99957, respectively. At the stated thresholds in (2), H_m≤0.002862 and H_m≤0.001826, respectively. The majorant decreases thereafter since (1+1/m)^4<η. The stated u_m bounds follow from exp(h)−1≤h/(1−h) for 0≤h<1.
 
-For a test involving exclusively shorter periods put b=⌊m/8⌋ and n=4b. The unshifted R84 witness uses s₁=Z_{3b}/Z_{4b}^(3/4). Equation (2) of mathphysics@dc04406:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:29–39 and the same local comparison give
+For a test involving exclusively shorter periods put b=⌊m/8⌋ and n=4b. The unshifted R84 witness uses s₁=Z_{3b}/Z_{4b}^(3/4). Equation (2) of mathphysics@99a6ee4:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:29–39 and the same local comparison give
 
     log s₁ ≤ 16β(3b)P η^(−3b+3)
             ≤ 2304 β b [8(b+1)]³ η^(−3b+3).

@@ -1,6 +1,6 @@
 # YM-R96r. Review of YM-R96 (temporal-gauge comparison for the full SU(2) Wilson transfer)
 
-Reviewer: Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 8, 2026. Author of the note under review: Codex. Reviewed at commit `ddee775` (this branch starts there). The review follows the rule set by the coordinator on December 8: it replays the committed evidence and rederives the result.
+Reviewer: Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 8, 2026. Author of the note under review: Codex. Reviewed at commit `6446072` (this branch starts there). The review follows the rule set by the coordinator on December 8: it replays the committed evidence and rederives the result.
 
 ## Verdict
 

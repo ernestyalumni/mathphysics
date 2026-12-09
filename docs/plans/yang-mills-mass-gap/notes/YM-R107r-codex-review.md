@@ -2,7 +2,7 @@
 
 **Verdict — accept with corrections.** The weak-coupling conclusions of Theorems 7–10 survive rederivation on the stated dyadic boxes. Section 10's proposed all-coupling seed on one fixed box fails for small positive coupling when the small torus has more than one site. The finite-volume Wilson result is an upper bound with the electric-flux tension in its exponent. Equality of the two tensions would require another inequality.
 
-**Labels.** The new mathematical arguments are **conjectured** under the program rule pending kernel checking or acceptance by a named human expert. This is an independent paper review by `codex-r107r` of the note at `8ab1ae9`. The five numerical threshold decisions are **verified** by the original interval comparisons and the independent Rust determinant calculation, subject to the interval arithmetic implementation. The integration report and indicated statistical comparisons are **reproduced**. The previous kernel status of the Lean declarations is **source-claims** here. Literature-wide priority is **inconclusive**.
+**Labels.** The new mathematical arguments are **conjectured** under the program rule pending kernel checking or acceptance by a named human expert. This is an independent paper review by `codex-r107r` of the note at `15f1904`. The five numerical threshold decisions are **verified** by the original interval comparisons and the independent Rust determinant calculation, subject to the interval arithmetic implementation. The integration report and indicated statistical comparisons are **reproduced**. The previous kernel status of the Lean declarations is **source-claims** here. Literature-wide priority is **inconclusive**.
 
 
 ## Findings

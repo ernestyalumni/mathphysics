@@ -39,7 +39,7 @@ The checker uses exact integers for C_k through k=12, with both the vertex and t
 - For β=13/100 use z=11/200. The rooted-tree inequality holds and u₁<0.12428<1/8. Use b=1,n=4,m=5 in the YM-R84 test. Its unshifted witness has F=1−κs₁, s₁=Z₃/Z₄^(3/4)≤1+u₃. For κ=997/1000, (2) gives F>0.00108 and (κ^(−4)−1)^(5/4)<1/90.
 - For β=3/20 use z=71/1000. The same comparison gives u₁<0.39532 and u₅<0.00966<1/90 by (2). This second assertion uses the direct full-tail bound.
 
-The R84 affine witness and its normalization are in mathphysics@dc04406:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:11–28. The original program threshold is in mathphysics@63b204f:docs/plans/yang-mills-mass-gap/notes/YM-R21-wider-short-side-seed.md:3–13. The crude total-action strong-coupling comparison in mathphysics@63b204f:docs/plans/yang-mills-mass-gap/notes/YM-G02-strong-coupling-instance.md:19–28 addresses a different seed.
+The R84 affine witness and its normalization are in mathphysics@99a6ee4:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:11–28. The original program threshold is in mathphysics@63b204f:docs/plans/yang-mills-mass-gap/notes/YM-R21-wider-short-side-seed.md:3–13. The crude total-action strong-coupling comparison in mathphysics@63b204f:docs/plans/yang-mills-mass-gap/notes/YM-G02-strong-coupling-instance.md:19–28 addresses a different seed.
 
 ## One-site compact checks at intermediate coupling
 

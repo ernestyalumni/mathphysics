@@ -1,6 +1,6 @@
 # YM-R107r evidence
 
-The review concerns the materials at `8ab1ae9`. Run the following from the repository root with `OUT` set to an absolute private scratch directory, `PYTHON` to the supplied interpreter with mpmath, and `CPU_LOCK` to the shared CPU lock. `BUILD_CPU` defaults to CPU 0. The script contains the exact build, selection and replay commands. The resource sample before the reported run was obtained with `ym-mon -1`. It uses the offline Cargo cache and acquires the lock separately for each pair of single-threaded chains.
+The review concerns the materials at `15f1904`. Run the following from the repository root with `OUT` set to an absolute private scratch directory, `PYTHON` to the supplied interpreter with mpmath, and `CPU_LOCK` to the shared CPU lock. `BUILD_CPU` defaults to CPU 0. The script contains the exact build, selection and replay commands. The resource sample before the reported run was obtained with `ym-mon -1`. It uses the offline Cargo cache and acquires the lock separately for each pair of single-threaded chains.
 
 ```sh
 E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R107r

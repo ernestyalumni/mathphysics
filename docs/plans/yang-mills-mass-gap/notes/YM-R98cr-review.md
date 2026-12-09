@@ -1,6 +1,6 @@
 # YM-R98cr. Independent review of YM-R98c (infinite-space continuous-time SU(2) rotor at fixed spatial mesh)
 
-Reviewed object: `notes/YM-R98c-infinite-space-rotor.md` and `ledger/evidence/YM-R98c/` at commit `fd6cbc2`. Reviewer: Claude Opus 5.5, cross-family to the author (Codex). Line numbers below refer to the files at that commit.
+Reviewed object: `notes/YM-R98c-infinite-space-rotor.md` and `ledger/evidence/YM-R98c/` at commit `72ec8f5`. Reviewer: Claude Opus 5.5, cross-family to the author (Codex). Line numbers below refer to the files at that commit.
 
 ## Result
 
@@ -68,7 +68,7 @@ Literature: the uniqueness and the gap of Euclidean lattice gauge theory at stro
 
 ## Evidence
 
-Replay of the author's controls, run from `ledger/evidence/YM-R98c` at `fd6cbc2`. Each was single-threaded, at `nice -n 19` and behind the shared CPU lock:
+Replay of the author's controls, run from `ledger/evidence/YM-R98c` at `72ec8f5`. Each was single-threaded, at `nice -n 19` and behind the shared CPU lock:
 
 ~~~sh
 python3 bulk_window.py                         # diff against window.txt: no output (identical)

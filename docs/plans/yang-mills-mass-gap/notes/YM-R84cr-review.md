@@ -1,6 +1,6 @@
 # YM-R84cr: cross-family review of YM-R84c (positive-period comparison)
 
-Reviewer: Claude Opus 5.5 (session `claude-r84cr`). Packet: YM-R84c by Codex at pin `95985fe`, note `notes/YM-R84c-positive-period-comparison.md` (cited below as "R84c" with line numbers at the pin), evidence `ledger/evidence/YM-R84c/`.
+Reviewer: Claude Opus 5.5 (session `claude-r84cr`). Packet: YM-R84c by Codex at pin `22e880b`, note `notes/YM-R84c-positive-period-comparison.md` (cited below as "R84c" with line numbers at the pin), evidence `ledger/evidence/YM-R84c/`.
 
 ## Result
 
@@ -20,7 +20,7 @@ Item 1: **reproduced** (replay) and **verified** (constants). Item 2: **conjectu
 ## Findings
 
 1. **Required, R84c line 86.** "The independent review reproduced the constants and the pressure comparison." The only earlier review on the packet thread (tracker local:71, comments 413–416) is the December 7 review R-53. That review is text-only, and under the PI rule of December 8 it does not count as a review. Name that review and its status, or refer to this review (YM-R84cr).
-2. **Required, R84c line 15.** YM-R67 is cited by title and sections, without a repository pin. The R67 note is neither at the pin `95985fe` nor on `master` (`cf20005`). It is at `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md`, on an unmerged branch. The quoted content agrees: line 7 gives decay for β < 0.00478 with a centered price, and lines 42–51 give ‖C‖ ≥ 4t for non-lifting clusters. Add the pin and lines. Since protocol §5 requires cited commits to be on `master` or on the same branch, either gather R67 together with R84c or mark the citation as off-master.
+2. **Required, R84c line 15.** YM-R67 is cited by title and sections, without a repository pin. The R67 note is neither at the pin `22e880b` nor on `master` (`cf20005`). It is at `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md`, on an unmerged branch. The quoted content agrees: line 7 gives decay for β < 0.00478 with a centered price, and lines 42–51 give ‖C‖ ≥ 4t for non-lifting clusters. Add the pin and lines. Since protocol §5 requires cited commits to be on `master` or on the same branch, either gather R67 together with R84c or mark the citation as off-master.
 3. **Recommended, R84c lines 13 and 55.** The "explicit bound on the effect of temporal boundary conditions" is
    |e_a(v) − e_{a′}(v)| ≤ 16 η^(−a+3), for 4 ≤ a ≤ a′, 0 ≤ v ≤ β, every L ≥ 3 and every pair of exterior configurations, under (1) at β.
    This bound is correct, but it is stated only in prose at line 55, and (2) and the shorter-period bound both rest on it. Display and number it in the Result with these quantifiers. Optionally sharpen it: summing W over the four links gives (8+4(η+η⁻¹)) η^(−a+2), which is at most 16η^(−a+3) for η ≥ 1. The sharper form is 0.5625 times the stated bound at η = 2 and 0.879 times it at η = 8/7.
@@ -79,7 +79,7 @@ All commands were run from the plan directory, single-threaded at nice 19 under 
    - `18 g(2/15) in [1.0175366, …]`; `18 g(beta) = 1 at beta_c in [0.131030771115, 0.131030771116]`
    - `closed form: asymptotic decay of p* per unit period x* = 1.154631; note's eta_max = 1.154560`
    - Section 9 (f64, numerical only): `R = 6.0: max E|Y - EY| = 0.424413181578 at (t, s) = (0.000, 0.000)`
-3. Sources opened in this session: `mathphysics@dc04406:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:28–39` (equation (2) at line 34); `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md:7` and `:42–51`; `notes/YM-R84b-compact-periodic-seed.md:5` at the pin; tracker local:71, comments 353–416.
+3. Sources opened in this session: `mathphysics@99a6ee4:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:28–39` (equation (2) at line 34); `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md:7` and `:42–51`; `notes/YM-R84b-compact-periodic-seed.md:5` at the pin; tracker local:71, comments 353–416.
 
 ## Not done / not checked
 

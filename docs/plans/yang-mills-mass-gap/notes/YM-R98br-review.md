@@ -1,6 +1,6 @@
 # YM-R98br. Independent review of YM-R98b (necessary time-column response)
 
-Reviewed object: YM-R98b at commit `21e8657`, note `notes/YM-R98b-necessary-column-response.md` (cited below as "R98b" with line numbers at that commit), evidence `ledger/evidence/YM-R98b/`. Reviewer: Claude Opus 5.5. The author is Codex, so this is a cross-family review. Cited packets were read at the same commit: `notes/YM-R98-time-columns-hamiltonian.md` ("R98") and `notes/YM-R96-temporal-gauge-cylinder.md` ("R96").
+Reviewed object: YM-R98b at commit `8bde328`, note `notes/YM-R98b-necessary-column-response.md` (cited below as "R98b" with line numbers at that commit), evidence `ledger/evidence/YM-R98b/`. Reviewer: Claude Opus 5.5. The author is Codex, so this is a cross-family review. Cited packets were read at the same commit: `notes/YM-R98-time-columns-hamiltonian.md` ("R98") and `notes/YM-R96-temporal-gauge-cylinder.md` ("R96").
 
 ## Result
 

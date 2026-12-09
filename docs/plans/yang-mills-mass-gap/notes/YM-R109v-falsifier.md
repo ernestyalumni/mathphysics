@@ -1,6 +1,6 @@
 # YM-R109v. The layer model does not cluster uniformly in the external field: a registered falsifier
 
-Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 9, 2026. Step 3 of [YM-R109](../tasks/YM-R109.md). Registration: [ledger/evidence/YM-R109v/design.md](../ledger/evidence/YM-R109v/design.md), committed and pushed at `5017c6d` before any run. DF is Durhuus and Fröhlich, Commun. Math. Phys. 75 (1980) 103–151; the digest is [YM-R109-layer-reduction.md](YM-R109-layer-reduction.md).
+Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 9, 2026. Step 3 of [YM-R109](../tasks/YM-R109.md). Registration: [ledger/evidence/YM-R109v/design.md](../ledger/evidence/YM-R109v/design.md), committed and pushed at `8c2b9c8` before any run. DF is Durhuus and Fröhlich, Commun. Math. Phys. 75 (1980) 103–151; the digest is [YM-R109-layer-reduction.md](YM-R109-layer-reduction.md).
 
 ## Result
 

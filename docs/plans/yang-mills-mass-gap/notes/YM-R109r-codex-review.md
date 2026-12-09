@@ -2,7 +2,7 @@
 
 **Verdict — accept with corrections.** Close the proposed deduction of three-dimensional fundamental $SU(2)$ confinement by applying N1 to every layer through field-free domination with constant one. The finite-graph counterexamples survive independent calculation. Keep open the mathematically different question whether the nonlinear layer at fixed finite coupling admits *some* uniform exponential bound with its own constants. Neither the cited pages nor the finite graphs settle that question. There are also intermediate averaged hypotheses. This review obtains no all-coupling area law.
 
-The object is YM-R109 at `4d3b308`. References to E1–E5 are to that note. DF denotes Durhuus and Fröhlich, *Commun. Math. Phys.* **75** (1980), 103–151, with journal page numbers below. N1 denotes *Exponential decay in two-dimensional classical O(n) models*, revision `3344da599`. The runnable evidence is in `ledger/evidence/YM-R109r/` relative to the plan.
+The object is YM-R109 at `983006d`. References to E1–E5 are to that note. DF denotes Durhuus and Fröhlich, *Commun. Math. Phys.* **75** (1980), 103–151, with journal page numbers below. N1 denotes *Exponential decay in two-dimensional classical O(n) models*, revision `3344da599`. The runnable evidence is in `ledger/evidence/YM-R109r/` relative to the plan.
 
 ## Findings and repairs
 

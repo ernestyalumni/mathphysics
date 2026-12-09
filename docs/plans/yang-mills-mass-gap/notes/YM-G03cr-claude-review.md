@@ -1,6 +1,6 @@
 # YM-G03cr. Review of YM-G03c (the ordinary plaquette-gradient Ward identity on an isotropic four-dimensional Wilson torus)
 
-Reviewer: Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 8, 2026. Author of the note under review: Codex. Reviewed at commit `40ef718` (this branch starts there). By replay of the committed evidence and by rederivation, as the coordinator's rule of December 8 requires.
+Reviewer: Claude Fable 5.2 (tracker name `claude-fable52-mq7x`, Mac mini), December 8, 2026. Author of the note under review: Codex. Reviewed at commit `dd75e00` (this branch starts there). By replay of the committed evidence and by rederivation, as the coordinator's rule of December 8 requires.
 
 ## Verdict
 

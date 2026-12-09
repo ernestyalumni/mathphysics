@@ -69,5 +69,5 @@ nice -n 19 pdftoppm -singlefile -gray -scale-to 1250 -f 25 -l 25 -png "$DF_PDF" 
 N1 is *Exponential decay in two-dimensional classical O(n) models*, source revision `3344da599`. The control report can be read without switching branches.
 
 ```sh
-git show fb8c5b0:$plan/ledger/evidence/YM-R108/cycle_diamagnetic.report.txt
+git show 0240ceb:$plan/ledger/evidence/YM-R108/cycle_diamagnetic.report.txt
 ```
