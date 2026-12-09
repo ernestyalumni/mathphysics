@@ -1,0 +1,81 @@
+== A. Sufficient coupling window of condition (1) ==
+ln 2 in [6.93147180559945309417232121458e-1, 6.93147180559945309417232121459e-1]
+window endpoint c* = (3/2) ln(1+D^-4)/ln D in [1.25133847805270e-19, 1.25133847805271e-19]
+  rounds to 1.25134e-19 as stated in the note: ok
+  c* < 1/256 (YM-R98c uniqueness range): ok
+certified interior point: eT = u = 15*ln2_hi + 1e-7 satisfies (1) for bB <= 1.25133796548e-19 (relative distance to c* below 4.10e-7)
+  there B*g(T) = 6(1 - ln D/u) <= 5.771e-8: the bound (2) degenerates at the end of the window
+
+exact trade-off: (1)-(2) certify B*Delta >= 6(1 - 60/p) iff bB <= c(p) = 6 ln(1+2^-p)/(p ln 2)
+     p          B*g                 c(p) lower                 c(p) upper (6-B*g)*ln(1/c) [float]
+    60     0.000000              1.2513384e-19              1.2513385e-19                261.149   window end
+    62     0.193548              3.0274318e-20              3.0274319e-20                260.965   beats YM-R98 log2/6 and YM-R98c log2/4
+    80     1.500000              8.9502702e-26              8.9502703e-26                259.540   equals free single-edge rate 3/2
+   120     3.000000              5.4268155e-38              5.4268156e-38                257.421   half the free plaquette value
+   240     4.500000              2.0413411e-74              2.0413412e-74                254.517   
+   600     5.400000             3.4767794e-183             3.4767795e-183                252.076   
+  6000     5.940000            9.5323626e-1810            9.5323627e-1810                249.925   
+ 60000     5.994000           2.2878876e-18066           2.2878877e-18066                249.586   
+  (6 - B*g) ln(1/c) tends to 360 ln 2 = 249.53: the approach to 6 is only logarithmic in 1/(bB)
+
+== B. Cluster constants (D = 32768, d = 14) ==
+e in [2.718281828459045235360287e0, 2.718281828459045235360288e0]
+  with e (rational upper bound): d^2 x = 5.20297e-1 < 1, S <= 5.53378e-3, (d+1) S <= 8.30066e-2 < 1
+  with 11/4 (author's bound): d^2 x = 5.26368e-1 < 1, S <= 5.67011e-3, (d+1) S <= 8.50516e-2 < 1
+    equals the author's 33/388 exactly
+  observation: the argument closes for D >= 32 e (d^2+d+1) <= 1.83539e4; with the sharper pattern count 16^m (boundary bits <= m) for D >= 9.17692e3
+
+== C. Cell-graph geometry on periodic cubic tori ==
+  L = 2: equal-time co-plaquette neighbors: 24 links have 10; spatial girth = 2
+  L = 3: equal-time co-plaquette neighbors: 81 links have 12; spatial girth = 3
+  L = 4: equal-time co-plaquette neighbors: 192 links have 12; spatial girth = 4
+  L = 5: equal-time co-plaquette neighbors: 375 links have 12; spatial girth = 4
+  L = 6: equal-time co-plaquette neighbors: 648 links have 12; spatial girth = 4
+  hence d = 12 + 2 = 14 for every L >= 3, and every cycle has length >= 4 exactly when L >= 4 (girth 3 at L = 3)
+  connected cell sets through a fixed cell (L = 6, interior slab):
+    k = 1:          1   bound d^(2(k-1)) =              1   ratio 1.000e0
+    k = 2:         14   bound d^(2(k-1)) =            196   ratio 7.143e-2
+    k = 3:        233   bound d^(2(k-1)) =          38416   ratio 6.065e-3
+    k = 4:       4160   bound d^(2(k-1)) =        7529536   ratio 5.525e-4
+    k = 5:      77260   bound d^(2(k-1)) =     1475789056   ratio 5.235e-5
+    k = 6:    1472050   bound d^(2(k-1)) =   289254654976   ratio 5.089e-6
+
+== D. Gauge-averaging lemma for finite subgroups of SU(2) ==
+  Z2: order 2, 2 classes, class sizes [1, 1]
+  Q8: order 8, 5 classes, class sizes [1, 1, 2, 2, 2]
+  2T: order 24, 7 classes, class sizes [1, 1, 6, 4, 4, 4, 4]
+  leaf identity sum_c |K_c| ([c = c'] |G|/|K_c| - 1) = 0 holds for every class c' of every group:
+  the gauge average at a degree-one vertex is the projection P on its only excited link
+  L = 2 (girth 2): connected link sets through a fixed link, sizes 1..4: [1, 9, 68, 452]
+    Z2: sets with a nonzero invariant subspace by size [0, 1, 0, 20]; smallest such size Some(2); dimensions met [1]
+    Q8: sets with a nonzero invariant subspace by size [0, 1, 0, 20]; smallest such size Some(2); dimensions met [4, 19]
+    2T: sets with a nonzero invariant subspace by size [0, 1, 0, 20]; smallest such size Some(2); dimensions met [6, 63]
+    no set with a degree-one vertex carries an invariant vector (all groups)
+  L = 3 (girth 3): connected link sets through a fixed link, sizes 1..4: [1, 10, 93, 856]
+    Z2: sets with a nonzero invariant subspace by size [0, 0, 1, 4]; smallest such size Some(3); dimensions met [1]
+    Q8: sets with a nonzero invariant subspace by size [0, 0, 1, 4]; smallest such size Some(3); dimensions met [4]
+    2T: sets with a nonzero invariant subspace by size [0, 0, 1, 4]; smallest such size Some(3); dimensions met [6]
+    no set with a degree-one vertex carries an invariant vector (all groups)
+  L = 4 (girth 4): connected link sets through a fixed link, sizes 1..4: [1, 10, 95, 905]
+    Z2: sets with a nonzero invariant subspace by size [0, 0, 0, 5]; smallest such size Some(4); dimensions met [1]
+    Q8: sets with a nonzero invariant subspace by size [0, 0, 0, 5]; smallest such size Some(4); dimensions met [4]
+    2T: sets with a nonzero invariant subspace by size [0, 0, 0, 5]; smallest such size Some(4); dimensions met [6]
+    no set with a degree-one vertex carries an invariant vector (all groups)
+  L = 5 (girth 4): connected link sets through a fixed link, sizes 1..4: [1, 10, 95, 908]
+    Z2: sets with a nonzero invariant subspace by size [0, 0, 0, 4]; smallest such size Some(4); dimensions met [1]
+    Q8: sets with a nonzero invariant subspace by size [0, 0, 0, 4]; smallest such size Some(4); dimensions met [4]
+    2T: sets with a nonzero invariant subspace by size [0, 0, 0, 4]; smallest such size Some(4); dimensions met [6]
+    no set with a degree-one vertex carries an invariant vector (all groups)
+  named link sets on L = 6 (invariant dimension for Z2, Q8, 2T):
+    three links at one site (star)                       links  3, sites  4, degree-one site true  dims [0, 0, 0]
+    plaquette                                            links  4, sites  4, degree-one site false dims [1, 4, 6]
+    plaquette plus a dangling link                       links  5, sites  5, degree-one site true  dims [0, 0, 0]
+    1x2 rectangle boundary (6 links)                     links  6, sites  6, degree-one site false dims [1, 4, 6]
+    two coplanar plaquettes, all 7 links                 links  7, sites  6, degree-one site false dims [0, 15, 57]
+    two orthogonal plaquettes sharing a link, all 7 links links  7, sites  6, degree-one site false dims [0, 15, 57]
+    all 12 edges of an elementary cube                   links 12, sites  8, degree-one site false dims [0, 1437, 392697]
+  Z2 sees only even-degree supports (mod-two cycles); the non-abelian groups also carry
+  invariants on supports with degree-three sites, so the binary control of YM-R103 cannot
+  test the non-abelian lemma; the lemma itself (no invariant with a degree-one site) holds in all cases
+
+all assertions passed

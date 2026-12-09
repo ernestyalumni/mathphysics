@@ -796,7 +796,7 @@ fn part_d() {
     for (name, links) in configs.iter() {
         let (nv, edges, leaf) = link_graph(&t, links);
         let dims: Vec<i128> = gs.iter().map(|g| inv_dim(g, nv, &edges)).collect();
-        if *leaf {
+        if leaf {
             assert!(dims.iter().all(|&d| d == 0));
         }
         println!(
