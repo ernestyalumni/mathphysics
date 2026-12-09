@@ -1,0 +1,2 @@
+trials: 2000; violations of (Ritz energy >= exact energy, s_low <= s_n, F(s_low) <= kappa): 0
+captured fraction s_low / s_n: min 0.0000, median 0.1276, max 0.9809
