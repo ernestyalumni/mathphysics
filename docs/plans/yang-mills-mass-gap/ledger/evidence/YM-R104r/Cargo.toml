@@ -1,0 +1,14 @@
+[package]
+name = "ym-r104r-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Exact-rational checks for the review of YM-R104 (thermal tubes)"
+
+[dependencies]
+num-bigint = "=0.4.6"
+num-rational = "=0.4.2"
+num-traits = "=0.2.19"
+
+[profile.release]
+overflow-checks = true

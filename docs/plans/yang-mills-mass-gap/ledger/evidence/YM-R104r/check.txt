@@ -1,0 +1,91 @@
+YM-R104r exact checks (review of YM-R104 at b5dbbad)
+
+A. Constants of bound (1)
+  e in [2.718281828459045e0, 2.718281828459045e0], e < 11/4: true
+  400e/D < 1: true (400e/D <= 5.3091441e-1)
+  S = (e/D)/(1-400e/D) in [2.829517905e-3, 2.829517905e-3]
+  S <= 11/3792 = 2.900843881e-3: true
+  (d+1) S with d = 20: <= 5.9419876e-2 < 1: true
+
+B. Validity window of (1): 0 < Dh < 1  <=>  0 < beta < beta_* = (1/2) log(1 + 1/2048)
+  beta_* in [2.4408103975067e-4, 2.4408103975067e-4]
+  hence 2.4408e-4 < beta_* < 2.4409e-4
+
+C. Seed example beta = 1e-4 at L = 2m: bound (1) = 24 S L^3 m x^(4m) = 192 S m^4 x^(4m), x = Dh
+  h(1e-4) in [2.0002000133340e-4, 2.0002000133340e-4] <= 1/4999 = 2.0004000800160e-4: true
+  x = Dh <= 4.09640962730e-1
+  m = 3: H_m <= 9.82515e-4
+  m = 4: H_m <= 8.74395e-5
+  m = 5: H_m <= 6.01120e-6
+  m = 6: H_m <= 3.50994e-7
+  m = 7: H_m <= 1.83105e-8
+  m = 8: H_m <= 8.79592e-10
+  note's majorant at m = 3: 192 (11/3792) 3^4 (2048/4999)^12 = 1.008491844e-3 < 1/45: true
+  one-step ratio bound (4/3)^4 (2048/4999)^4 = 8.903119623e-2 < 1: true
+
+D. Largest beta for which the bound gives H_m <= 1/45 for every m >= 3 at L = 2m
+  from (1) as stated:       beta_seed in [1.296754606e-4, 1.296754606e-4]
+  from 12 S L^3 (Dh)^(4m):  beta_seed in [1.505548216e-4, 1.505548216e-4]
+  (at the lower end the condition is certified with upper enclosures, including the
+   monotonicity in m; at the upper end the m = 3 bound is certified to exceed 1/45)
+
+E. Remarks on the window obtainable by the same method (not claims of the note)
+  smallest integer D with (d+1)S <= 1: D = 1145 ((d+1)S <= 9.8954101e-1); window beta < (1/2)log(1+1/1145), > 4.3649064e-4
+  KP weight a|A| with a = 41/200: admissible tilt y >= 1.6213854e-3 (1/y <= 6.1675649e2); window beta > 8.1003620e-4
+
+F. Combinatorics
+  L = 3: simple true, girth 3, triangles 27 (= 3 L^2 = 27 straight windings)
+  L = 4: simple true, girth 4, four-cycles 240, 3L^3 + [L=4] 3L^2 = 240
+  L = 5: simple true, girth 4, four-cycles 375, 3L^3 + [L=4] 3L^2 = 375
+  L = 6: simple true, girth 4, four-cycles 648, 3L^3 + [L=4] 3L^2 = 648
+  L = 7: simple true, girth 4, four-cycles 1029, 3L^3 + [L=4] 3L^2 = 1029
+  L = 8: simple true, girth 4, four-cycles 1536, 3L^3 + [L=4] 3L^2 = 1536
+  L^3 x m = 4^3 x 2: plaquettes 768 (6 L^3 m = 768), adjacency degree in [19, 20], link incidences ok: true
+  L^3 x m = 4^3 x 3: plaquettes 1152 (6 L^3 m = 1152), adjacency degree in [20, 20], link incidences ok: true
+  L^3 x m = 4^3 x 6: plaquettes 2304 (6 L^3 m = 2304), adjacency degree in [20, 20], link incidences ok: true
+  L^3 x m = 5^3 x 3: plaquettes 2250 (6 L^3 m = 2250), adjacency degree in [20, 20], link incidences ok: true
+  L^3 x m = 6^3 x 3: plaquettes 3888 (6 L^3 m = 3888), adjacency degree in [20, 20], link incidences ok: true
+
+G. SU(2) square x periodic time, exact series in beta
+  a_0 = 1 + beta^2/8 + ...: 1/8 1/192
+  a_1/2 = beta/4 + ...: 1/4
+  m = 3: coefficients of H_m vanish below beta^12; leading 2 (1/4)^12 verified
+  H[beta^12] = 1/8388608  (= 1.192092895e-7)
+  H[beta^13] = 0  (= 0)
+  H[beta^14] = -7/67108864  (= -1.043081283e-7)
+  m = 3: identical series with the larger truncation n_b = 9
+  m = 4: coefficients of H_m vanish below beta^16; leading 2 (1/4)^16 verified
+  H[beta^16] = 1/2147483648  (= 4.656612873e-10)
+  H[beta^17] = 0  (= 0)
+  H[beta^18] = -7/12884901888  (= -5.432715018e-10)
+  m = 5: coefficients of H_m vanish below beta^20; leading 2 (1/4)^20 verified
+  H[beta^20] = 1/549755813888  (= 1.818989403e-12)
+  H[beta^21] = 0  (= 0)
+  H[beta^22] = -35/13194139533312  (= -2.652692880e-12)
+  vacuum C(0), C(1) through beta^8 (periods 5 and 6 agree):
+  C0[beta^0] = 1/4  (= 2.500000000e-1)
+  C0[beta^1] = 0  (= 0)
+  C0[beta^2] = -1/32  (= -3.125000000e-2)
+  C0[beta^3] = 0  (= 0)
+  C0[beta^4] = 5/1536  (= 3.255208333e-3)
+  C0[beta^5] = 0  (= 0)
+  C0[beta^6] = -73/92160  (= -7.921006944e-4)
+  C0[beta^7] = 0  (= 0)
+  C0[beta^8] = 113/491520  (= 2.298990885e-4)
+  C1[beta^0] = 0  (= 0)
+  C1[beta^1] = 0  (= 0)
+  C1[beta^2] = 0  (= 0)
+  C1[beta^3] = 0  (= 0)
+  C1[beta^4] = 1/1024  (= 9.765625000e-4)
+  C1[beta^5] = 0  (= 0)
+  C1[beta^6] = -5/12288  (= -4.069010416e-4)
+  C1[beta^7] = 0  (= 0)
+  C1[beta^8] = 5/49152  (= 1.017252604e-4)
+  C(0) = 1/4 + O(beta), C(1) = (1/4)(beta/4)^4 + O(beta^5): verified
+
+H. Explicit gap lower bound Delta >= 4 log(1/(Dh)) at beta = 1e-4
+  Delta >= 4 log(4999/2048) >= 3.5694967e0
+  leading-order value 4 log(4/beta) = 4 log 40000 in [4.2386538e1, 4.2386538e1]
+  |log beta| = 4 log 10 in [9.2103403e0, 9.2103403e0]; explicit ratio Delta/|log beta| >= 3.87553e-1
+
+ALL ASSERTIONS PASSED
