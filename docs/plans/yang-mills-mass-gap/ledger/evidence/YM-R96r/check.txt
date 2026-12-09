@@ -1,0 +1,59 @@
+YM-R96r independent check of YM-R96 (pin ddee775)
+[1] pi (Euler, atan 1/2 + atan 1/3) in [3.14159265358979323846, 3.14159265358979323847]
+    mu0 = 4/(3 pi) in [0.42441318157838756205, 0.42441318157838756206]; width 0.0000000000000000000000000000000000000000000013748346884026348
+    PASS: Beta-function moments EY^2=1/4, EY^4=1/8, EY^6=5/64, E|Y|^3=2mu0/5, E|Y|^5=8mu0/35
+[2] Section 2 constants at r = 51/50, d = 33/20
+    a (raw rise)            in [0.036184898, 0.036184899]   note: < 0.036185
+    sign-test margin        >= 0.004394737            note: > 0.0043947
+    density bound p         <= 0.825733906
+    recentering coefficient >= 0.039718007            note: > 0.039718
+    certified c = recenter - a >= 0.003533109         note: c = 3533/10^6
+    with the YM-R84c sign constant at r = 51/50: d <= 1.435469, gain <= 0.029381 < a >= 0.036184
+    PASS: MAD_e(h) <= mu0 - (3533/10^6)(h.e)^2 for |h| <= 51/50 (given the paper chain)
+[3] Coupling window
+    3 pi/56 = 1/(14 mu0) in [0.168299606442, 0.168299606443]
+    pi/24  = 1/(18 mu0) in [0.130899693899, 0.130899693900]   (YM-R84c eighteen-neighbor window)
+    PASS: 6 beta < 51/50 throughout 0 < beta < 3 pi/56 (field radius of part 2)
+    18-neighbor tilted matrix k[[10+w^2,2w],[6w,6]] at w=2: trace 20, det 36, Perron root 18 (exact)
+[4] Temporal tilt theta and the thresholds for H_m <= 1/45 (bound 2304 beta m^4 theta^-floor((m-1)/2))
+    beta=1/10: published theta 11.474797 admissible; theta_max in [11.474797393720, 11.474797393721]; 1/theta_max <= 0.087147509
+        with published theta: H bound <= 1/45 exactly for all m >= 19 (strict: 19; scanned to 20); max at m0,m0+1 <= 0.010688023; at m0-1 = 0.080465
+        with theta_max lower bound: all m >= 19; note states m >= 19
+    beta=13/100: published theta 5.956694 admissible; theta_max in [5.956694663493, 5.956694663494]; 1/theta_max <= 0.167878338
+        with published theta: H bound <= 1/45 exactly for all m >= 27 (strict: 27; scanned to 28); max at m0,m0+1 <= 0.015487781; at m0-1 = 0.068589
+        with theta_max lower bound: all m >= 27; note states m >= 27
+    beta=7/50: published theta 4.613190 admissible; theta_max in [4.613190948103, 4.613190948104]; 1/theta_max <= 0.216769697
+        with published theta: H bound <= 1/45 exactly for all m >= 33 (strict: 33; scanned to 34); max at m0,m0+1 <= 0.010244829; at m0-1 = 0.037084
+        with theta_max lower bound: all m >= 33; note states m >= 33
+    beta=4/25: published theta 2.289424 admissible; theta_max in [2.289424587778, 2.289424587779]; 1/theta_max <= 0.436790976
+        with published theta: H bound <= 1/45 exactly for all m >= 65 (strict: 65; scanned to 66); max at m0,m0+1 <= 0.021554543; at m0-1 = 0.043632
+        with theta_max lower bound: all m >= 65; note states m >= 65
+    beta=1/6: published theta 1.445240 admissible; theta_max in [1.445240653689, 1.445240653690]; 1/theta_max <= 0.691926288
+        with published theta: H bound <= 1/45 exactly for all m >= 167 (strict: 167; scanned to 168); max at m0,m0+1 <= 0.016238675; at m0-1 = 0.022371
+        with theta_max lower bound: all m >= 167; note states m >= 167
+    beta=21/125: published theta 1.170986 admissible; theta_max in [1.170986105966, 1.170986105967]; 1/theta_max <= 0.853981098
+        with published theta: H bound <= 1/45 exactly for all m >= 433 (strict: 433; scanned to 434); max at m0,m0+1 <= 0.021408334; at m0-1 = 0.024609
+        with theta_max lower bound: all m >= 433; note states m >= 433
+    PASS: all six theta values, ratio bounds and thresholds of the table, minimal for the stated formula
+[5] Worst-case single-link obstruction: N * E_(beta e) sign(Y) = 1
+    14 E sign at 0.1685785270 <= 0.999999999780
+    14 E sign at 0.1685785271 >= 1.000000000371
+    PASS: crossing in (0.1685785270, 0.1685785271); refined to [0.1685785270372, 0.1685785270373]
+    eighteen-neighbor (original link variables) crossing in [0.131030771115, 0.131030771116]
+    18 E sign at 2/15 >= 1.017536 (YM-R84c states > 1.0159)
+[6] Segment-refined influence k(beta) <= beta mu0 - c beta^3/3, c = 3533/10^6
+    PASS: root in (0.168312837, 0.168312838); refined to [0.1683128372160, 0.1683128372161]
+    m(r)/r at r = 51/50 in [0.239821545584, 0.239821545585]; note states <= 0.239821546; sqrt < 0.4898
+[7] Exact Z2 test of Z_T = Tr (A P)^T (probability Haar normalization)
+    spatial 2x1x1, period 2, weights spatial 4:1, temporal 4:1: direct (65536 fields) Z = 1588071927137/2
+        Tr (A P)^T equal: true; unprojected Tr A^T = 1300149538081 (differs: true)
+    spatial 2x1x1, period 3, weights spatial 9:1, temporal 5:1: direct (16777216 fields) Z = 28829147357571156658895625
+        Tr (A P)^T equal: true; unprojected Tr A^T = 44534307078215216780765625 (differs: true)
+    spatial 3x1x1, period 2, weights spatial 9:1, temporal 5:1: direct (16777216 fields) Z = 28584794176497239138562897
+        Tr (A P)^T equal: true; unprojected Tr A^T = 79193937964393990400280813 (differs: true)
+    PASS: projected trace equals the direct partition in all three cases; the unprojected trace never does
+[8] EXPLORATORY (f64, not a certificate): worst-case single-link influence over legal exteriors
+    beta=0.168300000: E sign = 0.071310945913; max TV over 30988 exteriors = 0.071310945913 at a/beta=0.0, b/beta=0.0, |w-w'|/2=1.00; 14*max = 0.998353243; perturbed max 0.071310940882; proof bound k = 0.071423124430
+    beta=0.168450000: E sign = 0.071374293063; max TV over 30988 exteriors = 0.071374293063 at a/beta=0.0, b/beta=0.0, |w-w'|/2=1.00; 14*max = 0.999240103; perturbed max 0.071374288019; proof bound k = 0.071486771383
+    beta=0.168578527: E sign = 0.071428571413; max TV over 30988 exteriors = 0.071428571413 at a/beta=0.0, b/beta=0.0, |w-w'|/2=1.00; 14*max = 1.000000000; perturbed max 0.071428566357; proof bound k = 0.071541307041
+ALL EXACT ASSERTIONS PASSED

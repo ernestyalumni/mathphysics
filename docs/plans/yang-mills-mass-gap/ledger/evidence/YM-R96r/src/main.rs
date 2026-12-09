@@ -105,6 +105,34 @@ impl Iv {
     fn scale(&self, c: &Q) -> Iv {
         self.mul(&Iv::point(c.clone()))
     }
+    fn sub(&self, o: &Iv) -> Iv {
+        Iv::new(&self.lo - &o.hi, &self.hi - &o.lo)
+    }
+    /// Outward rounding of both ends to the grid 2^-PREC (keeps numbers small).
+    fn tidy(&self) -> Iv {
+        Iv::new(round_dn(&self.lo), round_up(&self.hi))
+    }
+    /// Power of an interval contained in [0, infinity).
+    fn pow_nn(&self, k: usize) -> Iv {
+        assert!(!self.lo.is_negative());
+        Iv::new(powq(&self.lo, k as u32), powq(&self.hi, k as u32)).tidy()
+    }
+}
+
+const PREC: u32 = 110;
+
+fn round_dn(q: &Q) -> Q {
+    use num_integer::Integer;
+    let s = BigInt::one() << PREC;
+    let n = (q.numer() * &s).div_floor(q.denom());
+    Q::new(n, s)
+}
+
+fn round_up(q: &Q) -> Q {
+    use num_integer::Integer;
+    let s = BigInt::one() << PREC;
+    let n = -((-(q.numer() * &s)).div_floor(q.denom()));
+    Q::new(n, s)
 }
 
 /// Alternating Taylor series of arctan for 0 < x < 1: the value lies between
