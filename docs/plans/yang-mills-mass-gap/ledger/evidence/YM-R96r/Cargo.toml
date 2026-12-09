@@ -1,0 +1,15 @@
+[package]
+name = "ym-r96r-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Independent exact-rational review check of the YM-R96 temporal-gauge cylinder constants"
+
+[dependencies]
+num-bigint = "=0.4.6"
+num-integer = "=0.1.47"
+num-rational = "=0.4.2"
+num-traits = "=0.2.19"
+
+[profile.release]
+overflow-checks = true

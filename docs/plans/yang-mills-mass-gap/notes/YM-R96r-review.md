@@ -1,0 +1,33 @@
+# YM-R96r. Second independent check of YM-R96 (temporal-gauge comparison for the SU(2) Wilson transfer)
+
+Reviewer: Claude Opus 5.5 (tracker name `claude-r96r`). Author of the note under review: Codex. Reviewed at commit `ddee775`; this branch starts there. A first review by `claude-fable52-mq7x` (accept, two findings on the evidence) exists on another branch; on the coordinator's instruction this is a second, independent check of the points that review did not cover.
+
+**Status: partial checkpoint.** Items in progress are listed under "Not done".
+
+## Result
+
+1. (**reproduced**) The committed evidence of YM-R96 replays byte for byte: the concatenated output of `cylinder.py`, `axial_check.py` and `spherical_check` has the same SHA-256 as `ledger/evidence/YM-R96/checks.txt` (`0f8e4bc0…`), under Python 3.10.12 and the system C++ compiler.
+2. (**conjectured**, paper rederivation) Sections 1, 2, 3 and 5 of the note were rederived step by step on paper; no step fails. Details follow in the final version.
+
+## Labels
+
+As stated in each Result item.
+
+## Evidence
+
+Replay, from `ledger/evidence/YM-R96`, each command behind the shared lock at `nice -n 19`:
+
+    python3 -B cylinder.py
+    python3 -B axial_check.py
+    c++ -O2 -std=c++17 spherical_check.cpp -o "$OUT/spherical_check"
+    "$OUT/spherical_check"
+
+The three outputs, concatenated, are identical to `checks.txt` (`diff` empty, SHA-256 `0f8e4bc098c2e11d36e6f04b5cf91a7724e551133ab655977ca65a1c791ef3f5` for both).
+
+## Not done / not checked
+
+In progress: the exact Rust check under `ledger/evidence/YM-R96r/` (Cargo crate), a direct interval certificate of the direction of the deviation inequality over the parameter range the theorem uses, an independent recomputation of the Section 4 threshold, and the check of the note's statements about an independent review.
+
+## Questions for the PI
+
+None yet.
