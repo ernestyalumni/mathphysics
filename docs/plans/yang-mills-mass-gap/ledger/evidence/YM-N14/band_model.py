@@ -9,7 +9,8 @@ E^2 = m^2 + p^2 (momenta folded to the first zone).
 The first block reproduces the exploratory table of YM-N06 (its lines 124-134): 0.020, 0.036,
 0.0090, 0.019 for (n, beta) = (6, 2.25), (6, 2.30), (8, 2.35), (8, 2.40), with the masses printed
 in the same note. The second block is the cell H6 of YM-N13 with the mass interpolated linearly in
-beta between the two n = 6 couplings; the spin-two mass is a guess and is labelled so.
+beta between the two n = 6 couplings; the spin-two mass is a guess and is labelled so. The third block
+is the n = 8 cell at the same physical size.
 
 Run: python3 band_model.py
 """
@@ -68,6 +69,34 @@ def main():
         f = math.log((1 + s) ** 2 / (1 + s * s))
         print(f"{label}: s = {s:.5f}, F(s) = {f:.5f}")
     print(f"threshold 1/45 = {1 / 45:.5f}")
+
+    # block 3: the n = 8 cell at the same physical size x = 2.30 (added on December 9)
+    n = 8
+    table = [(2.2, 0.4690), (2.3, 0.3690), (2.4, 0.2660), (2.5, 0.1881), (2.6, 0.1326), (2.7, 0.1005)]
+    target = math.log(2.30 / n)
+    for (b0, a0), (b1, a1) in zip(table, table[1:]):
+        if math.log(a1) <= target <= math.log(a0):
+            beta = b0 + (target - math.log(a0)) / (math.log(a1) - math.log(a0)) * (b1 - b0)
+    m0 = 1.086 + (0.968 - 1.086) * (beta - 2.35) / 0.05
+    print(f"\nblock 3: cell H8 (n = 8, x = 2.30): beta = {beta:.4f} from the scale table, a m0 = {m0:.4f} by linear interpolation")
+    sl, cl, shells = band(n, m0, True)
+    sc, cc, shells_c = band(n, m0, False)
+    print(f"scalar band:    lattice s = {sl:.5f} cost = {cl:.5f};  continuum s = {sc:.5f} cost = {cc:.5f}")
+    total = sum(shells.values())
+    acc = 0.0
+    line = []
+    for k2 in sorted(shells):
+        acc += shells[k2]
+        if k2 in (0, 1, 2, 3, 4, 6, 9, 14, 20, 27):
+            line.append(f"p^2<={k2}: {acc / total:.3f}")
+    print("cumulative share of the lattice sum by shell (units of (2 pi/16)^2):  " + "  ".join(line))
+    m2 = 1.5 * m0
+    print(f"five spin-two states at a m = {m2:.3f} (1.5 times the scalar mass, a guess): "
+          f"lattice s = {5 * band(n, m2, True)[0]:.5f}; continuum s = {5 * band(n, m2, False)[0]:.5f}")
+    for label, sh in (("lower sum p^2<=6, scalar only, lattice dispersion", shells), ("the same with the continuum dispersion", shells_c)):
+        s6 = sum(v for k, v in sh.items() if k <= 6)
+        print(f"{label}: s = {s6:.5f}, F(s) = {math.log((1 + s6) ** 2 / (1 + s6 * s6)):.5f}")
+    print(f"sites of the spectroscopy lattice 16^3 x 40: {16 ** 3 * 40}")
 
 
 main()

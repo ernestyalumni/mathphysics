@@ -16,7 +16,7 @@ The cell **violates** the seed if the lower confidence limit of the right side e
 4. **Validation where the answer is known.** For the flux sector the same construction has an exact target: with $\rho=(1-r_1)/(1+r_1)$, the excited trace $S$ of the sectors with one unit of flux along one axis satisfies $S=\rho\,(1+S^c)\ge\rho$, and F6 gives $\rho=0.0132(24)$. The first registered model of YM-N09, one flux state per axis with all transverse momenta and the Lüscher energy, was low by a factor 2.2 there. The lower sum over measured levels must come out below the measured value and should capture most of it; Section 4 fixes the three outcomes.
 5. **Power at H6, stated before any run.** If the spectrum is close to the free lattice form, the scalar levels with $p^2\le6$ alone give $F=0.0188$, and with the flux part $0.021$, just under the threshold: a decision "violated" needs the shells up to $p^2\approx14$ or the spin-two levels as well. If the spectrum is close to the continuum form, the lower sum stays near $0.012$ and nothing is decided. My estimate: "violated" with probability about one third, "undecided" otherwise. In both cases the measurement returns the dispersion relation, which turns the present factor of two in the estimate of the cost into a number with an error.
 6. **Cost**, to be replaced by a timed pilot: of the order of fifteen card-hours of the RTX 3060 for each $n=6$ cell (a validation cell at the coupling of F6 and a target cell at the coupling of H6, both $12^3\times32$), about three times that for an $n=8$ cell. New measurement code is needed (Section 5).
-7. **A consequence for the choice of cells.** The same model puts the cost of the part without flux at $n=8$ near $0.0135$ at $x=2.30$, and the continuum form near $0.006$. On these coarse lattices the first box on which the whole cost can be below $1/45$ is more likely at $n=8$ than at larger $x$ with $n=6$. If H6 comes out "violated" or undecided, the next target should be the $n=8$ cell at the same $x$.
+7. **A consequence for the choice of cells.** The same model puts the cost of the part without flux at $n=8$ near $0.0135$ at $x=2.30$, and the continuum form near $0.006$. On these coarse lattices the first box on which the whole cost can be below $1/45$ is more likely at $n=8$ than at larger $x$ with $n=6$. The $n=8$ cell at the same $x$ is the proposed target (addendum, Section 10).
 
 ## Labels
 
@@ -107,3 +107,27 @@ Planning figures, not predictions. YM-N06 obtained $am_0=1.221(11)$ on $12^3\tim
 - The spin-two mass used in the model table is a guess; no source was opened for it.
 - The literature on glueball dispersion relations at these couplings was not searched.
 - Choices: whether H8s is run with H6s or after it; whether the optional operators are worth their code; the order relative to the twisted-trajectory measurement; card-hours.
+
+## 10. Addendum of December 9: the $n=8$ cell as the proposed target
+
+Requested by the principal investigator on December 9 (tracker, 05:19 UTC), after the correction of December 8 was accepted: the next cell should be $n=8$ near $x=2.3$, and it should be the proposed target of this instrument.
+
+**Cell H8s.** $n=8$, seed box $16^3\times8$, $\beta=2.3763$ (the coupling at which the scale table gives $a\sqrt\sigma=2.30/8$; inside the table). Spectroscopy lattice $16^3\times40$, $163{,}840$ sites.
+
+**Model inputs** (`band_model.py`, third block; the scalar mass $1.024$ is interpolated between the two $n=8$ couplings of YM-N06, the spin-two mass is $1.5$ times it, a guess):
+
+| | free lattice dispersion | continuum dispersion |
+|---|---|---|
+| scalar band, cost | 0.0131 | 0.0082 |
+| five spin-two states, cost | 0.0028 | 0.0012 |
+| lower sum of the scalar levels with $p^2\le6$ (units of $(2\pi/16)^2$), $F$ | 0.0098 | 0.0074 |
+
+The shells $p^2\le6$ carry 76% of the lattice sum at this cell and the shells $p^2\le14$ carry 92%, more than at H6, because the band is steeper in lattice units.
+
+**What the instrument can return at H8s.** The part without flux is expected between $0.009$ and $0.016$, and the whole cost between $0.012$ and $0.018$ if the flux part is as at H6 (YM-N13, stage 1: $1-r_1=-0.0031(36)$ at $x=2.30$), against $1/45=0.0222$. So this is a cell on which the seed may hold, and on such a cell a lower bound decides nothing: the expected registered outcome is "not decided" (my degree of belief 0.85), and "violated" would be a surprise that moves the smallest admissible box again. The product at H8s is the estimate of Section 6 with its error: the measured levels with $p^2\le14$ fix the dispersion, which is the factor of 1.6 between the two columns above. If the estimate with two standard errors and the flux part stays below $1/45$, H8 is the first box on which nothing measured contradicts the seed. That is not evidence that the seed holds there in the sense of a bound; no Monte Carlo statistic of this kind can give one.
+
+**Flux weights at H8.** No twist ratio has been measured at $n=8$. For the decision, the bound $\kappa\ge F(s^{(0)}_{\rm low})$ of YM-N06 needs none. For the estimate, the flux part is taken from H6 at the same $x$ with the scaling in $x$ found by YM-N08, and labelled so; a direct measurement would be a study of the size of YM-N13 on $16^3\times8$.
+
+**Cost and order.** Generation at the planning rate of YM-N13: $4\times10^6$ updates of $163{,}840$ sites, about 17 card-hours; with the measurement about 45. Proposed order: the validation cell F6v (about 15 card-hours); only if it ends in V2, H8s (about 45); H6s (about 15) last and optional, since by the numbers of item 1 of the Result it is the cell on which a violation can be decided. Total about 75 card-hours of the RTX 3060.
+
+**Why not measure the cost at H8 directly.** The integration in $\beta$ of YM-N06 has an error proportional to the number of plaquettes at fixed number of configurations; for $16^3\times8$ against $16^4$ a precision of $0.002$ would need of the order of $10^4$ card-hours (the same arithmetic gives about $2\times10^3$ for $12^3\times6$).

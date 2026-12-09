@@ -14,3 +14,11 @@ five spin-two states at a m = 1.85 (a guess): lattice s = 0.00643; continuum s =
 lower sum p^2<=6, scalar only, lattice dispersion: s = 0.00951, F(s) = 0.01883
 the same with the continuum dispersion: s = 0.00616, F(s) = 0.01224
 threshold 1/45 = 0.02222
+
+block 3: cell H8 (n = 8, x = 2.30): beta = 2.3763 from the scale table, a m0 = 1.0240 by linear interpolation
+scalar band:    lattice s = 0.00652 cost = 0.01305;  continuum s = 0.00409 cost = 0.00818
+cumulative share of the lattice sum by shell (units of (2 pi/16)^2):  p^2<=0: 0.042  p^2<=1: 0.199  p^2<=2: 0.400  p^2<=3: 0.488  p^2<=4: 0.535  p^2<=6: 0.755  p^2<=9: 0.826  p^2<=14: 0.922  p^2<=20: 0.955  p^2<=27: 0.975
+five spin-two states at a m = 1.536 (1.5 times the scalar mass, a guess): lattice s = 0.00142; continuum s = 0.00058
+lower sum p^2<=6, scalar only, lattice dispersion: s = 0.00492, F(s) = 0.00980
+the same with the continuum dispersion: s = 0.00372, F(s) = 0.00740
+sites of the spectroscopy lattice 16^3 x 40: 163840
