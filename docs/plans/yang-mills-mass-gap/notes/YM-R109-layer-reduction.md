@@ -96,6 +96,59 @@ Proposition 3.1 of N1 is not only unproved but false in a pinning field: for the
 - A diamagnetic inequality for two-point functions is the statement DF write on p. 127 and do not believe for non-abelian groups (E1.4). E3 shows on explicit small lattices in what sense it fails for $SU(2)$.
 - The diamagnetic inequality for partition functions (DF Theorem 1.1) bounds the denominator of the two-point function from above, which is the wrong direction.
 
+### E3. One exhibit: in what sense a diamagnetic inequality for two-point functions fails for $SU(2)$
+
+Code: `ledger/evidence/YM-R109/` (Rust; `run.sh`; recorded output `output.txt`). Character sums are evaluated with rational $\kappa$ in outward-rounded interval arithmetic, including a bound for the truncated tails; the digits printed below are certified. The Gaussian coefficients are exact rationals.
+
+**Which inequality.** Theorem 1.2 needs a bound on the matrix elements of the vertical links alone, without transport (E1.2). In real form these are the entries of $M_j(b,t)=\langle S_0S_j^T\rangle$. A gauge transformation multiplies $M_j$ by orthogonal matrices on both sides, so single entries are not gauge invariant and singular values are; the paper deals with this by taking the supremum over all $(b,t)$ and by remarking that the horizontal pieces of the loop can be gauged to $B=T=\mathbb 1$ (p. 113). Two gauge-invariant comparisons with the field-free model can be tested:
+
+- (I1), without transport, the form of (1.35): $\|M_j(b,t)\|_{\rm op}\le\|M_j(1,1)\|_{\rm op}=\frac14\langle S_0\cdot S_j\rangle_{1,1}$.
+- (I2), with transport along a path $\gamma$ from $0$ to $j$, the form of DF p. 127 and of YM-R108 Section 3: $|\langle a_0(g_0^{-1}P_b(\gamma)\,g_j\,P_t(\gamma)^{-1})\rangle_{b,t}|\le\langle a_0(g_0^{-1}g_j)\rangle_{1,1}$, $a_0=\frac12\operatorname{tr}$. The left side is $\operatorname{tr}(M_jO_\gamma^T)$ with the rotation $O_\gamma$ of the path; its supremum over gauges is the sum of the singular values of $M_j$ (up to the sign of the determinant).
+
+Neither is what the theorem needs (it needs decay uniform in the field), but (I1) or (I2) with any constant on the right would transfer the $O(4)$ theorem to all fields.
+
+**The smallest case with curvature that differs between plaquettes.** Two plaquettes sharing the bond $AB$ (six sites, seven bonds). Weight $e^{\kappa a_0}$ per bond, $\kappa=2\beta_{DF}$ (the $\beta$ of YM-R108). Field: diagonal, $b=t$, equal to the quaternion unit $i$ on one bond of the left plaquette and to $\mathbb 1$ elsewhere, so that the holonomy is $O(i,i)=\operatorname{diag}(1,1,-1,-1)$ through the left plaquette and trivial through the right one. With $e^{\kappa a_0}=\sum_dc_d\chi_d$, $c_d=2dI_d(\kappa)/\kappa$, $w_n(d)=c_d^n/d^{n-1}$, and $N_{d_1d_2d_3}\in\{0,1\}$ the multiplicity of the trivial representation,
+$$Z(h)=\sum_{d_1,d_2,d_3}N_{d_1d_2d_3}\,w_3(d_1)\Big(\frac{\chi_{d_1}(h)}{d_1}\Big)^2w_1(d_2)\,w_3(d_3),$$
+because the average of $\chi_d(g_A^{-1}hg_A\,u\,h^{-1})$ over $g_A$ is $\chi_d(h)\chi_d(uh^{-1})/d$ with $u=g_A^{-1}g_B$. $N_1=\langle a_0(g_A^{-1}g_B)\rangle$ (no transport: the shared bond carries no field) is obtained by replacing $w_1(d_2)$ by $b_1(d_2)=\frac12(w_1(d_2-1)+w_1(d_2+1))$, and $N_h=\langle a_0(g_A^{-1}hg_Bh^{-1})\rangle$ (transport along the left chain) by replacing $w_3(d_1)$ by $b_3(d_1)$. For $h=i$ the model is invariant under rotations of the planes $(S^0,S^1)$ and $(S^2,S^3)$ and under $g\mapsto g^{-1}$, hence $M_{AB}=\operatorname{diag}(m,m,m',m')$ with $m=(N_1+N_h)/4$ and $m'=(N_1-N_h)/4$: the whole matrix is known.
+
+**Control.** The 4-cycle of YM-R108 at $\kappa=2$, opposite sites, holonomy angle $\pi/2$: this code gives $C(1)=0.345862082416$, $C(h)=0.184384317181$, $Z(h)/Z(1)=0.873538447899$; `cycle_diamagnetic.report.txt` on the branch of YM-R108 prints $0.34586208$, $0.18438432$, $0.873538$.
+
+| $\kappa$ | free $N_1$ | field $N_1$ | field $N_h$ | $M^{00}=M^{11}$ | $M^{22}=M^{33}$ | (I1): $M^{00}/\tfrac14N_1^{\rm free}$ | (I2): $N_1/N_1^{\rm free}$ | center $(-1,+1)$: $\lvert N_1\rvert/N_1^{\rm free}$ |
+|---|---|---|---|---|---|---|---|---|
+| 1/2 | 0.127385 | 0.125553 | 0.001900 | 0.031863 | 0.030913 | 1.000529 | 0.985612 | 0.971202 |
+| 1 | 0.264364 | 0.252367 | 0.014058 | 0.066606 | 0.059577 | 1.007792 | 0.954617 | 0.908230 |
+| 2 | 0.523687 | 0.481677 | 0.085748 | 0.141856 | 0.098982 | 1.083519 | 0.919779 | 0.819402 |
+| 3 | 0.681577 | 0.634540 | 0.201349 | 0.208972 | 0.108298 | 1.226404 | 0.930988 | 0.806234 |
+| 4 | 0.764668 | 0.724617 | 0.320963 | 0.261395 | 0.100914 | 1.367365 | 0.947624 | 0.811242 |
+| 6 | 0.845596 | 0.818228 | 0.503826 | 0.330514 | 0.078600 | 1.563459 | 0.967635 | 0.819198 |
+| 8 | 0.885078 | 0.864927 | 0.616414 | 0.370335 | 0.062128 | 1.673683 | 0.977232 | 0.822783 |
+| 12 | 0.923948 | 0.910850 | 0.737752 | 0.412151 | 0.043275 | 1.784303 | 0.985825 | 0.825849 |
+
+The last column is the same graph with center holonomy $-1$ through the left plaquette and $+1$ through the right one (the $O(4)$ model with one antiferromagnetic bond); there $M=\frac14N_1\mathbb 1$.
+
+Reading of the table:
+
+1. (I1) is violated at every coupling computed, by a certified margin: the largest matrix element in the field exceeds every field-free matrix element, by a factor that grows from $1.0005$ to $1.78$ (its limit as $\kappa\to\infty$ on this graph is 2: the minima of the energy are the circle $S\equiv(\cos\varphi,\sin\varphi,0,0)$). The field makes the two-point matrix anisotropic: it enhances the components that are covariantly constant and suppresses the others.
+2. (I2) holds on this graph at every coupling computed, for both transports ($N_h<N_1<N_1^{\rm free}$); the largest ratio is $0.98582$ at $\kappa=12$ (and $0.98561$ at $\kappa=1/2$; the ratio tends to one at both ends). It also holds for the center holonomy (ratios between $0.806$ and $0.971$). This agrees with the cycle tests of YM-R108.
+3. The trace in (I2) is the sum of the four diagonal entries; (1.35) bounds each entry. The lead needs the entries.
+
+**(I2) fails on a slightly larger lattice at weak coupling, by exact Gaussian coefficients.** Let the diagonal field take values in $\{1,i,j,k\}$. Then $O(b_e,b_e)=\operatorname{diag}(1,\epsilon^1_e,\epsilon^2_e,\epsilon^3_e)$ with signs, and if the holonomies $i$ and $j$ both occur the only minima of the energy are $S\equiv\pm e_0$. Around them the weight is $\exp(-\frac\kappa2\sum_{a=1}^3(v^a,L^av^a))$ with the signed graph Laplacians $(v,L^av)=\sum_e(v_x-\epsilon^a_ev_y)^2$, which are invertible; write $G^a=(L^a)^{-1}$. Laplace's method gives, as $\kappa\to\infty$ on a fixed finite graph,
+$$\langle S_x\cdot O_hS_y\rangle=1-\frac{\rho_h}{2\kappa}+O(\kappa^{-2}),\quad\rho_h=\sum_a\big[G^a_{xx}+G^a_{yy}-2\epsilon^a(h)G^a_{xy}\big],\qquad\langle S^0_xS^0_y\rangle=1-\frac{\mu}{2\kappa}+O(\kappa^{-2}),\quad\mu=\sum_a\big[G^a_{xx}+G^a_{yy}\big],$$
+against $\langle S_x\cdot S_y\rangle_{1,1}=1-3R_{\rm eff}(x,y)/(2\kappa)+O(\kappa^{-2})$ without field, $R_{\rm eff}$ the effective resistance. So the transported two-point function in the field exceeds the field-free one for all large $\kappa$ as soon as $\min_h\rho_h<3R_{\rm eff}$.
+
+| graph, pair | $3R_{\rm eff}$ (no field) | $\min_h\rho_h$ (field) | $\mu$ (field) | (I2) at large $\kappa$ |
+|---|---|---|---|---|
+| two plaquettes, holonomies $(i,j)$, pair $AB$ | $9/5$ | $5/2$ | $5$ | holds |
+| ladder $2\times3$, holonomies $i,j$; ends of one rail | $4$ | $29/6$ | $20/3$ | holds |
+| ladder $2\times4$, holonomies $i,j,i$ | $39/7=5.571$ | $139/24=5.792$ | $307/48$ | holds |
+| ladder $2\times5$, holonomies $i,j,i,j$ | $78/11=7.091$ | $5587/930=6.008$ | $6.387$ | **fails** |
+| ladder $2\times8$ | $1125/97=11.598$ | $6.357$ | $6.376$ | fails |
+| ladder $2\times16$ | $23.598$ | $6.3763$ | $6.3763$ | fails |
+
+On the $2\times5$ ladder (ten sites, four plaquettes with holonomies $i,j,i,j$) the two-point function between the ends of a rail, with or without transport along the rail (the rail carries no field), is larger in the field than without it for all sufficiently large $\kappa$: the difference is $(78/11-5587/930)/(2\kappa)+O(\kappa^{-2})=0.5417/\kappa+O(\kappa^{-2})$. The coefficient $\mu$ of the entry $M^{00}$ stays bounded as the ladder grows, while the field-free coefficient grows linearly with its length (logarithmically with the distance on $\mathbb Z^2$). This is the lattice form of the "non-abelian Landau diamagnetism" of DF p. 143: the covariant Laplacian of a field with non-commuting holonomies has a gap, the spin waves that produce the decay without field are massive, and the layer model is pinned to the center. The first row agrees with a hand computation.
+
+What the exhibit does not show: an explicit finite $\kappa$ for the ladder (the expansion is asymptotic; the remainder was not bounded), and long-range order in infinite volume for a periodic pinning field at fixed large $\kappa$ (expected: two minima related by the center and a gap; not proved here).
+
 ## Not done / not checked
 
 (To be completed with the later items.) The references of DF were not opened: their [4, 14] (Theorem 1.1), [23] (inequality (3.1)), [37] (the continuum limits of Section 7). The proofs of Theorems 3.1, 3.2 and of the appendices were read but not re-derived line by line.
