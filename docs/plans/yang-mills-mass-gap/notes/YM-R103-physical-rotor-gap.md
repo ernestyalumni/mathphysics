@@ -1,25 +1,35 @@
 # YM-R103. The physical electric energy in the weakly perturbed compact rotor
 
-## Statement and status
+## Result
 
 Take the continuous-time Wilson SU(2) Hamiltonian of YM-R98 on the periodic cubic spatial lattice of side at least four. Each edge carries its compact rotor, the electric operator is the sum of the positive operators $-\Delta_{S^3}/(2B)$, and the perturbation is $-b\sum_p\operatorname{Tr}(U_p)/2$, with $B>0$, $b\ge0$. Write $e=3/(2B)$ and $D=32768$. If a time $T>0$ satisfies
 $$
 eT>\log D,\qquad e^{bT}-1\le e^{-4eT},
 \tag{1}
 $$
-then the ground state in every such periodic spatial box has physical excitation energy at least
+then the gap $\Delta_L=\inf\sigma(H|_{\mathcal H_{\rm phys}\ominus\operatorname{span}\{\psi\}})-E_0$ above the normalized ground state $\psi$ of energy $E_0$ is at least
 $$
 g(T)=4e-4\log(D)/T.\tag{2}
 $$
-The fixed-volume assertion uses the expansion below alone. In the infinite-space physical reconstruction of YM-R98c, (2) also holds. Condition (1) puts this entire application inside the uniqueness range of YM-R98c. For fixed $B$, its spectral gap $\Delta(b,B)$ satisfies
+The side restriction is necessary in every periodic direction. A side of length three admits a three-edge Polyakov loop of excitation energy $3e$ at $b=0$. At fixed volume the eigenvalues vary continuously under the bounded magnetic perturbation, while (1) permits $g(T)>3e$ at sufficiently small $bB$.
+
+For fixed $B$, $\lim_{bB\downarrow0}\inf_{L\ge4}B\Delta_L=6$ follows in finite volume alone. Equation (2) gives the uniform lower limit with the choice of $T$ below. At $L=4$, bounded-perturbation continuity and the free gap $\Delta_4(0)=4e$ give the upper limit.
+
+In infinite space (2) and both bounds in (3) are conditional on the paper result of [YM-R98c](YM-R98c-infinite-space-rotor.md), including uniqueness, local convergence and boundary constants uniform near $b=0$. Condition (1) lies inside its uniqueness window. For fixed $B$, the reconstructed physical gap $\Delta(b,B)$ satisfies
 $$
 \lim_{bB\downarrow0} B\Delta(b,B)=6.\tag{3}
 $$
 Time rescaling makes the dimensionless statement independent of the choice of $B$. This is a small magnetic coupling result at fixed spatial mesh. In the Hamiltonian scaling toward weak spatial bare coupling, $bB$ grows. No bound along that continuum trajectory follows from (1).
 
-**Conjectured** under the program's convention for this paper argument. Independent cross-family review rebuilt the finite-volume theorem and recovered (3) using YM-R98c. **Reproduced** for the finite exact support enumeration, the connected-component partition function and the compact one-plaquette control in the evidence directory. These finite checks do not establish (2).
+## Labels
 
-## Support in one slab
+**Conjectured** under the program's convention for the finite-volume proof and its infinite-space consequence conditional on YM-R98c. **Reproduced** for the finite exact support enumeration, the connected-component partition function and the compact one-plaquette control in the evidence directory. These finite checks do not establish (2).
+
+[YM-R103r](YM-R103r-review.md) — accept with changes, 2026-12-09 UTC.
+
+## Evidence
+
+### Support in one slab
 
 Use integer slabs of time length $T$ and free temporal boundary vectors $\mathbf1$. All calculations up to the spatial limit concern a finite spatial torus. Haar measures are probabilities. Write $P_e=|1\rangle\langle1|$, $Q_e=I-P_e$ on a link (the subscript labels a link). An electric heat step preserves each projection and has norm at most $w=\exp(-eT)$ on $Q_e$.
 
@@ -29,13 +39,13 @@ Insert $\bigotimes_e(P_e+Q_e)$ at each interior slab boundary. On an untouched l
 
 At two time slices one may insert $I+\lambda_i O_i$, where $O_i$ are bounded gauge-invariant multiplication operators. Choose a finite hull, connected by the equal-time common-plaquette adjacency defined above, of $h_i\ge1$ spatial links containing the support of each, allowing unused padding links. Attribute each selected insertion to the slab immediately to its right, acting at the beginning, after the boundary projection. Occupy its whole hull there. In every free-link factorization “untouched” excludes all selected magnetic links and all selected source hulls. The hull makes every insertion internal to one component. Use complex parameters of modulus at most $r_i=w^{h_i}/(1+\|O_i\|)$. On each marked hull the factor $|\lambda_i|\|O_i\|$ pays $w^{h_i}$. Every occupied cell is paid at least once by an untouched $Q$, by a marked hull or by the four link incidences of a selected plaquette using (1). Intersections only improve this norm bound, so the weight assigned to any pattern of $m$ cells is at most $w^m$. The proof takes a slab operator norm after tensoring out each untouched free heat link; no estimate of the rank of $Q$ enters a vacuum matrix element.
 
-## Exact factorization and the physical cost
+### Exact factorization and the physical cost
 
 For fixed magnetic subsets, boundary labels and choices of marks, the vacuum matrix element is the product of scalar weights of the connected components of the occupied cells. In fact the spatial factors in each slab separate across these components. If the same spatial link reappears later in another component, some intervening boundary on that link is $P$. Cutting its two legs against the normalized constant vector factorizes the contraction there. The remaining unoccupied link-time segments have vacuum amplitude one. Conversely independently chosen patterns on mutually disjoint and nonadjacent connected supports assemble to the original pattern. These arguments allow components touching the temporal ends; the prescribed free vector is already a tensor product. They prove the exact finite hard-core polymer representation, with one activity $a(A)$ for each connected support $A$, obtained by summing its isolated patterns having precisely that support. Incompatibility means intersection or adjacency, including a support with itself.
 
 Given $A$ of size $m$, at most $m$ magnetic labels (plaquette, slab) are candidates. Each candidate requires four incidences in $A$ and each cell has four incident plaquettes. At most $2m$ boundary bits can be nontrivial. There are at most four choices of marks. Thus $|a(A)|\le (32w)^m$ also throughout the marked polydisk. All operators and projections commute with the product of site gauge transformations, including the $P,Q$ of a single link, since left and right translations preserve its Haar constant. An isolated pattern starting with the free vector therefore has a gauge-invariant intermediate state. At a boundary, a degree-one vertex of the active $Q$ link graph forces this state to vanish: average over that site group, which acts on just one nonconstant link factor and on constant factors on the other incident links. The average there is $P$ on the sole active link. Hence a nonzero intermediate state with any active links has a cycle, of length at least four on this torus. In an unmarked slab with some occupied cells, either a selected magnetic plaquette already occupies four, or the slab is free and propagates a nonempty, unchanged set of $Q$ links. **Every occupied unmarked layer of every nonzero pattern therefore contains at least four cells.** Isolating the pattern matters when several polymers in a connected logarithm cluster occur at the same time.
 
-## Uniform connected bound
+### Uniform connected bound
 
 Here are details of the cluster estimate used to take large volumes. Set $\sigma=eT-\log D>0$ and tilt every absolute activity by $e^{\sigma |A|}$, giving the majorant $v(A)=(32/D)^{|A|}$. The number of size-$k$ connected supports through a prescribed cell is at most $d^{2(k-1)}$: fix deterministic neighbor orders and encode a depth-first spanning-tree traversal by its walk of that length. Therefore
 $$
@@ -56,21 +66,24 @@ $$
 $$
 Derivatives of the logarithm of the two-source vacuum-to-vacuum amplitude give precisely this normalized covariance. Cylinder sizes enter the prefactor, independent of the number of layers and the spatial volume for fixed local hulls.
 
-## Physical spectrum and the two limits
+### Physical spectrum and the two limits
 
 In each finite spatial volume the compact elliptic Hamiltonian with bounded potential has a strictly positive heat kernel and a simple positive continuous ground vector $\psi$. Gauge symmetry fixes it and the free boundary vector has positive overlap. Send both temporal ends to infinity at fixed observation separation in (4), obtaining ground-state correlation. Take $O_1=O^*$, $O_2=O$. The positive spectral measure of $(O-\langle O\rangle)\psi$ has no support below (2) outside zero, since the positive Laplace integral at times $nT$ bounds from below the mass of each $[0,g']$ times $e^{-ng'T}$ for $g'<g(T)$. Bounded invariant multipliers applied to the strictly positive $\psi$ are dense in the finite physical Hilbert space: truncate the quotient of a gauge-invariant $L^2$ vector by $\psi$. One may use the whole finite torus as observation hull. This proves the finite-volume assertion with a volume-independent exponent.
 
-To pass to infinite space, apply the resulting finite-volume spectral inequality to **all** centered bounded gauge-invariant positive-time cylinder words. Their reflection-form vectors at the cut are physical, by equivariance of all transfer kernels and the invariant ground vector. Their squared norms are bounded by $4\|F\|_\infty^2$ after centering, using the reflection Cauchy–Schwarz inequality for the path measure. The connected reflected correlation at a continuous translation $s$ is bounded by this number times $\exp[-s g(T)]$. The local cylinder laws in YM-R98c converge, so the same inequality holds after the spatial limit. The words generate the physical reconstruction and its centered subspace is dense in the vacuum orthogonal complement. Spectral positivity gives (2) there. This step does not require the infinite-volume time-zero algebra to be cyclic.
+To pass to infinite space, apply the resulting finite-volume spectral inequality to **all** centered bounded continuous gauge-invariant positive-time cylinder words. Their reflection-form vectors at the cut are physical, by equivariance of all transfer kernels and the invariant ground vector. Their squared norms are bounded by $4\|F\|_\infty^2$ after centering, using the reflection Cauchy–Schwarz inequality for the path measure. The connected reflected correlation at a continuous translation $s$ is bounded by this number times $\exp[-s g(T)]$. The local cylinder laws in YM-R98c converge, so the same inequality holds after the spatial limit. The words generate the physical reconstruction and its centered subspace is dense in the vacuum orthogonal complement. Spectral positivity gives (2) there. This step does not require the infinite-volume time-zero algebra to be cyclic.
 
 For $b/e=\epsilon\downarrow0$ take $T=\log(1/\epsilon)/(8e)$. Then $w^4=\sqrt\epsilon$ and $e^{bT}-1=O(\epsilon\log(1/\epsilon))$, so (1) applies eventually. It gives $\liminf\Delta\ge4e$. For the reverse direction, the selected infinite-volume laws converge locally as $b\downarrow0$ to the free product of stationary electric Brownian rotors. Indeed the YM-R98c local boundary comparison can use the same block length $4B$ and constants for all $bB$ in a closed neighborhood of zero contained in $[0,1/256)$. First cut to a fixed window with fixed pins with uniformly small boundary error, then let $b$ decrease there by bounded convergence of the finite-window Brownian-bridge tilt. Removing the window gives the free law. For one elementary spatial plaquette $O=\operatorname{Tr}(U_p)/2$ write $C_b(s)$ for its centered infinite-volume correlation. At $b=0$ each of its four links is a fundamental heat eigenfunction and Haar integration gives $C_0(s)=e^{-4es}/4$. Consequently for fixed $s,h>0$, $C_b(s+h)/C_b(s)\to e^{-4eh}$. The spectral inequality $C_b(s+h)/C_b(s)\le e^{-h\Delta(b,B)}$ proves the reverse limsup and (3).
 
-## Evidence and outstanding work
+### Reproduction
 
-In the YM-R103 evidence directory run `python3 support_gas.py` and `python3 electric_square.py`. The first compares a gauge-projected two-plaquette binary transfer and finite polymer partition functions using exact rational arithmetic. The second checks the compact isolated-square physical character Hamiltonian, including explicit variational bounds. Neither substitutes for factorization and the time and spatial limits above. Independent review is requested on the sharp factor four, source insertion convention, cluster summability, and transport to the reconstructed full physical Hilbert space. The decay bound is extremely conservative away from $bB=0$. Controlling the spatial continuum or a common physical rate for the November local words remains open.
+In the YM-R103 evidence directory run `python3 support_gas.py` and `python3 electric_square.py`. The first compares a gauge-projected two-plaquette binary transfer and finite polymer partition functions using exact rational arithmetic. The second checks the compact isolated-square physical character Hamiltonian, including explicit variational bounds. Neither substitutes for factorization and the time and spatial limits above. Check D of [YM-R103r](../ledger/evidence/YM-R103r/check.txt) tests the four-link lemma with the nonabelian quaternion and binary tetrahedral groups.
 
-
-### Independent review and the size of the sufficient window
+### Size of the sufficient window
 
 The grouped single-slab operator also has the direct inclusion–exclusion description as the alternating sum over $J\subset M$ of the complete semigroups using only magnetic terms in $J$, with sign $(-1)^{|M|-|J|}$. Unused links carry the same free heat factors in every summand. This gives a second proof of gauge equivariance and of tensor factorization for link-disjoint components. The ordered-integral estimate is still needed for its norm.
 
-Put $u=eT$. Condition (1) is $u>\log D$ and $b/e\le\log(1+e^{-4u})/u$. The right side is continuous and strictly decreasing, so some $T$ exists exactly when $bB<(3/2)\log(1+D^{-4})/\log D$, approximately $1.25134\times10^{-19}$. This is the window for this particular quantitative proof. The earlier weaker cutoff-gap estimate of YM-R98c applies on its larger window. R90 independently recomputed the connected estimates, both finite controls, and both sides of (3). The binary control exercises support combinatorics. The four-link SU(2) conclusion uses gauge averaging and cannot be verified by that binary control alone.
+Put $u=eT$. Condition (1) is $u>\log D$ and $b/e\le\log(1+e^{-4u})/u$. The right side is continuous and strictly decreasing, so some $T$ exists exactly when $bB<(3/2)\log(1+D^{-4})/\log D$, approximately $1.25134\times10^{-19}$. Equivalently the threshold is $c^*=\log_2(1+2^{-60})/10$. For $0<bB<c^*$ let $u_{\max}$ solve $(2/3)bB=\log(1+e^{-4u_{\max}})/u_{\max}$. Optimizing (2) over the admissible $T$ gives $B\Delta_L\ge6(1-15\log 2/u_{\max})$. At $b=0$ take $u_{\max}=\infty$. The review’s exact trade-off gives $B g(T)=3$ (half the free physical gap) for $bB\le\log_2(1+2^{-120})/20\approx5.43\times10^{-38}$. For comparison, it gives $B g(T)=1.5$ up to about $8.95\times10^{-26}$ and exceeds the YM-R98c rate at $bB=3.02\times10^{-20}$ (YM-R103r, check A). The earlier weaker cutoff-gap estimate of YM-R98c applies on its larger window. The binary control exercises support combinatorics. The four-link SU(2) conclusion uses gauge averaging and cannot be verified by that binary control alone.
+
+## Not done / not checked
+
+The four-link argument and the transfer to the infinite-space reconstruction have no formal verification here. Controlling the spatial continuum or a common physical rate for the November local words remains open.
