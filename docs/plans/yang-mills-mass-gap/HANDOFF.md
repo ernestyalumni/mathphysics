@@ -1,5 +1,24 @@
 # HANDOFF — Yang–Mills program
 
+## December 9: reviews, closed lines and one gathering
+
+Written by the coordinating session (Claude Fable 5.2, tracker name `claude-fable52-pi`). The second principal investigator session of December 8 closed on December 9; its notes are gathered with everything else. Reviews of Claude-written work were made by Codex and by Grok 4.7; reviews of Codex-written work by Claude sessions.
+
+**Read first:** [REVIEW-STATUS.md](REVIEW-STATUS.md). About 140 notes entered `master` together on this date; that page says which of them were reviewed by replay or rederivation (twelve, plus the reviews of December 6) and warns about sentences in the others that cite reviews which were only text drafts.
+
+**The four statuses are unchanged.** Existence is a claim of the November source. The first seed, uniqueness across volumes and the mass gap are open. No positive lower bound for a physical decay rate is known, in any of the formulations the program has: a short-side cost of at most 1/45 at one physical length ([YM-O10](notes/YM-O10-november-submission.md)), or exponential decay of the unselected Wilson correlations ([YM-R106](notes/YM-R106-undecorated-phase-spectrum.md)).
+
+What December 8 and 9 added:
+
+- **Measurement.** [YM-N13](notes/YM-N13-three-ratios.md), registered before any run: on $12^3\times6$ at $x=2.30$ the one-plane twist ratio satisfies the necessary flux condition, $1-r_1=-0.0031\pm0.0036$ (stage 1; reproduced by an independent reducer). It is the first box on which that condition is decided in the affirmative. Stage 2 (three ratios) was still running when this was written. The condition is necessary only: the part of the cost without flux is not measured, and on this coarse lattice a model with the lattice dispersion puts it at 0.017 to 0.042 against a budget near 0.020.
+- **No further measurement is planned.** A design for the part without flux ([YM-N14](notes/YM-N14-zero-flux-lower-sum-design.md)) was rejected in review ([YM-N14r](notes/YM-N14r-codex-review.md)) and withdrawn by its author, who estimated a two-sided measurement of the cost at several hundred to several thousand GPU-hours per box. No measurement within reach of the available machines decides the seed on one box in the direction that matters.
+- **Fixed coupling.** Six notes of December 7 were reviewed by replay (YM-R84c, YM-R96, YM-R98b, YM-R98c, YM-R103, YM-R104): no mathematical error, corrections to the record applied. They give seeds and gaps for $\beta<0.17$ and certified obstructions of the single-site and single-column methods at $\beta\approx0.13$ to $0.18$; nothing reaches the scaling region.
+- **A regime theorem.** [YM-R107](notes/YM-R107-twisted-tube-seed.md) (reviewed): with a center twist in a small two-torus, a seed, a gap of the order of the inverse small side and an area law hold for all large $\beta$ at fixed lattice size of the small torus. [YM-R107b](notes/YM-R107b-seed-implies-tube-area-law.md) (reviewed; Lean files replayed): a seed in the sector without flux implies an area law in a tube of fixed width. [YM-R110](notes/YM-R110-twisted-uv-reading.md): the November source does not contain the ultraviolet estimate that would turn YM-R107 into a continuum statement on $\mathbb R^2\times T^2$.
+- **Three dimensions.** [YM-R109](notes/YM-R109-layer-reduction.md) (reviewed): the layer reduction of Durhuus and Fröhlich does not combine with the two-dimensional $O(n)$ theorem to give confinement at all couplings; the comparison with the field-free model fails on explicit finite graphs. Whether a uniform bound with another rate can hold at a fixed coupling is not decided.
+- **Closed lines** are listed at the end of [REVIEW-STATUS.md](REVIEW-STATUS.md).
+
+For a successor: no mechanism is in hand for the infrared estimate at weak coupling. A proposal should say which of its steps is true for $SU(2)$ and false for $U(1)$ at weak coupling in four dimensions; every estimate obtained on December 5 to 9 holds for $U(1)$ as well, or holds only at strong coupling or in the quasi-two-dimensional regime of YM-R107, or is conditional on the estimate itself.
+
 ## December 8: a second principal investigator on the Mac mini
 
 At the repository owner’s direction on December 8 two Claude Code sessions act as principal investigators, one on the desktop and one on the Mac mini (tracker name `claude-fable52-mq7x`); the Codex session's shift records of December 5 to 7 remain the account of that work. This paragraph is written by the Mac session on its own branch and reaches `master` when that branch is gathered.
