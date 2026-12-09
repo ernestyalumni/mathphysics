@@ -92,6 +92,12 @@ fn read_run(dir: &Path, j: usize, r: usize, z: f64, seed: usize) -> Run {
         .split_whitespace()
         .map(|kv| kv.split_once('=').unwrap())
         .collect();
+    assert_eq!(
+        header.split_whitespace().count(),
+        10,
+        "{name} header fields"
+    );
+    assert_eq!(fields.len(), 10, "{name} duplicate header field");
     for (key, want) in [
         ("axes", "0"),
         ("burn", "3000"),
@@ -306,6 +312,8 @@ fn report(grid: &[Point], data: &[Node]) {
             println!("decision H6-a0 {low:.10} {high:.10} {decision}");
         }
     }
+    quadrature(grid, &stats);
+    decision_checks(grid, &stats);
     let split = |reps: &[usize], start, end| {
         integral(
             grid,
@@ -340,4 +348,255 @@ fn main() {
     let grid = rule();
     let data = load(Path::new(&args[0]), &args[1..], &grid);
     report(&grid, &data);
+    replica_checks(&grid, &data);
+}
+
+// Tail calculations use the system math library. erfc keeps precision in a small normal tail.
+#[link(name = "m")]
+extern "C" {
+    fn erfc(x: f64) -> f64;
+}
+fn normal_upper(z: f64) -> f64 {
+    0.5 * unsafe { erfc(z / std::f64::consts::SQRT_2) }
+}
+fn chi_upper(q: f64, df: usize) -> f64 {
+    let x = q * 0.5;
+    let (mut shape, mut tail, mut term) = if df % 2 == 0 {
+        (1., (-x).exp(), x * (-x).exp())
+    } else {
+        (
+            0.5,
+            2. * normal_upper(q.sqrt()),
+            2. * (x / std::f64::consts::PI).sqrt() * (-x).exp(),
+        )
+    };
+    while shape < df as f64 / 2. {
+        tail += term;
+        shape += 1.;
+        term *= x / shape;
+    }
+    tail
+}
+
+fn quadrature(grid: &[Point], stats: &[[Stats; 2]]) {
+    let half = &grid[12..];
+    let mut trap = vec![0.; 12];
+    trap[0] = half[0].z;
+    trap[11] = 1. - half[11].z;
+    for i in 0..11 {
+        let w = (half[i + 1].z - half[i].z) / 2.;
+        trap[i] += w;
+        trap[i + 1] += w;
+    }
+    for (col, label) in ["plain", "integrated"].iter().enumerate() {
+        let mut chi = 0.;
+        let mut max_pull = 0f64;
+        let mut rules = [0.; 2];
+        let mut variances = [0.; 2];
+        for (i, p) in half.iter().enumerate() {
+            let a = stats[12 + i][col].mean;
+            let b = stats[11 - i][col].mean;
+            let sum = a.value + b.value;
+            let se = a.se.hypot(b.se);
+            let pull = sum / se;
+            chi += pull.powi(2);
+            max_pull = max_pull.max(pull.abs());
+            // Both rules share data. Propagate the difference using the difference of weights.
+            for (k, w) in [trap[i], trap[i] - p.w].into_iter().enumerate() {
+                rules[k] -= BETA * w * sum;
+                variances[k] += (BETA * w * se).powi(2);
+            }
+        }
+        println!(
+            "odd_null {label} chi2 {chi:.8} df 12 p {:.8} max_abs_pull {max_pull:.6}",
+            chi_upper(chi, 12)
+        );
+        println!(
+            "trapezoid {label} log_r {:.10} se {:.10} minus_registered {:.10} paired_se {:.10}",
+            rules[0],
+            variances[0].sqrt(),
+            rules[1],
+            variances[1].sqrt()
+        );
+    }
+    // Resolution examples are test functions of unit height in the *sum* of mirror nodes.
+    for h in [0.1_f64, 0.05, 0.03, 0.02, 0.008, 0.004, 0.002] {
+        let lorentz = half
+            .iter()
+            .map(|p| p.w / (1. + (p.z / h).powi(2)))
+            .sum::<f64>();
+        let gaussian = half
+            .iter()
+            .map(|p| p.w * (-(p.z / h).powi(2)).exp())
+            .sum::<f64>();
+        let exact_l = h * (1. / h).atan();
+        let exact_g = h * std::f64::consts::PI.sqrt() / 2. * (1. - unsafe { erfc(1. / h) });
+        println!("resolution width {h:.3} relative_error_lorentz {:+.8} relative_error_gauss {:+.8} log_r_bias_unit_gauss {:+.9}",lorentz/exact_l-1.,gaussian/exact_g-1.,BETA*(exact_g-gaussian));
+        // Fit a free constant and amplitude at fixed width to the measured mirror sums.
+        let points: Vec<_> = half
+            .iter()
+            .enumerate()
+            .map(|(i, p)| {
+                let a = stats[12 + i][1].mean;
+                let b = stats[11 - i][1].mean;
+                (
+                    1. / (1. + (p.z / h).powi(2)),
+                    a.value + b.value,
+                    1. / (a.se.powi(2) + b.se.powi(2)),
+                )
+            })
+            .collect();
+        let weight = points.iter().map(|t| t.2).sum::<f64>();
+        let center = points.iter().map(|t| t.0 * t.2).sum::<f64>() / weight;
+        let precision = points
+            .iter()
+            .map(|t| t.2 * (t.0 - center).powi(2))
+            .sum::<f64>();
+        let amplitude = points
+            .iter()
+            .map(|t| t.2 * (t.0 - center) * t.1)
+            .sum::<f64>()
+            / precision;
+        let bias = BETA * (exact_l - lorentz);
+        println!(
+            "lorentz_fit width {h:.3} log_registered_minus_exact {:+.10} se {:.10}",
+            bias * amplitude,
+            bias.abs() / precision.sqrt()
+        );
+    }
+}
+
+fn mean_variance(v: &[f64]) -> f64 {
+    ss(v, mean(v)) / (v.len() * (v.len() - 1)) as f64
+}
+fn replica_checks(grid: &[Point], data: &[Node]) {
+    let mut total_chi = [0.; 2];
+    let mut between = [0.; 2];
+    let mut half_differences = Vec::new();
+    println!("replicas node chi2_plain p_plain chi2_integrated p_integrated (3 df per test)");
+    for (j, node) in data.iter().enumerate() {
+        let differences = REPS.map(|r| mean(&node[r][1][..N / 2]) - mean(&node[r][1][N / 2..]));
+        half_differences.push(Estimate {
+            value: mean(&differences),
+            se: mean_variance(&differences).sqrt(),
+        });
+        let mut q = [0.; 2];
+        for col in 0..2 {
+            let est = REPS.map(|r| pooled(node, col, &[r], 0, N).mean);
+            let precision: f64 = est.iter().map(|a| 1. / a.se.powi(2)).sum();
+            let common = est.iter().map(|a| a.value / a.se.powi(2)).sum::<f64>() / precision;
+            q[col] = est
+                .iter()
+                .map(|a| ((a.value - common) / a.se).powi(2))
+                .sum();
+            total_chi[col] += q[col];
+            // For a linear mean of equal groups, the delete-one-group jackknife
+            // variance is exactly the sample variance of group means divided by their count.
+            between[col] += (BETA * grid[j].w).powi(2) * mean_variance(&est.map(|a| a.value));
+        }
+        println!(
+            "replicas {j} {:.6} {:.6} {:.6} {:.6}",
+            q[0],
+            chi_upper(q[0], 3),
+            q[1],
+            chi_upper(q[1], 3)
+        );
+    }
+    for (col, label) in ["plain", "integrated"].iter().enumerate() {
+        println!(
+            "replica_total {label} chi2 {:.6} df 72 p {:.6} delete_replica_se {:.10}",
+            total_chi[col],
+            chi_upper(total_chi[col], 72),
+            between[col].sqrt()
+        );
+    }
+    let halves = integral(grid, half_differences.into_iter());
+    println!(
+        "paired_halves first_minus_second {:.10} delete_replica_se {:.10} z {:.8}",
+        halves.value,
+        halves.se,
+        halves.value / halves.se
+    );
+    // Stratify by node and replica. Delete one equal contiguous batch at a time within
+    // each chain, keep the original 1/4 replica weights, sum independent variances.
+    for size in [1, 10, 50, 125, 625, 1250, 4375] {
+        assert_eq!(N % size, 0);
+        let mut variance = [0.; 3];
+        for (p, node) in grid.iter().zip(data) {
+            for run in node {
+                let batches: [Vec<_>; 2] =
+                    [0, 1].map(|col| run[col].chunks_exact(size).map(mean).collect());
+                let diff: Vec<_> = batches[0]
+                    .iter()
+                    .zip(&batches[1])
+                    .map(|(a, b)| a - b)
+                    .collect();
+                for (k, group) in [&batches[0], &batches[1], &diff].iter().enumerate() {
+                    variance[k] += (BETA * p.w / 4.).powi(2) * mean_variance(group);
+                }
+            }
+        }
+        println!("delete_batch blocks {size} se_plain {:.10} se_integrated {:.10} se_paired_difference {:.10}",variance[0].sqrt(),variance[1].sqrt(),variance[2].sqrt());
+    }
+}
+
+fn scalar_deficits(limit: i32) -> [f64; 3] {
+    let x: f64 = 2.30;
+    let pi = std::f64::consts::PI;
+    let v = 2. * x * x * (1. - 2. * pi / (3. * x * x)).sqrt();
+    // Sum one octant with sign multiplicities. Sign flips preserve parity.
+    let mut cost = [0.; 3];
+    for a in 0..=limit {
+        for b in 0..=limit {
+            for c in 0..=limit {
+                let l = f64::from(a * a + b * b + c * c).sqrt();
+                if l == 0. {
+                    continue;
+                }
+                let mult = [a, b, c].iter().filter(|&&i| i > 0).count();
+                let term =
+                    (1_u32 << mult) as f64 * (1. + v * l) * (-v * l).exp() / (2. * pi * l.powi(3));
+                for (i, sum) in [a, a + b, a + b + c].iter().enumerate() {
+                    if sum % 2 == 1 {
+                        cost[i] += term;
+                    }
+                }
+            }
+        }
+    }
+    cost.map(|l| -(-l).exp_m1())
+}
+
+fn decision_checks(grid: &[Point], stats: &[[Stats; 2]]) {
+    let logs = [0, 1].map(|col| integral(grid, stats.iter().map(|s| s[col].mean)));
+    let primary = logs[1];
+    let r = primary.value.exp();
+    let z_log = (primary.value - (-CUT).ln_1p()) / primary.se;
+    let z_linear = (CUT + r - 1.) / (r * primary.se);
+    println!(
+        "normal_tail physical_log_prior p {:.8e}",
+        normal_upper(z_log) / normal_upper(primary.value / primary.se)
+    );
+    println!(
+        "normal_tail log_scale z {z_log:.8} p {:.8e} linear_deficit_scale z {z_linear:.8} p {:.8e}",
+        normal_upper(z_log),
+        normal_upper(z_linear)
+    );
+    let model = scalar_deficits(12);
+    assert!(model
+        .iter()
+        .zip(scalar_deficits(8))
+        .all(|(a, b)| (a - b).abs() < 1e-15));
+    let [a, b, c] = model.map(|d| 1. - d);
+    let u = (1. + 3. * a * a + 3. * b * b + c * c) / 8.;
+    let cost = (-1.0_f64 / 45.).exp();
+    println!(
+        "threshold registered {CUT:.10} algebraic {:.10} U {cost:.10}",
+        1. - (2. * cost - 1.).sqrt()
+    );
+    println!(
+        "scalar {:.10} {:.10} {:.10} U {u:.10}",
+        model[0], model[1], model[2]
+    );
+    println!("predictions plain_minus_integrated {:.10} allowance {:.10} model_log_distance {:.10} allowance {:.10}",logs[0].value-primary.value,3.*logs[0].se.max(primary.se),(-primary.value-0.00084).abs(),0.002+2.*primary.se);
 }

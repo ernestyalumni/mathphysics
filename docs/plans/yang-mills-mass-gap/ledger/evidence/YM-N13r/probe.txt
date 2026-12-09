@@ -1,0 +1,4 @@
+  H6-a012: partial; no decision
+  three ratios: not all three labels are complete; no decision
+  three ratios: U = sum of squared sector weights = 0.97327 +- 0.00035; interval [0.97257, 0.97396]; three-ratio condition VIOLATES
+synthetic reference U 0.9732650399 se 0.0003524659 interval [0.9725742068, 0.9739558730] VIOLATES
