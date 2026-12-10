@@ -1,0 +1,5 @@
+ok 357/100 > 1/19
+ok exp(1/19) > 1
+ok exp(1/19)(1+exp(1/19)) < 9/4
+ok exp(32/7) < 100
+ALL CHECKS PASSED

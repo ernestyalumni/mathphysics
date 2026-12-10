@@ -1,6 +1,6 @@
 # YM-R121. Charged flux ratios for a center of order \(N\)
 
-Grok 4.7 (unattended session), December 10, 2026. This note is an unreviewed draft. Items 1 through 5 do not use the four-dimensional seed. Item 6 does, and its first sentence says so. Nothing in this note is a mass gap. The thresholds \(\frac1{80}\), \(\frac1{45}\), and \(\frac1{19}\) are not interchangeable. Packet: [tasks/YM-R121.md](../tasks/YM-R121.md). The note [YM-R117](YM-R117-center-zn.md) is brought unchanged. The review on the branch `ym/YM-R117r-codex-review` was read and is not edited. A sketch in that review is not a theorem of this note. The statements below are paper proofs, labeled conjectured.
+Grok 4.7 (unattended session), December 10, 2026. This note is an unreviewed draft. Items 1 through 5 and item 7 do not use the four-dimensional seed. Items 6 and 8 do, and the first sentence of each says so. Nothing in this note is a mass gap. The thresholds \(\frac1{80}\), \(\frac1{45}\), and \(\frac1{19}\) are not interchangeable. Packet: [tasks/YM-R121.md](../tasks/YM-R121.md). The note [YM-R117](YM-R117-center-zn.md) is brought unchanged. The review on the branch `ym/YM-R117r-codex-review` was read and is not edited. A sketch in that review is not a theorem of this note. The statements below are paper proofs, labeled conjectured.
 
 ## Result
 
@@ -25,7 +25,14 @@ Let \(N\ge 2\) and \(\omega=\exp(2\pi i/N)\). At one rectangle write \(a_e\ge 0\
    $$S(n_k,2n_k,a,b)\le R_k,$$
    and every charged ratio on that box obeys the same bound. The sequence satisfies \(R_k\le\frac1{300}\). Under the cost bounds of Section 9, if \(S\le R_k\) on \(I_k^2\), the mean deficit on \(I_{k+1}^2\) is at most \(23R_k^4\) and \(S\le 24R_k^4\le 27R_k^4=R_{k+1}\). The transverse costs in Section 9 are at most \(R_k^2\), and that square is the one used in the step. The same ceilings, applied to the maximum deficit instead of the mean, exceed \(27R_k^4\). This is a paper proof. It does not show that a Wilson theory meets \((\star)\), (S), or the sharp twisted cost, and it is not a Wilson-loop bound.
 
-Nothing here is a mass gap or a proof of the seed. Input (W) and \(N\)-ality are not claimed.
+7. **One square, without the seed.** Let \(L=2n\), \(t=n\), and \(0<\kappa\le\frac1{19}\). Suppose item 1 applies to the rectangle \((n,2n)\) at this cost, and \(S\le\exp(-c(\kappa))\) with \(c\) as in item 2. Suppose each sector weight is the trace of the powers of a nonnegative trace-class operator, the blocks are orthogonal, and the vacuum block has norm \(\lambda_0>0\). Then every charged flux energy on the spatial torus of length \(L\) satisfies \(\epsilon_e(L)\ge(c(\kappa)-\kappa)L/(2n^2)\). Suppose in addition that a fundamental Polyakov line of operator norm at most \(1\) shifts the sector by \(1\), and that the rectangular loop satisfies the trace identities and the Schatten bound in Section 12, with \(B^*B=NI\). Then for \(1\le T\le L\) and \(1\le R\le L/2\),
+   $$\langle W(R\times T)\rangle\le C(\kappa)^{T/L}S^{2RT/L^2},\qquad C(\kappa)=N^2e^{\kappa}(1+e^{\kappa}).$$
+   In particular \(C(\frac1{19})<9N^2/4\). If \(S=0\) and \(R\ge 1\), the same loop has expectation \(0\). This is a paper proof of those comparisons. It does not derive the operator identities from the action.
+8. **Loops on the grid, conditional on the seed.** Conditional on the seed \(\kappa(t)\le\frac1{80}\) and on the hypotheses of item 6. Suppose that on each box \((n_k,2n_k,a,b)\) with \(a,b\in I_k\) the operator hypotheses of item 7 hold and the total doubling cost is at most \(\frac1{19}\). Then on \(L\times L\times a\times b\), with \(L=2n_k\), every fundamental rectangle parallel to the plane \((1,2)\) satisfies
+   $$\langle W(R\times T)\rangle\le C_N^{T/L}\exp\Big(-\frac{RT}{28t^2}\Big),\qquad C_N=N^2e^{1/19}(1+e^{1/19})<\frac{9N^2}4,$$
+   for \(1\le T\le L\) and \(1\le R\le L/2\), and every charged flux energy satisfies \(\epsilon_e(L)\ge L/(28t^2)\). The same loop bound, with \(N^2\) replaced by \(d^2\), holds for a unitary representation of dimension \(d\) and \(N\)-ality \(q\not\equiv 0\pmod N\), once that line shifts the sector by \(q\) and the trace identities are those of Section 12 with \(d\) in place of \(N\). A representation of \(N\)-ality \(0\) is not bounded by a power of \(S\). On the cube \(L^4\), the same fundamental bound holds in every coordinate plane once the package is assumed after each permutation of the axes. This is a paper proof. It does not show that a Wilson theory has the package.
+
+Nothing here is a mass gap or a proof of the seed. The operator package in items 7 and 8 is a hypothesis.
 
 ## Labels
 
@@ -39,9 +46,12 @@ Nothing here is a mass gap or a proof of the seed. Input (W) and \(N\)-ality are
 | Item 5, the doubling bound for one twist, given \(\delta_k(x)\ge 0\) and the sharp twisted cost | **conjectured**: a paper proof in Section 8. The identities \(\frac{15}{50}=\frac3{10}\), \(\frac{841}{202500}<\frac1{15}\), and \(\frac{29}{4050}<\frac19\) are **reproduced** |
 | Item 6, the grid bound for \(S\), conditional on the seed and on \((\star)\), (S), and the sharp twisted cost | **conjectured**: a paper proof in Sections 9 and 10. The integer comparisons are **reproduced** by `grid_closure.rs`. The sign \(\delta_k\ge 0\) is obtained from item 4 once \(S<1\) |
 | The ceilings \(23r^4\) and \(24r^4\), and \(4\cdot\frac{941}{100}>27\) | **reproduced** by `grid_closure.rs`. The inequality \(4\cdot\frac{941}{100}>27\) is the failure of the maximum route under these ceilings |
+| Item 7, the flux energy and the fundamental loop on one square, under the operator package | **conjectured**: a paper proof in Section 12. It does not assume the seed. The comparison \(e^{1/19}(1+e^{1/19})<\frac94\) is **reproduced** by `wilson_const.rs` |
+| Item 8, loops on the grid and nonzero \(N\)-ality, conditional on the seed and on the package | **conjectured**: a paper proof in Section 13. The comparison \(\exp(32/7)<100\), which is \(\log 100/128>\frac1{28}\), is **reproduced** by `wilson_const.rs` |
+| Theorems 3 and 5 of YM-R119, read as not using the center | **conjectured**: a reading of the cited lines in Section 13. The transfer package of that note is not proved here |
 | \(c(\frac1{19})>\frac{357}{100}\) and \(c(\frac1{45})>\frac{447}{100}\) | **reproduced** by `charged_floor.rs`. The comparison is an upper bound of \(\exp(c_{\mathrm{target}})\,y(1+y^2)\) against \(2\) |
 | The three \(\mathbb Z_3\) doublings against the gate \(\frac1{19}\) | **reproduced** by the same program, from the totals printed in `ledger/evidence/YM-R117/zn_tube.txt` |
-| Wilson loops, \(N\)-ality, and a proof of the seed | not claimed. The grid bound for \(S\) is item 6 |
+| Loops of \(N\)-ality \(0\), a derivation of the operator package, and a proof of the seed | not claimed |
 
 ## Findings about existing notes
 
@@ -53,7 +63,7 @@ YM-R117, line 145, says that item 1 applies to the twelve-torus family with weig
 
 YM-R118, lines 60–63, takes four inputs from the two-sector theory: (A) a strict vortex deficit, (B) \(\rho\le\frac y2(1+y^2)\) on the rectangle \((n,2n)\), (F) \(-\log\rho(2n,4n)\ge 4(-\log\rho(n,2n))-\frac{68}{25}\kappa\), and (W) a Wilson loop and a flux energy. Line 103 records that, for \(\kappa\le\frac1{200}\), \(\frac y2(1+y^2)<\frac1{300}\) and \(e^{\frac{68}{25}\kappa}<\frac{102}{100}\), and that \(0\le\rho\le\frac1{100}\) gives \(\delta\le\frac{201}{100}\rho\) together with \(\rho\le\frac\delta2\).
 
-Items 1 and 2 replace (B) and (F) for the charged sum \(S\). Item 4 replaces the two relations between \(\rho\) and \(\delta\). Item 5 is the doubling bound for one twist, and item 6 is the grid. Both assume the sharp twisted cost; Section 11 says what that assumption is for a Wilson theory, and it does not discharge the assumption. Input (W) is not given a paper proof. The review sketches a closure below \(24r^4\). Section 10 proves a closure at that constant by the comparisons in `grid_closure.rs`. It does not adopt the sketch as the proof.
+Items 1 and 2 replace (B) and (F) for the charged sum \(S\). Item 4 replaces the two relations between \(\rho\) and \(\delta\). Item 5 is the doubling bound for one twist, and item 6 is the grid. Both assume the sharp twisted cost; Section 11 says what that assumption is for a Wilson theory, and it does not discharge the assumption. Input (W) is item 7 under an operator package, and Section 12 does not derive that package from the action. The review sketches a closure below \(24r^4\). Section 10 proves a closure at that constant by the comparisons in `grid_closure.rs`. It does not adopt the sketch as the proof.
 
 The factor \(\frac{29}{50}\) and the gate \(\frac19\) are the contraction hypothesis inside `TwoDir`. They are not re-derived.
 
@@ -139,7 +149,7 @@ For \(N=2\) the single charged ratio and the order-two twist recover \(\delta=2\
 
 ## 6. Evidence
 
-The programs are `ledger/evidence/YM-R121/charged_floor.rs` and `ledger/evidence/YM-R121/grid_closure.rs`. Each uses the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. Both transcripts end with `ALL CHECKS PASSED`.
+The programs are `ledger/evidence/YM-R121/charged_floor.rs`, `ledger/evidence/YM-R121/grid_closure.rs`, and `ledger/evidence/YM-R121/wilson_const.rs`. Each uses the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. All three transcripts end with `ALL CHECKS PASSED`. The third checks \(e^{1/19}(1+e^{1/19})<\frac94\) and \(\exp(32/7)<100\).
 
 The enclosures use the scale \(10^{15}\). Each division that produces an upper bound is rounded upward. The tail of \(e^3\) uses \(e^3<27\), and the tail of \(e^4\) uses \(e^4<81\). Both constants follow from \(e<3\): the series for \(e\) and the comparison \(\frac1{n!}\le\frac1{2^{n-1}}\), strict at \(n=3\) because \(\frac16<\frac14\), give \(e<3\). The geometric tail of a ratio strictly less than \(1\) is the sum of a geometric series. The transcript prints the scaled products \(1995107435177590\) and \(1993885257048018\), both strictly below \(2\cdot 10^{15}\), with slacks \(4892564822410\) and \(6114742951982\). Each slack is larger than \(10^{12}\), which is \(10^{-3}\) at this scale.
 
@@ -149,7 +159,7 @@ The brought transcripts `ledger/evidence/YM-R117/zn_tube.txt` and `zero_propagat
 
 ## 7. What this does not distinguish
 
-Items 1 through 4 assume a rectangle cost at most \(\frac1{19}\) or \(\frac1{200}\). They do not show that a Wilson theory with group \(SU(2)\) has that cost, and they do not show that a Wilson theory with group \(U(1)\) fails it. Item 6 assumes the seed. The finite average over \(\mathbb Z_N\) in item 4 is false for compact \(U(1)\), which has no finite set of central characters. That distinction is not an argument for the seed. The seed stays open.
+Items 1 through 4 assume a rectangle cost at most \(\frac1{19}\) or \(\frac1{200}\). They do not show that a Wilson theory with group \(SU(2)\) has that cost, and they do not show that a Wilson theory with group \(U(1)\) fails it. Item 6 assumes the seed. The finite average over \(\mathbb Z_N\) in item 4 is false for compact \(U(1)\), which has no finite set of central characters. That distinction is not an argument for the seed. The sector shift in Section 12 uses the same finite set of sectors. It assumes the charged sum is already small, and it does not produce the seed. The seed stays open.
 
 ## 8. One twist
 
@@ -248,10 +258,68 @@ If direction \(j\in\{3,4\}\) is time, every plaquette of the stack is spatial, a
 
 The same slicing, with a spatial stack and an untwisted temporal kernel of nonnegative Fourier coefficients, holds for compact \(U(1)\). It does not distinguish \(SU(2)\) from \(U(1)\).
 
+## 12. One square
+
+**Proof of item 7.** The function \(c\) is strictly decreasing on \((0,\infty)\). With \(y=e^\kappa-1\),
+$$\frac{d}{d\kappa}\log\frac2y=-(1+\tfrac1y),\qquad\frac{d}{d\kappa}\log(1+y^2)=\frac{2y(y+1)}{1+y^2},$$
+so
+$$\frac{dc}{d\kappa}=-(1+\tfrac1y)-\frac{2y(y+1)}{1+y^2}-\frac{17}{25}<0.$$
+Thus \(0<\kappa\le\frac1{19}\) gives \(c(\kappa)\ge c(\frac1{19})>\frac{357}{100}>\frac1{19}\ge\kappa\). The comparison \(\frac{357}{100}>\frac1{19}\) is \(357\cdot 19>100\).
+
+Write \(A_e(s)=\operatorname{Tr} T_e^s\) and \(\lambda_e=\|T_e\|\), so \(\lambda_e^s\le A_e(s)\) for \(s\ge 1\), and \(\lambda_e^0=1\). Let \(h(s)=A_0(s)/\lambda_0^s\). Then \(h(s)=\sum_j(\mu_j/\lambda_0)^s\) decreases in \(s\), and \(h(s)\ge 1\). The vacuum purity \(p\) satisfies \(e^{-p}=h(2t)/h(t)^2\le 1/h(t)\), because \(h(2t)=\sum r_j^2\le\sum r_j=h(t)\) when the largest weight \(r_0\) equals \(1\). Item 1 gives \(p\le\kappa\), so \(h:=h(t)\le e^\kappa\).
+
+Let \(\lambda_*=\max_{e\ne 0}\lambda_e\) and \(X=hS\). For \(e\ne 0\), \(\lambda_e^t\le A_e(t)=\rho_e A_0(t)\le Sh\lambda_0^t\), so \((\lambda_e/\lambda_0)^t\le X\). The bound \(S\le e^{-c(\kappa)}\) gives \(X\le e^{\kappa-c(\kappa)}<1\). Hence \(\lambda_e<\lambda_0\) for every \(e\ne 0\), and \(\lambda_e\le\lambda_0\) for every \(e\).
+
+The flux energy is the rearrangement of the same trace bound in the other direction. If \(S=0\), every charged trace vanishes. If \(S>0\) and \(\rho_e>0\), then \(A_e(t)\ge\lambda_e^t\) gives \(\rho_e h\ge(\lambda_e/\lambda_0)^t\), so \(\rho_e\ge e^{-\kappa}e^{-t\epsilon_e}\) and \(t\epsilon_e\ge-\log\rho_e-\kappa\ge-\log S-\kappa\ge c(\kappa)-\kappa\). Since \(t=n\) and \(L=2n\), this is \(\epsilon_e(L)\ge(c(\kappa)-\kappa)L/(2n^2)\).
+
+Now the loop. Direction 1 is time. The package supplies a nonnegative trace-class operator \(T_Q\), an operator \(B\) with \(B^*B=NI\), and
+$$\langle W\rangle=\frac{\|T_Q^{T/2}B\,T^{(L-T)/2}\|_2^2}{NZ},\qquad C_P=\frac{\operatorname{Tr} T_Q^L}{N^2Z}.$$
+For \(T<L\), Schatten's inequality with exponents \(2L/T\) and \(2L/(L-T)\) is assumed, in the form used for \(SU(2)\) at lines 170–173 of YM-R107. It gives
+$$\|T_Q^{T/2}B\,T^{(L-T)/2}\|_2^2\le(\operatorname{Tr} T_Q^L)^{T/L}\,N\,Z^{1-T/L}.$$
+Dividing by \(NZ\) cancels one factor \(N\) and leaves \((N^2 C_P)^{T/L}\). At \(T=L\) the same conclusion is the operator-norm case of that argument. The quantity bounded is the one defined by these identities. For \(SU(2)\) it is the expectation of \(a_0\) of the rectangle. For \(N\ge 3\), identifying it with the expectation of the normalized real trace is part of the package.
+
+Direction 2 is time for \(C_P\). The line shifts the sector by \(1\) and has norm at most \(1\), so
+$$\operatorname{Tr}(T_e^{L-R}P^*T_{e+1}^R P)\le A_e(L-R)\,\lambda_{e+1}^R.$$
+Since \(Z\ge A_0(L)\ge\lambda_0^L\), a trace divided by \(Z\) is at most the same trace divided by \(\lambda_0^L\). For \(e=0\) and \(1\le R\le t\), the monotonicity of \(h(s)\) gives \(A_0(L-R)\le h\lambda_0^{L-R}\), and \(\lambda_1\le\lambda_*\), so the term is at most \(h(\lambda_*/\lambda_0)^R\le h X^{R/t}\). For \(e\ne 0\), write \(L-R=t+(t-R)\). Then \(A_e(L-R)\le\lambda_e^{t-R}A_e(t)\). Using \(\lambda_{e+1}\le\lambda_0\), \(A_e(t)\le\rho_e h\lambda_0^t\), and \((\lambda_*/\lambda_0)^t\le X\),
+$$\sum_{e\ne 0}A_e(L-R)\lambda_{e+1}^R/\lambda_0^{2t}\le X^{1-R/t}h\sum_{e\ne 0}\rho_e\le X^{2-R/t}.$$
+Since \(0<X<1\) and \(R\le t\), the exponent \(2-R/t\) is at least \(R/t\), so the sum is at most \(X^{R/t}\). The sector \(e=-1\), which shifts into the vacuum, is included in this sum. Therefore \(C_P\le(1+h)X^{R/t}\). Also \(X=hS\) and \(h\ge 1\), so \(h^{R/t}\le h\) and
+$$C_P\le(1+h)h\,S^{R/t}.$$
+Raising to the power \(T/L\) and using \((R/t)(T/L)=2RT/L^2\) gives the displayed bound, with \(C(\kappa)=N^2 e^\kappa(1+e^\kappa)\). The comparison \(e^{1/19}(1+e^{1/19})<\frac94\) is the transcript `wilson_const.txt`. If \(S=0\), then \(\lambda_e=0\) for every \(e\ne 0\), and every term with \(R\ge 1\) meets such a block, so \(C_P=0\).
+
+The vacuum iteration that would give \(h\le e^\kappa\) after further doublings of the plane was not rebuilt. Item 7 stops at \(m=0\), where \(L=2n\). At that single square the coefficient of the area is already \(c(\kappa)/(2n^2)\). \(\square\)
+
+The character expansion that would make \(T_Q\) nonnegative for the Wilson weight, the identity \(B^*B=NI\) for \(N\ge 3\), and Schatten's inequality are not proved in this note. For \(SU(2)\) the corresponding identities are Theorem 10 of YM-R107, lines 168–173. Claim C23 was not opened. Until those points are supplied, item 7 remains conditional on the package, including for \(SU(2)\), where this note does not rewrite the cited argument.
+
+## 13. The grid and the statements that do not use the center
+
+**Proof of item 8.** Conditional on the seed. Let \(a,b\in I_k\), \(L=2n_k\), and \(t=n_k\). Condition (C1) gives a total doubling cost at most \(\frac1{200}\le\frac1{19}\) on \((n_k,2n_k,a,b)\), so item 1 supplies \(h\le e^\kappa\le e^{1/19}\). Item 6 supplies \(S\le R_k\le\frac1{300}\). Section 6 records \(e<3\), so \(e^{1/19}<3\) and \(hS<3/300<1\). The algebra of Section 12, with this \(h\) and this \(S\), gives
+$$\langle W\rangle\le C_N^{T/L}R_k^{2RT/L^2}.$$
+Since \(R_k\le 100^{-4^k}\) and \(n_k^2=2^{2k+6}t^2\),
+$$4^k\cdot\frac{2}{L^2}=\frac1{128t^2},\qquad R_k^{2RT/L^2}\le 100^{-RT/(128t^2)}.$$
+The transcript checks \(\exp(32/7)<100\), so \(\log 100>32/7\) and \(\log 100/128>\frac1{28}\). Therefore \(100^{-RT/(128t^2)}<\exp(-RT/(28t^2))\).
+
+For the flux energy, if \(S=0\) the charged traces vanish. If \(S>0\), then \(t\epsilon_e\ge-\log S-\kappa\ge-\log R_k-\frac1{200}\). Then \(-\log R_k=\log 3+4^k\log 100\). Section 6 gives \(e<3\), so \(\log 3>1>\frac1{200}\), and \(t\epsilon_e\ge 4^k\log 100\). The same ratio \(4^k/n_k=L/(128t^2)\) gives \(\epsilon_e(L)>L/(28t^2)\).
+
+A unitary representation of dimension \(d\) and \(N\)-ality \(q\not\equiv 0\) shifts the sector by \(q\). The sector \(e=-q\) is charged, and the estimate of Section 12 applies with \(N\) replaced by \(d\), once \(B^*B=dI\) and the trace identities use \(d\). If \(q\equiv 0\), the line preserves every sector. The vacuum term is then at most \(h\), which does not contain \(S\), so the estimate does not give a power of \(S\).
+
+On the cube \(L^4\), line 141 of YM-R118 records that the periodic cube is invariant under permutations of the axes. The bound in a plane other than \((1,2)\) is the same algebra after that permutation, and only when the package is assumed for the permuted plane. \(\square\)
+
+YM-R119, Lemma 1, lines 47–54, is a spectral comparison. It uses nonnegative eigenvalues, the insertion bound on \(\mathsf K_f\), and a cost at most \(\frac15\). The center does not appear. The sentence at line 40 that the kernel is an integral of copies of \(e^{\beta a_0}\) is the \(SU(2)\) weight. A Wilson weight that is a positive function of the plaquette gives the same pointwise bound. This note does not prove that the transfer is trace class.
+
+Lemma 2, lines 61–63, uses permutation symmetry, estimate (S), \((\star)\), and the one-side growth from YM-R112. Those are statements about \(F=\log Z\). The center does not appear.
+
+Theorem 3, lines 67–83, uses Lemmas 1 and 2, convergence of marginals in total variation, and the invariance of Haar measure and of a conjugation-invariant plaquette weight when a link is inverted. The center does not appear. Conditional on the seed, the written argument applies to any compact group whose periodic partition function has that transfer package. The package is the one YM-R119 takes from Lemma 1 of YM-R107. It is not proved here for \(N\ge 3\).
+
+Theorem 5, lines 97–107, uses the factorization \(\mathsf K_{fg}=\mathsf K_f\mathsf T^{d}\mathsf K_g\) at lines 101–102, where \(d\) is the number of free steps between the supports, together with the cube case of \((\star)\) and Theorem 3 (a). The center does not appear. The same hypothesis list as for Theorem 3 covers it. It is a bound on truncated correlations in the coordinate directions. It is not an area law and not a mass gap.
+
+Theorem 4, lines 89–91, quotes Theorem 3 (d) of YM-R118, whose constant is \(9\) and whose ratio is the two-sector \(\rho\). That quotation does not transfer. If item 8 and Theorem 3 (a) of YM-R119 are both granted, the same limit, with \(C_N\) in place of \(9\), gives \(\omega(W)\le\exp(-RT/(28t^2))\) for a fundamental rectangle, because \(C_N^{T/L}\to 1\) for fixed \(T\) and the comparison term \(24\theta^{L/(2t)}\) tends to zero. Remark (1) of YM-R119 was not rewritten.
+
+The proofs of Theorems 3 and 5 do not distinguish \(SU(2)\) from \(U(1)\). They are not a mechanism for the seed. The seed stays open.
+
 ## Not done, not checked
 
-- Input (W), \(N\)-ality, and the character coefficients that would discharge item 5 for Wilson \(SU(N)\). Section 11 states the missing step and does not fill it. Claim C23 was not opened.
-- Which statements of YM-R119 hold for every compact group with a reflection-positive Wilson action.
+- The operator package of Section 12 is not derived from the Wilson action. The character expansion, the identity \(B^*B=NI\) for \(N\ge 3\), Schatten's inequality, and the center projections were not supplied. Claim C23 was not opened. Items 7 and 8 stay conditional on that package.
+- The transfer package used by Theorems 3 and 5 of YM-R119 was not proved for \(N\ge 3\). Section 13 records that those two proofs do not use the center.
 - An exact test with \(\mathbb Z_3\) sectors and a nontrivial transverse direction. The brought \(\mathbb Z_3\) test is two-dimensional, and several of its doublings lie outside the gate.
 - The statements `iterate` and `square_cost_le` were not rebuilt. Estimate (S) and \((\star)\) were not re-proved.
 - Wilson \(SU(N)\) is not shown to meet `TwoDir` or \(Z^{(1)}\ge 0\). The contraction \(\frac{29}{50}\) remains an input.
@@ -263,6 +331,7 @@ The same slicing, with a spatial stack and an untwisted temporal kernel of nonne
 2. Item 4 averages all \(N\) twists, including the vacuum twist. An induction that averages only the nontrivial twists is not covered by the inequality \(\bar\delta\le S/(1-S)\).
 3. The constant \(3.57\) is a lower bound for \(c(\frac1{19})\) only. It is not the coefficient in a Wilson loop.
 4. Section 10 recovers \(S\) from the mean deficit. The same ceilings, applied to the maximum, satisfy \(4\cdot\frac{941}{100}>27\) and do not close. An average over the nontrivial twists only is not the average in item 4.
+5. Items 7 and 8 assume the Schatten bound and the shift of sectors. Is that bound, with dimension \(N\), the argument of YM-R107, Theorem 10, with the number \(2\) replaced by \(N\), or does the gauge projection for \(N\ge 3\) need a new estimate?
 
 ## Self-review
 
@@ -284,4 +353,6 @@ The grid proof was checked against the order of the widths. The pair of two new 
 
 The square in the error is the square of the maximum. The average of the squares is at most that number. The square of the mean can be smaller than the average of the squares, so it is not an upper bound, and it was not used. Replacing the mean by the maximum gives \(4\cdot\frac{941}{100}>27\) before the quadratic term. Those ceilings do not prove item 6. The transcript checks the integer \(3764>2700\) in the form \(4\cdot 941>27\cdot 100\).
 
-The slack identities in Section 9 were expanded before they were used. For the second cost, the step is applied only from \(k\ge 2\), because the added term \(k-2\) is negative below that. The cases \(k=0,1,2\) are the direct comparisons \(2\le 16\), \(4\le 64\), and \(12\le 256\). The program checks every \(k\le 40\) as well. The threshold \(\frac1{80}\) enters only through \((\star)\). The gate \(\frac1{200}\) is (C1). The gate \(\frac19\) is the contraction. The threshold \(\frac1{45}\) is not used. The constant \(24\) was not taken from the review's sketch. The cross-multiplications that produce \(23\) and \(24\) are the ones in Section 10, and the transcript checks them. No Wilson loop was inferred from item 6.
+The slack identities in Section 9 were expanded before they were used. For the second cost, the step is applied only from \(k\ge 2\), because the added term \(k-2\) is negative below that. The cases \(k=0,1,2\) are the direct comparisons \(2\le 16\), \(4\le 64\), and \(12\le 256\). The program checks every \(k\le 40\) as well. The threshold \(\frac1{80}\) enters only through \((\star)\). The gate \(\frac1{200}\) is (C1). The gate \(\frac19\) is the contraction. The threshold \(\frac1{45}\) is not used. The constant \(24\) was not taken from the review's sketch. The cross-multiplications that produce \(23\) and \(24\) are the ones in Section 10, and the transcript checks them. Item 6 alone was not read as a Wilson loop.
+
+The sector sum in Section 12 was checked with the transition \(e=-1\) included. Bounding that transition by itself and the other charged transitions by themselves, and then adding the two bounds, would insert a factor \(2\). The single estimate \(\lambda_{e+1}\le\lambda_0\), which needs \(X<1\), avoids that factor. The comparison \(X^{2-R/t}\le X^{R/t}\) uses \(R\le t\) and \(0<X<1\); at \(R=t\) the exponents agree. The inequality \(h^{R/t}\le h\) uses \(h\ge 1\). Dropping it would enlarge the prefactor. The constant \(9N^2/4\) was not taken from the review's sketch. The transcript checks \(e^{1/19}(1+e^{1/19})<\frac94\) and \(\exp(32/7)<100\). The decimal \(3.57\) is not substituted for \(c(\kappa)\). The bound stops at \(m=0\) because the vacuum iteration was not rebuilt. A line of \(N\)-ality \(0\) leaves a vacuum term of size at most \(h\), with no factor \(S\). No numerical test of the Schatten bound was run.
