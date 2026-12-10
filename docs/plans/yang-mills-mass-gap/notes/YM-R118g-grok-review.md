@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R118g.md](..
 
 ## Result
 
-Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. Item 6 is the transverse transfer representation. Item 7 is the cost conditions. Item 8 is the check of the inputs (B), (F), and (W). This is not yet a verdict on Theorems 2 and 3.
+Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. Item 6 is the transverse transfer representation. Item 7 is the cost conditions. Item 8 is the check of the inputs (B), (F), and (W). Item 9 is the induction on the grid and its arithmetic. This is not yet a verdict on Theorems 2 and 3.
 
 Lemma 1, as copied from the Result of YM-R118, says: let $j\in\{3,4\}$ and let $x$ be a box with $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every integer $i\ge1$,
 $$
@@ -20,6 +20,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 6. **Transverse transfer representation, conditional on the untwisted temporal kernel.** For $\beta>0$ and $j\in\{3,4\}$, with the other three sides fixed, $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{x_j}$. The operator $\mathsf T_{j,v}$ does not depend on the time slice. It is $\mathsf M_v\mathsf K\mathsf M_v$, where $\mathsf K$ is the temporal kernel of the theory with every sign $+1$ and $\mathsf M_v$ multiplies by a positive continuous function. Positive-semidefiniteness and the continuous kernel are inherited from $\mathsf K$. Trace class is the Mercer sentence in the proof of Lemma 1 of YM-R107, applied to this product; that sentence was not re-proved. The same product with time along direction $1$ or $2$ puts the reversed signs into $\mathsf K$, and the character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive. This representation holds for compact $U(1)$ by the same slicing, so it does not distinguish $SU(2)$ from $U(1)$.
 7. **Cost conditions, conditional on the seed.** Assume $(\star)$ of YM-R112 and estimate (S), with $\theta\le\frac12$. Then (C1), (C2), and (C3) hold for every $k\ge0$, and (C4) holds for every $k\ge0$ in the form stated in the proof of Proposition 5. (C4) is not in the list in Section 3 of YM-R118. The boxes $(N,2N,N,b)$ for $b\in I_k$ and $(N,2N,a,N)$ for $a\in I_{k+1}$ meet Lemma 2 of YM-R112 at index $K=k+4$. The use of (C4) inside the proof of Proposition 5 is not part of this item.
 8. **The inputs (B), (F), and (W), as used.** (B) is inequality (1) of Theorem 1 of YM-R107b. At $\kappa\le\frac1{200}$ it gives $\rho\le\frac1{300}$. (F) is the abstract statement of that note at $m=1$ with $v$ equal to the actual $-\log\rho$. The one-step loss is at most $\frac{1929}{950}\kappa$, which is below $\frac{68}{25}\kappa$, and $e^{(68/25)/200}<1.0137<\frac{102}{100}$. (W) is used at $m=0$. There $X<1$ follows from $\rho\le\frac1{300}$ and $\kappa\le\frac1{200}$, without the value $3.57$, and $4\big(1+e^{1/19}\big)e^{1/19}<9$. The Hölder step is not re-proved.
+9. **The grid induction and its arithmetic, conditional on the seed.** Assume (C1), (C2), (C3), display (2), the comparison of $\delta$ with $\rho$ for $\rho\le\frac1{100}$, and Lemma 1 with $\delta\ge0$ at the starting box. Then steps (i), (ii), and (iii) of the proof of Theorem 2 close for two old widths, for one old width and one new width, and for two new widths. Each application of Lemma 1 has $\delta$ at the doubled box from the previous step. The arithmetic gives $\rho<19.5\,R_k^4\le27\,R_k^4=R_{k+1}$. The sign $\delta\ge0$ is input (A), not a consequence of the previous step.
 
 ## Labels
 
@@ -38,7 +39,8 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 | The character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive | **conjectured**: a paper argument (the substitution $\varphi=\pi-\theta$) |
 | (C1), (C2), (C3), and (C4) for every $k\ge0$ and every $\theta\le\frac12$, assuming $(\star)$ and (S) | **conjectured**: a paper argument in Section 4; the exponent comparisons for $k\le40$ and the corner $5\cdot49<256$ are **reproduced** |
 | (B) at $\kappa\le\frac1{200}$, (F) at $m=1$ with the actual $\rho$, and (W) at $m=0$ with $X<1$ | **conjectured**: a paper check in Section 5; the comparisons $e^{1/19}<2$, $\frac y2(1+y^2)<0.0025064<\frac1{300}$, $e^{(68/25)/200}<1.0137<\frac{102}{100}$, $\frac{1929}{950}<\frac{68}{25}$, and $4(1+e^{1/19})e^{1/19}<9$ are **reproduced** |
-| Theorems 2 and 3, Corollary 4, Proposition 5, and the induction on the grid | read in part, not checked |
+| Steps (i), (ii), and (iii) of Theorem 2, and the arithmetic $D=2.0502\,x^2$ through $\rho<19.5\,r^4\le27\,r^4$ | **conjectured**: a paper check in Section 6; the decimal comparisons are **reproduced** |
+| Theorem 3, Corollary 4, and Proposition 5 | read in part, not checked |
 | The seed; a mass gap; uniqueness of the Gibbs state | not addressed (open) |
 
 ## 1. The attempt, before the proof was read
@@ -385,6 +387,71 @@ The flux inequality in (W) is the intermediate line in the proof of Theorem 1 (c
 
 No use of (W) at $m\ge1$ appears in the induction or in Theorem 3. The part of Proposition 5 after the sentence that introduces (C4) was not used for this check.
 
+## 6. The induction on the grid
+
+The claim is $\rho(n_k,2n_k,a,b)\le R_k$ for $a,b\in I_k$. Here $I_{k+1}=I_k\cup\{4w_k,8w_k\}$, $N=n_{k+1}=2n_k$, and $R_0=\frac1{300}$. The sequence defined by $R_{k+1}=27R_k^4$ stays at most $\frac1{300}$: $27<300^3$, so $0<r\le\frac1{300}$ implies $27r^4<r$.
+
+The base $k=0$ is (C1) and the first half of display (2): $\rho\le\frac1{300}$ on $I_0^2$. No new width exists yet.
+
+Write $r=R_k$, $x=r^2$, $w=w_k$, and $D=\frac{201}{100}\cdot\frac{102}{100}\,r^4$. The product of the two fractions is $\frac{20502}{10000}=2.0502$, so $D=2.0502\,x^2$.
+
+### 6.1. Two old widths
+
+For $a,b\in I_k$, (C1) at the old plane gives $p_1(n_k,2n_k,a,b)\le\frac1{200}$. Display (2), which is (F) at $m=1$, and the induction hypothesis then give
+$$
+\rho(N,2N,a,b)\le\frac{102}{100}\,r^4.
+$$
+Since $r\le\frac1{300}$ and $102\le300^4$, this is at most $\frac1{100}$. Section 5 then gives $\delta\le D$ on $I_k^2$. The input of (F) is the old plane. Lemma 1 is not used.
+
+### 6.2. One new third side, and an old fourth side
+
+Let $b\in I_k$ and $x=(N,2N,w,b)$. (C2) gives $p_3(x)\le r^2$. The doubled box in direction $3$ is $(N,2N,2w,b)$. The pair $(2w,b)$ lies in $I_k^2$, so step 6.1 gives $\delta\le D$ there. Thus
+$$
+p_3(x)+\delta(D_3x)\le Q:=r^2+D.
+$$
+For $x\le\frac1{90000}$, $D\le x/40000$, because $82008\le90000$. Hence $Q\le1.000025\,x$, and $1.000025/90000<\frac19$.
+
+Lemma 1, applied with this $Q$, needs $\delta(x)\ge0$. The pair $(w,b)$ is old, so step 6.1 bounds $\delta(x)$ from above. The sign is input (A), $Z^v<Z$ on every box, and it is not produced by step 6.1. With that sign, both costs nonnegative, and (S$^v$), the lemma gives
+$$
+\delta(N,2N,4w,b)\le2\Big(D+\tfrac3{10}Q^2\Big),\qquad\delta(N,2N,8w,b)\le4\Big(D+\tfrac3{10}Q^2\Big).
+$$
+These are the second and third iterates: the third side runs $w\to2w\to4w\to8w$. Put $H=4\big(D+\frac3{10}Q^2\big)$. Then $H\ge D$, the old pairs remain under $H$, and $\delta\le H$ on $I_{k+1}\times I_k$.
+
+The same bound $Q\le1.000025\,x$ gives
+$$
+H\le\Big(\frac{4\cdot20502}{10000}+\frac65\Big(\frac{40001}{40000}\Big)^2\Big)x^2=\frac{75206880006}{8000000000}\,x^2.
+$$
+The coefficient is $9.40086$, and $H\le x/1000$ for every $x\le\frac1{90000}$.
+
+### 6.3. A new fourth side, including two new widths
+
+Let $a\in I_{k+1}$ and $x=(N,2N,a,w)$. (C3) gives $p_4(x)\le r^2$. The doubled box in direction $4$ is $(N,2N,a,2w)$. The pair $(a,2w)$ lies in $I_{k+1}\times I_k$, so step 6.2 gives $\delta\le H$ there, whether $a$ is old or new. Thus $p_4(x)+\delta(D_4x)\le Q':=r^2+H\le1.001\,x$, and $1.001/90000<\frac19$.
+
+The sign $\delta(x)\ge0$ is again (A). Lemma 1 then gives, for both $b\in\{4w,8w\}$,
+$$
+\delta(N,2N,a,b)\le4\Big(H+\tfrac3{10}Q'^2\Big)=16D+\tfrac{24}5Q^2+\tfrac65Q'^2=:E.
+$$
+The fourth side runs $w\to2w\to4w\to8w$, and the bound at the third iterate covers the second. Since $E=4\big(H+\frac3{10}Q'^2\big)\ge H$, the pairs already bounded in step 6.2 remain under $E$. Therefore $\delta\le E$ on $I_{k+1}^2$.
+
+The three pair types sit in this order. Two old widths are step 6.1. One new third side and one old fourth side are step 6.2. One old third side and one new fourth side are step 6.3 with $a\in I_k$. Two new widths are step 6.3 with $a\in\{4w,8w\}$; their input $(a,2w)$ is one new side and one old side, already obtained in step 6.2. No application reads a bound that the same application is producing.
+
+### 6.4. The arithmetic
+
+With $x\le\frac1{90000}$,
+$$
+16D=32.8032\,x^2\le32.81\,x^2,
+$$
+$$
+\tfrac{24}5Q^2\le4.81\,x^2,\qquad\tfrac65Q'^2\le1.21\,x^2,
+$$
+so $E\le(32.81+4.81+1.21)\,x^2=38.83\,x^2\le38.9\,r^4$. Since $\rho=\tanh(\delta/2)\le\delta/2$,
+$$
+\rho(N,2N,a,b)\le\tfrac12 E<19.5\,r^4\le27\,r^4.
+$$
+The last comparison is $19.5\le27$. The identity $27\cdot(\frac13)^4=\frac13$ is $27\cdot3=81$, so $27r^4=R_{k+1}$. Thus $\rho\le R_{k+1}$ on $I_{k+1}^2$.
+
+The inequalities are strict at $x=\frac1{90000}$ except the final comparison with $27$, which has room. The program checks each cross-multiplication. It does not recompute the decimal logarithms in the proofs of (C2) and (C3).
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -416,6 +483,15 @@ nice -n 19 build/inputs_bfw
 
 The transcript ends with `ALL CHECKS PASSED`. The strict upper bound for $\frac y2(1+y^2)$ truncates to $0.002506323400$. The strict upper bound for $e^{(68/25)/200}$ truncates to $1.013692900671$. The strict upper bound for $4(1+e^{1/19})e^{1/19}$ truncates to $8.660176734705$. The integer comparisons are the lines that begin `ok:`.
 
+- `ledger/evidence/YM-R118g/induction_arith.rs`, output `ledger/evidence/YM-R118g/induction_arith.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R118g/induction_arith.rs -o build/induction_arith
+nice -n 19 build/induction_arith
+```
+
+The transcript ends with `ALL CHECKS PASSED`. It checks $201\cdot102=20502$, $82008\le90000$, $40001/40000=1.000025$, both comparisons with $\frac19$, $102\le300^4$, the coefficient $\frac{75206880006}{8000000000}$ of $H$, $32.8032\le32.81$, $\frac{24}5(1.000025)^2\le4.81$, $\frac65(1.001)^2\le1.21$, $38.83\le38.9$, $19.45\le19.5\le27$, $27\cdot3=81$, and $27<300^3$.
+
 - `ledger/evidence/YM-R118g/lemma1_scan.rs`, output `ledger/evidence/YM-R118g/lemma1_scan.txt`.
 
 ```
@@ -429,7 +505,7 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 - Estimate (S) for a genuine spectrum was not re-proved. `doubling_cost_sharp` was not rebuilt. The positive half of Section 1.2 and the check in Section 2 both assume it.
 - The scan does not exhaust the trace class. Integer weights stop at $6$ and $3$, the two-point search is one curve, and only that curve is doubled sixteen times. A violation at the ninth doubling of some other spectrum, with $Q\le\frac19$, is not ruled out.
-- Items 3, 4, and 5 are Sections 3, 4, and 5 of this note. The manuscript proposition cited as C23 was not opened. The decimal logarithms in (C2) and (C3) of YM-R118 were not recomputed; the power-of-two bound replaces them. The coefficient $\frac{17}{25}$ was not re-derived as a sum over later scales. The bound $1+u_0\le e^{\kappa^{(0)}}$ and the Schatten step were not re-derived. Items 6 through 11 have not been started. The induction on the grid, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked. Sections 3 and 4 of YM-R118 were read. The arithmetic of the induction was not checked.
+- Items 3 through 6 are Sections 3 through 6 of this note. The manuscript proposition cited as C23 was not opened. The decimal logarithms in (C2) and (C3) of YM-R118 were not recomputed; the power-of-two bound replaces them. The coefficient $\frac{17}{25}$ was not re-derived as a sum over later scales. The bound $1+u_0\le e^{\kappa^{(0)}}$ and the Schatten step were not re-derived. Items 7 through 11 have not been started. Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked. Sections 3 and 4 of YM-R118 were read.
 - The seed is not decided. There is no verdict yet.
 
 ## Questions for a reviewer
@@ -440,4 +516,4 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 ## Self-review
 
-The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups. For the cost conditions, the replacement of $5$ by $8$ and of $9$ by $16$ was the step most likely to lose the inequality. The resulting exponent comparison still closes, the slack of each inductive step was expanded, and `cost_bounds.rs` checks the comparison for every $k\le40$. The phrase "19 binary orders" was not adopted as a proved margin. For the inputs, the step most likely to be wrong was the identification of $p_2^{(0)}(2n,2n)$ with the doubled vacuum cost $p_1^{(0)}(2n,2n)$. It uses the exchange symmetry stated as (S) in Section 3 of YM-R107b, which is a different statement from the sharp estimate. The one-step loss $\frac{1929}{950}\kappa$ was compared with $\frac{68}{25}\kappa$ before the exponential was used, and the value $3.57$ was not used to obtain $X<1$.
+The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups. For the cost conditions, the replacement of $5$ by $8$ and of $9$ by $16$ was the step most likely to lose the inequality. The resulting exponent comparison still closes, the slack of each inductive step was expanded, and `cost_bounds.rs` checks the comparison for every $k\le40$. The phrase "19 binary orders" was not adopted as a proved margin. For the inputs, the step most likely to be wrong was the identification of $p_2^{(0)}(2n,2n)$ with the doubled vacuum cost $p_1^{(0)}(2n,2n)$. It uses the exchange symmetry stated as (S) in Section 3 of YM-R107b, which is a different statement from the sharp estimate. The one-step loss $\frac{1929}{950}\kappa$ was compared with $\frac{68}{25}\kappa$ before the exponential was used, and the value $3.57$ was not used to obtain $X<1$. For the induction, the step most likely to read a bound before it exists is the pair of two new widths. Its input is the pair $(a,2w)$, which step 6.2 has already bounded, and $2w$ is old. The sign at the starting box was checked separately and is (A). The decimal ceilings $32.81$, $4.81$, $1.21$, and $38.9$ were compared with the unrounded products, and the gap $19.5<27$ was not treated as small.
