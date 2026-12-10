@@ -1,0 +1,229 @@
+geometry: rectangle (n, 2n), area 2 n^2; short side doubled to (2n, 2n), area 4 n^2
+y = exp(kappa) - 1. The comparison S <= y is Z_large <= A_0 * Z_small.
+vacuum cost <= kappa is b_0 * Z_small^2 >= A_0^2 * Z_large.
+ok: 2/19 + 29/(50*361) < 1/9
+ninth cleared: 329859 < 342950
+ok: (29/288)*(12/95) < 1/60
+loss cleared: 20880 < 27360
+ok: (17/20) - (5/6) = 1/60
+ok: (17/60)*(12/5) = 17/25
+ok: 3*(17/60) = 17/20
+ok: (12/5)*(1/19) = 12/95
+ok: 2*(18/19)^2 > (1/19)^2
+ok: 19 < 20
+ok: 2 - 17/475 = 933/475
+-- counter-model N=4, gamma = (1, 1, 2, 1), no twist positivity --
+ok: counter-model powers did not overflow
+ok: Z(2,4) = 259
+ok: Z(4,4) = 65539
+ok: 20 Z(2,4)^2 < 21 Z(4,4)
+counter-model 20*Z(2,4)^2=Some(1341620) 21*Z(4,4)=Some(1376319)
+ok: A_1 = A_3 on the counter-model
+ok: Z^(1)(2,4) = A_0 - A_2 < 0
+ok: rho_2(2,4) = 256 > 1
+ok: counter-model sector costs vanish
+counter-model A(2,4)=[1, 1, 256, 1] Z(2,4)=259 Z(4,4)=65539 rho_2=256 Z^(1)=-255
+-- positive family N=3, lambda = (5, 2, 2) --
+ok: N3 S <= y at n=1 (Z_large <= A_0 Z_small)
+N3 n=1 areas 2,4 A_small=[25, 4, 4] Z_small=33 Z_large=657 A0*Z_small=825
+ok: N3 vacuum cost <= kappa at n=1
+N3 vacuum reduced 1089 >= 657 (divisor 625)
+ok: N3 each sector doubles exactly at n=1
+ok: N3 twist Z^(1) = A_0 - A_1 > 0 at area 2
+ok: N3 S <= y at n=2 (Z_large <= A_0 Z_small)
+N3 n=2 areas 8,16 A_small=[390625, 256, 256] Z_small=391137 Z_large=152588021697 A0*Z_small=152787890625
+ok: N3 vacuum cost <= kappa at n=2
+N3 vacuum reduced 152988152769 >= 152588021697 (divisor 152587890625)
+ok: N3 each sector doubles exactly at n=2
+ok: N3 twist Z^(1) = A_0 - A_1 > 0 at area 8
+ok: N3 S <= y at n=3 (Z_large <= A_0 Z_small)
+N3 n=3 areas 18,36 A_small=[3814697265625, 262144, 262144] Z_small=3814697789913 Z_large=14551915228366989245594097 A0*Z_small=14551917228366851806640625
+ok: N3 vacuum cost <= kappa at n=3
+N3 vacuum reduced 14551919228367126684547569 >= 14551915228366989245594097 (divisor 14551915228366851806640625)
+ok: N3 each sector doubles exactly at n=3
+ok: N3 twist Z^(1) = A_0 - A_1 > 0 at area 18
+-- positive family N=4, gamma = (6, 3, 2, 3), not used to choose the constant --
+ok: N4pos S <= y at n=1 (Z_large <= A_0 Z_small)
+N4pos n=1 areas 2,4 A_small=[36, 9, 4, 9] Z_small=58 Z_large=1474 A0*Z_small=2088
+ok: N4pos vacuum cost <= kappa at n=1
+N4pos vacuum reduced 3364 >= 1474 (divisor 1296)
+ok: N4pos each sector doubles exactly at n=1
+ok: N4pos charge conjugation at area 2
+ok: N4pos twists positive at area 2
+N4pos area 2 Z^(1)=32 Z^(2)=22
+ok: N4pos S <= y at n=2 (Z_large <= A_0 Z_small)
+N4pos n=2 areas 8,16 A_small=[1679616, 6561, 256, 6561] Z_small=1692994 Z_large=2821196066434 A0*Z_small=2843579810304
+ok: N4pos vacuum cost <= kappa at n=2
+N4pos vacuum reduced 2866228684036 >= 2821196066434 (divisor 2821109907456)
+ok: N4pos each sector doubles exactly at n=2
+ok: N4pos charge conjugation at area 8
+ok: N4pos twists positive at area 8
+N4pos area 8 Z^(1)=1679360 Z^(2)=1666750
+-- anchor 1x1, hand count: one plaquette is identically 0 --
+ok: Z3 1x1 total = 45
+ok: Z3 1x1 row poly = (15, 15, 15)
+ok: Z3 1x1 twists = (45, 18, 18)
+Z3 1x1 total=45 row=[15, 15, 15] twist=[45, 18, 18]
+-- Z3 enumeration against the transfer matrix --
+ok: Z3 1x1 row sectors cover the total
+ok: Z3 1x1 charge conjugation H1 = H2
+ok: Z3 1x1 twist 0 equals the total
+ok: Z3 1x1 twisted weights are conjugate
+ok: Z3 1x1 transfer trace equals enumeration
+ok: Z3 1x1 twisted transfer equals enumeration
+ok: Z3 1x1 Fourier sectors are nonnegative integers
+ok: Z3 1x1 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 1x1 row-0 Polyakov is uniform
+Z3 1x1 total=45 row=[15, 15, 15] twist=[45, 18, 18] fourier=(27, 9, 9) expect=(27, 9, 9)
+ok: Z3 2x1 row sectors cover the total
+ok: Z3 2x1 charge conjugation H1 = H2
+ok: Z3 2x1 twist 0 equals the total
+ok: Z3 2x1 twisted weights are conjugate
+ok: Z3 2x1 transfer trace equals enumeration
+ok: Z3 2x1 twisted transfer equals enumeration
+ok: Z3 2x1 Fourier sectors are nonnegative integers
+ok: Z3 2x1 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 2x1 row-0 Polyakov is uniform
+Z3 2x1 total=891 row=[297, 297, 297] twist=[891, 648, 648] fourier=(729, 81, 81) expect=(729, 81, 81)
+ok: Z3 1x2 row sectors cover the total
+ok: Z3 1x2 charge conjugation H1 = H2
+ok: Z3 1x2 twist 0 equals the total
+ok: Z3 1x2 twisted weights are conjugate
+ok: Z3 1x2 transfer trace equals enumeration
+ok: Z3 1x2 twisted transfer equals enumeration
+ok: Z3 1x2 Fourier sectors are nonnegative integers
+ok: Z3 1x2 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 1x2 row-0 Polyakov is uniform
+Z3 1x2 total=891 row=[297, 297, 297] twist=[891, 648, 648] fourier=(729, 81, 81) expect=(729, 81, 81)
+ok: Z3 2x2 row sectors cover the total
+ok: Z3 2x2 charge conjugation H1 = H2
+ok: Z3 2x2 twist 0 equals the total
+ok: Z3 2x2 twisted weights are conjugate
+ok: Z3 2x2 transfer trace equals enumeration
+ok: Z3 2x2 twisted transfer equals enumeration
+ok: Z3 2x2 Fourier sectors are nonnegative integers
+ok: Z3 2x2 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 2x2 row-0 Polyakov is uniform
+Z3 2x2 total=544563 row=[181521, 181521, 181521] twist=[544563, 524880, 524880] fourier=(531441, 6561, 6561) expect=(531441, 6561, 6561)
+ok: Z3 3x1 row sectors cover the total
+ok: Z3 3x1 charge conjugation H1 = H2
+ok: Z3 3x1 twist 0 equals the total
+ok: Z3 3x1 twisted weights are conjugate
+ok: Z3 3x1 transfer trace equals enumeration
+ok: Z3 3x1 twisted transfer equals enumeration
+ok: Z3 3x1 Fourier sectors are nonnegative integers
+ok: Z3 3x1 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 3x1 row-0 Polyakov is uniform
+Z3 3x1 total=21141 row=[7047, 7047, 7047] twist=[21141, 18954, 18954] fourier=(19683, 729, 729) expect=(19683, 729, 729)
+ok: Z3 1x3 row sectors cover the total
+ok: Z3 1x3 charge conjugation H1 = H2
+ok: Z3 1x3 twist 0 equals the total
+ok: Z3 1x3 twisted weights are conjugate
+ok: Z3 1x3 transfer trace equals enumeration
+ok: Z3 1x3 twisted transfer equals enumeration
+ok: Z3 1x3 Fourier sectors are nonnegative integers
+ok: Z3 1x3 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 1x3 row-0 Polyakov is uniform
+Z3 1x3 total=21141 row=[7047, 7047, 7047] twist=[21141, 18954, 18954] fourier=(19683, 729, 729) expect=(19683, 729, 729)
+ok: Z3 3x2 row sectors cover the total
+ok: Z3 3x2 charge conjugation H1 = H2
+ok: Z3 3x2 twist 0 equals the total
+ok: Z3 3x2 twisted weights are conjugate
+ok: Z3 3x2 transfer trace equals enumeration
+ok: Z3 3x2 twisted transfer equals enumeration
+ok: Z3 3x2 Fourier sectors are nonnegative integers
+ok: Z3 3x2 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 3x2 row-0 Polyakov is uniform
+Z3 3x2 total=388483371 row=[129494457, 129494457, 129494457] twist=[388483371, 386889048, 386889048] fourier=(387420489, 531441, 531441) expect=(387420489, 531441, 531441)
+ok: Z3 2x3 row sectors cover the total
+ok: Z3 2x3 charge conjugation H1 = H2
+ok: Z3 2x3 twist 0 equals the total
+ok: Z3 2x3 twisted weights are conjugate
+ok: Z3 2x3 transfer trace equals enumeration
+ok: Z3 2x3 twisted transfer equals enumeration
+ok: Z3 2x3 Fourier sectors are nonnegative integers
+ok: Z3 2x3 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 2x3 row-0 Polyakov is uniform
+Z3 2x3 total=388483371 row=[129494457, 129494457, 129494457] twist=[388483371, 386889048, 386889048] fourier=(387420489, 531441, 531441) expect=(387420489, 531441, 531441)
+ok: Z3 4x1 row sectors cover the total
+ok: Z3 4x1 charge conjugation H1 = H2
+ok: Z3 4x1 twist 0 equals the total
+ok: Z3 4x1 twisted weights are conjugate
+ok: Z3 4x1 transfer trace equals enumeration
+ok: Z3 4x1 twisted transfer equals enumeration
+ok: Z3 4x1 Fourier sectors are nonnegative integers
+ok: Z3 4x1 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 4x1 row-0 Polyakov is uniform
+Z3 4x1 total=544563 row=[181521, 181521, 181521] twist=[544563, 524880, 524880] fourier=(531441, 6561, 6561) expect=(531441, 6561, 6561)
+ok: Z3 1x4 row sectors cover the total
+ok: Z3 1x4 charge conjugation H1 = H2
+ok: Z3 1x4 twist 0 equals the total
+ok: Z3 1x4 twisted weights are conjugate
+ok: Z3 1x4 transfer trace equals enumeration
+ok: Z3 1x4 twisted transfer equals enumeration
+ok: Z3 1x4 Fourier sectors are nonnegative integers
+ok: Z3 1x4 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 1x4 row-0 Polyakov is uniform
+Z3 1x4 total=544563 row=[181521, 181521, 181521] twist=[544563, 524880, 524880] fourier=(531441, 6561, 6561) expect=(531441, 6561, 6561)
+ok: Z3 4x2 row sectors cover the total
+ok: Z3 4x2 charge conjugation H1 = H2
+ok: Z3 4x2 twist 0 equals the total
+ok: Z3 4x2 twisted weights are conjugate
+ok: Z3 4x2 transfer trace equals enumeration
+ok: Z3 4x2 twisted transfer equals enumeration
+ok: Z3 4x2 Fourier sectors are nonnegative integers
+ok: Z3 4x2 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 4x2 row-0 Polyakov is uniform
+Z3 4x2 total=282515629923 row=[94171876641, 94171876641, 94171876641] twist=[282515629923, 282386489760, 282386489760] fourier=(282429536481, 43046721, 43046721) expect=(282429536481, 43046721, 43046721)
+ok: Z3 2x4 row sectors cover the total
+ok: Z3 2x4 charge conjugation H1 = H2
+ok: Z3 2x4 twist 0 equals the total
+ok: Z3 2x4 twisted weights are conjugate
+ok: Z3 2x4 transfer trace equals enumeration
+ok: Z3 2x4 twisted transfer equals enumeration
+ok: Z3 2x4 Fourier sectors are nonnegative integers
+ok: Z3 2x4 Fourier sectors equal (27, 9, 9)^area
+ok: Z3 2x4 row-0 Polyakov is uniform
+Z3 2x4 total=282515629923 row=[94171876641, 94171876641, 94171876641] twist=[282515629923, 282386489760, 282386489760] fourier=(282429536481, 43046721, 43046721) expect=(282429536481, 43046721, 43046721)
+-- doubling pairs: trace square, then the rectangle bound when A_e <= A_0 --
+ok: Z3 row-poly is not a trace square 1x1 -> 2x1 along x
+ok: Z3 Fourier trace square 1x1 -> 2x1 along x
+ok: Z3 Fourier S <= y on 1x1 -> 2x1 along x
+pair x 1x1 -> 2x1 A0 27 -> 729 A1 9 -> 81 Z 45 -> 891 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 1x2 -> 2x2 along x
+ok: Z3 Fourier trace square 1x2 -> 2x2 along x
+ok: Z3 Fourier S <= y on 1x2 -> 2x2 along x
+pair x 1x2 -> 2x2 A0 729 -> 531441 A1 81 -> 6561 Z 891 -> 544563 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 2x1 -> 4x1 along x
+ok: Z3 Fourier trace square 2x1 -> 4x1 along x
+ok: Z3 Fourier S <= y on 2x1 -> 4x1 along x
+pair x 2x1 -> 4x1 A0 729 -> 531441 A1 81 -> 6561 Z 891 -> 544563 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 2x2 -> 4x2 along x
+ok: Z3 Fourier trace square 2x2 -> 4x2 along x
+ok: Z3 Fourier S <= y on 2x2 -> 4x2 along x
+pair x 2x2 -> 4x2 A0 531441 -> 282429536481 A1 6561 -> 43046721 Z 544563 -> 282515629923 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 1x1 -> 1x2 along y
+ok: Z3 Fourier trace square 1x1 -> 1x2 along y
+ok: Z3 Fourier S <= y on 1x1 -> 1x2 along y
+pair y 1x1 -> 1x2 A0 27 -> 729 A1 9 -> 81 Z 45 -> 891 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 2x1 -> 2x2 along y
+ok: Z3 Fourier trace square 2x1 -> 2x2 along y
+ok: Z3 Fourier S <= y on 2x1 -> 2x2 along y
+pair y 2x1 -> 2x2 A0 729 -> 531441 A1 81 -> 6561 Z 891 -> 544563 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 1x2 -> 1x4 along y
+ok: Z3 Fourier trace square 1x2 -> 1x4 along y
+ok: Z3 Fourier S <= y on 1x2 -> 1x4 along y
+pair y 1x2 -> 1x4 A0 729 -> 531441 A1 81 -> 6561 Z 891 -> 544563 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 2x2 -> 2x4 along y
+ok: Z3 Fourier trace square 2x2 -> 2x4 along y
+ok: Z3 Fourier S <= y on 2x2 -> 2x4 along y
+pair y 2x2 -> 2x4 A0 531441 -> 282429536481 A1 6561 -> 43046721 Z 544563 -> 282515629923 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 3x1 -> 3x2 along y
+ok: Z3 Fourier trace square 3x1 -> 3x2 along y
+ok: Z3 Fourier S <= y on 3x1 -> 3x2 along y
+pair y 3x1 -> 3x2 A0 19683 -> 387420489 A1 729 -> 531441 Z 21141 -> 388483371 row_square=false fourier_square=true
+ok: Z3 row-poly is not a trace square 1x3 -> 2x3 along x
+ok: Z3 Fourier trace square 1x3 -> 2x3 along x
+ok: Z3 Fourier S <= y on 1x3 -> 2x3 along x
+pair x 1x3 -> 2x3 A0 19683 -> 387420489 A1 729 -> 531441 Z 21141 -> 388483371 row_square=false fourier_square=true
+ALL CHECKS PASSED
