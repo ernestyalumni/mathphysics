@@ -1,0 +1,43 @@
+ok 3*4 = 12
+ok 12*2 = 24
+ok 3*2 = 6
+ok 6*2 = 12
+ok 64^2 = 4096
+ok 80*24 < 64^2
+ok 8^4 = 4096
+ok 80*12 < 8^4
+ok 16*256 = 4096
+ok 128^2 = 16384
+ok 4096*4 = 16384
+ok 16*4 = 64
+ok 16^4 = 65536
+ok 12/4 = 3
+ok 64+24+3 = 91
+ok 80*91 < 16384
+ok lock: pure volume comparison Equal
+ok lock: pure sum breaks 3/2
+ok lock: pure sum seed cost above log 2
+ok lock: asymmetric trace breaks 3/2
+ok lock: asymmetric trace meets 80 Z^2 < 81 Z
+ok lock: ordinary gas a=2 meets ell/L exactly
+ok lock: ordinary gas a=4096 meets ell/L exactly
+ok pair gas a=64 is strict on (2,2,2,2) to 3
+ok pair gas a=64 is strict on (2,2,2,2) to 4
+ok pair gas a=64 is strict on (2,4,2,4) to 3
+ok pair gas a=2 is strict on (4,8,2,8) to 3
+ok pair gas a=64 meets 80 Z^2 < 81 Z
+ok triple gas a=8 is strict on (2,2,2,2) to 3
+ok triple gas a=8 is strict on (2,2,2,2) to 4
+ok triple gas a=8 is strict on (2,4,2,4) to 3
+ok triple gas a=2 is strict on (4,8,2,8) to 3
+ok triple gas a=8 meets 80 Z^2 < 81 Z
+ok product of the three gases is strict on (2,2,2,2) to 3
+ok product of the three gases is strict on (2,2,2,2) to 4
+ok product of the three gases is strict on (2,4,2,4) to 3
+ok product of the three gases meets 80 Z^2 < 81 Z
+ok sum of four gas factors, a=2, has seed cost above log 2
+ok sum of four gas factors, a=64, has seed cost above log 2
+ok no scanned mixture meets the 81 screen and breaks the factor
+ok no scanned mixture has seed cost at most log 2 and breaks the factor
+scanned 312 mixtures, hits 0, borders 0
+ALL CHECKS PASSED
