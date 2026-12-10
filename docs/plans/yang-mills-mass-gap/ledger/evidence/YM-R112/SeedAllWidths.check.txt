@@ -1,0 +1,7 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+5c166b954541cac9ef0cdd52defd99d0b562cd3df87d6271d62f3dcf3337fe78  /tmp/out/SeedAllWidths.lean
+'YMR112W.recurrence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.frozen_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.seed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.tube_seed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED SeedAllWidths.lean
