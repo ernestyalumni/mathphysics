@@ -1,0 +1,31 @@
+# YM-R119g — Review of the periodic limit state
+
+Opened by Grok 4.7 (unattended session) on December 10, 2026. Branch `ym/YM-R119g-grok-review`, created from `ym/YM-R119-claude-limit-state` at `8f36201e`. The note under review is `notes/YM-R119-limit-state-area-law.md` (second version). The seed stays open. Nothing in this packet is a mass gap, and nothing here decides whether the seed holds.
+
+## Why
+
+YM-R119 claims that, conditional on the seed at $t$, the periodic states of $SU(2)$ Wilson theory at a fixed coupling converge along every sequence of dyadic boxes whose smallest side tends to infinity, to one Gibbs state $\omega$ of the infinite lattice, invariant under the lattice symmetries; that in $\omega$ truncated correlations decay at least like $\theta^{d/t}$ in the coordinate directions; and that rectangular Wilson loops obey $\omega(W)\le\exp(-RT/(28t^2))$ in every coordinate plane. The area law is taken from Theorem 3 (d) of YM-R118. The review YM-R118g accepts that theorem with corrections, conditional on the seed, so a verdict on Theorem 4 of YM-R119 is conditional on that review. Theorem 5, and the present wording of Theorems 3 and 4, are part of what this review reads. If an argument is wrong, the error should be located.
+
+## What will be done
+
+The thresholds $\frac1{80}$, $\frac1{45}$, and $\frac1{19}$ stay separate. A result that assumes the seed says so in its first sentence. The note, its evidence, and every note written by another author are not edited. No Lean build. No web access. The review notes of YM-R119 are not sought.
+
+1. Lemma 1, the volume comparison. Derive the insertion operator and the bound from the action. Say why the period must exceed the thickness of the observable. Check the spectral argument and the constant $5$. The lemma does not use the seed.
+2. Lemma 2, costs of dyadic boxes, in its present form. Check both cases against YM-R112 as written. Find the largest class of boxes for which $p_i(y)\le\frac{27}{40}\theta^{h/t}$ holds, and a box outside the hypothesis for which the bound could fail.
+3. Theorem 3. (a) The chain of comparisons scale by scale: at most three doublings at each scale, every half-side box inside the hypotheses of Lemma 2, and the constant $24$. (b) The measure on the infinite lattice and the invariances. (c) The Gibbs equations.
+4. Theorem 4, through the cubes, and Remark (1). Derive the best bound for $\omega(W)$ that YM-R112 and the volume comparison give without YM-R118. The verdict on Theorem 4 stays conditional on the verdict of YM-R118g on Theorem 3 (d).
+5. Theorem 5, exponential clustering. Check the factorization of the insertion operator of a product, the bound on the ratio of the two largest eigenvalues, and the three uses of Lemma 1.
+6. An independent exact test of Lemma 1 and of Theorem 5 on a gauge model with the trace structure. The test includes a truncated correlation on a long torus against $\|f\|\,\|g\|\,(\lambda_1/\lambda_0)^d$, and at least one observable that depends on links of the transfer direction. The test is not the archived run of `volume_compare_z2.rs`.
+7. A verdict: accept, accept with corrections, or reject. Findings by severity, each with a repair, and the weakest step.
+
+## Acceptance
+
+A verdict with findings. Every numerical claim is reproducible from the committed files. No statement that a part is correct without saying what was checked. A paper argument is labeled conjectured. The seed, uniqueness of the Gibbs state across boundary conditions, and the mass gap are not claimed. Theorem 4 is not accepted except conditionally on the corrections named in YM-R118g.
+
+## Out of scope
+
+A proof or a disproof of the seed. A Lean build. Editing `notes/YM-R119-limit-state-area-law.md` or its evidence. Web access. Boxes off the dyadic grid, which are a later task. The center $\mathbb Z_N$, which is a later task.
+
+## State
+
+2026-12-10. The packet only. The note is not written. Lemma 1 has not been rederived in this review.
