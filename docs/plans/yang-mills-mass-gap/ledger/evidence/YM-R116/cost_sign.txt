@@ -1,0 +1,5 @@
+negative witness cross-multiplication: 8 > 3 is true
+ok: Delta < 0 for Z = 1 + 2*(1/2)^s at s = 1
+positive witness: 808000000 > 32000000 is true
+ok: Delta > 0 for weights (200, 2) against (200, 0)
+ALL CHECKS PASSED
