@@ -1,10 +1,10 @@
 # YM-R119g. Review of the periodic limit state
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R119g.md](../tasks/YM-R119g.md). Status: an unreviewed draft. This note reviews [YM-R119](YM-R119-limit-state-area-law.md) (second version). Section 1 is the check of Lemma 1. Section 2 is the check of Lemma 2. Section 3 is the check of Theorem 3. Section 4 is the check of Theorem 4 and of Remark (1). Items 5 through 7 of the packet are not in this draft. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R119g.md](../tasks/YM-R119g.md). Status: an unreviewed draft. This note reviews [YM-R119](YM-R119-limit-state-area-law.md) (second version). Section 1 is the check of Lemma 1. Section 2 is the check of Lemma 2. Section 3 is the check of Theorem 3. Section 4 is the check of Theorem 4 and of Remark (1). Section 5 is the check of Theorem 5. Items 6 and 7 of the packet are not in this draft. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
 
 ## Result
 
-Items 1 to 3 check Lemma 1. That lemma does not use the seed, and these items are not a convergence theorem. Items 4 to 6 check Lemma 2 and are conditional on the seed where they say so. Items 7 to 9 check Theorem 3 and are conditional on the seed. Items 10 and 11 check Theorem 4 and Remark (1). Item 10 is conditional on the seed and on the corrections of YM-R118g. Item 11 is conditional on the seed and does not use YM-R118.
+Items 1 to 3 check Lemma 1. That lemma does not use the seed, and these items are not a convergence theorem. Items 4 to 6 check Lemma 2 and are conditional on the seed where they say so. Items 7 to 9 check Theorem 3 and are conditional on the seed. Items 10 and 11 check Theorem 4 and Remark (1). Item 10 is conditional on the seed and on the corrections of YM-R118g. Item 11 is conditional on the seed and does not use YM-R118. Item 12 checks Theorem 5 and is conditional on the seed.
 
 1. **The spectral bound, given the trace formula and the kernel bound.** Assume $\ell$ is even, $h=\ell/2$, $p=2\log Z(h)-\log Z(\ell)\le\frac15$, and the support of $f$ has thickness $s\le h$. Assume $Z(\ell)\langle f\rangle_\ell=\operatorname{Tr}(\mathsf T^{\ell-s}\mathsf K_f)$ for every period strictly larger than $s$, the normalization $\mathsf K_1=\mathsf T^s$, the bound $|\langle\psi,\mathsf K_f\varphi\rangle|\le\|f\|\,\lambda_0^s\,\|\psi\|\,\|\varphi\|$, and that $\mathsf T$ is self-adjoint, positive semidefinite, and trace class. Then $\lambda_0$ is simple and
 $$
@@ -21,6 +21,7 @@ The comparison $\frac{4p}{1-p}\le 5p$ is an equality at $p=\frac15$ and fails fo
 9. **The Gibbs equations, conditional on the seed.** On a cube that contains the finite set $D$, the supports of $f$ and $g$, and every plaquette that meets $D$, without periodic identification, the identity $\langle gf\rangle=\langle g\,\gamma_Df\rangle$ is the finite-volume Dobrushin–Lanford–Ruelle equation. A plaquette extends the set by at most one step, so such a cube exists. The identity was not rewritten from the Wilson weight. The function $\gamma_Df$ is bounded and local, and Theorem 3 (a) passes the identity to $\omega$ once the side is at least $32t$ and at least twice the enlarged extent. The size condition is the phrase "without identifications". No displayed inequality gives the side.
 10. **Theorem 4 through the cubes, conditional on the seed and on the corrections of YM-R118g.** Assume Theorem 3 (d) of YM-R118 as accepted with those corrections. For each rectangular loop the proof chooses $k\ge1$ with $2^{k+3}t\ge\max(R,T)$, hence $L=2^{k+4}t\ge32t$ and both sides of the loop are at most $L/2$. The cube bound of YM-R118 and Theorem 3 (a) give $\omega(W)\le9^{T/L}\exp(-RT/(28t^2))+24\,\theta^{L/(2t)}$. Both the prefactor and the second term tend to the limit that the theorem states. The constant $\frac1{28}$ is not re-derived here.
 11. **The bound without YM-R118, conditional on the seed.** Let $u=\log(1/\theta)$ and $X=RT/t^2$. For every $\eta<u^2/32$ and every sufficiently large $X$, $\omega(W)\le\exp(-\eta X/\log X)$. The constant $\frac{32}$ is $16\times2$: the $16$ of Corollary 4 (c) of YM-R112, and the $2$ in $\log(\Lambda^2)$. Remark (1) of YM-R119 names every $\eta<u^2/18$. The factor $18$ is $16\times\frac98$. At $X=2^{32}$ and $\theta=\frac12$, no cube meets both that coefficient and an additive error as small as the target. The bound is what these estimates give. It is not a claim that the estimates of YM-R112 cannot give more, and it is not the area law of Theorem 4.
+12. **Theorem 5, conditional on the seed.** On the cube $C(\ell)$ with $\ell\ge4t$ and $\ell\ge2(s_1+d+s_2)$, the cost is the cube case of $(\star)$, so $p\le\theta^{h/t}/40$ with $h=\ell/2$. The powers in $\overline{fg}-\bar f\bar g$ match $K_{fg}=K_f\mathsf T^d K_g$ and $K_1=\mathsf T^s$. The kernel was not rewritten. Self-adjointness gives $\|\mathsf T^d(1-\mathsf P_0)\|=\lambda_1^d$, and $p\le\frac1{40}$ makes $\lambda_0$ simple. Then $(\lambda_1/\lambda_0)^h\le p/(1-p)\le\theta^{h/t}$, so $\lambda_1/\lambda_0\le\theta^{1/t}$. The three uses of Lemma 1 are the comparisons of $fg$, $f$, and $g$ with their vacuum matrix elements, and the triangle inequality produces the factor $3$. At $p\le\frac1{40}$ one has $20(1-p)\ge\frac{39}{2}>19$, so $\eta\le\theta^{\ell/(2t)}/19$. The threshold $\frac1{19}$ does not close that comparison. The error $\eta$ vanishes as $\ell\to\infty$, and Theorem 3 (a) passes the bound to $\omega$.
 
 ## Labels
 
@@ -43,6 +44,8 @@ The comparison $\frac{4p}{1-p}\le 5p$ is an equality at $p=\frac15$ and fails fo
 | Theorem 4, the passage from the cubes to $\omega$ | **conjectured**: the paper check in Section 4.1. The constant $\frac1{28}$ and the factor $9^{T/L}$ are inputs from YM-R118, as accepted with corrections in YM-R118g. The powers of two are **reproduced** by `theorem4_balance.rs` |
 | $\omega(W)\le\exp(-\eta X/\log X)$ for every $\eta<u^2/32$ and all large $X$ | **conjectured**: the paper argument in Section 4.2, from Corollary 4 (c) of YM-R112 and Theorem 3 (a). The identities $16\times2=32$ and $16\times\frac98=18$, and the miss at $X=2^{32}$, are **reproduced** |
 | The constant $u^2/18$ of Remark (1), as an upper bound that absorbs the additive error | not obtained. At $X=2^{32}$ and $\theta=\frac12$ the two constraints on the cube are incompatible |
+| Theorem 5, the clustering bound | **conjectured**: the paper check in Section 5. The comparisons $20\times39>19\times40$ and $20\times18<19\times19$ are **reproduced** by `theorem5_const.rs` |
+| The factorization $K_{fg}=K_f\mathsf T^d K_g$ | **conjectured**: the powers match $K_1=\mathsf T^s$. The kernel was not rewritten |
 | The seed for the Wilson theory; uniqueness across boundary conditions; a mass gap | not addressed (open) |
 
 ## 1. Lemma 1, the volume comparison
@@ -241,6 +244,34 @@ For every fixed $\eta<u^2/32$ the inequality closes for large $X$. Choose $\eta'
 
 The same insertion with the linear area of YM-R118 removes the logarithm, which is Theorem 4. Nothing here shows that a different use of YM-R112 could not do better. The remark's sentence to that effect is correct, and its constant is not.
 
+## 5. Theorem 5, exponential clustering
+
+Conditional on the seed at $t$, with $\theta=40\kappa_0\le\frac12$. The theorem does not claim a mass gap. No step below is true for $SU(2)$ and false for compact $U(1)$. The thresholds $\frac1{45}$ and $\frac1{19}$ are not used. The integer $19$ that appears in the vanishing error is a different number from the threshold $\frac1{19}$.
+
+Let $f$ and $g$ be local, with the support of $f$ between two slices of direction $i$ at distance $s_1$, the support of $g$ at distance $s_2$, and with $d\ge1$ steps of that direction between the last slice of $f$ and the first slice of $g$. On the cube $C(\ell)$, with $\ell$ a dyadic multiple of $t$, $\ell\ge2(s_1+d+s_2)$ and $\ell\ge4t$, the side $h=\ell/2$ is at least $2t$. The cost in direction $i$ is $p=\kappa(h)$. The box is $(h,2h,2h,2h)$, so both factors in $(\star)$ are $1$, and $p\le\theta^{h/t}/40\le\frac1{40}$. This is inside `seed_all_widths`. In particular $p\le\frac15$, so Lemma 1 applies and $\lambda_0$ is simple.
+
+Section 1 gives $K_1=\mathsf T^s$. Split the constant observable on the block of length $S=s_1+d+s_2$ as $\mathsf T^S=\mathsf T^{s_1}\mathsf T^d\mathsf T^{s_2}$. Replacing the first block by the insertion of $f$ and the last by the insertion of $g$ is the formula $K_{fg}=K_f\mathsf T^d K_g$ written in the proof. The denominator in $\overline{fg}$ is $\lambda_0^S$. The vacuum piece of $\mathsf T^d$ contributes $\lambda_0^d$, and the two insertions contribute the powers $s_1$ and $s_2$. Those three powers add to $S$, so the vacuum piece is exactly $\bar f\bar g$. A shift of the gap by one step would leave a factor $\lambda_0^{\pm1}$ in that piece. The powers are consistent with the formula. The kernel of the Wilson transfer operator was not rewritten, so this is not a derivation of the factorization from the action.
+
+The cross term uses $\mathsf T^d=\lambda_0^d\mathsf P_0+\mathsf T^d(1-\mathsf P_0)$ and $\|\mathsf T^d(1-\mathsf P_0)\|=\lambda_1^d$. The second identity is the spectral theorem for a self-adjoint operator, which Section 1 took from the proof of Lemma 1 in YM-R107 and which the Result of YM-R119 does not name. With the bounds $\|K_f\|\le\|f\|\lambda_0^{s_1}$ and $\|K_g\|\le\|g\|\lambda_0^{s_2}$ from Section 1,
+$$\big|\overline{fg}-\bar f\bar g\big|\le\|f\|\,\|g\|\Big(\frac{\lambda_1}{\lambda_0}\Big)^d.$$
+From the proof of Lemma 1, $(\lambda_1/\lambda_0)^h\le\epsilon(h)\le p/(1-p)$. The cube bound $p\le\theta^{h/t}/40$ gives $p/(1-p)\le\theta^{h/t}/(40(1-p))$. At $p\le\frac1{40}$ one has $40(1-p)\ge39\ge1$, so $p/(1-p)\le\theta^{h/t}$ and $\lambda_1/\lambda_0\le\theta^{1/t}$. Therefore the cross term is at most $\|f\|\,\|g\|\,\theta^{d/t}$.
+
+Lemma 1, in the form $|\langle f\rangle_\ell-\bar f|\le\eta\|f\|$ with $\eta=2p/(1-p)$, is applied to $fg$, to $f$, and to $g$. Each has thickness at most $h$, because $S\le\ell/2$. The norm of $fg$ is at most $\|f\|\,\|g\|$, and $|\langle f\rangle|\le\|f\|$, $|\bar f|\le\|f\|$. The triangle inequality is
+\begin{align*}
+\big|\langle fg\rangle-\langle f\rangle\langle g\rangle\big|
+&\le\big|\langle fg\rangle-\overline{fg}\big|
++\big|\overline{fg}-\bar f\bar g\big|
++\big|\bar f\bar g-\langle f\rangle\langle g\rangle\big|\\
+&\le\eta\|f\|\,\|g\|
++\|f\|\,\|g\|\,\theta^{d/t}
++2\eta\|f\|\,\|g\|.
+\end{align*}
+The coefficient of $\eta$ is $3$. The written proof names the three observables and the factor $3$ in one sentence. The split $1+2$ is the step it does not display.
+
+It remains to let $\eta$ vanish. Since $p\le\theta^{h/t}/40$,
+$$\eta=\frac{2p}{1-p}\le\frac{\theta^{h/t}}{20(1-p)}.$$
+At the worst cost $p=\frac1{40}$, the denominator is $20\times\frac{39}{40}=\frac{39}{2}>19$, so $\eta\le\theta^{\ell/(2t)}/19$. The same comparison at $p=\frac1{19}$ is $20\times\frac{18}{19}=\frac{360}{19}<19$, since $360<361$. The threshold $\frac1{19}$ does not close the factor $19$. As $\ell\to\infty$ along dyadic cubes, $\eta\to0$. For every large cube, Theorem 3 (a) identifies the three expectations with $\omega(fg)$, $\omega(f)$, and $\omega(g)$. The finite-cube inequality itself uses only Lemma 1 and the cube cost, so it holds for $4t\le\ell<32t$ as well. The identification with $\omega$ uses the hypothesis $m\ge32t$ of Theorem 3 (a).
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -281,9 +312,18 @@ nice -n 19 build/theorem4_balance
 
 The transcript ends with `ALL CHECKS PASSED`. It records the cube powers for $k=1,\ldots,20$, the identities $32=16\times2$ and $18\times8=16\times9$, the miss $\lambda\ge14913080$ against $\lambda^2\le2^{37}$ at $X=2^{32}$, and the meeting of the two exponents at $2^{22}u$ for $\lambda=2^{23}$.
 
+- `ledger/evidence/YM-R119g/theorem5_const.rs`, output `ledger/evidence/YM-R119g/theorem5_const.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R119g/theorem5_const.rs -o build/theorem5_const
+nice -n 19 build/theorem5_const
+```
+
+The transcript ends with `ALL CHECKS PASSED`. It records $40\times39\ge40$, the comparison $780>760$, and the failure $360<361$ at $p=\frac1{19}$.
+
 ## Not done, not checked
 
-- Theorem 5 and the independent exact test on a gauge model are not in this draft. The verdict is not given.
+- The independent exact test on a gauge model is not in this draft. The verdict is not given. The factorization in Section 5 was not derived from the Wilson kernel.
 - The extension theorem was not proved. The reflection step and the Wilson weight in the Gibbs identity were not re-derived. The constant $24$ was not tested on an expectation.
 - Claim C23 and Mercer's theorem were not re-proved. The Wilson operator was not shown to lie outside the finite transfer-matrix class in which the identity at $\ell=s$ holds.
 - The constant $5$ was not tested on an expectation. The chain loses the denominator $1+\epsilon(k)$ and uses $p/(1-p)$ rather than $e^p-1$, so equality at $p=\frac15$ is equality of the last comparison, not saturation by an observable.
@@ -310,3 +350,5 @@ For Lemma 2 the step most likely to be an off-by-one was the factor on a single 
 For Theorem 3 the step most likely to break the constant was the count of doublings. Four doublings at a scale would replace $23.625$ by $27$, and $\frac{27}{1-v}$ is not at most $24$. The side of length $m$ fails $x_i\ge2r$ whenever $r\ge m$, and the census attains $3$ and not $4$. The next most likely error was a side strictly between $r$ and $2r$: that length is not dyadic, so it is not a step of this chain, and it cannot push a halved box past $4h$ inside one scale. The comparison $\frac{23.625}{1-v}\le24$ was checked at $v=2^{-16}$, which is the largest value the hypothesis $m\ge32t$ and $\theta\le\frac12$ allows. The geometric majorant is larger than the dyadic sum, so it is the harder of the two upper bounds; once it sits under $24$, the sum does too. The gate $\frac{27}{40}\cdot2^{-16}\le\frac15$ is not close. No step of the chain distinguishes $SU(2)$ from $U(1)$. The extension theorem was not proved, and the reflection step was not re-derived. Neither omission reverses the count or the constant.
 
 For Theorem 4 the step most likely to keep a prefactor was the limit $9^{T/L}\to1$. The loop is fixed before $k$ grows, so $T$ stays put while $L$ does not. The second term is a power of $\theta\le\frac12$ whose exponent is $2^{k+3}$. The constant $\frac1{28}$ was not recomputed; it is the input checked in YM-R118g. For Remark (1) the step most likely to be an off-by-two was the passage from $\log(\lambda^2)$ to the constant $32$. Dropping that $2$ produces a constant of the shape $u^2/16$, and the further factor $\frac98$ produces the $18$ named in the remark. At $X=2^{32}$ the program finds no $\lambda$ that meets both the coefficient constraint for $18$ and the additive error. Replacing the error $\theta^{\lambda/2}$ by $\theta^{\lambda}$ would change the balance, and no such comparison was found in Lemma 1. No step distinguishes $SU(2)$ from $U(1)$.
+
+For Theorem 5 the step most likely to drop a factor was the passage from three vacuum comparisons to the coefficient $3$. The comparison of $fg$ contributes one $\eta$, and the product $\langle f\rangle\langle g\rangle$ contributes two, because each mean may be replaced by its vacuum matrix element. The next most likely error was to read the integer $19$ in $\eta\le\theta^{\ell/(2t)}/19$ as the threshold $\frac1{19}$. At $p=\frac1{40}$ the denominator $20(1-p)$ equals $\frac{39}{2}$, which clears $19$. At $p=\frac1{19}$ the same denominator is $\frac{360}{19}$, which does not. The powers in the vacuum piece were checked against $S=s_1+d+s_2$. A gap of $d\pm1$ would leave $\lambda_0^{\pm1}$. The kernel was not rewritten. No step distinguishes $SU(2)$ from $U(1)$.

@@ -1,0 +1,4 @@
+forty_times_one_minus_p_at_least_one=true
+twenty_times_complement=780 nineteen_times_forty=760 strict_over_19=true
+at_one_nineteenth_num=360 den=361 nineteen_fails=true
+ALL CHECKS PASSED
