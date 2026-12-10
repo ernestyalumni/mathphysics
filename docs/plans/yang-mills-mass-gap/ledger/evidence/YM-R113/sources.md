@@ -165,17 +165,49 @@ Quotation, abstract: "if constraints are inserted which prevent this spreading o
 
 Claim supported: the abstract says that preventing the spreading of $Z(N)$ magnetic flux implies nonconfining behavior, and that a proof of confinement from the energetics of thick flux tubes is still lacking. This is not S5 and not S7.
 
+### Kovács–Tomboulis, hep-lat/0002004, trace convention, re-read
+
+Address: `https://ar5iv.labs.arxiv.org/html/hep-lat/0002004`
+
+Quotation, in the paragraph that defines the action: "The trace "tr" is defined to include a $1/N$ normalization."
+
+Claim supported: equation (4) bounds that normalized trace. For $SU(2)$ the normalized trace of the identity is $1$. Re-read on 2026-12-10 for the prefactor comparison. The page is the one already recorded above.
+
+### Kanazawa, arXiv:0808.3442v3, HTML
+
+Address: `https://arxiv.org/html/0808.3442v3`
+
+Author line seen: Takuya Kanazawa.
+
+Quotation, §2.1: "Let us recapitulate the TY inequality for $SU(2)$."
+
+Quotation, abstract: "a system in a box that is sufficiently insensitive to boundary conditions has a non-zero mass gap."
+
+Quotation, §2.2: "state without explicit construction that their result is extendable to any other gauge group with nontrivial center."
+
+Claim supported: Theorem 1, equation (4), is printed as $\langle W(C)\rangle\le 2\bigl\{\frac12\bigl(1-Z_\Lambda^{(-)}/Z_\Lambda\bigr)\bigr\}^{A_C/(L_\mu L_\nu)}$, with $W(C)=\frac12\mathrm{Tr}\prod_{b\in C}U_b$. The sentence that introduces it cites references [1] and [22]. Bibliography line [1] is E. T. Tomboulis, L. G. Yaffe, Commun. Math. Phys. 100 (1985) 313. Bibliography line [22] is T. Kovács and E. T. Tomboulis, Phys. Rev. D65 (2002) 074501, arXiv:hep-lat/0108017. Theorem 4, equation (46), is the analogous bound for a $U(1)$ charge. This page is not the 1985 text. The abstract's mass-gap sentence describes these inequalities. It is not the thermal purity. The §2.2 quotation is Kanazawa's claim about the unread 1985 paper.
+
+### Kovács–Tomboulis, hep-lat/0108017, HTML
+
+Address: `https://ar5iv.labs.arxiv.org/html/hep-lat/0108017`
+
+Author lines seen: Tamás G. Kovács and E. T. Tomboulis.
+
+Quotation, opening of "Electric flux inequalities": "they yield a rigorous upper bound on the Wilson loop in terms of the electric flux free energy."
+
+Claim supported: equation (6) is $\exp(-F_{\mathrm{el}})=\bigl\langle\frac12\bigl(1-\mathcal{O}[\mathcal{V}]\bigr)\bigr\rangle$. Equation (11) is $\langle W[C]\rangle\le 2\bigl(\exp(-F_{\mathrm{el}})\bigr)^{|A_C|/|A_{12}|}$. The sentence that introduces (11) cites reference [9]. The bibliography identifies [9] as E. T. Tomboulis and L. G. Yaffe, Comm. Math. Phys. 100 (1985) 313. Bibliography line [5] is G. Münster, Nucl. Phys. B180[FS2] (1981) 23, whose body was not opened. This page is not the 1985 text.
+
 ## Leads, not verified
 
 These were looked for and not opened. They support nothing.
 
-- Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313–341, the article body. Kovács–Tomboulis attribute their equation (4) to it. The body was not returned.
+- Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313–341, the article body. A further fetch of the Project Euclid download on 2026-12-10 returned no article text. Kovács–Tomboulis, Greensite, Kanazawa, and hep-lat/0108017 attribute inequalities to it. Those attributions are not the 1985 text.
 - 't Hooft, Nucl. Phys. B153 (1979) 141 and Nucl. Phys. B138 (1978) 1, the article bodies. The duality equation and the algebra of topological operators were not read.
 - Dobrushin–Shlosman, the 1985 chapter body, including the condition $C_{V}$.
 - Lieb, Commun. Math. Phys. 77 (1980) 127, the article body.
 - Martinelli–Olivieri, Commun. Math. Phys. 161 (1994) 447 and 487, past the opening page of part I.
-- Yaffe, Phys. Rev. D21 (1980) 1574.
-- Münster on vortex free energies. Not found as an opened page.
+- Yaffe, Phys. Rev. D21 (1980) 1574, the article body. The abstract is recorded above.
+- Münster, Nucl. Phys. B180[FS2] (1981) 23, named in the hep-lat/0108017 bibliography and by Kanazawa as the strong-coupling cluster expansion. The body was not opened. The 1980 letter on the vortex free energy was not opened either.
 - Seiler's 1982 lecture notes.
 - Lüscher on the small-volume mass spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529.
 - González-Arroyo on twisted boxes.

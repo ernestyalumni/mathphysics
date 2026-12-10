@@ -1,6 +1,6 @@
 # YM-R113. The eight statements to place, taken from the program notes
 
-Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. The first session extracted S1–S8 from the program notes and opened no external paper. The second session opened the pages listed in `ledger/evidence/YM-R113/sources.md`. No statement S1–S8 receives a "known" verdict. The four statuses of the program are unchanged. The seed, uniqueness across volumes, and the mass gap remain open. Every consequence below is conditional on the seed hypothesis named in that row.
+Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. The first session extracted S1–S8 from the program notes and opened no external paper. The second session opened the pages listed in `ledger/evidence/YM-R113/sources.md`, including Kanazawa, arXiv:0808.3442, and Kovács–Tomboulis, hep-lat/0108017. No statement S1–S8 receives a "known" verdict. The four statuses of the program are unchanged. The seed, uniqueness across volumes, and the mass gap remain open. Every consequence below is conditional on the seed hypothesis named in that row.
 
 The table of YM-R07 is used and not repeated. The 1985 article body was not opened there and was not opened here.
 
@@ -59,7 +59,7 @@ A "known" verdict would need a theorem, an equation, or a section that states th
 | S4 | de Forcrand–von Smekal (10)–(13): the $SU(2)$ Fourier relation between twist-sector partition functions and electric-flux partition functions. 't Hooft's 1979 abstract asserts an exact duality equation and does not print it | (10)–(13); 1979 abstract | A numerical paper's identities, and an unread equation. No inequality forcing $-\log\rho$ to multiply by four when a sector cost is small | The Fourier relation is in their equations. Lemma A is not |
 | S5 | Kovács–Tomboulis, alternative (c) after (2): the confinement signature $\exp(-F_{\mathrm{mg}})\sim\exp(-cL\,e^{-\rho A})$. Tanizaki–Ünsal (1.2): a semiclassical string tension | After (2); equation (1.2), stated as semiclassical | (c) is a classification, not a derivation from $\kappa\le 1/19$. (1.2) is not a theorem and does not use a doubling cost | No prior statement of S5 found |
 | S6 | Kovács–Tomboulis (3): $\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}}(-1))$. de Forcrand–von Smekal's summary: below $T_c$ the electric-flux free energy diverges linearly in $L$ | (3); the summary paragraph | (3) is an identity of free energies. The linear divergence is a numerical conclusion. Neither is the bound $2e^{-4^m c(\kappa)}$ | The identity is related. The bound was not found |
-| S7 | Kovács–Tomboulis (4), which they attribute to the 1985 paper | (4), and their reference [6] | The factor $9^{T/L}$ is not in (4). The 1985 body was not opened, so (4) is theirs, not a quotation of 1985 | Their (4) was read. S7 was not found as a prior statement |
+| S7 | Kovács–Tomboulis (4) in hep-lat/0002004, and a different prefactor in Kanazawa's Theorem 1 (4) and in hep-lat/0108017 (11). All three citations point at the 1985 paper | (4) of each paper, with the bibliography lines named in the evidence file | The factor $9^{T/L}$ is in none of them. The 1985 body was not opened, so none of the three displays is a quotation of 1985 | The later displays were read. S7 was not found as a prior statement |
 | S8 | None | — | No bound of a doubling cost by the transverse area, and no recurrence with the transverse sides held fixed | No prior statement of S8 found |
 
 Mack and Petkova's abstract says that confinement of static quarks in their $SU(2)$ model holds whenever it holds for the corresponding $Z_2$ model, and that the phases are distinguished by the 't Hooft disorder parameter. The inequality was not read. It is not S5 or S7.
@@ -68,9 +68,21 @@ Mack and Petkova's abstract says that confinement of static quarks in their $SU(
 
 ## Special question A
 
-The 1985 body was not opened, so the inequality is not stated from that body. A second page, Greensite, hep-lat/0301023, equation (48), prints the same bound as Kovács–Tomboulis (4) and cites the same 1985 paper as its reference [15]. That is a second attribution, not a reading of the 1985 text.
+The 1985 body was not opened, so the inequality is not stated from that body. Later pages that cite it do not print one formula.
 
-What was opened is Kovács–Tomboulis, hep-lat/0002004. For $N=2$ and a reflection-positive plaquette action they print
+Kovács and Tomboulis, hep-lat/0002004, state that their trace includes a factor $1/N$. Their equation (4) bounds that normalized trace. Greensite, hep-lat/0301023, equation (48), prints $\langle\mathrm{Tr}\,[U(C)]\rangle\le\bigl\{\exp[-F_{\mathrm{el}}]\bigr\}^{{\cal A}(C)/(L_x L_y)}$, with $\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}})$ in (47), and cites the 1985 paper as reference [15]. The page does not say that this $\mathrm{Tr}$ includes a factor $1/2$. The right-hand side tends to $1$ as the area fraction tends to $0$. The un-normalized trace of the identity in $SU(2)$ is $2$. This note does not decide whether the HTML dropped a factor.
+
+Kanazawa, arXiv:0808.3442, Theorem 1, equation (4), prints
+$$
+\langle W(C)\rangle\le 2\left\{\frac12\left(1-\frac{Z_\Lambda^{(-)}}{Z_\Lambda}\right)\right\}^{A_C/(L_\mu L_\nu)},
+$$
+where $W(C)=\frac12\mathrm{Tr}\prod_{b\in C}U_b$. The sentence that introduces the inequality cites his references [1] and [22]. Reference [1] is Tomboulis and Yaffe, Commun. Math. Phys. 100 (1985) 313. Reference [22] is Kovács and Tomboulis, Phys. Rev. D 65 (2002) 074501, which is hep-lat/0108017. On that page, equation (6) sets $\exp(-F_{\mathrm{el}})=\bigl\langle\frac12\bigl(1-\mathcal{O}[\mathcal{V}]\bigr)\bigr\rangle$, and equation (11) is $\langle W[C]\rangle\le 2\bigl(\exp(-F_{\mathrm{el}})\bigr)^{|A_C|/|A_{12}|}$. The sentence that introduces (11) cites their reference [9], and the bibliography identifies [9] as the 1985 paper. These are attributions. They are not the 1985 text.
+
+Write $r=Z^{(-)}/Z$ and write $w$ for the normalized loop. With the $1/N$ convention, hep-lat/0002004 (4) gives $w\le(1-r)^{f}$. Kanazawa's (4) and hep-lat/0108017 (11) give $w\le 2\bigl((1-r)/2\bigr)^{f}=2^{1-f}(1-r)^{f}$. The two right-hand sides agree at $f=1$ and differ by $2^{1-f}$ when $f<1$. As $f\to 0$, Kanazawa's right-hand side tends to $2$, above the range of the normalized trace, and the normalized form of hep-lat/0002004 (4) tends to $1$, the normalized trace of the identity.
+
+Kanazawa's Theorem 4, equation (46), states the analogous bound for a $U(1)$ Wilson loop. The relation between a loop and a twisted partition function is printed for both groups. It does not give the smallness of the twisted ratio.
+
+What was opened first is Kovács–Tomboulis, hep-lat/0002004. For $N=2$ and a reflection-positive plaquette action they print
 $$
 \exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}}(-1)),
 $$
@@ -79,7 +91,7 @@ $$
 $$
 their (3) and (4), with $\exp(-F_{\mathrm{mg}}(\tau))=Z_{\Lambda}(\tau)/Z_{\Lambda}$ in (2) and $A_C/A$ the fraction of the plane. The sentence before (4) attributes the bound to Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313. That attribution is not a reading of the 1985 text.
 
-YM-R07, on its own branch, already compared this display with Kanazawa's display $2\bigl((1-r)/2\bigr)^{f}$ and with the three program formulas. That comparison is not repeated. The point needed here is the relation to Theorem 2 of YM-R107b.
+YM-R07, on its own branch, already compared this display with Kanazawa's display and with the three formulas in the program notes. That table is not copied here. The comparison in the paragraphs above is taken from the pages opened in this session. The next paragraph relates equation (4) to Theorem 2 of YM-R107b.
 
 Write $r=\exp(-F_{\mathrm{mg}}(-1))$ and $f=A_C/A\in(0,1]$. Equation (4) is then $\langle\mathrm{tr}\,U[C]\rangle\le(1-r)^{f}$. Theorem 1 (b) of YM-R107b gives $0<1-Z^v/Z\le 2\exp(-4^{m}c(\kappa))$ when $\kappa\le 1/19$. On the lattices of that theorem the plane has area $2^{2m+1}n^{2}$, so $4^{m}c(\kappa)=c(\kappa)\,A_{\mathrm{plane}}/(2n^{2})$. If one assumes $r=Z^v/Z$, which was not checked in the 1985 text and is not identified in YM-R107b, then $1-r\le 2e^{-\sigma A_{\mathrm{plane}}}$ with $\sigma=c(\kappa)/(2n^{2})$, and (4) gives
 $$
@@ -87,7 +99,7 @@ $$
 $$
 for a rectangle of area $RT=f A_{\mathrm{plane}}$. Theorem 2 of YM-R107b gives $\langle W(R\times T)\rangle\le 9^{T/L}\exp\bigl(-c(\kappa)\,RT/(2n^{2})\bigr)$ for $1\le T\le L$ and $1\le R\le L/2$. The exponent agrees. The prefactor does not: $9^{T/L}$ is not $2^{f}$. The note of YM-R107b says the factor $9^{T/L}$ comes from the charged-transfer bound in Step 1 of its proof, not from a vortex ratio. The geometries also differ. Equation (4) uses one vortex sheet through the plane that contains the loop. Theorem 2 is a loop on an $L\times L$ face of a tube.
 
-Theorem 2 is therefore not a special case of (4), and it is not a consequence of (4). Inserting Theorem 1 (b) into (4) produces a different bound, with the same exponent, a prefactor $2^{f}$, the hypotheses of Theorem 1 (b), reflection positivity as (4) requires, and the unproved identification $r=Z^v/Z$.
+Theorem 2 is therefore not a special case of (4), and it is not a consequence of (4). Inserting Theorem 1 (b) into (4), read as a bound on the normalized loop, produces a different bound, with the same exponent, a prefactor $2^{f}$, the hypotheses of Theorem 1 (b), reflection positivity as (4) requires, and the unproved identification $r=Z^v/Z$. Inserting the same vortex bound into Kanazawa's (4) replaces that intermediate factor by $2^{1-f}\cdot 2^{f}=2$, so the loose prefactor is again $2$. The two routes agree only after that estimate. They are still not Theorem 2.
 
 ## Special question B
 
@@ -105,7 +117,7 @@ The recurrence does not distinguish $SU(2)$ from $U(1)$. That is a separate fact
 
 The quantity searched for is $2\log Z(n)-\log Z(2n)=-\log\bigl(\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^{n})^{2}\bigr)$, with $n$ a lattice side. It is not a doubling of the gauge coupling, and it is not the entanglement entropy of a spatial region.
 
-No opened page uses that purity as a finite-size criterion. Simon's Theorem 1.3 is a criterion for the mass gap of a spin correlation, from a bound on a finite separating set. The Dobrushin–Shlosman abstract announces a finite-volume condition for uniqueness and does not print the condition. The Martinelli–Olivieri abstract discusses finite-size mixing conditions for Gibbs measures and Glauber dynamics. Lieb's abstract says that his refinement gives a finite algorithm for the transition temperature. Zohar and Burrello compute a second Rényi entanglement entropy of a spatial region from a transfer operator of a tensor-network state. Ignatyuk and Moina apply a Rényi $q$-ensemble to finite-size effects in the one-dimensional Ising model. None of these is the thermal purity, and none states a recurrence of the form "small at one scale implies the square at the doubled scale."
+No opened page uses that purity as a finite-size criterion. Kanazawa's abstract says that his inequalities guarantee a nonzero mass gap for a system in a box that is sufficiently insensitive to boundary conditions. That sentence describes the vortex bound he prints. It is not the purity, and it is not a square recurrence. Simon's Theorem 1.3 is a criterion for the mass gap of a spin correlation, from a bound on a finite separating set. The Dobrushin–Shlosman abstract announces a finite-volume condition for uniqueness and does not print the condition. The Martinelli–Olivieri abstract discusses finite-size mixing conditions for Gibbs measures and Glauber dynamics. Lieb's abstract says that his refinement gives a finite algorithm for the transition temperature. Zohar and Burrello compute a second Rényi entanglement entropy of a spatial region from a transfer operator of a tensor-network state. Ignatyuk and Moina apply a Rényi $q$-ensemble to finite-size effects in the one-dimensional Ising model. None of these is the thermal purity, and none states a recurrence of the form "small at one scale implies the square at the doubled scale."
 
 No prior statement of that recurrence was found on the pages opened. The list of those pages is the evidence file. The search did not include a systematic pass over every use of the words "Rényi" and "purity."
 
@@ -118,7 +130,7 @@ No prior statement of that recurrence was found on the pages opened. The list of
 - The 1985 body, so special question A still does not quote Tomboulis–Yaffe. The same is true of the 1979 body, whose duality equation was not read, and of the 1978 body.
 - The condition $C_V$ of Dobrushin–Shlosman, the body of Lieb's refinement, and Martinelli–Olivieri past the opening page.
 - Yaffe, Phys. Rev. D21 (1980) 1574, past the abstract. The abstract was read and says that blocking the spread of $Z(N)$ magnetic flux implies nonconfining behavior.
-- Münster; Seiler's lecture notes; Lüscher on the small-volume spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529; González-Arroyo. Greensite's reference [49], Lüscher, Nucl. Phys. B180 (1981) 317, is the string correction and was not opened.
+- Münster, Nucl. Phys. B180[FS2] (1981) 23, cited for the strong-coupling behavior of the vortex ratio, and the 1980 letter; Seiler's lecture notes; Lüscher on the small-volume spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529; González-Arroyo. Greensite's reference [49], Lüscher, Nucl. Phys. B180 (1981) 317, is the string correction and was not opened.
 - A replay of the Lean files named by the notes.
 - The manuscript proposition cited for positivity of the kinetic kernel.
 - Whether the November seed $\kappa\le 1/45$ can be fed into the frozen-side recurrence of YM-R112. That note says this was not worked out.
@@ -129,7 +141,7 @@ No prior statement of that recurrence was found on the pages opened. The list of
 
 1. For S3, is the right literature object the purity $\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^n)^2$ of a transfer operator, or a bound obtained by doubling the gauge coupling? This note treats only the first.
 2. Should the $40\kappa^2$ recurrence at $1/80$ and the $44\kappa^2$ recurrence at $1/45$ be placed separately? This note keeps them separate.
-3. Does the 1985 body print Kovács–Tomboulis (4), or a different prefactor? This note does not answer that.
+3. Does the 1985 body print the normalized bound of hep-lat/0002004 (4), the prefactor of Kanazawa's Theorem 1, or another formula? This note does not answer that. The two later displays differ by $2^{1-f}$.
 4. Is the garbled description of the set $B$ in the extraction of Simon's Theorem 1.3 faithful to the printed hypothesis?
 
 ## Self-review
@@ -137,7 +149,9 @@ No prior statement of that recurrence was found on the pages opened. The list of
 - Each Result sentence names the note and the restriction that sentence uses. The seed is a hypothesis in S3, S5, S6, S7, and S8, and it is labeled open.
 - The gauge coupling $\beta$ was not substituted for the side that the purity doubles. The queue's notation $Z(2\beta)/Z(\beta)^2$ is recorded as that side, in the sentence that says so.
 - The constants $40$ and $44$, and the thresholds $1/80$, $1/45$, and $1/19$, were copied from the lines named. They were not converted into one another.
-- The unopened 1985 body was not treated as read. Equation (4) is attributed to Kovács–Tomboulis, and their citation of 1985 is recorded as their citation.
+- The unopened 1985 body was not treated as read. The three later displays that cite it are attributed to those later pages.
+- The factor $2^{1-f}$ between hep-lat/0002004 (4), read with the printed $1/N$ convention, and Kanazawa's (4) was checked by writing both right-hand sides. They agree at $f=1$. The trivial-loop limits, $1$ and $2$, were checked against the normalized trace of the identity. Greensite's $\mathrm{Tr}$ was left undecided.
+- Kanazawa's Theorem 4 was not turned into an infrared mechanism. It states the same shape of bound for $U(1)$, and the note says that the smallness of the twisted ratio is not supplied.
 - The dilute-gas sentences of YM-R112 were left out of S8.
 - The comparison $(1-r)^{f}\le 2^{f}e^{-\sigma RT}$ was checked against the area $2^{2m+1}n^{2}$ and the factor $4^{m}$. It uses $4^{m}c(\kappa)=c(\kappa)\,A_{\mathrm{plane}}/(2n^{2})$, which matches the exponent already printed in Theorem 2. It was not checked on a numerical grid in this session. It assumes $r=Z^v/Z$, which is stated as an assumption.
 - A counterexample to the verdicts was attempted by asking whether Simon's finite-set criterion, or the Dobrushin–Shlosman abstract, could be read as S3. Both concern spin correlations or uniqueness of a Gibbs state, not the purity of a transfer operator. They were not promoted to "known."
