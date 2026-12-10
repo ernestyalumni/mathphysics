@@ -1,0 +1,18 @@
+ok 19 < 32
+ok 33/32 = 1 + 1/32
+ok 1025^2 * 32 = 33620000
+ok 33 * 1024^2 = 34603008
+ok (1+b)^2 < K
+ok 1024 * 32 = 32768
+ok 32768 * 2 = 65536
+ok 961 + 64 = 1025
+ok a_* < 1/32
+ok 32768 > 1025
+ok 2^16 + 1025 = 66561
+ok floor numerator positive
+ok floor numerator = 7202943
+ok N/1024 = M^2 at M=1
+ok N/1024 = M^2 at M=2
+ok N/1024 = M^2 at M=80
+ok N/1024 = M^2 at M=1000000
+ALL CHECKS PASSED
