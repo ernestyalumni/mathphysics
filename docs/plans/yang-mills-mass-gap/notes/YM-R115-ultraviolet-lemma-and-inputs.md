@@ -56,7 +56,7 @@ For any bare coupling bounded below by a positive constant, and along any trajec
 
 What the budget still does not give is stated in YM-R110 and remains part of the result. The public Wilson family, the construction, and the continuum limit fix a periodic law and a single period. A continuum statement on $\mathbb{R}^{2}\times T^{2}$ would need twisted rectangular rows, their limits with two compact directions, and Wilson-loop limits. The Gaussian cost of the fine shape $(3\ell,6\ell,\ell,\ell)$ at $\beta\to\infty$ is a different number, already controlled for each fixed $\ell$ by Theorem 9 once $\kappa_G<1/19$, with a non-effective $\beta_0$. Computing it does not prove the budget at the running coupling.
 
-The estimates that would prove the budget are listed below as E1–E5. None of the pages opened in this draft supplies them. The nearest stability bound that was opened, Corollary 1 of arXiv:1304.0705v1, controls one partition function by an extensive multiple of the volume. That does not bound the combination $2d_B-d_D$. This draft does not claim a positive continuum string tension, a continuum limit, or the four-dimensional seed.
+The estimates that would prove the budget are listed below as E1–E5. None of the pages opened in this draft supplies them. The nearest stability bound that was opened, Corollary 1 of arXiv:1304.0705v1, controls one partition function by an extensive multiple of the volume. That does not bound the combination $2d_B-d_D$. The four-dimensional seed would require the separate list F1–F5 below, at a box of several correlation lengths. No opened page gives that bound. This draft does not claim a positive continuum string tension, a continuum limit, or the four-dimensional seed.
 
 ## Labels
 
@@ -74,6 +74,7 @@ The estimates that would prove the budget are listed below as E1–E5. None of t
 | The Bałaban and Magnen–Rivasseau–Sénéor sentences in the estimate list | source-claims, from the pages named in the evidence file. Equation numbers that were not on those pages are not claimed |
 | Equations (1), (30), and (42) of arXiv:2201.06166v2, and the perturbative spacing $2\pi/(NL)$ | source-claims, semiclassical or perturbative in that paper. Not theorems of the Wilson theory |
 | The adiabatic-continuity sentence in that abstract | a conjecture there. Not a theorem |
+| F1–F5, the list for the four-dimensional seed | stated in this note. Not proved. The seed remains open |
 | The lemma as a theorem of this note | not claimed. No proof is given |
 | A continuum mass gap on $\mathbb{R}^{4}$, a positive physical string tension, or a limit of the measures on $\mathbb{R}^{2}\times T^{2}$ | not claimed |
 | The four-dimensional seed | open. Not claimed |
@@ -142,6 +143,22 @@ For $SU(2)$ and the fundamental representation the sine is $1$, so the tension i
 
 The fractional charge $1/N$ and the action $8\pi^2/(Ng^2)$ use the center of $SU(N)$. They are the distinction from $U(1)$ in this semiclassical picture. YM-R107's proved floor $\exp(-2\beta\ell_3\ell_4)$ does not use that distinction: it uses $a_0\le 1$ on the vortex stack. The abelian filter says that the floor alone cannot be the mechanism, which agrees with its being the wrong order.
 
+## What a proof of the four-dimensional seed would have to contain
+
+The seed, as STATE records it, is an upper bound on the short-side cost $\kappa(n)=p_1(n,2n,2n,2n)$ at one physical length, uniform in the lattice spacing and for all large volumes, on the periodic theory. The box is several correlation lengths long, so the effective coupling is of order one. This section lists the estimates. It does not prove them. The program's abelian filter is applied to each item: the estimate must use a step that is false for compact $U(1)$. No page opened in this session contains a theorem of the four-dimensional $U(1)$ Coulomb phase, so that phase is not re-proved here. It is used only as the filter stated in STATE.
+
+**F1. The cost itself, at the crossover scale.** A proof must bound $\kappa(n)$ at a physical size of several correlation lengths, uniformly in the mesh. The strong-coupling seeds recorded in STATE are at $\beta<0.17$, which is not that scale. No page opened here gives a bound of the form $\kappa\le 1/80$ or $\kappa\le 1/45$ at a coupling of order one. The filter: the same bound for compact $U(1)$ at weak coupling in four dimensions is the statement the filter forbids. An estimate that never uses a step false for $U(1)$ does not prove F1.
+
+**F2. All four directions, and the sector without flux.** The cost is a purity of the periodic transfer operator in one direction, on a box that is large in the other three. Nonnegative costs in every direction are part of the setup in STATE. The twisted theory of YM-R107 does not supply them: Section 9 of that note records that a twisted direction cannot be doubled. The flux ratio measured on one box, as STATE summarizes from YM-N13, does not include the sector without flux. A proof must bound the full cost. The filter: reflection positivity and a trace of a nonnegative operator hold for $U(1)$ as well, so F2's positivity is not the step that distinguishes the groups.
+
+**F3. A ratio of normalizations at coupling of order one.** The same obstacle as E4 appears here, at the wrong scale for an ultraviolet expansion. Dimock's Corollary 1 controls one free-field ratio by an extensive constant, in three-dimensional scalar $\phi^4$. Bałaban's Theorem 1, on the page returned from Communications in Mathematical Physics 122 (1989), 355–392, controls one sequence of effective densities when the effective couplings are small. The seed is not a small-coupling statement and not a statement about one sequence. The filter: those opened bounds do not isolate a step false for $U(1)$. Small-field estimates that hold for both groups are not F3.
+
+**F4. No fixed infrared cutoff.** Magnen, Rivasseau, and Sénéor, on the abstract that was returned, construct Schwinger functions in the trivial sector with a fixed infrared cutoff. The seed lets the volume grow at a fixed physical correlation length. A cutoff that freezes the volume does not let the three long sides become several correlation lengths. The filter: the trivial sector and an axial gauge do not, on the opened abstract, use a step false for $U(1)$.
+
+**F5. The small-torus semiclassics are not this estimate.** arXiv:2201.06166v2 gives a string tension of order $\Lambda^2(\Lambda L)^{5/3}$ on a small torus, by a dilute gas, and conjectures adiabatic continuity to $\mathbb{R}^4$. The seed is a statement at $L$ of several correlation lengths, where that gas is not the opened approximation ($L\ll\Lambda^{-1}$ is the hypothesis of equation (1) there). Importing the fractional vortex as a proof of F1 would be a new mechanism. The step in it that is false for $U(1)$ is the fractional charge $1/N$. That step is not an estimate of the periodic purity at the crossover, and this draft does not propose it as one.
+
+The missing estimate, in a form a specialist would recognize, is an upper bound on the periodic short-side purity $\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^{n})^2$ at a single scale where the box is several correlation lengths on a side and the effective coupling is of order one, uniform in the lattice spacing. Every opened substitute is either at strong coupling, or ultraviolet and small-field, or extensive, or semiclassical on a torus that is small compared with the correlation length.
+
 ## Evidence
 
 The formulas of the budget are taken from `notes/YM-R110-twisted-uv-reading.md`, lines 37–51, read on 2026-12-10. The factor, the gap, and the string-tension bound are taken from `notes/YM-R107-twisted-tube-seed.md`, lines 16, 33–42, 65–70, 84–105, 133–161, and 182, read the same day. The enclosure is `ledger/evidence/YM-R107/kappa_gauss_interval.report.txt`, line 4. External pages, with the quotation and the access, are in `ledger/evidence/YM-R115/sources.md`.
@@ -151,7 +168,7 @@ The program `ledger/evidence/YM-R115/kappa_budget_check.rs` recomputes $\kappa_G
 ## Not done, not checked
 
 - The rest of the physics literature named in the task: 't Hooft (1979, 1981), Lüscher, van Baal, González-Arroyo, and the later center-vortex papers other than arXiv:2201.06166v2. Not opened.
-- The one-page list of what a proof of the four-dimensional seed would have to contain.
+- The seed list F1–F5 uses only pages opened for this note and the program's own STATE and YM-R107. It does not reopen the table of YM-R07. Rows of that table that were not opened again support nothing in F1–F5.
 - Equation numbers named by YM-R110 that were not on the pages returned: (0.1) and (0.2) of Communications in Mathematical Physics 109 (1987); (2.23) and Corollary 3 of volume 119 (1988); (0.1) of volume 122 (1989); sections I–II.A of volume 155 (1993) past the abstract. Direct fetches of the Project Euclid files were blocked or empty. The 1992 announcement was not opened.
 - The factor $8$ inside Theorem 7 (b) was read from the displayed inequality and was not recomputed from the constants $0.85$ and $0.15$.
 - The enclosure was not rerun. Double precision is not a certificate.
@@ -176,3 +193,4 @@ The program `ledger/evidence/YM-R115/kappa_budget_check.rs` recomputes $\kappa_G
 - The extensive character of Dimock's Corollary 1 was checked against a doubling: the volume of $D$ is twice the volume of $B$, so separate applications of (225) leave an error of order the volume. No cancellation is present in the opened statement.
 - A counter-reading that would call Bałaban's Theorem 1 a proof of the budget was rejected: the opened page states a form for one sequence of effective densities, under a small-coupling hypothesis that it attributes to an inequality that was not opened.
 - The semiclassical formulas were not promoted to theorems. For $SU(2)$ and the fundamental representation, $\sin(\pi/2)=1$ was checked before writing "the sine is $1$." The continuum action (5) was not converted into the Wilson $\beta$.
+- F1–F5 were checked against the filter one item at a time. F2's positivity was not allowed to count as the distinguishing step. F5 was not turned into a proposed mechanism. The hypothesis $L\ll\Lambda^{-1}$ of equation (1) was kept, so the dilute gas was not applied at the crossover.
