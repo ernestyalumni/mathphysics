@@ -52,10 +52,44 @@ Each row is a page opened while writing `notes/YM-R122-literature-wide-tori.md`.
 8. **Program digest `notes/YM-R04-n3-gap-and-uniqueness.md`, Theorem 8.4 as copied there.**
    The digest quotes an October-source theorem titled "Uniform volume comparison and slab decorrelation", for the two-dimensional model of that source, with a finite list of aspects. The October manuscript was not opened. This row is a reading of the digest, not an external citation.
 
+9. **Cao, arXiv:2001.05627v3, HTML.**
+   Address: `https://arxiv.org/html/2001.05627v3`
+   Version line on the page: arXiv:2001.05627v3, 24 August 2020.
+   Theorem 1.2.1: "Let \(G\) be a finite group, and let \(\rho\) be a unitary representation of \(G\) of dimension \(d\)."
+   Display (1.7): \(\beta\ge(1/\Delta_G)(1000+14\log|G|)\), together with \(\|A_\beta\|_{\mathrm{op}}<1\).
+   The same theorem: "For any self avoiding loop \(\gamma\) in \(\mathbb Z^4\) of length \(\ell\), we have", followed by display (1.9). The subtracted sum depends on \(\ell\). The right-hand side of (1.9) does not.
+   Remark 1.2.2: "the bound (1.9) holds for any subsequential limit of the finite volume lattice gauge theories".
+
+10. **Friedli and Velenik, Statistical Mechanics of Lattice Systems, revised file dated 22 August 2017.**
+    Address: `https://www.unige.ch/~velenik/smbook/Ising_Model.pdf`
+    The file says it is to be published by Cambridge University Press (2017). The byline on the file is S. Friedli and Y. Velenik.
+    Section 3.10.4: "In Section 3.3, we described how the pressure of the one-dimensional Ising model could be determined using the transfer matrix."
+    The same section: "either by an explicit computation or by the Perron–Frobenius theorem [45, Theorem 1.1], all components of \(\phi\) and \(\phi\) are positive."
+    The same section: "\(\Pi\) is the transition matrix of an irreducible, aperiodic Markov chain."
+    The section concludes that the finite-interval probability of the spin at the origin converges to the stationary distribution of that chain. It does not display a doubling cost or the factor \(5\).
+    The last sentence of the section points to Chapter 11 of the work numbered [134] in that book. That work was not opened.
+
+11. **Duminil-Copin and Tassion, arXiv:1502.03050v3, HTML.**
+    Address: `https://arxiv.org/html/1502.03050v3`
+    Version line on the page: arXiv:1502.03050v3, 21 January 2018. The HTML byline is Hugo Duminil-Copin and Vincent Tassion.
+    Abstract: "the probability of an open path from the origin to distance \(n\) decays exponentially fast in \(n\)."
+    Display (1.2): \(\tilde\beta_c\) is the supremum of those \(\beta\) for which \(\varphi_\beta(S)<1\) "for some finite \(S\subset V\) containing \(0\)".
+    The text after (1.2): "The existence of a finite set \(S\) containing the origin such that \(\varphi_\beta(S)<1\)".
+    Theorem 2.1 (3), finite-range Ising model, \(\beta<\beta_c\): the two-point function is at most \(e^{-c\,\mathrm d(0,x)}\).
+    This paper is percolation and the Ising model. It is not a lattice gauge theory.
+
+12. **Martinelli and Olivieri, abstract page.**
+    Address: `https://link.springer.com/article/10.1007/BF02101929`
+    Byline on the page: F. Martinelli and E. Olivieri. Journal line: Communications in Mathematical Physics 161 (1994), 447–486.
+    Abstract: "some finite size conditions are discussed, together with their implications for the Gibbs measures".
+    The same abstract: "an assumption of strong mixing in a finite cube".
+    The page says the article body is a preview of subscription content. The body was not opened.
+    The bibliography on the page names Dobrushin and Shlosman, Stat. Phys. and Dyn. Syst., Birkhäuser 1985, pp. 347–370, and a second article on pp. 371–403. Those bodies were not opened.
+
 ## Searches that did not produce an opened theorem
 
-- `site:arxiv.org Duminil-Copin gauge theory Wilson loop`, and a second query with "lattice gauge" or "Ising gauge". The opened hits were not a gauge-theory area law. No theorem of Duminil-Copin on lattice gauge theory was opened.
-- The bodies of 't Hooft, Nuclear Phys. B 138 (1978), 1–25, and of Mack and Petkova, were not opened. The bibliographic line for 't Hooft is row 1.
-- Martinelli and Olivieri, and a finite-size criterion for percolation, were not opened.
-- The theorem display of Cao, arXiv:2001.05627, was not opened. The bibliographic line is row 1.
-- No classical transfer-matrix monograph was opened for the doubling comparison of Lemma 1 of YM-R119.
+- `site:arxiv.org Duminil-Copin gauge theory Wilson loop`, and a second query with "lattice gauge" or "Ising gauge". The opened hits were not a gauge-theory area law. Row 11 is percolation and the Ising model, not a gauge theory. No theorem of Duminil-Copin on lattice gauge theory was opened.
+- The bodies of 't Hooft, Nuclear Phys. B 138 (1978), 1–25, and of Mack and Petkova, were not opened. Direct requests for the two INSPIRE records returned no article text. The bibliographic line for 't Hooft is row 1.
+- Osterwalder and Seiler (1978), Göpfert and Mack (1982), and Simon and Yaffe (1982) were not opened.
+- A search for a transfer-matrix bound comparing two finite periodic volumes returned no theorem display other than row 10.
+- Forward citations of arXiv:2006.16229, beyond the papers already in this file, were not opened.
