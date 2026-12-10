@@ -55,8 +55,49 @@ Quotations are at most twenty-five words. A reference whose equation was not on 
 - All of these are semiclassical or perturbative. They support the comparison section of the note and no theorem of the Wilson theory.
 - Equation (5) of the same HTML is the continuum action normalized by $1/g^2$. It was read and was not converted to the Wilson coupling $\beta$.
 
+## 't Hooft, Nuclear Physics B 153 (1979), 141–160
+
+- Opened: `https://dspace.library.uu.nl/handle/1874/4602`, and the PDF linked from that record, on 2026-12-10. Journal page 149 and journal page 153 were read from that file.
+- Page 149, after (6.3), quotation: "Our duality equation (6.3) for pure non-Abelian gauge theories is exact."
+- Page 153, quotation: "Of course eq. (8.11) is expected to hold only for sufficiently large $a_i$."
+- Supports: (6.3) is an exact free-energy duality in that paper, and (8.11) is the magnetic energy in the confinement mode assumed earlier in the paper. Neither is a Wilson-lattice theorem and neither is the budget. The letter $\beta$ in $e^{-\beta F}$ was not converted.
+
+## 't Hooft, Communications in Mathematical Physics 81 (1981), 267–275
+
+- Opened: `https://dspace.library.uu.nl/handle/1874/4743`, and the PDF linked from that record, on 2026-12-10. Pages 268, 271, and 273 were read from that file. A Project Euclid download of the same article returned no text.
+- Page 268, quotation: "that marks a difference between the non-Abelian $SU(N)$ theory and the Abelian theory."
+- Page 271, the theorem, quotation: "Whenever $n_{\mu\nu}$ satisfies (3.1) and $N$ is not divisible by a prime number squared."
+- Page 273, quotation: "This implies an equation between the coefficients $\alpha_{\mu\nu}$ and the periods $a_\mu$."
+- Supports: the classical action bound (1.3), the zero-action theorem under (3.1), and the self-duality constraint (4.16) on the periods. All are classical. The factor $8\pi^2/g^2$ was not converted. The abelian sentence is the filter step recorded in the note.
+
+## Lüscher, Nuclear Physics B 219 (1983), 233–261, abstract page only
+
+- Opened: `https://explore.openaire.eu/search/publication?pid=10.1016%2F0550-3213(83)90436-4` on 2026-12-10. The page gives the journal, the pages, and an abstract. The article body is not on the page.
+- Quotation: "When non-abelian gauge fields are enclosed in a box with periodic boundary conditions, the spectrum of the hamiltonian becomes discrete."
+- Quotation: "No numbers for the low-lying levels are given here."
+- The expansion parameter is printed on that page in a broken form. It was not transcribed and supports nothing.
+- Supports: the abstract's claim of a discrete periodic spectrum, and the absence of numerical levels in that paper as the abstract states it. Not a Wilson theorem.
+
+## van Baal, arXiv:hep-ph/0008206
+
+- Opened: `https://ar5iv.labs.arxiv.org/html/hep-ph/0008206` on 2026-12-10. Sections 3, 3.4, and 6.4 were read, and the bibliography lines for Lüscher and for 't Hooft.
+- Abstract, quotation: "semiclassical techniques are simply inadequate once the coupling becomes strong."
+- Section 3.4, quotation: "With twisted boundary conditions, in the absence of zero-momentum modes, the classical vacuum at $A=0$ is isolated."
+- Section 3.4, quotation: "the small volume behavior for the glueball masses is described by a perturbative series in $g^2(L)$, as opposed to $g^{2/3}(L)$."
+- Section 6.4, quotation: "the magnetic energy falls off in leading order with the same area law as the Wilson loop expectation value."
+- Equations (40), (43), (12), (108), and (114) were read on that HTML. They support the comparison section. They are perturbative or semiclassical in the review. Figure 12 writes $\beta=4/g_0^2$, and section 6.4 uses $\beta$ as a Euclidean period. Neither was converted. Table 1 is attributed there to papers that were not opened, so the entries of the table support nothing.
+
+## González-Arroyo, arXiv:1910.12565v1
+
+- Opened: `https://arxiv.org/html/1910.12565v1` on 2026-12-10. Sections 2 and 3 were read, including (8) and (28).
+- After the minimal charge, quotation: "the action remains finite in the large $N$ limit and given by $8\pi^2/(g^2 N)$."
+- After (28), quotation: "Thus, the ratios of areas of the two twisted planes must be a particular rational number."
+- Supports: the classical bound and the orthogonal self-duality condition on the areas. No mass gap and no string tension are computed on the opened pages. The action was not converted to the Wilson coupling.
+
 ## Leads, not verified
 
 - The 1992 announcement linked from YM-R110. Not opened. Supports nothing.
-- Equations (0.1), (0.2), (2.23), Corollary 3, and (0.31), as cited by YM-R110 or by the 1989 first page. Not opened. Support nothing.
-- The physics literature on twisted compactification named in the task. Not opened in this session. Supports nothing.
+- Equations (0.1), (0.2), (2.23), Corollary 3, and (0.31), as cited by YM-R110 or by the 1989 first page. Not opened. A Project Euclid download attempted for a different article returned no text. These equation numbers support nothing.
+- Lüscher, Nucl. Phys. B219 (1983) 233, past the abstract page recorded above, and Phys. Lett. B118 (1982). Not opened. Support nothing.
+- van Baal, Commun. Math. Phys. 85 (1982) 529, and the papers cited for Table 1 of arXiv:hep-ph/0008206. Not opened. Support nothing.
+- Later center-vortex papers other than arXiv:2201.06166v2 and arXiv:1910.12565v1. Not opened. Support nothing.
