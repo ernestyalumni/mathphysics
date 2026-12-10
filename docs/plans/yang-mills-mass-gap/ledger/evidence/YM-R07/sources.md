@@ -98,26 +98,106 @@ The Project Euclid download addresses for the 1985 and 1983 articles return a bl
 - Fourth quotation, introduction: "the only result showing area law in dimension four in some regime of $\beta$ is the classical result of Osterwalder-Seiler"
 - Claim supported: the authors preface the sentence with "as far as we are aware." Osterwalder–Seiler's article was not opened. The same paragraph attributes failure of area law for four-dimensional $U(1)$ at large $\beta$ to Fröhlich–Spencer, and area law for three-dimensional $U(1)$ at all $\beta$ to a paper they label GM81. Those papers were not opened.
 
+### Kovács–Tomboulis, reference [6], re-opened in session 2
+
+- URL: https://ar5iv.labs.arxiv.org/html/hep-lat/0002004
+- Date: 2026-12-10
+- Place: the sentence introducing equation (4), and references [6] and [7].
+- Quotation: "the Wilson loop obeys the bound"
+- Claim supported: equation (4) is attributed to reference [6].
+- Second quotation, reference [6]: "E.T. Tomboulis and L.G. Yaffe, Commun. Math. Phys. 100 (1985) 313."
+- Claim supported: reference [6] is that paper. This page does not display the 1985 text. Reference [7] on the same list is Yaffe, Phys. Rev. D 21 (1980) 1574.
+
+### Project Euclid download of Tomboulis–Yaffe 1985, not an opening
+
+- URL: https://projecteuclid.org/journalArticle/Download?urlId=cmp/1104113919
+- Date: 2026-12-10
+- Place: the whole response.
+- Quotation: "Request unsuccessful."
+- Claim supported: none. The response is a block page. The article body was not read.
+
+### Chatterjee, arXiv:1803.01950, the survey
+
+- URL: https://ar5iv.labs.arxiv.org/html/1803.01950
+- Date: 2026-12-10
+- Place: the paragraph after Problem 4.1; the literature-review paragraphs on Bałaban and on Magnen–Rivasseau–Sénéor; bibliography items [17], [18], [20]–[22], [44], [47], [53], [67], [72], [74]. Author addresses on the page are omitted.
+- Quotation: "A rigorous proof was given by Osterwalder and Seiler"
+- Claim supported: Chatterjee attributes the small-$\beta$ area law to Osterwalder–Seiler [72]. The same paragraph says the area law at small $\beta$ is not evidence of confinement, because four-dimensional $U(1)$ should not confine.
+- Second quotation: "fails to satisfy the area law at large $\beta$"
+- Claim supported: this clause is Chatterjee's attribution to Guth [53]. The next sentence attributes a fully rigorous proof of that theorem to Fröhlich and Spencer [44], and the three-dimensional $U(1)$ area law at arbitrary $\beta$ to Göpfert and Mack [47]. He then says the four-dimensional non-abelian problem at large $\beta$ remains elusive.
+- Third quotation: "Ultraviolet stability of three- and four-dimensional non-Abelian"
+- Claim supported: Chatterjee attributes that stability, by phase-cell renormalization, to Bałaban's series [1]–[14].
+- Fourth quotation: "introducing a quadratic term in the Hamiltonian"
+- Claim supported: Chatterjee's description of Magnen, Rivasseau and Sénéor [67]. He says the quadratic term breaks gauge invariance and is then removed.
+- Bibliography lines read, not openings of those works. [18]: Borgs and Seiler, Comm. Math. Phys. 91 (1983), no. 3, 329–380. [20]–[22]: Brydges, Fröhlich and Seiler, Ann. Physics 121 (1979), 227–284; Comm. Math. Phys. 71 (1980), 159–205; Comm. Math. Phys. 79 (1981), 353–399. [44]: Fröhlich and Spencer, Comm. Math. Phys. 83 (1982), no. 3, 411–454. [47]: Göpfert and Mack, Comm. Math. Phys. 82 (1982), no. 4, 545–606. [53]: Guth, Phys. Rev. D 21 (1980), no. 8, 2291–2307. [67]: Magnen, Rivasseau and Sénéor, Comm. Math. Phys. 155 (1993), no. 2, 325–383. [72]: Osterwalder and Seiler, Ann. Physics 110 (1978), no. 2, 440–471. [74]: Seiler, Springer-Verlag, Berlin, 1982. [14], the last Bałaban item: Comm. Math. Phys. 122 (1989), no. 3, 355–392.
+
+### Cao, arXiv:2001.05627, HTML
+
+- URL: https://ar5iv.labs.arxiv.org/html/2001.05627
+- Date: 2026-12-10
+- Place: §1.2, Theorem 1.2.1, equations (1.7) and (1.9), Remark 1.2.3. Author addresses on the page are omitted. The proof was not read.
+- Quotation: "assume that $G$ is finite"
+- Claim supported: the theorem is for a finite gauge group. The same subsection names $SU(3)$ as physically relevant and then excludes continuous groups.
+- Second quotation: "For any self avoiding loop $\gamma$ in $\mathbb{Z}^4$ of length $\ell$"
+- Claim supported: Theorem 1.2.1, under $\beta\ge(1000+14\log|G|)/\Delta_G$ and $\|A_\beta\|_{\mathrm{op}}<1$, bounds the difference between $\langle W_\gamma\rangle_\beta$ and $\sum_{i=1}^d e^{-\ell r_\beta(1-\lambda_i(\beta))}$ by $(2e+2)d\exp(-\beta\Delta_G c_\beta/(3+2c_\beta))$. The exponent is the length. Remark 1.2.3 says the theorem as stated does not cover $\mathbb{Z}_2$.
+
+### Adhikari–Cao, arXiv:2202.10375, HTML
+
+- URL: https://ar5iv.labs.arxiv.org/html/2202.10375
+- Date: 2026-12-10
+- Place: the mass-gap paragraph of the introduction, the dimension sentence, Theorem 1.1. Author email addresses on the page are omitted. The proof was not read line by line.
+- Quotation: "interpreted as showing the existence of a mass gap"
+- Claim supported: the authors apply that phrase to finite, possibly non-abelian, groups at large $\beta$. The same paragraph says the conjecture for a non-abelian Lie group such as $SU(3)$ is the mass gap at all $\beta$.
+- Second quotation: "we only work in dimension four"
+- Claim supported: the theorems are stated in four dimensions. They say they expect an extension and do not give it.
+- Third quotation, Theorem 1.1: "$\beta\ge\frac1{\Delta_G}(114+4\log|G|)$"
+- Claim supported: under that hypothesis, the covariance of two conjugacy-invariant functions of holonomies in rectangles at $\ell^\infty$ distance at least $L$ is at most $4(4\cdot 10^{24}|G|^2)^{|B_1|+|B_2|}\|f_1\|_\infty\|f_2\|_\infty e^{-(\beta/2)\Delta_G(L-1)}$.
+
+### Chandra–Chevyrev–Hairer–Shen, arXiv:2006.04987v3, HTML
+
+- URL: https://arxiv.org/html/2006.04987
+- Date: 2026-12-10
+- Place: the abstract and the first sentences of the introduction. The renderer stopped before any theorem. Author email addresses on the page are omitted.
+- Quotation: "stochastic Yang–Mills heat flow in two dimensions"
+- Claim supported: the abstract says the paper defines a state space and a Markov process for that flow. No lattice mass gap and no area law are stated in the lines that rendered.
+
+### Chandra–Chevyrev–Hairer–Shen, arXiv:2201.03487v2, HTML
+
+- URL: https://arxiv.org/html/2201.03487
+- Date: 2026-12-10
+- Place: the abstract and the first paragraph of the introduction. The renderer stopped. Author email addresses on the page are omitted.
+- Quotation: "local in time solutions to the renormalised stochastic YMH flow"
+- Claim supported: the abstract states local-in-time solutions, one choice of counterterms making them gauge covariant in law, and a Markov process up to possible finite-time blow-up.
+- Second quotation: "on the torus $\mathbf{T}^{d}$, for $d=3$"
+- Claim supported: the introduction places the Yang–Mills–Higgs measure in three dimensions. The lines read do not state a lattice mass gap.
+
+### Forsström–Lenells–Viklund, arXiv:2001.07453, HTML
+
+- URL: https://ar5iv.labs.arxiv.org/html/2001.07453
+- Date: 2026-12-10
+- Place: the abstract, Theorem 1.1, equation (7), Remarks 1.2–1.4. Author email addresses on the page are omitted. Section 6 was not read line by line.
+- Quotation: "to leading order in the weak coupling regime"
+- Claim supported: the abstract states that computation for Wilson loops of lattice gauge theory on $\mathbb{Z}^4$ with structure group $\mathbb{Z}_n$ and Wilson action.
+- Second quotation, Theorem 1.1: "for all sufficiently large $\beta_0>0$ there are constants"
+- Claim supported: for $G=\mathbb{Z}_n$, $n\ge 2$, a faithful one-dimensional representation, and $\beta\ge\beta_0$, equation (7) bounds $|\langle W_\gamma\rangle_\beta-e^{-\ell(1-\theta(\beta))}|$. No numerical $\beta_0$ is given. Remark 1.4 says the proofs adapt to $\mathbb{Z}^m$ for $m\ge 3$. The exponent is the length $\ell$.
+
 ## Not opened
 
 These are leads. They support nothing in the note.
 
-- Osterwalder–Seiler 1978, the article. Only the bibliographic line Ann. Phys. 110, 440 (1978) was seen, on the two Springer reference lists.
-- Seiler, Lecture Notes in Physics 159 (1982). Only the bibliographic line on the Borgs–Seiler reference list was seen. Which theorems it contains is unknown.
-- Fröhlich 1979, $Z(G)$ confinement implying confinement for a group with that center.
+- Osterwalder–Seiler 1978, the article. Bibliographic lines were read. Chatterjee's attribution was read. The article was not.
+- Seiler, 1982. Bibliographic lines were read. The notes were not.
+- Fröhlich 1979, $Z(G)$ confinement implying confinement for a group with that center. Nothing was opened.
 - Mack–Petkova 1979 and 1980, the articles. The 1979 bibliographic line was seen on the Tomboulis–Yaffe reference list. The 1980 paper was not located.
-- Borgs–Seiler 1983, the article body.
-- Tomboulis–Yaffe 1985, the article body. The Wilson-loop inequality was not read in the 1985 paper.
-- Bałaban's gauge papers, including the endpoint.
-- Magnen–Rivasseau–Sénéor 1993.
-- Chatterjee's survey. The mechanism paper arXiv:2006.16229v5 is opened above; the survey is not.
-- Cao 2020 on finite gauge groups.
-- Adhikari–Cao.
+- Borgs–Seiler 1983, the article body. Chatterjee's bibliography repeats the journal line already read on the Springer page.
+- Tomboulis–Yaffe 1985, the article body. The Project Euclid fetch above is not an opening. Kovács–Tomboulis attribute equation (4) to this paper; that attribution is not the 1985 text.
+- Bałaban's gauge papers, including the endpoint. Chatterjee's bibliography and his attribution were read. The papers were not. The locators in `YM-R110-twisted-uv-reading.md` were not re-opened.
+- Magnen–Rivasseau–Sénéor 1993, the article. Chatterjee's bibliography line and his description were read. The article was not.
 - Cao–Nissim–Sheffield for $SU(N)$. Theorem 1.1 of arXiv:2505.16585 is opened above and is stated for $U(N)$.
-- Chandra–Chevyrev–Hairer–Shen, the 2D and 3D stochastic papers.
-- Guth, Phys. Rev. D 23, 347 (1981), the article. The queue's year 1980 is not the year printed in Borgs and Seiler's reference 23. The content was not read, so the Coulomb-phase theorem is not verified.
-- Fröhlich–Spencer on four-dimensional $U(1)$.
-- Göpfert–Mack on three-dimensional $U(1)$.
-- Brydges–Fröhlich–Seiler, the articles. Only the bibliographic line for part I was seen.
-- Forsström–Lenells–Viklund.
-- Yaffe, Phys. Rev. D 21, 1574 (1980), seen only as Tomboulis–Yaffe's reference 12.
+- The bodies of arXiv:2006.04987 and arXiv:2201.03487, past the point where the HTML renderer stopped.
+- Guth. Two bibliographic lines were read and they do not match: Chatterjee [53] prints Phys. Rev. D 21 (1980), 2291–2307; Borgs–Seiler's reference 23 prints Phys. Rev. D 23, 347 (1981). Neither article was opened.
+- Fröhlich–Spencer, the article. Chatterjee's reference [44] was read. The article was not.
+- Göpfert–Mack, the article. Chatterjee's reference [47] was read. The article was not.
+- Brydges–Fröhlich–Seiler, the articles. Bibliographic lines for parts I–III were read in Chatterjee. The articles were not.
+- Further papers of Forsström, Lenells and Viklund, beyond arXiv:2001.07453.
+- Yaffe, Phys. Rev. D 21, 1574 (1980). Seen as Tomboulis–Yaffe's reference 12 and as Kovács–Tomboulis's reference [7]. The article was not opened.
