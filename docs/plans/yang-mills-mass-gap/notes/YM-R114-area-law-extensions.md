@@ -1,6 +1,6 @@
 # YM-R114. Off the ratio-two rectangles, the tube bound keeps an area term
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Questions 2, 3, and 4 are not started. Nothing here discharges the Wilson seed, and nothing here is a mass gap. The bound is conditional on a cost hypothesis at one box, in the sense stated in the Result.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Question 2 is answered for monotonicity and for sub-multiplicativity; the comparison that would extend Lemma 2 of YM-R112 off the dyadic transverse grid is stated and not proved. Questions 3 and 4 are not started. Nothing here discharges the Wilson seed, and nothing here is a mass gap. The bound is conditional on a cost hypothesis at one box, in the sense stated in the Result.
 
 ## Result
 
@@ -47,6 +47,8 @@ So the answer to the shape asked in the packet is yes: $c\,x_1x_2/n^2-C$, with $
 
 In the periodic $SU(2)$ Wilson theory, at fixed transverse sides, Step 1 of Theorem 1 of [YM-R107b](YM-R107b-seed-implies-tube-area-law.md) produces (1) and (2) from $0<\rho<1$ at $(n,2n)$ and from $\kappa\le 1/19$. The trace representation and the permutation symmetry are the source-claims already used there. This note does not prove $\kappa\le 1/19$. The threshold $1/19$ is not $1/80$, not $1/45$, and not $1/7480$.
 
+**Transverse sides.** Let $F$ be positive on positive integer 4-tuples, invariant under every permutation of the four sides, and, in each side, a finite sum of real exponentials with positive weights. In that class the cost $p_1$ is neither nondecreasing nor nonincreasing in a transverse side, and it is not sub-multiplicative in a transverse side in the sense $p_1(x_1,x_2,2\ell,x_4)\le p_1(x_1,x_2,\ell,x_4)^2$. The gas of YM-R112 is strictly increasing and linear, and it fails the square bound whenever the cost is positive and less than $2$. The surface-term model of YM-R112 decreases on the pair of boxes named in Section 7. No smaller factor than $\ell/L$ is uniform in the class, because the gas saturates it. Whether $p_1(n,2n,\ell,d)\le(\ell/L)\,p_1(n,2n,L,d)$ for $L=2^at\le\ell<2L$ is not decided.
+
 ## Labels
 
 | Statement | Label |
@@ -56,6 +58,8 @@ In the periodic $SU(2)$ Wilson theory, at fixed transverse sides, Step 1 of Theo
 | The oriented bound, the bound on the whole quadrant, the monotonicity of $\alpha$, and the multiplicity family | **conjectured**: a paper proof |
 | $\alpha(1/19)>333/100$ | **reproduced** by the integer certificate in `ledger/evidence/YM-R114/area_extend.rs` |
 | The two positive models and the one negative model | **reproduced** on the boxes named in the output; the contraction was sampled on those boxes, not proved for every side |
+| The gas identity $p_1=x_2 x_3 x_4\,\pi(x_1)$, and the failure of monotonicity and of sub-multiplicativity | **conjectured** for the identity (a paper expansion); the numerical values on the named boxes are **reproduced** |
+| The comparison $p_1(\ell)\le(\ell/L)p_1(L)$ off the dyadic grid | not decided |
 | The Wilson seed, a mass gap, confinement | not addressed (open) |
 
 ## 1. Spectral comparisons
@@ -221,25 +225,63 @@ The program evaluates $M=80$. It prints $\kappa=0.035964$, $\kappa^{(0)}=0$, $U(
 
 For an arbitrary finite $C$, choose an integer $M>\max(80,4+C)$. The corresponding model satisfies the hypotheses of the oriented bound, $\rho(n,n)>1$, and $U(n,n)\le 4-M<-C$. The area term at $(n,n)$ is positive. The subtracted form fails at that single box.
 
-## 7. What this does not claim
+## 7. Transverse sides that are not dyadic
+
+Fact (M) compares a cost with the cost of doubling its own side. It does not compare $p_1$ at transverse lengths $\ell$ and $\ell+1$. Lemma 1 of YM-R112, in the one-side form at line 63 of that note, bounds $p_1(n,x_2,2^{a+1}n,x_4)$ by $(2^{a+1}-1)$ times the cost at transverse side $2n$. The long side in that form is dyadic. Lemma 2 uses the same grid.
+
+**The gas is linear.** For $0<u<1$ and $V=x_1x_2x_3x_4$,
+$$
+F(x)=\sum_{i=1}^4\frac{V}{x_i}\log(1+u^{x_i}).
+$$
+Write $L(t)=\log(1+u^t)$ and $\pi(t)=2L(t)-L(2t)$. Expanding $2F(x)-F(2x_1,x_2,x_3,x_4)$ cancels every term except the first, and leaves
+$$
+p_1(x)=x_2 x_3 x_4\,\pi(x_1).
+$$
+For $0<u<1$ and $x_1\ge 1$, $\pi(x_1)>0$. Thus $p_1$ is strictly increasing in each transverse side, and $p_1$ at transverse side $2\ell$ is exactly twice $p_1$ at $\ell$. If that cost is positive and less than $2$, twice the cost exceeds its square, so the relation $p_1(x_1,x_2,2\ell,x_4)\le p_1(x_1,x_2,\ell,x_4)^2$ is false. At $u=3/10$ and $(6,6,2,2)$ the program prints $p_1=3.496650\times 10^{-2}$ and $p_1$ at transverse side $4$ equal to twice that, while the square is $1.222656\times 10^{-3}$.
+
+The same identity shows that a uniform upper bound cannot improve on the factor $\ell/L$. If $L\le\ell<2L$, the gas has $p_1(\ell)=(\ell/L)p_1(L)$.
+
+Each factor $(1+u^{x_i})^{V/x_i}$ is, in any one side, a finite binomial trace of nonnegative eigenvalues, as in Section 5. The formula is invariant under permutations. The program checks both on the boxes it uses.
+
+**The surface term decreases.** For $1<R<D<R^2$,
+$$
+Z=R^{V}+2\sum_{i<j}D^{x_i x_j}.
+$$
+Each summand is a single exponential in any one side, so $Z$ is a trace in every direction, and the formula is permutation symmetric. At $R=6/5$ and $D=13/10$, the program prints
+$$
+p_1(2,4,2,4)=3.489734\times 10^{-3}>p_1(2,4,3,4)=1.344831\times 10^{-5}>0.
+$$
+On this pair, $p_1$ decreases when the third side increases by $1$. Combined with the gas, the class is neither nondecreasing nor nonincreasing in a transverse side.
+
+**The missing comparison.** Let $L=2^at\le\ell<2L$, with the other sides fixed. It is not known whether every $F$ in the class satisfies
+$$
+p_1(n,2n,\ell,d)\le\frac{\ell}{L}\,p_1(n,2n,L,d).
+$$
+The gas saturates it. The surface examples that were computed lie below it, which does not prove it. If it were true, the dyadic bound of Lemma 2 at $L$ would extend to every integer $\ell$ in $[L,2L)$ up to the factor $\ell/L<2$, and a cost that Lemma 2 makes smaller than $1/38$ would remain at most $1/19$ on the whole interval. That extension is not claimed. The obstacle is that $p_1=2F-G$ is a difference of two traces in the transverse side: the upper bound $F(\ell)\le(\ell/L)F(L)$ has the right sign, while $G(\ell)\le(\ell/L)G(L)$ has the wrong sign for $-G$. The defect of $G$ is not estimated here.
+
+## 8. What this does not claim
 
 The argument uses no step that is special to $SU(2)$ and false for $U(1)$. It is an extension inside a spectral class that an abelian theory can inhabit. Any distinction between the two groups would have to appear in the input $\kappa\le 1/19$, which is not proved here. Compact $U(1)$ in four dimensions has no mass gap at weak coupling; this note does not produce one.
 
-The bound does not depend on the transverse sides, because those sides were held fixed. It says nothing about sides that are not the two large ones. It does not remove the ratio $1/2$ in the older rectangles beyond the loss already computed, and it does not give an upper bound of the same shape. Questions 2, 3, and 4 are untouched. The thresholds $1/80$, $1/45$, and $1/7480$ are not used.
+The bound of Sections 1 through 6 does not depend on the transverse sides, because those sides were held fixed. Section 7 does not extend Lemma 2 off the dyadic grid. The note does not remove the ratio $1/2$ in the older rectangles beyond the loss already computed, and it does not give an upper bound of the same shape. Questions 3 and 4 are untouched. The thresholds $1/80$, $1/45$, and $1/7480$ are not used.
 
 ## Evidence
 
 - `ledger/evidence/YM-R114/area_extend.rs`, output `ledger/evidence/YM-R114/area_extend.txt`.
+- `ledger/evidence/YM-R114/transverse.rs`, output `ledger/evidence/YM-R114/transverse.txt`. The transverse run ends with `ALL CHECKS PASSED`.
 - Build and run, from the repository root, with the standard library only:
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/area_extend.rs -o grok-desk/build/area_extend
 nice -n 19 grok-desk/build/area_extend
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/transverse.rs -o grok-desk/build/transverse
+nice -n 19 grok-desk/build/transverse
 ```
-- The output ends with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. No external page was opened.
+- Both outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. No external page was opened.
 
 ## Not done, not checked
 
-- Questions 2, 3, and 4 of the packet: transverse sides that are not dyadic, the November recurrence at threshold $1/45$ with factor $44$, and an upper bound of the same shape.
+- The comparison $p_1(n,2n,\ell,d)\le(\ell/L)p_1(n,2n,L,d)$ for a non-dyadic transverse side, and therefore the extension of Lemma 2 and Corollary 4 of YM-R112 off the dyadic grid.
+- Questions 3 and 4 of the packet: the November recurrence at threshold $1/45$ with factor $44$, and an upper bound of the same shape.
 - A Lean statement of the oriented bound. No Lean build was run.
 - The contraction (S) for the gas outside the sampled window, and (S) for the multiplicity sector $F_1$ outside sides $1$ through $12$. The oriented bound's proof invokes (S) for $F_0$ only through `square_cost_le` at the box of side $n$.
 - Sharpness of $5$ and of $29/25$. Both are majorants.
@@ -262,4 +304,5 @@ The referee's checks that were actually tried:
 - Replacing $C=2\alpha$ by $C=\alpha$ fails as a general argument from $U>0$ alone. At $x=y=2n-1$, the area term $\alpha\,xy/(2n^2)$ tends to $2\alpha$ for large $n$, so subtracting only $\alpha$ leaves a positive right-hand side with no lower bound on $U$ in that square.
 - The multiplicity family was built to break $\rho<1$ at $(n,n)$ while preserving the anchor. It does. The same model does not break the oriented bound: the program's worst gap on that region is positive. A constant positive $U$ is not a counter-model to a two-sided bound of this type, and it is not used as one. If $U$ were constant, $\kappa^{(0)}=0$, and (1) held, `area_law_at` would force the constant to grow under doubling. That obstruction is why the negative example is a second mode with a large weight, not a constant.
 - The factor $5$ was compared with the rectangle constant $17/25$, not with $c(\kappa)$ itself. The new bound is weaker on the old rectangles, as the gap $(108/25)\kappa+(29/25)\kappa^2$ shows.
+- For question 2, the gas identity was expanded term by term before the program was trusted. A model with a small prefactor was not used: the gas written here has prefactor $1$. The surface decrease is one pair of boxes, which is enough to kill a universal monotonicity statement, and is not a statement about every surface box. The proportional comparison was not called true on the strength of those two families.
 - Line by line against the Result: the trace weights, symmetry, (S) for $F_0$, $0<\kappa\le 1/19$, (1), and (2) are each used. The sign $0<\rho<1$ on every box is used only for the additive form. The transverse sides do not vary. The proof does not call the short-side recurrence at $1/80$ or the November recurrence at $1/45$.

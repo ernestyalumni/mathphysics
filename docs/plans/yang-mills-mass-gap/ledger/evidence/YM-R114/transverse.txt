@@ -1,0 +1,30 @@
+ok gas identity at c=2
+gas c=2 p1=1.234120e1 closed=1.234120e1
+ok gas identity at c=3
+ok gas increases from c=2 to 3
+gas c=3 p1=1.851180e1 closed=1.851180e1
+ok gas identity at c=4
+ok gas increases from c=3 to 4
+gas c=4 p1=2.468240e1 closed=2.468240e1
+ok gas identity at c=5
+ok gas increases from c=4 to 5
+gas c=5 p1=3.085300e1 closed=3.085300e1
+ok gas identity at c=6
+ok gas increases from c=5 to 6
+gas c=6 p1=3.702360e1 closed=3.702360e1
+ok gas identity at c=7
+ok gas increases from c=6 to 7
+gas c=7 p1=4.319420e1 closed=4.319420e1
+ok gas identity at c=8
+ok gas increases from c=7 to 8
+gas c=8 p1=4.936480e1 closed=4.936480e1
+gas sub p1(6,6,2,2)=3.496650e-2 p1(6,6,4,2)=6.993299e-2 square=1.222656e-3
+ok gas cost positive and below 2
+ok gas doubles the transverse cost
+ok gas fails p(2 ell) <= p(ell)^2
+ok surface parameters 1<R<D<R^2
+surface p1(2,4,2,4)=3.489734e-3 p1(2,4,3,4)=1.344831e-5
+ok surface decreases in the transverse side
+ok symmetry on the tested boxes
+ok nonnegative costs on the tested boxes
+ALL CHECKS PASSED
