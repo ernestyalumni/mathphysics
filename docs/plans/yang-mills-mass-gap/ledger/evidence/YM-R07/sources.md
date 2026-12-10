@@ -84,6 +84,20 @@ The Project Euclid download addresses for the 1985 and 1983 articles return a bl
 - Fourth quotation, introduction: "four-dimensional $U(1)$ lattice gauge theory is not confining at weak coupling"
 - Claim supported: Chatterjee attributes that statement to Guth and to Fröhlich and Spencer. Those papers were not opened. His Hamiltonian is $H=-\sum_p\mathrm{Re}\,\mathrm{Tr}(\omega_p)$, with weight $e^{-\beta H}$.
 
+### Cao–Nissim–Sheffield, arXiv:2505.16585, HTML
+
+- URL: https://ar5iv.labs.arxiv.org/html/2505.16585
+- Date: 2026-12-10
+- Place: Theorem 1.1, the caption of Figure 1, Remark 1.2 (4), and the introduction's sentence on Osterwalder–Seiler. Section 2 was not read. Author email addresses on the page are omitted.
+- Quotation: "there exists $\beta_0(d)>0$ such that for all $\beta\le\beta_0(d)$ and all $N\ge 1$"
+- Claim supported: Theorem 1.1, gauge group $U(N)$, every $d\ge 2$, rectangular loops on a finite lattice obey $|\langle W_\ell\rangle|\le C_{1,d} C_N^{|\ell|}\exp(-C_{2,d}\,\mathrm{area}(\ell))$. No numerical $\beta_0$ is given. This is an area law, not a mass gap.
+- Second quotation, Figure 1: "our threshold does not decay with $N$"
+- Claim supported: in their eigenvalue-sum convention the threshold is $\beta\ll_d 1$, while they describe Osterwalder–Seiler as $\beta\ll_d 1/N$. With normalized trace, $\tilde\beta=N\beta$, they describe their regime as $\tilde\beta\ll_d N$.
+- Third quotation, Remark 1.2 (4): "should work for various other groups such as $SU(N)$"
+- Claim supported: $SU(N)$ is not the group of Theorem 1.1. The remark says the extension is not carried out in the paper.
+- Fourth quotation, introduction: "the only result showing area law in dimension four in some regime of $\beta$ is the classical result of Osterwalder-Seiler"
+- Claim supported: the authors preface the sentence with "as far as we are aware." Osterwalder–Seiler's article was not opened. The same paragraph attributes failure of area law for four-dimensional $U(1)$ at large $\beta$ to Fröhlich–Spencer, and area law for three-dimensional $U(1)$ at all $\beta$ to a paper they label GM81. Those papers were not opened.
+
 ## Not opened
 
 These are leads. They support nothing in the note.
@@ -99,7 +113,7 @@ These are leads. They support nothing in the note.
 - Chatterjee's survey. The mechanism paper arXiv:2006.16229v5 is opened above; the survey is not.
 - Cao 2020 on finite gauge groups.
 - Adhikari–Cao.
-- Cao–Nissim–Sheffield.
+- Cao–Nissim–Sheffield for $SU(N)$. Theorem 1.1 of arXiv:2505.16585 is opened above and is stated for $U(N)$.
 - Chandra–Chevyrev–Hairer–Shen, the 2D and 3D stochastic papers.
 - Guth, Phys. Rev. D 23, 347 (1981), the article. The queue's year 1980 is not the year printed in Borgs and Seiler's reference 23. The content was not read, so the Coulomb-phase theorem is not verified.
 - Fröhlich–Spencer on four-dimensional $U(1)$.
