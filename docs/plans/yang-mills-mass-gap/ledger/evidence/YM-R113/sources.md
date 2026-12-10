@@ -221,6 +221,14 @@ Quotation, abstract: "where the string tension smoothly interpolates between str
 
 Claim supported: the record gives Phys. Lett. B, volume 95, issue 1, pages 59–62, and an abstract of high-temperature expansions through order $g^{-24}$ for the vortex free energy and the string tension, for $SU(2)$ and $\mathbb{Z}_{2}$ in three and four dimensions. The interpolation sentence is the abstract's description of that series. The article body was not opened. This is not S5 or S6. It is not Nucl. Phys. B180[FS2] (1981) 23.
 
+### Münster, Nucl. Phys. B180 (1981) 23, abstract returned by search
+
+Address tried: `http://ui.adsabs.harvard.edu/abs/1981NuPhB.180...23M/abstract`. A direct retrieval failed. A search on 2026-12-10 returned the abstract of that record and no article file. The same search names DOI `10.1016/0550-3213(81)90153-X` and Nuclear Physics B, January 1981. A likely report file `desy80-044.pdf` on the DESY library server returned a not-found page.
+
+Quotation, abstract, from the text the search returned: "The coefficient of the area is shown to be equal to the string tension between static quarks."
+
+Claim supported: the returned abstract states a high-temperature cluster expansion for the vortex free energy in $SU(2)$ and $\mathbb{Z}_{2}$, in three and four dimensions, an area law, equality of the area coefficient with the string tension, an expansion through twelfth order, and agreement with Creutz at strong and intermediate coupling for $SU(2)$ in four dimensions. The body was not opened. This is not S5 or S6.
+
 ### 't Hooft 1978, repository record, abstract only
 
 Address: `https://dspace.library.uu.nl/handle/1874/4701`
@@ -247,7 +255,7 @@ These were looked for and not opened. They support nothing.
 - Lieb, Commun. Math. Phys. 77 (1980) 127, the article body.
 - Martinelli–Olivieri, Commun. Math. Phys. 161 (1994) 447 and 487, past the opening page of part I.
 - Yaffe, Phys. Rev. D21 (1980) 1574, the article body. The abstract is recorded above.
-- Münster, Nucl. Phys. B180[FS2] (1981) 23, the article body. The 1980 letter is recorded above as an abstract only.
+- Münster, Nucl. Phys. B180[FS2] (1981) 23, the article body. The abstract returned by search is recorded above. The 1980 letter is recorded above as an abstract only.
 - Seiler's 1982 lecture notes.
 - Lüscher on the small-volume mass spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529.
 - González-Arroyo on twisted boxes.

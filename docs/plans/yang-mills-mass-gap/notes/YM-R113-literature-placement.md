@@ -104,7 +104,7 @@ Section 11 says that simultaneous electric and magnetic confinement is impossibl
 
 ## Münster 1980, abstract only
 
-The record at the OSTI address in the evidence file was opened on 2026-12-10. It is the abstract of G. Münster, Phys. Lett. B 95 (1980) 59–62, not the article. The abstract states high-temperature expansions through order $g^{-24}$ for the vortex free energy and the string tension, for $SU(2)$ and $\mathbb{Z}_{2}$ in three and four dimensions. It says that an intermediate-coupling region is seen in which the string tension interpolates between strong and weak coupling. That sentence describes the series. It is not a theorem, and it is not S5 or S6. The body of Nucl. Phys. B180[FS2] (1981) 23–60 was not opened.
+The record at the OSTI address in the evidence file was opened on 2026-12-10. It is the abstract of G. Münster, Phys. Lett. B 95 (1980) 59–62, not the article. The abstract states high-temperature expansions through order $g^{-24}$ for the vortex free energy and the string tension, for $SU(2)$ and $\mathbb{Z}_{2}$ in three and four dimensions. It says that an intermediate-coupling region is seen in which the string tension interpolates between strong and weak coupling. That sentence describes the series. It is not a theorem, and it is not S5 or S6. The body of Nucl. Phys. B180[FS2] (1981) 23–60 was not opened. A search returned the abstract of the ADS record for that article, and a direct retrieval of the record failed. The returned abstract says that a high-temperature cluster expansion gives an area law for the vortex free energy in $SU(2)$ and $\mathbb{Z}_{2}$, in three and four dimensions, with the coefficient equal to the string tension, through twelfth order, and that the four-dimensional $SU(2)$ series agrees with Creutz's Monte Carlo data at strong and intermediate coupling. That is a strong-coupling statement. It is not the bound $2e^{-4^{m}c(\kappa)}$, and it is not a theorem at weak coupling.
 
 ## Special question A
 
@@ -168,6 +168,8 @@ The 1979 body was checked for the same quantity. It is not there. The symbol $\b
 `ledger/evidence/YM-R113/sources.md` records every address opened on 2026-12-10, the quotation, and the claim it supports. The sentences S1–S8 are taken from the repository files named in the first table. No program was run.
 
 ## Not done, not checked
+
+Session 3 of the three-session box ends here. The task is not finished. Special question A still does not quote the 1985 inequality from that paper. No statement S1–S8 has a "known" verdict.
 
 - The 1985 body past the plan sentence of the introduction, so special question A still does not quote Tomboulis–Yaffe. The 1979 body was read through the appendix, including (9.1)–(10.15) from the page images. The 1978 article body was not opened.
 - Münster, Nucl. Phys. B180[FS2] (1981) 23, the article body. The 1980 letter was opened only as the OSTI abstract recorded above.
