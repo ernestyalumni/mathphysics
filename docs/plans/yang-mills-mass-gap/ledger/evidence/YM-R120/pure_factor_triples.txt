@@ -1,0 +1,69 @@
+ok 8^5 = 32768
+ok 2^15 = 32768
+ok 2^16 = 65536
+ok 8^5 < 2^16
+ok 64*256 = 16384
+ok 1/4 = 128/512
+ok 129/512 = 1/4 + 1/512
+ok 129/512 < 32768/16385
+ok 80*159 = 12720
+ok 1 + 1/80 + 1/12720 = 12880/12720
+ok 12880/12720 = 161/159
+ok Q=16 has Q^2 = 256
+ok 256 - 2 > 0
+ok 1/2 > 1/80
+ok epsilon expansion on t<=4 and shifts <=5
+epsilon grid mismatches 0
+ok identity N > 0 at Q=16 W=1
+ok identity N > 0 at Q=16 W=16
+ok identity N > 0 at Q=16 W=1048576
+ok identity N > 0 at Q=16 W=1048575
+ok identity N > 0 at Q=32 W=33554432
+ok pure sum K=2 breaks ell/L at (4,8,3,8)
+ok eigenvalue listing matches the closed form at (2,3,4,5)
+ok pure triple term meets ell/L with equality at (2,2,2,2) to 3
+ok pure triple term has kappa(1) > log 2
+ok R=2 K=2 t=1 has K^20 > R^8
+ok R=2 K=2 t=1 has kappa > log 2
+ok R=2 K=2 t=1 increases p_1 from 2 to 3 and still meets ell/L
+ok R=2 K=2 t=1 increases p_1 from 2 to 4 and still meets ell/L
+ok R=4 K=2 t=1 has K^20 > R^8 and still decreases on the cube
+ok R=2 K=3 t=1 has K^20 > R^8
+ok R=2 K=3 t=1 has kappa > log 2
+ok R=2 K=3 t=1 increases p_1 from side 2 to 3 on the cube
+ok R=1 K=2 t=1 has K^20 > R^8
+ok R=1 K=2 t=1 has kappa > log 2
+ok R=11 K=2 t=1 has K^20 < R^8
+ok R=11 K=2 t=1 meets 80 Z_s^2 < 81 Z_d
+ok R=11 K=2 t=1 does not have kappa > log 2
+ok R=10 K=2 t=1 has K^20 < R^8
+ok R=10 K=2 t=1 meets 159 Z_s^2 > 161 Z_d
+ok R=6 K=2 t=2 has K^{160} < R^{128}
+ok R=2 K=2 t=2 has K^{160} > R^{128}
+ok R=2 K=2 t=2 has kappa > log 2
+ok sixteen explicit steps decrease for R=10 and R=11
+ok four steps at t=2, R=6, K=2 decrease
+note first-case cube not increasing R=4 K=2 mono=Less
+note first-case cube not increasing R=5 K=2 mono=Less
+note first-case cube not increasing R=7 K=3 mono=Less
+note first-case cube not increasing R=8 K=3 mono=Less
+note first-case cube not increasing R=9 K=3 mono=Less
+note first-case cube not increasing R=10 K=3 mono=Less
+note first-case cube not increasing R=11 K=3 mono=Less
+note first-case cube not increasing R=11 K=4 mono=Less
+note first-case cube not increasing R=12 K=3 mono=Less
+note first-case cube not increasing R=12 K=4 mono=Less
+note first-case cube not increasing R=13 K=3 mono=Less
+note first-case cube not increasing R=13 K=4 mono=Less
+note first-case cube not increasing R=14 K=3 mono=Less
+note first-case cube not increasing R=14 K=4 mono=Less
+ok no second-case grid failure
+ok every first-case sample has kappa>log2
+ok the second case is nonempty in the grid
+ok the first case is nonempty in the grid
+ok at least one first-case cube increases
+ok no sampled first-case cube breaks ell/L on the one-step from 2 to 3
+grid second_params=9 second_steps=6912 second_fails=0 first_params=30 first_miss=0 cube_increases=16 cube_pure_breaks=0
+ok R=16 K=3 t=1 has K^20 < R^8
+ok eight steps decrease for R=16 K=3
+ALL CHECKS PASSED
