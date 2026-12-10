@@ -38,6 +38,8 @@ A constant ratio is not sufficient for that shape. If $\Delta=\eta\delta$ at eve
 
 **The costs are not ordered.** Let one transverse side vary, and let $Z$ and $Z^v$ be finite sums of real exponentials in that side with positive integer weights. Suppose $A_0=(Z+Z^v)/2$ and $A_1=(Z-Z^v)/2$ are of the same kind. Neither $p^v\le p$ nor $p\le p^v$ holds for every such pair. Section 4 gives one witness for each sign. There is also no constant $C$ such that $|\Delta|\le C\,\delta\,(p+p^v)$ for every such pair with $\delta>0$ and $p+p^v>0$. On $Z=1+2\gamma^s$ and $Z^v=1$, with $0<\gamma\le 1/2$, one has $p^v=0$ and $\Delta=-p$, so the ratio equals $1/\log(1+2\gamma)$, which exceeds $1/(2\gamma)$ and can be arbitrarily large. These witnesses are not gauge theories.
 
+**The gas.** For $0<\gamma<1$, the partition functions $Z=(1+\gamma)^{\ell_3\ell_4}$ and $Z^v=(1-\gamma)^{\ell_3\ell_4}$ have $p_3=p_3^v=p_4=p_4^v=0$. Thus $\Delta_3=\Delta_4=0$, and $\delta=\ell_3\ell_4\log((1+\gamma)/(1-\gamma))$ is exactly linear in the transverse area. Section 5 records the comparison with $2\gamma/(1-\gamma)$. This family is not the Wilson theory.
+
 ## Labels
 
 | Statement | Label |
@@ -47,6 +49,7 @@ A constant ratio is not sufficient for that shape. If $\Delta=\eta\delta$ at eve
 | The constant-ratio sequence grows faster than every fixed multiple of $2^k$ | **conjectured**: a paper proof; $3^{10}>50\cdot 2^{10}$ is **reproduced** |
 | The floating-point check of the identity | **reproduced** on the four spectra in `doubling_identity.rs` |
 | Neither cost dominates, and no constant $C$ gives the bound with factor $\delta(p+p^v)$ | **conjectured**: a paper proof; the two sign comparisons are **reproduced** in `cost_sign.rs` |
+| On the gas of lines, $\Delta_3=\Delta_4=0$ and $\delta$ is linear in $\ell_3\ell_4$ | **conjectured**: a paper proof |
 | The seed, a mass gap, confinement | not addressed (open) |
 
 ## 1. The identity
@@ -95,6 +98,18 @@ The weight $0$ means that the second exponential is absent from $Z^v$. The compa
 
 Nothing here distinguishes $SU(2)$ from $U(1)$. Both witnesses are abstract traces.
 
+## 5. The gas of lines has vanishing cost difference
+
+Fix $0<\gamma<1$ and set $Z=(1+\gamma)^{\ell_3\ell_4}$ and $Z^v=(1-\gamma)^{\ell_3\ell_4}$, the dilute gas of Section 5 of YM-R112 at a fixed plane. In the side $\ell_3$,
+$$
+Z=\big((1+\gamma)^{\ell_4}\big)^{\ell_3},\qquad Z^v=\big((1-\gamma)^{\ell_4}\big)^{\ell_3}.
+$$
+Each is one exponential of weight $1$, so $p_3=p_3^v=0$ and $\Delta_3=0$. The same holds for side $4$. The identity therefore says that doubling either transverse side exactly doubles $\delta$. Explicitly
+$$
+\delta=\ell_3\ell_4\log\frac{1+\gamma}{1-\gamma},
+$$
+which is linear in the transverse area. If $\gamma=\alpha^{x_1x_2}$ with $0<\alpha<1$, the derivatives at $0$ vanish and $\frac{2}{1-\gamma^2}<\frac{2}{(1-\gamma)^2}$ for $\gamma\in(0,1)$, so $\log\frac{1+\gamma}{1-\gamma}\le\frac{2\gamma}{1-\gamma}$. Hence $\delta\le \ell_3\ell_4\cdot 2\alpha^{x_1x_2}/(1-\alpha^{x_1x_2})$. That is the shape in the packet for this one family, with $\Delta_j=0$, hence with every allowance $\varepsilon_k=\varepsilon'_r=0$. It does not use the seed. It is not a statement about the Wilson theory. The two-dimensional and three-dimensional $\mathbb Z_2$ tables are not this row.
+
 ## Evidence
 
 - `ledger/evidence/YM-R116/doubling_identity.rs`, output `ledger/evidence/YM-R116/doubling_identity.txt`.
@@ -114,7 +129,7 @@ nice -n 19 grok-desk/build/cost_sign
 ## Not done, not checked
 
 - Any inequality between $p_j^v$ and $p_j$ that uses more than the sector split and one transverse trace. Section 4 uses only that.
-- The tables for the two-dimensional $\mathbb Z_2$ gauge theory, the three-dimensional $\mathbb Z_2$ gauge theory, and the gas of lines.
+- The tables for the two-dimensional $\mathbb Z_2$ gauge theory and the three-dimensional $\mathbb Z_2$ gauge theory. The gas of lines is the closed form in Section 5, not a numerical table.
 - A conclusion of one of the three kinds in the packet. The sufficient condition is not a proof of the linear bound.
 - The expansion that doubles side $4$ before side $3$.
 - Whether $C_0\theta$ at the box $(x_1,x_2,m,m)$ follows from the seed. This note does not assume the seed.
@@ -135,3 +150,4 @@ The referee's checks that were actually tried:
 - Line by line against the Result: positivity at the named boxes, the definitions of $\delta$, $p_j$, $p_j^v$, and $\Delta_j$, the order of doubling, the allowances on $\Delta_3$ and $\Delta_4$, and the independence of the sums of $\varepsilon$ are each used. The seed is not used. The threshold $1/19$ is not used. The factors $40$ and $44$ are not used.
 - A proof that $v_i\le z_i$ modewise implies $p^v\le p$ was tried and dropped. Increasing the weight on a large eigenvalue can purify, so decreasing that weight can raise the cost. The pair with weights $(200,2)$ and $(200,0)$ is the example that was kept, and the opposite sign is the pure vortex $Z^v=1$. The ratio $1/\delta$ uses $\log(1+u)<u$ and was not replaced by a floating-point value.
 - The witnesses were not described as gauge theories, and they were not used as a counter-model to the linear bound under the seed. They answer only the comparison of the two costs.
+- For the gas, both transverse costs were expanded as one exponential of weight $1$ before the difference was called zero. The comparison of $\log((1+\gamma)/(1-\gamma))$ with $2\gamma/(1-\gamma)$ uses the derivatives, not a sample of values. The row does not constrain the Wilson theory.
