@@ -1,0 +1,15 @@
+exp(4) partial sum 26145442816/479001600 ~ 54.583206
+ok: exp(4) > 53
+ok: 2/53 < 1/19
+ok: pi(4) < 1/19 follows from those two comparisons
+ok: pi decreases on the sample 0.5,1.5,...,20.5
+pi(4)=3.596445e-2 pi(40)=8.496709e-18 U(1,2) at those slopes = 4 and 40
+ok: printed pi(4) is below 1/19
+ok: printed pi(40) is below pi(4)
+ok: U=40 exceeds 2*c+C whenever that combination is <= 39
+at delta=4, U=4, v0(pi(4))=3.998995
+ok: U exceeds v0 at delta=4
+ok: cubic difference has coefficients 0, -3, 2, 1
+ok: (w-1)(w+3) = w^2 + 2w - 3
+ok: w times that quadratic matches the cubic difference
+ALL CHECKS PASSED

@@ -1,6 +1,6 @@
 # YM-R114. Off the ratio-two rectangles, the tube bound keeps an area term
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Question 2 is answered for monotonicity and for sub-multiplicativity; the comparison that would extend Lemma 2 of YM-R112 off the dyadic transverse grid is stated and not proved. Question 3 is answered in two parts. The proof of that lemma which uses only the contraction (S) does not close at threshold $1/45$. The same shape does close if one adds the wider terminal estimate (W) from `wide_box_short_recurrence`, with factor $44$ and threshold $1/45$ kept separate from factor $40$ and threshold $1/80$. Question 4 is not started. Nothing here discharges the Wilson seed, and nothing here is a mass gap. Each bound is conditional on the cost hypothesis stated with it.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Question 2 is answered for monotonicity and for sub-multiplicativity; the comparison that would extend Lemma 2 of YM-R112 off the dyadic transverse grid is stated and not proved. Question 3 is answered in two parts. The proof of that lemma which uses only the contraction (S) does not close at threshold $1/45$. The same shape does close if one adds the wider terminal estimate (W) from `wide_box_short_recurrence`, with factor $44$ and threshold $1/45$ kept separate from factor $40$ and threshold $1/80$. Question 4 is answered in the negative: under the hypotheses of the oriented bound, no constants $c'$ and $C'$ satisfy $U\le c'\,xy/n^2+C'$ for every model and every integer pair $x\ge n$, $y\ge 2n$. Nothing here discharges the Wilson seed, and nothing here is a mass gap. Each bound is conditional on the cost hypothesis stated with it.
 
 ## Result
 
@@ -61,6 +61,12 @@ p_1(n,2n,\ell_3,\ell_4)\le\max\Big\{1,\frac{\ell_3}n-1\Big\}\max\Big\{1,\frac{\e
 $$
 (W) does not follow from (S). The factor $44$ is not the factor $40$, and $1/45$ is not $1/80$ and not $1/19$. If in addition $2t\le\ell_3,\ell_4\le\Lambda$ and $\theta^{2^k}\le 2\cdot 4^kt^2/\Lambda^2$, the right-hand side is strictly less than $1/22$. Since $1/22\le 1/19$, this cost meets the numerical hypothesis of Theorems 1 and 2 of YM-R107b. In the periodic $SU(2)$ Wilson theory, the remaining hypotheses of those theorems are the ones already stated there; this note does not remove any of them. When they hold and $0<z\le 1/19$, the coefficient of the area is greater than $178/(100\,n^2)$. Section 10 is the proof. This does not prove the seed, and it is not a mass gap.
 
+**No upper bound of the same shape.** Let $n\ge 1$. Suppose $A_0$ and $A_1$ satisfy the hypotheses of the oriented bound: they are positive and symmetric, each is a finite sum of real exponentials with positive weights and nonnegative eigenvalues in each of the two sides, $F_0$ obeys the contraction (S), $0<\kappa\le 1/19$, and comparisons (1) and (2) hold at the single box $(n,2n)$. There are no real constants $c'$ and $C'$, even if both may depend on $n$ but not on the model, such that
+$$
+U(x,y)\le c'\,\frac{xy}{n^2}+C'
+$$
+for every such model and every integer pair $x\ge n$, $y\ge 2n$. The witness is $A_0=1$ and $A_1=\exp\big(-\delta\, st/(2n^2)\big)$ with real $\delta\ge 4$. Section 11 checks that this witness meets those hypotheses, including (1) for every $\delta>0$ and (2) because $\kappa^{(0)}=0$. Then $U(n,2n)=\delta$ and $\kappa=\pi(\delta)<1/19$, while $\delta$ may exceed $2c'+C'$. A constant value of $U$ is not this witness. The lower bound of the oriented theorem is not reversed. A coefficient allowed to depend on $\kappa$ is not ruled out.
+
 ## Labels
 
 | Statement | Label |
@@ -77,6 +83,7 @@ $$
 | The majorants $2013/1000$, $408/100$, $838/100$, the comparisons with $1/9$ and $3/16$, $(5/8)(838/100)^2\le 44$, $\varphi^3(1/45)\le 3/16$, $c(1/19)>356/100$, and $c(z)\ge\log(1/z)$ on $(0,1/19]$ | **reproduced** by exact fractions in `november_lemma.rs` |
 | (W) for a transfer spectrum | read in `CollisionSeed.lean`, `doubling_cost_three_sixteenths`; not recompiled |
 | The same two lemmas with (S) alone, or with $44$ written in place of $40$ | not proved |
+| No constants $c',C'$, independent of the model, give $U\le c'xy/n^2+C'$ for every model obeying the oriented hypotheses | **conjectured**: a paper proof; $\pi(4)<1/19$ and the cubic coefficients are **reproduced** in `upper_gap.rs` |
 | The Wilson seed, a mass gap, confinement | not addressed (open) |
 
 ## 1. Spectral comparisons
@@ -312,7 +319,7 @@ with $44/2025<1/45$. That quadratic bound covers only two of the three enlargeme
 
 The argument uses no step that is special to $SU(2)$ and false for $U(1)$. It is an extension inside a spectral class that an abelian theory can inhabit. Any distinction between the two groups would have to appear in the input $\kappa\le 1/19$, which is not proved here. Compact $U(1)$ in four dimensions has no mass gap at weak coupling; this note does not produce one.
 
-The bound of Sections 1 through 6 does not depend on the transverse sides, because those sides were held fixed. Section 7 does not extend Lemma 2 off the dyadic grid. The note does not remove the ratio $1/2$ in the older rectangles beyond the loss already computed, and it does not give an upper bound of the same shape. Question 4 is not started. Section 10 uses $1/45$ and the factor $44$. It does not use $1/80$, the factor $40$, or $1/7480$. The seed remains a hypothesis.
+The bound of Sections 1 through 6 does not depend on the transverse sides, because those sides were held fixed. Section 7 does not extend Lemma 2 off the dyadic grid. The note does not remove the ratio $1/2$ in the older rectangles beyond the loss already computed. Section 10 uses $1/45$ and the factor $44$. It does not use $1/80$, the factor $40$, or $1/7480$. The seed remains a hypothesis. Section 11 shows that the hypotheses of the oriented bound do not give an upper bound of the same shape. That section does not produce a two-sided area law. A large slope is a counter-model to an upper bound, not a lower bound.
 
 ## 10. The November constants, once the terminal estimate is assumed
 
@@ -379,12 +386,49 @@ The numerical values $1.78$ and $0.44$ in Corollary 4 of YM-R112 are the display
 
 The two trace models in the program were not used to choose $44$, $5/8$, or $3/16$. The gas at $u=1/800$ and at $u=1/2000$ has seed cost $1.997501\times 10^{-2}$ and $7.996001\times 10^{-3}$, both at most $1/45$, and the doubled costs on $(2,4,4,4)$ and on $(2,4,4,2)$ lie under $44$ times the square. The area factors of Lemma 1 hold on the five transverse pairs that were printed. The two-mode partition function $\exp(V)+\exp(0)$ has seed cost $6.707002\times 10^{-4}$. Its cost on a box of volume $V$ equals $2\log(1+e^{-V})-\log(1+e^{-2V})$, which is positive and strictly less than $2e^{-V}$. At volumes $128$ and $64$ that upper bound lies under $44$ times the square of the seed cost; double precision underflows on those boxes, so the comparison is the logarithmic one printed in the output. These checks do not prove (W). They test the concluded inequality on two families that have the trace structure.
 
+## 11. No upper bound of the same shape
+
+The lower bound in the Result has the shape $c\,xy/n^2-C$, with $c$ and $C$ determined by the threshold $1/19$. The same shape as an upper bound, $U\le c'\,xy/n^2+C'$ with $c'$ and $C'$ independent of the model, does not follow from the hypotheses of the oriented bound.
+
+Fix $n\ge 1$ and a real number $\delta>0$. Put $A_0(s,t)=1$ and $A_1(s,t)=\exp\big(-\delta\, st/(2n^2)\big)$, and write $U=-\log(A_1/A_0)$ and $Z=A_0+A_1$. In each side, $A_0$ is the trace of the powers of the rank-one operator with eigenvalue $1$, and $A_1$ is the trace of the powers of the rank-one operator whose eigenvalue is the exponential of $-\delta$ times the other side, divided by $2n^2$. Both are symmetric in the two sides. The costs of $F_0=\log A_0$ are identically $0$, so nonnegativity, monotonicity, and (S) hold for $F_0$.
+
+At the anchor $(n,2n)$, $U(n,2n)=\delta$ and
+$$
+\kappa=2\log\big(1+e^{-\delta}\big)-\log\big(1+e^{-2\delta}\big)=:\pi(\delta).
+$$
+For $z=e^{-\delta}\in(0,1)$, $\log(1+z)<z$ and $\log(1+z^2)>0$, so $\pi(\delta)<2e^{-\delta}$. The derivative
+$$
+\pi'(\delta)=-\frac{2}{e^{\delta}+1}+\frac{2}{e^{2\delta}+1}
+$$
+is negative for $\delta>0$, because $e^{2\delta}+1>e^{\delta}+1$. Thus $\pi$ is strictly decreasing, and $\pi(\delta)\le\pi(4)$ for every $\delta\ge 4$. The partial sum of $e^{4}$ through degree $12$ is greater than $53$, so $e^{4}>53$ and $\pi(4)<2/53$. Since $2\cdot 19=38<53$, one has $2/53<1/19$, hence $0<\pi(\delta)<1/19$ for every $\delta\ge 4$.
+
+Suppose constants $c'$ and $C'$ satisfied $U(x,y)\le c'\,xy/n^2+C'$ for every model of this family and every integer pair $x\ge n$, $y\ge 2n$. At $(n,2n)$ the right-hand side equals $2c'+C'$. Choose $\delta\ge 4$ with $\delta>2c'+C'$. Then $U(n,2n)=\delta$ exceeds the right-hand side, while $\kappa=\pi(\delta)<1/19$. No such constants exist. Allowing $c'$ and $C'$ to depend on $n$ does not change the argument: once $n$ is fixed, $2c'+C'$ is a fixed real number.
+
+The same family meets the hypotheses of the oriented bound, so it is a counter-model inside that class and not only inside a wider trace class. The costs of $F_0=\log A_0$ vanish, so (S) holds for $F_0$ and $\kappa^{(0)}=0$, which is (2). For (1), put $z=e^{-\delta}\in(0,1)$. At $(n,2n)$ one has $st/(2n^2)=1$, and at $(2n,2n)$ one has $st/(2n^2)=2$, so
+$$
+e^{\pi(\delta)}=\frac{(1+z)^2}{1+z^2},\qquad y=e^{\pi(\delta)}-1=\frac{2z}{1+z^2}.
+$$
+The comparison $\delta\ge v_0(\pi(\delta))$ is $y(1+y^2)\ge 2z$. Substituting the closed form gives
+$$
+1+y^2=\frac{1+6z^2+z^4}{(1+z^2)^2},\qquad y(1+y^2)=\frac{2z\,(1+6z^2+z^4)}{(1+z^2)^3}.
+$$
+Thus the comparison is $1+6z^2+z^4\ge(1+z^2)^3$. With $w=z^2$,
+$$
+(1+w)^3-(1+6w+w^2)=w^3+2w^2-3w=w(w-1)(w+3).
+$$
+For $w\in(0,1)$ the right-hand side is negative, so $1+6z^2+z^4>(1+z^2)^3$ and (1) is strict for every $\delta>0$. The program checks the integer coefficients of this difference, and it prints $U=4$ and $v_0(\pi(4))=3.998995$ at one point. The printed value is not the proof. Since $\pi(\delta)<2e^{-\delta}$, one has $\delta<\log(1/\pi(\delta))+\log 2$. On this family the anchor value is of order $\log(1/\kappa)$. A coefficient allowed to depend on $\kappa$, and to grow like $\log(1/\kappa)$, is not ruled out and is not claimed.
+
+A constant function $U$ is not a counter-model of this kind. If $U$ were constant, the cost $\kappa^{(0)}$ of $F_0$ would vanish, and the doubling inequality behind `area_law_at` would force the constant to grow under doubling. The witness here is a pure product $st$, whose slope is free. The multiplicity family of Section 6 makes $U(n,n)$ negative. A negative value lies under every upper bound, so that family does not answer this question.
+
+Nothing in the construction distinguishes $SU(2)$ from $U(1)$. The slope $\delta$ is an input, not a consequence of a non-abelian identity. The abelian filter records no distinction.
+
 ## Evidence
 
 - `ledger/evidence/YM-R114/area_extend.rs`, output `ledger/evidence/YM-R114/area_extend.txt`.
 - `ledger/evidence/YM-R114/transverse.rs`, output `ledger/evidence/YM-R114/transverse.txt`.
 - `ledger/evidence/YM-R114/november_gate.rs`, output `ledger/evidence/YM-R114/november_gate.txt`.
 - `ledger/evidence/YM-R114/november_lemma.rs`, output `ledger/evidence/YM-R114/november_lemma.txt`.
+- `ledger/evidence/YM-R114/upper_gap.rs`, output `ledger/evidence/YM-R114/upper_gap.txt`.
 - Build and run, from the repository root, with the standard library only:
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/area_extend.rs -o grok-desk/build/area_extend
@@ -395,19 +439,22 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_gate.rs
 nice -n 19 grok-desk/build/november_gate
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_lemma.rs -o grok-desk/build/november_lemma
 nice -n 19 grok-desk/build/november_lemma
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/upper_gap.rs -o grok-desk/build/upper_gap
+nice -n 19 grok-desk/build/upper_gap
 ```
-- All four outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. `november_lemma.txt` prints $\varphi^3(1/45)\le 3/16$, the terminal square at most $44/2025$, and $c(1/19)>356/100$. No external page was opened.
+- All five outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. `november_lemma.txt` prints $\varphi^3(1/45)\le 3/16$, the terminal square at most $44/2025$, and $c(1/19)>356/100$. `upper_gap.txt` prints the partial sum $26145442816/479001600$, the lines $\pi(4)=3.596445\times 10^{-2}$ and $\pi(40)=8.496709\times 10^{-18}$, `at delta=4, U=4, v0(pi(4))=3.998995`, and the cubic coefficients $0,-3,2,1$ with the factor $w^2+2w-3$. The proof that $\pi(4)<1/19$ is $e^4>53$ together with $38<53$, not the floating-point value of $\pi(4)$. No external page was opened.
 
 ## Not done, not checked
 
 - The comparison $p_1(n,2n,\ell,d)\le(\ell/L)p_1(n,2n,L,d)$ for a non-dyadic transverse side, and therefore the extension of Lemma 2 and Corollary 4 of YM-R112 off the dyadic grid.
-- Question 4 of the packet: an upper bound of the same shape as the lower bound.
 - A recompilation of `doubling_cost_three_sixteenths`. (W) is used as the statement read in `CollisionSeed.lean`.
-- A Lean statement of the oriented bound. No Lean build was run.
+- A Lean statement of the oriented bound and of the November lemma in Section 10. No Lean build was run.
 - The contraction (S) for the gas outside the sampled window, and (S) for the multiplicity sector $F_1$ outside sides $1$ through $12$. The oriented bound's proof invokes (S) for $F_0$ only through `square_cost_le` at the box of side $n$.
 - Sharpness of $5$ and of $29/25$. Both are majorants.
 - The massive Gaussian field and the two-dimensional $\mathbb Z_2$ gauge theory named in the packet.
 - Whether $C$ can be lowered by a bound on $U$ inside the square $n\le x,y<2n$ under the Wilson sign, beyond the trivial $U>0$.
+- The derivative of $\pi$ and the inequality $\log(1+z)<z$ are paper arguments. The sample of $\pi$ on $0.5,1.5,\ldots,20.5$ is a numerical illustration. The printed value of $\pi(40)$ is a floating-point display. The line that $U=40$ exceeds a combination at most $39$ illustrates one number; the quantification over all $c'$ and $C'$ is the argument in Section 11.
+- A coefficient allowed to depend on $\kappa$ was neither proved nor refuted.
 
 ## Questions for a reviewer
 
@@ -415,6 +462,8 @@ nice -n 19 grok-desk/build/november_lemma
 - `square_cost_le` uses symmetry of $F_0$ to identify $p_2(2n,n)$ with $\kappa^{(0)}$. The Result lists that symmetry. A reading that drops it is not covered.
 - The negative family is a weighted trace. For a Hilbert-space trace, take an integer multiplicity whose logarithm is within $e^{-100}$ of $200$, and then increase that integer. The margins printed for $M=80$ are $0.016$ in $\kappa$ and $0.001$ in the floor. Please check that those margins absorb the rounding.
 - The November form assumes (W) in addition to (S). Please check that `doubling_cost_three_sixteenths` is the estimate used at the third image, and that a frozen transverse side is covered by the larger majorant.
+- Please check the identity $y=2z/(1+z^2)$ and the factorization $(1+w)^3-(1+6w+w^2)=w(w-1)(w+3)$. Those two lines are what place every $\delta>0$ inside comparison (1). The floating-point line at $\delta=4$ is not that proof.
+- The constants $c'$ and $C'$ are not allowed to depend on the model or on $\kappa$. A reading that lets the coefficient grow with $\log(1/\kappa)$ is not answered by Section 11.
 
 ## Self-review
 
@@ -424,7 +473,7 @@ The referee's checks that were actually tried:
 - At $x=L$ the interpolation adds a nonnegative multiple of $B$ and is strictly looser than $G(L)$, unless $B=0$. The inequality remains valid. At $x=2L-1$ one uses $W(2L)$, one step past $x$. That is the chord already proved for $x\le 2L$.
 - The case $y=2n$ reduces to $U(x,2n)-G(x)\ge(x/n)\alpha(\kappa)$, which is weaker than the lower bound on $U(x,2n)$ alone because $G\ge 0$ and $\alpha(\kappa)<v_0(\kappa)-\kappa$. No circular use of the second comparison.
 - Replacing $C=2\alpha$ by $C=\alpha$ fails as a general argument from $U>0$ alone. At $x=y=2n-1$, the area term $\alpha\,xy/(2n^2)$ tends to $2\alpha$ for large $n$, so subtracting only $\alpha$ leaves a positive right-hand side with no lower bound on $U$ in that square.
-- The multiplicity family was built to break $\rho<1$ at $(n,n)$ while preserving the anchor. It does. The same model does not break the oriented bound: the program's worst gap on that region is positive. A constant positive $U$ is not a counter-model to a two-sided bound of this type, and it is not used as one. If $U$ were constant, $\kappa^{(0)}=0$, and (1) held, `area_law_at` would force the constant to grow under doubling. That obstruction is why the negative example is a second mode with a large weight, not a constant.
+- The multiplicity family was built to break $\rho<1$ at $(n,n)$ while preserving the anchor. It does. The same model does not break the oriented bound: the program's worst gap on that region is positive. A constant positive $U$ is not a counter-model to a two-sided bound of this type, and it is not used as one. If $U$ were constant, $\kappa^{(0)}=0$, and (1) held, `area_law_at` would force the constant to grow under doubling. That obstruction is why the counter-model for the additive lower bound is a second mode with a large weight, not a constant. The upper bound in Section 11 uses a different witness.
 - The factor $5$ was compared with the rectangle constant $17/25$, not with $c(\kappa)$ itself. The new bound is weaker on the old rectangles, as the gap $(108/25)\kappa+(29/25)\kappa^2$ shows.
 - For question 2, the gas identity was expanded term by term before the program was trusted. A model with a small prefactor was not used: the gas written here has prefactor $1$. The surface decrease is one pair of boxes, which is enough to kill a universal monotonicity statement, and is not a statement about every surface box. The proportional comparison was not called true on the strength of those two families.
 - Line by line against the Result: the trace weights, symmetry, (S) for $F_0$, $0<\kappa\le 1/19$, (1), and (2) are each used. The sign $0<\rho<1$ on every box is used only for the additive form. The transverse sides do not vary in Sections 1 through 6. Those sections do not call the short-side recurrence at $1/80$ or the November recurrence at $1/45$.
@@ -433,3 +482,7 @@ The referee's checks that were actually tried:
 - The comparison $1/22\le 1/19$ is the step that lets Theorems 1 and 2 of YM-R107b be cited. It was checked. Those theorems were not re-proved, and $\beta>0$ was not dropped.
 - The constant $1.78/n^2$ was not copied from the factor $40$. It is $c(1/19)/2$ with $c(1/19)>356/100$. The certificate uses an upper bound of $\exp(1/19)$ and of $\exp(1708/475)$, not a decimal evaluation of $c$.
 - The two-mode row does not measure the doubled cost in double precision. The printed comparison is $2e^{-V}\le 44\kappa^2$ through logarithms. The gas rows are ordinary double-precision values, and both seed costs are at most $1/45$. Neither family was used to choose $44$.
+- A constant $U$ was tried as a witness for the missing upper bound and rejected. If $U$ is constant then $\kappa^{(0)}=0$, and `area_law_at` forces the constant to grow under doubling. The multiplicity family of Section 6 makes $U(n,n)$ negative, which lies under every upper bound, so it does not break one.
+- The slope $\delta$ was then taken as the witness. It is an input, not a non-abelian identity, so the abelian filter records no distinction between $SU(2)$ and $U(1)$. An earlier reading left large $\delta$ unchecked against (1), because $v_0(\kappa)$ tends to infinity as $\kappa\to 0$. The closed form $y=2e^{-\delta}/(1+e^{-2\delta})$ shows that $v_0(\pi(\delta))$ stays strictly below $\delta$ for every $\delta>0$. The family therefore sits inside the oriented hypotheses, and $U(n,2n)=\delta$ still exceeds any fixed $2c'+C'$.
+- The sample of $\pi$ and the printed value $\pi(40)$ were not used as the proof that $\pi(4)<1/19$. That proof is the partial sum of $e^4$ through degree $12$, which is greater than $53$, together with $2\cdot 19=38<53$. The comparison of $40$ with $39$ is one number. It does not quantify over $c'$ and $C'$; Section 11 does.
+- Line by line against the negative statement in the Result: $n\ge 1$ is fixed first; the model is required to meet positivity, symmetry, the exponential representation, (S) for $F_0$, $0<\kappa\le 1/19$, and (1) and (2) at $(n,2n)$; the shape is $U\le c'\,xy/n^2+C'$ on $x\ge n$, $y\ge 2n$; and $c',C'$ may depend on $n$ but not on the model. The threshold $1/19$ is not $1/45$, not $1/80$, and not $1/7480$. The seed is not discharged, and the statement is not a mass gap.
