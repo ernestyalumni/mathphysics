@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R120.md](../
 
 ## Result
 
-Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\). Item 8 is a counter-model, outside the cost hypothesis of item 6, to the flux coefficient with that hypothesis removed. Item 9 is a paper proof of the pure factor for one family of ordinary traces. The factor stays open for a general ordinary trace.
+Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\). Item 8 is a counter-model, outside the cost hypothesis of item 6, to the flux coefficient with that hypothesis removed. Item 9 is a paper proof of the pure factor for one family of ordinary traces. Item 10 is a paper proof for a second family, the six pair powers. The factor stays open for a general ordinary trace.
 
 1. **Monotonicity fails under a small seed.** Let the class be the permutation-invariant ordinary traces on the positive integer 4-tuples. In that class \(p_1\) is neither nondecreasing nor nonincreasing in a transverse side, even after imposing \(\kappa(t)<1/80\). The gas at \(u=1/1280\) and \(t=1\) is strictly increasing and has \(\kappa(1)<1/80\). The trace \(Z=1+2^{-V}\) is strictly decreasing in a transverse side and satisfies \(0<\kappa(t)<1/128<1/80\) for every integer \(t\ge 1\). These models are not the Wilson theory.
 
@@ -20,7 +20,7 @@ p_1(n,2n,L,M)\le\max\left\{1,\frac{L}{n}-1\right\}\max\left\{1,\frac{M}{n}-1\rig
 $$
 The one-side form of Lemma 1 and the statement of Lemma 2 are used as written in that note and are not re-derived. The factor \(1/2\) is the repaired bound in Section 5 of YM-R114b. For \(k\ge 1\) the extra term is larger than the dyadic cost by a factor that grows with \(2^k\) and with \(M/t\). The bound does not put the off-grid cost under \(1/19\).
 
-The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for every ordinary trace, on boxes whose four sides are at least \(2t\), is not decided. Item 9 is a paper proof for the family \(R^V+\sum_i K^{V/x_i}\). Item 4 shows that a seed at one scale does not restore the factor on every smaller box. Section 8 records fourteen boxes, all of whose sides are at least \(2t\), on which the factor holds for two ordinary traces. Those boxes are not counterexamples. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
+The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for every ordinary trace, on boxes whose four sides are at least \(2t\), is not decided. Item 9 is a paper proof for the family \(R^V+\sum_i K^{V/x_i}\). Item 10 is a paper proof for \(R^V+\sum_{i<j}K^{x_ix_j}\). Item 4 shows that a seed at one scale does not restore the factor on every smaller box. Section 8 records fourteen boxes, all of whose sides are at least \(2t\), on which the factor holds for two ordinary traces. Those boxes are not counterexamples. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
 
 4. **A seed at one scale does not restore the factor on every box.** The partition function \(Z=2^V+\sum_{i=1}^4 3^{V/x_i}\) is a permutation-invariant ordinary trace. It satisfies \(\kappa(2)<1/80\), and
 $$
@@ -49,6 +49,12 @@ The non-strict form of the first comparison is display (C) in Section 6 of the r
 
 9. **One power-sum family cannot meet a small seed and break the factor.** Let \(R\ge 1\), \(K\ge 2\), and \(t\ge 1\) be integers, and let \(Z=R^V+\sum_{i=1}^4 K^{V/x_i}\). If \(K\ge R^t\), then \(\kappa(t)>\log 2>1/2>1/80\). If \(R\ge 2\) and \(K\le R^t-1\), then on every box whose four sides are at least \(2t\), \(p_1\) is strictly decreasing in each transverse side, so \(p_1(X_\ell)<(\ell/L)\,p_1(X)\) whenever \(L<\ell\le 2L\). Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false: \(R=20\), \(K=19\), \(t=1\) has \(K=R^t-1\) and \(\kappa(1)>\log 2\). The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The factor for a general ordinary trace remains open.
 
+10. **The six pair powers split at \(R^{2t^2}\).** Let \(R\ge 1\), \(K\ge 2\), and \(t\ge 1\) be integers, and let \(Z=R^V+\sum_{i<j}K^{x_ix_j}\). If \(K\ge R^{2t^2}\), then \(\kappa(t)>\log 2>1/2>1/80\). If \(R\ge 2\) and \(K\le R^{2t^2}-1\), then on every box whose four sides are at least \(2t\), \(p_1\) is strictly decreasing in each transverse side. Whenever \(L<\ell\) and both boxes have all four sides at least \(2t\),
+$$
+p_1(X_\ell)<\frac{\ell}{L}\,p_1(X).
+$$
+Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false. At \(R=2\), \(K=3\), and \(t=1\), one has \(K=R^{2t^2}-1\) and \(\kappa(1)>\log 2\). At \(R=2\), \(K=2\), and \(t=1\), the same inequality \(K\le R^{2t^2}-1\) holds, \(\kappa(1)<\log 2\), and \(\kappa(1)>1/80\). The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The factor for a general ordinary trace remains open.
+
 ## Labels
 
 | Statement | Label |
@@ -66,6 +72,7 @@ The non-strict form of the first comparison is display (C) in Section 6 of the r
 | The period comparison on the two matrices of Section 8 | **reproduced** by `positive_traces.rs`. It is not a Wilson observable and not the constant \(219/8\) |
 | Item 8, the flux coefficient without a small vacuum cost | **conjectured**: a paper proof in Section 8. The integers are **reproduced** by `positive_traces.rs` |
 | Item 9, the pure factor for \(R^V+\sum_i K^{V/x_i}\) | **conjectured**: a paper proof in Section 9. It is not the general factor. The integers are **reproduced** by `pure_factor_family.rs` |
+| Item 10, the pure factor for \(R^V+\sum_{i<j}K^{x_ix_j}\) | **conjectured**: a paper proof in Section 10. It is not the general factor. The integers are **reproduced** by `pure_factor_pairs.rs` |
 | The coefficient of item 6 on the sampled planes of Section 8, for the two sector traces | **conjectured** for every dominating plane of \(S_b\), and for every plane of \(S_a\): a paper proof in Section 8. The sampled planes are **reproduced** |
 | Convergence along every integer box; both transverse sides off the grid | not claimed |
 | The seed for the Wilson theory | not claimed |
@@ -398,11 +405,81 @@ Each one-step decrease may be repeated. If \(L<\ell\le 2L\), then \(p_1(X_\ell)<
 
 **What the sample adds.** The program checks \(26\) parameter triples. Every triple with \(K\ge R^t\), and every triple with \(R=1\), satisfies \(Z_s^2>2Z_d\). There are \(14\) such triples. On the \(83\) comparisons with \(R\ge 2\), \(K\le R^t-1\), and every side at least \(2t\), the pure factor and the one-step decrease are strict. The volume of a tested box is at most \(1024\). The parameter \(R=20\), \(K=19\), \(t=1\) is one of them. The pure sum at \(K=2\), with no vacuum, still breaks the factor at \((4,8,3,8)\). The trace \(R=2\), \(K=3\) still breaks the factor \(3/2\) at \((1,2,2,3)\).
 
-The same program tested \(Z=R^V+\sum_{i<j}K^{x_ix_j}\) and \(Z=R^V+K^{x_1x_2x_3+x_1x_2x_4+x_1x_3x_4+x_2x_3x_4}\) on \(36\) boxes at \(t=1\), retaining a parameter only when \(80Z_s^2<81Z_d\). No retained box broke the factor. Six pair parameters and one triple parameter met the screen. The screen is sufficient for \(\kappa<1/80\) and is not necessary. Those two families are not decided. The gas of Section 1 is not in the power-sum family. It still meets \(\ell/L\) exactly, so the coefficient is not improved.
+The same program tested \(Z=R^V+\sum_{i<j}K^{x_ix_j}\) and \(Z=R^V+K^{x_1x_2x_3+x_1x_2x_4+x_1x_3x_4+x_2x_3x_4}\) on \(36\) boxes at \(t=1\), retaining a parameter only when \(80Z_s^2<81Z_d\). No retained box broke the factor. Six pair parameters and one triple parameter met the screen. The screen is sufficient for \(\kappa<1/80\) and is not necessary. The pair-face family is decided in Section 10, by a different argument. The summed-triple family is not decided. The gas of Section 1 is not in the power-sum family. It still meets \(\ell/L\) exactly, so the coefficient is not improved.
+
+## 10. The six pair powers split at \(R^{2t^2}\)
+
+Let \(R\ge 1\), \(K\ge 2\), and \(t\ge 1\) be integers, and let
+$$
+Z(x)=R^V+\sum_{1\le i<j\le 4}K^{x_ix_j}.
+$$
+Fix \(x_2,x_3,x_4\). As a function of \(x_1\), the vacuum is \((R^{x_2x_3x_4})^{x_1}\). Each pair that meets side \(1\) is \((K^{x_j})^{x_1}\). Each of the other three pairs is independent of \(x_1\), so it is the eigenvalue \(1\) with multiplicity \(K^{x_ax_b}\). Coinciding bases merge. The same listing applies in every direction. This is a permutation-invariant ordinary trace. It is not a Wilson partition function. No step distinguishes \(SU(2)\) from \(U(1)\). The Wilson seed is not used.
+
+If \(K\ge R^{2t^2}\), then \(\kappa(t)>\log 2\). If \(R\ge 2\) and \(K\le R^{2t^2}-1\), then on every box whose four sides are at least \(2t\), \(p_1\) is strictly decreasing in each transverse side. For \(L<\ell\), with both boxes of sides at least \(2t\),
+$$
+p_1(X_\ell)<\frac{\ell}{L}\,p_1(X).
+$$
+Section 2 records \(\log 2>1/2>1/80\). A trace in this family with \(\kappa(t)\le 1/80\) is therefore in the second case. For \(R=1\), one has \(R^{2t^2}=1\), so every such trace is in the first case.
+
+The converse is false. At \(R=2\), \(K=3\), and \(t=1\), one has \(K=4-1\) and \(Z(1,2,2,2)=526\), \(Z(2,2,2,2)=66022\), with \(526^2>2\cdot 66022\), so \(\kappa(1)>\log 2\). At \(R=2\), \(K=2\), and \(t=1\), one has \(K\le 3\), \(Z(1,2,2,2)=316\), and \(Z(2,2,2,2)=65632\), with \(316^2<2\cdot 65632\), so \(\kappa(1)<\log 2\). The same pair satisfies \(159\cdot 316^2>161\cdot 65632\). The bound \(e^{1/80}<161/159\), derived below, then gives \(\kappa(1)>1/80\). A place on the decreasing side is not a small seed cost.
+
+**The large-cost half.** Let \(P=K^{4t^2}\) and \(W=R^{8t^4}\). The hypothesis \(K\ge R^{2t^2}\) is \(P\ge W\). On the seed \((t,2t,2t,2t)\) the three pairs among the long sides are each \(P\). The vacuum and the three pairs that meet the short side are nonnegative, so \(Z_s\ge 3P\). The doubled cube is \(Z_d=W^2+6P\le P^2+6P\). Then
+$$
+Z_s^2-2Z_d\ge 9P^2-2(P^2+6P)=P(7P-12).
+$$
+Here \(P\ge 2^4=16\), and \(7\cdot 16-12=100>0\). Thus \(e^{\kappa(t)}>2\).
+
+**The decreasing half.** Assume \(R\ge 2\) and \(K\le R^{2t^2}-1\), and let every side be at least \(2t\). Write \(U=R^V\), \(\varphi_{ab}=K^{x_ax_b}/U\), and \(\Sigma=\sum_{a<b}\varphi_{ab}\), so \(Z=U(1+\Sigma)\). Let \(m=R^{2t^2}\). Then \(m\ge 4\). For the pair \(\{a,b\}\), with complementary sides \(c,d\),
+$$
+\varphi_{ab}=\Bigl(\frac{K}{R^{x_cx_d}}\Bigr)^{x_ax_b}\le\Bigl(\frac{m-1}{m^2}\Bigr)^{x_ax_b},
+$$
+because \(x_cx_d\ge 4t^2\). The quadratic \(3m^2-16m+16=(3m-4)(m-4)\) is nonnegative for every integer \(m\ge 4\), and it vanishes only at \(m=4\). Thus \((m-1)/m^2\le 3/16\). The pair product \(x_ax_b\) is at least \(4\), and the base is at most \(3/16<1\), so \(\varphi_{ab}\le(3/16)^4=81/65536\). Hence
+$$
+\Sigma\le\frac{6\cdot 81}{65536}=\frac{243}{32768}.
+$$
+The transcript checks \(243<256\), so \(\Sigma<1/128\). The vacuum is at least \(2^{16}=65536\).
+
+Doubling side \(1\) replaces the relative pairs by
+$$
+\eta=\varphi_{12}^2+\varphi_{13}^2+\varphi_{14}^2+\frac{\varphi_{23}+\varphi_{24}+\varphi_{34}}{U}.
+$$
+Each square is at most \((81/65536)\) times its root, and \(1/U\le 1/65536\), so \(\eta\le(82/65536)\Sigma=(41/32768)\Sigma\). Let \(\delta=41/32768\) and \(\Sigma_*=243/32768\). Let \(y=e^{p_1}-1\). Then
+$$
+y=\frac{2\Sigma+\Sigma^2-\eta}{1+\eta}.
+$$
+The numerator is strictly larger than \(2\Sigma-\eta\) because \(\Sigma^2>0\), and \((2\Sigma-\eta)/(1+\eta)\) decreases as \(\eta\) increases. Since \(\eta\le\delta\Sigma\) and \(\Sigma\le\Sigma_*\),
+$$
+y>\Sigma\cdot\frac{2-\delta}{1+\delta\Sigma_*}=\Sigma\cdot\frac{65495\cdot 32768}{32768^2+9963}.
+$$
+Here \(2-\delta=(65536-41)/32768\) and \(\delta\Sigma_*=9963/32768^2\). The transcript checks \(41\cdot 243=9963\).
+
+Increase one transverse side by one, and write \(\Sigma'\) and \(y'\) for the new box. A pair that meets the increased side is multiplied by \((K/R^{x_cx_d})^{x_b}\), where \(x_b\ge 2\) is its other side and the complementary product is at least \(4t^2\). That factor is at most \((3/16)^2=9/256\). A pair that avoids the increased side keeps its exponent and is divided by \(R\) to the product of the other three sides, which is at least \(8\), so the factor is at most \(2^{-8}=1/256\). All six weights are positive, and \(1/256<9/256\), so \(\Sigma'<(9/256)\Sigma\). The new box still has all sides at least \(2t\), and \(\Sigma'<(9/256)\Sigma_*<1/128\). Its own \(\eta'\) is positive, so
+$$
+y'<\Sigma'\Bigl(2+\Sigma'\Bigr)<\Sigma'\cdot\frac{257}{128}<\Sigma\cdot\frac{9\cdot 257}{256\cdot 128}=\Sigma\cdot\frac{2313}{32768}.
+$$
+The transcript checks \(9\cdot 257=2313\), \(256\cdot 128=32768\), and
+$$
+2313\,(32768^2+9963)<65495\cdot 32768^2.
+$$
+Therefore \(y'<y\). Hence \(e^{p_1}\) strictly decreases, and so does \(p_1\).
+
+Each one-step decrease may be repeated. If \(L<\ell\) and every intermediate box has sides at least \(2t\), then \(p_1(X_\ell)<p_1(X)\). Since \(\ell/L>1\) and \(p_1(X)>0\), the pure factor holds strictly. The restriction \(\ell\le 2L\) is not required.
+
+**The comparison \(e^{1/80}<161/159\).** For every integer \(k\ge 1\), \(k!\ge 2^{k-1}\). The case \(k=1\) is equality. If \((k-1)!\ge 2^{k-2}\) and \(k\ge 2\), then \(k!=k(k-1)!\ge 2\cdot 2^{k-2}=2^{k-1}\). At \(k=3\), \(6>4\). For \(0<y<2\), the term of degree \(3\) is therefore strictly smaller than \(y^3/2^{2}\), and every other term is at most its own geometric term. Hence
+$$
+\sum_{k\ge 2}\frac{y^k}{k!}<\sum_{k\ge 2}\frac{y^k}{2^{k-1}}=\frac{y^2}{2-y}.
+$$
+Thus \(e^y<1+y+y^2/(2-y)\). At \(y=1/80\), the last term is \(1/12720\), and
+$$
+e^{1/80}<1+\frac{1}{80}+\frac{1}{12720}=\frac{12880}{12720}=\frac{161}{159}.
+$$
+The transcript checks \(80\cdot 159=12720\), \(6400\cdot 159=80\cdot 12720\), and \(12720+159+1=12880\). A ratio of partition functions strictly above \(161/159\) is therefore a seed cost strictly above \(1/80\).
+
+**What the sample adds.** The program checks \(16\) parameter triples. Every triple with \(K\ge R^{2t^2}\) satisfies \(Z_s^2>2Z_d\). On the triples with \(R\ge 2\) and \(K\le R^{2t^2}-1\), the pure factor and the one-step decrease are strict on \(21171\) comparisons. For \(t=1\) the volume is at most \(400\). For \(t=2\) the only sampled parameter is \(R=2\), \(K=2\), and the volume is at most \(625\). The parameter \(R=4\), \(K=2\), \(t=1\) meets \(80Z_s^2<81Z_d\). The parameter \(R=4\), \(K=15\), \(t=1\) lies on the decreasing side and has seed cost above \(\log 2\). These volumes are not the range of the argument. The pure sum at \(K=2\), with no vacuum, still breaks the factor at \((4,8,3,8)\). The gas at \(M=2\) still meets the factor exactly on the tested step from \((2,2,2,3)\) to \((2,2,2,4)\). The gas is not in this family, so the coefficient \(\ell/L\) is not improved.
 
 ## Evidence
 
-The five programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, `ledger/evidence/YM-R120/plane_coeff.txt`, `ledger/evidence/YM-R120/positive_traces.txt`, and `ledger/evidence/YM-R120/pure_factor_family.txt` end with `ALL CHECKS PASSED`.
+The six programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, `ledger/evidence/YM-R120/plane_coeff.txt`, `ledger/evidence/YM-R120/positive_traces.txt`, `ledger/evidence/YM-R120/pure_factor_family.txt`, and `ledger/evidence/YM-R120/pure_factor_pairs.txt` end with `ALL CHECKS PASSED`.
 
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/seed_monotone.rs -o build/seed_monotone
@@ -415,11 +492,13 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/positive_traces.
 nice -n 19 build/positive_traces
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_family.rs -o build/pure_factor_family
 nice -n 19 build/pure_factor_family
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_pairs.rs -o build/pure_factor_pairs
+nice -n 19 build/pure_factor_pairs
 ```
 
 ## Not done, not checked
 
-- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 4 breaks the factor only on a box with a side shorter than the seed scale. Section 8 finds no failure on fourteen such boxes. Section 9 gives a paper proof for \(Z=R^V+\sum_i K^{V/x_i}\): either \(\kappa(t)>\log 2\), or the cost is strictly decreasing in each transverse side. The pair-face family and the summed-triple family were sampled only. The \(K=2\) sum with no vacuum has cube cost greater than \(1/80\).
+- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 4 breaks the factor only on a box with a side shorter than the seed scale. Section 8 finds no failure on fourteen such boxes. Section 9 gives a paper proof for \(Z=R^V+\sum_i K^{V/x_i}\), and Section 10 gives a paper proof for \(Z=R^V+\sum_{i<j}K^{x_ix_j}\): in each family, either \(\kappa(t)>\log 2\), or the cost is strictly decreasing in each transverse side on boxes of sides at least \(2t\). The summed-triple family was sampled only. The \(K=2\) sum with no vacuum has cube cost greater than \(1/80\).
 - Both transverse sides off the grid at once. A doubling cost on a plane other than \((n,2n)\). A doubling cost on a box whose four sides are arbitrary integers at least \(2t\). The factor \((2^{k+1}-1)^2\) was evaluated only at \(k=1\) and \(k=2\), on the boxes of Section 8. Item 6 does not close these.
 - Convergence along every integer box whose smallest side tends to infinity. Item 5 stops when two sides leave the grid, and when one side exceeds \(2L\). The missing cost bound is named in Section 5.
 - A single reference length in place of \(n_k=2^{k+3}t\). Item 6 includes every positive integer plane that dominates \((n_k,2n_k)\) at one \(k\), and it does not include an arbitrary plane above one fixed multiple of \(t\). The transverse sides in that item stay inside \(I_k\).
@@ -437,7 +516,9 @@ In Section 6, display (A) is applied to the value of \(U(B)\) from Theorem 2, no
 
 In Section 8, the witness fails the coefficient only after its vacuum cost has left the hypothesis \(h\le 1/200\). The sector traces meet the coefficient with room coming from \(\log 2\), not from the subtraction \((17/25)h\). The matrix test uses a slice observable of a \(2\times 2\) transfer matrix. The value \(h=3\) is the first integer the program found, not a closed form.
 
-In Section 9, the split is \(K\ge R^t\) against \(K\le R^t-1\). A side of length \(2\) is allowed only when \(t=1\), which forces \(R\ge 3\) in the decreasing half. The factor \(16/6561\) is not attained by every term at once, because the side being increased is multiplied by at most \(1/6561\). The sample volume \(1024\) is not the range of the proof. The pair-face and summed-triple samples are not that proof.
+In Section 9, the split is \(K\ge R^t\) against \(K\le R^t-1\). A side of length \(2\) is allowed only when \(t=1\), which forces \(R\ge 3\) in the decreasing half. The factor \(16/6561\) is not attained by every term at once, because the side being increased is multiplied by at most \(1/6561\). The sample volume \(1024\) is not the range of the proof. The summed-triple sample is not that proof. Section 10 is a separate argument.
+
+In Section 10, the split is \(K\ge R^{2t^2}\) against \(K\le R^{2t^2}-1\). The quadratic \((3m-4)(m-4)\) is the reason the base is at most \(3/16\), with equality only at \(m=4\). The factor \(9/256\) is not attained by every pair at once: the three pairs that avoid the increased side are multiplied by at most \(1/256\). The bound \(e^{1/80}<161/159\) is used only to place \(R=2\), \(K=2\), \(t=1\) strictly above \(1/80\). The sample volumes \(400\) and \(625\) are not the range of the proof.
 
 ## Self-review
 
@@ -450,3 +531,5 @@ The trace of Section 4 was not used to choose the factor \(3/2\): that factor is
 The series majorant for \(e^4\) is an upper bound. It was not used as a lower bound. The comparison \(e^{32/7}<100\) is the direction that puts \((\log 100)/128\) above \(1/28\). The reverse comparison would not support item 6. The absorption subtracts the largest allowed vacuum cost, \(h=1/200\), not a smaller one. A square of side \(n_k\) fails \(\max\ge 2n_k\) and was not put inside the claim. The gas of Section 1 and the trace of Section 4 were not charged against item 6: that item is a lower bound on \(-\log\rho\) under Theorem 2, not a statement about those partition functions. The further-doubling paragraph of the review was not used to enlarge \(I_k\). No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not discharged.
 
 The cleared form of the pure factor was locked on \((1,2,2,3)\) before it was used on the fourteen boxes: the left side is larger there, as in Section 4, and the repaired bound goes the other way. The same direction was locked again on the pure sum at \((4,8,3,8)\) before the safe power-sum boxes were accepted. A first screen asked every trace with \(K\le R^t-1\) to satisfy \(\kappa\le 1/80\). The parameter \(R=20\), \(K=19\), \(t=1\) has seed cost above \(\log 2\) and still lies on the decreasing side of the split, so that screen was not used in item 9. The boundary \(K=R^t\) was not charged against the factor under \(\kappa\le 1/80\). The flux coefficient is the opposite comparison, \(A_0^{128}\) against \(A_1^{128}\,100^{x_1x_2}\). A first draft of the program required that product to dominate \(A_0^{128}\). The lock \(4^{128}>100^2\), and the lock \(36^8>90^6\) for a drop of \(H\), were added before the transcript was accepted. The witness was not charged against item 6. Its cost is larger than \(\log 2\), and the coefficient is still a lower bound at \((8,16)\). The failure at \((20,40)\) uses \(A_0<2^{41}\) and \(5^{10}>2^{23}\), both strict. The sector trace \(S_a\) beats the coefficient by \(2^{63}>5\), on every plane, so it was not used as evidence that domination is necessary. The Taylor majorant was used only as an upper bound of the exponential. The partial sum of \(e^{1/5}\) was used only as a lower bound, to place \(p\) under \(1/5\).
+
+The pair split was not given the screen that failed for the power sum. The parameter \(R=2\), \(K=3\), \(t=1\) lies on the decreasing side and has seed cost above \(\log 2\), and \(R=2\), \(K=2\), \(t=1\) lies on that side with seed cost below \(\log 2\) and above \(1/80\). Neither was required to satisfy \(\kappa\le 1/80\). The boundary \(K=R^{2t^2}\) was not charged against the factor under \(\kappa\le 1/80\). The comparison \(e^{1/80}<161/159\) is an upper bound of the exponential, used only to place one seed above \(1/80\). It was not used as a lower bound, and it was not used to accept a box. The direction of the cleared factor was locked on the pure sum at \((4,8,3,8)\), and the gas equality was locked on one step, before the safe pair boxes were accepted. The factor \(9/256\) was not treated as a multiplier of every pair. The volumes \(400\) and \(625\) were not treated as the range of Section 10.

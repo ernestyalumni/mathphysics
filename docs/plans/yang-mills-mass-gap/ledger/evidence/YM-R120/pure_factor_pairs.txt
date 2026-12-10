@@ -1,0 +1,94 @@
+ok (3m-4)(m-4) = 0 at m=4
+ok 16(m-1) = 3 m^2 at m=4
+ok 16(m-1) < 3 m^2 at m=5
+ok 16(m-1) < 3 m^2 at m=8
+ok 16(m-1) < 3 m^2 at m=16
+ok 3^4 = 81
+ok 2^16 = 65536
+ok six pair weights: 6*81 = 486
+ok 486/65536 < 512/65536 = 1/128
+ok 243/32768 < 1/128
+ok 82/65536 = 41/32768
+ok 41*243 = 9963
+ok 9*257 = 2313
+ok 256*128 = 32768
+ok 2313/32768 < 65495*32768/(32768^2+9963)
+ok 7*16 - 12 = 100
+ok P(7P-12) > 0 at P=16
+ok 80*159 = 12720
+ok y^2/(2-y) = 1/12720 at y=1/80
+ok 1 + 1/80 + 1/12720 = 12880/12720
+ok 12880/12720 = 161/159
+ok 3! > 2^2, so the geometric majorant is strict
+ok 1! >= 2^0
+ok 2! >= 2^1
+ok 3! >= 2^2
+ok 4! >= 2^3
+ok 5! >= 2^4
+ok 6! >= 2^5
+ok 7! >= 2^6
+ok 8! >= 2^7
+ok Z(1,2,2,2) = 316 at R=2 K=2
+ok Z(2,2,2,2) = 65632 at R=2 K=2
+ok R=2 K=2 t=1 has kappa < log 2
+ok R=2 K=2 t=1 has Z^2/Z_d > 161/159
+ok Z(1,2,2,2) = 526 at R=2 K=3
+ok Z(2,2,2,2) = 66022 at R=2 K=3
+ok R=2 K=3 t=1 has kappa > log 2
+ok Z(1,2,2,2) = 1072 at R=2 K=4
+ok Z(2,2,2,2) = 67072 at R=2 K=4
+ok R=2 K=4 t=1 has kappa > log 2
+ok pure sum K=2 breaks ell/L at (4,8,3,8)
+ok gas at M=2 meets ell/L on (2,2,2,3) to (2,2,2,4)
+ok power sum R=4 K=2 decreases on (2,3,2,2)
+ok split covers R=1 K=2 t=1
+ok kappa>log2 R=1 K=2 t=1
+pairs R=1 K=2 t=1 safe=false kappa_gt_log2=true above_161=true screen_81=false boxes=0 breaks=0
+ok split covers R=1 K=3 t=1
+ok kappa>log2 R=1 K=3 t=1
+pairs R=1 K=3 t=1 safe=false kappa_gt_log2=true above_161=true screen_81=false boxes=0 breaks=0
+ok split covers R=2 K=2 t=1
+ok no safe break R=2 K=2 t=1
+pairs R=2 K=2 t=1 safe=true kappa_gt_log2=false above_161=true screen_81=false boxes=2340 breaks=0
+ok split covers R=2 K=3 t=1
+ok no safe break R=2 K=3 t=1
+pairs R=2 K=3 t=1 safe=true kappa_gt_log2=true above_161=true screen_81=false boxes=2340 breaks=0
+ok split covers R=2 K=4 t=1
+ok kappa>log2 R=2 K=4 t=1
+pairs R=2 K=4 t=1 safe=false kappa_gt_log2=true above_161=true screen_81=false boxes=0 breaks=0
+ok split covers R=2 K=5 t=1
+ok kappa>log2 R=2 K=5 t=1
+pairs R=2 K=5 t=1 safe=false kappa_gt_log2=true above_161=true screen_81=false boxes=0 breaks=0
+ok split covers R=3 K=2 t=1
+ok no safe break R=3 K=2 t=1
+pairs R=3 K=2 t=1 safe=true kappa_gt_log2=false above_161=true screen_81=false boxes=2340 breaks=0
+ok split covers R=3 K=8 t=1
+ok no safe break R=3 K=8 t=1
+pairs R=3 K=8 t=1 safe=true kappa_gt_log2=true above_161=true screen_81=false boxes=2340 breaks=0
+ok split covers R=3 K=9 t=1
+ok kappa>log2 R=3 K=9 t=1
+pairs R=3 K=9 t=1 safe=false kappa_gt_log2=true above_161=true screen_81=false boxes=0 breaks=0
+ok split covers R=4 K=2 t=1
+ok no safe break R=4 K=2 t=1
+pairs R=4 K=2 t=1 safe=true kappa_gt_log2=false above_161=false screen_81=true boxes=2340 breaks=0
+ok split covers R=4 K=15 t=1
+ok no safe break R=4 K=15 t=1
+pairs R=4 K=15 t=1 safe=true kappa_gt_log2=true above_161=true screen_81=false boxes=2340 breaks=0
+ok split covers R=4 K=16 t=1
+ok kappa>log2 R=4 K=16 t=1
+pairs R=4 K=16 t=1 safe=false kappa_gt_log2=true above_161=true screen_81=false boxes=0 breaks=0
+ok split covers R=5 K=2 t=1
+ok no safe break R=5 K=2 t=1
+pairs R=5 K=2 t=1 safe=true kappa_gt_log2=false above_161=false screen_81=true boxes=2340 breaks=0
+ok split covers R=5 K=24 t=1
+ok no safe break R=5 K=24 t=1
+pairs R=5 K=24 t=1 safe=true kappa_gt_log2=true above_161=true screen_81=false boxes=2340 breaks=0
+ok split covers R=6 K=2 t=1
+ok no safe break R=6 K=2 t=1
+pairs R=6 K=2 t=1 safe=true kappa_gt_log2=false above_161=false screen_81=true boxes=2340 breaks=0
+ok split covers R=2 K=2 t=2
+ok no safe break R=2 K=2 t=2
+pairs R=2 K=2 t=2 safe=true kappa_gt_log2=false above_161=false screen_81=true boxes=111 breaks=0
+ok no safe pair box breaks the factor on the sample
+pair-sample safe_boxes=21171 safe_breaks=0
+ALL CHECKS PASSED
