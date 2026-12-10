@@ -1,0 +1,9 @@
+witness t=2 c=10 u0=1 cost_u=10 cost_du=20 four_u0=4
+plateau t=2 c=10 grid=1..=32 negative=0 estimate_fail=0 symmetry_fail=0 monotone_fail=32 monotone_fail_at_most_one_ninth=0
+witness t=3 c=7 u0=1 cost_u=7 cost_du=14 four_u0=4
+plateau t=3 c=7 grid=1..=32 negative=0 estimate_fail=0 symmetry_fail=0 monotone_fail=108 monotone_fail_at_most_one_ninth=0
+witness t=4 c=2 u0=2 cost_u=2 cost_du=4 four_u0=8
+plateau t=4 c=2 grid=1..=32 negative=0 estimate_fail=0 symmetry_fail=0 monotone_fail=256 monotone_fail_at_most_one_ninth=0
+control zero grid=1..=8 negative=0 estimate_fail=0 symmetry_fail=0 monotone_fail=0 monotone_fail_at_most_one_ninth=0
+control constant grid=1..=8 negative=0 estimate_fail=0 symmetry_fail=0 monotone_fail=0 monotone_fail_at_most_one_ninth=0
+ALL CHECKS PASSED
