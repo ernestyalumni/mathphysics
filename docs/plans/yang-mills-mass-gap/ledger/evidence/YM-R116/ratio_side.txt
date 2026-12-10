@@ -1,0 +1,6 @@
+at gamma=1/2 the arguments are 2 and 3/2
+at s=3 the argument is 5/4, smaller than 3/2
+coefficients times the allowances equal 2^(a+b) for a,b <= 3
+3^10 = 59049 > 50 * 2^10 = 51200
+4/45 < 3/10 and 6*(1/5)*(1/4) = 3/10
+ALL CHECKS PASSED

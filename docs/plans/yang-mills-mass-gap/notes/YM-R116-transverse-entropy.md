@@ -36,7 +36,7 @@ If the two series of $\varepsilon$ converge to sums independent of $a$, $b$, and
 
 A constant ratio is not sufficient for that shape. If $\Delta=\eta\delta$ at every step of a doubling, with a fixed $\eta>0$ and with $\delta>0$, then $\delta$ is multiplied by $2+\eta$ at every step. After $k$ steps it is $(2+\eta)^k$ times the initial value, which is $(1+\eta/2)^k$ times the linear count $2^k$. For $\eta=1$ the factor is $(3/2)^k$, and $3^{10}>50\cdot 2^{10}$. For every fixed prefactor the same comparison holds at large $k$. This sequence is not claimed to be a gauge theory.
 
-**The costs are not ordered.** Let one transverse side vary, and let $Z$ and $Z^v$ be finite sums of real exponentials in that side with positive integer weights. Suppose $A_0=(Z+Z^v)/2$ and $A_1=(Z-Z^v)/2$ are of the same kind. Neither $p^v\le p$ nor $p\le p^v$ holds for every such pair. Section 4 gives one witness for each sign. There is also no constant $C$ such that $|\Delta|\le C\,\delta\,(p+p^v)$ for every such pair with $\delta>0$ and $p+p^v>0$. On $Z=1+2\gamma^s$ and $Z^v=1$, with $0<\gamma\le 1/2$, one has $p^v=0$ and $\Delta=-p$, so the ratio equals $1/\log(1+2\gamma)$, which exceeds $1/(2\gamma)$ and can be arbitrarily large. These witnesses are not gauge theories.
+**The costs are not ordered.** Let one transverse side vary, and let $Z$ and $Z^v$ be finite sums of real exponentials in that side with positive integer weights. Suppose $A_0=(Z+Z^v)/2$ and $A_1=(Z-Z^v)/2$ are of the same kind. Neither $p^v\le p$ nor $p\le p^v$ holds for every such pair. Section 4 gives one witness for each sign. There is also no constant $C$ such that $|\Delta|\le C\,\delta\,(p+p^v)$ for every such pair with $\delta>0$ and $p+p^v>0$. On $Z=1+2\gamma^s$ and $Z^v=1$, with $0<\gamma\le 1/2$, one has $p^v=0$ and $\Delta=-p$. At side $s$ the ratio equals $1/\log(1+2\gamma^s)$, which exceeds $1/(2\gamma^s)$ and can be arbitrarily large as $\gamma\to 0$. The side is part of the value. At $\gamma=1/2$ the arguments $1+2\gamma^s$ equal $2$ at $s=1$ and $3/2$ at $s=2$, so the two logarithms are not the same number. These witnesses are not gauge theories.
 
 **The gas.** For $0<\gamma<1$, the partition functions $Z=(1+\gamma)^{\ell_3\ell_4}$ and $Z^v=(1-\gamma)^{\ell_3\ell_4}$ have $p_3=p_3^v=p_4=p_4^v=0$. Thus $\Delta_3=\Delta_4=0$, and $\delta=\ell_3\ell_4\log((1+\gamma)/(1-\gamma))$ is exactly linear in the transverse area. Section 5 records the comparison with $2\gamma/(1-\gamma)$. This family is not the Wilson theory.
 
@@ -67,6 +67,7 @@ and $|\Delta(s)+c|\le 6(R_Z+R_v)q^s$. In particular $\Delta(s)\to -c$. A bound $
 | The constant-ratio sequence grows faster than every fixed multiple of $2^k$ | **conjectured**: a paper proof; $3^{10}>50\cdot 2^{10}$ is **reproduced** |
 | The floating-point check of the identity | **reproduced** on the four spectra in `doubling_identity.rs` |
 | Neither cost dominates, and no constant $C$ gives the bound with factor $\delta(p+p^v)$ | **conjectured**: a paper proof; the two sign comparisons are **reproduced** in `cost_sign.rs` |
+| At side $s$, on $Z=1+2\gamma^s$ and $Z^v=1$, the ratio equals $1/\log(1+2\gamma^s)$ | **conjectured**: a paper proof; the arguments $2$ and $3/2$ at $\gamma=1/2$ are **reproduced** in `ratio_side.rs` |
 | On the gas of lines, $\Delta_3=\Delta_4=0$ and $\delta$ is linear in $\ell_3\ell_4$ | **conjectured**: a paper proof |
 | The product extension is that gas, with $\gamma=(B/A)^P$ | **conjectured**: a paper proof; the pure-exponential integer test is **reproduced** |
 | The spectator extension has $\Delta=-\delta$ at every transverse side | **conjectured**: a paper proof; $\Delta/\delta=-1$ is **reproduced** on the printed rows |
@@ -217,7 +218,7 @@ and $\delta(4)=2\delta(2)+\Delta(2)$ gives $\delta(4)/4=3.260172439919\times 10^
 
 On $2\times 2$ at $(2,1)$, the printed ratio $\Delta/\delta$ at side $1$ is $+1.883875343278$, so $\delta(2)/\delta(1)=2+\Delta/\delta=3.883875343278$. At side $2$ the printed ratio is $-1.921182898413\times 10^{-1}$, so $\delta(4)/\delta(2)=1.807881710159$. The absolute differences $|\Delta|$ on the three rows are $2.358\times 10^{-1}$, $9.339\times 10^{-2}$, and $1.678\times 10^{-1}$. They drop after the first step and then rise. They are not monotone, and they are not a fixed fraction of $\delta$.
 
-The triple ratio exceeds $1$ on three rows: $1.181$ and $1.189$ on $2\times 2$ at side $3$ for $(3,1)$ and $(5,1)$, and $1.153$ on $2\times 3$ at $(5,1)$. Section 4 already showed that no constant $C$ bounds this ratio on the whole abstract class. These three rows are finite instances above $1$. They are not the unbounded family, whose ratio is $1/\log(1+2\gamma)$.
+The triple ratio exceeds $1$ on three rows: $1.181$ and $1.189$ on $2\times 2$ at side $3$ for $(3,1)$ and $(5,1)$, and $1.153$ on $2\times 3$ at $(5,1)$. Section 4 already showed that no constant $C$ bounds this ratio on the whole abstract class. These three rows are finite instances above $1$. They are not the unbounded family of Section 4, whose ratio at side $s$ is $1/\log(1+2\gamma^s)$.
 
 The slice for the third side has $n_0 n_1$ sites and $2 n_0 n_1$ spatial links. Write $s$ for a spatial configuration and
 $$
@@ -312,6 +313,12 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/cost_sign.rs -o 
 nice -n 19 grok-desk/build/cost_sign
 ```
 - That output prints `8 > 3`, `808000000 > 32000000`, and ends with `ALL CHECKS PASSED`.
+- `ledger/evidence/YM-R116/ratio_side.rs`, output `ledger/evidence/YM-R116/ratio_side.txt`.
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/ratio_side.rs -o grok-desk/build/ratio_side
+nice -n 19 grok-desk/build/ratio_side
+```
+- That output prints that at $\gamma=1/2$ the arguments are $2$ and $3/2$, that the argument at side $3$ is $5/4$, that the coefficients times the allowances equal $2^{a+b}$ for $a,b\le 3$, that $3^{10}=59049>51200=50\cdot 2^{10}$, and that $4/45<3/10=6\cdot(1/5)\cdot(1/4)$. It ends with `ALL CHECKS PASSED`.
 - `ledger/evidence/YM-R116/z2_tables.rs`, output `ledger/evidence/YM-R116/z2_tables.txt`.
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_tables.rs -o grok-desk/build/z2_tables
@@ -374,3 +381,13 @@ The referee's checks that were actually tried:
 - The same $2\times 3$ match was tested as a possible counter-model and rejected. No new row has $\Delta$ equal to a fixed positive fraction of $\delta$ along a doubling chain. The conjecture in Section 10 still carries the seed as a hypothesis. No sentence says that the Wilson seed is discharged or that a mass gap is proved.
 - The side-$8$ digits were not typed from the older table. The program recomputed sides $2$, $3$, $4$, and $6$ and required those printed strings to match before the new row was read. The comparison $8\big(\delta(4)/4-\delta(8)/8\big)$ with $|\Delta(4)|$ at $(5,1)$ uses only those printed quotients. It was not used to adjust $\Delta$. The agreement at $10^{-15}$ is last-digit noise of the logarithms, not an integer identity.
 - Session 3 read the Result against Section 8 and against `z2_side8.txt` and `z2_transfer.txt`. The sixteen sign strings, the four side-$8$ signs, and the reprinted steps $2\to 4$ and $3\to 6$ match those files. `z2_side8.rs` sets the shift to $12n$ and calls `low_bits_clear` before `shr_bits`. On $2\times 2\times n$ one has $12n=3\cdot\mathrm{volume}$. Side $8$ is a shift by $96$ bits, three whole limbs. `z2_transfer.rs` shifts by $3\cdot\mathrm{volume}$ after the same test, so the $2\times 3$ power is $18n$, not $12n$. `z2_tables.rs` does not divide: for sides $1,2,3,4,6$ it compares the trace with $2^{3\cdot\mathrm{volume}}$ times the reduced sum. The output lines `ALL CHECKS PASSED` are after those assertions. The printed mantissas $3260172439918$ and $3260051269262$ differ by $121170656$; eight times that difference is $969365248$, and $9693652513399-9693652480000=33399$, so the gap is $3.3399\times 10^{-15}$. That gap is the doubling identity on `{:.12e}` prints. An earlier sentence treated it as evidence that $\Delta$ had reached a constant near $10^{-6}$. The correction records that $|\Delta|$ is still falling at side $4$. The gas sentence that said the derivatives at $0$ vanish was false: both equal $2$. The word "proved" on the sufficient bound was replaced by the paper-argument label. No threshold was mixed, and the seed was not discharged.
+
+## Corrections after self-review
+
+2026-12-10. The task stays DONE. This section does not mark it again. No existing note of another author was edited. Lean was not rebuilt. The Wilson seed stays a hypothesis inside the conjecture of Section 10. This is not a mass gap.
+
+The Result previously said that on $Z=1+2\gamma^s$ and $Z^v=1$, with $0<\gamma\le 1/2$, the ratio $|\Delta|/(\delta(p+p^v))$ equals $1/\log(1+2\gamma)$. Section 4 already has $\delta(s)=\log(1+2\gamma^s)$ and $p^v=0$, so the ratio equals $1/\delta(s)=1/\log(1+2\gamma^s)$. The side is part of the value. At $\gamma=1/2$ the arguments $1+2\gamma^s$ equal $2$ at $s=1$ and $3/2$ at $s=2$, and at $s=3$ the argument is $5/4<3/2$. Section 8 named that family without the side and now names it. The integer check is `ledger/evidence/YM-R116/ratio_side.rs`. Its transcript ends with `ALL CHECKS PASSED`.
+
+The same transcript checks arithmetic that was not changed. For $0\le a,b\le 3$, the coefficient $2^{a+b-k-1}$ of $\Delta_3$ times the allowance $2^{k+1}$ equals $2^{a+b}$, and the coefficient $2^{b-1-r}$ of $\Delta_4$ times $2^{a+r+1}$ equals $2^{a+b}$. Empty ranges contribute nothing. $3^{10}=59049>51200=50\cdot 2^{10}$, so a fixed relative bound $\Delta=\delta$ is not a summable allowance. On the pair $5\cdot 4^s+1$ and $2\cdot 3^s$, $\log(49/45)<4/45<3/10$ and $6\cdot(1/5)\cdot(1/4)=3/10$. The doubling identity, the comparison of the gas derivatives, the identification of the product extension with the gas, and the spectator case $\Delta=-\delta$ were re-derived and left in place. At $(5,1)$ the quotients $\delta(6)/6$ and $\delta(8)/8$ share the prefix $3.26005\times 10^{-3}$. Sides $4$, $6$, and $8$ share only $3.260\times 10^{-3}$. Those sentences were left.
+
+The bound on $|\sigma|+|c|$ by a multiple of $\exp(-c_{\mathrm{plane}} x_1 x_2)$, simplicity of the leading eigenvalue, Jordan blocks, and a sufficient bound for the order that doubles side $4$ first stay open. The thresholds $1/80$, $1/45$, $1/19$, and $1/7480$ are not used. The factors $40$ and $44$ are not used. The seed was not discharged.
