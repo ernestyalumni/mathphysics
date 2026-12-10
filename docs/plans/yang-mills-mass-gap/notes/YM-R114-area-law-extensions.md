@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../
 
 ## Result
 
-Let $n\ge 1$ be an integer. The transverse sides are fixed, and the two functions below depend only on the two large sides. Let $A_0$ and $A_1$ be positive and symmetric in those two sides. In each of the two sides, each of $A_0$ and $A_1$ is a finite sum $\sum_i c_i\lambda_i^{t}$ with weights $c_i>0$ and eigenvalues $\lambda_i\ge 0$. Write $F_e=\log A_e$, $U=F_0-F_1$, $\rho=A_1/A_0$, and
+Let $n\ge 1$ be an integer. The transverse sides are fixed, and the two functions below depend only on the two large sides. Let $A_0$ and $A_1$ be positive and symmetric in those two sides. In each of the two sides, each of $A_0$ and $A_1$ is a finite sum $\sum_i c_i\lambda_i^{t}$ with weights $c_i\ge 1$ and eigenvalues $\lambda_i\ge 0$. The lower bound on the weights is a hypothesis. A single weight $1/2$ makes the vacuum defect negative and the doubling cost negative, and the comparison below does not apply to it. Write $F_e=\log A_e$, $U=F_0-F_1$, $\rho=A_1/A_0$, and
 $$
 p_1(F;s,t)=2F(s,t)-F(2s,t),\qquad p_2(F;s,t)=2F(s,t)-F(s,2t).
 $$
@@ -61,7 +61,7 @@ p_1(n,2n,\ell_3,\ell_4)\le\max\Big\{1,\frac{\ell_3}n-1\Big\}\max\Big\{1,\frac{\e
 $$
 (W) does not follow from (S). The factor $44$ is not the factor $40$, and $1/45$ is not $1/80$ and not $1/19$. If in addition $2t\le\ell_3,\ell_4\le\Lambda$ and $\theta^{2^k}\le 2\cdot 4^kt^2/\Lambda^2$, the right-hand side is strictly less than $1/22$. Since $1/22\le 1/19$, this cost meets the numerical hypothesis of Theorems 1 and 2 of YM-R107b. In the periodic $SU(2)$ Wilson theory, the remaining hypotheses of those theorems are the ones already stated there; this note does not remove any of them. When they hold and $0<z\le 1/19$, the coefficient of the area is greater than $178/(100\,n^2)$. Section 10 is the proof. This does not prove the seed, and it is not a mass gap.
 
-**No upper bound of the same shape.** Let $n\ge 1$. Suppose $A_0$ and $A_1$ satisfy the hypotheses of the oriented bound: they are positive and symmetric, each is a finite sum of real exponentials with positive weights and nonnegative eigenvalues in each of the two sides, $F_0$ obeys the contraction (S), $0<\kappa\le 1/19$, and comparisons (1) and (2) hold at the single box $(n,2n)$. There are no real constants $c'$ and $C'$, even if both may depend on $n$ but not on the model, such that
+**No upper bound of the same shape.** Let $n\ge 1$. Suppose $A_0$ and $A_1$ satisfy the hypotheses of the oriented bound: they are positive and symmetric, each is a finite sum of real exponentials with weights at least $1$ and nonnegative eigenvalues in each of the two sides, $F_0$ obeys the contraction (S), $0<\kappa\le 1/19$, and comparisons (1) and (2) hold at the single box $(n,2n)$. There are no real constants $c'$ and $C'$, even if both may depend on $n$ but not on the model, such that
 $$
 U(x,y)\le c'\,\frac{xy}{n^2}+C'
 $$
@@ -102,7 +102,7 @@ $$
 $$
 Neither step requires the logarithm to be negative.
 
-Let $\lambda_{\max}$ be the largest eigenvalue that carries a positive weight, and let $\delta(t)=f(t)-t\log\lambda_{\max}$. Then $\delta(t)\ge 0$. Also $\delta'(t)=f'(t)-\log\lambda_{\max}\le 0$, so $\delta$ is nonincreasing. The doubling cost of $f$ is $p(t)=2f(t)-f(2t)=2\delta(t)-\delta(2t)\ge\delta(t)$.
+Let $\lambda_{\max}$ be the largest eigenvalue that carries a positive weight, and let $\delta(t)=f(t)-t\log\lambda_{\max}$. If that weight is at least $1$, then $S(t)\ge\lambda_{\max}^t$ and $\delta(t)\ge 0$. A single term of weight $1/2$ and eigenvalue $1$ has $S(t)=1/2<\lambda_{\max}^t$, so $\delta(t)=\log(1/2)<0$, and $S(t)^2=1/4<1/2=S(2t)$, so the doubling cost equals $\log(1/2)$. Also $\delta'(t)=f'(t)-\log\lambda_{\max}\le 0$, so $\delta$ is nonincreasing whether or not it is positive. The doubling cost of $f$ is $p(t)=2f(t)-f(2t)=2\delta(t)-\delta(2t)\ge\delta(t)$. At equal sides, $U\ge U-\delta$ is the inequality $\delta\ge 0$.
 
 **Comparison lemma.** Fix the other side. For $s\ge s_0\ge 1$,
 $$
@@ -124,7 +124,7 @@ The file also records the identity, at lines 105–108,
 $$
 p_1(F_0;n,4n)=2\kappa^{(0)}-2p_2(F_0;n,2n)+p_2(F_0;2n,2n).
 $$
-Both costs are nonnegative, so
+Every weight is at least $1$, so both costs are nonnegative, and therefore
 \begin{align*}
 p_1(F_0;n,4n)&\le 2\kappa+\frac{29}{50}\kappa^2=:B,\\
 p_2(F_0;n,2n)&\le\kappa+\frac{29}{100}\kappa^2=:r_0.
@@ -442,7 +442,8 @@ nice -n 19 grok-desk/build/november_lemma
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/upper_gap.rs -o grok-desk/build/upper_gap
 nice -n 19 grok-desk/build/upper_gap
 ```
-- All five outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. `november_lemma.txt` prints $\varphi^3(1/45)\le 3/16$, the terminal square at most $44/2025$, and $c(1/19)>356/100$. `upper_gap.txt` prints the partial sum $26145442816/479001600$, the lines $\pi(4)=3.596445\times 10^{-2}$ and $\pi(40)=8.496709\times 10^{-18}$, `at delta=4, U=4, v0(pi(4))=3.998995`, and the cubic coefficients $0,-3,2,1$ with the factor $w^2+2w-3$. The proof that $\pi(4)<1/19$ is $e^4>53$ together with $38<53$, not the floating-point value of $\pi(4)$. No external page was opened.
+- `ledger/evidence/YM-R114/weight_gap.rs`, output `ledger/evidence/YM-R114/weight_gap.txt`, compiled with `rustc -O` and run under `nice -n 19`. It ends with `ALL CHECKS PASSED`.
+- All five outputs above end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. `november_lemma.txt` prints $\varphi^3(1/45)\le 3/16$, the terminal square at most $44/2025$, and $c(1/19)>356/100$. `upper_gap.txt` prints the partial sum $26145442816/479001600$, the lines $\pi(4)=3.596445\times 10^{-2}$ and $\pi(40)=8.496709\times 10^{-18}$, `at delta=4, U=4, v0(pi(4))=3.998995`, and the cubic coefficients $0,-3,2,1$ with the factor $w^2+2w-3$. The proof that $\pi(4)<1/19$ is $e^4>53$ together with $38<53$, not the floating-point value of $\pi(4)$. No external page was opened.
 
 ## Not done, not checked
 
@@ -486,3 +487,13 @@ The referee's checks that were actually tried:
 - The slope $\delta$ was then taken as the witness. It is an input, not a non-abelian identity, so the abelian filter records no distinction between $SU(2)$ and $U(1)$. An earlier reading left large $\delta$ unchecked against (1), because $v_0(\kappa)$ tends to infinity as $\kappa\to 0$. The closed form $y=2e^{-\delta}/(1+e^{-2\delta})$ shows that $v_0(\pi(\delta))$ stays strictly below $\delta$ for every $\delta>0$. The family therefore sits inside the oriented hypotheses, and $U(n,2n)=\delta$ still exceeds any fixed $2c'+C'$.
 - The sample of $\pi$ and the printed value $\pi(40)$ were not used as the proof that $\pi(4)<1/19$. That proof is the partial sum of $e^4$ through degree $12$, which is greater than $53$, together with $2\cdot 19=38<53$. The comparison of $40$ with $39$ is one number. It does not quantify over $c'$ and $C'$; Section 11 does.
 - Line by line against the negative statement in the Result: $n\ge 1$ is fixed first; the model is required to meet positivity, symmetry, the exponential representation, (S) for $F_0$, $0<\kappa\le 1/19$, and (1) and (2) at $(n,2n)$; the shape is $U\le c'\,xy/n^2+C'$ on $x\ge n$, $y\ge 2n$; and $c',C'$ may depend on $n$ but not on the model. The threshold $1/19$ is not $1/45$, not $1/80$, and not $1/7480$. The seed is not discharged, and the statement is not a mass gap.
+
+## Corrections after self-review
+
+2026-12-10. The task stays DONE. This section does not mark it again. No existing note of another author was edited. Lean was not rebuilt. The Wilson seed stays a hypothesis. This is not a mass gap.
+
+The Result previously allowed every weight $c_i>0$. The comparison lemma uses $\delta(t)\ge 0$, and the bound on $p_1(F_0;n,4n)$ deletes two costs only after they are known to be nonnegative. Both fail for a single term of weight $1/2$ and eigenvalue $1$: $S(t)=1/2<1$, and $S(t)^2=1/4<1/2=S(2t)$. At equal sides, $U\ge U-\delta$ is the inequality $\delta\ge 0$. The Result now requires $c_i\ge 1$. Section 1 states the same restriction on $\delta$, and Section 2 cites it before deleting the costs. The integer check is `ledger/evidence/YM-R114/weight_gap.rs`. Its transcript ends with `ALL CHECKS PASSED`.
+
+The witnesses already meet the restriction. The slope family has weight $1$. The multiplicity family has weights $1$ and $N$, or the real weight $e^{200}\ge 1$. The gas and the surface term are sums of exponentials with coefficient $1$. The November statement still takes (T) from YM-R112, which is a trace and therefore has nonnegative costs.
+
+The same transcript checks the constants that were not changed. $4\cdot(333/200)=333/50$, so the additive numerical bound is the splitting at area $4n^2$ with $U>0$ inside the square, not a substitution of $333/100$ into the constant $-2\alpha(\kappa)$. $356/200=178/100$ and $89/200>11/25$. $1/22\le 1/19$. $(838/100)/45\le 3/16$ and $(5/8)(838/100)^2\le 44$, so a frozen side bounded by $A_3$ remains inside (W) and inside the factor $44$. At $w=1/2$ the difference $(1+w)^3-(1+6w+w^2)$ equals $-7/8$, so comparison (1) for the slope family stays strict. The certificate arithmetic $18/5-9616/36100=601720/180500>333/100$ holds. The factorization and the identity $y=2z/(1+z^2)$ were not found to be reversed. The thresholds $1/80$, $1/45$, $1/19$, and $1/7480$ were not combined. The factor $44$ was not replaced by $40$.

@@ -1,0 +1,13 @@
+weight 1/2: S = 1/2 < 1 = lambda^t, so the defect is negative
+weight 1/2: S(t)^2 = 1/4 < 1/2 = S(2t), so the doubling cost is negative
+equal sides: the comparison U >= U - defect is the inequality defect >= 0
+weight 1: S(t)^2 = S(2t), so the doubling cost is zero
+4*(333/200) = 333/50
+356/200 = 178/100
+89/200 > 11/25
+1/22 <= 1/19
+(838/100)/45 <= 3/16
+(5/8)*(838/100)^2 <= 44
+at w=1/2 the cubic difference is -7/8, so comparison (1) is strict
+18/5 - 9616/36100 = 601720/180500 > 333/100
+ALL CHECKS PASSED
