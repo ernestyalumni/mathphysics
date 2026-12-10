@@ -1,10 +1,10 @@
 # YM-R119g. Review of the periodic limit state
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R119g.md](../tasks/YM-R119g.md). Status: an unreviewed draft. This note reviews [YM-R119](YM-R119-limit-state-area-law.md) (second version). Section 1 is the check of Lemma 1. Section 2 is the check of Lemma 2. Items 3 through 7 of the packet are not in this draft. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R119g.md](../tasks/YM-R119g.md). Status: an unreviewed draft. This note reviews [YM-R119](YM-R119-limit-state-area-law.md) (second version). Section 1 is the check of Lemma 1. Section 2 is the check of Lemma 2. Section 3 is the check of Theorem 3. Items 4 through 7 of the packet are not in this draft. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
 
 ## Result
 
-Items 1 to 3 check Lemma 1. That lemma does not use the seed, and these items are not a convergence theorem. Items 4 to 6 check Lemma 2 and are conditional on the seed where they say so.
+Items 1 to 3 check Lemma 1. That lemma does not use the seed, and these items are not a convergence theorem. Items 4 to 6 check Lemma 2 and are conditional on the seed where they say so. Items 7 to 9 check Theorem 3 and are conditional on the seed.
 
 1. **The spectral bound, given the trace formula and the kernel bound.** Assume $\ell$ is even, $h=\ell/2$, $p=2\log Z(h)-\log Z(\ell)\le\frac15$, and the support of $f$ has thickness $s\le h$. Assume $Z(\ell)\langle f\rangle_\ell=\operatorname{Tr}(\mathsf T^{\ell-s}\mathsf K_f)$ for every period strictly larger than $s$, the normalization $\mathsf K_1=\mathsf T^s$, the bound $|\langle\psi,\mathsf K_f\varphi\rangle|\le\|f\|\,\lambda_0^s\,\|\psi\|\,\|\varphi\|$, and that $\mathsf T$ is self-adjoint, positive semidefinite, and trace class. Then $\lambda_0$ is simple and
 $$
@@ -16,6 +16,9 @@ The comparison $\frac{4p}{1-p}\le 5p$ is an equality at $p=\frac15$ and fails fo
 4. **Lemma 2 inside its hypothesis, conditional on the seed.** Assume the seed at $t$, with $\theta=40\kappa_0\le\frac12$. Let $y$ be a dyadic box, $h=y_i\ge t$, and let the other three sides lie between $2t$ and $4h$. Then $p_i(y)\le\frac{27}{40}\theta^{h/t}$. If those three sides are at most $2h$, the stronger bound $p_i(y)\le\theta^{h/t}/40$ holds. The factor $27$ is $3\times3\times3$: one application of the one-side growth, from $2h$ to $4h$, and two factors from $(\star)$, each at most $3$. The written proof does not display the product. Both uses of $(\star)$ are inside Lemma 2 of YM-R112 as written there and as stated by `seed_all_widths`.
 5. **The same constant on a larger class, conditional on the seed.** Keep the seed, the dyadic hypothesis, $h\ge t$, and the lower bound $2t$ on the other sides. Let $d\ge b\ge c$ be those sides, write $\alpha(\ell)=\max\{1,\ell/h-1\}$, and put $\mu=\big(\max(d,2h)/h-1\big)\,\alpha(b)\,\alpha(c)$. If $\mu\le27$, then $p_i(y)\le(\mu/40)\,\theta^{h/t}\le\frac{27}{40}\theta^{h/t}$. Every box of item 4 has $\mu\le27$. The class also contains a box with one side $8h$ or $16h$, provided the other two are at most $2h$, and a box with sides $8h$, $4h$, and at most $2h$. It does not contain a side $32h$, nor the box with sides $8h$, $8h$, and $2h$.
 6. **The bound fails outside the hypothesis.** On the gas of Section 6 of YM-R112, at $u=\frac1{1400}$ and $t=1$, the seed cost satisfies $\kappa(1)<\frac1{80}$. With $\kappa_0=\frac1{80}$ and $\theta=\frac12$, the box $(1,8,8,4)$ has cost $32\kappa(1)>\frac{27}{80}=\frac{27}{40}\theta$, and the box $(1,8,8,8)$ has cost $64\kappa(1)$, also above that number. Both have a side larger than $4h$. The corner $(1,4,4,4)$, which is inside the hypothesis, has cost $8\kappa(1)$ and stays below the bound. The thresholds $\frac1{45}$ and $\frac1{19}$ are not used.
+7. **Theorem 3 (a), conditional on the seed.** Assume the seed at $t$, with $\theta=40\kappa_0\le\frac12$. Let $x$ be a dyadic box of smallest side $m\ge32t$, and let $f$ be local of extent at most $m/2$ in every direction. The cube limit $\omega(f)$ exists, and $|\langle f\rangle_x-\omega(f)|\le24\,\|f\|\,\theta^{m/(2t)}$. At each scale at most three sides are doubled, because the side of length $m$ fails $x_i\ge2r$. Each halved box has its other sides between $2t$ and $4h$, so Lemma 2 applies, and a side equal to $4h$ uses the factor $\frac{27}{40}$. The extent meets $s=h$ at the first scale, which Lemma 1 allows. The product $7\cdot5\cdot\frac{27}{40}$ equals $\frac{189}{8}=23.625$. The comparison $\frac{23.625}{1-v}\le24$ holds for every $v\le\frac1{64}$, and the hypothesis gives $v\le2^{-16}$. The constant $24$ is this comparison. It is not saturation by an observable. The written proof does not say that no dyadic length lies strictly between $r$ and $2r$. That fact is what makes each step a full doubling.
+8. **The measure and the invariances, conditional on the seed.** Linearity, positivity, and normalization pass to the limit. On a fixed finite set of links the bound is uniform for Borel functions of norm at most one, once a cube contains that set without identification, so the marginals converge in total variation and agree under restriction. A probability measure on the product of one copy of the group for each link of the infinite lattice is then an appeal to the extension theorem. This review does not prove that theorem. Invariance under translations and under signed permutations of the axes is the invariance of the cube states, passed to the limit on a cube that contains an observable and its image. The sentence that a reflected link is inverted, and that Haar measure and the real plaquette traces are preserved, was not re-derived. The limit is unique inside periodic boundary conditions. It is not uniqueness across volumes, and it is not uniqueness of the Gibbs state.
+9. **The Gibbs equations, conditional on the seed.** On a cube that contains the finite set $D$, the supports of $f$ and $g$, and every plaquette that meets $D$, without periodic identification, the identity $\langle gf\rangle=\langle g\,\gamma_Df\rangle$ is the finite-volume Dobrushin–Lanford–Ruelle equation. A plaquette extends the set by at most one step, so such a cube exists. The identity was not rewritten from the Wilson weight. The function $\gamma_Df$ is bounded and local, and Theorem 3 (a) passes the identity to $\omega$ once the side is at least $32t$ and at least twice the enlarged extent. The size condition is the phrase "without identifications". No displayed inequality gives the side.
 
 ## Labels
 
@@ -31,6 +34,10 @@ The comparison $\frac{4p}{1-p}\le 5p$ is an equality at $p=\frac15$ and fails fo
 | The statements `grow3`, `wfac`, and `seed_all_widths` | read from `SeedAllWidths.lean`; the file was not built. The kernel-checked label remains the author's |
 | The gas ratios $8$, $4$, $16$, $32$, and $64$, and the cleared comparisons at $u=\frac1{1400}$ | **reproduced** by `lemma2_class.rs` |
 | $\kappa(1)<\frac1{80}$ and $32\kappa(1)>\frac{27}{80}$ for that gas | **conjectured**: the integral comparison for $\log(1+x)$ in Section 2.4, together with the reproduced integer comparisons |
+| Theorem 3 (a), the chain and the constant $24$ | **conjectured**: the paper check in Section 3. The product $945$, the threshold $\frac1{64}$, the slack at $2^{-16}$, the series gap, and the doubling count are **reproduced** by `theorem3_const.rs` |
+| The extension to a measure on the infinite lattice | **conjectured**: a paper appeal to the extension theorem. The theorem is not proved in this note |
+| Invariance under translations and signed permutations of the axes | **conjectured**: the cube states pass to the limit. The reflection step was not re-derived |
+| The Gibbs identity on a cube large enough to avoid identifications | **conjectured**: the size condition in Section 3.3. The Wilson weight was not rewritten |
 | The seed for the Wilson theory; uniqueness across boundary conditions; a mass gap | not addressed (open) |
 
 ## 1. Lemma 1, the volume comparison
@@ -147,6 +154,57 @@ The same upper bound gives $8\kappa(1)<8\times8x$, and $8\times8x<\frac{27}{80}$
 
 At the seed box, $\varphi(2)=\log(1+y)$ with $y=2u^2/(1+u^4)=3920000/(1400^4+1)$. The doubled cost is $8\varphi(2)<8y$. The program compares $\frac{29}{50}$ times the square of the lower bound of $\kappa(1)$ with $8y$ and finds the sharp inequality in the direction (S) requires. That is one box. It is not a proof of (S) for every box of the gas.
 
+## 3. Theorem 3, the limit state
+
+Conditional on the seed at $t$, with $\theta=40\kappa_0\le\frac12$. The theorem does not claim a mass gap, and it does not claim uniqueness of the Gibbs state. No step below is true for $SU(2)$ and false for compact $U(1)$. The thresholds $\frac1{45}$ and $\frac1{19}$ are not used.
+
+### 3.1. The chain
+
+Let $x$ be a dyadic box of smallest side $m\ge32t$, and let $f$ have extent at most $m/2$ in every direction. For $r=2^jm$ with $j\ge0$, the box $x^{(r)}$ has sides $\min(x_i,r)$. Then $x^{(m)}$ is the cube $C(m)$, and $x^{(r)}=x$ once $r$ meets every side. Every side is $t$ times a power of two, and so is $r$. If a side is strictly larger than $r$, it is at least $2r$. There is no dyadic length strictly between $r$ and $2r$. The written proof does not record this. It is what makes the passage from $x^{(r)}$ to $x^{(2r)}$ a succession of full doublings, one for each side with $x_i\ge2r$.
+
+At least one side equals $m$. For every $r\ge m$ one has $2r\ge2m>m$, so that side is not doubled. At most three sides are doubled at that scale. The count is sharp for the argument: the shape with excesses $0,1,1,1$ doubles three sides at the first scale. A census of nondecreasing excesses through $2^6$, at scales $j=0,\ldots,6$, attains $3$ and does not attain $4$. Four doublings at a scale would replace the prefactor $7$ by $8$. Then $8\cdot5\cdot\frac{27}{40}=27$, because $8\cdot5=40$, and $\frac{27}{1-v}\le24$ would require $24v\le-3$. The count is load-bearing for the constant $24$.
+
+Consider one doubling, of side $j$ of an intermediate box $z$, with $z_j=r$ and the other sides between $m$ and $2r$. Those bounds hold because a side not yet doubled still lies between $m$ and $r$, and a side already doubled at this scale equals $2r$. The halved box $z'$ has side $h=r/2$ in direction $j$. Since $r\ge m\ge32t$, one has $h\ge16t\ge t$. The other sides of $z'$ are the other sides of $z$, so they lie between $m$ and $2r=4h$, and $m\ge32t\ge2t$. Lemma 2 applies to $z'$. The upper end is $4h$, so the factor $\frac{27}{40}$ is the one the lemma gives; the stronger factor $\frac1{40}$ does not cover a side that has already been doubled in this scale. Thus
+$$p_j(z')\le\frac{27}{40}\,\theta^{h/t}=\frac{27}{40}\,\theta^{r/(2t)}.$$
+At the first scale, $r=m$ and $\theta\le\frac12$, so the right side is at most $\frac{27}{40}\cdot2^{-16}$. The comparison with $\frac15$ is $27\cdot5\le40\cdot2^{16}$, that is $135\le2621440$. Lemma 1 applies. Later scales have a higher power of $\theta$ and a smaller cost. The support has extent at most $m/2$, and $m/2\le r/2=h$, with equality at $r=m$. Lemma 1 allows thickness $s\le h$. The period $r$ is strictly larger than the extent, since $r\ge m>m/2$. The complementary length at the boundary $s=h$ is $h\ge16t\ge1$. The conclusion of Lemma 1 at this one doubling is
+$$\big|\langle f\rangle_{D_jz}-\langle f\rangle_z\big|\le5\cdot\frac{27}{40}\,\theta^{r/(2t)}\,\|f\|.$$
+
+The same bound holds for each of the four doublings from the cube $C(r)$ to $C(2r)$. On that path the other sides are $r$ or $2r$, which still lie between $m$ and $2r$.
+
+Write $v=\theta^{m/(2t)}$. The step at $r=2^jm$ carries the factor $v^{2^j}$. The passage from $x$ to $C(m)$ uses at most three doublings at each scale, and only finitely many scales. The passage from $C(m)$ to the cube limit uses four doublings at every scale $j\ge0$. The triangle inequality gives
+$$\big|\langle f\rangle_x-\omega(f)\big|\le7\cdot5\cdot\frac{27}{40}\,\|f\|\sum_{j\ge0}v^{2^j}.$$
+The product is $945/40=189/8=23.625$. For $0\le v\le1$ and $j\ge0$, the comparison $2^j\ge j+1$ gives $v^{2^j}\le v^{j+1}$. The inductive step is $2^{j+1}=2\cdot2^j\ge2(j+1)\ge j+2$ for $j\ge0$, with the base $2^0=1$. The program evaluates the resulting inequality at each $j=0,\ldots,40$. Therefore
+$$\sum_{j\ge0}v^{2^j}\le\sum_{j\ge0}v^{j+1}=\frac{v}{1-v}$$
+whenever $0\le v<1$. The prefactor satisfies $\frac{23.625}{1-v}\le24$ if and only if $v\le\frac1{64}$: the difference $24-\frac{189}{8}$ equals $\frac{3}{8}$, and $24\cdot\frac1{64}=\frac{3}{8}$. The hypothesis $m\ge32t$ and $\theta\le\frac12$ give $v\le2^{-16}=\frac1{65536}<\frac1{64}$. At that endpoint the inequality is strict. Clearing the positive factor $3$ turns
+$$\frac{189}{8}\Big/\Big(1-2^{-16}\Big)\le24$$
+into $63\cdot65536\le64\cdot65535$. The two sides are $4128768$ and $4194240$. The same endpoint makes the first three terms of the series sit strictly under the geometric majorant: with $N=2^{16}$, the gap $N^4-(N^3+N^2+1)(N-1)$ equals $N^2-N+1=4294901761$.
+
+The constant $24$ is this comparison. The value $23.625/(1-2^{-16})$ is strictly smaller, and the dyadic sum is strictly smaller than $v/(1-v)$. Neither gap is saturation by an observable. When $x$ is already a cube the three doublings from $x$ to $C(m)$ contribute nothing, and the same majorant is used. The author's second question, on the count of doublings, the halved boxes, and the constant, is answered by this section.
+
+The existence statement for an arbitrary local observable is the tail of the same chain. Choose a dyadic $m\ge32t$ large enough that the extent is at most $m/2$. The cube sequence from $C(m)$ onward is Cauchy by the four-doubling estimate, and every dyadic cube large enough to start that estimate lies on the single chain $C(2^jt)$. The displayed bound then sends $\langle f\rangle_x$ to that limit along every dyadic box whose smallest side tends to infinity.
+
+### 3.2. The measure and the invariances
+
+Each cube expectation is linear, positive, and normalized. Those three properties pass to a pointwise limit on the local observables, so $\omega$ is a state on that algebra. This does not yet produce a measure.
+
+The constant in Section 3.1 depends on $f$ only through $\|f\|$ and the extent of its support. Fix a finite set $E$ of links, and take a cube whose side is at least $32t$ and at least twice the extent of $E$. Every bounded Borel function of the links in $E$, of norm at most one, obeys the same estimate. The marginals of the periodic cube measures on $E$ are therefore Cauchy in total variation. If $E\subset E'$, the marginal on $E'$ of a still larger cube restricts to the marginal on $E$, and the limits inherit that restriction.
+
+The note then invokes an extension theorem: consistent probability measures on the finite sets of links extend to a probability measure on the product of one copy of the structure group for each link of $\mathbb Z^4$. The group is a compact metric space and the set of links is countable, so the product is a compact metrizable space and the finite-dimensional distributions determine a Borel probability measure. This review does not prove the extension theorem. The label is a paper appeal.
+
+The links of $E$ are distinct on the periodic cube only when the side exceeds the extent of $E$. That is the same size condition as the phrase "without identifications" in part (c). Part (b) uses it when it applies the estimate of part (a).
+
+A cube expectation is invariant under translations of the torus and under the signed permutations of the axes. For a local observable and its image under one of those maps, choose a cube that contains both supports without identification. The two expectations agree on that cube, and the limit keeps the equality. The geometric sentence of the note, that a reflected link is traversed backwards and its variable is inverted, and that Haar measure and the real traces of the plaquettes are preserved, was not re-derived from the action.
+
+The paragraph after the proof in YM-R119 says what this uniqueness is. It is uniqueness of the limit inside periodic boundary conditions. It is not the uniqueness question of the program, which concerns volumes with other boundary conditions, and it is not uniqueness of the Gibbs state. Result item 6 of that note already excludes those claims. Nothing in the argument restores them.
+
+### 3.3. The Gibbs equations
+
+Let $D$ be a finite set of links, and let $f$ and $g$ be bounded and local, with $g$ independent of the links in $D$. A plaquette that meets $D$ extends at most one lattice step beyond $D$. Let $E$ be the set consisting of $D$, the supports of $f$ and $g$, and every link of every plaquette that meets $D$. On a periodic cube whose side exceeds the extent of $E$ in every direction, no two points of $E$ are identified. Such cubes exist. On each of them the finite-volume measure is a Gibbs measure for the region $D$: Fubini in the links of $D$ gives $\langle gf\rangle=\langle g\,\gamma_Df\rangle$, where $\gamma_D$ is the conditional expectation for the Wilson weight in $D$ with the remaining links fixed. This review did not rewrite that weight. The identity is the standard finite-volume equation under the size condition just stated.
+
+The function $\gamma_Df$ is bounded by $\|f\|$. It depends on the links in the support of $f$ outside $D$ and on the links outside $D$ that share a plaquette with $D$, so it is local, and its extent is at most the extent of $E$. The same identity holds on every larger cube. Once the side is at least $32t$ and at least twice that extent, Theorem 3 (a) applies to $gf$ and to $g\,\gamma_Df$. Both sides converge, and $\omega(gf)=\omega(g\,\gamma_Df)$.
+
+The written proof states the size condition as "without identifications" and does not display an inequality for the side. The cubes named in that sentence exist, and the passage to the limit is part (a). The missing display is a clarity finding. It is not a false step.
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -169,9 +227,19 @@ nice -n 19 build/lemma2_class
 
 The transcript ends with `ALL CHECKS PASSED`. It records the product $27$, the growth values $1,3,7,15,31$, the agreement of `wfac` with $\max\{1,\ell/n-1\}$, the eight extra triples, the five gas ratios, and the five boolean rows for the seed, the corner, the two outside boxes, and (S) at the seed box.
 
+- `ledger/evidence/YM-R119g/theorem3_const.rs`, output `ledger/evidence/YM-R119g/theorem3_const.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R119g/theorem3_const.rs -o build/theorem3_const
+nice -n 19 build/theorem3_const
+```
+
+The transcript ends with `ALL CHECKS PASSED`. It records the product $945$, the equality with $\frac{189}{8}$, the threshold $\frac1{64}$, the power $65536$, the slack $4128768<4194240$, the gate $135\le2621440$, the induction $2^j\ge j+1$ through $j=40$, the series gap $4294901761$, the doubling census with maximum $3$, and the first-scale values $h=16t$ and cap $4h$.
+
 ## Not done, not checked
 
-- Theorem 3, Theorem 4, Theorem 5, and the independent exact test on a gauge model are not in this draft. The verdict is not given.
+- Theorem 4, Theorem 5, and the independent exact test on a gauge model are not in this draft. The verdict is not given.
+- The extension theorem was not proved. The reflection step and the Wilson weight in the Gibbs identity were not re-derived. The constant $24$ was not tested on an expectation.
 - Claim C23 and Mercer's theorem were not re-proved. The Wilson operator was not shown to lie outside the finite transfer-matrix class in which the identity at $\ell=s$ holds.
 - The constant $5$ was not tested on an expectation. The chain loses the denominator $1+\epsilon(k)$ and uses $p/(1-p)$ rather than $e^p-1$, so equality at $p=\frac15$ is equality of the last comparison, not saturation by an observable.
 - The constant $27$ was not tested on a trace that meets the corner. The gas ratio there is $8$. (S) and (M) for the gas, beyond the one seed box, were not re-proved. `SeedAllWidths.lean` was not built. The bound on a box with $\mu>27$, including $(8h,8h,2h)$, was neither proved nor refuted.
@@ -184,9 +252,13 @@ The transcript ends with `ALL CHECKS PASSED`. It records the product $27$, the g
 - The triangle inequality is the step between $\frac{2p}{1-p}$ and $\frac{4p}{1-p}$. Is an observable known for which the difference of the two expectations is close to $5p$?
 - The product $3\times3\times3$ is the step between the three factors and $\frac{27}{40}$. Can the constant be lowered without leaving the hypotheses of $(\star)$ and of the one-side growth?
 - The gas at $(t,8t,8t,2t)$ has ratio $16$, below $27$, while the majorant is $\frac{49}{40}$. Does every trace with the seed obey $\frac{27}{40}\theta^{h/t}$ on that box?
+- Theorem 3 (a) bounds the sum by the full geometric series. Is a smaller constant available from the dyadic sum alone, and does any later theorem use the value $24$ rather than the existence of some finite constant?
+- The extension theorem and the invariance of Haar measure under inversion are cited and not proved here. Is either step using a property that fails for the Wilson action?
 
 ## Self-review
 
 The step most likely to reverse an inequality was $e^{-p}\ge 1-p$. The function $g(p)=e^{-p}-1+p$ has vanishing value and derivative at $0$, and positive second derivative, so it is positive for $p>0$. The series at $p=\frac15$ was computed after that argument, as a check that the endpoint used by the constant lies on the side the convexity predicts. The next most likely error was dropping a factor of $2$ between the two comparisons with $\bar f$ and the difference of the expectations. The triangle inequality supplies that factor, and $\frac{4p}{1-p}\le 5p$ was then checked by cross-multiplication, with equality at $p=\frac15$ and failure at $201/1000$. The trace identity at equal period and thickness was the claim most likely to be false, because the note says it is false. On a finite matrix it is the diagonal sum of the open chain. The four rows match, including a transition observable at period $2$, where the numerator is $2$ and not zero. The period-$1$ row vanishes on both sides; its off-diagonal entries are $1$, so that row does not say the operator is zero. No step distinguishes $SU(2)$ from $U(1)$. The seed was not used.
 
 For Lemma 2 the step most likely to be an off-by-one was the factor on a single transverse doubling. The recurrence $Q_{a+1}\le2Q_a+Q_0$ gives $3$ at the side $4n$, and `grow3` states $2^{a+1}-1$, which is the same value. The next most likely error was to read the width factor as $\ell/(2n)-1$. At side $4n$ that reading would give $1$, while `wfac` gives $3$, and the program prints both. The logarithm was used in both directions: the upper bound only to enter the seed, the lower bound only to pass $\frac{27}{80}$. Swapping them does not produce a failing box. The corner ratio $8$ was checked against the same upper bound and stays below $\frac{27}{80}$. The box $(1,8,8,2)$ has ratio $16$, which cannot exceed $\frac{27}{80}$ while $\kappa\le\frac1{80}$; it was not offered as a counterexample. No step of the cost argument distinguishes $SU(2)$ from $U(1)$.
+
+For Theorem 3 the step most likely to break the constant was the count of doublings. Four doublings at a scale would replace $23.625$ by $27$, and $\frac{27}{1-v}$ is not at most $24$. The side of length $m$ fails $x_i\ge2r$ whenever $r\ge m$, and the census attains $3$ and not $4$. The next most likely error was a side strictly between $r$ and $2r$: that length is not dyadic, so it is not a step of this chain, and it cannot push a halved box past $4h$ inside one scale. The comparison $\frac{23.625}{1-v}\le24$ was checked at $v=2^{-16}$, which is the largest value the hypothesis $m\ge32t$ and $\theta\le\frac12$ allows. The geometric majorant is larger than the dyadic sum, so it is the harder of the two upper bounds; once it sits under $24$, the sum does too. The gate $\frac{27}{40}\cdot2^{-16}\le\frac15$ is not close. No step of the chain distinguishes $SU(2)$ from $U(1)$. The extension theorem was not proved, and the reflection step was not re-derived. Neither omission reverses the count or the constant.

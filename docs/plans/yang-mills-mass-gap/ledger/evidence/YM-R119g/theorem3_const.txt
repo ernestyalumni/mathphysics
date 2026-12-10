@@ -1,0 +1,11 @@
+seven_five_twentyseven=945 product_ok=true
+equals_189_over_8=true
+threshold_is_one_sixty_fourth=true
+two_to_16=65536 power_ok=true below_one_sixty_fourth=true
+slack_left=4128768 slack_right=4194240 strict=true
+below_one_fifth=true num=135 den=2621440
+dyadic_dominates_linear=true
+series_gap=4294901761 series_gap_ok=true
+max_doublings=3 attains_three=true attains_four=false count_ok=true
+first_h_over_t=16 other_cap_in_h=4 scale_ok=true
+ALL CHECKS PASSED
