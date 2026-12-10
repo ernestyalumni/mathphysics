@@ -1,0 +1,24 @@
+ok pure double: 2*3^2=18 and 2*3^4=162
+ok pure double: 18^2 = 2*162, so e^p = 2
+ok pure triple: 3*2=6 and 3*4=12
+ok pure triple: 6^2 = 3*12 > 2*12
+ok perturbed double: 19^2 = 361
+ok perturbed double: 2*163 = 326
+ok perturbed double: 361 > 326, so e^p > 2
+ok normalized gap: 361*162 > 163*324
+ok 1/18 = 9/162
+ok delta < epsilon: 1/162 < 9/162
+ok simple: 1001^2 = 1002001
+ok simple: 80*1001^2 < 81*(1000^2+1)
+ok simple: 1001^2 < 2*(1000^2+1), so e^p < 2
+ok wide simple: 101^2 = 10201
+ok wide simple: 10201 < 2*10001, so e^p < 2
+ok wide simple misses 80 Z^2 < 81 Z_d
+ok pure double misses 80*4 > 81*2
+ok symmetric R=2: seed numerator 318
+ok symmetric R=2: doubled value 1040
+ok symmetric R=2: 318^2 = 101124
+ok symmetric R=2: 2*1040 = 2080
+ok symmetric R=2: seed cost above log 2
+ok symmetric R=2^16: seed cost above log 2
+ALL CHECKS PASSED
