@@ -68,7 +68,7 @@ Mack and Petkova's abstract says that confinement of static quarks in their $SU(
 
 ## Special question A
 
-The 1985 body was not opened, so the inequality is not stated from that body.
+The 1985 body was not opened, so the inequality is not stated from that body. A second page, Greensite, hep-lat/0301023, equation (48), prints the same bound as Kovács–Tomboulis (4) and cites the same 1985 paper as its reference [15]. That is a second attribution, not a reading of the 1985 text.
 
 What was opened is Kovács–Tomboulis, hep-lat/0002004. For $N=2$ and a reflection-positive plaquette action they print
 $$
@@ -117,7 +117,8 @@ No prior statement of that recurrence was found on the pages opened. The list of
 
 - The 1985 body, so special question A still does not quote Tomboulis–Yaffe. The same is true of the 1979 body, whose duality equation was not read, and of the 1978 body.
 - The condition $C_V$ of Dobrushin–Shlosman, the body of Lieb's refinement, and Martinelli–Olivieri past the opening page.
-- Yaffe, Phys. Rev. D21 (1980) 1574; Münster; Seiler's lecture notes; Lüscher and van Baal on the small volume; González-Arroyo.
+- Yaffe, Phys. Rev. D21 (1980) 1574, past the abstract. The abstract was read and says that blocking the spread of $Z(N)$ magnetic flux implies nonconfining behavior.
+- Münster; Seiler's lecture notes; Lüscher on the small-volume spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529; González-Arroyo. Greensite's reference [49], Lüscher, Nucl. Phys. B180 (1981) 317, is the string correction and was not opened.
 - A replay of the Lean files named by the notes.
 - The manuscript proposition cited for positivity of the kinetic kernel.
 - Whether the November seed $\kappa\le 1/45$ can be fed into the frozen-side recurrence of YM-R112. That note says this was not worked out.

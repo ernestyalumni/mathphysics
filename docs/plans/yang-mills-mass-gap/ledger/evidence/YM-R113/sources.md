@@ -147,6 +147,24 @@ Quotation, abstract: "The Rényi statistics is applied for a description of fini
 
 Claim supported: the Rényi object here is a $q$-deformed ensemble for the one-dimensional Ising model. It is not the thermal purity of a transfer operator.
 
+### Greensite, hep-lat/0301023, HTML
+
+Address: `https://ar5iv.labs.arxiv.org/html/hep-lat/0301023`
+
+Quotation, before (48): "The following inequality was proven by Tomboulis and Yaffe."
+
+Claim supported: equation (48) prints $\langle\mathrm{Tr}\,[U(C)]\rangle\le\bigl\{\exp[-F_{\mathrm{el}}]\bigr\}^{{\cal A}(C)/(L_x L_y)}$, and equation (47) sets $e^{-F_{\mathrm{el}}}=1-e^{-F_{\mathrm{mg}}}$. Reference [15] is E. Tomboulis and L. Yaffe, Commun. Math. Phys. 100 (1985) 313. This is a second display of the same bound as Kovács–Tomboulis (4). It is not the 1985 text. Reference [18] is L. Yaffe, Phys. Rev. D21 (1980) 1574, whose body was not opened. Reference [49] is M. Lüscher, Nucl. Phys. B180 (1981) 317, the string correction, which was not opened.
+
+### Yaffe, Phys. Rev. D 21 (1980) 1574, abstract only
+
+Address: `https://link.aps.org/doi/10.1103/PhysRevD.21.1574`
+
+The landing page returned the abstract. The article body was not opened.
+
+Quotation, abstract: "if constraints are inserted which prevent this spreading of $Z(N)$ magnetic flux then nonconfining behavior results."
+
+Claim supported: the abstract says that preventing the spreading of $Z(N)$ magnetic flux implies nonconfining behavior, and that a proof of confinement from the energetics of thick flux tubes is still lacking. This is not S5 and not S7.
+
 ## Leads, not verified
 
 These were looked for and not opened. They support nothing.
