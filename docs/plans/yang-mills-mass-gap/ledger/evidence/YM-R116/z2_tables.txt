@@ -1,0 +1,239 @@
+definitions:
+weight per plaquette = A + B*sigma, A > B > 0
+reduced sum omits 2^(number of links)
+2d closed form: A^P + B^P, and A^P - B^P with one twist
+product: Z = z^(ell3*ell4), independent 2d copies
+spectator: Z = z * 2^(2*x1*x2*ell3*ell4), one 2d copy and free links
+3d vortex: sign flip on every 01-plaquette at (0,0,x2)
+ok: ln(10^20) = 20 ln 10
+ok: ln(1+1e-9) through the close branch
+ok: ln(82/80)
+ok: kernel dimension of one relation is 2
+ok: kernel contains (1,1,0)
+ok: kernel contains (0,0,1)
+ok: 2d 1x1 A=2 B=1 untwisted
+ok: 2d 1x1 A=2 B=1 twisted
+ok: 2d 1x1 A=5 B=4 untwisted
+ok: 2d 1x1 A=5 B=4 twisted
+ok: 2d 2x2 A=2 B=1 untwisted
+ok: 2d 2x2 A=2 B=1 twisted
+ok: 2d 2x2 A=5 B=4 untwisted
+ok: 2d 2x2 A=5 B=4 twisted
+ok: 2d 3x2 A=2 B=1 untwisted
+ok: 2d 3x2 A=2 B=1 twisted
+ok: 2d 3x2 A=5 B=4 untwisted
+ok: 2d 3x2 A=5 B=4 twisted
+-- product and spectator --
+ok: 2d reduced vortex is positive 2x2 A=2 B=1
+ok: product pure exponential 2x2 ell4=1 ell=1 A=2 B=1
+ROW product plane=2x2 ell4=1 A=2 B=1 n=1 N=2 delta=1.251631429540e-1 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 2x2 ell4=1 ell=2 A=2 B=1
+ROW product plane=2x2 ell4=1 A=2 B=1 n=2 N=4 delta=2.503262859080e-1 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=3.330669073875e-16 ok
+ROW spectator plane=2x2 A=2 B=1 n=1 N=2 delta=1.251631429540e-1 p=2.833213344056e0 pv=2.708050201102e0 Delta=-1.251631429540e-1 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=1.804642554628e-1 p_zero=no pv_zero=no Delta_sign=negative residual=8.326672684689e-17 ok
+ok: spectator Delta = -delta 2x2 A=2 B=1
+ok: product pure exponential 2x2 ell4=2 ell=1 A=2 B=1
+ROW product plane=2x2 ell4=2 A=2 B=1 n=1 N=2 delta=2.503262859080e-1 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=3.330669073875e-16 ok
+ok: product pure exponential 2x2 ell4=2 ell=2 A=2 B=1
+ROW product plane=2x2 ell4=2 A=2 B=1 n=2 N=4 delta=5.006525718160e-1 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=2x2 A=2 B=1 n=1 N=2 delta=1.251631429540e-1 p=2.833213344056e0 pv=2.708050201102e0 Delta=-1.251631429540e-1 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=1.804642554628e-1 p_zero=no pv_zero=no Delta_sign=negative residual=8.326672684689e-17 ok
+ok: spectator Delta = -delta 2x2 A=2 B=1
+ok: 2d reduced vortex is positive 2x2 A=3 B=1
+ok: product pure exponential 2x2 ell4=1 ell=1 A=3 B=1
+ROW product plane=2x2 ell4=1 A=3 B=1 n=1 N=2 delta=2.469261259037e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=6.938893903907e-18 ok
+ok: product pure exponential 2x2 ell4=1 ell=2 A=3 B=1
+ROW product plane=2x2 ell4=1 A=3 B=1 n=2 N=4 delta=4.938522518074e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-1.387778780781e-17 ok
+ROW spectator plane=2x2 A=3 B=1 n=1 N=2 delta=2.469261259037e-2 p=4.406719247264e0 pv=4.382026634674e0 Delta=-2.469261259037e-2 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=1.137818766674e-1 p_zero=no pv_zero=no Delta_sign=negative residual=6.418476861114e-16 ok
+ok: spectator Delta = -delta 2x2 A=3 B=1
+ok: product pure exponential 2x2 ell4=2 ell=1 A=3 B=1
+ROW product plane=2x2 ell4=2 A=3 B=1 n=1 N=2 delta=4.938522518074e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-1.387778780781e-17 ok
+ok: product pure exponential 2x2 ell4=2 ell=2 A=3 B=1
+ROW product plane=2x2 ell4=2 A=3 B=1 n=2 N=4 delta=9.877045036149e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=2x2 A=3 B=1 n=1 N=2 delta=2.469261259037e-2 p=4.406719247264e0 pv=4.382026634674e0 Delta=-2.469261259037e-2 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=1.137818766674e-1 p_zero=no pv_zero=no Delta_sign=negative residual=6.418476861114e-16 ok
+ok: spectator Delta = -delta 2x2 A=3 B=1
+ok: 2d reduced vortex is positive 2x2 A=5 B=1
+ok: product pure exponential 2x2 ell4=1 ell=1 A=5 B=1
+ROW product plane=2x2 ell4=1 A=5 B=1 n=1 N=2 delta=3.200002730671e-3 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 2x2 ell4=1 ell=2 A=5 B=1
+ROW product plane=2x2 ell4=1 A=5 B=1 n=2 N=4 delta=6.400005461342e-3 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=2x2 A=5 B=1 n=1 N=2 delta=3.200002730671e-3 p=6.439350371100e0 pv=6.436150368369e0 Delta=-3.200002730670e-3 Delta/delta=-9.999999999999e-1 |Delta|/(delta(p+pv))=7.766688226225e-2 p_zero=no pv_zero=no Delta_sign=negative residual=-4.128641872825e-16 ok
+ok: spectator Delta = -delta 2x2 A=5 B=1
+ok: product pure exponential 2x2 ell4=2 ell=1 A=5 B=1
+ROW product plane=2x2 ell4=2 A=5 B=1 n=1 N=2 delta=6.400005461342e-3 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 2x2 ell4=2 ell=2 A=5 B=1
+ROW product plane=2x2 ell4=2 A=5 B=1 n=2 N=4 delta=1.280001092268e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-3.469446951954e-18 ok
+ROW spectator plane=2x2 A=5 B=1 n=1 N=2 delta=3.200002730671e-3 p=6.439350371100e0 pv=6.436150368369e0 Delta=-3.200002730670e-3 Delta/delta=-9.999999999999e-1 |Delta|/(delta(p+pv))=7.766688226225e-2 p_zero=no pv_zero=no Delta_sign=negative residual=-4.128641872825e-16 ok
+ok: spectator Delta = -delta 2x2 A=5 B=1
+ok: 2d reduced vortex is positive 2x2 A=5 B=4
+ok: product pure exponential 2x2 ell4=1 ell=1 A=5 B=4
+ROW product plane=2x2 ell4=1 A=5 B=4 n=1 N=2 delta=8.702609818957e-1 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 2x2 ell4=1 ell=2 A=5 B=4
+ROW product plane=2x2 ell4=1 A=5 B=4 n=2 N=4 delta=1.740521963791e0 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=2x2 A=5 B=4 n=1 N=2 delta=8.702609818957e-1 p=6.781057625936e0 pv=5.910796644041e0 Delta=-8.702609818957e-1 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=7.879069352108e-2 p_zero=no pv_zero=no Delta_sign=negative residual=0 ok
+ok: spectator Delta = -delta 2x2 A=5 B=4
+ok: product pure exponential 2x2 ell4=2 ell=1 A=5 B=4
+ROW product plane=2x2 ell4=2 A=5 B=4 n=1 N=2 delta=1.740521963791e0 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 2x2 ell4=2 ell=2 A=5 B=4
+ROW product plane=2x2 ell4=2 A=5 B=4 n=2 N=4 delta=3.481043927583e0 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-7.105427357601e-15 ok
+ROW spectator plane=2x2 A=5 B=4 n=1 N=2 delta=8.702609818957e-1 p=6.781057625936e0 pv=5.910796644041e0 Delta=-8.702609818957e-1 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=7.879069352108e-2 p_zero=no pv_zero=no Delta_sign=negative residual=0 ok
+ok: spectator Delta = -delta 2x2 A=5 B=4
+ok: 2d reduced vortex is positive 3x2 A=2 B=1
+ok: product pure exponential 3x2 ell4=1 ell=1 A=2 B=1
+ROW product plane=3x2 ell4=1 A=2 B=1 n=1 N=2 delta=3.125254350410e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=1.387778780781e-17 ok
+ok: product pure exponential 3x2 ell4=1 ell=2 A=2 B=1
+ROW product plane=3x2 ell4=1 A=2 B=1 n=2 N=4 delta=6.250508700821e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=3x2 A=2 B=1 n=1 N=2 delta=3.125254350410e-2 p=4.174387269896e0 pv=4.143134726392e0 Delta=-3.125254350410e-2 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=1.202281160719e-1 p_zero=no pv_zero=no Delta_sign=negative residual=-1.942890293094e-16 ok
+ok: spectator Delta = -delta 3x2 A=2 B=1
+ok: product pure exponential 3x2 ell4=2 ell=1 A=2 B=1
+ROW product plane=3x2 ell4=2 A=2 B=1 n=1 N=2 delta=6.250508700821e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 3x2 ell4=2 ell=2 A=2 B=1
+ROW product plane=3x2 ell4=2 A=2 B=1 n=2 N=4 delta=1.250101740164e-1 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=3x2 A=2 B=1 n=1 N=2 delta=3.125254350410e-2 p=4.174387269896e0 pv=4.143134726392e0 Delta=-3.125254350410e-2 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=1.202281160719e-1 p_zero=no pv_zero=no Delta_sign=negative residual=-1.942890293094e-16 ok
+ok: spectator Delta = -delta 3x2 A=2 B=1
+ok: 2d reduced vortex is positive 3x2 A=3 B=1
+ok: product pure exponential 3x2 ell4=1 ell=1 A=3 B=1
+ROW product plane=3x2 ell4=1 A=3 B=1 n=1 N=2 delta=2.743485945751e-3 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 3x2 ell4=1 ell=2 A=3 B=1
+ROW product plane=3x2 ell4=1 A=3 B=1 n=2 N=4 delta=5.486971891502e-3 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-1.734723475977e-18 ok
+ROW spectator plane=3x2 A=3 B=1 n=1 N=2 delta=2.743485945751e-3 p=6.593044534142e0 pv=6.590301048197e0 Delta=-2.743485945751e-3 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=7.585327971222e-2 p_zero=no pv_zero=no Delta_sign=negative residual=6.808789643209e-17 ok
+ok: spectator Delta = -delta 3x2 A=3 B=1
+ok: product pure exponential 3x2 ell4=2 ell=1 A=3 B=1
+ROW product plane=3x2 ell4=2 A=3 B=1 n=1 N=2 delta=5.486971891502e-3 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-1.734723475977e-18 ok
+ok: product pure exponential 3x2 ell4=2 ell=2 A=3 B=1
+ROW product plane=3x2 ell4=2 A=3 B=1 n=2 N=4 delta=1.097394378300e-2 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=3x2 A=3 B=1 n=1 N=2 delta=2.743485945751e-3 p=6.593044534142e0 pv=6.590301048197e0 Delta=-2.743485945751e-3 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=7.585327971222e-2 p_zero=no pv_zero=no Delta_sign=negative residual=6.808789643209e-17 ok
+ok: spectator Delta = -delta 3x2 A=3 B=1
+ok: 2d reduced vortex is positive 3x2 A=5 B=1
+ok: product pure exponential 3x2 ell4=1 ell=1 A=5 B=1
+ROW product plane=3x2 ell4=1 A=5 B=1 n=1 N=2 delta=1.280000001748e-4 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 3x2 ell4=1 ell=2 A=5 B=1
+ROW product plane=3x2 ell4=1 A=5 B=1 n=2 N=4 delta=2.560000003495e-4 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-1.084202172486e-19 ok
+ROW spectator plane=3x2 A=5 B=1 n=1 N=2 delta=1.280000001748e-4 p=9.656691472557e0 pv=9.656563472557e0 Delta=-1.280000001742e-4 Delta/delta=-9.999999999957e-1 |Delta|/(delta(p+pv))=5.177791122406e-2 p_zero=no pv_zero=no Delta_sign=negative residual=-5.516962754692e-16 ok
+ok: spectator Delta = -delta 3x2 A=5 B=1
+ok: product pure exponential 3x2 ell4=2 ell=1 A=5 B=1
+ROW product plane=3x2 ell4=2 A=5 B=1 n=1 N=2 delta=2.560000003495e-4 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-1.084202172486e-19 ok
+ok: product pure exponential 3x2 ell4=2 ell=2 A=5 B=1
+ROW product plane=3x2 ell4=2 A=5 B=1 n=2 N=4 delta=5.120000006991e-4 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ROW spectator plane=3x2 A=5 B=1 n=1 N=2 delta=1.280000001748e-4 p=9.656691472557e0 pv=9.656563472557e0 Delta=-1.280000001742e-4 Delta/delta=-9.999999999957e-1 |Delta|/(delta(p+pv))=5.177791122406e-2 p_zero=no pv_zero=no Delta_sign=negative residual=-5.516962754692e-16 ok
+ok: spectator Delta = -delta 3x2 A=5 B=1
+ok: 2d reduced vortex is positive 3x2 A=5 B=4
+ok: product pure exponential 3x2 ell4=1 ell=1 A=5 B=4
+ROW product plane=3x2 ell4=1 A=5 B=4 n=1 N=2 delta=5.368184575771e-1 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=0 ok
+ok: product pure exponential 3x2 ell4=1 ell=2 A=5 B=4
+ROW product plane=3x2 ell4=1 A=5 B=4 n=2 N=4 delta=1.073636915154e0 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-7.105427357601e-15 ok
+ROW spectator plane=3x2 A=5 B=4 n=1 N=2 delta=5.368184575771e-1 p=9.889439336810e0 pv=9.352620879233e0 Delta=-5.368184575771e-1 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=5.196948709090e-2 p_zero=no pv_zero=no Delta_sign=negative residual=0 ok
+ok: spectator Delta = -delta 3x2 A=5 B=4
+ok: product pure exponential 3x2 ell4=2 ell=1 A=5 B=4
+ROW product plane=3x2 ell4=2 A=5 B=4 n=1 N=2 delta=1.073636915154e0 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=-7.105427357601e-15 ok
+ok: product pure exponential 3x2 ell4=2 ell=2 A=5 B=4
+ROW product plane=3x2 ell4=2 A=5 B=4 n=2 N=4 delta=2.147273830308e0 p=0 pv=0 Delta=0 Delta/delta=0 |Delta|/(delta(p+pv))=0 p_zero=yes pv_zero=yes Delta_sign=zero residual=1.421085471520e-14 ok
+ROW spectator plane=3x2 A=5 B=4 n=1 N=2 delta=5.368184575771e-1 p=9.889439336810e0 pv=9.352620879233e0 Delta=-5.368184575771e-1 Delta/delta=-1.000000000000e0 |Delta|/(delta(p+pv))=5.196948709090e-2 p_zero=no pv_zero=no Delta_sign=negative residual=0 ok
+ok: spectator Delta = -delta 3x2 A=5 B=4
+-- three-dimensional enumeration --
+GEOMETRY 2x2x1 dim=6 expected=6 coboundary_odd=0 surfaces=64
+ok: dim = volume + 2 for 2x2x1
+ok: link coboundary pairs evenly 2x2x1
+ok: Gray code covers the kernel 2x2x1
+GEOMETRY 2x2x2 dim=10 expected=10 coboundary_odd=0 surfaces=1024
+ok: dim = volume + 2 for 2x2x2
+ok: link coboundary pairs evenly 2x2x2
+ok: Gray code covers the kernel 2x2x2
+GEOMETRY 2x2x3 dim=14 expected=14 coboundary_odd=0 surfaces=16384
+ok: dim = volume + 2 for 2x2x3
+ok: link coboundary pairs evenly 2x2x3
+ok: Gray code covers the kernel 2x2x3
+GEOMETRY 2x2x4 dim=18 expected=18 coboundary_odd=0 surfaces=262144
+ok: dim = volume + 2 for 2x2x4
+ok: link coboundary pairs evenly 2x2x4
+ok: Gray code covers the kernel 2x2x4
+GEOMETRY 2x2x6 dim=26 expected=26 coboundary_odd=0 surfaces=67108864
+ok: dim = volume + 2 for 2x2x6
+ok: link coboundary pairs evenly 2x2x6
+ok: Gray code covers the kernel 2x2x6
+GEOMETRY 2x3x2 dim=14 expected=14 coboundary_odd=0 surfaces=16384
+ok: dim = volume + 2 for 2x3x2
+ok: link coboundary pairs evenly 2x3x2
+ok: Gray code covers the kernel 2x3x2
+GEOMETRY 2x3x4 dim=26 expected=26 coboundary_odd=0 surfaces=67108864
+ok: dim = volume + 2 for 2x3x4
+ok: link coboundary pairs evenly 2x3x4
+ok: Gray code covers the kernel 2x3x4
+-- configuration sum against the surface sum --
+ok: brute plain 2x2x1 A=2 B=1
+ok: brute vortex 2x2x1 A=2 B=1
+ok: brute plain 2x2x2 A=2 B=1
+ok: brute vortex 2x2x2 A=2 B=1
+ok: brute plain 2x2x1 A=5 B=4
+ok: brute vortex 2x2x1 A=5 B=4
+ok: brute plain 2x2x2 A=5 B=4
+ok: brute vortex 2x2x2 A=5 B=4
+-- transfer trace against the surface sum on 2x2 x n --
+ok: transfer plain 2x2x1 A=2 B=1
+ok: transfer vortex 2x2x1 A=2 B=1
+ok: transfer plain 2x2x2 A=2 B=1
+ok: transfer vortex 2x2x2 A=2 B=1
+ok: transfer plain 2x2x4 A=2 B=1
+ok: transfer vortex 2x2x4 A=2 B=1
+ok: transfer plain 2x2x1 A=3 B=1
+ok: transfer vortex 2x2x1 A=3 B=1
+ok: transfer plain 2x2x2 A=3 B=1
+ok: transfer vortex 2x2x2 A=3 B=1
+ok: transfer plain 2x2x4 A=3 B=1
+ok: transfer vortex 2x2x4 A=3 B=1
+ok: transfer plain 2x2x1 A=5 B=1
+ok: transfer vortex 2x2x1 A=5 B=1
+ok: transfer plain 2x2x2 A=5 B=1
+ok: transfer vortex 2x2x2 A=5 B=1
+ok: transfer plain 2x2x4 A=5 B=1
+ok: transfer vortex 2x2x4 A=5 B=1
+ok: transfer plain 2x2x1 A=5 B=4
+ok: transfer vortex 2x2x1 A=5 B=4
+ok: transfer plain 2x2x2 A=5 B=4
+ok: transfer vortex 2x2x2 A=5 B=4
+ok: transfer plain 2x2x4 A=5 B=4
+ok: transfer vortex 2x2x4 A=5 B=4
+-- three-dimensional doubling rows --
+ok: positive sums 2x2x1 A=2 B=1
+ok: positive sums 2x2x1 A=3 B=1
+ok: positive sums 2x2x1 A=5 B=1
+ok: positive sums 2x2x1 A=5 B=4
+ok: positive sums 2x2x2 A=2 B=1
+ok: positive sums 2x2x2 A=3 B=1
+ok: positive sums 2x2x2 A=5 B=1
+ok: positive sums 2x2x2 A=5 B=4
+ok: positive sums 2x2x3 A=2 B=1
+ok: positive sums 2x2x3 A=3 B=1
+ok: positive sums 2x2x3 A=5 B=1
+ok: positive sums 2x2x3 A=5 B=4
+ok: positive sums 2x2x4 A=2 B=1
+ok: positive sums 2x2x4 A=3 B=1
+ok: positive sums 2x2x4 A=5 B=1
+ok: positive sums 2x2x4 A=5 B=4
+ok: positive sums 2x2x6 A=2 B=1
+ok: positive sums 2x2x6 A=3 B=1
+ok: positive sums 2x2x6 A=5 B=1
+ok: positive sums 2x2x6 A=5 B=4
+ok: positive sums 2x3x2 A=2 B=1
+ok: positive sums 2x3x2 A=3 B=1
+ok: positive sums 2x3x2 A=5 B=1
+ok: positive sums 2x3x2 A=5 B=4
+ok: positive sums 2x3x4 A=2 B=1
+ok: positive sums 2x3x4 A=3 B=1
+ok: positive sums 2x3x4 A=5 B=1
+ok: positive sums 2x3x4 A=5 B=4
+ROW 3d L1=2 L2=2 A=2 B=1 n=1 N=2 delta=1.251631429540e-1 p=1.809236698359e0 pv=2.045028457257e0 Delta=2.357917588982e-1 Delta/delta=1.883875343278e0 |Delta|/(delta(p+pv))=4.887767881079e-1 p_zero=no pv_zero=no Delta_sign=positive residual=-2.498001805407e-15 ok
+ROW 3d L1=2 L2=2 A=3 B=1 n=1 N=2 delta=2.469261259037e-2 p=1.011281611857e0 pv=1.022424575619e0 Delta=1.114296376247e-2 Delta/delta=4.512671035390e-1 |Delta|/(delta(p+pv))=2.218939521932e-1 p_zero=no pv_zero=no Delta_sign=positive residual=-1.075528555106e-15 ok
+ROW 3d L1=2 L2=2 A=5 B=1 n=1 N=2 delta=3.200002730671e-3 p=3.499003008495e-1 pv=3.500740290297e-1 Delta=1.737281801938e-4 Delta/delta=5.429000998301e-2 |Delta|/(delta(p+pv))=7.756000136802e-2 p_zero=no pv_zero=no Delta_sign=positive residual=4.683753385137e-17 ok
+ROW 3d L1=2 L2=2 A=5 B=4 n=1 N=2 delta=8.702609818957e-1 p=1.524487725881e0 pv=2.740137120904e0 Delta=1.215649395023e0 Delta/delta=1.396879120531e0 |Delta|/(delta(p+pv))=3.275502935702e-1 p_zero=no pv_zero=no Delta_sign=positive residual=-7.105427357601e-15 ok
+ROW 3d L1=2 L2=2 A=2 B=1 n=2 N=4 delta=4.861180448063e-1 p=7.607531600204e-1 pv=6.673609925913e-1 Delta=-9.339216742916e-2 Delta/delta=-1.921182898413e-1 |Delta|/(delta(p+pv))=1.345258636993e-1 p_zero=no pv_zero=no Delta_sign=negative residual=0 ok
+ROW 3d L1=2 L2=2 A=3 B=1 n=2 N=4 delta=6.052818894321e-2 p=1.178640977000e-1 pv=1.097854407676e-1 Delta=-8.078656932463e-3 Delta/delta=-1.334693317859e-1 |Delta|/(delta(p+pv))=5.862930040815e-1 p_zero=no pv_zero=no Delta_sign=negative residual=0 ok
+ROW 3d L1=2 L2=2 A=5 B=1 n=2 N=4 delta=6.573733641536e-3 p=1.311968666074e-2 pv=1.301290913734e-2 Delta=-1.067775233979e-4 Delta/delta=-1.624305595883e-2 |Delta|/(delta(p+pv))=6.215630503888e-1 p_zero=no pv_zero=no Delta_sign=negative residual=-1.734723475977e-18 ok
+ROW 3d L1=2 L2=2 A=5 B=4 n=2 N=4 delta=2.956171358814e0 p=1.382759334437e0 pv=2.539762923571e0 Delta=1.157003589134e0 Delta/delta=3.913858327881e-1 |Delta|/(delta(p+pv))=9.977912349359e-2 p_zero=no pv_zero=no Delta_sign=positive residual=0 ok
+ROW 3d L1=2 L2=2 A=2 B=1 n=3 N=6 delta=7.075027981747e-1 p=3.541978887265e-1 pv=1.863846002228e-1 Delta=-1.678132885037e-1 Delta/delta=-2.371909891192e-1 |Delta|/(delta(p+pv))=4.387692793754e-1 p_zero=no pv_zero=no Delta_sign=negative residual=-7.022160630754e-15 ok
+ROW 3d L1=2 L2=2 A=3 B=1 n=3 N=6 delta=8.589653391349e-2 p=1.514323840640e-2 pv=1.235286913937e-2 Delta=-2.790369267026e-3 Delta/delta=-3.248523706249e-2 |Delta|/(delta(p+pv))=1.181448574436e0 p_zero=no pv_zero=no Delta_sign=negative residual=8.673617379884e-18 ok
+ROW 3d L1=2 L2=2 A=5 B=1 n=3 N=6 delta=9.786288746671e-3 p=5.334859329558e-4 pv=5.212179952101e-4 Delta=-1.226793774570e-5 Delta/delta=-1.253584281363e-3 |Delta|/(delta(p+pv))=1.188565101433e0 p_zero=no pv_zero=no Delta_sign=negative residual=1.734723475977e-18 ok
+ROW 3d L1=2 L2=2 A=5 B=4 n=3 N=6 delta=5.041513459479e0 p=1.374166603223e0 pv=2.253140619827e0 Delta=8.789740166036e-1 Delta/delta=1.743472518061e-1 |Delta|/(delta(p+pv))=4.806520128712e-2 p_zero=no pv_zero=no Delta_sign=positive residual=0 ok
+ROW 3d L1=2 L2=3 A=2 B=1 n=2 N=4 delta=2.031114134804e-1 p=7.348568264017e-1 pv=6.964777297243e-1 Delta=-3.837909667738e-2 Delta/delta=-1.889558839641e-1 |Delta|/(delta(p+pv))=1.320137791373e-1 p_zero=no pv_zero=no Delta_sign=negative residual=3.941291737419e-15 ok
+ROW 3d L1=2 L2=3 A=3 B=1 n=2 N=4 delta=7.626411108573e-3 p=9.316813083754e-2 pv=9.176794146682e-2 Delta=-1.400189370714e-3 Delta/delta=-1.835974157149e-1 |Delta|/(delta(p+pv))=9.927615171408e-1 p_zero=no pv_zero=no Delta_sign=negative residual=-2.255140518770e-17 ok
+ROW 3d L1=2 L2=3 A=5 B=1 n=2 N=4 delta=2.667778016737e-4 p=1.006440853478e-2 pv=1.005822008024e-2 Delta=-6.188454539202e-6 Delta/delta=-2.319703701124e-2 |Delta|/(delta(p+pv))=1.152783637518e0 p_zero=no pv_zero=no Delta_sign=negative residual=-1.084202172486e-19 ok
+ROW 3d L1=2 L2=3 A=5 B=4 n=2 N=4 delta=2.551299513474e0 p=1.385039399386e0 pv=2.942262026631e0 Delta=1.557222627245e0 Delta/delta=6.103644903395e-1 |Delta|/(delta(p+pv))=1.410496820651e-1 p_zero=no pv_zero=no Delta_sign=positive residual=0 ok
+ALL CHECKS PASSED
