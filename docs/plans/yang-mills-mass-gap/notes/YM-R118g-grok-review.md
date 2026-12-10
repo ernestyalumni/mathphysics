@@ -17,6 +17,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 3. **The witnesses of YM-R116 do not refute the bound.** For $Z(s)=1+2\gamma^s$ and $Z^v(s)=1$, one has $p^v=0$ and $Q=2\log(1+2\gamma^s)$. At $\gamma=\frac12$ and $s=6$, $(33/32)^{18}\le1957/720<e$, so $Q\le\frac19$, and the bound holds at every $i\ge1$. The weights $(200,2)$ and $(200,0)$ on the eigenvalues $1$ and $100$ give $Q=\log800>1>\frac19$, so that pair is outside the hypothesis.
 4. **The written proof is correct once $\delta(x)\ge0$ is assumed.** Let $p_j(x)\ge0$, $p_j^v(x)\ge0$, $\delta(x)\ge0$, $Q\le\frac19$, and let the vortex cost obey (S$^v$): a vortex cost at most $\frac19$ doubles to at most $\frac{29}{50}$ times its square. Then the bound of Lemma 1 holds for every $i\ge1$. The bookkeeping constant is exact: $\frac{15}{29}\cdot\frac{29}{50}=\frac{3}{10}$. The displayed lemma, and the Result sentence that the proof uses only the trace property, do not state $\delta(x)\ge0$. The proof uses it in its first sentence. For the Wilson theory that sign is input (A), $Z^v<Z$ on every box, and it has to be in hand at the box where Lemma 1 is applied.
 5. **Inside $Q\le\frac19$, the ordered scan finds no violation.** On $126839$ ordered samples (vortex weight at most the untwisted weight on each listed eigenvalue, or, for the rank-one and two-point families, $Z^v\le Z$ as values), no sample with $Q\le\frac19$ breaks the bound, through eight doublings, and through sixteen for the two-point family. The largest ratio of the two sides on $0.05\le Q\le\frac19$ is $0.99791638$, at the two-point sample with $Q=0.111$. The printed maximum $1$ for all $Q\le\frac19$ is the program's convention when both sides are below the tolerance; it sits at $Q=0$. The smallest $Q$ at which this scan finds a violation is $0.1674$, on a two-level vortex trace against a rank-one untwisted trace, first at the third doubling. The largest clean $Q$ in the scan is $27.55$. That number is not a threshold: easy spectra remain inside the bound at large $Q$. No integer-multiplicity sample in the scan breaks (S) at a cost of at least $10^{-4}$. A coefficient $\frac1{100}$, which is not a multiplicity, does break (S) at a cost below $\frac19$.
+6. **Transverse transfer representation, conditional on the untwisted temporal kernel.** For $\beta>0$ and $j\in\{3,4\}$, with the other three sides fixed, $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{x_j}$. The operator $\mathsf T_{j,v}$ does not depend on the time slice. It is $\mathsf M_v\mathsf K\mathsf M_v$, where $\mathsf K$ is the temporal kernel of the theory with every sign $+1$ and $\mathsf M_v$ multiplies by a positive continuous function. Positive-semidefiniteness and the continuous kernel are inherited from $\mathsf K$. Trace class is the Mercer sentence in the proof of Lemma 1 of YM-R107, applied to this product; that sentence was not re-proved. The same product with time along direction $1$ or $2$ puts the reversed signs into $\mathsf K$, and the character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive. This representation holds for compact $U(1)$ by the same slicing, so it does not distinguish $SU(2)$ from $U(1)$.
 
 ## Labels
 
@@ -31,6 +32,8 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 | The two-point family first violates the bound at $Q=0.1674$, at the third doubling | **reproduced** on that grid (steps $0.001$, and steps $0.00002$ on $[0.166,0.172]$) |
 | A weight $\frac1{100}$ on the eigenvalue $\frac12$ breaks (S) while the cost is below $\frac19$ | **conjectured**: a paper comparison; the integers $56360750500000>422493210629$ and $301\cdot9<40100$ are **reproduced**. This weight is outside `Spectrum` |
 | `doubling_cost_sharp` for a genuine spectrum | not re-proved here; the statement was read in `formal/YMFormal/ShortSide.lean` |
+| $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{x_j}$ for $j\in\{3,4\}$, with $\mathsf T_{j,v}$ independent of the slice | **conjectured**: a paper argument in Section 3; positive-semidefiniteness is conditional on claim C23 as used in Lemma 1 of YM-R107; the Mercer sentence was not re-proved |
+| The character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive | **conjectured**: a paper argument (the substitution $\varphi=\pi-\theta$) |
 | Theorems 2 and 3, Corollary 4, Proposition 5, and the induction on the grid | read in part, not checked |
 | The seed; a mass gap; uniqueness of the Gibbs state | not addressed (open) |
 
@@ -214,6 +217,48 @@ The largest ratio on $Q\le\frac19$ is printed as $1.00000000$ at $Q=0$. The prog
 
 The smallest $Q$ with a positive excess is $0.1674$, the two-point sample above. The largest $Q$ with no positive excess is $27.54938963$. Samples with a large gap pass the bound at a large $Q$, so this last number does not say how far the hypothesis can be relaxed. The informative threshold in this scan is the smallest violating $Q$.
 
+## 3. The transfer representation of $Z^v$ in a transverse direction
+
+The action is the one in Section 3 of YM-R107 and in the setting of YM-R107b. For $G=SU(2)$, $a_0(U)=\frac12\operatorname{tr}U$, and normalized Haar measure,
+$$
+Z_\varepsilon=\int\prod_{\mathrm{links}}dU\ \exp\Big(\beta\sum_p\varepsilon_p\,a_0(U_p)\Big).
+$$
+The vortex partition function of YM-R107b is the case $\varepsilon=-1$ on the stack $\Sigma_{12}$ and $\varepsilon=+1$ on every other plaquette. The stack $\Sigma_{12}$ is the set of plaquettes of the plane $(1,2)$ based at $(x_1,x_2)=(0,0)$, one for each $(x_3,x_4)$. This is the parenthetical description in the Result of YM-R118. YM-R107b, Section 6, states that in a transverse direction this $Z^v$ is the trace of the powers of one transfer operator and that the operator differs from the untwisted one. The derivation below is from the action. It does not use the seed.
+
+### 3.1. The operator is the same in every slice
+
+Fix $j=3$ and fix the other three sides. Take direction $3$ as time. A plaquette of $\Sigma_{12}$ uses only directions $1$ and $2$, so it lies in a single time slice and contains no time link. The slice at time $t$ carries the reversed signs on the plaquettes of the plane $(1,2)$ based at $(x_1,x_2)=(0,0)$, one for each $x_4$. That set does not depend on $t$. The periodic identification in time adds no further sign: every layer of the stack is already the layer of its own slice.
+
+Split the action as in the proof of Lemma 1 of YM-R107. Let $\mathcal H=L^2$ of the links of one slice. Let $\mathsf M_v$ multiply by
+$$
+\exp\Big(\frac\beta2\sum_{p\ \mathrm{spatial}}\varepsilon_p\,a_0(U_p)\Big),
+$$
+and let $\mathsf K$ be the integral operator whose kernel is the integral, over the time links, of the weights of the plaquettes that contain a time link. Those plaquettes lie in the planes $(1,3)$, $(2,3)$, and $(3,4)$. None of them belongs to $\Sigma_{12}$, so every one has $\varepsilon=+1$, and $\mathsf K$ is the temporal kernel of the theory with all signs positive. The operator of one step is $\mathsf T_{3,v}=\mathsf M_v\mathsf K\mathsf M_v$. It does not depend on which slice the step starts from.
+
+A spatial plaquette belongs to exactly one slice. In $\operatorname{Tr}\mathsf T_{3,v}^{x_3}$ the factors $\mathsf M_v$ stand in pairs between the kernels, and $\mathsf M_v^2$ is multiplication by the full spatial weight of that slice, reversed signs included. The temporal weights sit in $\mathsf K$. Therefore $\operatorname{Tr}\mathsf T_{3,v}^{x_3}=Z^v$. The same construction with direction $4$ as time gives $\mathsf T_{4,v}$. Exchanging the coordinates $3$ and $4$ preserves $\Sigma_{12}$ as a set, so $F^v$ is symmetric in those two sides, which is the symmetry stated after (T$^v$) in YM-R118.
+
+### 3.2. Nonnegative, and trace class if the untwisted kernel is
+
+The configuration space of a slice is a power of $SU(2)$, hence compact, and $a_0$ is continuous, so the multiplier of $\mathsf M_v$ is continuous. It is positive for every choice of signs and every real $\beta$, because it is an exponential of a real number. YM-R107 uses "nonnegative" to mean positive semidefinite. Its Lemma 1 records that $\mathsf K$ is nonnegative because $U\mapsto e^{\beta a_0(U)}$ has positive character coefficients, the manuscript's Proposition `ym:sc-prop:positivity`, claim C23. That claim was not opened and is not re-proved here. Granting it at the same $\beta>0$,
+$$
+\langle\psi,\mathsf M_v\mathsf K\mathsf M_v\psi\rangle=\langle\mathsf M_v\psi,\mathsf K\,\mathsf M_v\psi\rangle\ge0,
+$$
+so $\mathsf T_{3,v}$ is nonnegative. If the kernel of $\mathsf K$ is continuous, the kernel $(U,U')\mapsto m(U)\,K(U,U')\,m(U')$ is continuous as well. The proof of Lemma 1 of YM-R107 then quotes Mercer's theorem: a self-adjoint positive-semidefinite operator with a continuous kernel on a compact space is trace class. The hypotheses of that sentence hold for $\mathsf T_{3,v}$ exactly when they hold for the untwisted operator built with the same $\mathsf K$. Mercer was not re-proved. The manuscript was not opened, so this note does not confirm that C23 is stated there for every $\beta>0$; it confirms only that YM-R107 invokes it for the untwisted kernel.
+
+### 3.3. Why the slicing has to be transverse
+
+If time is direction $1$, a plaquette of $\Sigma_{12}$ contains a time link, and the reversed sign sits in $\mathsf K$ rather than in $\mathsf M_v$. The character computation that follows shows that C23 does not pass to that kernel.
+
+On $SU(2)$ the conjugacy class is the angle $\theta\in[0,\pi]$, with $a_0=\cos\theta$ and $\chi_n(\theta)=\sin((n+1)\theta)/\sin\theta$ for $n\ge0$. Then $\chi_0=1$ and $\chi_1(\theta)=2\cos\theta$. For $\varphi=\pi-\theta$,
+$$
+\chi_n(\pi-\theta)=\frac{\sin((n+1)\pi-(n+1)\theta)}{\sin\theta}=(-1)^n\chi_n(\theta),
+$$
+because $\sin((n+1)\pi-(n+1)\theta)=-(-1)^{n+1}\sin((n+1)\theta)=(-1)^n\sin((n+1)\theta)$. Also $\cos(\pi-\theta)=-\cos\theta$ and $\sin(\pi-\theta)=\sin\theta$. The class integral of $e^{-\beta a_0}\chi_n$ against $\sin^2\theta$ is therefore $(-1)^n$ times the class integral of $e^{\beta a_0}\chi_n$. If the character coefficients of $e^{\beta a_0}$ are positive, those of $e^{-\beta a_0}$ alternate. A temporal kernel built from the reversed weight is not nonnegative by the argument of C23.
+
+### 3.4. The abelian filter
+
+For compact $U(1)$, write $e^{\beta\cos\theta}=\exp\big(\frac\beta2(e^{i\theta}+e^{-i\theta})\big)$ and expand the exponential. Every Fourier coefficient is a sum of nonnegative terms when $\beta>0$. A product of such functions has nonnegative Fourier coefficients, and integrating out a time-link angle keeps the coefficients of the remaining angles nonnegative, so the temporal kernel is a nonnegative operator. A stack of spatial plaquettes again enters only through a positive multiplication operator. The representation of Section 3.1 is true for $U(1)$. It is not a step that distinguishes $SU(2)$ from $U(1)$, and YM-R118 does not use it as one: the seed remains the hypothesis.
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -240,7 +285,7 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 - Estimate (S) for a genuine spectrum was not re-proved. `doubling_cost_sharp` was not rebuilt. The positive half of Section 1.2 and the check in Section 2 both assume it.
 - The scan does not exhaust the trace class. Integer weights stop at $6$ and $3$, the two-point search is one curve, and only that curve is doubled sixteen times. A violation at the ninth doubling of some other spectrum, with $Q\le\frac19$, is not ruled out.
-- Items 3 through 11 of the packet have not been started. The transfer representation of $Z^v$ was read as stated in Section 1 of YM-R118 and was not derived from the action. Sections 3 and 4 of YM-R118, and the first lines of the proof of Proposition 5, were read and not checked. The cost conditions, the inputs (B), (F), and (W), the induction, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked.
+- Item 3 is Section 3 of this note. The manuscript proposition cited as C23 was not opened. Items 4 through 11 have not been started. Sections 3 and 4 of YM-R118, and the first lines of the proof of Proposition 5, were read and not checked. The cost conditions, the inputs (B), (F), and (W), the induction, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked.
 - The seed is not decided. There is no verdict yet.
 
 ## Questions for a reviewer
@@ -251,4 +296,4 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 ## Self-review
 
-The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed.
+The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups.
