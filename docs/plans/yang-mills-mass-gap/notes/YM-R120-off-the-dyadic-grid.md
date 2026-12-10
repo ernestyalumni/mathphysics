@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R120.md](../
 
 ## Result
 
-Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Question 3 is not answered.
+Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\).
 
 1. **Monotonicity fails under a small seed.** Let the class be the permutation-invariant ordinary traces on the positive integer 4-tuples. In that class \(p_1\) is neither nondecreasing nor nonincreasing in a transverse side, even after imposing \(\kappa(t)<1/80\). The gas at \(u=1/1280\) and \(t=1\) is strictly increasing and has \(\kappa(1)<1/80\). The trace \(Z=1+2^{-V}\) is strictly decreasing in a transverse side and satisfies \(0<\kappa(t)<1/128<1/80\) for every integer \(t\ge 1\). These models are not the Wilson theory.
 
@@ -20,7 +20,7 @@ p_1(n,2n,L,M)\le\max\left\{1,\frac{L}{n}-1\right\}\max\left\{1,\frac{M}{n}-1\rig
 $$
 The one-side form of Lemma 1 and the statement of Lemma 2 are used as written in that note and are not re-derived. The factor \(1/2\) is the repaired bound in Section 5 of YM-R114b. For \(k\ge 1\) the extra term is larger than the dyadic cost by a factor that grows with \(2^k\) and with \(M/t\). The bound does not put the off-grid cost under \(1/19\).
 
-The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for boxes whose four sides are at least \(2t\) is not decided. Item 4 shows that a seed at one scale does not restore the factor on every smaller box. A bound with both transverse sides off the grid at once is not proved. A bound on a plane other than \((n,2n)\), and a bound on a box whose four sides are arbitrary integers at least \(2t\), are not proved. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
+The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for boxes whose four sides are at least \(2t\) is not decided. Item 4 shows that a seed at one scale does not restore the factor on every smaller box. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
 
 4. **A seed at one scale does not restore the factor on every box.** The partition function \(Z=2^V+\sum_{i=1}^4 3^{V/x_i}\) is a permutation-invariant ordinary trace. It satisfies \(\kappa(2)<1/80\), and
 $$
@@ -37,6 +37,14 @@ where \(\omega\) is the dyadic limit in Theorem 3 of YM-R119. Since \(L\ge m\) a
 
 The same conclusion is not proved when two sides leave the dyadic grid, nor when one side exceeds \(2L\). The thresholds \(1/45\) and \(1/19\) are not the seed threshold.
 
+6. **Planes that dominate \((n_k,2n_k)\), conditional on the seed.** Assume the seed at \(t\), in the form \(\kappa(t)\le\kappa_0\le 1/80\). Assume the transfer identifications, the symmetry of the plane, and the positive sectors used in Section 6 of the review. Assume that each sector, at those fixed transverse sides, is an ordinary trace in each plane side, and that the vacuum free energy satisfies `TwoDir`, including the contraction at cost at most \(1/9\), as `area_law_at` requires. That contraction is not re-derived. For an integer \(k\ge 0\) let \(n_k=2^{k+3}t\), and let \(a,b\) belong to the grid \(I_k\) of Theorem 2 of YM-R118. Let \(x_1,x_2\) be positive integers with \(\min(x_1,x_2)\ge n_k\) and \(\max(x_1,x_2)\ge 2n_k\). Then on the box \((x_1,x_2,a,b)\),
+$$
+-\log\rho\ >\ \frac{\log 100}{128}\,\frac{x_1x_2}{t^2}\ >\ \frac{x_1x_2}{28\,t^2}.
+$$
+The non-strict form of the first comparison is display (C) in Section 6 of the review. Theorem 2 and the cost bound (C1) of YM-R118, inequality (2) in Step 1 of Theorem 1 of YM-R107b, and display (A) of the review are used as stated and are not re-derived. The statement `area_law_at` was read and was not built. The scale \(n_k\) is a hypothesis: one fixed multiple of \(t\), independent of \(a\) and \(b\), is not obtained. The transverse sides stay in \(I_k\). The thresholds \(1/45\) and \(1/19\) are not the seed threshold. No step distinguishes \(SU(2)\) from \(U(1)\).
+
+7. **The written Wilson bound stays on the square.** Theorem 2 of YM-R107b, as written, bounds a rectangular Wilson loop on the lattice \(L\times L\times\ell_3\times\ell_4\), with \(L=2^{m+1}n\), \(1\le T\le L\), and \(1\le R\le L/2\). Step 1 uses the exponent \(T/L\). Step 2 uses that same length both as the spatial circle and as the time extent. The flux it inserts is \(\rho(B_m)\) on the rectangle \(B_m=(2^mn,2^{m+1}n)\), whose aspect ratio is \(2\). The same text does not give a torus \(L_1\times L_2\). Theorem 3 (c) of YM-R118 is that square bound, applied with \(n=n_k\) and \(m=0\). The missing step is a rewrite of those two steps with two lengths. Item 6 does not supply it.
+
 ## Labels
 
 | Statement | Label |
@@ -47,7 +55,10 @@ The same conclusion is not proved when two sides leave the dyadic grid, nor when
 | The comparisons \(p_3(2,2,2,2)\le\kappa(1)\) for \(K=2\) and for \(K=3\) | **reproduced** by `seed_monotone.rs`. These are the case \(k=0\), \(M=2t\) only |
 | Item 4: \(\kappa(2)<1/80\) and the failure of the factor \(3/2\) | **conjectured**: a paper proof in Section 4. The integers are **reproduced** by `offgrid_period.rs` |
 | Item 5, one side off the grid at bounded aspect ratio | **conjectured**: a paper proof in Section 5, conditional on the seed. Lemma 1, Lemma 2, and Theorem 3 of YM-R119 are not re-derived. The constants are **reproduced** by `offgrid_period.rs` |
-| Convergence along every integer box; both sides off the grid; question 3 | not claimed |
+| Item 6, planes that dominate \((n_k,2n_k)\) | **conjectured**: a paper argument in Section 6, conditional on the seed. Theorem 2, (C1), inequality (2), display (A), and `area_law_at` are not re-derived. The integers are **reproduced** by `plane_coeff.rs` |
+| Removing the scale \(n_k\); a Wilson loop on \(L_1\times L_2\) | not claimed |
+| Item 7, the square restriction in the written Wilson bound | a reading of Theorem 2 of YM-R107b and of Theorem 3 (c) of YM-R118. It is not a new bound |
+| Convergence along every integer box; both transverse sides off the grid | not claimed |
 | The seed for the Wilson theory | not claimed |
 
 ## 1. Both directions, with room to spare under \(1/80\)
@@ -202,24 +213,92 @@ The transcript checks \(2^3-1=7\), \(7^2=49\), \(2\cdot 80=160\), and \(49>32\),
 
 Two sides off the grid make the half-period box fail to be dyadic, so Lemma 2 does not apply. Item 3 bounds only the plane \((n,2n)\), and its extra term need not lie under \(1/5\).
 
+## 6. Planes that dominate the reference rectangle
+
+Conditional on the seed at \(t\). The transfer identifications, the symmetry of the plane, and the positive sectors are those assumed in Section 6 of the review. They are not re-derived. Each sector is assumed to be an ordinary trace in each plane side, at the transverse sides under consideration, so that the normalized free energies \(H_e=F_e/(x_1x_2)\) are nonincreasing in each plane side. That monotonicity is the argument in Section 1 of the review. It is not re-derived, and it is not a monotonicity of \(\rho\).
+
+For \(k\ge 0\) put \(n_k=2^{k+3}t\) and
+$$
+I_k=\{2^jt:1\le j\le 2k+6\},
+$$
+as in Theorem 2 of YM-R118. The largest element is \(W_k=2^{2k+6}t\). In that note \(w_k=2^{2k+5}t\), so \(2w_k=W_k\) and the two descriptions of the grid agree. The transcript checks \(2\cdot 2^{2k+5}=2^{2k+6}\) for \(0\le k\le 10\).
+
+Let \(a,b\in I_k\), and let \(x_1,x_2\) be positive integers with \(\min(x_1,x_2)\ge n_k\) and \(\max(x_1,x_2)\ge 2n_k\). Write \(B=(n_k,2n_k)\) and \(d=2n_k^2\). Theorem 2 gives \(\rho(B)\le R_k=\frac13\,100^{-4^k}\). The two expressions for this ratio agree on the nose: if \(Z=A_0+A_1\) and \(Z^v=A_0-A_1\), then \((Z-Z^v)/(Z+Z^v)=A_1/A_0\). The positive-sector hypothesis makes \(0<\rho\), so \(U(B)=-\log\rho(B)\) is finite and
+$$
+U(B)\ge\log 3+4^k\log 100.
+$$
+On the reference rectangle this is stronger than the coefficient in item 6. The area of \(B\) is \(d=128\cdot 4^k t^2\), so \((\log 100)/128\cdot d/t^2=4^k\log 100\), and Theorem 2 still has the extra \(\log 3\).
+
+(C1) gives \(p_1(\log Z;B)\le 1/200\). The transcript checks \(200>19\), so this cost is at most \(1/19\), the hypothesis of Theorem 1 of YM-R107b. Inequality (2) of that theorem is \(\kappa^{(0)}\le\kappa\) at the same rectangle, hence the vacuum cost \(h=p_1(F_0;B)\) satisfies \(0\le h\le 1/200\). The lower bound is the nonnegativity of a vacuum doubling cost. The last step of the proof of (2) is \(e^{-\kappa}(2+\rho)\ge\rho\). Here \(0<\rho\le R_k\le 1/3\). The transcript checks \(1/3<1\). For \(0<y<2/3\),
+$$
+\sum_{m\ge 2}\frac{y^m}{m!}\ <\ \sum_{m\ge 2}\frac{y^m}{2}\ =\ \frac{y^2}{2(1-y)}\ <\ y,
+$$
+because \(m!\ge 2\) for \(m\ge 2\), the degree \(m=3\) has \(3!=6>2\), and \(y<2(1-y)\). Thus \(e^y<1+2y\). The transcript checks \(2!=2\), \(3!=6\), and \(3!>2\). At \(y=1/200\) one has \(2y=1/100\), and the transcript checks \(1/200<1/2\), \(1/200<2/3\), and \(2/200=1/100\). For \(0<\kappa\le 1/200\), \(e^\kappa-1<1/100\), so \(2/(e^\kappa-1)>200>1>\rho\). At \(\kappa=0\) the step is \(2+\rho\ge\rho\).
+
+Display (A) is the subtraction in Section 1 of the review, after an appeal to `area_law_at` with the second function identically zero, with \(k=0\), with \(q=12h/5\), and with floor \(v=F_0(B)\). The statement of `area_law_at`, at lines 269–274 of `ledger/evidence/YM-R107/TwoDirectionAt.lean`, assumes `TwoDir` for both functions, \(\kappa(F_0)\le 1/19\), \((12/5)\kappa(F_0)\le q\le 12/95\), and a floor \(v\) at one rectangle \((2^k n,2^{k+1}n)\). It concludes a lower bound on the difference of the two functions on the dilated rectangles of aspect ratio \(2\). The proof of that statement was not checked, and the file was not built. The zero function meets `TwoDir` as defined at lines 42–47 of the same file: every doubling cost is zero, hence nonnegative, and the quadratic bound holds because both sides are zero. That reading is not a kernel check.
+
+With \(q=12h/5\) and with the scale index \(k=0\), the error term in the conclusion is \((17/60)q=(17/25)h\). The transcript checks \(17\cdot 12=204\), \(60\cdot 5=300\), and both \(204\cdot 25\) and \(300\cdot 17\) equal \(5100\). The hypothesis \(q\le 12/95\) is \(h\le 1/19\), because \((12/5)\cdot(1/19)=12/95\), and the transcript checks \(5\cdot 19=95\). Dividing the resulting bound by the area \(4^j\cdot d\) of the dilated rectangle gives
+$$
+H_0(B_j)\ge\frac{F_0(B)-(17/25)h}{d}.
+$$
+Since \(4^j=2^{2j}\), the area divided by \(n^2\) is \(2\cdot 4^j\). The transcript checks that ratio for \(0\le j\le 4\). Symmetry of \(F_0\) lets the longer side of \(B_j\) be placed on either coordinate, so for every finite plane some dilated rectangle dominates it. Since \(H_0\) is nonincreasing, \(H_0\) on that plane is at least \(H_0(B_j)\). If the ordered plane dominates \(B\), the same monotonicity gives \(H_1\le H_1(B)\). Subtraction is display (A), with the actual value of \(U(B)\). The sharp numerator \(-\log r_*\) is not used. The hypothesis \(\min(x_1,x_2)\ge n_k\) and \(\max(x_1,x_2)\ge 2n_k\) is exactly that domination. A square of side \(n_k\) fails the second inequality and is not included.
+
+Now \((17/25)h\le 17/5000\). The transcript checks \(25\cdot 200=5000\). Put \(y=17/5000\). The transcript checks \(17/5000<1/2\) and \(17/5000<2/3\). The series bound gives \(e^y<1+2y=5034/5000\). The transcript checks \(5000+34=5034\) and \(5034<10000\), so \(1+2y<2<3\). Therefore \(\log 3>y\), and
+$$
+U(B)-\frac{17}{25}h\ >\ 4^k\log 100.
+$$
+Display (A) yields \(U(x_1,x_2)/(x_1x_2)>4^k\log 100/d\). The identity \(d=2n_k^2=128\cdot 4^k t^2\) cancels \(4^k\). The transcript checks it for \(0\le k\le 10\). Hence
+$$
+-\log\rho\ >\ \frac{\log 100}{128}\,\frac{x_1x_2}{t^2}.
+$$
+The review writes the non-strict comparison. It follows from the strict one.
+
+The comparison with \(1/28\) is \(e^{32/7}<100\). It is not read off the decimal in the proof of Theorem 3 of YM-R118. Let \(S=\sum_{m=0}^{15}4^m/m!\). The remainder satisfies \(e^4-S<4^{15}/(3\cdot 15!)\), because \((15+j)!/15!\ge 16^j\), with equality only at \(j=1\), and \(\sum_{j\ge 1}(1/4)^j=1/3\). The transcript checks \(16\cdot 17=272>256=16^2\) and \(4-1=3\). Therefore
+$$
+3\cdot 15!\cdot e^4\ <\ 3\sum_{m=0}^{15}4^m\cdot\frac{15!}{m!}+4^{15}.
+$$
+The transcript evaluates the right-hand side as \(214189829810176\) and \(55\cdot 3\cdot 15!\) as \(215766270720000\), and finds the first smaller. Thus \(e^4<55\). The same transcript checks \(20^7=1280000000>1071794405=55\cdot 11^7\), so \((20/11)^7>55\). Combining these, \(e^4<(20/11)^7\), hence \(e^{4/7}<20/11\), and
+$$
+e^{32/7}=e^4\cdot e^{4/7}\ <\ 55\cdot\frac{20}{11}\ =\ 100.
+$$
+The last equality is \(55\cdot 20=11\cdot 100\), both of which the transcript checks equal \(1100\). Therefore \((\log 100)/128>1/28\).
+
+The coefficient uses the factor \(4^k\) in \(U(B)\) and the same factor in \(2n_k^2\). The grid \(I_k\) grows with \(k\). Replacing \(n_k\) by one fixed multiple of \(t\), with no reference to \(a\) and \(b\), removes the cancellation. Arbitrary positive integers that dominate \((n_k,2n_k)\) at that same \(k\) are included. An arbitrary pair above one fixed multiple of \(t\), with no reference scale, is not.
+
+The paragraph of the review that adds one further transverse doubling, with a factor \(P\le 2\), was read. Its constants were not checked, and it is not used. The transverse sides in item 6 stay in \(I_k\).
+
+No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not discharged.
+
+## 7. The square Wilson bound
+
+Theorem 2 of YM-R107b is stated for the periodic expectation on \(L\times L\times\ell_3\times\ell_4\). Step 1 quotes a Hölder bound from Theorem 10 of YM-R107, with exponent \(T/L\). That step is not rewritten here. The same proof says that a sign on plaquettes containing a time link of the slicing would need a new argument. Step 2 takes one plane direction as time. The slice is a circle of length \(L\), the range of \(R\) is \(1\le R\le L/2\), and the powers are \(2R/L\). The flux inserted there is \(\rho(B_m)\) on a rectangle of aspect ratio exactly \(2\). Theorem 1 (a) of that note already supplies \(-\log\rho(B_m)\ge 4^m c(\kappa)\) on those rectangles. Nothing in the written steps replaces the one length \(L\) by a pair \(L_1,L_2\).
+
+Theorem 3 (c) of YM-R118 applies this statement with \(n=n_k\) and \(m=0\), on \(L\times L\times a\times b\), and it invokes \(p_1\le 1/19\) from (C1). It is a square bound. Item 6 bounds the flux ratio on a plane that need not be the reference rectangle. It does not bound a Wilson loop on a torus whose two plane sides differ.
+
+The missing step is a rewrite of Step 1 and Step 2 with two lengths. This note does not supply that rewrite.
+
 ## Evidence
 
-Both programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt` and `ledger/evidence/YM-R120/offgrid_period.txt` end with `ALL CHECKS PASSED`.
+The three programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, and `ledger/evidence/YM-R120/plane_coeff.txt` end with `ALL CHECKS PASSED`.
 
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/seed_monotone.rs -o build/seed_monotone
 nice -n 19 build/seed_monotone
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/offgrid_period.rs -o build/offgrid_period
 nice -n 19 build/offgrid_period
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/plane_coeff.rs -o build/plane_coeff
+nice -n 19 build/plane_coeff
 ```
 
 ## Not done, not checked
 
 - Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 4 breaks the factor only on a box with a side shorter than the seed scale. The \(K=2\) sum that breaks the inequality has cube cost greater than \(1/80\).
-- Both transverse sides off the grid at once. A plane whose sides are not \((n,2n)\). A box whose four sides are arbitrary integers at least \(2t\). The factor \((2^{k+1}-1)^2\) for \(k\ge 1\) was not evaluated on a trace.
+- Both transverse sides off the grid at once. A doubling cost on a plane other than \((n,2n)\). A doubling cost on a box whose four sides are arbitrary integers at least \(2t\). The factor \((2^{k+1}-1)^2\) for \(k\ge 1\) was not evaluated on a trace. Item 6 does not close these.
 - Convergence along every integer box whose smallest side tends to infinity. Item 5 stops when two sides leave the grid, and when one side exceeds \(2L\). The missing cost bound is named in Section 5.
-- Planes other than \((n,2n)\), the combined statement in Section 6 of the review, and the input (W) on a rectangle \(L_1\times L_2\), which are question 3.
-- Lemma 1 and Lemma 2 of YM-R112 were not re-derived. Lemma 1, Lemma 2, and Theorem 3 of YM-R119 were not re-derived. The contraction (S) was not rebuilt. The thresholds \(1/45\) and \(1/19\) are not the seed threshold in items 3 and 5. The seed stays open.
+- A single reference length in place of \(n_k=2^{k+3}t\). Item 6 includes every positive integer plane that dominates \((n_k,2n_k)\) at one \(k\), and it does not include an arbitrary plane above one fixed multiple of \(t\). The transverse sides in that item stay inside \(I_k\).
+- The paragraph in Section 6 of the review that adds one further transverse doubling, with a factor \(P\le 2\). It was read. Its constants were not checked.
+- A Wilson loop on \(L_1\times L_2\). The missing step is named in Section 7. Step 1 of Theorem 2 of YM-R107b was not rewritten, and the constant \(c(1/19)>3.57\) was not recomputed.
+- The proof of `area_law_at` was not checked, and the file was not built. The contraction (S) was not rebuilt. Lemma 1 and Lemma 2 of YM-R112 were not re-derived. Lemma 1, Lemma 2, and Theorem 3 of YM-R119 were not re-derived. The thresholds \(1/45\) and \(1/19\) are not the seed threshold in items 3, 5, and 6. The seed stays open. Item 6 was not tested on a second trace.
 
 ## Questions for a reviewer
 
@@ -227,10 +306,14 @@ The fourth-side step in Section 3 cites the sentence "likewise" at line 64 of YM
 
 In Section 5, the general period is the sentence of the proof of Lemma 1 of YM-R119 that precedes the specialization to \(\ell\) and \(2\ell\). The factor \(4h\) is what forces \(a,b,c\le 2L\). The trace of Section 4 meets the seed at scale \(2\) and breaks the factor on a shorter box; it was not shown to break the factor above that scale.
 
+In Section 6, display (A) is applied to the value of \(U(B)\) from Theorem 2, not to the sharp numerator \(-\log r_*\). The appeal to `area_law_at` uses the zero function as its second argument. The body of that declaration was not checked. The degree \(15\) and the ceiling \(55\) were not taken from a Wilson quantity. A square of side \(n_k\) is outside the hypothesis.
+
 ## Self-review
 
 The gas was not used as a counter-model to the upper bound by \(\ell/L\). It saturates that factor, and the saturation is what excludes every smaller coefficient. The decrease model makes the cost smaller, so it does not break \(\ell/L\). The four-power sum was tested against the seed hypothesis before it was used as a seed counter-model. Its cube cost is greater than \(\log 2\), so it was not charged against item 2.
 
 The cross-multiplication that would turn \(1/2>1/80\) into \(2\cdot 80>1\) is false: that product is \(160>1\), which is a different comparison. The transcript checks \(80>2\). The second gas parameter \(1/2048\) was not used to choose the factor \(16\). The values \(K=2\) and \(K=3\) were not used to choose the factors in Section 3. They were compared only at \((2,2,2,2)\), where the new factor equals \(1\).
 
-The trace of Section 4 was not used to choose the factor \(3/2\): that factor is \(\ell/L\) on the pair that was tested. The seed comparison uses \(81/80\), which is stronger than \(e^{1/80}\) only because \(\log(1+y)<y\). The failure box has a side \(1<2\), so it was not charged against the factor on boxes of sides at least \(2t\). The gas and the decrease model were not used as counter-models to item 5: both have doubling costs that become small when the doubled side is the long one and the other sides are at most four times that side. Item 5 does not claim those models. No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not discharged.
+The trace of Section 4 was not used to choose the factor \(3/2\): that factor is \(\ell/L\) on the pair that was tested. The seed comparison uses \(81/80\), which is stronger than \(e^{1/80}\) only because \(\log(1+y)<y\). The failure box has a side \(1<2\), so it was not charged against the factor on boxes of sides at least \(2t\). The gas and the decrease model were not used as counter-models to item 5: both have doubling costs that become small when the doubled side is the long one and the other sides are at most four times that side. Item 5 does not claim those models.
+
+The series majorant for \(e^4\) is an upper bound. It was not used as a lower bound. The comparison \(e^{32/7}<100\) is the direction that puts \((\log 100)/128\) above \(1/28\). The reverse comparison would not support item 6. The absorption subtracts the largest allowed vacuum cost, \(h=1/200\), not a smaller one. A square of side \(n_k\) fails \(\max\ge 2n_k\) and was not put inside the claim. The gas of Section 1 and the trace of Section 4 were not charged against item 6: that item is a lower bound on \(-\log\rho\) under Theorem 2, not a statement about those partition functions. The further-doubling paragraph of the review was not used to enlarge \(I_k\). No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not discharged.
