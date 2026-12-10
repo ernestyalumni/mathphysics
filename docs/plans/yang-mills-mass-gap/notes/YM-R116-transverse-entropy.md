@@ -1,6 +1,6 @@
 # YM-R116. The transverse doubling identity
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R116.md](../tasks/YM-R116.md). Status: an unreviewed draft. This note derives the doubling identity for the vortex free energy, states a sufficient bound on the cost difference, and shows that the trace structure does not order the two costs. It then records exact $\mathbb Z_2$ tables. The product extension is the gas of Section 5. The spectator extension has $\Delta=-\delta$ and is not a counter-model to the linear upper bound. On the three-dimensional tori that were summed, $\Delta$ is not zero and its sign is not uniform. A finite sum of positive real exponentials with a unique leading term makes $\Delta$ tend to a constant; feeding that constant into the sufficient bound does not keep the coefficient exponentially small. The note does not prove the sufficient bound for the Wilson theory, it does not prove the seed, and it is not a mass gap.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R116.md](../tasks/YM-R116.md). Status: an unreviewed draft. This note derives the doubling identity for the vortex free energy, states a sufficient bound on the cost difference, and shows that the trace structure does not order the two costs. It then records exact $\mathbb Z_2$ tables. The product extension is the gas of Section 5. The spectator extension has $\Delta=-\delta$ and is not a counter-model to the linear upper bound. On the three-dimensional tori that were summed, $\Delta$ is not zero and its sign is not uniform. A finite sum of positive real exponentials with a unique leading term makes $\Delta$ tend to a constant; feeding that constant into the sufficient bound does not keep the coefficient exponentially small. The note does not prove the sufficient bound for the Wilson theory, it does not prove the seed, and it is not a mass gap. The $2\times 3$ rows at sides $2$ and $4$ match a transfer trace. That match produces no counter-model, and the missing step in Section 10 is unchanged.
 
 ## Result
 
@@ -44,7 +44,7 @@ A constant ratio is not sufficient for that shape. If $\Delta=\eta\delta$ at eve
 
 **Spectator extension.** One copy of the same two-dimensional theory, together with free links in the other directions and no plaquette weight there, has $\delta=\log(z/z_v)$ independent of the transverse sides. Doubling one transverse side therefore gives $\Delta=-\delta$, so $\Delta/\delta=-1$. Each partition function is a single real exponential. The trace is $\operatorname{Tr}(T^\ell)$ for $T$ a positive multiple of the identity on a space of dimension $z$ or $z_v$. The absolute allowance $|\Delta|\le\delta$ is summable along a doubling chain, and the linear upper bound holds and is loose by the whole transverse area. This extension is an abelian gauge theory with no dynamical transverse plaquettes. It is not a counter-model to the upper bound in the Result, and it is not the Wilson theory.
 
-**Three-dimensional rows.** For the $\mathbb Z_2$ gauge theory on the tori $2\times 2\times\{1,2,3,4,6\}$ and $2\times 3\times\{2,4\}$, with the same four pairs $(A,B)$, the reduced sums are positive, the doubling identity's floating residual is below $10^{-8}$, and the sign of $\Delta$ is the sign of an integer cross product. On every $2\times 2$ torus in that list, the plain sum and the vortex sum match the trace of the $256$-state transfer matrix. The $2\times 3$ sums were not checked that way. The sign is positive for every coupling on $2\times 2$ at side $1$, negative for $(A,B)\in\{(2,1),(3,1),(5,1)\}$ at every longer side that was computed, and positive for $(5,4)$ at every side that was computed. No row has $\Delta=0$. The ratio $|\Delta|/\delta$ is of order one on the shortest side and at $B/A=4/5$, and on $2\times 2$ at $(5,1)$ it falls from $5.429\times 10^{-2}$ at side $1$ to $1.254\times 10^{-3}$ at side $3$. Three rows have $|\Delta|/(\delta(p+p^v))>1$, the largest being $1.189$ at $2\times 2$, side $3$, $(5,1)$. None of these rows is a counter-model to the linear upper bound. The planes are $2\times 2$ and $2\times 3$ only, so the rows do not test exponential smallness in the area of a large plane.
+**Three-dimensional rows.** For the $\mathbb Z_2$ gauge theory on the tori $2\times 2\times\{1,2,3,4,6\}$ and $2\times 3\times\{2,4\}$, with the same four pairs $(A,B)$, the reduced sums are positive, the doubling identity's floating residual is below $10^{-8}$, and the sign of $\Delta$ is the sign of an integer cross product. On every $2\times 2$ torus in that list, the plain sum and the vortex sum match the trace of the $256$-state transfer matrix. On $2\times 3$ at sides $2$ and $4$, the same two sums match $\operatorname{Tr}(T^2)$ and $\operatorname{Tr}(T^4)$ for the transfer matrix in Section 8. The convolution that evaluates those traces agrees with a direct state sum on every recomputed $2\times 2$ side $2$ and side $4$, and the surface enumeration in the same program agrees with a direct sum over links on $2\times 2\times 1$ and $2\times 2\times 2$. The sign is positive for every coupling on $2\times 2$ at side $1$, negative for $(A,B)\in\{(2,1),(3,1),(5,1)\}$ at every longer side that was computed, and positive for $(5,4)$ at every side that was computed. No row has $\Delta=0$. The ratio $|\Delta|/\delta$ is of order one on the shortest side and at $B/A=4/5$, and on $2\times 2$ at $(5,1)$ it falls from $5.429\times 10^{-2}$ at side $1$ to $1.254\times 10^{-3}$ at side $3$. Three rows have $|\Delta|/(\delta(p+p^v))>1$, the largest being $1.189$ at $2\times 2$, side $3$, $(5,1)$. None of these rows is a counter-model to the linear upper bound. The planes are $2\times 2$ and $2\times 3$ only, so the rows do not test exponential smallness in the area of a large plane.
 
 **Finite exponential sums.** Suppose that, as functions of one side $s\ge 1$,
 $$
@@ -71,6 +71,7 @@ and $|\Delta(s)+c|\le 6(R_Z+R_v)q^s$. In particular $\Delta(s)\to -c$. A bound $
 | The product extension is that gas, with $\gamma=(B/A)^P$ | **conjectured**: a paper proof; the pure-exponential integer test is **reproduced** |
 | The spectator extension has $\Delta=-\delta$ at every transverse side | **conjectured**: a paper proof; $\Delta/\delta=-1$ is **reproduced** on the printed rows |
 | The sixteen three-dimensional signs and the positivity of the reduced sums | **reproduced** in `z2_tables.rs` |
+| The $2\times 3$ sums at sides $2$ and $4$ equal the transfer traces | **reproduced** in `z2_transfer.rs`; the trace identities are **conjectured** as a rearrangement |
 | The floating magnitudes on those rows | **reproduced** as output of `ln_ratio`; not an integer proof |
 | $\delta=\sigma s+c+\rho$ and $|\Delta+c|\le 6(R_Z+R_v)q^s$ for a finite positive exponential sum | **conjectured**: a paper proof; the pair $5\cdot 4^s+1$ and $2\cdot 3^s$ is a hand check |
 | The Wilson bound with exponential smallness in the plane area | **conjectured** as a statement of what is missing; not proved |
@@ -179,7 +180,7 @@ Closed surfaces are the kernel of the plaquette boundary over $\mathrm{GF}(2)$. 
 
 The full partition function is $2^{\#\mathrm{links}}$ times the reduced sum. The number of links is $3 n_0 n_1 n_2$, hence doubles when $n_2$ doubles. The power of $2$ cancels in $\delta$, in $p$, and in $p^v$. The reduced sums determine those three quantities. Positivity of both reduced sums was checked for every shape and every coupling before a row was printed. The sign of $\Delta$ is the sign of $Z^v(s)^2 Z(2s)-Z(s)^2 Z^v(2s)$, computed on the reduced integers. The floating residual of $\delta(2s)-2\delta(s)-\Delta$ tests the logarithm only. Every printed residual has absolute value below $10^{-8}$, which is the acceptance test in the program. No row failed.
 
-The trace representation was checked before the magnitudes were used, on the shapes where a second method fits. A direct sum over the $3\times\mathrm{volume}$ links matches the surface sum on $2\times 2\times 1$ and $2\times 2\times 2$, for $(2,1)$ and $(5,4)$, with and without the vortex. A transfer matrix with $256$ states, all entries positive because $A>B>0$, matches the unreduced surface sum on $2\times 2\times\{1,2,3,4,6\}$ for all four couplings, with and without the vortex. The side-$3$ trace is $\sum_{ij} T_{ij}(T^2)_{ji}$. The side-$6$ trace is $\operatorname{Tr}((T^2)^3)$, and $T^2$ is the same integer matrix already used for sides $2$ and $4$. Both $2\times 3$ shapes are surface sums only. They share the kernel checks. They were not passed through the transfer matrix. The sixteen printed rows are unchanged by these two extra traces.
+The trace representation was checked before the magnitudes were used, on the shapes where a second method fits. A direct sum over the $3\times\mathrm{volume}$ links matches the surface sum on $2\times 2\times 1$ and $2\times 2\times 2$, for $(2,1)$ and $(5,4)$, with and without the vortex. A transfer matrix with $256$ states, all entries positive because $A>B>0$, matches the unreduced surface sum on $2\times 2\times\{1,2,3,4,6\}$ for all four couplings, with and without the vortex. The side-$3$ trace is $\sum_{ij} T_{ij}(T^2)_{ji}$. The side-$6$ trace is $\operatorname{Tr}((T^2)^3)$, and $T^2$ is the same integer matrix already used for sides $2$ and $4$. The sixteen printed rows were not changed by those two extra traces. The $2\times 3$ rows are checked separately below.
 
 The sixteen doubling rows, copied from the transcript, are as follows. The column $n\to N$ is the side being doubled. The column "triple" is $|\Delta|/(\delta(p+p^v))$.
 
@@ -217,7 +218,21 @@ On $2\times 2$ at $(2,1)$, the printed ratio $\Delta/\delta$ at side $1$ is $+1.
 
 The triple ratio exceeds $1$ on three rows: $1.181$ and $1.189$ on $2\times 2$ at side $3$ for $(3,1)$ and $(5,1)$, and $1.153$ on $2\times 3$ at $(5,1)$. Section 4 already showed that no constant $C$ bounds this ratio on the whole abstract class. These three rows are finite instances above $1$. They are not the unbounded family, whose ratio is $1/\log(1+2\gamma)$.
 
-The $2\times 3$ rows have no transfer-matrix check. Their signs and the kernel checks are the part to trust. Their floating magnitudes are one method only.
+The slice for the third side has $n_0 n_1$ sites and $2 n_0 n_1$ spatial links. Write $s$ for a spatial configuration and
+$$
+T(s,s')=W(s)\,\Gamma(s\oplus s').
+$$
+$W(s)$ is the product of the weights of the $01$-plaquettes on that slice. $\Gamma(\mu)$ sums, over the temporal links between two slices, the product of the temporal-plaquette weights. That product depends on the two spatial configurations only through $\mu=s\oplus s'$. The vortex flips the favorable sign of the single $01$-plaquette at spatial position $(0,0)$ inside $W$, on every slice. It does not appear in $\Gamma$. Expanding the trace gives
+$$
+\operatorname{Tr}(T^2)=\sum_{s,\mu} W(s)\,W(s\oplus\mu)\,\Gamma(\mu)^2.
+$$
+For the fourth power set $K(a,c)=\sum_b W(b)\,\Gamma(a\oplus b)\,\Gamma(b\oplus c)$. Then
+$$
+\operatorname{Tr}(T^4)=\sum_{a,c} W(a)\,W(c)\,K(a,c)^2.
+$$
+These are rearrangements of finite sums. On a $2\times 2$ slice there are $256$ states. The program evaluates both right-hand sides by the direct sum and by the Walsh form of the same convolution. The integers agree for every coupling in $\{(2,1),(3,1),(5,1),(5,4)\}$, with and without the vortex. On a $2\times 3$ slice there are $4096$ states. The same Walsh evaluation agrees with $2^{3 n_0 n_1 n_2}$ times the reduced surface sum, at sides $2$ and $4$, for those four couplings, with and without the vortex. Before dividing, the program checks that the trace is divisible by that power of two. The surface routine in this program agrees with a sum over all link configurations on $2\times 2\times 1$ and $2\times 2\times 2$, for $(2,1)$ and $(5,4)$, with and without the vortex. The eight doubling rows printed from these transfer integers reproduce the digits already copied above for the step $2\to 4$, including every $2\times 3$ row. No sign changes.
+
+The triple ratio $1.153$ on $2\times 3$ at $(5,1)$ is one of those transfer-checked rows. It remains a finite instance above $1$, not the unbounded family of Section 4. The group summed here is $\mathbb Z_2$. This is not a Wilson theory.
 
 ## 9. What a finite exponential sum gives
 
@@ -264,7 +279,7 @@ $$
 $$
 at the base, uniform in the later transverse sides, with $C_{\star}$ and $c_{\mathrm{plane}}$ independent of those sides. The seed is a bound on a purity cost of $Z$, not a bound on $\sigma$ or on $c$. This note does not derive one from the other.
 
-The tables do not contain a counter-model. Every exactly vanishing case that was computed is the gas, including the product extension. The spectator satisfies the upper bound and does not grow. No three-dimensional row has $\Delta$ equal to a fixed positive fraction of $\delta$ along a chain of doublings. The row $(5,4)$ on a $2\times 2$ plane has $\delta/s$ of order one through side $6$. That is a small plane at a large ratio $B/A$. It does not falsify exponential smallness on a large plane, and it does not confirm it.
+The tables do not contain a counter-model. Every exactly vanishing case that was computed is the gas, including the product extension. The spectator satisfies the upper bound and does not grow. No three-dimensional row has $\Delta$ equal to a fixed positive fraction of $\delta$ along a chain of doublings. The row $(5,4)$ on a $2\times 2$ plane has $\delta/s$ of order one through side $6$. That is a small plane at a large ratio $B/A$. It does not falsify exponential smallness on a large plane, and it does not confirm it. Passing the $2\times 3$ integers through the transfer trace does not add a counter-model and does not bound $\sigma$ or $c$. The conclusion of the packet remains this conjecture.
 
 Nothing in Sections 6 through 10 is true for $SU(2)$ and false for $U(1)$. The group that was summed is $\mathbb Z_2$. The finite-exponential lemma applies to any weights of that form. A mechanism for the seed is not proposed.
 
@@ -289,15 +304,21 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_tables.rs -o 
 nice -n 19 grok-desk/build/z2_tables
 ```
 - That output ends with `ALL CHECKS PASSED`. The sixteen three-dimensional rows are copied in Section 8. The sign column is the integer cross product. The floating columns come from `ln_ratio`. No external page was opened.
+- `ledger/evidence/YM-R116/z2_transfer.rs`, output `ledger/evidence/YM-R116/z2_transfer.txt`.
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_transfer.rs -o grok-desk/build/z2_transfer
+nice -n 19 grok-desk/build/z2_transfer
+```
+- That output ends with `ALL CHECKS PASSED`. It records the direct-sum match on every $2\times 2$ side $2$ and side $4$, the link-sum match on $2\times 2\times 1$ and $2\times 2\times 2$, and the transfer match on $2\times 3\times 2$ and $2\times 3\times 4$. The eight reprinted doubling rows agree in the printed digits with the step $2\to 4$ of the table in Section 8.
 
 ## Not done, not checked
 
 - Any inequality between $p_j^v$ and $p_j$ that uses more than the sector split and one transverse trace. Section 4 uses only that.
 - The conclusion of the packet is the conjecture in Section 10. It is not a lemma for the Wilson theory, and it is not a counter-model. The task stays open.
 - Simplicity of the leading eigenvalue of the three-dimensional transfer matrix. The matrices have positive entries. That fact was not turned into a spectral gap.
-- Both $2\times 3$ tori, as transfer traces. They are surface sums. The $2\times 2$ sides $3$ and $6$ were checked after the rows were copied, and the copied rows did not change.
+- A side longer than $4$ on the $2\times 3$ plane, and side $8$ on the $2\times 2$ plane. The transfer check stops at $2\times 3\times 4$.
 - The couplings $(3,1)$ and $(5,1)$ in two dimensions, as direct link sums. They use the closed form of Section 6.
-- A side longer than $6$, a plane larger than $2\times 3$, and a four-dimensional $\mathbb Z_2$ torus.
+- A four-dimensional $\mathbb Z_2$ torus, and a plane larger than $2\times 3$.
 - Jordan blocks and complex eigenvalues. Section 9 does not include them.
 - Whether $C_0\theta$ at the box $(x_1,x_2,m,m)$ follows from the seed. This note does not assume the seed except inside the conjecture of Section 10, where the seed remains a hypothesis.
 - A sufficient bound along the order that doubles side $4$ first. Section 2 writes that expansion and does not feed it into the allowances $\varepsilon_k,\varepsilon'_r$.
@@ -309,7 +330,7 @@ nice -n 19 grok-desk/build/z2_tables
 - Please check $200^2\cdot 20200>400^2\cdot 200$ and the identity $\Delta=-p$ on $Z^v=1$. Those two lines are the sign and the unbounded ratio.
 - Please check $(A^P+B^P)/(A^P-B^P)=(1+\gamma)/(1-\gamma)$ at $\gamma=(B/A)^P$, and the spectator identity $\Delta=-\delta$ when $\delta$ is independent of the side.
 - Please check $|\log(1+u)|\le 2|u|$ for $|u|\le 1/2$, the passage from $2R q^{2s}+4R q^s$ to $6R q^s$, and $\log(49/45)<4/45<3/10$ on the pair $5\cdot 4^s+1$, $2\cdot 3^s$.
-- The $2\times 3$ magnitudes have no second method. Please do not treat them as transfer-checked.
+- Please check that $\operatorname{Tr}(T^2)$ and $\operatorname{Tr}(T^4)$ are the two displayed sums, and that the full trace is divided by $2^{\#\mathrm{links}}$ only after the low bits are zero. The $2\times 3$ digits are the transfer integers, not a second copy of the old floating table by hand.
 
 ## Self-review
 
@@ -327,6 +348,7 @@ The referee's checks that were actually tried:
 - The sign column was not read off the floating value of $\Delta$. It is the comparison of $Z^v(s)^2 Z(2s)$ with $Z(s)^2 Z^v(2s)$. The residual tests `ln_ratio` only. An earlier logarithm, which treated a bit-length gap as a power of two, was discarded before this transcript. No magnitude from that discarded run is used.
 - The quotients $\delta(s)/s$ at sides $4$ and $6$ were computed from the printed $\delta$ and $\Delta$ by the identity. They are not a second enumeration. The side-$4$ and side-$6$ values at $(5,1)$ agree in the first four significant digits of the quotient. That agreement is not a proof that the limit exists.
 - The constants $2$ and $6$ in Section 9 were fixed by the integral bound and by $q^{2s}\le q^s$, and then the pair $21,81,6,18$ was evaluated. It was not used to choose the constants. The inequality $\log(49/45)<4/45$ uses $\log(1+u)<u$ and does not use a decimal expansion of the logarithm.
-- Line by line against the new Result sentences: the product claim uses $A>B>0$ and the two closed sets; the spectator claim uses a side-independent $\delta$; the three-dimensional claim uses only the sixteen rows and names the missing transfer checks; the exponential-sum claim uses a unique positive leading term and the remainder bound $1/2$; the conjecture is labeled as a conjecture and keeps the seed as a hypothesis. No sentence says that the Wilson seed is discharged or that a mass gap is proved.
+- Line by line against the new Result sentences: the product claim uses $A>B>0$ and the two closed sets; the spectator claim uses a side-independent $\delta$; the three-dimensional claim uses the sixteen rows and, for the $2\times 3$ sides $2$ and $4$, the transfer match in Section 8; the exponential-sum claim uses a unique positive leading term and the remainder bound $1/2$; the conjecture is labeled as a conjecture and keeps the seed as a hypothesis. No sentence says that the Wilson seed is discharged or that a mass gap is proved.
 - The abelian filter was applied to Sections 6 through 10. Each construction is $\mathbb Z_2$ or an abstract weight system. None distinguishes $SU(2)$ from $U(1)$. No infrared mechanism was added.
-- The side-$3$ and side-$6$ traces were added after the table was copied. The sixteen `ROW` lines of the new transcript match the copied table. The $2\times 3$ family was not included in that extension. A claim that those two planes are transfer-checked would be false, and the note does not say that.
+- The side-$3$ and side-$6$ traces were added after the table was copied. The sixteen `ROW` lines of that transcript match the copied table. A later program evaluates $\operatorname{Tr}(T^2)$ and $\operatorname{Tr}(T^4)$ on $2\times 2$ and on $2\times 3$. On $2\times 2$ the convolution agrees with a direct state sum, and the surface sum agrees with a sum over links on $2\times 2\times 1$ and $2\times 2\times 2$. On $2\times 3$ the convolution agrees with the surface sum. The eight reprinted rows for the step $2\to 4$ match the digits already in the table, including the four $2\times 3$ rows. The match was not used to edit those digits.
+- The same $2\times 3$ match was tested as a possible counter-model and rejected. No new row has $\Delta$ equal to a fixed positive fraction of $\delta$ along a doubling chain. The conjecture in Section 10 still carries the seed as a hypothesis. No sentence says that the Wilson seed is discharged or that a mass gap is proved.

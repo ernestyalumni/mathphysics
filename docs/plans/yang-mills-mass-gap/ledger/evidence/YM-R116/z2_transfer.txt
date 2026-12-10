@@ -1,0 +1,110 @@
+definitions:
+T(s, s') = W(s) * Gamma(s XOR s')
+W is the product of 01-plaquette weights on one slice
+Gamma sums the temporal links between two slices
+vortex: sign flip of B on the 01-plaquette at (0,0), every slice
+full partition function = 2^(3*volume) * reduced surface sum
+ok: Walsh transform twice divides by 4
+ok: 12 * 13 in 256 bits
+ok: shift of 7 * 2^64 by 64 bits
+-- direct state sum against the convolution, 2x2, sides 2 and 4 --
+ok: conv Tr(T^2) = direct plain A=2 B=1
+ok: conv Tr(T^4) = direct plain A=2 B=1
+ok: conv Tr(T^2) = direct vortex A=2 B=1
+ok: conv Tr(T^4) = direct vortex A=2 B=1
+ok: conv Tr(T^2) = direct plain A=3 B=1
+ok: conv Tr(T^4) = direct plain A=3 B=1
+ok: conv Tr(T^2) = direct vortex A=3 B=1
+ok: conv Tr(T^4) = direct vortex A=3 B=1
+ok: conv Tr(T^2) = direct plain A=5 B=1
+ok: conv Tr(T^4) = direct plain A=5 B=1
+ok: conv Tr(T^2) = direct vortex A=5 B=1
+ok: conv Tr(T^4) = direct vortex A=5 B=1
+ok: conv Tr(T^2) = direct plain A=5 B=4
+ok: conv Tr(T^4) = direct plain A=5 B=4
+ok: conv Tr(T^2) = direct vortex A=5 B=4
+ok: conv Tr(T^4) = direct vortex A=5 B=4
+-- surface enumeration --
+GEOMETRY 2x2x2 dim=10 surfaces=1024
+ok: dim = volume + 2 for 2x2x2
+ok: Gray code covers the kernel 2x2x2
+GEOMETRY 2x2x4 dim=18 surfaces=262144
+ok: dim = volume + 2 for 2x2x4
+ok: Gray code covers the kernel 2x2x4
+GEOMETRY 2x3x2 dim=14 surfaces=16384
+ok: dim = volume + 2 for 2x3x2
+ok: Gray code covers the kernel 2x3x2
+GEOMETRY 2x3x4 dim=26 surfaces=67108864
+ok: dim = volume + 2 for 2x3x4
+ok: Gray code covers the kernel 2x3x4
+-- convolution trace against the surface sum --
+ok: transfer plain 2x2x2 A=2 B=1
+ok: transfer plain 2x2x4 A=2 B=1
+ok: transfer plain 2x3x2 A=2 B=1
+ok: transfer plain 2x3x4 A=2 B=1
+ok: transfer vortex 2x2x2 A=2 B=1
+ok: transfer vortex 2x2x4 A=2 B=1
+ok: transfer vortex 2x3x2 A=2 B=1
+ok: transfer vortex 2x3x4 A=2 B=1
+ok: transfer plain 2x2x2 A=3 B=1
+ok: transfer plain 2x2x4 A=3 B=1
+ok: transfer plain 2x3x2 A=3 B=1
+ok: transfer plain 2x3x4 A=3 B=1
+ok: transfer vortex 2x2x2 A=3 B=1
+ok: transfer vortex 2x2x4 A=3 B=1
+ok: transfer vortex 2x3x2 A=3 B=1
+ok: transfer vortex 2x3x4 A=3 B=1
+ok: transfer plain 2x2x2 A=5 B=1
+ok: transfer plain 2x2x4 A=5 B=1
+ok: transfer plain 2x3x2 A=5 B=1
+ok: transfer plain 2x3x4 A=5 B=1
+ok: transfer vortex 2x2x2 A=5 B=1
+ok: transfer vortex 2x2x4 A=5 B=1
+ok: transfer vortex 2x3x2 A=5 B=1
+ok: transfer vortex 2x3x4 A=5 B=1
+ok: transfer plain 2x2x2 A=5 B=4
+ok: transfer plain 2x2x4 A=5 B=4
+ok: transfer plain 2x3x2 A=5 B=4
+ok: transfer plain 2x3x4 A=5 B=4
+ok: transfer vortex 2x2x2 A=5 B=4
+ok: transfer vortex 2x2x4 A=5 B=4
+ok: transfer vortex 2x3x2 A=5 B=4
+ok: transfer vortex 2x3x4 A=5 B=4
+-- link sum against the surface sum on 2x2 x 1 and 2x2 x 2 --
+ok: dim = volume + 2 for 2x2x1
+ok: link sum plain 2x2x1 A=2 B=1
+ok: link sum vortex 2x2x1 A=2 B=1
+ok: link sum plain 2x2x1 A=5 B=4
+ok: link sum vortex 2x2x1 A=5 B=4
+ok: dim = volume + 2 for 2x2x2
+ok: link sum plain 2x2x2 A=2 B=1
+ok: link sum vortex 2x2x2 A=2 B=1
+ok: link sum plain 2x2x2 A=5 B=4
+ok: link sum vortex 2x2x2 A=5 B=4
+-- direct 2x2 state sum against the surface sum --
+ok: direct plain 2x2x2 A=2 B=1
+ok: direct plain 2x2x4 A=2 B=1
+ok: direct vortex 2x2x2 A=2 B=1
+ok: direct vortex 2x2x4 A=2 B=1
+ok: direct plain 2x2x2 A=3 B=1
+ok: direct plain 2x2x4 A=3 B=1
+ok: direct vortex 2x2x2 A=3 B=1
+ok: direct vortex 2x2x4 A=3 B=1
+ok: direct plain 2x2x2 A=5 B=1
+ok: direct plain 2x2x4 A=5 B=1
+ok: direct vortex 2x2x2 A=5 B=1
+ok: direct vortex 2x2x4 A=5 B=1
+ok: direct plain 2x2x2 A=5 B=4
+ok: direct plain 2x2x4 A=5 B=4
+ok: direct vortex 2x2x2 A=5 B=4
+ok: direct vortex 2x2x4 A=5 B=4
+-- doubling rows from the transfer traces --
+ROW transfer L1=2 L2=2 A=2 B=1 n=2 N=4 delta=4.861180448063e-1 Delta=-9.339216742916e-2 Delta/delta=-1.921182898413e-1 Delta_sign=negative residual=0 ok
+ROW transfer L1=2 L2=2 A=3 B=1 n=2 N=4 delta=6.052818894321e-2 Delta=-8.078656932463e-3 Delta/delta=-1.334693317859e-1 Delta_sign=negative residual=0 ok
+ROW transfer L1=2 L2=2 A=5 B=1 n=2 N=4 delta=6.573733641536e-3 Delta=-1.067775233979e-4 Delta/delta=-1.624305595883e-2 Delta_sign=negative residual=-1.734723475977e-18 ok
+ROW transfer L1=2 L2=2 A=5 B=4 n=2 N=4 delta=2.956171358814e0 Delta=1.157003589134e0 Delta/delta=3.913858327881e-1 Delta_sign=positive residual=0 ok
+ROW transfer L1=2 L2=3 A=2 B=1 n=2 N=4 delta=2.031114134804e-1 Delta=-3.837909667738e-2 Delta/delta=-1.889558839641e-1 Delta_sign=negative residual=3.941291737419e-15 ok
+ROW transfer L1=2 L2=3 A=3 B=1 n=2 N=4 delta=7.626411108573e-3 Delta=-1.400189370714e-3 Delta/delta=-1.835974157149e-1 Delta_sign=negative residual=-2.255140518770e-17 ok
+ROW transfer L1=2 L2=3 A=5 B=1 n=2 N=4 delta=2.667778016737e-4 Delta=-6.188454539202e-6 Delta/delta=-2.319703701124e-2 Delta_sign=negative residual=-1.084202172486e-19 ok
+ROW transfer L1=2 L2=3 A=5 B=4 n=2 N=4 delta=2.551299513474e0 Delta=1.557222627245e0 Delta/delta=6.103644903395e-1 Delta_sign=positive residual=0 ok
+ALL CHECKS PASSED
