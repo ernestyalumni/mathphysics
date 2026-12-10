@@ -7,8 +7,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/cost_sign.rs
-//        -o grok-desk/build/cost_sign
-//   nice -n 19 grok-desk/build/cost_sign
+//        -o build/cost_sign
+//   nice -n 19 build/cost_sign
 
 fn main() {
     let mut failures = 0u32;

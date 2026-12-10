@@ -8,8 +8,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_side8.rs
-//        -o grok-desk/build/z2_side8
-//   nice -n 19 grok-desk/build/z2_side8
+//        -o build/z2_side8
+//   nice -n 19 build/z2_side8
 
 use std::cmp::Ordering;
 use std::process::exit;

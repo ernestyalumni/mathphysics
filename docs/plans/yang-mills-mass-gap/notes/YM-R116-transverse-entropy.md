@@ -301,40 +301,40 @@ Nothing in Sections 6 through 10 is true for $SU(2)$ and false for $U(1)$. The g
 ## Evidence
 
 - `ledger/evidence/YM-R116/doubling_identity.rs`, output `ledger/evidence/YM-R116/doubling_identity.txt`.
-- Build and run, from the repository root, with the standard library only:
+- Build and run, from the repository root, with the standard library only. Binaries are built in a scratch folder outside the repository.
 ```
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/doubling_identity.rs -o grok-desk/build/doubling_identity
-nice -n 19 grok-desk/build/doubling_identity
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/doubling_identity.rs -o build/doubling_identity
+nice -n 19 build/doubling_identity
 ```
 - The output prints `max relative error of the identity = 5.442e-15`, `3^10 = 59049`, `50 * 2^10 = 51200`, and ends with `ALL CHECKS PASSED`. The relative error is a floating-point check, not the proof. The spectra are $Z=1+\lambda^s$ and $Z^v=1+\mu^s$ at $(\lambda,\mu)\in\{(1/2,1/4),(4/5,4/5),(3/10,9/10),(3/2,1/2)\}$ and $s=1,\ldots,6$.
 - `ledger/evidence/YM-R116/cost_sign.rs`, output `ledger/evidence/YM-R116/cost_sign.txt`.
 ```
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/cost_sign.rs -o grok-desk/build/cost_sign
-nice -n 19 grok-desk/build/cost_sign
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/cost_sign.rs -o build/cost_sign
+nice -n 19 build/cost_sign
 ```
 - That output prints `8 > 3`, `808000000 > 32000000`, and ends with `ALL CHECKS PASSED`.
 - `ledger/evidence/YM-R116/ratio_side.rs`, output `ledger/evidence/YM-R116/ratio_side.txt`.
 ```
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/ratio_side.rs -o grok-desk/build/ratio_side
-nice -n 19 grok-desk/build/ratio_side
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/ratio_side.rs -o build/ratio_side
+nice -n 19 build/ratio_side
 ```
 - That output prints that at $\gamma=1/2$ the arguments are $2$ and $3/2$, that the argument at side $3$ is $5/4$, that the coefficients times the allowances equal $2^{a+b}$ for $a,b\le 3$, that $3^{10}=59049>51200=50\cdot 2^{10}$, and that $4/45<3/10=6\cdot(1/5)\cdot(1/4)$. It ends with `ALL CHECKS PASSED`.
 - `ledger/evidence/YM-R116/z2_tables.rs`, output `ledger/evidence/YM-R116/z2_tables.txt`.
 ```
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_tables.rs -o grok-desk/build/z2_tables
-nice -n 19 grok-desk/build/z2_tables
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_tables.rs -o build/z2_tables
+nice -n 19 build/z2_tables
 ```
 - That output ends with `ALL CHECKS PASSED`. The sixteen three-dimensional rows are copied in Section 8. The sign column is the integer cross product. The floating columns come from `ln_ratio`. No external page was opened.
 - `ledger/evidence/YM-R116/z2_transfer.rs`, output `ledger/evidence/YM-R116/z2_transfer.txt`.
 ```
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_transfer.rs -o grok-desk/build/z2_transfer
-nice -n 19 grok-desk/build/z2_transfer
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_transfer.rs -o build/z2_transfer
+nice -n 19 build/z2_transfer
 ```
 - That output ends with `ALL CHECKS PASSED`. It records the direct-sum match on every $2\times 2$ side $2$ and side $4$, the link-sum match on $2\times 2\times 1$ and $2\times 2\times 2$, and the transfer match on $2\times 3\times 2$ and $2\times 3\times 4$. The eight reprinted doubling rows agree in the printed digits with the step $2\to 4$ of the table in Section 8.
 - `ledger/evidence/YM-R116/z2_side8.rs`, output `ledger/evidence/YM-R116/z2_side8.txt`.
 ```
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_side8.rs -o grok-desk/build/z2_side8
-nice -n 19 grok-desk/build/z2_side8
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_side8.rs -o build/z2_side8
+nice -n 19 build/z2_side8
 ```
 - That output ends with `ALL CHECKS PASSED`. The steps $2\to 4$ and $3\to 6$ match the digits in Section 8. The step $4\to 8$ is copied there. No external page was opened.
 

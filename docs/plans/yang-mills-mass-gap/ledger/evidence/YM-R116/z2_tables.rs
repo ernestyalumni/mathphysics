@@ -17,8 +17,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_tables.rs
-//        -o grok-desk/build/z2_tables
-//   nice -n 19 grok-desk/build/z2_tables
+//        -o build/z2_tables
+//   nice -n 19 build/z2_tables
 
 use std::cmp::Ordering;
 use std::process::exit;

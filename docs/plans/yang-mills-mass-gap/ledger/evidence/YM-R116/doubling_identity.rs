@@ -12,8 +12,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/doubling_identity.rs
-//        -o grok-desk/build/doubling_identity
-//   nice -n 19 grok-desk/build/doubling_identity
+//        -o build/doubling_identity
+//   nice -n 19 build/doubling_identity
 
 fn delta(lambda: f64, mu: f64, s: i32) -> f64 {
     let z = 1.0 + lambda.powi(s);
