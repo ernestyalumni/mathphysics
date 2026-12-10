@@ -1,0 +1,6 @@
+cube_powers_ok=true
+balance_is_32=true remark_is_18=true
+lambda_floor_18=14913080 max_sq_18=137438953472 remark_misses=true
+lambda_32=8388608 logA_over_u=45 two_logX_over_u=64 error_over_u=4194304 target_over_u=4194304 balance_meets=true
+prefactor_sum=27
+ALL CHECKS PASSED

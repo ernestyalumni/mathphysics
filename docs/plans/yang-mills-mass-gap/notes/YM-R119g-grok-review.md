@@ -1,10 +1,10 @@
 # YM-R119g. Review of the periodic limit state
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R119g.md](../tasks/YM-R119g.md). Status: an unreviewed draft. This note reviews [YM-R119](YM-R119-limit-state-area-law.md) (second version). Section 1 is the check of Lemma 1. Section 2 is the check of Lemma 2. Section 3 is the check of Theorem 3. Items 4 through 7 of the packet are not in this draft. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R119g.md](../tasks/YM-R119g.md). Status: an unreviewed draft. This note reviews [YM-R119](YM-R119-limit-state-area-law.md) (second version). Section 1 is the check of Lemma 1. Section 2 is the check of Lemma 2. Section 3 is the check of Theorem 3. Section 4 is the check of Theorem 4 and of Remark (1). Items 5 through 7 of the packet are not in this draft. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
 
 ## Result
 
-Items 1 to 3 check Lemma 1. That lemma does not use the seed, and these items are not a convergence theorem. Items 4 to 6 check Lemma 2 and are conditional on the seed where they say so. Items 7 to 9 check Theorem 3 and are conditional on the seed.
+Items 1 to 3 check Lemma 1. That lemma does not use the seed, and these items are not a convergence theorem. Items 4 to 6 check Lemma 2 and are conditional on the seed where they say so. Items 7 to 9 check Theorem 3 and are conditional on the seed. Items 10 and 11 check Theorem 4 and Remark (1). Item 10 is conditional on the seed and on the corrections of YM-R118g. Item 11 is conditional on the seed and does not use YM-R118.
 
 1. **The spectral bound, given the trace formula and the kernel bound.** Assume $\ell$ is even, $h=\ell/2$, $p=2\log Z(h)-\log Z(\ell)\le\frac15$, and the support of $f$ has thickness $s\le h$. Assume $Z(\ell)\langle f\rangle_\ell=\operatorname{Tr}(\mathsf T^{\ell-s}\mathsf K_f)$ for every period strictly larger than $s$, the normalization $\mathsf K_1=\mathsf T^s$, the bound $|\langle\psi,\mathsf K_f\varphi\rangle|\le\|f\|\,\lambda_0^s\,\|\psi\|\,\|\varphi\|$, and that $\mathsf T$ is self-adjoint, positive semidefinite, and trace class. Then $\lambda_0$ is simple and
 $$
@@ -19,6 +19,8 @@ The comparison $\frac{4p}{1-p}\le 5p$ is an equality at $p=\frac15$ and fails fo
 7. **Theorem 3 (a), conditional on the seed.** Assume the seed at $t$, with $\theta=40\kappa_0\le\frac12$. Let $x$ be a dyadic box of smallest side $m\ge32t$, and let $f$ be local of extent at most $m/2$ in every direction. The cube limit $\omega(f)$ exists, and $|\langle f\rangle_x-\omega(f)|\le24\,\|f\|\,\theta^{m/(2t)}$. At each scale at most three sides are doubled, because the side of length $m$ fails $x_i\ge2r$. Each halved box has its other sides between $2t$ and $4h$, so Lemma 2 applies, and a side equal to $4h$ uses the factor $\frac{27}{40}$. The extent meets $s=h$ at the first scale, which Lemma 1 allows. The product $7\cdot5\cdot\frac{27}{40}$ equals $\frac{189}{8}=23.625$. The comparison $\frac{23.625}{1-v}\le24$ holds for every $v\le\frac1{64}$, and the hypothesis gives $v\le2^{-16}$. The constant $24$ is this comparison. It is not saturation by an observable. The written proof does not say that no dyadic length lies strictly between $r$ and $2r$. That fact is what makes each step a full doubling.
 8. **The measure and the invariances, conditional on the seed.** Linearity, positivity, and normalization pass to the limit. On a fixed finite set of links the bound is uniform for Borel functions of norm at most one, once a cube contains that set without identification, so the marginals converge in total variation and agree under restriction. A probability measure on the product of one copy of the group for each link of the infinite lattice is then an appeal to the extension theorem. This review does not prove that theorem. Invariance under translations and under signed permutations of the axes is the invariance of the cube states, passed to the limit on a cube that contains an observable and its image. The sentence that a reflected link is inverted, and that Haar measure and the real plaquette traces are preserved, was not re-derived. The limit is unique inside periodic boundary conditions. It is not uniqueness across volumes, and it is not uniqueness of the Gibbs state.
 9. **The Gibbs equations, conditional on the seed.** On a cube that contains the finite set $D$, the supports of $f$ and $g$, and every plaquette that meets $D$, without periodic identification, the identity $\langle gf\rangle=\langle g\,\gamma_Df\rangle$ is the finite-volume Dobrushin–Lanford–Ruelle equation. A plaquette extends the set by at most one step, so such a cube exists. The identity was not rewritten from the Wilson weight. The function $\gamma_Df$ is bounded and local, and Theorem 3 (a) passes the identity to $\omega$ once the side is at least $32t$ and at least twice the enlarged extent. The size condition is the phrase "without identifications". No displayed inequality gives the side.
+10. **Theorem 4 through the cubes, conditional on the seed and on the corrections of YM-R118g.** Assume Theorem 3 (d) of YM-R118 as accepted with those corrections. For each rectangular loop the proof chooses $k\ge1$ with $2^{k+3}t\ge\max(R,T)$, hence $L=2^{k+4}t\ge32t$ and both sides of the loop are at most $L/2$. The cube bound of YM-R118 and Theorem 3 (a) give $\omega(W)\le9^{T/L}\exp(-RT/(28t^2))+24\,\theta^{L/(2t)}$. Both the prefactor and the second term tend to the limit that the theorem states. The constant $\frac1{28}$ is not re-derived here.
+11. **The bound without YM-R118, conditional on the seed.** Let $u=\log(1/\theta)$ and $X=RT/t^2$. For every $\eta<u^2/32$ and every sufficiently large $X$, $\omega(W)\le\exp(-\eta X/\log X)$. The constant $\frac{32}$ is $16\times2$: the $16$ of Corollary 4 (c) of YM-R112, and the $2$ in $\log(\Lambda^2)$. Remark (1) of YM-R119 names every $\eta<u^2/18$. The factor $18$ is $16\times\frac98$. At $X=2^{32}$ and $\theta=\frac12$, no cube meets both that coefficient and an additive error as small as the target. The bound is what these estimates give. It is not a claim that the estimates of YM-R112 cannot give more, and it is not the area law of Theorem 4.
 
 ## Labels
 
@@ -38,6 +40,9 @@ The comparison $\frac{4p}{1-p}\le 5p$ is an equality at $p=\frac15$ and fails fo
 | The extension to a measure on the infinite lattice | **conjectured**: a paper appeal to the extension theorem. The theorem is not proved in this note |
 | Invariance under translations and signed permutations of the axes | **conjectured**: the cube states pass to the limit. The reflection step was not re-derived |
 | The Gibbs identity on a cube large enough to avoid identifications | **conjectured**: the size condition in Section 3.3. The Wilson weight was not rewritten |
+| Theorem 4, the passage from the cubes to $\omega$ | **conjectured**: the paper check in Section 4.1. The constant $\frac1{28}$ and the factor $9^{T/L}$ are inputs from YM-R118, as accepted with corrections in YM-R118g. The powers of two are **reproduced** by `theorem4_balance.rs` |
+| $\omega(W)\le\exp(-\eta X/\log X)$ for every $\eta<u^2/32$ and all large $X$ | **conjectured**: the paper argument in Section 4.2, from Corollary 4 (c) of YM-R112 and Theorem 3 (a). The identities $16\times2=32$ and $16\times\frac98=18$, and the miss at $X=2^{32}$, are **reproduced** |
+| The constant $u^2/18$ of Remark (1), as an upper bound that absorbs the additive error | not obtained. At $X=2^{32}$ and $\theta=\frac12$ the two constraints on the cube are incompatible |
 | The seed for the Wilson theory; uniqueness across boundary conditions; a mass gap | not addressed (open) |
 
 ## 1. Lemma 1, the volume comparison
@@ -205,6 +210,37 @@ The function $\gamma_Df$ is bounded by $\|f\|$. It depends on the links in the s
 
 The written proof states the size condition as "without identifications" and does not display an inequality for the side. The cubes named in that sentence exist, and the passage to the limit is part (a). The missing display is a clarity finding. It is not a false step.
 
+## 4. Theorem 4 and the bound without YM-R118
+
+Conditional on the seed at $t$, with $\theta=40\kappa_0\le\frac12$. Write $u=\log(1/\theta)$. Nothing in this section is a mass gap, and nothing here decides the seed. No step is true for $SU(2)$ and false for compact $U(1)$. The thresholds $\frac1{45}$ and $\frac1{19}$ are not used. The logarithm is natural, so that $\theta^{s}=e^{-us}$.
+
+### 4.1. Through the cubes
+
+Theorem 4 assumes the seed and concludes $\omega(W(R\times T))\le\exp(-RT/(28t^2))$ for every rectangular loop with sides $R,T\ge1$ in a coordinate plane. The constant $\frac1{28}$ and the finite-cube bound are Theorem 3 (d) of YM-R118. YM-R118g accepts that statement with corrections, conditional on the seed: part (d) is the bound of part (c) on the cube, moved to the other coordinate planes by the symmetry of the periodic cube, and that symmetry does not create a second seed. The comparison $\log100/128\ge\frac1{28}$ was checked there as $e^{32/7}<100$. It is not repeated here. The corrections named in that review are part of the hypothesis of this section. In particular the factor $\frac12$ between $\rho$ and $\delta$ is applied once.
+
+The new steps are the choice of the cube and the passage to $\omega$. Let $k\ge1$ satisfy $2^{k+3}t\ge\max(R,T)$, and set $L=2^{k+4}t$. Then $L\ge32t$, so Theorem 3 (a) applies to the cube, and $L/2=2^{k+3}t\ge\max(R,T)$. Both labelings of the sides meet $1\le R\le L/2$ and $1\le T\le L$. The loop has extent at most $L/2$ in the two directions of its plane and extent $0$ in the other two. Theorem 3 (d) of YM-R118 supplies
+$$\langle W\rangle_{L^4}\le9^{T/L}\exp\Big(-\frac{RT}{28t^2}\Big),$$
+and Theorem 3 (a) adds at most $24\,\theta^{L/(2t)}$, using $\|W\|\le1$ as stated in the proof. A finite norm would leave a constant in front of the same power of $\theta$. For this fixed loop, $T/L\to0$ and $L/t=2^{k+4}\to\infty$ as $k\to\infty$, so $9^{T/L}\to1$ and $\theta^{L/(2t)}\le2^{-2^{k+3}}\to0$. Therefore $\omega(W)$ is at most every number of the form $9^{T/L}\exp(-RT/(28t^2))+24\,\theta^{L/(2t)}$, and the limit of those numbers is the stated bound.
+
+The value $24$ is not load-bearing for the limit. Any finite multiple of $\theta^{L/(2t)}$ tends to zero. The area law in the exponent is the input from YM-R118. Section 4.2 says what remains when that input is removed.
+
+### 4.2. Remark (1)
+
+YM-R112, Corollary 4 (c), gives the coefficient of the area. Let $\Lambda=\lambda t$ with $\lambda$ a power of two, $A=\lambda^2/2$, and $r=\log A/u$. For $\lambda$ large enough that $2r\ge1$, let $s$ be the least power of two that is at least $2r$. Then $s<4r$. The corollary produces a scale $n=ts$ at which the cost is at most $\frac1{19}$, and the coefficient of the area in the flux free energy is at least $u/(4t^2s)$, which is strictly larger than $u^2/(16t^2\log A)$.
+
+On the cube of side $\Lambda$, YM-R107b supplies the same coefficient for the Wilson loop. Its statement, used by YM-R112, is $\langle W\rangle\le9^{T/L}\exp(-c(z)RT/(2n^2))$ with $L=\Lambda$, and $c(z)/(2n^2)$ is the flux coefficient just named. The constraints $T\le L$ and $R\le L/2$ hold once $\lambda t/2\ge\max(R,T)$, and then $T/L\le\frac12$, so $9^{T/L}\le3$. Thus
+$$\langle W\rangle_{\Lambda^4}<3\exp\Big(-\frac{u^2}{16\log A}\,X\Big),\qquad X=\frac{RT}{t^2}.$$
+Theorem 3 (a) adds the comparison with $\omega$. The smallest side is $\Lambda$, and the extent condition is the same inequality $\max(R,T)\le\Lambda/2$. Hence
+$$\omega(W)<3\exp\Big(-\frac{u^2}{16\log A}\,X\Big)+24\exp\Big(-\frac{u\lambda}{2}\Big).$$
+
+Remark (1) names every $\eta<u^2/18$. The arithmetic $16\times\frac98=18$ is the constant obtained by imposing $\log A\le\frac98\log X$ and discarding the second term. At $\theta=\frac12$ and $X=2^{32}$, that imposition is $\lambda^2\le2^{37}$, while the second term is at most the target $\exp(-(u^2/18)X/\log X)$ only if $\lambda\ge2^{32}/288$. The second threshold already squares to more than $2^{37}$. No cube meets both constraints. The constant $u^2/18$ does not absorb the additive error.
+
+The two exponents balance at $u^2/32$. The $16$ is the coefficient above. The extra $2$ is $\log A=\log(\lambda^2/2)$, which contributes $2\log\lambda$ once $\lambda$ is of order $X/\log X$. At the same $X$ and at $\lambda=2^{23}$, one has $A=2^{45}$, so $\log A=45u$ and $2\log X=64u$, and both $u\lambda/2$ and $(u^2/32)X/\log X$ equal $2^{22}u$. The prefactors $3$ and $24$ are still present at that point. They cost $\log27$ in the exponent.
+
+For every fixed $\eta<u^2/32$ the inequality closes for large $X$. Choose $\eta'$ with $\eta<\eta'<u^2/32$, and set $\alpha=u^2/(16\eta')$. Then $\alpha>2$. For large $X$ the interval of real $\lambda$ whose lower end is the maximum of $32$, of $2\max(R,T)/t$, and of $(2\eta'/u)X/\log X$, and whose upper end is $\sqrt2\,X^{\alpha/2}$, contains a power of two. The constraint $\log A\le\alpha\log X$ is $\lambda^2/2\le X^\alpha$. The lower end is $O(X)$, because $\max(R,T)\le RT=Xt^2$ and $t$ is fixed. The upper end is a higher power of $X$. On that cube, $\log A\le\alpha\log X$ once $X$ is large, so the first exponent beats $\eta' X/\log X$, and the choice of the lower end makes the second exponent do the same. The fixed factors $3$ and $24$ are absorbed by the gap between $\eta$ and $\eta'$. The hypothesis $2r\ge1$ holds for large $\lambda$. This is the bound stated in Result item 11.
+
+The same insertion with the linear area of YM-R118 removes the logarithm, which is Theorem 4. Nothing here shows that a different use of YM-R112 could not do better. The remark's sentence to that effect is correct, and its constant is not.
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -236,9 +272,18 @@ nice -n 19 build/theorem3_const
 
 The transcript ends with `ALL CHECKS PASSED`. It records the product $945$, the equality with $\frac{189}{8}$, the threshold $\frac1{64}$, the power $65536$, the slack $4128768<4194240$, the gate $135\le2621440$, the induction $2^j\ge j+1$ through $j=40$, the series gap $4294901761$, the doubling census with maximum $3$, and the first-scale values $h=16t$ and cap $4h$.
 
+- `ledger/evidence/YM-R119g/theorem4_balance.rs`, output `ledger/evidence/YM-R119g/theorem4_balance.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R119g/theorem4_balance.rs -o build/theorem4_balance
+nice -n 19 build/theorem4_balance
+```
+
+The transcript ends with `ALL CHECKS PASSED`. It records the cube powers for $k=1,\ldots,20$, the identities $32=16\times2$ and $18\times8=16\times9$, the miss $\lambda\ge14913080$ against $\lambda^2\le2^{37}$ at $X=2^{32}$, and the meeting of the two exponents at $2^{22}u$ for $\lambda=2^{23}$.
+
 ## Not done, not checked
 
-- Theorem 4, Theorem 5, and the independent exact test on a gauge model are not in this draft. The verdict is not given.
+- Theorem 5 and the independent exact test on a gauge model are not in this draft. The verdict is not given.
 - The extension theorem was not proved. The reflection step and the Wilson weight in the Gibbs identity were not re-derived. The constant $24$ was not tested on an expectation.
 - Claim C23 and Mercer's theorem were not re-proved. The Wilson operator was not shown to lie outside the finite transfer-matrix class in which the identity at $\ell=s$ holds.
 - The constant $5$ was not tested on an expectation. The chain loses the denominator $1+\epsilon(k)$ and uses $p/(1-p)$ rather than $e^p-1$, so equality at $p=\frac15$ is equality of the last comparison, not saturation by an observable.
@@ -254,6 +299,7 @@ The transcript ends with `ALL CHECKS PASSED`. It records the product $945$, the 
 - The gas at $(t,8t,8t,2t)$ has ratio $16$, below $27$, while the majorant is $\frac{49}{40}$. Does every trace with the seed obey $\frac{27}{40}\theta^{h/t}$ on that box?
 - Theorem 3 (a) bounds the sum by the full geometric series. Is a smaller constant available from the dyadic sum alone, and does any later theorem use the value $24$ rather than the existence of some finite constant?
 - The extension theorem and the invariance of Haar measure under inversion are cited and not proved here. Is either step using a property that fails for the Wilson action?
+- Remark (1) names every $\eta<u^2/18$. Section 4.2 obtains every $\eta<u^2/32$ and no more from the same two inputs. Is there a comparison, still using only YM-R112 and Lemma 1, whose additive error is $e^{-c\Lambda/t}$ rather than $e^{-c\Lambda/(2t)}$?
 
 ## Self-review
 
@@ -262,3 +308,5 @@ The step most likely to reverse an inequality was $e^{-p}\ge 1-p$. The function 
 For Lemma 2 the step most likely to be an off-by-one was the factor on a single transverse doubling. The recurrence $Q_{a+1}\le2Q_a+Q_0$ gives $3$ at the side $4n$, and `grow3` states $2^{a+1}-1$, which is the same value. The next most likely error was to read the width factor as $\ell/(2n)-1$. At side $4n$ that reading would give $1$, while `wfac` gives $3$, and the program prints both. The logarithm was used in both directions: the upper bound only to enter the seed, the lower bound only to pass $\frac{27}{80}$. Swapping them does not produce a failing box. The corner ratio $8$ was checked against the same upper bound and stays below $\frac{27}{80}$. The box $(1,8,8,2)$ has ratio $16$, which cannot exceed $\frac{27}{80}$ while $\kappa\le\frac1{80}$; it was not offered as a counterexample. No step of the cost argument distinguishes $SU(2)$ from $U(1)$.
 
 For Theorem 3 the step most likely to break the constant was the count of doublings. Four doublings at a scale would replace $23.625$ by $27$, and $\frac{27}{1-v}$ is not at most $24$. The side of length $m$ fails $x_i\ge2r$ whenever $r\ge m$, and the census attains $3$ and not $4$. The next most likely error was a side strictly between $r$ and $2r$: that length is not dyadic, so it is not a step of this chain, and it cannot push a halved box past $4h$ inside one scale. The comparison $\frac{23.625}{1-v}\le24$ was checked at $v=2^{-16}$, which is the largest value the hypothesis $m\ge32t$ and $\theta\le\frac12$ allows. The geometric majorant is larger than the dyadic sum, so it is the harder of the two upper bounds; once it sits under $24$, the sum does too. The gate $\frac{27}{40}\cdot2^{-16}\le\frac15$ is not close. No step of the chain distinguishes $SU(2)$ from $U(1)$. The extension theorem was not proved, and the reflection step was not re-derived. Neither omission reverses the count or the constant.
+
+For Theorem 4 the step most likely to keep a prefactor was the limit $9^{T/L}\to1$. The loop is fixed before $k$ grows, so $T$ stays put while $L$ does not. The second term is a power of $\theta\le\frac12$ whose exponent is $2^{k+3}$. The constant $\frac1{28}$ was not recomputed; it is the input checked in YM-R118g. For Remark (1) the step most likely to be an off-by-two was the passage from $\log(\lambda^2)$ to the constant $32$. Dropping that $2$ produces a constant of the shape $u^2/16$, and the further factor $\frac98$ produces the $18$ named in the remark. At $X=2^{32}$ the program finds no $\lambda$ that meets both the coefficient constraint for $18$ and the additive error. Replacing the error $\theta^{\lambda/2}$ by $\theta^{\lambda}$ would change the balance, and no such comparison was found in Lemma 1. No step distinguishes $SU(2)$ from $U(1)$.
