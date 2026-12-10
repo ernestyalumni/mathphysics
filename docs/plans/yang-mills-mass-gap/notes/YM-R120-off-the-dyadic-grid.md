@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R120.md](../
 
 ## Result
 
-Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\). Item 8 is a counter-model, outside the cost hypothesis of item 6, to the flux coefficient with that hypothesis removed. Item 9 is a paper proof of the pure factor for one family of ordinary traces. Item 10 is a paper proof for a second family, the six pair powers. Item 11 is a paper proof for a third family, the summed triple powers. The factor stays open for a general ordinary trace.
+Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\). Item 8 is a counter-model, outside the cost hypothesis of item 6, to the flux coefficient with that hypothesis removed. Item 9 is a paper proof of the pure factor for one family of ordinary traces. Item 10 is a paper proof for a second family, the six pair powers. Item 11 is a paper proof for a third family, the summed triple powers. Item 12 is a counterexample: an ordinary trace in every direction, not permutation invariant, meets \(\kappa(1)<1/80\) and breaks \(\ell/L\) on boxes whose sides are at least \(2\). The factor for a permutation-invariant ordinary trace stays open.
 
 1. **Monotonicity fails under a small seed.** Let the class be the permutation-invariant ordinary traces on the positive integer 4-tuples. In that class \(p_1\) is neither nondecreasing nor nonincreasing in a transverse side, even after imposing \(\kappa(t)<1/80\). The gas at \(u=1/1280\) and \(t=1\) is strictly increasing and has \(\kappa(1)<1/80\). The trace \(Z=1+2^{-V}\) is strictly decreasing in a transverse side and satisfies \(0<\kappa(t)<1/128<1/80\) for every integer \(t\ge 1\). These models are not the Wilson theory.
 
@@ -20,7 +20,7 @@ p_1(n,2n,L,M)\le\max\left\{1,\frac{L}{n}-1\right\}\max\left\{1,\frac{M}{n}-1\rig
 $$
 The one-side form of Lemma 1 and the statement of Lemma 2 are used as written in that note and are not re-derived. The factor \(1/2\) is the repaired bound in Section 5 of YM-R114b. For \(k\ge 1\) the extra term is larger than the dyadic cost by a factor that grows with \(2^k\) and with \(M/t\). The bound does not put the off-grid cost under \(1/19\).
 
-The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for every ordinary trace, on boxes whose four sides are at least \(2t\), is not decided. Item 9 is a paper proof for the family \(R^V+\sum_i K^{V/x_i}\). Item 10 is a paper proof for \(R^V+\sum_{i<j}K^{x_ix_j}\). Item 11 is a paper proof for \(R^V+K^{\sum_i V/x_i}\). Item 4 shows that a seed at one scale does not restore the factor on every smaller box. Section 8 records fourteen boxes, all of whose sides are at least \(2t\), on which the factor holds for two ordinary traces. Those boxes are not counterexamples. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
+The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for every ordinary trace, on boxes whose four sides are at least \(2t\), is false: item 12 gives a counterexample with \(\kappa(1)<1/80\). The same comparison for a permutation-invariant ordinary trace is not decided. Item 9 is a paper proof for the family \(R^V+\sum_i K^{V/x_i}\). Item 10 is a paper proof for \(R^V+\sum_{i<j}K^{x_ix_j}\). Item 11 is a paper proof for \(R^V+K^{\sum_i V/x_i}\). Item 4 shows that a seed at one scale does not restore the factor on every smaller box. Section 8 records fourteen boxes, all of whose sides are at least \(2t\), on which the factor holds for two ordinary traces. Those boxes are not counterexamples. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
 
 4. **A seed at one scale does not restore the factor on every box.** The partition function \(Z=2^V+\sum_{i=1}^4 3^{V/x_i}\) is a permutation-invariant ordinary trace. It satisfies \(\kappa(2)<1/80\), and
 $$
@@ -47,19 +47,33 @@ The non-strict form of the first comparison is display (C) in Section 6 of the r
 
 8. **The flux coefficient needs a small vacuum cost.** The symmetric ordinary traces \(A_0=2^{x_1}+2^{x_2}\) and \(A_1=1\) satisfy \(\rho(8,16)<1/300\) and \(h>\log 2>1/200\). At \(t=1\), the coefficient \(-\log\rho>(\log 100)\,x_1x_2/128\) holds at \((8,16)\) and fails at \((20,40)\). The plane \((20,40)\) dominates \((8,16)\). Item 6 is not claimed for this pair. The pair is not a Wilson pair. No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not used.
 
-9. **One power-sum family cannot meet a small seed and break the factor.** Let \(R\ge 1\), \(K\ge 2\), and \(t\ge 1\) be integers, and let \(Z=R^V+\sum_{i=1}^4 K^{V/x_i}\). If \(K\ge R^t\), then \(\kappa(t)>\log 2>1/2>1/80\). If \(R\ge 2\) and \(K\le R^t-1\), then on every box whose four sides are at least \(2t\), \(p_1\) is strictly decreasing in each transverse side, so \(p_1(X_\ell)<(\ell/L)\,p_1(X)\) whenever \(L<\ell\le 2L\). Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false: \(R=20\), \(K=19\), \(t=1\) has \(K=R^t-1\) and \(\kappa(1)>\log 2\). The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The factor for a general ordinary trace remains open.
+9. **One power-sum family cannot meet a small seed and break the factor.** Let \(R\ge 1\), \(K\ge 2\), and \(t\ge 1\) be integers, and let \(Z=R^V+\sum_{i=1}^4 K^{V/x_i}\). If \(K\ge R^t\), then \(\kappa(t)>\log 2>1/2>1/80\). If \(R\ge 2\) and \(K\le R^t-1\), then on every box whose four sides are at least \(2t\), \(p_1\) is strictly decreasing in each transverse side, so \(p_1(X_\ell)<(\ell/L)\,p_1(X)\) whenever \(L<\ell\le 2L\). Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false: \(R=20\), \(K=19\), \(t=1\) has \(K=R^t-1\) and \(\kappa(1)>\log 2\). The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). Item 12 shows that the factor fails for an ordinary trace that is not permutation invariant. The factor for a permutation-invariant ordinary trace remains open.
 
 10. **The six pair powers split at \(R^{2t^2}\).** Let \(R\ge 1\), \(K\ge 2\), and \(t\ge 1\) be integers, and let \(Z=R^V+\sum_{i<j}K^{x_ix_j}\). If \(K\ge R^{2t^2}\), then \(\kappa(t)>\log 2>1/2>1/80\). If \(R\ge 2\) and \(K\le R^{2t^2}-1\), then on every box whose four sides are at least \(2t\), \(p_1\) is strictly decreasing in each transverse side. Whenever \(L<\ell\) and both boxes have all four sides at least \(2t\),
 $$
 p_1(X_\ell)<\frac{\ell}{L}\,p_1(X).
 $$
-Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false. At \(R=2\), \(K=3\), and \(t=1\), one has \(K=R^{2t^2}-1\) and \(\kappa(1)>\log 2\). At \(R=2\), \(K=2\), and \(t=1\), the same inequality \(K\le R^{2t^2}-1\) holds, \(\kappa(1)<\log 2\), and \(\kappa(1)>1/80\). The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The factor for a general ordinary trace remains open.
+Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false. At \(R=2\), \(K=3\), and \(t=1\), one has \(K=R^{2t^2}-1\) and \(\kappa(1)>\log 2\). At \(R=2\), \(K=2\), and \(t=1\), the same inequality \(K\le R^{2t^2}-1\) holds, \(\kappa(1)<\log 2\), and \(\kappa(1)>1/80\). The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). Item 12 shows that the factor fails for an ordinary trace that is not permutation invariant. The factor for a permutation-invariant ordinary trace remains open.
 
 11. **The summed triple powers split at \(K^{20t^3}\) against \(R^{8t^4}\).** Let \(R\ge 1\), \(K\ge 2\), and \(t\ge 1\) be integers, and let \(Z=R^V+K^{\sum_i V/x_i}\). If \(K^{20t^3}\ge R^{8t^4}\), then \(\kappa(t)>\log 2>1/2>1/80\). If \(K^{20t^3}<R^{8t^4}\), then on every box whose four sides are at least \(2t\), \(p_1\) is strictly decreasing in each transverse side. Whenever \(L<\ell\) and both boxes have all four sides at least \(2t\),
 $$
 p_1(X_\ell)<\frac{\ell}{L}\,p_1(X).
 $$
-Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false. At \(R=10\), \(K=2\), and \(t=1\), one has \(K^{20}<R^8\) and \(\kappa(1)>1/80\). At \(R=11\), \(K=2\), and \(t=1\), the same inequality \(K^{20}<R^8\) holds and \(\kappa(1)<1/80\). Strict decrease does not characterize the cut: at \(R=4\), \(K=2\), and \(t=1\), one has \(K^{20}>R^8\) and the cube step from transverse side \(2\) to \(3\) still decreases, while at \(R=2\), \(K=2\), and \(t=1\) that step increases. The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The factor for a general ordinary trace remains open.
+Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is false. At \(R=10\), \(K=2\), and \(t=1\), one has \(K^{20}<R^8\) and \(\kappa(1)>1/80\). At \(R=11\), \(K=2\), and \(t=1\), the same inequality \(K^{20}<R^8\) holds and \(\kappa(1)<1/80\). Strict decrease does not characterize the cut: at \(R=4\), \(K=2\), and \(t=1\), one has \(K^{20}>R^8\) and the cube step from transverse side \(2\) to \(3\) still decreases, while at \(R=2\), \(K=2\), and \(t=1\) that step increases. The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). Item 12 shows that the factor fails for an ordinary trace that is not permutation invariant. The factor for a permutation-invariant ordinary trace remains open.
+
+12. **The pure factor fails for an ordinary trace with small seed cost.** Let \(R=2^{16}\) and
+$$
+Z=R^{x_1}+\sum_{i=1}^4 2^{V/x_i}.
+$$
+This partition function is an ordinary trace in every direction. It is not permutation invariant. At \(t=1\),
+$$
+\kappa(1)<\frac1{80},
+$$
+and, with every side of the three boxes an integer at least \(2\),
+$$
+p_1(4,8,3,8)>\frac32\,p_1(4,8,2,8),\qquad p_1(4,8,4,8)>2\,p_1(4,8,2,8).
+$$
+The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The same comparison for a permutation-invariant ordinary trace remains open. Items 9, 10, and 11 are not counterexamples to that comparison.
 
 ## Labels
 
@@ -80,6 +94,7 @@ Thus \(\kappa(t)\le 1/80\) puts the trace in the second case. The converse is fa
 | Item 9, the pure factor for \(R^V+\sum_i K^{V/x_i}\) | **conjectured**: a paper proof in Section 9. It is not the general factor. The integers are **reproduced** by `pure_factor_family.rs` |
 | Item 10, the pure factor for \(R^V+\sum_{i<j}K^{x_ix_j}\) | **conjectured**: a paper proof in Section 10. It is not the general factor. The integers are **reproduced** by `pure_factor_pairs.rs` |
 | Item 11, the pure factor for \(R^V+K^{\sum_i V/x_i}\) | **conjectured**: a paper proof in Section 11. It is not the general factor. The integers are **reproduced** by `pure_factor_triples.rs` |
+| Item 12, \(\kappa(1)<1/80\) and the failure of \(\ell/L\) for \(R^{x_1}+\sum_i 2^{V/x_i}\) | **conjectured**: a paper proof in Section 12. The integers are **reproduced** by `pure_factor_counter.rs`. The permutation-invariant case is not claimed |
 | The coefficient of item 6 on the sampled planes of Section 8, for the two sector traces | **conjectured** for every dominating plane of \(S_b\), and for every plane of \(S_a\): a paper proof in Section 8. The sampled planes are **reproduced** |
 | Convergence along every integer box; both transverse sides off the grid | not claimed |
 | The seed for the Wilson theory | not claimed |
@@ -124,7 +139,7 @@ Section 5 of YM-R114b shows that \(Z=\sum_{i=1}^4 K^{V/x_i}\), for an integer \(
 $$
 e^{\kappa(t)}=\frac{(w+3)^2}{4}.
 $$
-For \(t\ge 1\), \(w\ge 16\), so \(e^{\kappa(t)}\ge 361/4\). The transcript checks \(19^2=361\) and \(361>8\), hence \(361/4>2\). The tail of the series for \(e\), from degree \(2\) on, is strictly less than \(\sum_{j\ge 1}2^{-j}=1\), because \(1/k!\le 2^{1-k}\) for \(k\ge 2\), with equality only at \(k=2\), and every later degree is present. Thus \(e<1+1+1=3<4\), so \(\log 2>1/2\). The transcript checks \(80>2\), hence \(1/2>1/80\). Therefore \(\kappa(t)>\log 2>1/80\). The four-power sum at \(K=2\) lies outside the seed hypothesis. Section 4 gives a different ordinary trace that meets \(\kappa(2)<1/80\) and still breaks \(\ell/L\), on a box shorter than that scale. The factor for boxes whose sides are all at least \(2t\) is not decided.
+For \(t\ge 1\), \(w\ge 16\), so \(e^{\kappa(t)}\ge 361/4\). The transcript checks \(19^2=361\) and \(361>8\), hence \(361/4>2\). The tail of the series for \(e\), from degree \(2\) on, is strictly less than \(\sum_{j\ge 1}2^{-j}=1\), because \(1/k!\le 2^{1-k}\) for \(k\ge 2\), with equality only at \(k=2\), and every later degree is present. Thus \(e<1+1+1=3<4\), so \(\log 2>1/2\). The transcript checks \(80>2\), hence \(1/2>1/80\). Therefore \(\kappa(t)>\log 2>1/80\). The four-power sum at \(K=2\) lies outside the seed hypothesis. Section 4 gives a different ordinary trace that meets \(\kappa(2)<1/80\) and still breaks \(\ell/L\), on a box shorter than that scale. Section 12 breaks the factor on boxes whose sides are all at least \(2t\), for a trace that is not permutation invariant.
 
 ## 3. One integer between two dyadic lengths
 
@@ -322,7 +337,7 @@ Z=R^V+\sum_{i=1}^4 3^{V/x_i}
 $$
 is a permutation-invariant ordinary trace by the same listing as in Section 4. The program uses \(R=2\), which is the trace of that section, and \(R=4\), which is not. Both satisfy \(\kappa(2)<1/80\). The boxes are \((n,2n,\ell,M)\) with \(t=2\), \(n=2^kt\), \(L=4\), and \(\ell\) between \(L\) and \(2L\). The three families are \(k=1\), \(M=4\), \(\ell\in\{5,6,7,8\}\); \(k=1\), \(M=8\), \(\ell\in\{5,8\}\); and \(k=2\), \(M=4\), \(\ell=5\). Every side is at least \(4=2t\). The factor in front of \(\kappa(2)\) is \(9\), \(27\), or \(49\), which is \((2^{k+1}-1)^2(M/t-1)\).
 
-On all fourteen boxes, both traces satisfy \(p_3(D_1X)\le C\kappa(2)\), the repaired bound with that actual transverse cost, and the seeded bound of item 3. The pure factor \(\ell/L\) also holds on all fourteen. The same program reproduces the known failure of the factor \(3/2\) at \((1,2,2,3)\) and the success of the repaired bound there, so the direction of the cleared comparison is the one in Section 4. The pure factor on boxes of sides at least \(2t\) is not decided by fourteen boxes. Monotonicity (M) was not rechecked on these traces.
+On all fourteen boxes, both traces satisfy \(p_3(D_1X)\le C\kappa(2)\), the repaired bound with that actual transverse cost, and the seeded bound of item 3. The pure factor \(\ell/L\) also holds on all fourteen. The same program reproduces the known failure of the factor \(3/2\) at \((1,2,2,3)\) and the success of the repaired bound there, so the direction of the cleared comparison is the one in Section 4. The pure factor on boxes of sides at least \(2t\) is not decided by fourteen boxes. Item 12 decides it for a trace that is not permutation invariant. Monotonicity (M) was not rechecked on these traces.
 
 **The period comparison.** Let \(T\) be one of the matrices \(\begin{pmatrix}4&1\\1&2\end{pmatrix}\) and \(\begin{pmatrix}5&2\\1&3\end{pmatrix}\). Every entry is positive. The trace and the determinant are positive, and the square of the trace exceeds four times the determinant, so both eigenvalues are positive. Let \(f\) be the observable that reads the first basis vector. Then \(\|f\|=1\) and \(\langle f\rangle_k=(T^k)_{11}/\operatorname{Tr} T^k\). This observable depends on the state of one slice. It is not a Wilson plaquette.
 
@@ -500,7 +515,7 @@ Section 2 records \(\log 2>1/2>1/80\). A trace in this family with \(\kappa(t)\l
 
 The converse is false. At \(R=10\), \(K=2\), and \(t=1\), one has \(K^{20}<R^8\), so the factor holds, and \(159\,Z(1,2,2,2)^2>161\,Z(2,2,2,2)\). Section 10 proves \(e^{1/80}<161/159\), so \(\kappa(1)>1/80\). The second case also meets the seed screen. At \(R=11\), \(K=2\), and \(t=1\), one has \(K^{20}<R^8\) and \(80\,Z_s^2<81\,Z_d\). The exponential series gives \(e^y>1+y\) for every \(y>0\), because every term of degree at least \(2\) is positive. Thus \(\log(81/80)<1/80\), and \(\kappa(1)<1/80\).
 
-Strict decrease does not characterize the cut. At \(R=4\), \(K=2\), and \(t=1\), one has \(K^{20}>R^8\) and the step from transverse side \(2\) to \(3\) on the cube \((2,2,2,2)\) still decreases. At \(R=2\), \(K=2\), and \(t=1\), the same step increases \(p_1\), while the factor \(\ell/L\) still holds on that step and on the step from \(2\) to \(4\). Those parameters are outside the proof of the factor below. The factor for a general ordinary trace remains open.
+Strict decrease does not characterize the cut. At \(R=4\), \(K=2\), and \(t=1\), one has \(K^{20}>R^8\) and the step from transverse side \(2\) to \(3\) on the cube \((2,2,2,2)\) still decreases. At \(R=2\), \(K=2\), and \(t=1\), the same step increases \(p_1\), while the factor \(\ell/L\) still holds on that step and on the step from \(2\) to \(4\). Those parameters are outside the proof of the factor below. Item 12 shows that the factor fails for an ordinary trace that is not permutation invariant. The factor for a permutation-invariant ordinary trace remains open.
 
 **The large-cost half.** Let \(Q=K^{4t^3}\) and \(W=R^{8t^4}\). Then \(Q\ge 2^4=16\). The hypothesis \(K^{20t^3}\ge R^{8t^4}\) is \(Q^5\ge W\). On the seed box, \(T=20t^3\) and the doubled cube has triple exponent \(32t^3\), so \(Z_s=W+Q^5\) and \(Z_d=W^2+Q^8\). Expanding both sides gives
 $$
@@ -594,9 +609,104 @@ On the second case the program checks \(6912\) one-step comparisons, with \(t=1\
 
 On the first case, all \(30\) sampled parameters have seed cost above \(\log 2\). Sixteen of them increase the cube cost on the step from side \(2\) to \(3\). The other fourteen decrease on that step, including \(R=4\), \(K=2\). None of the thirty breaks the one-step factor. That sample does not extend the proof to the first case.
 
+## 12. A trace that meets the seed and breaks the factor
+
+Let \(R=2^{16}\) and
+$$
+Z(x)=R^{x_1}+\sum_{i=1}^4 2^{V/x_i}.
+$$
+The claim is item 12. The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The model is not a Wilson partition function, and it is not permutation invariant.
+
+**The trace in each direction.** As a function of \(x_1\), the summand \(R^{x_1}\) is the eigenvalue \(R\) with multiplicity \(1\). The summand \(2^{x_2x_3x_4}\) is the eigenvalue \(1\) with multiplicity \(2^{x_2x_3x_4}\). For each \(j\in\{2,3,4\}\) the summand \(2^{V/x_j}\) is one eigenvalue \(2^{V/(x_1x_j)}\). Equal eigenvalues are collected, and the collected multiplicities remain positive integers. At \((4,8,2,8)\) the three eigenvalues \(R\), \(2^{x_3x_4}\), and \(2^{x_2x_3}\) are the same power \(2^{16}\), so they form one eigenvalue of multiplicity \(3\). The value is still \(3\cdot 2^{64}\) after that collection, which is the closed form below.
+
+In direction \(2\), both \(R^{x_1}\) and \(2^{x_1x_3x_4}\) are independent of \(x_2\). They contribute to the eigenvalue \(1\), with multiplicity \(R^{x_1}+2^{x_1x_3x_4}\). Each of the other three summands is a pure exponential in \(x_2\), of multiplicity \(1\). The same listing, with side \(1\) held fixed, applies in directions \(3\) and \(4\). Thus \(Z\) is an ordinary trace in every direction. A transposition of sides \(1\) and \(2\) changes the formula, so the trace is not permutation invariant.
+
+**The seed.** On \((1,2,2,2)\) one has \(Z=R+2^8+3\cdot 2^4=R+304\). Doubling side \(1\) produces \(R^2+4\cdot 2^8=R^2+1024\). Therefore
+$$
+e^{\kappa(1)}-1=\frac{608R+91392}{R^2+1024}.
+$$
+The numerator is \(2\cdot 304\cdot R+304^2-1024\). The denominator is strictly larger than \(R^2\). The transcript checks \(304^2=92416\), \(92416-1024=91392\), and \(80(608R+91392)<R^2\). The displayed ratio is therefore strictly less than \(1/80\). For every \(y>0\), the series of \(e^y\) from degree \(2\) on is positive, so \(e^y>1+y\) and \(\log(1+y)<y\). The numerator is positive, so \(0<\kappa(1)<1/80\).
+
+**Width \(2\).** Write \(A=(4,8,2,8)\) and \(DA=(8,8,2,8)\). The closed forms are
+$$
+Z(A)=2^{256}+2^{128}+3\cdot 2^{64},\qquad Z(DA)=2^{512}+2^{130}.
+$$
+Expanding the square gives
+$$
+Z(A)^2=2^{512}+2^{385}+3\cdot 2^{321}+2^{256}+6\cdot 2^{192}+9\cdot 2^{128}.
+$$
+Subtracting \(Z(DA)\) leaves
+$$
+2^{385}+3\cdot 2^{321}+2^{256}+6\cdot 2^{192}+5\cdot 2^{128},
+$$
+because \(9\cdot 2^{128}-2^{130}=5\cdot 2^{128}\). The coefficients satisfy \(3<4\), \(6<8\), and \(5<8\), so the difference is strictly less than
+$$
+2^{385}+2^{323}+2^{256}+2^{195}+2^{131}.
+$$
+The last three terms are strictly less than \(3\cdot 2^{256}<2^{258}\). Adding \(2^{323}\) gives a quantity strictly less than \(2^{324}\). The difference is therefore strictly less than
+$$
+2^{385}+2^{324}=2^{385}\bigl(1+2^{-61}\bigr)<2^{386}.
+$$
+Since \(Z(DA)>2^{512}\),
+$$
+e^{p_1(A)}-1<2^{-126}.
+$$
+The inequality \(\log(1+y)<y\) for \(y>0\) gives \(p_1(A)<2^{-126}\), and
+$$
+\frac32\,p_1(A)<3\cdot 2^{-127}.
+$$
+
+**Width \(3\).** Write \(A_3=(4,8,3,8)\) and \(DA_3=(8,8,3,8)\). The closed forms are
+$$
+Z(A_3)=2^{256}+2^{192}+2^{97}+2^{64},\qquad Z(DA_3)=2^{512}+3\cdot 2^{192}+2^{128}.
+$$
+The partial sum \(2^{256}+2^{192}\) has square \(2^{512}+2^{449}+2^{384}\). The actual partition function is strictly larger. Also \(2^{384}>3\cdot 2^{192}+2^{128}\), so
+$$
+Z(A_3)^2-Z(DA_3)>2^{449}.
+$$
+The same subtraction in the denominator satisfies \(3\cdot 2^{192}+2^{128}<2^{194}\), because \(2^{194}-3\cdot 2^{192}=2^{192}\). Thus \(Z(DA_3)<2^{512}+2^{194}\). The comparison \(2^{513}>2^{512}+2^{194}\) gives
+$$
+e^{p_1(A_3)}-1>2^{-64}.
+$$
+In the other direction, \(2^{97}+2^{64}<2^{98}\) and \(2^{192}+2^{98}<2^{193}\), so \(Z(A_3)<2^{256}(1+2^{-63})\). Squaring produces
+$$
+Z(A_3)^2<2^{512}\bigl(1+2^{-62}+2^{-126}\bigr)<2^{512}\bigl(1+2^{-61}\bigr).
+$$
+Subtracting \(2^{512}\) and using \(Z(DA_3)>2^{512}\) gives \(e^{p_1(A_3)}-1<2^{-61}<1\).
+
+Let \(y=e^{p_1(A_3)}-1\). The function \((1+y)\log(1+y)-y\) vanishes at \(0\) and has derivative \(\log(1+y)>0\) for \(y>0\), so \(\log(1+y)>y/(1+y)\). Since \(0<y<1\),
+$$
+p_1(A_3)>\frac{y}{2}>2^{-65}.
+$$
+Here \(2^{-65}=2^{62}\cdot 2^{-127}\) and \(2^{62}>3\), so \(p_1(A_3)>3\cdot 2^{-127}\). Combined with the bound at width \(2\),
+$$
+p_1(A_3)>\frac32\,p_1(A).
+$$
+Every side of \(A\) and of \(A_3\) is an integer at least \(2\).
+
+**Width \(4\).** Write \(A_4=(4,8,4,8)\) and \(DA_4=(8,8,4,8)\). The closed forms are
+$$
+Z(A_4)=2^{257}+2^{129}+2^{64},\qquad Z(DA_4)=2^{512}+3\cdot 2^{256}+2^{128}.
+$$
+The partial sum \(2^{257}+2^{129}\) has square \(2^{514}+2^{387}+2^{258}\), so \(Z(A_4)^2>2^{514}\). Twice the doubled value is
+$$
+2Z(DA_4)=2^{513}+3\cdot 2^{257}+2^{129}.
+$$
+The last two terms are strictly less than \(2^{260}\), and \(2^{513}+2^{260}<2^{514}\). Therefore \(Z(A_4)^2>2Z(DA_4)\), which is \(e^{p_1(A_4)}>2\) and \(p_1(A_4)>\log 2\). Section 2 records \(\log 2>1/2\). From the width-\(2\) bound, \(2p_1(A)<2^{-125}<1/2\). Hence
+$$
+p_1(A_4)>2\,p_1(A).
+$$
+Every side of \(A_4\) is an integer at least \(2\), and the new width is exactly twice the old width.
+
+**What the transcript adds.** The program checks the integer steps above, including \(80(608R+91392)<R^2\), the four closed forms, the square at width \(2\), \(Z(A)^2-Z(DA)<2^{386}\), \(Z(A_3)^2-Z(DA_3)>2^{449}\), \(Z(A_3)^2-Z(DA_3)<2^{451}\), and \(Z(A_4)^2>2Z(DA_4)\). It also compares the costs directly: \((e^{p_1(A_3)})^2>(e^{p_1(A)})^3\) and \((e^{p_1(A_4)})^2>(e^{p_1(A)})^4\).
+
+Two locks are run before those comparisons are accepted. A pure volume has equal costs, so the cleared comparison returns equality. The pure sum \(\sum_i 2^{V/x_i}\), with no factor \(R^{x_1}\), breaks the factor \(3/2\) on the same pair and has seed cost above \(\log 2\). That pure sum is not charged against item 12. The parameter \(R=2^{15}\) satisfies \(159Z_s^2>161Z_d\). Section 10 proves \(e^{1/80}<161/159\), so this parameter has seed cost above \(1/80\). It is not a counterexample. The parameter \(R=2^{20}\) satisfies \(80Z_s^2<81Z_d\), hence \(\kappa(1)<\log(81/80)<1/80\), and it breaks the factor \(3/2\) on the same pair. It was not used to choose the exponent \(16\).
+
+The fourteen boxes of Section 8 are not this trace. Items 9, 10, and 11 do not contain a summand \(R^{x_1}\) whose base is independent of the other three sides. The repaired bound of item 3 keeps the transverse cost, and this section does not test that bound. The factor for a permutation-invariant ordinary trace is not decided.
+
 ## Evidence
 
-The seven programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, `ledger/evidence/YM-R120/plane_coeff.txt`, `ledger/evidence/YM-R120/positive_traces.txt`, `ledger/evidence/YM-R120/pure_factor_family.txt`, `ledger/evidence/YM-R120/pure_factor_pairs.txt`, and `ledger/evidence/YM-R120/pure_factor_triples.txt` end with `ALL CHECKS PASSED`.
+The eight programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, `ledger/evidence/YM-R120/plane_coeff.txt`, `ledger/evidence/YM-R120/positive_traces.txt`, `ledger/evidence/YM-R120/pure_factor_family.txt`, `ledger/evidence/YM-R120/pure_factor_pairs.txt`, `ledger/evidence/YM-R120/pure_factor_triples.txt`, and `ledger/evidence/YM-R120/pure_factor_counter.txt` end with `ALL CHECKS PASSED`.
 
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/seed_monotone.rs -o build/seed_monotone
@@ -613,11 +723,13 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_pair
 nice -n 19 build/pure_factor_pairs
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_triples.rs -o build/pure_factor_triples
 nice -n 19 build/pure_factor_triples
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_counter.rs -o build/pure_factor_counter
+nice -n 19 build/pure_factor_counter
 ```
 
 ## Not done, not checked
 
-- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 4 breaks the factor only on a box with a side shorter than the seed scale. Section 8 finds no failure on fourteen such boxes. Section 9 gives a paper proof for \(Z=R^V+\sum_i K^{V/x_i}\), Section 10 gives a paper proof for \(Z=R^V+\sum_{i<j}K^{x_ix_j}\), and Section 11 gives a paper proof for \(Z=R^V+K^{\sum_i V/x_i}\). In each family, either \(\kappa(t)>\log 2\), or the cost is strictly decreasing in each transverse side on boxes of sides at least \(2t\). For the summed triples the cut is \(K^{20t^3}\) against \(R^{8t^4}\), and strict decrease does not characterize that cut. The factor for a general ordinary trace stays open. The \(K=2\) sum with no vacuum has cube cost greater than \(1/80\).
+- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every permutation-invariant ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 12 settles the comparison without permutation invariance: it is false. Item 4 breaks the factor only on a box with a side shorter than the seed scale. Section 8 finds no failure on fourteen such boxes. Section 9 gives a paper proof for \(Z=R^V+\sum_i K^{V/x_i}\), Section 10 gives a paper proof for \(Z=R^V+\sum_{i<j}K^{x_ix_j}\), and Section 11 gives a paper proof for \(Z=R^V+K^{\sum_i V/x_i}\). In each family, either \(\kappa(t)>\log 2\), or the cost is strictly decreasing in each transverse side on boxes of sides at least \(2t\). For the summed triples the cut is \(K^{20t^3}\) against \(R^{8t^4}\), and strict decrease does not characterize that cut. Those three families are permutation invariant, and none is the counterexample of item 12. The \(K=2\) sum with no vacuum has cube cost greater than \(1/80\).
 - Both transverse sides off the grid at once. A doubling cost on a plane other than \((n,2n)\). A doubling cost on a box whose four sides are arbitrary integers at least \(2t\). The factor \((2^{k+1}-1)^2\) was evaluated only at \(k=1\) and \(k=2\), on the boxes of Section 8. Item 6 does not close these.
 - Convergence along every integer box whose smallest side tends to infinity. Item 5 stops when two sides leave the grid, and when one side exceeds \(2L\). The missing cost bound is named in Section 5.
 - A single reference length in place of \(n_k=2^{k+3}t\). Item 6 includes every positive integer plane that dominates \((n_k,2n_k)\) at one \(k\), and it does not include an arbitrary plane above one fixed multiple of \(t\). The transverse sides in that item stay inside \(I_k\).
@@ -641,6 +753,8 @@ In Section 10, the split is \(K\ge R^{2t^2}\) against \(K\le R^{2t^2}-1\). The q
 
 In Section 11, the cut is \(K^{20t^3}\) against \(R^{8t^4}\), not a comparison of \(K\) with a pure power of \(R\). The real powers are the strictly increasing map \(u\mapsto u^\gamma\) on the positive reals. They are not integer identities. The bound \(\theta<1/8\) is strict, and the comparison at \(1/8\) was not applied to a weight equal to \(1/8\). The multiplicity \(M=256\) is attained when \(K=2\) and the three transverse sides equal \(2\); the extra numerator term \(\theta^2(1-1/M)\) stays positive there. The fourteen first-case parameters that still decrease, and the thirty one-step factors that still hold, are not an extension of the proof. The grid sides stop at \(5\).
 
+In Section 12, the counterexample is not permutation invariant. The three families of items 9, 10, and 11 are not instances of it. The pure sum with no factor \(R^{x_1}\) has seed cost above \(\log 2\) and was not charged against the seed hypothesis. The parameter \(R=2^{15}\) lies above \(1/80\) and was not charged either. The exponent \(16\) was not chosen by testing \(R=2^{20}\).
+
 ## Self-review
 
 The gas was not used as a counter-model to the upper bound by \(\ell/L\). It saturates that factor, and the saturation is what excludes every smaller coefficient. The decrease model makes the cost smaller, so it does not break \(\ell/L\). The four-power sum was tested against the seed hypothesis before it was used as a seed counter-model. Its cube cost is greater than \(\log 2\), so it was not charged against item 2.
@@ -654,5 +768,7 @@ The series majorant for \(e^4\) is an upper bound. It was not used as a lower bo
 The cleared form of the pure factor was locked on \((1,2,2,3)\) before it was used on the fourteen boxes: the left side is larger there, as in Section 4, and the repaired bound goes the other way. The same direction was locked again on the pure sum at \((4,8,3,8)\) before the safe power-sum boxes were accepted. A first screen asked every trace with \(K\le R^t-1\) to satisfy \(\kappa\le 1/80\). The parameter \(R=20\), \(K=19\), \(t=1\) has seed cost above \(\log 2\) and still lies on the decreasing side of the split, so that screen was not used in item 9. The boundary \(K=R^t\) was not charged against the factor under \(\kappa\le 1/80\). The flux coefficient is the opposite comparison, \(A_0^{128}\) against \(A_1^{128}\,100^{x_1x_2}\). A first draft of the program required that product to dominate \(A_0^{128}\). The lock \(4^{128}>100^2\), and the lock \(36^8>90^6\) for a drop of \(H\), were added before the transcript was accepted. The witness was not charged against item 6. Its cost is larger than \(\log 2\), and the coefficient is still a lower bound at \((8,16)\). The failure at \((20,40)\) uses \(A_0<2^{41}\) and \(5^{10}>2^{23}\), both strict. The sector trace \(S_a\) beats the coefficient by \(2^{63}>5\), on every plane, so it was not used as evidence that domination is necessary. The Taylor majorant was used only as an upper bound of the exponential. The partial sum of \(e^{1/5}\) was used only as a lower bound, to place \(p\) under \(1/5\).
 
 The pair split was not given the screen that failed for the power sum. The parameter \(R=2\), \(K=3\), \(t=1\) lies on the decreasing side and has seed cost above \(\log 2\), and \(R=2\), \(K=2\), \(t=1\) lies on that side with seed cost below \(\log 2\) and above \(1/80\). Neither was required to satisfy \(\kappa\le 1/80\). The boundary \(K=R^{2t^2}\) was not charged against the factor under \(\kappa\le 1/80\). The comparison \(e^{1/80}<161/159\) is an upper bound of the exponential, used only to place one seed above \(1/80\). It was not used as a lower bound, and it was not used to accept a box. The direction of the cleared factor was locked on the pure sum at \((4,8,3,8)\), and the gas equality was locked on one step, before the safe pair boxes were accepted. The factor \(9/256\) was not treated as a multiplier of every pair. The volumes \(400\) and \(625\) were not treated as the range of Section 10.
+
+The counterexample of Section 12 was not used to choose the factor \(3/2\): that factor is \(\ell/L\) on the pair \((4,8,2,8)\) and \((4,8,3,8)\). The comparison Greater was locked on the pure sum, where the left side is larger, and the comparison Equal was locked on a pure volume, before the trace \(R^{x_1}+\sum_i 2^{V/x_i}\) was accepted. The parameter \(R=2^{15}\) satisfies \(159Z_s^2>161Z_d\) and was not placed under \(1/80\). The pure sum with no factor \(R^{x_1}\) has seed cost above \(\log 2\) and was not charged against item 12. The inequality \(\log(1+y)<y\) was used only as an upper bound of \(\kappa(1)\) and of \(p_1(4,8,2,8)\). The inequality \(\log(1+y)>y/(1+y)\) was used only as a lower bound of \(p_1(4,8,3,8)\). The factor \(1/2\) in that lower bound uses \(y<1\), which was proved, and was not applied at \(y=1\). The three coinciding eigenvalues \(2^{16}\) at width \(2\) were collected into the coefficient \(3\), not dropped. The trace was not charged against items 9, 10, or 11. The repaired bound of item 3 was not tested on it and was not claimed to fail. Permutation invariance was not assumed. The parameter \(R=2^{20}\) was not used to choose the exponent \(16\). No step distinguishes \(SU(2)\) from \(U(1)\). The Wilson seed is not discharged.
 
 The triple cut was not given the screen that failed for the power sum. The parameter \(R=10\), \(K=2\), \(t=1\) lies in the decreasing half and has seed cost above \(1/80\). The parameter \(R=4\), \(K=2\), \(t=1\) lies in the large-cost half and still decreases on one cube step, so decrease was not used as a test of the cut. The parameter \(R=2\), \(K=2\), \(t=1\) increases on that step and still meets \(\ell/L\) there; it was not used as a counterexample to the factor, and it was not placed in the second case. The pure triple term meets the factor with equality and has seed cost above \(\log 2\), so it was not charged against item 11, and the coefficient was not improved. The bound \(1/65536<1/32768\) is the comparison \(2^{16}>2^{15}\). It was not used as a lower bound of a cost. The endpoint fraction \(129/512\) is an upper bound of \(1/4+\theta/64\) for \(\theta<1/8\). It was not attained. The direction of the cleared factor was locked on the pure sum at \((4,8,3,8)\) before the triple boxes were accepted. The volumes in the grid are not the range of Section 11. No step distinguishes \(SU(2)\) from \(U(1)\). The Wilson seed is not discharged.
