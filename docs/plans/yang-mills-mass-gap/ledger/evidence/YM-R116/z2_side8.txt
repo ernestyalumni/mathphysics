@@ -1,0 +1,37 @@
+definitions:
+2x2 transfer matrix, 256 states, T_ij = W(i) * Gamma(i XOR j)
+reduced sum = Tr(T^n) / 2^(12 n)
+sides 2, 3, 4, 6 are controls; side 8 is new
+SIDE plain A=2 B=1 bits2=26 bits4=50 bits6=74 bits8=99
+SIDE vortex A=2 B=1 bits2=25 bits4=48 bits6=72 bits8=96
+ROW 2x2 A=2 B=1 n=2 N=4 delta=4.861180448063e-1 Delta=-9.339216742916e-2 Delta/delta=-1.921182898413e-1 Delta_sign=negative residual=0 ok
+ROW 2x2 A=2 B=1 n=3 N=6 delta=7.075027981747e-1 Delta=-1.678132885037e-1 Delta/delta=-2.371909891192e-1 Delta_sign=negative residual=-7.022160630754e-15 ok
+ROW 2x2 A=2 B=1 n=4 N=8 delta=8.788439221833e-1 Delta=-1.109813570922e-1 Delta/delta=-1.262810770956e-1 Delta_sign=negative residual=-9.547918011776e-15 ok
+ok: digits 2->4 A=2 B=1
+ok: digits 3->6 A=2 B=1
+QUOT A=2 B=1 d4/4=2.197109805458e-1 d8/8=2.058383109093e-1
+SIDE plain A=3 B=1 bits2=39 bits4=77 bits6=115 bits8=153
+SIDE vortex A=3 B=1 bits2=39 bits4=77 bits6=115 bits8=153
+ROW 2x2 A=3 B=1 n=2 N=4 delta=6.052818894321e-2 Delta=-8.078656932463e-3 Delta/delta=-1.334693317859e-1 Delta_sign=negative residual=0 ok
+ROW 2x2 A=3 B=1 n=3 N=6 delta=8.589653391349e-2 Delta=-2.790369267026e-3 Delta/delta=-3.248523706249e-2 Delta_sign=negative residual=8.673617379884e-18 ok
+ROW 2x2 A=3 B=1 n=4 N=8 delta=1.129777209540e-1 Delta=-6.327852327967e-4 Delta/delta=-5.600973603058e-3 Delta_sign=negative residual=2.688821387764e-17 ok
+ok: digits 2->4 A=3 B=1
+ok: digits 3->6 A=3 B=1
+QUOT A=3 B=1 d4/4=2.824443023849e-2 d8/8=2.816533208439e-2
+SIDE plain A=5 B=1 bits2=56 bits4=112 bits6=168 bits8=223
+SIDE vortex A=5 B=1 bits2=56 bits4=112 bits6=168 bits8=223
+ROW 2x2 A=5 B=1 n=2 N=4 delta=6.573733641536e-3 Delta=-1.067775233979e-4 Delta/delta=-1.624305595883e-2 Delta_sign=negative residual=-1.734723475977e-18 ok
+ROW 2x2 A=5 B=1 n=3 N=6 delta=9.786288746671e-3 Delta=-1.226793774570e-5 Delta/delta=-1.253584281363e-3 Delta_sign=negative residual=1.734723475977e-18 ok
+ROW 2x2 A=5 B=1 n=4 N=8 delta=1.304068975967e-2 Delta=-9.693652513399e-7 Delta/delta=-7.433389408109e-5 Delta_sign=negative residual=3.388131789017e-19 ok
+ok: digits 2->4 A=5 B=1
+ok: digits 3->6 A=5 B=1
+QUOT A=5 B=1 d4/4=3.260172439918e-3 d8/8=3.260051269262e-3
+SIDE plain A=5 B=4 bits2=63 bits4=123 bits6=183 bits8=243
+SIDE vortex A=5 B=4 bits2=58 bits4=112 bits6=167 bits8=222
+ROW 2x2 A=5 B=4 n=2 N=4 delta=2.956171358814e0 Delta=1.157003589134e0 Delta/delta=3.913858327881e-1 Delta_sign=positive residual=0 ok
+ROW 2x2 A=5 B=4 n=3 N=6 delta=5.041513459479e0 Delta=8.789740166036e-1 Delta/delta=1.743472518061e-1 Delta_sign=positive residual=0 ok
+ROW 2x2 A=5 B=4 n=4 N=8 delta=7.069346306763e0 Delta=5.402240265010e-1 Delta/delta=7.641781899752e-2 Delta_sign=positive residual=0 ok
+ok: digits 2->4 A=5 B=4
+ok: digits 3->6 A=5 B=4
+QUOT A=5 B=4 d4/4=1.767336576691e0 d8/8=1.834864580003e0
+ALL CHECKS PASSED
