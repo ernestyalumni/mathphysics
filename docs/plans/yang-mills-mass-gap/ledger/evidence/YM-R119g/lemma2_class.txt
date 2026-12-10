@@ -1,0 +1,37 @@
+corner_product=27
+sharp_square_fits=true
+below_one_ninth=true
+growth_a=0 Q=1 closed=1
+growth_a=1 Q=3 closed=3
+growth_a=2 Q=7 closed=7
+growth_a=3 Q=15 closed=15
+growth_a=4 Q=31 closed=31
+wfac c=1 value=1 capped=1
+wfac c=2 value=1 capped=1
+wfac c=3 value=1 capped=1
+wfac c=4 value=1 capped=1
+wfac c=5 value=3 side_over_n_minus=3
+wfac c=6 value=7 side_over_n_minus=7
+wfac c=7 value=15 side_over_n_minus=15
+wfac c=8 value=31 side_over_n_minus=31
+extra_class 3,0,0 mu=7
+extra_class 3,1,0 mu=7
+extra_class 3,1,1 mu=7
+extra_class 3,2,0 mu=21
+extra_class 3,2,1 mu=21
+extra_class 4,0,0 mu=15
+extra_class 4,1,0 mu=15
+extra_class 4,1,1 mu=15
+stated_shapes=10 stated_max_mu=27 extra_shapes=8
+argument_stops_at_8_8_2 mu=49
+gas_ratio inside_4_4_4=8
+gas_ratio inside_argument_8_2_2=4
+gas_ratio outside_8_8_2=16
+gas_ratio outside_8_8_4=32
+gas_ratio outside_8_8_8=64
+seed_kappa_below_one_eightieth=true
+corner_under_bound=true
+outside_8_8_8_beats_bound=true
+outside_8_8_4_beats_bound=true
+seed_sharp_holds=true
+ALL CHECKS PASSED
