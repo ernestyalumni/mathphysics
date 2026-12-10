@@ -1,0 +1,71 @@
+ok 2^10
+ok 2^10 * 2^10 = 2^20
+ok 3^5
+ok 3^16
+ok surface(1,1,1,1) = 2 + 12*3
+ok 6*(13/10) clears to 78/10
+ok 39/5 is not an integer
+ok at D = 3 the same weight is 18
+ok gas closed cost on (1,1,1,1) is 9/5
+ok closed form (3^2)/(2^2+1) = 9/5
+ok 65^2
+ok defect of (1+2^{-6})^2 against 1+2^{-12}
+ok gas cost at (6,6,2,2) is below 1
+ok that gas cost is positive
+ok doubling side 3 doubles the gas cost
+ok 1+2^{-V} decreases from V=16 to V=24
+ok the decreased cost stays positive
+ok surface R=2,D=3 decreases on (2,4,*,4)
+ok surface R=2,D=3 decreases on (2,2,*,2)
+ok e^{P(2)} < 5 at K=2
+ok e^{P(3)} >= 2^{30} at K=2
+ok 2^{60} > 5^3
+K=2 certified P(3)/P(2) > 12
+ok e^{P(2)} < 5 at K=2
+ok e^{P(3)} >= K^{32}/4 at K=2
+K=3 certified P(3)/P(2) > 20
+ok e^{P(2)} < 5 at K=3
+ok e^{P(3)} >= K^{32}/4 at K=3
+K=5 certified P(3)/P(2) > 31
+ok e^{P(2)} < 5 at K=5
+ok e^{P(3)} >= K^{32}/4 at K=5
+K=10 certified P(3)/P(2) > 44
+ok e^{P(2)} < 5 at K=10
+ok e^{P(3)} >= K^{32}/4 at K=10
+ok the ratio is unbounded on K=2,3,5,10
+ok cleared exponent 257
+ok cleared exponent 194
+ok cleared exponent 128
+ok cleared exponent 66
+ok the three smaller terms sit under 2^{194}
+ok 2^{62}+1 < 2^{63}
+ok e^{P(3)}-1 > 2^{-64} at (4,8,3,8)
+ok (1+2^{-64})^2 > (1+2^{-126})^3
+corrected bound bits left 775 right 845
+ok corrected bound holds at K=2 on (2,4,3,4)
+phi^3(1/80) = 134446617898983150348148309/1310720000000000000000000000
+phi^2(1/45) = 46450968389/512578125000
+phi^3(1/45) = 2443548109590789502904309/13136816711425781250000000
+ok phi^3(1/80) <= 1/9
+ok phi^2(1/45) <= 1/9
+ok phi^3(1/45) > 1/9
+ok phi^3(1/45) <= 3/16
+ok phi(1/45) < (2013/1000)/45
+ok (2013/1000)/45 <= 1/9
+ok (408/100)/45 <= 1/9
+ok (838/100)/45 <= 3/16
+ok (5/8)*(838/100)^2 <= 44
+ok 44/2025 < 1/45
+ok 1/22 <= 1/19
+ok 89/200 > 11/25
+ok 356/200 = 178/100
+ok phi(A1) <= A2 at E=1/45
+ok phi(A2) <= A3 at E=1/45
+e^4 partial sum 26145442816/479001600
+ok e^4 > 53
+ok 2/53 < 1/19
+ok cubic coefficients 0,-3,2,1
+ok (w-1)(w+3) = w^2+2w-3
+ok cost of 2^x+3^x at x=1 is positive
+ok e^{p_0} / e^{p_S} = 5
+ALL CHECKS PASSED
