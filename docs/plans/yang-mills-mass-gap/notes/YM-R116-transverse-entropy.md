@@ -1,6 +1,6 @@
 # YM-R116. The transverse doubling identity
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R116.md](../tasks/YM-R116.md). Status: an unreviewed draft. This note derives the doubling identity for the vortex free energy, states a sufficient bound on the cost difference, and shows that the trace structure does not order the two costs. It does not prove that bound, it does not prove the seed, and it is not a mass gap.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R116.md](../tasks/YM-R116.md). Status: an unreviewed draft. This note derives the doubling identity for the vortex free energy, states a sufficient bound on the cost difference, and shows that the trace structure does not order the two costs. It then records exact $\mathbb Z_2$ tables. The product extension is the gas of Section 5. The spectator extension has $\Delta=-\delta$ and is not a counter-model to the linear upper bound. On the three-dimensional tori that were summed, $\Delta$ is not zero and its sign is not uniform. A finite sum of positive real exponentials with a unique leading term makes $\Delta$ tend to a constant; feeding that constant into the sufficient bound does not keep the coefficient exponentially small. The note does not prove the sufficient bound for the Wilson theory, it does not prove the seed, and it is not a mass gap.
 
 ## Result
 
@@ -40,6 +40,24 @@ A constant ratio is not sufficient for that shape. If $\Delta=\eta\delta$ at eve
 
 **The gas.** For $0<\gamma<1$, the partition functions $Z=(1+\gamma)^{\ell_3\ell_4}$ and $Z^v=(1-\gamma)^{\ell_3\ell_4}$ have $p_3=p_3^v=p_4=p_4^v=0$. Thus $\Delta_3=\Delta_4=0$, and $\delta=\ell_3\ell_4\log((1+\gamma)/(1-\gamma))$ is exactly linear in the transverse area. Section 5 records the comparison with $2\gamma/(1-\gamma)$. This family is not the Wilson theory.
 
+**Product extension.** On a two-dimensional torus with $P$ plaquettes and integers $A>B>0$, the reduced sums are $z=A^P+B^P$ and $z_v=A^P-B^P$. The product extension is one independent copy at each transverse site, so $Z=z^{\ell_3\ell_4}$ and $Z^v=z_v^{\ell_3\ell_4}$. Then $\gamma=(B/A)^P$ lies in $(0,1)$ and $(z/z_v)=(1+\gamma)/(1-\gamma)$. The product extension is the gas of the previous paragraph. Both transverse costs vanish by the pure-exponential test $S(\ell)^2=S(2\ell)$, which the program checks as an integer identity. It is not an independent test of the gas.
+
+**Spectator extension.** One copy of the same two-dimensional theory, together with free links in the other directions and no plaquette weight there, has $\delta=\log(z/z_v)$ independent of the transverse sides. Doubling one transverse side therefore gives $\Delta=-\delta$, so $\Delta/\delta=-1$. Each partition function is a single real exponential. The trace is $\operatorname{Tr}(T^\ell)$ for $T$ a positive multiple of the identity on a space of dimension $z$ or $z_v$. The absolute allowance $|\Delta|\le\delta$ is summable along a doubling chain, and the linear upper bound holds and is loose by the whole transverse area. This extension is an abelian gauge theory with no dynamical transverse plaquettes. It is not a counter-model to the upper bound in the Result, and it is not the Wilson theory.
+
+**Three-dimensional rows.** For the $\mathbb Z_2$ gauge theory on the tori $2\times 2\times\{1,2,3,4,6\}$ and $2\times 3\times\{2,4\}$, with the same four pairs $(A,B)$, the reduced sums are positive, the doubling identity's floating residual is below $10^{-8}$, and the sign of $\Delta$ is the sign of an integer cross product. The sign is positive for every coupling on $2\times 2$ at side $1$, negative for $(A,B)\in\{(2,1),(3,1),(5,1)\}$ at every longer side that was computed, and positive for $(5,4)$ at every side that was computed. No row has $\Delta=0$. The ratio $|\Delta|/\delta$ is of order one on the shortest side and at $B/A=4/5$, and on $2\times 2$ at $(5,1)$ it falls from $5.429\times 10^{-2}$ at side $1$ to $1.254\times 10^{-3}$ at side $3$. Three rows have $|\Delta|/(\delta(p+p^v))>1$, the largest being $1.189$ at $2\times 2$, side $3$, $(5,1)$. None of these rows is a counter-model to the linear upper bound. The planes are $2\times 2$ and $2\times 3$ only, so the rows do not test exponential smallness in the area of a large plane.
+
+**Finite exponential sums.** Suppose that, as functions of one side $s\ge 1$,
+$$
+Z(s)=\sum_{i=1}^{N} m_i\lambda_i^s,\qquad Z^v(s)=\sum_{j=1}^{M} n_j\mu_j^s,
+$$
+with positive integer weights, $\lambda_1>\lambda_2\ge\cdots>0$, and $\mu_1>\mu_2\ge\cdots>0$. If $N=1$ or $M=1$, that sum is a single term. Let $\sigma=\log(\lambda_1/\mu_1)$, $c=\log(m_1/n_1)$, $R_Z=(\sum_{i\ge 2}m_i)/m_1$ (and $R_Z=0$ if $N=1$), $R_v$ in the same way, and $q=\max\{\lambda_i/\lambda_1,\mu_j/\mu_1\}$ over the terms after the first, or $q=0$ if both sums have one term. Then $q<1$. Whenever $R_Z q^s\le 1/2$ and $R_v q^s\le 1/2$,
+$$
+\delta(s)=\sigma s+c+\rho(s),\qquad |\rho(s)|\le 2(R_Z+R_v)q^s,
+$$
+and $|\Delta(s)+c|\le 6(R_Z+R_v)q^s$. In particular $\Delta(s)\to -c$. A bound $|\Delta|\le C$ with $C$ independent of the side is therefore available for large $s$ as soon as $C\ge |c|$, and the series of $\varepsilon_k=C/(2^{k+1}\theta)$ sums to at most $C/\theta$. Substituting that series into the sufficient bound produces a factor $2^{a}$ in front of $C$, not in front of a multiple of $\theta$, unless $C$ itself is of order $\theta$. The expansion $\delta(s)=\sigma s+c+\rho(s)$ keeps the coefficient $\sigma$. The missing step for the shape in the packet is a bound on $|\sigma|$ and $|c|$ by a multiple of $\exp(-c_{\mathrm{plane}} x_1 x_2)$. The trace hypothesis does not give it. The lemma uses no step that is true for $SU(2)$ and false for $U(1)$. A Wilson slice is not a finite matrix, so the lemma does not apply to the Wilson theory. It is not applied here as a theorem about the three-dimensional rows either: those transfer matrices have positive entries, and this note does not prove that the leading eigenvalue is simple.
+
+**Conjecture, not a theorem.** Conditional on the seed, the bound $\delta\le C\,\ell_3\ell_4\exp(-c\,x_1 x_2/t^2)$ on the dyadic boxes stands or falls with a bound of that order on the leading coefficient $\sigma$ and the constant $c$ in every transverse direction, after the identity has removed the doubling. The $\mathbb Z_2$ tables contain no counter-model. On $2\times 2$ at $(5,1)$ they are compatible with $\Delta$ tending to a constant, and that compatibility is not a proof. The tables do not prove the bound. The task is not closed.
+
 ## Labels
 
 | Statement | Label |
@@ -50,6 +68,12 @@ A constant ratio is not sufficient for that shape. If $\Delta=\eta\delta$ at eve
 | The floating-point check of the identity | **reproduced** on the four spectra in `doubling_identity.rs` |
 | Neither cost dominates, and no constant $C$ gives the bound with factor $\delta(p+p^v)$ | **conjectured**: a paper proof; the two sign comparisons are **reproduced** in `cost_sign.rs` |
 | On the gas of lines, $\Delta_3=\Delta_4=0$ and $\delta$ is linear in $\ell_3\ell_4$ | **conjectured**: a paper proof |
+| The product extension is that gas, with $\gamma=(B/A)^P$ | **conjectured**: a paper proof; the pure-exponential integer test is **reproduced** |
+| The spectator extension has $\Delta=-\delta$ at every transverse side | **conjectured**: a paper proof; $\Delta/\delta=-1$ is **reproduced** on the printed rows |
+| The sixteen three-dimensional signs and the positivity of the reduced sums | **reproduced** in `z2_tables.rs` |
+| The floating magnitudes on those rows | **reproduced** as output of `ln_ratio`; not an integer proof |
+| $\delta=\sigma s+c+\rho$ and $|\Delta+c|\le 6(R_Z+R_v)q^s$ for a finite positive exponential sum | **conjectured**: a paper proof; the pair $5\cdot 4^s+1$ and $2\cdot 3^s$ is a hand check |
+| The Wilson bound with exponential smallness in the plane area | **conjectured** as a statement of what is missing; not proved |
 | The seed, a mass gap, confinement | not addressed (open) |
 
 ## 1. The identity
@@ -108,7 +132,132 @@ Each is one exponential of weight $1$, so $p_3=p_3^v=0$ and $\Delta_3=0$. The sa
 $$
 \delta=\ell_3\ell_4\log\frac{1+\gamma}{1-\gamma},
 $$
-which is linear in the transverse area. If $\gamma=\alpha^{x_1x_2}$ with $0<\alpha<1$, the derivatives at $0$ vanish and $\frac{2}{1-\gamma^2}<\frac{2}{(1-\gamma)^2}$ for $\gamma\in(0,1)$, so $\log\frac{1+\gamma}{1-\gamma}\le\frac{2\gamma}{1-\gamma}$. Hence $\delta\le \ell_3\ell_4\cdot 2\alpha^{x_1x_2}/(1-\alpha^{x_1x_2})$. That is the shape in the packet for this one family, with $\Delta_j=0$, hence with every allowance $\varepsilon_k=\varepsilon'_r=0$. It does not use the seed. It is not a statement about the Wilson theory. The two-dimensional and three-dimensional $\mathbb Z_2$ tables are not this row.
+which is linear in the transverse area. If $\gamma=\alpha^{x_1x_2}$ with $0<\alpha<1$, the derivatives at $0$ vanish and $\frac{2}{1-\gamma^2}<\frac{2}{(1-\gamma)^2}$ for $\gamma\in(0,1)$, so $\log\frac{1+\gamma}{1-\gamma}\le\frac{2\gamma}{1-\gamma}$. Hence $\delta\le \ell_3\ell_4\cdot 2\alpha^{x_1x_2}/(1-\alpha^{x_1x_2})$. That is the shape in the packet for this one family, with $\Delta_j=0$, hence with every allowance $\varepsilon_k=\varepsilon'_r=0$. It does not use the seed. It is not a statement about the Wilson theory. The product extension of Section 6 is this row. The spectator extension and the three-dimensional rows are not.
+
+## 6. The product extension is the gas
+
+The weight of a plaquette is $A+B\sigma$ with integers $A>B>0$, so the two Boltzmann weights $A+B$ and $A-B$ are positive. The reduced sums omit the universal factor $2^{\#\mathrm{links}}$.
+
+Take both sides of the two-dimensional torus at least $2$. Each link then lies in exactly two plaquettes, and those two plaquettes are distinct. A set $S$ of plaquettes has vanishing boundary when every link lies in an even number of members of $S$, hence in both of its plaquettes or in neither. If a closed set contains one plaquette, it contains the plaquette across each edge, and the dual graph is connected, so the set is the full set. The only closed sets are the empty set and the full set. Expand $\prod_p(A+B\sigma_p)$ as a sum over sets $S$, with coefficient $A^{P-|S|}B^{|S|}$ times $\prod_{p\in S}\sigma_p$. Summing over link values, a link that occurs to an odd power contributes zero, and a closed set contributes $2^{\#\mathrm{links}}$. The reduced untwisted sum is therefore $A^P+B^P$. Reversing the sign of $B$ on one plaquette changes the sign of the full-set term and leaves the empty set unchanged, so the reduced twisted sum is $A^P-B^P$. Both are positive because $A>B>0$. On a side of length $1$ a plaquette can use the same link twice, so this incidence count is not the argument used there. The program compares the same two formulas with a direct sum over link configurations on $1\times 1$, $2\times 2$, and $3\times 2$, for $(A,B)\in\{(2,1),(5,4)\}$, with and without the twist. The product rows below use $2\times 2$ and $3\times 2$ only. The couplings $(3,1)$ and $(5,1)$ use the same closed form and were not summed link by link.
+
+Let $z=A^P+B^P$ and $z_v=A^P-B^P$. The product extension places an independent copy at each site of a transverse rectangle. Then $Z=z^{\ell_3\ell_4}$ and $Z^v=z_v^{\ell_3\ell_4}$. In either transverse side this is one exponential of weight $1$, so both purity costs vanish and $\Delta=0$. The integer test is $S(\ell)^2=S(2\ell)$. Set $\gamma=(B/A)^P$. Then $0<\gamma<1$ and
+$$
+\frac{z}{z_v}=\frac{1+\gamma}{1-\gamma}.
+$$
+Hence $\delta=\ell_3\ell_4\log((1+\gamma)/(1-\gamma))$, which is the gas of Section 5. The comparison with $2\gamma/(1-\gamma)$ applies unchanged. For $P=4$ and $(A,B)=(2,1)$, the one-cell value is $\log(17/15)$. The first product row of the transcript prints $\delta=1.251631429540\times 10^{-1}$, and $\log(17/15)$ begins with the same digits. That numerical agreement is a check of the logarithm, not a second derivation.
+
+The trace representation is legitimate and degenerate: the transfer operator in a transverse direction is multiplication by $z$ or $z_v$, raised to the other transverse side, on a one-dimensional space. Nothing in the construction uses a non-abelian structure.
+
+## 7. The spectator extension
+
+Keep one copy of the two-dimensional theory and let every link in the other directions be free, with no plaquette weight on those directions. The free-link factor is a power of $2$ linear in each transverse side, and it is the same for $Z$ and for $Z^v$. It cancels in $\delta$, in $p$, and in $p^v$. The reduced sums may therefore be taken equal to $z$ and $z_v$ at every transverse length. Then $\delta=\log(z/z_v)$ does not depend on the side $s$, and
+$$
+\Delta(s)=\delta(2s)-2\delta(s)=-\delta(s).
+$$
+So $\Delta/\delta=-1$ at every $s$, with $p=\log z$ and $p^v=\log z_v$. The program prints this ratio as $-1$ up to the last digits of the logarithm. The check $\log z_v-\log z+\delta$ is a test that the two calls of the logarithm agree. The identity $\Delta=-\delta$ is the algebraic line above.
+
+Both functions are single exponentials. If the free-link eigenvalue is $\lambda$, then $Z(s)=z\lambda^s=\operatorname{Tr}(T^s)$ for $T=\lambda\,\mathrm{Id}$ on a space of dimension $z$, and likewise for $Z^v$ with dimension $z_v$. The multiplicity is the whole two-dimensional sum. There is no gas of transverse excitations, because there are no transverse plaquettes.
+
+This is not a counter-model to the sufficient condition. Here $|\Delta|=\delta$ is independent of the step $k$. Take the base value $\theta=\delta$ and $C_0=1$, which matches $\delta(\beta)=\theta$. The allowance $|\Delta|\le\varepsilon_k 2^{k+1}\theta$ holds with $\varepsilon_k=2^{-(k+1)}$. The series sums to $1$. The resulting upper bound is a constant times $\ell_3\ell_4\,\theta$, while the true $\delta$ equals $\theta$. The bound holds, and it is loose by the transverse area. The constant-ratio obstruction of Section 3 required a positive ratio $\eta$. The spectator has $\eta=-1$, so the factor $2+\eta$ equals $1$ and $\delta$ does not grow.
+
+The same one-cell value is exponentially small in the plane area in the sense of Section 5: $\delta=\log((1+\gamma)/(1-\gamma))$ with $\gamma=(B/A)^P$. The spectator therefore satisfies an upper bound of the packet's shape for a trivial reason. It does not test growth in the transverse sides. It is an abelian theory. It is not a Wilson theory.
+
+## 8. Three-dimensional tori
+
+The lattice is an $n_0\times n_1\times n_2$ torus. The vortex reverses the sign of $B$ on every plaquette of the $01$-plane at spatial position $(0,0)$, one plaquette for each site of the third side. The defect is constant along the side that is doubled, so a transfer matrix in that direction does not depend on the length. Temporal plaquettes are not twisted. This is the three-dimensional analog of one transverse doubling. It is not a four-dimensional Wilson theory, and the group is $\mathbb Z_2$.
+
+Closed surfaces are the kernel of the plaquette boundary over $\mathrm{GF}(2)$. The program builds that kernel by elimination, enumerates it by a Gray code, and stops if the dimension exceeds $26$. On each of the seven shapes below, the dimension equals the volume plus $2$, a link coboundary meets the kernel evenly, and the Gray code visits $2^{\dim}$ surfaces. The equality with the volume plus $2$ is a check on these shapes, not a theorem for every torus. A cube boundary is a $2$-cycle. On a side of length $1$ the opposite faces of the unit cube coincide, so the program does not require the cube to be closed when a side equals $1$, and it does not use the cube as the coboundary test.
+
+The full partition function is $2^{\#\mathrm{links}}$ times the reduced sum. The number of links is $3 n_0 n_1 n_2$, hence doubles when $n_2$ doubles. The power of $2$ cancels in $\delta$, in $p$, and in $p^v$. The reduced sums determine those three quantities. Positivity of both reduced sums was checked for every shape and every coupling before a row was printed. The sign of $\Delta$ is the sign of $Z^v(s)^2 Z(2s)-Z(s)^2 Z^v(2s)$, computed on the reduced integers. The floating residual of $\delta(2s)-2\delta(s)-\Delta$ tests the logarithm only. Every printed residual has absolute value below $10^{-8}$, which is the acceptance test in the program. No row failed.
+
+The trace representation was checked before the magnitudes were used, on the shapes where a second method fits. A direct sum over the $3\times\mathrm{volume}$ links matches the surface sum on $2\times 2\times 1$ and $2\times 2\times 2$, for $(2,1)$ and $(5,4)$, with and without the vortex. A transfer matrix with $256$ states, all entries positive because $A>B>0$, matches the unreduced surface sum on $2\times 2\times\{1,2,4\}$ for all four couplings, with and without the vortex. The sides $2\times 2\times 3$, $2\times 2\times 6$, and both $2\times 3$ shapes are surface sums only. They share the kernel checks. They were not passed through the transfer matrix.
+
+The sixteen doubling rows, copied from the transcript, are as follows. The column $n\to N$ is the side being doubled. The column "triple" is $|\Delta|/(\delta(p+p^v))$.
+
+| Plane | $A$ | $B$ | $n\to N$ | $\delta$ | $\Delta$ | $\Delta/\delta$ | triple | sign |
+|---|---|---|---|---|---|---|---|---|
+| $2\times 2$ | $2$ | $1$ | $1\to 2$ | $1.251631429540\times 10^{-1}$ | $+2.357917588982\times 10^{-1}$ | $+1.883875343278$ | $4.887767881079\times 10^{-1}$ | positive |
+| $2\times 2$ | $3$ | $1$ | $1\to 2$ | $2.469261259037\times 10^{-2}$ | $+1.114296376247\times 10^{-2}$ | $+4.512671035390\times 10^{-1}$ | $2.218939521932\times 10^{-1}$ | positive |
+| $2\times 2$ | $5$ | $1$ | $1\to 2$ | $3.200002730671\times 10^{-3}$ | $+1.737281801938\times 10^{-4}$ | $+5.429000998301\times 10^{-2}$ | $7.756000136802\times 10^{-2}$ | positive |
+| $2\times 2$ | $5$ | $4$ | $1\to 2$ | $8.702609818957\times 10^{-1}$ | $+1.215649395023$ | $+1.396879120531$ | $3.275502935702\times 10^{-1}$ | positive |
+| $2\times 2$ | $2$ | $1$ | $2\to 4$ | $4.861180448063\times 10^{-1}$ | $-9.339216742916\times 10^{-2}$ | $-1.921182898413\times 10^{-1}$ | $1.345258636993\times 10^{-1}$ | negative |
+| $2\times 2$ | $3$ | $1$ | $2\to 4$ | $6.052818894321\times 10^{-2}$ | $-8.078656932463\times 10^{-3}$ | $-1.334693317859\times 10^{-1}$ | $5.862930040815\times 10^{-1}$ | negative |
+| $2\times 2$ | $5$ | $1$ | $2\to 4$ | $6.573733641536\times 10^{-3}$ | $-1.067775233979\times 10^{-4}$ | $-1.624305595883\times 10^{-2}$ | $6.215630503888\times 10^{-1}$ | negative |
+| $2\times 2$ | $5$ | $4$ | $2\to 4$ | $2.956171358814$ | $+1.157003589134$ | $+3.913858327881\times 10^{-1}$ | $9.977912349359\times 10^{-2}$ | positive |
+| $2\times 2$ | $2$ | $1$ | $3\to 6$ | $7.075027981747\times 10^{-1}$ | $-1.678132885037\times 10^{-1}$ | $-2.371909891192\times 10^{-1}$ | $4.387692793754\times 10^{-1}$ | negative |
+| $2\times 2$ | $3$ | $1$ | $3\to 6$ | $8.589653391349\times 10^{-2}$ | $-2.790369267026\times 10^{-3}$ | $-3.248523706249\times 10^{-2}$ | $1.181448574436$ | negative |
+| $2\times 2$ | $5$ | $1$ | $3\to 6$ | $9.786288746671\times 10^{-3}$ | $-1.226793774570\times 10^{-5}$ | $-1.253584281363\times 10^{-3}$ | $1.188565101433$ | negative |
+| $2\times 2$ | $5$ | $4$ | $3\to 6$ | $5.041513459479$ | $+8.789740166036\times 10^{-1}$ | $+1.743472518061\times 10^{-1}$ | $4.806520128712\times 10^{-2}$ | positive |
+| $2\times 3$ | $2$ | $1$ | $2\to 4$ | $2.031114134804\times 10^{-1}$ | $-3.837909667738\times 10^{-2}$ | $-1.889558839641\times 10^{-1}$ | $1.320137791373\times 10^{-1}$ | negative |
+| $2\times 3$ | $3$ | $1$ | $2\to 4$ | $7.626411108573\times 10^{-3}$ | $-1.400189370714\times 10^{-3}$ | $-1.835974157149\times 10^{-1}$ | $9.927615171408\times 10^{-1}$ | negative |
+| $2\times 3$ | $5$ | $1$ | $2\to 4$ | $2.667778016737\times 10^{-4}$ | $-6.188454539202\times 10^{-6}$ | $-2.319703701124\times 10^{-2}$ | $1.152783637518$ | negative |
+| $2\times 3$ | $5$ | $4$ | $2\to 4$ | $2.551299513474$ | $+1.557222627245$ | $+6.103644903395\times 10^{-1}$ | $1.410496820651\times 10^{-1}$ | positive |
+
+The values of $p$ and $p^v$ are on the same lines of `ledger/evidence/YM-R116/z2_tables.txt`. Every one of those sixteen lines has `p_zero=no` and `pv_zero=no`.
+
+Reading, and nothing further. The difference $\Delta$ is not zero on any computed row, so these lattices are not the gas. The sign is not a function of the coupling alone and not a function of the side alone. The ratio $\Delta/\delta$ is not constant on any of the four $2\times 2$ couplings. On $(2,1)$ and on $(5,4)$ it decreases at every computed step. On $(3,1)$ and on $(5,1)$ it decreases from side $1$ to side $2$ and then moves back toward zero. A fixed positive $\eta$ with $\Delta=\eta\delta$ at every step is not what these rows do. The obstruction of Section 3 is not realized here.
+
+The identity gives the free energy at the doubled side without a second sum. On $2\times 2$ at $(5,1)$,
+$$
+\frac{\delta(1)}{1}=3.200002730671\times 10^{-3},\qquad
+\frac{\delta(2)}{2}=3.286866820768\times 10^{-3},
+$$
+and $\delta(4)=2\delta(2)+\Delta(2)$ gives $\delta(4)/4=3.260172439919\times 10^{-3}$. From the side-$3$ row, $\delta(6)=2\delta(3)+\Delta(3)$ gives $\delta(6)/6=3.260051592599\times 10^{-3}$. The two derived quotients agree through $3.260\times 10^{-3}$ on this one plane. That agreement is not a proof that a limit exists. On $2\times 2$ at $(5,4)$ the same arithmetic gives the quotients $0.8703$, $1.4781$, $1.6805$ at side $3$, $1.7673$ at side $4$, and $1.8270$ at side $6$. They are still rising, and they are of order one. On a fixed plane, a bound $\delta\le C'\ell$ can hold with $C'$ of order one. These quotients do not say that the linear upper bound fails, and they do not exhibit exponential smallness in a large area. The largest plane in the table is $2\times 3$.
+
+On $2\times 2$ at $(2,1)$, the printed ratio $\Delta/\delta$ at side $1$ is $+1.883875343278$, so $\delta(2)/\delta(1)=2+\Delta/\delta=3.883875343278$. At side $2$ the printed ratio is $-1.921182898413\times 10^{-1}$, so $\delta(4)/\delta(2)=1.807881710159$. The absolute differences $|\Delta|$ on the three rows are $2.358\times 10^{-1}$, $9.339\times 10^{-2}$, and $1.678\times 10^{-1}$. They drop after the first step and then rise. They are not monotone, and they are not a fixed fraction of $\delta$.
+
+The triple ratio exceeds $1$ on three rows: $1.181$ and $1.189$ on $2\times 2$ at side $3$ for $(3,1)$ and $(5,1)$, and $1.153$ on $2\times 3$ at $(5,1)$. Section 4 already showed that no constant $C$ bounds this ratio on the whole abstract class. These three rows are finite instances above $1$. They are not the unbounded family, whose ratio is $1/\log(1+2\gamma)$.
+
+The $2\times 3$ rows have no transfer-matrix check. Their signs and the kernel checks are the part to trust. Their floating magnitudes are one method only.
+
+## 9. What a finite exponential sum gives
+
+Write $R=R_Z+R_v$ and factor the leading terms:
+$$
+Z(s)=m_1\lambda_1^s\bigl(1+r_Z(s)\bigr),\qquad
+|r_Z(s)|\le R_Z q^s,
+$$
+and likewise for $Z^v$, on every $s\ge 1$. The bound on $r_Z$ is the sum of the remaining weights. Assume $R_Z q^s\le 1/2$ and $R_v q^s\le 1/2$. For $0\le u\le 1/2$, $0\le\log(1+u)\le u\le 2u$. For $-1/2\le u<0$,
+$$
+-\log(1+u)=\int_0^{-u}\frac{dt}{1-t}\le\frac{-u}{1+u}\le 2(-u),
+$$
+because $1-t\ge 1+u\ge 1/2$ on that range. Thus $|\log(1+u)|\le 2|u|$ whenever $|u|\le 1/2$. Therefore
+$$
+\delta(s)=\sigma s+c+\rho(s),\qquad |\rho(s)|\le 2 R q^s.
+$$
+The identity gives $\Delta(s)=\delta(2s)-2\delta(s)=-c+\rho(2s)-2\rho(s)$, so
+$$
+|\Delta(s)+c|\le 2R q^{2s}+4R q^s.
+$$
+For $0\le q\le 1$ and $s\ge 0$ one has $q^{2s}\le q^s$, and the displayed bound becomes $6R q^s$. If both sums have one term, then $R=0$, $\rho=0$, and $\Delta(s)=-c$ at every $s$. The spectator is that case, with $c=\delta$ and $\sigma=0$. The gas is that case with $c=0$ and $\Delta=0$.
+
+The pair $Z(s)=5\cdot 4^s+1$ and $Z^v(s)=2\cdot 3^s$ was not used to choose the constants $2$ and $6$. Here $\sigma=\log(4/3)$, $c=\log(5/2)$, $R_Z=1/5$, $R_v=0$, and $q=1/4$. The remainder $R_Z q^s\le 1/5<1/2$. At $s=1$, $Z(1)=21$, $Z(2)=81$, $Z^v(1)=6$, $Z^v(2)=18$, so
+$$
+\Delta(1)+c=\log\frac{81}{18}-2\log\frac{21}{6}+\log\frac{5}{2}=\log\frac{45}{49}.
+$$
+Hence $|\Delta(1)+c|=\log(49/45)$. Since $\log(1+u)<u$ for $u>0$ and $49/45=1+4/45$, this is strictly less than $4/45$. The lemma's allowance at $s=1$ is $6\cdot(1/5)\cdot(1/4)=3/10$, and $4/45<3/10$. The pair is not a gauge theory.
+
+An absolute allowance $|\Delta(s)|\le C$ for every step of a doubling, with the same $C$, may be fed into the sufficient condition. Set $\varepsilon_k=C/(2^{k+1}\theta)$. Then
+$$
+\sum_{k=0}^{\infty}\varepsilon_k=\frac{C}{\theta}.
+$$
+One transverse direction, doubled $a$ times from a base whose free energy is at most $C_0\theta$, contributes at most $2^a(C_0+C/\theta)\theta=2^a(C_0\theta+C)$. A second direction with the same absolute allowance adds another $C$. The factor $2^a$ multiplies $C$. If $C$ stays of order one while $\theta$ is exponentially small in the plane area, the coefficient of the linear bound is not exponentially small. The expansion $\delta(s)=\sigma s+c+\rho(s)$ has coefficient $\sigma$ instead. Both $|\sigma|$ and $|c|$ have to be of order $\theta$ before the packet's shape follows. No estimate of that kind is proved here, for $\mathbb Z_2$ or for $SU(2)$.
+
+A transfer matrix of finite size has $Z(s)=\operatorname{Tr}(T^s)$. A Jordan form writes each term as a polynomial in $s$ times an exponential. The lemma uses only pure exponentials, so it requires the leading eigenvalue to be simple, positive, and strictly larger than the others. Every entry of the transfer matrix on the $2\times 2$ slice is positive, so the trace is positive. This note does not prove simplicity, and it does not prove that every eigenvalue is real. The name of a positive-matrix theorem is not used, because no source for it was opened. Complex or repeated eigenvalues, and polynomial factors from a nontrivial Jordan block, are not covered. A logarithmically growing $|\Delta|$ was not analyzed. It is not claimed that such growth is summable in the units of $\theta$.
+
+The three-dimensional rows are compatible with $\Delta$ moving toward a constant on $2\times 2$ at $(5,1)$, where $|\Delta|$ decreases from $1.737\times 10^{-4}$ at side $1$ to $1.227\times 10^{-5}$ at side $3$, while the two derived quotients $\delta(4)/4$ and $\delta(6)/6$ agree through $3.260\times 10^{-3}$. They are compatible with that constant not yet being visible at $(5,4)$, where $\Delta$ stays positive and $\delta/s$ is still rising at side $6$. Compatibility is not an application of the lemma.
+
+## 10. The step that is missing
+
+Conditional on the seed, the question in Section 5 of YM-R112 is an upper bound $\delta\le C\,\ell_3\ell_4\exp(-c\,x_1 x_2/t^2)$ with $C$ and $c$ independent of the transverse sides. The identity of Section 1 writes every dyadic value as the base value plus a weighted sum of $\Delta_j$. Section 9 says that, inside the finite-exponential class, those differences tend to constants $c$, and the free energy tends to $\sigma$ times the transverse volume plus those constants. The missing step is a bound
+$$
+|\sigma|+|c|\le C_{\star}\exp(-c_{\mathrm{plane}} x_1 x_2)
+$$
+at the base, uniform in the later transverse sides, with $C_{\star}$ and $c_{\mathrm{plane}}$ independent of those sides. The seed is a bound on a purity cost of $Z$, not a bound on $\sigma$ or on $c$. This note does not derive one from the other.
+
+The tables do not contain a counter-model. Every exactly vanishing case that was computed is the gas, including the product extension. The spectator satisfies the upper bound and does not grow. No three-dimensional row has $\Delta$ equal to a fixed positive fraction of $\delta$ along a chain of doublings. The row $(5,4)$ on a $2\times 2$ plane has $\delta/s$ of order one through side $6$. That is a small plane at a large ratio $B/A$. It does not falsify exponential smallness on a large plane, and it does not confirm it.
+
+Nothing in Sections 6 through 10 is true for $SU(2)$ and false for $U(1)$. The group that was summed is $\mathbb Z_2$. The finite-exponential lemma applies to any weights of that form. A mechanism for the seed is not proposed.
 
 ## Evidence
 
@@ -124,21 +273,34 @@ nice -n 19 grok-desk/build/doubling_identity
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/cost_sign.rs -o grok-desk/build/cost_sign
 nice -n 19 grok-desk/build/cost_sign
 ```
-- That output prints `8 > 3`, `808000000 > 32000000`, and ends with `ALL CHECKS PASSED`. No external page was opened.
+- That output prints `8 > 3`, `808000000 > 32000000`, and ends with `ALL CHECKS PASSED`.
+- `ledger/evidence/YM-R116/z2_tables.rs`, output `ledger/evidence/YM-R116/z2_tables.txt`.
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R116/z2_tables.rs -o grok-desk/build/z2_tables
+nice -n 19 grok-desk/build/z2_tables
+```
+- That output ends with `ALL CHECKS PASSED`. The sixteen three-dimensional rows are copied in Section 8. The sign column is the integer cross product. The floating columns come from `ln_ratio`. No external page was opened.
 
 ## Not done, not checked
 
 - Any inequality between $p_j^v$ and $p_j$ that uses more than the sector split and one transverse trace. Section 4 uses only that.
-- The tables for the two-dimensional $\mathbb Z_2$ gauge theory and the three-dimensional $\mathbb Z_2$ gauge theory. The gas of lines is the closed form in Section 5, not a numerical table.
-- A conclusion of one of the three kinds in the packet. The sufficient condition is not a proof of the linear bound.
+- The conclusion of the packet is the conjecture in Section 10. It is not a lemma for the Wilson theory, and it is not a counter-model. The task stays open.
+- Simplicity of the leading eigenvalue of the three-dimensional transfer matrix. The matrices have positive entries. That fact was not turned into a spectral gap.
+- The shapes $2\times 2\times 3$, $2\times 2\times 6$, and both $2\times 3$ tori, as transfer traces. They are surface sums.
+- The couplings $(3,1)$ and $(5,1)$ in two dimensions, as direct link sums. They use the closed form of Section 6.
+- A side longer than $6$, a plane larger than $2\times 3$, and a four-dimensional $\mathbb Z_2$ torus.
+- Jordan blocks and complex eigenvalues. Section 9 does not include them.
 - The expansion that doubles side $4$ before side $3$.
-- Whether $C_0\theta$ at the box $(x_1,x_2,m,m)$ follows from the seed. This note does not assume the seed.
+- Whether $C_0\theta$ at the box $(x_1,x_2,m,m)$ follows from the seed. This note does not assume the seed except inside the conjecture of Section 10, where the seed remains a hypothesis.
 
 ## Questions for a reviewer
 
 - The coefficient of $\Delta_3$ is $2^{a+b-k-1}$. Please check that multiplying by the allowance $2^{k+1}\theta$ really cancels to $2^{a+b}\theta$, including the case $a=1$, $k=0$.
 - YM-R107b, line 122, asks for $\delta(D_jx)\le C\,\delta(x)$ with a constant $C$. Please check that the reading here, distinguishing that condition from the linear factor in YM-R112 Section 5, matches the sentence on that line.
 - Please check $200^2\cdot 20200>400^2\cdot 200$ and the identity $\Delta=-p$ on $Z^v=1$. Those two lines are the sign and the unbounded ratio.
+- Please check $(A^P+B^P)/(A^P-B^P)=(1+\gamma)/(1-\gamma)$ at $\gamma=(B/A)^P$, and the spectator identity $\Delta=-\delta$ when $\delta$ is independent of the side.
+- Please check $|\log(1+u)|\le 2|u|$ for $|u|\le 1/2$, the passage from $2R q^{2s}+4R q^s$ to $6R q^s$, and $\log(49/45)<4/45<3/10$ on the pair $5\cdot 4^s+1$, $2\cdot 3^s$.
+- The $2\times 3$ magnitudes have no second method. Please do not treat them as transfer-checked.
 
 ## Self-review
 
@@ -151,3 +313,10 @@ The referee's checks that were actually tried:
 - A proof that $v_i\le z_i$ modewise implies $p^v\le p$ was tried and dropped. Increasing the weight on a large eigenvalue can purify, so decreasing that weight can raise the cost. The pair with weights $(200,2)$ and $(200,0)$ is the example that was kept, and the opposite sign is the pure vortex $Z^v=1$. The ratio $1/\delta$ uses $\log(1+u)<u$ and was not replaced by a floating-point value.
 - The witnesses were not described as gauge theories, and they were not used as a counter-model to the linear bound under the seed. They answer only the comparison of the two costs.
 - For the gas, both transverse costs were expanded as one exponential of weight $1$ before the difference was called zero. The comparison of $\log((1+\gamma)/(1-\gamma))$ with $2\gamma/(1-\gamma)$ uses the derivatives, not a sample of values. The row does not constrain the Wilson theory.
+- The product extension was identified with the gas by the algebraic ratio $(A^P+B^P)/(A^P-B^P)$, not by fitting the printed digits. The digits of $\log(17/15)$ were compared with the first product row afterward. Calling the product an independent confirmation of the gas would have been false, and the note does not say that.
+- A constant ratio $\Delta/\delta=-1$ was tested as a possible counter-model and rejected. The sufficient condition allows $\varepsilon_k=2^{-(k+1)}$ when $|\Delta|$ equals the base free energy. The obstruction in Section 3 needs $\eta>0$. The spectator has $\eta=-1$.
+- The sign column was not read off the floating value of $\Delta$. It is the comparison of $Z^v(s)^2 Z(2s)$ with $Z(s)^2 Z^v(2s)$. The residual tests `ln_ratio` only. An earlier logarithm, which treated a bit-length gap as a power of two, was discarded before this transcript. No magnitude from that discarded run is used.
+- The quotients $\delta(s)/s$ at sides $4$ and $6$ were computed from the printed $\delta$ and $\Delta$ by the identity. They are not a second enumeration. The side-$4$ and side-$6$ values at $(5,1)$ agree in the first four significant digits of the quotient. That agreement is not a proof that the limit exists.
+- The constants $2$ and $6$ in Section 9 were fixed by the integral bound and by $q^{2s}\le q^s$, and then the pair $21,81,6,18$ was evaluated. It was not used to choose the constants. The inequality $\log(49/45)<4/45$ uses $\log(1+u)<u$ and does not use a decimal expansion of the logarithm.
+- Line by line against the new Result sentences: the product claim uses $A>B>0$ and the two closed sets; the spectator claim uses a side-independent $\delta$; the three-dimensional claim uses only the sixteen rows and names the missing transfer checks; the exponential-sum claim uses a unique positive leading term and the remainder bound $1/2$; the conjecture is labeled as a conjecture and keeps the seed as a hypothesis. No sentence says that the Wilson seed is discharged or that a mass gap is proved.
+- The abelian filter was applied to Sections 6 through 10. Each construction is $\mathbb Z_2$ or an abstract weight system. None distinguishes $SU(2)$ from $U(1)$. No infrared mechanism was added.
