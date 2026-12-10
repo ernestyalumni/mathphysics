@@ -181,23 +181,43 @@ The Project Euclid download addresses for the 1985 and 1983 articles return a bl
 - Second quotation, Theorem 1.1: "for all sufficiently large $\beta_0>0$ there are constants"
 - Claim supported: for $G=\mathbb{Z}_n$, $n\ge 2$, a faithful one-dimensional representation, and $\beta\ge\beta_0$, equation (7) bounds $|\langle W_\gamma\rangle_\beta-e^{-\ell(1-\theta(\beta))}|$. No numerical $\beta_0$ is given. Remark 1.4 says the proofs adapt to $\mathbb{Z}^m$ for $m\ge 3$. The exponent is the length $\ell$.
 
+### Mack–Pietarinen, Phys. Lett. 94B (1980), the letter only
+
+- URL: https://web.archive.org/web/20170809120341id_/http://www-library.desy.de/preparch/desy/postpr/1980/desy80-051.pdf
+- Date: 2026-12-10
+- Place: reference [2]. The letter is a Monte Carlo report on finite lattices. Its numerical fits are not used as theorems.
+- Quotation: "Ann. Phys. (NY) 125 (1980) 117."
+- Claim supported: that line names Mack and Petkova, Ann. Phys. (N.Y.) 125 (1980) 117. The title is not on the line. The 1980 article was not opened. Institutional addresses on the letter are omitted.
+
+### Göpfert–Mack 1982, Springer abstract only
+
+- URL: https://link.springer.com/article/10.1007/BF01961240
+- Date: 2026-12-10
+- Place: the abstract, and the reference list through item 45. The body is marked as a subscription preview. The affiliation line is omitted.
+- Quotation: "its string tension $\alpha$ is nonzero for all values of the coupling constant"
+- Claim supported: the abstract states that the string tension of three-dimensional pure $U(1)$ lattice gauge theory with Villain action is nonzero for every $g^2$, and that for small $ag^2$ it is at least a constant times $m_D\beta^{-1}$ with $\beta=4\pi^2/g^2$.
+- Second quotation: "represents a scalar free field theory of mass $m_D$"
+- Claim supported: the same abstract says a continuum limit at fixed $m_D$ is that free field, and that the string tension in units of $m_D^2$ tends to infinity. The displayed formula for $m_D^2$ uses broken fraction markup, so it is not transcribed.
+- Bibliographic lines on the same page, not openings of those works. Item 16: Ukawa, Windey and Guth, Phys. Rev. D 21, 1013 (1980), no title. Item 26: Guth, Phys. Rev. D 21, 2291 (1980), no title. Item 39: Mack and Petkova, Ann. Phys. 123, 442 (1979), no title. Item 40: Fröhlich, Phys. Lett. 83B, 195 (1979), no title. Item 27: Osterwalder and Seiler, Ann. Phys. 110, 440 (1978), no title.
+
 ## Not opened
 
 These are leads. They support nothing in the note.
 
 - Osterwalder–Seiler 1978, the article. Bibliographic lines were read. Chatterjee's attribution was read. The article was not.
 - Seiler, 1982. Bibliographic lines were read. The notes were not.
-- Fröhlich 1979, $Z(G)$ confinement implying confinement for a group with that center. Nothing was opened.
-- Mack–Petkova 1979 and 1980, the articles. The 1979 bibliographic line was seen on the Tomboulis–Yaffe reference list. The 1980 paper was not located.
+- Fröhlich 1979, the article. Göpfert–Mack's reference 40 prints Phys. Lett. 83B, 195 (1979), with no title. The article was not opened.
+- Mack–Petkova 1979, the article. The bibliographic line Ann. Phys. 123, 442 (1979) was seen on the Tomboulis–Yaffe reference list.
+- Mack–Petkova 1980, the article. The journal line Ann. Phys. (N.Y.) 125 (1980) 117 was read in the letter above. The article was not.
 - Borgs–Seiler 1983, the article body. Chatterjee's bibliography repeats the journal line already read on the Springer page.
 - Tomboulis–Yaffe 1985, the article body. The Project Euclid fetch above is not an opening. Kovács–Tomboulis attribute equation (4) to this paper; that attribution is not the 1985 text.
 - Bałaban's gauge papers, including the endpoint. Chatterjee's bibliography and his attribution were read. The papers were not. The locators in `YM-R110-twisted-uv-reading.md` were not re-opened.
 - Magnen–Rivasseau–Sénéor 1993, the article. Chatterjee's bibliography line and his description were read. The article was not.
 - Cao–Nissim–Sheffield for $SU(N)$. Theorem 1.1 of arXiv:2505.16585 is opened above and is stated for $U(N)$.
 - The bodies of arXiv:2006.04987 and arXiv:2201.03487, past the point where the HTML renderer stopped.
-- Guth. Two bibliographic lines were read and they do not match: Chatterjee [53] prints Phys. Rev. D 21 (1980), 2291–2307; Borgs–Seiler's reference 23 prints Phys. Rev. D 23, 347 (1981). Neither article was opened.
+- Guth. Four bibliographic lines were read. Chatterjee [53] prints Phys. Rev. D 21 (1980), 2291–2307, with the nonconfining-phase title. Göpfert–Mack's item 26 prints Guth, Phys. Rev. D 21, 2291 (1980), with no title. Göpfert–Mack's item 16 prints Ukawa, Windey and Guth, Phys. Rev. D 21, 1013 (1980), with no title. Borgs–Seiler's reference 23 prints Phys. Rev. D 23, 347 (1981). No article was opened.
 - Fröhlich–Spencer, the article. Chatterjee's reference [44] was read. The article was not.
-- Göpfert–Mack, the article. Chatterjee's reference [47] was read. The article was not.
+- Göpfert–Mack, the article body. The Springer abstract is opened above. The body was not.
 - Brydges–Fröhlich–Seiler, the articles. Bibliographic lines for parts I–III were read in Chatterjee. The articles were not.
 - Further papers of Forsström, Lenells and Viklund, beyond arXiv:2001.07453.
 - Yaffe, Phys. Rev. D 21, 1574 (1980). Seen as Tomboulis–Yaffe's reference 12 and as Kovács–Tomboulis's reference [7]. The article was not opened.
