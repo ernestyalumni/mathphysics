@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R118g.md](..
 
 ## Result
 
-Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. Item 6 is the transverse transfer representation. Item 7 is the cost conditions. Item 8 is the check of the inputs (B), (F), and (W). Item 9 is the induction on the grid and its arithmetic. Item 10 is Theorem 3, Corollary 4, and the threshold $\frac1{45}$. This is not yet a verdict.
+Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. Item 6 is the transverse transfer representation. Item 7 is the cost conditions. Item 8 is the check of the inputs (B), (F), and (W). Item 9 is the induction on the grid and its arithmetic. Item 10 is Theorem 3, Corollary 4, and the threshold $\frac1{45}$. Item 11 is Proposition 5. This is not yet a verdict.
 
 Lemma 1, as copied from the Result of YM-R118, says: let $j\in\{3,4\}$ and let $x$ be a box with $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every integer $i\ge1$,
 $$
@@ -22,6 +22,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 8. **The inputs (B), (F), and (W), as used.** (B) is inequality (1) of Theorem 1 of YM-R107b. At $\kappa\le\frac1{200}$ it gives $\rho\le\frac1{300}$. (F) is the abstract statement of that note at $m=1$ with $v$ equal to the actual $-\log\rho$. The one-step loss is at most $\frac{1929}{950}\kappa$, which is below $\frac{68}{25}\kappa$, and $e^{(68/25)/200}<1.0137<\frac{102}{100}$. (W) is used at $m=0$. There $X<1$ follows from $\rho\le\frac1{300}$ and $\kappa\le\frac1{200}$, without the value $3.57$, and $4\big(1+e^{1/19}\big)e^{1/19}<9$. The Hölder step is not re-proved.
 9. **The grid induction and its arithmetic, conditional on the seed.** Assume (C1), (C2), (C3), display (2), the comparison of $\delta$ with $\rho$ for $\rho\le\frac1{100}$, and Lemma 1 with $\delta\ge0$ at the starting box. Then steps (i), (ii), and (iii) of the proof of Theorem 2 close for two old widths, for one old width and one new width, and for two new widths. Each application of Lemma 1 has $\delta$ at the doubled box from the previous step. The arithmetic gives $\rho<19.5\,R_k^4\le27\,R_k^4=R_{k+1}$. The sign $\delta\ge0$ is input (A), not a consequence of the previous step.
 10. **Theorem 3, Corollary 4, and the threshold $\frac1{45}$, conditional on the seed.** Assume Theorem 2, (C1), (W) at $m=0$, and (A). Then (a) is $2\rho/(1+\rho)\le2\rho\le2R_k$. For (b) and (c), both $n_k\epsilon(L)\ge-\log\rho-\kappa$ and the Wilson exponent reduce to $\log100/128\ge\frac1{28}$, which is $e^{32/7}<100$, together with $\log3>\frac1{200}$. Part (d) uses $L\in I_k$ and the symmetry of the periodic cube. That symmetry moves loops; it does not create a second seed. For fixed $T$ the factor $9^{T/L}$ tends to $1$, which is the limsup in Corollary 4. Compactness of the limit points was not re-proved. The statement `short_seed_after_five` was read and not reworked. Its five ceilings hold, and $32=2^5$. With (P), one bound of $\frac1{45}$ on the box $(t,2t,2t,2t)$ is a bound on every axis, so the conclusions that assume $\frac1{80}$ at scale $t$ apply at scale $32t$, with tension $1/(28\cdot(32t)^2)$, once the two trace estimates of that statement are granted. The factor $44$ and the estimate with $\frac58$ were not re-proved.
+11. **Proposition 5, conditional on the seed.** Assume Theorem 2, (C4), Lemma 1 with $\delta\ge0$ at the starting box, (S$^v$), and the symmetry of $F$ and of $F^v$ in the two transverse sides. The three cases close. Inside $I_k^2$ the constant is $2.01$. One side above $2w_k$ produces $2.02$. Both sides above $2w_k$ produce $2.04$, which is the constant in the statement. The comparison $c(w)\le Q$ drops $-2\delta(w,2w)$ and needs $\delta\ge0$ there. That sign is (A). The printed line does not name it. The bound $0.51\,R_k/w_k^2$ on $\delta/a^2$ is the same arithmetic. The existence of the limit was not checked.
 
 ## Labels
 
@@ -43,7 +44,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 | Steps (i), (ii), and (iii) of Theorem 2, and the arithmetic $D=2.0502\,x^2$ through $\rho<19.5\,r^4\le27\,r^4$ | **conjectured**: a paper check in Section 6; the decimal comparisons are **reproduced** |
 | Theorem 3 (a) through (d), the comparison $-\log\rho\ge\log3+(\log100)\,x_1x_2/(128t^2)$ in Theorem 2, and the limsup in Corollary 4 | **conjectured**: a paper check in Section 7; $e^{32/7}<100$ and $200<2\cdot199$ are **reproduced** |
 | The five ceilings in `short_seed_after_five`, and $32=2^5$ | **reproduced** by `theorem3_arith.rs`. The recurrence, the factor $44$, and the estimate with $\frac58$ were not re-proved. The substitution of $32t$ is **conjectured**, conditional on (P) and on those two estimates |
-| Proposition 5 | read through the statement of (C4); the three cases are not checked |
+| Proposition 5, with constant $2.04$, in the three cases $a,b\le2w_k$, one side above $2w_k$, and both sides above $2w_k$ | **conjectured**: a paper check in Section 8; the comparisons $180000/89999\le2.01$, $(29/50)(1929/950)^2\le12/5$, and $2.01+0.021\le2.04$ are **reproduced**. The sign in $c(w)\le Q$ is (A). Existence of $\lim\delta/a^2$ was not checked |
 | The seed; a mass gap; uniqueness of the Gibbs state | not addressed (open) |
 
 ## 1. The attempt, before the proof was read
@@ -537,6 +538,70 @@ The Lean hypothesis bounds every axis. The seed in YM-R118 is one cost, $\kappa(
 
 The program also checks the coefficient identities behind $n_k^2=64\cdot4^kt^2$, behind $4^k/(2n_k^2)=1/(128t^2)$, behind $4^k/n_k=L/(128t^2)$, and behind the index gap $k+2$. It does not loop over $k$. The transcript ends with `ALL CHECKS PASSED`.
 
+## 8. Proposition 5
+
+Conditional on the seed. This section assumes Theorem 2, condition (C4) as derived in Section 4, Lemma 1 with $\delta\ge0$ at the box where it is applied, estimate (S$^v$), nonnegativity of $p_j$ and of $p_j^v$, the exchange identity for a cost, and the invariance of $F$ and of $F^v$ under the exchange of sides $3$ and $4$. Write $w=w_k$, $r=R_k$, and suppress the plane $(n_k,2n_k)$. Section 6 gives $r\le\frac1{300}$. The three cases are both transverse sides at most $2w$, one side above $2w$, and both sides above $2w$.
+
+### 8.1. Both sides at most $2w$
+
+For $0\le\rho\le r<1$, $\delta=2\operatorname{artanh}\rho\le2\operatorname{artanh} r$. The integral $\operatorname{artanh} r=\int_0^r dt/(1-t^2)$ is at most $r/(1-r^2)$, because $1-t^2\ge1-r^2$ on the interval. The quotient $2/(1-r^2)$ increases with $r$. At $r=\frac1{300}$ it equals $180000/89999$, and $180000/89999\le201/100$. Thus $d:=2\operatorname{artanh} r\le2.01\,r$ for every $r\le\frac1{300}$. On $I_k^2$ one has $\delta\le d\le2.01\,r$. Both factors $\max\{1,a/(2w)\}$ and $\max\{1,b/(2w)\}$ equal $1$, and $2.01\le2.04$. This is the case $a,b\le2w$.
+
+### 8.2. One side above $2w$
+
+Let $a\in I_k$ and $b=2^iw$ with $i\ge2$. Apply Lemma 1 to $x=(a,w)$ in the fourth direction. Condition (C4) gives $p_4(x)\le r^2$. The doubled box is $(a,2w)$, which lies in $I_k^2$, so Theorem 2 gives $\delta(a,2w)\le d$. The input of the lemma is therefore at most $Q\le r^2+d$. For $r\le\frac1{300}$,
+$$
+r^2+\tfrac{201}{100}r\le\tfrac{151}{75}r<\tfrac{101}{50}r=2.02\,r,
+$$
+and $2.02\,r<\frac1{19}<\frac19$. The sign $\delta(a,w)\ge0$ is (A). Lemma 1, after $i$ doublings, contributes the factor $2^{i-1}=b/(2w)$, and
+$$
+\delta(a,b)\le\frac b{2w}\Big(d+\tfrac3{10}Q^2\Big).
+$$
+The quadratic term satisfies $\frac3{10}(2.02\,r)^2\le r/100$, so $d+\frac3{10}Q^2\le2.02\,r\le2.04\,r$. The factor of $a$ is $1$. The case $a>2w\ge b$ is the same after exchanging sides $3$ and $4$.
+
+### 8.3. Both sides above $2w$
+
+Put $Q:=p_3(w,2w)+\delta(2w,2w)$. The same bound gives $Q\le r^2+d<2.02\,r<\frac1{19}$. Let $c(a)=p_3^v(a,2a)$ and $c_j=c(2^jw)$.
+
+Identity (1) at the box $(w,2w)$ reads $c(w)=\delta(2w,2w)-2\delta(w,2w)+p_3(w,2w)$. The term $-2\delta(w,2w)$ is at most zero only if $\delta(w,2w)\ge0$. That sign is (A), on a box already covered by Theorem 2. The printed sentence "By (1), $c(w)\le Q$" does not name it. With the sign, $c(w)\le Q$.
+
+Suppose $c(a)\le\frac1{19}$. Symmetry on the square $(2a,2a)$ and (S$^v$) give $p_4^v(2a,2a)\le\frac{29}{50}c(a)^2$. The exchange identity, with the nonnegative cost dropped, gives $p_3^v(a,4a)\le2c(a)+\frac{29}{50}c(a)^2$. At $c(a)=\frac1{19}$ this quantity is strictly below $\frac19$. A second use of (S$^v$) gives
+$$
+c(2a)\le\frac{29}{50}\Big(2c(a)+\frac{29}{50}c(a)^2\Big)^2\le\frac{12}5c(a)^2.
+$$
+The second comparison is worst at $c(a)=\frac1{19}$, where it is $\frac{29}{50}(1929/950)^2\le\frac{12}5$. Also $\frac{12}5\cdot\frac1{19}<1$. Starting from $c_0\le Q<\frac1{19}$, one obtains $c_{j+1}\le\frac{12}5 c_j^2$ at every $j$. The coarser bound $c_j\le Q\big(\frac{12}5 Q\big)^j$ follows, because $\frac{12}5 Q\le1$ turns the square into a higher power of a number at most one. In particular $c_j\le Q$ and $c_1\le\frac{12}5 Q^2$.
+
+Let $s(a)=p_3^v(a,a)$. For $j\ge1$, the box $(2^jw,2^jw)$ is one doubling of side $3$ from a box whose cost is $c_{j-1}\le Q<\frac19$, so $s(2^jw)\le\frac{29}{50}c_{j-1}^2$. Identity (1), with the untwisted cost dropped, applied once in each transverse direction, gives $\delta(2a,2a)\le4\delta(a,a)+2s(a)+c(a)$. Divide by the square of the side and start from $\delta(2w,2w)\le d$. For $a=2^iw$ with $i\ge1$,
+$$
+\delta(a,a)\le\frac{a^2}{4w^2}\Big(d+\sum_{m\ge0}4^{-m-1}\big(2s(2^{m+1}w)+c_{m+1}\big)\Big).
+$$
+The general term is at most $\frac{89}{25}c_m^2\cdot4^{-m-1}$, and $c_m\le Q\big(\frac{12}5 Q\big)^m$, so the series is at most
+$$
+\frac{89}{100}Q^2\sum_{m\ge0}\Big(\frac{(\frac{12}5 Q)^2}4\Big)^m.
+$$
+The ratio increases with $Q$. At the larger value $Q=\frac1{19}$ the sum of the series is $9025/8989$, and $\frac{89}{100}\cdot9025/8989<\frac9{10}$. The tail is therefore strictly below $0.9\,Q^2$ for the smaller $Q$ of this proof. Hence $\delta(a,a)\le(a^2/(4w^2))(d+0.9\,Q^2)$.
+
+For $b=2^ma$ with $m\ge1$ and $a\ge2w$, double the fourth side $m$ times. After the exchange of the transverse sides, the cost that appears is $p_3^v(2^\ell a,a)$. That cost is the result of doubling side $3$, its own side, starting from $s(a)\le\frac{29}{50}Q^2\le\frac19$. A cost at most $\frac19$ does not increase under (S$^v$), because $\frac{29}{50}\cdot\frac19<1$. Each step therefore contributes at most $s(a)$, and
+$$
+\delta(a,b)\le\frac ba\big(\delta(a,a)+s(a)\big).
+$$
+Since $a\ge2w$, one has $a^2/(4w^2)\ge1$. The inequality $\frac{29}{50}\le\frac35$ then absorbs $s(a)$ into the room between $0.9$ and $1.5$:
+$$
+\delta(a,b)\le\frac{ab}{4w^2}\big(d+1.5\,Q^2\big).
+$$
+Finally $Q\le2.02\,r$ gives $Q^2\le4.1\,r^2$, and $4.1\,r\le0.014$ at $r\le\frac1{300}$, so $1.5\,Q^2\le0.021\,r$. Thus $d+1.5\,Q^2\le2.031\,r\le2.04\,r$, and
+$$
+\delta(a,b)\le\frac{ab}{4w^2}\cdot2.04\,r.
+$$
+For $a,b\ge2w$ the product of the two factors $\max\{1,a/(2w)\}$ and $\max\{1,b/(2w)\}$ is exactly $ab/(4w^2)$. The case $a>b$ is the symmetry of $\delta$.
+
+The three cases give the stated bound. In the first case the constant $2.01$ is smaller than $2.04$, and in the second case $2.02$ is smaller than $2.04$.
+
+### 8.4. The sentence after the proof
+
+The same estimate gives $\delta(a,a)/a^2\le2.04\,r/(4w^2)$. The identity $2.04/4=0.51$ makes this $0.51\,r/w^2$. Any limit of $\delta(a,a)/a^2$ along dyadic $a$ is at most $0.51\,R_k/w_k^2$. The note names remark (a) after Lemma 1, and the recurrence of step (ii) applied to the costs of $F$, as the reason the limit exists. Those steps are not written out, and they were not checked.
+
+No step of this argument is true for $SU(2)$ and false for compact $U(1)$. The bound remains conditional on the seed.
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -586,6 +651,15 @@ nice -n 19 build/theorem3_arith
 
 The transcript ends with `ALL CHECKS PASSED`. The strict upper bound for $e^{32/7}$ truncates to $96.68212849$. The integer lines are $200<2\cdot199$, the coefficient identities of Section 7, the five ceilings of `short_seed_after_five`, and $32=2^5$.
 
+- `ledger/evidence/YM-R118g/prop5_arith.rs`, output `ledger/evidence/YM-R118g/prop5_arith.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R118g/prop5_arith.rs -o build/prop5_arith
+nice -n 19 build/prop5_arith
+```
+
+The transcript ends with `ALL CHECKS PASSED`. It checks $180000/89999\le2.01$, $27<300^3$, $r^2+2.01\,r\le(151/75)r<2.02\,r<\frac1{19}$, the one-side room $\frac3{10}(2.02)^2\le\frac1{100}$ at $r=\frac1{300}$, the closure $\frac{29}{50}(1929/950)^2\le\frac{12}5$, the tail factor below $0.9$, $\frac{29}{50}\le\frac35$, $4.1/300\le0.014$, $2.01+0.021\le2.04$, and $2.04/4=0.51$.
+
 - `ledger/evidence/YM-R118g/lemma1_scan.rs`, output `ledger/evidence/YM-R118g/lemma1_scan.txt`.
 
 ```
@@ -599,7 +673,7 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 - Estimate (S) for a genuine spectrum was not re-proved. `doubling_cost_sharp` was not rebuilt. The positive half of Section 1.2 and the check in Section 2 both assume it.
 - The scan does not exhaust the trace class. Integer weights stop at $6$ and $3$, the two-point search is one curve, and only that curve is doubled sixteen times. A violation at the ninth doubling of some other spectrum, with $Q\le\frac19$, is not ruled out.
-- Items 3 through 6 are Sections 3 through 6 of this note. The manuscript proposition cited as C23 was not opened. The decimal logarithms in (C2) and (C3) of YM-R118 were not recomputed; the power-of-two bound replaces them. The coefficient $\frac{17}{25}$ was not re-derived as a sum over later scales. The bound $1+u_0\le e^{\kappa^{(0)}}$ and the Schatten step were not re-derived. Item 7 is Section 7. The recurrence `wide_box_short_recurrence`, the factor $44$, and the terminal estimate with $\frac58$ were not re-proved, and compactness of the limit points was not re-proved. Items 8 through 11 have not been started. The three cases of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked. Sections 3 and 4 of YM-R118 were read.
+- Items 3 through 6 are Sections 3 through 6 of this note. The manuscript proposition cited as C23 was not opened. The decimal logarithms in (C2) and (C3) of YM-R118 were not recomputed; the power-of-two bound replaces them. The coefficient $\frac{17}{25}$ was not re-derived as a sum over later scales. The bound $1+u_0\le e^{\kappa^{(0)}}$ and the Schatten step were not re-derived. Item 7 is Section 7. The recurrence `wide_box_short_recurrence`, the factor $44$, and the terminal estimate with $\frac58$ were not re-proved, and compactness of the limit points was not re-proved. Item 8 is Section 8. The existence of $\lim_{a}\delta(a,a)/a^2$ was not checked. Items 9 through 11 have not been started. The rest of `WideTori.lean` and the three-dimensional $\mathbb Z_2$ tests are unchecked. Sections 3 and 4 of YM-R118 were read.
 - The seed is not decided. There is no verdict yet.
 
 ## Questions for a reviewer
@@ -610,4 +684,4 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 ## Self-review
 
-The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups. For the cost conditions, the replacement of $5$ by $8$ and of $9$ by $16$ was the step most likely to lose the inequality. The resulting exponent comparison still closes, the slack of each inductive step was expanded, and `cost_bounds.rs` checks the comparison for every $k\le40$. The phrase "19 binary orders" was not adopted as a proved margin. For the inputs, the step most likely to be wrong was the identification of $p_2^{(0)}(2n,2n)$ with the doubled vacuum cost $p_1^{(0)}(2n,2n)$. It uses the exchange symmetry stated as (S) in Section 3 of YM-R107b, which is a different statement from the sharp estimate. The one-step loss $\frac{1929}{950}\kappa$ was compared with $\frac{68}{25}\kappa$ before the exponential was used, and the value $3.57$ was not used to obtain $X<1$. For the induction, the step most likely to read a bound before it exists is the pair of two new widths. Its input is the pair $(a,2w)$, which step 6.2 has already bounded, and $2w$ is old. The sign at the starting box was checked separately and is (A). The decimal ceilings $32.81$, $4.81$, $1.21$, and $38.9$ were compared with the unrounded products, and the gap $19.5<27$ was not treated as small. For Theorem 3, the step most likely to be misread is part (d). The symmetry of the cube moves a loop from a plane parallel to $(1,2)$ into the other five coordinate planes; it does not supply a short-side seed in a new direction. The seed for every axis is (P), and it is used in the threshold $\frac1{45}$, whose Lean hypothesis quantifies over all four axes. The comparison $\log100/128\ge\frac1{28}$ was not taken from the printed decimal $0.03597\ldots$; it is $e^{32/7}<100$. The factor $1/3$ inside $R_k$ was dropped only in the direction that enlarges the Wilson bound. The factor $44$ was not re-derived.
+The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups. For the cost conditions, the replacement of $5$ by $8$ and of $9$ by $16$ was the step most likely to lose the inequality. The resulting exponent comparison still closes, the slack of each inductive step was expanded, and `cost_bounds.rs` checks the comparison for every $k\le40$. The phrase "19 binary orders" was not adopted as a proved margin. For the inputs, the step most likely to be wrong was the identification of $p_2^{(0)}(2n,2n)$ with the doubled vacuum cost $p_1^{(0)}(2n,2n)$. It uses the exchange symmetry stated as (S) in Section 3 of YM-R107b, which is a different statement from the sharp estimate. The one-step loss $\frac{1929}{950}\kappa$ was compared with $\frac{68}{25}\kappa$ before the exponential was used, and the value $3.57$ was not used to obtain $X<1$. For the induction, the step most likely to read a bound before it exists is the pair of two new widths. Its input is the pair $(a,2w)$, which step 6.2 has already bounded, and $2w$ is old. The sign at the starting box was checked separately and is (A). The decimal ceilings $32.81$, $4.81$, $1.21$, and $38.9$ were compared with the unrounded products, and the gap $19.5<27$ was not treated as small. For Theorem 3, the step most likely to be misread is part (d). The symmetry of the cube moves a loop from a plane parallel to $(1,2)$ into the other five coordinate planes; it does not supply a short-side seed in a new direction. The seed for every axis is (P), and it is used in the threshold $\frac1{45}$, whose Lean hypothesis quantifies over all four axes. The comparison $\log100/128\ge\frac1{28}$ was not taken from the printed decimal $0.03597\ldots$; it is $e^{32/7}<100$. The factor $1/3$ inside $R_k$ was dropped only in the direction that enlarges the Wilson bound. The factor $44$ was not re-derived. For Proposition 5, the step most likely to lose the inequality is the absorption of the square cost $s(a)$ by $\frac{29}{50}\le\frac35$. The gap is one part in fifty, and the comparison was made before the factor $1.5$ was used. The coarser bound $c_j\le Q(\frac{12}5 Q)^j$ uses $\frac{12}5 Q\le1$ to replace a square by a higher power; it is not the sharp consequence of the recurrence. The sign at $(w,2w)$ was checked separately and is (A). The existence of the limit of $\delta/a^2$ was not promoted from the sentence that names it.
