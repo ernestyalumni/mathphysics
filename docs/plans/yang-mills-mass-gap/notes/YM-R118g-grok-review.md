@@ -421,7 +421,7 @@ The same bound $Q\le1.000025\,x$ gives
 $$
 H\le\Big(\frac{4\cdot20502}{10000}+\frac65\Big(\frac{40001}{40000}\Big)^2\Big)x^2=\frac{75206880006}{8000000000}\,x^2.
 $$
-The coefficient is $9.40086$, and $H\le x/1000$ for every $x\le\frac1{90000}$.
+Hence $H\le x/1000$ for every $x\le\frac1{90000}$.
 
 ### 6.3. A new fourth side, including two new widths
 
