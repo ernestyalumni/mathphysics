@@ -86,10 +86,34 @@ Each row is a page opened while writing `notes/YM-R122-literature-wide-tori.md`.
     The page says the article body is a preview of subscription content. The body was not opened.
     The bibliography on the page names Dobrushin and Shlosman, Stat. Phys. and Dyn. Syst., Birkhäuser 1985, pp. 347–370, and a second article on pp. 371–403. Those bodies were not opened.
 
+13. **Mack and Petkova, Annals of Physics 125 (1980), 117–134.**
+    Address: `http://www-library.desy.de/preparch/desy/postpr/1978/desy78-069.pdf`
+    The file header reads Annals of Physics 125, 117–134 (1980). The byline on the file is G. Mack and V. B. Petkova.
+    Opening sentence: "We derive a sufficient condition for confinement of static quarks by a vortex condensation mechanism."
+    Page 119: "A mass gap is not required, instead the result is stated in terms of dependence on boundary conditions."
+    The same page: "It is applicable for arbitrary compact gauge group \(G\) with nontrivial center".
+    Page 121, as extracted: "A change of vorticity in Ai is a change of boundary conditions".
+    Page 123: "one would get a linearly rising potential \(V(L)\)."
+    Abstract: "For Abelian gauge theories in 3 dimensions the confining Coulomb potential is reproduced as a lower bound."
+    Page 129: "(2.19) has been derived without any approximations or extra assumptions."
+    The displays (1.6), (1.7), and (2.19) are in the file. The extraction mixes glyphs, so those displays are not transcribed.
+
+14. **'t Hooft, Nuclear Physics B 138 (1978), 1–25.**
+    Address: `https://dspace.library.uu.nl/handle/1874/4701`
+    The file opened from that record is the journal text. Its header reads Nuclear Physics B138 (1978) 1–25. The byline is G. 't Hooft. The received line is 6 February 1978.
+    Page 2: "The existence of a non-trivial center \(Z(N)\) of a gauge group \(SU(N)\) is crucial for this description."
+    The same page: "We deduce from this algebra, without considering the details of the dynamics, that the system can only be in one of three or four phases".
+    Page 16: "The first of these relations is Wilson's criterion for quark confinement."
+    Page 23: "In \(3+1\) dimensions we can now replace Wilson's area law by".
+    The same page: "goes to zero much slower than an exp(-area) law".
+    Page 24: "The group \(Z(N)\) is only a subgroup of \(U(1)\)."
+    The same page: "the \(U(1)\) representation that we found first was probably too large."
+    The formula lines (4.4), (4.6), and (6.1) are in the file and were not transcribed. The numerical references cited there were not opened.
+
 ## Searches that did not produce an opened theorem
 
 - `site:arxiv.org Duminil-Copin gauge theory Wilson loop`, and a second query with "lattice gauge" or "Ising gauge". The opened hits were not a gauge-theory area law. Row 11 is percolation and the Ising model, not a gauge theory. No theorem of Duminil-Copin on lattice gauge theory was opened.
-- The bodies of 't Hooft, Nuclear Phys. B 138 (1978), 1–25, and of Mack and Petkova, were not opened. Direct requests for the two INSPIRE records returned no article text. The bibliographic line for 't Hooft is row 1.
+- Direct requests for the two INSPIRE records of the 1978 paper and of Mack and Petkova returned no article text. The texts used above are rows 13 and 14.
 - Osterwalder and Seiler (1978), Göpfert and Mack (1982), and Simon and Yaffe (1982) were not opened.
 - A search for a transfer-matrix bound comparing two finite periodic volumes returned no theorem display other than row 10.
 - Forward citations of arXiv:2006.16229, beyond the papers already in this file, were not opened.
