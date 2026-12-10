@@ -1,10 +1,10 @@
 # YM-R118g. Review of the wide-tori area law
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R118g.md](../tasks/YM-R118g.md). Status: an unreviewed draft. This note reviews [YM-R118](YM-R118-wide-tori-area-law.md) (second version). The present text records only the attempt on Lemma 1, written before the proof of that lemma was read. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R118g.md](../tasks/YM-R118g.md). Status: an unreviewed draft. This note reviews [YM-R118](YM-R118-wide-tori-area-law.md) (second version). Section 1 is the attempt on Lemma 1, written before that proof was read. Section 2 is the check after the proof was read. Everything that assumes the seed is conditional on the seed. The seed is open, and nothing here is a mass gap.
 
 ## Result
 
-The statement below is the attempt. It is not a verdict on YM-R118.
+Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. This is not yet a verdict on Theorems 2 and 3.
 
 Lemma 1, as copied from the Result of YM-R118, says: let $j\in\{3,4\}$ and let $x$ be a box with $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every integer $i\ge1$,
 $$
@@ -15,6 +15,8 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 1. **Without a sign hypothesis, the bound is false for traces.** Take one positive eigenvalue, with multiplicity $1$ in $Z$ and multiplicity $2$ in $Z^v$. Then $Z(s)=1$, $Z^v(s)=2$, $p=0$, $p^v=\log2$, and $\delta(s)=-\log2$ at every side. Here $Q=-\log2$. Since $e<3<2^9$, one has $\frac19<\log2$, so $Q\le\frac19$. The case $i=2$ of the bound is equivalent to $5\le3\log2$, hence to $e^{5/3}\le2$. The partial sum $e>1957/720>2$ makes this false. Both functions are traces of nonnegative finite-rank operators. This pair has $\delta<0$, so it does not meet the global line $\delta>0$. It does show that nonnegativity, the trace property, and $Q\le\frac19$ do not imply the bound.
 2. **With $\delta(s)\ge0$ at the starting side, the bound follows from the sharp doubling estimate.** Let $s$ be the transverse side of $x$, and assume $\delta(s)\ge0$, $Q\le\frac19$, both functions are traces of powers of nonnegative operators, and the estimate (S) of Section 1 of YM-R118 holds for the vortex trace: if $p^v(t)\le\frac19$ then $p^v(2t)\le\frac{29}{50}p^v(t)^2$. Then the displayed bound holds for every $i\ge1$. The constant $\frac3{10}$ is large enough for (S) because $\frac{29}{100}<\frac3{10}$ and the tail after the first doubling fits in the difference. The same constant would leave no room for that tail if $\frac{29}{50}$ were replaced by $\frac35$. Estimate (S) is assumed here; it is not re-proved in this attempt.
 3. **The witnesses of YM-R116 do not refute the bound.** For $Z(s)=1+2\gamma^s$ and $Z^v(s)=1$, one has $p^v=0$ and $Q=2\log(1+2\gamma^s)$. At $\gamma=\frac12$ and $s=6$, $(33/32)^{18}\le1957/720<e$, so $Q\le\frac19$, and the bound holds at every $i\ge1$. The weights $(200,2)$ and $(200,0)$ on the eigenvalues $1$ and $100$ give $Q=\log800>1>\frac19$, so that pair is outside the hypothesis.
+4. **The written proof is correct once $\delta(x)\ge0$ is assumed.** Let $p_j(x)\ge0$, $p_j^v(x)\ge0$, $\delta(x)\ge0$, $Q\le\frac19$, and let the vortex cost obey (S$^v$): a vortex cost at most $\frac19$ doubles to at most $\frac{29}{50}$ times its square. Then the bound of Lemma 1 holds for every $i\ge1$. The bookkeeping constant is exact: $\frac{15}{29}\cdot\frac{29}{50}=\frac{3}{10}$. The displayed lemma, and the Result sentence that the proof uses only the trace property, do not state $\delta(x)\ge0$. The proof uses it in its first sentence. For the Wilson theory that sign is input (A), $Z^v<Z$ on every box, and it has to be in hand at the box where Lemma 1 is applied.
+5. **Inside $Q\le\frac19$, the ordered scan finds no violation.** On $126839$ ordered samples (vortex weight at most the untwisted weight on each listed eigenvalue, or, for the rank-one and two-point families, $Z^v\le Z$ as values), no sample with $Q\le\frac19$ breaks the bound, through eight doublings, and through sixteen for the two-point family. The largest ratio of the two sides on $0.05\le Q\le\frac19$ is $0.99791638$, at the two-point sample with $Q=0.111$. The printed maximum $1$ for all $Q\le\frac19$ is the program's convention when both sides are below the tolerance; it sits at $Q=0$. The smallest $Q$ at which this scan finds a violation is $0.1674$, on a two-level vortex trace against a rank-one untwisted trace, first at the third doubling. The largest clean $Q$ in the scan is $27.55$. That number is not a threshold: easy spectra remain inside the bound at large $Q$. No integer-multiplicity sample in the scan breaks (S) at a cost of at least $10^{-4}$. A coefficient $\frac1{100}$, which is not a multiplicity, does break (S) at a cost below $\frac19$.
 
 ## Labels
 
@@ -24,8 +26,12 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 | The bound under $\delta(s)\ge0$ and estimate (S) | **conjectured**: a paper proof; the budget comparisons are **reproduced** |
 | The witness $Z=1+2\gamma^s$, $Z^v=1$ at $\gamma=\frac12$, $s=6$ meets $Q\le\frac19$ and the bound | **conjectured**: a paper proof; the integer comparisons are **reproduced** |
 | The weight pair $(200,2)$ against $(200,0)$ has $Q=\log800>\frac19$ | **conjectured**: a paper proof; $800>3$ is **reproduced** |
-| Estimate (S) itself | not re-proved in this attempt |
-| Theorems 2 and 3, Corollary 4, Proposition 5, and the induction on the grid | not yet reviewed |
+| The proof of Lemma 1, given $\delta(x)\ge0$, $p_j\ge0$, $p_j^v\ge0$, and (S$^v$) | **conjectured**: a paper check of the written argument; the identities $\frac{15}{29}\cdot\frac{29}{50}=\frac3{10}$, $\frac{841}{202500}<\frac1{15}$, and $\frac{29}{4050}<\frac19$ are **reproduced** |
+| No ordered sample in the scan with $Q\le\frac19$ violates the bound | **reproduced** by `lemma1_scan.rs` (floating-point log-sums; eight doublings, sixteen for the two-point family) |
+| The two-point family first violates the bound at $Q=0.1674$, at the third doubling | **reproduced** on that grid (steps $0.001$, and steps $0.00002$ on $[0.166,0.172]$) |
+| A weight $\frac1{100}$ on the eigenvalue $\frac12$ breaks (S) while the cost is below $\frac19$ | **conjectured**: a paper comparison; the integers $56360750500000>422493210629$ and $301\cdot9<40100$ are **reproduced**. This weight is outside `Spectrum` |
+| `doubling_cost_sharp` for a genuine spectrum | not re-proved here; the statement was read in `formal/YMFormal/ShortSide.lean` |
+| Theorems 2 and 3, Corollary 4, Proposition 5, and the induction on the grid | read in part, not checked |
 | The seed; a mass gap; uniqueness of the Gibbs state | not addressed (open) |
 
 ## 1. The attempt, before the proof was read
@@ -148,6 +154,66 @@ Q=\log\frac{Z(1)^2}{Z(2)}+\log\frac{Z(2)}{Z^v(2)}=\log\frac{Z(1)^2}{Z^v(2)}=\log
 $$
 Since $e<3<800$, one has $\log800>1>\frac19$. The hypothesis of Lemma 1 fails. YM-R116 uses this pair only to show that $\Delta$ can be positive. That sign is the direction an upper bound on $\delta$ must absorb, and it is absorbed in Section 1.2 only after $Q\le\frac19$ has forced $p^v(s)\le\frac19$.
 
+## 2. The proof of Lemma 1, line by line
+
+Section 2 of YM-R118 was read after Section 1 of this note had been written. The identity (1) there is the doubling identity of Section 1.1 here. The proof is the paragraph that begins "By (1) at $y=x$ and $\delta(x)\ge0$".
+
+The first sentence rearranges (1) to $p_j^v(x)=Q-2\delta(x)$. The inequality $p_j^v(x)\le Q$ is exactly the hypothesis $\delta(x)\ge0$. Nothing earlier in the displayed lemma supplies it. Two independent traces can have $\delta(x)<0$ and $Q\le\frac19$ at once: that is the multiplicity pair of Section 1.1, and the scan records it with $Q=-0.693147$ and a positive excess $3.698943$ at the fourth doubling. The $i=2$ failure proved in Section 1.1 is the comparison $e^{5/3}\le2$; the scan reports the doubling of largest excess, which is not $i=2$.
+
+Set $a_m=p_j^v(D_j^m x)$ and $d_m=\delta(D_j^m x)$ for $m\ge1$. Estimate (S$^v$) at the box $x$, using $0\le p_j^v(x)\le Q\le\frac19$, gives $a_1\le\frac{29}{50}(p_j^v(x))^2\le\frac{29}{50}Q^2\le\frac{29}{4050}$. The last step is $\frac{29}{50}\cdot\frac1{81}=\frac{29}{4050}$, and $50\cdot81=4050$. If $0\le a_m\le\frac{29}{4050}$, then $a_m\le\frac19$, so (S$^v$) applies again and
+$$
+a_{m+1}\le\frac{29}{50}a_m^2\le\frac{29}{50}\cdot\frac{29}{4050}\,a_m=\frac{841}{202500}\,a_m.
+$$
+Since $841\cdot15=12615<202500$, the coefficient is strictly less than $\frac1{15}$, and the proof's $\le\frac1{15}a_m$ is valid. Nonnegativity of $a_m$ is the trace property of $Z^v$. Starting from $a_1$, every later $a_m$ stays at most $\frac{29}{4050}$.
+
+Identity (1) at $D_j^m x$, together with $p_j\ge0$, is $d_{m+1}\le2d_m+a_m$. The dropped term is the untwisted cost, so this step is the trace property of $Z$, not of $Z^v$. Define $\Phi_m=d_m+\frac{15}{29}a_m$. Then
+$$
+\Phi_{m+1}\le2d_m+a_m+\frac{15}{29}\cdot\frac1{15}a_m=2d_m+\frac{30}{29}a_m=2\Phi_m,
+$$
+because $\frac{15}{29}\cdot\frac1{15}=\frac1{29}$ and $1+\frac1{29}=\frac{30}{29}=2\cdot\frac{15}{29}$. Hence $\Phi_i\le2^{i-1}\Phi_1$. The vortex cost $a_i$ is nonnegative, so $d_i\le\Phi_i$. The first potential is at most $\delta(D_jx)+\frac{15}{29}a_1$, and $\frac{15}{29}\cdot\frac{29}{50}=\frac{15}{50}=\frac{3}{10}$, which the program checks as $15\cdot10=50\cdot3$. The proof stops at the unreduced product $\frac{15}{29}\cdot\frac{29}{50}Q^2$. The lemma states the reduced constant $\frac{3}{10}$. The two are equal. One sentence of the proof is missing, and the inequality is the one claimed.
+
+The same arithmetic shows why $\frac{3}{10}$ is tight for this bookkeeping. The first doubling spends $\frac{29}{100}Q^2$, and the allowance is $\frac{30}{100}Q^2$. Replacing $\frac{29}{50}$ by $\frac{3}{5}$ would spend the whole allowance on $a_1$ and leave nothing for $a_m$ with $m\ge2$. The looser budget of Section 1.2, $\frac{116}{399}<\frac{3}{10}$, is a different proof of the same bound; it is not the proof in YM-R118.
+
+### 2.1. What the Lean statement assumes
+
+`YMR118.transverse_growth` in `ledger/evidence/YM-R118/WideTori.lean` takes `Tr g` (nonnegative cost of $g$, and the sharp estimate), a nonnegative cost of $f$ at every length, and $g\le f$ at every length. The conclusion is
+$$
+(f-g)(2^{i+1}\ell)\le 2^i\Big((f-g)(2\ell)+\tfrac3{10}Q^2\Big)
+$$
+for every natural number $i$, including zero. The note's index $i$ is this index plus one: the note's first doubling is the Lean statement at $i=0$, and the factors $2^{i-1}$ and $2^i$ agree. The proof of the Lean theorem uses $g\le f$ only at the starting length. The hypothesis is quantified over every length. For the Wilson theory the stronger form is input (A), if that input has already been established on the boxes in the induction. `Hyp.le` is passed into `grow3` and `grow4` at every transverse length.
+
+`doubling_cost_sharp` in `formal/YMFormal/ShortSide.lean` is the estimate (S) for a `Spectrum`: a summable sequence $\lambda_0\ge\lambda_1\ge\cdots\ge0$ with $\lambda_0>0$, each term contributing once to $Z(n)=\sum_j\lambda_j^n$ (`formal/YMFormal/Purity.lean`). Multiplicity is repetition of an equal eigenvalue. A coefficient that is not a positive integer is outside that statement. The statement and the opening of its proof were read; the proof was not finished, and it was not rebuilt.
+
+### 2.2. Remark (b), remark (c), and the constant $\frac{29}{50}$
+
+Remark (b) is right when $\delta(x)\ge0$. If the leading vortex eigenvalue $\lambda$ has multiplicity $m\ge2$ and every eigenvalue is at most $\lambda$, then $Z^v(2s)\le\lambda^s Z^v(s)$, so
+$$
+p_j^v(x)=\log\frac{Z^v(s)^2}{Z^v(2s)}\ge\log\frac{Z^v(s)}{\lambda^s}\ge\log m\ge\log2.
+$$
+Identity (1) gives $Q=p_j^v(x)+2\delta(x)\ge p_j^v(x)\ge\log2>\frac19$. A degenerate leading vortex eigenvalue cannot enter the hypothesis. The multiplicity pair of Section 1.1 has $p^v=\log2$ and $\delta<0$, so $Q$ is negative and the remark does not apply to it.
+
+Remark (c) says that the constant $\frac{3}{10}$ survives up to about $Q=0.1674$ and fails at $Q=0.17$ for a spectrum with two levels. On the family used here the onset agrees with $0.1674$, and the failure at $0.17$ is real and later than the onset. The family is a vortex trace with eigenvalues $1$ and $\gamma$, each of multiplicity one, against the rank-one untwisted trace of eigenvalue $1+\gamma$. Then $Z^v(1)=Z(1)$, so $\delta(1)=0$ and $Q$ equals the vortex cost at side $1$. The ratio $\gamma$ is chosen so that this cost equals a prescribed $p$. The scan follows that family from $p=0.101$ to $p=0.220$ in steps of $0.001$, and from $0.166$ to $0.172$ in steps of $0.00002$, through sixteen doublings. The first positive excess is at $p=0.1674$ ($\gamma=0.091883$), at the third doubling; the largest excess on that sample is at the sixteenth. The preceding grid point $0.16738$ has no positive excess. At this onset the next cost is still below $\frac{3}{5}p^2$: the table gives $0.016743<0.016814$ at $p=0.1674$, and $0.017318<0.017340$ at $p=0.17$. The single comparison of the next cost with $\frac{3}{5}Q^2$ is not what fails. The third doubling is.
+
+The same table tests (S) on this density. At $p=\frac19$ the next cost is $0.006929$ and $\frac{29}{50}p^2=0.007160$, so (S) holds. At $p=0.15$ the next cost is $0.013182$ and $\frac{29}{50}p^2=0.013050$, so the constant $\frac{29}{50}$ is already too small. That cost is outside the hypothesis of (S). It is not a counterexample to `doubling_cost_sharp`.
+
+A coefficient that is not a multiplicity does break (S) inside the hypothesis. Take $Z(s)=1+\frac1{100}\cdot(\frac12)^s$. Then
+$$
+p(1)=\log\frac{40401}{40100},\qquad p(2)=\log\frac{160801}{160100}.
+$$
+The numerator gap at the first logarithm is $\frac{301}{40100}$, and $301\cdot9=2709<40100$, so $p(1)<\frac{301}{40100}<\frac19$. The second logarithm is $\log(1+v)$ with $v=\frac{701}{160100}$, hence greater than $\frac{701}{160801}$. And $\frac{29}{50}p(1)^2$ is smaller than $\frac{29}{50}(\frac{301}{40100})^2$. The cross-multiplication
+$$
+701\cdot50\cdot40100^2=56360750500000>422493210629=160801\cdot29\cdot301^2
+$$
+is the comparison of those two fractions. Thus $p(2)>\frac{29}{50}p(1)^2$ while $p(1)<\frac19$. The scan's $1808$ sharp failures, the largest with ratio $40.490280$, are samples with a real weight. The integer-multiplicity count is $0$, on the samples whose labels are `integer-two`, `integer-three`, `rank-one`, and `two-point`, and only when the vortex cost is at least $10^{-4}$. A smaller integer cost is not certified by that count.
+
+### 2.3. The ordered scan
+
+A sample is ordered when each vortex weight is at most the corresponding untwisted weight, or, for the two families that put the two traces on different eigenvalues, when $Z^v(s)\le Z(s)$ at every side tested. The families are: two and three eigenvalues with integer weights up to $6$ and $3$; forty rank-one pairs; a coarse real-weight grid; a dense real-weight grid (eigenvalue ratio $0.05,0.095,\ldots$, weights in twentieths); and the two-point family of Section 2.2. Integer families are doubled eight times from sides $1$, $2$, and $4$. The program counts $126839$ ordered samples. None with $Q\le\frac19$ has left side larger than the right side by more than $10^{-8}$.
+
+The largest ratio on $Q\le\frac19$ is printed as $1.00000000$ at $Q=0$. The program sets the ratio to $1$ when the right side is at most $10^{-15}$ and the left side is within the tolerance. The largest ratio on the window $0.05\le Q\le\frac19$ is $0.99791638$, at the two-point sample with $Q=0.111$, where the excess is negative. That is the closest the scan comes to the bound while both sides are large enough to divide.
+
+The smallest $Q$ with a positive excess is $0.1674$, the two-point sample above. The largest $Q$ with no positive excess is $27.54938963$. Samples with a large gap pass the bound at a large $Q$, so this last number does not say how far the hypothesis can be relaxed. The informative threshold in this scan is the smallest violating $Q$.
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -161,16 +227,28 @@ nice -n 19 build/lemma1_attempt
 
 The transcript ends with `ALL CHECKS PASSED`. It records $1957/720>2$, $3<2^9$, the two integers in the comparison of $(33/32)^{18}$ with $1957/720$, the identity $2049^2=2^{22}+2^{12}+1$, the comparison $800>3$, and the budget comparisons $841\cdot200<202500$ and $116\cdot10<399\cdot3$. The inequality $e<3$ is the series argument in Section 1.1, not a line of the program.
 
+- `ledger/evidence/YM-R118g/lemma1_scan.rs`, output `ledger/evidence/YM-R118g/lemma1_scan.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R118g/lemma1_scan.rs -o build/lemma1_scan
+nice -n 19 build/lemma1_scan
+```
+
+The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unordered pair, the seven rows of the two-point table, the counts $126839$ and $1808$ and $0$, the ratio $40.490280$, the window sample at $Q=0.111$, the first two-point violation at $Q=0.1674$, and the clean value $27.54938963$. The integer line $56360750500000>422493210629$ is the weight-$\frac1{100}$ comparison.
+
 ## Not done, not checked
 
-- The proof of Lemma 1 in Section 2 of YM-R118 has not been read.
-- Estimate (S) has not been re-proved. The positive half of the attempt is conditional on it.
-- No search has yet been made through pairs with $Q$ on both sides of $\frac19$. The largest ratio of the two sides of the bound, and the largest $Q$ with no violation, are not yet reported.
-- Items 3 through 11 of the packet have not been started. In particular the transfer representation, the cost conditions, the inputs (B), (F), and (W), the induction on the grid, Theorem 3, Corollary 4, Proposition 5, `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked.
-- The seed is not decided.
+- Estimate (S) for a genuine spectrum was not re-proved. `doubling_cost_sharp` was not rebuilt. The positive half of Section 1.2 and the check in Section 2 both assume it.
+- The scan does not exhaust the trace class. Integer weights stop at $6$ and $3$, the two-point search is one curve, and only that curve is doubled sixteen times. A violation at the ninth doubling of some other spectrum, with $Q\le\frac19$, is not ruled out.
+- Items 3 through 11 of the packet have not been started. The transfer representation of $Z^v$ was read as stated in Section 1 of YM-R118 and was not derived from the action. Sections 3 and 4 of YM-R118, and the first lines of the proof of Proposition 5, were read and not checked. The cost conditions, the inputs (B), (F), and (W), the induction, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked.
+- The seed is not decided. There is no verdict yet.
 
 ## Questions for a reviewer
 
-- The global line $\delta>0$ in the Result of YM-R118 is not repeated inside the sentence of Lemma 1. Should a reader treat it as a hypothesis of the lemma?
-- The sentence that the proof uses only the trace property: does the written proof use $\delta>0$, or $Z^v\le Z$, at the starting side?
-- Estimate (S) is used here as an assumption. Is the constant $\frac{29}{50}$ proved for every nonnegative trace-class operator, or only inside a smaller class?
+- The repair in Section 2 is to put $\delta(x)\ge0$ into the displayed lemma and into the Result sentence that now says the proof uses only the trace property, and to write the reduction $\frac{15}{29}\cdot\frac{29}{50}=\frac{3}{10}$ at the end of the proof. Is that the right repair, or does some later step produce the sign without (A)?
+- `transverse_growth` assumes $g\le f$ at every length and uses it only at the starting length. Should the formal hypothesis be weakened to the starting length before the grid induction is compiled?
+- The scan's first failure at $Q=0.1674$ matches remark (c) to the printed digit and occurs at the third doubling, while the next cost is still below $\frac35 Q^2$. Is the review's $0.1674$ the same two-level family?
+
+## Self-review
+
+The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed.

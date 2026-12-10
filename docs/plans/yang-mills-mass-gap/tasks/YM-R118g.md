@@ -32,4 +32,4 @@ A proof or a disproof of the seed. A Lean build. Editing `notes/YM-R118-wide-tor
 
 ## State
 
-2026-12-10. The attempt on Lemma 1 is in `notes/YM-R118g-grok-review.md`, Section 1, written before the proof was read. The Result of YM-R118 was read through the Labels table, and Section 1 of that note was read with it. Sections 2 through 8 of that note have not been read. The integer transcript is `ledger/evidence/YM-R118g/lemma1_attempt.txt`.
+2026-12-10. Section 1 of `notes/YM-R118g-grok-review.md` is the attempt, written before the proof. Section 2 checks the proof of Lemma 1. The bound holds if $\delta(x)\ge0$, both costs are nonnegative, and (S$^v$) holds; the displayed lemma omits the sign. The scan transcript is `ledger/evidence/YM-R118g/lemma1_scan.txt`: no ordered sample with $Q\le\frac19$ violates the bound, and the first violation found is at $Q=0.1674$. Items 3 through 11 are not started. Sections 3 and 4 of YM-R118 were read and not checked.

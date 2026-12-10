@@ -1,0 +1,35 @@
+ok: (15/29)*(29/50) = 3/10
+ok: 841/202500 < 1/15
+ok: 29/4050 < 1/9
+ok: (29/50)/81 = 29/4050
+ok: fractional weight 1/100 breaks (29/50) by the integer comparison
+fractional comparison: 56360750500000 > 422493210629
+unordered multiplicity (1, 2): Q=-0.693147 ratio=1.000000 excess=3.698943 at i=4
+ok: unordered pair violates the upper bound
+ok: unordered pair has Q < 1/9
+two-point next cost against (29/50) p^2 and (3/5) p^2
+p=0.1111 next=0.006929 (29/50)p^2=0.007160 (3/5)p^2=0.007407 next/p^2=0.5613
+p=0.1500 next=0.013182 (29/50)p^2=0.013050 (3/5)p^2=0.013500 next/p^2=0.5859
+p=0.1600 next=0.015167 (29/50)p^2=0.014848 (3/5)p^2=0.015360 next/p^2=0.5925
+p=0.1674 next=0.016743 (29/50)p^2=0.016253 (3/5)p^2=0.016814 next/p^2=0.5975
+p=0.1700 next=0.017318 (29/50)p^2=0.016762 (3/5)p^2=0.017340 next/p^2=0.5992
+p=0.1800 next=0.019639 (29/50)p^2=0.018792 (3/5)p^2=0.019440 next/p^2=0.6061
+p=0.2000 next=0.024815 (29/50)p^2=0.023200 (3/5)p^2=0.024000 next/p^2=0.6204
+ordered samples: 126839
+sharp failures among them: 1808
+sharp failures with integer multiplicities: 0
+largest sharp ratio pv_next/pv^2 on those failures: 40.490280
+two-point realizations checked: 421
+smallest Q with a two-point violation: gamma=0.091883 Q=0.167400 ratio=1.00000099 excess=5.698554e-3 first_i=3 i_at=16
+window sample: two-point Q=0.11100000 ratio=0.99791638 excess=-4.77966852e-4 first_i=0 i_at=2
+violations with Q <= 1/9: 0
+max ratio of the two sides for Q <= 1/9: 1.00000000
+max ratio for Q in [0.05, 1/9]: 0.99791638
+sample of that ratio nearest 1, at Q=0.00000000, ratio=1.00000000
+smallest Q with a violation: 0.16740000
+that sample: two-point Q=0.16740000 ratio=1.00000099 excess=0.00569855 first_i=3 i_at=16
+largest Q with no violation: 27.54938963
+ok: no ordered sample with Q <= 1/9 violates
+ok: no integer-multiplicity sample breaks the sharp estimate
+ok: the ratio for Q <= 1/9 stays at most 1
+ALL CHECKS PASSED
