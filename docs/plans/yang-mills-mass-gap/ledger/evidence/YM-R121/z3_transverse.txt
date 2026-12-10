@@ -1,0 +1,586 @@
+3D Z_3 gauge theory. Transverse side is y. Transfer checks use both axes.
+A doubling outside the gate 1/19 is printed and is not evidence for item 1.
+ok: widening 2^100 * 2^100 = 2^200
+ok: (2^128-1)^2 has low word 1 and high word 2^128-2
+ok: 1 < exp(1/19) lower < upper
+exp(1/19) enclosure [1054041242591802399, 1054041242591802440] at scale 10^18
+ok: zero configuration on 2x2x1 has weight 5^12
+ok: one X link on 2x2x1 has weight 5^10 * 2^2
+one-link weight 39062500
+ok: tree gauge is a bijection on 1x1
+ok: tree gauge is a bijection on 2x1
+ok: tree gauge is a bijection on 1x2
+ok: tree gauge is a bijection on 2x2
+ok: tree gauge is a bijection on 3x1
+ok: uniform 2x2x1 time transfer equals transverse transfer
+ok: uniform 2x2x1 transfer equals enumeration
+ok: uniform twist 2x2x1 time transfer equals transverse transfer
+ok: uniform twist 2x2x1 transfer equals enumeration
+ok: uniform 2x2x1 is 3^12
+uniform 2x2x1 Z=531441
+ok: uniform 2x1x2 time transfer equals transverse transfer
+ok: uniform 2x1x2 transfer equals enumeration
+ok: uniform twist 2x1x2 time transfer equals transverse transfer
+ok: uniform twist 2x1x2 transfer equals enumeration
+ok: uniform 2x1x2 is 3^12
+uniform 2x1x2 Z=531441
+ok: uniform 2x2x2 time transfer equals transverse transfer
+ok: uniform twist 2x2x2 time transfer equals transverse transfer
+ok: uniform 2x2x2 is 3^24
+uniform 2x2x2 Z=282429536481
+ok: uniform 2x1x1 time transfer equals transverse transfer
+ok: uniform 2x1x1 transfer equals enumeration
+ok: uniform twist 2x1x1 time transfer equals transverse transfer
+ok: uniform twist 2x1x1 transfer equals enumeration
+ok: uniform 2x1x1 is 3^6
+uniform 2x1x1 Z=729
+ok: couple 2x2x1 time transfer equals transverse transfer
+ok: couple 2x2x1 transfer equals enumeration
+ok: couple 2x1x1 time transfer equals transverse transfer
+ok: couple 2x1x1 transfer equals enumeration
+ok: transverse length 2 is not the square of transverse length 1 at weights (2,1)
+Z(2,2,1)=30469284 Z(2,1,1)=11664
+== weights (1, 1) ==
+ok: w(1,1) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(1,1) 2x2x1 k=0 transfer equals enumeration
+ok: w(1,1) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(1,1) 2x2x1 k=1 transfer equals enumeration
+ok: w(1,1) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(1,1) 2x2x1 k=2 transfer equals enumeration
+ok: w(1,1) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(1,1) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(1,1) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(1,1) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(1,1) 2x1x2 k=0 transfer equals enumeration
+ok: w(1,1) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(1,1) 2x1x2 k=1 transfer equals enumeration
+ok: w(1,1) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(1,1) 2x1x2 k=2 transfer equals enumeration
+ok: w(1,1) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(1,1) 2x1x1 k=0 transfer equals enumeration
+ok: w(1,1) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(1,1) 2x1x1 k=1 transfer equals enumeration
+ok: w(1,1) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(1,1) 2x1x1 k=2 transfer equals enumeration
+-- w(1,1) time double on transverse length 2 --
+Z 531441 -> 282429536481
+Z^(1) 531441 -> 282429536481
+Z^(2) 531441 -> 282429536481
+ok: w(1,1) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 531441 -> 282429536481   A1 0 -> 0
+ok: w(1,1) time double on transverse length 2 total trace square
+w(1,1) time double on transverse length 2 twisted trace square holds: true
+ok: w(1,1) time double on transverse length 2 twisted trace square holds
+w(1,1) time double on transverse length 2 charged Fourier square holds: true
+ok: w(1,1) time double on transverse length 2 charged Fourier square holds
+w(1,1) time double on transverse length 2 INSIDE the gate 1/19.
+ok: w(1,1) time double on transverse length 2 zero cost implies S = 0
+ok: w(1,1) time double on transverse length 2 zero cost implies charged image 0
+ok: w(1,1) time double on transverse length 2 zero cost implies b0 = a0^2
+w(1,1) time double on transverse length 2 zero-cost branch of item 1
+-- w(1,1) time double on transverse length 1 --
+Z 729 -> 531441
+Z^(1) 729 -> 531441
+Z^(2) 729 -> 531441
+ok: w(1,1) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 729 -> 531441   A1 0 -> 0
+ok: w(1,1) time double on transverse length 1 total trace square
+w(1,1) time double on transverse length 1 twisted trace square holds: true
+ok: w(1,1) time double on transverse length 1 twisted trace square holds
+w(1,1) time double on transverse length 1 charged Fourier square holds: true
+ok: w(1,1) time double on transverse length 1 charged Fourier square holds
+w(1,1) time double on transverse length 1 INSIDE the gate 1/19.
+ok: w(1,1) time double on transverse length 1 zero cost implies S = 0
+ok: w(1,1) time double on transverse length 1 zero cost implies charged image 0
+ok: w(1,1) time double on transverse length 1 zero cost implies b0 = a0^2
+w(1,1) time double on transverse length 1 zero-cost branch of item 1
+-- w(1,1) transverse double from length 1 to 2 --
+Z 531441 -> 282429536481
+Z^(1) 531441 -> 282429536481
+Z^(2) 531441 -> 282429536481
+ok: w(1,1) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 531441 -> 282429536481   A1 0 -> 0
+ok: w(1,1) transverse double from length 1 to 2 total trace square
+w(1,1) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(1,1) transverse double from length 1 to 2 twisted trace square holds
+w(1,1) transverse double from length 1 to 2 charged Fourier square holds: true
+ok: w(1,1) transverse double from length 1 to 2 charged Fourier square holds
+w(1,1) transverse double from length 1 to 2 INSIDE the gate 1/19.
+ok: w(1,1) transverse double from length 1 to 2 zero cost implies S = 0
+ok: w(1,1) transverse double from length 1 to 2 zero cost implies charged image 0
+ok: w(1,1) transverse double from length 1 to 2 zero cost implies b0 = a0^2
+w(1,1) transverse double from length 1 to 2 zero-cost branch of item 1
+== weights (2, 1) ==
+ok: w(2,1) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(2,1) 2x2x1 k=0 transfer equals enumeration
+ok: w(2,1) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(2,1) 2x2x1 k=1 transfer equals enumeration
+ok: w(2,1) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(2,1) 2x2x1 k=2 transfer equals enumeration
+ok: w(2,1) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(2,1) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(2,1) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(2,1) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(2,1) 2x1x2 k=0 transfer equals enumeration
+ok: w(2,1) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(2,1) 2x1x2 k=1 transfer equals enumeration
+ok: w(2,1) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(2,1) 2x1x2 k=2 transfer equals enumeration
+ok: w(2,1) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(2,1) 2x1x1 k=0 transfer equals enumeration
+ok: w(2,1) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(2,1) 2x1x1 k=1 transfer equals enumeration
+ok: w(2,1) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(2,1) 2x1x1 k=2 transfer equals enumeration
+-- w(2,1) time double on transverse length 2 --
+Z 30469284 -> 297184397443434
+Z^(1) 19184364 -> 289724329717236
+Z^(2) 19184364 -> 289724329717236
+ok: w(2,1) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 22946004 -> 292211018959302   A1 3761640 -> 2486689242066
+ok: w(2,1) time double on transverse length 2 total trace square
+w(2,1) time double on transverse length 2 twisted trace square holds: true
+ok: w(2,1) time double on transverse length 2 twisted trace square holds
+w(2,1) time double on transverse length 2 charged Fourier square holds: true
+ok: w(2,1) time double on transverse length 2 charged Fourier square holds
+w(2,1) time double on transverse length 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(2,1) time double on transverse length 2 outside rows are not item-1 evidence
+-- w(2,1) time double on transverse length 1 --
+Z 11664 -> 30469284
+Z^(1) 9720 -> 30114990
+Z^(2) 9720 -> 30114990
+ok: w(2,1) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 10368 -> 30233088   A1 648 -> 118098
+ok: w(2,1) time double on transverse length 1 total trace square
+w(2,1) time double on transverse length 1 twisted trace square holds: true
+ok: w(2,1) time double on transverse length 1 twisted trace square holds
+w(2,1) time double on transverse length 1 charged Fourier square holds: true
+ok: w(2,1) time double on transverse length 1 charged Fourier square holds
+w(2,1) time double on transverse length 1 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(2,1) time double on transverse length 1 outside rows are not item-1 evidence
+-- w(2,1) transverse double from length 1 to 2 --
+Z 30469284 -> 297184397443434
+Z^(1) 30114990 -> 289724329717236
+Z^(2) 30114990 -> 289724329717236
+ok: w(2,1) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 30233088 -> 292211018959302   A1 118098 -> 2486689242066
+ok: w(2,1) transverse double from length 1 to 2 total trace square
+w(2,1) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(2,1) transverse double from length 1 to 2 twisted trace square holds
+w(2,1) transverse double from length 1 to 2 charged Fourier square holds: false
+ok: w(2,1) transverse double from length 1 to 2 charged Fourier square fails
+w(2,1) transverse double from length 1 to 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(2,1) transverse double from length 1 to 2 outside rows are not item-1 evidence
+== weights (3, 1) ==
+ok: w(3,1) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(3,1) 2x2x1 k=0 transfer equals enumeration
+ok: w(3,1) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(3,1) 2x2x1 k=1 transfer equals enumeration
+ok: w(3,1) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(3,1) 2x2x1 k=2 transfer equals enumeration
+ok: w(3,1) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(3,1) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(3,1) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(3,1) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(3,1) 2x1x2 k=0 transfer equals enumeration
+ok: w(3,1) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(3,1) 2x1x2 k=1 transfer equals enumeration
+ok: w(3,1) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(3,1) 2x1x2 k=2 transfer equals enumeration
+ok: w(3,1) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(3,1) 2x1x1 k=0 transfer equals enumeration
+ok: w(3,1) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(3,1) 2x1x1 k=1 transfer equals enumeration
+ok: w(3,1) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(3,1) 2x1x1 k=2 transfer equals enumeration
+-- w(3,1) time double on transverse length 2 --
+Z 1215103761 -> 103466776287793761
+Z^(1) 342770697 -> 79103302186962177
+Z^(2) 342770697 -> 79103302186962177
+ok: w(3,1) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 633548385 -> 87224460220572705   A1 290777688 -> 8121158033610528
+ok: w(3,1) time double on transverse length 2 total trace square
+w(3,1) time double on transverse length 2 twisted trace square holds: true
+ok: w(3,1) time double on transverse length 2 twisted trace square holds
+w(3,1) time double on transverse length 2 charged Fourier square holds: true
+ok: w(3,1) time double on transverse length 2 charged Fourier square holds
+w(3,1) time double on transverse length 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(3,1) time double on transverse length 2 outside rows are not item-1 evidence
+-- w(3,1) time double on transverse length 1 --
+Z 88209 -> 1215103761
+Z^(1) 56133 -> 1126329057
+Z^(2) 56133 -> 1126329057
+ok: w(3,1) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 66825 -> 1155920625   A1 10692 -> 29591568
+ok: w(3,1) time double on transverse length 1 total trace square
+w(3,1) time double on transverse length 1 twisted trace square holds: true
+ok: w(3,1) time double on transverse length 1 twisted trace square holds
+w(3,1) time double on transverse length 1 charged Fourier square holds: true
+ok: w(3,1) time double on transverse length 1 charged Fourier square holds
+w(3,1) time double on transverse length 1 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(3,1) time double on transverse length 1 outside rows are not item-1 evidence
+-- w(3,1) transverse double from length 1 to 2 --
+Z 1215103761 -> 103466776287793761
+Z^(1) 1126329057 -> 79103302186962177
+Z^(2) 1126329057 -> 79103302186962177
+ok: w(3,1) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 1155920625 -> 87224460220572705   A1 29591568 -> 8121158033610528
+ok: w(3,1) transverse double from length 1 to 2 total trace square
+w(3,1) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(3,1) transverse double from length 1 to 2 twisted trace square holds
+w(3,1) transverse double from length 1 to 2 charged Fourier square holds: false
+ok: w(3,1) transverse double from length 1 to 2 charged Fourier square fails
+w(3,1) transverse double from length 1 to 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(3,1) transverse double from length 1 to 2 outside rows are not item-1 evidence
+== weights (4, 1) ==
+ok: w(4,1) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(4,1) 2x2x1 k=0 transfer equals enumeration
+ok: w(4,1) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(4,1) 2x2x1 k=1 transfer equals enumeration
+ok: w(4,1) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(4,1) 2x2x1 k=2 transfer equals enumeration
+ok: w(4,1) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(4,1) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(4,1) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(4,1) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(4,1) 2x1x2 k=0 transfer equals enumeration
+ok: w(4,1) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(4,1) 2x1x2 k=1 transfer equals enumeration
+ok: w(4,1) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(4,1) 2x1x2 k=2 transfer equals enumeration
+ok: w(4,1) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(4,1) 2x1x1 k=0 transfer equals enumeration
+ok: w(4,1) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(4,1) 2x1x1 k=1 transfer equals enumeration
+ok: w(4,1) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(4,1) 2x1x1 k=2 transfer equals enumeration
+-- w(4,1) time double on transverse length 2 --
+Z 24354878148 -> 28013271216711264522
+Z^(1) 3577660812 -> 11448343395755360820
+Z^(2) 3577660812 -> 11448343395755360820
+ok: w(4,1) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 10503399924 -> 16969986002740662054   A1 6925739112 -> 5521642606985301234
+ok: w(4,1) time double on transverse length 2 total trace square
+w(4,1) time double on transverse length 2 twisted trace square holds: true
+ok: w(4,1) time double on transverse length 2 twisted trace square holds
+w(4,1) time double on transverse length 2 charged Fourier square holds: true
+ok: w(4,1) time double on transverse length 2 charged Fourier square holds
+w(4,1) time double on transverse length 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(4,1) time double on transverse length 2 outside rows are not item-1 evidence
+-- w(4,1) time double on transverse length 1 --
+Z 419904 -> 24354878148
+Z^(1) 209952 -> 20295731790
+Z^(2) 209952 -> 20295731790
+ok: w(4,1) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 279936 -> 21648780576   A1 69984 -> 1353048786
+ok: w(4,1) time double on transverse length 1 total trace square
+w(4,1) time double on transverse length 1 twisted trace square holds: true
+ok: w(4,1) time double on transverse length 1 twisted trace square holds
+w(4,1) time double on transverse length 1 charged Fourier square holds: true
+ok: w(4,1) time double on transverse length 1 charged Fourier square holds
+w(4,1) time double on transverse length 1 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(4,1) time double on transverse length 1 outside rows are not item-1 evidence
+-- w(4,1) transverse double from length 1 to 2 --
+Z 24354878148 -> 28013271216711264522
+Z^(1) 20295731790 -> 11448343395755360820
+Z^(2) 20295731790 -> 11448343395755360820
+ok: w(4,1) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 21648780576 -> 16969986002740662054   A1 1353048786 -> 5521642606985301234
+ok: w(4,1) transverse double from length 1 to 2 total trace square
+w(4,1) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(4,1) transverse double from length 1 to 2 twisted trace square holds
+w(4,1) transverse double from length 1 to 2 charged Fourier square holds: false
+ok: w(4,1) transverse double from length 1 to 2 charged Fourier square fails
+w(4,1) transverse double from length 1 to 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(4,1) transverse double from length 1 to 2 outside rows are not item-1 evidence
+== weights (5, 1) ==
+ok: w(5,1) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(5,1) 2x2x1 k=0 transfer equals enumeration
+ok: w(5,1) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(5,1) 2x2x1 k=1 transfer equals enumeration
+ok: w(5,1) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(5,1) 2x2x1 k=2 transfer equals enumeration
+ok: w(5,1) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(5,1) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(5,1) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(5,1) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(5,1) 2x1x2 k=0 transfer equals enumeration
+ok: w(5,1) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(5,1) 2x1x2 k=1 transfer equals enumeration
+ok: w(5,1) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(5,1) 2x1x2 k=2 transfer equals enumeration
+ok: w(5,1) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(5,1) 2x1x1 k=0 transfer equals enumeration
+ok: w(5,1) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(5,1) 2x1x1 k=1 transfer equals enumeration
+ok: w(5,1) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(5,1) 2x1x1 k=2 transfer equals enumeration
+-- w(5,1) time double on transverse length 2 --
+Z 281962183329 -> 4225745099491445579841
+Z^(1) 25162263873 -> 928750136936030001729
+Z^(2) 25162263873 -> 928750136936030001729
+ok: w(5,1) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 110762237025 -> 2027748457787835194433   A1 85599973152 -> 1098998320851805192704
+ok: w(5,1) time double on transverse length 2 total trace square
+w(5,1) time double on transverse length 2 twisted trace square holds: false
+ok: w(5,1) time double on transverse length 2 twisted trace square fails
+w(5,1) time double on transverse length 2 twisted excess over the square: 295610613721549041600
+ok: w(5,1) time double on transverse length 2 twisted excess is the positive difference
+w(5,1) time double on transverse length 2 charged Fourier square holds: true
+ok: w(5,1) time double on transverse length 2 charged Fourier square holds
+w(5,1) time double on transverse length 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(5,1) time double on transverse length 2 outside rows are not item-1 evidence
+-- w(5,1) time double on transverse length 1 --
+Z 1476225 -> 281962183329
+Z^(1) 601425 -> 207624058785
+Z^(2) 601425 -> 207624058785
+ok: w(5,1) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 893025 -> 232403433633   A1 291600 -> 24779374848
+ok: w(5,1) time double on transverse length 1 total trace square
+w(5,1) time double on transverse length 1 twisted trace square holds: true
+ok: w(5,1) time double on transverse length 1 twisted trace square holds
+w(5,1) time double on transverse length 1 charged Fourier square holds: true
+ok: w(5,1) time double on transverse length 1 charged Fourier square holds
+w(5,1) time double on transverse length 1 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(5,1) time double on transverse length 1 outside rows are not item-1 evidence
+-- w(5,1) transverse double from length 1 to 2 --
+Z 281962183329 -> 4225745099491445579841
+Z^(1) 207624058785 -> 928750136936030001729
+Z^(2) 207624058785 -> 928750136936030001729
+ok: w(5,1) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 232403433633 -> 2027748457787835194433   A1 24779374848 -> 1098998320851805192704
+ok: w(5,1) transverse double from length 1 to 2 total trace square
+w(5,1) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(5,1) transverse double from length 1 to 2 twisted trace square holds
+w(5,1) transverse double from length 1 to 2 charged Fourier square holds: false
+ok: w(5,1) transverse double from length 1 to 2 charged Fourier square fails
+w(5,1) transverse double from length 1 to 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(5,1) transverse double from length 1 to 2 outside rows are not item-1 evidence
+== weights (5, 2) ==
+ok: w(5,2) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(5,2) 2x2x1 k=0 transfer equals enumeration
+ok: w(5,2) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(5,2) 2x2x1 k=1 transfer equals enumeration
+ok: w(5,2) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(5,2) 2x2x1 k=2 transfer equals enumeration
+ok: w(5,2) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(5,2) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(5,2) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(5,2) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(5,2) 2x1x2 k=0 transfer equals enumeration
+ok: w(5,2) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(5,2) 2x1x2 k=1 transfer equals enumeration
+ok: w(5,2) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(5,2) 2x1x2 k=2 transfer equals enumeration
+ok: w(5,2) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(5,2) 2x1x1 k=0 transfer equals enumeration
+ok: w(5,2) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(5,2) 2x1x1 k=1 transfer equals enumeration
+ok: w(5,2) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(5,2) 2x1x1 k=2 transfer equals enumeration
+-- w(5,2) time double on transverse length 2 --
+Z 857623011129 -> 98412890127013953194121
+Z^(1) 358875730008 -> 89198141427439710686064
+Z^(2) 358875730008 -> 89198141427439710686064
+ok: w(5,2) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 525124823715 -> 92269724327297791522083   A1 166249093707 -> 3071582899858080836019
+ok: w(5,2) time double on transverse length 2 total trace square
+w(5,2) time double on transverse length 2 twisted trace square holds: true
+ok: w(5,2) time double on transverse length 2 twisted trace square holds
+w(5,2) time double on transverse length 2 charged Fourier square holds: true
+ok: w(5,2) time double on transverse length 2 charged Fourier square holds
+w(5,2) time double on transverse length 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(5,2) time double on transverse length 2 outside rows are not item-1 evidence
+-- w(5,2) time double on transverse length 1 --
+Z 2205225 -> 857623011129
+Z^(1) 1603800 -> 826624589040
+Z^(2) 1603800 -> 826624589040
+ok: w(5,2) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 1804275 -> 836957396403   A1 200475 -> 10332807363
+ok: w(5,2) time double on transverse length 1 total trace square
+w(5,2) time double on transverse length 1 twisted trace square holds: true
+ok: w(5,2) time double on transverse length 1 twisted trace square holds
+w(5,2) time double on transverse length 1 charged Fourier square holds: true
+ok: w(5,2) time double on transverse length 1 charged Fourier square holds
+w(5,2) time double on transverse length 1 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(5,2) time double on transverse length 1 outside rows are not item-1 evidence
+-- w(5,2) transverse double from length 1 to 2 --
+Z 857623011129 -> 98412890127013953194121
+Z^(1) 826624589040 -> 89198141427439710686064
+Z^(2) 826624589040 -> 89198141427439710686064
+ok: w(5,2) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 836957396403 -> 92269724327297791522083   A1 10332807363 -> 3071582899858080836019
+ok: w(5,2) transverse double from length 1 to 2 total trace square
+w(5,2) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(5,2) transverse double from length 1 to 2 twisted trace square holds
+w(5,2) transverse double from length 1 to 2 charged Fourier square holds: false
+ok: w(5,2) transverse double from length 1 to 2 charged Fourier square fails
+w(5,2) transverse double from length 1 to 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(5,2) transverse double from length 1 to 2 outside rows are not item-1 evidence
+== weights (8, 1) ==
+ok: w(8,1) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(8,1) 2x2x1 k=0 transfer equals enumeration
+ok: w(8,1) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(8,1) 2x2x1 k=1 transfer equals enumeration
+ok: w(8,1) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(8,1) 2x2x1 k=2 transfer equals enumeration
+ok: w(8,1) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(8,1) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(8,1) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(8,1) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(8,1) 2x1x2 k=0 transfer equals enumeration
+ok: w(8,1) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(8,1) 2x1x2 k=1 transfer equals enumeration
+ok: w(8,1) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(8,1) 2x1x2 k=2 transfer equals enumeration
+ok: w(8,1) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(8,1) 2x1x1 k=0 transfer equals enumeration
+ok: w(8,1) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(8,1) 2x1x1 k=1 transfer equals enumeration
+ok: w(8,1) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(8,1) 2x1x1 k=2 transfer equals enumeration
+-- w(8,1) time double on transverse length 2 --
+Z 60524390676996 -> 285322002326014517842573386
+Z^(1) 1975704735852 -> 19848098445111502743247092
+Z^(2) 1975704735852 -> 19848098445111502743247092
+ok: w(8,1) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 21491933382900 -> 108339399738745841109689190   A1 19516228647048 -> 88491301293634338366442098
+ok: w(8,1) time double on transverse length 2 total trace square
+w(8,1) time double on transverse length 2 twisted trace square holds: false
+ok: w(8,1) time double on transverse length 2 twisted trace square fails
+w(8,1) time double on transverse length 2 twisted excess over the square: 15944689241843481649081188
+ok: w(8,1) time double on transverse length 2 twisted excess is the positive difference
+w(8,1) time double on transverse length 2 charged Fourier square holds: true
+ok: w(8,1) time double on transverse length 2 charged Fourier square holds
+w(8,1) time double on transverse length 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(8,1) time double on transverse length 2 outside rows are not item-1 evidence
+-- w(8,1) time double on transverse length 1 --
+Z 22581504 -> 60524390676996
+Z^(1) 5816448 -> 31071804131502
+Z^(2) 5816448 -> 31071804131502
+ok: w(8,1) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 11404800 -> 40889332980000   A1 5588352 -> 9817528848498
+ok: w(8,1) time double on transverse length 1 total trace square
+w(8,1) time double on transverse length 1 twisted trace square holds: true
+ok: w(8,1) time double on transverse length 1 twisted trace square holds
+w(8,1) time double on transverse length 1 charged Fourier square holds: true
+ok: w(8,1) time double on transverse length 1 charged Fourier square holds
+w(8,1) time double on transverse length 1 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(8,1) time double on transverse length 1 outside rows are not item-1 evidence
+-- w(8,1) transverse double from length 1 to 2 --
+Z 60524390676996 -> 285322002326014517842573386
+Z^(1) 31071804131502 -> 19848098445111502743247092
+Z^(2) 31071804131502 -> 19848098445111502743247092
+ok: w(8,1) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 40889332980000 -> 108339399738745841109689190   A1 9817528848498 -> 88491301293634338366442098
+ok: w(8,1) transverse double from length 1 to 2 total trace square
+w(8,1) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(8,1) transverse double from length 1 to 2 twisted trace square holds
+w(8,1) transverse double from length 1 to 2 charged Fourier square holds: true
+ok: w(8,1) transverse double from length 1 to 2 charged Fourier square holds
+w(8,1) transverse double from length 1 to 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(8,1) transverse double from length 1 to 2 outside rows are not item-1 evidence
+== weights (3, 2) ==
+ok: w(3,2) 2x2x1 k=0 time transfer equals transverse transfer
+ok: w(3,2) 2x2x1 k=0 transfer equals enumeration
+ok: w(3,2) 2x2x1 k=1 time transfer equals transverse transfer
+ok: w(3,2) 2x2x1 k=1 transfer equals enumeration
+ok: w(3,2) 2x2x1 k=2 time transfer equals transverse transfer
+ok: w(3,2) 2x2x1 k=2 transfer equals enumeration
+ok: w(3,2) 2x2x2 k=0 time transfer equals transverse transfer
+ok: w(3,2) 2x2x2 k=1 time transfer equals transverse transfer
+ok: w(3,2) 2x2x2 k=2 time transfer equals transverse transfer
+ok: w(3,2) 2x1x2 k=0 time transfer equals transverse transfer
+ok: w(3,2) 2x1x2 k=0 transfer equals enumeration
+ok: w(3,2) 2x1x2 k=1 time transfer equals transverse transfer
+ok: w(3,2) 2x1x2 k=1 transfer equals enumeration
+ok: w(3,2) 2x1x2 k=2 time transfer equals transverse transfer
+ok: w(3,2) 2x1x2 k=2 transfer equals enumeration
+ok: w(3,2) 2x1x1 k=0 time transfer equals transverse transfer
+ok: w(3,2) 2x1x1 k=0 transfer equals enumeration
+ok: w(3,2) 2x1x1 k=1 time transfer equals transverse transfer
+ok: w(3,2) 2x1x1 k=1 transfer equals enumeration
+ok: w(3,2) 2x1x1 k=2 time transfer equals transverse transfer
+ok: w(3,2) 2x1x1 k=2 transfer equals enumeration
+-- w(3,2) time double on transverse length 2 --
+Z 16500081753 -> 192574038357504036297
+Z^(1) 14439396312 -> 192089858977467327600
+Z^(2) 14439396312 -> 192089858977467327600
+ok: w(3,2) time double on transverse length 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 15126291459 -> 192251252104146230499   A1 686895147 -> 161393126678902899
+ok: w(3,2) time double on transverse length 2 total trace square
+w(3,2) time double on transverse length 2 twisted trace square holds: true
+ok: w(3,2) time double on transverse length 2 twisted trace square holds
+w(3,2) time double on transverse length 2 charged Fourier square holds: true
+ok: w(3,2) time double on transverse length 2 charged Fourier square holds
+w(3,2) time double on transverse length 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(3,2) time double on transverse length 2 outside rows are not item-1 evidence
+-- w(3,2) time double on transverse length 1 --
+Z 210681 -> 16500081753
+Z^(1) 198288 -> 16479482400
+Z^(2) 198288 -> 16479482400
+ok: w(3,2) time double on transverse length 1 charge conjugation Z^(1) = Z^(2)
+sectors A0 202419 -> 16486348851   A1 4131 -> 6866451
+ok: w(3,2) time double on transverse length 1 total trace square
+w(3,2) time double on transverse length 1 twisted trace square holds: true
+ok: w(3,2) time double on transverse length 1 twisted trace square holds
+w(3,2) time double on transverse length 1 charged Fourier square holds: true
+ok: w(3,2) time double on transverse length 1 charged Fourier square holds
+w(3,2) time double on transverse length 1 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(3,2) time double on transverse length 1 outside rows are not item-1 evidence
+-- w(3,2) transverse double from length 1 to 2 --
+Z 16500081753 -> 192574038357504036297
+Z^(1) 16479482400 -> 192089858977467327600
+Z^(2) 16479482400 -> 192089858977467327600
+ok: w(3,2) transverse double from length 1 to 2 charge conjugation Z^(1) = Z^(2)
+sectors A0 16486348851 -> 192251252104146230499   A1 6866451 -> 161393126678902899
+ok: w(3,2) transverse double from length 1 to 2 total trace square
+w(3,2) transverse double from length 1 to 2 twisted trace square holds: true
+ok: w(3,2) transverse double from length 1 to 2 twisted trace square holds
+w(3,2) transverse double from length 1 to 2 charged Fourier square holds: false
+ok: w(3,2) transverse double from length 1 to 2 charged Fourier square fails
+w(3,2) transverse double from length 1 to 2 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(3,2) transverse double from length 1 to 2 outside rows are not item-1 evidence
+== transverse 2 to 4, weights (1, 1) ==
+ok: y4 base (1,1) time transfer equals transverse transfer
+ok: y4 base twist (1,1) time transfer equals transverse transfer
+ok: y4 base twist2 (1,1) time transfer equals transverse transfer
+ok: w(1,1) swapped length 2 matches
+-- w(1,1) transverse double from length 2 to 4 --
+Z 282429536481 -> 79766443076872509863361
+Z^(1) 282429536481 -> 79766443076872509863361
+Z^(2) 282429536481 -> 79766443076872509863361
+ok: w(1,1) transverse double from length 2 to 4 charge conjugation Z^(1) = Z^(2)
+sectors A0 282429536481 -> 79766443076872509863361   A1 0 -> 0
+ok: w(1,1) transverse double from length 2 to 4 total trace square
+w(1,1) transverse double from length 2 to 4 twisted trace square holds: true
+ok: w(1,1) transverse double from length 2 to 4 twisted trace square holds
+w(1,1) transverse double from length 2 to 4 charged Fourier square holds: true
+ok: w(1,1) transverse double from length 2 to 4 charged Fourier square holds
+w(1,1) transverse double from length 2 to 4 INSIDE the gate 1/19.
+ok: w(1,1) transverse double from length 2 to 4 zero cost implies S = 0
+ok: w(1,1) transverse double from length 2 to 4 zero cost implies charged image 0
+ok: w(1,1) transverse double from length 2 to 4 zero cost implies b0 = a0^2
+w(1,1) transverse double from length 2 to 4 zero-cost branch of item 1
+== transverse 2 to 4, weights (2, 1) ==
+ok: y4 base (2,1) time transfer equals transverse transfer
+ok: y4 base twist (2,1) time transfer equals transverse transfer
+ok: y4 base twist2 (2,1) time transfer equals transverse transfer
+ok: w(2,1) swapped length 2 matches
+-- w(2,1) transverse double from length 2 to 4 --
+Z 297184397443434 -> 82574928950792321257901145882
+Z^(1) 289724329717236 -> 78598706424371260209660335112
+Z^(2) 289724329717236 -> 78598706424371260209660335112
+ok: w(2,1) transverse double from length 2 to 4 charge conjugation Z^(1) = Z^(2)
+sectors A0 292211018959302 -> 79924113933178280559073938702   A1 2486689242066 -> 1325407508807020349413603590
+ok: w(2,1) transverse double from length 2 to 4 total trace square
+w(2,1) transverse double from length 2 to 4 twisted trace square holds: true
+ok: w(2,1) transverse double from length 2 to 4 twisted trace square holds
+w(2,1) transverse double from length 2 to 4 charged Fourier square holds: false
+ok: w(2,1) transverse double from length 2 to 4 charged Fourier square fails
+w(2,1) transverse double from length 2 to 4 OUTSIDE the gate 1/19. Not used for item 1.
+ok: w(2,1) transverse double from length 2 to 4 outside rows are not item-1 evidence
+item-1 rows inside the gate: 4
+rows outside the gate, not used for item 1: 22
+ok: at least one inside row was checked
+ALL CHECKS PASSED
