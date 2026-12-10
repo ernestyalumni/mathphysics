@@ -1,0 +1,12 @@
+ok 16 * 80 = 1280
+ok 16 * 128 = 2048
+ok 80 < 128
+ok 2^7 = 128
+ok 19^2 = 361
+ok 361/4 > 2
+ok 80 > 2
+ok k=1, M=2t gives 9
+ok k=0, M=2t gives 1
+ok K=2, p_3(2,2,2,2) <= kappa(1)
+ok K=3, p_3(2,2,2,2) <= kappa(1)
+ALL CHECKS PASSED
