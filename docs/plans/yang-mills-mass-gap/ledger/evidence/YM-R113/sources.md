@@ -211,7 +211,15 @@ Quotation, §9, page 154: "When massless particles are present the separation be
 
 Quotation, §11, page 158: "simultaneous electric and magnetic confinement is impossible."
 
-Claim supported: equation (5.1) defines $e^{-\beta F}=\operatorname{Tr} P(e,m)\,e^{-\beta H}$. Equation (5.2) is the projector $P(e,m)=N^{-3}\sum_k e^{-2\pi i(k\cdot e)/N}\Omega[k]$. Equation (5.4) is $e^{-\beta F(e,m;a,\beta)}=N^{-3}\sum_k e^{-2\pi i(k\cdot e)/N}W\{k,m;a_\mu\}$, with $a_4=\beta$. Equation (6.3), page 149, is the exact duality between the electric and magnetic free energies. Equation (7.2) states that an Abelian flux energy behaves as $E\to C a_1/(a_2 a_3)$. Equation (7.3) states that a heavy flux has zero-temperature energy $\rho a_1$. Equations (8.11a)–(8.11d), page 153, give the magnetic-flux energy in the confinement mode, for sufficiently large sides: $E_1(m_1,a)=R(m_1)a_1 e^{-\rho a_2 a_3}$ and $R(m)=\lambda(2-\delta_{N2})(1-\cos(2\pi m/N))$. None of these is S1–S8. The confinement mode is an assumption of §7.2, not a theorem that the mode occurs. Section 9 says the light/heavy split fails when massless particles are present, and treats an unbroken $U(1)$ as self-dual. Section 11 states the impossibility of simultaneous electric and magnetic confinement. That sentence is the dichotomy of §7.1. The displays (9.2)–(9.5) and (10.5)–(10.15) were not transcribed: the text extraction of those lines is unreliable, and those pages were not read as images. The appendix was read as prose. It says that permutation invariance of (A.7) is the property used to derive (6.3).
+Claim supported: equation (5.1) defines $e^{-\beta F}=\operatorname{Tr} P(e,m)\,e^{-\beta H}$. Equation (5.2) is the projector $P(e,m)=N^{-3}\sum_k e^{-2\pi i(k\cdot e)/N}\Omega[k]$. Equation (5.4) is $e^{-\beta F(e,m;a,\beta)}=N^{-3}\sum_k e^{-2\pi i(k\cdot e)/N}W\{k,m;a_\mu\}$, with $a_4=\beta$. Equation (6.3), page 149, is the exact duality between the electric and magnetic free energies. Equation (7.2) states that an Abelian flux energy behaves as $E\to C a_1/(a_2 a_3)$. Equation (7.3) states that a heavy flux has zero-temperature energy $\rho a_1$. Equations (8.11a)–(8.11d), page 153, give the magnetic-flux energy in the confinement mode, for sufficiently large sides: $E_1(m_1,a)=R(m_1)a_1 e^{-\rho a_2 a_3}$ and $R(m)=\lambda(2-\delta_{N2})(1-\cos(2\pi m/N))$. Equation (9.2), page 155, is $F_{\mathrm{e}1}(k;a,\beta)=g^{2}a_{1}k^{2}/(8a_{2}a_{3})$. Equation (9.5), page 156, is the magnetic counterpart with $g$ replaced by $4\pi/g$. Equations (10.9)–(10.11) and (10.13)–(10.15), pages 157–158, are the three rates $3\lambda e^{-\rho\Sigma_{2}}$, $\rho$, $\pi^{2}/(\lambda\Sigma_{2})$ and $\rho$, $\lambda e^{-\rho\Sigma_{1}}$, $\lambda/(9\Sigma_{1})$. None of these is S1–S8. The confinement mode is an assumption of §7.2, not a theorem that the mode occurs. Section 9 says the light/heavy split fails when massless particles are present, and treats an unbroken $U(1)$ as self-dual. Section 11 states the impossibility of simultaneous electric and magnetic confinement. That sentence is the dichotomy of §7.1. The appendix was read as prose. It says that permutation invariance of (A.7) is the property used to derive (6.3).
+
+### Münster, Phys. Lett. B 95 (1980) 59–62, abstract record only
+
+Address: `https://www.osti.gov/etdeweb/biblio/6148945`, opened 2026-12-10.
+
+Quotation, abstract: "where the string tension smoothly interpolates between strong coupling and weak coupling behaviour."
+
+Claim supported: the record gives Phys. Lett. B, volume 95, issue 1, pages 59–62, and an abstract of high-temperature expansions through order $g^{-24}$ for the vortex free energy and the string tension, for $SU(2)$ and $\mathbb{Z}_{2}$ in three and four dimensions. The interpolation sentence is the abstract's description of that series. The article body was not opened. This is not S5 or S6. It is not Nucl. Phys. B180[FS2] (1981) 23.
 
 ### 't Hooft 1978, repository record, abstract only
 
@@ -239,7 +247,7 @@ These were looked for and not opened. They support nothing.
 - Lieb, Commun. Math. Phys. 77 (1980) 127, the article body.
 - Martinelli–Olivieri, Commun. Math. Phys. 161 (1994) 447 and 487, past the opening page of part I.
 - Yaffe, Phys. Rev. D21 (1980) 1574, the article body. The abstract is recorded above.
-- Münster, Nucl. Phys. B180[FS2] (1981) 23, named in the hep-lat/0108017 bibliography and by Kanazawa as the strong-coupling cluster expansion. The body was not opened. The 1980 letter on the vortex free energy was not opened either.
+- Münster, Nucl. Phys. B180[FS2] (1981) 23, the article body. The 1980 letter is recorded above as an abstract only.
 - Seiler's 1982 lecture notes.
 - Lüscher on the small-volume mass spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529.
 - González-Arroyo on twisted boxes.

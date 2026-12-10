@@ -28,7 +28,8 @@ On the pages opened in the second session, and on the 1979 body opened in the th
 | The seed $\kappa\le 1/45$ or $\kappa\le 1/80$ for four-dimensional periodic $SU(2)$ Wilson theory | open. Not claimed |
 | Any of S1–S8 as a theorem of an external paper | not claimed. No opened page states the sentence |
 | Nearest statements on the pages opened for this note | read from those pages; quotations are in `ledger/evidence/YM-R113/sources.md` |
-| Equations (5.4), (6.3), (7.1)–(7.3), and (8.8)–(8.12) of 't Hooft, Nucl. Phys. B153 (1979) | read from the repository PDF, journal pages 148–150 and 153 |
+| Equations (5.4), (6.3), (7.1)–(7.3), (8.8)–(8.12), (9.1)–(9.6), and (10.1)–(10.15) of 't Hooft, Nucl. Phys. B153 (1979) | read from the repository PDF, journal pages 148–150, 153, and 155–158 |
+| The OSTI abstract of Münster, Phys. Lett. B 95 (1980) 59–62 | source-claims of that record. The article body was not opened. Not S5 or S6 |
 | The sentence in §11 that simultaneous electric and magnetic confinement is impossible | source-claims. It is the dichotomy of §7.1 under a no-massless-particle assumption. It does not say that the confinement mode occurs |
 | A mass gap, or confinement at all couplings, for four-dimensional $SU(2)$ or $SU(3)$ | not claimed |
 
@@ -70,7 +71,7 @@ Mack and Petkova's abstract says that confinement of static quarks in their $SU(
 
 ## The 1979 body
 
-The repository PDF of 't Hooft, Nucl. Phys. B153 (1979) 141–160, was read through the appendix. Equations (6.1)–(6.3), (7.1)–(7.3), and (8.6)–(8.12) were read from the page images of journal pages 149, 150, and 153. Equations (5.1)–(5.4) are the forms recorded in the evidence file from the page image of journal page 148. The displays (9.2)–(9.5) and (10.5)–(10.15) are not copied here: the text extraction of those lines is not reliable, and those pages were not read as images. Nothing in this section is S1–S8. Nothing in it proves the seed, a mass gap, or that the confinement mode occurs.
+The repository PDF of 't Hooft, Nucl. Phys. B153 (1979) 141–160, was read through the appendix. Equations (6.1)–(6.3), (7.1)–(7.3), and (8.6)–(8.12) were read from the page images of journal pages 149, 150, and 153. Equations (9.1)–(9.6) and (10.1)–(10.15) were read from the page images of journal pages 155–158. Equations (5.1)–(5.4) are the forms recorded in the evidence file from the page image of journal page 148. Nothing in this section is S1–S8. Nothing in it proves the seed, a mass gap, or that the confinement mode occurs.
 
 Equation (5.4), page 148, writes the Boltzmann weight of a state with electric flux $e$ and magnetic flux $m$ as a Fourier transform, in $e$, of the twisted functional integrals $W\{k,m;a_\mu\}$, with the Euclidean time extent $a_4$ equal to $\beta$. Equation (6.3), page 149, is exact, with no approximation. In the notation of that page, a tilde marks the first two components of a vector and a hat interchanges those two components. With $k_i=n_{4i}$ and $n_{ij}=\varepsilon_{ijk}m_k$,
 $$
@@ -91,7 +92,19 @@ E_1(m_1,a)=R(m_1)\,a_1\,e^{-\rho a_2 a_3},\qquad R(m)=\lambda\bigl(2-\delta_{N2}
 $$
 which is (8.11b) and (8.11d), for sufficiently large sides. The companion formulas are (8.11a) and (8.11c). The constant $\lambda$ is described as an elementary constant in a single-string Boltzmann factor and is not evaluated. For $N=2$ one has $\delta_{N2}=1$, so $R(1)=2\lambda$. Diagonal strings are dropped because (8.12) and (8.14) decay faster. This is an asymptotic area law for the energy of a magnetic flux, conditional on the confinement mode. It has the shape of alternative (c) of Kovács–Tomboulis. It is not the bound $0<1-Z^v/Z\le 2\exp(-4^m c(\kappa))$, which is derived from a small doubling cost and does not assume the mode.
 
-Section 9 says that massless particles make the light/heavy separation impossible, and it treats an $SU(2)$ theory with an isospin-one Higgs field and an unbroken $U(1)$, called there the Georgi–Glashow mode, as self-dual. Section 10 compares the Higgs phase, the confinement phase, and that mode as three asymptotic forms of a twisted functional integral. Section 11 says that simultaneous electric and magnetic confinement is impossible, and that if electric confinement is assumed then the magnetic-flux energy vanishes exponentially with the size of the box. The appendix says that the gauge fixing used for (A.7) is invariant under permutations of the Euclidean coordinates, and that this property is what the derivation of (6.3) uses. The purity of a transfer operator does not appear. The symbol $\beta$ in (5.4) is the Euclidean time extent $a_4$. It is not the gauge coupling, and it is not the lattice side that the seed doubles.
+Section 9 says that massless particles make the light/heavy separation impossible. For an $SU(2)$ theory with an isospin-one Higgs field and an unbroken $U(1)$, called there the Georgi–Glashow mode, the electric flux energy at large sides is the Coulomb expression
+$$
+F_{\mathrm{e}1}(k;a,\beta)=\frac{g^{2}a_{1}k^{2}}{8a_{2}a_{3}},
+$$
+which is (9.2). This is the shape (7.2), with $C=g^{2}k^{2}/8$. The normalized weight of one unit of electric flux is the ratio of two bilateral sums, (9.4), with coefficient $\beta g^{2}a_{1}/(2a_{2}a_{3})$. The magnetic weight (9.5) is the same ratio with $g$ replaced by $4\pi/g$, and the printed coefficient is $8\pi^{2}a_{1}/(g^{2}a_{2}a_{3})$. The two formulas pass into each other as $g$ varies. Both fluxes spread. Neither is an area law, and neither is a bound on the purity.
+
+Section 10 writes a ratio $W$ of twisted functional integrals, (10.2), for $N=3$ and one unit of twist in the $12$-plane. With $\Sigma_{1}=a_{1}a_{2}$ and $\Sigma_{2}=a_{3}a_{4}$, the three phases are printed as follows. In the Higgs phase, (10.5) sets $\gamma=\lambda\Sigma_{1}e^{-\rho\Sigma_{2}}$ and (10.4) sets $W=(1-e^{-3\gamma})/(1+2e^{-3\gamma})$. In the confinement phase, (10.6) sets $W=e^{-\lambda\Sigma_{2}}\exp(-\rho\Sigma_{1})$. In the Georgi–Glashow phase, (10.7) is a ratio of bilateral sums with coefficient $\lambda$. The limit $\Sigma_{1}\to\infty$ first gives $W\to 1-\mathrm{const}\cdot e^{-\Sigma_{1}f(\Sigma_{2})}$, with $f(\Sigma_{2})=3\lambda e^{-\rho\Sigma_{2}}$ in the Higgs phase, $f(\Sigma_{2})=\rho$ in the confinement phase, and $f(\Sigma_{2})=\pi^{2}/(\lambda\Sigma_{2})$ in the Georgi–Glashow phase, equations (10.9)–(10.11). The opposite order, (10.13)–(10.15), exchanges the first two rates and leaves a Coulomb rate $\lambda/(9\Sigma_{1})$ in the third. These are asymptotic forms under the phase that has been assumed. They are not derived from a doubling cost. The Coulomb rate is the step that survives for the unbroken $U(1)$ and that the confinement-mode formulas replace. It does not produce the seed.
+
+Section 11 says that simultaneous electric and magnetic confinement is impossible, and that if electric confinement is assumed then the magnetic-flux energy vanishes exponentially with the size of the box. The same page says that the attempt to compute the string constant from the perturbation series of $W$ in (5.4) was stopped by artifacts of the residual $90^{\circ}$ Euclidean symmetry. The appendix says that the gauge fixing used for (A.7) is invariant under permutations of the Euclidean coordinates, and that this property is what the derivation of (6.3) uses. The purity of a transfer operator does not appear. The symbol $\beta$ in (5.4) is the Euclidean time extent $a_{4}$. It is not the gauge coupling, and it is not the lattice side that the seed doubles.
+
+## Münster 1980, abstract only
+
+The record at the OSTI address in the evidence file was opened on 2026-12-10. It is the abstract of G. Münster, Phys. Lett. B 95 (1980) 59–62, not the article. The abstract states high-temperature expansions through order $g^{-24}$ for the vortex free energy and the string tension, for $SU(2)$ and $\mathbb{Z}_{2}$ in three and four dimensions. It says that an intermediate-coupling region is seen in which the string tension interpolates between strong and weak coupling. That sentence describes the series. It is not a theorem, and it is not S5 or S6. The body of Nucl. Phys. B180[FS2] (1981) 23–60 was not opened.
 
 ## Special question A
 
@@ -156,10 +169,11 @@ The 1979 body was checked for the same quantity. It is not there. The symbol $\b
 
 ## Not done, not checked
 
-- The 1985 body past the plan sentence of the introduction, so special question A still does not quote Tomboulis–Yaffe. The 1979 body was read through the appendix. Equations (9.2)–(9.5) and (10.5)–(10.15) were not copied, because their text extraction is unreliable and those pages were not read as images. The 1978 article body was not opened.
+- The 1985 body past the plan sentence of the introduction, so special question A still does not quote Tomboulis–Yaffe. The 1979 body was read through the appendix, including (9.1)–(10.15) from the page images. The 1978 article body was not opened.
+- Münster, Nucl. Phys. B180[FS2] (1981) 23, the article body. The 1980 letter was opened only as the OSTI abstract recorded above.
 - The condition $C_V$ of Dobrushin–Shlosman, the body of Lieb's refinement, and Martinelli–Olivieri past the opening page.
 - Yaffe, Phys. Rev. D21 (1980) 1574, past the abstract. The abstract was read and says that blocking the spread of $Z(N)$ magnetic flux implies nonconfining behavior.
-- Münster, Nucl. Phys. B180[FS2] (1981) 23, cited for the strong-coupling behavior of the vortex ratio, and the 1980 letter; Seiler's lecture notes; Lüscher on the small-volume spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529; González-Arroyo. Greensite's reference [49], Lüscher, Nucl. Phys. B180 (1981) 317, is the string correction and was not opened.
+- Seiler's lecture notes; Lüscher on the small-volume spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529; González-Arroyo. Greensite's reference [49], Lüscher, Nucl. Phys. B180 (1981) 317, is the string correction and was not opened. The 1981 Münster article is already listed above.
 - A replay of the Lean files named by the notes.
 - The manuscript proposition cited for positivity of the kinetic kernel.
 - Whether the November seed $\kappa\le 1/45$ can be fed into the frozen-side recurrence of YM-R112. That note says this was not worked out.
@@ -173,7 +187,7 @@ The 1979 body was checked for the same quantity. It is not there. The symbol $\b
 3. Does the 1985 body print the normalized bound of hep-lat/0002004 (4), the prefactor of Kanazawa's Theorem 1, or another formula? This note does not answer that. The two later displays differ by $2^{1-f}$.
 4. Is the garbled description of the set $B$ in the extraction of Simon's Theorem 1.3 faithful to the printed hypothesis?
 5. Does (5.4) of the 1979 paper match de Forcrand–von Smekal (10)–(13) term by term? This note records only that both are Fourier relations between a flux weight and twisted integrals, and it does not make the match.
-6. Should (9.4) and (10.9)–(10.11) be copied from a page image before they are used? This note does not use them.
+6. The displays (9.4), (9.5), and (10.4)–(10.15) are now taken from the page images. A reviewer who checks one sign should check the coefficient $8\pi^{2}/g^{2}$ in (9.5) and the exchange of (10.10) with (10.14).
 
 ## Self-review
 
@@ -191,3 +205,5 @@ The 1979 body was checked for the same quantity. It is not there. The symbol $\b
 - Equations (6.3), (7.2), (7.3), and (8.11) were checked against the page images of journal pages 149, 150, and 153. The sign in the exponent of (6.3) is minus $(\tilde k\cdot\tilde e)$ and plus $(\tilde l\cdot\tilde m)$. Equation (5.4) is quoted from the evidence file, which records the image of page 148. Equation (8.11) was not identified with Theorem 1 (b) of YM-R107b. The confinement mode is an assumption of §7.2, and the note says so.
 - The sentence in §11 on simultaneous confinement was not rewritten as a proof that the confinement mode occurs, or as a proof of the seed. It is the dichotomy already stated in §7.1.
 - Equation (7.2) was not turned into an infrared mechanism. It distinguishes an Abelian flux, which spreads, from a heavy non-Abelian flux. It does not bound the purity.
+- The coefficient in (9.5) was checked against the replacement $g\to 4\pi/g$ in (9.4). One has $(4\pi/g)^{2}/2=8\pi^{2}/g^{2}$, which is the coefficient printed in (9.5). The rates (10.9)–(10.11) and (10.13)–(10.15) were read from the images of pages 157 and 158. The confinement rate was not identified with $c(\kappa)$.
+- The Münster abstract was not read as a weak-coupling theorem. The interpolation sentence is the record's description of a strong-coupling series.
