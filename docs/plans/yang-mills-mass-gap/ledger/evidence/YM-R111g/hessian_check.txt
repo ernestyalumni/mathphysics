@@ -1,0 +1,42 @@
+Ad signs (v1,v2,v3) = (i,j,k) components:
+   1  (1, 1, 1)
+  -1  (1, 1, 1)
+   i  (1, -1, -1)
+  -i  (1, -1, -1)
+   j  (-1, 1, -1)
+  -j  (-1, 1, -1)
+   k  (-1, -1, 1)
+  -k  (-1, -1, 1)
+Plaquette holonomies U(x,y):
+  U(0,0) = i
+  U(0,1) = j
+  U(1,0) = j
+  U(1,1) = i
+Frustrated cycle, det(tI-M) = t^4 - c1 t^3 - c2 t^2 - c3 t - c4
+  c = [8, -20, 16, -4]
+  matches (2±sqrt(2))^2 : True
+  (M-2I)^2 = [[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]
+  equals 2I: True
+k=0 spectra by component (multiplicity via integer kernel dimensions of (Q-λ):
+  component 1 matrix:
+    [4, 0, -2, 0]
+    [0, 4, 0, 0]
+    [-2, 0, 4, -2]
+    [0, 0, -2, 4]
+  Leverrier c = [16, -88, 192, -128]
+  matches 4,4,4±2√2: True
+  component 2 matrix:
+    [4, -2, -2, 0]
+    [-2, 4, 0, 0]
+    [-2, 0, 4, 0]
+    [0, 0, 0, 4]
+  Leverrier c = [16, -88, 192, -128]
+  matches 4,4,4±2√2: True
+  component 3 matrix:
+    [4, 0, -2, 0]
+    [0, 4, 0, -2]
+    [-2, 0, 4, 0]
+    [0, -2, 0, 4]
+  Leverrier c = [16, -88, 192, -144]
+  matches 2,2,6,6: True
+RP block search: 4096 fields, 0 with a noncommuting holonomy pair
