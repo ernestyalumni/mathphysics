@@ -12,8 +12,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/transverse.rs
-//        -o grok-desk/build/transverse
-//   nice -n 19 grok-desk/build/transverse
+//        -o build/transverse
+//   nice -n 19 build/transverse
 
 fn log_sum_exp(terms: &[f64]) -> f64 {
     let m = terms.iter().cloned().fold(f64::NEG_INFINITY, f64::max);

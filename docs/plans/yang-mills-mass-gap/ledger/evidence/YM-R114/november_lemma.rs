@@ -10,8 +10,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_lemma.rs
-//        -o grok-desk/build/november_lemma
-//   nice -n 19 grok-desk/build/november_lemma
+//        -o build/november_lemma
+//   nice -n 19 build/november_lemma
 
 fn gcd(mut a: u128, mut b: u128) -> u128 {
     while b != 0 {

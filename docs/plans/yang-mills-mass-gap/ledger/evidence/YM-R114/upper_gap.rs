@@ -12,8 +12,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/upper_gap.rs
-//        -o grok-desk/build/upper_gap
-//   nice -n 19 grok-desk/build/upper_gap
+//        -o build/upper_gap
+//   nice -n 19 build/upper_gap
 
 /// Lower bound of exp(4) from the Taylor partial sum through degree 12.
 fn exp4_lower() -> (u128, u128) {

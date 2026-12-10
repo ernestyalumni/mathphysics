@@ -10,8 +10,8 @@
 //
 // Build and run from the repository root:
 //   rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/area_extend.rs
-//        -o grok-desk/build/area_extend
-//   nice -n 19 grok-desk/build/area_extend
+//        -o build/area_extend
+//   nice -n 19 build/area_extend
 
 fn gcd(mut a: u128, mut b: u128) -> u128 {
     while b != 0 {

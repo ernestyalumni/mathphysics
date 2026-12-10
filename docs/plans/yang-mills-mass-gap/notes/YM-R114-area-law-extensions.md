@@ -429,18 +429,18 @@ Nothing in the construction distinguishes $SU(2)$ from $U(1)$. The slope $\delta
 - `ledger/evidence/YM-R114/november_gate.rs`, output `ledger/evidence/YM-R114/november_gate.txt`.
 - `ledger/evidence/YM-R114/november_lemma.rs`, output `ledger/evidence/YM-R114/november_lemma.txt`.
 - `ledger/evidence/YM-R114/upper_gap.rs`, output `ledger/evidence/YM-R114/upper_gap.txt`.
-- Build and run, from the repository root, with the standard library only:
+- Build and run, from the repository root, with the standard library only. Binaries are built in a scratch folder outside the repository.
 ```
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/area_extend.rs -o grok-desk/build/area_extend
-nice -n 19 grok-desk/build/area_extend
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/transverse.rs -o grok-desk/build/transverse
-nice -n 19 grok-desk/build/transverse
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_gate.rs -o grok-desk/build/november_gate
-nice -n 19 grok-desk/build/november_gate
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_lemma.rs -o grok-desk/build/november_lemma
-nice -n 19 grok-desk/build/november_lemma
-rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/upper_gap.rs -o grok-desk/build/upper_gap
-nice -n 19 grok-desk/build/upper_gap
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/area_extend.rs -o build/area_extend
+nice -n 19 build/area_extend
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/transverse.rs -o build/transverse
+nice -n 19 build/transverse
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_gate.rs -o build/november_gate
+nice -n 19 build/november_gate
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_lemma.rs -o build/november_lemma
+nice -n 19 build/november_lemma
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/upper_gap.rs -o build/upper_gap
+nice -n 19 build/upper_gap
 ```
 - `ledger/evidence/YM-R114/weight_gap.rs`, output `ledger/evidence/YM-R114/weight_gap.txt`, compiled with `rustc -O` and run under `nice -n 19`. It ends with `ALL CHECKS PASSED`.
 - All five outputs above end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. `november_lemma.txt` prints $\varphi^3(1/45)\le 3/16$, the terminal square at most $44/2025$, and $c(1/19)>356/100$. `upper_gap.txt` prints the partial sum $26145442816/479001600$, the lines $\pi(4)=3.596445\times 10^{-2}$ and $\pi(40)=8.496709\times 10^{-18}$, `at delta=4, U=4, v0(pi(4))=3.998995`, and the cubic coefficients $0,-3,2,1$ with the factor $w^2+2w-3$. The proof that $\pi(4)<1/19$ is $e^4>53$ together with $38<53$, not the floating-point value of $\pi(4)$. No external page was opened.
