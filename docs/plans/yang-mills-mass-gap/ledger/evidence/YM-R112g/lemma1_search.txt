@@ -1,0 +1,19 @@
+flat-gas unit: Q/(2^{a+b} kappa) at (a,b)=(2,1) = 1.000000000000
+gas unit:     Q/(2^{a+b} kappa) at (a,b)=(2,1) = 1.000000000000
+c(1/19) = 3.572449279449
+c(1/19)/2 = 1.786224639725
+c'(1/19) = -20.297977419993 (negative means decreasing)
+unbalanced gas bookkeeping: Q(0,3)/kappa = 8, 8/80 = 0.1, 1/19 = 0.05263157894736842
+illegal control F=2 log(volume), max ratio = 1.000000 (not counted)
+---
+models considered: 8224
+kappa-skips (kappa <= 1e-8 or non-finite): 50
+largest fact violation (negativity, monotonicity, exchange), relative: 1.430e-15
+largest lemma ratio: 1.00000000
+  at gas u=0.9 n=1 a=0 b=0 ratio=1.000000 power=1.000000 kappa=5.523e0
+largest lemma ratio with a+b >= 1: 0.66666667
+  at gas u=0.5 n=1 a=1 b=0 ratio=0.666667 power=1.000000
+largest Q/(2^{a+b} kappa): 1.00000000
+  at gas u=0.9 n=2 a=1 b=1 power=1.000000 ratio=0.444444
+best hill-climb mark: (none above the gas)
+NO RATIO ABOVE 1
