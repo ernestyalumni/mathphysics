@@ -614,6 +614,18 @@ fn transfer_trace(n0: usize, n1: usize, n2: usize, big_a: u32, big_b: u32, twist
         }
         return trace;
     }
+    if n2 == 3 {
+        // Tr(T^3) = sum_{i,j} T_{ij} (T^2)_{ji}.
+        let mut trace = Big::zero();
+        for i in 0..n_state {
+            for j in 0..n_state {
+                let prod = Big::from_u128(matrix[i * n_state + j])
+                    .mul(&Big::from_u128(square[j * n_state + i]));
+                trace = trace.add(&prod);
+            }
+        }
+        return trace;
+    }
     if n2 == 4 {
         let mut trace = Big::zero();
         for i in 0..n_state {
@@ -625,7 +637,26 @@ fn transfer_trace(n0: usize, n1: usize, n2: usize, big_a: u32, big_b: u32, twist
         }
         return trace;
     }
-    panic!("transfer trace is coded for sides 1, 2, and 4");
+    if n2 == 6 {
+        // S = T^2 fits in u128. Tr(T^6) = Tr(S^3) = sum_{i,j,k} S_{ij} S_{jk} S_{ki}.
+        let mut trace = Big::zero();
+        for i in 0..n_state {
+            for k in 0..n_state {
+                let sik = Big::from_u128(square[i * n_state + k]);
+                if sik.is_zero() {
+                    continue;
+                }
+                for j in 0..n_state {
+                    let prod = sik
+                        .mul(&Big::from_u128(square[k * n_state + j]))
+                        .mul(&Big::from_u128(square[j * n_state + i]));
+                    trace = trace.add(&prod);
+                }
+            }
+        }
+        return trace;
+    }
+    panic!("transfer trace is coded for sides 1, 2, 3, 4, and 6");
 }
 
 struct Pair {
@@ -898,7 +929,7 @@ fn main() {
 
     println!("-- transfer trace against the surface sum on 2x2 x n --");
     for &(big_a, big_b) in &couplings {
-        for &n2 in &[1usize, 2, 4] {
+        for &n2 in &[1usize, 2, 3, 4, 6] {
             let shape = [2usize, 2, n2];
             let count = geometries
                 .iter()
