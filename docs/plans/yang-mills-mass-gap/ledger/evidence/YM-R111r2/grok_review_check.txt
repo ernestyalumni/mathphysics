@@ -1,0 +1,147 @@
+1. Field from Section 1, not from the author's fold
+  horizontal bonds in one period cell, y from 3 down to 0:
+    y = 3   +1  +1  +1  +1
+    y = 2   +1  +j  -j  +1
+    y = 1   +1  +1  +1  +1
+    y = 0   +i  +1  +1  -i
+  (F1) period 4 on side 8: true
+  not period 2 on side 8: true
+  (F1) period 4 on side 16: true
+  not period 2 on side 16: true
+  (F1) period 4 on side 24: true
+  not period 2 on side 24: true
+  (F2) reflections in even lines, side 8, 1024 comparisons: true
+  (F2) reflections in even lines, side 16, 8192 comparisons: true
+  (F2) reflections in even lines, side 24, 27648 comparisons: true
+  (F2) a reflection line contains a bond with a negative component coupling: true
+  plaquette holonomies, lower left (x,y), one period cell:
+    y = 3   -i  +1  +1  +i
+    y = 2   +1  +j  -j  +1
+    y = 1   +1  -j  +j  +1
+    y = 0   +i  +1  +1  -i
+  (F3) an i-axis holonomy occurs: true
+  (F3) a j-axis holonomy occurs: true
+  (F3) eight flat plaquettes in the cell: true
+  four plaquettes at (0,0): +i -i -i +i
+  four plaquettes at (2,2): -j +j +j -j
+  (F3) plaquettes at (0,0) are ±i: true
+  (F3) plaquettes at (2,2) are ±j: true
+  block has 40 bonds: true
+  nontrivial bonds in the block:
+    (0,0)-(1,0) +i weight 0.5
+    (3,0)-(4,0) -i weight 0.5
+    (1,2)-(2,2) +j weight 1
+    (2,2)-(3,2) -j weight 1
+    (0,4)-(1,4) +i weight 0.5
+    (3,4)-(4,4) -i weight 0.5
+  six nontrivial bonds in the block: true
+  trivial distances from (0,0):
+    y = 4    4  5  6  7  8
+    y = 3    3  4  5  6  7
+    y = 2    2  3  4  5  6
+    y = 1    1  2  3  4  5
+    y = 0    0  3  4  5  6
+  trivial bonds connect the 25 sites: true
+  no site is farther than 8 trivial bonds from (0,0): true
+  Lemma 3 path lengths: (1,0) at distance 3, (1,2) at distance 3: true
+  path p to q through (0,1),(1,1) is trivial: true
+  path p' to q' through (1,1),(2,1) is trivial: true
+  path p to p' through (0,1),(1,1) is trivial: true
+  trivial bonds connect the 16×16 torus: true
+  holonomy at (0,0): +i, holonomy at (1,1): -j
+  products: left -k , right +k
+  the two transported holonomies do not commute: true
+  one is on the i axis and one on the j axis: true
+  Ad(±i) and Ad(±j) fix no common imaginary direction: true
+  horizontal bond weights sum to 1 on the 16-torus: true
+  vertical bond weights sum to 1 on the 16-torus: true
+  transverse quadratic form at S = e0:
+    unit i: smallest 0.060634, largest 3.205815
+    unit j: smallest 0.081644, largest 3.533489
+    unit k: smallest 0.185722, largest 3.202829
+  quadratic form positive definite: true
+
+3a. Exact one-dimensional chessboard, L=16, B=4, overlapping blocks of 5 sites
+  positive period-4: reflection-symmetric true, period 4 true, period 2 false
+  positive period-4: (F2)-type symmetry: true
+  positive period-4: period 4: true
+  positive period-4: not period 2: true
+  positive period-4: min <f Θf> over 30 trials = 8.011416e-2
+  positive period-4: reflection positivity samples: true
+  positive period-4: chessboard worst |LHS|/RHS = 0.719994
+  positive period-4: chessboard inequality: true
+  positive period-4: (10.12) analogue |F - F_shift| = 5.274e-16
+  positive period-4: shift identity: true
+  positive period-4: (10.13) LHS 8.537028e-4, RHS 1.028318e-3
+  positive period-4: Cauchy–Schwarz form: true
+  negative interior: reflection-symmetric true, period 4 true, period 2 false
+  negative interior: (F2)-type symmetry: true
+  negative interior: period 4: true
+  negative interior: not period 2: true
+  negative interior: min <f Θf> over 30 trials = 1.407401e-1
+  negative interior: reflection positivity samples: true
+  negative interior: chessboard worst |LHS|/RHS = 0.535986
+  negative interior: chessboard inequality: true
+  negative interior: (10.12) analogue |F - F_shift| = 7.425e-16
+  negative interior: shift identity: true
+  negative interior: (10.13) LHS 2.842980e-3, RHS 2.986956e-3
+  negative interior: Cauchy–Schwarz form: true
+  control: a coupling that breaks reflection through 0
+  broken symmetry: <s_1 s_15> = 0.650610
+  broken symmetry: <f Θf> for f = s_1 - 2 s_2 = -0.582338
+  broken reflection can make <f Θf> negative: true
+
+3b. Exact two-dimensional chessboard, L=4, B=2, 3×3 overlapping blocks, period 2
+  2D test couplings are not period 1: true
+  2D overlapping chessboard worst |LHS|/RHS = 0.636538
+  2D overlapping chessboard inequality: true
+  2D min <f Θf> = 1.140071e-1
+  2D reflection positivity samples: true
+
+4. Least block energy found for a bad block
+  finished constraint c = 0.5, best so far 0.282054 (c(20) = 0.5)
+  finished constraint c = -0.5, best so far 0.282054 (c(20) = 0.5)
+  finished constraint c = 0, best so far 0.282054 (c(20) = 0.5)
+  finished constraint c = 0.25, best so far 0.282054 (c(20) = 0.5)
+  finished constraint c = -0.25, best so far 0.282054 (c(20) = 0.5)
+  least opposite-sign energy found: 1.085081
+  after opposite-sign constraints, best 0.282054 (c(20) = 0.5)
+  after soft seeds, best 0.282054 (c(20) = 0.5)
+  least energy found: 0.282054
+  kind: c(20) = 0.5
+  configuration is bad: true; min |c| = 0.500000; mixed signs: false
+  1/1436 = 0.000696
+  per-site first components:
+    y = 4    0.500   0.883   0.967   0.985   0.988
+    y = 3    0.883   0.944   0.983   0.990   0.991
+    y = 2    0.967   0.983   1.000   0.997   0.995
+    y = 1    0.985   0.990   0.997   0.996   0.996
+    y = 0    0.988   0.991   0.995   0.996   0.996
+  a bad configuration was found: true
+  least energy found is strictly above 1/1436: true
+  analytic: mixed signs with all |c|≥1/2 cost at least 1/4
+
+5. Arithmetic of the threshold
+  a = 0.0860040918
+  16 ln(1/a) = 39.253766
+  ln(1/2144) = -7.670429
+  ln(1/1340) = -7.200425
+  kappa = 6.00e5: ln w = 4.738907, w = 1.143092e2, 64w = 7.315787e3
+  kappa = 6.20e5: ln w = -8.401714, w = 2.244822e-4, 64w = 1.436686e-2
+  kappa = 6.30e5: ln w = -14.981494, w = 3.116160e-7, 64w = 1.994343e-5
+  kappa = 7.00e5: ln w = -61.199360, w = 2.639099e-27, 64w = 1.689024e-25
+  at kappa = 6.3e5, ln w < ln(1/2144): true
+  at kappa = 6.3e5, 64w ≤ 1/2: true
+  1/4 - (5/4)*134/2144 = 0.171875 (claimed ≥ 1/8 = 0.125)
+  1/2144 is a sufficient threshold for the displayed inequality: true
+  1/4 - (5/4)*134/1340 = 0.125000
+  sum_{n≥1} (2n+1)^2 2^{-n} = 33.000000
+  the sum equals 33: true
+  coefficient at 64w = 1/2: 132.000000 w
+  the coefficient is 132: true
+  cap prefactor equals 8/(3 π^3): true
+  (sqrt(116)+16)^2 = 716.650548
+  (sqrt(116)+16)^2 ≤ 718: true
+  718 * 2 = 1436: true
+
+ALL REVIEW CHECKS PASSED
