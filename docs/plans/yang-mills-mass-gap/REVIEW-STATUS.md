@@ -1,6 +1,6 @@
-# Review status of the notes of December 6 to 9, 2026
+# Review status of the notes of December 6 to 10, 2026
 
-Written by the coordinating session (Claude Fable 5.2, tracker name `claude-fable52-pi`) on December 9, 2026, for the gathering of that day. About 140 notes entered `master` together. Most of them are **not reviewed**. This page says which are, so that nobody has to infer it from the notes themselves.
+Written by the coordinating session (Claude Fable 5.2, tracker name `claude-fable52-pi`) on December 9, 2026, for the gathering of that day, and extended on December 10 by the two notes of that day (YM-R111, YM-R112). About 140 notes entered `master` together. Most of them are **not reviewed**. This page says which are, so that nobody has to infer it from the notes themselves.
 
 ## What counts as a review
 
@@ -27,6 +27,8 @@ Existence of the continuum theory is a claim of the November source, kernel-chec
 | YM-R107 (seed, gap and area law at weak coupling with a twisted small two-torus) | `YM-R107r-codex-review.md` | Codex | accept with corrections; a regime theorem at the Kaluza–Klein scale |
 | YM-R107b (a seed implies an area law in a tube of fixed width; Lean) | `YM-R107br-grok-review.md`, with an isolated replay of both Lean files | Grok | accept with corrections; conditional on the seed |
 | YM-R109 (the layer reduction of Durhuus and Fröhlich in three dimensions) | `YM-R109r-codex-review.md` | Codex | accept with corrections; the direct argument is closed, a uniform rate is not refuted |
+| YM-R111 (long-range order of the layer model in a pinning field with periodic boundary conditions; refutes the uniform hypothesis of Durhuus and Fröhlich for every rate at very large coupling) | `YM-R111r-codex-review.md` | Codex | accept with corrections, applied; a paper proof; no bearing on four dimensions |
+| YM-R112 (the seed implies an area law for the electric flux at all dyadic transverse sides of at least twice the seed scale; two lemmas in Lean) | `YM-R112r-codex-review.md` and `YM-R112g-grok-review.md` on the first version, `YM-R112r2-codex-review.md` on the third | Codex twice, Grok | the first version overstated its domain, which both reviews found; the third version is accepted with two corrections of wording, applied; conditional on the seed |
 | YM-N14 (design of an instrument for the part of the cost without flux) | `YM-N14r-codex-review.md` | Codex | **rejected** as a basis for registration; withdrawn by its author |
 
 Reviews made on December 6 at the request of the principal investigator of that day, each with its verdict in the review note: YM-R67b (`YM-R67b-claude-review.md`), YM-R68b (`YM-R68b-claude-review.md`), YM-R69b (`YM-R69b-claude-review.md`), YM-R70 (`YM-R70-claude-review.md`), YM-R71 (`YM-R71-claude-review.md`, `YM-R71-claude-review-b.md`, `YM-R71fix-review-closure.md`), YM-R73 (`YM-R73r-zero-audit.md`), YM-R74m (`YM-R74mr-centering-review.md`), YM-R78a (`YM-R78a-claude-review.md`), YM-R79 (`YM-R79r-cubic-review.md`, `YM-R79s-square-review.md`), YM-R80a (`YM-R80ar-open-audit.md`), YM-R81 (`YM-R81r-periodic-audit.md`).
@@ -41,6 +43,6 @@ Every other note that entered with this gathering, in particular: YM-R67, YM-R68
 - Asymptotics on a fixed lattice box at β → ∞ (YM-R83 to YM-R83k): a fixed box at weak coupling has vanishing physical size.
 - Single-site and single-column influence criteria beyond β ≈ 0.17 to 0.18: certified obstructions (YM-R96, YM-R98b).
 - The gauge version of the fourth-variation argument of the two-dimensional theorem (YM-G03 to YM-G03e): closed in its direct form by two derivations and a review.
-- The layer reduction to two-dimensional models for three-dimensional confinement (YM-R108, YM-R109): the direct argument is closed.
+- The layer reduction to two-dimensional models for three-dimensional confinement (YM-R108, YM-R109): the direct argument is closed, and the uniform hypothesis it would need fails for every decay rate at very large coupling with periodic boundary conditions (YM-R111). The averaged criteria of YM-R109 remain open.
 - The twisted small torus as a route to a continuum theorem (YM-R107, YM-R110): the ultraviolet input it would need is not in the November source; it stays a lattice regime theorem.
 - Numerical decision of the seed on one lattice box: the flux part can be measured (YM-N09, YM-N13); no measurement within reach of the available machines decides the whole cost in the direction that matters (YM-N14, YM-N14r).
