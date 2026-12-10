@@ -110,10 +110,54 @@ Each row is a page opened while writing `notes/YM-R122-literature-wide-tori.md`.
     The same page: "the \(U(1)\) representation that we found first was probably too large."
     The formula lines (4.4), (4.6), and (6.1) are in the file and were not transcribed. The numerical references cited there were not opened.
 
+15. **Friedli and Velenik, bibliography file, entry [134].**
+    Address: `https://www.unige.ch/~velenik/smbook/Bibliography.pdf`
+    The file header reads "Revised version, August 22 2017" and names S. Friedli and Y. Velenik.
+    Entry [134]: "Hans-Otto Georgii. Gibbs measures and phase transitions, volume 9 of de Gruyter Studies in Mathematics."
+    The next lines of the same entry: "Walter de Gruyter & Co., Berlin, second edition, 2011."
+    This entry is a bibliographic line. It is not Chapter 11.
+
+16. **Georgii, contents of the 1988 edition.**
+    Address: `https://d-nb.info/880793589/04`
+    The page header reads "Hans-Otto Georgii" and "Gibbs Measures and Phase Transitions", and the imprint line reads "Walter de Gruyter" and "Berlin • New York 1988".
+    Contents line: "Chapter 11 Markov fields on the integers II".
+    Further contents lines on the same page: "11.1 Boundary laws, uniqueness, and non-existence"; "11.2 The Spitzer-Cox example of phase transition"; "11.3 Kalikow's example of phase transition"; "11.4 Spitzer's example of totally broken shift-invariance".
+    The page is a table of contents of the 1988 edition. It is not the 2011 chapter numbered [134], and it displays no theorem.
+
+17. **Georgii, 2011, page 210, restricted view.**
+    Address: `https://books.google.com/books?id=3vMCnvMH-hkC&pg=PA210`
+    The page title is "Gibbs Measures and Phase Transitions".
+    The only text returned for that page is a restricted-view notice. No sentence of the 2011 book was read. The page number 210 is the 1988 contents' page for section 11.1, not a verified page of the 2011 chapter. The notice supports nothing.
+
+18. **Cao, Nissim, and Sheffield, arXiv:2505.16585, HTML, with the abstract page for the version line.**
+    Addresses: `https://ar5iv.labs.arxiv.org/html/2505.16585` and `https://arxiv.org/abs/2505.16585`
+    The abstract page says "last revised 26 Sep 2025 (this version, v3)".
+    Theorem 1.1, from the HTML: "there exists \(\beta_0(d)>0\) such that for all \(\beta\le\beta_0(d)\) and all \(N\ge 1\)".
+    The display of that theorem is \(|\langle W_\ell\rangle_{\Lambda,\beta,N}|\le C_{1,d}C_N^{|\ell|}\exp(-C_{2,d}\,\mathrm{area}(\ell))\).
+    The sentence after the display: "where \(|\ell|\) denotes the perimeter of \(\ell\), and \(C_{1,d},C_{2,d}\) are constants depending on \(d\), and \(C_N\) is a constant depending on \(N\)."
+    Introduction: "gave a sufficient condition for area law to hold, in terms of a strong enough mass gap assumption."
+    The same introduction, of a decay result that was not opened: "it is unclear to us how to use the results of [SZZ23] to show area law".
+    Bibliography entry [Cha21]: "A probabilistic mechanism for quark confinement." The journal line on that entry names Communications in Mathematical Physics, 385(2):1007–1039, 2021.
+    The HTML attributes the failure of the four-dimensional \(U(1)\) area law at large \(\beta\) to Fröhlich and Spencer. That article was not opened.
+
+19. **Dobrushin and Shlosman, 1985, publisher preview of the first pages.**
+    Address: `https://page-one.springer.com/pdf/preview/10.1007/978-1-4899-6653-7_20`
+    The chapter page `https://link.springer.com/chapter/10.1007/978-1-4899-6653-7_20` names the same chapter, pp. 347–370, and says the body is subscription content. The preview is the text used below.
+    The preview header reads "CONSTRUCTIVE CRITERION FOR THE UNIQUENESS OF GIBBS FIELD" and names R. L. Dobrushin and S. B. Shlosman. The copyright line on the preview reads 1985.
+    Quotation: "if for some \(V\) the condition \(C_V\) holds for the interaction \(U\), then the Gibbs state with this interaction is unique."
+    Quotation: "Under the conditions \(C_V\) some property of exponential decay of correlations can be proven."
+    The preview refers to displays (3.10) and (3.11). Those displays are not on the loaded pages. The formula of \(C_V\) was not read. The extraction breaks after the uniqueness statement, and the broken lines were not repaired.
+
+20. **Citation list for arXiv:2006.16229.**
+    Address: `https://api.semanticscholar.org/graph/v1/paper/ARXIV:2006.16229/citations?fields=title,year,externalIds,url,openAccessPdf&limit=25`
+    The list names arXiv:2505.16585 among the citing titles. That paper is row 18. The other titles on the list were not opened and support nothing.
+
 ## Searches that did not produce an opened theorem
 
 - `site:arxiv.org Duminil-Copin gauge theory Wilson loop`, and a second query with "lattice gauge" or "Ising gauge". The opened hits were not a gauge-theory area law. Row 11 is percolation and the Ising model, not a gauge theory. No theorem of Duminil-Copin on lattice gauge theory was opened.
 - Direct requests for the two INSPIRE records of the 1978 paper and of Mack and Petkova returned no article text. The texts used above are rows 13 and 14.
 - Osterwalder and Seiler (1978), Göpfert and Mack (1982), and Simon and Yaffe (1982) were not opened.
 - A search for a transfer-matrix bound comparing two finite periodic volumes returned no theorem display other than row 10.
-- Forward citations of arXiv:2006.16229, beyond the papers already in this file, were not opened.
+- Forward citations of arXiv:2006.16229, other than row 18 and the papers already compared above, were not opened. The list is row 20.
+- A request for page 210 of Georgii, second edition, 2011, returned a restricted-view notice. Chapter 11 of that edition was not opened. Row 16 is the 1988 contents, not that chapter.
+- The formula of \(C_V\) in Dobrushin and Shlosman (1985), and the companion chapter on pp. 371–403, were not opened. Row 19 is the publisher preview of the first pages.
