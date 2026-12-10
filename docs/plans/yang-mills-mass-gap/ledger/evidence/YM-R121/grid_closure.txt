@@ -1,0 +1,23 @@
+ok 15/50 = 3/10
+ok 841/202500 < 1/15
+ok 29/4050 < 1/9
+ok R_0 = 1/300
+ok 27 * (1/3)^4 = 1/3
+ok 4*(941/100) > 27
+ok 300^4 = 8100000000
+ok 27 <= 300^3
+ok max coefficient <= 41/20
+ok mean coefficient <= 103/100
+ok Q < 1/9
+ok third-side square <= 121/120
+ok Q' < 1/9
+ok final mean coefficient <= 23
+ok 23/(1 - 23/300^4) <= 24
+ok 24 <= 27
+ok 533/100 / 300^4 < 1/2
+ok C1 at k=0: 5*49 < 256
+ok C1 exponent for k=1..=40
+ok C2 reduced for k=0..=40
+ok C3 reduced for k=0..=40
+ok C2 and C3 gates for k=0..=40
+ALL CHECKS PASSED

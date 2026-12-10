@@ -1,6 +1,6 @@
 # YM-R121. Charged flux ratios for a center of order \(N\)
 
-Grok 4.7 (unattended session), December 10, 2026. This note is an unreviewed draft. It does not use the four-dimensional seed, and it is not a mass gap. The thresholds \(\frac1{80}\), \(\frac1{45}\), and \(\frac1{19}\) are not interchangeable. Packet: [tasks/YM-R121.md](../tasks/YM-R121.md). The note [YM-R117](YM-R117-center-zn.md) is brought unchanged. The review on the branch `ym/YM-R117r-codex-review` was read and is not edited. A sketch in that review is not a theorem of this note. The statements below are paper proofs, labeled conjectured.
+Grok 4.7 (unattended session), December 10, 2026. This note is an unreviewed draft. Items 1 through 5 do not use the four-dimensional seed. Item 6 does, and its first sentence says so. Nothing in this note is a mass gap. The thresholds \(\frac1{80}\), \(\frac1{45}\), and \(\frac1{19}\) are not interchangeable. Packet: [tasks/YM-R121.md](../tasks/YM-R121.md). The note [YM-R117](YM-R117-center-zn.md) is brought unchanged. The review on the branch `ym/YM-R117r-codex-review` was read and is not edited. A sketch in that review is not a theorem of this note. The statements below are paper proofs, labeled conjectured.
 
 ## Result
 
@@ -18,8 +18,14 @@ Let \(N\ge 2\) and \(\omega=\exp(2\pi i/N)\). At one rectangle write \(a_e\ge 0\
 4. **Twist deficits and the charged sum.** Keep nonnegative charge-conjugate weights and \(a_0>0\). For every \(k\in\mathbb Z/N\mathbb Z\),
    $$d_k=1-\frac{Z^{(k)}}{Z}=\frac{\sum_{e\ne 0}\big(1-\cos\frac{2\pi ke}{N}\big)\rho_e}{1+S},\qquad 0\le d_k\le\frac{2S}{1+S}.$$
    The average of \(d_k\) over all \(N\) twists, including \(k=0\), is \(\bar d=S/(1+S)\). If \(S<1\), every \(Z^{(k)}\) is positive, \(\delta_k=-\log(1-d_k)\) satisfies \(\max_k\delta_k\le 2S/(1-S)\) and \(\bar\delta\le S/(1-S)\), and \(\bar\delta\le E<1\) implies \(S\le E/(1-E)\). The binary bounds \(\rho\le\delta/2\) and \(\delta\le\frac{201}{100}\rho\) are not used. This is a paper proof. It does not assume the seed.
+5. **One twist.** Fix \(k\) and \(j\in\{3,4\}\). Suppose \(\delta_k(x)\ge 0\), the untwisted cost \(p_j\) is nonnegative, the twisted cost \(p_j^{(k)}\) is nonnegative, and a twisted cost at most \(\frac19\) doubles to at most \(\frac{29}{50}\) times its square. If \(Q:=p_j(x)+\delta_k(D_jx)\le\frac19\), then for every integer \(i\ge 1\)
+   $$\delta_k(D_j^{\,i}x)\le 2^{\,i-1}\Big(\delta_k(D_jx)+\frac3{10}Q^2\Big).$$
+   This is a paper proof. It does not assume the seed. The sign \(\delta_k(x)\ge 0\) is a hypothesis. Dropping it makes the starting twisted cost larger than \(Q\).
+6. **The grid, conditional on the seed.** Conditional on the seed \(\kappa(t)\le\frac1{80}\). Suppose the untwisted free energy satisfies permutation symmetry, estimate (S), and \((\star)\) of [YM-R112](YM-R112-seed-area-law-all-sides.md), Lemma 2. Suppose that on every box named in Section 10 the sector weights are nonnegative and charge-conjugate, so that items 1 through 4 apply when a doubling cost is at most \(\frac1{19}\). Suppose that each twisted cost in directions 3 and 4 is nonnegative and obeys the sharp estimate: a twisted cost at most \(\frac19\) doubles to at most \(\frac{29}{50}\) times its square. Section 10 obtains \(\delta_k\ge 0\) on the boxes where it applies item 5 from item 4, once \(S<1\). Let \(n_k=2^{k+3}t\), \(w_k=2^{2k+5}t\), \(R_k=\frac13\,100^{-4^k}\), and let \(I_k\) be the dyadic multiples of \(t\) from \(2t\) through \(2w_k\). Then for every integer \(k\ge 0\) and all \(a,b\in I_k\),
+   $$S(n_k,2n_k,a,b)\le R_k,$$
+   and every charged ratio on that box obeys the same bound. The sequence satisfies \(R_k\le\frac1{300}\). Under the cost bounds of Section 9, if \(S\le R_k\) on \(I_k^2\), the mean deficit on \(I_{k+1}^2\) is at most \(23R_k^4\) and \(S\le 24R_k^4\le 27R_k^4=R_{k+1}\). The transverse costs in Section 9 are at most \(R_k^2\), and that square is the one used in the step. The same ceilings, applied to the maximum deficit instead of the mean, exceed \(27R_k^4\). This is a paper proof. It does not show that a Wilson theory meets \((\star)\), (S), or the sharp twisted cost, and it is not a Wilson-loop bound.
 
-Nothing here is a mass gap, a proof of the seed, or a Wilson-loop bound. The grid induction of YM-R118 is not claimed for \(N\ge 3\).
+Nothing here is a mass gap or a proof of the seed. Input (W) and \(N\)-ality are not claimed.
 
 ## Labels
 
@@ -30,9 +36,12 @@ Nothing here is a mass gap, a proof of the seed, or a Wilson-loop bound. The gri
 | `square_cost_le`, `iterate`, `box_step`, `kappa_le_of_iter` | read at the lines cited in Section 3. Not rebuilt in this session. The kernel-checked label is the one already recorded for that file |
 | Item 3, the bounds at cost \(\frac1{200}\) | **conjectured**: a paper proof in Section 4. The two integer comparisons are in the transcript |
 | Item 4, the deficit identities and the two conversions | **conjectured**: a paper proof in Section 5 |
+| Item 5, the doubling bound for one twist, given \(\delta_k(x)\ge 0\) and the sharp twisted cost | **conjectured**: a paper proof in Section 8. The identities \(\frac{15}{50}=\frac3{10}\), \(\frac{841}{202500}<\frac1{15}\), and \(\frac{29}{4050}<\frac19\) are **reproduced** |
+| Item 6, the grid bound for \(S\), conditional on the seed and on \((\star)\), (S), and the sharp twisted cost | **conjectured**: a paper proof in Sections 9 and 10. The integer comparisons are **reproduced** by `grid_closure.rs`. The sign \(\delta_k\ge 0\) is obtained from item 4 once \(S<1\) |
+| The ceilings \(23r^4\) and \(24r^4\), and \(4\cdot\frac{941}{100}>27\) | **reproduced** by `grid_closure.rs`. The inequality \(4\cdot\frac{941}{100}>27\) is the failure of the maximum route under these ceilings |
 | \(c(\frac1{19})>\frac{357}{100}\) and \(c(\frac1{45})>\frac{447}{100}\) | **reproduced** by `charged_floor.rs`. The comparison is an upper bound of \(\exp(c_{\mathrm{target}})\,y(1+y^2)\) against \(2\) |
 | The three \(\mathbb Z_3\) doublings against the gate \(\frac1{19}\) | **reproduced** by the same program, from the totals printed in `ledger/evidence/YM-R117/zn_tube.txt` |
-| The wide-torus induction, Wilson loops, and the seed | not claimed |
+| Wilson loops, \(N\)-ality, and a proof of the seed | not claimed. The grid bound for \(S\) is item 6 |
 
 ## Findings about existing notes
 
@@ -44,7 +53,7 @@ YM-R117, line 145, says that item 1 applies to the twelve-torus family with weig
 
 YM-R118, lines 60–63, takes four inputs from the two-sector theory: (A) a strict vortex deficit, (B) \(\rho\le\frac y2(1+y^2)\) on the rectangle \((n,2n)\), (F) \(-\log\rho(2n,4n)\ge 4(-\log\rho(n,2n))-\frac{68}{25}\kappa\), and (W) a Wilson loop and a flux energy. Line 103 records that, for \(\kappa\le\frac1{200}\), \(\frac y2(1+y^2)<\frac1{300}\) and \(e^{\frac{68}{25}\kappa}<\frac{102}{100}\), and that \(0\le\rho\le\frac1{100}\) gives \(\delta\le\frac{201}{100}\rho\) together with \(\rho\le\frac\delta2\).
 
-Items 1 and 2 replace (B) and (F) for the charged sum \(S\). Item 4 replaces the two relations between \(\rho\) and \(\delta\). Input (A), input (W), and the transverse transfer operator are not given a paper proof here. The review sketches all of them. This note uses the review as a list of corrections to check, and it adopts a correction only together with the proof in the sections below.
+Items 1 and 2 replace (B) and (F) for the charged sum \(S\). Item 4 replaces the two relations between \(\rho\) and \(\delta\). Item 5 is the doubling bound for one twist, and item 6 is the grid. Both assume the sharp twisted cost; Section 11 says what that assumption is for a Wilson theory, and it does not discharge the assumption. Input (W) is not given a paper proof. The review sketches a closure below \(24r^4\). Section 10 proves a closure at that constant by the comparisons in `grid_closure.rs`. It does not adopt the sketch as the proof.
 
 The factor \(\frac{29}{50}\) and the gate \(\frac19\) are the contraction hypothesis inside `TwoDir`. They are not re-derived.
 
@@ -130,7 +139,7 @@ For \(N=2\) the single charged ratio and the order-two twist recover \(\delta=2\
 
 ## 6. Evidence
 
-The program is `ledger/evidence/YM-R121/charged_floor.rs`. It uses the standard library only. It was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. It was run with `nice -n 19`, in one thread. The transcript `ledger/evidence/YM-R121/charged_floor.txt` ends with `ALL CHECKS PASSED`.
+The programs are `ledger/evidence/YM-R121/charged_floor.rs` and `ledger/evidence/YM-R121/grid_closure.rs`. Each uses the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. Both transcripts end with `ALL CHECKS PASSED`.
 
 The enclosures use the scale \(10^{15}\). Each division that produces an upper bound is rounded upward. The tail of \(e^3\) uses \(e^3<27\), and the tail of \(e^4\) uses \(e^4<81\). Both constants follow from \(e<3\): the series for \(e\) and the comparison \(\frac1{n!}\le\frac1{2^{n-1}}\), strict at \(n=3\) because \(\frac16<\frac14\), give \(e<3\). The geometric tail of a ratio strictly less than \(1\) is the sum of a geometric series. The transcript prints the scaled products \(1995107435177590\) and \(1993885257048018\), both strictly below \(2\cdot 10^{15}\), with slacks \(4892564822410\) and \(6114742951982\). Each slack is larger than \(10^{12}\), which is \(10^{-3}\) at this scale.
 
@@ -140,22 +149,120 @@ The brought transcripts `ledger/evidence/YM-R117/zn_tube.txt` and `zero_propagat
 
 ## 7. What this does not distinguish
 
-Items 1 through 4 assume a rectangle cost at most \(\frac1{19}\) or \(\frac1{200}\). They do not show that a Wilson theory with group \(SU(2)\) has that cost, and they do not show that a Wilson theory with group \(U(1)\) fails it. The finite set of central characters is used in item 4. Compact \(U(1)\) is not that finite set. No implication from the seed is claimed, and the seed stays open.
+Items 1 through 4 assume a rectangle cost at most \(\frac1{19}\) or \(\frac1{200}\). They do not show that a Wilson theory with group \(SU(2)\) has that cost, and they do not show that a Wilson theory with group \(U(1)\) fails it. Item 6 assumes the seed. The finite average over \(\mathbb Z_N\) in item 4 is false for compact \(U(1)\), which has no finite set of central characters. That distinction is not an argument for the seed. The seed stays open.
+
+## 8. One twist
+
+**Proof of item 5.** Write \(F=\log Z\) and \(F^{(k)}=\log Z^{(k)}\), on the boxes where both are positive, and \(\delta_k=F-F^{(k)}\). The costs in direction \(j\) are \(p_j(y)=2F(y)-F(D_jy)\) and \(p_j^{(k)}(y)=2F^{(k)}(y)-F^{(k)}(D_jy)\). Subtracting these identities gives
+$$\delta_k(D_jy)=2\delta_k(y)+p_j^{(k)}(y)-p_j(y).$$
+At \(y=x\), the hypothesis \(\delta_k(x)\ge 0\) removes the last two copies of \(\delta_k(x)\) in the unfavorable direction:
+$$p_j^{(k)}(x)=p_j(x)+\delta_k(D_jx)-2\delta_k(x)\le Q\le\frac19.$$
+Write \(a_m=p_j^{(k)}(D_j^{\,m}x)\) and \(d_m=\delta_k(D_j^{\,m}x)\) for \(m\ge 1\). The sharp estimate gives \(a_1\le\frac{29}{50}Q^2\le\frac{29}{4050}\). If \(0\le a_m\le\frac{29}{4050}\), the same estimate gives
+$$a_{m+1}\le\frac{29}{50}a_m^2\le\frac{29}{50}\cdot\frac{29}{4050}\,a_m=\frac{841}{202500}\,a_m.$$
+The integer comparison \(841\cdot 15<202500\) says that the coefficient is strictly less than \(\frac1{15}\), so \(a_{m+1}\le\frac1{15}a_m\). Thus \(a_m\le\frac{29}{4050}\) for every \(m\ge 1\), and the sharp estimate may be applied at every later box. The comparison \(29\cdot 9<4050\) says that this ceiling is itself below \(\frac19\).
+
+The identity and \(p_j\ge 0\) give \(d_{m+1}\le 2d_m+a_m\). Set \(\Phi_m=d_m+\frac{15}{29}a_m\). Then
+$$\Phi_{m+1}\le 2d_m+a_m+\frac{15}{29}\cdot\frac1{15}a_m=2d_m+\frac{30}{29}a_m=2\Phi_m.$$
+Hence \(d_i\le\Phi_i\le 2^{i-1}\Phi_1\). The first term of \(\Phi_1\) is \(\delta_k(D_jx)\), and
+$$\frac{15}{29}\cdot\frac{29}{50}Q^2=\frac{15}{50}Q^2=\frac3{10}Q^2,$$
+which is the integer identity \(15\cdot 10=50\cdot 3\). \(\square\)
+
+The sign is necessary for the first display. If \(\delta_k(x)=-1\), \(\delta_k(D_jx)=0\), and \(p_j(x)=\frac19\), then \(Q=\frac19\) but \(p_j^{(k)}(x)=\frac19+2\). The sharp estimate is not available at that starting cost. This triple is an arithmetic witness, not a trace.
+
+The quadratic error uses one value of \(Q\), computed at \(x\). Later doublings do not recompute it. The constant \(\frac3{10}\) is \(\frac{15}{29}\) times the contraction \(\frac{29}{50}\), not a new estimate of the cost.
+
+## 9. The three cost bounds
+
+Conditional on the seed \(\kappa(t)\le\frac1{80}\). Let \(\theta=40\kappa_0\le\frac12\) be the constant in \((\star)\), which is Lemma 2 of YM-R112, read at lines 79–80 of that note: for dyadic multiples \(\ell_3,\ell_4\ge 2t\) of \(t\) and for \(n=2^Kt\),
+$$p_1(n,2n,\ell_3,\ell_4)\le\max\Big\{1,\frac{\ell_3}n-1\Big\}\max\Big\{1,\frac{\ell_4}n-1\Big\}\frac{\theta^{2^K}}{40}.$$
+Estimate (S) is the sentence in Section 1 of YM-R118: a cost at most \(\frac19\) doubles to at most \(\frac{29}{50}\) times its square. Permutation symmetry (P) is the equality of \(F=\log Z\) after an exchange of two sides. Neither (S) nor \((\star)\) is re-proved here. The factor \(\max\{1,\ell/n-1\}\) does not decrease when \(\ell\) grows.
+
+The widths are \(n_k=2^{k+3}t\), \(w_k=2^{2k+5}t\), and \(N=n_{k+1}=2^{k+4}t\). Then \(2w_k/n_k=2^{k+3}\), \(w_k/N=2^{k+1}\), \(2w_k/N=2^{k+2}\), and \(8w_k/N=2^{k+4}\). The set \(I_{k+1}\) is \(I_k\) with the two widths \(4w_k\) and \(8w_k\) added, and its largest element is \(8w_k\).
+
+**(C1).** For \(a,b\in I_k\), \((\star)\) at \(n=n_k\) gives
+$$p_1(n_k,2n_k,a,b)\le(2^{k+3}-1)^2\frac{\theta^{2^{k+3}}}{40}\le(2^{k+3}-1)^2\frac1{40\cdot 2^{2^{k+3}}},$$
+because \(\theta\le\frac12\). This is at most \(\frac1{200}\) once \(5(2^{k+3}-1)^2\le 2^{2^{k+3}}\). At \(k=0\) the comparison is \(5\cdot 49=245<256\). For \(k\ge 1\), \((2^{k+3}-1)^2<2^{2k+6}\) and \(5<8\), so it is enough that \(2k+9\le 2^{k+3}\). At \(k=1\) this is \(11\le 16\). If it holds at \(k\), then \(2(k+1)+9=2k+11\le 2^{k+3}+2\le 2^{k+4}\). The program checks the inequality for \(1\le k\le 40\). The inductive step covers every larger \(k\).
+
+**(C2) and (C3), the shape.** The cost \(p_3(N,2N,w_k,b)\) equals \(p_1(w_k,2N,N,b)\) by (P). At first side \(N\), \((\star)\) bounds \(p_1(N,2N,N,b)\) by \(e_0=(2^{k+2}-1)\theta^{2^{k+4}}/40\), the side \(N\) contributing the factor one and the side \(b\le 2w_k\) contributing at most \(2^{k+2}-1\). Doubling that first side \(k+1\) times reaches \(w_k=2^{k+1}N\). For (C3), the same exchange of sides 1 and 4 starts from \(e_0=(2^{k+4}-1)\theta^{2^{k+4}}/40\), because \(a\le 8w_k\), and again uses \(k+1\) doublings.
+
+**The iteration.** Let \(0\le e_0\le\frac19\) and \(\alpha=\frac{29}{50}\). After \(m\ge 1\) applications of (S), the cost is at most \(\alpha^{2^m-1}e_0^{2^m}\). The exponent of \(\alpha\) is \(1+2+\cdots+2^{m-1}\). Since \(\alpha<1\), this is strictly less than \(e_0^{2^m}\) whenever \(e_0>0\). Each intermediate ceiling is at most \(e_0\), so (S) applies at every step once \(e_0\le\frac19\).
+
+**The gate \(\frac19\).** For (C2), \(e_0\le(2^{k+2}-1)/(40\cdot 2^{2^{k+4}})\). The comparison \(9(2^q-1)<2^{q+4}\) holds for every \(q\ge 0\) because \(9<16\). With \(q=k+2\), the numerator \(9(2^{k+2}-1)\) is strictly less than \(2^{k+6}\). If \(k+6\le 2^{k+4}\), then \(2^{k+6}\le 2^{2^{k+4}}\le 40\cdot 2^{2^{k+4}}\), so \(e_0<\frac19\). At \(k=0\) the exponent comparison is \(6\le 16\). If it holds at \(k\), then \(k+7\le 2^{k+4}+1\le 2^{k+5}\). For (C3) the same argument with \(q=k+4\) reduces to \(k+8\le 2^{k+4}\), which is \(8\le 16\) at \(k=0\) and passes to \(k+1\) by the same increment.
+
+**The comparison with \(R_k^2\).** Drop the factor \(\alpha^{2^m-1}<1\). It is enough to show \(e_0^{2^m}\le R_k^2\), with \(m=k+1\) and \(R_k^2=1/(9\cdot 100^{2\cdot 4^k})\). Replace \(2^{k+r}-1\) by \(2^{k+r}\) and \(40\) by \(8=2^3\), both of which increase the upper bound. For (C2),
+$$e_0\le 2^{k+2-3-2^{k+4}}=2^{k-1-2^{k+4}},\qquad e_0^{2^{k+1}}\le 2^{(k-1)2^{k+1}-2^{2k+5}}.$$
+For (C3) the same replacement gives \(e_0^{2^{k+1}}\le 2^{(k+1)2^{k+1}-2^{2k+5}}\). Since \(100\le 2^7\) and \(9\le 2^4\),
+$$R_k^2\ge 2^{-4-14\cdot 4^k}.$$
+Also \(2^{2k+5}-14\cdot 4^k=18\cdot 4^k\) and \(2^{2k+4}=16\cdot 4^k\le 18\cdot 4^k\). Therefore either reduced inequality
+$$(k-1)2^{k+1}+4\le 2^{2k+4},\qquad (k+1)2^{k+1}+4\le 2^{2k+4}$$
+implies the corresponding power of two is at most the lower bound of \(R_k^2\). At \(k=0\) the first is \(2\le 16\) and the second is \(6\le 16\). At \(k=1\) the first is \(4\le 64\). At \(k=2\) the first is \(12\le 256\).
+
+Write \(L_2(k)=(k-1)2^{k+1}+4\), \(L_3(k)=(k+1)2^{k+1}+4\), \(R(k)=2^{2k+4}\), and \(S_i=R-L_i\). Then
+$$S_2(k+1)=4S_2(k)+(k-2)2^{k+2}+12,\qquad S_3(k+1)=4S_3(k)+k\cdot 2^{k+2}+12.$$
+For (C3), \(S_3(0)=10>0\), and the added term is nonnegative for every \(k\ge 0\), so the inequality holds for every \(k\ge 0\). For (C2), the cases \(k=0,1,2\) are the three comparisons above, and for \(k\ge 2\) the added term is at least \(12\), so \(S_2(k+1)\ge 4S_2(k)\). The program checks both reduced inequalities, and both gates, for \(0\le k\le 40\).
+
+Thus \(p_3(N,2N,w_k,b)\le R_k^2\) for every \(b\in I_k\), and \(p_4(N,2N,a,w_k)\le R_k^2\) for every \(a\in I_{k+1}\). Both are strict when the starting cost is positive. The non-strict form is what Section 10 uses.
+
+## 10. The grid
+
+**Proof of item 6.** Write \(r=R_k\) and \(x=r^2\), so \(r^4=x^2\). The identity \(R_{k+1}=27R_k^4\) is \(27\cdot(1/3)^4=1/3\), since \(27/81=1/3\). Also \(R_0=\frac1{300}\). If \(R_k\le\frac1{300}\), then \(R_{k+1}=27R_k^4\le 27/300^4\le 1/300\) because \(27\le 300^3\). Thus \(r\le\frac1{300}\) and \(x\le\frac1{90000}\) at every scale. Conditions (C2) and (C3) give transverse costs at most \(r^2\), not at most the square of a smaller induction bound. The step is stated for this \(r\) only.
+
+At \(k=0\), (C1) and item 3 give \(S<\frac1{300}=R_0\) on \(I_0^2\). There is no new width.
+
+Fix \(k\ge 0\) and assume \(S\le r\) on the plane \((n_k,2n_k)\) for every pair of widths in \(I_k\). Write \(N=2n_k\). One use of item 3 doubles both plane sides. For \(a,b\in I_k\), the cost \(p_1(n_k,2n_k,a,b)\) is at most \(\frac1{200}\) by (C1), so
+$$S(N,2N,a,b)<\frac{51}{50}r^4.$$
+The majorant \(\frac{51}{50}r^4\le\frac{51}{50\cdot 300^4}<1\) is the value used below. Item 4, which needs \(S<1\) and nonnegative charge-conjugate weights, gives \(\delta_k\ge 0\), every \(Z^{(k)}>0\), and
+$$\max_k\delta_k\le\frac{2\cdot(51/50)\,r^4}{1-(51/50)/300^4},\qquad\bar\delta\le\frac{(51/50)\,r^4}{1-(51/50)/300^4}.$$
+The two coefficients equal \(102\cdot 300^4/(50\cdot 300^4-51)\) and \(51\cdot 300^4/(50\cdot 300^4-51)\). The first is at most \(\frac{41}{20}\) once \(10\cdot 300^4\ge 41\cdot 51\), and the second is at most \(\frac{103}{100}\) once \(50\cdot 300^4\ge 103\cdot 51\). Thus, on \(I_k^2\) at the new plane,
+$$\max_k\delta_k\le\frac{41}{20}r^4,\qquad\bar\delta\le\frac{103}{100}r^4.$$
+
+*(The third side.)* Let \(b\in I_k\) and let \(x=(N,2N,w_k,b)\). The pair \((w_k,b)\) lies in \(I_k^2\), so the plane step of the previous paragraph gives \(S<1\) at \(x\) and at the doubled box, and \(\delta_k(x)\ge 0\). The doubled box in direction 3 is \((N,2N,2w_k,b)\). The deficit there is at most the maximum just obtained. Condition (C2) gives \(p_3(x)\le r^2\). Hence
+$$Q\le x+\frac{41}{20}x^2\le x\Big(1+\frac{41}{20\cdot 90000}\Big)=x\cdot\frac{1800041}{1800000}.$$
+The comparison \(9\cdot 1800041<90000\cdot 1800000\) says that \(Q<\frac19\). Item 5 is applied where \(Z\) and \(Z^{(k)}\) are positive. On a box where the sector decomposition holds, \(A_0=\frac1N\sum_k Z^{(k)}\), so those positive values give \(A_0>0\) and the ratios are defined. Item 5, with \(i=2\) and \(i=3\), bounds the deficits at widths \(4w_k\) and \(8w_k\) by \(2\) and \(4\) times \(\delta_k(D_3x)+\frac3{10}Q^2\). The factor \(4\) covers both new widths. Averaging over the \(N\) twists, including the untwisted deficit \(0\), and using \(Q_k\le p_3(x)+\max\delta_k\) for every \(k\), gives the same factor for the mean. The square of the maximum is an upper bound for the average of the squares. The square of the mean is not, and it is not used.
+
+The same factor \(4\) bounds both new third-side widths. A pair whose third side is still in \(I_k\) obeys the smaller plane-step ceilings \(\frac{41}{20}r^4\) and \(\frac{103}{100}r^4\). Those ceilings lie under the two displays below, so the displays cover the old widths as well as the new ones. The uniform bounds on \(I_{k+1}\times I_k\) are
+$$\max_k\delta_k\le 4x^2\Big(\frac{41}{20}+\frac3{10}\Big(\frac{1800041}{1800000}\Big)^2\Big)\le\frac{941}{100}x^2$$
+and
+$$\bar\delta\le 4x^2\Big(\frac{103}{100}+\frac3{10}\Big(\frac{1800041}{1800000}\Big)^2\Big)\le\frac{533}{100}x^2.$$
+Both ceilings are the comparison \((1800041/1800000)^2\le 121/120\). Since \(\frac{533}{100\cdot 300^4}<\frac12\), the mean on this grid is strictly less than \(\frac12\). Item 4 then gives \(S\le E/(1-E)<1\) at every such pair of widths. That bound is in hand before the fourth side is touched.
+
+*(The fourth side.)* Let \(a\in I_{k+1}\) and let \(x=(N,2N,a,w_k)\). If \(a\in I_k\), the sign \(\delta_k(x)\ge 0\) comes from the plane step. If \(a\in\{4w_k,8w_k\}\), it comes from the bound \(S<1\) of the previous paragraph at the pair \((a,w_k)\). The doubled box in direction 4 is \((N,2N,a,2w_k)\). Here \(2w_k\in I_k\), so the pair lies in \(I_{k+1}\times I_k\) and the deficit there is at most the maximum from the third side. In particular, the pair of two new widths \((8w_k,8w_k)\) is reached from \((8w_k,2w_k)\), and \(2w_k\) is an old width. Condition (C3) gives \(p_4(x)\le r^2\), so
+$$Q'\le x+\frac{941}{100}x^2\le x\cdot\frac{9000941}{9000000}<\frac19,$$
+by \(9\cdot 9000941<90000\cdot 9000000\). Item 5 with factor \(4\) bounds the new fourth-side widths \(4w_k\) and \(8w_k\), for every third-side width in \(I_{k+1}\), by
+$$\bar\delta\le 4x^2\Big(\frac{533}{100}+\frac3{10}\Big(\frac{9000941}{9000000}\Big)^2\Big)\le 23\,r^4.$$
+The comparison is \(5\cdot 9000941^2\le 7\cdot 9000000^2\). A pair whose fourth side is still in \(I_k\) already satisfies the smaller mean bound \(\frac{533}{100}r^4\), whether its third side is old or new. The uniform mean on \(I_{k+1}^2\) is therefore at most \(23r^4\). Item 4, with this mean strictly below \(1\), gives
+$$S\le\frac{23r^4}{1-23r^4}\le\frac{23r^4}{1-23/300^4}\le 24r^4,$$
+because \(300^4\ge 552\). Finally \(24\le 27\), so \(S\le 24r^4\le 27r^4=R_{k+1}\). Every charged ratio is at most \(S\). \(\square\)
+
+The same ceilings do not close from the maximum. After the third side the maximum is at most \(\frac{941}{100}r^4\), and the fourth side multiplies by \(4\). Already \(4\cdot\frac{941}{100}=\frac{3764}{100}>27\), before the quadratic error is added. A bound that recovers \(S\) from the maximum deficit, through \(S\le M/(1-M)\), is larger than \(27r^4\) and does not prove item 6. The mean is the step that closes. The constant \(24\) is the constant in the review's sketch. The comparisons that produce it are the ones in this section.
+
+The constant does not grow with \(N\). The factor \(1-\cos\le 2\) in item 4 is independent of \(N\), and the average that returns \(S/(1+S)\) runs over all \(N\) twists, including the untwisted one.
+
+## 11. What the sharp twisted cost asks of the Wilson theory
+
+Item 5 assumes that each \(p_j^{(k)}\) is a cost of the trace of the powers of a nonnegative operator. For the Wilson theory that statement is not proved in this note.
+
+Take \(G=SU(N)\), \(N\ge 2\), and the weight \(\exp\big((\beta/N)\operatorname{Re}\operatorname{tr} g\big)\) with \(\beta>0\). The twist through the plane \((1,2)\) replaces that weight by the same function of \(z^k U_p\), on one stack of plaquettes parallel to \((1,2)\), one at each transverse site. Here \(z=\omega I\). For \(SU(2)\) and \(k=1\), \(z=-I\) and \(\frac12\operatorname{tr}(-U)=-\frac12\operatorname{tr} U\), which is the reversal of the sign of \(\beta\) on that stack. For \(N\ge 3\), and for every \(k\) that is not of order two, \(z^k\) is not \(-I\). The twisted weight is still positive, because it is an exponential of a real number, but it is not the untwisted weight with the sign of \(\beta\) reversed.
+
+If direction \(j\in\{3,4\}\) is time, every plaquette of the stack is spatial, and the same stack sits in every time slice. The transfer operator has the form \(M_kKM_k\) of Lemma 1 of YM-R107, lines 48–52: \(M_k\) multiplies by a positive function of the spatial plaquettes, and \(K\) is the integral operator of the plaquettes that contain a time link. Those plaquettes carry the untwisted weight. Nonnegativity of \(K\) is the statement that the untwisted one-link weight has nonnegative character coefficients. For \(SU(2)\) that statement is claim C23, cited in YM-R107 and not opened here. For \(N\ge 3\) it is not proved in this note. The Mercer sentence that passes from a continuous nonnegative kernel to trace class was not re-proved. Until those two points are supplied, item 5 remains a hypothesis for the Wilson theory, including \(SU(2)\).
+
+The same slicing, with a spatial stack and an untwisted temporal kernel of nonnegative Fourier coefficients, holds for compact \(U(1)\). It does not distinguish \(SU(2)\) from \(U(1)\).
 
 ## Not done, not checked
 
-- The analog of Lemma 1 of YM-R118 for each \(\delta_k\), and the induction on the grid of widths. The review sketches a closure below \(24r^4\). That sketch is not a theorem of this note.
-- Input (A), input (W), \(N\)-ality, and the transverse transfer operator for each twist.
+- Input (W), \(N\)-ality, and the character coefficients that would discharge item 5 for Wilson \(SU(N)\). Section 11 states the missing step and does not fill it. Claim C23 was not opened.
 - Which statements of YM-R119 hold for every compact group with a reflection-positive Wilson action.
 - An exact test with \(\mathbb Z_3\) sectors and a nontrivial transverse direction. The brought \(\mathbb Z_3\) test is two-dimensional, and several of its doublings lie outside the gate.
-- The statements `iterate` and `square_cost_le` were not rebuilt.
+- The statements `iterate` and `square_cost_le` were not rebuilt. Estimate (S) and \((\star)\) were not re-proved.
 - Wilson \(SU(N)\) is not shown to meet `TwoDir` or \(Z^{(1)}\ge 0\). The contraction \(\frac{29}{50}\) remains an input.
+- Proposition 5 of YM-R118, for transverse sides beyond \(2w_k\), was not rewritten for the charged sum.
 
 ## Questions for a reviewer
 
 1. `iterate`, lines 126–152 of `TwoDirectionAt.lean`, was not rebuilt. The factor \(\frac{5}{12}\) enters only by the quotation \(k(2^jn)\le k(n)\). A failure of that quotation breaks the gate \(\frac19\) at later scales.
 2. Item 4 averages all \(N\) twists, including the vacuum twist. An induction that averages only the nontrivial twists is not covered by the inequality \(\bar\delta\le S/(1-S)\).
 3. The constant \(3.57\) is a lower bound for \(c(\frac1{19})\) only. It is not the coefficient in a Wilson loop.
+4. Section 10 recovers \(S\) from the mean deficit. The same ceilings, applied to the maximum, satisfy \(4\cdot\frac{941}{100}>27\) and do not close. An average over the nontrivial twists only is not the average in item 4.
 
 ## Self-review
 
@@ -171,4 +278,10 @@ The floor comparisons were not accepted from the printed decimal \(3.57\). The p
 
 The three \(\mathbb Z_3\) doublings were compared with \(\exp(\frac1{19})\) from the printed totals. The two smaller totals are outside the gate, so they were not used as evidence for item 1. The largest is inside the gate and was not used to choose \(c(\kappa)\).
 
-Item 4 was not replaced by \(\rho\le\delta/2\). The average includes \(k=0\). Jensen's inequality was used in the direction that lowers \(-\log(1-\bar d)\) under the average of \(-\log(1-d_k)\); the opposite direction is false for a convex function and was not used. The grid induction was not claimed.
+Item 4 was not replaced by \(\rho\le\delta/2\). The average includes \(k=0\). Jensen's inequality was used in the direction that lowers \(-\log(1-\bar d)\) under the average of \(-\log(1-d_k)\); the opposite direction is false for a convex function and was not used. The grid bound uses the weaker comparison \(\bar d\le\bar\delta\), which follows from \(d\le-\log(1-d)\) and does not need Jensen.
+
+The grid proof was checked against the order of the widths. The pair of two new widths is reached from \((8w_k,2w_k)\), and \(2w_k\) is old. The sign at a new third-side width is the bound \(S<1\) from the third side, and it is used before item 5 is applied on the fourth side. The quantity \(Q\) is computed once, at the undoubled box. Recomputing it at an intermediate width was not done.
+
+The square in the error is the square of the maximum. The average of the squares is at most that number. The square of the mean can be smaller than the average of the squares, so it is not an upper bound, and it was not used. Replacing the mean by the maximum gives \(4\cdot\frac{941}{100}>27\) before the quadratic term. Those ceilings do not prove item 6. The transcript checks the integer \(3764>2700\) in the form \(4\cdot 941>27\cdot 100\).
+
+The slack identities in Section 9 were expanded before they were used. For the second cost, the step is applied only from \(k\ge 2\), because the added term \(k-2\) is negative below that. The cases \(k=0,1,2\) are the direct comparisons \(2\le 16\), \(4\le 64\), and \(12\le 256\). The program checks every \(k\le 40\) as well. The threshold \(\frac1{80}\) enters only through \((\star)\). The gate \(\frac1{200}\) is (C1). The gate \(\frac19\) is the contraction. The threshold \(\frac1{45}\) is not used. The constant \(24\) was not taken from the review's sketch. The cross-multiplications that produce \(23\) and \(24\) are the ones in Section 10, and the transcript checks them. No Wilson loop was inferred from item 6.
