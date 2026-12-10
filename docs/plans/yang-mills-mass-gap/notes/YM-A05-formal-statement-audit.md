@@ -14,6 +14,8 @@ For a value `G : Gauge` and $\beta\ge 0$, `YM.GraphWilson.native_costs` (`ledger
 
 The structure `Hyp` of `ledger/evidence/YM-R112/SeedAllWidths.lean` (lines 69–76) is not a consequence of the hypotheses of `box_short_recurrence` alone. A paper bridge is stated below. It adds permutation symmetry, monotonicity of each directional cost on positive-side boxes, and the extension by zero on any box with a zero side. That bridge is a paper argument. Its label is **conjectured**.
 
+The declarations unfolded in the section “Modules outside the short-side chain” do not discharge the Wilson seed. Two of them are further conditional statements at the separate threshold $1/45$. `seed_half_impurity` (`QuadratureGap.lean:114–120`) and `full_period_excited_bound` (`SlabComparison.lean:120–127`) each assume a `Spectrum` and the trace identity on every positive-side box, in every direction, together with a short-side cost at most $1/45$ in every direction. They conclude a half-period impurity and a doubled-period excited sum. They are not `conditional_gap_short`, and they are not a theorem about the Wilson theory. The lemmas `certified_cost_of_polynomial`, `wide_seed_from_boundary_force`, and `influence_purity_seed` turn a numerical hypothesis into a logarithm at most $1/45$. Those declarations leave that numerical hypothesis open for the Wilson theory.
+
 ## Labels
 
 | Statement | Label |
@@ -24,6 +26,10 @@ The structure `Hyp` of `ledger/evidence/YM-R112/SeedAllWidths.lean` (lines 69–
 | `YMR112.cost_growth`, `tube_seed` | kernel-checked, by the same test against `CostGrowth.check.txt`. |
 | `YM.GraphWilson.native_costs`, `wilson_short_recurrence` | the names and the three axioms appear in `ledger/evidence/YM-R56/lean-audit.txt` lines 174–175. That file does not hash the source and does not print the statements. |
 | The bridge from positive-side costs, symmetry, and monotonicity to `Hyp` | conjectured. Paper argument in this note. Not formalized. |
+| `seed_half_impurity`, `full_period_excited_bound` | conditional on a seed $\le 1/45$. `SlabComparison` is module-recorded (`ledger/evidence/YM-R24/lean-audit.txt` lines 1–2, nine theorems; `YM-R29/lean-audit.txt` line 21). No opened report names `YMFormal.QuadratureGap`. Neither source is hashed. |
+| `certified_cost_of_polynomial`, `wide_seed_from_boundary_force` | module-recorded (`YM-R22/lean-audit.txt` lines 1–2, six theorems; `YM-R29` lines 20 and 22). Arithmetic implications. The numerical hypotheses are open for Wilson. No source hash. |
+| `influence_purity_seed`, `influence_strip_covariance`, and the declarations in `InfluenceFloor`, `SmoothStar`, and `BulkDiameter` | no opened axiom report. Not labeled kernel-checked. None discharges a Wilson seed. |
+| `mesh_bound`, `casimir_of_killing`, `slope_values`, and the lemmas in `PhaseFilter`, `TransverseSign`, `ReplicaSwap`, `VacuumLimit`, `DiskMoments`, and `ColorObserver` | module-recorded at the `YM-R29` lines named in the inventory. No source hash. They do not discharge a seed. |
 | The four-dimensional seed, and a mass gap for the Wilson theory | open. No declaration read here discharges them. |
 
 ## How a report is read
@@ -33,6 +39,8 @@ The structure `Hyp` of `ledger/evidence/YM-R112/SeedAllWidths.lean` (lines 69–
 The opened module records are `ledger/evidence/YM-R11/autoimplicit/check-strict-final-2026-11-29.txt` (125 theorems, through `Mesh`, and `ShortSide`), the sibling file with `autoImplicit` off (123 theorems, through `ShortSide`, without `Mesh`), `ledger/evidence/YM-R28/lean-audit.txt` (180 theorems, through `BoundaryCovariance`), `ledger/evidence/YM-R29/lean-audit.txt` (182 theorems, through `ColorObserver`), and `ledger/evidence/YM-R21/lean-audit.txt` (`CollisionSeed`, 16 theorems). Each of these ends with the same three axioms.
 
 `formal/check.sh` line 14 also names `YMFormal.Influence`, `InfluenceFloor`, `QuadratureGap`, `SmoothStar`, and `BulkDiameter`. No opened report names those five modules. They are not labeled kernel-checked in this note.
+
+Single-module reports opened for this inventory, each ending with the same three axioms and none printing a source hash, are `ledger/evidence/YM-R08/lean-audit.txt` (`VacuumLimit`, one theorem), `YM-R13/lean-audit.txt` (`ReplicaSwap`, eight), `YM-R14/lean-audit.txt` (`PhaseFilter`, four), `YM-R17/lean-audit.txt` (`TransverseSign`, one) together with `YM-R17/countable-lean-audit.txt` (four), `YM-R18/lean-audit.txt` (`DiskMoments`, one), `YM-R22/lean-audit.txt` (`WeightApproximation`, six), and `YM-R24/lean-audit.txt` (`SlabComparison`, nine). Where a count is stated below, it was compared with the number of `theorem` lines in the present file. A matching count is not a hash match.
 
 `formal/Audit/Toy.lean` is not in that module list. Its six theorems end in `sorry` (lines 10–15). `toy_false` (line 11) omits $0\le a$. Those statements are not theorems of the chain.
 
@@ -69,6 +77,12 @@ The sentence read from the library is the conclusion of `conditional_gap_short`:
 | $r(k)^{2^k n}\le e^{\kappa_i(2^k n)}-1$ | $\mathbb Z_2$: `z2_from_shortCost` (`ShortSide.lean:308`), using `ratio_pow_le_defect` and `z2Spec` | Open for Wilson. `transfer_gap_of_wide_seed` discharges the corresponding bound from an explicit trace identity, which `z2_all_ratios_of_wide_seed` supplies for $\mathbb Z_2$ and which is not supplied for Wilson in the declarations read here |
 | Monotonicity of a cost under doubling its own side, at every size | Not a hypothesis of `conditional_gap_short` | Not a theorem of `Doubling.lean`. It is a field of `YMR112W.Hyp` |
 | Permutation symmetry of $F$ | Not a hypothesis of `conditional_gap_short`. The short-side proof quantifies costs in every direction separately | Stated as a paper lemma in the comment at `SeedAllWidths.lean` lines 22–23, and not formalized there |
+| Short cost $\le 1/45$, a `Spectrum`, and the trace identity, in `seed_half_impurity` and `full_period_excited_bound` | Not discharged | Both take $\forall i,\ \mathrm{shortCost}\,F\,n\,i\le 1/45$ (`QuadratureGap.lean:119`, `SlabComparison.lean:125`), and both take the spectrum and trace hypotheses on every positive-side box |
+| The purity margin of `quadrature_ratio_thermal` | Not discharged | $1/\mathrm{purity}(\lambda,2^k n)-1\le 3\big((44/45)^{2^k}/44\big)$ is a hypothesis (`QuadratureGap.lean:11`) |
+| The polynomial sandwich of `certified_cost_of_polynomial` | Not discharged | The bounds on $v_s,v_d$ and the finite cost $\le 7/360$ are hypotheses (`WeightApproximation.lean:99–104`) |
+| The mean bound of `wide_seed_from_boundary_force` | Not discharged | $4(1-\mathrm{purity})\le\mathrm{mean}\le 4\big(1-e^{-1/45}\big)$ is the hypothesis (`BoundaryCovariance.lean:92–93`) |
+| The deficit of `influence_purity_seed` | Not discharged | $1-P\le 1/46$ is the only hypothesis (`Influence.lean:81`) |
+| The geometric hypotheses of `influence_strip_covariance` | Not discharged | Row sums, reach, support, and oscillation bounds are hypotheses (`Influence.lean:124–134`). The conclusion does not remove them |
 
 `LocalLimit.decay` (`Seed.lean`, lines 194–195) is a further conditional statement. `finite_bound` and `tendsto` are fields of the structure (lines 188–190), so they are assumptions. The conclusion is an infinite-volume correlation bound $|C(t)|\le\|A\|^2\,2^{-t/n}$, given $r(k)^n\le 1/2$. Nothing read here constructs a `LocalLimit` for the Wilson theory.
 
@@ -90,6 +104,20 @@ The following are readings of the declarations, with file and line.
 
 7. `Audit/Toy.lean:11`, `toy_false`, is false for $a=-2$ and $b=-1$, since the square reverses the inequality, and the proof is `sorry`. The file’s header says these are development statements for a checker. They are not in `check.sh`. Seriousness: none for the gap chain.
 
+8. `Spectrum.le_top` (`Purity.lean:39`) makes index $0$ a maximum. It does not order the tail, and it does not say that the sequence lists every eigenvalue. `quadrature_ratio_thermal` (`QuadratureGap.lean:12`) bounds $(\lambda_{j+1}/\lambda_0)^n$ for every stored index $j$. If the second largest eigenvalue was omitted from the sequence, the bound does not see it. The comment at `Purity.lean:9–11` writes a decreasing enumeration. Seriousness: the same high reading hazard as item 1, now attached to a $1/45$ statement as well as to the $1/80$ chain.
+
+9. `mesh_bound` (`Mesh.lean:23–27`) is a comparison of two real functions. The header (lines 12–14) says that nothing identifies them with partition functions and that the lemma holds for every gauge group. It does not discharge a seed. Carrying a strong-coupling seed across an interval of $\beta$ by this loss would not name a step true for $SU(2)$ and false for $U(1)$. The lemma itself is not such a proposal. Seriousness: high if it is read as an infrared argument; none as a convex-analysis bound.
+
+10. `casimir_of_killing` (`Casimir.lean:62–63`) concludes $C=2N^2$ from $0<N$, $t\neq 0$, and $2Nt=-C\big(-(1/N)t\big)$. `slope_values` (lines 69–71) substitutes $C=2N^2$ into $11C/(24\pi^2)$ and obtains $11/(3\pi^2)$ and $33/(4\pi^2)$. The header (lines 14–15) says that the identification of this trace with the real trace on $\mathfrak{su}(N)$ is not formalized. Seriousness: high if the arithmetic is cited as the Casimir of $SU(2)$; the file already marks that identification as absent.
+
+11. `ledger/evidence/YM-R17/lean-audit.txt` line 3 says that `YMFormal.TransverseSign` has one theorem. The present file has four theorem declarations (lines 8, 46, 74, and 94). `ledger/evidence/YM-R17/countable-lean-audit.txt` line 3 says four theorems, which matches that count. Neither file hashes the source. Seriousness: moderate. A one-theorem report must not be read as a check of the three later declarations. A matching count is still not a hash match.
+
+12. Several comments name an object the declaration does not mention. `TransverseSign.lean:92–93` calls indices $0$ and $1$ the trivial and fundamental labels in the Wilson character sum; the hypotheses are summability, total mass one, a sign condition, and one strict pair. `BoundaryCovariance.lean:44–45` says that, with squared amplitude mass one, the left side is twice the purity deficit; the theorem does not assume that the mass is one, and the left side is an overlap of the amplitudes $a(i)$. `ReplicaSwap.lean:101–103` says that the conclusion bounds the negative logarithm of a purity; the quantity is $-\log\sum_{p,q}\big(\sum_i a_{i p}a_{i q}\big)^2$, which is not `purity` (`Purity.lean:33`). `formal/MAP.md` line 41 uses the same word for that Gram quantity. `WeightApproximation.lean:73` says “excited-spectrum majorization”; `excited_trace_majorization` (lines 74–77) compares two arbitrary nonnegative summable series. `PhaseFilter.lean:40` and `SmoothStar.lean:25–26` assign the scalar inputs to a spectral mass and to a Haar integral; those inputs are hypotheses. Seriousness: moderate as a reading hazard. The declarations are the statements.
+
+13. `influence_purity_seed` is an implication from $1-P\le 1/46$. If $P\le 0$, then $1-P\ge 1>1/46$, so the hypothesis fails. If $P>1$, the conclusion $-\log P\le 1/45$ is immediate and does not force $P$ near $1$. The same pattern holds for `wide_seed_from_boundary_force`: the two bounds on the mean cannot hold for a nonpositive purity, because $4(1-\mathrm{purity})\ge 4$ while $4\big(1-e^{-1/45}\big)<4$. Seriousness: low. The interesting case is a purity in $(0,1]$, and the Wilson identification is still open.
+
+14. `certified_cost_of_polynomial` does not evaluate a Wilson integral. Read from the proof at lines 106–117: the logarithm gap is at most $96 n^4\log(1/(1-\delta))$, the inequality $\log(1/(1-\delta))\le 2\delta$ for $0\le\delta\le 1/2$ is proved there, and $96\cdot 2=192$. The hypothesis $69120\,n^4\delta\le 1$ then limits that gap by $1/360$, because $192\cdot 360=69120$. Adding the finite-cost hypothesis $7/360$ gives $8/360=1/45$. This arithmetic was checked by direct multiplication in this session. It is a reading of the proof, not a separate kernel check. The polynomial bounds remain hypotheses.
+
 ## The bridge to `Hyp`
 
 `box_short_recurrence` assumes, on boxes with all four sides positive: every directional side cost is nonnegative, and a cost at most $1/9$ doubles to at most $(29/50)$ times its square. `YMR112W.Hyp` (`SeedAllWidths.lean:69–76`) asks for three permutation identities, nonnegativity of the first-side cost, monotonicity of that cost under doubling the first side, and the same $1/9\to 29/50$ bound, and it quantifies over every natural number, including zero. The comment on lines 25–27 says that extending a positive-side function by zero meets the zero-side cases. That sentence is a comment, not a theorem.
@@ -110,9 +138,172 @@ Define $G$ by $G=F$ on boxes with all sides positive, and $G=0$ if any side is z
 
 A formalization would need the definition of $G$, the six fields of `Hyp`, and the equality of costs on positive boxes. It would still have to receive (M) and (S) from somewhere. `native_costs` supplies (N) and (E) for `logBox`, in the form recorded above. It does not supply (M) or (S). The comment at `SeedAllWidths.lean:22–23` already says that the trace representation and the permutation symmetry of the Wilson partition function are paper lemmas and are not formalized in that file. This reading agrees with that comment.
 
+## Modules outside the short-side chain
+
+None of the declarations in this section discharges the Wilson seed. The threshold $1/45$ is not the threshold $1/80$. A module line in an opened audit is a module record. The five modules absent from every opened report stay unlabeled.
+
+### Reports for these files
+
+| Module | Opened report | Count check against the present file |
+|---|---|---|
+| `Casimir` | `YM-R29/lean-audit.txt` line 4, and the YM-R11 final file line 4 | four theorems, lines 33, 45, 62, 69. The integrated report does not give a separate count |
+| `Mesh` | `YM-R29` line 13, and the YM-R11 final file line 13 | two theorems, lines 23 and 52. No separate count in the report |
+| `ReplicaSwap` | `YM-R29` line 14; `YM-R13/lean-audit.txt` line 3 says eight theorems | eight `theorem` lines. The count matches. No hash |
+| `PhaseFilter` | `YM-R29` line 15; `YM-R14/lean-audit.txt` line 3 says four | four theorems. The count matches. No hash |
+| `VacuumLimit` | `YM-R29` line 16; `YM-R08/lean-audit.txt` line 3 says one | one theorem. The count matches. No hash |
+| `TransverseSign` | `YM-R29` line 17; `YM-R17/lean-audit.txt` says one; `countable-lean-audit.txt` says four | four theorems now. Only the second count matches. No hash |
+| `DiskMoments` | `YM-R29` line 18; `YM-R18/lean-audit.txt` line 3 says one | one theorem. The count matches. No hash |
+| `WeightApproximation` | `YM-R29` line 20; `YM-R22/lean-audit.txt` line 2 says six | six theorems. The count matches. No hash |
+| `SlabComparison` | `YM-R29` line 21; `YM-R24/lean-audit.txt` line 2 says nine | nine theorems. The count matches. No hash |
+| `BoundaryCovariance` | `YM-R29` line 22; `YM-R28/lean-audit.txt` line 23 names the module | six theorems, lines 8, 35, 46, 66, 80, 92. No separate count was printed |
+| `ColorObserver` | `YM-R29` line 23 | two theorems, lines 9 and 19. No separate count |
+| `Influence`, `InfluenceFloor`, `QuadratureGap`, `SmoothStar`, `BulkDiameter` | none. They are named in `formal/check.sh` line 14 | not labeled kernel-checked |
+
+`formal/MAP.md` lines 45, 47, and 49 name `phase_response_zero`, `phase_filter_zero`, `phase_moment_interval_zero`, `thermal_excited_block_le`, `centered_vacuum_moment_limit`, `strict_opposite_covariance`, `strict_countable_opposite_covariance`, and `bounded_product_difference`. Those names are the declarations read below. Line 45 says that the application needs a separate physical gap. That matches the declarations: none of the four produces a spectral gap from a Wilson measure.
+
+### Declarations, after one unfolding
+
+`trace_sandwich` (`Casimir.lean:33–34`). On $N\times N$ matrices over a commutative ring, the trace of $Z\mapsto AZB$ equals $(\operatorname{tr} A)(\operatorname{tr} B)$.
+
+`trace_adjoint_comp` (lines 45–47). The trace of $\operatorname{ad} X\circ\operatorname{ad} Y$ equals $2N\operatorname{tr}(XY)-2(\operatorname{tr} X)(\operatorname{tr} Y)$.
+
+`casimir_of_killing` (lines 62–63). If $0<N$, $t\neq 0$, and $2Nt=-C\big(-(1/N)t\big)$, then $C=2N^2$.
+
+`slope_values` (lines 69–71). Substituting $2\cdot 2^2$ and $2\cdot 3^2$ for $C$ in $11C/(24\pi^2)$ gives $11/(3\pi^2)$ and $33/(4\pi^2)$.
+
+`mesh_bound` (`Mesh.lean:23–27`). If $u\le v$, $0\le M$, $f$ is convex on $[u,v]$, and $x\mapsto (M/2)x^2-g(x)$ is convex there, then on that interval $f-g$ is at most the maximum of its endpoint values plus $M(v-u)^2/8$.
+
+`mesh_bound_of_le` (lines 52–56). If both endpoints are at most $c$, the same hypotheses give $f-g\le c+M(v-u)^2/8$ on the interval.
+
+`centered_vacuum_moment_limit` (`VacuumLimit.lean:9–15`). Along a proper filter, if the moments $C_i(k)$ tend to $m(k)$, the one-point values $b_i$ tend to $B$, the rates $r_i$ tend to $q$, and eventually $0\le C_i(k)-\|b_i\|^2\le r_i^k\big(C_i(0)-\|b_i\|^2\big)$, then the same inequality holds for $m$, $B$, and $q$. The finite gap is a hypothesis. The theorem does not create one.
+
+`split_conditional_observer` (`ColorObserver.lean:9–12`). For a finite measure and integrable components, each conditioned on a sub-sigma-algebra, the integral of the sum of the conditional expectations equals the integral of the sum. No gauge field appears.
+
+`distinct_bridge_force` (lines 19–25). For two finite weight systems of total mass one, a double sum of centered products expands into a product of mean differences plus the two within-group variances. The identity is algebraic.
+
+`bounded_product_difference` (`DiskMoments.lean:7–9`). On a finite set, if $|f|\le 1$ and $|g|\le 1$, the absolute difference of the products is at most the sum of $|f-g|$.
+
+`quintic_monotone` (`SmoothStar.lean:8`). The function $(15x-10x^3+3x^5)/8$ is monotone on $\mathbb R$. The proof is a sum-of-squares identity (line 13). There is no Haar hypothesis.
+
+`quintic_observer_range` (lines 18–19). For $-1\le x\le 1$, $(1+\mathrm{detector}(x))/2$ lies in $[0,1]$.
+
+`smooth_star_row` (lines 27–29). If $0<\beta$, $\beta^2<2$, $0<Z$, $\beta\cdot(175/512)\le A$, and $Z\le 1+\beta^2/\big(4(2-\beta^2)\big)$, then the quotient of those two scalar bounds is at most $A/Z$. The comment on lines 25–26 says that a Haar integral supplies the scalars. The theorem takes the scalars as hypotheses.
+
+`smooth_star_thresholds` (lines 36–39). At the numbers $\beta=1/6$ and $\beta=1/4$, with the corresponding inequalities for $(A,Z)$ and $(B,W)$, the conclusion is $1<18(A/Z)$ and $1<12(B/W)$. It does not conclude that a row test fails, and it does not compute the Haar integral.
+
+`frustrated_square` (`BulkDiameter.lean:8–10`). For four vectors of norm one in any real inner-product space, $\langle a,b\rangle+\langle c,b\rangle+\langle c,d\rangle-\langle a,d\rangle\le 2\sqrt{2}$. The comment on line 7 says that the application uses real quaternions. The dimension is not restricted.
+
+`cap_frustration_margin` (lines 25–27). For $0\le v$, $(5/32)v$ is at most the displayed combination $3v\big(1-2(1/8)^2\big)-\big(3v-(v/4)(4-2\sqrt{2})\big)$. The proof uses $\sqrt{2}\le 3/2$.
+
+`diameter_iteration_bound` (lines 32–33). If $0\le x\le 1$, then $1-x^m\le m(1-x)$.
+
+`one_step_diameter_bound` (lines 41–42). If $r\ge 1$, then $1-\big((r-1)/(r+1)\big)^m\le 2m/(r+1)$.
+
+`weighted_influence_floor` (`InfluenceFloor.lean:9–16`). Let $s$ be a nonempty finite set, closed under a neighbor relation, with a minimum degree, and let $C$ be nonnegative and at least $\eta\ge 0$ on neighbor entries. If every weight is strictly positive, some $i\in s$ satisfies $(\mathrm{degree})\,\eta\,w_i\le\sum_j C_{ij}w_j$.
+
+`monotone_pair_covariance` (lines 33–36). Nonnegative weights of total mass one, and $(x_i-x_j)(f_i-f_j)\ge 0$ for every pair, give $(\sum p_i x_i)(\sum p_j f_j)\le\sum p_i x_i f_i$.
+
+`phase_response_zero` (`PhaseFilter.lean:8–11`). A continuous nonnegative integrable function of integral zero vanishes everywhere, on a topological measure space in which every nonempty open set has positive measure.
+
+`phase_filter_zero` (lines 19–26). If, for each member of a common dense family of test vectors, the squared norm of a phase-dependent bounded operator is continuous, integrable, and of integral zero, then the operator is zero at every phase. The Hilbert space may depend on the phase.
+
+`phase_moment_interval_zero` (lines 41–42). If $0\le b$, $0\le q<r$, and $b r^m\le C q^m$ for every natural $m$, then $b=0$. The comment on line 40 says that the application takes $b=(1-s)$ times the spectral mass of an interval. That identification is not a hypothesis.
+
+`thermal_excited_block_le` (lines 57–61). For a finite index set, nonnegative weights, a nonnegative matrix with every row sum and every column sum at most $K$, and $\theta\in[0,1]$, the weighted double sum with exponents $1-\theta$ and $\theta$ is at most $K$ times the sum of the weights.
+
+`strict_opposite_covariance` (`TransverseSign.lean:8–12`). Strictly positive weights of total mass one, opposite ordering of $f$ and $g$, and one strict pair, give a strict negative covariance.
+
+`finite_covariance_witness` (lines 46–51). One pair in a finite set bounds twice a covariance deficit of the unnormalized weights on that set, when every pair contribution has the stated sign.
+
+`countable_covariance_margin` (lines 74–81). If $p$, $pf$, $pg$, and $pfg$ are summable, the weights sum to one, and a fixed $t>0$ is a lower bound, for every truncation of length at least $2$, of $\big(\sum_{i<n}p_i f_i\big)\big(\sum_{i<n}p_i g_i\big)-\big(\sum_{i<n}p_i\big)\big(\sum_{i<n}p_i f_i g_i\big)$, then $\sum_i p_i f_i g_i < \big(\sum_i p_i f_i\big)\big(\sum_i p_i g_i\big)$.
+
+`strict_countable_opposite_covariance` (lines 94–99). The same four summability hypotheses and total mass one, the sign condition on every pair, and one strict inequality at the indices $0$ and $1$, give the same strict covariance. The comment on lines 92–93 calls those indices Wilson character labels. The hypotheses do not.
+
+`swapDiscrepancy` (`ReplicaSwap.lean:6`) is $(x-y)^2/(x^2+y^2)$. For positive $x$ and $y$, `swapDiscrepancy_mem_unit` (lines 8–9) places it in the closed interval $[0,1]$. It is zero when $x=y$.
+
+`swapDiscrepancy_sum` (lines 18–21). A finite involution converts $\sum a(i)^2-\sum a(i)a(\sigma i)$ into the sum of $a(i)^2$ times the discrepancy, for $a(i)>0$.
+
+`replica_affinity_le_marginals` (lines 39–42). For nonnegative arrays, summing out a finite fiber does not decrease the sum of products of square roots.
+
+`replica_affinity_entropy` (lines 47–50). For positive weights of total mass one, and a positive comparison, $-2\log\sum p_i\sqrt{q_i/p_i}$ is at most $\sum p_i\log(p_i/q_i)$.
+
+`replica_gram_expansion` (lines 67–70). The squared norm of a finite matrix applied to a vector expands into the Gram entries.
+
+`replica_product_overlap` (lines 80–84). Two normalized vectors give $\big(\sum_i u_i\sum_j a_{ij}v_j\big)^4\le\sum_{p,q}\big(\sum_i a_{i p}a_{i q}\big)^2$.
+
+`replica_purity_le_twice_information` (lines 104–111). For a positive array of squared mass one, and positive vectors of squared mass one, on nonempty finite index sets, the negative logarithm of that Gram sum is at most twice the relative entropy of the squared array against the product of the squared vectors. This is not `purity` of `Purity.lean:33`.
+
+`replica_conditional_entropy_oscillation` (lines 142–147). A probability space, an almost-everywhere measurable function with values in $[a,b]$, and $\int e^{f}=1$, give $-\int f\le (b-a)^2/8$. The comment on line 141 says that $f$ is a log density ratio. That is not a hypothesis.
+
+`covariance_budget` (`Influence.lean:9–11`). A nonnegative budget that pays each absolute step, and $c(k)\to 0$, give $|c(0)|\le v(0)$.
+
+`influence_step` (lines 26–30). A nonnegative supersolution and a column update with factor $m\ge 1$ give one budget step. Translation invariance is not assumed.
+
+`influence_distance_super` (lines 46–51). A graph-distance exponential is a supersolution when $0<\alpha<1$, row sums are at most $\alpha$, entries are nonnegative, a nonzero entry reaches at most one layer, and the defect is at most $M$ and is supported at distance zero.
+
+`influence_purity_seed` (line 81). If $1-P\le 1/46$, then $-\log P\le 1/45$. No Wilson purity is named.
+
+`influence_covariance` (lines 92–98). The budget, the step, and the limit assemble into $|c(0)|\le\big(\sum_i \mathrm{osc}_0(i)\,p(i)\big)/4$.
+
+`influence_cubic_tail` (lines 111–112). For $0<\alpha<1$, $A b^3\alpha^{b-2}\to 0$ as $b\to\infty$.
+
+`influence_strip_covariance` (lines 124–135). Assume $1\le m$, $0<\beta$, $18\beta<1$, a nonnegative matrix with row sums at most $18\beta$, one-layer reach, a defect at most $24\beta$ supported at distance zero, an initial oscillation summing to at most $12\beta E$ and supported at distance at least $b-2$, the update and loss inequalities of `influence_covariance`, and $c(k)\to 0$. Then $|c(0)|\le 72 E\beta^2(18\beta)^{b-2}/(1-18\beta)$. The proof’s prefactor is $(12\beta E/4)\cdot(24\beta)=72 E\beta^2$, which was checked by multiplication. Every geometric hypothesis remains an input. The symbol $\beta$ is not identified with a Wilson coupling.
+
+`integral_weight_sandwich` (`WeightApproximation.lean:9–15`). A factor $c\ge 0$ on each of finitely many nonnegative weights passes to the factor $c$ raised to the number of weights, on the integrals of the products, and the upper sandwich is preserved. Integrability of both products is assumed.
+
+`rectangular_log_sandwich` (lines 29–33). If $0<c$, $0<z_s$, $0<z_d$, $c^p z_s\le v_s\le z_s$, and $c^{2p}z_d\le v_d\le z_d$, then the absolute difference of $2\log z_s-\log z_d$ and $2\log v_s-\log v_d$ is at most $-(2p)\log c$.
+
+`exponential_polynomial_tail` (lines 47–49). For $0\le x$, the exponential minus its Taylor sum of length $k$ is at most $e^{2x}/2^k$.
+
+`excited_trace_majorization` (lines 74–77). If $0<L\le\mathrm{top}$, both series are summable, $0\le a_j\le b_j$, then $\sum a_j/\mathrm{top}\le\big(\sum b_j\big)/L$. The ground state is not removed by the statement. The caller must pass the series it intends.
+
+`relative_taylor_interval` (lines 87–89). For $0\le x\le b$, $\big(1-e^b/2^k\big)e^x$ is at most the Taylor sum of length $k$.
+
+`certified_cost_of_polynomial` (lines 99–105). If $n>0$, $0\le\delta\le 1/2$, $69120 n^4\delta\le 1$, $z_s>0$, $z_d>0$, $(1-\delta)^{48 n^4}z_s\le v_s\le z_s$, $(1-\delta)^{2\cdot 48 n^4}z_d\le v_d\le z_d$, and $2\log v_s-\log v_d\le 7/360$, then $2\log z_s-\log z_d\le 1/45$. The constant reading is item 14 above. The polynomial bounds are hypotheses.
+
+`quadrature_ratio_thermal` (`QuadratureGap.lean:10–13`). Given a `Spectrum` and $0<n$, if $1/\mathrm{purity}(\lambda,2^k n)-1\le 3\big((44/45)^{2^k}/44\big)$, then every stored ratio $(\lambda_{j+1}/\lambda_0)^n$ is at most $44/45$, and the excited sum at time $2\cdot 2^k n$ is at most the square of that margin. The allowance uses the factor $3$ and the denominator $44$. It is not the factor $1/22$ of the next theorem. The margin is an input. Item 8 applies.
+
+`half_period_quad_margin` (lines 30–33). If a cost tends to $c$ and $c\le 2\big((44/45)^{2^k}/44\big)$, then eventually the cost is at most $3$ times that allowance.
+
+`finite_column_centered` (lines 39–44). In a finite diagonal basis with leading weight $1$ and excited powers at most $q$, a complex combination’s centered second moment is at most $q^2$ times the centered sum of squared coefficients.
+
+`periodic_centered_from_controls` (lines 56–63). Scalar moments pass to a filter limit. The finite vacuum may vary. Three error bounds and the inequality $v_s-\|b\|^2\le q^2(v_0-\|b\|^2)$, all eventually, are hypotheses. The conclusion is $H_s-\|B\|^2\le q^2(H_0-\|B\|^2)$. The gap factor $q$ is not produced by the theorem.
+
+`nested_quadrature_limit` (lines 87–90) and `nested_thermal_zero` (lines 100–102) are filter-composition limits. They take no seed.
+
+`seed_half_impurity` (lines 114–120). Given a `Spectrum` in every positive-side box and every direction, the trace identity $F(\mathrm{update}\,x\,i\,t)=\log(\mathrm{partition}(\lambda_{x,i})\,t)$ for $t>0$, $n\ge 1$, and $\mathrm{shortCost}\,F\,n\,i\le 1/45$ in every direction, the conclusion is $e^{\mathrm{shortCost}\,F\,(2^k n)\,i}-1\le 2\big((44/45)^{2^k}/44\big)$. The proof calls `wide_box_short_recurrence`, `doubling_cost_nonneg`, `doubling_cost_sharp`, `doubling_cost_three_sixteenths`, and `exp_sub_one_le_ninth`. The seed remains a hypothesis. The factor $2$ is the one printed in the conclusion. It is not the factor $40$ of the $1/80$ recurrence.
+
+`finite_complex_cauchy` (`SlabComparison.lean:9–11`). On a finite set, the squared norm of $\sum a_i z_i$ is at most $\big(\sum a_i^2\big)\big(\sum \|z_i\|^2\big)$.
+
+`thermal_variance_algebra` (lines 21–24). If $((1+u)f)=v+t$ and $\|t\|^2\le u\big(j-\|v\|^2\big)$, then $(1+u)\|f-v\|^2\le u\big(j-(1+u)\|f\|^2\big)$.
+
+`diagonal_le_double_sum` (lines 33–34). A nonnegative finite matrix has diagonal sum at most the sum of all entries.
+
+`countable_slab_variance` (lines 40–45). Under summability of $a_i^2$, $\|z_i\|^2$, and $a_i z_i$, the finite identity of `thermal_variance_algebra` passes to the series, when $\|v\|^2+\sum\|z_i\|^2\le j$. The comment on lines 38–39 says that $j$ includes the vacuum and the excited diagonal squares. The inequality $\le j$ is the hypothesis the caller must supply.
+
+`slab_error_vanishes` (`SlabComparison.lean:54–56`). A vanishing control $u$ and a reflected second moment eventually bounded by $u\cdot C$ send the error to zero.
+
+`finite_thermal_slab` (lines 69–75). Nonnegative finite weights with leading value $1$, an arbitrary complex matrix, and an integer second gap $r\le 2h$, give $Z\|F-D_{00}\|^2\le u\big(J-Z\|F\|^2\big)$, with $Z$, $F$, $J$, and $u$ the combinations defined in the statement. No seed.
+
+`full_period_excited_bound` (lines 120–127). The same spectrum, trace identity, $n\ge 1$, and seed $\le 1/45$ as in `seed_half_impurity` give an excited sum, on the short box at scale $m=2^k n$ and at time $2m$, at most $\big((44/45)^{2^k}/22\big)^2$. The denominator is $22$, not $44$, and the bound is already squared. The seed stays a hypothesis.
+
+`ordered_rows_tendsto` (lines 187–191) and `ordered_vacuum_from_periodic` (lines 201–208) are filter limits. The second takes periodic moments and an error bound. A separate vacuum limit at each fixed volume is not among its inputs, as the comment on lines 199–200 says. Neither discharges a seed.
+
+`boundary_log_secant` (`BoundaryCovariance.lean:8–9`). If $0<y\le x$, then $2(x-y)\le(x+y)(\log x-\log y)$.
+
+`boundary_swap_log` (lines 35–36). For positive $x,y$, $2(x-y)^2\le(x^2-y^2)(\log x-\log y)$.
+
+`endpoint_defect_le_mean_log` (lines 46–49). For a finite involution and positive amplitudes, twice the overlap deficit is at most the weighted mean of $\log a(i)-\log a(e(i))$, with weights $a(i)^2$. The mass $\sum a(i)^2$ is not set to one.
+
+`independent_pair_covariance` (lines 66–69). For weights of total mass one, the double-sum expansion equals twice the covariance.
+
+`tilted_boundary_covariance` (lines 80–83). The derivative at $0$ of a finite exponential tilt of the mean of $X$ is the connected covariance. The weights are the weights at the evaluation point.
+
+`wide_seed_from_boundary_force` (lines 92–94). If $4(1-\mathrm{purity})\le\mathrm{mean}\le 4\big(1-e^{-1/45}\big)$, then $-\log(\mathrm{purity})\le 1/45$. The mean bound is a hypothesis. The declaration does not compute a Wilson expectation.
+
 ## Evidence
 
-No program was run. The comparisons of hashes are the SHA-256 of the present `SeedAllWidths.lean` and `CostGrowth.lean` against the first content line of `ledger/evidence/YM-R112/SeedAllWidths.check.txt` and `CostGrowth.check.txt`. They match. The axiom lines of those two transcripts, and of `ledger/evidence/YM-R56/lean-audit.txt` at the `native_costs` line, were read. The module lists in the YM-R11, YM-R21, YM-R28, and YM-R29 audit files were read. `formal/check.sh` lines 1–14 were read.
+No program was run. The comparisons of hashes are the SHA-256 of the present `SeedAllWidths.lean` and `CostGrowth.lean` against the first content line of `ledger/evidence/YM-R112/SeedAllWidths.check.txt` and `CostGrowth.check.txt`. They match. The axiom lines of those two transcripts, and of `ledger/evidence/YM-R56/lean-audit.txt` at the `native_costs` line, were read. The module lists in the YM-R11, YM-R21, YM-R28, and YM-R29 audit files were read, as were the single-module reports named in the inventory. `formal/check.sh` lines 1–14 were read. The products $192\cdot 360=69120$ and $(12/4)\cdot 24=72$, and the equality $7/360+1/360=1/45$, were checked by direct arithmetic in this session. They are readings of the proofs, not kernel checks.
 
 ## Findings about existing notes
 
@@ -122,9 +313,11 @@ No program was run. The comparisons of hashes are the SHA-256 of the present `Se
 
 `notes/YM-R69-tuned-volume-rows.md` iterates `native_costs` to a limit zero. The declaration is one step, as recorded under strength item 6.
 
+`formal/MAP.md` line 41 says that `YMFormal.ReplicaSwap` derives the negative-log-purity bound in terms of twice the relative entropy to a positive normalized product law. The declaration `replica_purity_le_twice_information` (`ReplicaSwap.lean:104–111`) bounds the negative logarithm of a Gram sum of squares. That quantity is not `purity` (`Purity.lean:33`). The relative-entropy bound itself is what the declaration states.
+
 ## Not done, not checked
 
-The modules named in the queue and not unfolded in the tables above: `BoundaryCovariance`, `BulkDiameter`, `Casimir`, `ColorObserver`, `DiskMoments`, `Influence`, `InfluenceFloor`, `Mesh`, `PhaseFilter`, `QuadratureGap`, `ReplicaSwap`, `SlabComparison`, `SmoothStar`, `TransverseSign`, `VacuumLimit`, `WeightApproximation`, and the rest of `Rectangle.lean` past `conditional_gap_of_boxes`. `formal/Audit/Export.lean` was not unfolded. The Lean files under `ledger/evidence/YM-O10/`, `YM-R54/`, `YM-R55/`, and `TwoDirection.lean` and `TwoDirectionAt.lean` were not unfolded, except for the imports needed to see that `Gauge` is not defined in the files opened. No source hash was computed for `ShortSide.lean`, `Z2.lean`, or `WilsonRecursion.lean`. No counter-model for monotonicity was finished. The bridge was not formalized.
+The modules `BoundaryCovariance`, `BulkDiameter`, `Casimir`, `ColorObserver`, `DiskMoments`, `Influence`, `InfluenceFloor`, `Mesh`, `PhaseFilter`, `QuadratureGap`, `ReplicaSwap`, `SlabComparison`, `SmoothStar`, `TransverseSign`, `VacuumLimit`, and `WeightApproximation` are unfolded in the section above. Still unread as inventories: the rest of `Rectangle.lean` past `conditional_gap_of_boxes`, `formal/Audit/Export.lean`, and the Lean files under `ledger/evidence/YM-O10/`, `YM-R54/`, `YM-R55/`, and `YM-R56/` other than the two declarations `native_costs` and `wilson_short_recurrence` already cited, together with `TwoDirection.lean` and `TwoDirectionAt.lean`. No source hash was computed for `ShortSide.lean`, `Z2.lean`, or `WilsonRecursion.lean`. No counter-model for monotonicity was finished. The bridge was not formalized. `Layer.lean` was used for `layerSpec` and `specSeq` in the chain section and was not given its own inventory.
 
 ## Questions for a reviewer
 
@@ -137,3 +330,5 @@ The Result names $n\ge 1$, nonnegativity, the $1/9$ estimate, the seed $\le 1/80
 The bridge was tested against a zero first side: the cost collapses to the value of $F$, so a negative value is a counterexample to “`Hyp` follows from positive-side hypotheses alone.” The zero extension blocks that counterexample. The argument was also checked for a positive box: doubling stays inside the positive-side region, so (E) applies. Symmetry was not claimed for a box that the extension sends to zero unless both sides of the swap are zero.
 
 The hash comparison uses the hash printed in the transcript and the hash of the file now in the tree. It does not re-run the kernel. A module record without a hash was not promoted to a hash match. `toy_false` was not treated as a theorem of the chain. The Wilson seed was not marked discharged.
+
+The later inventory was checked against the declarations by line. The theorem counts printed in the single-module reports were compared with the number of `theorem` lines now in those files. The one-theorem `TransverseSign` report was not read as a check of the four present declarations. `QuadratureGap`, `Influence`, `InfluenceFloor`, `SmoothStar`, and `BulkDiameter` were not labeled kernel-checked. The factor $2$ and the threshold $1/45$ in `seed_half_impurity` were not replaced by the factor $40$ and the threshold $1/80$. The denominator $22$ in `full_period_excited_bound` was not replaced by the denominator $44$ in `quadrature_ratio_thermal`. `Spectrum.le_top` was re-read before describing the stored-entry bound. The products $192\cdot 360$ and $(12/4)\cdot 24$ were multiplied in this session. No Wilson integral was marked evaluated.

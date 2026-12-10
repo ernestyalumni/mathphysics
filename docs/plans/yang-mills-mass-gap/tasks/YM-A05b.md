@@ -24,4 +24,4 @@ A Lean build. Editing existing Lean files, notes, or `tasks/YM-A05.md`. A proof 
 
 ## State
 
-2026-12-10. Branch `ym/YM-A05-grok-formal-audit`, created from `master` at `f57e9093`. The note `notes/YM-A05-formal-statement-audit.md` records `conditional_gap_short`, the $\mathbb Z_2$ discharge, `native_costs`, and a paper bridge to `Hyp`. The remaining modules named in the queue are not unfolded. The task is not finished.
+2026-12-10. Branch `ym/YM-A05-grok-formal-audit`, created from `master` at `f57e9093`. The note `notes/YM-A05-formal-statement-audit.md` records `conditional_gap_short`, the $\mathbb Z_2$ discharge, `native_costs`, a paper bridge to `Hyp`, and the modules outside that chain through `WeightApproximation` and `SlabComparison`. The evidence Lean files named in the queue, `Export.lean`, and the rest of `Rectangle.lean` are not unfolded. The task is not finished. The Wilson seed is not discharged.
