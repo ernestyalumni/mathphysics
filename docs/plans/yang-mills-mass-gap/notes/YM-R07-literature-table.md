@@ -158,7 +158,7 @@ The abelian filter is not applied to a new mechanism, because this note proposes
 ## Evidence
 
 - `ledger/evidence/YM-R07/sources.md`: each URL, the date, the quotation, and the claim.
-- `ledger/evidence/YM-R07/prefactor_check.rs`, compiled with `rustc -O` into `grok-desk/build/` (that binary is not part of the repository) and run with `nice -n 19`. Output: `ledger/evidence/YM-R07/prefactor_check.txt` (the tree ignores `*.out`), last lines `r=0 f=1/2 kovacs=1.000000000000 kanazawa=1.414213562373` and `ALL CHECKS PASSED`.
+- `ledger/evidence/YM-R07/prefactor_check.rs`, compiled with `rustc -O` into `build/` and run with `nice -n 19`. Binaries are built in a scratch folder outside the repository. Output: `ledger/evidence/YM-R07/prefactor_check.txt` (the tree ignores `*.out`), last lines `r=0 f=1/2 kovacs=1.000000000000 kanazawa=1.414213562373` and `ALL CHECKS PASSED`.
 - `ledger/evidence/YM-R07/plane_mismatch.rs`, compiled and run the same way. Output: `ledger/evidence/YM-R07/plane_mismatch.txt`. On the plane of area $|B_m|$, at $c=3.57$, $m=0$, $n=R=T=1$, the line is `N_b=3.355941220004e-1 claimed=3.355941220004e-1`. On the square torus the same line has `N_l=8.192607912019e-1`. The dropped-hypothesis line is `N=1.000000000000e0 claimed=3.355941220004e-1`. At area fraction $1.5$ the line is `K=1.336281767678e-2 two_exp=9.448938995011e-3`. The last line is `ALL CHECKS PASSED`.
 
 ## Not done, not checked
@@ -243,7 +243,7 @@ No sentence on pages 329–341 states a high-temperature deconfining transition 
 - $K$ and $N$ were not declared absent from the whole paper by a search of the text layer. They were absent from the displayed equations on the page images of Appendix I, which is where the Wilson, electric-flux, and 't Hooft inequalities are. No later section returns to a Wilson area law: Appendix II is contour counting, and Appendices III and IV are transfer-matrix and partition-function bounds.
 - The 1983 formulas whose characters did not decode were left untranscribed. The dimension sentences did decode and were checked against the running page headers.
 - The number $|\beta|<1/48$ was not converted. The purity remains the transfer-operator ratio.
-- The task is not marked done. Pages 342–380 are recorded in `grok-desk/NEEDS-ERNEST.md`. The note does not wait on that copy.
+- The task is not marked done. Pages 342–380 are recorded for the owner of the repository. The note does not wait on that copy.
 
 ## Corrections after self-review
 
