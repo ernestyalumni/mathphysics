@@ -1,6 +1,6 @@
 # YM-G03e. Localized weak Wilson face covariances on a fixed periodic four-torus
 
-**Conjectured**, conditional on the fixed-box center localization and Gaussian chart of YM-R83d at `97f03981f2b9fd81517f2119c86ec4e8a0562db9`. **Reproduced** for all 576 position/orientation entries of the resulting rational formula on a $2^4$ torus. R83d already gives the joint limiting law of the six *total orientation energies*, including the complementary-plane covariance $-1/12$. Here the face positions are retained. The local critical correction cancels for scalar sums at any two distinct base vertices.
+**Conjectured**, conditional on the fixed-box center localization and Gaussian chart of YM-R83d at `0df688ba4f05045d6760d26dbb9b3818a1d6a4a7`. **Reproduced** for all 576 position/orientation entries of the resulting rational formula on a $2^4$ torus. R83d already gives the joint limiting law of the six *total orientation energies*, including the complementary-plane covariance $-1/12$. Here the face positions are retained. The local critical correction cancels for scalar sums at any two distinct base vertices.
 
 ## 1. Statement
 

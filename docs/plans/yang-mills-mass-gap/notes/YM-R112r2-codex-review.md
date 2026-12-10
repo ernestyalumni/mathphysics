@@ -2,7 +2,7 @@
 
 ## Result
 
-The third version of YM-R112 at `c8c1287` closes the thin-side gap. The two inequalities in Lemma 2 follow from the stated hypotheses, and the new Lean declarations express both on the full dyadic grid. Theorem 3 and both logarithmic coefficients of Corollary 4 follow on their stated finite boxes. In particular the selected scale can exceed either transverse width. The large plane must still accommodate that scale. The conditional Result is supported. The title needs the domain qualification in finding 1 to stand on its own.
+The third version of YM-R112 at `f36ea6f` closes the thin-side gap. The two inequalities in Lemma 2 follow from the stated hypotheses, and the new Lean declarations express both on the full dyadic grid. Theorem 3 and both logarithmic coefficients of Corollary 4 follow on their stated finite boxes. In particular the selected scale can exceed either transverse width. The large plane must still accommodate that scale. The conditional Result is supported. The title needs the domain qualification in finding 1 to stand on its own.
 
 ### Findings by severity
 

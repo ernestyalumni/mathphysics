@@ -12,4 +12,4 @@ rustc -O grok_review_check.rs -o grok_review_check
 
 Result: last line `ALL REVIEW CHECKS PASSED`. Among the printed values: the least energy found for a bad block is 0.282054 (one spin at first component 1/2) and 1.085081 for a block with spins of both signs, against the bound 1/1436 used in the proof; `(sqrt(116)+16)^2 = 716.650548`; the contour sum has the coefficient 132.
 
-The review was written against the first version of the note (`eccfa26`).
+The review was written against the first version of the note (`87d6db8`).

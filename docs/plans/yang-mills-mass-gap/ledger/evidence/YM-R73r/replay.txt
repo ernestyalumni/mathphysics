@@ -1,4 +1,4 @@
-Replay of YM-R73 at 020cc19 (ym_r73_slab_zeros, built offline in a private folder), compared with
+Replay of YM-R73 at 56b3823 (ym_r73_slab_zeros, built offline in a private folder), compared with
 ledger/evidence/YM-R73/ by cmp:
 
 control    identical   17.5 s
@@ -16,8 +16,8 @@ check      (no committed file)  602 s; decisive line:
 grep -c "zeros near" ledger/evidence/YM-R73/*.txt: 0 in every committed file (no Schur-Cohn fallback
 in the committed evidence).
 
-Replay of YM-R72 at 70b31fd (sources extracted with git archive, rustc -O --edition 2021, private
-build folder), compared with ledger/evidence/YM-R72/ at 70b31fd by cmp:
+Replay of YM-R72 at 69b6947 (sources extracted with git archive, rustc -O --edition 2021, private
+build folder), compared with ledger/evidence/YM-R72/ at 69b6947 by cmp:
 
 one_square threshold   identical   12.4 s
 two_squares 1e-16 0.5,1,2,4,6,8,12,16   identical   80.1 s (compared with two-squares-eps16.txt)

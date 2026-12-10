@@ -1,6 +1,6 @@
 # YM-R70 review. Cross-family check of the magnetic susceptibility of the periodic cover ratio
 
-Claude Opus 5.5, reviewer for request R-14 (tracker local:39). Reviewed revision: `1eb3562`, the head of the author branch at pickup (06:42 UTC, December 6, 2026). No later author commits existed at pickup. Reviewed files: `notes/YM-R70-magnetic-response.md` and `ledger/evidence/YM-R70/` at that revision.
+Claude Opus 5.5, reviewer for request R-14 (tracker local:39). Reviewed revision: `4d75274`, the head of the author branch at pickup (06:42 UTC, December 6, 2026). No later author commits existed at pickup. Reviewed files: `notes/YM-R70-magnetic-response.md` and `ledger/evidence/YM-R70/` at that revision.
 
 ## Result
 
@@ -23,7 +23,7 @@ Claude Opus 5.5, reviewer for request R-14 (tracker local:39). Reviewed revision
 
 ### Pinned revision and reruns
 
-- `git log --oneline -1` on the author branch printed `1eb3562 Bound the full magnetic susceptibility of the periodic SU(2) cover`. `git log 1eb3562..<author branch>` printed nothing.
+- `git log --oneline -1` on the author branch printed `4d75274 Bound the full magnetic susceptibility of the periodic SU(2) cover`. `git log 4d75274..<author branch>` printed nothing.
 - Author's Rust evidence, from `ledger/evidence/YM-R70`: `rustc -C overflow-checks=yes response.rs -o <private>/ym-r70-response`, then run the binary. Its output is byte-identical to `response.txt` (`diff` empty).
 - `paths.py` was **not** executed, because this review uses no Python. Its two \(t=4\) values are reproduced in Rust by a dynamic program over periodic paths graded by total field. The values are `-108378480992/1054430560747` and `30202624/19088161` (output section 3).
 - This review's checks are in `ledger/evidence/YM-R70-claude-review/` (Rust, `num-rational`, exact unless labeled floating point). Command, from that directory, with build output outside the repository: `CARGO_TARGET_DIR=<private>/target cargo run --offline --release > output.txt`. The run takes 23 s on one CPU thread. The last line is `ALL ASSERTIONS PASSED`. Every exact identity and inequality below is an `assert` in `src/main.rs`. The sign tables are exact values printed by the program.

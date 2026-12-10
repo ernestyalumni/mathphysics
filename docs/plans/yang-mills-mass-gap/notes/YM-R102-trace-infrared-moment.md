@@ -46,7 +46,7 @@ For Λ>0 take the compact K_Λ with Λ≤|p⃗|≤2Λ and 0≤p²≤Λ² on the 
 
 The right side is finite by local finiteness of the actual T₀₀ two-point measure. It can also be bounded from above by exp(√5Λr) Cᶜ_{00}(r) for the measure factor ν_{00,00}(K_Λ), using the separated centered energy-density correlation at any r>0. This converts a conservation consequence on boosted low-mass states into a Euclidean observable bound.
 
-For the positive-time singleton vₐ, its OS energy law is the pushforward of exp(−2ap⁰)dν(p) under E=p⁰. Indeed both finite measures have Laplace transform C_Θ(2a+u) for all u>0, so uniqueness identifies them. The source's plant and semigroup identification and nonzero small-time C_Θ are detailed in mathphysics@82c2ecd63242711b740ec647d73113976b3b4542:docs/plans/yang-mills-mass-gap/notes/YM-R97-native-phase-testing.md. At s>0 a radial change of variables gives ∫dλ_s E⁻⁶=(4π/15)s⁻², since ∫₀∞ x²(1+x²)^(−7/2)dx=2/15. For 0<ε≤Λ it follows that
+For the positive-time singleton vₐ, its OS energy law is the pushforward of exp(−2ap⁰)dν(p) under E=p⁰. Indeed both finite measures have Laplace transform C_Θ(2a+u) for all u>0, so uniqueness identifies them. The source's plant and semigroup identification and nonzero small-time C_Θ are detailed in mathphysics@3e37892222f69ba0dd8351f0babf80567914bf89:docs/plans/yang-mills-mass-gap/notes/YM-R97-native-phase-testing.md. At s>0 a radial change of variables gives ∫dλ_s E⁻⁶=(4π/15)s⁻², since ∫₀∞ x²(1+x²)^(−7/2)dx=2/15. For 0<ε≤Λ it follows that
 
     μₐ([0,ε]) ≤ (18√5/35)(ε/Λ)⁶ exp(√5Λr) Cᶜ_{00}(r),                     (4)
     ∫ E⁻⁶ dμₐ ≤ Λ⁻⁶ [C_Θ(2a)+(18√5/35) exp(√5Λr) Cᶜ_{00}(r)].             (5)

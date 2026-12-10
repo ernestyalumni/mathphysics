@@ -59,7 +59,7 @@ direc = Path("docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R112")
 for name in ("SeedAllWidths", "CostGrowth"):
     path = direc / (name + ".lean")
     source = path.read_bytes()
-    assert source == check_output(["git", "show", "c8c1287:" + str(path)])
+    assert source == check_output(["git", "show", "f36ea6f:" + str(path)])
     digest = sha256(source).hexdigest()
     log = (direc / (name + ".check.txt")).read_text().splitlines()
     assert log[1].split()[0] == digest

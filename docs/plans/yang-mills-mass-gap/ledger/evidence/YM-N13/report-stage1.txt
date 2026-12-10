@@ -1,4 +1,4 @@
-# twist_three report (program at commit fee722d), stage 1 of the registration: label H6-a0 complete (96 runs: replicas 0-1 desktop GPU, 2-3 laptop GPU); read 05:15 UTC December 9, 2026; command: twist_three report <folder holding the 96 files of H6-a0 only>
+# twist_three report (program at commit de51a6c), stage 1 of the registration: label H6-a0 complete (96 runs: replicas 0-1 desktop GPU, 2-3 laptop GPU); read 05:15 UTC December 9, 2026; command: twist_three report <folder holding the 96 files of H6-a0 only>
 # sha256 of the list of sha256 sums of the 96 files (sorted by name): 4157a277dd23fc32bb0d7edfd22054fb3cea1b07697c7cb0dcbad62f27bd3106
 YM-N13, cell H6: lattice 12^3 x 6, beta = 2.2841, x = 2.30; composite rule of 24 nodes; 4 runs per node registered
 necessary for a short-side cost of at most 1/45: 1 - r <= 0.02222 for every twist, and (1 + 3 r1^2 + 3 r2^2 + r3^2)/8 >= exp(-1/45) = 0.97802

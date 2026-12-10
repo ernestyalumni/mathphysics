@@ -1,12 +1,12 @@
 # YM-R79r. Independent review of the cubic electric-mark radius bound (YM-R79)
 
-Request R-31 of the PI (2026-12-07 03:41 UTC), kind: independent technical review. Reviewer: claude-r79r (Claude Opus 5.5). The author of YM-R79 is a Codex session, so this is a cross-family review. Reviewed revision: `8b890ac`, the note `notes/YM-R79-magnetic-reference.md` (cited as "R79, line n" by its line numbers at that revision) and `ledger/evidence/YM-R79/`. Context read: `notes/YM-R78a-leading-cycle.md`, protocol §§3–8, and the YM-R73r review `notes/YM-R73r-zero-audit.md` (another branch, read with `git show`; revision on the tracker). The companion note `YM-R79-square-endpoint.md` is under a separate review. I did not read it; after my single-square numbers were fixed I opened only its committed output `ledger/evidence/YM-R79/square-spectrum.txt` and its paragraph at line 70, to compare enclosures (§E6.2).
+Request R-31 of the PI (2026-12-07 03:41 UTC), kind: independent technical review. Reviewer: claude-r79r (Claude Opus 5.5). The author of YM-R79 is a Codex session, so this is a cross-family review. Reviewed revision: `d31a23f`, the note `notes/YM-R79-magnetic-reference.md` (cited as "R79, line n" by its line numbers at that revision) and `ledger/evidence/YM-R79/`. Context read: `notes/YM-R78a-leading-cycle.md`, protocol §§3–8, and the YM-R73r review `notes/YM-R73r-zero-audit.md` (another branch, read with `git show`; revision on the tracker). The companion note `YM-R79-square-endpoint.md` is under a separate review. I did not read it; after my single-square numbers were fixed I opened only its committed output `ledger/evidence/YM-R79/square-spectrum.txt` and its paragraph at line 70, to compare enclosures (§E6.2).
 
 Notation. H_m=2 log Z_m−log Z_{2m} as in R79; ν is the three-dimensional Wilson law at coupling β on (Z/LZ)³; P=E₀=3L³; ℓ=log(eβ)/L³. To avoid a clash with the slice constant ∫W of R79, the electric scalar of the request is written c and the slice constant is written ∫W.
 
 ## Result
 
-1. **Verdict on YM-R79 at `8b890ac`: `accept` with wording changes.** Every step of the radius bound was re-derived independently; no error affects it. Both committed controls replay byte for byte. (**conjectured**: paper re-derivation; replays **reproduced**)
+1. **Verdict on YM-R79 at `d31a23f`: `accept` with wording changes.** Every step of the radius bound was re-derived independently; no error affects it. Both committed controls replay byte for byte. (**conjectured**: paper re-derivation; replays **reproduced**)
 2. The coefficient [z^{4m}]H_m=2 Tr G^m, the count k=2L³−2 of independent Haar faces against M=2L³+1 free links, the angle bound E_ν θ_p²≤C₁(1+ℓ)/β, the density bound C₃β^{3/2}, the packet slope D^{7/2}, the Rayleigh bound β^{3/2}(1+ℓ)^{−9/2} and the Newton bound are correct with absolute constants. The quantifiers ∃C,β₀ ∀β≥β₀ ∀L≥5 ∀m≥2 hold; the proof also covers L=4 and m=1. (**conjectured**)
 3. Strongest surviving statement, constant-free: R≤2^{−1/(4m)}Λ₁^{−1/4} for every β>0, L≥4, m≥1, where Λ₁ is the largest eigenvalue of the one-face block ρ_d²ρ_e²Cov_ν(χ_d(U_p),χ_e(U_p)). Thus R<1 as soon as Λ₁>2^{−1/m}; R79 shows Λ₁≥c₇β^{3/2}(1+ℓ)^{−9/2} for β≥β₀. (**conjectured**) A Monte Carlo estimate on L=5 and L=8 gives Λ₁≈0.0041β^{3/2} at weak coupling, Λ₁=0.032 at β=2.5, and Λ₁>2^{−1/2} only from β≈30: the mechanism proves R<1 (m=2) on the cubic box only for β≳30, and says nothing in the scaling window β≈2–3. (**inconclusive** as a bound)
 4. Replacing K by K/c on every temporal edge gives exactly H_{m,c}(z)=H_m(w) with w=z/(c−(c−1)z), that is 1/z−1=(1/w−1)/c; the per-slice factors (1−(1−1/c)z)^{E₀} cancel. Hence R_c≤c·2^{−1/(4m)}Λ₁^{−1/4}: the obstruction persists for every c≤c₀β^{3/8}(1+ℓ)^{−9/8}, uniformly in L and m. A singularity of H_m in the closed disc |w−1/2|≤1/2 (w≠1) obstructs every c>0; on one isolated square the z⁴ symmetry supplies such a singularity once R<1/√2. (**conjectured**)
@@ -32,7 +32,7 @@ python3 -B face_order.py   # identical to face-order.txt: L=5: 248 ..., L=6: 430
 python3 -B cube_mark.py    # identical to cube-mark.txt: 28567323/1142440000 (direct = covariance)
 ```
 
-### E2. Line-specific verdict on R79 at `8b890ac`
+### E2. Line-specific verdict on R79 at `d31a23f`
 
 | R79 line | Content | Verdict |
 |---|---|---|

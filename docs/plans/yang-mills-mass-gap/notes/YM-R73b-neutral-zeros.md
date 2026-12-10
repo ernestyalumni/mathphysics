@@ -18,7 +18,7 @@ Two disjoint disks of radius 10⁻⁶ distinguish the mechanisms. The neutral do
 
 The two spatial periods both equal two. Count each of the eight positively oriented periodic links separately. Their 256 configurations have 32 gauge orbits. The two independent center transformations flip all links crossing the respective dual cuts. They commute with the complex marked slab transfer at every z: each plaquette contains an even number of cut links and each end is flipped on the same links. They act freely on the 32 orbits since the two spatial Wilson loops distinguish their four translations. Each character η of this center group has an eight-dimensional subspace. Here the neutral sector means η=(0,0). It contains magnetic plaquette excitations as well as the leading state.
 
-Write R for eight representatives modulo both gauge and center transformations. In the electric-flux sector with character χ_η the reduced kernel from x to y in R is Σ_g χ_η(g) T(x,gy), where T is the gauge-orbit slab matrix and g ranges over the four center shifts. There is no further division by four: the transfer sum over the four translated endpoints is already part of its action on a function satisfying f(gy)=χ_η(g)f(y). The four blocks together give the original periodic trace. The calculation reuses the gauge-orbit slab kernel and disk-count routine in mathphysics@020cc19:Rust/exact-transfer/examples/ym_r73_slab_zeros.rs (functions z2_slab and count_in_disk). Its unreduced link measure is probability Haar, and both copies carry identical marked slab data as in YM-R71.
+Write R for eight representatives modulo both gauge and center transformations. In the electric-flux sector with character χ_η the reduced kernel from x to y in R is Σ_g χ_η(g) T(x,gy), where T is the gauge-orbit slab matrix and g ranges over the four center shifts. There is no further division by four: the transfer sum over the four translated endpoints is already part of its action on a function satisfying f(gy)=χ_η(g)f(y). The four blocks together give the original periodic trace. The calculation reuses the gauge-orbit slab kernel and disk-count routine in mathphysics@56b3823:Rust/exact-transfer/examples/ym_r73_slab_zeros.rs (functions z2_slab and count_in_disk). Its unreduced link measure is probability Haar, and both copies carry identical marked slab data as in YM-R71.
 
 ### Independent Fourier representation
 
@@ -65,7 +65,7 @@ From Rust/exact-transfer with BUILD pointing to an existing scratch build direct
     "$BUILD/release/examples/ym_r73_slab_zeros" neutral > "$BUILD/neutral.txt"
     cmp "$BUILD/neutral.txt" ../../docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R73b/neutral.txt
 
-The same source at d858425 was built offline on two independent machines, with rustc 1.97.1 and 1.91.1 respectively. Both outputs matched the committed receipt byte for byte. Its SHA-256 is `0e9541158db9a6fbd806c83578df5577e131936be7290aa0317a702efea66ecd`.
+The same source at bda6ef3 was built offline on two independent machines, with rustc 1.97.1 and 1.91.1 respectively. Both outputs matched the committed receipt byte for byte. Its SHA-256 is `0e9541158db9a6fbd806c83578df5577e131936be7290aa0317a702efea66ecd`.
 
 ## Not done / not checked
 

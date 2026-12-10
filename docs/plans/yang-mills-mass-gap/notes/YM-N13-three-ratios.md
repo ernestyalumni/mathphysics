@@ -1,6 +1,6 @@
 # YM-N13. Three center-twist ratios on a box beyond the model threshold ($x=2.30$)
 
-Claude Fable 5.2 (tracker name `claude-fable52-pi`). Registration: [design](../ledger/evidence/YM-N13/design.md), committed at `fee722d` on December 8, 2026, 10:02 UTC, before any run. Packet: [tasks/YM-N13.md](../tasks/YM-N13.md). This note records the two readings fixed by the registration. Stage 1 is below; stage 2 will be added when all 288 runs are complete.
+Claude Fable 5.2 (tracker name `claude-fable52-pi`). Registration: [design](../ledger/evidence/YM-N13/design.md), committed at `de51a6c` on December 8, 2026, 10:02 UTC, before any run. Packet: [tasks/YM-N13.md](../tasks/YM-N13.md). This note records the two readings fixed by the registration. Stage 1 is below; stage 2 will be added when all 288 runs are complete.
 
 ## Stage 1, read December 9, 2026, 05:15 UTC: the one-plane label
 
@@ -22,7 +22,7 @@ $$\log r_1=+0.00305\pm0.00358,\qquad 1-r_1=-0.00306\pm0.00359,$$
 
 **Diagnostics** (reported, not registered decisions). Hot against cold starts: $\log r=+0.0002\pm0.0050$ against $+0.0059\pm0.0050$, a difference of 0.80 combined errors. The two machines (replicas 0–1 against 2–3): $+0.0009\pm0.0050$ against $+0.0053\pm0.0050$, 0.62 combined errors. First against second half of every run: 0.26 combined errors. The even part of $\langle X\rangle_z$ is within 2.1 of its standard errors at all twelve positive nodes (the two largest: 2.05 at $z=0.155$ and 1.87 at $z=0.095$, both negative). The largest integrated autocorrelation time of the block series is 0.57 blocks.
 
-**Integrity.** All 96 runs of the label are complete and none was excluded: desktop GPU (replicas 0 and 1) from 15:03:31 UTC December 8 to 02:17:53 UTC December 9, laptop GPU (replicas 2 and 3) from 15:03:36 UTC December 8 to 04:08:22 UTC December 9. No run failed, was cut or was restarted, and both error logs are empty. Every file passed the registered structural check against its job line (header: sides, $\beta$, axes, $z$, seed, replica, burn-in, updates; 8,750 block rows with consecutive indices; completion marker): 48 of 48 on each machine. The reducer is the registered program at `fee722d`, unchanged. No file of the other two labels was opened before this reading was committed.
+**Integrity.** All 96 runs of the label are complete and none was excluded: desktop GPU (replicas 0 and 1) from 15:03:31 UTC December 8 to 02:17:53 UTC December 9, laptop GPU (replicas 2 and 3) from 15:03:36 UTC December 8 to 04:08:22 UTC December 9. No run failed, was cut or was restarted, and both error logs are empty. Every file passed the registered structural check against its job line (header: sides, $\beta$, axes, $z$, seed, replica, burn-in, updates; 8,750 block rows with consecutive indices; completion marker): 48 of 48 on each machine. The reducer is the registered program at `de51a6c`, unchanged. No file of the other two labels was opened before this reading was committed.
 
 ## Labels
 

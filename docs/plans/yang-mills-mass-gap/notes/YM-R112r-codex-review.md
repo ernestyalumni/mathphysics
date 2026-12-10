@@ -9,7 +9,7 @@
 3. **Substantive — status of the entropy argument.** At `YM-R112:18,74,78–82` the gas picture is explicitly introduced as a heuristic, but “unavoidable” and “is therefore false in any confining theory” turn its prediction into a universal conclusion. State the prediction conditionally, retain the proposed vortex bound as an open question, and remove the universal assertion absent a proof or an appropriate counterexample to the uniform claim.
 4. **Minor — domain, arithmetic and evidence.** At `YM-R112:39` restrict the real trace powers to their domain of finiteness. At line 12 use $3.57\,4^m=1.785\,x_1x_2/n^2\ge1.78\,x_1x_2/n^2$. At line 91 report the two families' actual scale ranges and the normalization of the residual. At lines 24–30 use the program's truth labels for the Wilson applications. The restricted statements and reproducibility details follow below.
 
-The citations `YM-R112`, `YM-R107b` and `YM-R107` denote, respectively, `notes/YM-R112-seed-area-law-all-sides.md`, `notes/YM-R107b-seed-implies-tube-area-law.md` and `notes/YM-R107-twisted-tube-seed.md`, all at `mathphysics@884a0b6`. Source paths in this review are relative to the plan directory.
+The citations `YM-R112`, `YM-R107b` and `YM-R107` denote, respectively, `notes/YM-R112-seed-area-law-all-sides.md`, `notes/YM-R107b-seed-implies-tube-area-law.md` and `notes/YM-R107-twisted-tube-seed.md`, all at `mathphysics@2923968`. Source paths in this review are relative to the plan directory.
 
 ## Labels
 

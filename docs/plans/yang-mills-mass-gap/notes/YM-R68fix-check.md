@@ -1,6 +1,6 @@
 # YM-R68fix check: the corrected lift identity of the November block density (R-21)
 
-Distinct checker (Claude Opus 5.5, session `claude-r68fix-check`) of the author diff `7ac52f4..818ea89` (commits `77880e1`, `97ef6c0`, `f470715`, `4abe486`, `818ea89`), which corrects `notes/YM-R68-blocked-box-comparison.md` (Result 9, E2, E5, E7, E8(a), new E9) and adds `ledger/evidence/YM-R68fix/`. The author and the checker are of the same model family, so the label **verified** is not available; a different-family pass is still open.
+Distinct checker (Claude Opus 5.5, session `claude-r68fix-check`) of the author diff `d18ba44..7383ba5` (commits `fec25a5`, `3e3624d`, `f4aabb5`, `2d55212`, `7383ba5`), which corrects `notes/YM-R68-blocked-box-comparison.md` (Result 9, E2, E5, E7, E8(a), new E9) and adds `ledger/evidence/YM-R68fix/`. The author and the checker are of the same model family, so the label **verified** is not available; a different-family pass is still open.
 
 **Verdict: accept with changes.** Every result of the diff was reproduced or checked. The requested changes (findings 5, 7, 8) concern precision of wording; none changes a stated result.
 
@@ -65,7 +65,7 @@ and the bodies `coverStep S c' f' hsz = ⟨S.patch, S.kernel, hsz⟩`, `pullback
 Every printed axiom list, the author's and the probe's, is `[propext, Classical.choice, Quot.sound]`.
 
 **(d) The corrected statements.**
-- *Coverage.* `git grep -n -i "frame-tag ties\|away from frame" 818ea89 -- docs` finds only the two correction notices. No other file of the branch states the identity.
+- *Coverage.* `git grep -n -i "frame-tag ties\|away from frame" 7383ba5 -- docs` finds only the two correction notices. No other file of the branch states the identity.
 - *E9.1.* The factorization follows from `Fintype.prod_sum` over bond choices, since a bond tag enters only its own edge (Block.lean:44–46, 63–67). It is kernel-checked as `density_factor`. The ratio bound $\log\rho_e\le\beta\,\mathrm{penalty}\,(\sup\mathrm{price}-\inf\mathrm{price})$ needs $\beta\ge0$ (otherwise $|\beta|$).
 - *E9.2.* Steps 1–4 were followed. Non-effective sites sum out. Edges with a non-effective endpoint are of product form on the tags of positive mass. The residual model is a product over components of $\Gamma$. Triviality of the restricted covering of each component is equivalent to the hypothesis, also for multigraphs: tori of side 2 have double edges, and tori of side 1 have self-loops. The assumption that site masses sum to one is not needed, since a site of total mass zero makes both sides zero.
 - *E9.4(i).* Write $K'$, $\tilde K'$ for the densities with each seam table replaced by its minimum. Then $K'\le K\le K'\prod_F\rho_e$ and $\tilde K'\le\tilde K\le\tilde K'\prod_F\rho_e^{\,d}$, and $\tilde K'=K'^d$ by E9.2. This gives $|\log\tilde K-d\log K|\le d\sum_F\log\rho_e$.

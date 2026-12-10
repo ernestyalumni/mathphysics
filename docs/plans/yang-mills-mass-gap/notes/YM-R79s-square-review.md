@@ -1,6 +1,6 @@
 # YM-R79s review. The physical SU(2) transfer on one open spatial square
 
-This is a review of `notes/YM-R79-square-endpoint.md` and `ledger/evidence/YM-R79/square_spectrum.py` at revision `8b890ac`, for request R-32 of the PI. Reviewer: claude-r79s (Claude Opus 5.5), a model family distinct from the author's. The companion note `notes/YM-R79-magnetic-reference.md` enters only through its coefficient formula (1) and its degree bound (lines 19–29 and 73–77 at `8b890ac`), which are checked here on the square. Its cubic-graph content is reviewed separately and was not consulted further.
+This is a review of `notes/YM-R79-square-endpoint.md` and `ledger/evidence/YM-R79/square_spectrum.py` at revision `d31a23f`, for request R-32 of the PI. Reviewer: claude-r79s (Claude Opus 5.5), a model family distinct from the author's. The companion note `notes/YM-R79-magnetic-reference.md` enters only through its coefficient formula (1) and its degree bound (lines 19–29 and 73–77 at `d31a23f`), which are checked here on the square. Its cubic-graph content is reviewed separately and was not consulted further.
 
 Notation. β ≥ 0 is the common electric and magnetic coupling; ρ_d = I_d(β)/I₁(β); V_de = I_{|d−e|}(β) − I_{d+e}(β); A = e^{−β}K^{1/2}VK^{1/2} with K = diag(ρ_d⁴), the note's transfer; a₁ = A₁₁ = 2e^{−β}I₁(β)/β; T = A/a₁, so T₁₁ = 1; η₁ ≥ η₂ ≥ … the eigenvalues of A; B² = Σ_{j≥2}(η_j/η₁)²; G the electric-mark Gram of the companion note on this square; q = 3 − 2√2, r = q²; H_m = 2 log Z_m − log Z_{2m} at the physical endpoint; R the radius of the germ of H₂ at z = 0 in the electric-mark interpolation.
 
@@ -58,7 +58,7 @@ The positive sum follows from χ_dχ_e = Σ_n χ_n over the same n and ∫e^{β 
 | 4 | — | [0.003062818846, 0.003062818869] | — / 0.0550821 | [0.001532582, 0.001533756] | 2.1191 | [1.253512, 1.253513] |
 | 256 | — | [0.001744793183, 0.001744793186] | — / 11.3492923 | [0.000872777, 0.000873159] | 0.4823 | [0.228434, 0.228435] |
 
-At β = 128 the run with D = 100 prints the same enclosures as D = 80. At β = 1 the enclosure of H₂ equals the one recorded in `notes/YM-R78a-leading-cycle.md` at `214bee9` (section "A compact endpoint check including the whole Taylor remainder", lines 94–97).
+At β = 128 the run with D = 100 prints the same enclosures as D = 80. At β = 1 the enclosure of H₂ equals the one recorded in `notes/YM-R78a-leading-cycle.md` at `355df23` (section "A compact endpoint check including the whole Taylor remainder", lines 94–97).
 
 **Exact tests at β = 128**, in the normalization T = A/a₁:
 
@@ -100,7 +100,7 @@ The note's identity holds: the nonvacuum block of G = [A − A|1⟩⟨1|A/a₁]/
 
 *The Gaussian limit of the Schur complement (new).* As β → ∞, Ae₁ ≈ (h^{3/2}/2)k and a₁ ≈ (h³/4)κ, with k(x) = ∂_yK₊(x, 0) = 2(2π)^{−1/2}x e^{−3x²/2} and κ = ∂_x∂_yK₊(0, 0) = 2(2π)^{−1/2}. So a₁G → K₊ − |k⟩⟨k|/κ, the Schur complement of K₊ with respect to the derivative at zero. In the odd Hermite basis ψ_j with eigenvalues λ_j = q^{3/2+2j}, its eigenvalues μ solve Σ_jλ_jψ_j′(0)²/(λ_j − μ) = 0, where ψ_j′(0)² = (4a^{3/2}/√π)(2j+1)·C(2j, j)·4^{−j} on the half line. As a check, Σ_jλ_jψ_j′(0)² = κ: in closed form this follows from Σ_j(2j+1)C(2j, j)y^j = (1 − 4y)^{−3/2} and 1 − q² = 2aq, and numerically the `limit` mode prints 0.797884560802864 against 2/√(2π). The top root is μ₁ = 0.0713706·q^{3/2} = 2.42450·q^{7/2}, so ‖G‖β^{−3/2} → μ₁√(π/2) = 0.0063570. In floating point, ‖G‖/η₁(T) = 0.070689, 0.071029, 0.071200, 0.071285, 0.071328 at β = 128, 256, 512, 1024, 2048, and ‖G‖β^{−3/2} = 0.0063601 at β = 2048. The author's flat vector gives 3.724 at β = 128, a valid bound 2.5 times below ‖G‖ = 9.279.
 
-### E5. Rounding audit of `square_spectrum.py` (revision `8b890ac`)
+### E5. Rounding audit of `square_spectrum.py` (revision `d31a23f`)
 
 - `bessel`, lines 16–25: the lower end is a partial sum of positive terms. The remainder bound term·ratio/(1 − ratio) uses the ratio of consecutive terms at k = steps, which bounds every later ratio. Correct.
 - `rho`, lines 47–49: floor(lo_n/hi₁) and ceil(hi_n/lo₁). Correct.

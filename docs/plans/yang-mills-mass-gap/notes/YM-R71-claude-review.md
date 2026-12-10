@@ -1,6 +1,6 @@
 # YM-R71 review. Adversarial check of the temporal-slab cover bound
 
-Review of [YM-R71](YM-R71-temporal-slabs.md) at the proof revision 51e2ee2, together with the author's later one-line clarification that both copies of slab \(b\) on the double carry the same parameter \(z_b\). Reviewer: Claude Opus 5.5, a model family distinct from the author's. Picked up 2026-12-06 06:41 UTC; preliminary verdict committed 06:50 UTC; this is the final review.
+Review of [YM-R71](YM-R71-temporal-slabs.md) at the proof revision 196e1ab, together with the author's later one-line clarification that both copies of slab \(b\) on the double carry the same parameter \(z_b\). Reviewer: Claude Opus 5.5, a model family distinct from the author's. Picked up 2026-12-06 06:41 UTC; preliminary verdict committed 06:50 UTC; this is the final review.
 
 ## Result
 

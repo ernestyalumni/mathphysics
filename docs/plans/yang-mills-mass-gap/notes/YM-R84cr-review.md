@@ -20,7 +20,7 @@ Item 1: **reproduced** (replay) and **verified** (constants). Item 2: **conjectu
 ## Findings
 
 1. **Required, R84c line 86.** "The independent review reproduced the constants and the pressure comparison." The only earlier review on the packet thread (tracker local:71, comments 413–416) is the December 7 review R-53. That review is text-only, and under the PI rule of December 8 it does not count as a review. Name that review and its status, or refer to this review (YM-R84cr).
-2. **Required, R84c line 15.** YM-R67 is cited by title and sections, without a repository pin. The R67 note is neither at the pin `22e880b` nor on `master` (`cf20005`). It is at `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md`, on an unmerged branch. The quoted content agrees: line 7 gives decay for β < 0.00478 with a centered price, and lines 42–51 give ‖C‖ ≥ 4t for non-lifting clusters. Add the pin and lines. Since protocol §5 requires cited commits to be on `master` or on the same branch, either gather R67 together with R84c or mark the citation as off-master.
+2. **Required, R84c line 15.** YM-R67 is cited by title and sections, without a repository pin. The R67 note is neither at the pin `22e880b` nor on `master` (`cf20005`). It is at `mathphysics@97c78e4:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md`, on an unmerged branch. The quoted content agrees: line 7 gives decay for β < 0.00478 with a centered price, and lines 42–51 give ‖C‖ ≥ 4t for non-lifting clusters. Add the pin and lines. Since protocol §5 requires cited commits to be on `master` or on the same branch, either gather R67 together with R84c or mark the citation as off-master.
 3. **Recommended, R84c lines 13 and 55.** The "explicit bound on the effect of temporal boundary conditions" is
    |e_a(v) − e_{a′}(v)| ≤ 16 η^(−a+3), for 4 ≤ a ≤ a′, 0 ≤ v ≤ β, every L ≥ 3 and every pair of exterior configurations, under (1) at β.
    This bound is correct, but it is stated only in prose at line 55, and (2) and the shorter-period bound both rest on it. Display and number it in the Result with these quantifiers. Optionally sharpen it: summing W over the four links gives (8+4(η+η⁻¹)) η^(−a+2), which is at most 16η^(−a+3) for η ≥ 1. The sharper form is 0.5625 times the stated bound at η = 2 and 0.879 times it at η = 8/7.
@@ -53,7 +53,7 @@ Item 1: **reproduced** (replay) and **verified** (constants). Item 2: **conjectu
 | Shorter period: log s₁ = 3bP∫(e_{4b}−e_{3b}) ≤ 2304βb[8(b+1)]³η^(3−3b); F(0,49/50) = 1−κs₁; R84 (1) with d = 4, m/n ≥ 2 | 67–72 | holds; the R84 identity rederived for c = 0; ((50/49)⁴−1)² = 0.00708387 |
 | Obstruction: TV = E₀ sinh(β\|Y\|)/Z(β), increasing in β; C ≥ cA entrywise excludes all diagonal weights | 76 | holds; loose threshold (finding 4) |
 
-**Attempts to break the result.** Small sizes: at a = 4 we have T = 1 and every plaquette link has |t| ≤ 1/2 < 1, so the argument applies, but (2) is numerically vacuous at m = 4. At a = 3 the plaquette links are not interior, and the restriction a ≥ 4 is needed. L = 2 fails through the double incidence. Ends of the window: as β ↑ π/24, η_max → 1 and m₀(β) → ∞ (finding 6). At β = 13/100, which is 99.31 percent of π/24, (1) equals 0.99906. As β ↓ 0, η_max ≈ (βμ₀)^(−1/2) and the bound scales like β^((m−1)/2). Quantifiers: the period comparison is uniform in both exteriors, in L ≥ 3, in a′ ≥ a and in v ≤ β; (2) is uniform in m ≥ 4 at fixed (β, η). Quoted constants: R84 equation (2) and the choices κ = 49/50, b = ⌊m/8⌋ were rederived. R67's 0.00478 and 4m were opened at `3dd1e61`. R84b's comparison case (a single side-10 cube, m = 5, β = 13/100) was opened at the pin.
+**Attempts to break the result.** Small sizes: at a = 4 we have T = 1 and every plaquette link has |t| ≤ 1/2 < 1, so the argument applies, but (2) is numerically vacuous at m = 4. At a = 3 the plaquette links are not interior, and the restriction a ≥ 4 is needed. L = 2 fails through the double incidence. Ends of the window: as β ↑ π/24, η_max → 1 and m₀(β) → ∞ (finding 6). At β = 13/100, which is 99.31 percent of π/24, (1) equals 0.99906. As β ↓ 0, η_max ≈ (βμ₀)^(−1/2) and the bound scales like β^((m−1)/2). Quantifiers: the period comparison is uniform in both exteriors, in L ≥ 3, in a′ ≥ a and in v ≤ β; (2) is uniform in m ≥ 4 at fixed (β, η). Quoted constants: R84 equation (2) and the choices κ = 49/50, b = ⌊m/8⌋ were rederived. R67's 0.00478 and 4m were opened at `97c78e4`. R84b's comparison case (a single side-10 cube, m = 5, β = 13/100) was opened at the pin.
 
 ## Strongest surviving statement
 
@@ -79,7 +79,7 @@ All commands were run from the plan directory, single-threaded at nice 19 under 
    - `18 g(2/15) in [1.0175366, …]`; `18 g(beta) = 1 at beta_c in [0.131030771115, 0.131030771116]`
    - `closed form: asymptotic decay of p* per unit period x* = 1.154631; note's eta_max = 1.154560`
    - Section 9 (f64, numerical only): `R = 6.0: max E|Y - EY| = 0.424413181578 at (t, s) = (0.000, 0.000)`
-3. Sources opened in this session: `mathphysics@99a6ee4:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:28–39` (equation (2) at line 34); `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md:7` and `:42–51`; `notes/YM-R84b-compact-periodic-seed.md:5` at the pin; tracker local:71, comments 353–416.
+3. Sources opened in this session: `mathphysics@99a6ee4:docs/plans/yang-mills-mass-gap/notes/YM-R84-shorter-period-seed.md:28–39` (equation (2) at line 34); `mathphysics@97c78e4:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md:7` and `:42–51`; `notes/YM-R84b-compact-periodic-seed.md:5` at the pin; tracker local:71, comments 353–416.
 
 ## Not done / not checked
 
@@ -92,5 +92,5 @@ All commands were run from the plan directory, single-threaded at nice 19 under 
 ## Questions for the PI
 
 1. Should R84c line 86 cite this review in place of the December 7 text-only review (finding 1)?
-2. R67 (`3dd1e61`) is off `master`: gather it with R84c, or keep the citation as a comparison marked off-master (finding 2)?
+2. R67 (`97c78e4`) is off `master`: gather it with R84c, or keep the citation as a comparison marked off-master (finding 2)?
 3. Should the volume-uniform gap corollary at fixed β < π/24 be recorded in R84c or in a separate short packet?

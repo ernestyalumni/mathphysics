@@ -1,6 +1,6 @@
 # Reduction specified before opening the H6 runs
 
-**Source-claims.** This specification records the reading of the YM-N13 registration at `fee722d` and the published YM-N09 method. It precedes inspection of run files, job lists, and the two YM-N13 reduction source files. The stage-1 headline was supplied with the packet.
+**Source-claims.** This specification records the reading of the YM-N13 registration at `de51a6c` and the published YM-N09 method. It precedes inspection of run files, job lists, and the two YM-N13 reduction source files. The stage-1 headline was supplied with the packet.
 
 For each of the plain and link-integrated measurements of the stack sum of plaquette traces divided by two, estimate
 \[

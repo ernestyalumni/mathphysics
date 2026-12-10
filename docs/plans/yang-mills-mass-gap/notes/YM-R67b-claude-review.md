@@ -1,6 +1,6 @@
 # Review of YM-R67b: linked tubes, the anisotropic all-sector bound, and the electric-bridge window
 
-Cross-family review (request R-11). Part A is the note `YM-R67b-linked-tubes.md` with its evidence at commit f6e66a88b345bf907272f0f132a7efa51224fc7f (the base of this review branch). Part B is the addendum `YM-R67b-electric-bridge-window.md` with `bridge_check.rs`, pinned at the author's commit 7f9dd1c289bfd846cc20dafe5df6964ef699794b. That commit is not an ancestor of this branch; it was read with `git show 7f9dd1c:<path>` and `git diff f6e66a8 7f9dd1c`, and its hash changes when the author's branch is gathered (protocol §4–5). The only change to the part A note in 7f9dd1c is one added sentence pointing to part B. Pickup 2026-12-06 10:07:56 UTC.
+Cross-family review (request R-11). Part A is the note `YM-R67b-linked-tubes.md` with its evidence at commit 130e96fc6474f41d13f7e1c587f57ebecd9b120d (the base of this review branch). Part B is the addendum `YM-R67b-electric-bridge-window.md` with `bridge_check.rs`, pinned at the author's commit 22b78232aec929334f0a527160a9a7aee3ea887c. That commit is not an ancestor of this branch; it was read with `git show 22b7823:<path>` and `git diff 130e96f 22b7823`, and its hash changes when the author's branch is gathered (protocol §4–5). The only change to the part A note in 22b7823 is one added sentence pointing to part B. Pickup 2026-12-06 10:07:56 UTC.
 
 ## Result
 
@@ -12,7 +12,7 @@ Cross-family review (request R-11). Part A is the note `YM-R67b-linked-tubes.md`
 ## Labels
 
 - Result 1, 2, 3: **conjectured** under README §"Truth standard": natural-language proofs that a reviewer of a different model family followed line by line. No Lean statement exists.
-- The author's executables `linked_tubes.rs` (f6e66a8) and `bridge_check.rs` (7f9dd1c): **verified** — rerun here with identical output and reviewed.
+- The author's executables `linked_tubes.rs` (130e96f) and `bridge_check.rs` (22b7823): **verified** — rerun here with identical output and reviewed.
 - The reviewer's computations in `ledger/evidence/YM-R67b-claude-review/`: **reproduced** (independent recomputation that matches the author's values; new inequality tests pass).
 
 ## Evidence
@@ -26,8 +26,8 @@ From the repository root of this worktree, with a scratch directory in BUILD (pr
     "$BUILD/linked_tubes" > "$BUILD/control.txt"
     cmp "$BUILD/control.txt" "$P/control.txt"          # identical, 0.15 s
 
-    git show 7f9dd1c:$P/bridge_check.rs > "$BUILD/bridge_check.rs"
-    git show 7f9dd1c:$P/bridge_control.txt > "$BUILD/bridge_control_committed.txt"
+    git show 22b7823:$P/bridge_check.rs > "$BUILD/bridge_check.rs"
+    git show 22b7823:$P/bridge_control.txt > "$BUILD/bridge_control_committed.txt"
     rustc --edition 2021 -D warnings -C overflow-checks=yes -O "$BUILD/bridge_check.rs" -o "$BUILD/bridge_check"
     "$BUILD/bridge_check" | cmp - "$BUILD/bridge_control_committed.txt"   # identical
 
@@ -46,7 +46,7 @@ Reviewer's checks (single file, no crates, no shared code with the author):
 - mathphysics@63b204f:docs/plans/yang-mills-mass-gap/notes/YM-R23-continuous-cube.md:11 — XX*/X*X factorization and min–max comparison. Part A adapts it with the inequality in the same direction.
 - mathphysics@63b204f:docs/plans/yang-mills-mass-gap/notes/YM-R18-anisotropic-window.md:5 — only the time–first-spatial plane at β. Part A's description is accurate.
 - mathphysics@63b204f:Rust/lattice-gauge/src/character.rs:12 and :53 — positive Bessel series; normalized coefficient I_{2j+1}/I_1. Matches ρ_a=I_{a+1}/I_1 with a=2j.
-- mathphysics@f6e66a8:docs/plans/yang-mills-mass-gap/notes/YM-R67b-linked-tubes.md:43 and :77 (cited by part B) — the spin normalization and the t=128 example, as cited.
+- mathphysics@130e96f:docs/plans/yang-mills-mass-gap/notes/YM-R67b-linked-tubes.md:43 and :77 (cited by part B) — the spin normalization and the t=128 example, as cited.
 
 ### Part A: independent derivation
 
@@ -109,7 +109,7 @@ Editorial items (non-blocking):
 - E2. The symbol h means exp[−asinh(3/(2β))] in part A and ρ₁⁴ in part B. A different letter in part B would avoid confusion when the two notes are read together.
 - E3. Part A Result, line 11: "at β proportional to log t for a sufficiently small constant" should say that the constant is γβt³ (below 1/4 for large t), and could add that β=o(t/log t) also suffices (A8).
 - E4. Part A, tail paragraph: one sentence should say why the other two path sums are bounded by 34 (thirty-three terms ≤1 plus the tail).
-- E5. Part B cites f6e66a8, which is an ancestor of 7f9dd1c (allowed). The part A note in 7f9dd1c names the companion note by file name only; a relative link would match the other notes.
+- E5. Part B cites 130e96f, which is an ancestor of 22b7823 (allowed). The part A note in 22b7823 names the companion note by file name only; a relative link would match the other notes.
 
 ## Not done / not checked
 
@@ -124,9 +124,9 @@ Editorial items (non-blocking):
 1. Both windows are perturbative around the electric measure: part A needs γF=O(1/β) per slice, and part B needs Fγ²tβ=O(1). Should the next packet target a bound that keeps log M_{2t}−2log M_t small without bounding log M_{2t} from below by zero (the author's question), or is a time-direction estimate at vanishing γ/β of limited use for a seed that must hold in all four directions at γ=β?
 2. See the last paragraph of the comparison below: should a packet try the lifting identity of YM-R67 in the conditional-bridge representation of part B, where deck invariance holds only up to the explicit per-link error ε_t?
 
-## Comparison with YM-R67 (read after the verdicts above were committed at a5abd40)
+## Comparison with YM-R67 (read after the verdicts above were committed at 984c0df)
 
-YM-R67 is the independent Claude derivation on the isotropic question. It was read here at commit 3dd1e61 (`notes/YM-R67-periodic-cover.md`), which is not an ancestor of this branch and changes hash when gathered. It is not reviewed here; its statements remain as that note labels them.
+YM-R67 is the independent Claude derivation on the isotropic question. It was read here at commit 97c78e4 (`notes/YM-R67-periodic-cover.md`), which is not an ancestor of this branch and changes hash when gathered. It is not reviewed here; its statements remain as that note labels them.
 
 - **Same leading term.** YM-R67 item 5 gives κ(t)=6(2t)³Σ_{r≠0}u_r^{4t}+… with u_{1/2}=I₂/I₁=ρ₁ for SU(2), that is 48t³ρ₁^{4t}=2Fρ₁^{4t}. In part A at γ=0 the four-edge supports are the F plaquette boundaries with fundamental labels and multiplicity one, so s_t≥Fρ₁^{4t} and κ≈2s_t carries the same 2Fρ₁^{4t}. Both notes treat the side-4 straight winding cycles the same way: they are excluded for 2t≥6 and present at side 4.
 - **Same sign of the cap correction.** YM-R67 finds the first correction −R_D from capped columns, which is negative. In part A's Z₂ two-square control, enabling the caps lowers κ at t=2 from 0.016018 to 0.012856 (u=1/2, v=1/3). The two mechanisms agree in sign: flux changes through spatial caps shift the excited level down relative to the vacuum.

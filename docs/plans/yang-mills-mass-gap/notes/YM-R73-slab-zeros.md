@@ -1,6 +1,6 @@
 # YM-R73. Complex zeros of the short and doubled temporal-slab polynomials
 
-Request R-17 of the PI. Base: `notes/YM-R71-temporal-slabs.md` at `6b50f33`, where both copies of a slab carry the same mark parameter. Program: `Rust/exact-transfer/examples/ym_r73_slab_zeros.rs`. Outputs: `ledger/evidence/YM-R73/`. Author: claude-r73 (Claude Opus 5.5).
+Request R-17 of the PI. Base: `notes/YM-R71-temporal-slabs.md` at `6351f45`, where both copies of a slab carry the same mark parameter. Program: `Rust/exact-transfer/examples/ym_r73_slab_zeros.rs`. Outputs: `ledger/evidence/YM-R73/`. Author: claude-r73 (Claude Opus 5.5).
 
 The packet answers the second question that the first independent review of YM-R71 (`notes/YM-R71-claude-review.md`, not yet on this branch) put to the strategist:
 

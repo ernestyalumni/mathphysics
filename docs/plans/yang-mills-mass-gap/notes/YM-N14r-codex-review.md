@@ -1,6 +1,6 @@
 # YM-N14r — Independent review of the zero-flux measurement design
 
-**Verdict — reject as a basis for registration at `cd9df0c`.** Retain the spectral inequality. An incomplete list of genuine energy upper bounds gives a lower bound on the periodic Wilson cost. The proposed F6 release criterion compares different flux counts, uses a model as an upper bound, and at ordinary 95% precision cannot deliver its required outcome with the archived denominator. The proposed confidence limit also needs a coverage test at the seed boundary. These defects affect the allocation of production time. Both Python reports replayed exactly. Independent Rust sums give 0.029606 and 0.013396 for the two H6 scalar-gas costs.
+**Verdict — reject as a basis for registration at `4312b04`.** Retain the spectral inequality. An incomplete list of genuine energy upper bounds gives a lower bound on the periodic Wilson cost. The proposed F6 release criterion compares different flux counts, uses a model as an upper bound, and at ordinary 95% precision cannot deliver its required outcome with the archived denominator. The proposed confidence limit also needs a coverage test at the seed boundary. These defects affect the allocation of production time. Both Python reports replayed exactly. Independent Rust sums give 0.029606 and 0.013396 for the two H6 scalar-gas costs.
 
 ## Findings and required repairs
 
@@ -17,7 +17,7 @@
 
 ## 1. Derivation from the seed definition
 
-The derivation in `5b35a49` was committed before opening the YM-N14 note, packet or scripts. Fix the coupling and spatial slice $(2t)^3$, put $A=T^t$ and take the physical transfer operator to be nonnegative and self-adjoint with $0<\operatorname{Tr} A<\infty$. Use the same transfer normalization at both periods. The commuting spatial center flips for $SU(2)$ have characters $e\in(\mathbb Z_2)^3$. Their orthogonal projections $P_e$ commute with $A$. Put $A_e=P_e A$, $z_e=\operatorname{Tr} A_e$, $w_e=z_e/\operatorname{Tr} A$, and $\pi_e=\operatorname{Tr}(A_e^2)/z_e^2$ on occupied sectors. Empty sectors contribute zero. Periodic closing gives
+The derivation in `1ba128b` was committed before opening the YM-N14 note, packet or scripts. Fix the coupling and spatial slice $(2t)^3$, put $A=T^t$ and take the physical transfer operator to be nonnegative and self-adjoint with $0<\operatorname{Tr} A<\infty$. Use the same transfer normalization at both periods. The commuting spatial center flips for $SU(2)$ have characters $e\in(\mathbb Z_2)^3$. Their orthogonal projections $P_e$ commute with $A$. Put $A_e=P_e A$, $z_e=\operatorname{Tr} A_e$, $w_e=z_e/\operatorname{Tr} A$, and $\pi_e=\operatorname{Tr}(A_e^2)/z_e^2$ on occupied sectors. Empty sectors contribute zero. Periodic closing gives
 $$
  e^{-\kappa}=\frac{Z_{(2t)^4}}{Z_{t\times(2t)^3}^2}
  =\frac{\operatorname{Tr}(A^2)}{(\operatorname{Tr} A)^2}
@@ -128,6 +128,6 @@ The continuum H6 shells through 6 give $F=0.012244$. The author's 0.35 chance of
 
 ## Evidence and scope
 
-The design, packet and original scripts were reviewed at `cd9df0c`. Specific checks used YM-N14 lines 33–50, 53–69 and 75–96, YM-N06 lines 13–32, 97–102 and 124–134, YM-N09 lines 111–123, and the N13 design lines 7–15 and 25–38 and stage-1 note lines 5–13. The evidence README identifies the N13 snapshots by Git blob and gives the replay commands. [Review evidence](../ledger/evidence/YM-N14r/README.md).
+The design, packet and original scripts were reviewed at `4312b04`. Specific checks used YM-N14 lines 33–50, 53–69 and 75–96, YM-N06 lines 13–32, 97–102 and 124–134, YM-N09 lines 111–123, and the N13 design lines 7–15 and 25–38 and stage-1 note lines 5–13. The evidence README identifies the N13 snapshots by Git blob and gives the replay commands. [Review evidence](../ledger/evidence/YM-N14r/README.md).
 
 **Not done / not checked.** No new gauge configurations, production reducer, coverage calibration, timing pilot, or raw N09/N13 reanalysis. The proposed noisy free-field and exact small-lattice end-to-end controls remain outstanding. The calculations do not establish the finite-period bias or the spectrum of either Wilson cell, a continuum limit, or a mass gap. Registration can resume with a corrected F6 observable and release rule, a joint confidence construction and a target-specific power budget.

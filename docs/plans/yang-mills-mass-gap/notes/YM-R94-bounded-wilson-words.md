@@ -8,7 +8,7 @@ These conclusions concern ordinary unrenormalized holonomies. Their Haar limit e
 
 ## A simultaneous one-link response estimate
 
-Let ξ fix the outside links on the collar, and let E be any set of interior links such that each elementary plaquette contains at most one of them. Write V for all non-E links required in the conditional law. The conditional distribution on E given V is product Haar tilted by exp(b Σ q_e·H_e), with |H_e|≤6. The staples depend only on V. This comes from the actual finest law and trace normalization in the previous note, equations (1), (5) and (8), at mathphysics@8968bf4a16c073f14f3520f833c80354df45ae48.
+Let ξ fix the outside links on the collar, and let E be any set of interior links such that each elementary plaquette contains at most one of them. Write V for all non-E links required in the conditional law. The conditional distribution on E given V is product Haar tilted by exp(b Σ q_e·H_e), with |H_e|≤6. The staples depend only on V. This comes from the actual finest law and trace normalization in the previous note, equations (1), (5) and (8), at mathphysics@a4b2dee9a0d7a96db606bb092a70ccd422248bf7.
 
 For a single-link field of length t let ρ(t)=E_t X, X=Re U in the central law exp(tX)dHaar/Z(t). If H_e≠0, write U_e=U_e⁰ Z_e, U_e⁰=H_e/|H_e| in quaternion coordinates, with Z_e central of strength t_e=b|H_e|. For H_e=0 use U_e⁰=1 and t_e=0. The mean of U_e or its inverse is its corresponding unit predictor or its inverse times ρ(t_e). Hence for a product of normalized fundamental Wilson traces in which every used link of E occurs just once in total, the mean given V is
 

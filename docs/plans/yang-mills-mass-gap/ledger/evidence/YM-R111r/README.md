@@ -1,6 +1,6 @@
 # YM-R111r reproduction
 
-The input is YM-R111 at `eccfa26`. Run the shell block from the repository root with `OUT` set to an absolute, writable external output directory. The run used Linux x86-64, rustc 1.97.1 (8bab26f4f), Python 3, one CPU and nice level 19. The two Rust checks have no crate dependencies. Binaries, per-chain means and full run output go to `OUT`. The interpretation and the eight paired correlation measurements are in `notes/YM-R111r-codex-review.md` relative to the Yang–Mills plan.
+The input is YM-R111 at `87d6db8`. Run the shell block from the repository root with `OUT` set to an absolute, writable external output directory. The run used Linux x86-64, rustc 1.97.1 (8bab26f4f), Python 3, one CPU and nice level 19. The two Rust checks have no crate dependencies. Binaries, per-chain means and full run output go to `OUT`. The interpretation and the eight paired correlation measurements are in `notes/YM-R111r-codex-review.md` relative to the Yang–Mills plan.
 
 ```sh
 set -eu

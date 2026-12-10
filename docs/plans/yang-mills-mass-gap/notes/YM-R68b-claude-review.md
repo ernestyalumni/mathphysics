@@ -31,12 +31,12 @@ Request R-12. Reviewer session `claude-opus55-r68b-review`. Author: Codex. This 
 ### Pins
 
 - Pinned November source: `OpenAI-YM-20261104@c1bb5a5566b2bad9d593980d470439f815895317`, checked at HEAD with a clean tree.
-- Part A: commit `a416047d27334700f61fe33bd8820a4571cd861c`, which is the base of this review branch. Blobs: `notes/YM-R68b-one-block-cover.md` `ec66dc6580be`, `ledger/evidence/YM-R68b/block_cover_check.py` `c02bf7a0b706`, `control.txt` `22f3fb0eabc0`.
-- Part B consists of the author-branch commits `27aa9623525087732d8d5eea56b46baa37ea79a0` (enumeration) and `480c11d5cecc15423e80d4859d23a322fdf4e6c8` (attribution). They are not ancestors of this branch: whoever gathers the branches must replace these hashes. Blob identifiers survive a rebase: `transverse.rs` `72b10f72681e` (identical at both commits), `transverse-control.txt` `7fa4106929ac`, `notes/YM-R68b-transverse-coefficient.md` `ad06572ab8ed` at 480c11d (`7cee27c6c3e1` at 27aa962), `notes/YM-R68b-one-block-cover.md` `b232467bb76b` at 480c11d. The author-branch tip was 480c11d when this review began.
+- Part A: commit `70c1bfea088f7a7933b2ee61f79d1375a7b0b54b`, which is the base of this review branch. Blobs: `notes/YM-R68b-one-block-cover.md` `ec66dc6580be`, `ledger/evidence/YM-R68b/block_cover_check.py` `c02bf7a0b706`, `control.txt` `22f3fb0eabc0`.
+- Part B consists of the author-branch commits `3cad4f492a90e2500c6e7031df4d9b366c98f652` (enumeration) and `ac93b1531b07f522b6f98c03ae3bbae3f9f7d780` (attribution). They are not ancestors of this branch: whoever gathers the branches must replace these hashes. Blob identifiers survive a rebase: `transverse.rs` `72b10f72681e` (identical at both commits), `transverse-control.txt` `7fa4106929ac`, `notes/YM-R68b-transverse-coefficient.md` `ad06572ab8ed` at ac93b15 (`7cee27c6c3e1` at 3cad4f4), `notes/YM-R68b-one-block-cover.md` `b232467bb76b` at ac93b15. The author-branch tip was ac93b15 when this review began.
 
 ### Replay of the author's evidence
 
-From the plan directory at a416047: `python3 -I ledger/evidence/YM-R68b/block_cover_check.py` (0.3 s) reproduces `control.txt` exactly (`diff` empty). The 480c11d copy of `transverse.rs` was compiled with `rustc --edition=2021 -C opt-level=2` (rustc 1.97.1), and its output equals `transverse-control.txt` exactly.
+From the plan directory at 70c1bfe: `python3 -I ledger/evidence/YM-R68b/block_cover_check.py` (0.3 s) reproduces `control.txt` exactly (`diff` empty). The ac93b15 copy of `transverse.rs` was compiled with `rustc --edition=2021 -C opt-level=2` (rustc 1.97.1), and its output equals `transverse-control.txt` exactly.
 
 ### Commands for this review's checks
 
@@ -162,13 +162,13 @@ beta    2.5: ... stack kappa = 1.706067e-19
 beta   12.0: ... stack kappa = 2.429895e-2
 ```
 
-The obstruction is therefore a weak-bare-coupling (large-β) statement. The Result's "at sufficiently large coupling" should read "at sufficiently large β". The note's sufficient condition is far from sharp: β > 156.3, against a crossing at 11.9. This agrees with R16's conclusion that the stack cost vanishes along logarithmic running on growing boxes, which 480c11d now credits.
+The obstruction is therefore a weak-bare-coupling (large-β) statement. The Result's "at sufficiently large coupling" should read "at sufficiently large β". The note's sufficient condition is far from sharp: β > 156.3, against a crossing at 11.9. This agrees with R16's conclusion that the stack cost vanishes along logarithmic running on growing boxes, which ac93b15 now credits.
 
 ### A-7. Labels and remaining source statements
 
 The note uses the label "Cited", which is not one of the README truth labels. **Requested change:** use "source-claims" for the statements about the pinned definitions. All other cited locations were opened and say what the note uses them for. In particular, `path_shared` equates only the `path` field across periods (History.lean:226). `partition_eq` is an equality along one (N, p) trajectory (History.lean:233–240). `Rep.exponent` carries the volume scalar v·|Site n| (History.lean:167–168). The decomposition (5) follows from log Z_X = v_X|X| + log Ẑ_X with |D| = 2|B|, and I rederived it. In the Z₂ stack, v_X = 8 log Z(A)/A per coarse site, so 2|B|(v_B−v_D) = 128(2 log Z(8) − log Z(16)), consistent with A-4. The tag-winding control (means 1/8, 0, 1/64) and the 2×2 purity 257/289 are correct.
 
-### B. The mixed-orientation expansion (27aa962, 480c11d)
+### B. The mixed-orientation expansion (3cad4f4, ac93b15)
 
 `transverse_check.rs` is my own enumeration. It differs from the author's checker in four ways:
 1. It builds a full link-to-face incidence index for the box.
@@ -208,7 +208,7 @@ quartic coefficient of kappa (common t): enumeration 45.9072309530, closed form 
   - the connected-shape counts 5, 35, 355, 4400;
   - the bound along logarithmic running.
 
-  The credit lines added in 480c11d are accurate. The Z₂ coefficient is the Z₂ counterpart of R17's tube term, with m_A in the role of w_A.
+  The credit lines added in ac93b15 are accurate. The Z₂ coefficient is the Z₂ counterpart of R17's tube term, with m_A in the role of w_A.
 
 ### Findings (numbered)
 
@@ -239,7 +239,7 @@ quartic coefficient of kappa (common t): enumeration 45.9072309530, closed form 
 
 ## Comparison with the independent audit YM-R68 (read after the part A verdict was committed)
 
-YM-R68 was read at its final commit `7ac52f4` (author-branch commit, not an ancestor of this branch; blob of `notes/YM-R68-blocked-box-comparison.md` cited by path only). That note and the part A note were produced independently.
+YM-R68 was read at its final commit `d18ba44` (author-branch commit, not an ancestor of this branch; blob of `notes/YM-R68-blocked-box-comparison.md` cited by path only). That note and the part A note were produced independently.
 
 - **Agreement: invariance and splitting.** R68 E3 writes κ = κ^str_m − D_m with −D_m = 2|Λ^{B₁}_m|(v^{B₁}_m − v^{B₂}_m). This is the note's (5), κ = 2|B|(v_B−v_D) + 2 log Ẑ_B − log Ẑ_D, in other notation, so the two derivations agree. Both say that blocking moves κ between the scalar and the stripped integral but cannot make it small. R68's Gaussian one-step test shows the defect is of order one when the short side is one or two blocks. That is the same phenomenon as the Z₂ stack, where the B short side is two coarse units and the scalar carries 8/9.
 - **Agreement: cubic typing and History.** Both find that `Site n` is cubic, that `path_shared` is the only clause linking boxes, and that `partition_eq` holds along one trajectory.

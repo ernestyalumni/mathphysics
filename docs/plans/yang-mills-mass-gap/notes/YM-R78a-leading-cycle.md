@@ -10,7 +10,7 @@ This includes a four-dimensional periodic Wilson box with spatial graph (Z/LZ)³
 
 ## Labels
 
-**Conjectured** under the program’s paper-proof convention for the general coefficient formulas and the running-coupling bounds. **Reproduced** for the finite numerical enclosures. The independent Opus review of revision 4b36123 reproduced the arithmetic and the finite square transfer and requested clarifications of the scope.
+**Conjectured** under the program’s paper-proof convention for the general coefficient formulas and the running-coupling bounds. **Reproduced** for the finite numerical enclosures. The independent Opus review of revision 6a41617 reproduced the arithmetic and the finite square transfer and requested clarifications of the scope.
 
 ## Size of the leading coefficient on running boxes
 
@@ -81,7 +81,7 @@ Status: finite-volume paper derivation with reproducible controls. The bare traj
 
 On the isolated square at β=λ=1 and m=2, the sum of the degree-eight and degree-nine coefficients exceeds H₂(1) by 61.39%. The independent transfer gives c₁₀ between −0.000013431942 and −0.000013431940. The ordering is c₉ < |c₁₀| < c₈. On the one-site commutator torus the first two terms overshoot its own endpoint by 18.57% at m=2 and 10.98% at m=3. These percentages compare each sum with the endpoint on the same geometry.
 
-For that torus the magnetic bracket for a character on a single loop is (2/λ)Σ_{n≥2}(min(d,n)−1)I_n(λ), by continuity at λ=0. Conditional Haar integration over the other loop gives E_Y χ_n([X,Y])=χ_n(X)²/n. The SU(2) character product rule gives ∫χ_d²χ_n²=min(d,n). Subtracting the vacuum term gives the bracket. Putting it into the two-loop coefficient yields [z³]H₂=0.1532243330 and [z⁴]H₃=0.0537985307 at unit couplings. The interval transfer inputs are in the review at 48dbdc8, in ledger/evidence/YM-R78a-claude-review and ledger/evidence/YM-R78.
+For that torus the magnetic bracket for a character on a single loop is (2/λ)Σ_{n≥2}(min(d,n)−1)I_n(λ), by continuity at λ=0. Conditional Haar integration over the other loop gives E_Y χ_n([X,Y])=χ_n(X)²/n. The SU(2) character product rule gives ∫χ_d²χ_n²=min(d,n). Subtracting the vacuum term gives the bracket. Putting it into the two-loop coefficient yields [z³]H₂=0.1532243330 and [z⁴]H₃=0.0537985307 at unit couplings. The interval transfer inputs are in the review at ca0d482, in ledger/evidence/YM-R78a-claude-review and ledger/evidence/YM-R78.
 
 ## A compact endpoint check including the whole Taylor remainder
 

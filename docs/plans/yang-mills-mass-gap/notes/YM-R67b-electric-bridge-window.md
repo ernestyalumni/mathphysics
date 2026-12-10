@@ -29,7 +29,7 @@ Extend paths by x_{i+n}=R_e x_i. A simultaneous cyclic shift of all paths now pr
 
 ### Two-time variance for one spatial plaquette
 
-Put ρ_a=I_{a+1}(β)/I₁(β), where a is twice the spin, and h=ρ₁⁴. For an open stationary product of the four link chains and f(x)=τ(U_p), independent Haar links give Ef=0 and Ef²=1/4 by fundamental character orthogonality. The product transition sends f to hf, since each of its four link factors is a fundamental matrix coefficient or its conjugate. Thus the open correlation at separation k equals h^k/4. These normalizations agree with mathphysics@63b204f:Rust/lattice-gauge/src/character.rs:53 and the spin calculation in mathphysics@f6e66a8:docs/plans/yang-mills-mass-gap/notes/YM-R67b-linked-tubes.md:43.
+Put ρ_a=I_{a+1}(β)/I₁(β), where a is twice the spin, and h=ρ₁⁴. For an open stationary product of the four link chains and f(x)=τ(U_p), independent Haar links give Ef=0 and Ef²=1/4 by fundamental character orthogonality. The product transition sends f to hf, since each of its four link factors is a fundamental matrix coefficient or its conjugate. Thus the open correlation at separation k equals h^k/4. These normalizations agree with mathphysics@63b204f:Rust/lattice-gauge/src/character.rs:53 and the spin calculation in mathphysics@130e96f:docs/plans/yang-mills-mass-gap/notes/YM-R67b-linked-tubes.md:43.
 
 Uniformly in x,y, the character expansion gives
 
@@ -75,7 +75,7 @@ Take t=128, β=5 and γ=2⁻²¹. Then F=3·2²⁴ and Ft=3·2³¹. Since exp[�
 
     B_t /t < (3/4+1/32) (33/32) < 1.
 
-The electric support sum in mathphysics@f6e66a8:docs/plans/yang-mills-mass-gap/notes/YM-R67b-linked-tubes.md:77 gives κ(0)<2⁻⁸⁵ using A<2⁻⁸⁷ and s_t(0)≤exp(A)−1<2A. Since 4γt=2⁻¹² and exp(2⁻¹²)<2, the finite result is
+The electric support sum in mathphysics@130e96f:docs/plans/yang-mills-mass-gap/notes/YM-R67b-linked-tubes.md:77 gives κ(0)<2⁻⁸⁵ using A<2⁻⁸⁷ and s_t(0)≤exp(A)−1<2A. Since 4γt=2⁻¹² and exp(2⁻¹²)<2, the finite result is
 
     κ(γ) < 2⁻⁸⁵ + 8Ft γ² = 2⁻⁸⁵ + 3/256 < 1/80.
 

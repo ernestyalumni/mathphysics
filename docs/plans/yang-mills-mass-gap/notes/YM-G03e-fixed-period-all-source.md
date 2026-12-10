@@ -1,6 +1,6 @@
 # YM-G03e. The weak law of all original-frame plaquette marks at fixed periods
 
-**Conjectured**, conditional on the center localization of YM-R83d at `97f03981f2b9fd81517f2119c86ec4e8a0562db9` and the joint local-field limit in the preceding G03e note. **Reproduced** for the conditional projections, exact small-cube Hessian coefficients and the cubic-volume free integral below.
+**Conjectured**, conditional on the center localization of YM-R83d at `0df688ba4f05045d6760d26dbb9b3818a1d6a4a7` and the joint local-field limit in the preceding G03e note. **Reproduced** for the conditional projections, exact small-cube Hessian coefficients and the cubic-volume free integral below.
 
 Give a fixed finite periodic four-dimensional lattice all extents at least two. For a real color vector $b_p$ at each positively oriented face, insert $\exp(i b_p\cdot\sigma/\sqrt\beta)$ on the right of its holonomy in the Wilson action. Use the original base frames. With the periods held fixed and $W$ sites, the normalized marked partition converges to
 $$

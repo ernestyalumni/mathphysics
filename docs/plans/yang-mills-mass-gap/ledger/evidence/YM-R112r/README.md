@@ -1,6 +1,6 @@
 # Evidence for YM-R112r
 
-The commands below run from the repository root at base `884a0b6` with the review files present. Set `YM_REVIEW_OUTPUT` to the existing private output directory. Each calculation ran on one CPU at nice level 19. The Rust compiler was 1.97.1. Python was 3.10.12 with the existing mpmath installation. Both independent tests require only the standard library. The Gaussian test compares integers and rational numbers before computing any logarithms for display.
+The commands below run from the repository root at base `2923968` with the review files present. Set `YM_REVIEW_OUTPUT` to the existing private output directory. Each calculation ran on one CPU at nice level 19. The Rust compiler was 1.97.1. Python was 3.10.12 with the existing mpmath installation. Both independent tests require only the standard library. The Gaussian test compares integers and rational numbers before computing any logarithms for display.
 
 ```sh
 plan=docs/plans/yang-mills-mass-gap

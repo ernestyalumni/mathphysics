@@ -1,6 +1,6 @@
 # YM-R71 second independent review (critic b): temporal slabs for the anisotropic SU(2) cover
 
-Reviewer: Claude Opus 5.5, session `claude-opus55-r71-critic-b`, request R-15 (second critic on a separate branch). Reviewed revision: the proof commit `51e2ee2` (note `notes/YM-R71-temporal-slabs.md` and `ledger/evidence/YM-R71/`), read together with the author's later one-line clarification that both copies of a slab on the double carry the same mark parameter. Pickup 2026-12-06 10:07:56 UTC. This review was written without reading the first critic's branch or any tracker comment on R71; the comparison in the last section was added after the verdict below was committed.
+Reviewer: Claude Opus 5.5, session `claude-opus55-r71-critic-b`, request R-15 (second critic on a separate branch). Reviewed revision: the proof commit `196e1ab` (note `notes/YM-R71-temporal-slabs.md` and `ledger/evidence/YM-R71/`), read together with the author's later one-line clarification that both copies of a slab on the double carry the same mark parameter. Pickup 2026-12-06 10:07:56 UTC. This review was written without reading the first critic's branch or any tracker comment on R71; the comparison in the last section was added after the verdict below was committed.
 
 ## Result
 

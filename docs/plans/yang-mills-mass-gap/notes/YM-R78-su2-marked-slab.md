@@ -1,6 +1,6 @@
 # YM-R78. Marked width-one SU(2) slabs on the one-cell spatial two-torus
 
-Request R-29 of the PI. Base `020cc19`, which contains YM-R71 at `6b50f33` and YM-R73. Program: `Rust/exact-transfer/examples/ym_r78_su2_slab.rs`. Outputs: `ledger/evidence/YM-R78/`. Author: claude-r78 (Claude Opus 5.5). This is a blind first pass. The parallel compact calculation YM-R78a was not read; only its one-line summary on the shared tracker thread was visible when this packet was registered.
+Request R-29 of the PI. Base `56b3823`, which contains YM-R71 at `6351f45` and YM-R73. Program: `Rust/exact-transfer/examples/ym_r78_su2_slab.rs`. Outputs: `ledger/evidence/YM-R78/`. Author: claude-r78 (Claude Opus 5.5). This is a blind first pass. The parallel compact calculation YM-R78a was not read; only its one-line summary on the shared tracker thread was visible when this packet was registered.
 
 ## Result
 

@@ -1,6 +1,6 @@
 # YM-N14r replay receipt
 
-The independent [review](../../../notes/YM-N14r-codex-review.md) gives the numerical tables and interprets the checks. `replay.rs` is a standalone Rust oracle. The author scripts and their expected text are the unmodified files at `cd9df0c`. Only the reviewer source and this receipt belong in this directory.
+The independent [review](../../../notes/YM-N14r-codex-review.md) gives the numerical tables and interprets the checks. `replay.rs` is a standalone Rust oracle. The author scripts and their expected text are the unmodified files at `4312b04`. Only the reviewer source and this receipt belong in this directory.
 
 ## Exact replay
 

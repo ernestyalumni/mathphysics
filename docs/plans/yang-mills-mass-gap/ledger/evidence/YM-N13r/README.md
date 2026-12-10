@@ -1,6 +1,6 @@
 # YM-N13r reduction evidence
 
-`pre-data.md` at `acf3fd2` specifies the estimator before inspection of the samples. `audit.rs` at `d898c84` is the independent replay before inspection of the registered reduction code. Its final version also prints the quadrature, jackknife, replica and probability calculations. It uses Rust's standard library and the system math library for the complementary error function.
+`pre-data.md` at `37a8722` specifies the estimator before inspection of the samples. `audit.rs` at `ffb7f15` is the independent replay before inspection of the registered reduction code. Its final version also prints the quadrature, jackknife, replica and probability calculations. It uses Rust's standard library and the system math library for the complementary error function.
 
 ## Stage-1 replay
 

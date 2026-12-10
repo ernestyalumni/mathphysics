@@ -56,7 +56,7 @@ Let F be any fixed finite complex combination of native future words, with disti
 
     Rⱼ = aⱼ[(3/2)(Jⱼ₊₁+3)+3/4].
 
-The all-step support proof is mathphysics@55d498428f0783cd691a9fd8dfafe77f25d958cc:docs/plans/yang-mills-mass-gap/notes/YM-R99-temporal-gluing.md, (1)–(2). Its proof includes the predictors' tag reads. The actual native calendar and integral likelihood are `lean/YM/RG/History.lean:79–101,111–125` and `lean/YM/RG/Block.lean:27–74,109–145`. For a predicted cycle Q only its inside tags are sampled with the finer links, all outside likelihoods being normalized.
+The all-step support proof is mathphysics@955710de6f78ed824194997515f9f887d2d8ef2d:docs/plans/yang-mills-mass-gap/notes/YM-R99-temporal-gluing.md, (1)–(2). Its proof includes the predictors' tag reads. The actual native calendar and integral likelihood are `lean/YM/RG/History.lean:79–101,111–125` and `lean/YM/RG/Block.lean:27–74,109–145`. For a predicted cycle Q only its inside tags are sampled with the finer links, all outside likelihoods being normalized.
 
 At the fine Wilson site seams 0 and P/2 let Σ contain both sets of spatial links. The positive and negative fine halves are conditionally independent with mirrored conditional laws, by the nearest-time split in `lean/YM/Slice/Hamilton.lean:97–130`. The integrated past probe is measurable in the negative half because its entire backwards dependency fits there. Thus for every bounded measurable past observation G and every such future F, put H_F=E[F|Σ] and B_F²=E[(θF)F]−|EF|². Reflection θ includes complex conjugation. Conditional factorization gives B_F²=E|H_F−EF|² and
 

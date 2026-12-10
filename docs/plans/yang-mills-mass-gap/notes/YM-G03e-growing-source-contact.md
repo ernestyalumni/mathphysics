@@ -1,6 +1,6 @@
 # YM-G03e. Gaussian original-frame contact law for spread marks on growing open boxes
 
-**Conjectured** pending independent review, using the simultaneous open-box density comparison at `2113c1d`. **Reproduced** for the finite rotation second moment and a two-site projection fixture.
+**Conjectured** pending independent review, using the simultaneous open-box density comparison at `2bc36cf`. **Reproduced** for the finite rotation second moment and a two-site projection fixture.
 
 On the open $L$-box let $b_p\in\mathbb R^3$ be a real array of original-frame right plaquette marks with $\sum_p|b_p|^2\le B^2$. Insert $\exp(i b_p\cdot\sigma/\sqrt\beta)$. In the growing-box regime $\eta=L^9(\log\beta)^{3/2}/\sqrt\beta\ll1$, the normalized marked Wilson integral satisfies
 $$

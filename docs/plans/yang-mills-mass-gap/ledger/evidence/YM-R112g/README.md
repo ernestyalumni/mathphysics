@@ -12,4 +12,4 @@ rustc -O lemma1_search.rs -o lemma1_search
 
 Result: 8,224 models considered, 50 left out because the seed cost is below `1e-8` or not finite; largest ratio 1 (the gas at `a = b = 0`, where the lemma is an equality); largest ratio with `a + b >= 1`: 2/3; last line `NO RATIO ABOVE 1`. Double precision, no interval arithmetic.
 
-The review itself is `notes/YM-R112g-grok-review.md`. It was written against the note at commit `884a0b6`; the corrections it asks for are applied in the later version of the note.
+The review itself is `notes/YM-R112g-grok-review.md`. It was written against the note at commit `2923968`; the corrections it asks for are applied in the later version of the note.

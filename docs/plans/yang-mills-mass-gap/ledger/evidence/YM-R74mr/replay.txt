@@ -1,11 +1,11 @@
 YM-R74mr replays of the reviewed evidence at the PI's pins (2026-12-07 UTC, one desktop core).
 
-YM-R74m at 2ff69f9 (base of this branch), from the plan directory:
+YM-R74m at cd4b787 (base of this branch), from the plan directory:
   python3 -B ledger/evidence/YM-R74m/torus.py    > <out>   real 1m7.6s; cmp with ledger/evidence/YM-R74m/torus.txt: identical
   python3 -B ledger/evidence/YM-R74m/s3_routh.py > <out>   real 0m16.1s; cmp with ledger/evidence/YM-R74m/s3.tsv: identical
 
-YM-R73b at c993ffe (not an ancestor of this branch; sources exported, not checked out):
-  git archive --format=tar -o <tar> c993ffe Rust/exact-transfer docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R73b
+YM-R73b at d227b01 (not an ancestor of this branch; sources exported, not checked out):
+  git archive --format=tar -o <tar> d227b01 Rust/exact-transfer docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R73b
   tar -x -f <tar> -C <src>
   cd <src>/Rust/exact-transfer
   cargo build --release --offline --example ym_r73_slab_zeros --target-dir <build>

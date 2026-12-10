@@ -2,7 +2,7 @@
 
 ## Status
 
-The independent review labeled R78 in the program queue accepted the original electric-curvature paper argument at `4c01ee4`. Its author rederived the finite transfer and constants by hand and did not execute the computational checks. That verdict applies to the first volume-uniform positive floor for a temporal face and the ordinary one-link coboundary. The growing-coupling result at `a505dfa`, the fixed-box corollary at `4e18d0f`, and the two-ray result at `6510dbb` were subsequent papers and require their own independent reviews. The program's ledger classification for a new paper argument remains conjectured pending the program's acceptance procedure.
+The independent review labeled R78 in the program queue accepted the original electric-curvature paper argument at `121861b`. Its author rederived the finite transfer and constants by hand and did not execute the computational checks. That verdict applies to the first volume-uniform positive floor for a temporal face and the ordinary one-link coboundary. The growing-coupling result at `282e0a3`, the fixed-box corollary at `1f33f0d`, and the two-ray result at `f3eb16e` were subsequent papers and require their own independent reviews. The program's ledger classification for a new paper argument remains conjectured pending the program's acceptance procedure.
 
 ## Reconciliation
 

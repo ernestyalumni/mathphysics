@@ -1,6 +1,6 @@
 # The Wilson transfer on two adjacent SU(2) spatial squares
 
-Request R-33 of the PI. Author: Claude Opus 5.5, tracker session `claude-r80`. Base: `8b890ac`, with the single-square calculation of `notes/YM-R79-square-endpoint.md`. The parallel Codex calculation on the same geometry was not read before or during this work. Evidence: `ledger/evidence/YM-R80/` and the example `ym_r80_coupled_squares` of `Rust/exact-transfer`.
+Request R-33 of the PI. Author: Claude Opus 5.5, tracker session `claude-r80`. Base: `d31a23f`, with the single-square calculation of `notes/YM-R79-square-endpoint.md`. The parallel Codex calculation on the same geometry was not read before or during this work. Evidence: `ledger/evidence/YM-R80/` and the example `ym_r80_coupled_squares` of `Rust/exact-transfer`.
 
 ## Result
 

@@ -1,6 +1,6 @@
 # YM-R74. Analytic continuation of the canceled slab defect along the physical segment
 
-Request R-18 of the PI. Base: `020cc19`, the YM-R73 draft with the exact short and doubled slab polynomials (the YM-R73 branch tip was still `020cc19` when read), and the slab identity of `notes/YM-R71-temporal-slabs.md` with the shared-marking clarification `6b50f33`. Also read: the YM-R72 note `notes/YM-R72-correlated-slab-reference.md` (not on this branch), the YM-R74m note on scalar normalization (Codex, not on this branch), and the PI's independent ARM calculation of the Haar-mean marking (private output, not in this repository). Program: `Rust/exact-transfer/examples/ym_r74_segment_corridor.rs`. Outputs: `ledger/evidence/YM-R74/`. Author: claude-r74 (Claude Opus 5.5).
+Request R-18 of the PI. Base: `56b3823`, the YM-R73 draft with the exact short and doubled slab polynomials (the YM-R73 branch tip was still `56b3823` when read), and the slab identity of `notes/YM-R71-temporal-slabs.md` with the shared-marking clarification `6351f45`. Also read: the YM-R72 note `notes/YM-R72-correlated-slab-reference.md` (not on this branch), the YM-R74m note on scalar normalization (Codex, not on this branch), and the PI's independent ARM calculation of the Haar-mean marking (private output, not in this repository). Program: `Rust/exact-transfer/examples/ym_r74_segment_corridor.rs`. Outputs: `ledger/evidence/YM-R74/`. Author: claude-r74 (Claude Opus 5.5).
 
 ## Result
 
@@ -23,7 +23,7 @@ Request R-18 of the PI. Base: `020cc19`, the YM-R73 draft with the exact short a
 
 ### 1. Setting, branch and normalization
 
-The marked polynomials are those of YM-R71 and YM-R73. For the short circle with mark set \(B_{\rm s}\), \(|B_{\rm s}|=M\), and the doubled circle \(B_{\rm d}\) (every slab twice, with the same width, marks and parameter, `6b50f33`),
+The marked polynomials are those of YM-R71 and YM-R73. For the short circle with mark set \(B_{\rm s}\), \(|B_{\rm s}|=M\), and the doubled circle \(B_{\rm d}\) (every slab twice, with the same width, marks and parameter, `6351f45`),
 \[
 Z_{\rm s}(z)=\mathbb E\prod_{i\in B_{\rm s}}(1+zf_i),\qquad Z_{\rm d}(z)=\mathbb E\prod_{i\in B_{\rm d}}(1+zf_i),\qquad Z_{\rm s}(0)=Z_{\rm d}(0)=1 .
 \]

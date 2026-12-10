@@ -10,7 +10,7 @@
 
 ## Evidence and comparison
 
-The pre-data specification is at `acf3fd2`. The standalone Rust reduction at `d898c84` reproduced the headline before either production reduction file was opened. It finds the three positive roots of the explicit sixth Legendre polynomial by bisection, reflects them, and maps the rule to the prescribed panels. The inputs, design and report are those at `fee722d` and `6946245`. Exact commands and the full numerical receipts accompany the audit. [Evidence and replay](../ledger/evidence/YM-N13r/README.md) · [Registration](../ledger/evidence/YM-N13/design.md) · [Stage-1 report](../ledger/evidence/YM-N13/report-stage1.txt)
+The pre-data specification is at `37a8722`. The standalone Rust reduction at `ffb7f15` reproduced the headline before either production reduction file was opened. It finds the three positive roots of the explicit sixth Legendre polynomial by bisection, reflects them, and maps the rule to the prescribed panels. The inputs, design and report are those at `de51a6c` and `6946245`. Exact commands and the full numerical receipts accompany the audit. [Evidence and replay](../ledger/evidence/YM-N13r/README.md) · [Registration](../ledger/evidence/YM-N13/design.md) · [Stage-1 report](../ledger/evidence/YM-N13/report-stage1.txt)
 
 | Estimator | Archived $\log r_1$ | Independent $\log r_1$ | Independent $r_1$ | Independent $1-r_1$ |
 |---|---:|---:|---:|---:|

@@ -14,7 +14,7 @@ This follows by taking out the scalar 1−z+z/c on every edge and time step. The
 
     R_c ≤ c C [1+log(eβ)/L³]^(9/8) β^(−3/8).
 
-On L=2m and β→∞ with β=O(log m), a radius bounded below by a positive constant requires c to grow at least on the order of β^(3/8). This necessary condition does not establish sufficiency. The finite-group scalar examples in the YM-R73 independent review at `457184e` motivate allowing c to vary.
+On L=2m and β→∞ with β=O(log m), a radius bounded below by a positive constant requires c to grow at least on the order of β^(3/8). This necessary condition does not establish sufficiency. The finite-group scalar examples in the YM-R73 independent review at `2f333f0` motivate allowing c to vary.
 
 ## Soft modes surviving the color singlet projection
 

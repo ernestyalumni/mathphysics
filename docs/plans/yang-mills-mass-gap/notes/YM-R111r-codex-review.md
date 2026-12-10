@@ -1,6 +1,6 @@
 # YM-R111r. Independent review of long-range order in the pinned layer
 
-**Verdict — accept with corrections.** The proof at `eccfa26` gives $\langle c_xc_y\rangle\ge1/8$ for every pair of sites on every periodic square of side $8N$, $N\ge1$, at $\kappa\ge630000$. Every subsequential periodic limit inherits the bound. For fundamental $SU(2)$ this one diagonal field rules out every diverging $V$ in the periodic version of Durhuus and Fröhlich (1.35) at $\beta=\kappa/2$. Corrections concern the normalization of an earlier measurement, the scope of the reflection-positivity citation and the assertion about averaged criteria. Neither the theorem nor its periodic corollary needs a change of bound.
+**Verdict — accept with corrections.** The proof at `87d6db8` gives $\langle c_xc_y\rangle\ge1/8$ for every pair of sites on every periodic square of side $8N$, $N\ge1$, at $\kappa\ge630000$. Every subsequential periodic limit inherits the bound. For fundamental $SU(2)$ this one diagonal field rules out every diverging $V$ in the periodic version of Durhuus and Fröhlich (1.35) at $\beta=\kappa/2$. Corrections concern the normalization of an earlier measurement, the scope of the reflection-positivity citation and the assertion about averaged criteria. Neither the theorem nor its periodic corollary needs a change of bound.
 
 ## Findings and repairs
 

@@ -18,7 +18,7 @@ Let Q_σ be the law of Y=(T,B) with ζ held fixed. Reweighting any two measures 
 
     TV(Q_σ,Q_σ′) ≥ (1/2) exp(−34β) ρ(β)⁴ |τ(p₀(σ))−τ(p₀(σ′))|.              (2)
 
-For a unit-speed path of a single seam link e of p₀, the bridge law is differentiable in total variation. Differentiation under the bounded one-plaquette tilt and equation (3) of mathphysics@a3073a4b3224c1b1bbd65967b22c5c0c63b07168:docs/plans/yang-mills-mass-gap/notes/YM-R99-temporal-gluing.md give
+For a unit-speed path of a single seam link e of p₀, the bridge law is differentiable in total variation. Differentiation under the bounded one-plaquette tilt and equation (3) of mathphysics@c35acca99d95d31f7d72fbd63737bdcb2dfc24ca:docs/plans/yang-mills-mass-gap/notes/YM-R99-temporal-gluing.md give
 
     (β/2) E_Σ |E_Σ[S_e | Y]−E_Σ S_e|
       ≥ (1/2) exp(−34β) ρ(β)⁴ |∂_e τ(p₀(σ))|,                               (3)

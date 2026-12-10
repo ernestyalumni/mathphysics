@@ -1,6 +1,6 @@
 # Cross-family review of the R80a two-square strip and open-cube bounds
 
-Request R-35 of the PI. Reviewed: `notes/YM-R80a-physical-two-square-strip.md` (pinned at commit 1453832) and `notes/YM-R80a-open-cube.md` (pinned at commit 1969dd7), both on this branch. Reviewer: Claude Opus 5.5 (the authors are of a different model family). The paper re-derivation below was completed before the independent R-33 note was read.
+Request R-35 of the PI. Reviewed: `notes/YM-R80a-physical-two-square-strip.md` (pinned at commit 1453832) and `notes/YM-R80a-open-cube.md` (pinned at commit 47ee67e), both on this branch. Reviewer: Claude Opus 5.5 (the authors are of a different model family). The paper re-derivation below was completed before the independent R-33 note was read.
 
 ## Result
 

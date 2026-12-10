@@ -4,7 +4,7 @@ The native charge made from T₀₀ acts as the energy generator in matrix eleme
 
 ## Full energy-density spectral measure
 
-Use the Wightman phase, centered tensor and conventions in mathphysics@4fc0a3f2483bf728782cff02f36f86d84d4d080e:docs/plans/yang-mills-mass-gap/notes/YM-R102-trace-infrared-moment.md. The November pin is `OpenAI-YM-20261104@c1bb5a5566b2bad9d593980d470439f815895317`. Write η=(+,−,−,−), E=p⁰, s=p² and dλ_s=d³p/(2E) on the future mass shell. The centered T₀₀ two-point measure has the form
+Use the Wightman phase, centered tensor and conventions in mathphysics@5623c5f020f5684272d4307fb728e09b1fa2dd21:docs/plans/yang-mills-mass-gap/notes/YM-R102-trace-infrared-moment.md. The November pin is `OpenAI-YM-20261104@c1bb5a5566b2bad9d593980d470439f815895317`. Write η=(+,−,−,−), E=p⁰, s=p² and dλ_s=d³p/(2E) on the future mass shell. The centered T₀₀ two-point measure has the form
 
     dν₀₀,₀₀ = |p⃗|⁴ dλ_s(p) dσ(s),    s≥0,                                 (1)
 
@@ -50,7 +50,7 @@ Indeed y belongs to the domain of H. Express the filtered vector by integrating 
 
 The actual selected Wightman and OS Hilbert spaces are unitarily equivalent under the native attachment J. The public choice is F.α.atPoint (`lean/YangMills/WilsonProof/Hierarchy.lean:22`), with selected actor and chamber fixed by `lean/YM/EveryPhase/Pack.lean:117–132`. The isometry is onto by `Projection.lean:20–25` there. The joint projections intertwine, and `Vacuum.lean:115–116,146–153` identifies the entire ground space with the vacuum line. Thus (3)–(6) transport to the full selected OS Hilbert space by unitary conjugation, with the charge and local-field matrix-element assertions on the transported common domain. A particular OS point plant's preimage need not be a Minkowski common-domain local field vector. No such identity was imposed.
 
-The native completion already supplies phase-uniform positive-energy mass O(ε²) for each compactly smeared finite local word voice and the corresponding vacuum-subtracted heat bound O(t⁻²). See `lean/YM/EveryPhase/Polynomials.lean:85`, `Light.lean:132,173,221–232`, and `Extension.lean:44–56,68–73`. Its constants depend on the voice. The local even spectator's O(ε⁴) small-energy mass below is consistent with that rate while failing the stronger sixth inverse moment. The trace-specific uniform sixth moment is given by mathphysics@e221b6bfc2089d9baa0bd9061f633493716c66f6:docs/plans/yang-mills-mass-gap/notes/YM-R102-trace-infrared-moment.md.
+The native completion already supplies phase-uniform positive-energy mass O(ε²) for each compactly smeared finite local word voice and the corresponding vacuum-subtracted heat bound O(t⁻²). See `lean/YM/EveryPhase/Polynomials.lean:85`, `Light.lean:132,173,221–232`, and `Extension.lean:44–56,68–73`. Its constants depend on the voice. The local even spectator's O(ε⁴) small-energy mass below is consistent with that rate while failing the stronger sixth inverse moment. The trace-specific uniform sixth moment is given by mathphysics@d48c4e3222ace1d2c3bd0bc09b942f0b9ffd734f:docs/plans/yang-mills-mass-gap/notes/YM-R102-trace-infrared-moment.md.
 
 ## Local control with the same trace
 

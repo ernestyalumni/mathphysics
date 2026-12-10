@@ -16,7 +16,7 @@ Such an η exists for every β<π/24. The full seed H_m≤1/45 follows at every 
 
 The same bound holds for the central plaquette with any pair of exterior configurations in the common strip.
 
-YM-R67, “The periodic purity defect as a sum over clusters that do not lift to the doubled torus,” (off-master comparison, `mathphysics@3dd1e61:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md:7,42–51`), previously gave uniformity on these growing boxes by an absolutely convergent wrapping-cluster series, including decay for a centered Wilson price at β<0.00478. That proof detects clusters with at least 4m plaquettes. Here the local Gibbs conditional and a comparison of different periods extend the certified coupling range. The estimate does not count individual wrapping surfaces.
+YM-R67, “The periodic purity defect as a sum over clusters that do not lift to the doubled torus,” (off-master comparison, `mathphysics@97c78e4:docs/plans/yang-mills-mass-gap/notes/YM-R67-periodic-cover.md:7,42–51`), previously gave uniformity on these growing boxes by an absolutely convergent wrapping-cluster series, including decay for a centered Wilson price at β<0.00478. That proof detects clusters with at least 4m plaquettes. Here the local Gibbs conditional and a comparison of different periods extend the certified coupling range. The estimate does not count individual wrapping surfaces.
 
 ## Labels
 

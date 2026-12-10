@@ -1,6 +1,6 @@
 # YM-R78a review. The leading Wilson cycle term for width-one compact slabs
 
-This is a review of `notes/YM-R78a-leading-cycle.md` and `ledger/evidence/YM-R78a/` at revision `4b36123`, a revision of another branch. Its hash changes when the branch is gathered. Reviewer: claude-r78 (Claude Opus 5.5), a model family distinct from the author's, for request R-29 of the PI. The reviewer's own blind calculation on the one-cell torus (`notes/YM-R78-su2-marked-slab.md`) was committed at `b1e5bad` before the YM-R78a branch was opened. The scope follows the PI's audit list: the vertex-gauge cycle support, the exterior square and nonnormal traces, coefficients versus the physical endpoint, the growing ratio of adjacent coefficients, and the isolated-square character tail.
+This is a review of `notes/YM-R78a-leading-cycle.md` and `ledger/evidence/YM-R78a/` at revision `6a41617`, a revision of another branch. Its hash changes when the branch is gathered. Reviewer: claude-r78 (Claude Opus 5.5), a model family distinct from the author's, for request R-29 of the PI. The reviewer's own blind calculation on the one-cell torus (`notes/YM-R78-su2-marked-slab.md`) was committed at `d63d2bf` before the YM-R78a branch was opened. The scope follows the PI's audit list: the vertex-gauge cycle support, the exterior square and nonnormal traces, coefficients versus the physical endpoint, the growing ratio of adjacent coefficients, and the isolated-square character tail.
 
 ## Result
 
@@ -21,7 +21,7 @@ This is a review of `notes/YM-R78a-leading-cycle.md` and `ledger/evidence/YM-R78
 
 ### E1. Replays
 
-The three files were copied to a private folder with `git show 4b36123:<path>` and run there (Python 3, standard library):
+The three files were copied to a private folder with `git show 6a41617:<path>` and run there (Python 3, standard library):
 
     python3 -B cycle_control.py  | diff - control.txt          # identical
     python3 -B cycle_magnetic.py | diff - magnetic.txt         # identical
@@ -44,7 +44,7 @@ Both modes use the marked transfer \(T(z)=M_z E(z)\) in the similarity form \((\
 | square \(H_2(1)\) | \([1.7381558,1.7381559]\cdot10^{-5}\) | \([1.738155797,1.738155806]\cdot10^{-5}\) |
 | square degree 8 | \(2.215763775763\cdot10^{-5}\) | \([2.2157637757057,2.2157637758206]\cdot10^{-5}\) |
 | square degree 9 | \(5.8943992104207\cdot10^{-6}\) | \([5.894399210057,5.894399210785]\cdot10^{-6}\) |
-| one site, degree 2 | \(0.23702128682448\) | \(0.2370212868244822\) (`b1e5bad`) |
+| one site, degree 2 | \(0.23702128682448\) | \(0.2370212868244822\) (`d63d2bf`) |
 
 New on the square at \(m=2\):
 
@@ -63,7 +63,7 @@ One-cell torus, \(m=3\) (new; checks the YM-R78 conjecture \(c_m=4\sum_{p\ge1}\r
 
 ### E3. Audit of the general periodic cubic argument
 
-*Vertex-gauge cycle support.* An invariant tensor at a vertex with exactly one nontrivial incident representation is zero, since \(\operatorname{Hom}(V_d,\mathbb C)=0\) for \(d\ge2\). So the support graph of a nonconstant state has minimum degree at least two and contains a cycle, of length at least \(g\). With exactly \(g\) edges and minimum degree two, it is that cycle. Degree-two intertwiners exist only for equal dimensions, and each is unique up to scale, so there is one state per \((C,d)\), namely \(\chi_d(U_C)\). All of this is correct, including self-loops counted twice and 2-cycles from parallel edges. The reviewer's one-site basis (`b1e5bad`) has exactly the two states \(\chi_d(x_1)\), \(\chi_d(x_2)\) of degree one in \(z\) for each \(d\).
+*Vertex-gauge cycle support.* An invariant tensor at a vertex with exactly one nontrivial incident representation is zero, since \(\operatorname{Hom}(V_d,\mathbb C)=0\) for \(d\ge2\). So the support graph of a nonconstant state has minimum degree at least two and contains a cycle, of length at least \(g\). With exactly \(g\) edges and minimum degree two, it is that cycle. Degree-two intertwiners exist only for equal dimensions, and each is unique up to scale, so there is one state per \((C,d)\), namely \(\chi_d(U_C)\). All of this is correct, including self-loops counted twice and 2-cycles from parallel edges. The reviewer's one-site basis (`d63d2bf`) has exactly the two states \(\chi_d(x_1)\), \(\chi_d(x_2)\) of degree one in \(z\) for each \(d\).
 
 *Cubic torus.* For \(L\ge5\), every 4-cycle is an elementary plaquette and no closed walk of length four winds. The script's counts (\(81,240,375,648\) four-cycles at \(L=3,4,5,6\); \(27\) triangles at \(L=3\)) were replayed. At odd \(L=5\) the straight winding cycles have length five, and there are \(3L^2=75\) of them. They form the degree-5 part \(U\) of \(\wedge^2E\). They contribute at degree \(5m\), which exceeds \(4m+1\) exactly when \(m\ge2\). This is why the magnetic formula needs \(m\ge2\). The note's argument (\(\operatorname{Tr}(US^{m-1})=0\)) handles it implicitly but never names \(U\).
 
@@ -99,9 +99,9 @@ One-cell torus, \(m=3\) (new; checks the YM-R78 conjecture \(c_m=4\sum_{p\ge1}\r
 
 ## Addendum, 2026-12-07 (request R-30): the author update and corrections to this review
 
-The author update is the single commit `214bee9` on top of `4b36123`, which changes only `notes/YM-R78a-leading-cycle.md`. It was read with `git diff 4b36123 214bee9`. The evidence files are unchanged, so the replays of E1 still apply. This addendum was prepared by reading and pencil arithmetic; nothing was run.
+The author update is the single commit `355df23` on top of `6a41617`, which changes only `notes/YM-R78a-leading-cycle.md`. It was read with `git diff 6a41617 355df23`. The evidence files are unchanged, so the replays of E1 still apply. This addendum was prepared by reading and pencil arithmetic; nothing was run.
 
-**Verdict on `214bee9`: `accept`.** Each of C1–C6 is resolved. No author finding remains outstanding.
+**Verdict on `355df23`: `accept`.** Each of C1–C6 is resolved. No author finding remains outstanding.
 
 - **C1, resolved.** The Result now says the formula "holds for every finite real λ, including λ=β, as a Taylor expansion about z=0".
 - **C2, resolved.** The ratio paragraph attributes the factor \(m\) to differentiating the \(m\)-th power of the per-slab transfer. It states that a bound on successive coefficients can fail even when the series converges at \(z=1\). The optional radii are not cited; they are not needed.
@@ -112,7 +112,7 @@ The author update is the single commit `214bee9` on top of `4b36123`, which chan
 
 The final scope sentence changes "controls its leading coefficient only" to "controls its first two nonzero coefficients for positive couplings". This is correct: the degree-\(4m+1\) formula holds for every real \(\lambda\), and its positivity needs \(\lambda>0\).
 
-**Slips in this review, corrected here** (the sections above are left as committed at `48dbdc8`):
+**Slips in this review, corrected here** (the sections above are left as committed at `ca0d482`):
 
 1. Result item 4 says \([z^{10}]H_2\) is "larger in modulus than the leading one", and C3 says \(|c_{10}|>c_8\). Both are wrong. The correct ordering is \(c_9<|c_{10}|<c_8\), with \(|c_{10}|/c_8=0.606\) and \(|c_{10}|/c_9=2.28\). The same slip appears in this reviewer's tracker posts on item 49 (change 3) and item 13, and in the report to the executor.
 2. C6 writes "\(c_3=0.1532243330\) at \(m=2\) and \(0.0537985307\) at \(m=3\)". The second number is the degree-4 coefficient \([z^4]H_3\). The degree-3 coefficient at \(m=3\) is the leading term \(4\sum_p\rho_p^3=0.0556718733\). E2 and Result item 2 have the degrees right.

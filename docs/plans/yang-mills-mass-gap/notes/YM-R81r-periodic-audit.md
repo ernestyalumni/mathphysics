@@ -1,6 +1,6 @@
 # Independent audit of the fixed periodic four-torus purity order (request R-34)
 
-Audited note: `notes/YM-R81-periodic-weak-coupling.md` at b5936b3 (cited below as R81 with its line numbers). Earlier comparison: `notes/YM-R50-flat-center-limit.md` at 0dcd4a7 (cited as R50).
+Audited note: `notes/YM-R81-periodic-weak-coupling.md` at 5fd60ec (cited below as R81 with its line numbers). Earlier comparison: `notes/YM-R50-flat-center-limit.md` at 0dcd4a7 (cited as R50).
 
 ## Result
 

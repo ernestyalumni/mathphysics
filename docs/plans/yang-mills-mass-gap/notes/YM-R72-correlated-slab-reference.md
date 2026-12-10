@@ -1,6 +1,6 @@
 # YM-R72. A rank-one slab reference with a Wilson boundary law
 
-Request R-16 of the PI. Base: the temporal-slab paper `notes/YM-R71-temporal-slabs.md` at `51e2ee2`, with the author's clarification `6b50f33` (both copies of a slab carry the same mark parameter). Evidence: `ledger/evidence/YM-R72/`. Author: claude-opus55-r72 (Claude Opus 5.5).
+Request R-16 of the PI. Base: the temporal-slab paper `notes/YM-R71-temporal-slabs.md` at `196e1ab`, with the author's clarification `6351f45` (both copies of a slab carry the same mark parameter). Evidence: `ledger/evidence/YM-R72/`. Author: claude-opus55-r72 (Claude Opus 5.5).
 
 ## Result
 
@@ -35,7 +35,7 @@ A reference for slab \(b\) is \((c_b,h_b)\) with \(c_b>0\), \(h_b\in PH\), \(\|h
 Z_{\rm s}(z)=\operatorname{Tr}\prod_{b=0}^{m-1}T_b(z_b),\qquad
 Z_{\rm d}(z)=\operatorname{Tr}\Big(\prod_{b=0}^{m-1}T_b(z_b)\Big)^2 ,
 \]
-with the same \(z_b\), \(w_b\), \(c_b\), \(h_b\) on both copies of slab \(b\) in the double (the clarification `6b50f33`).
+with the same \(z_b\), \(w_b\), \(c_b\), \(h_b\) on both copies of slab \(b\) in the double (the clarification `6351f45`).
 
 *Normalizations.* \(Z_{\rm s}=(\prod_bc_b)\operatorname{Tr}\prod_b(\Pi_{h_b}+z_bE_b)\) and \(Z_{\rm d}=(\prod_bc_b)^2\operatorname{Tr}(\cdots)^2\), so the \(c_b\) drop out of \(2\log Z_{\rm s}-\log Z_{\rm d}\) for every \(z\); only the normalized residual \(E_b\) matters. If one prefers the unnormalized product \(\tilde h_\mu=\prod_pe^{\mu\tau(U_p)/2}\), then \(\|\tilde h_\mu\|^2=Z_\Lambda(\mu)=\int\prod_pe^{\mu\tau(U_p)}\,dx\), the spatial Wilson partition function; replacing \((c,h)\) by \((c/Z_\Lambda(\mu),\tilde h_\mu)\) leaves \(T_b(z)\) unchanged, so \(Z_\Lambda(\mu)\) never has to be computed. On one square \(Z_\Lambda(\mu)=2I_1(\mu)/\mu\); on two adjacent squares it is the square of this, since the two plaquette holonomies of a planar graph are independent Haar variables. The optimal constants are explicit: for the kernel residual, with \(M,m'\) the supremum and infimum of \(T^w(x,y)/(h(x)h(y))\), \(c=(M+m')/2\) gives \(\sup|T^w/(c\,h\otimes h)-1|=(M-m')/(M+m')=\tanh(\tfrac12\operatorname{osc}\log(T^w/h\otimes h))\); for the operator residual at \(h=\psi_0\), \(c=\lambda_0^w+\lambda_1^w\) gives \(r^w/(1+r^w)\).
 
