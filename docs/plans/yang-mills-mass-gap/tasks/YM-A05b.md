@@ -24,4 +24,4 @@ A Lean build. Editing existing Lean files, notes, or `tasks/YM-A05.md`. A proof 
 
 ## State
 
-2026-12-10. Branch `ym/YM-A05-grok-formal-audit`, created from `master` at `f57e9093`. `formal/MAP.md` was opened. The inventory is not written. The note is not written.
+2026-12-10. Branch `ym/YM-A05-grok-formal-audit`, created from `master` at `f57e9093`. The note `notes/YM-A05-formal-statement-audit.md` records `conditional_gap_short`, the $\mathbb Z_2$ discharge, `native_costs`, and a paper bridge to `Hyp`. The remaining modules named in the queue are not unfolded. The task is not finished.
