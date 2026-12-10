@@ -1,0 +1,47 @@
+YM-R111: the field on (Z/M)^2
+
+Field on one period cell: horizontal bond h(x,y) from (x,y) to (x+1,y), x, y in 0..4.
+  y = 3   h: +1  +1  +1  +1
+  y = 2   h: +1  +j  -j  +1
+  y = 1   h: +1  +1  +1  +1
+  y = 0   h: +i  +1  +1  -i
+  all vertical bonds are trivial by definition
+
+1. Period 4 and invariance under the reflections in the lines x1 = a and x2 = a, a even
+  M =  4: 128 bond comparisons, period 4 and invariant: true
+  M =  8: 1024 bond comparisons, period 4 and invariant: true
+  M = 16: 8192 bond comparisons, period 4 and invariant: true
+  M = 24: 27648 bond comparisons, period 4 and invariant: true
+
+2. Plaquette holonomies on one period cell (lower left corner (x,y))
+  y = 3   -i  +1  +1  +i
+  y = 2   +1  +j  -j  +1
+  y = 1   +1  -j  +j  +1
+  y = 0   +i  +1  +1  -i
+  block {0,...,4}^2: 40 bonds, nontrivial: (0,0)-(1,0) +i; (3,0)-(4,0) -i; (1,2)-(2,2) +j; (2,2)-(3,2) -j; (0,4)-(1,4) +i; (3,4)-(4,4) -i
+  trivial bonds connect the 25 sites: true; largest distance from (0,0) along trivial bonds: 8
+  distances along trivial bonds from (0,0): to (1,0): 3, to (1,2): 3; from (1,2) to (2,2): 3 by (1,1),(2,1) (bonds checked below)
+  bonds (1,1)-(1,2), (1,1)-(2,1), (2,1)-(2,2) trivial: true
+  holonomy of axis i present: true, of axis j present: true
+
+3. Transverse quadratic form of the block energy at S = e0 (block {0,...,4}^2)
+  unit i: smallest eigenvalue 0.060634, largest 3.205815
+  unit j: smallest eigenvalue 0.081644, largest 3.533489
+  unit k: smallest eigenvalue 0.185722, largest 3.202829
+  smallest eigenvalue over the three units: 0.060634
+
+4. Arithmetic of the threshold
+  a = 0.086004, 16 ln(1/a) = 39.2538, ln(1/2144) = -7.6704
+  kappa = 6.00e5: ln w = +4.739  (needed: at most -7.670)
+  kappa = 6.20e5: ln w = -8.402  (needed: at most -7.670)
+  kappa = 6.30e5: ln w = -14.981  (needed: at most -7.670)
+  kappa = 7.00e5: ln w = -61.199  (needed: at most -7.670)
+  kappa = 1.00e6: ln w = -261.553  (needed: at most -7.670)
+  ln w is decreasing for kappa > 24 * 1436 = 34464; threshold 6.3e5 suffices: true
+  constants of the energy bound: |v_p|^2 <= 116 eps, |v_z| <= 26.7703 sqrt(eps), |v_z|^2 <= 716.65 eps (718 used)
+
+5. Numerical estimate (coordinate descent, not rigorous): smallest block energy with c = 1/2 at one site
+  over the 25 sites and 40 starts each: smallest energy found 0.282054 (site (0,0)); largest of the per-site minima 0.814206
+  rigorous lower bound used in the note for the same quantity: 1/1436 = 0.000696
+
+ALL CHECKS PASSED
