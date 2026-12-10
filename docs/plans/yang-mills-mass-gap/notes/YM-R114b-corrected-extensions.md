@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R120.md](../
 
 ## Result
 
-The items below are the items of the Result of YM-R114. The necessity of the sign is not classified. Every other item is classified. Nothing below proves the seed.
+The items below are the items of the Result of YM-R114. Every item is classified. Nothing below proves the seed.
 
 1. **Oriented bound, in the class \(c_i>0\).** Withdrawn. At commit `0e06aaa` the Result allows every weight \(c_i>0\). In that class the bound is false. The witness is the pair in Section 1 of the review: \(n=2\), \(A_0=1+2^{-xy}\), and \(A_1=2^{-12}\). Both seed comparisons hold, \(0<\kappa<1/19\), and \(U(5,11)\) lies strictly below \((333/200)\cdot 55/4\). The integer comparisons are in Section 2. This pair does not meet the current Result, because the charged weight \(2^{-12}\) is less than \(1\).
 
@@ -12,7 +12,7 @@ The items below are the items of the Result of YM-R114. The necessity of the sig
 
 3. **Signed lower bound.** Stands, as a paper proof, under the hypotheses of item 2 and the additional sign \(0<\rho<1\) at every integer pair of sides at least \(n\). The splitting is Section 4 of YM-R114, lines 212–216.
 
-4. **Necessity of the sign.** Not classified. The family in Section 6 of YM-R114 moves \(\kappa\) when the parameter \(M\) moves. The review replaces it by a family that keeps both \(n\) and \(\kappa\) fixed. That repair was not rebuilt, and it is not used below.
+4. **Necessity of the sign.** Corrected. The family in Section 6 of YM-R114 changes \(\kappa\) with the parameter \(M\), because the extra term at area \(4n^2\) is \(\exp(-2M-136)\). That family does not refute an additive constant that depends on the exact value of \(\kappa\). The replacement is the family in Section 2 of the review. Fix an integer \(n\ge 1\) and set \(\kappa=\log(33/32)\). Then \(0<\kappa<1/19\). For every real coefficient \(c\) and every real constant \(C\), both allowed to depend on \(n\) and on this \(\kappa\), there is an ordinary trace with those \(n\) and \(\kappa\), symmetric, with every weight an integer at least \(1\), with \(F_0\) obeying (S), and with comparisons (1) and (2) at \((n,2n)\), such that \(U(n,n)<c-C\). The global sign \(0<\rho<1\) is not assumed. Section 8 is the proof. The argument does not distinguish \(SU(2)\) from \(U(1)\), and it does not show that a Wilson partition function drops the sign.
 
 5. **Transverse sides.** Corrected. In the class of permutation-invariant ordinary traces on the positive integer 4-tuples, \(p_1\) is neither nondecreasing nor nonincreasing in a transverse side. The gas breaks \(p_1(x_1,x_2,2\ell,x_4)\le p_1(x_1,x_2,\ell,x_4)^2\) on every box where its cost is positive and less than \(2\). The gas meets \(p_1(\ell)=(\ell/L)p_1(L)\), so no smaller factor of \(p_1(L)\) is uniform. The comparison \(p_1(n,2n,\ell,d)\le(\ell/L)\,p_1(n,2n,L,d)\) for \(L\le\ell<2L\) is false. On \(Z=\sum_{i=1}^4 K^{V/x_i}\), every integer \(M\ge 1\) is exceeded by the ratio of the costs at \((2,4,3,4)\) and \((2,4,2,4)\) when \(K=5^M\). The same factor fails at \(K=2\) on \((4,8,3,8)\) against \((4,8,2,8)\), where the dyadic cost is positive and less than \(2^{-126}\). The surface with \(D=13/10\) is not an ordinary trace: with the other sides equal to \(1\), the weight of the eigenvalue \(1\) is \(39/5\). The replacement is: if side \(j\ne 1\) has length \(L\) in the box \(X\), and \(X_\ell\) replaces it by \(\ell\) with \(L\le\ell\le 2L\), and \(Z\) is an ordinary trace in side \(j\), then
 $$
@@ -34,7 +34,8 @@ Section 5 is the proof. The seed is not used.
 | The derivative identity and the four consequences of \(c_i\ge 1\) | **conjectured**: a paper proof in Section 3 |
 | The current oriented bound and the signed lower bound | **conjectured**: a paper proof in Section 4, using Sections 2–4 of YM-R114 with the identity repaired |
 | \(\alpha(1/19)>333/100\), read as \(601720\cdot 100-333\cdot 180500=65500\) | **reproduced** by `fractional_seed.rs`. The Taylor certificate in `area_extend.txt` was not rerun |
-| The sharp numerator of the review, and the necessity of the sign | not claimed |
+| The sharp numerator \(-\log r_*\) | not claimed |
+| Necessity of the sign, at the fixed cost \(\log(33/32)\) | **conjectured**: a paper proof in Section 8. The integer comparisons are **reproduced** by `sign_fixed.rs` |
 | Transverse monotonicity, the square failure, and the failure of the factor \(\ell/L\) | **conjectured** for the identities; the integer comparisons are **reproduced** by `trace_class.rs` |
 | The bound with one extra transverse cost | **conjectured**: a paper proof in Section 5. The \(K=2\) comparison is **reproduced** |
 | \(\varphi^3(1/45)>1/9\), \(\varphi^3(1/45)\le 3/16\), and \(\varphi^3(1/80)\le 1/9\) | **reproduced** by `trace_class.rs` |
@@ -233,30 +234,112 @@ At \(y=1\) and \(x=1\), \(f\) is the logarithm of \(2^x+3^x\), and \(2\log 5-\lo
 
 The slope \(\delta\) is an input. Nothing in the witness is true for \(SU(2)\) and false for \(U(1)\).
 
+## 8. The sign at one fixed cost
+
+The Result of YM-R114 says that, without \(0<\rho<1\) on the whole quadrant, no finite additive constant works for every model of the oriented bound, even if the constant may depend on \(n\) and on \(\kappa\). Section 6 of that note does not prove this quantifier. It states that the extra term at area \(4n^2\) is \(\exp(-2M-136)\). The term depends on \(M\), so the doubled partition function depends on \(M\), and so does \(\kappa\). A constant that is allowed to depend on the exact value of \(\kappa\) is not refuted by a sequence of models whose costs are all different.
+
+The repair is the family in Section 2 of the review. The construction is attributed to that review. The comparisons below were checked again and were not copied as unchecked arithmetic. This is a paper proof.
+
+Fix an integer \(n\ge 1\). Set \(d=2n^2\), \(K=33/32\), and \(b=1/1024\). For each integer \(M\ge 1\) put \(N=1024 M^2\). Let \(a\) be the unique number in \((0,1/32)\) such that
+$$
+\frac{(1+a+b)^2}{1+a^2+b^2/N}=K,
+$$
+and define
+$$
+A_0=1,\qquad A_1(x,y)=a^{xy/d}+N\bigl(b/N\bigr)^{xy/d}.
+$$
+Both functions depend only on the product \(xy\), so both are symmetric. In the side \(x\), at a fixed positive integer \(y\), the first term has multiplicity \(1\) and eigenvalue \(a^{y/d}\), and the second has multiplicity \(N\) and eigenvalue \((b/N)^{y/d}\). The same holds with the sides exchanged. Thus both are ordinary traces, and every weight is an integer at least \(1\).
+
+Every doubling cost of \(F_0=\log A_0\) is \(0\). A cost \(0\) is at most \(1/9\), and the next doubling of the same side is \(0\), which is \((29/50)\) times the square of \(0\). So \(F_0\) obeys (S). In particular \(\kappa^{(0)}=0\). Comparison (2) is \(0\le\kappa\).
+
+At \((n,2n)\) one has \(xy=d\), so \(A_1=a+b\) and \(A_0=1\). At \((2n,2n)\) one has \(xy=2d\), so \(A_1=a^2+b^2/N\) and \(A_0=1\). The quotient of the two partition functions is \(K\), by the choice of \(a\). Therefore
+$$
+\kappa=\log K=\log(33/32)
+$$
+for every \(M\). The series for \(e^{1/32}\) exceeds \(1+1/32\), so \(\log(33/32)<1/32\). The transcript checks \(19<32\), which is the comparison \(1/32<1/19\). Thus \(0<\kappa<1/19\). The thresholds \(1/80\) and \(1/45\) are not used.
+
+Comparison (1) is \(U(n,2n)\ge v_0(\kappa)\). Here \(U(n,2n)=-\log r\) with \(r=a+b\), and \(\eta=e^\kappa-1=1/32\), so
+$$
+v_0(\kappa)=\log\frac{2}{\eta}-\log(1+\eta^2).
+$$
+The inequality \(-\log r\ge v_0(\kappa)\) is exactly \(r\le\eta(1+\eta^2)/2\). The right-hand side equals \(1025/65536\), because
+$$
+\frac1{32}\cdot\frac{1025}{1024}\cdot\frac12=\frac{1025}{65536}.
+$$
+Set \(a_*=961/65536\). Then \(a_*+b=1025/65536\), since \(b=64/65536\), and \(a_*<1/32\) because \(961<2048\). Write
+$$
+f(a,N)=(1+a+b)^2-K\bigl(1+a^2+b^2/N\bigr).
+$$
+The derivative in \(a\) is \(2\bigl(1+b+a(1-K)\bigr)\). On \(0\le a\le 1/32\) the summand \(a(1-K)\) is at least \(-1/1024\), and \(b=1/1024\), so the expression in parentheses is at least \(1\). Thus \(f\) is strictly increasing in \(a\) on that interval. The only term that depends on \(N\) is \(-Kb^2/N\), so \(f(a,N)\ge f(a,1)\) for every integer \(N\ge 1\).
+
+At \(a=0\),
+$$
+f(0,N)\le(1+b)^2-K.
+$$
+Clearing the denominator \(1024^2\) turns \((1+b)^2<K\) into \(1025^2\cdot 32<33\cdot 1024^2\), that is \(33620000<34603008\). Thus \(f(0,N)<0\).
+
+At \(a=a_*\) and \(N=1\), the same clearing produces the numerator
+$$
+66561^2\cdot 32-33\bigl(2^{32}+961^2+4096\bigr)
+$$
+over the denominator \(2^{37}\). The integer \(66561\) is \(2^{16}+1025\), and \(2^{16}+1025\) is \((1+a_*+b)\,2^{16}\). The transcript evaluates the numerator as \(7202943>0\). Thus \(f(a_*,1)>0\), and \(f(a_*,N)>0\) for every \(N\ge 1\). The unique root satisfies \(0<a<a_*\), so \(r=a+b<1025/65536\), and comparison (1) is strict.
+
+The endpoint used in the review also places a root in \((0,1/32)\) before the floor is imposed. At \(a=1/32\),
+$$
+\frac{(1+1/32)^2}{1+(1/32)^2+b^2}>K,
+$$
+because this is \(1/32>1/1024+1/1024^2\), and clearing \(2^{20}\) gives \(32768>1025\). For \(N\ge 1\) the denominator \(1+(1/32)^2+b^2/N\) is at most the denominator above, so the quotient at \(a=1/32\) is at least that large. The floor \(a<a_*\) is the comparison used for (1). It is stronger than that endpoint.
+
+The inequality \(2r\le\eta(1+r^2)\) holds for this family. Indeed \(b^2/N\le b^2\), and \(b^2\le 2ab+b^2\) once \(a>0\), so \(A_1(2n,2n)=a^2+b^2/N\le(a+b)^2\). The cost is exactly \(\log K\), so
+$$
+e^\kappa=\frac{(1+r)^2}{1+A_1(2n,2n)}\ge\frac{(1+r)^2}{1+r^2},
+$$
+and rearranging gives \(2r\le\eta(1+r^2)\). That comparison is not (1). Comparison (1) is \(r\le\eta(1+\eta^2)/2\), which asks for a bound by \(\eta\) rather than by \(r\). The direct estimate \(r<1025/65536\) is the one used here.
+
+At \((n,n)\) one has \(xy/d=1/2\), so
+$$
+A_1(n,n)=\sqrt a+\sqrt{Nb}.
+$$
+The definition \(N=1024 M^2\) gives \(Nb=M^2\), so the second square root equals \(M\). The transcript checks \(N/1024=M^2\) at \(M=1\), \(M=2\), \(M=80\), and \(M=1000000\). Those four values are samples of the definition. The identity for every integer \(M\ge 1\) is the definition itself. The first square root is positive, so \(A_1(n,n)>M\) and
+$$
+U(n,n)=-\log A_1(n,n)<-\log M.
+$$
+Let \(c\) and \(C\) be any real numbers. Choose an integer \(M>\exp(C-c)\). Then \(U(n,n)<c-C\). At the box \((n,n)\) the proposed area term equals \(c\), so
+$$
+U(n,n)<c\,\frac{n^2}{n^2}-C.
+$$
+The model meets every hypothesis of the oriented bound named in item 4, and \(\rho(n,n)>1\). Therefore no such pair \((c,C)\) satisfies \(U\ge c\,xy/n^2-C\) for every model of this \(\kappa\) and every integer pair \(x,y\ge n\).
+
+Nothing in the family is true for \(SU(2)\) and false for \(U(1)\). The same formulas are ordinary traces for either group. The construction does not prove that a Wilson partition function has \(\rho>1\).
+
 ## Evidence
 
-Both programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R114b/fractional_seed.txt` and `ledger/evidence/YM-R114b/trace_class.txt` end with `ALL CHECKS PASSED`.
+The three programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R114b/fractional_seed.txt`, `ledger/evidence/YM-R114b/trace_class.txt`, and `ledger/evidence/YM-R114b/sign_fixed.txt` end with `ALL CHECKS PASSED`.
 
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114b/fractional_seed.rs -o build/fractional_seed
 nice -n 19 build/fractional_seed
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114b/trace_class.rs -o build/trace_class
 nice -n 19 build/trace_class
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114b/sign_fixed.rs -o build/sign_fixed
+nice -n 19 build/sign_fixed
 ```
 
 ## Not done, not checked
 
-- The sharp numerator \(-\log r_*\), and the fixed-cost sign family. Item 4 of the Result is not classified.
+- The sharp numerator \(-\log r_*\). Item 4 is classified in Section 8. The number \(a\) is not given by a closed radical; its existence is the intermediate-value theorem.
 - Hölder's inequality was not rewritten. The contraction (S) was not rebuilt. The Taylor certificate for \(v_0(1/19)>18/5\) was not recomputed. The certificate \(c(1/19)>356/100\) was not recomputed. The square of the exact third image \(\varphi^3(1/45)\) was not compared with \(44/2025\); the majorant \(838/100\) was.
 - The programs `transverse.rs`, `november_gate.rs`, `november_lemma.rs`, `upper_gap.rs`, `weight_gap.rs`, and `area_extend.rs` were not rerun. The sample \(e^{200}\) in `area_extend.rs` is not an integer multiplicity. The fractions for \(\varphi^3\) in `trace_class.txt` are the fractions printed in Section 8 of YM-R114.
 - The repaired transverse bound controls one side by a second cost. It is not an extension of Lemma 2 of YM-R112 off the dyadic grid, and it is not a bound on a general integer box. The limit state and the planes off the grid are not treated. The seed stays open.
 
 ## Questions for a reviewer
 
-The repaired transverse bound compares \(F\) at transverse length \(\ell\) with the value at \(2L\) on the doubled box. The factor \(1/2\) in front of \(p_j(D_1X)\) is that comparison. The rearrangement of \(G(x)\) at lines 149–156 of YM-R114, including the sign of \(\log W\) when that logarithm is negative, is the step in the oriented bound most worth checking again. The reading that \(n<2tr\) excludes the branch \(A\le 1/\theta\) should be checked against the sentence in corollary (b) of YM-R114.
+The repaired transverse bound compares \(F\) at transverse length \(\ell\) with the value at \(2L\) on the doubled box. The factor \(1/2\) in front of \(p_j(D_1X)\) is that comparison. The rearrangement of \(G(x)\) at lines 149–156 of YM-R114, including the sign of \(\log W\) when that logarithm is negative, is the step in the oriented bound most worth checking again. The reading that \(n<2tr\) excludes the branch \(A\le 1/\theta\) should be checked against the sentence in corollary (b) of YM-R114. In Section 8, the review's sentence that \(2r\le\eta(1+r^2)\) yields comparison (1) was not used. The certificate is \(r<1025/65536\). The number \(a\) is not exhibited in closed form.
 
 ## Self-review
 
 The pair was tested against the current weight hypothesis before it was used as a counterexample. It fails that hypothesis, so it was not charged against the current Result. The comparisons \(h\le\kappa\), \(\eta<1/19\), \(2r<\eta\), and \(94/10<18315/800\) were not taken from the review's fractions alone: each is an integer check in the transcript. The bound \(\log 2<7/10\) is the Taylor comparison \(e^7>1024\), not a decimal. The contraction of \(A_0\) was not recomputed. Sections 2–4 of YM-R114 were then reread. The deletions use nonnegativity, log-convexity, (S), or the comparison lemma. The rearrangement of \(G(x)\) was expanded once and matched line 153. Hölder was not rewritten, and the Taylor certificate was not recomputed. No step distinguishes \(SU(2)\) from \(U(1)\).
 
 The transverse classification was then checked against ordinary traces. The weight \(39/5\) was rejected before the surface at \(D=13/10\) was used. The factor \(\ell/L\) was tested on the four-power sum, where it fails, and the repaired bound was tested on that same pair, not only on a pair where the costs decrease. The model \(Z=1+2^{-V}\) was not used to choose the extra term. The gas parameter is \(u=1/2\), not the value \(3/10\) printed in YM-R114. The three fractions for \(\varphi\) were compared with the fractions displayed in Section 8 of YM-R114 and in Section 4 of the review; the digits agree. The identity \(p(c+f)=p(f)+c\) was checked on the multiplicities \(5\): the ratio of the exponentials is \(5\), not \(1\), so the earlier cancellation sentence in this note is false and the vacuum cost remains positive. The inequality \(2P(3)>3P(2)\) was kept in that direction. No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not discharged.
+
+The sign family was then checked at one fixed cost. The inequality \(2r\le\eta(1+r^2)\) does not by itself give comparison (1), because (1) bounds \(r\) by a function of \(\eta\). The certificate used is \(f(a_*,1)>0\) together with the increase of \(f\) in \(N\), which forces \(r<1025/65536\). The four printed values of \(M\) are samples of \(N=1024 M^2\). They were not used as a substitute for that definition. The family in Section 6 of YM-R114 was not used, because its extra term at area \(4n^2\) depends on \(M\). No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not discharged.
