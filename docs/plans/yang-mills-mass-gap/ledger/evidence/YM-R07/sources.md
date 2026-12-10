@@ -114,7 +114,23 @@ The Project Euclid download addresses for the 1985 and 1983 articles return a bl
 - Date: 2026-12-10
 - Place: the whole response.
 - Quotation: "Request unsuccessful."
-- Claim supported: none. The response is a block page. The article body was not read.
+- Claim supported: none. The response is a block page. A second fetch on the same date returned the same page. The article body was not read.
+
+### Internet Archive catalog, not an opening
+
+- URL: https://web.archive.org/cdx/search/cdx?url=projecteuclid.org/euclid.cmp/1104113919&output=json&filter=statuscode:200
+- Date: 2026-12-10
+- Place: the whole response.
+- Quotation: "Internet Archive services are temporarily offline."
+- Claim supported: none. No archived copy of the 1985 article was returned.
+
+### INSPIRE record 16018, bibliographic record only
+
+- URL: https://inspirehep.net/api/literature/16018
+- Date: 2026-12-10
+- Place: the metadata record. It has no documents field and no full-text address.
+- Quotation: "FINITE TEMPERATURE SU(2) LATTICE GAUGE THEORY"
+- Claim supported: the record names that title, Commun. Math. Phys. 100 (1985) 313, and report number PRINT-85-0031 (PRINCETON). Its abstract field repeats the Springer abstract already quoted. This record is not the article.
 
 ### Chatterjee, arXiv:1803.01950, the survey
 
@@ -210,7 +226,7 @@ These are leads. They support nothing in the note.
 - Mack–Petkova 1979, the article. The bibliographic line Ann. Phys. 123, 442 (1979) was seen on the Tomboulis–Yaffe reference list.
 - Mack–Petkova 1980, the article. The journal line Ann. Phys. (N.Y.) 125 (1980) 117 was read in the letter above. The article was not.
 - Borgs–Seiler 1983, the article body. Chatterjee's bibliography repeats the journal line already read on the Springer page.
-- Tomboulis–Yaffe 1985, the article body. The Project Euclid fetch above is not an opening. Kovács–Tomboulis attribute equation (4) to this paper; that attribution is not the 1985 text.
+- Tomboulis–Yaffe 1985, the article body. The Project Euclid fetch above is not an opening. INSPIRE record 16018, opened above, attaches no full text. A request to the Internet Archive catalog for the Project Euclid identifier returned a page saying the service was temporarily offline, so no archived copy was opened. Kovács–Tomboulis attribute equation (4) to this paper; that attribution is not the 1985 text.
 - Bałaban's gauge papers, including the endpoint. Chatterjee's bibliography and his attribution were read. The papers were not. The locators in `YM-R110-twisted-uv-reading.md` were not re-opened.
 - Magnen–Rivasseau–Sénéor 1993, the article. Chatterjee's bibliography line and his description were read. The article was not.
 - Cao–Nissim–Sheffield for $SU(N)$. Theorem 1.1 of arXiv:2505.16585 is opened above and is stated for $U(N)$.

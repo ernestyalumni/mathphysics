@@ -1,6 +1,6 @@
 # YM-R07. Literature baseline: what was opened, and the three Wilson-loop prefactors
 
-Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. Session 1 of the two-session box opened the rows through Cao–Nissim–Sheffield. Session 2 continued the same file. The packet was not edited. `ARM/provenance.md` is not in this repository and was not sought outside it. The task is not finished. Nothing below changes the four statuses of the program. The seed, uniqueness, and the mass gap remain open. No statement in this note is a proof of confinement for four-dimensional $SU(2)$ or $SU(3)$ at all couplings.
+Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. Session 1 of the two-session box opened the rows through Cao–Nissim–Sheffield. Session 2 continued the same file and used the rest of the two-session box. The article bodies of Tomboulis–Yaffe 1985 and Borgs–Seiler 1983 were still closed at the end of the box: Project Euclid returned a block page, the INSPIRE record attaches no full text, and the Internet Archive catalog was offline. The packet was not edited. `ARM/provenance.md` is not in this repository and was not sought outside it. The task is not finished. Nothing below changes the four statuses of the program. The seed, uniqueness, and the mass gap remain open. No statement in this note is a proof of confinement for four-dimensional $SU(2)$ or $SU(3)$ at all couplings.
 
 ## Result
 
@@ -158,7 +158,7 @@ The abelian filter is not applied to a new mechanism, because this note proposes
 
 ## Not done, not checked
 
-- The bodies of Tomboulis–Yaffe 1985 and Borgs–Seiler 1983. A direct fetch of the Project Euclid download for the 1985 paper returned a block page.
+- The bodies of Tomboulis–Yaffe 1985 and Borgs–Seiler 1983. A second fetch of the Project Euclid download for the 1985 paper returned the same block page. INSPIRE record 16018 names the paper and report number PRINT-85-0031 (PRINCETON) and attaches no full text. The Internet Archive catalog was offline, so no archived copy was opened.
 - The articles still listed as missing in the unverified table: Osterwalder–Seiler, Seiler's notes, Fröhlich 1979, both Mack–Petkova papers, Bałaban's papers, Magnen–Rivasseau–Sénéor, the Guth lines (two that agree on Phys. Rev. D 21, 2291 (1980), the Ukawa–Windey–Guth line at page 1013, and Borgs–Seiler's 1981 line), Fröhlich–Spencer, the body of Göpfert–Mack, and Brydges–Fröhlich–Seiler.
 - The bodies of the two Chandra–Chevyrev–Hairer–Shen papers, past the point where the HTML renderer stopped.
 - Cao–Nissim–Sheffield for $SU(N)$.
