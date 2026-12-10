@@ -1,0 +1,37 @@
+ok 600/299 <= 51/25
+ok Q_* < 1/9 at r = 1/300
+ok Q_* < 1/19 at r = 1/300
+ok 180299 = 299 + 2*90000
+ok 300 * 89700 = 26910000
+ok 90000 * 299 = 26910000
+ok contraction 12/5 at u = 1/19
+ok numerator 36651
+ok denominator 342950
+ok intermediate cost < 1/9
+ok 2*(29/50)+12/5 = 89/25
+ok 144/4 = 36
+ok 36100/4 = 9025
+ok 9025 - 36 = 8989
+ok 9025/100 = 361/4
+ok 4*8989 = 35956
+ok 89*361 = 32129
+ok tail factor <= 9/10
+ok 12/95 < 1
+ok (29/50)/19^2 < 1/9
+ok 9/10 + 29/50 = 37/25
+ok both-sides coefficient <= 51/25
+ok one-side coefficient <= 51/25
+ok 2*(51/25) = 102/25
+ok C4 reduced inequality and gate for k=0..=40
+ok 40 >= 32, so 1/40 <= 1/32
+ok 9 <= 16
+ok 100 <= 2^7
+ok Z = 25
+ok Z^{(k)} = 1
+ok five charged weights of 4 sum to 20
+ok 12! = 479001600
+ok partial sum of e^4 exceeds 25
+ok character numerator 120/25
+ok character denominator 30/25
+ok character bound equals S
+ALL CHECKS PASSED

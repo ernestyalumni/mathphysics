@@ -1,6 +1,6 @@
 # YM-R121. Charged flux ratios for a center of order \(N\)
 
-Grok 4.7 (unattended session), December 10, 2026. This note is an unreviewed draft. Items 1 through 5, item 7, and item 9 do not use the four-dimensional seed. Items 6 and 8 do, and the first sentence of each says so. Item 9 is a finite computation, labeled reproduced. Nothing in this note is a mass gap. The thresholds \(\frac1{80}\), \(\frac1{45}\), and \(\frac1{19}\) are not interchangeable. Packet: [tasks/YM-R121.md](../tasks/YM-R121.md). The note [YM-R117](YM-R117-center-zn.md) is brought unchanged. The review on the branch `ym/YM-R117r-codex-review` was read and is not edited. A sketch in that review is not a theorem of this note. The statements in items 1 through 8 are paper proofs, labeled conjectured.
+Grok 4.7 (unattended session), December 10, 2026. This note is an unreviewed draft. Items 1 through 5, item 7, and item 9 do not use the four-dimensional seed. Items 6, 8, and 10 do, and the first sentence of each says so. Item 9 is a finite computation, labeled reproduced. Nothing in this note is a mass gap. The thresholds \(\frac1{80}\), \(\frac1{45}\), and \(\frac1{19}\) are not interchangeable. Packet: [tasks/YM-R121.md](../tasks/YM-R121.md). The note [YM-R117](YM-R117-center-zn.md) is brought unchanged. The review on the branch `ym/YM-R117r-codex-review` was read and is not edited. A sketch in that review is not a theorem of this note. The statements in items 1 through 8 and item 10 are paper proofs, labeled conjectured.
 
 ## Result
 
@@ -33,7 +33,17 @@ Let \(N\ge 2\) and \(\omega=\exp(2\pi i/N)\). At one rectangle write \(a_e\ge 0\
    for \(1\le T\le L\) and \(1\le R\le L/2\), and every charged flux energy satisfies \(\epsilon_e(L)\ge L/(28t^2)\). The same loop bound, with \(N^2\) replaced by \(d^2\), holds for a unitary representation of dimension \(d\) and \(N\)-ality \(q\not\equiv 0\pmod N\), once that line shifts the sector by \(q\) and the trace identities are those of Section 12 with \(d\) in place of \(N\). A representation of \(N\)-ality \(0\) is not bounded by a power of \(S\). On the cube \(L^4\), the same fundamental bound holds in every coordinate plane once the package is assumed after each permutation of the axes. This is a paper proof. It does not show that a Wilson theory has the package.
 9. **A three-dimensional \(\mathbb Z_3\) test.** This is a computation on a finite abelian gauge theory. It does not use the seed. The gauge group is \(\mathbb Z/3\mathbb Z\) on a periodic torus. A plaquette of holonomy \(0\) has weight \(w_0\), and a plaquette of holonomy \(\pm 1\) has weight \(w_1\). The twist \(k\in\{0,1,2\}\) adds \(k\) to the holonomy of every \(XT\) plaquette at \(x=0\) and \(t=0\), at every \(y\). Section 14 lists the boxes and the eight pairs \((w_0,w_1)\). On every listed box other than \(2\times 4\times 2\), the time transfer and the transverse transfer return the same integer. The box \(2\times 4\times 2\) is a length-\(4\) power of the transverse transfer, taken after the length-\(2\) value of that axis matches the common integer. Where the torus has at most \(12\) links, that integer equals the sum over all link configurations. Charge conjugation holds on both ends of every listed doubling: \(Z^{(1)}=Z^{(2)}\). The total weight satisfies \(Z_{\mathrm{large}}\le Z_{\mathrm{small}}^2\) on every listed doubling. The twisted weight \(Z^{(1)}\) satisfies the same bound except on the two time doublings from \(2\times 2\times 1\) to \(2\times 2\times 2\) at weights \((5,1)\) and \((8,1)\). On those two rows the larger value exceeds the square, by the excesses in the transcript, and the untwisted cost lies outside the gate \(\frac1{19}\). For \(N=3\) the inversion in the program is \(Z^{(1)}=A_0-A_1\). The charged weights satisfy \(A_e(\mathrm{large})\le A_e(\mathrm{small})^2\) for \(e\in\{0,1\}\) on every time doubling in the list. They fail on the transverse doublings named in Section 14. Each of those rows lies outside the gate \(\frac1{19}\), so the hypothesis \(b_e\le a_e^2\) of item 1 is false there and item 1 is not applied. The only rows inside the gate are the four doublings at equal weights \((1,1)\). On those rows \(\kappa=0\), \(S=0\), and \(b_0=a_0^2\). No unequal-weight doubling in the list lies inside the gate, so the positive-cost bound of item 1 is not tested. The two rows on which \(Z^{(1)}\) exceeds its square do not meet the nonnegative twisted cost in item 5. Agreement of the two transfers on this model is not the operator package of Section 12 and is not the sharp twisted cost. The same shape of transfer is available for a finite abelian group and does not distinguish \(SU(2)\) from \(U(1)\). Nothing in this item is a mass gap or a proof of the seed.
 
-Nothing here is a mass gap or a proof of the seed. The operator package in items 7 and 8 is a hypothesis. Item 9 does not discharge it.
+10. **Beyond \(2w_k\), conditional on the seed.** Conditional on the seed \(\kappa(t)\le\frac1{80}\) and on the hypotheses of item 6. Suppose in addition that for every twist and every pair of dyadic transverse sides at least \(2t\), the twisted partition function is positive, its free energy is symmetric in those two sides, and its costs in those two directions are nonnegative and obey the sharp estimate. Write
+   $$\mu(a,b)=\max\Big\{1,\frac{a}{2w_k}\Big\}\max\Big\{1,\frac{b}{2w_k}\Big\}\cdot\frac{51}{25}R_k.$$
+   Then for every integer \(k\ge 0\) and all dyadic multiples \(a,b\ge 2t\) of \(t\),
+   $$\max_m\delta_m(n_k,2n_k,a,b)\le\mu(a,b).$$
+   For every such pair,
+   $$S\le\frac{(N-1)\big(1-e^{-\mu(a,b)}\big)}{1+(N-1)e^{-\mu(a,b)}}.$$
+   If \(\mu(a,b)<1\), then \(S\le\mu(a,b)/(1-\mu(a,b))\). If \(\mu(a,b)\le\frac12\), then
+   $$S\le\max\Big\{1,\frac{a}{2w_k}\Big\}\max\Big\{1,\frac{b}{2w_k}\Big\}\cdot\frac{102}{25}R_k.$$
+   The inequality \(S\le\mu(a,b)\) for every \(N\) and every size is false. Equal nonnegative charge-conjugate weights with \(N=6\), vacuum weight \(5\), and every charged weight \(4\) have \(S=4\) and every nontrivial deficit equal to \(\log 25\), and the partial sum of \(e^4\) exceeds \(25\). The fraction \(\frac{51}{25}\) is the constant \(2.04\) of Proposition 5 of [YM-R118](YM-R118-wide-tori-area-law.md). It is not the one-step loss of item 2. This is a paper proof. It does not discharge the sharp twisted cost on boxes larger than the grid of item 6.
+
+Nothing here is a mass gap or a proof of the seed. The operator package in items 7 and 8 is a hypothesis. Item 9 does not discharge it. Item 10 does not discharge the sharp twisted cost.
 
 ## Labels
 
@@ -53,6 +63,9 @@ Nothing here is a mass gap or a proof of the seed. The operator package in items
 | \(c(\frac1{19})>\frac{357}{100}\) and \(c(\frac1{45})>\frac{447}{100}\) | **reproduced** by `charged_floor.rs`. The comparison is an upper bound of \(\exp(c_{\mathrm{target}})\,y(1+y^2)\) against \(2\) |
 | The three \(\mathbb Z_3\) doublings against the gate \(\frac1{19}\) | **reproduced** by the same program, from the totals printed in `ledger/evidence/YM-R117/zn_tube.txt` |
 | Item 9, the three-dimensional \(\mathbb Z_3\) test on the boxes and weights of Section 14 | **reproduced** by `z3_transverse.rs`. The positive-cost bound of item 1 is not tested. The operator package and the sharp twisted cost are not discharged |
+| Item 10, the deficit bound beyond \(2w_k\), conditional on the seed, on item 6, and on the sharp twisted cost at every dyadic transverse box | **conjectured**: a paper proof in Section 15. The constant \(\frac{51}{25}\) is the constant \(2.04\) of Proposition 5 of YM-R118 |
+| The comparisons that close \(\frac{51}{25}\) and \(\frac{102}{25}\), the reduced form of (C4), and \(e^4>25\) | **reproduced** by `prop5_charged.rs` |
+| The passage \(S\le\mu\) at every size and every \(N\) | not claimed. The equal-sector weights of Section 15 have \(S=4>\log 25\) |
 | Loops of \(N\)-ality \(0\), a derivation of the operator package, and a proof of the seed | not claimed |
 
 ## Findings about existing notes
@@ -160,6 +173,8 @@ The same transcript checks \(29<38\), \(51<68\), \((199^2+1)\cdot 300<398\cdot 1
 The brought transcripts `ledger/evidence/YM-R117/zn_tube.txt` and `zero_propagate.txt` are the evidence of YM-R117. They were not rerun. Their totals \(45\), \(891\), \(544563\), and \(282515629923\) are the inputs of the three gate comparisons above.
 
 The program `ledger/evidence/YM-R121/z3_transverse.rs` is the test in Section 14. It uses the standard library only. It was compiled with `rustc -O` and run with `nice -n 19` in one thread, as in the first paragraph of this section. The transcript `ledger/evidence/YM-R121/z3_transverse.txt` ends with `ALL CHECKS PASSED`. Its enclosure of \(\exp(\frac1{19})\) uses the scale \(10^{18}\) and \(40\) terms of the exponential series. The lower sum truncates, with each division rounded downward. The upper sum rounds each division upward and adds the tail \(\lceil \mathrm{term}\cdot 19/18\rceil\).
+
+The program `ledger/evidence/YM-R121/prop5_charged.rs` is the arithmetic of Section 15. It uses the standard library only. It was compiled and run as in the first paragraph of this section. Products that would overflow a \(128\)-bit integer fail the check instead of wrapping. The transcript `ledger/evidence/YM-R121/prop5_charged.txt` ends with `ALL CHECKS PASSED`. It checks the coefficient \(\frac{51}{25}\) at \(r=\frac1{300}\), the comparison \(\frac{600}{299}\le\frac{51}{25}\), the reduced form of (C4) for \(0\le k\le 40\), the contraction \(\frac{12}{5}\) at \(u=\frac1{19}\), the tail factor \(\frac{32129}{35956}\le\frac9{10}\), the inequality \(\frac{29}{50\cdot 19^2}<\frac19\), and the equal-sector integers \(Z=25\), \(Z^{(k)}=1\), and \(e^4>25\).
 
 ## 7. What this does not distinguish
 
@@ -336,6 +351,87 @@ The twisted square fails on two rows only. Both are time doublings at transverse
 
 The matrices are entrywise nonnegative on this finite model, and the two directions reproduce the same integer. That is the whole of what was checked. It is not the identity \(B^*B=NI\), not Schatten's inequality, and not the character expansion of a Wilson action. The sharp twisted cost is not discharged. The seed stays open.
 
+## 15. Beyond the grid
+
+Section 5 of YM-R118 states Proposition 5. Under the seed, for every \(k\ge 0\) and all dyadic multiples \(a,b\ge 2t\) of \(t\),
+$$\delta(n_k,2n_k,a,b)\le\max\Big\{1,\frac{a}{2w_k}\Big\}\max\Big\{1,\frac{b}{2w_k}\Big\}\,2.04\,R_k.$$
+The proof there splits into both sides in \(I_k\), one side above \(2w_k\), and both sides above \(2w_k\). That section was read on this branch and compared with the copy at the tip of `ym/YM-R118-claude-wide-tori`. The statement and the proof agree. The later commit on that branch does not change Section 5, and it was not merged. The argument below keeps the three cases and replaces the vortex free energy by the twist deficits. The fraction \(\frac{51}{25}\) equals \(2.04\). It is not the loss \(\frac{51}{25}\kappa\) of item 2.
+
+**Proof of item 10.** Conditional on the seed. Item 6 gives \(S\le r\) on \(I_k^2\), with \(r=R_k\le\frac1{300}\), and item 4 then gives \(\delta_m\ge 0\) there. The additional hypotheses of item 10 hold on every dyadic transverse box: each \(Z^{(m)}>0\), each \(F^{(m)}\) is symmetric in sides 3 and 4, and each twisted cost in those directions is nonnegative and obeys the sharp estimate. Write \(w=w_k\) and suppress the plane \((n_k,2n_k)\). On \(I_k^2\), item 4 gives
+$$\max_m\delta_m\le\frac{2r}{1-r}.$$
+The proof uses this ceiling for every \(N\). The doubling identity (1) of YM-R118, Section 2, holds for each twist, with \(p_j^{(m)}\) in place of \(p_j^v\).
+
+**(C4).** For \(b\in I_k\), \(p_3(n_k,2n_k,w,b)\le r^2\), and for \(a\in I_k\), \(p_4(n_k,2n_k,a,w)\le r^2\). By (P) the second cost equals \(p_1(w,2n_k,a,n_k)\). At first side \(n_k\), \((\star)\) bounds \(p_1(n_k,2n_k,a,n_k)\) by
+$$e_0=(2^{k+3}-1)\frac{\theta^{2^{k+3}}}{40},$$
+because \(a/n_k\le 2w/n_k=2^{k+3}\) and the remaining side \(n_k\) contributes the factor one. The third-side cost has the same bound, with \(b\) in place of \(a\). Since \(\theta\le\frac12\), \(40\ge 32\), and \(2^{k+3}-1\le 2^{k+3}\),
+$$e_0\le 2^{k-2-2^{k+3}}.$$
+Also \(9\le 16\), so \(9(2^{k+3}-1)<2^{k+7}\). The gate \(k+7\le 2^{k+3}\) holds at \(k=0\) because \(7\le 8\). If it holds at \(k\), then \(k+8\le 2^{k+3}+1\le 2^{k+4}\). Under that gate, \(2^{k+7}\le 2^{2^{k+3}}\le 40\cdot 2^{2^{k+3}}\), and therefore \(e_0<\frac19\). Doubling the first side \(k+2\) times carries it from \(n_k\) to \(w=2^{k+2}n_k\). Estimate (S) applies at every step, and the resulting cost is strictly less than \(e_0^{2^{k+2}}\) whenever \(e_0>0\). That power is at most \(2^{(k-2)2^{k+2}-2^{2k+5}}\). Since \(9\le 2^4\) and \(100\le 2^7\),
+$$r^2\ge 2^{-4-14\cdot 4^k},$$
+and \(2^{2k+5}-14\cdot 4^k=18\cdot 4^k\ge 2^{2k+4}\). It is enough that
+$$(k-2)2^{k+2}+4\le 2^{2k+4}.$$
+For \(k\ge 2\), the left side is at most \((k-1)2^{k+2}\) because \(4\le 2^{k+2}\), and \(k-1\le 2^{k+2}\) holds at \(k=2\). If it holds at \(k\), then \(k\le 2^{k+2}+1\), and \(1\le 2^{k+2}\) gives \(2^{k+2}+1\le 2^{k+3}\). For \(k=0\) the left side is \(4-8=-4\). For \(k=1\) it is \(4-8=-4\). Both are less than the positive right side. The program checks the inequality, and the gate, for \(0\le k\le 40\). The induction covers every larger \(k\). Both costs in (C4) are at most \(r^2\).
+
+**Both sides in \(I_k\).** If \(r=0\), then \(S=0\) on \(I_k^2\), so every deficit there is \(0\), and \(\mu=0\). Item 5 with a zero input returns a zero deficit, and \(c(w)\le 0\) forces the transverse recurrence to stay at zero. The comparisons below assume \(0<r\le\frac1{300}\). For \(a,b\in I_k\), \(\max\{1,a/(2w)\}=\max\{1,b/(2w)\}=1\), and
+$$\frac{2}{1-r}\le\frac{600}{299}$$
+because \(1-r\ge\frac{299}{300}\). The transcript checks \(\frac{600}{299}\le\frac{51}{25}\), so \(\max_m\delta_m\le\frac{51}{25}r=\mu(a,b)\). This case uses item 6 and item 4 only.
+
+**One side above \(2w\).** Let \(a\in I_k\) and let \(b=2^iw\) with \(i\ge 2\), so \(b/(2w)=2^{i-1}\). Set \(x=(a,w)\). Then \(\delta_m(x)\ge 0\) and \(\delta_m(D_4x)\le 2r/(1-r)\), and (C4) gives \(p_4(x)\le r^2\). For \(0<r\le\frac1{300}\),
+$$Q_*:=r^2+\frac{2r}{1-r}\le\frac1{90000}+\frac{2}{299}=\frac{180299}{26910000},$$
+because \(r^2\le\frac1{90000}\) and \(\frac{2r}{1-r}\le\frac{2}{299}\). The transcript checks that this fraction is strictly less than \(\frac19\) and strictly less than \(\frac1{19}\). At \(r=\frac1{300}\), \(Q_*/r=\frac{180299}{89700}\). Call this ratio \(\beta\). For \(0<r<r'\le\frac1{300}\),
+$$r'+\frac{2}{1-r'}-\Big(r+\frac{2}{1-r}\Big)=(r'-r)\Big(1+\frac{2}{(1-r')(1-r)}\Big)>0,$$
+so \(Q_*/r\le\beta\) throughout the interval. Thus
+$$Q:=p_4(x)+\delta_m(D_4x)\le Q_*<\frac19.$$
+Item 5 applies. Its hypotheses are the sign \(\delta_m(x)\ge 0\), the two nonnegative costs, and the sharp estimate. It gives
+$$\delta_m(a,b)\le\frac{b}{2w}\Big(\frac{2r}{1-r}+\frac3{10}Q^2\Big).$$
+Here \(a\le 2w\), so \(\mu(a,b)=\frac{b}{2w}\cdot\frac{51}{25}r\). Since \(Q/r\le\beta\) and \(r\le\frac1{300}\), one has \(Q^2/r\le\beta^2 r\le\beta^2/300\). Also \(\frac{2}{1-r}\le\frac{600}{299}\). The parenthesis divided by \(r\) is therefore at most the left side of
+$$\frac{600}{299}+\frac3{10}\cdot\frac{\beta^2}{300}\le\frac{51}{25}.$$
+The transcript checks this integer comparison. The case with the long side in the third position is the same after exchanging sides 3 and 4. That exchange uses the symmetry of \(F\) and of \(F^{(m)}\). Every dyadic side at least \(4w\) equals \(2^iw\) for a unique integer \(i\ge 2\), because \(w\) itself is a dyadic multiple of \(t\).
+
+**Both sides above \(2w\).** Fix a twist \(m\) and write \(q_j\) for the costs of \(F^{(m)}\). They are nonnegative, symmetric in the two transverse sides, and obey the sharp estimate. The exchange identity is the algebraic identity of Section 8, so \(q_3(D_4y)\le 2q_3(y)+q_4(D_3y)\). Set \(c(a)=q_3(a,2a)\) and
+$$Q:=p_3(w,2w)+\delta_m(2w,2w).$$
+The pair \((w,2w)\) lies in \(I_k^2\), so \(\delta_m(w,2w)\ge 0\). Condition (C4) gives \(p_3(w,2w)\le r^2\). The doubling identity at \(y=(w,2w)\) reads
+$$c(w)=p_3(w,2w)+\delta_m(2w,2w)-2\delta_m(w,2w)\le Q,$$
+so \(c(w)\le Q\le Q_*<\frac1{19}\).
+
+For \(0\le u<u'\le\frac1{19}\),
+$$\Big(2+\frac{29}{50}u'\Big)^2-\Big(2+\frac{29}{50}u\Big)^2=\frac{29}{50}(u'-u)\Big(4+\frac{29}{50}(u'+u)\Big)>0.$$
+The transcript checks, at the endpoint \(u=\frac1{19}\),
+$$\frac{29}{50}\Big(2u+\frac{29}{50}u^2\Big)^2\le\frac{12}{5}u^2$$
+and \(2u+\frac{29}{50}u^2<\frac19\). Both therefore hold for every \(u\in(0,\frac1{19}]\). If \(c(a)\le\frac1{19}\), symmetry and the sharp estimate give \(q_3(2a,2a)\le\frac{29}{50}c(a)^2\), the exchange gives \(q_3(a,4a)\le 2c(a)+\frac{29}{50}c(a)^2<\frac19\), and one further use of the sharp estimate gives \(c(2a)\le\frac{12}{5}c(a)^2\). Since \(\frac{12}{5}\cdot\frac1{19}=\frac{12}{95}<1\) and \(Q_*<\frac1{19}\),
+$$c(2^jw)\le Q_*\Big(\frac{12}{5}Q_*\Big)^j\le Q_*.$$
+The inductive step uses \(c_{j+1}\le\frac{12}{5}c_j^2\) and \(\frac{12}{5}Q_*\le 1\).
+
+Let \(s(a)=q_3(a,a)\). For \(j\ge 1\), \(s(2^jw)\le\frac{29}{50}c(2^{j-1}w)^2\le\frac{29}{50}Q_*^2\), because \(0\le c\le Q_*<1\). Two uses of the doubling identity, with the untwisted costs removed because they are nonnegative, give
+$$\delta_m(2a,2a)\le 4\delta_m(a,a)+2s(a)+c(a).$$
+Set \(\eta_0=\delta_m(2w,2w)\le\frac{2r}{1-r}\) and \(\eta_{j+1}\le 4\eta_j+2s(2^{j+1}w)+c_{j+1}\). For \(a=2^{n+1}w\), unwinding and extending the sum produce
+$$\delta_m(a,a)\le\frac{a^2}{4w^2}\Big(\frac{2r}{1-r}+\sum_{t\ge 0}4^{-t-1}\big(2s(2^{t+1}w)+c_{t+1}\big)\Big).$$
+The recurrence \(c_{t+1}\le\frac{12}{5}c_t^2\) and the bound on \(s\) give
+$$2s(2^{t+1}w)+c_{t+1}\le\frac{89}{25}Q_*^2\Big(\frac{12}{5}Q_*\Big)^{2t}.$$
+The series is at most \(\frac{89}{100}Q_*^2\) times \(1\big/\big(1-\big(\frac{12}{95}\big)^2/4\big)\). The identity
+$$\frac{89}{100}\cdot\frac{9025}{8989}=\frac{32129}{35956}$$
+uses \(144/36100=36/9025\), \(9025-36=8989\), and \(9025/100=361/4\). The transcript checks these products and checks \(\frac{32129}{35956}\le\frac9{10}\). The sum is therefore at most \(\frac9{10}Q_*^2\). Since \(a\ge 2w\) and \(\frac9{10}+\frac{29}{50}=\frac{37}{25}\),
+$$\delta_m(a,a)+s(a)\le\frac{a^2}{4w^2}\Big(\frac{2r}{1-r}+\frac{37}{25}Q_*^2\Big).$$
+
+Now let \(b=2^\ell a\) with \(\ell\ge 1\) and \(a\ge 2w\). Any two dyadic multiples of \(t\) have a ratio that is a power of two, so every pair with both sides at least \(2w\) is of this form or of the exchanged form. A cost at most \(\frac19\) does not increase when its own side is doubled. Since \(Q_*<\frac1{19}\),
+$$\frac{29}{50}Q_*^2<\frac{29}{50\cdot 19^2}=\frac{29}{18050},$$
+and \(9\cdot 29<18050\), which the transcript checks, so \(s(a)\le\frac{29}{50}Q_*^2<\frac19\). Thus \(q_4(a,2^\ell a)\le s(a)\). Iterating the doubling identity gives
+$$\delta_m(a,b)\le\frac{b}{a}\big(\delta_m(a,a)+s(a)\big)\le\frac{ab}{4w^2}\Big(\frac{2r}{1-r}+\frac{37}{25}Q_*^2\Big).$$
+The parenthesis is at most \(\frac{51}{25}r\). The reduction is the one-side comparison with \(\frac{37}{25}\) in place of \(\frac3{10}\), and the transcript checks
+$$\frac{600}{299}+\frac{37}{25}\cdot\frac{\beta^2}{300}\le\frac{51}{25}.$$
+If \(a>b\), exchange the two transverse sides.
+
+**Return to \(S\).** In all three cases, \(\max_m\delta_m\le\mu(a,b)\). The vacuum deficit is \(0\). Section 5 records that the average of \(Z^{(m)}\) is \(A_0\), so the average of \(e^{-\delta_m}\) equals \(1/(1+S)\). Therefore
+$$\frac1{1+S}\ge\frac{1+(N-1)e^{-\mu}}{N}$$
+and
+$$S\le\frac{(N-1)\big(1-e^{-\mu}\big)}{1+(N-1)e^{-\mu}},$$
+where \(\mu=\mu(a,b)\). The denominator exceeds \(1\), so \(S<N-1\). If \(\mu<1\), the mean deficit is at most \(\frac{N-1}{N}\mu\le\mu<1\). Item 4 gives \(S\le\mu/(1-\mu)\). Dropping \(\frac{N-1}{N}\) keeps the comparison independent of \(N\). If \(\mu\le\frac12\), then \(\frac1{1-\mu}\le 2\), so \(S\le 2\mu\), which is the product bound with \(\frac{102}{25}\).
+
+**The step that does not pass.** Deleting the restriction on \(\mu\) and writing \(S\le\mu\) for every \(N\) is false. Take \(N=6\), vacuum weight \(5\), and charged weight \(4\) in every nonzero sector. The weights are nonnegative and satisfy \(a_e=a_{-e}\). The sum of all sixth roots of unity of a nontrivial character is zero, because it is a geometric sum of a number other than \(1\). Each nontrivial twisted sum is therefore \(5-4=1\). The total weight is \(5+5\cdot 4=25\), and \(S=4\). Every nontrivial deficit equals \(\log 25\). The partial sum of \(e^4\) through order \(12\), taken over the denominator \(12!=479001600\), exceeds \(25\), so \(4>\log 25\). The character bound meets the same weights with equality:
+$$\frac{5\cdot(24/25)}{30/25}=4.$$
+The transcript checks the integers in this display. The weights are an arithmetic example. They are not a gauge configuration, and both \(S\) and the deficit exceed \(1\), so the example does not touch the clause \(\mu<1\).
+
+Every application of the sharp estimate on a box with a transverse side larger than \(2w\) is a hypothesis of item 10. Section 11 still applies to those boxes. The sharp twisted cost is not discharged. \(\square\)
+
 ## Not done, not checked
 
 - The operator package of Section 12 is not derived from the Wilson action. The character expansion, the identity \(B^*B=NI\) for \(N\ge 3\), Schatten's inequality, and the center projections were not supplied. Claim C23 was not opened. Items 7 and 8 stay conditional on that package.
@@ -343,7 +439,7 @@ The matrices are entrywise nonnegative on this finite model, and the two directi
 - The three-dimensional \(\mathbb Z_3\) test is Section 14. No unequal-weight doubling in that list lies inside the gate \(\frac1{19}\), so the positive-cost bound of item 1 is untested on this family. The test does not derive the operator package or the sharp twisted cost. The brought two-dimensional test was not rerun.
 - The statements `iterate` and `square_cost_le` were not rebuilt. Estimate (S) and \((\star)\) were not re-proved.
 - Wilson \(SU(N)\) is not shown to meet `TwoDir` or \(Z^{(1)}\ge 0\). The contraction \(\frac{29}{50}\) remains an input.
-- Proposition 5 of YM-R118, for transverse sides beyond \(2w_k\), was not rewritten for the charged sum.
+- Item 10 rewrites Proposition 5 for the twist deficits and for \(S\). The bound \(S\le\mu\) at every size is false, by the equal-sector weights in Section 15. The sharp twisted cost on boxes larger than the grid remains a hypothesis. The character bound depends on \(N\) and was not used as a Wilson loop.
 
 ## Questions for a reviewer
 
@@ -353,6 +449,7 @@ The matrices are entrywise nonnegative on this finite model, and the two directi
 4. Section 10 recovers \(S\) from the mean deficit. The same ceilings, applied to the maximum, satisfy \(4\cdot\frac{941}{100}>27\) and do not close. An average over the nontrivial twists only is not the average in item 4.
 5. Items 7 and 8 assume the Schatten bound and the shift of sectors. Is that bound, with dimension \(N\), the argument of YM-R107, Theorem 10, with the number \(2\) replaced by \(N\), or does the gauge projection for \(N\ge 3\) need a new estimate?
 6. Section 14 finds no unequal-weight doubling inside the gate \(\frac1{19}\). The positive-cost bound of item 1 is therefore untested on these tori. A larger torus, or a weight closer to the uniform weight, would be a different test.
+7. Item 10 bounds \(S\) by \(\mu/(1-\mu)\) only when \(\mu<1\). The equal-sector weights of Section 15 have \(S=4>\log 25\). Is the character bound the right replacement on boxes where \(\mu\ge 1\), or does a gauge constraint keep \(S\) of order \(\mu\)?
 
 ## Self-review
 
@@ -379,3 +476,15 @@ The slack identities in Section 9 were expanded before they were used. For the s
 The sector sum in Section 12 was checked with the transition \(e=-1\) included. Bounding that transition by itself and the other charged transitions by themselves, and then adding the two bounds, would insert a factor \(2\). The single estimate \(\lambda_{e+1}\le\lambda_0\), which needs \(X<1\), avoids that factor. The comparison \(X^{2-R/t}\le X^{R/t}\) uses \(R\le t\) and \(0<X<1\); at \(R=t\) the exponents agree. The inequality \(h^{R/t}\le h\) uses \(h\ge 1\). Dropping it would enlarge the prefactor. The constant \(9N^2/4\) was not taken from the review's sketch. The transcript checks \(e^{1/19}(1+e^{1/19})<\frac94\) and \(\exp(32/7)<100\). The decimal \(3.57\) is not substituted for \(c(\kappa)\). The bound stops at \(m=0\) because the vacuum iteration was not rebuilt. A line of \(N\)-ality \(0\) leaves a vacuum term of size at most \(h\), with no factor \(S\). No numerical test of the Schatten bound was run.
 
 The transverse test was checked against the gate before any row was used for item 1. The four inside rows are the uniform theory, and the zero-cost branch is the one the program enters. Treating \(Z^{(1)}\) as a squared trace fails at weights \((5,1)\) and \((8,1)\) on the time doubling at transverse length \(2\): the excesses \(295610613721549041600\) and \(15944689241843481649081188\) are the values printed by the program. On those rows \(A_0\) and \(A_1\) still square. Treating \(A_1\) as a squared trace fails on the transverse rows named in Section 14. At weights \((2,1)\), from transverse length \(1\) to \(2\), \(A_1\) passes from \(118098\) to \(2486689242066\), while \(Z\) and \(Z^{(1)}\) still square. Both kinds of failure lie outside the gate \(\frac1{19}\). They were not used as evidence for item 1, and the twisted failures do not meet the hypotheses of item 5. The positive-cost branch of the checker was not entered. The model is abelian. It does not distinguish \(SU(2)\) from \(U(1)\), and it was not offered as a mechanism for the seed.
+
+The three cases of Proposition 5 were checked against the grid \(I_k\). On \(I_k^2\) the comparison is \(\frac{600}{299}\le\frac{51}{25}\), from \(\frac{2r}{1-r}\) at \(r=\frac1{300}\). There is no dyadic multiple of \(t\) strictly between \(2w\) and \(4w\). A side at least \(4w\) is \(2^iw\) for a unique \(i\ge 2\), and \(2^{i-1}=b/(2w)\). The one-side case uses item 5 at the box \((a,w)\) with \(a\in I_k\), where the sign is the bound \(S<1\) from item 6. The quantity \(Q\) is computed once, at that box. The both-sides recurrence starts at \(c(w)\), and \(c(w)\le Q\) uses \(\delta_m(w,2w)\ge 0\), which is the same sign. The pair of two large sides is not started from a pair of two new widths inside one induction step. It is started from the square of side \(2w\), which lies in \(I_k^2\).
+
+The constant \(\frac{51}{25}\) was not taken from the decimal \(2.04\). The comparisons that produce it are the two coefficient checks in `prop5_charged.txt`, both at \(r=\frac1{300}\). The difference displayed in Section 15 shows that \(r+\frac{2}{1-r}\) is larger at that endpoint than at every smaller positive \(r\). Replacing \(\frac{37}{25}\) by \(\frac3{10}\) is the one-side error. The one-side check is the smaller of the two, and it was not used to justify the both-sides parenthesis. The tail factor \(\frac9{10}\) is larger than \(\frac{32129}{35956}\). Using it enlarges the parenthesis. The contraction \(\frac{12}{5}\) was checked at \(u=\frac1{19}\), which is larger than \(Q_*\). The second difference in Section 15 shows that the endpoint covers every smaller positive cost. The intermediate cost at that endpoint is strictly below \(\frac19\), so the sharp estimate applies.
+
+The return from the deficit to \(S\) was checked in both directions. The character upper bound uses \(e^{-\delta_m}\ge e^{-\mu}\) and the vacuum term \(1\). Replacing the mean by the maximum and then using item 4 gives \(S\le\mu/(1-\mu)\) only when \(\mu<1\). At \(\mu=1\) the hypothesis \(E<1\) of item 4 fails. The factor \(\frac{N-1}{N}\) was dropped on purpose. Keeping it would improve the bound and would make the constant depend on \(N\). The clause \(\mu\le\frac12\) then multiplies by \(2\), which is \(\frac1{1-1/2}\), and produces \(\frac{102}{25}\). That factor is not the closure constant \(24\) of Section 10.
+
+The equal-sector weights were not used as a counterexample to item 4 or to the deficit bound. Their deficit is \(\log 25>1\), so the clause \(\mu<1\) does not apply. The character bound equals \(4\) on these weights, and \(S=4\), so the bound is sharp on the abstract class. The geometric sum of the roots of unity was used only for a nontrivial character. The vacuum character sums to \(N\), and it was not given the value \(-1\). The partial sum of \(e^4\) is a lower bound because every omitted term is positive. The comparison \(e^4>25\) is the statement \(4>\log 25\). It is not a decimal approximation of either side.
+
+Condition (C4) doubles the side whose cost is being bounded. The partner side stays \(2n_k\). Estimate (S) does not require the shape \((n,2n)\) after the first step. The factor \(\alpha^{2^{k+2}-1}\) was dropped because it is strictly less than \(1\). Dropping it enlarges the cost. The sufficient comparison \((k-2)2^{k+2}+4\le 2^{2k+4}\) uses \(18\cdot 4^k\ge 16\cdot 4^k\). It is weaker than the comparison with \(18\cdot 4^k\), and a failure of the weaker comparison would not by itself refute (C4). The program found no such failure for \(k\le 40\), and the induction covers the rest. The threshold \(\frac1{80}\) enters only through \((\star)\). The gate \(\frac19\) is the contraction. The threshold \(\frac1{45}\) is not used.
+
+The extension does not distinguish \(SU(2)\) from \(U(1)\). The same doubling identity holds for a single vortex of a compact abelian theory whenever the twisted weight is a positive trace in the transverse directions. Item 10 assumes the seed. It is not a mechanism for the seed.
