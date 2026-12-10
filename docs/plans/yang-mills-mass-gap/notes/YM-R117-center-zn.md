@@ -9,8 +9,8 @@ Let $N\ge 2$ and let $\omega=\exp(2\pi i/N)$. At a rectangle, write $a_e\ge 0$ f
 1. **Rectangle bound.** Assume $0\le\kappa\le\frac1{19}$, $b_e\le a_e^2$ for every $e$, charge conjugation, and $Z^{(k)}\ge 0$ for every $k$. Then $a_0>0$, every ratio $\rho_e=a_e/a_0$ satisfies $\rho_e\le y$ with $y=e^\kappa-1<\frac1{18}$, and the vacuum weight obeys $b_0/a_0^2\ge e^{-\kappa}$. In particular the charged sum $S=(Z_a-a_0)/a_0$ satisfies $S\le y$. This is a paper proof. It does not assume the seed.
 2. **Dyadic bound.** Let $A_e(x,y)$ be positive-real sector weights on positive integers $x,y$, with $F_e=\log A_e$. Assume item 1 at the rectangle $(n,2n)$, with the doubling taken along the first side, so $\kappa^{(0)}(n)\le\kappa\le\frac1{19}$ and $\rho_e(n,2n)\le y$. Assume in addition that $F_0$ satisfies `TwoDir` in `ledger/evidence/YM-R107/TwoDirectionAt.lean` (symmetry, nonnegative costs in both directions, and the contraction by $\frac{29}{50}$ when a cost is at most $\frac19$), and that every charged sector has nonnegative doubling costs in both directions. Then for $B_m=(2^mn,\,2^{m+1}n)$ and every $e$,
    $$\rho_e(B_m)\ \le\ \exp\Big(-4^m\big(\log\frac1y-\tfrac{17}{25}\kappa\big)\Big),$$
-   and the quantity in parentheses is greater than $\frac{933}{475}$. If $A_e(n,2n)=0$ and the sector is a trace in both directions, the zero propagates along $B_m$, so the bound holds as $0$ on the left of a positive number. This is a paper proof. The contraction on a charged sector is not used. The floor is $\log(1/y)$, not the $N=2$ floor $\log(2/y)-\log(1+y^2)$.
-3. **The step that fails.** Drop $Z^{(k)}\ge 0$ and the conclusion can fail while every sector is a pure exponential, hence has vanishing doubling cost, charge conjugation, and symmetry in the two sides. For $N=4$ and $\gamma=(1,1,2,1)$, the weights $\gamma_e^{xy}$ on the rectangle $(2,4)$ have $\rho_2=256$ and $Z^{(1)}=-255<0$, while $20\,Z(2,4)^2<21\,Z(4,4)$, so $0<\kappa<\log(21/20)<\frac1{20}<\frac1{19}$. This model is not a gauge theory.
+   and the quantity in parentheses is greater than $\frac{933}{475}$. If $A_e(n,2n)=0$ and, in each of the two directions, the sector is a trace of powers of a nonnegative operator, the zero propagates along $B_m$, so the bound holds as $0$ on the left of a positive number. A trace of a general matrix does not: the matrix with rows $(1,1)$ and $(-1,1)$ has trace of the square equal to $0$ and trace of the fourth power equal to $-8$. The dyadic bound is a paper proof. The contraction on a charged sector is not used. The floor is $\log(1/y)$, not the $N=2$ floor $\log(2/y)-\log(1+y^2)$.
+3. **The step that fails.** Drop $Z^{(k)}\ge 0$ and the conclusion can fail while every sector is a pure exponential, hence has vanishing doubling cost, charge conjugation, and symmetry in the two sides. For $N=4$ and $\gamma=(1,1,2,1)$, the weights $\gamma_e^{xy}$ on the rectangle $(2,4)$ have $\rho_2=256$ and $Z^{(1)}=-255<0$. Here $Z(2,4)=259$ and $Z(4,4)=65539$, and $259^2=67081>65539$, so $\kappa>0$. Also $20\,Z(2,4)^2<21\,Z(4,4)$, so $\kappa<\log(21/20)<\frac1{20}<\frac1{19}$. This model is not a gauge theory.
 4. **What replaces the tube theorem in YM-R112.** Lemma 1 and Lemma 2 of [YM-R112](YM-R112-seed-area-law-all-sides.md) bound the doubling cost of the total partition function. Their proofs do not use the order of the center. Theorem 3 of that note calls the four conclusions of [YM-R107b](YM-R107b-seed-implies-tube-area-law.md) once that cost is at most $\frac1{19}$. For $N$ sectors the flux-ratio half of that call is replaced by item 2, with the weaker floor, still only when the rectangle cost is at most $\frac1{19}$. The Wilson-loop bound, the flux energy $\epsilon(L)$, and the constant $3.57$ are not replaced. Using Lemma 2 to reach the rectangle is conditional on the seed at $\frac1{80}$. Item 1 itself is not.
 5. **The $\mathbb Z_3$ test.** On the twelve tori listed in the evidence, with plaquette weights $(5,2,2)$, the Fourier sectors of a single twisted plaquette are $(27,9,9)$ raised to the area, and the row-$0$ Polyakov bins are exactly uniform. The uniform bins fail the trace-square bound on every tested doubling. The Fourier sectors are the pure exponential family of item 1, so they test that bound and do not test the loss $\frac{17}{25}\kappa$.
 
@@ -28,12 +28,13 @@ Nothing here is a mass gap, a proof of the seed, or a Wilson-loop bound for $N\g
 | Item 4, the substitution into Theorem 3 | **conjectured**, and conditional on the seed where Lemma 2 is used. The Wilson loop is out of scope |
 | The twelve-torus identification $A_e=(27,9,9)^{\mathrm{area}}$ | **reproduced** on those tori by enumeration and by a transfer matrix. Not proved for every torus |
 | The row-$0$ Polyakov binning as a flux sector | false on these tori: the bins are equal and the trace square fails |
+| A general matrix trace need not send a zero at the square to the fourth power | **reproduced** in `zero_propagate.rs`: $\operatorname{Tr}(M^2)=0$ and $\operatorname{Tr}(M^4)=-8$ |
 | Twist positivity, the trace structure, and `TwoDir` for Wilson $SU(N)$ | not claimed |
 | The seed, the mass gap, confinement | not addressed (open) |
 
 ## 1. What is taken from the $N=2$ notes
 
-YM-R107b, lines 45–46, assumes two trace structures. For each large direction, $Z$ and each $A_e$ are traces of powers of nonnegative operators, and the two sectors are the even and odd parts of one involution. The trace of a square is at most the square of the trace, so the doubled sector weight is at most the square of the undoubled weight. Line 46 assumes symmetry under exchange of the two large sides. Lemma A, lines 48–50, gives $A_1>0$ from the $SU(2)$ heat kernel. Theorem 1, lines 70–75, turns $b_e\le a_e^2$ into
+YM-R107b, lines 45–46, assumes two trace structures. For each large direction, $Z$ and each $A_e$ are traces of powers of nonnegative operators, and the two sectors are the even and odd parts of one involution. The trace of a square is at most the square of the trace, so the doubled sector weight is at most the square of the undoubled weight. Line 47 assumes symmetry under exchange of the two large sides. Lemma A, lines 48–50, gives $A_1>0$ from the $SU(2)$ heat kernel. Theorem 1, lines 70–75, turns $b_e\le a_e^2$ into
 $$e^{-\kappa}\le\frac{1+\rho^2}{(1+\rho)^2},\qquad \rho\le\frac y2(1+y^2),\qquad \kappa^{(0)}\le\kappa,$$
 and then quotes the two-function iteration. Line 128 says that $SU(N)$ for $N\ge 3$ was not examined, and that exchanging the two large directions sends $e$ to $-e$.
 
@@ -41,13 +42,15 @@ and then quotes the two-function iteration. Line 128 says that $SU(N)$ for $N\ge
 $$F(2m,4m)=4F(m,2m)-2\,\kappa(m)-p_2(2m,2m).$$
 `step` (lines 162–178) subtracts two such identities. Its proof uses the contraction and the symmetry of the vacuum function, and only nonnegativity for the second function: `h1.nonneg2` at line 171 and `kappa_nonneg` at line 170. The statement still requires `TwoDir` for the second function. `area_law_at` (lines 269–274) is a statement about two functions. It is not a statement about $N$ sectors. `iterate` (lines 126–152) and `kappa_le_of_iter` (lines 180–188) bound later vacuum costs by $\frac5{12}q^{2^j}$ once $\kappa\le\frac1{19}$ and $q\ge\frac{12}5\kappa$.
 
-YM-R112, line 7, is headed $SU(2)$. Lemma 1 (lines 53–60) and Lemma 2 (lines 79–92) estimate $p_1$ of the total $Z$ from permutation symmetry, nonnegative costs, monotonicity in the doubled side, and the sharp one-doubling estimate. No sector and no order of the center enter the proofs. Theorem 3 (lines 98–100) assumes the seed $\kappa(t)\le\frac1{80}$ and, once the rectangle cost is at most $\frac1{19}$, invokes all four conclusions of YM-R107b with $c\ge c(\frac1{19})>3.57$. YM-R107, line 224, says $SU(N)$ was not examined there either.
+YM-R112, line 7, is headed $SU(2)$. Lemma 1 (lines 53–60) and Lemma 2 (lines 79–92) estimate $p_1$ of the total $Z$ from permutation symmetry, nonnegative costs, monotonicity in the doubled side, and the sharp one-doubling estimate. No sector and no order of the center enter the proofs. Theorem 3 (lines 98–100) assumes the seed $\kappa(t)\le\frac1{80}$ and, once the rectangle cost is at most $\frac1{19}$, invokes all four conclusions of YM-R107b with $c\ge c(\frac1{19})>3.57$. YM-R107, line 225, says $SU(N)$ was not examined there either.
 
 The $N=2$ floor is sharper than $\log(1/y)$ by about $\log 2$ when $y$ is small. Item 2 does not inherit $3.57$, and it does not inherit $\frac1{80}$.
 
 ## 2. The rectangle
 
-**Proof of item 1.** Fourier inversion on $\mathbb Z/N\mathbb Z$ gives $a_e=\frac1N\sum_k\omega^{-ke}Z^{(k)}$. Charge conjugation has already made $Z^{(k)}$ real, and the hypothesis makes it nonnegative, so
+**Proof of item 1.** Fourier inversion on $\mathbb Z/N\mathbb Z$ gives $a_e=\frac1N\sum_k\omega^{-ke}Z^{(k)}$. Charge conjugation has already made $Z^{(k)}$ real, and the hypothesis makes it nonnegative, so the imaginary part drops and
+$$a_e=\frac1N\sum_k\cos\frac{2\pi ke}{N}\,Z^{(k)}.$$
+Since the cosine is at most $1$,
 $$a_e\le\frac1N\sum_k Z^{(k)}=a_0.$$
 Thus $Z_a=\sum_e a_e\le N a_0$. The hypothesis $Z_a>0$ forces $a_0>0$. Set $\rho_e=a_e/a_0\le 1$ and $S=\sum_{e\ne 0}\rho_e$, so $Z_a=a_0(1+S)$.
 
@@ -81,7 +84,7 @@ The threshold $\frac1{19}$ is the gate used by the dyadic step. The vacuum compa
 
 **Proof of item 2.** Write $U(x,y)=F_0(x,y)-F_e(x,y)$ when $A_e(x,y)>0$, and write $\kappa_e$ and $p_2^{(e)}$ for the costs of $F_e$.
 
-If $A_e(n,2n)=0$, traces in both directions propagate the zero. A trace in the second direction at first side $n$ gives $A_e(n,4n)=0$. A trace in the first direction at second side $4n$ then gives $A_e(2n,4n)=0$. The same two steps apply at every later rectangle of the iteration, so $A_e(B_m)=0$ and $\rho_e(B_m)=0$. The rest of the proof treats $A_e>0$ on the rectangles it uses, so the logarithms exist.
+If $A_e(n,2n)=0$, and each of the two directions is the trace of powers of a nonnegative operator, the zero propagates. A sum of nonnegative eigenvalues vanishes only when every eigenvalue does, so the longer power in that direction vanishes as well. The second direction at first side $n$ gives $A_e(n,4n)=0$. The first direction at second side $4n$ then gives $A_e(2n,4n)=0$. The same two steps apply at every later rectangle of the iteration, so $A_e(B_m)=0$ and $\rho_e(B_m)=0$. Without nonnegative eigenvalues the step is false. The matrix with rows $(1,1)$ and $(-1,1)$ has $\operatorname{Tr}(M^2)=0$ and $\operatorname{Tr}(M^4)=-8$. The rest of the proof treats $A_e>0$ on the rectangles it uses, so the logarithms exist.
 
 The identity `box_step` is algebraic. Subtracting the charged copy from the vacuum copy,
 $$U(2m,4m)=4U(m,2m)-2\kappa_0(m)-p_2^{(0)}(2m,2m)+2\kappa_e(m)+p_2^{(e)}(2m,2m).$$
@@ -156,6 +159,8 @@ The counter-model prints $Z(2,4)=259$, $Z(4,4)=65539$, $20\,Z(2,4)^2=1341620$, $
 
 The $\mathbb Z_3$ block prints, for each of the twelve tori, the enumeration, the transfer trace, the twisted transfer trace, the Fourier triple, and the power $(27,9,9)^{\mathrm{area}}$. They agree. The doubling lines record `row_square=false` and `fourier_square=true`.
 
+The program `ledger/evidence/YM-R117/zero_propagate.rs` was compiled with `rustc -O` into the gitignored build directory and run with `nice -n 19`, in one thread. The transcript `ledger/evidence/YM-R117/zero_propagate.txt` ends with `ALL CHECKS PASSED`. It prints $\operatorname{Tr}(M^2)=0$, $\operatorname{Tr}(M^4)=-8$, and $259^2=67081>65539$.
+
 ## Not done, not checked
 
 - The seed is not proved, and the mass gap is not proved. Wilson $SU(N)$ is not shown to have nonnegative sector traces, positive twists, or `TwoDir` for the vacuum sector. The contraction by $\frac{29}{50}$ remains an input, as it is in YM-R107.
@@ -183,3 +188,15 @@ The doubling in the families is the short side of $(n,2n)$, from area $2n^2$ to 
 The program uses checked multiplication. An earlier draft overflowed the unreduced vacuum product at $n=3$; the committed comparison cancels the gcd. The logarithm bounds are not claimed as output of the program.
 
 No step in Sections 2 through 5 is true for $SU(2)$ and false for $U(1)$. The note does not propose an infrared mechanism. The algebra applies to any $N$ nonnegative sectors with nonnegative twists.
+
+## Corrections after self-review
+
+2026-12-10. The task stays DONE. This section does not mark it again. No existing note of another author was edited. Lean was not rebuilt. The Wilson seed stays a hypothesis where Lemma 2 of YM-R112 is cited. This is not a mass gap.
+
+The Fourier bound $a_e\le a_0$ was written as a comparison of complex summands. Charge conjugation makes $Z^{(k)}$ real, and $Z^{(k)}\ge 0$ makes the cosine comparison legitimate: $a_e$ is the average of $\cos(2\pi ke/N)\,Z^{(k)}$, and the cosine is at most $1$. Section 2 now says that. The conclusion $a_e\le a_0$ is unchanged.
+
+The Result said that $20\,Z(2,4)^2<21\,Z(4,4)$ gives $0<\kappa$. That inequality gives only the upper bound $\kappa<\log(21/20)$. The sign $\kappa>0$ is $259^2=67081>65539$. The Result now prints both comparisons. Section 4 already had the second one.
+
+The zero sentence said that a trace propagates a vanishing value. Nonnegative eigenvalues are required: a sum of their even powers vanishes only when every eigenvalue does. The matrix with rows $(1,1)$ and $(-1,1)$ has $\operatorname{Tr}(M^2)=0$ and $\operatorname{Tr}(M^4)=-8$. The integer check is `ledger/evidence/YM-R117/zero_propagate.rs`. Its transcript ends with `ALL CHECKS PASSED`. The same transcript checks $259^2>65539$.
+
+Two locators were off by one line. Symmetry of the two large sides is YM-R107b, line 47, not line 46. The sentence that $SU(N)$ was not examined is YM-R107, line 225, not line 224. Line 128 of YM-R107b, the rectangle arithmetic, the loss product $20880<27360$, the floor $933/475$, and the counter-model integers $259$, $65539$, $256$, and $-255$ were rechecked against the opened lines and against `zn_tube.txt` and were left. The thresholds $\frac1{80}$, $\frac1{45}$, $\frac1{19}$, and $\frac1{7480}$ were not combined. The factor $40$ was not inserted into the $\frac1{19}$ arithmetic. The constant $3.57$ is still not the floor of item 2.
