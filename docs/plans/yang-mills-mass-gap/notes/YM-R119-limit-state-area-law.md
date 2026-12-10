@@ -19,7 +19,10 @@ This is the argument of the volume comparison of the October source for the two-
 4. **Area law in the limit state (Theorem 4).** Under the seed at $t$, for every rectangular loop with sides $R,T\ge1$ in **any** coordinate plane,
 $$\omega\big(W(R\times T)\big)\ \le\ \exp\Big(-\frac{RT}{28\,t^2}\Big).$$
 **If the seed holds at $t$, the theory at that coupling has a thermodynamic limit along the dyadic tori, the limit is one state invariant under the lattice symmetries, and it confines in the sense of Wilson's criterion with string tension at least $1/(28t^2)$.** Along a scaling trajectory on which the seed holds at one physical length $\ell_s$ this is a tension of at least $1/(28\ell_s^2)$ in physical units at every lattice spacing. (No such trajectory is known to exist.)
-5. **Not claimed.** Uniqueness of the Gibbs state of the infinite lattice (other boundary conditions are not treated); convergence along boxes that are not dyadic or whose aspect ratio grows exponentially; a mass gap of $\omega$ (the program's chain from the seed is a separate statement and is not used here); anything about the continuum limit.
+5. **Exponential clustering (Theorem 5; added on December 10 after the first review had started, so the first review does not cover it).** Under the seed at $t$, if the supports of two local observables $f,g$ are separated by $d\ge1$ lattice steps in a coordinate direction, then
+$$\big|\omega(fg)-\omega(f)\,\omega(g)\big|\ \le\ \|f\|\,\|g\|\,\theta^{d/t}.$$
+So in the same state $\omega$ the truncated correlations of all local observables decay at a rate of at least $\log(1/\theta)/t\ge(\log2)/t$ per lattice unit in the coordinate directions, and Wilson loops obey the area law of item 4.
+6. **Not claimed.** Uniqueness of the Gibbs state of the infinite lattice (other boundary conditions are not treated); convergence along boxes that are not dyadic or whose aspect ratio grows exponentially; the reconstruction of a Hilbert space and a Hamiltonian from $\omega$ and a statement about its spectrum (item 5 is the decay of correlations, which is what the gap of the transfer operators gives directly); anything about the continuum limit.
 
 ## Labels
 
@@ -29,9 +32,10 @@ $$\omega\big(W(R\times T)\big)\ \le\ \exp\Big(-\frac{RT}{28\,t^2}\Big).$$
 | Lemma 2 | paper proof from $(\star)$ and the one-side growth of YM-R112 (both kernel-checked there as abstract statements: `YMR112W.seed_all_widths`, `YMR112W.grow3`, `YMR112W.grow4`) and the monotonicity (M) |
 | Theorem 3 | paper proof from Lemmas 1 and 2 |
 | Theorem 4 | paper proof from Theorem 3 and Theorem 3 (c) of YM-R118, which is itself unreviewed |
+| Theorem 5 | paper proof from Lemma 1, its proof, and the cube recurrence; added after the first review had started |
 | All of the above for the Wilson theory | **conjectured** by the rule of the program, until a review by another model family, and until YM-R118 is reviewed |
 | The exact test of Lemma 1 on the three-dimensional $\mathbb Z_2$ gauge theory | **reproduced** by `ledger/evidence/YM-R119/volume_compare_z2.rs` (636 checks, no failure); another gauge model, not the Wilson theory |
-| That $\omega$ satisfies the equations of a Gibbs state; clustering in $\omega$ | standard or source-claims; not proved or checked here and not used |
+| That $\omega$ satisfies the equations of a Gibbs state | standard; not proved or checked here and not used |
 | The seed; a mass gap; uniqueness of the Gibbs state; the continuum | not addressed here (open) |
 
 ## 1. The volume comparison
@@ -94,7 +98,23 @@ By (b) and the compactness of the space of configurations, $\omega$ is given by 
 
 **Remarks.** (1) The comparison of volumes by itself, applied to YM-R112, gives less: on tori with transverse sides $\Lambda$ the coefficient of YM-R112 is of the order of $1/\log\Lambda$, and the comparison with $\omega$ costs an error of the order of $\theta^{\Lambda/(4t)}$ times a power of the sides, which must be below $e^{-\sigma RT}$; so $\Lambda$ must grow like $RT$ and one obtains $\omega(W(R\times T))\le\exp(-c\,RT/\log(RT))$ only. The linear growth lemma of YM-R118 is what removes the logarithm. (2) The convergence in Theorem 3 does not need the wide tori and does not use the vortex; it is a statement about the periodic states under the seed. (3) Theorem 3 is uniqueness of the limit within one class of boundary conditions (periodic, dyadic, aspect ratio growing less than exponentially). It is not the uniqueness question of the program, which concerns the continuum hierarchy across volumes, and it is not uniqueness of the Gibbs state.
 
-## 5. Evidence
+## 5. Exponential clustering
+
+**Theorem 5.** Assume the seed at $t$. Let $f,g$ be local observables, $i$ a coordinate direction, and suppose that the support of $f$ lies between two slices of the direction $i$ at distance $s_1$, the support of $g$ between two slices at distance $s_2$, and that $d\ge1$ steps of the direction $i$ lie between the last slice of $f$ and the first slice of $g$. Then $|\omega(fg)-\omega(f)\omega(g)|\le\|f\|\,\|g\|\,\theta^{d/t}$.
+
+*Proof.* On the cube $C(\ell)$, $\ell$ a dyadic multiple of $t$ with $\ell\ge2(s_1+d+s_2)$ and $\ell\ge4t$, take the direction $i$ as time and use the notation of Section 1 with the slice $(\ell,\ell,\ell)$, $h=\ell/2$. The cost is $p=p_i(h,\ell,\ell,\ell)=\kappa(h)\le\theta^{h/t}/40$ by the cube case of $(\star)$.
+
+The product $fg$ is a local observable supported between two slices at distance $S=s_1+d+s_2$, and its insertion operator is $\mathsf K_{fg}=\mathsf K_f\,\mathsf T^d\,\mathsf K_g$: between the two supports the weights are those of $d$ free steps, and the weights of the slices where the factors meet are split as in $\mathsf T=\mathsf M\mathsf K\mathsf M$. Let $\mathsf P_0$ be the projection on $\psi_0$. Since $\mathsf T^d=\lambda_0^d\mathsf P_0+\mathsf T^d(1-\mathsf P_0)$ and $\|\mathsf T^d(1-\mathsf P_0)\|=\lambda_1^d$,
+$$\overline{fg}=\frac{\langle\psi_0,\mathsf K_f\mathsf T^d\mathsf K_g\psi_0\rangle}{\lambda_0^{S}}=\bar f\,\bar g+\frac{\langle\mathsf K_f^*\psi_0,\mathsf T^d(1-\mathsf P_0)\mathsf K_g\psi_0\rangle}{\lambda_0^{S}},\qquad\big|\overline{fg}-\bar f\bar g\big|\le\|f\|\,\|g\|\Big(\frac{\lambda_1}{\lambda_0}\Big)^d,$$
+by the bounds $\|\mathsf K_f\|\le\|f\|\lambda_0^{s_1}$ and $\|\mathsf K_g\|\le\|g\|\lambda_0^{s_2}$ of Section 1. From the proof of Lemma 1, $(\lambda_1/\lambda_0)^h\le\epsilon(h)\le p/(1-p)\le\theta^{h/t}$, because $40(1-p)\ge1$; so $\lambda_1/\lambda_0\le\theta^{1/t}$.
+
+By Lemma 1 for the three observables $fg$, $f$, $g$ (each of extent at most $h$), with $\eta=2p/(1-p)$: $|\langle fg\rangle-\overline{fg}|\le\eta\|f\|\|g\|$, $|\langle f\rangle-\bar f|\le\eta\|f\|$, $|\langle g\rangle-\bar g|\le\eta\|g\|$, all expectations on $C(\ell)$. Hence
+$$\big|\langle fg\rangle_{C(\ell)}-\langle f\rangle_{C(\ell)}\langle g\rangle_{C(\ell)}\big|\le\|f\|\,\|g\|\,\big(\theta^{d/t}+3\eta\big),$$
+and $\eta\le\theta^{\ell/(2t)}/19\to0$. Let $\ell\to\infty$ along the dyadic cubes and use Theorem 3 (a). $\square$
+
+The rate $\log(1/\theta)/t$ is the uniform bound for the gap of the periodic transfer operators that the recurrence of the program gives; Theorem 5 only transports it to the limit state. Together with Theorem 4: under the seed, the state $\omega$ has exponential decay of all truncated two-point functions of local observables in the coordinate directions and an area law for Wilson loops. Along a scaling trajectory on which the seed holds at one physical length $\ell_s$, both constants are uniform in the lattice spacing in physical units: a decay rate of at least $(\log2)/\ell_s$ and a tension of at least $1/(28\ell_s^2)$.
+
+## 6. Evidence
 
 - `ledger/evidence/YM-R119/volume_compare_z2.rs`, `volume_compare_z2.txt`: `rustc -O volume_compare_z2.rs && ./volume_compare_z2` (half a minute). Three-dimensional $\mathbb Z_2$ gauge theory on $L_1\times L_2\times\ell$, slices $2\times2$, $2\times3$, $2\times4$, $\beta=0.20,\ldots,0.80$, by exact diagonalization of the transfer operator of the third direction with eigenvectors. Observables of sup norm one: a plaquette of a slice, the product of two adjacent plaquettes of a slice (thickness $s=0$), and a plaquette with two links in the third direction ($s=1$). For $h=1,\ldots,32$ in the 53 cases with $p(h)\le\frac14$: the three inequalities of Lemma 1 (with the constant $\frac{4p}{1-p}$ in the last). 636 checks, no failure. The observed differences are far below the bound (for example $9\cdot10^{-5}$ against $0.27$ on the slice $2\times4$ at $\beta=0.35$, $h=2$), as expected: the bound uses only the total weight of the excited states.
 - The proofs of Lemmas 2 and 3 and of Theorems 3 and 4 are arithmetic on the statements cited; no program accompanies them.
@@ -104,7 +124,8 @@ By (b) and the compactness of the space of configurations, $\omega$ is given by 
 - No review by another model family. YM-R118, on which Theorem 4 rests, is under review.
 - Nothing is kernel-checked in this note. Lemma 1 is an operator statement; Lemma 2 and the sums are short.
 - That the kernel of the transfer operator is pointwise positive, and the representation $Z\langle f\rangle=\operatorname{Tr}(\mathsf T^{\ell-s}\mathsf K_f)$ with the bound on $\mathsf K_f$, are written from the definition of the transfer operator in YM-R107; I did not rederive them link by link, and I did not open the October source again (the comparison with its Theorem 8.4 is through the digest YM-R04).
-- The Gibbs property of $\omega$, clustering in $\omega$, and the relation of $\omega$ to the gap of the program's chain.
+- The Gibbs property of $\omega$; clustering in directions that are not coordinate directions; the reconstruction of a transfer operator for $\omega$ and its spectrum; the relation of Theorem 5 to the formal statements of the program's chain (`conditional_gap_short` and its relatives), which I did not open for this note.
+- Theorem 5 was added after the first review (YM-R119r) had started and is not covered by it.
 - Boxes that are not dyadic; boundary conditions other than periodic.
 
 ## Questions for the reviewers
