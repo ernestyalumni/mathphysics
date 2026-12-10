@@ -1,0 +1,31 @@
+min omega at l=2: computed 1.316957896925  arcosh(2) 1.316957896925
+n l kappa_G difference_from_enclosure_lower
+ 4 1 0.0252540611713247 2.012e-16
+ 6 2 0.0194216089559581 4.829e-15
+ 8 3 0.0204587447703609 8.438e-15
+ 9 3 0.0079943724920735 2.755e-15
+ 9 4 0.0492647263145921 5.711e-15
+10 4 0.0237911833539897 9.923e-16
+ 2 2 4.1992884979947060 4.441e-15
+coarse box (6,12,2,2): k=0.0194216089559581  1/19-k=0.0332099699914103
+unprojected weak-coupling cost on that box, log(2)+k = 0.7125687895159034
+difference unprojected minus sector = 0.6931471805599453 (log 2)
+shape (3l, 6l, l, l)
+l=1 n=3 k=0.136609586183 below_1/19=no
+l=2 n=6 k=0.019421608956 below_1/19=yes
+l=3 n=9 k=0.007994372492 below_1/19=yes
+l=4 n=12 k=0.005593887595 below_1/19=yes
+l=5 n=15 k=0.004693013284 below_1/19=yes
+l=6 n=18 k=0.004251687736 below_1/19=yes
+identity sample 0 abs error 0.000e0
+identity sample 1 abs error 3.053e-16
+identity sample 2 abs error 0.000e0
+identity sample 3 abs error 0.000e0
+identity sample 4 abs error 0.000e0
+identity sample 5 abs error 0.000e0
+q sufficient_majorant sharp_at_worst_corner
+0.01 0.029950997560 0.019900661706 grid_max 0.019900661706 points 441
+0.10 0.295980875266 0.190620359609 grid_max 0.190620359609 points 441
+0.50 1.504077396776 0.810930216216 grid_max 0.810930216216 points 441
+0.90 3.586292865339 2.302585092994 grid_max 2.302585092994 points 441
+ALL CHECKS PASSED
