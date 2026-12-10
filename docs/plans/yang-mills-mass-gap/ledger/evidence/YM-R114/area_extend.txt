@@ -1,0 +1,19 @@
+exp(1/19) upper 711028865901867089/674574046223755391 = 1.054041242592
+y upper 36454819678111698/674574046223755391 = 0.054041242592, at most 541/10000: true
+exp(3.6) upper 700216007066087769/19132507830225214 = 36.59823444
+y_hi(1+y_hi^2) exp(3.6) upper 1105728980608550239/556829264103004650 = 1.98575946, below 2: true
+alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true
+certificate: alpha(1/19) > 333/100
+alpha(1/19) float 3.341868
+c(1/19) float 3.572449
+two-mode symmetry true nonnegative true sharp-contraction true worst-neg-cost 0.000e0
+two-mode n=2 kappa=0.035964 kappa0=0.000000 U(n,2n)=4.000000 v0(kappa)=3.998995
+two-mode pure bound on x in [n,4n], y in [2n,4n]: worst gap 0.182327 at (2,4)
+gas symmetry true nonnegative true sharp-contraction true worst-neg-cost 0.000e0
+gas n=2 kappa=0.019950 kappa0=0.019950 U(n,2n)=16.000000 v0(kappa)=4.597262
+gas pure bound on x in [n,4n], y in [2n,4n]: worst gap 11.502951 at (2,4)
+multiplicity n=2 logN=200.000 gamma=30.0000 U(n,2n)=4.0000 U(n,n)=-76.0000 kappa0=0.000e0 kappa=0.035964 nonnegative true contraction true
+multiplicity rho(n,n)=1.014800e33 v0=3.998995 alpha=3.817673
+multiplicity in the class except rho(n,n)<1: true, and U(n,n) is below the subtracted form: true
+multiplicity pure bound worst gap 0.182327 at (2,4)
+ALL CHECKS PASSED
