@@ -1,0 +1,6 @@
+max relative error of the identity = 5.442e-15
+ok: identity on four spectra and sides 1..=6
+ok: dyadic weights reduce to 2^{a+b}
+3^10 = 59049, 50 * 2^10 = 51200
+ok: 3^10 > 50 * 2^10
+ALL CHECKS PASSED
