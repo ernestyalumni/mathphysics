@@ -43,6 +43,18 @@ Quotations are at most twenty-five words. A reference whose equation was not on 
 - Supports E5: the opened construction is Schwinger functions in the trivial sector, at a fixed infrared cutoff, in axial gauge.
 - Not on the returned text: sections I–II.A past the abstract, and pages 326–328.
 
+## Tanizaki and Ünsal, arXiv:2201.06166v2
+
+- Opened: `https://arxiv.org/abs/2201.06166` (abstract, through the search return) and `https://arxiv.org/html/2201.06166v2` (HTML, read at the equations named below).
+- Abstract, quotation: "We conjecture that the weak-coupling vacuum structure on small $T^2\times\mathbb{R}^2$ is adiabatically connected."
+- The sentence continues, on that abstract, to the strong-coupling regime on $\mathbb{R}^4$ without any phase transitions. Supports: the adiabatic-continuity statement is a conjecture in the source.
+- HTML, the vortex paragraph: "its classical action is given by $\operatorname{Re}(S_{\mathrm{YM}})=8\pi^2/(Ng^2)$." Place: the paragraph that also states $Q_{\mathrm{top}}=\pm 1/N$. Supports: the semiclassical vortex action in their normalization. Analytic solutions are said there not to exist; the numerical citations were not opened.
+- HTML, equation (1): $E_k(\theta)\sim-\Lambda^2(\Lambda L)^{5/3}\cos((\theta-2\pi k)/N)$, for $L\ll\Lambda^{-1}$.
+- HTML, equation (42): $T_{\mathcal{R}}\sim\Lambda^2(\Lambda L_s)^{5/3}\sin^2(\pi|\mathcal{R}|/N)$ at $\theta=0$.
+- HTML, quotation: "the spacing in the perturbative spectrum is controlled by $2\pi/(NL)$."
+- All of these are semiclassical or perturbative. They support the comparison section of the note and no theorem of the Wilson theory.
+- Equation (5) of the same HTML is the continuum action normalized by $1/g^2$. It was read and was not converted to the Wilson coupling $\beta$.
+
 ## Leads, not verified
 
 - The 1992 announcement linked from YM-R110. Not opened. Supports nothing.

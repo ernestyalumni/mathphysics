@@ -72,6 +72,8 @@ The estimates that would prove the budget are listed below as E1–E5. None of t
 | E1–E5, as a list of what a proof of the budget would need | stated in this note. Not proved |
 | Dimock's Corollary 1 is an extensive bound and does not give $2d_B-d_D$ | read from arXiv:1304.0705v1, (225), opened in this session |
 | The Bałaban and Magnen–Rivasseau–Sénéor sentences in the estimate list | source-claims, from the pages named in the evidence file. Equation numbers that were not on those pages are not claimed |
+| Equations (1), (30), and (42) of arXiv:2201.06166v2, and the perturbative spacing $2\pi/(NL)$ | source-claims, semiclassical or perturbative in that paper. Not theorems of the Wilson theory |
+| The adiabatic-continuity sentence in that abstract | a conjecture there. Not a theorem |
 | The lemma as a theorem of this note | not claimed. No proof is given |
 | A continuum mass gap on $\mathbb{R}^{4}$, a positive physical string tension, or a limit of the measures on $\mathbb{R}^{2}\times T^{2}$ | not claimed |
 | The four-dimensional seed | open. Not claimed |
@@ -118,6 +120,28 @@ The same HTML identifies $Z_{M,N}(0)$ as the theory with $\lambda_0=0$ and no co
 
 If E1–E5 held, the lattice conclusions in the Result would apply at every fine mesh, and the physical gap of order $1/s$ would follow. The explicit string-tension bound would still tend to zero after division by $a^2$. Twisted continuum limits and Wilson-loop limits would still be missing. No page opened here supplies those limits.
 
+## One semiclassical comparison
+
+The comparison in this section is with arXiv:2201.06166v2, opened as HTML. Every formula below is semiclassical or perturbative in that paper. None of them is a theorem of this program, and none is kernel-checked. The actions are not identified: equation (5) of that paper is a continuum Yang–Mills action normalized by $1/g^2$, while YM-R107 uses the Wilson action with $a_0=\frac12\operatorname{tr} U$ and coupling $\beta$. No conversion between $g^2$ and $\beta$ is made.
+
+The opened abstract conjectures that the weak-coupling vacuum on small $T^2\times\mathbb{R}^2$ is adiabatically connected to the strong-coupling regime on $\mathbb{R}^4$, with no phase transition. YM-R107, Section 10, item 1, recorded that expectation as unverified. The conjecture is now located. It remains a conjecture there.
+
+**Gap.** The opened HTML says that the spacing of the perturbative spectrum is controlled by $2\pi/(NL)$, and that the gluons are gapped by the 't Hooft flux. For a square torus of side $L$ this is of order $1/L$. YM-R107's Theorem 9, under $\kappa^{(e)}\le 1/19$, gives a transfer gap at least $\log(95/12)/n$ per lattice step in a large direction. On the boxes of the budget, with $na=3s$, that is at least $\log(95/12)/(3s)$, of order $1/s$. The two statements name the same scale, the inverse size of the small torus. They are not the same constant and not the same operator: one is a perturbative mode spacing, the other is a lower bound on a transfer gap, and the lower bound needs the seed. The budget would carry the lower bound to every fine mesh. It would not produce the constant $2\pi/(NL)$.
+
+**String tension and flux splitting.** Equation (1) of the opened paper, at $\theta$ generic, gives branch energies
+$$
+E_k(\theta)\ \sim\ -\Lambda^2(\Lambda L)^{5/3}\cos\Bigl(\frac{\theta-2\pi k}{N}\Bigr),
+$$
+with $L\ll\Lambda^{-1}$. Equation (42), at $\theta=0$, gives the string tension of a representation $\mathcal{R}$ as
+$$
+T_{\mathcal{R}}\ \sim\ \Lambda^2(\Lambda L_s)^{5/3}\sin^2\frac{\pi|\mathcal{R}|}{N}.
+$$
+For $SU(2)$ and the fundamental representation the sine is $1$, so the tension is of order $\Lambda^2(\Lambda L)^{5/3}$. The classical action of the center vortex is stated as $8\pi^2/(Ng^2)$, equation (30) and the sentence at the vortex, and the paper says that analytic solutions are not known and that the configuration is numerically established in works it cites. Those numerical works were not opened. YM-R107's Theorem 7 (b) gives a lattice lower bound whose physical form, recorded above, is $\exp(-2\beta\ell^2)$ over a polynomial in $\beta\ell^2$ and in $s$. That bound tends to $0$ as $\ell\to\infty$. It is weaker than the semiclassical power of $\Lambda L$, and the note of YM-R107 already says that the floor is not of the expected order. The opened power is the expected order in that paper's semiclassics. It is not a lower bound proved for the Wilson theory, and the budget does not promote it to one.
+
+**Aspect ratio.** The opened paper takes one small length $L$ for the square torus and a large plane. It does not discuss the ratio $3$ of the seed box $(3\ell,6\ell,\ell,\ell)$, nor the doubling cost $k$. No numerical match of aspect ratios is claimed.
+
+The fractional charge $1/N$ and the action $8\pi^2/(Ng^2)$ use the center of $SU(N)$. They are the distinction from $U(1)$ in this semiclassical picture. YM-R107's proved floor $\exp(-2\beta\ell_3\ell_4)$ does not use that distinction: it uses $a_0\le 1$ on the vortex stack. The abelian filter says that the floor alone cannot be the mechanism, which agrees with its being the wrong order.
+
 ## Evidence
 
 The formulas of the budget are taken from `notes/YM-R110-twisted-uv-reading.md`, lines 37–51, read on 2026-12-10. The factor, the gap, and the string-tension bound are taken from `notes/YM-R107-twisted-tube-seed.md`, lines 16, 33–42, 65–70, 84–105, 133–161, and 182, read the same day. The enclosure is `ledger/evidence/YM-R107/kappa_gauss_interval.report.txt`, line 4. External pages, with the quotation and the access, are in `ledger/evidence/YM-R115/sources.md`.
@@ -126,7 +150,7 @@ The program `ledger/evidence/YM-R115/kappa_budget_check.rs` recomputes $\kappa_G
 
 ## Not done, not checked
 
-- The physics literature on twisted compactification. No page on that literature was opened for this task.
+- The rest of the physics literature named in the task: 't Hooft (1979, 1981), Lüscher, van Baal, González-Arroyo, and the later center-vortex papers other than arXiv:2201.06166v2. Not opened.
 - The one-page list of what a proof of the four-dimensional seed would have to contain.
 - Equation numbers named by YM-R110 that were not on the pages returned: (0.1) and (0.2) of Communications in Mathematical Physics 109 (1987); (2.23) and Corollary 3 of volume 119 (1988); (0.1) of volume 122 (1989); sections I–II.A of volume 155 (1993) past the abstract. Direct fetches of the Project Euclid files were blocked or empty. The 1992 announcement was not opened.
 - The factor $8$ inside Theorem 7 (b) was read from the displayed inequality and was not recomputed from the constants $0.85$ and $0.15$.
@@ -151,3 +175,4 @@ The program `ledger/evidence/YM-R115/kappa_budget_check.rs` recomputes $\kappa_G
 - No new infrared mechanism is proposed. The abelian distinction used above is the one in line 16 of YM-R107. It is applied to E2 in the estimate list. The seed page, where the filter has to be applied item by item, is not written.
 - The extensive character of Dimock's Corollary 1 was checked against a doubling: the volume of $D$ is twice the volume of $B$, so separate applications of (225) leave an error of order the volume. No cancellation is present in the opened statement.
 - A counter-reading that would call Bałaban's Theorem 1 a proof of the budget was rejected: the opened page states a form for one sequence of effective densities, under a small-coupling hypothesis that it attributes to an inequality that was not opened.
+- The semiclassical formulas were not promoted to theorems. For $SU(2)$ and the fundamental representation, $\sin(\pi/2)=1$ was checked before writing "the sine is $1$." The continuum action (5) was not converted into the Wilson $\beta$.
