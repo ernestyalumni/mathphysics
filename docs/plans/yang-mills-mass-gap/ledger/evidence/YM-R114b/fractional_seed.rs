@@ -50,6 +50,14 @@ fn main() {
     // 94/10 < 18315/800, since 94*800 < 18315*10.
     check(94 * 800 < 18_315 * 10, "U below the oriented bound", &mut failed);
 
+    // 18/5 - 9616/36100 = 601720/180500, and that fraction exceeds 333/100.
+    check(
+        601_720u128 * 100 - 333 * 180_500 == 65_500,
+        "alpha certificate gap",
+        &mut failed,
+    );
+    check(4 * 333 * 50 == 333 * 200, "4*(333/200)=333/50", &mut failed);
+
     if failed == 0 {
         println!("ALL CHECKS PASSED");
     } else {

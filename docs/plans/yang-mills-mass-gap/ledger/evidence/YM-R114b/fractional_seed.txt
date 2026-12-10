@@ -9,4 +9,6 @@ ok 2r < eta
 ok oriented numerical bound > 9
 ok e^7 > 1024
 ok U below the oriented bound
+ok alpha certificate gap
+ok 4*(333/200)=333/50
 ALL CHECKS PASSED
