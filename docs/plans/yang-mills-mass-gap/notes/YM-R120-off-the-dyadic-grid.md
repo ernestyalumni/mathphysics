@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R120.md](../
 
 ## Result
 
-Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\).
+Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\). Item 8 is a counter-model, outside the cost hypothesis of item 6, to the flux coefficient with that hypothesis removed.
 
 1. **Monotonicity fails under a small seed.** Let the class be the permutation-invariant ordinary traces on the positive integer 4-tuples. In that class \(p_1\) is neither nondecreasing nor nonincreasing in a transverse side, even after imposing \(\kappa(t)<1/80\). The gas at \(u=1/1280\) and \(t=1\) is strictly increasing and has \(\kappa(1)<1/80\). The trace \(Z=1+2^{-V}\) is strictly decreasing in a transverse side and satisfies \(0<\kappa(t)<1/128<1/80\) for every integer \(t\ge 1\). These models are not the Wilson theory.
 
@@ -20,7 +20,7 @@ p_1(n,2n,L,M)\le\max\left\{1,\frac{L}{n}-1\right\}\max\left\{1,\frac{M}{n}-1\rig
 $$
 The one-side form of Lemma 1 and the statement of Lemma 2 are used as written in that note and are not re-derived. The factor \(1/2\) is the repaired bound in Section 5 of YM-R114b. For \(k\ge 1\) the extra term is larger than the dyadic cost by a factor that grows with \(2^k\) and with \(M/t\). The bound does not put the off-grid cost under \(1/19\).
 
-The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for boxes whose four sides are at least \(2t\) is not decided. Item 4 shows that a seed at one scale does not restore the factor on every smaller box. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
+The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for boxes whose four sides are at least \(2t\) is not decided. Item 4 shows that a seed at one scale does not restore the factor on every smaller box. Section 8 records fourteen boxes, all of whose sides are at least \(2t\), on which the factor holds for two ordinary traces. Those boxes are not counterexamples. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
 
 4. **A seed at one scale does not restore the factor on every box.** The partition function \(Z=2^V+\sum_{i=1}^4 3^{V/x_i}\) is a permutation-invariant ordinary trace. It satisfies \(\kappa(2)<1/80\), and
 $$
@@ -45,6 +45,8 @@ The non-strict form of the first comparison is display (C) in Section 6 of the r
 
 7. **The written Wilson bound stays on the square.** Theorem 2 of YM-R107b, as written, bounds a rectangular Wilson loop on the lattice \(L\times L\times\ell_3\times\ell_4\), with \(L=2^{m+1}n\), \(1\le T\le L\), and \(1\le R\le L/2\). Step 1 uses the exponent \(T/L\). Step 2 uses that same length both as the spatial circle and as the time extent. The flux it inserts is \(\rho(B_m)\) on the rectangle \(B_m=(2^mn,2^{m+1}n)\), whose aspect ratio is \(2\). The same text does not give a torus \(L_1\times L_2\). Theorem 3 (c) of YM-R118 is that square bound, applied with \(n=n_k\) and \(m=0\). The missing step is a rewrite of those two steps with two lengths. Item 6 does not supply it.
 
+8. **The flux coefficient needs a small vacuum cost.** The symmetric ordinary traces \(A_0=2^{x_1}+2^{x_2}\) and \(A_1=1\) satisfy \(\rho(8,16)<1/300\) and \(h>\log 2>1/200\). At \(t=1\), the coefficient \(-\log\rho>(\log 100)\,x_1x_2/128\) holds at \((8,16)\) and fails at \((20,40)\). The plane \((20,40)\) dominates \((8,16)\). Item 6 is not claimed for this pair. The pair is not a Wilson pair. No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not used.
+
 ## Labels
 
 | Statement | Label |
@@ -58,6 +60,10 @@ The non-strict form of the first comparison is display (C) in Section 6 of the r
 | Item 6, planes that dominate \((n_k,2n_k)\) | **conjectured**: a paper argument in Section 6, conditional on the seed. Theorem 2, (C1), inequality (2), display (A), and `area_law_at` are not re-derived. The integers are **reproduced** by `plane_coeff.rs` |
 | Removing the scale \(n_k\); a Wilson loop on \(L_1\times L_2\) | not claimed |
 | Item 7, the square restriction in the written Wilson bound | a reading of Theorem 2 of YM-R107b and of Theorem 3 (c) of YM-R118. It is not a new bound |
+| The fourteen pure-factor comparisons of Section 8, and the repaired and seeded bounds on those boxes | **reproduced** by `positive_traces.rs`. The pure factor is not claimed in general |
+| The period comparison on the two matrices of Section 8 | **reproduced** by `positive_traces.rs`. It is not a Wilson observable and not the constant \(219/8\) |
+| Item 8, the flux coefficient without a small vacuum cost | **conjectured**: a paper proof in Section 8. The integers are **reproduced** by `positive_traces.rs` |
+| The coefficient of item 6 on the sampled planes of Section 8, for the two sector traces | **conjectured** for every dominating plane of \(S_b\), and for every plane of \(S_a\): a paper proof in Section 8. The sampled planes are **reproduced** |
 | Convergence along every integer box; both transverse sides off the grid | not claimed |
 | The seed for the Wilson theory | not claimed |
 
@@ -277,9 +283,55 @@ Theorem 3 (c) of YM-R118 applies this statement with \(n=n_k\) and \(m=0\), on \
 
 The missing step is a rewrite of Step 1 and Step 2 with two lengths. This note does not supply that rewrite.
 
+## 8. Tests on two traces, and the cost witness
+
+The positive statements were checked on models that were not used to choose their constants. No model is a Wilson partition function. No step distinguishes \(SU(2)\) from \(U(1)\). The Wilson seed stays open. A binary meets \(\kappa(2)<1/80\) when \(80Z(2,4,4,4)^2<81Z(4,4,4,4)\), because that forces \(e^\kappa<81/80\) and Section 2 records \(\log(1+y)<y\).
+
+**The witness of item 8.** In the side \(x_1\), \(2^{x_1}\) is one eigenvalue and \(2^{x_2}\) is the multiplicity of the eigenvalue \(1\). The same holds with the sides exchanged. Thus both functions are ordinary traces, and \(A_0(8,16)=2^8+2^{16}=65792\). Since \(65792>300\), one has \(\rho<1/300\). Doubling the first side produces \(A_0(16,16)=2^{17}\). With \(65792=2^8\cdot 257\),
+$$
+e^h=\frac{65792^2}{2^{17}}=\frac{257^2}{2}.
+$$
+The square is \(257^2=66049>4\), so \(e^h>2\) and \(h>\log 2\). Section 2 records \(e<3\). The transcript checks \(2^{11}=2048>3\) and \(11<200\), so \(\log 2>1/11>1/200\).
+
+At area \(128\), the coefficient of item 6 is \(\log 100\). It holds because \(65792>100\). At \((20,40)\) the area is \(800\) and \(A_0=2^{40}+2^{20}<2^{41}\), so \(A_0^{128}<2^{5248}\). The powers \(5^2=25\), \(5^4=625\), \(5^8=390625\), and \(5^{10}=9765625\) give \(5^{10}>2^{23}=8388608\). Therefore
+$$
+5^{1600}=(5^{10})^{160}>2^{3680},\qquad 100^{800}=2^{1600}\cdot 5^{1600}>2^{5280}.
+$$
+Hence \(100^{800}>A_0^{128}\). The cleared form of \(-\log\rho>(\log 100)\cdot 800/128\) fails. The minimum of the sides is \(20\ge 8\) and the maximum is \(40\ge 16\), so the plane dominates \((8,16)\). The failure is outside item 6 because \(h>1/200\).
+
+**Two four-dimensional traces.** For an integer \(R\ge 2\),
+$$
+Z=R^V+\sum_{i=1}^4 3^{V/x_i}
+$$
+is a permutation-invariant ordinary trace by the same listing as in Section 4. The program uses \(R=2\), which is the trace of that section, and \(R=4\), which is not. Both satisfy \(\kappa(2)<1/80\). The boxes are \((n,2n,\ell,M)\) with \(t=2\), \(n=2^kt\), \(L=4\), and \(\ell\) between \(L\) and \(2L\). The three families are \(k=1\), \(M=4\), \(\ell\in\{5,6,7,8\}\); \(k=1\), \(M=8\), \(\ell\in\{5,8\}\); and \(k=2\), \(M=4\), \(\ell=5\). Every side is at least \(4=2t\). The factor in front of \(\kappa(2)\) is \(9\), \(27\), or \(49\), which is \((2^{k+1}-1)^2(M/t-1)\).
+
+On all fourteen boxes, both traces satisfy \(p_3(D_1X)\le C\kappa(2)\), the repaired bound with that actual transverse cost, and the seeded bound of item 3. The pure factor \(\ell/L\) also holds on all fourteen. The same program reproduces the known failure of the factor \(3/2\) at \((1,2,2,3)\) and the success of the repaired bound there, so the direction of the cleared comparison is the one in Section 4. The pure factor on boxes of sides at least \(2t\) is not decided by fourteen boxes. Monotonicity (M) was not rechecked on these traces.
+
+**The period comparison.** Let \(T\) be one of the matrices \(\begin{pmatrix}4&1\\1&2\end{pmatrix}\) and \(\begin{pmatrix}5&2\\1&3\end{pmatrix}\). Every entry is positive. The trace and the determinant are positive, and the square of the trace exceeds four times the determinant, so both eigenvalues are positive. Let \(f\) be the observable that reads the first basis vector. Then \(\|f\|=1\) and \(\langle f\rangle_k=(T^k)_{11}/\operatorname{Tr} T^k\). This observable depends on the state of one slice. It is not a Wilson plaquette.
+
+For both matrices, \(h=3\) is the smallest integer from \(1\) to \(12\) with \(p<1/5\). The certificate is a partial sum of \(e^{1/5}\) above \(Z(h)^2/Z(2h)\). On the period pairs \((3,6)\), \((3,4)\), and \((5,6)\), the absolute difference of the expectations is at most \(5p\), and also at most \(4p/(1-p)\). The certificate is a Taylor majorant of the exponential, strict for a positive argument below \(1\). This is the comparison quoted in Section 5. The constant \(219/8\) was not tested on a local observable of a four-dimensional box.
+
+**Two sector traces inside the numerical hypotheses.** Write \(S_a\) for \(A_0=2^{x_1x_2}+3^{x_1}+3^{x_2}\) and \(A_1=1\), and \(S_b\) for \(A_0=2^{x_1x_2}\) and \(A_1=3^{x_1}+3^{x_2}\). Each function is an ordinary trace in each plane side. At \((8,16)\), both vacuum costs satisfy \(200A^2<201A(16,16)\), so \(e^h<201/200\) and \(h<1/200\). Both flux ratios satisfy \(300A_1<A_0\), so \(\rho<1/300\). The reference rectangle is \((n_0,2n_0)\) at \(t=1\).
+
+For \(S_a\), \(A_0>2^{x_1x_2}\). The identity \(100=2^2\cdot 5^2\) and the comparison \(2^6=64>5\) give \(2^{63}>5\), hence \(2^{128\,x_1x_2}>100^{x_1x_2}\). The coefficient holds on every positive integer plane.
+
+For \(S_b\), take a plane that dominates \((8,16)\) and order the sides so that \(x_2\ge x_1\). Then \(x_1\ge 8\) and \(x_2\ge 16\), and \(A_1\le 2\cdot 3^{x_2}\). Since \(3^5=243<256=2^8\) and \(27<32\),
+$$
+3^{128x_2}=(3^5)^{25x_2}\cdot 3^{3x_2}<2^{200x_2}\cdot 2^{5x_2}=2^{205x_2}.
+$$
+Since \(100<2^7\), the product \((2\cdot 3^{x_2})^{128}\,100^{x_1x_2}\) is strictly less than \(2^{128+205x_2+7x_1x_2}\). That exponent is strictly smaller than \(128\,x_1x_2\): the inequality \(128+205x_2+7x_1x_2<128x_1x_2\) is \(205x_2+128<121x_1x_2\), and \(x_1x_2\ge 8x_2\) gives \(121x_1x_2\ge 968x_2\), while
+$$
+968x_2-(205x_2+128)=763x_2-128\ge 763\cdot 16-128=12080>0.
+$$
+Therefore \(A_1^{128}\,100^{x_1x_2}<2^{128x_1x_2}\). The coefficient holds on every such plane. The inequalities \(3^5<2^8\), \(27<32\), and \(100<2^7\) are strict, including when \(A_1=2\cdot 3^{x_2}\).
+
+The transcript checks the cleared inequality on \((8,16)\), \((8,17)\), \((9,16)\), \((15,16)\), \((8,20)\), and \((20,40)\), and also on \((8,8)\) and \((8,15)\), which do not dominate \((8,16)\). The coefficient holds on those two planes as well. That does not remove the domination hypothesis from item 6. On the three enlargements of \((8,16)\), \(H_0\) for \(S_a\) and \(H_1\) for \(S_b\) decrease, while \(H_0\) for \(S_b\) is constant. The direction is locked by \(36^8>90^6\), the same comparison at \((2,3)\) and \((2,4)\).
+
+These two sector traces do not stress the subtraction of \((17/25)h\). For \(S_a\) the gap is already the comparison of \(\log 2\) with \((\log 100)/128\). The witness above is the ordinary trace on which the coefficient fails, and its vacuum cost is large.
+
 ## Evidence
 
-The three programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, and `ledger/evidence/YM-R120/plane_coeff.txt` end with `ALL CHECKS PASSED`.
+The four programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, `ledger/evidence/YM-R120/plane_coeff.txt`, and `ledger/evidence/YM-R120/positive_traces.txt` end with `ALL CHECKS PASSED`.
 
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/seed_monotone.rs -o build/seed_monotone
@@ -288,17 +340,19 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/offgrid_period.r
 nice -n 19 build/offgrid_period
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/plane_coeff.rs -o build/plane_coeff
 nice -n 19 build/plane_coeff
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/positive_traces.rs -o build/positive_traces
+nice -n 19 build/positive_traces
 ```
 
 ## Not done, not checked
 
-- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 4 breaks the factor only on a box with a side shorter than the seed scale. The \(K=2\) sum that breaks the inequality has cube cost greater than \(1/80\).
-- Both transverse sides off the grid at once. A doubling cost on a plane other than \((n,2n)\). A doubling cost on a box whose four sides are arbitrary integers at least \(2t\). The factor \((2^{k+1}-1)^2\) for \(k\ge 1\) was not evaluated on a trace. Item 6 does not close these.
+- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 4 breaks the factor only on a box with a side shorter than the seed scale. Section 8 finds no failure on fourteen such boxes. The \(K=2\) sum that breaks the inequality has cube cost greater than \(1/80\).
+- Both transverse sides off the grid at once. A doubling cost on a plane other than \((n,2n)\). A doubling cost on a box whose four sides are arbitrary integers at least \(2t\). The factor \((2^{k+1}-1)^2\) was evaluated only at \(k=1\) and \(k=2\), on the boxes of Section 8. Item 6 does not close these.
 - Convergence along every integer box whose smallest side tends to infinity. Item 5 stops when two sides leave the grid, and when one side exceeds \(2L\). The missing cost bound is named in Section 5.
 - A single reference length in place of \(n_k=2^{k+3}t\). Item 6 includes every positive integer plane that dominates \((n_k,2n_k)\) at one \(k\), and it does not include an arbitrary plane above one fixed multiple of \(t\). The transverse sides in that item stay inside \(I_k\).
 - The paragraph in Section 6 of the review that adds one further transverse doubling, with a factor \(P\le 2\). It was read. Its constants were not checked.
 - A Wilson loop on \(L_1\times L_2\). The missing step is named in Section 7. Step 1 of Theorem 2 of YM-R107b was not rewritten, and the constant \(c(1/19)>3.57\) was not recomputed.
-- The proof of `area_law_at` was not checked, and the file was not built. The contraction (S) was not rebuilt. Lemma 1 and Lemma 2 of YM-R112 were not re-derived. Lemma 1, Lemma 2, and Theorem 3 of YM-R119 were not re-derived. The thresholds \(1/45\) and \(1/19\) are not the seed threshold in items 3, 5, and 6. The seed stays open. Item 6 was not tested on a second trace.
+- The proof of `area_law_at` was not checked, and the file was not built. The contraction (S) was not rebuilt. Lemma 1 and Lemma 2 of YM-R112 were not re-derived. Lemma 1, Lemma 2, and Theorem 3 of YM-R119 were not re-derived. The thresholds \(1/45\) and \(1/19\) are not the seed threshold in items 3, 5, and 6. The seed stays open. The constant \(219/8\) was not tested on a local observable of a four-dimensional box. No ordinary trace with vacuum cost at most \(1/200\) was found on which the flux coefficient fails.
 
 ## Questions for a reviewer
 
@@ -307,6 +361,8 @@ The fourth-side step in Section 3 cites the sentence "likewise" at line 64 of YM
 In Section 5, the general period is the sentence of the proof of Lemma 1 of YM-R119 that precedes the specialization to \(\ell\) and \(2\ell\). The factor \(4h\) is what forces \(a,b,c\le 2L\). The trace of Section 4 meets the seed at scale \(2\) and breaks the factor on a shorter box; it was not shown to break the factor above that scale.
 
 In Section 6, display (A) is applied to the value of \(U(B)\) from Theorem 2, not to the sharp numerator \(-\log r_*\). The appeal to `area_law_at` uses the zero function as its second argument. The body of that declaration was not checked. The degree \(15\) and the ceiling \(55\) were not taken from a Wilson quantity. A square of side \(n_k\) is outside the hypothesis.
+
+In Section 8, the witness fails the coefficient only after its vacuum cost has left the hypothesis \(h\le 1/200\). The sector traces meet the coefficient with room coming from \(\log 2\), not from the subtraction \((17/25)h\). The matrix test uses a slice observable of a \(2\times 2\) transfer matrix. The value \(h=3\) is the first integer the program found, not a closed form.
 
 ## Self-review
 
@@ -317,3 +373,5 @@ The cross-multiplication that would turn \(1/2>1/80\) into \(2\cdot 80>1\) is fa
 The trace of Section 4 was not used to choose the factor \(3/2\): that factor is \(\ell/L\) on the pair that was tested. The seed comparison uses \(81/80\), which is stronger than \(e^{1/80}\) only because \(\log(1+y)<y\). The failure box has a side \(1<2\), so it was not charged against the factor on boxes of sides at least \(2t\). The gas and the decrease model were not used as counter-models to item 5: both have doubling costs that become small when the doubled side is the long one and the other sides are at most four times that side. Item 5 does not claim those models.
 
 The series majorant for \(e^4\) is an upper bound. It was not used as a lower bound. The comparison \(e^{32/7}<100\) is the direction that puts \((\log 100)/128\) above \(1/28\). The reverse comparison would not support item 6. The absorption subtracts the largest allowed vacuum cost, \(h=1/200\), not a smaller one. A square of side \(n_k\) fails \(\max\ge 2n_k\) and was not put inside the claim. The gas of Section 1 and the trace of Section 4 were not charged against item 6: that item is a lower bound on \(-\log\rho\) under Theorem 2, not a statement about those partition functions. The further-doubling paragraph of the review was not used to enlarge \(I_k\). No step distinguishes \(SU(2)\) from \(U(1)\). The seed is not discharged.
+
+The cleared form of the pure factor was locked on \((1,2,2,3)\) before it was used on the fourteen boxes: the left side is larger there, as in Section 4, and the repaired bound goes the other way. The flux coefficient is the opposite comparison, \(A_0^{128}\) against \(A_1^{128}\,100^{x_1x_2}\). A first draft of the program required that product to dominate \(A_0^{128}\). The lock \(4^{128}>100^2\), and the lock \(36^8>90^6\) for a drop of \(H\), were added before the transcript was accepted. The witness was not charged against item 6. Its cost is larger than \(\log 2\), and the coefficient is still a lower bound at \((8,16)\). The failure at \((20,40)\) uses \(A_0<2^{41}\) and \(5^{10}>2^{23}\), both strict. The sector trace \(S_a\) beats the coefficient by \(2^{63}>5\), on every plane, so it was not used as evidence that domination is necessary. The Taylor majorant was used only as an upper bound of the exponential. The partial sum of \(e^{1/5}\) was used only as a lower bound, to place \(p\) under \(1/5\).
