@@ -1,0 +1,25 @@
+ok: 4*(17/25) = 68/25
+ok: one-step loss at 1/19: 2*950 + 29 = 1929
+ok: 1929/950 < 68/25
+ok: one-step loss at 1/200: 2*10000 + 29 = 20029
+ok: 20029/10000 < 68/25
+exp(1/19) strict upper bound truncates to 1.054041242591
+ok: exp(1/19) < 2
+4(1+exp(1/19))exp(1/19) strict upper bound truncates to 8.660176734705
+ok: 4(1+exp(1/19))exp(1/19) < 9
+exp(1/200) strict upper bound truncates to 1.00501252085940
+ok: exp(1/200) < 300
+y < 501252086/100000000000
+(y/2)(1+y^2) strict upper bound truncates to 0.002506323400
+ok: (y/2)(1+y^2) < 0.0025064
+ok: (y/2)(1+y^2) < 1/300
+exp((68/25)/200) strict upper bound truncates to 1.013692900671
+ok: exp((68/25)/200) < 1.0137
+ok: 1.0137 < 102/100
+ok: exp((68/25)/200) < 102/100
+ok: 20000/9999 <= 201/100
+ok: (1/100)^2 <= 1/201
+ok: 1/300 <= 1/100
+300^4 = 8100000000
+ok: 102 <= 300^4
+ALL CHECKS PASSED

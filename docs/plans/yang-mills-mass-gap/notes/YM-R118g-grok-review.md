@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R118g.md](..
 
 ## Result
 
-Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. Item 6 is the transverse transfer representation. Item 7 is the cost conditions. This is not yet a verdict on Theorems 2 and 3.
+Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. Item 6 is the transverse transfer representation. Item 7 is the cost conditions. Item 8 is the check of the inputs (B), (F), and (W). This is not yet a verdict on Theorems 2 and 3.
 
 Lemma 1, as copied from the Result of YM-R118, says: let $j\in\{3,4\}$ and let $x$ be a box with $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every integer $i\ge1$,
 $$
@@ -19,6 +19,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 5. **Inside $Q\le\frac19$, the ordered scan finds no violation.** On $126839$ ordered samples (vortex weight at most the untwisted weight on each listed eigenvalue, or, for the rank-one and two-point families, $Z^v\le Z$ as values), no sample with $Q\le\frac19$ breaks the bound, through eight doublings, and through sixteen for the two-point family. The largest ratio of the two sides on $0.05\le Q\le\frac19$ is $0.99791638$, at the two-point sample with $Q=0.111$. The printed maximum $1$ for all $Q\le\frac19$ is the program's convention when both sides are below the tolerance; it sits at $Q=0$. The smallest $Q$ at which this scan finds a violation is $0.1674$, on a two-level vortex trace against a rank-one untwisted trace, first at the third doubling. The largest clean $Q$ in the scan is $27.55$. That number is not a threshold: easy spectra remain inside the bound at large $Q$. No integer-multiplicity sample in the scan breaks (S) at a cost of at least $10^{-4}$. A coefficient $\frac1{100}$, which is not a multiplicity, does break (S) at a cost below $\frac19$.
 6. **Transverse transfer representation, conditional on the untwisted temporal kernel.** For $\beta>0$ and $j\in\{3,4\}$, with the other three sides fixed, $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{x_j}$. The operator $\mathsf T_{j,v}$ does not depend on the time slice. It is $\mathsf M_v\mathsf K\mathsf M_v$, where $\mathsf K$ is the temporal kernel of the theory with every sign $+1$ and $\mathsf M_v$ multiplies by a positive continuous function. Positive-semidefiniteness and the continuous kernel are inherited from $\mathsf K$. Trace class is the Mercer sentence in the proof of Lemma 1 of YM-R107, applied to this product; that sentence was not re-proved. The same product with time along direction $1$ or $2$ puts the reversed signs into $\mathsf K$, and the character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive. This representation holds for compact $U(1)$ by the same slicing, so it does not distinguish $SU(2)$ from $U(1)$.
 7. **Cost conditions, conditional on the seed.** Assume $(\star)$ of YM-R112 and estimate (S), with $\theta\le\frac12$. Then (C1), (C2), and (C3) hold for every $k\ge0$, and (C4) holds for every $k\ge0$ in the form stated in the proof of Proposition 5. (C4) is not in the list in Section 3 of YM-R118. The boxes $(N,2N,N,b)$ for $b\in I_k$ and $(N,2N,a,N)$ for $a\in I_{k+1}$ meet Lemma 2 of YM-R112 at index $K=k+4$. The use of (C4) inside the proof of Proposition 5 is not part of this item.
+8. **The inputs (B), (F), and (W), as used.** (B) is inequality (1) of Theorem 1 of YM-R107b. At $\kappa\le\frac1{200}$ it gives $\rho\le\frac1{300}$. (F) is the abstract statement of that note at $m=1$ with $v$ equal to the actual $-\log\rho$. The one-step loss is at most $\frac{1929}{950}\kappa$, which is below $\frac{68}{25}\kappa$, and $e^{(68/25)/200}<1.0137<\frac{102}{100}$. (W) is used at $m=0$. There $X<1$ follows from $\rho\le\frac1{300}$ and $\kappa\le\frac1{200}$, without the value $3.57$, and $4\big(1+e^{1/19}\big)e^{1/19}<9$. The Hölder step is not re-proved.
 
 ## Labels
 
@@ -36,6 +37,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 | $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{x_j}$ for $j\in\{3,4\}$, with $\mathsf T_{j,v}$ independent of the slice | **conjectured**: a paper argument in Section 3; positive-semidefiniteness is conditional on claim C23 as used in Lemma 1 of YM-R107; the Mercer sentence was not re-proved |
 | The character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive | **conjectured**: a paper argument (the substitution $\varphi=\pi-\theta$) |
 | (C1), (C2), (C3), and (C4) for every $k\ge0$ and every $\theta\le\frac12$, assuming $(\star)$ and (S) | **conjectured**: a paper argument in Section 4; the exponent comparisons for $k\le40$ and the corner $5\cdot49<256$ are **reproduced** |
+| (B) at $\kappa\le\frac1{200}$, (F) at $m=1$ with the actual $\rho$, and (W) at $m=0$ with $X<1$ | **conjectured**: a paper check in Section 5; the comparisons $e^{1/19}<2$, $\frac y2(1+y^2)<0.0025064<\frac1{300}$, $e^{(68/25)/200}<1.0137<\frac{102}{100}$, $\frac{1929}{950}<\frac{68}{25}$, and $4(1+e^{1/19})e^{1/19}<9$ are **reproduced** |
 | Theorems 2 and 3, Corollary 4, Proposition 5, and the induction on the grid | read in part, not checked |
 | The seed; a mass gap; uniqueness of the Gibbs state | not addressed (open) |
 
@@ -305,6 +307,84 @@ At $k=0$ these are $2\le16$, $6\le16$, and $4\le16$. For (C3), the step from $k$
 
 The same argument gives (C2) and (C3) as stated in YM-R118, and (C4) as stated in the proof of Proposition 5. It does not check the use of (C4) inside that proof. That use is item 8 of the packet.
 
+## 5. The inputs (B), (F), and (W)
+
+The three inputs are checked against YM-R107b at the values of $m$ and $\rho$ that YM-R118 uses. The trace bound $b_e\le a_e^2$, the sharp doubling estimate, and the Hölder step of Theorem 2 there are not re-proved. The coefficient $\frac{17}{25}$ in the abstract statement, as a sum over later scales, is not re-derived. YM-R118 uses (F) only at $m=1$, and that one step is derived below.
+
+### 5.1. (B), on the box $(n,2n)$
+
+(B) is the display tagged (1) in the proof of Theorem 1 of YM-R107b:
+$$
+\rho(n,2n)\le\frac y2(1+y^2),\qquad y=e^\kappa-1,
+$$
+under $\kappa\le\frac1{19}$ and $0<\rho<1$. From $b_e\le a_e^2$,
+$$
+e^{-\kappa}=\frac{b_0+b_1}{(a_0+a_1)^2}\le\frac{1+\rho^2}{(1+\rho)^2},
+$$
+so $2\rho\le y(1+\rho^2)$. If $0\le\rho\le1$, then $\rho^2\le\rho$, hence $2\rho\le y(1+\rho)$ and $\rho\le y/(2-y)$ as soon as $y<2$. The bound $e^{1/19}<2$ gives $y<1$ throughout $\kappa\le\frac1{19}$, and then $y/(2-y)<y$, so $\rho\le y$. Therefore $1+\rho^2\le1+y^2$ and $\rho\le\frac y2(1+y^2)$.
+
+YM-R118 applies this when $\kappa\le\frac1{200}$. At that value
+$$
+\frac y2(1+y^2)<0.0025064<\frac1{300}.
+$$
+Both comparisons are integer cross-multiplications in `inputs_bfw.rs`. Since $R_0=\frac1{300}$, the first half of display (2) in YM-R118 follows: $\rho\le\frac1{300}$ on every box $(n,2n,c,d)$ with $p_1\le\frac1{200}$. The transverse sides are the fixed sides of Theorem 1 of YM-R107b. The box is $B_0$, so this is $m=0$.
+
+Inequality (2) of that theorem, $\kappa^{(0)}(n)\le\kappa$, is the hypothesis YM-R118 cites for (F). Its last step is $e^{-\kappa}(2+\rho)\ge\rho$. After $\rho\le y$ this is $\rho\le2/y$, and $y<1$ gives $2/y>2>y$. The same bound $e^{1/19}<2$ closes it.
+
+### 5.2. (F), at $m=1$, with the actual $\rho$
+
+The abstract statement in Section 3 of YM-R107b says that if $\kappa^{(0)}(n)\le\kappa\le\frac1{19}$ and $v\le F_0(n,2n)-F_1(n,2n)$, then for every $m\ge0$
+$$
+F_0(B_m)-F_1(B_m)\ge4^m\Big(v-\frac{17}{25}\kappa\Big),
+$$
+with $B_m=(2^mn,2^{m+1}n)$. At $m=1$ the value $v=-\log\rho(n,2n)$ equals $F_0-F_1$, so it is admissible, and $4\cdot\frac{17}{25}=\frac{68}{25}$ gives
+$$
+-\log\rho(2n,4n)\ge4\big(-\log\rho(n,2n)\big)-\frac{68}{25}\kappa.
+$$
+That is (F). The factor $4$ is one step, from $(n,2n)$ to $(2n,4n)$. It is not two successive applications of the same bound. The words "doubled twice" in step (i) of the induction name this one step.
+
+The one-step identity does not use the packaging of later scales. Doubling side $1$ and then side $2$,
+$$
+F_e(2n,4n)=4F_e(n,2n)-2p_1^{(e)}(n,2n)-p_2^{(e)}(2n,2n).
+$$
+The costs of the flux sector are nonnegative, so with $U=F_0-F_1$, $\kappa^{(e)}=p_1^{(e)}(n,2n)$, and $s^{(0)}=p_2^{(0)}(2n,2n)$,
+$$
+U(2n,4n)\ge4U(n,2n)-2\kappa^{(0)}-s^{(0)}.
+$$
+Symmetry under the exchange of the two large sides is the statement labeled (S) in Section 3 of YM-R107b, so $s^{(0)}=p_1^{(0)}(2n,2n)$. The sharp estimate, which YM-R118 calls (S), then gives $s^{(0)}\le\frac{29}{50}(\kappa^{(0)})^2$ once $\kappa^{(0)}\le\frac19$. Inequality (2) and $\kappa\le\frac1{19}$ provide that smallness. Hence
+$$
+U(2n,4n)\ge4U(n,2n)-2\kappa-\frac{29}{50}\kappa^2.
+$$
+For $\kappa\le\frac1{19}$ the loss coefficient is at most $2+\frac{29}{50}\cdot\frac1{19}=\frac{1929}{950}$, and $\frac{1929}{950}<\frac{68}{25}$. Thus (F) holds on the hypothesis of the abstract statement. At the value used in YM-R118, $\kappa\le\frac1{200}$, the same loss is at most $\frac{20029}{10000}\kappa$, still below $\frac{68}{25}\kappa$.
+
+Exponentiating gives $\rho(2n,4n)\le\rho(n,2n)^4\,e^{(68/25)\kappa}$. The program gives $e^{(68/25)/200}<1.0137<\frac{102}{100}$. Therefore, on every box with $p_1\le\frac1{200}$,
+$$
+\rho(2n,4n)\le\frac{102}{100}\,\rho(n,2n)^4.
+$$
+The fourth power is the actual $\rho$, not the floor $\log(2/y)-\log(1+y^2)$. This is the second half of display (2).
+
+For $0\le\rho\le\frac1{100}$, $\delta=2\operatorname{artanh}\rho=\log\frac{1+\rho}{1-\rho}$. The integral $\operatorname{artanh}\rho=\int_0^\rho(1-t^2)^{-1}\,dt\le\rho/(1-\rho^2)$, so $\delta\le2\rho/(1-\rho^2)$. The quotient $2/(1-\rho^2)$ increases with $\rho$, and $(1/100)^2\le1/201$, so on this interval it is at most $20000/9999\le201/100$. Hence $\delta\le\frac{201}{100}\rho$. Also $\rho=\tanh(\delta/2)\le\delta/2$ for $\delta\ge0$: the derivative of $u-\tanh u$ is $\tanh^2 u$, and the value at $0$ is $0$.
+
+The base bound $\rho\le\frac1{300}$ lies inside $\rho\le\frac1{100}$. After the step, $\frac{102}{100}(1/300)^4\le\frac1{100}$ because $102\le300^4$. The comparison of $\delta$ with $\rho$ applies on $(2n,4n)$ whenever the input $\rho$ was at most $\frac1{300}$. Smaller values produced by the induction stay in the same interval.
+
+### 5.3. (W), at $m=0$, with the actual $\rho$
+
+(W) quotes two statements from YM-R107b.
+
+The Wilson bound is the first inequality of Theorem 2 there. On $L\times L\times\ell_3\times\ell_4$, with $L=2^{m+1}n$, $1\le T\le L$, and $1\le R\le L/2$,
+$$
+\langle W(R\times T)\rangle\le9^{T/L}\,\rho(B_m)^{2RT/L^2}.
+$$
+Theorem 3 (b) and (c) of YM-R118 use it with $n=n_k$ and $m=0$, so $L=2n_k$, and the rectangle lies in a plane parallel to $(1,2)$. The ranges match Theorem 3 (c). The hypothesis $\kappa\le\frac1{19}$ is (C1), which supplies $\kappa\le\frac1{200}$.
+
+In the printed proof of Theorem 2 of YM-R107b, the bound $c\ge3.57$ is used once: to obtain $X=(1+u_0)\rho(B_m)<1$. Together with $R\le L/2$, that comparison replaces the exponent $2(L-R)/L$ by $2R/L$. No other step of that proof cites $3.57$. In the application, $\rho(B_0)\le\frac1{300}$ already from (B) at $\kappa\le\frac1{200}$, and $1+u_0\le e^\kappa\le e^{1/200}$ by the argument in the proof of Theorem 1 (c) at $m=0$. The iteration is not needed there: inequality (2) gives $\kappa^{(0)}(n)\le\kappa$. Thus $X\le e^{1/200}/300<1$. This does not use $3.57$. The bound $1+u_0\le e^{\kappa^{(0)}}$ is taken from that proof and is not re-derived. There is no circle: (B) does not use (W), and Theorem 2 of YM-R118, which later gives the stronger $\rho\le R_k$, does not use (W) either.
+
+The constant $9$ is the inequality $4(1+e^{1/19})e^{1/19}<9$ in the same proof. The program checks it. At $\kappa\le\frac1{200}$ the same algebra gives a smaller product, and YM-R118 keeps $9$. The Schatten bound that produces the factor $4$ was not re-proved.
+
+The flux inequality in (W) is the intermediate line in the proof of Theorem 1 (c): $\rho(B_m)\ge e^{-2^mn\,\epsilon(L)}e^{-\kappa}$. At $m=0$ this is $\rho(n,2n)\ge e^{-n\epsilon(L)}e^{-\kappa}$, hence $n\,\epsilon(L)\ge-\log\rho-\kappa$. Theorem 3 (b) writes that line with $n=n_k$. The rearrangement uses the actual $\rho$. The comparison of $-\log\rho-\kappa$ with $4^k\log100$ belongs to Theorem 3 and is not checked here.
+
+No use of (W) at $m\ge1$ appears in the induction or in Theorem 3. The part of Proposition 5 after the sentence that introduces (C4) was not used for this check.
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -327,6 +407,15 @@ nice -n 19 build/cost_bounds
 
 The transcript ends with `ALL CHECKS PASSED`. It checks $5\cdot49<256$, $200\cdot49<40\cdot256$, the exponent comparisons of Section 4 for $k\le40$, and the five width ratios.
 
+- `ledger/evidence/YM-R118g/inputs_bfw.rs`, output `ledger/evidence/YM-R118g/inputs_bfw.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R118g/inputs_bfw.rs -o build/inputs_bfw
+nice -n 19 build/inputs_bfw
+```
+
+The transcript ends with `ALL CHECKS PASSED`. The strict upper bound for $\frac y2(1+y^2)$ truncates to $0.002506323400$. The strict upper bound for $e^{(68/25)/200}$ truncates to $1.013692900671$. The strict upper bound for $4(1+e^{1/19})e^{1/19}$ truncates to $8.660176734705$. The integer comparisons are the lines that begin `ok:`.
+
 - `ledger/evidence/YM-R118g/lemma1_scan.rs`, output `ledger/evidence/YM-R118g/lemma1_scan.txt`.
 
 ```
@@ -340,7 +429,7 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 - Estimate (S) for a genuine spectrum was not re-proved. `doubling_cost_sharp` was not rebuilt. The positive half of Section 1.2 and the check in Section 2 both assume it.
 - The scan does not exhaust the trace class. Integer weights stop at $6$ and $3$, the two-point search is one curve, and only that curve is doubled sixteen times. A violation at the ninth doubling of some other spectrum, with $Q\le\frac19$, is not ruled out.
-- Items 3 and 4 are Sections 3 and 4 of this note. The manuscript proposition cited as C23 was not opened. The decimal logarithms in (C2) and (C3) of YM-R118 were not recomputed; the power-of-two bound replaces them. Items 5 through 11 have not been started. The inputs (B), (F), and (W), the induction on the grid, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked. Sections 3 and 4 of YM-R118 were read. The arithmetic of the induction was not checked.
+- Items 3, 4, and 5 are Sections 3, 4, and 5 of this note. The manuscript proposition cited as C23 was not opened. The decimal logarithms in (C2) and (C3) of YM-R118 were not recomputed; the power-of-two bound replaces them. The coefficient $\frac{17}{25}$ was not re-derived as a sum over later scales. The bound $1+u_0\le e^{\kappa^{(0)}}$ and the Schatten step were not re-derived. Items 6 through 11 have not been started. The induction on the grid, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked. Sections 3 and 4 of YM-R118 were read. The arithmetic of the induction was not checked.
 - The seed is not decided. There is no verdict yet.
 
 ## Questions for a reviewer
@@ -351,4 +440,4 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 ## Self-review
 
-The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups. For the cost conditions, the replacement of $5$ by $8$ and of $9$ by $16$ was the step most likely to lose the inequality. The resulting exponent comparison still closes, the slack of each inductive step was expanded, and `cost_bounds.rs` checks the comparison for every $k\le40$. The phrase "19 binary orders" was not adopted as a proved margin.
+The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups. For the cost conditions, the replacement of $5$ by $8$ and of $9$ by $16$ was the step most likely to lose the inequality. The resulting exponent comparison still closes, the slack of each inductive step was expanded, and `cost_bounds.rs` checks the comparison for every $k\le40$. The phrase "19 binary orders" was not adopted as a proved margin. For the inputs, the step most likely to be wrong was the identification of $p_2^{(0)}(2n,2n)$ with the doubled vacuum cost $p_1^{(0)}(2n,2n)$. It uses the exchange symmetry stated as (S) in Section 3 of YM-R107b, which is a different statement from the sharp estimate. The one-step loss $\frac{1929}{950}\kappa$ was compared with $\frac{68}{25}\kappa$ before the exponential was used, and the value $3.57$ was not used to obtain $X<1$.
