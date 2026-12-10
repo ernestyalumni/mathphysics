@@ -1,0 +1,70 @@
+ok: 10 * 24 = 48 * 5
+ok: 10 * 6 = 12 * 5
+ok: 4 * 4 * 10 = 160
+ok: 4 * 4 * 3 = 48
+ok: 4 * 3 = 12
+ok: cleared step4 equals E
+ok: cleared step4 equals E
+ok: cleared step4 equals E
+ok: cleared step4 equals E
+ok: cleared step4 equals E
+ok: cleared step4 equals E
+ok: cleared step4 equals E
+ok: cleared step4 equals E
+ok: 5 * 15 = 75
+ok: 5 * 12 = 60
+ok: 24 - 6 = 18
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: old-pair slack nonnegative
+ok: one-new slack nonnegative
+ok: 2 * 15 = 29 + 1
+ok: 29 * 9 <= 4050
+ok: 29 * 29 = 841
+ok: 50 * 4050 = 202500
+ok: 841 * 15 <= 202500
+ok: 19 * 19 = 361
+ok: 50 * 361 = 18050
+ok: 2 * 950 + 29 = 1929
+ok: 1929 * 9 < 18050
+ok: (12/5) * (1/19) < 1
+ok: 2 + 1 + 2 + 1 = 6
+ok: 6/9 = 2/3
+ok: (2/3)/4 = 1/6
+ok: (1/6)*(4/3) = 2/9
+ok: 6 * 2 = 3 * 4
+ok: (3/2)*(1/3) = 1/2
+ok: 3 * (1 + 4 + ... + 4^7) = 4^8 - 1
+ok: 100 * 300 = 30000
+ok: 3 * 17 = 51
+ALT j=0 4^(j+1)=4 over_one_ninth=false
+ALT j=1 4^(j+1)=16 over_one_ninth=false
+ALT j=2 4^(j+1)=64 over_one_ninth=false
+ALT j=3 4^(j+1)=256 over_one_ninth=false
+ALT j=4 4^(j+1)=1024 over_one_ninth=true
+ALT j=5 4^(j+1)=4096 over_one_ninth=true
+ALT j=6 4^(j+1)=16384 over_one_ninth=true
+ALT j=7 4^(j+1)=65536 over_one_ninth=true
+ok: alternating pattern exceeds 1/9 by j=4
+ok: at j=3 the same pattern is still at most 1/9
+TRACE j=1 a=2 u=1.5156155454108710e-2 residual=2.018e-18 symmetry=0.000e0 min_cost=7.782e-3
+TRACE j=2 a=4 u=9.5366704052265030e-7 residual=3.102e-25 symmetry=0.000e0 min_cost=4.657e-10
+TRACE j=3 a=8 u=8.4703294725430166e-22 residual=5.877e-39 symmetry=0.000e0 min_cost=5.877e-39
+TRACE j=4 a=16 u=3.3735033418337877e-80 residual=1.492e-154 symmetry=0.000e0 min_cost=1.492e-154
+TRACE j=5 a=32 u=5.4323092248710971e-312 residual=0.000e0 symmetry=0.000e0 min_cost=0.000e0
+TRACE j=6 a=64 u=0.0000000000000000e0 residual=0.000e0 symmetry=0.000e0 min_cost=0.000e0
+TRACE j=7 a=128 u=0.0000000000000000e0 residual=0.000e0 symmetry=0.000e0 min_cost=0.000e0
+ok: dropped trace: identity, nonnegative costs, strictly decreasing ratio
+ALL CHECKS PASSED
