@@ -1,0 +1,5 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+f3e7c7b00c7f18ae39e065f8936064b02fc365869a50d88763243d759fdbc612  /tmp/out/CostGrowth.lean
+'YMR112.cost_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112.tube_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED CostGrowth.lean
