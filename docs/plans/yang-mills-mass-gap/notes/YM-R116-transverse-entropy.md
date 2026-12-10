@@ -21,7 +21,7 @@ Let $m\ge 1$ and let $a,b$ be nonnegative integers. Write $\beta=(x_1,x_2,m,m)$,
 +2^b\sum_{k=0}^{a-1}2^{a-1-k}\Delta_3(x_1,x_2,2^km,m)\\
 &\qquad+\sum_{r=0}^{b-1}2^{b-1-r}\Delta_4(x_1,x_2,2^am,2^rm).
 \end{align*}
-An empty sum is zero. The same final value is obtained by doubling side $4$ first; that expansion is not written here.
+An empty sum is zero. Doubling side $4$ first, under the positivity hypothesis of Section 2 for that order, produces the same final value with the differences evaluated at different boxes. The two sums are not termwise equal.
 
 Let $\theta>0$. Suppose $\delta(\beta)\le C_0\theta$ and
 \begin{align*}
@@ -62,7 +62,7 @@ and $|\Delta(s)+c|\le 6(R_Z+R_v)q^s$. In particular $\Delta(s)\to -c$. A bound $
 
 | Statement | Label |
 |---|---|
-| The doubling identity and the dyadic expansion | **conjectured**: a paper proof |
+| The doubling identity and both orders of the dyadic expansion | **conjectured**: a paper proof |
 | The sufficient bound with summable $\varepsilon_k,\varepsilon'_r$ | **conjectured**: a paper proof; not shown to hold for Wilson |
 | The constant-ratio sequence grows faster than every fixed multiple of $2^k$ | **conjectured**: a paper proof; $3^{10}>50\cdot 2^{10}$ is **reproduced** |
 | The floating-point check of the identity | **reproduced** on the four spectra in `doubling_identity.rs` |
@@ -95,6 +95,15 @@ The terms $2\log Z(x)$ and $2\log Z^v(x)$ cancel. The sign is $\Delta_j=p_j^v-p_
 Proceed by induction on $a$ at $b=0$. The case $a=0$ is $\delta(\beta)=\delta(\beta)$. If the formula holds at transverse sides $(2^am,m)$, one doubling of side $3$ multiplies that value by $2$ and adds $\Delta_3$ at that box. The powers of $2$ in the sum each gain one factor of $2$, and the new term has power $2^0$. This is the formula at $a+1$. The same induction in $b$, starting from the box with side $3$ already equal to $2^am$, gives the second sum and the factor $2^b$ on everything that was already present.
 
 The coefficient of $\Delta_3(x_1,x_2,2^km,m)$ is $2^b\cdot 2^{a-1-k}=2^{a+b-k-1}$. The coefficient of $\Delta_4(x_1,x_2,2^am,2^rm)$ is $2^{b-1-r}$. Under the stated size of each $\Delta$, the first coefficient times $2^{k+1}$ equals $2^{a+b}$, and the second times $2^{a+r+1}$ equals $2^{a+b}$. Adding the resulting terms to $2^{a+b}C_0\theta$ gives the bound. These two arithmetic identities are the content of the integer check in the program.
+
+The other order needs positivity at $(x_1,x_2,m,2^rm)$ for $0\le r\le b$ and at $(x_1,x_2,2^km,2^bm)$ for $0\le k\le a$. The same induction, with the two sides exchanged, gives
+\begin{align*}
+\delta(x_1,x_2,2^am,2^bm)
+&=2^{a+b}\delta(\beta)
++\sum_{r=0}^{b-1}2^{a+b-1-r}\Delta_4(x_1,x_2,m,2^rm)\\
+&\qquad+\sum_{k=0}^{a-1}2^{a-1-k}\Delta_3(x_1,x_2,2^km,2^bm).
+\end{align*}
+Both expressions equal $\delta$ at the final box. A difference $\Delta_4$ in the first expansion is taken at side $3$ already equal to $2^am$. The same index in the second expansion is taken at side $3$ still equal to $m$. The sufficient bound was proved for the first list of boxes only. It is not restated for the second list.
 
 ## 3. What the constant ratio does not give
 
@@ -290,8 +299,8 @@ nice -n 19 grok-desk/build/z2_tables
 - The couplings $(3,1)$ and $(5,1)$ in two dimensions, as direct link sums. They use the closed form of Section 6.
 - A side longer than $6$, a plane larger than $2\times 3$, and a four-dimensional $\mathbb Z_2$ torus.
 - Jordan blocks and complex eigenvalues. Section 9 does not include them.
-- The expansion that doubles side $4$ before side $3$.
 - Whether $C_0\theta$ at the box $(x_1,x_2,m,m)$ follows from the seed. This note does not assume the seed except inside the conjecture of Section 10, where the seed remains a hypothesis.
+- A sufficient bound along the order that doubles side $4$ first. Section 2 writes that expansion and does not feed it into the allowances $\varepsilon_k,\varepsilon'_r$.
 
 ## Questions for a reviewer
 
@@ -307,7 +316,7 @@ nice -n 19 grok-desk/build/z2_tables
 The referee's checks that were actually tried:
 
 - The cancellation was expanded term by term. The two copies of $2\log Z$ and of $2\log Z^v$ cancel, and the remaining terms are $\delta(D_jx)$. Reversing $\Delta_j$ fails that comparison.
-- The cases $(a,b)=(1,0)$, $(2,0)$, and $(1,1)$ were expanded by hand from one doubling at a time. They match the sums. An empty sum at $a=0$ or $b=0$ was included.
+- The cases $(a,b)=(1,0)$, $(2,0)$, and $(1,1)$ were expanded by hand from one doubling at a time. They match the sums. An empty sum at $a=0$ or $b=0$ was included. The order that doubles side $4$ first was expanded by hand at $(a,b)=(1,1)$: it equals $4\delta(\beta)+2\Delta_4(\beta)+\Delta_3(x_1,x_2,m,2m)$. The side-$3$-first value at the same $(a,b)$ is $4\delta(\beta)+2\Delta_3(\beta)+\Delta_4(x_1,x_2,2m,m)$. The two expressions meet only because both equal the final $\delta$, not because the summands match.
 - The fixed-ratio remark was tested against the claim it actually refutes. It refutes sufficiency of $|\Delta|=\eta\delta$ for a prefactor independent of the number of steps. It does not refute the linear bound inside the trace class, and the note does not say that it does.
 - Line by line against the Result: positivity at the named boxes, the definitions of $\delta$, $p_j$, $p_j^v$, and $\Delta_j$, the order of doubling, the allowances on $\Delta_3$ and $\Delta_4$, and the independence of the sums of $\varepsilon$ are each used. The seed is not used. The threshold $1/19$ is not used. The factors $40$ and $44$ are not used.
 - A proof that $v_i\le z_i$ modewise implies $p^v\le p$ was tried and dropped. Increasing the weight on a large eigenvalue can purify, so decreasing that weight can raise the cost. The pair with weights $(200,2)$ and $(200,0)$ is the example that was kept, and the opposite sign is the pure vortex $Z^v=1$. The ratio $1/\delta$ uses $\log(1+u)<u$ and was not replaced by a floating-point value.
