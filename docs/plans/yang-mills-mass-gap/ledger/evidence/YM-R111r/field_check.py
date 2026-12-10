@@ -71,7 +71,8 @@ def main():
             if q not in trivial:
                 continue
             counts[0] += 1
-            counts[1] += (dx and y in (0, 4)) or (dy and x in (0, 4))
+            on_boundary = (dx == 1 and y in (0, 4)) or (dy == 1 and x in (0, 4))
+            counts[1] += on_boundary
             b = link(x, y, dx, dy)
             counts[2] += b != one
             if b == one:
@@ -84,15 +85,19 @@ def main():
                  [(0, 0), (0, 1), (1, 1), (1, 2)]]:
         assert all(q in trivial[p] for p, q in zip(path, path[1:]))
     basis = [tuple(int(k == l) for k in range(4)) for l in range(4)]
+    for u in (iunit, junit):
+        for e in basis:
+            transformed = multiply(multiply(u, e), inverse(u))
+            assert transformed in (e, tuple(-v for v in e))
     fixed = [e for e in basis if all(multiply(u, e) == multiply(e, u) for u in (iunit, junit))]
     assert fixed == [one]
-    print('Block: 40 bonds, 16 boundary, 6 curved links; 25 sites connected by identity links; radius 8.')
+    print('Block: 40 bonds, 16 boundary, 6 nonidentity links; 25 sites connected by identity links; radius 8.')
     print('Common fixed coordinate axes:', fixed)
     a = 8/(3*pi**3)
     kappa = 630000
     logw = -16*log(a)+64+24*log(kappa)-kappa/1436
     assert (sqrt(116)+16)**2 < 718 and logw < -log(2144)
-    print(f'Generator bound {(sqrt(116)+16)**2:.9f}, a {a:.10f}, log(w) {logw:.10f}.')
+    print(f'Squared mismatch coefficient {(sqrt(116)+16)**2:.9f}, a {a:.10f}, log(w) {logw:.10f}.')
     print('FIELD CHECK PASSED')
 
 
