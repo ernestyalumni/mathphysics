@@ -1,13 +1,164 @@
 # YM-R113 sources
 
-No web page was opened for this task on 2026-12-10. No external quotation is recorded. The statements in `notes/YM-R113-literature-placement.md` are taken from the repository files named there.
+Opened on 2026-12-10. A quotation is at most twenty-five words and is taken from the page named on that line. A page whose body was not returned is listed under "Leads, not verified" and supports nothing beyond the sentence that was actually read. Author names and years in the queue were leads until the page was opened.
 
-Repository files read for the extraction, with the lines used:
+## Repository files read for the extraction
+
+These lines support only the claim that the program notes state the sentences of S1–S8. They support no claim about an external paper.
 
 - `notes/YM-R112-seed-area-law-all-sides.md`, lines 7–20 and 43–49. Trace structure, exchange identity, Lemma 1, Lemma 2, Theorem 3.
 - `notes/YM-R107-twisted-tube-seed.md`, Lemma 1, lines 48–50. The trace representation, read as YM-R112 cites it, without the twist.
 - `notes/YM-R107b-seed-implies-tube-area-law.md`, lines 48–66, 77, and 83–94. Lemma A, Theorem 1, Theorem 2, and the corollary at $1/45$.
 - `formal/MAP.md`, line 53. The $44\kappa^2$ recurrence for $\kappa\le 1/45$ in `YMFormal.CollisionSeed`.
 - `PI-BRIEFING-2026-11-30.md`, line 35. The $40\kappa^2$ recurrence for $\kappa\le 1/80$.
+- `notes/YM-R06-tomboulis-ito-seiler.md`, §3.3–§3.7, and `notes/YM-R04-R06-codex-review.md`, findings 18 and 20. Read for special question B. They are the program's own digest and review. The 2007 articles were not re-opened.
 
-These lines support only the claim that the program notes state those sentences. They support no claim about an external paper.
+## Opened external pages
+
+### Tanizaki–Ünsal, arXiv:2201.06166v2, HTML
+
+Address: `https://ar5iv.labs.arxiv.org/html/2201.06166v2`
+
+Quotation, abstract: "We conjecture that the weak-coupling vacuum structure on small $T^{2}\times\mathbb{R}^{2}$ is adiabatically connected to the strong-coupling regime on $\mathbb{R}^{4}$."
+
+Quotation, §2.2: "The perturbative fluctuations are completely gapped under the presence of the 't Hooft flux."
+
+Claim supported: on small $\mathbb{R}^{2}\times T^{2}$ with 't Hooft flux, the authors state a perturbative gap and a semiclassical string tension, equation (1.2), $T_{\mathcal{R}}(\theta)=E_{0}(\theta+2\pi|\mathcal{R}|)-E_{0}(\theta)$. Adiabatic continuity to $\mathbb{R}^{4}$ is stated as a conjecture. This is not a theorem, and it is not the seed.
+
+### de Forcrand–von Smekal, hep-lat/0107018, HTML
+
+Address: `https://ar5iv.labs.arxiv.org/html/hep-lat/0107018`
+
+Quotation, introduction: "one obtains the free energies in the presence of fixed units of electric flux."
+
+Quotation, summary: "below $T_{c}$, the free energy of electric fluxes diverges linearly with the length $L$."
+
+Claim supported: their equations (10)–(13) write the $SU(2)$ discrete Fourier relation between twist-sector partition functions and electric-flux partition functions. They attribute the construction to 't Hooft, Nucl. Phys. B153 (1979) 141, their reference [6]. That 1979 body was not opened, so the attribution is theirs. The linear divergence below $T_{c}$ is their numerical conclusion, not a proof. Their reference [8] names van Baal, Commun. Math. Phys. 85 (1982) 529, which was not opened.
+
+### Kovács–Tomboulis, hep-lat/0002004, HTML
+
+Address: `https://ar5iv.labs.arxiv.org/html/hep-lat/0002004`
+
+Quotation, after (4): "confining behavior for the vortex free energy is a sufficient condition for linear asymptotic quark confinement."
+
+Claim supported: equation (2) defines $\exp(-F_{\mathrm{mg}}(\tau))=Z_{\Lambda}(\tau)/Z_{\Lambda}$. Equation (3) states $\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}}(-1))$ for $N=2$. Equation (4) states $\langle\mathrm{tr}\,U[C]\rangle\le\bigl(\exp(-F_{\mathrm{el}})\bigr)^{A_{C}/A}$ for a reflection-positive plaquette action. The sentence before (4) attributes the bound to their reference [6], E. T. Tomboulis and L. G. Yaffe, Commun. Math. Phys. 100 (1985) 313. That 1985 body was not opened. Their reference [7] is L. G. Yaffe, Phys. Rev. D21 (1980) 1574, which was not opened. The three large-volume alternatives (a), (b), and (c) after (2) are a classification they state, not a derivation from a doubling cost.
+
+### Simon, Commun. Math. Phys. 77 (1980), download
+
+Address: `https://projecteuclid.org/journalArticle/Download?urlId=cmp/1103908399`
+
+The download returned a partial, uncorrected text extraction. The header in that extraction and the Project Euclid record identify the paper. A catalog page at `http://dml.mathdoc.fr/item/1103908399` prints volume 71 for the same identifier; the extraction prints page 113 and the author B. Simon, which agrees with volume 77, pages 111–126, and not with volume 71. The volume used here is 77.
+
+Quotation, Theorem 1.3, page 113 of the extraction: "the mass gap of $f$ is at least $m_{0}$, and, thus it is positive."
+
+Claim supported: Theorem 1.3, as extracted, says that a translation-invariant nonnegative bounded function, bounded through coefficients on a finite set inside a ball of radius $R$ whose coefficients sum to $A_{0}<1$, decays exponentially, with rate read off from $A_{0}$, and therefore has a positive mass gap. This is a criterion for a spin correlation. It is not a bound on $\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^{n})^{2}$. The printed inequality should be checked against the PDF; the extraction garbles the description of the set $B$.
+
+### Martinelli–Olivieri, Commun. Math. Phys. 161 (1994), 447–486, opening page
+
+Address: `https://projecteuclid.org/JournalArticle/PreviewFirstPage?urlid=cmp/1104270006`
+
+The same opening was returned by the download address `https://projecteuclid.org/journalArticle/Download?urlid=cmp/1104270006`. The article past the opening was not read.
+
+Quotation, abstract: "In particular some finite size conditions are discussed, together with their implications for the Gibbs measures."
+
+Claim supported: the abstract says that finite-size conditions and their consequences for Gibbs measures and for Glauber dynamics are discussed, and that complete analyticity in the sense of Dobrushin and Shlosman asks for mixing on regions of arbitrary shape. The conditions themselves were not read. This is not the purity.
+
+### Dobrushin–Shlosman 1985, abstract only
+
+Address: `https://link.springer.com/chapter/10.1007/978-1-4899-6653-7_20`
+
+The landing page was retrieved by search. A direct fetch redirected to a login page. The chapter body was not opened.
+
+Quotation, abstract: "if for some $V$ the condition $C_{V}$ holds for the interaction $U$, then the Gibbs State with this interaction is unique."
+
+Claim supported: the abstract announces a finite-volume condition implying uniqueness of the Gibbs state. The condition $C_{V}$ was not read. This is not the purity, and it is not a gauge-theory statement.
+
+### 't Hooft 1979, abstract only
+
+Address: `https://www.sciencedirect.com/science/article/abs/pii/0550321379905959`
+
+The landing page returned the abstract. The article body was not opened. The same abstract is on the INSPIRE record `https://inspirehep.net/literature/140045`, which attaches no full text. Published in Nucl. Phys. B153 (1979) 141–160, as both records state.
+
+Quotation, abstract: "The free energy of the system satisfies an exact duality equation, following from Euclidean invariance."
+
+Claim supported: the abstract asserts an exact duality equation for the free energy of electric and magnetic flux in a periodic box, for $SU(N)$, and the conclusion that for $N\le 3$ one cannot have both electric and magnetic confinement. The equation was not read.
+
+### 't Hooft 1978, abstract only
+
+Address: `https://www.sciencedirect.com/science/article/abs/pii/0550321378901530`
+
+The landing page returned the abstract. The article body was not opened. Nucl. Phys. B138 (1978) 1–25, as that page states.
+
+Quotation, abstract: "It is shown that quarks are then permanently confined."
+
+Claim supported: the abstract says this for $2+1$ dimensional non-abelian gauge theories, after a vacuum expectation value for the topological fields. The argument was not read. It is not a lattice theorem and not S5.
+
+### 't Hooft 1981, download
+
+Address: `https://projecteuclid.org/journalArticle/Download?urlid=cmp/1103920245`
+
+A partial extraction of Commun. Math. Phys. 81 (1981) 267–275. A catalog page prints volume 79 for the same identifier; the extraction prints volume 81, pages 267–275.
+
+Quotation, abstract: "Gauge-invariant twists can be introduced in these boundary conditions, to be labeled with integers."
+
+Claim supported: twists on the hypertorus are labeled by integers $n_{\mu\nu}$ modulo $N$, and the abstract states classical solutions of $G_{\mu\nu}=0$ or of the self-dual equation, the latter when the periods satisfy relations. A theorem in the extraction begins "Whenever $n_{\mu\nu}$ satisfies (3.1) and $N$ is not divisible by a prime number squared." Its conclusion was not fully extracted. This is a classical construction, not a quantum gap and not the seed.
+
+### Fröhlich–Israel–Lieb–Simon 1978, opening page
+
+Address: `https://projecteuclid.org/JournalArticle/PreviewFirstPage?urlid=cmp/1103904299`
+
+Quotation, abstract: "We systematize the study of reflection positivity in statistical mechanical models."
+
+Claim supported: the abstract of Commun. Math. Phys. 62 (1978) 1–34 announces a general treatment of reflection positivity, infrared bounds, and chessboard estimates, illustrated on long-range spin models. The body was not read. This is not the nonnegativity of a gauge doubling cost.
+
+### Lieb 1980, abstract only
+
+Address: `https://link.springer.com/article/10.1007/BF01982712`
+
+The landing page was retrieved by search. A direct fetch redirected to a login page. Commun. Math. Phys. 77 (1980) 127–135, as that page states. The body was not opened. The Project Euclid issue list at `https://www.projecteuclid.org/journals/communications-in-mathematical-physics/volume-77/issue-2` names the article and was not the article.
+
+Quotation, abstract: "a finite algorithm can be given to compute the transition temperature to any desired accuracy."
+
+Claim supported: the abstract refines Simon's Ising inequality by replacing a correlation with one computed inside the separating set. This is not the purity.
+
+### Mack–Petkova 1979, abstract only
+
+Address: `https://www.sciencedirect.com/science/article/abs/pii/0003491679903464`
+
+The same abstract is on `https://inspirehep.net/literature/132702`. The body was not opened. Both records give Ann. Phys. 123 (1979) 442. A second DOI seen in search was not used.
+
+Quotation, abstract: "confinement of static quarks is true in our $SU(2)$ model whenever it holds for the corresponding $Z_{2}$-model."
+
+Claim supported: the abstract announces an inequality between Wilson loops of an $SU(2)$ lattice theory and the theory with variables restricted to $Z_{2}$, and says the high- and low-temperature phases are distinguished by the 't Hooft disorder parameter. The inequality was not read. This is not S5 and not S7.
+
+### Zohar–Burrello, arXiv:2401.01930v2, HTML retrieved by search
+
+Address: `https://arxiv.org/html/2401.01930v2`
+
+Quotation, after the formula for $\bar S_{2}$: "It allows to calculate the second normalized Rényi entanglement entropy in the thermodynamic limit."
+
+Claim supported: the second Rényi entropy computed there is the entanglement entropy of a spatial region in a tensor-network state of a lattice gauge theory, expressed through a transfer operator. It is not $\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^{n})^{2}$, and it is not used as a finite-size criterion for a mass gap.
+
+### Ignatyuk–Moina, arXiv:2412.17662, abstract
+
+Address: `https://arxiv.org/abs/2412.17662`
+
+Quotation, abstract: "The Rényi statistics is applied for a description of finite size effects in the 1D Ising model."
+
+Claim supported: the Rényi object here is a $q$-deformed ensemble for the one-dimensional Ising model. It is not the thermal purity of a transfer operator.
+
+## Leads, not verified
+
+These were looked for and not opened. They support nothing.
+
+- Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313–341, the article body. Kovács–Tomboulis attribute their equation (4) to it. The body was not returned.
+- 't Hooft, Nucl. Phys. B153 (1979) 141 and Nucl. Phys. B138 (1978) 1, the article bodies. The duality equation and the algebra of topological operators were not read.
+- Dobrushin–Shlosman, the 1985 chapter body, including the condition $C_{V}$.
+- Lieb, Commun. Math. Phys. 77 (1980) 127, the article body.
+- Martinelli–Olivieri, Commun. Math. Phys. 161 (1994) 447 and 487, past the opening page of part I.
+- Yaffe, Phys. Rev. D21 (1980) 1574.
+- Münster on vortex free energies. Not found as an opened page.
+- Seiler's 1982 lecture notes.
+- Lüscher on the small-volume mass spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529.
+- González-Arroyo on twisted boxes.
+- Osterwalder–Seiler 1978 and Borgs–Seiler 1983. Left to the YM-R07 table; not re-opened here, and not used.
