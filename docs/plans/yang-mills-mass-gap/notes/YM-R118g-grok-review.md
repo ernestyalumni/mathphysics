@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R118g.md](..
 
 ## Result
 
-Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. This is not yet a verdict on Theorems 2 and 3.
+Items 1 to 3 are the attempt, written before the proof. Items 4 and 5 are the check of that proof. Item 6 is the transverse transfer representation. Item 7 is the cost conditions. This is not yet a verdict on Theorems 2 and 3.
 
 Lemma 1, as copied from the Result of YM-R118, says: let $j\in\{3,4\}$ and let $x$ be a box with $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every integer $i\ge1$,
 $$
@@ -18,6 +18,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 4. **The written proof is correct once $\delta(x)\ge0$ is assumed.** Let $p_j(x)\ge0$, $p_j^v(x)\ge0$, $\delta(x)\ge0$, $Q\le\frac19$, and let the vortex cost obey (S$^v$): a vortex cost at most $\frac19$ doubles to at most $\frac{29}{50}$ times its square. Then the bound of Lemma 1 holds for every $i\ge1$. The bookkeeping constant is exact: $\frac{15}{29}\cdot\frac{29}{50}=\frac{3}{10}$. The displayed lemma, and the Result sentence that the proof uses only the trace property, do not state $\delta(x)\ge0$. The proof uses it in its first sentence. For the Wilson theory that sign is input (A), $Z^v<Z$ on every box, and it has to be in hand at the box where Lemma 1 is applied.
 5. **Inside $Q\le\frac19$, the ordered scan finds no violation.** On $126839$ ordered samples (vortex weight at most the untwisted weight on each listed eigenvalue, or, for the rank-one and two-point families, $Z^v\le Z$ as values), no sample with $Q\le\frac19$ breaks the bound, through eight doublings, and through sixteen for the two-point family. The largest ratio of the two sides on $0.05\le Q\le\frac19$ is $0.99791638$, at the two-point sample with $Q=0.111$. The printed maximum $1$ for all $Q\le\frac19$ is the program's convention when both sides are below the tolerance; it sits at $Q=0$. The smallest $Q$ at which this scan finds a violation is $0.1674$, on a two-level vortex trace against a rank-one untwisted trace, first at the third doubling. The largest clean $Q$ in the scan is $27.55$. That number is not a threshold: easy spectra remain inside the bound at large $Q$. No integer-multiplicity sample in the scan breaks (S) at a cost of at least $10^{-4}$. A coefficient $\frac1{100}$, which is not a multiplicity, does break (S) at a cost below $\frac19$.
 6. **Transverse transfer representation, conditional on the untwisted temporal kernel.** For $\beta>0$ and $j\in\{3,4\}$, with the other three sides fixed, $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{x_j}$. The operator $\mathsf T_{j,v}$ does not depend on the time slice. It is $\mathsf M_v\mathsf K\mathsf M_v$, where $\mathsf K$ is the temporal kernel of the theory with every sign $+1$ and $\mathsf M_v$ multiplies by a positive continuous function. Positive-semidefiniteness and the continuous kernel are inherited from $\mathsf K$. Trace class is the Mercer sentence in the proof of Lemma 1 of YM-R107, applied to this product; that sentence was not re-proved. The same product with time along direction $1$ or $2$ puts the reversed signs into $\mathsf K$, and the character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive. This representation holds for compact $U(1)$ by the same slicing, so it does not distinguish $SU(2)$ from $U(1)$.
+7. **Cost conditions, conditional on the seed.** Assume $(\star)$ of YM-R112 and estimate (S), with $\theta\le\frac12$. Then (C1), (C2), and (C3) hold for every $k\ge0$, and (C4) holds for every $k\ge0$ in the form stated in the proof of Proposition 5. (C4) is not in the list in Section 3 of YM-R118. The boxes $(N,2N,N,b)$ for $b\in I_k$ and $(N,2N,a,N)$ for $a\in I_{k+1}$ meet Lemma 2 of YM-R112 at index $K=k+4$. The use of (C4) inside the proof of Proposition 5 is not part of this item.
 
 ## Labels
 
@@ -34,6 +35,7 @@ The same Result says that the proof uses only that $Z^v$, like $Z$, is the trace
 | `doubling_cost_sharp` for a genuine spectrum | not re-proved here; the statement was read in `formal/YMFormal/ShortSide.lean` |
 | $Z^v=\operatorname{Tr}\mathsf T_{j,v}^{x_j}$ for $j\in\{3,4\}$, with $\mathsf T_{j,v}$ independent of the slice | **conjectured**: a paper argument in Section 3; positive-semidefiniteness is conditional on claim C23 as used in Lemma 1 of YM-R107; the Mercer sentence was not re-proved |
 | The character coefficients of $e^{-\beta a_0}$ alternate if those of $e^{\beta a_0}$ are positive | **conjectured**: a paper argument (the substitution $\varphi=\pi-\theta$) |
+| (C1), (C2), (C3), and (C4) for every $k\ge0$ and every $\theta\le\frac12$, assuming $(\star)$ and (S) | **conjectured**: a paper argument in Section 4; the exponent comparisons for $k\le40$ and the corner $5\cdot49<256$ are **reproduced** |
 | Theorems 2 and 3, Corollary 4, Proposition 5, and the induction on the grid | read in part, not checked |
 | The seed; a mass gap; uniqueness of the Gibbs state | not addressed (open) |
 
@@ -259,6 +261,50 @@ because $\sin((n+1)\pi-(n+1)\theta)=-(-1)^{n+1}\sin((n+1)\theta)=(-1)^n\sin((n+1
 
 For compact $U(1)$, write $e^{\beta\cos\theta}=\exp\big(\frac\beta2(e^{i\theta}+e^{-i\theta})\big)$ and expand the exponential. Every Fourier coefficient is a sum of nonnegative terms when $\beta>0$. A product of such functions has nonnegative Fourier coefficients, and integrating out a time-link angle keeps the coefficients of the remaining angles nonnegative, so the temporal kernel is a nonnegative operator. A stack of spatial plaquettes again enters only through a positive multiplication operator. The representation of Section 3.1 is true for $U(1)$. It is not a step that distinguishes $SU(2)$ from $U(1)$, and YM-R118 does not use it as one: the seed remains the hypothesis.
 
+## 4. The cost conditions
+
+Conditional on the seed $\kappa(t)\le\kappa_0\le\frac1{80}$. Let $\theta=40\kappa_0\le\frac12$, $n_k=2^{k+3}t$, $w_k=2^{2k+5}t$, $N=n_{k+1}=2^{k+4}t$, and $R_k=\frac13100^{-4^k}$. The sets $I_k$ are those of Theorem 2 of YM-R118. Lemma 2 of YM-R112 is the statement $(\star)$ read in that note: for $\ell_3,\ell_4$ dyadic multiples of $t$, each at least $2t$, and for $n=2^Kt$,
+$$
+p_1(n,2n,\ell_3,\ell_4)\le\max\Big\{1,\frac{\ell_3}n-1\Big\}\max\Big\{1,\frac{\ell_4}n-1\Big\}\frac{\theta^{2^K}}{40}.
+$$
+The factor $\max\{1,\ell/n-1\}$ is nondecreasing in $\ell$. Estimate (S) is used as stated in Section 1 of YM-R118 and is not re-proved here. The decimal logarithms in the proof of (C2) and (C3) in YM-R118 (the terms $-4.1$, $0.8$, $-13.29$, $-3.17$, and the phrase "19 binary orders") are not reused. The bound below is coarser and is enough.
+
+### 4.1. Where (C4) is, and which boxes meet Lemma 2
+
+Section 3 of YM-R118 states (C1), (C2), and (C3). It does not state (C4). The fourth condition is in the proof of Proposition 5: for $b\in I_k$, $p_3(n_k,2n_k,w_k,b)\le R_k^2$, and likewise $p_4(n_k,2n_k,a,w_k)\le R_k^2$ for $a\in I_k$.
+
+The box $(N,2N,N,b)$ with $b\in I_k$ is the box at which (C2) calls $(\star)$. Here $N=2^{k+4}t$, so the index in Lemma 2 is $K=k+4$. The transverse sides are $N$ and $b$. Both are dyadic multiples of $t$. Since $k\ge0$, $N\ge2t$, and $b=2^jt$ with $1\le j\le2k+6$, so $b\ge2t$. Lemma 2 applies. The side $N$ contributes $\max\{1,N/N-1\}=1$. The side $b$ contributes at most $2^{k+2}-1$, because $2w_k/N=2^{k+2}$ and $2w_k$ is the largest element of $I_k$.
+
+The box $(N,2N,a,N)$ with $a\in I_{k+1}$ is the box at which (C3) calls $(\star)$. The same index $K=k+4$ applies. The side $a$ is a dyadic multiple of $t$ and at least $2t$, and the largest element of $I_{k+1}$ is $8w_k$, with $8w_k/N=2^{k+4}$. The side $N$ again contributes the factor one. Lemma 2 applies.
+
+The width identities used here are $2w_k/n_k=2^{k+3}$, $w_k/N=2^{k+1}$, $2w_k/N=2^{k+2}$, $w_k/n_k=2^{k+2}$, and $8w_k/N=2^{k+4}$. Each is an equality of exponents.
+
+### 4.2. (C1)
+
+For $a,b\in I_k$, $(\star)$ at $n=n_k$ gives
+$$
+p_1(n_k,2n_k,a,b)\le(2^{k+3}-1)^2\,\frac{\theta^{2^{k+3}}}{40}\le(2^{k+3}-1)^2\,\frac{1}{40\cdot2^{2^{k+3}}},
+$$
+the second step because $\theta\le\frac12$. This is at most $\frac1{200}$ once $5(2^{k+3}-1)^2\le2^{2^{k+3}}$. At $k=0$ the inequality is $5\cdot49=245<256=2^8$. For $k\ge1$, $(2^{k+3}-1)^2<2^{2k+6}$ and $5<8$, so it is enough that $2k+9\le2^{k+3}$. At $k=1$ this is $11\le16$. If it holds at $k$, then $2(k+1)+9=2k+11\le2^{k+3}+2\le2^{k+4}$. Thus (C1) holds for every $k\ge0$ and every $\theta\le\frac12$.
+
+### 4.3. The iteration of (S)
+
+Let $0\le e_0\le\frac19$ and $\alpha=\frac{29}{50}$. If a cost is at most $e_0$, then $m$ applications of (S) produce a cost at most $\alpha^{2^m-1}e_0^{2^m}$. The exponent of $\alpha$ is $1+2+\cdots+2^{m-1}=2^m-1$. Since $\alpha<1$ and $m\ge1$, this is strictly less than $e_0^{2^m}$. Each intermediate upper bound is at most $e_0$, so (S) may be applied at every step as soon as $e_0\le\frac19$.
+
+For (C2) one has $m=k+1$ and $e_0\le(2^{k+2}-1)/(40\cdot2^{2^{k+4}})$. For (C3), $m=k+1$ and $e_0\le(2^{k+4}-1)/(40\cdot2^{2^{k+4}})$. For (C4), $m=k+2$ and $e_0\le(2^{k+3}-1)/(40\cdot2^{2^{k+3}})$. In all three cases $e_0<\frac19$. Indeed $9(2^{q}-1)<2^{q+4}$ and $40\cdot2^{E}>2^{E+3}$, so the comparison reduces to $q+1\le E$ with room: for (C2), $k+3\le2^{k+4}$; for (C3), $k+5\le2^{k+4}$; for (C4), $k+4\le2^{k+3}$. Each holds at $k=0$ and passes to $k+1$ because the right side at least doubles.
+
+### 4.4. The comparison with $R_k^2$
+
+Write $R_k^2=1/(9\cdot100^{2\cdot4^k})$ and $100^{2^{2k+1}}=2^{2^{2k+2}}5^{2^{2k+2}}$. Dropping the factor $\alpha^{2^m-1}<1$, it is enough to show $e_0^{2^m}\le R_k^2$. Replace $2^{k+r}-1$ by $2^{k+r}$, $9$ by $2^4$, and $5$ by $2^3$, and drop the positive power of $5$ that $40^{2^m}$ contributes on the other side. The resulting comparison of powers of two is
+\begin{align*}
+\text{(C2)}\quad&(k-1)2^{k+1}+4\le2^{2k+4},\\
+\text{(C3)}\quad&(k+1)2^{k+1}+4\le2^{2k+4},\\
+\text{(C4)}\quad&k\cdot2^{k+2}+4\le2^{2k+4}.
+\end{align*}
+At $k=0$ these are $2\le16$, $6\le16$, and $4\le16$. For (C3), the step from $k$ to $k+1$ has nonnegative slack $k\cdot2^{k+2}+12$. For (C4), the slack is $(k-1)2^{k+3}+12$, which is positive for $k\ge0$ (at $k=0$ it is $4$). For (C2), the bases $k=0,1,2$ are $2\le16$, $4\le64$, and $12\le256$, and for $k\ge2$ the step has slack $(k-2)2^{k+2}+12\ge12$. Therefore $e_0^{2^m}<R_k^2$ is more than enough, and the iterated cost is strictly below $R_k^2$, for every $k\ge0$ and every $\theta\le\frac12$.
+
+The same argument gives (C2) and (C3) as stated in YM-R118, and (C4) as stated in the proof of Proposition 5. It does not check the use of (C4) inside that proof. That use is item 8 of the packet.
+
 ## Evidence
 
 Binaries are built in a scratch folder outside the repository.
@@ -271,6 +317,15 @@ nice -n 19 build/lemma1_attempt
 ```
 
 The transcript ends with `ALL CHECKS PASSED`. It records $1957/720>2$, $3<2^9$, the two integers in the comparison of $(33/32)^{18}$ with $1957/720$, the identity $2049^2=2^{22}+2^{12}+1$, the comparison $800>3$, and the budget comparisons $841\cdot200<202500$ and $116\cdot10<399\cdot3$. The inequality $e<3$ is the series argument in Section 1.1, not a line of the program.
+
+- `ledger/evidence/YM-R118g/cost_bounds.rs`, output `ledger/evidence/YM-R118g/cost_bounds.txt`.
+
+```
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R118g/cost_bounds.rs -o build/cost_bounds
+nice -n 19 build/cost_bounds
+```
+
+The transcript ends with `ALL CHECKS PASSED`. It checks $5\cdot49<256$, $200\cdot49<40\cdot256$, the exponent comparisons of Section 4 for $k\le40$, and the five width ratios.
 
 - `ledger/evidence/YM-R118g/lemma1_scan.rs`, output `ledger/evidence/YM-R118g/lemma1_scan.txt`.
 
@@ -285,7 +340,7 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 - Estimate (S) for a genuine spectrum was not re-proved. `doubling_cost_sharp` was not rebuilt. The positive half of Section 1.2 and the check in Section 2 both assume it.
 - The scan does not exhaust the trace class. Integer weights stop at $6$ and $3$, the two-point search is one curve, and only that curve is doubled sixteen times. A violation at the ninth doubling of some other spectrum, with $Q\le\frac19$, is not ruled out.
-- Item 3 is Section 3 of this note. The manuscript proposition cited as C23 was not opened. Items 4 through 11 have not been started. Sections 3 and 4 of YM-R118, and the first lines of the proof of Proposition 5, were read and not checked. The cost conditions, the inputs (B), (F), and (W), the induction, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked.
+- Items 3 and 4 are Sections 3 and 4 of this note. The manuscript proposition cited as C23 was not opened. The decimal logarithms in (C2) and (C3) of YM-R118 were not recomputed; the power-of-two bound replaces them. Items 5 through 11 have not been started. The inputs (B), (F), and (W), the induction on the grid, Theorem 3, Corollary 4, the rest of Proposition 5, the rest of `WideTori.lean`, and the three-dimensional $\mathbb Z_2$ tests are unchecked. Sections 3 and 4 of YM-R118 were read. The arithmetic of the induction was not checked.
 - The seed is not decided. There is no verdict yet.
 
 ## Questions for a reviewer
@@ -296,4 +351,4 @@ The transcript ends with `ALL CHECKS PASSED`. The lines used above are the unord
 
 ## Self-review
 
-The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups.
+The sign $\delta(x)\ge0$ was the condition most likely to have been dropped. The multiplicity pair meets every hypothesis that the displayed lemma states and breaks the bound, so the dropped sign is necessary. The same pair is outside $g\le f$, which is what the Lean statement and the sentence after the proof both require. The arithmetic of $\Phi_m$ was checked as integer identities, including the reduction to $\frac{3}{10}$ that the proof does not write. The numerical test was not the family used to invent the constant: the two-point curve, the integer grids, and the real-weight grids were built after the proof had been read, and the weight $\frac1{100}$ was chosen because a fractional coefficient is the failure mode that `Spectrum` excludes. No ordered sample with $Q\le\frac19$ broke the bound. The clean value $27.55$ was not promoted to a threshold. Theorem 2 is not claimed. The transfer representation was checked by writing the temporal plaquettes that meet $\Sigma_{12}$: there are none when time is direction $3$ or $4$, and there are some when time is direction $1$ or $2$. The character substitution $\varphi=\pi-\theta$ was checked on $\chi_0$ and $\chi_1$ before being written for every $n$. The representation was then tested against compact $U(1)$ and does not distinguish the groups. For the cost conditions, the replacement of $5$ by $8$ and of $9$ by $16$ was the step most likely to lose the inequality. The resulting exponent comparison still closes, the slack of each inductive step was expanded, and `cost_bounds.rs` checks the comparison for every $k\le40$. The phrase "19 binary orders" was not adopted as a proved margin.

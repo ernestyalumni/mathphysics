@@ -1,0 +1,9 @@
+ok: (C1) at k=0: 5*49 < 2^8
+ok: (C1) fraction: 200*49 < 40*256
+ok: exponent comparisons for k=0..=40
+ok: 2 w_k / n_k = 2^{k+3}
+ok: w_k / N = 2^{k+1}
+ok: 8 w_k / N = 2^{k+4}
+ok: w_k / n_k = 2^{k+2}
+ok: 2 w_k / N = 2^{k+2}
+ALL CHECKS PASSED
