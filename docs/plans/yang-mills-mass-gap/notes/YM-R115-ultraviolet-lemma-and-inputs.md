@@ -1,6 +1,6 @@
 # YM-R115. The missing ultraviolet lemma, restated
 
-Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. This note restates the missing ultraviolet lemma in the section "Remaining gap" of `notes/YM-R110-twisted-uv-reading.md`, lines 37–51, and checks that restatement against `notes/YM-R107-twisted-tube-seed.md` (Theorem 8 and lines 33–42, 65–70, 84–95, 133–155, and 182), both read for this draft. It does not prove the lemma. No external paper was opened for this task. The four statuses of the program are unchanged. The seed, uniqueness across volumes, and the mass gap remain open.
+Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. This note restates the missing ultraviolet lemma in the section "Remaining gap" of `notes/YM-R110-twisted-uv-reading.md`, lines 37–51, and checks that restatement against `notes/YM-R107-twisted-tube-seed.md` (Theorem 8 and lines 33–42, 65–70, 84–95, 133–155, and 182), both read for this draft. It does not prove the lemma. The external pages opened for the estimate list are recorded in `ledger/evidence/YM-R115/sources.md`. The four statuses of the program are unchanged. The seed, uniqueness across volumes, and the mass gap remain open.
 
 ## Result
 
@@ -54,7 +54,9 @@ $$
 $$
 For any bare coupling bounded below by a positive constant, and along any trajectory with $\beta\ell^2\to\infty$, this lower bound tends to $0$ as $\ell\to\infty$. No positive continuum string tension follows. Theorem 10's area-law upper bound on rectangular Wilson loops uses the same tension in the exponent, so its explicit rate per physical area tends to $0$ for the same reason. The prefactor $9^{T/L}$ depends on the aspect ratio of the loop only.
 
-What the budget still does not give is stated in YM-R110 and remains part of the result. The public Wilson family, the construction, and the continuum limit fix a periodic law and a single period. A continuum statement on $\mathbb{R}^{2}\times T^{2}$ would need twisted rectangular rows, their limits with two compact directions, and Wilson-loop limits. The Gaussian cost of the fine shape $(3\ell,6\ell,\ell,\ell)$ at $\beta\to\infty$ is a different number, already controlled for each fixed $\ell$ by Theorem 9 once $\kappa_G<1/19$, with a non-effective $\beta_0$. Computing it does not prove the budget at the running coupling. This draft does not claim a positive continuum string tension, a continuum limit, or the four-dimensional seed.
+What the budget still does not give is stated in YM-R110 and remains part of the result. The public Wilson family, the construction, and the continuum limit fix a periodic law and a single period. A continuum statement on $\mathbb{R}^{2}\times T^{2}$ would need twisted rectangular rows, their limits with two compact directions, and Wilson-loop limits. The Gaussian cost of the fine shape $(3\ell,6\ell,\ell,\ell)$ at $\beta\to\infty$ is a different number, already controlled for each fixed $\ell$ by Theorem 9 once $\kappa_G<1/19$, with a non-effective $\beta_0$. Computing it does not prove the budget at the running coupling.
+
+The estimates that would prove the budget are listed below as E1–E5. None of the pages opened in this draft supplies them. The nearest stability bound that was opened, Corollary 1 of arXiv:1304.0705v1, controls one partition function by an extensive multiple of the volume. That does not bound the combination $2d_B-d_D$. This draft does not claim a positive continuum string tension, a continuum limit, or the four-dimensional seed.
 
 ## Labels
 
@@ -67,6 +69,9 @@ What the budget still does not give is stated in YM-R110 and remains part of the
 | The physical lower bound tending to $0$ | read from Theorem 7 (b). The factor $72=8\cdot3^2$ is arithmetic in this note, checked against lines 93–95 |
 | $\kappa_G(3;6,1,1)>1/19$ | reproduced by the program below. Not an enclosure |
 | The sharpened majorant $\max\bigl(2\log(1+q),-\log(1-q)\bigr)$ | proved in this note from $0\le r\le q<1$, and tested on a grid |
+| E1–E5, as a list of what a proof of the budget would need | stated in this note. Not proved |
+| Dimock's Corollary 1 is an extensive bound and does not give $2d_B-d_D$ | read from arXiv:1304.0705v1, (225), opened in this session |
+| The Bałaban and Magnen–Rivasseau–Sénéor sentences in the estimate list | source-claims, from the pages named in the evidence file. Equation numbers that were not on those pages are not claimed |
 | The lemma as a theorem of this note | not claimed. No proof is given |
 | A continuum mass gap on $\mathbb{R}^{4}$, a positive physical string tension, or a limit of the measures on $\mathbb{R}^{2}\times T^{2}$ | not claimed |
 | The four-dimensional seed | open. Not claimed |
@@ -91,20 +96,39 @@ since $na=3s$. The product $8\cdot9$ is $72$. The factor $8$ was not recomputed 
 
 The comparison masses $G_X$ are the Gaussian masses of the twisted $SU(2)$ complex in Section 6 of YM-R107. Line 16 of that note records the step that fails for $U(1)$: a center twist is not absorbed by a flat connection, and the neutral photon keeps its zero modes. The budget is a comparison with those masses. It is not a group-blind estimate, and this draft adds no new infrared mechanism.
 
-YM-R110's negative reading of the November source is not repeated. The Result of that note is that the November construction does not give the flux-resolved comparison, even if its stability bounds are reproduced on twisted rectangles. This draft uses that conclusion as a premise it does not re-audit. The constructive locators in the section "Constructive literature, opened at source" of YM-R110 are not re-opened here.
+YM-R110's negative reading of the November source is not repeated. The Result of that note is that the November construction does not give the flux-resolved comparison, even if its stability bounds are reproduced on twisted rectangles. This draft uses that conclusion as a premise it does not re-audit. The locators in that note are checked only to the extent of the pages listed in the evidence file.
+
+## Estimates the lemma asks for
+
+Each item is an estimate, not a mechanism. The step that distinguishes $SU(2)$ from $U(1)$ is E2. Line 16 of YM-R107 records that a center twist is not absorbed by a flat $U(1)$ connection and that the neutral photon keeps its zero modes. An estimate that holds for both groups does not prove E2.
+
+**E1. One bare coupling.** The partition functions of $B$ and of $D$ are taken at the same bare coupling. A running coupling along a single renormalization sequence is not this comparison. The nearest opened statement is the abstract of Bałaban, Communications in Mathematical Physics 109 (1987), 249–301: the analysis is restricted to a small-field approximation, and a coupling-constant renormalization is defined by recursive equations. The distance is that those equations renormalize one sequence. They do not compare two rectangles. Equations (0.1) and (0.2) on pages 251–252 were not in the text returned for that article.
+
+**E2. Expansion about the four twist-eating orbits, uniform in the cutoff.** After a common factor per site, the singly twisted density on each fixed coarse grid is $\exp(-t f_X+R_X)$, with $t\to\infty$ as $s\downarrow 0$. The four orbits of Section 6 of YM-R107 sit at height zero. In tubes whose radius does not shrink with the cutoff, the Taylor remainder is cubic and the Hessian is bounded below by a positive multiple of the identity on the normal space. On that normal space, $e^{-u}H_W\le H_{f_X}\le e^{u}H_W$ with $H_W=d_1^*d_1/4$ and with $u$ small, uniformly in the cutoff. This is the sufficient shape written in YM-R110, line 49. The opened small-field statement in E1 does not say that the expansion is about a twist-eating background. An expansion about the identity misses the four orbits, and for $U(1)$ those orbits are absent.
+
+**E3. Gaps outside the tubes, including the doubly twisted density.** Outside the tubes, $f_X\ge c>0$ uniformly in the cutoff. The doubly twisted density, with the same bulk factor and a bounded remainder, has a uniform positive gap, and that gap forces $q=o(1)$. Two opened statements sit near this and do not give it. The abstract of Bałaban, Communications in Mathematical Physics 119 (1988), 243–285, says that the complete effective densities, including large-field domains, are controlled for superrenormalizable models. Four-dimensional Yang–Mills is not superrenormalizable, and the abstract does not treat a doubly twisted rectangle. The first page of Bałaban, Communications in Mathematical Physics 122 (1989), 355–392, states Theorem 1: if the effective couplings lie in a sufficiently small interval $(0,\gamma]$, the effective densities have the form and the bounds of Section 2 of the cited part [III]. The same page says that Theorem 2 of [I] removes the small-coupling assumption by inequality (0.31) of [II]. That inequality was not opened. Theorem 1 is ultraviolet stability of one sequence of densities. It is not a gap for the doubly twisted Wilson density. Equation (2.23), Corollary 3, and equation (0.1) were not in the text returned.
+
+**E4. A ratio of normalizations, not an extensive bound.** The combination that must lie under $1/19-k$ is $2d_B-d_D$ together with the sign term. In particular the log-normalizations contribute only through $2c_B-c_D$, and that contribution has to be part of $h$. The nearest opened bound is Corollary 1 of Dimock, arXiv:1304.0705v1, equation (225), for the three-dimensional scalar $\phi^4$ theory on a torus, after a choice of counterterms, with $\bar\mu=1$ and $\lambda$ small:
+$$
+\exp\bigl(-\lambda^{\eta}\mathrm{Vol}\bigr)\ \le\ \frac{Z_{M,N}}{Z_{M,N}(0)}\ \le\ \exp\bigl(\lambda^{\eta}\mathrm{Vol}\bigr).
+$$
+The same HTML identifies $Z_{M,N}(0)$ as the theory with $\lambda_0=0$ and no counterterms. The bound is extensive. Applied separately on $B$ and on $D$, with the volume of $D$ equal to twice the volume of $B$, it controls $2\log(Z_B/Z_B(0))-\log(Z_D/Z_D(0))$ only by a constant times the volume. A quantity of order the volume does not lie under the threshold $1/19-k$, which is a positive constant for the coarse box $(6,12,2,2)$. The model is a scalar theory in three dimensions, on one torus, with no twist and no second box. Page numbers 1 and 33 were not present in the HTML. Theorem 2 and equations (221)–(225) are in section 3.6 of that HTML.
+
+**E5. The axial-gauge ultraviolet limit is a different object.** The abstract of Magnen, Rivasseau, and Sénéor, Communications in Mathematical Physics 155 (1993), 325–383, states a basis for the Schwinger functions of pure $SU(2)$ Yang–Mills in four dimensions, in the trivial topological sector, with a fixed infrared cutoff and no ultraviolet cutoff, in a regularized axial gauge. The budget needs two Wilson partition functions with center twists, on rectangles, at one bare coupling, with the small torus of fixed physical size $s$. A fixed infrared cutoff and the trivial sector are not that geometry. Pages 325–328 beyond the abstract, and the 1992 announcement, were not opened.
+
+If E1–E5 held, the lattice conclusions in the Result would apply at every fine mesh, and the physical gap of order $1/s$ would follow. The explicit string-tension bound would still tend to zero after division by $a^2$. Twisted continuum limits and Wilson-loop limits would still be missing. No page opened here supplies those limits.
 
 ## Evidence
 
-The formulas of the budget are taken from `notes/YM-R110-twisted-uv-reading.md`, lines 37–51, read on 2026-12-10. The factor, the gap, and the string-tension bound are taken from `notes/YM-R107-twisted-tube-seed.md`, lines 16, 33–42, 65–70, 84–105, 133–161, and 182, read the same day. The enclosure is `ledger/evidence/YM-R107/kappa_gauss_interval.report.txt`, line 4. No external page was opened for this task.
+The formulas of the budget are taken from `notes/YM-R110-twisted-uv-reading.md`, lines 37–51, read on 2026-12-10. The factor, the gap, and the string-tension bound are taken from `notes/YM-R107-twisted-tube-seed.md`, lines 16, 33–42, 65–70, 84–105, 133–161, and 182, read the same day. The enclosure is `ledger/evidence/YM-R107/kappa_gauss_interval.report.txt`, line 4. External pages, with the quotation and the access, are in `ledger/evidence/YM-R115/sources.md`.
 
 The program `ledger/evidence/YM-R115/kappa_budget_check.rs` recomputes $\kappa_G$ in double precision by the stable form $\log\bigl((y^n+1)/(y^n-1)\bigr)$, with $y=e^{\omega}$, and checks the sector identity on six explicit samples and the majorant on a $21\times21$ grid for four values of $q$. It was compiled with `rustc -O` and run once, single-threaded. The output is `ledger/evidence/YM-R115/kappa_budget_check.report.txt`, which ends with `ALL CHECKS PASSED`. The repository ignores `*.out`, so the output is stored as a report. The double-precision value of $\kappa_G(6;12,2,2)$ differs from the lower endpoint of the enclosure by about $5\times10^{-15}$. The note quotes the enclosure. The value $\kappa_G(3;6,1,1)=0.136609586183$ is double precision only; it lies about $0.08$ above $1/19$, so the inequality does not depend on the rounding.
 
 ## Not done, not checked
 
-- The list of estimates a proof of the lemma would need, and the distance from each to a rigorous result.
-- The physics literature on twisted compactification. No page was opened for this task.
+- The physics literature on twisted compactification. No page on that literature was opened for this task.
 - The one-page list of what a proof of the four-dimensional seed would have to contain.
-- A re-audit of the Bałaban, Magnen–Rivasseau–Sénéor, and Dimock locators printed in YM-R110.
+- Equation numbers named by YM-R110 that were not on the pages returned: (0.1) and (0.2) of Communications in Mathematical Physics 109 (1987); (2.23) and Corollary 3 of volume 119 (1988); (0.1) of volume 122 (1989); sections I–II.A of volume 155 (1993) past the abstract. Direct fetches of the Project Euclid files were blocked or empty. The 1992 announcement was not opened.
 - The factor $8$ inside Theorem 7 (b) was read from the displayed inequality and was not recomputed from the constants $0.85$ and $0.15$.
 - The enclosure was not rerun. Double precision is not a certificate.
 - $\beta_0$ remains non-effective. Nothing here makes it effective.
@@ -124,4 +148,6 @@ The program `ledger/evidence/YM-R115/kappa_budget_check.rs` recomputes $\kappa_G
 - A counter-reading in which the fine-lattice limit $\beta\to\infty$ proves the budget was written down and rejected in the Result. Theorem 9 has a non-effective $\beta_0$ at each fixed $\ell$.
 - The identity was tested on samples that were not used to derive it, including a negative $d_B$, a vanishing ratio, and both signs. The majorant was tested on a grid, including the two corners.
 - The gap constant was checked at the closed endpoint $\kappa=1/19$: Proposition 4 still gives $12/95$. A shrinking margin does not weaken the printed constant.
-- No new infrared mechanism is proposed. The abelian distinction used above is the one in line 16 of YM-R107. The seed page, where the filter has to be applied item by item, is not written.
+- No new infrared mechanism is proposed. The abelian distinction used above is the one in line 16 of YM-R107. It is applied to E2 in the estimate list. The seed page, where the filter has to be applied item by item, is not written.
+- The extensive character of Dimock's Corollary 1 was checked against a doubling: the volume of $D$ is twice the volume of $B$, so separate applications of (225) leave an error of order the volume. No cancellation is present in the opened statement.
+- A counter-reading that would call Bałaban's Theorem 1 a proof of the budget was rejected: the opened page states a form for one sequence of effective densities, under a small-coupling hypothesis that it attributes to an inequality that was not opened.
