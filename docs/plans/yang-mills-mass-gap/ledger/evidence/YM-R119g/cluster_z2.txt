@@ -1,0 +1,212 @@
+GEOMETRY product_of_four_faces=1 on all 256 slices
+UNIFORM Z1=4096 Z2=16777216
+ANCHOR t=0.25 Z1=5.497453369141e3 P1=2.645914396887e-1 Q1=5.479301961948e-1 Z2=1.723407593356e7 P2=2.683366371205e-1 Q2=2.683366371205e-1 PP2=8.223561771717e-2
+SPECTRUM t=0.25 lam0=4.117026255620e3 lam1=2.974641070303e2 rho=7.225217634312e-2 min=-9.607e-13 off=7.500e-32
+LEMMA_SKIP t=0.25 h=1 p=5.616813394737e-1 obs=P0
+LEMMA t=0.25 h=2 p=3.318032934457e-2 obs=P0 d_l=8.860644e-6 one=6.863809e-2 d_diff=8.860315e-6 five=1.659016e-1
+LEMMA t=0.25 h=3 p=2.163930561702e-3 obs=P0 d_l=5.688122e-8 one=4.337247e-3 d_diff=5.688121e-8 five=1.081965e-2
+LEMMA t=0.25 h=4 p=1.447104341298e-4 obs=P0 d_l=3.287560e-10 one=2.894628e-4 d_diff=3.287560e-10 five=7.235522e-4
+LEMMA t=0.25 h=6 p=6.756459227521e-7 obs=P0 d_l=9.825474e-15 one=1.351293e-6 d_diff=9.825474e-15 five=3.378230e-6
+LEMMA t=0.25 h=8 p=3.289070354819e-9 obs=P0 d_l=0.000000e0 one=6.578141e-9 d_diff=0.000000e0 five=1.644535e-8
+LEMMA_SKIP t=0.25 h=1 p=5.616813394737e-1 obs=P1
+LEMMA t=0.25 h=2 p=3.318032934457e-2 obs=P1 d_l=8.860644e-6 one=6.863809e-2 d_diff=8.860315e-6 five=1.659016e-1
+LEMMA t=0.25 h=3 p=2.163930561702e-3 obs=P1 d_l=5.688122e-8 one=4.337247e-3 d_diff=5.688121e-8 five=1.081965e-2
+LEMMA t=0.25 h=4 p=1.447104341298e-4 obs=P1 d_l=3.287560e-10 one=2.894628e-4 d_diff=3.287560e-10 five=7.235522e-4
+LEMMA t=0.25 h=6 p=6.756459227521e-7 obs=P1 d_l=9.825474e-15 one=1.351293e-6 d_diff=9.825474e-15 five=3.378230e-6
+LEMMA t=0.25 h=8 p=3.289070354819e-9 obs=P1 d_l=0.000000e0 one=6.578141e-9 d_diff=0.000000e0 five=1.644535e-8
+LEMMA_SKIP t=0.25 h=1 p=5.616813394737e-1 obs=Q
+LEMMA t=0.25 h=2 p=3.318032934457e-2 obs=Q d_l=6.921364e-5 one=6.863809e-2 d_diff=6.921206e-5 five=1.659016e-1
+LEMMA t=0.25 h=3 p=2.163930561702e-3 obs=Q d_l=3.239562e-7 one=4.337247e-3 d_diff=3.239561e-7 five=1.081965e-2
+LEMMA t=0.25 h=4 p=1.447104341298e-4 obs=Q d_l=1.579854e-9 one=2.894628e-4 d_diff=1.579854e-9 five=7.235522e-4
+LEMMA t=0.25 h=6 p=6.756459227521e-7 obs=Q d_l=4.035661e-14 one=1.351293e-6 d_diff=4.035661e-14 five=3.378230e-6
+LEMMA t=0.25 h=8 p=3.289070354819e-9 obs=Q d_l=0.000000e0 one=6.578141e-9 d_diff=0.000000e0 five=1.644535e-8
+VAC t=0.25 d=1 pair=P0P1 vac=8.450462e-4 rho_d=7.225218e-2 rho=7.225218e-2
+CLUST t=0.25 ell=8 d=1 pair=P0P1 p=1.447104e-4 vac=8.450462e-4 rho_d=7.225218e-2 trunc=8.450464e-4 fin_bound=7.312056e-2
+CLUST t=0.25 ell=12 d=1 pair=P0P1 p=6.756459e-7 vac=8.450462e-4 rho_d=7.225218e-2 trunc=8.450462e-4 fin_bound=7.225623e-2
+CLUST t=0.25 ell=16 d=1 pair=P0P1 p=3.289070e-9 vac=8.450462e-4 rho_d=7.225218e-2 trunc=8.450462e-4 fin_bound=7.225220e-2
+VAC t=0.25 d=2 pair=P0P1 vac=7.816680e-6 rho_d=5.220377e-3 rho=7.225218e-2
+CLUST t=0.25 ell=8 d=2 pair=P0P1 p=1.447104e-4 vac=7.816680e-6 rho_d=5.220377e-3 trunc=7.816785e-6 fin_bound=6.088765e-3
+CLUST t=0.25 ell=12 d=2 pair=P0P1 p=6.756459e-7 vac=7.816680e-6 rho_d=5.220377e-3 trunc=7.816680e-6 fin_bound=5.224431e-3
+CLUST t=0.25 ell=16 d=2 pair=P0P1 p=3.289070e-9 vac=7.816680e-6 rho_d=5.220377e-3 trunc=7.816680e-6 fin_bound=5.220397e-3
+VAC t=0.25 d=3 pair=P0P1 vac=6.112354e-8 rho_d=3.771836e-4 rho=7.225218e-2
+CLUST t=0.25 ell=8 d=3 pair=P0P1 p=1.447104e-4 vac=6.112354e-8 rho_d=3.771836e-4 trunc=6.123090e-8 fin_bound=1.245572e-3
+CLUST t=0.25 ell=12 d=3 pair=P0P1 p=6.756459e-7 vac=6.112354e-8 rho_d=3.771836e-4 trunc=6.112354e-8 fin_bound=3.812375e-4
+CLUST t=0.25 ell=16 d=3 pair=P0P1 p=3.289070e-9 vac=6.112354e-8 rho_d=3.771836e-4 trunc=6.112354e-8 fin_bound=3.772033e-4
+VAC t=0.25 d=4 pair=P0P1 vac=4.448562e-10 rho_d=2.725234e-5 rho=7.225218e-2
+CLUST t=0.25 ell=8 d=4 pair=P0P1 p=1.447104e-4 vac=4.448562e-10 rho_d=2.725234e-5 trunc=9.939032e-10 fin_bound=8.956406e-4
+CLUST t=0.25 ell=12 d=4 pair=P0P1 p=6.756459e-7 vac=4.448562e-10 rho_d=2.725234e-5 trunc=4.448588e-10 fin_bound=3.130621e-5
+CLUST t=0.25 ell=16 d=4 pair=P0P1 p=3.289070e-9 vac=4.448562e-10 rho_d=2.725234e-5 trunc=4.448562e-10 fin_bound=2.727207e-5
+VAC t=0.25 d=1 pair=QP0 vac=2.179640e-5 rho_d=7.225218e-2 rho=7.225218e-2
+CLUST t=0.25 ell=8 d=1 pair=QP0 p=1.447104e-4 vac=2.179640e-5 rho_d=7.225218e-2 trunc=2.179672e-5 fin_bound=7.312056e-2
+CLUST t=0.25 ell=12 d=1 pair=QP0 p=6.756459e-7 vac=2.179640e-5 rho_d=7.225218e-2 trunc=2.179640e-5 fin_bound=7.225623e-2
+CLUST t=0.25 ell=16 d=1 pair=QP0 p=3.289070e-9 vac=2.179640e-5 rho_d=7.225218e-2 trunc=2.179640e-5 fin_bound=7.225220e-2
+VAC t=0.25 d=2 pair=QP0 vac=1.263570e-7 rho_d=5.220377e-3 rho=7.225218e-2
+CLUST t=0.25 ell=8 d=2 pair=QP0 p=1.447104e-4 vac=1.263570e-7 rho_d=5.220377e-3 trunc=1.266751e-7 fin_bound=6.088765e-3
+CLUST t=0.25 ell=12 d=2 pair=QP0 p=6.756459e-7 vac=1.263570e-7 rho_d=5.220377e-3 trunc=1.263570e-7 fin_bound=5.224431e-3
+CLUST t=0.25 ell=16 d=2 pair=QP0 p=3.289070e-9 vac=1.263570e-7 rho_d=5.220377e-3 trunc=1.263570e-7 fin_bound=5.220397e-3
+VAC t=0.25 d=3 pair=QP0 vac=7.896899e-10 rho_d=3.771836e-4 rho=7.225218e-2
+CLUST t=0.25 ell=8 d=3 pair=QP0 p=1.447104e-4 vac=7.896899e-10 rho_d=3.771836e-4 trunc=1.112766e-9 fin_bound=1.245572e-3
+CLUST t=0.25 ell=12 d=3 pair=QP0 p=6.756459e-7 vac=7.896899e-10 rho_d=3.771836e-4 trunc=7.896993e-10 fin_bound=3.812375e-4
+CLUST t=0.25 ell=16 d=3 pair=QP0 p=3.289070e-9 vac=7.896899e-10 rho_d=3.771836e-4 trunc=7.896899e-10 fin_bound=3.772033e-4
+VAC t=0.25 d=4 pair=QP0 vac=5.145856e-12 rho_d=2.725234e-5 rho=7.225218e-2
+CLUST_SKIP t=0.25 ell=8 d=4 pair=QP0 p=1.447104e-4 S=5 h=4
+CLUST t=0.25 ell=12 d=4 pair=QP0 p=6.756459e-7 vac=5.145856e-12 rho_d=2.725234e-5 trunc=5.155223e-12 fin_bound=3.130621e-5
+CLUST t=0.25 ell=16 d=4 pair=QP0 p=3.289070e-9 vac=5.145856e-12 rho_d=2.725234e-5 trunc=5.145856e-12 fin_bound=2.727207e-5
+ANCHOR t=0.5 Z1=1.497700000000e4 P1=5.882352941176e-1 Q1=9.307604994325e-1 Z2=3.673737700000e7 P2=7.448808879306e-1 Q2=7.448808879306e-1 PP2=6.456448972936e-1
+SPECTRUM t=0.5 lam0=4.908593787834e3 lam1=2.202585609973e3 rho=4.487202863338e-1 min=-2.012e-12 off=3.853e-31
+LEMMA_SKIP t=0.5 h=1 p=1.809236698359e0 obs=P0
+LEMMA_SKIP t=0.5 h=2 p=7.607531600205e-1 obs=P0
+LEMMA_SKIP t=0.5 h=3 p=3.541978887265e-1 obs=P0
+LEMMA t=0.5 h=4 p=1.624668928263e-1 obs=P0 d_l=7.132844e-4 one=3.879653e-1 d_diff=7.121197e-4 five=8.123345e-1
+LEMMA t=0.5 h=6 p=3.293356571539e-2 obs=P0 d_l=2.875603e-5 one=6.811024e-2 d_diff=2.875412e-5 five=1.646678e-1
+LEMMA t=0.5 h=8 p=6.605588787428e-3 obs=P0 d_l=1.164727e-6 one=1.329903e-2 d_diff=1.164724e-6 five=3.302794e-2
+LEMMA_SKIP t=0.5 h=1 p=1.809236698359e0 obs=P1
+LEMMA_SKIP t=0.5 h=2 p=7.607531600205e-1 obs=P1
+LEMMA_SKIP t=0.5 h=3 p=3.541978887265e-1 obs=P1
+LEMMA t=0.5 h=4 p=1.624668928263e-1 obs=P1 d_l=7.132844e-4 one=3.879653e-1 d_diff=7.121197e-4 five=8.123345e-1
+LEMMA t=0.5 h=6 p=3.293356571539e-2 obs=P1 d_l=2.875603e-5 one=6.811024e-2 d_diff=2.875412e-5 five=1.646678e-1
+LEMMA t=0.5 h=8 p=6.605588787428e-3 obs=P1 d_l=1.164727e-6 one=1.329903e-2 d_diff=1.164724e-6 five=3.302794e-2
+LEMMA_SKIP t=0.5 h=1 p=1.809236698359e0 obs=Q
+LEMMA_SKIP t=0.5 h=2 p=7.607531600205e-1 obs=Q
+LEMMA_SKIP t=0.5 h=3 p=3.541978887265e-1 obs=Q
+LEMMA t=0.5 h=4 p=1.624668928263e-1 obs=Q d_l=1.324031e-3 one=3.879653e-1 d_diff=1.321872e-3 five=8.123345e-1
+LEMMA t=0.5 h=6 p=3.293356571539e-2 obs=Q d_l=5.329555e-5 one=6.811024e-2 d_diff=5.329201e-5 five=1.646678e-1
+LEMMA t=0.5 h=8 p=6.605588787428e-3 obs=Q d_l=2.158287e-6 one=1.329903e-2 d_diff=2.158282e-6 five=3.302794e-2
+VAC t=0.5 d=1 pair=P0P1 vac=1.703010e-2 rho_d=4.487203e-1 rho=4.487203e-1
+CLUST t=0.5 ell=8 d=1 pair=P0P1 p=1.624669e-1 vac=1.703010e-2 rho_d=4.487203e-1 trunc=1.714584e-2 fin_bound=1.612616e0
+CLUST t=0.5 ell=12 d=1 pair=P0P1 p=3.293357e-2 vac=1.703010e-2 rho_d=4.487203e-1 trunc=1.703476e-2 fin_bound=6.530510e-1
+CLUST t=0.5 ell=16 d=1 pair=P0P1 p=6.605589e-3 vac=1.703010e-2 rho_d=4.487203e-1 trunc=1.703028e-2 fin_bound=4.886174e-1
+VAC t=0.5 d=2 pair=P0P1 vac=1.783991e-3 rho_d=2.013499e-1 rho=4.487203e-1
+CLUST t=0.5 ell=8 d=2 pair=P0P1 p=1.624669e-1 vac=1.783991e-3 rho_d=2.013499e-1 trunc=1.933341e-3 fin_bound=1.365246e0
+CLUST t=0.5 ell=12 d=2 pair=P0P1 p=3.293357e-2 vac=1.783991e-3 rho_d=2.013499e-1 trunc=1.790002e-3 fin_bound=4.056806e-1
+CLUST t=0.5 ell=16 d=2 pair=P0P1 p=6.605589e-3 vac=1.783991e-3 rho_d=2.013499e-1 trunc=1.784235e-3 fin_bound=2.412470e-1
+VAC t=0.5 d=3 pair=P0P1 vac=1.750127e-4 rho_d=9.034978e-2 rho=4.487203e-1
+CLUST t=0.5 ell=8 d=3 pair=P0P1 p=1.624669e-1 vac=1.750127e-4 rho_d=9.034978e-2 trunc=3.300224e-4 fin_bound=1.254246e0
+CLUST t=0.5 ell=12 d=3 pair=P0P1 p=3.293357e-2 vac=1.750127e-4 rho_d=9.034978e-2 trunc=1.811929e-4 fin_bound=2.946805e-1
+CLUST t=0.5 ell=16 d=3 pair=P0P1 p=6.605589e-3 vac=1.750127e-4 rho_d=9.034978e-2 trunc=1.752630e-4 fin_bound=1.302469e-1
+VAC t=0.5 d=4 pair=P0P1 vac=1.682945e-5 rho_d=4.054178e-2 rho=4.487203e-1
+CLUST t=0.5 ell=8 d=4 pair=P0P1 p=1.624669e-1 vac=1.682945e-5 rho_d=4.054178e-2 trunc=1.874649e-4 fin_bound=1.204438e0
+CLUST t=0.5 ell=12 d=4 pair=P0P1 p=3.293357e-2 vac=1.682945e-5 rho_d=4.054178e-2 trunc=2.302905e-5 fin_bound=2.448725e-1
+CLUST t=0.5 ell=16 d=4 pair=P0P1 p=6.605589e-3 vac=1.682945e-5 rho_d=4.054178e-2 trunc=1.708043e-5 fin_bound=8.043886e-2
+VAC t=0.5 d=1 pair=QP0 vac=3.583496e-3 rho_d=4.487203e-1 rho=4.487203e-1
+CLUST t=0.5 ell=8 d=1 pair=QP0 p=1.624669e-1 vac=3.583496e-3 rho_d=4.487203e-1 trunc=3.863616e-3 fin_bound=1.612616e0
+CLUST t=0.5 ell=12 d=1 pair=QP0 p=3.293357e-2 vac=3.583496e-3 rho_d=4.487203e-1 trunc=3.594760e-3 fin_bound=6.530510e-1
+CLUST t=0.5 ell=16 d=1 pair=QP0 p=6.605589e-3 vac=3.583496e-3 rho_d=4.487203e-1 trunc=3.583952e-3 fin_bound=4.886174e-1
+VAC t=0.5 d=2 pair=QP0 vac=3.169475e-4 rho_d=2.013499e-1 rho=4.487203e-1
+CLUST t=0.5 ell=8 d=2 pair=QP0 p=1.624669e-1 vac=3.169475e-4 rho_d=2.013499e-1 trunc=6.023404e-4 fin_bound=1.365246e0
+CLUST t=0.5 ell=12 d=2 pair=QP0 p=3.293357e-2 vac=3.169475e-4 rho_d=2.013499e-1 trunc=3.284139e-4 fin_bound=4.056806e-1
+CLUST t=0.5 ell=16 d=2 pair=QP0 p=6.605589e-3 vac=3.169475e-4 rho_d=2.013499e-1 trunc=3.174117e-4 fin_bound=2.412470e-1
+VAC t=0.5 d=3 pair=QP0 vac=2.950067e-5 rho_d=9.034978e-2 rho=4.487203e-1
+CLUST t=0.5 ell=8 d=3 pair=QP0 p=1.624669e-1 vac=2.950067e-5 rho_d=9.034978e-2 trunc=3.179854e-4 fin_bound=1.254246e0
+CLUST t=0.5 ell=12 d=3 pair=QP0 p=3.293357e-2 vac=2.950067e-5 rho_d=9.034978e-2 trunc=4.099030e-5 fin_bound=2.946805e-1
+CLUST t=0.5 ell=16 d=3 pair=QP0 p=6.605589e-3 vac=2.950067e-5 rho_d=9.034978e-2 trunc=2.996578e-5 fin_bound=1.302469e-1
+VAC t=0.5 d=4 pair=QP0 vac=2.791162e-6 rho_d=4.054178e-2 rho=4.487203e-1
+CLUST_SKIP t=0.5 ell=8 d=4 pair=QP0 p=1.624669e-1 S=5 h=4
+CLUST t=0.5 ell=12 d=4 pair=QP0 p=3.293357e-2 vac=2.791162e-6 rho_d=4.054178e-2 trunc=1.428553e-5 fin_bound=2.448725e-1
+CLUST t=0.5 ell=16 d=4 pair=QP0 p=6.605589e-3 vac=2.791162e-6 rho_d=4.054178e-2 trunc=3.256371e-6 fin_bound=8.043886e-2
+ANCHOR t=0.75 Z1=5.943582446289e4 P1=8.902077151335e-1 Q1=9.975069248243e-1 Z2=7.106834481571e8 P2=9.931619532350e-1 Q2=9.931619532351e-1 PP2=9.916015943908e-1
+SPECTRUM t=0.75 lam0=1.452329690250e4 lam1=1.323213473475e4 rho=9.110971719150e-1 min=-1.663e-11 off=2.129e-30
+LEMMA_SKIP t=0.75 h=1 p=1.603567190053e0 obs=P0
+LEMMA_SKIP t=0.75 h=2 p=1.375552503107e0 obs=P0
+LEMMA_SKIP t=0.75 h=3 p=1.350842002544e0 obs=P0
+LEMMA_SKIP t=0.75 h=4 p=1.323710581423e0 obs=P0
+LEMMA_SKIP t=0.75 h=6 p=1.250315126075e0 obs=P0
+LEMMA_SKIP t=0.75 h=8 p=1.156781995429e0 obs=P0
+LEMMA_SKIP t=0.75 h=1 p=1.603567190053e0 obs=P1
+LEMMA_SKIP t=0.75 h=2 p=1.375552503107e0 obs=P1
+LEMMA_SKIP t=0.75 h=3 p=1.350842002544e0 obs=P1
+LEMMA_SKIP t=0.75 h=4 p=1.323710581423e0 obs=P1
+LEMMA_SKIP t=0.75 h=6 p=1.250315126075e0 obs=P1
+LEMMA_SKIP t=0.75 h=8 p=1.156781995429e0 obs=P1
+LEMMA_SKIP t=0.75 h=1 p=1.603567190053e0 obs=Q
+LEMMA_SKIP t=0.75 h=2 p=1.375552503107e0 obs=Q
+LEMMA_SKIP t=0.75 h=3 p=1.350842002544e0 obs=Q
+LEMMA_SKIP t=0.75 h=4 p=1.323710581423e0 obs=Q
+LEMMA_SKIP t=0.75 h=6 p=1.250315126075e0 obs=Q
+LEMMA_SKIP t=0.75 h=8 p=1.156781995429e0 obs=Q
+VAC t=0.75 d=1 pair=P0P1 vac=2.607267e-4 rho_d=9.110972e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=1 pair=P0P1 p=1.323711e0 S=1 h=4
+CLUST_SKIP t=0.75 ell=12 d=1 pair=P0P1 p=1.250315e0 S=1 h=6
+CLUST_SKIP t=0.75 ell=16 d=1 pair=P0P1 p=1.156782e0 S=1 h=8
+VAC t=0.75 d=2 pair=P0P1 vac=9.599640e-6 rho_d=8.300981e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=2 pair=P0P1 p=1.323711e0 S=2 h=4
+CLUST_SKIP t=0.75 ell=12 d=2 pair=P0P1 p=1.250315e0 S=2 h=6
+CLUST_SKIP t=0.75 ell=16 d=2 pair=P0P1 p=1.156782e0 S=2 h=8
+VAC t=0.75 d=3 pair=P0P1 vac=3.559229e-7 rho_d=7.563000e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=3 pair=P0P1 p=1.323711e0 S=3 h=4
+CLUST_SKIP t=0.75 ell=12 d=3 pair=P0P1 p=1.250315e0 S=3 h=6
+CLUST_SKIP t=0.75 ell=16 d=3 pair=P0P1 p=1.156782e0 S=3 h=8
+VAC t=0.75 d=4 pair=P0P1 vac=1.314796e-8 rho_d=6.890628e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=4 pair=P0P1 p=1.323711e0 S=4 h=4
+CLUST_SKIP t=0.75 ell=12 d=4 pair=P0P1 p=1.250315e0 S=4 h=6
+CLUST_SKIP t=0.75 ell=16 d=4 pair=P0P1 p=1.156782e0 S=4 h=8
+VAC t=0.75 d=1 pair=QP0 vac=1.122292e-4 rho_d=9.110972e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=1 pair=QP0 p=1.323711e0 S=2 h=4
+CLUST_SKIP t=0.75 ell=12 d=1 pair=QP0 p=1.250315e0 S=2 h=6
+CLUST_SKIP t=0.75 ell=16 d=1 pair=QP0 p=1.156782e0 S=2 h=8
+VAC t=0.75 d=2 pair=QP0 vac=3.557553e-6 rho_d=8.300981e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=2 pair=QP0 p=1.323711e0 S=3 h=4
+CLUST_SKIP t=0.75 ell=12 d=2 pair=QP0 p=1.250315e0 S=3 h=6
+CLUST_SKIP t=0.75 ell=16 d=2 pair=QP0 p=1.156782e0 S=3 h=8
+VAC t=0.75 d=3 pair=QP0 vac=1.214245e-7 rho_d=7.563000e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=3 pair=QP0 p=1.323711e0 S=4 h=4
+CLUST_SKIP t=0.75 ell=12 d=3 pair=QP0 p=1.250315e0 S=4 h=6
+CLUST_SKIP t=0.75 ell=16 d=3 pair=QP0 p=1.156782e0 S=4 h=8
+VAC t=0.75 d=4 pair=QP0 vac=4.303546e-9 rho_d=6.890628e-1 rho=9.110972e-1
+CLUST_SKIP t=0.75 ell=8 d=4 pair=QP0 p=1.323711e0 S=5 h=4
+CLUST_SKIP t=0.75 ell=12 d=4 pair=QP0 p=1.250315e0 S=5 h=6
+CLUST_SKIP t=0.75 ell=16 d=4 pair=QP0 p=1.156782e0 S=5 h=8
+ANCHOR t=0.9 Z1=1.440142013517e5 P1=9.836362538494e-1 Q1=9.999539618395e-1 Z2=5.017974256267e9 P2=9.998901668541e-1 Q2=9.998901668540e-1 PP2=9.998730993564e-1
+SPECTRUM t=0.9 lam0=3.581598691875e4 lam1=3.541466307396e4 rho=9.887948405358e-1 min=-8.205e-11 off=2.601e-33
+LEMMA_SKIP t=0.9 h=1 p=1.419042233826e0 obs=P0
+LEMMA_SKIP t=0.9 h=2 p=1.386135978021e0 obs=P0
+LEMMA_SKIP t=0.9 h=3 p=1.385729657445e0 obs=P0
+LEMMA_SKIP t=0.9 h=4 p=1.385290137460e0 obs=P0
+LEMMA_SKIP t=0.9 h=6 p=1.384036081583e0 obs=P0
+LEMMA_SKIP t=0.9 h=8 p=1.382282993587e0 obs=P0
+LEMMA_SKIP t=0.9 h=1 p=1.419042233826e0 obs=P1
+LEMMA_SKIP t=0.9 h=2 p=1.386135978021e0 obs=P1
+LEMMA_SKIP t=0.9 h=3 p=1.385729657445e0 obs=P1
+LEMMA_SKIP t=0.9 h=4 p=1.385290137460e0 obs=P1
+LEMMA_SKIP t=0.9 h=6 p=1.384036081583e0 obs=P1
+LEMMA_SKIP t=0.9 h=8 p=1.382282993587e0 obs=P1
+LEMMA_SKIP t=0.9 h=1 p=1.419042233826e0 obs=Q
+LEMMA_SKIP t=0.9 h=2 p=1.386135978021e0 obs=Q
+LEMMA_SKIP t=0.9 h=3 p=1.385729657445e0 obs=Q
+LEMMA_SKIP t=0.9 h=4 p=1.385290137460e0 obs=Q
+LEMMA_SKIP t=0.9 h=6 p=1.384036081583e0 obs=Q
+LEMMA_SKIP t=0.9 h=8 p=1.382282993587e0 obs=Q
+VAC t=0.9 d=1 pair=P0P1 vac=3.853438e-7 rho_d=9.887948e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=1 pair=P0P1 p=1.385290e0 S=1 h=4
+CLUST_SKIP t=0.9 ell=12 d=1 pair=P0P1 p=1.384036e0 S=1 h=6
+CLUST_SKIP t=0.9 ell=16 d=1 pair=P0P1 p=1.382283e0 S=1 h=8
+VAC t=0.9 d=2 pair=P0P1 vac=1.260557e-9 rho_d=9.777152e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=2 pair=P0P1 p=1.385290e0 S=2 h=4
+CLUST_SKIP t=0.9 ell=12 d=2 pair=P0P1 p=1.384036e0 S=2 h=6
+CLUST_SKIP t=0.9 ell=16 d=2 pair=P0P1 p=1.382283e0 S=2 h=8
+VAC t=0.9 d=3 pair=P0P1 vac=4.307110e-12 rho_d=9.667598e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=3 pair=P0P1 p=1.385290e0 S=3 h=4
+CLUST_SKIP t=0.9 ell=12 d=3 pair=P0P1 p=1.384036e0 S=3 h=6
+CLUST_SKIP t=0.9 ell=16 d=3 pair=P0P1 p=1.382283e0 S=3 h=8
+VAC t=0.9 d=4 pair=P0P1 vac=1.521006e-14 rho_d=9.559271e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=4 pair=P0P1 p=1.385290e0 S=4 h=4
+CLUST_SKIP t=0.9 ell=12 d=4 pair=P0P1 p=1.384036e0 S=4 h=6
+CLUST_SKIP t=0.9 ell=16 d=4 pair=P0P1 p=1.382283e0 S=4 h=8
+VAC t=0.9 d=1 pair=QP0 vac=1.873666e-7 rho_d=9.887948e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=1 pair=QP0 p=1.385290e0 S=2 h=4
+CLUST_SKIP t=0.9 ell=12 d=1 pair=QP0 p=1.384036e0 S=2 h=6
+CLUST_SKIP t=0.9 ell=16 d=1 pair=QP0 p=1.382283e0 S=2 h=8
+VAC t=0.9 d=2 pair=QP0 vac=5.737738e-10 rho_d=9.777152e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=2 pair=QP0 p=1.385290e0 S=3 h=4
+CLUST_SKIP t=0.9 ell=12 d=2 pair=QP0 p=1.384036e0 S=3 h=6
+CLUST_SKIP t=0.9 ell=16 d=2 pair=QP0 p=1.382283e0 S=3 h=8
+VAC t=0.9 d=3 pair=QP0 vac=1.817324e-12 rho_d=9.667598e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=3 pair=QP0 p=1.385290e0 S=4 h=4
+CLUST_SKIP t=0.9 ell=12 d=3 pair=QP0 p=1.384036e0 S=4 h=6
+CLUST_SKIP t=0.9 ell=16 d=3 pair=QP0 p=1.382283e0 S=4 h=8
+VAC t=0.9 d=4 pair=QP0 vac=5.773160e-15 rho_d=9.559271e-1 rho=9.887948e-1
+CLUST_SKIP t=0.9 ell=8 d=4 pair=QP0 p=1.385290e0 S=5 h=4
+CLUST_SKIP t=0.9 ell=12 d=4 pair=QP0 p=1.384036e0 S=5 h=6
+CLUST_SKIP t=0.9 ell=16 d=4 pair=QP0 p=1.382283e0 S=5 h=8
+SUMMARY checks=340 failures=0 max_lemma_ratio=1.627251e-3 max_vac_ratio=3.795259e-2 max_fin_ratio=3.485403e-2 max_p_clear=1.624669e-1 strict_fin_pass=46 strict_fin_over=0
+ALL CHECKS PASSED
