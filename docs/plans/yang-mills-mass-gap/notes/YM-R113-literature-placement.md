@@ -1,8 +1,8 @@
 # YM-R113. The eight statements to place, taken from the program notes
 
-Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. The first session extracted S1–S8 from the program notes and opened no external paper. The second session opened the pages listed in `ledger/evidence/YM-R113/sources.md`, including Kanazawa, arXiv:0808.3442, and Kovács–Tomboulis, hep-lat/0108017. No statement S1–S8 receives a "known" verdict. The four statuses of the program are unchanged. The seed, uniqueness across volumes, and the mass gap remain open. Every consequence below is conditional on the seed hypothesis named in that row.
+Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. The first session extracted S1–S8 from the program notes and opened no external paper. The second session opened the pages listed in `ledger/evidence/YM-R113/sources.md`, including Kanazawa, arXiv:0808.3442, and Kovács–Tomboulis, hep-lat/0108017. The third session opened the body of 't Hooft, Nucl. Phys. B153 (1979) 141–160. No statement S1–S8 receives a "known" verdict. The four statuses of the program are unchanged. The seed, uniqueness across volumes, and the mass gap remain open. Every consequence below is conditional on the seed hypothesis named in that row.
 
-The table of YM-R07 is used and not repeated. The 1985 article body was not opened there and was not opened here.
+The table of YM-R07 is used and not repeated. The 1985 article past the plan sentence of its introduction was not opened there and was not opened here.
 
 ## Result
 
@@ -17,7 +17,7 @@ The eight statements named in the queue, in the form the program notes state the
 7. **(S7)** Under the same hypothesis, a rectangular Wilson loop in the large plane, of sides $T\le L$ and $R\le L/2$ with $L=2^{m+1}n$, satisfies $\langle W(R\times T)\rangle\le 9^{T/L}\exp\bigl(-c(\kappa)\,RT/(2n^2)\bigr)$. Theorem 2 of YM-R107b, lines 91–94. The factor $9^{T/L}$ comes from the charged-transfer bound in Step 1 of that proof, not from the vortex ratio.
 8. **(S8)** With no smallness assumption, the cost of doubling the first side grows at most like the transverse area: $p_1(n,2n,\ell_3,\ell_4)\le(\ell_3/n-1)(\ell_4/n-1)\kappa(n)$ for dyadic $\ell_3,\ell_4$. If $\kappa(t)\le 1/80$, the same recurrence continues after the transverse sides are held fixed, and the area-law conclusions of YM-R107b then hold at every dyadic transverse size between $2t$ and a cutoff $\Lambda$, with a coefficient that decays like the inverse square of a logarithm of $\Lambda$. Lemma 1, Lemma 2, and Theorem 3 of YM-R112.
 
-On the pages opened in the second session, none of S1–S8 is the statement of a theorem, an equation, or a section. The nearest statements, and the differences of hypotheses, are in the table of that session. No page opened here proves the seed, a mass gap, or confinement for four-dimensional $SU(2)$ at weak coupling.
+On the pages opened in the second session, and on the 1979 body opened in the third session, none of S1–S8 is the statement of a theorem, an equation, or a section. The nearest statements, and the differences of hypotheses, are in the table below. No page opened here proves the seed, a mass gap, or confinement for four-dimensional $SU(2)$ at weak coupling.
 
 ## Labels
 
@@ -27,7 +27,9 @@ On the pages opened in the second session, none of S1–S8 is the statement of a
 | Nonnegativity of the doubling cost, the exchange identity, and the two recurrences, as abstract statements | kernel-checked in the files those notes name; this session did not rebuild the proofs |
 | The seed $\kappa\le 1/45$ or $\kappa\le 1/80$ for four-dimensional periodic $SU(2)$ Wilson theory | open. Not claimed |
 | Any of S1–S8 as a theorem of an external paper | not claimed. No opened page states the sentence |
-| Nearest statements on the pages opened in the second session | read from those pages; quotations are in `ledger/evidence/YM-R113/sources.md` |
+| Nearest statements on the pages opened for this note | read from those pages; quotations are in `ledger/evidence/YM-R113/sources.md` |
+| Equations (5.4), (6.3), (7.1)–(7.3), and (8.8)–(8.12) of 't Hooft, Nucl. Phys. B153 (1979) | read from the repository PDF, journal pages 148–150 and 153 |
+| The sentence in §11 that simultaneous electric and magnetic confinement is impossible | source-claims. It is the dichotomy of §7.1 under a no-massless-particle assumption. It does not say that the confinement mode occurs |
 | A mass gap, or confinement at all couplings, for four-dimensional $SU(2)$ or $SU(3)$ | not claimed |
 
 ## Where each sentence sits
@@ -47,24 +49,49 @@ On the pages opened in the second session, none of S1–S8 is the statement of a
 
 `PI-BRIEFING-2026-11-30.md`, line 35, states the kernel-checked short-side recurrence $\kappa(2n)\le 40\kappa(n)^2$ for $\kappa(n)\le 1/80$, with $\kappa(n)=2\log Z(n,2n,2n,2n)-\log Z((2n)^4)$. `formal/MAP.md`, line 53, states that `YMFormal.CollisionSeed` proves a $44\kappa^2$ recurrence for $\kappa\le 1/45$. YM-R107b, line 85, cites the second of these and says it scales all four sides. YM-R112, lines 12–16, uses the first, with threshold $1/80$, and then holds transverse sides fixed. A literature comparison has to say which recurrence it is talking about. This note does not identify either constant with a constant in an external paper.
 
-## Pages opened in the second session
+## Pages opened for this note
 
-A "known" verdict would need a theorem, an equation, or a section that states the sentence. None of the pages does. "No prior statement found" means none was found on the pages opened for this note, which are listed in the evidence file. It is not a claim that none exists.
+A "known" verdict would need a theorem, an equation, or a section that states the sentence. None of the pages does. "No prior statement found" means none was found on the pages opened for this note, which are listed in the evidence file. It is not a claim that none exists. Rows S4, S5, and S6 use the 1979 body opened in the third session. The other rows are unchanged from the second session.
 
 | ID | Nearest statement on a page opened here | Place | Difference | Verdict |
 |---|---|---|---|---|
 | S1 | Fröhlich–Israel–Lieb–Simon systematize reflection positivity for statistical mechanical models | abstract, Commun. Math. Phys. 62 (1978) 1 | Spin models. The body was not read. Nonnegativity of $2\log Z-\log Z(D_ix)$ is not stated | No prior statement of S1 found |
 | S2 | None | — | The exchange identity and both recurrences, $40\kappa^2$ at $1/80$ and $44\kappa^2$ at $1/45$, were searched for and not found | No prior statement of S2 found |
 | S3 | Simon, Theorem 1.3: a bound on a spin correlation by coefficients on a finite set, with the coefficients summing to less than $1$, implies a positive mass gap. Dobrushin–Shlosman announce that a finite-volume condition $C_V$ implies uniqueness of the Gibbs state. Martinelli–Olivieri discuss finite-size conditions for Gibbs measures | Simon, Theorem 1.3, page 113 of the extraction. Dobrushin–Shlosman, abstract only; $C_V$ was not read. Martinelli–Olivieri, abstract only | Two-point decay, uniqueness, and mixing. None is $\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^n)^2$. The symbol doubled in S3 is a lattice side | No prior statement of the purity seed found |
-| S4 | de Forcrand–von Smekal (10)–(13): the $SU(2)$ Fourier relation between twist-sector partition functions and electric-flux partition functions. 't Hooft's 1979 abstract asserts an exact duality equation and does not print it | (10)–(13); 1979 abstract | A numerical paper's identities, and an unread equation. No inequality forcing $-\log\rho$ to multiply by four when a sector cost is small | The Fourier relation is in their equations. Lemma A is not |
-| S5 | Kovács–Tomboulis, alternative (c) after (2): the confinement signature $\exp(-F_{\mathrm{mg}})\sim\exp(-cL\,e^{-\rho A})$. Tanizaki–Ünsal (1.2): a semiclassical string tension | After (2); equation (1.2), stated as semiclassical | (c) is a classification, not a derivation from $\kappa\le 1/19$. (1.2) is not a theorem and does not use a doubling cost | No prior statement of S5 found |
-| S6 | Kovács–Tomboulis (3): $\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}}(-1))$. de Forcrand–von Smekal's summary: below $T_c$ the electric-flux free energy diverges linearly in $L$ | (3); the summary paragraph | (3) is an identity of free energies. The linear divergence is a numerical conclusion. Neither is the bound $2e^{-4^m c(\kappa)}$ | The identity is related. The bound was not found |
+| S4 | 't Hooft (5.4): the Boltzmann weight of a state with fixed electric flux $e$ and magnetic flux $m$ is the Fourier transform, in $e$, of the twisted integrals $W\{k,m\}$. Equation (6.3) is the exact duality of the free energies. de Forcrand–von Smekal (10)–(13) is the same kind of relation for $SU(2)$ on the lattice | (5.4), page 148; (6.3), page 149; (10)–(13) | A relation between free energies, obtained by a Euclidean rotation. No inequality forcing $-\log\rho$ to multiply by four when a sector cost is small. This note does not match (5.4) term by term with (10)–(13) | The Fourier relation is in (5.4). Lemma A is not |
+| S5 | 't Hooft (8.11b), in the confinement mode and for large sides: $E_1(m_1,a)=R(m_1)\,a_1\,e^{-\rho a_2 a_3}$. Kovács–Tomboulis alternative (c) has the same shape. Tanizaki–Ünsal (1.2) is semiclassical | (8.11), page 153, under the assumptions of §7.2 and (7.4); after (2); equation (1.2) | (8.11) assumes the confinement mode and factorization. It is not a derivation from $\kappa\le 1/19$. (c) is a classification. (1.2) is not a theorem | No prior statement of S5 found |
+| S6 | 't Hooft (8.11), as in the S5 row. Kovács–Tomboulis (3) remains the identity $\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}}(-1))$ | (8.11), page 153; (3) of hep-lat/0002004 | (8.11) is an asymptotic energy of a magnetic flux. It is not the bound $2e^{-4^m c(\kappa)}$. (3) is an identity of free energies | The area-law shape for the magnetic energy is in (8.11), conditional on that mode. The bound of S6 was not found |
 | S7 | Kovács–Tomboulis (4) in hep-lat/0002004, and a different prefactor in Kanazawa's Theorem 1 (4) and in hep-lat/0108017 (11). All three citations point at the 1985 paper | (4) of each paper, with the bibliography lines named in the evidence file | The factor $9^{T/L}$ is in none of them. The 1985 body was not opened, so none of the three displays is a quotation of 1985 | The later displays were read. S7 was not found as a prior statement |
 | S8 | None | — | No bound of a doubling cost by the transverse area, and no recurrence with the transverse sides held fixed | No prior statement of S8 found |
 
 Mack and Petkova's abstract says that confinement of static quarks in their $SU(2)$ model holds whenever it holds for the corresponding $Z_2$ model, and that the phases are distinguished by the 't Hooft disorder parameter. The inequality was not read. It is not S5 or S7.
 
 't Hooft's 1981 paper, in the partial extraction, constructs classical twisted self-dual solutions on a hypertorus. It does not state a quantum gap of order $1/\ell$, an area law, or a weak-coupling limit of a doubling cost. Tanizaki and Ünsal, §2.2, state that perturbative fluctuations are completely gapped in the presence of the 't Hooft flux, and equation (1.2) is a semiclassical string tension. The abstract calls adiabatic continuity to $\mathbb{R}^{4}$ a conjecture. These are the nearest statements found to the twisted-torus picture of YM-R107. They are not theorems of that note, and the lattice theorems of YM-R107 were not re-derived here. The comparison of constants with YM-R107 is not made: the opened pages do not state a gap of order $1/\ell$ in each flux sector as a theorem.
+
+## The 1979 body
+
+The repository PDF of 't Hooft, Nucl. Phys. B153 (1979) 141–160, was read through the appendix. Equations (6.1)–(6.3), (7.1)–(7.3), and (8.6)–(8.12) were read from the page images of journal pages 149, 150, and 153. Equations (5.1)–(5.4) are the forms recorded in the evidence file from the page image of journal page 148. The displays (9.2)–(9.5) and (10.5)–(10.15) are not copied here: the text extraction of those lines is not reliable, and those pages were not read as images. Nothing in this section is S1–S8. Nothing in it proves the seed, a mass gap, or that the confinement mode occurs.
+
+Equation (5.4), page 148, writes the Boltzmann weight of a state with electric flux $e$ and magnetic flux $m$ as a Fourier transform, in $e$, of the twisted functional integrals $W\{k,m;a_\mu\}$, with the Euclidean time extent $a_4$ equal to $\beta$. Equation (6.3), page 149, is exact, with no approximation. In the notation of that page, a tilde marks the first two components of a vector and a hat interchanges those two components. With $k_i=n_{4i}$ and $n_{ij}=\varepsilon_{ijk}m_k$,
+$$
+\begin{aligned}
+&\exp\bigl\{-\beta F(\tilde e,e_3,\tilde m,m_3;\tilde a,a_3,\beta)\bigr\}\\
+&\qquad=N^{-2}\sum_{\tilde k,\tilde l}\exp\Bigl\{\frac{2\pi i}{N}\bigl[-(\tilde k\cdot\tilde e)+(\tilde l\cdot\tilde m)\bigr]-a_3 F(\tilde l,e_3,\tilde k,m_3;\hat a,\beta,a_3)\Bigr\}.
+\end{aligned}
+$$
+The two sides differ by a Fourier transform and a dual interchange in $\tilde e$ and $\tilde m$ only. The page states a complete dual symmetry under interchange of all electric flux with all magnetic flux. This is a relation between free energies. It is not the inequality of Lemma A, and it does not force $-\log\rho$ to multiply by four.
+
+Section 7.1 assumes that no massless particles are present. Exactly $N^2$ of the $N^4$ pairs $(\tilde e,\tilde m)$ are then light, in the sense $F\to 0$, and the rest are heavy, in the sense $F\to\infty$. The printed sentence is: "In SU(2) and SU(3) it follows that either all electric or all magnetic fluxes are light." That is a dichotomy under the assumption. It does not decide which case occurs. If $(e,m)$ is light, then $(0,m)$ is light, because $W$ in (5.4) is positive. Equation (7.1) is a pairing condition on light fluxes. It is not Lemma A.
+
+Equation (7.2) states the Abelian comparison. The energy of an Abelian flux in the $x$-direction behaves as $E\to C a_1/(a_2 a_3)$. The same paragraph says that a heavy non-Abelian flux cannot spread in that way. This is the step of the paper that holds for the Abelian flux and fails for the heavy flux. It is not a weak-coupling argument, it is not a lattice statement, and it does not bound the purity $\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^n)^2$. It does not pass a filter aimed at the seed: the seed is a bound on that purity for periodic $SU(2)$ Wilson theory, and (7.2) does not produce it.
+
+From §7.2 on, the paper assumes the confinement mode: magnetic fluxes light, electric fluxes heavy. The other case is the interchange $e\leftrightarrow m$. Equation (7.3) then says that a heavy electric flux in the $x$-direction has zero-temperature energy $F(\beta)\to E=\rho a_1$, with $\rho$ the string constant. Factorization (7.4) is assumed as the sides tend to infinity, and only for $\beta$ large compared with the sides. Under that mode, and after $\beta\to\infty$ first, page 153 gives
+$$
+E_1(m_1,a)=R(m_1)\,a_1\,e^{-\rho a_2 a_3},\qquad R(m)=\lambda\bigl(2-\delta_{N2}\bigr)\Bigl(1-\cos\frac{2\pi m}{N}\Bigr),
+$$
+which is (8.11b) and (8.11d), for sufficiently large sides. The companion formulas are (8.11a) and (8.11c). The constant $\lambda$ is described as an elementary constant in a single-string Boltzmann factor and is not evaluated. For $N=2$ one has $\delta_{N2}=1$, so $R(1)=2\lambda$. Diagonal strings are dropped because (8.12) and (8.14) decay faster. This is an asymptotic area law for the energy of a magnetic flux, conditional on the confinement mode. It has the shape of alternative (c) of Kovács–Tomboulis. It is not the bound $0<1-Z^v/Z\le 2\exp(-4^m c(\kappa))$, which is derived from a small doubling cost and does not assume the mode.
+
+Section 9 says that massless particles make the light/heavy separation impossible, and it treats an $SU(2)$ theory with an isospin-one Higgs field and an unbroken $U(1)$, called there the Georgi–Glashow mode, as self-dual. Section 10 compares the Higgs phase, the confinement phase, and that mode as three asymptotic forms of a twisted functional integral. Section 11 says that simultaneous electric and magnetic confinement is impossible, and that if electric confinement is assumed then the magnetic-flux energy vanishes exponentially with the size of the box. The appendix says that the gauge fixing used for (A.7) is invariant under permutations of the Euclidean coordinates, and that this property is what the derivation of (6.3) uses. The purity of a transfer operator does not appear. The symbol $\beta$ in (5.4) is the Euclidean time extent $a_4$. It is not the gauge coupling, and it is not the lattice side that the seed doubles.
 
 ## Special question A
 
@@ -121,13 +148,15 @@ No opened page uses that purity as a finite-size criterion. Kanazawa's abstract 
 
 No prior statement of that recurrence was found on the pages opened. The list of those pages is the evidence file. The search did not include a systematic pass over every use of the words "Rényi" and "purity."
 
+The 1979 body was checked for the same quantity. It is not there. The symbol $\beta$ in (5.1) and (5.4) is the Euclidean time extent of the box, set equal to $a_4$. Doubling it is not the operation in S2 or S3, and the paper does not state a square recurrence for a free energy.
+
 ## Evidence
 
 `ledger/evidence/YM-R113/sources.md` records every address opened on 2026-12-10, the quotation, and the claim it supports. The sentences S1–S8 are taken from the repository files named in the first table. No program was run.
 
 ## Not done, not checked
 
-- The 1985 body, so special question A still does not quote Tomboulis–Yaffe. The same is true of the 1979 body, whose duality equation was not read, and of the 1978 body.
+- The 1985 body past the plan sentence of the introduction, so special question A still does not quote Tomboulis–Yaffe. The 1979 body was read through the appendix. Equations (9.2)–(9.5) and (10.5)–(10.15) were not copied, because their text extraction is unreliable and those pages were not read as images. The 1978 article body was not opened.
 - The condition $C_V$ of Dobrushin–Shlosman, the body of Lieb's refinement, and Martinelli–Olivieri past the opening page.
 - Yaffe, Phys. Rev. D21 (1980) 1574, past the abstract. The abstract was read and says that blocking the spread of $Z(N)$ magnetic flux implies nonconfining behavior.
 - Münster, Nucl. Phys. B180[FS2] (1981) 23, cited for the strong-coupling behavior of the vortex ratio, and the 1980 letter; Seiler's lecture notes; Lüscher on the small-volume spectrum, and van Baal, Commun. Math. Phys. 85 (1982) 529; González-Arroyo. Greensite's reference [49], Lüscher, Nucl. Phys. B180 (1981) 317, is the string correction and was not opened.
@@ -143,6 +172,8 @@ No prior statement of that recurrence was found on the pages opened. The list of
 2. Should the $40\kappa^2$ recurrence at $1/80$ and the $44\kappa^2$ recurrence at $1/45$ be placed separately? This note keeps them separate.
 3. Does the 1985 body print the normalized bound of hep-lat/0002004 (4), the prefactor of Kanazawa's Theorem 1, or another formula? This note does not answer that. The two later displays differ by $2^{1-f}$.
 4. Is the garbled description of the set $B$ in the extraction of Simon's Theorem 1.3 faithful to the printed hypothesis?
+5. Does (5.4) of the 1979 paper match de Forcrand–von Smekal (10)–(13) term by term? This note records only that both are Fourier relations between a flux weight and twisted integrals, and it does not make the match.
+6. Should (9.4) and (10.9)–(10.11) be copied from a page image before they are used? This note does not use them.
 
 ## Self-review
 
@@ -157,3 +188,6 @@ No prior statement of that recurrence was found on the pages opened. The list of
 - A counterexample to the verdicts was attempted by asking whether Simon's finite-set criterion, or the Dobrushin–Shlosman abstract, could be read as S3. Both concern spin correlations or uniqueness of a Gibbs state, not the purity of a transfer operator. They were not promoted to "known."
 - Tanizaki–Ünsal equation (1.2) was not entered as a theorem. The abstract calls the continuum connection a conjecture, and the note says so.
 - No step of the short-side recurrence was identified with T (5.14). The only parallel recorded is the use of a ratio and a change of scale, and the note says the mechanisms differ.
+- Equations (6.3), (7.2), (7.3), and (8.11) were checked against the page images of journal pages 149, 150, and 153. The sign in the exponent of (6.3) is minus $(\tilde k\cdot\tilde e)$ and plus $(\tilde l\cdot\tilde m)$. Equation (5.4) is quoted from the evidence file, which records the image of page 148. Equation (8.11) was not identified with Theorem 1 (b) of YM-R107b. The confinement mode is an assumption of §7.2, and the note says so.
+- The sentence in §11 on simultaneous confinement was not rewritten as a proof that the confinement mode occurs, or as a proof of the seed. It is the dichotomy already stated in §7.1.
+- Equation (7.2) was not turned into an infrared mechanism. It distinguishes an Abelian flux, which spreads, from a heavy non-Abelian flux. It does not bound the purity.

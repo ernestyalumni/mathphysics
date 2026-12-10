@@ -33,7 +33,7 @@ Quotation, introduction: "one obtains the free energies in the presence of fixed
 
 Quotation, summary: "below $T_{c}$, the free energy of electric fluxes diverges linearly with the length $L$."
 
-Claim supported: their equations (10)–(13) write the $SU(2)$ discrete Fourier relation between twist-sector partition functions and electric-flux partition functions. They attribute the construction to 't Hooft, Nucl. Phys. B153 (1979) 141, their reference [6]. That 1979 body was not opened, so the attribution is theirs. The linear divergence below $T_{c}$ is their numerical conclusion, not a proof. Their reference [8] names van Baal, Commun. Math. Phys. 85 (1982) 529, which was not opened.
+Claim supported: their equations (10)–(13) write the $SU(2)$ discrete Fourier relation between twist-sector partition functions and electric-flux partition functions. They attribute the construction to 't Hooft, Nucl. Phys. B153 (1979) 141, their reference [6]. The 1979 body was opened later in this file. Equation (5.4) there is a Fourier relation between a flux-sector weight and twisted integrals. This file does not match (5.4) term by term with (10)–(13). The linear divergence below $T_{c}$ is their numerical conclusion, not a proof. Their reference [8] names van Baal, Commun. Math. Phys. 85 (1982) 529, which was not opened.
 
 ### Kovács–Tomboulis, hep-lat/0002004, HTML
 
@@ -77,11 +77,11 @@ Claim supported: the abstract announces a finite-volume condition implying uniqu
 
 Address: `https://www.sciencedirect.com/science/article/abs/pii/0550321379905959`
 
-The landing page returned the abstract. The article body was not opened. The same abstract is on the INSPIRE record `https://inspirehep.net/literature/140045`, which attaches no full text. Published in Nucl. Phys. B153 (1979) 141–160, as both records state.
+The landing page returned the abstract. The article body was not on that page. The same abstract is on the INSPIRE record `https://inspirehep.net/literature/140045`, which attaches no full text. Published in Nucl. Phys. B153 (1979) 141–160, as both records state. The repository PDF was opened later in this file, and (6.3) is the duality equation named in the abstract.
 
 Quotation, abstract: "The free energy of the system satisfies an exact duality equation, following from Euclidean invariance."
 
-Claim supported: the abstract asserts an exact duality equation for the free energy of electric and magnetic flux in a periodic box, for $SU(N)$, and the conclusion that for $N\le 3$ one cannot have both electric and magnetic confinement. The equation was not read.
+Claim supported: the abstract asserts an exact duality equation for the free energy of electric and magnetic flux in a periodic box, for $SU(N)$, and the conclusion that for $N\le 3$ one cannot have both electric and magnetic confinement. The equation is (6.3) in the repository-PDF section below.
 
 ### 't Hooft 1978, abstract only
 
@@ -197,12 +197,44 @@ Quotation, opening of "Electric flux inequalities": "they yield a rigorous upper
 
 Claim supported: equation (6) is $\exp(-F_{\mathrm{el}})=\bigl\langle\frac12\bigl(1-\mathcal{O}[\mathcal{V}]\bigr)\bigr\rangle$. Equation (11) is $\langle W[C]\rangle\le 2\bigl(\exp(-F_{\mathrm{el}})\bigr)^{|A_C|/|A_{12}|}$. The sentence that introduces (11) cites reference [9]. The bibliography identifies [9] as E. T. Tomboulis and L. G. Yaffe, Comm. Math. Phys. 100 (1985) 313. Bibliography line [5] is G. Münster, Nucl. Phys. B180[FS2] (1981) 23, whose body was not opened. This page is not the 1985 text.
 
+### 't Hooft, Nucl. Phys. B153 (1979) 141–160, repository PDF
+
+Address: `https://dspace.library.uu.nl/handle/1874/4602`, file linked from that record and retrieved on 2026-12-10. The journal pages below are the pages of that file.
+
+Quotation, §6, page 149: "Our duality equation (6.3) for pure non-Abelian gauge theories is exact."
+
+Quotation, §7.1, page 150: "In SU(2) and SU(3) it follows that either all electric or all magnetic fluxes are light."
+
+Quotation, §7.2, page 150: "unlike Abelian fluxes, the heavy fluxes cannot spread out in space."
+
+Quotation, §9, page 154: "When massless particles are present the separation between light and heavy fluxes becomes impossible."
+
+Quotation, §11, page 158: "simultaneous electric and magnetic confinement is impossible."
+
+Claim supported: equation (5.1) defines $e^{-\beta F}=\operatorname{Tr} P(e,m)\,e^{-\beta H}$. Equation (5.2) is the projector $P(e,m)=N^{-3}\sum_k e^{-2\pi i(k\cdot e)/N}\Omega[k]$. Equation (5.4) is $e^{-\beta F(e,m;a,\beta)}=N^{-3}\sum_k e^{-2\pi i(k\cdot e)/N}W\{k,m;a_\mu\}$, with $a_4=\beta$. Equation (6.3), page 149, is the exact duality between the electric and magnetic free energies. Equation (7.2) states that an Abelian flux energy behaves as $E\to C a_1/(a_2 a_3)$. Equation (7.3) states that a heavy flux has zero-temperature energy $\rho a_1$. Equations (8.11a)–(8.11d), page 153, give the magnetic-flux energy in the confinement mode, for sufficiently large sides: $E_1(m_1,a)=R(m_1)a_1 e^{-\rho a_2 a_3}$ and $R(m)=\lambda(2-\delta_{N2})(1-\cos(2\pi m/N))$. None of these is S1–S8. The confinement mode is an assumption of §7.2, not a theorem that the mode occurs. Section 9 says the light/heavy split fails when massless particles are present, and treats an unbroken $U(1)$ as self-dual. Section 11 states the impossibility of simultaneous electric and magnetic confinement. That sentence is the dichotomy of §7.1. The displays (9.2)–(9.5) and (10.5)–(10.15) were not transcribed: the text extraction of those lines is unreliable, and those pages were not read as images. The appendix was read as prose. It says that permutation invariance of (A.7) is the property used to derive (6.3).
+
+### 't Hooft 1978, repository record, abstract only
+
+Address: `https://dspace.library.uu.nl/handle/1874/4701`
+
+Quotation, abstract: "phases (i) and (ii) can be obtained from each other by dual transformation."
+
+Claim supported: the abstract of the record states four phases of the algebra in $3+1$ dimensions, including confinement and a possible critical point with massless particles, and a dual relation between the Higgs phase and the confinement phase. The article file was not linked in the returned record, so the algebra was not read. This is not S1–S8.
+
+### Tomboulis–Yaffe 1985, first page returned by search, body not retrieved
+
+Addresses tried on 2026-12-10: `https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-100/issue-3/Finite-Temperature-SU2-Lattice-Gauge-Theory/cmp/1104113919.full` returned a block page and no article text. A retrieval of `https://projecteuclid.org/journalArticle/Download?urlid=cmp/1104113919` returned no file. A retrieval of `https://projecteuclid.org/download/pdf_1/euclid.cmp/1104113919` returned no file. A search of the download address and of the preview address `http://projecteuclid.org/JournalArticle/PreviewFirstPage?urlid=cmp/1104113919` returned the title page through the sentence "The plan of this paper is as follows. In Sect. II we introduce our notation and". The Springer landing page `https://link.springer.com/article/10.1007/BF01206134` was returned by the same search with the bibliographic line: volume 100, pages 313–341, DOI `10.1007/BF01206134`.
+
+Quotation, abstract, from the text the search returned for the download address: "the absence of confinement for sufficiently high temperature in the pure gauge theory."
+
+Claim supported: the returned first page states absence of confinement for sufficiently high temperature, in two or more space dimensions, and absence of spontaneous chiral symmetry breaking for sufficiently high temperature with massless fundamental fermions. The Wilson-loop inequality was not in the returned text. Sections after the plan sentence were not returned. This page is not a reading of the inequality.
+
 ## Leads, not verified
 
 These were looked for and not opened. They support nothing.
 
-- Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313–341, the article body. A further fetch of the Project Euclid download on 2026-12-10 returned no article text. Kovács–Tomboulis, Greensite, Kanazawa, and hep-lat/0108017 attribute inequalities to it. Those attributions are not the 1985 text.
-- 't Hooft, Nucl. Phys. B153 (1979) 141 and Nucl. Phys. B138 (1978) 1, the article bodies. The duality equation and the algebra of topological operators were not read.
+- Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313–341, the article past the plan sentence of the introduction. The first page returned by search is recorded above and does not contain the Wilson-loop inequality. Kovács–Tomboulis, Greensite, Kanazawa, and hep-lat/0108017 attribute inequalities to the paper. Those attributions are not the 1985 text.
+- 't Hooft, Nucl. Phys. B138 (1978) 1, the article body. The repository abstract is recorded above. The algebra of topological operators was not read.
 - Dobrushin–Shlosman, the 1985 chapter body, including the condition $C_{V}$.
 - Lieb, Commun. Math. Phys. 77 (1980) 127, the article body.
 - Martinelli–Olivieri, Commun. Math. Phys. 161 (1994) 447 and 487, past the opening page of part I.
