@@ -8,8 +8,8 @@ Under the registration, this is the first measured box satisfying the necessary 
 
 ## Labels
 
-- **Reproduced.** The 96 one-plane inputs have the frozen stage-1 digest. Their node reduction, interval and splits reproduce the earlier reading at its reported precision.
-- **Source-claims.** The scale assignment, the earlier boxes and the physical interpretation of a satisfied, violated or undecided flux test come from the registration. The stage-2 entries below report this auditor's blind numerical reading. Cross-family comparison is pending.
+- **Reproduced.** The 96 one-plane inputs have the frozen stage-1 digest. Their node reduction, interval and splits reproduce the earlier reading at its reported precision. A second block summation and mirrored quadrature reproduce the stage-2 node means, six log ratios and both values of $U$. Numerical derivatives reproduce both propagated $U$ errors from the node errors. Cross-family comparison remains pending.
+- **Source-claims.** The scale assignment, the earlier boxes and the physical interpretation of a satisfied, violated or undecided flux test come from the registration.
 - **Inconclusive.** Quadrature bias below the observed node spacing, zero-flux cost and continuum behavior.
 
 ## Evidence and input validation
@@ -76,7 +76,7 @@ The physical parameter space has $0<r_k\le1$ and $U\le1$. The first two primary 
 ## Findings by severity
 
 - **Fatal.** No input failure or arithmetic discrepancy affecting a registered decision was found in this reduction.
-- **Substantive.** The stage-1 audit established that the registered reader can accept invalid inputs. This independent check of all 288 jobs, headers and complete row sequences closes that issue for this data set. A reproduction using the registered reader alone still requires the validation evidence. [Stage-1 finding](YM-N13r-codex-reduction-audit.md)
+- **Substantive.** The stage-1 audit established that the registered reader can accept invalid inputs. This independent check of all 288 jobs, headers and complete row sequences closes that issue for this data set. A rejection control using an unregistered replica, a missing slot, a short chain, a nonfinite row, a repeated seed and trailing data marked the affected label incomplete and withheld $U$. Reproduction with the registered reader alone still requires the validation evidence. [Stage-1 finding](YM-N13r-codex-reduction-audit.md)
 - **Minor.** The literal and algebraic deficit thresholds differ by $4.0824\times10^{-6}$. All six estimator-specific intervals clear both. The tightest primary margin, at three planes, is 0.00639000 against the written cutoff.
 
 ## Not done / not checked
