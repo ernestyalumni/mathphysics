@@ -32,4 +32,4 @@ A proof or a disproof of the seed. A Lean build. Editing `notes/YM-R118-wide-tor
 
 ## State
 
-2026-12-10. Packet written before the proof of Lemma 1 was read. The Result of YM-R118 was read through the end of the Labels table, and Section 1 of that note was read with it. Sections 2 through 8 of that note have not been read.
+2026-12-10. The attempt on Lemma 1 is in `notes/YM-R118g-grok-review.md`, Section 1, written before the proof was read. The Result of YM-R118 was read through the Labels table, and Section 1 of that note was read with it. Sections 2 through 8 of that note have not been read. The integer transcript is `ledger/evidence/YM-R118g/lemma1_attempt.txt`.
