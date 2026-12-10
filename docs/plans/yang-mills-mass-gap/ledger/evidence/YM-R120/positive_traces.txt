@@ -1,0 +1,145 @@
+ok 3^5 = 243
+ok 2^10 = 1024
+ok bit length of 2^64 is 65
+ok (2^63-1)^2 has 126 bits
+ok exp upper numerator 317
+ok exp upper denominator 192
+ok exp lower numerator 633
+ok exp lower denominator 384
+ok exp(1/2) < 2
+ok the upper bound does not claim exp(1/2) < 41/25
+ok exp(1/2) > 41/25
+ok 5! = 120
+ok degree-5 numerator is 11736
+ok remainder adds 7
+ok e < 3
+ok 2^11 = 2048
+ok 2^11 > e
+ok 1/11 > 1/200
+ok 3^2+3^3 = 36
+ok 3^2+3^4 = 90
+ok 36^8 > 90^6
+ok 4^128 > 100^2
+-- regression on the known short box
+ok Z(1,2,2,2) = 7060
+ok Z(2,2,2,2) = 91780
+ok Z(1,2,2,3) = 537076
+ok Z(2,2,2,3) = 18378100
+ok pure factor 3/2 fails at (1,2,2,3)
+ok repaired bound holds at (1,2,2,3) (slack bits 349)
+-- trace R2K3
+ok R2K3 kappa(2) < 1/80 (slack bits 256)
+ok R2K3 p3 k=1 M=4 C=9 (slack bits 4330)
+pure-factor holds R2K3 k=1 L=4 M=4 ell=5
+ok repaired R2K3 k=1 L=4 M=4 ell=5 (slack bits 30417)
+ok seeded R2K3 k=1 L=4 M=4 ell=5 (slack bits 31980)
+pure-factor holds R2K3 k=1 L=4 M=4 ell=6
+ok repaired R2K3 k=1 L=4 M=4 ell=6 (slack bits 36562)
+ok seeded R2K3 k=1 L=4 M=4 ell=6 (slack bits 38381)
+pure-factor holds R2K3 k=1 L=4 M=4 ell=7
+ok repaired R2K3 k=1 L=4 M=4 ell=7 (slack bits 42706)
+ok seeded R2K3 k=1 L=4 M=4 ell=7 (slack bits 44781)
+pure-factor holds R2K3 k=1 L=4 M=4 ell=8
+ok repaired R2K3 k=1 L=4 M=4 ell=8 (slack bits 48850)
+ok seeded R2K3 k=1 L=4 M=4 ell=8 (slack bits 51181)
+ok R2K3 p3 k=1 M=8 C=27 (slack bits 10988)
+pure-factor holds R2K3 k=1 L=4 M=8 ell=5
+ok repaired R2K3 k=1 L=4 M=8 ell=5 (slack bits 60828)
+ok seeded R2K3 k=1 L=4 M=8 ell=5 (slack bits 75502)
+pure-factor holds R2K3 k=1 L=4 M=8 ell=8
+ok repaired R2K3 k=1 L=4 M=8 ell=8 (slack bits 97692)
+ok seeded R2K3 k=1 L=4 M=8 ell=8 (slack bits 120815)
+ok R2K3 p3 k=2 M=4 C=49 (slack bits 20717)
+pure-factor holds R2K3 k=2 L=4 M=4 ell=5
+ok repaired R2K3 k=2 L=4 M=4 ell=5 (slack bits 121649)
+ok seeded R2K3 k=2 L=4 M=4 ell=5 (slack bits 144623)
+-- trace R4K3
+ok R4K3 kappa(2) < 1/80 (slack bits 512)
+ok R4K3 p3 k=1 M=4 C=9 (slack bits 8554)
+pure-factor holds R4K3 k=1 L=4 M=4 ell=5
+ok repaired R4K3 k=1 L=4 M=4 ell=5 (slack bits 60625)
+ok seeded R4K3 k=1 L=4 M=4 ell=5 (slack bits 63852)
+pure-factor holds R4K3 k=1 L=4 M=4 ell=6
+ok repaired R4K3 k=1 L=4 M=4 ell=6 (slack bits 72914)
+ok seeded R4K3 k=1 L=4 M=4 ell=6 (slack bits 76653)
+pure-factor holds R4K3 k=1 L=4 M=4 ell=7
+ok repaired R4K3 k=1 L=4 M=4 ell=7 (slack bits 85202)
+ok seeded R4K3 k=1 L=4 M=4 ell=7 (slack bits 89453)
+pure-factor holds R4K3 k=1 L=4 M=4 ell=8
+ok repaired R4K3 k=1 L=4 M=4 ell=8 (slack bits 97490)
+ok seeded R4K3 k=1 L=4 M=4 ell=8 (slack bits 102253)
+ok R4K3 p3 k=1 M=8 C=27 (slack bits 21868)
+pure-factor holds R4K3 k=1 L=4 M=8 ell=5
+ok repaired R4K3 k=1 L=4 M=8 ell=5 (slack bits 121244)
+ok seeded R4K3 k=1 L=4 M=8 ell=5 (slack bits 150894)
+pure-factor holds R4K3 k=1 L=4 M=8 ell=8
+ok repaired R4K3 k=1 L=4 M=8 ell=8 (slack bits 194972)
+ok seeded R4K3 k=1 L=4 M=8 ell=8 (slack bits 241519)
+ok R4K3 p3 k=2 M=4 C=49 (slack bits 41325)
+pure-factor holds R4K3 k=2 L=4 M=4 ell=5
+ok repaired R4K3 k=2 L=4 M=4 ell=5 (slack bits 242481)
+ok seeded R4K3 k=2 L=4 M=4 ell=5 (slack bits 289135)
+pure-factor failures on the seed-scale boxes: 0
+ok T^2_11 = 17
+ok T^2_12 = 6
+ok T^2_22 = 5
+-- transfer T=[[4,1],[1,2]]
+ok T=[[4,1],[1,2]] positive entries
+ok T=[[4,1],[1,2]] two positive eigenvalues
+period threshold h=3 for T=[[4,1],[1,2]]
+ok T=[[4,1],[1,2]] some h has p < 1/5
+ok T=[[4,1],[1,2]] periods 3,6 within 5p
+ok T=[[4,1],[1,2]] periods 3,6 within 4p/(1-p)
+ok T=[[4,1],[1,2]] periods 3,4 within 5p
+ok T=[[4,1],[1,2]] periods 3,4 within 4p/(1-p)
+ok T=[[4,1],[1,2]] periods 5,6 within 5p
+ok T=[[4,1],[1,2]] periods 5,6 within 4p/(1-p)
+-- transfer T=[[5,2],[1,3]]
+ok T=[[5,2],[1,3]] positive entries
+ok T=[[5,2],[1,3]] two positive eigenvalues
+period threshold h=3 for T=[[5,2],[1,3]]
+ok T=[[5,2],[1,3]] some h has p < 1/5
+ok T=[[5,2],[1,3]] periods 3,6 within 5p
+ok T=[[5,2],[1,3]] periods 3,6 within 4p/(1-p)
+ok T=[[5,2],[1,3]] periods 3,4 within 5p
+ok T=[[5,2],[1,3]] periods 3,4 within 4p/(1-p)
+ok T=[[5,2],[1,3]] periods 5,6 within 5p
+ok T=[[5,2],[1,3]] periods 5,6 within 4p/(1-p)
+-- item 6 sectors
+ok coefficient Sa (8,16) (slack bits 16385)
+ok coefficient Sb (8,16) (slack bits 16384)
+ok coefficient Sa (8,17) (slack bits 17409)
+ok coefficient Sb (8,17) (slack bits 17408)
+ok coefficient Sa (9,16) (slack bits 18433)
+ok coefficient Sb (9,16) (slack bits 18432)
+ok coefficient Sa (15,16) (slack bits 30721)
+ok coefficient Sb (15,16) (slack bits 30720)
+ok coefficient Sa (8,20) (slack bits 20481)
+ok coefficient Sb (8,20) (slack bits 20480)
+ok coefficient Sa (20,40) (slack bits 102401)
+ok coefficient Sb (20,40) (slack bits 102400)
+coefficient holds off the hypothesis Sa (8,8)
+coefficient holds off the hypothesis Sb (8,8)
+coefficient holds off the hypothesis Sa (8,15)
+coefficient holds off the hypothesis Sb (8,15)
+ok Sa vacuum cost h < 1/200 (slack bits 256)
+ok Sa rho(8,16) < 1/300
+ok Sb vacuum cost h < 1/200 (slack bits 257)
+ok Sb rho(8,16) < 1/300
+ok Sa H0 decreases (8,16) to (8,17) (slack bits 17313)
+ok Sb H1 decreases (8,16) to (8,17) (slack bits 3443)
+ok Sb H0 constant (8,16) to (8,17)
+ok Sa H0 decreases (8,16) to (9,16) (slack bits 18337)
+ok Sb H1 decreases (8,16) to (9,16) (slack bits 3652)
+ok Sb H0 constant (8,16) to (9,16)
+ok Sa H0 decreases (8,16) to (8,20) (slack bits 20385)
+ok Sb H1 decreases (8,16) to (8,20) (slack bits 4053)
+ok Sb H0 constant (8,16) to (8,20)
+-- cost witness outside item 6
+ok W(8,16) = 65792
+ok W(16,16) = 131072
+ok W has e^h > 2, hence h > 1/200
+ok W still has rho(8,16) < 1/300
+ok W breaks the coefficient at (20,40)
+ok W meets the coefficient at (8,16) (slack bits 2049)
+ALL CHECKS PASSED
