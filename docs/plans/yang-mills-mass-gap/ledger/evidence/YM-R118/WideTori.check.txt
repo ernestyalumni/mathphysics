@@ -1,7 +1,9 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-abf129890e1fc022d49b3c1daa6e6f645ca7f1ef5749b2fb0b9cfbd08415d09c  /tmp/out/WideTori.lean
+1bbc38bc4966c97f5fbfb715d47319b1b3746958791f382a45b9c9afcc209f2d  /tmp/out/WideTori.lean
 'YMR118.transverse_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YMR118.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YMR118.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YMR118.wide_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.grid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
 COMPILED WideTori.lean

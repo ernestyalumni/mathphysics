@@ -36,6 +36,13 @@ gauge theory.
   in the hypotheses are small, then `rho (n k) (2 n k) c d ≤ R k = (1/3) (1/100)^(4^k)` for the
   transverse sides `c, d` in `{w k, 2 w k}`.
 
+* `grid_step`, `all_widths` (added after the review YM-R118r, which observed that a width that has
+  been reached stays fixed while the plane is doubled): with the widths `2^i * t`, if at every
+  scale `k` the cost of the plane is at most `1/200` for all pairs of widths with
+  `1 ≤ i ≤ 2k + 6`, and the two transverse costs named in the hypotheses are at most `R k ^ 2`,
+  then `rho (n k) (2 n k) (2^i t) (2^j t) ≤ R k` for all `1 ≤ i, j ≤ 2k + 6`. The transverse
+  doublings are made at the width `2^(2k+5) t` only.
+
 The hypotheses are stated for all natural numbers, zero included. This is no restriction: extend
 `F`, `Fv` and `rho` by zero to boxes with a side of length zero.
 -/
@@ -362,9 +369,193 @@ theorem wide_induction (h : Hyp F Fv rho) (n w : ℕ → ℕ)
     have e4 : (R k ^ 2) ^ 2 = R k ^ 4 := by ring
     linarith
 
+/-! ### All widths between `2t` and `2 w_k` (after the review YM-R118r)
+
+The widths are `2^i * t`. At one scale the old widths are those with `1 ≤ i ≤ m + 1`, the
+transverse doublings are made at `2^m * t`, and the new widths are `2^(m+2) * t` and
+`2^(m+3) * t`. A width that has been reached stays fixed while the plane is doubled. -/
+
+/-- One scale on the grid of widths, at a fixed plane `(N, M)`. -/
+theorem grid_step (h : Hyp F Fv rho) (N M t m : ℕ) {D π π' : ℝ}
+    (hD : ∀ i j, 1 ≤ i → i ≤ m + 1 → 1 ≤ j → j ≤ m + 1 →
+      F N M (2 ^ i * t) (2 ^ j * t) - Fv N M (2 ^ i * t) (2 ^ j * t) ≤ D)
+    (hπ : ∀ j, 1 ≤ j → j ≤ m + 1 → p3 F N M (2 ^ m * t) (2 ^ j * t) ≤ π)
+    (hπ' : ∀ i, 1 ≤ i → i ≤ m + 3 → p4 F N M (2 ^ i * t) (2 ^ m * t) ≤ π')
+    (hQ : π + D ≤ 1 / 9) (hQ' : π' + 4 * (D + 3 / 10 * (π + D) ^ 2) ≤ 1 / 9)
+    (i j : ℕ) (hi1 : 1 ≤ i) (hi2 : i ≤ m + 3) (hj1 : 1 ≤ j) (hj2 : j ≤ m + 3) :
+    F N M (2 ^ i * t) (2 ^ j * t) - Fv N M (2 ^ i * t) (2 ^ j * t)
+      ≤ 16 * D + 24 / 5 * (π + D) ^ 2
+        + 6 / 5 * (π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) ^ 2 := by
+  have hD0 : 0 ≤ D := by
+    have a1 := hD 1 1 (le_refl 1) (by omega) (le_refl 1) (by omega)
+    have a2 := h.le N M (2 ^ 1 * t) (2 ^ 1 * t)
+    linarith
+  have hX0 : 0 ≤ (π + D) ^ 2 := sq_nonneg _
+  have hY0 : 0 ≤ (π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) ^ 2 := sq_nonneg _
+  have e₂ : 2 * (2 ^ m * t) = 2 ^ (m + 1) * t := by ring
+  have e1 : 2 ^ (1 + 1) * (2 ^ m * t) = 2 ^ (m + 2) * t := by ring
+  have e2 : 2 ^ (2 + 1) * (2 ^ m * t) = 2 ^ (m + 3) * t := by ring
+  -- the third side, from the old width `2^m * t`, at an old fourth side
+  have step3 : ∀ j', 1 ≤ j' → j' ≤ m + 1 → ∀ g, 1 ≤ g → g ≤ 2 →
+      F N M (2 ^ (g + 1) * (2 ^ m * t)) (2 ^ j' * t)
+          - Fv N M (2 ^ (g + 1) * (2 ^ m * t)) (2 ^ j' * t)
+        ≤ 4 * (D + 3 / 10 * (π + D) ^ 2) := by
+    intro j' hj1' hj2' g hg1 hg2
+    have h2g : (0:ℝ) ≤ 2 ^ g := by positivity
+    have hg4 : (2:ℝ) ^ g ≤ 4 := by
+      interval_cases g <;> norm_num
+    have hd := hD (m + 1) j' (by omega) (le_refl _) hj1' hj2'
+    rw [← e₂] at hd
+    have hp := hπ j' hj1' hj2'
+    have g3 := grow3 h N M (2 ^ m * t) (2 ^ j' * t) (Q := π + D) (by linarith) hQ g
+    have m1 : (2:ℝ) ^ g * (F N M (2 * (2 ^ m * t)) (2 ^ j' * t)
+          - Fv N M (2 * (2 ^ m * t)) (2 ^ j' * t) + 3 / 10 * (π + D) ^ 2)
+        ≤ 2 ^ g * (D + 3 / 10 * (π + D) ^ 2) :=
+      mul_le_mul_of_nonneg_left (by linarith) h2g
+    have m2 : (2:ℝ) ^ g * (D + 3 / 10 * (π + D) ^ 2) ≤ 4 * (D + 3 / 10 * (π + D) ^ 2) :=
+      mul_le_mul_of_nonneg_right hg4 (by linarith)
+    linarith
+  -- the difference at the fourth side `2 * (2^m * t)`, for every third side of the new grid
+  have base4 : ∀ i', 1 ≤ i' → i' ≤ m + 3 →
+      F N M (2 ^ i' * t) (2 * (2 ^ m * t)) - Fv N M (2 ^ i' * t) (2 * (2 ^ m * t))
+        ≤ 4 * (D + 3 / 10 * (π + D) ^ 2) := by
+    intro i' hi1' hi2'
+    rcases (show i' ≤ m + 1 ∨ i' = m + 2 ∨ i' = m + 3 by omega) with hold | hnew | hnew
+    · have hd := hD i' (m + 1) hi1' hold (by omega) (le_refl _)
+      rw [← e₂] at hd
+      linarith
+    · subst hnew
+      have s := step3 (m + 1) (by omega) (le_refl _) 1 (le_refl 1) (by norm_num)
+      rw [e1, ← e₂] at s
+      exact s
+    · subst hnew
+      have s := step3 (m + 1) (by omega) (le_refl _) 2 (by norm_num) (le_refl 2)
+      rw [e2, ← e₂] at s
+      exact s
+  -- the fourth side, from the old width `2^m * t`, at every third side of the new grid
+  have step4 : ∀ i', 1 ≤ i' → i' ≤ m + 3 → ∀ g, 1 ≤ g → g ≤ 2 →
+      F N M (2 ^ i' * t) (2 ^ (g + 1) * (2 ^ m * t))
+          - Fv N M (2 ^ i' * t) (2 ^ (g + 1) * (2 ^ m * t))
+        ≤ 4 * (4 * (D + 3 / 10 * (π + D) ^ 2)
+          + 3 / 10 * (π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) ^ 2) := by
+    intro i' hi1' hi2' g hg1 hg2
+    have h2g : (0:ℝ) ≤ 2 ^ g := by positivity
+    have hg4 : (2:ℝ) ^ g ≤ 4 := by
+      interval_cases g <;> norm_num
+    have hb := base4 i' hi1' hi2'
+    have hp := hπ' i' hi1' hi2'
+    have g4 := grow4 h N M (2 ^ i' * t) (2 ^ m * t)
+      (Q := π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) (by linarith) hQ' g
+    have m1 : (2:ℝ) ^ g * (F N M (2 ^ i' * t) (2 * (2 ^ m * t))
+          - Fv N M (2 ^ i' * t) (2 * (2 ^ m * t))
+          + 3 / 10 * (π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) ^ 2)
+        ≤ 2 ^ g * (4 * (D + 3 / 10 * (π + D) ^ 2)
+          + 3 / 10 * (π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) ^ 2) :=
+      mul_le_mul_of_nonneg_left (by linarith) h2g
+    have m2 : (2:ℝ) ^ g * (4 * (D + 3 / 10 * (π + D) ^ 2)
+          + 3 / 10 * (π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) ^ 2)
+        ≤ 4 * (4 * (D + 3 / 10 * (π + D) ^ 2)
+          + 3 / 10 * (π' + 4 * (D + 3 / 10 * (π + D) ^ 2)) ^ 2) :=
+      mul_le_mul_of_nonneg_right hg4 (by linarith)
+    linarith
+  -- all pairs of the new grid
+  rcases (show j ≤ m + 1 ∨ j = m + 2 ∨ j = m + 3 by omega) with hjold | hjnew | hjnew
+  · rcases (show i ≤ m + 1 ∨ i = m + 2 ∨ i = m + 3 by omega) with hiold | hinew | hinew
+    · have a := hD i j hi1 hiold hj1 hjold
+      linarith
+    · subst hinew
+      have s := step3 j hj1 hjold 1 (le_refl 1) (by norm_num)
+      rw [e1] at s
+      linarith
+    · subst hinew
+      have s := step3 j hj1 hjold 2 (by norm_num) (le_refl 2)
+      rw [e2] at s
+      linarith
+  · subst hjnew
+    have s := step4 i hi1 hi2 1 (le_refl 1) (by norm_num)
+    rw [e1] at s
+    linarith
+  · subst hjnew
+    have s := step4 i hi1 hi2 2 (by norm_num) (le_refl 2)
+    rw [e2] at s
+    linarith
+
+/-- The induction over the scales on the whole grid of widths: `n (k+1) = 2 n k`, and at the scale
+`k` the widths are `2^i * t` with `1 ≤ i ≤ 2k + 6`. If the cost of the plane is at most `1/200` at
+all these widths, and the two transverse costs named are at most `R k ^ 2`, then `rho ≤ R k` at
+the scale `k` for all pairs of these widths. -/
+theorem all_widths (h : Hyp F Fv rho) (n : ℕ → ℕ) (t : ℕ)
+    (hn : ∀ k, n (k + 1) = 2 * n k)
+    (hκ : ∀ k i j, 1 ≤ i → i ≤ 2 * k + 6 → 1 ≤ j → j ≤ 2 * k + 6 →
+      p1 F (n k) (2 * n k) (2 ^ i * t) (2 ^ j * t) ≤ 1 / 200)
+    (hπ : ∀ k j, 1 ≤ j → j ≤ 2 * k + 6 →
+      p3 F (n (k + 1)) (2 * n (k + 1)) (2 ^ (2 * k + 5) * t) (2 ^ j * t) ≤ R k ^ 2)
+    (hπ' : ∀ k i, 1 ≤ i → i ≤ 2 * k + 8 →
+      p4 F (n (k + 1)) (2 * n (k + 1)) (2 ^ i * t) (2 ^ (2 * k + 5) * t) ≤ R k ^ 2) :
+    ∀ k i j, 1 ≤ i → i ≤ 2 * k + 6 → 1 ≤ j → j ≤ 2 * k + 6 →
+      rho (n k) (2 * n k) (2 ^ i * t) (2 ^ j * t) ≤ R k := by
+  intro k
+  induction k with
+  | zero =>
+    intro i j hi1 hi2 hj1 hj2
+    rw [R_zero]
+    exact h.base (n 0) _ _ (hκ 0 i j hi1 hi2 hj1 hj2)
+  | succ k ih =>
+    intro i j hi1 hi2 hj1 hj2
+    have hr0 := R_pos k
+    have hr1 := R_le k
+    have hx0 : 0 ≤ R k ^ 2 := sq_nonneg _
+    have hx : R k ^ 2 ≤ 1 / 90000 := by
+      have a1 := sq_le_sq_of_le hr0.le hr1
+      have e : ((1:ℝ) / 300) ^ 2 = 1 / 90000 := by norm_num
+      rw [e] at a1
+      exact a1
+    have hx2 : (R k ^ 2) ^ 2 ≤ R k ^ 2 / 90000 := by
+      nlinarith [mul_nonneg hx0 (sub_nonneg.mpr hx)]
+    have plane : ∀ i' j', 1 ≤ i' → i' ≤ 2 * k + 6 → 1 ≤ j' → j' ≤ 2 * k + 6 →
+        rho (n (k + 1)) (2 * n (k + 1)) (2 ^ i' * t) (2 ^ j' * t)
+          ≤ 102 / 100 * (R k ^ 2) ^ 2 := by
+      intro i' j' hi1' hi2' hj1' hj2'
+      rw [hn k]
+      have h1 := h.plane (n k) (2 ^ i' * t) (2 ^ j' * t) (hκ k i' j' hi1' hi2' hj1' hj2')
+      have h2 := ih i' j' hi1' hi2' hj1' hj2'
+      have h3 := h.rho_nonneg (n k) (2 * n k) (2 ^ i' * t) (2 ^ j' * t)
+      have h4 := sq_le_sq_of_le h3 h2
+      have h5 := sq_le_sq_of_le (sq_nonneg _) h4
+      have e : rho (n k) (2 * n k) (2 ^ i' * t) (2 ^ j' * t) ^ 4
+          = (rho (n k) (2 * n k) (2 ^ i' * t) (2 ^ j' * t) ^ 2) ^ 2 := by ring
+      rw [e] at h1
+      linarith
+    have dbound : ∀ i' j', 1 ≤ i' → i' ≤ 2 * k + 5 + 1 → 1 ≤ j' → j' ≤ 2 * k + 5 + 1 →
+        F (n (k + 1)) (2 * n (k + 1)) (2 ^ i' * t) (2 ^ j' * t)
+          - Fv (n (k + 1)) (2 * n (k + 1)) (2 ^ i' * t) (2 ^ j' * t)
+          ≤ 20502 / 10000 * (R k ^ 2) ^ 2 := by
+      intro i' j' hi1' hi2' hj1' hj2'
+      have h1 := plane i' j' hi1' (by omega) hj1' (by omega)
+      have h2 := h.le_rho (n (k + 1)) (2 * n (k + 1)) (2 ^ i' * t) (2 ^ j' * t)
+        (by linarith)
+      linarith
+    obtain ⟨hQ, hQ', hfin⟩ := closing (x := R k ^ 2) (D := 20502 / 10000 * (R k ^ 2) ^ 2)
+      (Q := R k ^ 2 + 20502 / 10000 * (R k ^ 2) ^ 2)
+      (Q' := R k ^ 2 + 4 * (20502 / 10000 * (R k ^ 2) ^ 2
+        + 3 / 10 * (R k ^ 2 + 20502 / 10000 * (R k ^ 2) ^ 2) ^ 2))
+      hx0 hx rfl rfl rfl
+    have gs := grid_step h (n (k + 1)) (2 * n (k + 1)) t (2 * k + 5)
+      (D := 20502 / 10000 * (R k ^ 2) ^ 2) (π := R k ^ 2) (π' := R k ^ 2)
+      dbound
+      (fun j' a1 a2 => hπ k j' a1 (by omega))
+      (fun i' a1 a2 => hπ' k i' a1 (by omega))
+      hQ hQ' i j hi1 (by omega) hj1 (by omega)
+    have hr := h.rho_le (n (k + 1)) (2 * n (k + 1)) (2 ^ i * t) (2 ^ j * t)
+    rw [R_succ]
+    have e4 : (R k ^ 2) ^ 2 = R k ^ 4 := by ring
+    linarith
+
 end YMR118
 
 #print axioms YMR118.transverse_growth
 #print axioms YMR118.two_step
 #print axioms YMR118.closing
 #print axioms YMR118.wide_induction
+#print axioms YMR118.grid_step
+#print axioms YMR118.all_widths
