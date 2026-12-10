@@ -17,6 +17,8 @@ Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. Session 1 of the tw
 9. The HTML abstracts of Chandra, Chevyrev, Hairer and Shen, arXiv:2006.04987 (two dimensions) and arXiv:2201.03487 (three dimensions, with a Higgs field), were read. The renderer stopped before any theorem. They construct state spaces and Markov processes for stochastic quantization. They do not state a lattice mass gap or an area law.
 10. Forsström, Lenells and Viklund, arXiv:2001.07453, Theorem 1.1, approximate a generalized Wilson loop by $e^{-\ell(1-\theta(\beta))}$ for the group $\mathbb Z_n$ in four dimensions, for all sufficiently large $\beta$. No numerical threshold is stated. This is a perimeter-law computation.
 11. The Springer abstract of Göpfert and Mack, Commun. Math. Phys. 82 (1982), 545–606, states that the string tension of three-dimensional pure $U(1)$ lattice gauge theory with Villain action is nonzero at every coupling, and that a continuum limit at fixed Debye mass is a free scalar field. The body was not opened. The displayed formula for the Debye mass did not render, so it is not copied. This is not a four-dimensional statement and not a Wilson-action statement.
+12. The body of Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985), 313–341, was opened from the archived Project Euclid PDF. It has 30 pages. Appendix I, journal pages 330–333, displays the Wilson bounds (A1.1) and (A1.4)–(A1.9). These are a third family. Kovács–Tomboulis's bound $K$ and Kanazawa's bound $N$ do not appear as displayed equations. Equation (A1.1) defines $W[C]$ as the expectation of $\frac12\mathrm{tr}$ of the ordered product. Equation (A1.4) is $W_{1,1}\le W_{I,J}^{1/(IJ)}$, and the text says the zero-temperature potential cannot rise faster than linearly. Equation (A1.7) is $W_{I,J}^{1/I}\le(4G_J)^{1/L_t}$ for time extent $I\le L_t/2$, with $G_J$ the Wilson-line correlator (A1.5). The exponent is the fraction of the time extent, not the area fraction $A_C/(L_\mu L_\nu)$. Equation (A1.9) is a lower bound on the static potential by the electric flux free energy, with the subtraction $(2T/L_s)\ln 2$.
+13. Journal pages 329–341 of Borgs–Seiler, Commun. Math. Phys. 91 (1983), 329–380, were recovered from a truncated archive PDF. The abstract on page 329 states a weak-coupling regime without confinement at nonzero temperature in three or more space dimensions. The introduction on page 330 states the same conclusion for any lattice gauge model in at least four space-time dimensions. No two-space-dimension deconfining statement is on the pages read. Section III, where the infrared bounds are announced, was not in the file. Pages 342–380 remain unread.
 
 ## Labels
 
@@ -47,8 +49,8 @@ Columns follow the packet. "Pages read" means the part of the opened page that w
 
 | Authors | Year | Reference opened | Group | Dimension | Action | Statement read | Range of $\beta$ | Method, as described | What it does not give |
 |---|---|---|---|---|---|---|---|---|---|
-| Tomboulis, Yaffe | 1985 | Springer `10.1007/BF01206134`. Abstract and references through item 32. Body not read. | $SU(2)$ | not fixed in the abstract | not read | Absence of confinement for the pure theory at sufficiently high temperature; absence of spontaneous chiral symmetry breaking at high temperature with massless fundamental fermions. | "sufficiently high temperature"; no number | not read | The Wilson-loop inequality. Any zero-temperature mass gap. |
-| Borgs, Seiler | 1983 | Springer `10.1007/BF01208780`. Abstract and references through item 45. Body not read. | lattice Yang–Mills; the group is not named in the abstract | three or more space dimensions | extensions are announced in the abstract and were not read | Inequalities between Wilson, Polyakov and 't Hooft string tensions; a weak-coupling regime without confinement at nonzero temperature in three or more space dimensions. | a lower bound on a critical coupling is announced; no number was on the page | spin-model analogy and infrared bounds, as named in the abstract | A theorem in two space dimensions. The body. |
+| Tomboulis, Yaffe | 1985 | Archived Project Euclid PDF, 30 pages, journal pages 313–341. Wilson formulas read from the images of pages 330–333. Quotations are in the continuation. | $SU(2)$. The last paragraph of Appendix I extends the bounds to any gauge group with a nontrivial center. | two or more space dimensions for statement A on page 313. One space dimension is confined at every finite temperature, footnote 2. | anisotropic plaquette action, named in Section II. The formula was not copied. | Statement A: static quarks are not confined for $T>T_c$. Appendix I: (A1.1), (A1.4), (A1.6)–(A1.9), a third family. $K$ and $N$ are not displayed. | sufficiently high temperature. No number. | Peierls argument with renormalization-group bounds, as the introduction states. Section III was not rechecked line by line. | $K$ or $N$ as a printed equation. A zero-temperature mass gap. |
+| Borgs, Seiler | 1983 | Journal pages 329–341, recovered from a truncated archive PDF. Pages 342–380 were not in the file. | compact $G$. The introduction names $U(N)$ and $SU(N)$. | three or more space dimensions on page 329; at least four space-time dimensions on page 330. No two-space-dimension statement on the pages read. | Wilson and heat-kernel actions are defined in Section II. The displayed formulas on those pages were not transcribed. | The introduction: 't Hooft confinement implies the other two criteria, and Polyakov confinement implies Wilson confinement. The infrared-bound argument is announced for Section III. | a bound on a critical coupling is announced. No number on the pages read. | spin-model analogy and infrared bounds, as named on pages 329–330. The proof was not in the recovered pages. | A two-space-dimension theorem on the pages read. Section III. |
 | Kanazawa | 2008, v3 posted later | arXiv:0808.3442v3, HTML, Theorem 1, (4); §2.2 | $SU(2)$ in Theorem 1; an $SU(N)$ extension is announced | the lattice of the theorem; the text discusses four periodic directions | any one-plaquette action that is site-reflection positive. The partition function in (5) uses $\beta/N$ | Equation (4), quoted in the Result | no numerical window. Area law only if $1-r$ is exponentially small in the transverse area | reflection positivity, as the author states; the proof was not read line by line | A proof that $1-r$ is small at weak coupling. The 1985 text. |
 | Kanazawa | 2008 | arXiv:0805.2742v3, HTML, (1) | $SU(2)$ in (1); Theorem 2 states an $SU(N)$ form whose proof is deferred | as above | not re-derived on this page | Equation (1), the same displayed bound as Theorem 1 of the previous row, with $e^{-F_v}$ in place of $r$ | none | called rigorous on the lattice by the author; this page is not a proof of (1) | The 1985 text. A mass gap. |
 | Kovács, Tomboulis | 2000 | hep-lat/0002004, HTML, through (4) | $SU(2)$ for (3)–(4); the setup is written for $SU(N)$ | $d$-dimensional periodic hypercubic lattice | reflection-positive plaquette action; Wilson action $A_p=-\beta\,\mathrm{Re}\,\mathrm{tr}\,U_p$ with $\mathrm{tr}$ normalized by $1/N$ | Equations (3)–(4): $\langle\mathrm{tr}\,U[C]\rangle\le(1-r)^{A_C/A}$ | the bound is an inequality at the couplings where the action is reflection positive. No strong-coupling threshold is stated in the lines read | attributed to reference [6], not opened. The rest of the paper is a Monte Carlo measurement | A theorem that the vortex free energy tends to zero. The 1985 text. |
@@ -104,7 +106,7 @@ Edge. The normalized trace of an $SU(2)$ loop has absolute value at most $1$. As
 
 The notes were not edited.
 
-- `YM-R12-symmetry-sectors.md`, line 95, quotes $\langle\mathrm{tr}\,U[C]\rangle\le(1-Z(-1)/Z)^{A_C/(L_1 L_2)}$ from Kovács–Tomboulis (4) and cites Commun. Math. Phys. 100 (1985) 313. The formula matches the opened HTML, including the normalized trace. Reference [6] of that HTML is the 1985 paper, and the sentence introducing (4) attributes the bound to [6]. The 1985 body was not opened, so the printed formula in that body is still unread. Line 106 says the 1985 paper was not opened; that remains true of the body.
+- `YM-R12-symmetry-sectors.md`, line 95, quotes $\langle\mathrm{tr}\,U[C]\rangle\le(1-Z(-1)/Z)^{A_C/(L_1 L_2)}$ from Kovács–Tomboulis (4) and cites Commun. Math. Phys. 100 (1985) 313. The formula matches the opened HTML, including the normalized trace. Reference [6] of that HTML is the 1985 paper, and the sentence introducing (4) attributes the bound to [6]. The 1985 body was opened in the extra session. Appendix I does not display that equation. It displays the third family in Result item 12. Line 106 of YM-R12 says the 1985 paper was not opened; that sentence is now behind the reading recorded here.
 - `YM-Q07-topology-double-check-codex.md`, line 22, writes $2[(1-r)/2]^{A/A_\parallel}$ and marks it "from memory, unverified." That expression is $N(r,f)$. It matches Kanazawa's statement of the inequality. It was not read in the 1985 article.
 - `YM-R107b-seed-implies-tube-area-law.md`, lines 144–145, and `YM-R107br-grok-review.md`, line 148, speak of a bound by $1-Z^v/Z$ and of replacing $9^{T/L}$ by $2$. The phrase "by $1-Z^v/Z$" is neither displayed formula, except at $f=1$, where both equal $1-r$. The factor $2$ is the outer coefficient of $N$, which is the formula written on line 22 of YM-Q07.
 
@@ -141,6 +143,8 @@ Search: `Tomboulis`, `Yaffe`, and `Borgs` under `PLAN/notes`. For each hit, whet
 | `YM-Q01-topological-field-theory-and-the-seed.md:75,112` | Names the 1985 inequality, Borgs–Seiler, and the 2007 dispute as work to verify. | A list of leads, not a theorem. |
 | `YM-R111g-grok-pinned-layer.md:354` | Borgs–Imbrie and Borgs–Waxler. | Not Borgs–Seiler. Not opened. |
 
+The continuation supersedes every cell above that says the 1985 body was unread, and every cell that says the 1983 body was unread, for journal pages 329–341 only. Pages 342–380 of the 1983 paper remain unread.
+
 ## Frontier
 
 The only explicit numerical threshold read for a mass gap of $SU(N)$ is Shen–Zhu–Zhu's Assumption 1.1. For $SU(N)$ it is $|\beta|<1/(16(d-1))$ in the action (1.2), hence $|\beta|<1/48$ in four dimensions, uniformly in $N$. Equation (1.2) multiplies the matrix trace by $N\beta$. YM-R107b writes the action as $\beta\sum_p a_0(U_p)$ with $a_0=\frac12\mathrm{tr}\,U$. Chatterjee's Hamiltonian (2.1) is $-\sum\mathrm{Re}\,\mathrm{Tr}$, with weight $e^{-\beta H}$ and no factor $N$. These are three conventions. This note does not convert $1/48$ into the program's $\beta$. The program's window $\beta<0.17$ was not read in these sources.
@@ -158,7 +162,7 @@ The abelian filter is not applied to a new mechanism, because this note proposes
 
 ## Not done, not checked
 
-- The bodies of Tomboulis–Yaffe 1985 and Borgs–Seiler 1983. A second fetch of the Project Euclid download for the 1985 paper returned the same block page. INSPIRE record 16018 names the paper and report number PRINT-85-0031 (PRINCETON) and attaches no full text. The Internet Archive catalog was offline, so no archived copy was opened.
+- Pages 342–380 of Borgs–Seiler 1983, including the infrared-bound argument announced as Section III. Pages 329–341 were recovered. The 1985 body was opened; see the continuation. The earlier block-page fetches remain in the evidence file and are not openings.
 - The articles still listed as missing in the unverified table: Osterwalder–Seiler, Seiler's notes, Fröhlich 1979, both Mack–Petkova papers, Bałaban's papers, Magnen–Rivasseau–Sénéor, the Guth lines (two that agree on Phys. Rev. D 21, 2291 (1980), the Ukawa–Windey–Guth line at page 1013, and Borgs–Seiler's 1981 line), Fröhlich–Spencer, the body of Göpfert–Mack, and Brydges–Fröhlich–Seiler.
 - The bodies of the two Chandra–Chevyrev–Hairer–Shen papers, past the point where the HTML renderer stopped.
 - Cao–Nissim–Sheffield for $SU(N)$.
@@ -170,9 +174,9 @@ The abelian filter is not applied to a new mechanism, because this note proposes
 
 ## Questions for a reviewer
 
-1. Which of $K$ and $N$, if either, is in Tomboulis–Yaffe 1985, and at which equation?
-2. Does the body of Borgs–Seiler 1983 contain a two-space-dimension statement that the abstract does not?
-3. Kovács–Tomboulis's reference [6] is the 1985 paper, and they attribute equation (4), with the normalized trace, to it. Does the 1985 body print $K$, print $N$, or print a third formula?
+1. Which of $K$ and $N$, if either, is in Tomboulis–Yaffe 1985, and at which equation? Answered in the continuation: neither is displayed. The printed Wilson bounds are (A1.1) and (A1.4)–(A1.9).
+2. Does the body of Borgs–Seiler 1983 contain a two-space-dimension statement that the abstract does not? Answered for pages 329–341: no such statement is on those pages. Unanswered for pages 342–380.
+3. Kovács–Tomboulis's reference [6] is the 1985 paper, and they attribute equation (4), with the normalized trace, to it. Does the 1985 body print $K$, print $N$, or print a third formula? Answered: a third formula. Their equation (4) is not displayed in Appendix I.
 
 ## Self-review
 
@@ -188,3 +192,53 @@ The abelian filter is not applied to a new mechanism, because this note proposes
 - Chatterjee's attributions to Guth, Fröhlich–Spencer, Göpfert–Mack, Osterwalder–Seiler, Bałaban, and Magnen–Rivasseau–Sénéor were not copied into the opened-rows table as theorems of those authors. The Göpfert–Mack row quotes the Springer abstract, not Chatterjee's sentence.
 - The number $1/48$ was still not converted. Cao's and Adhikari–Cao's thresholds are in their character action, not in the action of YM-R107b.
 - The formula for $m_D^2$ on the Göpfert–Mack abstract was left untranscribed. The fraction markup did not render as a readable equation on a second opening of the same page. Reference 26 of that page agrees with Chatterjee's reference [53] on Phys. Rev. D 21, 2291 (1980). Reference 16 is a different line, Ukawa, Windey and Guth, page 1013. Neither article was opened.
+
+## Continuation, extra session after the queue
+
+This section records the opening of the 1985 body and of journal pages 329–341 of the 1983 paper. It supersedes Result items 1 and 5, the first two opened rows as they stood at the end of the two-session box, and the citation-audit cells that called those bodies unread, for the pages named here. The task stays partial. Nothing here is a proof of the seed, of uniqueness, or of a mass gap.
+
+### What Appendix I prints
+
+The Wilson formulas below were read from the page images of journal pages 330–333. The text layer of those pages mangles the exponents, so it was not used for the formulas. Postal addresses on page 313 are omitted.
+
+Page 330, (A1.1), defines the Wilson loop by the expectation of $\frac12\mathrm{tr}$ of the ordered product of link matrices. Page 331, (A1.4), states $W_{1,1}\le W_{I,J}^{1/(IJ)}$. The sentence under it says that the zero-temperature quark potential cannot rise faster than linearly, and cites reference [24]. That reference line, read on the last pages of the same PDF, is Seiler, Phys. Rev. D 18, 482–483 (1978). The article was not opened.
+
+Page 331, (A1.5), defines the Wilson-line correlator $G(x,x')$ as the expectation of the product of two factors $\frac12\mathrm{tr}\,\Omega$. Equation (A1.6) bounds the loop of time extent $L_t/2$ by $2G_J^{1/2}$. Equation (A1.7) states $W_{I,J}^{1/I}\le(4G_J)^{1/L_t}$ for $I\le L_t/2$. The factor $4$ matches $(2G_J^{1/2})^{2/L_t}=(4G_J)^{1/L_t}$, which is the monotonicity step from (A1.6) written out. The exponent $I/L_t$ is the fraction of the temporal side. It is not the area fraction $A_C/(L_\mu L_\nu)$ used in $K$ and in $N$.
+
+Page 332, (A1.8), bounds $G_{L_s/2}$ by $2\exp(-F^{\mathrm{elec}}/(2T))$. Equation (A1.9) states
+$$
+\frac{F^{qq}(|x-x'|)}{|x-x'|}\ge\frac{F^{\mathrm{elec}}}{L_s}-\frac{2T}{L_s}\ln 2
+$$
+for $|x-x'|\le L_s/2$. Page 333 ends Appendix I by saying that the bounds extend from $SU(2)$ to any gauge group with a nontrivial center, with factors of two replaced by the dimension of the fundamental representation and/or the dimension of the center.
+
+$K=(1-r)^f$ and $N=2((1-r)/2)^f$ are comparisons of the secondary HTML pages already in this note. Neither expression is a displayed equation of Appendix I. The normalized trace in (A1.1) is the left-hand side convention shared with those pages. The right-hand sides on pages 331–332 are the Wilson-line correlator and the electric flux free energy, with the factors $2$ and $4$ written above.
+
+Page 313, statement A, says that in two or more space dimensions there is a finite temperature, depending on the bare coupling and the dimension, above which static quarks cannot be confined. Page 314 says that the absence of confinement at high temperature had been demonstrated for any $SU(N)$ gauge group in three or more dimensions by Borgs and Seiler [10]. Reference [10] on the last pages prints Commun. Math. Phys. 91, 329–380 (1983). That sentence is Tomboulis and Yaffe's attribution. It is not a quotation of the 1983 theorem.
+
+### Borgs–Seiler, pages 329–341
+
+The Wayback capture of the Project Euclid download is catalogued at 1012506 bytes and has no trailer. Thirteen complete content streams were decoded. Their running headers are journal pages 329 through 341. The font encoding breaks many displayed formulas in Section II, so those formulas are not transcribed. The prose sentences below are intact.
+
+Page 329, the abstract, states a weak-coupling regime without confinement at nonzero temperature in three or more space dimensions. Page 330, the introduction, states a weak-coupling regime without confinement at finite temperature in any lattice gauge model in at least four space-time dimensions. The same page says that confinement in the sense of 't Hooft implies the other types, and that confinement in the sense of Polyakov implies confinement in Wilson's sense. A separate sentence on that page says that permanent confinement in four spacetime dimensions is plausible. That sentence is not a theorem in two space dimensions.
+
+No sentence on pages 329–341 states a high-temperature deconfining transition in two space dimensions. The infrared bounds are announced for Section III, and that section begins after page 341. The question in YM-R109 for those later pages stays open. The withdrawal already recorded in YM-R109 is consistent with the pages read.
+
+### Labels for this continuation
+
+| Statement | Label |
+|---|---|
+| (A1.1), (A1.4), (A1.6), (A1.7), (A1.8), (A1.9), read from the page images | source-claims of Tomboulis–Yaffe 1985, journal pages 330–333 |
+| Statement A on page 313, and the Borgs–Seiler sentence on page 314 | source-claims of those pages. The page 314 sentence is an attribution. |
+| Borgs–Seiler, three or more space dimensions, and at least four space-time dimensions | source-claims of journal pages 329 and 330, recovered from the truncated PDF |
+| Absence of a two-space-dimension statement | a finding about pages 329–341 only. Pages 342–380 were not read. |
+| $K$ and $N$ as the 1985 formulas | not claimed. They remain source-claims of the secondary HTML pages. |
+
+### Self-review of this continuation
+
+- The factor $4$ in (A1.7) was checked against (A1.6): $(2G^{1/2})^{2/L_t}=(4G)^{1/L_t}$. The page image shows both equations, so the check is arithmetic on the printed factors, not a new bound.
+- The range in (A1.9) was read as $|x-x'|\le L_s/2$, and the subtraction as $(2T/L_s)\ln 2$. An earlier text extraction had the range and a sign scrambled. The image is the source of the quotation.
+- The exponent $I/L_t$ was not rewritten as an area fraction. Doing so would turn (A1.7) into a different inequality.
+- $K$ and $N$ were not declared absent from the whole paper by a search of the text layer. They were absent from the displayed equations on the page images of Appendix I, which is where the Wilson, electric-flux, and 't Hooft inequalities are. No later section returns to a Wilson area law: Appendix II is contour counting, and Appendices III and IV are transfer-matrix and partition-function bounds.
+- The 1983 formulas whose characters did not decode were left untranscribed. The dimension sentences did decode and were checked against the running page headers.
+- The number $|\beta|<1/48$ was not converted. The purity remains the transfer-operator ratio.
+- The task is not marked done. Pages 342–380 are recorded in `grok-desk/NEEDS-ERNEST.md`. The note does not wait on that copy.

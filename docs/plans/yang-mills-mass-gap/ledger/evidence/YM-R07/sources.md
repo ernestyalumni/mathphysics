@@ -237,3 +237,35 @@ These are leads. They support nothing in the note.
 - Brydges–Fröhlich–Seiler, the articles. Bibliographic lines for parts I–III were read in Chatterjee. The articles were not.
 - Further papers of Forsström, Lenells and Viklund, beyond arXiv:2001.07453.
 - Yaffe, Phys. Rev. D 21, 1574 (1980). Seen as Tomboulis–Yaffe's reference 12 and as Kovács–Tomboulis's reference [7]. The article was not opened.
+
+The bullets earlier in this list that call the 1985 body and the 1983 body unopened record the fetches of the two-session box. The extra session opened the 1985 body and journal pages 329–341 of the 1983 paper, as follows. Pages 342–380 of the 1983 paper remain unopened.
+
+## Opened in the extra session
+
+### Tomboulis–Yaffe 1985, the article
+
+- URL: https://web.archive.org/web/20240831232328id_/https://www.projecteuclid.org/journalArticle/Download?urlId=cmp/1104113919
+- Date: 2026-12-10
+- Place: the archived PDF, 30 pages, journal pages 313–341. The Wilson formulas were read from the page images of pages 330–333. Statement A was read on page 313. The Borgs–Seiler sentence was read on the image of page 314. Reference [10] and reference [24] were read in the reference list. Postal addresses on page 313 are omitted. The live Project Euclid download, fetched again this session, returned an Incapsula block page and is not an opening.
+- Quotation, page 313: "In two or more space dimensions, there is a temperature"
+- Claim supported: statement A says that temperature is finite and depends on the bare coupling and the dimension, and that above it static quarks cannot be confined.
+- Quotation, page 314: "for any SU(N) gauge group in three or more dimensions by Borgs and Seiler"
+- Claim supported: that sentence attributes the high-temperature result for $SU(N)$ to reference [10]. The reference list prints Borgs and Seiler, Commun. Math. Phys. 91, 329–380 (1983).
+- Quotation, page 331, under (A1.4): "cannot rise faster than linearly"
+- Claim supported: (A1.4) is $W_{1,1}\le W_{I,J}^{1/(IJ)}$. The text calls this the area-law bound and cites [24], which the reference list prints as Seiler, Phys. Rev. D 18, 482–483 (1978). That article was not opened.
+- Quotation, page 331, (A1.7): "for timelike Wilson loops with time extent $I\le L_t/2$"
+- Claim supported: the displayed bound is $W_{I,J}^{1/I}\le(4G_J)^{1/L_t}$. Equation (A1.6) on the same page has the factor $2G_J^{1/2}$. Equation (A1.1) on page 330 uses $\frac12\mathrm{tr}$. Equation (A1.9) on page 332 subtracts $(2T/L_s)\ln 2$. These are the printed Wilson bounds. $K$ and $N$ are not displayed.
+- Quotation, page 333: "factors of two by the dimension of the fundamental representation"
+- Claim supported: the last paragraph of Appendix I says the bounds extend to any gauge group with a nontrivial center, and that factors of two are replaced by the dimension of the fundamental representation and/or the dimension of the center.
+
+### Borgs–Seiler 1983, journal pages 329–341
+
+- URL: https://web.archive.org/web/20221002170524id_/https://projecteuclid.org/journalArticle/Download?urlid=cmp/1103940613
+- Date: 2026-12-10
+- Place: the Wayback capture is catalogued at 1012506 bytes, status 200, and the file has a PDF header and no trailer. Thirteen complete content streams carry the running headers of journal pages 329–341. Displayed formulas in Section II did not survive the font encoding and are not transcribed. Pages 342–380 were not in the file. The INSPIRE record 190516, fetched this session, lists report number MPI-PAE-PTH-16-83 and KEKSCAN 83-09-062 and attaches no document URL. A guessed KEK download did not load. Semantic Scholar's record for DOI 10.1007/BF01208780, fetched this session, marks the open-access PDF closed.
+- Quotation, page 329: "in three or more space dimensions"
+- Claim supported: the abstract on the recovered first page states a weak-coupling regime without confinement at nonzero temperature in three or more space dimensions. The same phrase is on the Springer abstract opened earlier.
+- Quotation, page 330: "in at least four space-time dimensions"
+- Claim supported: the introduction states a weak-coupling regime without confinement at finite temperature in any lattice gauge model in at least four space-time dimensions.
+- Quotation, page 330: "Polyakov implies confinement in Wilson's sense"
+- Claim supported: the introduction says confinement in the sense of 't Hooft implies the other types, and confinement in the sense of Polyakov implies confinement in Wilson's sense. No sentence on pages 329–341 states a deconfining transition in two space dimensions.
