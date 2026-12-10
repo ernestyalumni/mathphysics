@@ -2,7 +2,7 @@
 
 Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. The first session extracted S1–S8 from the program notes and opened no external paper. The second session opened the pages listed in `ledger/evidence/YM-R113/sources.md`, including Kanazawa, arXiv:0808.3442, and Kovács–Tomboulis, hep-lat/0108017. The third session opened the body of 't Hooft, Nucl. Phys. B153 (1979) 141–160. No statement S1–S8 receives a "known" verdict. The four statuses of the program are unchanged. The seed, uniqueness across volumes, and the mass gap remain open. Every consequence below is conditional on the seed hypothesis named in that row.
 
-The table of YM-R07 is used and not repeated. The 1985 article past the plan sentence of its introduction was not opened there and was not opened here.
+The table of YM-R07 is used and not repeated. The extra session opened the body of Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313–341. The Wilson bounds are in the section on that body. They are not S7.
 
 ## Result
 
@@ -19,6 +19,8 @@ The eight statements named in the queue, in the form the program notes state the
 
 On the pages opened in the second session, and on the 1979 body opened in the third session, none of S1–S8 is the statement of a theorem, an equation, or a section. The nearest statements, and the differences of hypotheses, are in the table below. No page opened here proves the seed, a mass gap, or confinement for four-dimensional $SU(2)$ at weak coupling.
 
+The extra session opened Appendix I, journal pages 330–333. The displayed Wilson bounds are (A1.1) and (A1.3)–(A1.9). Equation (A1.4) lower-bounds the loop. Equation (A1.7) upper-bounds a timelike loop of time extent at most half the lattice by the Wilson-line correlator. Equation (A1.8) upper-bounds that correlator, at half the spatial length, by the electric-flux free energy. Equation (A1.9) lower-bounds the static potential. Neither later display $(1-r)^{f}$ nor $2((1-r)/2)^{f}$ is printed there. Conclusion 4 of YM-R107b is not a special case of these displays and is not a consequence of them. The comparison in that section assumes $\kappa\le 1/19$, the identification $\langle\tau[S_{01}]\rangle=Z^{v}/Z$, even $L_{t}$ and $L_{s}$, and $I\le L_{t}/2$, $J\le L_{s}/2$. Under those assumptions the resulting upper bound has prefactor $2^{2I/L_{t}+2f}$ and exponent $4^{m}c(\kappa)\,f$. It is not a mass gap, and it does not prove the seed.
+
 ## Labels
 
 | Statement | Label |
@@ -31,6 +33,9 @@ On the pages opened in the second session, and on the 1979 body opened in the th
 | Equations (5.4), (6.3), (7.1)–(7.3), (8.8)–(8.12), (9.1)–(9.6), and (10.1)–(10.15) of 't Hooft, Nucl. Phys. B153 (1979) | read from the repository PDF, journal pages 148–150, 153, and 155–158 |
 | The OSTI abstract of Münster, Phys. Lett. B 95 (1980) 59–62 | source-claims of that record. The article body was not opened. Not S5 or S6 |
 | The sentence in §11 that simultaneous electric and magnetic confinement is impossible | source-claims. It is the dichotomy of §7.1 under a no-massless-particle assumption. It does not say that the confinement mode occurs |
+| (A1.1) and (A1.3)–(A1.12) of Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985), pages 330–333 | source-claims of the opened PDF. Read from the page images in the extra session |
+| The bound $W_{I,J}\le 2^{2I/L_{t}+2f}E^{f}$ obtained from (A1.7), (A1.8), and the printed monotonicity of $G_{J}$ | algebra on those displays. Checked by `ty_prefactor.rs`. It assumes the identification $\langle\tau[S_{01}]\rangle=Z^{v}/Z$ when $E$ is replaced by the vortex bound |
+| $(1-r)^{f}$ and $2((1-r)/2)^{f}$ as equations of the 1985 paper | not claimed. They are the later displays already in special question A |
 | A mass gap, or confinement at all couplings, for four-dimensional $SU(2)$ or $SU(3)$ | not claimed |
 
 ## Where each sentence sits
@@ -62,7 +67,7 @@ A "known" verdict would need a theorem, an equation, or a section that states th
 | S4 | 't Hooft (5.4): the Boltzmann weight of a state with fixed electric flux $e$ and magnetic flux $m$ is the Fourier transform, in $e$, of the twisted integrals $W\{k,m\}$. Equation (6.3) is the exact duality of the free energies. de Forcrand–von Smekal (10)–(13) is the same kind of relation for $SU(2)$ on the lattice | (5.4), page 148; (6.3), page 149; (10)–(13) | A relation between free energies, obtained by a Euclidean rotation. No inequality forcing $-\log\rho$ to multiply by four when a sector cost is small. This note does not match (5.4) term by term with (10)–(13) | The Fourier relation is in (5.4). Lemma A is not |
 | S5 | 't Hooft (8.11b), in the confinement mode and for large sides: $E_1(m_1,a)=R(m_1)\,a_1\,e^{-\rho a_2 a_3}$. Kovács–Tomboulis alternative (c) has the same shape. Tanizaki–Ünsal (1.2) is semiclassical | (8.11), page 153, under the assumptions of §7.2 and (7.4); after (2); equation (1.2) | (8.11) assumes the confinement mode and factorization. It is not a derivation from $\kappa\le 1/19$. (c) is a classification. (1.2) is not a theorem | No prior statement of S5 found |
 | S6 | 't Hooft (8.11), as in the S5 row. Kovács–Tomboulis (3) remains the identity $\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}}(-1))$ | (8.11), page 153; (3) of hep-lat/0002004 | (8.11) is an asymptotic energy of a magnetic flux. It is not the bound $2e^{-4^m c(\kappa)}$. (3) is an identity of free energies | The area-law shape for the magnetic energy is in (8.11), conditional on that mode. The bound of S6 was not found |
-| S7 | Kovács–Tomboulis (4) in hep-lat/0002004, and a different prefactor in Kanazawa's Theorem 1 (4) and in hep-lat/0108017 (11). All three citations point at the 1985 paper | (4) of each paper, with the bibliography lines named in the evidence file | The factor $9^{T/L}$ is in none of them. The 1985 body was not opened, so none of the three displays is a quotation of 1985 | The later displays were read. S7 was not found as a prior statement |
+| S7 | (A1.7) and (A1.8) of Tomboulis–Yaffe, pages 331–332. The later displays remain Kovács–Tomboulis (4) and Kanazawa's Theorem 1 (4) | (A1.7), (A1.8); (4) of each later paper | (A1.7) bounds a loop by $G_{J}$, for time extent at most $L_{t}/2$. The factor $9^{T/L}$ is in none of them. Conclusion 4 allows $T\le L$ | S7 was not found as a prior statement. The 1985 displays were read and are a different bound |
 | S8 | None | — | No bound of a doubling cost by the transverse area, and no recurrence with the transverse sides held fixed | No prior statement of S8 found |
 
 Mack and Petkova's abstract says that confinement of static quarks in their $SU(2)$ model holds whenever it holds for the corresponding $Z_2$ model, and that the phases are distinguished by the 't Hooft disorder parameter. The inequality was not read. It is not S5 or S7.
@@ -108,7 +113,7 @@ The record at the OSTI address in the evidence file was opened on 2026-12-10. It
 
 ## Special question A
 
-The 1985 body was not opened, so the inequality is not stated from that body. Later pages that cite it do not print one formula.
+The 1985 inequality is stated from Appendix I in the next section. The paragraphs below compare the later displays with each other and with Theorem 2. They were written before that body was opened, and they are not a transcription of it.
 
 Kovács and Tomboulis, hep-lat/0002004, state that their trace includes a factor $1/N$. Their equation (4) bounds that normalized trace. Greensite, hep-lat/0301023, equation (48), prints $\langle\mathrm{Tr}\,[U(C)]\rangle\le\bigl\{\exp[-F_{\mathrm{el}}]\bigr\}^{{\cal A}(C)/(L_x L_y)}$, with $\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}})$ in (47), and cites the 1985 paper as reference [15]. The page does not say that this $\mathrm{Tr}$ includes a factor $1/2$. The right-hand side tends to $1$ as the area fraction tends to $0$. The un-normalized trace of the identity in $SU(2)$ is $2$. This note does not decide whether the HTML dropped a factor.
 
@@ -141,6 +146,64 @@ for a rectangle of area $RT=f A_{\mathrm{plane}}$. Theorem 2 of YM-R107b gives $
 
 Theorem 2 is therefore not a special case of (4), and it is not a consequence of (4). Inserting Theorem 1 (b) into (4), read as a bound on the normalized loop, produces a different bound, with the same exponent, a prefactor $2^{f}$, the hypotheses of Theorem 1 (b), reflection positivity as (4) requires, and the unproved identification $r=Z^v/Z$. Inserting the same vortex bound into Kanazawa's (4) replaces that intermediate factor by $2^{1-f}\cdot 2^{f}=2$, so the loose prefactor is again $2$. The two routes agree only after that estimate. They are still not Theorem 2.
 
+## The 1985 body
+
+The archived Project Euclid PDF of Tomboulis and Yaffe, Commun. Math. Phys. 100 (1985) 313–341, was opened on 2026-12-10. It has 30 pages. Postal addresses on page 313 are omitted. Appendix I occupies journal pages 330–333. The formulas in this section were read from the page images of those pages. The mono-notes display at `documents/mono-notes/topics/yang-mills-lattice.tex`, lines 1210–1228, and the check in `YM-O08-literature-review.md`, line 5, were read in the same session. They quote Kanazawa's form. They are not a transcription of Appendix I.
+
+Page 313, statement A, says that in two or more space dimensions there is a finite temperature above which static quarks cannot be confined. Page 314 says that Appendix I describes inequalities relating Wilson loops, 't Hooft loops, the static quark potential, and the electric and magnetic flux free energies. Section II assumes, for technical convenience, that $L_{t}$ and $L_{s}$ are powers of two. The halves in (A1.6) and (A1.8) need those lengths to be even.
+
+Equation (A1.1), page 330, defines
+$$
+W[C]=\Bigl\langle\frac12\operatorname{tr}\Bigl(\prod_{l\in C}U[l]\Bigr)\Bigr\rangle.
+$$
+Equation (A1.3) is $W_{1,1}\le W_{1,J}^{1/J}$. Equation (A1.4), page 331, is $W_{1,1}\le W_{I,J}^{1/(IJ)}$. The sentence under it says that the zero-temperature quark potential cannot rise faster than linearly. Rearranged, (A1.4) is $W_{I,J}\ge W_{1,1}^{IJ}$. It is a lower bound on the loop and an upper bound on the growth of the potential. It is not an area-law upper bound on $W$. The reference list on page 341 prints reference [24] as Seiler, Phys. Rev. D 18, 482–483 (1978). That article was not opened.
+
+Equation (A1.5) sets $e^{-F^{q\bar q}(x,x')/T}=G(x,x')$, the expectation of the product of two factors $\frac12\operatorname{tr}\,\Omega$. The same page says that $(G_{J})^{1/J}$ is monotonically increasing for $1\le J\le L_{s}/2$, and that $F^{q\bar q}(|x-x'|)/|x-x'|$ is monotonically decreasing. Equation (A1.6) is $W_{L_{t}/2,J}\le 2G_{J}^{1/2}$. Equation (A1.7) is
+$$
+W_{I,J}^{1/I}\le(4G_{J})^{1/L_{t}}
+$$
+for timelike loops with time extent $I\le L_{t}/2$. The factor $4$ is the square of the factor $2$ in (A1.6), since $(2G_{J}^{1/2})^{2/L_{t}}=(4G_{J})^{1/L_{t}}$. That identity is one of the checks in `ledger/evidence/YM-R113/ty_prefactor.rs`.
+
+Page 332 defines $\exp(-F_{A}^{\mathrm{elec}}/T)=\bigl\langle\frac12(1-\tau[S_{01}])\bigr\rangle_{A}$. Equation (A1.8) is $G_{L_{s}/2}\le 2\exp(-F_{A}^{\mathrm{elec}}/(2T))$. Equation (A1.9) is
+$$
+\frac{F_{A}^{q\bar q}(|x-x'|)}{|x-x'|}\ge\frac{F_{A}^{\mathrm{elec}}}{L_{s}}-\frac{2T}{L_{s}}\ln 2
+$$
+for $|x-x'|\le L_{s}/2$. This is a lower bound on the static potential. It is not an upper bound on a Wilson loop. Equations (A1.10)–(A1.12), pages 332–333, bound 't Hooft loops by the magnetic flux free energy. The last paragraph of the appendix says that the bounds extend from $SU(2)$ to any gauge group with a nontrivial center, with factors of two replaced by the dimension of the fundamental representation and/or the dimension of the center.
+
+Page 337 says that $F_{<}^{(\alpha)}-F_{>}^{(\alpha)}$ does not remain bounded as $L_{t}\to\infty$, and that the bounds on the confinement criteria consequently have no uniform limit in that direction. Appendix IV, beginning on the same page, bounds partition functions. Appendix V, on page 340, computes a one-dimensional fermion integral. The displayed formulas on pages 336–341 were not transcribed: the text extraction mangles them, and those pages were not the Wilson bounds. No section heading on those pages returns to a Wilson loop.
+
+The two later displays are not these equations. Write $r$ for a twisted ratio and $f$ for an area fraction. Kovács–Tomboulis (4) is $(1-r)^{f}$ for the normalized trace. Kanazawa's Theorem 1 (4), and the mono-notes display, are $2((1-r)/2)^{f}$. YM-Q07, line 22, writes the second formula and marks it unverified. YM-R12, line 95, writes the first; line 106 of that note says the 1985 paper was not opened. YM-O08, line 5, says the mono-notes display agrees with Kanazawa's equation (1). None of the three is a displayed equation of Appendix I. The printed upper bound on a loop is (A1.7), whose right-hand side is a power of $G_{J}$.
+
+If $\langle\tau[S_{01}]\rangle=r$, the definition on page 332 gives $\exp(-F^{\mathrm{elec}}/T)=(1-r)/2$. Kovács–Tomboulis (3) sets $\exp(-F_{\mathrm{el}})=1-r$. The two free energies differ by that factor $1/2$ and by the placement of $T$.
+
+### What (A1.7) and (A1.8) give under the vortex bound
+
+Assume $\kappa\le 1/19$ and the other hypotheses of Theorem 1 of YM-R107b, and assume $\langle\tau[S_{01}]\rangle=Z^{v}/Z$. That identification is not proved in YM-R107b and is not an equation of the 1985 paper. Theorem 1 (b) gives $0<1-Z^{v}/Z\le 2\exp(-4^{m}c(\kappa))$. The definition on page 332 then gives
+$$
+\exp(-F^{\mathrm{elec}}/T)=\frac{1-Z^{v}/Z}{2}\le\exp(-4^{m}c(\kappa)).
+$$
+The factor $2$ in Theorem 1 (b) cancels the factor $1/2$ in the definition. Write $E$ for the left-hand side and $\alpha=4^{m}c(\kappa)$, so $E\le e^{-\alpha}$.
+
+The monotonicity of $(G_{J})^{1/J}$ gives $G_{J}\le G_{L_{s}/2}^{2J/L_{s}}$ for $1\le J\le L_{s}/2$. Insert (A1.8), then (A1.7), for $1\le I\le L_{t}/2$:
+$$
+W_{I,J}\le(4G_{J})^{I/L_{t}}\le 2^{2I/L_{t}+2f}E^{f},\qquad f=\frac{IJ}{L_{t}L_{s}}.
+$$
+Hence $W_{I,J}\le 2^{2I/L_{t}+2f}\exp(-\alpha f)$. The exponent of $2$ is at most $3/2$, with equality only at $I=L_{t}/2$ and $J=L_{s}/2$. At time extent $I=L_{t}/2$ the prefactor is $4^{f}$ times $2$, so the bound is $4^{f}$ times the Kanazawa expression $2E^{f}$. These comparisons are the checks in `ty_prefactor.rs`. The transcript ends with `ALL CHECKS PASSED`.
+
+On the tube face of area $2^{2m+1}n^{2}$, one has $\alpha f=c(\kappa)\,IJ/(2n^{2})$. The exponent then agrees with the exponent in Theorem 2 of YM-R107b. The agreement uses the identification, the direction of Theorem 1 (b), and that area. It does not remove the restrictions $I\le L_{t}/2$ and $J\le L_{s}/2$.
+
+### Comparison with conclusion 4
+
+Conclusion 4 of YM-R107b is Theorem 2, item 4 of that note: $\langle W(R\times T)\rangle\le 9^{T/L}\exp(-c(\kappa)\,RT/(2n^{2}))$ for $1\le T\le L$ and $1\le R\le L/2$, on $L\times L\times\ell_{3}\times\ell_{4}$ with $L=2^{m+1}n$. Line 145 of that note says the factor $9^{T/L}$ comes from the charged-transfer bound in the proof, and that the Tomboulis–Yaffe bound recorded in YM-Q07 would replace it by $2$. The formula in YM-Q07 is not displayed in Appendix I, so that replacement is not a consequence of (A1.7) and (A1.8).
+
+Conclusion 4 is not a special case of (A1.4), which bounds the loop from below. It is not a special case of (A1.7): the right-hand side of (A1.7) is a power of $G_{J}$, and (A1.7) stops at time extent $L_{t}/2$, while conclusion 4 allows $T$ up to $L$. It is not a special case of (A1.9), which lower-bounds a potential. It is not a consequence of the chain above. That chain is a different upper bound. It needs the identification $\langle\tau[S_{01}]\rangle=Z^{v}/Z$, even sides, and $I\le L_{t}/2$, $J\le L_{s}/2$. Its prefactor is $2^{2I/L_{t}+2f}$. At $T=R=L/2$ the squares of $9^{1/2}$ and $2^{3/2}$ are $9$ and $8$.
+
+The three prefactors in the program notes are these. YM-Q07, line 22, and the mono-notes, lines 1216–1218, carry $2((1-r)/2)^{f}$. YM-R12, line 95, carries $(1-r)^{f}$. YM-R107b, item 4, carries $9^{T/L}$ in front of the exponential. The first two differ by $2^{1-f}$, as the preceding section records, and neither is printed in Appendix I. The third is the charged-transfer bound.
+
+The extension sentence on page 333 includes every gauge group with a nontrivial center. Kanazawa's Theorem 4, recorded above, prints a bound of the same shape for $U(1)$. The displayed inequalities do not supply a step that is true for $SU(2)$ and false for $U(1)$. They do not prove the seed.
+
+The displayed equations are source-claims of the opened PDF. The chain from (A1.7) and (A1.8) to the prefactor $2^{2I/L_{t}+2f}$ is algebra on those displays, under the identification named above. It is not kernel-checked. It is not an area law for the Wilson theory. No opened page states S7.
+
 ## Special question B
 
 `YM-R06-tomboulis-ito-seiler.md` and findings 18 and 20 of its review were read. They are not repeated. The 2007 articles were not re-opened. What follows uses only that digest.
@@ -165,13 +228,13 @@ The 1979 body was checked for the same quantity. It is not there. The symbol $\b
 
 ## Evidence
 
-`ledger/evidence/YM-R113/sources.md` records every address opened on 2026-12-10, the quotation, and the claim it supports. The sentences S1–S8 are taken from the repository files named in the first table. No program was run.
+`ledger/evidence/YM-R113/sources.md` records every address opened on 2026-12-10, the quotation, and the claim it supports. The sentences S1–S8 are taken from the repository files named in the first table. The extra session added `ledger/evidence/YM-R113/ty_prefactor.rs` and `ty_prefactor.txt`. The transcript ends with `ALL CHECKS PASSED`. The program checks the arithmetic of the comparison. It does not test a gauge theory.
 
 ## Not done, not checked
 
-Session 3 of the three-session box ends here. The task is not finished. Special question A still does not quote the 1985 inequality from that paper. No statement S1–S8 has a "known" verdict.
+The extra session quoted Appendix I. Special question A is answered from those pages. No statement S1–S8 has a "known" verdict. The task stays partial: the leads below are still unread.
 
-- The 1985 body past the plan sentence of the introduction, so special question A still does not quote Tomboulis–Yaffe. The 1979 body was read through the appendix, including (9.1)–(10.15) from the page images. The 1978 article body was not opened.
+- The 1979 body was read through the appendix, including (9.1)–(10.15) from the page images. The 1978 article body was not opened.
 - Münster, Nucl. Phys. B180[FS2] (1981) 23, the article body. The 1980 letter was opened only as the OSTI abstract recorded above.
 - The condition $C_V$ of Dobrushin–Shlosman, the body of Lieb's refinement, and Martinelli–Olivieri past the opening page.
 - Yaffe, Phys. Rev. D21 (1980) 1574, past the abstract. The abstract was read and says that blocking the spread of $Z(N)$ magnetic flux implies nonconfining behavior.
@@ -179,14 +242,16 @@ Session 3 of the three-session box ends here. The task is not finished. Special 
 - A replay of the Lean files named by the notes.
 - The manuscript proposition cited for positivity of the kinetic kernel.
 - Whether the November seed $\kappa\le 1/45$ can be fed into the frozen-side recurrence of YM-R112. That note says this was not worked out.
-- Whether $r=Z^v/Z$ in the sense of Kovács–Tomboulis (2). The comparison in special question A assumes it and says so.
+- Whether $r=Z^v/Z$ in the sense of Kovács–Tomboulis (2), and whether $\langle\tau[S_{01}]\rangle=Z^{v}/Z$. The comparison with conclusion 4 assumes the second identification and says so.
+- The displayed formulas on journal pages 336–341. The section headings were read. The text extraction of the formulas is not reliable, and those formulas were not transcribed from page images.
+- Seiler, Phys. Rev. D 18 (1978) 482, cited as reference [24] for (A1.4). The reference line was read. The article was not opened.
 - Simon's Theorem 1.3 was read from a partial text extraction. The description of the set $B$ in that extraction is garbled.
 
 ## Questions for a reviewer
 
 1. For S3, is the right literature object the purity $\operatorname{Tr}\mathsf T^{2n}/(\operatorname{Tr}\mathsf T^n)^2$ of a transfer operator, or a bound obtained by doubling the gauge coupling? This note treats only the first.
 2. Should the $40\kappa^2$ recurrence at $1/80$ and the $44\kappa^2$ recurrence at $1/45$ be placed separately? This note keeps them separate.
-3. Does the 1985 body print the normalized bound of hep-lat/0002004 (4), the prefactor of Kanazawa's Theorem 1, or another formula? This note does not answer that. The two later displays differ by $2^{1-f}$.
+3. Does the 1985 body print the normalized bound of hep-lat/0002004 (4), the prefactor of Kanazawa's Theorem 1, or another formula? Answered from Appendix I: neither later display is printed. The upper bound on a loop is (A1.7), and the electric-flux input is (A1.8). The two later displays still differ by $2^{1-f}$.
 4. Is the garbled description of the set $B$ in the extraction of Simon's Theorem 1.3 faithful to the printed hypothesis?
 5. Does (5.4) of the 1979 paper match de Forcrand–von Smekal (10)–(13) term by term? This note records only that both are Fourier relations between a flux weight and twisted integrals, and it does not make the match.
 6. The displays (9.4), (9.5), and (10.4)–(10.15) are now taken from the page images. A reviewer who checks one sign should check the coefficient $8\pi^{2}/g^{2}$ in (9.5) and the exchange of (10.10) with (10.14).
@@ -196,7 +261,7 @@ Session 3 of the three-session box ends here. The task is not finished. Special 
 - Each Result sentence names the note and the restriction that sentence uses. The seed is a hypothesis in S3, S5, S6, S7, and S8, and it is labeled open.
 - The gauge coupling $\beta$ was not substituted for the side that the purity doubles. The queue's notation $Z(2\beta)/Z(\beta)^2$ is recorded as that side, in the sentence that says so.
 - The constants $40$ and $44$, and the thresholds $1/80$, $1/45$, and $1/19$, were copied from the lines named. They were not converted into one another.
-- The unopened 1985 body was not treated as read. The three later displays that cite it are attributed to those later pages.
+- Before the extra session, the unopened 1985 body was not treated as read. The section "The 1985 body" supersedes that restriction for Appendix I and for the headings on pages 336–341. The three later displays remain attributed to the later pages.
 - The factor $2^{1-f}$ between hep-lat/0002004 (4), read with the printed $1/N$ convention, and Kanazawa's (4) was checked by writing both right-hand sides. They agree at $f=1$. The trivial-loop limits, $1$ and $2$, were checked against the normalized trace of the identity. Greensite's $\mathrm{Tr}$ was left undecided.
 - Kanazawa's Theorem 4 was not turned into an infrared mechanism. It states the same shape of bound for $U(1)$, and the note says that the smallness of the twisted ratio is not supplied.
 - The dilute-gas sentences of YM-R112 were left out of S8.
@@ -209,3 +274,11 @@ Session 3 of the three-session box ends here. The task is not finished. Special 
 - Equation (7.2) was not turned into an infrared mechanism. It distinguishes an Abelian flux, which spreads, from a heavy non-Abelian flux. It does not bound the purity.
 - The coefficient in (9.5) was checked against the replacement $g\to 4\pi/g$ in (9.4). One has $(4\pi/g)^{2}/2=8\pi^{2}/g^{2}$, which is the coefficient printed in (9.5). The rates (10.9)–(10.11) and (10.13)–(10.15) were read from the images of pages 157 and 158. The confinement rate was not identified with $c(\kappa)$.
 - The Münster abstract was not read as a weak-coupling theorem. The interpolation sentence is the record's description of a strong-coupling series.
+- Equation (A1.4) was not read as an upper bound on $W$. The rearrangement is $W_{I,J}\ge W_{1,1}^{IJ}$.
+- The factor $4$ in (A1.7) was checked against (A1.6) by the identity $(2G^{1/2})^{2/L}=(4G)^{1/L}$, and by `ty_prefactor.rs`.
+- The cancellation of the factor $2$ in Theorem 1 (b) against the factor $1/2$ in the definition of $F^{\mathrm{elec}}$ was checked in the same program. It uses the identification $\langle\tau[S_{01}]\rangle=Z^{v}/Z$, which was not promoted to an equation of either paper.
+- Kovács–Tomboulis's $\exp(-F_{\mathrm{el}})=1-r$ was not identified with $\exp(-F^{\mathrm{elec}}/T)$.
+- The squares $9$ and $8$ were used to separate $9^{1/2}$ from $2^{3/2}$. The program checks that inequality on the integers $9$ and $8$.
+- The chain was not entered as a "known" prior statement of S7. Conclusion 4 was not called a special case or a consequence.
+- The extension sentence on page 333 was not turned into an infrared mechanism. Kanazawa's $U(1)$ bound remains the reason the shape does not distinguish $SU(2)$ from $U(1)$.
+- Page 337 was not read as a proof that (A1.7) fails for large $L_{t}$. It is the authors' statement that their confinement-criteria bounds have no uniform limit as $L_{t}\to\infty$.

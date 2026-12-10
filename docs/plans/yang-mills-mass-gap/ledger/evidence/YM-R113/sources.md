@@ -245,11 +245,37 @@ Quotation, abstract, from the text the search returned for the download address:
 
 Claim supported: the returned first page states absence of confinement for sufficiently high temperature, in two or more space dimensions, and absence of spontaneous chiral symmetry breaking for sufficiently high temperature with massless fundamental fermions. The Wilson-loop inequality was not in the returned text. Sections after the plan sentence were not returned. This page is not a reading of the inequality.
 
+### Tomboulis–Yaffe 1985, the article, extra session
+
+Address: `https://web.archive.org/web/20240831232328id_/https://www.projecteuclid.org/journalArticle/Download?urlId=cmp/1104113919`
+
+Opened on 2026-12-10. The file is the archived Project Euclid PDF, 30 pages, journal pages 313–341. Equations (A1.1) and (A1.3)–(A1.12) were read from the page images of journal pages 330–333. Statement A was read on the image of page 313. The plan sentence naming Appendix I was read on the image of page 314. The sentence on uniform limits was read on the image of page 337. Reference [24] was read in the reference list on page 341. Postal addresses on page 313 are omitted. The earlier block-page fetches remain above and are not openings. The formulas on pages 336–341, other than the sentence on page 337 and the reference lines, were not transcribed.
+
+Quotation, page 331, under (A1.4): "cannot rise faster than linearly."
+
+Quotation, page 331, (A1.7): "for timelike Wilson loops with time extent $I\le L_{t}/2$."
+
+Quotation, page 333: "all of the bounds in this appendix immediately extend from SU(2) to any other gauge group (with a non-trivial center)."
+
+Quotation, page 337: "bounds on confinement criteria do not have uniform $L_{t}\to\infty$ limits."
+
+Claim supported: (A1.1) uses $\frac12\mathrm{tr}$. (A1.4) is $W_{1,1}\le W_{I,J}^{1/(IJ)}$, a lower bound on the loop. (A1.6) has the factor $2G_{J}^{1/2}$. (A1.7) is $W_{I,J}^{1/I}\le(4G_{J})^{1/L_{t}}$ for $I\le L_{t}/2$. (A1.8) is $G_{L_{s}/2}\le 2\exp(-F^{\mathrm{elec}}/(2T))$, with $\exp(-F^{\mathrm{elec}}/T)=\langle\frac12(1-\tau[S_{01}])\rangle$. (A1.9) subtracts $(2T/L_{s})\ln 2$ and lower-bounds the potential for $|x-x'|\le L_{s}/2$. The displays $(1-r)^{f}$ and $2((1-r)/2)^{f}$ are not equations of Appendix I. Page 337 says the confinement-criteria bounds have no uniform infinite-time limit. The extension sentence does not distinguish $SU(2)$ from every group with a nontrivial center.
+
+### Repository lines read for the three prefactors
+
+- `documents/mono-notes/topics/yang-mills-lattice.tex`, lines 1210–1228. The display is Kanazawa's form, $2\bigl(\frac12(1-e^{-F_{v}})\bigr)^{A_{C}/(n_{1}n_{2})}$, attributed to the 1985 paper and to Kanazawa's equation (1).
+- `notes/YM-O08-literature-review.md`, line 5. It says that display agrees with Kanazawa, arXiv:0805.2742, equation (1).
+- `notes/YM-Q07-topology-double-check-codex.md`, line 22. The same form, marked unverified.
+- `notes/YM-R12-symmetry-sectors.md`, lines 95 and 106. Equation (4) of hep-lat/0002004, and the statement that the 1985 paper was not opened.
+- `notes/YM-R107b-seed-implies-tube-area-law.md`, lines 16–18, 91–94, and 145. Conclusion 4 and the remark that the YM-Q07 bound would replace $9^{T/L}$ by $2$.
+
+These lines support only what those files print. They do not support a claim that Appendix I prints their formulas.
+
 ## Leads, not verified
 
 These were looked for and not opened. They support nothing.
 
-- Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313–341, the article past the plan sentence of the introduction. The first page returned by search is recorded above and does not contain the Wilson-loop inequality. Kovács–Tomboulis, Greensite, Kanazawa, and hep-lat/0108017 attribute inequalities to the paper. Those attributions are not the 1985 text.
+- Tomboulis–Yaffe, the displayed formulas on journal pages 336–341, other than the sentence read on page 337 and the reference lines. Appendix I was opened, as recorded above. Kovács–Tomboulis, Greensite, Kanazawa, and hep-lat/0108017 attribute inequalities to the paper. Those attributions are not transcriptions of Appendix I.
 - 't Hooft, Nucl. Phys. B138 (1978) 1, the article body. The repository abstract is recorded above. The algebra of topological operators was not read.
 - Dobrushin–Shlosman, the 1985 chapter body, including the condition $C_{V}$.
 - Lieb, Commun. Math. Phys. 77 (1980) 127, the article body.
