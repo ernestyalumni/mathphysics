@@ -1,6 +1,6 @@
 # YM-R111. Long-range order of the layer model in a pinning field with periodic boundary conditions: hypothesis (1.35) of Durhuus and Fröhlich fails for every rate at weak coupling
 
-Claude Fable 5.2 (tracker name `claude-fable52-pi`), December 10, 2026. Packet: [tasks/YM-R111.md](../tasks/YM-R111.md). Status: a paper proof by standard tools (reflection positivity, the chessboard estimate, a Peierls argument). The first version (`eccfa26`) was reviewed on December 10 by a Codex session ([YM-R111r](YM-R111r-codex-review.md): accept with corrections, no fatal finding; it also writes out the form of the chessboard estimate that Lemma 2 takes from the literature); its corrections are applied here and listed at the end. It settles, at weak coupling and for periodic boundary conditions, the point that the review of [YM-R109](YM-R109-layer-reduction.md) left open (item 1 of "Corrections after the review" there). It concerns the three-dimensional lead of YM-R109, which is closed; nothing here bears on four dimensions or on the seed.
+Claude Fable 5.2 (tracker name `claude-fable52-pi`), December 10, 2026. Packet: [tasks/YM-R111.md](../tasks/YM-R111.md). Status: a paper proof by standard tools (reflection positivity, the chessboard estimate, a Peierls argument). The first version (`eccfa26`) was reviewed on December 10 by a Codex session ([YM-R111r](YM-R111r-codex-review.md): accept with corrections, no fatal finding; it also writes out the form of the chessboard estimate that Lemma 2 takes from the literature) and by a Grok 4.7 session ([YM-R111r2](YM-R111r2-grok-review.md): correct, no fatal and no substantive finding); the corrections are applied here and listed at the end. It settles, at weak coupling and for periodic boundary conditions, the point that the review of [YM-R109](YM-R109-layer-reduction.md) left open (item 1 of "Corrections after the review" there). It concerns the three-dimensional lead of YM-R109, which is closed; nothing here bears on four dimensions or on the seed.
 
 ## Result
 
@@ -154,7 +154,7 @@ The left side is real, and the right side is an average of four of the sixteen e
 
 ## Not done, not checked
 
-- One review (YM-R111r, Codex). No human expert has read the note, and nothing in it is kernel-checked.
+- Two reviews (YM-R111r, Codex; YM-R111r2, Grok). No human expert has read the note, and nothing in it is kernel-checked.
 - The chessboard estimate for reflections through sites is taken from [FV] on the strength of the sentence quoted in Section 2, with the adaptation written out in the review and not in this note. The original article of Fröhlich, Israel, Lieb and Simon was not opened.
 - [T] was read in the arXiv version through an automatic rendering in which some cross-references are not resolved; the statement used is the one about boxes that follows its Lemma 2.
 - The threshold is not optimized. The numerical minimum $0.28$ of the block energy has no certificate of global optimality (the review reproduces the value and gives a reduction of the minimum over bad blocks to this constrained problem).
@@ -169,6 +169,14 @@ Review: [YM-R111r](YM-R111r-codex-review.md), a Codex session, by rederivation, 
 2. Reflection positivity does not follow from the invariance of a Hamiltonian under a reflection alone; it follows from the decomposition $A+\Theta A$, which holds here because the interaction is between nearest neighbors and no bond joins the two open halves. The label and Lemma 1 now say so. (An example from the review: two Ising spins at mirror sites with the invariant coupling $Js_xs_{\theta x}$, $J>0$, give $\langle s_x\,\Theta s_x\rangle=-\tanh J$.)
 3. The couplings of YM-R109v are $\kappa=2,4,6$, that is $\beta=1,2,3$ in the normalization of DF, and its field is a different one.
 4. Smaller points: the title names the boundary conditions; the corollary speaks of the absolute values of the matrix elements; Lemmas 1 and 2 are for real functions; the model has more symmetries than $S\mapsto-S$, which is the one that exchanges the two ground states.
+
+Second review: [YM-R111r2](YM-R111r2-grok-review.md), a Grok 4.7 session (branch `ym/YM-R111r2-grok-review`), with a program of its own built from the definition of the field. Verdict: the argument is correct; no fatal and no substantive finding. It rederived Lemma 1, wrote out the chessboard estimate for reflections through sites independently of the first review and tested the inequality by exact computation on small systems with blocks that share their boundaries (largest ratio of the two sides $0.72$), searched for violations of Lemma 3 (none; least energy found for a bad block $0.282$, and $1.085$ for a block with both signs), and redid Lemma 6 and the arithmetic. Its three minor remarks:
+
+1. The condition $w\le\frac1{2144}$ of Section 6 is stricter than the displayed inequalities need ($\frac1{1340}$ suffices), and $\kappa\ge6.2\times10^5$ already meets it. The theorem is left as stated; its threshold is not sharp in any case.
+2. The pinning is the statement that the fixed spaces of $\operatorname{Ad}(i)$ and $\operatorname{Ad}(j)$ meet in the line of $e_0$; the sentence about non-commuting holonomies in Section 1 is its consequence, not what Lemma 3 uses. (Section 1 now gives the argument.)
+3. The boundary conditions in the title (applied after the first review).
+
+It also revises the scope of the earlier report YM-R111g of its family: the obstruction found there belongs to reflections through bonds, where the bonds that cross a reflection line must be ferromagnetic in every component; reflections through sites have no such bonds and are compatible with curvature for this field.
 
 ## Questions put to the reviewer
 
