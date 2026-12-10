@@ -1,0 +1,12 @@
+check 1/19 < 2/29: true
+check 51/25 < 68/25: true
+check (1/199)/2 * (1 + 1/199^2) < 1/300: true
+check 5000/4932 < 51/50: true
+check equality case S=1/10: true
+floor 1/19 left=1995107435177590 slack=4892564822410 ok=true
+floor 1/45 left=1993885257048018 slack=6114742951982 ok=true
+exp(1/19) lower=1054041242591798 upper=1054041242591823 ordered=true
+check 45^2/891 = 25/11 > exp(1/19): true true
+check 891^2/544563 > exp(1/19): true
+check 544563^2/282515629923 < exp(1/19): true
+ALL CHECKS PASSED
