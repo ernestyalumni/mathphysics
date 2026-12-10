@@ -1,0 +1,19 @@
+check endpoint: (5/12)*(12/95) = 1/19
+check 2.04: 1929/950 < 51/25
+check 0.85: (51/25)*(5/12) = 17/20
+check 0.107: (17/20)/8 < 107/1000
+check 0.15: (107/1000)*(4/3) < 3/20
+check factor: (1/2)/4 = 1/8
+check e: 876809/322560 < 87/32
+check log: 7569/1024 < 95/12, so log(95/12) > 2
+check q=0: the maximum and the sum both have argument 1
+check negative ratio: argument 9/2 equals the sum and exceeds 9/4
+check prefactor: 9 and 3, same aspect ratio T=R, different T/L
+check length: n = 3 ell gives n*a = 3s
+ell=1 fixed_s=1.879657e-3 shrinking_s=1.026258e-1
+ell=2 fixed_s=2.912002e-7 shrinking_s=2.587637e0
+ell=3 fixed_s=2.611451e-12 shrinking_s=1.125857e4
+ell=4 fixed_s=6.870750e-19 shrinking_s=4.284015e9
+ell=5 fixed_s=4.286111e-27 shrinking_s=1.152157e17
+check quotient: fixed s=1 falls below 1e-6; s=exp(-2 ell^2) grows past 1e3
+ALL CHECKS PASSED
