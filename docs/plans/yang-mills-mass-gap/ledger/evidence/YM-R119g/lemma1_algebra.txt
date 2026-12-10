@@ -1,0 +1,11 @@
+equality_at_one_fifth lhs=1 rhs=1
+above_one_fifth_fails=true
+exp_fifth_upper=7427441777578854773
+exp_fifth_den=6081075000000000000
+five_quarters=7601343750000000000
+exp_fifth_below=true
+middle_period_2 Z=103 num=99 tr_k=99
+middle_period_4 Z=10447 num=10197 tr=10197
+step_period_1 Z=11 num=0 tr=0 off=1/1
+step_period_2 Z=103 num=2 tr=2
+ALL CHECKS PASSED

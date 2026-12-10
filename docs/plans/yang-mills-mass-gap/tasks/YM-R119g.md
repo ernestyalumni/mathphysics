@@ -29,3 +29,5 @@ A proof or a disproof of the seed. A Lean build. Editing `notes/YM-R119-limit-st
 ## State
 
 2026-12-10. The packet only. The note is not written. Lemma 1 has not been rederived in this review.
+
+2026-12-10, later. Section 1 of `notes/YM-R119g-grok-review.md` rederives the spectral bound and the constant $5$. The comparison $4p/(1-p)$ equals $5p$ at $p=\frac15$ and fails above that threshold. The triangle inequality, which the written proof does not display, stands between the two comparisons with $\bar f$. On a finite transfer matrix the identity at equal period and thickness is the trace, and the four integer rows match. That does not confirm the parenthetical that the formula is false at that point. Claim C23 and Mercer's theorem were not re-proved. The verdict is not given. Items 2 through 7 are not in the note.
