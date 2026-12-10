@@ -60,6 +60,30 @@ The Project Euclid download addresses for the 1985 and 1983 articles return a bl
   $$\exp(-F_{\mathrm{el}})=1-\exp(-F_{\mathrm{mg}}(-1)),\qquad \langle\mathrm{tr}\,U[C]\rangle\le\bigl(\exp(-F_{\mathrm{el}})\bigr)^{A_C/A},$$
   with $\exp(-F_{\mathrm{mg}}(\tau))=Z_\Lambda(\tau)/Z_\Lambda$ and $A=L_1 L_2$. The paper attributes (4) to its reference [6], which was not opened. The numerical measurement of the vortex free energy is a Monte Carlo result of that paper and is not used here as a theorem.
 
+### Shen–Zhu–Zhu, arXiv:2204.12737v1, HTML
+
+- URL: https://ar5iv.labs.arxiv.org/html/2204.12737v1
+- Date: 2026-12-10
+- Place: abstract; equations (1.1), (1.2), (1.3); Theorem 1.2. The later numbered statement of decay of observables was not reached.
+- Quotation: "the infinite volume measure has a strictly positive mass gap"
+- Claim supported: the abstract states that conclusion under $|\beta|<1/(16(d-1))$ for $SU(N)$ and under the smaller $SO(N)$ bound, with 't Hooft scaling. Equation (1.2) is $\mathcal S(Q)=N\beta\,\mathrm{Re}\sum\mathrm{Tr}(Q_p)$. In $d=4$ the $SU(N)$ bound is $|\beta|<1/48$. Theorem 1.2 states uniqueness of the invariant measure, convergence of finite-volume measures, and exponential ergodicity in a Wasserstein distance.
+- Second quotation, introduction, on Osterwalder–Seiler: "the existence of a mass gap (exponential clustering) follows from convergence of the cluster expansion"
+- Claim supported: this is Shen–Zhu–Zhu's description of Osterwalder–Seiler. That article was not opened. They also say that, in 't Hooft scaling, the Osterwalder–Seiler condition requires $\beta N$ small.
+
+### Chatterjee, arXiv:2006.16229v5, HTML
+
+- URL: https://ar5iv.labs.arxiv.org/html/2006.16229v5
+- Date: 2026-12-10
+- Place: Theorems 2.2 and 2.4; Definitions 2.1 and 2.3; Hamiltonian (2.1); the introduction's sentences on four-dimensional $SU(3)$ and on $U(1)$. The proofs after Theorem 2.4 were not read. Author email addresses on the page are omitted.
+- Quotation: "we have $|\langle W_\ell\rangle|\le e^{-V(R)T}$"
+- Claim supported: Theorem 2.2, under unbroken center symmetry in the sense of Definition 2.1, for a representation nontrivial on the center, and for a rectangular loop with $R\le T$, with $V(R)\to\infty$ as $R\to\infty$.
+- Second quotation, Theorem 2.4: "any Gibbs measure for the theory satisfies Wilson's area law"
+- Claim supported: exponential decay of correlations under arbitrary boundary conditions (Definition 2.3) implies unbroken center symmetry and the area law (2.3). He says Definition 2.3 holds for small $\beta$ by Dobrushin–Shlosman, with no numerical value.
+- Third quotation, introduction: "four-dimensional $SU(3)$ theory remains out of reach"
+- Claim supported: the sentence is about the area law at weak coupling above dimension two. The same introduction says that a mass gap at all couplings, for four-dimensional $SU(3)$ in particular, remains open.
+- Fourth quotation, introduction: "four-dimensional $U(1)$ lattice gauge theory is not confining at weak coupling"
+- Claim supported: Chatterjee attributes that statement to Guth and to Fröhlich and Spencer. Those papers were not opened. His Hamiltonian is $H=-\sum_p\mathrm{Re}\,\mathrm{Tr}(\omega_p)$, with weight $e^{-\beta H}$.
+
 ## Not opened
 
 These are leads. They support nothing in the note.
@@ -72,10 +96,9 @@ These are leads. They support nothing in the note.
 - Tomboulis–Yaffe 1985, the article body. The Wilson-loop inequality was not read in the 1985 paper.
 - Bałaban's gauge papers, including the endpoint.
 - Magnen–Rivasseau–Sénéor 1993.
-- Chatterjee's survey and "A probabilistic mechanism for confinement."
+- Chatterjee's survey. The mechanism paper arXiv:2006.16229v5 is opened above; the survey is not.
 - Cao 2020 on finite gauge groups.
 - Adhikari–Cao.
-- Shen–Zhu–Zhu.
 - Cao–Nissim–Sheffield.
 - Chandra–Chevyrev–Hairer–Shen, the 2D and 3D stochastic papers.
 - Guth, Phys. Rev. D 23, 347 (1981), the article. The queue's year 1980 is not the year printed in Borgs and Seiler's reference 23. The content was not read, so the Coulomb-phase theorem is not verified.

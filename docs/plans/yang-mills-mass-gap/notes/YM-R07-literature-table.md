@@ -9,7 +9,7 @@ Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. This is the first s
    $$\langle W(C)\rangle\le 2\left\{\frac12\bigl(1-r\bigr)\right\}^{f},\qquad W(C)=\frac12\mathrm{Tr}\prod_{b\in C}U_b,$$
    with $r=Z^{(-)}/Z$ and $f=A_C/(L_\mu L_\nu)$. Kovács–Tomboulis, hep-lat/0002004, equations (3)–(4), state $\langle\mathrm{tr}\,U[C]\rangle\le(1-r)^{f}$ for the normalized trace. For $0\le r<1$ and $0<f\le 1$ the first right-hand side equals $2^{1-f}$ times the second, and the two agree at $f=1$. This identity was checked numerically. Which of the two formulas is printed in the 1985 article is not known.
 3. If the ratio in those formulas is the ratio of `YM-R107b-seed-implies-tube-area-law.md` and item 2 of that note is used as an upper bound on $1-r$, both formulas return a Wilson loop bounded by $2\exp(-c(\kappa)\,RT/(2n^2))$ or by a smaller power of $2$ times the same exponential. That is the arithmetic of the sentence "replace $9^{T/L}$ by $2$" in that note. It is not a special case of the charged-transfer bound that produces the factor $9^{T/L}$. The identification of the two ratios was not checked in the 1985 article.
-4. Every other result named in the packet remains a lead. No numerical window in $\beta$ for a mass gap of $SU(2)$ or $SU(3)$ in four dimensions was read in a source opened for this note.
+4. Shen–Zhu–Zhu, arXiv:2204.12737v1, state a strictly positive mass gap for lattice $SU(N)$ and $SO(N)$ when their coupling satisfies Assumption 1.1. For $SU(N)$ that assumption is $|\beta|<1/(16(d-1))$ in the action $\mathcal S=N\beta\,\mathrm{Re}\sum\mathrm{Tr}(Q_p)$. In four dimensions this is $|\beta|<1/48$. This $\beta$ is theirs, not the $\beta$ of YM-R107b, until the traces are identified. Chatterjee, arXiv:2006.16229v5, Theorems 2.2 and 2.4, gives confinement from unbroken center symmetry, and area law from exponential decay under arbitrary boundary conditions. He states that four-dimensional $SU(3)$ at weak coupling remains open. The remaining names in the packet are still leads.
 
 ## Labels
 
@@ -20,7 +20,10 @@ Grok 4.7 (unattended session), 2026-12-10. Unreviewed draft. This is the first s
 | Kanazawa's equations (4) and (1), and Kovács–Tomboulis's equations (3)–(4) | source-claims of those HTML pages; this note does not reprove them |
 | The identity $2[(1-r)/2]^{f}=2^{1-f}(1-r)^{f}$, and the numerical check | reproduced (`ledger/evidence/YM-R07/prefactor_check.txt`) |
 | Feeding item 2 of YM-R107b into either displayed bound | algebra on the displayed formulas; the match of $Z^v$ with $Z^{(-)}$ is not verified in the 1985 paper |
-| Mack–Petkova, Osterwalder–Seiler, Seiler's notes, and every unopened row | leads, not verified |
+| Shen–Zhu–Zhu, Assumption 1.1, Theorem 1.2, and the mass-gap sentence in the abstract | source-claims of arXiv:2204.12737v1; the proof was not read line by line |
+| Chatterjee, Theorems 2.2 and 2.4 | source-claims of arXiv:2006.16229v5; the proofs were not read |
+| Chatterjee's attributions to Guth, Fröhlich–Spencer, and Osterwalder–Seiler | source-claims of those sentences in Chatterjee; the cited papers were not opened |
+| Mack–Petkova, Osterwalder–Seiler's article, Seiler's notes, and every unopened row | leads, not verified |
 | A mass gap, or confinement at all couplings, for four-dimensional $SU(2)$ or $SU(3)$ | not claimed |
 
 ## Opened rows
@@ -34,6 +37,8 @@ Columns follow the packet. "Pages read" means the part of the opened page that w
 | Kanazawa | 2008, v3 posted later | arXiv:0808.3442v3, HTML, Theorem 1, (4); §2.2 | $SU(2)$ in Theorem 1; an $SU(N)$ extension is announced | the lattice of the theorem; the text discusses four periodic directions | any one-plaquette action that is site-reflection positive. The partition function in (5) uses $\beta/N$ | Equation (4), quoted in the Result | no numerical window. Area law only if $1-r$ is exponentially small in the transverse area | reflection positivity, as the author states; the proof was not read line by line | A proof that $1-r$ is small at weak coupling. The 1985 text. |
 | Kanazawa | 2008 | arXiv:0805.2742v3, HTML, (1) | $SU(2)$ in (1); Theorem 2 states an $SU(N)$ form whose proof is deferred | as above | not re-derived on this page | Equation (1), the same displayed bound as Theorem 1 of the previous row, with $e^{-F_v}$ in place of $r$ | none | called rigorous on the lattice by the author; this page is not a proof of (1) | The 1985 text. A mass gap. |
 | Kovács, Tomboulis | 2000 | hep-lat/0002004, HTML, through (4) | $SU(2)$ for (3)–(4); the setup is written for $SU(N)$ | $d$-dimensional periodic hypercubic lattice | reflection-positive plaquette action; Wilson action $A_p=-\beta\,\mathrm{Re}\,\mathrm{tr}\,U_p$ with $\mathrm{tr}$ normalized by $1/N$ | Equations (3)–(4): $\langle\mathrm{tr}\,U[C]\rangle\le(1-r)^{A_C/A}$ | the bound is an inequality at the couplings where the action is reflection positive. No strong-coupling threshold is stated in the lines read | attributed to reference [6], not opened. The rest of the paper is a Monte Carlo measurement | A theorem that the vortex free energy tends to zero. The 1985 text. |
+| Shen, Zhu, Zhu | 2022 | arXiv:2204.12737v1, HTML, abstract, (1.1)–(1.3), Theorem 1.2 | $SU(N)$ and $SO(N)$ | any $d>1$; the threshold below is for that $d$ | $\mathcal S=N\beta\,\mathrm{Re}\sum_{p}\mathrm{Tr}(Q_p)$, equation (1.2). $\mathrm{Tr}$ is the matrix trace | Abstract, under Assumption 1.1: unique infinite-volume measure, log-Sobolev and Poincaré inequalities, and a strictly positive mass gap. Theorem 1.2, as read: unique invariant measure, convergence of the finite-volume measures, and exponential ergodicity in a Wasserstein distance. The numbered decay theorem was not reached | $SU(N)$: $|\beta|<1/(16(d-1))$, equation (1.3). In $d=4$, $|\beta|<1/48$. $SO(N)$: the smaller bound in (1.3). Uniform in $N$ for $SU(N)$ | Langevin dynamics and a Bakry–Émery condition, as the authors describe it. The proof was not read line by line | Weak coupling. A continuum limit. Their $\beta$ is not yet the program's $\beta$. |
+| Chatterjee | 2021 (v5 of arXiv:2006.16229) | HTML, Theorems 2.2 and 2.4, definitions 2.1 and 2.3, Hamiltonian (2.1) | compact matrix group; $SU(3)$ and $U(1)$ are discussed | the lattice $\mathbb Z^d$; four dimensions are the open case he names | $H=-\sum_p\mathrm{Re}\,\mathrm{Tr}(\omega_p)$, weight $e^{-\beta H}$. No factor of $N$ | Theorem 2.2: unbroken center symmetry and a representation nontrivial on the center give $|\langle W_\ell\rangle|\le e^{-V(R)T}$ for rectangles with $R\le T$, with $V(R)\to\infty$. Theorem 2.4: exponential decay under arbitrary boundary conditions gives unbroken center symmetry and Wilson's area law (2.3) | He says the decay holds for small $\beta$ by Dobrushin–Shlosman. No numerical $\beta$ | The proofs occupy the rest of the paper and were not read | Area law or mass gap at large $\beta$ for four-dimensional $SU(3)$. He writes that this case remains open. |
 
 ## Unverified leads
 
@@ -48,14 +53,13 @@ The packet and the queue name these. They are not rows of the table above. A bib
 | Mack–Petkova 1980 | Nothing. | The article was not located. |
 | Bałaban, endpoint only | Nothing in this session. | The papers. Locators in `YM-R110-twisted-uv-reading.md` were not re-opened. |
 | Magnen–Rivasseau–Sénéor 1993 | Nothing in this session. | The paper. |
-| Chatterjee 2019–2021, survey and probabilistic mechanism | Nothing. | Both papers. |
-| Cao 2020, finite groups | Nothing. | The paper. |
+| Chatterjee's survey (cited by Shen–Zhu–Zhu as Cha19b) | Nothing. The mechanism paper arXiv:2006.16229v5 is a row above, not this survey. | The survey. |
+| Cao 2020, finite groups | Nothing. Chatterjee discusses finite groups as a different case and was not used as a substitute. | The paper. |
 | Adhikari–Cao | Nothing. | The paper. |
-| Shen–Zhu–Zhu | Nothing. | The paper. |
 | Cao–Nissim–Sheffield | Nothing. | The paper. |
 | Chandra–Chevyrev–Hairer–Shen, 2D and 3D | Nothing. | Both papers. |
-| Guth on four-dimensional $U(1)$ | Borgs–Seiler's reference 23 prints Phys. Rev. D 23, 347 (1981), not 1980. | The article. The Coulomb-phase statement is not verified. The queue's year is not the year on that reference line. |
-| Fröhlich–Spencer 1982 | Nothing. | The article. |
+| Guth on four-dimensional $U(1)$ | Borgs–Seiler's reference 23 prints Phys. Rev. D 23, 347 (1981), not 1980. Chatterjee's introduction attributes non-confinement at weak coupling to Guth and to Fröhlich–Spencer. | Both articles. Chatterjee's sentence is not those papers. The queue's year 1980 is not the year on the reference line. |
+| Fröhlich–Spencer 1982 | Named by Chatterjee, with no journal page read. | The article. |
 | Göpfert–Mack 1982 | Nothing. | The article. |
 | Brydges–Fröhlich–Seiler | Part I is cited by Tomboulis–Yaffe's reference 9 as Ann. Phys. 121, 227–284 (1979). | The articles. |
 | Forsström–Lenells–Viklund | Nothing. | The papers. |
@@ -116,7 +120,11 @@ Search: `Tomboulis`, `Yaffe`, and `Borgs` under `PLAN/notes`. For each hit, whet
 
 ## Frontier
 
-Among pages opened for this note, no numerical value of $\beta$ is stated for a mass gap of $SU(2)$ or $SU(3)$ in four dimensions. The only confinement statements read at their source are conditional or negative: a Wilson loop is at most $K$ or $N$ if a vortex ratio is the $r$ in those formulas, and confinement is absent at sufficiently high temperature (Tomboulis–Yaffe abstract) and in a weak-coupling regime at nonzero temperature in three or more space dimensions (Borgs–Seiler abstract). Secondary remarks on strong-coupling cluster expansions were not opened. The strong-coupling window $\beta<0.17$ of the program is not a result read in these sources and is not entered as one.
+The only explicit numerical threshold read for a mass gap of $SU(N)$ is Shen–Zhu–Zhu's Assumption 1.1. For $SU(N)$ it is $|\beta|<1/(16(d-1))$ in the action (1.2), hence $|\beta|<1/48$ in four dimensions, uniformly in $N$. Equation (1.2) multiplies the matrix trace by $N\beta$. YM-R107b writes the action as $\beta\sum_p a_0(U_p)$ with $a_0=\frac12\mathrm{tr}\,U$. Chatterjee's Hamiltonian (2.1) is $-\sum\mathrm{Re}\,\mathrm{Tr}$, with weight $e^{-\beta H}$ and no factor $N$. These are three conventions. This note does not convert $1/48$ into the program's $\beta$. The program's window $\beta<0.17$ was not read in these sources.
+
+Shen–Zhu–Zhu describe Osterwalder–Seiler as a strong-coupling cluster expansion which, in 't Hooft scaling, needs $\beta N$ small, and they say a mass gap follows from that expansion. That is their description. Osterwalder–Seiler's article was not opened, so it is not a row.
+
+Chatterjee states that a mass gap at every coupling, and an area law at weak coupling, for four-dimensional $SU(3)$ remain open. His Theorems 2.2 and 2.4 are conditional. He attributes the failure of confinement for four-dimensional $U(1)$ at weak coupling to Guth and to Fröhlich–Spencer; those papers were not opened. No opened source states a mass gap for $SU(2)$ or $SU(3)$ in four dimensions outside a strong-coupling neighborhood, and the only neighborhood with a number attached is the one in the previous paragraph.
 
 The abelian filter is not applied to a new mechanism, because this note proposes none. The opened negative statements are the reason the filter exists: Borgs and Seiler's abstract already records a weak-coupling regime without confinement at nonzero temperature, and the queue's $U(1)$ leads, which would separate $SU(2)$ from $U(1)$ at zero temperature, were not opened.
 
@@ -128,7 +136,8 @@ The abelian filter is not applied to a new mechanism, because this note proposes
 ## Not done, not checked
 
 - The bodies of Tomboulis–Yaffe 1985 and Borgs–Seiler 1983.
-- Every lead in the unverified table, including Osterwalder–Seiler, Seiler's notes, Fröhlich 1979, both Mack–Petkova papers, the Bałaban endpoint, Magnen–Rivasseau–Sénéor, Chatterjee, Cao, Adhikari–Cao, Shen–Zhu–Zhu, Cao–Nissim–Sheffield, Chandra–Chevyrev–Hairer–Shen, Guth, Fröhlich–Spencer, Göpfert–Mack, Brydges–Fröhlich–Seiler, and Forsström–Lenells–Viklund.
+- Every lead in the unverified table, including Osterwalder–Seiler's article, Seiler's notes, Fröhlich 1979, both Mack–Petkova papers, the Bałaban endpoint, Magnen–Rivasseau–Sénéor, Chatterjee's survey, Cao, Adhikari–Cao, Cao–Nissim–Sheffield, Chandra–Chevyrev–Hairer–Shen, Guth, Fröhlich–Spencer, Göpfert–Mack, Brydges–Fröhlich–Seiler, and Forsström–Lenells–Viklund.
+- The proofs of Shen–Zhu–Zhu and of Chatterjee's Theorems 2.2 and 2.4.
 - The locators already printed in `YM-R110-twisted-uv-reading.md` were not re-opened.
 - Kanazawa's proofs were not read line by line. Theorem 2 of arXiv:0805.2742 was not checked to see whether $N=2$ reproduces equation (1) from the definition of $Z^g$.
 - Whether the program's $Z^v$ is the $Z^{(-)}$ of the opened formulas.
@@ -147,4 +156,5 @@ The abelian filter is not applied to a new mechanism, because this note proposes
 - $N\le 2e^{-\sigma RT}$ requires $1-r\le 2e^{-\sigma A}$ and $(1-r)/2\le e^{-\sigma A}$. If the item-2 bound exceeds $1$, the input to the inequality is $\min(1,1-r)$, and the exponential form applies only when the item-2 bound is at most $1$.
 - A bound that tends to $2$ for small loops is not a counterexample, because the claim is an upper bound and the normalized trace is at most $1$. It was recorded so that "the constant $2$" is not read as a sharp small-loop estimate.
 - The 1985 body was not treated as opened. Search extracts of the Project Euclid files were not quoted.
+- The number $1/48$ was not converted into the $\beta$ of YM-R107b. The three actions displayed in Shen–Zhu–Zhu (1.2), Chatterjee (2.1), and YM-R107b are not the same formula.
 - No Result item uses a hypothesis that is only in a later paragraph. The ratio identification is stated as a hypothesis in Result item 3 and is listed as unchecked.
