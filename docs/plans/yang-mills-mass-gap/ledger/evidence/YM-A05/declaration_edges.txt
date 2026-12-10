@@ -1,0 +1,40 @@
+gate 1/(2*2) = 1/4 by 1*4 = 2*2
+at c1 = 2 the start is 1/4
+at c1 = 3 the start 1/6 is below 1/4 because 6 > 4
+factorial k=2 value=2 bound=2 equal=true
+factorial k=3 value=6 bound=6 equal=true
+factorial k=4 value=24 bound=18 equal=false
+factorial k=5 value=120 bound=54 equal=false
+factorial k=6 value=720 bound=162 equal=false
+factorial k=7 value=5040 bound=486 equal=false
+factorial k=8 value=40320 bound=1458 equal=false
+factorial k=9 value=362880 bound=4374 equal=false
+factorial k=10 value=3628800 bound=13122 equal=false
+factorial k=11 value=39916800 bound=39366 equal=false
+factorial k=12 value=479001600 bound=118098 equal=false
+strict step: 24 > 18, and for k >= 4 the multiplier k+1 is at least 5, which exceeds 3
+geometric tail from degree 4 equals 1/4224
+sum through degree 3 is 493/384
+493/384 + 1/4224 = 113/88
+113/88 - 1 = 25/88 < 1, so exp(1/4) - 1 < 1
+at n = 0 the power r^0 equals 1, and 1 is not at most a number below 25/88
+natDims t=1 reads 1
+natDims t=2 reads 2
+natDims t=3 reads 3
+natDims t=4 reads 4
+natDims t=5 reads 5
+natDims t=6 reads 6
+natDims t=7 reads 7
+natDims t=8 reads 8
+natDims sends 0 to 1 and leaves 1..=8 fixed
+2*22 = 44; the unsquared form 2/45 and the squared form 4/2025 differ (4050 against 180)
+sides k=0 n=1 cube=1 transverse=2
+sides k=0 n=3 cube=3 transverse=6
+sides k=1 n=1 cube=2 transverse=4
+sides k=1 n=3 cube=6 transverse=12
+sides k=2 n=1 cube=4 transverse=8
+sides k=2 n=3 cube=12 transverse=24
+sides k=3 n=1 cube=8 transverse=16
+sides k=3 n=3 cube=24 transverse=48
+displayed product 3*2 = 6
+ALL CHECKS PASSED
