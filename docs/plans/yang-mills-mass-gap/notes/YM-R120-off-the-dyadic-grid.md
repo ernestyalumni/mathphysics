@@ -4,7 +4,7 @@ Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R120.md](../
 
 ## Result
 
-Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\). Item 8 is a counter-model, outside the cost hypothesis of item 6, to the flux coefficient with that hypothesis removed. Item 9 is a paper proof of the pure factor for one family of ordinary traces. Item 10 is a paper proof for a second family, the six pair powers. Item 11 is a paper proof for a third family, the summed triple powers. Item 12 is a counterexample: an ordinary trace in every direction, not permutation invariant, meets \(\kappa(1)<1/80\) and breaks \(\ell/L\) on boxes whose sides are at least \(2\). The factor for a permutation-invariant ordinary trace stays open.
+Items 1–3 answer the first question of the packet: the cost of doubling one side, for boxes that need not lie on the dyadic grid. Item 4 is a counter-model to one reading of the undecided factor in item 3. Item 5 is a partial answer to the second question. Items 6 and 7 answer the third question. Item 6 keeps the reference scale \(n_k\). Item 7 does not give a Wilson loop on a torus \(L_1\times L_2\). Item 8 is a counter-model, outside the cost hypothesis of item 6, to the flux coefficient with that hypothesis removed. Item 9 is a paper proof of the pure factor for one family of ordinary traces. Item 10 is a paper proof for a second family, the six pair powers. Item 11 is a paper proof for a third family, the summed triple powers. Item 12 is a counterexample: an ordinary trace in every direction, not permutation invariant, meets \(\kappa(1)<1/80\) and breaks \(\ell/L\) on boxes whose sides are at least \(2\). Item 13 is a paper proof of the factor for three permutation-invariant gas families, including parameters with \(\kappa(1)<1/80\). The factor for every permutation-invariant ordinary trace stays open.
 
 1. **Monotonicity fails under a small seed.** Let the class be the permutation-invariant ordinary traces on the positive integer 4-tuples. In that class \(p_1\) is neither nondecreasing nor nonincreasing in a transverse side, even after imposing \(\kappa(t)<1/80\). The gas at \(u=1/1280\) and \(t=1\) is strictly increasing and has \(\kappa(1)<1/80\). The trace \(Z=1+2^{-V}\) is strictly decreasing in a transverse side and satisfies \(0<\kappa(t)<1/128<1/80\) for every integer \(t\ge 1\). These models are not the Wilson theory.
 
@@ -20,7 +20,7 @@ p_1(n,2n,L,M)\le\max\left\{1,\frac{L}{n}-1\right\}\max\left\{1,\frac{M}{n}-1\rig
 $$
 The one-side form of Lemma 1 and the statement of Lemma 2 are used as written in that note and are not re-derived. The factor \(1/2\) is the repaired bound in Section 5 of YM-R114b. For \(k\ge 1\) the extra term is larger than the dyadic cost by a factor that grows with \(2^k\) and with \(M/t\). The bound does not put the off-grid cost under \(1/19\).
 
-The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for every ordinary trace, on boxes whose four sides are at least \(2t\), is false: item 12 gives a counterexample with \(\kappa(1)<1/80\). The same comparison for a permutation-invariant ordinary trace is not decided. Item 9 is a paper proof for the family \(R^V+\sum_i K^{V/x_i}\). Item 10 is a paper proof for \(R^V+\sum_{i<j}K^{x_ix_j}\). Item 11 is a paper proof for \(R^V+K^{\sum_i V/x_i}\). Item 4 shows that a seed at one scale does not restore the factor on every smaller box. Section 8 records fourteen boxes, all of whose sides are at least \(2t\), on which the factor holds for two ordinary traces. Those boxes are not counterexamples. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
+The comparison \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) for every ordinary trace, on boxes whose four sides are at least \(2t\), is false: item 12 gives a counterexample with \(\kappa(1)<1/80\). The same comparison for every permutation-invariant ordinary trace is not decided. Item 13 is a paper proof for three gas families. Item 9 is a paper proof for the family \(R^V+\sum_i K^{V/x_i}\). Item 10 is a paper proof for \(R^V+\sum_{i<j}K^{x_ix_j}\). Item 11 is a paper proof for \(R^V+K^{\sum_i V/x_i}\). Item 4 shows that a seed at one scale does not restore the factor on every smaller box. Section 8 records fourteen boxes, all of whose sides are at least \(2t\), on which the factor holds for two ordinary traces. Those boxes are not counterexamples. A bound with both transverse sides off the grid at once is not proved. A bound on the doubling cost for a plane other than \((n,2n)\), and a bound on that cost for a box whose four sides are arbitrary integers at least \(2t\), are not proved. Item 6 is a flux bound on a larger plane, not a bound on this cost. The thresholds \(1/45\) and \(1/19\) are not used in the seed hypothesis of item 3.
 
 4. **A seed at one scale does not restore the factor on every box.** The partition function \(Z=2^V+\sum_{i=1}^4 3^{V/x_i}\) is a permutation-invariant ordinary trace. It satisfies \(\kappa(2)<1/80\), and
 $$
@@ -73,7 +73,17 @@ and, with every side of the three boxes an integer at least \(2\),
 $$
 p_1(4,8,3,8)>\frac32\,p_1(4,8,2,8),\qquad p_1(4,8,4,8)>2\,p_1(4,8,2,8).
 $$
-The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The same comparison for a permutation-invariant ordinary trace remains open. Items 9, 10, and 11 are not counterexamples to that comparison.
+The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). Item 13 gives the factor for three permutation-invariant gas families. The comparison for every permutation-invariant ordinary trace remains open. Items 9, 10, and 11 are not counterexamples to that comparison, and neither is item 13.
+
+13. **Three permutation-invariant gases obey the factor.** Let \(0<u<1\). The pair gas
+$$
+Z=\prod_{1\le i<j\le 4}\big(1+u^{x_ix_j}\big)^{x_ax_b},
+$$
+with \(\{a,b\}=\{1,2,3,4\}\setminus\{i,j\}\), is a permutation-invariant ordinary trace. If one transverse side changes from \(L\) to \(\ell>L\), then on every positive integer box
+$$
+p_1(X_\ell)<\frac{\ell}{L}\,p_1(X).
+$$
+The restrictions \(\ell\le 2L\) and sides at least \(2t\) are not used. At \(u=1/64\) and \(t=1\), one has \(0<\kappa(1)<1/80\). The triple gas \(Z=\prod_{m=1}^4\big(1+u^{V/x_m}\big)^{x_m}\) is a permutation-invariant ordinary trace with the same strict factor on every positive integer box. At \(u=1/8\) and \(t=1\), one has \(0<\kappa(1)<1/80\). The product of the ordinary gas of Section 1 at parameter \(1/4096\), the pair gas at parameter \(1/128\), and the triple gas at parameter \(1/16\) is a permutation-invariant ordinary trace. It satisfies \(0<\kappa(1)<1/80\), and the factor is strict on every positive integer box. These three families are not the comparison for every permutation-invariant ordinary trace. They are not the families of items 9, 10, and 11, and they are not the trace of item 12. The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\).
 
 ## Labels
 
@@ -95,6 +105,7 @@ The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\). The 
 | Item 10, the pure factor for \(R^V+\sum_{i<j}K^{x_ix_j}\) | **conjectured**: a paper proof in Section 10. It is not the general factor. The integers are **reproduced** by `pure_factor_pairs.rs` |
 | Item 11, the pure factor for \(R^V+K^{\sum_i V/x_i}\) | **conjectured**: a paper proof in Section 11. It is not the general factor. The integers are **reproduced** by `pure_factor_triples.rs` |
 | Item 12, \(\kappa(1)<1/80\) and the failure of \(\ell/L\) for \(R^{x_1}+\sum_i 2^{V/x_i}\) | **conjectured**: a paper proof in Section 12. The integers are **reproduced** by `pure_factor_counter.rs`. The permutation-invariant case is not claimed |
+| Item 13, the factor for the pair gas, the triple gas, and their product with the ordinary gas | **conjectured**: a paper proof in Section 13. It is not the factor for every permutation-invariant trace. The integers are **reproduced** by `pure_factor_sym.rs` |
 | The coefficient of item 6 on the sampled planes of Section 8, for the two sector traces | **conjectured** for every dominating plane of \(S_b\), and for every plane of \(S_a\): a paper proof in Section 8. The sampled planes are **reproduced** |
 | Convergence along every integer box; both transverse sides off the grid | not claimed |
 | The seed for the Wilson theory | not claimed |
@@ -702,11 +713,89 @@ Every side of \(A_4\) is an integer at least \(2\), and the new width is exactly
 
 Two locks are run before those comparisons are accepted. A pure volume has equal costs, so the cleared comparison returns equality. The pure sum \(\sum_i 2^{V/x_i}\), with no factor \(R^{x_1}\), breaks the factor \(3/2\) on the same pair and has seed cost above \(\log 2\). That pure sum is not charged against item 12. The parameter \(R=2^{15}\) satisfies \(159Z_s^2>161Z_d\). Section 10 proves \(e^{1/80}<161/159\), so this parameter has seed cost above \(1/80\). It is not a counterexample. The parameter \(R=2^{20}\) satisfies \(80Z_s^2<81Z_d\), hence \(\kappa(1)<\log(81/80)<1/80\), and it breaks the factor \(3/2\) on the same pair. It was not used to choose the exponent \(16\).
 
-The fourteen boxes of Section 8 are not this trace. Items 9, 10, and 11 do not contain a summand \(R^{x_1}\) whose base is independent of the other three sides. The repaired bound of item 3 keeps the transverse cost, and this section does not test that bound. The factor for a permutation-invariant ordinary trace is not decided.
+The fourteen boxes of Section 8 are not this trace. Items 9, 10, and 11 do not contain a summand \(R^{x_1}\) whose base is independent of the other three sides. The repaired bound of item 3 keeps the transverse cost, and this section does not test that bound. The factor for every permutation-invariant ordinary trace is not decided. Section 13 treats three gas families.
+
+## 13. Three permutation-invariant gases
+
+Let \(0<u<1\) and write \(\pi(s)=\log\big((1+u^s)^2/(1+u^{2s})\big)\) for \(s>0\). The same function appears in Section 1. For \(q=u^s\) one has \(0<q<1\) and
+$$
+e^{\pi(s)}-1=\frac{2q}{1+q^2}<2q,
+$$
+so \(\pi(s)<2u^s\), because \(\log(1+y)<y\) for every \(y>0\). The inequality is strict because the denominator is strictly larger than \(1\).
+
+**The comparison of \(\pi\).** Let \(0<q<r<1\). Then
+$$
+(1+r)^2(1+q^2)-(1+q)^2(1+r^2)=2(r-q)(1-qr).
+$$
+The right-hand side is positive. Thus \((1+r)^2/(1+r^2)>(1+q)^2/(1+q^2)\). If \(1\le\alpha<\beta\), then \(\log\beta-\log\alpha=\log(\beta/\alpha)>0\), because \(\beta/\alpha>1\) and \(\log(1+y)>0\) for \(y>0\), which follows from \(e^y>1+y>1\). Therefore \(\pi\) is strictly increasing in the base \(u^s\), and strictly decreasing in the exponent \(s\).
+
+**The pair gas.** Let \(\{a,b\}=\{1,2,3,4\}\setminus\{i,j\}\) and
+$$
+Z(x)=\prod_{1\le i<j\le 4}\big(1+u^{x_ix_j}\big)^{x_ax_b}.
+$$
+Fix direction \(1\). For a pair \((1,j)\), the exponent \(x_ax_b\) does not depend on \(x_1\), and
+$$
+\big(1+u^{x_1x_j}\big)^{x_ax_b}=\sum_{k=0}^{x_ax_b}\binom{x_ax_b}{k}\big(u^{kx_j}\big)^{x_1}.
+$$
+Each binomial coefficient is a positive integer. For a pair of two sides among \(\{2,3,4\}\), the exponent is \(x_1\) times the remaining side, so the factor is one positive eigenvalue raised to \(x_1\), with multiplicity \(1\). A product of ordinary traces is an ordinary trace: eigenvalues multiply and multiplicities convolve. The same listing applies in every direction. The formula is symmetric, so the trace is permutation invariant. It is not a Wilson partition function. No step distinguishes \(SU(2)\) from \(U(1)\). The Wilson seed is not used.
+
+This is not the family of item 10. There the summands are integer powers \(K^{x_ix_j}\) with \(K\ge 2\). Here every excited eigenvalue is a positive power of \(u<1\).
+
+Write \(F=\log Z\). Doubling side \(1\) doubles \(V\). Each pair that meets side \(1\) keeps its exponent and replaces \(u^{x_1x_j}\) by \(u^{2x_1x_j}\). Each pair that misses side \(1\) doubles its exponent and keeps its base, so those terms cancel in \(2F-F(D_1x)\). Therefore
+$$
+p_1(x)=x_3x_4\,\pi(x_1x_2)+x_2x_4\,\pi(x_1x_3)+x_2x_3\,\pi(x_1x_4).
+$$
+Increase side \(3\) from \(L\) to \(\ell>L\). The terms that contain \(x_3\) only as a coefficient scale by \(\ell/L\). The remaining term does not:
+$$
+p_1(X_\ell)-\frac{\ell}{L}\,p_1(X)=x_2x_4\Big(\pi(x_1\ell)-\frac{\ell}{L}\,\pi(x_1L)\Big).
+$$
+Here \(x_1\ell\ge x_1L+1\), so \(\pi(x_1\ell)<\pi(x_1L)\). Also \(\pi(x_1L)>0\) and \(\ell/L>1\), hence \(\pi(x_1\ell)<(\ell/L)\pi(x_1L)\). The coefficient \(x_2x_4\) is a positive integer. The difference is strictly negative. The restriction \(\ell\le 2L\) is not required, and the sides need not be at least \(2t\).
+
+On the seed box \((t,2t,2t,2t)\) the three exponents \(x_1x_j\) are equal to \(2t^2\), and
+$$
+\kappa(t)=12t^2\,\pi(2t^2)<24t^2\,u^{2t^2}.
+$$
+At \(t=1\) and \(u=1/64\), the bound is \(24/4096\). The transcript checks \(64^2=4096\) and \(80\cdot 24<4096\), so \(24/4096<1/80\). Thus \(0<\kappa(1)<1/80\), and the pure factor holds on every positive integer box.
+
+**The triple gas.** Let
+$$
+Z(x)=\prod_{m=1}^4\big(1+u^{V/x_m}\big)^{x_m}.
+$$
+Fix direction \(1\). The factor \(m=1\) is \(\lambda^{x_1}\) with \(\lambda=1+u^{V/x_1}>1\) independent of \(x_1\), so it is one eigenvalue of multiplicity \(1\). For \(m\ne 1\), write \(V/x_m=x_1P\) with \(P\) independent of \(x_1\). Then
+$$
+\big(1+u^{x_1P}\big)^{x_m}=\sum_{k=0}^{x_m}\binom{x_m}{k}\big(u^{kP}\big)^{x_1}.
+$$
+The product over \(m\) is an ordinary trace. The same listing applies in every direction, and the formula is symmetric. This is not the summed triple of item 11: there the second term is an integer \(K\) raised to the sum of the four triple products.
+
+Doubling side \(1\) leaves \(V/x_1\) unchanged, so the factor \(m=1\) contributes nothing to \(p_1\). Each other factor keeps its exponent \(x_m\) and doubles the exponent inside \(u\). Therefore
+$$
+p_1(x)=x_2\,\pi(V/x_2)+x_3\,\pi(V/x_3)+x_4\,\pi(V/x_4).
+$$
+Increase side \(3\) from \(L\) to \(\ell>L\). The argument \(V/x_3=x_1x_2x_4\) does not depend on side \(3\), so that term scales by \(\ell/L\). The other two arguments strictly increase. The difference is
+$$
+p_1(X_\ell)-\frac{\ell}{L}\,p_1(X)
+=x_2\Big(\pi(x_1\ell x_4)-\frac{\ell}{L}\,\pi(x_1Lx_4)\Big)
++x_4\Big(\pi(x_1x_2\ell)-\frac{\ell}{L}\,\pi(x_1x_2L)\Big).
+$$
+In each parenthesis the exponent on the left is strictly larger, so that value of \(\pi\) is strictly smaller, and it is then compared with a positive multiple \(\ell/L>1\) of the original value. Both parentheses are strictly negative, and \(x_2\) and \(x_4\) are positive integers. The difference is strictly negative. The restriction \(\ell\le 2L\) is not required.
+
+On \((t,2t,2t,2t)\) one has \(V/x_2=4t^3\), and the three transverse sides agree, so \(\kappa(t)=6t\,\pi(4t^3)<12t\,u^{4t^3}\). At \(t=1\) and \(u=1/8\), the bound is \(12/4096\). The transcript checks \(8^4=4096\) and \(80\cdot 12<4096\). Thus \(0<\kappa(1)<1/80\), and the pure factor holds on every positive integer box.
+
+**The product of the three gases.** Let \(Z\) be the product of the ordinary gas of Section 1 at parameter \(1/4096\), the pair gas at parameter \(1/128\), and the triple gas at parameter \(1/16\). A product of permutation-invariant ordinary traces is again one. Free energies add, so the doubling costs add. Section 1 gives \(p_1=x_2x_3x_4\,\pi(x_1)\) for the ordinary factor, which scales by exactly \(\ell/L\). Each of the other two costs is strictly below its scaled value. The sum is therefore strictly below \((\ell/L)\) times the cost on the shorter box.
+
+Section 1 also gives \(\kappa(t)<16t^3u^t\) for the ordinary gas. At \(t=1\) the three bounds are \(16/4096\), \(24/16384\), and \(12/65536\). These are \(64/16384\), \(24/16384\), and \(3/16384\). The transcript checks \(16\cdot 256=4096\), \(4096\cdot 4=16384\), \(16\cdot 4=64\), \(128^2=16384\), \(65536=16384\cdot 4\), and \(12/4=3\). The sum of the bounds is \(91/16384\). The transcript checks \(64+24+3=91\) and \(80\cdot 91<16384\). Each gas cost is strictly below its bound, so the product satisfies \(0<\kappa(1)<1/80\). The pure factor holds strictly on every positive integer box. The Wilson seed is not used. No step distinguishes \(SU(2)\) from \(U(1)\).
+
+These three families do not decide the factor for every permutation-invariant ordinary trace. Items 9, 10, 11, and 12 are not instances of them.
+
+**What the transcript adds.** The program checks the integers named above. It checks that the cleared comparison is strict, returning Less, for the pair gas at base \(64\) on \((2,2,2,2)\) against sides \(3\) and \(4\) and on \((2,4,2,4)\) against side \(3\), and for the triple gas at base \(8\) on those boxes. The pair gas at base \(64\), the triple gas at base \(8\), and the product meet \(80Z_s^2<81Z_d\). Since \(\log(1+y)<y\), this screen is \(\kappa(1)<\log(81/80)<1/80\). It agrees with the series bounds and was not used to choose the bases. The program also returns Less for the pair gas at base \(2\) and the triple gas at base \(2\) on \((4,8,2,8)\) against side \(3\), and for the product on \((2,2,2,2)\) against sides \(3\) and \(4\) and on \((2,4,2,4)\) against side \(3\). The base-\(2\) rows are not the seed screen.
+
+Two locks precede those rows. A pure volume returns Equal, and the ordinary gas at bases \(2\) and \(4096\) returns Equal. The pure sum at \(K=2\) returns Greater and has seed cost above \(\log 2\). The trace of Section 12 returns Greater and meets the screen. The direction Less is the opposite of those two failures.
+
+The sum of the four factors \((1+u^{x_i})^{V/x_i}\), rather than their product, has seed cost above \(\log 2\) at bases \(2\) and \(64\). It was not charged against item 13. The program compares \(312\) sums on \((2,2,2,2)\), \((2,4,2,4)\), and \((2,2,2,4)\), with side \(3\) moving from \(2\) to \(3\) and from \(2\) to \(4\). The sums are: an ordinary gas plus a pair gas, an ordinary gas plus a triple gas, and a pair gas plus a triple gas, with each base in \(\{2,4,8\}\); two ordinary gases with bases \(2\le a<b\le 6\); an ordinary gas or a pair gas plus a pure volume \(R^V\) with \(R\in\{2,3\}\) and gas base in \(\{2,4,8\}\); and the four-factor sum at bases \(2\), \(8\), and \(64\). None of the \(312\) returns Greater with seed cost at most \(\log 2\). None meets the screen and breaks the factor. That sample is not a proof, and it was not used to choose the bases in the series bounds.
 
 ## Evidence
 
-The eight programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, `ledger/evidence/YM-R120/plane_coeff.txt`, `ledger/evidence/YM-R120/positive_traces.txt`, `ledger/evidence/YM-R120/pure_factor_family.txt`, `ledger/evidence/YM-R120/pure_factor_pairs.txt`, `ledger/evidence/YM-R120/pure_factor_triples.txt`, and `ledger/evidence/YM-R120/pure_factor_counter.txt` end with `ALL CHECKS PASSED`.
+The nine programs use the standard library only. Each was compiled with `rustc -O` into `build/`, and the binary was built in a scratch folder outside the repository. Each was run with `nice -n 19`, in one thread. The transcripts `ledger/evidence/YM-R120/seed_monotone.txt`, `ledger/evidence/YM-R120/offgrid_period.txt`, `ledger/evidence/YM-R120/plane_coeff.txt`, `ledger/evidence/YM-R120/positive_traces.txt`, `ledger/evidence/YM-R120/pure_factor_family.txt`, `ledger/evidence/YM-R120/pure_factor_pairs.txt`, `ledger/evidence/YM-R120/pure_factor_triples.txt`, `ledger/evidence/YM-R120/pure_factor_counter.txt`, and `ledger/evidence/YM-R120/pure_factor_sym.txt` end with `ALL CHECKS PASSED`.
 
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/seed_monotone.rs -o build/seed_monotone
@@ -725,11 +814,13 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_trip
 nice -n 19 build/pure_factor_triples
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_counter.rs -o build/pure_factor_counter
 nice -n 19 build/pure_factor_counter
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R120/pure_factor_sym.rs -o build/pure_factor_sym
+nice -n 19 build/pure_factor_sym
 ```
 
 ## Not done, not checked
 
-- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every permutation-invariant ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 12 settles the comparison without permutation invariance: it is false. Item 4 breaks the factor only on a box with a side shorter than the seed scale. Section 8 finds no failure on fourteen such boxes. Section 9 gives a paper proof for \(Z=R^V+\sum_i K^{V/x_i}\), Section 10 gives a paper proof for \(Z=R^V+\sum_{i<j}K^{x_ix_j}\), and Section 11 gives a paper proof for \(Z=R^V+K^{\sum_i V/x_i}\). In each family, either \(\kappa(t)>\log 2\), or the cost is strictly decreasing in each transverse side on boxes of sides at least \(2t\). For the summed triples the cut is \(K^{20t^3}\) against \(R^{8t^4}\), and strict decrease does not characterize that cut. Those three families are permutation invariant, and none is the counterexample of item 12. The \(K=2\) sum with no vacuum has cube cost greater than \(1/80\).
+- Whether \(p_1(X_\ell)\le(\ell/L)\,p_1(X)\) holds for every permutation-invariant ordinary trace with \(\kappa(t)\le 1/80\), on boxes whose four sides are at least \(2t\). Item 12 settles the comparison without permutation invariance: it is false. Item 13 is a paper proof of the factor for the pair gas, the triple gas, and the product of those two with the ordinary gas of Section 1. Those three families are not the general comparison. A sum of two of the gases is not covered by that proof. The \(312\) sums in Section 13 are a sample, not a classification. Item 4 breaks the factor only on a box with a side shorter than the seed scale. Section 8 finds no failure on fourteen such boxes. Section 9 gives a paper proof for \(Z=R^V+\sum_i K^{V/x_i}\), Section 10 gives a paper proof for \(Z=R^V+\sum_{i<j}K^{x_ix_j}\), and Section 11 gives a paper proof for \(Z=R^V+K^{\sum_i V/x_i}\). In each family, either \(\kappa(t)>\log 2\), or the cost is strictly decreasing in each transverse side on boxes of sides at least \(2t\). For the summed triples the cut is \(K^{20t^3}\) against \(R^{8t^4}\), and strict decrease does not characterize that cut. The families of items 9, 10, and 11 are permutation invariant, and none is the counterexample of item 12. The \(K=2\) sum with no vacuum has cube cost greater than \(1/80\).
 - Both transverse sides off the grid at once. A doubling cost on a plane other than \((n,2n)\). A doubling cost on a box whose four sides are arbitrary integers at least \(2t\). The factor \((2^{k+1}-1)^2\) was evaluated only at \(k=1\) and \(k=2\), on the boxes of Section 8. Item 6 does not close these.
 - Convergence along every integer box whose smallest side tends to infinity. Item 5 stops when two sides leave the grid, and when one side exceeds \(2L\). The missing cost bound is named in Section 5.
 - A single reference length in place of \(n_k=2^{k+3}t\). Item 6 includes every positive integer plane that dominates \((n_k,2n_k)\) at one \(k\), and it does not include an arbitrary plane above one fixed multiple of \(t\). The transverse sides in that item stay inside \(I_k\).
@@ -755,6 +846,8 @@ In Section 11, the cut is \(K^{20t^3}\) against \(R^{8t^4}\), not a comparison o
 
 In Section 12, the counterexample is not permutation invariant. The three families of items 9, 10, and 11 are not instances of it. The pure sum with no factor \(R^{x_1}\) has seed cost above \(\log 2\) and was not charged against the seed hypothesis. The parameter \(R=2^{15}\) lies above \(1/80\) and was not charged either. The exponent \(16\) was not chosen by testing \(R=2^{20}\).
 
+In Section 13, the pair gas is not the integer pair sum of item 10, and the triple gas is not the summed triple of item 11. The factor is strict for every positive integer box, not only for sides at least \(2t\), and the restriction \(\ell\le 2L\) is not used. The bases \(64\), \(8\), \(4096\), \(128\), and \(16\) were chosen so that the series bounds lie under \(1/80\). They were not chosen by the \(312\)-sum scan, and that scan is not a proof. The sum of the four ordinary-gas factors, as opposed to their product, was not charged against the seed hypothesis.
+
 ## Self-review
 
 The gas was not used as a counter-model to the upper bound by \(\ell/L\). It saturates that factor, and the saturation is what excludes every smaller coefficient. The decrease model makes the cost smaller, so it does not break \(\ell/L\). The four-power sum was tested against the seed hypothesis before it was used as a seed counter-model. Its cube cost is greater than \(\log 2\), so it was not charged against item 2.
@@ -768,6 +861,8 @@ The series majorant for \(e^4\) is an upper bound. It was not used as a lower bo
 The cleared form of the pure factor was locked on \((1,2,2,3)\) before it was used on the fourteen boxes: the left side is larger there, as in Section 4, and the repaired bound goes the other way. The same direction was locked again on the pure sum at \((4,8,3,8)\) before the safe power-sum boxes were accepted. A first screen asked every trace with \(K\le R^t-1\) to satisfy \(\kappa\le 1/80\). The parameter \(R=20\), \(K=19\), \(t=1\) has seed cost above \(\log 2\) and still lies on the decreasing side of the split, so that screen was not used in item 9. The boundary \(K=R^t\) was not charged against the factor under \(\kappa\le 1/80\). The flux coefficient is the opposite comparison, \(A_0^{128}\) against \(A_1^{128}\,100^{x_1x_2}\). A first draft of the program required that product to dominate \(A_0^{128}\). The lock \(4^{128}>100^2\), and the lock \(36^8>90^6\) for a drop of \(H\), were added before the transcript was accepted. The witness was not charged against item 6. Its cost is larger than \(\log 2\), and the coefficient is still a lower bound at \((8,16)\). The failure at \((20,40)\) uses \(A_0<2^{41}\) and \(5^{10}>2^{23}\), both strict. The sector trace \(S_a\) beats the coefficient by \(2^{63}>5\), on every plane, so it was not used as evidence that domination is necessary. The Taylor majorant was used only as an upper bound of the exponential. The partial sum of \(e^{1/5}\) was used only as a lower bound, to place \(p\) under \(1/5\).
 
 The pair split was not given the screen that failed for the power sum. The parameter \(R=2\), \(K=3\), \(t=1\) lies on the decreasing side and has seed cost above \(\log 2\), and \(R=2\), \(K=2\), \(t=1\) lies on that side with seed cost below \(\log 2\) and above \(1/80\). Neither was required to satisfy \(\kappa\le 1/80\). The boundary \(K=R^{2t^2}\) was not charged against the factor under \(\kappa\le 1/80\). The comparison \(e^{1/80}<161/159\) is an upper bound of the exponential, used only to place one seed above \(1/80\). It was not used as a lower bound, and it was not used to accept a box. The direction of the cleared factor was locked on the pure sum at \((4,8,3,8)\), and the gas equality was locked on one step, before the safe pair boxes were accepted. The factor \(9/256\) was not treated as a multiplier of every pair. The volumes \(400\) and \(625\) were not treated as the range of Section 10.
+
+The gases of Section 13 were not used to choose the factor \(\ell/L\): that factor is the ratio of the two lengths. The algebraic comparison \((1+r)^2(1+q^2)-(1+q)^2(1+r^2)=2(r-q)(1-qr)\) was used only for \(0<q<r<1\). It was not applied at \(q=1\), and it was not replaced by a derivative. The inequality \(\log(1+y)<y\) was used only as an upper bound of \(\pi(s)\) and of \(\log(81/80)\). The comparison Greater was locked on the pure sum and on the trace of Section 12, and the comparison Equal was locked on a pure volume and on the ordinary gas, before a row with Less was accepted. The sum of the four factors \((1+u^{x_i})^{V/x_i}\) has seed cost above \(\log 2\) at bases \(2\) and \(64\) and was not charged against item 13. The \(312\) sums are not the range of the proof, and they were not used to choose the bases. Item 13 does not claim the factor for every permutation-invariant trace. No step distinguishes \(SU(2)\) from \(U(1)\). The Wilson seed is not discharged.
 
 The counterexample of Section 12 was not used to choose the factor \(3/2\): that factor is \(\ell/L\) on the pair \((4,8,2,8)\) and \((4,8,3,8)\). The comparison Greater was locked on the pure sum, where the left side is larger, and the comparison Equal was locked on a pure volume, before the trace \(R^{x_1}+\sum_i 2^{V/x_i}\) was accepted. The parameter \(R=2^{15}\) satisfies \(159Z_s^2>161Z_d\) and was not placed under \(1/80\). The pure sum with no factor \(R^{x_1}\) has seed cost above \(\log 2\) and was not charged against item 12. The inequality \(\log(1+y)<y\) was used only as an upper bound of \(\kappa(1)\) and of \(p_1(4,8,2,8)\). The inequality \(\log(1+y)>y/(1+y)\) was used only as a lower bound of \(p_1(4,8,3,8)\). The factor \(1/2\) in that lower bound uses \(y<1\), which was proved, and was not applied at \(y=1\). The three coinciding eigenvalues \(2^{16}\) at width \(2\) were collected into the coefficient \(3\), not dropped. The trace was not charged against items 9, 10, or 11. The repaired bound of item 3 was not tested on it and was not claimed to fail. Permutation invariance was not assumed. The parameter \(R=2^{20}\) was not used to choose the exponent \(16\). No step distinguishes \(SU(2)\) from \(U(1)\). The Wilson seed is not discharged.
 
