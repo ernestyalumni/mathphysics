@@ -1,0 +1,12 @@
+ok r = 1/4112
+ok unreduced seed ratio
+ok reduced seed ratio
+ok 257^2
+ok h <= kappa
+ok eta numerator
+ok eta < 1/19
+ok 2r < eta
+ok oriented numerical bound > 9
+ok e^7 > 1024
+ok U below the oriented bound
+ALL CHECKS PASSED
