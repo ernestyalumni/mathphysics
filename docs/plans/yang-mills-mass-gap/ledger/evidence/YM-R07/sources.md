@@ -252,7 +252,7 @@ The bullets earlier in this list that call the 1985 body and the 1983 body unope
 - Quotation, page 314: "for any SU(N) gauge group in three or more dimensions by Borgs and Seiler"
 - Claim supported: that sentence attributes the high-temperature result for $SU(N)$ to reference [10]. The reference list prints Borgs and Seiler, Commun. Math. Phys. 91, 329–380 (1983).
 - Quotation, page 331, under (A1.4): "cannot rise faster than linearly"
-- Claim supported: (A1.4) is $W_{1,1}\le W_{I,J}^{1/(IJ)}$. The text calls this the area-law bound and cites [24], which the reference list prints as Seiler, Phys. Rev. D 18, 482–483 (1978). That article was not opened.
+- Claim supported: (A1.4) is $W_{1,1}\le W_{I,J}^{1/(IJ)}$, equivalently $W_{I,J}\ge W_{1,1}^{IJ}$. That is a lower bound on the large loop. The sentence under the display says the zero-temperature potential cannot rise faster than linearly. The display is not an upper bound of the form $K$ or $N$. The citation is reference [24], which the reference list prints as Seiler, Phys. Rev. D 18, 482–483 (1978). That article was not opened. An earlier wording of this line, that the text calls (A1.4) the area-law bound, was not a quotation and is withdrawn.
 - Quotation, page 331, (A1.7): "for timelike Wilson loops with time extent $I\le L_t/2$"
 - Claim supported: the displayed bound is $W_{I,J}^{1/I}\le(4G_J)^{1/L_t}$. Equation (A1.6) on the same page has the factor $2G_J^{1/2}$. Equation (A1.1) on page 330 uses $\frac12\mathrm{tr}$. Equation (A1.9) on page 332 subtracts $(2T/L_s)\ln 2$. These are the printed Wilson bounds. $K$ and $N$ are not displayed.
 - Quotation, page 333: "factors of two by the dimension of the fundamental representation"
