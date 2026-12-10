@@ -1,0 +1,8 @@
+check A1.6-to-A1.7: (2 G^{1/2})^{2/L} = (4 G)^{1/L}
+check exponent: 2^{2 I/L_t + 2 f} <= 2^{3/2}, equal only at I=L_t/2, J=L_s/2
+check closed form: W <= 2^{2 I/L_t + 2 f} E^f on the equality case of (A1.8)
+check half-time: closed form = 4^f * (2 E^f)
+check exponent match: 4^m / 2^{2 m + 1} = 1/2
+check prefactors: 9 is not 8, so 9^{1/2} is not 2^{3/2}
+check cancellation: ((1-r)/2) = exp(-alpha) when 1-r = 2 exp(-alpha)
+ALL CHECKS PASSED
