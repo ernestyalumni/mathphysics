@@ -1,0 +1,4 @@
+check faces: tube exponent 1/(2 n^2), square exponent 1/(4 n^2), areas differ
+check sides: area 72 is both 6*12 and 8*9, and only 6*12 is B_0 at n=6
+check squares: 9 is not 8
+ALL CHECKS PASSED
