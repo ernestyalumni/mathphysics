@@ -1,0 +1,220 @@
+# Part V: kernel dimension and the configuration sum
+# dim = volume + 2 is the check stated by z2_tables.rs
+GEOMETRY 2x2x1 dim=6 volume_plus_2=6 surfaces=64
+ok: dim = volume + 2 for 2x2x1
+ok: Gray code covers the kernel 2x2x1
+ok: empty surface is the even area-zero class 2x2x1
+GEOMETRY 2x2x2 dim=10 volume_plus_2=10 surfaces=1024
+ok: dim = volume + 2 for 2x2x2
+ok: Gray code covers the kernel 2x2x2
+ok: empty surface is the even area-zero class 2x2x2
+GEOMETRY 2x2x4 dim=18 volume_plus_2=18 surfaces=262144
+ok: dim = volume + 2 for 2x2x4
+ok: Gray code covers the kernel 2x2x4
+ok: empty surface is the even area-zero class 2x2x4
+GEOMETRY 2x3x1 dim=8 volume_plus_2=8 surfaces=256
+ok: dim = volume + 2 for 2x3x1
+ok: Gray code covers the kernel 2x3x1
+ok: empty surface is the even area-zero class 2x3x1
+GEOMETRY 2x3x2 dim=14 volume_plus_2=14 surfaces=16384
+ok: dim = volume + 2 for 2x3x2
+ok: Gray code covers the kernel 2x3x2
+ok: empty surface is the even area-zero class 2x3x2
+GEOMETRY 2x3x4 dim=26 volume_plus_2=26 surfaces=67108864
+ok: dim = volume + 2 for 2x3x4
+ok: Gray code covers the kernel 2x3x4
+ok: empty surface is the even area-zero class 2x3x4
+GEOMETRY 3x3x2 dim=20 volume_plus_2=20 surfaces=1048576
+ok: dim = volume + 2 for 3x3x2
+ok: Gray code covers the kernel 3x3x2
+ok: empty surface is the even area-zero class 3x3x2
+GEOMETRY 1x2x1 dim=4 volume_plus_2=4 surfaces=16
+ok: dim = volume + 2 for 1x2x1
+ok: Gray code covers the kernel 1x2x1
+ok: empty surface is the even area-zero class 1x2x1
+GEOMETRY 1x2x2 dim=6 volume_plus_2=6 surfaces=64
+ok: dim = volume + 2 for 1x2x2
+ok: Gray code covers the kernel 1x2x2
+ok: empty surface is the even area-zero class 1x2x2
+GEOMETRY 1x2x4 dim=10 volume_plus_2=10 surfaces=1024
+ok: dim = volume + 2 for 1x2x4
+ok: Gray code covers the kernel 1x2x4
+ok: empty surface is the even area-zero class 1x2x4
+GEOMETRY 1x2x8 dim=18 volume_plus_2=18 surfaces=262144
+ok: dim = volume + 2 for 1x2x8
+ok: Gray code covers the kernel 1x2x8
+ok: empty surface is the even area-zero class 1x2x8
+GEOMETRY 1x3x1 dim=5 volume_plus_2=5 surfaces=32
+ok: dim = volume + 2 for 1x3x1
+ok: Gray code covers the kernel 1x3x1
+ok: empty surface is the even area-zero class 1x3x1
+GEOMETRY 1x3x2 dim=8 volume_plus_2=8 surfaces=256
+ok: dim = volume + 2 for 1x3x2
+ok: Gray code covers the kernel 1x3x2
+ok: empty surface is the even area-zero class 1x3x2
+GEOMETRY 1x3x4 dim=14 volume_plus_2=14 surfaces=16384
+ok: dim = volume + 2 for 1x3x4
+ok: Gray code covers the kernel 1x3x4
+ok: empty surface is the even area-zero class 1x3x4
+GEOMETRY 1x3x8 dim=26 volume_plus_2=26 surfaces=67108864
+ok: dim = volume + 2 for 1x3x8
+ok: Gray code covers the kernel 1x3x8
+ok: empty surface is the even area-zero class 1x3x8
+GEOMETRY 1x4x1 dim=6 volume_plus_2=6 surfaces=64
+ok: dim = volume + 2 for 1x4x1
+ok: Gray code covers the kernel 1x4x1
+ok: empty surface is the even area-zero class 1x4x1
+GEOMETRY 1x4x2 dim=10 volume_plus_2=10 surfaces=1024
+ok: dim = volume + 2 for 1x4x2
+ok: Gray code covers the kernel 1x4x2
+ok: empty surface is the even area-zero class 1x4x2
+GEOMETRY 1x4x4 dim=18 volume_plus_2=18 surfaces=262144
+ok: dim = volume + 2 for 1x4x4
+ok: Gray code covers the kernel 1x4x4
+ok: empty surface is the even area-zero class 1x4x4
+GEOMETRY 2x4x1 dim=10 volume_plus_2=10 surfaces=1024
+ok: dim = volume + 2 for 2x4x1
+ok: Gray code covers the kernel 2x4x1
+ok: empty surface is the even area-zero class 2x4x1
+GEOMETRY 2x4x2 dim=18 volume_plus_2=18 surfaces=262144
+ok: dim = volume + 2 for 2x4x2
+ok: Gray code covers the kernel 2x4x2
+ok: empty surface is the even area-zero class 2x4x2
+GEOMETRY 2x4x3 dim=26 volume_plus_2=26 surfaces=67108864
+ok: dim = volume + 2 for 2x4x3
+ok: Gray code covers the kernel 2x4x3
+ok: empty surface is the even area-zero class 2x4x3
+GEOMETRY 2x2x3 dim=14 volume_plus_2=14 surfaces=16384
+ok: dim = volume + 2 for 2x2x3
+ok: Gray code covers the kernel 2x2x3
+ok: empty surface is the even area-zero class 2x2x3
+GEOMETRY 1x2x3 dim=8 volume_plus_2=8 surfaces=256
+ok: dim = volume + 2 for 1x2x3
+ok: Gray code covers the kernel 1x2x3
+ok: empty surface is the even area-zero class 1x2x3
+# configuration sum = 2^(3 volume) * (even polynomial ± odd polynomial)
+ok: brute plain 2x2x1 A=2 B=1
+ok: brute vortex 2x2x1 A=2 B=1
+ok: brute plain 2x2x2 A=2 B=1
+ok: brute vortex 2x2x2 A=2 B=1
+ok: brute plain 2x2x1 A=5 B=4
+ok: brute vortex 2x2x1 A=5 B=4
+ok: brute plain 2x2x2 A=5 B=4
+ok: brute vortex 2x2x2 A=5 B=4
+
+# Part C: six archived values of delta(2l) from transverse_z2.txt
+# columns: shape beta archived recomputed (recomputed-archived)/archived
+# values at least 1e-7 are compared to seven printed digits
+# the 3x3x2 value at beta 0.10 is the one the note says is relatively high
+COMPARE 2x2x2 beta 0.10 archived 3.953468e-4 recomputed 3.953468e-4 relative 1.172938e-7
+ok: delta 2x2x2 beta 0.10 within 6.000000e-7
+COMPARE 2x2x4 beta 0.10 archived 7.903576e-4 recomputed 7.903576e-4 relative -2.567778e-8
+ok: delta 2x2x4 beta 0.10 within 6.000000e-7
+COMPARE 2x2x4 beta 0.20 archived 1.235783e-2 recomputed 1.235783e-2 relative 1.721494e-8
+ok: delta 2x2x4 beta 0.20 within 6.000000e-7
+COMPARE 2x3x4 beta 0.20 archived 4.864322e-4 recomputed 4.864322e-4 relative -3.250148e-8
+ok: delta 2x3x4 beta 0.20 within 6.000000e-7
+COMPARE 2x3x4 beta 0.30 archived 5.598289e-3 recomputed 5.598289e-3 relative -5.361652e-8
+ok: delta 2x3x4 beta 0.30 within 6.000000e-7
+COMPARE 3x3x2 beta 0.10 archived 3.889161e-9 recomputed 3.889127e-9 relative -8.706540e-6
+ok: delta 3x3x2 beta 0.10 within 5.000000e-4
+
+# Part L: Lemma 1 on cases absent from transverse_z2.txt
+# Q = p(l) + delta(2l). The bound is tested only when Q <= 1/9.
+# columns: slice beta l Q inside/outside steps_tested max_ratio identity_residual
+ok: Lemma 1 case 2x2 beta 0.15 l 1 is not an archived row
+ok: signs 2x2 beta 0.15 l 1
+ok: doubling identity 2x2 beta 0.15 l 1 residual 3.035766e-18
+LEMMA 2x2 beta 0.15 l 1 Q 1.896548e-1 OUTSIDE steps_tested 1 max_ratio 1.547825e-1 identity 3.035766e-18
+ok: Lemma 1 case 1x2 beta 0.28 l 1 is not an archived row
+ok: signs 1x2 beta 0.28 l 1
+ok: doubling identity 1x2 beta 0.28 l 1 residual 1.110223e-16
+LEMMA 1x2 beta 0.28 l 1 Q 1.258137e0 OUTSIDE steps_tested 2 max_ratio 4.134305e-1 identity 1.110223e-16
+ok: Lemma 1 case 2x2 beta 0.05 l 1 is not an archived row
+ok: signs 2x2 beta 0.05 l 1
+ok: doubling identity 2x2 beta 0.05 l 1 residual 2.503829e-16
+ok: sharp estimate 2x2 beta 0.05 l 1
+ok: Lemma 1 2x2 beta 0.05 l 1 i 1 ratio 1.699847e-1
+LEMMA 2x2 beta 0.05 l 1 Q 2.013906e-2 INSIDE steps_tested 1 max_ratio 1.699847e-1 identity 2.503829e-16
+ok: Lemma 1 case 2x2 beta 0.08 l 1 is not an archived row
+ok: signs 2x2 beta 0.08 l 1
+ok: doubling identity 2x2 beta 0.08 l 1 residual 5.132071e-16
+ok: sharp estimate 2x2 beta 0.08 l 1
+ok: Lemma 1 2x2 beta 0.08 l 1 i 1 ratio 1.664551e-1
+LEMMA 2x2 beta 0.08 l 1 Q 5.208504e-2 INSIDE steps_tested 1 max_ratio 1.664551e-1 identity 5.132071e-16
+ok: Lemma 1 case 2x2 beta 0.09 l 1 is not an archived row
+ok: signs 2x2 beta 0.09 l 1
+ok: doubling identity 2x2 beta 0.09 l 1 residual 1.602451e-16
+ok: sharp estimate 2x2 beta 0.09 l 1
+ok: Lemma 1 2x2 beta 0.09 l 1 i 1 ratio 1.650104e-1
+LEMMA 2x2 beta 0.09 l 1 Q 6.619952e-2 INSIDE steps_tested 1 max_ratio 1.650104e-1 identity 1.602451e-16
+ok: Lemma 1 case 2x3 beta 0.08 l 1 is not an archived row
+ok: signs 2x3 beta 0.08 l 1
+ok: doubling identity 2x3 beta 0.08 l 1 residual 2.932312e-16
+ok: sharp estimate 2x3 beta 0.08 l 1
+ok: Lemma 1 2x3 beta 0.08 l 1 i 1 ratio 2.035657e-3
+LEMMA 2x3 beta 0.08 l 1 Q 4.114609e-2 INSIDE steps_tested 1 max_ratio 2.035657e-3 identity 2.932312e-16
+ok: Lemma 1 case 1x2 beta 0.02 l 1 is not an archived row
+ok: signs 1x2 beta 0.02 l 1
+ok: doubling identity 1x2 beta 0.02 l 1 residual 2.571728e-16
+ok: sharp estimate 1x2 beta 0.02 l 1
+ok: Lemma 1 1x2 beta 0.02 l 1 i 1 ratio 4.495904e-1
+ok: Lemma 1 1x2 beta 0.02 l 1 i 2 ratio 4.495899e-1
+LEMMA 1x2 beta 0.02 l 1 Q 8.079947e-2 INSIDE steps_tested 2 max_ratio 4.495904e-1 identity 2.571728e-16
+ok: Lemma 1 case 1x2 beta 0.05 l 1 is not an archived row
+ok: signs 1x2 beta 0.05 l 1
+ok: doubling identity 1x2 beta 0.05 l 1 residual 1.457168e-16
+LEMMA 1x2 beta 0.05 l 1 Q 2.049792e-1 OUTSIDE steps_tested 2 max_ratio 4.422558e-1 identity 1.457168e-16
+ok: Lemma 1 case 1x2 beta 0.12 l 2 is not an archived row
+ok: signs 1x2 beta 0.12 l 2
+ok: doubling identity 1x2 beta 0.12 l 2 residual 4.163336e-17
+ok: sharp estimate 1x2 beta 0.12 l 2
+LEMMA 1x2 beta 0.12 l 2 Q 1.769010e-1 OUTSIDE steps_tested 1 max_ratio 9.249214e-1 identity 4.163336e-17
+ok: Lemma 1 case 1x3 beta 0.03 l 1 is not an archived row
+ok: signs 1x3 beta 0.03 l 1
+ok: doubling identity 1x3 beta 0.03 l 1 residual 5.110794e-16
+LEMMA 1x3 beta 0.03 l 1 Q 1.747560e-1 OUTSIDE steps_tested 2 max_ratio 1.170190e-2 identity 5.110794e-16
+ok: Lemma 1 case 1x3 beta 0.08 l 2 is not an archived row
+ok: signs 1x3 beta 0.08 l 2
+ok: doubling identity 1x3 beta 0.08 l 2 residual 2.116363e-16
+ok: sharp estimate 1x3 beta 0.08 l 2
+ok: Lemma 1 1x3 beta 0.08 l 2 i 1 ratio 8.843790e-1
+LEMMA 1x3 beta 0.08 l 2 Q 4.276200e-2 INSIDE steps_tested 1 max_ratio 8.843790e-1 identity 2.116363e-16
+ok: at least one new Lemma 1 case has Q <= 1/9
+
+# Part P: the plane step at n = 1, on couplings absent from transverse_z2.txt
+# kappa = 2 log Z(1,2,l) - log Z(2,2,l). The bounds are tested only for kappa <= 1/19.
+# columns: beta l kappa rho(1,2) base_bound rho(2,4) step_bound ratio
+ok: plane case beta 0.03 l 1 is not an archived coupling
+ok: kappa nonnegative beta 0.03 l 1
+PLANE beta 0.03 l 1 kappa 1.181866e-1 OUTSIDE 1/19
+ok: plane case beta 0.05 l 1 is not an archived coupling
+ok: kappa nonnegative beta 0.05 l 1
+PLANE beta 0.05 l 1 kappa 1.948972e-1 OUTSIDE 1/19
+ok: plane case beta 0.07 l 1 is not an archived coupling
+ok: kappa nonnegative beta 0.07 l 1
+PLANE beta 0.07 l 1 kappa 2.698099e-1 OUTSIDE 1/19
+ok: plane case beta 0.04 l 2 is not an archived coupling
+ok: kappa nonnegative beta 0.04 l 2
+ok: (B) beta 0.04 l 2
+ok: plane step beta 0.04 l 2 ratio 1.177017e-1
+PLANE beta 0.04 l 2 kappa 1.284712e-2 rho12 3.216887e-3 base 6.466082e-3 rho24 1.305275e-11 step 1.108969e-10 ratio 1.177017e-1
+ok: plane case beta 0.05 l 2 is not an archived coupling
+ok: kappa nonnegative beta 0.05 l 2
+ok: (B) beta 0.05 l 2
+ok: plane step beta 0.05 l 2 ratio 1.138109e-1
+PLANE beta 0.05 l 2 kappa 2.011414e-2 rho12 5.040983e-3 base 1.016309e-2 rho24 7.762565e-11 step 6.820581e-10 ratio 1.138109e-1
+ok: plane case beta 0.09 l 2 is not an archived coupling
+ok: kappa nonnegative beta 0.09 l 2
+PLANE beta 0.09 l 2 kappa 6.593962e-2 OUTSIDE 1/19
+ok: plane case beta 0.05 l 3 is not an archived coupling
+ok: kappa nonnegative beta 0.05 l 3
+ok: (B) beta 0.05 l 3
+ok: plane step beta 0.05 l 3 ratio 3.474003e-2
+PLANE beta 0.05 l 3 kappa 1.560014e-2 rho12 7.528377e-3 base 7.863171e-3 rho24 1.164297e-10 step 3.351457e-9 ratio 3.474003e-2
+ok: at least one new plane case has kappa <= 1/19
+
+lemma cases inside Q<=1/9: 6   largest ratio 8.843790e-1
+plane cases inside kappa<=1/19: 3   largest rho/step 1.177017e-1
+checks: 152   failures: 0
+ALL CHECKS PASSED
