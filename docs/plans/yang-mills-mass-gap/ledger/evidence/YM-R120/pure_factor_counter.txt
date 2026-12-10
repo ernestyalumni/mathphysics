@@ -1,0 +1,43 @@
+ok lock: pure volume has equal costs, comparison Equal
+ok lock: pure sum breaks 3/2 at (4,8,3,8) against (4,8,2,8)
+ok lock: pure sum has seed cost above log 2
+ok 304^2 = 92416
+ok 304^2 - 1024 = 91392
+ok 2*304 = 608
+ok 2^15 = 32768
+ok 2^16 = 65536
+ok 2^20 = 1048576
+ok 1/2 > 1/80
+ok 2^62 > 3
+ok lock: R = 2^15 has 159 Z_s^2 > 161 Z_d
+ok R = 2^15 numerator identity
+ok R = 2^15 seed value
+ok R = 2^15 doubled seed value
+ok lock: R = 2^15 is above 1/80, not a counterexample
+ok 80*(608 R + 91392) < R^2 at R = 2^16
+ok seed Z = R + 304
+ok doubled seed Z = R^2 + 1024
+ok seed screen 80 Z_s^2 < 81 Z_d
+ok Z(4,8,2,8) = 2^256 + 2^128 + 3*2^64
+ok Z(8,8,2,8) = 2^512 + 2^130
+ok Z(4,8,3,8) = 2^256 + 2^192 + 2^97 + 2^64
+ok Z(8,8,3,8) = 2^512 + 3*2^192 + 2^128
+ok square expansion at (4,8,2,8)
+ok Z(A)^2 - Z(DA) < 2^386
+ok Z(DA) > 2^512
+ok (2^256 + 2^192)^2 = 2^512 + 2^449 + 2^384
+ok Z(A3) > 2^256 + 2^192
+ok Z(A3)^2 - Z(DA3) > 2^449
+ok 3*2^192 + 2^128 < 2^194
+ok 2^513 > 2^512 + 2^194
+ok Z(DA3) > 2^512
+ok Z(A3)^2 - Z(DA3) < 2^451
+ok exact: p_1(4,8,3,8) > (3/2) p_1(4,8,2,8)
+ok direction 1 at (4,8,2,8): eigenvalues reproduce Z
+ok R = 2^20 meets 80 Z_s^2 < 81 Z_d
+ok R = 2^20 also breaks 3/2 on the same boxes
+ok Z(4,8,4,8) = 2^257 + 2^129 + 2^64
+ok Z(8,8,4,8) = 2^512 + 3*2^256 + 2^128
+ok Z(4,8,4,8)^2 > 2 Z(8,8,4,8)
+ok same trace breaks the factor 2 from side 2 to side 4
+ALL CHECKS PASSED
