@@ -1,0 +1,76 @@
+ok 9^4 = 6561
+ok 9^8 = 43046721
+ok 1024/9^8 < 1/40000
+ok (2/9)^4 < 1/400
+ok 3^8 = 6561
+ok 2^8 = 256
+ok 256/5 > 2
+ok 59999/30001 > 1.99
+ok 1/3^16 + 1/40000 < 1/30000
+ok (2+1/40000)/400 < 1.99
+ok (K+1)^2 = 4K+(K-1)^2 at 2
+ok (K+1)^2 = 4K+(K-1)^2 at 5
+ok (K+1)^2 = 4K+(K-1)^2 at 8
+ok pure sum K=2 breaks ell/L at (4,8,3,8)
+ok R=2 K=3 breaks 3/2 at (1,2,2,3)
+ok kappa>log2 R=1 K=2 t=1 safe=false
+powers R=1 K=2 t=1 safe=false kappa_gt_log2=true boxes_so_far=0 fails=0
+ok kappa>log2 R=1 K=3 t=1 safe=false
+powers R=1 K=3 t=1 safe=false kappa_gt_log2=true boxes_so_far=0 fails=0
+ok kappa>log2 R=1 K=2 t=2 safe=false
+powers R=1 K=2 t=2 safe=false kappa_gt_log2=true boxes_so_far=0 fails=0
+ok kappa>log2 R=2 K=2 t=1 safe=false
+powers R=2 K=2 t=1 safe=false kappa_gt_log2=true boxes_so_far=0 fails=0
+ok kappa>log2 R=2 K=3 t=1 safe=false
+powers R=2 K=3 t=1 safe=false kappa_gt_log2=true boxes_so_far=0 fails=0
+ok kappa>log2 R=2 K=4 t=1 safe=false
+powers R=2 K=4 t=1 safe=false kappa_gt_log2=true boxes_so_far=0 fails=0
+safe-screen R=2 K=2 t=2 inside_1/80=true kappa_gt_log2=false
+powers R=2 K=2 t=2 safe=true kappa_gt_log2=false boxes_so_far=5 fails=0
+safe-screen R=2 K=3 t=2 inside_1/80=true kappa_gt_log2=false
+powers R=2 K=3 t=2 safe=true kappa_gt_log2=false boxes_so_far=10 fails=0
+ok kappa>log2 R=2 K=4 t=2 safe=false
+powers R=2 K=4 t=2 safe=false kappa_gt_log2=true boxes_so_far=10 fails=0
+ok kappa>log2 R=2 K=5 t=2 safe=false
+powers R=2 K=5 t=2 safe=false kappa_gt_log2=true boxes_so_far=10 fails=0
+safe-screen R=3 K=2 t=1 inside_1/80=false kappa_gt_log2=false
+powers R=3 K=2 t=1 safe=true kappa_gt_log2=false boxes_so_far=19 fails=0
+ok kappa>log2 R=3 K=3 t=1 safe=false
+powers R=3 K=3 t=1 safe=false kappa_gt_log2=true boxes_so_far=19 fails=0
+ok kappa>log2 R=3 K=4 t=1 safe=false
+powers R=3 K=4 t=1 safe=false kappa_gt_log2=true boxes_so_far=19 fails=0
+safe-screen R=3 K=2 t=2 inside_1/80=true kappa_gt_log2=false
+powers R=3 K=2 t=2 safe=true kappa_gt_log2=false boxes_so_far=24 fails=0
+safe-screen R=3 K=8 t=2 inside_1/80=true kappa_gt_log2=false
+powers R=3 K=8 t=2 safe=true kappa_gt_log2=false boxes_so_far=29 fails=0
+ok kappa>log2 R=3 K=9 t=2 safe=false
+powers R=3 K=9 t=2 safe=false kappa_gt_log2=true boxes_so_far=29 fails=0
+safe-screen R=4 K=2 t=1 inside_1/80=true kappa_gt_log2=false
+powers R=4 K=2 t=1 safe=true kappa_gt_log2=false boxes_so_far=38 fails=0
+safe-screen R=4 K=3 t=1 inside_1/80=false kappa_gt_log2=false
+powers R=4 K=3 t=1 safe=true kappa_gt_log2=false boxes_so_far=47 fails=0
+ok kappa>log2 R=4 K=4 t=1 safe=false
+powers R=4 K=4 t=1 safe=false kappa_gt_log2=true boxes_so_far=47 fails=0
+safe-screen R=5 K=2 t=1 inside_1/80=true kappa_gt_log2=false
+powers R=5 K=2 t=1 safe=true kappa_gt_log2=false boxes_so_far=56 fails=0
+safe-screen R=5 K=4 t=1 inside_1/80=false kappa_gt_log2=false
+powers R=5 K=4 t=1 safe=true kappa_gt_log2=false boxes_so_far=65 fails=0
+ok kappa>log2 R=5 K=5 t=1 safe=false
+powers R=5 K=5 t=1 safe=false kappa_gt_log2=true boxes_so_far=65 fails=0
+safe-screen R=8 K=7 t=1 inside_1/80=false kappa_gt_log2=false
+powers R=8 K=7 t=1 safe=true kappa_gt_log2=false boxes_so_far=74 fails=0
+safe-screen R=20 K=19 t=1 inside_1/80=false kappa_gt_log2=true
+powers R=20 K=19 t=1 safe=true kappa_gt_log2=true boxes_so_far=83 fails=0
+safe-screen R=2 K=3 t=3 inside_1/80=true kappa_gt_log2=false
+powers R=2 K=3 t=3 safe=true kappa_gt_log2=false boxes_so_far=83 fails=0
+ok kappa>log2 R=2 K=8 t=3 safe=false
+powers R=2 K=8 t=3 safe=false kappa_gt_log2=true boxes_so_far=83 fails=0
+ok no safe power-sum failure
+ok safe boxes were tested
+ok every unsafe sample has kappa>log2
+power-sum safe_boxes=83 safe_fail=0 unsafe_kappa=14 unsafe_miss=0
+pairs inside_seed_params=6 boxes=36 breaks=0
+ok pairs no seeded break on the sample
+triples inside_seed_params=1 boxes=36 breaks=0
+ok triples no seeded break on the sample
+ALL CHECKS PASSED
