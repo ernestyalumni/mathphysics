@@ -1,6 +1,6 @@
 # YM-R114. Off the ratio-two rectangles, the tube bound keeps an area term
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Question 2 is answered for monotonicity and for sub-multiplicativity; the comparison that would extend Lemma 2 of YM-R112 off the dyadic transverse grid is stated and not proved. Question 3 is begun: the three-enlargement gate of that lemma fails at threshold $1/45$, and the lemma is not restated. Question 4 is not started. Nothing here discharges the Wilson seed, and nothing here is a mass gap. The bound is conditional on a cost hypothesis at one box, in the sense stated in the Result.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Question 2 is answered for monotonicity and for sub-multiplicativity; the comparison that would extend Lemma 2 of YM-R112 off the dyadic transverse grid is stated and not proved. Question 3 is answered in two parts. The proof of that lemma which uses only the contraction (S) does not close at threshold $1/45$. The same shape does close if one adds the wider terminal estimate (W) from `wide_box_short_recurrence`, with factor $44$ and threshold $1/45$ kept separate from factor $40$ and threshold $1/80$. Question 4 is not started. Nothing here discharges the Wilson seed, and nothing here is a mass gap. Each bound is conditional on the cost hypothesis stated with it.
 
 ## Result
 
@@ -49,7 +49,17 @@ In the periodic $SU(2)$ Wilson theory, at fixed transverse sides, Step 1 of Theo
 
 **Transverse sides.** Let $F$ be positive on positive integer 4-tuples, invariant under every permutation of the four sides, and, in each side, a finite sum of real exponentials with positive weights. In that class the cost $p_1$ is neither nondecreasing nor nonincreasing in a transverse side, and it is not sub-multiplicative in a transverse side in the sense $p_1(x_1,x_2,2\ell,x_4)\le p_1(x_1,x_2,\ell,x_4)^2$. The gas of YM-R112 is strictly increasing and linear, and it fails the square bound whenever the cost is positive and less than $2$. The surface-term model of YM-R112 decreases on the pair of boxes named in Section 7. No smaller factor than $\ell/L$ is uniform in the class, because the gas saturates it. Whether $p_1(n,2n,\ell,d)\le(\ell/L)\,p_1(n,2n,L,d)$ for $L=2^at\le\ell<2L$ is not decided.
 
-**November gate.** Lemma 2 of YM-R112 is not restated at threshold $1/45$. Its proof enlarges three sides by $\varphi(E)=2E+(29/50)E^2$ and then uses (S), which needs the cost to be at most $1/9$. At $E=1/80$ the third image is at most $1/9$ and $(29/50)$ of its square is at most $40E^2$. At $E=1/45$ the third image is greater than $1/9$, so (S) does not apply. The factor $44$ is not substituted for $40$. Section 8 records the fractions.
+**November gate, under (S) alone.** Lemma 2 of YM-R112 is not a consequence of replacing $1/80$ by $1/45$ and $40$ by $44$ inside the written proof. That proof enlarges three sides by $\varphi(E)=2E+(29/50)E^2$ and then uses (S), which needs the cost to be at most $1/9$. At $E=1/80$ the third image is at most $1/9$ and $(29/50)$ of its square is at most $40E^2$. At $E=1/45$ the third image is greater than $1/9$, so (S) does not apply. Section 8 records the fractions.
+
+**November form, conditional on the seed, with one further hypothesis.** Let $F$ satisfy (T), (P), (M), and (S) as in Section 1 of YM-R112, and also (W): if a doubling cost is at most $3/16$, the cost of doubling that same side once more is at most $(5/8)$ times its square. Suppose $\kappa(t)\le\kappa_0\le 1/45$ and put $\theta=44\kappa_0$. Let $\ell_3,\ell_4$ be dyadic multiples of $t$, each at least $2t$. For $k\ge 0$ and $n=2^kt$ put $d_j(n)=\min(2n,\ell_j)$. Then
+$$
+p_1\big(n,2n,d_3(n),d_4(n)\big)\le\varepsilon_k:=\frac{\theta^{2^k}}{44},
+$$
+and
+$$
+p_1(n,2n,\ell_3,\ell_4)\le\max\Big\{1,\frac{\ell_3}n-1\Big\}\max\Big\{1,\frac{\ell_4}n-1\Big\}\,\varepsilon_k.
+$$
+(W) does not follow from (S). The factor $44$ is not the factor $40$, and $1/45$ is not $1/80$ and not $1/19$. If in addition $2t\le\ell_3,\ell_4\le\Lambda$ and $\theta^{2^k}\le 2\cdot 4^kt^2/\Lambda^2$, the right-hand side is strictly less than $1/22$. Since $1/22\le 1/19$, this cost meets the numerical hypothesis of Theorems 1 and 2 of YM-R107b. In the periodic $SU(2)$ Wilson theory, the remaining hypotheses of those theorems are the ones already stated there; this note does not remove any of them. When they hold and $0<z\le 1/19$, the coefficient of the area is greater than $178/(100\,n^2)$. Section 10 is the proof. This does not prove the seed, and it is not a mass gap.
 
 ## Labels
 
@@ -62,8 +72,11 @@ In the periodic $SU(2)$ Wilson theory, at fixed transverse sides, Step 1 of Theo
 | The two positive models and the one negative model | **reproduced** on the boxes named in the output; the contraction was sampled on those boxes, not proved for every side |
 | The gas identity $p_1=x_2 x_3 x_4\,\pi(x_1)$, and the failure of monotonicity and of sub-multiplicativity | **conjectured** for the identity (a paper expansion); the numerical values on the named boxes are **reproduced** |
 | The comparison $p_1(\ell)\le(\ell/L)p_1(L)$ off the dyadic grid | not decided |
-| The three-enlargement gate of Lemma 2 fails at $1/45$ | **reproduced** by exact fractions in `november_gate.rs` |
-| Lemma 2 and Corollary 4 at threshold $1/45$ with factor $44$ | not proved |
+| The three-enlargement gate of Lemma 2 fails at $1/45$ if one uses only (S) | **reproduced** by exact fractions in `november_gate.rs` |
+| Lemma 2 and Corollary 4 at threshold $1/45$ with factor $44$, assuming (W) as well as (T), (P), (M), and (S) | **conjectured**: a paper proof |
+| The majorants $2013/1000$, $408/100$, $838/100$, the comparisons with $1/9$ and $3/16$, $(5/8)(838/100)^2\le 44$, $\varphi^3(1/45)\le 3/16$, $c(1/19)>356/100$, and $c(z)\ge\log(1/z)$ on $(0,1/19]$ | **reproduced** by exact fractions in `november_lemma.rs` |
+| (W) for a transfer spectrum | read in `CollisionSeed.lean`, `doubling_cost_three_sixteenths`; not recompiled |
+| The same two lemmas with (S) alone, or with $44$ written in place of $40$ | not proved |
 | The Wilson seed, a mass gap, confinement | not addressed (open) |
 
 ## 1. Spectral comparisons
@@ -293,19 +306,85 @@ After two enlargements, (S) would still be available, and
 $$
 \frac{29}{50}\varphi(\varphi(1/45))^2=\frac{62573081464000440404309}{13136816711425781250000000}\le\frac{44}{2025}=44\cdot\frac1{45^2},
 $$
-with $44/2025<1/45$. That quadratic bound covers only two of the three enlargements. The estimate of the remaining enlargement, and Corollary 4 with these constants, are not written. The factor $44$ and the threshold $1/45$ are not the factor $40$ and the threshold $1/80$, and neither pair is the tube threshold $1/19$ of Sections 1 through 6.
+with $44/2025<1/45$. That quadratic bound covers only two of the three enlargements. It does not restore (S) at the third image. Section 10 estimates the third enlargement by a different contraction, (W), which allows costs up to $3/16$. The factor $44$ and the threshold $1/45$ are not the factor $40$ and the threshold $1/80$, and neither pair is the tube threshold $1/19$ of Sections 1 through 6.
 
 ## 9. What this does not claim
 
 The argument uses no step that is special to $SU(2)$ and false for $U(1)$. It is an extension inside a spectral class that an abelian theory can inhabit. Any distinction between the two groups would have to appear in the input $\kappa\le 1/19$, which is not proved here. Compact $U(1)$ in four dimensions has no mass gap at weak coupling; this note does not produce one.
 
-The bound of Sections 1 through 6 does not depend on the transverse sides, because those sides were held fixed. Section 7 does not extend Lemma 2 off the dyadic grid. The note does not remove the ratio $1/2$ in the older rectangles beyond the loss already computed, and it does not give an upper bound of the same shape. Questions 3 and 4 are untouched. The thresholds $1/80$, $1/45$, and $1/7480$ are not used.
+The bound of Sections 1 through 6 does not depend on the transverse sides, because those sides were held fixed. Section 7 does not extend Lemma 2 off the dyadic grid. The note does not remove the ratio $1/2$ in the older rectangles beyond the loss already computed, and it does not give an upper bound of the same shape. Question 4 is not started. Section 10 uses $1/45$ and the factor $44$. It does not use $1/80$, the factor $40$, or $1/7480$. The seed remains a hypothesis.
+
+## 10. The November constants, once the terminal estimate is assumed
+
+Conditional on the seed. The recurrence attached to the threshold $1/45$ is `wide_box_short_recurrence` in `formal/YMFormal/CollisionSeed.lean`, lines 150–171. Its hypotheses are nonnegative costs, (S), and a terminal estimate: a cost at most $3/16$ doubles to at most $(5/8)$ of its square. The conclusion is that the short cost at scale $2n$, with all four sides doubled, is at most $44\kappa^2$ when the short cost at scale $n$ is at most $\kappa\le 1/45$. The scalar iteration $A(0)=1/45$ and $A(\ell+1)=44 A(\ell)^2$ is the function in `seed_half_impurity` in `formal/YMFormal/QuadratureGap.lean`, lines 119–133. A search of `PLAN/01-WHAT-OPENAI-PROVED.md` found neither the fraction $1/45$ nor the factor $44$. `PLAN/notes/YM-O10-november-submission.md`, lines 113–115, states the seed as $\kappa_a(N,p_k)\le 1/45$ and the resulting band for every $b<\log(45/44)/L$. That note records the seed as open. This section does not change that status.
+
+The terminal estimate is the statement `doubling_cost_three_sixteenths` in `CollisionSeed.lean`, lines 103–116, read here and not recompiled. It is proved there for a transfer spectrum, from the collision inequality. It is not a consequence of (S). (S) stops at $1/9$, and $3/16>1/9$. The constants $2.013$, $4.08$, and $8.38$ in `wide_short_side_recurrence`, lines 128–132 of the same file, are the majorants $2013/1000$, $408/100$, and $838/100$. They are not the constants $2.01$, $4.05$, and $8.22$ of the threshold $1/80$.
+
+Write (W) for the terminal estimate, required of $p_1$ at the boxes named in the proof. The step that enlarges one side is the step in YM-R112, lines 72–75: if $x_1=n$, $x_j=2n$, and $p_1(x)\le 1/9$, then $p_1(D_jx)\le\varphi(p_1(x))$, with $\varphi(E)=2E+(29/50)E^2$. The sides other than $1$ and $j$ do not enter. The one-side growth is YM-R112, lines 62–64.
+
+**Lemma.** Under the hypotheses in the Result, the two displays there hold.
+
+*Proof.* The sequence satisfies $\varepsilon_0=\kappa_0$ and $44\varepsilon_k^2=\varepsilon_{k+1}$. If $0\le\varepsilon_k\le 1/45$, then $\varepsilon_{k+1}=44\varepsilon_k^2\le(44/45)\varepsilon_k\le\varepsilon_k$, so every $\varepsilon_k$ is at most $1/45$. In particular $\varepsilon_k\le 1/9$ and $(838/100)\varepsilon_k\le 3/16$. Both comparisons are strict at $1/45$ except that the induction uses $\le$, and the program checks the endpoint.
+
+The four scalar bounds used below were checked at $E=1/45$. Each left-hand side, divided by $E$, increases with $E$, so they hold for every $E\in[0,1/45]$. Write $A_1=(2013/1000)E$, $A_2=(408/100)E$, and $A_3=(838/100)E$. Then $\varphi(E)\le A_1$, and $A_1\le 1/9$ because $(2013/1000)/45\le 1/9$. Likewise $\varphi(A_1)\le A_2\le 1/9$, $\varphi(A_2)\le A_3\le 3/16$, and $(5/8)A_3^2\le 44 E^2$. The same program gives the direct comparisons $\varphi^2(1/45)\le 1/9$, $\varphi^3(1/45)>1/9$, $\varphi^3(1/45)\le 3/16$, and $(5/8)\varphi^3(1/45)^2\le 44/2025$. The direct third image is not required for the induction. The majorant is.
+
+Let the bound hold at scale $n$, and write $E=\varepsilon_k$ and $P=p_1(n,2n,d_3(n),d_4(n))\le E$. Enlarge side $2$. The step applies, and
+$$
+p_1(n,4n,d_3(n),d_4(n))\le\varphi(P)\le\varphi(E)\le A_1.
+$$
+If $\ell_3\ge 4n$, then $d_3(n)=2n$. Side $1$ still has length $n$ and side $3$ has length $2n$, so the step with $j=3$ applies. Its input is at most $A_1\le 1/9$, and its output is at most $\varphi(A_1)\le A_2$. If instead $\ell_3\le 2n$, the side is already final for this induction step: a dyadic multiple of $t$ cannot lie strictly between $2n$ and $4n$. The cost is then still at most $A_1$. The fourth side is the same argument. Its input is at most $A_2$ if side $3$ grew and at most $A_1$ if side $3$ stayed. In every case
+$$
+p_1\big(n,4n,d_3(2n),d_4(2n)\big)\le A_3\le\frac3{16}.
+$$
+(W) applies and gives
+$$
+p_1\big(2n,4n,d_3(2n),d_4(2n)\big)\le\frac58 A_3^2\le 44 E^2=\varepsilon_{k+1}.
+$$
+The map $x\mapsto x^2$ is increasing on $[0,\infty)$, so a frozen side, whose cost is at most a smaller majorant, is covered by the same square.
+
+The second display is the one-side form of Lemma 1 of YM-R112. A transverse side with $\ell_j\le 2n$ equals $d_j(n)$ and contributes the factor $1$. A longer dyadic side is reached from length $2n$, and the factor is $\ell_j/n-1$. That form does not use (S) or (W). $\square$
+
+The argument uses no step that is true for $SU(2)$ and false for $U(1)$. (W) is a bound on one transfer spectrum. An abelian theory with the same spectrum satisfies it. Any distinction between the groups would have to be in the hypothesis $\kappa(t)\le 1/45$, which is not proved here.
+
+**Corollary.** Conditional on the seed, and under the same hypotheses, let $2t\le\ell_3,\ell_4\le\Lambda$, $A=\Lambda^2/(2t^2)$, $u=\log(1/\theta)$, and, when $A>1$, $r=\log A/u$. Let $M$ be the right-hand side of the second display at $n=2^kt$, and let $z=p_1(n,2n,\ell_3,\ell_4)$. Assume $0<z$.
+
+(a) If $\theta^{2^k}\le 2\cdot 4^k t^2/\Lambda^2$, then $M<1/22$.
+
+(b) The condition of (a) holds for $k=0$ when $A\le 1/\theta$, and otherwise for the least $k$ with $2^k\ge r$. That $k$ satisfies $n<2tr$. The coefficient of the area in $-\log\rho$ is greater than $178/(100 n^2)$. For $A>1/\theta$ it is greater than
+$$
+\frac{11}{25}\,\frac{u^2}{t^2(\log A)^2}.
+$$
+
+(c) Let $s=2^k$ be the least power of two with $s\ge\max\{1,2r\}$ when $A>1$, and $s=1$ when $A\le 1$, and put $n=ts$. The coefficient of the area is greater than $u/(4t^2 s)$. If $2r\ge 1$, this is greater than $u^2/(16 t^2\log A)$.
+
+*Proof of the corollary.* Each factor $\max\{1,\ell_j/n-1\}$ is at most $\max\{1,\Lambda/n-1\}$. If $\Lambda\ge 2n$, that quantity equals $\Lambda/n-1$, and $(\Lambda/n-1)^2<(\Lambda/n)^2=2A/4^k$. Thus $M<(2A/4^k)\varepsilon_k=(2A/4^k)\theta^{2^k}/44$. The hypothesis of (a) is $\theta^{2^k}\le 4^k/A$, so $M<2/44=1/22$. If $\Lambda<2n$, both factors equal $1$ and $M=\varepsilon_k\le 1/45<1/22$. In both cases $z\le M<1/22\le 1/19$. In the periodic $SU(2)$ Wilson theory, Theorem 1 of YM-R107b then applies with this $z$ in the role of its $\kappa$, on the lattices $2^mn\times 2^{m+1}n\times\ell_3\times\ell_4$, and Theorem 2 gives the Wilson loops on $L\times L\times\ell_3\times\ell_4$. Both are applied as stated there, including $\beta>0$ and the trace input those proofs use. Their proofs were not repeated.
+
+The function $c$ of that theorem decreases on $(0,1/19]$: as $z$ increases, $y=e^z-1$ increases, so $\log(2/y)$ decreases, $\log(1+y^2)$ increases, and $(17/25)z$ increases. Therefore $0<z\le 1/19$ implies $c(z)\ge c(1/19)$. The certificate gives $c(1/19)>356/100$, by showing that an upper bound of $y(1+y^2)\exp(1708/475)$ is strictly less than $2$, where $1708/475=356/100+17/475$ and $y\le 541/10000$. The coefficient in $-\log\rho\ge c(z)\,|B_m|/(2n^2)$ is $c(z)/(2n^2)>178/(100 n^2)$.
+
+For (b), $\theta\le 1/A$ is the condition of (a) at $k=0$. If $A>1/\theta$, then $r>1$, the least $k$ with $2^k\ge r$ satisfies $2^k<2r$, and $\theta^{2^k}\le\theta^r=1/A\le 2\cdot 4^k t^2/\Lambda^2$. Then $n<2tr$, so
+$$
+\frac{178}{100 n^2}>\frac{178}{100\cdot 4 t^2 r^2}=\frac{89}{200}\,\frac{u^2}{t^2(\log A)^2}.
+$$
+Since $89/200>11/25$, the display in (b) follows. The inequality $n<2tr$ is strict, and so is $c(1/19)>356/100$.
+
+For (c), take first $\Lambda\ge 2n$. Then $M<A\,e^{-us}/(22 s^2)\le (A/22)\,e^{-us}$. If $A\le 1$, then $A e^{-us}\le e^{-us}\le e^{-us/2}$. If $A>1$ and $s\ge 2r$, then $us\ge 2\log A$, so $A e^{-us}\le e^{-us/2}$. In both subcases $M<(1/22)\,e^{-us/2}$, hence $\log(1/M)>us/2$. On $(0,1/19]$ one has $c(z)\ge\log(1/z)$. The proof is the comparison in YM-R112, line 118, checked here at the endpoint: $y\le z e^z$ and $\log(1+y^2)\le y^2$ give
+$$
+c(z)-\log\frac1z\ge\log 2-\frac{42}{25}z-y^2\ge\log 2-\frac{42}{25}z-z^2 e^{2z},
+$$
+and $\log 2-(42/25)z-z^2 e^{2z}$ decreases on $(0,1/19]$ because both $(42/25)z$ and $z^2 e^{2z}$ increase. At $z=1/19$ it is positive: a partial sum for $\log 2$ exceeds an upper bound of $42/475+e^{2/19}/19^2$. Since $z\le M<1/22\le 1/19$, $c(z)\ge\log(1/z)\ge\log(1/M)>us/2$. The coefficient is greater than $(us/2)/(2 t^2 s^2)=u/(4 t^2 s)$. If $2r\ge 1$, the least power of two that is at least $2r$ is strictly less than $4r$, and $u/(4 t^2 s)>u^2/(16 t^2\log A)$.
+
+If instead $\Lambda<2n$, then $M=\varepsilon_k=e^{-us}/44$, so $\log(1/M)\ge us+\log 44>us$. The same lower bound on the coefficient holds. $\square$
+
+The numerical values $1.78$ and $0.44$ in Corollary 4 of YM-R112 are the displays $178/100$ and $11/25$. They survive, as strict inequalities, because $c(1/19)>356/100$ does not use the factor $40$. The gate $1/20$ of that corollary is replaced by $1/22$. Both are at most $1/19$, which is what Theorems 1 and 2 require.
+
+The two trace models in the program were not used to choose $44$, $5/8$, or $3/16$. The gas at $u=1/800$ and at $u=1/2000$ has seed cost $1.997501\times 10^{-2}$ and $7.996001\times 10^{-3}$, both at most $1/45$, and the doubled costs on $(2,4,4,4)$ and on $(2,4,4,2)$ lie under $44$ times the square. The area factors of Lemma 1 hold on the five transverse pairs that were printed. The two-mode partition function $\exp(V)+\exp(0)$ has seed cost $6.707002\times 10^{-4}$. Its cost on a box of volume $V$ equals $2\log(1+e^{-V})-\log(1+e^{-2V})$, which is positive and strictly less than $2e^{-V}$. At volumes $128$ and $64$ that upper bound lies under $44$ times the square of the seed cost; double precision underflows on those boxes, so the comparison is the logarithmic one printed in the output. These checks do not prove (W). They test the concluded inequality on two families that have the trace structure.
 
 ## Evidence
 
 - `ledger/evidence/YM-R114/area_extend.rs`, output `ledger/evidence/YM-R114/area_extend.txt`.
 - `ledger/evidence/YM-R114/transverse.rs`, output `ledger/evidence/YM-R114/transverse.txt`.
 - `ledger/evidence/YM-R114/november_gate.rs`, output `ledger/evidence/YM-R114/november_gate.txt`.
+- `ledger/evidence/YM-R114/november_lemma.rs`, output `ledger/evidence/YM-R114/november_lemma.txt`.
 - Build and run, from the repository root, with the standard library only:
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/area_extend.rs -o grok-desk/build/area_extend
@@ -314,14 +393,16 @@ rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/transverse.rs -o
 nice -n 19 grok-desk/build/transverse
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_gate.rs -o grok-desk/build/november_gate
 nice -n 19 grok-desk/build/november_gate
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_lemma.rs -o grok-desk/build/november_lemma
+nice -n 19 grok-desk/build/november_lemma
 ```
-- All three outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. No external page was opened.
+- All four outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. `november_lemma.txt` prints $\varphi^3(1/45)\le 3/16$, the terminal square at most $44/2025$, and $c(1/19)>356/100$. No external page was opened.
 
 ## Not done, not checked
 
 - The comparison $p_1(n,2n,\ell,d)\le(\ell/L)p_1(n,2n,L,d)$ for a non-dyadic transverse side, and therefore the extension of Lemma 2 and Corollary 4 of YM-R112 off the dyadic grid.
-- The third enlargement in Lemma 2 after (S) has been applied at the two-enlargement gate, and therefore Lemma 2 and Corollary 4 at threshold $1/45$ with factor $44$.
 - Question 4 of the packet: an upper bound of the same shape as the lower bound.
+- A recompilation of `doubling_cost_three_sixteenths`. (W) is used as the statement read in `CollisionSeed.lean`.
 - A Lean statement of the oriented bound. No Lean build was run.
 - The contraction (S) for the gas outside the sampled window, and (S) for the multiplicity sector $F_1$ outside sides $1$ through $12$. The oriented bound's proof invokes (S) for $F_0$ only through `square_cost_le` at the box of side $n$.
 - Sharpness of $5$ and of $29/25$. Both are majorants.
@@ -333,6 +414,7 @@ nice -n 19 grok-desk/build/november_gate
 - The splitting that produces the $5$ uses $\kappa$ in place of $\kappa^{(0)}$ and drops two nonnegative terms. Is a smaller universal linear coefficient available by the same comparison, still valid for every integer side?
 - `square_cost_le` uses symmetry of $F_0$ to identify $p_2(2n,n)$ with $\kappa^{(0)}$. The Result lists that symmetry. A reading that drops it is not covered.
 - The negative family is a weighted trace. For a Hilbert-space trace, take an integer multiplicity whose logarithm is within $e^{-100}$ of $200$, and then increase that integer. The margins printed for $M=80$ are $0.016$ in $\kappa$ and $0.001$ in the floor. Please check that those margins absorb the rounding.
+- The November form assumes (W) in addition to (S). Please check that `doubling_cost_three_sixteenths` is the estimate used at the third image, and that a frozen transverse side is covered by the larger majorant.
 
 ## Self-review
 
@@ -345,4 +427,9 @@ The referee's checks that were actually tried:
 - The multiplicity family was built to break $\rho<1$ at $(n,n)$ while preserving the anchor. It does. The same model does not break the oriented bound: the program's worst gap on that region is positive. A constant positive $U$ is not a counter-model to a two-sided bound of this type, and it is not used as one. If $U$ were constant, $\kappa^{(0)}=0$, and (1) held, `area_law_at` would force the constant to grow under doubling. That obstruction is why the negative example is a second mode with a large weight, not a constant.
 - The factor $5$ was compared with the rectangle constant $17/25$, not with $c(\kappa)$ itself. The new bound is weaker on the old rectangles, as the gap $(108/25)\kappa+(29/25)\kappa^2$ shows.
 - For question 2, the gas identity was expanded term by term before the program was trusted. A model with a small prefactor was not used: the gas written here has prefactor $1$. The surface decrease is one pair of boxes, which is enough to kill a universal monotonicity statement, and is not a statement about every surface box. The proportional comparison was not called true on the strength of those two families.
-- Line by line against the Result: the trace weights, symmetry, (S) for $F_0$, $0<\kappa\le 1/19$, (1), and (2) are each used. The sign $0<\rho<1$ on every box is used only for the additive form. The transverse sides do not vary. The proof does not call the short-side recurrence at $1/80$ or the November recurrence at $1/45$.
+- Line by line against the Result: the trace weights, symmetry, (S) for $F_0$, $0<\kappa\le 1/19$, (1), and (2) are each used. The sign $0<\rho<1$ on every box is used only for the additive form. The transverse sides do not vary in Sections 1 through 6. Those sections do not call the short-side recurrence at $1/80$ or the November recurrence at $1/45$.
+- For the November form, closing the third enlargement with (S) was tried again and still fails: $\varphi^3(1/45)>1/9$. The proof that does close uses (W), and the Result names (W). Replacing $40$ by $44$ inside the three-enlargement argument of YM-R112 was not done.
+- A frozen transverse side was compared with the three-enlargement majorant. The input of $\varphi$ is smaller, and both $\varphi$ and $x\mapsto x^2$ increase on $[0,\infty)$, so the square of $A_3$ still bounds the frozen cases. The dyadic gap between $2n$ and $4n$ was used, and it fails if a transverse side is not a dyadic multiple of $t$. That hypothesis stays in the statement.
+- The comparison $1/22\le 1/19$ is the step that lets Theorems 1 and 2 of YM-R107b be cited. It was checked. Those theorems were not re-proved, and $\beta>0$ was not dropped.
+- The constant $1.78/n^2$ was not copied from the factor $40$. It is $c(1/19)/2$ with $c(1/19)>356/100$. The certificate uses an upper bound of $\exp(1/19)$ and of $\exp(1708/475)$, not a decimal evaluation of $c$.
+- The two-mode row does not measure the doubled cost in double precision. The printed comparison is $2e^{-V}\le 44\kappa^2$ through logarithms. The gas rows are ordinary double-precision values, and both seed costs are at most $1/45$. Neither family was used to choose $44$.

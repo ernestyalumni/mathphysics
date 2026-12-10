@@ -1,0 +1,69 @@
+ok: phi(E) <= (2013/1000) E at E=1/45
+ok: second majorant <= 408/100 E
+ok: third majorant <= 838/100 E
+ok: (2013/1000)/45 <= 1/9
+ok: (408/100)/45 <= 1/9
+ok: (838/100)/45 <= 3/16
+ok: (5/8)*(838/100)^2 <= 44
+ok: 44/2025 < 1/45
+ok: 1/22 <= 1/19
+phi^1(1/45) = 4529/101250 ~ 0.0447308642
+phi^2(1/45) = 46450968389/512578125000 ~ 0.0906222215
+phi^3(1/45) = 2443548109590789502904309/13136816711425781250000000 ~ 0.1860076275
+ok: phi^2(1/45) <= 1/9
+ok: phi^3(1/45) > 1/9
+ok: phi^3(1/45) <= 3/16
+(5/8) phi^3(1/45)^2 <= 44/2025 by 256-bit comparison: true
+ok: terminal square of the exact third image is <= 44/2025
+exp(1/19) upper 618614151391023860/586897482180015599 ~ 1.054041242592, y <= 541/10000: true
+ok: y(1/19) <= 541/10000
+exp(1708/475) upper 915433606112281991/25118593927360216 ~ 36.44446058
+y(1+y^2) exp(loss) upper 722792294011215893/365523649486716254 ~ 1.97741595
+ok: c(1/19) > 356/100
+log 2 lower 42299423848079/61025172848640 ~ 0.693147137051
+endpoint loss upper 59092265019988818/645826822463283715 ~ 0.09149862
+ok: log 2 exceeds the endpoint loss, so c(z) >= log(1/z) on (0, 1/19]
+model gas u=0.00125 kappa=1.997501e-2
+  [1, 2, 2, 2] -> [2, 4, 4, 4] p_src=1.997501e-2 p_dst=1.999997e-4 44 p_src^2=1.755605e-2
+ok: gas u=0.00125 step [1, 2, 2, 2]
+model gas frozen u=0.00125 kappa=1.997501e-2
+  [1, 2, 2, 2] -> [2, 4, 4, 2] p_src=1.997501e-2 p_dst=9.999984e-5 44 p_src^2=1.755605e-2
+ok: gas frozen u=0.00125 step [1, 2, 2, 2]
+  gas area (2,2) p=1.997501e-2 factor bound holds: true
+ok: gas area u=0.00125 (2,2)
+  gas area (2,4) p=3.995002e-2 factor bound holds: true
+ok: gas area u=0.00125 (2,4)
+  gas area (4,4) p=7.990004e-2 factor bound holds: true
+ok: gas area u=0.00125 (4,4)
+  gas area (4,8) p=1.598001e-1 factor bound holds: true
+ok: gas area u=0.00125 (4,8)
+  gas area (8,8) p=3.196002e-1 factor bound holds: true
+ok: gas area u=0.00125 (8,8)
+model gas u=0.0005 kappa=7.996001e-3
+  [1, 2, 2, 2] -> [2, 4, 4, 4] p_src=7.996001e-3 p_dst=3.199999e-5 44 p_src^2=2.813185e-3
+ok: gas u=0.0005 step [1, 2, 2, 2]
+model gas frozen u=0.0005 kappa=7.996001e-3
+  [1, 2, 2, 2] -> [2, 4, 4, 2] p_src=7.996001e-3 p_dst=1.600000e-5 44 p_src^2=2.813185e-3
+ok: gas frozen u=0.0005 step [1, 2, 2, 2]
+  gas area (2,2) p=7.996001e-3 factor bound holds: true
+ok: gas area u=0.0005 (2,2)
+  gas area (2,4) p=1.599200e-2 factor bound holds: true
+ok: gas area u=0.0005 (2,4)
+  gas area (4,4) p=3.198400e-2 factor bound holds: true
+ok: gas area u=0.0005 (4,4)
+  gas area (4,8) p=6.396801e-2 factor bound holds: true
+ok: gas area u=0.0005 (4,8)
+  gas area (8,8) p=1.279360e-1 factor bound holds: true
+ok: gas area u=0.0005 (8,8)
+model two-mode slopes 1 and 0 kappa=6.707002e-4
+ok: two-mode seed cost is positive and <= 1/45
+  two-mode doubled cube volume 128 : 2 exp(-volume) <= 44 kappa^2=1.979291e-5: true
+ok: two-mode log step doubled cube
+  two-mode frozen side volume 64 : 2 exp(-volume) <= 44 kappa^2=1.979291e-5: true
+ok: two-mode log step frozen side
+  two-mode area (2,4) p=2.250703e-7 holds: true
+ok: two-mode area (2,4)
+  two-mode area (4,4) p=2.842171e-14 holds: true
+ok: two-mode area (4,4)
+ok: at least two models meet kappa <= 1/45 and pass
+ALL CHECKS PASSED
