@@ -1,6 +1,6 @@
 # YM-R114. Off the ratio-two rectangles, the tube bound keeps an area term
 
-Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Question 2 is answered for monotonicity and for sub-multiplicativity; the comparison that would extend Lemma 2 of YM-R112 off the dyadic transverse grid is stated and not proved. Questions 3 and 4 are not started. Nothing here discharges the Wilson seed, and nothing here is a mass gap. The bound is conditional on a cost hypothesis at one box, in the sense stated in the Result.
+Grok 4.7 (unattended session), December 10, 2026. Packet: [tasks/YM-R114.md](../tasks/YM-R114.md). Status: an unreviewed draft. Question 1 is answered below. Question 2 is answered for monotonicity and for sub-multiplicativity; the comparison that would extend Lemma 2 of YM-R112 off the dyadic transverse grid is stated and not proved. Question 3 is begun: the three-enlargement gate of that lemma fails at threshold $1/45$, and the lemma is not restated. Question 4 is not started. Nothing here discharges the Wilson seed, and nothing here is a mass gap. The bound is conditional on a cost hypothesis at one box, in the sense stated in the Result.
 
 ## Result
 
@@ -49,6 +49,8 @@ In the periodic $SU(2)$ Wilson theory, at fixed transverse sides, Step 1 of Theo
 
 **Transverse sides.** Let $F$ be positive on positive integer 4-tuples, invariant under every permutation of the four sides, and, in each side, a finite sum of real exponentials with positive weights. In that class the cost $p_1$ is neither nondecreasing nor nonincreasing in a transverse side, and it is not sub-multiplicative in a transverse side in the sense $p_1(x_1,x_2,2\ell,x_4)\le p_1(x_1,x_2,\ell,x_4)^2$. The gas of YM-R112 is strictly increasing and linear, and it fails the square bound whenever the cost is positive and less than $2$. The surface-term model of YM-R112 decreases on the pair of boxes named in Section 7. No smaller factor than $\ell/L$ is uniform in the class, because the gas saturates it. Whether $p_1(n,2n,\ell,d)\le(\ell/L)\,p_1(n,2n,L,d)$ for $L=2^at\le\ell<2L$ is not decided.
 
+**November gate.** Lemma 2 of YM-R112 is not restated at threshold $1/45$. Its proof enlarges three sides by $\varphi(E)=2E+(29/50)E^2$ and then uses (S), which needs the cost to be at most $1/9$. At $E=1/80$ the third image is at most $1/9$ and $(29/50)$ of its square is at most $40E^2$. At $E=1/45$ the third image is greater than $1/9$, so (S) does not apply. The factor $44$ is not substituted for $40$. Section 8 records the fractions.
+
 ## Labels
 
 | Statement | Label |
@@ -60,6 +62,8 @@ In the periodic $SU(2)$ Wilson theory, at fixed transverse sides, Step 1 of Theo
 | The two positive models and the one negative model | **reproduced** on the boxes named in the output; the contraction was sampled on those boxes, not proved for every side |
 | The gas identity $p_1=x_2 x_3 x_4\,\pi(x_1)$, and the failure of monotonicity and of sub-multiplicativity | **conjectured** for the identity (a paper expansion); the numerical values on the named boxes are **reproduced** |
 | The comparison $p_1(\ell)\le(\ell/L)p_1(L)$ off the dyadic grid | not decided |
+| The three-enlargement gate of Lemma 2 fails at $1/45$ | **reproduced** by exact fractions in `november_gate.rs` |
+| Lemma 2 and Corollary 4 at threshold $1/45$ with factor $44$ | not proved |
 | The Wilson seed, a mass gap, confinement | not addressed (open) |
 
 ## 1. Spectral comparisons
@@ -259,7 +263,39 @@ p_1(n,2n,\ell,d)\le\frac{\ell}{L}\,p_1(n,2n,L,d).
 $$
 The gas saturates it. The surface examples that were computed lie below it, which does not prove it. If it were true, the dyadic bound of Lemma 2 at $L$ would extend to every integer $\ell$ in $[L,2L)$ up to the factor $\ell/L<2$, and a cost that Lemma 2 makes smaller than $1/38$ would remain at most $1/19$ on the whole interval. That extension is not claimed. The obstacle is that $p_1=2F-G$ is a difference of two traces in the transverse side: the upper bound $F(\ell)\le(\ell/L)F(L)$ has the right sign, while $G(\ell)\le(\ell/L)G(L)$ has the wrong sign for $-G$. The defect of $G$ is not estimated here.
 
-## 8. What this does not claim
+## 8. The November threshold does not pass the three-enlargement gate
+
+Lemma 2 of YM-R112 assumes $\kappa(t)\le\kappa_0\le 1/80$ and $\theta=40\kappa_0$. The induction step at lines 86–90 of that note enlarges the second, third, and fourth sides by
+$$
+\varphi(E)=2E+\frac{29}{50}E^2
+$$
+and then applies (S) to the doubling of the first side. (S) requires the cost after those three enlargements to be at most $1/9$. The numerical factors $2.01$, $4.05$, and $8.22$ in that proof, and the constant $40$, belong to the threshold $1/80$.
+
+The same map at the two thresholds was computed with exact fractions.
+
+At $E=1/80$,
+\begin{align*}
+\varphi(E)&=\frac{8029}{320000},\\
+\varphi(\varphi(E))&=\frac{258797480389}{5120000000000},\\
+\varphi^3(E)&=\frac{134446617898983150348148309}{1310720000000000000000000000}\le\frac19.
+\end{align*}
+A $256$-bit comparison gives $(29/50)\varphi^3(E)^2\le 1/160=40E^2$. This is why the factor $40$ closes at $1/80$. It is not a new proof of Lemma 2; it checks the gate that the written proof uses.
+
+At $E=1/45$,
+\begin{align*}
+\varphi(E)&=\frac{4529}{101250},\\
+\varphi(\varphi(E))&=\frac{46450968389}{512578125000}\le\frac19,\\
+\varphi^3(E)&=\frac{2443548109590789502904309}{13136816711425781250000000}>\frac19.
+\end{align*}
+The third image is about $0.186$, and $1/9$ is about $0.111$. The contraction (S) does not apply after three enlargements. Replacing $40$ by $44$ and $1/80$ by $1/45$ in the display of Lemma 2 is not justified by that proof.
+
+After two enlargements, (S) would still be available, and
+$$
+\frac{29}{50}\varphi(\varphi(1/45))^2=\frac{62573081464000440404309}{13136816711425781250000000}\le\frac{44}{2025}=44\cdot\frac1{45^2},
+$$
+with $44/2025<1/45$. That quadratic bound covers only two of the three enlargements. The estimate of the remaining enlargement, and Corollary 4 with these constants, are not written. The factor $44$ and the threshold $1/45$ are not the factor $40$ and the threshold $1/80$, and neither pair is the tube threshold $1/19$ of Sections 1 through 6.
+
+## 9. What this does not claim
 
 The argument uses no step that is special to $SU(2)$ and false for $U(1)$. It is an extension inside a spectral class that an abelian theory can inhabit. Any distinction between the two groups would have to appear in the input $\kappa\le 1/19$, which is not proved here. Compact $U(1)$ in four dimensions has no mass gap at weak coupling; this note does not produce one.
 
@@ -268,20 +304,24 @@ The bound of Sections 1 through 6 does not depend on the transverse sides, becau
 ## Evidence
 
 - `ledger/evidence/YM-R114/area_extend.rs`, output `ledger/evidence/YM-R114/area_extend.txt`.
-- `ledger/evidence/YM-R114/transverse.rs`, output `ledger/evidence/YM-R114/transverse.txt`. The transverse run ends with `ALL CHECKS PASSED`.
+- `ledger/evidence/YM-R114/transverse.rs`, output `ledger/evidence/YM-R114/transverse.txt`.
+- `ledger/evidence/YM-R114/november_gate.rs`, output `ledger/evidence/YM-R114/november_gate.txt`.
 - Build and run, from the repository root, with the standard library only:
 ```
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/area_extend.rs -o grok-desk/build/area_extend
 nice -n 19 grok-desk/build/area_extend
 rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/transverse.rs -o grok-desk/build/transverse
 nice -n 19 grok-desk/build/transverse
+rustc -O docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R114/november_gate.rs -o grok-desk/build/november_gate
+nice -n 19 grok-desk/build/november_gate
 ```
-- Both outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. No external page was opened.
+- All three outputs end with `ALL CHECKS PASSED`. The certificate block prints `alpha(1/19) > 601720/180500 = 3.333629, above 333/100: true`, the float values $\alpha(1/19)=3.341868$ and $c(1/19)=3.572449$, the two positive models, and the multiplicity model. No external page was opened.
 
 ## Not done, not checked
 
 - The comparison $p_1(n,2n,\ell,d)\le(\ell/L)p_1(n,2n,L,d)$ for a non-dyadic transverse side, and therefore the extension of Lemma 2 and Corollary 4 of YM-R112 off the dyadic grid.
-- Questions 3 and 4 of the packet: the November recurrence at threshold $1/45$ with factor $44$, and an upper bound of the same shape.
+- The third enlargement in Lemma 2 after (S) has been applied at the two-enlargement gate, and therefore Lemma 2 and Corollary 4 at threshold $1/45$ with factor $44$.
+- Question 4 of the packet: an upper bound of the same shape as the lower bound.
 - A Lean statement of the oriented bound. No Lean build was run.
 - The contraction (S) for the gas outside the sampled window, and (S) for the multiplicity sector $F_1$ outside sides $1$ through $12$. The oriented bound's proof invokes (S) for $F_0$ only through `square_cost_le` at the box of side $n$.
 - Sharpness of $5$ and of $29/25$. Both are majorants.
