@@ -17,3 +17,10 @@ another model family before the result is gathered.
 
 Machines: desktop RTX 3060 (replicas 0 and 1) and laptop RTX 3070 (replicas 2 and 3), three runs at
 a time on each; about 34 and 41 hours. Raw data, job scripts and checksums stay private.
+
+State, December 10, 2026. Both registered readings are made (notes/YM-N13-three-ratios.md). Stage 2:
+all 288 runs complete and none excluded; the three one-ratio conditions and the three-ratio condition
+are satisfied (U = 1.00284 +- 0.00500, interval [0.99303, 1.01264] against exp(-1/45) = 0.97802); all
+four registered predictions hold. An independent reduction by a Codex session, made blind (YM-N13r2),
+agrees in every quantity. The conditions are necessary and not sufficient: nothing is concluded about
+the seed. Reports: ledger/evidence/YM-N13/report-stage1.txt and report-stage2.txt. The packet is closed.
