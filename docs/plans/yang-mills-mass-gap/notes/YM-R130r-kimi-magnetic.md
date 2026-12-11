@@ -1,0 +1,5 @@
+# Independent review of the magnetic trace obstruction
+
+**Verdict.** Kimi K3.1 independently rederived (1)–(4) at `9000794d` from the SU(2) Wilson transfer, including the character normalization, magnetic conditional expectation and the positive trace contribution from disjoint plaquettes. The referee recomputed the lower bound at side eight and coupling 23/10 as a rational integer comparison, verified the all-coupling floor and derived the necessary volume scaling. Its trace is normalized using the constant test state. The Perron eigenvalue can grow too, so the review reaches no conclusion on the true purity at the crossover. The earlier R84b flat supremum is cited for context, without a second reproduction in this review.
+
+The external reviewer received pinned public mathematics with no repository tools or local context. Its complete response is archived in `ledger/evidence/YM-R130r/kimi-output.md`, SHA-256 `301e88c6a2493343ddda69a10c6ad97163e105626e197ed68e73f4fb97936b9c`. This records the referee’s own scope and arithmetic. Integration remains with the repository owner.
