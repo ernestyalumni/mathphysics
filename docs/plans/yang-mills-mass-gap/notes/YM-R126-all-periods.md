@@ -1,63 +1,36 @@
 # From one seed to arbitrary periodic boxes at fixed coupling
 
-**Conjectured under the program's paper-proof standard.** Assume the periodic isotropic SU(2) Wilson hypotheses and the one-scale seed of YM-R119, at a *fixed* bare coupling and integer lattice side \(t\). Write \(\kappa(t)\le\kappa_0\le1/80\), \(\theta=40\kappa_0\le1/2\), and let \(\omega\) be the limit on dyadic tori given by YM-R119, Theorem 3. Let \(x\) be any four integer periods, \(m=\min_i x_i\ge64t\). For bounded local \(f\), with coordinate extent at most \(m/4\) in each direction and read with the same embedding in each box,
+**Conditional paper argument, revised and awaiting independent review.** Assume the periodic isotropic SU(2) Wilson hypotheses and the one-scale seed of YM-R119 at a fixed bare coupling. Write \(\kappa(t)\le\kappa_0\le1/80\), \(\theta=40\kappa_0\le1/2\), and let \(\omega\) be the limit on dyadic tori from its Theorem 3. For four arbitrary integer periods \(x\) with \(m=\min_i x_i\ge64t\), and a bounded local observable \(f\) with coordinate extent at most \(m/4\), use the same local link embedding on all boxes. Then
 \[
-       |\langle f\rangle_x-\omega(f)|
-          \ \le\ 4\,000\,000\,\|f\|_\infty\,\theta^{m/(4t)}. \tag{1}
+       |\langle f\rangle_x-\omega(f)|\le 2000\|f\|_\infty\theta^{m/(4t)}.       \tag{1}
 \]
-The constant is deliberately loose. The bound is independent of the largest period, and includes odd periods. The assertion is about periodic states of a single lattice theory. It implies convergence for all rectangular periodic thermodynamic sequences with diverging minimum side, to the same state already constructed by YM-R119. That state's existing clustering and area-law conclusions then apply to this limit. The argument does not address other boundary conditions, a change of bare coupling, or uniqueness of continuum theories.
+The bound is independent of the largest period and includes odd periods. Hence all periodic rectangular sequences at this coupling with minimum length tending to infinity have the same limit on bounded local observables. The clustering and area-law properties of that state are those already proved conditionally in YM-R119. Other boundary conditions, varying bare couplings, and continuum-normalized fields require separate arguments.
 
-## Three scalar estimates
+## An invariant that survives arbitrary periods
 
-Let \(D_i\) double a side, \(g(X)=\log Z(X)\), \(p_i(X)=2g(X)-g(D_iX)\). For each fixed choice of the other sides, \(Z(k)=\sum_a\lambda_a^k\) is the ordinary trace of powers of **one** nonnegative operator, including all multiplicities. The following estimates also hold with any subset of the sides frozen, including at non-dyadic integers.
+Let \(D_i\) double a side, \(g(X)=\log Z(X)\), and \(p_i(X)=2g(X)-g(D_iX)\). Freeze any set of coordinates at their final target lengths, leaving at least one active coordinate. For active \(i\) define its starting rectangle at scale \(h\) by taking length \(h\) in direction \(i\), length \(2h\) in each other active direction, and the specified lengths in all frozen directions. Write \(K(h)\) for the maximum of these **one-short costs** \(p_i\) over active \(i\). All bounds below apply to the same frozen set unless explicitly changed.
 
-1. \(p_i\ge0\), \(p_i(D_iX)\le p_i(X)\). The first is the unnormalized Schatten norm comparison. The second follows from convexity of \(g(k)\): \(3g(2k)\le2g(k)+g(4k)\). For \(i\ne j\) the exact exchange identity gives \(p_i(D_jX)=2p_i(X)+p_j(X)-p_j(D_iX)\le2p_i(X)+p_j(X)\). Thus one doubling increases the maximum cost *over active coordinates* by at most a factor of three. No bound on a frozen direction is needed.
-2. If \(p_i(X)\le1/9\), then \(p_i(D_iX)\le p_i(X)^2\), using the sharper one-direction collision estimate \((29/50)p_i(X)^2\) of YM-R56. This step uses the cost before doubling the same direction.
-3. Suppose all \(d\) active coordinates have length \(h\), and \(E=\max_{\rm active}p_i(X)\). Freeze one of them, \(j\), at an arbitrary integer \(b\in[2h,4h]\), keeping the remaining active coordinates equal to \(h\). Their new maximum cost is at most \(13E\). Indeed for \(i\ne j\) both \(Z(X)\) and \(Z(D_iX)\) are ordinary traces in coordinate \(j\). The unnormalized power sum has \(g(v)/v\) nonincreasing in its period \(v\). At the new period,
+**Mixed active rectangles.** If \(27K(h)\le1/9\), the cost in an active short direction \(i\) of length \(h\), with \(k\) of the other active periods enlarged from \(2h\) to \(4h\), is at most \(3^k K(h)\), for \(0\le k\le3\). For the induction, remove the last enlargement \(D_j\) and call the preceding box \(Y\). Then
 \[
- p_i(X_{j=b}) \le {b\over h}
-  \left[p_i(X)+\tfrac12p_j(D_iX)+\tfrac14p_j(D_jD_iX)\right]
- \le 4(1+3/2+3/4)E=13E. \tag{2}
+                p_i(D_jY)=2p_i(Y)-2p_j(Y)+p_j(D_iY).
 \]
-The first comparison uses \(g_X(b)/b\le g_X(h)/h\) in the positive term and \(g_{D_iX}(b)/b\ge g_{D_iX}(4h)/(4h)\) in the subtracted term. Expanding the latter cost at \(h,2h,4h\) gives the bracket. The seed is needed later for absolute smallness; (2) does not claim the sharp pure factor \(b/h\) for the single cost.
-
-For fixed frozen periods \(F\), denote the active cube maximum by \(E_F(h)\). If \(27E_F(h)\le1/9\), then
+The last term is the own-direction cost after doubling the \(j\) side of a box with short \(j\)-length \(h\), \(i\)-length \(2h\), and the previous \(k-1\) enlarged active lengths. The induction bound applies there, independently of all frozen lengths. With \(A=3^{k-1}K(h)\), positivity and the R56 own-direction collision estimate give \(p_i(D_jY)\le2A+(29/50)A^2\le3A\). The base case is the definition of \(K(h)\). The exchange identity is exactly R56, \(\mathrm{cost\_swap}\); this is its mixed short-box induction with passive coordinates. Doubling the short side last, with every other active side already \(4h\), now gives
 \[
- E_F(2h)\le 9^{d-1}E_F(h)^2\le729E_F(h)^2. \tag{3}
-\]
-For a given \(i\), first double each of the other \(d-1\) active sides; step 1 puts its cost at most \(3^{d-1}E_F(h)\). Double \(i\) last and use step 2. This order can be chosen separately for each output cost, because the partition function depends only on the final shape.
-
-## The observable comparison
-
-Fix other periods, possibly off-grid, and a direction in which the support has extent \(s\le h\). For time period \(b\ge2h\), let \(K_f\) denote the insertion between the outer slices of the support, as in YM-R119, Lemma 1. Its matrix elements have norm bound \(\|K_f\|\le\lambda_0^s\|f\|_\infty\) from pointwise positivity. Its vacuum term \(\bar f=\langle\psi_0,K_f\psi_0\rangle/\lambda_0^s\) is the same for all periods being compared, as the other three sides are fixed. Set \(u_h=\sum_{j>0}(\lambda_j/\lambda_0)^h\). Then \(u_h\le e^{p(h)}-1\), since \(u_{2h}\le u_h\). For \(p(h)\le1/5\) the top eigenvalue is simple. In the periodic trace the excited numerator is bounded in absolute value by \(\|f\|_\infty u_{b-s}\), after dividing out \(\lambda_0^b\). The denominator \(1+u_b\) is at least one. Hence
-\[
- |\langle f\rangle_b-\bar f|
- \le \|f\|_\infty(u_{b-s}+u_b)\le 2\|f\|_\infty u_h.
-\]
-For any two periods \(b,b'\ge2h\), with all other sides the same,
-\[
- |\langle f\rangle_b-\langle f\rangle_{b'}|
- \le 4\|f\|_\infty(e^{p(h)}-1)\le8\|f\|_\infty p(h).
- \tag{4}
-\]
-The transfer formula always has a positive length of empty corridor. The vacuum vector may change when a different axis or different transverse sides are used at the next comparison. The triangle inequality only compares the two expectations of each individual step.
-
-## Growth of the boxes
-
-Choose \(s\) to be the largest dyadic multiple of \(t\) with \(2s\le m\). Then \(m/4<s\le m/2\) and \(s/t\ge32\). Start at the periodic cube \(C(2s)\) with all four directions active and baseline \(h=s\). At every stage the actual lengths of active directions are \(2h\); frozen lengths already have their desired final values; the remaining target lengths are at least \(2h\). The support satisfies the hypothesis of (4) at every step. By the second, sharpened bound of YM-R119, Lemma 2, on the active cube \(C(s)\),
-\[
- E_0=E_\varnothing(s)\le\theta^{s/t}/40\le 2^{-32}/40.
+                            K(2h)\le729\,K(h)^2.                    \tag{2}
 \]
 
-- If all active targets are at least \(4h\), move every active side from \(2h\) to \(4h\), one at a time. Then change the baseline to \(2h\). To compare any one of these moves via (4), its cost at period \(h\) and the actual transverse sides is at most \(3^{2(d-1)}E_F(h)\le729E_F(h)\), by at most two doublings in each of the other active directions, starting from their length \(h\). The frozen sides stay fixed. Equation (3) bounds the new active cube maximum.
-- Otherwise choose an active target \(b\in[2h,4h)\). Change its side from \(2h\) to \(b\) and freeze it. The same comparison applies; if \(b=2h\), the change of the observable is zero. While there are active sides left, (2) bounds their new cube maximum at the unchanged baseline \(h\). After the last freeze the box is \(x\).
+**Freezing one side.** Suppose active \(j\) is assigned its target \(b\in[2h,4h]\). For every remaining active \(i\), write \(X\) for its old starting rectangle. By the ordinary trace property in direction \(j\), \(\log Z(v)/v\) is nonincreasing in \(v\) on both transverse slices. This follows from the unnormalized Schatten norm comparison and holds for either sign of \(\log Z\). With \(X_b\) obtained by changing just \(j\), this gives
+\[
+          p_i(X_b)\le\frac b{2h}\left(p_i(X)+\tfrac12p_j(D_iX)\right).
+\]
+Indeed bound \(g(X_b)\) from above by \(b\,g(X)/(2h)\) and \(g(D_iX_b)\) from below by \(b\,g(D_jD_iX)/(4h)\), as in YM-R114b, Section 5. The box \(D_iX\) has every active period equal to \(2h\); its \(j\)-cost is an own doubling of the old \(j\)-starting rectangle, at most \((29/50)K(h)^2\) when \(K(h)\le1/9\). Thus the maximum after freezing is at most \(2K(h)+(29/50)K(h)^2\le3K(h)\). After the last freeze no further bound is required. The extra cost in the width inequality has been retained.
 
-For any finite target the process terminates. Within a stage with fixed frozen set, (3) reduces the maximum by at least a factor two per advance whenever \(729E_F(h)\le1/2\). At the start of the stage following \(j\) freezes its maximum is at most \(13^jE_0\), \(0\le j\le3\). This inductively justifies every smallness condition: \(729\cdot13^3\,2^{-32}/40<1/5\), and \(27\cdot13^3\,2^{-32}/40<1/9\).
+## Comparing the states
 
-A full advance has at most four single-side comparisons and the stage ends with one freeze comparison. Summing (4) over the advances with weights \(1,1/2,\ldots\), plus the last freeze, costs at most \(9\cdot8\cdot729\,13^jE_0\|f\|_\infty\) in stage \(j\). This bound stays finite when one side is arbitrarily long. The difference between \(\langle f\rangle_{C(2s)}\) and \(\omega(f)\) is at most \(24\|f\|_\infty\theta^{s/t}\) by YM-R119, Theorem 3. The total coefficient of \(\theta^{s/t}\) is at most \(24+(9\cdot8\cdot729/40)(1+13+13^2+13^3)<4\,000\,000\). Since \(s>m/4\), (1) follows. If \(\theta=0\), the initial and subsequent costs vanish exactly; the same conclusion follows without dividing by \(\theta\).
+For a fixed transverse slice the positive Wilson transfer matrix has nonnegative spectrum and a pointwise positive kernel. Suppose \(p_i\) at length \(h\) in that slice is at most \(u\le1/5\). YM-R119, Lemma 1 and its proof, give a simple top state and an excited trace sum at length \(h\) at most \(u/(1-u)\). If \(f\) spans \(s\le h\) steps in direction \(i\), its common insertion on this fixed slice has norm at most \(\|f\|_\infty\lambda_0^s\). For any integer \(\ell\ge s+h\), the spectral expansion bounds its expectation minus the same normalized top-state matrix element by \(2\|f\|_\infty u/(1-u)\). Consequently any two periods at least \(2h\) on this slice differ in expectation by at most \(8u\|f\|_\infty\). The slice is held fixed only during this single comparison. A subsequent comparison can use a different matrix.
 
-## Consequences and limits
+Choose \(h_0=2^jt\) with \(2h_0\le m<4h_0\). Then \(h_0\ge32t\) and \(m/4\le h_0\). Start at \(C(2h_0)\). From the R119 one-short seed recursion \(K_0=K(h_0)\le\theta^{h_0/t}/40\). At each baseline \(h\), every still active side has length \(2h\). Freeze in any order every active coordinate whose target is less than \(4h\), setting it to that target. If any active directions remain, double them one at a time from \(2h\) to \(4h\), set \(h\) to \(2h\), and repeat. All comparisons use the same embedding of \(f\), translated as necessary by periodic invariance. A freeze uses cost at most the current \(K(h)\). During an advance of all active sides the comparison of the next side uses the cost at length \(h\) on the same slice, with previous active transverse sides already doubled. The mixed-rectangle estimate bounds it by \(27K(h)\). An advance changes the next baseline maximum according to (2). Each finite target is reached after finitely many advances.
 
-YM-R120, item 5, admits one off-grid side of comparable size; its comparison with a vacuum on a fixed transverse slice remains valid. Here the other sides can be frozen at arbitrary periods, because their transfer cost is never requested after freezing. Repeated contraction concerns only the still active directions. This proves a statement about all periodic rectangular **states**, and leaves the sharp cost factor \(b/h\) in YM-R120 open. In particular it does not assert an aspect-independent purity bound in a deliberately short direction with unlimited transverse volume.
+For a stage beginning after \(j\) freezes and before the next freeze, the initial maximum is at most \(3^jK_0\). Between freezes each full advance reduces the bound by at least a factor two, since \(729\cdot3^3\,2^{-32}/40<1/2\). Also \(27\cdot3^3\,2^{-32}/40<1/9\). These inequalities justify (2), the freezing estimate and every use of the transfer comparison, including a stage with no advance. There are at most four such stages, \(0\le j\le3\); each ends with one freeze. Summing its at most four changes per full advance with geometric weights \(1,1/2,\ldots\), plus one freeze, costs at most \(9\cdot8\cdot27\,3^j K_0\|f\|_\infty\). Theorem 3 of R119 bounds the difference from the initial dyadic cube to \(\omega\) by \(24\|f\|_\infty\theta^{h_0/t}\). Now \(24+(9\cdot8\cdot27/40)(1+3+9+27)=1968<2000\), and \(h_0>m/4\). This proves (1), including arbitrarily long tori. For \(\theta=0\) all comparison errors vanish.
 
-The fixed-coupling seed itself, the identification of a physical seed on the original mesh–volume filter, and uniqueness among general Gibbs or continuum states remain open. Extending (1) to the continuum observable hierarchy would require its operator normalizations, the ordering of limits, and the physical support geometry. The estimate above concerns bounded lattice observables.
+**Revision history and limits.** The first version used an incorrect exchange identity to propagate the maximum of ordinary cube costs. That argument is withdrawn. The invariant in this version consists of one-short costs on the still active directions and uses the exact signed exchange. YM-R120, item 5, treats one comparable off-grid side. The proposed extension here controls the state along unrestricted periodic boxes under its fixed-coupling seed. It supplies neither a sharp pure width factor for costs nor a bound in a short direction with unbounded transverse periods. The physical seed and continuum uniqueness remain open.
