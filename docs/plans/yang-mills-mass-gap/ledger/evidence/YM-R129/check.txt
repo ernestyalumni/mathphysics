@@ -1,0 +1,8 @@
+graph: 64 sites, 192 bonds, degree 6; white two-step spectrum 30(1), 10(6), -2(15), -6(10)
+one-edge Taylor: quadratic 1/8 and quartic 1/192; quaternion-i holonomy square contraction zero
+bipartite certificate: beta <= 306/1000, cost <= 12182/1000000 < 1/80
+bipartite certificate: beta <= 327/1000, cost <= 21671/1000000 < 1/45
+lexicographic: largest certified grid beta 326/1000, cost <= 12341/1000000 < 1/80
+lexicographic: largest certified grid beta 348/1000, cost <= 21881/1000000 < 1/45
+even sites first: largest certified grid beta 307/1000, cost <= 12486/1000000 < 1/80
+even sites first: largest certified grid beta 328/1000, cost <= 22157/1000000 < 1/45
