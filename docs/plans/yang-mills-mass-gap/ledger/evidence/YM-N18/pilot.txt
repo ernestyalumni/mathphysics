@@ -1,0 +1,24 @@
+PILOT n=4 pair=0 series=D tau=0.509318 lag=4 constant=false censored=false
+PILOT n=4 pair=0 series=left-block tau=1.172976 lag=14 constant=false censored=false
+PILOT n=4 pair=0 series=right-block tau=1.638071 lag=26 constant=false censored=false
+PILOT n=4 pair=0 series=left-winding tau=2.984750 lag=18 constant=false censored=false
+PILOT n=4 pair=0 series=right-winding tau=3.215377 lag=16 constant=false censored=false
+PILOT n=4 pair=1 series=D tau=0.512932 lag=6 constant=false censored=false
+PILOT n=4 pair=1 series=left-block tau=1.154219 lag=14 constant=false censored=false
+PILOT n=4 pair=1 series=right-block tau=1.075536 lag=16 constant=false censored=false
+PILOT n=4 pair=1 series=left-winding tau=3.036263 lag=14 constant=false censored=false
+PILOT n=4 pair=1 series=right-winding tau=2.553599 lag=12 constant=false censored=false
+WARM 2048 DRAWS 1024 STRIDE 4
+DECISION ELIGIBLE BLOCK 32
+PILOT n=6 pair=0 series=D tau=0.500000 lag=2 constant=false censored=false
+PILOT n=6 pair=0 series=left-block tau=0.869309 lag=8 constant=false censored=false
+PILOT n=6 pair=0 series=right-block tau=0.774176 lag=8 constant=false censored=false
+PILOT n=6 pair=0 series=left-winding tau=0.754608 lag=6 constant=false censored=false
+PILOT n=6 pair=0 series=right-winding tau=1.082397 lag=22 constant=false censored=false
+PILOT n=6 pair=1 series=D tau=0.500000 lag=2 constant=false censored=false
+PILOT n=6 pair=1 series=left-block tau=0.801244 lag=6 constant=false censored=false
+PILOT n=6 pair=1 series=right-block tau=0.876306 lag=8 constant=false censored=false
+PILOT n=6 pair=1 series=left-winding tau=0.703775 lag=6 constant=false censored=false
+PILOT n=6 pair=1 series=right-winding tau=0.762806 lag=6 constant=false censored=false
+WARM 2048 DRAWS 1024 STRIDE 4
+DECISION ELIGIBLE BLOCK 16
