@@ -9,3 +9,6 @@ contexts:
   column:
     paths: ["prompts/column_rust.prompt", "src/column.rs", "tests/checks.rs"]
     defaults: {prompts_dir: prompts, generate_output_path: src/column.rs, test_output_path: tests/, default_language: rust}
+  z2_slab:
+    paths: ["prompts/z2_slab_rust.prompt", "src/z2_slab.rs", "tests/z2_slab.rs"]
+    defaults: {prompts_dir: prompts, generate_output_path: src/z2_slab.rs, test_output_path: tests/, default_language: rust}

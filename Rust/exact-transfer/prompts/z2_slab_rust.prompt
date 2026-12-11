@@ -1,0 +1,9 @@
+<version>1.0.0</version>
+<language>Rust</language>
+Output src/z2_slab.rs. Uses the exact module (multiply, trace, trace_of_product, IntMatrix) and the pinned num crates. Exact partition functions of the Z2 lattice gauge theory on a periodic slab n0 x n1 x n2, by the transfer matrix along the third side. The plaquette weight is A + B sigma with integers A > B > 0; an optional vortex reverses the sign of B on the 01-plaquette at (0,0) of every slice.
+
+Plane { n0, n1 } with sites(); slice_weight(s, a, b, vortex), the product of the 01-plaquette weights of a slice configuration s (a set bit is a link with sigma = -1); gamma(mu, a, b), the sum over the temporal links between two slices of the temporal-plaquette weights, which depends only on mu = s xor s' because the plaquette of the spatial link from x to y carries s_l s'_l tau_x tau_y.
+
+traces(plane, a, b, vortex, sides, threads) returns the unreduced traces Tr T^n with T(s, s') = W(s) Gamma(s xor s'), which equal the sums over all link configurations. Planes with at most 256 slice states use exact matrix powers and allow the sides 1, 2, 3, 4, 6, 8; larger planes allow the sides 2 and 4, by the exact sums Tr T^2 = sum_{s,s'} W(s) W(s') Gamma(s xor s')^2 and Tr T^4 = sum_{a,c} W(a) W(c) K(a,c)^2, K(a,c) = sum_b W(b) Gamma(a xor b) Gamma(b xor c), accumulated in u128 on the given number of threads with a checked u64 product. reduce(value, links) divides by 2^links after an exact divisibility check.
+
+Independent test in tests/z2_slab.rs: the traces equal the direct sum over all link configurations on small tori, with and without the vortex, for two couplings.

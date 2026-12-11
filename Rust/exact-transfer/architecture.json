@@ -28,5 +28,15 @@
     "priority": 3,
     "tags": ["rust", "manual-adoption", "yang-mills"],
     "interface": {"type": "module"}
+  },
+  {
+    "filename": "z2_slab_rust.prompt",
+    "filepath": "src/z2_slab.rs",
+    "description": "Exact Z2 lattice gauge partition functions on periodic slabs by the transfer matrix along the third side, with an optional vortex",
+    "reason": "Yang-Mills program packets YM-R116r and YM-R126r; shared by their replay and controls",
+    "dependencies": ["exact_rust.prompt"],
+    "priority": 4,
+    "tags": ["rust", "manual-adoption", "yang-mills"],
+    "interface": {"type": "module"}
   }
 ]
