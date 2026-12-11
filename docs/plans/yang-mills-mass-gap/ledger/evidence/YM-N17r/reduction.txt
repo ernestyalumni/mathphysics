@@ -1,0 +1,50 @@
+YM-N17 pilots, independent reduction (Claude); design: ledger/evidence/YM-N17/design.md at 9ec9e1c3
+metadata: L=16 Nt=2 beta=1.87331 thermal=2048 stride=4 readings=4096; seeds hot 17001601 cold 17001602
+contiguity: indices 1..4096 in order, all finite, |P| <= 1.000001, in both files
+
+integrated autocorrelation times in readings (paired lags, c = 8, search to lag 1024):
+  hot  P     tau   57.3221  last lag  172  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau   57.3221  last lag  172  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 42.2258)
+  hot  |P|   tau    6.8715  last lag   32  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau    6.8715  last lag   32  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 6.5421)
+  hot  P^2   tau    5.8381  last lag   28  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau    5.8381  last lag   28  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 5.5759)
+  hot  P^4   tau    4.0777  last lag   26  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau    4.0777  last lag   26  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 3.9995)
+  cold P     tau   31.6596  last lag  102  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau   31.6596  last lag  102  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 22.9016)
+  cold |P|   tau    5.5401  last lag   26  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau    5.5401  last lag   26  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 5.2893)
+  cold P^2   tau    5.3312  last lag   26  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau    5.3312  last lag   26  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 5.1807)
+  cold P^4   tau    4.3137  last lag   26  closed before a nonpositive pair
+            (reading with the estimate before the pair: tau    4.3137  last lag   26  closed before a nonpositive pair)
+            (cross-check, not registered: automatic window of Madras and Sokal, c = 8: tau 4.3582)
+
+tau* = 57.3221  ->  B = 1024   (16 tau* = 917.15; with the other reading of the stop: tau* = 57.3221, B = 1024)
+gate B <= 512: FAILS (no production)
+
+equilibration gate: hot against cold, contiguous 512-reading blocks per start, 8 blocks each:
+  P^2 hot  block means 0.024273 0.020928 0.020462 0.021856 0.024295 0.021871 0.019107 0.022517
+  P^2 hot  mean 0.021914 +- 0.000635
+  P^2 cold block means 0.017625 0.023584 0.022310 0.019131 0.021565 0.022704 0.023506 0.022633
+  P^2 cold mean 0.021632 +- 0.000759
+  P^2 hot - cold = +0.000282, combined block standard error 0.000989, ratio 0.28 (within 4)
+  P^4 hot  block means 0.000859 0.000739 0.000751 0.000744 0.000911 0.000772 0.000666 0.000854
+  P^4 hot  mean 0.000787 +- 0.000029
+  P^4 cold block means 0.000559 0.000892 0.000815 0.000620 0.000746 0.000797 0.000874 0.000865
+  P^4 cold mean 0.000771 +- 0.000043
+  P^4 hot - cold = +0.000016, combined block standard error 0.000052, ratio 0.31 (within 4)
+
+capacity: pilots took 23 s (hot) and 22 s (cold) for 18432 updates each; 1.248 ms per update (the longer, applied to L = 10 as well)
+  production at B = 1024: 12 chains x (32768 + 4 x 32768) updates = 1966080; predicted 2453 s (40.9 min)
+  latest start for completion by 23:45:00 UTC (deadline 00:00 UTC less 15 min): 23:04:06 UTC; pilots finished 16:06:06 UTC
+
+branch decision: NO PRODUCTION: B > 512
