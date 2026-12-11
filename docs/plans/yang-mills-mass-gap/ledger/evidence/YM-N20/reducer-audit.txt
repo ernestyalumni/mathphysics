@@ -1,0 +1,1 @@
+median, zero-sign, clipping, two-replica score, reverse sign, paired weights and constant-pilot fixtures pass
