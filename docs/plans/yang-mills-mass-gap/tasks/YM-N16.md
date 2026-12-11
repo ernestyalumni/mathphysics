@@ -17,4 +17,4 @@ The decision rule of the design, applied as registered.
 
 ## State
 
-December 11, 2026: design registered.
+December 11, 2026: design registered (ebff7e7); program committed (963fa16); 75 chains run from 06:17 to 06:56 UTC on the desktop CPU; read at 06:57 UTC by the registered reduction: PASS (crossings 0.8739 and 0.8660 inside the window). Independent reduction by Codex (YM-N16r) under way.
