@@ -1,0 +1,4 @@
+seed: four equal costs; exact sufficient upper-bound slack positive
+permutation checks: 24
+width 3: positive exact difference; pair witness 1209 bits, denominator 1379 bits; full ratio equals pair ratio to power 8
+width 4: positive exact difference; pair witness 1634 bits, denominator 1857 bits; full ratio equals pair ratio to power 8
