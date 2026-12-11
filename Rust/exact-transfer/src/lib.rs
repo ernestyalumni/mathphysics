@@ -7,3 +7,4 @@
 pub mod column;
 pub mod exact;
 pub mod ladder;
+pub mod z2_slab;
