@@ -1,0 +1,3 @@
+# Sharper fugacity registered before the primary controls run
+
+Retain the primary decision at beta/4. For the same tests also evaluate the determinant at the rational upper bound beta(48+beta^2)/(192+12beta^2) for the fundamental eigenvalue I2(beta)/I1(beta). Predict the two larger grid endpoints are at least the respective primary endpoints. The proposed refinement uses local strand admissibility, the factorial at each vertex, and the decreasing consecutive Bessel ratios as their integer order increases. Check the rational majorant against interval enclosures of the Bessel series at beta=1/4 and 1/2. Use the same 0.001 mesh, strict gates and adjacent first failure as the primary registration.
