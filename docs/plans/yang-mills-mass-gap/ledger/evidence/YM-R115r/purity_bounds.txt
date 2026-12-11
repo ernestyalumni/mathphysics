@@ -1,0 +1,41 @@
+(1) random spectra: 4848 cases with s_n <= 1; smallest kappa - log(1+s_n) = 1.609e-10; smallest 2 log(1+s_n) - kappa = 0.000e0; failures 0
+    thresholds: kappa_0 = 1/80 needs s_n <= 0.012578 (necessary) and is implied by s_n <= 0.006270 (sufficient); kappa_0 = 1/45: 0.022471 and 0.011173
+
+(2a) free photons (two polarizations, no zero mode) on (2n)^3 x n: kappa(n)
+     n =  1: kappa = 3.583519
+     n =  2: kappa = 5.585583
+     n =  3: kappa = 4.361530
+     n =  4: kappa = 3.265857
+     n =  6: kappa = 2.406437
+     n =  8: kappa = 2.174252
+     n = 12: kappa = 2.038958
+     n = 16: kappa = 1.995983
+     n = 24: kappa = 1.966367
+
+(2b) one free massive boson (one polarization, zero mode included), n = 16: kappa against m n
+     m n =  1.00: kappa = 1.651056
+     m n =  1.50: kappa = 1.209891
+     m n =  2.00: kappa = 0.891755
+     m n =  2.50: kappa = 0.652075
+     m n =  3.00: kappa = 0.471044
+     m n =  3.50: kappa = 0.335935
+     m n =  4.00: kappa = 0.236701
+     m n =  4.50: kappa = 0.164977
+     m n =  5.00: kappa = 0.113890
+     m n =  5.50: kappa = 0.077967
+     m n =  6.00: kappa = 0.052986
+     m n =  6.50: kappa = 0.035780
+     m n =  7.00: kappa = 0.024027
+     m n =  7.50: kappa = 0.016055
+     m n =  8.00: kappa = 0.010682
+     m n =  8.50: kappa = 0.007080
+     m n =  9.00: kappa = 0.004676
+     m n =  9.50: kappa = 0.003079
+     m n = 10.00: kappa = 0.002022
+     m n = 10.50: kappa = 0.001325
+     m n = 11.00: kappa = 0.000866
+     m n = 11.50: kappa = 0.000565
+     m n = 12.00: kappa = 0.000368
+     kappa = 1/45 at m n = 7.103; kappa = 1/80 at m n = 7.812
+
+ALL CHECKS PASSED
