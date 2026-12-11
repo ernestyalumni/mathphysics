@@ -1,0 +1,45 @@
+ok 511*64 = 32704
+ok 7*4 > 8, so S(7S-8) > 0 at S=4
+ok 14*4 > 8, so 16 S^2 > 2 S^2 + 8 S at S=4
+ok S(7S-8) >= 80 at S=4
+ok 32704/16385 > 19/10
+ok 2049/16384 < 32704/16385
+ok lock: pure volume returns Equal
+ok lock: pure face sum returns Greater at (4,8,3,8)
+ok 2^8 = 256
+ok 2^16 = 65536
+ok R=2 K=16 seed value 1040
+ok R=2 K=16 doubled value 66560
+ok 1040^2 = 1081600
+ok 2*66560 = 133120
+ok R=2 K=16: seed cost above log 2
+ok R=2 K=16 misses 80 Z^2 < 81 Z_d
+ok R=2 K=16 still decreases from side 2 to 3 on (2,2,2,2)
+ok R=2 K=15 seed value 946
+ok R=2 K=15 doubled value 66436
+ok 946^2 = 894916
+ok 2*66436 = 132872
+ok R=2 K=15: seed cost above log 2
+ok R=2 K=15 misses 80 Z^2 < 81 Z_d
+ok R=2 K=15 decreases from side 2 to 3 on (2,2,2,2)
+ok R=2 K=15 factor 3/2 on (2,2,2,2)
+ok R=2 K=15 factor 2 on (2,2,2,2), past one doubling
+ok R=2 K=15 factor on side 2 of (2,2,2,4)
+ok R=2 K=15 factor on (2,4,2,4) from 2 to 6
+ok 3^8 = 6561
+ok 3^16 = 43046721
+ok R=3 K=2 seed value 6575
+ok R=3 K=2 doubled value 43046737
+ok 6575 = 3^8 + 2 + 3*4
+ok 43046737 = 3^16 + 4*4
+ok R=3 K=2: 80 Z^2 < 81 Z_d
+ok R=3 K=2: seed cost below log 2
+ok R=3 K=2: volume term exceeds the four singles on the seed
+ok R=3 K=2 factor 3/2 on (2,2,2,2)
+ok R=3 K=2 factor 2 on (2,2,2,2)
+ok R=3 K=2 decreases on side 4 of (2,4,2,4)
+ok R=2 K=2 t=2: 80 Z^2 < 81 Z_d
+ok R=2 K=2 t=2: seed cost below log 2
+ok R=2 K=2 t=2 factor 5/4 on (4,4,4,4)
+ok R=2 K=2 t=2 factor 2 on (4,4,4,4)
+ALL CHECKS PASSED
