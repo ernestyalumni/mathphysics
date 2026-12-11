@@ -1,0 +1,11 @@
+YM-R116r: rerun of the six YM-R116 evidence programs (Claude, December 11, 2026)
+Each compiled with: rustc -C opt-level=2 -C overflow-checks=yes PROGRAM.rs; run once; stdout compared with cmp against the stored transcript.
+
+cost_sign          identical
+doubling_identity  identical
+ratio_side         identical
+z2_tables          identical (34.8 s)
+z2_side8           identical (3.9 s)
+z2_transfer        identical (24.9 s)
+
+Hashes of the sources and transcripts: source.sha256 in this folder.
