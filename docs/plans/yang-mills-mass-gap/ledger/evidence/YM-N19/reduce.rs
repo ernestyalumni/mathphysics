@@ -617,3 +617,33 @@ mod tests {
         assert_eq!(real.weighted(l, true)[0], -swap.weighted(l, true)[0]);
     }
 }
+
+#[cfg(test)]
+mod affinity_control {
+    #[test]
+    fn full_binary_swap_affinity_equals_an_optimal_exponential_witness() {
+        // The positive amplitude has entries sqrt(3/8) on the diagonal
+        // and sqrt(1/8) off it. The score H tests equality of the two bits.
+        let probability = |x, y| if x == y { 3.0_f64 / 8.0 } else { 1.0_f64 / 8.0 };
+        let event = |x, y| i32::from(x == y);
+        let lambda = 3.0_f64.ln();
+        let mut affinity = 0.0;
+        let mut witness = 0.0;
+        for x in 0..2 {
+            for y in 0..2 {
+                for a in 0..2 {
+                    for b in 0..2 {
+                        let p = probability(x, y) * probability(a, b);
+                        let swapped = probability(x, b) * probability(a, y);
+                        let d =
+                            (event(x, y) + event(a, b) - event(x, b) - event(a, y)) as f64 / 2.0;
+                        affinity += (p * swapped).sqrt();
+                        witness += p * (-lambda * d).exp();
+                    }
+                }
+            }
+        }
+        assert!((affinity - 7.0 / 8.0).abs() < 1e-14);
+        assert!((witness - affinity).abs() < 1e-14);
+    }
+}
