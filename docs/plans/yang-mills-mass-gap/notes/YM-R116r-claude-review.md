@@ -56,4 +56,4 @@ The witnesses of Section 4 (`cost_sign`, `ratio_side`), the gas, the product and
 ## Evidence
 
 - Rerun record: [ledger/evidence/YM-R116r/rerun.txt](../ledger/evidence/YM-R116r/rerun.txt); hashes of the note, the six programs and their transcripts: [ledger/evidence/YM-R116r/source.sha256](../ledger/evidence/YM-R116r/source.sha256).
-- Replay: from `Rust/exact-transfer`, `cargo run --offline --release --example ym_r116r_replay` (about two minutes on six threads); output [ledger/evidence/YM-R116r/replay.txt](../ledger/evidence/YM-R116r/replay.txt).
+- Replay: from `Rust/exact-transfer`, `cargo run --offline --release --example ym_r116r_replay` (about two minutes on six threads; the slab routines are in the shared module `Rust/exact-transfer/src/z2_slab.rs`); output [ledger/evidence/YM-R116r/replay.txt](../ledger/evidence/YM-R116r/replay.txt).
