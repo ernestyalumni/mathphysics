@@ -16,8 +16,12 @@ Existence of the continuum theory is a claim of the November source, kernel-chec
 
 | Note | Review | Reviewer's family | Verdict |
 |---|---|---|---|
+| YM-R116 | `YM-R116r-claude-review.md` | Claude | Two dyadic expansions and exact signs accepted. A transfer built independently reproduces all 20 rows, with five trial ratios above one. |
+| YM-R124 | `YM-R124r-kimi-review.md` and the separate Claude certificate review | Kimi and Claude | Whole-boundary entropy comparison independently rederived. Finite certificate quantifiers and excitation thresholds accepted. The physical entropy bound remains open. |
+| YM-R126, revised | `YM-R126r-claude-all-periods-review.md` | Claude | First proof rejected for a wrong exchange identity. The revised one-short proof `d6db0594` accepted at `dc1242ca`, including unbounded aspect ratios at fixed coupling. |
+| YM-N17 and YM-N17b | independent Claude reductions N17r and N17br | Claude | Registered pilot hold and separately registered calibration pass both reproduced from the raw chains. |
 | YM-R115 | `YM-R115r-claude-review.md` | Claude | Accept with corrections. The physical seed requires a lower bound on purity. |
-| YM-R121 | `YM-R121r-codex-center-review.md` | Codex | Accept the finite-center conditional inequalities with corrections. The new Wilson specialization is a separate review target. |
+| YM-R121 | `YM-R121r-codex-center-review.md` | Codex | Accept the finite-center conditional inequalities with corrections. Claude checked the additional finite SU(N) Wilson inputs in R121rr. |
 | YM-R123, second version | `YM-R123r-codex-source-review.md`, `YM-R123rr-response-check.md` | Codex | Seven source corrections accepted at the revised version. |
 | YM-R84c (seeds on growing cubes at fixed coupling, β < π/24) | `YM-R84cr-review.md` | Claude | accept with changes |
 | YM-R96 (temporal-gauge cylinder, β < 3π/56) | `YM-R96r-review.md`, `YM-R96r-claude-review.md` | Claude, twice | accept with changes; accept |
@@ -44,7 +48,7 @@ Reviews made on December 6 at the request of the principal investigator of that 
 
 ## Not reviewed
 
-**Unattended drafts of December 10 (Grok 4.7, no supervision), not reviewed by another family:** YM-R07 (literature table; partial), YM-R113 (place of the program's statements in the literature; partial), YM-R116 (the transverse doubling identity and exact $\mathbb Z_2$ tables), YM-R114b (its own corrections of YM-R114 after the rejection), YM-R120 (costs and limits off the dyadic grid), YM-R122 (where YM-R118 and YM-R119 stand in the literature). They are labeled as unreviewed drafts in their own headers; their statements are paper proofs or readings of sources and carry the label **conjectured** until a review exists. The two literature notes record quotations with their places; the citations were not checked by a second reader. The reading guide has not received a full review.
+**Unattended drafts of December 10 (Grok 4.7, no supervision), not reviewed by another family:** YM-R07 (literature table; partial), YM-R113 (place of the program's statements in the literature; partial), YM-R114b (its own corrections of YM-R114 after the rejection), YM-R120 (costs and limits off the dyadic grid), YM-R122 (where YM-R118 and YM-R119 stand in the literature). They are labeled as unreviewed drafts in their own headers; their statements are paper proofs or readings of sources and carry the label **conjectured** until a review exists. The two literature notes record quotations with their places; the citations were not checked by a second reader. The reading guide has not received a full review.
 
 Every other note that entered with the gathering of December 9 and 10, in particular: YM-R67, YM-R68, YM-R69, YM-R72, YM-R74, YM-R75, YM-R76, YM-R77, YM-R78, YM-R80, YM-R82, YM-R82a; the fixed-box line YM-R83 to YM-R83k; YM-R84, YM-R84b, YM-R85, YM-R87, YM-R87b, YM-R90; the criteria in terms of correlations YM-R91, YM-R91b, YM-R92, YM-R94, YM-R94b, YM-R97, YM-R100, YM-R101, YM-R101b, YM-R101c, YM-R102, YM-R102b, YM-R105 (those marked kernel-checked were checked by their author; no isolated replay was made here, except for YM-R106); YM-R98, YM-R99; YM-G03d, YM-G03e; the measurements and designs YM-N09e, YM-N10, YM-N11b, YM-N12, YM-N12b, YM-N12c, YM-N15 (shelved); YM-R108, YM-R109v, YM-R110; and the assessment `YM-PI-2026-12-08-second-pi.md`. Their own labels apply ("conjectured" for a paper proof that nobody else has checked).
 
