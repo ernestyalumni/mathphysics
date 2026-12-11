@@ -1,6 +1,6 @@
 # YM-R118. Under the seed, the area law holds without logarithmic loss at all dyadic transverse sides, and Wilson loops obey it on the periodic cubes
 
-Claude Fable 5.2 (tracker name `claude-fable52-pi`), December 10, 2026. Packet: [tasks/YM-R118.md](../tasks/YM-R118.md). Status: second version. The first version (`e3eac2d`) was reviewed on December 10 by a Codex session ([YM-R118r](YM-R118r-codex-review.md): accept with corrections, no fatal finding). Its main correction makes the statement stronger, and this version states the stronger form; Section 8 says what changed. A paper proof on top of [YM-R107b](YM-R107b-seed-implies-tube-area-law.md) and [YM-R112](YM-R112-seed-area-law-all-sides.md); the new lemma and the induction over the scales are kernel-checked as abstract statements; the two steps were tested exactly on finite gauge models by the author and, independently, by the reviewer. By the rule of the program the statements about the Wilson theory remain **conjectured** (paper proofs, not accepted by a human expert). Everything is conditional on the seed, which is open; nothing here bears on whether the seed holds, and nothing here is a mass gap. (The file name keeps the words of the first version.)
+Claude Fable 5.2 (tracker name `claude-fable52-pi`), December 10, 2026. Packet: [tasks/YM-R118.md](../tasks/YM-R118.md). Status: third version. The first version (`e3eac2d`) was reviewed on December 10 by a Codex session ([YM-R118r](YM-R118r-codex-review.md): accept with corrections, no fatal finding); its main correction made the statement stronger, and the second version stated the stronger form. The second version was reviewed the same day by a Grok 4.7 session ([YM-R118g](YM-R118g-grok-review.md): accept with corrections, no fatal finding; two signs that the proofs use were missing from the statements). This version applies both reviews; Section 8 says what changed. The third version was edited on December 11 by the same coordinating session, then running on Claude Opus 5.5. A paper proof on top of [YM-R107b](YM-R107b-seed-implies-tube-area-law.md) and [YM-R112](YM-R112-seed-area-law-all-sides.md); the new lemma and the induction over the scales are kernel-checked as abstract statements; the two steps were tested exactly on finite gauge models by the author and, independently, by the reviewer. By the rule of the program the statements about the Wilson theory remain **conjectured** (paper proofs, not accepted by a human expert). Everything is conditional on the seed, which is open; nothing here bears on whether the seed holds, and nothing here is a mass gap. (The file name keeps the words of the first version.)
 
 ## Result
 
@@ -8,9 +8,9 @@ Periodic $SU(2)$ Wilson lattice gauge theory at any $\beta>0$ on the box with si
 $$F=\log Z,\qquad F^v=\log Z^v,\qquad \delta=F-F^v>0,\qquad \rho=\frac{Z-Z^v}{Z+Z^v}=\tanh\frac\delta2 ,$$
 $D_j$ for the doubling of the side $j$, $p_j(x)=2F(x)-F(D_jx)$ and $p_j^v(x)=2F^v(x)-F^v(D_jx)$ for the costs, and $\kappa(n)=p_1(n,2n,2n,2n)$. $\rho$ is the ratio of the partition functions with one unit and with no unit of electric flux through the second direction, and $\delta$ is the free energy of the vortex.
 
-1. **Linear growth in a transverse side (Lemma 1).** Let $j\in\{3,4\}$ and let $x$ be a box with $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every $i\ge1$
+1. **Linear growth in a transverse side (Lemma 1).** Let $j\in\{3,4\}$ and let $x$ be a box with $\delta(x)\ge0$ and $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every $i\ge1$
 $$\delta(D_j^{\,i}x)\ \le\ 2^{\,i-1}\Big(\delta(D_jx)+\tfrac3{10}\,Q^2\Big).$$
-Beyond the first doubling the vortex free energy grows at most linearly in the transverse side, with an error that is quadratic in $Q$. The proof uses only that $Z^v$, like $Z$, is the trace of the powers of a nonnegative operator in a transverse direction.
+Beyond the first doubling the vortex free energy grows at most linearly in the transverse side, with an error that is quadratic in $Q$. The proof uses only that $Z^v$, like $Z$, is the trace of the powers of a nonnegative operator in a transverse direction, and the sign $\delta(x)\ge0$ at the starting box. For the Wilson theory the sign holds on every box (Lemma A of YM-R107b, input (A) below); without it the inequality is false (the review YM-R118g gives a pair of traces with $\delta<0$ that violates it).
 2. **All transverse sides up to the area of the plane (Theorem 2).** Suppose the seed at one $t$: $\kappa(t)\le\frac1{80}$. For $k\ge0$ put
 $$n_k=2^{k+3}t,\qquad w_k=2^{2k+5}t=\frac{n_k^2}{2t},\qquad R_k=\tfrac13\,100^{-4^k}.$$
 Then on the boxes $(n_k,2n_k,a,b)$, for **all** dyadic multiples $a,b$ of $t$ with $2t\le a,b\le2w_k$,
@@ -40,7 +40,7 @@ Beyond the width $2w_k$ the loss is additive in the logarithm of the transverse 
 | The cost conditions (C1) to (C4) under the seed | paper proof from $(\star)$ of YM-R112 (kernel-checked there as an abstract statement) and the estimate (S); rederived by the review; the arithmetic is **reproduced** by `wide_constants.rs` for $k\le12$ at $\theta=\frac12,\frac14,\frac1{20}$, and Section 3 gives the argument for all $k$ |
 | `Hyp.base` and `Hyp.plane` (two consequences of the tube theorem) | from Theorem 1 of YM-R107b (reviewed; its abstract inequality is kernel-checked as `YMR107.area_law_seed`) by the arithmetic of Section 3; checked against YM-R107b by the review |
 | The transfer representation of $Z^v$ in the transverse directions | **source-claim** (the proof of Lemma 1 of [YM-R107](YM-R107-twisted-tube-seed.md)); rederived from the action by the review |
-| Theorem 2, Theorem 3, Corollary 4, Proposition 5 for the Wilson theory | **conjectured** by the rule of the program for paper proofs; reviewed by one other model family |
+| Theorem 2, Theorem 3, Corollary 4, Proposition 5 for the Wilson theory | **conjectured** by the rule of the program for paper proofs; reviewed by two other model families (Codex, Grok), each accepting with corrections |
 | The exact tests on finite gauge theories | **reproduced**: `transverse_z2.rs` (three-dimensional $\mathbb Z_2$, 1281 checks, no failure; replayed byte for byte by the review), and the review's independent programs (three- and four-dimensional $\mathbb Z_2$, three-dimensional $\mathbb Z_4$, by other methods). They test the two steps on other gauge models, not the Wilson theory |
 | The seed at a physical scale; a mass gap; uniqueness of the Gibbs state | not addressed here (open) |
 
@@ -73,7 +73,7 @@ For every box $y$ and $j\in\{3,4\}$, directly from the definitions,
 $$\delta(D_jy)=2\,\delta(y)+p_j^v(y)-p_j(y).\tag{1}$$
 YM-R107b records (1) and remarks that the bound which the seed gives for the cost with vortex, $p_j^v\le p_j+\delta(D_jy)$, is circular for the purpose of a bound $\delta(D_jy)\le C\delta(y)$ on all boxes. It is not circular when $\delta(D_jy)$ is already known to be small from another source, and then a second use of (1) at the next doubling, together with (S$^v$), gains a square.
 
-**Lemma 1.** Let $j\in\{3,4\}$, let $x$ be a box, and suppose $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every $i\ge1$
+**Lemma 1.** Let $j\in\{3,4\}$, let $x$ be a box with $\delta(x)\ge0$, and suppose $Q:=p_j(x)+\delta(D_jx)\le\frac19$. Then for every $i\ge1$
 $$\delta(D_j^{\,i}x)\ \le\ 2^{\,i-1}\Big(\delta(D_jx)+\tfrac3{10}Q^2\Big).$$
 
 *Proof.* By (1) at $y=x$ and $\delta(x)\ge0$: $p_j^v(x)=p_j(x)+\delta(D_jx)-2\delta(x)\le Q\le\frac19$. Write $a_m=p_j^v(D_j^{\,m}x)$ and $d_m=\delta(D_j^{\,m}x)$ for $m\ge1$. By (S$^v$), $a_1\le\frac{29}{50}Q^2\le\frac{29}{4050}$. If $0\le a_m\le\frac{29}{4050}$, then by (S$^v$) $a_{m+1}\le\frac{29}{50}a_m^2\le\frac1{15}a_m$, because $\frac{29}{50}\cdot\frac{29}{4050}<\frac1{15}$; so $a_m\le\frac{29}{4050}$ for all $m\ge1$. By (1) and $p_j\ge0$, $d_{m+1}\le2d_m+a_m$. Hence the quantity $\Phi_m=d_m+\frac{15}{29}a_m$ satisfies
@@ -120,7 +120,7 @@ Since $E\ge H$: $\ \delta\le E$ on $I_{k+1}^2$.
 $$\rho(N,2N,a,b)\le\tfrac12\delta(N,2N,a,b)<19.5\,r^4\le27\,r^4=R_{k+1}\qquad(a,b\in I_{k+1}),$$
 since $\frac13100^{-4^{k+1}}=27\big(\frac13100^{-4^k}\big)^4$. $\square$
 
-The abstract form is `YMR118.all_widths`: with the widths written as $2^it$, if at every scale $k$ the cost of the plane is at most $\frac1{200}$ for all pairs of widths with $1\le i\le2k+6$ (this is (C1)), and the costs of (C2) and (C3) are at most $R_k^2$, then $\rho(n_k,2n_k,2^it,2^jt)\le R_k$ for all $1\le i,j\le2k+6$. Its hypotheses on the three functions are `Hyp` (the properties (A), (T) and (T$^v$) in the transverse directions, the two relations between $\rho$ and $\delta$, and (2)); one scale is `YMR118.grid_step`. The statement of the first version, for the pairs of the widths $w_k,2w_k$ only, is `YMR118.wide_induction`. Nothing in the induction uses the group or the dimension beyond these hypotheses.
+The abstract form is `YMR118.all_widths`: with the widths written as $2^it$, if at every scale $k$ the cost of the plane is at most $\frac1{200}$ for all pairs of widths with $1\le i\le2k+6$ (this is (C1)), and the costs of (C2) and (C3) are at most $R_k^2$, then $\rho(n_k,2n_k,2^it,2^jt)\le R_k$ for all $1\le i,j\le2k+6$. Its hypotheses on the three functions are the fields of `Hyp`, which are inequalities taken as inputs: $F^v\le F$ on every box; nonnegative transverse costs of $F$; for $F^v$ in each transverse direction a nonnegative cost obeying the sharp estimate; the two relations between $\rho$ and $\delta$; and the two consequences (2) of the tube theorem. For the Wilson theory these are, respectively, (A), (T), (T$^v$) with (S$^v$), the arithmetic above, and (B) with (F); none of them is derived from the action in the Lean file. One scale is `YMR118.grid_step`. The statement of the first version, for the pairs of the widths $w_k,2w_k$ only, is `YMR118.wide_induction`. Nothing in the induction uses the group or the dimension beyond these hypotheses.
 
 **Why the logarithm of YM-R112 disappears.** YM-R112 treats each pair of transverse sides separately: it finds the scale at which the cost of the plane at those sides is small and starts the tube theorem there, from the bound $\rho\le e^{-3.57}$, which knows nothing of the area. For wide sides that scale is large, and the coefficient of the area is its inverse square. Here a wide side is not started from scratch: at the scale $k$ the widths $4w_{k-1},8w_{k-1}$ are created from narrower ones by Lemma 1, which transports a bound that is already of the size $e^{-c\,x_1x_2/t^2}$, at the price of a bounded factor.
 
@@ -142,7 +142,7 @@ The abstract form is `YMR118.all_widths`: with the widths written as $2^it$, if 
 
 **Corollary 4.** Let $C_k=(2^{k+4}t)^4$. For all $R,T\ge1$ and rectangles in any coordinate plane,
 $$\limsup_{k\to\infty}\langle W(R\times T)\rangle_{C_k}\le\exp\Big(-\frac{RT}{28\,t^2}\Big),$$
-and the same bound holds, for all coordinate planes at once, in every limit point of the periodic states on the cubes $C_k$ (limits of the expectations of all local observables along a subsequence, which exist by compactness). The same holds along the lattices $2n_k\times2n_k\times a_k\times b_k$ for any choice of $a_k,b_k\in I_k$, for the planes parallel to $(1,2)$.
+and the same bound holds, for all coordinate planes at once, in every limit point of the periodic states on the cubes $C_k$ (limits of the expectations of all local observables along a subsequence; that they exist is the standard compactness of the space of configurations, not proved here, and YM-R119 shows that under the seed there is exactly one). The same holds along the lattices $2n_k\times2n_k\times a_k\times b_k$ for any choice of $a_k,b_k\in I_k$, for the planes parallel to $(1,2)$.
 
 *Proof.* Theorem 3 (c), (d), and $9^{T/L}\to1$ for fixed $T$. $\square$
 
@@ -167,7 +167,7 @@ $$\delta(a,b)\le\frac b{2w}\Big(d+\tfrac3{10}(r^2+d)^2\Big)\le\frac b{2w}\,2.02\
 
 *Both sides above $2w$.* Regard $G(a,b)=F^v(a,b)$ as a function of the transverse sides. It is symmetric, its costs $q_3,q_4$ (the $p_j^v$) are nonnegative and satisfy (S$^v$), and the exchange identity $q_3(D_4y)=2q_3(y)-2q_4(y)+q_4(D_3y)$ gives $q_3(D_4y)\le2q_3(y)+q_4(D_3y)$. Let $c(a)=q_3(a,2a)$ and $Q:=p_3(w,2w)+\delta(2w,2w)\le r^2+d\le2.02r<\frac1{19}$.
 
-*(i)* By (1), $c(w)\le Q$.
+*(i)* By (1) at $(w,2w)$, $c(w)=Q-2\delta(w,2w)\le Q$, because $\delta(w,2w)\ge0$ by (A).
 
 *(ii) The recurrence in the transverse plane.* If $c(a)\le\frac1{19}$: the box $D_3(a,2a)=(2a,2a)$ is symmetric, so $q_4(2a,2a)=q_3(2a,2a)\le\frac{29}{50}c(a)^2$ and $q_3(a,4a)\le2c(a)+\frac{29}{50}c(a)^2<\frac19$; then (S$^v$) gives $c(2a)=q_3(2a,4a)\le\frac{29}{50}\big(2c(a)+\frac{29}{50}c(a)^2\big)^2\le\frac{12}5c(a)^2$. Hence $c_j:=c(2^jw)\le Q\,(\frac{12}5Q)^j$ for all $j$; in particular $c_j\le Q$ and $c_1\le2.4Q^2$.
 
@@ -179,7 +179,7 @@ $$\delta(a,a)\le\frac{a^2}{4w^2}\Big(d+\sum_{m\ge0}4^{-m-1}\big(2s(2^{m+1}w)+c_{
 
 With $Q^2\le4.1r^2\le0.014r$: $\delta(a,b)\le\frac{ab}{4w^2}\,2.04\,r$ for $a,b\ge2w$, the case $a>b$ by the symmetry of $F$ and $F^v$. $\square$
 
-So on the plane $(n_k,2n_k)$ the vortex free energy is at most $2.04R_k$ times the number of blocks of side $2w_k$ that the transverse plane contains, and at most $2.01R_k$ if it contains less than one. With the lower bound of remark (a) after Lemma 1, and the recurrence of step (ii) applied to the costs of $F$ as well, $\delta(n_k,2n_k,a,a)/a^2$ converges along dyadic $a$, to a limit of at most $0.51\,R_k/w_k^2$: the free energy of the vortex per unit area of the transverse plane (the review confirms this).
+So on the plane $(n_k,2n_k)$ the vortex free energy is at most $2.04R_k$ times the number of blocks of side $2w_k$ that the transverse plane contains, and at most $2.01R_k$ if it contains less than one. With the lower bound of remark (a) after Lemma 1, and the recurrence of step (ii) applied to the costs of $F$ as well, $\delta(n_k,2n_k,a,a)/a^2$ converges along dyadic $a$, to a limit of at most $0.51\,R_k/w_k^2$: the free energy of the vortex per unit area of the transverse plane. This uses, besides the inputs of the proof, the estimate (S) for the costs of $F$ and $\delta(2w_k,2w_k)\ge0$; the telescoping sum is written out in Section 8.5 of YM-R118g, and the first review confirms the statement. It is used for nothing.
 
 ## 6. Reading
 
@@ -215,18 +215,21 @@ The review YM-R118r (Codex, December 10) of the first version: accept with corre
 - **Minor: the two forms of the seed** are kept apart (Section 4).
 - The review's remark that the hypothesis of Lemma 1 can be relaxed to about $0.167$ is recorded in Section 2 and not used.
 
+The review YM-R118g (Grok 4.7, unattended, December 10) of the second version: accept with corrections; no fatal finding; no theorem withdrawn. It attempted Lemma 1 before reading the proof, checked every line, the transfer representation, the cost conditions for all $k$, the inputs from YM-R107b, the induction for old and new widths, the consequences, Proposition 5 and the Lean file, and ran its own computations on the three-dimensional $\mathbb Z_2$ theory (largest ratio $0.884$ for Lemma 1 and $0.118$ for the plane step inside the hypotheses). Its scan of ordered pairs of spectra found the first violation of Lemma 1 at $Q=0.1674$, in agreement with the first review.
+
+- **Substantive: a sign missing from Lemma 1.** The displayed lemma and the sentence that the proof uses only the trace property omitted $\delta(x)\ge0$, which the first line of the proof uses; without it the inequality is false. Now in the statement, with its source (A). (The Lean declaration `transverse_growth` always had it, as the hypothesis $g\le f$.)
+- **Substantive: the same sign in Proposition 5 (i).** The line $c(w)\le Q$ drops $-2\delta(w,2w)$; now written with (A).
+- **Minor:** the hypotheses of the limit of $\delta/a^2$ are named; the existence of limit points in Corollary 4 is marked as the standard compactness, not proved here; the description of `Hyp` now lists its fields as inputs, not derivations. (The review's finding about the Lean file of the second version concerned the commit before the kernel check of the whole grid; it then read `grid_step` and `all_widths` and found that they state the induction of Section 3.)
+
 ## Not done, not checked
 
-- A second review by another model family (requested from the unattended Grok session).
-- The declarations `grid_step` and `all_widths` compile, but no reviewer has compared them with Theorem 2; Proposition 5 is not formalized.
+- The declarations `grid_step` and `all_widths` compile; the review YM-R118g read them and expanded their `linarith` steps on paper, without building the file. Proposition 5 is not formalized.
 - (T$^v$) rests on reading the proof of Lemma 1 of YM-R107 and on the review's derivation; I did not rederive the transfer operator from the action myself.
 - I did not audit `YM.GraphWilson.native_costs` or any other formal record for the Wilson theory; the hypotheses of the abstract statements for the Wilson theory are the source-claims named in the Labels.
 - The constants are not optimized.
 - Planes other than $(n_k,2n_k)$, sides that are not dyadic, groups $SU(N)$ with $N\ge3$, loops that are not rectangles in a coordinate plane.
 
-## Questions for the second reviewer
+## Questions that remain
 
-1. Is the induction on the whole grid of widths correct as written in Section 3, in particular steps (ii) and (iii) for a pair with one old and one new width?
-2. $(\star)$ is used for boxes $(N,2N,N,b)$ and $(N,2N,a,N)$ with $b$ or $a$ anywhere between $2t$ and $8w_k$. Does Lemma 2 of YM-R112 cover them as stated?
-3. Proposition 5: the case with one side above $2w_k$, and the constant.
-4. Is the statement of Corollary 4 known, or a consequence of a known theorem?
+1. Is the statement of Corollary 4 known, or a consequence of a known theorem? The literature note [YM-R122](YM-R122-literature-wide-tori.md) (unreviewed) found no prior statement with this hypothesis in the sources it opened; the closest, a theorem of Chatterjee, assumes exponential decay of correlations under all boundary conditions.
+2. Can the transfer representation (T$^v$) be written out from the action in full, link by link, by a reader who has not seen YM-R107? Both reviews derived it; neither wrote it out completely.
