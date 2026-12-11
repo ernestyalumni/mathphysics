@@ -1,0 +1,3 @@
+# Pre-computation design
+
+Fix a=1/128, t=1, and the positive matrices in the packet. Use the shared exact-transfer integer matrix operations and exact rational cross multiplication. Predict: (1) the four short-axis costs are equal with 0 < 12[H(1,2)^2/H(2,2) - 1] < 1/80; (2) on X=(2,4,2,2) increasing the third side to 3 and 4 exceeds respectively 3/2 and 2 times the initial first-axis cost; (3) both signs agree between the two-dimensional reduction and a direct six-factor four-dimensional calculation; (4) all 24 permutations keep Z fixed. Any mismatch rejects the control. Print bit lengths of integer witnesses; avoid log subtraction. A positive result concerns this explicit model only.
