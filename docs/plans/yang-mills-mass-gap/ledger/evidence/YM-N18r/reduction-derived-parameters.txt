@@ -1,0 +1,57 @@
+YM-N18r independent reduction (Claude); design.md and README.md at c2b46188
+training n=4 flag=1: m = 8.80849855540873250e-1  u = -1.51999867452632619e-5  (512 products, 65536 center observations)
+training n=4 flag=0: m = 5.29291946674220526e-1  u = 8.14392075474548532e-5  (512 products, 65536 center observations)
+training n=6 flag=1: m = 8.79405394417753339e-1  u = 2.81381951723409325e-6  (512 products, 221184 center observations)
+training n=6 flag=0: m = 5.29333684981759700e-1  u = 1.11554694234336376e-5  (512 products, 221184 center observations)
+pilot n=4 pair 0 D: tau = 0.509318
+pilot n=4 pilot-n4-b1-c00.zst block mean: tau = 1.172976
+pilot n=4 pilot-n4-b1-c00.zst |P|: tau = 2.984750
+pilot n=4 pilot-n4-b1-c01.zst block mean: tau = 1.638071
+pilot n=4 pilot-n4-b1-c01.zst |P|: tau = 3.215377
+pilot n=4 pair 1 D: tau = 0.512932
+pilot n=4 pilot-n4-b1-c02.zst block mean: tau = 1.154219
+pilot n=4 pilot-n4-b1-c02.zst |P|: tau = 3.036263
+pilot n=4 pilot-n4-b1-c03.zst block mean: tau = 1.075536
+pilot n=4 pilot-n4-b1-c03.zst |P|: tau = 2.553599
+pilot n=4: 10 estimates, largest tau = 3.215377, B = 32, M = 1024, warm-up = 2048
+pilot n=6 pair 0 D: tau = 0.500000
+pilot n=6 pilot-n6-b1-c00.zst block mean: tau = 0.869309
+pilot n=6 pilot-n6-b1-c00.zst |P|: tau = 0.754608
+pilot n=6 pilot-n6-b1-c01.zst block mean: tau = 0.774176
+pilot n=6 pilot-n6-b1-c01.zst |P|: tau = 1.082397
+pilot n=6 pair 1 D: tau = 0.500000
+pilot n=6 pilot-n6-b1-c02.zst block mean: tau = 0.801244
+pilot n=6 pilot-n6-b1-c02.zst |P|: tau = 0.703775
+pilot n=6 pilot-n6-b1-c03.zst block mean: tau = 0.876306
+pilot n=6 pilot-n6-b1-c03.zst |P|: tau = 0.762806
+pilot n=6: 10 estimates, largest tau = 1.082397, B = 16, M = 1024, warm-up = 2048
+
+thresholds for v: primary sqrt(B(1/45,0)/2) = 0.0525580250; product reference d/2 at 1/45: 0.0745355992; swap B(d,0) at 1/80: 0.0394666596; product reference d/2 at 1/80: 0.0559016994
+
+== size n = 4
+Haar control: v0 = -0.005981  SE0 = 0.008056 (pairs 0.008056, B=8 0.007439, 16 0.007323)  crossed prevalence 0.4622: passes
+production: 32 chains, 1024 draws each, block B = 32
+primary: v = +0.106613  SE = 0.003538 (pairs 0.003538, B 0.002782, 2B 0.002839)  interval [+0.094229, +0.118997]  half-width 0.012384
+prevalences: matched 0.6281, crossed 0.5215 (gate [0.30, 0.70]: passes)
+product null: v_null = +0.000641  SE_null = 0.003059 (quadruples 0.002684, B 0.002941, 2B 0.003059): passes
+hot-cold D: hot 0.100494 cold 0.112732 difference -0.012238 limit 0.030000: passes
+hot-cold block feature: hot 0.880598 cold 0.880686 difference -0.000088 limit 0.002000: passes
+hot-cold |P|: hot 0.144386 cold 0.145808 difference -0.001422 limit 0.015000: passes
+gates: Haar true, null true, prevalence true, hot-cold true, half-width true
+classification n=4: the event statistically EXCEEDS the largest swap-based allowance on this box (primary threshold 0.052558)
+secondary: product reference d/2 at 1/45 (0.074536): exceeds; swap B(d,0) at 1/80 (0.039467): exceeds; product reference d/2 at 1/80 (0.055902): exceeds
+one-sided lower estimate of the discarded relative entropy: 2 max(0, v_low)^2 = 1.775839e-2
+
+== size n = 6
+Haar control: v0 = -0.007406  SE0 = 0.007187 (pairs 0.007187, B=8 0.006186, 16 0.006317)  crossed prevalence 0.4898: passes
+production: 32 chains, 1024 draws each, block B = 16
+primary: v = +0.030497  SE = 0.002443 (pairs 0.002022, B 0.002406, 2B 0.002443)  interval [+0.021947, +0.039047]  half-width 0.008550
+prevalences: matched 0.5178, crossed 0.4873 (gate [0.30, 0.70]: passes)
+product null: v_null = +0.000224  SE_null = 0.002793 (quadruples 0.002793, B 0.002362, 2B 0.002307): passes
+hot-cold D: hot 0.029521 cold 0.031474 difference -0.001953 limit 0.030000: passes
+hot-cold block feature: hot 0.879470 cold 0.879474 difference -0.000004 limit 0.002000: passes
+hot-cold |P|: hot 0.020023 cold 0.020091 difference -0.000068 limit 0.015000: passes
+gates: Haar true, null true, prevalence true, hot-cold true, half-width true
+classification n=6: the registered positive-direction event did NOT REACH the budget (primary threshold 0.052558)
+secondary: product reference d/2 at 1/45 (0.074536): below; swap B(d,0) at 1/80 (0.039467): below; product reference d/2 at 1/80 (0.055902): below
+one-sided lower estimate of the discarded relative entropy: 2 max(0, v_low)^2 = 9.633526e-4
