@@ -1,4 +1,4 @@
-//! YM-N18. Stream the observations fixed in the registered boundary-information design.
+//! Stream the boundary observations shared by YM-N18 and YM-N19.
 //! 'audit' uses CPU link coordinates. 'run' additionally requires the cuda feature.
 use lattice_gauge::glueball::ape_step;
 use lattice_gauge::philox::Stream;
@@ -155,7 +155,13 @@ fn run(args: &[String]) {
         "full" => false,
         _ => panic!("unknown boundary mode"),
     };
-    assert!([4, 6].contains(&n) && (beta == 0.0 || beta == 2.3) && draws > 0 && stride > 0);
+    let registered = match n {
+        4 => beta == 0.0 || beta == 2.3,
+        6 => beta == 0.0 || beta == 2.3 || beta == 2.3898,
+        8 => beta == 0.0 || beta == 2.4734,
+        _ => false,
+    };
+    assert!(registered && draws > 0 && stride > 0);
     let sides = [2 * n, 2 * n, 2 * n, n];
     let mut host = match args[3].as_str() {
         "hot" => Lattice::hot(&sides, beta, seed, 0).unwrap(),
@@ -204,6 +210,7 @@ fn main() {
     let args: Vec<_> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
         Some("audit") => { audit(4); audit(6); }
+        Some("audit-n19") => { audit(4); audit(6); audit(8); }
         #[cfg(feature="cuda")]
         Some("run") => run(&args[2..]),
         _ => panic!("use audit, or with --features cuda: run n beta seed hot|cold warm draws stride single|full"),
