@@ -1,0 +1,36 @@
+PILOT n=4 pair=0 series=W tau=0.542063 lag=4 constant=false censored=false
+PILOT n=4 pair=0 series=left-block tau=1.103147 lag=12 constant=false censored=false
+PILOT n=4 pair=0 series=right-block tau=1.295551 lag=16 constant=false censored=false
+PILOT n=4 pair=0 series=left-winding tau=3.541375 lag=36 constant=false censored=false
+PILOT n=4 pair=0 series=right-winding tau=2.896524 lag=14 constant=false censored=false
+PILOT n=4 pair=1 series=W tau=0.561838 lag=10 constant=false censored=false
+PILOT n=4 pair=1 series=left-block tau=1.251961 lag=16 constant=false censored=false
+PILOT n=4 pair=1 series=right-block tau=1.001215 lag=8 constant=false censored=false
+PILOT n=4 pair=1 series=left-winding tau=2.800862 lag=16 constant=false censored=false
+PILOT n=4 pair=1 series=right-winding tau=2.602593 lag=16 constant=false censored=false
+WARM 4096 DRAWS 4096 STRIDE 4
+ELIGIBLE block=32
+PILOT n=6 pair=0 series=W tau=0.613667 lag=10 constant=false censored=false
+PILOT n=6 pair=0 series=left-block tau=1.678097 lag=26 constant=false censored=false
+PILOT n=6 pair=0 series=right-block tau=1.057707 lag=12 constant=false censored=false
+PILOT n=6 pair=0 series=left-winding tau=4.388864 lag=24 constant=false censored=false
+PILOT n=6 pair=0 series=right-winding tau=7.189679 lag=94 constant=false censored=false
+PILOT n=6 pair=1 series=W tau=0.500000 lag=2 constant=false censored=false
+PILOT n=6 pair=1 series=left-block tau=1.307556 lag=22 constant=false censored=false
+PILOT n=6 pair=1 series=right-block tau=0.806555 lag=8 constant=false censored=false
+PILOT n=6 pair=1 series=left-winding tau=4.694486 lag=24 constant=false censored=false
+PILOT n=6 pair=1 series=right-winding tau=3.464083 lag=14 constant=false censored=false
+WARM 4096 DRAWS 2048 STRIDE 4
+ELIGIBLE block=64
+PILOT n=8 pair=0 series=W tau=0.500000 lag=2 constant=false censored=false
+PILOT n=8 pair=0 series=left-block tau=0.836925 lag=10 constant=false censored=false
+PILOT n=8 pair=0 series=right-block tau=0.753500 lag=8 constant=false censored=false
+PILOT n=8 pair=0 series=left-winding tau=11.303799 lag=88 constant=false censored=false
+PILOT n=8 pair=0 series=right-winding tau=7.188493 lag=28 constant=false censored=false
+PILOT n=8 pair=1 series=W tau=0.500000 lag=2 constant=false censored=false
+PILOT n=8 pair=1 series=left-block tau=0.953538 lag=14 constant=false censored=false
+PILOT n=8 pair=1 series=right-block tau=0.723272 lag=6 constant=false censored=false
+PILOT n=8 pair=1 series=left-winding tau=4.433862 lag=16 constant=false censored=false
+PILOT n=8 pair=1 series=right-winding tau=7.652515 lag=32 constant=false censored=false
+WARM 4096 DRAWS 2048 STRIDE 4
+ELIGIBLE block=128
