@@ -5,6 +5,8 @@ Original request, verbatim: [request.txt](request.txt). Amendment of 2026-11-15:
 
 **If you are resuming this work, read [HANDOFF.md](HANDOFF.md) first.** It says what is done, what is running, and what to do next.
 
+**If you are coming to the program as a reader, start with [READING-GUIDE.md](READING-GUIDE.md):** one track on where the program stands, one on the foundations (lattice gauge fields as connections, Peter–Weyl and positivity, transfer operators and purity, center flux), with page numbers in the handbook.
+
 ## The situation in six sentences
 
 1. On 28 October 2026 OpenAI submitted a Lean 4 proof (about one million lines, 9,477 files) that a four-dimensional quantum Yang–Mills theory exists as a scaling limit of Wilson lattice gauge theory, for every compact matrix group with simple nonabelian Lie algebra.
