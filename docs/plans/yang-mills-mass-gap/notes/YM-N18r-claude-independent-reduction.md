@@ -1,6 +1,6 @@
 # YM-N18r. Independent reduction of YM-N18: neutral boundary information at $\beta=2.3$
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N18r.md](../tasks/YM-N18r.md). Base: the sealed manifest commit `c2b46188` (registration `815a563f`, score freeze `7b2fb292`, pilot and block freeze `f087f54d`, sampler `78387021`). Only `design.md`, the raw format (`README.md`) and the raw checksums were read before the reducer was written and run. The frozen score parameters and pilot choices were read after the reducer had derived its own. The producer's reducer, production numbers and disposition were not read before this note and its output were committed. Status: blind; the comparison with the author's reduction follows in a separate commit.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N18r.md](../tasks/YM-N18r.md). Base: the sealed manifest commit `c2b46188` (registration `815a563f`, score freeze `7b2fb292`, pilot and block freeze `f087f54d`, sampler `78387021`). Only `design.md`, the raw format (`README.md`) and the raw checksums were read before the reducer was written and run. The frozen score parameters and pilot choices were read after the reducer had derived its own. The producer's reducer, production numbers and disposition were not read before this note and its output were committed (the blind version is commit `12be54b8`). Status: the comparison with the author's reduction, added afterwards in the last section, finds agreement in every number and in both classifications.
 
 ## Result
 
@@ -30,7 +30,7 @@ Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant
 
 | Statement | Label |
 |---|---|
-| Items 1 to 5 | **reproduced**: an independent reduction from the design and the raw streams, by a second model family, with the frozen parameters and pilot choices rederived; comparison with the author's reduction pending |
+| Items 1 to 5 | **reproduced**: an independent reduction from the design and the raw streams, by a second model family, with the frozen parameters and pilot choices rederived, in agreement with the author's reduction (last section) |
 | Item 6 | a reading of the design |
 
 ## Evidence
@@ -38,3 +38,12 @@ Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant
 - Reducer: [`ledger/evidence/YM-N18r/reduce_claude.rs`](../ledger/evidence/YM-N18r/reduce_claude.rs), standard-library Rust, compiled with `rustc -O --edition=2021`; it calls the external `zstd -dc`. Usage: `reduce_claude RAW_DIR [FROZEN_PARAMETERS]`.
 - Outputs: [with the frozen parameters](../ledger/evidence/YM-N18r/reduction-frozen-parameters.txt) (the registered analysis; the parameter file is [frozen-parameters.txt](../ledger/evidence/YM-N18r/frozen-parameters.txt)) and [with the derived parameters](../ledger/evidence/YM-N18r/reduction-derived-parameters.txt); hashes of the $120$ streams: [raw.sha256](../ledger/evidence/YM-N18r/raw.sha256).
 - Runtime: under two seconds on one core.
+
+## Comparison with the author's reduction, and the claim (added after the blind commit)
+
+Opened after `12be54b8`: the author's production and control reports of the run (`production-4.txt`, SHA-256 `20b3a9124d41de7cf5c70f31ce65b065dd140278819ee2bbafc2abb59e190c31`; `production-6.txt`, `f082b7fe2d66533d39dc4f46292cef79112e27ff8c754f5c29208e64eee1f51c`; `haar-4.txt`, `haar-6.txt`), the results note of commit `63d9331b`, and the claim in `notes/YM-N18-neutral-information.md` at `c2b46188`.
+
+- **Every number agrees.** $\hat v=0.106613159$ and $0.030497233$; the three error components ($0.003538195$, $0.002781620$, $0.002839212$ and $0.002022364$, $0.002406298$, $0.002442888$); the intervals; the crossed prevalences $0.521484375$ and $0.487314860$; the Haar controls ($-0.005981445$ with $0.008055980$, $-0.007405599$ with $0.007186713$); the product nulls ($0.000640869$ with $0.003058852$, $0.000223796$ with $0.002792528$); the hot–cold contrasts; the four comparisons per size (all exceed at $n=4$, all below at $n=6$); and the entropy lower estimates $0.0177583888$ and $0.0009633526$. The author's product-reference allowance is $d/2$, as read here.
+- **The claim is correctly bounded.** The argument of the note was checked. The center cuts act transitively on the three winding signs, are symmetries of the full law and leave center-neutral measurements unchanged, so $A$ is independent of $U$ in the one-boundary marginal. The chain rule shows that the true coarse law with the true sign-conditional marginals minimizes the forward entropy among separate sign-fiber reconstructions; the residual terms are nonnegative. That minimizer induces $p_Ap_B$ on $(A,B)$. Data processing and Pinsker ($D\ge2\,\mathrm{TV}^2\ge2v^2$) give the lower bound. The results note restricts the conclusion as item 6 here does. On the box $n=4$ it constrains only reconstructions conditioned solely on the three winding signs. An event below its threshold bounds nothing from above. The seed is not decided.
+
+No defect was found in the data, the reduction or the statement of the claim. With this second-family reduction, the result of YM-N18 is established in the sense of the program's measurement rule.

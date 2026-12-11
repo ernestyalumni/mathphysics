@@ -7,3 +7,4 @@ From the sealed manifest commit `c2b46188`, reading design.md, the raw format an
 ## State
 
 December 11, 2026, 17:20 UTC: reduced blind (`notes/YM-N18r-claude-independent-reduction.md`): all inputs valid; frozen parameters and pilot choices rederived; every gate passes at both sizes; n=4 exceeds the primary allowance, n=6 does not reach it. Comparison with the author's reduction to follow.
+December 11, 2026, 17:22 UTC: compared with the author's reduction after the blind commit 12be54b8: every number and both classifications agree; the claim and its boundary checked.
