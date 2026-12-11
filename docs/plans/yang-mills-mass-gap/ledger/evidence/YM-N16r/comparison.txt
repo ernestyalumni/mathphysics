@@ -1,0 +1,27 @@
+PI comparison at printed precision
+field count max_absolute_difference_from_printed_value
+acceptance 75 0.000050
+absM 75 0.000004991021
+se_absM 75 0.000004889338
+U4 75 0.000004853076
+se_U4 75 0.000004947041
+chi 75 0.000049962674
+se_chi 75 0.000049989887
+spatial 75 0.000000499266
+temporal 75 0.000000499623
+S1_spatial 3 0.000000366022
+S1_temporal 3 0.000000472968
+I2/I1 3 0.000000438908034
+S2 1 0.000000474446
+S3 1 0.000000445354
+crossing 2 0.000002353333
+se_crossing 2 0.000025016759
+selection_peak 2 0
+candidate 6 0.000036994902
+peak_chi 3 0.000372713216
+peak_beta 3 0
+chain_keys 75 matched
+chain_numeric_fields 675 matched
+C S1 S2 S3 matched
+decision PASS matched
+PI plaquette standard errors absent (150 independent errors in registered.txt)

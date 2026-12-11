@@ -1,0 +1,61 @@
+# autocorrelation L beta observable tau_int last_included_lag block_over_tau
+# sector L beta fraction_positive sign_changes longest_same_sign_run
+sector 16 0.825 0.53155 1501 189
+autocorrelation 16 0.825 M 27.807 115 35.962
+autocorrelation 16 0.825 absM 13.014 49 76.841
+autocorrelation 16 0.825 U4_influence 5.988 37 166.998
+sector 16 0.850 0.47285 875 381
+autocorrelation 16 0.850 M 80.233 203 12.464
+autocorrelation 16 0.850 absM 36.041 109 27.746
+autocorrelation 16 0.850 U4_influence 19.304 83 51.803
+sector 16 0.875 0.38230 140 3176
+autocorrelation 16 0.875 M 741.379 2047 1.349
+autocorrelation 16 0.875 absM 160.217 637 6.242
+autocorrelation 16 0.875 U4_influence 143.985 551 6.945
+sector 16 0.900 0.00000 0 20000
+autocorrelation 16 0.900 M 21.403 139 46.723
+autocorrelation 16 0.900 absM 21.403 139 46.723
+autocorrelation 16 0.900 U4_influence 13.646 115 73.284
+# acceptance extreme L beta acceptance epsilon
+acceptance min 8 1.150 0.498904 2.368548
+acceptance max 8 0.600 0.673670 3.141593
+eps_at_pi 45 acceptance_outside_0.45_to_0.55 33 of_these_at_pi 33
+single_sign_betas 8 0.950 0.975 1.000 1.025 1.050 1.075 1.100 1.125 1.150 1.175 1.200
+single_sign_betas 12 0.925 0.950 0.975 1.000 1.025 1.050 1.075 1.100 1.125 1.150 1.175 1.200
+single_sign_betas 16 0.900 0.925 0.950 0.975 1.000 1.025 1.050 1.075 1.100 1.125 1.150 1.175 1.200
+observed_range M -0.689754220122 0.711008270971
+observed_range spatial 0.097427276390 0.331252585803
+observed_range temporal 0.098497704768 0.590936391978
+# drift observable L beta mean_second_minus_first z_abs_ranked count_abs_z_gt_3
+drift absM 12 0.750 -0.002906203 -2.318 0
+drift U4 16 0.925 0.000645134 2.250 0
+drift chi 12 0.750 -0.181328023 -2.379 0
+drift spatial 12 1.000 0.000254383 2.888 0
+drift temporal 16 0.625 -0.000183146 -3.128 1
+drift M 12 0.700 -0.004456363 -4.028 3
+drift M 8 0.900 -0.328879960 -3.393 3
+drift M 16 0.850 -0.037699099 -3.004 3
+plaquette_error_crosscheck 150 max_absolute_difference 4.935e-13
+# blocking width L1 L2 full_crossing se replicate_min replicate_max
+binder_error 500 16 0.850 0.036705403
+binder_error 500 16 0.875 0.023903421
+blocking 500 8 12 0.873902353 0.004038377 0.872020099 0.874919621
+blocking 500 12 16 0.865997778 0.015299722 0.860985064 0.871577578
+binder_error 1000 16 0.850 0.030618267
+binder_error 1000 16 0.875 0.023073131
+blocking 1000 8 12 0.873902353 0.004210802 0.871859713 0.875499689
+pi_vs_registered_root_selection_differences 8 12 0
+linear_fit 8 12 0.850 0.900 3 0.881160666 0.002818802
+linear_fit 8 12 0.825 0.900 4 0.879761948 0.004493527
+blocking 1000 12 16 0.865997778 0.010674983 0.861113995 0.870825386
+pi_vs_registered_root_selection_differences 12 16 0
+linear_fit 12 16 0.850 0.900 3 0.873607281 0.016914190
+linear_fit 12 16 0.825 0.900 4 0.871955121 0.016308741
+binder_error 2000 16 0.850 0.034504440
+binder_error 2000 16 0.875 0.025944603
+blocking 2000 8 12 0.873902353 0.005444304 0.871203238 0.876909114
+blocking 2000 12 16 0.865997778 0.011400526 0.857733791 0.872564327
+binder_error 4000 16 0.850 0.028503718
+binder_error 4000 16 0.875 0.028537839
+blocking 4000 8 12 0.873902353 0.008558890 0.869507148 0.880329647
+blocking 4000 12 16 0.865997778 0.017518868 0.860541240 0.886429115
