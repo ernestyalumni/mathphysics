@@ -1,0 +1,37 @@
+ok 8191/4097 > 199/100
+ok 2^6 = 64 > 4, so M^6 - 4 > 0 at M=2
+ok 129/4096 < 8191/4097
+ok lock: pure volume returns Equal
+ok lock: pure face sum returns Greater at (4,8,3,8)
+ok R=2 K=4 seed value 16640
+ok R=2 K=4 doubled value 131072
+ok 16640 = 2^8 + 4^7
+ok 131072 = 2^16 + 4^8
+ok R=2 K=4: seed cost above log 2
+ok R=2 K=4 misses 80 Z^2 < 81 Z_d
+ok R=2 K=4 still decreases from side 2 to 3 on (2,2,2,2)
+ok R=2 K=3 seed value 2443
+ok R=2 K=3 doubled value 72097
+ok 2443^2 = 5968249
+ok 2*72097 = 144194
+ok R=2 K=3: seed cost above log 2
+ok R=2 K=3 misses 80 Z^2 < 81 Z_d
+ok R=2 K=3 factor 3/2 on (2,2,2,2)
+ok R=2 K=3 factor 2 on (2,2,2,2), past one doubling
+ok R=2 K=3 factor on (2,4,2,4) from 2 to 6
+ok R=3 K=2 seed value 6689
+ok R=3 K=2 doubled value 43046977
+ok R=3 K=2: seed cost below log 2
+ok R=3 K=2 misses 80 Z^2 < 81 Z_d
+ok R=4 K=2 seed value 65664
+ok R=4 K=2 doubled value 4294967552
+ok R=4 K=2: 80 Z^2 < 81 Z_d
+ok R=4 K=2: seed cost below log 2
+ok R=4 K=2 factor 3/2 on (2,2,2,2)
+ok R=4 K=2 factor 2 on (2,2,2,2)
+ok R=4 K=2 decreases on side 4 of (2,4,2,4)
+ok R=2 K=2 t=2: 80 Z^2 < 81 Z_d
+ok R=2 K=2 t=2: seed cost below log 2
+ok R=2 K=2 t=2 factor 5/4 on (4,4,4,4)
+ok R=2 K=2 t=2 factor 2 on (4,4,4,4)
+ALL CHECKS PASSED
