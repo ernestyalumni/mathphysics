@@ -1,0 +1,10 @@
+YM-R124r certificate checks (Claude)
+box n=6: m=62208 plaquettes; eps_24 = 2.903085e-09; 2 m eps_24 = 3.611901701e-04 (an upper bound for 2 m log(1+eps))
+least degree with 2 m eps_k <= 1e-3 at beta = 23/10: n=6:k=24 n=12:k=26 n=24:k=27 n=48:k=29 n=96:k=30
+least degree with 2 m eps_k <= 1e-6 at beta = 23/10: n=6:k=28 n=12:k=29 n=24:k=31 n=48:k=32 n=96:k=34
+cost 1/80: sufficient s <= 6.2695720038e-03; necessary s <= 6.2894745563e-03 (weaker necessary bound from q <= s: s <= 1.2578451541e-02)
+cost 1/45: sufficient s <= 1.1173068766e-02; necessary s <= 1.1236906182e-02 (weaker necessary bound from q <= s: s <= 2.2470974998e-02)
+one oscillator with L omega = pi: cost log((1+e^-pi)/(1-e^-pi)) = 8.6481696567e-02
+E[q0^(2r)] = Catalan(r)/4^r (the semicircle law of half the trace) for r = 0..8: true
+E[q0^2] = 1/4, E[q0^4] = 1/8, E[q0^2 q1^2] = 1/24, E[q0^2 q1^2 q2^2 q3^2] = 1/1920
+degree 24: one-link kernel rank sum_(j<=k/2) (2j+1)^2 = 5525; a slice of the box n=6 has 5184 links; rank of the truncated slice kernel ~ 10^19400
