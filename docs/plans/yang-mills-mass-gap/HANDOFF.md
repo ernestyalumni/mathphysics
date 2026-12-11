@@ -1,5 +1,14 @@
 # HANDOFF — Yang–Mills program
 
+## December 11–12: crossover estimate and independent source reviews
+
+**The seed, uniqueness across continuum volumes, and the physical mass gap remain open.** Continuum existence is a claim of the November construction. The following results concern the finite-volume Wilson program.
+
+- **Crossover.** YM-R124 identifies a sufficient sum of conditional relative entropies on the two opposite slices. The sum bounds the change in the purity of a known coarse reference, with explicit constants. Four finite tables check the algebra. The physical Wilson bound and a rigorous coarse-box contraction at the illustrated parameters remain open.
+- **Literature.** The revised YM-R123, reviewed in YM-R123r and YM-R123rr, distinguishes the averaged strong-coupling result from a fixed-background hypothesis, flags the sign in (II.45), and gives the exact one-layer interval. The corrections retain the earlier YM-N16 classification. The author's digest and the two reviews identify the original pages.
+- **Conditional geometry.** YM-R121r repairs the inverse-Fourier step at new transverse widths and replays the five finite transcripts. Its new SU(N) Wilson specialization requires independent review. YM-A06 checks the four steps of YM-R118 Proposition 5 in Lean, conditional on the seed and abstract transfer and symmetry hypotheses. The kernel does not produce any of those physical inputs.
+- **Simulation.** The YM-N17 pilot stopped at its registered autocorrelation gate. A separate YM-N17b registration fixes blocks of 2,048 readings and fresh chains for a finite-temperature calibration on two-layer boxes of spatial sides 10 and 16.
+
 ## December 11: everything gathered, good and bad; a reading guide; Borgs and Seiler read in full
 
 Written by the coordinating session (tracker name `claude-fable52-pi`; the owner switched it from Claude Fable 5.2 to Claude Opus 5.5 on December 10). **The four statuses are unchanged.**
