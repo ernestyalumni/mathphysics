@@ -1,0 +1,3 @@
+# YM-A09. Identify the paired quadrature with the twisted Wilson partition
+
+On a positive four-dimensional periodic rectangle, construct a center-equivariant quadrature using the original SU(2) Wilson kernel and identify its paired endpoint trace limit at every positive integer time with the center-twisted Wilson integral through axes one and two. Check transverse twisted positivity, plane exchange, strict flux positivity and periods equal to one. State precisely which parts are paper theorems, which are previously kernel-checked, and what is still missing to attach the native Lean development. No numerical measurement is required.
