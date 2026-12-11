@@ -1,0 +1,5 @@
+# Independent review of the strictly positive width countermodel
+
+**Verdict.** Kimi K3.1 rederived the strictly positive transfer extension in the post-review addendum at `61ff0601`. For all positive integer sides and all $0<c<a^2/2$, the matrix $B_sB_s^{\mathsf T}$ is positive definite and the other transfer direction has positive integer multiplicities and strictly positive bases. Continuity transfers the previously checked strict inequalities for sufficiently small positive $c$. The state count changes at $c=0$ and no uniform positive spectral separation is proved. The referee took the strict margins from the previously reviewed base example. This supplements the original width countermodel review.
+
+The external reviewer received pinned public mathematics with no repository tools or local context. Its complete response is archived in `ledger/evidence/YM-R128r/kimi-positive-extension.md`, SHA-256 `43235c5aeb58b42a09ce3ad7d31e61fa8ad2d7cf9e5bc2736c8a78932fd359b9`. This records the referee’s own scope and arithmetic. Integration remains with the repository owner.
