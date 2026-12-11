@@ -210,10 +210,13 @@ fn jackknife(units: &[Moments]) -> Result<(f64, f64)> {
     Ok((pooled.binder()?, variance.sqrt()))
 }
 
-fn production(dir: &Path, block: usize) -> Result<()> {
-    if ![32, 64, 128, 256, 512].contains(&block) {
-        return Err("unregistered block size".into());
-    }
+fn production(
+    dir: &Path,
+    block: usize,
+    phase: &str,
+    seed_base: usize,
+    tau_multiple: f64,
+) -> Result<()> {
     let count = usize::max(4096, 32 * block);
     let mut all_inside = true;
     let mut any_disjoint = false;
@@ -226,11 +229,11 @@ fn production(dir: &Path, block: usize) -> Result<()> {
         let mut tau_ok = true;
         for j in 1..=6 {
             let start = if j % 2 == 1 { "hot" } else { "cold" };
-            let seed = 17100000 + 100 * side + j;
-            let data = read(dir, "production", side, seed, start, count, count)?;
+            let seed = seed_base + 100 * side + j;
+            let data = read(dir, phase, side, seed, start, count, count)?;
             let label = format!("L{side}-{start}-{seed}");
             tau_ok &= taus(&data, &label)
-                .map(|t| t <= block as f64 / 8.0)
+                .map(|t| tau_multiple * t <= block as f64)
                 .unwrap_or(false);
             let m = Moments::of(&data);
             chains.push(m);
@@ -261,7 +264,32 @@ fn production(dir: &Path, block: usize) -> Result<()> {
     } else {
         "INCONCLUSIVE"
     };
-    println!("production {verdict}");
+    println!("{phase} {verdict}");
+    Ok(())
+}
+
+fn controls() -> Result<()> {
+    let close = |a: f64, b: f64| (a - b).abs() < 1.0e-12;
+    let m = Moments::of(&[0.0, 1.0, 0.0, -1.0]);
+    let (estimate, se) = jackknife(&[Moments::of(&[0.0, 1.0]), Moments::of(&[1.0, 1.0])])?;
+    let constant = [1.0; 16];
+    let alternating: Vec<f64> = (0..16)
+        .map(|i| if i % 2 == 0 { 1.0 } else { -1.0 })
+        .collect();
+    let (mean, group_se) = mean_se(&[1.0, 2.0, 3.0]);
+    if !(close(m.binder()?, 1.0 / 3.0)
+        && close(estimate, 5.0 / 9.0)
+        && close(se, 1.0 / 6.0)
+        && autocorr(&constant).is_none()
+        && autocorr(&alternating) == Some(0.5)
+        && close(mean, 2.0)
+        && close(group_se, 1.0 / 3.0_f64.sqrt()))
+    {
+        return Err("analytic control failed".into());
+    }
+    println!(
+        "controls PASS moments, jackknife, constant and alternating series, independent means"
+    );
     Ok(())
 }
 
@@ -269,8 +297,20 @@ fn run() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [phase, dir] if phase == "pilot" => pilot(Path::new(dir)),
-        [phase, dir, block] if phase == "production" => production(Path::new(dir), block.parse()?),
-        _ => Err("expected pilot RAW_DIR or production RAW_DIR B".into()),
+        [phase, dir, block] if phase == "production" => {
+            let block: usize = block.parse()?;
+            if ![32, 64, 128, 256, 512].contains(&block) {
+                return Err("unregistered block size".into());
+            }
+            production(Path::new(dir), block, "production", 17100000, 8.0)
+        }
+        [phase, dir] if phase == "replication" => {
+            production(Path::new(dir), 2048, "replication", 17830000, 16.0)
+        }
+        [phase] if phase == "controls" => controls(),
+        _ => Err(
+            "expected pilot RAW_DIR, production RAW_DIR B, replication RAW_DIR or controls".into(),
+        ),
     }
 }
 
