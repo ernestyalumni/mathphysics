@@ -142,6 +142,10 @@ The review YM-R119g (Grok 4.7, unattended, December 10) of the second version: a
 - Clustering in directions that are not coordinate directions; the reconstruction of a transfer operator for $\omega$ and its spectrum; the relation of Theorem 5 to the formal statements of the program's chain (`conditional_gap_short` and its relatives), which I did not open for this note.
 - Boxes that are not dyadic; boundary conditions other than periodic.
 
+## Literature
+
+Lemma 1 is the volume comparison of the October source for the two-dimensional $O(3)$ model (its Theorem 8.4, digest YM-R04, item (e)); its spectral argument is the elementary one of transfer-matrix theory. The bound of Theorem 4 rests on the input (W) of YM-R107b, whose mechanism is classical: Borgs and Seiler (Communications in Mathematical Physics 91 (1983), Lemma II.8 and (II.48)–(II.50)) prove the step from electric-flux confinement to Wilson's criterion for string tensions defined as limits ([YM-R123](YM-R123-borgs-seiler-1983.md)). The unattended draft [YM-R122](YM-R122-literature-wide-tori.md) found no statement in the sources it opened that derives a unique periodic limit, clustering and an area law from one periodic inequality.
+
 ## Questions that remain
 
 1. Is the statement of Theorems 4 and 5 for one state already a consequence of known results once the uniform bound on the costs is assumed? The literature note [YM-R122](YM-R122-literature-wide-tori.md) (unreviewed) found none in the sources it opened; the closest, a theorem of Chatterjee, assumes decay of correlations under all boundary conditions and proceeds by a coupling.
