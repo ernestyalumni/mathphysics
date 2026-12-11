@@ -150,6 +150,8 @@ The strategist updates `HANDOFF.md` at the end of every session. If you are the 
 - No new dependency, toolchain or large download unless the packet authorises it.
 - `Data/Private/` paths never appear in this repository.
 
+**Measurements need no permission (standing rule of December 11, 2026, by Ernest).** If progress needs a new measurement (a lattice run, a numerical test, a validation of code against a theorem), any session launches it without asking, in his words because "it's better for you to act and progress … than wait for my permission". It replaces the earlier decision of the coordinating session that no measurement would follow YM-N13 without his word. The discipline is unchanged: check the machine with `ym-mon -1` and record the claim of a GPU or machine in the coordination file before launching, and release it after; commit the design, the decision rule and the predictions before the runs; reduce by the registered procedure; have another model family reduce the data independently before the program relies on the result; report what was run, why, and the outcome.
+
 ## 10. Agents on the local network
 
 Ernest runs agents on several machines of one local network. All of them work on one tracker and one canonical repository.
