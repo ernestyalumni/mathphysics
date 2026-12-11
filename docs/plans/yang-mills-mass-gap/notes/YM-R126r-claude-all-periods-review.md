@@ -1,6 +1,6 @@
 # YM-R126r. Review of YM-R126: arbitrary periodic boxes from the dyadic seed
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-R126r.md](../tasks/YM-R126r.md). Reviewed: [YM-R126](YM-R126-all-periods.md) at commit `fe8a2892` (SHA-256 of the note `0b219a67293f56bc7deebe2a94bd92ba6dc373531237bd5f29dd8dc23e30e08c`). As the assignment asked, the conclusion was first derived independently from the hypotheses of YM-R119 (Section 1), and the proof was read afterwards.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-R126r.md](../tasks/YM-R126r.md). Reviewed: [YM-R126](YM-R126-all-periods.md) at commit `fe8a2892`, and its revision `d6db0594` in Section 6 (accepted) (SHA-256 of the note `0b219a67293f56bc7deebe2a94bd92ba6dc373531237bd5f29dd8dc23e30e08c`). As the assignment asked, the conclusion was first derived independently from the hypotheses of YM-R119 (Section 1), and the proof was read afterwards.
 
 ## Verdict
 
@@ -74,11 +74,28 @@ Still open, or outside the statement:
 - Purity in a short direction with unlimited transverse volume. It is false in general by entropy, as Section 4 shows, and it is not needed.
 - Other boundary conditions, uniqueness of the Gibbs state, a change of the bare coupling, the seed itself, and every continuum statement, as YM-R126 says.
 
+## 6. The revised version `d6db0594`
+
+The author revised the note at `d6db0594` (SHA-256 `0c382ddbb38184cb34414df367dd1994b3b686f4c91d51a1c4f48f077464f905`) and asked for a review of the revision and a record of the disposition of the first version.
+
+**Disposition of the first version.** Its exchange identity was false (F1), and the propagation of cube costs that rested on it is withdrawn by the author and in this review. Its conclusion (1) is not affected, as Section 3 shows. The first version should not be cited for its proof.
+
+**The revision is correct.** It follows the invariant of Section 3, the one-short costs $K(h)$ of the active directions with arbitrary frozen periods. Each step was checked.
+
+- *Mixed rectangles.* With $Y$ the box before the last enlargement $D_j$, the exact identity gives $p_i(D_jY)\le2p_i(Y)+p_j(D_iY)$ after the term $-2p_j(Y)\le0$ is dropped. Here $D_iY=D_jW$, with $W$ the $j$-short rectangle that has the same $k-1$ enlargements and length $2h$ in $i$. By the induction and (S), $p_j(D_iY)\le\frac{29}{50}(3^{k-1}K)^2$, and so $p_i(D_jY)\le2A+\frac{29}{50}A^2\le3A$ with $A=3^{k-1}K$. The induction runs over the number of enlargements and holds for any subset of enlarged sides. It bounds the cross term by (S) instead of by the exchange of the axes $i,j$ used in (G) of Section 3, so it needs no symmetry at equal sides. Both routes are valid.
+- *Advance.* $K(2h)\le\frac{29}{50}(27K)^2\le729K^2$, as in Section 3 with $d=4$.
+- *Freeze.* $p_i(X_b)\le\frac b{2h}\big(p_i(X)+\frac12p_j(D_iX)\big)$, with $p_j(D_iX)=p_j(D_jY_j(h))\le\frac{29}{50}K^2$ by (S). This is sharper than the bound by (M) in Section 3, and it gives the factor $3$.
+- *Chain and constant.* The thresholds $729\cdot27K_0<\frac12$ and $27\cdot27K_0<\frac19$ hold with $K_0\le2^{-32}/40$, and the stages are at most four. The per-stage bound $9\cdot8\cdot27\cdot3^jK_0$ follows from at most four comparisons of cost $27K$ per advance, the halving, and one freeze, and $24+1944=1968<2000$. The constant is larger than the $140$ of Section 3 only because it uses $27K$ for every comparison; both are valid.
+- *Scope.* The statements about other boundary conditions, couplings, continuum fields, the sharp width factor and short directions with unbounded transverse periods are the same as in the first version and correct.
+
+The revision is accepted. With the repair of Section 3 it is a second, independent proof of the same statement.
+
 ## Labels
 
 | Statement | Label |
 |---|---|
 | F1: the printed identity is false; the correct identity; the gap in step 1 | the identity is algebra, **reproduced** on exact data; the gap is a reading |
+| Section 6: the revision `d6db0594` checked step by step | a paper review by a second family; **reproduced** as a paper argument |
 | The repaired chain and the constant 140 | a paper proof by a second family; **conjectured** under the program's rule until a third reader checks it |
 | The controls of Section 4 | **reproduced**: exact integer computation |
 | Section 5 | a reading of YM-R114, YM-R118, YM-R119, YM-R120 and YM-R126 |

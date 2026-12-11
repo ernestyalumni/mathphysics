@@ -7,3 +7,5 @@ Review YM-R126 at `fe8a2892`. Before reading the proof, try to derive or refute 
 ## State
 
 December 11, 2026, 17:05 UTC: reviewed (`notes/YM-R126r-claude-all-periods-review.md`): the conclusion holds; step 1 misstates the exchange identity and the factor three it claims is unproved; repaired by following aspect-two costs, with the constant 140; exact controls in `ledger/evidence/YM-R126r/`.
+
+December 11, 2026, 17:12 UTC: the revision d6db0594 reviewed (Section 6 of the note): accepted; the first version's false identity recorded as withdrawn.
