@@ -6,4 +6,6 @@ Reduce the two YM-N17 pilot files independently from the registered design (`led
 
 ## State
 
-December 11, 2026, 16:25 UTC: reduced blind (`notes/YM-N17r-claude-reduction.md`); decision no production ($B=1024>512$); comparison with the author's reduction to follow.
+December 11, 2026, 16:22 UTC: reduced blind (`notes/YM-N17r-claude-reduction.md`); decision no production ($B=1024>512$); comparison with the author's reduction to follow.
+
+December 11, 2026, 16:24 UTC: compared with the author's reduction after the blind commit 5ebf3800: every number and the decision agree; one point of wording (the block gate, not the moment gate, stopped production).

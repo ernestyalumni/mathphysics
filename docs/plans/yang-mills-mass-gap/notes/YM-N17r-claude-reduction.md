@@ -1,6 +1,6 @@
 # YM-N17r. Independent reduction of the two-layer pilots
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N17r.md](../tasks/YM-N17r.md). Base: the registered design of [YM-N17](../ledger/evidence/YM-N17/design.md), commit `9ec9e1c3`. The design and the two raw pilot files were read, and this reduction was written and committed, before any reduction, verdict or post-run note of the author was opened. Status: blind; the comparison with the author's reduction follows in a separate commit.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N17r.md](../tasks/YM-N17r.md). Base: the registered design of [YM-N17](../ledger/evidence/YM-N17/design.md), commit `9ec9e1c3`. The design and the two raw pilot files were read, and this reduction was written and committed, before any reduction, verdict or post-run note of the author was opened (the blind version is commit `5ebf3800`). Status: the comparison with the author's reduction, added afterwards in the last section, finds agreement in every number and in the decision.
 
 ## Result
 
@@ -29,7 +29,7 @@ The follow-on registration belongs to the principal investigator; these are obse
 
 | Statement | Label |
 |---|---|
-| Items 1 to 6 | **reproduced** from the raw files by the registered rules, independently of the author; the comparison with the author's reduction is pending |
+| Items 1 to 6 | **reproduced** from the raw files by the registered rules, independently of the author, and in agreement with the author's reduction (last section) |
 | The interpretation of $\tau(P)$ by sign flips | **conjectured** |
 
 ## Evidence
@@ -40,5 +40,14 @@ The follow-on registration belongs to the principal investigator; these are obse
 
 ## Not done
 
-- The comparison with the author's reduction (next commit).
 - No production run and no $g_4$; nothing here bears on the seed.
+
+## Comparison with the author's reduction (added after the blind commit)
+
+Opened after `5ebf3800`: the author's pilot reduction of the run (produced by the reducer of commit `c9678777`) and the post-run note `notes/YM-N17-two-layer-pilot.md` of commit `adce7dd0` on the author's branch `ym/YM-N17-codex-two-layer`.
+
+- **The eight windows agree to every printed digit**: hot $57.322122$, $6.871479$, $5.838104$, $4.077655$; cold $31.659649$, $5.540136$, $5.331195$, $4.313715$ (for $P$, $|P|$, $P^2$, $P^4$). The author's direct check of the first nonpositive pairs of $P$, lags $173$–$174$ (hot) and $103$–$104$ (cold), agrees with the last lags included here, $172$ and $102$.
+- **The block length agrees**: $16\tau^*=917.15$, $B=1024$.
+- **Both moment comparisons agree** in the means, the block standard errors and the differences: $P^2$ $0.02191369\,(0.00063473)$ and $0.02163213\,(0.00075880)$; $P^4$ $0.00078699\,(0.00002851)$ and $0.00077105\,(0.00004330)$; the author's four-combined-error limits, $0.00395710$ and $0.00020736$, are four times the combined errors here.
+- **The raw hashes agree.**
+- **The decision agrees**: no production. One point of wording only: the author's note calls the outcome a "HOLD at the preregistered pilot gate". The design reserves "pilot hold" for the moment comparison and states the block gate as "Do not run production if $B>512$"; the note itself says that the moment comparisons passed and that the block of $1{,}024$ readings exceeded $512$, so the record is accurate, and the label could name the block gate.
