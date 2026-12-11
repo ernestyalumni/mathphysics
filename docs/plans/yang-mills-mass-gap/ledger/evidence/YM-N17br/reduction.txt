@@ -1,0 +1,47 @@
+YM-N17b, independent reduction (Claude); design: ledger/evidence/YM-N17b/design.md at 2b608864
+files in the raw folder: 12; not among the twelve registered names: []
+  valid   replication-L16-hot-17831601.txt
+  valid   replication-L16-cold-17831602.txt
+  valid   replication-L16-hot-17831603.txt
+  valid   replication-L16-cold-17831604.txt
+  valid   replication-L16-hot-17831605.txt
+  valid   replication-L16-cold-17831606.txt
+  valid   replication-L10-hot-17831001.txt
+  valid   replication-L10-cold-17831002.txt
+  valid   replication-L10-hot-17831003.txt
+  valid   replication-L10-cold-17831004.txt
+  valid   replication-L10-hot-17831005.txt
+  valid   replication-L10-cold-17831006.txt
+all twelve chains present and valid; seeds distinct by construction of the validated headers
+
+windows (paired lags, c = 8, search to N/4 = 16384); gate: every window closes and 16 tau <= 2048
+  L=16 j=1 hot   P   36.971  |P|    5.408  P^2    5.025  P^4    3.967
+  L=16 j=2 cold  P   32.408  |P|    5.333  P^2    4.953  P^4    3.881
+  L=16 j=3 hot   P   35.153  |P|    5.834  P^2    5.414  P^4    4.155
+  L=16 j=4 cold  P   32.858  |P|    5.928  P^2    5.447  P^4    4.096
+  L=16 j=5 hot   P   37.919  |P|    5.930  P^2    5.345  P^4    3.994
+  L=16 j=6 cold  P   31.244  |P|    5.962  P^2    5.466  P^4    4.176
+  L=10 j=1 hot   P   13.443  |P|    2.274  P^2    2.131  P^4    1.686
+  L=10 j=2 cold  P   13.324  |P|    2.285  P^2    2.118  P^4    1.674
+  L=10 j=3 hot   P   12.898  |P|    2.178  P^2    2.013  P^4    1.596
+  L=10 j=4 cold  P   12.977  |P|    2.326  P^2    2.183  P^4    1.706
+  L=10 j=5 hot   P   12.230  |P|    2.278  P^2    2.145  P^4    1.738
+  L=10 j=6 cold  P   13.615  |P|    2.373  P^2    2.175  P^4    1.697
+largest tau = 37.919 (16 tau = 606.7); window gate: passes; the two readings of the stop agree: true
+
+hot-cold gate per size (chain means of P^2 and P^4, three chains per start, SE = sd / sqrt 3):
+  L=16 P^2: hot 0.02219795 (0.00014525) cold 0.02220862 (0.00008728) difference -0.00001067 limit 0.00067781: passes
+         chain means hot ["0.02204637", "0.02205915", "0.02248835"] cold ["0.02203782", "0.02232525", "0.02226280"]
+  L=16 P^4: hot 0.00080542 (0.00000722) cold 0.00080457 (0.00000473) difference +0.00000086 limit 0.00003454: passes
+         chain means hot ["0.00079661", "0.00079992", "0.00081974"] cold ["0.00079519", "0.00081038", "0.00080813"]
+  L=10 P^2: hot 0.03653670 (0.00012091) cold 0.03684565 (0.00004656) difference -0.00030895 limit 0.00051824: passes
+         chain means hot ["0.03674186", "0.03654496", "0.03632327"] cold ["0.03684384", "0.03676592", "0.03692718"]
+  L=10 P^4: hot 0.00218240 (0.00000888) cold 0.00220461 (0.00000186) difference -0.00002221 limit 0.00003628: passes
+         chain means hot ["0.00219920", "0.00217899", "0.00216902"] cold ["0.00220591", "0.00220094", "0.00220698"]
+
+estimates (six chains pooled per size, chains in ordinal order; 192 blocks of 2048 readings aligned with the chains):
+  L=16: g4 = 0.455702  SE(chains) = 0.001178  SE(blocks) = 0.001477  interval [0.449734, 0.461671]  (jackknife centers 0.455702, 0.455702)
+  L=10: g4 = 0.456882  SE(chains) = 0.001146  SE(blocks) = 0.001023  interval [0.452253, 0.461510]  (jackknife centers 0.456882, 0.456882)
+band [0.4358, 0.4758]
+
+classification: PASS (window gate passes, hot-cold gate passes)
