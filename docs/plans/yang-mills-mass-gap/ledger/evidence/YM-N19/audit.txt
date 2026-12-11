@@ -1,0 +1,9 @@
+n=4 flat=pass inverse=pass gauge=pass cuts=3/3
+n=6 flat=pass inverse=pass gauge=pass cuts=3/3
+n=8 flat=pass inverse=pass gauge=pass cuts=3/3
+
+running 2 tests
+test tests::exponentiate_each_time_origin ... ok
+test tests::swapping_only_the_second_boundaries_reverses_sign ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
