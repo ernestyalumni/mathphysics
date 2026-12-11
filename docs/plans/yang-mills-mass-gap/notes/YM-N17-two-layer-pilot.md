@@ -6,7 +6,7 @@
 
 ## Labels
 
-**Measured**, pending independent reduction. The values concern two excluded pilot time series at a single size. The finite-volume reference values are **source-claims** from A. Velytsky, *Finite temperature SU(2) gauge theory: critical coupling and universality class*, Int. J. Mod. Phys. C **19** (2008), 1079–1093, Eq. (1), Table 3, DOI 10.1142/S0129183108012741. The paper gives a fitted $10^3$–$16^3$ crossing at $\beta=1.87331(2)$ and $g_4=0.4558(3)$. [Source, Table 3](https://arxiv.org/pdf/0711.0748#page=9).
+**Inconclusive** for the production calibration. The raw pilot measurements and gate decision await independent reduction. The values concern two excluded pilot time series at a single size. The finite-volume reference values are **source-claims** from A. Velytsky, *Finite temperature SU(2) gauge theory: critical coupling and universality class*, Int. J. Mod. Phys. C **19** (2008), 1079–1093, Eq. (1), Table 3, DOI 10.1142/S0129183108012741. The paper gives a fitted $10^3$–$16^3$ crossing at $\beta=1.87331(2)$ and $g_4=0.4558(3)$. [Source, Table 3](https://arxiv.org/pdf/0711.0748#page=9).
 
 ## Evidence
 
