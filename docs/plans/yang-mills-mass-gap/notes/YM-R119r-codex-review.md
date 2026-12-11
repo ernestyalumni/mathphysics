@@ -2,7 +2,7 @@
 
 **Verdict — accept with corrections.** The Wilson volume comparison holds in the range used, including for bounded measurable observables of the temporal links. Both dyadic cost estimates and all four numerical constants in the limit theorem survive review. The cube marginals converge in total variation and determine one invariant probability measure. **Theorem 4 is accepted conditional on YM-R118 Theorem 3(c)** and on the seed at the specified coupling. An independent link calculation reproduced five finite-group reference rows. The most fragile step is the asserted trace identity for a slab that fills the period. It has an explicit counterexample outside the range of Lemma 1.
 
-Reviewer `codex-r119r`, December 10, 2026. Text reviewed at `b5e9d924`.
+Reviewer `codex-r119r`, December 10, 2026. Text reviewed at `ab0b762c`.
 
 ## Labels
 

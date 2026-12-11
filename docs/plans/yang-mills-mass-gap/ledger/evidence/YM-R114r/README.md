@@ -1,6 +1,6 @@
 # YM-R114r evidence
 
-The original five sources and their reference outputs are in the sibling directory `YM-R114/` at `0e06aaa`. The pre-comparison paper derivation is in `independent-derivation.md`. The new test `exact_models.rs` uses only the Rust standard library. It compares products of integers with base-$2^{32}$ limbs. Integer powers replace logarithms throughout.
+The original five sources and their reference outputs are in the sibling directory `YM-R114/` at `b0b31e2`. The pre-comparison paper derivation is in `independent-derivation.md`. The new test `exact_models.rs` uses only the Rust standard library. It compares products of integers with base-$2^{32}$ limbs. Integer powers replace logarithms throughout.
 
 ## Reproduction
 

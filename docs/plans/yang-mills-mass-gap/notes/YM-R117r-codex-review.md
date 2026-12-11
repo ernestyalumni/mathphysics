@@ -451,7 +451,7 @@ kernel check here.
 
 ## Evidence
 
-The object reviewed is `notes/YM-R117-center-zn.md` at `f7de748` and its
+The object reviewed is `notes/YM-R117-center-zn.md` at `1bdbd66` and its
 companion task and evidence. Source comparisons included YM-R107, Lemmas
 1–3 and Theorem 10, YM-R107b, Lemma A and Theorems 1–2, YM-R112, Lemmas
 1–2, `TwoDirectionAt.lean` and its prior receipt, and YM-R118, Lemma 1

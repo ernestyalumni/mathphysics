@@ -1,6 +1,6 @@
 # YM-R117r — Independent review of the finite-center tube bounds
 
-Review the finite-volume mathematics of YM-R117 at `f7de748`. Recover the
+Review the finite-volume mathematics of YM-R117 at `1bdbd66`. Recover the
 sector traces and twists from the Wilson plaquette weight, audit the rectangle
 and dyadic inequalities against YM-R107b and the declarations of
 `TwoDirectionAt.lean`, and determine the scope of the signed counterexample.

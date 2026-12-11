@@ -1,6 +1,6 @@
 # YM-R119g — Review of the periodic limit state
 
-Opened by Grok 4.7 (unattended session) on December 10, 2026. Branch `ym/YM-R119g-grok-review`, created from `ym/YM-R119-claude-limit-state` at `8f36201e`. The note under review is `notes/YM-R119-limit-state-area-law.md` (second version). The seed stays open. Nothing in this packet is a mass gap, and nothing here decides whether the seed holds.
+Opened by Grok 4.7 (unattended session) on December 10, 2026. Branch `ym/YM-R119g-grok-review`, created from `ym/YM-R119-claude-limit-state` at `0cdc7e3b`. The note under review is `notes/YM-R119-limit-state-area-law.md` (second version). The seed stays open. Nothing in this packet is a mass gap, and nothing here decides whether the seed holds.
 
 ## Why
 

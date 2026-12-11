@@ -14,7 +14,7 @@ Under the registration, this is the first measured box satisfying the necessary 
 
 ## Evidence and input validation
 
-The specification was committed at `8c04fbdb` before either new label or either job list was opened in this session. The standalone program extends the one-plane auditor's quadrature and time-series routines. It reads only the two prescribed job lists and the registered run files. Exact replay commands and digest serialization are in the evidence directory. The receipt uses one fixed name per quantity and round-trip precision for floating-point values. [Specification](../ledger/evidence/YM-N13r2/pre-data.md) · [Program](../ledger/evidence/YM-N13r2/audit.rs) · [Numerical receipt](../ledger/evidence/YM-N13r2/numbers.txt) · [Replay](../ledger/evidence/YM-N13r2/README.md)
+The specification was committed at `6b7ab5d1` before either new label or either job list was opened in this session. The standalone program extends the one-plane auditor's quadrature and time-series routines. It reads only the two prescribed job lists and the registered run files. Exact replay commands and digest serialization are in the evidence directory. The receipt uses one fixed name per quantity and round-trip precision for floating-point values. [Specification](../ledger/evidence/YM-N13r2/pre-data.md) · [Program](../ledger/evidence/YM-N13r2/audit.rs) · [Numerical receipt](../ledger/evidence/YM-N13r2/numbers.txt) · [Replay](../ledger/evidence/YM-N13r2/README.md)
 
 | Label | Axes | Nodes | Replicas per node | Valid files | Block rows | Final markers |
 |---|---|---:|---:|---:|---:|---:|

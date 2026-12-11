@@ -1,6 +1,6 @@
 # YM-N13r2 reduction evidence
 
-The preregistered measurement is YM-N13 at `fee722d`. The independent stage-2 specification was committed at `8c04fbdb`. The blind numerical receipt and audit note were committed together at `46d572d2`. [Audit note](../../../notes/YM-N13r2-codex-stage2-audit.md)
+The preregistered measurement is YM-N13 at `fee722d`. The independent stage-2 specification was committed at `6b7ab5d1`. The blind numerical receipt and audit note were committed together at `8907ace2`. [Audit note](../../../notes/YM-N13r2-codex-stage2-audit.md)
 
 ## Replay
 

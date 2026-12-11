@@ -2,7 +2,7 @@
 
 ## Result
 
-**Accept with corrections.** At `e3eac2d2`, the title and Result items 1–5 of YM-R118 follow under the stated seed $\kappa(t)\le1/80$. The Wilson-loop estimate uses the actual flux ratio on a half-period box. It gives a positive area exponent in every local limit point of the specified sequence at fixed lattice spacing.
+**Accept with corrections.** At `b51af422`, the title and Result items 1–5 of YM-R118 follow under the stated seed $\kappa(t)\le1/80$. The Wilson-loop estimate uses the actual flux ratio on a half-period box. It gives a positive area exponent in every local limit point of the specified sequence at fixed lattice spacing.
 
 **Substantive finding.** Result 6 understates the conclusion. The same induction gives $\rho\le R_k$ for **every pair of dyadic transverse widths between $2t$ and $2w_k$**, including unequal pairs. The Wilson bound therefore holds on periodic four-dimensional cubes. Every limit point along these cubes obeys it in all six coordinate-plane orientations simultaneously. Uniqueness remains open.
 
@@ -23,7 +23,7 @@
 
 ## Evidence
 
-Paths below are relative to the Yang–Mills plan unless qualified. All object-file citations refer to `e3eac2d2`. Commands, finite comparison criteria and receipts are in `ledger/evidence/YM-R118r/README.md`.
+Paths below are relative to the Yang–Mills plan unless qualified. All object-file citations refer to `b51af422`. Commands, finite comparison criteria and receipts are in `ledger/evidence/YM-R118r/README.md`.
 
 ### 1. Lemma 1 from the dyadic costs
 

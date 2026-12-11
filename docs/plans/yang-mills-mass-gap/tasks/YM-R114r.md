@@ -1,6 +1,6 @@
 # YM-R114r — Independent review of the conditional area-law extensions
 
-Review the four questions of YM-R114 at `0e06aaa`. Derive the oriented bound
+Review the four questions of YM-R114 at `b0b31e2`. Derive the oriented bound
 independently, check the abstract classes and threshold arithmetic, compare the
 five archived programs with fresh executions, and give the joint implication
 with YM-R118 for general plane sides. Evidence consists of source inspection,

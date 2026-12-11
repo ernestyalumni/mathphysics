@@ -1,6 +1,6 @@
 # YM-R118r reproduction
 
-Review object `e3eac2d2`. The replay used `rustc 1.97.1 (8bab26f4f 2026-07-14)` on one logical CPU, sequentially at nice level 19. The Rust programs use the standard library and do not spawn workers. Binary64 evaluates finite partition polynomials with exact integer coefficients, except for the larger dual row contractions, which sum positive weights directly. There is no Monte Carlo sampling. The abstract spectral search uses the deterministic seed 118.
+Review object `b51af422`. The replay used `rustc 1.97.1 (8bab26f4f 2026-07-14)` on one logical CPU, sequentially at nice level 19. The Rust programs use the standard library and do not spawn workers. Binary64 evaluates finite partition polynomials with exact integer coefficients, except for the larger dual row contractions, which sum positive weights directly. There is no Monte Carlo sampling. The abstract spectral search uses the deterministic seed 118.
 
 ## Commands
 

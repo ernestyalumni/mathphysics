@@ -16,7 +16,7 @@ The paper arguments below, including the corrected conditional Wilson statement,
 
 ## Evidence and findings
 
-Paths below are relative to the Yang–Mills plan directory. The reviewed text is `notes/YM-R114-area-law-extensions.md` at `0e06aaa`. The independent derivation was recorded before opening its proof, in `ledger/evidence/YM-R114r/independent-derivation.md`. The packet is `tasks/YM-R114.md`.
+Paths below are relative to the Yang–Mills plan directory. The reviewed text is `notes/YM-R114-area-law-extensions.md` at `b0b31e2`. The independent derivation was recorded before opening its proof, in `ledger/evidence/YM-R114r/independent-derivation.md`. The packet is `tasks/YM-R114.md`.
 
 | Severity | Finding | Repair |
 |---|---|---|

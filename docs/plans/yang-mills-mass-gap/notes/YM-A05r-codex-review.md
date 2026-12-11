@@ -14,7 +14,7 @@
 | Substantive 5 | The draft correctly proposes a zero extension but leaves the consequence for the actual clamped Wilson function unresolved. Its first-axis nonnegativity fails on a zero first side at positive coupling for SU(2). The moment limit alone also leaves open the exact-list transfer hypothesis. | Use the zero extension for the R112/R118 structures. Use the sampled margin and band lemmas for the continuum argument. |
 | Minor | Some inventory entries lose hypotheses, describe a covariance as a variance, or stop a citation before its conclusion. | Use the corrected statements and locations in the tables. |
 
-Reviewed December 10, 2026, by `codex-a05r`. References below are relative to `docs/plans/yang-mills-mass-gap`. The reviewed tree is `mathphysics@f9a8bba`. Module basenames under “Library” refer to `formal/YMFormal`. Packet basenames refer to `ledger/evidence/YM-<packet>`. Definitions abbreviated in the tables are specified before the first row that uses them.
+Reviewed December 10, 2026, by `codex-a05r`. References below are relative to `docs/plans/yang-mills-mass-gap`. The reviewed tree is `mathphysics@f937780`. Module basenames under “Library” refer to `formal/YMFormal`. Packet basenames refer to `ledger/evidence/YM-<packet>`. Definitions abbreviated in the tables are specified before the first row that uses them.
 
 The affected passages in the reviewed note are lines 9–21 and 85–95 (premises and scope), 31–46 (receipts), 107–157 (strength), 161–191 (R112), 234, 260, 272, 302, 320–322, 334–336 (individual readings), and 364–380 (area law and public construction). The paper answer to the zero-face question is correct. The concrete counterexample below shows why the choice of extension matters for Wilson.
 
@@ -239,7 +239,7 @@ do
 done
 ```
 
-For the independent R118 source comparison, `git cat-file blob 30f014858b1cb823f5b6dd16342f125d9c76599e | sha256sum` gives the full digest printed above. For the local strict library, `git diff --name-status 8d14203e f9a8bba -- formal/YMFormal` lists only the five added modules.
+For the independent R118 source comparison, `git cat-file blob 30f014858b1cb823f5b6dd16342f125d9c76599e | sha256sum` gives the full digest printed above. For the local strict library, `git diff --name-status 8d14203e f937780 -- formal/YMFormal` lists only the five added modules.
 
 * **Kernel-checked**, historically, for the named declarations covered by the receipts above, under their printed hypotheses. “Kernel-checked chain” does not extend to an unstated model identification. The five later standalone modules with no located output are **source-claims** as to their reported builds.
 * **Reproduced** for the finite `plateau_costs.rs` and `declaration_edges.rs` results. I independently compiled both existing single-file Rust programs at optimization level O with one codegen unit and a single LLVM thread, ran them at low priority, and compared each output byte for byte with `ledger/evidence/YM-A05/{plateau_costs,declaration_edges}.txt`. Both matched and ended in `ALL CHECKS PASSED`. The first tests integer heights on finite grids, the second checks arithmetic and endpoint conventions. Neither evaluates a Wilson integral.

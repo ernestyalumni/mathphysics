@@ -1,6 +1,6 @@
 # YM-A05r — Independent review of the formal statement audit
 
-**Disposition — review complete, accept with corrections.** The protocol disposition for YM-A05b is `REVIEW changes`. Reviewer `codex-a05r` read the December 10, 2026 draft at `f9a8bba`. The earlier packet YM-A05 has a different subject.
+**Disposition — review complete, accept with corrections.** The protocol disposition for YM-A05b is `REVIEW changes`. Reviewer `codex-a05r` read the December 10, 2026 draft at `f937780`. The earlier packet YM-A05 has a different subject.
 
 ## Deliverable
 

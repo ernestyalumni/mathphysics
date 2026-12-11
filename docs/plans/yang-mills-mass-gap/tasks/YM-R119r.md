@@ -1,6 +1,6 @@
 # YM-R119r — Independent review of the dyadic limit state
 
-Reviewer `codex-r119r`, December 10, 2026. Object of review: YM-R119 at `b5e9d924`. The assessment of its Theorem 4 takes YM-R118 Theorem 3(c) as a stated input.
+Reviewer `codex-r119r`, December 10, 2026. Object of review: YM-R119 at `ab0b762c`. The assessment of its Theorem 4 takes YM-R118 Theorem 3(c) as a stated input.
 
 ## Scope
 
