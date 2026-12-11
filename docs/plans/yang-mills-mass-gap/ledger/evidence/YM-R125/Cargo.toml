@@ -1,0 +1,8 @@
+[package]
+name = "ym-r125-controls"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+lattice-gauge = { path = "../../../../../../Rust/lattice-gauge" }
