@@ -62,6 +62,8 @@ Its rational inputs represent the specified box, with no mass-scale interpolatio
 
 ### What the obstruction measures
 
+YM-R84b, “Scaling and remaining physical input,” already observed the \(12L^3\rho^4\) lower bound for the *supremum* at a flat background. The new step is the lower bound for the physical magnetic average itself, even when the coupling grows arbitrarily fast. In particular, if \(U\le1\) along increasing \(L\), the uniform floor in (1) first forces \(\rho\to0\), hence \(\beta\to0\). Inserting \(\rho=\beta/4+O(\beta^3)\) from its series into (1) then yields \(\beta\le(4\,3^{-1/4}+o(1))L^{-3/4}\). This is a necessary scaling for the one-step comparison, with the same exponent as the earlier supremum obstruction.
+
 If \(\lambda_0\) is the actual leading eigenvalue, then \(s_1=\operatorname{Tr}T/\lambda_0-1\). The derivation of YM-R129 used \(\lambda_0\ge1\), which is sufficient on its strong-coupling box. An extensive contribution from contractible, center-neutral electric loops appears in the numerator of that estimate. In particular any upper bound on the unweighted supremum diagonal, or on its magnetic average, faces (1) once it replaces \(\lambda_0\) by one. A stronger comparison must keep some of the vacuum normalization or work with a higher transfer power before bounding its full trace.
 
 ## Not done / not checked
