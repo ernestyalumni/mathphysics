@@ -1,0 +1,3 @@
+# YM-A08. Wilson transfer assumptions for the area-law induction
+
+Map the six fields of `YMR112W.Hyp` and ten fields of `YMR118.Hyp` to named library declarations and finite Wilson inputs. Check the positive-box extension, own-axis monotonicity from common positive moments, and the untwisted, twisted and charged-sector dependencies without presupposing an exact limiting spectral list. Connect the resulting statements to the actual abstract structures and record any unproved physical identification. Test at least one insufficient set of premises. Supply a clean offline 4.35 replay, an axiom inventory and cross-family review instructions.
