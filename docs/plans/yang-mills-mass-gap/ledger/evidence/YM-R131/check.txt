@@ -1,0 +1,7 @@
+Haar frame traces 1,2,5; five parallel bonds (2,1,1,1,1): exact 3, Jensen 7/2, strict admissible pairing pairs 144
+tree, length-2 parallel cycle, triangle and square determinants and fundamental integrals pass; Bessel and two-bond Taylor enclosures pass
+torus 64 vertices, 192 bonds; directed traces 1 through 8: [0, 0, 0, 1920, 0, 30720, 0, 762240]; 240 undirected four-cycles
+bare: 1/80 last pass 367/1000 cost <= 12230919567/1000000000000; first fail 368/1000 cost >= 12526865819/1000000000000
+fundamental majorant: 1/80 last pass 370/1000 cost <= 12499176021/1000000000000; first fail 371/1000 cost >= 12795922000/1000000000000
+bare: 1/45 last pass 392/1000 cost <= 21953693737/1000000000000; first fail 393/1000 cost >= 22461964526/1000000000000
+fundamental majorant: 1/45 last pass 395/1000 cost <= 22184573039/1000000000000; first fail 396/1000 cost >= 22687838139/1000000000000
