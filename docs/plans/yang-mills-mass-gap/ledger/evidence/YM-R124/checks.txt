@@ -1,0 +1,5 @@
+shifted=false hidden=0.0 entropy=0.000000000 angle_change=0.000000000 bound=0.000000000
+shifted=false hidden=0.8 entropy=0.276614182 angle_change=0.209513249 bound=0.710022784
+shifted=true hidden=0.0 entropy=0.005898454 angle_change=0.009171561 bound=0.108506824
+shifted=true hidden=0.8 entropy=0.279654822 angle_change=0.205171245 bound=0.713547595
+two-volume truncation envelope=0.000361190170
