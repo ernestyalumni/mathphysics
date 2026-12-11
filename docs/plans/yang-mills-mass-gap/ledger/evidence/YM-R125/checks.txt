@@ -1,0 +1,5 @@
+sides=[2, 4, 4, 4] log2_flat=131, temporal classes checked=8
+sides=[4, 4, 4, 4] log2_flat=259, temporal classes checked=8
+sides=[2, 2] all twist/degree histogram entries agree
+sides=[4, 2] all twist/degree histogram entries agree
+nontrivial-class upper bound=0.015000 cost lower bound=2.07920966
