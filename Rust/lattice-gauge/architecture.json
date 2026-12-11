@@ -102,7 +102,7 @@
   {
     "filename": "stats_rust.prompt",
     "filepath": "src/stats.rs",
-    "description": "Jackknife errors and integrated autocorrelation times",
+    "description": "Jackknife errors, integrated autocorrelation times (the Madras-Sokal window and the paired-lag window of YM-N17), block means and standard errors",
     "reason": "Yang-Mills program task YM-N01 (roadmap T06, T09/T10 SU(2) slice); written by hand, prompt first",
     "dependencies": [],
     "priority": 7,
