@@ -1,0 +1,15 @@
+78387021; laptop sampler 0b43bfcc8ac129578dec98e10696ee6c0b40080ac0f23edb62569a9b77b02ca3
+n=4 flat=pass inverse=pass gauge=pass cuts=3/3
+n=6 flat=pass inverse=pass gauge=pass cuts=3/3
+N18-score n=4 b=0
+center 0.52929194667422053
+median 8.14392075474548532e-5
+N18-score n=4 b=1
+center 0.88084985554087325
+median -1.51999867452632619e-5
+N18-score n=6 b=0
+center 0.52933368498176003
+median 1.11554694234376000e-5
+N18-score n=6 b=1
+center 0.87940539441775312
+median 2.81381951723419151e-6
