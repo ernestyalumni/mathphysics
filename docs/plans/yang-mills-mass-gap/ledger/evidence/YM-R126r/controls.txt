@@ -1,0 +1,55 @@
+YM-R126r controls (Claude)
+(A) two-dimensional Z2 gauge theory, Z(k,l) = A^(kl) + B^(kl)
+  A=2 B=1 (k,l)=(1,1): p_i(D_jX)=3.856625e-01 | exchange identity residual 0.0e+00 | YM-R126 form residual -9.920350e-01 | step-1 bound 2p_i+p_j=1.763360e+00 holds: true
+  A=2 B=1 (k,l)=(1,2): p_i(D_jX)=1.173506e-01 | exchange identity residual 0.0e+00 | YM-R126 form residual -9.222862e-01 | step-1 bound 2p_i+p_j=1.156987e+00 holds: true
+  A=2 B=1 (k,l)=(2,3): p_i(D_jX)=4.881621e-04 | exchange identity residual 0.0e+00 | YM-R126 form residual -9.131646e-02 | step-1 bound 2p_i+p_j=9.229279e-02 holds: true
+  A=2 B=1 (k,l)=(3,3): p_i(D_jX)=7.629365e-06 | exchange identity residual 0.0e+00 | YM-R126 form residual -1.168062e-02 | step-1 bound 2p_i+p_j=1.169588e-02 holds: true
+  A=3 B=1 (k,l)=(1,1): p_i(D_jX)=1.984509e-01 | exchange identity residual 0.0e+00 | YM-R126 form residual -1.013109e+00 | step-1 bound 2p_i+p_j=1.410011e+00 holds: true
+  A=3 B=1 (k,l)=(1,2): p_i(D_jX)=2.438778e-02 | exchange identity residual 0.0e+00 | YM-R126 form residual -5.465773e-01 | step-1 bound 2p_i+p_j=5.953528e-01 holds: true
+  A=3 B=1 (k,l)=(2,3): p_i(D_jX)=3.763346e-06 | exchange identity residual 0.0e+00 | YM-R126 form residual -8.211641e-03 | step-1 bound 2p_i+p_j=8.219168e-03 holds: true
+  A=3 B=1 (k,l)=(3,3): p_i(D_jX)=5.162350e-09 | exchange identity residual 0.0e+00 | YM-R126 form residual -3.048058e-04 | step-1 bound 2p_i+p_j=3.048161e-04 holds: true
+  A=5 B=1 (k,l)=(1,1): p_i(D_jX)=7.684270e-02 | exchange identity residual 0.0e+00 | YM-R126 form residual -8.225818e-01 | step-1 bound 2p_i+p_j=9.762672e-01 holds: true
+  A=5 B=1 (k,l)=(1,2): p_i(D_jX)=3.194883e-03 | exchange identity residual 0.0e+00 | YM-R126 form residual -2.241383e-01 | step-1 bound 2p_i+p_j=2.305281e-01 holds: true
+  A=5 B=1 (k,l)=(2,3): p_i(D_jX)=8.192000e-09 | exchange identity residual 0.0e+00 | YM-R126 form residual -3.839590e-04 | step-1 bound 2p_i+p_j=3.839754e-04 holds: true
+  A=5 B=1 (k,l)=(3,3): p_i(D_jX)=5.242880e-13 | exchange identity residual 0.0e+00 | YM-R126 form residual -3.071997e-06 | step-1 bound 2p_i+p_j=3.071998e-06 holds: true
+  A=5 B=4 (k,l)=(1,1): p_i(D_jX)=6.460865e-01 | exchange identity residual 0.0e+00 | YM-R126 form residual -7.504582e-01 | step-1 bound 2p_i+p_j=2.042631e+00 holds: true
+  A=5 B=4 (k,l)=(1,2): p_i(D_jX)=5.315142e-01 | exchange identity residual 0.0e+00 | YM-R126 form residual -8.752312e-01 | step-1 bound 2p_i+p_j=1.938260e+00 holds: true
+  A=5 B=4 (k,l)=(2,3): p_i(D_jX)=1.282111e-01 | exchange identity residual 0.0e+00 | YM-R126 form residual -9.410654e-01 | step-1 bound 2p_i+p_j=1.197488e+00 holds: true
+  A=5 B=4 (k,l)=(3,3): p_i(D_jX)=3.538366e-02 | exchange identity residual 0.0e+00 | YM-R126 form residual -6.313296e-01 | step-1 bound 2p_i+p_j=7.020969e-01 holds: true
+(B) three-dimensional Z2 gauge theory on the slabs n0 x n1 x n (exact transfer along the third side)
+  A=2 B=1 X=(1,2,1): p0=1.2179e+00 p2=1.2179e+00 p0(D2X)=1.8092e+00 p2(D0X)=1.8092e+00 | ratios p2(D0X)/p2=1.4855e+00 p0(D2X)/p0=1.4855e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=2 B=1 X=(1,1,1): p0=1.1756e+00 p0(D1X)=1.2179e+00 ratio 1.0360e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=2 B=1 X=(1,2,2): p0=1.8092e+00 p2=7.5993e-01 p0(D2X)=2.8594e+00 p2(D0X)=7.6075e-01 | ratios p2(D0X)/p2=1.0011e+00 p0(D2X)/p0=1.5804e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=2 B=1 X=(1,1,2): p0=1.2179e+00 p0(D1X)=1.8092e+00 ratio 1.4855e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=2 B=1 X=(1,2,3): p0=2.3467e+00 p2=5.9157e-01 p0(D2X)=3.8644e+00 p2(D0X)=3.5420e-01 | ratios p2(D0X)/p2=5.9874e-01 p0(D2X)/p0=1.6468e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 2.2e-15
+  A=2 B=1 X=(1,1,3): p0=1.3664e+00 p0(D1X)=2.3467e+00 ratio 1.7174e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=2 B=1 X=(1,2,4): p0=2.8594e+00 p2=4.8927e-01 p0(D2X)=4.9026e+00 p2(D0X)=1.6247e-01 | ratios p2(D0X)/p2=3.3206e-01 p0(D2X)/p0=1.7146e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 6.0e-15
+  A=2 B=1 X=(1,1,4): p0=1.6531e+00 p0(D1X)=2.8594e+00 ratio 1.7297e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=2 B=1 long-thin: cost of the short direction 0 on (1,2,n), n = 1,2,3,4,6,8: 1.218e+00 1.809e+00 2.347e+00 2.859e+00 3.864e+00 4.903e+00
+  A=3 B=1 X=(1,2,1): p0=1.0166e+00 p2=1.0166e+00 p0(D2X)=1.0113e+00 p2(D0X)=1.0113e+00 | ratios p2(D0X)/p2=9.9477e-01 p0(D2X)/p0=9.9477e-01 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=3 B=1 X=(1,1,1): p0=9.4001e-01 p0(D1X)=1.0166e+00 ratio 1.0815e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=3 B=1 X=(1,2,2): p0=1.0113e+00 p2=4.5501e-01 p0(D2X)=1.2304e+00 p2(D0X)=1.1786e-01 | ratios p2(D0X)/p2=2.5903e-01 p0(D2X)/p0=1.2167e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 1.9e-15
+  A=3 B=1 X=(1,1,2): p0=1.0166e+00 p0(D1X)=1.0113e+00 ratio 9.9477e-01 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=3 B=1 X=(1,2,3): p0=1.0741e+00 p2=2.4021e-01 p0(D2X)=1.6829e+00 p2(D0X)=1.5143e-02 | ratios p2(D0X)/p2=6.3041e-02 p0(D2X)/p0=1.5668e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 2.3e-14
+  A=3 B=1 X=(1,1,3): p0=1.3004e+00 p0(D1X)=1.0741e+00 ratio 8.2595e-01 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=3 B=1 X=(1,2,4): p0=1.2304e+00 p2=1.2847e-01 p0(D2X)=2.2059e+00 p2(D0X)=2.0513e-03 | ratios p2(D0X)/p2=1.5966e-02 p0(D2X)/p0=1.7928e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 6.3e-15
+  A=3 B=1 X=(1,1,4): p0=1.6944e+00 p0(D1X)=1.2304e+00 ratio 7.2616e-01 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=3 B=1 long-thin: cost of the short direction 0 on (1,2,n), n = 1,2,3,4,6,8: 1.017e+00 1.011e+00 1.074e+00 1.230e+00 1.683e+00 2.206e+00
+  A=5 B=1 X=(1,2,1): p0=7.0604e-01 p2=7.0604e-01 p0(D2X)=3.4990e-01 p2(D0X)=3.4990e-01 | ratios p2(D0X)/p2=4.9558e-01 p0(D2X)/p0=4.9558e-01 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=5 B=1 X=(1,1,1): p0=6.5084e-01 p0(D1X)=7.0604e-01 ratio 1.0848e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=1 X=(1,2,2): p0=3.4990e-01 p2=1.7300e-01 p0(D2X)=3.6692e-01 p2(D0X)=1.3120e-02 | ratios p2(D0X)/p2=7.5836e-02 p0(D2X)/p0=1.0486e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual -5.6e-17
+  A=5 B=1 X=(1,1,2): p0=7.0604e-01 p0(D1X)=3.4990e-01 ratio 4.9558e-01 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=1 X=(1,2,3): p0=3.1106e-01 p2=4.4620e-02 p0(D2X)=5.3342e-01 p2(D0X)=5.3349e-04 | ratios p2(D0X)/p2=1.1956e-02 p0(D2X)/p0=1.7148e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual -1.1e-16
+  A=5 B=1 X=(1,1,3): p0=9.6729e-01 p0(D1X)=3.1106e-01 ratio 3.2158e-01 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=1 X=(1,2,4): p0=3.6692e-01 p2=1.1865e-02 p0(D2X)=7.1013e-01 p2(D0X)=2.1936e-05 | ratios p2(D0X)/p2=1.8488e-03 p0(D2X)/p0=1.9354e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 3.1e-15
+  A=5 B=1 X=(1,1,4): p0=1.2777e+00 p0(D1X)=3.6692e-01 ratio 2.8717e-01 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=1 long-thin: cost of the short direction 0 on (1,2,n), n = 1,2,3,4,6,8: 7.060e-01 3.499e-01 3.111e-01 3.669e-01 5.334e-01 7.101e-01
+  A=5 B=4 X=(1,2,1): p0=1.3629e+00 p2=1.3629e+00 p0(D2X)=1.5245e+00 p2(D0X)=1.5245e+00 | ratios p2(D0X)/p2=1.1186e+00 p0(D2X)/p0=1.1186e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=5 B=4 X=(1,1,1): p0=1.3618e+00 p0(D1X)=1.3629e+00 ratio 1.0008e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=4 X=(1,2,2): p0=1.5245e+00 p2=1.2243e+00 p0(D2X)=1.9831e+00 p2(D0X)=1.3828e+00 | ratios p2(D0X)/p2=1.1294e+00 p0(D2X)/p0=1.3008e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=5 B=4 X=(1,1,2): p0=1.3629e+00 p0(D1X)=1.5245e+00 ratio 1.1186e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=4 X=(1,2,3): p0=1.7219e+00 p2=1.0909e+00 p0(D2X)=2.6361e+00 p2(D0X)=1.3742e+00 | ratios p2(D0X)/p2=1.2597e+00 p0(D2X)/p0=1.5310e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=5 B=4 X=(1,1,3): p0=1.3585e+00 p0(D1X)=1.7219e+00 ratio 1.2674e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=4 X=(1,2,4): p0=1.9831e+00 p2=9.7303e-01 p0(D2X)=3.3849e+00 p2(D0X)=1.3648e+00 | ratios p2(D0X)/p2=1.4026e+00 p0(D2X)/p0=1.7069e+00 | step 1 (i,j)=(0,2): true (2,0): true | identity residual 0.0e+00
+  A=5 B=4 X=(1,1,4): p0=1.3657e+00 p0(D1X)=1.9831e+00 ratio 1.4521e+00 | step 1 (i,j)=(0,1), i.e. p0(D1X) <= 3 p0(X): true
+  A=5 B=4 long-thin: cost of the short direction 0 on (1,2,n), n = 1,2,3,4,6,8: 1.363e+00 1.524e+00 1.722e+00 1.983e+00 2.636e+00 3.385e+00
