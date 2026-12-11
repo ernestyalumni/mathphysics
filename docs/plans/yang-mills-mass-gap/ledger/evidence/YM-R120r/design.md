@@ -1,0 +1,5 @@
+# Independent review controls
+
+The R128 author's four registered outputs have already been replayed. A second implementation will use the rational entries of the unscaled matrix and the characteristic polynomial of a two by two matrix to compute its power traces. It will check every short-axis seed, all 24 distinct tuples obtained from (2,3,4,5), and positive width differences at 3, 4, 5 and 6. Predict equality between the full quotient and the eighth power of the pair quotient in every case. The first two should match the reported 1209- and 1634-bit positive numerator differences. The last two tests extend the interval of the original computer control.
+
+Additional predictions are a strict inequality in the gas at transverse width 16384 contradicting the claimed uniform dominance of the extra term, a cost greater than 1/80 at the sum-of-sides parameters (3,2,1), and success of the charged trace checks for one real weight 3/2. Reject the corresponding numerical control on any difference. The 21 original transcripts already replayed successfully. None of these checks tests a Wilson seed.
