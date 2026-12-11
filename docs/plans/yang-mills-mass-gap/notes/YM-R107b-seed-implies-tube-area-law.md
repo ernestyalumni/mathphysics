@@ -127,6 +127,8 @@ In the transverse plane $\log Z$ and $\log Z^v$ are both two-direction functions
 
 Also not given: anything about the seed, about a continuum limit, or about $SU(N)$ with $N\ge3$ (the sectors are then labelled by $\mathbb Z_N$ and the exchange of the two large directions maps $e$ to $-e$; not examined).
 
+**Literature (added on December 11, 2026, by the coordinating session; see [YM-R123](YM-R123-borgs-seiler-1983.md)).** The setting of Section 3 and the mechanism of Theorem 2 are classical. Borgs and Seiler (Communications in Mathematical Physics 91 (1983), 329–380) define the partition functions with central electric flux, $Z^\tau=\operatorname{Tr}P_0Q^\tau(\Sigma_{23})e^{-\beta H}$ (their (II.33)), prove their symmetry under the exchange of the time extent and the length of the flux direction (Lemma II.6, by the same insertion of the center element on one plaquette in each plane), and bound the Polyakov-loop correlator by the flux partition function through the transfer matrix in the flux direction and its Perron–Frobenius ground state (Lemma II.8). They conclude $\sigma_{\rm tH}\le\sigma_P$ and $\sigma_P(\infty)\le\sigma_W$ for the string tensions defined as limits, and remark that it suffices to prove confinement in 't Hooft's sense. Theorem 2 above is a finite-volume version of that chain with explicit constants. Theorem 1, the bound on the flux ratio from the purity at one box and its propagation by doubling, is not in that paper.
+
 ## 7. Evidence
 
 All files are in [`ledger/evidence/YM-R107`](../ledger/evidence/YM-R107/README.md).
