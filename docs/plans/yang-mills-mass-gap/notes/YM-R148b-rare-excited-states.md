@@ -138,7 +138,11 @@ This follows by restricting the norm to $B$. The lower limit is at least one reg
 
 ### 5. A variant with finite excited energies
 
-The three-state example also works with $\rho=\exp(-(\log100)/m)$ when an exponential estimate in $n/m$ suffices. Then the two physical excited energies $-m\log\rho$ and $-m\log\sigma_1$ are $\log100$ and $\log100+b$. The same seed calculation uses $\rho^m=1/100$ and $Z_{2n}-1\le2e^{-2(\log100)n/m}$. The constant-$\rho$ construction above gives the stronger exponential estimate in $n$.
+The three-state example also works with $\rho=\exp(-(\log100)/m)$ when an exponential estimate in $n/m$ suffices. Then the two physical excited energies $-m\log\rho$ and $-m\log\sigma_1$ are $\log100$ and $\log100+b$. Here $R=1$, so the seed estimate uses $R\rho^m=1/100$ directly. The inequality $m\rho^m\le1/100$ belongs only to the constant-$\rho$ construction. In the variant $\rho^m=1/100$ and $Z_{2n}-1\le2e^{-2(\log100)n/m}$. The constant-$\rho$ construction above gives the stronger exponential estimate in $n$.
+
+### Independent reading
+
+Kimi checked the entire construction at 0d4f4757. Report SHA-256 327a9d115842e7d1ed13e5aeddd7308cb4397f8694d3e179124f97ed81e0d7df accepted the trace, two normalizations, limits and support claim. Its qualification on the one-pair estimate is explicit above. A fixed family here means one regulator-indexed sequence of functions chosen before all the lags. The matrix and mark vary with the regulator, and so does the number of states in the accumulating example.
 
 ## Not done / not checked
 
