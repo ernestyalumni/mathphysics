@@ -7,28 +7,28 @@ Consider the seven-link Wilson conditional law of YM-R239 and YM-R241. For the s
  G(x)=\sum_{i=1}^6|x+b_i|,\qquad
  E=36-\max_{S^3}G,\qquad h=81/20 .
 \]
-For every exterior the central marginal and the joint seven-link law admit Poincaré coefficients bounded by \(P(t)e^{tH}\) for one exterior-independent polynomial \(P\), where
+For every exterior the central marginal and the joint seven-link law admit Poincaré coefficients bounded by \(P(t)e^{tH}\) for one exterior-independent polynomial \(P\), with degrees at most 12 for the center and 14 for the joint law when taken separately. Take \(H=6 B_0+\ell E\) as in Section 3, where
 \[
  H\le \frac {1197}{5000}+\frac9{250}E,\qquad
  H\le \frac{107}{1125}E\quad(E\ge h).                         \tag{1}
 \]
-Using the \(436/t\) bound of YM-R239 on \(E\le h,\ t\ge100\), the single-link and separated joint inverse moment conclusions of YM-R241 hold throughout \(1\le p<1125/107\). This improves \(14013/1600\). The earlier hypotheses on Wilson lattices, coupling and the joint face moment still apply.
+Using the \(436/t\) bound of YM-R239 on \(E\le h,\ t\ge100\), the single-link and separated joint inverse moment conclusions of YM-R241 hold for \(t\ge100\) throughout \(1\le p<1125/107\), under the structural and separated face assumptions of that note. The nonseparated case retains the corresponding restriction on the product of the power and overlap multiplicity. This improves \(14013/1600\). The earlier hypotheses on Wilson lattices, coupling and the joint face moment still apply.
 
 A positive barrier for the limiting potential \(G\) requires a critical point with three independent transverse directions in positive balance. Section 5 gives a quantitative global rank condition and the local Hessian condition. Neither condition suffices for a barrier.
 
 ## Labels
 
-**conjectured**. Paper calculation using the semicircle inequalities in YM-R244 Sections 1 and 2, the aligned estimate of YM-R239 and the joint face moment application of YM-R241. The new steps use a maximizing endpoint to charge the projected transverse directions to its excess price and give (1). The conclusions concern conditional variances and a sufficient moment range.
+**conjectured**. Paper calculation using the semicircle inequalities in YM-R244 Sections 1 and 2, the spin comparison in its Section 4, the local face estimates of YM-R174 and YM-R238, the aligned estimate of YM-R239 and the joint face moment application of YM-R241. The new steps use a maximizing endpoint to charge the projected transverse directions to its excess price and give (1). The conclusions concern conditional variances and a sufficient moment range.
 
 ## Evidence
 
 ### 1. Circle interpolation with a squared transverse projection
 
-Fix a maximizer \(n\) of \(G\) and any other point \(x\in S^3\). Set \(p=(n+x)/2,\ R=|x-n|/2,\ e=(n-x)/(2R)\). Take a two-plane \(P\) perpendicular to \(p,e\), including the case \(p=0\). In particular \(P\perp n\). For a unit \(v\in P\) join \(n\) to \(x\) by the semicircle \(p+R(e\cos\theta+v\sin\theta)\). Its length is \(\pi R\le\pi\).
+For \(x=n\) use the constant path with zero loss. Otherwise fix a maximizer \(n\) of \(G\) and any other point \(x\in S^3\). Set \(p=(n+x)/2,\ R=|x-n|/2,\ e=(n-x)/(2R)\). Take a two-plane \(P\) perpendicular to \(p,e\), including the case \(p=0\). In particular \(P\perp n\). For a unit \(v\in P\) join \(n\) to \(x\) by the semicircle \(p+R(e\cos\theta+v\sin\theta)\). Its length is \(\pi R\le\pi\).
 
 Use one exterior vector \(b\) and put \(m=|p+b|\). The length is constant if \(m=0\). Otherwise put \(\lambda=\min(m,R)\), \(r=\max(m,R)/\lambda\), \(u_0=(p+b)/m\), \(k=r u_0\cdot e,\ w=r u_0\cdot v\). In units of \(\lambda\), write the endpoint lengths as \(A\pm B=\sqrt{1+r^2\pm 2k}\). Define \(A'\) and \(S\) by \(A'\pm S=\sqrt{1+r^2\pm2\sqrt{k^2+w^2}}\). Thus \(A\ge A'\ge r,\ |B|\le1,\ A B=k\).
 
-The affine minorant of YM-R244 Section 2 bounds the length below by its cosine interpolation between endpoint lengths plus a sine coefficient odd in \(v\), minus a nonnegative loss \(L(v)\). In unscaled units that proof gives, whenever \(w\ne0\),
+The affine minorant of YM-R244 Section 2 bounds the length below by its cosine interpolation between endpoint lengths plus a sine coefficient odd in \(v\), minus a nonnegative even loss \(L(v)\). In unscaled units that proof gives, whenever \(w\ne0\),
 \[
  L(v)\le\lambda(A-A')\left(1+\frac{B^2}{2(r^2-B^2)}\right),
  \qquad
@@ -42,7 +42,7 @@ With uniform circular averaging,
  \le \frac{r^2-k^2}{2}
  =\frac{(r^2-B^2)(1-B^2)}{2}.
 \]
-Also \((1-B^2)(1+B^2/(2(r^2-B^2)))\le1\), since \(1+B^2\le2r^2\). Consequently \(H_b=\mathbb E_v L(v)\) satisfies
+Also \((1-B^2)(1+B^2/(2(r^2-B^2)))\le1\), since \(1+B^2\le2r^2\). Since \(\lambda\le R\le1\), it follows that \(H_b=\mathbb E_v L(v)\) satisfies
 \[
  H_b\le\min\left\{\gamma,\frac{\lambda}{4r}\right\},
  \qquad \gamma=\tfrac37(1-2/\pi)<12/77 .
@@ -138,7 +138,7 @@ Set \(P_z=I-z\otimes z\). At a smooth local maximum the derivative and Hessian g
  \sum_i P_z b_i/r_i=0,\qquad
  Q=\sum_i(P_z b_i)\otimes(P_z b_i)/r_i^3 \succeq-\lambda I_{T_z S^3}.
 \]
-The ambient function \(\sum_i\sqrt{1+a_i^2+2 b_i\cdot x}\) is concave on the closed unit ball. If \(\lambda>0\), its supporting plane proves that \(z\) is the unique global maximizer there. If \(\lambda=0\), the point is also a global maximizer. Thus among the two component maxima there is either one with \(\lambda<0\), where \(Q\) is positive definite, or both have \(\lambda=0\). In the latter case the two points have equal projection onto \(S=\operatorname{span}\{b_i\}\) by strict concavity of the square root whenever at least one projected coordinate differs. Dimension four would force equality of the points and dimension at most two would give connected superlevels by the disk argument. Therefore \(\dim S=3\), both points have nonzero normal component to \(S\), and \(P_z\) is injective on \(S\). Again \(Q\) is positive definite. At this critical point the nonzero transverse vectors span the tangent three-space and have a positive weighted sum of zero. This requires at least four nonzero transverse vectors. Neither an exactly regular cone nor uniform relative sizes of individual vectors follows from this argument.
+The ambient function \(\sum_i\sqrt{1+a_i^2+2 b_i\cdot x}\) is concave on the closed unit ball. If \(\lambda>0\), its supporting plane proves that \(z\) is the unique global maximizer there. If \(\lambda=0\), the point is also a global maximizer. A pair with one positive multiplier and one zero is impossible, since uniqueness at the first point contradicts maximality at the second. Throughout \(Q\) is restricted to \(T_z S^3\) and its range is \(P_z S\) with \(S\) the span of the \(b_i\). Thus among the two component maxima there is either one with \(\lambda<0\), where \(Q\) is positive definite, or both have \(\lambda=0\). In the latter case the two points have equal projection onto \(S=\operatorname{span}\{b_i\}\) by strict concavity of the square root whenever at least one projected coordinate differs. Dimension four would force equality of the points and dimension at most two would give connected superlevels by the disk argument. Therefore \(\dim S=3\), both points have nonzero normal component to \(S\), and \(P_z\) is injective on \(S\). Again \(Q\) is positive definite. At this critical point the nonzero transverse vectors span the tangent three-space and have a positive weighted sum of zero. This requires at least four nonzero transverse vectors. Neither an exactly regular cone nor uniform relative sizes of individual vectors follows from this argument.
 
 ## Not done / not checked
 
