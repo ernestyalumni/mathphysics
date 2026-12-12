@@ -41,7 +41,7 @@ In this notation the electric part of the Wilson action is
                 \tfrac12\sum_{j=0}^{n-1}
                      \|X_j-G_j\cdot X_{j+1}\|^2
 \]
-in the real ambient space \(\mathbb R^{4E}\). The magnetic part is \(\sum_j M(X_j)\), where \(M\) is the sum of transverse face prices, invariant under the transverse site action.
+in the real ambient space \(\mathbb R^{4E}\). The coupling \(t\) multiplies both parts in the exponential. The magnetic part is \(\sum_j M(X_j)\), where \(M\) is the sum of transverse face prices, invariant under the transverse site action.
 
 Define \(P_0=1,\ P_{j+1}=P_j G_j\) by pointwise group multiplication. For \(0\le j<n\) let \(Y_j=P_j\cdot X_j\), and set
 \[
@@ -54,7 +54,7 @@ The boundary loop consists of the starting transverse edge, the long path at \(y
          Z_\ell=Y_{0,e}-Y_{\ell,e}\in\mathbb R^4,\qquad
                              |Z_\ell|=d_\ell .                       \tag{4}
 \]
-In particular \(Z_n=Y_{0,e}-(Q\cdot Y_0)_e\), which generally is nonzero. The sum of the electric differences themselves telescopes through the closing edge with exactly the convention of (4). Both formulas remain true for a transverse edge beginning and ending at the same site.
+In particular \(Z_n=Y_{0,e}-(Q\cdot Y_0)_e\), which generally is nonzero. In particular the based boundary is \(Y_{0,e} Q_y Y_{0,e}^{-1}Q_x^{-1}\) at full length. The vector in (4) transforms by the rotations at \(x,y\) of the time-zero frame. When \(x=y\) this is conjugation. Its length is invariant. The sum of the electric differences themselves telescopes through the closing edge with exactly the convention of (4). Both formulas remain true for a transverse edge beginning and ending at the same site.
 
 ### 2. The shifted kernels are contractions between two square roots
 
@@ -139,7 +139,7 @@ For any deterministic \(s\in\mathbb R^4\), set \(h=s/t\) and use (8)–(10). The
 \]
 For any unit coordinate vector or its negative, Chernoff with multiplier \(t u/(2\ell)\) gives an upper tail at \(u/2\) bounded by \(C_1^2(1+t)^3 e^{-tu^2/(8\ell)}\). A vector of length greater than \(u\) has some coordinate of absolute value greater than \(u/2\). Sum over eight signs and coordinates to get (1).
 
-In particular the positive part of \(t d_\ell^2/(8\ell)-\log(C(1+t)^3)\) has upper tail at \(s\ge0\) bounded by \(e^{-s}\). Taking its square root and integrating the tail gives \(L^q\) norm at most \(C'\sqrt q\), proving (2). Equation (3) follows by summing (1) over the specified list. Random selection within a deterministic list is covered on that joint event, at the cost for the full list.
+In particular the positive part of \(t d_\ell^2/(8\ell)-\log(C(1+t)^3)\) has upper tail at \(s\ge0\) bounded by \(e^{-s}\). Taking its square root and integrating the tail gives \(L^q\) norm at most \(C'\sqrt q\), proving (2). Equation (3) follows by summing (1) over the specified list. If this includes all translates the count \(M\) includes those locations. No volume-free maximum bound is asserted. The tail in (1) only needs to be informative for \(u<2\), which requires \(\ell\log(2+t)\lesssim t\) for large \(t\). Random selection within a deterministic list is covered on that joint event, at the cost for the full list.
 
 For example on a patch of a fixed number of dimensions with ordered paths from its lower corner, append one neighboring link and sort it into its own coordinate run. Passing through each later run costs the chord of a straight rectangle of width one, by cancellation and bi-invariance. Suppose each run length is at most \(B\), no longer than its respective period, and all candidate paths and incidences together use at most a fixed polynomial in \(t\) such rectangles. Applying (3) gives simultaneously
 \[
@@ -150,7 +150,7 @@ with probability at least \(1-(2+t)^{-D}\), for every fixed \(D>0\), where \(T_v
 
 ### 5. A simultaneous source form
 
-The same proof gives a possibly useful generalization. Choose a deterministic list of real ambient sources \(s_j\in\mathbb R^{4E}\) on the crossings \(0\le j<n\). Let \(J\) be the union of endpoints of all transverse edges on which any \(s_j\) is nonzero. Then in the coordinates of Section 1,
+The same proof gives a possibly useful generalization. Choose a deterministic list of real ambient sources \(s_j\in\mathbb R^{4E}\) on the crossings \(0\le j<n\). Let \(J\) be the union of endpoints of all transverse edges on which any \(s_j\) is nonzero. The sources are deterministic in the time-zero temporal coordinates of Section 1. The restoration price below grows exponentially with \(|J|\). In these coordinates,
 \[
  \mathbb E_\mu\exp\!\left(\sum_j s_j\cdot(Y_j-Y_{j+1})\right)
     \le [C_1(1+t)^{3/2}]^{|J|}
