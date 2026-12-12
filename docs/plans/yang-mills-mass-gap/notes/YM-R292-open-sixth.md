@@ -88,7 +88,7 @@ The first term takes temporal differences without wrap. The second uses the line
 \]
 The interval exists even at the endpoints by (1). The evaluation norm squared in the precision form is the corresponding inverse diagonal entry. Adding the nonnegative magnetic term can only lower this norm.
 
-Jensen in the Gaussian trial, dropping the favorable mass subtraction from the action, gives
+For a Gaussian trial with density \(g\) and unnormalized integrand \(f\) in these coordinates, \(\log\int f\ge\mathbb E_g(\log f-\log g)\). The expectation of the trial quadratic in the action is \(\tfrac12{\rm Tr}(I-\mu^2K_\mu^{-1})\), bounded by half the number of variables. Dropping this favorable mass subtraction gives
 \[
  \log U_r(t)\ge
       3V(r+1)\log(c_0 t^{-3/2})
@@ -122,7 +122,7 @@ where \(I_B\) is the normalized walk expectation of the exponential of minus \(\
 \]
 Here \(y_e\) on the left denotes the transformed link. The choice will not involve the random walks.
 
-For (7) take a uniformly random root \(b\) in the block and transport along paths in increasing coordinate order, starting at that root. In each direction move monotonically to the required coordinate, allowing either sign. The transformed positive edge \(e\) in direction \(i\), starting at \(x\), can be read by appending this edge to the path to \(x\), moving it back past the steps of directions \(j>i\), and comparing with the path to \(x+\widehat i\). If the \(i\) segment was negative, the appended step cancels its last step. At most \(C\ell\) swaps of perpendicular steps are needed. Each costs the distance of a face from identity by bi-invariance. Thus the squared distance is bounded by \(C\ell\) times the sum of the crossed prices. For each fixed \(ij\) face, \(i<j\), its expected number of uses is at most \(C\ell\). Indeed the starting coordinates below \(j\) must be the face's specified ones. The \(j\)-th starting coordinate has at most \(2\ell\) choices. Above \(j\) the starting coordinates are free, but every root coordinate there must take a specified value. The product of their choice counts cancels those root probabilities. Each \(j\) segment crosses that face at most once per starting position. Summing and taking a root achieving no more than the average proves (7). These rotations leave the walk increments independent, with unchanged central law.
+For (7) take a uniformly random root \(b\) in the block and transport along paths in increasing coordinate order, starting at that root. In each direction move monotonically to the required coordinate, allowing either sign. The transformed positive edge \(e\) in direction \(i\), starting at \(x\), can be read by appending this edge to the path to \(x\), moving it back past the steps of directions \(j>i\), and comparing with the path to \(x+\widehat i\). If the \(i\) segment was negative, the appended step cancels its last step. At most \(C\ell\) swaps of perpendicular steps are needed. Each costs the distance of a face from identity by bi-invariance. Thus the squared distance is bounded by \(C\ell\) times the sum of the crossed prices. For each fixed \(ij\) face, \(i<j\), its expected number of uses is at most \(C\ell\). Indeed the starting coordinates below \(j\) must be the face's specified ones. The \(j\)-th starting coordinate has at most \(2\ell\) choices. Above \(j\) the starting coordinates are free, but every root coordinate there must take a specified value. The product of their choice counts cancels those root probabilities. Each \(j\) segment crosses that face at most once per starting position. Summing and taking a root achieving no more than the average proves (7). These rotations leave the walk increments independent, with unchanged central law. Equivalently \(T_\tau^k1(gy)=T_\tau^k1(y)\) by site invariance. In the swap count for direction \(j\), each coordinate below \(j\) is the target coordinate of the original path to \(x\), while the coordinates above \(j\) still equal their root values. This is the reason the cost is uniform in the starting links.
 
 ### 3. Uniform pinned estimate. Exceptional temporal columns
 
@@ -130,14 +130,14 @@ For each internal spatial edge call the sequence of its values over the \(k\) st
 \[
            \tau\sum_{j=0}^{k-1}|x_{j+1,e}-x_{j,e}|^2/2 > A'\ell .
 \]
-For a fixed \(A'\), independent of \(A\), the exceptional probability is at most
+First fix \(A>2\mathcal D\). We will fix \(A'\) by the incidence constants below and only then take \(t\) sufficiently large depending on \(A,A'\). For a fixed \(A'\), independent of \(A\), the exceptional probability is at most
 \[
          e^{-A'\ell/2}\big(j_0(\tau/2)/j_0(\tau)\big)^k
                     \le e^{-(A'/2-C)\ell}.
 \]
 These events are independent in the normalized electric reference. For a prescribed set \(S\) of exceptional columns, delete every magnetic face touching \(S\) at any time, including its starting and terminal occurrences. The deleted terms are nonnegative. Under the event of exactly this set the exceptional walks can now be integrated out for their probability cost. The remaining column integrals still carry the restriction that they are nonexceptional. In particular no electric factor on them has been dropped.
 
-Write \(x_{j,e}=\Phi(a_{j,e}/\sqrt\tau)y_e\) on a remaining column. Its walk travels distance at most \(\sqrt{2k A'\ell/\tau}\) from the start, by summing the electric differences. Consequently the initial array is \(a_0=0\) and all the other coordinates satisfy \(|a_{j,e}|\le C_{A'}\ell\) for large \(\ell\). This bound is about the given \(y_e\), with no pointwise smallness required of \(y_e-1\).
+Write \(x_{j,e}=\Phi(a_{j,e}/\sqrt\tau)y_e\) on a remaining column. Its walk travels distance at most \(\sqrt{2k A'\ell/\tau}\) from the start, by summing the electric differences. Consequently the initial array is \(a_0=0\) and all the other coordinates satisfy \(|a_{j,e}|\le C_{A'}\ell\) for large \(\ell\). Indeed \(2A'\ell^2/\tau\le1\) eventually, and the inverse formula gives \(|z|\le2|\Phi(z)-1|\) at chord length at most one. This bound is about the given \(y_e\), with no pointwise smallness required of \(y_e-1\).
 
 For each spatial face let \(Y_f=U_f(y)\). The first derivative in the left coordinates of the product \(U_f(x)Y_f^{-1}\) at \(x=y\) is a real linear map into the imaginary quaternion components, denoted by \((d_y a)_f\). Its coefficients are signed orthogonal rotations from multiplying the neighboring factors, including the derivative of the inverse for a reversed link. At identity it is the ordinary incidence \(d_{\rm sp}\). With \(b_f=\sqrt\tau\,{\rm Im}(1-Y_f^{-1})\), expand the scaled face displacement
 \[
@@ -158,7 +158,7 @@ with \(\varepsilon=1/\ell\) gives the lower bound on the remaining scaled action
 \]
 The nonnegative remaining starting magnetic term can be dropped. The error is \(O_{A'}(v)\) for every \(k\le\ell\) since \(\tau\ge t/2\). No sign of a cubic Taylor term is assumed.
 
-After extracting the flat density use the upper bound one on each extra Cayley Haar factor and enlarge the remaining integral to the whole linear space. The normalized Gaussian factors cost at most \(\exp(Cvk/\tau)\) by the estimate on \(j_0\), and the factor \(1-\varepsilon\) in the precision costs \(\exp(Cvk/\ell)\). Completing the square removes \(b_S\) for an upper bound since the shifted least-squares minimum is nonnegative. Define
+After extracting the flat density use the upper bound one on each extra stereographic Haar factor and enlarge the remaining integral to the whole linear space. The normalized Gaussian factors cost at most \(\exp(Cvk/\tau)\) by the estimate on \(j_0\), and the factor \(1-\varepsilon\) in the precision costs \(\exp(Cvk/\ell)\). Completing the square removes \(b_S\) for an upper bound since the shifted least-squares minimum is nonnegative. Define
 \[
          K_y(S)=D_{\rm pin}^*D_{\rm pin}+d_{y,S}^*W_k d_{y,S}
 \]
@@ -175,7 +175,7 @@ The determinant loss in (9) is at most exponential in \(k|S|\), uniformly even f
       \le \log\det(I+C P_D L_0^{-1}P_D)
       \le C' k |D| .                                                \tag{10}
 \]
-The first bound follows by determinant monotonicity, \(\det(I+AB)=\det(I+BA)\), and inverse order after compression. For one time column and color the right determinant is \(\det(L_{\rm one}+CI)/\det L_{\rm one}\), where \(\det L_{\rm one}=1\) and \(\|L_{\rm one}\|\le4\). This proves the bound with all three colors counted. In the application \(B=K_y(\varnothing)-K_y(S)\) is a positive sum over deleted magnetic rows, supported on a bounded spatial neighborhood of \(S\) with at most \(C|S|\) columns. The operator norm is bounded by incidence degree and orthogonal coefficients, independently of \(A'\). Choose \(A'\) large enough that the determinant loss is absorbed with a remaining factor at most \(e^{-\ell |S|}\) in (9). Summing over \(S\) costs at most \((1+e^{-\ell})^{3v}\). We conclude
+The first bound follows by determinant monotonicity, \(\det(I+AB)=\det(I+BA)\), and inverse order after compression. For one time column and color the right determinant is \(\det(L_{\rm one}+CI)/\det L_{\rm one}\), where \(\det L_{\rm one}=1\) and \(\|L_{\rm one}\|\le4\). This proves the bound with all three colors counted. In the application \(B=K_y(\varnothing)-K_y(S)\) is a positive sum over deleted magnetic rows, supported on a bounded spatial neighborhood of \(S\) with at most \(C|S|\) columns. The operator norm is bounded by incidence degree and orthogonal coefficients, independently of \(A'\). Take \(D\) to include every column in a deleted magnetic row, including unaffected columns adjacent to the deleted ones. Padding gives \(K_y(S)\ge L_0\) on the entire column space. For \(|D|\le C_{\rm inc}|S|\) take \(A'/2>C+C'C_{\rm inc}/2+1\), with \(C\) as in (9) and \(C'\) as in (10), so that the determinant loss is absorbed with a remaining factor at most \(e^{-\ell |S|}\) in (9). Summing over \(S\) costs at most \((1+e^{-\ell})^{3v}\). We conclude
 \[
                      \log I_B\le -\tfrac12\log\det K_y(\varnothing)+Cv .
                                                                     \tag{11}
@@ -222,7 +222,7 @@ For \(w\in(0,1)\) define \(B(w)\) as free link heat of time \(-\log w/12\) follo
 \[
                 k_{-\log w/12}(x_e,g_i y_e g_j^{-1}),
 \]
-where \(k\) is the single-link sphere heat kernel. For \(h\) sufficiently small these link weights are in \([1/2,2]\) and their first spatial log derivatives are bounded by an absolute constant, by the convergent heat series. All site integrals below use independent spin fields for different heat couplings.
+where \(k\) is the single-link sphere heat kernel. For \(h\) sufficiently small these link weights are in \([1/2,2]\) and their first spatial log derivatives are bounded by an absolute constant, by the convergent heat series. All site integrals below use independent spin fields for different heat couplings. All four arms and both joins have one common spatial torus of integral periods.
 
 Take two paths of length \(r\) in each direction between two joins. At the first join put
 \[
@@ -258,7 +258,7 @@ Removing the bounded number of heat joins in both numerator and denominator of a
 \]
 The two determinant terms in (3) cancel and the kinetic integrals give the displayed \(9/2\), proving the first inequality.
 
-For the second inequality first soften **one layer** \(L_j\), \(0\le j<\ell\). Removing the joins gives the ratio with numerator \(\langle1,T_t^j T_{t/2} T_t^{r-j-1}1\rangle\). By symmetry and positivity this implies
+For the second inequality first soften **one layer** \(L_j\), \(0\le j<\ell\). Removing the joins gives the ratio with numerator \(\langle1,T_t^j T_{t/2} T_t^{r-j-1}1\rangle\). Move the left power to \(1\), bound that factor by \(\|T_t^j1\|_\infty\), and use the symmetric positive kernel of \(T_{t/2}\) to obtain \(\|T_{t/2}1\|_\infty U_{r-j-1}(t)\) in the remaining integral. Use \(U_{r-j-1}/U_r\le U_r^{-(j+1)/r}\). This gives
 \[
     \mathbb E_p e^{t L_j/2}
         \le e^{CV}\,\|T_t^j1\|_\infty
@@ -275,13 +275,13 @@ Here is the spatial comparison used in (14) and below. For a set of selected ord
 \]
 In a spatial slicing direction keep all the ordinary transverse links, including temporal links, in the plane state, and the site spins of all heat couplings. A heat interaction crossing the slab has the equivalent form
 \(k_\tau(g_i,x_e g_j y_e^{-1})\).
-It is a positive semidefinite kernel on the spins when the two crossing links are identity. Restoring the crossing links acts by the site rotations of the adjacent endpoints on the two sides of that spin. An endpoint participating in two couplings acts on both spins. Each kernel is invariant under simultaneous rotations of the two planes. The other crossing kernels are the positive exponential tensors with the remaining nonnegative Wilson coefficients. Integrating crossing links is therefore a commuting gauge projection. The internal factors from a cube in one slab have identical patterns on the two planes, including the electric faces based on transverse edges. All remaining internal interactions can be divided equally between the incident slabs. Thus each slab is positive semidefinite and Hilbert–Schmidt. Schatten Hölder in the chosen spatial direction bounds the product trace by the geometric mean of traces with each slab repeated. Repetitions in the three spatial directions fix the three cube indices successively, just as in YM-R281 (10), proving (16). This argument uses no fractional powers of an integrated heat kernel.
+It is a positive semidefinite kernel on the spins when the two crossing links are identity. Restoring the crossing links acts by the site rotations of the adjacent endpoints on the two sides of that spin. An endpoint participating in two couplings acts on both spins. Each kernel is invariant under simultaneous rotations of the two planes. The other crossing kernels are the positive exponential tensors with the remaining nonnegative Wilson coefficients. Integrating crossing links is therefore a commuting gauge projection. The internal factors from a cube in one slab have identical patterns on the two planes, including the electric faces based on transverse edges. All remaining internal interactions can be divided equally between the incident slabs. Thus each slab is positive semidefinite and Hilbert–Schmidt. Schatten Hölder in the chosen spatial direction bounds the product trace by the geometric mean of traces with each slab repeated. Repetitions in the three spatial directions fix the three cube indices successively, just as in YM-R281 (10), proving (16). This argument uses no fractional powers of an integrated heat kernel. YM-R303 (4) gives the full plane operator \(M_{b_j}\Pi D_j\Pi M_{b_j}\). Here the cube terms stay within their own slab and the other internal terms are split by halves. Nonnegative crossing coefficients would permit \(\gamma\le1\) in (16). The other estimates in (14) only require the smaller range.
 
 For one selected step \(j\), one incident cube, and \(\gamma=1/2\), each of the relevant face prices is covered with coefficient at least \(1/4\). Apply (15)–(16) to obtain the second line of (14). The same proof works at the far end of the selected arm by reversing its links. Thus we have uniform bounds of every fixed order for \(\sqrt t|U_f-1|\) on every face used in the next sections.
 
 ### 6. The finite curl projection and a bound on its individual potentials
 
-Take four patches, one at each incident ordinary endpoint of \(W_p\), with identical spatial position for their target face. Each patch has spatial sites \(\{0,\ldots,\ell-1\}^3\) and depths \(0,\ldots,\ell\) measured inward. Center the target face in the bottom spatial plane away from the lateral sides. Use the direct sum of these patch spaces. In each patch give magnetic faces weight \(1/2\) at both temporal ends and all other faces weight one. Write \(w_i\) for the weight of each scalar face and color index, and use \(\|\cdot\|_w\) for the weighted Euclidean norm. Let \(d_B\) be the full box curl. Its restriction \(d\) uses test links that are not tangent to any lateral side and not tangent to the top at depth \(\ell\). Bottom tangential links are allowed except on lateral sides. In particular every incident ordinary face of an allowed link is included with its actual weight. The allowed curls are zero on top magnetic faces.
+Take four patches, one at each incident ordinary endpoint of \(W_p\), with identical spatial position for their target face. Each patch has spatial sites \(\{0,\ldots,\ell-1\}^3\) and depths \(0,\ldots,\ell\) measured inward. Center the target face in the bottom spatial plane away from the lateral sides. Use the direct sum of these patch spaces. In each patch give magnetic faces weight \(1/2\) at both temporal ends and all other faces weight one. Write \(w_i\) for the weight of each scalar face and color index, and use \(\|\cdot\|_w\) for the weighted Euclidean norm. Let \(d_B\) be the full box curl. Its restriction \(d\) uses test links that are not tangent to any lateral side and not tangent to the top at depth \(\ell\). Take \(\ell\ge4\). Bottom tangential links are allowed except on lateral sides. The top magnetic half matches the price covered by the first \(\ell\) layers. The remaining ordinary half there cannot enter the variation since its tangential links are not tested. In particular every incident ordinary face of an allowed link is included with its actual weight. The allowed curls are zero on top magnetic faces.
 
 Let \(\Pi\) project onto \({\rm ran}\,d\) in the weighted metric and set \(P=I-\Pi\). The dimension on a single patch is \(d_*=9\ell(\ell-1)(\ell-2)^2\). Indeed subtract the gradient of the negative sum of the remaining temporal entries up to the top on each vertical line. The potential vanishes at the top and along the spatial sides, so the new field is allowed and has zero temporal component. Its spatial entries are determined by their successive temporal differences down from zero at the top. Hence the curl is injective on these representatives. Count three colors, three spatial directions, \(\ell-1\) positions in the link direction, \(\ell-2\) positions in each other spatial direction, and \(\ell\) depths.
 
@@ -323,9 +323,9 @@ Use an ordered monotone tree from the lower corner of each patch, with ordinary 
    a_e=\sqrt t\,{\rm Im}\widehat U_e,\qquad
    G=\Pi X,\qquad U=P X .
 \]
-The \(U\) without link subscripts here is the residual field. The estimates below are uniform in the varying join \(p\in[0,h]\) when \(h\le h_0\). All \(L^j\) bounds on random variables refer to the normalized field law of Section 5, for each fixed finite moment order \(j\ge2\).
+The \(U\) without link subscripts here is the residual field. For example take the tree in the order of increasing spatial coordinates followed by inward time. The estimates from this point through (24) only need \(\ell^3\le\sqrt t,\ r\ge\ell\) and the uniform moment inputs (14) with bounded heat derivatives. The stronger length in (1) paid for the extra open slice after (5). The estimates below are uniform in the varying join \(p\in[0,h]\) when \(h\le h_0\). All \(L^j\) bounds on random variables refer to the normalized field law of Section 5, for each fixed finite moment order \(j\ge2\).
 
-The second line of (14) gives \(\|\widehat U_f-1\|_{L^j}\le C_j/\sqrt t\) and \(\|X_f\|_{L^j}\le C_j\) everywhere on the patches. Appending one link to the tree path to its tail crosses at most \(C\ell\) higher steps. Hence
+The second line of (14) gives \(\|\widehat U_f-1\|_{L^j}\le C_j/\sqrt t\) and \(\|X_f\|_{L^j}\le C_j\) everywhere on the patches. Appending one link to the tree path to its tail and moving it back through the later coordinate segments crosses at most \(4\ell\) higher steps. Each swap inserts one conjugate of the corresponding oriented face or its inverse. After the swaps the ordered path to the head cancels, giving \(|\widehat U_e-1|\le\sum_{\text{swaps}}|\widehat U_f-1|\) by bi-invariance. Hence
 \[
        \|\widehat U_e-1\|_{L^j}\le C_j\ell/\sqrt t,\qquad
        X=d_B a+\xi,\qquad
@@ -346,7 +346,7 @@ Indices here are scalar face and color indices. The estimates are needed for **c
 
 For the first line the direct face derivative in a transported frame inserts the signed imaginary color on incidence, with \(L^j\) error \(C_j\ell/\sqrt t\) by (18). In the derivative of the chord price this is paired with the scaled face deviation, which has bounded higher moments by (14). Differentiating the face's conjugating transport does not change its price. There is bounded incidence per link, with exactly the weights of the allowed curl. An incident heat factor has bounded one-link log derivative before division by \(\sqrt t\). Summation with \(\|z_i\|_1\le C\ell\) gives the first line since \(\langle X,dz_i\rangle_w=\langle X,h_i\rangle_w=G_i\).
 
-For the derivative of \(X\) itself, the direct error on each output component is \(O_{L^j}(\ell/\sqrt t)\) because only a bounded number of incident links enter and \(\|z_i\|_\infty\le C\). Differentiating the base frame gives a commutator with that face, costing at most \(C_j/\sqrt t\) in \(L^j\) per unit input after removing the scale of \(X\). Its sum over the path is at most \(C_j\ell/\sqrt t\) by the \(L^1\) coordinate bound in (17). Therefore
+For the derivative of \(X\) itself, the direct error on each output component is \(O_{L^j}(\ell/\sqrt t)\) because only a bounded number of incident links enter and \(\|z_i\|_\infty\le C\). For a tree link varied by \(g_v^{-1}b g_v\), the transport to each descendant changes by \(g_u\mapsto e^{sb}g_u\), while paths not using that link stay fixed. A non-tree link changes no base frame. Thus the frame term for an affected face is a commutator \([b,\widehat U_f]=[b,\widehat U_f-1]\) before scaling, costing at most \(C_j/\sqrt t\) in \(L^j\) per unit input after removing the scale of \(X\). Its sum over the path is at most \(C_j\ell/\sqrt t\) by the \(L^1\) coordinate bound in (17). Therefore
 \[
                \sup_k\|(\mathcal L_i X-h_i)_k\|_{L^j}
                                            \le C_j\ell/\sqrt t .
@@ -430,7 +430,7 @@ The latter bound uses the residual derivative in (19). Thus replacing \(|X_f|^2\
         =O(1/\ell),
  \end{aligned}
 \]
-where each subscript now identifies the matched magnetic face in that field. The last bound uses (23) and Cauchy–Schwarz. Finally \(2t p_f=|X_f|^2+t p_f^2\), with \(\|t p_f^2\|_{L^2}\le C/t\) by (14). We have proved the per-face signed estimate
+where each subscript now identifies the matched magnetic face in that field. The last bound uses (23) and Cauchy–Schwarz. Finally \(p_f=1-\chi_f/2\) with \(\chi_f={\rm Tr}\,U_f\), and \(|{\rm Im}\,U_f|^2=2p_f-p_f^2\). Thus \(2t p_f=|X_f|^2+t p_f^2\), with \(\|t p_f^2\|_{L^2}\le C/t\) by (14). This error is absorbed since \(\ell\le t\). We have proved the per-face signed estimate
 \[
    \left|\mathbb E_p[(p_f(x_1)-p_f(x_2))(p_f(y_1)-p_f(y_2))]\right|
                                       \le C/(t^2\ell).              \tag{24}
