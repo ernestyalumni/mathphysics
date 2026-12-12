@@ -15,7 +15,7 @@ All trace lengths use **the same spatial torus and coupling**. The pinned inform
                       \frac{\log(S_{m-2u}/S_m)}{u-j}.
  \end{aligned}}                                                     \tag{1}
 \]
-There is a single decreasing nonnegative sequence whose differences give all the increments exactly. We derive the full budget including the discarded divergences. In particular on a fixed fraction of the first half of the pinned arc, each increment per spatial site costs at most \(C(1+\log(1+t))/m\). The full sum can be much larger than one increment.
+There is a single nonincreasing nonnegative sequence \(g_n\) whose spaced differences give all the increments exactly. The increments themselves need not be treated as decreasing. We derive the full budget including the discarded divergences. In particular on a fixed fraction of the first half of the pinned arc, each increment per spatial site costs at most \(C(1+\log(1+t))/m\). The full sum can be much larger than one increment.
 
 A second test uses just one normalized transfer kernel,
 \[
