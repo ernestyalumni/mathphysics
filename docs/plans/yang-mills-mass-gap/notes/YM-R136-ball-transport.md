@@ -17,13 +17,13 @@ For \(d=4\) this gives the sharp constant \(1/4\) already stated in the literatu
 
 ## Labels
 
-Paper derivation, awaiting independent review. The last uniform inequality for \(d=4\) is a prior result. No priority claim is made for the remaining formulations. The Wilson application here concerns a single conditional distribution and the fixed-background slab.
+Paper derivation with independent review in YM-R133r. The last uniform inequality for \(d=4\) is a prior result. No priority claim is made for the remaining formulations. The Wilson application here concerns a single conditional distribution and the fixed-background slab.
 
 ## Evidence
 
 ### Boundary flux and the transverse directions
 
-Work first at \(k>0\) and set \(p=d-1\). In the unit ball write \(x=te+y,\ y\perp e,\ q=1-t^2\) and \(H=\exp(kt)\). Let \(Z=\int_{\partial B}H\,dS\) and \(J=\int_B H\,dx\), with unnormalized area and volume. The divergence theorem applied to \(He\) gives \(J/Z=m/k=a(k)\). For a unit \(u\perp e\) the same theorem applied to \(H(u\cdot x)u\) gives \(\mathbb E_h(u\cdot X)^2=J/Z\). The transverse means vanish by reflection. Thus \(pa(k)=1-\mathbb E_h t^2\). The expectation of \(t^2\) after tilting is at least its uniform value \(1/d\), since the even weight \(\cosh(kt)\) and \(t^2\) are increasing functions of \(|t|\). This follows by integrating the product of their differences at two independent uniform points. Hence \(a(k)\le1/d\), strictly for \(k>0\).
+Work first at \(k>0\) and set \(p=d-1\). In the unit ball write \(x=te+y,\ y\perp e,\ q=1-t^2\) and \(H=\exp(kt)\). Let \(Z=\int_{\partial B}H\,dS\) and \(J=\int_B H\,dx\), with unnormalized area and volume. The divergence theorem applied to \(He\) gives \(J/Z=m/k=a(k)\). For a unit \(u\perp e\) the same theorem applied to \(H(u\cdot x)u\) gives \(\mathbb E_h(u\cdot X)^2=J/Z\). The transverse means vanish by reflection. Thus \(pa(k)=1-\mathbb E_h t^2\). The expectation of \(t^2\) after tilting is at least its uniform value \(1/d\), since the even weight \(\cosh(kt)\) and \(t^2\) are increasing functions of \(|t|\). This follows by integrating the product of their differences at two independent uniform points. For \(k>0\) both functions are strictly increasing on the support of a nonconstant random variable, so the covariance is positive. Hence \(a(k)\le1/d\), strictly for \(k>0\).
 
 For transverse \(u\), the divergence-free field \(Hu\) has normal component \(H(u\cdot x)\) at the sphere. We seek a comparable field for the longitudinal centered coordinate \(t-m\).
 
@@ -90,7 +90,7 @@ Extend \(G\) to Euclidean space with the same Lipschitz constant by the infimum 
    =a(k)|\mathbb E(\nabla G\cdot V)|
    \le a(k)\sqrt{\mathbb E|V|^2}.
 \]
-Pass to the limit on the boundary. This proves (1). At zero field use the constant vector \(V=v\) directly, or take \(k\downarrow0\). For transverse unit \(u\), \(G=u\cdot x\) and \(v=u\) give equality. The derivative of \(\mathbb E_h G\) in direction \(v\) is exactly the covariance in (1). Integrating it on the segment and applying Kantorovich–Rubinstein duality gives (2). Taking \(h=0,\ h'=\varepsilon v\) and the linear test along \(v\) proves sharpness at zero.
+Pass to the limit on the boundary. This proves (1). At zero field use the constant vector \(V=v\) directly, or take \(k\downarrow0\). For transverse unit \(u\), \(G=u\cdot x\) and \(v=u\) give equality. The derivative of \(\mathbb E_h G\) in direction \(v\) is exactly the covariance in (1). The ratio \(J/Z\) is continuous at zero by dominated convergence, with value \(1/d\). The segment may therefore cross the origin. Integrating the derivative on the segment and applying Kantorovich–Rubinstein duality gives (2). Taking \(h=0,\ h'=\varepsilon v\) and the linear test along \(v\) proves sharpness at zero.
 
 ### Fixed-background application and sources
 

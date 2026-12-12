@@ -15,7 +15,7 @@ Every subleading eigenvalue has ratio at most \(1/\theta\). The isotropic range 
 
 ## Labels
 
-Paper estimate under the chordal theorem of YM-R136. Independent review pending. It controls a growing slice at fixed coupling. The allowed range is bounded and does not reach the physical continuum trajectory.
+Paper estimate under the chordal theorem of YM-R136. See the independent paper review YM-R133r. It controls a growing slice at fixed coupling. The allowed range is bounded and does not reach the physical continuum trajectory.
 
 ## Evidence
 
@@ -28,7 +28,14 @@ Use the temporal-gauge representation of YM-R96. Let \(X,Y\) be the spatial link
 \]
 where \(\tau=\operatorname{ReTr}/2\). The continuous kernel is strictly positive pointwise and positive semidefinite. Indeed, the electric factor has the Gram expansion into tensor powers of the concatenated link vector with weights \(\beta_t^j/j!\). Multiplying those features by \(h\) gives an integrable squared feature norm \(A(X,X)\). Thus the feature map factors the integral operator as \(B^*B\) with \(B\) Hilbert–Schmidt, including the diagonal trace identity at time one. For higher powers the cyclic integral follows by kernel composition and the Hilbert–Schmidt trace formula.
 
-Let \(P\) be site gauge averaging. Simultaneously transforming \(X,Y\) preserves each electric scalar product and the magnetic action, so \(AP=PA\). Integration over the temporal links in each layer instead of setting them to identity gives exactly \(AP\). Therefore \(Z_m=\operatorname{Tr}(PA^m)\). The positive top eigenfunction \(\phi\) of \(A\), normalized by \(\int\phi^2\,d\mu=1\), is continuous and simple. Indeed taking the absolute value strictly improves the top Rayleigh quotient of any sign-changing real vector, and application of the kernel makes a nonnegative nonzero eigenfunction strictly positive everywhere. Uniqueness makes \(\phi\) gauge invariant. Thus \(\lambda_0\) is common to the two transfers and
+Let \(P\) be site gauge averaging. Simultaneously transforming \(X,Y\) preserves each electric scalar product and the magnetic action, so \(AP=PA\). Integration over the temporal links in each layer instead of setting them to identity gives exactly \(AP\). Therefore \(Z_m=\operatorname{Tr}(PA^m)\). In particular the time-one trace includes the temporal links. Expanding the squared norm of the gauge-averaged feature and combining the two Haar averages by simultaneous gauge invariance gives
+\[
+ \operatorname{Tr}(PA)=\operatorname{Tr}(P B^*B P)=\|BP\|_{\rm HS}^2
+ =\iint A(X,X^g)\,d\mu(X)\,dg.
+\]
+This is precisely the Wilson integral for a single time layer.
+
+The positive top eigenfunction \(\phi\) of \(A\), normalized by \(\int\phi^2\,d\mu=1\), is continuous and simple. Indeed taking the absolute value strictly improves the top Rayleigh quotient of any sign-changing real vector, and application of the kernel makes a nonnegative nonzero eigenfunction strictly positive everywhere. Uniqueness makes \(\phi\) gauge invariant. Thus \(\lambda_0\) is common to the two transfers and
 \[
              \lambda_0^m\le Z_m\le\operatorname{Tr}A^m.                 \tag{3}
 \]
@@ -38,7 +45,7 @@ An additive constant in each plaquette price only rescales the one-step transfer
 
 Let \(K_m\) denote the kernel of \(A^m\). For now \(m\ge2\). Fix end slices \(X,Y\), and in the interior integrate with the Gibbs law of the strip from time 0 to \(m\). We may allow terminal \(Y_e\) anywhere in the closed unit ball by removing the factor \(h(Y)\) and retaining just its electric interaction. The density remains continuous and strictly positive. The same terminal field is used for the two initial slices \(X,X'\).
 
-Each interior spatial link has a tilted \(S^3\) conditional law. A magnetic staple is the product of three unit quaternions, with inversion and orientation as appropriate. Each of its arguments has chord Lipschitz constant one. There are four spatial staples of three other links each, and two electric neighbors of one link each. R136 (2) therefore bounds the influence matrix \(D\) between interior links by \(k_s\) per spatial occurrence and \(k_t\) per electric occurrence. Count incidences with multiplicity. Changing the initial slice contributes a vector \(b_i=2k_t\) on the first interior layer, zero elsewhere. The bound is uniform in the common terminal field.
+Each interior spatial link has a tilted \(S^3\) conditional law. A magnetic staple is the product of three unit quaternions, with inversion and orientation as appropriate. Each of its arguments has chord Lipschitz constant one. There are four spatial staples of three other links each, and two electric neighbors of one link each. R136 (2) therefore bounds the influence matrix \(D\) between interior links by \(k_s\) per spatial occurrence and \(k_t\) per electric occurrence. Count incidences with multiplicity. Changing the initial slice contributes a vector \(b_i=2k_t\) on the first interior layer, zero elsewhere, since \(|X_e-X'_e|\le2\). The bound is uniform in the common terminal field.
 
 Here is a finite proof of the comparison. For a separately Lipschitz function \(F\) on the interior, let \(\delta_i(F)\) be its coordinate Lipschitz constants. Let \(H,H'\) be random single-link conditional averaging for the two strips, with stationary laws \(\nu,\nu'\). For \(s=E(m-1)\), put \(B=(1-1/s)I+D/s\), with \(D_{ij}\) measuring the effect of changing \(j\) when resampling \(i\). A single replacement gives the componentwise inequalities
 \[
@@ -63,11 +70,11 @@ For \(m=1\) the left side is the absolute value of
 
 Normalize \(p(X,Y)=K_m(X,Y)/(\lambda_0^m\phi(X)\phi(Y))\) against probability \(\phi^2\,d\mu\). Each row and column integrates to one. The factors cancel in (4). Integrate
 \(p(X,Y)p(X',Y')\le e^{\Delta_m}p(X,Y')p(X',Y)\)
-over the two independent primed variables. This gives \(p(X,Y)\le e^{\Delta_m}\), including the diagonal. Its diagonal integral is \(\operatorname{Tr} A^m/\lambda_0^m\), so (3) proves the first bound of (2). Its second bound uses \(Z_{2m}\ge\lambda_0^{2m}\) and the nonnegative physical spectrum. For each other eigenvalue of \(A\), \((\lambda/\lambda_0)^m\le e^{\Delta_m}-1\). Take \(m\)-th roots at **fixed** \(L\) and let \(m\to\infty\). The physical spectrum is a submultiset.
+over the two independent primed variables. This gives \(p(X,Y)\le e^{\Delta_m}\), including the diagonal. Its diagonal integral is \(\operatorname{Tr} A^m/\lambda_0^m\), so (3) proves the first bound of (2). Its second bound uses \(Z_{2m}\ge\lambda_0^{2m}\) and the nonnegative physical spectrum. For each other eigenvalue of \(A\), \((\lambda/\lambda_0)^m\le e^{\Delta_m}-1\). Take \(m\)-th roots at **fixed** \(L\) and let \(m\to\infty\). This bounds the ratio on the auxiliary transfer first. The nonzero physical spectrum is a submultiset, with the same leading eigenvalue.
 
 ### One explicit growing box
 
-At \(\beta_s=\beta_t=1/4\), choose \(\theta=7/2\). Indeed \(12+7/2+2/7<16\). On \(L=2m\) the cost is bounded by \(48m^3(2/7)^{m-1}\). Already \(80\cdot48\cdot14^3\cdot2^{13}<7^{13}\), and the successive ratio for \(m\ge14\) is at most \((15/14)^3(2/7)<1\). Thus the full cost is below \(1/80\) for every \(m\ge14\) at this fixed coupling. This is a direct bound for the growing family. Other fixed-coupling certificates can give better endpoints.
+At \(\beta_s=\beta_t=1/4\), choose \(\theta=7/2\). Indeed \(12+7/2+2/7<16\). On \(L=2m\) the second quantity in (2), the collision cost, is bounded by \(48m^3(2/7)^{m-1}\). Already \(80\cdot48\cdot14^3\cdot2^{13}<7^{13}\), and the successive ratio for \(m\ge14\) is at most \((15/14)^3(2/7)<1\). Thus the full cost is below \(1/80\) for every \(m\ge14\) at this fixed coupling. This is a direct bound for the growing family. Other fixed-coupling certificates can give better endpoints.
 
 ### A two-spin consequence
 
