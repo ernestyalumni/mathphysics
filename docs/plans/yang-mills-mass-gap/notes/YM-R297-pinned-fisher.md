@@ -123,7 +123,7 @@ For a specified spatial link \(e\) write \(\nabla_{z_e}\) for the four real comp
         &\le C\frac{1+\log(1+t)}m .                                \tag{6}
  \end{aligned}
 \]
-The divisors are \(3V\) and \(6V\), respectively. Here \(P\) is omitted in the unpinned experiment. The same estimates add over any deterministic set of links. They need no comparison of off-diagonal Fisher entries of different links.
+The divisors are \(3V\) and \(6V\), respectively. For the second inequality use YM-R296 Section 3. In the shifted convention \(Z_1\le1\), and the constant trial in the one-step Rayleigh quotient restricted to \(7V\) links at chord distance at most \((1+t)^{-1/2}\) from identity gives \(\lambda\ge e^{-48V}[c(1+t)^{-3/2}]^{7V}\) with an absolute \(c>0\). Thus \(\log(S_{m-2u}/S_m)\le\log S_1\le CV(1+\log(1+t))\). The paired conditional increments alone would not provide this absolute allowance. Here \(P\) is omitted in the unpinned experiment. The same estimates add over any deterministic set of links. They need no comparison of off-diagonal Fisher entries of different links.
 
 For instance, for any measurable \(|f(P,Y)|\le1\) the derivative of its posterior mean in the observed link equals the posterior mean of \(f\) times the score **inside** that conditional expectation. Conditional Jensen proves (6) for its squared derivative. More precisely, for event probability \(h=\Pr(Y\in E\mid P,Z)\),
 \[
