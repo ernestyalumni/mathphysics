@@ -24,7 +24,7 @@ There is a conditional version of the first estimate when the weights depend on 
 
 ## Labels
 
-**conjectured**. Finite paper argument. The rate proof uses the first action estimate of YM-R161b (1), the cell comparison YM-R174 (1), the reflected mark identity YM-R269 (2), and the deterministic box and Gaussian estimates of YM-R272. The tail bound (2) uses only the Wilson density, the reflected conditional means and the site gauge symmetry. No measurement, code validation, formal verification or physical gap claim.
+**conjectured**. Finite paper argument. The rate proof uses the first action estimate of YM-R161b (1), the cell comparison YM-R174 (1), the score convention in YM-R266, the moments of YM-R267 (2), the reflected mark identity YM-R269 (2), and the moment and deterministic estimates of YM-R272 Sections 1 and 3–6, including their use of YM-R267 (7). The tail bound (2) uses only the Wilson density, the reflected conditional means and the site gauge symmetry. No measurement, code validation, formal verification or physical gap claim.
 
 ## Evidence
 
@@ -43,7 +43,7 @@ For a relative link \(e\) and basis color \(a\), use the left derivative \(\part
 \[
                 W_{e,a}=\sqrt t\,\partial_{e,a}S=d^*F|_{e,a}+R_{e,a}.
 \]
-For the central spatial links of YM-R272 Section 4, rotate \(G^\pm/\sqrt t\) by \(\operatorname{Ad} g_x\) at each tail in the box, using the corresponding time slice as \(X\). Denote these vectors by \(Y^\pm\). The Gaussian linear maps \(L^\pm\) are those of YM-R272 Section 5. Write \(J\) for restriction from relative links to these output links. The sum of the two log gradients is exactly the full log density derivative on these coordinates. Consequently
+For the central spatial links of YM-R272 Section 4, rotate \(G^\pm/\sqrt t\) by \(\operatorname{Ad} g_x\) at each tail in the box, using the corresponding time slice as \(X\). Denote these vectors by \(Y^\pm\). A rotated component in direction \(a\) is the derivative in the original left generator \(g_x^{-1}a g_x\) divided by \(\sqrt t\). The rotation is evaluated at the given configuration before differentiating the weight. The Gaussian linear maps \(L^\pm\) are those of YM-R272 Section 5. Write \(J\) for restriction from relative links to these output links. The sum of the two log gradients is exactly the full log density derivative on these coordinates. Consequently
 \[
           (Y^++Y^-)/2=-JW/2,\qquad (L^++L^-)/2=-Jd^*/2 .           \tag{4}
 \]
@@ -97,7 +97,7 @@ From the Gaussian and harmonic estimates of YM-R272 Sections 3–6,
              C_p\ell^4\left(\ell^{-4}+R_0^{-4}+
                                       (R_0/\ell)^{4p}\right).       \tag{8}
 \]
-Indeed \(\Pi=C_\infty-H\), where the infinite Gaussian curl compression gives the squared spatial predictor error and \(H\) has central diagonals bounded by \(C\ell^{-4}\). In the subtracted part only \({\rm Tr}(B_a H B_a^*)\) needs an upper bound and \(B_a\) is local. These uses are purely deterministic comparisons of covariance matrices.
+In detail \(B_s\pm B_a=L^\pm-K\), and analogously \(A_s\pm A_a=Y^\pm-KF\). For a symmetric covariance, expanding the trace of \((B_s+B_a)\Pi(B_s-B_a)^*\) gives the displayed difference since the mixed traces agree. Now \(\Pi=C_\infty-H\), where the infinite Gaussian curl compression gives the squared spatial predictor error and \(H\) has central diagonals bounded by \(C\ell^{-4}\). In the subtracted part only \({\rm Tr}(B_a H B_a^*)\) needs an upper bound and \(B_a\) is local. These uses are purely deterministic comparisons of covariance matrices.
 
 For the actual symmetric residual set \(P=Dd\). The exact formula is
 \[
@@ -142,11 +142,11 @@ Take a second box of side \(4\ell\) centered to place the entire original box, w
                        +\ell^{-4}+\ell^4/t\right)
    \le C b_\ell .                                                   \tag{13}
 \]
-Indeed the corresponding sum for \(F'\) is at most \(2t\,\mathbb ES/(mV)\le9+C/\min(m,\lfloor t^{1/12}\rfloor)\) by translation invariance and YM-R161b (1). The corresponding sum for \(\Pi'\) is at least \(9-C\ell^{-4}\) since the infinite projection has total diagonal nine per site and the removed \(H'\) has small central diagonals. Use \(\ell^5\le t\) for the last inequality in (13). Each individual term on the left is therefore bounded as well. On the other hand
+Indeed the corresponding sum for \(F'\) is at most \(2t\,\mathbb ES/(mV)\le9+C/\min(m,\lfloor t^{1/12}\rfloor)\) by translation invariance and YM-R161b (1) with lower endpoint \(T=t\). The corresponding sum for \(\Pi'\) is at least \(9-C\ell^{-4}\) since the infinite projection has total diagonal nine per site and the removed \(H'\) has small central diagonals. Use \(\ell^5\le t\) for the last inequality in (13). Each individual term on the left is therefore bounded as well. On the other hand
 \[
           \mathbb E[(D')^*W'(W')^*D']=\Pi'+O_{\rm op}(\ell^4/t).
 \]
-This is (5) and the norm bound on \(D'\). For any deterministic real array \(v\) on these interior face coordinates, (13) and Cauchy–Schwarz give
+This uses (5) and the norm bound on \(D'\). For any deterministic real array \(v\) supported on faces based at sites of the original box, (13) and Cauchy–Schwarz give
 \[
                    \mathbb E|v^*F'|^2
                       \le C\big(\|v\|_2^2+b_\ell\|v\|_1^2\big).     \tag{14}
@@ -163,7 +163,12 @@ up to a deterministic sign, where \(P,Q_1\) are products of \(O(\ell)\) internal
 \]
 with deterministic signs. Apply (14) in each color. The resulting upper bound on \(t\mathbb E|\widehat U_e-1|^2\) is \(C(\ell+b_\ell\ell^2+\ell^6/t)\le C b_\ell\ell^2\). No replacement of the original frame by the primed one is made inside an unrotated scalar component.
 
-For the fourth moment, YM-R174 (1) and the integrated first-action estimate used in YM-R267 (2) give for every deterministic face set \(L\)
+For the fourth moment, write \(W_{\rm vol}=mV\) to distinguish the site count from the score vector. Apply YM-R161b (1) with lower endpoint \(T=t/2\) as in YM-R267 (2). Uniformly on this interval of couplings we have \(v\mathbb E_v S/W_{\rm vol}\le 5\) eventually. Thus
+\[
+ (Z(t/2)/Z(t))^{1/W_{\rm vol}}
+       =\exp\left(\int_{t/2}^t\mathbb E_v S\,dv/W_{\rm vol}\right)\le 2^5.
+\]
+By YM-R174 (1), charging at most four cells per face gives for every deterministic face set \(L\)
 \[
                 \mathbb E\exp\left(\tfrac12 t\sum_{f\in L}c_f\right)
                         \le 2^{20|L|}.                              \tag{15}
@@ -234,9 +239,9 @@ Translate each spatial link of \(X\) by \(\exp(su_e)\) on the left, keeping all 
 \]
 Indeed the density at the translated field with \(s=\lambda/\sqrt t\) is at least its original value times \(\exp(\lambda u\cdot L/\sqrt t-9\lambda^2|u|^2)\), and the translated density integrates to one.
 
-By reflection, \(2g=\mathbb E[L\mid X,Z]\), \(2b=\mathbb E[L\mid X]\). Apply Cauchy–Schwarz to the exponential of the difference of these two conditional averages divided by \(2\sqrt t\). Jensen bounds each resulting expectation by (20), with opposite signs for the two factors. This proves the first part of (2). More generally, take a deterministic active subset of the links of \(X\), with \(u\) supported there and measurable in the remaining links \(X_{\rm rest}\). Both the translation and the argument just given work conditionally on \(X_{\rm rest}\), with the same realized \(|u|^2\), because the remaining links are observed in both conditional expectations. This does not allow arbitrary dependence of \(u\) on the active links.
+Time reflection fixing \(X,Z\) gives \(\mathbb E[G^-\mid X,Z]=g\) as in YM-R269 (2). Hence \(2g=\mathbb E[L\mid X,Z]\), \(2b=\mathbb E[L\mid X]\). Apply Cauchy–Schwarz to the exponential of the difference of these two conditional averages divided by \(2\sqrt t\). Jensen bounds each resulting expectation by (20), with opposite signs for the two factors. This proves the first part of (2). More generally, take a deterministic active subset of the links of \(X\), with \(u\) supported there and measurable in the remaining links \(X_{\rm rest}\). Both the translation and the argument just given work conditionally on \(X_{\rm rest}\), with the same realized \(|u|^2\), because the remaining links are observed in both conditional expectations. This does not allow arbitrary dependence of \(u\) on the active links.
 
-For the second part of (2), collect the three outgoing spatial link vectors at site \(x\) into \(H_{0,x}\). Independent site gauges at the sites of \(X\) rotate the three color vectors at that site by one common rotation in \(SO(3)\). This follows by differentiating the gauge-invariant marginal densities in left coordinates, and Haar at the sites gives independent rotations. Their joint law therefore has zero cross covariance between different sites. At a site its second moment matrix has blocks scalar times the identity by rotation invariance, so it equals \(C_x\otimes I_3\) with \(C_x\succeq0\) and \(3\,{\rm Tr}\,C_x=\mathbb E|H_{0,x}|^2=q\) by translation invariance. Its operator norm is at most \(q/3\). Correlations between distinct orientations at the same site are allowed.
+For the second part of (2), collect the three outgoing spatial link vectors at site \(x\) into \(H_{0,x}\). Use the smooth covariant versions obtained by differentiating the positive marginal densities. Independent site gauges at the sites of \(X\) rotate the three color vectors at that site by one common rotation in \(SO(3)\). This follows by differentiating the gauge-invariant marginal densities in left coordinates, and Haar at the sites gives independent rotations. Their joint law therefore has zero cross covariance between different sites. At a site its second moment matrix has blocks scalar times the identity by rotation invariance, so it equals \(C_x\otimes I_3\) with \(C_x\succeq0\) and \(3\,{\rm Tr}\,C_x=\mathbb E|H_{0,x}|^2=q\) by translation invariance. Its operator norm is at most \(q/3\). Correlations between distinct orientations at the same site are allowed.
 
 In particular for \(u\ne0,\ a>0\),
 \[
