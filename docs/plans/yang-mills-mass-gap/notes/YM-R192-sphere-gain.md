@@ -14,7 +14,7 @@ For example \(0<t\le 7/20\) works for every even \(m\ge 2^{20}\) by the explicit
 
 ## Labels
 
-**conjectured**. Paper calculation awaiting independent review. We spell out the weighted sphere argument and its application to the integrated density. We use the Hessian bound and matching from YM-R190 as inputs. The theorem addresses a bounded range of fixed couplings. The running parameter of the proposed physical trajectory diverges. This gives no seed there. No measurements or formal replay.
+**conjectured**. Paper calculation. The review is recorded in YM-R190r. We spell out the weighted sphere argument and its application to the integrated density. The inputs include the matching and Hessian bound of YM-R190, its heat estimate (2)–(3), the entropy descent, the comparison of the lifted metric and the analytic facts in Sections 5, 6 and 8. We also use YM-R187 Section 3 and (7)–(8), with positivity of the transfer by the quaternion exponential series and commuting site projection. The theorem addresses a bounded range of fixed couplings. The running parameter of the proposed physical trajectory diverges. This gives no seed there. No measurements or formal replay.
 
 ## Evidence
 
@@ -81,7 +81,7 @@ Substituting in (3)–(4) gives the lower bound
 \]
 The last two terms are at least \(-9Y^2/44\). Since \(15/64-9/44=21/704\), this proves (2).
 
-The same proof at \(\phi=0\) gives \(\int f^2|\nabla^2\log f|^2\ge\int|\nabla f|^2\). More generally for a fixed coordinate with conditional log-density oscillation at most \(b\), this Haar inequality alone gives coefficient \(e^{-b}\) by bounding the density above and below. We will use the stronger form (2).
+The same proof at \(\phi=0\) gives \(\int f^2|\nabla^2\log f|^2\ge\int|\nabla f|^2\). More generally for a fixed coordinate with conditional log-density oscillation at most \(b\), comparison with Haar gives coefficient \(e^{-b}\) in this Hessian estimate by bounding the density above and below. The weighted Ricci term is still needed to deduce an entropy inequality. We will use the stronger form (2).
 
 ### 2. Product fields and logarithmic Sobolev convention
 
@@ -99,11 +99,11 @@ Indeed for a positive density \(h\) use \(f=\sqrt h\) in (2) and multiply by fou
 \[
  \int h|\nabla^2\log h|^2\ge (1-R_0)\int h|\nabla\log h|^2.
 \]
-The weighted Ricci tensor is at least \((2-H_0)I\). The Fisher information dissipation formula of YM-R190 section 8 now gives \(I'(s)\le-2\rho I(s)\) under the reversible heat flow with this invariant measure. Integrating to equilibrium gives (5), first with \(h=F^2/\int F^2\) positive, and then by regularization. The integrated estimate is used at each positive time with the original conditional weights. No pointwise lower bound of three on the Ricci tensor is invoked.
+The weighted Ricci tensor is at least \((2-H_0)I\). The Fisher information dissipation formula of YM-R190 section 8 now gives \(I'(s)\le-2\rho I(s)\) under the reversible heat flow with this invariant measure. On the connected compact product \(h_s\) is smooth and strictly positive for \(s>0\), with convergence to one in smooth norms and hence both its entropy and \(I(s)\) tending to zero. Integrating to equilibrium gives (5), first with \(h=F^2/\int F^2\) positive, and then by regularization. The integrated estimate is used at each positive time with the original conditional weights. No pointwise lower bound of three on the Ricci tensor is invoked.
 
 ### 3. Estimates for the matching of YM-R190
 
-Use the parity matching in YM-R190 Section 3 on the even torus in (1), with \(m\ge512\). Denote the selected links by \(y\), all other links by \(x\). For the remainder of the proof assume \(0<t<\sqrt{60/473}\).
+Use the parity matching in YM-R190 Section 3 on the torus of \(Z_t(m,2m,2m,2m)\) in (1), with all periods even and \(m\ge512\). Denote the selected links by \(y\), all other links by \(x\). For the remainder of the proof assume \(0<t<\sqrt{60/473}\).
 
 **Conditional law of the selected spins.** For a single conditional spin the tilt has the form \(\phi(y)=a_0\cdot y\) with \(r=|a_0|\le6t\), by the one-selected-edge property. Write \(u=\phi(y)\in[-r,r]\). Its Hessian is \(-u I\) and \(|\nabla\phi|^2=r^2-u^2\). Thus \(H_0=6t\) is admissible and
 \[
@@ -136,7 +136,7 @@ Both bounds hold in every unit direction. Sum the six contributions and apply Ca
 \]
 Indeed \((18/64)t^2\le1/10\). For \(\kappa\le6\) the bracket is at most \(6-\kappa+\kappa(10-\kappa)/10\le6\), and for \(\kappa>6\) it is at most \(25/10\). This uses the common geometry of the gradient and the diagonal curvature.
 
-Combining (7) with the full Hessian bound in (5) gives
+Combining (7) with the full Hessian bound YM-R190 (8) as \(H_0\) in Section 2 gives
 \[
                         \rho_X=3-\frac{473}{20}t^2>0.                \tag{8}
 \]
@@ -155,16 +155,16 @@ Put \(\tau=m/(4t),\ v=(1+t)^{-1},\ B=96m^3(10+12t+\tfrac32\log(1+t))\). For fixe
  \rho_X\ge823/8000>1/10,\qquad \rho_Y\ge3/8,\qquad
  108t^2/\rho_Y^2<95,\qquad C<7000 .
 \]
-Also \(102B<2^{18}m^3\), and \(\tau\ge5m/7\). It suffices that \(5m/7-1\ge7000(18\log2+3\log m)\). This holds already at \(m=2^{19}\) by \(\log2<7/10\), and the derivative of the left side is larger thereafter. The more conservative threshold in the result follows. In particular this covers \(t=29/100\), where \(7\cdot29>2\cdot100\) puts it beyond the interval of YM-R133.
+Also \(102B<2^{18}m^3\), and \(\tau\ge5m/7\). It suffices that \(5m/7-1\ge7000(18\log2+3\log m)\). This holds already at \(m=2^{19}\) by \(\log2<7/10\), and the derivative of the left side is larger thereafter. The more conservative threshold in the result follows. In particular \(t=7/20\) lies above the interval in YM-R190.
 
 ### 5. Rate before the numerical cutoff
 
-In fact, for even \(m\ge512\) and \(\tau\ge v\), we have
+In fact, for fixed \(0<t<\sqrt{60/473}\), even \(m\ge512\) and \(\tau\ge v\), we have
 \[
  0\le K_m=2\log Z_t(m,2m,2m,2m)-\log Z_t(2m,2m,2m,2m)
    \le 768m^3 e^{-m/8}+4B\,e^{-(\tau-v)/C}.                          \tag{9}
 \]
-For the lower bound use the nonnegative transfer eigenvalues. For the upper bound retain the log of the trace including constants throughout YM-R187 (7)–(8). More explicitly use all its indices, the same probability density there, and the same split of the product heat times. Uniformly at every integration point the Gaussian log trace is at most \(2(192m^3)e^{-m/8}\). By YM-R190 (2) the compact invariant log trace including its constant is at most \(2B e^{-(\tau-v)/C}\). The product of the two corresponding exponential bounds is independent of the integration point, so it bounds \(1+\chi^2_{\rm last}\). Now use \(K_m\le2\log(1+\chi^2_{\rm last})\) from YM-R187 Section 3. Thus the strip quantity tends to zero exponentially at fixed \(t\) in this range.
+For the lower bound use the nonnegative transfer eigenvalues. For the upper bound retain the log of the trace including constants throughout YM-R187 (7)–(8). More explicitly use all its indices, the same probability density there, and the same split of the product heat times. Uniformly at every integration point the Gaussian log trace is at most \(2(192m^3)e^{-m/8}\) by \(-\log(1-u)\le2u\) for \(u\le e^{-m/8}\le1/2\), \(u\ge0\). For the compact heat time \(a\ge\tau\) use monotonicity and YM-R190 (2). The log trace \(\log(1+\operatorname{Tr}_{{\rm inv},0}P_a)\) is at most \(2B e^{-(\tau-v)/C}\). The product of the two corresponding exponential bounds is independent of the integration point, so it bounds \(1+\chi^2_{\rm last}\). Now use \(K_m\le2\log(1+\chi^2_{\rm last})\) from YM-R187 Section 3. Thus the strip quantity tends to zero exponentially at fixed \(t\) in this range.
 
 ## Not done / not checked
 
