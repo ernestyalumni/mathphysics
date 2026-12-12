@@ -14,7 +14,7 @@ For any fixed finite spatial site box containing \(e\), write \(X_R\) for all it
                     \ge c_R .
   \quad}                                                           \tag{1}
 \]
-The predictors are arbitrary measurable real functions and may be different at every input. They need not be linear, equivariant or uniformly bounded. In particular the error of a vector predictor of \(\tfrac12\nabla\log p\) with each link component restricted to a fixed-radius neighborhood is at least a positive constant times \(tV\) for all sufficiently large inputs, with \(V=(2m)^3\). One can sum (1) for just one fixed direction and color over spatial translates.
+The predictors are arbitrary measurable real functions and may be different at every input. They need not be linear, equivariant or uniformly bounded. In particular the error of a vector predictor of \(\tfrac12\nabla\log p\) with each link component restricted to a fixed-radius neighborhood is at least a positive constant times \(tV\) for all sufficiently large inputs, with \(V=(2m)^3\). If the neighborhood of each component lies in a translate of the same box rooted at the start of its link, spatial translation invariance gives an eventual bound \((c_R/2)tV\), summing just one fixed direction and color over the \(V\) translates once \(t,m\ge N(R)\).
 
 The proof includes a fixed-lattice local limit. Transport each of finitely many plaquettes to one root along fixed paths. Their imaginary quaternion parts multiplied by \(\sqrt t\) converge jointly to centered Gaussian lattice curls with the orthogonal curl projection as covariance, independently in the three colors. A separate compactness argument is needed for (1), since weak convergence alone does not control nonlinear conditional prediction. This is a statement about fixed lattice neighborhoods. It gives no bound for the physical-width transfer spectrum.
 
@@ -31,7 +31,7 @@ Write \(W=mV,\ c_p=1-\operatorname{Re}U_p=|U_p-1|^2/2\), \(S=\sum_p c_p\), with 
  \frac{t}{W}\mathbb E S\longrightarrow\frac92,\qquad
                    \sup_p \mathbb E e^{t c_p/2}\le2^{20}             \tag{2}
 \]
-for all sufficiently large \(t,m\) in the second bound. The first is the first assertion of YM-R161b (1). That assertion also gives \(\mathbb E_v S\le5W/v\) uniformly on \(t/2\le v\le t\) for sufficiently large inputs. Integrating the derivative of the log partition gives \(\log[Z(t/2)/Z(t)]\le5W\log2\). Use YM-R174 (1) with one marked face, at most four incident cells, to get the second assertion of (2). In particular all fixed moments of \(\sqrt t\,|U_p-1|\) are bounded uniformly. The first-action limit applies at the given coupling without averaging.
+for all sufficiently large \(t,m\) in the second bound. The first is the first assertion of YM-R161b (1). Apply it with lower endpoint \(T=t/2\) and period \(b=m\). Since \(\min(m,\lfloor (t/2)^{1/12}\rfloor)\to\infty\), the uniform error in the action per site times the coupling is eventually at most \(1/2\). This gives \(\mathbb E_v S\le5W/v\) uniformly on \(t/2\le v\le t\) for sufficiently large inputs. Integrating the derivative of the log partition gives \(\log[Z(t/2)/Z(t)]\le5W\log2\). Use YM-R174 (1) with one marked face, at most four incident cells, to get the second assertion of (2). In particular all fixed moments of \(\sqrt t\,|U_p-1|\) are bounded uniformly. The first-action limit applies at the given coupling without averaging.
 
 Use the integer lattice \(\mathbb Z^4\) to specify fixed finite lists of sites, links, faces and paths. Every such list and its chosen finite fillings embed in the periodic box for all sufficiently large \(m\). Take fixed finite paths from the origin to each vertex in this lattice, the empty path at the origin, and spatial paths to the vertices at time zero. Denote their ordered transports by \(g_v\). The paths to the vertices of the box in (1) will be paths in one rooted spatial spanning tree there. Nothing requires choosing a globally small gauge on the torus.
 
@@ -41,7 +41,7 @@ For a link \(e=(v,w)\) and a face \(p\) based at \(u\), define
         \widehat U_p=g_u U_p g_u^{-1},\quad
         F_t(p)=\sqrt t\,\operatorname{Im}\widehat U_p\in\mathbb R^3 .
 \]
-The hats here denote transport to the common root. Each \(\widehat U_e\) is a fixed closed path. Its distance from one is \(O(t^{-1/2})\) in every fixed \(L^s,\ 1\le s<\infty\). In fact a finite closed lattice word can be reduced to the empty word by finitely many interchanges of adjacent perpendicular steps and cancellations. An interchange costs at most the chord distance of the corresponding face from one by bi-invariance. Apply (2) and the triangle inequality. Constants may depend on the chosen path. In particular they do not control paths whose length grows with the box.
+The hats here denote transport to the common root. Each \(\widehat U_e\) is the holonomy of a fixed closed path. Its distance from one is \(O(t^{-1/2})\) in every fixed \(L^s,\ 1\le s<\infty\). In fact a finite closed lattice word can be reduced to the empty word by finitely many interchanges of adjacent perpendicular steps and cancellations. An interchange costs at most the chord distance of the corresponding face from one by bi-invariance. Apply (2) and the triangle inequality. Constants may depend on the chosen path. In particular they do not control paths whose length grows with the box.
 
 Site rotations fixing the root leave all the hatted variables unchanged. A rotation at the root conjugates all of them together. Changing a fixed transport path gives a multiplier differing from one by \(O(t^{-1/2})\) in fixed moments, which changes the transported \(F_t(p)\) by \(o(1)\) in fixed moments. Here one uses the moment bounds of (2) again. This comparison preserves the common color frame. Independent choices of unrelated color rotations at the individual faces would change the argument.
 
@@ -108,7 +108,7 @@ On time zero choose a real finitely supported spatial face cochain \(h\) in the 
 \]
 Hats on cochains in this section denote Fourier transform. In the four-dimensional formula the adjoint on spatial faces at time zero gives a spatial vector independent of the temporal frequency, with zero time component. Integrating \((\kappa+2-2\cos\theta)^{-1}\) against \(d\theta/(2\pi)\) gives the displayed factor for \(\kappa>0\), by the substitution \(\tan(\theta/2)\). This singularity is integrable and \(\widehat u(0)=0\).
 
-For the local spatial tree of Section 1 write \(Z_t\) for the finite vector of all three components of the scaled logarithms \(\sqrt t\log \widehat U_j\) of the nontree internal links \(j\) of the patch. Use the shortest logarithm off the Haar-null cut locus. Each such chord is a fixed rooted loop. Sorting its word by elementary interchanges as in Section 1 writes it as a product of transported face words or their inverses. Each transported word can use its own fixed path in this identity. Multiplying the factors to first order and using the path comparison in Section 1 gives
+All paths used to define the spatial test and the following chords lie in time zero, including any paths outside the patch. For the local spatial tree of Section 1 write \(Z_t\) for the finite vector of all three components of the scaled logarithms \(\sqrt t\log \widehat U_j\) of the nontree internal links \(j\) of the patch. Use the shortest logarithm off the Haar-null cut locus. Each such chord is a fixed rooted loop. Sorting its word by elementary interchanges as in Section 1 writes it as a product of transported face words or their inverses. Each transported word can use its own fixed path in this identity. Multiplying the factors to first order and using the path comparison in Section 1 gives
 \[
                (Z_t)_{j,\alpha}=F_t(h_{j,\alpha})+o_{L^2}(1)      \tag{8}
 \]
@@ -138,7 +138,7 @@ Use the test \(h\) just constructed and put \(Y_t=F_t(h)\). We claim
 \[
                       \|\mathbb E[Y_t\mid X_R]\|_2\longrightarrow0. \tag{11}
 \]
-First, conditioning on \(X_R\) here is equivalent to conditioning on \(Z_t\). In fact the local raw links are determined almost surely by the chord logarithms and the tree transports \(g_v\) for nonroot patch vertices. Under a site rotation fixing the root, these transports change to \(g_v q_v^{-1}\) independently at each such vertex. The chord logarithms and \(Y_t\) are unchanged, even when the test uses paths outside the patch. The law is invariant under these changes. Averaging the independent \(q_v\) over Haar proves that the tree transports are independent Haar variables independent of \((Z_t,Y_t)\). The root rotation is left free throughout. This argument is why a predictor using arbitrary raw patch links has no extra color-alignment information.
+First, \(\mathbb E[Y_t\mid X_R]=\mathbb E[Y_t\mid Z_t]\) almost surely. These two conditioning fields need not coincide. In fact the local raw links are determined almost surely by the chord logarithms and the tree transports \(g_v\) for nonroot patch vertices. Under a site rotation fixing the root, these transports change to \(g_v q_v^{-1}\) independently at each such vertex. The chord logarithms and \(Y_t\) are unchanged, even when the test uses time-zero paths outside the patch. The law is invariant under these changes. Averaging the independent \(q_v\) over Haar proves that the tree transports are independent Haar variables independent of \((Z_t,Y_t)\). The root rotation is left free throughout. This argument is why a predictor using arbitrary raw patch links has no extra color-alignment information.
 
 For the second step consider signed measures on the fixed Euclidean chord coordinate space,
 \[
@@ -171,7 +171,7 @@ Use the full time-zero marginal. Its density is smooth and strictly positive at 
 \[
        b_{e,a}(X)=-\tfrac t2\,\mathbb E[L_{e,a}S\mid X]
 \]
-and each of the six incident face derivatives is bounded by its chord distance from one. Apply (2). As \(e\) starts at the root, the variation in (3) at \(e\) is exactly \(L_{e,a}\). Integration by parts on the full spatial marginal gives
+and each of the six incident face derivatives is bounded by its chord distance from one. Apply (2). As \(e\) starts at the root, the variation in (3) at \(e\) is exactly \(L_{e,a}\). Since \(Y_t\) is measurable on the full spatial slice and smooth there, integration by parts on this marginal gives
 \[
  \mathbb E\left[\frac{b_{e,a}}{\sqrt t}Y_t\right]
       =-\frac1{2\sqrt t}\mathbb E L_{e,a}Y_t
