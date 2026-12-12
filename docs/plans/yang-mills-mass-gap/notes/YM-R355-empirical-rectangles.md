@@ -32,7 +32,7 @@ We propose that, simultaneously with probability at least \(1-t^{-P}\),
 \]
 The same sum with fifth powers and fifth roots has this bound. The second conclusion controls a spatial average at each scale. It does not force every link into a cube of radius \(C_P/\sqrt t\).
 
-For the periodic application, let \(H_i\) be the four based handles and set
+For geometry 1 alone, let \(H_i\) be the four based handles and set
 \[
        \gamma=b^{-1}\max_{i<j}|H_iH_j-H_jH_i|,\qquad
        E_Q=e_Q/s_k+(s_k/b)\gamma,\qquad
@@ -43,7 +43,7 @@ Then on the same event
           \boxed{\displaystyle
               \gamma+\sum_{k<K} T_k\le C_P\nu .}                     \tag{3}
 \]
-In particular for any fixed sufficiently small chart threshold \(c_*>0\), the proposed deterministic test \(b(\gamma+\sum_k T_k)\le c_*\) of YM-R351 holds with this probability at \(t\ge A_P b^2\), by taking \(A_P\) large enough. This gives the probability input for that chart, subject to its deterministic continuation, angular and size hypotheses. All rectangle tests are unchanged by the sixteen choices of wrapping signs.
+In particular for any fixed sufficiently small chart threshold \(c_*>0\), the proposed deterministic test \(b(\gamma+\sum_k T_k)\le c_*\) of YM-R351 holds with this probability for \(b\ge b_*\) at \(t\ge A_P b^2\), by taking \(A_P\) large enough. This gives the probability input for that chart, subject to its deterministic continuation, angular and size hypotheses. All rectangle tests are unchanged by the sixteen choices of wrapping signs.
 
 ## Labels
 
@@ -60,7 +60,7 @@ Choose either rectangle axis as time, of period \(n\), and the other as the dire
 \]
 where \(M\) is the transverse magnetic price. Over an interval of crossings \(I=[l,h)\subset[0,n)\), the rectangle chord is \(|H(Y_l)-H(Y_h)|\), with \(H\) the ordered transverse product. Left and right endpoint rotations preserve the chord, including when \(h=n\).
 
-Use a scale \(1\le s\le C b\). For a transverse run of length \(p\le C s\) with distinct endpoints, put \(D=\lceil s^{1/3}\rceil\). In the remaining two axes take offsets \(1\le u,v\le D\). Go \(u\) steps and \(v\) steps in these axes, take the \(p\)-step parallel run, then reverse the connectors in reverse order. Average the \(D^2\) products to obtain \(\overline H\). For a fixed signed real component let \(f\) be the extension to ambient link arrays by replacing each positive link by \(p_0(z)=2z/(1+|z|^2)\) and each negative one by its quaternion conjugate. All periods in the two offset directions exceed \(D\) for sufficiently large \(b\). A bounded range of \(b\) can be handled by YM-R338 (2) directly in (2), since then \(\nu=\tau\), the sizes are bounded, and the lists are polynomial. In the main rectangle estimate split a full transverse run into two positive pieces if needed. Each resulting comparison has distinct transverse endpoints. The two chords add as an upper bound by telescoping the transverse products at the two time layers.
+Use a scale \(1\le s\le C b\) with a fixed constant that may depend on \(L\) in geometry 2. Thus \(s\le C_L\sqrt t\) in all size estimates below, including (8). For a transverse run of length \(p\le C s\) with distinct endpoints, put \(D=\lceil s^{1/3}\rceil\). In the remaining two axes take offsets \(1\le u,v\le D\). Go \(u\) steps and \(v\) steps in these axes, take the \(p\)-step parallel run, then reverse the connectors in reverse order. Average the \(D^2\) products to obtain \(\overline H\). For a fixed signed real component let \(f\) be the extension to ambient link arrays by replacing each positive link by \(p_0(z)=2z/(1+|z|^2)\) and each negative one by its quaternion conjugate. All periods in the two offset directions exceed \(D\) for sufficiently large \(b\). A bounded range of \(b\) can be handled by YM-R338 (2) directly in (2), since then \(\nu=\tau\), the sizes are bounded, and the lists are polynomial. In the main rectangle estimate split a full transverse run into two positive pieces if needed. Each resulting comparison has distinct transverse endpoints. The two chords add as an upper bound by telescoping the transverse products at the two time layers.
 
 As in YM-R347 (6), for the averaged path
 \[
@@ -75,7 +75,7 @@ Define for a crossing
            \nabla f\big((X+Y)/2+G/(2\sqrt t)\big),X-Y
                               \right\rangle
 \]
-with a standard real ambient Gaussian \(G\). Take disjoint intervals \(I_i\) of crossings, each of length at most \(C s\), and fix one transverse function \(f\) for all of them. Write \(B_i=\sum_{j\in I_i}B_f(Y_j,Y_{j+1})\). For each subset \(J\) and signs \(\sigma_i\in\{-1,1\}\),
+with a standard real ambient Gaussian \(G\). In one temporal chart of period \(n\), take disjoint intervals \(I_i\subset[0,n)\) of crossings with no chart cut in their interiors, each of length at most \(C s\), and fix one transverse function \(f\) for all of them. Write \(B_i=\sum_{j\in I_i}B_f(Y_j,Y_{j+1})\). For each subset \(J\) and signs \(\sigma_i\in\{-1,1\}\),
 \[
   \mathbb E_t \exp\left(\lambda\sum_{i\in J}\sigma_i B_i\right)
       \le C(1+t)^3\exp\left(C\lambda^2 |J|s^{4/3}/t\right)
@@ -118,7 +118,7 @@ Use a binary partition into halves differing in length by at most one. Both erro
 \]
 In particular \(|L_I|\le C_P\sqrt{|I|}\,\tau\), since \(|I|\le Cs\le C\sqrt t\). There is no assumption \(\sum_i|D_i|\le1\).
 
-The Gaussian average of \(p_0(z+G_4/(2\sqrt t))\), with \(G_4\) a standard four-dimensional Gaussian, is \(\kappa_t(|z|)z\) by orthogonal equivariance. At \(z=A_i\) the radius is bounded below by \(1/2\), since \(|A_i|^2=1-|D_i|^2/4\) and \(|D_i|\le C_P\tau\). The bounded second derivative of \(p_0\) and centering of the perturbation give
+The Gaussian average of \(p_0(z+G_4/(2\sqrt t))\), with \(G_4\) a standard four-dimensional Gaussian, is \(\kappa_t(|z|)z\) by orthogonal equivariance. At \(z=A_i\) the radius is bounded below by \(1/2\), since \(|A_i|^2=1-|D_i|^2/4\) and \(|D_i|\le C_P\tau\). The bounded second derivative of \(p_0\) and centering of the perturbation give vector error \(O(1/t)\) relative to \(p_0(A_i)\). Dividing by \(|A_i|\ge1/2\) gives the same scalar error relative to \(2/(1+|A_i|^2)\), hence
 \[
            \kappa_t(|A_i|)=1+O(|D_i|^2+t^{-1}).
 \]
@@ -145,7 +145,7 @@ Next fix a family of \(M\) disjoint intervals as in (5). All list sizes, includi
        C(1+t)^3(2eM/j)^j
                           \exp[-(C_P-C) j a_j] .
 \]
-With any desired polynomial failure bound, simultaneously for all ranks and the polynomial list of families, this yields
+Since \(ja_j\ge\log t\) and \(j\log(2eM/j)\le2ja_j\), take \(C_P-C-5\) larger than \(P\) plus the combined degree for the counts of families and ranks, with positive slack. With any desired polynomial failure bound, simultaneously for all ranks and the polynomial list of families, this yields
 \[
        \sum_{i=1}^M |B_i|^6
              \le C_P\,s^4 t^{-3}\big(M+(\log t)^3\big).             \tag{9}
@@ -156,9 +156,9 @@ Indeed \(\sum_{j\le M}\log^3(eM/j)\le CM\) by integral comparison, and \(\sum_{j
 
 For \(b\ge(\log t)^8\) first consider \(s=s_k\le(\log t)^2\). Let \(\Lambda\) be the full product of child grid positions on this box, in its \(d_0=3\) or \(4\) active axes. Each coordinate has \(\asymp b/s\) positions with spacings \(\asymp s\), after removing repetitions, including in the cyclic sense for a fundamental box. Coincident lifted endpoints there have bounded multiplicity. The floor and ceiling lengths of a parent and each child in an axis give a bounded list of positive side lengths. Any pair of distinct child coordinates in one parent differs either by a child length or by the parent length. For a fixed level the marked rectangles therefore belong to a bounded list of shapes translated over \(\Lambda\), taking the lower of the two coordinates in each varying axis as base. For this enlargement use the original torus even if a rectangle exits the box. Each base on the lift belongs to at most \(2^{d_0}\) closed parents. The number of rectangles per parent is bounded.
 
-Fix one shape and designate one of its axes as time. Hold the other coordinates fixed and group translations along this time line. The \(M_0\asymp b/s\) starts can be partitioned into a bounded number of colors so that the intervals in each are disjoint in their crossing sets. Indeed each interval of length at most \(C s\) intersects a bounded number of others by the spacing, so greedy coloring suffices. On a cycle cut a color at the start of one of its intervals, so no such interval crosses the cut in its interior. For each color use a common temporal coordinate system with this cut. The transverse endpoints and the averaged function are fixed throughout that color. Apply (9) and sum over colors. Their additive terms are absorbed by \(M_0\ge c(\log t)^6\). Thus the average along the line of the sixth powers of the averaged-product differences is at most \(C_P s^4/t^3\). Summing over the other coordinates gives this same average bound on the whole product grid.
+Fix one shape and designate one of its axes as time. Hold the other coordinates fixed and group translations along this time line. The \(M_0\asymp b/s\) starts can be partitioned into a bounded number of colors so that the intervals in each are disjoint in their crossing sets. Indeed each interval of length at most \(C s\) intersects a bounded number of others by the spacing, so a deterministic greedy coloring of the grid before sampling suffices. On fine periodic levels \(N_i/2^k\ge1/2\) when \(s_k\ge1\), so any duplicated rounded positions have bounded multiplicity. On a cycle cut a color at the start of one of its intervals, so no such interval crosses the cut in its interior. For each color use a common temporal coordinate system with this cut. The transverse endpoints and the averaged function are fixed throughout that color. Apply (9) and sum over colors. Their additive terms need \(M_0\gtrsim(\log t)^3\), implied here by the stronger \(M_0\ge c(\log t)^6\). Thus the average along the line of the sixth powers of the averaged-product differences is at most \(C_P s^4/t^3\). Summing over the other coordinates gives this same average bound on the whole product grid.
 
-To undo the averaging one must control the endpoint comparisons at this precision as well. For each fixed \(u,v\), each endpoint layer and each of its two comparison rectangles, the new placements are again translations over a fixed shift of \(\Lambda\). Use the **original transverse axis** of length \(p\) as time and the displacing direction of length \(u\) or \(v\) as the short transverse path. This is exactly the unsmeared case of (4) and (9). The new time axis is among the varying coordinates of \(\Lambda\), also in the three-dimensional setting. The extra offset direction need not vary in \(\Lambda\). The line argument therefore yields the same sixth-power bound \(C_P s^4/t^3\) averaged over \(\Lambda\) for each endpoint comparison. Minkowski in the normalized sixth norm, including the average over \(D^2\) paths, proves
+To undo the averaging one must control the endpoint comparisons at this precision as well. For each fixed \(u,v\), each endpoint layer and each of its two comparison rectangles, the new placements are again translations over a fixed shift of \(\Lambda\). Use the **original transverse axis** of length \(p\) as time and the displacing direction of length \(u\) or \(v\) as the short transverse path. This is exactly the unsmeared case of (4) and (9). The new time axis is among the varying coordinates of \(\Lambda\), also in the three-dimensional setting. The extra offset direction need not vary in \(\Lambda\). Include in the polynomial list the width-one strips with time in the original transverse axis and short transverse direction either offset axis, over all subintervals needed inside \(u,v\le D\). Their bases include shifts of \(\Lambda\) by either endpoint of the original time segment and, for the second offset, by \(u\) units of the first. The line argument therefore yields the same sixth-power bound \(C_P s^4/t^3\) averaged over \(\Lambda\) for each endpoint comparison. Minkowski in the normalized sixth norm, including the average over \(D^2\) paths, proves
 \[
            \left(|\Lambda|^{-1}\sum_{x\in\Lambda}d_x^6\right)^{1/6}
                             \le C_P s^{2/3}/\sqrt t                \tag{10}
