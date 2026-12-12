@@ -20,7 +20,7 @@ At \(m=LM\), fixed \(L\), \(t\sim a\log M\), the conditional entropy allowance o
 \]
 This includes the program's fundamental \(SU(2)\) leading slope \(11/(3\pi^2)\). No estimate at a given finite coupling is inferred from the leading slope.
 
-A forest of 16-site trees leaves \(2V-P+V/16\) group coordinates. With trees of 32 sites it leaves
+A forest of 16-site trees leaves \(2V-P+V/16\) group coordinates. This ties \(15V/8\) on cycles and exceeds it on open paths. With trees of 32 sites it leaves
 \[
            2V-P+V/32=
  \begin{cases}
@@ -74,9 +74,9 @@ There are \(m^3\) cycles of length \(m\) labeled by \((u,v,w)\). The used types 
 
 Write \(T=3m^3/2\). In the cycle construction each chain has \(m\) shared selected links and \(4m\) unshared selected links. It uses \(6m\) links in total and \(30m\) faces. There are \(V/16\) unused selected links, all of type \(A_0\). This agrees with \(P=mT=3V/16\).
 
-For open paths delete the center at \(h=1\) from each first-family cycle and the center at \(s=0\) from each second-family cycle. Deletion here means returning that link to the exterior. No action term is dropped. A chain now has \(N=m-1\) centers and \(5N+1=5m-4\) selected links. Its two former shared neighbors of the deleted site each remain assigned to one endpoint. The four former unshared selected neighbors become singletons. This gives \(6N+1\) links and \(30N+6\) faces per open group, \(V/16+4T\) singletons and \(P=(m-1)T\). Thus \(P>V/8\) for every size considered.
+For open paths delete the center at \(h=1\) from each first-family cycle and the center at \(s=0\) from each second-family cycle. Deletion here means returning that link to the exterior. No action term is dropped. A chain now has \(N=m-1\) centers and \(5N+1=5m-4\) selected links. Its two former shared neighbors of the deleted site each remain assigned to one endpoint. The four former unshared selected neighbors become singletons. This gives \(6N+1\) links and \(30N+6\) faces per open group, \(V/16+4T\) singletons and \(P=(m-1)T\). Thus \(P>V/8\) for a single deletion on each cycle at every size considered. This comparison need not hold for the more frequent cuts of Section 8.
 
-Assign every face to the group of its selected link, including a singleton when appropriate. Every face through a center is assigned to that center's group. No face couples two groups. Hence the conditional density and Haar reference both factor by groups at a fixed exterior. In the exponent for a selected spin \(y\), the vector paired with \(ty\) is either \(b\), \(b+Ox\) or \(b+Ox+O'x'\), according to whether that link has zero, one or two assigned centers. The vector \(b\) sums the six, five or four routes through the exterior only. The maps \(O,O'\) are real orthogonal, from multiplication by fixed unit quaternions and possible inversion. In the last case \(x,x'\) are consecutive centers. Integrating \(y\) gives precisely the function \(j\) of YM-R252 (1) at \(t\) times this vector length. In particular each center conditional on the others has six factors of the kind in YM-R244. This verifies the analytic hypotheses for the open groups.
+Assign every face to the group of its selected link, including a singleton when appropriate. Every face through a center is assigned to that center's group. No face couples two groups. Hence the conditional density and Haar reference both factor by groups at a fixed exterior. In the exponent for a selected spin \(y\), the vector paired with \(ty\) is either \(b\), \(b+Ox\) or \(b+Ox+O'x'\), according to whether that link has zero, one or two assigned centers. The vector \(b\) sums the six, five or four routes through the exterior only. Only the last case is a bond with \(|b|\le4\). The other fields have \(|b|\le6\) or \(|b|\le5\) and contribute a constant or a one-site factor. The maps \(O,O'\) are real orthogonal, from multiplication by fixed unit quaternions and possible inversion. In the last case \(x,x'\) are consecutive centers. Integrating \(y\) gives precisely the function \(j\) of YM-R252 (1) at \(t\) times this vector length. In particular each center conditional on the others has six factors of the kind in YM-R244. This verifies the analytic hypotheses for the open groups.
 
 Within the class of single-factor open paths and cycles in which all shared selected links correspond to consecutive pairs and each occurs on two distinct routes, the total number of shared links is at most \(P\). The number of selected links used is therefore at least \(6P-P=5P\). The cycle density \(3/16\) lies \(1/80\) below the resulting upper bound \(1/5\). We do not assert optimality over that class.
 
@@ -97,7 +97,7 @@ Now \(K(x,y)=Z(x)\int V_d(z,y)\,d\nu_x(z)\), where \(Z(x)\) is independent of \(
 \]
 The two arcs share only their endpoints. Multiplying their cross ratios gives at most \((1+\delta_m)^4\) for the effective bond between \(L,R\). The joint density \(z\) relative to the product of the two actual marginal laws lies between \((1+\delta_m)^{-4}\) and \((1+\delta_m)^4\) by integrating the two cross-ratio inequalities as in YM-R252 Section 2. Under (1), \(|z-1|\le1/16\).
 
-The maximal correlation between the two anchors is then at most \(1/16\), by integrating centered unit functions against \(z-1\). Fixing either one leaves an open chain with modified endpoint weights. Each conditional on a single remaining center still has its full six factors. Thus the two conditional variances are bounded using \(C\), and their sum controls \((1-1/16){\rm Var}\,f\) by the projection calculation of YM-R252 Section 5. A center variance coefficient of \(3C\) suffices on the cycle. By YM-R252 (11)–(12) the entropy is at most the sum of the two conditional entropies plus \((8/16){\rm Var}\,f\). Hence \(2\Lambda_X+3C/2\le3\Lambda_X\) suffices for the cycle since \(\Lambda_X\ge2C\).
+The maximal correlation between the two anchors is then at most \(1/16\), by integrating centered unit functions against \(z-1\). Fixing either one leaves an open chain with modified endpoint weights. Each conditional on a single remaining center still has its full six factors. Thus the two conditional variances are bounded using \(C\), and their sum controls \((1-1/16){\rm Var}\,f\) by the projection calculation of YM-R252 Section 5. A center variance coefficient of \(3C\) suffices on the cycle. By YM-R252 (11)–(12) the entropy is at most the sum of the two conditional entropies plus \((8/16){\rm Var}\,f\). Hence \(2\Lambda_X+3C/2\le3\Lambda_X\) suffices for the cycle since \(\Lambda_X=2(L_0+C)\ge2C\) by YM-R252 Section 7.
 
 For either construction use the following common coefficients, with (1) imposed only for the cycles.
 \[
@@ -154,7 +154,7 @@ The second branch gives a bound uniform in \(m\) at fixed coupling where the ind
 
 ### 5. The slope and the entropy time
 
-The lattice notes in `documents/mono-notes/topics/yang-mills-lattice.tex` use \(1-\operatorname{ReTr}/2\) in the fundamental \(SU(2)\) case, with weight \(e^{-\beta_{\rm lat} E}\). See `ym:wilson-energy`, `ym:wilson-measure`, `ym:slope` and `ym:scaling-law`. Thus \(t=\beta_{\rm lat}\) here. The program's leading logarithmic coefficient \(a=11/(3\pi^2)\) is below \(77/190<2/(4+\beta)\), using \(\pi>31/10\) and \(\beta<72/77\). For **two** bonds per cut, multiplying the comparison of YM-R252 (4) for the two factors would give a cost of order \(e^{8t}\) up to powers of \(1+t\), so that sufficient slope test would require \(a<2/(8+\beta)\), which this coefficient exceeds. Our construction has one bond per cut.
+The lattice notes in `documents/mono-notes/topics/yang-mills-lattice.tex` use \(1-\operatorname{ReTr}/2\) in the fundamental \(SU(2)\) case, with weight \(e^{-\beta_{\rm lat} E}\). See `ym:wilson-energy`, `ym:wilson-measure`, `ym:slope` and `ym:scaling-law`. Thus \(t=\beta_{\rm lat}\) here. The program's leading logarithmic coefficient \(a=11/(3\pi^2)\) is below \(77/190<2/(4+\beta)\), using \(31/10<\pi<22/7\), whose upper bound gives \(\beta<72/77\). For **two** bonds per cut, multiplying the comparison of YM-R252 (4) for the two factors would give a cost of order \(e^{8t}\) up to powers of \(1+t\), so that sufficient slope test would require \(a<2/(8+\beta)\), which this coefficient exceeds. Our construction has one bond per cut.
 
 For fixed \(L\), \(m=LM,\ t\sim a\log M\), the bound
 \[
@@ -183,11 +183,11 @@ More generally group the elementary cubes into rectangular arrays of at most \(k
 \[
                 N_k=\prod_{j=1}^4\left\lceil n_j/(2k)\right\rceil
 \]
-components, where \(n_1=m,\ n_2=n_3=n_4=2m\). Each interface has eight links, of which two are first-selected. Across direction 1 there is no center at an odd starting \(s\). In directions 2 and 3 no center of that orientation occurs. Across direction 4 at most two candidate edges have odd \(u,v\) on an elementary interface, so an exterior bridge always exists. Within a cube the tree diameter is at most eight. Crossing at most \(4(k-1)\) interfaces with the intervening paths gives a shortest-path tree of depth at most
+components, where \(n_1=m,\ n_2=n_3=n_4=2m\). There are \(n_j/2\) elementary cubes in direction \(j\). Each interface has eight links, of which two are first-selected. Across direction 1 there is no center at an odd starting \(s\). In directions 2 and 3 no center of that orientation occurs. Across direction 4 at most two candidate edges have odd \(u,v\) on an elementary interface, so an exterior bridge always exists. Within a cube the tree diameter is at most eight. Crossing at most \(4(k-1)\) interfaces with the intervening paths gives a shortest-path tree of depth at most
 \[
                      H_k=8+36(k-1).
 \]
-This leaves \(2V-P+N_k\) link variables. Taking \(k=m\) gives one tree and the same formula with \(N_k=1\), at a depth cost growing with \(m\). These constructions also prove connectivity of the exterior graph.
+This leaves \(2V-P+N_k\) link variables. Taking \(k=m\) gives one tree and the same formula with \(N_k=1\), at a depth cost growing with \(m\). Even for an array spanning a full period, the tree may use the consecutive interfaces in that coordinate without the wrap. The general depth estimate can be loose at \(k=1\), where the explicit construction gives four. These constructions also prove connectivity of the exterior graph.
 
 ### 7. Gauge variables and quantitative derivative bounds
 
@@ -201,7 +201,7 @@ Write \(J=dX/dU\) at that section. With \(W=\operatorname{diag}(B_e)\) from (9),
 \[
            JJ^*\succeq\bar W\succeq\operatorname{diag}_{e\notin A}(B_e).
 \]
-The direct columns each enter just one coordinate by an isometry. Thus the incidence estimate (9) gives an inverse bound on each retained diagonal block of \(\bar W^{-1}\), even when paths share tree edges.
+The first order follows from \(B_e\le1\) in (9). The direct columns each enter just one coordinate by an isometry. Thus the incidence estimate (9) gives an inverse bound on each retained diagonal block of \(\bar W^{-1}\), even when paths share tree edges.
 
 For the upper bound, if the downstream subtree of a forest edge has \(q\) sites, it contains at most \(4q+1\) endpoints of retained exterior links, counted with multiplicity. The exterior degree is at most six and the subtree uses \(2(q-1)+1\) tree incidences including its parent edge. Differentiating the path products, the covector in any tree edge is a sum of at most \(4q+1\) rotated or reflected endpoint covectors. Cauchy and the two path lengths for each retained link give
 \[
@@ -209,7 +209,7 @@ For the upper bound, if the downstream subtree of a forest edge has \(q\) sites,
 \]
 for depth \(H\) and maximum downstream size \(q_{\max}\). These bounds are \(265I\) for the 16-site trees and \(781I\) for 32 sites. For the general construction one may take \(H=H_k,\ q_{\max}\le(2k)^4-1\). For fixed \(k\) this upper bound is independent of \(m,t\). For the one-tree choice \(k=m\) it grows at most as \(O(m^5)\). The diagonal lower estimate is unchanged in all cases.
 
-Finally the link counts include residual root gauges. If the forest has \(R\) components there are \(2V-P+R\) retained group coordinates, on which \(R\) root groups act. On a connected graph the generic stabilizer is the common center. To see this, first choose a spanning tree and gauge it to identity. The only remaining gauges act by common conjugation. At least two independent chord coordinates remain in the product Haar reference. Almost surely their imaginary quaternion parts are nonzero and nonparallel, so their common centralizer is \(\{1,-1\}\). The positive exterior density preserves this full-measure assertion. Thus the generic orbit quotient has real dimension \(3(2V-P)\). For the cycles this is \(87V/16\), compared with \(45V/8\) for the center count in YM-R245. This dimension count uses no differentiable coordinate chart on the exceptional gauge orbits.
+Finally the link counts include residual root gauges. If the forest has \(R\) components there are \(2V-P+R\) retained group coordinates, on which \(R\) root groups act. On a connected graph the generic stabilizer is the common center. To see this, first choose a spanning tree and gauge it to identity. The only remaining gauges act by common conjugation. On the contracted graph this last tree uses \(R-1\) links. Thus \(2V-P+1\ge2\) independent chord coordinates remain in the product Haar reference. Almost surely their imaginary quaternion parts are nonzero and nonparallel, so their common centralizer is \(\{1,-1\}\). The positive exterior density preserves this full-measure assertion. Thus the generic orbit quotient has real dimension \(3(2V-P)\). For the cycles this is \(87V/16\), compared with \(45V/8\) for the center count in YM-R245. This dimension count uses no differentiable coordinate chart on the exceptional gauge orbits.
 
 ### 8. Opening at controlled intervals
 
