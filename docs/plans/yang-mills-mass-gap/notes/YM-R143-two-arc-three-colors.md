@@ -16,17 +16,17 @@ Accounting for the dimension of the subspace tested by the six windings strength
 \[
                   R\le 53/50\quad\Rightarrow\quad w<39/50.          \tag{1}
 \]
-This uses the two temporal arcs from the two-color comparison with a different test. Both the positive and negative orientations have distinct center characters. Scalar traces and traceless matrices enter separate estimates.
+This uses the two temporal arcs from the two-color comparison with a different test. The six characters \(\sigma e_i\) for the two spatial orientations in three directions are pairwise distinct in \((\mathbb Z/3)^3\). Scalar traces and traceless matrices enter separate estimates.
 
 ## Labels
 
-**Conjectured under the program's truth standard.** This addendum is a paper argument. No kernel proof or human expert acceptance is claimed.
+**Conjectured under the program's truth standard.** Two independent readings accepted the two finite calculations on paper, assuming the midpoint laws. No kernel proof or human expert acceptance is claimed.
 
 ## Evidence
 
 ### 1. Scalar traces under the difference of the laws
 
-Use the two laws of `YM-R143-winding-strip-obstruction.md`, equations (2) and (3). They apply to the fundamental \(\mathrm{SU}(3)\) action because the Wilson price uses the real normalized trace and the same projected scalar kernel. Here \(\mu\) is the short-box first-slice law and \(P_2\) is the long-box joint law at times \(0,m\). The positive kernel minor implies
+Use the two laws of `YM-R143-winding-strip-obstruction.md`, equations (2) and (3). They apply to the fundamental \(\mathrm{SU}(3)\) action because the Wilson price uses the real normalized trace and the same projected scalar kernel. Here \(\mu\) is the short-box first-slice law and \(P_2\) is the long-box joint law at times \(0,m\). The continuous projected kernel \(L=T^m\) obeys the positive two-point minor pointwise. For slice Haar \(dx\), the laws are \(L(x,x)\,dx/X\) and \(|L(x,y)|^2\,dx\,dy/Y\), where \(X,Y\) are the short and long partition functions. This includes \(m=1\) by direct diagonal integration. The two temporal arcs on the long cube then use distinct links. The minor implies
 \[
   Q:=R\mu\otimes\mu-P_2\ \ge0,\qquad Q(1)=r:=R-1\ge0 .
 \]
@@ -39,7 +39,7 @@ Write \(U_i\) for the three straight spatial winding holonomies from the same ve
 \]
 The traceless matrices \(b_j,d_j\) are vectors in the eight-dimensional **complex** Hilbert space \(\mathcal V\) with inner product \(\langle b,d\rangle=\operatorname{tr}(b^*d)/3\). Thus \(\|b_j\|^2=1-|a_j|^2\). Negative orientations give complex conjugate scalar parts and adjoint matrix parts. In particular these six variables are dependent.
 
-Under the short-box law, multiplying one spatial seam on all time slices by a primitive cube root of unity preserves every plaquette and product Haar. The six distinct nonzero characters are \(\sigma e_i\) in \((\mathbb Z/3)^3\). Within each conjugate pair the two characters are opposite, and their difference \(2e_i\) is nonzero modulo three. Consequently, for \(u=\mathbf E_\mu|a_j|^2\) independent of \(j\),
+Under the short-box law, multiplying one spatial seam on all time slices by a primitive cube root of unity preserves every plaquette and product Haar. The six distinct nonzero characters are \(\sigma e_i\) in \((\mathbb Z/3)^3\). Within each conjugate pair the two characters are opposite, and their difference \(2e_i\) is nonzero modulo three. Consequently, for \(u=\mathbf E_\mu|a_j|^2\) independent of \(j\) by short-box spatial permutation symmetry and complex conjugation,
 \[
  \mathbf E_\mu a_j=0,\qquad
  \mathbf E_\mu\overline{a_j}a_k=u\,\delta_{jk},\qquad
@@ -47,7 +47,7 @@ Under the short-box law, multiplying one spatial seam on all time slices by a pr
 \]
 In the second identity the entry for \(k=(i,-\sigma)\) and \(j=(i,\sigma)\) is \(\mathbf E_\mu\overline{a_j}^{\,2}=0\).
 
-Put \(Z=\sum_{j=1}^6\overline{a_j}c_j\). This is real since the two signs pair up. Write \(S=\mathbf E_{P_2}Z/6\) and \(A=\mathbf E_{P_2}|a_j|^2\), so \(A\le Ru\). By (2) the independent mean of \(Z\) is zero and its independent second moment is \(6u^2\). Cauchy–Schwarz under the **positive difference measure** \(Q\) gives
+Put \(Z=\sum_{j=1}^6\overline{a_j}c_j\). This is real since the two signs pair up. Write \(S=\mathbf E_{P_2}Z/6\) and \(A=\mathbf E_{P_2}|a_j|^2\), where \(A\) is independent of \(j\) by symmetry of the long cube. The nonnegative lower-slice test of \(Q\) gives \(A\le Ru\). By (2) the independent mean of \(Z\) is zero and its independent second moment is \(6u^2\). Cauchy–Schwarz under the **positive difference measure** \(Q\) gives
 \[
  36S^2=|Q(Z)|^2\le r Q(|Z|^2)
       \le r(6R u^2-36 S^2),\qquad
@@ -96,7 +96,7 @@ For \(0\le u\le1\) the bracket in (6) is concave. If \(g(u)=\sqrt{(7+9Ru)/2}\), 
 \[
  \sqrt r-\sqrt{7/2}\,(1-9R/14)<0
 \]
-because \(r\le3/50\) gives \(\sqrt r<1/4\) and \(1-9R/14>1/4\). The maximum is at zero. This proves \(w\le\sqrt{7R/12}\).
+because \(r\le3/50\) gives \(\sqrt r<1/4\) and \(1-9R/14>1/4\). The derivative at zero is therefore less than \((1-\sqrt{7/2})/4<0\). The maximum is at zero. This proves \(w\le\sqrt{7R/12}\).
 
 ### 4. Omitting two singular directions
 
@@ -106,12 +106,16 @@ At each configuration the range of \(M\) has dimension at most six. Let \(\Pi\) 
    =\tfrac12|\operatorname{tr}U_0-\lambda_k|
    \ \ge\ \tfrac12(1-3t)_+ .
 \]
-This estimate holds for repeated eigenvalues as well. The complement of the range of \(M\) has dimension at least two. Taking the trace of \(BB^*\) there gives
+This estimate holds for repeated eigenvalues as well. The complement of the range of \(M\) has dimension at least two. Indeed, putting \(q=(1-3t)_+/2\), the inequality \(BB^*\ge q^2 I\) gives \(\|(I-\Pi)B\|_{\rm HS}^2\ge q^2\operatorname{Tr}(I-\Pi)\ge2q^2\). Subtracting this contribution gives
 \[
  \|\Pi B\|_{\rm HS}^2
  \le \tfrac12(7+9t^2)-\tfrac12(1-3t)_+^2.
 \]
-One can apply this pointwise upper bound in (5) before taking any expectation. This avoids any measurable choice of eigenbasis. Since \(t\mapsto(1-3t)_+^2\) is convex decreasing and \(\mathbf E t\le\sqrt A\), the bound for \(\mathbf E\|B\|_{\rm HS}^2\) used in (6) can thus be replaced, for the projected test, by
+Write \(\varphi(t)^2\) for the right side and take \(\varphi(t)\ge0\). In (5) insert \(\Pi\), then apply Cauchy–Schwarz pointwise to get
+\[
+ |\operatorname{Tr}(M^*B)|\le\|M\|_{\rm HS}\|\Pi B\|_{\rm HS}\le\|M\|_{\rm HS}\varphi(t).
+\]
+Taking expectations and applying Cauchy–Schwarz again avoids any measurable choice of projection or eigenbasis. For \(g(t)=(1-3t)_+^2\), convexity and monotonic decrease give \(\mathbf E g(t)\ge g(\mathbf Et)\ge g(\sqrt A)\) because \(\mathbf E t^2=A\). Thus the projected calculation uses the following upper bound for \(\mathbf E\varphi(t)^2\) in place of the full second moment of \(B\) in (6),
 \[
  c(A)=\tfrac12[7+9A-(1-3\sqrt A)_+^2].
 \]
@@ -128,7 +132,7 @@ The tangent at \(x=1/5\) gives \(\sqrt{3+3x}\le K+Lx\), where \(K=11\sqrt{10}/20
  \ <\ \frac{174}{100}+\frac{(5/8)(53/50)}{4(173/100-1/4)}
  \ <\ \frac{1852}{1000}.
 \]
-Here \(173/100<K<174/100\). Since \((53/300)(1852/1000)^2<(39/50)^2\), this proves (1).
+Here \(173/100<K<174/100\). The difference between \(1852/1000\) and the preceding rational expression is exactly \(27/296000\). Since \((53/300)(1852/1000)^2<(39/50)^2\), this proves (1).
 
 ### 5. Conditional conversion to area
 
@@ -145,4 +149,4 @@ The comparison requires the fundamental three-color action and the indicated cub
 
 ## Resume here
 
-Independently check conjugation of the complex Gram entries in (2) and (4), the trace on the eight-dimensional space in (5), and the two discarded singular directions in section 4. The unprojected bound in section 3 is separate from that refinement.
+The paper readings checked the Gram conjugations, trace dimension and projection count. For independent replication start with (2)–(5), then isolate the unprojected bound before checking the rational tangent comparison in section 4.
