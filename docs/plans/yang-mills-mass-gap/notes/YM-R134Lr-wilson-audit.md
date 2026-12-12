@@ -4,7 +4,17 @@
 
 Accept the two finite implications of YM-R134L at source revision `133c0af9`, with exposition and transcript at `199b7a24. The sample margin is eventual for each fixed set of parameters. No physical starting inequality has been proved.
 
-For a fixed gauge datum and a fixed isotropic `β ≥ 0`, write \(Z(t,s)\) for the full normalized product-Haar integral of \(\exp(-\beta\,\mathrm{spaceEnergy})\) on sides \(t,s,s,s\). Write \(K_m=2\log Z(m,2m)-\log Z(2m,2m)\). Both rows give
+For a fixed gauge datum and a fixed isotropic `β ≥ 0`, write \(Z(t,s)\) for the full normalized product-Haar integral of \(\exp(-\beta\,\mathrm{spaceEnergy})\) on sides \(t,s,s,s\). Write \(K_m=2\log Z(m,2m)-\log Z(2m,2m)\). The exact quantitative reading follows in the evidence.
+
+## Labels
+
+**kernel-checked** for `YMR134.wilson_growth`, `wilson_ratio`, `wilson_graph_margin`, their `_wide` counterparts and the thirteen `YMR134.Audit` declarations listed in the two transcript suffixes. **reproduced** for the common reports in the specified offline Lean 4.35.0 replay. **source-claims** for review judgments. The two mathematical readings and two follow-up probe readings are separate sessions of Opus 5.5. The fresh compilation and source checks were conducted by Codex, using the same pinned toolchain as the submission.
+
+## Evidence
+
+### Quantitative statements
+
+Both rows give
 \[
  C K_n\le(C K_m)^{n/m}\quad(n\ge m\ge M,\ K_m\le D).
 \]
@@ -17,11 +27,7 @@ For \(K_m\le d\le D,\ d>0,\ q=Cd,\ z=q^{n/m}\), they also give \(Z(n,2n)^2/Z(2n,
 
 At sufficiently fine graph sample resolution there is one normalized spectrum \(0\le w_i\le1\) with \(w_o=1\), \(w_i^m\le q\) for \(i\ne o\), and \(\sum_{i\ne o}w_i^{2n}<9z^2/16\). In particular each remaining \(w_i^n<3z/4\). The sample threshold may depend on \(n\). The ratio admits the cap endpoint. The zero-cost case of growth takes no positive \(d\).
 
-## Labels
-
-**proved** in the sense of the specified offline Lean 4.35.0 replay of these finite implications and added probes. **source-claims** for review judgments. The two mathematical readings and two follow-up probe readings are separate sessions of Opus 5.5. The fresh compilation and source checks were conducted by Codex, using the same pinned toolchain as the submission.
-
-## Evidence
+### Replay
 
 Registration `1db2da4c` and extensions `f9c89162` and `6c2a2092` precede their respective tests. Sources of the additional probes are `aff9bc5f`, `f3bbbbb9` and `fee66995`. The three fresh builds start from the same 26-file dependency chain. Each row includes all earlier probes.
 
