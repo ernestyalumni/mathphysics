@@ -1,0 +1,272 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+e63440c885c85938a3f2f16eca8083422d2429c980bc59e2bcf09fa72e7e3786  GrowthBase.lean
+'YMR134.log34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.log_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.classic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED GrowthBase
+b270284e327acebcff28054efaa8dbb3bbe9fb04438a762be592c22f9f100ac9  Boxes.lean
+'YMR134.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.three_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.growth_of_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Boxes
+3f29fce50a4f8a122ae40124ceee93962062262458e2dba29cc229a50dd14881  Calibration.lean
+'YMR134.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.entropy_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.slope_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Calibration
+3b676758f61459b72426ca852991d00b7137207427a682e644cccc4734d72e45  Spectrum.lean
+'YMR134.Good.stretch_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Good.stretch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Spectrum
+a0643ff532bb2fbcefeaf0aaef06f9cbcdcd188290e206943641550022ccde84  Derivative.lean
+'YMR134.Good.log_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Good.profile_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Derivative
+83732abbb64ee100c1d779862a90f27a6ad586c8a4873182a52591a45040c5e7  Raw.lean
+'YMR134.raw_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Raw
+2f0373ead080de3d75f844d58075b0ebd0add4fce274bd6e759dfba650238523  Limits.lean
+'YMR134.MomentLimit.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.rectangle_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Limits
+46abf6718b71e61cf54841c1db5e800c448786bc6b504b4a2412a66a4443560d  Matrix.lean
+'YMR134.psd_growth_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.psd_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.psd_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Matrix
+d2dc7c2920c2a4859c8e69559bef8ac864330a703a4a245457ba3d2116219391  Native.lean
+'YMR134.native_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.native_ratio_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.sample_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.sample_margin_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Native
+3b013fbd2d2f83b1d20221df4890bb9557837da34ec98a0b06c4dcd66b670b11  PinGauge.lean
+CHECKED PinGauge
+ef20823f4186f0e53f60b7a1416497c52b3c6c1bafe7a5551026f56c6b2a55c6  PinNN.lean
+CHECKED PinNN
+87ac24691142c6e0511269fbb0a4855e5abb254bacfaba2add2722cf929ebbee  PinQuad.lean
+CHECKED PinQuad
+481481bb35f6c7038669624d2f1369839fd41b6d93ecc2f6b84bf90a78638509  PinMoment.lean
+CHECKED PinMoment
+1d4977f856e9c72f811be32719764a4b444b510ef8b80e6161314ddc2450d5f0  PinProjected.lean
+CHECKED PinProjected
+a4cef56583b2f639c413fb93a056d469273c2f7f762ba61fffaddfb167144619  PinList.lean
+CHECKED PinList
+5ade3cc57705b70a4dde137bbc20f69d2b71a9084115f4a1cdb3cd123a177ed1  PinTrace.lean
+CHECKED PinTrace
+7ab1413f9e4719bc2b9dbce3cf09be6e39cdf6d8971f22acb01ad6029e21f94a  PinSite.lean
+CHECKED PinSite
+be7b905ec9f04eba54f27bd978b9f56547dfe6c1c9446a2c9bbe766cfef35c7c  PinAxis.lean
+CHECKED PinAxis
+a7b15702b21064d1a22ab5538d0a946bfd1167a444842e7079b0175ed1a8c770  GraphHeat.lean
+'YM.GraphWilson.paint_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.simultaneous_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.bare_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.graph_step_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED GraphHeat
+652d868b48559145da2eff09bd6bad84716595bdcefc8216d3423c4fc5916650  GraphTorus.lean
+CHECKED GraphTorus
+282cb7ad3385bb4941df3b498eba42688f3e085dcfb9814bac7eb8c592f3cc99  GraphTrace.lean
+'YM.GraphWilson.transfer_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.rectangular_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.transfer_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.graph_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.graph_trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED GraphTrace
+6e4bfb25a606c9d3ccc381634c656c10914fe0dc1040cd55cc4b586b45a705d6  AxisCut.lean
+'YM.GraphWilson.next_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.next_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.fieldCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.cut_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED AxisCut
+b8c640434ffe3f8514005d60045f09645a64a61861d86b760f899c69c9a16040  AxisEnergy.lean
+'YM.GraphWilson.separate_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.loop_price_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.mixed_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.transverse_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.full_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.box_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED AxisEnergy
+202c6cf0f237b8a83744c27372cd1a866829cb22ae6bd4c916fe55bd144b28ba  AxisReal.lean
+CHECKED AxisReal
+f8019dc0a1b57b8eab2ae7b9eb1e2cfc4889d7f6cf7e8bbd3c698fc33a5eccc0  AxisRotation.lean
+CHECKED AxisRotation
+2b48fa7fa5e0f086a7b2ae105540b4b9e5856d9b7e0960c64ecfa99196953bac  Realization.lean
+'YMR134.wilson_growth_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_ratio_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_margin_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_graph_margin_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.wilson_graph_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Realization
+c371b9688e7b83b58a339d7a3d32fefbcb663c061a4d03f912a896b83603457e  RawEndpoint.lean
+'YMR134.Audit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.full_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.endpoint_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.endpoint_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED RawEndpoint
+af3c0fbb9df5adb647e0367112c04ab653c7372c885e30eae40742e940838abd  OneLink.lean
+'YMR134.Audit.actual_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.actual_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.zero_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.six_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.not_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED OneLink
+455f4d257ea5b62923573f79fe380bc4d31a3a65f3a09c25c915c08dec5e1448  AxisProbe.lean
+'YMR134.Audit.distinct_neighbor' depends on axioms: [propext, Quot.sound]
+'YMR134.Audit.first_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.second_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.six_every_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED AxisProbe
+969f03202266aebb7ee1ae65b71c67b0ab10380ec6a78a560f076433a7644a7f  ConvexAxis.lean
+'YMR165.cs_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.next_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.inc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.cost_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.even_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED ConvexAxis
+bf52b8dc9076772de4f380a43c8b55c02e980dac8a98ac0de613bdc90fa5a2c6  Spatial.lean
+'YMR165.stretch_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Spatial
+1a0768b6df78251a357da870724e5ff4242a214f9d3dfda37490c9b871ed992f  Density.lean
+'YMR165.wilson_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.wilson_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR165.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Density
+dbed1c180bea79916828d32ba8bc76d29169c9fba45cb53821e779dacb9a2abd  OneAxis.lean
+'YMR168.ratio_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.ratio_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.norm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.axis_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.axis_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED OneAxis
+497a690309d498cb038c4d5b221c73b3f17d7073b75b8c181d7ef9787fd814b4  Pressure.lean
+'YMR168.rect_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.cube_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.next_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.rect_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.all_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Pressure
+2211d6502cf409410c7c617a9e21d501217910a733639c030d345c9469d36762  LimitBoxes.lean
+'YMR168.cube_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.bulk_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.bulk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.pressure_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.excess_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.strip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.strip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED LimitBoxes
+c889e0d8a014841ddd70bebc0b691b6edf25e0fa957c54cb2b98c9e9fb94b50b  NativePressure.lean
+'YMR168.wilson_pressure_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wilson_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wilson_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wilson_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wilson_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wilson_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED NativePressure
+69ab3e9f46e49c859183ab6213889cb3352c18895457d6fd5dd779c024f9f2f3  Uniform.lean
+'YMR168.either_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wide_cube_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wide_strip_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wide_cube_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.wide_strip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.six_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.six_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.six_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.six_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.power600' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.tests_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.cube_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR168.strip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Uniform
+98f90c8c9c4b148afe12b5f1eb7a9cce5e0d11357923e9e0a72dcf7f18e8bc10  Price.lean
+'YMR157.continuous_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.tilt_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.box_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.continuous_meanAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.log_box_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Price
+194ae9ddb1b710a2162b4281ca815af46d306cccd075fefe2314f5c3d27ba493  Signed.lean
+'YMR157.continuous_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.cost_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.continuous_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.signed_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.zero_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.cost_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Signed
+94341372d1964bcb6a26560a5c4447d3a4b1b86463cc6b0fa2a85f8edd457719  Cross.lean
+'YMR157.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.action_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Cross
+c71ed6d59e7f31cbe5e3b6f65d90c7462575709e1c8210abf07032f81fe754d0  Dyadic.lean
+'YMR157.paid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.double_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.terminal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.terminal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.terminal_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Dyadic
+c845d258fcdbbafeca248f3c849d72441a5d7bc056ba487fe4441f6a050a4eb5  RawRate.lean
+'YMR157.seed_of_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.six_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.net_of_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.reached_of_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.net_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.reached_of_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR157.frequent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED RawRate
+9c89bbc2c2dd0c8b3e4290ac0c1a21f005f8069404e31a4217275383b12e2be6  OnlyCubes.lean
+'YMR170.six_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.jump_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.jump_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.ratio_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.six_of_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.cubes_of_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.jump_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.cubes_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED OnlyCubes
+a7c2610ba0a270c63e95ae97dec0eecbcb89e000c40de97e0cecd407959992ba  AllRectangles.lean
+'YMR170.over_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.ref_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.ref_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.ref_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.tail_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.six_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.later_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED AllRectangles
+5c8aecf3b0647a46826546c83396dcdfe6d5c6bb51d7b2ab8e780e020d652fc0  CubeAction.lean
+'YMR170.continuous_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.jump_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.jump_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.jump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.jump_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.cubes_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.integral_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED CubeAction
+536c89efebb02edf65f9952bae2dba5a9d96c1186f7d7f3f0619923fe6a38491  Eventually.lean
+'YMR170.change_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.cubes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR170.two_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Eventually
+PASS 46 files
