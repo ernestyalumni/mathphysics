@@ -1,0 +1,46 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+5d012cf6d92e0e6e51edb2ab880fcfffa75f77d1a0ae743f90a505fe43b9fdf4  TwoDirectionAt.lean
+TwoDirectionAt.lean:229:31: warning: Variable name `hk1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TwoDirectionAt.lean:230:37: warning: Variable name `hq1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED TwoDirectionAt.lean
+5c166b954541cac9ef0cdd52defd99d0b562cd3df87d6271d62f3dcf3337fe78  SeedAllWidths.lean
+'YMR112W.recurrence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.frozen_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.seed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.tube_seed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED SeedAllWidths.lean
+1bbc38bc4966c97f5fbfb715d47319b1b3746958791f382a45b9c9afcc209f2d  WideTori.lean
+'YMR118.transverse_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.wide_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.grid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WideTori.lean
+3a240913435d9ef422479c9f6e99afee7daad3eb36d53aa9220b0f796a813d94  PropFive.lean
+'YMA06.square_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA06.long_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA06.from_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA06.proposition_five_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED PropFive.lean
+1461bbe4bda5cc042495b2fe65e896c171d23769a84f8159e78727120f1cdd2d  FromSeed.lean
+'YMA06.c1_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA06.c23_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA06.c4_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA06.proposition_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED FromSeed.lean
