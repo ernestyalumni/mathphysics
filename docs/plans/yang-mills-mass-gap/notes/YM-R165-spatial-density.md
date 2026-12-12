@@ -22,7 +22,7 @@ In particular the bound on this spatial density tends to zero even at the physic
 
 ## Labels
 
-**kernel-checked** for (1) and the abstract filter implication of section 2. **conjectured** for the analytic consequences in sections 3 and 4, which have separate paper inputs. Neither a small absolute cost nor a uniform physical spectral gap has been established. The finite comparison does not require YM-R162.
+**kernel-checked** for (1) and the abstract filter implication of section 2. **conjectured** for the analytic consequences in sections 3 and 4, which have separate paper inputs. Neither a small absolute cost nor a uniform physical spectral gap has been established. The finite comparison does not require YM-R162. Sections 3 and 4 are paper derivations conditional on the uniform estimates stated there. This packet does not instantiate fundamental \(SU(2)\) as a Lean Gauge. Negative coupling is outside the theorem.
 
 ## Evidence
 
@@ -30,7 +30,7 @@ In particular the bound on this spatial density tends to zero even at the physic
 
 Use one fixed coupling. Put \(g=\log Z_t\), with \(Z_t\) defined by product probability Haar and face price one minus the real part of the representation trace divided by the dimension. For fixed positive transverse sides let \(f(k)\) be \(g\) with time length \(k\), and write \(k_f(h)=2 f(h)-f(2h)\). Two facts hold for positive lengths.
 
-* The increments \(f(j+1)-f(j)\) are nondecreasing. For finite nonnegative spectral weights, Cauchy–Schwarz gives \((\sum w_i^{j+1})^2\le(\sum w_i^j)(\sum w_i^{j+2})\). Pass to the moment limits of YM-R134L and use strict positivity of the limiting partition. This implies \(k_f(h+1)\le k_f(h)\) by comparing the two increments at \(2h,2h+1\) with that at \(h\).
+* The increments \(f(j+1)-f(j)\) are nondecreasing. For finite nonnegative spectral weights, Cauchy–Schwarz gives \((\sum w_i^{j+1})^2\le(\sum w_i^j)(\sum w_i^{j+2})\). Pass to the moment limits of YM-R134L. In Lean, Matrix.lean uses strict positivity of the genuine partition to identify the limit with the exponential of its logarithm. The finite Cauchy–Schwarz step needs only nonnegative weights. This implies \(k_f(h+1)\le k_f(h)\) by comparing the two increments at \(2h,2h+1\) with that at \(h\).
 * The ratio \(f(2j)/j\) is nonincreasing. This is the nonnegative dilation inequality from the same limit theorem. In particular \(m f(2n)\le n f(2m)\).
 
 Fix \(c,d>0\). Set \(F(u)=g(u,m,c,d)\) and \(G(u)=g(u,2m,c,d)\). By interchange of axes \(F(2m)=G(m)\). By discrete convexity
@@ -55,7 +55,7 @@ For any filter, suppose \(0\le t_i,\ 0<m_i\le n_i\) eventually and \(K_{m_i}(t_i
 
 ### 3. A conditional classification of joint limits
 
-Let \(m=\lfloor t^{1/48}\rfloor\). For \(t\) large, YM-R162 (2) on the **smaller** torus gives \(K_m(t)\le C\log t\), since its aspect product stays bounded above and away from zero. Substitution in (1) proves (2). The argument never uses the cold expansion directly on the physical box.
+Let \(m=\lfloor t^{1/48}\rfloor\). For \(t\) large, YM-R162 (2) on the **smaller** torus gives \(K_m(t)\le C\log t\), using the uniform remainder and the bound \(0<c\le\Phi_k(2k)\le1\) of YM-R162 section 7 for every \(k\ge2\). Indeed at a nonzero centered spatial index \(v\), \(k\omega_v\ge c'|v|\). Then \(-\log\tanh^2(k\omega_v/2)\le C e^{-c'|v|}\) by the logarithm formula for \(\tanh\), summable on \(\mathbb Z^3\setminus\{0\}\). Boundedness of \(\gamma_N\) alone would not control the aspect product. Substitution in (1) proves (2). The argument never uses the cold expansion directly on the physical box.
 
 There is a converse range statement for the density. Put
 \(C_n=\log(2^{9/2}/\sqrt\pi)-3\log\Phi_n(2n)\), with \(\Phi\) from YM-R162 section 7. For all \(n\ge2\), \(t\) sufficiently large, the same paper inputs give
