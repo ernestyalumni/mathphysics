@@ -24,3 +24,9 @@ Attach YM-R134L equation (12) to the actual finite matrix expressions for a fini
 ## Boundary
 
 No lattice measurements are planned. Keep a generic source convergence and reflected moment hypothesis explicit. The full pinned `C.Makes` realization, field reconstruction, energy-band conversion, existence of a frequent seed and physical mass gap are outside this packet.
+
+## Extension before attaching the Wilson transfer
+
+The finite variance, row, limit and separation modules elaborated in the initial development run. Preserve the original calibration and also test the wider YM-R134L constants \(0<d\le1/17\), \(m\ge512\), \(q=(1699/100)d\). The prediction is the same centered inequality with \(q^2\), strictly less than one even at the endpoint.
+
+For the canonical graph quadrature, seek to replace sample convergence by ordinary convergence of the exact closed Haar integrals with continuous slab pulses. Use widths \(aM\), reflection distance \(2(k-a)M\), shifts \(sM\) for \(s=0,2L\), and period \(PM=2n\). Check the remaining gap \((P-2(k+s+a))M\), the orientation of the reflected source, and that the common denominator is nonzero. A claim requiring separate quadratures for different sources or an assumed centered inequality fails this check. The identification with any specific continuum test family remains to be shown.
