@@ -4,13 +4,13 @@
 
 The high inverse moments of the diagonal comparison in YM-R253 are also large for the **matrix** used in YM-R238. The test is the differential of a smooth gauge-invariant function depending on the exterior of one seven-link block. It survives the bounded forest reduction of YM-R245. The proof applies even if a pointwise comparison is required only on invariant tests and one uses the full derivative in the original field.
 
-Use the even Wilson boxes of YM-R250 with periods at least eight, at fixed geometry or along the running boxes of YM-R174 with bounded \((\log t)/m\), as \(t\to\infty\). Let \(z\) be the exterior and \(Y\) all integrated links. Write \(\rho_t\) for the marginal of \(z\) and \(\mathbb E_z\) for averaging \(Y\) at \(z\). For a positive definite exterior coefficient \(A_t(z)\), consider the pointwise estimate
+Use the even Wilson boxes of YM-R250 with periods at least eight, at fixed geometry or along the running boxes of YM-R174 with bounded \((\log t)/m\), as \(t\to\infty\). Let \(z\) be the exterior and \(Y\) all integrated links. Write \(\rho_t\) for the marginal of \(z\) and \(\mathbb E_z\) for averaging \(Y\) at \(z\). For a measurable positive definite symmetric exterior coefficient \(A_t(z)\), consider the pointwise estimate
 \[
        \langle dg,A_t dg\rangle
           \le D_t\,\mathbb E_z (|d_z h|^2+|d_Y h|^2),
           \qquad g(z)=\mathbb E_z h,\qquad \log^+D_t=o(t).           \tag{1}
 \]
-Suppose it holds for each smooth invariant real test on the original field, almost everywhere. All metrics are the product of unit round metrics. There are smooth invariant \(g_t\) and exterior events \(\mathcal U_t\) on which \(p_t=dg_t\ne0\) and
+Suppose it holds for each smooth invariant real test on the original field, almost everywhere. All metrics are the product of unit round metrics. There are smooth invariant \(g_t\) and exterior events \(\mathcal U_t\) such that for all sufficiently large \(t\) one has \(p_t=dg_t\ne0\) there, and the following estimates hold with the second line for \(\rho_t\)-almost every \(z\in\mathcal U_t\),
 \[
  \begin{split}
    \rho_t(\mathcal U_t)&\ge\exp(-S t-o(t)),\qquad S=126-12\sqrt2,\\
@@ -24,7 +24,7 @@ In particular for every \(p>0\)
     \liminf_{t\to\infty}\frac1t\log\int\|A_t^{-1}\|_{\rm op}^p\,d\rho_t
                                          \ \ge\ p d_*-S .          \tag{3}
 \]
-The same obstruction holds for the square-root estimate specified in Section 5. It concerns **pointwise** control of a conditional derivative. The actual physical entropy test permits integrated inequalities on a particular family. The construction does not show that those fail.
+The lower rate is strictly positive for \(p>S/d_*\) and does not decide divergence at equality. The same obstruction holds for the square-root estimate specified in Section 5. It concerns **pointwise** control of a conditional derivative. The actual physical entropy test permits integrated inequalities on a particular family. The construction does not show that those fail.
 
 ## Labels
 
@@ -77,7 +77,7 @@ Uniformly on this event and on the sphere,
        t^{-1}F_t(x)=G_0(x)+O(h_t+\log(1+t)/t),\qquad
        G_0(x)=\sum_i |x+b_i^0| ,
 \]
-by the cap estimate for \(j\) in YM-R250. The only maxima of \(G_0\) are at \(\pm e_4\) of value \(H=6\sqrt2\). The equatorial maximum is \(H-d_*\). At every point where any link derivative of \(\varphi_t\) can be nonzero, \(|x\cdot e_4|\le1/t+C h_t\). Thus \(G_0\le H-d_*+O(h_t)\) there by Lipschitz continuity. A ball of radius \(h_t\) at either pole gives a lower bound on the normalizing integral by \(c h_t^3\exp(Ht-O(t^{2/3}))\). All derivatives of the determinant are uniformly bounded, with a fixed number of nonzero link slots. Consequently
+by the cap estimate for \(j\) in YM-R250. The only maxima of \(G_0\) are at \(\pm e_4\) of value \(H=6\sqrt2\). The equatorial maximum is \(H-d_*\). At every point where any link derivative of \(\varphi_t\) can be nonzero, \(|x\cdot e_4|\le1/t+C h_t\). Thus \(G_0\le H-d_*+O(h_t)\) there by Lipschitz continuity. A ball of radius \(h_t\) at either pole gives a lower bound on the normalizing integral by \(c h_t^3\exp(Ht-O(t^{2/3}))\). The first derivatives of the determinant are uniformly bounded, with a fixed number of nonzero link slots. Thus \(|d\varphi_t|\le Ct\) times the indicator of the derivative band. The factor \(t^2\) in its squared norm is absorbed by \(\exp(O(t^{2/3}))\). Consequently
 \[
                 \mathbb E_z|d\varphi_t|^2
                      \le \exp(-d_* t+O(t^{2/3})) .                 \tag{5}
@@ -89,7 +89,7 @@ Write \(v\) for the specified unit velocity in slot \(a\). On the fixed caps, di
   l(x):=\partial_v F_t(x)=t\frac{j'(t|x+b_{i_0}|)}{j(t|x+b_{i_0}|)}
               \frac{(x+b_{i_0})\cdot\partial_v b_{i_0}}{|x+b_{i_0}|}.
 \]
-Everywhere \(|l(x)|\le t\), interpreting the derivative at zero by the original smooth integral. On \(A_+\) it is at least \(c_1t\), and on \(A_-\) at most \(-c_1t\), for small enough caps and large \(t\). Indeed the last ratio is close to \(\pm1/\sqrt2\) at the poles and \(j'(s)/j(s)\to1\) as \(s\to\infty\). For the latter, the contribution of \(y_1\le1-\varepsilon\) under the normalized tilt is at most \(C(1+s)^{3/2}e^{-\varepsilon s}\) by the cap bound.
+Everywhere \(|l(x)|\le t\) by \(|\partial_v b_{i_0}|=1\) and \(|j'|\le j\), interpreting the derivative at zero by the original smooth integral. On \(A_+\) it is at least \(c_1t\), and on \(A_-\) at most \(-c_1t\), for small enough caps and large \(t\). Indeed the last ratio is close to \(\pm1/\sqrt2\) at the poles and \(j'(s)/j(s)\to1\) as \(s\to\infty\). For the latter, the contribution of \(y_1\le1-\varepsilon\) under the normalized tilt is at most \(C(1+s)^{3/2}e^{-\varepsilon s}\) by the cap bound.
 
 Differentiation of the normalized integral gives
 \[
@@ -99,7 +99,7 @@ In the two-copy formula for the covariance the same-cap products vanish since \(
 \[
                   |p_t|\ge |p_t(v)|\ge t \exp(-O(t^{2/3})).          \tag{6}
 \]
-The chosen velocity can depend on the point. It is transported by the isometry of an aligning gauge when returning to the original coordinates. The gauge is held fixed when differentiating. Equations (1), (5) and (6) prove (2), and the reciprocal Rayleigh bound proves (3). The same calculation using \(p_t(v)^2/\langle p_t,A_t p_t\rangle\le\langle v,A_t^{-1}v\rangle\) gives the lower rate for the operator norm of the inverse matrix's three-dimensional \(aa\) block at this specific exterior mark.
+The chosen velocity can depend on the point. It is transported by the isometry of an aligning gauge when returning to the original coordinates. The gauge is held fixed when differentiating. First use the isometry to carry (5) and (6) back to the original field, since the conditional law is carried to the conditional law there. Only then apply (1) at the original exterior. No value of \(A_t\) at an aligned representative is used for (2) or (3), so equivariance of \(A_t\) is needed only for the induced quotient statement below. Equations (1), (5) and (6) prove (2), and the reciprocal Rayleigh bound proves (3). The same calculation using \(p_t(v)^2/\langle p_t,A_t p_t\rangle\le\langle v,A_t^{-1}v\rangle\) gives the lower rate for the operator norm of the inverse matrix's three-dimensional \(aa\) block at this specific exterior mark.
 
 ### 4. The actual forms and the forest
 
@@ -123,11 +123,11 @@ For an equivariant coefficient and the forest of YM-R245 put \(\bar A=J A_t J^*\
  \langle\bar p_t,\bar A\bar p_t\rangle=\langle p_t,A_t p_t\rangle,
               \qquad |\bar p_t|\ge |p_t|/\|J\|_{\rm op}.
 \]
-The bounded forest has a uniform operator norm bound on \(J\) by the bounded path lengths and edge multiplicities in YM-R245 Section 3. Thus the quotient Rayleigh ratio still has rate \(d_*\), and (3) holds there as well. The invariant event has the same probability by the exact Haar factorization. For a comparison valid almost everywhere, invariance of the test, energy and quadratic pairing transfers it to the section in the quotient law by this factorization. No claim is needed that slot \(a\) itself is retained.
+The bounded forest has a uniform operator norm bound on \(J\) by the bounded path lengths and edge multiplicities in YM-R245 Section 3. Thus the quotient Rayleigh ratio still has rate \(d_*\), and (3) holds there as well. The invariant event has the same probability by the exact Haar factorization. For a comparison valid almost everywhere, invariance of the test, energy and quadratic pairing transfers it to the section in the quotient law by this factorization. For a coefficient instead specified directly on the quotient, assume its version of (1) for smooth root-invariant tests with the product metric at the section, including the internal links. The restriction of \(\varphi_t\) to the section is such a test. Chord derivatives hold tree links fixed, so their squared norm is bounded by the original exterior squared norm. The internal norm is unchanged. Thus (5) remains an upper bound there and \(|\bar p_t|\ge |p_t|/\|J\|_{\rm op}\) still gives the required lower bound. This case needs no choice of lift of a quotient coefficient. No claim is needed that slot \(a\) itself is retained.
 
 ### 5. Scope for likelihoods
 
-Suppose instead the pointwise comparison bounds \(\langle d\sqrt{\mathbb E_z h},A_t d\sqrt{\mathbb E_z h}\rangle\) by \(D_t\mathbb E_z|d\sqrt h|^2\) for positive invariant likelihoods satisfying the small oscillation requirements of YM-R238. Put \(h_\pm=1\pm\epsilon(\varphi_t-\mathbb E\varphi_t)\) with equal priors. At every fixed box and \(t\) they are normalized and have exact pointwise mean one. Compactness permits arbitrarily small positive bounds on slopes and oscillation by decreasing \(\epsilon>0\). Divide the estimate by \(\epsilon^2/4\) and take a sequence \(\epsilon\downarrow0\) at that box, intersecting the countably many full-probability sets. This gives (1) on \(\varphi_t\), also if the estimate is averaged over these two labels. Hence (2)–(3) still follow. The conditional means need not be one in this argument.
+Suppose instead the pointwise comparison bounds \(\langle d\sqrt{\mathbb E_z h},A_t d\sqrt{\mathbb E_z h}\rangle\) by \(D_t\mathbb E_z|d\sqrt h|^2\) for positive invariant likelihoods satisfying the small oscillation requirements of YM-R238. Put \(h_\pm=1\pm\epsilon(\varphi_t-\mathbb E\varphi_t)\) with equal priors. At every fixed box and \(t\) they satisfy \(\mathbb E h_\pm=1\) and \((h_++h_-)/2=1\) pointwise. Compactness permits arbitrarily small positive bounds on slopes and oscillation by decreasing \(\epsilon>0\). Divide the estimate by \(\epsilon^2/4\) and take a sequence \(\epsilon\downarrow0\) at that box, intersecting the countably many full-probability sets. This gives (1) on \(\varphi_t\), also if the estimate is averaged over these two labels. Hence (2)–(3) still follow. The conditional means need not be one in this argument.
 
 ## Not done / not checked
 
