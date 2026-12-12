@@ -1,0 +1,5 @@
+YM-R129r independent check (Claude)
+graph: 64 sites, 192 bonds, degree 6 at every site; white two-step matrix C: (C-30)(C-10)(C+2)(C+6) = 0: true; traces [32, 0, 1920, 30720]; multiplicities of 30, 10, -2, -6: 1 6 15 10
+determinant certificate (exact): largest grid beta with kappa < 1/80: 306/1000 (bound 0.012181); next 0.012528; < 1/45: 327/1000 (bound 0.021670); next 0.022258
+lexicographic: largest certified grid beta for 1/80: 326/1000 (bound 0.012340; at 327/1000 the bound is 0.012673); for 1/45: 348/1000 (bound 0.021880; at 349/1000 the bound is 0.022444)
+even sites first: largest certified grid beta for 1/80: 307/1000 (bound 0.012485; at 308/1000 the bound is 0.012840); for 1/45: 328/1000 (bound 0.022156; at 329/1000 the bound is 0.022754)
