@@ -27,7 +27,7 @@ Use the common coefficient \(\beta\) of YM-R340 (1) and the bounded angular cons
                          -\frac1{L+\gamma_N}+O(\eta_N).
  \end{aligned}}                                                       \tag{2}
 \]
-These estimates are at the actual bare parameter and use the ordinary unconditioned probability. The error \(\eta_N\) is \(O(L^{-3})\) throughout (1). For \(K_b=2\log Z_B-\log Z_C\) the consequences include
+These estimates are at the actual bare parameter and use the ordinary unconditioned probability. The angular input includes \(\sup_N|\gamma_N|\le\Gamma\) uniformly in (1). Since \(W\le16b^4\), \(\eta_N\le(c_0^2+16c_0^4)L^{-3}+t^{-10}+t^{-1/4}/L\), uniformly \(O(L^{-3})\) throughout (1). For \(K_b=2\log Z_B-\log Z_C\) the consequences include
 \[
  \begin{aligned}
  K_b&=\tfrac32 L+\log(2^{9/2}/\sqrt\pi)-3\log\Phi_b(2b)
@@ -37,9 +37,9 @@ These estimates are at the actual bare parameter and use the ordinary unconditio
                                                    +O(L^{-3}).
  \end{aligned}                                                       \tag{3}
 \]
-Here \(\Phi_b(2b)\) is the positive scalar product in Section 3 below. The derivative fixes both geometries.
+Here \(\Phi_b(2b)\) is the positive scalar product in Section 3 below. The derivative fixes both geometries and is estimated only at values of \(t\) satisfying (1) for those periods.
 
-Set \(b_0=\lfloor c_0\sqrt t/L^{3/2}\rfloor\). Let \(K(h,n,t)\) compare two length-\(h\) rings with one length-\(2h\) ring on the same spatial lattice of side \(2n\). At the same coupling we obtain the **spatial density** estimate
+Set \(b_0=\lfloor c_0\sqrt t/L^{3/2}\rfloor\). For sufficiently large \(t\), \(b_0\ge\sqrt L\). Let \(K(h,n,t)\) compare two length-\(h\) rings with one length-\(2h\) ring on the same spatial lattice of side \(2n\). At the same coupling we obtain the **spatial density** estimate
 \[
        \boxed{\displaystyle
  0\le\frac{K(h,n,t)}{(2n)^3}\le C'\,\frac{(\log t)^{11/2}}{t^{3/2}}
@@ -66,7 +66,7 @@ and the chart domain (1) of YM-R339. Thus \(\mathcal A\) has \(\max_i N_i |a_i|<
 \]
 for the test \(f\). We choose \(c_0\le1\) at most the corresponding coverage constant and then increase the threshold on \(t\), so that \(b\ge\sqrt L\) exceeds every lower threshold for the chart. No union across \(a\) is involved.
 
-Put \(S_0=S_a(0),\ z=tS_0,\ Q=S_a''(0)\) on the slice, and write \(J\) for the chart density in the metric \(\sqrt W\,|da|\) on constants. At fixed \(a\) take \(Y,G_N,\nu\) as in YM-R341. Use
+Put \(S_0=S_a(0),\ z=tS_0,\ Q=S_a''(0)\) on the slice, and write \(J\) for the chart density in the metric \(\sqrt W\,|da|\) on constants. At fixed \(a\) take \(Y,G_N,\nu\) as in YM-R341. Its estimates are uniform on exactly the domain of YM-R339, with the same handle cutoff. YM-R340 and YM-R341 both use the counting metric on the transverse slice, the stated constant metric and the same \(J\) and coefficient (19) of YM-R327. Use
 \[
  \begin{gathered}
  e_a=\tfrac Wt(\beta_N(a)-\beta),\qquad
@@ -102,7 +102,12 @@ The metric conversion and integration over the gauge give \(16 c_H^{3W+1} W^6\) 
 \[
                    w_0,\qquad (z-3) w_0
 \]
-at integrated cost \(O(t^{-3} L E_N)\) each. In particular the extra \(+e_a\) in the last line is bounded separately.
+at integrated cost \(O(t^{-3} L E_N)\) each. Indeed, writing \(d_a=e^{e_a}-1\), the difference in the signed product equals
+\[
+    w_0\big((z-3)d_a+e_a+e_a d_a\big)
+         +O\big(E_N (1+|z-3+e_a|)\big).
+\]
+Both errors are bounded by \(C(1+z)(|e_a|+|d_a|+E_N)\) since \(e_a\) is bounded. Thus the extra \(+e_a\) in the last line is charged even at a zero of the signed leading term.
 
 Here are the determinant and angular inputs justifying the common measure estimate and identifying the two integrals. They do not involve a comparison of \(W/t\) with a constant. Take
 \[
@@ -127,7 +132,7 @@ Multiplying the coordinate Jacobian by the sinc terms leaves the amplitude
  A_N(y)=w_0(D_N(\theta)/D_N)^{-2}
                      \prod_i(1-|y_i|^2/\sqrt W)^{-1/2}
 \]
-extended by zero, as in YM-R162 (13). It is uniformly Lipschitz with fixed containing ball and \(A_N(0)=1\). Formula (5) for the constant test has relative error at most \(16t^{-100}\), so the preceding estimates give \(I_N/P_N=O(t^{-3}L)\). Now apply (5) also to \(F_N\) with \(\sup|F_N|\le C t W\) and \(W\le t^2\). Both coverage errors after division by \(P_N\) fit the errors below:
+extended by zero, as in YM-R162 (13). The smooth handle weight vanishes before the edge of the angular caps. Thus this extension is uniformly Lipschitz on \(\mathbb R^{12}\) with fixed containing ball and \(A_N(0)=1\). Formula (5) for the constant test has relative error at most \(16t^{-100}\), so the preceding estimates give \(I_N/P_N=O(t^{-3}L)\). Now apply (5) also to \(F_N\) with \(\sup|F_N|\le C t W\) and \(W\le t^2\). Both coverage errors after division by \(P_N\) fit the errors below:
 \[
  \begin{aligned}
  I_N/P_N&=\int e^{-2tf(y)} A_N(y)\,dy+O(t^{-3} L\eta_N),\\
