@@ -1,0 +1,3 @@
+# YM-R188r | Audit adaptive, deterministic and invariant slice encodings
+
+Audit the paper arguments of YM-R188, YM-R189 and YM-R191 using the referees' responses with the original calculations. Check the integer depths, stopping events and conditional products, the shared-label two-copy switch and conditional relative entropy, the exact gauge-averaged deterministic sampling claim and the recovery of a collar orbit from short loops plus three signs. Keep postselection effects, the raw and conditional laws and the spatial period in each step. Do not infer a seed or promote a response with no mathematical argument.
