@@ -41,14 +41,14 @@ Use the ordinary transverse mean-zero slice \(\mathscr V\), ordinary Laplacian \
        dg_\chi=\chi^2\,dg/\mathbb E_g\chi^2.
  \end{aligned}
 \]
-Here \(\chi\) is the even radial cutoff in the scaled fifth norm of YM-R359 Section 3. Its missing Gaussian mass is \(O_m(t^{-m})\) for every fixed \(m\). The full transport polynomial \(\mathcal T\) is defined on all of \(\mathscr V\). Only its restriction to the cutoff support is used as a change of variables.
+Here \(\chi\) is the even radial cutoff in the scaled fifth norm of YM-R359 Section 3. Here \(0\le\chi\le1\) and \(\Pr_g\{\chi<1\}=O_m(t^{-m})\) for every fixed \(m\). The full transport polynomial \(\mathcal T\) is defined on all of \(\mathscr V\). Only its restriction to the cutoff support is used as a change of variables. On that support we use the injectivity, image in \(\Omega\) and \(\|M_1\|\le C,\ \|M_1^{-1}\|\le2\) from YM-R359, with \(M_1\) as below.
 
 The true law satisfies the variance inequality
 \[
                  {\rm Var}_\nu f\le C\mathbb E_\nu
                                         \|D^{-1/2}\nabla f\|_2^2.    \tag{3}
 \]
-This follows from \(V''\succeq cD\) on a bounded convex domain as in YM-R327 (5), after changing coordinates by \(D^{1/2}\). For smooth boundary exhaustion here, one may replace \(|x_e|^5\) in the domain inequality by \((|x_e|^2+\xi)^{5/2}\) and let \(\xi\downarrow0\). Each nonempty domain is smooth and convex with nonzero radial derivative on its boundary. The integrated gradient identity for a Neumann eigenfunction has nonpositive boundary term by convexity and lower interior curvature \(c\), as in that proof. Taking limits of integrals gives (3). Translation invariance and the mean-zero slice give \(\mathbb E_\nu x=0\). Every individual coordinate thus has bounded fixed moments by (3), the bounded diagonal of \(D^{-1}\) in four dimensions and iteration on powers as in YM-R359 (7). The same argument, with Lipschitz constant \(C\lambda bW^{-1/5}\le C t^{-2/5}\) in the \(D^{1/2}\) metric and mean bounded by \(C c_0\), gives
+This follows from \(V''\succeq cD\) on a bounded convex domain as in YM-R327 (5), after changing coordinates by \(D^{1/2}\). For smooth boundary exhaustion here, one may replace \(|x_e|^5\) in the domain inequality by \((|x_e|^2+\xi)^{5/2}\) and let \(\xi\downarrow0\). Each nonempty domain is smooth and convex with nonzero radial derivative on its boundary. The integrated gradient identity for a Neumann eigenfunction has nonpositive boundary term by convexity and lower interior curvature \(c\), as in that proof. Taking limits of integrals gives (3). As in YM-R354 Section 2, a pinned infinitesimal gauge array can be written as its mean-zero part plus a common infinitesimal gauge. The latter's link column is a simultaneous color conjugation, a combination of the angle and transverse columns since the slice is invariant under common rotations. Subtracting this combination and changing from pinned to mean-zero arrays costs only a constant linear determinant, independent of the field. On the mean-zero arrays translations act by orthogonal permutations. Thus the absolute Jacobian has the same translation invariance as the action and cutoff. This invariance and the mean-zero slice give \(\mathbb E_\nu x=0\). Every individual coordinate thus has bounded fixed moments by (3), the bounded diagonal of \(D^{-1}\) in four dimensions and iteration on powers as in YM-R359 (7). The same argument, with Lipschitz constant \(C\lambda bW^{-1/5}\le C t^{-2/5}\) in the \(D^{1/2}\) metric and mean bounded by \(C c_0\), gives
 \[
              \Pr_\nu\{\lambda b[x]_5>\epsilon/2\}\le C_m t^{-m}
                                                        \quad(m>0). \tag{4}
@@ -167,7 +167,11 @@ For \(U\), its squared mode at \(k\ne0\) has expectation bounded by
 \]
 Nonzero input modes are understood throughout. On \(\rho_p\le2\rho_k\) both lengths are at most \(3\rho_k\), and one is at least \(\rho_k/2\). Remove the large length and the denominator at cost \(C\rho_k^{-4}\), then sum the other inverse square in the ball at normalized cost \(C\rho_k^2\). On \(\rho_p>2\rho_k\) both lengths are comparable to \(\rho_p\), and the normalized inverse-sixth sum there costs \(C\rho_k^{-2}\). This proves (7). The quadratic gradient with bounded ordinary vertex is covered by the same bound after increasing \(C\).
 
-For \(Y(y)^*\nabla C_3(y)\), use three input frequencies \(p,q',l\) adding to \(k\), with \(p\) the linear input of \(Y\). After removing \(W^{-1}\) the coefficient is bounded by \(C/(\rho_k+\rho_p+\rho_{q'+l})\). In a Wick pairing internal to the triple, \(q',l\) cannot pair together since their intermediate gradient mode would be zero. Thus \(p\) is paired and the remaining linear coefficient is bounded by \(C W^{-1}\sum_{p\ne0}\rho_p^{-3}\). For the fully crossing contractions use \(C/\rho_k\) for the coefficient and symmetrize, leaving the bound
+For \(Y(y)^*\nabla C_3(y)\), use three input frequencies \(p,q',l\) adding to \(k\), with \(p\) the linear input of \(Y\). After removing \(W^{-1}\), the bound retaining the gradient vertex is
+\[
+     C\,\frac{\rho_{q'}+\rho_l}{\rho_k+\rho_p+\rho_{q'+l}}.
+\]
+The possible background term \(C/b\) in the vertex is absorbed by the nonzero frequencies. The numerator is bounded by a fixed constant since \(\rho_j\le4\) on this lattice. In particular we may use \(C'/(\rho_k+\rho_p+\rho_{q'+l})\), which is allowed to be large at small total frequencies. No bound of the numerator by \(\rho_{q'+l}\) is used. In a Wick pairing internal to the triple, \(q',l\) cannot pair together since their intermediate gradient mode would be zero. Thus \(p\) is paired and the remaining linear coefficient is bounded by \(C W^{-1}\sum_{p\ne0}\rho_p^{-3}\). For the fully crossing contractions use \(C/\rho_k\) for the coefficient and symmetrize, leaving the bound
 \[
                    C\rho_k^{-2}W^{-2}\sum_{p+q'+l=k}
                                \rho_p^{-2}\rho_{q'}^{-2}\rho_l^{-2}
@@ -252,7 +256,7 @@ Work in the true law and set \(\mathcal D=x\cdot\nabla_x\). Let
                               -\lambda C_3(x)-\lambda^2 R(x)-\lambda^3 T(x).
  \end{aligned}
 \]
-Using (4) and the true coordinate moments of Section 1, the Taylor estimates on the full domain give
+Using (4) and the true coordinate moments of Section 1, the Taylor estimates on the full domain (the deterministic differentiated row bounds hold along every segment from zero in the convex \(\Omega\)) give
 \[
  \begin{aligned}
    \mathbb E_\nu\|\nabla\Delta_*\|_2^2
