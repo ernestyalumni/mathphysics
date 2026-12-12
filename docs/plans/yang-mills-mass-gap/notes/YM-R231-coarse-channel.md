@@ -6,7 +6,7 @@ A coarse observation of the unconditioned field has two separate costs. The firs
 
 For a Gaussian reference the least observation cost that enforces a specified posterior logarithmic Sobolev coefficient is explicit, even among nonlinear observations. It only pays for modes whose prior variances exceed half the requested entropy-energy coefficient. Its four-dimensional massive scalar and transverse gauge calibrations satisfy the R227 price envelope. The exact Gaussian entropy-energy defect can be smaller and is also computed below.
 
-For the periodic fundamental \(SU(2)\) Wilson measure, one noisy bare block action per coarse block has a price bounded above by a constant times the number of blocks divided by \(t^2\). A separate estimate for the thermally normalized block action holds in terms of the specific heat. A cell comparison gives the required specific heat bound at some coupling in every specified short interval, with all observing scales on the same torus. A genuinely normalized random contrast has a small price at the prescribed coupling. These estimates do not give the posterior functional inequality.
+For the periodic fundamental \(SU(2)\) Wilson measure, one noisy bare block action per coarse block has a price bounded above by a constant times the number of blocks divided by \(t^2\). A separate estimate for the thermally normalized block action holds in terms of the specific heat. A cell comparison gives the required specific heat bound at some coupling in every specified short interval, with all observing scales on the same torus. A randomly signed block average of the scaled cell actions has a small price at the prescribed coupling. These estimates do not give the posterior functional inequality.
 
 ## Labels
 
@@ -26,9 +26,9 @@ Here \(z\) is drawn under the original law. Indeed the conditional label weights
  \sum_i\pi_i\mathbb E_z\operatorname{Ent}_{\mu_z}h_i
  \le \theta\bar E+\delta.                                        \tag{2}
 \]
-One can impose (2) only on the relevant smooth maximizing families of R227 §3. A stronger sufficient condition with \(\delta=0\) is posterior logarithmic Sobolev on all invariant tests, in the convention \(\operatorname{Ent}_{\mu_z}f^2\le\theta\int|df|^2d\mu_z\), for almost every \(z\). Thus the usual logarithmic Sobolev coefficient is \(\theta/2\). The exceptional posterior entropy, integrated with the displayed weights, must be retained for a defective test.
+One can impose (2) only on the relevant smooth maximizing families of R227 §3. A stronger sufficient condition with \(\delta=0\) is posterior logarithmic Sobolev on all invariant tests, in the convention \(\operatorname{Ent}_{\mu_z}f^2\le\theta\int|df|^2d\mu_z\), for almost every \(z\). Use the ambient differential of the original test restricted in the integral to the posterior. If a hard record disconnects its support, even posterior Poincaré can fail. A named record in a null set needs separate verification. Thus the usual logarithmic Sobolev coefficient is \(\theta/2\). The exceptional posterior entropy, integrated with the displayed weights, must be retained for a defective test.
 
-At stride \(d=v-u\), \(q\in(0,1)\), let \(Q_*=4\sqrt{28}/\pi\) and \(\theta=q^2d^2/(2tQ_*)\). Suppose \(P=I(U;Z)\) is bounded and (2) holds for each maximizing family needed when the crossing weight is truncated as in R227. Its known energy is at most \(tQ_w\bar D/(qd)^2\). By (1)–(2), \(\bar D\le(P+\delta)/(1-Q_w/(2Q_*))\) whenever the denominator is positive. The maximized objective in that note is at most \(d(1-q)\bar D\). Taking \(Q_w\to Q_*\) and then using its actual-label argument gives
+At stride \(d=v-u\), \(q\in(0,1)\), let \(Q_*=4\sqrt{28}/\pi\) and \(\theta=q^2d^2/(2tQ_*)\). Suppose \(P=I(U;Z)\) is bounded and (2) holds for each maximizing family needed when the crossing weight is truncated as in R227. Require a common \(\delta\) across the truncations, partitions and chosen optimizers. Its known energy is at most \(tQ_w\bar D/(qd)^2\). By (1)–(2), \(\bar D\le(P+\delta)/(1-Q_w/(2Q_*))\) whenever the denominator is positive. The maximized objective in that note is at most \(d(1-q)\bar D\). Taking \(Q_w\to Q_*\) and then using its actual-label argument, with \(d I_v\) bounded by \(qd I_u\) plus that objective, gives
 \[
  I_v\le q I_u+2(1-q)(P+\delta).                                  \tag{3}
 \]
@@ -36,7 +36,7 @@ The same observation at this fixed \(\theta\) can be used for all sufficiently l
 
 ### 2. Gaussian observation price and sharp entropy defect
 
-Suppose \(X\sim N(0,\Sigma)\) on a finite Euclidean space with eigenvalues \(\sigma_j>0\), and write \(\tau=\theta/2\). The infimum of \(I(X;Z)\) over all kernels for which the posterior satisfies the logarithmic Sobolev inequality in §1 is
+Suppose \(X\sim N(0,\Sigma)\) on a finite Euclidean space with eigenvalues \(\sigma_j>0\), and write \(\tau=\theta/2\). The infimum of \(I(X;Z)\) over all kernels for which the posterior satisfies the logarithmic Sobolev inequality in §1 on all smooth tests, including linear forms by truncation, is
 \[
  P_{\rm G}(\theta)=\tfrac12\sum_{\sigma_j>\tau}\log(\sigma_j/\tau).
                                                                     \tag{4}
@@ -73,9 +73,9 @@ For a linear gauge calibration take ordinary Euclidean one-cochains with \(n_c\)
  P_{\rm lin}=3n_cP_{\rm scalar}
                 +\tfrac{n_c}{2}[\log(2/u)]_+.                     \tag{8}
 \]
-For fixed-zero harmonic coordinates remove their entire \(4n_c\)-mode contribution. A transverse coefficient at nonzero momentum can be observed as \(\lambda_k^{-1}\langle dA,d e_k\rangle\) for its normalized real polarization \(e_k\). Harmonic modes, when retained, require period observations and cannot be read from curl alone. Null gauge-gradient directions are removed before defining the Gaussian probability. If a residual compact common color rotation is also quotiented, observing only the orbit of the displayed noisy vector gives at most (8). Its posterior mixture of rotations of a single Gaussian posterior still obeys the same inequality for invariant tests, since their entropies, means and energies are identical on each rotated component. Optimality on that smaller invariant algebra is a separate question. The quadratic regulator here is an assumption of the calibration.
+For fixed-zero harmonic coordinates subtract the full \(2n_c[\log(2/u)]_+\). With harmonics included the total is at most \(4n_c\) times the scalar price, since the scalar sum includes its own constant coordinate. A transverse coefficient at nonzero momentum can be observed as \(\lambda_k^{-1}\langle dA,d e_k\rangle\) for its normalized real polarization \(e_k\). Harmonic modes, when retained, require period observations and cannot be read from curl alone. Null gauge-gradient directions are removed before defining the Gaussian probability. If a residual compact common color rotation is also quotiented, observing only the orbit of the displayed noisy vector gives at most (8). Its posterior mixture of rotations of a single Gaussian posterior still obeys the same inequality for invariant tests, since their entropies, means and energies are identical on each rotated component. Optimality on that smaller invariant algebra is a separate question. The quadratic regulator here is an assumption of the calibration.
 
-In the massless scalar with constant removed, the longest spatial direction has \(\lambda_1=4\sin^2(\pi/(2m))\). At \(s=c m^2\) for \(c<2/\pi^2\) this single mode has a positive limiting price by (4), uniform as \(L\) increases. The transverse massless quotient with harmonics fixed retains the corresponding transverse modes. The very small fixed \(c\) at the longest R227 stride lies in this range. One cannot infer the decaying physical envelope merely by deleting the zero mode. A massless unpinned real harmonic sector has no normalized Gaussian law.
+In the massless scalar with constant removed, the longest spatial direction has \(\lambda_1=4\sin^2(\pi/(2m))\). At \(s=c m^2\) for \(c<2/\pi^2\) the three long axes each supply a sine and cosine. These six modes contribute a total limiting price \(3\log(2/(c\pi^2))>0\) by (4), uniform as \(L\) increases. The transverse massless quotient with harmonics fixed retains the corresponding transverse modes. The very small fixed \(c\) at the longest R227 stride lies in this range. One cannot infer the decaying physical envelope merely by deleting the zero mode. A massless unpinned real harmonic sector has no normalized Gaussian law.
 
 ### 4. Wilson prices for actual gauge-invariant observations
 
@@ -114,13 +114,13 @@ For \(t_0\ge1\) and \(0<\Delta\le t_0\) in the moment regime, \(\mathbb E_{t_0}S
 \[
   \chi_t\le 4\sqrt{K_\gamma}\,t_0/(\eta\Delta).                   \tag{13}
 \]
-At any such \(t\) (12) holds for every blocking and every scale simultaneously. For example take \(t_0\sim a\log M,\ \Delta=M^{-2}\), \(\eta=1/2\) at each fixed \(L\). The smallest \(b\) in R227 is at least \(c m/\log m\) for large \(m\). Thus \(\sup_j\chi_t/b_j^4\to0\), and the weighted price tends to zero. The \(s_j=t\theta_j\) in that list are independent of \(t\). Selecting the good \(t\) may change a prescribed trajectory or a preselected hierarchy. Positivity at \(t_0\) and proximity of couplings alone give no such specific heat bound at \(t_0\).
+At any such \(t\) (12) holds for every blocking and every scale simultaneously. For example take \(t_0\sim a\log M,\ \Delta=M^{-2}\), \(\eta=1/2\) at each fixed \(L\). The smallest \(b\) in R227 is at least \(c m/\log m\) for large \(m\). Here \(K_j\le8(\log m/c)^4\), so \(\sup_j K_j\chi_t/b_j^4=O_L((\log M)^9/M^2)\to0\) and the weighted price tends to zero. At a selected coupling one must check the corresponding posterior test afresh. The \(s_j=t\theta_j\) in that list are independent of \(t\). Selecting the good \(t\) may change a prescribed trajectory or a preselected hierarchy. Positivity at \(t_0\) and proximity of couplings alone give no such specific heat bound at \(t_0\).
 
 There is a normalized contrast at a prescribed \(t\) without the specific heat factor. For each cell draw an independent fair sign \(\varepsilon_Q\) and record all signs as public randomness together with
 \[
  Z_B=k_B^{-1}\sum_{Q\in B}\varepsilon_Q t A_Q+G_B .
 \]
-The signs by themselves have zero information with \(U\). Conditional on the signs, bound the price by one half of the sum of signal variances. Averaging the signs cancels all cross terms and gives \(I(U;Z,\varepsilon)\le K K_\gamma/(2b^4)\) by (9). At each fixed list there is also a deterministic sign array at each scale with price at most this bound. This measures signed microscopic contrasts. It suppresses the response to a coherent mode across a large block.
+The signs by themselves have zero information with \(U\). Conditional on the signs, bound the price by one half of the sum of signal variances. Averaging the signs cancels all cross terms and gives \(I(U;Z,\varepsilon)\le K K_\gamma/(2b^4)\) by (9). At each fixed list there is also a deterministic sign array at each scale with price at most this bound. This measures signed microscopic contrasts. It suppresses the response to a coherent mode across a large block. A different observation \(\sqrt{k_B}tA_B+G_B\) retains the fluctuation normalization. By (11) its signal variance is at most \(\chi_t\), giving price at most \(K\log(1+\chi_t)/2\). A small price need not survive this change.
 
 ### 5. Using rare large-action blocks
 
