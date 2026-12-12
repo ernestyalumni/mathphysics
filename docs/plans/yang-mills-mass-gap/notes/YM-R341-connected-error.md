@@ -34,6 +34,12 @@ Thus the errors in (1) are \(O(L^{-3})\) even at the upper end. The coefficient 
 
 ## Evidence
 
+We use the following conditional inputs with the **same** fixed angular domain \(\max_i N_i|a_i|<0.55\pi,\ b\,{\rm dist}(a,\mathcal C)<\kappa\) as in YM-R325, where \(\mathcal C\) is the collinear locus.
+
+* Use only the deterministic chart differential and form bounds of YM-R325 (2)–(4), Sections 5–6. Their proofs use small \(\kappa,\epsilon\) and comparability of the periods, independently of the range for its probability assertion. The face terms have uniformly bounded derivatives through order six on this domain by smoothness on the compact set of local exponential coordinates and bounded incidence. The gauge matrix formula, the constant determinant factor from the pinned shear and the nonzero frequency coercivity are as in YM-R327 Section 5 and YM-R315 Section 2.
+* YM-R327 (5)–(7), (16)–(19) supply the convex variance argument, cutoff construction and definitions of the Gaussian terms. We apply YM-R323 (2), (3), (16) and (18) only on translation-invariant laws. We check below the bounds needed on these larger domains.
+* The weight is the product of four smooth class functions in YM-R333 (5), with values in \([0,1]\) on straight based handles. For its radial identity we use the cutoff estimate from that note after (7). Only the bound \(|X_*|\le CtW\) on the full chart is needed away from the small region. It follows by bounded local action derivatives and the uniform log Jacobian Hessian with vanishing first derivative at zero.
+
 ### 1. A kernel bound for the gauge determinant
 
 Put \(j(z)=(1+d(z,0))^{-3}\) in the periodic site metric, for example maximum distance. Use counting convolution. The following estimates include coincident sites:
@@ -46,7 +52,7 @@ Put \(j(z)=(1+d(z,0))^{-3}\) in the periodic site metric, for example maximum di
  C\log(2b)&p=4 .
  \end{cases}                                                        \tag{2}
 \]
-For \(R=1+d(z,0)\), sum \(j(y)j(z-y)\) first within distance \(R/3\) of either singularity, with contribution \(O(R^{-2})\) for \(R\ge4\). Where both distances are at least \(R/3\) and at most \(4R\), use the \(O(R^4)\) volume. Beyond this use dyadic shells with comparable distances. Bounded \(R\) follows by square summability. The diagonal statements follow by summing \(j(j*j)\) and \((j*j)^2\). All internal matrix sizes are fixed.
+For \(R=1+d(z,0)\), sum \(j(y)j(z-y)\) first within distance \(R/3\) of either singularity, with contribution \(O(R^{-2})\) for \(R\ge4\). Where both distances are at least \(R/3\) and at most \(4R\), use the \(O(R^4)\) volume. Beyond this use dyadic shells with comparable distances. Bounded \(R\) follows by square summability. The diagonal statements follow by summing \(j(j*j)\) and \((j*j)^2\). Here \(d\le b\) in the maximum metric. All internal matrix sizes are fixed.
 
 Use the gauge derivative \(M(v)\) with unscaled mean-zero vertex input, transverse input and constant array input, as in YM-R327 Section 5. The pinned-to-mean-zero factor is independent of \(v\). If \(M_0=M(0)\), each local evaluation needed from \(M_0^{-1}\), at an input vertex or an adjacent link or on the constant array, has a kernel bounded in norm by \(Cj\). Here and below distances for edges use their starting sites.
 
@@ -57,7 +63,7 @@ For details write \(z_i=1-e^{\mathrm i k_i}\), \(B_i=I-e^{\mathrm i k_i}{\rm Ad}
 Use the Hermitian lower bound for \(z^*B\) from YM-R327 (23) and its proof at the discrete nonzero modes. For angles at distance \(r\ge C_0/b\) from zero, with \(C_0\) large, the same bound holds continuously by
 \(\|z^*B-|z|^2 I\|\le C |z|/b\). The first multiplier has derivatives of order \(p\le 5\) bounded by \(C_p r^{-1-p}\), the second by \(C_p r^{-p}\). Indeed the derivatives of \(z^*B\) cost \(C_p r^{2-p}\) there and one differentiates the inverse by the product rule. Neighbor shifts preserve the weaker first bound. Away from zero use smooth periodic coordinates.
 
-Cut the symbols smoothly into dyadic annuli of radii \(r\gtrsim C_0/b\), leaving \(O(1)\) low modes. These modes have size \(O(b)\), giving \(O(b^{-3})\) in the site kernel after division by \(W\), including the bounded constant-mode multiplier. On each remaining annulus the absolute sum divided by \(W\) costs \(C r^3\). A fifth difference in one angle at grid spacing \(2\pi/N_i\) costs an additional \(C(br)^{-5}\), including the smooth cutoff derivatives. The cutoffs may start at \(2C_0/b\), with \(C_0\) large enough to contain the five shifts in the regular region when they meet the support. Sum by parts in a coordinate attaining the maximum site distance, where the phase difference has size at least \(c d/b\). The bound becomes \(C r^3(1+rd)^{-5}\). Summing the annuli gives \(Cj\). This proves the asserted kernel estimate without taking a continuous derivative through a shifted low mode.
+Cut the symbols smoothly into dyadic annuli of radii \(r\gtrsim C_0/b\), leaving \(O(1)\) low modes. These modes have size \(O(b)\), giving \(O(b^{-3})\) in the site kernel after division by \(W\), including the bounded constant-mode multiplier. On each remaining annulus the absolute sum divided by \(W\) costs \(C r^3\). A fifth difference in one angle at grid spacing \(2\pi/N_i\) costs an additional \(C(br)^{-5}\), including the smooth cutoff derivatives. The cutoffs may start at \(2C_0/b\), with \(C_0\ge10\pi\) large enough to contain the five shifts in the regular region when they meet the support. Sum by parts in a coordinate attaining the maximum site distance, where the phase difference has size at least \(c d/b\). The bound becomes \(C r^3(1+rd)^{-5}\). Summing the annuli gives \(Cj\). This proves the asserted kernel estimate without taking a continuous derivative through a shifted low mode.
 
 For \(m=1,\dots,4\) each row at \(e\) of \((\partial^m M(v)[x_1,\ldots,x_m])M_0^{-1}\) is bounded entrywise in column \(f\) by
 \[
@@ -114,7 +120,7 @@ Hence for all these laws the variance bound of YM-R327 (5) holds:
 \[
                  {\rm Var}\,f\le C\mathbb E|\nabla f|_-^2.          \tag{6}
 \]
-The smooth convex exhaustion there still applies with either radius. Linear tilts preserve the curvature. Since the untilted means of \(x\) vanish, the same argument as in YM-R327 (6)–(7) gives uniformly sub-Gaussian component tails and all fixed component moments bounded by constants. The counting estimates used below include
+Both domains are convex in the slice, and the smooth convex exhaustion there still applies with either radius. Linear tilts preserve the curvature and therefore the same variance constant. For a scalar coordinate the second derivative of its log moment generating function is its variance in the tilted law, at most a uniform constant by (6) and the diagonal bound for \(D^{-1}\). Integrating twice gives the Gaussian moment generating function bound. Since the untilted means of \(x\) vanish, the same argument as in YM-R327 (6)–(7) gives uniformly sub-Gaussian component tails and all fixed component moments bounded by constants. The counting estimates used below include
 \[
               \|D^{-1}\|\le Cb^2,\quad
   {\rm Tr}\,D^{-1}\le C W,\quad {\rm Tr}\,D^{-2}\le C W L .
@@ -148,7 +154,7 @@ Here are the inputs and the extra estimates. By (6) on the entries of \(D^{-1/2}
 \[
       \mathbb E|\nabla C_3|_-^2+\mathbb E|u|_+^2\le C W.
 \]
-Indeed \(0\prec G\preceq C D^{-1}\) and the cubic is a bounded-incidence translation-invariant restriction at each \(a\). The bounds on \(A_4,B_5\) are YM-R323 (3), and its (16), (18) give
+Indeed \(Q\) is translation invariant and \(D\) is scalar on each frequency fiber. Hence \(G\) commutes with \(D\), \(0\prec G\preceq C D^{-1}\) and the cubic is a bounded-incidence translation-invariant restriction at each \(a\). The bounds on \(A_4,B_5\) are YM-R323 (3), and its (16), (18) give
 \[
        \mathbb E\sum_i |u_i|^4\le C W L^4,\qquad
        \mathbb E\|u\|_2^2\le C W L^2,\qquad
@@ -254,7 +260,7 @@ The cost of changing the mean of \(X\) is at most \(C b\lambda^5 W L^{5/2}\) by 
 \]
 Use the polynomial bound \(|X_*|\le CtW\) on the full scaled chart as in YM-R333 Section 2. This argument does not differentiate a remainder estimate.
 
-The unweighted law \(\nu\) and \(X_*\) are translation invariant. Thus in a covariance with \(X_*\) we may replace \(w\) by \(\bar w=W^{-1}\sum_y w_y\), where \(w_y\) starts the same four straight handles at \(y\). This replacement uses the fixed \(a\) throughout. It does not require that a particular \(w_y\) be invariant under translations. Because \(\bar w'(0)\) annihilates the slice, the ordinary slice gradient in \(x\) is the projection of the average of
+For the translation \((\tau_y v)_{x,i}=v_{x+y,i}\) we have \(w\circ\tau_y=w_y\), since the constants do not change and the handle cutoff is independent of the gauge coordinates. The unweighted law \(\nu\) and \(X_*\) are translation invariant. Thus in a covariance with \(X_*\) we may replace \(w\) by \(\bar w=W^{-1}\sum_y w_y\), where \(w_y\) starts the same four straight handles at \(y\). This replacement uses the fixed \(a\) throughout. It does not require that a particular \(w_y\) be invariant under translations. Because \(\bar w'(0)\) annihilates the slice, the ordinary slice gradient in \(x\) is the projection of the average of
 \(\nabla_x w_y(\lambda x)-\nabla_x w_y(0)\), where gradients here mean derivatives of the compositions \(x\mapsto w_y(\lambda x)\).
 
 Let \(\mathcal P_y\) denote the link list in these four handles. The mixed second derivatives with respect to two \(v\) links are bounded uniformly in their positions by the product rule, smooth cutoff and the unit norms of the intervening quaternions. Thus each link gradient difference is bounded by
