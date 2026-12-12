@@ -30,7 +30,7 @@ In the Wilson application each center has at most six factors after conditioning
 \]
 Then \(C\) is a Poincaré coefficient for the centers after integrating the selected spins, and \(C_{\rm group}\) is one for all \(6N+1\) links of the chain. Both are at most a polynomial in \(1+t\) times \(e^{(4+\beta)t}\). One may keep the better short-chain comparisons of YM-R244.
 
-With the original exterior tensor and the original oscillation argument, this permits \(N=o(M/(\log M)^2)\) at \(m=LM,\ t\sim a\log M,\ 0<a<2/(4+\beta)\), with fixed \(L\). Sections 7–9 give a second argument. Its logarithmic Sobolev coefficient has the same exponential rate and is also uniform in \(N\). It permits every open-chain length in the geometry of YM-R244, including lengths proportional to \(M\), at the same running slopes. It uses an explicit diagonal cost on the exterior. The required entropy estimate for that exterior remains open.
+With the original exterior tensor and the original oscillation argument, this permits \(N=o(M/(\log M)^2)\) at \(m=LM,\ t\sim a\log M,\ 0<a<2/(4+\beta)\), with fixed \(L\). Sections 7–9 give a second argument. Its logarithmic Sobolev coefficient has the same exponential rate and is also uniform in \(N\). At the same running slopes the coefficient conditions in the entropy reduction then hold for every open-chain length in the geometry of YM-R244, including lengths proportional to \(M\). It uses an explicit diagonal cost on the exterior. The required entropy estimate for that exterior remains open.
 
 ## Labels
 
@@ -96,7 +96,7 @@ To prove it, fix \(f,g\) as above, and put \(r=\int fg\,d\pi\). Consider
  T=\int W_{xy}(u,v)
         (f(U)-g(v))(g(V')-f(u))\,d\pi(U,V')\,dP(u)dQ(v).
 \]
-Expanding the two parentheses and using the centering gives
+All terms are absolutely integrable by \(W_{xy}\le e^{4t}V\), the two independent pairs and second moments. Expanding the two parentheses and using the centering gives
 \[
  T=rZR_{xy}+\int W_{xy}(u,v) f(u)g(v)\,dP(u)dQ(v)
         \ \ge\ r ZR_{xy}-\tfrac12 e^{4t} Z(1-r).
@@ -139,7 +139,7 @@ Use weighted Cauchy in the telescoping sum with weights \(R_{i-1}+R_i\), then di
        e^{4t}\prod_{i=a+1}^{b-2}\rho_i
         \le\exp\!\left(4t+2-\mathcal R([a,b])/D\right).                      \tag{7}
 \]
-The first estimate uses Cauchy for the two end kernels. The second uses (5), \(1-u\le e^{-u}\) and \(R_i\le D\) for the two omitted edges. An interval of weight at least \(B\) certainly contains two end edges, and \(e^{-6}<1/100\). The estimate applies to the joint law of the entire past through \(a\) and the entire future from \(b\) as well, since their density relative to the product depends only on those two sites.
+For every \(b\ge a+2\), the first estimate in (7) uses Cauchy for the two end kernels, with the empty middle product interpreted as one. The second uses (5), \(1-u\le e^{-u}\) and \(R_i\le D\) for the two omitted edges. An interval of weight at least \(B\) certainly contains two end edges, and \(e^{-6}<1/100\). The estimate applies to the joint law of the entire past through \(a\) and the entire future from \(b\) as well, since their density relative to the product depends only on those two sites.
 
 ### 4. Conditioning an interval at its ends
 
@@ -166,7 +166,7 @@ We verify that the two sets have maximal correlation at most \(1/8\). In their j
 
 Consider conditioning one retained variable on all others. Only the two neighboring factors can enter its conditional density. Changing one neighbor gives a likelihood ratio at most \(d^2\), including the normalization. Thus the total variation distance, in the convention \(\sup_E|P(E)-Q(E)|\), is at most \(d^2-1<1/16\). Variables in \(A\) are independent given \(A'\), and conversely. A change of one variable on one side can affect at most two conditional marginals on the other side.
 
-For a bounded function of one side, let its oscillation in a coordinate be the essential supremum of its change on replacing just that coordinate, and take the maximum over the coordinates. Conditional expectation onto the other side multiplies this maximum by at most \(2/16\). In fact change the affected conditional marginals one at a time in their product integral. Each change costs at most \(1/16\) times the corresponding coordinate oscillation. All these essential bounds are compatible since the finite laws are equivalent to products of their marginals. A missing side consists of constants and already has correlation zero.
+For a bounded function of one side, let its oscillation in a coordinate be the essential supremum of its change on replacing just that coordinate, and take the maximum over the coordinates. Conditional expectation onto the other side multiplies this maximum by at most \(2/16\). In fact change the affected conditional marginals one at a time in their product integral. Each change costs at most \(1/16\) times the corresponding coordinate oscillation. All these essential bounds are compatible since the finite laws are equivalent to products of their marginals. With at most two partition blocks \(A'\) is empty. A missing side consists of constants and already has correlation zero.
 
 For completeness let \(T\) be conditional expectation from functions of \(A\) to functions of \(A'\), on the centered \(L^2\) spaces. Its adjoint is expectation in the reverse direction. For bounded centered \(g\), after \(k\) iterations of \(T^*T\) the \(L^2\) norm is at most the number of retained variables times the initial maximum oscillation times \(64^{-k}\). Indeed the full oscillation is at most the sum of the coordinate oscillations. For a self-adjoint \(S\), \(\|Sg\|_2^2\le\|g\|_2\|S^2g\|_2\). Applying this successively at powers of two to \(S=T^*T\) and taking roots gives \(\|Sg\|_2\le\|g\|_2/64\), and then density gives \(\|T\|\le1/8\).
 
@@ -261,7 +261,7 @@ Indeed \(\log p\ge-12t\) and differentiating \(\sqrt p\) costs at most \(3t\sqrt
 \]
 For \(f\le2\), bound \(f^2\log f^2-f^2+1\) by \((f^2-1)^2\le9h^2\). For \(f>2\), bound it by \(4h^2\log(4h^2)\le4h^2\log(h^2/r)+4h^2\log8\), since \(r\le2\). The omitted part of the integral of \(h^2\log(h^2/r)\) is at least \(-r/e\). Use \(4\log8<9\) and \(9+4/e<11\), with the constant case immediate. Applying Poincaré proves (13).
 
-Return to the center chain and every interval conditional, all with coefficient \(C\) by Section 6. Define
+Return to the Wilson center chain and all its interval conditionals, all with Poincaré coefficient \(C\) by Section 6. This class is closed under further conditioning outside a subinterval. Let \(\Lambda(n)\) denote the supremum of the optimal entropy coefficients on these length-\(n\) conditionals over the given class of Wilson chains. The one-site laws used here have the smooth densities above. This step makes no entropy claim for the arbitrary one-site probabilities in (2). Define
 \[
  N_0=\lceil 2^{16}B\rceil,\qquad
  L_0=L_1(C)+(40+48t)C\lceil\log_2 N_0\rceil,\qquad
@@ -275,7 +275,11 @@ The intervening edges have total weight at least \(d_n\), since \(R_i\ge1\). By 
 \[
        \exp(4t+2-d_n/D)\le\exp(-6/s_n)\le s_n .
 \]
-Thus (11) and the second estimate of (12), averaged over \(k\), bound the required coefficient at \(n\) by \(1+10s_n\) times the largest coefficient used for its children plus \(8Cs_n\). Iterating this inequality down a branch of maximal child bounds is uniform in the original length. In fact along any branch before entering the base case,
+Thus (11) and the second estimate of (12), averaged over \(k\), bound the required coefficient at \(n\) by \(1+10s_n\) times the largest coefficient used for its children plus \(8Cs_n\). In particular
+\[
+       \Lambda(n)\le(1+10s_n)\max_{1\le j\le 3n/4}\Lambda(j)+8Cs_n .
+\]
+Iterating this inequality down a branch of maximal child bounds is uniform in the original length. In fact along any branch before entering the base case,
 \[
              \sum s_n \le \frac{1}{256(1-\sqrt{3/4})}<1/32 .
 \]
@@ -359,7 +363,11 @@ For \(\theta\ge2\max_b\Lambda_b\), (17) is absorbed with the remaining half of t
 \]
 Here \(\Gamma\) is the supremum of the exterior mean entropy minus \(\theta\) times the exterior mean square-root energy with the indicated form, over those same kinds of ensembles. The inequality follows by taking the supremum of the derivative quotient over \(v\), integrating, and adding (17).
 
-Using the optimizer energy and projection argument in YM-R238 Section 5, the same restart inequality (10) there holds with this exterior cost whenever \(\theta=\alpha^2/(32t)\ge 2\max_b\Lambda_b\). In the slope range of Section 6, (15) is bounded by \(M^{a(4+\beta)+o(1)}\) whereas the smallest \(\theta\) is at least a positive constant times \(M^2/(\log M)^3\). Hence all these conditions hold eventually, even for all geometrically admissible lengths at once. There is no extra condition \(\alpha\ge400(6N+1)t\) for this version. The exterior coefficient in (16) may still be small, and the supremum for the remaining field has not been bounded.
+For the same original full-field maximizer as in YM-R238 Section 5 take \(\alpha=q(v-u)\), \(\theta=\alpha^2/(32t)\ge2\max_b\Lambda_b\) for \(1\le u<v\le m/2,\ 0<q<1\). With the uniform weight on \([-1,1]\), the optimizer on that field has \(\bar E_\mu\le t Q_w\bar D_\mu/\alpha^2,\ Q_w<16\), independently of the subsequent disintegration. Substitution gives \(\bar D_\mu\le2\Gamma_{\rho_{\rm ext},\widetilde W}(\theta)\). The projection and actual-label step of YM-R227 concerns that same full-field maximizer, giving
+\[
+    I_v\le q I_u+2(1-q)\Gamma_{\rho_{\rm ext},\widetilde W}(\theta)
+\]
+for the original slice informations of YM-R238 (10). The condition \(\alpha\ge2800t\) in YM-R238 (9) was used there to guarantee small block oscillation at a seven-link block. This step used (17) for every smooth positive likelihood without that hypothesis. One may also keep \(\alpha\ge2800t\) on the asymptotic list since it holds eventually. In the slope range of Section 6, (15) is bounded by \(M^{a(4+\beta)+o(1)}\) whereas the smallest \(\theta\) is at least a positive constant times \(M^2/(\log M)^3\). Hence all these conditions hold eventually, even for all geometrically admissible lengths at once. There is no extra condition \(\alpha\ge400(6N+1)t\) for this version. The exterior coefficient in (16) may still be small, and the supremum for the remaining field has not been bounded.
 
 ## Not done / not checked
 
