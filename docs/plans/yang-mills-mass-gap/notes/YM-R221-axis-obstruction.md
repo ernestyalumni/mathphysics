@@ -35,7 +35,7 @@ For a quantitative variant write \(c=1/64\), replace the first-difference coeffi
 \[
                     v=W^2/M^2,\qquad 1\le W=W_M\le M^{1/4}.
 \]
-Equation (2) is \(W=4\) for all sufficiently large \(M\). We prove for this family
+Equation (2) is \(W=4\), inside the stated range once \(M\ge256\). We prove for this family
 \[
                      K_{bM}\asymp_b M W e^{-bW} .                   \tag{3}
 \]
@@ -140,7 +140,7 @@ Here \(b_\nu\) denotes a perturbation and the integer \(b\) in (1) is a width mu
                  \log\frac{Z_N(b_\nu)}{Z_N(0)}\le0
                   \qquad\left(\alpha>\frac2{1-\rho}\right),       \tag{9}
 \]
-where \(e^{b_\nu}\) multiplies every temporal crossing and the spatial size and coupling are fixed in the limit. In particular \(\alpha=4M\) works in (2), and \(\alpha=4M/W\) works for (3) by (7)–(8).
+where \(e^{b_\nu}\) multiplies every temporal crossing and the spatial size and coupling are fixed in the limit. In particular the assertion \(\alpha=4M\) in the Result concerns (2), the fixed \(W=4\) choice. The separate bound \(\alpha=4M/W\) works for the family in (3) by (7)–(8).
 
 We first justify that the perturbed partition functions, stationary pair and needed entropies exist. In standardized coordinates write \(Z_s=J_s z+G\) and \(\Gamma_s=I+J_s\Sigma J_s^\top\). The output density for any input is bounded by the maximum of the standard noise density. Comparing to the centered Gaussian output of covariance \(\Gamma_s\) gives
 \[
@@ -205,7 +205,10 @@ Here \(c_1,c_b>0\) follow by bounding the derivative of \(2\,{\rm arsinh}(x/2)\)
 
 For a lower bound choose a fixed positive fraction of the first labels with \(\lambda_1\ge1\) and \(|k_2|,|k_3|\le\lfloor\sqrt W\rfloor\). There are at least \(c_b M W\) such triples. Equation (8) gives \(A/B\le v+C_b W/M^2\), so \(m\omega\le b\sqrt{W^2+C_b W}\le bW+C'_b\). These triples prove the other side of (3). Choosing \(W=4\) proves (1).
 
-In (2) the spatial cost density at these sizes is \(O_b(M^{-2})\). For fixed small spatial periods, however, any nonzero frequency on just one axis has \(\omega=O(M^{-1})\), producing cost of order \(\log M\) at fixed time length. Thus the example does not reproduce the cold fixed-box Wilson asymptotics used conditionally in YM-R165.
+In (2) the spatial cost density at these sizes is \(O_b(M^{-2})\). At fixed time length \(n\ge2\) with spatial periods \(2n\), the \(3(2n-1)\) labels with exactly one active spatial frequency have \(A/B\sim (16+64/\lambda_i)/M^2\). The zero frequency has \(A/B=4\), and all remaining labels have positive limiting ratio \(E_2/S\). By (5) the fixed-box cost in (2) is therefore
+\[
+                      K_n=3(2n-1)\log M+O_n(1).
+\] Thus the example does not reproduce the cold fixed-box Wilson asymptotics used conditionally in YM-R165.
 
 ### 5. A link variant with identity spatial crossing
 
