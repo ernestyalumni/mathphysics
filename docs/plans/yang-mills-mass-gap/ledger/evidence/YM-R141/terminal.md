@@ -74,7 +74,7 @@ The trial function equal to the normalized indicator of the \(v\)-ball at the id
 \]
 Indeed \(V\le24v^2/d\) there and \(W\le6v^2/d\) between two such vertices, so the one-step action is at most \(30v^2/d=s/8\). We also have \(\lambda_0\le1\) and the cruder \(\lambda_0\ge e^{-12\beta}\) by the constant trial function.
 
-If \(\lambda_1<\lambda_0/2\), (T2) already holds. Otherwise take real orthonormal eigenfunctions \(\psi_0,\psi_1\). From \(D(X,Y)\le e^{-\beta V(X)/2}\) and the eigenfunction equation,
+If \(\lambda_1<\lambda_0/2\), including \(\lambda_1=0\), (T2) already holds. Otherwise take real orthonormal eigenfunctions \(\psi_0,\psi_1\), both with continuous versions because both eigenvalues are positive. From \(D(X,Y)\le e^{-\beta V(X)/2}\) and the eigenfunction equation,
 \[
  |\psi_j(X)|\le 2\lambda_0^{-1}e^{-\beta V(X)/2},\qquad
  \int_{\mathcal L^c}\psi_j^2\,d\mu
@@ -94,7 +94,12 @@ For each positive integer \(k\), symmetry and the eigenfunction equations give t
 \]
 Expanding the square, the two pure terms together give \(\lambda_0^k\) and the mixed term gives \(-\lambda_1^k\). Denominators are positive on a compact set.
 
-For \(\beta\ge\beta_*\) restrict (T5) at \(k=n\) to \(\mathcal L^2\). Half the integral of the squared numerator alone is the determinant of the \(2\)-by-\(2\) Gram matrix on \(\mathcal L\). By (T4), both diagonal entries are at least \(7/8\), and the off-diagonal entry has absolute value at most \(1/8\) by orthogonality and Cauchy on the complement. The determinant is at least \(3/4\). Use (T3) and \((\psi_0(X)\psi_0(Y))^{-1}\ge\lambda_0^2\). Upon division by \(\lambda_0^n\), the additional factor \(\lambda_0^{2-n}\) is at least one. The inequality \(1-z^n\le n(1-z)\) on \([0,1]\) now gives the second constant in (T1). For \(0\le\beta\le\beta_*\) take \(k=2\) on the full space. The determinant is one, \(D^2(X,Y)\ge e^{-24\beta_*}\), and the same division gives \(1-\lambda_1/\lambda_0\ge e^{-24\beta_*}/2\). This proves (T2).
+For \(\beta\ge\beta_*\) restrict (T5) at \(k=n\) to \(\mathcal L^2\). Half the integral of the squared numerator alone is the determinant of the \(2\)-by-\(2\) Gram matrix on \(\mathcal L\). By (T4), both diagonal entries are at least \(7/8\), and the off-diagonal entry has absolute value at most \(1/8\) by orthogonality and Cauchy on the complement. The determinant is at least \(3/4\). Use (T3) and \((\psi_0(X)\psi_0(Y))^{-1}\ge\lambda_0^2\). Upon division by \(\lambda_0^n\), the additional factor \(\lambda_0^{2-n}\) is at least one. The inequality \(1-z^n\le n(1-z)\) on \([0,1]\) now gives the second constant in (T1). For \(0\le\beta\le\beta_*\) take \(k=2\) on the full space. Put \(z=\lambda_1/\lambda_0\). On the full space the squared numerator integrates to \(1+1-2\langle\psi_0,\psi_1\rangle^2=2\). The factor \(1/2\) in (T5) makes this exactly one. Since \(D^2(X,Y)\ge e^{-24\beta_*}\), the reciprocal denominator bound and division by \(\lambda_0^2\) give
+\[
+             1-z^2\ge e^{-24\beta_*},\qquad
+             1-z\ge e^{-24\beta_*}/2 .
+\]
+As a separate check, \(k=1\) on the full space gives \(1-z\ge e^{-12\beta}\lambda_0\ge e^{-24\beta}\). Either estimate suffices for (T2).
 
 Finally set \(N=N_m=8m^4\) and write the eigenvalues of \(A\) as \(\lambda_0,\alpha_1,\alpha_2,\ldots\). They are nonnegative, \(\alpha_i\le\lambda_1\), and \(\sum_i\alpha_i^2\le1\) by the Hilbert–Schmidt norm of the bounded kernel. Let \(z_k=\sum_i(\alpha_i/\lambda_0)^k\). Since the ring lengths are \(N\) and \(2N\), using precisely the same \(A\), we get
 \[

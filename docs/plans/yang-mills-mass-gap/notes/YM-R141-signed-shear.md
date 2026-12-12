@@ -1,12 +1,12 @@
-# YM-R141 | One signed comparison for the full Wilson cost
+# YM-R141 | Why the shear comparison leaves the Wilson cost unresolved
 
 ## Result
 
 The same sheared Wilson integral can be built from an ordinary four-dimensional torus and from a long ring with three single-site directions.
-This gives a sufficient comparison of three positive ratios for the **full** initial cost \(K_m\) in (7). Near \(K_m=0\) the discarded term is at most \(12K_m^2\).
+The three-ratio expression \(J_m=K_m-E_m+a_{2m}\) retains the full unknown initial cost. Dropping the favorable term strengthens the target by \(a_{2m}\), at most \(12K_m^2\) when \(K_m\le1/45\).
 For the defining \(\mathrm{SU}(d)\) representation the remaining ring cost tends to zero if \(0\le\beta\le C\log m\), with fixed \(d,C\).
 For \(\mathrm{SU}(2)\) the two ring log ratios have size at least a constant times \(m^4\beta/(1+6\beta)^2\).
-The signs matter. This argument does not bound the residual signed cost by the physical allowance.
+Separate nonnegative budgets for the magnitudes cannot supply the cancellation. There is no physical seed estimate in this reformulation.
 
 ## Labels
 
@@ -73,7 +73,7 @@ At each step the displacements in the transverse group remain unchanged during t
             0<R_T=Y_T/O_T\le1,\qquad 0<S_T=Y_T/F_T\le1 .            \tag{5}
 \]
 
-### 3. A sufficient signed comparison
+### 3. An exact re-expression of a strengthened target
 
 Define \(a_T=-\log R_T,\ b_T=-\log S_T\) and the costs
 \[
@@ -88,12 +88,13 @@ Both costs are nonnegative by the positive spectrum formula in §2, with time le
       =\log\frac{O_m^2 F_{2m}}{F_m^2 Y_{2m}} .
  \end{split}                                                     \tag{6}
 \]
-In particular \(Y_m\) cancels. If \(E_m\le U_m\), one sufficient test at any target \(q\) is the **single signed comparison**
+In particular \(Y_m\) cancels. Substituting \(S_m=Y_m/F_m\) and \(R_m=Y_m/O_m\) gives \(S_m/R_m=O_m/F_m\). The ratio still involves \(O_m^2\), and (6) reads \(J_m=K_m-E_m+a_{2m}\). For \(E_m\le U_m\) at any target \(q\),
 \[
-          \frac{S_m^2}{S_{2m}R_m^2}\le \exp(q-U_m)
-                         \quad\Longrightarrow\quad K_m\le q .    \tag{7}
+ \frac{S_m^2}{S_{2m}R_m^2}\le \exp(q-U_m)
+ \quad\Longleftrightarrow\quad
+ K_m+a_{2m}+(U_m-E_m)\le q .                                    \tag{7}
 \]
-The last expression in (6) only needs the sheared integral at the doubled length. The three-ratio expression uses only normalized shifts. It drops the favorable term \(-a_{2m}\), while retaining the positive \(2a_m\). Controlling only the two singleton ratios from above would give the wrong sign for the denominator. There is no claim that (7) is easier than the original estimate.
+The last expression in (6) only needs the sheared integral at the doubled length. The three-ratio expression uses only normalized shifts. It drops the favorable term \(-a_{2m}\), while retaining the positive \(2a_m\). Controlling only the two singleton ratios from above would give the wrong sign for the denominator. Both extra terms on the right in (7) are nonnegative. A proof of (7) would have to control the original cost together with this slack. The identity gives no independent smallness estimate.
 
 For any two presentations \(P_0,P_1\) on the same labels, let \(\Delta=\mathcal S_1-\mathcal S_0\). Then \(Z_1/Z_0=\mathbb E_0 e^{-\beta\Delta}\), and
 \[
@@ -109,19 +110,19 @@ For \(0\le K_m\le 1/45\) we claim
 \]
 This is a conditional accuracy estimate, with no use of (8) to establish its own premise.
 
-Insert the three wraps of (2) at \(T=B\) in the reverse of the removal order, beginning with the ordinary cube. After \(j\) insertions let \(A_j\) be minus the log ratio to the cube, so \(A_0=0,\ A_3=a_{2m}\). Before insertion \(j+1\), the chosen time axis still closes without shift. Shortening it to \(m\) gives a box whose remaining wraps can be removed by §2, yielding integral at most \(O_m\). Its doubled integral equals \(O_{2m}e^{-A_j}\). Hence the cost \(y\) in this new time direction satisfies \(0\le y\le K_m+A_j\).
+Insert the three wraps of (2) at \(T=B\) in the reverse of the removal order, beginning with the ordinary cube. After \(j\) insertions let \(A_j\) be minus the log ratio to the cube, so \(A_0=0,\ A_3=a_{2m}\). Before insertion \(j+1\), the chosen time axis still closes without shift. Shortening it to \(m\) gives a box whose remaining wraps can be removed by §2, yielding integral at most \(O_m\). For example at \(j=1\), the transverse group is \(\mathbb Z/B\times\mathbb Z/B^2\) with \(e_2\) wrapping by \(e_3\). After shortening \(e_1\), removing that one wrap gives \((B,m,B,B)\), whose integral is \(O_m\) by isotropy. At \(j=2\), remove the \(e_1\) wrap before the \(e_2\) wrap. In each case the doubled integral before the new insertion equals \(O_{2m}e^{-A_j}\). Hence the cost \(y\) in this new time direction satisfies \(0\le y\le K_m+A_j\).
 
 Use the transfer \(A\) on that particular transverse graph. Its top eigenvalue is simple, with strictly positive eigenfunction invariant under translations. Indeed a real sign-changing maximizer of the Rayleigh quotient strictly improves upon taking its absolute value because \(A(X,Y)>0\), and the eigenfunction equation gives an everywhere positive version of a nonnegative maximizer. Orthogonality now rules out a second maximizer independent of the first. For \(p_i=\lambda_i^m/\sum_k\lambda_k^m\) in descending order,
 \[
  p_1\ge\sum_i p_i^2=e^{-y},\qquad
  \frac{\sum_{i>1}p_i^2}{\sum_i p_i^2}\le e^y(1-e^{-y})^2 .
 \]
-The translation contributes exactly the top eigenvalue's full power to the shifted trace. Its contribution on the orthogonal complement has modulus at most that complement's trace weight, by unitarity. Thus
+The translation contributes exactly the top eigenvalue's full power to the shifted trace. Indeed \(\operatorname{Tr}(P_1\tau)=1\) for the top projection \(P_1\). In the remaining eigenbasis each diagonal entry of the unitary translation \(\tau\) has modulus at most one, giving \(|\operatorname{Tr}(A^{2m}(I-P_1)\tau)|\le\sum_{i>1}\lambda_i^{2m}\). Thus
 \[
  A_{j+1}-A_j\le-\log(1-2e^y(1-e^{-y})^2)\le \tfrac52 y^2
                                              \quad(0\le y\le1/32).
 \]
-For the last inequality use \(e^y\le32/31,\ 1-e^{-y}\le y\) and \(-\log(1-z)\le z/(1-z)\). Inductively \(A_j\le4jK_m^2\). Indeed for \(j\le2\), \(y\le(1+8/45)K_m<1/32\) at the stated maximum and \(\tfrac52(1+8/45)^2<4\). This proves (8).
+For the last inequality use \(e^y\le32/31,\ 1-e^{-y}\le y\) and \(-\log(1-z)\le z/(1-z)\). Inductively \(A_j\le4jK_m^2\). Indeed at step \(j+1\) with \(j\le2\), \(y\le K_m+4jK_m^2\le(1+4j/45)K_m\). The middle factor is \(1+4/45\), and the final factor gives \(y\le(1+8/45)K_m<1/32\) at the stated maximum and \(\tfrac52(1+8/45)^2<4\). This proves (8).
 
 ### 5. What the two endpoint estimates buy
 
@@ -147,11 +148,11 @@ For the second inequality identify two copies of the short box with the two halv
 \[
    |b_{2m}-2b_m|\le 12\beta B^3+E_m+2a_m+a_{2m}.
 \]
-Thus for \(1\le\beta\le C\log m\) these two diverging contributions cancel to relative error \(O_C((1+\beta)^2/m)\). This relative estimate still allows an error of order \(\beta m^3\). In particular separate nonnegative budgets for the two magnitudes cannot prove a constant bound for (7). The argument establishes no fixed positive lower bound for the **signed** residual.
+For the defining \(\mathrm{SU}(2)\) group with \(1\le\beta\le C\log m\), the two diverging contributions therefore cancel to relative error \(O((1+\beta)^2/m)\). The implied coefficient can be chosen absolute once \(m\) is sufficiently large depending on \(C\). Indeed (9) then gives \(E_m\le1\) and (10) is a lower bound on either magnitude. No matching upper bound on \(b_T\) of the scale in (10) has been proved. This relative estimate still allows an error of order \(\beta m^3\). In particular separate nonnegative budgets for the two magnitudes cannot prove a constant bound for (7). The argument establishes no fixed positive lower bound for the **signed** residual.
 
 ### 6. The physical quantifiers
 
-For the application in YM-R56 fix a positive integer physical \(L\) **outside** the original ordered filter and put \(m=L\) times the mesh denominator. Use the family's own bare coupling at that regulator, common to all geometries. For a fixed \(0<\delta<1/45\) it suffices to have \(J_m\le1/45-\delta\) together with \(0\le\beta\le C\log m\) frequently in that filter, assuming \(m\to\infty\) there. The filter has period index outside and mesh index inside. In the usual two integer indices this means arbitrarily large period indices each with arbitrarily far mesh indices satisfying the joint bound. Eventual smallness of (9) then gives \(K_m\le1/45\) on a frequent set. Every direction follows by relabeling the isotropic integral. Alternatively impose (7) directly with (9) and no running-coupling growth hypothesis. The original hypotheses on periods, realization and continuum attachment are unchanged.
+For the application in YM-R56 fix a positive integer physical \(L\) **outside** the original ordered filter and put \(m=L\) times the mesh denominator. Use the family's own bare coupling at that regulator, common to all geometries. For any fixed \(0<\delta<1/45\), asking for \(J_m\le1/45-\delta\) means exactly asking for \(K_m+a_{2m}\le1/45-\delta+E_m\). Consider this condition together with \(0\le\beta\le C\log m\) frequently in that filter, assuming \(m\to\infty\) there. The filter has period index outside and mesh index inside. In the usual two integer indices this means arbitrarily large period indices each with arbitrarily far mesh indices satisfying the joint bound. Eventual smallness of (9) then gives \(K_m\le1/45\) on a frequent set. Every direction follows by relabeling the isotropic integral. Without the growth hypothesis, (7) still has the exact meaning displayed there, but \(U_m\) from (9) may make it vacuous as a test. Both formulations assume a strengthening of the sought estimate when the slack is positive. The original hypotheses on periods, realization and continuum attachment are unchanged.
 
 ### 7. Provenance and inspection
 
@@ -167,8 +168,8 @@ sed -n '24,35p' notes/YM-O09-claude-series-review.md
 
 ## Not done / not checked
 
-The signed upper comparison (7) at a fixed physical length remains open. Neither the logarithmic restriction on the running coupling nor the period and continuum hypotheses are established here. No lattice measurement, Lean verification, novelty claim or physical spectral conclusion is made.
+**GAP:** The signed upper comparison (7) at a fixed physical length remains open. Neither the logarithmic restriction on the running coupling nor the period and continuum hypotheses are established here. No lattice measurement, Lean verification, novelty claim or physical spectral conclusion is made.
 
 ## Resume here
 
-Check (4) on the last singleton with two loops, and (8) on the middle insertion. In the appendices check determinant repair, the restricted Gram determinant and the conditional density estimate. For progress on (7), seek a bound directly on the joint signed action integrals of §3 that removes the order-\(m^3\) seam estimate in §5.
+For the three independent paper readings and factor checks see `notes/YM-R141r-review-record.md`. For progress on (7), seek a bound directly on the joint signed action integrals of §3 that removes the order-\(m^3\) seam estimate in §5.

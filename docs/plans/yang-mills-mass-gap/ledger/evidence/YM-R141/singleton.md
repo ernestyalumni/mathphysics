@@ -35,12 +35,12 @@ Uniform surface measure on \(S^2\) times a density proportional to \(\sin^2\thet
 \[
                          |f''|\le12\beta .                          \tag{S2}
 \]
-Indeed in the plaquette words there are six occurrences of \(U\) or \(U^{-1}\), counting multiplicity. Each of three planes contributes twice, possibly in the same word. A word with \(d_p\le2\) occurrences has second derivative of quaternion norm at most \(d_p^2\), by the product rule and unit norm of each differentiated factor through order two. The scalar component obeys the same bound, and \(\sum_p d_p^2\le2\sum_p d_p=12\).
+There are six occurrences of \(U\) or \(U^{-1}\), counting multiplicity. In the plane of the loop with the ring direction the two distinct words based at \(x\) and \(x-1\) each contain it once. In the plane with the second spatial loop both occurrences are in the word at \(x\). In the plane with the restored time direction both occurrences are again in a single word at \(x\), distinct from the preceding word. These are separate plane labels even though both displacements vanish. A word with \(d_p\le2\) occurrences has second derivative of quaternion norm at most \(d_p^2\), by the product rule and unit norm of each differentiated factor through order two. The price is one minus the quaternion scalar component because it uses the real trace **divided by two**. Its second derivative has the same bound, and \(\sum_p d_p^2=1+1+4+4=10\le12\).
 
 Set \(r=(1+6\beta)^{-1/2}\). For every \(\theta\) choose a sign \(\sigma\) with \(\sigma f'(\theta)\ge0\). Then \(f(\theta+\sigma t)\ge f(\theta)-1\) for \(0\le t\le r\), by (S2). For either sign,
 \[
  \int_0^r\sin^2(\theta+\sigma t)\,dt
-       \ge (r-\sin r)/2\ge r^3/14.
+       \ge (r-\sin r)/2\ge19r^3/240\ge r^3/14.
 \]
 For the last inequality use \(\sin r\le r-r^3/6+r^5/120\), \(0<r\le1\). If \(|\sin\theta|\ge2r\), the same integral is at least \(r\sin^2\theta/4\) by the Lipschitz bound for sine. Combining the two regimes gives a lower bound \(r^2|\sin\theta|/28\) for all \(\theta\). Hence the normalizing integral of \(e^f\sin^2\theta\) over the full circle is at least
 \[
@@ -55,7 +55,7 @@ Define \(\delta=[224\,\mathrm e(1+6\beta)]^{-1}\). For every fixed real \(a\),
        \le1-\tfrac12(1-e^{-\beta\delta^2/2})
        \le e^{-\beta\delta^2/8}.                                   \tag{S3}
 \]
-For the last step use \(0\le z=\beta\delta^2/2\le1\), \(1-e^{-z}\ge z/2\) and \(1-z/4\le e^{-z/4}\).
+The window probability follows from \(2\delta\,56\,\mathrm e(1+6\beta)=1/2\). For the last step use \(0\le z=\beta\delta^2/2\le1\), \(1-e^{-z}\ge z/2\) and \(1-z/4\le e^{-z/4}\).
 
 ## 3. Product over the selected sites
 
