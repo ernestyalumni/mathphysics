@@ -1,0 +1,5 @@
+# YM-R170r | Clean replay of the cube equivalences and audit of the finite grid
+
+Reconstruct the frozen 2fcbeb2f proof and compare the release at 81459965. Require fresh compilation initiated by an independent model family with the same pinned public inputs and isolated offline Lean environment. Use single-use fixed tools. Check all four new sources, the Wilson realization, the order of quantifiers in all equivalences and which pressure and signed facts are imported. Require 46 modules, 178 axiom reports, both reconstructed transcript hashes and exact agreement with the 272-line release log at SHA-256 cbbcc1432fbe865c1a629fd78280400479ca22270cc7419b01308f39fb12f970. Require rejection of all six registered alterations in YM-R170/release.md and explicit end-of-file coverage. Report which operations were supplied to the reviewer. No changes to the original evidence.
+
+Separately record the external paper challenges to YM-R169 and what remains conjectural, including all finite entropy estimates. Check the finite-reference and odd-size implications against the new formal declarations. State any residual physical input.
