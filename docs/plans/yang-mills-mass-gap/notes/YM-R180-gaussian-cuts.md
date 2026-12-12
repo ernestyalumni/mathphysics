@@ -77,7 +77,13 @@ Define \(H_n^\Phi\) without argument using \(h_X\) on the full physical cut \(X\
 \]
 For \(s\to+\infty\), \(Z/A\to X\) almost surely in the coupling using one \(G\). Normalize each quaternion block of \(Z/A\) to unit length, defining any value at zero. The resulting estimator converges to \(X\). Plugging it into \(h_X\) has vanishing squared error under \(\nu\) times the observation experiment, by bounded convergence. The conditional mean \(h_s\) has no larger error.
 
-For \(s\to-\infty\), \(h_Y(u,Y)=\mathbb E[h_s(u,Z)\mid Y]\). Moreover
+At the other end use the exact conditional independence \(U\perp Y\mid Z\) from (2). With the **unconditional** joint law of \(Z,Y\) in (1) augmented by the Gaussian, for any fixed finite \(s\) and almost every \((u,y)\),
+\[
+ \int h_s(u,z)\,P(dz\mid Y=y)
+  =\int\frac{p(u\mid z,y)}{p_U(u)}\,P(dz\mid Y=y)
+  =\frac{p(u\mid y)}{p_U(u)}=h_Y(u,y).
+\]
+Here the posterior densities of \(U\) are relative to the same spatial Haar measure. The first equality uses the conditional chain and the second is disintegration. This statement would generally fail for an observation lacking that chain. To take \(s\to-\infty\), use
 \[
  I(U;Z\mid Y)\le I(X;Z\mid Y)\le A^2(6V)/2
 \]
