@@ -12,7 +12,7 @@ Use the ordinary four-dimensional periodic fundamental \(SU(2)\) Wilson measure.
   All wall observations, cap labels, flags and refinements are included. There are no shared continuous labels. The expected number of private fair bits needed to draw the labels is also \(o(V)\).
 * The length has an exponential tail on the scale specified in section 5. It need not be bounded on every path. The exact representation retains the full countable alphabet.
 
-For opposite disjoint collars the two strings give an exact upper test on the physical transfer cost. A frequent small cost or small mutual information of the strings is equivalent to a frequent six-percent test after a fixed enlargement of the length. We have no small **total** entropy estimate at physical scale.
+For opposite disjoint collars the cost \(K_m\) is at most twice the mutual information of the two strings, with no additive error. This upper bound can still grow with the box. A frequent small cost or small mutual information of the strings is equivalent to a frequent six-percent test after a fixed enlargement of the length. We have no small **total** entropy estimate at physical scale.
 
 ## Labels
 
@@ -75,7 +75,11 @@ For a fixed constant \(C_*>0\) sufficiently large, put \(\eta=C_*t^{-1/20}\). Th
        L^0(e,z)L^0(e',z')\le e^\eta L^0(e,z')L^0(e',z),
               \qquad e,e'\in E_*,\quad z,z'\in B_* .              \tag{5}
 \]
-It applies to arbitrary specified walls when the indicated cap and center values are admissible. The logarithmic estimate uses the cancellation of the common Dirichlet determinant, small differences of the tagged cap modes and attenuation of the remaining modes in the quadratic inverse. The extension from cheap pairs to their full projected product uses a cheap partner for each end, bounding both exchanged quadratic minima by the two original minima and the mixed error. It is essential here that (5) holds on that full product. Normalizing in \(z\) cancels in the ratio, as do the exact central kinetic factors and the assigned wall-only factors.
+It applies to arbitrary specified walls when the indicated cap and center values are admissible. The logarithmic estimate uses the cancellation of the common Dirichlet determinant, small differences of the tagged cap modes and attenuation of the remaining modes in the quadratic inverse. The extension from cheap pairs to their full projected product uses a cheap partner for each end, bounding both exchanged quadratic minima by the two original minima and the mixed error. It is essential here that (5) holds on that full product. Here \(H_\pm\) in YM-R183 are the **exact** compact integrals of section 2 there. The quadratic integrals approximate them with two-sided relative error in (7), and the error is included in the log ratio in (8). Indeed, for the representative walls, up to a positive factor depending only on those walls,
+\[
+ L^0(e,z)=H_-(e_-,x)L_{\bar W}(x,g,y) H_+(e_+,y).
+\]
+This follows by separate integration on the two open halves. The factor for the middle step contains just the crossing faces involving the temporal links. Normalizing in \(z\) cancels in the ratio, as do the exact central kinetic factors and the assigned wall-only factors.
 
 On each fixed wall and tag label let \(p_*\) be the normalization with respect to \(dz\) of
 \(\mathbf 1_{B_*}(z)\max_{e'\in E_*} L^0(e',z)\).
@@ -271,7 +275,7 @@ It follows that \(P=T^{m/2}\) has infinite rank. Write \(P=\lambda\phi\otimes\ph
 \]
 where \(M_\phi\) is multiplication by \(\phi\). The right side has infinite rank since the multiplier has a bounded inverse. The positive operator on the left must therefore have infinite rank as well.
 
-A finite-valued separator for the central crossing and exterior would give a finite mixture of product measures for \(X,Y\). Every nonzero component marginal has bounded density, since it is dominated by the corresponding continuous marginal divided by the positive mixing probability. Thus the density kernel would have finite rank, a contradiction. In particular an exact code cannot have a fixed maximum bit length even at a single such box and coupling. The argument excludes finite alphabets, without giving a growing lower bound on expected length.
+The opposite spatial field \(Y\) is measurable on the exterior \(A\). Therefore even a single finite-valued separator for the central crossing and exterior would give a finite mixture of product measures for \(X,Y\). Every nonzero component marginal has bounded density, since it is dominated by the corresponding continuous marginal divided by the positive mixing probability. Thus the density kernel would have finite rank, a contradiction. In particular an exact code cannot have a fixed maximum bit length even at a single such box and coupling. The argument excludes finite alphabets, without giving a growing lower bound on expected length.
 
 ## Not done / not checked
 
