@@ -35,7 +35,7 @@ Use the two half-cylinders of height \(h\) from the outer caps to their neighbor
 \]
 Call a pair \((a,b)\) cheap if there is a configuration on that cylinder with the specified ends and total price at most \(s\).
 
-Fix a deterministic tree on the cubical surface at the first time and a root frame equal to identity. Transport boundary frames along the temporal lines of the wall. Then at each end fix the interior first-direction trees from the plane \(x=0\). These frame choices are continuous functions of the links, and the two ends use only the common wall and their individual data. Different columns may use different frames on the same wall since these choices are local changes of variables in separate integrals. For defining labels everywhere, use a bounded continuous function of a quaternion equal to its principal imaginary logarithm when \(\operatorname{Re}u\ge1/2\) and zero when \(\operatorname{Re}u\le0\). Such a function is obtained by multiplying the logarithm by a continuous cutoff before reaching the singular point. On all cheap ends it agrees with the actual logarithm for sufficiently large \(t\), by the bounds below.
+Fix a deterministic tree on the cubical surface at the cap time of that half and a root frame equal to identity. Transport boundary frames along the temporal lines of the wall so its temporal links become identity. Then at each end fix the interior first-direction trees from the plane \(x=0\). These frame choices are continuous functions of the links, and the two ends use only the common wall and their individual data. Different columns may use different frames on the same wall since these choices are local changes of variables in separate integrals. For defining labels everywhere, use a bounded continuous function of a quaternion equal to its principal imaginary logarithm when \(\operatorname{Re}u\ge1/2\) and zero when \(\operatorname{Re}u\le0\). Such a function is obtained by multiplying the logarithm by a continuous cutoff before reaching the singular point. On all cheap ends it agrees with the actual logarithm for sufficiently large \(t\), by the bounds below.
 
 Let \(G\) be the spatial gradient from strictly interior vertices with zero boundary, and \(C\) spatial curl on the edges touching the interior, extended by zero on the wall. Both are real matrices with a copy for each of the three logarithm coordinates. Put
 \[
@@ -113,7 +113,7 @@ The group factor allows all interior temporal links across the central step. Con
         p_e(z)=\frac{H_-(e_-,x)\,L_W(x,g,y)\,H_+(e_+,y)}
                               {Z_e(W)} .                          \tag{9}
 \]
-Here \(Z_e(W)\) normalizes the density. The central kinetic factor \(L_W\) is the product of the actual crossing plaquette weights, with the exterior temporal links given by the walls. Any factors depending only on the walls cancel in normalization. In particular \(g\) has not been replaced by independent Haar under the conditional probability law. Formula (9) uses raw coordinates. The gauge changes in sections 2–3 only evaluated the two integrals.
+Here \(Z_e(W)\) normalizes the density. The two halves include every spatial price on their respective ends, in particular the spatial prices at times zero and one once each. The central kinetic factor \(L_W\) is the product of the actual crossing plaquette weights, with the exterior temporal links given by the walls. Any factors depending only on the walls cancel in normalization. In particular \(g\) has not been replaced by independent Haar under the conditional probability law. Formula (9) uses raw coordinates. The gauge changes in sections 2–3 only evaluated the two integrals.
 
 For \(e,e'\in E_*\), \(z,z'\in B_*\), applying (8) on the two sides gives
 \[
@@ -157,12 +157,12 @@ Given all the outer caps and the walls, the column laws and auxiliary coins are 
 
 ### 5. Size and information charges
 
-For any fixed half-cylinder the joint moment of YM-R177 (1) gives
+For the full set of faces of any fixed half-cylinder, including its wall, let \(S\) be the sum of their prices on the original path. The joint moment of YM-R177 (1) gives \(\mathbb E\exp(tS/2)\le\exp(CN)\), hence
 \[
                    \Pr(S>s)\le e^{C N-ts/2}
                                       \le e^{-c N\log t}
 \]
-for large \(t\). The bound is under the true unconditioned periodic law. It follows by softening all four-cells incident to the selected faces and applying the Wilson total price moment, with at most \(C N\) selected faces. If both actual half paths are cheap, the actual caps lie in \(E_*\) and the actual center in \(B_*\), because the tag closures include the actual quantized values. Averaging (11), the failure probability in any column is therefore at most
+for large \(t\). The bound is under the true unconditioned periodic law. It follows by softening all four-cells incident to the selected faces and applying the Wilson total price moment, with at most \(C N\) selected faces. The restrictions of the actual path to the two cylinders are themselves the required witnesses on the event that each such sum is at most \(s\). On that event, the actual caps lie in \(E_*\) and the actual center in \(B_*\), because the tag closures include the actual quantized values. Averaging (11), the failure probability in any column is therefore at most
 \[
              1-e^{-\eta}(1-2e^{-c N\log t})
                          \le p_0=C t^{-1/20}.                      \tag{13}
@@ -213,7 +213,7 @@ This rate is weaker than the existing physical density comparison of YM-R165 and
 
 Let \(X,Y\) be the full spatial slices at times \(0,m/2\), with \(m=LM\) even. Use disjoint collars as above at these two times and independent private coins. Given the full outer cap slices the two collars are conditionally independent. The product reconstruction of section 4 remains valid given the other collar and those outer slices. Consequently the joint law of \(X,Y\) is exactly obtained by applying separate probability kernels to the joint record law of \(\mathcal R_X,\mathcal R_Y\).
 
-For a two-side law \(p\), define \(k(p)\) as minus the logarithm of the affinity between two independent copies and their swap of second sides, as in YM-R135. This definition includes discrete flags and conditionally present continuous fields. Equivalently one can use a disjoint union over the flags with the indicated Haar reference on each branch. Under separate local probability kernels the affinity increases by Cauchy–Schwarz on fibers, since applying the same two kernels to each copy commutes with the swap. Thus the cost decreases. Also \(k(p)\le2I(p)\) by the overlap with the square roots of the marginals, as in YM-R177 section 4.
+For a two-side law \(p\), define \(k(p)\) as minus the logarithm of the affinity between two independent copies and their swap of second sides, as in YM-R135. This definition includes discrete flags and conditionally present continuous fields. Equivalently one can use a disjoint union over the flags with the indicated Haar reference on each branch. Under separate local probability kernels the affinity increases by Cauchy–Schwarz on fibers, since applying the same two kernels to each copy commutes with the swap. Thus the cost decreases. Also \(k(p)\le2I(p)\) as in YM-R177 section 4. Indeed, for the Hilbert–Schmidt operator with kernel \(\sqrt p\), the sum of the fourth powers of its singular values is the swap affinity. The largest singular value is at least the overlap against the square roots of the two marginals, and Jensen under the joint law bounds this overlap below by \(e^{-I/2}\).
 
 Write \(T\) for the physical Wilson transfer of YM-R172, \(Z_j=\operatorname{Tr}T^j\), \(S_j=Z_j/\|T\|^j\) at the same coupling and spatial periods \(2m\). The joint density of \(X,Y\) is \(T^{m/2}(x,y)^2/Z_m\) and its cost is \(K_m=2\log Z_m-\log Z_{2m}\). Therefore
 \[
@@ -226,7 +226,7 @@ Conversely set \(b=2h+1\) and \(d=m/2-b>0\). The four full outer slices in cycli
 \[
          T^b(a_1,a_2)T^d(a_2,a_3)T^b(a_3,a_4)T^d(a_4,a_1)
 \]
-with normalizer \(Z_m\). Given these slices the two records are formed by separate kernels. Bound the two factors of length \(d\) by products of \(\sqrt{T^d(a_i,a_i)}\) at the respective ends using positive semidefiniteness. The resulting product majorant across the two pairs integrates to at most \((\|T\|^b Z_d)^2/Z_m\). Relative entropy to its normalization bounds the mutual information from above. As \(1\le S_{2d}\le S_d\), YM-R165 gives
+with normalizer \(Z_m\). Given these slices the two records are formed by separate kernels. Bound the two factors of length \(d\) by products of \(\sqrt{T^d(a_i,a_i)}\) at the respective ends using positive semidefiniteness. The resulting product majorant across the two pairs integrates to at most \((\|T\|^b Z_d)^2/Z_m\). Relative entropy to its normalization bounds the mutual information from above. Here \(S_m\ge1\), and \(1\le S_{2d}\le S_d\) gives \(\log S_d\le 2\log S_d-\log S_{2d}=K(d;m)\). Apply YM-R165 at spatial periods \(2m\) to obtain \(K(d;m)\le(2m/u-1)^3K_u(t)\). Thus
 \[
      2I(\mathcal R_X;\mathcal R_Y)
         \le4\log S_d-2\log S_m
@@ -234,7 +234,7 @@ with normalizer \(Z_m\). Given these slices the two records are formed by separa
 \]
 The reference \(K_u(t)\) uses time \(u\) and spatial periods \(2u\).
 
-For \(t/\log M\to a>0\), \(M\to\infty\), require one fixed positive integer multiplier \(L\) before asking for frequent hits. Allow an enlargement to even \(L\) for the record tests. By (16), either \(k(\mathcal R_X,\mathcal R_Y)\le1/40\) or \(I(\mathcal R_X;\mathcal R_Y)\le1/80\) implies \(50Z_m^2\le53 Z_{2m}\). Conversely, a physical hit at \(m_0\ge512\) gives \((1699/100)K_{m_0}\le99/100\). Use \(m=6j m_0\), \(u=m/3\) in (17), with \(j\) a sufficiently large fixed integer. Eventually \(u\le d\) by (1), and YM-R134L gives \((1699/100)K_u(t)\le(99/100)^{2j}\). Thus both record tests follow after this fixed enlargement.
+For \(t/\log M\to a>0\), \(M\to\infty\), require one fixed positive integer multiplier \(L\) before asking for frequent hits. Allow an enlargement to even \(L\) for the record tests. By (16), either \(k(\mathcal R_X,\mathcal R_Y)\le1/40\) or \(I(\mathcal R_X;\mathcal R_Y)\le1/80\) implies \(50Z_m^2\le53 Z_{2m}\). Conversely, a physical hit at \(m_0=L_0 M\ge512\) on that same mesh gives \((1699/100)K_{m_0}\le99/100\). Use \(m=6j m_0\), \(u=m/3\) in (17), with \(j\) a sufficiently large fixed integer. Eventually \(u\le d\) by (1), and YM-R134L gives \((1699/100)K_u(t)\le(99/100)^{2j}\). For instance \(j=600\) works since \((99/100)^{600}\le1/400\) by YM-R168 and \(4\cdot5^3/[(1699/100)400^2]<1/40\). Thus both record tests follow after this fixed enlargement.
 
 The same exact reconstruction works for the Gaussian observation on two disjoint moving fronts away from the source slice \(U\). Use one collar around each crossing, oriented away from the source. On the physical links with central crossing \((x,g,y)\), the signal is \(\sqrt t(e^s x+e^{-s}(g.y))\), with an independent standard Gaussian added in real quaternion coordinates. The rotation by the actual temporal links gives the lifted cut law because the adjoining projected transfers are independently site invariant at their ends, as in YM-R173. This observation is a local randomized function of the two reconstructed crossings. Its mutual information with \(U\) is at most the information of the two records with \(U\), for every finite \(s\). This comparison uses no tensorization premise for a Gaussian posterior.
 
