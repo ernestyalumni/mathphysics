@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+9ea6d51f5befbfd84007822a43e3db00ef8370ec88a29ce815dec9d84c59bf80  /tmp/out/AdversarialA07r.lean
+'YMA07r.signed_level_breaks_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07r.first_coefficient_fails_at_one_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07r.first_coefficient_holds_at_one_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED AdversarialA07r.lean
