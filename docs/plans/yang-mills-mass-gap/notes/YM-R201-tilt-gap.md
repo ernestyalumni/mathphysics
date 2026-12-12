@@ -18,7 +18,7 @@ For the four-dimensional periodic Wilson law with even periods at least four we 
 
 ## Labels
 
-**conjectured**. Paper calculation awaiting independent review. The comparison uses angular decomposition and a one-dimensional factorization. The endpoint domains and multiplicities are included. The conditional spin estimate concerns variance and spectrum. No logarithmic Sobolev constant is deduced from (1).
+**conjectured**. Paper calculation. See YM-R201r for critical readings. The uniform first positive eigenvalue estimate (1) is also in Deep Bhattacharjee and Ushashi Bhattacharya, *Mass Gap of Lattice Yang–Mills Theory up to the Dobrushin Ceiling*, Hexagon preprint 2610.00341v1, Lemma 4 and Appendix B, and in 2610.00341v4, Lemma 122 and Appendix J. See YM-R211 for the edition and the earlier parity matching. The all-eigenvalue comparison and the bound growing with tilt are derived here. The comparison uses angular decomposition and a one-dimensional factorization. The endpoint domains and multiplicities are included. The conditional spin estimate concerns variance and spectrum. No logarithmic Sobolev constant is deduced from (1).
 
 ## Evidence
 
@@ -82,7 +82,7 @@ Let \(E_{\ell,j}(r,b)\) denote the eigenvalues of (2) in nondecreasing order, wi
 \]
 The new coefficient \((2\ell+1)/2\) is admissible for angular index \(\ell+1\). Iteration gives \(E_{\ell,j}(r,3/2)\ge(\ell+j)(\ell+j+2)\). At \(r=0\) every step is an equality. At \(r>0\), if \(c<1/2\) then the remainder in (3) is strictly positive almost everywhere. Its integral against \(|u|^2\) has a positive minimum on the unit sphere of any fixed finite-dimensional subspace. Apply this to the first \(j+1\) eigenfunctions of the left side to see that the comparison is strict. For \(\ell=0,b=3/2\) the first step has \(c=1/2\) and the radial ground is precisely \(q\), the transform of the constant. Every subsequent radial index goes to \(\ell=1,b=1/2\) at unchanged \(r\), where strictness applies.
 
-At Haar level \(n(n+2)\), the labels \(\ell+j=n\) have total multiplicity \(\sum_{\ell=0}^n(2\ell+1)=(n+1)^2\). Each label has been compared individually, so sorting preserves the ordered lower bound, with strict inequality after the constant at positive tilt. This proves (1).
+At Haar level \(n(n+2)\), the labels \(\ell+j=n\) have total multiplicity \(\sum_{\ell=0}^n(2\ell+1)=(n+1)^2\). Sorting preserves the ordered lower bound. To see strictness, enumerate starting with the constant at index zero. At positive tilt every label after the constant with value at most the \(k\)-th Haar value (\(k\ge1\)) has its own Haar value strictly below that threshold. This also holds for the constant. With multiplicities at most \(k\) labels qualify, so the tilted value at index \(k\) is strictly larger. This proves (1).
 
 ### 3. A bound growing with the tilt
 
@@ -200,13 +200,13 @@ By the vertex identity in YM-R190 Section 4, \(\sum P_i\ge4|\dot x|^2\) globally
 
 ### 6. The free field and a thinner separating list
 
-Take \(0<t<\sqrt{24/173}\), so (7) gives \(\rho_X=3-173t^2/8>0\). For any prescribed residual links, linearizing the entropy bound at a constant gives a Poincaré coefficient \(C_X=1/\rho_X\) on the free residual marginal. Together with (6), the conditional variance argument of YM-R196 (8) gives a Poincaré coefficient for the entire free field
+Take \(0<t<\sqrt{24/173}\). Since \(24/173<4/27\), (7) gives \(\rho_X=3-173t^2/8>0\). For any prescribed residual links, linearizing the entropy bound at a constant gives a Poincaré coefficient \(C_X=1/\rho_X\) on the free residual marginal. Together with (6), the conditional variance argument of YM-R196 (8) gives a Poincaré coefficient for the entire free field
 \[
            C=\tfrac13+\frac{1+9t^2}{3-173t^2/8}.                   \tag{10}
 \]
-For clarity, the derivative of the conditional expectation of \(F\) in a unit residual direction is the expected derivative plus the covariance with \(t\sum_e y_e\cdot dw_e\) in that direction. The variance of this latter observable is at most \(27t^2\) by the conditional independence, the covariance bound \(1/4\) and \(\sum_e|dw_e|^2\le108\) in YM-R190. Use (6) for \(F\). The squared gradient of the conditional mean is at most \((1+9t^2)\mathbb E_y |dF|^2\) by Cauchy. The conditional variance plus the variance of the conditional mean gives (10). Separately one may keep the entropy estimate for the selected spins in YM-R192, or use \(\rho_Y=3-9t/2\) here. Indeed for a conditional tilt \(h\cdot y=u,\ |h|=r\le6t\), the joint price is \(-3u/4+3(r^2-u^2)/64\le3r/4\) when \(r\le8\). With this \(\rho_Y\), the descent of YM-R190 Section 5 gives full entropy coefficient \(1/\rho_Y+(1+108t^2/\rho_Y^2)/\rho_X\). The variance proof needs no all-tilt entropy estimate.
+For clarity, the derivative of the conditional expectation of \(F\) in a unit residual direction is the expected derivative plus the covariance with \(t\sum_e y_e\cdot dw_e\) in that direction. The variance of this latter observable is at most \(27t^2\) by the conditional independence, the covariance bound \(1/4\) and \(\sum_e|dw_e|^2\le108\) in YM-R190. Use (6) for \(F\). The squared gradient of the conditional mean is at most \((1+9t^2)\mathbb E_y |dF|^2\) by Cauchy. The conditional variance plus the variance of the conditional mean gives (10). Separately one may keep the entropy estimate for the selected spins in YM-R192, or use \(\rho_Y=3-9t/2\) here. Indeed for a conditional tilt \(h\cdot y=u,\ |h|=r\le6t\), the joint price is \(-3u/4+3(r^2-u^2)/64\le3r/4\) when \(r\le8\). With this \(\rho_Y\), the descent of YM-R190 Section 5 gives full entropy coefficient \(1/\rho_Y+(1+108t^2/\rho_Y^2)/\rho_X\). The entropy step here imports the conditional exponential moment argument of YM-R190 Section 5 with the stated conditional logarithmic Sobolev inequality. It uses no additional pointwise gradient commutation property. The variance proof needs no all-tilt entropy estimate.
 
-Let the spatial sides be \(2m\), time period \(m\ge8\) even, and \(V=(2m)^3\). The choice of links in YM-R196 Section 5 can be reduced to the following list.
+Let the spatial sides be \(2m\), time period \(m\ge8\) even, and \(V=(2m)^3\). The endpoint fields \(X,Y\) here consist of the **spatial links only** at times zero and \(m/2\), respectively, as in the opposite-slice law of YM-R198. No crossing temporal link belongs to either endpoint. The choice of links in YM-R196 Section 5 can be reduced to the following list.
 
 * Take the residual spatial links at zero.
 * Take every residual temporal link of the preceding and following crossings.
@@ -220,7 +220,7 @@ entries. Their times have distance at most one from zero.
 
 Apply YM-R198 (6) with no exceptional prefixes, \(D=m/2-2\), \(\kappa=\operatorname{arcosh}(1+1/(3tC))\), \(H_t=\sup_{0\le r\le6t}e^r/j(r)\). For \(K_m=2\log Z_m-\log Z_{2m}\) with fixed spatial periods and coupling, this gives exponential decay up to the cubic prefactor at each fixed \(t\) in the stated interval. In particular for \(0<t\le7/20\)
 \[
-        K_m\le1680 m^3 e^{-(53/100)(m/2-2)}<1/20
+        K_m\le1680 m^3 e^{-(53/100)(m/2-2)}<1/20<\log(53/50)
                           \qquad(m\ge96,\ m\ {\rm even}).            \tag{11}
 \]
 Indeed (10) is increasing and bounded by \(1/3+6728/1123<19/3\). Hence \(\kappa\ge53/100\) since \(\cosh(53/100)-1<29/200<20/133\). For the first inequality, with \(x=53/100\), use \(x^2/2+x^4/[24(1-x^2/30)]\) as an upper bound by the ratio of successive terms. The ratio defining \(H_t\) increases since \((\log j)'\le1\). At \(r=21/10\), \(j(r)\ge1+r^2/8+r^4/192>33/20\) by the Haar moments \(1/4,1/8\), and \(e^r<41/5\). The last bound follows by summing through degree eight and bounding the remaining terms by \(r^9/[9!(1-r/10)]\). Thus \(H_t<5\), and \(10N(H_t-1)\le1680 m^3\). At \(m=96\), \(e^{(53/100)46}>20^8(1+38/100)>20\cdot1680\cdot96^3\), using \(e^3>20\) from the first nine terms. The bound decreases thereafter since \(3/96<53/200\). The later growth statements requiring \(m\ge512\) keep that separate hypothesis.
@@ -237,7 +237,7 @@ With no residual links fixed, restrict the tangent space at this configuration t
 \[
                      (18-6/4)t^2/4=33t^2/8 .
 \]
-So \(t^2\ge8/11\) rules out the strict pointwise condition used here. This example tests the joint Hessian criterion only. It gives no lower bound on the actual optimal entropy or variance coefficient at large \(t\).
+So \(t^2\ge8/11\) rules out the strict pointwise condition used here. This example tests the joint Hessian criterion only. It does not show sharpness of the coefficient \(173/8\). It gives no lower bound on the actual optimal entropy or variance coefficient at large \(t\).
 
 ## Not done / not checked
 
