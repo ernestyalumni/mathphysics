@@ -21,7 +21,7 @@ Use the compact matrix Gauge and the isotropic Wilson integral of YM-R134L, Real
  K_m=2g(B_m)-g(C_{2m}),\qquad R(m)=16g(C_m)-g(C_{2m}).
  \end{gathered}
 \]
-By YM-R168 the infimum is finite and is the pressure limit through all diverging rectangles at this \(t\). Six means \(50 Z_t(B_m)^2\le53 Z_t(C_{2m})\), with \(t\ge0\). In OnlyCubes.lean the two definitions in YM-R157 and YM-R168 agree by definitional equality. The declarations jump_eq, jump_compare and ratio_order give
+By YM-R168 the infimum is finite and is the pressure limit through all diverging rectangles at this \(t\). Six means \(50 Z_t(B_m)^2\le53 Z_t(C_{2m})\), with \(t\ge0\). In OnlyCubes.lean the two definitions in YM-R157 and YM-R168 agree by definitional equality. For \(t\ge0\) and \(m>0\), the declarations jump_eq, jump_compare and ratio_order give
 \[
  \begin{aligned}
  R(m)&=16D(m)-D(2m),\\
@@ -43,7 +43,7 @@ Define Tail at \(b\ge1\) by \(t\ge0\) and the following simultaneous condition o
 \[
        0\le (2n)^4[p(x)-p_\infty]\le(1/400)^{n/b}.                \tag{3}
 \]
-The power uses a real exponent. In particular the prefactor at a very elongated rectangle is the volume of the comparison cube, independent of the length of the longest side.
+The power uses a real exponent. We use Tail only with \(b\ge512\). In particular the prefactor at a very elongated rectangle is the volume of the comparison cube, independent of the length of the longest side.
 
 AllRectangles.lean gives, for \(m\ge512\),
 \[
@@ -59,7 +59,7 @@ Here is the argument. Under Six the wide growth bound implies
            \tfrac{1699}{100} K_n\le(1/400)^{n/(600m)}
                 \quad(n\ge m).
 \]
-It uses the initial bound \((1699/100)K_m\le99/100\) and \((99/100)^{600}\le1/400\). The left side of (3) is bounded above by \(D(2n)\) by pressure monotonicity, then by \(15K_n\). Conversely take \(n=m\) and \(x=C_{2m}\) in (3) and use the cube criterion of YM-R168, since \(1/400\le1/256\).
+It uses the initial bound \((1699/100)K_m\le99/100\) and \((99/100)^{600}\le1/400\). The left side of (3) is bounded above by \(D(2n)\) by pressure monotonicity, then by \(15K_n\). Conversely take \(n=m\) and \(x=C_{2m}\) in (3) and use CubeTest and six_of_cube of YM-R168, since \(1/400\le1/320\).
 
 For the last assertion in (4), set \(v=\lfloor u/2\rfloor\ge600m\). The estimates give \(D(2v)\le1/440\). Pressure decreases, and \(2v\le u\le (101/100)2v\). Hence
 \[
@@ -67,7 +67,7 @@ For the last assertion in (4), set \(v=\lfloor u/2\rfloor\ge600m\). The estimate
 \]
 This includes odd \(u\). It avoids any inference that \(D(u)\) itself must decrease.
 
-Finite references were checked separately. For any real \(p_*\) write \(A_*(x)=V(x)[p(x)-p_*]\). With \(p_*=p(C_U)\), \(A_*\ge0\) if all sides are at most \(U\), and \(A_*\le0\) if all sides are at least \(U\). For every \(p_*\) and \(0<a\le n\) the scale inequality
+Finite references were checked separately. For any real \(p_*\) write \(A_*(x)=V(x)[p(x)-p_*]\). With \(p_*=p(C_U)\), \(A_*\ge0\) if all sides are at most \(U\), and \(A_*\le0\) if all sides are at least \(U\). At \(t\ge0\), for every \(p_*\), \(b,c,d>0\) and \(0<a\le n\), the scale inequality
 \[
        a A_*(n,b,c,d)\le n A_*(a,b,c,d)
 \]
