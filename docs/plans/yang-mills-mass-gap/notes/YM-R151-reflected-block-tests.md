@@ -12,7 +12,7 @@ Assume the frequent finite Wilson bound of YM-R149. A single error estimate appl
 
 ### 1. Geometry and a bound on the full path
 
-Use one regulator from the seed set of YM-R149, so \(512\le m=LM\le n\), \(L\) a fixed positive integer, \(\beta\ge0\) and \(50Z(m,2m)^2\le53 Z(2m,2m)\). The first argument of \(Z\) is time and the second the common spatial side. All four boxes use the same coupling. On the target cube of side \(2n\) write \(W,\Omega\) for the transfer normalized by its norm and its unit positive leading vector. The derivation in YM-R149 §§1–2 gives, with \(q=99/100\),
+Use one regulator from the seed set of YM-R149, so \(512\le m=LM\le n\), \(L\) a fixed positive integer, \(\beta\ge0\) and \(50Z(m,2m)^2\le53 Z(2m,2m)\). The first argument of \(Z\) is time and the second the common spatial side. All boxes use the same coupling. The identification of their closed integrals and the integral-operator traces is the paper argument of YM-R149 §1. On the target cube of side \(2n\) write \(W,\Omega\) for the transfer normalized by its norm and its unit positive leading vector. The derivation in YM-R149 §§1–2 gives, with \(q=99/100\),
 \[
  \sum_{i\ne o}\lambda_i^n\le\delta=(425/6796)q^{n/m},\qquad
  0\le W|_{\Omega^\perp}\le q^{1/m} I,\qquad
@@ -63,26 +63,26 @@ The only stationary comparisons are for \(U\). No tail change of measure is invo
 
 ### 3. A target comparison with room for error
 
-Let \(\mathscr H\) have a nonnegative self-adjoint generator \(A_0\), a fixed unit vacuum \(\omega\), and a dense complex linear test subspace \(\mathcal D\). For \(v\in\mathcal D\) write \(C_v(s)=\langle v,e^{-sA_0}v\rangle\), and choose one of
+Let \(\mathscr H\) have a nonnegative self-adjoint generator \(A_0\), a unit vacuum \(\omega\) satisfying \(A_0\omega=0\), and a dense complex linear test subspace \(\mathcal D\). For \(v\in\mathcal D\) write \(C_v(s)=\langle v,e^{-sA_0}v\rangle\), and choose one of
 \[
  H_v(s)=C_v(s)-|\langle\omega,v\rangle|^2,\qquad
  H_v(s)=C_v(s)-C_v(s+t).
 \]
-Use the corresponding statistic in (3). Fix target delays \(d\ge0,\ t>0\), with the same \(t\) in both differences. Suppose \(a_0,b_0\ge0\) satisfy \(0<c=a_0 q^{t/L}+b_0<1\).
+Use the corresponding statistic in (3). Fix target delays \(d\ge0,\ t>0\), using the same \(t\) for the increment and the comparison step to share the middle reading. For a different fixed positive increment the two differences would still use the same positive filter. That variant generally takes four readings. Suppose \(a_0,b_0\ge0\) satisfy \(0<c=a_0 q^{t/L}+b_0<1\).
 
 For **each** \(v\) and **every** \(\epsilon>0\), suppose there is a seed regulator with the geometry above, \(D/M\) within \(\epsilon\) of \(d\), \(k/M\) within \(\epsilon\) of \(t\), and one block test satisfying
 \[
  B\le\epsilon,\qquad H_F(D)\le a_0 H_v(d)+\epsilon,\qquad
  H_v(d+t)\le H_F(D+k)+b_0 H_v(d)+\epsilon.                            \tag{4}
 \]
-Then \(H_v(d+t)\le c H_v(d)\) for all tests, by substitution in (3) and passage to zero error. This also covers a zero denominator. The regulator can depend on the test and the accuracy. Only the two readings within a comparison must be simultaneous, including the common middle time in the three-time form. The names of time units in (4) must be justified by the application. Approximation of numerical delays alone does not match the words.
+Then \(H_v(d+t)\le c H_v(d)\) for all tests, by substitution in (3) and passage to zero error. This also covers a zero denominator. The regulator can depend on the test and the accuracy. Only the two readings within a comparison must be simultaneous, including the common middle time in the three-time form. The names of time units in (4) must be justified by the application. Approximation of numerical delays alone does not match the words. If \(d=0\), (4) requires comparisons with the actual target at zero, including any contact term. One sufficient choice is to set \(D=0\) and verify those comparisons there. Inferring them solely from \(D/M\to0\) would be invalid. For \(d>0\) this particular issue disappears.
 
 The conclusion for the centered statistic is
 \[
  \ker A_0=\mathbb C\omega,\qquad
  \operatorname{spec} A_0\subset\{0\}\cup[-\log(c)/t,\infty).
 \]
-For the difference statistic the same spectral inclusion holds with no simplicity claim. Indeed write \(Y=e^{-tA_0}\). Apply the quadratic form bound to the dense tests after the bounded filter \(e^{-dA_0/2}(I-|\omega\rangle\langle\omega|)\) or \(e^{-dA_0/2}(I-Y)^{1/2}\), respectively. Their images are dense in the corresponding orthogonal complements, since the closures of the ranges of self-adjoint operators are the complements of their kernels. Thus \(Y\le c I\) there. This is the two- or three-time argument of YM-R105. Scalar tests on generators without all complex linear combinations need not suffice.
+For the difference statistic the same spectral inclusion holds with no simplicity claim. Indeed write \(Y=e^{-tA_0}\). Apply the quadratic form bound to the dense tests after the bounded filter \(e^{-dA_0/2}(I-|\omega\rangle\langle\omega|)\) or \(e^{-dA_0/2}(I-Y)^{1/2}\), respectively. Their images are dense in the corresponding orthogonal complements, since the closures of the ranges of self-adjoint operators are the complements of their kernels. Thus \(Y\le c I\) there. This generalizes the YM-R105 arguments on paper. Its centered formal comparison with the full fixed projection at zero initial delay does not give the single-vacuum conclusion here with a general initial delay. Scalar tests on generators without all complex linear combinations need not suffice.
 
 For exact limits take \(a_0=1,b_0=0\), which gives the original rate \(\log(100/99)/L\). Even \(a_0=2,b_0=1/4,t=100L\) suffice, since \(q^{100}<e^{-1}<3/8\) by \(1+1+1/2+1/6=8/3<e\). At this tolerance the rate is smaller. A fixed absolute error on every unit test does not generally imply (4), especially for the difference form on near-zero energies.
 
@@ -94,17 +94,25 @@ If \(m=LM\to\infty,\ n/m\to\infty\) and the required readings and fits hold even
 * As before take \(U=F\) when the stated product tends to zero, even if the unscaled second moment grows. For example if \(h\le n\) and \(A\le q^{-n/(3m)}\), then \(A^2\delta^{2-h/n}\le (425/6796)q^{n/(3m)}\).
 * Alternatively, assume eventual uniform integrability of the periodic squares, separately for each fixed block family. This first bounds the norms eventually. Choose the truncation height large at fixed accuracy so that the periodic residual of the radial clip is small, then choose the regulator. Both choices concern the full block law. A bound on its second moment alone is not the uniform integrability hypothesis.
 
+* A growing substitute is also allowed. It suffices that \(A^2\delta^{2-h/n}\to0\) and \(\|F-U\|_{2,\rm per}(\|F\|_{2,\rm per}+A)\to0\). This follows from the definition of \(B\) and \(\tau_h\le2\delta^{2-h/n}\). It allows some diverging second moments. If a family depends on a requested tolerance, first fix that family and tolerance. For each required witness both the accuracy and the chosen family's eventual estimates must hold at the same regulator.
+
 The same logic works after restricting to a common subfamily carrying the inputs. It is insufficient to have a separate frequent set for each of the inequalities within a single comparison.
 
 ### 5. Conditional consequence for one mixture
 
-Suppose the centered test holds on a dense span in an unselected chamber. If a character mixture has a probability law of full support, continuous means \(m_i(w)\) with average \(m(w)\), and fixed-delay pair barycenters \(C_w(s)=\int C_{w,i}(s)\,d\mu(i)\) with \(C_{w,i}(s)\ge |m_i(w)|^2\), then
+Suppose the centered test holds on a dense span in an unselected chamber. For each word \(w\) under comparison explicitly require the same chamber and vector \(v_w\) in the two identities
+\[
+ m(w)=\langle\omega,v_w\rangle,\qquad C_w(s)=\langle v_w,e^{-sA_0}v_w\rangle .
+\]
+If a character mixture has a probability law of full support, continuous means \(m_i(w)\) with average \(m(w)\), and fixed-delay pair barycenters \(C_w(s)=\int C_{w,i}(s)\,d\mu(i)\) with \(C_{w,i}(s)\ge |m_i(w)|^2\), then
 \[
  0\le\int|m_i(w)-m(w)|^2\,d\mu(i)\le C_w(s)-|m(w)|^2\longrightarrow0 .
 \]
 The limit uses the centered conclusion on the whole chamber. Thus every such mean agrees at every character. In the special case of the character space of a unital complex algebra of operators on the unselected fixed space, that space is now a line. Its unital algebra consists of scalars, so any bijective parametrization of its characters has a single point. This says nothing about unrelated returns.
 
-Under only the difference conclusion, suppose each character has a corresponding dense family of test vectors and at each multiple of \(t\) the pair barycenter and continuity in the character hold. The same band then passes to every character as in YM-R106. For clarity, the differences \(D_j(i)=C_{w,i}(jt)-C_{w,i}((j+1)t)\) are nonnegative and log convex. Their averages are bounded by \(c^j\int D_0\,d\mu\). Positive spectral mass in the open band at some vector would force a ratio \(D_{j+1}>cD_j\) at some \(j\), by the spectral integral. This persists with positive margins on an open set, where log convexity gives a larger exponential lower rate for all subsequent differences. That contradicts the average bound. Testing a total family excludes the band on the whole space. If necessary include the finite linear combinations in the continuity and barycenter assumptions.
+The compatibility just imposed matters. On a one-dimensional target with \(A_0=0\) and \(v_w=\omega\), the pair is one. Two equally likely labels with means \(+1,-1\) and pairs one have that same pair barycenter but mean zero. The variance fails to vanish if this unrelated zero is used for \(m(w)\). Also, simplicity of the leading eigenvalue at each finite regulator by itself does not imply simplicity on an arbitrarily given target. A second fixed unit vector orthogonal to \(\omega\) would contradict the centered conclusion for \(c<1\). A genuine nontrivial mixture retaining distinct means must violate one of the hypotheses of the comparison.
+
+Under only the difference conclusion, suppose each character has a corresponding dense family of test vectors and at each multiple of \(t\) the pair barycenter and continuity in the character hold. The same band then passes to every character as in YM-R106. For clarity, the differences \(D_j(i)=C_{w,i}(jt)-C_{w,i}((j+1)t)\) are nonnegative and log convex. Their averages are bounded by \(c^j\int D_0\,d\mu\). Positive spectral mass in the open band at some vector would force a ratio \(D_{j+1}>cD_j\) at some \(j\), by the spectral integral. This persists with positive margins on an open set, where log convexity gives a larger exponential lower rate for all subsequent differences. That contradicts the average bound. Testing a total family excludes the band on the whole space. At this last step a total family of individual words suffices. The use of a dense complex subspace above concerns the earlier quadratic form comparison.
 
 The source interfaces inspected are the November pin c1bb5a5566b2bad9d593980d470439f815895317, under lean/YM. Phase/Mixture.lean lines 25–58 define the fixed subspace and compression algebra, lines 65–93 the resolution, its support, bijection and word evaluations, and lines 113–122 the barycenter. OS/Dynamics.lean lines 57–61 and Euclid/Words.lean lines 80–82 and 119 give the plant translation and separated reflected grammar. EveryPhase/Extension.lean lines 60–72 include the word barycenters. These are interface readings. They do not check the premises of (4). For the same finite Wilson conventions see the normalization derivation in YM-R149 §1.
 
