@@ -28,7 +28,7 @@ Inverting a center or a selected spin in a detour is a fixed real orthogonal con
 
 ### 2. Differentiation and the budget
 
-The independent conditional spins have variance at most \(1/4\) on unit linear observations. The squared score of their sum at a unit center velocity has variance bound \(6t^2/4\). Multiplication by the conditional variance coefficient \(1/3\) gives \(t^2/2\). The ordinary variance decomposition supplies the extra \(1/3\), giving YM-R238 (4). Its slack at \(t=0\) is harmless.
+The independent conditional spins have variance at most \(1/4\) on unit linear observations. The linear score of their sum at a unit center velocity has variance bound \(6t^2/4\). Multiplication by the conditional variance coefficient \(1/3\) gives \(t^2/2\). The ordinary variance decomposition supplies the extra \(1/3\), giving YM-R238 (4). Its slack at \(t=0\) is harmless.
 
 At the exterior derivative, a seven-link group has \(6\cdot2+30\cdot3=102\) exterior occurrences, bounded by 108. The mixed derivative sees at most \(6\cdot3\) incidences at one interior link, and each face is counted at most twice on summing over interior links. This gives the two upper bounds with constants 108 and \(36C_b\), respectively. The factor \(t^2\) is paid once. Each exterior occurrence carries its multiplicity \(n_{be}\), with sum six over all blocks. As uniform upper bounds, these constants also cover the smaller singleton lists.
 
