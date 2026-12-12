@@ -1,0 +1,56 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+8fa31ffc5a84bfb503d6a04e1f1df9f94a1a1cfee051845c670783ea4708f225  TiltLevels.lean
+'YMR212.groundIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.partnerIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.tiltRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.remainderSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.positiveRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.nextTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.radialBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.physicalTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED TiltLevels
+913401a710ebc7ae68ee51e0a294bfbf8af263880ec6acd80290a923d6f9addf  JointCost.lean
+'YMR212.admissibleWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.sixWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.sixSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.priceBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.alphaIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.firstCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.secondPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.secondCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.combinedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.squareCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.routeEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.selectedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED JointCost
+3e2578bc52853784e0da8f8256b27305119590d4d894bd266f672ab144192e46  JointSum.lean
+'YMR212.gammaPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.routeKinematics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.routeMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.sumPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.positiveRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.derivativeMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.marginalSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.endpointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.centerObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED JointSum
+5f92168b6dcaa08a214715fdef109b1e57b9dfc4669d5613155a2b62fc8cd254  ThinStrip.lean
+'YMR212.coshSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.coshCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.thinRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.expHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.haarHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.expThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.baseNinetySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.volumeDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.thinStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED ThinStrip
+5d11f733359add935ca287e69237ba630988933b2af237f218f6b7b6aeb8505e  ScreenBudget.lean
+'YMR212.screening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.sameRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.referenceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.largeMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.cofinalHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR212.sixPercent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED ScreenBudget
+PASS 5 files 44 reports
