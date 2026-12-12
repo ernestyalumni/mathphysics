@@ -53,7 +53,7 @@ For the dimension count, the relative Laplacian \(GG^*+C^*C\) in the first spati
 \]
 real dimensions including colors. This follows from the lower bound \(4k_j^2/l_j^2\) on each summand. All scalar coefficients have magnitude at most \(C_2 R^{3/2}\) by the bounded cutoff and orthogonal projection. Thus each value uses \(O(\log t)\) bits, even away from the cheap set.
 
-We give the comparison needed for these shorter cylinders. Hold the wall fixed and choose a fixed closed tag cell, using the closures of the quantization intervals. Suppose
+We give the comparison needed for these shorter cylinders. The spectral split below replaces the long-height bound of YM-R179 (13). All asymptotic estimates are uniform over these walls and ends once the constants \(A,J\) have been fixed. Hold the wall fixed and choose a fixed closed tag cell, using the closures of the quantization intervals. Suppose
 \((a_1,b_1)\) and \((a_2,b_2)\) are cheap and both caps lie in this cell. In the common frames all wall links are within \(C\sqrt{(R^2+h)s}\) of identity. Indeed, each time-zero surface chord closes with its tree path on the cubical sphere and can be filled by at most \(6R^2\) faces. Propagate by the \(h\) temporal wall faces over that edge. The sum of the face distances across any such filling bounds the loop distance, by cancellation and bi-invariance. Cauchy–Schwarz gives the claimed estimate. The interior tree detours of YM-R179 then give
 \[
                    u_*=C_J R\sqrt{(R^2+h)s}                        \tag{4}
@@ -128,7 +128,17 @@ Here is the common part, with dependence on walls and tags understood. Put
        b(z)=\mathbf1_{B_*}(z)\max_{e'\in E_*}p_{e'}(z),
            \qquad p_*(z)= b(z)\Big/\int b(z')\,dz' .
 \]
-Take the maximum over an empty set to be zero. If the denominator vanishes, there is no common part and we always fail. Otherwise maximize (10) over \(e'\) on the side containing \(p_{e'}(z)\), exchanging \(z,z'\) as needed, and integrate in \(z'\) over \(B_*\). This gives
+Take the maximum over an empty set to be zero. If the denominator vanishes, there is no common part and we always fail. Otherwise, for fixed \(e\in E_*\) and \(z,z'\in B_*\), equation (10) gives
+\[
+ p_e(z')p_{e'}(z)\le e^\eta p_e(z)p_{e'}(z')
+                 \le e^\eta p_e(z)b(z')
+\]
+for every \(e'\in E_*\). Take the maximum on the left without changing this last upper bound. Integrating in \(z'\), and then using the same argument with \(z,z'\) exchanged, yields
+\[
+ e^{-\eta}p_e(B_*) b(z)\le p_e(z)\int b
+                         \le e^\eta p_e(B_*) b(z).
+\]
+Both comparisons hold even if \(\int b<1\). In particular, on the whole central space,
 \[
        p_e(z)\ \ge\ a_e p_*(z),\qquad
           a_e=\mathbf1_{E_*}(e)e^{-\eta}p_e(B_*).                  \tag{11}
