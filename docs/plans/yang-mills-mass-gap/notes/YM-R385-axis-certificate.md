@@ -13,10 +13,10 @@ Let \(G\) be a Gauge as in the pinned YM-R134L sources, a closed image subgroup 
 \]
 Here \(Z_l\) is the retained logarithmic term, distinct from the Wilson integral \(Z\). For any \(l\ge2b,\ h\ge b,\ x,y,z\ge2b\),
 \[
-  0\le Z_l\le Z_*\le K_b,\qquad
+  0\le Z_l\le K_b,\qquad 0\le Z_*\le K_b,\qquad
   0\le K(h;x,y,z)\le c+P(K_b-c)\quad(c\le Z_*).                     \tag{1}
 \]
-The finite variant takes \(c=Z_l\). No divisibility relation is required between the comparison length and the target lengths. In particular any of these lengths may be odd. When \(n\ge b\),
+The finite variant states the upper bound directly with \(c=Z_l\). The inclusion \(Z_l\le Z_*\) also follows on paper by the defining supremum and the proved bound, but is not a separately reported declaration here. No divisibility relation is required between the comparison length and the target lengths. In particular any of these lengths may be odd. For the even cubic spatial sides only, at fixed \(h\ge b,\ n\ge b\), the price per unit of spatial volume is bounded by
 \[
     0\le\frac{K(h;2n,2n,2n)}{(2n)^3}
        \le\frac{c}{(2n)^3}+\frac{K_b-c}{b^3}.                       \tag{2}
@@ -34,7 +34,7 @@ The final price theorem allows two real numbers \(p,D\) with the explicit premis
 
 ### 1. Proof structure
 
-The four additions in ledger/evidence/YM-R385 use namespace YMR385. The paper comparisons are YM-R370 and YM-R372. The code uses only the pinned definitions and proofs through YM-R168.
+The four additions in ledger/evidence/YM-R385 use namespace YMR385. The paper comparisons are YM-R370 and YM-R372. The code uses only the pinned definitions and proofs through YM-R168. The cap and rectangle comparison at the abstract level need only a positive comparison length. Nonnegativity of its retained term uses the stronger lower bound by twice the base width. Monotonicity in that length is a declaration on the abstract box log.
 
 * RateAxis.lean subtracts a linear volume term from the box log. Its slope is the pressure per site at the finite reference \((l,b,2b,2b)\). For an axis log \(f\), the increment at \(j\) is at most the increment at \(\max(j,l)\), hence at most \(f(l)/l\) by the decreasing ratio. Thus reference subtraction controls increments even beyond \(l\). The doubling cost is unchanged.
 * Propagate.lean bounds the subtracted log at time \(b\) by \(Z_l\). The deficit from that level at time \(2b\) starts at \(K_b-Z_l\). Convexity in one spatial coordinate extending from \(b,2b\) to \(x\) multiplies the upper bound on the deficit by \(x/b-1\). Applying the three comparisons in turn and using time monotonicity gives rectangle_finite.
