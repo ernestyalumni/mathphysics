@@ -17,7 +17,7 @@ We take limits with
 \]
 Let \(s_0\) be the constant defined by \(D e^{-3s_0}=Q_*\) in YM-R281 (3).
 
-* At either open end under \(\nu_s\), uniformly for \(s\ge s_0\), the scaled local curvatures in common frames have a centered Gaussian limit on the discrete half-space. Its covariance is the full-lattice curl projection plus its time reflection, with the orientation sign. In particular for a boundary magnetic plaquette of price \(p\), \(t p\) converges in moments to half the squared norm of a standard three-component Gaussian.
+* At either open end under \(\nu_s\), uniformly for \(s\ge s_0\) on each fixed patch (allowing arbitrary sequences of heat parameters), the scaled local curvatures in common frames have a centered Gaussian limit on the discrete half-space. Its covariance is the full-lattice curl projection plus its time reflection, with the orientation sign. In particular for a boundary magnetic plaquette of price \(p\), \(t p\) converges in moments to half the squared norm of a standard three-component Gaussian.
 * Put \(\alpha_s=V e^{-12s}/t^2\). For every fixed finite \(A>0\),
 \[
             \sup_{\{s\ge s_0\,:\,\alpha_s\le A\}}
@@ -32,7 +32,7 @@ Let \(s_0\) be the constant defined by \(D e^{-3s_0}=Q_*\) in YM-R281 (3).
 \[
                    s\ge \tfrac1{12}\log(V/t^2)-B                   \tag{4}
 \]
-  for every fixed \(B\). If \(K_m\ge1/20\) along such a sequence, where \(K_m=2\log{\rm Tr}(T_t^m)-\log{\rm Tr}(T_t^{2m})\), the crossings \(N(s)=41/40\) of YM-R281 must lie earlier than this interval, with \(\tfrac1{12}\log(V/t^2)-s\to\infty\). The argument supplies no rate for this divergence.
+  for every fixed \(B\). If \(K_m\ge1/20\) along such a sequence, where \(K_m=2\log{\rm Tr}(T_t^m)-\log{\rm Tr}(T_t^{2m})\), then \(\log N(0)\ge K_m/2\ge1/40\) since \(S_{2m}\ge1\). Thus YM-R281 supplies crossings \(N(s)=41/40\). By (2) all such crossings must lie earlier than this interval, with \(\tfrac1{12}\log(V/t^2)-s\to\infty\). The argument supplies no rate for this divergence.
 
 These are fixed-lattice local limits and a statement about the late portion of the heat interpolation. The remaining heat times include the unmodified Wilson law.
 
@@ -103,7 +103,7 @@ No temporal endpoint is fixed in this estimate. First fix \(\mu>0\). Change vari
                      \frac{z}{1+|z|^2/4}\right),\qquad z=a/\sqrt t,
          \qquad a\in\mathbb R^3 .
 \]
-This parametrizes the sphere except one Haar-null point. Differentiation gives metric factor \((1+|z|^2/4)^{-2}\) times the Euclidean metric, hence probability density
+This parametrizes the sphere except one Haar-null point. In particular \(|x-1|\le|z|\) and \(|x-1-(0,z)|\le 3|z|^2/4\) on the full chart, by the displayed rational formulas. Differentiation gives metric factor \((1+|z|^2/4)^{-2}\) times the Euclidean metric, hence probability density
 \((2\pi^2)^{-1}t^{-3/2}(1+|a|^2/(4t))^{-3}\,d^3a\).
 Take the centered Gaussian trial on the \(9V(r+1)\) real components, of precision
 \[
@@ -149,8 +149,8 @@ Fix an integer \(l\ge2\) for a spatial block side. Use \(\lfloor n/l\rfloor^3\) 
 
 For a fixed cube and fixed \(k\) the limsup of this supremum as \(\tau\to\infty\) is at most the magnetic expectation for standard additive Gaussian walks on the internal links, started at zero, with the same half weights. Here are the details justifying uniformity over the starting configuration.
 
-* Along a maximizing subsequence, if \(\tau P_{\rm cube}(y)\) tends to infinity, the initial half cost alone forces the factor to zero. Otherwise pass to a further subsequence on which this quantity is bounded. These two alternatives suffice by first taking a subsequence realizing the limsup and extracting in the extended nonnegative line.
-* Put a fixed spanning tree of the cube at identity by rotations constant in ordinary time. This leaves the normalized increments independent with unchanged central law. Every remaining initial link is a based loop made of finitely many elementary faces up to conjugations and inversions. For instance contract paths first to a coordinate plane then to a line inside the rectangular cube, using its internal faces only. This construction moves a path vertex to its projection along a coordinate direction and fills each transverse edge with the intervening strip of faces. By the triangle inequality and the price bound each such link differs from identity by \(O_{l}(\tau^{-1/2})\) along this subsequence. Constants here can depend on the bound for \(\tau P_{\rm cube}(y)\).
+* By translation the cube suprema agree. Choose initial fields \(y=y_\tau\) within \(1/\tau\) of the cube supremum. Along a maximizing subsequence, if \(\tau P_{\rm cube}(y)\) tends to infinity, the initial half cost alone forces the factor to zero. Otherwise pass to a further subsequence on which this quantity is bounded. These two alternatives suffice by first taking a subsequence realizing the limsup and extracting in the extended nonnegative line.
+* Put a fixed spanning tree of the cube at identity in the initial field by rotations depending on \(y_\tau\), then apply those same rotations at every ordinary time. This leaves the normalized increments independent with unchanged central law. Every remaining initial link is a based loop made of finitely many elementary faces up to conjugations and inversions. For instance contract paths first to a coordinate plane then to a line inside the rectangular cube, using its internal faces only. This construction moves a path vertex to its projection along a coordinate direction and fills each transverse edge with the intervening strip of faces. By the triangle inequality and the price bound each such link differs from identity by \(O_{l}(\tau^{-1/2})\) along this subsequence. Constants here can depend on the bound for \(\tau P_{\rm cube}(y)\).
 * Extract a limit \(a_0\) of the scaled initial imaginary link components. The fixed finite list of increments has independent standard Gaussian limits as in Section 1. Hence by multiplication to first order, the scaled link arrays tend to \(a_0+\sum_{h=1}^j Z_h\) with independent standard Gaussian arrays \(Z_h\). Their scaled magnetic action tends in distribution to the corresponding half-weighted sum of half the squared linear curls. This follows by Taylor expansion on bounded scaled sets and tightness, including convergence of the unscaled links to identity. The exponential is bounded by one, so expectations converge.
 * The limiting expectation with a deterministic shift \(a_0\) is at most the one with zero shift. In all real components the integral has exponent \(-(\|Z\|^2+\|LZ+b\|^2)/2\) with \(b\) the known shift in the weighted curls. Translating by the minimizer multiplies the unshifted integral by the exponential of minus half the nonnegative minimum. This proves the comparison even in curl-null directions.
 
@@ -189,7 +189,7 @@ For \(0<\gamma<1,\ \lambda=1-\gamma\), keep the tilt in (5) fixed when inserting
         \le 2^{12V}\|T_{\lambda t}^k1\|_\infty\,U_r(t)^{-k/r}.        \tag{12}
  \end{split}
 \]
-The last inequality uses \(U_{r-k}\le U_r^{1-k/r}\) by Hölder on the nonnegative spectral measure at the constant unit vector. Nonnegativity of the Wilson transfer follows by the crossing exponential tensor series and commuting site projection, as in YM-R281 Section 2.
+The integral comparison uses pointwise nonnegativity of the kernels. The last inequality uses \(U_{r-k}\le U_r^{1-k/r}\) by Hölder on the nonnegative spectral measure at the constant unit vector. Nonnegativity of the Wilson transfer follows by the crossing exponential tensor series and commuting site projection, as in YM-R281 Section 2.
 
 Take logs and divide by \(Vk\). The trial lower bound for \(U_r\) enters with a minus sign and the pinned bound with a plus sign. Thus the limsup in (1) is at most
 \[
@@ -199,7 +199,7 @@ Take logs and divide by \(Vk\). The trial lower bound for \(U_r\) enters with a 
 The coefficient \(9/2\) comes from
 \(3\log(j_0(\lambda t)/j_0(t))\), using **three** spatial links per site and three real small components per link. There is no claim of equality of the trial and pinned surface terms at a fixed depth. Apply Jensen on the left of (12), divide (13) by \(\gamma\), take \(k\to\infty\) and only then \(\gamma\downarrow0\). This proves (11).
 
-For the moment bound fix any \(0<\gamma<1\). Equations (12)–(13) give \(\limsup_{(1)} V^{-1}\log\mathbb E_{\nu_s}e^{\gamma t S_{0:k}}\le C_\gamma k\) with a constant independent of \(k\), because \(\mathcal D_k\) converges. Partition \(S_{0:k}\) among spatial cubes \(c\) as \(S_{0:k}=\sum_c M_c\). In each step assign to a cube one quarter of every magnetic price on its six faces at each of the two times, and one quarter of every electric price based on its twelve edges. Each magnetic face is in two cubes and each spatial edge is in four. These weights give exactly the displayed decomposition.
+For the moment bound fix any \(0<\gamma<1\). Equations (12)–(13) give \(\limsup_{(1)} V^{-1}\log\mathbb E_{\nu_s}e^{\gamma t S_{0:k}}\le C_\gamma k\) with a constant independent of \(k\), because \(\mathcal D_k\) converges. Partition \(S_{0:k}\) among spatial cubes \(c\) as \(S_{0:k}=\sum_c M_c\). In each step assign to a cube one quarter of every magnetic price on its six faces at each of the two times, and one quarter of every electric price based on its twelve edges. Each magnetic face is in two cubes and each spatial edge is in four. These weights give exactly the displayed decomposition. The allocation within each cube is unchanged by each of its three midplane reflections, giving equal allocations on opposite sides.
 
 The spatial repetition argument gives
 \[
@@ -285,7 +285,7 @@ For an elementary constancy argument take independent Poisson variables \(N_i^\p
 The norm of the right side is at most
 \(b^{-1/2}\sqrt{C(1+|v|+\sqrt{8b})}\) by Cauchy–Schwarz. Letting \(b\to\infty\) proves constancy. The mixed components are odd under reflection and vanish. There could still be a spatially constant magnetic remainder.
 
-To calculate the Gaussian cost, let \(\Pi\) be the orthogonal projection onto the closure of finite curls in the full lattice with ordinary counting measure. Reflection of a half-space face test, extended with the indicated signs and divided by \(\sqrt2\), is an isometry \(E\) into the full space by the boundary weight convention. Its range is exactly the reflection-fixed subspace. It sends finite half-space curls to reflection-fixed full curls by extending the links in the same manner. Conversely symmetrizing any approximating sequence of finite full curls approximates a reflection-fixed curl by such extensions. Hence \(E\Pi_+=\Pi E\). In particular \(E e_i^w=(\delta_i+\rho\delta_i)/\sqrt2\), including fixed boundary faces. We obtain
+To calculate the Gaussian cost, let \(\Pi\) be the orthogonal projection onto the closure of finite curls in the full lattice with ordinary counting measure. Define an extension \(E\) by setting \((Ef)_i=f_i/\sqrt2\) throughout the closed half-space and using the signed reflected value on the remaining faces. A fixed magnetic face occurs only once. Its contribution to the squared norm is \(|f_i|^2/2\), whereas an interior face contributes \(|f_i|^2\) from the two copies together. Thus \(E\) is an isometry. Its range is exactly the reflection-fixed subspace. It sends finite half-space curls to reflection-fixed full curls by extending the links in the same manner. Conversely symmetrizing any approximating sequence of finite full curls approximates a reflection-fixed curl by such extensions. Hence \(E\Pi_+=\Pi E\). In particular \(E e_i^w=(\delta_i+\rho\delta_i)/\sqrt2\), including fixed boundary faces because there the evaluation vector \(e_i^w\) has component two. We obtain
 \[
            \mathbb E G_i G_j
               =\langle\Pi\delta_i,\delta_j\rangle
