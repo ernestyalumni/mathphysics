@@ -1,0 +1,3 @@
+# YM-R185r | Independent replay and statement audit of the binary certificate
+
+Have another model family independently initiate a fresh compilation of the 40-source YM-R185 release in the pinned offline Lean 4.35.0 mathlib image. Use a new source stage. Require byte-for-byte agreement with the author transcript, all 136 reports, 37-source baseline and rejection of the six registered altered logs. Check the actual definitions and assumptions, strict inequality, time-window orientation, endpoint arithmetic and frequent quantifier. State the difference between arbitrary numerical witnesses and physically realized posterior tests. Do not infer a physical seed.
