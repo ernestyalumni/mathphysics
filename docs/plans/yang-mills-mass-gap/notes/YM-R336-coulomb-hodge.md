@@ -31,12 +31,12 @@ This is a compact convex neighborhood of zero in the slice. Testing single verti
 
 There exist sufficiently small absolute constants \(\epsilon>0,\ c_*>0\) with the following properties.
 
-* **Chart.** For \(m\ge4b\), (2) is injective on the indicated gauges times \(\Omega_\epsilon\), with nonsingular derivative. Its Haar density relative to gauge Haar and counting-metric Lebesgue volume in the slice is a positive constant times \(J_V(u)\), where
+* **Chart.** For \(m\ge4b\), (2) is injective on the indicated gauges times \(\Omega_\epsilon\), with nonsingular derivative. Its Haar density relative to gauge Haar and counting-metric Lebesgue volume in the slice is a positive constant at fixed background times \(J_V(u)\). The derivative estimate below is uniform, while the constant in the density can depend on \(V\). We have
 \[
                         |\nabla^2\log J_V(u)[\alpha,\alpha]|
                                       \le C\|\alpha\|^2 .             \tag{3}
 \]
-Every field that some interior gauge takes within chord \(2\eta\) of \(V_i\) on every free link is covered in the relative interior if \(b\eta\le c_*\). The constants are uniform even for a very irregular background.
+Every field that some interior gauge takes within chord \(2\eta\) of \(V_i\) on every free link is covered with \(u\in\Omega_{\epsilon/2}\) if \(b\eta\le c_*\). The constants are uniform even for a very irregular background.
 
 * **Curvature.** Suppose also \(m\ge100 L b\) for a sufficiently large fixed integer \(L\), and \(b\eta\le c_*\). Use the repeated bottom layer with identity time links as the background except at specified exceptions. Section 4 describes the exact allowed exceptions, the test on the fixed caps and the linear maps \(\alpha\mapsto\alpha_{\mathcal F},\mathcal M\alpha\). The second has norm at most one and at most \(C V_{\rm sp}/b^3\) rows. In the chart set \(S_V(u)=S(\Phi(1,u))\). Then throughout \(\Omega_\epsilon\), for all \(\alpha\in\mathscr L_V\),
 \[
@@ -64,7 +64,7 @@ Use the ordinary scalar difference \(d\) on free links. For site functions with 
 \]
 Here are details. The scalar heat with generator \(-d^*d\) is the product of three independent circle walks and the time-coordinate walk killed at 0 and \(H\), all with jump rate one in each direction. The mean killing time from \(j\) is \(j(H-j)/2\), by the one-dimensional second difference equation. Markov's inequality at \(H^2\) and the Markov property at successive such intervals give a survival bound \(C e^{-c s/H^2}\) at heat time \(s\).
 
-On a circle of length \(N\) the heat row has maximum at most \(C((1+s)^{-1/2}+1/N)\) by summing the Fourier multipliers \(e^{-4s\sin^2(\pi k/N)}\) on centered frequencies and using probability for \(s\le1\). Its first difference has first norm at most \(s^{-1/2}\), since the walk is a difference of two independent Poisson counts of mean \(s\) modulo the period. Shifting one count by one costs first norm \(\mathbb E|1-K/s|\le s^{-1/2}\) for \(K\) of that Poisson law. The time kernel on the interval is the difference of the two circle kernels on period \(2H\) from the source and its negative, restricted to the interval. This follows from the boundary values and the heat equation. The corresponding two estimates hold with a fixed factor, including the first differences against zero at the caps. The full row thus has first-difference first norm at most \(C s^{-1/2}\). Its maximum for \(s\le H^2\) is at most \(C(1+s)^{-2}\), since all circle lengths are at least \(H\). At later times its maximum is bounded by \(C H^{-4}\) by the semigroup property. Splitting the heat at \(s/2\) inserts the additional survival factor \(C e^{-cs/H^2}\) in both estimates, with changed constants. Integration proves (5).
+On a circle of length \(N\) the heat row has maximum at most \(C((1+s)^{-1/2}+1/N)\) by summing the Fourier multipliers \(e^{-4s\sin^2(\pi k/N)}\) on centered frequencies and using probability for \(s\le1\). Its first difference has first norm at most \(\min(2,s^{-1/2})\), since the walk is a difference of two independent Poisson counts of mean \(s\) modulo the period. Shifting one count by one costs first norm \(\mathbb E|1-K/s|\le s^{-1/2}\) for \(K\) of that Poisson law. The time kernel on the interval is the difference of the two circle kernels on period \(2H\) from the source and its negative, restricted to the interval. This follows from the boundary values and the heat equation. The corresponding two estimates hold with a fixed factor, including the first differences against zero at the caps. The full row thus has first-difference first norm at most \(C s^{-1/2}\). Its maximum for \(s\le H^2\) is at most \(C(1+s)^{-2}\), since all circle lengths are at least \(H\). At later times its maximum is bounded by \(C H^{-4}\) by the semigroup property. Splitting the heat at \(s/2\) inserts the additional survival factor \(C e^{-cs/H^2}\) in both estimates, with changed constants. Integration proves (5).
 
 For any real or imaginary quaternion site field \(\xi\) vanishing at both caps,
 \[
@@ -81,7 +81,7 @@ Use the norm \(\|D_V\xi\|\) for gauge tangents and \(\|\alpha\|\) for slice tang
 \]
 At zero this is the isometry \(D_V\xi+\alpha\) onto the whole free link tangent space by orthogonal decomposition. The deviation at \(u\) on a given link is bounded by \(C |u_i|(|\xi_y|+|\alpha_i|)\). Apply (1) with \(\phi=|\xi|\), then (6), and use \(\|u\|_\infty\le C\epsilon\). This gives operator deviation at most \(C\epsilon\), so \(M_u^{-1}\) is uniformly bounded for small \(\epsilon\).
 
-Take \(J_V(u)=|\det M_u|\) in these metrics. The metric change on the gauges has a constant determinant at fixed background. Stripping the endpoint gauges and right trivializing the output are isometries, so this is the change of variables claimed in the Result up to a constant. Along a slice direction \(\alpha\), each scalar output row on link \(i\) of \(M'_u\) has norm at most \(C|\alpha_i|\), and each row of \(M''_u\) at most \(C|\alpha_i|^2\). This follows by (6) for evaluations of the gauge input and the bounded derivatives of \(q\) on the small ball. In the second log determinant derivative the trace of \(M''_u M_u^{-1}\) is bounded by the sum of its row bounds. The trace of \((M'_u M_u^{-1})^2\) is bounded absolutely by \(\|M'_u M_u^{-1}\|_{\rm HS}^2\). This proves (3). The argument holds on a neighborhood of the closed set by taking \(\epsilon\) with a fixed margin.
+Take \(J_V(u)=|\det M_u|\) in these metrics. The metric change on the gauges has constant volume factor \(\det(D_V^*D_V)^{1/2}\) at fixed background in addition to the Haar normalizations. Stripping the endpoint gauges and right trivializing the output are isometries, so this is the change of variables claimed in the Result up to a constant. Along a slice direction \(\alpha\), each scalar output row on link \(i\) of \(M'_u\) has norm at most \(C|\alpha_i|\), and each row of \(M''_u\) at most \(C|\alpha_i|^2\). This follows by (6) for evaluations of the gauge input and the bounded derivatives of \(q\) on the small ball. In the second log determinant derivative the trace of \(M''_u M_u^{-1}\) is bounded by the sum of its row bounds. The trace of \((M'_u M_u^{-1})^2\) is bounded absolutely by \(\|M'_u M_u^{-1}\|_{\rm HS}^2\). This proves (3). The argument holds on a neighborhood of the closed set by taking \(\epsilon\) with a fixed margin.
 
 ### 2. Injectivity on the convex support
 
@@ -89,11 +89,15 @@ If two displayed parameter pairs in (2) have the same output, then some gauge \(
 \[
                  h_x q(u_i)=q(u'_i) O_i h_y .
 \]
-Put \(z=h-1\). Expanding this identity about \(h=1,\ u=u'=0\) gives
+Put \(z=h-1\). Without assuming that \(h\) is close to one, the exact identity is
 \[
-              D_V z=u'-u+E ,
+ \begin{aligned}
+  D_V z&=u'-u+E,\\
+  E_i&=\sqrt{1-|u'_i|^2}-\sqrt{1-|u_i|^2}
+             +(q(u'_i)-1)O_i z_y-z_x(q(u_i)-1).
+ \end{aligned}
 \]
-where
+It follows that
 \[
           |E_i|\le C\epsilon |u'_i-u_i|
                   +C|u'_i||z_y|+C|u_i||z_x| .
@@ -159,7 +163,7 @@ It also holds if \(\delta=0\). No derivative bounds for a covariant Green kernel
 
 #### 3.2. Arbitrary scalar-square tests and continuation
 
-Use \(\psi=\phi^2 z\) in (8), with **arbitrary** real \(\phi\) including its boundary values. For \(B_\phi=\sum_i\overline{\phi^2}_i |(D_V z)_i|^2\), the left side is bounded below by
+Use \(\psi=\phi^2 z\) in (8), with **arbitrary** real \(\phi\) including its boundary values. This test is admissible because \(z\) vanishes on both caps. For \(B_\phi=\sum_i\overline{\phi^2}_i |(D_V z)_i|^2\), the left side is bounded below by
 \[
                          \tfrac34 B_\phi-C\delta^2\|d\phi\|^2 .
 \]
@@ -213,7 +217,7 @@ at each free link with spatial tail \(s\), using zero where \(\chi_p=0\). Extend
                          \sum_{j=0}^{H-1}\sum_{s\in B}
                                     \alpha^p_{j,s,{\rm time}} .      \tag{12}
 \]
-This is linear, has norm at most one by Cauchy, disjointness of the fine blocks for a given \(p\) and the partition of squares, and has at most \(C V_{\rm sp}/b^3\) rows since any fine block meets only a bounded number of coarse supports.
+There are rows only for good patches. This map is linear, has norm at most one by Cauchy, disjointness of the fine blocks for a given \(p\) and the partition of squares, and has at most \(C V_{\rm sp}/b^3\) rows since any fine block meets only a bounded number of coarse supports.
 
 ### 5. Difference estimates on the slab
 
@@ -294,7 +298,7 @@ Let \(H_V\) denote the ambient Hessian of \(S_V(u)\) in the free coordinates at 
 Indeed on each incident pair \(i,i'\) the difference multiplier is
 \(-\frac12\sum_p(\chi_p(s_i)-\chi_p(s_{i'}))^2\), of order \((Lb)^{-2}\). Failed patches have total absolute contribution at most \(C\|\alpha_{\mathcal F}\|^2\).
 
-For each good patch rotate the whole field by its frame at all levels, extending the frame arbitrarily outside \(Q_p\). The face prices are invariant under this operation, the test field becomes \(\alpha^p\) and \(u\) is rotated by the adjoint at each link tail, retaining (1). On the faces meeting the test support, the rotated background is within \(C\eta\) of identity except for exceptional free and top edges by (11). Replace the rotated background at these exceptions by identity for the purpose of the quadratic estimate. All free variations in an affected face are in \(\mathcal F\). The difference costs at most \(C\|(\alpha^p)_{\mathcal F}\|^2\) by the bounded local Hessian. Outside the faces meeting the support set the rotated background to identity wherever necessary, since those faces contribute zero to the directional Hessian. The remaining background has the form \(q(w_i)\) with \(|w_i|\le C\eta\), including the caps. Thus (16) applies to the resulting expression with \(a=\alpha^p\). This replacement changes no integration law. In particular we have made no assumption that localized variations lie on the original divergence-free slice.
+For each good patch rotate the whole field by its frame at all levels, extending the frame arbitrarily outside \(Q_p\). The face prices are invariant under this operation, the test field becomes \(\alpha^p\) and \(u\) is rotated by the adjoint at each link tail, retaining (1). On the faces meeting the test support, the rotated background is within \(C\eta\) of identity except for exceptional free and top edges by (11). On a nonexceptional top edge the bound is \(2\eta\) by comparison with the bottom edge in the same frame. Replace the rotated background at these exceptions by identity for the purpose of the quadratic estimate. All free variations in an affected face are in \(\mathcal F\). The difference costs at most \(C\|(\alpha^p)_{\mathcal F}\|^2\) by the bounded local Hessian. Outside the faces meeting the support set the rotated background to identity wherever necessary, since those faces contribute zero to the directional Hessian. The remaining background has the form \(q(w_i)\) with \(|w_i|\le C\eta\), including the caps. Thus (16) applies to the resulting expression with \(a=\alpha^p\). This replacement changes no integration law. In particular we have made no assumption that localized variations lie on the original divergence-free slice.
 
 Using (13), (15), (16) and (19), and summing over the good patches, yields
 \[
