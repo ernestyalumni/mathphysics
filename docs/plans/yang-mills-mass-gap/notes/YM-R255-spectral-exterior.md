@@ -12,7 +12,7 @@ Use the projected \(SU(2)\) transfer of YM-R254, original periodic Wilson probab
 \]
 Here \(h\) is the unit Gram feature in a separable real Hilbert space, \(Y_j\) is the spatial slice and the mean of \(f_j\) is zero. Put \(F=m^{-1}\sum_{j=0}^{m-1} f_j\).
 
-Given the exterior \(z\), suppose the integrated variables are conditionally independent blocks with Poincaré coefficients at most \(C_*\). Write \(\rho\) for the exterior law, \(G(z)=\mathbb E_z F\) for the conditional average and \(W\) for the matrix of YM-R238 (5), or the stronger version below. At any time \(\xi>0\) let
+Given the exterior \(z\), suppose the integrated variables are conditionally independent blocks with Poincaré coefficients at most \(C_*\). Write \(\rho\) for the exterior law, \(G(z)=\mathbb E_z F\) for the conditional average and \(W\) for the matrix of YM-R238 (5), or any measurable uniformly elliptic positive matrix \(0<W\preceq W_{1/2}=(I+2\sum_b H_b)^{-1}\) from Section 2. Ellipticity here is at each fixed volume and coupling. At any time \(\xi>0\) let
 \[
  \mathcal R_{\rho,W}(G;\xi)=
    \sup_u\left[2\langle G,u\rangle_\rho-\|u\|_{2,\rho}^2
@@ -93,7 +93,7 @@ The same statement holds componentwise for Hilbert-valued functions. At \(\eta=1
 For clarity, the version with \(\eta=0\) and \(W_0=(I+\sum H_b)^{-1}\) is optimal for the pointwise derivative inequality on unrestricted smooth scalar tests. At one exterior value the independent data are the value function \(u(Y)\) and the exterior derivative \(a(Y)\). Any smooth pair is realized by a function affine to first order in a local exterior chart with a cutoff. The squared input norm is \(\mathbb E_z(|a|^2+|d_Yu|^2)\). In the dual direction \(v\), the norm squared of the derivative functional is exactly \(|v|^2+\sum_b H_b[v,v]\). The first term is attained by constant \(a\) parallel to \(v\). The block functionals have orthogonal representatives lifted from the individual blocks, since they use disjoint derivatives and the laws factor. Their pairing with any test is the required covariance by conditional integration. Approximation by smooth functions gives equality of the dual norms. Thus any matrix for the pointwise inequality with unit input coefficient must be at most \(W_0\) by inversion of form order. This local assertion does not constrain an integrated inequality on a smaller function class.
 
 For the conditional fluctuation \(u-g\), variance tensorization gives
-\(\|u-g\|_{2,\mu}^2\le C_*\int |d_Yu|^2d\mu\). Resolve the linear and norm terms in the variational expression for \(\mathcal R_{\mu,I}\) orthogonally into their conditional means and remainders. Use (3) for the mean and the fraction \(\eta\) of the integrated-link energy for the remainder. Taking the two suprema independently proves
+\(\|u-g\|_{2,\mu}^2\le C_*\int |d_Yu|^2d\mu\). Resolve the linear and norm terms in the variational expression for \(\mathcal R_{\mu,I}\) orthogonally into their conditional means and remainders. Use (3) for the mean and the fraction \(\eta\) of the integrated-link energy for the remainder. Taking the two suprema independently with \(0<W\preceq W_\eta\) proves
 \[
   \boxed{\quad
     \mathcal R_{\rho,I}(G;\xi)\le\mathcal R_{\mu,I}(F;\xi)
@@ -106,7 +106,7 @@ Use \(\eta=1/2\) in (4). Equations (2) and (4) give the bracket in (1) as an upp
 
 ### 3. Symmetries and further harmonics
 
-Compute the time average **before** the conditional expectation. The chosen packing need not be invariant under a time step. In the variational expression for \(G\), one may average the test over the site gauges when the matrix is equivariant, since the linear term is unchanged and the penalty decreases by convexity. A subgroup of time shifts preserving the packing and coefficient can be used in the same way. For the packing of YM-R240 a two-step shift preserves the geometry, so a zero time harmonic on the full field requires only even-step invariance on that exterior, if the block bounds have this symmetry. All spatial center sectors are allowed. On the quotient of YM-R245 the same resolvent value is obtained with root-invariant \(G,u\), coefficient \(\bar W=J W J^*\), and the quotient law by the exact energy identity and Haar factorization. The lower bound in (4) uses the original exterior metric, which in the quotient would give \(JJ^*\).
+Compute the time average **before** the conditional expectation. The chosen packing need not be invariant under a time step. In the variational expression for \(G\), one may average the test over the site gauges when the matrix is equivariant, since the linear term is unchanged and the penalty decreases by convexity. A subgroup of time shifts preserving the packing and coefficient can be used in the same way. For the packing of YM-R240 a two-step shift preserves the geometry. Under the same symmetry of the coefficients one may average exterior tests over even shifts. The lifted \(G\) may still contain harmonic \(m/2\) as well as zero. All spatial center sectors are allowed. On the quotient of YM-R245 the same resolvent value is obtained with root-invariant \(G,u\), coefficient \(\bar W=J W J^*\), and the quotient law by the exact energy identity and Haar factorization. The lower bound in (4) uses the original exterior metric, which in the quotient would give \(JJ^*\).
 
 Alternatively take \(\Lambda=1/\xi\), and \(\Pi_j\) the full time harmonic projections on complexified fields. Put
 \[
@@ -120,7 +120,7 @@ The sum is a single real feature since the list is symmetric. Its squared norm i
                    +\frac{2\|F_{\mathcal I}-G_{\mathcal I}\|_{2,\mu}^2}
                                 {1+\eta\xi/C_*}.                   \tag{5}
 \]
-No factor counting the harmonics multiplies the second term. This uses the orthogonal projection on the full field before conditioning, without assuming orthogonality of the different exterior conditional averages. One can use the exponential error of YM-R254 (8) with its stated choice of \(s\) and \(m/\max(1,\sqrt{t\xi})\). The direct estimate (2) avoids the factor two for a single average and gives a separate explicit error.
+No factor counting the harmonics multiplies the second term. This uses the orthogonal projection on the full field before conditioning, without assuming orthogonality of the different exterior conditional averages. One can use the exponential error of YM-R254 (8) with \(x=m/\max(1,\sqrt{t\xi})\ge32\), \(s=\lfloor x/16\rfloor\). For \(W\preceq W_\eta\) the cost is the right side of (5) plus \(e^{-x/64}+2e^{-13x/64}+(2s+1)2^{-s}\). The direct estimate (2) avoids the factor two for a single average and gives a separate explicit error.
 
 ### 4. A dual test using the true marginal
 
@@ -178,7 +178,7 @@ This includes \(\gamma=0,\ \delta=1/8,\ p=35/4\), and allows \(\gamma=1/2,\ \del
 
 ### 6. Scale and remaining input
 
-At \(\xi=c M^2/t,\ c>0\), fixed \(L\) and \(m=LM\) even, use a seven-link packing with the original \(C_{\max}\) of YM-R238 or any smaller valid coefficients. For \(t\sim a\log M,\ 0<a<2/3\), the conditional loss in (1) before multiplication by \(Q_E\) is at most \(2C_*/\xi=M^{3a-2+o(1)}\) as an upper order, since \(\|F-G\|^2\le1\). The last term of (1) is eventually \(24e\pi^2(\sqrt{6c}/L)^3\). If \(Q_E\le B(L)=o(L^3)\) on arbitrarily fine common meshes at arbitrarily large fixed multipliers, and \(B(L)\limsup_M\mathcal R_{\rho,W}(G;\xi)\to0\) along them, (1) holds at some sufficiently large fixed multiplier. The inner limit superior is taken on those same meshes. Equations (6), (7) or (10) give sufficient tests for this first term. In (5) the corresponding projection estimate and the exponential error of YM-R254 would allow \(\log B(L)=o(L)\) with the enlarged harmonic list. Replacing the reference or allowing it to grow with the mesh requires paying its product with **each** error.
+At \(\xi=c M^2/t,\ c>0\), fixed \(L\) and \(m=LM\) even, use a seven-link packing with \(C_*\le C_{\max}=(1+(1+t^2/2)e^{3t})/3\) by YM-R238 (1). For \(t\sim a\log M,\ 0<a<2/3\), the conditional loss in (1) before multiplication by \(Q_E\) is at most \(2C_*/\xi\le M^{3a-2+o(1)}\), since \(\|F-G\|^2\le1\). The last term of (1) is eventually \(24e\pi^2(\sqrt{6c}/L)^3\). If \(\mathbb P_m(E)\ge127/128\) and \(Q_E\le B(L)=o(L^3)\) on arbitrarily fine common meshes at arbitrarily large fixed multipliers, and \(B(L)\limsup_M\mathcal R_{\rho,W}(G;\xi)\to0\) along them, (1) holds at some sufficiently large fixed multiplier. The inner limit superior is taken on those same meshes. Equations (6), (7) or (10) give sufficient tests for this first term. In (5) the corresponding projection estimate and the exponential error of YM-R254 would allow \(\log B(L)=o(L)\) with the enlarged harmonic list. Replacing the reference or allowing it to grow with the mesh requires paying its product with **each** error.
 
 ## Not done / not checked
 
