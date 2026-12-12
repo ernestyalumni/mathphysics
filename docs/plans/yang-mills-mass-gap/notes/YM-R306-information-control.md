@@ -2,7 +2,7 @@
 
 ## Result
 
-This is a counterexample to an abstract route from **ordinary** stationary heat mutual information to weak dependence of opposite equilibrium slices. It uses actual periodic Markov transmissions and a local continuous-path reversible heat on a weighted metric graph. The transfer and heat geometry are different from Wilson's.
+This is a counterexample to an abstract route from **ordinary** stationary heat mutual information to weak dependence of opposite equilibrium slices. It uses actual periodic Markov transmissions and a local continuous-path reversible heat on a weighted metric graph. The heat is local on the metric graph. Its branches label entire ring configurations. This geometry differs from Wilson's product of link metrics.
 
 For every even \(m=2r\ge4\) there is a finite strictly positive symmetric positive definite stochastic transfer \(T\), with the ordinary periodic law
 \[
@@ -21,7 +21,7 @@ Write \(X_i=x_i\), \(C_i=(X_i,X_{-i})\) for \(0\le i\le r\), with a single copy 
        I_{\rm all}(s)\le C_\eta d^{-2-\eta},\qquad
        I_{\rm obs}(s)\le C d^{-2}.                                    \tag{2}
 \]
-Both tend to zero uniformly for \(s\ge c_*m^2/(t\log^2m)\) at any fixed \(c_*>0\). This includes the entire proposed interval up to \(m^2/t\). For every \(p>2\) the full bound can also be written as \(d^{-p}\) times a bounded function of \(md^2\) tending to zero at infinity. The observed bound has this property at \(p=2\).
+The observation excludes the auxiliary radius. Both informations tend to zero as \(m\to\infty\), uniformly for \(s\ge c_*m^2/(t\log^2m)\) at any fixed \(c_*>0\). This includes the entire proposed interval up to \(m^2/t\). For every \(p>2\) the full bound can also be written as \(d^{-p}\) times a bounded function of \(md^2\) tending to zero at infinity. The observed bound has this property at \(p=2\).
 3. Let \(A\) be any finite label drawn from \(X_0\), with positive priors \(\pi_a\), and \(h_{a,i}(C_i)=\Pr(A=a\mid C_i)/\pi_a\). For **every** \(0\le u<v\le r\) there is a simultaneous family of positive full-field likelihoods \(H_a\) satisfying
 \[
  \begin{split}
@@ -33,7 +33,7 @@ Both tend to zero uniformly for \(s\ge c_*m^2/(t\log^2m)\) at any fixed \(c_*>0\
 \]
 The energy uses the generator of the same full heat as (2). The constant one can be replaced by **any fixed positive constant** by slowing the heat by that factor, preserving (2) with changed constants. The predictions include the actual terminal label joint law, with no error in total variation. The same construction works for individual slices at every separation \(1\le j\le r\) with the source drawn from the first of them and the second as terminal.
 
-Consequently even simultaneous square-root energy lifts for all physical senders, at each Markov restart and with the exact entropy-loss budget, do not generally convert a multiscale ordinary heat information profile into small terminal total variation. This conclusion concerns the listed inputs. It leaves open the use of further Wilson structure, in particular its product link metric, separate coordinates at different levels and the differentiated Gaussian-cut identities.
+Consequently even simultaneous square-root energy lifts for all finite labels from a single initial \(X_0\), at each Markov restart of that label and with the exact entropy-loss budget, do not generally convert a multiscale ordinary heat information profile into small terminal total variation. This conclusion concerns the listed inputs. It leaves open the use of further Wilson structure, in particular its product link metric, separate coordinates at different levels and the differentiated Gaussian-cut identities.
 
 ## Labels
 
@@ -43,7 +43,7 @@ Consequently even simultaneous square-root energy lifts for all physical senders
 
 ### 1. The transfer and its sparse increments
 
-All additions in this section are binary. Put \(G=\mathbb F_2^{m/2}\), \(c=2^{-32}\), \(p=c/m\), \(b=1-2p\). Choose a linear map \(L:\mathbb F_2^m\to G\) such that \(L^*\alpha\) has Hamming weight at least \(m/16\) for every nonzero \(\alpha\in G\). This implies surjectivity. For existence choose a uniform binary matrix. For each nonzero \(\alpha\), \(L^*\alpha\) is a uniform \(m\)-bit word. At most \(2^{m h_2(1/16)}\) words have weight at most \(m/16\), where \(h_2\) is binary entropy in bits. This follows by bounding each word's probability below by \(2^{-m h_2(1/16)}\) under independent bits of parameter \(1/16\). Since \(h_2(1/16)<1/2\), a union bound over the fewer than \(2^{m/2}\) nonzero choices proves existence. Other information quantities use natural logs.
+All additions in this section are binary. Put \(G=\mathbb F_2^{m/2}\), \(c=2^{-32}\), \(p=c/m\), \(b=1-2p\). Choose a linear map \(L:\mathbb F_2^m\to G\) such that \(L^*\alpha\) has Hamming weight at least \(m/16\) for every nonzero \(\alpha\in G\). This implies surjectivity. For existence choose a uniform binary matrix. For each nonzero \(\alpha\), \(L^*\alpha\) is a uniform \(m\)-bit word. At most \(2^{m h_2(1/16)}\) words have weight at most \(m/16\), where \(h_2\) is binary entropy in bits. This follows by bounding each word's probability below by \(2^{-m h_2(1/16)}\) under independent bits of parameter \(1/16\). Since \(h_2(1/16)<1/2\), a union bound over the fewer than \(2^{m/2}\) nonzero choices bounds the failure probability by \(2^{m(h_2(1/16)-1/2)}<1\) for **every** positive even \(m\). When \(m/16\) is not integral the word count uses the floor, so no asymptotic slack is required. Other information quantities use natural logs.
 
 Let \(\xi\) be a vector of \(m\) independent Bernoulli \(p\) bits. Use the transition
 \(T(x,y)=\Pr(L\xi=y+x)\).
@@ -53,7 +53,12 @@ All entries are strictly positive by surjectivity. Its character eigenvalues are
 \]
 Keep \(X_0\) independent of the conditioned vectors and use increments \(X_{i+1}+X_i=L\xi_i\). Telescoping the increments gives exactly the ring law in the Result. Every \(X_i\) is uniform and independent of the full increment list.
 
-Before conditioning, each bit of the parity of any segment of at most \(m\) increments is one with probability at most \(c\), independently across bits. The full parity being zero gives \(\Pr(\mathcal C)\ge(1-c)^m\). Thus the first \(r\) increments have parity of weight above \(m/16\) with conditional probability at most
+Before conditioning, each bit of the parity of any segment of at most \(m\) increments is one with probability at most \(c\), independently across bits. These are the raw bits before applying \(L\). As events,
+\[
+   \{\textstyle\sum_i\xi_i=0\}\subset
+   \{L\textstyle\sum_i\xi_i=0\}=\mathcal C.
+\]
+The left event has probability at least \((1-c)^m\), by independence of the \(m\) raw parity bits. We only use this lower bound for the denominator, conditioning throughout on the right event. Thus the first \(r\) increments have parity of weight above \(m/16\) with conditional probability at most
 \[
                  \frac{2^m c^{m/16}}{(1-c)^m}
                           =[1/(2(1-c))]^m .
@@ -200,7 +205,7 @@ The derivative is zero outside this interval of mass \(\varepsilon^2/Z\le2\varep
        \le\frac{8\pi^2\lambda}{\gamma}\frac{t}{j^2}
                        [\operatorname{Ent}h_u-\operatorname{Ent}h_v].
 \]
-This proves (3) with the same heat and the same gate for every physical sender. The lifted family is invariant under the permutation of branches induced by time reversal about the sender, since the physical likelihoods on the ordered pairs are symmetric in the two arms.
+This proves (3) with the same heat and the same gate for every such source-slice sender. For the two-arm construction the lifted family is invariant under the permutation of branches induced by time reversal about the sender, since the physical likelihoods on the ordered pairs are symmetric in the two arms.
 
 #### 4.2. A stationary heat calculation
 
