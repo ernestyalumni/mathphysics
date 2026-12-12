@@ -1,0 +1,57 @@
+YM-N19r independent reduction (Claude); registration ba1451f7, N18v1 format; thresholds exp(-1/45) = 0.9780228725, exp(-1/80) = 0.9875778005
+
+== size n = 6, beta = 2.3898
+score flag=1: m = 8.95826646539111038e-1  u = -1.16329700937986531e-5
+score flag=0: m = 5.29201595374413802e-1  u = -1.71468171340113930e-5
+lambda grid (mean W over the four stage-2 pairs): 1/8:0.99753597 2/8:0.99889356 3/8:1.00408718 4/8:1.01316845 5/8:1.02622683 6/8:1.04339087 7/8:1.06482990 8/8:1.09075628
+lambda = 0.125 (smallest mean W; ties to the smaller value by strict comparison in increasing order)
+pilot pair 0 W: tau = 0.613667
+pilot pair 0 left block mean: tau = 1.678097
+pilot pair 0 left |P|: tau = 4.388864
+pilot pair 0 right block mean: tau = 1.057707
+pilot pair 0 right |P|: tau = 7.189679
+pilot pair 1 W: tau = 0.500000
+pilot pair 1 left block mean: tau = 1.307556
+pilot pair 1 left |P|: tau = 4.694486
+pilot pair 1 right block mean: tau = 0.806555
+pilot pair 1 right |P|: tau = 3.464083
+pilot: largest tau = 7.189679; B = 64; production draws 2048 and warm-up 4096
+Haar null: mean W = 1.002220 (SE 0.000630), mean S = -0.000224 (SE 0.000637), crossed prevalence 0.5132: passes
+production: 24 pairs, 2048 draws per chain, B = 64
+mean W = 0.99812561  SE = 0.00018625 (pairs 0.00018625, B 0.00015708, 2B 0.00015651)  interval [0.99741788, 0.99883334]  half-width 0.000708 (gate 0.008): passes
+crossed prevalence 0.5515 (gate [0.30, 0.70]): passes
+product null: mean W = 1.002117 (SE 0.000168), mean S = -0.000189 (SE 0.000167): passes
+hot-cold W: hot 0.998216 cold 0.998036 difference +0.000180 limit 0.008000: passes
+hot-cold block feature: hot 0.895832 cold 0.895832 difference +0.000000 limit 0.002000: passes
+hot-cold |P|: hot 0.050629 cold 0.050525 difference +0.000104 limit 0.015000: passes
+gates: Haar true, null true, prevalence true, hot-cold true, half-width true
+classification n=6: primary (exp(-1/45)) WITNESS_ABOVE; secondary (exp(-1/80)) WITNESS_ABOVE
+one-sided lower estimate for kappa: max(0, -log U) = 1.167341e-3
+
+== size n = 8, beta = 2.4734
+score flag=1: m = 9.06625671587335091e-1  u = 1.02653562674174325e-6
+score flag=0: m = 5.29108455088362462e-1  u = -1.00917617490837789e-5
+lambda grid (mean W over the four stage-2 pairs): 1/8:1.00038628 2/8:1.00465683 3/8:1.01284988 4/8:1.02504201 5/8:1.04134914 6/8:1.06192807 7/8:1.08697849 8/8:1.11674570
+lambda = 0.125 (smallest mean W; ties to the smaller value by strict comparison in increasing order)
+pilot pair 0 W: tau = 0.500000
+pilot pair 0 left block mean: tau = 0.836925
+pilot pair 0 left |P|: tau = 11.303799
+pilot pair 0 right block mean: tau = 0.753500
+pilot pair 0 right |P|: tau = 7.188493
+pilot pair 1 W: tau = 0.500000
+pilot pair 1 left block mean: tau = 0.953538
+pilot pair 1 left |P|: tau = 4.433862
+pilot pair 1 right block mean: tau = 0.723272
+pilot pair 1 right |P|: tau = 7.652515
+pilot: largest tau = 11.303799; B = 128; production draws 2048 and warm-up 4096
+Haar null: mean W = 1.000981 (SE 0.000470), mean S = +0.001001 (SE 0.000469), crossed prevalence 0.5092: passes
+production: 24 pairs, 2048 draws per chain, B = 128
+mean W = 1.00106205  SE = 0.00016244 (pairs 0.00016244, B 0.00014107, 2B 0.00014403)  interval [1.00044479, 1.00167931]  half-width 0.000617 (gate 0.008): passes
+crossed prevalence 0.4879 (gate [0.30, 0.70]): passes
+product null: mean W = 1.001926 (SE 0.000149), mean S = +0.000020 (SE 0.000148): passes
+hot-cold W: hot 1.001176 cold 1.000949 difference +0.000227 limit 0.008000: passes
+hot-cold block feature: hot 0.906754 cold 0.906753 difference +0.000001 limit 0.002000: passes
+hot-cold |P|: hot 0.029813 cold 0.030277 difference -0.000464 limit 0.015000: passes
+gates: Haar true, null true, prevalence true, hot-cold true, half-width true
+classification n=8: primary (exp(-1/45)) WITNESS_ABOVE; secondary (exp(-1/80)) WITNESS_ABOVE
+one-sided lower estimate for kappa: max(0, -log U) = 0.000000e0

@@ -1,0 +1,29 @@
+YM-N19r independent reduction (Claude); registration ba1451f7, N18v1 format; thresholds exp(-1/45) = 0.9780228725, exp(-1/80) = 0.9875778005
+
+== size n = 4, beta = 2.3
+score flag=1: m = 8.80360024927540508e-1  u = -3.09784925903366858e-6
+score flag=0: m = 5.29492165650935931e-1  u = 2.67420718828183274e-5
+lambda grid (mean W over the four stage-2 pairs): 1/8:0.98897462 2/8:0.98191200 3/8:0.97874588 4/8:0.97944860 5/8:0.98403069 6/8:0.99254109 7/8:1.00506780 8/8:1.02173907
+lambda = 0.375 (smallest mean W; ties to the smaller value by strict comparison in increasing order)
+pilot pair 0 W: tau = 0.542063
+pilot pair 0 left block mean: tau = 1.103147
+pilot pair 0 left |P|: tau = 3.541375
+pilot pair 0 right block mean: tau = 1.295551
+pilot pair 0 right |P|: tau = 2.896524
+pilot pair 1 W: tau = 0.561838
+pilot pair 1 left block mean: tau = 1.251961
+pilot pair 1 left |P|: tau = 2.800862
+pilot pair 1 right block mean: tau = 1.001215
+pilot pair 1 right |P|: tau = 2.602593
+pilot: largest tau = 3.541375; B = 32; production draws 4096 and warm-up 4096
+Haar null: mean W = 1.014810 (SE 0.002277), mean S = +0.003018 (SE 0.002284), crossed prevalence 0.4865: passes
+production: 32 pairs, 4096 draws per chain, B = 32
+mean W = 0.97842966  SE = 0.00036890 (pairs 0.00035522, B 0.00036617, 2B 0.00036890)  interval [0.97702784, 0.97983148]  half-width 0.001402 (gate 0.006): passes
+crossed prevalence 0.4998 (gate [0.30, 0.70]): passes
+product null: mean W = 1.017626 (SE 0.000464), mean S = +0.000052 (SE 0.000466): passes
+hot-cold W: hot 0.978067 cold 0.978792 difference -0.000725 limit 0.008000: passes
+hot-cold block feature: hot 0.880595 cold 0.880594 difference +0.000001 limit 0.002000: passes
+hot-cold |P|: hot 0.145423 cold 0.145492 difference -0.000069 limit 0.015000: passes
+gates: Haar true, null true, prevalence true, hot-cold true, half-width true
+classification n=4: primary (exp(-1/45)) INCONCLUSIVE_INTERVAL; secondary (exp(-1/80)) EXCLUDES
+one-sided lower estimate for kappa: max(0, -log U) = 2.037468e-2
