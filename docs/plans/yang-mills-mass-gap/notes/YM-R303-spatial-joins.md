@@ -2,7 +2,7 @@
 
 ## Result
 
-Consider a periodic three-dimensional spatial lattice with integral sides \(n_i\ge3\), \(V=\prod_i n_i\). Put an ordinary spatial \(SU(2)\) link field at each vertex of a finite graph of layers. An ordinary edge of the graph represents a Wilson time step with its own temporal links. Other edges are individually site-projected spatial heat kernels. Repeated edges are allowed. A layer can occur in several different heat factors. The same layer field is used in all of them.
+Consider a periodic three-dimensional spatial lattice with integral sides \(n_i\ge3\), \(V=\prod_i n_i\). Put an ordinary spatial \(SU(2)\) link field at each vertex of a finite graph of layers. An ordinary edge of the graph represents a Wilson time step with its own temporal links. Other edges are individually site-projected spatial heat kernels. Repeated edges are allowed. A layer can occur in several different heat factors. The same layer field is used in all of them. Count incidences with multiplicity, including both ends of a loop. Step couplings, selected steps, heat times and additional magnetic couplings are spatially uniform for each given layer or graph edge. Only the cube pattern below varies in space.
 
 Soften ordinary plaquette coefficients by a pattern on spatial cubes, with a separate entry for every chosen time step. The precise distribution over faces and edges is in Section 1. For a deterministic pattern \(\gamma=(\gamma_c)_c\) with entries in \([0,1]\), let \(Z(\gamma)\) be the full positive integral. Write \([v]\) for repeating the vector \(v\) of step entries on every spatial cube. Then
 \[
@@ -15,7 +15,7 @@ In particular let \(S\) be the sum of the unscaled prices on any deterministic s
               \log\mathbb E\exp\!\left(ut\sum_{c\in D} M_c\right)
                   \le\frac{|D|}V\log\mathbb E e^{utS}.              \tag{2}
 \]
-The expectation uses the same unmodified positive joins on both sides. This gives YM-R290 (15) and YM-R292 (16), including a single layer in the latter, as well as the separate-boundary version with individual \(B(x,\mathbf1)\) factors. Their pressure estimates only use \(u\le1/2\).
+The expectation uses the same unmodified positive joins on both sides. This gives YM-R290 (15) and YM-R292 (16), including a single layer in the latter, as well as the separate-boundary version with individual \(B(x,\mathbf1)\) factors. In YM-R292 (15) the single layer means an entire ordinary step \(L_j\) with its two magnetic halves. Additional constant magnetic terms are never softened. These pressure estimates only use \(u\le1/2\).
 
 ## Labels
 
@@ -62,7 +62,7 @@ Each comparison is invariant under simultaneous action on both planes, since the
 
 The remaining factors within a slab can be assigned as one common multiplication \(b_j\) on each of its two boundary planes.
 * For cube terms keep the entire allocation of a cube in its own slab. Its two transverse magnetic faces at any fixed layer have the same coefficient and pattern. The two groups of four transverse spatial edges carry identical electric assignments across the planes. Adding these terms over cubes of the slab gives identical within-plane functions after translation.
-* Split every other internal term uniformly between its two incident slabs. In particular the transverse heat interactions are divided this way by their positive square roots before integrating the spins. Fixed magnetic factors have the same rule for internal faces.
+* Split every other internal term uniformly between its two incident slabs. In particular the transverse heat interactions are divided this way by their positive square roots before integrating the spins. Fixed magnetic factors have the same rule for internal faces. The heat kernel is strictly positive on the compact connected group at each positive time. In exponent notation, if \(W_j\) denotes the sum of within-plane prices assigned by cubes of slab \(j\) at one end, and \(D\) denotes the remaining whole within-plane price (including negative log heat factors), then \(b_j=\exp(-W_j-D/2)\). The preceding slab supplies \(W_{j-1}+D/2\) on the shared plane.
 
 Consequently the slab operator is
 \[
@@ -82,7 +82,7 @@ For each factor repeat this argument along direction two. Its prior repetition i
 
 ### 4. An endpoint convention
 
-For the positive intensities used in YM-R292 all nonconstant heat kernels have times bounded away from zero. In YM-R290 an endpoint can merge a matched pair of fields. The preceding inequalities extend by a limit if the zero-time heat edges form a matching of dynamical layer fields and all other heat factors have positive limiting times or are constant. Conditional on the site spins, each matching factor on every spatial link is then a separate approximate identity composed with a fixed rotation. Its integral in the replaced link variable is one. Integrating one endpoint field for each pair gives convergence for every remaining continuous integrand by uniform continuity on compact sets. The limit is positive since all remaining Wilson weights and positive-time heat kernels are positive. Pass to this limit in the finitely many traces of (1). No product of two delta constraints on the same endpoint was used.
+For the positive intensities used in YM-R292 all nonconstant heat kernels have times bounded away from zero. In YM-R290 an endpoint can merge a matched pair of fields. The preceding inequalities extend by a limit if the zero-time heat edges form a matching of distinct dynamical layer fields (no loops, no shared endpoints, no fixed fields) and all other heat factors have positive limiting times or are constant. Conditional on the site spins, each matching factor on every spatial link is then a separate approximate identity composed with a fixed rotation. Its integral in the replaced link variable is one. Integrating one endpoint field for each pair gives convergence for every remaining continuous integrand by uniform continuity on compact sets. The limit is positive since all remaining Wilson weights and positive-time heat kernels are positive. Pass to this limit in the finitely many traces of (1). No product of two delta constraints on the same endpoint was used. A heat loop shrinking to zero on an otherwise free layer would instead give the trace of heat on the invariant subspace. This grows without bound, as continuous class functions of even one plaquette already span an infinite dimensional space.
 
 ## Not done / not checked
 
