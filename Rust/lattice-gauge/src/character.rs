@@ -142,6 +142,30 @@ pub fn torus_log_z_2d(beta: f64, plaquettes: u64) -> f64 {
     plaquettes as f64 * log_b1 + sum.ln()
 }
 
+/// Excess of the normalized untwisted 2D torus sum over its trivial term:
+/// Z_shifted / b_1^V = 1 + eps with eps = sum_{n >= 2} (I_n(beta)/I_1(beta))^V, n = 2j+1.
+/// Returned separately so that log(1 + eps) can be taken with `ln_1p` when eps is tiny.
+pub fn torus_flux_sum_2d(beta: f64, plaquettes: u64) -> f64 {
+    if beta == 0.0 {
+        return 0.0;
+    }
+    let i1 = bessel_i_scaled(1, beta);
+    let mut eps = 0.0;
+    let mut n = 2u32;
+    loop {
+        let w = (bessel_i_scaled(n, beta) / i1).powf(plaquettes as f64);
+        if w == 0.0 || (n > 2 && w < 1e-18 * eps) {
+            break;
+        }
+        eps += w;
+        n += 1;
+        if n > 2000 {
+            break;
+        }
+    }
+    eps
+}
+
 /// 2D square defect Delta_beta(n) = 4 log Z(n, n) - log Z(2n, 2n): the two-dimensional form of the
 /// hypercubic defect of yang-mills-lattice.tex (ym:defect). Exact; the b_1 factors cancel.
 pub fn square_defect_2d(beta: f64, n: u64) -> f64 {

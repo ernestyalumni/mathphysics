@@ -1,0 +1,80 @@
+# YM-R700: short-side cost of the decoupled-plane Wilson theory (cross couplings zero)
+
+## A. Independent check: Haar Monte Carlo against the 2D torus character sums
+  [pass] SU(2) 2x1 torus, beta=1: Monte Carlo 1.352593 +- 0.000552, character sum 1.353325, deviation -1.33 SE
+  [pass] SU(2) 2x1 torus, beta=2.3467: Monte Carlo 4.408670 +- 0.004593, character sum 4.413932, deviation -1.15 SE
+  [pass] SU(2) 2x2 torus, beta=1: Monte Carlo 1.638813 +- 0.000994, character sum 1.637748, deviation +1.07 SE
+  [pass] SU(2) 2x2 torus, beta=2.3467: Monte Carlo 12.817476 +- 0.033517, character sum 12.804281, deviation +0.39 SE
+  [pass] U(1) 2x1 torus, beta=1: Monte Carlo 2.279630 +- 0.001235, character sum 2.279585, deviation +0.04 SE
+  [pass] U(1) 2x1 torus, beta=2.3467: Monte Carlo 20.734950 +- 0.016920, character sum 20.736862, deviation -0.11 SE
+  [pass] U(1) 2x2 torus, beta=1: Monte Carlo 2.773408 +- 0.002855, character sum 2.774080, deviation -0.24 SE
+  [pass] U(1) 2x2 torus, beta=2.3467: Monte Carlo 122.405298 +- 0.339801, character sum 122.209077, deviation +0.58 SE
+
+## B. Shen's cross-coupling constant in four dimensions (Theorem theo:high-dim, eq. for D_n)
+  D_4 = 2 (16 C(4,2))^2 (3^4 C(4,2))^2 = 4.353565e9; q_* = 1/(2 D_4) = 1.148484e-10; b_*(4) = -log(1-q_*)/4 = 2.871210e-11
+  For SU(2) in the program's convention the hypothesis N^2 beta_r <= b_*(4) reads beta_r <= 2.871e-11 on 13, 14, 23, 24.
+  [pass] b_*(4) = 2.871e-11 lies in (0, 1e-10)
+
+## C. SU(2): smallest t with kappa_a <= 1/45 in the decoupled theory (beta = paired coupling containing a)
+  beta        w=leading  sigma=-ln w   t_min  kappa(t_min-1)  kappa(t_min)   t_min^2/beta  2 t_min^2 sigma  t_leading
+  0.5        0.123718   2.089751e0       2    1.214164e-1   1.756350e-6        8.0000         16.7180          2
+  1          0.240194   1.426309e0       2    4.472278e-1   3.545183e-4        4.0000         11.4105          2
+  2          0.433127   8.367233e-1       3    3.958889e-2   2.072119e-5        4.5000         15.0610          3
+  2.3467     0.485996   7.215552e-1       3    9.930313e-2   1.647089e-4        3.8352         12.9880          3
+  4          0.658047   4.184785e-1       4    3.852396e-2   1.956303e-4        4.0000         13.3913          4
+  8          0.819249   1.993667e-1       5    2.166716e-1   9.371661e-3        3.1250          9.9683          5
+  16         0.907815   9.671484e-2       8    2.999069e-2   2.152386e-3        4.0000         12.3795          8
+  32         0.953503   4.761255e-2      11    5.854433e-2   9.590190e-3        3.7812         11.5222         11
+  64         0.976656   2.362129e-2      16    4.354063e-2   1.145322e-2        4.0000         12.0941         16
+  128        0.988304   1.176461e-2      23    4.386534e-2   1.663020e-2        4.1328         12.4470         23
+  256        0.994146   5.870830e-3      34    2.437459e-2   1.178182e-2        4.5156         13.5734         34
+  512        0.997072   2.932550e-3      49    2.493837e-2   1.471301e-2        4.6895         14.0821         49
+  [pass] SU(2): kappa_a >= 0 on the grid (minimum 0.000e0)
+
+## D. U(1): smallest t with kappa_a <= 1/45 in the decoupled theory (beta = paired coupling containing a)
+  beta        w=leading  sigma=-ln w   t_min  kappa(t_min-1)  kappa(t_min)   t_min^2/beta  2 t_min^2 sigma  t_leading
+  0.5        0.242500   1.416755e0       2    8.749429e-1   7.653509e-4        8.0000         11.3340          2
+  1          0.446390   8.065623e-1       3    1.006638e-1   7.132172e-5        9.0000         14.5181          3
+  2          0.697775   3.598591e-1       4    2.209198e-1   2.553405e-3        8.0000         11.5155          4
+  2.3467     0.747241   2.913676e-1       5    2.285193e-2   1.884050e-4       10.6533         14.5684          5
+  4          0.863523   1.467352e-1       6    2.602085e-1   1.486323e-2        9.0000         10.5649          6
+  8          0.935235   6.695692e-2      10    2.522268e-2   2.445204e-3       12.5000         13.3914         10
+  16         0.968228   3.228793e-2      14    4.924921e-2   9.989988e-3       12.2500         12.6569         14
+  32         0.984249   1.587645e-2      20    6.072823e-2   1.950446e-2       12.5000         12.7012         20
+  64         0.992156   7.874429e-3      30    2.381092e-2   1.006200e-2       14.0625         14.1740         30
+  128        0.996086   3.921619e-3      43    2.766613e-2   1.488860e-2       14.4453         14.5021         43
+  256        0.998045   1.956953e-3      62    2.817524e-2   1.798529e-2       15.0156         15.0451         62
+  512        0.999023   9.775179e-4      90    2.384985e-2   1.718735e-2       15.8203         15.8358         90
+  [pass] U(1): kappa_a >= 0 on the grid (minimum 0.000e0)
+
+## E. Largest paired coupling with kappa_a <= 1/45 at fixed t (bisection after a monotonicity scan)
+  leading form: 8 m t^2 exp(-2 c t^2/beta) = 1/45, i.e. beta = 2 c t^2 / ln(360 m t^2); SU(2): c = 3/2, m = 1; U(1): c = 1/2, m = 2
+  group   t     beta_c(t)     beta_c/t^2    beta_c / leading form   kappa increasing on grid
+  SU(2)  3          3.74339       0.41593       1.12071 (ratio to the leading form)   true
+  [pass] SU(2) t=3: kappa_a increases with the paired coupling on the grid 0.05..600
+  SU(2)  6         11.89121       0.33031       1.04264 (ratio to the leading form)   true
+  [pass] SU(2) t=6: kappa_a increases with the paired coupling on the grid 0.05..600
+  SU(2)  12        40.29069       0.27980       1.01248 (ratio to the leading form)   true
+  [pass] SU(2) t=12: kappa_a increases with the paired coupling on the grid 0.05..600
+  SU(2)  24       141.65012       0.24592       1.00354 (ratio to the leading form)   true
+  [pass] SU(2) t=24: kappa_a increases with the paired coupling on the grid 0.05..600
+  SU(2)  48       507.67204       0.22034       1.00099 (ratio to the leading form)   true
+  [pass] SU(2) t=48: kappa_a increases with the paired coupling on the grid 0.05..600
+  U(1)   3          1.57493       0.17499       1.53581 (ratio to the leading form)   true
+  [pass] U(1) t=3: kappa_a increases with the paired coupling on the grid 0.05..600
+  U(1)   6          4.13053       0.11474       1.16605 (ratio to the leading form)   true
+  [pass] U(1) t=6: kappa_a increases with the paired coupling on the grid 0.05..600
+  U(1)   12        12.98668       0.09019       1.04156 (ratio to the leading form)   true
+  [pass] U(1) t=12: kappa_a increases with the paired coupling on the grid 0.05..600
+  U(1)   24        45.03390       0.07818       1.01134 (ratio to the leading form)   true
+  [pass] U(1) t=24: kappa_a increases with the paired coupling on the grid 0.05..600
+  U(1)   48       161.37659       0.07004       1.00312 (ratio to the leading form)   true
+  [pass] U(1) t=48: kappa_a increases with the paired coupling on the grid 0.05..600
+
+## F. kappa_a at fixed t as the paired coupling grows (no bound uniform in the paired coupling)
+  SU(2) t=6: beta=1: 7.2416e-43; beta=10: 3.3973e-3; beta=50: 2.9745e1; beta=100: 8.0470e1; beta=300: 1.6900e2; beta=600: 2.2350e2
+  [pass] SU(2) t=6: kappa(600) = 223.496 > kappa(100) = 80.470 > 1/45
+  U(1) t=6: beta=1: 3.4663e-23; beta=10: 1.2470e1; beta=50: 1.5493e2; beta=100: 2.0553e2; beta=300: 2.8487e2; beta=600: 3.3483e2
+  [pass] U(1) t=6: kappa(600) = 334.833 > kappa(100) = 205.526 > 1/45
+
+ALL CHECKS PASSED

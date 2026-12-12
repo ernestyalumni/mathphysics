@@ -188,6 +188,30 @@ impl U1Lattice {
     }
 }
 
+/// Excess of the normalized 2D U(1) torus sum over its trivial term: Z / I_0(beta)^V = 1 + eps with
+/// eps = 2 sum_{n >= 1} (I_n(beta)/I_0(beta))^V (charges n and -n). Separate so that log(1 + eps) can use `ln_1p`.
+pub fn torus_flux_sum_u1_2d(beta: f64, plaquettes: u64) -> f64 {
+    use crate::character::bessel_i_scaled;
+    if beta == 0.0 {
+        return 0.0;
+    }
+    let i0 = bessel_i_scaled(0, beta);
+    let mut eps = 0.0;
+    let mut n = 1u32;
+    loop {
+        let w = 2.0 * (bessel_i_scaled(n, beta) / i0).powf(plaquettes as f64);
+        if w == 0.0 || (n > 1 && w < 1e-18 * eps) {
+            break;
+        }
+        eps += w;
+        n += 1;
+        if n > 2000 {
+            break;
+        }
+    }
+    eps
+}
+
 /// Exact 2D U(1) torus: e^{beta cos x} = sum_n I_n(beta) e^{i n x}, so Z = sum_{n in Z} I_n(beta)^V and
 /// <cos theta_p> = sum_n I_n^{V-1} I_n' / Z with I_n' = (I_{n-1} + I_{n+1})/2 (I_{-n} = I_n).
 pub fn torus_plaquette_u1_2d(beta: f64, plaquettes: u64) -> f64 {
