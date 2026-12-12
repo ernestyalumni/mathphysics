@@ -2,7 +2,7 @@
 
 ## Result
 
-The hypothesis is a logarithmic Sobolev inequality on gauge-invariant tests of stationary field blocks, with a common coefficient at the spatial size and coupling being considered. The argument uses a Gaussian observation of one crossing as in R193. The variational comparison over all field tilts is the argument of YM-R215. The additional step here repeats an endpoint-tilted block while charging the shared boundary entropy only once. It gives a one-step norm improvement and exponential decoupling for arbitrarily many separated slices.
+The hypothesis is a logarithmic Sobolev inequality on gauge-invariant tests of stationary field blocks, with a common coefficient at the spatial size and coupling being considered. The argument uses a Gaussian observation of one crossing as in R193. The variational comparison over all field tilts is the argument of YM-R215. The additional step here repeats an endpoint-tilted block while charging the shared boundary entropy only once. It gives a one-step norm improvement and a product Hölder inequality for arbitrarily many separated slices.
 
 ## Labels
 
@@ -12,7 +12,7 @@ The hypothesis is a logarithmic Sobolev inequality on gauge-invariant tests of s
 
 ### 1. Statement and units
 
-Use the stationary fundamental \(SU(2)\) transfer law in YM-R193 Sections 2–3. Write \(\mu_N\) for the stationary law of \(N\) consecutive crossings, including all their spatial and temporal links, \(\pi\) for a single slice and \(Q\) for the reversible, ground-state-normalized Markov operator. All norms on a slice below use \(\pi\) and site-gauge-invariant functions. On the full field use the unit round metric on each link. Assume for all finite \(N\)
+Use the stationary fundamental \(SU(2)\) transfer law in YM-R193 Sections 2–3. Write \(\mu_N\) for the stationary law of \(N\) consecutive crossings, including all their spatial and temporal links, \(\pi\) for a single slice and \(Q\) for the reversible, ground-state-normalized Markov operator. All norms on a slice below use \(\pi\) and site-gauge-invariant functions. On the full field use the unit round metric on each link, with unit imaginary quaternions as orthonormal generators. There are \(3V\) spatial links on \(V\) spatial sites, each a unit quaternion, so the squared Euclidean length of a spatial slice is \(3V\). Assume for all finite \(N\)
 \[
  \operatorname{Ent}_{\mu_N}(f^2)\le 2C\int |df|^2\,d\mu_N
  \tag{1}
@@ -46,7 +46,7 @@ For a normalized tilt by \(F(X_0)G_1(X_n)>0\) of an \(n\)-crossing path, let \(D
  J_{F,i}(s)=E_\nu|\nabla\log f_s(Z)|^2,\qquad
  J_{G,i}(s)=E_\nu|\nabla\log g_s(Z)|^2 .
 \]
-For bounded smooth strictly positive endpoint tests one has the budget identities
+For bounded smooth strictly positive invariant endpoint tests one has the following auxiliary budget identities. The argument below for general field tilts does not need (5).
 \[
  \sum_{i=0}^{n-1}\int J_{F,i}(s)\,ds=D-H_n,\qquad
  \sum_{i=0}^{n-1}\int J_{G,i}(s)\,ds=D-H_0.
@@ -130,7 +130,7 @@ This argument concerns invariant tilts, which suffice by applying it to the prod
  \le\prod_{\ell=1}^k\|F_\ell\|_{1+b/n}.
  \tag{10}
 \]
-The number of observations is unrestricted.
+This is written for nonnegative tests. Taking absolute values gives the bound for general tests. The number of observations is unrestricted. For \(k=2\), (3) gives the smaller exponent \(1+b/(2n+b)\).
 
 At large separation (4) improves the exponent. For \(m=\lfloor n/2\rfloor\ge1\) put \(q=2\gamma^m\). Reversibility and (4) give \(\|Q^d\|_{q'\to q}\le1\) whenever \(d\ge2m\), using the \(L^2\) contraction for any remaining steps. In a product of slice tests apply this bound from the last time backward. At each multiplication use \(1/q'=1/p+1/q\), and at the endpoints use \(\|F\|_{q'}\le\|F\|_p\). This gives (10) with
 \[
@@ -150,7 +150,13 @@ Let \(E_{\le K}\) be the spectral projection of \(Q\) on \([e^{-K},1]\) and let 
     \pi(A)^{\,1-2/u} e^{2K}(u/2)^{2K/\log\gamma}\|f\|_2^2 .
  \tag{12}
 \]
-This bounds concentration on a rare set for every vector of the band, uniformly in its dimension. It does not count modes. For example, arbitrarily many independent Gaussian linear coordinates span a space on which all normalized linear combinations have the same one-dimensional normal law. Uniform moment control of vectors alone is compatible with arbitrarily large rank.
+For \(u>2\) this bounds concentration on a rare set for every vector of the band, uniformly in its dimension. It does not count modes. For example, arbitrarily many independent Gaussian linear coordinates span a space on which all normalized linear combinations have the same one-dimensional normal law. Uniform moment control of vectors alone is compatible with arbitrarily large rank.
+
+Here is also a necessary size check for (1). If \(Qv=\lambda v\) with \(0<\lambda<1\) and real mean-zero invariant \(\|v\|_2=1\), then
+\[
+               C\ge\frac{2I\lambda^2}{t(1-\lambda)^2} .
+\]
+Indeed \(v\) is bounded at fixed spatial volume by the continuous strictly positive ground transform. In the quadratic form bound of (3) with \(n=1\), take \(F=1+s v\). The left side is \(1+\lambda s^2\), and \(\|F\|_{p_1}^2=1+(p_1-1)s^2+o(s^2)\) by Taylor expansion. Thus \(\lambda\le b/(2+b)\), which gives the claim. The coefficient of (1) must already encode spectral information.
 
 ## Not done / not checked
 
