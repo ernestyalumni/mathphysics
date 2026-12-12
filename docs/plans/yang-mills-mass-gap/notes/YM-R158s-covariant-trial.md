@@ -1,4 +1,4 @@
-# YM-R158s | A covariant Dirichlet trial with an algebraic error
+# YM-R158s | A covariant Dirichlet trial with a power-law error rate
 
 ## Result
 
@@ -17,7 +17,7 @@ For all \(t\ge1\),
  \qquad}                                                              \tag{1}
 \]
 Here and below \(C\) denotes an absolute finite constant, allowed to
-increase from one bound to the next. All constants are independent
+increase from one bound to the next. Constants depend only on dimension and the normalized \(SU(2)\) action. They are independent
 of \(t,b\) and the integer truncation \(k\) used below. In particular
 no relation between \(t\) and the side lengths is required.
 
@@ -93,7 +93,7 @@ the radial density \((2/\pi)\sin^2 r\). Restrict all \(4W\)
 links to these balls. Each face has cost at most \(8/t\)
 by the triangle inequality, so the partition is at least
 \(e^{-48W}(ct^{-3/2})^{4W}\). Convexity of its logarithm from
-zero gives the second bound.
+zero gives the second bound since \(Z(0)=1\) and \(-(\log Z)'(t)\le-\log Z(t)/t\).
 
 ## 2. The covariant operators
 
@@ -148,7 +148,7 @@ the fixed compact four-link product, since geodesic distance is
 bounded by \(\pi/2\) times chord distance. Thus the per-face
 Hessian difference in squared norm is at most \(C(1-\tau_p)\).
 Each link belongs to six faces. Summing using this bounded overlap
-and then compressing proves the first estimate.
+gives \(\|\sum_p X_p\|_{\rm HS}^2\le6\sum_p\|X_p\|_{\rm HS}^2\) for these face errors \(X_p\), since each block is present in at most six of them. Compressing proves the first estimate.
 
 For \(E_2\), the diagonal direction blocks vanish because \(d_i\)
 is normal. In row \(i\), column \(j\ne i\), the full block is
@@ -278,6 +278,7 @@ the four-copy extension of \(M\) is at most one, using block norms
 of orthogonal matrices. The order-one and order-two row sums are
 bounded by \(C\). Indeed each row involves at most nine blocks,
 each depending on at most a fixed number of nearby links.
+In the first derivative of a block we include the link carrying the adjoint matrix and the connections at its row and column links. The stay-put term \(\tfrac12 I\) is parallel.
 The invariant frames on the sphere have bounded connection
 coefficients and the product connection has no interaction
 between distinct link factors. The same local observation bounds
@@ -356,7 +357,7 @@ gives \(\|L_A\|_{\rm HS}\le a_1(A)|D|\). Direct Cauchy–Schwarz in
 the two divergence errors and the cross term then costs at most
 \(C W k^3/\sqrt t\), using
 \(\|PH\|_{\rm HS}\le C k\sqrt W\). The quadratic error stays
-\(O(W k^4/t)\). This would give the weaker exponent \(1/5\)
+\(O(W k^4/t)\). Thus the weaker tradeoff replaces \(k^4/t\) in (14) by \(k^3/\sqrt t+k^4/t\). This gives the weaker exponent \(1/5\)
 by taking \(k\) of order \(t^{1/10}\).
 
 ## 6. The rate and its limits

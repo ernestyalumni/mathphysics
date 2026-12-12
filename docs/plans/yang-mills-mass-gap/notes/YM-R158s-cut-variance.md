@@ -40,7 +40,7 @@ required on a physical sequence.
 ## 1. What the cut can see
 
 Let \(T\) be the symmetric positive transfer of YM-R155 with the spatial
-half weights and the temporal links integrated. Write \(Z_b=\operatorname{Tr}T^b\),
+half weights and the temporal links integrated. Use the strict kernel positivity, trace identification and Hilbert–Schmidt differentiation in YM-R149 and YM-R155, and the characterization (8) there for the optimized interpretation. Write \(Z_b=\operatorname{Tr}T^b\),
 \(B=-T'/N\), \(A=T^{b/2}/\sqrt{Z_b}\). All derivatives here hold the
 geometry fixed. The kernels and the derivatives used below are continuous
 on compact spaces by differentiating bounded finite integrals. Cutting
@@ -90,13 +90,13 @@ For details, the coordinate density is proportional to
 \(\sqrt{1-z^2}\) on \([-1,1]\). Integrating the derivative of
 \(e^{xz}(1-z^2)^{3/2}\) gives
 \(\rho'=1-3\rho/x-\rho^2\) for \(x>0\). Symmetry and
-\(\mathbb E z^2=1/4\) give \(\rho=x/4+O(x^3)\) near zero. At
+\(\mathbb E z^2=1/4\) give \(\rho=x/4+O(x^3)\) near zero. Hence \(\rho-x/(4+x)=x^2/16+O(x^3)>0\) initially to the right of zero. At
 \(\rho=x/(4+x)\) the right side of the differential equation exceeds
 the trial derivative by \(5x/(4+x)^2\). A first crossing from above
 is impossible. The upper bounds follow from \(|z|\le1\) and
 \(\rho'\le1\).
 
-Write \(h=\rho'\), \(q=1/[4(1+x)^2]\). Then
+Write \(h=\rho'\), continuous also at zero by analyticity, and \(q=1/[4(1+x)^2]\). Then
 \(h'=-(2\rho+3/x)h+3\rho/x^2\). At \(h=q\),
 \[
  4(1+x)^2(h'-q')
@@ -111,7 +111,7 @@ integrate \(\rho(u)\ge u/(4+x)\) over \(0\le u\le x\).
 ## 3. A conditional three-dimensional calculation
 
 Choose any coordinate direction \(i\) and two neighboring slices
-perpendicular to it. Hold their transverse link fields fixed. Denote
+perpendicular to it. Hold their transverse link fields fixed. For a spatial \(i\) these include the temporal links in each slice. Denote
 the number of sites on either slice by \(D\), so \(D=V\) for
 \(i=0\). The \(i\)-links joining them are spins \(u_z\), one per
 transverse site. Let \(L\) be the sum of the \(3D\) traces on the
@@ -180,7 +180,7 @@ each link. This applies separately for each direction. Permuting the
 role of the axes in the argument does not identify their means on a
 rectangular torus.
 
-The following rule selects links without a common plaquette. For the
+The six faces through the chosen link are exactly the six coupling its spin to its neighbors in section 3. Conditional on all other links the same one-spin law applies, with \(w_\ell=w_z\) after labeling that site even. All four periods are even. The following parity rule selects links without a common plaquette. For the
 outgoing positive link in direction \(i\) at \(x\), remove bit \(i\)
 from \((x_0,x_1,x_2,x_3)\bmod 2\), keeping the other bits in increasing
 axis order. Select the link if the resulting triple occurs in its row.

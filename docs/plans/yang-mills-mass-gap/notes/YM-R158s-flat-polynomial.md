@@ -46,7 +46,7 @@ the variables in \(I\), define
 \[
  R_Y=t\langle Y,D\rangle-\operatorname{div}Y .
 \]
-Integration by parts gives
+The interior product at fixed cut values is compact without boundary. All integrations by parts take place on it. Integration by parts gives
 \(\mathbb E[F R_Y\mid\mathcal X]=
   \mathbb E[\langle\nabla F,Y\rangle\mid\mathcal X]\)
 for every smooth \(F\). In particular \(R_Y\) is conditionally
@@ -69,7 +69,8 @@ and a normal orthonormal frame at a point. The term
 \(tD_j Y^i\nabla_i Y^j\), with repeated indices summed, integrates
 to \(\nabla_j(Y^i\nabla_i Y^j)\). Expanding and subtracting
 \(Y^i\nabla_i\nabla_jY^j\) leaves the trace of the square and
-\(\operatorname{Ric}(Y,Y)=2|Y|^2\) by the derivative commutator.
+\(\operatorname{Ric}(Y,Y)=2|Y|^2\) by the derivative commutator
+\(\nabla_j\nabla_iY^j-\nabla_i\nabla_jY^j=\operatorname{Ric}_{ki}Y^k\).
 The term differentiating the gradient of \(S\) gives \(tH(Y,Y)\).
 
 ## 2. Uniform estimates for polynomial fields

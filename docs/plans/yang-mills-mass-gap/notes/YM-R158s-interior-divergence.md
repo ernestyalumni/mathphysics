@@ -29,7 +29,7 @@ hidden variance. No asymptotic for the full action variance is used.
 
 **conjectured**. Paper calculation pending independent review. This is a
 different lower bound on the same conditional variance as the
-matching argument. The two subtractions cannot simply be added.
+matching argument. These separate arguments justify subtracting their maximum. Adding the two estimates would require controlling their overlap.
 
 ## 1. A centered score
 
@@ -106,7 +106,7 @@ The score identity and (2) also hold at zero. Formulas divided by
 
 ## 3. The sign and the face count
 
-For each orientation \(ij\) vary the coefficient of
+All periods here are at least three. This ensures distinct parallel sides of each face and prevents sharing two faces between the same pair of different links in section 4. For each orientation \(ij\) vary the coefficient of
 \(\sum_{p\parallel ij}\tau_p\) in the log weight while holding all
 other orientations at their original couplings. When this coefficient
 is zero, multiply by \(-1\) all positive \(i\)-links at a fixed
@@ -163,7 +163,7 @@ can improve this bound without changing the geometry.
 A crude cap argument suffices to control \(u\). For \(t\ge1\)
 restrict every link to the geodesic ball of radius \(t^{-1/2}\)
 about the identity. The Haar mass of one such ball is at least
-\(c\,t^{-3/2}\) for an absolute \(c>0\), by the radial density
+\(c\,t^{-3/2}\) with \(c=8/(3\pi^3)\), by \(\sin r\ge 2r/\pi\) for \(0\le r\le1\) and the radial density
 \((2/\pi)\sin^2 r\) on \([0,\pi]\). Each plaquette is at distance
 at most \(4t^{-1/2}\) from the identity by bi-invariance, so
 \(1-\tau_p\le8/t\). There are \(4W\) links. Thus the probability
