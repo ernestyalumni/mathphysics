@@ -1,6 +1,6 @@
 # YM-R138 | A symmetric array attaining the local entropy bound in the limit
 
-**Label.** Conjectured under the program's standard for an unreviewed paper proof. This appendix concerns the abstract hypotheses of `notes/YM-R138-sharp-entropy.md`, equation (12). Its conclusion is unnecessary for the finite upper bounds in that note.
+**Label.** Conjectured under the program's standard for a paper proof. See `notes/YM-R138r-review-record.md` for the independent reports. This appendix concerns the abstract hypotheses of `notes/YM-R138-sharp-entropy.md`, equation (12). Its conclusion is unnecessary for the finite upper bounds in that note.
 
 ## 1. Target and the axis condition
 
@@ -100,9 +100,9 @@ For the transverse entropy at \((m,2m,2m,2m)\), vary any \(2m\) coordinate while
 \[
                         (c/a)^T=\delta(1+v)+O(1/a).
 \]
-Its \(J\) term is \(O(1/a)\). All other primary contributions are nonnegative. The total partition here is \(1+v+O(1/l)\) by the first calculation, so their combined remaining mass is \(O(1/l)\). Their absolute logarithmic moment again tends to zero. The errors already allowed in (A3) and (A5) have the same negligible effect. This proves (A2) with costs tending to \(\phi(w)\).
+Its \(J\) term is \(O(1/a)\). All other primary contributions are nonnegative. The total partition here is \(1+v+O(1/l)\) by the first calculation, so their combined remaining mass is \(O(1/l)\). Their absolute logarithmic moment again tends to zero. The errors already allowed in (A3) and (A5) have the same negligible effect. The full grid is the domain of the arrays. Saturation is approached only at the selected boxes. This proves (A2) with costs tending to \(\phi(w)\).
 
-To fix the cost exactly, the same estimates give \(K_m(Z)=\phi(v)+O(1/l)<\phi(w)\) eventually, since \(\phi'(w)>0\). Write \(\epsilon=\phi(w)-K_m(Z)>0\). Choose \(0<\sigma<1\) with \(\phi(\sigma^{mT})=\epsilon\), possible for large \(l\) since \(\epsilon\to0^+\). Multiply \(Z\) by \(1+\sigma^V\). The cost adds exactly \(\epsilon\). The three spectral laws are each tensored with a binary law whose entropy tends to zero, so (A2) persists.
+To fix the cost exactly, the same estimates give \(K_m(Z)=\phi(v)+O(1/l)\). Since \(\phi'(w)>0\), the positive difference \(\phi(w)-\phi(v)\) has order \(l^{-1/2}\), dominating the error. Hence \(K_m(Z)<\phi(w)\) eventually. Write \(\epsilon=\phi(w)-K_m(Z)>0\). Choose \(0<\sigma<1\) with \(\phi(\sigma^{mT})=\epsilon\), possible for large \(l\) since \(\epsilon\to0^+\). Multiply \(Z\) by \(1+\sigma^V\). The cost adds exactly \(\epsilon\). The three spectral laws are each tensored with a binary law whose entropy tends to zero, so (A2) persists.
 
 ## 6. Boundary
 

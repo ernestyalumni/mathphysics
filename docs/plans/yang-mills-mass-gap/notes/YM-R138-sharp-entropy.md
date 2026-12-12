@@ -1,21 +1,22 @@
-# YM-R138 | The sharp local entropy bound for a growing Wilson rectangle
+# YM-R138 | Conditional Wilson decay from a sharp local entropy bound
 
 ## Result
 
-Fix one nonnegative isotropic Wilson coupling, or work with the abstract rectangle hypotheses below.
-Let \(K_m=2\log Z(m,2m,2m,2m)-\log Z(2m,2m,2m,2m)\).
-For integers \(n\ge m\ge2048\) the finite implication obtained here is
+Let \(Z>0\) on positive integer four-tuples be permutation-symmetric.
+For each fixed triple of other sides assume \(Z(j,\cdot)=\lim_s\operatorname{Tr}(T_s^j)\) for all integers \(j\ge1\), with the same sequence of finite positive semidefinite matrices at every \(j\).
+Define the limiting cost \(K_m=2\log Z(m,2m,2m,2m)-\log Z(2m,2m,2m,2m)\).
+For all integers \(n\ge m\ge2048\) the conditional decay bound is
 \[
- K_m\le \frac{591}{10000}\quad\Longrightarrow\quad
- \frac{169}{10}K_n\le\left(\frac{169}{10}K_m\right)^{n/m}.                 \tag{1}
+ 0\le K_m\le \frac{591}{10000}\quad\Longrightarrow\quad
+ \frac{169}{10}K_n\le\left(\frac{169}{10}K_m\right)^{n/m}.                  \tag{1}
 \]
-The limiting sufficient allowance of this argument is \(K_*\in(0.0594,0.0595)\), defined by (9). Every strictly smaller positive allowance works from a sufficiently long starting side.
-For the abstract hypotheses, the signed first variation at a single box has a sharp bound that changes sign at \(K_*\).
-The initial cost along a physical trajectory remains an assumption.
+This includes the periodic Wilson integral at fixed nonnegative isotropic coupling. Its physical initial bound remains open.
+The local expression (12) has a sharp supremum that changes sign at \(K_*\in(0.0594,0.0595)\), defined by (9). Equation (11) works for every strictly smaller positive allowance from a sufficiently long starting side.
+Sharpness here concerns only a sum of frozen one-axis derivatives at one prescribed box. The optimal finite-step allowance may be larger.
 
 ## Labels
 
-**conjectured** under the program's standard for a new paper proof. Equations (1)–(12) have the derivation below. The matching obstruction for the local first variation has a separate construction in `ledger/evidence/YM-R138/global-traces.md`. The finite implications use only the upper bound. Two exact rational checks of the constants are recorded. Independent review and kernel checking of the new argument are pending.
+**conjectured** under the program's standard for a new paper proof. Equations (1)–(12) have the derivation below. The matching obstruction for the local first variation has a separate construction in `ledger/evidence/YM-R138/global-traces.md`. The finite implications use only the upper bound. The two independent mathematical reports and the author's clarifications are recorded in `notes/YM-R138r-review-record.md`. The independent third arithmetic enclosure is in `notes/YM-R138c-exact-review.md`. The new argument has no Lean certificate.
 
 ## Evidence
 
@@ -52,11 +53,11 @@ In particular \(s\le d\). Write \(h(s)=-s\log s-(1-s)\log(1-s)\). By the tangent
 \]
 The middle inequality uses \(s\log(1/s)\le1-s\) and \(2(1-d-s)\ge1\). The last one follows from \(-\log x\ge1-x\). Thus \(H(p)=h(s)+sH(\mu)\ge h(d)\).
 
-**Second bound.** Divide each remaining entry by \(1-s\), obtaining \(x_i\). Then \(\sum x_i\le w\) and \(t=\sum x_i^2\le w^2\). Since \(x\log(1/x)\) increases through \(1/4\),
+**Second bound.** Divide each remaining entry by \(1-s\), obtaining \(x_i\). Each positive \(x_i\) satisfies \(x_i\le\sum_j x_j=s/(1-s)\le w\le1/4<1/e\). Hence \(t=\sum x_i^2\le w^2\). Since \(x\log(1/x)\) increases through \(1/4\),
 \[
- \sum x_i^2\log(1/x_i)\le w^2 L(w).
+ \sum x_i^2\log(1/x_i)\le\sum x_i\,w L(w)\le w^2 L(w).
 \]
-Now \(H(q)=\log(1+t)+2\sum x_i^2\log(1/x_i)/(1+t)\). Replacing the numerator of the fraction by \(2w^2L(w)\le1\) makes this upper bound increasing in \(t\). Set \(t=w^2\).
+Now \(H(q)=\log(1+t)+2\sum x_i^2\log(1/x_i)/(1+t)\). Replacing the numerator of the fraction by \(2w^2L(w)\le 2w(1-w)<1\) makes this upper bound increasing in \(t\). Set \(t=w^2\).
 
 ### 3. Finite changes of length
 
@@ -113,9 +114,10 @@ Choose \(0<u<w_*\). Pick \(u<W<1/4\), an integer \(M>0\) and a shift \(A\) satis
  \frac{3b(W)}M<\log(W/u),\qquad
  3b(W)(1+1/M)\le A<L(u).                                                  \tag{10}
 \]
-This is possible by continuity as \(W\downarrow u\), then by taking \(M\) sufficiently large. For \(m\ge M\) set \(r=1+1/m\). In a single transverse step take \(P=T_v(K)\) for \(1\le v\le r\). The formula (6) yields
+This is possible by continuity as \(W\downarrow u\), then by taking \(M\) sufficiently large. For \(m\ge M\) set \(r=1+1/m\). For a positive initial cost \(K\) in a single transverse step take \(P=T_v(K)\) for \(1\le v\le r\). Set \(x=w(K)\). By (6), \(x^{2v}\le x^2\) for \(v\ge1\), and \(y/(1+y)\) is increasing. Thus
 \[
- 0\le\partial_v P\le K+H_2(w(K))\le P+H_2(w(P)).
+ 0\le\partial_v P=2\log(1+x)+\frac{2x^{2v}L(x)}{1+x^{2v}}
+ \le K+H_2(x)\le P+H_2(w(P)).
 \]
 Consequently \(\partial_v\log w(P)\le b(W)\) up to the first possible hitting of \(W\). If \(w(K_m)\le u\), a hit in any of the three steps contradicts the first inequality of (10), since total increase in \(\log w\) up to that point is at most \(3b(W)/m\). This proves the required smallness, including on the mixed boxes. Zero inputs give zero throughout by continuity.
 
@@ -133,7 +135,7 @@ If any cost is zero, all subsequent costs vanish, which also proves (11) in that
 
 ### 6. An explicit multiplier
 
-Take \(u=61/2000,\ W=153/5000,\ M=2048,\ A=3488/1000,\ D=591/10000,\ C=169/10\). In addition to (10), the checks give \(1/17<D<\phi(u)\), \(CD=99879/100000<1\), and
+Take \(u=61/2000,\ W=153/5000,\ M=2048,\ A=3488/1000,\ D=591/10000,\ C=169/10\). The inequality \(D>1/17\) compares the initial allowance to the longer-side case of YM-R134L. Only the upper bound on \(D\) enters the decay proof. In addition to (10), the checks give \(D<\phi(u)\), \(CD=99879/100000<1\), and
 \[
  A+(u+u^2)(1+L(u)-A)<\log(2C).
 \]
@@ -146,11 +148,17 @@ follow from \(\log z\ge2(z-1)/(z+1)\) for \(z\ge1\) and differentiation of the u
  \log(C\phi(w))+\theta(w)(L(w)-A)
  \ge \log(2C)-A-(w+w^2)(1+L(w)-A)>0 .
 \]
-The loss increases with \(w\) because its derivative is \(w+(1+2w)(L(w)-A)>0\). For \(t\ge1\) put \(w_t=\exp(-A-t(L_m-A))\). The last display says precisely that \(\log(C\phi(w_t))/t\) is decreasing. Apply it at \(t=n/m\) in (11), proving (1). For a positive cap \(d\le D\) this also gives the usual native ratio estimate with multiplier \(C\) and prefactor \(1/((1-D)C)<3/4\), using the same exponential inequality as `ledger/evidence/YM-R134L/Native.lean:42–55`.
+The loss increases with \(w\) because its derivative is \(w+(1+2w)(L(w)-A)>0\). For \(t\ge1\) put \(w_t=\exp(-A-t(L_m-A))\). The last display says precisely that \(\log(C\phi(w_t))/t\) is decreasing. Apply it at \(t=n/m\) in (11), proving (1). For \(0<d\le D\) and \(K_m\le d\), put \(z=(Cd)^{n/m}\). Then \(C K_n\le z\le CD\), so \(K_n\le D\). The same exponential inequality as in `ledger/evidence/YM-R134L/Native.lean:42–55` gives
+\[
+ \frac{Z(n,2n,2n,2n)^2}{Z(2n,2n,2n,2n)}-1
+ = e^{K_n}-1\le\frac{K_n}{1-K_n}\le \frac{z}{(1-D)C}
+ =\frac{100000}{1590121}\,z<\frac34 z .
+\]
+The last strict inequality leaves room for a common sampled matrix at the two native lengths.
 
 ### 7. What is sharp
 
-For a symmetric array with exact finite axis spectra, take \(p\) at length \(m\) on the three transverse sides \(2m\), \(q\) at twice that length on the same box, and \(\rho\) at length \(2m\) with other sides \(m,2m,2m\). Define the signed local expression \(\mathcal V_m\) by adding the three coordinate derivatives from (6) at \(r=1\) and the short derivative from (3), all evaluated before any side changes. Every spectrum is held fixed on its own axis. At \(K_m=\phi(w)\), \(0<w\le1/4\),
+For a symmetric array with exact finite axis spectra, take \(p\) at length \(m\) on the three transverse sides \(2m\), \(q\) at twice that length on the same box, and \(\rho\) at length \(2m\) with other sides \(m,2m,2m\). Define the signed local expression \(\mathcal V_m\) by adding the three coordinate derivatives from (6) at \(r=1\) and the short derivative from (3), all evaluated before any side changes. Every spectrum is held fixed on its own axis. This is a formal sum. No joint real-time observable with that derivative is given or required. At \(K_m=\phi(w)\), \(0<w\le1/4\),
 \[
  \begin{split}
  \mathcal V_m
@@ -172,7 +180,7 @@ The first computation evaluates \(2\sum_{k=0}^{199}z^{2k+1}/(2k+1)\), \(z=(x-1)/
 
 ## Not done / not checked
 
-**GAP:** No bound on the cost along a physical trajectory is supplied. The matching example is an artificial family of exact positive traces. Its ranks can grow without an a priori local dimension constraint. It supplies no obstruction specific to Wilson theory, no lower bound on the finite difference \(K_{m+1}-K_m\) and no claim about a continuum spectrum. A full proof review and independent recomputation remain open.
+**GAP:** No bound on the cost along a physical trajectory is supplied. The matching example is an artificial family of exact positive traces. Its ranks can grow without an a priori local dimension constraint. It supplies no obstruction specific to Wilson theory, no lower bound on the finite difference \(K_{m+1}-K_m\) and no claim about a continuum spectrum. The separate arithmetic check and the mathematical reports do not constitute formal certification of the argument.
 
 ## Resume here
 
