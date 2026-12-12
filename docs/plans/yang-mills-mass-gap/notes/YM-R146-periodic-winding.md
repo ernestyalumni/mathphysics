@@ -6,7 +6,7 @@ On an untwisted finite periodic Wilson lattice the charged transfer gives a plaq
 \[
  m^2\varepsilon\ \ge\ \frac{25-3\sqrt{26}}{170},
 \]
-where \(\varepsilon\) is the mean mixed plaquette price on the cube of side \(2m\). Together with the argument in YM-R144 this rules out the strip if \(\beta/m^2\to\infty\). It does not address the proposed logarithmic tuning.
+where \(\varepsilon\) is the mean mixed plaquette price on the cube of side \(2m\). Conditional on the paper estimate of YM-R144 this eventually rules out the strip if \(\beta/m^2\to\infty\). It does not address the proposed logarithmic tuning.
 
 ## Labels
 
@@ -16,7 +16,7 @@ where \(\varepsilon\) is the mean mixed plaquette price on the cube of side \(2m
 
 ### 1. A positive charged transfer on the periodic lattice
 
-Use probability Haar measure, the compact image \(G\subset U(d)\), \(d\ge1\), and a single nonnegative inverse coupling \(\beta\). Each unoriented coordinate plane at each base contributes the price \(c(U)=1-\operatorname{Re}\operatorname{tr}(U)/d\) of its positively oriented plaquette. All periods are at least two. Denote by \(W(a,b)\) the expectation of the real normalized trace of the lifted rectangle, with \(a\) spatial links followed by \(b\) forward time links, then the two reverse sides. Reduce vertices modulo their periods. This defines an ordered word even if a side winds or two edges coincide. Write \(N\) for the spatial period in the chosen direction and \(P\) for the time period. We show
+Use probability Haar measure, the compact image \(G\subset U(d)\), \(d\ge1\), and a single nonnegative inverse coupling \(\beta\). Each unoriented coordinate plane at each base contributes the price \(c(U)=1-\operatorname{Re}\operatorname{tr}(U)/d\) of its positively oriented plaquette. For periods \(P,N_1,N_2,N_3\) denote the integral of \(e^{-\beta S}\) by \(Z(P,N_1,N_2,N_3)\), where \(S\) is the sum of these prices. All periods in the rectangular argument are at least two. Denote by \(W(a,b)\) the expectation of the real normalized trace of the lifted rectangle, with \(a\) spatial links followed by \(b\) forward time links, then the two reverse sides. Reduce vertices modulo their periods. This defines an ordered word even if a side winds or two edges coincide. Write \(N\) for the spatial period in the chosen direction and \(P\) for the time period. Set \(W(a,0)=1\) for the degenerate word. Write \(\widetilde W(a,b)\) for the complex expected normalized trace in the reverse orientation. We show
 \[
  W(a,b)\ge W(1,1)^{ab},\qquad
            1\le a\le N,\quad 1\le b\le P.                         \tag{1}
@@ -34,15 +34,15 @@ Write \((g.y)_{uv}=g_u y_{uv} g_v^{-1}\) for the site gauge action. For the endp
  T(x,y)=\int D(x,g.y)\,dg,\qquad
  T_R(x,y)=\int D(x,g.y) R(g)\,dg .
 \]
-The integrals are over site variables using probability Haar. In the matrix case \(f(x)\mapsto R(g)f(g^{-1}.x)\) is a unitary representation. Averaging it gives an orthogonal projection commuting with \(D\otimes I\) by simultaneous gauge invariance of \(D\). The product of the kernel operator with that projection is \(T_R\), by changing variables in the spatial integral. Thus \(T_R\) is positive semidefinite and self-adjoint. The scalar case uses the trivial representation. This argument requires the gauge integration. A fixed nontrivial \(g\) can give a nonsymmetric scalar kernel. Both averaged operators are Hilbert–Schmidt by boundedness and finite fiber dimension.
+The integrals are over site variables using probability Haar. In the matrix case \(f(x)\mapsto R(g)f(g^{-1}.x)\) is a unitary representation. Averaging it gives an orthogonal projection commuting with \(D\otimes I\) by simultaneous gauge invariance of \(D\). The product of the kernel operator with that projection is \(T_R\), by changing variables in the spatial integral. In operator notation \(T_R=(D\otimes I)P_R=P_R(D\otimes I)P_R\) for this projection \(P_R\). Thus \(T_R\) is positive semidefinite and self-adjoint. The scalar case uses the trivial representation. This argument requires the gauge integration. A fixed nontrivial \(g\) can give a nonsymmetric scalar kernel since \(D(y,g.x)=D(x,g^{-1}.y)\), which need not be \(D(x,g.y)\). Both averaged operators are Hilbert–Schmidt by boundedness and finite fiber dimension.
 
 Use the isometry \(Jf(x)=h(x)f(x)\) from scalar to matrix-valued spatial functions. At every integer \(0\le b\le P\),
 \[
- W(a,b)=\frac{\operatorname{Tr}(J^* T_R^b J T^{P-b})}
+ \widetilde W(a,b)=\frac{\operatorname{Tr}(J^* T_R^b J T^{P-b})}
                    {\operatorname{Tr}T^P}.                       \tag{2}
 \]
 Indeed the mixed plaquette contributes \(x_{uv}g_vy_{uv}^{-1}g_u^{-1}\). Over the \(b\) charged steps the representation factors multiply in path order to \(A\mapsto C_p A C_q^{-1}\), where \(C_p,C_q\) are the products of the \(b\) temporal links at the two endpoints. Thus the insertion is
-\(\operatorname{tr}(h(x_0)^* C_p h(x_b) C_q^{-1})/d\), the reverse of the stated loop up to cyclic order. Its real part is the required value. The trace is real and nonnegative by the expansion below. The ordinary remainder uses the same spatial slice and ordinary independent time links. The two half weights at each slice furnish the complete spatial action. When \(b=P\) the two insertions are evaluated on the **same** spatial configuration. When \(a=N\) the two temporal lines are identical and \(R\) acts by conjugation. Both facts are essential for the winding case. At \(b=0\), \(J^*J=I\). In all cases \(P\ge2\) permits cutting the cycle into two nonempty products of Hilbert–Schmidt steps and bounded multipliers. The trace equals its closed kernel integral by Fubini and the Hilbert–Schmidt pairing, including at the endpoints.
+\(\operatorname{tr}(h(x_0)^* C_p h(x_b) C_q^{-1})/d\), the reverse of the stated loop up to cyclic order. Its real part is the required value. The expansion (3) below will give \(\widetilde W(a,b)=W(a,b)\ge0\). The ordinary remainder uses the same spatial slice and ordinary independent time links. The two half weights at each slice furnish the complete spatial action. When \(b=P\) the two insertions are evaluated on the **same** spatial configuration. When \(a=N\) the two temporal lines are identical and \(R\) acts by conjugation. Both facts are essential for the winding case. At \(b=0\), \(J^*J=I\). In all cases \(P\ge2\) permits cutting the cycle into two nonempty products of Hilbert–Schmidt steps and bounded multipliers. The trace equals its closed kernel integral by Fubini and the Hilbert–Schmidt pairing, including at the endpoints.
 
 Take complete orthonormal eigenbases \((u_i,\lambda_i)\) of \(T\) and \((v_l,\eta_l)\) of \(T_R\), including null spaces. The numerator of (2) is
 \[
@@ -74,7 +74,7 @@ The last expectation uses all links of the long box. Conjugate all upper words b
        \operatorname{Re}\operatorname{tr}(H_a(x)^* C H_a(y) C^{-1})/d\right)^2 .
 \]
 
-On this cube \(0\le W(1,1)\le1\). Write \(\varepsilon=1-W(1,1)\) and \(h=1-(1-\varepsilon)^{2m^2}\). For the normalized distance \(\rho=\|\cdot-\cdot\|_F/\sqrt{2d}\), equation (1) gives
+On this cube \(0\le W(1,1)\le1\). Translation invariance and permutation of the four axes make the mean plaquette price the same in every plane. Write \(\varepsilon=1-W(1,1)\) and \(h=1-(1-\varepsilon)^{2m^2}\). For the normalized distance \(\rho=\|\cdot-\cdot\|_F/\sqrt{2d}\), equation (1) gives
 \[
  \mathbb E\rho(U_i(x),C U_i(y) C^{-1})^2
        =1-W(2m,m)\le h\le 2m^2\varepsilon .
@@ -84,7 +84,7 @@ The same transport works in all three directions. By telescoping products and us
  \boxed{\displaystyle \frac{X^2}{Y}\ge
      \frac1{d^2}\sum_{a\in(\mathbb Z/z)^3}(1-\ell_a^2 h)_+^2 .}      \tag{5}
 \]
-These weights maximize the estimate obtained by applying Cauchy–Schwarz to the nonnegative part of the vector of individual lower bounds. No factorization of correlations or commuting holonomies is used. Equal weights and the average squared word length recover the simpler squared positive-part form of the YM-R143 argument with its area error reduced.
+These weights optimize this last lower bound by Cauchy–Schwarz against the positive part of the vector of individual lower bounds. This optimization concerns only the estimate after projection onto the identity matrix and Jensen's inequality. No optimality for (4) is asserted. No factorization of correlations or commuting holonomies is used. Equal weights and the average squared word length recover the simpler squared positive-part form of the YM-R143 argument with its area error reduced.
 
 ### 3. The six-percent test
 
@@ -94,16 +94,20 @@ In fundamental \(SU(2)\) the multiplicities of lengths \(0,1,2,3\) are \(1,3,3,1
 \]
 The left side decreases on \([0,1]\). At \(1/9\) it is \(116/27>106/25\), and at \(1/4\) it is \(43/16<106/25\). Between those two values it equals \(7-30h+51h^2\). Solving at \(106/25\) gives the smaller root \(h_*=(25-3\sqrt{26})/85\). Consequently a necessary condition is
 \[
- 1-(1-\varepsilon)^{2m^2}\ge h_*,\qquad
+ \varepsilon\ge 1-(1-h_*)^{1/(2m^2)},\qquad
  m^2\varepsilon\ge h_*/2 .                                       \tag{6}
 \]
-For the cube, the pressure comparison in `notes/YM-R144-orbit-pressure.md`, (5) and section 5, gives \(\varepsilon\le C_d/(3\beta)\) for \(\beta>0\). Thus \(\beta/m^2\to\infty\) implies \(h\to0\). More generally (5) then has lower limit at least \(z^3/d^2\), excluding the strip when \(z^3/d^2>53/50\). There is no converse. In particular this does not rule out a physical strip at \(\beta=O(\log m)\).
+The first form is equivalent to \(h\ge h_*\). The second weakens it using Bernoulli's inequality. For the cube, the pressure comparison in `notes/YM-R144-orbit-pressure.md`, (5) and section 5, gives \(\varepsilon\le C_d/(3\beta)\) for \(\beta>0\). It therefore suffices for exclusion in this argument that \(1-(1-C_d/(3\beta))_+^{2m^2}<h_*\), or more simply that \(\beta/m^2>2C_d/(3h_*)\). The constants need not give useful bounds on practical boxes. Thus \(\beta/m^2\to\infty\) implies \(h\to0\). More generally (5) then has lower limit at least \(z^3/d^2\), excluding the strip when \(z^3/d^2>53/50\). There is no converse. In particular this does not rule out a physical strip at \(\beta=O(\log m)\).
 
 ### 4. Prior work and checks
 
-The standard rectangular inequality is due to Bachas. See P. V. Pobylitsa, *Inequalities for Wilson loops, cusp singularities, area law and shape of a drum*, arXiv:hep-th/0702123, p. 1, (1.2), for its statement and attribution. R. Nissim, *Deconfinement For SO(3) Lattice Yang-Mills at Strong Coupling*, arXiv:2605.16162v2, pp. 14–15, Lemma 3.13 and (3.23), treats both lattice parities. L. Eriksson, *Exact All-Coupling Static Potential Concavity, Plaquette-to-Tension Upper Bounds …*, AIRR ARR-2026-5X5WNY29FY9HD9T9 v1, Theorem 2.1, pp. 2–3, gives the plaquette comparison for side lengths through half an even torus. That manuscript is not peer reviewed. Equations (2)–(3) explicitly cover one full period and do not assume those results.
+For the classical midpoint inequality \(W(a,b)^2\le W(a,b-1)W(a,b+1)\) in its applicable geometries, the following sources provide context. The full-period application here is proved directly. See P. V. Pobylitsa, *Inequalities for Wilson loops, cusp singularities, area law and shape of a drum*, arXiv:hep-th/0702123, p. 1, (1.2), for the rectangular inequality and its attribution to Bachas. R. Nissim, *Deconfinement For SO(3) Lattice Yang-Mills at Strong Coupling*, arXiv:2605.16162v2, pp. 14–15, Lemma 3.13 and (3.23), treats both lattice parities. L. Eriksson, *Exact All-Coupling Static Potential Concavity, Plaquette-to-Tension Upper Bounds …*, AIRR ARR-2026-5X5WNY29FY9HD9T9 v1, Theorem 2.1, pp. 2–3, gives the plaquette comparison for side lengths through half an even torus. That manuscript is not peer reviewed. Equations (2)–(3) explicitly cover one full period and do not assume those results.
 
-The comparison of midpoint laws and the center-charge Gram construction come from YM-R143, equations (1)–(4). The pressure step uses YM-R144. For an independent symbolic check of (6), the polynomial at the root satisfies \(25(7-30h_*+51h_*^2)=106\). The sign-sensitive case is the branch between \(1/9\) and \(1/4\), where the length-three word has zero weight. All estimates above are paper arguments. No lattice data are used.
+The comparison of midpoint laws and the center-charge Gram construction come from YM-R143, equations (1)–(4). The pressure step uses YM-R144. For (6), the discriminant of \(1275h^2-750h+69\) is \(8100\cdot26\), the larger root exceeds \(1/4\), and the smaller root satisfies \(25(7-30h_*+51h_*^2)=106\). The sign-sensitive case is the branch between \(1/9\) and \(1/4\), where the length-three word has zero weight. All estimates above are paper arguments. No lattice data are used.
+
+### Independent readings
+
+Opus 5.5 (60249b3fd68db9a0d5425053171365e504cb9e3f33daabaca945bb0801709bfc) and Kimi (25602628efe5480964d95f83f56eb002ee64f4b67c27f715df0c3c8766fa0aaf) accepted the finite paper argument subject to explicit conventions. The revisions above distinguish the reversed complex loop from its real expectation, give the projection identity, spell out the degenerate and singleton cases, delimit the weight optimization and retain the exact power in the cold test. The pressure input is separate.
 
 ## Not done / not checked
 

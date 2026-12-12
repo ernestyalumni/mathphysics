@@ -19,7 +19,7 @@ Use the compact image \(G\subset U(d)\) and probability Haar measure throughout.
 \]
 The metric is bi-invariant, inversion is isometric and the price is invariant under conjugation. The space lies in Euclidean dimension \(D=2d^2\) with the indicated rescaling.
 
-Consider any compact orbit \(O\) under an isometric action in Euclidean dimension at most \(p\) with the pushed-forward Haar probability \(\nu\). Closed balls centered on \(O\) have mass \(b(r)>0\) depending only on radius \(r>0\). Indeed each such ball has the same measure by transitivity and finitely many suffice to cover the orbit. For \(R\ge r\),
+Consider any compact orbit \(O\) under a continuous isometric action of a compact group in Euclidean dimension at most \(p\) with the pushed-forward Haar probability \(\nu\). Closed balls centered on \(O\) have mass \(b(r)>0\) depending only on radius \(r>0\). Indeed each such ball has the same measure by transitivity and finitely many suffice to cover the orbit. For \(R\ge r\),
 \[
  b(R)\le (1+2R/r)^p b(r).
 \]
@@ -74,7 +74,11 @@ In both lists use the canonical increasing order of the two axes. Break ties det
 
 ### 4. Compare the pressures
 
-One based rectangle with sides \(N_i,N_j\) has boundary product the commutator of \(H_i,H_j\), up to orientation. In the lifted rectangle, fill the faces one row at a time from one end. Attaching a new face replaces a contiguous boundary arc by its complement and multiplies the boundary word by a transported plaquette or its inverse. The first face starts the induction. Thus the distance of the boundary from identity is at most the sum of the \(N_iN_j\) plaquette distances. Periodic identification can repeat links but each base face in that plane is used once. Squaring and summing the six planes gives \(F(H)\le A S\). With \(J(t)=\int_G e^{-tc(g)}\,dg\), splitting the weight equally between this estimate and the selected independent plaquettes yields
+One based rectangle with sides \(N_i,N_j\) has boundary product the commutator of \(H_i,H_j\), up to orientation. In the lifted rectangle, fill the faces one row at a time from one end. Attaching a new face replaces a contiguous boundary arc by its complement and multiplies the boundary word by a transported plaquette or its inverse. The first face starts the induction. Thus the distance of the boundary from identity is at most the sum of the \(N_iN_j\) plaquette distances. Periodic identification can repeat links but each base face in that plane is used once. By Cauchy–Schwarz each plane contributes
+\[
+ c([H_i,H_j])\le N_iN_j\sum_{p\text{ in the based }ij\text{ plane}} c(U_p).
+\]
+Different planes use different face labels, including at singleton lengths. Summing over the six planes gives \(F(H)\le A S\). With \(J(t)=\int_G e^{-tc(g)}\,dg\), splitting the weight equally between this estimate and the selected independent plaquettes yields
 \[
  Z(\beta/2)\le J(\beta/4)^Q K(\beta/(4A)).                        \tag{3}
 \]
@@ -114,6 +118,10 @@ sed -n '18,39p' notes/YM-R83d-uniform-plaquette-curvature.md
 ```
 
 The proof here is algebraic and measure theoretic. It does not use an estimator, simulation, formal checker, asymptotic expansion or measured constant.
+
+### Independent readings
+
+Opus 5.5 (6c42f0326338fdb715f4947a4a0faeb455fe2418e486c3d6fa008f35eeb5ca09) and Kimi (cc2f1b7737f70f1e4e18e4f81ace14f56a4b7fee51bf11c8f9c3e14f71babe4b) reviewed the main estimate together with YM-R143. Both accepted the conditional orbit comparison, handle counting and pressure argument as paper mathematics. The continuity and compactness hypotheses and the face sum after squaring are explicit above. No transfer at a fixed temporal gauge field is used.
 
 ## Not done / not checked
 
