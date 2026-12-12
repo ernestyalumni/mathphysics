@@ -20,3 +20,7 @@ Assume \(m\to\infty\) and \(n/m\to\infty\), the same frequent Wilson raw seed \(
 ## Boundary
 
 No lattice measurement is planned. A bounded single-step spatial observable need not be a smeared continuum source. This packet supplies no frequent seed, physical spectrum, support exclusion, uniqueness or mass-gap conclusion.
+
+## Concrete fixed-source check
+
+Specialize to the normalized real trace of an elementary spatial plaquette at specified locations and distinct spatial directions. Require an exact pointwise bound of one from the Wilson price range and invariance under vertex gauge rotations. The same choices of plaquettes should work for every tolerance and across finite supports. The predicted reflected bound is one. Limit existence, a nonzero limiting variance and any identification with renormalized continuum observables remain outside the claim.
