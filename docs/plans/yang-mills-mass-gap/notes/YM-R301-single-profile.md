@@ -32,7 +32,7 @@ In particular let \(m=LM\) on the prescribed admissible inputs with \(\log(1+t)=
                    \lim_{L\to\infty}\limsup_{M\to\infty} A_m=0 .
                                                                      \tag{2}
 \]
-Take the limits through eligible multipliers and meshes, with arbitrarily large eligible meshes at each multiplier. Then one can fix **one** such multiplier and have \(K_m<1/20\) on all sufficiently fine members of its indicated family. Since \(e^{1/20}<20/19<53/50\), this gives \(50Z_m^2<53Z_{2m}\). Section 4 states what would have to be proved about the actual law. No limit is asserted for that law here.
+Take the limits through eligible multipliers and meshes, with arbitrarily large eligible meshes at each multiplier. Then one can fix **one** such multiplier and have \(K_m<1/20\) on all sufficiently fine members of its indicated family. Indeed \(Z_m^2/Z_{2m}=e^{K_m}<e^{1/20}<1/(1-1/20)=20/19<53/50\), where the last comparison is \(1000<1007\). Thus \(50Z_m^2<53Z_{2m}\). Section 4 states what would have to be proved about the actual law. No limit is asserted for that law here.
 
 ## Labels
 
@@ -53,7 +53,7 @@ At the starting point use the two temporal layers incident to \(X_0\). Transport
 \[
                   S=\sqrt t\,[(X_0,X_0)+(Y_-,Y_+)].
 \]
-Conditioning on this single observation cancels the two interactions of \(X_0\) with its exterior. Hence \(I_1\) is at most the information between the full field and the observation. Each list of \(3V\) unit quaternions has squared norm \(3V\), so \(\|S\|^2\le24Vt\) in dimension \(n=24V\). Comparing the conditional normal of mean \(S\) and identity covariance with the fixed normal of covariance \((1+t)I_n\) and zero mean gives at most \(n\log(1+t)/2\) in mean divergence. Subtracting the output divergence gives the information. Thus
+Call the noisy observation \(W\). Each temporal plaquette carries weight proportional to \(\exp(t X_{0,e}\cdot Y_{\pm,e})\) in real unit quaternion coordinates. The cross terms in \(-\|S\|^2/2\) cancel precisely those interactions. Given \(W\), \(X_0\) and the exterior are therefore independent. Hence \(I_1\) is at most the information between the full field and the observation. Each list of \(3V\) unit quaternions has squared norm \(3V\), so \(\|S\|^2\le24Vt\) in dimension \(n=24V\). Comparing the conditional normal of mean \(S\) and identity covariance with the fixed normal of covariance \((1+t)I_n\) and zero mean gives at most \(n\log(1+t)/2\) in mean divergence. Subtracting the output divergence gives the information. Thus
 \[
                        E_1\le 2 I_1\le24V\log(1+t).
                                                                     \tag{4}
@@ -77,7 +77,7 @@ If \(0<A_m\le a/4\), let \(\delta=4A_m/a\le1\), and set
 \[
        x_j=\min\{x\in[h/J,h]:F(x)\le\delta(4/3)^j\}.
 \]
-These exist. Otherwise \(F(h)>\delta\) would imply \(A_m\ge\frac12\log(1+\delta)\ge\delta\log(2)/2>A_m\). For each \(x\) let \(N(x)\) count the violated thresholds. If \(N(x)=k\ge1\), then \(F(x)/\delta>(4/3)^{k-1}\). For \(k\ge2\) it follows that \(\log(1+F(x)/\delta)\ge k a/2\), and the same holds at \(k=1\) since \(\log 2>a/2\). By concavity, \(\log(1+y/\delta)\le\delta^{-1}\log(1+y)\) for \(y\ge0\). Integrating the lengths of the violated sets yields
+Continuity gives the minimum for each nonempty set. The sets are nonempty, using \(J\ge2\) for the next factor \(1/2\). Otherwise \(F(h)>\delta\) would imply \(A_m\ge\frac12\log(1+\delta)\ge\delta\log(2)/2>A_m\). For each \(x\) let \(N(x)\) count the violated thresholds. If \(N(x)=k\ge1\), then \(F(x)/\delta>(4/3)^{k-1}\). For \(k\ge2\) it follows that \(\log(1+F(x)/\delta)\ge k a/2\), and the same holds at \(k=1\) since \(\log 2>a/2\). By concavity, \(\log(1+y/\delta)\le\delta^{-1}\log(1+y)\) for \(y\ge0\). Integrating the lengths of the violated sets yields
 \[
  \sum_{j=0}^{J-1}x_j=h+\int_{h/J}^{h}N(x)\,dx
                         \le h+2h A_m/(a\delta)=3h/2.
@@ -90,14 +90,18 @@ The weighted cost in (5) is at most \(\beta\delta/(1-4\beta/3)=6\delta=24 A_m/a\
 
 ### 4. What would suffice on actual Wilson rings
 
-Take \(L\) large enough that the upper limit of \(A_m\) is strictly below \(a/1200\). Condition (2) permits this. At this **fixed** \(L\) the initial price in (1) tends to zero and the other term has upper limit strictly below \(1/20\). This proves the stated consequence. Neither an integral in a continuum model nor a choice of \(L\) depending on \(M\) enters the argument.
+Take \(L\) large enough that the upper limit of \(A_m\) is strictly below \(a/1200\). Condition (2) permits this. At this **fixed** \(L\) the initial price in (1) tends to zero and the other term has upper limit strictly below \(24/1200=1/50<1/20\). This proves the stated consequence. Neither an integral in a continuum model nor a choice of \(L\) depending on \(M\) enters the argument.
 
 For (2), the following two estimates suffice together.
 
 * For every fixed \(x\in(0,h]\), \(\lim_{L\to\infty}\limsup_{M\to\infty} F(x)=0\).
 * On \(h/J\le x\le h\), \(\log(1+F(x))\) is bounded above by a common integrable function on \((0,h]\), for all sufficiently large \(L\) and all sufficiently large \(M\) at each such \(L\).
 
-Indeed cut the integral at a fixed \(\epsilon>0\), use the integrable bound below it and \(F(\epsilon)\) above it. This includes any fixed polynomial upper envelope in \(1/x\), and even \(F(x)\le C\exp(Cx^{-\alpha})\) for \(0<\alpha<1\). The estimate never probes times below \(m^2h^2/(tJ^2)\). These statements concern absolute log returns averaged under the stationary marginal, without division by the number of spatial sites.
+Indeed, for this common bound \(g\), any fixed \(0<\epsilon<h\) and all sufficiently fine meshes at each such multiplier,
+\[
+ A_m\le h^{-1}\int_0^\epsilon g(x)\,dx+\log(1+F(\epsilon)).
+\]
+Use \(g\) only on the part above the actual lower endpoint \(h/J\), extending the bound down to zero by nonnegativity. Take the mesh upper limit first, then the multiplier limit, then \(\epsilon\downarrow0\). This includes any fixed polynomial upper envelope in \(1/x\), and even \(F(x)\le C\exp(Cx^{-\alpha})\) for \(0<\alpha<1\). The estimate never probes times below \(m^2h^2/(tJ^2)\). These statements concern absolute log returns averaged under the stationary marginal, without division by the number of spatial sites.
 
 One may use the invariant heat restricted also to reflection about the observed slice when evaluating \(H\). At each \(x\) the equilibrium conditional law is already reflection invariant, and so is its heat evolution. At the capacity level the same conclusion follows by symmetrizing every likelihood about this one slice. Its conditional expectation there is unchanged, the mean stays one and convexity of \(|dh|^2/h\) gives no larger energy. Thus the restricted supremum agrees. No one optimizer has to be symmetric about all intermediate slices.
 
