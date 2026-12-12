@@ -1,0 +1,8 @@
+--- YM-N21/reduce.rs
++++ YM-N21/print.rs
+@@ -548,0 +549,2 @@
++    println!("GROUP {name} hot_count={} hot_pair_se={:.17e} cold_count={} cold_pair_se={:.17e} floor={:.17e}",
++        a.len(), hot.errs[0], c.len(), cold.errs[0], floor);
+@@ -608,0 +611,2 @@
++    println!("DETAIL joint mean={:.17e} se={:.17e} low={:.17e} high={:.17e}",
++        joint.value, joint.se(), lo, hi);

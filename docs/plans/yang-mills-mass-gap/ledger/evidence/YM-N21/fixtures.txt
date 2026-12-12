@@ -1,0 +1,5 @@
+nonconstant two-replica law: affinity and mean reciprocal score = 7/8
+n=6 flat=pass full-vs-pair=pass locality=pass gauge=pass center-cuts=3/3
+n=8 flat=pass full-vs-pair=pass locality=pass gauge=pass center-cuts=3/3
+N21 high-index and Haar seed schedule fixtures pass
+median, zero-sign, clipping, two-replica score, reverse sign, paired weights and constant-pilot fixtures pass
