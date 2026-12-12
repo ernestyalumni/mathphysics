@@ -27,7 +27,7 @@ Then for the common real \(\beta\) defined by the zero-background continuous Fou
       |\beta_N(a)-\beta|&\le C\big(b^{-2}+|a|^2\log(2b)\big).
  \end{aligned}}                                                     \tag{1}
 \]
-In particular the error in the extensive term \(W\beta_N(a)/t\) is at most \(C b^2\log(2b)/t\), and the angular integral improves this to \(O(b^2/t)\) as specified in Section 5. At \(b\le C_0\sqrt t/(\log t)^{3/2}\) the two errors are respectively \(O((\log t)^{-2})\) and \(O((\log t)^{-3})\). This calculation treats the dependence of a specified Gaussian coefficient on the lattice and its background. Controlling the remainder of the nonlinear integral is a separate problem.
+In particular the error in the extensive term \(W\beta_N(a)/t\) is at most \(C b^2\log(2b)/t\), and the additive error in the angular integral is \(O(t^{-3}(\log t)b^2/t)\), of relative size \(O(b^2/t)\) against the full main term as specified in Section 5. At \(b\le C_0\sqrt t/(\log t)^{3/2}\) the two errors are respectively \(O((\log t)^{-2})\) and \(O((\log t)^{-3})\). This calculation treats the dependence of a specified Gaussian coefficient on the lattice and its background. Controlling the remainder of the nonlinear integral is a separate problem.
 
 ## Labels
 
@@ -99,7 +99,7 @@ Write \(P_a(k,p)\) for one summand from a row of (2), retaining both tensors in 
 For the first inequality the following details cover all four rows.
 
 * Nonzero grid distances are at least \(c/b\), so (3) applies with \(\delta_i\) up to constants, including at zero by the bounded conventions. Each background derivative of an inverse symbol costs one additional power of \(m^{-1}\).
-* For the first and third rows one can enlarge the order-one exponent to two. In the last row use \(\delta_i^{-1}\delta_l^{-1}\le(\delta_i^{-2}+\delta_l^{-2})/2\) for the two Jacobian multipliers.
+* The first row already has both exponents two. For the third row one can enlarge the order-one exponent to two. In the last row use \(\delta_i^{-1}\delta_l^{-1}\le(\delta_i^{-2}+\delta_l^{-2})/2\) for the two Jacobian multipliers.
 * In the cubic row \(|a|\le C/b\). By (5), the product of the two coefficients, with \(j'\) derivatives on it, is bounded by \(C(\max_i\delta_i)^2 m^{-j'}\). An undifferentiated factor is bounded by \(C\max_i\delta_i\) and a differentiated one by \(C\max_i\delta_i\,m^{-q}\) for its order \(q\ge1\). Thus the product removes one inverse square from the three covariance factors. This step uses the Wilson cubic.
 
 For the second inequality in (6), if the minimum does not belong to the pair in a term, replacing one of its two distances by the minimum only increases that term. Relabel with the smallest distance first.
@@ -122,7 +122,7 @@ By (6) at \(j=2\), pair independence and (7), the entire background Hessian of \
 
 We compare each normalized grid average at zero background with its continuous integral. At continuous arguments away from the singular sets, estimates (4)–(5) give (6) with **ordinary distances** \(d(q_i)\) in place of \(\delta_i\) and joint angle derivatives of any order \(0\le j\le3\). The same proof works because differentiating an argument \(k\pm p\) has bounded cost and the coefficients have bounded derivatives. In particular the products are integrable.
 
-Use a smooth periodic cutoff \(\chi_\varepsilon(q)\) that vanishes for \(d(q)\le\varepsilon\), equals one for \(d(q)\ge2\varepsilon\), takes values in \([0,1]\), and has derivatives at orders \(j\le3\) bounded by \(C_j\varepsilon^{-j}\). Construct it by radial scaling in the angle coordinates near zero for \(b\) large. Multiply the continuous zero-background summand by \(\prod_i\chi_\varepsilon(q_i)\) and extend by zero to obtain a smooth periodic function \(P^\sharp\). All values of the uncut continuous formula at nonsingular grid points agree with the grid formula.
+Use a smooth even periodic cutoff \(\chi_\varepsilon(q)\) that vanishes for \(d(q)\le\varepsilon\), equals one for \(d(q)\ge2\varepsilon\), takes values in \([0,1]\), and has derivatives at orders \(j\le3\) bounded by \(C_j\varepsilon^{-j}\). Construct it by radial scaling in the angle coordinates near zero for \(b\) large. Multiply the continuous zero-background summand by \(\prod_i\chi_\varepsilon(q_i)\) and extend by zero to obtain a smooth periodic function \(P^\sharp\). Use only the arguments present in the row. All values of the uncut continuous formula at nonsingular grid points agree with the grid formula. Indeed \(2\varepsilon<\pi/b\le\min_i(2\pi/N_i)\), so every nonzero grid argument has cutoff one.
 
 The change in either normalized average from cutting off is \(O(\varepsilon^2)\). For the continuous law, on the omitted region at least one \(d(q_i)\le2\varepsilon\). In the pair bound at order zero place a smallest distance first as in (6). The error is bounded by a constant times
 \[
@@ -130,7 +130,15 @@ The change in either normalized average from cutting off is \(O(\varepsilon^2)\)
                            d(q_i)^{-2} d(q_l)^{-2}\,dk\,dp
                                                     \le C\varepsilon^2 .
 \]
-Here \(dk\,dp\) denotes the normalized Haar measure and we used independence of each pair. On the grid use (6) with \(\delta_i\). The mass of \(d(q_i)\le2\varepsilon\) is \(O(1/W)=O(\varepsilon^4)\), yielding the same estimate. In particular that argument covers a bounded nonzero \(F_a(0)\) or a multiplier supported at zero.
+Here \(dk\,dp\) denotes the normalized Haar measure and we used independence of each pair. On the grid use (6) with \(\delta_i\). Place a smallest distance first before discarding the ordering restriction from each pair. For \(i\ne l\) the omitted contribution is then bounded using
+\[
+ \mathbb E_{\rm grid}\big[{\bf1}_{d(q_i)\le2\varepsilon}
+                \delta_i^{-2}\delta_l^{-2}\big]
+  =\mathbb E_{\rm grid}\big[{\bf1}_{d(q_i)\le2\varepsilon}
+                \delta_i^{-2}\big]\mathbb E_{\rm grid}\delta_l^{-2}
+  \le C W^{-1}\varepsilon^{-2}=O(\varepsilon^2)
+\]
+by the pair bijection and (7). The independence used here is for the full grid, before imposing any collision condition. In particular that argument covers a bounded nonzero \(F_a(0)\) or a multiplier supported at zero.
 
 For \(P^\sharp\), the derivative bound (6) holds with \(\delta_i\) for the angle derivatives through order three everywhere. Any positive-order cutoff derivative is supported where a distance is between \(\varepsilon\) and \(2\varepsilon\), costing at most \(C_j m^{-j}\). The bound elsewhere follows from (4)–(5) or vanishing. Divide the product of the two four-dimensional angle tori into periodic cells centered at the grid pairs. Each coordinate side length is one of \(2\pi/N_i\), and the cell diameter is \(O(\varepsilon)\). Throughout a cell each \(\delta_i\) is comparable to its center value by the distance inequality and the floor \(\varepsilon\), including for \(k\pm p\). Applying (6) at order three, (7) and pair independence **at the centers** gives
 \[
@@ -170,7 +178,7 @@ By (1) and the angle cap, \(\sup_{\mathcal A}|e_a|\le C b^2\log(2b)/t=o(1)\). We
 \]
 Thus it suffices to remove this part of the extensive coefficient **after** angular averaging when the additional multiplicative test is bounded by \(C(1+tS_0)\). The unweighted integral without the error and without that extra test is comparable to \(t^{-3}\log t\) after the \(W^3\) normalization by YM-R326 (10). Estimate (10) is additive in these units and permits bounded weights that vanish. It does not give a relative error for an arbitrary reweighting with small integral.
 
-By YM-R326 (2), \((1+tS_0)e^{-tS_0}L_a\le C e^{-tS_0/2}\) since \(\log^2(2b)=o(t)\). Use \(y_i=W^{1/4}\operatorname{Im}e^{a_i}\), so
+By YM-R326 (2), \((1+tS_0)e^{-tS_0}L_a\le C e^{-tS_0/2}\) since \(C\log(2b)\sqrt{S_0}\le t S_0/4+C^2\log^2(2b)/t\) and \(\log^2(2b)=o(t)\). Use \(y_i=W^{1/4}\operatorname{Im}e^{a_i}\), so
 \[
  S_0=2\sum_{i<j}|y_i\times y_j|^2,\qquad
   W^3 da\le C\,dy,\qquad |a|^2\le C b^{-2}|y|^2 .
