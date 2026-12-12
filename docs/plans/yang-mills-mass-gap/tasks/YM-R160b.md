@@ -1,0 +1,3 @@
+# YM-R160b | The signed score and a small-cost stress test
+
+Follow the R160 review by testing a biased two-state law at small cost. Seek a single family which starts at independence, stays below the Wilson test threshold, has an integrable matched response within the angle budget, and fails the simpler four-endpoint second-moment estimate by an unbounded factor. Check the exact score and any transfer realization. Separate smoothness of the half kernel from regularity of a possible step root. Derive the signed projection using the difference of the two single-slice laws and isolate the remaining interaction. No numerical experiment or physical claim.
