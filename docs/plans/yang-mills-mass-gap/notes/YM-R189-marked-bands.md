@@ -36,7 +36,7 @@ Keep the following coordinates for the intermediate calculation.
 * At every spatial layer of each band keep the wall edges, those with both endpoints on the walls. On every temporal step keep the links at wall vertices. Each wall link has its own coordinate, used just once even at intersections.
 * Keep all variables of \(A,B\), identifying the corresponding end-layer coordinates with the ones in those regions.
 
-Integrate out the remaining band variables. Each face of a closed block is a spatial face at some layer or a temporal face within its time interval. Give each face in the bands to one of its incident blocks, by any fixed rule. This includes the spatial faces at band ends. An interior variable that is integrated out occurs only in its own block. A shared face between spatial cells uses only wall links. A shared spatial face at a time seam uses end-slice links only. The unnormalized marginal density is therefore
+Integrate out the remaining band variables. Each face of a closed block is a spatial face at some layer or a temporal face within its time interval. Give each face in the bands to one of its incident blocks, by any fixed rule. This includes the spatial faces at band ends. An interior variable that is integrated out occurs only in its own block. A shared face between spatial cells uses only wall links. A shared spatial face at a time seam uses only the spatial links of that seam layer, an end of each adjacent time block. The unnormalized marginal density is therefore
 \[
          L_A(A)L_B(B)\prod_I L_I(w_I,a_I,b_I),                    \tag{2}
 \]
@@ -81,7 +81,7 @@ By (3), \(0\le G\le e^{-\eta+\delta_t}L\le L\) for large \(t\). For fixed observ
 
 Conditional on the path, independently for every block use mark \(0\) with probability \(G/L\) and mark \(1\) with probability \(D/L\). Call mark \(1\) a failure. There are no dyadic refinement labels or eligibility bits in \(\Lambda\). Even the marks remain unobserved. The joint law of retained variables and marks at fixed \(\Lambda\) has density given by (2) with \(G_I\) or \(D_I\) in place of \(L_I\) as prescribed by the marks, times the label indicators and a common normalization. This follows since the mark probabilities depend only on retained coordinates. The actual law is recovered on summing the marks.
 
-If the underlying full block price is at most \(s/2\), the path with representative wall has price at most \(s\) by (3) and its unmultiplied counterpart. It witnesses \(a\in E_*, b\in B_*\). Hence \(G/L\ge e^{-3\eta-\delta_t}\). When \(E_*\ne\varnothing\) but the normalizer of \(p_*\) is zero, \(B_*\) is Haar null by positivity. Such witnesses form a null event because the retained variables have a density and there are only finitely many tag and mesh choices. In summary, for \(H_I\) the event that the block's full price exceeds \(s/2\),
+If the underlying full block price is at most \(s/2\), the path with representative wall has price at most \(s\) by (3) and its unmultiplied counterpart. It witnesses \(a\in E_*, b\in B_*\). Hence \(G/L\ge e^{-3\eta-\delta_t}\). In particular \(1-G/L\le3\eta+\delta_t\le4\eta\) for sufficiently large \(t\) in the positive-normalizer case. When \(E_*\ne\varnothing\) but the normalizer of \(p_*\) is zero, \(B_*\) is Haar null by positivity. Such witnesses form a null event because the retained variables have a density and there are only finitely many tag and mesh choices. In summary, for \(H_I\) the event that the block's full price exceeds \(s/2\),
 \[
                \Pr(F_I=1\mid\text{path})\le C\eta+\mathbf1_{H_I}
                                    \quad\text{almost surely}.      \tag{6}
@@ -201,7 +201,7 @@ For the other direction, put \(b=2(1+qh)\), \(d=m/2-b>0\). Given the two full en
 \[
              T^b(a_1,a_2)T^d(a_2,a_3)T^b(a_3,a_4)T^d(a_4,a_1)/Z_m .
 \]
-Use the positive semidefinite diagonal bound on the two factors of length \(d\). The resulting product majorant across the two pairs integrates to at most \((\|T\|^b Z_d)^2/Z_m\). Relative entropy to the normalized majorant bounds the pair information from above. Here \(S_m\ge1\) and \(1\le S_{2d}\le S_d\) gives \(\log S_d\le2\log S_d-\log S_{2d}\), the strip cost at time \(d\) on the present spatial periods. YM-R165 applied at \(u\le d\) gives
+The unprojected transfer is positive semidefinite by the real tensor-power expansion of its exponential kernel with equal half-weights. It commutes with the orthogonal gauge projection. Thus \(T^d\) is positive semidefinite also at odd \(d\). Use the diagonal bound on the two factors of length \(d\). The resulting product majorant across the two pairs integrates to at most \((\|T\|^b Z_d)^2/Z_m\). Relative entropy to the normalized majorant bounds the pair information from above. Here \(S_m\ge1\) and \(1\le S_{2d}\le S_d\) gives \(\log S_d\le2\log S_d-\log S_{2d}\), the strip cost at time \(d\) on the present spatial periods. YM-R165 applied at \(u\le d\) gives
 \[
        k(\Lambda_X,\Lambda_Y)\le 2I(\Lambda_X;\Lambda_Y)
          \le4\log S_d-2\log S_m
@@ -209,7 +209,7 @@ Use the positive semidefinite diagonal bound on the two factors of length \(d\).
 \]
 Here \(K_u(t)\) has time \(u\) and spatial periods \(2u\) at the original coupling.
 
-Under the scaling of section 6 use one fixed positive integer multiplier before testing for frequent hits. Either \(k(\Lambda_X,\Lambda_Y)\le1/40\) or \(I(\Lambda_X;\Lambda_Y)\le1/80\) gives \(K_m\le1/20\) eventually by (16), sufficient for \(50Z_m^2\le53 Z_{2m}\). Conversely at a physical six-percent hit \(m_0=L_0M\ge512\) on that same mesh one has \((1699/100)K_{m_0}\le99/100\). Set \(m=6j m_0\), \(u=m/3\), with a sufficiently large fixed integer \(j\). Eventually \(u\le d\). YM-R134L gives \((1699/100)K_u(t)\le(99/100)^{2j}\). The remaining multiplier in (17) is fixed, so both label tests follow. For example \(j=600\) suffices using \((99/100)^{600}\le1/400\) from YM-R168. The length enlargement is chosen before frequency and may ensure even \(m\).
+Under the scaling of section 6 use one fixed positive integer multiplier before testing for frequent hits. Either \(k(\Lambda_X,\Lambda_Y)\le1/40\) or \(I(\Lambda_X;\Lambda_Y)\le1/80\) gives \(K_m\le1/20\) eventually by (16), sufficient for \(50Z_m^2\le53 Z_{2m}\). Conversely at a physical six-percent hit \(m_0=L_0M\ge512\) on that same mesh, using \(50Z_{m_0}^2\le53 Z_{2m_0}\) with spatial periods \(2m_0\) in both terms, one has \((1699/100)K_{m_0}\le99/100\). Set \(m=6j m_0\), \(u=m/3\), with a sufficiently large fixed integer \(j\). Eventually \(u\le d\). YM-R134L gives \((1699/100)K_u(t)\le(99/100)^{2j}\). The remaining multiplier in (17) is fixed, so both label tests follow. For example \(j=600\) suffices using \((99/100)^{600}\le1/400\) from YM-R168. The length enlargement is chosen before frequency and may ensure even \(m\).
 
 ## Not done / not checked
 
