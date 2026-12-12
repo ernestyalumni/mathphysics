@@ -81,7 +81,7 @@ There is also a truncated version. When \(R\le R_{\max}\), in the first charge o
 \[
                  N_{\rm tr}=\int\min(D_\Pi,e^{R_{\max}})\,d\mu .    \tag{5}
 \]
-The same diagonal built from the actual low subspace must be used. Below we may take \(R_{\max}=9R_0/4\) and substitute \(N_{\rm tr}\) in \(z_*\) as well. A sufficient bound on the ordinary rank avoids estimating any eigenfunction.
+The same diagonal built from the actual low subspace must be used. Below we may take \(R_{\max}=9R_0/4\) and substitute \(N_{\rm tr}\) in \(z_*\) as well. When using a larger value of \(R_0\) for the schedule, including the bound in Section 6, use \(R_{\max}\ge9R_0/4\) with that same enlarged value. A sufficient bound on the ordinary rank avoids estimating any eigenfunction.
 
 ### 3. The variational problem with both bounds active
 
@@ -195,9 +195,9 @@ Indeed after appending the same observation channel, disintegrate relative entro
 
 It follows that \(\overline\Phi_w(h)\ge3dz/4\). Meanwhile \(\overline D(h)\le R\) and \(\log(4 B N_\Lambda)\le z/5+z/32<z/4\) by \(z\ge z_*\). By (10),
 \[
-                 d\le9\sqrt{8R t Q_w/\Lambda}.
+                 d<9\sqrt{8R t Q_w/\Lambda}.
 \]
-Use weights proportional to \((2e^{2\sigma}+14e^{-2\sigma})^{-1}\) on growing bounded symmetric intervals. Then \(Q_w\to Q_*=4\sqrt{28}/\pi\) as in YM-R225. Since \(b_0^2=2t C_P Q_*\), the right side tends to \(27 b_0\sqrt{z/s}\), a contradiction. This proves (11). The same proof works with (5) provided \(R\le R_{\max}\) and \(z_*\) is adjusted accordingly.
+Use weights proportional to \((2e^{2\sigma}+14e^{-2\sigma})^{-1}\) on growing bounded symmetric intervals. Then \(Q_w\to Q_*=4\sqrt{28}/\pi\) as in YM-R225. Since \(b_0^2=2t C_P Q_*\), the right side tends to \(27 b_0\sqrt{z/s}\), a contradiction. This proves (11). The same proof works with (5) for \(32\log(4N_{\rm tr})\le z\) and \(9z/4\le R_{\max}\).
 
 ### 5. The screening pair and the continuous endpoint
 
@@ -211,7 +211,7 @@ The probability in \(\tau_j\) uses the physical joint law. The densities are inv
 As in YM-R222 Section 5, the joint law of \(X,C_r\) is dominated by \(e^{K_0}\) times a product of probabilities. This follows by bounding the two incoming kernels \(T^r(x,c_+)T^r(x,c_-)\) by the geometric means of their diagonals and applying the operator norm to the remaining power \(T^{m-2r}\). Push the first factor forward to the label. Splitting the excess log between the two product-to-marginal density ratios gives
 \(\tau_r(z)\le2e^{-(z-K_0)/2}\) for \(z\ge K_0\).
 
-For \(1\le z<R_0\) let \(k\) be minimal with \(2^k z\ge R_0\). Move from \(r\) to \(j=r+D_*\) using successive output thresholds \(2^{k-1}z,\ldots,z\). At a threshold \(y<z_*\) use the individual Poincaré step YM-R222 (8) averaged over the labels, with distance \(\lceil11 b_0\sqrt y\rceil\) and error \(e^{-y/2}\). At \(y\ge z_*\) use (11) with distance \(\lceil28 b_0\sqrt{y/s}\rceil\). All output thresholds are strictly below \(R_0\). The total rounding loss is at most \(P_0\), and the square roots of a doubling list below \(U\) sum to at most \(\sqrt{2U}/(\sqrt2-1)\). This yields the bound \(D_*\) in (2). Extra distance may be assigned to the first step.
+For \(1\le z<R_0\) let \(k\) be minimal with \(2^k z\ge R_0\). Move from \(r\) to \(j=r+D_*\) using successive output thresholds \(2^{k-1}z,\ldots,z\). At a threshold \(y<z_*\) use the individual Poincaré step YM-R222 (8) averaged over the labels, with \(b_0=b(C_P)\) in the notation of YM-R225 and distance \(\lceil11 b_0\sqrt y\rceil\) and error \(e^{-y/2}\). At \(y\ge z_*\) use (11) with distance \(\lceil28 b_0\sqrt{y/s}\rceil\). All output thresholds are strictly below \(R_0\). The total rounding loss is at most \(P_0\), and the square roots of a doubling list below \(U\) sum to at most \(\sqrt{2U}/(\sqrt2-1)\). This yields the bound \(D_*\) in (2). Extra distance may be assigned to the first step.
 
 Here is the full error sum, since the high-threshold error in (11) differs from the one in YM-R225. The initial term is at most \(2e^{-3z/8}\). The low-step errors sum to at most \(3 e^{-z/2}\) by the geometric bound starting at \(z\ge1\). If there are high steps, let \(w\) be their smallest threshold. Their errors sum to at most
 \[
@@ -244,11 +244,17 @@ Set \(m=LM\) even, \(r=bM\) for positive integer multipliers \(L>2b\), and \(t\s
                            \Lambda=s_L/C_P,\qquad D_L=o(L^2).
  \end{split}                                                       \tag{13}
 \]
-Only \(K_r\) uses the smaller spatial sides \(2r\). The coefficient and spectral count are on the larger ring at the same parameters. The last condition may use (5) with \(R_{\max}=9R_0/4\), or a larger cap. By YM-R165 (1) and \(1\le S_{2r}\le S_r\),
+Only \(K_r\) uses the smaller spatial sides \(2r\). The coefficient and spectral count are on the larger ring at the same parameters. The upper bound \(D_L\) is independent of \(M\) along the hits. The last condition may use (5) with \(R_{\max}\ge9R_0/4\) for the value used in the schedule. By YM-R165 (1) and \(1\le S_{2r}\le S_r\),
 \[
                R_0\le\max\{1,8(2L/b-1)^3 B_0\}.
 \]
-Thus \(P_0=O(1+\log L)\), \(b_0=c_A M\), and the term from \(\sqrt{z_*}\) in (2) divided by \(LM\) tends to zero. If \(s_L/L\to\infty\), the remaining square-root term divided by \(LM\) also tends to zero. For \(s_L=cL\) it suffices to choose the fixed \(c\) with
+Thus \(P_0=O(1+\log L)\), \(b_0=c_A M\), and, writing \(\overline R_L\) for the displayed upper bound, a sufficient strict margin at any fixed \(L\) is
+\[
+ \frac{c_A}{L}\left(38\sqrt{\min(32(D_L+\log4),\overline R_L)}
+                   +96\sqrt{\overline R_L/s_L}+196\right)
+                                  <1/2-b/L .
+\]
+Indeed the remainder from \(P_0\) and integer rounding divided by \(LM\) vanishes along that fixed multiplier as \(M\to\infty\). The first and last terms on the left tend to zero when \(L\) increases. If \(s_L/L\to\infty\), the remaining square-root term divided by \(LM\) also tends to zero. For \(s_L=cL\) it suffices to choose the fixed \(c\) with
 \[
                         96\cdot 8\,c_A\sqrt{B_0/(c b^3)}<1/2 .
 \]
