@@ -6,7 +6,7 @@ For the actual four-dimensional periodic fundamental \(SU(2)\) Wilson measure, t
 \[
                          0<t<\sqrt{10/107}.
 \]
-Here the weight per face is \(e^{-t(1-\operatorname{Re}U_p)}\) with \(\operatorname{Re}U_p=\operatorname{ReTr} U_p/2\) in the fundamental matrix convention. In particular we obtain \(K_m<\log(53/50)\) for \(0<t\le3/10\) and even \(m\ge2^{21}\). This is a conservative finite bound. At zero coupling the transfer is rank one.
+Here the weight per face is \(e^{-t(1-\operatorname{Re}U_p)}\) with \(\operatorname{Re}U_p=\operatorname{ReTr} U_p/2\) in the fundamental matrix convention. In particular, conditional on the reduction in YM-R187, we obtain \(K_m<\log(53/50)\) for \(0<t\le3/10\) and even \(m\ge2^{21}\). This is a conservative finite bound. At zero coupling the transfer is rank one.
 
 The main estimate is a logarithmic Sobolev inequality on the whole four-dimensional field. A parity matching selects exactly one link of every plaquette. Integrating those links gives a uniform curvature estimate on the others. We retain the variation of the conditional measures when passing back to the whole field. There is also a shorter proof at \(t<1/12\) by setting two layers of temporal links to identity before estimating the curvature.
 
@@ -14,7 +14,7 @@ At physical running \(t\sim a\log M\) neither fixed-coupling estimate suffices. 
 
 ## Labels
 
-**conjectured**. Paper calculation from a parallel Codex investigation. We use YM-R187 as a conditional reduction and give the new estimates below. The numerical constants are algebraic bounds. No measurement or formal replay.
+**conjectured**. Paper calculation from a parallel Codex investigation. We use YM-R187 as a conditional reduction and give the estimates below. The binary matching and tilted covariance have precedents in Deep Bhattacharjee, Ushashi Bhattacharya and James Montgomery Lockwood, *Mass Gap of Four-Dimensional Lattice Yang–Mills Theory for Every Compact Simple Group*, Hexagon preprint 2610.00341v4, Appendix A, Table III, p. 58 and Appendix I, Lemma 123, p. 63. See YM-R211 for version and axis conventions. We integrate the selected links on periodic lines. The numerical constants are algebraic bounds. No measurement or formal replay.
 
 For context, YM-R133 gives a different periodic transport estimate for \(0<t<2/7\) under the chordal estimate there. Our argument uses neither that estimate nor a presumed Wilson mass. The direct curvature range agrees in normalization with the small parameter condition of Hao Shen, Rongchan Zhu and Xiangchan Zhu, *A Stochastic Analysis Approach to Lattice Yang–Mills at Strong Coupling*, arXiv:2204.12737, equations (1.2)–(1.3), including the positive plaquette convention in Section 1.1. See also YM-R07. For \(N=2\), their \(N\beta\operatorname{ReTr}U_p\) gives \(t=4\beta\). We do not use their conclusions as input or claim a comparison with every known strong-coupling result.
 
@@ -46,7 +46,7 @@ We first prove
 \]
 The first bound needs no logarithmic Sobolev input. Varying all \(N\) observed links in the positive integral for \(w_n\) changes at most \(6N\) plaquette prices by at most two each. Thus \(\min w_n\ge e^{-12tN}\) by normalization. By YM-R187 (9), \(\Delta\log w_n\ge-18tN\). This also follows by taking the conditional expectation of the log-integrand Laplacian and adding the nonnegative conditional gradient variance. Each occurrence of a link is linear in its quaternion coordinates and the spherical Laplacian of such a function is minus three times the function.
 
-Multiplication by \(\sqrt{w_n}\) conjugates \(L_n\) to the nonnegative Haar Laplacian plus potential \(|\nabla\log w_n|^2/4+\Delta\log w_n/2\ge-9tN\). Hence its conjugated heat kernel is bounded above by \(e^{9tNv}\) times the Haar kernel at time \(v\), by scalar heat comparison. The latter has constant diagonal at most \((\sqrt{2\pi}\,v^{-3/2})^N\) by the one-sphere sum in YM-R187 (10). Returning to the kernel against \(\eta_n\) costs \(1/w_n\) on the diagonal. Its diagonal is the squared row \(L^2\) norm at time \(v/2\), proving the first bound.
+Multiplication by \(\sqrt{w_n}\) conjugates \(L_n\) to the nonnegative Haar Laplacian plus potential \(|\nabla\log w_n|^2/4+\Delta\log w_n/2\ge-9tN\). Hence its conjugated heat kernel is bounded above by \(e^{9tNv}\) times the Haar kernel at time \(v\), by scalar heat comparison. The latter has constant diagonal at most \((\sqrt{2\pi}\,v^{-3/2})^N\) by the one-sphere sum in YM-R187 (10). Indeed \(\sum_{k\ge1} k^2 e^{-(k^2-1)v}\le e^v(\sqrt\pi/(4v^{3/2})+1/(ev))\) by the integral plus the maximum of the unimodal summand before the factor \(e^v\). This is at most \(\sqrt{2\pi}\,v^{-3/2}\) for \(0<v\le1\). Returning to the kernel against \(\eta_n\) costs \(1/w_n\) on the diagonal. Its diagonal is the squared row \(L^2\) norm at time \(v/2\), proving the first bound.
 
 To see the second bound, use the Gross calculation on invariant functions. The rotations preserve the form and commute with the semigroup. For positive invariant \(u=P_s f\) and \(q(s)=1+e^{2s/C}\),
 \[
@@ -63,7 +63,7 @@ suffices, since \(\log(51/50)\ge1/51\).
 
 ### 2. Direct estimate with two crossing layers removed
 
-Set just the temporal links of the two crossing layers to identity. Keep all other links as product Haar coordinates tilted by the Wilson weight. These link sets are disjoint and form a forest, since both arms have distinct inner and outer slices. Integrating the other coordinates gives exactly (2) of YM-R187. In each arm the crossing has become \(D_{\rm tem}\) and the remaining layers supply the projected powers. In particular the pullback of a four-slice function to this larger product is an isometry for both \(L^2\) and the integrated squared gradient.
+Set just the temporal links of the two crossing layers to identity. Keep all other links as product Haar coordinates tilted by the Wilson weight. These link sets are disjoint and form a forest, since both arms have distinct inner and outer slices. Integrating the other coordinates gives exactly (2) of YM-R187. We use the YM-R187 transfer factorization with equal half-weights for the spatial plaquettes, \(D_{\rm tem}\Pi=\Pi D_{\rm tem}=T\) for the Haar site projection \(\Pi\), and normalizing partition function \(\operatorname{Tr}T^m\) in that lift. In each arm the crossing has become \(D_{\rm tem}\) and the remaining layers supply the projected powers. In particular the pullback of a four-slice function to this larger product is an isometry for both \(L^2\) and the integrated squared gradient.
 
 For a geodesic with link velocities \(v_e\) the absolute second derivative of one real plaquette is at most
 \[
@@ -159,7 +159,7 @@ Since \(|U_i|^2+|D_i|^2=2(|a-b|^2+|b-c|^2)\), this yields
 \]
 The bracket is nonnegative because the sum of the two squared differences is at most \(3E_i\), directly from (5). Already discarding the corner loss gives, after summing over the six occurrences per residual link, the upper Hessian bound \(27t^2\) for (4).
 
-To keep the loss, at each lattice vertex write \(V_e\) for the left velocity of an incident residual edge oriented **away** from that vertex. Reversal has velocity \(V_{\bar e}=-\operatorname{Ad}_{U_e^{-1}}V_e\). At the junction of two successive route edges \(e,f\), the squared difference of the two transported velocities is
+To keep the loss, at each lattice vertex write \(V_e\) for the left velocity of an incident residual edge oriented **away** from that vertex. Reversal has velocity \(V_{\bar e}=-\operatorname{Ad}_{U_e^{-1}}V_e\). At a junction let \(e,f\) now follow the route, so \(\bar e,f\) both point away from the junction. The squared difference of the two transported velocities is
 \[
            |V_e-\operatorname{Ad}_{U_e}V_f|^2
                         =|V_{\bar e}+V_f|^2 .
@@ -191,7 +191,7 @@ For each route \(|p'_i|^2\le3 E_i\). Thus \(|w'_e|^2\le18\sum_i E_i\), and summi
 \[
             \sup_y|\nabla_y h_{v_x}|^2\le108t^2 |v_x|^2.
 \]
-If \(L^2\) denotes this last upper bound, conditional (1) applied to \(e^{z h_{v_x}/2}\) gives
+Put \(L^2=108t^2|v_x|^2\). Conditional (1) applied to \(e^{z h_{v_x}/2}\) gives
 \[
   \log\mathbb E_y e^{z(h_{v_x}-\mathbb E_y h_{v_x})}
                            \le z^2 L^2/(2\rho_Y).
@@ -284,9 +284,9 @@ In particular it suffices that
                          \frac{L}{4D_0}\ge
                    H_0+\log4+1+4/\alpha+\log50 .                     \tag{12}
 \]
-For example, if \(H_0=\log4+b\log(1+L)\) and (11) holds for arbitrarily large fixed \(L\) at arbitrarily fine applicable meshes for each such \(L\), one fixed \(L\) suffices for (12) and the strip test on its meshes. A specific \(L\) satisfying (11)–(12) also suffices. Nothing requires taking \(L\) to infinity along the mesh sequence.
+The term \(4/\alpha\) on the right already ensures \(\tau\ge2s_*\). For example, if \(H_0=\log4+b\log(1+L)\) and (11) holds for arbitrarily large fixed \(L\) at arbitrarily fine applicable meshes for each such \(L\), one fixed \(L\) suffices for (12) and the strip test on its meshes. A specific \(L\) satisfying (11)–(12) also suffices. Nothing requires taking \(L\) to infinity along the mesh sequence.
 
-A lower bound by \((t/(D_0M))({\rm Ent}_{\eta_n}(g^2)-H_0)_+^{1+\alpha}\) on \(\mathcal E(g)\) for nonnegative invariant \(\|g\|_2=1\) would imply the second part of (11) by Jensen on a support of measure \(r\). Only the small-support version is needed. The extra input is relevant precisely when a single ordinary variance bound leaves many independent modes, as in YM-R184.
+A lower bound by \((t/(D_0M))({\rm Ent}_{\eta_n}(g^2)-H_0)_+^{1+\alpha}\) on \(\mathcal E(g)\) for nonnegative invariant \(\|g\|_2=1\) would imply the second part of (11) by Jensen on a support of measure \(r\). Only the small-support version is needed. This is a strong demand. Even a full logarithmic Sobolev inequality at the same scale gives only a linear log bound by this Jensen argument. On a Gaussian coordinate of variance one, tests supported beyond distance \(R\) can have Rayleigh quotient of order \(R^2\). Take a fixed smooth bump in the rescaled variable \(R(x-R)\) supported in \((0,1)\). The density varies by a bounded factor there, and the log reciprocal of the support probability is also of order \(R^2\). Hence the superlinear profile in (11) requires a separate justification. This example does not establish the tails of the Wilson marginal. The extra input is relevant precisely when a single ordinary variance bound leaves many independent modes, as in YM-R184.
 
 ### 8. Analytic inputs for source checking
 
