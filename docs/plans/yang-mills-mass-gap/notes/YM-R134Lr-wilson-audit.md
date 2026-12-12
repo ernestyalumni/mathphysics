@@ -2,7 +2,7 @@
 
 ## Result
 
-Accept the two finite implications of YM-R134L at source revision `133c0af9`, with exposition and transcript at `199b7a24. The sample margin is eventual for each fixed set of parameters. No physical starting inequality has been proved.
+Accept the two finite implications of YM-R134L at source revision `133c0af9`, with exposition and transcript at `199b7a24`. The sample margin is eventual for each fixed set of parameters. No physical starting inequality has been proved.
 
 For a fixed gauge datum and a fixed isotropic `β ≥ 0`, write \(Z(t,s)\) for the full normalized product-Haar integral of \(\exp(-\beta\,\mathrm{spaceEnergy})\) on sides \(t,s,s,s\). Write \(K_m=2\log Z(m,2m)-\log Z(2m,2m)\). The exact quantitative reading follows in the evidence.
 
@@ -50,6 +50,10 @@ Under `ledger/evidence/YM-R134Lr`, `endpoint.txt` and `orientations.txt` archive
 - A field with a single marked positive link of direction \(k\) and group value \(g\) costs \(6\,\mathrm{price}(g)\) if each other side is at least two. The marked side itself may have period one. For each of the three transverse axes the two contributing base points are the marked vertex and its backward neighbor. The ordered plane has \(g,g^{-1}\) when \(k\) is the first slot, with the signs exchanged in the second slot. `first_slot` and `second_slot` inspect the loop before using the price. The simplifications use `Gauge.price_one` and `Gauge.price_inv`. A side of two is allowed because the two base points are distinct.
 - For a concrete witness take all sides two, the origin and \(g=-I\) in the fundamental representation of \(SU(2)\). The price is 2 and the energy is 12, whereas counting each orientation twice gives 24. Taking only the marked side down to one preserves the witness. These are paper instantiations. The theorems for general gauge data include the trivial group and make the exclusion of twelve prices conditional on a positive price.
 
+### A separate paper check of factor order
+
+The six-price check cannot distinguish a swap of neighboring factors. To distinguish the group-valued loops, take a base point \(z\), distinct axes \(i<j\), all sides two, and set \(U_i(z)=i_{\mathbb C}\sigma_1,\ U_j(z+e_i)=i_{\mathbb C}\sigma_2\). Every other link is the identity. The ordered product is \(-i_{\mathbb C}\sigma_3\) by \(\sigma_1\sigma_2=i_{\mathbb C}\sigma_3\), while the swap gives \(+i_{\mathbb C}\sigma_3\). The two prices coincide. For a price-sensitive check add \(U_i(z+e_j)=i_{\mathbb C}\sigma_3\). Its inverse is the third factor. The two products become \(-I\) and \(I\), of prices 2 and 0. These explicit examples concern the single plaquette at \(z\). They do not compute the rest of the action and are outside the kernel replay.
+
 ### Referee records
 
 | Scope | SHA-256 of original response |
@@ -65,4 +69,4 @@ A single nonidentity factor cannot test general noncommutative factor ordering. 
 
 ## Resume here
 
-Check noncommuting loops with at least two active links at group level. When quoting a calibration, keep its minimum side, endpoint, prefactor and rate together. For a returning-scale application, verify the scale, frequent seed and matching hypotheses separately.
+Formalize the noncommuting diagnostic at group and price level. When quoting a calibration, keep its minimum side, endpoint, prefactor and rate together. For a returning-scale application, verify the scale, frequent seed and matching hypotheses separately.
