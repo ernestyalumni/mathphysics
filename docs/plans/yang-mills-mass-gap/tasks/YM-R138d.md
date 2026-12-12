@@ -1,0 +1,5 @@
+# YM-R138d | Independent diagonal calibration
+
+Use the design of YM-R138b at 0ec4bdd2 and the manuscript at 834ab6b3. Freeze the independent implementation before running it. The referee sees the design and the paper, but neither the earlier programs nor their output files. The paper includes selected predictions. This is a new implementation, not a blind prediction of the slack.
+
+Check the eleven positive margins using exact rational arithmetic and a third logarithm enclosure, based on range reduction to the interval from one half to one, followed by positive Taylor sums and a geometric tail. Bound the fifth root from above by the proposed tangent, test the uniform derivative bound and cross-check it on a finite grid. Neither the grid nor the bisection cross-check substitutes for the uniform argument. Check both fixed multipliers. Predict strict signs, agreement with the two earlier enclosures and nonzero exit on a failed comparison. Preserve failures. Only the numerical calibration is at issue, with no inference about the physical input.
