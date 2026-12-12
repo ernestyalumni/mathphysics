@@ -1,0 +1,5 @@
+# YM-R165r | Replay and scope of the spatial cost comparison
+
+Start from YM-R165 at 08528b3a with additions at 943ed700 and baseline at 2518c008. Rebuild a fresh stage from the pin. Require a different family to initiate a single new compilation of the public materials and audit the returned transcript, the additions, the definitions of the original boxes and the verifier. Use the prescribed pinned isolated environment, investigator-supplied staging and fixed tools only. Record failures.
+
+Expect exactly the same staged sources, axiom reports, prefix hash and complete SHA-256 as in YM-R165. Predict rejection of four altered transcripts, changing a baseline digest, changing an axiom for wilson_rectangle, dropping the last line and adding an extra line. Distinguish the formal finite comparison and conditional filter implication from the smaller side cold input and the paper conclusions at physical tuning. Audit arbitrary times and the direction of all inequalities. No physical seed claim.
