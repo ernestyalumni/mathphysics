@@ -29,7 +29,13 @@ To see this, slice first in the twist direction. In each single slab the lower a
  \operatorname{Tr}A_s^{N_j}=\mathcal Z_0(R_{j,s}a),\qquad
  \mathcal Z_b(a)\le\prod_{s=0}^{N_j-1}\mathcal Z_0(R_{j,s}a)^{1/N_j}.
 \]
-For the first axis use the chosen seam. The closed transverse signs preserve each inner price separately, giving the final unitary \(H_b\) in \(\operatorname{Tr}(A_0\cdots A_{N_j-1}H_b)\). Hölder uses \(\|H_b\|_\infty=1\) and needs no commutation. All later steps have \(b=0\). For different axes the pattern replacements commute. After four steps a choice \((s_1,\ldots,s_4)\) gives the constant pattern \(a(s_1,\ldots,s_4)\) with exponent \(1/W\). For instance one exceptional cell therefore gives one factor at its exceptional coupling and \(W-1\) at the other coupling, all to the same power. The links in a repeated pattern remain coupled through the full integral. No independence between cells was used. This proves (2) for either parity. Dividing by \(Z(t)\) proves (1).
+For the first axis use the chosen seam. The closed transverse signs preserve each inner price separately, giving the final unitary \(H_b\) in \(\operatorname{Tr}(A_0\cdots A_{N_j-1}H_b)\). Hölder uses \(\|H_b\|_\infty=1\) and needs no commutation. All later steps have \(b=0\). For different axes the pattern replacements commute. After four steps a choice \((s_1,\ldots,s_4)\) gives the constant pattern \(a(s_1,\ldots,s_4)\) with exponent \(1/W\). For instance one exceptional cell therefore gives one factor at its exceptional coupling and \(W-1\) at the other coupling, all to the same power. The links in a repeated pattern remain coupled through the full integral. No independence between cells was used. Explicitly the first Hölder bound is
+\[
+ |\operatorname{Tr}(A_0\cdots A_{N_j-1}H_b)|
+ \le \|H_b\|_\infty \prod_s\|A_s\|_{N_j}
+ = \prod_s(\operatorname{Tr}A_s^{N_j})^{1/N_j}.
+\]
+The center multiplication commutes with spatial site gauges. This proves (2) for the untwisted law and the specified closed seam, without a parity condition. Dividing by \(Z(t)\) proves (1).
 
 Here is a self-contained uniform estimate when \((\log t)/m\) is bounded and \(m\) is a box side. Let \(V=W/m\) and \(j(s)=\int e^{-s(1-\operatorname{Re}u)}\,du\). The sphere radial integral gives \(j(s)\le C(1+s)^{-3/2}\), by \(1-\cos\theta\ge2\theta^2/\pi^2\) and \(\sin\theta\le\theta\). Drop all the spatial prices and one layer of temporal prices. For fixed temporal links, integrate spatial links successively starting at an open end of the remaining chain. Each integration across an edge produces \(j(s)\), giving \(Z(s)\le j(s)^{3V(m-1)}\). For a lower bound, set a spanning tree to identity by Haar changes of variables. There are \(3W+1\) independent chord coordinates in the reference measure. Requiring them within chord distance \(t^{-1/2}\) of the identity has probability at least \((c t^{-3/2})^{3W+1}\). Each plaquette has \(t c_p\le8\) there by the triangle inequality. Hence
 \[
@@ -41,7 +47,7 @@ When \((\log t)/m\le A\), (1) therefore gives
             \mathbb E_t e^{\gamma t\sum_{p\in L}c_p}
                          \le e^{C_{\gamma,A}|L|}                 \tag{4}
 \]
-with an absolute choice for each fixed \(\gamma,A\). The same is true for the signed comparison specified above. Alternatively the **total** neutral moment of YM-R83d, uniform plaquette curvature, would remove the bound on \((\log t)/m\) in (4). The physical argument here needs only (3).
+with \(C_{\gamma,A}=4(C_\gamma+6A)\) sufficient. The same is true for the signed comparison specified above. Alternatively the **total** neutral moment of YM-R83d, uniform plaquette curvature, would remove the bound on \((\log t)/m\) in (4). The physical argument here needs only (3).
 
 ### 2. A conditional erasure inequality
 
@@ -88,7 +94,7 @@ For any crossing in (5), \(1-X'_e\cdot Y'_e\) is the temporal plaquette price in
 \]
 All other factors and the test now have exactly their lifted forms with \(\widetilde Y\). The temporal Haar factors integrate to one. This proves equality against every such test, including the exponential of a sum over any prescribed subcollection on the finite lattice. Simultaneous old and new interior rotations in section 2 preserve these same prices.
 
-First suppose each erased edge has a three-edge detour around one old plaquette lying in \(R\) apart from the erased edge. Use no gauge fixing and take the detours as anchors, with orientation adjusted. Then \(|X_e-z_e|^2=2c_{p(e)}\) and \(|Y_e-X_e|^2\) is twice the corresponding temporal price. With distinct faces in the sum, the old detours use at most \(k\) faces, each with multiplicity at most four. Thus each of the two sums defining \(G\) is bounded by \(16t\sum_{p\in L}c_p\), \(|L|\le2k\), and (4) gives
+First suppose each erased edge has a three-edge detour around one old plaquette lying in \(R\) apart from the erased edge. Use no gauge fixing and take the detours as anchors, with orientation adjusted. Then \(|X_e-z_e|^2=2c_{p(e)}\) and \(|Y_e-X_e|^2\) is twice the corresponding temporal price. With distinct faces in the sum, the old detours use at most \(k\) faces, each with multiplicity at most four. In fact no face can serve two erased edges if all three other links must be retained. Thus each of the two sums defining \(G\) is bounded by \(16t\sum_{p\in L}c_p\), \(|L|\le2k\), and (4) gives
 \[
                    p\le\exp(C k-c b).                           \tag{7}
 \]
@@ -104,12 +110,12 @@ For a loop bounding such a rectangle the chord distance from identity is at most
  \left|1-\prod_{j=1}^a h_j U_{p_j}^{\pm1} h_j^{-1}\right|^2
  \le \left(\sum_{j=1}^a |1-U_{p_j}|\right)^2
  \le 2a\sum_{j=1}^a c_{p_j}.
-\] Only \(xy,xz\) faces at fixed interior transverse coordinate are used, at most \(2r(r+1)^2\) in total. In a tangential strip each face fixes the transverse coordinate and the tangential edge interval, leaving at most \(r\) choices of terminal \(x\)-level. In the last-edge rectangles the \(xy\) face fixes \(z\), leaving at most \(r\) choices of the terminal \(y\)-level, and no \(xz\) faces occur there. Thus multiplicity is at most \(2r\) across the two lists, and \(2(r+1)^2(2r)\le4(r+1)^3\). Thus
+\] Only \(xy,xz\) faces at fixed interior transverse coordinate are used, at most \(2r(r+1)^2\) in total. In a tangential strip each face fixes the transverse coordinate and the tangential edge interval, leaving at most \(r\) choices of terminal \(x\)-level. In the last-edge rectangles the \(xy\) face fixes \(z\), leaving at most \(r\) choices of the terminal \(y\)-level, and no \(xz\) faces occur there. Thus multiplicity is at most \(2r\) across the two lists, and \(2(r+1)^2(2r)\le4(r+1)^3\). One may even use \(2(r^2+r(r+1)r)=2r^2(r+2)\) by counting area times multiplicity separately in the two lists. Thus
 \[
        \sum_{e\in B}|X'_e-z_e|^2
                   \le 4(r+1)^3\sum_{\rm spatial}c_p .
 \]
-Use \(|Y'_e-z_e|^2\le2|Y'_e-X'_e|^2+2|X'_e-z_e|^2\). For the larger face set \(L\) including the \(k\) temporal plaquettes, both defining sums of \(G\) are bounded by \(8(r+1)^3t\sum_{p\in L}c_p\), with \(|L|\le5(r+1)^3\). Hence
+Use \(|Y'_e-z_e|^2\le2|Y'_e-X'_e|^2+2|X'_e-z_e|^2\). For the larger face set \(L\) including the \(k\) temporal plaquettes, both defining sums of \(G\) are bounded by \(8(r+1)^3t\sum_{p\in L}c_p\), with \(|L|\le5(r+1)^3\). The same random upper bound controls the maximum of the two defining sums, so a single tail event suffices, as it did in (7). Hence
 \[
             p\le\exp\!\left(C(r+1)^3-\frac{c b}{(r+1)^3}\right). \tag{8}
 \]
@@ -132,7 +138,7 @@ Indeed the first term of (6) divided by \(F_n\) is \(O(M^{-1+2\delta}(\log M)^3)
 \[
        \left(8C c_0^3-\frac{c\delta}{8c_0^3}\right)\sqrt{\log M}.
 \]
-For \(128C c_0^6\le c\delta\) this coefficient is strictly negative. All constants here use the fixed bound \(A\) in (4), which exists on the stated trajectory. The binary entropy and polynomial factors in \(\log M\) are absorbed by reducing \(c_1\). The error is the loss \(F_n-I(U;R)\) as a fraction of \(F_n\). There is no union bound over field samples, and choosing the hole as a function of the observed field is not covered.
+For \(128C c_0^6\le c\delta\) this coefficient is strictly negative. All constants here use the fixed bound \(A\) in (4), which exists on the stated trajectory. In the complete hole case \(tk=O((\log M)^{3/2})\). The binary entropy and polynomial factors in \(\log M\) are absorbed by reducing \(c_1\). The error is the loss \(F_n-I(U;R)\) as a fraction of \(F_n\). There is no union bound over field samples, and choosing the hole as a function of the observed field is not covered.
 
 ## Not done / not checked
 
