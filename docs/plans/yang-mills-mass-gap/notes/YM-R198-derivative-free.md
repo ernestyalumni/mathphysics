@@ -103,7 +103,7 @@ Let \(V=(2m)^3,\ N=O(V),\ w=O(1)\). For \(t\sim a\log m\), \(a>0\), use \(H_t=O(
               \lim_{m\to\infty}\frac{\kappa D}{\log m}
                                 =\sqrt{c/6}.
 \]
-For fixed \(c>54\) this is strictly greater than three. The first term of (6) then goes to zero. For example, \(\log H_t\sum_i p_i^{\rm bad}\le1/50\) would give \(K_m<1/20\) eventually on those hits. This comparison works also on a frequent set of applicable meshes with a fixed \(L\) in \(m=LM\). No execution or estimate of this physical test is supplied.
+For fixed \(c>54\) this is strictly greater than three. The first term of (6) then goes to zero. For example, \(\log H_t\sum_i p_i^{\rm bad}\le1/50\) would give \(K_m<1/20\) eventually on those hits. This comparison works also along arbitrarily fine applicable meshes with a fixed \(L\) in \(m=LM\). In the full Poincaré version the empty prefix must eventually be good under this budget. Its failure probability is zero or one and \(H_t\to\infty\) since \(e^{-6t}j(6t)\to0\) by dominated convergence. Thus (1) then forces all normalized correlations across every fixed positive fraction of the time period to vanish. No physical estimate of this strength is supplied.
 
 At \(0<t\le7/20\) use the residual-link collar of YM-R196 Section 5 with \(w=1,\ N\le11V\). Every prefix has coefficient at most 27 by its conditional variance calculation. Thus \(\kappa\ge13/50\), \(H_t-1\le e^{6t}-1<8\) and
 \[
@@ -119,7 +119,7 @@ Indeed, let \(\psi_0>0\) be the normalized top eigenfunction and \(\psi\) a real
 \[
       \psi_0(x)\,(T/\|T\|)^d(x,y)\,\psi_0(y).
 \]
-In the periodic formula the long arc divided by its top power converges in Hilbert–Schmidt norm to the top projector by the spectral theorem, and the normalized partition function converges to one. The short arc is Hilbert–Schmidt, so bounded tests pass to this limit by Cauchy. In that law each \(f\) has mean zero and variance one and the correlation at distance \(d\) equals \(r^d\). Apply (1) to the two single-slice observables on the long torus, take this limit, then take \(d\)-th roots and let \(d\to\infty\). The cited full-field coefficient at most 27 is uniform in the spatial size for the fixed interval \(0<t\le7/20\). For other fixed \(t<\sqrt{60/473}\) one can use YM-R196 (8).
+In the periodic formula the long arc divided by its top power converges in Hilbert–Schmidt norm to the top projector by the spectral theorem, and the normalized partition function converges to one. The short arc is Hilbert–Schmidt, so bounded tests pass to this limit by Cauchy. In that law each \(f\) has mean zero and variance one and the correlation at distance \(d\) equals \(r^d\). Center \(f\) and divide by its standard deviation in the slice law on each finite torus. This standard deviation tends to one. Apply (1) to those two single-slice observables on the long torus, take this limit, then take \(d\)-th roots and let \(d\to\infty\). The cited full-field coefficient at most 27 is uniform in the spatial size for the fixed interval \(0<t\le7/20\). For other fixed \(t<\sqrt{60/473}\) one can use YM-R196 (8).
 
 ## Not done / not checked
 
