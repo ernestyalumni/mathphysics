@@ -41,7 +41,7 @@ For every probability density \(h(A_0)\) of finite entropy,
    H_{h\mu}(A_1)=\operatorname{Ent}_\mu\big(\mathbb E_\mu[h\mid A_1]\big)
                  \le \eta_B(d)\operatorname{Ent}_\mu h .}           \tag{2}
 \]
-In particular \(\eta_B(d)\le\min\{1,e\exp[-d/(1+B)]\}\). The full test version works also with any fixed values of any other links, provided (1) holds on that one remaining conditional space. Fixed coordinates contribute no derivatives. We use no additional pinning in this assertion. The gauge-only sufficiency below is for the unpinned law.
+In particular \(\eta_B(d)\le\min\{1,e\exp[-d/(1+B)]\}\). The full test version works also with any fixed values of other links outside the two data sets, provided (1) holds on that one remaining conditional space. Fixed coordinates contribute no derivatives. The restart then uses the conditional level chain, with no further pinning. The gauge-only sufficiency below is for the unpinned law.
 
 ### 2. A chain of levels and an exact cut
 
@@ -145,7 +145,7 @@ For the derivative estimate fix \(s\) and write
 \[
  E_{j,s}=\mathbb E_G|\nabla b_{j,s}^*(a_s x_j+b_s y_j+G)|^2 .
 \]
-In the sum over \(j\), a spatial link enters at most twice, since there are only two adjacent times. Treat its occurrences separately before adding the derivatives. After squaring and summing, this costs at most \(2(a_s^2+b_s^2)\sum_j E_{j,s}\) by Cauchy–Schwarz, Jensen, and the isometries of quaternion multiplication. For a temporal link only one cut contributes. Its derivative is a sum over six incident spatial links on its transported slice, each with multiplier of norm at most \(b_s\). Squaring costs a factor six, and every transported link has two endpoints. Thus the total temporal cost is at most \(12 b_s^2\sum_j E_{j,s}\). The combined pointwise bound for the squared gradient of the sum at fixed \(s\) is \(t L(s)\sum_j E_{j,s}\). It counts split and duplicate occurrences without requiring independent gauge rotations on duplicated fields.
+In the sum over \(j\), a spatial link enters at most twice, since there are only two adjacent times. Treat its occurrences separately before adding the derivatives. Within each observation block the old and transported terms share one observation gradient, with respective spatial multipliers \(a_s,b_s\). After squaring and summing, this costs at most \(2(a_s^2+b_s^2)\sum_j E_{j,s}\) by Cauchy–Schwarz, Jensen, and the isometries of quaternion multiplication. For a temporal link only one cut contributes. Its derivative is a sum over six incident spatial links on its transported slice, each with multiplier of norm at most \(b_s\). Squaring costs a factor six, and every transported link has two endpoints. Thus the total temporal cost is at most \(12 b_s^2\sum_j E_{j,s}\). The combined pointwise bound for the squared gradient of the sum at fixed \(s\) is \(t L(s)\sum_j E_{j,s}\). It counts split and duplicate occurrences without requiring independent gauge rotations on duplicated fields.
 
 Cauchy–Schwarz in \(s\) with factors \(w\sqrt{L}\) and \(1/\sqrt{L}\), followed by (3), gives
 \[
@@ -184,7 +184,7 @@ Use \(q=\lceil B\rceil\) when \(d\ge\lceil B\rceil\). The factor \(B(1+1/B)^q/q\
 
 ### 6. A restricted test and a physical reference
 
-For this section let \(m=2l\ge8\), spatial sides \(2m\), and \(X,Y\) the spatial slices at zero and \(l\). Take the distance levels from time zero, so \(C_j\) for \(0<j<l\) consists of the two spatial fields at \(j,-j\). The sole endpoint slices are \(C_0=X\) and \(C_l=Y\). Fix \(1\le r<l\).
+For this section take temporal period \(m=2l\ge8\), spatial sides \(2m\), and \(X,Y\) the spatial slices at zero and \(l\). Take the distance levels from time zero, so \(C_j\) for \(0<j<l\) consists of the two spatial fields at \(j,-j\). The sole endpoint slices are \(C_0=X\) and \(C_l=Y\). Fix \(1\le r<l\).
 
 Here is a weaker sufficient test on the unpinned ring. For arbitrary fixed \(\delta\ge0\), require
 \[
@@ -218,7 +218,7 @@ Using full blocks of length \(k=\lceil12\sqrt{tC}\rceil\) and monotonicity for t
 
 Apply this to the density of \(C_r\) conditional on \(X=x\) relative to its marginal. Site rotations at the screening pair leave \(X\) fixed, so these densities are invariant. The reference chain gives \(X\to C_r\to Y\), and the tilted output on \(Y\) is its actual conditional law given \(X=x\). Averaging (8) gives the corresponding inequality for \(I(X;Y)\) in terms of \(I(X;C_r)\). Under (1) use (2) directly instead.
 
-Write \(S_j=\operatorname{Tr}(T/\lambda_0)^j\) for the projected Wilson transfer in this spatial volume, normalized by its top eigenvalue. Put \(K(j;m)=2\log S_j-\log S_{2j}\) and \(K_m=K(m;m)\). Thus \(K_r\) uses spatial sides \(2r\) and the same coupling. For clarity the two information comparisons are
+Write \(S_j=\operatorname{Tr}(T/\lambda_0)^j\) for the projected Wilson transfer in this spatial volume, normalized by its top eigenvalue. The real exponential kernel before gauge projection is positive semidefinite by its tensor-power series, including multiplication by spatial half-weights on the two sides. The site projection commutes with it, hence each positive power of the projected operator is positive semidefinite. Put \(K(j;m)=2\log S_j-\log S_{2j}\) and \(K_m=K(m;m)\). Thus \(K_r\) uses spatial sides \(2r\) and the same coupling. For clarity the two information comparisons are
 \[
           K_m\le 2I(X;Y),\qquad
           I(X;C_r)\le 2\log S_r-\log S_m\le2(2m/r-1)^3 K_r .
@@ -235,7 +235,7 @@ We have proved the two alternatives
       K_m\le 4\cdot 2^{-\lfloor(l-r)/k\rfloor}(2m/r-1)^3 K_r+4\delta .
  \end{array}                                                       \tag{9}
 \]
-For \(t\sim a_0\log M\), \(a_0>0\), choose \(r=bM\), \(m=LM\) even and \(L>2b\) with positive integer multipliers. Fix \(A>0\) and \(B_0<\infty\). At the same hits require \(K_r\le B_0\) on the reference torus and either test on the larger torus with \(C=A M^2/t\). For (7) take \(\delta=1/160\). Suppose arbitrarily large fixed \(L\) admit these joint hits at arbitrarily fine meshes, with common \(A,B_0,b\). For each fixed \(L\), \(B/M=\sqrt{8\sqrt{28} A/\pi}\) and \(k/M\to12\sqrt A\). The first term on either right side of (9) consequently has limsup bounded by a cubic polynomial in \(L\) times an exponential decreasing in \(L\), using \(\lfloor z\rfloor\ge z-1\) in the second alternative. Choose one fixed \(L\) making that limsup less than \(1/40\). Eventually at these hits \(K_m<1/20<\log(53/50)\), sufficient for the six-percent strip test. Under (7) the allowed per-link gradient is \(6t/(\sqrt A M)\) at this scale. The test is on the original law, including its temporal links, and requires neither a stationary limit nor individual posterior estimates.
+For \(t\sim a_0\log M\), \(a_0>0\), choose \(r=bM\), \(m=LM\) even and \(L>2b\) with positive integer multipliers. Fix \(A>0\) and \(B_0<\infty\). At the same hits require \(K_r\le B_0\) on the reference torus and either test on the larger torus with \(C=A M^2/t\). For (7) take \(\delta=1/160\). It is the hypothesis on \(tC/M^2\) that controls the two decay scales. Logarithmic running alone supplies no such control. Suppose arbitrarily large fixed \(L\) admit these joint hits at arbitrarily fine meshes, with common \(A,B_0,b\). For each fixed \(L\), \(B/M=\sqrt{8\sqrt{28} A/\pi}\) and \(k/M\to12\sqrt A\). The first term on either right side of (9) consequently has limsup bounded by a cubic polynomial in \(L\) times an exponential decreasing in \(L\), using \(\lfloor z\rfloor\ge z-1\) in the second alternative. Choose one fixed \(L\) making that limsup less than \(1/40\). Eventually at these hits \(K_m<1/20<\log(53/50)\), sufficient for the six-percent strip test. Under (7) the allowed per-link gradient is \(6t/(\sqrt A M)\) at this scale. The test is on the original law, including its temporal links, and requires neither a stationary limit nor individual posterior estimates.
 
 ## Not done / not checked
 
