@@ -1,0 +1,121 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ded62b86b2b71b291f72c23596c9239758f5893145e9a7bddb0836f4927a3204  BoxRules.lean
+BoxRules.lean:87:27: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'YMFormal.exp_sub_one_le_ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFormal.log_collision_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFormal.wide_box_short_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED BoxRules.lean
+ce3f2385c0f89ce1d4f746928374bde149a343efbdfce2780359049ff0741f1f  NativeMargin.lean
+'YMA07.native_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED NativeMargin.lean
+777722c5f4af67cf65fbda88cdfbbb1f74b15315281c4d39d9c74fb084cd72f0  Geometry.lean
+'YMA07.bracket_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.bracket_tendsto' depends on axioms: [propext, Quot.sound]
+'YMA07.eventual_tail_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Geometry.lean
+aa13add073599dfe1a22ff9fdf5d51f8305f1bfb6007c847dae7b3859bc5728f  MatrixMargin.lean
+'YMA07.raw_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.native_matrix_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED MatrixMargin.lean
+13789aeaba5fd68baad444095076a71fc3a75bb419c3d5ea582938525d44ac0a  MixedBox.lean
+'YMA07.mixed_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.mixed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.exact_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.cube_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED MixedBox.lean
+dfa06d68402e13e1f59354ec9ddc39f29c6d760e565af06f9e46cec82596d1db  Pressure.lean
+'YMA07.strip_from_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.strip_from_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.exp_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.sample_ratio_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Pressure.lean
+b9477d479606b482301e5a7e1a0f97948ee26f2ef0fc51fc77920a3096d36409  Transfer.lean
+'YMA07.finite_moment_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.pressure_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.pressure_antitone_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Transfer.lean
+a45b42dcc7537166c7d9ad810d7c34a2f63ecdc7ad0e84abc4e22f6db9487055  Regulator.lean
+'YMA07.raw_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.directional_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.costs_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.strip_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Regulator.lean
+5d012cf6d92e0e6e51edb2ab880fcfffa75f77d1a0ae743f90a505fe43b9fdf4  TwoDirectionAt.lean
+TwoDirectionAt.lean:229:31: warning: Variable name `hk1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TwoDirectionAt.lean:230:37: warning: Variable name `hq1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED TwoDirectionAt.lean
+5c166b954541cac9ef0cdd52defd99d0b562cd3df87d6271d62f3dcf3337fe78  SeedAllWidths.lean
+'YMR112W.recurrence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.frozen_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.seed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.tube_seed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED SeedAllWidths.lean
+1bbc38bc4966c97f5fbfb715d47319b1b3746958791f382a45b9c9afcc209f2d  WideTori.lean
+'YMR118.transverse_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.wide_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.grid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WideTori.lean
+72dd7045e72d2c77189441b3e1e3c9b879a06a4b345fd31bd072d73ae5e57b57  AxisCost.lean
+'YMA08.moment_logconvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.matrix_logconvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.one_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED AxisCost.lean
+15017ed2bdc6f89031f454d67799196a321c466ec8fb999c1a67297da13a0084  ZeroFaces.lean
+'YMA08.lifted_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.lifted_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r112_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ZeroFaces.lean
+1ea4f3227b95ad95e929d5855c81959add746af24192d4ecc28b07aac19a8c3c  FluxScalar.lean
+'YMA08.ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.sector_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED FluxScalar.lean
+c02280fde6e6392bcdd6d44544e6fdc5b59e9ea2ffe6e999fbea3a24ca6cdf6f  SectorPlane.lean
+'YMA08.plane_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.sector_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED SectorPlane.lean
+d2e0f5087deb4a1ce808c4ba63044de94ca55057d47d755be5805b0ac0097a3a  FieldBridge.lean
+'YMA08.r118_from_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED FieldBridge.lean
+d9a9081c8096c3c6e1ce7c0a602803a0b38401b5979664ee909cb9e27fea3812  Center.lean
+'YMA08.compressed_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.sector_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.projected_quadratures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_from_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Center.lean
+45d41a15c5876c1ff60caa7e6082d654c0399a269e3fd1e50b355294da4c4730  Seam.lean
+'YMA08.projection_of_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_from_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Seam.lean
+326ae4d605ebaf5be704280f4182f024046e03fb1ab16934002bc82160065737  PairedKernel.lean
+'YMA08.paired_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.paired_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_from_paired_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED PairedKernel.lean
+50bec49d0c8c34676de1f70b17e711640288379ffddeccda38ef9c8d65559dd6  Countermodel.lean
+'YMA08.missing_common_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.one_level_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.missing_center_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Countermodel.lean
