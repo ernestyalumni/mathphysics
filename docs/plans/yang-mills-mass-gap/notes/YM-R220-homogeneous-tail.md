@@ -83,7 +83,14 @@ For a finite sum \(f\) of products of Neumann cosines on the box,
 In fact differentiate \(\mathcal L f\) after integrating by parts once. In the next integration by parts with \(\partial_i f\), the function vanishes on the two faces normal to \(i\), and its normal derivative vanishes on every other face. There is no corner term. The Hessian is bounded below by \({\rm diag}(V''(h_i))\) because the quadratic interaction is convex. Apply (4) with \(g=\partial_i f\) and sum. This yields
 \(\int|df|^2d\mu\le C_0\int(\mathcal L f)^2d\mu\).
 
-For detail on passage to (2), on any one finite box a first positive Rayleigh minimum exists by compactness of the Sobolev embedding into \(L^2\) and equivalence of the weighted and unweighted norms. Its weak eigenfunction with eigenvalue \(\lambda>0\) solves the unweighted Neumann problem \(-\Delta f=\lambda f-\nabla U\cdot\nabla f\in L^2\), by testing with the reciprocal weight times an unweighted test. Expansion in the product cosine basis shows that its partial sums converge in the Neumann Laplacian graph norm and hence also in the gradient norm. The last estimate thus applies to this eigenfunction, giving \(\lambda\ge1/C_0\). The equivalence constants used for this passage need not be uniform. The constant in (4) is uniform.
+For detail on passage to (2), on any one finite box a first positive Rayleigh minimum exists by compactness of the Sobolev embedding into \(L^2\) and equivalence of the weighted and unweighted norms. Its weak eigenfunction with eigenvalue \(\lambda>0\) solves the unweighted Neumann problem \(-\Delta f=\lambda f-\nabla U\cdot\nabla f\in L^2\), by testing with the reciprocal weight times an unweighted test. Expansion in the product cosine basis shows that its partial sums converge in the Neumann Laplacian graph norm and hence also in the gradient norm. The last estimate thus applies to this eigenfunction, giving \(\lambda\ge1/C_0\). More explicitly, let \(f_k\) be these partial sums and let \(w_\mu\) be the density against Lebesgue measure. At fixed \(N,H\)
+\[
+ \|\mathcal L(f_k-f)\|_{L^2(\mu)}
+ \le\|w_\mu\|_\infty^{1/2}
+ \big(\|\Delta(f_k-f)\|_2+
+        \|\nabla U\|_\infty\|\nabla(f_k-f)\|_2\big)\to0 ,
+\]
+using unweighted norms on the right. The two constants outside the differences may grow with the box. Only convergence of the error to zero at that box is needed. Passing to the limit in the weighted inequality leaves exactly the same \(C_0\) from (4), since neither side of the inequality was replaced by an unweighted norm. Now vary the box.
 
 ### 3. A tilt that travels around half the ring
 
@@ -202,7 +209,7 @@ For independent spatial copies both mutual informations add over copies, so the 
 
 ## Not done / not checked
 
-GAP: the example rules out a general replacement of an entropy assumption by ordinary Poincaré control for arbitrary tilts, including bounded-divergence tilts, even with a reversible homogeneous positive transfer and exact Gaussian cuts. Section 5 gives no obstruction to an estimate just for the screened mutual informations in YM-R209. The compact lift has a growing mixed-time bound, and the interval version uses a growing interval. The array of independent copies lacks spatial Wilson interactions. No continuum mass gap statement follows.
+GAP: the example rules out a general replacement of an entropy assumption by ordinary Poincaré control for arbitrary tilts, including bounded-divergence tilts, even with a reversible homogeneous positive transfer and exact Gaussian cuts. Section 5 gives no obstruction to an estimate just for the screened mutual informations in YM-R209. Time homogeneity holds separately at each size. The compact lift has a growing mixed-time bound, and the interval version uses a growing interval. For a fixed interval and the same fixed positive continuous kernel, the ground function is bounded below and normalized powers converge uniformly to the ground projector. To see this, sandwich the remaining power between two bounded kernel rows and use operator norm convergence on the centered subspace. Consequently the opposite-slice joint density divided by the product of its marginals tends uniformly to one. No input tilt of this pair could then retain a fixed positive amount of output entropy. The array of independent copies lacks spatial Wilson interactions. No continuum mass gap statement follows.
 
 ## Resume here
 
