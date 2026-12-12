@@ -19,7 +19,7 @@ Even on a finite state space with strictly positive kernels forming a symmetric 
 \]
 with fixed \(C>0\) fails for every \(\beta<\beta_*\). A simultaneous sign quotient of independent binary chains gives the example. This rules out the coefficient \(20\) for general positive transfers. The condition \(D/m\to0\) can be imposed, even \(D^2/m\to0\).
 
-For arbitrary simultaneous sign subgroups, varying with the box, the same example attains the largest limiting rate in the class of vanishing individual thermal weights of bounded total weight, as specified in Section 3. The proof includes inhomogeneous coordinates, dependent quotient sectors and fixed products of such examples. Sharpness in the entire class of positive transfers remains open.
+For arbitrary simultaneous sign subgroups, varying with the box, the same example with \(c_N\downarrow c_*\) attains the sharp limiting rate under all the hypotheses of Section 3. The proof includes inhomogeneous coordinates, dependent quotient sectors and fixed products of such examples. Sharpness in the entire class of positive transfers remains open.
 
 ## Labels
 
@@ -64,11 +64,16 @@ Fix \(c>0\). Let \(N\to\infty\), choose even \(m\) with \((\log N)^2=o(m)\), and
  D&=c\tanh c\log(N/c)+o(1).
  \end{split}                                                       \tag{2}
 \]
-For the middle estimate, when \(z=2a^{3/2}/(1+a)\) the leading even term of \(H_N(z)-1\) is \(\binom N2 z^2\sim2c^3/N\) and the sum beginning at degree four is bounded by \((Nz)^4 e^{Nz}\). For the last estimate put \(G_N(v)=\log H_N(v/N)\) and \(h=\log(N/c)\). Then
+The estimates are uniform in \(c\) on compact subsets of \((0,\infty)\), with the first difference from the limiting cost \(O(1/N)\) there by Taylor expansion of the two powers in \(H_N\). Here the state space has \(2^{N-1}\) points and the trace and covariance use the uniform quotient law. Only invariant functions can be lifted back for averaging against uniform cube measure. For the middle estimate, when \(z=2a^{3/2}/(1+a)\) the leading even term of \(H_N(z)-1\) is \(\binom N2 z^2\sim2c^3/N\) and the sum beginning at degree four is bounded by \((Nz)^4 e^{Nz}\). For the last estimate put \(G_N(v)=\log H_N(v/N)\) and \(h=\log(N/c)\). Then
 \(D=m[G_N(c)-G_N(c e^{-h/m})]\).
 On compact nonnegative \(v\)-intervals, \(G_N'(v)=\tanh v+O(1/N)\) by expanding \((1\pm v/N)^{N-1}\) and \((1\pm v/N)^N\). The mean value theorem now gives an error \(O_c(h/N+h^2/m)=o(1)\).
 
-For any \(\beta<\beta_*\), choose \(c>c_*\) close enough that \(\beta c\tanh c<1\). Then \(M_m e^{\beta D}\to0\) while \(K_m>1/20\) eventually. The same limits for the ratio \(-\log M_m/D\) arbitrarily close to \(\beta_*\) follow from fixed \(c\downarrow c_*\). One can attain the limiting ratio with \(K_m>1/20\) eventually by taking \(c=c_*+1/\log N\), since the first-line error in (2) is \(O(1/N)\) uniformly near \(c_*\). The formulas hold also in an iterated limit, first \(m\to\infty\) at fixed \(N\) with \(a=c/N\) unchanged, then \(N\to\infty\).
+For any \(\beta<\beta_*\), choose \(c>c_*\) close enough that \(\beta c\tanh c<1\). Then \(M_m e^{\beta D}\to0\) while \(K_m>1/20\) eventually. The same limits for the ratio \(-\log M_m/D\) arbitrarily close to \(\beta_*\) follow from fixed \(c\downarrow c_*\). One can attain the limiting ratio with \(K_m>1/20\) eventually by taking \(c=c_*+1/\log N\), since the first-line error in (2) is \(O(1/N)\) uniformly near \(c_*\). For a prescribed \(C\) and \(\beta<\beta_*\), the necessary size of \(N\) may depend on both. There is no obstruction here to a dimension-dependent constant. At \(\beta=\beta_*\) one may instead choose \(c_N=c_*+N^{-1/2}\). Then \(K_m>1/20\) eventually by the uniform first-line error, and (2) gives
+\[
+       M_m e^{\beta_*D}\longrightarrow
+                 e^{c_*} c_*^2/\cosh^2 c_*,
+\]
+since \((\beta_*c_N\tanh c_N-1)\log N\to0\). This only excludes constants strictly above that limit at equality. The formulas hold also in an iterated limit, first \(m\to\infty\) at fixed \(N\) with \(a=c/N\) unchanged, then \(N\to\infty\).
 
 Here are elementary checks on the constant. For \(q=1-e^{-1/20}=\tanh^2 c_*\),
 \[
@@ -109,7 +114,7 @@ Put \(L=-\log M_m\). The diagonal of each power is constant. Expanding the oppos
 \]
 where \(\triangle\) denotes symmetric difference. Indeed \(U=V\) gives the independent-slice term \(1/Z\). The two orders pairing each nonempty set with the empty set give the lower bound. In particular \(M_m>0\) eventually, since \(Z\ge e^{K_m/2}\). Also \(Z\le e^{C_0}\).
 
-Use probabilities \(a_S/Z\) on the retained sets. Since \(Z\) is eventually bounded away from one, (4) implies \(L=o(m)\). In detail, the total probability of nonempty \(S\) with \(\sum_{i\in S}Y_i<L\) is at most \(Z e^{-L/2}/2\), hence there is a fixed positive probability of \(\sum_{i\in S}Y_i\ge L\). But
+Use probabilities \(a_S/Z\) on the retained sets. Since \(Z\) is eventually bounded away from one, the nonempty sets have positive total weight and \(D>0\) eventually. Equation (4) together with \(D/m\to0\) implies \(L=o(m)\). In detail, the total probability of nonempty \(S\) with \(\sum_{i\in S}Y_i<L\) is at most \(Z e^{-L/2}/2\), hence there is a fixed positive probability of \(\sum_{i\in S}Y_i\ge L\). But
 \[
           e^{-D/m}=\mathbb E_S\exp\!\left(-\frac1m\sum_{i\in S}Y_i\right)
                           \longrightarrow1 ,
@@ -169,7 +174,7 @@ For \(z>3/2\) the lower bound \(2/3\) already exceeds \(g(u_*)\). Since \(\log Z
 
 ## Not done / not checked
 
-GAP: The obstruction uses products and sign quotients. The matching upper rate in Section 3 requires bounded total activity and vanishing largest activity. It is a limiting statement, with no uniform constant at equality. It does not give that upper rate for arbitrary positive transfers. The universal exponent from YM-R258 leaves an interval from \(\beta_*\) to \(1/(2p_*)\). Nothing here gives an estimate of the actual Wilson slope or any low-energy projection.
+GAP: The obstruction uses products and sign quotients. The matching upper rate in Section 3 requires bounded total activity and vanishing largest activity. It is a limsup along each such sequence, with no uniform constant obtained at equality, even within this class. It does not give that upper rate for arbitrary positive transfers. In the regime \(D^2/m\to0\) the universal exponent from YM-R258 leaves an interval from \(\beta_*\) to \(1/(2p_*)\). Indeed for \(\delta=1-e^{-D/m}\) the factor \((1-\delta/p_*)^{m/2}\) is \(e^{-D/(2p_*)+O(D^2/m)}\) at small \(D/m\). Nothing here gives an estimate of the actual Wilson slope or any low-energy projection.
 
 ## Resume here
 
