@@ -10,19 +10,19 @@ If \(m\ge16384\) is an integer and \(0\le K_m\le61/1000\), then
 \]
 In particular \(K_{23m}<1/17\) and \(K_{4096m}<1/45\) at fixed multiples independent of the intermediate choices.
 The allowance \(61/1000\) exceeds the local threshold \(K_*<0.0595\) of YM-R138.
-For Wilson partitions at one fixed nonnegative isotropic coupling this weakens the required initial bound. Its physical validity is open.
+The trade-off is a larger initial side, 16384 here versus 2048 in YM-R138. The physical bound on Wilson partitions remains open.
 
 ## Labels
 
-**conjectured** under the program's standard for new paper proofs. Two rational enclosures of the constants are recorded. The new comparison needs independent review and has no Lean certificate. The conditional consequences use only the finite estimates in `notes/YM-R138-sharp-entropy.md`, without any sharpness claim from its appendix.
+**conjectured** under the program's standard for new paper proofs. Statement (1) uses the finite estimates in `notes/YM-R138-sharp-entropy.md` §§2–5. The two fixed multiples also use §6. No sharpness assumption is needed. The mathematical referee report and author responses are summarized in `notes/YM-R138br-review-record.md`. No Lean certificate for this comparison is claimed.
 
 ## Evidence
 
 ### 1. Why compare two paths
 
-Write \(g=\log Z\) and \(G_j=g(2j,2j,2j,2j)\). For each fixed triple of transverse lengths, assume one sequence of positive semidefinite matrices, independent of time length, whose power traces converge to \(Z\) at every positive integer length. The dimension can vary with the resolution. This is the hypothesis for the finite bounds of YM-R138. Its Wilson realization and the meaning of the four lengths can be inspected in `ledger/evidence/YM-R134L/Matrix.lean:39–50` and `ledger/evidence/YM-R134L/Realization.lean:20–81`.
+Write \(g=\log Z\) and \(G_j=g(2j,2j,2j,2j)\). For each fixed triple of transverse lengths, assume one sequence of positive semidefinite matrices, independent of time length, whose power traces converge to \(Z\) at every positive integer length. The dimension can vary with the resolution. This is the hypothesis for the finite bounds of YM-R138. The abstract argument below uses only this hypothesis and symmetry. For context, the Wilson realization and the meaning of the four lengths appear in `ledger/evidence/YM-R134L/Matrix.lean:39–50` and `ledger/evidence/YM-R134L/Realization.lean:20–81`.
 
-In \(K_k=2g(k,2k,2k,2k)-G_k\), the two terms need opposite bounds. For the first, grow the short direction immediately from \(m\) to \(k\) on the initial transverse box. For the second, reach \(G_k\) by advancing the full cube through every intermediate even side. This uses the compatibility of the same partition functions on many different rectangles. A calculation of the four infinitesimal changes at one starting box need not capture it.
+In \(K_k=2g(k,2k,2k,2k)-G_k\), the two terms need opposite bounds. For the first, grow the short direction immediately from \(m\) to \(k\) on the initial transverse box. For the second, reach \(G_k\) by advancing the full cube through every intermediate even side. This uses the compatibility of the same partition functions on many different rectangles. The first derivative at the starting box gives no improvement. Section 5 identifies the gain from finite changes.
 
 Use the functions of YM-R138, equations (2), (4)–(8),
 \[
@@ -122,6 +122,21 @@ and \(r^3\) times this last lower bound exceeds the stated upper bound for \(\ph
 \]
 Thus every jump made while above \(591/10000\) removes at least \(1/4000\). After eight such drops the cost would be at most \(61/1000-8/4000=59/1000\). Stop at the first qualifying length. The result lies between \(m\) and \(R^8m<9m/2\), proving (1).
 
+#### Where the improvement enters
+
+Write \(U(t)=t^3 B_t(w)+(t^4-1)H_2(W)\) for the upper bound in (5), keeping \(w,W\) fixed. Then \(U(1)=\phi(w)\), and direct differentiation gives
+\[
+ \begin{split}
+ U'(1)&=3\phi(w)-\frac{2w L(w)}{1+w}-\log(1+w^2)+4H_2(W)\\
+ &= w\phi'(w)\big(3b(w)-L(w)\big)+4\big(H_2(W)-H_2(w)\big).
+ \end{split}
+\]
+The formal choice \(W=w\) recovers the local bound in YM-R138 (12) exactly. The actual uniform choice \(W>w\) increases this derivative. For \(K_m\ge K_*\) in the jump window, \(U'(1)\ge0\). Inequality (7) and its certified drop consequently give
+\[
+ \int_1^t(t-s)U''(s)\,ds=U(t)-U(1)-(t-1)U'(1)<-1/4000.
+\]
+This identifies the gain as a finite curvature effect. It concerns the explicit scalar upper bound. No derivative of a physical partition across real rectangles is invoked.
+
 ### 6. Fixed physical lengths and the order of quantifiers
 
 From (1) and YM-R138, equation (1), take \(C=169/10\), \(q=99879/100000\). For every integer \(n\ge9m/2\),
@@ -133,7 +148,7 @@ In particular let \(h=1-q=121/100000\). Because \(q^{-1}>1+h\),
  q^{-5}>1+5h>170/169,\qquad
  q^{-910}>1+910h+\tbinom{910}2 h^2>27/10>450/169.
 \]
-As \(46/9>5\) and \(8192/9>910\), equation (8) implies \(K_{23m}<1/17\) and \(K_{4096m}<1/45\). The latter multiple preserves a dyadic period condition.
+These are hand comparisons separate from the 11 interval checks. The first uses \(605\cdot169>100000\). The second uses \(\binom{910}2=413595\) and \(413595\cdot14641=6055444395\), giving a lower polynomial value of \(2.7066444395\). Also \(27\cdot169=4563>4500\). As \(46/9>5\) and \(8192/9>910\), equation (8) implies \(K_{23m}<1/17\) and \(K_{4096m}<1/45\). Multiplication by 4096 preserves the dyadic period condition once the exponent is large enough. Multiplication by 23 does not preserve that form.
 
 In particular suppose on a returning ordered Wilson family a fixed integer \(L>0\) gives \(K_{LJ}\le61/1000\) with nonnegative coupling, where the mesh denominator \(J\) tends to infinity. The bound may hold frequently on the actual order. On those same good regulators once \(LJ\ge16384\), the preceding implications hold at the fixed lengths \(23L\) and \(4096L\), using exactly that regulator's coupling. For the nested version in `ledger/evidence/YM-O10/SeedForms.lean:19–35`, frequency in the returned volume indices followed by eventual validity in the mesh is preserved. Permutation gives the other directions. If periods are eventually \(2\cdot2^j L\) with \(j\to\infty\), then eventually they also have that form with \(4096L\) and exponent \(j-12\). A scale depending on the individual cutoff is never substituted for a fixed physical length. All of this remains conditional on the new initial premise and the corresponding ordered construction.
 
@@ -145,11 +160,11 @@ In particular suppose on a returning ordered Wilson family a fixed integer \(L>0
 nice -n 19 python3 -I -B ledger/evidence/YM-R138b/diagonal.py
 ```
 
-The output is `ledger/evidence/YM-R138b/diagonal.txt`. Both the direct series and the convex integral bounds passed all 11 comparisons. Their derivation is in `notes/YM-R138-sharp-entropy.md` §8. The script checks the digest of that packet's logarithm code before using its two rational enclosures. The downward bound on the slack **above** \(1/4000\) in (7) is \(78835/10^9\) by each method. Both share the formulas and require independent review.
+The output is `ledger/evidence/YM-R138b/diagonal.txt`. Both the direct series and the convex integral bounds passed all 11 comparisons. Their derivation is in `notes/YM-R138-sharp-entropy.md` §8. The script checks the digest of that packet's logarithm code before using its two rational enclosures. The downward bound on the slack **above** \(1/4000\) in (7) is \(78835/10^9\) by each method. Both share the formulas. The complete expression-to-interval map and the distinction between the referee's hand estimates and arithmetic verification are in `notes/YM-R138br-review-record.md`.
 
 ## Not done / not checked
 
-**GAP:** No estimate yet supplies \(K_{LJ}\le61/1000\) on the physical trajectory. Neither the jump size nor the allowance has been optimized. The construction in the appendix to YM-R138 addresses only the local first variation on abstract arrays. It makes no prediction about (5) or (7). No numerical simulation, continuum identification or mass-gap claim is made here.
+**GAP:** No estimate yet supplies \(K_{LJ}\le61/1000\) on the physical trajectory. Neither the jump size nor the allowance has been optimized. The appendix to YM-R138 fixes a cost at one prescribed side of each abstract array. Its finite jump cost tends to the smaller value computed explicitly in `notes/YM-R138br-review-record.md`. No numerical simulation, continuum identification or mass-gap claim is made here.
 
 ## Resume here
 
