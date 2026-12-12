@@ -12,11 +12,11 @@ There is a sufficient estimate for small Wilson cost using a **weighted relative
 
 ### 1. Spectral quantities in a fixed spatial box
 
-Use the symmetric Wilson step \(T=T_t\) on spatial probability Haar at \(t\ge0\), with the spatial half weights on both ends. It is a real positive semidefinite compact operator with strictly positive continuous kernel, and depends smoothly on the bare coupling in Hilbert–Schmidt norm. The factors come from the one-step Wilson integral, with the temporal links averaged. For positivity one can first expand the exponentiated real matrix inner product into tensor powers, apply the spatial weights, then project by the slice gauge average commuting with that kernel. Take the usual unnormalized step, or multiply by any smooth positive scalar. Let \(\lambda_0>0\) be its top eigenvalue and \(\phi>0\) its normalized real top eigenfunction.
+Use the symmetric Wilson step \(T=T_t\) on spatial probability Haar at \(t\ge0\), with shifted action density \(e^{-tS}\) and the spatial half weights on both ends. It is a real positive semidefinite compact operator with strictly positive continuous kernel, and depends smoothly on the bare coupling in Hilbert–Schmidt norm. The factors come from the one-step Wilson integral, with the temporal links averaged. For positivity one can first expand the exponentiated real matrix inner product into tensor powers, apply the spatial weights, then project by the slice gauge average commuting with that kernel. Take the usual unnormalized step, or multiply by any smooth positive scalar. Let \(\lambda_0>0\) be its top eigenvalue and \(\phi>0\) its normalized real top eigenfunction.
 
 For clarity, a maximizing unit eigenfunction has a constant sign by the strict kernel inequality for a function changing sign. Its integral equation gives strict positivity and continuity after choosing the positive sign. Orthogonality then excludes a repeated top level. Both the level and this eigenfunction vary differentiably at each fixed box. For example differentiate the eigenvalue and unit-norm equations by the implicit function theorem. On the orthogonal complement the linearized operator \(T-\lambda_0 I\) has bounded inverse by isolation of the top eigenvalue, and the normalization fixes the parallel component. The integral equation also gives differentiability into continuous functions. No estimate uniform in the spatial box is used here.
 
-Write \(r_i=\lambda_i/\lambda_0\) for the positive normalized levels, listed with multiplicity including \(r_0=1\). Use real orthonormal eigenvectors \(\psi_i\) at the current coupling, and set
+Write \(r_i=\lambda_i/\lambda_0\) for the positive normalized levels, listed with multiplicity including \(r_0=1\). All indexed excited-state sums below run over \(0<r_i<1\), with the zero-eigenvalue convention made explicit after (5). Use real orthonormal eigenvectors \(\psi_i\) at the current coupling, and set
 \[
   \mu(dx)=\phi(x)^2\,dx,\quad
   Q(x,dy)=\frac{T(x,y)\phi(y)}{\lambda_0\phi(x)}\,dy,\qquad
@@ -38,7 +38,7 @@ To prove the last equality, condition \(Y\) on either end to get \(l\), and expa
  (1-r_i)\mathbb E_{N_i}Y
    =\mathbb E_{M_i}l-\int f_i(x)f_i(y)Y(x,y)\,dJ.
 \]
-Differentiating \(J\) **with the two test functions fixed** gives \(a_i+r_i\mathbb E_{M_i}l\) for the last integral, since each square-root marginal factor contributes half the marginal score. This proves \(a_i=(1-r_i)U_i\). For a simple level \(h_i=-\partial_t\log d_i\). For a repeated level use the diagonal entries above. We only use sums with equal weights within each eigenspace.
+Differentiating \(J\) **with the two test functions fixed** gives \(a_i+r_i\mathbb E_{M_i}l\) for the last integral, since each square-root marginal factor contributes half the marginal score. This proves \(a_i=(1-r_i)U_i\). For a simple level \(h_i=-\partial_t\log d_i\). For a repeated level use the diagonal entries above. We only use sums with equal weights within each eigenspace. They are basis independent since the summed diagonal derivatives are traces of compressions.
 
 The same quantities can be written with a one-step mark. Take \(B(x,y)\) to be the conditional mean one-step action at fixed endpoints and \(\bar B=\int B\,dJ\). For the ordinary step \(\partial_t\log T(x,y)=-B(x,y)\), and the top eigenvalue equation gives \(\partial_t\log\lambda_0=-\bar B\). Thus
 \[
@@ -76,7 +76,7 @@ In particular a bound on \(U_i\) and a bound on \(\mathcal H\) are different sta
 
 ### 3. A sufficient path test
 
-Choose integers \(B>L\ge512\), a fixed cost \(0<x\le 1/40\), and a nondecreasing absolutely continuous schedule \(\tau:[L,B]\to[0,\beta]\) from zero to the actual native coupling \(\beta\). On each interval \(m<s<m+1\) use the **fixed** spatial sides \(2m+2\) in (1)–(4), and evaluate at \(t=\tau(s)\). Require only for almost every \(s\) in the open band
+Choose integers \(B>L\ge512\), a fixed cost \(0<x\le 1/40\), and an absolutely continuous schedule \(\tau:[L,B]\to[0,\beta]\) from zero to the actual native coupling \(\beta\). Monotonicity is optional. Derivatives in \(t\) at zero are one-sided. There \(K(s,0)=0\), so the tested band excludes these points. On each interval \(m<s<m+1\) use the **fixed** spatial sides \(2m+2\) in (1)–(4), and evaluate at \(t=\tau(s)\). Require only for almost every \(s\) in the open band
 \[
           x<K(s,\tau(s))<x(1+4/m)
 \]
@@ -86,6 +86,14 @@ the inequality
                \le 1-\frac{27}{8}\frac{K(s,\tau(s))}{D(s,\tau(s))}.
                                                                          \tag{5}
 \]
+Equivalently write \(Z_s^*=\operatorname{Tr}R^s\). Without division by a possibly small eigenvalue, the test is
+\[
+ \sum_i\left(\frac{r_i^{s-1}}{Z_s^*}-\frac{r_i^{2s-1}}{Z_{2s}^*}\right)
+             \left(-r_i\log r_i-s\tau'(s)a_i\right)
+                   \ \ge\ \frac{27K}{16s}.                           \tag{5a}
+\]
+Indeed this is \((D-s\tau'\partial_t K)/(2s)\) on the left. It permits any orthonormal basis of the kernel, with \(0\log0=0\) and coefficients zero at \(r_i=0\). The ground term vanishes as well. Thus the same comparison can be made without following individual levels.
+
 Then the ordinary Wilson cost on time length \(B\) and spatial sides \(2B\) satisfies \(K_B(\beta)\le x\).
 
 Indeed, at time length \(m\) with spatial sides \(2m\) suppose the cost at \(\tau(m)\) is at most \(x\). This is true at the start since the zero-coupling step is rank one. Apply YM-R134 (7) and (8) at this single coupling, successively growing each spatial side by two. Its hypotheses are met since \(x<1/18\) and \(m\ge512\). Thus the cost at the left endpoint of our new interval, after the spatial moves, satisfies
@@ -96,14 +104,14 @@ In the open band the chain rule and (3)–(5) give
 \[
        \frac{d}{ds}\log K(s,\tau(s))\le-\frac{27}{8s}.                \tag{6}
 \]
-A path starting at or below \(x\) cannot cross above it, since each initial open segment of such an excursion would have strictly negative log increment. A path starting in the band cannot hit the upper edge while staying above \(x\). If it stays above \(x\) until the right endpoint, integration would give
+The log cost is absolutely continuous on each closed subinterval where the cost stays positive. If the path starts at or below \(x\), consider a component above \(x\). Its left endpoint has cost \(x\). By continuity the first part lies inside the open band, and integrating (6) from the left endpoint by a limit gives a strictly negative log increment, a contradiction. A path starting in the band cannot hit the upper edge while staying above \(x\). If it stays above \(x\) until the right endpoint, integration would give
 \[
          K(m+1,\tau(m+1))
             \le x(1+9/(8m))^3(1+1/m)^{-27/8}\le x,
 \]
 using \((1+u)^{9/8}\ge1+9u/8\). This proves the induction. It makes no differentiation across a spatial jump and does not require the cost to be monotone in the coupling.
 
-For \(B=LM\) with mesh denominator \(M>1\), one possible schedule is \(\tau(s)=(\beta/\log M)\log(s/L)\). In that case \(s\tau'=\beta/\log M\) exactly. A nonlinear schedule with the same endpoints is equally admissible. If for **fixed** \(L,x\) such paths exist on arbitrarily large returned periods each with arbitrarily fine hits, the six-percent test holds there since \(x<\log(53/50)\). This is a sufficient condition at a fixed physical length only. No choice of path is known to satisfy (5) at the required endpoints.
+For \(B=LM\) with mesh denominator \(M>1\), one possible schedule is \(\tau(s)=(\beta/\log M)\log(s/L)\). In that case \(s\tau'=\beta/\log M\) exactly. A nonlinear schedule with the same endpoints is equally admissible. If for **fixed** \(L,x\) such paths exist on arbitrarily large returned periods each with arbitrarily fine hits, the six-percent test holds there in the sense \(K_{LM}(\beta)\le\log(53/50)\), since \(x\le1/40<3/53\le\log(53/50)\). This is a sufficient condition at a fixed physical length only. No choice of path is known to satisfy (5) at the required endpoints.
 
 ### 4. The amount of decrease and a calibration obstruction
 
@@ -118,13 +126,13 @@ This is the one-spectrum bound YM-R134 (9), applied with values \(r_i^s\) at the
 \]
 Then \(s\tau'\mathcal H\le1-\delta\) on the path in its band suffices. Using the exact \(D/K\) in (5) can be less demanding when there are many excited levels.
 
-A uniform bound over **all** couplings and widths with fixed slack cannot be the proof in the following setting. Suppose that at a fixed sufficiently late period, \(M\to\infty,\ \beta/\log M\to a>0\), and every \(512\le b\le\eta M\) has \(K_b(\beta)>1/17\) eventually for some \(\eta>0\), as in YM-R153. If for some \(0<\zeta<1\), all sufficiently small fixed \(x>0\), all sufficiently large integer \(m\) for that \(x\), and **all** \(t\ge0,\ m<s<m+1\) in the band one had \(\mathcal H(s,t)\le(1-\zeta)/a\), we could choose \(0<\delta<\zeta\), then \(x\) as above and \(L\) past the threshold. Choose an exponent
+A uniform bound over **all** couplings and widths with fixed slack cannot be the proof in the following setting. Suppose that at a fixed sufficiently late period, \(M\to\infty,\ \beta/\log M\to a>0\), and for some \(\eta>0\) there is a mesh-index threshold after which **simultaneously for all integers** \(512\le b\le\eta M\) one has \(K_b(\beta)>1/17\), as in YM-R153. The threshold precedes the choice of \(b\). If for some \(0<\zeta<1\), all sufficiently small fixed \(x>0\), all sufficiently large integer \(m\) for that \(x\), and **all** \(t\ge0,\ m<s<m+1\) in the band one had \(\mathcal H(s,t)\le(1-\zeta)/a\), we could choose \(0<\delta<\zeta\), then \(x\) as above and \(L\) past the threshold. Choose an exponent
 \[
                (1-\zeta)/(1-\delta)<\nu<1,\qquad
  B=\lfloor L M^\nu\rfloor,\qquad
  \tau(s)=\beta\log(s/L)/\log(B/L).
 \]
-Since \(s\tau'\to a/\nu\), the sufficient condition holds eventually. This would put a cost below \(1/17\) at \(B=o(M)\), contradicting the input. A statement only on the chosen physical path cannot be transferred to this shorter one without further information. This obstruction is conditional and does not require monotone running.
+Since \(s\tau'\to a/\nu\), the sufficient condition holds eventually. This would put a cost below \(1/17\) at \(B=o(M)\), contradicting the input. In fact a single \(x\) suffices for this contradiction if \(\log(2/((1+4/512)x))-138/1000>27/(8\zeta)\). This permits a choice of \(\delta<\zeta\) satisfying the calibration. A statement only on the chosen physical path cannot be transferred to this shorter one without further information. This obstruction is conditional and does not require monotone running.
 
 ### 5. A single nonnegative weighting and its limitation
 
@@ -139,7 +147,7 @@ is finite. Indeed the ground term vanishes and \(\sum w_i=0\). By (1) the deriva
        s M_*\le\frac{1}{e(\gamma-1/s)}
                     \sum_{i>0}\pi_i^{\,1-\gamma}.                      \tag{8}
 \]
-For \(X_i=s d_i=\log(\pi_0/\pi_i)\), use \(s(e^{X_i/s}-1)\le X_i e^{X_i/s}\) and \(X_i e^{-(\gamma-1/s)X_i}\le1/(e(\gamma-1/s))\). Then \(\pi_i e^{\gamma X_i}=\pi_0^\gamma\pi_i^{1-\gamma}\). These excited sums can grow with the box. In particular an estimate on the response of each individual mode would still have to respect their multiplicity. Equation (5) instead keeps the actual temporal decay available in (3).
+For \(X_i=s d_i=\log(\pi_0/\pi_i)\), use \(s(e^{X_i/s}-1)\le X_i e^{X_i/s}\) and \(X_i e^{-(\gamma-1/s)X_i}\le1/(e(\gamma-1/s))\). Then \(\pi_i e^{\gamma X_i}=\pi_0^\gamma\pi_i^{1-\gamma}\le\pi_i^{1-\gamma}\). These excited sums can grow with the box. In particular an estimate on the response of each individual mode would still have to respect their multiplicity. Equation (5) instead keeps the actual temporal decay available in (3).
 
 ## Not done / not checked
 
