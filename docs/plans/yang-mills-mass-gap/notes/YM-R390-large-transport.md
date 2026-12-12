@@ -201,7 +201,7 @@ The extra heat integral in (4) costs \(C/H_0^2\), so the worst factor for the re
 \]
 All these factors apply with an output tested against a second norm and one further second norm, remaining slots in maximum norm. They also apply for maximum-norm output and the other three slots in maximum norm. Indeed after the individual linear multipliers there is either one local product or two local products coupled by an internal convolution on the shell \(J\). If the two second-norm slots are at one vertex, put their product in first norm and the other vertex in maximum norm. If split, put both products in second norm. Bounded shifts, adjoints and fixed projections preserve the estimates. As in (12), factors on heat integrals are taken before integration, and derivatives of the cubic are estimated in the slot where the first difference lies.
 
-Three field entries with \(\mathcal N(y)\lesssim_*1\) pay the factor (14) in the maximum-norm estimate of \(K\): the product of their radii is at most \(C H_0 A_0\), since at least one of them has radius no larger than \(A_0\) and all radii are bounded. The Wick linear correction uses the identical estimate with two entries taken from an independent \(g\) and averaged. For \(Z\), two field entries leave at worst \(C H_0/A_0\le C b\), also for the Wick correction.
+Three field entries with \(\mathcal N(y)\lesssim_*1\) pay the factor (14) in the maximum-norm estimate of \(K\): the product of their radii is at most \(C H_0^2 A_0\le C' H_0 A_0\), since one has radius no larger than \(A_0\) and \(H_0\) is bounded on the lattice. The Wick linear correction uses the identical estimate with two entries taken from an independent \(g\) and averaged. For \(Z\), two field entries leave at worst \(C H_0/A_0\le C b\), also for the Wick correction.
 
 For the Hilbert–Schmidt estimate of \(Z'[h]\), a shell contribution contains the input \(h\) in second norm, one \(y\) of radius \(R_y\) in maximum norm and the two matrix slots of radii \(R_i,R_j\). The bound is
 \[
@@ -225,7 +225,7 @@ For this last case, keep the heat times fixed and extract the same scalar bounds
                                   \rho_{k-p}\asymp H_0} H_0^{-4}
                                                                 \le C .
 \]
-Wick contraction of both entries in a single product gives only frequency zero, absent on the internal shell. The bound follows by shell counting, then the fixed-degree Gaussian maximum estimate in Section 3. It holds with the same constants for the normalized heat multipliers at each heat time. Use a slightly enlarged smooth projection to this shell before the remaining internal multiplier, retaining its first-norm bound. The product at the two matrix slots is in first norm for unit tests. Taking the probability norm **before** the heat integrations by the triangle inequality gives total cost at most \(C L^C J^2/(H_0 H_2)\lesssim_*1\). The Wick correction in this case couples a mean at frequency zero to the omitted internal mode and vanishes. In every other case it obeys the previous field bounds with the Gaussian pair averaged. This completes (13). The gain here uses a projected random product in the dangerous arrangement of the two high slots.
+Wick contraction of both entries in a single product gives only frequency zero, absent on the internal shell. The bound follows by shell counting, then the fixed-degree Gaussian maximum estimate in Section 3. It holds with the same constants for the normalized heat multipliers at each heat time. Use a slightly enlarged smooth projection to this shell before the remaining internal multiplier, retaining its first-norm bound. For each realization the product at the two matrix slots has first norm bounded by a constant for **all** unit tests at once, by Cauchy in the two second norms. Thus the random maximum norm of the projected product bounds the operator norm before any probability average. Taking the probability norm **before** the heat integrations by the triangle inequality gives total cost at most \(C L^C J^2/(H_0 H_2)\lesssim_*1\). The Wick correction in this case couples a mean at frequency zero to the omitted internal mode and vanishes. In every other case it obeys the previous field bounds with the Gaussian pair averaged. This completes (13). The gain here uses a projected random product in the dangerous arrangement of the two high slots.
 
 ### 5. Derivative estimates for the residual polynomials
 
@@ -274,7 +274,7 @@ The image of this support lies strictly inside the shrunk product domain. In fac
       \|x_L\|_\infty\le C L^5 r+C L^C\lambda,\qquad
                  \|x_H\|_\infty\le C L+C L^5 r+C L^C\lambda .
 \]
-The first times \(b\lambda\) is \(o(1)\) in (1), and the second is \(o(L^2)\). The image law \(\sigma\) of \(g'_\chi\) under (7) therefore has a continuously differentiable compactly supported density in the shrunk domain. No transport onto the entire target domain is required.
+In the first term \(C L^5 r b\lambda\le C/L\) with this fixed fifth power, and \(C L^C b\lambda^2=o(1)\). Thus the low constraint is strict eventually and the high bound is \(o(L^2)\). The image law \(\sigma\) of \(g'_\chi\) under (7) therefore has a continuously differentiable compactly supported density in the shrunk domain. No transport onto the entire target domain is required.
 
 ### 7. The first map and its determinant remainder
 
@@ -287,7 +287,7 @@ For a temporary real parameter \(\alpha\) with \(|\alpha|\le\lambda\) keep \(f=w
            -\tfrac12\langle f,Q f\rangle-\log\det(I-\alpha Y(f)).
  \end{aligned}
 \]
-Extend smoothly at zero. For the points on the cutoff, in every fixed probability norm under \(g'_\chi\),
+Extend smoothly at zero. Both the action and the chart volume density are translation invariant for fixed \(a\). For the latter use the constant change of pinned to mean-zero columns and shear of YM-R360 (3). Thus \(J_1\) as well as the first action derivative vanishes on the ordinary mean-zero slice. For the points on the cutoff, in every fixed probability norm under \(g'_\chi\),
 \[
  \begin{aligned}
    \Psi_\lambda(f)
@@ -368,7 +368,7 @@ To justify the last change of Gaussian, first remove the cutoff from the polynom
 \[
     X^{-1/2}=\pi^{-1}\int_0^\infty u^{-1/2}(X+u)^{-1}\,du
 \]
-follows by scalar diagonalization and gives a difference bound \(C\rho_p^{-3}\|\Delta X\|\). Hence \(\mathbb E\|y-y'\|_2^2\le C\lambda^4 W L\). Every intermediate point of the coupled segment satisfies (10), so (15) and integration along this segment give \(|\mathbb E_{g'} A_6-\mathbb E_g A_6|\lesssim_* \lambda^2 W\), proving (20).
+follows by scalar diagonalization and gives a difference bound \(C\rho_p^{-3}\|\Delta X\|\). Hence \(\mathbb E\|y-y'\|_2^2\le C\lambda^4 W L\). Keep Wick ordering in \(K\) relative to \(g\) throughout. Every intermediate point of the coupled segment satisfies (10), so (15) and integration along this segment give \(|\mathbb E_{g'} A_6-\mathbb E_g A_6|\lesssim_* \lambda^2 W\), proving (20).
 
 For the gradient keep only the cubic order after (6). In every fixed probability norm on the cutoff,
 \[
@@ -388,12 +388,16 @@ The score in the target coordinates on the positive test density is
             g_\sigma(x)= (dx/dy)^{-T}
                                 \big(\nabla_y\Lambda+2\nabla_y\log\chi\big).
 \]
-The cutoff contribution to (8) is \(O_m(t^{-m})\) for every \(m\), since the test density contains \(\chi^2\), (17) gives a uniform inverse bound, and the derivative is supported in the cutoff tail. For the rest use (17), (21) and \(\|\nabla P_5\|_{L^4(g'_\chi,\ell^2)}\lesssim_*\sqrt W\). Thus the unweighted second norm of the difference from \(\lambda^3\nabla P_5(y)\) is \(\lesssim_* \lambda^4\sqrt W\), after discarding the cutoff term just estimated. The leading gradient itself costs at most \(C L^C\lambda^6 W(1+\lambda^2 b^2)\) in (8), by (16). The remaining error costs at most
+The cutoff contribution to (8) is \(O_m(t^{-m})\) for every \(m\), since the test density contains \(\chi^2\), (17) gives a uniform inverse bound, and the derivative is supported in the cutoff tail. Put \(A=(dx/dy)^{-1}\). The error after dropping the cutoff score is
+\[
+ A^*(\nabla\Lambda-\lambda^3\nabla P_5)+\lambda^3(A^*-I)\nabla P_5 .
+\]
+Use the deterministic inverse bound for the first summand and the fixed fourth probability norm bound for the second factor \(A-I\) against the fourth norm of the gradient. In particular the latter inverse difference is small in probability norms, with no deterministic \(O_*(\lambda)\) assertion. For the rest use (17), (21) and \(\|\nabla P_5\|_{L^4(g'_\chi,\ell^2)}\lesssim_*\sqrt W\). Thus the unweighted second norm of the difference from \(\lambda^3\nabla P_5(y)\) is \(\lesssim_* \lambda^4\sqrt W\), after discarding the cutoff term just estimated. The leading gradient itself costs at most \(C L^C\lambda^6 W(1+\lambda^2 b^2)\) in (8), by (16). The remaining error costs at most
 \[
                  C L^C\lambda^8 W\big(b^2+(1+\lambda^2 b^2)r^{-2}\big)
                                                    \lesssim_* \lambda^8 W b^2
 \]
-by the two inverse bounds and \(\lambda/r\le1\). Therefore
+by the two inverse bounds, \(br\ge1\) and \(\lambda/r\le1\). Therefore
 \[
                    0\le{\rm Ent}(\sigma\mid\nu)
                                     \lesssim_* W(\lambda^6+\lambda^8 b^2).
@@ -412,7 +416,7 @@ Both cutoff terms cost \(O_m(t^{-m})\), since \(u^2|\log u|\) is bounded on \([0
        -\tfrac12\lambda^2{\rm Tr}(GM)
           +\tfrac14\lambda^4{\rm Tr}((GM)^2)+O(\lambda^6 W).
 \]
-Indeed \(G^{1/2}M G^{1/2}\) has norm at most \(C/\rho_p\) on each nonzero mode by (3). The scaled series converges uniformly and the absolute third trace costs \(O(W)\) by the inverse-cube sum. Combining with (20), (22), and restoring the high tail yields (2), since the linear trace cancels and \(-\mathbb E_g\Theta=W\beta_N(a)\).
+Indeed \(G^{1/2}M G^{1/2}\) has norm at most \(C/\rho_p\) on each nonzero mode by (3). The scaled series converges uniformly and the absolute third trace costs \(O(W)\) by the inverse-cube sum, with lowest-scale contribution at most \(C b^3\le C W\). Combining with (20), (22), and restoring the high tail yields (2), since the linear trace cancels and \(-\mathbb E_g\Theta=W\beta_N(a)\).
 
 ### 9. Reduced second coefficient
 
