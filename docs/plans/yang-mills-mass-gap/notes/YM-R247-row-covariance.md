@@ -15,7 +15,7 @@ Then \(0\le F_j\le1\). With \(D\ge\max(K_k,K_{2k})\) a sufficient condition is
 \]
 The conditional centering uses the same independent anchor in both terms. The covariance uses a single specified family of bounded functions, with no supremum over events. One bounded expectation of binary comparisons suffices. A finite threshold list or an absolute approximation to \(F_k\) also works at tolerances fixed in the mesh for fixed \(D\).
 
-We also give a direct scalar test at the full half-period \(r\), an anchored version with \(X\sim\mathbb P_r\), and versions allowing the omission of rare target slices. The return bounds and reference costs for the physical Wilson family remain open. Evaluating a normalized kernel ratio may itself require difficult integrations. Indeed exact values can also be used in a swap comparison.
+We also give a direct scalar test at the full half-period \(r\), an anchored version with \(X\sim\mathbb P_r\), and versions allowing the omission of rare target slices. The return bounds and reference costs for the physical Wilson family remain open. Evaluating a normalized kernel ratio may itself require difficult integrations. Section 5 compares the work with direct evaluation of the swap affinity.
 
 ## Labels
 
@@ -36,7 +36,7 @@ Let \(\lambda_0\) be the top eigenvalue of \(T\) and \(S_j=Z_j/\lambda_0^j\) for
  \ell(y,v)=\frac{T^r(y,v)}{\sqrt{Z_{2r}}a(y)a(v)}.
  \end{split}
 \]
-The density of \(C\) in \(\mu\otimes\mu\) is the pointwise square \(\ell^2\). Work on \(L^2(\mu)\), writing \(A\) for the operator of kernel \(\ell\) and \(R\) for the operator of kernel \(\ell^2-1\). In unmarked double integrals use \(d\mu(y)d\mu(v)\). The rows of \(\ell\) have second moment one. The pointwise square is a Gram kernel by tensoring feature vectors and fixes the constant function. Subtracting the constant projection preserves positivity. In particular
+The density of \(C\) in \(\mu\otimes\mu\) is the pointwise square \(\ell^2\). Work on \(L^2(\mu)\), writing \(A\) for the operator of kernel \(\ell\) and \(R\) for the operator of kernel \(\ell^2-1\). In unmarked double integrals use \(d\mu(y)d\mu(v)\). The rows of \(\ell\) have second moment one. The pointwise square is a Gram kernel by tensoring feature vectors and fixes the constant function. Nonnegativity and unit row integrals give the Markov contraction in second norm by Jensen and symmetry. Subtracting the constant projection preserves positivity on its orthogonal complement and annihilates constants. In particular
 \[
          \langle f,Rf\rangle
               ={\rm Cov}_C(f(Y),f(V))\in[0,{\rm Var}_\mu f].
@@ -172,9 +172,9 @@ At the given anchor \(X\), independently draw \((Y,V)\sim C\) and \(V'\sim\mu\).
 \[
             \mathbb E[f(Y)(f(V)-f(V'))\mid X]=V_{k,X}
 \]
-in the first case. Replacing each of the three values by a bit of that mean, using independent random numbers conditional on all slices, preserves the equality. One can also use one fair independent coin. Under the first outcome declare success when the bits at \(Y,V\) are both one, and under the second declare success unless the bits at \(Y,V'\) are both one. Its success probability is \((1+J_{k,E})/2\). No knowledge of a conditional mean is needed in this representation.
+in the first case. Replacing each of the three values by a bit of that mean, using independent random numbers conditional on all slices, preserves the equality. One can also use one fair independent coin. Under the first outcome declare success when the bits at \(Y,V\) are both one, and under the second declare success unless the bits at \(Y,V'\) are both one. At a fixed anchor the success probability is one half plus one half the difference of its two target expectations. After averaging the anchor its success probability is \((1+J_{k,E})/2\). No knowledge of a conditional mean is needed in this representation.
 
-For \(E\) the full space, one copy uses one ordinary ring of period \(k\), two of period \(2r\), and at most three comparisons. A bit at \(y\) with mean \(F_k(X,y)\) uses a uniform number \(U\) in \([0,1]\) and the comparison
+For \(E\) the full space, one copy uses one ordinary ring of period \(k\), two of period \(2r\), and at most three comparisons. With the coin drawn first only two comparisons are used. A bit at \(y\) with mean \(F_k(X,y)\) uses a uniform number \(U\) in \([0,1]\) and the comparison
 \[
                T^k(X,y)> U\sqrt{T^k(X,X)T^k(y,y)} .                  \tag{9}
 \]
@@ -193,7 +193,7 @@ Inside the band choose any fixed measurable responses. They include a determinis
         \left(\frac1n\sum_i\mathbb E_X
                      \langle g_i,Rg_i\rangle\right)^{1/2}.           \tag{10}
 \]
-The right side is at most \(\sqrt\delta\) if the mean of the \(n\) indicator or response covariances is at most \(\delta/4\). The same proof applies to (6). One uniform discrete level can be drawn per copy to represent the mean, with independent response bits at the three calls given the level, anchor and slices. For exact midpoint indicators, \(1/(2n)\) replaces \(1/n\) and \(n\ge1/\sqrt\delta\) suffices. These are bounds on population expectations with at most \(n\) levels. They are separate from the number of samples needed to estimate a small covariance with a specified confidence.
+The right side is at most \(\sqrt\delta\) if the mean of the \(n\) indicator or response covariances is at most \(\delta/4\). By the same seminorm proof the first summand \(1/n\) in (10) may be replaced by \((\mathbb E_X\|\bar f-f\|_{L^2(\mu)}^2)^{1/2}\). For instance an error at most \(1/n\) outside a set of joint anchor and target probability \(\eta\) costs at most \(1/n+\sqrt\eta\) when the responses stay in \([0,1]\). The same proof applies to (6). One uniform discrete level can be drawn per copy to represent the mean, with independent response bits at the three calls given the level, anchor and slices. For exact midpoint indicators, \(1/(2n)\) replaces \(1/n\) and \(n\ge1/\sqrt\delta\) suffices. These are bounds on population expectations with at most \(n\) levels. They are separate from the number of samples needed to estimate a small covariance with a specified confidence.
 
 ### 5. What a correlation estimate would have to control
 
@@ -214,7 +214,7 @@ The four diagonal factors cancel. This is the square root of the density ratio o
 \]
 For the first equality the bounded function is invariant under swapping \(v,w\), which inverts \(L_*\), so its original expectation equals its expectation in the equal mixture of the two laws. The second equality follows by multiplying the four amplitudes in the cycle, the functional of YM-R135. This observation applies directly to the shorter period \(2k\) when full \(F_k\) values and samples of its own opposite pair are available. The shorter-period cost bounds the longer one by convexity of \(\log S_j\). At \(r=2k\) one may also form the amplitude ratios at \(r\) by an additional integration of \(F_k(x,y)F_k(x,v)\) against \(\mathbb P_k(dx)\). Its kernel equals \(T^{2k}(y,v)/(Z_k\sqrt{T^k(y,y)T^k(v,v)})\), so all separate endpoint factors cancel in the swap. A small absolute error in a value of \(F_j\) need not give a small relative error in a denominator. The case for (9)–(10) is their direct covariance form and absolute tolerances. No computational superiority follows from these identities.
 
-### 6. An improvement of (6) given a coarse top-eigenvalue bound
+### 6. A different power in (6) given a coarse top-eigenvalue bound
 
 Take \(E\) the whole space and \(b=d\) as in Section 2. Write \(J_r=J_{r,E}^{\rm in}\), \(\tau=e^{K_r/2}\). There is a stronger estimate for this \(r\)-step anchor if a preliminary lower bound on \(\lambda\) is available,
 \[
@@ -228,7 +228,7 @@ Use \(u,s,L,w,B,c,g\) from Section 1 and suppose \(p>0\). In \({\rm Tr}(B A^2)=\
        \tau J_r\ge\frac{(g-pc)^2}{p\lambda^2}
             +\frac2\lambda{\rm Tr}(L M_{uw} L^2 M_{uw}).
 \]
-If \(L\) has positive eigenvalues \(\alpha_i\) with orthonormal eigenvectors \(e_i\), the last trace is a sum of nonnegative terms \(\alpha_i\alpha_j^2|\langle e_i,M_{uw}e_j\rangle|^2\). Keep its diagonal and use Cauchy–Schwarz to get
+If \(L\) has positive eigenvalues \(\alpha_i\) with orthonormal eigenvectors \(e_i\), the last trace is a sum of nonnegative terms \(\alpha_i\alpha_j^2|\langle e_i,M_{uw}e_j\rangle|^2\). Keep only terms \(i=j\) in this spectral sum and use Cauchy–Schwarz to get
 \[
         {\rm Tr}(L M_{uw} L^2 M_{uw})\ge
             \frac{(\sum_i\alpha_i^2\langle e_i,M_{uw}e_i\rangle)^2}
@@ -253,7 +253,7 @@ Take \(m=LM=2r\), spatial sides \(2m\), \(u=b_0M\ge2\) integer and \(L\ge4b_0\).
 \[
                       \delta=e^{-7D/4}/84
 \]
-in the binary test of Section 4 since \(k\ge2\) and \(r-2k\in\{0,1\}\). If \(4\) divides \(m\), \(e^{-3D/2}/84\) suffices. The number of levels \(n=\lceil2/\sqrt\delta\rceil\) can thus stay fixed as \(M\) grows at fixed \(L\). The tolerances can deteriorate exponentially in \(L^3\). For the direct test (5) with \(E\) equal to the full space, \(L\ge2b_0\) and \(M_E\le e^{-D/2}/84\) suffice. Under the same width assumption, \(J_r\le e^{-2D}/84^2\) suffices by (6).
+in the binary test of Section 4 since \(k\ge2\) and \(r-2k\in\{0,1\}\). If \(4\) divides \(m\), \(e^{-3D/2}/84\) suffices. The average of the response covariances should then be at most \(\delta/4\). The number of levels \(n=\lceil2/\sqrt\delta\rceil\) can thus stay fixed as \(M\) grows at fixed \(L\). Each exact \(T^k\) evaluation can itself involve \(k-1\) intermediate slices and their temporal links. The tolerances can deteriorate exponentially in \(L^3\). For the direct test (5) with \(E\) equal to the full space, \(L\ge2b_0\) and \(M_E\le e^{-D/2}/84\) suffice. Under the same width assumption, \(J_r\le e^{-2D}/84^2\) suffices by (6).
 
 At one fixed multiplier, simultaneous reference and covariance bounds on arbitrarily fine meshes give \(K_m<1/20<\log(53/50)\) there. The shorter and final rings used in the covariance are at the **same final spatial size** and coupling. The change in spatial size is used only for the prior reference comparison.
 
