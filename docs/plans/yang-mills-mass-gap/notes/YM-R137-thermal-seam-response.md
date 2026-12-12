@@ -2,7 +2,7 @@
 
 ## Result
 
-Let \(m\ge2\) be even. On the spatial \(L^3\) torus, \(L\ge4\), use the four-dimensional \(SU(2)\) Wilson transfer with probability Haar reference measure, one positively oriented plaquette per plane per site and a common \(\beta\ge0\). Let \(Z_j\) be the partition with temporal period \(j\) on **this same spatial slice**. The following two sufficient tests give
+Let \(m\ge2\) be even. On the spatial \(L^3\) torus, \(L\ge4\), use the four-dimensional \(SU(2)\) Wilson transfer with probability Haar reference measure, one positively oriented plaquette per plane per site and a common \(\beta\ge0\). Each plaquette contributes \(\exp[-\beta(1-\operatorname{Re}\operatorname{Tr} U_p/2)]\) to the density. Let \(Z_j\) be the partition with temporal period \(j\) on **this same spatial slice**. The following two sufficient tests give
 \[
             50Z_m^2\le53Z_{2m}.                                      \tag{1}
 \]
@@ -17,7 +17,7 @@ When \(L=2m\) and \(m\ge512\), (1) would suffice for the wider branch of YM-R134
 
 ## Labels
 
-Finite paper derivation awaiting review. No measurements or numerical validation. The single-link tilt estimate, the method of score matching, and the sequential projection bound have prior sources below.
+**conjectured** for the finite paper derivation. Two mathematical reviews and a separate projection challenge are recorded in YM-R137r. No measurements or numerical validation. The single-link tilt estimate, the method of score matching, and the sequential projection bound have prior sources below.
 
 ## Evidence
 
@@ -53,11 +53,16 @@ If \(Q\) preserves the mean, then
 \[
  P\ge\|\mathbb E V\|^4=(1-\delta-\mathbb E\|W-\mathbb EW\|^2)^2.      \tag{4}
 \]
-Indeed the outer product of the mean is dominated by \(\rho\). The two rational checks are \((53/54)^2(49/50)>50/53\) and \((1-1/54-1/100)^2=(2623/2700)^2>50/53\). This proves both tests.
+Indeed the outer product of the mean is dominated by \(\rho\). The two rational checks are \((53/54)^2(49/50)>50/53\) and \((1-1/54-1/100)^2=(2623/2700)^2>50/53\). This proves both tests. For a mean-preserving \(Q\), exactly
+\[
+ \delta+\mathbb E\|QV-\mathbb E QV\|^2
+     = 1-\|\mathbb E V\|^2 = \operatorname{Var}(V).
+\]
+The two allowances are a way of estimating this fixed sum. They cannot make an initially large variance small. A sufficient combined allowance is \(1-\sqrt{50/53}\). The purity criterion itself can be weaker.
 
 ### 2. A positive mixed response at the cut
 
-Use the round unit \(S^3\) metric on \(SU(2)\). Let \(D_{ea}\), \(1\le a\le3\), be the three Haar-divergence-free unit left-invariant frame derivatives at the spatial link \(e\) of \(X\). In particular a unit imaginary quaternion generates a unit-speed curve. For a tangent vector \(\xi\) at \(x\), use the same direction at both endpoints of \(K_m\), differentiating them **independently** before setting them equal. Then
+Use the round unit \(S^3\) metric on \(SU(2)\). Let \(D_{ea}\), \(1\le a\le3\), be the three Haar-divergence-free unit left-invariant frame derivatives at the spatial link \(e\) of \(X\). In particular a unit imaginary quaternion generates a unit-speed curve. The convention is \(\exp(i t\sigma_a)\) for Pauli matrices \(\sigma_a\). Inserting \(1/2\) in the exponent would change the squared derivative by a factor of four. For a tangent vector \(\xi\) at \(x\), use the same direction at both endpoints of \(K_m\), differentiating them **independently** before setting them equal. Then
 \[
  \|D_\xi v(x)\|^2
    = D^L_\xi D^R_\xi\log K_m(x,x')\big|_{x'=x}
@@ -114,7 +119,7 @@ The second identity uses \(P_{\ell_i}a_i=0\). In particular **the bounds in (8) 
 \[
                  \delta\le \frac{4S}{(1+S)^2}\le4S.                  \tag{10}
 \]
-For positive \(\delta\), divide by its square root and square, obtaining \((1-\sqrt{1-\delta})/(1+\sqrt{1-\delta})\le S\). Zero loss is immediate. Thus \(S\le1/216\) suffices for the loss budget. One single simultaneous projection on a collection of links with no common plaquette admits the better bound \(\delta\le\sum B_\ell\) directly, by conditional independence and tensorization.
+For positive \(\delta\), divide by its square root and square, obtaining \((1-\sqrt{1-\delta})/(1+\sqrt{1-\delta})\le S\). Zero loss is immediate. Thus \(S\le1/216\) suffices for the loss budget. In fact \(S\le1/214\) suffices since the middle expression is increasing on \([0,1]\) and \(856\cdot54=46224<215^2\). One single simultaneous projection on a collection of links with no common plaquette admits the better bound \(\delta\le\sum B_\ell\) directly, by conditional independence and tensorization.
 
 There is a second choice with no ordered product. Give the links nonnegative rates \(c_\ell\), set \(D_0=\sum_\ell c_\ell(I-P_\ell)\), and let \(Q=\exp(-tD_0)\), \(t\ge0\). This bounded-generator heat bath preserves \(\mu\). By the spectral theorem and Jensen's inequality on the unit vector \(V\),
 \[
@@ -132,7 +137,7 @@ For any of the Markov operators above, take independent \(\mu\)-distributed star
 \]
 For an ordered product on functions, sample its kernels from left to right, here \(\ell_N\) through \(\ell_1\). One can bound \(1-H\) by one half the squared length of any path joining the endpoints, in the seminorm of (5), capped at one because \(H\ge0\). This follows by integrating \(Dv\) along the path. Gauge-equivalent endpoints may be identified.
 
-Equation (12) is a target, not an estimate of order \(1/100\). For example \(Q=I\) has zero loss and places the whole burden on the second test. Averaging to constants eliminates the remaining variance but then the loss itself is \(1-\|\mathbb E V\|^2\), essentially the earlier YM-R47 test. A useful intermediate \(Q\) must remove the relevant variation before the budget in (9) or (11) is spent. Small errors per link need not sum to a small error as the area \(3L^3\) grows. No uniform bound on the trial error or the coupled remainder is proved here.
+Equation (12) supplies no estimate of order \(1/100\). The periodic average in (7) does not bound the length of paths sampled under a different law. That comparison needs a separate estimate on the distribution and tangent speeds along the paths. At independent stationary endpoints the mean affinity \(a=\mathbb E H\) satisfies \(a^2\le P\le a\). Those inequalities need not be equalities. Under a coupling the final endpoints can have a different joint law even though their individual laws are stationary. For example \(Q=I\) has zero loss and places the whole burden on the second test. Averaging to constants eliminates the remaining variance but then the loss itself is \(1-\|\mathbb E V\|^2\), essentially the earlier YM-R47 test. A useful intermediate \(Q\) must remove the relevant variation before the budget in (9) or (11) is spent. Small errors per link need not sum to a small error as the area \(3L^3\) grows. No uniform bound on the trial error or the coupled remainder is proved here.
 
 ### Sources and scope
 
