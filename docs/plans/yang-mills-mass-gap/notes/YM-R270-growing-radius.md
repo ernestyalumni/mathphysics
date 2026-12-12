@@ -13,7 +13,7 @@ Let \(X_R\) contain all time-zero spatial links with both ends in the site cube 
      \inf_f \mathbb E |b/\sqrt t-f(X_R)|^2
                       \ \le\ C R^{-4} .\quad}                       \tag{1}
 \]
-The infimum allows every measurable real predictor, varying freely with the inputs. The power eight in the size condition is only sufficient. The matching powers four in the two costs refer to the mean **squared** error. The same comparison summed over spatial translates costs order \(t(2m)^3 R^{-4}\) for the unscaled score.
+The infimum allows every measurable real predictor, varying freely with the inputs. The power eight in the size condition is only sufficient. The matching powers four in the two costs refer to the mean **squared** error. Summing over spatial translates with a separate predictor for each translated link in one fixed direction and color costs order \(t(2m)^3 R^{-4}\) for the unscaled score. Using all three positive directions and three orthonormal colors changes the absolute constants only.
 
 For the lower bound we use an exact annihilator of all these predictors in the nonlinear Wilson law. It is the divergence of a vector field off the observed links. Its linear limit is constructed from a spatial curl supported outside the cube and a harmonic extension in time. This avoids any claim of uniform convergence of regressions from weak convergence.
 
@@ -38,16 +38,16 @@ for a face based at \(x\) and a real test \(h\). By YM-R161b (1) and the one-fac
  \|\sqrt t\, |U_p-1|\|_{L^j}\le C_j,\qquad
  \sum_{p\ {\rm based\ at}\ x}\mathbb E |F(p)|^2=9+O(1/\ell).       \tag{2}
 \]
-Indeed sum \(2t c_p-t c_p^2\) at the site, use translation invariance and \(t\mathbb E c_p^2=O(1/t)\). Transport does not change these lengths.
+Use YM-R161b (1) with \(T=t\), \(b=m\) for the mean action, and \(T=t/2\), \(b=m\) for the integrated estimate in YM-R267 (2). The latter is uniform over the choices of one face. No union bound over the patch is needed. Sum \(2t c_p-t c_p^2\) at the site, use translation invariance and \(t\mathbb E c_p^2=O(1/t)\). Transport does not change these lengths.
 
 We claim the following entrywise estimate, stated in bilinear form, for tests supported within \(\ell/16\) of the origin for sufficiently large \(\ell\).
 \[
  \left|\mathbb E F(h) F(k)-\langle h,\Pi k\rangle\right|
                         \le C\ell^{-1}\|h\|_1\|k\|_1 .              \tag{3}
 \]
-It controls raw second moments. In particular we will use it with summable coefficients depending on the inputs.
+It controls raw second moments. All test arrays \(h,k,u\) in (3) and (4) are deterministic, allowed to depend on \(R,t,m\).
 
-For an oriented link \(j=(x,y)\), define \(D_{j,\alpha}\) by varying that link on the left with \(g_x^{-1}a_\alpha g_x\), for a fixed orthonormal color basis. Its reference divergence is at most \(C\ell\) from the path length. Every hatted link \(g_x U_j g_y^{-1}\) differs from one in each fixed moment norm by at most \(C'\ell^2/\sqrt t\), with the constant depending only on the moment order. A coordinate word of length \(O(\ell)\) needs at most \(C\ell^2\) interchanges, and each costs one plaquette deviation by bi-invariance. Use (2), also for negative orientations.
+For an oriented link \(j=(x,y)\), define \(D_{j,\alpha}\) by varying that link on the left with \(g_x^{-1}a_\alpha g_x\), for a fixed orthonormal color basis. Its reference divergence is at most \(C\ell\) from the path length. For these particular paths the divergence even vanishes. If \(g_x\) uses \(j\), it does so in a last reversed step, \(g_x=g_y U_j^{-1}\), so the left variation becomes a right variation with constant direction \(g_y^{-1}a_\alpha g_y\) on that link. Every hatted link \(g_x U_j g_y^{-1}\) differs from one in each fixed moment norm by at most \(C'\ell^2/\sqrt t\), with the constant depending only on the moment order. For example sort the closed word by axis through adjacent transpositions of different axes and cancel inverse steps within each axis. A coordinate word of length \(O(\ell)\) needs at most \(C\ell^2\) interchanges, and each costs one plaquette deviation by bi-invariance. Each interchange is bounded in the chosen moment norm by the same constant times \(1/\sqrt t\) by (2), also for negative orientations. Minkowski pays at most the number of interchanges, regardless of repetitions, since the conjugating factors are isometries. The coordinate paths and this sorting involve only the local lifted words.
 
 Write \(D_u=\sum u_{j,\alpha}D_{j,\alpha}\) for a deterministic link field \(u\) on the patch and
 \[
@@ -79,7 +79,12 @@ Use the number \(O(\ell^2)\) of sites, the weighted curl bound for the tail, and
                   +\|d v_p-\Pi\delta_p\|_2^2+O(\varepsilon\ell^2).
 \]
 Summing at the site over faces and colors uses (2) and
-\(\sum_p\|\Pi\delta_p\|_2^2=9\) there by the multiplier rank. Hence **each** of the nonnegative left sides is \(O(1/\ell)\). For indices \(p,q\) at possibly different sites use Cauchy on \(\mathbb E U_p'U_q'\). Expand this product and use (4) on all curl terms. The resulting correction to \(\langle\delta_p,\Pi\delta_q\rangle\) involves only \(\langle d v_p-\Pi\delta_p,d v_q-\Pi\delta_q\rangle\) and \(O(\varepsilon\ell^2)\), besides the residual product. Each costs at most \(C/\ell\). This proves (3).
+\(\sum_p\|\Pi\delta_p\|_2^2=9\) there by the multiplier rank. Hence **each** of the nonnegative left sides is \(O(1/\ell)\). For indices \(p,q\) at possibly different sites use Cauchy on \(\mathbb E U_p'U_q'\). Expand this product and use (4) on all curl terms. Writing \(r_p=dv_p-\Pi\delta_p\) gives explicitly
+\[
+  \mathbb E F(\delta_p)F(\delta_q)-\langle\delta_p,\Pi\delta_q\rangle
+   =\mathbb E U_p'U_q'-\langle r_p,r_q\rangle+O(\varepsilon\ell^2).
+\]
+This calculation includes mixed spatial and temporal faces. All integration by parts is on the actual torus, while all infinite-lattice arrays are truncated before use on the torus. The infinite projection is the reference for the comparison, with no infinite-time approximation to a periodic Gaussian law. Each costs at most \(C/\ell\). This proves (3).
 
 ### 2. An explicit upper estimate
 
@@ -96,7 +101,7 @@ Use the value zero at a singular point when needed for integration. For a real s
 \]
 We use \(dk\) for normalized frequency measure. This follows by integrating the time resolvent \((\kappa+2-2\cos\theta)^{-1}\). Its Fourier coefficients at \(\kappa>0\) are \(z^{|n|}/D\), by summing geometric series.
 
-At the link and color in (1), let \(G^\pm\) be the two log step derivatives with half spatial price each and one full adjacent electric price. Keep all link variables in taking the derivative. Given \(X\) and the opposite slice, the two arms are independent and identically distributed after reversal. The conditional mean of either derivative given \(X\) alone is \(b\). Thus every slice function \(Y\) satisfies
+At the link and color in (1), let \(G^\pm\) be the two log step derivatives with half spatial price each and one full adjacent electric price. Keep all link variables in taking the derivative. Given \(X\) and the opposite slice \(X'\), the two arm interiors are independent because their links are disjoint and the two endpoint weights split into halves. Reflection \(n\mapsto -n\) fixes both slices and maps one arm to the other with inverted time links, preserving Haar. The conditional means are therefore equal, say \(g(X,X')\). The conditional mean of either derivative given \(X\) alone is \(b\). For a square-integrable slice function \(Y\), the cross product on the right below has expectation \(\mathbb E(g/\sqrt t-Y)^2\) by this independence. Projecting again onto \(X\) gives
 \[
  \mathbb E|b/\sqrt t-Y|^2
        \le\mathbb E[(G^+/\sqrt t-Y)(G^-/\sqrt t-Y)].               \tag{6}
@@ -189,7 +194,7 @@ The first term in the second line bounds the omitted \(h\) by its ordinary secon
 
 ### 5. Orthogonality in the actual field
 
-First choose \(K\) and then choose \(A\) sufficiently large so all the supports, paths and their incident faces fit the range of (3) when \(\ell\ge A R^8\). Set
+Fix the function \(\psi\) in Section 3, which fixes \(c_0\) and a threshold \(R_0\). First choose \(K\ge 1\) and then \(A\) sufficiently large so \(B+2\le\ell/16\) whenever \(\ell\ge A R^8\), for example \(A\ge 16(K+3)\). All supports and their paths and incident cells then fit the patch for (3), including the time support strictly within \(m/2\). Set
 \[
                     Y=F(h_B),\qquad Z=W(u_B).
 \]
@@ -197,9 +202,17 @@ The field generating \(Z\) has zero components on \(X_R\), regardless of how its
 \[
                         \mathbb E[Z\mid X_R]=0                     \tag{12}
 \]
-exactly, by integration by parts against smooth patch functions and density. The divergence in the definition of \(W\) is essential for this argument. On the other hand \(Y\) is measurable on the full slice. Its second norm is bounded by an absolute constant by (3), (8), (11) and \(\ell^{-1} R^4\le 1\).
+exactly, by integration by parts against smooth patch functions and density. Indeed \(D_{u_B}f(X_R)=0\) for smooth \(f\), even for transports using observed links. Including the divergence in \(W\) makes the argument valid also for general paths. On the other hand \(Y\) is measurable on the full slice. Its second norm is bounded by an absolute constant by (3), (8), (11) and \(\ell^{-1} R^4\le 1\).
 
-For quantitative comparison, expand \(\mathbb E|F(h_B)-F(du_B)|^2\) using (3) on the first square and (4) on both remaining terms. The leading expression is exactly \(\|\Pi h_B-du_B\|_2^2\). Use also the first line of (4). It follows that
+For quantitative comparison, expand \(\mathbb E|F(h_B)-F(du_B)|^2\) using (3) on the first square and (4) on both remaining terms. More explicitly, put \(H=\|h_B\|_1,\ U=\|u_B\|_1,\ J=\|du_B\|_1\). Then
+\[
+ \begin{aligned}
+ \mathbb E F(h_B)^2&=\|\Pi h_B\|_2^2+O(\ell^{-1}H^2),\\
+ \mathbb E F(h_B)F(du_B)&=\langle h_B,du_B\rangle+O(\varepsilon H U),\\
+ \mathbb E F(du_B)^2&=\|du_B\|_2^2+O(\varepsilon J U).
+ \end{aligned}
+\]
+The last two identities both use the third line of (4), with deterministic tests \(h_B\) and \(du_B\), respectively. Their errors involve \(\varepsilon\le\ell^{-4}\). Applying (3) to either of them would be too expensive. The leading expression in the difference square is exactly \(\|\Pi h_B-du_B\|_2^2\). The remaining absolute error on the square is bounded by \(C\ell^{-1}R^4+C\varepsilon (H+J+U)^2\), at most \(C A^{-1}R^{-4}+C_K A^{-4}R^{-18}\) since \(H+J+U\le C_K R^7\). Take square roots and use also the first line of (4). It follows that
 \[
  \begin{split}
  \|Y-Z\|_{L^2}
@@ -217,7 +230,7 @@ The score \(b/\sqrt t\) has bounded second norm by \(b=-\tfrac t2\mathbb E[L_{e,
        =-\tfrac1{2\sqrt t}\mathbb E L_{e,a}F(h_B)
        =-\tfrac12(d_s^*h_B)_e+O(\varepsilon R^2).                   \tag{14}
 \]
-Choose \(K\) and then \(A\) so the error in (14) and the cost of replacing \(Y\) by \(Z\) in this pairing together are at most \(c_0 R^{-2}/4\). By (8), (12) and (13), every predictor of finite error then satisfies
+The second estimate of (4) includes the transport derivative even for faces away from the varied root link. The commutator contribution is bounded by \(C\ell H/\sqrt t\le C\varepsilon R^2\) in (14). Choose \(K\) and then \(A\) so the error in (14) and the cost of replacing \(Y\) by \(Z\) in this pairing together are at most \(c_0 R^{-2}/4\). By (8), (12) and (13), every predictor of finite error then satisfies
 \[
   \frac{c_0}{4} R^{-2}
        \le|\mathbb E[(b/\sqrt t-f(X_R)) Z]|
