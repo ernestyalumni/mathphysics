@@ -2,7 +2,7 @@
 
 ## Result
 
-For every seven-link block of the parity construction in YM-R238, the set of attainable ordered six-tuples of exterior vectors \(b_i=O_i^*v_i\) is **the entire product of six closed balls of radius five in** \(\mathbb R^4\). This holds for one target block in any fixed admissible packing. The other blocks need not realize prescribed vectors at the same time. The assertion respects all shared links of the 36 plaquettes and allows each exterior to be a genuine periodic \(SU(2)\) field.
+On even periods of at least eight, for every seven-link block of the parity construction in YM-R238, the set of attainable ordered six-tuples of exterior vectors \(b_i=O_i^*v_i\) is **the entire product of six closed balls of radius five in** \(\mathbb R^4\). This holds for one target block in any fixed admissible packing. The other blocks need not realize prescribed vectors at the same time. The assertion respects all shared links of the 36 plaquettes and allows each exterior to be a genuine periodic \(SU(2)\) field.
 
 In particular the two-well example of YM-R244 Section 6 occurs on the support of the Wilson exterior. For the optimal conditional Poincaré coefficient \(C_{\rm opt}(z,t)\) of one seven-link block,
 \[
@@ -30,17 +30,17 @@ We can orient the two selected links at an endpoint outwards, taking inverses wh
 | B | \(\mu\to\mu+\sigma\rho\) | \(-\mu\) | \(\mu,\ \pm\nu,\ \pm\lambda\) |
 | C | \(\sigma\lambda\to\mu+\sigma\lambda\) | \(-\sigma\lambda\) | \(\sigma\lambda,\ \pm\nu,\ \pm\rho\) |
 
-In each of the 30 other routes mark its opposite edge. All marked edges are residual by uniqueness of the selected link on each plaquette. None is a center, since every selected neighbor of the target has only that target in its list of residual centers. Thus all marked variables really are exterior variables, including when the other selected links are also integrated. We use the following incidence facts.
+In each of the 30 other routes mark its opposite edge. All marked edges are residual by uniqueness of the selected link on each plaquette. None is a center, since every selected neighbor of the target has only that target in its list of residual centers. The same reasoning makes every residual side link other than the target exterior. Thus all marked variables really are exterior variables, including when the other selected links are also integrated. We use the following incidence facts.
 
 1. Marked edges of different families have different axes. In A the two possible signs extend from the same level zero of the \(\nu\) coordinate to opposite adjacent levels. The five choices of the other coordinates distinguish the five displacements. The same argument applies to B with \(\rho\). In C the signed \(\lambda\) coordinate of an opposite edge is \(\sigma\) or \(2\sigma\), and the remaining coordinates distinguish the four cases at \(\sigma\). Thus all 30 are different as unoriented edges.
 2. A marked edge used as a side edge in another route must touch an endpoint of the associated selected link. The endpoints to check are \(0,\pm\nu,\mu,\mu\pm\rho,\pm\lambda,\mu\pm\lambda\). In A, the displacements \(-\mu,\pm\rho\) give no such contact. The displacements \(\pm\lambda\) touch only the endpoint \(\pm\lambda\) in C. In B, the displacements \(\mu,\pm\nu\) give no contact, and the displacements \(\pm\lambda\) touch only the endpoint \(\mu\pm\lambda\) in C. No marked C edge touches any listed endpoint. These facts follow by looking at the two endpoints of each marked edge \(a+s\to a+d+s\). All offsets fit in \([-2,2]^4\), where the periods preclude extra coincidences.
-3. In particular no mark is used in any of the six center routes. The possible side occurrences in C from point 2 have direction \(\nu\) or \(\rho\), while the C center route uses only \(\mu,\lambda\).
+3. More explicitly the C route based at \(\sigma'\lambda\) with displacement \(\sigma\nu\) has an A mark on its first side. For displacement \(\sigma\rho\) it has a B mark on its last side. These are the only shared marks, one in each of eight C routes. The two outward C routes have no shared marks. In particular no mark is used in any of the six center routes. The possible side occurrences in C from point 2 have direction \(\nu\) or \(\rho\), while the C center route uses only \(\mu,\lambda\).
 
 Fix all unmarked exterior links, for example at the identity. This fixes the orthogonal maps \(O_i\) in the center routes. They are products of left and right unit multiplications and possibly inversion of the center. A complementary route with its two side links fixed can give any unit quaternion as its transport by setting the middle variable, since multiplication on either side and inversion are bijections.
 
 Prescribe the 20 other transports in A and B first. Each uses just its own mark from this set and no C mark. Once these are set, prescribe the ten remaining transports in C by their own distinct middle edges. In this last step some side values can already have been fixed by the first step. None has to be changed. Hence 30 arbitrary unit quaternions can be realized simultaneously as the noncenter transports, with the six \(O_i\) unchanged.
 
-For a target \(b_i\) of norm at most five, let \(r n=O_i b_i\), \(r=|b_i|\), taking \(n\) any unit vector if \(r=0\). Use the vector \(n\) once. For the other four use two pairs of unit vectors with component \((r-1)/4\) in direction \(n\) and opposite perpendicular components in each pair. The required component belongs to \([-1/4,1]\). Their sum with \(n\) is \(O_i b_i\). This constructs every ordered six-tuple. Reversing a selected link conjugates each transport and multiplies its tilt coordinates by the same orthogonal map, leaving \(O_i^*v_i\) unchanged. The target statement is therefore independent of those orientation choices.
+For a target \(b_i\) of norm at most five, let \(r n=O_i b_i\), \(r=|b_i|\), taking \(n\) any unit vector if \(r=0\). Use the vector \(n\) once. For the other four use two pairs of unit vectors with component \((r-1)/4\) in direction \(n\) and opposite perpendicular components in each pair. The required component belongs to \([-1/4,1]\). Their sum with \(n\) is \(O_i b_i\). This constructs every ordered six-tuple. Reversing a selected link conjugates each transport and multiplies its tilt coordinates by the same orthogonal map, leaving \(O_i^*v_i\) unchanged. The target statement is therefore independent of those orientation choices. The restriction on periods avoids, in particular, the coincidence of the outward C marks at a transverse period of four.
 
 ### 2. A uniform open neighborhood of the two wells
 
@@ -88,7 +88,7 @@ This event has positive probability on the physical field for every fixed \(t\).
 \[
                  \left(\sigma(B_{r_\eta})e^{-12t}\right)^{102}
 \]
-for this exterior event, also for its gauge saturation. This proves (1) by (2) and arbitrary \(\eta\). The lower bound on probability can be very small. It gives no useful typicality assertion.
+for this exterior event, also for its gauge saturation. For fixed \(t\) the conditional coefficient is measurable. For every smooth nonconstant test its variance-to-energy ratio is continuous in \(z\), since the conditional integrals have positive smooth weights. Their supremum is lower semicontinuous. This proves (1) by (2) and arbitrary \(\eta\). The lower bound on probability can be very small. It gives no useful typicality assertion.
 
 ### 3. A consequence for exact-mean likelihoods
 
@@ -113,7 +113,7 @@ These follow by Taylor expansion at one and the conditional mean identity. The s
 
 ## Not done / not checked
 
-GAP: (3) charges only the internal gradient. The exterior gradients of the cutoff, the three vectors in the determinant, and the conditional mean can be costly. The small-amplitude limit does not eliminate their relative contribution. We have no identification of these likelihoods with optimizers of a physical observation problem. An exceptional set causing exponential growth of a uniform conditional constant is consistent with inverse moment bounds for the unconditioned exterior. No physical seed, obstruction to a full-field gap, or continuum statement follows.
+GAP: (3) charges only the internal gradient. The exterior gradients of the cutoff, the three vectors in the determinant, and the conditional mean can be costly. For example, differentiating the conditional mean contributes both a mean derivative and a covariance with a score of size at most \(6t\) in one exterior link. The small-amplitude limit does not eliminate their relative contribution. We have no identification of these likelihoods with optimizers of a physical observation problem. An exceptional set causing exponential growth of a uniform conditional constant is consistent with inverse moment bounds for the unconditioned exterior. No physical seed, obstruction to a full-field gap, or continuum statement follows.
 
 ## Resume here
 
