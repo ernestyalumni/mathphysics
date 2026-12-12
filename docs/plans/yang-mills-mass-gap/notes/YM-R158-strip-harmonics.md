@@ -2,7 +2,7 @@
 
 ## Result
 
-Here is a sufficient estimate using four susceptibilities of the **short periodic strip**. Their linear combination cancels the coincident-step variance exactly. A sixth spatially averaged time moment on that strip controls the combination. It suffices to bound the integral of the square root of this moment by a constant times the mesh denominator, uniformly for arbitrarily large fixed multiples of that denominator. The constant can be arbitrarily large if the same constant works at the larger lengths. There is a separate one-sided improvement using the equality of electric and magnetic means on the cube.
+Here is a sufficient estimate using four susceptibilities of the **short periodic strip**. Their linear combination cancels the coincident-step variance exactly. A spatial sum with a sixth power of the time distance on that strip controls the combination. It suffices to bound the integral of the square root of this moment by a constant times the mesh denominator, uniformly for arbitrarily large fixed multiples of that denominator. The constant can be arbitrarily large if the same constant works at the larger lengths. There is a separate one-sided improvement using the equality of electric and magnetic means on the cube.
 
 ## Labels
 
@@ -12,7 +12,7 @@ Here is a sufficient estimate using four susceptibilities of the **short periodi
 
 ### 1. The opposite covariance of a single step
 
-Take an even short time \(b\ge512\), all spatial sides \(2b\), \(V=(2b)^3,\ N=6V=48b^3\). Work at a common bare \(t\ge0\). Write \(F_s=e_s\) for the **single-step** price in YM-R155 §1, averaged over the spatial slice. Thus the action is \(N\sum_s F_s\), with each spatial face given half weight on each of the two adjoining steps. The means are \(p_S,p_C\) on periods \(b,2b\) respectively. Put
+Take an even short time \(b\ge512\), all spatial sides \(2b\), \(V=(2b)^3,\ N=6V=48b^3\). Work at a common bare \(t\ge0\). Write \(F_s=e_s\) for the **single-step** price in YM-R155 §1, averaged over the spatial slice. Thus the action is \(N\sum_s F_s\), with each spatial face given half weight on each of the two adjoining steps. We use positivity as an operator at \(t\ge0\), real symmetric marked kernels by step reversal, the Hilbert–Schmidt regularity and periodic trace identities in YM-R155 §1, and \(K'=2Nb(p_C-p_S)\) from differentiating those finite integrals. All individual finite-volume moments in sections 1 and 2 are continuous in \(t\) by compactness and a common bounded integrand on compact parameter intervals. The means are \(p_S,p_C\) on periods \(b,2b\) respectively. Put
 \[
  c_d=\operatorname{Cov}_S(F_0,F_d),\qquad
  K=2\log Z_b-\log Z_{2b},\quad Z_m=\operatorname{Tr} T^m .
@@ -75,7 +75,7 @@ For each regulator \(r\) use \(M=M(r)\to\infty\) and \(\beta=\beta(r)\ge0\), as 
 \[
              \int_0^\beta\sqrt{A_3(t)}\,dt\le C M .                 \tag{5}
 \]
-The finite \(C\) must be independent of these \(L\) and their hits. It is enough for the right side to be \(C_L M\) with \(C_L/L\to0\) along that set. Choose **one** such \(L\) so \(DC_L/(2L)\le\Psi(1/17)\). From \(K(0)=0\) and (4) we get \(K_b(\beta)\le1/17\) frequently. This is YM-R154 §2 condition 2, implying the six-percent test at some fixed integer multiplier. No intersection over frequent sets is made. Sufficient for a single chosen \(L\) is the stated quantitative inequality with that \(C_L\).
+The finite \(C\) must be independent of these \(L\) and their hits. It is enough for the right side to be \(C_L M\) with \(C_L/L\to0\) along that set. Choose **one** such \(L\) so \(DC_L/(2L)\le\Psi(1/17)\). From \(K(0)=0\) and (4) we get \(K_b(\beta)\le1/17\) frequently. This is YM-R154 §2 condition 2, implying the six-percent test at some fixed integer multiplier. Frequency here means arbitrarily large returned periods each with arbitrarily fine hits, and the change from bounded physical width to a fixed integer length uses the imported implication 2 to 3 of YM-R154. No intersection over frequent sets is made. Sufficient for a single chosen \(L\) is the stated quantitative inequality with that \(C_L\).
 
 For example if \(M>1,\ \beta>0,\ \beta/\log M\le A\), the pointwise bound \(A_3(t)\le C_0^2 M^{2t/\beta}\) suffices for (5) with \(C=C_0 A\) by direct integration. One can also work with \(A_3\le C_0^2 R(t)^2\) for **any** nonnegative function with \(\int_0^\beta R\le C_1 M\) uniformly. These are sufficient bounds. In particular choosing a linear interpolation of the logarithmic scale has no special physical status.
 
@@ -101,6 +101,8 @@ On \(0<K\le1/17\) put \(\xi_0=e^{1/34}-1,\ \rho=h^2/(\xi_0 C)\). An observation 
        \left(\sqrt{1-u^2}\sqrt{1-\rho}-u\sqrt\rho\right).            \tag{7}
 \]
 Indeed replace \(\sqrt\rho\) in the bracket first by \(|h|/\sqrt{\xi C}\), then use that the bracket decreases in this variable. In particular \(u^2+\rho\ge1\) forces a nonpositive response under these sign and band assumptions. If \(h=0\), simply use \(\sqrt{A-B_0^2/C}\) in (2). For an uncontrolled sign one can always revert to (2). All quantities in the right side of (7) come from the strip. No general sign assumption is made.
+
+One may use (7) in a sufficient test as follows. Take the positive part of its right side where applicable, use zero for \(A=0\), and use the corresponding nonnegative bounds above in the other cases. Set the bound to zero when \(\rho>1\), which is impossible in the tested band. If the integral of this nonnegative strip bound is **strictly** below \(\Psi(1/17)\), a first hit of the cap cannot occur. Otherwise integrate up to that first hit from the last preceding zero of the cost, taking the lower integration limit from within the positive interval. Continuity gives a contradiction. The strict version avoids any need for control after a hit.
 
 ## Not done / not checked
 
