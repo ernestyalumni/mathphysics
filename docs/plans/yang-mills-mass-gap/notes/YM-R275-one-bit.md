@@ -21,7 +21,7 @@ Choose **one maximizer with two equal priors** in Section 1 below. It gives a ce
   H_R(s)&=\text{the compressed average log return in (3) below}.
  \end{aligned}
 \]
-Here \(\mathcal L\) is the full Wilson gradient generator in the site-invariant sector even under time reflection about zero. All temporal links are retained.
+Here \(\mathcal L\) is the full Wilson gradient generator in the site-invariant sector even under time reflection about zero. All temporal links are retained. Its form is \(\langle f,\mathcal L f\rangle=\int |df|^2d\mu\) in the product unit round link metrics of YM-R271 and YM-R273.
 
 * For \(m\ge1028,\ q=1/256\), the pressure premise \(D_h\le1/50\) and **any one** of
 \[
@@ -36,7 +36,7 @@ imply \(K_m<1/20\).
        \liminf V_{\theta/L_2}\ge1/4 .                              \tag{2}
 \]
 These statements hold for every choice of the indicated maximizer. The estimates do not require uniform mixing of all binary functions.
-* Section 6 tapers the cut weights and lets the penalty approach one. For the same failures the new maximizing sign mean and the mean posterior differ by \(o(1)\) in \(L^2(\mu)\). For each fixed \(\tau>0\), at \(s=\tau m^2/t\) the tapered quantities satisfy
+* Section 6 tapers the cut weights and lets the penalty approach one. Set \(1-q=\min(1/2,\sqrt\eta+1/d)\) for \(\eta=1-e^{-2D_h}\) or a specified upper bound on that quantity tending to zero on the same meshes. For the same failures the new maximizing sign mean and the mean posterior differ by \(o(1)\) in \(L^2(\mu)\). For each fixed \(\tau>0\), at \(s=\tau m^2/t\) the tapered quantities satisfy
 \[
     \liminf H_R(s)\ge (2/3)L_2,\qquad
     \liminf U_s\ge2/3,\qquad \liminf V_s\ge2/3 .
@@ -139,7 +139,7 @@ By YM-R264 (1) and Section 2, \(b_0\le u_0,\ 1-c_0\le\delta\), and
           1-b_0>9/20,\qquad \delta<1/25 .                          \tag{9}
 \]
 
-Choose a sign by a random Gaussian hyperplane through the normalized rows. This may be done in finite-dimensional projections approaching the identity. The continuous row image is compact, so the projected norms tend to one uniformly. For two fixed unit vectors of inner product \(v\) the disagreement probability is \(\arccos(v)/\pi\) by the uniform angle on their span, with the degenerate cases by continuity. Therefore in the limit the expected product of signs is \(2\arcsin(v)/\pi\). The bounded sign correlations converge in both pair measures by dominated convergence. On \(0\le v\le1\),
+Choose a sign by a random Gaussian hyperplane through the normalized rows. This may be done in finite-dimensional projections approaching the identity. The continuous row image is compact, so the projected norms tend to one uniformly. Choose the positive sign on ties. Once all projected norms are positive, Fubini shows that for almost every hyperplane the ties have slice measure zero. For two fixed unit vectors of inner product \(v\) the disagreement probability is \(\arccos(v)/\pi\) by the uniform angle on their span, with the degenerate cases by continuity. Therefore in the limit the expected product of signs is \(2\arcsin(v)/\pi\). The bounded sign correlations converge in both pair measures by dominated convergence. On \(0\le v\le1\),
 \[
                 1-\sqrt{1-v}\le\frac{2}{\pi}\arcsin(v)\le v .
 \]
@@ -180,7 +180,7 @@ The first bound applies the operator to the unit row \(H(w)\). Put
  d_w=u_0-\int F(w,x)^2d\rho(x),\qquad
  e_w=\int F(w,x)(1-F(w,x))d\rho(x).
 \]
-Both are nonnegative, with means at most \(\delta u_0\) by \(b_0\le u_0\). Call \(w\) regular if \(d_w+7e_w\le64\delta u_0\). The regular set has mass at least \(7/8\).
+Both are nonnegative. For \(d_w\) the upper bound \(\delta u_0\) on the mean uses the displayed lower bound on the integrated square obtained by Jensen. For \(e_w\) it also uses \(b_0\le u_0\). Call \(w\) regular if \(d_w+7e_w\le64\delta u_0\). The regular set has mass at least \(7/8\).
 
 Take \(h=\lceil n/3\rceil\). We can select \(2h\) regular anchors \(w\) with pairwise \(F(w,w')\le1/2\). In fact each regular anchor excludes mass at most
 \[
@@ -299,7 +299,7 @@ An available upper bound on \(\delta\) tending to zero can replace \(\delta\) he
  \bar D\ge(2/3-o(1))L_2,\qquad
  0\le\Delta\le (1-q+2/d)L_2-B_{\rm tap}=o(1).
 \]
-In particular \(s\bar E=o(1)\) at **every** fixed \(s=\tau m^2/t\), using \(W\ge d^2/4\) and \(m/d\to2\). The posterior observation still has information \(S\). At any positive heat time the observation inequality gives \(H_R(s)\ge S-s\bar E\), proving the tapered log return bound.
+Here \(\Delta=o(1)\) already follows by dropping the nonnegative \(B_{\rm tap}\) from the upper bound. It is the lower bound on \(B_{\rm tap}/(1-q)\) that ensures the separate lower bound on \(\bar D\). In particular \(s\bar E=o(1)\) at **every** fixed \(s=\tau m^2/t\), using \(W\ge d^2/4\) and \(m/d\to2\). The posterior observation still has information \(S\). At any positive heat time the observation inequality gives \(H_R(s)\ge S-s\bar E\), proving the tapered log return bound.
 
 Furthermore \(\bar D=\int\varphi(f)d\mu\), \(\varphi''(x)=1/(1-x^2)\ge1\), and \(\varphi(x)\le L_2 x^2\). Thus
 \[
@@ -322,7 +322,7 @@ For the asymptotic version take an unbounded list of fixed multipliers \(L\), ea
 \[
           \lim_{L\to\infty}\limsup_{M\to\infty} D_h=0
 \]
-on these lists. Use the **same** lists for the second test. For example at any one fixed \(\tau>0\) it suffices for the iterated upper limit of the tapered \(U_{\tau m^2/t}\) to be strictly below \(2/3\), or for the iterated lower limit of \(\|g\|_2^2-U_{\tau m^2/t}\) to be strictly positive. One can instead use the analogous tapered resolvent or a log return strictly below \((2/3)L_2\). For the untapered test at \(q=1/4\), an iterated upper limit of \(U_{\theta/2}\) at most \(1/5\) suffices by (2). For the row construction, any positive lower fraction of motion contradicts (13), and it suffices to test the selected bit only on the trigger \(n\ge2,\ 0<\delta\le1/200\). At the trigger the section's construction uses (10) with \(n\ge2\) given, without requiring a prior failure.
+on these lists. Use the **same** lists for the second test, with the declared pressure input or bound in the Section 6 choice of penalty for the tapered tests. For example at any one fixed \(\tau>0\) it suffices for the iterated upper limit of the tapered \(U_{\tau m^2/t}\) to be strictly below \(2/3\), or for the iterated lower limit of \(\|g\|_2^2-U_{\tau m^2/t}\) to be strictly positive. One can instead use the analogous tapered resolvent or a log return strictly below \((2/3)L_2\). For the untapered test at \(q=1/4\), an iterated upper limit of \(U_{\theta/2}\) at most \(1/5\) suffices by (2). For the row construction, any positive lower fraction of motion contradicts (13), and it suffices to test the selected bit only on the trigger \(n\ge2,\ 0<\delta\le1/200\). At the trigger the section's construction uses (10) with \(n\ge2\) given, without requiring a prior failure.
 
 Each such pair of hypotheses gives \(K_m<1/20\) on all sufficiently fine qualifying meshes at each sufficiently large selected \(L\). Otherwise one could choose increasingly large \(L\) with arbitrarily fine failures, then a diagonal sequence satisfying the stated asymptotic bounds. The mesh threshold can depend on the fixed multiplier. No uniformity over all input priors, all binary functions, or all representatives of the maximizing set is needed. Any single maximizer at the prescribed prior on each box suffices.
 
