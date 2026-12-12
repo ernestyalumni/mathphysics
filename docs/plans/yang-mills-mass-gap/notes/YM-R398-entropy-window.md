@@ -58,7 +58,7 @@ For \(1\le k<m/2\) take
           \theta_k=k^2/(c_{\rm sh} t),\quad
           w_k=k/\sqrt{c_{\rm sh} C_E},\qquad \alpha=3/4 .
 \]
-Then for \(1\le w_k\le b\), YM-R388 (2) gives
+Then for \(1\le w_k\le b\), YM-R388 (2) in its rectangular extension gives
 \[
        z_A(m)\le\alpha z_A(m-2k)
                 +(1-\alpha) C'\big(L+(b/k)^4\big) .                \tag{6}
@@ -155,7 +155,7 @@ Use \(R(N)\le B_0\) and \(N_i\ge s\ge b\) to obtain the second line of (3). In (
 
 ## Not done / not checked
 
-GAP: The contraction and the entropy estimates in (5)–(6) are separate inputs under review. This proof neither assumes nor obtains a size-independent terminal bound below a prescribed small threshold. In particular the first density in (4) is consistent with a total cost diverging as the spatial periods grow exponentially in \(t\). The result does not give a physical seed, continuum construction or mass gap.
+GAP: The contraction uses the rectangular transverse version proved after YM-R388 (8), with fixed \(A\) throughout the recursion. Equal even transverse sides alone would not justify the mixed corners in (9). The contraction and the entropy estimates in (5)–(6) are separate inputs under review. This proof neither assumes nor obtains a size-independent terminal bound below a prescribed small threshold. In particular the first density in (4) is consistent with a total cost diverging as the spatial periods grow exponentially in \(t\). The result does not give a physical seed, continuum construction or mass gap.
 
 ## Resume here
 
