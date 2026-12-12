@@ -18,9 +18,9 @@ For any fixed \(C>0\), uniformly on \(1\le s\le C m^2\),
           H(\beta)\asymp_C T(\beta)\asymp_C R^4 e^{-u},
        \qquad T(\beta)-H(\beta)\asymp_C R^4 e^{-2u}.                 \tag{1}
 \]
-Here and below \(\asymp\) means upper and lower bounds by positive constant factors, with the indicated dependencies. Thus the proposed budget with a bounded decaying function of \(u\) has the right powers at both ends of the range from a constant times \(m^2/\log^2 m\) to a constant times \(m^2\) in \(s\). For all nondegenerate finite Gaussians with the ordinary gradient, \(T/2\le H\le T\) with both factors sharp in limits.
+Here and below \(\asymp\) means upper and lower bounds by positive constant factors, with the indicated dependencies. For this scalar with the mass \(1/M\) put in by hand, the proposed budget with a bounded decaying function of \(u\) has the right powers at both ends of the range from a constant times \(m^2/\log^2 m\) to a constant times \(m^2\) in \(s\). For all nondegenerate finite Gaussians with the ordinary gradient, \(T/2\le H\le T\) with both factors sharp in limits.
 
-Deleting the constant mode of the massless field still leaves an obstruction to decay in \(u\). Pinning just one site produces a different answer. The local scalar example of YM-R221 also fails the budget because of the number of low modes. A smooth compact product example satisfies the budget while \(T\) grows like the full number of sites at the upper time for every fixed \(L\). Its slow modes are concentrated in a set of small one-site probability.
+Deleting the constant mode of the massless field still leaves an obstruction to decay in \(u\). Pinning just one site produces a different answer. For \(M\ge L\) the first local scalar example of YM-R221 also fails the budget as \(M\) increases at fixed \(L\), because of the number of low modes. A smooth compact product example satisfies the budget while \(T\) grows like the full number of sites at the upper time for every fixed \(L\). Its slow modes are concentrated in a set of small one-site probability.
 
 ## Labels
 
@@ -195,7 +195,7 @@ For higher eigenvalues split the circle into the four arcs from the centers \(0,
         w(x)|f(x)|^2\le x\int_0^x w(y)|f'(y)|^2\,dy
                        \qquad (0\le x\le d).
 \]
-After integration and summation, the Rayleigh quotient on this subspace is at least \(n^2\). Thus \(\lambda_{4n-2}\ge n^2\) by min–max. Choosing \(n=\lfloor(j+2)/4\rfloor\) proves the second bound in (9).
+After integration and summation, the Rayleigh quotient on this subspace is at least \(n^2\). These are conditions on the form domain \(H^1\), where values are defined. The span of the first \(4n-1\) eigenfunctions contains a nonzero vector satisfying them, since there are at most \(4n-2\) conditions. Thus \(\lambda_{4n-2}\ge n^2\) by min–max. Choosing \(n=\lfloor(j+2)/4\rfloor\) proves the second bound in (9).
 
 The slow eigenvalue is consequently simple for large \(M\). Reflection commutes with \(D_1\), so \(\varphi_1\) is even or odd. An odd eigenfunction vanishes at both centers, hence has energy at least one by the \(n=1\) estimate. The slow eigenfunction is even. On \(A\) the weight is constant, so the equation gives \(\varphi_1(x)=a\cos(\sqrt{\lambda_1}x)\), with the cosine at least \(1/2\) for large \(M\). By centering,
 \[
@@ -227,19 +227,19 @@ At fixed \(M\) the series converges uniformly by (9) and the path bound \(\|\var
 \]
 The middle inequality can be obtained by paying \(J\) separately on each set via \(\log(1+x+y)\le\log(1+x)+y\). For the last use \(\log(1+x)\le2\sqrt x\). Conversely the contribution from \(B\) alone is at least \(c_4\epsilon\log(1+c_5 r/\epsilon)\) since the diagonal is everywhere at least one.
 
-On the product of \(N=8m^4\) circles, heat kernels factor and \(H=N H_1,\ T=N T_1\). At \(s=t\beta=c m^2\), fixed \(L\), and \(t\sim a_0\log M\) with \(a_0>0\), one has \(\beta\to\infty,\ \beta\lambda_1\to0\), and \(J=o(\epsilon)\). Consequently
+On the product of \(N=8m^4\) circles, heat kernels factor and \(H=N H_1,\ T=N T_1\). At \(s=t\beta=c m^2\), fixed \(L\), and \(t\sim a_0\log M\) with \(a_0>0\), one has \(\beta\to\infty,\ \beta\lambda_1\to0\), and \(J=o(\epsilon)\). Use the middle upper bound in (10) together with the lower bound from \(B\). Consequently
 \[
          H\asymp m^4\epsilon\log(1/\epsilon)\longrightarrow0,
            \qquad T/(8m^4)\longrightarrow\log2 .                   \tag{11}
 \]
-The gap on the product is \(\lambda_1\asymp M^{-4}\) by tensorization, and each site supplies a slow eigenfunction. This is much slower than \(t/M^2\).
+The gap on the product is \(\lambda_1\asymp M^{-4}\) by tensorization, and each site supplies a slow eigenfunction. This is much slower than \(t/M^2\). Here \(Np=O(L^4 M^{-16})\to0\) for fixed \(L\). The rare wells are unlikely even collectively on the whole torus. In this product calculation the relevant size in (11) is the total \(m^4\epsilon\log(1/\epsilon)\), and a small one-site probability alone would not suffice for decay. This is not a general necessary rarity threshold for correlated fields.
 
 In fact a common decaying budget holds for this example throughout the proposed window. By (9)–(10),
 \[
    H/R^4\le C_{13}s^2
       \left(M^{-10}e^{-c_6 s/(t M^4)}+e^{-c_3 s/t}\right).
 \]
-For large \(M\) and \(s\ge c m^2/\log^2 m\), \(s\ge t^2\) uniformly in \(L\ge1\). The second term is thus bounded by \(C_{14}e^{-c_7\sqrt u}\) after absorbing \(s^2\) into \(e^{-c_3\sqrt s}\). For the first term use \(t\le C_{15}M^{1/2}\). It is bounded by
+For large \(M\) and \(s\ge c m^2/\log^2 m\), \(s\ge t^2\) uniformly in \(L\ge1\), since \(m/\log m\) increases for \(m\ge M>e\) and \(M/\log M\) dominates \(\log M\). The second term is thus bounded by \(C_{14}e^{-c_7\sqrt u}\) after absorbing \(s^2\) into \(e^{-c_3\sqrt s}\). For the first term use \(t\le C_{15}M^{1/2}\). It is bounded by
 \[
       C_{16}u^2 M^{-6}e^{-c_8 u/M^{5/2}}
            \le C_{17}\min\{u^2,u^{-2/5}\}.
