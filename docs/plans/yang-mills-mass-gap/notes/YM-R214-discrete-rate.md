@@ -109,7 +109,7 @@ Write \(r_*=\sinh k,\ d_*=\sinh(k/2)\), so \(|r|\le r_*\) and \(|u|,|v|\le d_*\)
 \]
 Eliminate the temporal block on the right minus either sign of \(M\). The required upper bound on \(\pm S+(6/b)NN^*\) is \(b/2\). Its diagonal entries are at most \(12d_*^2/b\), and by the orthogonality its off-diagonal modulus is at most \(\sqrt{r_*^2+(12d_*^2/b)^2}\). The sum of these bounds is exactly \(b/2\) by \(b^2=4r_*^2+48d_*^2\). This proves the claim for both signs, with zero weight immediate.
 
-A fixed link can be given zero tangent, so the argument survives arbitrary pinning. Each spatial link lies in two temporal faces and each temporal link in six. Summing the local estimates gives (4) as a norm bound on the entire imaginary part. No common diagonalization across faces is needed.
+A fixed link can be given zero tangent, so the argument survives arbitrary pinning. Each spatial link lies in two temporal faces and each temporal link in six. Summing the local estimates gives (4) as a norm bound on the entire imaginary part. The comparison has scalar diagonal blocks on each slot. Pulling back by the four orthogonal changes of frame therefore leaves its right side unchanged. No common diagonalization across faces is needed.
 
 ### 3. A strip adapted to the imaginary part
 
@@ -133,7 +133,7 @@ To see the sign, use
    (x/S)\cos y+(y/\sin y) C\ \ge\
        \cos y+y/\sin y\ \ge\ \pi/2 .
 \]
-The first inequality follows from \(x/S\ge1/C\) and \(y/\sin y\ge\cos y\). For the second, the derivative of \(\cos y+y/\sin y\) equals
+The first inequality follows from \(x/S\ge1/C\) and \(y/\sin y\ge\cos y\). Indeed \(x\ge\tanh x\), and after using \(x/S\ge1/C\), the difference of the first two expressions is bounded below by \((C-1)(y/\sin y-\cos y/C)\ge0\). For the second, the derivative of \(\cos y+y/\sin y\) equals
 \(\cos y(\sin y\cos y-y)/\sin^2 y\le0\). In particular \(\operatorname{Im} w\) has the strict sign of \(y\) off the real axis, also on the horizontal edges. On the real axis \(w>-g\). This will allow scalar continuation even when the one-form resolvent need not exist.
 
 For \(y=\pi/2\), we have \(q=i S\) and
@@ -181,7 +181,7 @@ These integrals are analytic inside the strip by local boundedness of the multip
  |B(z)|\ge 1+|\sigma_+|+|\sigma_-|
               \ge1+|\Psi(w)|,\qquad B(\kappa_a)\le(1+\sqrt2)^2<6 .
 \]
-Here the continuation of \(\Psi\) is \(\sigma_+-\sigma_-\), and at \(\kappa_a\) the sum of their values is at most one.
+Only \(x>0\) is used on the horizontal edges. The apparent singularities of \(R\) at the two corners \(z=\pm i\pi/2\) are also removable since \((2z/\pi)\sinh z+1\) vanishes there and \(\cosh z\) has simple zeros. Here the continuation of \(\Psi\) is \(\sigma_+-\sigma_-\), and at \(\kappa_a\) the sum of their values is at most one.
 
 Apply maximum modulus to
 \[
@@ -220,7 +220,7 @@ At \(a=3/2\) it suffices that \(U(x)\le5/24\) for \(p_a(x)\le3(\cosh x-1)\). At 
 \[
             U(x_0)=\frac{33x_0}{4\pi\sqrt{55}}-\frac38<\frac5{24}.
 \]
-Indeed \(99 x_0<7\pi\sqrt{55}\) follows from \(x_0<1.64,\ \pi>3.14,\ \sqrt{55}>7.4\). For the logarithm bound use the exponential series through degree seven and \(\sqrt{55}<7.42\). Now \(h\ge5\) gives \({\rm arcosh}(1+h/3)\ge x_0\), proving the second line of (3) by monotonicity.
+Indeed \(99 x_0<7\pi\sqrt{55}\) follows from \(x_0<1.64,\ \pi>3.14,\ \sqrt{55}>7.4\). For the logarithm bound use the exponential series through degree seven and \(\sqrt{55}<7.42\). Now \(h\ge5\) gives \({\rm arcosh}(1+h/3)\ge x_0\), so at \(x_T={\rm arcosh}(1+h/3)\) we have \(p_{3/2}(x_T)\le3(\cosh x_T-1)=h=p_{3/2}(\kappa_{3/2})\). Strict increase proves the second line of (3).
 
 The same argument works with a prefactor depending on \(a\) for any fixed \(1<a<3/2\). The value \(C_*\) increases, the first factor in (7) stays bounded at fixed \(a\), and the bounds in (6) and at evaluation change by fixed constants. Since \(U(x)\to0\), the coefficient \(p_a(x)/(\cosh x-1)\) then tends to \(a+1/a\), which can be made arbitrarily close to two.
 
@@ -259,7 +259,7 @@ The single-length Gaussian chain with scalar precision \(gI+u\Delta_{\rm ring}\)
           \frac{e^{-\omega j}+e^{-\omega(n-j)}}{1+e^{-\omega n}},
           \qquad \cosh\omega=1+\frac{g}{2u}.
 \]
-The formula is the unique solution of the tridiagonal covariance recurrence off zero normalized to one at zero. Uniqueness follows from positivity of the Dirichlet restriction. First sending \(n\to\infty\) at fixed \(j\), then \(j\to\infty\), shows the limiting exponent cannot be increased under these row and gap hypotheses.
+The formula is the unique solution of the tridiagonal covariance recurrence off zero normalized to one at zero. Uniqueness follows from positivity of the Dirichlet restriction. First sending \(n\to\infty\) at fixed \(j\), then \(j\to\infty\), shows the limiting exponent cannot be increased in the hypothesis class allowing Euclidean Gaussian products. It does not settle optimality within the compact spin class.
 
 ### 6. Mixed Gaussian check
 
