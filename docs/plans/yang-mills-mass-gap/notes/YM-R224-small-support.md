@@ -9,7 +9,7 @@ We obtain a sufficient additional condition on the **same unconditioned ring**. 
             \Lambda(s)\ge\frac{t}{M^2}\,\omega(s),\qquad
                \frac{\omega(s)}{s^{1/3}}\longrightarrow\infty       \tag{1}
 \]
-on a finite list \(s=2,4,8,\ldots\) up to order \(1+BL^3/b^3\), with common positive \(\omega\). At each fixed \(L\) the list length is independent of \(M\). There is no condition in (1) on larger values of \(s\) than the list requires, meaning that the lower bound on the last level still applies to all smaller supports but need not increase any further. The stated common inputs on arbitrarily fine meshes at each of arbitrarily large fixed \(L\) imply six-percent hits at one fixed multiplier.
+on the finite list \(s_i=2^{i+1}\) for \(0\le i<J\) from Sections 2–3 (empty for \(K\le8\), otherwise \(s_{J-1}<B(2L/b-1)^3/2\)), with common positive \(\omega\). At each fixed \(L\) the list length is independent of \(M\). There is no condition in (1) on larger values of \(s\) than the list requires, meaning that the lower bound on the last level still applies to all smaller supports but need not increase any further. The stated common inputs on arbitrarily fine meshes at each of arbitrarily large fixed \(L\) imply six-percent hits at one fixed multiplier.
 
 In particular, a power \(s^\gamma\) with \(\gamma>1/3\) suffices. A sufficiently large coefficient at power \(1/3\) works too. The finite test below also has a one-level version at a larger required energy. The result concerns a **lower** bound on the energy of a concentrated vector. It does not require that the number of low modes be bounded by a small integer. The separate reference cost pays for multiplicity at one physical width.
 
@@ -43,7 +43,7 @@ We claim that a failure of (2) forces a nonnegative invariant function \(F\) on 
 \]
 The witness can be taken from a restricted family specified below. No Poincaré assumption enters this assertion.
 
-Indeed let \(E=\{g>e^z,\ h\le e^{2z}\}\). Failure gives \(\nu(E)>e^{-z/2}\). The conditioned law \(\zeta=\nu(\cdot\mid E)\) has density at most \(e^{5z/2}\) against \(\mu\). Write \(\mathcal D(\zeta)\) for its relative entropy and \(H_\zeta(V)\) for that of its projection to \(V\), in both cases relative to the corresponding reference. As in YM-R222 (8),
+Indeed let \(E=\{g>e^z,\ h\le e^{2z}\}\). Failure gives \(\nu(E)>e^{-z/2}\). The event is invariant under gauge transformations, using the invariant versions of both likelihoods obtained by averaging. The invariant conditioned law \(\zeta=\nu(\cdot\mid E)\) has density at most \(e^{5z/2}\) against \(\mu\). Write \(\mathcal D(\zeta)\) for its relative entropy and \(H_\zeta(V)\) for that of its projection to \(V\), in both cases relative to the corresponding reference. As in YM-R222 (8),
 \[
  H_\zeta(C_v)\ge z,\quad
  \mathcal D(\zeta)-H_\zeta(C_u)\le\log(1/\nu(E))\le z/2,
@@ -76,7 +76,7 @@ Under \(\rho\mu\) the event \(\log\rho\ge z/8\) has probability at least \(1/20\
 \[
                        F=(\sqrt\rho-e^{z/32})_+ .
 \]
-It is in the form domain, with energy no greater than that of \(\sqrt\rho\) by Lipschitz truncation. Its support probability is at most \(e^{-z/16}\) by normalization. On the event just found it is at least \(\sqrt\rho/2\), since \(z\ge32\). Thus \(\|F\|_2^2\ge1/80\), giving (3). In particular the bound on \(\Lambda(z/16)\) need only be checked on these truncated square roots at the distances used. For a uniform test, one may enlarge the family to all normalized invariant densities satisfying the cap, lower entropy and link gradient conditions in this proof. If the energy condition is required for all vectors as in (1), none of the restrictions on the family need be used.
+It is in the form domain, with energy no greater than that of \(\sqrt\rho\) by Lipschitz truncation. Its support probability is at most \(e^{-z/16}\) by normalization. On the event just found it is at least \(\sqrt\rho/2\), since \(z\ge32\). Thus \(\|F\|_2^2\ge1/80\), giving (3). In particular the bound on \(\Lambda(z/16)\) need only be checked on these truncated square roots at the distances used. This smaller class can depend on the input likelihood, the chosen layers and the level, so its own infimum need not be monotone in the level. For a uniform test, one may enlarge the family to all normalized invariant densities satisfying the cap, lower entropy and link gradient conditions in this proof. If the energy condition is required for all vectors as in (1), none of the restrictions on the family need be used.
 
 ### 2. Finitely many levels
 
@@ -103,7 +103,7 @@ The initial tail estimate and the arbitrary-distance estimate of YM-R222 (9)–(
     \tau_r(z)\le 2 e^{-(z-K)/2}\ \ (z\ge K),\qquad
     \tau_v(z)\le\tau_u(z/2)+e^{-z/2}\ \ (r\le u\le v\le l).
 \]
-For the first estimate use the product majorant and the unit means of its two normalized marginal density ratios. The second follows by charging inputs below \(e^{z/2}\) on an output event of reference probability at most \(e^{-z}\). For each \(x\) the likelihood of \(C_u\) is invariant and propagates to the actual likelihood of \(C_v\) by the reference layer chain. Consequently if \(v-u\ge d_i\), (3) excludes failure of (2) for this input since \(320000/600^2<1\). Averaging in the unchanged source measure gives
+For the first estimate use the product majorant and the unit means of its two normalized marginal density ratios. The second follows by charging inputs below \(e^{z/2}\) on an output event of reference probability at most \(e^{-z}\). For each \(x\) the likelihood of \(C_u\) is invariant and propagates to the actual likelihood of \(C_v\) by the reference layer chain. In detail the tilt \(h_{x,u}(C_u)\mu\) shares the \(C_u\) marginal and the subsequent \(C_v\) marginals, \(u<v\le l\), of the law given \(X=x\), for almost every \(x\). Conditioning on the source does not change the forward transitions beyond \(C_u\). The tilt is only used for these marginals. Consequently if \(v-u\ge d_i\), (3) excludes failure of (2) for this input since \(320000/600^2<1\). Averaging in the unchanged source measure gives
 \[
                      \tau_v(z_i)\le\tau_u(z_{i+1})+e^{-z_i/2}.
 \]
@@ -120,7 +120,7 @@ For \(z\ge z_J\) use the initial and arbitrary-distance estimates, giving \(\tau
 \]
 For the entropy bound integrate the positive part of the log likelihood. No Markov property of a postselected law is used in this propagation.
 
-It remains to use the last \(\lceil400b_*\rceil\) steps or more. YM-R222 (12) gives, at log cutoff \(R=512\),
+It remains to use the last \(\lceil400b_*\rceil\) steps or more. Increasing \(b_0\) in the contraction factor of YM-R222 (12) to \(b_*=\max(1,b_0)\) increases that upper bound. Thus at log cutoff \(R=512\),
 \[
  I(X;Y)\le
   e\left(1+1/(b_*\sqrt{2+R+\log2})\right)^{-(l-j)}
@@ -145,7 +145,7 @@ If \(J>0\), \(z_{J-1}<4K\), and \(J\) is at most logarithmic in \(2+L\) for fixe
           2400\sum_{i<J}\sqrt{s_i/\omega(s_i)}
                  +400\sqrt{8\sqrt{28} A/\pi}                       \tag{6}
 \]
-give (5) eventually at fixed \(L\) on the common hits. Indeed \(z_i=16s_i\), all the ceilings cost \(O_L(1)\) total, and \(M\to\infty\). Only positive lower bounds at the listed levels are required in this test.
+give (5) eventually at fixed \(L\) on the common hits. Indeed \(z_i=16s_i\), all the ceilings cost \(O_L(1)\) total, and \(M\to\infty\). Only positive lower bounds at the listed levels are required in this test. The gradient metric is the same for \(C_P\), the small-support energies and the form of YM-R222. At a single fixed \(L\), (6) allows bounds depending on \(L\). The next asymptotic argument uses one common \(\omega\) and an unbounded set of \(L\), each with infinitely many \(M\) satisfying all inputs together at one coupling on each mesh.
 
 For fixed \(A,B,b\) the sum in (6) is \(o(L)\) under (1). Each summand is \(o(s_i^{1/3})\) at large levels, while the sum of \(s_i^{1/3}\) is \(O_{B,b}(L)\) by geometric growth. A fixed initial segment costs only a constant. In particular if \(\omega(s)=c s^{1/3}\) throughout, the sum is at most
 \[
@@ -167,7 +167,7 @@ Let \(\mathcal L\) be the nonnegative generator of the invariant gradient form o
 \[
                   \|\Pi_E\|_{L^2\to L^4}\le e^{s/8}.              \tag{8}
 \]
-Indeed, on any support of probability \(\le e^{-s}\) a unit vector in this band has \(L^2\) norm at most \(e^{-s/4}e^{s/8}\) by Hölder. Duality bounds \(\|\Pi_E f\|_2^2\) by \(e^{-s/4}\|f\|_2^2\) for any \(f\) with this support. The remaining energy is at least \(E(1-e^{-s/4})\|f\|_2^2\), which suffices. In (7) one could thus use only one spectral band and one moment bound. This is a bound on **all superpositions** in the band. An estimate on one chosen eigenbasis would leave the cost of the superpositions uncontrolled.
+Indeed for any \(S\) of probability at most \(e^{-s}\), a unit vector \(u\) in this band satisfies \(\|\mathbf 1_S u\|_2\le e^{-s/4}\|u\|_4\le e^{-s/8}\) by Hölder. Duality bounds \(\|\Pi_E f\|_2^2\) by \(e^{-s/4}\|f\|_2^2\) for any \(f\) with this support. The remaining energy is at least \(E(1-e^{-s/4})\|f\|_2^2\), which suffices. In (7) one could thus use only one spectral band and one moment bound. This is a bound on **all superpositions** in the band. An estimate on one chosen eigenbasis would leave the cost of the superpositions uncontrolled.
 
 An invariant logarithmic Sobolev inequality \(\operatorname{Ent}_\mu(f^2)\le 2C\mathcal E(f)\) implies \(\Lambda(s)\ge s/(2C)\) by the relative entropy of a probability supported on mass \(e^{-s}\) or less. YM-R216 uses such an inequality more directly. YM-R197 uses small-support estimates to bound a spectral **count** on stationary blocks or related spatial marginals and charges support sizes that depend on the mesh. The present test instead works on a single finite periodic field, asks for concentration bounds at fixed probabilities once \(L\) is selected, and brings in one absolute reference bound. Neither set of estimates is assumed to imply the other.
 
