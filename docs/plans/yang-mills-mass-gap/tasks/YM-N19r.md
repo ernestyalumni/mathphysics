@@ -7,3 +7,4 @@ Implement an independent reduction of YM-N19 from the registration `ba1451f7`, t
 ## State
 
 December 12, 2026, 01:56 UTC: reduced (`notes/YM-N19r-claude-neutral-swap.md`): blind at n=6 and n=8, not blind at n=4 (the author interval was seen in the board log before the reducer was written); every gate passes; n=4 primary inconclusive and secondary excludes; n=6 and n=8 witness above both thresholds. Comparison with the author to follow.
+December 12, 2026, 01:58 UTC: compared with the author's frozen values and reports after 5a60aa47: every number and all six decisions agree.

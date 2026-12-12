@@ -43,3 +43,14 @@ Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assist
 
 - Reducer: [`ledger/evidence/YM-N19r/reduce_claude.rs`](../ledger/evidence/YM-N19r/reduce_claude.rs), standard-library Rust with `zstd -dc`. Usage: `reduce_claude RAW_DIR [n ...]`. It took about $17$ s for the three cells on one core.
 - Outputs: [reduction-n6-n8.txt](../ledger/evidence/YM-N19r/reduction-n6-n8.txt) (blind) and [reduction-n4.txt](../ledger/evidence/YM-N19r/reduction-n4.txt); hashes of the $268$ streams: [raw.sha256](../ledger/evidence/YM-N19r/raw.sha256).
+
+## Comparison with the author's reduction (added after the commit `5a60aa47`)
+
+Opened afterwards: the frozen scores (`ledger/evidence/YM-N19/score-freeze.txt` at `75c9c015`) and the producer's weight-grid, pilot, Haar and production reports of the run.
+
+- **Scores.** The six centers agree within one unit in the last place. The six medians agree exactly, except at $n=6$, $b=1$, where they differ in the fourteenth significant digit (summation order).
+- **Weight grids and choices.** The weight grids agree to the eight printed digits, with $\lambda=3/8,1/8,1/8$. The pilot blocks agree: $B=32,64,128$, with $4096,2048,2048$ draws.
+- **Controls.** The Haar nulls agree in $W$, its error, $S$ and the crossed prevalence. So do the product nulls and the three hot–cold contrasts.
+- **Production.** The production estimates agree in $W$, all three error components and both endpoints. For example, at $n=4$ the author reports $W=0.9784296609$, $\mathrm{SE}=0.0003689009$ and $[0.9770278375,0.9798314843]$. The six decisions agree: INCONCLUSIVE_INTERVAL and EXCLUDES at $n=4$, WITNESS_ABOVE twice at $n=6$ and at $n=8$.
+
+No defect was found. For $n=6$ and $n=8$ this is a blind second-family reduction; for $n=4$ it is a second-family reproduction that was not blind.
