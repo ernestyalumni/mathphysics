@@ -1,0 +1,87 @@
+YM-N21 reducer: record 1804 bytes, K=3.8
+== Stage 3 native pilot (c=1, 8 chains, warm=4096, draws=1024, stride=8) ==
+  tau[pair 0 W_joint] = 5.00000000000000000e-1 constant=false censored=false stop_lag=1
+  tau[pair 0 W_winding] = 5.00000000000000000e-1 constant=false censored=false stop_lag=1
+  tau[pair 1 W_joint] = 6.31758769759473982e-1 constant=false censored=false stop_lag=9
+  tau[pair 1 W_winding] = 6.32801454599124291e-1 constant=false censored=false stop_lag=9
+  tau[chain 00 abs_temporal_line] = 1.75940634555878317e0 constant=false censored=false stop_lag=7
+  tau[chain 00 mean_block] = 5.84619513391696044e-1 constant=false censored=false stop_lag=3
+  tau[chain 00 mean_abs_spatial_winding] = 5.49531735847115899e-1 constant=false censored=false stop_lag=3
+  tau[chain 01 abs_temporal_line] = 2.19725672779009251e0 constant=false censored=false stop_lag=11
+  tau[chain 01 mean_block] = 8.01702026878714724e-1 constant=false censored=false stop_lag=11
+  tau[chain 01 mean_abs_spatial_winding] = 5.99898628267582668e-1 constant=false censored=false stop_lag=3
+  tau[chain 02 abs_temporal_line] = 2.31397961934553420e0 constant=false censored=false stop_lag=13
+  tau[chain 02 mean_block] = 5.00000000000000000e-1 constant=false censored=false stop_lag=1
+  tau[chain 02 mean_abs_spatial_winding] = 5.98959372724605976e-1 constant=false censored=false stop_lag=3
+  tau[chain 03 abs_temporal_line] = 2.18727587975626436e0 constant=false censored=false stop_lag=9
+  tau[chain 03 mean_block] = 6.14352690001239599e-1 constant=false censored=false stop_lag=7
+  tau[chain 03 mean_abs_spatial_winding] = 5.90186250111767619e-1 constant=false censored=false stop_lag=3
+  tau[pair 2 W_joint] = 5.00000000000000000e-1 constant=false censored=false stop_lag=1
+  tau[pair 2 W_winding] = 5.27506064741150915e-1 constant=false censored=false stop_lag=5
+  tau[pair 3 W_joint] = 5.24107366691445864e-1 constant=false censored=false stop_lag=5
+  tau[pair 3 W_winding] = 5.33134297723831585e-1 constant=false censored=false stop_lag=5
+  tau[chain 04 abs_temporal_line] = 1.99732055679637521e0 constant=false censored=false stop_lag=7
+  tau[chain 04 mean_block] = 5.87966150249715103e-1 constant=false censored=false stop_lag=3
+  tau[chain 04 mean_abs_spatial_winding] = 6.10297721556866790e-1 constant=false censored=false stop_lag=3
+  tau[chain 05 abs_temporal_line] = 1.75280077185468297e0 constant=false censored=false stop_lag=7
+  tau[chain 05 mean_block] = 5.46809294145071734e-1 constant=false censored=false stop_lag=5
+  tau[chain 05 mean_abs_spatial_winding] = 5.88138774837372980e-1 constant=false censored=false stop_lag=5
+  tau[chain 06 abs_temporal_line] = 2.85074386239462019e0 constant=false censored=false stop_lag=25
+  tau[chain 06 mean_block] = 5.87571239372984611e-1 constant=false censored=false stop_lag=3
+  tau[chain 06 mean_abs_spatial_winding] = 6.84947482254931628e-1 constant=false censored=false stop_lag=5
+  tau[chain 07 abs_temporal_line] = 2.53793225947826517e0 constant=false censored=false stop_lag=11
+  tau[chain 07 mean_block] = 7.58075829031348070e-1 constant=false censored=false stop_lag=15
+  tau[chain 07 mean_abs_spatial_winding] = 6.00558990152364802e-1 constant=false censored=false stop_lag=5
+  max tau = 2.85074386239462019e0, B = 32
+  GATE pilot not all joint weights constant: PASS | all_joint_constant=false
+  GATE pilot no censored series: PASS | censored=false
+  GATE pilot B<=128: PASS | B=32
+  PILOT DECISION: PROCEED
+== Stage 4 fresh Haar null (c=0, 16 chains, warm=2, draws=256, stride=1, B=8) ==
+  W_joint: mean=1.05403320359179342e0 | SE_units=8.99161990135922441e-3 (n=8) SE_batch8=8.62592641613823055e-3 (n=256) SE_batch16=8.79409078347742797e-3 (n=128) | SE=max=8.99161990135922441e-3
+  S_joint: mean=9.70243819913637305e-3 | SE_units=8.93268239084743856e-3 (n=8) SE_batch8=8.21092381353135704e-3 (n=256) SE_batch16=8.17851689760773146e-3 (n=128) | SE=max=8.93268239084743856e-3
+  W_winding: mean=1.05233644983088848e0 | SE_units=8.20526104027732156e-3 (n=8) SE_batch8=8.27755516677089812e-3 (n=256) SE_batch16=8.43025064040753627e-3 (n=128) | SE=max=8.43025064040753627e-3
+  S_winding: mean=8.70255784198535262e-3 | SE_units=8.47371186718075611e-3 (n=8) SE_batch8=7.96566917976299776e-3 (n=256) SE_batch16=7.95139016815083616e-3 (n=128) | SE=max=8.47371186718075611e-3
+  W_joint-W_winding (paired): mean=1.69675376090447664e-3 | SE_units=2.47809577011452948e-3 (n=8) SE_batch8=1.55377612454158254e-3 (n=256) SE_batch16=1.63008421614529108e-3 (n=128) | SE=max=2.47809577011452948e-3
+  H prevalence (H12+H21)/2: mean=4.89746093750000000e-1 | SE_units=1.06065785972161153e-2 (n=8) SE_batch8=7.62296661662641845e-3 (n=256) SE_batch16=8.06307507275405393e-3 (n=128) | SE=max=1.06065785972161153e-2
+  H prevalence (H11+H22)/2 (descriptive): mean=4.98291015625000000e-1 | SE_units=1.13492571280951748e-2 (n=8) SE_batch8=7.57453372235882254e-3 (n=256) SE_batch16=8.13870965240193547e-3 (n=128) | SE=max=1.13492571280951748e-2
+  GATE Haar joint |S|: PASS | |S|=9.70243819913637305e-3 bound=3.39441930852202658e-2
+  GATE Haar joint W+3.8SE>=1: PASS | W+3.8SE=1.08820135921695837e0
+  GATE Haar winding |S|: PASS | |S|=8.70255784198535262e-3 bound=3.22001050952868684e-2
+  GATE Haar winding W+3.8SE>=1: PASS | W+3.8SE=1.08437140226443707e0
+  GATE Haar H prevalence in [0.30,0.70]: PASS | H=4.89746093750000000e-1
+  HAAR GATES: PASS
+== Stage 5 production (c=1, 256 chains, warm=4096, draws=1024, stride=8, B=32) ==
+ -- product null (quadruples (A,B,C,D): (x_A,y_B) with (x_C,y_D)) --
+  W_joint: mean=1.06541934374182601e0 | SE_units=1.22120695372454841e-3 (n=64) SE_batch32=1.59378147716842571e-3 (n=2048) SE_batch64=1.60970179922651792e-3 (n=1024) | SE=max=1.60970179922651792e-3
+  S_joint: mean=-8.18230922671828241e-4 | SE_units=1.16491635665772115e-3 (n=64) SE_batch32=1.53502394763407445e-3 (n=2048) SE_batch64=1.53881354911672647e-3 (n=1024) | SE=max=1.53881354911672647e-3
+  W_winding: mean=1.06321899462814673e0 | SE_units=1.19784817339937629e-3 (n=64) SE_batch32=1.56394376739142052e-3 (n=2048) SE_batch64=1.58229884007661569e-3 (n=1024) | SE=max=1.58229884007661569e-3
+  S_winding: mean=-6.33233828282015864e-4 | SE_units=1.15017565725814247e-3 (n=64) SE_batch32=1.50526032227036319e-3 (n=2048) SE_batch64=1.50833675639753932e-3 (n=1024) | SE=max=1.50833675639753932e-3
+  W_joint-W_winding (paired): mean=2.20034911367925079e-3 | SE_units=2.56769609937330414e-4 (n=64) SE_batch32=2.76001678633123278e-4 (n=2048) SE_batch64=2.73760299930034593e-4 (n=1024) | SE=max=2.76001678633123278e-4
+  H prevalence (H12+H21)/2: mean=5.27084350585937500e-1 | SE_units=1.30040054345153589e-3 (n=64) SE_batch32=1.37108955207558276e-3 (n=2048) SE_batch64=1.34916107455687086e-3 (n=1024) | SE=max=1.37108955207558276e-3
+  H prevalence (H11+H22)/2 (descriptive): mean=5.25558471679687500e-1 | SE_units=1.38496803307337356e-3 (n=64) SE_batch32=1.40037768798747337e-3 (n=2048) SE_batch64=1.43520014177692416e-3 (n=1024) | SE=max=1.43520014177692416e-3
+  GATE product joint |S|: PASS | |S|=8.18230922671828241e-4 bound=8.00000000000000017e-3
+  GATE product joint W+3.8SE>=1: PASS | W+3.8SE=1.07153621057888682e0
+  GATE product winding |S|: PASS | |S|=6.33233828282015864e-4 bound=8.00000000000000017e-3
+  GATE product winding W+3.8SE>=1: PASS | W+3.8SE=1.06923173022043794e0
+  GATE product H prevalence in [0.30,0.70]: PASS | H=5.27084350585937500e-1
+ -- held-out pairs --
+  W_joint: mean=9.55042598911270746e-1 | SE_units=9.27966609853496925e-4 (n=128) SE_batch32=9.61212906950195851e-4 (n=4096) SE_batch64=9.61327462141870555e-4 (n=2048) | SE=max=9.61327462141870555e-4
+  W_winding: mean=9.56899111934604418e-1 | SE_units=9.25129218106249978e-4 (n=128) SE_batch32=9.48534194820446351e-4 (n=4096) SE_batch64=9.54403785091702413e-4 (n=2048) | SE=max=9.54403785091702413e-4
+  W_joint-W_winding (paired): mean=-1.85651302333456969e-3 | SE_units=1.69363445200732899e-4 (n=128) SE_batch32=1.74196262611000651e-4 (n=4096) SE_batch64=1.75202144725699938e-4 (n=2048) | SE=max=1.75202144725699938e-4
+  S_joint: mean=1.17218678518807670e-1 | SE_units=1.11124426291174267e-3 (n=128) SE_batch32=1.12775024030423339e-3 (n=4096) SE_batch64=1.13194491262137340e-3 (n=2048) | SE=max=1.13194491262137340e-3
+  S_winding: mean=1.12835189594759258e-1 | SE_units=1.09199974824699775e-3 (n=128) SE_batch32=1.10945094221388666e-3 (n=4096) SE_batch64=1.11623558530391485e-3 (n=2048) | SE=max=1.11623558530391485e-3
+  H prevalence (H12+H21)/2: mean=5.27526855468750000e-1 | SE_units=8.65068410632190013e-4 (n=128) SE_batch32=9.77079838995625633e-4 (n=4096) SE_batch64=9.83876585397374520e-4 (n=2048) | SE=max=9.83876585397374520e-4
+  H prevalence (H11+H22)/2: mean=5.58425903320312500e-1 | SE_units=9.69605747787926969e-4 (n=128) SE_batch32=9.68957728883139825e-4 (n=4096) SE_batch64=9.56825956152092087e-4 (n=2048) | SE=max=9.69605747787926969e-4
+ -- hot/cold (independent pair means within start groups) --
+  GATE hot/cold W_joint: PASS | hot mean=9.55308324254285801e-1 SE=1.24496581006524731e-3 (n=64) cold mean=9.54776873568255025e-1 SE=1.38551213242062718e-3 (n=64) diff=5.31450686030776609e-4 bound=8.00000000000000017e-3
+  GATE hot/cold W_winding: PASS | hot mean=9.57260747335996531e-1 SE=1.22933468444220463e-3 (n=64) cold mean=9.56537476533213082e-1 SE=1.39111863301520340e-3 (n=64) diff=7.23270802783448907e-4 bound=8.00000000000000017e-3
+  GATE hot/cold mean_block: PASS | hot mean=8.95826636815980182e-1 SE=6.61808125680859627e-6 (n=64) cold mean=8.95827732897902518e-1 SE=8.28718723116854091e-6 (n=64) diff=-1.09608192233601187e-6 bound=2.00000000000000004e-3
+  GATE hot/cold abs_temporal_line: PASS | hot mean=5.03337420489292572e-2 SE=2.12630744446156225e-4 (n=64) cold mean=5.01801648390095348e-2 SE=1.82958765753313290e-4 (n=64) diff=1.53577209919722457e-4 bound=1.49999999999999994e-2
+  GATE hot/cold normalized_mean_abs_spatial_winding: PASS | hot mean=1.19245457835263791e0 SE=1.07206278008524806e-3 (n=64) cold mean=1.19448712738166241e0 SE=1.21336842775322091e-3 (n=64) diff=-2.03254902902449963e-3 bound=5.00000000000000028e-2
+  GATE precision 0<3.8SE(W_joint)<=0.006: PASS | half-width=3.65304435613910804e-3
+  all gates (pilot, Haar, product, hot/cold): true | eligible: true
+  interval [L,U] = [9.51389554555131634e-1, 9.58695643267409858e-1]
+  d=1/45 (primary) exp(-d)=9.78022872484600514e-1 U<exp(-d)=true L>exp(-d)=false CLASSIFICATION=EXCLUDES
+  d=1/80 (descriptive) exp(-d)=9.87577800493881441e-1 U<exp(-d)=true L>exp(-d)=false CLASSIFICATION=EXCLUDES
+  lower estimate for kappa = max(0,-log U) = 4.21816233265248156e-2
