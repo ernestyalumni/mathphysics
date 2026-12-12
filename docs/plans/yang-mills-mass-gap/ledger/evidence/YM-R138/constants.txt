@@ -1,0 +1,13 @@
+Intervals in units of 1/10^9. The first is the series, the second the integral.
+left sign                [564192, 564193] [564013, 564506]
+right sign               [821677, 821678] [821365, 821857]
+lower limiting cost      [102774, 102775] [102774, 102775]
+upper limiting cost      [140846, 140847] [140846, 140847]
+improvement              [276470, 276471] [276470, 276471]
+initial cost             [58425, 58426] [58425, 58426]
+contraction              [1210000, 1210000] [1210000, 1210000]
+logarithmic slack        [2028595, 2028596] [2028446, 2028894]
+mixed box                [1571760, 1571761] [1571760, 1571761]
+iteration                [1494237, 1494238] [1494207, 1494253]
+change of variable       [966793, 966794] [966634, 967096]
+ACCEPTED 11 strictly positive rational comparisons by each method
