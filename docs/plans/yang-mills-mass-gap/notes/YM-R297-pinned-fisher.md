@@ -115,7 +115,7 @@ where time reversal gives the two equal terms. Dropping one observation gives th
 
 ### 4. What one local component measures
 
-For a specified spatial link \(e\) write \(\nabla_{z_e}\) for the four real components of the observation at that link, in a specified arm when there are two. The squared norms of the score in (3) have equal expectations for all such positions by spatial translation and coordinate permutation, and by time reversal in the two-arm case. The pin in (1) is averaged in this assertion. For \(m\ge16\), put \(u=\lfloor3r/4\rfloor\). In either experiment, through \(0\le j<\lceil r/2\rceil\) for the pinned experiment, we obtain from YM-R296 (11)
+For a specified spatial link \(e\) write \(\nabla_{z_e}\) for the four real components of the observation at that link, in a specified arm when there are two. The squared norms of the score in (3) have equal expectations for all such positions by spatial translation and coordinate permutation, and by time reversal in the two-arm case. The spatial symmetry is translation and permutation of axes, the Gaussian is isotropic, and time reflection uses the inverse temporal layer. Inversion of a unit quaternion acts by an orthogonal map of its real coordinates, negating the three imaginary entries. The pin in (1) is averaged in this assertion. For \(m\ge16\), put \(u=\lfloor3r/4\rfloor\). In either experiment, through \(0\le j<\lceil r/2\rceil\) for the pinned experiment, we obtain from YM-R296 (11)
 \[
  \begin{aligned}
   \int_{\mathbb R}\mathbb E|\nabla_{z_e}\log p(Y\mid P,Z)|^2\,ds
@@ -125,7 +125,9 @@ For a specified spatial link \(e\) write \(\nabla_{z_e}\) for the four real comp
 \]
 The divisors are \(3V\) and \(6V\), respectively. For the second inequality use YM-R296 Section 3. In the shifted convention \(Z_1\le1\), and the constant trial in the one-step Rayleigh quotient restricted to \(7V\) links at chord distance at most \((1+t)^{-1/2}\) from identity gives \(\lambda\ge e^{-48V}[c(1+t)^{-3/2}]^{7V}\) with an absolute \(c>0\). Thus \(\log(S_{m-2u}/S_m)\le\log S_1\le CV(1+\log(1+t))\). The paired conditional increments alone would not provide this absolute allowance. Here \(P\) is omitted in the unpinned experiment. The same estimates add over any deterministic set of links. They need no comparison of off-diagonal Fisher entries of different links.
 
-For instance, for any measurable \(|f(P,Y)|\le1\) the derivative of its posterior mean in the observed link equals the posterior mean of \(f\) times the score **inside** that conditional expectation. Conditional Jensen proves (6) for its squared derivative. More precisely, for event probability \(h=\Pr(Y\in E\mid P,Z)\),
+For instance, for any measurable \(|f(P,Y)|\le1\) the derivative of its posterior mean in the observed link equals the posterior mean of \(f\) times the score **inside** that conditional expectation. Since the conditional score has zero mean, one can subtract the posterior mean of \(f\). Conditional Cauchy bounds the squared derivative by
+\(\operatorname{Var}(f\mid P,Z)\mathbb E[|\nabla_{z_e}\log p(Y\mid P,Z)|^2\mid P,Z]\).
+The variance is at most one, proving (6) for the squared derivative. More precisely, for event probability \(h=\Pr(Y\in E\mid P,Z)\),
 \[
        \frac{|\nabla_{z_e}h|^2}{h(1-h)}
                   \le \mathbb E[|\nabla_{z_e}\log p(Y\mid P,Z)|^2
