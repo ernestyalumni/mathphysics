@@ -16,13 +16,13 @@ Here the two mutual informations are finite and measured in nats. More generally
 
 ## Labels
 
-Paper argument for probability tables and dominated boundary laws. Conditional implication for the original Wilson family via R134. Independent review pending. Neither input of (1) has been obtained on a physical continuum trajectory.
+Paper argument for probability tables and dominated boundary laws. Conditional implication for the original Wilson family via R134. Opus accepted the mathematical inequalities and requested precision edits, included here. Neither input of (1) has been obtained on a physical continuum trajectory.
 
 ## Evidence
 
 ### The comparison
 
-Use standard Borel spaces, with product reference measures on the fine coordinates and their disintegrations along the separate maps. All displayed laws and fiber kernels are assumed to have densities with respect to the corresponding references. For example, Haar product measure works for finite compact Wilson lattices and its pushforward works for cell labels. Let \(q\) be a coarse joint trial law on \(U,V\). Let \(R\) reconstruct the two sides independently by \(r_u(dx),s_v(dy)\), each supported on its defining fiber and depending on its own label only. Define
+Use standard Borel spaces, with a product of two **probability** reference measures on the fine coordinates and their disintegrations along the separate maps. All displayed laws and fiber kernels are assumed to have densities with respect to the corresponding references. The conditional laws \(r_u,s_v\) are measurable probability kernels dominated by the respective fiber references. Their densities can be taken jointly measurable. Equivalent changes of the single-side reference measures induce isometries on the corresponding square-root densities, by multiplication by square roots of Radon–Nikodym derivatives. The purity and the relative entropies are unchanged. For example, Haar product measure works for finite compact Wilson lattices and its pushforward works for cell labels. Let \(q\) be a coarse joint trial law on \(U,V\). Let \(R\) reconstruct the two sides independently by \(r_u(dx),s_v(dy)\), each supported on its defining fiber and depending on its own label only. Define
 \[
  \begin{split}
  d_0&=D(p_0\Vert q),\\
@@ -98,7 +98,13 @@ because the derivative of \(-\log t-2(1-t)^2\) is \(-(2t-1)^2/t\) and its value 
 \]
 Combining (3)–(6) proves (2). For \(p=Rq\) the bound is exact. For a product \(q\) it gives the product-trial estimate \(k(p)\le2D\), including the one-cell case.
 
-In the matched finite case the R52 cycle marginal is \(\pi_{uv}=M_{uv}(MM^*M)_{uv}/P_c\). Then \(\langle W,A\rangle=\sum(\pi_{uv}-p_{0,uv})h_{uv}\). Where \(M=0\), \(\pi=0\) as well. Thus (3) controls the sum of squared discrepancies divided by the positive cell masses, even when the largest likelihood ratio diverges. The bounded loss \(1-h\) in (6) is crucial. We never apply this second-moment bound directly to the cellwise relative entropies.
+In the matched finite case the R52 cycle marginal is \(\pi_{uv}=M_{uv}(MM^*M)_{uv}/P_c\). Then \(\langle W,A\rangle=\sum(\pi_{uv}-p_{0,uv})h_{uv}\). Where \(M=0\), \(\pi=0\) as well. Thus (3) controls the sum of squared discrepancies divided by the positive cell masses, even when the largest likelihood ratio diverges. More explicitly,
+\[
+ \sum_{uv}\pi_{uv}h_{uv}=\langle QQ^*Q,A\rangle/P_c,\qquad
+ \sum_{p_{0,uv}>0}\frac{(\pi_{uv}-p_{0,uv})^2}{p_{0,uv}}
+ \le\|W\|_2^2 .
+\]
+In the second relation, zero cells can make the inequality strict. On the support this is the squared norm of the corresponding entries of \(MM^*M/P_c-M\). Applying Cauchy–Schwarz there gives \(\sum\pi(1-h)\le d_1/2+\sqrt{e^{k_c/2}-1}\sqrt{d_1}/2\). The bounded loss \(1-h\) in (6) is crucial. We never apply this second-moment bound directly to the cellwise relative entropies.
 
 ### Two allowances of \(1/80\)
 
@@ -127,11 +133,12 @@ For the inequality integrate the second derivative \(1/(1-t^2)\) twice from zero
 
 ### Physical substitution and sources
 
-For an even short side \(m\) and transverse sides \(2m\), set \(A=T^{m/2}/\sqrt{\operatorname{Tr}T^m}\) with the positive Wilson transfer on the common transverse slice. The opposite-boundary joint density is \(p=A^2\) pointwise, by closing the two equal halves and using symmetry. Contraction gives \(P(A)=\operatorname{Tr}T^{2m}/(\operatorname{Tr}T^m)^2=e^{-K_m}\). This is the R13 boundary identity. Thus (1) gives a sufficient starting estimate in R134 for even \(m\ge128\). If at one fixed physical integer length \(L\) both input bounds hold together frequently on the original ordered family at its own nonnegative coupling and \(m=LM\) is even there, all the other R134 construction and attachment hypotheses give the conditional excluded band \(0<E\le u\) for \(u<\log(18/17)/L\). The coarse observables and the reconstruction may change with the regulator. The length, thresholds and ordered family must stay fixed.
+For an even short side \(m\) and transverse sides \(2m\), set \(A=T^{m/2}/\sqrt{\operatorname{Tr}T^m}\) using the **same** transverse slice of side \(2m\) in both traces. Use normalized product Haar measure on the two copies. The Wilson kernel is pointwise strictly positive by its continuous positive Boltzmann integrand, independently of the positive semidefinite property (C23). Its positive integer powers are pointwise positive by integration. The opposite-boundary joint density is \(p=A^2\) pointwise, by closing the two equal halves and using symmetry. Contraction gives \(P(A)=\operatorname{Tr}T^{2m}/(\operatorname{Tr}T^m)^2=e^{-K_m}\). This is the R13 boundary identity. Thus (1) gives a sufficient starting estimate in R134 for even \(m\ge128\). If at one fixed physical integer length \(L\) both input bounds hold together frequently on the original ordered family at its own nonnegative coupling and \(m=LM\) is even there, then \(m\ge128\) eventually by mesh growth. With these conditions all the other R134 construction and attachment hypotheses give the conditional excluded band \(0<E\le u\) for \(u<\log(18/17)/L\). The coarse observables and the reconstruction may change with the regulator. The length, thresholds and ordered family must stay fixed.
 
 Source checks from the plan directory are
 
 ```sh
+sed -n '11,15p' notes/YM-G02-C23-codex-2026-11-30.md
 sed -n '1,12p' notes/YM-R13-boundary-information.md
 sed -n '1,13p' notes/YM-R52-sufficient-coarse-endpoints.md
 sed -n '68,75p' ledger/evidence/YM-R52/Compression.lean
