@@ -6,7 +6,7 @@ Take the ordinary fundamental \(SU(2)\) Wilson law with spatial sides \(2m\), ev
 \[
                  B=I(X_d:X_r\mid X_0).
 \]
-This is an average over the actual equilibrium pin. It uses three single spatial slices in one field. Write \(I_{\rm slice}(s)\) for the mutual information of the orbit of the spatial slice at time zero before and after stationary stochastic heat time \(s\), as in YM-R287. The heat here acts on the **entire unpinned ring**, with all unit round link metrics. Write \(Z_j={\rm Tr}\,T^j\) for the projected transfer at the same spatial geometry and coupling, and \(K_m=\log(Z_m^2/Z_{2m})\).
+This is an average over the actual equilibrium pin. It uses three single spatial slices in one field. Write \(I_{\rm slice}(s)\) for the mutual information of the orbit of the spatial slice at time zero before and after stationary stochastic heat time \(s\), as in YM-R287. The heat here acts on the **entire unpinned ring**, with Dirichlet form \(\int |dF|^2d\mu\) in all unit round link metrics and stationary probability \(\mu\). The spatial orbit is a compact metrizable observation. Write \(Z_j={\rm Tr}\,T^j\) for the projected transfer at the same spatial geometry and coupling, and \(K_m=\log(Z_m^2/Z_{2m})\).
 
 There is a sufficient condition at every such period.
 \[
@@ -59,9 +59,13 @@ Here is the single bond explicitly. Let \(n\) be the number of spatial links, re
  R(x,y)=c^{1/2}\sqrt{w(x)}
        \int \exp\big(\sqrt t\, (g\cdot x)\cdot y-tn/2\big)\,dg .
 \]
-All site measures are probability Haar. Integrating two copies over \(y\) leaves \(\exp(t(g\cdot x)\cdot(h\cdot x'))\) inside the two gauge integrals. Orthogonality reduces this to a single gauge average. Thus \(RR^*=T\), with \(c\) the same positive temporal constant as in the chosen transfer convention. The insertion replaces one kernel factor by its integral and leaves the original spatial marginals unchanged. All integrations here are of nonnegative functions.
+All site measures are probability Haar. Integrating two copies over \(y\) leaves \(\exp(t(g\cdot x)\cdot(h\cdot x'))\) inside the two gauge integrals. Orthogonality reduces this to a single gauge average. Thus \(RR^*=T\), with \(c\) the entire factor multiplying the gauge average and the two spatial weights. For temporal price \(1-\operatorname{ReTr}(U_p)/2\) and no extra scalar, \(c=e^{-tn}\). Positive rescaling of the entire transfer leaves \(K_m,G,\rho,B\) unchanged. The insertion replaces one kernel factor by its integral and leaves the original spatial marginals unchanged. All integrations here are of nonnegative functions.
 
-In either case the two quantities \(I(U:Y\mid W)\) and \(I(W:Y\mid U)\) are equal by (4), with common value \(B_*\le B\). In the even case there is equality. In the odd case condition on \(U\). Along the pinned path from \(U\) to \(W\) the inserted variable precedes \(X_{j+1}=X_d\). The other arc is a weight on \(W\) at fixed \(U\), so \(Y\) and \(W\) are independent given \(U,X_d\). Conditional data processing proves the inequality. For the original spatial triples one can equivalently take their site orbits in \(B\). The joint density relative to product Haar depends only on the three separate orbits, so the conditionally independent Haar orientations carry zero additional information.
+In either case the two quantities \(I(U:Y\mid W)\) and \(I(W:Y\mid U)\) are equal by (4), with common value \(B_*\le B\). In the even case there is equality. In the odd case condition on \(U\). Along the pinned path from \(U\) to \(W\) the inserted variable precedes \(X_{j+1}=X_d\). The other arc is a weight on \(W\) at fixed \(U\), so \(Y\) and \(W\) are independent given \(U,X_d\). Explicitly, the conditional density given \(U=u\) on \(Y,X_d,W\) is proportional to
+\[
+ C(u,y) R(x_d,y) T^{r-d}(x_d,w) T^r(w,u).
+\]
+Thus \(Y\perp X_r\mid X_0,X_d\). Conditional data processing proves the inequality for \(I(W:Y\mid U)\). The analogous reduction when conditioning on \(W\) uses \(X_j\) on the other side of the split. For the original spatial triples one can equivalently take their site orbits in \(B\). The joint density relative to product Haar depends only on the three separate orbits, so orbit maps are sufficient and the mutual informations coincide.
 
 ### 2. A pointwise overlap estimate
 
@@ -81,7 +85,7 @@ The affinity of these predictions satisfies
 \[
        \int\sqrt{q_u q_w}\,dy \ \le\ G(u,w).                       \tag{5}
 \]
-Indeed pair \(C(u,y)(T^r C)(w,y)\) with \(C(w,y)(T^r C)(u,y)\) in Cauchy. Each integrates to \(T^m(u,w)\) by \(CC^*=T^r\). Pairing at the same endpoint would give just the bound one.
+Indeed pair \(C(u,y)(T^r C)(w,y)\) with \(C(w,y)(T^r C)(u,y)\) in Cauchy. Their integrals are \((CC^* T^r)(u,w)\) and \((T^r CC^*)(u,w)\), both \(T^m(u,w)\). Pairing at the same endpoint would give just the bound one.
 
 Let \(p_{uw}\) be the conditional law of \(Y\) given both ends. The sum of its divergences from \(q_u,q_w\) equals twice its divergence from the normalized geometric mean minus twice the log affinity. Consequently
 \[
@@ -101,18 +105,18 @@ Use the unit Hilbert feature \(F(x)=H(x)\otimes H(x)\), whose inner product is \
 \]
 The tensor notation uses one observed field and a deterministic feature of it. No auxiliary independent Wilson field is observed by the heat. Center \(F\) by subtracting its mean. Its variance is \(v\), and if \(M\) is its centered opposite pairing, (6) gives \(v-M\le1-e^{-2B}\).
 
-For the centered stochastic pairing \(U_s\) of this same feature, YM-R280 (3) gives
+For the centered stochastic pairing \(\mathcal U(s)\) of this same feature, YM-R280 (3) gives
 \[
-   0\le v-U_s\le (2+126\tau/25)\Delta,\qquad
+   0\le v-\mathcal U(s)\le (2+126\tau/25)\Delta,\qquad
    \Delta\le2(v-M).
 \]
-Indeed \(st(63/25)/(2r^2)=126\tau/25\). The feature is in the gauge-invariant and time-reflection-even subspace. It can be evaluated on the zero slice in place of the opposite slice by Euclidean translation. The stochastic pairing is nonnegative by the heat semigroup. Hence \(U_s\ge(v-L)_+\).
+Indeed \(st(63/25)/(2r^2)=126\tau/25\). The feature is in the gauge-invariant and time-reflection-even subspace. It can be evaluated on the zero slice in place of the opposite slice by Euclidean translation. In particular \(v-\mathcal U(s)\le (4+252\tau/25)(v-M)\le L\). The stochastic pairing is nonnegative by the heat semigroup. Hence \(\mathcal U(s)\ge(v-L)_+\).
 
 For clarity, sending the observed pair to a Bernoulli trial with success probability \(G^2\) gives
-\(I_{\rm slice}(s)\ge{\rm kl}(1-v+U_s,1-v)\).
-This is increasing in \(U_s\ge0\). Also the feature image has diameter at most \(\sqrt2\), so the squared difference of two feature means is bounded by twice squared total variation and hence by relative entropy. Apply this to the conditional law of the first observed orbit given the second, versus its marginal. Average and use Cauchy against the centered feature of the second orbit to get \(U_s^2\le v I_{\rm slice}(s)\). This proves (2).
+\(I_{\rm slice}(s)\ge{\rm kl}(1-v+\mathcal U(s),1-v)\).
+This is increasing in \(\mathcal U(s)\ge0\). Also the feature image has diameter at most \(\sqrt2\), so the squared difference of two feature means is bounded by twice squared total variation and hence by relative entropy. Apply this to the conditional law of the first observed orbit given the second, versus its marginal. Average and use Cauchy against the centered feature of the second orbit to get \(\mathcal U(s)^2\le v I_{\rm slice}(s)\). This proves (2).
 
-For (3) use \((v-L)_+^2/v\ge v-2L\). The actual Bernoulli failure probability is at most \(L\), so at \(L\le1/2\) the binary entropy is at most \(h_2(L)\) and the success contribution to the cross entropy is at least \((1-L)K_m\). The case \(v=0\) is immediate. At \(\tau=1\) the hypotheses of (1) give
+For (3) use \((v-L)_+^2/v\ge v-2L\). Writing \(p=v-\mathcal U(s)\), the divergence is \((1-p)K_m+p\log(1/v)-h_2(p)\). The actual Bernoulli failure probability \(p\) is at most \(L\), so at \(L\le1/2\) the binary entropy is at most \(h_2(L)\) and the success contribution to the cross entropy is at least \((1-L)K_m\). The case \(v=0\) is immediate. At \(\tau=1\) the hypotheses of (1) give
 \[
        v\le 1/50+4(352/25)/2048=19/400<1/21<1-e^{-1/20},
 \]
