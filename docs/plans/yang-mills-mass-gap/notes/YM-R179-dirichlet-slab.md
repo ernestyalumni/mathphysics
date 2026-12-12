@@ -4,7 +4,7 @@
 
 Use the ordinary four-dimensional periodic fundamental \(SU(2)\) measure. At \(t/\log M\to a>0\), with an even period \(m=LM\) and spatial periods \(2m\), the wall tests of YM-R177 also work with spacing comparable to \(t^{1/40}\) and collar half-width \(O(t^{1/40}\log M)\). For any fixed \(D>0\) the reconstruction error can be made \(O(M^{-D})\) by choosing the constant in that half-width before taking the limit.
 
-The new estimate concerns a finite column with its lateral wall and both ends held fixed. For two paths of sufficiently small total price on a slab of height \(h\) of order \(R\log t\), where \(R\) bounds the spatial sides, the four kernels obtained by keeping or exchanging their endpoints have cross ratio \(1+O(t^{-1/20})\). This comparison includes the endpoint dependence of the original compact integrals. It uses a common quadratic determinant and a projection onto the divergence-free part of a relative cubical complex. No gauge fixing across a whole periodic cycle enters the comparison.
+The new estimate concerns a finite column with its lateral wall and both ends held fixed. For two paths of sufficiently small total price on a slab of height \(h\) of order \(R\log t\), where \(R\) bounds the spatial sides, the four kernels obtained by keeping or exchanging their endpoints have cross ratio \(1+O(t^{-1/20})\). This comparison includes the endpoint dependence of the original compact integrals. It uses a common quadratic determinant and a projection onto the divergence-free part of a relative cubical complex. No gauge fixing across a whole periodic cycle enters the comparison. A collar with the stated order of thickness still retains \(\Theta(V\log M)\) links, where \(V\) is spatial volume.
 
 ## Labels
 
@@ -94,7 +94,7 @@ To see the quantitative bound, let \(d_i\) be the difference from \(l_i-1\) inte
         + I\otimes d_2^*d_2\otimes I
         + I\otimes I\otimes d_3^*d_3.                             \tag{9}
 \]
-The other components permute the directions. Indeed first-direction edges have all first-coordinate intervals and strictly interior transverse coordinates. Each curl component is the difference of the two transverse differences on its oriented face, with all boundary edges zero. The two off-diagonal products in \(C^*C\) cancel those of \(GG^*\) by commutation on different factors, giving (9). The sine vectors with zero endpoints diagonalize \(d_i^*d_i\) with eigenvalues \(4\sin^2(k\pi/(2l_i))\), \(1\le k<l_i\). Consequently on \(\ker G^*\)
+The other components permute the directions. Indeed first-direction edges have all first-coordinate intervals and strictly interior transverse coordinates. Each curl component is the difference of the two transverse differences on its oriented face, with all boundary edges zero. The two off-diagonal products in \(C^*C\) cancel those of \(GG^*\) by commutation on different factors, giving (9). The sine vectors with zero endpoints diagonalize \(d_i^*d_i\) with eigenvalues \(4\sin^2(k\pi/(2l_i))\), \(1\le k<l_i\). The factor \(d_i d_i^*\) in the component's own direction has a constant edge vector in its kernel. We use only the two transverse terms for the lower bound, with \(\sin x\ge 2x/\pi\) on \([0,\pi/2]\). Consequently on \(\ker G^*\)
 \[
                            8R^{-2}I\le C^*C\le 12I.                \tag{10}
 \]
@@ -136,7 +136,7 @@ For each pair define
             G_{ij}=c_0^{d/3}(2\pi/t)^{d/2}
                          (\det B)^{-1/2}e^{-t M_{ij}} .
 \]
-This uses the full free tree Hessian. No determinant of an unaccounted change of coordinates to the projected space is involved. By \(B\le24I\) and \(d=O(N)\), \(G_{ij}\ge \exp[-3ts-C N\log t]\). Choose the fixed \(J_0>3\) in (5) sufficiently large compared to \(1+C/B_0\). The compact integral on \(S>J_0s\) is bounded by \(e^{-J_0 t s}\), because the reference measure has mass one. Its ratio to \(G_{ij}\) is \(O(e^{-cN\log t})\). The Gaussian integral beyond \(Q>J_0s\) is also a fraction \(O(e^{-cN\log t})\) of \(G_{ij}\). Under the normalized Gaussian, \(2t(Q-M_{ij})\) has a chi-squared law with \(d\) degrees of freedom, whose exponential moment at \(1/4\) is \(2^{d/2}\).
+This uses the full free tree Hessian. No determinant of an unaccounted change of coordinates to the projected space is involved. By \(B\le24I\) and \(d=O(N)\), \(G_{ij}\ge \exp[-3ts-C N\log t]\). Choose the fixed \(J_0>3+C/B_0\) in (5), with \(C\) the constant in this lower bound. We can increase \(J_0\) once more for the Gaussian tail. The compact integral on \(S>J_0s\) is bounded by \(e^{-J_0 t s}\), because the reference measure has mass one. Its ratio to \(G_{ij}\) is \(O(e^{-cN\log t})\). The Gaussian integral beyond \(Q>J_0s\) is also a fraction \(O(e^{-cN\log t})\) of \(G_{ij}\). Under the normalized Gaussian, \(2t(Q-M_{ij})\) has a chi-squared law with \(d\) degrees of freedom, whose exponential moment at \(1/4\) is \(2^{d/2}\).
 
 Bound the compact integral from above by using (7) on \(S\le J_0s\), extending the resulting Gaussian to the entire free Euclidean space and adding the compact tail. Bound it from below by integrating on \(Q\le J_0s\), which lies in the injective logarithm chart by the additive estimate following (6), and then removing the Gaussian tail. Thus
 \[
