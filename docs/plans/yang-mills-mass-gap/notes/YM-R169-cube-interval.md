@@ -12,7 +12,7 @@ Let \(b\) be an integer with \(2b\ge10^9\). A sufficient condition for a six-per
  \text{for }u=2^j\big(b+\lfloor i b/128\rfloor\big),\quad
        0\le j<18,\quad 0\le i<128.                                \tag{1}
 \]
-The input on every positive transverse triple \(Y\) is the common spectrum property of section 1, together with permutation symmetry. For fixed \(Y\) the same bases give all times \(k\ge2\), including the floor, consecutive and longer secant times. For the Wilson integral this property follows from wilson_axes in YM-R168 NativePressure.lean by the argument of section 1 below. The final enlargement and converse use the Wilson estimates identified in sections 5–6.
+The input on every positive transverse triple \(Y\) is the common spectrum property of section 1, together with permutation symmetry. For fixed \(Y\) the same bases give all times \(k\ge2\), including the floor, consecutive and longer secant times. Bases may depend on \(Y\). There is no identification of bases between different transverse triples. For the Wilson integral this property follows from wilson_axes in YM-R168 NativePressure.lean by the argument of section 1 below. The final enlargement and converse use the Wilson estimates identified in sections 5–6.
 
 There are 2304 tests. The bound is on a **logarithm**. In particular a ratio of at most \(11/10\) suffices. The same result holds with \(R\le 1/10\) at every integer from \(b\) through \(2^{18}b\). At just one width the direct bound \(K_u\le R(u)\) of YM-R168 would not give a \(1/17\) seed from \(1/10\).
 
@@ -33,7 +33,7 @@ Set \(U=2^{18}b\) and
    A(x)=g(x)-V(x)p(C_U),\quad D(k)=A(C_k),\quad E(n)=A(B_n),
              \qquad d=7/1000 .
 \]
-These letters have a **finite reference** in this note. If all lengths are at most \(U\), then \(A\ge0\). Under a side increase by a factor \(r\ge1\), the new \(A\) is at most \(r\) times its previous value by pressure monotonicity. This inequality uses no sign of either excess. It holds even beyond the reference size. As before, \(K_n=2E(n)-D(2n)\).
+These letters have a **finite reference** in this note. For \(1\le x_i\le U\), increase each side successively to \(U\). YM-R168 Pressure.lean, rect_anti, gives \(p(C_U)\le p(x)\), hence \(A(x)=V(x)[p(x)-p(C_U)]\ge0\), also for unequal periods. If instead all sides are at least \(U\), the same argument gives \(A(x)\le0\). Under a side increase by a factor \(r\ge1\), the new \(A\) is at most \(r\) times its previous value by pressure monotonicity. This inequality uses no sign of either excess. It holds even beyond the reference size. As before, \(K_n=2E(n)-D(2n)\).
 
 For a sample \(u\) in (1), use \(D(u)=[R(u)+D(2u)]/16\) repeatedly until the side is at least \(U\), where \(D\le0\). All smaller sides used in that sum are in (1) at the same \(i\). Thus \(D(u)\le 1/150\). Successive samples through \(U\) have ratios at most \(1+1/128+1/b<1.01\). The last comparison in each octave uses \(2b/(b+\lfloor127b/128\rfloor)\le 2b/(255b/128-1)<1.01\). For every integer \(b\le k\le U\) take the preceding sample or \(k\) itself when sampled. It follows that
 \[
@@ -140,14 +140,20 @@ At step \(k=0,1,2,3\) let \(Y\) consist of \(k\) periods \(rT\) and \(3-k\) peri
    \frac{\delta}{\varepsilon}
        [A((1+\varepsilon)T,Y)-(1+\varepsilon)A(T,Y)].             \tag{9}
 \]
-For the first term in brackets use the upper bound \(r^k A((1+\varepsilon)T,T,T,T)\). This uses pressure monotonicity even when \((1+\varepsilon)T>U\).
+The mixed transverse lengths \(Y\) enter (9) only by convexity at fixed \(Y\). For the first term in brackets use the upper bound \(r^k A((1+\varepsilon)T,T,T,T)\). This uses pressure monotonicity even when \((1+\varepsilon)T>U\).
 
 For the subtracted term we need a **lower** bound. Each earlier change had some transverse lengths \(X\) between \(T\) and \(rT\). The earlier secant starting at \(T/2\) gives
 \[
  A(rT,X)\ge A(T,X)+2\delta[A(T,X)-A(T/2,X)]
               \ge r A(T,X)-.126\delta.
 \]
-Indeed \(A(T,X)\ge0\) and \(A(T/2,X)\le(2r)^3d<.063\) by (2). Iterate for at most three changes to obtain \(A(T,Y)\ge r^kD(T)-.4\delta\). Substitution in (9), followed by (6) with \(\sigma\), bounds its right side by
+Indeed every side of \((T,X)\) is at most \(rT=2(n+1)\le8m_*=U\). The longer secant endpoint is absent from this lower estimate. Thus \(A(T,X)\ge0\) and \(A(T/2,X)\le(2r)^3d<.063\) by (2). Iterate for at most three changes to obtain \(A(T,Y)\ge r^kD(T)-.4\delta\). After substitution in (9) the spectral term remaining is
+\[
+ \frac{\delta r^k}{\varepsilon}
+  [A((1+\varepsilon)T,T,T,T)-(1+\varepsilon)D(T)]
+   =\frac{\delta r^k}{\varepsilon}\log\sum_i\sigma_i^{1+\varepsilon}.
+\]
+This is back on the original transverse triple \((T,T,T)\). Both (6) here and the \(\pi\) estimate in (8) use just that triple. Thus (6) with \(\sigma\) bounds the right side of (9) by
 \[
  -r^k\delta H(\sigma)+3r^k\varepsilon\delta
                     +.4(1+\varepsilon)\delta^2/\varepsilon .
@@ -192,7 +198,8 @@ Indeed the exact statement wilson_growth_wide in YM-R134L Realization.lean at li
  (1699/100)K_v\le ((1699/100)K_m)^{v/m}
  \quad(t\ge0,\ 512\le m\le v,\ K_m\le1/17).
 \]
-Here \(v/m\) is a real exponent and \(v\) is any such integer. Six gives \(0\le K_m\le99/1699<1/17\) by YM-R168 Uniform.lean, six_cost, and positivity of the transfer cost. Monotonicity in the base and then decrease in the exponent on the base \(.99\) give the asserted upper bound. Uniform.lean, power600, checks the final rational power. At \(u\ge1200m\) let \(v=\lfloor u/2\rfloor\). Then
+Here \(v/m\) is a real exponent and \(v\) is any such integer. Six gives \(0\le K_m\le99/1699<1/17\) by YM-R168 Uniform.lean, six_cost, and positivity of the transfer cost. Monotonicity in the base and then decrease in the exponent on the base \(.99\) give the asserted upper bound. Uniform.lean, power600, checks the final rational power. The following separate paper calculation converts the cost estimate to a cube bound. At \(u\ge1200m\) let \(v=\lfloor u/2\rfloor\). By \(2v\le u\le2v+1\) and YM-R168 pressure monotonicity,
+\(D_\infty(u)\le [u/(2v)]^4D_\infty(2v)\). Use \(R(u)=16D_\infty(u)-D_\infty(2u)\), nonnegative excess and YM-R168 wilson_cube at \(v\) to get
 \[
   R(u)\le16D_\infty(u)
        \le16(1+1/1200)^4D_\infty(2v)
