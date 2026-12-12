@@ -28,7 +28,7 @@ The constants may depend on \(D_0,p\), with \(c_p>0\). Products on disjoint inci
 
 ## Labels
 
-**conjectured**. Paper calculation using the single-center estimates in YM-R239 and YM-R241, the uniform comparison in YM-R244, the packing, score and variance arguments in YM-R252 and YM-R256, and the unconditioned face moment in YM-R174. No measurements or formal replay.
+**conjectured**. Paper calculation using the single-center estimates in YM-R239 and YM-R241, the uniform comparison in YM-R244, the packing, score and variance arguments in YM-R252 and YM-R256, and the unconditioned face moment in YM-R174. The singleton bound uses YM-R201, and the entropy-time application uses YM-R238 (3). No measurements or formal replay.
 
 ## Evidence
 
@@ -36,12 +36,12 @@ The constants may depend on \(D_0,p\), with \(c_p>0\). Products on disjoint inci
 
 We give details of the uniformity argument used twice below. On a fixed product of unit three-spheres suppose \(\Phi\) ranges over a compact family in \(C^2\) with the following properties.
 
-* The maximum is unique and its intrinsic Hessian is negative definite.
+* For every allowed parameter the maximum is unique and its intrinsic Hessian is negative definite.
 * At each other critical point, \(\Delta_S\Phi>0\) for some subset \(S\) of the sphere factors. Here \(\Delta={\rm div}\nabla\).
 
 Then the Poincaré coefficient for \(e^{t\Phi}\) times product probability Haar, after normalization, is at most a common constant divided by \(t\) for \(t\ge1\).
 
-Indeed the maximum depends continuously on the parameter, by compactness and uniqueness. In normal coordinates at that maximum, on a common small Euclidean ball \(B\) of dimension \(n\), the coordinate Hessian of \(\Phi\) is uniformly negative definite. The metric is uniformly comparable to Euclidean and the chart volume density \(J\) and its reciprocal are bounded, with bounded log derivatives through order two. For all large \(t\), write \(\psi=t\Phi+\log J\) and \(Z_B=\int_B e^\psi\). Then
+Indeed the maximum depends continuously on the parameter, by compactness and uniqueness. In normal coordinates at that maximum, on a common small Euclidean ball \(B\) of dimension \(n\), the coordinate Hessian of \(\Phi\) is uniformly negative definite. The metric is uniformly comparable to Euclidean and the chart volume density \(J\) and its reciprocal are bounded, with bounded log derivatives through order two. Fix the common radius \(r_0\) first. Uniform negative definiteness and the zero gradient at the center imply a uniform positive gradient lower bound on the annulus between radii \(r_0/2\) and \(r_0\) by integration on each radius. For all large \(t\), write \(\psi=t\Phi+\log J\) and \(Z_B=\int_B e^\psi\). Then
 \[
  D^2\psi\preceq-c t I,\qquad
           Z_B\ge c' t^{-n/2}\sup_B e^\psi,
@@ -79,7 +79,7 @@ Suppose \(E\le2\). At any maximizer \((a_i,b_j)\) set
 \]
 The nonnegative \(u,h\) sum to \(E\). The ambient gradient in each variable is that spin times a multiplier, respectively \(D_i=6-s_i,\ D'_j=6-s'_j-h_j\). All are at least four. The intrinsic Hessian has diagonal entries the negatives of these multipliers times the identity and mixed blocks of norm at most one on the bipartite edges. The off-diagonal part has operator norm at most \(\sqrt{12}\), by the two degree bounds and Cauchy. The Hessian at this point is strictly negative.
 
-At another critical point suppose all analogous multipliers \(\lambda_i,\lambda'_j\) are nonnegative. Then \(\lambda'_j=|v_j+\sum O_{ji} x_i|\ge6-2k_j-h_j\). Put \(p_i=|x_i-a_i|,\ q_j=|y_j-b_j|\). Dot the difference of ambient gradients with the displacement and sum to obtain
+At another critical point suppose all analogous multipliers \(\lambda_i,\lambda'_j\) are nonnegative. Then \(\lambda'_j=|v_j+\sum O_{ji} x_i|\ge |v_j|-k_j\ge6-2k_j-h_j\). Put \(p_i=|x_i-a_i|,\ q_j=|y_j-b_j|\). Dot the difference of ambient gradients with the displacement and sum to obtain
 \[
  \sum_i(D_i+\lambda_i)p_i^2+\sum_j(D'_j+\lambda'_j)q_j^2
    =4\sum_{j,i\sim j}(y_j-b_j)\cdot O_{ji}(x_i-a_i)
@@ -90,7 +90,7 @@ Use \(D'_j+\lambda'_j\ge L_j=12-2k_j-s'_j-2h_j\ge4\). Completing the squares in 
                    s_i+\sum_{j\sim i}4k_j/L_j<6
                        \quad\text{for every }i.                     \tag{5}
 \]
-The left side is convex on the simplex of all nonnegative \(u,h\) with sum at most two. At zero it is at most \(4(4/10)+2(8/8)=18/5\). Putting two on one \(u\) raises it by at most \(2+1/3\), since the increase in a shared term is \(8/6-8/8\) and the unshared increase is smaller. Putting two on one \(h\) raises it by at most \(8/4-8/8=1\). This gives at most \(89/15<6\) at every vertex. Thus \(p=q=0\). Every maximizer has nonnegative multipliers by separate linearity. At any other critical point a negative multiplier gives a positive partial Laplacian, equal to minus three times that multiplier. Section 1 applies on the compact family with \(E\le2\), proving the first bound in (1).
+The left side is convex on the simplex of all nonnegative \(u,h\) with sum at most two. At zero it is at most \(4(4/10)+2(8/8)=18/5\). Putting two on one \(u\) raises it by at most \(2+1/3\), since the increase in a shared term is \(8/6-8/8\) and the unshared increase is smaller. Putting two on one \(h\) raises it by at most \(8/4-8/8=1\). This gives at most \(89/15<6\) at every vertex. By the strict inequalities in (5) all \(p_i=0\). Then \(\sum_j L_j q_j^2\le0\) gives \(q=0\). Every maximizer has nonnegative multipliers by separate linearity. At any other critical point a negative multiplier gives a positive partial Laplacian, equal to minus three times that multiplier. Section 1 applies on the compact family with \(E\le2\), proving the first bound in (1).
 
 ### 3. Interpolating factors at larger prices
 
@@ -170,6 +170,7 @@ Indeed \((a+b_j)\cdot a/|a+b_j|\ge1-\delta_j\) since the other term \((a+b_j)\cd
 \[
                  G(x)\le G(a)-\kappa_l(d)|x-a|^2/2 .
 \]
+Whenever \(\kappa_l(d)>0\), this makes the maximizer \(a\) unique and a measurable function of the exterior by compactness.
 Now condition on the incident shared spins. Their linear contribution to the center is \(z\cdot x\) with \(|z|\le6-l\), before multiplication by \(t\). Therefore
 \[
  0\le\max_x(G(x)+z\cdot x)-G(a)-z\cdot a\le
@@ -201,7 +202,7 @@ at sphere points. Then with \(a\) as in Section 4,
 \]
 For the trace bound project \(b_j+x\) onto the tangent space and use convexity for the sum of reciprocals. To verify the first bound write \(R=6-\delta_j\), \(r=|b_j|\), \(c=a\cdot b_j=(R^2-1-r^2)/2\). For \(c\ge0\), \(c/|x+b_j|\ge c/6\ge5/6-\delta_j\). For \(c<0\) use the lower bound \((R^2-1-r^2)/(2(r-1))\), decreasing up to \(r=5\) since \(r>1,\ R^2>2\). At five it is \(5/4-3\delta_j/2+\delta_j^2/8\), at least \(5/6-21\delta_j/20\) since the difference is a quadratic with positive leading coefficient and negative discriminant. This proves (13).
 
-At a critical point \(v=\lambda x\), (13) rules out \(\lambda=0\). Positive \(\lambda\) implies a unique global maximum by the supporting plane, with negative definite spherical Hessian \(-A_x|_{T_x}-\lambda I\). Negative \(\lambda\) gives \(\Delta\Psi\ge3(97/150)-13/8>0\). A maximum exists, so Section 1 applies. The family is compact in \(C^2\) because the radii have a uniform positive lower bound and the parameter constraints are closed. Restoring the five conditional spins by Section 3 costs zero rate. This establishes the end estimate, including \(d=0\) and \(d=12/5\).
+At a critical point \(v=\lambda x\), (13) rules out \(\lambda=0\). Positive \(\lambda\) implies a unique global maximum by the supporting plane, with negative definite spherical Hessian \(-A_x|_{T_x}-\lambda I\). For negative \(\lambda\), \(|\lambda|\ge\lambda (a\cdot x)=a\cdot v\ge97/150\). The spherical Laplacian equals the tangential trace of the ambient Hessian minus \(3x\cdot v\). This gives \(\Delta\Psi\ge3(97/150)-13/8>0\). A maximum exists, so Section 1 applies. The family is compact in \(C^2\) because the radii have a uniform positive lower bound and the parameter constraints are closed. Restoring the five conditional spins by Section 3 costs zero rate. This establishes the end estimate, including \(d=0\) and \(d=12/5\).
 
 For later use the following are rational bounds, with decimals denoting exact values.
 \[
@@ -243,7 +244,14 @@ At \(S=131/20\) the left side is \(150/449+434/256<131/64\). Up through \(S=14\)
 \]
 Indeed \(E\ge24/5+d\). Subtract \(\eta E\) from the middle expression, replace \(E\) by this lower bound and \(L\) by \(0.60+0.42d\). The result is increasing in \(d\), and at \(d=7/4\) is \(0.22+1.335+(2.4+1.335)/8-131/64<0\). The boundary \(d=7/4\) works in either case.
 
-These finite comparisons prove the second bound in (1). For a uniform cap one may fix one center contribution in each shared spin's field by replacing that contribution by zero. Relative to deleting just those terms, (4) changes by a function of oscillation at most \(2(N-1)\). The remaining terms split into independent stars with at most six selected neighbors each. YM-R244 (1) gives rate \(\beta\) for each, including the smaller stars. Equivalently one may use the open-path estimate of YM-R252. Comparing the full density costs rate at most four more. A singleton has field \(v\) of length at most six, \(E=6-|v|\), coefficient \(1/3\) always and \(3/(2t|v|)\) when the length is positive, by YM-R201 and YM-R239. This completes (1). Use the minimum of the applicable bounds in (1) as the chosen coefficient, enlarging the fixed constants to cover all block types. Only \(E_b,t\) are needed in this choice, ensuring measurable, gauge-invariant exterior coefficients regardless of ties in auxiliary maximizations.
+The four endpoint checks above have positive margins
+\[
+ \frac1{200},\quad
+ \frac32-\frac{75}{202}-\frac{217}{256}-\frac{63}{400},\quad
+ \frac{131}{64}-\frac{150}{449}-\frac{434}{256},\quad
+ \frac1{40}.
+\]
+The third is slightly below \(0.0175\). These finite comparisons prove the second bound in (1). For a uniform cap one may fix one center contribution in each shared spin's field by replacing that contribution by zero. Relative to deleting just those terms, (4) changes by a function of oscillation at most \(2(N-1)\). The remaining terms split into independent stars with at most six selected neighbors each. YM-R244 (1) gives rate \(\beta\) for each, including the smaller stars. Equivalently one may use the open-path estimate of YM-R252. Comparing the full density costs rate at most four more. A singleton has field \(v\) of length at most six, \(E=6-|v|\), coefficient \(1/3\) always and \(3/(2t|v|)\) when the length is positive, by YM-R201 and YM-R239. This completes (1). Use the minimum of the applicable bounds in (1) as the chosen coefficient, enlarging the fixed constants to cover all block types. Only \(E_b,t\) are needed in this choice, ensuring measurable, gauge-invariant exterior coefficients regardless of ties in auxiliary maximizations.
 
 ### 7. The exterior moments and the entropy time
 
