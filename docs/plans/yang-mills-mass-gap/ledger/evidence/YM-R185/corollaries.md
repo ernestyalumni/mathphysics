@@ -1,0 +1,3 @@
+# Corollaries of the conditional test
+
+If the registered numerical implication succeeds, use it directly as the YM-R168 Six hypothesis. For \(m\ge512\) and a nonnegative parameter, predict the cube pressure and strip pressure thresholds of that note at \(1200m\) and \(600m\) respectively. Also carry the implication through the existing fixed-multiplier frequent-hit quantifier. Require the derivative and observable comparison data as assumptions. Do not assert a converse through arbitrary numerical cut data, since these need not be realized by a Wilson experiment. Use the original registered replay and control criteria.
