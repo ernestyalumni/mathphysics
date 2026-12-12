@@ -45,7 +45,7 @@ Let \(L\) be the conditional channel \(x\mapsto y\). For every input law and eve
 \[
                          I(H;y)\le\tanh^2(b)\,I(H;x).            \tag{3}
 \]
-We recall the total variation and strong data processing arguments. For background see S. N. Cohen and E. Fausti, *Hyperbolic contractivity and the Hilbert metric on probability measures*, arXiv:2309.02413, and Y. Polyanskiy and Y. Wu, *Strong data-processing inequalities for channels and Bayesian networks*, arXiv:1508.06025.
+We recall the total variation and strong data processing arguments. For background see S. N. Cohen and E. Fausti, *Hyperbolic contractivity and the Hilbert metric on probability measures*, arXiv:2309.02413, and Y. Polyanskiy and Y. Wu, *Strong data-processing inequalities for channels and Bayesian networks*, arXiv:1508.06025. See especially Cohen and Fausti, Corollary 5.2.1 and Remark 15, and Polyanskiy and Wu, (9), Theorem 3 and (17). For the finite matrix version of the normalized second singular value estimate see T. Lehmann, M.-K. von Renesse, A. Sambale and A. Uschmajew, Optimization Letters 16 (2022), 2209–2220, (8) and the discussion after Theorem 4, DOI 10.1007/s11590-021-01830-0. The distinction between a fixed prior and a supremum over priors matters in passing to KL.
 
 For any two rows the density ratio has maximum \(v\) and minimum \(u\) with \(v/u\le e^{4b}\). Its mean is one under the denominator row. By linear interpolation for the positive part the variation distance, in the convention \(\sup_E|\mu(E)-\nu(E)|\), is at most \((v-1)(1-u)/(v-u)\) when the rows differ. For fixed \(v/u\) this is maximized at \(v=1/u\), giving at most \(\tanh b\). The same holds in reverse for **any** prior on \(x\) because the cross ratio is unchanged. Either conditional averaging operator therefore contracts oscillation by at most \(\tanh b\).
 
@@ -56,7 +56,7 @@ For any two input laws \(P_1,P_0\) of finite relative entropy write \(P_s=(1-s)P
  {\rm KL}(P_1\Vert P_0)=
    \int_0^1 (1-s)\int\frac{(f_1-f_0)^2}{(1-s)f_0+s f_1}\,d\mu\,ds .
 \]
-This follows from the second derivative of \(z\log z\) with endpoint limits by nonnegativity. The inner integral equals \(\chi^2(P_1\Vert P_s)/(1-s)^2\) for \(0<s<1\). Apply the squared norm estimate with prior \(P_s\) and the same forward channel for each \(s\), then integrate. Take \(P_0\) the marginal and \(P_1\) the input conditional on \(H\), and average. This proves (3) for the finite informations used here. At \(b=0\) the channel is independent of its input.
+This follows from the second derivative of \(z\log z\) with endpoint limits by nonnegativity. The inner integral equals \(\chi^2(P_1\Vert P_s)/(1-s)^2\) for \(0<s<1\). Apply the squared norm estimate with prior \(P_s\) and the same forward channel for each \(s\), then integrate. Take \(P_0\) the marginal and \(P_1\) the input conditional on \(H\), and average. This proves (3) for the finite informations used here. At \(b=0\) the channel is independent of its input. The coefficient is sharp for this general cross-ratio hypothesis. On two signs with uniform weights and kernel \(e^{bxy}\) the output mean is the input mean times \(\tanh b\). Input laws with means \(\pm\varepsilon\) chosen with equal probability give mutual information \(\varepsilon^2/2+O(\varepsilon^4)\) before the channel and \((\varepsilon\tanh b)^2/2+O(\varepsilon^4)\) after, by the binary entropy expansion. This control is independent of the Wilson equilibrium restrictions.
 
 ### 3. A differential inequality on the cuts
 
@@ -115,9 +115,9 @@ has measure at least \(m/16\). On that set (4) implies \(-F'_n\ge (128\log m/m)(
 \[
             K_m\le2F_{l-1}\le1/20+48tV\,m^{-8}.
 \]
-At any fixed logarithmic slope the last error tends to zero. Eventually this is below \(\log(53/50)\), which is at least \(3/53>1/20\) by integrating \(1/x\) from 1 to \(53/50\). Exponentiating gives \(50Z_m^2<53Z_{2m}\), hence Six.
+For a finite sufficient check one can require \(48tV m^{-8} \le 3/53-1/20\), using the strict logarithm bound. At any fixed logarithmic slope the error tends to zero. Eventually this is below \(\log(53/50)\), which is at least \(3/53>1/20\) by integrating \(1/x\) from 1 to \(53/50\). Exponentiating gives \(50Z_m^2<53Z_{2m}\), hence Six.
 
-Conversely assume a Six hit at \(m_0\ge512\), at this coupling. Take \(m=4C m_0\) with a fixed positive integer \(C\). On the indicated region \(n\ge u=Cm_0\). By the Wilson density comparison in YM-R165 and the rate in YM-R170,
+Conversely assume a Six hit at \(m_0\ge512\), at this coupling. Take \(m=4C m_0\) with a fixed positive integer \(C\). On the indicated region \(n\ge u=Cm_0\). To show the geometry explicitly write \(Z_j^{[r]}=Z_t(j,2r,2r,2r)\), so \(K(j;r)=2\log Z_j^{[r]}-\log Z_{2j}^{[r]}\) and \(K_u=K(u;u)\). Only the application of the spatial density bound changes the spatial box in this comparison. By the Wilson density comparison in YM-R165 and the rate in YM-R170,
 \[
      F_n(p)\le 2K(n;m)\le 2(2m/u-1)^3 K_u
           \le \frac{2\cdot7^3}{1699/100}\,(1/400)^{C/600}.
