@@ -1,0 +1,5 @@
+# YM-R134Lr | Both plaquette slots
+
+The original one-link test checks axis zero only. At the referee's request add the same test on every axis, allowing the marked direction itself to have length one. Require each other direction to have length at least two. The prediction is two contributions for each of three transverse axes, hence six prices for a single marked link. Check the actual group-valued loop before applying inversion invariance of the price. The two occurrences should be at the marked vertex and at the vertex shifted backward in the other direction. Their orientations should exchange when the order of the plane indices is reversed.
+
+Use the pinned offline image and the same fresh replay discipline as the first audit. Reject mismatched inputs, empty test scopes, unclosed goals or extra axioms. A failure of added test code is not itself a failure of the Wilson theorem. Keep the first audit transcript and report the new one separately. This is an additional normalization and orientation check only.
