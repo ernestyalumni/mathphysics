@@ -1,0 +1,132 @@
+YM-R138b third check: range reduction to [1/2,1], series of -log(1-y), geometric tail
+Predictions under test:
+  phi(a) < 591/10000; phi(u) > 61/1000; 3 b(W)(1+1/M) < A; L(u) < A
+  (R-1)(A-L(u)) + 3 b(W)/M < log(W/u); R^8 < 9/2
+  phi - R^3 B_r decreasing on [a,u]; phi(u) - R^3 B_r(u) - (R^4-1) H_2(W) > 1/4000
+  section 6 multipliers: q^-5 > 170/169, q^-910 > 450/169, K_23m < 1/17, K_4096m < 1/45
+-- 0. logarithm self-tests
+ENCL log 2: [6931471805599453, 6931471805599454] x 1e-16
+PASS width of log 2 (outward width 1 units)
+PASS log 2 matches decimal bracket
+PASS log(1+63/2000) within elementary bracket
+PASS log(1+4/125) within elementary bracket
+PASS log(1+3969/4000000) within elementary bracket
+PASS log(1+16/15625) within elementary bracket
+PASS log(1+1/64) within elementary bracket
+PASS log(1+1/2) within elementary bracket
+PASS log(1+3) within elementary bracket
+PASS log(3/2) + log(4/3) matches log 2
+PASS log(125/4) matches 3 log 5 - 2 log 2
+-- 1. orderings of the constants
+PASS 0 < a < u < W < 1/4
+PASS 1 < r <= R < 2
+PASS d = w/(1+w) <= 1/5 at w = 1/4
+PASS 591/10000 < 61/1000 and 61/1000 > 595/10000 (a local upper bound)
+PASS phi'(W) > 0
+-- 2. scalar predictions
+ENCL phi(a): [582180092402527, 582180092402528] x 1e-16
+PASS width of phi(a) (outward width 1 units)
+ENCL phi(u): [610363490129690, 610363490129691] x 1e-16
+PASS width of phi(u) (outward width 1 units)
+ENCL phi(1/4): [3856624808119846, 3856624808119847] x 1e-16
+PASS width of phi(1/4) (outward width 1 units)
+ENCL H2(W): [80655206983610, 80655206983611] x 1e-16
+PASS width of H2(W) (outward width 1 units)
+ENCL b(W): [11679147443437304, 11679147443437305] x 1e-16
+PASS width of b(W) (outward width 1 units)
+ENCL L(u): [34577677331505496, 34577677331505497] x 1e-16
+PASS width of L(u) (outward width 1 units)
+ENCL L(W): [34420193761824105, 34420193761824106] x 1e-16
+PASS width of L(W) (outward width 1 units)
+ENCL log(W/u): [157483569681391, 157483569681392] x 1e-16
+PASS width of log(W/u) (outward width 1 units)
+PASS phi(a) < 591/10000 (margin in [8819907597472, 8819907597473] x 1e-16)
+PASS phi(u) > 61/1000 (margin in [363490129690, 363490129691] x 1e-16)
+PASS phi(1/4) > 61/1000 (margin in [3246624808119846, 3246624808119847] x 1e-16)
+PASS H2(W) > 0 (margin in [80655206983610, 80655206983611] x 1e-16)
+PASS 3 b(W)(1+1/M) < A (margin in [60419153920856, 60419153920857] x 1e-16)
+PASS L(u) < A (margin in [522322668494503, 522322668494504] x 1e-16)
+PASS log(W/u) matches L(u) - L(W)
+ENCL (R-1)(A-L(u)) + 3b(W)/M: [106634929511816, 106634929511817] x 1e-16
+PASS width of (R-1)(A-L(u)) + 3b(W)/M (outward width 1 units)
+PASS (6): (R-1)(A-L(u)) + 3b(W)/M < log(W/u) (margin in [50848640169575, 50848640169576] x 1e-16)
+PASS first hit excluded: L(u) - (R-1)(A-L(u)) - 3b(W)/M > L(W) (margin in [50848640169575, 50848640169576] x 1e-16)
+PASS R^8 < 9/2 (exact) (R^8 = 8724614122514156034639528683228983588321/2028240960365167042394725128601600000000)
+-- 3. derivative bound on [a, u]
+PASS tangent point (1/2)^5 == 1/32
+PASS tangent value T == 313/625
+PASS T^5 >= u, so u^(1/5) <= T (exact fifth power)
+PASS (495/1000)^5 < a, so w^(1/5) > 495/1000 for w >= a
+PASS u^(6/5) <= u T < 16/1000
+PASS B_r' lower bound 2r(s5/(1+p6) - u) > 0
+PASS r^3 * B_r' lower bound > phi' upper bound 2(1-a)/(1+a) (margin 64034874397981 x 1e-16)
+PASS R^3 >= r^3 (so the R^3 version also holds)
+PASS grid of 21 points on [a,u]: phi' identity, uniform bounds, d/dw(phi - R^3 B_r) < 0
+-- 4. diagonal jump drop
+ENCL Btan(u): [301140200099566, 301140200099567] x 1e-16
+PASS width of Btan(u) (outward width 1 units)
+ENCL phi(u) - R^3 Btan(u) - (R^4-1) H2(W): [3288358888619, 3288358888620] x 1e-16
+PASS width of phi(u) - R^3 Btan(u) - (R^4-1) H2(W) (outward width 1 units)
+PASS (7) Lower certificate at the tangent exceeds 1/4000 (margin in [788358888619, 788358888620] x 1e-16)
+PASS recorded slack: lower bound of slack above 1/4000 >= 78835/10^9 (floor at 1e-9: 78835)
+PASS bisection root of u lies below tangent T
+ENCL B_r(u) tight: [301138619925416, 301138619925417] x 1e-16
+PASS width of B_r(u) tight (outward width 1 units)
+PASS B_r(u) tight upper <= Btan upper
+PASS B_r(u) > 0 (margin in [301138619925416, 301138619925417] x 1e-16)
+ENCL drop tight: [3291089846220, 3291089846221] x 1e-16
+PASS width of drop tight (outward width 1 units)
+PASS tight drop > 1/4000 (margin in [791089846220, 791089846221] x 1e-16)
+PASS tight drop lower >= tangent drop lower
+-- 5. jumps and integer lengths
+PASS 61/1000 - 8/4000 == 59/1000 < 591/10000
+PASS 4/5 < 1 (ceiling slack below j/M for j >= M)
+PASS eight ceiling jumps stay within R^8 m <= 9m/2 for sample m >= M
+-- 6. fixed multiplier checks
+PASS h == 1 - q and 0 < q < 1
+PASS 1/q > 1 + h
+PASS (1+h)^5 >= 1 + 5h > 170/169
+PASS q^-5 > 170/169 (exact)
+PASS (1+h)^910 >= 1 + 910h + C(910,2) h^2
+PASS 1 + 910h + C(910,2) h^2 > 27/10 > 450/169
+PASS q^-910 > 450/169 (exact)
+PASS 2*23/9 = 46/9 > 5 and 2*4096/9 = 8192/9 > 910
+PASS 23 >= 9/2 and 4096 >= 9/2
+PASS (1/C)(169/170) == 1/17 and (1/C)(169/450) == 1/45
+PASS 4096 == 2^12
+-- margins in design order
+ENCL design-1: [8819907597472, 8819907597473] x 1e-16
+PASS width of design-1 (outward width 1 units)
+PASS strict design-1
+ENCL design-2: [363490129690, 363490129691] x 1e-16
+PASS width of design-2 (outward width 1 units)
+PASS strict design-2
+ENCL design-3: [60419153920856, 60419153920857] x 1e-16
+PASS width of design-3 (outward width 1 units)
+PASS strict design-3
+ENCL design-4: [522322668494503, 522322668494504] x 1e-16
+PASS width of design-4 (outward width 1 units)
+PASS strict design-4
+ENCL design-5: [50848640169575, 50848640169576] x 1e-16
+PASS width of design-5 (outward width 1 units)
+PASS strict design-5
+ENCL design-6: [1984331285059120, 1984331285059121] x 1e-16
+PASS width of design-6 (outward width 1 units)
+PASS strict design-6
+ENCL design-7: [2815609406250, 2815609406250] x 1e-16
+PASS width of design-7 (outward width 0 units)
+PASS strict design-7
+ENCL design-8: [2248000000000, 2248000000000] x 1e-16
+PASS width of design-8 (outward width 0 units)
+PASS strict design-8
+ENCL design-9: [64034874397981, 64034874397982] x 1e-16
+PASS width of design-9 (outward width 1 units)
+PASS strict design-9
+ENCL design-10: [788358888619, 788358888620] x 1e-16
+PASS width of design-10 (outward width 1 units)
+PASS strict design-10
+ENCL design-11: [1000000000000, 1000000000000] x 1e-16
+PASS width of design-11 (outward width 0 units)
+PASS strict design-11
+--
+ALL 91 CHECKS PASSED
