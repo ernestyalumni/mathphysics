@@ -53,7 +53,7 @@ The covariance kernel \(R(x,y)=\ell(x,y)^2-1\) is positive semidefinite. Indeed 
 \]
 for all allowed \(B\). We write \(\langle R,F\rangle=\iint R(x,y)F(x,y)\) for a kernel pairing.
 
-For clarity, positive operator inequalities here give positive semidefinite pointwise matrices of a continuous kernel by approximating finitely many point masses by normalized restrictions to small neighborhoods. Such a kernel has feature vectors obtained from the formal span of the points with that Gram matrix, after quotienting by zero norm and completing. The vectors depend continuously on the point in Hilbert norm, so their span is separable. In the projected Wilson case the kernel \(\ell\) is invariant under separate site gauges on either argument. The feature vectors of gauge-equivalent inputs are therefore identical. The same facts apply to the residual kernel below. The projected transfer keeps all spatial center characters.
+For clarity, positive operator inequalities here give positive semidefinite pointwise matrices of a continuous kernel by approximating finitely many point masses by normalized restrictions to small neighborhoods. Such a kernel has feature vectors obtained from the formal span of the points with that Gram matrix, after quotienting by zero norm and completing. The vectors depend continuously on the point in Hilbert norm, so their span is separable. In the projected Wilson case the kernel \(\ell\) is invariant under separate site gauges on either argument. The feature vectors of gauge-equivalent inputs are therefore identical. The same facts apply to the residual kernel below. The projected transfer keeps all spatial center characters. The allowed events are invariant under site gauges. They need not be invariant under spatial center transformations. Restricting to center-invariant events would leave out tests used below.
 
 ### 2. A bound from random signs
 
@@ -110,7 +110,7 @@ The pointwise square of \(L\) is positive semidefinite with row sums \(s\) and t
         R\succeq\frac{(s-p)\otimes(s-p)}{p\lambda^2}
                        +\frac2\lambda M_u L M_u ,                  \tag{7}
 \]
-where \(M_u\) is multiplication by \(u\). The first term follows on adding
+where \(M_u\) is multiplication by \(u\). The first term equals
 \((1-s)\otimes(1-s)/\lambda^2+s\otimes s/p-1\otimes1\).
 Both terms are positive semidefinite. Testing the first term on \(\{s>p\}\) yields
 \[
@@ -145,13 +145,13 @@ This is where a binary test of the distribution of the residual energy helps. Bo
 
 ### 5. Explicit constants and a converse
 
-On the whole space, adding the two bounds in (8) after rescaling gives
+On the whole space, divide the first bound in (8) by \(\pi\), substitute \(\int l\,d\mu=\tau-\lambda\), and add \(\lambda\) times the second bound. Dividing by \(p\) gives
 \[
            \frac{\beta\tau}{p}
                   \ge\lambda\left(\lambda^2q^2+
                                            (1-q)^3/\pi\right).     \tag{9}
 \]
-We use \(\pi<10/3\), since the regular circumscribed octagon gives \(\pi<8(\sqrt2-1)<10/3\). If \(\lambda\le3/4\), (6) gives
+We use \(\pi<10/3\), since the regular circumscribed octagon gives \(\pi<8(\sqrt2-1)<10/3\). In both tangent comparisons below first bound \((1-q)^3/\pi\) from below by \((3/10)(1-q)^3\) by nonnegativity. Only then use the tangent. If \(\lambda\le3/4\), (6) gives
 \[
        \frac{p}{\beta\tau}
           \le\frac{\pi(1+\lambda)}{\sqrt{2(1-\lambda)}}
@@ -177,9 +177,9 @@ For (2), (6) gives \(1-\lambda<1/64+1/32=3/64<1/20\), using \(2\pi/512<1/64\). A
               \ge\pi\beta\int_E l\,d\mu
               >\frac1{41}\frac{19}{20}\frac8{27} .
 \]
-This is impossible. Consequently \(p<1/41\), proving (2) by (3). These two criteria use the same global event supremum. The localization in (2) concerns the diagonal integral only.
+This is impossible. Consequently \(p<1/41\), so \(K_{2r}\le-2\log(1-p)<2\log(41/40)<1/20\) by (3). These two criteria use the same global event supremum. The localization in (2) concerns the diagonal integral only.
 
-For the converse take a binary partition \(\{B,B^c\}\). Let \(P_{ij}\) be its two-end table under \(C\) and set \(H_{ij}=\sqrt{P_{ij}}\). The table is symmetric. Each entry of \(H\) is the Hilbert–Schmidt norm of the corresponding block of \(A\) between the two parts. Expand the trace of \(A^4\) over the four successive block indices. The absolute value of each trace is at most the product of the four Hilbert–Schmidt norms by Cauchy–Schwarz and the operator norm bound by the Hilbert–Schmidt norm. Hence
+For the converse take an allowed event and its associated binary partition \(\{B,B^c\}\). Let \(P_{ij}\) be its two-end table under \(C\) and set \(H_{ij}=\sqrt{P_{ij}}\). The table is symmetric. Each entry of \(H\) is the Hilbert–Schmidt norm of the corresponding block of \(A\) between the two parts. Expand the trace of \(A^4\) over the four successive block indices. The absolute value of each trace is at most the product of the four Hilbert–Schmidt norms by Cauchy–Schwarz and the operator norm bound by the Hilbert–Schmidt norm. Hence
 \[
     e^{-K_{2r}}\le{\rm Tr}\,H^4=1-2(\det H)^2 .
 \]
@@ -236,7 +236,7 @@ Every event or its complement lies inside \(E^c\), so \(\beta\le\mu(E^c)\). The 
 
 ### 7. Physical use and scope of the tests
 
-For the projected Wilson case choose even \(m=LM=2r\), spatial sides \(2m\), and reference width \(u=b_0 M\ge2\) an integer, \(L\ge2b_0\). Suppose the cost of period \(u\) at spatial sides \(2u\) is at most \(B\) at the same coupling \(t\sim a_0\log M\), \(a_0>0\). Then YM-R165 (1) gives
+In this section \(u\) denotes a reference width, independently of the function used in Section 4. For the projected Wilson case choose even \(m=LM=2r\), spatial sides \(2m\), and reference width \(u=b_0 M\ge2\) an integer, \(L\ge2b_0\). Suppose the cost of period \(u\) at spatial sides \(2u\) is at most \(B\) at the same coupling \(t\sim a_0\log M\), \(a_0>0\). Then YM-R165 (1) gives
 \[
             K_r\le D=(2L/b_0-1)^3 B,\qquad \tau\le e^{D/2}.
 \]
