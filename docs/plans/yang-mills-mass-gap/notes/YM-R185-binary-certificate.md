@@ -10,7 +10,7 @@ Here \(Z_t\) is the Wilson integral of YM-R168. At a nonnegative parameter this 
 
 ## Labels
 
-**kernel-checked** for the numerical and integral implications in sections 1–3. **conjectured** for use of those hypotheses on the physical observations of YM-R180 and YM-R181. The existence of suitable tests in the physical regime is open. A separate family replay and statement check are requested in YM-R185r.
+**kernel-checked** for the numerical and integral implications in sections 1–3. **conjectured** for use of those hypotheses on the physical observations of YM-R180 and YM-R181. The existence of suitable tests in the physical regime is open. An independent replay and statement audit are recorded separately in YM-R185r.
 
 ## Evidence
 
@@ -21,7 +21,7 @@ Use the real gradient energy convention of YM-R181. In BinaryCuts.lean a Cut con
     H'=2E,\quad E\text{ continuous},\quad E\ge0,\quad H\le1,
                    \qquad 1-A\le H .
 \]
-The differential input is global in the tilt parameter \(s\). For numbers \(a>0,b\) the predicate Tracks also requires \(A(s)^4 a^2\le b\) everywhere. The window for the test is \((-1,1]\). Deleting the left endpoint of a closed window costs zero Lebesgue measure.
+All these assumptions hold on the entire real line in \(s\). For numbers \(a>0,b\) the predicate Tracks also requires \(A(s)^4 a^2\le b\) everywhere. It permits \(A\) to vary with \(s\). Good uses the half-open window \((-1,1]\) directly.
 
 In CutTest.lean a Strip has \(r\) such cuts, indexed by \(0\le j<r\), and boundary values \(B_j\) with
 \[
@@ -56,11 +56,13 @@ The intended \(H\) is the variance of the binary posterior mean under a mixture,
 
 The formal witness is numerical. It has no fields enforcing a probability law, being a posterior, a Gaussian channel, or even spatial geometry of the observable. The theorem does not assert that a numerical witness comes from these operations. In particular neither the affinity inequality nor the gradient test has been obtained by computing the Wilson law in Lean.
 
+The YM-R185r referee supplied a simple paper example. Whenever \(b\ge(143/144)^4a^2\), take \(r=m\) identical cuts with \(H=1/144,\ E=0,\ A=143/144\) everywhere and \(S_j=(-1,1]\). Use \(B_0=1\) and \(B_j=1/144\) at positive indices. The test holds with equality on total measure \(2m\), and all bounds hold. Thus a sufficiently strong ratio bound already gives a purely numerical witness with no assigned observation. The example has no separate Lean check.
+
 ### 5. Reproduction
 
 Under ledger/evidence/YM-R185 see corollaries.md, release.md, three Lean files, check.sh, verify.py and lean-audit.txt. Use the 37 inputs of YM-R168, regenerating the public YM-R134L stage against October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464. The driver takes the combined evidence tree and the stage as read-only inputs in the pinned offline Lean 4.35.0 mathlib image. Pass the same directories and the transcript to verify.py. The release records the source hashes and six altered-log checks.
 
-The clean author compilation and audit passed 40 modules and 136 reports. The restored 37-source transcript matches SHA-256 6fbd24ea6f65c31a3eb353fb17103277adc49494ae56f9c244437968d222f8f9. All 13 added reports list propext, Classical.choice and Quot.sound only. The complete 218-line transcript has SHA-256 ba9cfd1fe09f37a9707b6238302d3500faec6df1cecac30e3b6ecdcd1a5cd45c. Each of the six registered changes to the log was rejected. A clean compilation remains essential even with these transcript checks.
+The clean author compilation and audit passed 40 modules and 136 reports. The restored 37-source transcript matches SHA-256 6fbd24ea6f65c31a3eb353fb17103277adc49494ae56f9c244437968d222f8f9. All 13 added reports list propext, Classical.choice and Quot.sound only. The complete 218-line transcript has SHA-256 ba9cfd1fe09f37a9707b6238302d3500faec6df1cecac30e3b6ecdcd1a5cd45c. Each of the six registered changes to the log was rejected. The driver checks the axiom lists at compilation. The verifier also pins the entire earlier transcript by hash and checks the added reports individually. A clean compilation remains essential even with these transcript checks.
 
 ## Not done / not checked
 
