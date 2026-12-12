@@ -91,7 +91,7 @@ In the **original** Wilson probability every chord in this list has fifth norm a
  \|T_k\|_{L^5(\Pr_t)}\le C R_k^{-1/30}/\sqrt t,\qquad
                    \|\Gamma\|_{L^5(\Pr_t)}\le C/\sqrt t.           \tag{6}
 \]
-Use the finite count per cell, then the weighted sum of the fifth moments, and finally the triangle inequality over scales. The \(R_k^{-1/30}\) sum is bounded independently of \(b\) by geometric summation from the finest level. There is no independence assumption and no maximum over all cells at this step.
+Use the finite count per cell, then the weighted sum of the fifth moments, and finally the triangle inequality over scales. The \(R_k^{-1/30}\) sum is bounded independently of \(b\) by geometric summation from the finest level, with sum at most \((1-2^{-1/30})^{-1}\) since \(R_{K-1}\ge1\). There is no independence assumption and no maximum over all cells at this step.
 
 ### 2. Propagate the fifth norm with coefficient one
 
@@ -124,16 +124,27 @@ For a child edge \(e'\) in direction \(i\) in a parent \(Q\) with length \(h\) o
       &\le h\big(\mathcal I_i d_k(e')+C E_Q\big).                  \tag{7}
  \end{aligned}
 \]
-To check them, pair two old corners along an old edge \(e\) in direction \(i\). Their transported values at \(z\) differ by at most \(m_i(e)d_k(e)+C R_k E_Q\). Move the initial coarse edge through at most three runs for each field, combining or canceling the runs in its own axis. Any two corners are connected by at most four such comparisons. A convex combination of unit vectors has squared norm one minus half their weighted mean pairwise squared distance, proving the first bound. Appending the child edge to the path from a fixed corner again costs at most \(C R_k E_Q\) by swapping runs. The change of the two paired weights from \(z\) to \(z'\) is exactly \(\pm h/m_i(e)\) times the common transverse interpolation weight. This gives the second bound since \(h\asymp R_k\). In particular the coefficient on the interpolated discrepancies is one.
+To check them, pair two old corners along an old edge \(e\) in direction \(i\). Their transported values at \(z\) differ by at most \(m_i(e)d_k(e)+C R_k E_Q\). Move the initial coarse edge through at most three runs for each field, combining or canceling the runs in its own axis. Any two corners are connected by at most four such comparisons. A convex combination of unit vectors has squared norm one minus half their weighted mean pairwise squared distance, proving the first bound. Appending the child edge to the path from a fixed corner again costs at most \(C R_k E_Q\) by swapping runs. The change of the two paired weights from \(z\) to \(z'\) is exactly \(\pm h/m_i(e)\) times the common transverse interpolation weight. Thus the paired contribution is at most
+\[
+ \sum_{e}\frac{h}{m_i(e)}w_e^\perp
+      (m_i(e)d_k(e)+C R_k E_Q)
+            \le h\,\mathcal I_i d_k(e')+C'h E_Q
+\]
+for transverse weights \(w_e^\perp\) summing to one. Separately the appended-edge swap costs \(C R_k E_Q\le8 C h E_Q\). Indeed the unrounded parent and child gaps lie in \([R_k/4,R_k]\). Every positive rounded gap is at least \(R_k/8\), using \(\lfloor s\rfloor\ge s/2\) for \(s\ge1\) and positivity for \(s<1\). These give the second bound. In particular the coefficient on the interpolated discrepancies is one.
 
-The operator \(\mathcal I_i\) has norm at most one between the two corresponding weighted fifth norms. Apply Jensen's inequality at each child edge. The average of the resulting interpolation of \(d_k^5\) is exactly its old weighted average. In direction \(i\) the child lengths sum to the parent length. In each other direction the nodal weights \(\omega_j\) integrate every piecewise linear interpolant exactly by the trapezoidal formula on each interval, on either grid. The refined interpolation of the old linear function coincides with it. Apply these three identities in succession. This proves the contraction, including unsplit intervals and one-point cycles.
+The operator \(\mathcal I_i\) has norm at most one between the two corresponding weighted fifth norms. Apply Jensen's inequality at each child edge. The average of the resulting interpolation of \(d_k^5\) is exactly its old weighted average. In direction \(i\) the child lengths sum to the parent length. In each other direction the nodal weights \(\omega_j\) integrate every piecewise linear interpolant exactly by the trapezoidal formula on each interval, on either grid. The refined interpolation of the old linear function coincides with it. Apply these three identities in succession. Explicitly, including unsplit intervals and one-point cycles,
+\[
+ \sum_{e'\parallel i}\pi_{i,k+1}(e')(\mathcal I_i d_k(e'))^5
+ \le\sum_{e'\parallel i}\pi_{i,k+1}(e')\mathcal I_i(d_k^5)(e')
+ =\sum_{e\parallel i}\pi_{i,k}(e)d_k(e)^5 .
+\]
 
 For the \(E_Q\) term assign each child edge to any one containing parent cell in advance. Its fifth norm is at most \(C T_k\), since there are boundedly many such edges per cell and their weights are comparable with the cell weight. To bound the normalization loss, use
 \[
  R_k\max_Q\big(\max_{e\subset Q}d_k(e)+E_Q\big)
            \le C b(R_k/b)^{1/5}(H_k+T_k).
 \]
-This follows directly from the lower bound on each discrete weight. The factor \((R_k/b)^{1/5}\) makes the squared losses summable. For nonzero vectors \(a,b'\), normalizing to unit vectors enlarges distance by at most the factor \(1/\sqrt{|a||b'|}\). Consequently (7) and the fifth norm triangle inequality give
+This follows directly from the lower bound on each discrete weight. The factor \((R_k/b)^{1/5}\) makes the squared losses summable. For nonzero vectors \(a,b'\), normalizing to unit vectors enlarges distance by at most the factor \(1/\sqrt{|a||b'|}\). Here \(|Z(z)U_{z,z'}|=|Z(z)|\) and \(|A_{z,z'} Z(z')|=|Z(z')|\), so the factor is at most \((1-\theta_k)^{-1/2}\le(1-\theta_k)^{-1}\) with \(\theta_k\) below. Consequently (7) and the fifth norm triangle inequality give
 \[
  H_{k+1}\le \frac{H_k+C_1 T_k}{1-\theta_k},\qquad
        \theta_k=C_2 b^2(R_k/b)^{2/5}(H_k+T_k)^2                  \tag{8}
@@ -161,7 +172,7 @@ For \(b[v]_5\le\epsilon\) small enough we claim the map is invertible with
            [\nabla\xi]_5+b^{-1}\|\xi\|_\infty+[w]_5+|h|
                                                   \le C [Y]_5 .    \tag{10}
 \]
-Here \(\nabla\) lists forward first differences. We give the multiplier details since the estimate must be independent of the periods, with no logarithmic loss.
+Here \(\nabla\) lists forward first differences. The dimensions match, \(3(W-1)+(9W-9)+12=12W\), since the gradient has rank \(3(W-1)\) and the twelve constants lie in the divergence-free subspace. We give the multiplier details since the estimate must be independent of the periods, with no logarithmic loss.
 
 At \(v=0\) use frequencies \(k_i=2\pi j_i/N_i\), \(z_i=1-e^{\mathrm i k_i}\), \(B_i=I-e^{\mathrm i k_i}{\rm Ad}(A_i)\). For \(k\ne0\) the solution is
 \[
@@ -169,7 +180,7 @@ At \(v=0\) use frequencies \(k_i=2\pi j_i/N_i\), \(z_i=1-e^{\mathrm i k_i}\), \(
              \widehat w=(I-B(z^*B)^{-1}z^*)\widehat Y .
 \]
 The constant input is \(h_i=L_{a_i}^{-1} W^{-1}\sum_x Y_{x,i}\). The symbol \(z^*B\) has Hermitian part at least \(c |z|^2 I\). For \(z_i\ne0\) use
-\(\|B_i-z_i I\|\le2|a_i|\le1.1\pi/N_i\) and \(|z_i|\ge4/N_i\), and for \(z_i=0\) its term in the sum vanishes. Also \(\|B\|\le C|z|\) on nonzero grid frequencies. Thus the symbols for \(\nabla\xi,w\) are bounded and so are the corresponding \(\ell^2\) operators. The multiplier for \(\xi\) is of order \(-1\).
+\(\|B_i-z_i I\|\le2|a_i|\le1.1\pi/N_i\) and \(|z_i|\ge4/N_i\), and for \(z_i=0\) its term in the sum vanishes. Also \(\|B\|\le C|z|\) on nonzero grid frequencies, including mixed modes with \(z_i=0\), where \(\|B_i\|\le1.1\pi/N_i\le C|z|\). Thus the symbols for \(\nabla\xi,w\) are bounded and so are the corresponding \(\ell^2\) operators. The multiplier for \(\xi\) is of order \(-1\).
 
 Write \(d(x,y)\) for the maximum of the four circular coordinate distances on the site torus, and \(j(x)=(1+d(x,0))^{-3}\). For the order-zero operators just given with zero value at the constant frequency, their counting convolution kernels \(K_0\) satisfy
 \[
@@ -196,7 +207,7 @@ For completeness we show how (11) and the \(\ell^2\) bound imply a uniform \(\el
 \]
 is immediate. Otherwise take maximal cells of the nested partitions of Section 1 on which the average of \(|f|\) is greater than \(\lambda\), now using half-open cells of lattice sites. Ignore levels repeating the same set. They are disjoint and their total size is at most \(\|f\|_1/\lambda\). The parent-to-child size ratio is bounded uniformly, so the average on any selected cell is at most \(C\lambda\). Single sites appear at the final level. Replace \(f\) on these cells by its cell mean to obtain \(g\), and write \(f=g+\sum_Q f_Q\), with \(f_Q\) supported on its cell and of sum zero. Then \(\|g\|_2^2\le C\lambda\|f\|_1\) and \(\sum_Q\|f_Q\|_1\le2\|f\|_1\). The second norm bound treats \(Tg\) by Chebyshev.
 
-Enlarge each selected cell about one of its sites \(x_Q\) to periodic radius ten times its maximum side length \(r_Q\). Their total size is at most \(C\|f\|_1/\lambda\) by bounded aspect ratios. Outside that enlarged cell, subtract \(K_0(x-x_Q)\) in the sum defining \(Tf_Q(x)\). By at most \(4r_Q\) unit differences in (11), its absolute value is at most
+Enlarge each selected cell about one of its sites \(x_Q\) to periodic radius ten times its maximum side length \(r_Q\). If the enlargement reaches the diameter, the whole torus has \(W\le C|Q|\) by the bounded cell aspect ratios. Their total size is at most \(C\|f\|_1/\lambda\) by bounded aspect ratios. Outside that enlarged cell, subtract \(K_0(x-x_Q)\) in the sum defining \(Tf_Q(x)\). By at most \(4r_Q\) unit differences in (11), its absolute value is at most
 \[
           C r_Q (1+d(x,x_Q))^{-5}\|f_Q\|_1 .
 \]
@@ -256,7 +267,7 @@ In the ambient quaternion array consider the smooth map
              (\eta,c,w)\longmapsto
                     P_x e^{w_{x,i}} e^{c_i} P_{x+i}^{-1}.
 \]
-It has the same value at \((\eta,{\rm Ad}_Q a,{\rm Ad}_Q v)\) and \((0,a',v')\). Compare its derivative on the joining segment with that at \((0,a',0)\). The latter has a uniform lower bound in the input norm
+It has the same value at \((\eta,{\rm Ad}_Q a,{\rm Ad}_Q v)\) and \((0,a',v')\). The displacement has mean-zero imaginary \(\eta\) and \({\rm Ad}_Qv-v'\in\mathscr V\) by invariance of the slice under constant rotations. The reference estimate (10) needs only the angular cap, with no collinearity assumption on \(a'\). Compare its derivative on the joining segment with that at \((0,a',0)\). The latter has a uniform lower bound in the input norm
 \[
                   [\nabla\dot\eta]_5+|\dot c|+[\dot w]_5
 \]
@@ -279,7 +290,7 @@ By Hölder, \(\|v\|_4\le C W^{1/4}[v]_5\le C'\epsilon\). For any mean-zero array
 \[
              \|p\|_4+b^{-1}\|p\|_2\le C\|\nabla p\|_2.
 \]
-At \(v=0\) the action Hessian on the slice is between \(cD\) and \(C D\) by YM-R326 (4) and the collinear comparison there. Its term linear in \(v\), tested against \(p,p\), has absolute value at most
+At \(v=0\) the action Hessian on the slice is between \(cD\) and \(C D\) by YM-R326 (4) and the collinear comparison there. Specifically projection on a best common line gives \(a_c\) in the same cap with \(|a-a_c|\le\kappa/b\). The change of the quadratic form is bounded by \(C|a-a_c|(\|p\|_2\|\nabla p\|_2+b^{-1}\|p\|_2^2)\) by the symbol derivative in YM-R326 (4). This includes the \(O(\kappa/b^2)\) curvature term and costs \(C'\kappa\|\nabla p\|_2^2\). Its term linear in \(v\), tested against \(p,p\), has absolute value at most
 \[
        C\|v\|_4\|p\|_4\big(\|\nabla p\|_2+b^{-1}\|p\|_2\big).
 \]
@@ -301,7 +312,7 @@ To pass from \(M(0)^{-1}\) to \(M(v)^{-1}\), use
  \qquad
  j(e-l)j(l-f)\le C j(e-f)\big(j(e-l)+j(l-f)\big).
 \]
-For the latter, one of the distances to \(l\) is at least half the distance between \(e,f\). The first inequality makes the Neumann series for the perturbation converge in the **column** sum norm. In each further product on the right of the differentiated row in (14), summation over \(l\) costs at most \(C\epsilon\) times the same kernel bound by the two displayed estimates. This directly yields
+For the latter, one of the distances to \(l\) is at least half the distance between \(e,f\). The first inequality makes the Neumann series for the perturbation converge in the **column** sum norm. In each further product on the right of the differentiated row in (14), summation over \(l\) costs at most \(C\epsilon\) times the same kernel bound by the two displayed estimates. More explicitly the kernel inequality holds with constant eight. If an inverse correction of order \(n\) is bounded by \(C_m a_n j(e-f)\prod_l|x_l(e)|\), multiplying by the perturbation on the right bounds the next by the same expression with \(a_{n+1}=16 C^2\epsilon\, a_n\) for one common sufficiently large \(C\), using the weighted sums centered at \(e\) and \(f\). Start with \(a_0=1\) and take \(\epsilon\) small enough for geometric summability. This yields
 \[
  |(\partial^m M(v)[x_1,\ldots,x_m]M(v)^{-1})_{ef}|
                    \le C'_m j(e-f)\prod_l |x_l(e)| .               \tag{15}
@@ -319,7 +330,12 @@ This also retains the mixed counting norms of YM-R341 (3) by using exponents \(2
 
 ### 7. Change of variables
 
-The chart derivative is nonsingular by (10) and the pinned shear. By injectivity and ordinary change of variables the integral over its image equals \(I_{\rm chart}\) in the statement. The gauge and output metric volumes contribute \(c_H^{4W-(W-1)}\), and the twelve constant columns in the scaled metric contribute \(W^6\) in ordinary \(da\). Each sign translate preserves Haar and all prices, so its integral is the same. Without requiring disjointness of different sign images, (3) gives
+The chart derivative is nonsingular by (10) and the pinned shear. Here \(J\) is its absolute determinant in the indicated metrics, including the pinned factor and with the constant inputs measured in units of \(\sqrt W\). Distance to the cone scales linearly, so \(\mathcal A\) is star-shaped. Since \(\mathcal B_5\) is convex and the pinned gauge group is connected, the determinant has constant sign in fixed oriented frames and its absolute value is smooth. By injectivity and ordinary change of variables the integral over its image equals \(I_{\rm chart}\) in the statement. The gauge and output metric volumes contribute \(c_H^{4W-(W-1)}\), and the twelve constant columns in the scaled metric contribute \(W^6\) in ordinary \(da\). Each sign translate preserves Haar and all prices, so its integral is the same. Choose the chart parameters first, then \(c_1\) for interpolation and continuation, then \(C_0=(C/c_1)^5\) from (6). Write \(G_*\) for the resulting good event and \(\mathcal U\) for the union of sign images. Without any disjointness assumption,
+\[
+  I_N\Pr_t(G_*)=\int_{G_*} e^{-tS}\,dU
+               \le\int_{\mathcal U}e^{-tS}\,dU\le16 I_{\rm chart}.
+\]
+With (3) this gives
 \[
      \big(1-C_0(b/\sqrt t)^5\big) I_N\le16 I_{\rm chart},
                               \qquad I_{\rm chart}\le I_N .
