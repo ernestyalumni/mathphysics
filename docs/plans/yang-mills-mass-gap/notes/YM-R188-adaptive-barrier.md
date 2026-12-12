@@ -159,7 +159,7 @@ Thus \(I(S_X;S_Y)\le1/80\) or \(k(S_X,S_Y)\le1/40\) gives \(K_m\le1/20\) eventua
 \[
        2I(S_X;S_Y)\le4(2m/u-1)^3 K_u(t),
 \]
-where \(K_u(t)\) uses spatial periods \(2u\) and time \(u\). In detail the two length-\(d\) kernels in the four-slice density are bounded by products of the square roots of their diagonal entries by positivity. The majorizing mass is at most \(S_d^2/S_m\), with \(S_j=Z_j/\|T\|^j\). Now \(S_m\ge1\), \(\log S_d\le 2\log S_d-\log S_{2d}\), and YM-R165 supplies the spatial comparison.
+where \(K_u(t)\) uses spatial periods \(2u\) and time \(u\). In detail the two length-\(d\) kernels in the four-slice density are bounded by products of the square roots of their diagonal entries by positivity. The majorizing mass is at most \(S_d^2/S_m\), with \(S_j=Z_j/\|T\|^j\). Here the \(S_j\) all have spatial periods \(2m\). By positive semidefiniteness and normalization, \(S_m\ge1\) and \(1\le S_{2d}\le S_d\), giving \(\log S_d\le 2\log S_d-\log S_{2d}=K(d;m)\). The spatial comparison of YM-R165 is \(K(d;m)\le(2m/u-1)^3 K_u(t)\), changing to spatial periods \(2u\).
 
 At frequent six-percent hits with \(m_0=L_0M\ge512\) take \(m=3600m_0\), \(u=m/3\) at the same parameter. Then \(u\le d\) eventually. The YM-R134L growth bound as used in YM-R168 gives \((1699/100)K_u(t)\le (99/100)^{1200}\le 1/400^2\). Both record tests follow. The fixed-length existential versions of the three tests are therefore equivalent after resizing, subject to the cited inputs. No step uses a multiplier diverging along the mesh sequence.
 
