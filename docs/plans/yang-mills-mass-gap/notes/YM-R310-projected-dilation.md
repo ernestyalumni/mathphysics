@@ -7,7 +7,7 @@ Take the fundamental \(SU(2)\) Wilson geometry and the interpolated law of YM-R2
  A_s=e^{-sH/2}T_t^r e^{-sH/2},\quad
  K(s)=2\log{\rm Tr}\,A_s^2-\log{\rm Tr}\,A_s^4,\quad h=e^{-12s}.
 \]
-Put \(\ell=\lfloor t^{1/6}\rfloor,\ r\ge\ell\log(2+t)\), with \(t\) sufficiently large. At the varying join \(W_p\), \(0\le p\le h\le h_0\) for a sufficiently small fixed \(h_0\), write \(x_1,x_2\) for the two incoming and \(y_1,y_2\) for the two outgoing spatial fields. Let \(p_f(x)=1-\operatorname{Re}U_f(x)\) denote the price of a magnetic face, using its unit quaternion holonomy. The parameter \(p\) without a face index is the join parameter. We obtain
+Put \(\ell=\lfloor t^{1/6}\rfloor,\ r\ge\ell\log(2+t)\), with \(t\) sufficiently large. At the varying join \(W_p\), \(0\le p\le h\le h_0\) for a sufficiently small fixed \(h_0\), write \(x_1,x_2\) for the two incoming and \(y_1,y_2\) for the two outgoing spatial fields. Let \(p_f(x)=1-\operatorname{Re}U_f(x)\) denote the price of a magnetic face, using its unit quaternion holonomy. The parameter \(p\) without a face index is the join parameter. Take \(\ell\ge4,\ \ell^3\le\sqrt t,\ 2\ell<r\). Bounds uniform in \(p\) include both endpoints. We obtain
 \[
  \boxed{\quad
  \left|\mathbb E_p
@@ -30,7 +30,7 @@ The improvement uses a finite change of variables on a patch. Its Jacobian cance
 
 ## Labels
 
-**conjectured**. Paper argument using the two pressure and moment estimates of YM-R292 (14), the spatial comparison (16), the finite projection and potential estimates (17), and its heat expansion (25). No new model, measurement or formal replay.
+**conjectured**. Paper argument using the pairing formula YM-R292 (13), the pressure and moment estimates YM-R292 (14), the spatial comparison YM-R292 (16), the finite projection and potential estimates YM-R292 (17), and the heat expansion YM-R292 (25). At the small intensities considered the individual heat link factors lie in \([1/2,2]\) with bounded one-link log derivatives. Bounds on each site-integrated log derivative follow by averaging. We rederive the variation in this frame and the interior estimate below. Equation numbers without a note identifier refer to the present note. No new model, measurement or formal replay.
 
 ## Evidence
 
@@ -96,7 +96,7 @@ For every patch link and face one has
 \]
 For the first bound, append the link to the path to its tail and commute it past the later directions of the ordered path, including the downward segment. Each of \(O(\ell)\) swaps costs at most one face distance. Use the face moment in Section 1. For the second line expand the product of the four factors or inverses about identity, keeping the oriented linear imaginary parts. Terms with at least two deviations cost the displayed bound by Hölder. The real part of a unit link minus one is minus half its squared distance to one. Thus even replacing linear real deviations by zero has this error bound.
 
-Set \(G=\Pi X,\ U=P X\). Here \(U\) without a link or face index on a holonomy denotes the residual array. We spell out a local version of YM-R292 (19) because its error structure matters. Let \(\mathcal L_i\) be the variation \(t^{-1/2}\partial_i\), where \(\partial_i\) sums left multiplications by the transported imaginary directions \(g_v^{-1} b g_v\) on the allowed links, with the deterministic coefficients of \(z_i\) in (4) in the three color directions \(b\). Each summand has zero Haar divergence since its frame omits that link. Then
+Set \(G=\Pi X,\ U=P X\). Here \(U\) without a link or face index on a holonomy denotes the residual array. We spell out a local version of YM-R292 (19) because its error structure matters. Let \(\mathcal L_i\) be the variation \(t^{-1/2}\partial_i\), where \(\partial_i\) sums left multiplications by the transported imaginary directions \(g_v^{-1} b g_v\) on the allowed links, with the deterministic coefficients of \(z_i\) in (4) in the three color directions \(b\). Each summand has zero Haar divergence since its frame omits that link. These variations include allowed temporal links and can change descendant frames. The dilation in Section 3 changes only allowed spatial links, so all its frames are fixed. Then
 \[
  \begin{split}
   -\mathcal L_i\log\Omega &=G_i+E_i+\sum_J E_{iJ},\\
@@ -211,7 +211,7 @@ In particular \(\mathbb E_p|U_f|^4\le C/\ell^2\) for each central face. This ste
 
 ### 5. Local replacement before taking a signed product
 
-Let \(\mathcal G\) be the expectation of a centered real Gaussian array \(g\) of covariance \(b_{ij}\). This covariance is a Gram matrix, and its cross-patch entries vanish. Consider a polynomial \(A(X)\) in central scalar coordinates of a group of patches. Its degree is bounded by a fixed integer and its monomial coefficients have sum of absolute values at most one. Indices may repeat. An arbitrary finite coefficient norm is allowed by multiplying the bounds by that norm. We use
+Let \(\mathcal G\) be the expectation of a centered real Gaussian array \(g\) of covariance \(b_{ij}\). This covariance is a Gram matrix, and its cross-patch entries vanish. Throughout this section choose at most one patch per arm end and keep the patches disjoint, including their frame links and top planes. The two ends of an arm are separated since \(2\ell<r\). A heat residual uses the entire two endpoint slices coupled by that factor. Any other test in a replacement must be independent as a function of the links on which that variation acts. Consider a polynomial \(A(X)\) in central scalar coordinates of a group of patches. Its degree is bounded by a fixed integer and its monomial coefficients have sum of absolute values at most one. Indices may repeat. An arbitrary finite coefficient norm is allowed by multiplying the bounds by that norm. We use
 \[
        \beta_A=
        \begin{cases}
