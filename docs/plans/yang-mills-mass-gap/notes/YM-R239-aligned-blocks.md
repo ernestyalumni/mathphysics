@@ -114,6 +114,10 @@ Fix a maximizing \(a\) in the definition of \(E_*\). Put \(d_i=6-|b_i+a|\ge0,\ c
         6\alpha_0\ge\frac{6t^2}{6t+4}\ge t-2/3 .                    \tag{9}
 \]
 
+For the lower estimate on the ratio, use that \(b(r)/r\) is nonincreasing and \(R_i\le6\). For the upper estimate,
+\(\alpha_i/\alpha_0=(6/R_i)b(tR_i)/b(6t)\le6/R_i\le6/(r_i-1)\)
+by monotonicity of \(b\).
+
 For the full set of six indices and \(z=0\), the following table gives lower bounds \(D\ge a\cdot B\ge p A\) and upper bounds \(\|dB\|\le qD\).
 \[
 \begin{array}{c|c|c|c}
@@ -128,7 +132,7 @@ To verify the \(p\) column, for each row write \(H=5-p\). We have
 \[
                (c_i-p)\alpha_i/\alpha_0\ge H-\ell d_i .           \tag{11}
 \]
-If \(c_i\ge p\), the left side is at least \(H-6d_i+d_i^2/2\). Otherwise (9) gives the lower bound
+If \(c_i\ge p\), the left side is at least \(H-6d_i+d_i^2/2\) and \(\ell\ge6\). Otherwise \(r_i>1\) in each row, and (9) gives the lower bound
 \(3((6-d_i)^2-1-2p-r_i^2)/(r_i-1)\).
 Its derivative in \(r_i\) is
 \(-3[(r_i-1)^2+(6-d_i)^2-2-2p]/(r_i-1)^2\), nonpositive in every row. Thus the worst value is at \(r_i=5\) and gives
@@ -145,7 +149,7 @@ By (4), (7) and (8), for \(0\le\lambda\le1\) a lower bound on the marginal gap i
         \langle\nabla\lambda,\nabla\Phi\rangle+
                        \lambda(1-\lambda)D^2(1-u^2) .              \tag{12}
 \]
-In the first three rows of (10), take \(\lambda=1/3-u/6\), so \(\lambda\le1/2\), \(\lambda(1-\lambda)\ge5/36\) and \(|\nabla\lambda|\le(1+q)/6\). Writing \(s=|\nabla\Phi|\), use \(s^2/18-(1+q)s/6\ge-(1+q)^2/8\). The resulting pointwise lower bound is
+In the first three rows of (10), take \(\lambda=1/3-u/6\), so \(\lambda\le1/2\), \(\lambda(1-\lambda)\ge5/36\) and \(|\nabla\lambda|\le(1+q)\sqrt{1-u^2}/6\le(1+q)/6\). Writing \(s=|\nabla\Phi|\), use \(s^2/18-(1+q)s/6\ge-(1+q)^2/8\). The resulting pointwise lower bound is
 \[
  2-\frac{(1+q)^2}{8}-\frac A2+\frac D2 u^2+
                          \frac{D^2}{12}(1-u^2)
@@ -192,7 +196,7 @@ Use \(\lambda=2/5-7u/20\). For later use, whenever \(\|dB\|\le D\), (8) shows th
 \]
 Thus (12) gives a conditional gap at least \(2t\) for \(x\) given \(z\), uniformly in \(z\).
 
-We next need a gap for the marginal law of \(z\). First \(\mathbb E[x\mid z]\cdot a\ge0\). Indeed the affine squared-length extension used in (7) still has \(a\cdot B\ge(5/2)t\) throughout the closed unit ball, since \(r_i-1\le R_i\le r_i+1\) there. On every chord parallel to \(a\) the log density is increasing. Pairing reflected sphere points across \(a^\perp\) proves the expectation bound.
+We next need a gap for the marginal law of \(z\). First \(\mathbb E[x\mid z]\cdot a\ge0\). Indeed the affine squared-length extension used in (7) still has \(a\cdot B\ge(5/2)t\) throughout the closed unit ball, since \(r_i-1\le R_i\le r_i+1\le6\) there and hence \(\alpha_i\ge\alpha_0\). This extension agrees with the potential on the sphere. On every chord parallel to \(a\) the log density is increasing. Pairing reflected sphere points across \(a^\perp\) proves the expectation bound.
 
 Write \(\Phi_0(x)\) for the sum of the five log factors alone. The marginal of \(z\) has log density up to a constant
 \[
@@ -224,7 +228,7 @@ Use the unfixed periodic law, \(t\ge1\), \(0<\gamma<1\), with \((\log t)/m\le D_
  \mathbb E\exp\!\left(\gamma t\sum_{p\in F}c_p\right)
                        \le e^{C_{\gamma,D_0}|F|}
 \]
-for every deterministic set \(F\) of distinct positive faces. Take \(k\) specified blocks with disjoint seven-link sets. Their selected links are distinct, so the corresponding \(36k\) faces are also distinct. In fact a face containing the central residual link of another block would have to contain a selected link of that other block, which is impossible. The exteriors may overlap. Conditional on the common exterior, the block variables have a product distribution, since no face couples two blocks.
+for every deterministic set \(F\) of distinct positive faces. In detail YM-R174 (1) raises a ratio of partition functions to the fraction of four-cells incident to \(F\), at most \(4|F|\) divided by the volume. Its (3) bounds the log ratio per site, yielding (4) there. The scalar weight called \(j(s)\) in that comparison is \(e^{-s}j(s)\) in the present notation. Take \(k\) specified blocks with disjoint seven-link sets. Their selected links are distinct, so the corresponding \(36k\) faces are also distinct. In fact a face containing the central residual link of another block would have to contain a selected link of that other block, which is impossible. The exteriors may overlap. Conditional on the common exterior, the block variables have a product distribution, since no face couples two blocks.
 
 For each block the actual sum of the 36 prices is at least \(E_*\) at every choice of its interior. Apply the moment estimate to the union of faces and Markov's inequality at \(hk\). This proves (2) for the original law and hence also for the marginal of the exterior. It does not use independence of the exterior events.
 
