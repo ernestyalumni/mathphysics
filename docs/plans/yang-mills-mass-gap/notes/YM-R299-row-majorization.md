@@ -42,7 +42,7 @@ where \(h_2\) is binary entropy in nats. In particular
     I_{\rm slice}(m^2/t)\le1/50\quad\Longrightarrow\quad K_m<1/20 .
  \qquad}                                                            \tag{3}
 \]
-The single choice \(j=r\) uses the bounded overlap of YM-R296 (3) directly. There is no conversion from its first power to its square by a tail estimate, and no comparison of the losses \(d_r\) and \(d_m\) is needed.
+For \(j=r\), \(d_r=\mathbb E_\pi[1-F_r^2]\) is precisely the loss on the right of YM-R296 (3) before its factor three. In particular \(1-\mathbb E_\pi F_r\le1/2048\) also suffices in the first premise, since \(1-F_r^2\le2(1-F_r)\). There is no conversion from its first power to its square by a tail estimate, and no comparison of the losses \(d_r\) and \(d_m\) is needed.
 
 ## Labels
 
@@ -78,7 +78,7 @@ We have
  0\le\beta_i\le\lambda_i^j,\qquad
  \sum_i\beta_i={\rm Tr}(PA)\le\sum_{i=1}^k\lambda_i^j.
 \]
-The last bound follows by summing the diagonal entries of \(P\), each between zero and one and with total \(k\), against decreasing weights. Since the weights \(\lambda_i^{m-j}\) also decrease, the largest weighted sum allowed by the displayed constraints puts the full allowance on the first \(k\) entries. More explicitly, use \(\lambda_k^{m-j}\) on the total sum and add the positive differences on the first \(k\) entries. It follows that
+This is the Ky Fan projection bound. Here the last bound follows by summing the diagonal entries of \(P\), each between zero and one and with total \(k\), against decreasing weights. Since the weights \(\lambda_i^{m-j}\) also decrease, the largest weighted sum allowed by the displayed constraints puts the full allowance on the first \(k\) entries. More explicitly, use \(\lambda_k^{m-j}\) on the total sum and add the positive differences on the first \(k\) entries. It follows that
 \[
       Z_m\,{\rm Tr}(PD)=\sum_i\lambda_i^{m-j}\beta_i
               \le \sum_{i=1}^k\lambda_i^m.                         \tag{4}
@@ -97,7 +97,7 @@ Take \(j\) attaining the minimum in (2). The unit feature \(u(x)\otimes u(x)\) h
 \]
 The centered feature is a separable Hilbert-valued gauge invariant on one slice, even about that slice. The heat estimate of YM-R280 (3), with \(st(63/25)/(2r^2)=126\tau/25\), gives \(v-\mathcal U(s)\le c_\tau d_j=L\). It applies to the tensor regardless of any signs in individual spectral coordinates. Stochastic heat is reversible with nonnegative semigroup spectrum, so \(\mathcal U(s)\ge0\).
 
-Conditional projection as in YM-R294 gives \(v I_{\rm slice}(s)\ge\mathcal U(s)^2\). In detail, the feature has diameter at most \(\sqrt2\), so the squared change of mean between two laws is bounded by twice squared total variation and hence by relative entropy. Use the conditional law of the first observation given the second versus its marginal and apply Cauchy with the second centered feature. Thus \(I_{\rm slice}(s)\ge v-2L\) for \(v>0\). Also a binary trial with conditional success probability \(F_j^2\) has mean \(b\) under independent observations and mean \(1-p\), \(p=v-\mathcal U(s)\le L\), under the stochastic pair. Data processing and \(\log(1/b)\ge K_m\) give
+Write \(p=v-\mathcal U(s)\in[0,v]\). Also \(K_m\ge0\) by \(Z_{2m}\le Z_m^2\). Conditional projection as in YM-R294 gives \(v I_{\rm slice}(s)\ge\mathcal U(s)^2\). In detail, the feature has diameter at most \(\sqrt2\), so the squared change of mean between two laws is bounded by twice squared total variation and hence by relative entropy. Indeed total variation is the supremum over events, and the two unmatched parts have normalized means in the convex hull of the feature range, with the same diameter bound. Apply Pinsker in nats. Use the conditional law of the first observation given the second versus its marginal and apply Cauchy with the second centered feature. Thus \(I_{\rm slice}(s)\ge (v-L)_+^2/v\ge v-2L\) for \(v>0\). Also a binary trial with conditional success probability \(F_j^2\) has mean \(b\) under independent observations and mean \(1-p\), \(p=v-\mathcal U(s)\le L\), under the stochastic pair. Data processing and \(\log(1/b)\ge K_m\) give
 \[
  I_{\rm slice}(s)\ge (1-p)K_m-h_2(p).
 \]
