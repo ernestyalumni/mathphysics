@@ -8,11 +8,11 @@ For the periodic fundamental \(SU(2)\) Wilson law take a common Poincaré coeffi
 \]
 Thus \(C\le D M^2/t\) and bounded \(d\) would give the order \(M/t\) on this crossing. We give a separate sufficient test for the full heat trace. For that purpose it is enough to have (2) averaged over heat rows at one time. Sections 2–4 include the multiplicity cost and a massive scalar calibration.
 
-There are two distinct obstructions. Independent spatial copies of a scalar chain show that even (1) at the desired scale allows far too many modes. More strongly, Sections 5–7 construct a four-dimensional site-gauge-invariant law on the same \(SU(2)\) links with all the usual temporal plaquettes. It changes the spatial action. At one logarithmic tuning the whole-field coefficient is \(o(M^2/t)\), the true thermal cost tends to zero, and the crossing gap is \(o(t/M)\). Thus a proof for Wilson measure needs information beyond positivity, site symmetry and temporal locality.
+There are two distinct obstructions. Independent spatial copies of a scalar chain show that even (1) at the desired scale allows far too many modes. More strongly, Sections 5–7 construct a four-dimensional site-gauge-invariant law on the same \(SU(2)\) links with all the usual temporal plaquettes. It changes the spatial action. At one logarithmic tuning the whole-field coefficient is \(o(M^2/t)\), the true thermal cost tends to zero, and the crossing gap is \(o(t/M)\). Thus deriving (2), a crossing gap of order \(t/M\) or a small crossing heat trace needs information beyond the whole-field bound, positivity, site symmetry and temporal locality. The example actually has small thermal cost. It only obstructs this proposed route to that conclusion.
 
 ## Labels
 
-**conjectured**. Paper arguments awaiting independent review. We use the stationary and periodic transfer identities of YM-R193 and YM-R206. The extra one-step and directional estimates remain hypotheses for the physical Wilson field. No measurement, formal replay or physical mass-gap claim.
+**conjectured**. Paper arguments with independent readings recorded in YM-R206r. We use the stationary and periodic transfer identities of YM-R193 and YM-R206. The extra one-step and directional estimates remain hypotheses for the physical Wilson field. No measurement, formal replay or physical mass-gap claim.
 
 ## Evidence
 
@@ -43,8 +43,8 @@ We prove (1) without differentiating a conditional mean. Split \(F\) into its sy
 \]
 Indeed expand the square of the residual and take \(h=(I+P)^{-1}g\), then subtract \(\|g\|_2^2\) for the second bound.
 
-Lift to \(J\) consecutive actual crossings. At crossing \(i\) take
-\(F_i=F(X_i,h_i\cdot X_{i+1})\) where \(h_i\) is the temporal link field and the action is that of YM-R206. Pass first to the stationary law on this fixed block by taking the time period to infinity, using YM-R193 (7). This also passes the squared gradient integral of every fixed smooth block test. Conditional on the slices the temporal layers are independent. The conditional mean of \(F_i\) at either adjacent slice is \(g\) at that slice. For the new slice, change variables on this step to \(Y=h_i\cdot X_{i+1}\), making \(h_i\) independent of the pair, and use invariance of \(g\). Thus for \(k\ge1\),
+Use only the **symmetric** part through (3). Lift it to \(J\) consecutive actual crossings. At crossing \(i\) take
+\(F_i=F(X_i,h_i\cdot X_{i+1})\) where \(h_i\) is the temporal link field and the action is that of YM-R206. Pass first to the stationary law on this fixed block by taking the time period to infinity, using YM-R193 (7). This also passes the squared gradient integral of every fixed smooth block test. The fixed-block passage through the given sequence of periods precedes the limit in \(J\). Conditional on the slices the temporal layers are independent. The conditional mean of \(F_i\) at either adjacent slice is \(g\) at that slice. For the new slice, change variables on this step to \(Y=h_i\cdot X_{i+1}\), making \(h_i\) independent of the pair, and use invariance of \(g\). Thus for \(k\ge1\),
 \[
              \mathbb E F_i F_{i+k}=\langle g,P^{k-1}g\rangle_\pi.
 \]
@@ -251,7 +251,11 @@ The ratio of the maximum to the minimum of \(B_b\) is at most \(e^{8t}\). The Ha
    {\rm Var}_{\pi_b} f=1-o(1),\qquad
    \int |df|^2\,d\pi_b\le C' e^{-(B-16)t}.                           \tag{10}
 \]
-The derivative is bounded and supported on the indicated interval. The same variance and energy hold for \(f(X)\) on the stationary crossing. Since \((B-16)/768>1\), its Rayleigh quotient is \(o(t/M)\). The disjoint square tests are mutually orthogonal in both norm and energy, giving at least \(V/4\) such small invariant crossing eigenvalues by min-max. On the other hand \(\langle f,(I-P)f\rangle\ge\varepsilon\|f\|_2^2\) by the common component of the block kernel. Therefore even the weaker comparison with \(I-P\) after (3) fails for bounded one-step constant. It remains to verify the asserted whole-field bound, including temporal derivatives.
+The derivative is bounded and supported on the indicated interval. The same variance and energy hold for \(f(X)\) on the stationary crossing. Since \((B-16)/768>1\), its Rayleigh quotient is \(o(t/M)\). The disjoint square tests are mutually orthogonal in both norm and energy, giving at least \(V/4\) such small invariant crossing eigenvalues by min-max. On the other hand \(\langle f,(I-P)f\rangle\ge\varepsilon\|f\|_2^2\) by the common component of the block kernel. Therefore even the weaker comparison with \(I-P\) after (3) fails for bounded one-step constant. In fact any \(d\) in (2) must satisfy
+\[
+               d\ge c_1 t e^{(B-32)t}=c_1 t M^{31/24}
+\]
+for large \(M\), by the common component applied to \(f(Y)\) and (10). Moreover at \(s=m/(2t)\), the product of \(s\) with the displayed Rayleigh bound tends to zero. The disjoint tests therefore give \(T_s\ge (1-o(1))V/4\). The upper estimate in YM-R206 (1) diverges while \(S_m\to1\). It remains to verify the asserted whole-field bound, including temporal derivatives.
 
 ### 6. Uniform variance comparison on an open chain
 
@@ -322,12 +326,12 @@ Decomposition of variance finally gives
  C_{\rm full}\le C_X+\tfrac23(1+480t^2\varepsilon^{-3}C_X)
                   \le C'(1+t^2)e^{(B+336)t}=o(M^2/t)
 \]
-since \(B+336=1360<2\cdot768\). This estimate is uniform over all even \(H\ge m\). Together with (10) it verifies the asserted obstruction at the same coupling and spatial size.
+since \(B+336=1360<2\cdot768\). This estimate is uniform over all even \(H\ge m\). Together with (10) it verifies the asserted obstruction at the same coupling and spatial size. For a different slope \(t=\kappa\log M\) the same estimates would require \(B-16\ge1/\kappa\) for (10) at the indicated order and \(B+336<2/\kappa\) here. This entails \(\kappa<1/352\). The example does not address coefficients of the size used in the usual physical running.
 
 ## Not done / not checked
 
-GAP: the example with a large smooth barrier changes the spatial action and lacks the axis symmetry of isotropic Wilson measure. It does not rule out a Wilson proof of (2) or the averaged estimate on \(V_s\). The derivative conditions in (5) are additional averaged estimates for a heat flow whose physical-scale behavior remains unknown. No physical seed or mass gap follows from this paper calculation.
+GAP: the example with a large smooth barrier changes the spatial action and lacks the axis symmetry of isotropic Wilson measure. It has period two in the first two spatial directions, preserves temporal transfer positivity and site gauges, and allows extra simultaneous flips by the center of any one chosen spatial link across all time slices. It does not rule out a Wilson proof of (2) or the averaged estimate on \(V_s\). The derivative conditions in (5) are additional averaged estimates for a heat flow whose physical-scale behavior remains unknown. No physical seed or mass gap follows from this paper calculation.
 
 ## Resume here
 
-Try bounding the averaged one-step variance on the simultaneous-invariant subspace using the actual fundamental spatial plaquette action, including exceptional endpoint configurations. For the heat test, a bound on the effective number of tangent directions must be accompanied by a bound on the variation of their Gram matrix. The scalar example separates that contribution from ordinary counting of spatial copies.
+Try bounding the averaged one-step variance on the simultaneous-invariant subspace using the actual fundamental spatial plaquette action, including exceptional endpoint configurations. For the heat test, a bound on the effective number of tangent directions must be accompanied by a bound on the variation of their Gram matrix. The scalar example separates that contribution from ordinary counting of spatial copies. One possible sufficient input for the first part of (5) follows by applying the absolute-value estimate in local orthonormal frames parallel at the evaluation point and using the integrated Bochner identity on each eigenfunction. With \(\mathcal R_\xi={\rm Ric}-\nabla^2\log\xi\), this gives \(E_s\le 2B_s-2\int{\rm tr}(\mathcal R_\xi A)\,d\xi\). A lower bound \((1+\delta)B_s/2\) on the last integral would suffice. No such bound is used in (4).
