@@ -25,7 +25,7 @@ The following are upper bounds on Poincaré coefficients in the product of unit 
 \]
 The exponential rate improves the uniform \(3t\) allowance in YM-R238. The prefactor is deliberately large. One can always take the smaller of available bounds on the same law.
 
-A connected group with \(\ell\) residual centers and \(5\ell+1\) selected neighbors in Section 5 admits the uniform coefficient
+A connected group with \(\ell\) residual centers and \(5\ell+1\) selected neighbors as in Section 5, with transverse period strictly greater than \(2\ell\), admits the uniform coefficient
 \[
  C_\ell(t)=\min\left\{
  e^{2(\ell-1)t}C_{\rm block}(t),\
@@ -125,7 +125,7 @@ Indeed \(a/A'-\tau w/L=B\). The sine coefficient \(h(v)=w/A'+\tau a/L\) is odd. 
    &\le\Delta\left(1+\frac{B^2}{2(r^2-B^2)}\right) .
  \end{split}
 \]
-Here \(w^2=(A^2-A'^2)(A'^2-B^2)\), and \(w\ne0\) ensures positive denominators.
+Here \(w^2=(A^2-A'^2)(A'^2-B^2)\), and \(w\ne0\) ensures positive denominators. For the upper bound we also used \(A'+S\le A'+A\) from \(S\le1\le A\).
 
 By (3), the coefficient of \(1-z\) in the last bound is at most
 \[
@@ -153,7 +153,7 @@ First let \(|B|\le9A/10\). The line in the length variable through \(A-|B|,A+|B|
   (T-m_0)\,2|B|
        \le 2\log\frac{A+|B|}{A-|B|}\le2\log19
 \]
-by the derivative estimate. Evaluating this line at \(d(\theta)\) and using (4) gives (5) with \(h_J=m_0h\).
+by the derivative estimate. Indeed for \(z_0\) in that interval the excess is \(\int_{z_0}^{A+|B|}(J'(s)-m_0)\,ds\le(T-m_0)2|B|\), and the latter equals \(\int_{A-|B|}^{A+|B|}(T-J'(s))\,ds\). The zero-width case has zero excess. Evaluating this line at \(d(\theta)\) and using (4) gives (5) with \(h_J=m_0h\).
 
 For \(|B|>9A/10\), use a chord in the projected argument \(q_0=a\cos\theta+w\sin\theta\) instead. Both
 \[
@@ -195,9 +195,9 @@ This inequality holds separately for each pair. Integrating it involves no selec
    \le e^{3t\delta}\left(\delta+
        \pi\sqrt{\delta/v_\delta}\,19^6 e^{\beta t/2}\right)\sqrt E .
 \]
-Taking \(\delta=(1+3t)^{-1}\) proves the first bound in (1). The argument also allows a linear tilt \(t a_0\cdot x\) in \(F\). Along the same circle it contributes only the endpoint interpolation and an odd sine coefficient, so one chooses the sign after including that coefficient. For this version use \(6+|a_0|\) in place of six in the Lipschitz bound and \(\delta=(1+(6+|a_0|)t/2)^{-1}\).
+Taking \(\delta=(1+3t)^{-1}\) proves the first bound in (1). The argument also allows a linear tilt \(t a_0\cdot x\) in \(F\). Along the same circle it contributes only the endpoint interpolation and an odd sine coefficient, so one chooses the sign after including that coefficient. For this version use \(6+|a_0|\) in place of six in the Lipschitz bound and \(\delta=(1+(6+|a_0|)t/2)^{-1}\), so that \((6+|a_0|)t\delta/2\le1\).
 
-Under the joint law the \(y_i\) at fixed \(x\) are independent spherical tilts. YM-R201 (1) and product variance bound their joint coefficient by \(1/3\). Each covariance is at most \(I/4\), since \(b'(r)\le b(r)/r\le1/4\) with the limit at zero. Differentiating a conditional mean in a unit \(x\)-direction \(v\) gives the mean of the derivative plus a covariance with \(t\sum_i y_i\cdot v\), whose variance is at most \(6t^2/4\). Cauchy therefore bounds the squared norm of the derivative of the mean by \(1+t^2/2\) times the conditional mean of the squared full gradient. Decomposing variance gives the second bound in (1). Orthogonal changes of the selected spins fixed by the exterior preserve these block estimates.
+Under the joint law the \(y_i\) at fixed \(x\) are independent spherical tilts. YM-R201 (1) and product variance bound their joint coefficient by \(1/3\). Each covariance has radial entry \(b'(r)\) and transverse entries \(\mathbb E_r(1-y_1^2)/3=b(r)/r\) by rotation symmetry. Thus it is at most \(I/4\), since \(b'(r)\le b(r)/r\le1/4\) with the limit at zero. Differentiating a conditional mean in a unit \(x\)-direction \(v\) gives the mean of the derivative plus a covariance with \(t\sum_i y_i\cdot v\), whose variance is at most \(6t^2/4\). Cauchy therefore bounds the squared norm of the derivative of the mean by \(1+t^2/2\) times the conditional mean of the squared full gradient. Decomposing variance gives the second bound in (1). Orthogonal changes of the selected spins fixed by the exterior preserve these block estimates.
 
 ### 5. Larger conditional blocks on the periodic field
 
@@ -253,7 +253,7 @@ For clarity the derivative and entropy allowances in this application are as fol
 \]
 Indeed at most three exterior links enter a face. A mixed face derivative costs at most \(t\) times the two tangent norms. At an internal link there are at most six faces, and summing their squared estimates counts each face at most twice over internal links. Thus the diagonal coefficient of YM-R238 (5) uses \(\min(3f_b,36 C_b)\) instead of \(\min(108,36 C_b)\), with \(C_b=C_\ell(t)\) or \(1/3\) for a singleton. The tensor \(W^{-1}=I+4\sum_b C_b\,{\rm Var}_b(s_{b,\cdot})\) and the proof of YM-R238 (6)–(8) use the unchanged conditional product structure.
 
-For the weight \(1/2\) on \([-1,1]\), the optimizing ensembles in YM-R238 Section 5 have single-link log derivative at most \(72t/\alpha\). Thus \(\alpha\ge400(6\ell+1)t\) gives log oscillation below \(\log2\) on every block. Require also \(\theta=\alpha^2/(32t)\ge16C_\ell(t)\). For \(q=1/64\) and the shortest distance on the list there, \(\alpha\) is at least a constant times \(m/\log m\). At fixed multiplier \(m=LM\), \(t\sim a\log M\), and fixed \(\ell\), we have \(C_\ell(t)\le M^{a(\min(2(\ell-1),4)+\beta)+o(1)}\). Hence both requirements hold eventually under the strict slope restriction of the Result. More generally for \(\ell=O(M^\gamma)\) with \(0\le\gamma<1\) they hold if \(\gamma+a(4+\beta)<2\), by the second bound. This checks the conditional charge and preserves the need for the absolute cost of the exterior ensemble. It supplies no automatic estimate for an overlapping family of blocks.
+For the weight \(1/2\) on \([-1,1]\), the optimizing ensembles in YM-R238 Section 5 have single-link log derivative at most \(72t/\alpha\). Thus \(\alpha\ge400(6\ell+1)t\) gives log oscillation below \(\log2\) on every block. Require also \(\theta=\alpha^2/(32t)\ge16C_\ell(t)\). For \(q=1/64\) and the shortest distance on the list there, \(\alpha\) is at least a constant times \(m/\log m\). At fixed multiplier \(m=LM\), \(t\sim a\log M\), and fixed \(\ell\), we have \(C_\ell(t)\le M^{a(\min(2(\ell-1),4)+\beta)+o(1)}\). Hence both requirements hold eventually under the strict slope restriction of the Result. More generally for \(\ell=O(M^\gamma)\) with \(0\le\gamma<1\) they hold if \(\gamma+a(4+\beta)<2\), by the second bound. At fixed \(L>0\) every period is at least \(LM\), so \(2\ell/(LM)\to0\) for these growing lengths. This checks the conditional charge and preserves the need for the absolute cost of the exterior ensemble. It supplies no automatic estimate for an overlapping family of blocks.
 
 ### 6. A positive barrier in the abstract class
 
@@ -270,7 +270,7 @@ Write \(C_{\rm opt}(t)\) for the optimal central coefficient for this example. F
        \liminf_{t\to\infty}t^{-1}\log C_{\rm opt}(t)
              \ge 6\left(\sqrt2-\sqrt{1+\sqrt{2/3}}\right)>0 .
 \]
-The same lower bound holds for the joint coefficient by testing functions of the center alone. This rules out a polynomial uniform bound over the abstract vectors. We have not shown that this exterior occurs for a Wilson block.
+The same lower bound holds for the joint coefficient by testing functions of the center alone. This rules out a polynomial uniform bound over the abstract vectors. The separate realization problem for Wilson exteriors is addressed in YM-R250.
 
 ## Not done / not checked
 
@@ -278,4 +278,4 @@ GAP: the two exponential rates leave a quantitative interval. The connected cons
 
 ## Resume here
 
-Study whether the directions permitted by matching geometry reduce the barrier. For larger groups compare the cost of deleting one face at each connection with a simultaneous path that keeps the shared spins in the law. Retain the derivative of each conditional law in the exterior estimate.
+Use YM-R250 for the test of the matching constraints on the barrier. For larger groups compare the cost of deleting one face at each connection with a simultaneous path that keeps the shared spins in the law. Retain the derivative of each conditional law in the exterior estimate.
