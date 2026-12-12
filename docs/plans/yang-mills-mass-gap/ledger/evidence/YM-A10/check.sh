@@ -54,7 +54,14 @@ for source in \
     YM-A10/FieldVortex \
     YM-A10/VortexCut \
     YM-A10/TransverseVortex \
-    YM-A10/WilsonAttachment
+    YM-A10/WilsonAttachment \
+    YM-A10/OrbitSeparation \
+    YM-A10/ElectricRemainder \
+    YM-A10/ElectricProjection \
+    YM-A10/StrictDiagonal \
+    YM-A10/StrictPowers \
+    YM-A10/OddSquare \
+    YM-A10/StrictWilson
 do
     case "$source" in
         */*) input="$evidence/$source.lean" ;;
