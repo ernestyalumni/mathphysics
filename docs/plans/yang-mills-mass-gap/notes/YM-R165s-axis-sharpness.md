@@ -34,16 +34,16 @@ If desired all power bases can be made at most one without changing the costs. D
 
 For positive integers \(h,u,c,d\) set
 \(K_A(h;u,c,d)=2\log Z_A(h,u,c,d)-\log Z_A(2h,u,c,d)\).
-At fixed periods all at least \(m\) the correction product tends to one as \(A\to\infty\). Thus
+At fixed periods all at least \(m\) the correction product tends to one as \(A\to\infty\). The leading exponent contributes \(-2(h-m)+(2h-m)=m\) times the transverse product, so
 \[
-        K_A(h;u,c,d)\longrightarrow (u-m)(c-m)(d-m)\log2.
+        K_A(h;u,c,d)\longrightarrow m(u-m)(c-m)(d-m)\log2.
 \]
 In particular, at \(h=m\) and any \(c,d\ge 2m\), the cost ratio on changing \(u\) from \(2m\) to \(2n\) tends to \(2n/m-1\). With \(K_{A,j}=K_A(j;2j,2j,2j)\),
 \[
  \frac{K_{A,n}}{K_{A,m}}\to (2n/m-1)^3,\qquad
  \frac{K_{A,n}/(2n)^3}{K_{A,m}/(2m)^3}\to(2-m/n)^3 .
 \]
-Taking \(n/m\) arbitrarily large proves sharpness of the uniform constant. This is a sequence of finite comparisons. In the limit \(K_{A,m}\) tends to \(m^3\log2\), well above the small-cost hypotheses in YM-R134.
+Taking \(n/m\) arbitrarily large proves sharpness of the uniform constant. The factor eight is a supremum as the width ratio grows, since \((2-m/n)^3<8\) at each finite ratio. The abstract construction at \(m=1\) has no correction factors and already realizes the fixed-pair ratios. For \(m>1\) the construction approaches the ratios and we need no assertion on exact attainment. In the limit \(K_{A,m}\) tends to \(m^4\log2\), well above the small-cost hypotheses in YM-R134.
 
 ### 3. A bounded local spin action at reference size one
 
@@ -55,7 +55,7 @@ In any time direction let \(W_s\) denote the slice volume, \(E\) the product of 
 \]
 has strictly positive entries at finite coupling. It is positive semidefinite by pulling back the tensor power of the two by two matrix with diagonal one and off-diagonal \(e^{-J}\) along \(a\mapsto Ea\). Its trace powers give the desired partitions, including at time length one. Its largest level is simple by strict entry positivity. At \(J=0\) the matrix has rank one.
 
-At \(J\to\infty\) the partition converges to the probability of \(Ds=0\), namely \(2^{-\operatorname{rank}D}\). The cyclic difference at length \(x_i\) has the constants as kernel, so the tensor product has rank \(\prod_i(x_i-1)\). This realizes the preceding limiting ratios for \(m=1\). There is also a single explicit sequence. With \(J=32 n^4\) the absolute partition error is at most \(e^{-J}\) and the limiting partition is at least \(2^{-(2n)^4}\) on all boxes in the comparison. The resulting log errors tend to zero.
+At \(J\to\infty\) the partition converges to the probability of \(Ds=0\), namely \(2^{-\operatorname{rank}D}\). The cyclic difference at length \(x_i\) has the constants as kernel, so the tensor product has rank \(\prod_i(x_i-1)\). This realizes the preceding limiting ratios for \(m=1\). There is also a single explicit sequence. With \(J=32 n^4\) the absolute partition error is at most \(e^{-J}\) and the limiting partition is at least \(2^{-(2n)^4}\) on all boxes in the comparison. The resulting log errors are at most \(e^{-J}2^{(2n)^4}\) and tend to zero.
 
 ## Not done / not checked
 
