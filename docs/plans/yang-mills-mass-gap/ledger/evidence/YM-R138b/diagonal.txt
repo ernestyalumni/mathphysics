@@ -1,0 +1,13 @@
+Outward bounds in units of 1/10^9. First series, then integral.
+left cost            [881990, 881991] [881990, 881991]
+right cost           [36349, 36350] [36349, 36350]
+step control         [6041915, 6041916] [6041885, 6041931]
+shift                [52232266, 52232267] [52231971, 52232415]
+mixed control        [5084864, 5084865] [5084834, 5084924]
+period length        [198433128, 198433129] [198433128, 198433129]
+fifth power          [281560, 281561] [281560, 281561]
+tangent              [224800, 224800] [224800, 224800]
+derivative           [6403487, 6403488] [6403487, 6403488]
+jump margin          [78835, 78836] [78835, 78837]
+eight jumps          [100000, 100000] [100000, 100000]
+ACCEPTED 11 positive comparisons and both enclosures
