@@ -15,7 +15,7 @@ All trace lengths use **the same spatial torus and coupling**. The pinned inform
                       \frac{\log(S_{m-2u}/S_m)}{u-j}.
  \end{aligned}}                                                     \tag{1}
 \]
-There is a single nonincreasing nonnegative sequence \(g_n\) whose spaced differences give all the increments exactly. The increments themselves need not be treated as decreasing. We derive the full budget including the discarded divergences. In particular on a fixed fraction of the first half of the pinned arc, each increment per spatial site costs at most \(C(1+\log(1+t))/m\). The full sum can be much larger than one increment.
+There is a single nonincreasing nonnegative sequence \(g_n\) whose spaced differences give all the increments exactly. The increments themselves need not be treated as decreasing. We derive the full budget including the discarded divergences. In particular over the first half of the pinned arc, \(0\le j<\lceil r/2\rceil\), for \(m\ge16\), each increment per spatial site costs at most \(C(1+\log(1+t))/m\). The full sum can be much larger than one increment.
 
 A second test uses just one normalized transfer kernel,
 \[
@@ -40,13 +40,13 @@ Section 5 gives the direct input to the stochastic return argument. Section 6 sh
 
 ## Labels
 
-**conjectured**. Paper arguments for independent review. We use the ordinary Wilson transfer convention and the split midpoint from YM-R294. The inequalities also apply to strictly positive symmetric continuous transfer kernels of nonnegative spectrum on compact probability spaces with the stated traces. The split midpoint needs a nonnegative integral factorization when the half length is odd. There are no measurements, formal checks or claims about a physical gap.
+**conjectured**. Paper arguments for independent review. We use the ordinary Wilson transfer convention and the split midpoint from YM-R294. The inequalities also apply to strictly positive symmetric continuous transfer kernels of nonnegative spectrum on compact probability spaces with the stated traces. Only the transfer arguments extend this way. The Wilson pressure estimates use the specific law. For odd half length the split midpoint needs a nonnegative integral factorization whose auxiliary probability space may be noncompact. There are no measurements, formal checks or claims about a physical gap.
 
 ## Evidence
 
 ### 1. One-sided conditional information
 
-Use probability Haar on spatial links, and write \(T^k(x,y)\) for the kernel of the operator power. The Wilson step includes the two magnetic half weights and integrates the intervening temporal links. It is symmetric, strictly positive as a kernel and positive semidefinite as an operator. The latter follows from the positive exponential tensor series for the electric kernel and the commuting site projection before conjugation by the magnetic half weights. In the finite ring,
+Use probability Haar on spatial links, and write \(T^k(x,y)\) for the kernel of the operator power. The Wilson step includes the two magnetic half weights and integrates the intervening temporal links. It is symmetric, strictly positive as a kernel and positive semidefinite as an operator. The latter follows from the positive exponential tensor series for the electric kernel and the commuting site projection before conjugation by the magnetic half weights. The kernel already kills the orthogonal complement of site-invariant functions. Thus the ordinary integrated step and the projected step have the same power traces. In the finite ring,
 \[
   \rho_k(dx)=\frac{D_k(x)}{Z_k}\,dx,\qquad D_k(x)=T^k(x,x),\qquad
   \mathbb P_m(X_0\in dx,X_j\in dy)
@@ -145,7 +145,7 @@ Since \(S_k\) decreases to at least one, \(\log(S_{m-2u}/S_m)\le\log S_1\). In t
 \[
           -\log\lambda\le C V(1+\log(1+t)).
 \]
-In fact in \(\langle1,T1\rangle\) require each of the \(7V\) links in the two spatial layers and the joining temporal layer to be within chord distance \((1+t)^{-1/2}\) of identity. Each ball has Haar mass at least \(c(1+t)^{-3/2}\) by the three-dimensional round volume element. The face price \(1-\operatorname{ReTr}(U_f)/2\) equals \(|U_f-1|^2/2\), so the total scaled action there is at most \(48V\). This gives the bound by the Rayleigh principle.
+In fact in \(\langle1,T1\rangle\) require each of the \(7V\) links in the two spatial layers and the joining temporal layer to be within chord distance \((1+t)^{-1/2}\) of identity. Each ball has Haar mass at least \(c(1+t)^{-3/2}\) by the three-dimensional round volume element. The face price \(1-\operatorname{ReTr}(U_f)/2\) equals \(|U_f-1|^2/2\), so the total scaled action there is at most \(48V\). Thus \(-V^{-1}\log\lambda\le48+7(\frac32\log(1+t)+\log c^{-1})\) by the Rayleigh principle.
 
 For \(m\ge16\), \(0\le j<\lceil r/2\rceil\), choose \(u=\lfloor3r/4\rfloor\). Then \(u-j\ge r/8\), and (1) yields
 \[
