@@ -85,7 +85,11 @@ They give the three coordinates of each of the two transported imaginary vectors
 
 ### 4. The remaining binary data
 
-Lift every recovered rotation to one of the two unit quaternions by a fixed Borel convention, for instance by requiring the first nonzero coordinate to be positive. Such a convention is obtained on finitely many charts by solving the rotation equations first for a nonzero quaternion component and then the others. The linear rotation in these conventions is conjugation on imaginary quaternions. Lifting the frame rotations at vertices shows that the true link system is gauge equivalent to these edge representatives times unknown signs.
+Lift every recovered rotation to one of the two unit quaternions by a fixed Borel convention, for instance by requiring the first nonzero coordinate to be positive. Such a convention is obtained on finitely many charts by solving the rotation equations first for a nonzero quaternion component and then the others. The linear rotation in these conventions is conjugation on imaginary quaternions. Specifically let \(\rho_x\in SO(3)\) have the oriented frame vectors as columns and choose lifts \(r_x\) of \(\rho_x\). For \(e:x\to y\), the measurement in (2) transports a vector at \(y\) back to \(x\). It recovers
+\[
+     A_e=\rho_x^{-1}{\rm Ad}(U_e)\rho_y .
+\]
+Choose a quaternion lift \(l_e\) of \(A_e\) by the fixed convention. Then \(\widetilde U_e=r_x l_e r_y^{-1}\) has the same adjoint rotation as \(U_e\), hence is \(\pm U_e\). The lifts \(r_x\) cancel along a product except at its endpoints. Thus only the known \(l_e\) are needed for the trace of a closed product. The local frame lifts themselves are not required as data.
 
 Include in the short data the real part of every elementary plaquette in the collar. All are nonzero almost surely by the same Haar argument. Comparing their signs with the computed signs for the edge representatives gives the product of the unknown signs around every elementary square. Include three further bits \(\sigma=(\sigma_1,\sigma_2,\sigma_3)\), the signs of the traces along one fixed spatial winding loop per coordinate, at one specified time in the collar. These are nonzero almost surely, since each straight winding loop uses distinct links. The same comparison fixes the products of the edge signs on these three loops.
 
