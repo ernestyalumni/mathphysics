@@ -13,7 +13,7 @@ Let \(p(b)\) be the increase of log partition function per time step at the *sam
 \]
 Here \(S_j\) is the *unperturbed* normalized projected transfer trace. Iteration has a total error at most \(\varepsilon\), independent of the number of steps. The limiting price of the derivative test at \(\alpha=4\sqrt{tC}\) is at the scale of the logarithmic Sobolev inequality in YM-R215. We do not need it for arbitrary path likelihoods or for a time-dependent list of perturbations.
 
-At running \(t\sim a_0\log M\), one common finite upper bound on the strip cost at one fixed reference physical width suffices together with this test at \(\alpha\) of order \(M\), with \(\varepsilon=1/80\). Both inputs are open. The pressure and derivative versions are separate options.
+At running \(t\sim a_0\log M\), one common finite upper bound on the strip cost at one fixed reference physical width suffices together with this test at \(\alpha\) of order \(M\), with \(\varepsilon=1/80\). Both inputs are open. The pressure criterion is dual to one-step hypercontractivity up to the shift \(\alpha\mapsto\alpha+2\), as detailed in Section 4. Its achievement is a different formulation of the input. The derivative criterion restricts the range of equilibrium laws tested in the long-period entropy comparison. No strict separation in strength from that comparison is asserted.
 
 ## Labels
 
@@ -102,7 +102,7 @@ At a pair of finite \(e\) let \(J_s=\int|\nabla\log(d\nu_s/d\xi_s)|^2d\nu_s\) in
 \]
 The upper entropy estimate is data processing. The lower bound follows by adjoining the observation, under which the reference pair is conditionally independent because \(A_s B_s=t\). The sum of the divergences of the two projections \((X,Z_s),(Y,Z_s)\) is at most \(H+e+D_{\rm KL}(\nu_s\|\xi_s)\), by conditional relative entropy against a product. Each projection costs at least \(H\). For the Fisher estimate apply YM-R215 Section 2 directly to this pair. Each directional cost is exactly \(e\) by symmetry. Explicitly the observation score consists of two posterior mean differences multiplied by their amplitudes. Jensen after conditioning also on the other end bounds the integrated square of each term by the corresponding conditional KL, since the reference posterior mean did not change. The forward amplitude has log differential \(ds\) and the backward one \(-ds\). Squaring the sum costs at most twice the sum of those two costs.
 
-Use spatial gradients in the product round metrics and denote by \(R_y\) the derivative along rotations of \(y\) by the site group with product round metrics. Define
+Use spatial gradients in the product round metrics and denote by \(R_y\) the derivative along rotations of \(y\) by the site group with product unit round metrics. These are the same metrics as for temporal links in YM-R215 (3), so a unit speed site rotation moves each incident link at unit speed. Define
 \[
  \mathcal E_\nu(b)=\big(\|d_x b\|_{L^2(\nu)}
                       +\|d_y b\|_{L^2(\nu)}\big)^2
@@ -165,18 +165,29 @@ For \(f\) the row density of \(P^r\) starting at \(x\), both \(f\) and \(P f\) i
 \]
 Integrate in \(x\), use concavity of the power \(d\), and identify the two squared Hilbert–Schmidt norms. This proves (1).
 
+There is an informative converse, pointed out in the Opus review. For a symmetric simultaneously invariant \(\nu\) of finite rate use the slice test \(f=(d\eta/d\pi)^{1/q}\) in the quadratic form bound of (12). Its \(q\)-norm is one and it is invariant since \(\eta,\pi\) are. The relative entropy test for \(f(x)f(y)\) against \(\xi\) gives
+\[
+ H+e\ge 2H/q-\log\langle f,P f\rangle_\pi
+             \ge 2H/q-\varepsilon/(1+\alpha) .
+\]
+For rigor truncate \(f\) to \([1/j,j]\) first. There is convergence in \(L^q(\pi)\) by domination and convergence of the logs in \(L^1(\eta)\) because \(H<\infty\). The quadratic forms converge by (12). This is exactly (11). Conversely (11) implies the pressure bound (7) **with \(\alpha+2\) in place of \(\alpha\) throughout (4)–(7)**, since then
+\[
+ \Phi-(\alpha+2)e\le H-(\alpha+1)e\le\varepsilon .
+\]
+Thus (11) and (12) are equivalent at the given parameter, and (7) is sandwiched between versions of the same test at parameters two apart where defined. This does not imply the same equivalence for the trace recurrence (1) or the derivative criterion (10).
+
 ### 5. Reference scale
 
 Take integers \(m=LM\) even and \(u=b_0 M\ge2\), with \(L>b_0\ge1\). At one common coupling \(t\) take the hypothesis (7) or (10) at spatial sides \(2m\), and let \(K_u\le B\) be the strip bound at spatial sides \(2u\). As in YM-R215 (10), for \(2r=2\lceil u/2\rceil\), YM-R165 (1) gives
 \[
             \log S_{2r}\le (2m/u-1)^3B .
 \]
-Consequently
+Since \(S_j=\operatorname{Tr}(P^j)\ge1\) by positivity of the spectrum and the unit eigenvalue, it follows that
 \[
           K_m=2\log S_m-\log S_{2m}
              \le 2 d^{(m-2r)/2}(2L/b_0-1)^3 B +2\varepsilon .     \tag{13}
 \]
-Suppose \(t\sim a_0\log M\) with \(a_0>0\), \(\alpha\le A M\), \(\varepsilon=1/80\), and fixed \(A,B,b_0\). For arbitrarily large integers \(L\), require simultaneous hits at arbitrarily large \(M\) for that \(L\). For each such \(L\) the upper limit of \(d^{(m-2r)/2}\) on the hits is at most \(\exp(-(L-b_0)/A)\). Thus a single sufficiently large fixed \(L\) gives \(K_m<1/20<\log(53/50)\) at arbitrarily fine hits. Using (10) one can take \(C\le A_0 M^2/t\) with \(A_0\) fixed and choose \(\alpha=\max(1,4\sqrt{tC})\).
+Suppose \(t\sim a_0\log M\) with \(a_0>0\), \(\alpha\le A M\), \(\varepsilon=1/80\), and fixed \(A,B,b_0\). For arbitrarily large integers \(L\), require simultaneous hits at arbitrarily large \(M\) for that \(L\). Use \(d^k\le\exp(-2k/(\alpha+2))\). For each such \(L\) the upper limit of \(d^{(m-2r)/2}\) on the hits is at most \(\exp(-(L-b_0)/A)\). Thus a single sufficiently large fixed \(L\) gives \(K_m<1/20<\log(53/50)\) at arbitrarily fine hits. Using (10) one can take \(C\le A_0 M^2/t\) with \(A_0\) fixed and choose \(\alpha=\max(1,4\sqrt{tC})\).
 
 ## Not done / not checked
 
@@ -184,4 +195,4 @@ GAP: there is no estimate here on (7) or (10) at physical running. Individual gr
 
 ## Resume here
 
-Estimate the entropy rate of just the stationary equilibria in (6). Test pressure comparisons that charge the reference through a smaller spatial box, with an error independent of the number of crossings. A bound on the pressure itself at scale \(\varepsilon/\alpha\) would already suffice without the derivative test.
+Compare direct estimates of (12) for actual transfer rows with entropy rates at the equilibria in (6). Test pressure comparisons that charge the reference through a smaller spatial box, with an error independent of the number of crossings. A bound on the pressure itself at scale \(\varepsilon/\alpha\) would already suffice without the derivative test.
