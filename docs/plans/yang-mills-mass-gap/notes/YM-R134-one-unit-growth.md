@@ -19,7 +19,7 @@ In particular the sufficient cost allowance increases by a factor \(5/2\) over \
 
 ## Labels
 
-Paper proof of (1) under positive transfer and axis permutation hypotheses, with the periodic isotropic Wilson case included. Conditional paper consequence (2). Independent review pending. The argument uses no measurements.
+Paper proof of (1) under positive transfer and axis permutation hypotheses, with the periodic isotropic Wilson case included. Conditional paper consequence (2). Two independent paper reviews accept (1). See YM-R134r for the scope of the native-family checks. The argument uses no measurements.
 
 ## Evidence
 
@@ -128,7 +128,16 @@ The last two bounds follow by adding five times the series for \(\log 2\) and on
 
 ### The original returning family
 
-Assume the hypotheses of R48 for the original ordered Wilson family and its attached selected theory, apart from the rectangle seed. In particular use the same joint source approximation, reflection estimates, reconstruction, attachment and field core. Assume the mesh denominator \(M\) and physical period \(P\) tend to infinity along that order, with native side \(N=PM\) eventually even. Suppose that frequently on this very order \(\beta\ge0\) and \(K_{LM}\le d\) for a fixed \(L,d\) as in the result. The auxiliary rectangles at each regulator use that regulator's coupling, without retuning. A sufficient nested version is frequency in the **returned** volumes followed by eventual validity in the mesh at each such volume, as in O10 with the cost threshold replaced. No assertion of persistence under further arbitrary subsequences is needed.
+Here (2) is a conditional paper statement. Fix all of the following.
+
+1. The original Wilson family, extraction order and table in R48 with `C.Makes`, `order.Ordered`, `Symmetric` and `Smooth`, including the joint source and reflected estimates. Take the R30 chamber and resolution with its output, received ensemble tables, `Basic`, smoothness, homogeneity, selected phase, `Attachment` and `FieldCore` in the same reconstruction.
+2. Assume the mesh denominator \(M\) and physical period \(P\) tend to infinity along that order, with native side \(N=PM\) eventually even.
+3. Suppose that frequently on this very order \(\beta\ge0\) and \(K_{LM}\le d\) for a fixed \(L,d\) as in the result.
+4. Take \(L\) a positive integer, \(0<d\le1/18\), and \(u<L^{-1}\log(1/(17d))\).
+
+The auxiliary rectangles at each regulator use that regulator's coupling, without retuning. A sufficient nested version is frequency in the **returned** volumes followed by eventual validity in the mesh at each such volume, as in O10 with the cost threshold replaced. No assertion of persistence under further arbitrary subsequences is needed.
+
+Here is the exact identification of the nested premise. In R56, `shortCost_eq` gives twice the log of the short rectangle minus the log of the doubled cube. The positive lengths in `shortBox` are unchanged by the maximum with one in `natDims`. The definitions of `logBox` and `realBox` therefore give \(K_{LM}\) on each axis by permutation. Replace the constant in the *predicate*, since the compiled O10 statement uses \(1/45\). If eventual failure on the returned product filter held, its pullback to the iterated filter would fail the bound eventually in mesh for every sufficiently late returned volume. A frequent volume with eventual mesh success contradicts this. The two nested eventual statements may be intersected at that same volume.
 
 Set \(m=LM,\ n=N/2,\ q=17d,\ z=q^{n/m}\). Eventually \(n\ge m\ge128\). At a good regulator (1) gives on the **native** spatial slice
 \[
@@ -136,14 +145,16 @@ Set \(m=LM,\ n=N/2,\ q=17d,\ z=q^{n/m}\). Eventually \(n\ge m\ge128\). At a good
  =e^{K_n}-1\le \frac{K_n}{1-K_n}
  \le \frac{18}{289}z<\frac34 z.                                       \tag{11}
 \]
-Here \(z\to0\) since \(n/m=P/(2L)\to\infty\). At this fixed regulator the same strict final inequality holds eventually on the common sampled native matrix, by R37 and R55 at the two lengths \(n,N\). Normalize its eigenvalues to \(w_a\in[0,1]\), with one maximal index \(o\), and set \(S_t=\sum_{a\ne o}w_a^t\). Then
+Here \(z\to0\) since \(n/m=P/(2L)\to\infty\). At this fixed regulator the same strict final inequality holds eventually on the common sampled native matrix, by R37 and R55 at the two lengths \(n,N\). In R37 and R43 the parameter named `n` denotes our **full** native side \(N\), while the exponent in `strip_half_ratio` is our \(n=N/2\). The convergence of the full trace to a strictly positive partition ensures the sampled matrix is eventually nonzero. Use `strip_sample_positive` and `normalized_top_basis` as in R43 to obtain the unitary diagonalization, positive maximum and a top index. The normalization by that maximum cancels in the half ratio because \(2n=N\). Normalize its eigenvalues to \(w_a\in[0,1]\), with one maximal index \(o\), and set \(S_t=\sum_{a\ne o}w_a^t\). Then
 \[
  S_n\le\frac{(1+S_n)^2}{1+S_{2n}}-1<3z/4,\quad
  w_a^m\le q\ (a\ne o),\qquad S_N\le S_n^2<9z^2/16.                    \tag{12}
 \]
-The middle inequality raises \(w_a^n<z\) to \(m/n>0\). No divisibility of \(n\) by \(m\) is required.
+This is the replacement for the margin and tail conclusions of R43's dyadic `wilson_sample_margin`. The finite definition `oddsTail w o N` sums exactly \(w_a^N\) over the indices other than \(o\), so it equals \(S_N\). The middle inequality raises \(w_a^n<z\) to \(m/n>0\). No divisibility of \(n\) by \(m\) is required.
 
 Here are the changes to R48's row argument explicitly. For any finite source list fix the joint choices, widths and reflected controls before choosing the error \(0<\varepsilon\le1\). Intersect the frequent premise with the eventual source controls, period room, side conditions and \(9z^2/16\le\varepsilon\). At one such regulator choose a **single** quadrature fine enough for both shifts of every test and (11) on the sampled matrix. In the construction of the row use \(t=LM\), weight bound \(q\) from (12), and the same two reflected estimates with multiplier \(S_N\le\varepsilon\). Their half-period identities use just \(2(N/2)=N\). The constants \(B,J\) are fixed by the joint source choices as before. This produces the generic R48 source rows for \(q\), without asserting its special dyadic predicate. The row limit and finite-support identities give the centered source-heat inequality at shift \(2L\) with multiplier \(q^2\). R30 gives (2) since \(0<q<1\) and \(q<\exp(-Lu)\).
+
+In a formal development (12) would replace the dyadic matrix lemma, the new frequent hypothesis would replace the special rectangle predicate, and the selected-row, finite-support and boundary wrappers would need parameter \(q\) instead of their hard-coded \(44/45\). The underlying row limit and source-integral theorem already take this parameter. Nothing in the paper argument changes a compiled signature.
 
 ### Source checks
 
@@ -157,6 +168,9 @@ sed -n '82,96p' ledger/evidence/YM-R54/GraphTrace.lean
 - YM-R55/AxisOriginal.lean, lines 26–41, and YM-R37/Rectangular.lean, lines 47–61, connect the uniform transverse graph and the native strip matrix.
 - YM-R48/SelectedRows.lean, lines 37–105, identifies the places using period shape, margin and tail. YM-R48/Rows.lean, lines 12–32, gives the adjustable parameter of the row and the exact limiting inequality.
 - YM-R48/RectangleBand.lean, lines 31–41 and 56–67, and YM-R30/SmearedBand.lean, lines 15–26, give the last two interfaces. YM-O10/SeedForms.lean, lines 19–25, records the original nested quantifiers.
+
+- YM-R37/Rectangular.lean, lines 63–70, YM-R43/WilsonMargin.lean, lines 16–61, and YM-R43/FiniteMargin.lean, lines 11–15, identify the fields to keep in the matrix argument. YM-R46/NativeError.lean, lines 25–32 and 42–51, uses the same full-side tail in each reflected bound.
+- YM-R56/BoxRules.lean, lines 49–52 and 151–156, YM-R56/WilsonRecursion.lean, lines 10–16 and 32–35, and YM-O10/SeedForms.lean, lines 37–47, identify the unmodified cost and the pullback of the nested premise.
 
 ## Not done / not checked
 
