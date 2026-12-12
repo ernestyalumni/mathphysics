@@ -19,7 +19,7 @@ Use the compact matrix group and product probability Haar law of YM-R134L. Let \
 \]
 All four dimensions of the long box are \(2b\). We do not compare two cutoffs with separately running parameters.
 
-In Price.lean the action is the graph action itself. For a continuous mark \(w\) independent of \(t\), the derivative of the unnormalized marked integral is the negative of the marked integral with mark \(wS_h\). Compactness supplies a uniform bound for the derivative on each compact parameter interval. Taking \(w=1\) and dividing by the positive partition integral gives log_box_deriv. Signed.lean then gives
+In Price.lean the action is the graph action itself. In the staged AxisEnergy.lean lines 56–63, full_energy counts all \(i<j\) including faces through the cut direction. For a continuous mark \(w\) independent of \(t\), the derivative of the unnormalized marked integral is the negative of the marked integral with mark \(wS_h\). Compactness supplies a uniform bound for the derivative on each compact parameter interval. Taking \(w=1\) and dividing by the positive partition integral gives log_box_deriv. Signed.lean then gives
 \[
  K_b(0)=0,\qquad K_b'=D_b,\qquad
  \int_s^t D_b(u)\,du=K_b(t)-K_b(s).                              \tag{1}
@@ -70,7 +70,7 @@ Theorems frequent_iff and net_iff assert equivalence of these three **existence 
 
 ### 4. Replay
 
-The design and interpretation were recorded at 173bb15e and 45da2c79. The five sources, driver and verifier are at b3e77d9e. Use the evidence root including YM-R134L and YM-R134Lr as at 2518c008 for the baseline. Regenerate the stage with YM-R134L/stage.py from October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464. The driver YM-R157/check.sh takes the evidence and staging directories, in that order. Run in the pinned offline Lean 4.35.0 mathlib image with fresh temporary modules. Pass the same two directories and the complete log to YM-R157/verify.py.
+The design and interpretation were recorded at 173bb15e and 45da2c79. The five sources, driver and verifier are at b3e77d9e. Use the evidence root including YM-R134L and YM-R134Lr. The baseline is the axis replay of YM-R134Lr with transcript SHA-256 400184356f5612d77501abe872f03dd234296a724ca846aa7a73b2d85ba346c3. Regenerate the stage with YM-R134L/stage.py from October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464. The driver YM-R157/check.sh takes the evidence and staging directories, in that order. Run in the pinned offline Lean 4.35.0 mathlib image with fresh temporary modules. Pass the same two directories and the complete log to YM-R157/verify.py.
 
 The clean run accepted 34 sources and 98 axiom reports. The 29-source prefix with 71 reports matched the recorded YM-R134Lr transcript after restoring its own closing line. All 27 new reports name only propext, Classical.choice and Quot.sound. The transcript is ledger/evidence/YM-R157/lean-audit.txt with SHA-256 692200f1ee59a0c3b57a1b4c4880c307a093c0f5d8b2452acf023d226af5c847. The verifier rejected changing a shared source digest, replacing an axiom in cost_deriv, removing the last line and adding an extra line. This is the investigator's replay. See YM-R157r for separate review status when available.
 
