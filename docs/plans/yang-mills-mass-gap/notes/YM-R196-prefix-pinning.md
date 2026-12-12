@@ -6,7 +6,7 @@ Consider the actual four-dimensional periodic fundamental \(SU(2)\) Wilson law w
 
 We give a sufficient criterion for **total** \(I(X;Y)\), in nats, using a Poincaré coefficient of the ordinary four-dimensional Wilson measure with selected individual links fixed near time zero. The number of fixed links grows. No assumption about the number of transfer modes is needed. The price of summing over the observed links is explicit.
 
-* With spatial periods \(2m\) and \(t\sim a\log m\), \(a>0\), a coefficient \(C\le m^2/(400t(\log m)^2)\) on each required conditioning implies \(K_m=o(1)\). A small exceptional set is allowed as in Section 4. This input is open.
+* With spatial periods \(2m\) and \(t\sim a\log m\), \(a>0\), a coefficient \(C\le m^2/(400t(\log m)^2)\) on each required conditioning implies \(K_m=o(1)\). This conclusion allows \(t\sum_i p_i^{\rm bad}=o(1)\) as in Section 4. This input is open.
 * At **fixed** \(0<t\le 7/20\) we obtain \(K_m<1/20\) for every even \(m\ge512\) with spatial periods \(2m\), using the residual-field bounds of YM-R190 and YM-R192. More generally the decay estimate holds at each fixed \(0<t<\sqrt{60/473}\), with a parameter-dependent rate.
 
 Here \(Z_j\) denotes the partition function with time \(j\) and the same spatial periods and coupling, \(K_m=2\log Z_m-\log Z_{2m}\). The second conclusion improves the explicit width in YM-R192 by using a different passage from the field to the strip. It does not use Gaussian interpolation or a compact heat-trace estimate.
@@ -19,7 +19,7 @@ Here \(Z_j\) denotes the partition function with time \(j\) and the same spatial
 
 ### 1. Reducing to mutual information
 
-Use product probability Haar, the unit round metric on \(SU(2)=S^3\), and the positive projected transfer \(T\) with the spatial price split into halves between steps. The opposite joint density against slice Haar is \(p(x,y)=T^{m/2}(x,y)^2/Z_m\), by conditioning at the two slices. The kernel of \(T^{m/2}\) is nonnegative. Thus the inner product of \(\sqrt{p^{\otimes2}}\) with its swap of second coordinates is \(Z_{2m}/Z_m^2\), by multiplying the four kernels around the doubled ring.
+Use product probability Haar, the unit round metric on \(SU(2)=S^3\), and the symmetric positive projected transfer \(T\) with the spatial price split into halves between steps. The opposite joint density against slice Haar is \(p(x,y)=T^{m/2}(x,y)^2/Z_m\), by conditioning at the two slices. The kernel of \(T^{m/2}\) is nonnegative. Thus the inner product of \(\sqrt{p^{\otimes2}}\) with its swap of second coordinates is \(Z_{2m}/Z_m^2\), by multiplying the four kernels around the doubled ring.
 
 For completeness, view \(\sqrt p\) as a Hilbert–Schmidt kernel of squared norm one. The same inner product is the sum of fourth powers of its singular values. Its top singular value is at least the pairing against the product of square roots of the two marginal densities. The log of this pairing is at least \(-I(X;Y)/2\) by Jensen under \(p\). Consequently
 \[
@@ -97,7 +97,7 @@ All coordinates in \(dF_z\) have time within \(w+1\) of zero. Each three-link ro
    \int_{S^3}\|dF_z\|_{L^2(\mu)}\,d\sigma(z)
           \le2t\sqrt{18H_t}.                                         \tag{4}
 \]
-For the second inequality apply Cauchy in \(z\) and integrate \(F_z^2\le H_t F_z\). This avoids paying the full pointwise maximum of the density.
+For the second inequality apply Cauchy in \(z\) and integrate \(F_z^2\le H_t F_z\), using \(\int F_z\,d\sigma(z)=1\) pointwise. This avoids paying the full pointwise maximum of the density.
 
 Let \(p_Y(z)=\mathbb E[F_z\mid Y]\) and \(p(z)=\mathbb E[F_z]\) with the prefix still held fixed. These are precisely the conditional and ordinary densities of the next link under that prefix because \(Y\) excludes the link. With \(G_z(Y)=\operatorname{sign}(p_Y(z)-p(z))\),
 \[
@@ -166,7 +166,7 @@ For \(r\le 21/10\) its first positive eigenvalue is at least two. To see this, u
 \]
 Here \(\mathbb E y_i^2=1/4,\ \mathbb E y_i^4=1/8,\ \mathbb E y_i^2y_j^2=1/24\) for \(i\ne j\) under Haar. These follow by expanding the fourth moment of \((y_1+y_2)/\sqrt2\) and \((\sum y_i^2)^2=1\). Real functions suffice.
 
-Set \(a_*=\|f_1\|,\ b_*=\|f_2\|\). After dropping the nonnegative quadratic potential and subtracting \(2\|f\|^2\), the form is at least
+Set \(a_*=\|f_1\|,\ b_*=\|f_2\|\). Thus \(\big|\int u f^2\,d\sigma\big|\le a_*b_*+b_*^2\) by Cauchy. After dropping the nonnegative quadratic potential and subtracting \(2\|f\|^2\), the form is at least
 \[
        a_*^2+\tfrac{57}{20} b_*^2-\tfrac{63}{20}a_* b_*\ge0
 \]
@@ -185,7 +185,7 @@ Decomposing the variance at \(x\) proves for every prefix, at all fixed values, 
 \[
                        C=C_Y+C_X(1+27t^2 C_Y).                      \tag{8}
 \]
-It is finite throughout the stated fixed interval. At \(0<t\le7/20\) we have \(C_X\le8000/823\), \(C_Y=1/2\), hence \(C<27\).
+It is finite throughout the stated fixed interval. At \(0<t\le7/20\) we have \(C_X\le8000/823\), \(C_Y=1/2\), hence \(C\le43283/1646<27\).
 
 ### 6. Explicit width
 
