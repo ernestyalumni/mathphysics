@@ -133,7 +133,7 @@ This is the endpoint comparison in YM-R215. Use it in (3) with the indicated wei
 
 ### 4. The cost of a high output likelihood
 
-Take any invariant input density \(h(C_u)\) with \(\nu=h\mu\). Let \(g(C_v)=\mathbb E_\mu[h\mid C_v]\). The following tail estimate has no cap assumption on the whole input. For \(z\ge1\) and \(v-u\ge11b_0\sqrt z\),
+For \(1\le u<v\le l\) take any invariant input density \(h(C_u)\) with \(\nu=h\mu\). Let \(g(C_v)=\mathbb E_\mu[h\mid C_v]\). The following tail estimate has no cap assumption on the whole input. For \(z\ge1\) and \(v-u\ge11b_0\sqrt z\),
 \[
                \nu(\log g>z)\le\nu(\log h>2z)+e^{-z/2}.            \tag{8}
 \]
@@ -249,7 +249,7 @@ As an additional rate after the first distance in (11), let \(x=(l-j)/b_*\to\inf
 
 ### 7. Physical scales and comparison with the other tests
 
-Let \(t\sim a\log M\) with \(a>0\), \(m=LM\) even, \(r=bM\), and \(L>2b\) positive integer multipliers. Take \(A>0\) fixed and \(c_A=\sqrt{8\sqrt{28} A/\pi}\). Under (1) with \(C_P=A M^2/t\), \(b_*=c_A M\) eventually. Since \(1\le S_{2r}\le S_r\) and \(S_m\ge1\),
+Let \(t\sim a\log M\) with \(a>0\), \(m=LM\) even, \(r=bM\), and \(L>2b\) positive integer multipliers. Take \(A>0\) fixed and \(c_A=\sqrt{8\sqrt{28} A/\pi}\). Under (1) with \(C_P\le A M^2/t\), \(b_*\le c_A M\) eventually. The distance test is monotone in this coefficient. Since \(1\le S_{2r}\le S_r\) and \(S_m\ge1\),
 \[
                   K_0\le 2K(r;m).
 \]
@@ -257,7 +257,7 @@ At any one fixed \(L\), a sufficient condition along arbitrarily fine common hit
 \[
          L/2-b> c_A\big(42\sqrt{\max(1,8D_L)}+196\big).             \tag{13}
 \]
-The strict margin absorbs both integer ceilings. In particular it suffices to have such joint hits at each of arbitrarily large fixed \(L\), with common \(A,b\) and
+At fixed multiplier the strict margin absorbs both integer ceilings once the mesh is sufficiently fine. In particular it suffices to have such joint hits at each of arbitrarily large fixed \(L\), with common \(A,b\) and
 \[
             \limsup_{L\to\infty}\frac{D_L}{(L/2-b)^2}
                          <\frac{1}{8\cdot42^2 c_A^2}
@@ -269,7 +269,7 @@ For comparison, a single use of (6) at cap of order \(D_L\), starting with infor
       S_m-1\le e^{-(m-r)\gamma}(S_r-1)
                     \le e^{-(m-r)\gamma}\big(e^{K(r;m)}-1\big)
 \]
-gives a linear allowance in \(L\) for the log cost. These are comparisons of the sufficient estimates. They do not identify a Poincaré inequality on the original ring with a transfer gap.
+gives a linear allowance in \(L\) for the log cost. Here (1) concerns relaxation for the generator acting on the entire periodic field. In particular slow equilibration of even one gauge-invariant collective variable under this dynamics could make (1) expensive while leaving the cost of a single thermal mode small. These are comparisons of the sufficient estimates. They do not identify a Poincaré inequality on the original ring with a transfer gap.
 
 YM-R165 and YM-R209 give \(K(r;m)\le(2m/r-1)^3 K_r\), with \(K_r\) at spatial sides \(2r\). For \(b\) fixed, one common finite upper bound on \(K_r\) gives a cubic allowance in \(L\). It does not imply (13) for large \(L\). YM-R209 instead uses posterior relaxation with an exceptional information charge, and YM-R216 uses unconditioned entropy control for the larger input range. The stationary entropy and pressure tests in YM-R215, YM-R217 and YM-R218 concern different laws or tests. Here (1) and all the likelihoods in the proof refer to a single periodic field. The exceptional events are accounted for by their actual probabilities and information, with no assumption on relaxation conditioned on those events.
 
