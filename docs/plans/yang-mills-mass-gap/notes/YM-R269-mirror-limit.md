@@ -42,7 +42,7 @@ Use time direction zero, and for \(i<j\) traverse a positive face along \(i\), t
       \exp\left[-t(P(x)+P(x'))/2+
                  t\sum_e(x_e\cdot(u\cdot x')_e-1)\right]
 \]
-with temporal site links \(u\) acting by left and right rotations on the new slice \(x'\). The gradient \(G^+\) in \(X\) is taken before integrating \(u\). Use the incoming crossing reversed from \(X\) for \(G^-\). The Wilson field has the two arc interiors conditionally independent and identically distributed in these orientations given \(X,Z\). Consequently for every square-integrable slice vector \(B(X)\),
+with temporal site links \(u\) acting by left and right rotations on the new slice \(x'\). The gradient \(G^+\) in \(X\) is taken before integrating \(u\). Use \(G^-=\nabla_X\log W(X_{-1},u_{-1},X)\) for the incoming crossing, with its half price at \(X\). Reflection \(j\mapsto-j\) fixes \(X,Z\) and takes \(G^+\) to \(G^-\) in the same left frame, inverting the temporal links. The raw variance constant \({\cal C}\) uses derivatives before integration. Projecting out the temporal links of a crossing preserves \(g,b,\Gamma\) by the tower property and may change the raw variance. The Wilson field has the two arc interiors conditionally independent and identically distributed in these orientations given \(X,Z\). Consequently for every square-integrable slice vector \(B(X)\),
 \[
   \mathbb E\langle G^+-B,G^--B\rangle
      =\mathbb E|g-B|^2
@@ -59,7 +59,7 @@ Fix an oriented spatial link in direction \(i\) at time zero. Use left multiplic
         -F_t(0i,-1)-\tfrac12(d_s^* F_{s,t})_i(0)+o_{L^2}(1).
  \end{split}                                                       \tag{3}
 \]
-The time argument in \(F_t(0i,j)\) is the base of the \(0i\) plaquette above or below the spatial link. To see the signs, varying the old link by left multiplication inserts the negative generator at its reversed occurrence in the upper temporal face, and the positive generator at its forward occurrence in the lower temporal face. The log weight is minus the price times \(t\). In the spatial terms the price receives the usual incidence sign and half weight. In the common frame the error in the derivative of a fixed price times \(\sqrt t\) is \(o_{L^2}(1)\) by YM-R267 (3), from the neighboring transported links converging to one in fixed moments. This calculation compares the forces in one color frame, including both time directions.
+The time argument in \(F_t(0i,j)\) is the base of the \(0i\) plaquette above or below the spatial link. To see the signs, varying the old link by left multiplication inserts the negative generator at its reversed occurrence in the upper temporal face, and the positive generator at its forward occurrence in the lower temporal face. The log weight is minus the price times \(t\). In the spatial terms the price receives the usual incidence sign and half weight. In the common frame the error in the derivative of a fixed price times \(\sqrt t\) is \(o_{L^2}(1)\) by YM-R267 (3), from the neighboring transported links converging to one in fixed moments. This calculation compares the forces in one color frame, including both time directions. Rebasing the lower temporal face uses a temporal transport. Its path-change error is controlled by the same fixed-word moment bounds in YM-R267. The second products converge because the joint local limit there is unique, the scaled faces have bounded fourth moments, and the derivative errors vanish in second norm.
 
 ### 2. The limiting transverse and longitudinal contributions
 
@@ -104,7 +104,7 @@ The common transverse term is \((z-c)A_0\). It is a linear function of the spati
 \]
 Indeed \(d_s^*d_s=\kappa P\), and \({\cal P} d_s A_0=-\sigma A_0/2\). The operator norm of the multiplier is at most \(\sqrt{\kappa+4}/2\), with its value set to zero at the single excluded point. Subtracting this common term from \(L^\pm\) leaves transverse parts \(A_{\pm1}-z A_0\), uncorrelated with \(A_0\) and with each other. The longitudinal parts are also uncorrelated with spatial faces and with the opposite arm.
 
-Let \({\cal P}_R\) truncate the spatial convolution coefficients of (6) to offsets of maximum norm at most \(R\). It has real coefficients by the conjugation symmetry. Since the multiplier is bounded, \(\int\|{\cal P}_R-{\cal P}\|_{\rm HS}^2 dk\to0\) by Fourier completeness. The spatial face covariance multiplier at time zero is
+Let \({\cal P}_R\) truncate the spatial convolution coefficients of (6) to offsets of maximum norm at most \(R\). It has real coefficients by the conjugation symmetry. Only convergence in second norm is used, since the multiplier has a directional discontinuity at zero. Since the multiplier is bounded, \(\int\|{\cal P}_R-{\cal P}\|_{\rm HS}^2 dk\to0\) by Fourier completeness. The spatial face covariance multiplier at time zero is
 \(\Sigma=C d_s d_s^*\), which has norm at most one since \(\kappa/\sigma\le1\). Thus the error in the mirrored product when subtracting \({\cal P}_R F_s\) in the limiting Gaussian law is precisely
 \[
          e_R=3\int \operatorname{tr}
@@ -114,7 +114,7 @@ Let \({\cal P}_R\) truncate the spatial convolution coefficients of (6) to offse
                \longrightarrow0 .                                 \tag{7}
 \]
 
-At each actual spatial link, form \(B_R(X)/\sqrt t\) by the same finite convolution on the scaled spatial faces, routed to the tail of that output link by fixed spatial paths. This is a function only of the starting slice and is gauge equivariant in the left-multiplication frame at each link. The choice of root can differ between outputs, since products in (2) are taken at the same output. At fixed \(R\), (3) and convergence of the finite moments including all these spatial faces give
+At each actual spatial link, form \(B_R(X)/\sqrt t\) by the same finite convolution on the scaled spatial faces, routed to the tail of that output link by fixed spatial paths. This is a function only of the starting slice and is gauge equivariant in the left-multiplication frame at each link. The choice of root can differ between outputs, since products in (2) are taken at the same output. Apply (2) for one link at a time. Translation invariance reduces the normalized sum to the three spatial directions at one site with all three colors. At fixed \(R\), (3) and convergence of the finite moments including all these spatial faces give
 \[
          \frac{\Gamma+\mathbb E|b-B_R|^2}{tV}
              =\frac{\mathbb E\langle G^+-B_R,G^--B_R\rangle}{tV}
@@ -124,7 +124,7 @@ Use nonnegativity of both terms on the left to take the limit superior for \(\Ga
 
 ## Not done / not checked
 
-GAP: The limits here bound the extensive term, with no quantitative interchange of the predictor radius and the mesh. A trial with second eigenvalue of order \(t/M\) in YM-R266 would need a sufficiently small bound of order \(1/(MV)\) for its normalized cost at \(m=LM\). The present \(o(1)\) does not supply such an estimate. The Gaussian computation describes fixed lattice patches and leaves the physical-width force response open.
+GAP: The limits here bound the extensive term, with no quantitative interchange of the predictor radius and the mesh. A trial with second eigenvalue of order \(t/M\) in YM-R266 would need a sufficiently small bound of order \(1/(MV)\) for its normalized cost at \(m=LM\). The present \(o(1)\) does not supply such an estimate. The Gaussian computation describes fixed lattice patches and leaves the physical-width force response open. In particular this proof gives no quantitative bound for frequencies of order \(1/m\) or for global holonomies.
 
 ## Resume here
 
