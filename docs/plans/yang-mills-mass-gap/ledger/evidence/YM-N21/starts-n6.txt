@@ -1,0 +1,6 @@
+GROUP joint hot_count=64 hot_pair_se=1.24496581006524579e-3 cold_count=64 cold_pair_se=1.38551213242062740e-3 floor=8.00000000000000017e-3
+GROUP winding hot_count=64 hot_pair_se=1.22933468444220550e-3 cold_count=64 cold_pair_se=1.39111863301520297e-3 floor=8.00000000000000017e-3
+GROUP block hot_count=64 hot_pair_se=6.61808125680859627e-6 cold_count=64 cold_pair_se=8.28718723116854091e-6 floor=2.00000000000000004e-3
+GROUP abs-temp hot_count=64 hot_pair_se=2.12630744446156225e-4 cold_count=64 cold_pair_se=1.82958765753313290e-4 floor=1.49999999999999994e-2
+GROUP abs-space-over-vs hot_count=64 hot_pair_se=1.07206278008524936e-3 cold_count=64 cold_pair_se=1.21336842775322177e-3 floor=5.00000000000000028e-2
+DETAIL joint mean=9.55042598911270746e-1 se=9.61327462141870772e-4 low=9.51389554555131634e-1 high=9.58695643267409858e-1
