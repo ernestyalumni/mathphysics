@@ -18,7 +18,7 @@ For sufficiently large \(t\) and \(m\ge4R\), the proposed finite estimate is
  I(A:X_0)\le I(X_0:X_{-h},X_h)
        + C V\,t^{-1/16}\log t + C\,t^{-13/16}\bar E .}               \tag{1}
 \]
-The first term means the information between the central spatial field and the pair of cap fields. It is computed under the unmodified Wilson law. No optimizer, cap choices or other components of the label enter it. In particular, for \(\theta\ge C_0 t^{-13/16}\), with a sufficiently large absolute \(C_0\),
+Here \(1\le h\le R,\ 2h<m\), and the constants are independent of the label alphabet and its positive priors. The first term means the information between the central spatial field and the pair of cap fields. It is computed under the unmodified Wilson law. No optimizer, cap choices or other components of the label enter it. In particular, for \(\theta\ge C_0 t^{-13/16}\), with a sufficiently large absolute \(C_0\),
 \[
  \boxed{\displaystyle
  \Gamma(\theta)\le I(X_0:X_{-h},X_h)+C V\,t^{-1/16}\log t
@@ -130,7 +130,7 @@ Translate the column to a rectangular grid of spatial lengths \(l_j\in[R,2R]\) a
 2. Attach all wall vertices by vertical lines from the bottom surface. On each cap attach the strictly interior vertices by spatial first-coordinate rows starting at the wall \(x_1=0\), leaving out the last edge to the opposite wall.
 3. Complete the tree by vertical lines over strictly interior spatial vertices, starting at the bottom cap and ending one step before the top cap. The final temporal links at those sites remain free.
 
-The surface rule in step 1 has at most three straight pieces. If the initial point has no zero, the smallest eligible coordinate either is the first or is the second while the first is the sole maximal boundary coordinate. In the latter case that restriction lasts until the chosen coordinate reaches zero. With a zero present the path just decreases the smallest positive coordinate. The full path from any vertex to the root has a bounded number of straight coordinate segments, uniformly in all side lengths.
+The surface rule in step 1 has at most three straight pieces. If the initial point has no zero, the smallest eligible coordinate either is the first or is the second while the first is the sole maximal boundary coordinate. In the latter case that restriction lasts until the chosen coordinate reaches zero. With a zero present the path just decreases the smallest positive coordinate. Each root path has at most five straight pieces. A swap rectangle uses at most \(4R^2\) faces since \(H\le2R\).
 
 Set the root frame to identity and gauge each tree link to identity along the tree. The boundary frames are deterministic functions of the given boundary. For fixed boundary, the change of variables in the free links retains the original free tree links and rotates every remaining link by the frames at its endpoints. With the tree held fixed this is a product of Haar-preserving isometries on the remaining links. All transformed boundary links are fixed. The action in the transformed variables is independent of the retained tree values, so they are independent probability Haar. Invariant label likelihoods too are independent of these tree values in this description. Indeed two inverse changes with different tree values differ by an interior site gauge which is identity on every boundary vertex. Boundary frames in adjacent columns need not agree, since they describe coordinates separately in conditional integrals.
 
@@ -150,7 +150,7 @@ In the linear calculation write \(a_k\) for the spatial tangent at time \(k\), e
 
 Fix \(\delta=c_0/(R^2 h)\) with a sufficiently small absolute \(c_0>0\). Allow the good label for a column only if every transformed boundary link is within chord \(\delta\) of identity. In that case give the good label precisely when every transformed free nontree link is in the central chart with each coordinate in \([-\delta,\delta]\). The test is a product rectangle once the boundary is fixed. For all other points give a bad label specifying the individual chart and fine mesh rectangle of Section 1 for **each** free nontree link. Insert the thresholds \(\pm\delta\) in the central chart mesh. Thus at a fixed boundary each bad label of positive probability also has a rectangular domain. The label interfaces may be assigned arbitrarily along the null sets.
 
-By (11) the good label contains every configuration with \(P_i\le\sigma\) for large \(t\). Indeed \(N\asymp t^{13/48}\), \(\sigma\asymp t^{-31/48}\), \(R\sqrt\sigma=O(t^{-23/96})\), and \(\delta\asymp t^{-18/96}\). In particular every cheap chord lies in the central chart with its coordinate bound, including the boundary test. Denote all column labels by \(L\), with components \(L_i\). Their entropy cost satisfies
+By (11) the good label contains every configuration with \(P_i\le\sigma\) for large \(t\). Indeed \(N\asymp t^{13/48}\), \(\sigma\asymp t^{-31/48}\), \(R\sqrt\sigma=O(t^{-23/96})\), and \(\delta\asymp t^{-18/96}\). For small chord length \(d\) from identity, the central coordinate has norm at most \(2d\), and the bad alphabet including the chart indices has log size at most \(C N\log t\). In particular every cheap chord lies in the central chart with its coordinate bound, including the boundary test. Denote all column labels by \(L\), with components \(L_i\). Their entropy cost satisfies
 \[
  \begin{split}
  H(L\mid D)&\le\sum_i\big(\log 2+C\,\Pr(L_i\text{ bad})N\log t\big)\\
@@ -173,14 +173,15 @@ The exterior integrated out is independent of \(B\) at fixed \(D\). Its integrat
             \int |d_B\sqrt{\widehat f_a}|^2d\mu
                     \le\int |d_B\sqrt{f_a}|^2d\mu .
 \]
-The conditional likelihood \(\widehat f_a\) is invariant under interior site gauges, so in the coordinates of Section 4 it uses only the nontree variables. Their derivative lengths with the original tree held fixed agree with the corresponding original round derivative lengths. Dropping the other derivatives only decreases the paid energy. The observation \(Y\) itself need not be invariant, since (8) already enlarged it to \(B\).
+The conditional likelihood \(\widehat f_a\) is invariant under interior site gauges, so in the coordinates of Section 4 it uses only the nontree variables. Their derivative lengths with the original tree held fixed agree with the corresponding original round derivative lengths. Dropping the other derivatives only decreases the paid energy. Gauge invariance of the smooth positive likelihoods in YM-R300 (4) is essential in this step. No such fast entropy dissipation for the retained Haar tree values has been used. The observation \(Y\) itself need not be invariant, since (8) already enlarged it to \(B\).
 
 Use (3) with the conditional law given \(D,L\) and these \(\widehat f_a\), then tensorize the rectangle estimates and integrate the cells. Since \(L\) is determined by \(B,D\),
 \[
  \begin{split}
   I(A:B\mid D)
       &\le H(L\mid D)+I(A:B\mid D,L)\\
-      &\le H(L\mid D)+C(R^2h/t)\bar E .
+      &\le H(L\mid D)+C(R^2h/t+t^{-4})\bar E\\
+      &\le H(L\mid D)+C'(R^2h/t)\bar E .
  \end{split}                                                         \tag{14}
 \]
 In particular this did not assume a bound on the informativeness of an atypical boundary under a selected label. The entropy of the subdivision uses the fixed field marginal, and the derivatives use the ensemble average. From \(h/R=O(t^{-1/16})\) and \(R^2h/t=O(t^{-13/16})\), (8), (13) and (14) prove (1).
@@ -192,7 +193,7 @@ The cap term can be kept as a physical input or bounded by a finite spatial tran
  L_k^{\rm tr}=\mathbb E_\mu\log T^k(X_0,X_k),\qquad
  C_k=L_k^{\rm tr}-L_m^{\rm tr}+(m-k)\log\lambda .
 \]
-Conditional on both caps, \(X_0=x\) has density
+The transfer is compact and self-adjoint with strictly positive continuous kernel. It is positive semidefinite already at one step. The electric exponential tensor has positive coefficients in the dot product power series and commutes with the site projection. The two magnetic half weights act by the same multiplication on the two sides. This also justifies the Gram comparison at odd \(h\). Conditional on both caps, \(X_0=x\) has density
 \(T^h(X_{-h},x)T^h(x,X_h)/T^{2h}(X_{-h},X_h)\).
 Taking the mean log ratio against \(\rho_m\) gives
 \[
