@@ -16,11 +16,11 @@ On the time-translation invariant ring of shifted copies in YM-R219 Section 7 le
  \boxed{\displaystyle
        I(X,Y)\le 2(1-\delta)^{n-r}I(X,C_r).}       \tag{2}
 \]
-This inequality passes to any finite number of independent copies. For polynomially many copies the absolute information at the opposite layer also vanishes exponentially. The factor in (2) prices the actual screening experiment, including the weights of rare inputs.
+This inequality passes to any finite number of independent copies. For polynomially many copies the absolute information at the opposite layer also vanishes exponentially. The factor in (2) compares equilibrium mutual informations of full slices in this example. The interval of ages used below requires the layer at \(-r\).
 
 ## Labels
 
-**conjectured**. Paper derivation using the prefix estimate of YM-R219 (2) and its smoothing and locking construction. We give the estimates for the complete layer kernels. The shifted copies use internal ages and directed couplings. We make no assumption of a reversible transfer for this construction. No measurements or formal replay.
+**conjectured**. Paper derivation using the prefix estimate of YM-R219 (2) and its smoothing and locking construction. We give the estimates for the complete layer kernels. The Poincaré and Hessian bounds of YM-R219 are not used. The shifted copies use internal ages and directed couplings. We make no assumption of a reversible transfer for this construction. No measurements or formal replay.
 
 ## Evidence
 
@@ -73,7 +73,12 @@ For the upper bound discard only the interaction \(J u_b(z_{i-1})(1-u_b(y))\) ac
            8\sum_{k<i}q(\theta_k)
                +J\sum_{k<i-1}q(\theta_k)(1-q(\theta_{k+1})) .
 \]
-Integrating the exponential of the negative of this expression against the independent uniform leaders gives at most \(3^{-i}R_i(1)\) in YM-R219, since the omitted active-site weights there are at least one. For clarity, \(R_i(w)\) is \(3^i\) times this unsmoothed prefix integral with terminal value \(q(\theta_i)=w\), including the last interaction and the additional factor \(\exp(\sum_{k<i}\mathbf1_{\{q(\theta_k)>0\}})\). The recursion in YM-R219 uses \(\rho=e(e^{-8}+1/8)<1\) and bounds \(\sup_w R_i(w)\) by \(R_i(0)/(1-\rho)\), with \(R_i(0)\le \exp(C i/J)\). This provides the common \(c_1\). The bad increments contribute at most their product reference probability because all remaining prices are nonnegative. That probability is \(o(3^{-n})\). This proves (3) even at atypical values of the fixed next layer.
+Integrating the exponential of the negative of this expression against the independent uniform leaders gives at most \(3^{-i}R_i(1)\) in YM-R219, since the omitted active-site weights there are at least one. For clarity, \(R_i(w)\) is \(3^i\) times this unsmoothed prefix integral with terminal value \(q(\theta_i)=w\), including the last interaction and the additional factor \(\exp(\sum_{k<i}\mathbf1_{\{q(\theta_k)>0\}})\). The recursion in YM-R219 uses \(\rho=e(e^{-8}+1/8)<1\) and bounds \(\sup_w R_i(w)\) by \(R_i(0)/(1-\rho)\), with \(R_i(0)\le \exp(C i/J)\). This provides the common \(c_1\). The bad increments contribute at most their product reference probability because all remaining prices are nonnegative. That probability is \(o(3^{-n})\). More explicitly, at fixed leaders the good-increment integral costs at most a factor \(e^{\varepsilon_n}\) times the exponential for the unsmoothed leaders, since the increment probability is at most one. Hence
+\[
+ F_i(y)\le e^{\varepsilon_n}3^{-i} R_i(1)+b_n,\qquad
+ \varepsilon_n=2n(8+2J)n^{-4},\quad b_n=Cn^{15}e^{-c'n^{12}} .
+\]
+As \(e^{\varepsilon_n}\to1\) and \(3^n b_n\to0\), this proves (3) even at atypical values of the fixed next layer.
 
 In the reverse direction the transition from \(Z_{i+1}=y\) to \(Z_i\) is independent of all later layers once \(y\) is given. Its density against \(\lambda\) is
 \[
@@ -94,7 +99,7 @@ Let \(P_i\) be the reverse kernel in (4) and \(P_{j\to i}=P_{j-1}\cdots P_i\), w
  D_{\rm KL}(\nu P_{j\to i}\Vert\mu_i)
                \le(1-\delta)^{j-i}D_{\rm KL}(\nu\Vert\mu_j).         \tag{5}
 \]
-In fact write \(P_i=\delta\lambda(\cdot\mid G)+(1-\delta)Q_i\), with \(Q_i\) a probability kernel. Add the Bernoulli choice to the output of a step. The common branch has zero divergence and the other branch costs at most the input divergence by data processing. Forgetting the choice only decreases divergence. Since \(\mu_{i+1}P_i=\mu_i\), iteration proves (5). Applying the same inequality conditionally and averaging gives the mutual information version for any external variable followed by the reverse chain.
+In fact write \(P_i=\delta\lambda(\cdot\mid G)+(1-\delta)Q_i\), with \(Q_i\) a probability kernel. Add the Bernoulli choice to the output of a step. The common branch has zero divergence and the other branch costs at most the input divergence by data processing. Forgetting the choice only decreases divergence. Since \(\mu_{i+1}P_i=\mu_i\), iteration proves (5). Applying the same inequality conditionally and averaging gives the mutual information version for any external variable \(V\) followed by the reverse chain. This requires \(V\) to be conditionally independent of the earlier layers given \(Z_j\). The rare input at age zero is at the output end of that chain.
 
 For maximal correlation, for square-integrable \(f(Z_i)\) its conditional expectation given \(Z_{i+1}\) has variance
 \[
@@ -102,7 +107,7 @@ For maximal correlation, for square-integrable \(f(Z_i)\) its conditional expect
        \le (1-\delta)^2{\rm Var}_{\mu_{i+1}Q_i}(f)
        \le (1-\delta){\rm Var}_{\mu_i}(f).
 \]
-The last inequality uses the variance decomposition under the two-component mixture. Iterate along the path and use Cauchy–Schwarz to get the second line of (1). For adjacent layers the mean divergence of \(P_i(y,\cdot)\) from \(\lambda\) equals \(I(Z_i,Z_{i+1})+D_{\rm KL}(\mu_i\Vert\lambda)\). The left side is at most \(\log D\). Apply (5) on the remaining \(j-i-1\) steps with external variable \(Z_j\) to obtain the first line of (1).
+The last inequality uses the variance decomposition under the two-component mixture. Iterate along the path and use Cauchy–Schwarz to get the second line of (1). For adjacent layers the mean divergence of \(P_i(y,\cdot)\) from \(\lambda\) equals \(I(Z_i,Z_{i+1})+D_{\rm KL}(\mu_i\Vert\lambda)\). The left side is at most \(\log D\). For \(i<j-1\), (5) on one step with external variable \(Z_j\) gives \(I(Z_j,Z_i)\le(1-\delta)I(Z_j,Z_{i+1})\). Iterate to the adjacent pair to obtain the first line of (1).
 
 More generally, observations of the path at times in two disjoint sets with mutual distance at least \(d\ge1\) have information at most
 \[
