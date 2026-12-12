@@ -117,7 +117,7 @@ Indeed the score is the sum of the differences in the conditional means of \(V_i
          D(O_i)\le A_i(s)\le D(T_i),\qquad
          D(x_i)\le B_i(s)\le D(T_i)
 \]
-give the integral. All amplitudes in compact ranges permit differentiation by Gaussian tails and bounded signals. This proof uses the marginal separation and makes no Markov assumption about the ensemble.
+give the integral. These bounds require only the Gaussian information derivative at signal-to-noise ratios \(te^{2s},te^{-2s}\). The second endpoint as \(s\to-\infty\) may see only \(W_i,x_i\), so we use the upper bound by \(D(T_i)\) without requiring equality. All amplitudes in compact ranges permit differentiation by Gaussian tails and bounded signals. This proof uses the marginal separation and makes no Markov assumption about the ensemble.
 
 Choose \(s_0=\tfrac14\log 13\) and the density
 \[
@@ -132,7 +132,7 @@ with ratio zero off the support. For interior indices use (7). At either end we 
 \[
                     c_i\le16(D(T_i)-\Phi_i).                       \tag{8}
 \]
-To see it put \(\varphi(s)=2W_0(|s-s_0|)^2\). Its absolute derivative is \(w_i\) almost everywhere and \((w_i/w)^2=8\varphi\). Integrate (7) against \(8\varphi\), using \(\int\varphi A_i'=\int\varphi'(D(T_i)-A_i)\). Retain only the left half, where \(\varphi'\ge0\), and bound \(A_i\) below by \(d_i\). The corresponding estimate for \(-B_i'\) uses only the right half. These two parts give (8).
+To see it put \(\varphi(s)=2W_0(|s-s_0|)^2\). It vanishes at \(s_0\pm2\), so no boundary terms appear. Its absolute derivative is \(w_i\) almost everywhere and \((w_i/w)^2=8\varphi\). Integrate (7) against \(8\varphi\), using \(\int\varphi A_i'=\int\varphi'(D(T_i)-A_i)\). Retain only the left half, where \(\varphi'\ge0\), and bound \(A_i\) below by \(d_i\). The corresponding estimate for \(-B_i'\) uses only the right half. These two parts give (8).
 
 ### 3. Charging either orientation under arbitrary labels
 
@@ -155,7 +155,7 @@ omitting any test with an index outside \(0,\ldots,d\). The prime on \(b_j'\) la
 \]
 For example the first bound reveals the left edge first from \(x_i\), then the right with the left in the conditioning. For the second, replace \(D(O_i)\) by \(D(x_{i-1})\) or \(D(x_{i+1})\), and reveal the two edges in that order.
 
-Reveal \(T_i\) first, then the rest of the arc \(W\) one edge at a time outward in either order. The divergence of the true joint law of \((A,W)\) from its label marginal times \(Q_W\) is \(D(W)+\mathcal A\le D+\mathcal A\). The initial reveal costs at least \(D(T_i)\). Each later reveal uses a Markov conditional under \(Q_W\). For example, let \(\mathcal H\) be the already revealed field variables and reveal \(E_j^+\) to the right. The reference transition \(K\) depends only on \(x_j\). For either choice \(S=x_j\) or \(S=(x_j,E_{j-1}^-)\) included in \(\mathcal H\), the divergence term is at least
+Reveal \(T_i\) first, then the rest of the arc \(W\) one edge at a time outward in either order. The divergence of the true joint law of \((A,W)\) from its label marginal times \(Q_W\) is \(D(W)+\mathcal A\le D+\mathcal A\). The initial cost is \(D(T_i)+D(P_{T_i}\Vert Q_{T_i})\ge D(T_i)\), with the second term the field-only marginal divergence. Each later reveal uses a Markov conditional under \(Q_W\). For example, let \(\mathcal H\) be the already revealed field variables and reveal \(E_j^+\) to the right. The reference transition \(K\) depends only on \(x_j\). For either choice \(S=x_j\) or \(S=(x_j,E_{j-1}^-)\) included in \(\mathcal H\), the divergence term is at least
 \[
  \begin{aligned}
     \mathbb E D(\Pr(E_j^+\mid A,S)\Vert K(x_j,\cdot))
@@ -201,7 +201,7 @@ These primed numbers are scalar weights, unrelated to the transfer traces \(S_j\
 \[
                   l^2/6\le S_l'\le(l+1)^2/4 .
 \]
-The upper bound follows by induction in \(S_{l+1}'=S_l'+\sqrt{S_l'}\). For the lower bound check \(l=1,2,3\) directly, then use \(l/\sqrt6\ge(2l+1)/6\). In particular \(S_3'>1\). With \(M=2S_l'\) for \(d=2l\) and \(M=2S_l'+\sqrt{S_l'}\) for \(d=2l+1\), we get \(M\ge d^2/12\) at the stated \(d\). Since \(a_j'\le j/2\), we also have \(P\le(d+1)/(2M)\le7/d\). The weights are symmetric and increase toward the middle.
+The upper bound follows by induction in \(S_{l+1}'=S_l'+\sqrt{S_l'}\). For the lower bound check \(l=1,2,3\) directly, then use \(l/\sqrt6\ge(2l+1)/6\) for \(l\ge3\). In particular \(S_3'>1\). With \(M=2S_l'\) for \(d=2l\) and \(M=2S_l'+\sqrt{S_l'}\) for \(d=2l+1\), we get \(M\ge d^2/12\) at the stated \(d\). Since \(a_j'\le j/2\), we also have \(P\le(d+1)/(2M)\le7/d\). The weights are symmetric and increase toward the middle.
 
 We claim
 \[
@@ -212,7 +212,7 @@ At either end \(16p_i^2=6p_i/M\), so (8) is covered by the first sum in (11). Fo
 \[
                M p_i^2=\min(P_i^-,P_i^+).
 \]
-Thus \(M p_i^2 L_i^{\rm in}\) is paid by the two terms with indices \(f_i,b_{i-1}'\) in (11), with no repetition of either type across \(i\). To cover \(L_i^{\rm out}\), for \(i<(d+1)/2\) use \(b_{i-1}'+b_i'\). The coefficients \(P_i^+,P_{i+1}^+\) are both at least \(M p_i^2\), by symmetry and \(d-i-1\ge i-1\). For \(i>(d+1)/2\) use \(f_{i-1}+f_i\) by reflection. At a single central index \(i=(d+1)/2\) use the mean of those two bounds. The smaller coefficient on each side is \(S_{i-2}'/M\), which is at least \(S_{i-1}'/(2M)=M p_i^2/2\) since \(i\ge5\) and \(S_{i-2}'\ge1\). Each directed edge charge now occurs at most twice for the outside bound, so (9) and the factor two of (7) cost at most \(2(1+2)/M\) times the second sum in (11). This proves (12).
+Thus \(M p_i^2 L_i^{\rm in}\) is paid by the two terms with indices \(f_i,b_{i-1}'\) in (11), with no repetition of either type across \(i\). To cover \(L_i^{\rm out}\), for \(i<(d+1)/2\) use \(b_{i-1}'+b_i'\). The coefficients \(P_i^+,P_{i+1}^+\) are both at least \(M p_i^2\), by symmetry and \(d-i-1\ge i-1\). For \(i>(d+1)/2\) use \(f_{i-1}+f_i\) by reflection. At a single central index \(i=(d+1)/2\) use the mean of those two bounds. The smaller coefficient on each side is \(S_{i-2}'/M\), which is at least \(S_{i-1}'/(2M)=M p_i^2/2\) since \(i\ge5\) and \(S_{i-2}'\ge1\). For a fixed \(j\), the outside charges using either \(f_j\) or \(b_j'\) can only come from centers \(j,j+1\). The inside charge uses \(f_j\) at \(j\) and \(b_j'\) at \(j+1\). Each directed edge charge now occurs at most twice for the outside bound, so (9) and the factor two of (7) cost at most \(2(1+2)/M\) times the second sum in (11). This proves (12).
 
 Next we show that for a probability average \(\bar D_1\) of single-slice quantities \(D(x_i)\), with weights depending only on \(d\),
 \[
@@ -224,11 +224,11 @@ Separate the centers by parity. In either parity class each nonempty strict supe
                       \le D+\mathcal A+
                     \sum_{i,i+2\in\mathcal I}D(x_{i+1}).
 \]
-Indeed \(\Phi_i\le D(T_i)\). Reveal the first triple, then each new two-edge block from its common spatial slice with the previous triple. Under \(Q_W\) the transition depends only on this common slice. The first block costs at least \(D(T_i)\), each next one at least \(D(T_{i+2})-D(x_{i+1})\) by conditional convexity as in Section 3. The total divergence is at most \(D+\mathcal A\) by projection. Integrating over the two superlevel thresholds gives the coefficient \(P\) on \(D+\mathcal A\). In each string the number of common slices is one less than its length, so their integrated weights sum to \(1-P>0\). Normalizing gives (13). No new peak at each interior boundary of the segment was needed.
+Indeed \(\Phi_i\le D(T_i)\). Reveal the first triple, then each new two-edge block from its common spatial slice with the previous triple. Under \(Q_W\) the transition depends only on this common slice. The first block costs at least \(D(T_i)\), each next one at least \(D(T_{i+2})-D(x_{i+1})\) by conditional convexity as in Section 3. The total divergence is at most \(D+\mathcal A\) by projection. Integrating over the two superlevel thresholds gives the coefficient \(P\) on \(D+\mathcal A\). In each string the number of common slices is one less than its length, so their integrated weights sum to \(1-P>0\). Equivalently the weight on \(x_{i+1}\) is \(\min(p_i,p_{i+2})\) before normalization. For each unimodal parity list these minima sum to its total weight minus its maximum. Normalizing gives (13). No new peak at each interior boundary of the segment was needed.
 
 ### 5. An input optimizer on the true field
 
-Fix positive label priors. Maximize \(\Phi-qD\) over all ensembles with those priors, site-gauge-invariant likelihoods and field marginal \(\mu\). We detail the optimization because both (11) and (13) use the **true** field marginal. The feasible joint laws are weakly compact on a finite label set times a compact field, and their likelihoods are bounded by \(1/\pi_\alpha\). The output divergences in \(\Phi\) are continuous for weak convergence, since the Gaussian shifts are bounded on the compact amplitude interval and the log ratios have uniform at most linear growth in the observation there. The entropy penalty is lower semicontinuous before multiplying by \(-q\). There is a maximizer.
+Fix positive label priors. Maximize \(\Phi-qD\) over all ensembles with those priors, site-gauge-invariant likelihoods and field marginal \(\mu\). We detail the optimization because both (11) and (13) use the **true** field marginal. The feasible joint laws are weakly compact on a finite label set times a compact field, and their likelihoods are bounded by \(1/\pi_\alpha\). The output divergences in \(\Phi\) are continuous for weak convergence, since the Gaussian shifts are bounded on the compact amplitude interval and the log ratios have uniform at most linear growth in the observation there. For shifts bounded by \(R_0\), the densities relative to standard Gaussian are between \(e^{-R_0|z|-R_0^2/2}\) and \(e^{R_0|z|}\). This bounds absolute log ratios by \(2R_0|z|+R_0^2/2\) with a common integrable Gaussian majorant after weighting. The entropy penalty is lower semicontinuous before multiplying by \(-q\). There is a maximizer.
 
 For its likelihoods put
 \[
