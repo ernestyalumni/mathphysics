@@ -2,7 +2,7 @@
 
 ## Result
 
-On the untwisted periodic fundamental \(\mathrm{SU}(3)\) Wilson lattice put \(N=2m\) for an integer \(m\ge1\) and use a common \(\beta\ge0\). Denote
+The following finite implication uses the R143 midpoint laws and the matrix comparison proved on paper in sections 1–2 and 4 below. On the untwisted periodic fundamental \(\mathrm{SU}(3)\) Wilson lattice put \(N=2m\) for an integer \(m\ge1\) and use a common \(\beta\ge0\). Denote
 \[
  R=\frac{Z_\beta(m,N,N,N)^2}{Z_\beta(N,N,N,N)},\qquad
  w=W(N,m)
