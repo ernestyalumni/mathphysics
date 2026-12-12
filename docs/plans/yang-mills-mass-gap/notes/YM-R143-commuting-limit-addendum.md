@@ -102,15 +102,30 @@ Here \(U_i\) denote the group holonomies. A twist by \(g\in C_0\) in direction \
 \[
  \liminf X^2/Y\ge\max\{1,|\mathcal C|^3/D\}.
 \]
-For \(\mathrm{SU}(2)\times\mathrm{SU}(2)\) the two separate fundamental probes distinguish four central characters. The tensor construction has 64 labels and dimension 4, giving 16. A single sign character distinguishes only two phases.
+For \(\mathrm{SU}(2)\times\mathrm{SU}(2)\) the two separate fundamental probes distinguish four central characters. The tensor construction has 64 labels and dimension 4, giving 16. A single sign character distinguishes only two phases. The bound of 16 assumes (A) in *both* factors. It applies to the price argument below if the action is the direct sum of the fundamental representations, whose normalized price is the average of the two individual prices. In that case the partition function also factors with coupling \(\beta/2\) in each factor. The tensor product of the two fundamental representations as the **action** instead has kernel containing \((-I,-I)\). Its price alone does not control the two individual probes.
 
-### A sufficient price condition
+### Two sufficient price conditions
 
 For the same representation as the action, suppose every plaquette expectation on the long box is at most \(\varepsilon\) in Wilson price. The commutator is the boundary of the \(N\)-by-\(N\) spatial rectangle before periodic identification. Sliding one path across that rectangle uses \(N^2\) plaquettes, with repetitions allowed. The transported difference uses \(Nm\) plaquettes. The product inequality and the \(L^2\) triangle inequality give squared-distance expectations at most \(2N^4\varepsilon\) and \(2N^2m^2\varepsilon\), respectively. Hence \(m^4\varepsilon\to0\) suffices for (A). Any other argument showing the six convergences gives (E) directly.
 
+A stronger input is the full-period inequality (1) of `YM-R146-periodic-winding.md`. Here use the same action and probe first. Write \(\varepsilon=1-W(1,1)\) for the *actual* single plaquette mean price of the isotropic long cube, independent of the plane. At \(N=2m\), the full spatial rectangle is the group commutator itself. The spatial/temporal rectangle of sides \(N,m\) compares the two windings using the same transport \(C\). R146 uses the norm \(D/\sqrt2\), so its price is half the squared distance used here. Assuming its paper comparison gives
+\[
+ \begin{aligned}
+ \mathbf E D(U_iU_j,U_jU_i)^2
+   &=2(1-W(N,N))\le 2[1-(1-\varepsilon)^{4m^2}]\le8m^2\varepsilon,\\
+ \mathbf E D(U_i,V_i)^2
+   &=2(1-W(N,m))\le 2[1-(1-\varepsilon)^{2m^2}]\le4m^2\varepsilon .
+ \end{aligned}
+\]
+Thus \(m^2\varepsilon\to0\) suffices by the second-moment probability bound. In particular \(\beta/m^2\to\infty\) suffices if the uniform \(O(1/\beta)\) upper bound from `YM-R144-orbit-pressure.md` is also used. Both inputs are paper arguments. No such rate is assumed in (A).
+
+For an action representation \(\sigma\) and a different probe \(\rho\), convergence transfers directly when \(\ker\sigma\subseteq\ker\rho\). Indeed \(\rho\) then factors continuously through the compact image of \(\sigma\). Apply continuity at the identity to the six group defects in that image. When the action is nonfaithful the price sees only this image. A central element in the kernel acts trivially on any probe factoring through the action image. Even outside the kernel, a reducible probe must still be checked for a single scalar phase.
+
+For example, take \(\mathrm{SU}(2)\) links with the adjoint action and a fundamental probe. Changing the sign of one link of \(U'_1\) preserves the law and negates \(V_1\), with \(U_1\) and \(C\) fixed. Since \(D(V_1,-V_1)=2\), the events \(D(U_1,\pm V_1)<1\) are disjoint and equiprobable. The transport convergence cannot hold for this probe. This example shows why an extra argument would be needed without the factorization condition.
+
 ## Not done / not checked
 
-No convergence in (A) is deduced for a physical scaling trajectory. The compactness proof supplies no quantitative modulus at finite defects. The equality example checks only (C) and (D). The ratio itself might be strictly larger. This addendum proves no symmetry breaking, spectrum, continuum uniqueness or physical mass gap.
+No convergence in (A) is deduced for a physical scaling trajectory. The compactness proof supplies no quantitative modulus at finite defects. Without commutation even the pointwise rank bound can fail. In unit quaternion coordinates take \(U_1=\mathbf i,U_2=\mathbf j,U_3=1,V=U\). The eight words then give two copies of an orthonormal real quaternion basis and \(F/k=2\), with the first commutator equal to \(-1\). The equality example checks only (C) and (D). The ratio itself might be strictly larger. This addendum proves no symmetry breaking, spectrum, continuum uniqueness or physical mass gap.
 
 ## Resume here
 
