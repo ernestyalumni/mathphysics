@@ -6,7 +6,7 @@ Use the ordinary periodic four-dimensional fundamental \(SU(2)\) Wilson probabil
 \[
                           \sqrt L\le b\le c_0\sqrt t                 \tag{1}
 \]
-with \(b\) an integer. Let \(T\) be the symmetric positive Wilson transfer on the spatial field relative to spatial product Haar. Use the ordinary temporal integration and half the magnetic action on each end. Let \(\lambda=\|T\|\) and
+with \(b\) an integer. Let \(T\) be the symmetric positive Wilson transfer on the spatial field relative to spatial product Haar. Use the ordinary temporal integration and half the magnetic action on each end. The kernel is continuous and nonnegative on the compact spatial field space, hence Hilbert–Schmidt. Positivity as an operator follows by the Gaussian link factorization and gauge projection of YM-R338. Let \(\lambda=\|T\|\) and
 \[
                    S_{2b}^{b,2b,2b}={\rm Tr}(T/\lambda)^{2b}.
 \]
@@ -23,7 +23,7 @@ where oscillation means supremum minus infimum. We propose
      \tfrac32 L+\log L-C-\Delta_B
                      \ \le\ \log S_{2b}^{b,2b,2b}\ \le\ K_b .}      \tag{2}
 \]
-The lower bound uses the empirical coverage in YM-R355 and the deterministic chart estimates of YM-R351. The upper bound uses positivity and permutation of axes. In particular if \(\Delta_B=O(1)\) and \(K_b\le\tfrac32 L+\log L+C\), then
+In (2), \(C\) depends on the fixed chart constants, \(c_0\) and the constants of the cited estimates. For the lower bound take \(P=30\) in YM-R355 (3), \(c_0^{-2}\ge A_{30}\) and \(t\) so large that \(b\ge b_*\) in the deterministic implication of YM-R351. Thus \(b(\gamma+\sum T_k)\le c_*\) suffices for membership in the sixteen translated charts except on a set of Wilson probability at most \(t^{-30}\). The weaker failure estimate \(C(b/\sqrt t)^5\) alone would not suffice. The upper bound uses positivity and permutation of axes. In particular if \(\Delta_B=O(1)\) and \(K_b\le\tfrac32 L+\log L+C\), then
 \[
               \log S_{2b}^{b,2b,2b}=\tfrac32 L+\log L+O(1),
                  \qquad 0\le K_b-\log S_{2b}^{b,2b,2b}\le C'.      \tag{3}
@@ -67,7 +67,7 @@ where \(\mathcal C\) is the cone of collinear tuples. Fix the small constants of
         L_a&=W^{3/2}D_N^3 J(a,0)/\sqrt{\det Q_a},
  \end{aligned}
 \]
-where \(D_N\) is the reduced scalar Laplacian determinant. In the normalized law restricted just to the chart, the angle density relative to \(da\) is proportional to \(e^{-tS_a(0)} L_a Y(a)/G_N(a)\). We work with this normalized restriction to bound the subdensity of Section 1, since the chart mass is at most one.
+where \(D_N\) is the reduced scalar Laplacian determinant. In the normalized law restricted just to the chart, the angle density relative to \(da\) is proportional to \(e^{-tS_a(0)} L_a Y(a)/G_N(a)\). We work with this normalized restriction to bound the subdensity of Section 1, since the chart mass is at most one by injectivity and YM-R351 (4).
 
 Put \(y_i=W^{1/4}\operatorname{Im}e^{a_i}\), write \(z=(y_i)_{i\ {\rm spatial}}\in\mathbb R^9\), and call the time vector \(u\). We use \(r=t^{-1/2}\) throughout. The \(y\)'s lie in a bounded ball. By YM-R326 (2), (10), \(W^3 da\le C\,dy\) and
 \[
@@ -218,7 +218,7 @@ This uses \(h_x h_y^{-1}-1=(w_x-w_y)(1+w_y^*)\). The spatial mean of \(w_x-w_y\)
 
 ### 4. Conditional slice fluctuations
 
-Fix any \(a\in\mathcal A\) and use the transverse probability in \(Y(a)\). The imposed fifth norm is a convex domain in the four-dimensional transverse slice. By YM-R351 (2), \(tS_a-\log J\) has Hessian at least \(c t D\), with \(D\) the ordinary positive Laplacian on the slice. Indeed the Jacobian loss is \(C I\), absorbed since \(D\ge c b^{-2}I\) there and \(c_0\) in (1) is sufficiently small. There is no handle cutoff in this law. It is invariant under all lattice translations, so every \(v\)-entry has mean zero by the slice constraints.
+Fix any \(a\in\mathcal A\) and use the transverse probability in \(Y(a)\). The imposed fifth norm is a convex domain in the four-dimensional transverse slice. By YM-R351 (2), \(tS_a-\log J\) has Hessian at least \(c t D\), with \(D\) the ordinary positive Laplacian on the slice. Indeed the Jacobian loss is \(C I\), absorbed since \(D\ge c b^{-2}I\) there and \(c_0\) in (1) is sufficiently small. There is no handle cutoff in this law. Moving from pinned to mean-zero gauge columns changes the Jacobian by a constant as in YM-R354 Section 2, since a common gauge column is a simultaneous conjugation of angle and slice variables. The resulting law is invariant under all lattice translations, so every \(v\)-entry has mean zero by the slice constraints.
 
 Restrict \(v\) to the spatial links of one specified layer and call this array \(v^{\rm s}\). With \(\rho_k\) as in Section 3, let \(\Lambda\) on the spatial arrays be the scalar Fourier multiplier
 \[
@@ -263,7 +263,7 @@ For dyadic shells \(\rho\le\rho_k<2\rho\) of nonzero spatial frequencies let \(P
                  \mathbb E_a[P_\rho f]_2^2&\le C/t .                \tag{18}
  \end{aligned}
 \]
-To see this, the \(j\)-th largest eigenvalue of \(\Lambda\), with fixed component multiplicities, is at most \(C b j^{-1/3}\) by counting spatial frequencies, including zero. For the derivative \(J_f\) of the map to \(\nabla f\), (15) summed on the projected output gives an upper bound
+For the first term, the expectation of the squared projected norm is the normalized sum of coordinate variances plus \([P_\rho\mathbb E_a\nabla f]_2^2\). The latter vanishes because the projection onto the closed convex set used to extend the map commutes with spatial translations, making the mean constant, and the shell excludes zero. To see the bound on the variances, the \(j\)-th largest eigenvalue of \(\Lambda\), with fixed component multiplicities, is at most \(C b j^{-1/3}\) by counting spatial frequencies, including zero. For the derivative \(J_f\) of the map to \(\nabla f\), (15) summed on the projected output gives an upper bound
 \[
         \frac C{Vt}\mathbb E_a\,{\rm Tr}
                            (\Lambda J_f^*P_\rho J_f)
