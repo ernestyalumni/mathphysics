@@ -19,7 +19,7 @@ Write \(m=2l\ge8\), take spatial periods \(2m\) and let \(V=(2m)^3\). Use produc
  Z_j=\operatorname{Tr}T^j,\qquad \lambda=\|T\|,\qquad
  S_j=Z_j/\lambda^j,\qquad K(j;m)=2\log Z_j-\log Z_{2j},\quad K_m=K(m;m).
 \]
-In particular \(1\le S_{2j}\le S_j\), so \(\log S_j\le K(j;m)\).
+Throughout this note Six at \(m\) means \(t\ge0\) and \(50Z_m^2\le53Z_{2m}\), the strip test of YM-R170 section 1. Since both partition integrals are strictly positive, taking logarithms identifies this with \(K_m\le\log(53/50)\) at \(t\ge0\). This is a direct definition and does not require a comparison with the cube jump. In particular \(1\le S_{2j}\le S_j\), so \(\log S_j\le K(j;m)\).
 
 Let \(U\) be the time-zero field, \(O\) the field at time \(l\), and \(X=(X_+,X_-)\) the fields at times \(n,-n\) on the \(m\)-ring. Write \(F_n=I(U;X)\) in nats. For each \(1\le n\le l-2\) use the following separate lifted law on \(U,X\) and the neighboring pair \(Y\) at \(n+1,-n-1\):
 \[
@@ -78,7 +78,7 @@ Apply (3) conditional on the observed values, then integrate, to get \(b_i\le(1-
   (1-pc)(-F'_n(p))&\ge c J_n(p).                               \tag{4}
  \end{aligned}
 \]
-In particular \(F_n(p)\) decreases and \(-F'_n(p)\ge cJ_n(p)\), including endpoints by continuity. At \(t=0\) all informations vanish. The contraction applies to the conditional information left after the other observations are retained. Replacing their sum by \(F_n(p)\) without proof would lose the main difficulty.
+In particular \(F_n(p)\) decreases and \(-F'_n(p)\ge cJ_n(p)\), including endpoints by continuity. At \(t=0\) all informations vanish. Since \(F_n(1)=F_{n+1}(0)\), the physical sequence \(F_n\) decreases as well. The contraction applies to the conditional information left after the other observations are retained. Replacing their sum by \(F_n(p)\) without proof would lose the main difficulty.
 
 ### 4. How much redundancy would a persistent cost require?
 
@@ -115,7 +115,7 @@ has measure at least \(m/16\). On that set (4) implies \(-F'_n\ge (128\log m/m)(
 \[
             K_m\le2F_{l-1}\le1/20+48tV\,m^{-8}.
 \]
-At any fixed logarithmic slope the last error tends to zero. Eventually this is below \(\log(53/50)\), giving Six.
+At any fixed logarithmic slope the last error tends to zero. Eventually this is below \(\log(53/50)\), which is at least \(3/53>1/20\) by integrating \(1/x\) from 1 to \(53/50\). Exponentiating gives \(50Z_m^2<53Z_{2m}\), hence Six.
 
 Conversely assume a Six hit at \(m_0\ge512\), at this coupling. Take \(m=4C m_0\) with a fixed positive integer \(C\). On the indicated region \(n\ge u=Cm_0\). By the Wilson density comparison in YM-R165 and the rate in YM-R170,
 \[
