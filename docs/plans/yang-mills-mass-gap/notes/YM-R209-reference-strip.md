@@ -7,7 +7,7 @@ Here is a sufficient test involving two estimates on ordinary periodic Wilson in
 1. At one fixed physical width \(r=bM\), require an absolute bound \(K_r\le B<\infty\). The bound may be arbitrarily large.
 2. On longer rings \(m=LM\), require a Poincaré coefficient at most \(A M^2/t\) on gauge-invariant functions for the gauge-averaged observation laws in YM-R207. It suffices to check a one-time relaxation estimate for the particular regressions in Section 2. Exceptions are charged by their **information**, with a finite total budget controlled by the first input.
 
-For common \(A,B\) and arbitrarily large fixed \(L\), if both estimates hold together at arbitrarily fine meshes for each such \(L\), they give one fixed multiplier with frequent six-percent hits. There is no logarithmic improvement of the natural coefficient in this test and no trace over all field modes. Both inputs are open. A bound only on the cost **per unit volume** at the reference width would be insufficient in this argument.
+For common \(A,B\) and arbitrarily large fixed \(L\), if both estimates hold together at arbitrarily fine meshes for each such \(L\), they give a single fixed multiplier with six-percent hits at arbitrarily fine meshes. There is no logarithmic improvement of the natural coefficient in this test and no trace over all field modes. Both inputs are open. A bound only on the cost **per unit volume** at the reference width would be insufficient in this argument.
 
 ## Labels
 
@@ -34,7 +34,7 @@ To recall the first bound, the joint density against slice Haar is
 \[
      T^r(x,c_+)T^r(x,c_-)T^{m-2r}(c_+,c_-)/\operatorname{Tr}T^m .
 \]
-Bound each of the first two kernels by the geometric mean of its diagonal values, using operator positivity. This gives a product majorant between \(x\) and the pair. Its integral is at most \((\operatorname{Tr}T^r)^2\lambda_0^{m-2r}/\operatorname{Tr}T^m\), by the operator norm on the remaining kernel. Relative entropy to the normalized product majorant dominates mutual information and is at most the log of that integral. The second bound uses \(1\le S_{2r}\le S_r\) and \(S_m\ge1\).
+Bound each of the first two kernels by the geometric mean of its diagonal values, using operator positivity. This gives a product majorant between \(x\) and the pair. Its integral is at most \((\operatorname{Tr}T^r)^2\lambda_0^{m-2r}/\operatorname{Tr}T^m\), by the operator norm on the remaining kernel. The comparison from YM-R165 applies for all positive integers \(r\le m\). No divisibility condition on the two spatial sizes is used. Relative entropy to the normalized product majorant dominates mutual information and is at most the log of that integral. The second bound uses \(1\le S_{2r}\le S_r\) and \(S_m\ge1\).
 
 Observe \(\Theta_u=uX+\sqrt u\,G\) using independent standard Gaussian noise on the \(12V\) real coordinates. For each \(u\) write \(p_u\) for its actual law. We give two options for the tilted law \(\nu_\theta\) and a vector \(F_\theta\).
 
@@ -95,7 +95,7 @@ If the test is used only for \(U_0\le u\le U_1\), the contribution to \(\Lambda(
 \[
     C_1 V(U_0^4/t^2+U_0^5)+12000 V(1+t^2)/U_1                      \tag{6}
 \]
-when \(0<U_0\le1\), \(t\ge1\), \((\log t)/m\) bounded and the spatial periods at least six. The first term follows from YM-R207 Sections 1–3 using \(C\) in place of \(Y\), since these slices are also unchanged by time-zero rotations. The second follows from YM-R202 (4)–(5) since tests of \(C\) have zero derivative on \(X\). One may instead use \(2I(X;C\mid\Theta_{U_1})\le48\sqrt2\,tV/\sqrt{U_1}\) by YM-R202 (2). Inside the window, exceptions can be measured using (3). For example, \(\|f_\theta\|_2^2\le3V\) follows from the conditional variance and the fixed norm of \(X\). Hence \(3V\int_{U_0}^{U_1}p_u(E_u)\,du\) is a conservative upper bound for the interior charge. Simply discarding a small fixed fraction of the observations in ordinary probability is not justified.
+when \(0<U_0\le1\), \(t\ge1\), \((\log t)/m\) bounded and the spatial periods at least six. The first term follows from YM-R207 Sections 1–3 using \(C\) in place of \(Y\), since these slices are also unchanged by time-zero rotations. The second follows from YM-R202 (4)–(5) since tests of \(C\) have zero derivative on \(X\). One may instead use \(2I(X;C\mid\Theta_{U_1})\le48\sqrt2\,tV/\sqrt{U_1}\) by YM-R202 (2). Inside the window, exceptions can be measured using (3). For example, \(\|f_\theta\|_2^2\le3V\) follows from the conditional variance and the fixed norm of \(X\). Hence \(3V\int_{U_0}^{U_1}p_u(E_u)\,du\) is a conservative upper bound for the interior charge. Simply discarding a small fixed fraction of the observations in ordinary probability is not justified. For the choice of \(U_1\) in Section 3 this crude bound with the supremum of the bad probabilities costs order \(m^7(1+t^2)\) times that supremum. The information estimate itself need not cost that much.
 
 ### 3. One physical reference
 
@@ -107,7 +107,7 @@ On a trajectory \(t\sim a\log M,\ a>0\), let the reference width be \(r=bM\) wit
                      \Lambda(E)\le1/40 .                            \tag{7}
  \end{gathered}
 \]
-The first bound is in the reference spatial size \(2bM\). The second line concerns the larger spatial size \(2LM\). All comparisons use the same \(t\) and \(M\). If hits exist for arbitrarily fine meshes at each of arbitrarily large fixed \(L\), then (4) gives a first six-percent hit on arbitrarily fine meshes at one fixed \(L\). Indeed
+The first bound is in the reference spatial size \(2bM\). The second line concerns the larger spatial size \(2LM\). All comparisons use the same \(t\) and \(M\). The quantifiers are that for every lower bound on the integer \(L\), there is a fixed \(L\) at least that large such that for each mesh threshold \(M_0\) some integer \(M\ge M_0\) satisfies all of (7) and the size conditions simultaneously. Then (4) gives a first six-percent hit on arbitrarily fine meshes at one fixed \(L\). Indeed
 \[
  \kappa D\longrightarrow (L/2-b)\sqrt{2/(3A)} .
 \]
@@ -116,7 +116,13 @@ Thus the limsup of \(K_m\) along these hits at fixed \(L\) is at most
         20 B(2L/b-1)^3
                  e^{-(L/2-b)\sqrt{2/(3A)}}+1/40 .
 \]
-Choose a single \(L\) large enough to make the first term strictly less than \(1/40\). Eventually \(K_m<1/20<\log(53/50)\). For \(U_0=1/m,\ U_1=(1+t^2)m^4\), (6) tends to zero at this multiplier. A direct joint test of (7) at one sufficiently large fixed \(L\) with the displayed numerical margin suffices as well.
+Choose a single \(L\) large enough to make the first term strictly less than \(1/40\). Eventually \(K_m<1/20<\log(53/50)\). For \(U_0=1/m,\ U_1=(1+t^2)m^4\), (6) tends to zero at this multiplier. For a direct finite test, use the actual right side of (4) and compare with \(\log(53/50)\). No density of hits is asserted. The logarithmic trajectory enters the window estimate via the moment hypotheses of YM-R207, including the bound on \((\log t)/m\). It cancels from the rate product in (7).
+
+The same proof permits \(A=A_L\) depending on the multiplier, provided
+\[
+              \limsup_{L\to\infty} A_L(\log L)^2/L^2<1/54
+\]
+on the eligible multipliers. Indeed for some \(c>54\) the limiting value of \(\kappa D\) at each such fixed \(L\) is at least \((1-2b/L)\sqrt{c/6}\log L\) eventually in \(L\). The resulting power of \(L\) beats the cubic cost. This observation from the Opus reading trades the logarithm of \(m\) in YM-R198 for the logarithm of \(L\). An upper bound growing in \(M\) in place of \(B\) would still leave an uncontrolled term at each fixed \(L\).
 
 There is a variant without a reference width, with a stronger cost input on the larger torus. The second line of (3) can use \(4K(r;m)\) directly. Thus \(\limsup K(r;m)\le B_L\) with \(B_L e^{-(L/2-b)\sqrt{2/(3A)}}\to0\) along the same hits suffices. The spatial comparison is what permits an arbitrary common bound on a **smaller** torus instead. Even a polynomial growth bound in \(L\) is harmless here if it is uniform in \(M\).
 
@@ -138,7 +144,7 @@ In this model use the first inequality of (1) and the actual transfer sum in the
 \]
 by summing the exponential over three-dimensional frequencies. This supplies the required polynomial bound, including a constant at the reference size. There is no need to transfer the Wilson spatial comparison to scalar fields. Conversely, at \(M\mu\to0\) the spatial zero mode alone makes \(K_{bM}\) diverge by the exact partition formula in YM-R200 (13). The full posterior gap bound also fails uniformly down to zero precision, since the unobserved constant spatial-temporal mode costs \(t\mu^2\) at \(u=0\) and the lowest eigenvalue is continuous. The collapse of the reference bound already defeats (7), independently of any exceptional set allowance.
 
-The scalar example shows why a bounded reference can be a demanding infrared condition. Also, the posterior Poincaré hypothesis in (7) permits nonvanishing correlations at separations proportional to \(M\). At fixed \(L\) the available exponential factor has a fixed limit. This avoids the specific obstruction to a logarithmically faster uniform rate discussed in YM-R199. It does not establish either physical input.
+The scalar example shows why a bounded reference can be a demanding infrared condition. Also, the posterior Poincaré hypothesis in (7), while strong in the long-box limit with uniform \(A\), permits nonvanishing correlations at separations proportional to \(M\). At fixed \(L\) the available exponential factor has a fixed limit. This avoids the specific obstruction to a logarithmically faster uniform rate discussed in YM-R199. It does not establish either physical input.
 
 ## Not done / not checked
 
