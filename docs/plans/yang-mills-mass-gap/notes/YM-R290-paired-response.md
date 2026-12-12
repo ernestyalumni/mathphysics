@@ -34,7 +34,7 @@ Here \(K(0)=K_m\). For \(\ell=\lfloor t^{1/12}\rfloor\), \(t\) sufficiently larg
 \]
 In fact the leading paired mark can be estimated through fourth moments of the part left after the finite curl projection in YM-R286. The proof uses a spatial comparison on all cubes meeting a test patch and a cancellation of both projected quadratic means.
 
-On the logarithmic inputs \(t\asymp\log M,\ m=LM\) with \(L>0\) fixed and the required periods integral, (2) implies
+On the logarithmic inputs \(t\asymp\log M,\ m=LM\) with \(L>0\) fixed along integers \(M\) with \(m=LM\) an even integer and spatial sides \(2m\), (2) implies
 \[
    K(s)\longrightarrow0\quad\text{uniformly for}\quad
         \alpha_s=V e^{-12s}/t^2\le t^c,\qquad 0<c<1/12 .
@@ -90,7 +90,7 @@ For \(0<p<h\) the first logarithmic derivative of the unnormalized density at \(
         (w,\sigma)=(p,+1)\ \text{on direct pairs},
             \quad (h-p,-1)\ \text{on switched pairs}.                \tag{5}
 \]
-Here \(x,y\) in one factor denote its particular incoming and outgoing endpoint fields. Hold all raw variables fixed in this derivative. We use the following replacement for a factor with \(w>1/2\), avoiding a singular bound as heat time tends to zero. Leave (5) unchanged for \(w\le1/2\).
+Here \(x,y\) in one factor denote its particular incoming and outgoing endpoint fields. Hold all raw variables fixed in this derivative. In particular retain the ordinary temporal links of every incident step before forming either force. Integrating them out first can make an apparent force nonlocal. We use the following replacement for a factor with \(w>1/2\), avoiding a singular bound as heat time tends to zero. Leave (5) unchanged for \(w\le1/2\).
 
 For \(w>1/2\) remove that one factor, and write \(\Omega\) for the remaining unnormalized weight. In the fixed left multiplication frames of YM-R276 use instead
 \[
@@ -117,7 +117,7 @@ It follows that in the interior of the two parameter intervals
         \partial_p\partial_u\log\mathcal Z_{ab}(p,u)
                 &=\operatorname{Cov}_{ab\mid p,u}(M^A_p,M^B_u).          \end{split}     \tag{8}
 \]
-For the second line first differentiate the original weights at the two distinct joins, then use the replacements. No contact variance at a single join occurs. At fixed finite volume differentiation on compact interior intervals is ordinary differentiation of smooth integrals. The first line also holds with the other join fixed at either endpoint by integrating its pairing measure. All endpoint integrations of (8) follow by (7), the product bound in the mixed case, and the continuity already noted. These arguments cover \(h=1\), including the original unmodified partition functions.
+Indeed let \(S_A,S_B\) denote the raw log scores. The density depends on \(p,u\) through different join factors, so \(\partial_u S_A=0\) at fixed raw variables. Differentiating the normalized first expectation therefore gives \(\mathbb E[S_A S_B]-\mathbb E S_A\,\mathbb E S_B\), the second term coming from the normalizer. For the mixed term replace one score and then the other by the two disjoint integrations by parts above. The separate expectations admit the same replacements individually. No contact variance at a single join occurs. At fixed finite volume differentiation on compact interior intervals is ordinary differentiation of smooth integrals. The first line also holds with the other join fixed at either endpoint by integrating its pairing measure. All endpoint integrations of (8) follow by (7), the product bound in the mixed case, and the continuity already noted. These arguments cover \(h=1\), including the original unmodified partition functions.
 
 ### 3. Connected identities and the size of the missing input
 
@@ -156,7 +156,13 @@ The Gram kernel is \(\mathcal Z_{ab}(p,u)=\langle F_p,F_u\rangle_{\rm HS}\) by s
 \]
 For the endpoint passage one can first take interior parameters tending to the two ends. The endpoint pairings and norms converge by continuity of the kernel \(\mathcal Z\). The integrand has an integrable bound by (7) at each fixed volume. The angle of a unit-vector curve is at most the integrated norm of its derivative, by the triangle inequality for spherical angle and short chords.
 
-Equations (1) and (9) use an ordinary partition cost at \(h=1\). For any fixed \(0<h\le1\), the same integrated signed difference of one-site means at the two opposite pairings must be less than \(1/(10V)\) for \(K(s)<1/20\). For \(V=(2m)^3\) this is a power \(m^{-3}\) with a specified coefficient. If one uses instead a bound uniform over the two local sites on each opposite connected covariance in (9), without exploiting their signs or their displacement, the sufficient power becomes \(o(m^{-6})\) for its integrated absolute value. This distinction follows from the second spatial sum in \(D\). There is no such power inferred from (7).
+Equations (1) and (9) use an ordinary partition cost at \(h=1\). For any fixed \(0<h\le1\), the same integrated signed difference of one-site means at the two opposite pairings must be less than \(1/(10V)\) for \(K(s)<1/20\). For \(V=(2m)^3\) this is a power \(m^{-3}\) with a specified coefficient. If one uses instead a bound uniform over the two local sites on each opposite connected covariance in (9), without exploiting their signs or their displacement, it suffices at \(h=1\) that
+\[
+ \int_0^1\int_0^1\sup_v
+   |\operatorname{Cov}_{11\mid p,u}(m^A_{p,0},m^B_{u,v})|\,du\,dp
+                 <1/(10V^2)=1/(640m^6).
+\]
+In particular \(o(m^{-6})\) suffices eventually. This distinction follows from the second spatial sum in \(D\). There is no such power inferred from (7).
 
 The two separated switches differ from the single endpoint comparison of YM-R13, the open-ratio stages of YM-R58 and YM-R66, and the activation event of YM-R171. The present identity integrates a **connected** response between opposite joins without an open reference ratio or a sheet-switchability hypothesis. The mixed log derivative in YM-R276 acts on two single heat layers along the path in heat time. Here each joining operation uses four positive heat layers with two opposite pairings. In YM-R278 ordinary electric coefficients vary on two layers. All original Wilson steps in the present identities keep their common coupling. As in YM-R282, positivity by itself gives no separation of bounded-region observation laws. The local version of (6) uses the finite incidence of the actual ordinary step.
 
@@ -213,6 +219,8 @@ For use in the next section we recall the finite curl estimates and their depend
 \[
                               d=9\ell(\ell-1)(\ell-2)^2 .
 \]
+For the full slab operator and the matching endpoint convention see YM-R303 (1)–(4). Its cube assignments and independently integrated spin variables are the ones used here.
+
 The curl has a right inverse on its range of norm \(C\ell\). Indeed set the temporal component of a test field to zero by subtracting the gradient of the negative sum of its remaining temporal entries up to the top. The potential vanishes on the top and sides. The spatial entries of the resulting representative are determined by summing the electric curls down from the zero top entries, giving the dimension count and inverse bound.
 
 Transport on an ordered coordinate tree from the lower corner of each patch. Let \(X_f=\sqrt t\,{\rm Im}\widehat U_f\) and \(a_e=\sqrt t\,{\rm Im}\widehat U_e\) be the face and link variables in that frame. Put \(G=\Pi X,\ U=P X\). For the full box curl \(d_B\), write \(X=d_B a+\xi\). The estimates we use, with \(e_\ell=\ell^5/\sqrt t\le1/\ell\), are
@@ -269,9 +277,9 @@ on this patch alone. Write \(b_\ell=(\log\ell)/\ell\). From (14) and (15) we ded
                                \qquad 0<\gamma\le1/2 .             \tag{19}
 \]
 In fact the linear part of the upper bound from (14) is
-\((9/2)|D|\ell\,\gamma\), and \(9|D|\ell-d\le C\ell^3\). The remaining part of the logarithm satisfies \(\log(1/(1-\gamma))-\gamma\le C\gamma^2\).
+\((9/2)|D|\ell\,\gamma\), and \(9|D|\ell-d\le C\ell^3\). Thus \(C\gamma\ell^3\le C\ell^4 b_\ell\) for large \(\ell\). The remaining part of the logarithm satisfies \(\log(1/(1-\gamma))-\gamma\le C\gamma^2\).
 
-Take \(\gamma=\sqrt{b_\ell}\) in (19), for large \(\ell\). For \(x\ge C'\sqrt{b_\ell}\) with \(C'\) sufficiently large, the probability of \(\|X\|_w^2-d\ge x\ell^4\) is at most \(\exp(-x\ell^4\sqrt{b_\ell}/4)\). Integrating the positive tail against \(2x\,dx\) gives
+Take \(\gamma=\sqrt{b_\ell}\) in (19), for large \(\ell\). For \(x\ge C'\sqrt{b_\ell}\) with \(C'\) sufficiently large, the probability of \(\|X\|_w^2-d\ge x\ell^4\) is at most \(\exp(-x\ell^4\sqrt{b_\ell}/4)\). Below this threshold use probability one, which contributes \(O(b_\ell)\) to the squared positive excess normalized by \(\ell^8\). The remaining integral is bounded by \(C/(\ell^8 b_\ell)\) on that scale. Integrating the positive tail against \(2x\,dx\) gives
 \[
            \mathbb E[(\|X\|_w^2-d)_+^2]\le C\ell^8 b_\ell .
 \]
@@ -280,7 +288,7 @@ For the projected part, apply (17) to an orthonormal basis of the range on this 
           \mathbb E[(\|G\|_w^2-d)^2]\le C(d+d^2 e_\ell)
                                             \le C\ell^8 b_\ell .
 \]
-Orthogonality gives \(\|U\|_w^2=\|X\|_w^2-\|G\|_w^2\), bounded by the positive part of the first excess plus the absolute value of the second. We have proved
+Here \(d\le C\ell^4\) and \(e_\ell\le C/\ell\) by the floor choice, so \(d^2e_\ell\le C\ell^7\le C\ell^8 b_\ell\). Orthogonality gives \(\|U\|_w^2=\|X\|_w^2-\|G\|_w^2\), bounded by the positive part of the first excess plus the absolute value of the second. We have proved
 \[
                             \mathbb E\|U\|_w^4\le C\ell^8 b_\ell .   \tag{20}
 \]
@@ -309,7 +317,7 @@ For a scalar boundary index \(i\) write \(h_i=\Pi(\delta_i/w_i)\), of norm at mo
       \mathbb E[G_i U_i Z]&=O(e_\ell).
  \end{split}                                                       \tag{21}
 \]
-For the first apply integration by parts with test \(G_i Z\). For the second use \(U_i Z\), whose derivative after scaling is small by the projection identity following (17). The score errors are bounded by Hölder with the uniform boundary moments. No claim of conditional independence between the patches is needed.
+For the first apply integration by parts with test \(G_i Z\). For the second use \(U_i Z\), whose derivative after scaling is small by the projection identity following (17). The score errors are bounded by Hölder with the uniform boundary moments. The matched quadratic differences below also have these bounded moments uniformly in the intermediate intensity, by the triangle inequality for a fixed number of terms. No claim of conditional independence between the patches is needed.
 
 For a matched pair of faces \(f,g\) in distinct patches, (21) implies
 \[
@@ -341,7 +349,7 @@ There are \(3V\) faces in (13), so (22) and the integrated-spin first derivative
            |\partial_p\log\mathcal Z_{ab}(p,u)|
                        \le C V(b_\ell/t^2+h^{1/4}) .
 \]
-Integration in the first line of (9) proves (2). The same bound up to a fixed factor applies to (10). Also \(\log N(s)\le K(s)\) by \(Z_4(s)\le\|A_s\|_{\rm op}^2 Z_2(s)\). This proof uses the original rate estimates of YM-R286 and needs no sharpening of its time determinants.
+Integration in the first line of (9) proves (2). The same bound up to a fixed factor applies to (10). Also, for \(N(s)=Z_2(s)/\|A_s\|_{\rm op}^2\), we have \(\log N(s)\le K(s)\) by \(Z_4(s)\le\|A_s\|_{\rm op}^2 Z_2(s)\). This proof uses the original rate estimates of YM-R286 and needs no sharpening of its time determinants.
 
 ### 8. The remaining scale
 
