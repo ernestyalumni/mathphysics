@@ -25,7 +25,7 @@ For even \(m\ge128\), at \(s_*=m^2/t\), the following two tests suffice together
 \]
 More quantitatively, under \(D_h\le1/50\), any failure \(K_m\ge1/20\) would imply
 \[
-           I_{\rm slice}(s_*)\ \ge\ \frac{361}{7200}>\frac1{20},
+           I_{\rm slice}(s_*)\ >\ \frac{19}{360}>\frac1{20},
                \qquad I_{\rm slice}(s_*)\ >\ \frac{K_m}{14} .       \tag{2}
 \]
 There are also bounds at other times. If \(K_m\ge1/20\) and \(D_h\to0\) along growing rings, then
@@ -37,7 +37,7 @@ This remains true for a growing multiplier \(\tau\) if \((1+\tau)\delta\to0\). N
 
 ## Labels
 
-**conjectured**. Paper implication. Inputs are the transfer identities of YM-R264 (1), the argument for \(p>19/40\) and the heat comparisons of YM-R280 (3)–(4). The observed heat can also be compared with YM-R271. The derivation uses no sampling, no formal replay and no assumed numerical value of a Wilson log-Sobolev constant.
+**conjectured**. Paper implication. Use a trace-class projected Wilson transfer with continuous pointwise positive kernel, positive semidefinite in spatial Haar. The smooth probability on the compact original product defines a reversible heat at positive time with nonnegative generator normalized by \(\langle F,\mathcal L F\rangle_\mu=\int |dF|^2d\mu\). The heat commutes with site gauges, reflection in time and the Euclidean time translations by invariance of this metric and law. Inputs are the transfer identities of YM-R264 (1) and (4), the argument for \(p>19/40\) and the heat comparisons of YM-R280 (3)–(4). The observed heat can also be compared with YM-R271. The derivation uses no sampling, no formal replay and no assumed numerical value of a Wilson log-Sobolev constant.
 
 ## Evidence
 
@@ -65,7 +65,13 @@ For the second line first use the Markov property on the full state. Given \(W_{
 \]
 Here total variation is the supremum over events and the last step follows from the binary bound on one event attaining this supremum. Average and use stationarity and reversibility. One may also apply this argument to the conditional law given \(X_s\) alone, and take the projection on the feature at that time. It gives \(I(X_0:X_s)\ge U(s)^2/v\) for \(v>0\).
 
-On the Wilson ring the sector of invariant functions even about Euclidean time zero is preserved. The heat pairing on a feature in that sector is unchanged by restriction. The spatial observation modulo gauges takes values in a compact metrizable quotient. Its conditional law of the full ring is the true equilibrium law given that orbit. Consequently the diagonal of the compressed kernel at time \(s\) is the squared norm of the conditional density of \(W_{s/2}\) given \(X_0\), relative to \(\mu\). Its integrated log bounds \(I(X_0:W_{s/2})\) from above by Jensen with the conditional density as weight. This is the same heat convention as in YM-R271. The statistic in (1) only uses the two endpoint slices. The process of these observations need not itself be Markov.
+On the Wilson ring the sector of invariant functions even about Euclidean time zero is preserved. The heat pairing on a feature in that sector is unchanged by restriction. The spatial observation modulo gauges takes values in a compact metrizable quotient. Its conditional law of the full ring is the true equilibrium law given that orbit. Consequently the diagonal of the compressed kernel at time \(s\) is the squared norm of the conditional density of \(W_{s/2}\) given \(X_0\), relative to \(\mu\). Its integrated log bounds \(I(X_0:W_{s/2})\) from above by Jensen with the conditional density as weight. This is the same heat convention as in YM-R271. In formulas, if \(q_x\) denotes the conditional density just described and \(\rho_*\) the observation marginal, then
+\[
+ I_{\rm slice}(s)\le I(X_0:W_{s/2})
+       =\int d\rho_*(x)\int q_x\log q_x\,d\mu
+       \le\int\log\!\left(\int q_x^2d\mu\right)d\rho_*(x).
+\]
+Gauge and reflection invariance of the conditional law make the last expression the compressed return also for the restricted heat. The statistic in (1) only uses the two endpoint slices. The process of these observations need not itself be Markov.
 
 ### 2. The normalized row and the finite threshold
 
@@ -76,7 +82,7 @@ With spatial probability Haar \(dx\), write \(d\rho=a(x)^2dx,\ a(x)^2=T^m(x,x)/Z
 \]
 The projected transfer makes it invariant under gauges at each end separately. The composition law gives unit row norm. Its pointwise nonnegativity and Cauchy give precisely the inner-product range used in (4). As an operator with reference \(\rho\), the kernel is unitarily conjugate to \(T^r/\sqrt{Z_m}\). Applying its norm bound to the constant function shows \(b\le1/S_m=e^{-z}\). In particular \(v\ge p=1-e^{-z}\).
 
-Assume \(D_h\le1/50,\ K_m\ge1/20\). The argument in YM-R280 Section 5 gives \(p>19/40\). Briefly \(S_{2m}\ge1\) gives \(p>1/41\). Bounding each nonprincipal \((\lambda_i/\lambda_0)^m\) by \(S_m-1\) gives
+Assume \(D_h\le1/50,\ K_m\ge1/20\). The argument in YM-R280 Section 5 gives \(p>19/40\). Briefly \(S_{2m}\ge1\) gives \(p>1/41\). In \(S_{m+r}=\sum x_i^{3/2}\) with \(x_i=(\lambda_i/\lambda_0)^m\), bound each nonprincipal \(\sqrt{x_i}\) by \(\sqrt{S_m-1}\). This gives
 \[
    1-e^{-D_h}\ge p(1-\sqrt{p/(1-p)}).
 \]
@@ -88,7 +94,11 @@ The identification uses the same equilibrium marginal, spatial size and time-ref
 \[
         I_{\rm slice}(s_*)>2p^2/9>2(19/120)^2=361/7200.
 \]
-In particular \(360/7200=1/20\) suffices in (1). By the second line of (4) one could instead ask for \(I(X_0:W_{s_*/2})\le19/120\), an observation with the full field on its second side.
+Projecting the conditional mean as just after (4) improves this. Indeed by conditional Cauchy with the centered feature at time \(s_*\),
+\[
+ I_{\rm slice}(s_*)\ge U(s_*)^2/v>v/9\ge p/9>19/360 .
+\]
+This leaves a margin of \(1/360\) over \(1/20\) in (1). By the second line of (4) one could instead ask for \(I(X_0:W_{s_*/2})\le19/120\), an observation with the full field on its second side.
 
 ### 3. A lower bound uniform in the log trace
 
@@ -118,7 +128,7 @@ For \(s=\tau m^2/t\) use
 \[
                    L_\tau=(4+252\tau/25)\delta .
 \]
-The following finite implication does not require the finite pressure threshold. If \(L_\tau\le1/2\), then
+For even \(m\ge4\) the next implication replaces the pressure hypothesis by the time-dependent condition \(L_\tau\le1/2\), which entails \(\delta\le1/8\). Under that condition
 \[
  \boxed{\qquad
      I_{\rm slice}(s)\ge
@@ -129,13 +139,13 @@ Indeed the opposite Euclidean row correlation \(M\) of the centered feature sati
 \[
                  v-U(s)\le (2+C)\Delta\le L_\tau.
 \]
-This part uses only \(m\ge4\) even. In (4) set \(a'=b+U(s)\ge1-L_\tau\). The binary divergence is at least \(a'\log(1/b)-h_2(a')\), which is at least \((1-L_\tau)z-h_2(L_\tau)\). Apply (5). At \(b=1\) one has \(z=K_m=0\) and the assertion is trivial. Divide by \(K_m\ge1/20\) before sending \(L_\tau\) and \(D_h\) to zero to obtain (3).
+This part uses only \(m\ge4\) even. In (4) set \(a'=b+U(s)\ge1-L_\tau\). The binary divergence is at least \(a'\log(1/b)-h_2(a')\), which is at least \((1-L_\tau)z-h_2(L_\tau)\). Apply (5). If \(z=0\), positivity gives \(K_m=D_h=0\), and \(b=1\) also implies \(z=0\), and the assertion is trivial. Divide by \(K_m\ge1/20\) before sending \(L_\tau\) and \(D_h\) to zero to obtain (3).
 
 Even at a fixed pressure threshold one can allow any longer **fixed** heat time with a smaller target. In the setting of Section 2, Jensen for the spectral probability of the centered feature gives
 \[
  U(\tau s_*)/v \ge (U(s_*)/v)^\tau > 3^{-\tau}\quad (\tau\ge1).
 \]
-For \(0<\tau<1\) use monotonicity. Hence \(2(19/40)^2 3^{-2\max(1,\tau)}\) suffices as the information threshold at time \(\tau s_*\) in place of \(1/20\) at \(s_*\). For \(\tau\) growing at fixed pressure this lower bound can vanish.
+For \(0<\tau<1\) use monotonicity. Hence \((19/40) 3^{-2\max(1,\tau)}\) suffices by \(I_{\rm slice}(s)\ge U(s)^2/v\) as the information threshold at time \(\tau s_*\) in place of \(1/20\) at \(s_*\). For \(\tau\) growing at fixed pressure this lower bound can vanish.
 
 ## Not done / not checked
 
