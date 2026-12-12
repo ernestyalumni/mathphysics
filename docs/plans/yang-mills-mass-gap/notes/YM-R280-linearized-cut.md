@@ -68,7 +68,7 @@ Use two lists \(B_i^-,B_i^+\) of \(6V\) unit quaternions in the following frames
        1\le i<r & C_i &G_i\cdot C_{i+1}
  \end{array}
 \]
-At the first cut \(G_0\) is included in the inner bank. At all other cuts \(G_i\) is in the outer bank. In both cases the crossing factor in the unnormalized weight is proportional to \(\exp(t B_i^-\cdot B_i^+)\), with the remaining factors internal to the two banks. This follows by writing each crossing plaquette as the quaternion inner product after transport. There is one such plaquette per spatial link per arm.
+At cut zero, \(\langle G_0^{-1}\cdot C_0,C_1\rangle=\langle C_0,G_0\cdot C_1\rangle\) by orthogonality, with the duplication convention. At the first cut \(G_0\) is included in the inner bank. At all other cuts \(G_i\) is in the outer bank. In both cases the crossing factor in the unnormalized weight is proportional to \(\exp(t B_i^-\cdot B_i^+)\), with the remaining factors internal to the two banks. This follows by writing each crossing plaquette as the quaternion inner product after transport. There is one such plaquette per spatial link per arm.
 
 For a real log amplitude \(a\), observe
 \[
@@ -81,7 +81,7 @@ For any integrable invariant \(h(X)\), the two endpoint predictions at this cut 
  \mathbb E[h(X)\mid B_i^-]=\mathbb E[h(X)\mid C_i],\qquad
  \mathbb E[h(X)\mid B_i^+]=\mathbb E[h(X)\mid C_{i+1}].             \tag{5}
 \]
-For the first cut the transported old fields each determine the orbit of \(X\), and the new fields are \(C_1\). Otherwise the first identity is immediate. For the second, site gauges on level \(i\) multiply \(G_i\) on the left by arbitrary independent site rotations on both arms while fixing \(C_{i+1}\) and \(h(X)\). Averaging over those rotations makes \(G_i\) independent probability Haar given \((C_{i+1},h(X))\). The conditional mean given \(C_{i+1}\) is invariant under its site gauges and so is readable from \(B_i^+\). For the last cut a single transported copy suffices to read the orbit of \(Y\). These arguments require \(r\ge2\), so the two frames used at level one are distinct.
+For the first cut the transported old fields each determine the orbit of \(X\), and the new fields are \(C_1\). Otherwise the first identity is immediate. For the second, site gauges on level \(i\) multiply \(G_i\) on the left by arbitrary independent site rotations on both arms while fixing \(C_{i+1}\) and \(h(X)\). Averaging over those rotations makes \(G_i\) independent probability Haar given \((C_{i+1},h(X))\). The conditional mean given \(C_{i+1}\) is invariant under its site gauges and so is readable from \(B_i^+\). For the last cut a single transported copy suffices to read the orbit of \(Y\). These arguments require \(r\ge2\), so that level one has two distinct slices and the gauges on the final inner level still fix the source.
 
 The spatial process in levels, with the crossing variables, is Markov by the product of the bank factors over the successive layers. For \(i\ge1\), future crossings and fields are conditionally independent of \(h(X)\) given \(C_i\). At \(i=0\) an invariant \(h(X)\) is determined by \(B_i^-\). Thus the observation is a channel from \(B_i^-\) as far as the tilted-to-original likelihood is concerned. It further predicts \(B_i^+\) by the conditional independence just proved.
 
@@ -92,7 +92,7 @@ Let \(h\ge0,\ \int h\,d\rho=1\) be invariant with finite entropy. Put \(d\nu=h(X
  g_{i,a}(z)=\mathbb E_\mu[h(X)\mid Z_{i,a}=z],\qquad
  d_i(a)=D(\nu_{Z_{i,a}}\Vert\mu_{Z_{i,a}}).
 \]
-The densities of the Gaussian mixtures are strictly positive. We have
+The densities of the Gaussian mixtures are strictly positive. The derivative identity below uses a tilt in the inner bank alone. A tilt involving both banks need not preserve the outer law conditional on the observation. The entropy telescope also uses (5) for this particular tilt. We have
 \[
  d_i'(a)=\mathbb E_{\nu,N_i}|\nabla_z\log g_{i,a}(Z_{i,a})|^2,\qquad
  \int_{\mathbb R}d_i'(a)\,da=D_i-D_{i+1}.                           \tag{6}
@@ -111,7 +111,7 @@ Let \(w(a)\) be the even compactly supported probability density from YM-R273 Se
 \[
   \mathcal B(u)=\sum_i p_i \int w(a)\mathbb E_{N_i}u_{i,a}(Z_{i,a})\,da .
 \]
-For smooth invariant tests of the Gaussian outputs with uniformly bounded gradients and bounded values at zero on the amplitude range, we will use
+For smooth invariant tests of the Gaussian outputs with gradients bounded by \(C_1 e^{C_2|z|}\) and uniformly bounded values at zero on the compact amplitude range, we will use
 \[
  |d\mathcal B(u)|^2\le tQ_0\sum_i p_i^2
                    \int_{\operatorname{supp} w}
@@ -127,7 +127,7 @@ For instance \(\Psi=\mathcal B(\log g)\) satisfies
  \int e^\Psi d\mu\le1,\qquad
  \int(\log h(X)-\Psi)d\nu\le D_0-D_r .
 \]
-The energy follows from (6)–(7), the exponential from Jensen and the last inequality from \(d_i(a)\ge D_{i+1}\). The square-root version \(W=\mathcal B(\sqrt g)\) has
+The energy follows from (6)–(7), the exponential from Jensen and the last inequality from \(d_i(a)\ge D_{i+1}\ge D_r\). The square-root version \(W=\mathcal B(\sqrt g)\) has
 \[
  \mathcal E(W)\le(tQ_0/4)\sum_i p_i^2(D_i-D_{i+1}),\qquad
  \|\sqrt{h(X)}-W\|_2^2\le D_0-D_r .
@@ -218,7 +218,7 @@ which proves (2) as \(B\) commutes with \(P\). In particular, with \(V_s=\langle
  \frac{V_s}{v}\ge\frac{1-\alpha}{1-\alpha+K(C)\alpha},
           \qquad \alpha=\Delta/v\le1-(M/v)^2 .                    \tag{11}
 \]
-Use Jensen on the spectral measure of \(P^2\), since \(y/[y+K(1-y)]\) is increasing and convex on \([0,1]\) for \(K\ge1\), and then Cauchy. This includes vector features.
+In particular \(M=\langle f,Pf\rangle\ge0\). Use Jensen on the spectral measure of \(P^2\), since \(y/[y+K(1-y)]\) is increasing and convex on \([0,1]\) for \(K\ge1\), and then Cauchy. This includes vector features.
 
 The resolvent loss is at most \(K(C)\Delta\). For \(x\ge0\),
 \(1-e^{-x}\le 2(1-(1+x/2)^{-1})\), since \(e^{-x}\ge(2-x)/(2+x)\) by differentiation on \([0,2]\) and positivity after that. This proves (3), using also \(I-P^2\preceq2(I-P)\). It gives a loss of order \(D_h\) at any fixed \(s=\tau m^2/t\) for the normalized row below. For a zero-one bit the factor \(2(v-M)\) equals the opposite disagreement probability, so (3) applies without smoothing an indicator by hand.
