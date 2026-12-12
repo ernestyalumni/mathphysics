@@ -1,0 +1,22 @@
+# YM-R134B. Bounded single-step Wilson sources
+
+## Objective
+
+Establish a centered estimate for a concrete subclass of Wilson spatial sources using the YM-R134S strip condition. Eliminate the reflected fourth-moment assumption for the subclass. Work at the frozen R134S source revision or a descendant preserving the checked files.
+
+## Inputs
+
+Let \(K\) be the graph Wilson transfer on the native spatial slice. Use a pulse \(A_i(X,Y)=f_i(X)K(X,Y)\), where \(f_i\) is a continuous complex function on the spatial links with a bound \(B_i\) fixed before choosing the regulator. The sampled pulse must be the actual \(\operatorname{diag}(f_i)K\) at the common tags. At positive elementary length \(m\) and native period \(2n\), test the two shifts \(0,2m\), unit source width and a reflection separation fitting both tours.
+
+Assume \(m\to\infty\) and \(n/m\to\infty\), the same frequent Wilson raw seed \(50 X^2\le53Y\) at nonnegative coupling as in YM-R134S, and simultaneous approximation of first and second moments by exact closed integral words at late regulators. Use nonnegative coupling eventually if necessary. Give the exact quantifiers. No contraction or fourth bound on these functions may enter as an assumption.
+
+## Predictions and decision rule
+
+1. Wilson transfer entries are nonnegative real numbers. For any Hermitian transfer with these entries, domination in absolute value by \(C K^d\) should multiply along concatenated words, and taking the adjoint should preserve the bound.
+2. The reflected ratio for an ordered pair should be bounded by \(B_i^2 B_j^2\). Require a proof for the common quadrature of the actual Wilson transfer. This bound must remain independent of the period and the number of tags.
+3. The raw seed should imply the centered source estimate at the two shifts with coefficient \((99/100)^2\). The statement must involve only first and second source integrals and fixed pointwise bounds, with no separate fourth-moment convergence assumption.
+4. Use the approved offline Lean image. Require a clean source replay with only standard axioms, checksums, and a bounded static review path. Mark any unproved steps.
+
+## Boundary
+
+No lattice measurement is planned. A bounded single-step spatial observable need not be a smeared continuum source. This packet supplies no frequent seed, physical spectrum, support exclusion, uniqueness or mass-gap conclusion.
