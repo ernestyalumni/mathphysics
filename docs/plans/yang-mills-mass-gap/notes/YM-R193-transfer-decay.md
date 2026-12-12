@@ -60,7 +60,7 @@ The spatial to spatial change thus has norm at most \(2tc_1\) by the row and col
 \]
 The last inequality uses \(c_{1/2}\le c_1/4\). Differentiating the squared norm of a weighted heat solution gives \(\|W e^{-s\mathcal A}W^{-1}\|\le e^{s\psi(k)}\). No positive lower bound on the full one-form operator was used.
 
-The scalar gap in (1) gives \(\|e^{-s\mathcal A} dG\|_2\le e^{-s/C}\|dG\|_2\) by the intertwining and scalar spectral expansion. Hence
+The scalar gap in (1) gives \(\|e^{-s\mathcal A} dG\|_2\le e^{-s/C}\|dG\|_2\) by intertwining. Indeed the squared norm on the left for scalar eigenvalues \(\nu_i>0\) and coefficients \(G_i\) is \(\sum_i\nu_i e^{-2s\nu_i}|G_i|^2\). Only the unweighted estimate here uses exact forms. Hence
 \[
  \begin{split}
  {\rm Cov}(F,G)&=\int_0^\infty\langle dF,e^{-s\mathcal A}dG\rangle\,ds,\\
@@ -112,13 +112,13 @@ For each excited \(j\) take \(f=\psi_j/\psi_0\). This is smooth with bounded der
  \prod_{i=0}^{J-1}D(x_i,h_i\cdot x_{i+1})
              \prod_{i=0}^{J} dx_i\prod_{i=0}^{J-1}dh_i .            \tag{7}
 \]
-Indeed the omitted periodic portion supplies \(T^{H-J}(x_J,x_0)\). After dividing by \(\lambda_0^{H-J}\) this tends to \(\psi_0(x_J)\psi_0(x_0)\) in Hilbert–Schmidt norm by the spectral expansion, and \(S_H\to1\). Bounded functions of the fixed block, including the squared gradients of smooth tests, pass to the limit. Thus (1) holds for such tests in (7) with the same \(C\). This passage does not require a Poincaré estimate for an arbitrarily pinned law.
+Indeed the omitted periodic portion supplies \(T^{H-J}(x_J,x_0)\). After dividing by \(\lambda_0^{H-J}\) this tends to \(\psi_0(x_J)\psi_0(x_0)\) in Hilbert–Schmidt norm. The squared error \(\sum_{j\ge1} r_j^{2(H-J)}\) tends to zero by trace summability at fixed \(J\), and \(S_H\to1\). Bounded functions of the fixed block, including the squared gradients of smooth tests, pass to the limit. Thus (1) holds for such tests in (7) with the same \(C\). This passage does not require a Poincaré estimate for an arbitrarily pinned law.
 
 The slice process has stationary density \(\pi=\psi_0^2\) against Haar and reversible transition operator \(Qf=T(\psi_0 f)/(\lambda_0\psi_0)\). Conditional on the slices the temporal layers are independent with the weights in (7). For a single crossing write \(X=X_i,\ Y=X_{i+1}\) and \(Y'=h_i\cdot Y\). Changing variables in (7) at \(J=1\) makes \(h_i\) independent of \((X,Y')\), and the pair has density
 \[
               \psi_0(x)D(x,y')\psi_0(y')/\lambda_0 .                \tag{8}
 \]
-For the ratio eigenfunction \(f=\psi_j/\psi_0\), \(j\ge1\), write \(r=r_j\). Then \(\mathbb E_\pi f=0,\ \mathbb E_\pi f^2=1,\ Qf=rf\). By invariance and (8), \(\mathbb E[f(X)\mid Y']=r f(Y')\).
+For the ratio eigenfunction \(f=\psi_j/\psi_0\), \(j\ge1\), write \(r=r_j\). Then \(\mathbb E_\pi f=0,\ \mathbb E_\pi f^2=1,\ Qf=rf\). By (8), the conditional density of \(X\) is \(\psi_0(x)D(x,Y')/(\lambda_0\psi_0(Y'))\). On these invariant eigenfunctions \(D\psi_j=T\psi_j\), so \(\mathbb E[f(X)\mid Y']=r f(Y')\).
 
 **Interpolation.** For real \(s\) put
 \[
