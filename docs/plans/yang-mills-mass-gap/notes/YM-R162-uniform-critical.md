@@ -16,7 +16,7 @@ Write \(D_N\) for the scalar periodic Laplacian determinant with the constant mo
                                             +O(t^{-\epsilon}).       \tag{1}
  \end{aligned}
 \]
-The expectation is against the ordinary Wilson probability. For the strip \(B=(b,2b,2b,2b)\) and cube \(C=(2b,2b,2b,2b)\) set \(K_b=2\log Z_B-\log Z_C\). The normalization cancels. In this range
+The expectation is against the ordinary Wilson probability. For the strip \(B=(b,2b,2b,2b)\) and cube \(C=(2b,2b,2b,2b)\) set \(K_b=2\log Z_B-\log Z_C\). The normalizing powers of \(j\) cancel since \(W_C=2W_B\). In this range
 \[
  \begin{aligned}
  K_b(t)&=\tfrac32\log t+\log\log t+
@@ -66,7 +66,7 @@ The nonzero-mode gauge line is \(w\), while the allowed \(v\)'s form \(z^\perp\)
 \]
 Indeed for \(1\le k_i\le N_i-1\), the real part of \(\bar z_i w_i\) is
 \(4\sin(\pi k_i/N_i)\sin(\pi k_i/N_i+\sigma\alpha_i)\cos(\sigma\alpha_i)\).
-The shifted argument has distance from either endpoint of \([0,\pi]\) at least \(0.45\) times the original distance. Sine concavity and \(\cos(0.55\pi/2)>1/2\) give at least \((9/40)|z_i|^2\). Zero components of \(z\) contribute zero to this inner product. The upper estimate follows from \(|w-z|\le C/b\).
+The shifted argument has distance from either endpoint of \([0,\pi]\) at least \(0.45\) times the original distance. Writing \(r,r'\) for the two nearest-end distances, \(\sin r'\ge\sin(0.45r)\ge0.45\sin r\) by monotonicity and concavity on \([0,\pi/2]\). This and \(\cos(0.55\pi/2)>1/2\) give at least \((9/40)|z_i|^2\). Zero components of \(z\) contribute zero to this inner product. The upper estimate follows from \(|w-z|\le C/b\).
 
 For a flat background the linearized face curl of a link variation \(u\) at this mode has components \(w_j u_i-w_i u_j\), up to signs and isometries. This follows by differentiating the four factors in a plaquette, with the two constant transports commuting. Since the price is half the squared quaternion distance to one, the Hessian on \(v\) is the compression of \(\lambda I-ww^*\) to \(z^\perp\). Its eigenvalues are \(\lambda,\lambda,p^2\), so it is bounded below by \(cb^{-2}I\). The nonzero-mode Jacobian in (4) is \(p\). The quotient by the square root of this Hessian determinant is therefore exactly \(\lambda^{-1}\) per mode and color. These products use all ordinary nonzero indices and all three weights once. Complexification preserves real determinants and singular values with multiplicities, including self-opposite indices.
 
@@ -107,7 +107,7 @@ Set \(L=(\log t)/t\), \(s=A W L\) for a large absolute \(A\). The region \(S>s\)
 \]
 Indeed \(D_N\le16^{W-1}\) and \(B_N(t)\ge\exp(-C W\log t)\). We will also use this observation with any fixed positive multiple of \(s\), increasing \(A\) in advance.
 
-Every configuration with \(S\le s\) in the support of the sign weight is near a based gauge transform of a commuting constant field. To quantify this, fix the ordinary open tree of increasing coordinate paths. In tree gauge, a link differs from one, or from \(H_i\) for a wrapping link, by at most \(Cb^2\sqrt S\). For an ordinary link sort the path with that link appended. For a wrapping link reorder the appended path to put a full \(i\)-run first and then the tree path to the head. Both words have the same step counts on the lift, and at most \(Cb^2\) neighboring swaps suffice. Each costs at most \(C\sqrt S\). Also, interchanging the two whole coordinate runs in the based \(ij\) plane uses its \(N_i N_j\) distinct faces once each. Cauchy gives
+Every configuration with \(S\le s\) in the support of the sign weight is near a based gauge transform of a commuting constant field. To quantify this, choose paths from zero which first take all the steps in direction one, then two, then three, then four, without wrapping. Prefixes agree, so their union is a spanning tree. Write \(g_x\) temporarily for the tree transport to \(x\) and transform links by \(g_x U_{x,i}g_{x+i}^{-1}\). This sends tree links to one. In tree gauge, a link differs from one, or from \(H_i\) for a wrapping link, by at most \(Cb^2\sqrt S\). For an ordinary link sort the path with that link appended, requiring only \(O(b)\) swaps of the final step. For a wrapping link reorder the appended path to put a full \(i\)-run first and then the tree path to the head. Both words have the same step counts on the lift, and at most \(Cb^2\) neighboring swaps suffice. Each costs at most \(C\sqrt S\). Also, interchanging the two whole coordinate runs in the based \(ij\) plane uses its \(N_i N_j\) distinct faces once each. Cauchy gives
 \[
       |H_i H_j-H_j H_i|\le C b\sqrt S.
 \]
@@ -146,9 +146,9 @@ Compare at each \(a\) with the commuting \(\tilde a\) of (10), making a measurab
            &\le C b^7(L^{1/4}+b^3 L^{1/2}).                          \tag{11}
  \end{split}
 \]
-The first bound uses the exact stationarity and the Hessian comparison. For the second use the trivializations in (4) at the two points. The operator-norm change of the chart derivative is \(O(|a-\tilde a|+\|v\|)\) by the local link formula. In particular each gauge column changes by \(O(\max_i|a_i-\tilde a_i|+\max_e|v_e|)\) with bounded row and column incidence. Repeating the four constant variations with the \(\sqrt W\) scaling gives the same operator bound on those columns. Multiplying by the inverse bound \(Cb^3\) and the dimension \(O(b^4)\) bounds the log determinant change, since a relative matrix perturbation of norm \(d<1/2\) changes all singular values of the relative map by at most \(d\). The sign weight differs **additively** from \(\prod_i\chi(\exp N_i a_i)\) by \(O(\sqrt b\,\|v\|)\).
+The first bound uses the exact stationarity and the Hessian comparison. For the second use the trivializations in (4) at the two points. Use the scaled product metrics of (3) for operator norms and put \(\delta=|a-\tilde a|+\max_e|v_e|\) with unscaled coordinate differences. The operator-norm change of the chart derivative is \(O(\delta)\) by the local link formula, and \(Cb^3\delta<1/2\) in this range for all sufficiently large \(t\). In particular each gauge column changes by \(O(\max_i|a_i-\tilde a_i|+\max_e|v_e|)\) with bounded row and column incidence. Repeating the four constant variations with the \(\sqrt W\) scaling gives the same operator bound on those columns. Multiplying by the inverse bound \(Cb^3\) and the dimension \(O(b^4)\) bounds the log determinant change, since a relative matrix perturbation of norm \(d<1/2\) changes all singular values of the relative map by at most \(d\). The sign weight differs **additively** from \(\prod_i\chi(\exp N_i a_i)\) by \(O(\sqrt b\,\|v\|)\).
 
-Here are details of the error accounting. The domain \(S_*\le c_0 s\) under the angle bounds is contained in our parameter domain and in \(S\le s\) for a sufficiently small absolute \(c_0\), by the lower bound on \(Q\) and (11). Conversely, on our domain \(S\le s\) implies \(S_*\le 2s\), since \(|S-S_*|\le o(1) v^{\mathsf T}Qv\). For \(S_*\le2s\) with \(C_*\) chosen large enough,
+Here are details of the error accounting. In particular (11) and \(Q\ge cb^{-2}I\) give \(S=S_0+(\tfrac12+o(1))v^{\mathsf T}Qv\) uniformly on the domain. The domain \(S_*\le c_0 s\) under the angle bounds is contained in our parameter domain and in \(S\le s\) for a sufficiently small absolute \(c_0\), by the lower bound on \(Q\) and (11). Conversely, on our domain \(S\le s\) implies \(S_*\le 2s\), since \(|S-S_*|\le o(1) v^{\mathsf T}Qv\). For \(S_*\le2s\) with \(C_*\) chosen large enough,
 \[
  t|S-S_*|\le C b^6(\log t)(L^{1/4}+b^3L^{1/2}).
 \]
@@ -191,13 +191,24 @@ The Gaussian average of \(t v^{\mathsf T}Qv/2\) is exactly \(q/2\). We obtain
                                                                         \tag{14}
  \end{aligned}
 \]
-For the errors use (12) and the unweighted angular-box integral \(O(t^{-3}\log t)\) proved next. This leaves room for \(\epsilon=1/128\).
+For the errors use (12) and the unweighted angular-box integral \(O(t^{-3}\log t)\) proved next. The displayed errors are after division by \(P_N\), including the factor sixteen. For clarity the following quantities have to tend to zero.
+
+| Step | Sufficient bound up to absolute factors |
+|---|---|
+| Coverage distance in (8) divided by the image radius | \(b^{12}L^{1/2}+b^9L^{1/4}\) |
+| Scaled collinear displacement in (10) divided by the parameter radius | \(b^5 L^{1/4}\) |
+| Injectivity distance divided by the parameter radius | \(b^{17/2}L^{1/2}\) |
+| Relative quadratic perturbation in (9) and (11) | \(b^2(L^{1/4}+b^3 L^{1/2})\) |
+| Log Jacobian change in (11) | \(b^7(L^{1/4}+b^3 L^{1/2})\) |
+| Insertion error in (12), after angular integration and removal of \(t^{-3}\) | \(b^{11}L^{1/4}(\log t)^3\) |
+
+The last requirement costs the largest power against \(t^{1/4}\). At \(b\le t^{1/48}\) it gives \(t^{-1/48}(\log t)^{13/4}=O(t^{-1/128})\). We keep slack in both exponents.
 
 ### 6. The critical integral to the next term
 
 Put \(x=(2t)^{-1/2}\), \(y=r\Omega\) with \(\Omega\in S^{11}\) regarded as a \(3\times4\) matrix. On the sphere the zeros of \(f\) are the rank-one matrices
 \(\mathcal M=\{n u^{\mathsf T}:n\in S^2,\ u\in S^3\}\).
-This parametrization is isometric locally for the product metric and two-to-one, so the induced volume is \(4\pi^3\). The polynomial \(f\) is the sum of squared two-row two-column minors. In coordinates with \(n,u\) first coordinate vectors its quadratic part normal to \(\mathcal M\) on the sphere is the Euclidean squared norm of the remaining \(2\times3\) submatrix. The six-dimensional normal bundle has a fixed smooth tubular neighborhood. In its normal coordinate \(z\) the phase is \(|z|^2+O(|z|^3)\), with Jacobian \(1+O(|z|)\), uniformly along the compact submanifold.
+This parametrization is isometric locally for the product metric and two-to-one, so the induced volume is \(4\pi^3\). The polynomial \(f\) is the sum of squared two-row two-column minors. In coordinates with \(n,u\) first coordinate vectors its quadratic part normal to \(\mathcal M\) on the sphere is the Euclidean squared norm of the remaining \(2\times3\) submatrix. For a global check write \(\sigma_1\ge\sigma_2\ge\sigma_3\) for the singular values. On the unit sphere a rank-zero matrix is impossible and the closest unit rank-one matrix has squared Frobenius distance \(2(1-\sigma_1)\), by maximizing \(n^{\mathsf T}\Omega u\). The sum of squared minors equals \(\sum_{i<j}\sigma_i^2\sigma_j^2\) by orthogonal invariance of the exterior-square norm. Thus \(f\ge\sigma_1^2(1-\sigma_1^2)\ge\operatorname{dist}(\Omega,\mathcal M)^2/6\) since \(\sigma_1^2\ge1/3\). The six-dimensional normal bundle has a fixed smooth tubular neighborhood. In its normal coordinate \(z\) the phase is \(|z|^2+O(|z|^3)\), with Jacobian \(1+O(|z|)\), uniformly along the compact submanifold.
 
 For any Lipschitz function \(B\) on the sphere and \(0<\eta\le1\), write \(\|B\|_*=\|B\|_\infty+\operatorname{Lip}(B)\). Then
 \[
@@ -237,7 +248,7 @@ up to the same error for extending to zero. There is no extra leading term of th
                 \pi^{-3}\int_0^{R_0}\!\!\int_{\mathcal M}
                                 B_r\,dV\,\frac{dr}{r}.
 \]
-It is uniformly bounded. Since \(2\log(1/x)=\log t+\log 2\), the two integrals in (14) are respectively
+It is uniformly bounded and independent of \(t\). Since \(2\log(1/x)=\log t+\log 2\), the two integrals in (14) are respectively
 \(\pi^6 x^6(\log t+\gamma_N+O(\sqrt x))\)
 and \(\pi^6 x^6(-1+O(\sqrt x))\).
 
@@ -263,7 +274,7 @@ The complete products of section 3 give \(D_C/D_B^2=4/(b^2\Phi_b(2b))\). At zero
        =\tfrac32+\frac2{\log t+\gamma_B}
                     -\frac1{\log t+\gamma_C}+O(t^{-\epsilon}),
 \]
-as claimed.
+as claimed. The coefficient at order \(1/\log t\) in the cost after subtracting the leading logarithms and the aspect constant is \(2\gamma_B-\gamma_C\). The coefficient at order \(1/(\log t)^2\) in the scaled slope is its negative, obtained by expanding the exact inserted estimate.
 
 ### 8. Relation to earlier work
 
