@@ -35,3 +35,12 @@ The registered sample at $B=32$ (16 pairs of $1024$ draws) was too small for the
 
 - Reducer: [`ledger/evidence/YM-N20r/reduce_claude.rs`](../ledger/evidence/YM-N20r/reduce_claude.rs), standard-library Rust with `zstd -dc`. Usage: `reduce_claude RAW_DIR 6`. It runs in under one second.
 - Output: [reduction-n6.txt](../ledger/evidence/YM-N20r/reduction-n6.txt); hashes of the $80$ inputs: [raw-n6.sha256](../ledger/evidence/YM-N20r/raw-n6.sha256).
+
+## Comparison with the author's reduction (added after the commit `e9d8bf9d`)
+
+Opened afterwards: the author's primary output `primary-n6.txt` of the run.
+
+- **Every estimate agrees.** The joint mean weight $0.955680639926$, its error $0.003550262477$ and the interval $[0.942189642513,0.969171637339]$ agree, and so do the winding-only comparator, the paired difference, both product nulls, the crossed prevalence $0.523620605469$, the five hot–cold differences, the gate outcomes (Haar passes, precision fails) and the classification INCONCLUSIVE_GATES on both lines.
+- **One difference of reading, without effect.** The hot–cold limits of the author are slightly larger ($0.02859$ against $0.02790$ for the joint weight, $0.02713$ against $0.02593$ for the comparator). The author applies the error envelope of the design (the largest of the pair and batch errors) to each start group; this reduction used the standard error of the group's pair means. The design's words "combined independent-group standard errors" admit either reading. Both pass by a factor of more than twenty.
+
+No defect was found.
