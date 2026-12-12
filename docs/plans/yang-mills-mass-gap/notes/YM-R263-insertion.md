@@ -37,7 +37,7 @@ In particular \(J<(1-e^{-1/40})/2\) suffices for \(K_m<1/20\). For the local tes
 \]
 The constant \(C\) uses only a uniform **ordinary** plaquette estimate and an elementary one-link integral, given in Section 4. No such plaquette estimate for the deformed ensembles is assumed. The extra decay in \(m/n\) pays for the long time periods at the same spatial size.
 
-For the one-step slope \(D\) we give a finite list of periods, with no top eigenvalue in the test. For example, \(R(n,h)\le Ah/(C n^2 V)\) on the list in Section 5 gives \(D\le13A+\eta\) for any prescribed \(\eta>0\). There is no need for decay of \(A\) in the physical multiplier in this last statement. A slope bound by itself does not prove a trace bound. YM-R258 combines it with a projected observable on the actual field.
+For the one-step slope \(D\) we give a finite list of periods, with no top eigenvalue in the test. For example, \(R(n,h)\le Ah/(C n^2 V)\) on the list in Section 5 gives \(D\le13A+\eta\) for any prescribed \(\eta>0\), taking a power of two \(H\ge\max(4,2\sqrt A)\), \(m\ge2H\) and the dyadic stopping period \(Q\ge\max(2,24mtV/\eta)\) there. There is no need for decay of \(A\) in the physical multiplier in this last statement. A slope bound by itself does not prove a trace bound. YM-R258 combines it with a projected observable on the actual field.
 
 ## Labels
 
@@ -80,6 +80,8 @@ In particular
 \[
                   I(n,h)\le1-e^{-B(n,h)/2}\le2I(n,h).              \tag{4}
 \]
+One can strengthen the right inequality of (4) to \(1-e^{-B/2}\le I/\log 2\). Indeed the difference \(k(a)-(\log2)(1-\sqrt{1-a^2})\) vanishes at 0 and 1. At \(a=\tanh u,\ u>0\) its derivative in \(a\) has the sign of \(u/\sinh u-\log2\), decreasing through zero once. The difference is therefore nonnegative. The weaker constant in (4) suffices below.
+
 If \(I(n,h)\le1/4\), this gives \(B(n,h)\le8I(n,h)\), by \(-\log(1-x)\le x/(1-x)\). The experiment requires ordinary normalized rings only. Computing the information can itself be difficult.
 
 ### 2. A local path with a normalized endpoint
@@ -142,7 +144,7 @@ Bounded prices at each finite input justify all differentiations. The endpoints 
              B(n,h)\le 2{\cal L}(n,h)^2
                          \quad\text{if }{\cal L}(n,h)^2\le1.        \tag{8}
 \]
-The second inequality again uses \(-\log(1-x)\le x/(1-x)\). In the opposite direction \(B(n,h)\ge0\) is automatic. One can also mark the halves with different parameters \(s,v\). Their normalization is \(\langle U_s,U_v\rangle_{\rm HS}\), so the mixed derivative of its log is \({\rm Cov}_{s,v}(S,S')\). Integrating over the unit square gives exactly \(B(n,h)\). The diagonal construction (8) needs only identical parameters.
+The second inequality again uses \(-\log(1-x)\le x/(1-x)\). In fact \(B\le{\cal L}^2/(1-{\cal L}^2/2)\) in the same range, giving \(B\le(8/7){\cal L}^2\) when \({\cal L}^2\le1/4\). In the opposite direction \(B(n,h)\ge0\) is automatic. One can also mark the halves with different parameters \(s,v\). Their normalization is \(\langle U_s,U_v\rangle_{\rm HS}\), so the mixed derivative of its log is \({\rm Cov}_{s,v}(S,S')\). Integrating over the unit square gives exactly \(B(n,h)\). The diagonal construction (8) needs only identical parameters.
 
 In the tested conditional mean one can first take the interior conditional expectation of \(S\) given any larger set of coordinates containing \(X,Y\), by the tower property. Adding any correction that depends only on that half and has zero conditional expectation given \(X,Y\) preserves (7) for the mirrored marks. For example a weighted divergence in a strictly interior Haar link integrates to zero by integration by parts with the full local Gibbs weight. The variance normalization in the next section is for the original derivative mark.
 
@@ -155,9 +157,14 @@ Here is the exact ordinary plaquette hypothesis. On the two periodic Wilson ring
        t\,\mathbb E c_p\le C_P
           \qquad\text{for every positive plaquette }p.             \tag{9}
 \]
-For uniform conclusions use a common \(C_P\) for all such inputs. At \(t\ge1\), periods at least three and \((\log t)/(2m)\le A_0\), YM-R174 (4) gives (9) with \(C_P=2C_{1/2,A_0}\). Indeed use a single face at exponential parameter \(1/2\) and Jensen. In the volume estimate of that note one can take any fixed spatial direction of length \(2m\) as the direction in which the seam is dropped. Thus this bound works also for arbitrarily long time periods at the given spatial size. It covers \(t\sim a_0\log M,\ m=LM\) at fixed \(L\) on fine meshes. No estimate of this type for the intermediate weights in (5) is used.
+For uniform conclusions use a common \(C_P\) for all such inputs. At \(t\ge1\), periods at least three and \((\log t)/(2m)\le A_0\), YM-R174 (4) gives (9) with \(C_P=2C_{1/2,A_0}\). Indeed the quaternion real part there equals the fundamental real trace divided by two. Use a single face at exponential parameter \(1/2\) and Jensen. For \(0<t<1\) take \(C_P=2\) by the deterministic price bound. In the volume estimate of that note one can take any fixed spatial direction of length \(2m\) as the direction in which the seam is dropped. Thus this bound works also for arbitrarily long time periods at the given spatial size. It covers \(t\sim a_0\log M,\ m=LM\) at fixed \(L\) on fine meshes. No estimate of this type for the intermediate weights in (5) is used.
 
-Write \(\alpha=\mathbb E_t(\operatorname{ReTr}g/2)\) for one link with density \(e^{-t(1-\operatorname{ReTr}g/2)}/j(t)\). Then \(0\le\alpha<1\) by symmetry of the Haar coordinate before tilting. There is a numerical \(C_J\) with \(t(1-\alpha)\le C_J\) for \(t\ge1\). One may use \(C_J=2\sup_{t\ge1}j(t/2)/j(t)<\infty\), by \(x e^{-x}\le2e^{-x/2}\) for \(x\ge0\). For finiteness use the radial Haar density \(2\sin^2\theta/\pi\) on \([0,\pi]\). The bounds \(1-\cos\theta\ge2\theta^2/\pi^2,\ \sin\theta\le\theta\) give the upper estimate by a constant times \(t^{-3/2}\). Integrating up to \(t^{-1/2}\) with \(1-\cos\theta\le\theta^2/2,\ \sin\theta\ge2\theta/\pi\) there gives the matching lower estimate.
+Write \(\alpha=\mathbb E_t(\operatorname{ReTr}g/2)\) for one link with density \(e^{-t(1-\operatorname{ReTr}g/2)}/j(t)\). Then \(0\le\alpha<1\) by symmetry before tilting. One can take \(C_J=3/2\) in \(t(1-\alpha)\le C_J\) for every \(t>0\). In fact \(w=1-\operatorname{ReTr}g/2\) has density proportional to \(e^{-tw}w^{1/2}(2-w)^{1/2}\) on \([0,2]\) by the sphere area formula. Integrate the derivative of \(e^{-tw}w^{3/2}(2-w)^{1/2}\) over this interval. Both endpoint terms vanish and the integrable square root derivative yields
+\[
+               t\,\mathbb E_t w
+                    =\tfrac32-\tfrac12\mathbb E_t[w/(2-w)]
+                    \le\tfrac32 .
+\]
 
 At \(s=0\), condition on the original Wilson field including \(w=uv\). Each \(\widetilde z_e\) has quaternion mean \(\alpha x_e\), and distinct links in a magnetic face are independent under this extra conditional draw. Inversion of a unit quaternion is linear conjugation. Thus the conditional mean of (6) is
 \[
@@ -250,7 +257,7 @@ The ground contribution is one and the excited contribution approaches zero in t
 \]
 No limit in spatial volume or coupling has been exchanged with this sum.
 
-By (4), \(B(n,h)\ge2I(n,h)\) since \(1-e^{-x}\le x\) for \(x\ge0\). This proves \(2J\le K_m\). If \(2J<1\), multiply the lower bounds \(e^{-B(n,h)/2}\ge1-2I(n,h)\) from (4), repeating each term with its multiplicity in (18). A finite product of factors \(1-a_i\) with \(0\le a_i\le1\) is at least \(1-\sum a_i\) by induction. Passing to the limit gives \(e^{-K_m/2}\ge1-2J\), proving (1). For example \(I(q,q),I(2q,q)\le A(m/q)^\gamma\) with \(\gamma>0\) gives \(J\le3A/(1-2^{-\gamma})\).
+By (4), \(B(n,h)\ge2I(n,h)\) since \(1-e^{-x}\le x\) for \(x\ge0\). This proves \(2J\le K_m\). If \(2J<1\), multiply the lower bounds \(e^{-B(n,h)/2}\ge1-2I(n,h)\) from (4), repeating each term with its multiplicity in (18). A finite product of factors \(1-a_i\) with \(0\le a_i\le1\) is at least \(1-\sum a_i\) by induction. Passing to the limit gives \(e^{-K_m/2}\ge1-2J\), proving (1). Using the sharper comparison in Section 1 gives \(K_m\le-2\log(1-J/\log2)\) for \(J<\log2\). For example \(I(q,q),I(2q,q)\le A(m/q)^\gamma\) with \(\gamma>0\) gives \(J\le3A/(1-2^{-\gamma})\).
 
 For the local comparison (2), assume \(8\mid m\). For each \(q\) use \(h=q/4\), and apply (14) with \(d=4\) at \(n=q,2q\). The inputs \(n'=n+i h,\ 0\le i\le6\) are even and \(h/n'\le1/4\). The premise of (2) and (11) give
 \[
@@ -263,14 +270,14 @@ Thus (8) and the sixteen terms in (14) give
                             =8A\frac q n(m/n)^\gamma .
 \]
 The two terms with multiplicities in (18) cost at most
-\((16+4/2^\gamma)A(m/q)^\gamma\le20A(m/q)^\gamma\). This proves (2). In particular \(A<(1-2^{-\gamma})/400\) suffices for \(K_m<1/20\). Both (1) and (2) avoid any full-field low-projection hypothesis.
+\((16+4/2^\gamma)A(m/q)^\gamma\le20A(m/q)^\gamma\). This proves (2). At the finite cutoff \(Q=2^k m\) the analogous upper bound is \(20A(1-2^{-k\gamma})/(1-2^{-\gamma})+K_Q\). Using the improved factor \(8/7\) after (8) replaces \(20\) by \(80/7\) in either bound. In particular \(A<(1-2^{-\gamma})/400\) suffices for \(K_m<1/20\). Both (1) and (2) avoid any full-field low-projection hypothesis.
 
 One may use a finite stopping period \(Q=2^k m\) by adding \(K_Q\) to the partial sum in (18). Here is a coarse unconditional tail estimate at each finite box. Put \(b=e^{-12tV}\) and normalize the positive ground function \(\psi\) in \(L^2\) of slice Haar. Since \(b\le T(x,y)\le1\), \(\lambda_0\ge b\) and \(\psi(x)\le1/\lambda_0\) by the integral equation and Cauchy–Schwarz. The reversible transition with density \(T(x,y)/(\lambda_0\psi(x)\psi(y))\) against \(\psi(y)^2dy\) is at least \(b^2\). It is therefore \(b^2\) times projection onto constants plus \(1-b^2\) times a reversible Markov contraction if \(b<1\). The case \(b=1\) is the constant kernel. This transition is unitarily equivalent to \(T/\lambda_0\) by multiplication by \(\psi\). Hence every excited ratio is at most \(1-b^2\). It follows that
 \[
         K_Q\le 2(S_Q-1)\le
              2\exp\!\left(24tV-(Q-2)e^{-24tV}\right).
 \]
-For example \(Q\ge2+e^{24tV}(24tV+\log(2/\eta))\) suffices for a residual at most \(0<\eta<1\). Such a period can be enormous. The polynomial stopping period for the slope in Section 5 alone cannot be inserted here.
+For example \(Q\ge2+e^{24tV}(24tV+\log(2/\eta))\) suffices for a residual at most \(0<\eta<1\). Such a period can be enormous. The polynomial stopping period for the slope in Section 5 alone cannot be inserted here. For example a two-state Markov kernel \(1+(1-\varepsilon)xy\) on equiprobable signs has \(S_n=1+(1-\varepsilon)^n\). Along any sequence with \(\varepsilon Q\to0\), both \(K_m\) and \(K_Q\) tend to \(\log2\) for \(Q\ge m\), even though the sum before the cutoff tends to zero. This example concerns general transfers. The finite Wilson tail above uses its own kernel lower bound, without an assumed physical seed.
 
 #### The physical burden
 
