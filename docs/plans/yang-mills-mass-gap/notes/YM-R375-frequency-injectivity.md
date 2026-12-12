@@ -61,7 +61,7 @@ For \(B_H\), decompose \(k=k_<+k_\ge\) by \(\rho_\infty< r/3\) and its complemen
 
 ### 2. The exact relative frame equation
 
-Suppose two triples \((g,v,a)\), \((g',v',a')\) in (1)–(2) give the same links. Put
+Suppose two triples \((g,v,a)\), \((g',v',a')\) both satisfying (1)–(2) for the same fixed \(r\) give the same links. Put
 \[
       k_x=(g'_x)^{-1}g_x,\qquad A_i=e^{a_i},\qquad A_i'=e^{a_i'},
               \qquad R_i q=A_i' q A_i^{-1}.
@@ -77,7 +77,7 @@ Define \(B_e q=v'_e q-q v_e\). Left and right quaternion multiplications commute
             E_e=(I-e^{-B_e})k_x=B_e k_x+R_e^{\rm err},
                   \qquad |R_e^{\rm err}|\le C\eta |E_e|.          \tag{5}
 \]
-Indeed \(I-e^{-B_e}=(\int_0^1e^{-sB_e}ds)B_e\), and the integral factor is within \(C\eta\) of the identity since \(\|B_e\|\le C\eta\) by (2). It has uniformly bounded inverse. The error in (5) is proportional to the actual link discrepancy. A bound by the squared sizes of the two fields alone would lose this property.
+Indeed \(I-e^{-B_e}=(\int_0^1e^{-sB_e}ds)B_e\), and the integral factor is within \(C\eta\) of the identity since \(\|B_e\|\le C\eta\) by (2). Write \(J_e\) for this integral factor. It has uniformly bounded inverse and \(R_e^{\rm err}=(J_e-I)J_e^{-1}E_e\). The error in (5) is proportional to the actual link discrepancy. A bound by the squared sizes of the two fields alone would lose this property.
 
 ### 3. The twisted difference and the constant mode
 
@@ -100,7 +100,7 @@ The constant term uses (3) and (5),
 \[
                       \|\Pi_0 E\|_2\le C\eta(\|dk\|_2+\|E\|_2).
 \]
-Absorb the last term for sufficiently small \(\eta\) to get \(\|E\|_2\le C\|dk\|_2\). This step allows the two angular backgrounds to be different without assuming that the relative frame has a large average.
+First take \(\eta\) sufficiently small for inversion and absorption to obtain \(\|E\|_2\le C_E\|dk\|_2\), with \(C_E\) independent of \(r\). Then reduce \(\eta\) so that the upper coefficient \(C\eta(1+C_E)\) in the pairing below is strictly less than \(1-1.1\pi/4\). This step allows the two angular backgrounds to be different without assuming that the relative frame has a large average.
 
 Now (3) and (5) give \(|\langle dk,E\rangle|\le C\eta\|dk\|_2^2\). Comparing with (6) forces \(dk=0\) for \(\eta\) small enough. The frame is constant on the connected torus and equals one by the pin. The bound on \(\|E\|_2\) then gives \(A'_i=A_i\) in every direction. The angle cap fixes their logarithms. Equation (4) gives \(e^{v'_e}=e^{v_e}\), and (2) puts both fields inside the injective exponential ball. All coordinates agree, proving the claim.
 
