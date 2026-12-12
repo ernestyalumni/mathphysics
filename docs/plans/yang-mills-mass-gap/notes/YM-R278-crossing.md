@@ -22,7 +22,13 @@ Use either of these finite grids, including endpoints.
 * Bisect an interval \([u,v]\) whenever
   \((v-u)(F'(v)-F'(u))>1/1024\), starting with \([0,t]\). This terminates with at most \(1+4\sqrt{6144 j V t}\) intervals. Derivative tests involve only mean sums of ordinary face prices in the modified \(m\)-ring.
 
-For **either** grid, at every grid point assume at least one of
+For **either** grid the following spectral exclusion suffices. Write
+\[
+ \xi(\lambda)=\frac{{\rm Tr}\,A_\lambda^2}{\|A_\lambda\|_{\rm op}^2}-1 .
+\]
+If no grid value of \(\xi\) lies in \([1/50,1/40]\), then **every** grid value is below \(1/50\) and \(K_m<2\log(51/50)<1/20\). In what follows \(x\) is the scalar \(\xi\) when discussing excesses.
+
+One way to achieve this exclusion without a top eigenvalue in the premise is to require at every grid point at least one of
 \[
                      I_\lambda\le1/160,\qquad
                      d_\lambda\le 1/110 .
@@ -32,7 +38,7 @@ Then \(K_m<1/20\). In fact it suffices to prove (1) at those grid points satisfy
 \[
                          3/80<K(\lambda)<1/20 .                   \tag{2}
 \]
-Thus an estimate premised on an already small trace defect is usable. One may also take every \(\lambda\) in the interval. No smallness of the defect of the original ring enters the proof.
+The interval (2) contains the whole spectral window used in the argument. One may take every \(\lambda\) in the path instead. The premise must give a **strict improvement** in that window by ruling it out altogether. There is no reason for a general small trace defect to imply (1). In fact in the window the information exceeds \(K(\lambda)/8\). The advantage of (1), if it can be obtained by local estimates, is its formulation with normalized positive laws. It can be stronger than the desired endpoint bound.
 
 There is a separate constant-precision test using only ordinary unmodified rings. A dyadic list of periods suffices with no summability of the error in the length bits. Its largest period can be exponentially large in \(tV\). The modified comparison avoids that tail at the price of varying the indicated electric couplings.
 
@@ -56,7 +62,7 @@ Temporarily write \(A=A_\lambda\). The respective densities of the two revealed 
                     P(x,y)=\frac{A(x,y)^2}{{\rm Tr}\,A^2},
       \qquad        Q(x,y)=\frac{A^3(x,y)^2}{{\rm Tr}\,A^6}.
 \]
-A power inside the parentheses denotes a transfer product, and the last square in each numerator is pointwise. In the longer ring each half contains **three** segments with the same modification in each. There are \(2j\) modified time steps in the first ring and \(6j\) in the second. The normalization of a single segment cancels. Set
+A power inside the parentheses denotes a transfer product, and the last square in each numerator is pointwise. In the longer ring each half contains **three** segments with the same modification in each. There are \(2j\) modified time steps in the first ring and \(6j\) in the second. At \(r=2\) this changes all electric layers. The normalization of a single segment cancels. Set
 \[
  x=\frac{{\rm Tr}\,A^2}{\|A\|_{\rm op}^2}-1,\quad
  y=\frac{{\rm Tr}\,A^4}{\|A\|_{\rm op}^4}-1,\quad
@@ -98,14 +104,14 @@ Each segment has price sum \(H\) over the \(3jV\) indicated electric faces, excl
 \[
           e^{-6jV(v-u)} A_u(x,y)\le A_v(x,y)\le A_u(x,y).
 \]
-This comparison implies the same multiplicative bounds for both the Hilbert–Schmidt and operator norms. For the second, take absolute values in the bilinear test before invoking the pointwise order. It is not necessary to infer a quadratic-form order for the difference of the kernels. The two log norms vary in the same interval of width \(6jV(v-u)\), so
+This comparison implies the same multiplicative bounds for both the Hilbert–Schmidt and operator norms. For the second, take absolute values in the bilinear test before invoking the pointwise order. It is not necessary to infer a quadratic-form order for the difference of the kernels. Explicitly put \(D=6jV(v-u)\), \(\Delta_H=\log(\|A_v\|_{\rm HS}/\|A_u\|_{\rm HS})\) and \(\Delta_O=\log(\|A_v\|_{\rm op}/\|A_u\|_{\rm op})\). Both increments belong to \([-D,0]\), so \(-D\le\Delta_H-\Delta_O\le D\). The desired increment is twice this difference. Thus
 \[
       |\log(1+x(v))-\log(1+x(u))|
                                \le 12jV(v-u).
 \]
 On the uniform grid this is at most \(1/256\) for neighbors. At the first grid point with \(x\ge1/50\), the preceding value is smaller. The new \(1+x\) is strictly less than
 \((51/50)e^{1/256}\le(51/50)(256/255)<41/40\).
-Thus the first grid works.
+This proves the spectral exclusion implication on that grid. If there is no such first point, every grid value is below \(1/50\). In particular \(K_m<2\log(51/50)\).
 
 For the second grid set \(B_\lambda=A_\lambda/\|A_\lambda\|_{\rm HS}\). Let \(H,H'\) be the price sums in the two segments in the modified \(m\)-ring, and \(X,Y\) its boundary slices. Differentiating the bounded finite-volume integrals gives
 \[
@@ -125,7 +131,7 @@ Write \(\vartheta(\lambda)=\arctan\sqrt{x(\lambda)}\). This is the angular dista
 The angular separation of \(1/50\) and \(1/40\) is at least
 \((\sqrt{1/40}-\sqrt{1/50})/(1+1/40)>1/64\), by integrating the derivative of arctangent. For example the two roots are respectively greater than \(0.1581\) and less than \(0.1415\). A terminal grid interval allows at most \(1/64\). The first grid point with \(x\ge1/50\) again lies in the required range.
 
-To count the bisections put \(D=6144jVt\). At depth \(k\) a split needs an increase of \(F'\) greater than \(2^k/(1024t)\) on a disjoint interval of length \(2^{-k}t\). The number split is at most \(\min(2^k,D2^{-k})\). It vanishes eventually. For \(D\ge1\), sum the first bound through \(2^k\le\sqrt D\) and the second on the rest to get at most \(4\sqrt D\) splits. For \(D<1\) none is needed. The grid requires no knowledge of the top eigenvalue. The count assumes exact mean tests. A rounding or measurement protocol would have to bound the errors in the comparisons.
+To count the bisections put \(D=6144jVt\). At depth \(k\) a split needs an increase of \(F'\) greater than \(2^k/(1024t)\) on a disjoint interval of length \(2^{-k}t\). The number split is at most \(\min(2^k,D2^{-k})\). It vanishes eventually. For \(D\ge1\), sum the first bound through \(2^k\le\sqrt D\) and the second on the rest to get at most \(4\sqrt D\) splits. For \(D<1\) none is needed. The grid requires no knowledge of the top eigenvalue. The count assumes exact mean tests. With deterministic error bounds one can instead form an upper bound \(U\) on \((v-u)(F'(v)-F'(u))\) with overestimate at most \(1/2048\). For example absolute error \(1/(8192t)\) in each of two endpoint derivatives suffices after adding both error bounds to the measured difference. Split when \(U>1/1024\). Every split now requires true product greater than \(1/2048\), doubling \(D\) in the count only. This does not address statistical uncertainty or supply such estimates.
 
 ### 4. A constant threshold for ordinary lengths alone
 
@@ -137,7 +143,7 @@ At the last length \(y=S_{2n}-1\le\min(x^2,1/40)\). Equation (3) gives
 \]
 The bound decreases from \(x=1/40\) to \(x=\sqrt{1/40}\) by \(4x+3x^2<1\), then still decreases. In particular \(\rho\le(1+1/1600)/\sqrt{41/40}<87/88\), using \(\sqrt{41/40}>1.0123\). Thus the total variation is greater than \(1/88\), and the bit information is greater than \(1/128\). The contrapositive gives the ordinary-ring test. It is enough to have one of the two corresponding upper bounds at each length.
 
-One can stop before the first dyadic \(Q\) with
+In other words, at each required \(n\) the ordinary comparison needs either information at most \(1/128\) or total variation at most \(1/88\). One can stop before the first dyadic time length \(Q=2^k m\) with
 \(Q\ge2+e^{24tV}(24tV+\log 80)\).
 Indeed \(e^{-12tV}\le T(x,y)\le1\). With \(b=e^{-12tV}\), the normalized positive top function \(\psi\) has \(\psi\le1/\lambda_0,\ \lambda_0\ge b\). The kernel \(T(x,y)/(\lambda_0\psi(x)\psi(y))\) against \(\psi^2dy\) dominates \(b^2\) times the constant kernel. Subtraction and normalization give a reversible Markov contraction, so every excited ratio is at most \(1-b^2\). Also \(S_2\le b^{-2}\). Therefore \(S_Q-1\le e^{24tV-(Q-2)e^{-24tV}}<1/40\), as needed. The number of dyadic comparisons is \(O(1+tV)\), even though their length can be very large.
 
@@ -147,7 +153,7 @@ A nearly conserved sign explains the difference between these two statements. On
 
 Conversely even a rank-one endpoint does not control the middle of an arbitrary path. The sign kernel with continuous coefficient \(\alpha(\lambda)\) starting and ending at zero but reaching \(1/2\) in between gives an example for segment operators. It must violate (1) somewhere. This is a check on the abstract logic. It supplies no Wilson counterexample to monotonicity.
 
-At \(m=LM\), \(t/\log M\to a_0>0\), the adaptive list has \(O_L(M^{3/2}\sqrt{\log M})\) intervals. One sufficient hypothesis is (1) at all required couplings on each of arbitrarily fine hits at a **single fixed** integer multiplier \(L\) with \(m\) even. The implication is pointwise on such a box. The resulting \(K_m<1/20<\log(53/50)\) concerns the unmodified ring. The proof never assumes a gap estimate for a modified law. Establishing (1) along a path whose endpoint is fixed by a running-coupling prescription remains an additional physical input. Bounds only at the endpoint or for each coupling on an unrelated mesh sequence need not control any whole path.
+At \(m=LM\), \(t/\log M\to a_0>0\), the adaptive list has \(O_L(M^{3/2}\sqrt{\log M})\) intervals. One sufficient hypothesis is (1) at all required couplings on each of arbitrarily fine hits, meaning one sequence \(M\to\infty\) at a **single fixed** integer multiplier \(L\) with all \(m=LM\) even. The implication is pointwise on such a box. The resulting \(K_m<1/20<\log(53/50)\) concerns the unmodified ring. The proof never assumes a gap estimate for a modified law. Establishing (1) along a path whose endpoint is fixed by a running-coupling prescription remains an additional physical input. Bounds only at the endpoint or for each coupling on an unrelated mesh sequence need not control any whole path.
 
 ## Not done / not checked
 
