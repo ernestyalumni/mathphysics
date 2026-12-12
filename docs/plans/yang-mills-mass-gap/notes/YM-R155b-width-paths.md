@@ -23,7 +23,7 @@ Use \(c=1699/100\). Fix \(0<x\le1/17\). Suppose
    \le\Psi(x)-\Psi(y_i),\qquad
  y_1=0,\quad y_i=(cx)^{b_i/b_{i-1}}/c\quad(i>1).                    \tag{1}
 \]
-Then \(K_{b_k}(\beta)\le x\). Indeed the first cost starts at zero. If the previous cost ends at most \(x\), the finite growth bound at the **same** parameter gives the next cost at most \(y_i\) before its increment. Induction proves the assertion. All right sides are positive. For dyadic widths and \(x=e^{-1}/c\) the budget after the first step is exactly \(\Delta\) of YM-R155. A known upper bound for \(g_i\) may replace it everywhere.
+Then \(K_{b_k}(\beta)\le x\). Indeed the first cost starts at zero. If the previous cost ends at most \(x\), the finite growth bound at the **same** parameter gives the next cost at most \(y_i\) before its increment. Induction proves the assertion and gives \(K_{b_i}(t)\le x\) **throughout** step \(i\), since the integrand is nonnegative. For any earlier time apply growth from the active earlier width to get the same bound at \(b_i\). All right sides are positive. For dyadic widths and \(x=e^{-1}/c\) the budget after the first step is exactly \(\Delta\) of YM-R155. A known upper bound for \(g_i\) may replace it everywhere.
 
 For a fixed list and these fixed allowances, taking the largest affordable endpoint at each step reaches the furthest possible parameter. The primitive of \(g_i\) is continuous and nondecreasing. Starting a step later can only increase its largest affordable endpoint, which proves the assertion by induction. If the end is reached early, remaining intervals can have zero length. The test uses no actual first-passage times of \(K\).
 
@@ -56,7 +56,7 @@ start at zero and satisfy
  |v_i(t)-v_i(s)|\le\int_s^t g_i,\qquad
  v_i(t)\le H_{b_i/b_{i-1}}(v_{i-1}(t)),\quad i>1.                    \tag{2}
 \]
-When \(v_{i-1}=A\), the second inequality just says \(v_i\le A\). Otherwise use YM-R134L and \(c^{r-1}\le17^{r-1}\). Using \(c\) itself in this definition would incorrectly give a strict bound at saturation, where we no longer know the previous cost. By composition these adjacent inequalities include the comparisons between any two retained widths with the relaxed constant.
+When \(v_{i-1}=A\), the second inequality just says \(v_i\le A\). Otherwise use YM-R134L and \(c^{r-1}\le17^{r-1}\). In fact \(1/c>1/17\). For \(r>1\), \(c^{r-1}(1/17)^r<1/17\). Thus using \(c\) in this clipped rule would incorrectly impose a strict bound at saturation where the previous true cost could be larger than \(1/17\). By composition these adjacent inequalities include the comparisons between any two retained widths with the relaxed constant.
 
 Write \(G_i(t)=\int_0^t g_i\). Define
 \[
@@ -73,15 +73,15 @@ Thus (3) is the greatest profile for these **relaxed** rules. In particular
 \[
                U_k(\beta)<A\quad\Longrightarrow\quad K_{b_k}(\beta)<1/17.
 \]
-Equality at \(A\) is inconclusive. This is sharpness for (2) alone. The assertion is not sharpness among Wilson transfers. The test (1) uses the slightly better constant \(c\), can retain endpoint equality and can certify some cases not covered by a strict test on (3). The two ways to budget need not be equivalent.
+If (1) is run with 17 throughout and \(x<1/17\), then \(U_i(t_i)\le\Psi(x)\) by induction, using \(s=t_{i-1}\) as candidate in (3) for \(i>1\). This certifies strict success of (3). Equality at \(A\) is inconclusive. This is sharpness for (2) alone. The assertion is not sharpness among Wilson transfers. The test (1) uses the slightly better constant \(c\), can retain endpoint equality and can certify some cases not covered by a strict test on (3). The two ways to budget need not be equivalent.
 
 ### 3. Order, limitations and a necessary check
 
 To use either certificate on a physical family require \(b_k\le BM\) for one fixed finite \(B\) on frequent regulator pairs in the sense of YM-R154. The list and switches may depend on the regulator, since the resulting inequalities are pointwise. The volume-first or mesh-first ambiguity is removed by asking for arbitrarily large returned period indices, each having arbitrarily large mesh indices with that entire certificate. Use YM-R154 §2 to change from these widths to a fixed length.
 
-Under YM-R153, if the final retained width lies in \([512,\eta M]\), the actual clipped value there is eventually \(A\). Therefore its envelope (3) must saturate, and no choice of intervals in (1) can reach the target on the same tail. This also checks the direction of comparison. A certificate passing at width \(o(M)\) on those tails would contradict one of the assumptions or signal a calculation error.
+Under YM-R153, if the final retained width lies in \([512,\eta M]\), the actual clipped value there is eventually \(A\). Therefore its envelope (3) must saturate, and no choice of intervals in (1) can reach the target on the same tail. More generally, at every native parameter \(\beta(N',p)\) from this same family and period that lies in step \(i\), we must have \(b_i>\eta M_{N'}\) whenever \(p\ge p_0\) and \(N'\ge N_0(p)\). The inequality follows by the prefix bound after (1), without any monotonicity of the native parameters. This also checks the direction of comparison. A certificate passing at width \(o(M)\) on those tails would contradict one of the assumptions or signal a calculation error.
 
-For the earlier maximum condition, using the clipping interval with \(u=\log4\) in YM-R155 instead of 1 increases the necessary integral coefficient strictly. The proof does not survive the change to (1) or (3), because an interval allocated to a different width need not pay for the covariance at the old width.
+For the earlier maximum condition, using the clipping interval with \(u=\log4\) in YM-R155 instead of 1 increases the necessary integral coefficient strictly. For the dyadic list at \(x=d_+\), growth from every earlier assigned width gives \(K_{b_i}\le d_-\) through the start of step \(i>1\). Thus its first upward passage through \((d_-,d_+)\) cannot begin before this start, and need not finish during its own step. Neither (7) of YM-R155 nor the shifted clipping argument forces the corresponding upper bound to fail. An interval allocated to a different width need not pay for the covariance at the old width.
 
 ## Not done / not checked
 

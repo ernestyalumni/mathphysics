@@ -95,7 +95,7 @@ Thus for \(J=\max(9,\lceil2\log_2 M\rceil)\) it would suffice, on the frequent n
    \max_{9\le j\le J} 2^{4j}\sqrt{C_{2^j}(t)}\,dt
        \le \frac{\Delta}{24\log2}\log M + O(1).\quad}                 \tag{6}
 \]
-The additive constant must be uniform on the hits. This is a formal sufficient condition only. **It is impossible on the lower-length hypotheses** for the following reason.
+The additive constant must be uniform on the hits. The sufficient condition has a conditional obstruction. Assuming the source identifications and premises of YM-R153 together with the transfer bounds (2)–(4), **(6) fails on frequent pairs**. Here is the argument.
 
 Replace \(d_+,d_-\) by \(x=e^{-u}/c,\ y=e^{-2u}/c\) for \(1\le u\le\log 4\). The growth theorem still gives at most one active dyadic width because \(cy=(cx)^2\) and \(x<1/17\). The new clipped sum is at least \(\log M-O(1)\) by YM-R153, since every level up to \(\eta M\) is full. Integrating its derivative forces the *same left side* of (6) to be at least
 \[
@@ -120,13 +120,13 @@ These intervals have disjoint interiors. For the fraction of levels in YM-R154 (
 
 ### 3a. A one-width test
 
-There is a different sufficient test involving **no** selection by a partition cost. The derivative bound (4) holds wherever \(K_b>0\), without the active restriction. For clarity at zero apply it first to \(\Psi(K_b+\varepsilon)\), \(\varepsilon>0\). Its derivative in absolute value is bounded by \(24b^4\sqrt{C_b}\) everywhere, since (3) controls \(D_b\) and the denominator increases. Integrate from \(0\) to \(\beta\), using \(K_b(0)=0\), and let \(\varepsilon\downarrow0\). Thus for fixed \(L\) a positive integer, with \(b=4LM\), the sufficient hypothesis is
+There is a different sufficient test involving **no** selection by a partition cost. The derivative bound (4) holds wherever \(K_b>0\), without the active restriction. For clarity at zero apply it first to \(\Psi(K_b+\varepsilon)\), \(\varepsilon>0\). Its derivative in absolute value is bounded by \(24b^4\sqrt{C_b}\) everywhere, since (3) controls \(D_b\) and the denominator increases. Integrate from \(0\) to \(\beta\), using \(K_b(0)=0\), and let \(\varepsilon\downarrow0\). Thus require a **single** positive integer \(L\) such that on frequent pairs, with \(b=4LM\) and eventually \(b\ge512\), the following holds
 \[
    \boxed{\qquad
    b^4\int_0^{\beta(N,p)}\sqrt{C_b(t)}\,dt
                 \le\frac{\Psi(1/17)}{24} .\qquad}                    \tag{6a}
 \]
-It gives \(K_b(\beta)\le1/17\) by strict monotonicity of \(\Psi\). The factor four ensures that both half-strip placements are integral. The same spatial length \(2b\) is used throughout this integral, at every intermediate \(t\). A frequent (6a) gives the second condition of YM-R154 §2 with \(B=4L\). For example (2) there gives \(K_{1700b}\le e^{-1}/c<\log(53/50)\). There is no requirement here that \(b\) range over powers of two. The estimate can be too strong if the cost makes an earlier large excursion. The contradiction for the maximum in (6) does not establish that (6a) is attainable.
+It gives \(K_b(\beta)\le1/17\) by strict monotonicity of \(\Psi\). The factor four ensures that both half-strip placements are integral. The same spatial length \(2b\) is used throughout this integral, at every intermediate \(t\). A frequent (6a) gives the second condition of YM-R154 §2 with \(B=4L\). For example (2) there gives \(K_{1700b}\le e^{-1}/c<\log(53/50)\). There is no requirement here that \(b\) range over powers of two. On the assumptions of YM-R153 a passing \(L\) must have \(4L>\eta\), since otherwise \(K_{4LM}>1/17\) on an eventual tail. An earlier large excursion can make this estimate too strong. The contradiction for the maximum in (6) does not establish that (6a) is attainable.
 
 ### 4. Canceling changes of basis with a trial function
 
