@@ -1,0 +1,55 @@
+YM-N20r independent reduction (Claude); design 7918a94f, format 0cc7145a; n = 6; exp(-1/45) = 0.9780228725, exp(-1/80) = 0.9875778005
+marginal c=0: m = 5.29357776289425930e-1  u = -3.60954057097145056e-6  v_s = 9.24938255707963819e0
+marginal c=1: m = 8.95884617689902130e-1  u = -6.61476627962111564e-6  v_s = 1.88246527048978614e1
+fit joint: clipped a=1.5 b=0.125 (training mean W 0.9383648146)
+fit winding-only: clipped a=1.5 b=0 (training mean W 0.9408845836)
+pilot pair 0 joint W: tau = 0.500000
+pilot pair 0 winding W: tau = 0.500000
+pilot pair 1 joint W: tau = 0.545757
+pilot pair 1 winding W: tau = 0.535920
+pilot pair 2 joint W: tau = 0.554774
+pilot pair 2 winding W: tau = 0.553578
+pilot pair 3 joint W: tau = 0.500000
+pilot pair 3 winding W: tau = 0.500000
+pilot chain 0 |temporal|: tau = 3.026524
+pilot chain 0 mean block: tau = 0.590362
+pilot chain 0 mean |winding|: tau = 0.688450
+pilot chain 1 |temporal|: tau = 1.710601
+pilot chain 1 mean block: tau = 0.650316
+pilot chain 1 mean |winding|: tau = 0.650793
+pilot chain 2 |temporal|: tau = 2.272140
+pilot chain 2 mean block: tau = 0.739304
+pilot chain 2 mean |winding|: tau = 0.514595
+pilot chain 3 |temporal|: tau = 2.520548
+pilot chain 3 mean block: tau = 0.541920
+pilot chain 3 mean |winding|: tau = 0.791262
+pilot chain 4 |temporal|: tau = 2.134037
+pilot chain 4 mean block: tau = 0.728455
+pilot chain 4 mean |winding|: tau = 0.571954
+pilot chain 5 |temporal|: tau = 2.186631
+pilot chain 5 mean block: tau = 0.564838
+pilot chain 5 mean |winding|: tau = 0.720430
+pilot chain 6 |temporal|: tau = 1.979444
+pilot chain 6 mean block: tau = 0.768893
+pilot chain 6 mean |winding|: tau = 0.583630
+pilot chain 7 |temporal|: tau = 2.178073
+pilot chain 7 mean block: tau = 0.616234
+pilot chain 7 mean |winding|: tau = 0.573687
+pilot: 32 estimates, largest tau = 3.026524, B = 32, draws 1024, warm-up 4096: eligible
+Haar null: crossed H prevalence 0.5056: passes
+Haar null joint: mean W = 1.051924 (SE 0.009389), mean S = +0.008427 (SE 0.008748): passes
+Haar null winding: mean W = 1.049861 (SE 0.009217), mean S = +0.008821 (SE 0.008845): passes
+production: 16 pairs, 1024 draws per chain, B = 32
+primary joint: mean W = 0.95568064  SE = 0.00355026  interval [0.94218964, 0.96917164]  half-width 0.013491 (gate 0.006): FAILS
+winding-only (descriptive): mean W = 0.95776075  SE = 0.00329662  interval [0.94523359, 0.97028792]
+paired difference joint - winding (descriptive): -0.00208011  SE = 0.00055451  interval [-0.00418724, +0.00002702]
+product null: crossed H prevalence 0.5236: passes
+product null joint: mean W = 1.059710 (SE 0.004871), mean S = +0.003774 (SE 0.005287): passes
+product null winding: mean W = 1.058118 (SE 0.004714), mean S = +0.003414 (SE 0.005457): passes
+hot-cold joint W: hot 0.956284 cold 0.955077 difference +0.001207 limit 0.027902: passes
+hot-cold winding W: hot 0.957746 cold 0.957775 difference -0.000029 limit 0.025934: passes
+hot-cold mean neutral block: hot 0.895832 cold 0.895834 difference -0.000002 limit 0.002000: passes
+hot-cold absolute temporal line: hot 0.050677 cold 0.050646 difference +0.000030 limit 0.015000: passes
+hot-cold mean absolute spatial line / v_s: hot 1.191360 cold 1.193358 difference -0.001998 limit 0.050000: passes
+gates: nulls true, hot-cold true, half-width false
+classification n=6: primary 1/45: INCONCLUSIVE (gates); descriptive 1/80: INCONCLUSIVE (gates)
