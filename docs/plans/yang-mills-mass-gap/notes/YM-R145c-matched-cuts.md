@@ -3,7 +3,7 @@
 ## Result
 
 A finite set of cut observables can be held at their physical one-torus means throughout the path of YM-R145. A unique smooth choice of exponential weights achieves this after redundant statistics are removed.
-The squared angular speed in (4) is a connected correlation after ordinary least-squares subtraction. The resulting observable test requires the modified measures, which differ from those of YM-R145b.
+The squared angular speed in (4) is a connected correlation after ordinary least-squares subtraction. This is a test of population expectations on tilted tori. The original period-\(m\) marginal fixes the desired means, but does not supply the modified laws or their correlations.
 In an artificial positive transfer family with \(m+1\) spin states, \(K_m\sim8/m\) yet every orthogonal rotation of the original linear path has length bounded away from zero.
 Matching just one additive statistic there gives length \(O(m^{-1/2})\). This comparison of paths has no demonstrated counterpart on the physical Wilson regulators.
 
@@ -43,7 +43,7 @@ Its gradient is \(\mathbb E_{s,\theta} f-b_*\) and its Hessian twice the covaria
 
 For each unit vector \(u_0\), the function \(u_0^\top(f-b_*)\) has mean zero under \(\mu_1\) and is nonconstant. It is strictly positive on some nonempty open set. By continuity it has a positive lower bound on a smaller open set for every direction in a neighborhood of \(u_0\). Cover the unit sphere by finitely many such neighborhoods. There are constants \(\delta,\eta>0\) such that every direction exceeds \(\delta\) on a set of \(\mu_s\)-probability at least \(\eta\), uniformly in \(s\), by the compact lower density bound. Thus \(A_s(\theta)\ge\delta\|\theta\|+\frac12\log\eta\). Strict convexity and coercivity give the unique minimizer. The invertible Hessian gives smooth dependence on \(s\) by the implicit function theorem. The bounded finite-volume weights also extend across the two endpoints for local differentiation. For an empty feature list simply take the unmodified path.
 
-This argument is finite-volume only. Neither a uniform bound on the fitted parameters nor a volume-independent condition number is implicit in it.
+At fixed geometry and coupling the estimate and \(A_s(0)=0\) give \(\|\theta(s)\|\le-\log\eta/(2\delta)\) uniformly in \(s\). Compactness and positive definiteness of the covariance similarly control its condition number on this interval for a fixed nonempty list. The argument gives no cutoff- or volume-uniform bound on the fitted parameters or the inverse covariance.
 
 ### 3. Compute the corrected speed from observations
 
@@ -53,7 +53,7 @@ In this section every moment is under \(\mathbb P_{s,\theta(s)}\). Let \(H_i\) b
     d=\operatorname{Cov}(f,J_1)=\operatorname{Cov}(f,J_2),\qquad
     g=\operatorname{Cov}(J_1,J_2).                                   \tag{2}
 \]
-The equality follows by reversal of the second arc with identical conditional laws for the marked-layer sums given \(x,y\). The derivative of the log of the unnormalized weight is \(J_1+J_2+2\theta'{}^\top f\). Differentiating the moment constraint gives
+The equality follows by reversal of the second arc with identical conditional laws for the marked-layer sums given \(x,y\). The derivative of the log of the unnormalized weight is \(J_1+J_2+2\theta'{}^\top f\). Differentiating the moment constraint in the moving law gives \(0=\operatorname{Cov}(f,J_1+J_2)+2G\theta'=2d+2G\theta'\), hence
 \[
                          \theta'=-G^{-1}d .                         \tag{3}
 \]
@@ -68,7 +68,7 @@ The arcs are independent given \(x,y\), even after tilting. The log derivative o
 \]
 This removes the additive changes visible to the chosen statistics **in the tilted law**. Computing the same minimum in the original untilted law at every parameter would generally use the wrong path. Adding statistics can change the entire law, so no monotonicity under enlargement of the tilted list is claimed.
 
-In practice an exact moment-matching solution need not be an input. For any specified continuously differentiable \(\widetilde\theta(s)\) with \(\widetilde\theta(1)=0\), the first line of (4) with that path and its own law is still the squared speed. Its derivative must be the actual \(\widetilde\theta'\). The minimum on the final line need not apply. A fit from an uncontrolled finite sample is not a certified bound on these population moments.
+In practice an exact moment-matching solution need not be an input. For any specified continuously differentiable \(\widetilde\theta(s)\) with \(\widetilde\theta(1)=0\), the first line of (4) with that path and its own law is still the squared speed. Its derivative must be the actual \(\widetilde\theta'\). The minimum on the final line need not apply. The physical period-\(m\) law supplies \(b_*\). Computing the matching parameters and \(G,d,g\) also needs the family of modified expectations, or an equivalent evaluation of them. No observable input is \(Z_{2m}/Z_m^2\) or \(K_m\). A fit from an uncontrolled finite sample does not certify the population moments. No efficiency, root-finding accuracy or sampling error guarantee is provided.
 
 ### 4. The criterion and optional cut rotations
 

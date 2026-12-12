@@ -3,7 +3,7 @@
 ## Result
 
 The one-copy criterion of YM-R145 can discard changes in the two singular-vector bases. A finite list of local replacement rules gives a positive semidefinite least-squares problem on the same period-\(m\) torus with two weakened layers.
-Only opposite-arc expectations of local forces are needed in (6). The rule uses no slab kernel, partition ratio or fitted wave function as input.
+Only opposite-arc expectations of local forces are needed in (6). For specified local replacement rules, the criterion uses no slab kernel, partition ratio or fitted wave function as input.
 For defining \(\mathrm{SU}(2)\) a rotation of an isolated link independent of its surroundings gives no gain. A rotation using its incident spatial plaquettes gives a strict gain at each fixed even geometry except possibly for isolated positive bare couplings.
 With arbitrary dependence on the other links of the cut, some such correction improves the finite criterion at every \(\beta>0\).
 In an analytic example with \((2m)^3\) independent columns, the raw rank-one overlap tends to zero while one rotation coefficient gives an asymptotically exact upper bound on the cost tending to zero.
@@ -52,7 +52,7 @@ Fix a set \(E\) of links of one cut. For a bounded real kernel skew in \(x_E,z\)
  (L f)(x)=\int k(x_E,z;x_{E^c}) f(x^{E\gets z})\,d\nu_E(z),
  \quad k(\xi,\zeta;\eta)=-k(\zeta,\xi;\eta).
 \]
-Here \(x^{E\gets z}\) replaces just those links by \(z\). The operator is bounded by \(\sup|k|\) on \(L^2\) by Cauchy and product probability measure, and skew-adjoint by exchanging the two copies of the selected links. An analogous right operator \(R\) acts on \(y\). Both may be finite sums of such operators.
+Here \(x^{E\gets z}\) replaces just those links by \(z\). The operator is bounded by \(\sup|k|\) on \(L^2\) by Cauchy and product probability measure, and skew-adjoint by exchanging the two copies of the selected links. An analogous right operator \(R\) acts on \(y\). Both may be finite sums of such operators. For the pointwise minimization below choose a finite list of fixed bounded kernels. Their associated torus moments are continuous in the parameter by bounded convergence at finite volume.
 
 The trial force for the left operator on arc \(i\) is
 \[
@@ -99,9 +99,9 @@ For clarity, (6) needs no continuous choice of pointwise minimizers. For \(\eta>
 
 The Wilson appendix gives the following distinctions at finite geometry for \(\beta>0\) in the defining \(\mathrm{SU}(2)\) representation.
 
-* A trial acting on just one spatial link with no dependence on other links has \(d=0\) after the gauge projection. This obstruction applies to every linear combination of such trials.
-* Let \(C\) be the sum of normalized real spatial plaquette traces on the left cut and \(P_e\) the operator averaging a single link \(e\) over Haar. Use \(L=[C,P_e]\) with \(C\) acting by multiplication. Its kernel depends on the incident plaquettes and is gauge invariant under simultaneous transformations. At fixed even gaps it gives \(d\ne0\) on a nonempty parameter interval for every positive \(\beta\) except possibly a discrete set. For \(a=0\) there is no exceptional set.
-* For each fixed \(\beta>0\) and each even geometry some single-link trial with possibly global dependence on the other links improves the integrated length strictly. The proof supplies a way to search finite polynomial trial lists. It gives no uniform degree bound.
+* A trial acting on just one spatial link with no dependence on other links has \(d=0\) after the gauge projection. This obstruction applies to every linear combination of such trials and uses conjugacy to the inverse in this group.
+* Let \(C\) be the sum of normalized real spatial plaquette traces on the left cut and \(P_e\) the operator averaging a single link \(e\) over Haar. Use \(L=[C,P_e]\) with \(C\) acting by multiplication. Its kernel depends on the incident plaquettes and is gauge invariant under simultaneous transformations. At fixed even gaps it gives \(d\ne0\) on a nonempty parameter interval for every positive \(\beta\) except possibly a discrete set. These possible exceptions are zeros of an entire function depending on the geometry and left gap. The zero set may be infinite, but has no finite accumulation point. A zero only makes the leading test inconclusive. For \(a=0\) the left trial has no exceptional set, and for \(b=0\) a right trial has none.
+* For each fixed \(\beta>0\) and each even geometry some single-link trial with possibly global dependence on the other links improves the integrated length strictly. The proof supplies a way to search finite polynomial trial lists. It gives no uniform degree bound. For a distinct, explicit full-cut operator see the author observation in `notes/YM-R145br-review-record.md`.
 
 The columns appendix shows that the gain can change an asymptotic verdict. It gives a tunable ferromagnetic two-state transfer with a site field and \(M=(2m)^3\) independent copies. The original rank-one overlap tends to zero. A single rotation coefficient shared by all sites yields a length \(\ell_*\to0\) satisfying
 \[

@@ -98,6 +98,8 @@ Consequently the Hilbert–Schmidt length of the matched curve is at most
    \int_0^1 \big(|x'|+\sqrt2\,|y'|+|R'|+R|\alpha'|\big)\,ds
          \ \le\ \big(64(2+\sqrt2)+8\pi\big)\sqrt p=O(m^{-1/2}).
 \]
-It eventually passes (5) of the main note for any fixed \(q>0\). The corresponding cost bound \(-4\log\cos(\text{length})\) has order at most \(1/m\), matching the scale of (S2). No accuracy of the prefactor is claimed. The estimates for the matched curve need the period-\(m\) marginal bound and the explicit degree structure only. They never use a hypothesis about the sign or smallness of \(K_m\).
+It eventually passes (5) of the main note for any fixed \(q>0\). With \(C_*=64(2+\sqrt2)+8\pi\), the corresponding cost bound \(-4\log\cos(\text{length})\) is at most \((8C_*^2+o(1))/m\). This has the order of (S2) with a much larger, unoptimized constant. The estimates for the matched curve need the period-\(m\) marginal bound and the explicit degree structure only. They never use a hypothesis about the sign or smallness of \(K_m\).
+
+Even in this example the fitted covariance has no uniform positive lower bound. Each of the two indicators has variance \(p(1-p)\), so Cauchy gives \(\operatorname{Var}(f)\le4p(1-p)=O(m^{-1})\) uniformly along the curve. The scalar inverse variance can grow without bound. The total-variation proof does not use a uniform inverse or a pointwise bound on the parameter derivative.
 
 This establishes a distinction between the two kinds of path in one synthetic family. The degree bound, site degeneracy and uniform permutation symmetry in (S5) are features of that family. No such reduction has been obtained on a Wilson torus.
