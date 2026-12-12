@@ -1,0 +1,5 @@
+# Fixed-width corollaries to test with YM-R168
+
+Before testing the corollaries, predict \(K_m+A_{2m\ {\rm cube}}\le16 A_{m\ {\rm cube}}\) by pressure monotonicity. For \(m\ge512\) expect a sufficient pressure test \(A_{m\ {\rm cube}}\le1/320\), or alternatively \(A_{m\ {\rm strip}}\le1/40\), for \(50Z_B^2\le53Z_C\), at any common nonnegative Wilson parameter. From the latter six-percent inequality predict both pressure tests after resizing, by a factor of 1200 in cube side or 600 in short strip side. Require this for an existential fixed length multiplier before a common frequency quantifier on any parameter sequence with mesh denominator tending to infinity. Try for an isolated formal check under the same controls as in tasks/YM-R168.md. The finite rational powers are upper bounds without an optimality claim. No claim of a physical pressure estimate.
+
+During incremental development the search for a library identifier in a scratch query did not resolve one identifier, and the first proof of the vanishing equivalence used a missing half-positivity lemma. Use direct division positivity. None of these diagnostics is a release compilation.
