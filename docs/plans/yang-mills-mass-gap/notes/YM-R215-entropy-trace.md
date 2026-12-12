@@ -7,7 +7,7 @@ Take the stationary Wilson chain at a fixed spatial torus and coupling \(t>0\). 
  I=\frac{\pi_{\rm circ}}{6\sqrt3},\qquad
  \ell=\sqrt{2Ct/I},\qquad S_j=\operatorname{Tr}(P^j)
 \]
-where \(\pi_{\rm circ}\) is the circle constant. We obtain
+where \(\pi_{\rm circ}=3.14159\ldots\) is the circle constant. We obtain
 \[
  \begin{split}
  \|P^n f\|_{1+1/\delta}&\le\|f\|_{1+\delta}
@@ -16,13 +16,13 @@ where \(\pi_{\rm circ}\) is the circle constant. We obtain
                            &&(r\ge1\ \text{integer}).
  \end{split}                                                       \tag{1}
 \]
-The norms are in the stationary measure. The estimate acts on the logarithm of the **whole thermal trace** and charges the number of modes. All results in (1) require only a single law at the stated coupling and spatial size.
+The norms are in the stationary measure. Iteration below uses even \(n\). The coefficient \(C\) can depend on \(n\). The estimate acts on the logarithm of the **whole thermal trace** and charges the number of modes. All results in (1) require only a single law at the stated coupling and spatial size.
 
 As in YM-R209, a common finite bound on the cost at one fixed physical width is then enough together with a suitable relaxation estimate. Here that second input can be a logarithmic Sobolev inequality on an **unconditioned** block at a larger spatial size. We do not assume inequalities on any individually tilted or pinned law. The new ingredient is an entropy estimate for a family of Gaussian observations, proved by optimizing over changes of the path law and charging the two directions of each conditional relative entropy separately.
 
 ## Labels
 
-**conjectured**. Paper proof, using the stationary transfer and Gaussian disintegration of YM-R193. The finite spatial comparison in the application is YM-R165 (1). The unconditioned entropy coefficient and the absolute reference bound at physical running are both open. No numerical measurement, kernel replay or claim of a mass gap.
+**conjectured**. Paper proof, using the stationary transfer and Gaussian disintegration of YM-R193. The finite spatial comparison in the application is YM-R165 (1). Sections 2 and 4 use established information inequalities. For the Gaussian identity see S. Verdú, *Mismatched estimation and relative entropy*, IEEE Transactions on Information Theory 56 (2010), 3712–3720, DOI 10.1109/TIT.2010.2050800, with signal to noise ratio equal to the squared amplitude. For the entropy and product-norm duality see E. A. Carlen and D. Cordero-Erausquin, *Subadditivity of the entropy and its relation to Brascamp–Lieb type inequalities*, arXiv:0710.0870, Theorem 2.1. We give the needed arguments here and make no priority claim. The unconditioned entropy coefficient and the absolute reference bound at physical running are both open. No numerical measurement, kernel replay or claim of a mass gap.
 
 ## Evidence
 
@@ -36,7 +36,7 @@ Take the fundamental \(SU(2)\) Wilson law with face factors \(\exp[-t(1-\operato
                                                                     \tag{2}
 \]
 Here \(h_i\) is the temporal link layer, a site rotation acting as \((h\cdot x)_{v,k}=h_v x_{v,k}h_{v+k}^{-1}\).
-The spatial half-weight \(a(x)\) is the exponential of minus \(t/2\) times the sum of the spatial face prices. Put \(D(x,y)=a(x)e^{t(x\cdot y-3V)}a(y)\) and \(T(x,y)=\int D(x,h\cdot y)\,dh\). Write \(\lambda_0,\psi_0\) for their common top eigenvalue and normalized positive invariant eigenfunction. The reversible transition \(P\) is the ground transform of \(T\) with marginal \(\pi(dx)=\psi_0(x)^2 dx\). In particular its row density \(p(x,y)=T(x,y)/(\lambda_0\psi_0(x)\psi_0(y))\) against \(\pi\) is bounded, strictly positive and invariant under independent site rotations on either argument. The spectrum is nonnegative by the positive tensor series for \(D\) and commutation with gauge projection. We write \(p_j\) for the corresponding density of \(P^j\).
+The spatial half-weight \(a(x)\) is the exponential of minus \(t/2\) times the sum of the spatial face prices. Put \(D(x,y)=a(x)e^{t(x\cdot y-3V)}a(y)\) and \(T(x,y)=\int D(x,h\cdot y)\,dh\). Write \(\lambda_0,\psi_0\) for their common top eigenvalue and normalized positive invariant eigenfunction. The reversible transition \(P\) is the ground transform of \(T\) with marginal \(\pi(dx)=\psi_0(x)^2 dx\). In particular its row density \(p(x,y)=T(x,y)/(\lambda_0\psi_0(x)\psi_0(y))\) against \(\pi\) is bounded, strictly positive and invariant under independent site rotations on either argument. The spectrum is nonnegative by the positive tensor series for \(D\) and commutation with gauge projection. In particular \(S_j\ge1\) and \(S_j\) decreases weakly in \(j\). The endpoint factors \(\psi_0\) in (2) are essential. An entropy estimate for a free-boundary Wilson block would require a separate argument to give (3). We write \(p_j\) for the corresponding density of \(P^j\).
 
 For an invariant smooth test of the original path, assume
 \[
@@ -45,7 +45,7 @@ For an invariant smooth test of the original path, assume
                       -\left(\int H\,d\mu\right)\log\int H\,d\mu .
                                                                     \tag{3}
 \]
-Invariance means invariance under site gauges at every layer, rotating spatial links and acting from the two ends on temporal links. If the same inequality holds for invariant tests on periodic laws along an unbounded sequence of periods, apply it to the given block test first, then let the period grow at this fixed volume and coupling. The omitted transfer power, divided by its top power, tends to the ground projector in Hilbert–Schmidt norm. The block kernel is bounded at fixed \(n\), and its gradient-energy and entropy integrands for a smooth test are bounded too. This gives (3) on (2). Directly assuming (3) needs no uniformity in the length of any longer chain.
+Invariance means invariance under site gauges at every layer, rotating spatial links and acting from the two ends on temporal links. If the same inequality holds for invariant tests on periodic laws along an unbounded sequence of periods, apply it to the given block test first, then let the period grow at this fixed volume and coupling. The strictly positive kernel has simple top eigenvalue by the positive eigenfunction argument of YM-R193 Section 2. All other ratios are strictly smaller than one. Trace summability gives \(S_N\to1\) by dominated convergence as the time period \(N\) grows. The omitted transfer power, divided by its top power, tends to the ground projector in Hilbert–Schmidt norm by the same argument on squared ratios. The block kernel is bounded at fixed \(n\), and its gradient-energy and entropy integrands for a smooth test are bounded too. This gives (3) on (2). Directly assuming (3) needs no uniformity in the length of any longer chain.
 
 On crossing \(i\) put \(X=X_i,\ Y=h_i\cdot X_{i+1}\) and use the channel
 \[
@@ -61,7 +61,7 @@ Let \(\nu\ll\mu\), \(\mathcal D=D_{\rm KL}(\nu\|\mu)<\infty\), without assuming 
       H_{i,s}=D_{\rm KL}(\nu_{i,s}\|\mu_{i,s}),\qquad
       J_{i,s}=\int|\nabla\log r_{i,s}|^2\,d\nu_{i,s}.
 \]
-Write \(H_j=D_{\rm KL}(\nu_{X_j}\|\pi)\). We claim
+Here and throughout Section 2 the gradient and divergence are in the **Euclidean observation variable** \(z\). The inputs can have singular distributions on a product of spheres, since the differentiated densities are those after addition of nondegenerate Gaussian noise. Tangent gradients only enter the field energy in Sections 1 and 3. Write \(H_j=D_{\rm KL}(\nu_{X_j}\|\pi)\). We claim
 \[
        \sum_{i=0}^{n-1}\int_{\mathbb R} J_{i,s}\,ds
                     \le 2(2\mathcal D-H_0-H_n).                     \tag{4}
@@ -85,7 +85,7 @@ For the first squared difference, condition further on \(Y\) and use Jensen. The
 \]
 Interchanging \(X,Y\) and using the opposite orientation of \(d\log B\) gives the other directional bound.
 
-For the second term, the conditional cost of \(Y\mid X\) is at most that for \((h_i,X_{i+1})\mid X_i\) by data processing. Summed over crossings, the latter is at most \(\mathcal D-H_0\) by the forward chain rule and convexity, since the reference transition depends only on \(X_i\). For the first term, the reference law of \(X\mid Y,h_i\) depends only on \(Y\). Thus conditioning also on \(h_i\) can only increase the integrated conditional relative entropy by convexity. This gives the cost of \(X_i\mid h_i,X_{i+1}\), bounded by the cost of \((X_i,h_i)\mid X_{i+1}\) by the chain rule. The reversed path gives sum at most \(\mathcal D-H_n\). These arguments use the reference Markov property in both directions and do not assume independence under \(\nu\). Combining the two directions with \(|u+v|^2\le2|u|^2+2|v|^2\) proves (4).
+For the second term, the conditional cost of \(Y\mid X\) is at most that for \((h_i,X_{i+1})\mid X_i\) by data processing. Summed over crossings, the latter is at most \(\mathcal D-H_0\) by the forward chain rule and convexity, since the reference transition depends only on \(X_i\). For the first term, the reference law of \(X\mid Y,h_i\) depends only on \(Y\). Thus conditioning also on \(h_i\) can only increase the integrated conditional relative entropy by convexity. This gives the cost of \(X_i\mid h_i,X_{i+1}\), bounded by the cost of \((X_i,h_i)\mid X_{i+1}\) by the chain rule. The reversed path gives sum at most \(\mathcal D-H_n\). These arguments use the reference Markov property in both directions and do not assume independence under \(\nu\). Explicitly the two sums of conditional costs are bounded by \(K_\to\le\mathcal D-H_0\) and \(K_\leftarrow\le\mathcal D-H_n\), for the forward and reverse conditional laws respectively. The sum in (4) is at most \(2(K_\to+K_\leftarrow)\) by \(|u+v|^2\le2|u|^2+2|v|^2\). The site rotation derivative is not used in this step.
 
 ### 3. A path entropy bound from the invariant inequality
 
@@ -119,7 +119,7 @@ The difference is the integrated relative entropy of the new observation laws ag
 \]
 since the right side defines an invariant probability and the deficit is \(\alpha\) times relative entropy to that probability.
 
-Here is the gradient estimate with the tilted path itself in the integral. At fixed \(s\) denote the Gaussian average on crossing \(i\) by \(b_i^*\). Put \(e_i=\mathbb E_G|\nabla b_{i,s}(A X_i+B h_i\cdot X_{i+1}+G)|^2\), a function of the path. Old and new spatial derivatives have lengths at most \(A\sqrt{e_i}\) and \(B\sqrt{e_i}\). The two lists separately have disjoint spatial layers. The squared spatial cost of the sum is at most \((A+B)^2\sum_i e_i\). For the temporal derivatives the site rotation on the new slice acts on six incident links, each action having differential of norm one in a unit direction. The sum of these squared derivative costs is at most twelve times the new spatial energy by Cauchy–Schwarz, counting both ends. By simultaneous rotation invariance of the Gaussian average, this same derivative can be calculated with the opposite sign on the old links. Thus the temporal cost is at most \(12\min(A^2,B^2)\sum_i e_i\). This proves pointwise
+Here is the gradient estimate with the tilted path itself in the integral. At fixed \(s\) denote the Gaussian average on crossing \(i\) by \(b_i^*\). Put \(e_i=\mathbb E_G|\nabla b_{i,s}(A X_i+B h_i\cdot X_{i+1}+G)|^2\), a function of the path. Orthogonal projection to the tangent spaces decreases lengths, and Jensen bounds the norm of the Gaussian average of the gradient by \(\sqrt{e_i}\). Old and new spatial derivatives therefore have lengths at most \(A\sqrt{e_i}\) and \(B\sqrt{e_i}\). The two lists separately have disjoint spatial layers. The squared spatial cost of the sum is at most \((A+B)^2\sum_i e_i\). For the temporal derivatives the site rotation on the new slice acts on six incident links, each action having differential of norm one in a unit direction. The sum of these squared derivative costs is at most twelve times the new spatial energy by Cauchy–Schwarz, counting both ends. By simultaneous rotation invariance of the Gaussian average, this same derivative can be calculated with the opposite sign on the old links. Thus the temporal cost is at most \(12\min(A^2,B^2)\sum_i e_i\). This proves pointwise
 \[
               \left|d\sum_i b_i^*\right|^2\le t L(s)\sum_i e_i .
 \]
@@ -143,7 +143,7 @@ Conditional independence in (2) gives, for every \(i,s\),
 \[
                     H_0+H_n\le\mathcal D+H_{i,s}.                  \tag{8}
 \]
-Indeed append \(Z_{i,s}\) with the original channel to both path laws. Their relative entropy stays \(\mathcal D\). After projecting onto the two ends and \(Z\), splitting first at \(Z\), the conditional reference distribution of the ends is a product. Conditional relative entropy dominates the sum of the two marginal conditional relative entropies. Therefore the sum of the divergences for \((X_0,Z)\) and \((X_n,Z)\) is at most \(\mathcal D+H_{i,s}\), and projection proves (8). Integration and (5) give
+Indeed append \(Z_{i,s}\) with the original channel to both path laws. Their relative entropy stays \(\mathcal D\). After projecting onto the two ends and \(Z\), splitting first at \(Z\), the conditional reference distribution of the ends is a product. Conditional relative entropy dominates the sum of the two marginal conditional relative entropies. Therefore the sum of the divergences for \((X_0,Z)\) and \((X_n,Z)\) is at most \(\mathcal D+H_{i,s}\), and projection proves (8). Average (8) over \(i\) with weight \(1/n\) and over \(s\) with probability \(w(s)\,ds/I\). The extra term is \(\Phi(\nu)/(nI)\), so (5) gives
 \[
                H_0+H_n\le(1+\ell/n)\mathcal D .                   \tag{9}
 \]
@@ -171,12 +171,12 @@ At physical running \(t\sim a_0\log M,\ a_0>0\), take spatial sides \(2m,\ m=LM\
 \[
        K(j;m)=2\log S_j-\log S_{2j},\qquad K_j=K(j;j)
 \]
-at one common \(t\). For \(2r=2\lceil u/2\rceil\), YM-R165 (1) and monotonicity give
+at one common \(t\), with \(u\ge2\). Indeed the periodic integral with time length \(j\) is \(\lambda_0^j S_j\) in these conventions. The ground factor cancels from \(2\log Z_j-\log Z_{2j}\). For \(2r=2\lceil u/2\rceil\), YM-R165 (1) and monotonicity give
 \[
        \log S_{2r}\le\log S_u\le K(u;m)
                                  \le (2L/b-1)^3 K_u .               \tag{10}
 \]
-Assume \(K_u\le B<\infty\) and \(C\le A_0 M^2/t\) in (3) for the larger spatial size with
+At that same \(t\) assume \(K_u\le B<\infty\) at spatial sides \(2bM\) and \(C\le A_0 M^2/t\) in (3) at spatial sides \(2LM\) with
 \[
  n=2\left\lceil M\sqrt{2 A_0/I}\right\rceil,\qquad
  k=\left\lfloor\frac{m-2r}{n}\right\rfloor .
