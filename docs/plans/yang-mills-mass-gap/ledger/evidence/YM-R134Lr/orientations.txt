@@ -1,0 +1,14 @@
+af3c0fbb9df5adb647e0367112c04ab653c7372c885e30eae40742e940838abd  OneLink.lean
+'YMR134.Audit.actual_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.actual_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.zero_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.six_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.not_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED OneLink
+455f4d257ea5b62923573f79fe380bc4d31a3a65f3a09c25c915c08dec5e1448  AxisProbe.lean
+'YMR134.Audit.distinct_neighbor' depends on axioms: [propext, Quot.sound]
+'YMR134.Audit.first_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.second_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.six_every_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED AxisProbe
+PASS 29 files
