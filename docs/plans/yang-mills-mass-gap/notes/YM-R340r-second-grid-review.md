@@ -6,7 +6,7 @@ Both reviews support the uniform comparison after the grid-cutoff domain was spe
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R340 at `6c675a06`. The local follow-up at `bc5e29f3` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R340 at `5c15f910`. The local follow-up at `cebe210e` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

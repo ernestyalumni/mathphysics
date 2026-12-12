@@ -6,7 +6,7 @@ The two-arm identity and the finite trial test of YM-R266 survive independent ch
 
 ## Labels
 
-**conjectured**. Paper review of YM-R266 at 981552ef, updated at d1006adc, and YM-R269 at 1112323f, updated at a945856c. The additional reading of d1006adc checks the shifted comparison and the scalar normalization. The local inputs to YM-R269 retain the status recorded in YM-R267r.
+**conjectured**. Paper review of YM-R266 at efbf2d57, updated at 70f6ec72, and YM-R269 at 0f81faae, updated at 35e884f7. The additional reading of 70f6ec72 checks the shifted comparison and the scalar normalization. The local inputs to YM-R269 retain the status recorded in YM-R267r.
 
 ## Evidence
 

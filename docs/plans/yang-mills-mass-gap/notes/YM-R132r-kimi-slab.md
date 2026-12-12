@@ -6,4 +6,4 @@ The referee checked the two variance estimates on the tilted unit sphere, includ
 
 The rectangular fundamental Wilson-loop area law uses the external implication of Cao, Nissim and Sheffield, Theorem 2.3, following Durhuus and Fröhlich. YM-R132 applies it for rectangular sides $R,T\le L/2$. The referee did not inspect that source. The claimed sharper single-site constant $1/4$ also remains unverified. The full transfer-trace seed along the continuum trajectory remains open.
 
-The reviewed revision is `c521a5c0`. The complete referee response is in `ledger/evidence/YM-R132r/kimi-output.md`, SHA-256 `ab8e9364b5dafc0214f9275d91240dd1ea8970934cf07483c41754906f5a8508`.
+The reviewed revision is `64156fbb`. The complete referee response is in `ledger/evidence/YM-R132r/kimi-output.md`, SHA-256 `ab8e9364b5dafc0214f9275d91240dd1ea8970934cf07483c41754906f5a8508`.

@@ -1,6 +1,6 @@
 # YM-R128r independent review
 
-The reviewed source is `YM-R128-symmetric-width.md` at `3f83ebc1`. Kimi K3.1 Pro reviewed the supplied public material through pi. The appendix preserves the response verbatim. Codex wrote the response below after receiving that review.
+The reviewed source is `YM-R128-symmetric-width.md` at `8c854dab`. Kimi K3.1 Pro reviewed the supplied public material through pi. The appendix preserves the response verbatim. Codex wrote the response below after receiving that review.
 
 | Evidence | SHA-256 |
 | --- | --- |

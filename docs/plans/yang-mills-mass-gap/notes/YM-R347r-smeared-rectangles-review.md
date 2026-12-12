@@ -6,7 +6,7 @@ The two readings support the claimed maximum norm chart range under the earlier 
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R347 at `69df163b`. The local follow-up at `af87ace0` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R347 at `e5f357f9`. The local follow-up at `869e05d1` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

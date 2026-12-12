@@ -72,7 +72,7 @@ Three lag errors and (1) yield \(X_{j+1}\le q^2X_j+10\epsilon\) by perturb. In r
 
 ### Reproduction and independent readings
 
-Design 24c562bb, Lean source d3962279. From ledger/evidence use the October project at 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and an absent directory STAGED. Use YM-R134B at 0700e9b8 and YM-R147 at 6163b2b0 from their respective branches if separate. The shell check runs only in the prescribed offline image. The paths are symbolic.
+Design addb62b2, Lean source b5be715c. From ledger/evidence use the October project at 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and an absent directory STAGED. Use YM-R134B at 57b9db48 and YM-R147 at a03fcc65 from their respective branches if separate. The shell check runs only in the prescribed offline image. The paths are symbolic.
 
 ```sh
 python3 -B YM-R134S/stage.py OCTOBER STAGED
@@ -83,7 +83,7 @@ python3 -I -B YM-R148/verify.py EVIDENCE STAGED YM-R148/lean-audit.txt YM-R147/l
 
 The clean run checked 85 sources and 265 axiom reports. The 72 shared sources and 212 reports agreed with YM-R147, and the three further sources and 15 reports agreed with YM-R134B. The remaining 38 reports include an explicit check of YMR147.closed_eval. The only listed axioms are drawn from propext, Classical.choice and Quot.sound. Transcript SHA-256 1e054548b6f5565b2feb7c4b283ec9b9df2e00c4eaeab63a3d000efa9696ed29. A fresh stage made with the two commands above matched the build inputs byte for byte.
 
-Opus 5.5 report cd44e04be6dea959244905f7cf6b462bd0e8d57b9d26ab1c57c707e683d5f3a0 accepted the conditional comparison and requested separation of the short supplement and explicit normalization. The seed sizes here follow RawWilson. Kimi K3.1 report 4375ab3dafcb7d97e2cbce649557f49e1878b58c897f82974958e7a11157af8a requested changes to the interpretation. In particular, bounded long second moments alone do not supply SmallTails. The null-point warning above adapts its example. The positive-transfer obstruction is detailed in YM-R148b, including its own review. A fresh Kimi K3.1 reading of the revised statement at 5ed4bf36, response 9f562cebf78a77d479ad0d1382cffcecdd9141a1434526ec9a5110a28e834414, accepted the distinctions, comparison, strict band and example. These source readings did not rerun the kernel.
+Opus 5.5 report cd44e04be6dea959244905f7cf6b462bd0e8d57b9d26ab1c57c707e683d5f3a0 accepted the conditional comparison and requested separation of the short supplement and explicit normalization. The seed sizes here follow RawWilson. Kimi K3.1 report 4375ab3dafcb7d97e2cbce649557f49e1878b58c897f82974958e7a11157af8a requested changes to the interpretation. In particular, bounded long second moments alone do not supply SmallTails. The null-point warning above adapts its example. The positive-transfer obstruction is detailed in YM-R148b, including its own review. A fresh Kimi K3.1 reading of the revised statement at 4b5acafe, response 9f562cebf78a77d479ad0d1382cffcecdd9141a1434526ec9a5110a28e834414, accepted the distinctions, comparison, strict band and example. These source readings did not rerun the kernel.
 
 ## Not done / not checked
 

@@ -1,6 +1,6 @@
 # Independent review of the crossover estimate
 
-**Reviewer.** Kimi K3.1 Pro. The reviewer received the mathematical text at `930fee5a` and a request to look for counterexamples. The reviewer had no tools or access to the Wilson source tree, measurements or the author's Rust transcript. Codex archived the returned review and checked its numerical expressions. The response is in `ledger/evidence/YM-R124r/review.md` (SHA-256 `9816458e1675fd0790bde4df5b2b370d7232e78de8d59620310ec2f1288f2039`).
+**Reviewer.** Kimi K3.1 Pro. The reviewer received the mathematical text at `d051ba95` and a request to look for counterexamples. The reviewer had no tools or access to the Wilson source tree, measurements or the author's Rust transcript. Codex archived the returned review and checked its numerical expressions. The response is in `ledger/evidence/YM-R124r/review.md` (SHA-256 `9816458e1675fd0790bde4df5b2b370d7232e78de8d59620310ec2f1288f2039`).
 
 **Verdict.** Accept the conditional entropy and finite-box enclosure arguments as paper mathematics. The reviewer separately derived the coupled-parent chain rule, the fiber isometries, the sign of the antisymmetric projection bound, both thresholds on the excited trace, the hidden-label counterexample and the degree-24 Taylor bound. The argument uses absolute continuity and common disintegrations in the form stated by the author. The continuum filter and the Wilson transfer identification were inputs to the review.
 

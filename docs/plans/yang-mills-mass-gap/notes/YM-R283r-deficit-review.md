@@ -6,7 +6,7 @@ The information comparison and its single-observation consequences survive revie
 
 ## Labels
 
-**conjectured**. Paper audit. Two independent readings of YM-R283 at 5616b19a. Clarifications at 9596c048. The gauge matrices of YM-R273 and their extension to merged ends are checked separately in YM-R273r and YM-R280r. The observation and binary inputs are included in YM-R268r and YM-R273r. No measurement or formal replay.
+**conjectured**. Paper audit. Two independent readings of YM-R283 at 6571a1a1. Clarifications at 88db8645. The gauge matrices of YM-R273 and their extension to merged ends are checked separately in YM-R273r and YM-R280r. The observation and binary inputs are included in YM-R268r and YM-R273r. No measurement or formal replay.
 
 ## Evidence
 

@@ -17,7 +17,7 @@ Use the isotropic, periodic Wilson integral $Z$ on positive rectangles for a fix
 $$
  K_b=2\log Z(b,2b,2b,2b)-\log Z(2b,2b,2b,2b).
 $$
-All references below are to mathphysics under the Yang–Mills plan, with evidence modules under `ledger/evidence/YM-`. Unqualified sources are from `9509291e`. The immutable Git **directory** objects for the additional evidence are listed below so the inputs can be compared without relying on branch names.
+All references below are to mathphysics under the Yang–Mills plan, with evidence modules under `ledger/evidence/YM-`. Unqualified sources are from `8049ca76`. The immutable Git **directory** objects for the additional evidence are listed below so the inputs can be compared without relying on branch names.
 
 | Module | Source directory object |
 |---|---|

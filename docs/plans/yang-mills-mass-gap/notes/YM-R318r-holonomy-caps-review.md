@@ -6,7 +6,7 @@ The two readings recover the conditional estimate and the cap price. The finite 
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi read 83782454. The scopes and normalization at 9b5d46d3 were compared with both reports. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi read 83782454. The scopes and normalization at 96cfb63b were compared with both reports. No measurement or formal replay.
 
 ## Evidence
 

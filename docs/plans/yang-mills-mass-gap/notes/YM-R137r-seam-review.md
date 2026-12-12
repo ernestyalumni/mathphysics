@@ -10,7 +10,7 @@ The finite response and ordered heat-bath budget in YM-R137 survive two independ
 
 ## Evidence
 
-The reviewed text at `a784d650` has SHA-256 `2540c3787fc5ab2271b3066d3ea5f22484d903171fa0a7552d542f4f540ed6e6`. From the plan folder check the original with `git show a784d650:docs/plans/yang-mills-mass-gap/notes/YM-R137-thermal-seam-response.md | sha256sum`.
+The reviewed text at `dfc51e9d` has SHA-256 `2540c3787fc5ab2271b3066d3ea5f22484d903171fa0a7552d542f4f540ed6e6`. From the plan folder check the original with `git show dfc51e9d:docs/plans/yang-mills-mass-gap/notes/YM-R137-thermal-seam-response.md | sha256sum`.
 
 | Mathematical reader | Response SHA-256 | Disposition |
 |---|---|---|

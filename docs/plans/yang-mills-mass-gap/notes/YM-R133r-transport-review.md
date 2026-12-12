@@ -6,7 +6,7 @@ The chordal estimate in YM-R136 passed two independent paper reviews. The full p
 
 ## Reviewed material
 
-The source of the sphere estimate was unchanged between d65092fd and c18f3259. Kimi K3.1 Pro read the sphere argument. Opus 5.5 read both notes at c18f3259 and the normalization excerpts from YM-G02, YM-R96 and YM-R132. The following are the SHA-256 digests of the complete text responses. This note records the mathematical review and the author's dispositions.
+The source of the sphere estimate was unchanged between 797f32ab and 539e8c3a. Kimi K3.1 Pro read the sphere argument. Opus 5.5 read both notes at 539e8c3a and the normalization excerpts from YM-G02, YM-R96 and YM-R132. The following are the SHA-256 digests of the complete text responses. This note records the mathematical review and the author's dispositions.
 
 - Kimi K3.1 Pro, `dd1203902bc6d427fbe7166d690295cc3f6143733a17302e346decd9491834e6`
 - Opus 5.5, `6fd763a274cca976bfbc4a395b34170d55232559093f65f139eec9ad943527f7`

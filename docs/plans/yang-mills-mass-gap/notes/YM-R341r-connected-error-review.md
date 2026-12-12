@@ -6,7 +6,7 @@ The restricted transverse comparison survives two independent readings with expl
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R341 at `0ab01db5`. The local follow-up at `210dbd60` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R341 at `c4a95eb8`. The local follow-up at `1aa27d45` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

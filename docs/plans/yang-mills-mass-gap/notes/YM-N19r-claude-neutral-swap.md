@@ -1,6 +1,6 @@
 # YM-N19r. Independent reduction of YM-N19: the direct purity witness in three native cells
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 14). Packet: [tasks/YM-N19r.md](../tasks/YM-N19r.md). Base: the seal commit of the last cell, `ddf22396`. The reducer was written from three sources only: the registration `ledger/evidence/YM-N19/design.md` (`ba1451f7`), the N18v1 raw format (`ledger/evidence/YM-N18/README.md`) and the three sealed checksum lists. The producer's implementation, its frozen scores, weights and pilot choices, and its outcomes were not read before this note and its outputs were committed.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 14). Packet: [tasks/YM-N19r.md](../tasks/YM-N19r.md). Base: the seal commit of the last cell, `9f4fe3cc`. The reducer was written from three sources only: the registration `ledger/evidence/YM-N19/design.md` (`fe8da33e`), the N18v1 raw format (`ledger/evidence/YM-N18/README.md`) and the three sealed checksum lists. The producer's implementation, its frozen scores, weights and pilot choices, and its outcomes were not read before this note and its outputs were committed.
 
 **Blindness, stated exactly.** The cells $n=6$ and $n=8$ were reduced blind. The cell $n=4$ was **not**: before writing the reducer I saw the author's interval for $n=4$ in the program board's log while looking for an end-of-shift handoff. The reducer did not use it, and the interval obtained here coincides with it.
 
@@ -44,9 +44,9 @@ Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assist
 - Reducer: [`ledger/evidence/YM-N19r/reduce_claude.rs`](../ledger/evidence/YM-N19r/reduce_claude.rs), standard-library Rust with `zstd -dc`. Usage: `reduce_claude RAW_DIR [n ...]`. It took about $17$ s for the three cells on one core.
 - Outputs: [reduction-n6-n8.txt](../ledger/evidence/YM-N19r/reduction-n6-n8.txt) (blind) and [reduction-n4.txt](../ledger/evidence/YM-N19r/reduction-n4.txt); hashes of the $268$ streams: [raw.sha256](../ledger/evidence/YM-N19r/raw.sha256).
 
-## Comparison with the author's reduction (added after the commit `5a60aa47`)
+## Comparison with the author's reduction (added after the commit `3bbff48a`)
 
-Opened afterwards: the frozen scores (`ledger/evidence/YM-N19/score-freeze.txt` at `75c9c015`) and the producer's weight-grid, pilot, Haar and production reports of the run.
+Opened afterwards: the frozen scores (`ledger/evidence/YM-N19/score-freeze.txt` at `b1557a6e`) and the producer's weight-grid, pilot, Haar and production reports of the run.
 
 - **Scores.** The six centers agree within one unit in the last place. The six medians agree exactly, except at $n=6$, $b=1$, where they differ in the fourteenth significant digit (summation order).
 - **Weight grids and choices.** The weight grids agree to the eight printed digits, with $\lambda=3/8,1/8,1/8$. The pilot blocks agree: $B=32,64,128$, with $4096,2048,2048$ draws.

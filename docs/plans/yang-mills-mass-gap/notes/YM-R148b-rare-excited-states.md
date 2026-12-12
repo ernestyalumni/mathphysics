@@ -142,7 +142,7 @@ The three-state example also works with $\rho=\exp(-(\log100)/m)$ when an expone
 
 ### Independent reading
 
-Kimi checked the entire construction at 0d4f4757. Report SHA-256 327a9d115842e7d1ed13e5aeddd7308cb4397f8694d3e179124f97ed81e0d7df accepted the trace, two normalizations, limits and support claim. Its qualification on the one-pair estimate is explicit above. A fixed family here means one regulator-indexed sequence of functions chosen before all the lags. The matrix and mark vary with the regulator, and so does the number of states in the accumulating example.
+Kimi checked the entire construction at 9e754c06. Report SHA-256 327a9d115842e7d1ed13e5aeddd7308cb4397f8694d3e179124f97ed81e0d7df accepted the trace, two normalizations, limits and support claim. Its qualification on the one-pair estimate is explicit above. A fixed family here means one regulator-indexed sequence of functions chosen before all the lags. The matrix and mark vary with the regulator, and so does the number of states in the accumulating example.
 
 ## Not done / not checked
 

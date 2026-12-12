@@ -16,7 +16,7 @@ The initial physical seed and the attachment to a selected continuum theory rema
 
 ## Evidence
 
-The original tasks are `tasks/YM-A07.md` and `tasks/YM-A08.md`. References below use `mathphysics@9509291e` under the Yang–Mills plan, with `A07/Foo` denoting `ledger/evidence/YM-A07/Foo.lean` and similarly for other packets. The A07 and A08 sources are unchanged from `ccfeb22a` and `233d8f7d` respectively. For the separately archived A06, A10, A10r and R134L/S directories use the tree identifiers in `ledger/evidence/YM-A07A08s/static-audit.md`. That receipt contains the comparison commands, output and response digests. Source statements were examined by line number with `nl -ba`, or `git show "$tree:$file" | nl -ba`.
+The original tasks are `tasks/YM-A07.md` and `tasks/YM-A08.md`. References below use `mathphysics@8049ca76` under the Yang–Mills plan, with `A07/Foo` denoting `ledger/evidence/YM-A07/Foo.lean` and similarly for other packets. The A07 and A08 sources are unchanged from `22ef99dc` and `b9d66930` respectively. For the separately archived A06, A10, A10r and R134L/S directories use the tree identifiers in `ledger/evidence/YM-A07A08s/static-audit.md`. That receipt contains the comparison commands, output and response digests. Source statements were examined by line number with `nl -ba`, or `git show "$tree:$file" | nl -ba`.
 
 ### A07. What survives the limits
 

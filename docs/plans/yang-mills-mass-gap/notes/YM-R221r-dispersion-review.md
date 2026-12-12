@@ -6,7 +6,7 @@ The Grok and Opus readings support the Gaussian obstruction in YM-R221. One fixe
 
 ## Labels
 
-**conjectured**. Paper review of real Gaussian scalar and vector models and one finite-volume Haar estimate. The norm and pressure comparisons refer to the corresponding formulas of YM-R215, YM-R217 and YM-R218. The readings used f7b40acf. The checks below include the clarifications at a59b8dcc. No measurements, formal replay or claim of a Wilson dispersion law.
+**conjectured**. Paper review of real Gaussian scalar and vector models and one finite-volume Haar estimate. The norm and pressure comparisons refer to the corresponding formulas of YM-R215, YM-R217 and YM-R218. The readings used a56e8ef2. The checks below include the clarifications at 194d953a. No measurements, formal replay or claim of a Wilson dispersion law.
 
 ## Evidence
 

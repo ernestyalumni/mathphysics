@@ -6,7 +6,7 @@ Four independent readings support the spatial strip restart and the one-level he
 
 ## Labels
 
-**conjectured**. The mathematical inputs were YM-R268 at 8716047a and YM-R271 at 3c1a6698. Editorial and scope revisions at aaf66073 and 78e5df22 checked against the reports. Paper audit only.
+**conjectured**. The mathematical inputs were YM-R268 at ad2ba998 and YM-R271 at 630e61f7. Editorial and scope revisions at a2d9e8e7 and 9a2c4f5f checked against the reports. Paper audit only.
 
 ## Evidence
 

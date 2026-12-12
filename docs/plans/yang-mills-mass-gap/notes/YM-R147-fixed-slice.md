@@ -54,7 +54,7 @@ Then for all \(w,i\), \(\sigma_{w,i}((0,b])=0\) whenever \((99/100)^2<e^{-2Lb}\)
 
 ### Reproduction and independent review
 
-Design 844bf43d, source 8354dc86. From ledger/evidence use a fresh staging directory and the October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464. Run the middle command inside the prescribed offline image. The arguments are symbolic.
+Design 429e59e0, source e7481281. From ledger/evidence use a fresh staging directory and the October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464. Run the middle command inside the prescribed offline image. The arguments are symbolic.
 
 ```sh
 python3 -B YM-R134S/stage.py OCTOBER STAGED

@@ -6,7 +6,7 @@ Both readers recover the full-field scalar construction for an invariant endpoin
 
 ## Labels
 
-**conjectured**. Paper audit. Independent mathematical readings at 1772a4d8. Clarifications of the representative, prior weighting and scope at cb34b185. No measurement or formal replay.
+**conjectured**. Paper audit. Independent mathematical readings at cfae436c. Clarifications of the representative, prior weighting and scope at d388e3f1. No measurement or formal replay.
 
 ## Evidence
 

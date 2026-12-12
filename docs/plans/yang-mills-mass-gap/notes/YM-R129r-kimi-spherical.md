@@ -1,6 +1,6 @@
 # YM-R129r independent review of the full Wilson seed on the strong-coupling box
 
-Kimi K3.1 Pro independently rederived the paper argument at `e3dacf96`, from the public note with no tools or numerical outputs supplied. The table identifies the exact inputs and verbatim review.
+Kimi K3.1 Pro independently rederived the paper argument at `9c50c203`, from the public note with no tools or numerical outputs supplied. The table identifies the exact inputs and verbatim review.
 
 | Item | SHA-256 |
 | --- | --- |

@@ -6,7 +6,7 @@ Both readings support the area tail under the cited straight-strip input. The no
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R338 at `22fd3a76`. The local follow-up at `36234062` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R338 at `3af01e7b`. The local follow-up at `36234062` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

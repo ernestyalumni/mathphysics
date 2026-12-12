@@ -10,7 +10,7 @@
 
 ## Evidence
 
-The prediction, fresh seeds, driver hash, error rules, analytic controls and analysis implementation were committed at `2b608864` before acquisition. A separate earlier packet, YM-N17, stopped when its pilot exceeded its block allowance. Only the twelve new independent trajectories enter this result.
+The prediction, fresh seeds, driver hash, error rules, analytic controls and analysis implementation were committed at `a23cf15c` before acquisition. A separate earlier packet, YM-N17, stopped when its pilot exceeded its block allowance. Only the twelve new independent trajectories enter this result.
 
 | Spatial side | $g_4$ | Chain jackknife SE | Block jackknife SE | Registered interval |
 |---:|---:|---:|---:|---:|

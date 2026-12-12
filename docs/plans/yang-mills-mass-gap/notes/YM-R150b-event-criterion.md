@@ -97,7 +97,7 @@ In particular the bounded sector is nontrivial exactly when some fixed band has 
 
 ### 5. Independent challenges
 
-Opus 5.5 report 4039df52f30bc2528650af00fbe6ee1c7314e02715e0b74b54117f9b01d12fac and Kimi K3.1 report 0ea49f0b6a974601615ca2f530760d215f72850ac2c849cb232a957049595b85 rederived the test and the two examples at 03fca7b7 conditional on the earlier operator hypotheses. Neither found a failure of the contact argument. Opus supplied a binary test, requested a direct variance reference and explicit Borel replacement, and suggested the distinction between different ultrafilter choices. Both suggested tensoring an invisible state with a visible one. The additional examples are in YM-R150c.
+Opus 5.5 report 4039df52f30bc2528650af00fbe6ee1c7314e02715e0b74b54117f9b01d12fac and Kimi K3.1 report 0ea49f0b6a974601615ca2f530760d215f72850ac2c849cb232a957049595b85 rederived the test and the two examples at d7e43907 conditional on the earlier operator hypotheses. Neither found a failure of the contact argument. Opus supplied a binary test, requested a direct variance reference and explicit Borel replacement, and suggested the distinction between different ultrafilter choices. Both suggested tensoring an invisible state with a visible one. The additional examples are in YM-R150c.
 
 ## Not done / not checked
 

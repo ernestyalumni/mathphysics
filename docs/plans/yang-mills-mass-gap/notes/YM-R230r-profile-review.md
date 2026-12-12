@@ -6,7 +6,7 @@ The rank and posterior implications stand with explicit hypotheses. The observat
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R230 `7c294bb1` and YM-R231 `df3b08c2`. Local follow-up at `c754fe55` and `8bb39532` checked separately. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R230 `63f86062` and YM-R231 `a34f0429`. Local follow-up at `0dc1ad93` and `80e62229` checked separately. No measurement or formal replay.
 
 ## Evidence
 

@@ -6,7 +6,7 @@ The upper log cost without the logarithm in the side length passes both reviews.
 
 ## Labels
 
-**conjectured**. Paper audit. Kimi and Opus read c167fced. The additional details at 774e5305 were compared with both reports. No measurement or formal replay.
+**conjectured**. Paper audit. Kimi and Opus read 340c1b61. The additional details at f6618229 were compared with both reports. No measurement or formal replay.
 
 ## Evidence
 

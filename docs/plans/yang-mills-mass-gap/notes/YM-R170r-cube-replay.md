@@ -12,7 +12,7 @@ An Opus 5.5 session initiated a fresh offline Lean run on YM-R170, inspected the
 
 ### 1. Replay record
 
-The review was registered at 15a56c6c. Input report 81459965 uses the corrected release manifest at 2fcbeb2f and the public October source at 3456e5e75cf8d4cd558955a5c7638fba2d68f464. The referee used the single-use executor to request fresh compilation, check its progress up to success, run validation and read transcript lines 1–136 and 137–272. A new read-only stage and the offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa were used. The recorded transcript has SHA-256 cbbcc1432fbe865c1a629fd78280400479ca22270cc7419b01308f39fb12f970. The reply has SHA-256 47cff594f82921de4153081f7b791cb23117024652ee21046e7b707848c2bf9a.
+The review was registered at 30e57c27. Input report 81459965 uses the corrected release manifest at a79f90d3 and the public October source at 3456e5e75cf8d4cd558955a5c7638fba2d68f464. The referee used the single-use executor to request fresh compilation, check its progress up to success, run validation and read transcript lines 1–136 and 137–272. A new read-only stage and the offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa were used. The recorded transcript has SHA-256 cbbcc1432fbe865c1a629fd78280400479ca22270cc7419b01308f39fb12f970. The reply has SHA-256 47cff594f82921de4153081f7b791cb23117024652ee21046e7b707848c2bf9a.
 
 | Transcript lines | Component | Modules | Reports |
 |---|---|---:|---:|

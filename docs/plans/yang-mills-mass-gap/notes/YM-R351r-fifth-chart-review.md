@@ -6,7 +6,7 @@ Both readings support the periodic chart with the normalized fifth moment, condi
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R351 at `389a8ee5`. The local follow-up at `44fa72b4` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R351 at `f86b0078`. The local follow-up at `1a34f8a1` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

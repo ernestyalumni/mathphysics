@@ -6,7 +6,7 @@ The two readings support the deterministic coverage argument with the stated per
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R339 at `5b7148e6`. The local follow-up at `dc7ed57d` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R339 at `8c3564fb`. The local follow-up at `8e7a80c2` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

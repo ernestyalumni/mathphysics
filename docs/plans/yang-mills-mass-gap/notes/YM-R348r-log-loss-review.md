@@ -6,7 +6,7 @@ Both independent readings support the reduced logarithm loss with the listed fin
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R348 at `7d00518d`. The local follow-up at `e38b73f3` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R348 at `a853c5c5`. The local follow-up at `1bd43762` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

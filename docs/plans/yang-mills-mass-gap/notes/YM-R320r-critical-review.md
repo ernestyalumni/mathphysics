@@ -6,7 +6,7 @@ Both readers recover (1)–(4) under the cited chart, determinant, transport and
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi independently read f7dec972. The scope and derivative-in-twist clarifications at b4e031ec were checked against both reports. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi independently read e08bdbad. The scope and derivative-in-twist clarifications at 4df42c8b were checked against both reports. No measurement or formal replay.
 
 ## Evidence
 

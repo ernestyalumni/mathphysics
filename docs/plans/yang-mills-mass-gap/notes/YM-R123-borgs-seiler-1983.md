@@ -82,7 +82,7 @@ What the paper does not contain, and the program's notes do: a bound on the elec
 
 ## 7. Review, and the response to each finding
 
-The review [YM-R123r](YM-R123r-codex-source-review.md) (Codex, December 11; branch `ym/YM-R123r-codex-source` at `ed356bba`) requested changes. All seven findings are accepted; none is disputed.
+The review [YM-R123r](YM-R123r-codex-source-review.md) (Codex, December 11; branch `ym/YM-R123r-codex-source` at `09e0df22`) requested changes. All seven findings are accepted; none is disputed.
 
 1. **The printed sign of (II.45).** Accepted: flagged in Result item 2 and in Section 2, with the review's derivation of (II.48) that avoids it, checked here step by step.
 2. **Fixed-background against averaged statements.** Accepted; it corrects a real error of the first version, which said that a random-path expansion proves the uniform clustering of (II.54) for $J_E<(d-\frac16)^{-1}$ and, in Result item 7 and Section 5.2, that the uniform hypothesis holds for $J_E<0.353$. Appendix B (pages 374–376) was read for this response: (B.10)–(B.12) bound the integral over $v$, and (B.13) bounds $G(x-y)$. Result items 3 and 7 and Section 5.2 now separate the sufficient condition (II.54), the theorem (II.55)–(II.56) for the averaged correlator, and the failure of the uniform hypothesis for $J_E\ge0.5055$, which stands.

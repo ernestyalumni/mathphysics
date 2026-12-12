@@ -17,4 +17,4 @@ The decision rule of the design, applied as registered.
 
 ## State
 
-December 11, 2026: design registered (ebff7e7); program committed (963fa16); 75 chains run from 06:17 to 06:56 UTC on the desktop CPU; read at 06:57 UTC by the registered reduction: PASS (crossings 0.8739 and 0.8660 inside the window). Reproduced by a blind independent reduction by Codex (YM-N16r): same numbers and decision; registered errors too small near the transition (autocorrelation about 741 sweeps at L = 16), corrected errors 0.009 and 0.018; the decision stands. Packet closed.
+December 11, 2026: design registered (80b6430); program committed (7b602ba); 75 chains run from 06:17 to 06:56 UTC on the desktop CPU; read at 06:57 UTC by the registered reduction: PASS (crossings 0.8739 and 0.8660 inside the window). Reproduced by a blind independent reduction by Codex (YM-N16r): same numbers and decision; registered errors too small near the transition (autocorrelation about 741 sweeps at L = 16), corrected errors 0.009 and 0.018; the decision stands. Packet closed.

@@ -6,7 +6,7 @@ The response identity passes, including the endpoint limit at original coupling.
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi read YM-R290 at 1e7918a7. The clarifications at a24269be and the plane construction in YM-R303 at d737b7d4 answer the scope and positivity questions. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi read YM-R290 at da48dee3. The clarifications at af2bfa89 and the plane construction in YM-R303 at 7c1dd444 answer the scope and positivity questions. No measurement or formal replay.
 
 ## Evidence
 

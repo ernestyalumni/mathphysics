@@ -1,6 +1,6 @@
 # Independent rational replay of the finite Wilson seed endpoints
 
-**Reproduced.** An independent Kimi K3.1 implementation, frozen at `c133f998`, received the graph, the two rational functions of the coupling, and the eight rational test points. It received neither the author's numbers nor the author's program. The Rust executable independently enumerates the 64 momenta and computes the Bass determinant with exact rational arithmetic. The displayed intervals enclose the sufficient cost \(C=2(D^{-2}-1)^2\) in units of \(10^{-12}\). The archived executable source and output are in `ledger/evidence/YM-R131r/`.
+**Reproduced.** An independent Kimi K3.1 implementation, frozen at `fc16fae5`, received the graph, the two rational functions of the coupling, and the eight rational test points. It received neither the author's numbers nor the author's program. The Rust executable independently enumerates the 64 momenta and computes the Bass determinant with exact rational arithmetic. The displayed intervals enclose the sufficient cost \(C=2(D^{-2}-1)^2\) in units of \(10^{-12}\). The archived executable source and output are in `ledger/evidence/YM-R131r/`.
 
 | Bound for \(t\) | Target | Last passing \(\beta_W\) | Ceiling of \(10^{12}C\) | Adjacent failing \(\beta_W\) | Floor of \(10^{12}C\) |
 |---|---:|---:|---:|---:|---:|

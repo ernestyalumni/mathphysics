@@ -6,7 +6,7 @@ Both readings support the deterministic path and its separate continuation under
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi read YM-R315 at 48e6ed98. The coordinating read checked the scope corrections at 75f6396c. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi read YM-R315 at d99e5c11. The coordinating read checked the scope corrections at dcb06160. No measurement or formal replay.
 
 ## Evidence
 

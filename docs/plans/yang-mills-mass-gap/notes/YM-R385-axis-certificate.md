@@ -45,7 +45,7 @@ The identification of \(Z_*\) with a particular transfer trace under a spectral 
 
 ### 2. Reproduction
 
-The protocol was registered at 0a037367 and the ordered additions and negative controls frozen at 3399a64d. Use the YM-R134L source stage at October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and the combined evidence tree named by check.sh. Run in the offline pinned Lean 4.35.0 mathlib image with a fresh temporary directory, one CPU and 6 GiB. The release manifest lists the exact input digests. The full transcript is lean-audit.txt. Supply the combined tree, the source stage and the transcript in that order to verify.py.
+The protocol was registered at 5aeb37e7 and the ordered additions and negative controls frozen at 1653760a. Use the YM-R134L source stage at October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and the combined evidence tree named by check.sh. Run in the offline pinned Lean 4.35.0 mathlib image with a fresh temporary directory, one CPU and 6 GiB. The release manifest lists the exact input digests. The full transcript is lean-audit.txt. Supply the combined tree, the source stage and the transcript in that order to verify.py.
 
 The clean run compiled 41 sources and matched 148 dependency reports. Restoring the 37-module footer to the initial segment with 123 reports reproduces SHA-256 6fbd24ea6f65c31a3eb353fb17103277adc49494ae56f9c244437968d222f8f9. All 25 new reports have only propext, Classical.choice and Quot.sound. The 232-line transcript has SHA-256 f5a47175eabe55c5d06435991a64a92eb66abae4e6628e8ef4a43c3329aa42d4. The verifier rejected all six separate alterations in release.md. This tests the data checks as well as providing the result of an actual clean compilation.
 

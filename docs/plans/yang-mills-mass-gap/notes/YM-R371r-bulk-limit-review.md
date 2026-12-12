@@ -6,7 +6,7 @@ The stated thermodynamic estimate follows from the two uniform short inputs. An 
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R371 at `b1517f1c`. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R371 at `a912a089`. No measurement or formal replay.
 
 ## Evidence
 

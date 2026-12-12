@@ -10,7 +10,7 @@ The headers matched the file's volume and coupling, three hits, 2,000 thermaliza
 
 ## Blind reduction
 
-The Rust reducer used the full-sample moments for $\langle |M|\rangle$, $U_4=1-\langle M^4\rangle /(3\langle M^2\rangle^2)$, $\chi=L^3(\langle M^2\rangle -\langle |M|\rangle^2)$, and both mean plaquettes. Each replicate omitted one contiguous block of 1,000 sweeps per chain. For a crossing, the same block index was omitted across the grid and the entire selection was repeated. The standard error was $[\tfrac{19}{20}\sum_j(\theta_j-\bar \theta)^2]^{1/2}$. All 375 observable estimates, their 375 errors, and the 40 selected deletion roots were committed at `d3d6ad01` before the PI receipt was opened. [Registered estimates](../ledger/evidence/YM-N16r/registered.txt)
+The Rust reducer used the full-sample moments for $\langle |M|\rangle$, $U_4=1-\langle M^4\rangle /(3\langle M^2\rangle^2)$, $\chi=L^3(\langle M^2\rangle -\langle |M|\rangle^2)$, and both mean plaquettes. Each replicate omitted one contiguous block of 1,000 sweeps per chain. For a crossing, the same block index was omitted across the grid and the entire selection was repeated. The standard error was $[\tfrac{19}{20}\sum_j(\theta_j-\bar \theta)^2]^{1/2}$. All 375 observable estimates, their 375 errors, and the 40 selected deletion roots were committed at `f5d2edc2` before the PI receipt was opened. [Registered estimates](../ledger/evidence/YM-N16r/registered.txt)
 
 | Size pair | All rising zeros of $U_4(L_2)-U_4(L_1)$ | Selected crossing | Larger-volume $\chi$ maximum |
 |---|---|---:|---:|

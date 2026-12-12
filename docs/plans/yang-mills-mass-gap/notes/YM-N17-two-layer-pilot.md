@@ -10,7 +10,7 @@
 
 ## Evidence
 
-The registered design and measurement driver are at commit `9ec9e1c3`. The registered data reduction was implemented at `c9678777` before either pilot was analyzed. Time is direction 3 in the storage order $(L,L,L,2)$. For each of the $L^3$ sites at $t=0$, the driver multiplies its outgoing temporal link by the outgoing temporal link of its forward neighbor at $t=1$. The fundamental half-trace of that product is summed over space and divided by $L^3$. Each production update method call executes one heat bath followed by two overrelaxation sweeps. Each pilot thermalized for 2,048 updates, then recorded 4,096 measurements four updates apart. The dimensionless autocorrelation times below are in units of those measurements.
+The registered design and measurement driver are at commit `3a3a5dac`. The registered data reduction was implemented at `bb9a0c3b` before either pilot was analyzed. Time is direction 3 in the storage order $(L,L,L,2)$. For each of the $L^3$ sites at $t=0$, the driver multiplies its outgoing temporal link by the outgoing temporal link of its forward neighbor at $t=1$. The fundamental half-trace of that product is summed over space and divided by $L^3$. Each production update method call executes one heat bath followed by two overrelaxation sweeps. Each pilot thermalized for 2,048 updates, then recorded 4,096 measurements four updates apart. The dimensionless autocorrelation times below are in units of those measurements.
 
 | Start | Seed | $P$ | $\lvert P\rvert$ | $P^2$ | $P^4$ |
 |---|---:|---:|---:|---:|---:|

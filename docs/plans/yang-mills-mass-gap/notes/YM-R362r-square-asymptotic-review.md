@@ -6,7 +6,7 @@ The angular powers, shape product, and signed errors pass conditional on the nam
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R362 at `4ac18aff`. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R362 at `c9a6b912`. No measurement or formal replay.
 
 ## Evidence
 

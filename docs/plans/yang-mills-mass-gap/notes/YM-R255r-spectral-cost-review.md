@@ -2,7 +2,7 @@
 
 ## Result
 
-Opus and Kimi each read YM-R255 and YM-R259. The finite upper test in YM-R255 passes under its coefficient, geometry and time assumptions. The rare event in YM-R259 forces a large inverse coefficient even on an actual invariant derivative. This challenges a uniform pointwise comparison. It does not settle the integrated variational test. The versions through a686d1ac and afef8cf2 give the additional hypotheses and details discussed below.
+Opus and Kimi each read YM-R255 and YM-R259. The finite upper test in YM-R255 passes under its coefficient, geometry and time assumptions. The rare event in YM-R259 forces a large inverse coefficient even on an actual invariant derivative. This challenges a uniform pointwise comparison. It does not settle the integrated variational test. The versions through 26f14aa1 and 5aeec954 give the additional hypotheses and details discussed below.
 
 ## Labels
 

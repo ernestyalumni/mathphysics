@@ -6,7 +6,7 @@ The Kimi reading of YM-R193 and the Kimi and Opus readings of YM-R197 support th
 
 ## Labels
 
-**conjectured**. Paper review. We use the compact smooth weighted heat and spectral theory specified in the two notes. The fixed-coupling applications retain their dependencies on YM-R190, YM-R192 and YM-R196. The scalar comparison is a check on the strength of the proposed hypotheses. The readings used 062173ac and adbd210b. The checks here include the clarifications at 83188eee and 2c3059ca. No formal replay or measurements.
+**conjectured**. Paper review. We use the compact smooth weighted heat and spectral theory specified in the two notes. The fixed-coupling applications retain their dependencies on YM-R190, YM-R192 and YM-R196. The scalar comparison is a check on the strength of the proposed hypotheses. The readings used c3ee9839 and c1ee5840. The checks here include the clarifications at 84561795 and 321bf87d. No formal replay or measurements.
 
 ## Evidence
 

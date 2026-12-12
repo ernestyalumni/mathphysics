@@ -6,7 +6,7 @@ Both readers and the checks below support the conditional finite-volume estimate
 
 ## Labels
 
-**conjectured**. Paper review of b4dd83b7 with the coefficient, metric and scope clarifications at ac65c8ff. The conditional implications use the physical transfer properties and the smooth finite Wilson law. No physical bound on the required inputs, measurement or formal replay.
+**conjectured**. Paper review of b3671e5e with the coefficient, metric and scope clarifications at 29f020e4. The conditional implications use the physical transfer properties and the smooth finite Wilson law. No physical bound on the required inputs, measurement or formal replay.
 
 ## Evidence
 

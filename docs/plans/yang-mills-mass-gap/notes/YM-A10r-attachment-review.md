@@ -2,7 +2,7 @@
 
 ## Verdict
 
-Accepted for the stated finite Wilson integrals. The source checkpoint is 84b23032. The author's report and transcript at c6c4e8db add no changes to its proof inputs. Opus 5.5 accepted the analytic binding and strictness argument subject to checking the imports and replaying the declarations. A separate offline Lean 4.35.0 build and four binding tests completed those checks on the staged source. All 52 shared module digests and 149 shared axiom reports agree. The four extra tests use only the same three standard foundations. The verification is limited to the staged definitions.
+Accepted for the stated finite Wilson integrals. The source checkpoint is d1d277af. The author's report and transcript at e4cd8155 add no changes to its proof inputs. Opus 5.5 accepted the analytic binding and strictness argument subject to checking the imports and replaying the declarations. A separate offline Lean 4.35.0 build and four binding tests completed those checks on the staged source. All 52 shared module digests and 149 shared axiom reports agree. The four extra tests use only the same three standard foundations. The verification is limited to the staged definitions.
 
 ## What the four tests say
 

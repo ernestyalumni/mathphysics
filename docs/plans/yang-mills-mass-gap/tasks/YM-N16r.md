@@ -6,4 +6,4 @@
 
 **Procedure.** Validate the entire grid and its headers. Apply the registered observables, contiguous-block jackknife, rising-crossing selection, and decision rule in a separate program. Commit the results before inspecting the PI's reduction. Compare every published numerical field, then examine mixing, half-chain drift, fit dependence and acceptance.
 
-**Evidence.** The independent Rust program and full registered estimates were committed at `d3d6ad01`. The note reports the comparison and the limits of the finite-volume test. [Registered design](../ledger/evidence/YM-N16/design.md) · [Reduction note](../notes/YM-N16r-codex-reduction.md) · [Programs, commands and numerical output](../ledger/evidence/YM-N16r/README.md)
+**Evidence.** The independent Rust program and full registered estimates were committed at `f5d2edc2`. The note reports the comparison and the limits of the finite-volume test. [Registered design](../ledger/evidence/YM-N16/design.md) · [Reduction note](../notes/YM-N16r-codex-reduction.md) · [Programs, commands and numerical output](../ledger/evidence/YM-N16r/README.md)

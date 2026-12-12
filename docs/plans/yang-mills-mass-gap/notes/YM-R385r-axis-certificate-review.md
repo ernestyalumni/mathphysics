@@ -10,7 +10,7 @@ A separate Opus 5.5 session reproduced the 41-source compilation byte for byte, 
 
 ## Evidence
 
-The review protocol is 5353ad32, the freeze 3399a64d and the original result ba14615e. The clarification 7b4cd451 changes only the text. The referee launched a fresh compilation on the offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa. It used the October source pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and separately generated read-only inputs. The referee examined the four additions in full, sampled the earlier sources, read the complete transcript, and invoked the validator. The investigator supplied the fixed executor, stage, hashes, driver and alteration controls. The referee did not independently implement those tools. The review reply has SHA-256 e6b84801e69660498bbb66f1b4295bc4b1e54161f01bc6430d732306ed6b82ce.
+The review protocol is d0e36f0e, the freeze 1653760a and the original result 46aafad8. The clarification 007e0253 changes only the text. The referee launched a fresh compilation on the offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa. It used the October source pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and separately generated read-only inputs. The referee examined the four additions in full, sampled the earlier sources, read the complete transcript, and invoked the validator. The investigator supplied the fixed executor, stage, hashes, driver and alteration controls. The referee did not independently implement those tools. The review reply has SHA-256 e6b84801e69660498bbb66f1b4295bc4b1e54161f01bc6430d732306ed6b82ce.
 
 | Lines | Content | Reports |
 | --- | --- | ---: |

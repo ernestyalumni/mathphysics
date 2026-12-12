@@ -6,7 +6,7 @@ The sufficient estimate and the fixed-multiplier consequence pass given YM-R300.
 
 ## Labels
 
-**conjectured**. Paper audit. Opus read YM-R301 at abc95850 together with YM-R302. Grok read the profile separately. The clarifications at 223deff9 were checked against the reports. No measurement or formal replay.
+**conjectured**. Paper audit. Opus read YM-R301 at c60751f6 together with YM-R302. Grok read the profile separately. The clarifications at ce2a906b were checked against the reports. No measurement or formal replay.
 
 ## Evidence
 

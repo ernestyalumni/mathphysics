@@ -6,7 +6,7 @@ Independent readers recover the normalized feature, the trace dichotomy and the 
 
 ## Labels
 
-**conjectured**. Mathematical review of YM-R264 at 349414e8. Clarifications and the finite threshold calculation at e6a0ad94 checked against the reports. The insertion estimates use YM-R263, reviewed separately in YM-R263r. The heat estimate uses the stated YM-R254 input. No new data or formal proof.
+**conjectured**. Mathematical review of YM-R264 at 523c5124. Clarifications and the finite threshold calculation at 933ae336 checked against the reports. The insertion estimates use YM-R263, reviewed separately in YM-R263r. The heat estimate uses the stated YM-R254 input. No new data or formal proof.
 
 ## Evidence
 

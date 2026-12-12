@@ -1,6 +1,6 @@
 # YM-N17r. Independent reduction of the two-layer pilots
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N17r.md](../tasks/YM-N17r.md). Base: the registered design of [YM-N17](../ledger/evidence/YM-N17/design.md), commit `9ec9e1c3`. The design and the two raw pilot files were read, and this reduction was written and committed, before any reduction, verdict or post-run note of the author was opened (the blind version is commit `5ebf3800`). Status: the comparison with the author's reduction, added afterwards in the last section, finds agreement in every number and in the decision.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N17r.md](../tasks/YM-N17r.md). Base: the registered design of [YM-N17](../ledger/evidence/YM-N17/design.md), commit `3a3a5dac`. The design and the two raw pilot files were read, and this reduction was written and committed, before any reduction, verdict or post-run note of the author was opened (the blind version is commit `b3c313ee`). Status: the comparison with the author's reduction, added afterwards in the last section, finds agreement in every number and in the decision.
 
 ## Result
 
@@ -44,7 +44,7 @@ The follow-on registration belongs to the principal investigator; these are obse
 
 ## Comparison with the author's reduction (added after the blind commit)
 
-Opened after `5ebf3800`: the author's pilot reduction of the run (produced by the reducer of commit `c9678777`) and the post-run note `notes/YM-N17-two-layer-pilot.md` of commit `adce7dd0` on the author's branch `ym/YM-N17-codex-two-layer`.
+Opened after `b3c313ee`: the author's pilot reduction of the run (produced by the reducer of commit `bb9a0c3b`) and the post-run note `notes/YM-N17-two-layer-pilot.md` of commit `18f1ee48` on the author's branch `ym/YM-N17-codex-two-layer`.
 
 - **The eight windows agree to every printed digit**: hot $57.322122$, $6.871479$, $5.838104$, $4.077655$; cold $31.659649$, $5.540136$, $5.331195$, $4.313715$ (for $P$, $|P|$, $P^2$, $P^4$). The author's direct check of the first nonpositive pairs of $P$, lags $173$–$174$ (hot) and $103$–$104$ (cold), agrees with the last lags included here, $172$ and $102$.
 - **The block length agrees**: $16\tau^*=917.15$, $B=1024$.

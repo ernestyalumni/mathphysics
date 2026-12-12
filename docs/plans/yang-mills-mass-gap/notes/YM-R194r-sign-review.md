@@ -47,4 +47,4 @@ GAP: The occurrence of small neutral information and small original-period twist
 
 ## Resume here
 
-The normalization in Section 4 and the spectral interpretation of Section 7 are explicit at 6d70d1fe, following the readings of 8e5b29b1. When reporting a numerical probe, specify its direction as a lower witness or a certified upper bound and the law under which it is evaluated.
+The normalization in Section 4 and the spectral interpretation of Section 7 are explicit at 26e2cd3d, following the readings of 340835e8. When reporting a numerical probe, specify its direction as a lower witness or a certified upper bound and the law under which it is evaluated.

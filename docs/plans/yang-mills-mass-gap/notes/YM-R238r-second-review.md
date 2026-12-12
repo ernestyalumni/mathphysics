@@ -10,7 +10,7 @@ The block estimate in YM-R238 and the construction in YM-R240 survive the checks
 
 ## Evidence
 
-The readings of YM-R238 use a598f191 and those of YM-R240 use 730b8057. The clarifications at 01525be8 and e2c91616 preserve the constants and the chosen packing. The hashes below cover the public mathematical inputs and the individual replies. Agreement between readers does not establish the unverified physical hypothesis.
+The readings of YM-R238 use 37dddfba and those of YM-R240 use 6f0268e2. The clarifications at 636739a0 and 11790dce preserve the constants and the chosen packing. The hashes below cover the public mathematical inputs and the individual replies. Agreement between readers does not establish the unverified physical hypothesis.
 
 | Reading | Family | Public packet SHA-256 | Reply SHA-256 |
 |---|---|---|---|

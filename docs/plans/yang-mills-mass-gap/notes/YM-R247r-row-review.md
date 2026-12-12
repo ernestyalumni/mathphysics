@@ -6,7 +6,7 @@ Both readings support the normalized row test and the localized versions as fini
 
 ## Labels
 
-**conjectured**. Independent paper readings of 28d977aa with a Codex adjudication. The clarifications in 4ebf80be record the Markov contraction, separate the two sampling conventions and make the response tolerance explicit. No measurement or kernel claim.
+**conjectured**. Independent paper readings of 1181e810 with a Codex adjudication. The clarifications in 9c0149e8 record the Markov contraction, separate the two sampling conventions and make the response tolerance explicit. No measurement or kernel claim.
 
 ## Evidence
 

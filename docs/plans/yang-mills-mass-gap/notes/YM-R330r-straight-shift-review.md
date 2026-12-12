@@ -6,7 +6,7 @@ The width-one chord tail and its deterministic-list consequence survive the two 
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R330 at `ea6d9a28`. The local follow-up at `f7fef83b` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R330 at `46cce292`. The local follow-up at `e945e1c5` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

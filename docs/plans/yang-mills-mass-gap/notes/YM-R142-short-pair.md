@@ -41,7 +41,7 @@ under a finite full-support law. Require continuity and integrability in \(i\) a
 
 ### Checks
 
-Registrations 1bb143cf and the extension in fd9ac633, source through 571658b3. From ledger/evidence use the October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464, a fresh staging directory and the prescribed offline image for the middle command. Arguments are symbolic.
+Registrations df2b901b and the extension in fd71b0d6, source through 3bbecda9. From ledger/evidence use the October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464, a fresh staging directory and the prescribed offline image for the middle command. Arguments are symbolic.
 
 ```sh
 python3 -B YM-R134S/stage.py OCTOBER STAGED

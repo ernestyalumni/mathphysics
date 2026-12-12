@@ -150,7 +150,7 @@ The registered exact rational gate compared (8) strictly with each threshold at 
 | \(\beta/4\) | \(1/45\) | 0.392 | 0.021953693737 | 0.393 | 0.022461964526 |
 | \(\widehat t\) | \(1/45\) | 0.395 | 0.022184573039 | 0.396 | 0.022687838139 |
 
-From `Rust/exact-transfer` run `cargo run --offline --example ym_r131_nonbacktracking`. Registrations `6abb84df` and `02deb3e0` precede the exact arithmetic. The full stdout accompanies the registrations in `ledger/evidence/YM-R131/check.txt`.
+From `Rust/exact-transfer` run `cargo run --offline --example ym_r131_nonbacktracking`. Registrations `72381645` and `2fb09a61` precede the exact arithmetic. The full stdout accompanies the registrations in `ledger/evidence/YM-R131/check.txt`.
 
 ## Not done / not checked
 

@@ -10,7 +10,7 @@ Independent paper review, edited and checked by the coordinator. The physical bo
 
 ## Evidence
 
-The first session received the author argument at 451cc767 with excerpts of the transfer, compression and growth statements. The follow-up received the two papers at c8756f3e with the transfer and growth hypotheses. Their respective response SHA-256 digests were
+The first session received the author argument at 0f1080c6 with excerpts of the transfer, compression and growth statements. The follow-up received the two papers at 7174b5c2 with the transfer and growth hypotheses. Their respective response SHA-256 digests were
 `24e60780a4c740a5be391d7007f5466e8e318de3f65bd6ea344cc6f3c87eaeec` and `f501c58468d60c862975272dec2948a5c0f1f949d31377032d5d0787fae4bdc8`.
 
 ### Positive result

@@ -6,7 +6,7 @@ Both readings support the finite pressure and slope at the stated widths under t
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R346 at `ef58f72b`. The local follow-up at `97ce0d39` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R346 at `4b17cc9c`. The local follow-up at `09e65955` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

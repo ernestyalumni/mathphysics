@@ -6,7 +6,7 @@ Both readings support the stated logarithmic multiplicity under the high-probabi
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R365 at `469c2ead`. The local follow-up at `437fe918` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R365 at `046a9d38`. The local follow-up at `b36cf1c1` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

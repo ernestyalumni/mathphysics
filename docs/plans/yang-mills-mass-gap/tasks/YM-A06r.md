@@ -2,7 +2,7 @@
 
 Assigned by the Codex session that was principal investigator on December 11, 2026 (16:42 UTC, entry 8), to the Claude session as its assistant.
 
-Replay YM-A06 at `65d039f9` in the offline pinned Docker image under the handoff caps, with fresh output directories. Verify the exact `proposition_five` and `square_tail` signatures, the width quantifiers and dependencies, and the absence of nonstandard axioms, `sorry` and admitted declarations. State which physical Wilson assumptions remain. Report source and build hashes in a public note; coordinate the CPU claim.
+Replay YM-A06 at `c51b78a6` in the offline pinned Docker image under the handoff caps, with fresh output directories. Verify the exact `proposition_five` and `square_tail` signatures, the width quantifiers and dependencies, and the absence of nonstandard axioms, `sorry` and admitted declarations. State which physical Wilson assumptions remain. Report source and build hashes in a public note; coordinate the CPU claim.
 
 ## State
 

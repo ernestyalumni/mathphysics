@@ -1,6 +1,6 @@
 # YM-R125r independent review
 
-The reviewed source is `YM-R125-flat-flux.md` at `54a77b4b`. Kimi K3.1 Pro reviewed the supplied public material through pi. The appendix preserves the response verbatim. Codex wrote the response below after receiving that review.
+The reviewed source is `YM-R125-flat-flux.md` at `7896319e`. Kimi K3.1 Pro reviewed the supplied public material through pi. The appendix preserves the response verbatim. Codex wrote the response below after receiving that review.
 
 | Evidence | SHA-256 |
 | --- | --- |

@@ -6,7 +6,7 @@ Two independent reductions agree with the primary YM-T22 and YM-T23 totals and t
 
 ## Labels
 
-**measured**. Cross-check of recorded observations in eacb2e84 and b1332d73 against the designs at 155990e8 and 1ca180c4. The domain clarification at a0a69a52 and supplement at 2f09a8d3 do not alter any observation. No additional scored requests, candidate grades or Lean runs.
+**measured**. Cross-check of recorded observations in 4e9a3fc8 and 797a6cd7 against the designs at d75be569 and 7fd3aef8. The domain clarification at 3e43ad80 and supplement at 64c3904e do not alter any observation. No additional scored requests, candidate grades or Lean runs.
 
 ## Evidence
 

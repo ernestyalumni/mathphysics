@@ -6,7 +6,7 @@ The Opus and Kimi checks of YM-R256 and a fresh count agree on the packing, fini
 
 ## Labels
 
-**conjectured**. Paper checks. The readings addressed fb6757fa. The edits through c1ec5a6f spell out the circumference, entropy constant, tree and slope details below. The inputs from YM-R190, YM-R238, YM-R240, YM-R245 and YM-R252 retain their own hypotheses.
+**conjectured**. Paper checks. The readings addressed 79642005. The edits through 927cc3eb spell out the circumference, entropy constant, tree and slope details below. The inputs from YM-R190, YM-R238, YM-R240, YM-R245 and YM-R252 retain their own hypotheses.
 
 ## Evidence
 

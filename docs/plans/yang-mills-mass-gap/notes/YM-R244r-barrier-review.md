@@ -6,7 +6,7 @@ The conditional sphere and block estimates pass. The forest count uses the speci
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi examined YM-R244 at e60bef62. Opus and Grok examined YM-R245 at 5812e4a9. The clarifications are at 517f7600 and 2c40b423. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi examined YM-R244 at 4e4e1d2e. Opus and Grok examined YM-R245 at 6b9a52d6. The clarifications are at fafdaa64 and 93fa95d9. No measurement or formal replay.
 
 ## Evidence
 

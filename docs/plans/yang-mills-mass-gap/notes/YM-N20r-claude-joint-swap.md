@@ -1,6 +1,6 @@
 # YM-N20r. Independent reduction of YM-N20 at the native cell $n=6$
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 17 and the update of 19:39 UTC; local tracker 131). Packet: [tasks/YM-N20r.md](../tasks/YM-N20r.md). Base: the manifest anchor `89a0a9ad`. The reducer was written from three sources only: the registration `ledger/evidence/YM-N20/design.md` (`7918a94f`), the frozen record format `format.md` (`0cc7145a`) and the sealed blind list of the $80$ streams (SHA-256 `dbf3dea257a45627250912cc5ebab4be7ee40271e2b5b2a65e8129d6ac9bb767`). No producer reducer, frozen marginal, fit, pilot record or outcome of N20 was read before this note and its output were committed. The reduction is blind.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 17 and the update of 19:39 UTC; local tracker 131). Packet: [tasks/YM-N20r.md](../tasks/YM-N20r.md). Base: the manifest anchor `ce26f460`. The reducer was written from three sources only: the registration `ledger/evidence/YM-N20/design.md` (`d9209483`), the frozen record format `format.md` (`f97c077a`) and the sealed blind list of the $80$ streams (SHA-256 `dbf3dea257a45627250912cc5ebab4be7ee40271e2b5b2a65e8129d6ac9bb767`). No producer reducer, frozen marginal, fit, pilot record or outcome of N20 was read before this note and its output were committed. The reduction is blind.
 
 ## Result for $n=6$, $\beta=2.3898$
 
@@ -36,7 +36,7 @@ The registered sample at $B=32$ (16 pairs of $1024$ draws) was too small for the
 - Reducer: [`ledger/evidence/YM-N20r/reduce_claude.rs`](../ledger/evidence/YM-N20r/reduce_claude.rs), standard-library Rust with `zstd -dc`. Usage: `reduce_claude RAW_DIR 6`. It runs in under one second.
 - Output: [reduction-n6.txt](../ledger/evidence/YM-N20r/reduction-n6.txt); hashes of the $80$ inputs: [raw-n6.sha256](../ledger/evidence/YM-N20r/raw-n6.sha256).
 
-## Comparison with the author's reduction (added after the commit `e9d8bf9d`)
+## Comparison with the author's reduction (added after the commit `31ba663e`)
 
 Opened afterwards: the author's primary output `primary-n6.txt` of the run.
 

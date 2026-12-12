@@ -6,7 +6,7 @@ The two orders of the norms in YM-R246 have different entropy costs. The stated 
 
 ## Labels
 
-**conjectured**. Paper review of a4ddc3ec and 9d04fe1b from three independent model families, with Codex checks of the objections and clarifications 5c8076f7 and 92453f31. No simulation, formal check or transfer of Gaussian independence to the Wilson law.
+**conjectured**. Paper review of 084f9103 and 927d7282 from three independent model families, with Codex checks of the objections and clarifications b4ddee35 and 8d249920. No simulation, formal check or transfer of Gaussian independence to the Wilson law.
 
 ## Evidence
 

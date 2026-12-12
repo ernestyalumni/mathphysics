@@ -6,7 +6,7 @@ Both readers recover the powers in (1) of YM-R272 for every **fixed** positive i
 
 ## Labels
 
-**conjectured**. Paper review of 22cb4477 with clarifications at 17e61546. Uses the conventions of YM-R267, YM-R269 and the source of the quantitative fallback at c337e149. No measurement or formal replay.
+**conjectured**. Paper review of bc0ed316 with clarifications at 47bd20b7. Uses the conventions of YM-R267, YM-R269 and the source of the quantitative fallback at 02d2c5ba. No measurement or formal replay.
 
 ## Evidence
 

@@ -6,7 +6,7 @@ Both derivations recover the two coupling powers and the tail bounds at each fix
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings at cf7a458d. Changes at 2b079cb8 checked against their recommendations. Inputs include the first action bound, the marked-cell comparison, the rotated force identities of YM-R267 and YM-R269, and the deterministic estimates of YM-R272. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings at da1321bb. Changes at a4c5a097 checked against their recommendations. Inputs include the first action bound, the marked-cell comparison, the rotated force identities of YM-R267 and YM-R269, and the deterministic estimates of YM-R272. No measurement or formal replay.
 
 ## Evidence
 

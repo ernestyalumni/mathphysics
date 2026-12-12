@@ -6,7 +6,7 @@ Two independent readings accept the finite-volume implication in YM-R251. A thir
 
 ## Labels
 
-**conjectured**. Three paper readings of 3962a520, adjudication and checks of the expanded calculations at 50dbf790. No computation or kernel replay.
+**conjectured**. Three paper readings of 5103e5aa, adjudication and checks of the expanded calculations at 772da38c. No computation or kernel replay.
 
 ## Evidence
 

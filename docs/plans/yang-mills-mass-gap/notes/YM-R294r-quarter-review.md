@@ -6,7 +6,7 @@ All three readings support (1)–(3) given YM-R280 (3). The threshold uses the o
 
 ## Labels
 
-**conjectured**. Paper audit. Opus, Kimi and Grok each received YM-R294 at cc0304b2 and the heat and observation statements. The clarifications at 13faa09b have been checked against those readings. No measurement or formal replay.
+**conjectured**. Paper audit. Opus, Kimi and Grok each received YM-R294 at cc0304b2 and the heat and observation statements. The clarifications at 6a80f3bd have been checked against those readings. No measurement or formal replay.
 
 ## Evidence
 

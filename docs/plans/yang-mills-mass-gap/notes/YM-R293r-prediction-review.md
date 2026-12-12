@@ -6,7 +6,7 @@ The two static terms and the Gaussian and hidden-space examples pass at fixed si
 
 ## Labels
 
-**conjectured**. Paper audit. Independent Opus and Kimi readings of YM-R293 at 223ac5f4. The counting and Gaussian clarifications at 6f95c82b were also inspected. No measurement or formal replay.
+**conjectured**. Paper audit. Independent Opus and Kimi readings of YM-R293 at aac381c1. The counting and Gaussian clarifications at ed1c9a92 were also inspected. No measurement or formal replay.
 
 ## Evidence
 

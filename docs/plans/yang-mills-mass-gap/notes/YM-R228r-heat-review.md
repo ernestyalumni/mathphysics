@@ -6,7 +6,7 @@ The free-field powers and the rare-well separation survive. Stationary endpoint 
 
 ## Labels
 
-**conjectured**. Paper audit. Two reviewers each read YM-R228 at `a86e420d` and YM-R229 at `0785de49`. I checked the clarifications at `bad150dd` and `10a2bf5e` separately. No measurement or formal replay.
+**conjectured**. Paper audit. Two reviewers each read YM-R228 at `cc587453` and YM-R229 at `e7eed945`. I checked the clarifications at `8571b895` and `bd1775ed` separately. No measurement or formal replay.
 
 ## Evidence
 

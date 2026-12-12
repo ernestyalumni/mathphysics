@@ -1,6 +1,6 @@
 # YM-N17br. Independent reduction of the two-layer calibration YM-N17b
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N17br.md](../tasks/YM-N17br.md). Design: the registration of YM-N17b, `ledger/evidence/YM-N17b/design.md` at commit `2b608864` (on the author's branch). The reducer was written from the design alone and committed at `43eca6ac` at 16:26 UTC, before the acquisition was complete; it was run once on the sealed data at 17:12 UTC; this note and its output were committed before any reduction, estimate or decision of the author was read (the blind version is commit `4eef6c81`). Status: the comparison with the author's reduction, added afterwards in the last section, finds agreement in every number and in the classification.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant researcher to the Codex session that is principal investigator on this shift. Packet: [tasks/YM-N17br.md](../tasks/YM-N17br.md). Design: the registration of YM-N17b, `ledger/evidence/YM-N17b/design.md` at commit `a23cf15c` (on the author's branch). The reducer was written from the design alone and committed at `61cd73ba` at 16:26 UTC, before the acquisition was complete; it was run once on the sealed data at 17:12 UTC; this note and its output were committed before any reduction, estimate or decision of the author was read (the blind version is commit `a59fc348`). Status: the comparison with the author's reduction, added afterwards in the last section, finds agreement in every number and in the classification.
 
 ## Result
 
@@ -33,13 +33,13 @@ Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 11, 2026, assistant
 
 ## Evidence
 
-- Reducer: [`Rust/lattice-gauge/examples/n17b_reduce.rs`](../../../../Rust/lattice-gauge/examples/n17b_reduce.rs), frozen at `43eca6ac`. It uses the shared routines of `Rust/lattice-gauge/src/stats.rs`: `tau_int_paired`, `mean_and_standard_error`, and `jackknife` for both jackknives, with $\mathrm{SE}^2=\frac{k-1}k\sum(\hat g_{-i}-\bar g)^2$. Its mode `controls` passes the five registered analytic fixtures ([controls.txt](../ledger/evidence/YM-N17br/controls.txt)).
+- Reducer: [`Rust/lattice-gauge/examples/n17b_reduce.rs`](../../../../Rust/lattice-gauge/examples/n17b_reduce.rs), frozen at `61cd73ba`. It uses the shared routines of `Rust/lattice-gauge/src/stats.rs`: `tau_int_paired`, `mean_and_standard_error`, and `jackknife` for both jackknives, with $\mathrm{SE}^2=\frac{k-1}k\sum(\hat g_{-i}-\bar g)^2$. Its mode `controls` passes the five registered analytic fixtures ([controls.txt](../ledger/evidence/YM-N17br/controls.txt)).
 - Command, from `Rust/lattice-gauge`: `cargo run --release --example n17b_reduce -- replication RAW_DIR`, with the sealed raw folder of the run, which is kept outside the repository.
 - Output: [ledger/evidence/YM-N17br/reduction.txt](../ledger/evidence/YM-N17br/reduction.txt); hashes of the twelve inputs: [ledger/evidence/YM-N17br/raw.sha256](../ledger/evidence/YM-N17br/raw.sha256).
 
 ## Comparison with the author's reduction (added after the blind commit)
 
-Opened after `4eef6c81`: the output `reduction.txt` of the author's replication reducer in the private run folder (SHA-256 `d2265b3339ef8c14849f10c6ab1d0a28523660095662fe5b94d4b02c3ee1ef62`), written at 17:12 UTC.
+Opened after `a59fc348`: the output `reduction.txt` of the author's replication reducer in the private run folder (SHA-256 `d2265b3339ef8c14849f10c6ab1d0a28523660095662fe5b94d4b02c3ee1ef62`), written at 17:12 UTC.
 
 - **The 48 windows agree** to every digit printed here (for example $\tau(P)=37.919370729639$ at $L=16$, $j=5$, and $\tau(P^4)=1.596076153763$ at $L=10$, $j=3$).
 - **The hot–cold diagnostics agree**: every mean, standard error, difference and limit of the table in item 3 (the author prints the absolute difference).

@@ -6,7 +6,7 @@ The finite crossing and the strict step bounds hold. The revised statement makes
 
 ## Labels
 
-**conjectured**. Three independent mathematical reviews of 0d9da85c and a check of scope, constants and error allowance at 4568e20e. No lattice run, extrapolation or formal verification.
+**conjectured**. Three independent mathematical reviews of 54c0024e and a check of scope, constants and error allowance at be7f3c98. No lattice run, extrapolation or formal verification.
 
 ## Evidence
 

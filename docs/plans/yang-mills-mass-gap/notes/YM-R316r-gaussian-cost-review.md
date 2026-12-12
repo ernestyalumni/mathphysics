@@ -6,7 +6,7 @@ Two readings recover the upper logarithmic estimate and the lower comparison. Al
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi read ec99cbd2. The counting metric, uniformity and moment clarifications at 3704b43e were checked against the objections. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi read 2395a6bb. The counting metric, uniformity and moment clarifications at e4c629d0 were checked against the objections. No measurement or formal replay.
 
 ## Evidence
 

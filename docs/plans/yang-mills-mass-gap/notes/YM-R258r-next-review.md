@@ -6,7 +6,7 @@ Both derivations confirm the finite relative tests. The obstruction below 20 app
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R258 at `8fe09967`. The local follow-up at `be6dba22` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R258 at `280ffd95`. The local follow-up at `fff4d5de` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

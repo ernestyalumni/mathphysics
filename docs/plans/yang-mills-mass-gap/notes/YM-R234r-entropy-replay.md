@@ -12,7 +12,7 @@ A separate Opus 5.5 session requested a clean replay, inspected all 237 lines of
 
 ### 1. Clean replay
 
-The review was registered at c80ade6b. The sources were frozen at 21f717b7 and the result is c2c8c364. The scope clarification 4fe38c35 changes only the note. The replay used fresh inputs at October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and the offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa. The Opus reply has SHA-256 b808660cc7ff23372de30d3838c87f3b30a7196c052e9a363b51f0b338b5269c.
+The review was registered at 4537f2cb. The sources were frozen at c33da2ce and the result is 14dd2423. The scope clarification 34512cfb changes only the note. The replay used fresh inputs at October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and the offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa. The Opus reply has SHA-256 b808660cc7ff23372de30d3838c87f3b30a7196c052e9a363b51f0b338b5269c.
 
 | Lines | Content | Reports |
 |---|---|---:|

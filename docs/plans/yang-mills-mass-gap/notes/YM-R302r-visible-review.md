@@ -6,7 +6,7 @@ Both reviews support the sufficient growth and vanishing conditions. The convers
 
 ## Labels
 
-**conjectured**. Paper audit. Kimi read YM-R302 at 630211e5. Opus also read it together with YM-R301. The extra constants and projection convention at 8251ce97 were checked. No measurement or formal replay.
+**conjectured**. Paper audit. Kimi read YM-R302 at a34ab00a. Opus also read it together with YM-R301. The extra constants and projection convention at 7583af92 were checked. No measurement or formal replay.
 
 ## Evidence
 

@@ -6,7 +6,7 @@ Both independent readings reconstruct the normalized length comparison, mirrored
 
 ## Labels
 
-**conjectured**. Audit of YM-R263 at 9d10767f and of the clarifications at e6122868 against the reports. Paper mathematics using the stated ordinary plaquette estimate. No measurement or formal verification.
+**conjectured**. Audit of YM-R263 at f131410c and of the clarifications at 31b58d4c against the reports. Paper mathematics using the stated ordinary plaquette estimate. No measurement or formal verification.
 
 ## Evidence
 

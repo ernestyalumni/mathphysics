@@ -6,7 +6,7 @@ Both reports support (1)–(3) given the geometric part of YM-R315, the slice es
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi independently read 558fde02. The subsequent clarifications at b4050dcc and the scope of YM-R165 (1) at 08528b3a were checked against their reports. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi independently read 21d4bc75. The subsequent clarifications at 8fc7e13c and the scope of YM-R165 (1) at 08528b3a were checked against their reports. No measurement or formal replay.
 
 ## Evidence
 

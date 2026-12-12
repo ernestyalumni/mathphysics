@@ -1,6 +1,6 @@
 # YM-A08r. Offline kernel replay of YM-A08 (partial review)
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11. Reviewed: the Lean evidence of YM-A08 at commit `233d8f7d`. **Status: partial.** This note records the kernel replay only. The content audit requested for this packet (the exported statements, their quantifiers and fields, the remaining source-to-kernel obligations and an adversarial control) has not been done yet.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11. Reviewed: the Lean evidence of YM-A08 at commit `b9d66930`. **Status: partial.** This note records the kernel replay only. The content audit requested for this packet (the exported statements, their quantifiers and fields, the remaining source-to-kernel obligations and an adversarial control) has not been done yet.
 
 ## Replay
 

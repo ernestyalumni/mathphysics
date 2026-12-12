@@ -6,7 +6,7 @@ Both sufficient covariance tests and the converse pass for the specified project
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi independently read b3a52038. The coordinating review compared both reports with 2a960f4c. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi independently read b6d4d5c3. The coordinating review compared both reports with ca99b34a. No measurement or formal replay.
 
 ## Evidence
 

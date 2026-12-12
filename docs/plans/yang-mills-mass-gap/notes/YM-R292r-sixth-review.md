@@ -6,7 +6,7 @@ The two determinant estimates, the individual-layer moment bound, and the signed
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi each read YM-R292 at dab6631f, with separate detailed audits of the later sections. Corrections at e7608060 and the plane proof YM-R303 (4) were checked against their questions. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi each read YM-R292 at 0a556e26, with separate detailed audits of the later sections. Corrections at 9a91dc29 and the plane proof YM-R303 (4) were checked against their questions. No measurement or formal replay.
 
 ## Evidence
 

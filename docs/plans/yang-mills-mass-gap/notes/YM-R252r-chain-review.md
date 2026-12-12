@@ -6,7 +6,7 @@ Both independent readings support the open-chain variance and logarithmic Sobole
 
 ## Labels
 
-**conjectured**. Four paper readings and Codex checks of 6282bcba and 8253e334, including the clarifications at cac0a6f0 and 403f145f. The cited tilt, conditional block and plaquette inputs are separate. No numerical or formal validation.
+**conjectured**. Four paper readings and Codex checks of 9352a150 and e38c4541, including the clarifications at 2a520d92 and 52cbe0d4. The cited tilt, conditional block and plaquette inputs are separate. No numerical or formal validation.
 
 ## Evidence
 

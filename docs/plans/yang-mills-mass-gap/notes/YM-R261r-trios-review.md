@@ -6,7 +6,7 @@ The conditional Poincaré estimates and the joint inverse moments through every 
 
 ## Labels
 
-**conjectured**. Paper audit. Opus 5.5 and Kimi K3.1 Pro read d766fad7. The checks here include the changes at 13f40820 and c744dc97. No measurement or formal replay.
+**conjectured**. Paper audit. Opus 5.5 and Kimi K3.1 Pro read dbc46e76. The checks here include the changes at a71a1c85 and d983748e. No measurement or formal replay.
 
 ## Evidence
 

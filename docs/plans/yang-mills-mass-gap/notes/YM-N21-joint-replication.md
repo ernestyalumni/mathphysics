@@ -24,7 +24,7 @@ The joint standard errors from pair means and the two batch sizes were $0.000927
 
 ## Verification and scope
 
-The producer sealed the compressed observations at `639f8780` and froze the estimate and classification at `8dee0fe2` before reading the independent output. An independent Opus implementation frozen at `c349b443` recorded the same primary mean, endpoints and both classifications at `e3257109`. It reduced the same sealed data from the registered specification and format. This checks the reduction while sharing the original sampler and its assumptions.
+The producer sealed the compressed observations at `c5f98578` and froze the estimate and classification at `00dbcd55` before reading the independent output. An independent Opus implementation frozen at `d01c6bd7` recorded the same primary mean, endpoints and both classifications at `d59f9625`. It reduced the same sealed data from the registered specification and format. This checks the reduction while sharing the original sampler and its assumptions.
 
 For the registration, clocks, command templates and checksums see `ledger/evidence/YM-N21/design.md`, `freeze-n6.md`, `acquisition.md` and `raw-n6.sha256` in the same evidence directory. The controls are in `pilot-n6.txt` and `haar-n6.txt`. The primary output is `held-n6.txt`. The file `starts-n6.txt` adds the independent group errors and full-precision primary entries by the print-only patch. All other output lines matched byte for byte. The file `arithmetic-n6.txt` recomputes each decision margin using the displayed numbers, with the full-precision primary entries for the endpoints. Small final-digit differences reflect rounding.
 

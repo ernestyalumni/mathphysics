@@ -6,7 +6,7 @@ The estimate on box averages in YM-R249 retains a quadratic gradient on the stat
 
 ## Labels
 
-**conjectured**. Paper checks with Opus and Kimi readings of 8043286c and a1a503cb. The clarification to YM-R250 is 59fd7f3d. A further Kimi reading checks the strengthened example of YM-R249 at 80c43295. No measurement or formal replay.
+**conjectured**. Paper checks with Opus and Kimi readings of 28842b14 and e1c974f3. The clarification to YM-R250 is 70fa372e. A further Kimi reading checks the strengthened example of YM-R249 at 7f9dda17. No measurement or formal replay.
 
 ## Evidence
 

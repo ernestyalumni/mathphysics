@@ -37,7 +37,7 @@ Require continuity and integrability in \(i\) for each \(j\), a finite full-supp
 
 ### Audit trail
 
-Registrations `23829929`, `3190cd18` and `0adadb7a`, initial comparison `6b181e35` and final source `fd3ac993`. Files are under `ledger/evidence/YM-R139`. From the evidence directory, take the source at the October pin `3456e5e75cf8d4cd558955a5c7638fba2d68f464` and a fresh absent staging directory. The commands below use symbolic directory arguments. Run the shell driver only in the prescribed offline image with read-only inputs and temporary build storage.
+Registrations `23829929`, `3bb1d773` and `f053ff3a`, initial comparison `b049b0a3` and final source `3e1f2de1`. Files are under `ledger/evidence/YM-R139`. From the evidence directory, take the source at the October pin `3456e5e75cf8d4cd558955a5c7638fba2d68f464` and a fresh absent staging directory. The commands below use symbolic directory arguments. Run the shell driver only in the prescribed offline image with read-only inputs and temporary build storage.
 
 ```sh
 python3 -B YM-R134S/stage.py OCTOBER STAGED

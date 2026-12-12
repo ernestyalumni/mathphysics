@@ -6,13 +6,13 @@ Three independent readings disagree about the lower bound in YM-R270. Expanding 
 
 ## Labels
 
-**conjectured**. Review of fe983779 and check of the clarifications at 0a6c55a7. Uses the local action and one-face inputs of YM-R161b (1) and YM-R267 (2). The review is a paper calculation. The additional requested reading that returned no answer is excluded.
+**conjectured**. Review of 596b4a7e and check of the clarifications at 56ae0f57. Uses the local action and one-face inputs of YM-R161b (1) and YM-R267 (2). The review is a paper calculation. The additional requested reading that returned no answer is excluded.
 
 ## Evidence
 
 ### 1. What is uniform
 
-The action input in YM-R161b at c337e149 applies with \(T=t,\ b=m\) to the mean. YM-R267 at 3d4713bf supplies uniform moments at one face. The proof does not apply a fixed-list convergence theorem to a growing list. Each ordered path and its closing edge require at most \(O(\ell^2)\) elementary swaps. Apply Minkowski in a fixed moment after bounding each face by the one-face input. The commutator from the variation of a transport of length \(O(\ell)\) contributes at most \(C\ell/\sqrt t\) to the scaled derivative in a fixed moment. The multiplier in (4) covers it.
+The action input in YM-R161b at 02d2c5ba applies with \(T=t,\ b=m\) to the mean. YM-R267 at bdacb990 supplies uniform moments at one face. The proof does not apply a fixed-list convergence theorem to a growing list. Each ordered path and its closing edge require at most \(O(\ell^2)\) elementary swaps. Apply Minkowski in a fixed moment after bounding each face by the one-face input. The commutator from the variation of a transport of length \(O(\ell)\) contributes at most \(C\ell/\sqrt t\) to the scaled derivative in a fixed moment. The multiplier in (4) covers it.
 
 For a single face coordinate the truncated inverse has a counting first norm \(O(\ell)\). Its squared curl error is \(O(\ell^{-1})\). The Ward error in the curl square is \(O(\ell^{-4}\ell^2)\). The squared residuals are nonnegative, so summing over the 18 face-color components at a site against the action estimate and the projection rank nine bounds each of them separately by \(C/\ell\). For any pair of sites Cauchy now controls the residual covariance. Expanding against the two truncated curls gives (3). This is an entrywise result.
 

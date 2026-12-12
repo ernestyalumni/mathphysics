@@ -27,7 +27,7 @@ No wrong mutant locations, missed mutants, unparsed verdicts, tool attempts, che
 
 ## Labels
 
-**measured**. Tool evaluation under the design at 155990e8. This status records observed behavior only. YM-T23 reports different tasks. No mathematical proposition is certified by the scores. Independent reduction is recorded separately.
+**measured**. Tool evaluation under the design at d75be569. This status records observed behavior only. YM-T23 reports different tasks. No mathematical proposition is certified by the scores. Independent reduction is recorded separately.
 
 ## Evidence
 

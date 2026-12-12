@@ -18,7 +18,7 @@ Independent exact arithmetic certificate. It checks constants, not the entropy o
 
 ## Evidence
 
-The starting record is the YM-R138 design at fb7e4135. Opus 5.5 received only that design and an instruction to implement range reduction and a third rational enclosure. Neither prior source nor prior numerical output was in the input. Its response SHA-256 was `222872749adc06777b0dc781d3774fd315d81e456ec3665c0114f6e77e8f9720`. The coordinator checked the formulas and changed introductory wording and failure reporting, including a nonzero failure exit, without changing the arithmetic. The independent implementation was frozen at 4b49a3c8 after registration at 1fd21ce1.
+The starting record is the YM-R138 design at 23ce5e37. Opus 5.5 received only that design and an instruction to implement range reduction and a third rational enclosure. Neither prior source nor prior numerical output was in the input. Its response SHA-256 was `222872749adc06777b0dc781d3774fd315d81e456ec3665c0114f6e77e8f9720`. The coordinator checked the formulas and changed introductory wording and failure reporting, including a nonzero failure exit, without changing the arithmetic. The independent implementation was frozen at 9c93b798 after registration at c1e2363e.
 
 Write \(x=2^e m\) with \(1/2\le m\le1\), set \(y=1-m\) and sum \(y^k/k\) for \(1\le k\le n\). The remainder in \(-\log m\) lies in
 \[

@@ -6,7 +6,7 @@ The transfer inequalities survive the infinite-spectrum and gauge checks. The re
 
 ## Labels
 
-**conjectured**. Paper audit. The first three readings concern YM-R235 at 921be5b9. The other two concern YM-R236 at 6e13e020. The clarifications at ba66386b and 72ccd794 were checked against the reports. No measurement or formal replay.
+**conjectured**. Paper audit. The first three readings concern YM-R235 at cac15f95. The other two concern YM-R236 at f565d612. The clarifications at f743e8b2 and 25d620e7 were checked against the reports. No measurement or formal replay.
 
 ## Evidence
 

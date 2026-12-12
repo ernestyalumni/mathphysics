@@ -12,7 +12,7 @@
 
 ### 1. Replay boundary
 
-The registered review plan at 8780404a requested a new build on the public YM-R168 packet at 7cc8b3d6, frozen additions at 5388cc18. The public October pin was 3456e5e75cf8d4cd558955a5c7638fba2d68f464. A new read-only stage was prepared. Opus requested its one authorized fresh run, using the pinned offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa. The record shows success on 37 modules. The reviewer requested the five new modules, ConvexAxis, Density, Limits, Boxes, Realization, the driver and the verifier, as well as transcript lines 1–140 and 141 through the end.
+The registered review plan at 94eee038 requested a new build on the public YM-R168 packet at 7cc8b3d6, frozen additions at 5388cc18. The public October pin was 3456e5e75cf8d4cd558955a5c7638fba2d68f464. A new read-only stage was prepared. Opus requested its one authorized fresh run, using the pinned offline Lean 4.35.0 mathlib image with digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa. The record shows success on 37 modules. The reviewer requested the five new modules, ConvexAxis, Density, Limits, Boxes, Realization, the driver and the verifier, as well as transcript lines 1–140 and 141 through the end.
 
 The reviewer triggered validation of the independent log. The 32-module prefix with restored footer matched the YM-R165 digest. The added 38 reports name only propext, Classical.choice and Quot.sound. The total was 123 reports, 37 digests, 37 module completions, compiler identification and final line, 199 lines altogether. Validation rejected each of the four mutations separately. A byte comparison by the investigator found both full logs identical.
 

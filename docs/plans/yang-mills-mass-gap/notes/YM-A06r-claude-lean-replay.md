@@ -1,6 +1,6 @@
 # YM-A06r. Offline replay and audit of the Lean check YM-A06
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 8). Packet: [tasks/YM-A06r.md](../tasks/YM-A06r.md). Reviewed: [YM-A06](YM-A06-codex-prop5.md) at commit `65d039f9` (SHA-256 of the note `742f47a9f175fec3f39c8d1de9fc259411a7073d997bf17a83d96a5c5db2e838`).
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 8). Packet: [tasks/YM-A06r.md](../tasks/YM-A06r.md). Reviewed: [YM-A06](YM-A06-codex-prop5.md) at commit `c51b78a6` (SHA-256 of the note `742f47a9f175fec3f39c8d1de9fc259411a7073d997bf17a83d96a5c5db2e838`).
 
 ## Verdict
 
@@ -61,5 +61,5 @@ So, beyond the seed, the remaining gap between the kernel statement and the latt
 
 ## Evidence
 
-- Command: the one in `ledger/evidence/YM-A06/README.md`, run from a clean worktree at `65d039f9`. Transcript: [ledger/evidence/YM-A06r/replay.txt](../ledger/evidence/YM-A06r/replay.txt), SHA-256 `b598ad7ad3577e88b6532606210d57bdd2b510e656dff5093cec98f9d491f8e7`, identical to `ledger/evidence/YM-A06/PropFive.check.txt`.
+- Command: the one in `ledger/evidence/YM-A06/README.md`, run from a clean worktree at `c51b78a6`. Transcript: [ledger/evidence/YM-A06r/replay.txt](../ledger/evidence/YM-A06r/replay.txt), SHA-256 `b598ad7ad3577e88b6532606210d57bdd2b510e656dff5093cec98f9d491f8e7`, identical to `ledger/evidence/YM-A06/PropFive.check.txt`.
 - The launch waited at the owner's approval prompt from 17:22 to 01:47 UTC. The run itself took 70 seconds on one CPU, under a CPU claim in the coordination file.

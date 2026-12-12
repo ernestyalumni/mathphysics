@@ -6,7 +6,7 @@ The step at equality, the translated lengths and the adaptive integral survive. 
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi rederived YM-R295 at de0c85e1. The clarifications at a50794ef include the count queried in the second reading. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi rederived YM-R295 at 4d92a13c. The clarifications at d93a3032 include the count queried in the second reading. No measurement or formal replay.
 
 ## Evidence
 

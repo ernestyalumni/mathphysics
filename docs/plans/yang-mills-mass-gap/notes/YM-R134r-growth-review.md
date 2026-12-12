@@ -10,7 +10,7 @@ Independent paper review, edited and checked by the coordinator. Both (1) and th
 
 ## Evidence
 
-The first two reviews checked the author version at b984c594. The final one checked the amended version at 8779fd93. The reports were produced independently from the paper and supplied public source excerpts. Response SHA-256 digests in order are
+The first two reviews checked the author version at b984c594. The final one checked the amended version at 55b3cbe4. The reports were produced independently from the paper and supplied public source excerpts. Response SHA-256 digests in order are
 `fdada30615006bcaf479dc3b3dbd6690492238d28e4ab56acc5b41a43f6ea71c`,
 `2d854597fe3529c9e3bdf8f2dde433021f893a38beea6ed8c60578c604029fae`, and
 `03a5aad913c92c03601c923f00ee8ffc0b2c0f142de86cdd8b5f22b3887434ed`.

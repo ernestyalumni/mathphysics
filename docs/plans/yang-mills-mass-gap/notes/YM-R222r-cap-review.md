@@ -59,4 +59,4 @@ GAP: No unconditioned Wilson Poincaré, Beckner, small-support or low-band conce
 
 ## Resume here
 
-YM-R224 now states the invariance, tilted marginals and restricted norm at eb055a6e after the readings of cbfaeaa0. The printed numerical margins in all three notes can be kept.
+YM-R224 now states the invariance, tilted marginals and restricted norm at f50de88b after the readings of 2ebc7a1b. The printed numerical margins in all three notes can be kept.

@@ -12,7 +12,7 @@
 
 ### Fresh compilation and source inspection
 
-The review plan at 545f02ce used the investigator's public packet 08528b3a with proof additions frozen at 943ed700. A fresh dependency stage was made from October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and the baseline at 2518c008. The separate session had a fixed launch, progress, read and validation interface for this packet. One offline read-only container ran in the registered Lean 4.35.0 mathlib image, digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa.
+The review plan at 1b9af8b1 used the investigator's public packet 08528b3a with proof additions frozen at 943ed700. A fresh dependency stage was made from October pin 3456e5e75cf8d4cd558955a5c7638fba2d68f464 and the baseline at 2518c008. The separate session had a fixed launch, progress, read and validation interface for this packet. One offline read-only container ran in the registered Lean 4.35.0 mathlib image, digest sha256:024c3a5ed698498b4ff0a3cd44e84c013e0e74132b1457c3fcbbc75044eddcfa.
 
 The reviewer requested the three new modules, Limits, Boxes, Realization, Native, Matrix, the driver and verifier. It requested transcript lines 1–140 and 141 through the end. The clean run had 32 checked modules, 85 axiom reports and 151 lines in all. The 29-module prefix with its original closing line matched the reference in verify.py. The three new hashes were checked separately and the 14 added reports name only propext, Classical.choice and Quot.sound. Validation rejected the altered common digest, a replacement axiom in wilson_rectangle, a missing footer and an appended line. Both complete logs matched by byte comparison.
 

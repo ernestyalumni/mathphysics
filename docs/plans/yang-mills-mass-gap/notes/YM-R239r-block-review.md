@@ -6,7 +6,7 @@ The conditional coefficients and the finite inverse-moment estimates pass with t
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi read YM-R239 at f716e5d5. Grok, Kimi and Opus read YM-R241 at afd2423d. The coordinating checks cover clarifications cda0f835 and 08da53a5. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi read YM-R239 at c1fc703f. Grok, Kimi and Opus read YM-R241 at 8923bdba. The coordinating checks cover clarifications 8b882180 and 58f9f59d. No measurement or formal replay.
 
 ## Evidence
 

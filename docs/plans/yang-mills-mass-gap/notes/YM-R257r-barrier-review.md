@@ -6,7 +6,7 @@ The conditional sufficient moment range and the smaller event price survive. The
 
 ## Labels
 
-**conjectured**. Paper audit. YM-R257 at `d9cdc843` with local clarification `1512ec99` and YM-R260 at `da5a4501` with clarification `4eb0d475`. Each argument received two independent readings of the original paper calculation. No measurement or formal replay.
+**conjectured**. Paper audit. YM-R257 at `3b038a0e` with local clarification `158d2fbc` and YM-R260 at `75421146` with clarification `379144fc`. Each argument received two independent readings of the original paper calculation. No measurement or formal replay.
 
 ## Evidence
 
@@ -14,7 +14,7 @@ For YM-R257 the projection is perpendicular to the maximizing endpoint. Circular
 
 For YM-R260 the four new links alter four center routes and eight exterior incidences through the mixed faces. The 52 further choices have no common affected square. The signs of the two canceling pairs remove the cross products on summing over each group, without assuming that the two pairs are orthogonal. Use \(s^2=1-c^2>1-(427/1000)^2\), not just the lower bound on \(s\), in checking the rational saving. Thus \(S_2<92.3\). The shrinking Haar price of the 83 varying links has exponent \(249\) in the radius and contributes zero at the exponential scale in \(t\).
 
-The period-eight exception matters. Coordinates from level minus three to four include an additional adjacency in the torus. The open rectangle excludes this edge in the path, frozen configuration and exterior event. No counted face requires it. The separate derivative test uses an unshared mark and the true differentiated vector. For the diagonal lower rate I also checked YM-R253 at `403f145f` Section 3. It only needs an incident exterior link and the block coefficient lower bound on the neighborhood. No extra velocity is required there. The lower rate is \(p d_*-S_2\) in the stated regime.
+The period-eight exception matters. Coordinates from level minus three to four include an additional adjacency in the torus. The open rectangle excludes this edge in the path, frozen configuration and exterior event. No counted face requires it. The separate derivative test uses an unshared mark and the true differentiated vector. For the diagonal lower rate I also checked YM-R253 at `52cbe0d4` Section 3. It only needs an incident exterior link and the block coefficient lower bound on the neighborhood. No extra velocity is required there. The lower rate is \(p d_*-S_2\) in the stated regime.
 
 The table records SHA-256 digests of the mathematical inputs and replies.
 

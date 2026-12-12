@@ -6,13 +6,13 @@ The conditional return implications survive review. Exact expectations and likel
 
 ## Labels
 
-**conjectured**. Paper audit. Opus and Kimi read YM-R237 at 14f4ca72 and YM-R242 at 14522f45. The changes at 79201c87 and 065af727 address the reports. No measurement or formal replay.
+**conjectured**. Paper audit. Opus and Kimi read YM-R237 at 0be81c18 and YM-R242 at e162d58b. The changes at 58c2d833 and 5fda0170 address the reports. No measurement or formal replay.
 
 ## Evidence
 
 For the trial square root of the short-ring marginal the branch normalization cancels. For an arbitrary trial a mismatch can occur even on a rare exceptional row. Projecting onto observations increases affinity by Cauchy–Schwarz on each fiber. Taking the logarithm of the grouped first term and bounding the additive remainder using that the first term is at least one recovers the stated small numerical allowance. Bounding the entire increment in one step costs a little more but also leaves room below \(1/50\). A transferred bound on \(K_u\) controls \(\log S_{2r_0}\) when \(2r_0\ge u\). It need not control \(K_{r_0}\) by that argument if \(r_0<u\). The asymptotic Haar obstruction has no claim at accessible couplings.
 
-The change of law in YM-R242 gives the specified overlap times the open pair measure, with total mass equal to the ratio of the two normalized returns. The truncated layer sum lies below the likelihood square root. Its error has the stated second norm from the low cutoff, relative band and large-value tail. Unit column norms control the overlap error. The upper transition endpoint in the response inequality is included, as corrected in 065af727. All comparison means must be fixed measurable functions on the two inputs, including cross-ring inputs.
+The change of law in YM-R242 gives the specified overlap times the open pair measure, with total mass equal to the ratio of the two normalized returns. The truncated layer sum lies below the likelihood square root. Its error has the stated second norm from the low cutoff, relative band and large-value tail. Unit column norms control the overlap error. The upper transition endpoint in the response inequality is included, as corrected in 5fda0170. All comparison means must be fixed measurable functions on the two inputs, including cross-ring inputs.
 
 At a fixed multiplier the sufficient number of copies per step can be bounded in terms of the common reference. The estimate can grow exponentially in that reference. A uniform bound on the total number of steps needs a stride at least a fixed positive fraction of the mesh count. The auxiliary Bernoulli sampling in the proof does not give a confidence bound for the external expectations.
 

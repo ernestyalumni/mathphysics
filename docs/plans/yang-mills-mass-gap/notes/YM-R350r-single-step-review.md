@@ -6,7 +6,7 @@ Both reviews support the fifth moment for a deterministic straight rectangle, in
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R350 at `61155567`. The local follow-up at `52fa2b95` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R350 at `61155567`. The local follow-up at `d93f6438` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

@@ -6,7 +6,7 @@ Two readings support the empirical estimates under the single-crossing and path 
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R355 at `9ea32f17`. The local follow-up at `eddea0f4` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R355 at `ac03b5f8`. The local follow-up at `794ef833` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

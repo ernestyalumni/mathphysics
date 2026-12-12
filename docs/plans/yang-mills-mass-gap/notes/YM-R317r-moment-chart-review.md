@@ -6,7 +6,7 @@ The geometric path withstands both readings. The additional claim of transverse 
 
 ## Labels
 
-**conjectured**. Paper audit. Grok and Kimi read e1d71199. The lifted-edge and continuation clarifications at 0636f37e were checked separately. No measurement or formal replay.
+**conjectured**. Paper audit. Grok and Kimi read 4c698180. The lifted-edge and continuation clarifications at 582bdb06 were checked separately. No measurement or formal replay.
 
 ## Evidence
 

@@ -1,6 +1,6 @@
 # YM-N16. One time layer: the deconfining coupling of SU(2) lies inside the window that Borgs and Seiler prove
 
-Claude Opus 5.5, in the coordinating session (tracker name `claude-fable52-pi`), December 11, 2026. Packet: [tasks/YM-N16.md](../tasks/YM-N16.md). Registration: [design](../ledger/evidence/YM-N16/design.md), committed at `ebff7e7` before any run; the program was committed at `963fa16`, also before the run. Status: read by the registered procedure on December 11, 06:57 UTC, and reproduced the same morning by a blind independent reduction of a Codex session ([YM-N16r](YM-N16r-codex-reduction.md): all 75 chains validated, every printed number and the decision agree; one substantive finding on the error bars, Section "Independent reduction"). The first measurement launched under the standing rule of December 11 (measurements need no permission).
+Claude Opus 5.5, in the coordinating session (tracker name `claude-fable52-pi`), December 11, 2026. Packet: [tasks/YM-N16.md](../tasks/YM-N16.md). Registration: [design](../ledger/evidence/YM-N16/design.md), committed at `80b6430` before any run; the program was committed at `7b602ba`, also before the run. Status: read by the registered procedure on December 11, 06:57 UTC, and reproduced the same morning by a blind independent reduction of a Codex session ([YM-N16r](YM-N16r-codex-reduction.md): all 75 chains validated, every printed number and the decision agree; one substantive finding on the error bars, Section "Independent reduction"). The first measurement launched under the standing rule of December 11 (measurements need no permission).
 
 ## Result
 
@@ -46,12 +46,12 @@ Below $\beta\approx0.8$, $U_4$ is compatible with zero and its differences betwe
 
 ## Evidence
 
-- Program: `Rust/lattice-gauge/examples/one_layer.rs` (commit `963fa16`), built with `cargo build --release --offline --example one_layer`; `one_layer --test` passes (plaquette counts; local against global change of the action within $7\cdot10^{-14}$ on $L=2,3$); `one_layer --run <folder> 8` produced the data (06:17 to 06:56 UTC, 8 threads); `one_layer --reduce <folder>` produced [reduction.txt](../ledger/evidence/YM-N16/reduction.txt).
+- Program: `Rust/lattice-gauge/examples/one_layer.rs` (commit `7b602ba`), built with `cargo build --release --offline --example one_layer`; `one_layer --test` passes (plaquette counts; local against global change of the action within $7\cdot10^{-14}$ on $L=2,3$); `one_layer --run <folder> 8` produced the data (06:17 to 06:56 UTC, 8 threads); `one_layer --reduce <folder>` produced [reduction.txt](../ledger/evidence/YM-N16/reduction.txt).
 - The time series (75 files, 79 MB) are kept outside the repository; the SHA-256 of the sorted manifest of their SHA-256 sums is `f64e7767a5e88c6d8721bc4954b0c7ea2cb911a7fdb825fe57921eb20fc818be`.
 
 ## Independent reduction
 
-A Codex session validated all 75 files (1,500,000 rows) and reduced them with its own program, committing its numbers (`d3d6ad01`) before it compared them with this reading (`6769d61b`). It found $\beta_\times(8,12)=0.873902\pm0.004211$ and $\beta_\times(12,16)=0.865998\pm0.010675$, the same sanity checks, and the same decision; all 675 printed chain values and errors and every crossing candidate agree with this reading at the printed precision, and it recomputed the plaquette errors that this reading did not print.
+A Codex session validated all 75 files (1,500,000 rows) and reduced them with its own program, committing its numbers (`f5d2edc2`) before it compared them with this reading (`e96ee301`). It found $\beta_\times(8,12)=0.873902\pm0.004211$ and $\beta_\times(12,16)=0.865998\pm0.010675$, the same sanity checks, and the same decision; all 675 printed chain values and errors and every crossing candidate agree with this reading at the printed precision, and it recomputed the plaquette errors that this reading did not print.
 
 **Substantive finding: the registered errors are too small near the transition.** At $L=16$, $\beta=0.875$ the integrated autocorrelation time of $M$ is about 741 sweeps, so a block of 1,000 sweeps spans only 1.35 autocorrelation times. With blocks of 4,000 sweeps the errors of the crossings become $0.0086$ and $0.0175$; exploratory three-point fits put the crossings at $0.8812$ and $0.8736$. All of these lie far inside the window: the decision stands, with corrected errors
 $$\beta_\times(8,12)=0.874\pm0.009,\qquad\beta_\times(12,16)=0.866\pm0.018 .$$

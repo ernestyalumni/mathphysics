@@ -2,7 +2,7 @@
 
 ## Result
 
-Under the protocol at 1ca180c4, both routes solved three of the five fixed statements on first submission. One feedback round brought 6.3 to four and 6.2 to five. They tied on the separate research reading diagnostic. Both readers awarded both points to every submitted reading, with several small qualifications below. Neither exercise measures independent discovery of a new proof.
+Under the protocol at 7fd3aef8, both routes solved three of the five fixed statements on first submission. One feedback round brought 6.3 to four and 6.2 to five. They tied on the separate research reading diagnostic. Both readers awarded both points to every submitted reading, with several small qualifications below. Neither exercise measures independent discovery of a new proof.
 
 | Route | First submissions | Recovered after diagnostics | Final total | Source checks | Critical flags |
 |---|---:|---:|---:|---:|---:|

@@ -6,7 +6,7 @@ Three independent readings support the local Gaussian limit and the obstruction 
 
 ## Labels
 
-**conjectured**. Paper checks of YM-R267 at 468fa20f, with the clarifications at 3d4713bf checked against the reports. No measurements or formal replay. The reviews took the two quoted input estimates as given. They did not independently reprove the earlier action theorem.
+**conjectured**. Paper checks of YM-R267 at 6a3fa30c, with the clarifications at bdacb990 checked against the reports. No measurements or formal replay. The reviews took the two quoted input estimates as given. They did not independently reprove the earlier action theorem.
 
 ## Evidence
 

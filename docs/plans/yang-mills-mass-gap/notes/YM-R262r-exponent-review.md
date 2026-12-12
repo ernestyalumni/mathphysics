@@ -6,7 +6,7 @@ The coefficient 20 fails for general positive transfers. In the specified sign-q
 
 ## Labels
 
-**conjectured**. Paper audit. Opus 5.5 and Kimi K3.1 Pro read b827edd6. The checks here include the clarifications and endpoint calculation at 31cc26ff. No measurement or formal replay.
+**conjectured**. Paper audit. Opus 5.5 and Kimi K3.1 Pro read 015e5111. The checks here include the clarifications and endpoint calculation at 03287fdd. No measurement or formal replay.
 
 ## Evidence
 

@@ -6,7 +6,7 @@ The finite extension passes. Distinct short data are required for the one-sided 
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R370 at `53ed5045`. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R370 at `b5e630fa`. No measurement or formal replay.
 
 ## Evidence
 

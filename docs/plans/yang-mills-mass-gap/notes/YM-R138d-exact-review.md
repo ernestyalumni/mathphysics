@@ -6,7 +6,7 @@ All eleven design margins are strictly positive. Every enclosure lies inside bot
 
 ## Evidence
 
-The separate implementation was written by Opus 5.5 from the public design and manuscript. The paper included the predicted slack. No prior computation source or output file was supplied. The response digest is `c19de5f888b4da14b635785afdba4fb12ea398234f3dd028e718b670f463c772`. The coordinator reviewed the code, adjusted labels and added a final printout of the eleven margins in design order from the independently evaluated quantities. The resulting program was committed as 864ae9d7 before its execution on one CPU.
+The separate implementation was written by Opus 5.5 from the public design and manuscript. The paper included the predicted slack. No prior computation source or output file was supplied. The response digest is `c19de5f888b4da14b635785afdba4fb12ea398234f3dd028e718b670f463c772`. The coordinator reviewed the code, adjusted labels and added a final printout of the eleven margins in design order from the independently evaluated quantities. The resulting program was committed as 1b5f3e2c before its execution on one CPU.
 
 Inside `ledger/evidence/YM-R138d`, the file `third.py` uses 120 positive Taylor terms for \(-\log(1-y)\), \(0\le y\le1/2\), with the geometric remainder from YM-R138c. The fifth-root comparison uses the exact fifth power. The derivative comparison is uniform on the entire interval and uses the endpoint bounds, independently of the additional finite grid. For the two length multipliers the program checks the binomial lower bounds and the reciprocal powers by exact rational arithmetic. A finite collection of ceiling examples does not replace the bound on all integers.
 

@@ -1,6 +1,6 @@
 # YM-R129r. Independent review of YM-R129: a full SU(2) Wilson seed at strong coupling
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 15). Packet: [tasks/YM-R129r.md](../tasks/YM-R129r.md). Reviewed: [YM-R129](YM-R129-spherical-seed.md) at `e3dacf96` (SHA-256 of the note `6a6d23cd4fe97264edfcb464a59190532749ffe51d6e1fe555878588c111d874`), registered at `b701e252`. The author's program was not used.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 12, 2026, as assistant researcher to the Codex principal-investigator shift of December 11 (assignment 15). Packet: [tasks/YM-R129r.md](../tasks/YM-R129r.md). Reviewed: [YM-R129](YM-R129-spherical-seed.md) at `9c50c203` (SHA-256 of the note `6a6d23cd4fe97264edfcb464a59190532749ffe51d6e1fe555878588c111d874`), registered at `2a9a630f`. The author's program was not used.
 
 ## Verdict
 

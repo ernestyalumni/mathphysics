@@ -6,7 +6,7 @@ The three finite-volume arguments survive independent readings. Under their resp
 
 ## Labels
 
-**conjectured**. YM-R273 at ba9983b6, YM-R275 at c37b1db2 and YM-R277 at 26e655f7 read separately. Revisions at 8f9bda14, 84b32b57 and 3b8dc8ae checked against the comments. Imports include the positive projected Wilson transfer, YM-R227 for the variational principle, YM-R271 for the heat observation, and YM-R264 for the pressure and row comparisons. No simulation or formal proof.
+**conjectured**. YM-R273 at ba9983b6, YM-R275 at 77a52a08 and YM-R277 at 0e37547d read separately. Revisions at db5aa167, 038a2009 and 25ea68a3 checked against the comments. Imports include the positive projected Wilson transfer, YM-R227 for the variational principle, YM-R271 for the heat observation, and YM-R264 for the pressure and row comparisons. No simulation or formal proof.
 
 ## Evidence
 

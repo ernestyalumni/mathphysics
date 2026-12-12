@@ -6,7 +6,7 @@ The two readings support the pressure bound and the density consequence under th
 
 ## Labels
 
-**conjectured**. Paper audit. Independent readings of YM-R354 at `b75d9795`. The local follow-up at `ecdef987` was checked separately here. No measurement or formal replay.
+**conjectured**. Paper audit. Independent readings of YM-R354 at `6fd0aded`. The local follow-up at `3786dbf1` was checked separately here. No measurement or formal replay.
 
 ## Evidence
 

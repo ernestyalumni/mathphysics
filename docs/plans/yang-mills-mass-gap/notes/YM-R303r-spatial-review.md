@@ -6,7 +6,7 @@ The comparison (1) and its selected-step specialization (2) pass for the stated 
 
 ## Labels
 
-**conjectured**. Paper audit. Kimi and Opus read YM-R303 at 418e503e. The added hypotheses and endpoint explanation at d737b7d4 were checked directly. No measurement or formal replay.
+**conjectured**. Paper audit. Kimi and Opus read YM-R303 at 3e67ff41. The added hypotheses and endpoint explanation at 7c1dd444 were checked directly. No measurement or formal replay.
 
 ## Evidence
 
