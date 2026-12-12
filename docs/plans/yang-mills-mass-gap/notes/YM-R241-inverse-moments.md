@@ -2,7 +2,7 @@
 
 ## Result
 
-In the setting of YM-R238 choose its diagonal lower coefficient \(B_e\) using the block estimates below. On the exterior of the periodic Wilson field, for each
+Use **one fixed packing** of YM-R238. Each plaquette has exactly one selected link. Each selected link belongs to exactly one block, either a seven-link block or a singleton. Assigning the plaquette to that block partitions all faces. In particular different blocks in any list below have disjoint face sets, even if they touch a common exterior link. Choose the diagonal lower coefficient \(B_e\) using the block estimates below. On the exterior of the periodic Wilson field, for each
 \[
            1\le p<p_*=\frac{14013}{1600}=8.758125
 \]
@@ -44,11 +44,11 @@ Choose any two indices to retain and call their set \(I\). Interpolate only the 
 \]
 This is concave on the closed unit disk in \(P\). The height of the upper hemisphere is concave, and the log partition function as a function of the squared radius is concave by YM-R190 Section 3, including at zero.
 
-Any two endpoints \(x,x'\) admit a rectifiable path on \(S^3\) of length at most \(3\pi\) with \(F_0\ge\min(F_0(x),F_0(x'))\) all along it. Indeed fix a unit vector \(n\) parallel to \(w_\perp\) in its positive direction, or any fixed unit vector in \(P^\perp\) when this slope vanishes. On each endpoint fiber move to \(s+\sqrt{1-|s|^2}n\) on a shortest circle arc, reversing that move at the far endpoint. The linear functional is nondecreasing on the outgoing arc. A point fiber needs no motion. Between maxima use the lifted line segment in the disk, where concavity bounds the value from below. If the projections differ, the segment lift is part of an upper semicircle in the affine two-plane through the segment parallel to its direction and \(n\), of radius at most one. This proves the length bound, including disk endpoints. No simultaneous measurable choice of paths is needed.
+Any two endpoints \(x,x'\) admit a rectifiable path on \(S^3\) of length at most \(3\pi\) on which \(F_0\ge\min(F_0(x),F_0(x'))\) all along it. Indeed fix a unit vector \(n\) parallel to \(w_\perp\) in its positive direction, or any fixed unit vector in \(P^\perp\) when this slope vanishes. On each endpoint fiber move to \(s+\sqrt{1-|s|^2}n\) on a shortest circle arc, reversing that move at the far endpoint. The linear functional is nondecreasing on the outgoing arc. A point fiber needs no motion. Between maxima use the lifted line segment in the disk, where concavity bounds the value from below. If the projections differ, the segment lift is part of an upper semicircle in the affine two-plane through the segment parallel to its direction and \(n\), of radius at most one. This proves the length bound, including disk endpoints. No simultaneous measurable choice of paths is needed.
 
 ### 2. From paths to the joint conditional law
 
-Here is an explicit bound for the Poincaré coefficient of \(p_0\,d\sigma\) with \(p_0\) proportional to \(e^{F_0}\). Put \(\delta=1/(1+6t)\), and let \(v_\delta\) be the probability Haar volume of a spherical ball of radius \(\delta\). Write \(f_\delta(x)\) for the average of \(f(xu)\) over \(u\) in the ball at the identity and \(\mathcal E=\int|df|^2p_0d\sigma\). For smooth \(f\),
+Here is an explicit bound for the Poincaré coefficient of \(p_0\,d\sigma\) with \(p_0\) proportional to \(e^{F_0}\). Put \(\delta=1/(1+6t)\), and let \(v_\delta\) be the probability Haar volume of a spherical ball of radius \(\delta\). Write \(f_\delta(x)\) for the average of \(f(xu)\) over \(u\) in the ball at the identity and \(\mathcal E=\int|df|^2p_0d\sigma\). Here \(F_0\) is \(6t\)-Lipschitz by the six bounds of Section 1. The unit round metric is invariant under both left and right translations. For smooth \(f\),
 \[
  \|f-f_\delta\|_{L^2(p_0d\sigma)}^2
             \le \delta^2 e^{6t\delta}\mathcal E,\qquad
@@ -74,7 +74,7 @@ Use
 \[
  E_*=36-\max_{x\in S^3}\sum_i|b_i+x|,\qquad h=81/20.
 \]
-Set \(d_i=\min(4,5-a_i)\), order these numbers nonincreasingly and retain the first two factors exactly. Ties may be resolved by a fixed index order. The bound only uses lengths and the minimum action, which are invariant. In particular \(\sum_i d_i\le E_*\). On \(0\le a\le5\),
+Set \(d_i=\min(4,5-a_i)\), order these numbers nonincreasingly and retain the first two factors exactly. Ties may be resolved by a fixed index order. The bound only uses lengths and the minimum action, which are invariant. In particular \(\sum_i d_i\le E_*\), since \(|b_i+x|\le a_i+1\) at every \(x\). On \(0\le a\le5\),
 \(b(a)\le1/(2(5-\min(4,5-a)))\), with equality if \(a\ge1\). Put \(r=d_3\) and \(E=E_*\). Then
 \[
   H_b\le \frac25+\frac{\sum_{i=3}^6 d_i}{10(5-r)}
@@ -114,9 +114,14 @@ Recall \(W^{-1}=I+4\sum_b C_b V_b\), with \(V_b\) the covariance form of the ext
     R_b&=432t^2 C_b\,\mathbf1_{\{E_*>h\}} .
  \end{split}                                                        \tag{6}
 \]
-Use \(36C_b\) on the favorable blocks and 108 on the others. This gives respectively \(4\cdot6\cdot36\cdot436^2\) and the **first** power of the exceptional coefficient. It is enough to use the same coarse score estimate for both sizes of block.
+For every positive \(C_b\), irrespective of which branch realizes the minimum,
+\[
+   C_b\min(108,36C_b)\le36C_b^2,\qquad
+   C_b\min(108,36C_b)\le108C_b.
+\]
+Use the first upper bound on the favorable blocks, including when \(436/t>3\), and the second on the others. This gives respectively \(4\cdot6\cdot36\cdot436^2\) and the **first** power of the exceptional coefficient. It is enough to use the same coarse score estimate for both sizes of block.
 
-Fix \(p<p_*\) as in (1), \(p/p_*<\gamma<1\), \(\epsilon=\gamma-p/p_*\). For any deterministic list of \(k\) distinct blocks the sum of their minimum prices is bounded pointwise by the prices of their at most \(36k\) distinct faces. The moment of YM-R174 (4) applied to that union gives
+Fix \(p<p_*\) as in (1), \(p/p_*<\gamma<1\), \(\epsilon=\gamma-p/p_*\). For any deterministic list of \(k\) distinct blocks the sum of their minimum prices is bounded pointwise by the prices of their at most \(36k\) distinct faces. Explicitly, if \(F_b\) is the assigned face set, \(E_*(b)\le\sum_{a\in F_b}(1-\operatorname{ReTr}(U_a)/2)\), and there is no multiplicity in the sum over the union. The moment of YM-R174 (4), with \(C_{\gamma,D_0}\) taken nonnegative, applied to that union gives
 \[
  \mathbb E_\rho\prod_{j=1}^k R_{b_j}^{\,p}
      \le \left[(432t^2G(t))^p
