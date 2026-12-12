@@ -34,6 +34,18 @@ In the paper \(R=X^2/Y\), where \(X=Z_\beta(m,2m,2m,2m)\) is the partition funct
 
 The two choices of \(C\) correspond to different estimates in the paper. The full norm bound uses the expected squared Hilbert–Schmidt norm of the average of two conjugations on the traceless complex matrices. The smaller norm bound uses the rank of the test, a pointwise singular-value argument and then a moment estimate. Both are **inputs** to this formal calculation.
 
+An independent source review accepted the two real implications subject to the replay and identified the following boundaries.
+
+| Formal input | Paper step |
+|---|---|
+| \(1\le R\le53/50\) | The positive difference of the two laws has mass \(R-1\). The upper cutoff is the six-percent assumption. |
+| \(0\le u\le1,\ 0\le A\le Ru\) | Unitarity bounds the normalized trace. Testing the positive difference measure with the lower-slice squared modulus gives the upper bound on \(A\). |
+| \(S\le u\sqrt{(R-1)/6}\) | The six distinct characters and scalar comparison are (2) and (3) in the paper. |
+| `hw` with `full` | Equation (4), the twelve real overlaps in (5), and \(\mathbf E t^2=A\) for \(t=|\operatorname{tr}U_0|/3\) by exchange of time and space on the long cube. |
+| `hw` with `projected` | The same steps, followed by the codimension-two loss and the Jensen estimate in section 4 of the paper. |
+
+In particular, \(\mathbf E t^2=A\) is part of the justification of `hw`, and no random variable \(t\) occurs in the real theorem. The edge \(u=1\) needs no division by \(1-u\). Either arc comparison then gives \(w\le S\le\sqrt{(R-1)/6}\le1/10\) directly.
+
 ### Checked steps
 
 1. `decreasing` compares the full bracket at \(0\le v\le u\le1\). Set \(g(u)=\sqrt{(7+9Ru)/2}\). By comparing squares, the proof gives \(g(v)\ge7/4\) and \(g(u)\le g(v)+3(u-v)/2\). Together with \(\sqrt{R-1}\le1/4\) this bounds the bracket by its value at \(v\). With \(v=0\), `unprojected` yields \(\sqrt{7R/12}\).
