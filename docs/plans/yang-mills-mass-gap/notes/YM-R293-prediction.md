@@ -17,7 +17,7 @@ The new inputs are two **static** quantities on centered spaces. For \(u\) on th
 \]
 The subscript zero excludes the constants. Section 3 gives an explicit sufficient criterion in terms of the ordinary spatial marginal spectrum and the two static comparisons. The resulting bound applies to \(H_{\rm slice}(2s)\) as well as \(I_{\rm slice}(s)\).
 
-The massive periodic scalar lattice satisfies this criterion at physical scale. At mass \(L/m\), \(s=m^2/t\), the direct Gaussian calculation also gives
+The massive periodic scalar lattice satisfies (5) at \(M=m/L\ge1\). It meets (6) there for \(L\ge10\). These are sufficient ranges. At mass \(L/m\), \(s=m^2/t\), the direct Gaussian calculation also gives
 \[
  I_{\rm slice}(s)\asymp \frac{e^{-2L^2}}{(1+\min(m,L))^2}
                     \quad(L\ge1),\qquad
@@ -62,7 +62,11 @@ Here are domain details for Wilson. The full product is compact connected, with 
              \mathcal E(Ju,w)=-\int w\, c\cdot d_xu\,d\mu
                             \qquad(J^*w=0).
 \]
-Indeed differentiate the zero conditional mean. Integration by parts in \(x\) moves the derivative from \(u\) to \(w\) and smooth coefficients. This bounds the pairing by \(C\|u\|\mathcal E(w)^{1/2}\) at fixed size using the centered gap. Approximation follows by smoothing and subtracting the conditional mean. Hence \(D^{1/2}T\) is bounded at fixed size, and \(Q\) is a bounded form perturbation of \(a\), with compact form embedding and positive centered gap. The full-minimizer mass is equivalent to the original norm there. None of these fixed-size boundedness constants enters (1).
+Indeed differentiate the zero conditional mean. Integration by parts in \(x\) gives the same expression as
+\[
+ \int u\,\big[c\cdot d_x w+w\,({\rm div}_x c+c\cdot d_x\log\rho+|c|^2)\big]\,d\mu ,
+\]
+using the density of the marginal for \(\rho\) inside this formula. This bounds the pairing by \(C\|u\|\mathcal E(w)^{1/2}\) at fixed size using the centered gap. Approximation follows by smoothing and subtracting the conditional mean. Hence \(D^{1/2}T\) is bounded at fixed size, and \(Q\) is a bounded form perturbation of \(a\), with compact form embedding and positive centered gap. The full-minimizer mass is equivalent to the original norm there. None of these fixed-size boundedness constants enters (1).
 
 ### 2. Proof of the static count
 
@@ -92,7 +96,13 @@ For the lower estimate use the intermediate mass \(\|u\|_h^2=\|u\|^2+\|T_hu\|^2\
               (u_j,T_hu_j)=(u_j,-v_{j,h})+
                                      (0,\lambda_j D_h^{-1}v_{j,h}) .
 \]
-The first family is a contraction on coefficient vectors by orthonormality of the original list. The second has norm at most \(\Lambda/(2\Lambda)=1/2\) by first multiplying the coefficients by \(\lambda_j\). No uniform estimate on \(\|T\|\) is used.
+The first family is a contraction on coefficient vectors by orthonormality of the original list. The second has norm at most \(\Lambda/(2\Lambda)=1/2\) by first multiplying the coefficients by \(\lambda_j\). Explicitly for scalar coefficients \(b_j\),
+\[
+ \left\|\sum_j b_j\lambda_j D_h^{-1}v_{j,h}\right\|
+       \le (2\Lambda)^{-1}\Big(\sum_j\lambda_j^2 |b_j|^2\Big)^{1/2}
+       \le\|b\|_2/2 .
+\]
+No uniform estimate on \(\|T\|\) is used.
 
 The number of energies at most \(8\Lambda\) for \(Q\) in the intermediate mass is at most \(N_{\mathcal A}(8\Lambda)\) by the larger denominator in the latter. Project the family onto this low space in the intermediate mass. The sum of the projected squares is at most \((9/4)N_{\mathcal A}(8\Lambda)\) by the synthesis estimate. Therefore
 \[
@@ -107,7 +117,7 @@ Conditional Jensen on each observed heat row gives
  I_{\rm slice}(s)\le H_{\rm slice}(2s)
                  \le\log(1+\operatorname{Tr}_0 K_{2s}).
 \]
-In detail the squared integral of the compressed transition density on a row is at most the squared norm of the heat density at time \(s\) conditional on the initial observation and evaluated on the full final field. By reversibility and the semigroup property the latter is the compressed diagonal at \(2s\). Take logs after bounding the row entropy, then average, then apply Jensen. All constants are restored only in the displayed \(1+\) term. In particular this uses no semigroup identity for \(K_s\) itself. Spectral integration of (1) gives
+In detail the squared integral of the compressed transition density on a row is at most the squared norm of the heat density at time \(s\) conditional on the initial observation and evaluated on the full final field. By reversibility and the semigroup property the latter is the compressed diagonal at \(2s\). Take logs after bounding the row entropy, then average, then apply Jensen. All constants are restored only in the displayed \(1+\) term. In particular this uses no semigroup identity for \(K_s\) itself. In the discrete full spectrum at fixed size, \(\operatorname{Tr}_0 K_{2s}=\int_0^\infty 2s e^{-2s\Lambda}\operatorname{Tr}_0(J^*{\bf1}_{\mathcal L\le\Lambda}J)\,d\Lambda\) by integrating each eigenvalue cutoff. Thus (1) gives
 \[
  \operatorname{Tr}_0 K_{2s}
       \le \tfrac92\operatorname{Tr}_0 e^{-s\mathcal A/4}
@@ -150,7 +160,7 @@ In the product Hermite decomposition of the full Gaussian, group the states by t
 \]
 Indeed the energy eigenvalues are sums of \(t(\rho_k+\nu_j)\) with the respective occupation numbers. This follows by diagonalization of the Gaussian precision and the univariate Hermite formula. The observed subspace has exactly one direction in this group, the product of the standardized spatial Hermites of degrees \(\alpha_k\). Each spatial coordinate at time zero is a normalized linear combination of independent temporal Gaussians in its own spatial mode, so its Hermite polynomial of degree \(a\) is homogeneous in total Hermite degree \(a\), by the exponential generating function. Consequently the projections, \(D\), and the extension split over the same spaces. The preceding form calculation applies group by group and then by summation, requiring no compact-field estimates on the Gaussian conditional scores. If the reflection-even sector is used, the visible directions are already in that sector.
 
-The ordinary marginal energy in this direction is \(t\sum_k\alpha_k h_k\). The energy in the full-minimizer mass is at least \(g_\alpha\). The range contributing to (2) has dimension at most one per group, and is zero for \(g_\alpha>2\Lambda\). Hence with \(N_g\) the centered count of \(g_\alpha\),
+The ordinary marginal energy in this direction is \(t\sum_k\alpha_k h_k\). The Rayleigh quotient in the full-minimizer mass is at least \(g_\alpha\). The range contributing to (2) has dimension at most one per group, and is zero for \(g_\alpha>2\Lambda\). Hence with \(N_g\) the centered count of \(g_\alpha\),
 \[
             N_{\mathcal A}(\Lambda)\le N_g(\Lambda),\qquad
                          B(\Lambda)\le N_g(2\Lambda).               \tag{7}
@@ -161,7 +171,15 @@ In particular, at \(\mu_0=1/M\), \(M\ge1\),
            \frac{\sqrt{\rho_k}}{\sqrt{4+\rho_k}}
            \ge \frac1{\sqrt5 M}.
 \]
-This proves (5) with \(C=2\sqrt5\), independently of \(L,M\). Also (6) holds eventually as \(L\) increases, uniformly in \(M\). Indeed \(m\omega_k\) is bounded away from zero for \(L\ge1\), using \(\omega_k=2\operatorname{arsinh}(\sqrt{\rho_k}/2)\) and \(M\ge1\). Thus \(m^2 h_k/(4CM)\ge c L\sqrt{L^2+4|k|^2}\) for a numerical \(c>0\). The centered trace in (6) is the product of \((1-\exp[-m^2 h_k/(4CM)])^{-1}\) minus one. Its logarithm before subtracting one is bounded by \(C_1e^{-c_1 L^2}\) from summability of \(e^{-c_2 L|k|}\) over \(\mathbb Z^3\) at \(L\ge1\). This also bounds the centered trace up to an absolute constant.
+This proves (5) with \(C=2\sqrt5\), independently of \(L,M\). Also (6) holds eventually as \(L\) increases, uniformly in \(M\). Indeed \(m\omega_k\) is bounded away from zero for \(L\ge1\), using \(\omega_k=2\operatorname{arsinh}(\sqrt{\rho_k}/2)\) and \(M\ge1\). Thus \(m^2 h_k/(4CM)\ge c L\sqrt{L^2+4|k|^2}\) for a numerical \(c>0\). The centered trace in (6) is the product of \((1-\exp[-m^2 h_k/(4CM)])^{-1}\) minus one. Its logarithm before subtracting one is bounded by \(C_1e^{-c_1 L^2}\) from summability of \(e^{-c_2 L|k|}\) over \(\mathbb Z^3\) at \(L\ge1\). If a product has small log \(a\ge0\), its excess over one is bounded by \(a e^a\). This also bounds the centered trace up to an absolute constant.
+
+Here is an explicit sufficient range. For \(L\ge10,\ M\ge1\), \(m\omega_k\ge2L/\sqrt5\) by integrating the derivative of \(\operatorname{arsinh}\) up to \(1/(2M)\), so \(\tanh(m\omega_k/2)>99/100\). Using \(C=2\sqrt5<9/2\), the sine bound on the lattice interval and the unit vector \((12,5)/13\) gives
+\[
+ x_k=\frac{m^2 h_k}{4CM}
+ \ge \frac{11}{100}L\sqrt{L^2+4|k|^2}
+ \ge \frac{L^2}{10}+\frac{L|k|_1}{22}.
+\]
+Indeed \(|k|\ge |k|_1/\sqrt3\). Thus \(x_k\ge10+5|k|_1/11\). Since \(e^{10}>20000,\ e^{5/11}>3/2\) by the exponential series, the log product is at most \((101/100)125/20000\) by the three geometric sums, using \(-\log(1-u)\le u/(1-u)\). Its excess over one is less than \(1/150\), giving (6). This range is not claimed sharp. At fixed \(m\) the zero mode alone rules out (6) as \(L\downarrow0\).
 
 For an exact time check, the stationary Ornstein–Uhlenbeck evolution in a standardized full Fourier mode has correlation \(e^{-st(\rho_k+\nu_j)}\) by the linear generator. Thus the two observed slices at stochastic times zero and \(s\) are independent across spatial modes, with within-mode correlations
 \[
