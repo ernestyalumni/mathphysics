@@ -42,7 +42,7 @@ The tail in (4) is cut off at the stated multiple of \(\log t\). No untruncated 
                          \qquad(N_i\ge b),                          \tag{6}
 \]
 where \(|N|=\prod_i N_i\) and \(p_\infty\) is the limit of \(g(N)/|N|\). The term subtracted from the log integral is \(p_\infty(t)\prod_i N_i+T_0\).
-* On \(D\) use the injective chart of YM-R351, its Hessian bounds and the angular determinant comparison of YM-R326. Assume the bounded oscillation \(\Delta_D=\mathop{\rm osc}_{a\in\mathcal A}\log(Y_D(a)/G_D(a))\le C\) in the notation of YM-R365. Use the single-slice estimates of YM-R365 Sections 2–6, applicable to these spatial periods by YM-R370 Section 4.1. By YM-R355 take coverage by the sixteen translates on \(D\) with failure probability at most \(t^{-16A-40}\), decreasing \(c_A\) if necessary. Sufficient short-box transverse estimates for both pressure inputs are specified in YM-R370 (12) with YM-R360.
+* On \(D\) use the injective chart of YM-R351, its Hessian bounds and the angular determinant comparison of YM-R326. Assume the bounded oscillation \(\Delta_D=\mathop{\rm osc}_{a\in\mathcal A}\log(Y_D(a)/G_D(a))\le C\) in the notation of YM-R365. Use the uniform weighted angular estimates (14) justified below and the fixed-\(a\) estimates of YM-R365 Sections 2–6 (failure \(O(t^{-32})\) and tag tail at order 256), applicable to these spatial periods by YM-R370 Section 4.1. By YM-R355 take coverage by the sixteen translates on \(D\) with failure probability at most \(t^{-16A-40}\), decreasing \(c_A\) if necessary. Sufficient short-box transverse estimates for both pressure inputs are specified in YM-R370 (12) with YM-R360.
 
 No comparison of partition functions at different couplings is made. These inputs and the new argument require independent review. No numerical work or formal replay.
 
@@ -56,7 +56,7 @@ Fix any of the four axes and all its transverse periods. On a closed slab of len
 
 Composition at a shared layer integrates its tangential links once, with the two magnetic halves giving its full contribution. Every plaquette using this axis crosses exactly one unit interval, so it belongs to one of the two slabs. If neighboring weights both depend on links in their common end layer, both factors use the very same entries. There is no extra integration or division of a weight. These rules also hold for the first and last layers of a cyclic product. They justify all kernel formulas below including weights on the physical interfaces.
 
-Suppose \(2l\le n\), where \(n\) is the actual length of this axis. Then
+Take \(T^0=I\) throughout, with no extra layer when the gap is zero. Suppose \(2l\le n\), where \(n\) is the actual length of this axis. Then
 \[
      \big({\rm Tr}(B T^{n-l})\big)^2
                  \le {\rm Tr}(T^n)\,{\rm Tr}(B B^* T^{n-2l}).       \tag{7}
@@ -147,7 +147,7 @@ For an occupied tile in (10), write \(u_i=m_i/2\). Consider more generally the i
 \[
                   e^{G(u)}={\rm Tr}\big[(B_i B_i^*)^{u_i}\big].
 \]
-The first slab of length \(b\) integrates its complete set of weights over the other coordinates at their current periods, and successive slabs alternate with its adjoint. Thus the operator \(B_i B_i^*\) is positive trace class, nonzero since \(f\ge1\). The log divided by \(u_i\) is nonincreasing down to repetition count one, with limit \(p_i(u_{-i})=\log\|B_i\|^2\). Each increment in that direction is at most this limiting slope. By taking the limit after the ratio bound in each other direction, exactly as in YM-R370 (6),
+The first slab of length \(b\) integrates its complete set of weights over the other coordinates at their current periods, and successive slabs alternate with its adjoint. Thus the operator \(B_i B_i^*\) is positive trace class, nonzero since \(f\ge1\). The log divided by \(u_i\) is nonincreasing down to repetition count one, with limit \(p_i(u_{-i})=\log\|B_i\|^2\). Each increment in that direction is at most this limiting slope, by \({\rm Tr}\,Q^{j+1}\le\|Q\|\,{\rm Tr}\,Q^j\) for \(Q=B_iB_i^*\). By taking the limit after the ratio bound in each other direction, exactly as in YM-R370 (6),
 \[
                       p_i(u_{-i})\le
                          \left(\prod_{j\ne i}u_j\right)p_i({\bf1}).
@@ -209,7 +209,7 @@ For the four sides of the rectangle, telescope the unit products to compare with
           \le2p q\,|\operatorname{Im} A_i\times\operatorname{Im} A_j|
           \le C(p q/b^2)\sqrt{S_a(0)} .
 \]
-Use the sine multiple bound and \(S_a(0)=2|D|\sum_{i<j}|\operatorname{Im}A_i\times\operatorname{Im}A_j|^2\). Reversal and moving the base preserve the chord. Thus at fixed \(a\)
+Use the sine multiple bound and \(S_a(0)=2|D|\sum_{i<j}|\operatorname{Im}A_i\times\operatorname{Im}A_j|^2\). Reversal and moving the base preserve the chord. In particular \(p q/(b^2\sqrt s)\le s^{3/2}/b^2\le b^{-1/2}\), whence \(\sqrt{t/s}\,d_0\le C b^{-1/2}\sqrt z\) uniformly in shape. Thus at fixed \(a\)
 \[
             \sqrt{t/s}\,d\le C(1+\sqrt z)+R_0,\qquad
                       \Pr_a\{R_0>u\}\le C e^{-c_4 u^2}             \tag{17}
