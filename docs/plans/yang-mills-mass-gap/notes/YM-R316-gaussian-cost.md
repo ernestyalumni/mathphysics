@@ -2,7 +2,7 @@
 
 ## Result
 
-Let the discrete four-torus have integer lengths \(b\le N_i\le2b\), \(b\ge3\), and \(W\) sites. The edge variables at each site have a fixed number of real components. Use ordinary counting norms and Lebesgue volume on the slice. Let \(\mathscr V\) be a real, translation-invariant linear subspace of arrays of mean zero in each component, and let \(D\) be the ordinary scalar positive lattice Laplacian restricted to this subspace. It acts on components separately before restriction. Write \(q=\dim\mathscr V\) and
+Let the discrete four-torus have integer lengths \(b\le N_i\le2b\), \(b\ge3\), and \(W\) sites. The edge variables at each site have a fixed number of real components. Use ordinary counting norms and Lebesgue volume on the slice. Let \(\mathscr V\) be a real, translation-invariant linear subspace of arrays of mean zero in each component, and let \(D\) be the ordinary scalar positive lattice Laplacian restricted to this subspace. It acts on components separately before restriction. Write \(q=\dim\mathscr V\), taking determinants on this subspace in its counting inner product, and
 \[
          \mathcal B=\{v\in\mathscr V:\ \langle v,Dv\rangle\le e^2\},
                               \qquad e>0\ \text{fixed}.
@@ -14,7 +14,7 @@ Suppose \(S\) is smooth, translation invariant and is a sum of local terms, each
        S'(0)=0,\qquad Q=S''(0),\qquad
                 S''(v)\succeq cD\quad(v\in\mathcal B),\qquad c>0.     \tag{1}
 \]
-Constants are uniform in the periods. Put \(G=(2\pi/t)^{q/2}(\det Q)^{-1/2}\).
+Constants are uniform in the periods. The vanishing of \(S'(0)\) on the slice is automatic here since its gradient is invariant under translations and belongs to a mean-zero space. Put \(G=(2\pi/t)^{q/2}(\det Q)^{-1/2}\).
 
 For fixed \(B<\infty,\ a>0\), and \(t\ge A W\) with \(A\) sufficiently large depending only on the indicated bounds and constants,
 \[
@@ -27,7 +27,7 @@ For fixed \(B<\infty,\ a>0\), and \(t\ge A W\) with \(A\) sufficiently large dep
         &\ge -C W/t .
  \end{aligned}}                                                       \tag{2}
 \]
-Take \(B\ge0\) without loss. In particular an extra factor with log bounded in absolute value by \(B\|v\|_2^2\) is allowed. The two domains in (2) differ on purpose. No lower comparison uses the multiplicity of a chart outside the smaller set.
+Take \(B\ge0\) without loss. The threshold \(A\) and the estimates may depend on \(e,a,B,c\), the incidence and derivative bounds, the number of components and the fixed aspect bound. For \(t\ge A W\log(2b)\) the displayed log errors are bounded. In particular an extra factor with log bounded in absolute value by \(B\|v\|_2^2\) is allowed. The two domains in (2) differ on purpose. No lower comparison uses the multiplicity of a chart outside the smaller set.
 
 The estimate allows \(t\) as small as a sufficiently large constant times \(b^4\log(2b)\) with bounded absolute log error. The main gain comes from estimating the variance of the action error after integration. An estimate by the largest cubic error in the integration domain would be much worse.
 
@@ -94,7 +94,7 @@ For the third line diagonalize \(D^{-1}\) with eigenvalues \(r_i\). Its precedin
 
 ### 3. Start and end of the interpolation
 
-For the full Gaussian with precision \(tQ-2B I\), the log of the ratio of its integral to \(G\) is bounded between zero and \(C W/t\). This follows by applying \(-\log(1-x)\le2x\) to the eigenvalues \(x\) of \(2B Q^{-1}/t\), at most one half by (1), (3). For either this Gaussian or the one of precision \(tQ\), the expected squared \(D\)-norm is at most \(Cq/t\). The expected squared Euclidean norm is at most \(C W/t\) by (3), and each ambient fourth moment is at most \(C/t^2\) by the Gaussian fourth moment and the diagonal bound. Thus either symmetric domain in (2) has probability at least \(1-CW/t\ge1/2\) under either Gaussian. The even fourth moments stay bounded by twice their unrestricted upper bounds on conditioning on these domains.
+For the full Gaussian with precision \(tQ-2B I\), the log of the ratio of its integral to \(G\) is bounded between zero and \(C W/t\). This follows by applying \(-\log(1-x)\le2x\) to the eigenvalues \(x\) of \(2B Q^{-1}/t\), at most one half by (1), (3). For either this Gaussian or the one of precision \(tQ\), the expected squared \(D\)-norm is at most \(Cq/t\). The expected squared Euclidean norm is at most \(C W/t\) by (3), and each ambient fourth moment is three times the squared variance, at most \(C/t^2\) by the diagonal bound. Thus either symmetric domain in (2) has probability at least \(1-CW/t\ge1/2\) under either Gaussian. The even fourth moments stay bounded by twice their unrestricted upper bounds on conditioning on these domains.
 
 For either Gaussian and either restriction the cubic Taylor polynomial of \(F\) has mean zero by central symmetry. The sum of the fourth-order remainders is bounded absolutely by \(C\sum_\alpha |v_\alpha|^4\) by bounded incidence, including mixed products within each finite local term. The restricted mean of \(F\) is therefore \(O(W/t^2)\). In particular this applies to \(\mathbb E_0 F\) for the interpolation above.
 
