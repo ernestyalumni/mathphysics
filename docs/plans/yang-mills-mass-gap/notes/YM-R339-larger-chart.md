@@ -68,7 +68,7 @@ For each integer \(k\ge0\), in axis \(i\) use the lifted grid positions
 \]
 retaining each distinct integer once. Use their product as the grid \(\mathcal G_k\), with periodic identifications. It is nested because the even labels at level \(k+1\) reproduce the preceding positions. At level zero there is one vertex modulo periods, with one full edge in each direction. At \(K=\lceil\log_2(2b)\rceil\) every lattice point occurs and all edges are unit edges.
 
-For \(0\le k<K\) put \(R_k=2b/2^k>1\). Consecutive distinct intervals along an axis have lengths comparable to \(R_k\) by absolute constants. Indeed before repetitions the positive lengths are the floor or ceiling of \(N_i/2^k\in[R_k/2,R_k]\), and when the step is below one all distinct intervals have length one. In particular parent lengths \(m_i\) and child lengths \(h\) in a given refinement lie between \(c R_k\) and \(C R_k\), even if some directions have already stopped splitting. Each parent edge follows an original straight run. Any child edge lies in a closed lifted parent cell, with a choice of cell allowed on common faces.
+For \(0\le k<K\) put \(R_k=2b/2^k>1\). Consecutive distinct intervals along an axis have lengths comparable to \(R_k\) by absolute constants. Indeed before repetitions the positive lengths are the floor or ceiling of \(N_i/2^k\in[R_k/2,R_k]\), and when the step is below one all distinct intervals have length one. In particular parent lengths \(m_i\) and child lengths \(h\) in a given refinement lie between \(c R_k\) and \(C R_k\), even if some directions have already stopped splitting. Each parent edge follows an original straight run. Use the periodic cell decomposition on the lift. By nestedness no child edge crosses a parent grid hyperplane in its interior unless it lies in that hyperplane. Thus any child edge lies in a closed lifted parent cell, with a choice of cell allowed on common faces. At level zero the two opposite faces at coordinates zero and \(N_i\) are related by periodicity of \(P,U,A\). The corner transports that carry nonzero face weights are translated copies on these two faces.
 
 Assign a periodic unit quaternion frame \(P_v\) at the old vertices. Its maximum discrepancy per unit length is
 \[
@@ -106,7 +106,7 @@ Consider a child edge \(z\) to \(z'=z+h e_i\) inside this cell. For each corner
         |B_v(z)U_{z,z'}-A_{z,z'}B_v(z')|\le C R\tau
                                                      \le C' h\tau .
 \]
-Append the child edge and move it past at most three other runs as above. When replacing the weights \(w_v(z)\) by \(w_v(z')\), the three transverse factors are identical at both points. In each paired difference the change in the upper factor is exactly \(h/m_i\) and the change in the lower factor is its negative. The transverse weights sum to one. Thus (5) shows
+Append the child edge and move it past at most three other runs of lengths at most \(2b\) as above. The estimate \(C R\tau\le C' h\tau\) uses \(h\ge c R\), including a nonsplitting axis where \(h=m_i\). When replacing the weights \(w_v(z)\) by \(w_v(z')\), the three transverse factors are identical at both points. In each paired difference the change in the upper factor is exactly \(h/m_i\) and the change in the lower factor is its negative. The transverse weights sum to one. Thus (5) shows
 \[
  \left|\sum_v(w_v(z')-w_v(z))B_v(z')\right|
            \le (h/m_i)(m_i d_k+C R\tau)
@@ -119,7 +119,7 @@ For any nonzero Euclidean vectors \(a,b'\), the difference of their unit normali
               d_{k+1}\le
               \frac{d_k+C_1\tau}{1-C_2 R_k^2(d_k+\tau)^2}           \tag{7}
 \]
-whenever the indicated loss in the denominator is at most \(1/2\). For sufficiently small \(b\tau\), the bound \(d_k\le C_3 k\tau\) follows by induction. In fact choose \(C_3\ge2 C_1\). The inductive denominator loss is at most \(C_4 b^2\tau^2(k+1)^2/4^k\). Since \(\sup_{k\ge0}(k+1)^3/4^k<\infty\), choose \(b\tau\) so this is at most \(1/(2(k+1))\) at every step. This closes (7), including the positivity needed for normalization. The case \(\tau=0\) is exact.
+whenever the indicated loss in the denominator is at most \(1/2\). For sufficiently small \(b\tau\), the bound \(d_k\le C_3 k\tau\) follows by induction. In fact choose \(C_3\ge2 C_1\). The inductive denominator loss is at most \(C_4 b^2\tau^2(k+1)^2/4^k\). Since \(\sup_{k\ge0}(k+1)^3/4^k<\infty\), choose \(b\tau\) so this is at most \(1/(2(k+1))\) at every step. With \(\ell_k=C_2R_k^2(C_3k+1)^2\tau^2\), this gives \((k+1)(1-\ell_k)\ge k+1/2\ge k+C_1/C_3\). This closes (7), including the positivity needed for normalization. The case \(\tau=0\) is exact.
 
 At the final level the resulting periodic frame satisfies
 \[
@@ -193,7 +193,7 @@ Split the heat time in half and apply one difference of a heat row using the sam
                           +\frac{1}{b^2\sqrt{1+s}}\right)
                                       \qquad(0\le s\le b^2/16).
 \]
-Choose \(\rho\in(0,1/4]\) fixed and \(B=\rho b\ge1\). Integrating the ordinary heat identity gives
+All constants in (10)–(12) may be taken independent of further decreases of \(c_*\). First impose a preliminary upper bound on \(c_*\) giving \(h_0\le1/b\) and the fixed bounds on the angular constants. Choose \(\rho\in(0,1/4]\) fixed and \(B=\rho b\ge1\). Integrating the ordinary heat identity gives
 \[
  \begin{aligned}
  v&=e^{-B^2\Delta}v+\int_0^{B^2}d^* e^{-s\Delta}dv\,ds,\\
