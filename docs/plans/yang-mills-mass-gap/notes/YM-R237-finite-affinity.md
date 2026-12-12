@@ -97,7 +97,7 @@ Hence any observed affinity \(H_{\rm obs}\) using a common channel under the two
 \[
               z-z'\ge -\log H_{\rm obs}-\log(d_\phi/c_h).           \tag{4}
 \]
-Indeed observation increases affinity and (2) bounds the trace ratio. One may replace \(c_h\) in the correction by any positive certified lower bound on \(\lambda_0^h\). A branch decrement sufficient for contraction with coefficient \(\theta\) and limiting error \(\gamma\) is a lower bound of \((1-\theta)(z_{\rm up}-\gamma)\) from (4), where \(z_{\rm up}\ge z\) comes from the reference comparison, including any fiber loss.
+Indeed \(H_{\rm obs}\ge H\) by Cauchy–Schwarz on the fibers and (2) bounds the trace ratio. One may replace \(c_h\) in the correction by any positive certified lower bound on \(\lambda_0^h\). A branch decrement sufficient for contraction with coefficient \(\theta\) and limiting error \(\gamma\) is a lower bound of \((1-\theta)(z_{\rm up}-\gamma)\) from (4), where \(z_{\rm up}\ge z\) comes from the reference comparison, including any fiber loss.
 
 With \(\phi=\sqrt{\mu_r}\), \(d_\phi=c_h\). The same trial product \(\mu_r\otimes\mu_r\) in density notation and this branch give uncorrected sufficient inequalities using only finite rings and a finite branch. The fact that a full affinity is at most one gives \(c_j\ge Z_{2r+j}/Z_{2r}\) for every \(j\ge1\) by taking stride \(j\). Thus \(0\le\rho_j\le z-\log S_{2r+j}\) for this trial. In particular the reference divergence \(\log X\) is at most \(2z-\log S_{4r}\), and the same-law product divergence \(z+2\rho_r\) is at most \(3z-2\log S_{3r}\).
 
@@ -190,7 +190,11 @@ For \(\phi=1\), \(\nu\) is Haar in the Wilson case and
 \]
 The anchor law \(\xi\) is the middle slice of a free-ended path of \(2r\) crossings. Here free ends use the original transfer including its half spatial weights. The test compares the return probability for this open pair with a power of the Haar mass of the same set. A choice with collars is \(\phi=T^a1/\|T^a1\|_2\), integer \(a\ge0\). Then \(B_h\) has \(a\) additional crossings beyond each endpoint and \(\nu\) is the middle slice of the \(2a\)-crossing path. These statements follow by integrating the two outside segments. Any site-invariant trial yields invariant sets in the projected Wilson model. No estimate on how fast the collars approach stationarity is used.
 
-For \(p=65/64\), \(0\le\eta,\zeta,\varepsilon\le1/1024\) and \(0<s,u_0\le1/1024\), \(\theta=2/65\). The rational estimate in YM-R223 (11) follows from \(\log C_p\le11/2016\), \(C_p\ge1\) and \(\log(1+x)\le x\). Including the additional anchor charge,
+For \(p=65/64\), \(0\le\eta,\zeta,\varepsilon\le1/1024\) and \(0<s,u_0\le1/1024\), \(\theta=2/65\). The rational estimate in YM-R223 (11) follows from \(\log C_p\le11/2016\), \(C_p\ge1\) and \(\log(1+x)\le x\). For the first bound use \(\log(64/63)\le1/63,\ \log 2\ge2/3\). Group the first term in \(D_*\) before taking the logarithm. Since it is at least one,
+\[
+       \log D_*\le\log C_p+\log(1+s)+\eta/2+(1+s)u_0+\zeta.
+\]
+Including the additional anchor charge,
 \[
  \frac{2\log D_*-\log(1-\varepsilon)}{1-\theta}
    \le \frac{130}{63}
@@ -200,7 +204,7 @@ For \(p=65/64\), \(0\le\eta,\zeta,\varepsilon\le1/1024\) and \(0<s,u_0\le1/1024\
 \]
 The first summand is \(38109695/2080899072\) and the second uses \(-\log(1-\varepsilon)\le\varepsilon/(1-\varepsilon)\).
 
-Under the common-width and common-coupling hypotheses of YM-R223 Section 4, use (7) at every required stride. Explicitly, \(m=LM\) is even, the spatial sides are \(2m\), \(u=b_0M\ge2\) is an integer reference width with \(K_u\le B<\infty\) at sides \(2u\), and \(2r_0=2\lceil u/2\rceil\). For an even positive \(h\le H_*M\), use \(k=\lfloor(m-2r_0)/h\rfloor\) steps. YM-R165 (1) gives the initial upper bound \((2L/b_0-1)^3B\) on \(\log S_{2r_0}\) when \(L\ge b_0\). Equations (2) and (7) propagate the true log trace, giving
+Under the common-width and common-coupling hypotheses of YM-R223 Section 4, use (7) at every required stride. Explicitly, \(m=LM\) is even, the spatial sides are \(2m\), \(u=b_0M\ge2\) is an integer reference width with \(K_u\le B<\infty\) at sides \(2u\), and \(2r_0=2\lceil u/2\rceil\). For an even positive \(h\le H_*M\), use \(k=\lfloor(m-2r_0)/h\rfloor\) steps. YM-R165 (1) gives the initial upper bound \((2L/b_0-1)^3B\) on \(\log S_{2r_0}\) when \(L\ge b_0\). Indeed the transferred \(K_u\) bounds \(\log S_u\), which bounds \(\log S_{2r_0}\) since \(2r_0\ge u\). This does not bound \(K_{r_0}\) by monotonicity when \(r_0<u\). Equations (2) and (7) propagate the true log trace, giving
 \[
  K_m\le2\log S_m
        \le 2\theta^k(2L/b_0-1)^3 B+2(1-\theta^k)/50 .
@@ -264,9 +268,9 @@ The new sufficient hypothesis is only
        \int [b_j(x)-e^\eta a_j(x)^{2/p}]_+\,d\mu(x)
                          \le\delta \qquad(1\le j<J).              \tag{11}
 \]
-There is no clipping or exceptional-anchor premise in addition to (11).
+This test uses \(r\ge2,\ 0\le z\le K_r\le D\) at every stride, and positive even \(h\) for the iteration. Under these conditions no additional clipping or exceptional-anchor premise is imposed.
 
-To prove sufficiency, the layer bound of Section 3 applied to \(\ell(x,\cdot)\) gives \(C_p d(x)^{1-\theta}\) for the integral of the \(1/p\) power of its superlevel mass. This follows by scaling the row to mean one and using its original second moment one. At level \(j\) the excess in the seminorm above \(e^{\eta/2}a_j(x)^{1/p}\) is at most \([b_j(x)-e^\eta a_j(x)^{2/p}]_+^{1/2}\). Apply the finite sum of Section 3, then Minkowski in \(x\) and (8)–(11). The result is
+To prove sufficiency, the layer bound of Section 3 applied to \(\ell(x,\cdot)\) gives \(C_p d(x)^{1-\theta}\) for the integral of the \(1/p\) power of its superlevel mass. This follows by scaling the row to mean one and using its original second moment one. At level \(j\) the excess in the seminorm above \(e^{\eta/2}a_j(x)^{1/p}\) is at most \([b_j(x)-e^\eta a_j(x)^{2/p}]_+^{1/2}\). Indeed \(\|\mathbf1_{A_j(x)}\|_*^2\le b_j(x)\). Use \(\sum_{j=1}^{J-1}\Delta_j<R\), so the accumulated error in the integrated seminorm is at most \(R\sqrt\delta\). Apply the finite sum of Section 3, then Minkowski in \(x\) and (8)–(11). The result is
 \[
  \begin{split}
  e^{(z'-z)/2}\le{}&
@@ -285,7 +289,7 @@ Indeed the error in the expectation is then at most \(\delta/2\). This is a stat
 
 To obtain a single \(D\) for the iteration, start at \(2r_0=2u\) instead of \(2\lceil u/2\rceil\), with \(L\ge2b_0\). At final spatial size YM-R165 (1) gives \(K_u\le D=(2L/b_0-1)^3B\) from the smaller reference. For every \(r\ge u\), \(K_r\le K_u\) because \(j\mapsto\log S_j\) is convex by Hölder, so the forward difference over \([2j,2j+2]\) is at least twice that over \([j,j+1]\). Thus (11) suffices with the same \(D,J,\delta\) at every stride. The argument of Section 4 now has \(k=\lfloor(m-2u)/h\rfloor\), still growing at least linearly in \(L\) for large \(L\) at the stated stride bound. At a fixed \(L\) the number of strides can also be kept bounded in the mesh if the tested \(h\) has a positive lower bound in units of \(M\). No such lower bound is needed for the implication.
 
-### 6. Why the Haar trial fails for the physical Wilson scaling
+### 6. Asymptotic failure of the Haar trial on the logarithmic trajectory
 
 We show that the contraction test of Section 3 with bounded errors cannot work at bounded \(z\) for the simplest trial. Take the fundamental \(SU(2)\) Wilson model of YM-R215 Section 1 with \(V\) spatial sites, all spatial periods even and at least four, and \(t\ge1\). Write \(c(g)=1-\operatorname{ReTr}(g)/2\) and let \(\alpha\) be the round distance from \(g\) to the identity. Then \(c=1-\cos\alpha\). With probability Haar, put
 \[
@@ -302,7 +306,7 @@ On the set where every link has angle at most \(t^{-1/2}\), every spatial face h
 \]
 This indicator need not be gauge invariant. We used it before projection with the equality of top eigenvalues just proved.
 
-By contraction of \(K\), and the commuting projection with positive semidefinite \(T_{\rm raw}\),
+By contraction of \(K\), and the commuting projection with positive semidefinite \(T_{\rm raw}\), we have \(c_1\le\langle\phi,T_{\rm raw}\phi\rangle\), including for trials lacking site invariance. Equality in this comparison holds for site-invariant trials. Thus
 \[
           c_1\le \|B\phi\|_2^2
                           \le \|\phi\|_\infty^2 j(t)^{V/4}.
@@ -312,6 +316,8 @@ For the last bound keep only the spatial plaquettes in directions 1 and 2 based 
            \rho_j\ge \tfrac38 V\log t-C V-2\log\|\phi\|_\infty .
                                                                     \tag{12}
 \]
+For example the radial bounds above allow \(a_1=8/(3\pi^3)\) and \(a_2=\pi^{5/2}/2^{5/2}\), by integrating a Gaussian on the positive half-line for the latter. Thus \(C=30+3\log(a_2/a_1)+(\log a_2)/4\) suffices in (12). These constants give no useful estimate at moderate coupling.
+
 In particular for \(\phi=1\), \(t\sim a_0\log M\) with \(a_0>0\), and \(V=(2LM)^3\), both trial prices diverge as \(M\) increases. At a fixed \(L\) and bounded reference cost the initial \(z\) is bounded independently of \(M\). The sharper inequality just after (2) precludes \(X'\le e^a X^\theta\) with bounded \(a\) there. This applies to the sufficient hypotheses of Section 3 with bounded \(D_*\) and \(1-\varepsilon\) bounded away from zero, since the proof gives \(X'\le D_*^2X^\theta/(1-\varepsilon)\). The same obstruction holds if \(\log\|\phi\|_\infty=o(V\log t)\). It concerns the trial test, without giving a lower bound on \(z'\). For the ring trial the upper bounds on both prices in Section 2 apply instead.
 
 ## Not done / not checked
