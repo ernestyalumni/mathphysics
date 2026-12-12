@@ -97,7 +97,7 @@ consider the errors
         \qquad
       q_{y,ij}=|H_i(y)H_j(y)-H_j(y)H_i(y)| .
 \]
-Here \(e_i\) in the argument denotes the unit vector. A fixed neighboring swap of two distinct coordinate directions costs the chord of the corresponding translated face, including for negative steps since inversion and conjugation preserve the chord. Opposite adjacent steps cancel. Sorting the final step of \(e_{y,i}(z)\) uses at most \(8b\) swaps. Exchanging full handle runs uses at most \(4b^2\) swaps. Each sorting sequence can be fixed independently of \(y\). Every chord used in a given swap has sixteenth norm over **uniform** \(y\) at most
+Here \(e_i\) in the argument denotes the unit vector. Count edge errors only when both endpoints are in \(E\), a convention also used in (8) and (9). A fixed neighboring swap of two distinct coordinate directions costs the chord of the corresponding translated face, including for negative steps since inversion and conjugation preserve the chord. Opposite adjacent steps cancel. Sorting the final step of \(e_{y,i}(z)\) uses at most \(8b\) swaps. Exchanging full handle runs uses at most \(4b^2\) swaps. Each sorting sequence can be fixed independently of \(y\). Every chord used in a given swap has sixteenth norm over **uniform** \(y\) at most
 \[
                   W^{-1/16}\|f\|_{16}\le b^{-2}\rho .
 \]
@@ -160,7 +160,7 @@ It is periodic and \(Y(0)=1\). On the closed box the weights sum to one, and onl
 \]
 All arguments are again in \(E\). Consequently its counting sixteenth norm on the fundamental box is bounded by \(C b^{-3/4}\rho\).
 
-Normalize \(P'_{y+z}=Y(z)/|Y(z)|\), which costs at most a factor four by the norm lower bound. Put \(R=(P'_0)^{-1}\), \(P_x=R P'_x\), \(A_i^0=R A_i^* R^{-1}\) and \(a_i^0={\rm Ad}(R)a_i^*\). The link differences from \(A_i^0\) have the same bound after conjugation. In particular the largest is at most \(C b^{-3/4}\rho\), so the principal logarithms defining \(u\) in (2) are unambiguous, costing at most the factor \(\pi/2\) relative to the chords. Finally
+Normalize \(P'_{y+z}=Y(z)/|Y(z)|\), which costs at most a factor four by \(|p/|p|-q/|q||\le2|p-q|/\min(|p|,|q|)\) and the norm lower bound. Put \(R=(P'_0)^{-1}\), \(P_x=R P'_x\), \(A_i^0=R A_i^* R^{-1}\) and \(a_i^0={\rm Ad}(R)a_i^*\). The link differences from \(A_i^0\) have the same bound after conjugation. In particular the largest is at most \(C b^{-3/4}\rho\), so the principal logarithms defining \(u\) in (2) are unambiguous, costing at most the factor \(\pi/2\) relative to the chords. Finally
 \(\|u\|_2\le(4W)^{7/16}\|u\|_{16}\le C b\rho\).
 This proves (2).
 
@@ -197,14 +197,14 @@ It uses \(\dot G_x=G_x\xi_x\) with \(\sum_x\xi_x=0\) and \(\dot v\) in the mean-
 \]
 The metric of the output is the ordinary unit quaternion tangent metric. This derivative bound holds at noncommuting constants. It is the only chart inverse estimate needed here.
 
-Start at \((1,a^0,0)\). Invert the derivative on the velocity \(\dot\Psi_{x,i}\Psi_{x,i}^{-1}=u_{x,i}\) to define a smooth differential equation while (11) holds. Then \(\Psi=U(\tau)\) and the speed has norm \(\|u\|_2\). Integrating up to time at most one yields
+Start at \((1,a^0,0)\). Invert the derivative on the velocity \(\dot\Psi_{x,i}\Psi_{x,i}^{-1}=u_{x,i}\) to define a smooth differential equation while (11) holds. Then \(\Psi=U(\tau)\) and the speed has norm \(\|u\|_2\). Work up to time one on the maximal interval on which (11) holds. Integrating there yields
 \[
                 \|v\|_2\le C b\rho,\qquad
                          \max_i |a_i-a_i^0|\le C\rho/b .          \tag{12}
 \]
 In particular \(\max_i N_i|a_i|\le0.54\pi\) for small \(c\), and \(|a_i\times a_j|\le C\rho/b^2\). The chord for a face formed from the constants alone is at most \(C\rho/b^2\).
 
-To estimate the ordinary curl, strip off the vertex gauges on each face and vary all four \(v\)'s from zero by a common scalar multiplier. The first derivative at zero differs from the oriented sum of those \(v\)'s by at most \(C b^{-1}\sum_{e\in\partial F}|v_e|\), since each left or right constant factor can be replaced by one at cost \(O(b^{-1})\). The second derivative everywhere is bounded by \((\sum_{e\in\partial F}|v_e|)^2\). Using (11), the current face estimate (3), and the constant face chords, gives
+To estimate the ordinary curl, strip off the vertex gauges on each face and vary all four \(v\)'s from zero by a common scalar multiplier. The first derivative at zero differs from the oriented sum of those \(v\)'s by at most \(C b^{-1}\sum_{e\in\partial F}|v_e|\), since each left or right constant factor can be replaced by one at cost \(O(b^{-1})\). The second derivative everywhere is bounded by \((\sum_{e\in\partial F}|v_e|)^2\). By (11) the quadratic remainder is bounded by \(C b^{-1}\sum_{e\in\partial F}|v_e|\). Using the current face estimate (3) and the constant face chords then gives
 \[
                \|dv\|_8\le C b^{-3/2}\rho+C b^{-1}\|v\|_8 .
                                                                \tag{13}
@@ -219,7 +219,7 @@ Put \(\Delta=\sum_j D_j^*D_j\). Then \(\Delta v_i=\sum_{j\ne i}D_j^*(dv)_{ij}\),
       v_i=e^{-r^2\Delta}v_i+
            \sum_{j\ne i}\int_0^{r^2}e^{-s\Delta}D_j^*(dv)_{ij}\,ds .
 \]
-The squared row norm of \(e^{-r^2\Delta}\) is its diagonal at twice the time. Each of the four directional factors is at most \(1/N_j+\sqrt{\pi}/(\sqrt{32}\,r)\le2/r\) by the elementary Fourier sum in YM-R315 Section 3. This gives the first term in (14). For \(0<s\le b^2\), the ordinary heat kernel \(k_{s/2}\) has \(\|k_{s/2}\|_1=1\) and \(\|k_{s/2}\|_\infty\le C s^{-2}\) by the same Fourier sum. Its one-step difference has first norm at most \(\sqrt{2/s}\). Indeed the walk is the difference of independent Poisson counts of mean \(s/2\) in each coordinate, taken modulo the periods. Shifting one such count by one has absolute mass difference \(\mathbb E|1-2K/s|\le\sqrt{2/s}\) with \(K\) of mean and variance \(s/2\). Passing to the walk and residues contracts this difference. Convolving the differentiated half-time kernel with the other half then gives
+The squared row norm of \(e^{-r^2\Delta}\) is its diagonal at twice the time. Each of the four directional factors is at most \(1/N_j+\sqrt{\pi}/(\sqrt{32}\,r)\le2/r\) by the elementary Fourier sum in YM-R315 Section 3. This gives the first term in (14). For \(0<s\le b^2\), the ordinary heat kernel \(k_{s/2}\) has \(\|k_{s/2}\|_1=1\) and \(\|k_{s/2}\|_\infty\le C s^{-2}\) by the same Fourier sum. Its one-step difference has first norm at most \(\sqrt{2/s}\). Indeed the walk at time \(s/2\) is the difference of independent Poisson counts of mean \(s/2\) in each coordinate, taken modulo the periods. Shifting one such count by one has absolute mass difference \(\mathbb E|1-2K/s|\le\sqrt{2/s}\) with \(K\) of mean and variance \(s/2\). Passing to the walk and residues contracts this difference. Convolving the differentiated half-time kernel with the other half then gives
 \[
     \|D_j^* k_s\|_{8/7}
        \le\|D_j^* k_{s/2}\|_1\,\|k_{s/2}\|_{8/7}
