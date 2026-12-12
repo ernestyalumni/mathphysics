@@ -24,7 +24,7 @@ At the largest widths this gives
           K_b=\tfrac32 L+\log L+O(1),\qquad
                        tK_b'=\tfrac32+O(1/L).                        \tag{3}
 \]
-The derivative holds at fixed periods. The error need not resolve the \(1/L\) term at this endpoint. With \(b_0=\lfloor c_0\sqrt{t/L}\rfloor\) the claimed same-coupling spatial comparison becomes
+The derivative holds at fixed periods. At this endpoint the errors do not resolve \(\gamma_N\) in the pressure or the \(1/L\) term in the slope. With \(b_0=\lfloor c_0\sqrt{t/L}\rfloor\) the claimed same-coupling spatial comparison becomes
 \[
      \boxed{\displaystyle
      0\le\frac{K(h,n,t)}{(2n)^3}
@@ -46,7 +46,7 @@ Use all notation of YM-R341. At every \(a\) in its angular domain we will prove 
                           F=\lambda^4 W L+t^{-10},
                      \qquad \lambda=t^{-1/2}.                       \tag{5}
 \]
-In particular the coefficient in this local assertion is \(\beta_N(a)\). Write \(\mathcal H=\{\|x\|_\infty<M\},\ M=A\sqrt L,\ x=v/\lambda\). Fix the angular and transverse chart constants first. Choose a uniform positive lower bound for curvature in units of \(D\), smaller than the one for the constant-background quadratic. Choose \(A\) for the \(t^{-300}\) tails with that lower bound, then take \(c_0\) small depending on \(A\) and the fixed chart constants. On \(\mathcal H\), \(\lambda b M\le A c_0\) is sufficiently small to ensure containment in the full scaled chart and curvature for \(U_s\). Indeed the cubic, quartic and fifth-degree parts cost respectively at most
+In particular the coefficient in this local assertion is \(\beta_N(a)\). Write \(\mathcal H=\{\|x\|_\infty<M\},\ M=A\sqrt L,\ x=v/\lambda\). Fix the angular and transverse chart constants first. Use the same small fixed \(\epsilon,\kappa\) as in YM-R347 and YM-R341. The cutoff multiplier \(A\) here is unrelated to the probability exponent of YM-R347, which will be fixed at 100. Choose a uniform positive lower bound for curvature in units of \(D\), smaller than the one for the constant-background quadratic. Choose \(A\) for the \(t^{-300}\) tails with that lower bound, then take \(c_0\) small depending on \(A\) and the fixed chart constants. On \(\mathcal H\), \(\lambda b M\le A c_0\) is sufficiently small to ensure containment in the full scaled chart and curvature for \(U_s\). Indeed the cubic, quartic and fifth-degree parts cost respectively at most
 \(C\lambda b M,\ C(\lambda b M)^2,\ C(\lambda b M)^3\)
 in the \(D\)-relative Hessian, by YM-R341 (5) and the Wilson cubic form bound. The full law with potential \(V\) has curvature by YM-R325 (2) and \(b^2/t=o(1)\). Convex combinations \(U_1+r\Delta\), \(\Delta=V-U_1\), have the same lower bound on \(\mathcal H\). This fixes the constants without assuming \(\lambda b M\to0\).
 
@@ -64,7 +64,15 @@ Define \(R_0=D^{-1}\) on the ordinary transverse slice, \(H(x)=C_3''(x)\) for th
         {\rm Tr}\,K(z)^2\le C\|z\|_2^2,\qquad
                    0\preceq\mathfrak M_k\preceq C r_k I .          \tag{7}
 \]
-Here \(z\) is real and the Fourier calculation uses complexified matrices. At zero background at least one input of the local tensor carries a difference by the curl formula of YM-R325 Section 5. At nonzero \(a\) in the stated range the local coefficients change by \(O(1/b)\). Thus for unit Fourier columns at frequencies \(k,l\) the entry of \(H(z)\) is bounded by
+**Wilson vertex lemma and proof.** Use the unitary Fourier transform with one component vector at each frequency. The array \(z\) is real and matrices are complexified for this calculation. On each face write the local product as
+\(P(v)=P_0+P_1(v)+P_2(v)+P_3(v)+\cdots\),
+using ambient quaternion Taylor components. The exact price is \(|P(v)-1|^2/2\), so its cubic term is
+\[
+      \langle P_1,P_2\rangle+\langle P_0-1,P_3\rangle .
+\]
+The constant commutator has \(|P_0-1|\le C |a|\,{\rm dist}(a,\mathcal C)\le C\kappa/b^2\) by subtracting the common-line projections in the cross product. The twisted first variation \(P_1\) is the ordinary oriented sum \(v_i(x)+v_j(x+i)-v_i(x+j)-v_j(x)\) plus a local linear term with coefficients \(O(1/b)\), by smoothness in the four constant factors. The second and third coefficients are bounded local tensors. Polarize this formula before estimating the entries. Every principal summand now carries a unit difference on one of its three inputs. Its multiplier has size at most the distance of that angle to zero. Translations contribute unit phases. Three unitary Fourier factors and the sum over the common base give \(W^{-1/2}\) with the third frequency fixed by momentum conservation. In particular for a repeated input the physical bound is
+\(C(|z|_++b^{-1}\|z\|_2)\|z\|_4^2\)
+by Hölder on the local translations. For unit Fourier columns at frequencies \(k,l\) the entry of \(H(z)\) is bounded by
 \[
    C W^{-1/2}\big(d(k)+d(l)+d(l-k)+b^{-1}\big)|\widehat z(l-k)|,
 \]
@@ -76,7 +84,7 @@ It follows that \({\rm Tr}\,\mathfrak M^2\le C W L,\ \|\mathfrak M\|\le C b^2\).
        \mathbb E{\rm Tr}\,K(x)^4\le C W L,\qquad
        \mathbb E{\rm Tr}\,K(x)^6\le C W b^2 L .                     \tag{8}
 \]
-In detail the covariance controls \(\mathbb E K^2\) by \(C\mathfrak M\). The variance applied to entries of \(K^2\) charges \(C\,{\rm Tr}(\mathfrak M\mathbb E K^2)\) plus the squared Hilbert–Schmidt norm of the mean. For \(K^3\) the three differentiated terms are controlled by \(C\,{\rm Tr}(\mathfrak M\mathbb E K^4)\), and the squared mean costs at most \(\|\mathbb E K^2\|\,\mathbb E{\rm Tr} K^4\). No independence of Fourier modes is used.
+More explicitly \({\rm Cov}\,x\preceq C R_0\) by linear variance. The covariance controls \(\mathbb E K^2\) by \(C\mathfrak M\). The variance applied to entries of \(K^2\) charges \(C\,{\rm Tr}(\mathfrak M\mathbb E K^2)\) plus the squared Hilbert–Schmidt norm of the mean. For \(K^3\) the three differentiated terms are controlled by \(C\,{\rm Tr}(\mathfrak M\mathbb E K^4)\), and the squared mean costs at most \(\|\mathbb E K^2\|\,\mathbb E{\rm Tr} K^4\). No independence of Fourier modes is used.
 
 ### 3. The interacting variance table with fewer logarithms
 
@@ -100,7 +108,10 @@ For the first line apply the variance inequality to the mean-zero equivariant ve
            (\mathbb E|\nabla u_i|_-^4)^{1/2}\le C\,{\rm Tr}\,K(w)^2
                                                      \le C L
 \]
-by summing the squared linear coordinates in second norm. Apply the variance inequality to \(u_i\) and \(u_i^2\) as in YM-R323 (16), using \(\mathbb E u_i=0\). For the last line of (9), the derivative of \(H u\) is \(H(u)+H G H\). The vector variance bound of YM-R323 (17) costs \(C\mathbb E({\rm Tr}\,K(u)^2+{\rm Tr}\,K(x)^4)\), by weighted Schatten Hölder since \(\|D^{1/2}G D^{1/2}\|\le C\). Apply (7)–(8).
+by summing the squared linear coordinates in second norm. Apply the variance inequality to \(u_i\) and \(u_i^2\) as in YM-R323 (16), using \(\mathbb E u_i=0\). For the last line of (9), the derivative of \(H u\) is \(H(u)+H G H\). The vector variance bound of YM-R323 (17) costs \(C\mathbb E({\rm Tr}\,K(u)^2+{\rm Tr}\,K(x)^4)\), by weighted Schatten Hölder since \(\|D^{1/2}G D^{1/2}\|\le C\). Here for \(\Gamma=D^{1/2}G D^{1/2}\), Schatten Hölder gives
+\(\|K\Gamma K\|_{\rm HS}\le\|\Gamma\|\|K\|_{S_4}^2\) and
+\(\|K\Gamma K\Gamma K\|_{\rm HS}\le\|\Gamma\|^2\|K\|_{S_6}^3\).
+Apply (7)–(8).
 
 We obtain
 \[
@@ -157,7 +168,7 @@ In the action and determinant remainders on \(\mathcal H\) we use
        \mathbb E\|\nabla\Delta\|_2^2\le C\lambda^8 W L^2 .            \tag{13}
  \end{gathered}
 \]
-This uses moments of the local coordinates **before** a sum of absolute values. For each sixth-order local action remainder or radial term the cost per face in second norm is \(C\lambda^4\) by (6) and bounded derivatives. For the log determinant use (3) of YM-R341 before bounding its field inputs by \(M\). For each walk of length at most four starting at a fixed row, the product of up to four entries has second norm bounded by a constant by (6) and Hölder. The bound on the differentiated inverse matrix is uniform at every point along the Taylor segment, so the absolute walk weights still sum to \(C L\) per initial row. This costs \(C\lambda^4 L\) in second norm per initial row, including the radial remainder. For a gradient coordinate fix the initial row at the single differentiated input, leaving three fields, then sum the squared row estimates and project orthogonally. The same local argument with five fields covers the action gradient. No independence or centering of distinct rows is needed.
+This uses moments of the local coordinates **before** a sum of absolute values. For each sixth-order local action remainder or radial term the cost per face in second norm is \(C\lambda^4\) by (6) and bounded derivatives. For the log determinant extend the same local matrix \(M(v)\) of YM-R341 to ambient entries, retaining its fixed input subspaces, and take \(\log|\det M(v)|\) near each nonsingular point. Restrict derivatives to the slice by projecting after the estimate. Use the kernel majorant for the differentiated rows times the inverse **preceding** YM-R341 (3), uniformly along every Taylor segment since \(b\lambda M\le A c_0\). For each walk of length at most four starting at a fixed row, the product of up to four entries has second norm bounded by a constant by (6) and Hölder. The bound on the differentiated inverse matrix is uniform at every point along the Taylor segment, so the absolute walk weights still sum to \(C L\) per initial row. This costs \(C\lambda^4 L\) in second norm per initial row, including the radial remainder. For a gradient coordinate fix the initial row at the single differentiated input, leaving three fields, then sum the squared row estimates and project orthogonally. The same local argument with five fields covers the action gradient. No independence or centering of distinct rows is needed.
 
 ### 5. Both interpolations
 
@@ -189,14 +200,14 @@ This proves the three asserted fixed-background estimates including the centered
 
 Choose \(c_0\) even smaller if needed to apply YM-R347 (1)–(3) with failure exponent 100. This replaces YM-R339 in the coverage and injectivity step of YM-R346. In particular the chart with no wrapping changes covers the high-probability event on the support of the handle weight. The resulting estimate for each omitted test is YM-R346 (5), with \(W\le t^2\) as before.
 
-For \(e_a=(W/t)(\beta_N(a)-\beta)\) the pointwise comparison YM-R340 (1) gives only a bounded supremum, \(C b^2\log(2b)/t\le C'\), throughout (1). Thus \(e^{e_a}\le C\) and \(|e^{e_a}-1|\le C|e_a|\). The integrated bound (10) in YM-R340 continues to hold, as follows. Its proof uses \(|a|^2\le C b^{-2}|y|^2\) and \((1+z)e^{-z} L_a\le C e^{-z/2}\), with \(z=t S_0\), \(y_i=W^{1/4}\operatorname{Im}e^{a_i}\) and \(L_a\) the normalized Jacobian determinant in YM-R346. These estimates require only the angle cap and \(\log^2(2b)=o(t)\). Integration on the fixed ball costs \(O(t^{-3}L)\) without a weight and \(O(t^{-3})\) with \(|y|^2\). Therefore after the \(W^3\) measure normalization the error is at most
+For \(e_a=(W/t)(\beta_N(a)-\beta)\) the pointwise comparison YM-R340 (1) gives only a bounded supremum, \(C b^2\log(2b)/t\le C'\), throughout (1), in fact \(O(c_0^2)\). Thus \(e^{e_a}\le C\) and \(|e^{e_a}-1|\le C|e_a|\). The integrated bound (10) in YM-R340 continues to hold, as follows. Its proof uses \(|a|^2\le C b^{-2}|y|^2\) and \((1+z)e^{-z} L_a\le C e^{-z/2}\), with \(z=t S_0\), \(y_i=W^{1/4}\operatorname{Im}e^{a_i}\) and \(L_a\) the normalized Jacobian determinant in YM-R346. These estimates require only the angle cap and \(\log^2(2b)=o(t)\). Integration on the fixed ball costs \(O(t^{-3}L)\) without a weight and \(O(t^{-3})\) with \(|y|^2\). Therefore after the \(W^3\) measure normalization the error is at most
 \[
        C (W/t)b^{-2}t^{-3}(L+\log(2b))
                            \le C' t^{-3} L b^2/t .
 \]
 In YM-R346 (6) both terms with \(e_a\) or \(e^{e_a}-1\) are thus charged after integration. The other errors use the fixed-background bounds of Section 5 multiplied by bounded \(e^{e_a}\) and at most \(C(1+z)\). Since \(E_N=O(1/L)\), exponentiating the transverse log remainder costs \(O(E_N)\) uniformly. The remaining angular determinant comparison and signed angular evaluation in YM-R346 Section 2 use only \(W\le t^2\), \(\log(2b)=O(L)\) and the same fixed amplitude bounds. The leading denominator is of order \(L\) in the common units, and the signed numerator has error \(O(L\eta_N)\), giving (2).
 
-The determinant product and exact extensive cancellations in YM-R346 Section 3 give (3). At \(b_0\) we have \(b_0^3\ge c t^{3/2}/L^{3/2}\). Thus YM-R165 (1) with the bound \(K_{b_0}=O(L)\) gives (4). No differentiation across periods is involved.
+The scalar product of YM-R346 Section 3 has \(|\log\Phi_b(2b)|\le C\) also in (1), since \(b\omega_k\ge c|k|\) on the centered nonzero spatial modes, independently of \(t\). The exact extensive cancellations there give (3). At \(b_0\) we have \(b_0^3\ge c t^{3/2}/L^{3/2}\). Thus YM-R165 (1) with the bound \(K_{b_0}=O(L)\) gives (4). No differentiation across periods is involved.
 
 ## Not done / not checked
 
