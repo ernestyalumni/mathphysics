@@ -30,3 +30,7 @@ No lattice measurements are planned. Keep a generic source convergence and refle
 The finite variance, row, limit and separation modules elaborated in the initial development run. Preserve the original calibration and also test the wider YM-R134L constants \(0<d\le1/17\), \(m\ge512\), \(q=(1699/100)d\). The prediction is the same centered inequality with \(q^2\), strictly less than one even at the endpoint.
 
 For the canonical graph quadrature, seek to replace sample convergence by ordinary convergence of the exact closed Haar integrals with continuous slab pulses. Use widths \(aM\), reflection distance \(2(k-a)M\), shifts \(sM\) for \(s=0,2L\), and period \(PM=2n\). Check the remaining gap \((P-2(k+s+a))M\), the orientation of the reflected source, and that the common denominator is nonzero. A claim requiring separate quadratures for different sources or an assumed centered inequality fails this check. The identification with any specific continuum test family remains to be shown.
+
+## Rational specialization before testing the constants
+
+Write \(Z_m=Z(m,2m,2m,2m)\) and \(Z_{2m}=Z(2m,2m,2m,2m)\) at the same coupling. Check whether the frequent raw Wilson inequality \(50 Z_m^2\le53 Z_{2m}\) suffices for \(q=99/100\). The prediction is that \(\exp(99/1699)>53/50\) already follows from the cubic lower Taylor polynomial, and \(99/1699<1/17\). Require exact real arithmetic and a kernel proof of the implication through the centered inequality. Existence of the frequent raw bound remains a separate open hypothesis.
