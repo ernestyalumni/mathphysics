@@ -18,11 +18,11 @@ Thus for all sufficiently large \(r\) the ratio \((Z'_n)^2/Z'_{2n}-1\le 2T_r+T_r
 
 ### 1. A rare eigenstate
 
-Take two sites in the slice state space. Put \(p=e^{-r}\), \(\Omega=(\sqrt{1-p},\sqrt p)\), \(u=(-\sqrt p,\sqrt{1-p})\), \(\lambda=e^{-1/r}\) and
+Take two states in the slice state space. Fix \(E>\log(100/99)\). Put \(p=e^{-Er}\), \(\Omega=(\sqrt{1-p},\sqrt p)\), \(u=(-\sqrt p,\sqrt{1-p})\), \(\lambda=e^{-E/r}\) and
 \[
  W=\Omega\Omega^*+\lambda uu^*.
 \]
-In particular the off-diagonal entry is \((1-\lambda)\sqrt{p(1-p)}>0\). Here \(T_r=\lambda^n=p\) and \(\lambda^M=e^{-1}\). The full continuous space has a unit excited vector \([u]\) of energy one. For any uniformly bounded \(f\) the excited coefficient of \(f\Omega\) is
+In particular the off-diagonal entry is \((1-\lambda)\sqrt{p(1-p)}>0\). Here \(T_r=\lambda^n=p\) and \(\lambda^M=e^{-E}\). The full continuous space has a unit excited vector \([u]\) of energy \(E\). For any uniformly bounded \(f\) the excited coefficient of \(f\Omega\) is
 \(\sqrt{p(1-p)}(f(2)-f(1))\to0\).
 Hence the bounded sector contains only the vacuum. The quantity \(D_\gamma\) of YM-R150b is at most \(2\sqrt{p(1-p)}\).
 
@@ -30,7 +30,7 @@ There is an explicit eligible family outside this sector. Take \(f=u/\Omega\) co
 \[
  \frac{1+pD}{1+p},\qquad \frac{1+p^2D}{1+p^2}.
 \]
-They tend to two and one. The excited exterior weight \(a_f=p^2D/(1+p^2)\) tends to zero. Thus the short-period condition suffices, and the limiting centered correlation is \(e^{-t}\) at scaled time \(t>0\). Nevertheless the second site has marginal \((p+p^2(1-p))/(1+p^2)\) and squared mark \((1-p)/p\). Its contribution to every fixed-height clipped loss tends to one. This also separates the two sufficient moment tests of YM-R149.
+They tend to two and one. The excited exterior weight \(a_f=p^2D/(1+p^2)\) tends to zero. Thus the short-period condition suffices, and the limiting centered correlation is \(e^{-Et}\) at scaled time \(t>0\). Nevertheless the second site has marginal \((p+p^2(1-p))/(1+p^2)\) and squared mark \((1-p)/p\). Its contribution to every fixed-height clipped loss tends to one. Here \(f(2)=\sqrt{(1-p)/p}\to\infty\). The bounded-sector clipping argument does not apply and \([u]\notin\mathcal J\), since each bounded vector is orthogonal to it. This also separates the two sufficient moment tests of YM-R149.
 
 ### 2. Large joint variation without an individual witness
 
@@ -47,6 +47,10 @@ Under the periodic law the two endpoints a lag \(M\) apart have uniform marginal
 Multiply the two transition powers and normalize by their cycle trace to see the identity. The inequality follows from \(\lambda^{2n-M}\ge\lambda^{2n+M}\). Under the product of the two marginals the same signs are independent with mean zero. In either law the variance of their average is at most \(1/d\). The event that this average exceeds \(1/(2r)\) has probability at least \(1-4r^2/d\) in the joint law and at most \(4r^2/d\) under the product. Thus the total variation distance, in the supremum convention, tends to one.
 
 The test in the last paragraph inspects both slices jointly. It need not be a rectangle of events on separate slices. Equation (1) in YM-R150b restricts to such rectangles, so there is no conflict.
+
+### 3. Distinct finite spectral infima
+
+The two independent readers of the first two examples proposed the following additional check. Tensor the first example with a symmetric binary chain having nonleading eigenvalue \(e^{-F/r}\), \(F>E\). The new excess trace at \(n\) is \((1+e^{-Er})(1+e^{-Fr})-1=o(q^r)\). The full continuous space has four energy values \(0,E,F,E+F\), by taking the products of the two orthonormal eigenbases. There are only four bounded scalar coefficients to pass to the ultralimit. For any uniformly bounded mark the two coefficients involving the rare vector \(u\) tend to zero, by the same first-factor estimate and Cauchy–Schwarz in the binary factor. The constant and the binary sign have their full norm at positive-time projection and supply the other two basis vectors. Thus the bounded sector has threshold \(F\), strictly above the full positive threshold \(E\). Its event optimum is \(e^{-Ft}/4\), attained in the limit by the positive binary sign event, whose centered variance is \(1/4\). This also checks the factor four in YM-R150b.
 
 ## Not done / not checked
 
