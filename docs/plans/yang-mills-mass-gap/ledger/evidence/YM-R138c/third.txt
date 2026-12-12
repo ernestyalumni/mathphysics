@@ -1,0 +1,14 @@
+CHECK log(3/2)+log(2/3) encloses 0, log 2 width < 1e-30: ok
+G1  L-3b at w=3063/100000: margin in [564192501598098, 564192501598099] x 1e-18  ok
+G2  3b-L at w=3066/100000: margin in [821677848614812, 821677848614813] x 1e-18  ok
+G3  phi(3063/100000)-593/10000 (lower bound for phi(w*)): margin in [102774421762558, 102774421762559] x 1e-18  ok
+G4  596/10000-phi(3066/100000) (upper bound for phi(w*)): margin in [140846581548587, 140846581548588] x 1e-18  ok
+G5  D-1/17: margin in [276470588235294, 276470588235295] x 1e-18  ok
+G6  phi(u)-D: margin in [58425111136381, 58425111136382] x 1e-18  ok
+G7  1-C*D: margin in [1210000000000000, 1210000000000000] x 1e-18  ok
+G8  L(u)-A: margin in [2028595368771112, 2028595368771113] x 1e-18  ok
+G9  log(W/u)-3b(W)/M: margin in [1571760795098696, 1571760795098697] x 1e-18  ok
+G10 A-3b(W)(1+1/M): margin in [1494237315443384, 1494237315443385] x 1e-18  ok
+G11 log(2C)-[A+(u+u^2)(1+L(u)-A)]: margin in [966793229383779, 966793229383780] x 1e-18  ok
+Tests performed: 11 of 11 gaps, plus 1 sanity check.
+PASS
