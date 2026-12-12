@@ -54,20 +54,20 @@ To check the estimate, use the array \(\mathscr F\) of quaternion face deviation
   \|\mathscr F'''[v,p,p]\|_2&\le C\|v\|_\infty\|p\|_4^2 .
  \end{split}
 \]
-The last estimate uses bounded incidence and bounded derivatives of the face factors. Expand \(S_a'''\) into the pairings of the first and second derivatives and the pairing of the face deviation with the third derivative. The mean-zero Sobolev inequalities bound \(\|v\|_4+\|v\|_\infty\) by \(Ce\) and \(\|p\|_4\) by \(C\|\nabla p\|_2\). This proves (3). The normalized determinant estimate also gives
+For the last estimate each face contributes at most a constant times \(\|v\|_\infty\sum_{l\in\partial F}|p_l|^2\) before taking the second norm. This follows by the product rule and bounded derivatives of the four exponentials. Sum its square using bounded incidence. No nonlocal projection is differentiated here. Expand \(S_a'''\) into the pairings of the first and second derivatives and the pairing of the face deviation with the third derivative. The mean-zero Sobolev inequalities bound \(\|v\|_4+\|v\|_\infty\) by \(Ce\) and \(\|p\|_4\) by \(C\|\nabla p\|_2\). This proves (3). The normalized determinant estimate also gives
 \[
                    |R(v)|+|\mathcal D R(v)|\le C\|v\|_2^2.           \tag{4}
 \]
 Indeed the proof of YM-R314 (9) bounds the second derivative of \(s\mapsto R(sv)\) by \(C\|v\|_2^2\) on \(0\le s\le1\), with zero first derivative at zero.
 
-Take \(e\) smaller if necessary and choose the moment threshold in YM-R320 for these constants. For either sign the potential \(S_a\pm H\) has the same value and Hessian as \(S_a\) at zero and the same curvature lower bound up to a fixed factor on \(\mathcal B\). It is translation invariant. Its terms still have uniformly bounded third and fourth derivatives, since \(\mathcal D\) acting on one plaquette uses its four variables only and the Wilson terms have bounded derivatives through order five on this region.
+Fix \(\kappa,e\) first to meet the chart bounds and make (3) smaller than half the curvature bound. Choose the injectivity radius \(a_*\) with \(4a_*<e\), then the moment threshold of YM-R320 for these constants. Use YM-R320 (6) and (11), including its version with \(tS_0-3\), at this common \(e\). The auxiliary \(\eta\) of Section 2 is fixed next and \(A\) last. For either sign the potential \(S_a\pm H\) has the same value and Hessian as \(S_a\) at zero and the same curvature lower bound up to a fixed factor on \(\mathcal B\). It is translation invariant. Its terms still have uniformly bounded third and fourth derivatives, since \(\mathcal D\) acting on one plaquette uses its four variables only and the Wilson terms have bounded derivatives through order five on this region.
 
 Let \(\nu\) have density on \(\mathcal B\) proportional to \(e^{-t(S_a-S_0)+R}\) and \(w=w_a(v)\) be the nonnegative product of the four handle cutoffs as in YM-R320. Then
 \[
  \mathbb E_\nu\|v\|_2^2\le C u,\qquad
                   |t\mathbb E_\nu(w H)|\le C u.                     \tag{5}
 \]
-The first is YM-R320 (7). For the second, apply YM-R320 Section 3 separately to \(S_a\), \(S_a+H\) and \(S_a-H\). Each **unnormalized** weighted integral divided by \(G_a\) is \(w_a(0)+O(u)\), using (3) for the latter two. The unweighted \(\nu\) normalizer divided by \(G_a\) is \(\exp(O(u))\). Therefore \(\mathbb E_\nu[w(e^{\pm tH}-1)]\le C u\). The pointwise inequality \(e^x-1\ge x\) and \(w\ge0\) give (5) in both directions. This step estimates a signed mean. Estimating the mean of the absolute cubic instead could lose a square root.
+For the first, the log integral changes by at most \(Cu\) upon adding \(\|v\|_2^2\) to the correction, by applying YM-R319 (1) with and without this addition. Apply Jensen. The sector bound uses only the four ordered products of \(e^{v_l}A_i\), since all gauge frames cancel in a class function. Their first derivatives on a radial segment cost at most \(\sum_{l\in\mathcal H}|v_l|\) in total and the second derivatives at most its square by the product rule. The smooth cutoff preserves these bounds up to constants. For the second, apply YM-R320 Section 3 separately to \(S_a\), \(S_a+H\) and \(S_a-H\). Each **unnormalized** weighted integral divided by \(G_a\) is \(w_a(0)+O(u)\), using (3) for the latter two. The unweighted \(\nu\) normalizer divided by \(G_a\) is \(\exp(O(u))\). Therefore \(\mathbb E_\nu[w(e^{\pm tH}-1)]\le C u\). The pointwise inequality \(e^x-1\ge x\) and \(w\ge0\) give (5) in both directions. This step estimates a signed mean. Estimating the mean of the absolute cubic instead could lose a square root.
 
 ### 2. A tail estimate inside the large chart
 
@@ -111,9 +111,14 @@ by differentiating along the segment as in YM-R320 Section 3. The linear term av
 
 ### 4. Recover the signed physical integral
 
-Use the exact identity with factor \(16w\) for the physical integral and its action insertion from YM-R320 Section 2. We explain why the parameter integrals with factor \(\psi\) represent these integrals to arbitrary inverse powers of \(t\), even after inserting \(tS-q/2-3\). The region where \(\psi>0\) is injective by YM-R314 Section 6. The pushforward on this region, including the cutoff, is a submeasure of the physical measure weighted by \(16w\). Wherever a representation with \(\|v\|_2\le a_*/2\) is present the full density is included. On the good set \(\rho\le c\) with \(w>0\), every missing portion is therefore bounded above by the area integral on the upper domain with \(\|v\|_2>a_*/2\). The remaining bad set has probability \(O_L(t^{-L})\) for arbitrary \(L\) by YM-R320 (4). No choice of inverse on the noninjective part is needed.
+Use the exact identity with factor \(16w\) for the physical integral and its action insertion from YM-R320 Section 2. We explain why the parameter integrals with factor \(\psi\) represent these integrals to arbitrary inverse powers of \(t\), even after inserting \(tS-q/2-3\). The region where \(\psi>0\) is injective by YM-R314 Section 6. The pushforward on this region, including the cutoff, is a submeasure of the physical measure weighted by \(16w\). Write \(I_\psi\) for the mass of this submeasure. If \(I_{\rm tail}\) denotes the upper area integral with \(\|v\|_2>a_*/2\), then \(I_\psi\ge I_+-I_{\rm tail}\). Hence by YM-R320 (6)
+\[
+                  0\le I_N-I_\psi
+                         \le C_L t^{-L} I_N+I_{\rm tail}.
+\]
+This estimate of positive missing mass suffices for a bounded signed insertion, without selecting an inverse on the noninjective part.
 
-For the area tail apply (6) at each \(a\), dropping the factor \(w\le1\). The unweighted upper parameter integral with the same factor 16 is \(O(P_N t^{-3}\log t)\) by YM-R320 Sections 3–5, using its determinant majorant and bounded cap. Here \(P_N\) is the common factor in YM-R320 (11). This upper estimate is comparable with the actual integral by YM-R320 (1) with \(A\) large. Both here and on the physical torus the absolute insertion is at most \(C t W=O(t^2)\), since \(S\le12W\). Thus the missing contribution after inserting is still \(O_L(t^{-L})I_N\) for every fixed \(L\), increasing the power in the bad-set bound as needed.
+For the area tail apply (6) at each \(a\), dropping the factor \(w\le1\). The unweighted upper parameter integral with the same factor 16 is \(O(P_N t^{-3}\log t)\) by YM-R320 Sections 3–5, using its determinant majorant and bounded cap. More explicitly, YM-R314 (10), (12) bound the normalized determinant by \(C e^{C\sqrt{WS_0}}\). After including \(e^{-tS_0}\) and the \(e^{O(u)}\) transverse error from YM-R319 (1), this is at most \(C e^{-tS_0/2}\). Equation (18) of YM-R314 bounds its integral in \(dy\). Here \(P_N\) is the common factor in YM-R320 (11). This upper estimate is comparable with the actual integral by YM-R320 (1) with \(A\) large. Both here and on the physical torus the absolute insertion is at most \(C t W=O(t^2)\), since \(S\le12W\). Thus the missing contribution after inserting is still \(O_L(t^{-L})I_N\) for every fixed \(L\), increasing the power in the bad-set bound as needed.
 
 Decompose the insertion in the injective domain as
 \[
