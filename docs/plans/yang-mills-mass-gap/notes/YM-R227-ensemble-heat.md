@@ -124,7 +124,7 @@ The derivative of \(\log R\) subtracts the weighted mean of the derivatives of \
                           \left|\sum_i\pi_i h_i dF_i\right|^2 .
  \end{split}
 \]
-Thus (4) gives \(\bar E\le tQ_w\bar D/\alpha^2\). Take \(\theta=\alpha^2/(2tQ_w)\) in (3) to get \(\bar D\le2H(\theta)\) **at the maximizer**. For \(\alpha=qd\) the maximum in (5) is at most \((d-\alpha)\bar D\), by projection of each input to the observations. Consequently for every admissible family with the indicated mean,
+Thus (4) gives \(\bar E\le tQ_w\bar D/\alpha^2\). Take \(\theta=\alpha^2/(2tQ_w)\) in (3) to get \(\bar D\le2H(\theta)\) **at the maximizer**. For \(\alpha=qd<d\) the maximum in (5) is at most \((d-\alpha)\bar D\), by projection of each input to the observations. Consequently for every admissible family with the indicated mean,
 \[
        \sum_i\pi_i\Phi(\nu_i)
           \le qd\,\bar D+2d(1-q)H(q^2d^2/(2tQ_w)).                 \tag{7}
@@ -133,7 +133,7 @@ There is no need to bound the individual entropies of the maximizing family unif
 
 ### 4. Actual labels and restart
 
-First use a finite measurable partition of \(X\), with label \(A\) and probabilities \(\pi_i>0\). Set \(h_i(C_u)\) equal to the likelihood of \(C_u\) given \(A=i\), relative to its true marginal. The full laws \(h_i(C_u)\mu\) are a feasible family. Site rotations at \(C_u\) fix \(X\) for \(u\ge1\), giving invariance, and the weighted mean is exactly \(\mu\). These laws give the true conditional marginals on all later layers by the level chain. They need not give the true conditional law of the original field before layer \(u\).
+First use a finite measurable partition of \(X\), with label \(A\) and probabilities \(\pi_i>0\). Set \(h_i(C_u)\) equal to the likelihood of \(C_u\) given \(A=i\), relative to its true marginal. Use the continuous likelihoods computed by integrating the strictly positive joint density over the label cell and dividing by its probability and by the marginal density of \(C_u\). The full laws \(h_i(C_u)\mu\) are a feasible family. Only invariance, normalization, finite entropy and the mean constraint are needed for (7). Smoothness in (3) is used at (6). Site rotations at \(C_u\) fix \(X\) for \(u\ge1\), giving invariance, and the weighted mean is exactly \(\mu\). These laws give the true conditional marginals on all later layers by the level chain. They need not give the true conditional law of the original field before layer \(u\).
 
 At every cut the likelihood is measurable on the left bank. Conditional independence therefore leaves the reference observation-to-right-bank channel unchanged. Each observation divergence is at least the divergence at \(C_v\). The left side of (7) is at least \(d I(A;C_v)\) and \(\bar D=I(A;C_u)\) on its right. Use \(w\) proportional to \((2e^{2s}+14e^{-2s})^{-1}\) on increasing symmetric finite intervals, zero outside. Then \(Q_w\to(\int_{\mathbb R}(2e^{2s}+14e^{-2s})^{-1}ds)^{-1}=Q_*\). Pass by continuity of \(H\).
 
@@ -141,7 +141,7 @@ Take partitions of \(X\) with mesh tending to zero and omit null cells. The join
 
 ### 5. A finite volume test without a separate reference
 
-Write \(T\) for the Wilson transfer with site projection at these spatial periods, \(\lambda_0\) for its top eigenvalue, \(S_j=\operatorname{Tr}(T/\lambda_0)^j\) and \(K_m=2\log S_m-\log S_{2m}\). The transfer is positive semidefinite by the exponential series of the real quaternion product and the commuting site projection. We use
+Write \(T\) for the Wilson transfer with site projection at these spatial periods, \(\lambda_0\) for its top eigenvalue, \(S_j=\operatorname{Tr}(T/\lambda_0)^j\) and \(K_m=2\log S_m-\log S_{2m}\). The strip target here is \(e^{K_m}=S_m^2/S_{2m}=Z_t(m,2m,2m,2m)^2/Z_t(2m,2m,2m,2m)<53/50\). The kernel and its positive integer powers are pointwise nonnegative by the Wilson factors and Haar integration, as required when taking the square root of the joint density. The transfer is positive semidefinite by the exponential series of the real quaternion product and the commuting site projection. We use
 \[
                  K_m\le2I_l,\qquad I_1\le12tV .                    \tag{8}
 \]
@@ -153,7 +153,7 @@ The following concrete list leaves room for integer rounding. Set
    d_j=\left\lfloor\frac{m}{8\cdot 2^j}\right\rfloor,\quad
    \theta_j=\frac{q^2d_j^2}{2tQ_*},\qquad 0\le j\le J .
 \]
-Assume \(m\ge16N\), as holds eventually. Use \(N\) steps of length \(d_J\) starting at 1, then one step each of length \(d_{J-1},\ldots,d_0\). The distance is less than \(m/8+m/4\le l-1\). Information cannot increase on any remaining segment. Iterating (1) and applying (8) gives
+Assume \(m\ge16N\), as holds eventually. Use \(N\) steps of length \(d_J\) starting at 1, then one step each of length \(d_{J-1},\ldots,d_0\). The last layer reached is at most \(1+m/8+(m/4)(1-1/N)\le3m/8\le l\), using \(m\ge16N\). Information cannot increase on any remaining segment. Iterating (1) and applying (8) gives
 \[
        \boxed{\displaystyle
        K_m\le 24tV q^{N+J}
@@ -162,18 +162,18 @@ Assume \(m\ge16N\), as holds eventually. Use \(N\) steps of length \(d_J\) start
 \]
 Thus a strict upper bound of \(1/20\) on this expression suffices since \(1/20<\log(53/50)\). This test needs no simultaneous inequalities on a set of shorter tori. For a different finite list use (1) at each step and sum the resulting geometric weights with the corresponding initial term.
 
-Here are explicit sufficient quantifiers for (2). Suppose there are common \(A<\infty\), \(a>0\) and bounded nonnegative \(\phi(y)\to0\) as \(y\to\infty\). For arbitrarily large **fixed** integers \(L\), suppose arbitrarily fine hits \(M\to\infty\) exist with \(m=LM\) even, \(t\sim a\log M\), satisfying (2) at every \(\theta_j\) of this one ring. A common bounded nonincreasing envelope for \(\phi\) is obtained by taking the supremum over larger arguments. Then at some one fixed \(L\), arbitrarily fine hits satisfy \(K_m<1/20\).
+Here are explicit sufficient quantifiers for (2). Suppose there are common \(A<\infty\), \(a>0\) and bounded nonnegative \(\phi(y)\to0\) as \(y\to\infty\). For arbitrarily large **fixed** integers \(L\), suppose arbitrarily fine hits \(M\to\infty\) exist with \(m=LM\) even, \(t\sim a\log M\), satisfying (2) at every \(\theta_j\) of this one ring. Precisely, each such \(L\) may have its own sequence \(M_k\to\infty,\ t_k/\log M_k\to a\), with all the bounds simultaneous at each hit. A common bounded nonincreasing envelope for \(\phi\) is obtained by taking the supremum over larger arguments. Then at some one fixed \(L\), arbitrarily fine hits satisfy \(K_m<1/20\).
 
 Indeed \(N\ge\log_2 m\), so \(q^N\le m^{-6}\) and the first term tends to zero at each fixed \(L\). Since \(m/(16\cdot 2^j)\le d_j\le m/(8\cdot 2^j)\), with \(c=q^2/(512Q_*)\) we have
 \[
            c\,4^{-j}m^2\le t\theta_j\le4c\,4^{-j}m^2 .
 \]
-In particular \(N<2\log_2 m\) bounds the lowest time from below as claimed. The remaining terms in (9) together are at most
+In particular \(N<2\log_2 m\) gives \(\theta_J>c m^2/(4t\log_2^2m)\). The remaining terms in (9) together are at most
 \[
              4Ac^{-2}\sum_{j\ge0}4^{-j}\,
                               \sup_{y\ge c4^{-j}L^2}\phi(y).
 \]
-This tends to zero by dominated convergence as \(L\) increases. Fix one such \(L\) with room for the vanishing initial term. This proof also works with (2) replaced by any uniform control making the weighted sum sufficiently small. A power or exponential decrease of \(\phi\) was not needed.
+This tends to zero by dominated convergence as \(L\) increases. The constants in this particular envelope are expensive. With \(Q_*\) about \(6.74\), \(c\) is about \(7.1\cdot10^{-8}\), and \(4Ac^{-2}\) is about \(8.0\cdot10^{14}A\). This comes from a sufficient asymptotic estimate. The finite expression (9) uses the actual heat values. Fix one such \(L\) with room for the initial term to vanish along its own sequence. This proof also works with (2) replaced by any uniform control making the weighted sum sufficiently small. A power or exponential decrease of \(\phi\) was not needed.
 
 ### 6. Scope and a localized alternative
 
