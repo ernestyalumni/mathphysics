@@ -1,0 +1,255 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+a3442e238cad76de0d28683472a55c586a21ec583eb1f4d8fe25efeced4e850b  PinGauge.lean
+COMPILED PinGauge.lean
+3740d55387547ca3a60a4edbe458ebce93336793259bf943939fea8a5aec6785  PinSU2.lean
+COMPILED PinSU2.lean
+ac592fcc569e5c4e99d4af43548a74345075130f344fb58ac551f40913a0cc6e  PinNN.lean
+COMPILED PinNN.lean
+c5900be3787d57e41d588fd79e78c53fc794857f6c68ab50691aeed28e677066  PinQuad.lean
+COMPILED PinQuad.lean
+f117664038c3ecac7c5fcbfbc74393af9cab3ce6dd679606c4f7287efd66a434  PinList.lean
+COMPILED PinList.lean
+67beb0ccaa3dd561205175b899863f539b3b31c37f6f39f36daf5a82f7edcadd  PinTrace.lean
+COMPILED PinTrace.lean
+1761abe27ee87444ddd560c57e7bb44afa182f79500191ed3e969c75919658f4  PinMoment.lean
+COMPILED PinMoment.lean
+d4d80b31c0424a3b8405ba3ad83d5a9019940e23ac8ff01e2e29ce852285de2f  PinProjected.lean
+COMPILED PinProjected.lean
+816ec54474f6a769e357f5e16b876e693dd0c9509814e1b91ebfe282aae117a3  PinSite.lean
+COMPILED PinSite.lean
+a7b15702b21064d1a22ab5538d0a946bfd1167a444842e7079b0175ed1a8c770  GraphHeat.lean
+'YM.GraphWilson.paint_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.simultaneous_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.bare_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.graph_step_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED GraphHeat.lean
+652d868b48559145da2eff09bd6bad84716595bdcefc8216d3423c4fc5916650  GraphTorus.lean
+COMPILED GraphTorus.lean
+282cb7ad3385bb4941df3b498eba42688f3e085dcfb9814bac7eb8c592f3cc99  GraphTrace.lean
+'YM.GraphWilson.transfer_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.rectangular_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.transfer_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.graph_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.graph_trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED GraphTrace.lean
+7becef7394865e5d32f4a1b95bbe70b67da8c17aa62b50fd9fa8b7824abf176f  PinAxis.lean
+COMPILED PinAxis.lean
+6e4bfb25a606c9d3ccc381634c656c10914fe0dc1040cd55cc4b586b45a705d6  AxisCut.lean
+'YM.GraphWilson.next_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.next_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.fieldCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.cut_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED AxisCut.lean
+b8c640434ffe3f8514005d60045f09645a64a61861d86b760f899c69c9a16040  AxisEnergy.lean
+'YM.GraphWilson.separate_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.loop_price_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.mixed_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.transverse_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.full_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.box_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED AxisEnergy.lean
+9a28484ba77faac4bedafbaa1f5c0dfd56696cfa5bb71f1117e159e5ba3a4f3e  AxisRotation.lean
+COMPILED AxisRotation.lean
+ded62b86b2b71b291f72c23596c9239758f5893145e9a7bddb0836f4927a3204  BoxRules.lean
+'YMFormal.exp_sub_one_le_ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFormal.log_collision_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFormal.wide_box_short_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED BoxRules.lean
+ce3f2385c0f89ce1d4f746928374bde149a343efbdfce2780359049ff0741f1f  NativeMargin.lean
+'YMA07.native_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED NativeMargin.lean
+777722c5f4af67cf65fbda88cdfbbb1f74b15315281c4d39d9c74fb084cd72f0  Geometry.lean
+'YMA07.bracket_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.bracket_tendsto' depends on axioms: [propext, Quot.sound]
+'YMA07.eventual_tail_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Geometry.lean
+aa13add073599dfe1a22ff9fdf5d51f8305f1bfb6007c847dae7b3859bc5728f  MatrixMargin.lean
+'YMA07.raw_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.native_matrix_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED MatrixMargin.lean
+13789aeaba5fd68baad444095076a71fc3a75bb419c3d5ea582938525d44ac0a  MixedBox.lean
+'YMA07.mixed_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.mixed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.exact_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.cube_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED MixedBox.lean
+dfa06d68402e13e1f59354ec9ddc39f29c6d760e565af06f9e46cec82596d1db  Pressure.lean
+'YMA07.strip_from_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.strip_from_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.exp_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.sample_ratio_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Pressure.lean
+b9477d479606b482301e5a7e1a0f97948ee26f2ef0fc51fc77920a3096d36409  Transfer.lean
+'YMA07.finite_moment_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.pressure_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.pressure_antitone_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Transfer.lean
+a45b42dcc7537166c7d9ad810d7c34a2f63ecdc7ad0e84abc4e22f6db9487055  Regulator.lean
+'YMA07.raw_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.directional_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.costs_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA07.strip_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Regulator.lean
+5d012cf6d92e0e6e51edb2ab880fcfffa75f77d1a0ae743f90a505fe43b9fdf4  TwoDirectionAt.lean
+'YMR107.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR107.area_law_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED TwoDirectionAt.lean
+5c166b954541cac9ef0cdd52defd99d0b562cd3df87d6271d62f3dcf3337fe78  SeedAllWidths.lean
+'YMR112W.recurrence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.frozen_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.seed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR112W.tube_seed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED SeedAllWidths.lean
+1bbc38bc4966c97f5fbfb715d47319b1b3746958791f382a45b9c9afcc209f2d  WideTori.lean
+'YMR118.transverse_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.wide_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.grid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR118.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WideTori.lean
+72dd7045e72d2c77189441b3e1e3c9b879a06a4b345fd31bd072d73ae5e57b57  AxisCost.lean
+'YMA08.moment_logconvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.matrix_logconvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.one_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED AxisCost.lean
+15017ed2bdc6f89031f454d67799196a321c466ec8fb999c1a67297da13a0084  ZeroFaces.lean
+'YMA08.lifted_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.lifted_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r112_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ZeroFaces.lean
+1ea4f3227b95ad95e929d5855c81959add746af24192d4ecc28b07aac19a8c3c  FluxScalar.lean
+'YMA08.ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.sector_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED FluxScalar.lean
+c02280fde6e6392bcdd6d44544e6fdc5b59e9ea2ffe6e999fbea3a24ca6cdf6f  SectorPlane.lean
+'YMA08.plane_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.sector_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED SectorPlane.lean
+d2e0f5087deb4a1ce808c4ba63044de94ca55057d47d755be5805b0ac0097a3a  FieldBridge.lean
+'YMA08.r118_from_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED FieldBridge.lean
+d9a9081c8096c3c6e1ce7c0a602803a0b38401b5979664ee909cb9e27fea3812  Center.lean
+'YMA08.compressed_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.sector_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.projected_quadratures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_from_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Center.lean
+45d41a15c5876c1ff60caa7e6082d654c0399a269e3fd1e50b355294da4c4730  Seam.lean
+'YMA08.projection_of_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_from_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Seam.lean
+326ae4d605ebaf5be704280f4182f024046e03fb1ab16934002bc82160065737  PairedKernel.lean
+'YMA08.paired_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.paired_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMA08.r118_from_paired_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED PairedKernel.lean
+32badbd65f8c7e2a0871d8eaa43e4693d5d2fad09dac4f2f2049532e5389183b  WilsonSeam.lean
+'YM.GraphWilson.Seam.minusI_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.z_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.flip_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.flip_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.flip_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.flip_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.flip_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WilsonSeam.lean
+aec0a9199f265c61320a2a095d0c6a12e33631538ed4a7b04e34c347244813c7  WilsonTwist.lean
+'YM.GraphWilson.Seam.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.head_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.signed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WilsonTwist.lean
+a65e338387086e9b3fde02433e562bba2af55e8a81a298936e9d3bff421dc389  OrbitQuad.lean
+'YM.Analysis.OrbitQuad.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Analysis.OrbitQuad.same_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Analysis.OrbitQuad.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED OrbitQuad.lean
+13e0b6f477385d08c64743fc3c400c053f4244c881653b28bdd4029d52dbb544  OrbitLimit.lean
+'YM.Analysis.OrbitQuad.product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Analysis.OrbitQuad.trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED OrbitLimit.lean
+7628ca4b0daf425877823fcc946b7e8b2fb6f8cd5418a6ab4f38db65a62c4061  WilsonSample.lean
+'YM.GraphWilson.Seam.exchange_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.exchange_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.tag_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.mass_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.weights_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.weights_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.ordinary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WilsonSample.lean
+8373568af0ca961173d5dfc66f21de2fd35598cd2603a7ac3f711e70234b9284  WilsonPaired.lean
+'YM.GraphWilson.Seam.head_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.paired_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.paired_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WilsonPaired.lean
+e0821c662f261af5a5b6ea164464626ebbc387e995186046d59dc0487d5c6d4e  FieldVortex.lean
+'YM.GraphWilson.Seam.delta_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.signed_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.signed_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.rotation_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.swap_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED FieldVortex.lean
+19d2fe8bd404e12eb811aea7aa5f6950c63ad4573213723ad27b1dbd0fa5dd18  VortexCut.lean
+'YM.GraphWilson.Seam.cost_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.cut_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.cut_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.cut_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.signed_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED VortexCut.lean
+b6119819e7670fae27ca0ecb04d384b414ae3173ec9e24c620ad85a648c0aae3  TransverseVortex.lean
+'YM.GraphWilson.Seam.transverse_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.spatial_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.spatial_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.spatial_sample_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.spatial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED TransverseVortex.lean
+d4614f00d5b1a25d135823346b01b2ddff50cf75c5a1d6ff5e1c0c061e8b6981  WilsonAttachment.lean
+'YM.GraphWilson.Seam.ordinary_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.transverse_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.su_two_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.ordinary_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.signed_hyp_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED WilsonAttachment.lean
+2b56033b9fa23d07409d65187d2bcbe19b671265da2631f453d3972d1b26e99d  OrbitSeparation.lean
+'YM.GraphWilson.Seam.no_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.moment_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED OrbitSeparation.lean
+889d3e0a375c0185f1a250094af1c7d269685be7cd85d191733b76f518acf4dc  ElectricRemainder.lean
+'YM.GraphWilson.Seam.score_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.remainder_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.remainder_score_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ElectricRemainder.lean
+199c96dda4a79b4984f7005532bd236640c17f019214550b89778e0867326ccd  ElectricProjection.lean
+'YM.GraphWilson.Seam.averaging_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.average_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.strict_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ElectricProjection.lean
+2514e34e9570b3edabbb57f51bbed1d5780073789557bbad280fece3bebff14f  StrictDiagonal.lean
+'YM.GraphWilson.Seam.electric_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.diagonal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED StrictDiagonal.lean
+2d968a13cd8d81af1240b693f08d92239b1b0d02548f2040fc9f48f19c2067a8  StrictPowers.lean
+'YM.GraphWilson.Seam.matrix_moment_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.positive_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED StrictPowers.lean
+e6819386e289286c41fecc34c033db7bb4e26d607c446cca1fbc97798d941d5b  OddSquare.lean
+'YM.GraphWilson.Seam.square_trace_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.odd_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.odd_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.second_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED OddSquare.lean
+25ca230f9858df6109943c038fa5fd319a016a6cb2c220239d0e315e6ba4a3cd  StrictWilson.lean
+'YM.GraphWilson.Seam.strict_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.strict_su_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.vortex_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.su_two_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED StrictWilson.lean
+PASS YM-A10
