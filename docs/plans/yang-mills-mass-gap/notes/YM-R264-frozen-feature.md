@@ -23,9 +23,9 @@ In particular the following two estimates on one box suffice for a trace bound.
  \boxed{\quad D_h\le 1/50,\qquad c-b\le2/5
                     \quad\Longrightarrow\quad K_m<1/20.\quad}       \tag{2}
 \]
-The test uses the normalized feature of YM-R258 at its full-period endpoint. Under this pressure hypothesis the allowed covariance can be large. Equivalently one can test that a nonzero fraction of the feature variance is lost between opposite slices. A full transfer gap estimate is unnecessary for these implications.
+The test uses the normalized feature of YM-R258 at its full-period endpoint. Under this pressure hypothesis the allowed covariance can be large. Alternatively one can test that a nonzero fraction of the feature variance is lost between opposite slices. A full transfer gap estimate is unnecessary for these implications.
 
-Section 3 estimates \(D_h\) from a **finite** list of length bits of YM-R263. The list uses \(O(1+\log(1+mtV))\) inputs for any fixed tolerance. Each changes a period by a fixed fraction, bounded away from zero. Constant accuracy along the whole list suffices. There is no top-eigenvalue input and no requirement that the error decay for the longer periods at fixed spatial size. Section 4 gives a sufficient replacement for the second test in (2) using the ordinary full-field heat flow. Section 5 explains how an arbitrarily small positive fraction of heat dissipation can suffice in the limit.
+Section 3 estimates \(D_h\) from a **finite** list of length bits of YM-R263. The list requires \(4\mid m\) and uses \(O(1+\log(1+tV/\eta))\) inputs at tolerance \(\eta>0\). The local insertion option uses \(16\mid m\) and (8) assumes \(m\ge16\). Each changes a period by a fixed fraction, bounded away from zero. Constant accuracy for each length information along the whole list suffices. There is no top-eigenvalue input. The conditional response version requires the size-dependent bound (6). Section 4 gives a sufficient replacement for the second test in (2) using the ordinary full-field heat flow. Section 5 explains how an arbitrarily small positive fraction of heat dissipation can suffice in the limit.
 
 ## Labels
 
@@ -35,7 +35,7 @@ Section 3 estimates \(D_h\) from a **finite** list of length bits of YM-R263. Th
 
 ### 1. A positive row identity
 
-For (1) and (2) it suffices that \(T\) be a real symmetric positive semidefinite transfer with continuous strictly positive kernel against a full-support reference probability on a compact slice space. The powers with exponent at least two are trace class. One may include a null space and use every positive eigenvalue with multiplicity. A real nonnegative unit eigenfunction at the top is strictly positive by the kernel. The top level is simple since any sign-changing top eigenfunction would increase its Rayleigh quotient after taking absolute values.
+For (1) and (2) it suffices that \(T\) be a real symmetric positive semidefinite transfer with continuous strictly positive kernel against a full-support reference probability on a compact slice space. The powers with exponent at least two are trace class. One may include a null space and use every positive eigenvalue with multiplicity. A real nonnegative unit eigenfunction at the top is strictly positive by the kernel. The top level is simple since any sign-changing top eigenfunction would increase its Rayleigh quotient after taking absolute values. Simplicity is unnecessary in (1) and (4), where one merely designates a first eigenvector.
 
 Let \(dy\) denote the reference. Set \(a(y)^2=T^m(y,y)/Z_m>0\), so \(d\mu=a^2dy\). The kernel
 \[
@@ -108,7 +108,7 @@ Here are two sufficient tests with that stopping rule.
 \[
                          R(n',h)\le\frac1{1280\,C n' V}.             \tag{6}
 \]
-Indeed \(n'\) and \(h\) are even and \(1/18\le h/n'\le1/4\). The squared length there is at most \(ChV R(n',h)\le1/5120\). Thus \(B(n',h)\le1/2560\). Telescoping a difference twice gives \(B(n,q)=\sum_{i,j=0}^3B(n+(i+j)h,h)\le1/160\). There is a fixed number of insertions to test per scale. Each test concerns one integrated conditional response, with the same spatial size even when the time ring has grown much longer.
+Indeed \(n'\) and \(h\) are even and \(1/18\le h/n'\le1/4\). In YM-R263 Sections 3 and 4 take \(l=\lfloor(n'/2-h)/2\rfloor,\ k=n'/2-h-l\) and use \(T^l L_s^h T^k\) and its adjoint. For \(h\le n'/4\) and a common ordinary endpoint bound (9) of that note, its (11) gives squared length \({\cal L}^2\le ChV R(n',h)\le1/5120\) with \(C=15(C_J+C_P)\). The chord of the two normalized kernels has square \(2(1-e^{-B(n',h)/2})\le{\cal L}^2\), giving \(B(n',h)\le2{\cal L}^2\le1/2560\) by (8) there. Telescoping a difference twice gives \(B(n,q)=\sum_{i,j=0}^3B(n+(i+j)h,h)\le1/160\). There is a fixed number of insertions to test per scale. Each test concerns one integrated conditional response, with the same spatial size even when the time ring has grown much longer.
 
 The local test avoids the small relative changes needed in the adjacent-period version of YM-R263 Section 5. It still asks for a factor \(1/(n'V)\). A bound solely on the integrated unconditioned mark variance does not imply (6).
 
@@ -148,6 +148,13 @@ The resolvent of the full field commutes with time translation. Its value on \(f
 
 ### 5. What would suffice at the physical scale
 
+There are also finite thresholds for each \(0<\delta\le1\), with the same measures, generator and feature as above.
+
+* If \(D_h\le\min(1/50,9\delta/40)\), the test \(1-c\ge\delta v\) implies \(K_m<1/20\).
+* Choose \(z\ge1\) with \(24z e^{-z/2}/(1-e^{-2z})<\delta/2\). With \(m\ge 2z\) and \(D_h\le\min(1/50,9\delta/(1920z))\), the test \(D(m^2/t)\ge\delta v\) implies \(K_m<1/20\).
+
+Indeed on a failure \(v>9/20\). Use \(1-c\le2D_h\) in the first case. For the second case use (9) below, dividing by \(v\) to get a strict bound below \(\delta\).
+
 Take \(m=LM\) divisible by 16, \(t\sim a_0\log M,\ a_0>0\). Let the multiplier \(L\) range over an unbounded list of fixed values. For each such \(L\) use arbitrarily fine meshes meeting the hypotheses simultaneously. Suppose \(D_h\) tends to zero along these lists in the sense that the limit superior over the qualifying meshes for each \(L\) tends to zero as \(L\to\infty\). For example, in Section 3 take \(\eta=\eta(L)>0\) fixed at that multiplier and tending to zero. A common bound tending to zero for the length informations or for \(C n' V R(n',h)\) suffices, uniformly on the finite list for that mesh and tolerance. No exchange of the mesh limit with an infinite sum is involved.
 
 Consider any sequence of failures \(K_m\ge1/20\) with \(D_h\to0\). Equation (4) implies \(\liminf v\ge\liminf p\ge1/2\) since the right side has a positive minimum on \([1/41,1/2-\delta]\) for every fixed small \(\delta>0\). Thus (3) gives
@@ -166,7 +173,7 @@ It follows that at the chosen multipliers and meshes either of the following ass
 * \(1-c\ge\delta v\),
 * \(D(m^2/t)\ge\delta v\).
 
-Indeed otherwise one could select a diagonal sequence of failures with \(D_h\to0\). At \(v=0\), (1) forces \(S_m=1\) and the hit is automatic. This conclusion also follows from an invariant full-field Poincaré coefficient at most \(C_0 m^2/t\) for any fixed finite \(C_0>0\), since this implies the second test with \(\delta=1-e^{-1/C_0}\). That is a stronger possible input. Without the small pressure change, such dissipation has no claimed implication here. The comparison (9) concerns the indicated feature only and does not assert slow relaxation of arbitrary functions.
+Here an eventual hit means all sufficiently fine qualifying meshes at each sufficiently large selected \(L\), with the mesh threshold allowed to depend on \(L\) and with both bounds on the same mesh. Otherwise one could select a diagonal sequence of failures with \(D_h\to0\). At \(v=0\), (1) forces \(S_m=1\) and the hit is automatic. This conclusion also follows from an invariant full-field Poincaré coefficient at most \(C_0 m^2/t\) for any fixed finite \(C_0>0\), since this implies the second test with \(\delta=1-e^{-1/C_0}\). That is a stronger possible input. Without the small pressure change, such dissipation has no claimed implication here. The comparison (9) concerns the indicated feature only and does not assert slow relaxation of arbitrary functions.
 
 A simple reason to keep a second test is the symmetric Markov matrix on two equiprobable signs with eigenvalues \(1\) and \(\exp(-1/m^2)\). Its kernel relative to uniform probability is \(1+e^{-1/m^2}xy\), strictly positive. Here \(S_n=1+e^{-n/m^2}\), \(K_m\to\log2\), \(D_h\to0\). Even the length bit at each fixed multiple of \(m\) loses its information by (4) of YM-R263. The feature has limiting independent variance \(1/2\) and opposite loss tending to zero. In fact its kernel is \((1+e^{-1/m}xy)/(1+e^{-1/m})\). The example concerns abstract transfers. No such approximate conservation has been shown for the Wilson trajectory.
 
