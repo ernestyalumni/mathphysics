@@ -1,0 +1,3 @@
+# YM-R212r | Independent replay of the tilt, joint cost and screened comparison
+
+Have a separate model family initiate one clean offline build from all five frozen YM-R212 modules in the pinned Lean 4.35.0 mathlib image with one CPU and read-only source mounts. Read the complete sources, registration, driver, evidence verifier and theorem reports. Check the trial ranges, strict cases and constants, the signs of the joint estimate, the final bounds for width 96, and the cofinal mesh and multiplier order. Require 44 named reports, byte equality with the first transcript and six rejected changes to the transcript. Keep a record of the actual checks, independent reasoning and any restrictions of the executor. Do not promote analytic hypotheses to formal consequences.
