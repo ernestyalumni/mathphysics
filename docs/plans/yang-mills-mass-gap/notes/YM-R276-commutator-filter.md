@@ -27,9 +27,9 @@ At each time \(s\), \(\sigma_s^2\) is a connected correlation between two signed
        \le 27 Vt^2 a + \int_a^b \sigma_s\,ds
                       +\tfrac56 V(72 C_0)^4 e^{-12b}.                \tag{3}
 \]
-Here \(C_0,s_*\) are absolute constants given in Section 5. The pinched version may replace the integrand. The long-time bound uses the absence of dangling edges after averaging the seam over the site group. No lower bound uniform in the volume on overlap with a trial ground is required.
+Here \(C_0,s_*\) are absolute constants given in Section 5. The pinched version may replace the integrand. The long-time bound uses the absence of dangling edges after averaging the seam over the site group. The speed estimate does not require a separate lower bound on the absolute ground overlap. Passing the unpinched test does require a favorable relative overlap, quantified by the endpoint ratio in Section 1.
 
-A value strictly below \(\arccos(e^{-1/80})\) in (2) or (3) implies \(K_m=2\log S_m-\log S_{2m}<1/20\). Indeed \(S_{2m}\ge1\) and \(1/\sqrt{S_m}>e^{-1/80}\). The required intermediate-time estimate at fixed physical multiplier is open.
+Use \(S_{2m}={\rm Tr}(T^{2m})/\|T\|_{\rm op}^{2m}\) with the original spatial sides \(2m\). A value strictly below \(\arccos(e^{-1/80})\) in (2) or (3) implies \(K_m=2\log S_m-\log S_{2m}<1/20\). Indeed \(S_{2m}\ge1\) and \(1/\sqrt{S_m}>e^{-1/80}\). The required intermediate-time estimate at fixed physical multiplier is open.
 
 ## Labels
 
@@ -80,7 +80,12 @@ This is zero for a simple trial ground with nonzero overlap. In that case the en
      \ge\frac{\langle\phi,R^2\phi\rangle}
               {\|R\|_{\rm HS}\langle\phi,R\phi\rangle}
 \]
-for the unit ground \(\phi\). Small overlap can complicate this scalar ratio. The integrated bound below does not divide by a supplied uniform overlap lower bound.
+for the unit ground \(\phi\). For the free spatial trial, \(\phi=\mathbf1\), put \(U_j=\langle\mathbf1,T^j\mathbf1\rangle\), the open integral with both end fields integrated against spatial Haar and magnetic half weights. Passing to the limit in **both** inequalities of (5) gives
+\[
+   \theta(0)\le\arccos\frac{U_m}{U_r\sqrt{Z_m}}
+                              \le\int_0^\infty \sigma_s\,ds .
+\]
+Indeed the terminal unit vector in the Hilbert–Schmidt sphere is the projector onto \(R^{1/2}\phi\). Successful use of the local speed at the stated threshold would imply \(U_m/(U_r\sqrt{Z_m})>e^{-1/80}\). That ratio test would itself suffice. This concerns a relative overlap, and can hold with exponentially small absolute ground overlap. The pinched integrand in (7) need not bound this angle to the particular trial endpoint.
 
 ### 2. Pinching the trial energy
 
@@ -112,11 +117,11 @@ The derivative of the normalizer uses \(\partial_s\log\|A_s\|_{\rm HS}=-\bar h_s
     b'=-b g_1,\quad
     \sigma_{{\rm pin},s}^2=\sum_i p_i g_i^2 .
 \]
-Since \((p_1g_1)^2\le(1-p_1)\sum_{i\ne1}p_i g_i^2\), one gets
+Since \((p_1g_1)^2\le(1-p_1)\sum_{i\ne1}p_i g_i^2=(1-p_1)(\sigma_{{\rm pin},s}^2-p_1g_1^2)\), rearrangement before dropping any term gives
 \[
                    |b'|^2\le(1-b^2)\sigma_{{\rm pin},s}^2 .
 \]
-Apply this first to \(\arccos((1-\epsilon)b)\) for \(0<\epsilon<1\). Its absolute derivative is at most \(\sigma_{{\rm pin},s}\) almost everywhere, including \(b=1\). Integrate on compact positive intervals, let \(\epsilon\downarrow0\), and pass to the endpoints by continuity. This gives
+Apply this first to \(\arccos((1-\epsilon)b)\) for \(0<\epsilon<1\). Its absolute derivative is at most \(\sigma_{{\rm pin},s}\) almost everywhere, including \(b=1\). Integrate on compact positive intervals, let \(\epsilon\downarrow0\), and pass to the endpoints by continuity with \(P_0 R P_0\ne0\). This gives
 \[
           \theta(0)\le\theta(\infty)+
                          \int_0^\infty\sigma_{{\rm pin},s}\,ds.     \tag{7}
@@ -229,7 +234,10 @@ For a subset \(A\) of the vertices write \(Z(A)\) for the same sum with all sele
              \tfrac12\le \frac{Z(A)}{Z(A\setminus\{i\})}
                          \le\tfrac32\qquad(i\in A).                 \tag{11}
 \]
-Indeed separate the families using \(i\) by their unique component \(\gamma\) there. The absolute difference of this ratio from one is bounded, by induction on \(|A|\), by
+Indeed separate the families using \(i\) by their unique component \(\gamma\) there.
+\[
+ Z(A)=Z(A\setminus\{i\})+\sum_{\gamma\ni i}w_\gamma Z(A\setminus V_\gamma).
+\] The absolute difference of this ratio from one is bounded, by induction on \(|A|\), by
 \[
   \sum_{\gamma\ni i}|w_\gamma|
      \frac{Z(A\setminus V_\gamma)}{Z(A\setminus\{i\})}
