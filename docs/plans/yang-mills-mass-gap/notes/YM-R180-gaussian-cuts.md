@@ -2,7 +2,7 @@
 
 ## Result
 
-One can move the whole cut in YM-R173 continuously using one Gaussian observation of each of its \(6V\) pairs of crossing links. For the joint law with time zero, the loss of any smooth convex information divergence is exactly an integral of squared gradients. In particular the information loss in nats equals integrated relative Fisher information, with coefficient one and no loss in the bare coupling. This gives a criterion involving only the unconditioned observed law and the posterior of time zero. A size-dependent Fisher bound sufficient to make this criterion useful is still open.
+One can move the whole cut in YM-R173 continuously using one Gaussian observation of each of its \(6V\) pairs of spatial links on adjacent slices. For the joint law with time zero, the loss of any smooth convex information divergence is exactly an integral of squared gradients. In particular the information loss in nats equals integrated relative Fisher information, with coefficient one in the log tilt parameter. There is no \(\cosh^2 t\) prefactor as in YM-R173 (6). The bare parameter still affects the law and the observed gradients. This gives a criterion involving only the unconditioned observed law and the posterior of time zero. A size-dependent Fisher bound sufficient to make this criterion useful is still open.
 
 ## Labels
 
@@ -20,7 +20,7 @@ For each \(1\le n\le l-2\) separately take the lift with \(U\) the time-zero spa
     T^n(U,X_\epsilon)D(X_\epsilon,Y_\epsilon)
                              T^{l-n-1}(Y_\epsilon,O).             \tag{1}
 \]
-Kernels are symmetric. Integrating either pair recovers the physical joint law of \(U,O\) with the other pair by \(TD=DT=T^2\). We keep \(X,Y\) as real vectors of \(6V\) unit quaternions in \(\mathbb R^{24V}\). Absorbing the spatial weights and the constant price into separate factors gives the form
+Both operators are positive semidefinite with symmetric continuous strictly positive kernels, by YM-R172 section 1. Integrating either pair recovers the physical joint law of \(U,O\) with the other pair by \(TD=DT=T^2\). We keep \(X,Y\) as real vectors of \(6V\) unit quaternions in \(\mathbb R^{24V}\). Absorbing the spatial weights and the constant price into separate factors gives the form
 \[
              a(u,x)\,e^{t x\cdot y}\,b(y,o).
 \]
@@ -64,7 +64,7 @@ Use the analogous score for \(p_s^u\). By (2) the conditional expectation of \(Y
              =\nabla\log h_s.
 \]
 It follows that \(p_s(\partial_s h_s+v\cdot\nabla h_s)
-=-\operatorname{div}(p_s\nabla h_s)\). Differentiate the integral for \(H_n^\Phi\). The common transport terms cancel and integration by parts gives (3). On bounded \(s\)-intervals the shifts and their speeds are bounded, the densities and their derivatives have Gaussian tails times polynomials, and \(h_s\) and its first spatial derivatives are bounded by the score formula. These facts justify differentiation and the boundary limit, for example by a smooth cutoff on growing balls.
+=-\operatorname{div}(p_s\nabla h_s)\). Differentiate the integral for \(H_n^\Phi\). The common transport terms cancel and integration by parts gives (3). On bounded \(s\)-intervals the shifts and their speeds are bounded, the densities and their derivatives have Gaussian tails times polynomials, and \(h_s\) and its first \(z\)-derivatives are bounded by the score formula. These facts justify differentiation and the boundary limit, for example by a smooth cutoff on growing balls.
 
 ### 3. Physical endpoints and telescoping
 
@@ -102,14 +102,14 @@ Use \(F_n\) without argument for \(I(U;X)\) in the physical ring. Equations (3)â
    \int_{\mathbb R}J_n(s)\,ds=F_n-F_{n+1},\qquad
    K_m/2\le F_{n+1}\le F_n(s)\le F_n\le2K(n;m).                  \tag{5}
 \]
-The information comparisons use the chain, YM-R13 and the product majorant in YM-R173 (5). Here \(K(n;m)\) uses time \(n\) and spatial sides \(2m\). The Gaussian \(J_n(s)\) is distinct from the mask sum in YM-R173. The bound on \(F_n\) also follows directly by dominating the physical density
-\(T^n(u,x_+)T^n(u,x_-)T^{m-2n}(x_+,x_-)/Z_m\) with the product obtained by replacing both \(T^n\) factors by the geometric means of their diagonal values. Its integral is at most \((\operatorname{Tr}T^n)^2\|T\|^{m-2n}/Z_m\).
+The information comparisons use the chain, YM-R13 and the product majorant in YM-R173 (5). Here \(K(n;m)\) uses time \(n\) and spatial sides \(2m\). The Gaussian \(J_n(s)\) is distinct from the mask sum in YM-R173. For clarity, apply the positive semidefinite kernel Cauchy inequality to dominate the physical density
+\(T^n(u,x_+)T^n(u,x_-)T^{m-2n}(x_+,x_-)/Z_m\) with the product obtained by replacing both \(T^n\) factors by the geometric means of their diagonal values. The product majorant has integral at most \((\operatorname{Tr}T^n)^2\|T\|^{m-2n}/Z_m\) by the operator norm inequality. The KL divergence to the normalized product bounds \(F_n\) by the logarithm of this upper bound, \(2\log S_n-\log S_m\) with \(S_j=Z_j/\|T\|^j\). Since \(1\le S_{2n}\le S_n\) and \(1\le S_m\), this is at most \(2K(n;m)\).
 
 Give the window
 \[
         \lceil m/4\rceil\le n\le l-2,\qquad -1\le s\le1
 \]
-counting measure times Lebesgue measure. Here are two sufficient tests.
+counting measure times Lebesgue measure. The window is large enough for the required subset when \(m\ge12\). The implications below apply whenever the subset exists.
 
 **One strip.** Suppose on a subset of this window of measure at least \(m/4\) one has
 \[
@@ -122,7 +122,7 @@ Conversely, given Six at \(m_0\ge512\) at this same \(t\), take \(m=4800m_0\). T
            F_n(s)\le \frac{2\cdot7^3}{1699/100}\,(1/400)^2
                       <1/40 .                                    \tag{7}
 \]
-The window has measure at least \(m/4\) for this \(m\). Thus the frequent test (6) at some fixed positive integer length multiplier with even \(m\) is equivalent to frequent Six at some fixed positive integer multiplier, on any schedule of nonnegative parameters with mesh denominators tending to infinity. At zero one may use an independent Gaussian with \(J=F=0\).
+The window has measure at least \(m/4\) for this \(m\). This converse uses small information alone. It supplies no positive lower bound for \(J_n(s)\). Thus the frequent test (6) at some fixed positive integer length multiplier with even \(m\) is equivalent to frequent Six at some fixed positive integer multiplier, on any schedule of nonnegative parameters with mesh denominators tending to infinity. The forward implication retains the same multiplier, while the converse multiplies it by 4800 at the same parameter and uses \(m_0\ge512\) eventually. At zero one may use an independent Gaussian with \(J=F=0\).
 
 **A linear test over many sizes.** At every even width \(w\ge80\) in the descending sequence starting with \(w=m\) and replacing \(w\) by \(u=2\lfloor w/8\rfloor\), use that width's own spatial periods \(2w\) at the original common \(t\). Suppose on a subset of the corresponding window of measure at least \(w/4\),
 \[
@@ -132,11 +132,11 @@ An integrated log bound on \(F-1/160\) whenever positive gives a decrease factor
 \[
         K_w\le1/80+4\cdot9^3 e^{-9}K_u\le1/80+K_u/2.
 \]
-Here \(e^9>2\cdot4\cdot9^3\) follows from \(e>2.7\). Iterate until the first width \(v<80\). With \(d\) steps, \(5^d>m/80\) and \(K_v\le24t(2v)^3 v\) by the uniform pointwise bound on the total action. Hence \(K_m\le1/40+O(t2^{-d})\), sufficient on logarithmic trajectories. This second route needs the whole stated sequence of widths at the **same bare parameter**. Requiring the linear inequality only on the last few large strips would leave the starting information uncontrolled.
+Here \(e^9>2\cdot4\cdot9^3\) follows from \(e>2.7\). Iterate until the first width \(v<80\). With \(d\) steps, \(5^d>m/80\) and \(K_v\le24t(2v)^3 v\) by the uniform pointwise bound on the total action. Hence \(K_m\le1/40+(24\cdot160^3\cdot80)t2^{-d}\), sufficient on logarithmic trajectories. This second route needs the whole stated sequence of widths at the **same bare parameter**. Requiring the linear inequality only on the last few large strips would leave the starting information uncontrolled.
 
 A logarithmic Sobolev estimate on the observed marginal with
 \(\operatorname{Ent}_{p_s}(g^2)\le 2C\int|\nabla g|^2p_s\)
-would give \(F_n(s)\le C J_n(s)/2\) by taking \(g=\sqrt{h_s(u,\cdot)}\) and averaging over \(u\). Only these invariant functions are used. Such an estimate with sufficiently small scale dependence is an additional hypothesis.
+would give \(F_n(s)\le C J_n(s)/2\) by taking \(g=\sqrt{h_s(u,\cdot)}\) and averaging over \(u\). Only these invariant functions are used. For the linear test \(C\le w/18\) would suffice on the required set. Such scale dependence is an additional hypothesis.
 
 ### 5. Antecedents and an independent calculation of the coefficient
 
