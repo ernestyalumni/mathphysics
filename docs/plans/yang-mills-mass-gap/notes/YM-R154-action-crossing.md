@@ -19,13 +19,13 @@ Use product probability Haar on the fixed compact matrix group and the unshifted
  D_b(t)=K_b'(t)=\mathbb E_C S-2\mathbb E_S S
                  =96 b^4(p_C-p_S).                                   \tag{1}
 \]
-There are \(6(2b)^4\) faces on the cube and half as many on the strip. This identity is the full cost comparison of YM-R83d, without the intermediate twist. The sign in (1) matters. No sign for \(D_b\) is assumed. \(K_b(0)=0\).
+There are \(6(2b)^4\) faces on the cube and half as many on the strip. For the two-dimensional representation of SU(2), the identity agrees with the combined comparison of YM-R83d. The direct differentiation above works for the stated matrix group without a twist. The sign in (1) matters. No sign for \(D_b\) is assumed. \(K_b(0)=0\).
 
 We use YM-R134L/Realization, wilson_growth_wide, with \(c=1699/100\). For integers \(n\ge b\ge512\) and \(K_b(t)\le1/17\),
 \[
            cK_n(t)\le(cK_b(t))^{n/b}.                                 \tag{2}
 \]
-Costs are nonnegative by the positive transfer trace collision inequality. All boxes in (2) use the same coupling. Define
+Costs are nonnegative since the square of the sum of the nonnegative eigenvalues of the short-period transfer power dominates their sum of squares. The trace representation and collision inequality apply on the required positive sides. All boxes in (2) use the same coupling. Define
 \[
  d_- = e^{-2}/c,\qquad d_+=e^{-1}/c,\qquad
  \ell(x)=\log(1/(cx)),\qquad
@@ -46,7 +46,7 @@ For \(J\ge9\) define the **finite** response
  0&\text{if no such }j.
  \end{cases}
 \]
-Only one index can satisfy the first line. The clipped function \(F\) is Lipschitz, and on the open interval \(F'(x)=1/[x\ell(x)]\). On compact parameter intervals each \(K_b\) is real analytic by the bounded action and strictly positive partition. Neither positive threshold is identically attained since \(K_b(0)=0\). The threshold sets there are finite. Integrating the derivative of the finite sum therefore gives exactly
+Only one index can satisfy the first line. The clipped function \(F\) is Lipschitz, and on the open interval \(F'(x)=1/[x\ell(x)]\). On compact parameter intervals each \(K_b\) is real analytic by the bounded action and strictly positive partition. Neither positive threshold is identically attained since \(K_b(0)=0\). The threshold sets there are finite. Each clipped composition is absolutely continuous on every compact time interval. Integrating the derivative of the finite sum therefore gives exactly
 \[
  I_J(\beta):=\int_0^\beta G_J(t)\,dt
       =\sum_{j=9}^J F(K_{b_j}(\beta)).                                 \tag{3}
@@ -67,7 +67,7 @@ To see \(1\Rightarrow3\), if all levels through \(J\) have \(K_{b_j}\ge d_+\), t
 \]
 Choose a fixed integer \(L\ge\max(1,512e^C)\). By (2), \(K_{LM}\le d_+\), which is below \(\log(53/50)\) since \(d_+<1/(2c)<3/53\le\log(1+3/50)\).
 
-For \(3\Rightarrow2\) use \(\log(53/50)<1/17\), the rational comparison in YM-R134S. For \(2\Rightarrow1\), take the first dyadic \(2^j\ge1700b\). By (2),
+For \(3\Rightarrow2\) use \(\log(53/50)\le99/1699<1/17\), by the exponential series through degree four at \(99/1699\) and \(1683<1699\). For \(2\Rightarrow1\), take the first dyadic \(2^j\ge1700b\). By (2),
 \[
        cK_{2^j}\le(1699/1700)^{1700}\le e^{-1}.
 \]
@@ -92,7 +92,7 @@ For \(j\ge9\) let \(T_j\) be the first \(t\ge0\) with \(K_{2^j}(t)=d_+\). Fix on
 \[
              \limsup_{j\to\infty}\frac{T_j}{j\log 2}\le a .            \tag{5}
 \]
-There is no need for monotonicity of the native bare parameters.
+There is no need for monotonicity of the native bare parameters. At \(T_J\) level \(J\) has reached \(d_+\). Every lower level is also full, since any smaller width with cost at most \(d_+\) would force level \(J\) down to at most \(d_-<d_+\) by (2). Therefore the average of the signed active response on \([0,T_J]\), with indices truncated at \(J\), is \((J-8)\log2/T_J\). Under (5) its lower limit is at least \(1/a\), ruling out any common constant majorant strictly below \(1/a\), even almost everywhere.
 
 For \(j>9\), up to and including \(T_{j-1}\) one has \(K_{2^j}\le d_-\) by (2), so \(T_j>T_{j-1}\). Let \(s_j\) be the last time in \([T_{j-1},T_j]\) with \(K_{2^j}=d_-\). On \((s_j,T_j)\) that level is active. The mean value theorem for \(F(K_{2^j})\) gives an interior \(t_j\) with
 \[
@@ -123,7 +123,7 @@ This smooth model saturates (2) and has exactly the active bands \(R(t)<2^j<2R(t
 
 ### 5. Provenance
 
-The volume factor and action difference in (1) agree with notes/YM-R83d-center-and-within-sector-cover.md, the section on the three positive ensembles, after adding its two derivatives. The growth theorem is ledger/evidence/YM-R134L/Realization.lean lines 120–124. See also YM-R134S/RawWilson.lean lines 19–35 in that ledger. For the calendar and running see November c1bb5a5566b2bad9d593980d470439f815895317 under lean, YangMills/CutoffTrajectory.lean lines 15–39 and YangMills/LatticeFields.lean lines 50–54. The extra input for (4)–(7) is the paper result and hypotheses of YM-R153. The equivalence in section 2 is independent of that lower bound.
+The volume factor and action difference in (1) agree with notes/YM-R83d-center-and-within-sector-cover.md, the section on the three positive ensembles, after adding its two derivatives. The growth theorem is ledger/evidence/YM-R134L/Realization.lean lines 120–124. See also YM-R134S/RawWilson.lean lines 19–35 in that ledger. For the calendar and running see November c1bb5a5566b2bad9d593980d470439f815895317 under lean, YangMills/CutoffTrajectory.lean lines 15–39 and YangMills/LatticeFields.lean lines 50–54. See also YangMills/WilsonLattice.lean lines 35–50 for the mesh and reciprocal spacing conventions. The extra input for (4)–(7) is the paper result and hypotheses of YM-R153. The equivalence in section 2 is independent of that lower bound.
 
 ## Not done / not checked
 
