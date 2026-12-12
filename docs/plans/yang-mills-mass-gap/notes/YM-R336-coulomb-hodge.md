@@ -66,7 +66,7 @@ Here are details. The scalar heat with generator \(-d^*d\) is the product of thr
 
 On a circle of length \(N\) the heat row has maximum at most \(C((1+s)^{-1/2}+1/N)\) by summing the Fourier multipliers \(e^{-4s\sin^2(\pi k/N)}\) on centered frequencies and using probability for \(s\le1\). Its first difference has first norm at most \(\min(2,s^{-1/2})\), since the walk is a difference of two independent Poisson counts of mean \(s\) modulo the period. Shifting one count by one costs first norm \(\mathbb E|1-K/s|\le s^{-1/2}\) for \(K\) of that Poisson law. The time kernel on the interval is the difference of the two circle kernels on period \(2H\) from the source and its negative, restricted to the interval. This follows from the boundary values and the heat equation. The corresponding two estimates hold with a fixed factor, including the first differences against zero at the caps. The full row thus has first-difference first norm at most \(C s^{-1/2}\). Its maximum for \(s\le H^2\) is at most \(C(1+s)^{-2}\), since all circle lengths are at least \(H\). At later times its maximum is bounded by \(C H^{-4}\) by the semigroup property. Splitting the heat at \(s/2\) inserts the additional survival factor \(C e^{-cs/H^2}\) in both estimates, with changed constants. Integration proves (5).
 
-For any real or imaginary quaternion site field \(\xi\) vanishing at both caps,
+For any quaternion site field, allowing both real and imaginary components, \(\xi\) vanishing at both caps,
 \[
              \|\xi\|_\infty\le C\|D_V\xi\|,\qquad
              \|\xi\|\le C b\|D_V\xi\| .                             \tag{6}
@@ -159,7 +159,7 @@ by (5), bounded incidence, the product difference identity for \(g z\), and Youn
 \[
                               \delta\le C b\eta .                    \tag{9}
 \]
-It also holds if \(\delta=0\). No derivative bounds for a covariant Green kernel are required.
+It also holds if \(\delta=0\). In this case \(|u_i|\le|E_i|\le2\eta\) directly, so (10) below follows as well. No derivative bounds for a covariant Green kernel are required.
 
 #### 3.2. Arbitrary scalar-square tests and continuation
 
@@ -179,7 +179,7 @@ using \(|d(\phi^2)_i|\le 2\sqrt{\overline{\phi^2}_i}|d\phi_i|\). It follows by (
 \]
 The values of \(\phi\) at the caps cost nothing beyond \(N(\phi)\). This will matter for time-link variations.
 
-Choose \(c_*\) so that whenever \(b\eta\le c_*\), the right side of (9) is below \(\delta_0/2\) and the last coefficient in (10) below \(\epsilon^2/4\). At each point the inverse is locally smooth by Section 1. The bounds just proved prevent it reaching either the boundary of (1) or the chosen gauge cutoff. At a limiting path parameter compactness on the fixed finite lattice gives a convergent subsequence of inverse parameters, whose limit lies strictly inside both restrictions. The local inverse and Section 2 then continue the same branch. This proves the claimed coverage all the way to the target field.
+Choose \(c_*\) so that whenever \(b\eta\le c_*\), the right side of (9) is below \(\delta_0/2\) and the last coefficient in (10) below \(\epsilon^2/4\). Consider the maximal continuation of the local inverse from the initial field under the two restrictions. At each point the inverse is locally smooth by Section 1. Since \(N\) is positive definite, the strict form margin in (10) is an interior condition on this finite-dimensional slice. The bounds just proved prevent it reaching either the boundary of (1) or the chosen gauge cutoff. At a limiting path parameter compactness on the fixed finite lattice gives a convergent subsequence of inverse parameters, whose limit lies strictly inside both restrictions. The local inverse and Section 2 then continue the same branch. This proves the claimed coverage all the way to the target field.
 
 ### 4. The precise background, exceptions and spatial patches for (4)
 
