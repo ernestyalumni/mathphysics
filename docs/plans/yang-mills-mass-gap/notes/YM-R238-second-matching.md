@@ -6,7 +6,7 @@ One can eliminate a positive proportion of the remaining links after the matchin
 \[
         C_{\max}(t)=\frac{1+(1+t^2/2)e^{3t}}3 .                       \tag{1}
 \]
-The constant is independent of the volume and every exterior link. It uses a comparison of six integrated spin factors to **one linear tilt**. In particular the conditional entropy of these blocks can be paid from the energy allowance of the actual optimizing families in YM-R227 at \(t\sim a\log M\), \(0<a<2/3\), without any additive entropy error, even for the shortest stride of that test. This is a statement about the conditional cost. The induced energy on the remaining coordinates contains derivatives of the block laws.
+The constant is independent of the volume and every exterior link. It uses a comparison of six integrated spin factors to **one linear tilt** with an oscillation bound on the remaining log weight. In particular the conditional entropy of these blocks can be paid from the energy allowance of the actual optimizing families in YM-R227 at \(t\sim a\log M\), \(0<a<2/3\), without any additive entropy error, even for the shortest stride of that test. This is a statement about the conditional cost. The induced energy on the remaining coordinates contains derivatives of the block laws.
 
 The second integration yields a sufficient absolute strip test on a marginal with at most \((3-3/103)\) links per site by an elementary independent-set argument. Better packings can be used unchanged. The required estimate on this new marginal has not been proved. The calculation does not iterate automatically.
 
@@ -35,7 +35,7 @@ Write \(j(s)=\int_{S^3}\exp(s y_1)d\sigma(y)\) with \(\sigma\) probability Haar.
 \[
       F(x)=\sum_i\log j(t|x+O_i^*v_i|).
 \]
-Let \(a_i=|v_i|\), choose a unit \(n_i\) so \(O_i^*v_i=a_i n_i\), and write \(u=n_i\cdot x\). With \(a=a_i\), put
+Let \(a_i=|v_i|\), choose a unit \(n_i\) so \(O_i^*v_i=a_i n_i\) (any unit vector if \(a_i=0\)), and write \(u=n_i\cdot x\). With \(a=a_i\), put
 \[
  A=\max(1,a),\quad B=\min(1,a),\quad
  R(u)=\sqrt{1+a^2+2au},\qquad
@@ -50,7 +50,7 @@ This includes \(a=0,1\). For a function of \(u\) write \(\mathcal C\) for linear
 \[
                   0\le f-\mathcal C f\le t\,b(a).
 \]
-The first inequality follows from concavity of \(q\mapsto\log j(t\sqrt q)\) in YM-R190 Section 3 and the affine formula for \(R^2\). For the second, \(s-\log j(s)\) is increasing and concave on \([0,\infty)\), since \((\log j)'(s)\le1\) and its derivative is a variance. Composing with \(tR(u)\) preserves concavity. Subtract the chord for this composition and use (3). This avoids a logarithmic loss near a vanishing transport sum.
+The first inequality follows from concavity of \(q\mapsto\log j(t\sqrt q)\) in YM-R190 Section 3 and the affine formula for \(R^2\). For the second, \(s-\log j(s)\) is increasing and concave on \([0,\infty)\), since \((\log j)'(s)\le1\) and \((\log j)''\) is a variance. Composing with \(tR(u)\) preserves concavity. Subtract the chord for this composition and use (3). This avoids a logarithmic loss near a vanishing transport sum.
 
 The sum of the six chords is affine in \(x\). Hence the center law is a single spherical tilt reweighted by a log density of oscillation at most \(t B_b\), where
 \[
@@ -144,9 +144,9 @@ With the weight \(1/2\) on \([-1,1]\), YM-R232 Section 5 gives \(|\nabla_e\log h
 \[
                      I_v\le q I_u+2(1-q)\Gamma_{\rho,W}(\theta).    \tag{10}
 \]
-No assertion of bounded oscillation is needed for the true conditional probabilities of the time-zero labels.
+The finite-step hypotheses (9) concern the distance in this one step. No assertion of bounded oscillation is needed for the true conditional probabilities of the time-zero labels.
 
-Use the distances in YM-R227 (9), \(q=1/64\), \(J=\lceil\log_2\log_2 m\rceil\). At fixed \(L\), \(m=LM\), \(t\sim a\log M\) with \(0<a<2/3\), the shortest \(d_J\) is bounded below by a positive constant times \(m/\log m\). Thus \(\theta_J\) is at least a positive constant times \(M^2/(\log M)^3\), whereas \(C_{\max}(t)\le M^{3a+o(1)}\). Both requirements in (9) hold eventually for every distance on the list. The entire weighted bound of YM-R227 (9) follows with the substitution \(\Gamma_{\rho,W}(q^2d_j^2/(32t))\) for its heat costs. The same sufficient condition as YM-R232 (8), now for this new marginal and form, would imply the desired six-percent hits. In particular it needs simultaneous estimates on arbitrarily fine meshes at each of arbitrarily large fixed multipliers, with common bounded decaying profile.
+Use the distances in YM-R227 (9), \(q=1/64\), \(J=\lceil\log_2\log_2 m\rceil,\ N=2^J,\ m\ge16N\). At fixed \(L\), \(m=LM\), \(t\sim a\log M\) with \(0<a<2/3\), the shortest \(d_J\) is bounded below by a positive constant times \(m/\log m\). Thus \(\theta_J\) is at least a positive constant times \(M^2/(\log M)^3\), whereas \(C_{\max}(t)\le M^{3a+o(1)}\). Both requirements in (9) hold eventually for every distance on the list. The entire weighted bound of YM-R227 (9) follows with the substitution \(\Gamma_{\rho,W}(q^2d_j^2/(32t))\) for its heat costs. The same sufficient condition as YM-R232 (8), now for this new marginal and form, would imply the desired six-percent hits. In particular it needs simultaneous estimates on arbitrarily fine meshes at each of arbitrarily large fixed multipliers, with common bounded decaying profile.
 
 ## Not done / not checked
 
