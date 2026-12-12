@@ -9,6 +9,8 @@ Take the projected positive fundamental \(SU(2)\) Wilson transfer \(T\) on a fix
  D_h=\log(S_m/S_{m+r}),\quad
  \delta=1-e^{-2D_h},\quad K_m=2\log S_m-\log S_{2m}.
 \]
+Use the Wilson transfer properties of YM-R264 and the projected kernel convention of YM-R215. In particular \(T\) is trace class and positive semidefinite as an operator, with continuous strictly positive kernel separately invariant at each endpoint. Pointwise positivity alone would not suffice for the spectral argument. The balancing also uses atomless splitting within the site-invariant sigma algebra, verified for this law in Section 3.
+
 Use the true equilibrium spatial marginal \(\mu\). Let \(\mathcal P\) be the law of opposite spatial slices, and \(A=\sqrt{d\mathcal P/d\mu^2}\) its nonnegative square-root density. Put \(n=\#\{i:x_i\ge1/2\}\), counting multiplicity.
 
 For \(0\le\delta\le1/4\) there is a measurable site-gauge-invariant labeling \(L\) with exactly \(n\) values of equal \(\mu\)-probability such that
@@ -79,7 +81,7 @@ No two good points \(x,y\) have \(1/5\le F(x,y)\le4/5\). Otherwise, at every \(z
 \]
 The contribution to \(e_y\) from \(C_x\) alone is at least \((29/900)(57/128)u>u/128\), a contradiction. On the good set declare \(x\sim y\) when \(F(x,y)>4/5\). This is an equivalence relation. In fact two successive such pairs have row distances strictly less than \(\sqrt{2/5}\) each. The distance of the endpoints is strictly less than \(2\sqrt{2/5}\), so their inner product exceeds \(1/5\), hence exceeds \(4/5\).
 
-These classes are relatively open in the good set by continuity. There are at most countably many since the spatial field space is second countable. The definitions up to this point are intrinsic to the normalized rows. Each class is a union of site gauge orbits by the separate endpoint invariance of the transfer. A measure symmetry preserving the kernel under simultaneous action permutes the good classes when it preserves these data pointwise. An arbitrary balancing of classes need not commute with every such symmetry.
+These classes are relatively open in the good set by continuity. There are at most countably many since the spatial field space is second countable. The definitions up to this point are intrinsic to the normalized rows. Each class is a union of site gauge orbits by the separate endpoint invariance of the transfer. For any measurable measure-preserving bijection \(\sigma\) with measurable inverse and \(A(\sigma x,\sigma y)=A(x,y)\) pointwise, the row defects and good set are invariant and \(\sigma\) permutes the good classes. An arbitrary balancing of classes need not commute with every such symmetry.
 
 ### 3. Counting, discarding and balancing
 
@@ -135,15 +137,20 @@ using the continuous endpoint values. Both minima over these lists are attained 
 
 Write \(b_*=\min(1/2,128\sqrt\delta)\). Applying the same bit channel in both experiments contracts total variation. Since the \(Y\) marginal is identical, the mean absolute difference of posterior probabilities is bounded by \(128\sqrt\delta\). Thus the error changes by at most \(b_*\). The binary entropy difference is at most \(h_2(b_*)\) on average. Indeed \(|h_2(s)-h_2(t)|\le h_2(|s-t|)\) by concavity and symmetry, and one can use Jensen for the average or the trivial \(\log 2\) when the bound is large. These errors hold for every bit, hence also after separate optimization. They prove the information and error statements by subtraction from the fair entropy.
 
-For a concrete lower bound on information one can use the actual label mismatch \(\epsilon=\Pr(L(X_0)\ne L(Y))\) instead. Reveal the mismatch flag in an upper estimate of \(H(B_0\mid Y)\), paying \(h_2(\epsilon)\). On a match the initial label is known and its weighted conditional entropy is at most \(H(B_0\mid L(X_0))\) by conditioning. On a mismatch the cost is at most \(\epsilon\log2\). Thus the optimizing deterministic list gives information within \(h_2(\epsilon)+\epsilon\log2\) from below of the ideal value. At even \(n\) one can predict the initial bit by the same label rule at the opposite slice with error at most \(\epsilon\).
+For a concrete lower bound on information one can use the actual label mismatch \(\epsilon=\Pr(L(X_0)\ne L(Y))\) instead. Reveal the mismatch flag in an upper estimate of \(H(B_0\mid Y)\), paying \(h_2(\epsilon)\). On a match the initial label is known. Dropping the rest of the data after retaining this label and the flag costs at most the following amount from matches.
+\[
+ \Pr({\rm match}) H(B_0\mid L(X_0),{\rm match})
+ \le H(B_0\mid L(X_0),{\rm flag})
+ \le H(B_0\mid L(X_0)).
+\] On a mismatch the cost is at most \(\epsilon\log2\). Thus the optimizing deterministic list gives information within \(h_2(\epsilon)+\epsilon\log2\) from below of the ideal value. At even \(n\) one can predict the initial bit by the same label rule at the opposite slice with error at most \(\epsilon\).
 
 ### 6. Limits of the conclusion
 
-The integer estimate in (1) implies \(n\ge2\) eventually on the stated failures. The least ideal information for \(n\ge2\) occurs at three. For an abstract check, split a unit interval into three equal cells and use the transition
+The integer estimate in (1) implies \(n\ge2\) eventually on the stated failures. The least ideal information for \(n\ge2\) occurs at three. For an abstract check, split a unit interval with Lebesgue probability into three equal cells and use the transition
 \[
  T=(1-\epsilon)P+\epsilon P_1
 \]
-where \(P\) is averaging within each cell and \(P_1\) is averaging on the whole space. Use a disjoint union of three closed intervals if a continuous kernel is desired. The spectrum is \(1,1-\epsilon,1-\epsilon\) and zero on the remaining subspace. With \(\epsilon>0,\ m\epsilon\to0\), one has \(\delta\to0,\ K_m\to\log3\) and the opposite pair approaches the equal-cell experiment. This example is neither a connected Wilson slice nor a counterexample to its physical trace bound. It shows the parity issue in positive transfers. On a purely atomic space the balancing in Section 3 may be impossible. Without it the good-class construction and (4) still apply.
+where \(P\) is averaging within each cell and \(P_1\) is averaging on the whole space. For \(0\le\epsilon\le1\) this is a positive semidefinite operator. Use a disjoint union of three closed intervals of total length one if a continuous kernel is desired. The spectrum is \(1,1-\epsilon,1-\epsilon\) and zero on the remaining subspace. With \(\epsilon>0,\ m\epsilon\to0\), one has \(\delta\to0,\ K_m\to\log3\) and the opposite pair approaches the equal-cell experiment. This example is neither a connected Wilson slice nor a counterexample to its physical trace bound. It shows the parity issue in positive transfers. On a purely atomic space the balancing in Section 3 may be impossible. Without it the good-class construction and (4) still apply.
 
 ## Not done / not checked
 
