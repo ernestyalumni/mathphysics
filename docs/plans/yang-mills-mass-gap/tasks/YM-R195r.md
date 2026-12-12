@@ -1,0 +1,3 @@
+# YM-R195r | Independent replay of finite algebra and the width bound
+
+Have a different model family initiate a new one-CPU offline build of the frozen five YM-R195 modules, using the pinned Lean 4.35.0 mathlib image and read-only sources. Require 48 named reports, byte equality with the author's transcript and all six altered-log rejections. Read the definitions, every theorem and proof, compiler driver, verifier and registration. Audit whether the formal statements prove what is claimed and identify the exact geometric, spectral or Wilson premises still outside the kernel. Keep an isolated record of the replay, its digest and any limitations.
