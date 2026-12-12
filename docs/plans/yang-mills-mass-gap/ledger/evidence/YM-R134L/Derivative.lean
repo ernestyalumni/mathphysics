@@ -12,7 +12,7 @@ open scoped Topology
 on finite nonzero spectra. Avoid taking the logarithm of a zero cost by
 handling the empty residual spectrum separately. -/
 
-variable {ι : Type*}
+variable {B : Budget} {ι : Type*}
 
 def coef (s t a : ℝ) : ℝ := a/(1+s) - a^2/(1+t)
 
@@ -55,13 +55,14 @@ lemma Good.profile_deriv (H : Good I x) (hv : 1 ≤ v) :
   dsimp only [a]
   ring
 
-lemma coef_nonneg {a s t : ℝ} (pa : 0 ≤ a) (le : a ≤ s) (small : s ≤ 1/34) (pt : 0 ≤ t) :
+lemma coef_nonneg {a s t : ℝ} (pa : 0 ≤ a) (le : a ≤ s) (small : s ≤ B.radius) (pt : 0 ≤ t) :
     0 ≤ coef s t a := by
   have ps := pa.trans le
   refine sub_nonneg.mpr ?_
   rw [div_le_div_iff₀ (by positivity) (by positivity),sq,mul_assoc]
   apply mul_le_mul_of_nonneg_left _ pa
-  nlinarith [mul_le_mul_of_nonneg_right (le.trans small) ps]
+  nlinarith [mul_le_mul_of_nonneg_right (le.trans (small.trans B.radius_small)) ps,
+    small.trans B.radius_small]
 
 lemma sum_coef (H : Good I x) :
     (∑ i ∈ I, coef (mass I x) (quad I x) (x i)) =
@@ -74,7 +75,7 @@ lemma sum_coef (H : Good I x) :
   ring
 
 lemma Good.weighted_deriv (H : Good I x) (hv : 1 ≤ v)
-    (small : mass I (atoms x v) ≤ 1/34) :
+    (small : mass I (atoms x v) ≤ B.radius) :
     2 * (1/(1+quad I (atoms x v)) - 1/(1+mass I (atoms x v))) *
       (-log (mass I (atoms x v))) ≤ -v * profileDeriv I x v := by
   have A := H.power hv
@@ -91,19 +92,19 @@ lemma Good.weighted_deriv (H : Good I x) (hv : 1 ≤ v)
   ring
 
 theorem Good.log_slope (H : Good I x) (ne : I.Nonempty)
-    (small : level I x < 68/1191) (hv : 1 ≤ v) :
+    (small : level I x < B.cut) (hv : 1 ≤ v) :
     (profileDeriv I x v / profile I x v) * v ≤
-      log (profile I x v) - log 2 + 138/1000 := by
+      log (profile I x v) - log 2 + B.eps := by
   let a := atoms x v
   have A := H.power hv
   have ps : 0 < mass I a := A.mass_pos ne
   have nt := quad_nonneg I a
   have lp : 0 < profile I x v := A.level_pos ne
-  have sz : mass I a ≤ 1/34 := (H.mass_le hv).trans (H.small_mass small).le
+  have sz : mass I a ≤ B.radius := (H.mass_le hv).trans (H.small_mass small).le
   have q := bracket ps.le sz nt A.quad_sq
   have nv : 0 ≤ -log (mass I a) := by linarith [log_small ps sz]
   have l := slope_cap ps sz nt A.quad_sq
-  have c : profile I x v * (log 2 - log (profile I x v) - 138 / 1000) ≤
+  have c : profile I x v * (log 2 - log (profile I x v) - B.eps) ≤
       -v * profileDeriv I x v := by
     refine (mul_le_mul_of_nonneg_left l lp.le).trans ?_
     rw [← mul_assoc]
@@ -112,18 +113,18 @@ theorem Good.log_slope (H : Good I x) (ne : I.Nonempty)
   linarith only [c]
 
 /-- Integrate the logarithmic derivative via an antitone quotient. -/
-theorem Good.profile_contract (H : Good I x) (small : level I x < 68/1191)
+theorem Good.profile_contract (H : Good I x) (small : level I x < B.cut)
     {h : ℝ} (hp : 0 ≤ h) :
-    profile I x (1+h) ≤ level I x ^ (1 + h) * exp (h * (138/1000 - log 2)) := by
+    profile I x (1+h) ≤ level I x ^ (1 + h) * exp (h * (B.eps - log 2)) := by
   by_cases ne : I.Nonempty
-  · let f (v : ℝ) := (log (profile I x v) - log 2 + 138/1000)/v
+  · let f (v : ℝ) := (log (profile I x v) - log 2 + B.eps)/v
     let df (v : ℝ) := ((profileDeriv I x v / profile I x v) * v -
-      (log (profile I x v) - log 2 + 138/1000) * 1)/v^2
+      (log (profile I x v) - log 2 + B.eps) * 1)/v^2
     have der : ∀ v : ℝ, 1 ≤ v → HasDerivAt f (df v) v := by
       intro v hv
       have p : 0 < profile I x v := (H.power hv).level_pos ne
       exact ((((H.profile_deriv hv).log p.ne').sub_const (log 2)).add_const
-        (138/1000)).div (hasDerivAt_id' v) (by linarith)
+        (B.eps)).div (hasDerivAt_id' v) (by linarith)
     have anti : AntitoneOn f (Ici 1) := by
       refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici _)
         (fun v hv => (der v hv).continuousAt.continuousWithinAt)

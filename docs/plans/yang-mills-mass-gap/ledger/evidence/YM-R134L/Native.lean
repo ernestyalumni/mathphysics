@@ -27,40 +27,74 @@ variable {Z : BoxLog} {m n : ℕ} {d : ℝ}
 
 lemma cost_nn (p : PositiveBoxes Z) (T : Transfers Z) (hm : 0 < m) :
     0 ≤ boxCost (logBox Z) m :=
-  ((T.moments p).rules (2*m) (2*m) (2*m) (by positivity) (by positivity)
+  ((T.moments p).rules classic (2*m) (2*m) (2*m) (by positivity) (by positivity)
     (by positivity)).nn m hm
 
-lemma exp_cost {c z : ℝ} (nn : 0 ≤ c) (hc : 17*c ≤ z) (hz : z ≤ 17/18) :
-    exp c - 1 ≤ 18/289 * z := by
+def Budget.ratioCoef (B : Budget) := 1/((1-B.bound)*B.scale)
+
+lemma Budget.ratio_slack (B : Budget) : B.ratioCoef < 3/4 := by
+  have u : 1/2 ≤ 1 - B.bound := by linarith [B.bound_half]
+  have b := mul_le_mul u B.scale_min (by norm_num) (by linarith)
+  unfold ratioCoef
+  rw [div_lt_iff₀ (by linarith)]
+  linarith only [b]
+
+lemma exp_cost (B : Budget) {c z : ℝ} (nn : 0 ≤ c)
+    (hc : B.scale*c ≤ z) (hz : z ≤ B.scale * B.bound) :
+    exp c - 1 ≤ B.ratioCoef * z := by
+  have sp := B.scale_pos
   have u := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (-c)) (Real.exp_pos c).le
   rw [← Real.exp_add, add_neg_cancel, Real.exp_zero] at u
-  have cap : c ≤ 1/18 := by linarith
-  have hi : exp c ≤ 18/17 := by
-    linarith only [u, mul_le_mul_of_nonneg_left cap (Real.exp_pos c).le]
-  linarith only [u,hc,mul_le_mul_of_nonneg_right hi nn]
+  have cap : c ≤ B.bound := (mul_le_mul_iff_right₀ sp).mp (hc.trans hz)
+  have lower : 0 < 1-B.bound := by linarith [B.bound_half]
+  have one : 0 ≤ exp c - 1 := sub_nonneg.mpr (Real.one_le_exp_iff.mpr nn)
+  have est : (exp c - 1)*(1-B.bound) ≤ c := by
+    linarith only [u,mul_nonneg one (sub_nonneg.mpr cap)]
+  rw [Budget.ratioCoef,one_div,inv_mul_eq_div,le_div_iff₀ (by positivity)]
+  linarith only [mul_le_mul_of_nonneg_right est sp.le,hc]
 
 /-- The native ratio uses the full spatial torus of side 2*n. -/
+theorem ratio_for (B : Budget) (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
+    (hm : B.start ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ B.bound)
+    (seed : boxCost (logBox Z) m ≤ d) :
+    Z n (2*n) (2*n) (2*n) ^ 2 / Z (2*n) (2*n) (2*n) (2*n) - 1 ≤
+      B.ratioCoef * ((B.scale*d) ^ ((n:ℝ)/m)) := by
+  have hp := B.start_pos.trans_le hm
+  have np : 0 < n := by omega
+  have e : 1 ≤ (n:ℝ)/m :=
+    (one_le_div (by positivity)).2 (by exact_mod_cast hmn)
+  have small := rectangle_growth B S.logBox (T.moments p) hm hmn (seed.trans cap)
+  have sp := B.scale_pos
+  have bd := small.trans (Real.rpow_le_rpow (mul_nonneg sp.le (cost_nn p T hp))
+    (mul_le_mul_of_nonneg_left seed sp.le) (by positivity))
+  have dc := mul_le_mul_of_nonneg_left cap sp.le
+  have ub : (B.scale*d) ^ ((n:ℝ)/m) ≤ B.scale * B.bound :=
+    (Real.rpow_le_self_of_le_one (by positivity) (dc.trans B.valid) e).trans dc
+  have a := p n (2*n) (2*n) (2*n) np (by positivity) (by positivity) (by positivity)
+  have b := p (2*n) (2*n) (2*n) (2*n) (by positivity) (by positivity) (by positivity)
+    (by positivity)
+  have step := exp_cost B (cost_nn p T np) bd ub
+  unfold boxCost cost axis logBox at step
+  rw [Real.exp_sub,two_mul,Real.exp_add,Real.exp_log a,Real.exp_log b,← sq] at step
+  exact step
+
 theorem native_ratio (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
     (hm : 128 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/18)
     (seed : boxCost (logBox Z) m ≤ d) :
     Z n (2*n) (2*n) (2*n) ^ 2 / Z (2*n) (2*n) (2*n) (2*n) - 1 ≤
       18/289 * ((17*d) ^ ((n:ℝ)/m)) := by
-  have hp : 0 < m := by omega
-  have np : 0 < n := by omega
-  have e : 1 ≤ (n:ℝ)/m :=
-    (one_le_div (by positivity)).2 (by exact_mod_cast hmn)
-  have small := rectangle_growth S.logBox (T.moments p) hm hmn (seed.trans cap)
-  have bd := small.trans (Real.rpow_le_rpow (mul_nonneg (by norm_num) (cost_nn p T hp))
-    (mul_le_mul_of_nonneg_left seed (by norm_num)) (by positivity))
-  have ub : (17*d) ^ ((n:ℝ)/m) ≤ 17/18 :=
-    (Real.rpow_le_self_of_le_one (by positivity) (by linarith) e).trans (by linarith)
-  have a := p n (2*n) (2*n) (2*n) np (by positivity) (by positivity) (by positivity)
-  have b := p (2*n) (2*n) (2*n) (2*n) (by positivity) (by positivity) (by positivity)
-    (by positivity)
-  have step := exp_cost (cost_nn p T np) bd ub
-  unfold boxCost cost axis logBox at step
-  rw [Real.exp_sub,two_mul,Real.exp_add,Real.exp_log a,Real.exp_log b,← sq] at step
-  exact step
+  have h := ratio_for classic p S T hm hmn hd cap seed
+  rw [show classic.ratioCoef = 18/289 by norm_num [Budget.ratioCoef,classic]] at h
+  exact h
+
+theorem native_ratio_wide (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
+    (hm : 512 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/17)
+    (seed : boxCost (logBox Z) m ≤ d) :
+    Z n (2*n) (2*n) (2*n) ^ 2 / Z (2*n) (2*n) (2*n) (2*n) - 1 ≤
+      425/6796 * ((1699/100*d) ^ ((n:ℝ)/m)) := by
+  have h := ratio_for wide p S T hm hmn hd cap seed
+  rw [show wide.ratioCoef = 425/6796 by norm_num [Budget.ratioCoef,wide]] at h
+  exact h
 
 section Spectrum
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {w : ι → ℝ} {o : ι} {q : ℝ}
@@ -160,27 +194,46 @@ end Spectrum
 /-- For every actual positive transfer approximation on the native
 spatial slice, the same finite matrix eventually has the margin and tail.
 No restriction to a dyadic subsequence or a selected sector is made. -/
-theorem sample_margin (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
-    (hm : 128 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/18)
+theorem margin_for (B : Budget) (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
+    (hm : B.start ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ B.bound)
     (seed : boxCost (logBox Z) m ≤ d)
     (Q : Samples (axis Z (2*n) (2*n) (2*n))) :
-    ∀ᶠ j in atTop, Margin (Q.K j) m (2*n) (17*d) ((17*d)^((n:ℝ)/m)) := by
-  have mp : 0 < m := by omega
+    ∀ᶠ j in atTop, Margin (Q.K j) m (2*n) (B.scale*d) ((B.scale*d)^((n:ℝ)/m)) := by
+  have mp := B.start_pos.trans_le hm
+  have sp := B.scale_pos
   have np : 0 < n := by omega
   have a := p n (2*n) (2*n) (2*n) np (by positivity) (by positivity) (by positivity)
   have b := p (2*n) (2*n) (2*n) (2*n) (by positivity) (by positivity) (by positivity)
     (by positivity)
-  have sz := native_ratio p S T hm hmn hd cap seed
+  have sz := ratio_for B p S T hm hmn hd cap seed
   have slack : Z n (2*n) (2*n) (2*n) ^ 2 / Z (2*n) (2*n) (2*n) (2*n) - 1 <
-      3 * ((17*d)^((n:ℝ)/m)) / 4 := by
-    linarith only [sz,show 0 < (17*d)^((n:ℝ)/m) by positivity]
+      3 * ((B.scale*d)^((n:ℝ)/m)) / 4 := by
+    linarith only [sz,mul_lt_mul_of_pos_right B.ratio_slack (by positivity : 0 < (B.scale*d)^((n:ℝ)/m))]
   have close := (((Q.tends n np).pow 2).div (Q.tends (2*n) (by positivity)) b.ne').sub_const 1
   filter_upwards [(Q.tends n np).eventually (lt_mem_nhds a),
     close.eventually (gt_mem_nhds slack)] with j fresh ratio
   exact matrix_margin (Q.psd j) mp np (by positivity) fresh ratio
 
+theorem sample_margin (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
+    (hm : 128 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/18)
+    (seed : boxCost (logBox Z) m ≤ d)
+    (Q : Samples (axis Z (2*n) (2*n) (2*n))) :
+    ∀ᶠ j in atTop, Margin (Q.K j) m (2*n) (17*d) ((17*d)^((n:ℝ)/m)) :=
+  margin_for classic p S T hm hmn hd cap seed Q
+
+
+theorem sample_margin_wide (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
+    (hm : 512 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/17)
+    (seed : boxCost (logBox Z) m ≤ d)
+    (Q : Samples (axis Z (2*n) (2*n) (2*n))) :
+    ∀ᶠ j in atTop, Margin (Q.K j) m (2*n) (1699/100*d) ((1699/100*d)^((n:ℝ)/m)) :=
+  margin_for wide p S T hm hmn hd cap seed Q
+
+
 #print axioms native_ratio
+#print axioms native_ratio_wide
 #print axioms sample_margin
+#print axioms sample_margin_wide
 
 end YMR134
 end

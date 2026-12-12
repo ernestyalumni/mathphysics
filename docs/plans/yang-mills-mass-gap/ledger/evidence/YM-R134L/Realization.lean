@@ -115,6 +115,45 @@ theorem wilson_graph_margin (hb : 0 ≤ β) {m n : ℕ} {d : ℝ}
       m (2*n) (17*d) ((17*d)^((n:ℝ)/m)) :=
   wilson_margin G hb hm hmn hd cap seed (wilson_samples G hb _ _ _)
 
+/-- Larger admissible initial cost at longer sides. Integer growth on the Wilson partitions themselves. Only one seed,
+at the same fixed coupling as the conclusion, is needed. -/
+theorem wilson_growth_wide (hb : 0 ≤ β) {m n : ℕ} (hm : 512 ≤ m)
+    (hmn : m ≤ n) (seed : kappa G β m ≤ 1/17) :
+    (1699/100) * kappa G β n ≤ ((1699/100) * kappa G β m) ^ ((n:ℝ)/m) :=
+  psd_growth_wide (wilson_positive G β) (wilson_symmetry G β)
+    (wilson_transfers G hb) hm hmn seed
+
+/-- Larger-cost case of the native strip ratio bound. -/
+theorem wilson_ratio_wide (hb : 0 ≤ β) {m n : ℕ} {d : ℝ}
+    (hm : 512 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/17)
+    (seed : kappa G β m ≤ d) :
+    wilson G β n (2*n) (2*n) (2*n) ^ 2 /
+      wilson G β (2*n) (2*n) (2*n) (2*n) - 1 ≤ 425/6796 * ((1699/100*d) ^ ((n:ℝ)/m)) :=
+  native_ratio_wide (wilson_positive G β) (wilson_symmetry G β)
+    (wilson_transfers G hb) hm hmn hd cap seed
+
+/-- Native margin for any common PSD quadrature with the specified limits.
+The sample may be selected together with further eventual observables. -/
+theorem wilson_margin_wide (hb : 0 ≤ β) {m n : ℕ} {d : ℝ}
+    (hm : 512 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/17)
+    (seed : kappa G β m ≤ d)
+    (Q : Samples (axis (wilson G β) (2*n) (2*n) (2*n))) :
+    ∀ᶠ j in atTop, Margin (Q.K j) m (2*n) (1699/100*d) ((1699/100*d)^((n:ℝ)/m)) :=
+  sample_margin_wide (wilson_positive G β) (wilson_symmetry G β)
+    (wilson_transfers G hb) hm hmn hd cap seed Q
+
+/-- In particular, there is an actual such sequence on the native slice. -/
+theorem wilson_graph_margin_wide (hb : 0 ≤ β) {m n : ℕ} {d : ℝ}
+    (hm : 512 ≤ m) (hmn : m ≤ n) (hd : 0 < d) (cap : d ≤ 1/17)
+    (seed : kappa G β m ≤ d) :
+    ∀ᶠ j in atTop, Margin (graphSample (spatial (2*n) (2*n) (2*n)) G β j)
+      m (2*n) (1699/100*d) ((1699/100*d)^((n:ℝ)/m)) :=
+  wilson_margin_wide G hb hm hmn hd cap seed (wilson_samples G hb _ _ _)
+
+#print axioms wilson_growth_wide
+#print axioms wilson_ratio_wide
+#print axioms wilson_margin_wide
+#print axioms wilson_graph_margin_wide
 #print axioms wilson_positive
 #print axioms wilson_symmetry
 #print axioms wilson_transfers

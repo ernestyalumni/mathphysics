@@ -25,9 +25,9 @@ variable {f : ℕ → ℝ} {g : BoxLog}
 /-- Strict slack in the mixed-box bound permits passage from approximating
 spectra to the limiting costs. The power of the limiting cost is continuous
 even at zero. -/
-theorem rules_of_limits {G : ℕ → ℕ → ℝ}
-    (ev : ∀ᶠ j in atTop, Rules (G j))
-    (lim : ∀ k, 0 < k → Tendsto (fun j => G j k) atTop (𝓝 (f k))) : Rules f := by
+theorem rules_of_limits {B : Budget} {G : ℕ → ℕ → ℝ}
+    (ev : ∀ᶠ j in atTop, Rules B (G j))
+    (lim : ∀ k, 0 < k → Tendsto (fun j => G j k) atTop (𝓝 (f k))) : Rules B f := by
   have C : ∀ m, 0 < m → Tendsto (fun j => cost (G j) m) atTop (𝓝 (cost f m)) := by
     intro m hm
     exact ((lim m hm).const_mul 2).sub (lim (2*m) (by omega))
@@ -49,12 +49,12 @@ theorem rules_of_limits {G : ℕ → ℕ → ℝ}
     filter_upwards [ev, (C m hm).eventually (gt_mem_nhds small)] with j hj sm
     exact hj.contract m hm sm
 
-theorem MomentLimit.rules (M : MomentLimit f) : Rules f := by
+theorem MomentLimit.rules (M : MomentLimit f) (B : Budget) : Rules B f := by
   obtain ⟨d,w,nn,lim⟩ := M
   have pos := (lim 1 (by decide)).eventually (lt_mem_nhds (Real.exp_pos _))
   refine rules_of_limits (G:=fun j => raw (w j)) ?_ ?_
   · filter_upwards [pos] with j hj
-    apply raw_rules (nn j)
+    apply raw_rules B (nn j)
     by_contra! hbad
     change 0 < moment (w j) 1 at hj
     unfold moment at hj
@@ -62,14 +62,14 @@ theorem MomentLimit.rules (M : MomentLimit f) : Rules f := by
   · intro k hk
     simpa only [Real.log_exp,raw] using (lim k hk).log (Real.exp_pos _).ne'
 
-theorem AxisMoments.rules (M : AxisMoments g) : AxisRules g :=
-  fun b c d hb hc hd => (M b c d hb hc hd).rules
+theorem AxisMoments.rules (M : AxisMoments g) (B : Budget) : AxisRules B g :=
+  fun b c d hb hc hd => (M b c d hb hc hd).rules B
 
 /-- One-unit growth from the rectangular moment hypothesis. -/
-theorem rectangle_growth (S : Symmetry g) (M : AxisMoments g)
-    {m n : ℕ} (hm : 128 ≤ m) (hmn : m ≤ n) (seed : boxCost g m ≤ 1/18) :
-    17 * boxCost g n ≤ (17 * boxCost g m) ^ ((n : ℝ) / m) :=
-  growth_of_rules S M.rules hm hmn seed
+theorem rectangle_growth (B : Budget) (S : Symmetry g) (M : AxisMoments g)
+    {m n : ℕ} (hm : B.start ≤ m) (hmn : m ≤ n) (seed : boxCost g m ≤ B.bound) :
+    B.scale * boxCost g n ≤ (B.scale * boxCost g m) ^ ((n : ℝ) / m) :=
+  growth_of_rules S (M.rules B) hm hmn seed
 
 #print axioms MomentLimit.rules
 #print axioms rectangle_growth

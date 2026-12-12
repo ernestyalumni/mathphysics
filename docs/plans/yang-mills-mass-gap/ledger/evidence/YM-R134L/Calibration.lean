@@ -67,21 +67,28 @@ lemma loss_upper (hs : 0 ≤ s) (ht : 0 ≤ t) :
   unfold loss at *
   linarith
 
+variable {B : Budget}
+
 lemma calibration (hs : 0 ≤ s) (ht : 0 ≤ t) (hts : t ≤ s) (ht2 : t ≤ s^2)
-    (small : loss s t < 68 / 1191) : s < 1 / 34 := by
+    (small : loss s t < B.cut) : s < B.radius := by
+  have rp := B.radius_pos
   have svo : s < 1 := by
     by_contra! hl
     have ll := Real.log_le_log (by norm_num : (0:ℝ) < 2) (by linarith : 2 ≤ 1+s)
-    linarith [Real.log_two_gt_d9, loss_floor ht hts]
-  have lower := (div_lt_iff₀ (by positivity)).1 ((loss_lower hs ht ht2).trans_lt small)
+    linarith [Real.log_two_gt_d9, loss_floor ht hts,B.cut_small]
+  have low := (loss_lower hs ht ht2).trans_lt small
+  unfold Budget.cut at low
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)] at low
+  have prod : s*B.radius ≤ 1 := by
+    nlinarith [mul_le_mul_of_nonneg_right svo.le rp.le,B.radius_small]
   by_contra! bad
-  nlinarith [mul_nonneg (sub_nonneg.mpr bad) (sub_nonneg.mpr svo.le)]
+  nlinarith only [low,mul_nonneg (sub_nonneg.mpr bad) (sub_nonneg.mpr prod)]
 
 /-- The short-direction derivative can be controlled by s alone. Move
 from t to s² in the cost and in its derivative with the same correction. -/
-lemma bracket (hs : 0 ≤ s) (small : s ≤ 1/34) (ht : 0 ≤ t) (ht2 : t ≤ s^2) :
+lemma bracket (hs : 0 ≤ s) (small : s ≤ B.radius) (ht : 0 ≤ t) (ht2 : t ≤ s^2) :
     loss s t * ((1-s)/(1+s^2)) ≤ 2 * (1/(1+t)-1/(1+s)) := by
-  have nn : 0 ≤ (1-s)/(1+s^2) := div_nonneg (by linarith) (by positivity)
+  have nn : 0 ≤ (1-s)/(1+s^2) := div_nonneg (by linarith [B.radius_small]) (by positivity)
   have rest : 0 ≤ (s^2-t)*(1+s)/((1+t)*(1+s^2)) :=
     div_nonneg (mul_nonneg (by linarith) (by positivity)) (by positivity)
   refine (mul_le_mul_of_nonneg_right (loss_upper hs ht) nn).trans ?_
@@ -90,41 +97,44 @@ lemma bracket (hs : 0 ≤ s) (small : s ≤ 1/34) (ht : 0 ≤ t) (ht2 : t ≤ s^
   field_simp
   ring
 
-lemma log_small (hs : 0 < s) (small : s ≤ 1/34) : 1 ≤ -log s := by
-  have l := Real.log_le_log hs small
-  rw [one_div, Real.log_inv] at l
-  linarith [log34.1]
+lemma log_small (hs : 0 < s) (small : s ≤ B.radius) : 1 ≤ -log s :=
+  B.radius_log.trans (neg_le_neg (Real.log_le_log hs small))
 
-lemma xlog_increasing (hx : 0 ≤ x) (hxs : x ≤ s) (small : s ≤ 1/34) :
+lemma xlog_increasing (hx : 0 ≤ x) (hxs : x ≤ s) (small : s ≤ B.radius) :
     x * (-log x) ≤ s * (-log s) := by
   rcases hx.eq_or_lt with rfl | hp
   · rw [zero_mul]
-    exact mul_nonneg hxs (neg_nonneg.mpr (Real.log_nonpos hxs (by linarith)))
+    exact mul_nonneg hxs (neg_nonneg.mpr (Real.log_nonpos hxs (by linarith [B.radius_small])))
   have sp := hp.trans_le hxs
   have tangent := Real.log_le_sub_one_of_pos (div_pos sp hp)
   rw [Real.log_div sp.ne' hp.ne', le_sub_iff_add_le, le_div_iff₀ hp] at tangent
   nlinarith only [tangent, mul_nonneg (sub_nonneg.mpr hxs) (sub_nonneg.mpr (log_small sp small))]
 
-lemma xlog_cap (hs : 0 ≤ s) (small : s ≤ 1/34) :
-    s * (-log s) ≤ (1/34)*(353/100) := by
-  have h := xlog_increasing hs small le_rfl
-  rw [one_div (34:ℝ),Real.log_inv,neg_neg] at h
-  linarith [log34.2]
+lemma xlog_cap (hs : 0 ≤ s) (small : s ≤ B.radius) :
+    s * (-log s) ≤ B.radius * (-log B.radius) :=
+  xlog_increasing (B:=B) hs small le_rfl
 
-lemma polynomial_cap (hs : 0 ≤ s) (small : s ≤ 1/34) :
-    s + s^2 ≤ 35/1156 := by
-  nlinarith [mul_nonneg hs (sub_nonneg.mpr small)]
+lemma polynomial_cap (hs : 0 ≤ s) (small : s ≤ B.radius) :
+    s + s^2 ≤ B.radius + B.radius^2 :=
+  add_le_add small (pow_le_pow_left₀ hs small 2)
 
 /-- The calibrated entropy cost per unit relative time. -/
-lemma entropy_cap (hs : 0 ≤ s) (small : s ≤ 1/34)
+lemma entropy_cap (hs : 0 ≤ s) (small : s ≤ B.radius)
     (ht : 0 ≤ t) (hts : t ≤ s) (ht2 : t ≤ s^2) :
-    t + 2*s*(s * (-log s)) ≤ loss s t / 8 := by
+    t + 2*s*(s * (-log s)) ≤ B.eta * loss s t := by
   have l := (div_le_iff₀ (by positivity)).1 (loss_lower hs ht ht2)
   have l0 := loss_nonneg ht hts
-  have hsum := mul_le_mul_of_nonneg_left (polynomial_cap hs small) l0
+  have den : 1+s+s^2 ≤ 1+B.radius+B.radius^2 := by
+    linarith only [polynomial_cap hs small]
+  have hsum := l.trans (mul_le_mul_of_nonneg_left den l0)
   have hmul := mul_le_mul_of_nonneg_left (xlog_cap hs small) hs
   have hs2 := mul_le_mul_of_nonneg_left small hs
-  linarith only [l,l0,hsum,hmul,hs2,ht2]
+  have rp := B.radius_pos
+  have rl : 0 ≤ -log B.radius := by linarith [B.radius_log]
+  have comb := mul_le_mul_of_nonneg_right hsum (by positivity :
+    0 ≤ B.radius + 2*B.radius*(-log B.radius))
+  have last := mul_le_mul_of_nonneg_left B.entropy l0
+  linarith only [hmul,hs2,ht2,comb,last]
 
 lemma log_cost_bound (hs : 0 < s) (ht : 0 ≤ t) (ht2 : t ≤ s^2) :
     log 2 - log (loss s t) ≤ -log s + (s+s^2) := by
@@ -135,12 +145,13 @@ lemma log_cost_bound (hs : 0 < s) (ht : 0 ≤ t) (ht2 : t ≤ s^2) :
 
 /-- The scalar logarithmic loss from the derivative estimate, uniform
 all the way to vanishing excitation mass. -/
-lemma slope_cap (hs : 0 < s) (small : s ≤ 1/34)
+lemma slope_cap (hs : 0 < s) (small : s ≤ B.radius)
     (ht : 0 ≤ t) (ht2 : t ≤ s^2) :
-    log 2 - log (loss s t) - 138/1000 ≤ (1-s)/(1+s^2) * (-log s) := by
+    log 2 - log (loss s t) - B.eps ≤ (1-s)/(1+s^2) * (-log s) := by
   have ln : 0 ≤ -log s := by linarith [log_small hs small]
-  have prod : (1+s)*(s*(-log s)) ≤ (1+1/34)*(1/34*(353/100)) :=
-    mul_le_mul (by linarith) (xlog_cap hs.le small) (by positivity) (by norm_num)
+  have rp := B.radius_pos
+  have prod : (1+s)*(s*(-log s)) ≤ (1+B.radius)*(B.radius*(-log B.radius)) :=
+    mul_le_mul (by linarith) (xlog_cap hs.le small) (by positivity) (by positivity)
   have extra : (s+s^2)/(1+s^2)*(-log s) ≤ (1+s)*(s*(-log s)) := by
     rw [show (1+s)*(s*(-log s)) = (s+s^2)*(-log s) by ring]
     apply mul_le_mul_of_nonneg_right _ ln
@@ -148,7 +159,7 @@ lemma slope_cap (hs : 0 < s) (small : s ≤ 1/34)
   have eq : (1-s)/(1+s^2) * (-log s) + (s+s^2)/(1+s^2)*(-log s) = -log s := by
     field_simp
     ring
-  linarith only [prod,extra,eq,polynomial_cap hs.le small,log_cost_bound hs ht ht2]
+  linarith only [prod,extra,eq,polynomial_cap hs.le small,log_cost_bound hs ht ht2,B.error]
 
 #print axioms calibration
 #print axioms bracket

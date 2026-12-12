@@ -40,7 +40,8 @@ for part in PinGauge PinNN PinQuad PinMoment PinProjected PinList PinTrace \
   compile "$part" "$staged"
 done
 compile Realization "$src"
-for theorem in wilson_growth wilson_ratio wilson_margin wilson_graph_margin; do
+for theorem in wilson_growth wilson_ratio wilson_margin wilson_graph_margin \
+    wilson_growth_wide wilson_ratio_wide wilson_margin_wide wilson_graph_margin_wide; do
   grep -Fq "'YMR134.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" report.txt
 done
 echo 'ACCEPTED Wilson declarations with standard foundations'

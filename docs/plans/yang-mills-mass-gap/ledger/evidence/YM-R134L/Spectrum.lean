@@ -31,7 +31,7 @@ def profile (I : Finset ι) (x : ι → ℝ) (v : ℝ) : ℝ := level I (atoms x
 def stretch (I : Finset ι) (x : ι → ℝ) (h : ℝ) : ℝ :=
   (1 + h) * log (1 + quad I x) - log (1 + quad I (atoms x (1+h)))
 
-variable {I : Finset ι} {x : ι → ℝ} {v h : ℝ}
+variable {B : Budget} {I : Finset ι} {x : ι → ℝ} {v h : ℝ}
 
 lemma Good.mass_nonneg (H : Good I x) : 0 ≤ mass I x :=
   sum_nonneg fun i hi => (H.pos i hi).le
@@ -62,8 +62,8 @@ lemma Good.level_nn (H : Good I x) : 0 ≤ level I x :=
 lemma Good.level_pos (H : Good I x) (ne : I.Nonempty) : 0 < level I x :=
   loss_pos (H.mass_pos ne) (quad_nonneg _ _) H.quad_mass
 
-lemma Good.small_mass (H : Good I x) (small : level I x < 68 / 1191) :
-    mass I x < 1 / 34 :=
+lemma Good.small_mass (H : Good I x) (small : level I x < B.cut) :
+    mass I x < B.radius :=
   calibration H.mass_nonneg (quad_nonneg _ _) H.quad_mass H.quad_sq small
 
 lemma Good.atom_le (H : Good I x) (hv : 1 ≤ v) {i : ι} (hi : i ∈ I) :
@@ -111,7 +111,7 @@ lemma sq_power_drop {a : ℝ} (ha : 0 < a) (h : ℝ) :
   linarith only [mul_le_mul_of_nonneg_left (Real.add_one_le_exp (log a * h * 2))
     (sq_nonneg a)]
 
-lemma Good.quad_drop (H : Good I x) (hp : 0 ≤ h) (small : mass I x ≤ 1/34) :
+lemma Good.quad_drop (H : Good I x) (hp : 0 ≤ h) (small : mass I x ≤ B.radius) :
     quad I x - quad I (atoms x (1+h)) ≤ 2*h*mass I x*(mass I x*(-log (mass I x))) := by
   calc
     _ ≤ ∑ i ∈ I, 2*h*x i*(mass I x*(-log (mass I x))) := by
@@ -122,8 +122,8 @@ lemma Good.quad_drop (H : Good I x) (hp : 0 ≤ h) (small : mass I x ≤ 1/34) :
     _ = _ := by rw [← Finset.sum_mul,← Finset.mul_sum,mass]
 
 /-- Transverse entropy at time 2m, from the cost at time m. -/
-theorem Good.stretch_le (H : Good I x) (hp : 0 ≤ h) (small : level I x < 68 / 1191) :
-    stretch I x h ≤ h/8 * level I x := by
+theorem Good.stretch_le (H : Good I x) (hp : 0 ≤ h) (small : level I x < B.cut) :
+    stretch I x h ≤ h*B.eta * level I x := by
   have sm := (H.small_mass small).le
   have qn := quad_nonneg I x
   have q1 := Real.log_le_sub_one_of_pos (by positivity : 0 < 1 + quad I x)

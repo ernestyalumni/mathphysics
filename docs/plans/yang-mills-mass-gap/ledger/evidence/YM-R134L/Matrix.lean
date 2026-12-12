@@ -82,8 +82,19 @@ theorem psd_growth (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
     17 * (2 * log (Z n (2*n) (2*n) (2*n)) - log (Z (2*n) (2*n) (2*n) (2*n))) ≤
       (17 * (2 * log (Z m (2*m) (2*m) (2*m)) -
         log (Z (2*m) (2*m) (2*m) (2*m)))) ^ ((n : ℝ) / m) :=
-  rectangle_growth S.logBox (T.moments p) hm hmn seed
+  rectangle_growth classic S.logBox (T.moments p) hm hmn seed
 
+/-- Large-volume growth at fixed coupling from the positive transfer and
+permutation hypotheses, with the actual partition values. -/
+theorem psd_growth_wide (p : PositiveBoxes Z) (S : Symmetry Z) (T : Transfers Z)
+    {m n : ℕ} (hm : 512 ≤ m) (hmn : m ≤ n)
+    (seed : 2 * log (Z m (2*m) (2*m) (2*m)) - log (Z (2*m) (2*m) (2*m) (2*m)) ≤ 1/17) :
+    (1699/100) * (2 * log (Z n (2*n) (2*n) (2*n)) - log (Z (2*n) (2*n) (2*n) (2*n))) ≤
+      ((1699/100) * (2 * log (Z m (2*m) (2*m) (2*m)) -
+        log (Z (2*m) (2*m) (2*m) (2*m)))) ^ ((n : ℝ) / m) :=
+  rectangle_growth wide S.logBox (T.moments p) hm hmn seed
+
+#print axioms psd_growth_wide
 #print axioms psd_trace
 #print axioms psd_growth
 

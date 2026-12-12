@@ -98,7 +98,7 @@ lemma split_dilation (hw : ∀ i, 0 ≤ w i) (top : 0 < w o) (hm : 0 < m) :
   field_simp
   ring
 
-theorem raw_rules (hw : ∀ i, 0 ≤ w i) (pos : ∃ i, 0 < w i) : Rules (raw w) := by
+theorem raw_rules (B : Budget) (hw : ∀ i, 0 ≤ w i) (pos : ∃ i, 0 < w i) : Rules B (raw w) := by
   obtain ⟨k,hk⟩ := pos
   obtain ⟨o,_,maxi⟩ := univ.exists_max_image w ⟨k,mem_univ k⟩
   have mx (i : ι) := maxi i (mem_univ i)

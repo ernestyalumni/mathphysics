@@ -17,13 +17,13 @@ def dilation (f : ℕ → ℝ) (m : ℕ) :=
   (1 + 1/(m:ℝ)) * f (2*m) - f (2*(m+1))
 
 /-- Separate interface for the one-axis analysis. -/
-structure Rules (f : ℕ → ℝ) : Prop where
+structure Rules (B : Budget) (f : ℕ → ℝ) : Prop where
   nn : ∀ m, 0 < m → 0 ≤ cost f m
   grow : ∀ m, 0 < m → 0 ≤ dilation f m
-  entropy : ∀ m, 0 < m → cost f m < 68/1191 →
-    dilation f m ≤ (1/(m:ℝ))/8 * cost f m
-  contract : ∀ m, 0 < m → cost f m < 68/1191 →
-    cost f (m+1) ≤ cost f m ^ (1 + 1/(m:ℝ)) * exp ((1/(m:ℝ)) * (138/1000 - log 2))
+  entropy : ∀ m, 0 < m → cost f m < B.cut →
+    dilation f m ≤ (1/(m:ℝ))*B.eta * cost f m
+  contract : ∀ m, 0 < m → cost f m < B.cut →
+    cost f (m+1) ≤ cost f m ^ (1 + 1/(m:ℝ)) * exp ((1/(m:ℝ)) * (B.eps - log 2))
 
 abbrev BoxLog := ℕ → ℕ → ℕ → ℕ → ℝ
 
@@ -36,8 +36,8 @@ structure Symmetry (g : BoxLog) : Prop where
 
 def boxCost (g : BoxLog) (m : ℕ) := cost (axis g (2*m) (2*m) (2*m)) m
 
-def AxisRules (g : BoxLog) : Prop :=
-  ∀ b c d : ℕ, 0 < b → 0 < c → 0 < d → Rules (axis g b c d)
+def AxisRules (B : Budget) (g : BoxLog) : Prop :=
+  ∀ b c d : ℕ, 0 < b → 0 < c → 0 < d → Rules B (axis g b c d)
 
 variable {g : BoxLog} {m c d : ℕ}
 
@@ -54,11 +54,11 @@ theorem exchange (S : Symmetry g) (hm : 0 < m) (hc : 0 < c) (hd : 0 < d) :
   ring
 
 /-- The cycle places the next unaltered side first. -/
-theorem cross (S : Symmetry g) (R : AxisRules g)
+theorem cross {B : Budget} (S : Symmetry g) (R : AxisRules B g)
     (hm : 0 < m) (hc : 0 < c) (hd : 0 < d)
-    (small : cost (axis g (2*m) c d) m < 68/1191) :
+    (small : cost (axis g (2*m) c d) m < B.cut) :
     cost (axis g c d (2*(m+1))) m ≤
-      factor (1/(m:ℝ)) * cost (axis g (2*m) c d) m := by
+      factor B (1/(m:ℝ)) * cost (axis g (2*m) c d) m := by
   have rot : cost (axis g c d (2*(m+1))) m = cost (axis g (2*(m+1)) c d) m := by
     simp only [cost,axis]
     rw [S.cycle m (2*(m+1)) c d hm (by positivity) hc hd,
@@ -69,23 +69,23 @@ theorem cross (S : Symmetry g) (R : AxisRules g)
   unfold factor
   linarith only [lo, hi]
 
-theorem three_steps (S : Symmetry g) (R : AxisRules g)
-    (hm : 128 ≤ m) (seed : boxCost g m ≤ 1/18) :
+theorem three_steps {B : Budget} (S : Symmetry g) (R : AxisRules B g)
+    (hm : B.start ≤ m) (seed : boxCost g m ≤ B.bound) :
     let P := cost (axis g (2*(m+1)) (2*(m+1)) (2*(m+1))) m
-    P ≤ factor (1/(m:ℝ)) ^ 3 * boxCost g m ∧ P < 68/1191 := by
+    P ≤ factor B (1/(m:ℝ)) ^ 3 * boxCost g m ∧ P < B.cut := by
   intro P
-  have mp : 0 < m := by omega
-  have h : 1/(m:ℝ) ≤ 1 / 128 := one_div_le_one_div_of_le (by norm_num) (by exact_mod_cast hm)
-  let C := factor (1 / (m : ℝ))
-  have co : 1 ≤ C := factor_one (by positivity)
+  have mp := B.start_pos.trans_le hm
+  have h : 1/(m:ℝ) ≤ 1 / (B.start:ℝ) := one_div_le_one_div_of_le (by exact_mod_cast B.start_pos) (by exact_mod_cast hm)
+  let C := factor B (1 / (m : ℝ))
+  have co : 1 ≤ C := factor_one B (by positivity)
   have cp : 0 ≤ C := by linarith
-  have cap : C ^ 3 * (1/18) < 68/1191 := factor_cap (by positivity) h
+  have cap : C ^ 3 * B.bound < B.cut := factor_cap B (by positivity) h
   have nn := (R (2*m) (2*m) (2*m) (by positivity) (by positivity) (by positivity)).nn m mp
   change 0 ≤ boxCost g m at nn
-  have size : ∀ j : ℕ, j ≤ 3 → C ^ j * boxCost g m < 68/1191 := by
+  have size : ∀ j : ℕ, j ≤ 3 → C ^ j * boxCost g m < B.cut := by
     intro j hj
     exact lt_of_le_of_lt (mul_le_mul (pow_le_pow_right₀ co hj) seed nn (by positivity)) cap
-  have b0 : boxCost g m < 68/1191 := by simpa using size 0 (by decide)
+  have b0 : boxCost g m < B.cut := by simpa using size 0 (by decide)
   have b1 : cost (axis g (2*m) (2*m) (2*(m+1))) m ≤ C ^ 1 * boxCost g m := by
     rw [pow_one]
     exact cross S R mp (by positivity) (by positivity) b0
@@ -97,23 +97,23 @@ theorem three_steps (S : Symmetry g) (R : AxisRules g)
     exact (mul_le_mul_of_nonneg_left b2 cp).trans_eq (by ring)
   exact ⟨b3,b3.trans_lt (size 3 le_rfl)⟩
 
-theorem one_step (S : Symmetry g) (R : AxisRules g)
-    (hm : 128 ≤ m) (seed : boxCost g m ≤ 1/18) :
-    17 * boxCost g (m+1) ≤ (17 * boxCost g m) ^ (1 + 1 / (m:ℝ)) := by
-  have mp : 0 < m := by omega
-  have h : 1/(m:ℝ) ≤ 1 / 128 := one_div_le_one_div_of_le (by norm_num) (by exact_mod_cast hm)
+theorem one_step {B : Budget} (S : Symmetry g) (R : AxisRules B g)
+    (hm : B.start ≤ m) (seed : boxCost g m ≤ B.bound) :
+    B.scale * boxCost g (m+1) ≤ (B.scale * boxCost g m) ^ (1 + 1 / (m:ℝ)) := by
+  have mp := B.start_pos.trans_le hm
+  have h : 1/(m:ℝ) ≤ 1 / (B.start:ℝ) := one_div_le_one_div_of_le (by exact_mod_cast B.start_pos) (by exact_mod_cast hm)
   obtain ⟨mixed,cap⟩ := three_steps S R hm seed
   have r := R (2*(m+1)) (2*(m+1)) (2*(m+1)) (by positivity) (by positivity) (by positivity)
-  exact endpoint (by positivity) h
+  exact endpoint B (by positivity) h
     ((R (2*m) (2*m) (2*m) (by positivity) (by positivity) (by positivity)).nn m mp)
     (r.nn m mp) mixed (r.contract m mp cap)
 
-theorem growth_of_rules (S : Symmetry g) (R : AxisRules g)
-    {n : ℕ} (hm : 128 ≤ m) (hmn : m ≤ n) (seed : boxCost g m ≤ 1/18) :
-    17 * boxCost g n ≤ (17 * boxCost g m) ^ ((n : ℝ) / m) := by
-  apply iterate (boxCost g) _ (fun _ => one_step S R) hm hmn seed
+theorem growth_of_rules {B : Budget} (S : Symmetry g) (R : AxisRules B g)
+    {n : ℕ} (hm : B.start ≤ m) (hmn : m ≤ n) (seed : boxCost g m ≤ B.bound) :
+    B.scale * boxCost g n ≤ (B.scale * boxCost g m) ^ ((n : ℝ) / m) := by
+  apply iterate B (boxCost g) _ (fun _ => one_step S R) hm hmn seed
   intro k hk
-  have kp : 0 < k := by omega
+  have kp := B.start_pos.trans_le hk
   exact (R (2*k) (2*k) (2*k) (by positivity) (by positivity) (by positivity)).nn k kp
 
 #print axioms exchange
