@@ -1,0 +1,7 @@
+# YM-R148r | Independent replay of the long-period comparison
+
+A reviewer from a second family is to request a fresh isolated run of the registered 85-source stack, inspect a selection of public source declarations and test the evidence validator. The investigator supplies a constrained local executor. Only the fixed public source bundle, a single isolated replay and read-only checks of that replay are available to the reviewer. Preserve the distinction between actions requested by the reviewer, operations implemented by the executor and the reviewer's paper reasoning.
+
+Use the pin and scripts in YM-R148. Stage the required files afresh. Require the original source and transcript digests, the same axiom counts and only the three allowed axioms. Negative controls on copies of the log must reject a changed source digest, a substituted axiom, a missing final line and a repeated trailing line. Predict 85 inputs, 265 reports, matching 72-file and three-file parent portions and byte identity of the whole transcript. Record any differences before interpreting them. No new physical measurements.
+
+The reviewer must inspect at least three source locations of its own choice and test a claim beyond the existing text. Ask specifically about the periods, the simultaneous comparisons, the role of square tails, clipping at lag zero and the target interval. Record a partial review if independent action is unavailable or a step cannot be verified. A build does not identify the target measures physically.
