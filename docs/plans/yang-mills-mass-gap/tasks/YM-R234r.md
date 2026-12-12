@@ -1,0 +1,3 @@
+# YM-R234r | Audit the conditional entropy certificate on the Wilson integrals
+
+Another model family will initiate a separate clean replay of all 42 sources including a fresh pin stage, in the pinned offline Lean 4.35.0 mathlib image on one CPU. Require the entire archived 237-line transcript to reproduce byte for byte including the YM-R168 baseline, and reject all six registered mutations. Verify every new module, the driver, the verifier and the 151 dependency reports. Audit the distinction between numerical Cut data and physical information, the residual sufficient condition, iteration and strict constants, the dyadic list, and the frequency and multiplier order. Keep any extra paper argument outside the kernel claim. No physical measurement.
