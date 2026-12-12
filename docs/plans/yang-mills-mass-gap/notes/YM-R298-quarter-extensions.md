@@ -205,7 +205,7 @@ By the eigenfunction identity \(\mathbb E_\rho h R=0\). Hence
 \]
 Use \({\rm Var}_\nu(H_x)\ge{\rm Var}_\nu(R_x)\) and \(e_g=\alpha\mathbb E_\nu\|R\|^2\) to prove the first line of (12). For the second, the vectors \(H_x-H_y,H_x+H_y\) are orthogonal. Their squared norms are \(2(1-G),2(1+G)\). The product of the absolute projections of the unit \(\psi\) onto the two normalized directions is at most \(1/2\) by Bessel. Thus \(|h(x)^2-h(y)^2|^2\le1-G^2\le2(1-G)\), also when one direction vanishes. Apply (4).
 
-Use a bit at each observed orbit, with success probability \(g(x)\) and independent auxiliary coins conditional on the pair. Its two heat marginals have success probability \(p\). Write \(p_{11}=\mathbb E_s g(x)g(y)\) and \(v_g=p(1-p)-e_g\). For \(0\le\epsilon<v_g\), (5) on the centered feature \(g-p\) yields
+Use a bit at each observed orbit, with success probability \(g(x)\) and independent auxiliary coins conditional on the pair. This is a stochastic map of the observed pair into two bits. Use the identical map under the product of the marginals. Relative entropy cannot increase, including if the bits are then reduced to the event of joint success. Its two heat marginals have success probability \(p\). Write \(p_{11}=\mathbb E_s g(x)g(y)\) and \(v_g=p(1-p)-e_g\). For \(0\le\epsilon<v_g\), (5) on the centered feature \(g-p\) yields
 \[
     p_{11}\ge p^2+v_g
        \exp\!\left[-2{\cal C}\left((1-\epsilon/v_g)^{-2}-1\right)\right] .
@@ -294,7 +294,7 @@ As \(\delta\downarrow0\) at fixed \(m,n,w\), only constant fields survive, with 
   K_m&\longrightarrow\log\frac{(1+nw)^2}{1+nw^2}.
  \end{split}
 \]
-Already at \(n=1,\ w=1/4\) the first limit is \(\log(10/9)\). For \(w=n^{-2/3}\) and then \(n\to\infty\), \(D_h\) grows as \((\log n)/3+O(1)\) and \(K_m\) as \((2/3)\log n+o(1)\). Their ratio tends to \(1/2\), the general upper bound since \(S_{3m/2}\ge S_{2m}\ge1\). The same construction allows a growing sequence of even \(m\) by choosing \(\delta\) separately so that \(B\) and the errors in both limiting formulas are below \(1/n\). There is no uniform claim for fixed \(\delta\) as the period grows.
+Already at \(n=1,\ w=1/4\) the first limit is \(\log(10/9)\). For \(w=n^{-2/3}\) and then \(n\to\infty\), \(D_h\) grows as \((\log n)/3+O(1)\) and \(K_m\) as \((2/3)\log n+o(1)\). The ratio \(D_h/K_m\) tends to \(1/2\), the general upper bound since \(S_{3m/2}\ge S_{2m}\ge1\). The same construction allows a growing sequence of even \(m\) by choosing \(\delta\) separately so that \(B\) and the errors in both limiting formulas are below \(1/n\). There is no uniform claim for fixed \(\delta\) as the period grows.
 
 For a separate control use \(n=1,\ w=1\) with stationary continuous-time single-site heat-bath updates at rate one per site. The two labels are symmetric. Given a constant configuration, the probability of a flip at one update is \(\delta^2/[(1+\delta)^2+\delta^2]\). The probability of any departure from that constant field up to time \(s\) is at most \(ms\delta^2\), by the first flip rate. The initial probability of a nonconstant field tends to zero for any fixed \(m\). Thus a single observed letter has return information tending to \(\log2\) at fixed \(s\), while \(B\to0\) and \(K_m\to\log2\). One may again take a diagonal sequence with arbitrary finite \(m,s\) at each step. Hence the limiting ratio one in (3) cannot be increased in a general transfer setting admitting such local slow returns.
 
