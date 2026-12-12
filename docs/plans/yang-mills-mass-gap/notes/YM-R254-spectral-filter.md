@@ -15,7 +15,7 @@ For the spatial slices \(Y_j\) let \(f_j=h(Y_j)-\mathbb E h(Y_j)\). Use the nonn
        \left\|P_{<\Lambda}\frac1m\sum_j f_j\right\|_2^2
                          +C_1(\ell_\Lambda/m)^3\right].}            \tag{1}
 \]
-The norm squares and adds the coordinate norms. A finite numerical \(C_1\) independent of the field parameters is given below. Only the time-translation-invariant sector enters the low-energy term. A right side at most \(1/128\) suffices for \(K_m<1/20\) by the additional linear comparison in Section 1.
+The norm squares and adds the coordinate norms. The finite absolute constant \(C_1\) is defined by the series in (7). Only the time-translation-invariant sector enters the low-energy term. A right side at most \(1/128\) suffices for \(K_m<1/20\) by the additional linear comparison in Section 1.
 
 The power three comes from weighting short separations quadratically. Within the argument using only Fourier positivity at all other momenta and absolute bounds on the short-separation errors, the cubic order is sharp even if one uses block averages. Higher powers and an exponential variant are available by retaining more temporal momenta. Each asks for a specified projection of the actual feature, with all spatial center sectors included. The relative pressure and the low-energy projection at physical running are open.
 
@@ -41,7 +41,7 @@ Write \(d\mu=d\mathbb P_m=a^2dy\) with \(a>0\), and
   R(y,v)=A(y,v)^2-1 .
  \end{split}
 \]
-Pointwise squares give the density of \(C\) against \(\mu\otimes\mu\) and then its covariance kernel \(R\). For the integral operators on \(L^2(\mu)\), \(A\) is unitarily equivalent to \(T^r/\sqrt{Z_m}\) and has top eigenvalue \(\lambda=S_m^{-1/2}\). The kernel \(R\) is positive semidefinite, since \(A^2\) taken pointwise is a Gram kernel by tensor products and fixes the constants. All later operator powers are explicitly distinguished from pointwise squares. The continuous Gram representation of \(F\) is obtained by applying positivity of \(T^r\) to approximations of point masses, then completing the span of the resulting normalized vectors. This span is separable by compactness and continuity. Inputs on the same site gauge orbit give identical vectors.
+Pointwise squares give the density of \(C\) against \(\mu\otimes\mu\) and then its covariance kernel \(R\). For the integral operators on \(L^2(\mu)\), \(A\) is unitarily equivalent to \(T^r/\sqrt{Z_m}\) and has top eigenvalue \(\lambda=S_m^{-1/2}\). The pointwise square of \(A\) is a Gram kernel by tensor products. It is symmetric, nonnegative and has unit row sums, so it contracts the second norm by Jensen. Subtracting the orthogonal projection onto the constants leaves the positive semidefinite operator \(R\). All later operator powers are explicitly distinguished from pointwise squares. The continuous Gram representation of \(F\) is obtained by applying positivity of \(T^r\) to approximations of point masses, then completing the span of the resulting normalized vectors. This span is separable by compactness and continuity. Inputs on the same site gauge orbit give identical vectors.
 
 To allow for localization, take any invariant measurable set \(E\) of slices. Use
 \[
@@ -123,7 +123,7 @@ Let \(0\le B_*\le I\) be a spectral function of \(\mathcal L\) vanishing on ener
            \left|\langle f_0,(I-B_*) f_j\rangle_{L^2(\mathcal W)}\right| .
                                                                     \tag{5}
 \]
-Indeed the contribution of \(B_*\) to the weighted sum is the Fourier coefficient sum against \(\|B_*^{1/2}\Pi_n f_0\|_2^2\). The odd coefficients are negative and each positive coefficient is at most one. The constant field mode is absent by centering, since the positive smooth law on the connected compact product has only constants at zero energy. If the filter is merely bounded by \(\eta\) on energies at least \(\Lambda\), the same argument adds at most \(\eta\|f_0\|_2^2\). This step uses positivity of the **field filter**. In particular the full low subspace at all nonzero time frequencies does not enter (1).
+Indeed the contribution of \(B_*\) to the weighted sum is the Fourier coefficient sum against \(\|B_*^{1/2}\Pi_n f_0\|_2^2\). The odd coefficients are negative and each positive coefficient is at most one. The constant field mode is absent by centering. The closed gradient form under the positive smooth law on the connected compact product has only constants at zero energy. Here only \(f_0\in L^2\) is required for the spectral calculus. If the filter is merely bounded by \(\eta\) on energies at least \(\Lambda\), the same argument adds at most \(\eta\|f_0\|_2^2\). This step uses positivity of the **field filter**. In particular the full low subspace at all nonzero time frequencies does not enter (1).
 
 ### 3. Propagation without a field gap
 
@@ -135,7 +135,7 @@ We use the first, finite-time term of YM-R198 (4). For centered real \(F,G\) dep
 \]
 At zero separation use the bound by one. No Poincaré coefficient is assumed.
 
-Here is the energy calculation for (6). First take smooth scalar inputs. Give spatial links their time coordinate and temporal links their midpoint coordinate. With \(v_i=\kappa\) times the distance of link \(i\) from the first slice, truncated at \(\kappa d\), put \(Q_i=\sinh v_i,\ R_i=\cosh v_i\). They multiply the blocks of a one-form. Write \(a_u=d e^{-u\mathcal L}F\), and \(h_u=Q a_u\). The weighted Hodge operator \(\mathcal H=dd^*+d^*d\) intertwines the scalar gradient and the scalar generator. In the weighted Bochner formula all terms commute with the block multiplier except the Hessian of the negative log density, denoted by \(V_{ij}\). The product metric gives blockwise rough Laplacian and Ricci terms. Pairing the two orders of the Hessian gives
+Here is the energy calculation for (6). Use density proportional to \(\exp(t\sum_p\operatorname{ReTr} U_p/2)\) on probability Haar with three spatial directions. Tangent translations of unit imaginary quaternions are unit round vectors. First take smooth scalar inputs. Give spatial links their time coordinate and temporal links their midpoint coordinate. With \(v_i=\kappa\) times the distance of link \(i\) from the first slice, truncated at \(\kappa d\), put \(Q_i=\sinh v_i,\ R_i=\cosh v_i\). They multiply the blocks of a one-form. Write \(a_u=d e^{-u\mathcal L}F\), and \(h_u=Q a_u\). The weighted Hodge operator \(\mathcal H=dd^*+d^*d\) intertwines the scalar gradient and the scalar generator. In the weighted Bochner formula all terms commute with the block multiplier except the Hessian of the negative log density, denoted by \(V_{ij}\). The product metric gives blockwise rough Laplacian and Ricci terms. Pairing the two orders of the Hessian gives
 \[
  \tfrac12(\|h_u\|_2^2)'=
       -\langle h_u,\mathcal H h_u\rangle
@@ -213,7 +213,7 @@ Necessity follows by testing the cosine at frequency \(l\), and sufficiency foll
                  \sum_{|j|\le R_*}|w_j|
                                 \ge \frac{R_*^3}{7m^3}.             \tag{9}
 \]
-In particular no such choice can bound an arbitrary absolute error on these separations at order \(o((R_*/m)^3)\).
+For an upper estimate on \(C_r\) one would additionally need \(C_r\le\sum_j w_j C_j\) on the transfer covariances, automatic for nonnegative weights. The necessary restriction (9) applies even without that extra condition. In particular no such choice can bound an arbitrary absolute error on these separations at order \(o((R_*/m)^3)\).
 
 Put \(n=\lfloor(R_*+1)/2\rfloor\), \(\theta_1=2\pi/m\), and use
 \[
@@ -273,7 +273,7 @@ The positive contraction acting by \(1-\widehat E_l^*/\widehat C_l^*\) on each m
             |E_j^*|\le C e^{-d_j/n},\qquad
                   C_r^*\ge c(n/m)^3
 \]
-for numerical \(C,c>0\). The error bound uses \(|p_j|\le7n\), vanishing for \(d_j>2n-1\), and \(m/n\ge4\). For the lower bound, \(P(0)\ge 8n^4/m^2,\ \widehat B_0(v')\le4m\) and \(B_r(v')\ge1\). All variances are bounded by an absolute constant since \(\widehat B_0(v')\ge m\), \(P(0)\le2\pi^2 n^4/m^2\), \(v^m\le e^{-4}\) and \((v')^m=e^{-1}\). A common scalar rescaling thus makes the variance at most one and preserves the orders. This is an example for a general contraction. It leaves open improvements that use the semigroup structure or a special identity for the Wilson feature.
+for numerical \(C,c>0\). The error bound uses \(|p_j|\le7n\), vanishing for \(d_j>2n-1\), and \(m/n\ge4\). For the lower bound, \(P(0)\ge 8n^4/m^2,\ \widehat B_0(v')\le4m\) and \(B_r(v')\ge1\). All variances are bounded by an absolute constant since \(\widehat B_0(v')\ge m\), \(P(0)\le2\pi^2 n^4/m^2\), \(v^m\le e^{-4}\) and \((v')^m=e^{-1}\). A common scalar rescaling thus makes the variance at most one and preserves the orders. This is an example for a general contraction with just the zero harmonic removed. It does not suppress every positive harmonic of (8). It leaves open improvements that use the semigroup structure or a special identity for the Wilson feature.
 
 ### 8. Cutoff size, localization and the physical target
 
@@ -287,7 +287,7 @@ with value zero on the zero subspace. The selected frequencies are closed under 
        \sqrt{2/\pi}\,\mathbb E\|P_s f_0\|
                             \le\alpha_s\sqrt{D_s} .
 \]
-The second norm squared \(D_s\) is the pairing with the uncentered feature, bounded by the first norm on the left before the Gaussian factor. This proves the estimate as in YM-R251. A common concentration set of field probability \(\sigma\) off which all unit vectors have second norm at most \(\delta\) gives \(\alpha_s\le\sqrt\sigma+\delta\). Concentration of individual eigenvectors alone need not have this implication for their span.
+The second norm squared \(D_s\) is the pairing with the uncentered feature, bounded by the first norm on the left before the Gaussian factor. This proves the estimate as in YM-R251. A common set \(B\) of field probability \(\sigma\) with \(\|\mathbf1_{B^c}\varphi\|_2\le\delta\) for every unit vector of the indicated range gives \(\alpha_s\le\sqrt\sigma+\delta\). Concentration of individual eigenvectors alone need not have this implication for their span.
 
 Take \(m=LM\) even, \(t\sim a_0\log M\), \(a_0>0\), and \(\Lambda=c t/M^2\) with \(c>0\) fixed. Then \(x=m/\ell_\Lambda=\sqrt c L\) for sufficiently large \(M\). For any one fixed \(L\), a common set of meshes with \(\mu(E)\ge127/128\) and
 \[
@@ -295,7 +295,7 @@ Take \(m=LM\) even, \(t\sim a_0\log M\), \(a_0>0\), and \(\Lambda=c t/M^2\) with
 \]
 suffices for \(K_m<1/20<\log(53/50)\) on those meshes. Use arbitrarily fine simultaneous hits for the physical sequence. One may replace the error term by the three errors in (8) with its specified \(s\) and \(x\ge32\). The projection is then over a fixed finite list of temporal frequencies at each \(L\), although its dimension in the full field space need not be bounded as the mesh is refined.
 
-For example, let \(E\) be the whole space and suppose \(\log S_{m/2}-\log S_m\le D(L)\) along arbitrarily fine simultaneous meshes at each of arbitrarily large fixed multipliers. Suppose also \(e^{D(L)}\limsup_M D_s\to0\) along these multipliers, with the inner limit superior along the same meshes. For fixed \(s\), (10) follows at some fixed sufficiently large multiplier if \(e^{D(L)}=o(L^{2s+1})\). In particular a bound \(D(L)\le(3-\eta)\log L\) with \(\eta>0\) suffices on the reference side for \(s=1\). One can also allow \(3\log L-C\) with \(C\) sufficiently large for the stated constants. With \(s=\lfloor\sqrt c L/16\rfloor\) the errors in (8) even permit \(D(L)=o(L)\) on the reference side. The low projection hypothesis must then cover those additional even harmonics. These implications do not allow the projection and the reference bounds to be supplied on unrelated subsequences.
+For example, let \(E\) be the whole space and suppose \(\log S_{m/2}-\log S_m\le D(L)\) along arbitrarily fine simultaneous meshes at each of arbitrarily large fixed multipliers. Suppose also \(e^{D(L)}\limsup_M D_s\to0\) along these multipliers, with the inner limit superior along the same meshes. For fixed \(s\), (10) follows at some fixed sufficiently large multiplier if \(e^{D(L)}=o(L^{2s+1})\). In particular a bound \(D(L)\le(3-\eta)\log L\) with \(\eta>0\) suffices on the reference side for \(s=1\). One can also allow \(3\log L-C\) when \(C\) is sufficiently large that \(C_1 e^{-C}c^{-3/2}<1/128\), still assuming the scaled low projection tends to zero. With \(s=\lfloor\sqrt c L/16\rfloor\) the errors in (8) even permit \(D(L)=o(L)\) on the reference side. The low projection hypothesis must then cover those additional even harmonics. These implications do not allow the projection and the reference bounds to be supplied on unrelated subsequences.
 
 For any integer \(v\ge2\) the relative pressure has the finite upper comparison
 \[
