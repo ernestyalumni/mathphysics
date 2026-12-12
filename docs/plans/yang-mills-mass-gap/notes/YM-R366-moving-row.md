@@ -100,7 +100,7 @@ Let \(r_{i,u}(y,z)\) be the likelihood of \(Q\) relative to \(P\) on \(y,Z_{i,u}
   \mathbb E_{P,N} r_{i,u}(y,Z_{i,u})^{4/3}\ell_0^{-1/3}\le e^{2b/3}.
                                                                          \tag{5}
 \]
-Use physical data processing for the first estimate and conditional Jensen given \(y,X,Z_{i,u}\) followed by (4) for the second.
+For the first estimate the two physical sides are independent given the cut observation, so \(I(Y:X\mid Z_{i,u})=0\). Hence \(I(Y:Z_{i,u})=I(Y:X,Z_{i,u})=I(Y:X)+I(Y:Z_{i,u}\mid X)\). Use conditional Jensen given \(y,X,Z_{i,u}\) followed by (4) for the second.
 
 Define
 \[
@@ -233,7 +233,7 @@ We now bound the full derivative in the original unit metrics. For any field tan
               (|dH_i[\xi]|^2+|dJ_i[\xi]|^2)
        \le36t\sinh(2)\,|\xi|^2 .
 \]
-Each spatial link occurs at most twice among the \(H_i\), counting duplication at zero. For \(J_i\), differentiating the product of three unit factors gives squared norm at most three times the sum of squared tangent lengths. Each spatial link occurs at most once there, and each temporal link at most six times, once per incident transverse edge. The total coefficients are therefore at most five for spatial and eighteen for temporal coordinates. The signals contain no derivative of the auxiliary noise.
+Each spatial link occurs at most twice among the \(H_i\), counting duplication at zero. For \(J_i\), differentiating the product of three unit factors gives squared norm at most three times the sum of squared tangent lengths. Each spatial link occurs at most once there, and each temporal link at most six times, once per incident transverse edge. The spatial links at zero only occur in the two \(H\) copies. Each nonzero layer contributes at most once through \(H\) and once through \(J\), with combined coefficient at most four. The total coefficients are therefore at most four for spatial and eighteen for temporal coordinates. The signals contain no derivative of the auxiliary noise.
 
 In the directional derivative of \(F\) apply Cauchy to the cut index, amplitude on \([-1,1]\) and noise, keeping \(p_i w(u)\) on the score and using the last bound on the signal derivatives. It holds uniformly at the given configuration for all unit tangents. Taking the gradient norm before integration and then using (10) gives
 \[
@@ -246,7 +246,7 @@ The form integrates over \(P\) and acts only on the original links. In particula
 
 ### 6. Return to the original row and the sign of the test
 
-Let \(\mathcal L\) be the nonnegative full generator and \(\mathsf H_s=e^{-s\mathcal L}\) its semigroup, keeping the external label fixed. By (3) the two square-root rows at anchors \(x,x'\), with reference \(\rho\), have inner product \(F_m(x,x')\). Thus
+With \(\langle f,\mathcal L f\rangle_P=\int |df|^2dP\) in the original unit round metrics, let \(\mathcal L\) be the nonnegative full generator and \(\mathsf H_s=e^{-s\mathcal L}\) its semigroup, keeping the external label fixed. By (3) the two square-root rows at anchors \(x,x'\), with reference \(\rho\), have inner product \(F_m(x,x')\). Thus
 \[
          a_m(s)=\langle \sqrt{\ell_0},\mathsf H_s\sqrt{\ell_0}\rangle_{P}.
 \]
@@ -287,7 +287,7 @@ The last estimate is the chord bound from concavity of \(\log(1+x/11)\) on \([0,
              \log(12/11)\sum_{i=1}^N\gamma_{h_i}(s_i)
                                       \le\log(40 z_{h_0}).          \tag{13}
 \]
-Each heat law in this sum is the original law on its own ring. There is no assumption that a heat semigroup or marginal is unchanged between periods. The recurrence itself uses only one transfer.
+In the failure case \(z_{h_0}\ge z_{h_N}>0\), so its logarithm is defined. Each heat law in this sum is the original law on its own ring. There is no assumption that a heat semigroup or marginal is unchanged between periods. The recurrence itself uses only one transfer.
 
 **One physical reference.** Take \(h_0=b_0 M,\ h_N=n=LM,\ L=b_0+2N\), with \(b_0\) a fixed positive integer and \(b_0M\) even. Let all \(k_i=M\). The heat time is \(M^2/(c_{\rm sh}t)\) for every test. If the separate smaller geometry satisfies \(K(b_0M,b_0M,t)\le B_0\) for a common \(0<B_0<\infty\), YM-R165 (1) gives
 \[
@@ -295,9 +295,9 @@ Each heat law in this sum is the original law on its own ring. There is no assum
                                  \le(2L/b_0-1)^3B_0 .
 \]
 Thus a failure forces the sum in (13) before its prefactor to be at most
-\(\log(40(2L/b_0-1)^3B_0)/\log(12/11)=O_{b_0,B_0}(\log L)\). Any common positive lower bound on the **average** of these fractions at arbitrarily large fixed eligible \(L\) suffices for a hit, provided it and the reference bound hold simultaneously along arbitrarily fine eligible meshes at each such \(L\). Choose one such \(L\) large enough that the lower bound on the sum violates (13). The conclusion is then \(K(LM,LM,t)<1/20\) along those meshes at that fixed multiplier. No change to the bare parameter is allowed between the two spatial sizes.
+\(\log(40(2L/b_0-1)^3B_0)/\log(12/11)=O_{b_0,B_0}(\log L)\). Any common positive lower bound on the **average** of these fractions at arbitrarily large fixed eligible \(L\) suffices for a hit, provided it and the reference bound hold simultaneously along arbitrarily fine eligible meshes at each such \(L\). For a common lower bound \(\eta>0\) on the average, choose one such \(L\) with \(\eta(L-b_0)\log(12/11)/2>\log(40(2L/b_0-1)^3B_0)\). The conclusion is then \(K(LM,LM,t)<1/20\) along those meshes at that fixed multiplier. No change to the bare parameter is allowed between the two spatial sizes.
 
-**No reference.** Take \(n=h_N=m=LM\), \(t\asymp\log M\), at one fixed multiplier. Choose
+**No reference.** Take \(n=h_N=m=LM\) even, \(t\asymp\log M\), at one fixed multiplier. Choose
 \(N=\lceil A_0\log m\rceil,\ k=\lfloor m/(4N)\rfloor,\ h_i=m-2k(N-i)\).
 Eventually \(k\ge1,\ h_0\ge m/2\). Each step kernel is between \(e^{-12tV}\) and one for \(V=(2m)^3\), since each magnetic or electric list has \(3V\) faces and each price is at most two. The constant trial gives \(\|T\|\ge e^{-12tV}\), and \({\rm Tr}\,T=\int T(x,x)d\sigma(x)\le1\) by the positive continuous kernel trace formula. Thus \(z_{h_0}\le z_1\le12tV\). If on an arbitrarily fine sequence the average at \(s=k^2/(c_{\rm sh}t)\) is at least \(\eta>0\), and \(A_0\eta\log(12/11)>3\), (13) fails eventually there. This uses a heat time of order \(m^2/(t\log^2m)\). The reference-free conclusion requires this shorter time estimate. A fixed positive fraction of \(m^2/t\) cannot be substituted using monotonicity in the needed direction.
 
@@ -355,7 +355,7 @@ Also \(z_{m-2k}-z_m\ge(e^{2k\omega}-1)/(e^{m\omega}-1)\) by \(-\log(1-u)\ge u\).
    \le\frac{st}{mk}+\frac{\sqrt{st}}k
    \le\frac12+\frac{st}{k^2} .
 \]
-Here use \(\sin(\pi j/m)\ge2j/m\) to the midpoint, then bound the decreasing sum by its integral from zero. The last inequality uses \(2k<m\). Thus this scalar check supports the direction and scale of the shift with room in the constants. Products add both log quantities. This calculation does not apply the compact Wilson theorem to noncompact variables.
+Here use \(\sin(\pi j/m)\ge2j/m\) to the midpoint, then bound the decreasing sum by its integral from zero. The last inequality uses \(st/(mk)\le st/(2k^2)\) and \(\sqrt{st}/k\le1/2+st/(2k^2)\). Thus this scalar check supports the direction and scale of the shift with room in the constants. Products add both log quantities. This calculation does not apply the compact Wilson theorem to noncompact variables.
 
 ## Not done / not checked
 
