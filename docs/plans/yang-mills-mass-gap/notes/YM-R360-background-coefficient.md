@@ -7,7 +7,7 @@ Use the periodic four-dimensional fundamental \(SU(2)\) Wilson conventions of YM
        \mathscr V=\{x:\ D_1^*x=0,\ \sum_z x_{z,i}=0\},\qquad
        (D_1\xi)_{z,i}=\xi_z-\xi_{z+i}
 \]
-of imaginary quaternion link fields. The chart is \(U_{z,i}=g_z e^{x_{z,i}}e^{a_i} g_{z+i}^{-1}\), with one pinned gauge site, counting metrics and metric \(\sqrt W\,|da|\) on the four constants. Take
+of imaginary quaternion link fields. The chart is \(U_{z,i}=g_z e^{x_{z,i}}e^{a_i} g_{z+i}^{-1}\), with one pinned gauge site, counting metrics and length element \(\sqrt W\,|da|\) on the four constants. The latter gives the raw factor \(W^6\,da\). The \(W^3\) in (2) is after extracting a separate common factor, as in YM-R362 Section 3. Take
 \[
           \mathcal A=\{a:\ \max_i N_i |a_i|<0.55\pi,\quad
                           b\,{\rm dist}(a,\mathcal C)<\kappa\}
@@ -29,7 +29,7 @@ We propose, uniformly for \(b\) sufficiently large,
 \]
 The first estimate includes noncollinear backgrounds in the indicated tube.
 
-For \(b\le C_0\sqrt t\) with any fixed \(C_0>0\) and \(t\) large, let \(z=tS_a(0)\), \(L_a=W^{3/2}D_N^3J(a,0)/\sqrt{\det Q_a}\), with \(D_N\) the reduced ordinary scalar Laplacian determinant, and \(e_a=(W/t)(\beta_N(a)-\beta)\). Then
+For \(b_0\le b\le C_0\sqrt t\), with \(b_0\) sufficiently large as in (1) and any fixed \(C_0>0\) and \(t\) large, let \(z=tS_a(0)\), \(L_a=W^{3/2}D_N^3J(a,0)/\sqrt{\det Q_a}\), with \(D_N\) the reduced ordinary scalar Laplacian determinant, and \(e_a=(W/t)(\beta_N(a)-\beta)\). Then
 \[
  \begin{aligned}
       \sup_{\mathcal A}|e_a| &\le C b^2/t,\\
@@ -63,7 +63,7 @@ Write \(G=G_a\). The Wick contractions in \(W\beta_N(a)\) can be written
                    +\tfrac1{12}(S^{(3)}\otimes S^{(3)}):G^{\otimes 3}.
                                                                          \tag{4}
 \]
-Here \(J_2\) in a contraction denotes its symmetric matrix with the Taylor factor included. The quartic has three pairings. In the cubic term **every line joins the two vertices**. Contracting a pair inside one quadratic gradient would force its output to frequency zero by translation invariance, killed by the middle \(G\). The other two pairings, the two factors \(1/2\) in the gradients and the factor \(1/6\) give \(1/12\). The three lines can now be permuted freely by symmetry of the full third derivative. In particular no projected vertex is differentiated in the estimates below.
+Here \(J_2\) in a contraction denotes its symmetric matrix with the Taylor factor included. The quartic has three pairings. In the cubic term **every line joins the two vertices**. The discarded pairing contracts both quadratic gradients internally. Each resulting output would be at frequency zero by translation invariance and is killed by the middle \(G\), since \(G_a(0)=0\) for all these backgrounds. The other two pairings, the two factors \(1/2\) in the gradients and the factor \(1/6\) give \(1/12\). The three lines can now be permuted freely by symmetry of the full third derivative. In particular no projected vertex is differentiated in the estimates below.
 
 Use angles \(k_i=2\pi j_i/N_i\), \(r(k)=|z(k)|\), \(z_i(k)=1-e^{{\rm i} k_i}\), on the angle torus. Write \(\langle\cdot\rangle_k\) for uniform grid average and \(\int \cdot\,dk\) for normalized continuous Haar. As in YM-R340 (2), (4) divided by \(W\) is a sum of normalized double averages over \(k,p\). In order, the types of summands, including the two Jacobian types, are
 \[
@@ -76,7 +76,7 @@ Use angles \(k_i=2\pi j_i/N_i\), \(r(k)=|z(k)|\), \(z_i(k)=1-e^{{\rm i} k_i}\), 
 \]
 Here \(K_j=M_j M(a,0)^{-1}\) for the homogeneous terms \(M_j\) of (3), \(F,F'\) denote the convolution symbols in these matrices, and \(V,\widetilde V\) are the collected cubic tensors. The notation suppresses fixed internal contractions, smooth bounded coefficients, signs of arguments and translation phases. The list includes the actual constant-array inverse at \(p=0\) in (3), with those symbols bounded there. Each covariance vanishes at zero. The convolution and phase conventions are the ones obtained by expanding (3) and the local action. We will use that the same polynomial expression with one external pair left uncontracted can be evaluated on constant arrays.
 
-Mark in turn each occurrence of \(G\) in (4). Write \(k\) for the frequency of the marked line and \(p\) for one remaining independent frequency as in (5), using the bijective linear changes of variables and sign changes of YM-R340 Section 3. Remove the marked \(G(k)\), leaving its two ambient indices open. Add the resulting matrices with the coefficients of (4), and denote their sum by \(M_a^{\rm ext}(k,p)\). Use the matrix convention in which insertion of a Hermitian multiplier \(H(k)\) contracts by \({\rm Re\,Tr}(H(k)M_a^{\rm ext}(k,p))\), abbreviated \(H:M_a^{\rm ext}\). We may take the Hermitian part and symmetrize under \((k,p)\mapsto(-k,-p)\) with complex conjugation. These operations preserve the averaged contraction because \(G(-k)=\overline{G(k)}\), also after real background differentiation. They make the \(p\)-average a real symmetric matrix at \(k=0\).
+The marked form is the directional derivative in \(G\) of the contracted polynomial (4). Do not differentiate the uncontracted Gaussian rule with additional zero-mode covariance. Mark in turn each occurrence of \(G\) in (4). Write \(k\) for the frequency of the marked line and \(p\) for one remaining independent frequency as in (5), using the bijective linear changes of variables and sign changes of YM-R340 Section 3. Remove the marked \(G(k)\), leaving its two ambient indices open. Add the resulting matrices with the coefficients of (4), and denote their sum by \(M_a^{\rm ext}(k,p)\). Use the matrix convention in which insertion of a Hermitian multiplier \(H(k)\) contracts by \({\rm Re\,Tr}(H(k)M_a^{\rm ext}(k,p))\), abbreviated \(H:M_a^{\rm ext}\). We may take the Hermitian part and symmetrize under \((k,p)\mapsto(-k,-p)\) with complex conjugation. These operations preserve the averaged contraction because \(G(-k)=\overline{G(k)}\), also after real background differentiation. They make the \(p\)-average a real symmetric matrix at \(k=0\).
 
 For clarity, this is the coefficient of a **single replacement** of a covariance, with one contribution from each possible line. It is not a formula for the original unmarked integral. For instance the terms in the second derivative of \(\beta_N(a)\) in which both derivatives hit the same \(G\) sum to
 \[
@@ -128,7 +128,7 @@ The right side has an integrable \(O(|c|^2 r(p)^{-2})\) singularity. Its continu
           \|\mathfrak M_{N,0}(0)\|\le C b^{-2},\qquad
                         \int M_0^{\rm ext}(0,p)\,dp=0 .             \tag{10}
 \]
-The integral uses the continuous formulas off \(p=0\). The second identity follows also by taking the limit of the first, since the integrand is smooth away from zero, bounded by \(C r(p)^{-2}\) there, and the zero-mode conventions in the discrete average have bounded value at \(k=p=0\). These assertions follow directly from (5), with one covariance removed and the joint zero of the cubic tensors used as in Section 3.
+The integral uses the continuous formulas off \(p=0\). For the second identity take the limit of the first. Away from zero \(M_0^{\rm ext}(0,p)\) is independent of the grid, and reindexing or conjugation in the contraction requires only equality after averaging. The grid limit equals the displayed integral, since the integrand is smooth away from zero, bounded by \(C r(p)^{-2}\) there, and the zero-mode conventions in the discrete average have bounded value at \(k=p=0\). These assertions follow directly from (5), with one covariance removed and the joint zero of the cubic tensors used as in Section 3.
 
 ### 3. The marked form is small at low momentum
 
@@ -184,7 +184,7 @@ For an individual summand of (5) with arguments \(q_i\), isolate each covariance
            \psi(u)=1\ \ (u\le1/16),\qquad
            \psi(u)=0\ \ (u\ge1/8),                                  \tag{15}
 \]
-using a fixed smooth \(\psi\in[0,1]\). Include a weight only for an occurrence of \(G\). These weights have disjoint nonzero regions. Use zero if a denominator vanishes with positive numerator, one if the numerator vanishes and all denominators are positive. At the common zero assign all weights zero, since each original grid summand contains a vanishing \(G(0)\). After taking off the sum of the weighted parts, call the rest the residual. Use the same partition in the continuous integral away from its null singular sets. All full covariance factors at zero on the grid retain their actual values.
+using a fixed smooth \(\psi\in[0,1]\). Include a weight only for an occurrence of \(G\). These weights have disjoint nonzero regions. Use zero if a denominator vanishes with positive numerator, one if the numerator vanishes and all denominators are positive. At the common zero assign all weights zero, since each original grid summand contains a vanishing \(G(0)\). For an original summand \(H\) the residual is \(H(1-\sum_{i:\,G}\chi_i)\). Use the same partition in the continuous integral away from its null singular sets. All full covariance factors at zero on the grid retain their actual values.
 
 The residual has grid error at most \(C\varepsilon^3\log(2b)\). Here are the details. Away from singular sets, with \(m_1,h_1\) the minimum and maximum of the **unfloored** radii, its absolute derivatives of orders \(0\le j\le3\) are bounded by
 \[
@@ -192,7 +192,7 @@ The residual has grid error at most \(C\varepsilon^3\log(2b)\). Here are the det
 \]
 For comparable radii the ordinary estimate is \(C h_1^{-4-j}\) by (11), the cubic factors and the derivative bounds for (15). The ratio transitions are in comparable radii, since in a three-argument term the second-largest radius is comparable to the largest. With a sufficiently small isolated covariance radius the residual vanishes. With a sufficiently small isolated \(F\) radius, that factor has order at most one and the other factors have total order at most three. This proves (16). The order-zero bound holds on the grid with floored radii also at collisions, since an actual zero covariance kills the product and a zero-frequency \(F\) is bounded.
 
-Cut off the residual near **each** zero argument with the smooth cutoff used after (11). The continuous loss is at most \(C\varepsilon^3\) by (16). Indeed for a smallest radius \(r_i\le2\varepsilon\) use the pair bound \(C{\bf1}_{r_i\le2\varepsilon}r_i^{-1}r_j^{-3}\) with a distinct largest slot, sum over possible pairs, and integrate using independence of each pair. The grid loss is at most the same order by the floored version and \(W^{-1}\varepsilon^{-1}=O(\varepsilon^3)\). After cutoff (16) holds with floored radii everywhere, since cutoff derivatives cost at most an additional inverse smallest floored radius each. For order three the average of cell suprema is at most \(C\log(2b)\) by the bound with pairs \(d_i^{-4}d_j^{-3}\) at the centers. Apply (14). This argument includes the pure constant-array terms in (3), which may occur only on the grid.
+Cut off the residual near **each** zero argument with the smooth cutoff used after (11). The continuous loss is at most \(C\varepsilon^3\) by (16). Indeed for a smallest radius \(r_i\le2\varepsilon\) use the pair bound \(C{\bf1}_{r_i\le2\varepsilon}r_i^{-1}r_j^{-3}\) with a distinct largest slot, sum over possible pairs, and integrate using independence of each pair. In the comparable case any other slot serves up to a constant. A cell in \(k\pm p\) can have twice the original width, which preserves comparability of radii floored at \(\varepsilon\). The grid loss is at most the same order by the floored version and \(W^{-1}\varepsilon^{-1}=O(\varepsilon^3)\). After cutoff (16) holds with floored radii everywhere, since cutoff derivatives cost at most an additional inverse smallest floored radius each. For order three the average of cell suprema is at most \(C\log(2b)\) by the bound with pairs \(d_i^{-4}d_j^{-3}\) at the centers. Apply (14). This argument includes the pure constant-array terms in (3), which may occur only on the grid.
 
 ### 5. Integrate the other momentum before the final quadrature
 
@@ -233,7 +233,7 @@ Use \(y_i=W^{1/4}{\rm Im}(e^{a_i})\). On the fixed angle caps the \(y\)'s lie in
                                                 \frac{b^2}t |y|^2\right).
                                                                          \tag{18}
 \]
-This is bounded in the indicated range and \(|e^{e_a}-1|\le C_{C_0}|e_a|\). As in YM-R340 Section 5, the determinant comparison YM-R326 (2) gives
+In particular \(\sup |e_a|\le C C_0^2\) for sufficiently large \(t\) at fixed \(C_0\). The exponential comparison constant may grow like \(C e^{C C_0^2}\) and \(|e^{e_a}-1|\le C_{C_0}|e_a|\). As in YM-R340 Section 5, the determinant comparison YM-R326 (2) gives
 \((1+z)e^{-z}L_a\le C e^{-z/2}\), since \(\log^2(2b)/t\) is bounded. On the containing ball the integral of the latter factor in \(y\) is \(O(t^{-3}\log t)\) and with the additional \(|y|^2\) is \(O(t^{-3})\). Indeed choose a largest vector of length \(u\), giving the radial factor \(C u^2 du\). The other three longitudinal coordinates cost at most \(C u^3\) and their six transverse coordinates contribute at most \(C\min(u^6,(t u^2)^{-3})\). Split at \(t^{-1/4}\). This proves (2).
 
 For example let \(w_0\) be the fixed smooth handle weight used in YM-R346 (6). Conditional on the angular calculation of YM-R346 Section 2 and YM-R162, which uses the bounded support and twist estimates at the stated aspect ratios, one obtains for the two boxes there
