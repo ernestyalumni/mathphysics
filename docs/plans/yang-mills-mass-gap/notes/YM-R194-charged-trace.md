@@ -142,7 +142,7 @@ Let \(b\) be the time length of each collar and \(d=m/2-b\ge1\). Place them by t
 \]
 The denominator on division is the original \(S(m)\). No short-period neutral trace has to be small.
 
-To prove this put \(A=T^d\), \(A_e=T^dP_e\), and order the outer slices \(u_1,x,y,u_2\), with collars \(u_1\) to \(x\) and \(y\) to \(u_2\). Multiply the ordinary unnormalized path weights within the collars, including the two half magnetic factors per step, by
+To prove this put \(A=T^d\), \(A_e=T^dP_e\), and order the outer slices \(u_1,x,y,u_2\), with collars \(u_1\) to \(x\) and \(y\) to \(u_2\). For each collar separately divide its ordinary path weight, including the two half magnetic factors per step, by \(\lambda_0^b\), where \(\lambda_0\) is the top eigenvalue of the raw transfer. Multiply the resulting two weights by
 \[
                            A(x,y) A(u_2,u_1).
 \]
@@ -256,7 +256,7 @@ For \(h_i\) flipping just direction \(i\), let
 \[
  r_i=\operatorname{Tr}(T^m U_{h_i})/S(m).
 \]
-This is the ratio of the singly twisted to the ordinary partition integral. In the trace, identify the last spatial slice with the flipped first slice. The magnetic weight stays fixed and the corresponding time-space plaquettes in the last step acquire the center sign. By the projectors in section 1, \((1-r_i)/2\) is exactly the probability that the electric character contains \(i\). Thus
+This is the ratio of the singly twisted to the ordinary partition integral. In the trace, identify the last spatial slice with the flipped first slice. The magnetic weight stays fixed and the corresponding time-space plaquettes in the last step acquire the center sign. By the projectors in section 1, \((1-r_i)/2\) is exactly the spectral probability that the electric character contains \(i\), with sector weights \({\rm Tr}(T^m P_e)/S(m)\). Thus
 \[
  \tfrac12(1-r_1)\le p_{\rm ch}(m)
  \le \tfrac12\sum_{i=1}^3(1-r_i)=\tfrac32(1-r_1)
