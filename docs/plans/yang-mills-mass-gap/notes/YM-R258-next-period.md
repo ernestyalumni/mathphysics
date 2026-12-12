@@ -28,7 +28,7 @@ Thus the reference can be the change from \(m\) to \(m+1\), with the top state n
 \]
 Use \(x_+=\max(x,0)\) and \(0^0=1\) here. In particular \(b=r\) needs no slope. For a positive exponent and \(\delta\ge p_*\) the tests are vacuous. Both estimates have versions using typical slices.
 
-At bounded next-period slope \(D=m\log(S_m/S_{m+1})\) on fine meshes the exponential price in (1) is \(D/(2p_*)+o(1)\) on the log scale. Its coefficient is between \(20\) and \(20.26\) by \(1/40-1/3200\le p_*<1/40\). Even among strictly positive finite transfers a universal coefficient below \(20\) fails for this observable. The exponential filter of YM-R254 allows slope bounds growing sublinearly in the physical multiplier, subject to a low-energy projection estimate.
+At bounded next-period slope \(D=m\log(S_m/S_{m+1})\) on fine meshes the exponential price in (1) is \(D/(2p_*)+o(1)\) on the log scale. Its coefficient is between \(20\) and \(20.26\) by \(1/40-1/3200\le p_*<1/40\). When \(D\to\infty\) and \(D^2/m\to0\), a universal test \(M_m<C e^{-\beta D}\) with fixed \(C>0,\ \beta<20\) fails even among strictly positive finite transfers. The logarithmic expansion still has error \(o(1)\) in that regime. The exponential filter of YM-R254 allows slope bounds growing sublinearly in the physical multiplier, subject to a low-energy projection estimate.
 
 ## Labels
 
@@ -65,7 +65,7 @@ Indeed \(0\preceq t_{n/2}\preceq t_r\) by the transfer spectrum. This order also
 \]
 One may project onto finitely many components and use bounded convergence. The infimum over \(c\) is attained at \(\mu_j f\), so the covariances are nonnegative. Comparing at \(c=\mu_m f\) gives (3). In fact if \(S_m>S_n\), completing the square in the difference of the two forms improves the coefficient of the squared distance to \(S_m S_n/(S_m-S_n)\). If the two masses coincide, testing all \(c\) forces the means to agree.
 
-Two conventions matter for mixtures. For a bounded family of features with an independent common mixing law, apply (3) separately and integrate, or take the Hilbert space of square-integrable functions of the label. The minimizing vector may depend on that label. For a mixture of kernels \(\sum_l a_l B_{n_l}\) with even \(n_l\ge m,\ a_l\ge0,\ \sum a_l\le1\), domination by \(B_m\) still holds. If its total mass is positive, the minimizing constant for a common \(f\) is the average of \(\mu_{n_l} f\) with weights proportional to \(a_l S_{n_l}\). Its minimized form is the sum of \(a_l S_{n_l}{\cal M}_{n_l}(f)\) plus the weighted sum of squared distances of those means from their average. This follows by expanding the displayed identity before taking the infimum. Dropping this extra term is a lower bound. A period-dependent law of the feature label cannot be changed for free.
+Two conventions matter for mixtures. For a bounded family of features with an independent common mixing law, apply (3) separately and integrate, or take the Hilbert space of square-integrable functions of the label. The minimizing vector may depend on that label. For a mixture of kernels \(\sum_l a_l B_{n_l}\) with even \(n_l\ge m,\ a_l\ge0,\ \sum a_l\le1\), domination by \(B_m\) still holds. If its total mass is positive, the minimizing constant for a common \(f\) is the average of \(\mu_{n_l} f\) with weights proportional to \(a_l S_{n_l}\). Its minimized form is the sum of \(a_l S_{n_l}{\cal M}_{n_l}(f)\) plus the sum of squared distances of those means from their average with unnormalized weights \(a_lS_{n_l}\). This follows by expanding the displayed identity before taking the infimum. Dropping this extra term is a lower bound. A period-dependent law of the feature label cannot be changed for free.
 
 ### 2. Three squares and the intermediate period
 
@@ -205,7 +205,7 @@ Indeed \(z_n^2p_n=(S_n/S_m)((S_n-1)/S_m)\). In its lower bound the two bases fro
             \frac{2}{1-\eta}+\frac{2}{p-\eta}
                     \le\frac1{p_*-\eta}
 \]
-and \(\prod(1-x_i)\ge1-\sum x_i\) for \(0\le x_i\le1\). If \(B=0\) the comparison is immediate, including \(u=0\) by convention. The estimate for \(z_n^2\) uses \(4/(1-\eta)\le1/(p_*-\eta)\). Since \(\eta<1/40\) and \(p\ge1/2\), each resulting lower bound exceeds \(HB^u/32\) when \(B^u>0\). This proves all of (7), using \(b=m\) for the first line. The second marginal condition on \(E\) in (7) cannot simply be ignored in (9). One sufficient check is \(\mu_m(E^c)\le z_n/128\), since \(t_n(y,y)\le t_m(y,y)\).
+and \(\prod(1-x_i)\ge1-\sum x_i\) for \(0\le x_i\le1\). If \(B=0\) and \(u>0\) the claimed lower bounds vanish. At \(u=0\) one has \(n=m,\ z_n=1,\ p_n=p\) and \(B^0=1\). The estimate for \(z_n^2\) uses \(4/(1-\eta)\le1/(p_*-\eta)\). Since \(\eta<1/40\) and \(p\ge1/2\), each resulting lower bound exceeds \(HB^u/32\) when \(B^u>0\). This proves all of (7), using \(b=m\) for the first line. The second marginal condition on \(E\) in (7) cannot simply be ignored in (9). One sufficient check is \(\mu_m(E^c)\le z_n/128\), since \(t_n(y,y)\le t_m(y,y)\).
 
 ### 5. Choosing the comparison period and normalizing the price
 
@@ -225,7 +225,7 @@ There are finite comparisons avoiding exact knowledge of \(\lambda_0\). For an a
                      =\log Q_b+\frac{m-b}v\log S_v .
  \end{split}                                                       \tag{10}
 \]
-These are upper bounds. Use \(1-e^{-D^{(v)}/m}\) in place of \(\delta\) in the sufficient tests. Likewise the bound on \(\delta(y)\) obtained by replacing \(\lambda_0\) in \(1-T^{m+1}(y,y)/(\lambda_0 T^m(y,y))\) by \(Z_v^{1/v}\) has excess at most \((\log S_v)/v\) at every slice. For the Wilson normalization with each plaquette action in \([0,2t]\), the projected transfer kernel lies between \(e^{-12tV}\) and one at spatial volume \(V=(2m)^3\). This uses three spatial and three temporal plaquettes per site per step, with the spatial price split between the endpoints. Thus \(Z_2\le1,\ \lambda_0\ge e^{-12tV}\) by the constant trial vector, and \(\log S_v\le\log S_2\le24tV\). In particular \(v\ge24mtV/\xi\) suffices for excess at most \(\xi>0\) in either line of (10). This is a finite comparison at fixed spatial size. It gives no automatic estimate of a ratio at that accuracy.
+These are upper bounds for the full-slice prices. Formula (10) does not compute a localized \(Q_b(E)\). Use \(1-e^{-D^{(v)}/m}\) in place of \(\delta\) in the sufficient tests. Likewise the bound on \(\delta(y)\) obtained by replacing \(\lambda_0\) in \(1-T^{m+1}(y,y)/(\lambda_0 T^m(y,y))\) by \(Z_v^{1/v}\) has excess at most \((\log S_v)/v\) at every slice. For the Wilson normalization with each plaquette action \(t(1-\operatorname{ReTr}(U_p)/2)\in[0,2t]\), the projected transfer kernel lies between \(e^{-12tV}\) and one at spatial volume \(V=(2m)^3\). This uses three spatial and three temporal plaquettes per site per step, with the spatial price split between the endpoints. Thus \(Z_2\le1,\ \lambda_0\ge e^{-12tV}\) by the constant trial vector, and \(\log S_v\le\log S_2\le24tV\). In particular \(v\ge24mtV/\xi\) suffices for excess at most \(\xi>0\) in either line of (10). This is a finite comparison at fixed spatial size. It gives no automatic estimate of a ratio at that accuracy.
 
 ### 6. The physical multiplier and the field filter
 
@@ -252,7 +252,7 @@ Take \(m=LM\) even, \(t\sim a_0\log M\) with \(a_0>0\), and \(\Lambda=c t/M^2\) 
         e^{A(L)/(2p_*)}\limsup_M D_s(h_m)\longrightarrow0
                                    \quad (L\longrightarrow\infty).
 \]
-The inner limits use those same meshes. Since \(\delta=1-e^{-D/m}\), at fixed \(L\)
+The inner limits use those same meshes. Here \(s=\lfloor\sqrt c L/16\rfloor\) when using (11), and a fixed positive integer for the polynomial bound. Since \(\delta=1-e^{-D/m}\), at fixed \(L\)
 \[
           \liminf_M(1-\delta/p_*)_+^{m/2}
                            \ge e^{-A(L)/(2p_*)} .
@@ -261,7 +261,7 @@ This follows by Taylor expansion with error \(O_L(1/m)\) in the log. With the ch
 \[
                   A(L)/(2p_*)-\sqrt c L/64\longrightarrow-\infty .
 \]
-The other two errors of (11) decay faster than its first. In particular \(A(L)=o(L)\) suffices on the slope side. For a fixed \(s\) one can instead require \(A(L)/(2p_*)-(2s+1)\log L\to-\infty\). These conditions give (1) for arbitrarily fine meshes at some fixed sufficiently large multiplier. At \(s=1\) only the zero temporal harmonic enters. The localized slope version uses an upper bound for \(m\delta_G\) and replaces \(p_*\) by \(p_*-\eta\) in the exponential cost for fixed \(\eta<p_*\). The prefactor \(H>0\) stays fixed. For (2), if \(b/m\to\gamma\in[1/2,1]\) at fixed \(L\), the corresponding slope cost in the log is \((\gamma-1/2)A(L)/p_*\) in addition to a bound on \(\log Q_b\).
+The other two errors of (11) decay faster than its first. In particular \(A(L)\le\kappa L\) with \(\kappa<p_*\sqrt c/32\) suffices on the slope side. For a fixed \(s\) one can instead require \(A(L)/(2p_*)-(2s+1)\log L\to-\infty\). These conditions give (1) for arbitrarily fine meshes at some fixed sufficiently large multiplier. At \(s=1\) only the zero temporal harmonic enters. The localized slope version uses an upper bound for \(m\delta_G\) and replaces \(p_*\) by \(p_*-\eta\) in the exponential cost for fixed \(\eta<p_*\). The prefactor \(H>0\) stays fixed. For (2), if \(b/m\to\gamma\in[1/2,1]\) at fixed \(L\), the corresponding slope cost in the log is \((\gamma-1/2)A(L)/p_*\) in addition to a bound on \(\log Q_b\).
 
 ### 7. A lower limit on the universal exponent
 
@@ -274,7 +274,7 @@ Use \(N\) independent binary coordinates with uniform reference and one-coordina
  \log(S_r/S_m)&\sim\sqrt{c_0N}.
  \end{split}
 \]
-Indeed \(m(1-\alpha)=\log(N/c_0)+O((\log N)^2/m)\), and the expansion of the logarithm in \(a(1-\alpha)/(1+a)\) gives the second line. All one-slice marginals are uniform. The opposite pair has independent coordinate pairs with correlation \(\rho=2\sqrt a/(1+a)\), by squaring the kernel of \(T^r\) and normalizing. Since \(F_m\) is the product of the factors \((1+a yv)/(1+a)\),
+Indeed \(m(1-\alpha)=\log(N/c_0)+O((\log N)^2/m)\), and expanding \(-\log(1-a(1-\alpha)/(1+a))=\log((1+a)/(1+a\alpha))\) gives the second line. All one-slice marginals are uniform. The opposite pair has independent coordinate pairs with correlation \(\rho=2\sqrt a/(1+a)\), by squaring the kernel of \(T^r\) and normalizing. Since \(F_m\) is the product of the factors \((1+a yv)/(1+a)\),
 \[
                   M_m=\frac{(1+a\rho)^N-1}{(1+a)^N}
                        \sim\frac{2 c_0^{3/2}e^{-c_0}}{\sqrt N} .
