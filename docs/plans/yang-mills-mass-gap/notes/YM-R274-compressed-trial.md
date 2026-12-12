@@ -24,9 +24,9 @@ The retained test can alternatively use \(\epsilon\ge\|(I-P)\Phi\|_2^2\) in \([0
                          -\sqrt{(1-c)\epsilon}\right)_+^2 .
     \quad}                                                         \tag{2}
 \]
-One can take \(c=1-\eta\), or \(c=\exp[-I(X{:}Z\mid U)/2]\), or a bound using a single binary experiment below. Both (1) and (2) permit a retained trial heat test with a spectral cutoff. For a spatial forest followed by selected chord variables the trial cost for \(\Phi\) has an upper bound by the signed single-crossing statistic of YM-R266 **restricted to the retained chords**. The other variables need no trial score. The information lost in dropping them is charged by \(\eta\) or a corresponding affinity bound.
+One can take \(c=1-\eta\), or \(c=\exp[-I(X{:}Z\mid U)/2]\), or a bound using a single binary experiment below. Both (1) and (2) permit a retained trial heat test with a spectral cutoff. For a spatial forest followed by selected chord variables the trial cost for \(\Phi\) has an upper bound by the signed single-crossing statistic of YM-R266 **restricted to the retained chords**. The last statement controls \(\Phi\) in (2). It cannot be used as a direct estimate of the derivative energy of \(J\) in (1). The other variables need no trial score. The information lost in dropping them is charged by \(\eta\) or a corresponding affinity bound.
 
-For a massive scalar control, retaining only a number of real Fourier modes bounded independently of the mesh suffices. Forgetting one independent slow sign can spoil the conclusion even with zero retained leakage. Thus a retained-space estimate alone cannot be used as a certificate in this generality.
+In the massive scalar control a bounded number of retained Fourier modes suffices at large multiplier, even zero modes retained in total. This verifies the normalization without demonstrating an advantage of retention. Forgetting one independent slow sign can spoil the conclusion even with zero retained leakage. Thus a retained-space estimate alone cannot be used as a certificate in this generality.
 
 ## Labels
 
@@ -61,7 +61,7 @@ Here the variance uses squared Hilbert norm. In particular no independence of ob
 
 For (2) put \(b=\langle J,\Phi\rangle\). Equation (3) gives \(1-\eta\le b\le1\), and
 \(\|J-\Phi\|_2^2=2-\eta-2b\le\eta\).
-The projection \(P\) on kernels has range \(\{\phi(u)v(z)\}\). If \(P\Phi\ne0\), its normalization \(e=P\Phi/\|P\Phi\|_2\) has overlap \(\|P\Phi\|_2\ge\sqrt{1-\epsilon}\) with \(\Phi\), and its component orthogonal to \(\Phi\) has norm at most \(\sqrt\epsilon\). Also \(\|J-b\Phi\|_2^2=1-\eta-b^2\le b(1-b)\). It follows that
+The projection \(P\) on kernels has range \(\{\phi(u)v(z)\}\). If \(P\Phi\ne0\), its normalization \(e=P\Phi/\|P\Phi\|_2\) has overlap \(\|P\Phi\|_2\ge\sqrt{1-\epsilon}\) with \(\Phi\), and its component orthogonal to \(\Phi\) has norm at most \(\sqrt\epsilon\). Since \(J-b\Phi\) is orthogonal to \(\Phi\), only the perpendicular part of \(e\) pairs with that residual. Also \(\|J-b\Phi\|_2^2=1-\eta-b^2\le b(1-b)\). It follows that
 \[
             \|P J\|_2\ge
           \left(b\sqrt{1-\epsilon}-\sqrt{b(1-b)\epsilon}\right)_+ .
@@ -85,14 +85,14 @@ Let an independent fair bit select the two laws just described, and denote its m
       [(1+x)\log(1+x)+(1-x)\log(1-x)]/2
                                   \le1-\sqrt{1-x^2}
 \]
-follows by integrating \(x\le\operatorname{arctanh}x\le x/\sqrt{1-x^2}\) on the positive interval, then using evenness. Thus \(c=(1-2I_{\rm bit})_+\) is allowed in (2). Unlike the ordinary length experiment of YM-R263, the second draw here erases dependence at the **same** ring length.
+follows by integrating \(x\le\operatorname{arctanh}x\le x/\sqrt{1-x^2}\) on the positive interval, then using evenness and \(x^2\ge1-\sqrt{1-x^2}\). Thus \(c=(1-2I_{\rm bit})_+\) is allowed in (2). Unlike the ordinary length experiment of YM-R263, the second draw here erases dependence at the **same** ring length.
 
 For a deterministic coordinate split \(X=(U,V')\) with product reference, there is a conditional derivative alternative. Suppose the mean-square conditional variance bound
 \[
     \mathbb E\,{\rm Var}(H_X\mid U)
               \le C_{\rm fast}\,\mathbb E\|\nabla_{V'}H_X\|_2^2     \tag{5}
 \]
-holds for these particular rows. Uniform conditional Poincaré inequalities would suffice. With ordinary link or forest coordinates as in Section 4, differentiation of \(H_x\) gives
+holds for these particular Hilbert-valued rows in the indicated coordinates with square-integrable derivatives. Uniform conditional Poincaré inequalities would suffice. With ordinary link or forest coordinates as in Section 4, differentiation of \(H_x\) gives
 \[
         \mathbb E\|\nabla_{V'}H_X\|_2^2
         =\mathbb E|g_{V'}(X,Z)-b_{V'}(X)|^2 .
@@ -101,7 +101,7 @@ Here \(g_{V'}=\nabla_{V'}\log k(X,Z)\) and \(b_{V'}=\nabla_{V'}\log a(X)\). They
 
 ### 3. Trial heat on the retained space
 
-Take any nonnegative self-adjoint trial generator \(L\) on the retained space with a specified unit vector \(\phi\) at zero, and denote the projection onto that vector by \(P\). One may restrict to an invariant subspace containing the columns under test. For \(F=J\) or \(\Phi\), put
+Take any nonnegative self-adjoint trial generator \(L\) on the retained space with a specified unit vector \(\phi\) at zero, and denote the projection onto that vector by \(P\). One may restrict to an invariant subspace containing both the columns under test and the trial vector, with both \(P\) and \(L\) on that subspace. In particular take the trial vector invariant under the root actions when using that sector. For \(F=J\) or \(\Phi\), put
 \[
  {\cal E}_s(F)=\langle F,(I-e^{-s L})F\rangle,\qquad
   E_\Lambda(F)=\|(\mathbf1_{[0,\Lambda)}(L)-P)F\|_2^2 .
@@ -175,7 +175,7 @@ In particular if the ordinary marginal gradient form on the selected space has g
 \[
                          p_{\rm exc}\le\eta(s)-\eta'(s)/\nu_s .       \tag{9}
 \]
-The gap in (9) uses the coordinates of \(s A+\sqrt s G\), including their scale.
+Here one uses only the marginal Poincaré form on Euclidean observation space, applied to the columns of \(J/\phi_s\). Their bounded posterior means and bounded first derivatives for fixed \(s\) give membership in its form domain by smooth cutoff and Gaussian tails. Compactness of the observation space is unnecessary. The gap in (9) uses the coordinates of \(s A+\sqrt s G\), including their scale. On the unrestricted space a linear coordinate test forces \(1/\nu_s\ge s+s^2\operatorname{Var}(A_i)\) for every \(i\). A restricted space may exclude such coordinates.
 
 For the first line, the Gaussian likelihood has log derivative in the observed variable \(u\) equal to \(A-u/s\). Subtract the two marginal scores and include the factor one half from the square root. The information derivative is YM-R202 (1) with \(A\) as the signal. Its proof applies to every bounded \(A\), since the density given \(A\) has drift \(A\) and variance parameter \(s\). For the second line let \(h(u)=\mathbb E[H_X\mid U_s=u]\) and \(b(u)=\mathbb E[A\mid U_s=u]\). Differentiating the posterior gives \(\nabla h=\operatorname{Cov}(H_X,A\mid u)\). Writing \(p=p_{U_s}\), the Gaussian kernel gives
 \[
@@ -190,7 +190,7 @@ The first line of (8) is the familiar information derivative. The second gives a
 
 ### 6. A retained Fourier ball in a massive scalar field
 
-Consider the real periodic Gaussian field with nearest-neighbor precision \(t(-\Delta_{\rm lat}+a^2/M^2)\), \(a>0\), time length \(m=LM\) and spatial lengths \(2m\). Use a real orthonormal spatial Fourier basis, counting the real multiplicities of conjugate pairs. With centered frequency representatives \(k=\pi j/m\) put
+Consider the real periodic Gaussian field with nearest-neighbor precision \(t(-\Delta_{\rm lat}+a^2/M^2)\), \(a>0\), time length \(m=LM\) and three spatial lengths \(2m\). Use a real orthonormal spatial Fourier basis, counting the real multiplicities of conjugate pairs. With centered frequency representatives \(k=\pi j/m\) put
 \[
        2(\cosh\omega_j-1)=a^2/M^2+4\sum_i\sin^2(k_i/2),
                    \qquad d_j=e^{-m\omega_j}.
@@ -226,7 +226,7 @@ On the retained coordinates \(J\) and \(\Phi\) have the same normalized product 
 \]
 Indeed the squared singular weights of the normalized kernels in each retained Hermite basis are \((1-d_j)d_j^l\). The analogous formulas for \(\Phi\) omit the prefactor \(1-\eta\).
 
-Choose \(s=M/t,\ \Lambda=\nu_0\) in (6). The low term above the trial ground vanishes and \(s\nu_0\ge2a\). The heat fraction for \(J\) is therefore at most \(\sum_{j\in A_R}d_j/(1-e^{-2a})\). For \(L,M\ge1\) the bounded frequency range, the elementary sine bounds and the comparison of \(\cosh v-1\) with \(v^2\) on bounded intervals give \(m\omega_j\ge c_a(L+|j|)\). Thus (10) is at most \(C_a e^{-c'_a(L+R)}\), and the retained fraction is at most \(C_a e^{-c'_a L}\). These constants do not depend on the dimension of the omitted space. Taking \(L\) sufficiently large at fixed \(a>0\) meets (1) with the desired threshold. At fixed \(L\), taking \(a\) down to zero instead makes \(d_0\to1\). If the zero mode is omitted its factor in (10) forces \(\eta\to1\). If it is retained the sum of \(\eta\) and the exact leakage in (11) tends to one. No light-mode control is hidden in this calibration.
+Choose \(s=M/t,\ \Lambda=\nu_0\) in (6). The low term above the trial ground vanishes and \(s\nu_0\ge2a\). The heat fraction for \(J\) is therefore at most \(\sum_{j\in A_R}d_j/(1-e^{-2a})\). For \(L,M\ge1\) the bounded frequency range, the elementary sine bounds and the comparison of \(\cosh v-1\) with \(v^2\) on bounded intervals give \(m\omega_j\ge c_a(L+|j|)\). Thus (10) is at most \(C_a e^{-c'_a(L+R)}\), and the retained fraction is at most \(C_a e^{-c'_a L}\). These constants do not depend on the dimension of the omitted space. In fact the empty observation already gives \(p_{\rm exc}\le\eta\le2\sum_j d_j\) at the same exponential order. In the exact bound (1), moving one mode to the retained list replaces its factor \((1-d_j)/\sqrt{1+d_j^2}\) in the lower bound on \(1-p_{\rm exc}\) by \(1-d_j\). For small \(d_j\) the gain is only \(O(d_j^2)\), and the heat upper estimate need not preserve this gain. Taking \(L\) sufficiently large at fixed \(a>0\) meets (1) with the desired threshold. At fixed \(L\), taking \(a\) down to zero instead makes \(d_0\to1\). If the zero mode is omitted its factor in (10) forces \(\eta\to1\). If it is retained the sum of \(\eta\) and the exact leakage in (11) tends to one. No light-mode control is hidden in this calibration.
 
 ### 7. A two-state check on the missing information
 
