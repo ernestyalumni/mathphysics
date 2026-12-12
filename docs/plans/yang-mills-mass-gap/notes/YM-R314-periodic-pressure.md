@@ -46,7 +46,7 @@ Here is a direct comparison including the spatial and temporal directions. Alloc
             \log\mathbb E_t e^{t M_c/2}
                          \le W^{-1}\log[I_N(t/2)/I_N(t)] .
 \]
-For completeness allow cube coefficients \(\gamma_c\in[0,1/2]\) in the price \(\sum_c (1-\gamma_c)M_c\). Slice in any axis with plane coordinates all links transverse to that axis and product Haar. All cubes incident to a crossing face are in the same slab. With the crossing links fixed to identity the crossing factors are independent-coordinate positive kernels \(e^{-s(1-u\cdot v)}\) with \(s\ge0\), positive by the exponential tensor series. Restoring the crossing links acts by site rotations of the far plane. The product kernel commutes with the gauge projection because simultaneous site rotations preserve each comparison. Integrating the crossing links gives the positive projected kernel. Each cube's two groups of transverse face contributions to its two ends are translates of each other with identical coefficients. Thus the projected kernel has the same multiplication on each side and each slab gives a positive Hilbert–Schmidt operator. In the cyclic kernel trace, Schatten Hölder bounds the patterned partition by the geometric mean of partitions with each whole slab repeated. Successive repetitions in the four axes, retaining earlier repetitions, give the displayed estimate after division by the constant-pattern partition. This works at arbitrary integral lengths here.
+For completeness allow cube coefficients \(\gamma_c\in[0,1/2]\) in the price \(\sum_c (1-\gamma_c)M_c\). Slice in any axis with plane coordinates all links transverse to that axis and product Haar. All cubes incident to a crossing face are in the same slab. With the crossing links fixed to identity the crossing factors are independent-coordinate positive kernels \(e^{-s(1-u\cdot v)}\) with \(s\ge0\), positive by the exponential tensor series. Restoring the crossing links acts by site rotations of the far plane. The product kernel commutes with the gauge projection because simultaneous site rotations preserve each comparison. Integrating the crossing links gives the positive projected kernel. Each cube's two groups of transverse face contributions to its two ends are translates of each other with identical coefficients. Thus the projected kernel has the same multiplication on each side and each slab gives a positive Hilbert–Schmidt operator. With \(l\ge3\) slabs, Schatten Hölder gives \(|{\rm Tr}\prod T_j|\le\prod\|T_j\|_l\), since each Hilbert–Schmidt kernel belongs to class \(l\). Positivity identifies \(\|T_j\|_l^l={\rm Tr}\,T_j^l\). Hence it bounds the patterned partition by the geometric mean of partitions with each whole slab repeated. Successive repetitions in the four axes, retaining earlier repetitions, give the displayed estimate after division by the constant-pattern partition. This works at arbitrary integral lengths here.
 
 One may use the crude \(I_N(t/2)\le1\). Restrict all links to chord distance \(t^{-1/2}\) of identity in \(I_N(t)\), costing at most \(C W\log t\) in negative log probability, with \(tS\le48W\). Since a face belongs to such a cube with weight \(1/4\) and \(1-\operatorname{Re}U_f=|U_f-1|^2/2\), the individual exponential bound is \(\mathbb E_t e^{t|U_f-1|^2/16}\le t^C\). Use a union bound on \(6W\le C't\) faces for (4). By increasing \(A\), on the retained set
 \[
@@ -66,7 +66,7 @@ Here \(x+i\) means a unit positive step in direction \(i\). Write \(\nabla\) for
            b\,{\rm dist}(a,\mathcal C)<\kappa,\qquad
                    \|\nabla v\|_2\le e,                             \tag{6}
 \]
-with fixed small \(\kappa,e>0\) chosen below. Nearest collinear tuples can be taken by projecting all entries onto one common line. Write \(\tilde a\) for such a projection. The coordinate angle bounds are preserved.
+with fixed small \(\kappa,e>0\) chosen below. Nearest collinear tuples can be taken by projecting all entries onto one common line. Write \(\tilde a\) for the projection onto a minimizing common line. Use this same choice for (10) and (12). The coordinate angle bounds are preserved.
 
 On each mean-zero field \(u\) we use
 \[
@@ -94,7 +94,7 @@ At \(\tilde a,0\) it has uniformly bounded norm and inverse. In fact for each no
 \[
               |z^*w|\ge c|z|^2,\qquad |w|\le C|z|.
 \]
-The gauge column is \(w/|z|\) and the remaining columns span \(z^\perp\) isometrically. The zero frequency consists of the four \(L_{\tilde a_i}\) with bounded inverses. One may check the lower bound from the real part of each \(\bar z_i w_i\). For \(k_i\ne0\) each endpoint distance of \(\pi k_i/N_i\) in \([0,\pi]\) retains at least \(0.45\) times its value after the shift by \(\sigma\tilde\alpha_i\). Use sine concavity and \(\cos\tilde\alpha_i\ge1/2\).
+The gauge column is \(w/|z|\) and the remaining columns span \(z^\perp\) isometrically. The zero frequency consists of the four \(L_{\tilde a_i}\) with bounded inverses. One may check the lower bound from the real part of each \(\bar z_i w_i\). For \(k_i\ne0\) each endpoint distance of \(\pi k_i/N_i\) in \([0,\pi]\) retains at least \(0.45\) times its value after the shift by \(\sigma\tilde\alpha_i\). Use sine concavity and \(\cos\tilde\alpha_i\ge1/2\). These constants apply on the closed cap \(N_i|a_i|\le0.55\pi\), including during the continuation below.
 
 Replacing \(\tilde a\) by \(a\) costs \(C b|a-\tilde a|\) in operator norm by the first estimate of (7). Replacing zero by \(v\) costs \(C\|\nabla v\|_2\). In particular, the change in the gauge part is bounded by \(C\|v\|_4\|\eta\|_4\) by Hölder, and the other parts use \(\|v\|_\infty\). Thus for \(\kappa,e\) small, \(M\) and its inverse are bounded by absolute constants, on the closed bounds as well. In the interior (5) is an open map by the inverse function theorem.
 
@@ -174,11 +174,11 @@ Suppose two triples \((g,a,v)\) and \((g',a',v')\) in that region have the same 
 \]
 We claim \(\|\nabla k\|_2\le C a_*\). In the Fourier mode with coordinate frequency \(2\pi j/N_i\), right multiply the linear difference in (15) by \(A_i^{-1}\). The map \(p\mapsto A'_i p A_i^{-1}\) is orthogonal on real quaternions with complex eigenangles of absolute value at most \(|a_i|+|a_i'|\le1.1\pi/N_i\). For instance left and right multiplications commute and their angles separately are the two signed quaternion angles. For \(j\ne0\bmod N_i\), each singular value of the difference is therefore at least a fixed multiple of \(|1-e^{2\pi{\rm i}j/N_i}|\), by distance from \(2\pi\mathbb Z\) and the sine bound. This holds separately for each direction and needs no common diagonalization. Sum and use Parseval.
 
-Write \(\bar k\) for the arithmetic mean. By (7), \(\sup|k_x-\bar k|\le C a_*\), so for small \(a_*\), \(|\bar k|\ge1/2\). Set \(q_0=\bar k/|\bar k|\). Taking the constant part of (15) and using the Lipschitz principal logarithm on the cap gives
+Write \(\bar k\) for the arithmetic mean. By (7), \(\sup|k_x-\bar k|\le C a_*\), so for small \(a_*\), \(|\bar k|\ge1/2\). Set \(q_0=\bar k/|\bar k|\). Averaging the array in (15) gives \(|\bar k A_i-A_i'\bar k|\le2a_*/\sqrt W\). Divide by \(|\bar k|\) and use the Lipschitz principal logarithm on the cap to obtain
 \[
                   \sqrt W\,|{\rm Ad}_{q_0}a-a'|\le C a_* .         \tag{16}
 \]
-Write \(k_x q_0^{-1}=P_x=\sqrt{1-|\eta_x|^2}+\eta_x\), with \(\eta_x\) imaginary. It has mean-zero imaginary part by the choice of \(q_0\), and \(\|\nabla\eta\|_2\le C a_*\). Thus in the following mean-zero local coordinates the same output is attained at
+We have \({\rm Re}(k_x q_0^{-1})\ge1-Ca_*>0\), and constant conjugation preserves the slice. Write \(k_x q_0^{-1}=P_x=\sqrt{1-|\eta_x|^2}+\eta_x\), with \(\eta_x\) imaginary. It has mean-zero imaginary part by the choice of \(q_0\), and \(\|\nabla\eta\|_2\le C a_*\). Thus in the following mean-zero local coordinates the same output is attained at
 \[
    (\eta,{\rm Ad}_{q_0}a,{\rm Ad}_{q_0}v)
                          \quad\text{and}\quad(0,a',v').
@@ -236,9 +236,9 @@ For the strip \(B\) and cube \(C\), the scalar products satisfy
        \qquad
    \cosh\omega_k=1+2\sum_{i=1}^3\sin^2\!\left(\frac{\pi k_i}{2b}\right)
 \]
-over nonzero spatial frequencies of side \(2b\). This is the periodic and antiperiodic factorization of YM-R162 Section 7. At zero spatial frequency the corresponding factors are \(b^2\) and 4, with the one constant omitted. For the remaining frequencies \(b\omega_k\ge c|k|\) on centered representatives, so the log product is uniformly bounded by summing the exponential tail. Thus the \(D_N\) contribution to \(2\log Z_B-\log Z_C\) is \(-6\log b+O(1)\). The \(W\) factors with \(W_B=8b^4,\ W_C=2W_B\) give \(6\log b+O(1)\). This proves (2).
+over nonzero spatial frequencies of side \(2b\). This is the periodic and antiperiodic factorization of YM-R162 Section 7. At zero spatial frequency the time products with the one constant omitted are \(b^2\) for \(B\) and \((2b)^2\) for \(C\), giving the displayed \(4/b^2\). For the remaining frequencies \(b\omega_k\ge c|k|\) on centered representatives, so the log product is uniformly bounded by summing the exponential tail. Thus the \(D_N\) contribution to \(2\log Z_B-\log Z_C\) is \(-6\log b+O(1)\). The \(W\) factors with \(W_B=8b^4,\ W_C=2W_B\) give \(6\log b+O(1)\). This proves (2).
 
-Choose \(c_0\) so \(A b(t)^4\log(2b(t))\le t\) eventually. In the model and conventions of YM-R165 (1), the positive-transfer and axis inequality gives
+Choose \(c_0\) so \(A b(t)^4\log(2b(t))\le t\) eventually. The bulk normalization by \(j(t)^{3W}\) cancels exactly in both doubled-time differences. Thus the same \(K\) is obtained from \(I_N\) in YM-R165 (1), including its reduction from arbitrary \(h\ge b(t)\) to \(b(t)\). Its positive-transfer and axis inequality gives
 \[
        0\le K(h;n,t)\le(2n/b(t)-1)^3 K_{b(t)}(t).
 \]
