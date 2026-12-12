@@ -74,7 +74,7 @@ For \(\sigma=0\) this is immediate. In this note norms of random vectors use the
 
 First take a straight transverse path of \(r\) distinct positive links, up to and including a full period. Write \(H\) for its ordered quaternion product. We also need a second observable for \(r\) strictly less than its period. Fix \(R\) with \(r\le R\le2b\), let \(D=\lceil R^{1/3}\rceil\), and form \(\overline H=D^{-2}\sum_{u,v=1}^D H_{uv}\) using the paths of YM-R347 Section 1. These go out in the two remaining transverse directions by \(u,v\), follow the \(r\) parallel links and return by the reversed connectors. For large \(b_*\) both offset lengths are strictly below the remaining periods. The distinct endpoints ensure no underlying positive link is repeated within any one such path.
 
-For these observables we claim
+For these observables we claim the following bounds. Only the case \(j=0\) will be needed in Section 3.
 \[
  \begin{aligned}
  \|H(Y_j)-H(Y_{j+1})\|_5&\le C\sqrt{r/t},\\
@@ -84,7 +84,7 @@ For these observables we claim
 \]
 For a signed scalar component extend each positive link by \(p(z)=2z/(1+|z|^2)\), each reversed link by the quaternion conjugate of \(p(z)\). This is the smooth extension in YM-R338 and YM-R347. For the first case (2) holds with \(A_1=C r,\ A_2=C r\). For the second take \(A_1=C R^{1/3},\ A_2=C R\) by YM-R347 (6), since the long runs are disjoint and the connectors cost \(O(D)\) by convexity. These estimates require only \(R\le2b\) and the nonrepetition conditions. Since \(R^{5/3}\le C t\), (4) gives the orders in (5) for the respective \(B_f\).
 
-We detail the error from replacing \(B_f\) by \(f(X)-f(Y)\) for \(X=Y_j,\ Y=Y_{j+1}\), at the present larger sizes. Put \(s_0=\sqrt{(\log t)/t}\). By YM-R330 (3) for the deterministic list of all width-one rectangles, except on an event of probability at most \(t^{-50}\), every straight subpath difference in this crossing has length at most \(C\sqrt q\,s_0\) when the subpath contains \(q\) links. Indeed that difference is a width-one chord even at the closing crossing. The list size is polynomial in \(t\). Use \(R=r\) in this paragraph for the straight case. For each single path in either construction, of length \(m\le C R\), write \(X_i,Y_i\) for its oriented link entries, and put
+At the closing crossing and for reversed runs the chord comparison uses the same original law, with the closing transport retained and with simultaneous quaternion inversion preserving length. We detail the error from replacing \(B_f\) by \(f(X)-f(Y)\) for \(X=Y_j,\ Y=Y_{j+1}\), at the present larger sizes. Put \(s_0=\sqrt{(\log t)/t}\). By YM-R330 (3) for the deterministic list of all width-one rectangles, except on an event of probability at most \(t^{-50}\), every straight subpath difference in this crossing has length at most \(C\sqrt q\,s_0\) when the subpath contains \(q\) links. Indeed that difference is a width-one chord even at the closing crossing. The list size is polynomial in \(t\). Use \(R=r\) in this paragraph for the straight case. For each single path in either construction, of length \(m\le C R\), write \(X_i,Y_i\) for its oriented link entries, and put
 \[
  D_i=X_i-Y_i,\quad D_*=\sum_i|D_i|,\quad
               \Delta=\max_I \left|\prod_{i\in I}X_i-\prod_{i\in I}Y_i\right|
@@ -94,7 +94,7 @@ over consecutive subintervals. Each subinterval consists of at most five straigh
  \Delta\le C\sqrt R\,s_0,\qquad D_*\le C R s_0,\qquad
                           \sum_i |D_i|^2\le C R s_0^2 .
 \]
-Although \(D_*\) need not be at most one, we have \(\Delta D_*=O(R^{3/2}s_0^2)=o(1)\) and \(\sum_i|D_i|^2=o(1)\) uniformly for \(R\le2\sqrt t\). These are the two small quantities needed in YM-R338 Section 4.
+Although \(D_*\) need not be at most one, we have \(\Delta D_*=O(R^{3/2}s_0^2)=o(1)\) and \(\sum_i|D_i|^2=o(1)\) uniformly for \(R\le2\sqrt t\). Choose \(t\) large enough in terms of the YM-R330 constants that \(\Delta D_*\le2\) and \(\sum_i|D_i|^2\le1\). These are the two small quantities needed in YM-R338 Section 4.
 
 Explicitly, set \(A_i=(X_i+Y_i)/2\), \(C_I=\prod_I X_i-\prod_I Y_i\) and \(L_I=\sum_{j\in I}A_{I_{<j}}D_j A_{I_{>j}}\) where \(A_J\) denotes the ordered product on \(J\). Identity (11) of that note is
 \[
@@ -106,7 +106,11 @@ It gives \(\max_I|L_I|\le\Delta/(1-\Delta D_*/4)\le2\Delta\), and the error is a
              C D_*\left(\Delta^2+\sum_i |D_i|^2+m/t\right)
                                          \le C R^2 s_0^3 .
 \]
-Linearity and the triangle inequality extend this to the averaged path without any assumption on independence between paths. In both cases \(R^2 s_0^3\le C R^{1/6}/\sqrt t\) since \(R^{11/6}(\log t)^{3/2}/t\to0\) uniformly for \(R\le2\sqrt t\). In the straight case \(r^{1/6}\le\sqrt r\). On the exceptional event the actual component difference is bounded by two, so its contribution to its fifth norm is at most \(2t^{-10}\). Use (4) on the whole probability space and add these errors. Summing the four components gives (5).
+Linearity and the triangle inequality extend this to the averaged path without any assumption on independence between paths. In both cases \(R^2 s_0^3\le C R^{1/6}/\sqrt t\) since \(R^{11/6}(\log t)^{3/2}/t\to0\) uniformly for \(R\le2\sqrt t\). In the straight case \(r^{1/6}\le\sqrt r\). On the exceptional event the actual component difference is bounded by two, so its contribution to its fifth norm is at most \(2t^{-10}\). Explicitly, on the whole probability space, for \(\mathcal E\) the stated width-one event,
+\[
+   |f(X)-f(Y)|\le |B_f(X,Y)|+C R^2s_0^3+2{\bf1}_{\mathcal E^c}.
+\]
+Use (4) on the whole probability space and add these errors. Summing the four components gives (5).
 
 ### 3. Conditional doubling through a full period
 
@@ -114,13 +118,13 @@ Let \(H_*\) be a bounded vector observable on the transverse layer such that sim
 \[
                  d_p(h)=\|H_*(Y_0)-H_*(Y_h)\|_p,\qquad 0\le h\le n.
 \]
-The norm of an increment from \(j\) to \(j+h\le n\) is the same. To see this, trivialize the original time links starting at layer \(j\). The previous frame differs by one common site rotation on both endpoints of that increment, including \(j+h=n\). The rotated difference has the same length. Time translation of the original periodic law now gives the assertion.
+An increment from \(j\) to \(j+h\le n\) has the same \(L^p\) norm as the one from zero to \(h\). To see this, trivialize the original time links starting at layer \(j\). The previous frame differs by one common site rotation on both endpoints of that increment, including \(j+h=n\). The rotated difference has the same length. Time translation of the original periodic law now gives the assertion.
 
 Fix \(h\ge1,\ 2h\le n\), and abbreviate \(X=Y_0,\ B=Y_h,\ Z=Y_{2h}\). We claim that given \(B\) and a suitable additional variable, \(X,Z\) are identically distributed and independent. If \(m=n-2h>0\), the joint measure is proportional to
 \[
                K^h(X,B)K^h(B,Z)(K^m P)(Z,X)\,dX\,dB\,dZ .
 \]
-The kernel \(K^mP\) has a factorization \(T^*T\) with a nonnegative scalar kernel for \(T\). For \(m=2j>0\) take \(T=K^j P\). For \(m=2j+1\) take \(T=F K^j P\), with the nonnegative Gaussian factor of Section 1, also for \(j=0\). These factorizations use \([P,K]=0\), \(P^2=P=P^*\) and symmetry of \(K\). Insert the intermediate variable \(V\) of this factorization. Given \(B,V\), each of \(X,Z\) has density proportional to \(K^h(B,\cdot)\,T(V,\cdot)\), and the conditional law is the product, by the displayed joint measure. The construction uses the actual tilted distribution of \(B,V\).
+The kernel \(K^mP\) has a factorization \(T^*T\) with a nonnegative scalar kernel for \(T\). For \(m=2j>0\) take \(T=K^j P\). For \(m=2j+1\) take \(T=F K^j P\), with the nonnegative Gaussian factor of Section 1, also for \(j=0\). These factorizations use \([P,K]=0\), \(P^2=P=P^*\) and symmetry of \(K\). Insert the intermediate variable \(V\) of this factorization, with Haar layer measure in the even case and Lebesgue measure on the ambient real link array in the odd case. The kernels are positive and the total mass is finite by the factorization and Tonelli, so the conditional densities exist almost everywhere. Given \(B,V\), each of \(X,Z\) has density proportional to \(K^h(B,\cdot)\,T(V,\cdot)\), and the conditional law is the product, by the displayed joint measure. The construction uses the actual tilted distribution of \(B,V\).
 
 If \(m=0\), the remaining kernel is the Haar orbit transition \(P\), which may be singular. Before weighting by the two \(K^h\)'s the pair \((X,Z)\) has the law of \((V,Q\cdot V)\) for Haar layer \(V\) and independent Haar rotation \(Q\). Equivalently use \((Q_1\cdot V,Q_2\cdot V)\) with two independent Haar rotations independent of \(V\). This follows by the change of variables to \(X=Q_1\cdot V,\ Q=Q_2 Q_1^{-1}\) and invariance of Haar layer measure. Given \(B,V\), weighting by \(K^h(X,B)K^h(B,Z)\) again gives the product of two copies of the same weighted orbit law. Thus the conditional assertion includes \(2h=n\) with no invertibility or free-action requirement.
 
@@ -140,7 +144,7 @@ Choose a minimizer \(c\) of the right-hand moment, which exists by continuity an
 \]
 Use convexity of \(s^{p-2}\) for \(s\ge0\) in the first term and nonnegativity of the second. Taking \(u=U-c,\ v=V'-c\) and expectations removes the cross terms by independence and the first-order condition. The result is \(2^{2-p}\mathbb E|U-V'|^p\le2\mathbb E|U-c|^p\), proving (6). This argument uses the real inner product on quaternion coordinates. It makes no order comparison of quaternions.
 
-Apply (6) to the two conditional values \(H_*(X),H_*(Z)\) with \(a=H_*(B)\). Integration over the conditioning variables gives
+Apply (6) to the two conditional values \(H_*(X),H_*(Z)\) with \(a=H_*(B)\). The minimizer in the proof is chosen for each conditional law with \(B,V\) fixed. The inequality itself holds with every deterministic center on that law. Integration over the conditioning variables gives
 \[
              d_p(2h)^p\le 2^{p-1}d_p(h)^p.
 \]
@@ -152,7 +156,7 @@ Indeed sum successive increments in the same temporal frame, use the triangle in
 
 ### 4. Combining the two directions
 
-For the straight path (5) and (7) at \(p=5\) imply, for any rectangle with lengths \(r,\ell\) in the two chosen axes and no required ordering,
+For the straight path, apply (7) at \(p=5\) to bound \(d_5(\ell)\) by \(C\ell^{4/5}d_5(1)\), then (5) at \(j=0\) to bound \(d_5(1)\) by \(C\sqrt{r/t}\). Thus for every \(1\le r\le N_{\rm path},\ 1\le\ell\le N_{\rm time}\), with no ordering,
 \[
             \|d(r,\ell)\|_5\le C\sqrt r\,\ell^{4/5}/\sqrt t .       \tag{8}
 \]
@@ -168,7 +172,7 @@ The price of replacing the straight path at either endpoint by the average is at
              C\sqrt r\, D^{4/5}/\sqrt t
                                      \le C' R^{23/30}/\sqrt t .
 \]
-For this, each offset path differs from the original by the sum of two chord bounds for the rectangles of sides \(r,u\) and \(r,v\), by moving first in one axis and then in the other. Use (8) with those offset axes as time in the **same** original periodic probability. At the endpoint layers all common frame rotations cancel from the lengths. The triangle inequality for the average and then for the three differences proves (1) for these paths. For \(r\) equal to its period, split into two positive straight pieces of lengths \(\lfloor r/2\rfloor,\lceil r/2\rceil\) while retaining \(\ell\). Telescope the two products in the temporal frame. Each smaller rectangle has maximum side at most \(R\) and now has distinct transverse endpoints. This gives (1) also when both sides close.
+For this, each offset path differs from the original by the sum of two chord bounds for the rectangles of sides \(r,u\) and \(r,v\), by moving first in one axis and then in the other. Use (8) with the common original run of length \(r<N_{\rm path}\) as path and those offset axes as time in the **same** original periodic probability. At the endpoint layers all common frame rotations cancel from the lengths. The triangle inequality for the average and then for the three differences proves (1) for these paths. For \(r\) equal to its period, split into two positive straight pieces of lengths \(\lfloor r/2\rfloor,\lceil r/2\rceil\) while retaining \(\ell\). Telescope the two products in the temporal frame. Each smaller rectangle has maximum side at most \(R\) and now has distinct transverse endpoints. This gives (1) also when both sides close.
 
 ## Not done / not checked
 
