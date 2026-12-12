@@ -27,7 +27,7 @@ This is analytic, entrywise strictly positive, positive semidefinite at \(t\ge0\
  K_b=2\log\operatorname{Tr}T^b-\log\operatorname{Tr}T^{2b}
       =k(r),\qquad k(r)=\log\frac{(1+r)^2}{1+r^2}.
 \]
-The scalar growth bound of YM-R156 §3 follows with its width error \(\delta=0\), because \(r_n=r_b^{n/b}\) for fixed \(t\). In particular \(cK_n\le(cK_b)^{n/b}\) whenever \(n\ge b\ge512,\ K_b\le1/17\), with \(c=1699/100\). The width-dependent scalar \(Q\) cancels.
+The scalar growth bound of YM-R156 §3 follows with its width error \(\delta=0\), because \(r_n=r_b^{n/b}\) for fixed \(t\). At \(t=0\) all \(r_b\) vanish and both sides of the comparison are zero. In particular \(cK_n\le(cK_b)^{n/b}\) whenever \(n\ge b\ge512,\ K_b\le1/17\), with \(c=1699/100\). The width-dependent scalar \(Q\) cancels.
 
 Use \(M\ge2,\ \beta=a\log M\). For \(b\le M\) at the endpoint,
 \(r\ge((M-1)/(M+1))^M\ge1/9\).
@@ -35,7 +35,7 @@ Indeed \(\operatorname{arctanh}(z)/z\) increases on \((0,1)\) by its power serie
 
 ### 2. The exact opposite covariance
 
-For \(4\mid b\) use the spatially averaged step analog and its width-two mean as in YM-R155. The marked matrix is \(B=-T'/N\). Both \(B\) and \(T\) are diagonal in the fixed sum and difference basis. The conditional independence of distinct steps gives the ordinary two-mark formula. In that basis there is no off-block component to cancel, and the uncorrected opposite covariance achieves the infimum. The probability vector is \((1,r)/(1+r)\). If the two eigenvalues of \(T\) are \(\nu_i\), then for \(t>0\)
+For \(4\mid b\) use the spatially averaged step analog and its width-two mean as in YM-R155. The marked matrix is \(B=-T'/N\). Both \(B\) and \(T\) are diagonal in the fixed sum and difference basis. The conditional independence of distinct steps gives the ordinary two-mark formula. In that basis there is no off-block component to cancel, and the uncorrected trial \(j=0\) achieves the infimum of the opposite covariance. The probability vector is \((1,r)/(1+r)\). If the two eigenvalues of \(T\) are \(\nu_i\), then for \(t>0\)
 \[
  C_b^{\rm opt}=\operatorname{Var}_\pi\left(-\frac{\nu_i'}{N\nu_i}\right)
        =\frac{r}{(1+r)^2}\frac{((\log\lambda)')^2}{N^2}.
@@ -63,7 +63,7 @@ For the moving choice of YM-R155b §1a, \(a_M=a\) exactly. On a positive-duratio
 \[
        a g_b\le z\exp(-z+2s)\le e^2 L e^{-L}
 \]
-when \(L\ge512\). Fix any \(\epsilon>0\). For sufficiently large fixed \(L\) this is at most \(a\Delta/[(a+\epsilon)\log2]\), where \(\Delta>0\) is the angle difference of YM-R155. Thus the local test (1a) passes. This is compatible with the conditional obstruction to the unmasked maximum (6), since the lower-length and scalar comparison inputs to the shifted-band argument hold here. The test on the current width charges only its own assigned interval.
+when \(L\ge512\). Fix any \(\epsilon>0\). For sufficiently large fixed \(L\) this is at most \(a\Delta/[(a+\epsilon)\log2]\), where \(\Delta>0\) is the angle difference of YM-R155. Thus the local test (1a) passes. The length in the parameter of each allocated interval is at most \(a\log2\), so the corresponding integral of \(g_b\) is at most \(a\Delta/(a+\epsilon)<\Delta\). Later allowances are \(\Delta\) and the first is \(\Psi(d_+)>\Delta\). This is compatible with the conditional obstruction to the unmasked maximum (6), since the lower-length and scalar comparison inputs to the shifted-band argument hold here. The test on the current width charges only its own assigned interval.
 
 ## Not done / not checked
 
