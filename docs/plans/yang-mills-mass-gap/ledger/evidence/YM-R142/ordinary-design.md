@@ -1,0 +1,5 @@
+# YM-R142 | Read the short word as an ordinary normalized norm
+
+The two-period comparison uses an extra unmarked cycle. Check the normalization of its exact Haar budget by expressing it as the product of a **normalized** pair on the time-\(n\), space-\(2n\) torus and the unmarked ratio \(Z_n^2/Z_{2n}\) at the same coupling and spatial size. Predict that the latter is below \(16/15\) by the wider margin. An eventual witness can instead supply a regulator-independent bound on the normalized short word. Verify passage on the joint seed regulators and the corresponding strict band for arbitrarily late indices. Require the same pinned build and review. Do not assume nonnegativity of the finite delayed difference.
+
+As a sign diagnostic, for \(n=3,d=m=j=1\) take a two-dimensional diagonal transfer with eigenvalues \(1,0\) and pulse \(E_{12}\). Predict the delayed difference is negative with the original short budget zero. This mathematical check concerns a matrix example outside the finite minimum Wilson side. No lattice measurement.
