@@ -2,7 +2,7 @@
 
 ## Result
 
-Consider the projected fundamental \(SU(2)\) Wilson field with time period \(m=2r\), spatial sides \(2m\) and bare coupling \(t>0\). Write \(S_j=Z_j/\lambda_0^j\) for the partition function divided by the top transfer power, at the same spatial size and coupling. Set \(k=\lfloor m/4\rfloor\ge2\). At a fixed anchor \(x\) let
+Consider the projected fundamental \(SU(2)\) Wilson field with time period \(m=2r\), spatial sides \(2m\) and bare coupling \(t>0\). Write \(S_j=Z_j/\lambda_0^j\) for the partition function divided by the top transfer power. Unless a spatial comparison is stated explicitly, all \(Z_j\) and \(K_j=2\log Z_j-\log Z_{2j}\) use the same spatial sides \(2m\) and coupling, also when \(j\ne m\). Set \(k=\lfloor m/4\rfloor\ge2\). At a fixed anchor \(x\) let
 \[
      f_x(y)=\frac{T^k(x,y)}{\sqrt{T^k(x,x)T^k(y,y)}} ,
 \]
@@ -104,15 +104,21 @@ where \(M_w\) denotes multiplication. Subtract \(\langle w,Rw\rangle\ge0\). Cauc
         \ge (1-\lambda)^2 .
  \end{split}
 \]
-Indeed \(\iint\ell\sqrt{b(y)b(v)}\le\lambda\) by \(\int b\,d\mu=1\), and \(\iint\ell|\ell-1|\ge1-\iint\ell\ge1-\lambda\). These are finite integrals on the fixed compact slice.
+Indeed \(\iint\ell\sqrt{b(y)b(v)}\le\lambda\) by \(\int b\,d\mu=1\), and \(\iint\ell|\ell-1|\ge1-\iint\ell\ge1-\lambda\). The ratios and reciprocals are bounded on the fixed compact slice by continuity and strict positivity of all diagonal densities. No bound uniform in the volume is used here.
 
-As in YM-R247, \(T^r\preceq\lambda_0^{r-2k}T^{2k}\) in operator order. Applying this to \(A\) under the same conjugation inside the positive trace gives
+The scalar inequality \(h^r\le\lambda_0^{r-2k}h^{2k}\) for \(0\le h\le\lambda_0\), \(r\ge2k\), gives \(T^r\preceq\lambda_0^{r-2k}T^{2k}\) in operator order. Applying this to \(A\) under the same conjugation inside the positive trace gives
 \[
        N\le\frac{\lambda_0^{r-2k}Z_k^2}{\sqrt{Z_m}}J_k
                   =\frac{S_k^2}{\sqrt{S_m}}J_k,\qquad
             (1-\lambda)^2\le\frac{S_k^2}{S_m}J_k .                 \tag{5}
 \]
-For the factors in the first inequality, the conjugated kernel of \(T^{2k}\) multiplied on both ends by \(w\) is \(Z_k^2\int f_x(y)f_x(v)\,d\mathbb P_k(x)\) by composition. Its pairing with \(R\) gives \(Z_k^2 J_k\).
+For the factors in the first inequality, \(w=\sqrt{Z_k}\,a/a_k\). Thus before inserting the separate factor \(1/\sqrt{Z_m}\) from \(A\), the conjugated kernel satisfies
+\[
+  \frac{w(y)T^{2k}(y,v)w(v)}{a(y)a(v)}
+      =\frac{Z_k T^{2k}(y,v)}{a_k(y)a_k(v)}
+      =Z_k^2\int f_x(y)f_x(v)\,d\mathbb P_k(x)
+\]
+by composition. Its pairing with \(R\) gives \(Z_k^2 J_k\).
 
 ### 3. Opening a single Wilson crossing
 
@@ -123,7 +129,7 @@ Now use the fundamental \(SU(2)\) transfer. Equip the unit quaternions with the 
 \]
 The kernel before projection is positive semidefinite by the exponential tensor series. Simultaneous site gauges commute with it, so the Haar site projection preserves positivity and makes \(T\) invariant under independent site gauges on the two arguments. In particular the \(a_j,f_x\) are invariant in their slice arguments. All kernels and functions here are smooth at each fixed finite volume and \(t\).
 
-On one lifted crossing the ordinary field marginal has density
+We use \(\mathcal W\) for the full lifted law, of density \(\prod_i D(Y_i,U_i\cdot Y_{i+1})/Z_m\) on product Haar. Integration in the temporal links gives exactly the slice law in Section 1. All field derivatives and the generator below include the temporal links. In round metrics \(|dG|^2\) is the sum of squared derivatives in orthonormal left-invariant frames. On one lifted crossing the ordinary field marginal has density
 \[
           \frac{D(y,U\cdot v)T^{m-1}(y,v)}{Z_m}
 \]
@@ -181,7 +187,7 @@ The upper endpoint value for \(\mathbb E F_s^2\) is at most \(\mathbb E f(Y)^2\)
 \[
           \mathbb E F_s^2\ge 2\mathbb E[f(Y)g_s]-\mathbb E g_s^2 .
 \]
-The right side tends to \(2\mathbb E[f(Y)f(Y')]-\mathbb E f(Y')^2\). Thus the integral of \(\mathbb E|\nabla F_s|^2\) is at most \(d_f\). Interchanging the endpoints and reversing \(s\) proves the same estimate for \(H_s\). Convexity gives (7). This argument only integrates the identities over finite intervals before passing to the two limits.
+The right side tends to \(2\mathbb E[f(Y)f(Y')]-\mathbb E f(Y')^2\). Thus the integral of \(\mathbb E|\nabla F_s|^2\) is at most \(d_f\). Indeed the difference of the two endpoint second moments is at most \(\mathbb E(f(Y)-f(Y'))^2\), and the integral costs half that difference. This uses only the predictor bound at the lower endpoint, without assuming convergence of \(F_s\) to \(f(Y')\). Interchanging the endpoints and reversing \(s\) proves the same estimate for \(H_s\). Convexity gives (7). This argument only integrates the identities over finite intervals before passing to the two limits.
 
 ### 4. A test on the original periodic field
 
@@ -206,14 +212,14 @@ We claim
  \mathbb E_{X,\mathcal W}|G_X-\bar f_X|^2\le D_1/2,\qquad
           \mathbb E_{X,\mathcal W}|dG_X|^2\le\frac{tD_1}{m I}.       \tag{9}
 \]
-For the first estimate, \(\bar f_x\) is the time average of the two-end means of \(f_x\). Use Jensen in the noise, time and \(s\) averages, then the domination by \(\Gamma\mathcal O\), (7) and (6).
+For the first estimate, \(\bar f_x\) is the time average of the two-end means of \(f_x\). Use Jensen in the noise, time and \(s\) averages. This leaves an average of nonnegative errors on single edges with \(f_x(Y_{i+1})=f_x(U_i\cdot Y_{i+1})\). By time translation each such marginal separately is dominated by \(\Gamma\mathcal O\). Apply (7) and (6) edge by edge. No simultaneous domination on the ring is needed.
 
 For the gradient define
 \[
           e_i=\mathbb E_{N_0}|\nabla L_s
                     (A_sY_i+B_s U_i\cdot Y_{i+1}+N_0)|^2 .
 \]
-As in YM-R215 Section 3 the old and new spatial derivatives of \(G_{i,x,s}\) have lengths at most \(A_s\sqrt{e_i}\) and \(B_s\sqrt{e_i}\). The old layers are disjoint across edges, as are the new ones. Thus the spatial squared gradient of the sum is at most \((A_s+B_s)^2\sum_i e_i\). At a fixed edge, an infinitesimal temporal site rotation acts on the six incident links at each site. Each link variation is the sum of two endpoint actions of norm equal to the corresponding generator lengths. Squaring and summing bounds the squared operator norm by twelve. The resulting temporal cost is at most \(12 B_s^2 e_i\). By simultaneous invariance of the averaged observation it can equally be computed with opposite sign on the old links, hence is at most \(12\min(A_s^2,B_s^2)e_i\). Distinct temporal layers are disjoint. Altogether the squared gradient of the sum in (8) is at most \(t W(s)\sum_i e_i\). Cauchy–Schwarz with \(\int w_*^2 W=1/I\) now gives
+By the chain rule the old spatial derivative of \(G_{i,x,s}\) is \(A_s\) times the tangent projection of the Gaussian average of \(\nabla L_s\). For the new one use \(B_s\) and the pullback by the isometry \(v\mapsto U_i\cdot v\). By Jensen their lengths are at most \(A_s\sqrt{e_i}\) and \(B_s\sqrt{e_i}\). The old layers are disjoint across edges, as are the new ones. Thus the spatial squared gradient of the sum is at most \((A_s+B_s)^2\sum_i e_i\). At a fixed edge, an infinitesimal temporal site rotation acts on the six incident links at each site. Each link variation is the sum of two endpoint actions of norm equal to the corresponding generator lengths. Squaring and summing bounds the squared operator norm by twelve. The resulting temporal cost is at most \(12 B_s^2 e_i\). By simultaneous invariance of the averaged observation it can equally be computed with opposite sign on the old links, hence is at most \(12\min(A_s^2,B_s^2)e_i\). Distinct temporal layers are disjoint. Altogether the squared gradient of the sum in (8) is at most \(t W(s)\sum_i e_i\). Cauchy–Schwarz with \(\int w_*^2 W=1/I\) now gives
 \[
                       |dG_x|^2\le
                 \frac{t}{m^2 I}\sum_i\int_{\mathbb R}e_i\,ds .
@@ -252,7 +258,13 @@ To check this, let \(H(\omega)\) have values \(P G_x(\omega)\) in the anchor Hil
     \sqrt{2/\pi}\,\mathbb E_{\mathcal W}\|H(\omega)\|
       \le\alpha\left(\mathbb E_{\mathcal W}\|H(\omega)\|^2\right)^{1/2}.
 \]
-This uses the first absolute moment of a scalar Gaussian on the left and Cauchy–Schwarz in \(g\) on the right. The second moment of \(H\) is its pairing with the original vector of tests by orthogonal projection. That pairing is at most \(S_k^{-1/2}\mathbb E_{\mathcal W}\|H\|\). This proves (11), including zero projection. For example, if every unit vector in the subspace has second norm at most \(\eta\) off a **common** set of probability \(\sigma\), then \(\alpha\le\sqrt\sigma+\eta\). A bound on isolated eigenvectors alone need not hold for their combinations.
+This uses the first absolute moment of a scalar Gaussian on the left and Cauchy–Schwarz in \(g\) on the right. The second moment of \(H\) is its pairing with the original vector of tests by orthogonal projection. That pairing is at most \(S_k^{-1/2}\mathbb E_{\mathcal W}\|H\|\). In detail, writing \(v=\mathbb E_{\mathcal W}\|H\|^2\) and \(G(\omega)=(G_x(\omega))_x\), we have
+\[
+ v=\mathbb E_{\mathcal W}\langle H,G\rangle
+     \le S_k^{-1/2}\mathbb E_{\mathcal W}\|H\|
+     \le S_k^{-1/2}\sqrt{\pi/2}\,\alpha\sqrt v .
+\]
+This proves (11), including zero projection. Only \(G\) needs a pointwise bound. For example, if every unit vector in the subspace has second norm at most \(\eta\) off a **common** set of probability \(\sigma\), then \(\alpha\le\sqrt\sigma+\eta\). A bound on isolated eigenvectors alone need not hold for their combinations.
 
 The spectral contribution above \(\Lambda\) is at most \(tD_1/(m I\Lambda)\) by (9). Write \(R_0=S_k/S_m,\ \delta=1-S_{k+1}/S_k\). Repeating the mean subtraction and using (5) now gives the alternative
 \[
@@ -276,7 +288,7 @@ More generally \(D_q\le\min(1,q D_* /(k-u))/S_m\) in (3) for \(0\le q\le m/2\). 
 \]
 At fixed finite volume the excess tends to zero. For a crude explicit bound in the displayed Wilson normalization \(e^{-12tV}\le T(y,y')\le1\), since there are \(3V\) spatial and \(3V\) temporal faces per step counting the two half weights. The constant test gives \(\lambda_0\ge e^{-12tV}\) and \(Z_2\le1\), hence \(z_v\le24tV\). A period at least \(24(m-u)tV/\eta\), rounded up and at least two, therefore costs at most \(\eta>0\) in the comparison. This is a statement about finite ratios with all spatial sizes and couplings held fixed. Their evaluation is a separate issue.
 
-At \(m=LM\) even, \(k=\lfloor m/4\rfloor,\ u=b_0 M\) an integer, let \(L>4b_0>0\) be fixed, \(\gamma=L/4-b_0\) and \(t\sim a_0\log M,\ a_0>0\). Suppose the difference bound holds on arbitrarily fine common meshes and (10) holds with
+At \(m=LM\) even, \(k=\lfloor m/4\rfloor,\ u=b_0 M\) an integer, let \(L>4b_0>0\) be fixed, \(\gamma=L/4-b_0\) and \(t\sim a_0\log M,\ a_0>0\). Suppose that on a common sequence \(M_n\to\infty\) with these integrality conditions, the difference bound holds with \(D_*\) independent of \(n\), and (10) holds with
 \[
        \limsup\frac{Ct}{M^2}\le c_*<\infty,\qquad
                  e^{D_*}\sqrt{\frac{c_*D_*}{I L\gamma}}<1/81 .      \tag{13}
@@ -291,7 +303,7 @@ One can instead use (12), for example with \(\Lambda=c_0t/M^2\), \(c_0>0\), when
      \frac{\pi}{2}e^{D_*}\limsup\alpha^2+
                     \frac{e^{2D_*} D_*}{I L\gamma c_0}<1/81^2 .
 \]
-An absolute reference bound \(B_*\) at period \(u\) on spatial sides \(2u\) yields \(D_*=(2L/b_0-1)^3B_*\) by YM-R165 (1) at the same coupling. Indeed \(z_u-z_m\le z_u\le K_u\) with the last two quantities at the final spatial size. This route can make the required constant \(c_*\) very small. The selected Poincaré coefficient and the relative reference are distinct open inputs.
+The logarithmic running specifies the application and is not used to deduce (13)'s consequence. For a mesh-uniform upper bound \(B_*\) on \(K_u\) at spatial sides \(2u\), YM-R165 (1) gives the bound \((2m/u-1)^3B_*\) for \(K_u\) at sides \(2m\), with unchanged coupling. Its size conditions are positive integers \(u\le m\), temporal period at least \(u\), with no divisibility assumption. This gives \(D_*=(2L/b_0-1)^3B_*\). Indeed \(z_u-z_m\le z_u\le K_u\) with the last two quantities at the final spatial size. This route can make the required constant \(c_*\) very small. The selected Poincaré coefficient and the relative reference are distinct open inputs.
 
 ### 7. A smooth obstruction to using the increments alone
 
@@ -323,13 +335,13 @@ Let \(A_t=T_t/\|T_t\|\), \(A_0=T_{\rm diag}/\|T_{\rm diag}\|\), and let \(\Pi_t\
        \|A_t^j-\Pi_t\|_1
          \le C\big(j t^{3/2}e^{-t}+\theta^{j-2}\big) .               \tag{14}
 \]
-Here the norm is trace norm. Telescope the difference of the two powers. Besides the Hilbert–Schmidt difference, at least one other factor is available with uniformly bounded Hilbert–Schmidt norm, and all remaining factors are contractions. The block remainder is bounded in trace norm by \(\theta^{j-2}\|A_0\|_{\rm HS}^2\).
+Here the norm is trace norm. Telescope the difference of the two powers. Besides the Hilbert–Schmidt difference, at least one other factor is available with uniformly bounded Hilbert–Schmidt norm, and all remaining factors are contractions. Here \(\Pi_t\) is the top-two projection of \(A_0\). The block remainder is bounded in trace norm by \(\theta^{j-2}\|A_0\|_{\rm HS}^2\), since each remaining normalized eigenvalue \(h\) satisfies \(h^j\le h^2\theta^{j-2}\). Also \(\|A_t^j-A_0^j\|_{\rm HS}\le j\|A_t-A_0\|_{\rm HS}\) by telescoping.
 
 Choose \(t=4\log M,\ m=LM,\ k=\lfloor m/4\rfloor,\ u=b_0M\) as above. For all periods between \(u\) and \(2m\), (14) gives \(S_j=2+o(1)\) uniformly. The reference difference tends to zero, and (3) gives \(\sup_q\mathcal D_q\to0\). Yet \(K_m\to\log2\), and in fact \(J_k\to1/4\).
 
 For the last assertion write \(\Pi_t\) as the sum of the two normalized positive block eigenfunction products, and denote its diagonal by \(q_t\). Equation (14) implies convergence of the marginal densities at \(k,m\) in first norm to \(q_t/2\), in the sense that their differences from this moving density vanish. Indeed one can test the diagonals against all bounded multiplication operators using trace norm duality. The diagonal integral identity for powers \(j\ge2\) follows by composition of two Hilbert–Schmidt factors. The opposite pair density differs in first norm by \(o(1)\) from the pointwise square of \(\Pi_t\) divided by two, by Hilbert–Schmidt convergence of \(A_t^r\). Moreover \(f_x(y)\) differs in second norm under two independent \(q_t/2\) draws by \(o(1)\) from the indicator that the two coordinates are in the same hemisphere. In fact multiply \(f_x(y)\) by the product of the square roots of the diagonals of \(A_t^k\) to recover its kernel. Replacing those diagonal factors by the square roots of \(q_t\) costs \(o(1)\) in second norm since \(0\le f_x\le1\) and the diagonals converge in first norm. The limiting comparison kernel is \(\Pi_t(x,y)\), equal to the product of these last square roots times the same-hemisphere indicator. This proves the claim. With these approximations, the independent anchor has a fair hemisphere bit and the two targets share one fair bit. The conditional covariance tends to \(1/4\), by boundedness and the marginal error estimates.
 
-Thus even an asymptotically constant trace over the tested periods and small increments at **all** lags need not control the opposite covariance. Here (1) precludes (10) with \(Ct/M^2\) bounded, since the relative reference difference tends to zero. This obstruction concerns a smooth abstract transfer with the Gaussian crossing structure only.
+Thus even an asymptotically constant trace over the tested periods and small increments at **all** lags need not control the opposite covariance. For this example rebuild (8) with its own open and periodic laws and no temporal gauges. Its spatial factor \((e^s+e^{-s})^2\) is at most \(W(s)\). Here (1) precludes (10) with \(Ct/M^2\) bounded, since the relative reference difference tends to zero. This obstruction concerns a smooth abstract transfer with the Gaussian crossing structure only.
 
 ## Not done / not checked
 
