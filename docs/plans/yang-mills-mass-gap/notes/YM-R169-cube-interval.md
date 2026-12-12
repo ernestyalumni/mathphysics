@@ -12,6 +12,8 @@ Let \(b\) be an integer with \(2b\ge10^9\). A sufficient condition for a six-per
  \text{for }u=2^j\big(b+\lfloor i b/128\rfloor\big),\quad
        0\le j<18,\quad 0\le i<128.                                \tag{1}
 \]
+The input on every positive transverse triple \(Y\) is the common spectrum property of section 1, together with permutation symmetry. For fixed \(Y\) the same bases give all times \(k\ge2\), including the floor, consecutive and longer secant times. For the Wilson integral this property follows from wilson_axes in YM-R168 NativePressure.lean by the argument of section 1 below. The final enlargement and converse use the Wilson estimates identified in sections 5–6.
+
 There are 2304 tests. The bound is on a **logarithm**. In particular a ratio of at most \(11/10\) suffices. The same result holds with \(R\le 1/10\) at every integer from \(b\) through \(2^{18}b\). At just one width the direct bound \(K_u\le R(u)\) of YM-R168 would not give a \(1/17\) seed from \(1/10\).
 
 Conversely, a six-percent seed at \(m\ge512\) implies \(R(u)\le1/10\) for all \(u\ge1200m\). Thus (1) and the six-percent test are equivalent as **existence of a fixed multiplier before frequency**, with changes of length allowed. The number of scales, the mesh threshold and the final multiple are conservative. None of the tests is known to hold at a physical length.
@@ -31,9 +33,9 @@ Set \(U=2^{18}b\) and
    A(x)=g(x)-V(x)p(C_U),\quad D(k)=A(C_k),\quad E(n)=A(B_n),
              \qquad d=7/1000 .
 \]
-These letters have a **finite reference** in this note. If all lengths are at most \(U\), then \(A\ge0\). Under a side increase by a factor \(r\ge1\), the new \(A\) is at most \(r\) times its previous value by pressure monotonicity. This inequality holds even beyond the reference size. As before, \(K_n=2E(n)-D(2n)\).
+These letters have a **finite reference** in this note. If all lengths are at most \(U\), then \(A\ge0\). Under a side increase by a factor \(r\ge1\), the new \(A\) is at most \(r\) times its previous value by pressure monotonicity. This inequality uses no sign of either excess. It holds even beyond the reference size. As before, \(K_n=2E(n)-D(2n)\).
 
-For a sample \(u\) in (1), use \(D(u)=[R(u)+D(2u)]/16\) repeatedly until the side is at least \(U\), where \(D\le0\). All smaller sides used in that sum are in (1) at the same \(i\). Thus \(D(u)\le 1/150\). Successive samples through \(U\) have ratios at most \(1+1/128+1/b<1.01\). For every integer \(b\le k\le U\) take the preceding sample or \(k\) itself when sampled. It follows that
+For a sample \(u\) in (1), use \(D(u)=[R(u)+D(2u)]/16\) repeatedly until the side is at least \(U\), where \(D\le0\). All smaller sides used in that sum are in (1) at the same \(i\). Thus \(D(u)\le 1/150\). Successive samples through \(U\) have ratios at most \(1+1/128+1/b<1.01\). The last comparison in each octave uses \(2b/(b+\lfloor127b/128\rfloor)\le 2b/(255b/128-1)<1.01\). For every integer \(b\le k\le U\) take the preceding sample or \(k\) itself when sampled. It follows that
 \[
           0\le D(k)\le(1.01)^4/150< d.                              \tag{2}
 \]
@@ -119,7 +121,7 @@ the final quadratic being concave with both endpoints above \(.11\). In particul
        L\ge .0145+.11(S-a),\qquad
        S-a\ge K_n/2-s/2\ge J(n)-J_*,\quad J_*=s/2+d .             \tag{7}
 \]
-For the middle inequality use \(S\ge e^{K_n/2}-1\) and the lower derivative bound one for the exponential on the nonnegative half-line.
+When \(J(n)<J_*\), \(S-a\ge0\) still holds by (4). For the middle inequality use \(S\ge e^{K_n/2}-1\) and the lower derivative bound one for the exponential on the nonnegative half-line.
 
 ### 4. The discrete change in the three spatial periods
 
@@ -172,12 +174,12 @@ Set \(Y_n=J(n)-J_*+1/220\). Then \(Y_{n+1}\le(1-.22/n)Y_n+10n^{-3/2}\), and \(Y_
 \[
    Y_{m_*}\le .028/8+20/\sqrt{N-1}<.0035+.00064<1/220.
 \]
-Thus \(J(m_*)<J_*\). Now use \(D(2n)=J(n)-K_n/2\le J(n)-s/2\) instead of just (2). The bracket in (11) is at most \(4(J(n)-J_*)-.001\). For \(n\ge m_*\), \(10/\sqrt n<.0001\). Consequently \(Z_n=J_*-J(n)+.000225\) satisfies \(Z_{n+1}\ge(1+4/n)Z_n\). Iterating to \(4m_*\) gives
+Thus \(J(m_*)<J_*\). Now use \(D(2n)=J(n)-K_n/2\le J(n)-s/2\) instead of just (2). The bracket in (11) is at most \(4(J(n)-J_*)-.001\). For \(n\ge m_*\), \(10/\sqrt n<.0001\). Consequently \(Z_n=J_*-J(n)+.000225\) satisfies \(Z_{n+1}\ge(1+4/n)Z_n\). The product from \(m_*\) through \(4m_*-1\) is \(\prod_{j=0}^3 (4m_*+j)/(m_*+j)\). Iterating to \(4m_*\) gives
 \[
    Z_{4m_*}\ge\left(\frac{4m_*}{m_*+3}\right)^4 Z_{m_*}
                        >81\cdot .000225.
 \]
-But \(J\ge s/2\) requires \(Z_{4m_*}\le .007225\), a contradiction. Some \(N\le n\le4m_*=2^{17}b\) therefore has \(K_n<1/17\). Apply the enlargement estimate of YM-R168 section 4 to the common output \(100\cdot2^{17}b\). This last step uses the Wilson ratio theorem.
+But \(J\ge s/2\) requires \(Z_{4m_*}\le .007225\), a contradiction. Some \(N\le n\le4m_*=2^{17}b\) therefore has \(K_n<1/17\). Apply YM-R168 Uniform.lean, enlarge, to the common output \(100\cdot2^{17}b\). For \(K_n\le1/17,\ t\ge0,\ n\ge512,\ v\ge100n\), the ratio at \(v\) minus one is at most \((425/6796)(1699/1700)^{v/n}\le3/50\) by YM-R134L Realization.lean, wilson_ratio_wide. The real exponent \(v/n\) is at least \(100\). No rounding is needed.
 
 ### 6. Converse and frequency
 
@@ -185,7 +187,12 @@ For this paragraph only, revert to \(D_\infty(k)=g(C_k)-k^4p_\infty\) as in YM-R
 \[
    (1699/100)K_v\le(.99)^{v/m}\le1/400 .
 \]
-Use YM-R134L and the cost estimate for Six in YM-R168. At \(u\ge1200m\) let \(v=\lfloor u/2\rfloor\). Then
+Indeed the exact statement wilson_growth_wide in YM-R134L Realization.lean at lines 120–124 is
+\[
+ (1699/100)K_v\le ((1699/100)K_m)^{v/m}
+ \quad(t\ge0,\ 512\le m\le v,\ K_m\le1/17).
+\]
+Here \(v/m\) is a real exponent and \(v\) is any such integer. Six gives \(0\le K_m\le99/1699<1/17\) by YM-R168 Uniform.lean, six_cost, and positivity of the transfer cost. Monotonicity in the base and then decrease in the exponent on the base \(.99\) give the asserted upper bound. Uniform.lean, power600, checks the final rational power. At \(u\ge1200m\) let \(v=\lfloor u/2\rfloor\). Then
 \[
   R(u)\le16D_\infty(u)
        \le16(1+1/1200)^4D_\infty(2v)
