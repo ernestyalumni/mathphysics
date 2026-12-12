@@ -133,7 +133,7 @@ For every linear combination of the chosen columns, spatial differentiation cost
 \[
                          \tfrac t2(L(s)+1) U'(s).
 \]
-Orthonormalize by \(U(s)^{-1/2}\) and use the min-max trace principle. The sum of the first \(n\) centered eigenvalues of the product operator is at most
+The Gram identity in the derivative formula gives \(U'(s)\succeq0\), so \(U(s)\succeq{\rm diag}(r_j^2)\succ0\) on the chosen finite positive modes. Orthonormalize by \(U(s)^{-1/2}\) and use the min-max trace principle. The sum of the first \(n\) centered eigenvalues of the product operator is at most
 \[
              \frac t2(L(s)+1){\rm tr}(U^{-1}U')
                   = \frac t2(L(s)+1)\frac{d}{ds}\log\det U(s).
