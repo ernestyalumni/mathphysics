@@ -46,7 +46,7 @@ Indeed the maximum depends continuously on the parameter, by compactness and uni
  D^2\psi\preceq-c t I,\qquad
           Z_B\ge c' t^{-n/2}\sup_B e^\psi,
 \]
-by integrating on the ball of radius \(t^{-1/2}\) and using the Hessian bound in absolute value.
+by integrating on the ball of radius \(t^{-1/2}\) about the maximum of \(\psi\) and using the Hessian bound in absolute value. Indeed a maximizer in the closed ball at distance \(d\) from its center must satisfy \(0\le -ctd^2/2+C d\) by concavity of \(\Phi\) and the gradient bound on \(\log J\). It is within \(O(1/t)\) of the center for large \(t\), so the integration ball fits.
 
 For the local coefficient use the two-copy variance formula. With \(z=(1-s)x+sy,\ w=y-x,\ z'=sx+(1-s)y\), Cauchy on the straight line gives
 \[
@@ -188,7 +188,7 @@ The unshared groups that disappear account for \(6l\) faces. Derivatives in the 
 
 If \(l=5,\ d\le12/5\), the rate of the removed conditional law in Section 4 is zero, uniformly for every \(|z|\le1\). We prove this without assuming alignment of \(z\) or of the neighboring center.
 
-All radii \(|x+b_j|\ge4-\delta_j\ge8/5\). The central density after integrating the five selected spins is therefore comparable within a fixed factor, after normalization, to \(e^{t\Psi}\) for \(\Psi=G+z\cdot x\), by Section 3. For its concave extension, let
+All radii \(|x+b_j|\ge4-\delta_j\ge8/5\). The central density after integrating the five selected spins is therefore comparable within a fixed factor, after normalization, to \(e^{t\Psi}\) for \(\Psi=G+z\cdot x\), by Section 3. Each radius lies in \([8/5,6]\), so the common factor \((1+t)^{-15/2}\) for the five integrations cancels after normalization. For its concave extension, let
 \[
  v=\nabla_{\rm amb}\Psi=\sum_j b_j/|x+b_j|+z,\qquad
  A_x=-D^2_{\rm amb}\Psi=\sum_j b_j b_j^*/|x+b_j|^3
