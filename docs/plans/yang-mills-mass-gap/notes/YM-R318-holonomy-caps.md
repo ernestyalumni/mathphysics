@@ -49,10 +49,12 @@ All of \(D\) is held exact. Write \(B_{\rm slab}\) for all links in the slab exc
 \]
 Indeed first enlarge the label by the caps, then enlarge the observation in the remaining conditional term by \(\mathcal G\) and the slab.
 
-For each \(p\in\mathcal P\) let \(e_p\) be its last temporal link. All caps and previously revealed transports at other sites are functions of \(U_{\ne e_p}\). Thus the cost of revealing \(g_p\) is at most
+For each \(p\in\mathcal P\) let \(e_p\) be its last temporal link. All caps and previously revealed transports at other sites are functions of \(U_{\ne e_p}\). Collect these observations as \(W_p\). Adjoin the complement, recalling that \(W_p\) is a function of it, to get
 \[
-       I(g_p:U_{\ne e_p})+I(g_p:A\mid U_{\ne e_p}).
+  I(g_p:A\mid W_p)\le
+       I(g_p:U_{\ne e_p}\mid W_p)+I(g_p:A\mid U_{\ne e_p}).
 \]
+Replacing the law given \(W_p\) in the first term by Haar adds its own nonnegative mean divergence.
 Given this complement, \(g_p\) is a fixed left translate of \(u_{e_p}\). The first term is at most \(C\log t\), by bounding the conditional divergence to Haar. Indeed a Wilson one-link conditional density is proportional to \(e^{v\cdot u}\) with \(|v|\le6t\). A chord ball of radius \((1+|v|)^{-1/2}\) at the maximizer gives a density bound \(C(1+t)^{3/2}\). For the second term use the one-link bound of YM-R309 (5) on \(u_{e_p}\). In detail a partition into chart cubes of width \(t^{-2}\) costs \(O(\log t)\) nats. With the complement fixed, the log density including the volume Jacobian oscillates by \(O(1/t)\) on each cube. The uniform interval log-Sobolev inequality, tensorization and bounded density perturbation give constant \(Ct^{-4}\) there. The chart can be a signed permutation of \((1,z)/\sqrt{1+|z|^2}\), \(z\in[-1,1]^3\), selected by the largest absolute component. These charts have bounded derivatives and inverse derivatives. Averaging the conditional entropies of \(f_a\) uses each \(e_p\) derivative once. Consequently
 \[
         I(A:\mathcal G\mid\mathcal C)
@@ -75,7 +77,7 @@ The only probabilistic input needed for the exceptional record is the unconditio
 \]
 Here are details to clarify the uniformity. Let \(\mathcal Z(t)\) be the full integral. Temporal axial gauge leaves \((3m+1)V\) links after \(m-1\) time layers are trivialized by successive site rotations. Put those remaining links within \(t^{-1/2}\) of identity to lower-bound \(\mathcal Z(t)\) by \(e^{-48mV}(ct^{-3/2})^{(3m+1)V}\). At \(t/2\) retain just the temporal faces on the trivialized crossings to upper-bound \(\mathcal Z(t/2)\) by \((Ct^{-3/2})^{3(m-1)V}\) by the open Haar integrals. Thus \(\log(\mathcal Z(t/2)/\mathcal Z(t))\le C mV+6V\log t\).
 
-Assign coefficient \(s_v\) to each four-cell, contributing \(s_v/4\) on each of its plaquettes. With \(s_v\ge0\) the integral is at most \(\prod_v \mathcal Z(s_v)^{1/(mV)}\). In one direction each layer has matching spatial endpoint factors and a crossing kernel with nonnegative electric coefficients. It is positive semidefinite, by the tensor expansion of the exponential of each dot product, the commuting site projection and multiplication by the same spatial weights on the two sides. Trace Hölder bounds the product trace by the geometric mean of the traces formed by repeating one layer throughout that direction. The bounded kernels are Hilbert–Schmidt and all periods are at least two. Repeat in each direction, retaining previous repetitions, to get the stated product bound. Setting \(s_v=t/2\) in the four cells incident to \(p\) and \(t\) elsewhere lowers its coefficient by \(t/2\) and can only lower other prices in the exponent of the action. Thus the first bound of (6) follows from the partition ratio raised to \(4/(mV)\). Since \(m\ge8\), the factor \(t^{24/m}\) is at most \(t^3\), and the tail with \(tw^2/4=48\log t\) gives the second bound of (6). In particular no upper restriction on \(t\) relative to \(m\) is needed here.
+Assign coefficient \(s_v\) to each four-cell, contributing \(s_v/4\) on each of its plaquettes. With \(s_v\ge0\) the integral is at most \(\prod_v \mathcal Z(s_v)^{1/(mV)}\). In one direction each layer has matching spatial endpoint factors and a crossing kernel with nonnegative electric coefficients. It is positive semidefinite, by the tensor expansion of the exponential of each dot product, the commuting site projection and multiplication by the same spatial weights on the two sides. Each in-slice contribution is split between adjacent layers by the incident cells. Each layer meets its two ends in matching positions. For the corresponding endpoint multiplier \(A_j^{1/2}\), site projection \(P\), and crossing kernel \(E_j\), the operator is \(A_j^{1/2} P E_j P A_j^{1/2}\). Trace Hölder bounds the product trace by the geometric mean of the traces formed by repeating one layer throughout that direction. The bounded kernels are Hilbert–Schmidt and all periods are at least two. Repeat in each direction, retaining previous repetitions, to get the stated product bound. Setting \(s_v=t/2\) in the four cells incident to \(p\) and \(t\) elsewhere lowers its coefficient by \(t/2\) and can only lower other prices in the exponent of the action. Thus the first bound of (6) follows from the partition ratio raised to \(4/(mV)\). Since \(m\ge8\), the factor \(t^{24/m}\) is at most \(t^3\), and the tail with \(tw^2/4=48\log t\) gives the second bound of (6). In particular no upper restriction on \(t\) relative to \(m\) is needed here.
 
 Call a spatial neighborhood regular for the following geometric calculation if every slab face in that neighborhood has chord at most \(w\). A neighborhood of spatial radius \(4b\) in the maximum norm, through the whole slab and including its caps, contains at most \(C b^4\) faces, including incident faces if needed. It fails with probability at most \(C b^4t^{-40}\). This is a local test under the stationary field law. Simultaneous regularity everywhere will not be assumed.
 
@@ -143,7 +145,7 @@ Take \(L_{x,0}=1,\ L_{x,H}=\widehat g_x\) for computing the slab action. In this
        v_x&\text{irregular, }j=H-1 .
        \end{cases}                                                  \tag{10}
 \]
-Indeed \(P_{x,j}G_{x,j}=P_{x,j+1}\), and the last product with \(\widehat g_x^{-1}\) leaves \(v_x\). For \(e=(x,y)\) write
+Indeed \(P_{x,j}G_{x,j}=P_{x,j+1}\), and in the irregular case the last product with \(\widehat g_x^{-1}\) leaves \(v_x\). In the regular case each increment is \(r_x/H=B_x/\sqrt H\) in logarithmic coordinates, including the last. For \(e=(x,y)\) write
 \[
             \widetilde X_{j,e}=L_{x,j}X_{j,e}^{\rm slab} L_{y,j}^{-1}.
 \]
@@ -155,7 +157,12 @@ On a regular neighborhood (7)–(9) show that all relevant sites and spatial lin
 
 #### 4.1. Density and original energy
 
-Conditional on the caps, the exterior of the open slab is independent of its interior. For the time links at each site the change to \(P_{x,1},\ldots,P_{x,H-1},g_x\) preserves product Haar by triangular multiplication. The anchor \(g_p\)'s are held fixed under conditioning on \(D\). Translation of the other \(g_x\)'s to \(v_x\) at fixed \(D\) preserves Haar, as do the spatial link rotations at fixed temporal variables. Thus the unreported \(P_{x,j}\) carry independent probability Haar. In fact the slab action in (10) and the transformed spatial links ignores all these \(P_{x,j}\). Changing them with the transformed coordinates fixed is a gauge transformation identity at both caps. The likelihoods, after integrating the exterior at fixed caps, also ignore these variables.
+Conditional on the caps, the exterior of the open slab is independent of its interior. For the time links at each site the change to \(P_{x,1},\ldots,P_{x,H-1},g_x\) preserves product Haar by triangular multiplication. The anchor \(g_p\)'s are held fixed under conditioning on \(D\). Translation of the other \(g_x\)'s to \(v_x\) at fixed \(D\) preserves Haar, as do the spatial link rotations at fixed temporal variables. Thus before the one-link chart changes the conditional Haar factors for the free variables are
+\[
+ \prod_{x,\,0<j<H}dP_{x,j}\ \prod_{x\notin\mathcal P}dv_x\
+              \prod_{e,\,0<j<H}d\widetilde X_{j,e}.
+\]
+The Wilson density multiplies this product. The unreported \(P_{x,j}\) carry independent probability Haar. In fact the slab action in (10) and the transformed spatial links ignores all these \(P_{x,j}\). Changing them with the transformed coordinates fixed is a gauge transformation identity at both caps. The likelihoods, after integrating the exterior at fixed caps, also ignore these variables.
 
 Let \(Z\) denote the variable coordinates just described, including complementary coordinates. Conditional on \(D\) their density in each chart is proportional to \(e^{-\mathcal V}\), where
 \[
@@ -174,7 +181,7 @@ To verify this, first use the independence of the exterior at fixed caps to comm
 
 At fixed \(D\) make a finite record \(L\) in the following order. Retain all the chart choices, including which complementary rectangle was used. The fixed top charts are known from \(D\).
 
-For every slab face with only regular participants, let \(F_p(Z)=\widetilde U_p-1\) in real quaternion coordinates in the displayed frames. A temporal face counts both its temporal sites as participants. Define \(L_p\) to be the affine Taylor approximation to \(F_p\) at the configuration with every spatial layer equal to \(U^-\) and every temporal link identity. Use the actual spatial log variables \(a_{j,e}\) and temporal increments \(B_x/\sqrt H\) as arguments. For the top edge use its fixed log increment **after** forming the affine approximation. A spatial face can have a nonzero constant term, including on the bottom. The temporal orientation will be specified in Section 6.
+For every slab face with only regular participants, let \(F_p(Z)=\widetilde U_p-1\) in real quaternion coordinates in the displayed frames. A temporal face counts both its temporal sites as participants. Regular participants include spatial links in central charts, including fixed top values when present. A noncentral fixed top link makes its incident slab faces bad and flags their free variables. Define \(L_p\) to be the affine Taylor approximation to \(F_p\) at the configuration with every spatial layer equal to \(U^-\) and every temporal link identity. Use the actual spatial log variables \(a_{j,e}\) and temporal increments \(B_x/\sqrt H\) as arguments. For the top edge use its fixed log increment **after** forming the affine approximation. A spatial face can have a nonzero constant term, including on the bottom. The temporal orientation will be specified in Section 6.
 
 Record for each of the four components of \(L_p\) whether it lies below, in, or above \([-2w,2w]\). Call such a face good if all four components are in the interval. Faces with an irregular participant are always bad, with no affine test needed. Derivatives of the quaternion products in the increments are uniformly bounded on the central cubes. In particular throughout these cubes
 \[
@@ -203,7 +210,7 @@ The record satisfies
 \[
                        H(L\mid D)\le C V b^{-3}\log t .              \tag{14}
 \]
-Indeed there are \(O(Vb)\) chart and face statuses, each from a bounded alphabet with a default outcome. The unconditional probability of a nondefault outcome is at most \(C b^4 t^{-40}\) by (6) and the geometric witnesses. This estimate also covers faces at the seam between blocks and sites near the periodic coordinate cuts. Use subadditivity, conditioning reducing entropy and the binary entropy bound to get cost \(C V b^5 t^{-40}\log t\) for the statuses. A flagged block has probability at most \(C b^3 t^{-40}\). Counting all its sites and a bounded number of variables per bad face or noncentral chart gives
+Indeed there are \(O(Vb)\) chart and face statuses, each from a bounded alphabet with a default outcome. For each individual chart or face status the unconditional probability of a nondefault outcome is at most \(C b^4 t^{-40}\) by (6) and the geometric witnesses. These tests need a spatial neighborhood of radius at most \(2b+2\le4b\). This estimate also covers faces at the seam between blocks and sites near the periodic coordinate cuts. Use subadditivity, conditioning reducing entropy and the binary entropy bound to get cost \(C V b^5 t^{-40}\log t\) for the statuses. A flagged block has probability at most \(C b^3 t^{-40}\). Counting all its sites and a bounded number of variables per bad face or noncentral chart gives
 \(\mathbb E_\mu|\mathcal F|\le C V b^5t^{-40}\).
 Given the statuses and \(D\), the list of coordinates to bin is determined. Each binned scalar costs at most \(C\log t\), since chart coordinates are bounded and (13) has size at most \(C b^{3/2}\). The \(O(V/b^3)\) block averages dominate the resulting bound. In particular the counts use neither independence among tests nor rare-event estimates under \(\mu(\cdot\mid D)\) or \(\mu(\cdot\mid A=a)\).
 
@@ -285,7 +292,9 @@ Fix \(D,L\) in a cell of positive conditional probability. Let \(\nu\) be the tr
 \]
 The mixture with these posterior weights is \(\nu\).
 
-We use the convex-domain log-Sobolev inequality in relative Fisher form. For a smooth potential \(W\) with \(\nabla^2 W\succeq\kappa I\) on a bounded convex polytope, normalized law \(d\omega\propto e^{-W}dz\), and smooth positive normalized likelihood \(q\),
+Fix the chart radius first, then \(K_1,K_2\) and the constants in (12), (16)–(18). Next take \(\varepsilon_*\) small, also ensuring \(K_1 b^2w\le\rho\), choose \(K_0\) larger than the required loss in (17), and last take \(A_0\) large.
+
+We use the Neumann Bakry–Émery log-Sobolev inequality in relative Fisher form. For a potential smooth up to the boundary \(W\) with \(\nabla^2 W\succeq\kappa I\) on a bounded convex polytope, normalized law \(d\omega\propto e^{-W}dz\), and smooth positive normalized likelihood \(q\),
 \[
             D(q\omega\Vert\omega)\le
               \frac1{2\kappa}\int|\nabla\log q|^2q\,d\omega.         \tag{20}
@@ -334,7 +343,7 @@ The mean log eigenfunction terms cancel by stationarity and symmetry gives \(C_j
             C_b\le\log(S_b/S_m)-D(\rho_m\Vert\rho_b)
                              \le \log(S_b/S_m).
 \]
-Use \(1\le S_m\) in (22) and \(S_{2b}\le S_b\) in \(K=2\log S_b-\log S_{2b}\) to obtain (2).
+The normalized eigenvalues belong to \([0,1]\) and include one. Their \(j\)-th powers sum to \(S_j\) for \(j\ge2\) by the Hilbert–Schmidt kernel and the spectral theorem. Use \(1\le S_m\) in (22) and \(S_{2b}\le S_b\) in \(K=2\log S_b-\log S_{2b}\) to obtain (2).
 
 Suppose the separate periodic pressure estimate in YM-R314 (2) holds with \(K_b(t)\le C\log t\) for \(b\ge3,\ t\ge A_1 b^4\log(2b)\). The normalization by the single-link factor in that comparison cancels on the strip and doubled strip. YM-R165 (1) at the same bare coupling then gives
 \[
