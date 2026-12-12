@@ -22,7 +22,7 @@ Take a finite ensemble of smooth positive invariant likelihoods \(h_i\) with \(\
 \]
 The last diagonal is the return of the **compressed heat** on the observed coordinates. The heat first runs on the full product. Its compression need not satisfy a semigroup law. The energy on the right also uses the full product.
 
-For YM-R268 this gives a sufficient running-coupling estimate with only a single pair of spatial slices observed at once. The required upper bound on their logarithmic return is of order \((m/\sqrt{t\theta})^3\) times a common bounded function of \(t\theta/M^2\) tending to zero at infinity. Section 4 specifies the finite budget and quantifiers. Section 5 verifies this order for massive scalar Gaussian strips by a direct computation. The Wilson bound is open.
+For YM-R268 this gives a sufficient running-coupling estimate with only a single pair of spatial slices observed at once. A sufficient upper bound on their logarithmic return is of order \((m/\sqrt{t\theta})^3\) times a common bounded function of \(t\theta/M^2\) tending to zero at infinity. Section 4 specifies the finite budget and quantifiers. Section 5 verifies this order for massive scalar Gaussian strips by a direct computation. The Wilson bound is open.
 
 ## Labels
 
@@ -110,7 +110,7 @@ This is the full field density after half the indicated heat time from the condi
  A_\theta(y,y)=1+{\rm Var}_\eta(a_y),\qquad
  H_Y(\theta)=\int\log(1+{\rm Var}_\eta(a_y))\,d\rho(y).
 \]
-Indeed \(a_y=E_y^*1\). Thus the unlogged **sum** of variances is the compressed trace minus one. With a full invariant orthonormal eigenbasis \(\phi_j\) of eigenvalues \(\lambda_j\), starting at the constant, this sum is also
+Indeed \(a_y=E_y^*1\). Thus the unlogged integral of variances against \(\rho\) is the compressed trace minus one. Also \(a_y\) at a later time is obtained by applying a further heat contraction to \(a_y\) at the earlier time. The diagonal \(A_\theta(y,y)\), and hence the average of its logarithm, is nonincreasing in \(\theta\). This argument does not compare the row-log prices at different times. With a full invariant orthonormal eigenbasis \(\phi_j\) of eigenvalues \(\lambda_j\), starting at the constant, this sum is also
 \[
              \sum_{j\ge1} e^{-\theta\lambda_j}
                        \|\mathbb E_\eta[\phi_j\mid y]\|_{L^2(\rho)}^2 .
@@ -135,7 +135,7 @@ For \(0<q<1,\ qd\ge2\), the last line of YM-R268 (1) and the weighted average of
 \[
              I_v\le q I_u+B_{u,v}\left(\frac{q^3d^2}{4t}\right).      \tag{5}
 \]
-Indeed \(S\) there is the same average of the entropies of the observed levels, and \((q-1/d)q^2d^2/(2t)\ge q^3d^2/(4t)\). One may use the smaller average of the row-log prices from (1), or retain the larger time. For shorter steps the adjacent-pair charge \(P\) of YM-R268 gives an alternative at \(q^3d^2/(2t)\) observing two adjacent levels, without the condition \(qd\ge2\).
+Indeed \(S\) there is the same average of the entropies of the observed levels, and \((q-1/d)q^2d^2/(2t)\ge q^3d^2/(4t)\). The change to the smaller time uses monotonicity of the variational supremum \(\Gamma_S\) before (1) is applied. One may use the smaller average of the row-log prices from (1) at the chosen time, or retain the larger time. For shorter steps the adjacent-pair charge \(P\) of YM-R268 gives an alternative at \(q^3d^2/(2t)\) observing two adjacent levels, without the condition \(qd\ge2\).
 
 Here is a finite test. Use \(m\ge8\) even, \(J=\lceil\log_2\log_2 m\rceil\), \(N=2^J\),
 \[
@@ -164,7 +164,7 @@ The other terms of (6) are at most
            \frac{2A c^{-3/2}}{1-q}\sum_{j\ge0}(8q)^j
                         \sup_{y\ge c4^{-j}L^2}\phi(y) .
 \]
-This tends to zero by dominated convergence as the fixed multipliers increase. Consequently for one large fixed \(L\) there would be arbitrarily fine hits with \(K_m<1/20\). The small constant \(c\) limits what this sufficient bound says at any given finite size.
+This tends to zero by dominated convergence as the fixed multipliers increase. First choose the fixed multiplier to make this bound strictly smaller than the target. Only then take the mesh parameter large on that multiplier's sequence to absorb the initial term. Consequently for one large fixed \(L\) there would be arbitrarily fine hits with \(K_m<1/20\). The small constant \(c\) limits what this sufficient bound says at any given finite size.
 
 ### 5. A massive Gaussian check
 
@@ -202,7 +202,7 @@ Since \(R^3=L^3u^{-3/2}\) when \(m=LM,\ L\ge1\), this has the form (7), uniforml
                 (1+u^{3/2})e^{-u}
                         +u^{3/2}\log\frac1{1-e^{-2u}}
 \]
-as profile. It is bounded at zero and decays at infinity. The independence by spatial mode and the precision bound used here are specific to this Gaussian law.
+as profile. It is bounded at zero and decays at infinity. The logarithm in the estimate covers the spatial zero mode. It uses a strictly positive mass at every finite mesh and would not bound a free massless zero mode. The independence by spatial mode and the precision bound used here are specific to this Gaussian law.
 
 ### 6. Noisy observations
 
@@ -217,7 +217,7 @@ The same kernel proof gives (3) with \(x\) in place of \((y,z)\). With \(g(y)=\i
 \]
 It is bounded by compact positivity of \(h,k_\theta\) and invariant almost everywhere by equivariance. Indeed for each symmetry the translated disintegration is another version of the original one when transformed back. Integrating (3) against \(g\,d\rho\) gives \(\|M_{e^{F/2}}P_{\theta/2}\|\le1\). Jensen bounds \(F(x)\) below by the conditional mean of \(\log g(y)-\log W(y,x)\). Inserting in (4), then averaging over the likelihoods, gives (1) with \(\iint\log W(y,x)\,d\eta_y(x)d\rho(y)\) as first cost and \(\int\log A_\theta(y,y)d\rho(y)\) as second. In this formula the diagonal uses the displayed conditional integral, rather than an arbitrary representative of a two-variable density on a set of measure zero.
 
-For example use the random cut index and log amplitude with the compactly supported weights in YM-R268 Section 4, normalized to a probability by dividing by \(d\), and reveal both parameters and the Gaussian observation. Its observed relative entropy averaged over labels equals the prior mean of \(\Phi/d\) in that note. By YM-R268 (5), at the optimizer the penalty \(qD\) pays the energy at \(\theta=q^3d^2/(2t)\), because \(Q\le2\) and \(J\le D\). Thus the observed return cost here can also replace \(B_{u,v}\) in (5), at this latter time and with no requirement \(qd\ge2\). The observation depends on the chosen finite weights. No passage to an infinite-support observation is needed.
+For example use the random cut index and log amplitude with the compactly supported weights in YM-R268 Section 4, normalized to a probability by dividing by \(d\), and reveal both parameters and the Gaussian observation. Its observed relative entropy averaged over labels equals the prior mean of \(\Phi/d\) in that note. By YM-R268 (5), at the optimizer the penalty \(qD\) pays the energy at \(\theta=q^3d^2/(2t)\), because \(Q\le2\) and \(J\le D\). Thus the observed return cost here can also replace \(B_{u,v}\) in (5), at this latter time and with no requirement \(qd\ge2\). The observation depends on the chosen finite weights. The optimizer has positive smooth invariant likelihoods by YM-R268 Section 3. The reference observation and its price for the chosen finite weights are independent of the priors, so the same partition refinement is valid. All assertions involving the measured conditional laws are up to null sets. No passage to an infinite-support observation is needed.
 
 ## Not done / not checked
 
