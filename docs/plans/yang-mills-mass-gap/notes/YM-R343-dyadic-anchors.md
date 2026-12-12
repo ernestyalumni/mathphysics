@@ -142,7 +142,7 @@ The predictor is a function of the caps and the previously disclosed symbols. On
 \[
                       |c_p-z_p|\le 2\delta+2b\rho=4\delta .          \tag{12}
 \]
-This event holds except on a set of unconditional probability at most \(Ct^{-30}\) per pair. Given any predicted point, the number of net centers within \(4\delta\) is bounded absolutely by separation \(\delta/4\) and the three-dimensional small-ball volumes. Reveal the indicator of (12), then on success use this bounded list and on failure the full alphabet of size \(O(\delta^{-3})\). Conditional entropy of each new symbol averaged over the history is at most \(C+C t^{-30}\log t\). In particular no uniform success probability after observing the history is assumed. The root alone costs \(C(1+\log(R/b))\), bounded by \(C V_{\rm sp}/b^3\) since \(m\ge100 L R\). Combining with (11) gives
+This event holds except on a set of unconditional probability at most \(Ct^{-30}\) per pair. Given any predicted point, the number of net centers within \(4\delta\) is bounded absolutely by separation \(\delta/4\) and the three-dimensional small-ball volumes. Introduce the indicator of (12) only as an auxiliary variable for this entropy bound. The record \(D\), its probabilities \(p_d\) and their smooth amplitudes \(s_d\) are unchanged. Account for the single bit, then on success use this bounded list and on failure the full alphabet of size \(O(\delta^{-3})\). Conditional entropy of each new symbol averaged over the history is at most \(C+C t^{-30}\log t\). In particular no uniform success probability after observing the history is assumed. The root alone costs \(C(1+\log(R/b))\), bounded by \(C V_{\rm sp}/b^3\) since \(m\ge100 L R\). Combining with (11) gives
 \[
                           H(D\mid\mathcal C_b)\le C V_{\rm sp}/b^3 .
                                                                          \tag{13}
@@ -196,7 +196,7 @@ Under the **actual** law, the initial group \(Y_{\mathcal F},Y_0\) costs
        I(A:Y_{\mathcal F},Y_0\mid\mathcal C_b,D)
                             \le C V_{\rm sp} R^{-3}\log t .          \tag{18}
 \]
-Indeed the input coordinates are uniformly bounded on (5), and the normalized box means at scale \(R\) are at most \(C R^2\) in absolute value by their row lengths. Apply the scalar Gaussian information bound using the stated noise variances, subadditivity and the first count in (11) as in YM-R335 (17). Every scalar costs at most \(C\log t\) and \(d_R\le C V_{\rm sp}/R^3\).
+Indeed the input coordinates are uniformly bounded on (5), and the normalized box means at scale \(R\) are at most \(C R^2\) in absolute value by their row lengths. With noise variance \(R^2/(K_0t)\), the per-row information is at most \(\tfrac12\log(1+C K_0tR^2)=O(\log t)\) by (1). The exceptional coordinates likewise cost \(O(\log t)\) per row, with their count averaged over the actual record. Apply the scalar Gaussian information bound using the stated noise variances, subadditivity and the first count in (11) as in YM-R335 (17). Every scalar costs at most \(C\log t\) and \(d_R\le C V_{\rm sp}/R^3\).
 
 Under the **comparison** law, after these initial observations and any further observations through level \(j\), the posterior potential, up to a constant, is
 \[
