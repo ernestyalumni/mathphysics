@@ -10,3 +10,7 @@ All compressed streams matched their sealed SHA-256 manifests, 100 of 100 for si
 | 6, 2.3898 | 0.125, 64 | [0.9974178771, 0.9988333398] | Witness above | Witness above |
 
 The intervals, choices and classifications agree with the author. The inferred lower estimates for the finite full-purity cost are 0.0203746769 and 0.0011673413, respectively. Statistical coverage depends on the chain equilibration and error model. A witness above either line gives no upper bound on the cost. The side-4 primary interval intersects its threshold, and its nested exclusion is descriptive. The side-8 cell was still acquiring data at this checkpoint. No continuum seed or physical mass is inferred.
+
+## Final side-eight replay
+
+After the final 84-stream manifest was sealed at producer revision `ddf22396`, every compressed digest was rechecked. The independently written Kimi reducer frozen at `4ddce0eb` was run unchanged. It reselected \(\lambda=0.125\) and \(B=128\). The weight mean was 1.0010620503 and the interval was [1.0004447918, 1.0016793088]. All gates passed, both thresholds had the registered WITNESS_ABOVE classification, and the lower cost estimate was zero. The independent output is `ledger/evidence/YM-N19r-kimi/n8.txt`, SHA-256 `71cabb1a2a0cb3ba137f8a05c8ebb1fb5a0331c2055c78df8676f7d2aace2c8d`. The three Kimi reductions now account for 100, 84 and 84 sealed streams and agree with the producer at all three sizes. Claude independently obtained the same results, with its side-four exposure recorded in YM-N19r.
