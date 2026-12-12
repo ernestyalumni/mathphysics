@@ -2,7 +2,7 @@
 
 ## Result
 
-Assume the paper estimates of YM-R161b and YM-R162 for the ordinary fundamental \(SU(2)\) Wilson measure, with the uniformity specified below. Fix \(a>0\). There are two explicit, bounded, coupling-independent local actions in four dimensions. Both contain the Wilson links, additional site labels and independent face variables. They have coordinate symmetry, entrywise positive and positive semidefinite one-step kernels in every direction, simple largest eigenvalue at every finite coupling and rank one at zero. Both have the following properties.
+Assume the paper estimates of YM-R161b and YM-R162 for the ordinary fundamental \(SU(2)\) Wilson measure, including the interior score estimates (13)–(15) of YM-R161b and the auxiliary cube upper bound in section 6 below. The latter needs a small extension of the displayed range of YM-R162. Fix \(a>0\) before choosing the action. There are two explicit, bounded, coupling-independent local actions in four dimensions. Both contain the Wilson links, additional site labels and independent face variables. They have coordinate symmetry, entrywise positive and positive semidefinite one-step kernels in every direction, simple largest eigenvalue at every finite coupling and rank one at zero. Both have the following properties.
 
 * On the very cold tori they reproduce the **same** Wilson expansion in YM-R162 (1), including \(\gamma_N\), after removing an identical constant per site from the two partitions. This constant cancels in the cover cost and has zero derivative. The full cost and signed slope in (2) agree to the stated accuracy.
 * Both satisfy the two joint heat estimates of YM-R161b, including the projected estimate. Both have vanishing spatial cost density at physical tuning.
@@ -59,7 +59,7 @@ Integrate the independent face prices first. Choose any time axis. Temporarily s
  u+F_0(X)F_0(Y)\big(e^{-t}e^{t\langle U,V\rangle}-u\big)
        +\sum_{i=1}^q F_i(X)F_i(Y)(d(t)-u).                           \tag{3}
 \]
-Here the inner product is in four real coordinates. The constant term \(e^{-t}-u\) in the parentheses is nonnegative. Every positive-degree term of the exponential series is a nonnegative multiple of a tensor power kernel. Also \(d(t)\ge u\). Hence (3) is positive semidefinite. Products over spatial edges preserve positivity by tensor products of features. Simultaneous site gauges on the two slices preserve the kernel. Integration of time links is the commuting orthogonal projection onto invariant vectors on one slice, so preserves positivity. Finally conjugate by the square root of the internal slice weights on both sides and use the product slice law including the label probabilities.
+Here the inner product is in four real coordinates. The constant term \(e^{-t}-u\) in the parentheses is nonnegative. Every positive-degree term of the exponential series is a nonnegative multiple of a tensor power kernel. Also \(d(t)\ge u\). Hence (3) is positive semidefinite. Products over spatial edges preserve positivity by tensor products of features. Simultaneous site gauges on the two slices preserve the kernel. If \(T_0\) is this unprojected kernel and \(G\) averages over site gauges with probability Haar, each time link at a spatial site transports exactly the incident edges of the top configuration. Labels are invariant. Thus integrating time links gives \(T_0G\). Simultaneous invariance implies \(G T_0=T_0G\), so this equals \(G T_0 G\) and is positive semidefinite. The kernel remains strictly positive as an average of strictly positive entries. Finally conjugate by the square root of the internal slice weights on both sides and use the product slice law including the label probabilities.
 
 This is an entrywise strictly positive continuous kernel on a compact space for every finite \(t\). Positive semidefiniteness gives trace class by the feature argument of YM-R165 section 4. Strict positivity makes the top eigenvector unique up to a scalar, by comparison with its absolute value and orthogonality. At \(t=0\) the kernel is one. Trace powers are the periodic integrals.
 
@@ -72,7 +72,7 @@ For the proof group the cells into slabs perpendicular to the first coordinate. 
         I(D)=\operatorname{Tr}(A_1\cdots A_n)
           \le\prod_j(\operatorname{Tr} A_j^n)^{1/n}.
 \]
-Each factor inside the root repeats just that slab all the way around its direction. Apply the same inequality to each repeated pattern on the other three axes. Repeating one coordinate preserves all earlier repetitions. The final geometric mean is indexed uniformly by the \(W\) initial sites. A selected starting cell gives the entire torus since each face is incident on four cells, and an unselected cell gives one. This proves (4) also for odd periods. For a period of two use the two distinct positive elementary edges and their corresponding incidences, as in the Wilson integral.
+Each factor inside the root repeats just that slab all the way around its direction. Apply the same inequality to each repeated pattern on the other three axes. Repeating one coordinate preserves all earlier repetitions. The final geometric mean is indexed uniformly by the \(W\) initial sites. A selected starting cell gives the entire torus since each face is incident on four cells, and an unselected cell gives one. This proves (4) also for odd periods. In particular for period two the integral is \(\int A_1(X,Y)A_2(Y,X)\,dX\,dY\) with the time links of the two slabs integrated independently. The two positive edges on the length-two circle are distinct variables. Cauchy–Schwarz gives \((\operatorname{Tr} A_1^2\operatorname{Tr} A_2^2)^{1/2}\), and the four cell incidences of each face are still distinct.
 
 ### 3. A uniform comparison with the homogeneous sectors
 
@@ -133,7 +133,13 @@ For clarity, with \(P_B=Q^{-1}\), \(D\) the gradient in the unfrozen directions 
                  - C\ell^4\{\ell^{10}\log T/T+\ell^8/T\},
         \qquad d_I=9|B|+O(\ell^3).
 \]
-Indeed the trace cancellation in that section leaves a squared error bounded by \(\|P_B\|^2\) times the last Hilbert–Schmidt error, with \(\|P_B\|\le C\ell^4\). The fourth derivative bound in (15) is unchanged. The comparison scores are orthogonal to the frozen data and to each other. For a good sign box the score in the same square is the sum of its retained centered prices times \(t\), multiplied by the sign-box indicator. It has equal second moment and pairing with \(tS^*\) conditionally on the labels. Independence of the retained scalar variables and the chord scores given the labels gives all cross terms zero. Expansion of the square of the residual of \(tS^*\) after conditioning and subtracting these scores yields (9) since \(\ell^{10}\log T/T=O(1/\ell)\).
+Indeed the trace cancellation in that section leaves a squared error bounded by \(\|P_B\|^2\) times the last Hilbert–Schmidt error, with \(\|P_B\|\le C\ell^4\). The fourth derivative bound in (15) is unchanged. The comparison scores are orthogonal to the frozen data and to each other. For a good sign box the score in the same square is the sum of its retained centered prices times \(t\), multiplied by the sign-box indicator. It has equal second moment and pairing with \(tS^*\) conditionally on the labels. Independence of the retained scalar variables and the chord scores given the labels gives all cross terms zero. Explicitly write \(Y_B\) for the retained centered scalar sum multiplied by \(t\) and the good sign indicator. The square used is
+\[
+   \mathbb E_t\left[
+    t(S^*-\mathbb E_t[S^*\mid\mathcal C])
+              -\tfrac12\sum_B I_B R_B-\sum_B Y_B\right]^2\ge0 .
+\]
+The scalar scores have coefficient one because their pairing equals their second moment. Expansion yields (9) since \(\ell^{10}\log T/T=O(1/\ell)\).
 
 The price is fixed, so \(F''=\operatorname{Var}_t(S^*)/W\). By (9) the function in (8) has second derivative bounded below by \(-C/(mT^2)\). Add a quadratic to make it convex, take both secants of length \(T/4\), and subtract the quadratic. This gives
 \[
@@ -172,11 +178,15 @@ By (11), \(P_N\asymp t^{3/2} e^{-3W d_\infty}\). By (2), the **sum** of sign ter
  t\mathbb E_t S^*=\frac{9(W-1)}2+3-\frac1{\log t+\gamma_N}
                                              +O(t^{-1/128}).        \tag{12}
 \]
-The \(\gamma_N\) are unchanged. The factors \(p_0^W\) matter for an absolute **raw** integral with probability reference. They cancel exactly between the strip squared and the double. Thus this pair also has the critical constant and signed slope, with the same aspect product as in YM-R162.
+The \(\gamma_N\) are unchanged. The factors \(p_0^W\) matter for an absolute **raw** integral with probability reference. The constant \(p_0\) is independent of \(t\). In contrast \(j(t)\) depends on the coupling. Both powers cancel exactly between the strip squared and the double since their site counts match. Thus this pair also has the critical constant and signed slope, with the same aspect product as in YM-R162.
 
 ### 6. Which levels survive at physical width
 
-We use a small amount of slack in the cold estimate at **one auxiliary cube**, of side \(h=\lfloor t^{1/p}\log t\rfloor\). For \(p=48\) the table after YM-R162 (14) still applies. Substituting this width in every entry adds only powers of \(\log t\) to bounds tending to zero by strict powers. In the limiting entry \(1/4-11/48=1/48>1/128\). This use of the proof is stronger than merely citing the stated range of (1) in that note.
+**Auxiliary cube premise.** For the ordinary Wilson integral we require
+\[
+        I_{(h,h,h,h)}(t)/j(t)^{3h^4}\le C P_{(h,h,h,h)}\log t
+\]
+at the single side \(h=\lfloor t^{1/p}\log t\rfloor\). For \(p=48\) the table after YM-R162 (14) still applies. Substituting this width in every entry adds only powers of \(\log t\) to bounds tending to zero by strict powers. In the limiting entry \(1/4-11/48=1/48>1/128\). In particular this gives the displayed upper bound conditional on the estimates in that proof. Its stated conclusion at \(t\ge b^{48}\) by itself does not cover this slightly larger cube. At \(h=\lfloor t^{1/48}\rfloor\) alone the correction of order \((\log t)/h^4\) could exceed the comparison in (2).
 
 Write \(n=LM\). Use spatial sides \(2n\) and times \(jn\) for \(j=1,2,3\), and \(t/\log M\to a>0\). By monotonicity of \((\sum_i \lambda_i^k)^{1/k}\) for a nonnegative spectrum, the pressure \(W^{-1}\log I_N\) cannot increase on lengthening any one side. Use each Wilson transfer successively from \(h\) to the larger desired lengths at fixed \(t\). The test cube, (11) and the cold expansion yield
 \[
@@ -188,7 +198,7 @@ This estimate uses the ordinary Wilson measure. By (2) the log pressure for a si
 \[
                   I_N^*=(p_s d^6)^W\{q+O(M^{-\xi})\}.              \tag{14}
 \]
-This proves (1) by the matching site counts. In particular (1) itself implies vanishing cost density along these sequences. More generally (12) and the separate axis moments imply the YM-R165 spatial density bound, using only sides at least two in its proof. For the latter statement one may use the trace moments at time one of the same positive kernel to justify the positive-time comparisons with transverse lengths at least two. All permutations in the proof have sides at least the chosen large test size.
+This proves (1) by the matching site counts. In particular (1) itself implies vanishing cost density along these sequences. More generally apply the proof of YM-R165 (1) starting at \(k=\lfloor t^{1/p}\rfloor\). In a single spatial move let \(f(u),g(u)\) be the log partitions with varying first side and second side \(k,2k\), respectively, and the same remaining sides. Positive trace moments give \(kf(2n)\le n f(2k)\) and \(k[g(2n)-g(2k)]\ge2(n-k)[g(2k)-g(k)]\) by trace norm monotonicity and log convexity. Symmetry gives \(f(2k)=g(k)\). Combining yields the multiplier \(2n/k-1\) for \(2f(2n)-g(2n)\) relative to \(2f(2k)-g(2k)\). Repeat on all three spatial sides, then use nonincrease of the cost in the time length by log convexity. All sides are at least \(k\ge2\). Equation (12) now gives \(K_n^*/(2n)^3\le C\log(t)/k^3\) for \(n\ge k\).
 
 Let the transfer at these spatial sides have ordered positive levels \(\lambda_i\) and put
 \[
@@ -200,7 +210,7 @@ In the two-sign model \(M\log(\lambda_0/\lambda_1)=O(M^{-\xi/2})\to0\), indexing
 
 ### 7. Scope of the exponent
 
-The same construction with \(\eta=4/15\) in the **price law** works conditionally on replacing the ordinary Wilson input by the proposed stronger YM-R167 estimate up to \(t^{1/15}\) and its logarithmically enlarged test cube. Sections 1–4 only require \(1/12\le\eta\le4/15\). Sections 5 and 6 use respectively \(Wt^{-\eta}=O(1)\) at the cold end and \(h^4 t^{-\eta}\gg\log t\) on the auxiliary cube. This variant changes the action once at the outset. The \(p=48\) result does not depend on that improvement.
+The same construction with \(\eta=4/15\) in the **price law** works conditionally on replacing the ordinary Wilson input by the proposed stronger YM-R167 estimate up to \(t^{1/15}\) and its logarithmically enlarged test cube. Sections 1–4 use \(\eta\ge1/12\) and \(2\eta<1\). Sections 5 and 6 use respectively \(Wt^{-\eta}=O(1)\) at the cold end and \(h^4 t^{-\eta}\gg\log t\) on the auxiliary cube. This variant changes the action once at the outset. The \(p=48\) result does not depend on that improvement.
 
 ## Not done / not checked
 
