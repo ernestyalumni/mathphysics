@@ -57,7 +57,7 @@ These follow by direct multiplication. In particular \(Q\ge\Omega B_*\). The ove
 
 ### 2. Two lists of comparisons
 
-For any \(0<b<c\), a comparison of \(\ell\) in this interval has mean zero when \(\ell\le b\), mean one when \(\ell\ge c\), and arbitrary mean in \([0,1]\) between them. Fix the response functions measurably throughout. For example, writing \(\chi(u)=e^{-1/u}\) for \(u>0\) and zero otherwise, the response
+For any \(0<b<c\), a comparison of \(\ell\) in this interval has mean zero when \(\ell\le b\), mean one when \(\ell\ge c\), and arbitrary mean in \([0,1]\) between them. Fix the comparison means and any deterministic approximations as Borel functions of the two input slices throughout. For example, writing \(\chi(u)=e^{-1/u}\) for \(u>0\) and zero otherwise, the response
 \[
              \frac{\chi(\ell-b)}{\chi(\ell-b)+\chi(c-\ell)}
 \]
@@ -74,7 +74,7 @@ For the main list take
 \]
 For \(1\le j<J\) let \(F_j(x,y)\) be the mean of a comparison in \([u_{j-1},u_j]\). Thus
 \[
-       \mathbf1_{\{\ell>u_j\}}\le F_j\le
+       \mathbf1_{\{\ell\ge u_j\}}\le F_j\le
                                       \mathbf1_{\{\ell>u_{j-1}\}} .
 \]
 Put \(a_j(x)=\int F_j(x,y)d\mu(y)\) and \(b_j^*(x)=\|F_j(x,\cdot)\|_*^2\). Our intermediate target is
@@ -114,7 +114,7 @@ Define
  w_N(y,v)=\frac1{U^2}\sum_{k=0}^{N-1}(1-\Omega_0(y,v)/U^2)^k .
  \end{split}
 \]
-Then \(0\le\Omega_0\le\Omega\le1\), \(0\le w_N\le W\) and \(1\le W\le 2/\kappa\). Put
+By the starting points and targets, \(I\ge1,\ J\ge3\). We have \(0\le\Omega_0\le\Omega\le1\le U^2\), \(0\le w_N\le W\) and \(1\le W\le 2/\kappa\). Put
 \[
           b_j(x)=\int F_j(x,y)F_j(x,v)w_N(y,v)\,Q(dy,dv),\qquad
              c_N=\int w_N\,dQ .
@@ -132,7 +132,7 @@ Put \(\xi=e^{z'-z}\le1\). Since \(\xi Q=\Omega B_*\) and \(\Omega w_N\ge 1-(1-\O
 \[
         \int F_j(x,y)F_j(x,v)d\mu(x)\le \Omega(y,v)/u_0^2 .
 \]
-Thus the small denominator is paid for by the overlap of the two rows. Using \(a(1-a)^N\le1/(N+1)\) for \(0\le a\le1\), we get
+Thus the small denominator is paid for by the overlap of the two rows. Using \(v(1-v)^N\le1/(N+1)\) for \(0\le v\le1\), we get
 \[
  \begin{split}
  \int[b_j^*(x)-\xi b_j(x)]_+d\mu(x)
@@ -228,7 +228,7 @@ Since \(2^{22}e^{3D/2}\le R<2^{23}e^{3D/2}\), each of the last two terms is at m
                &\le\frac{38109695}{2080899072}<\frac1{50}.
  \end{split}                                                       \tag{8}
 \]
-For the last line, the constant row gives \(C_p\ge1\), and \(\log(64/63)\le1/63,\ \log2\ge2/3\) give \(\log C_p\le11/2016\). Taking out the first summand of \(D_*\) and using \(\log(1+x)\le x\) gives \(\log D_*\le11/2016+7/2048+2^{-20}\) as in YM-R223 (11). Equation (7) at \(j=1\) can be omitted because its interval was charged in full.
+For the last line, the constant row gives \(C_p\ge1\), and \(\log(64/63)\le1/63,\ \log2\ge2/3\) give \(\log C_p=(64/65)\log(64/63)-(\log2)/65\le22/4095\le11/2016\). Taking out the first summand of \(D_*\) and using \(\log(1+x)\le x\) gives \(\log D_*\le11/2016+7/2048+2^{-20}\) as in YM-R223 (11). Equation (7) at \(j=1\) can be omitted because its interval was charged in full.
 
 ### 6. Sizes and physical quantifiers
 
@@ -240,7 +240,7 @@ The two lists have respectively \(J-1\) and \(I\) possible comparisons, where
                           \log(64 e^{D/2}/\epsilon^3).
  \end{split}
 \]
-The latter uses \(\log(1+\epsilon/4)\ge\epsilon/8\). The smallest transition widths in the two lists are \(su_0\) and \(\epsilon^2/16\), respectively. All widths are positive at fixed \(D\). The same chosen response for a given pair and level must be used throughout each expectation. These are statements about the scale of an absolute error in \(\ell\), without a bound on errors in the underlying transfer integrals.
+The latter uses \(\log(1+\epsilon/4)\ge\epsilon/8\). The smallest transition widths in the two lists are \(su_0\) and \(\epsilon^2/16\), respectively. All widths are positive at fixed \(D\). For midpoint decisions the respective absolute errors must be strictly below half the relevant width. Uniform sufficient levels are \(2^{-23}e^{-D/2}\) and \(\epsilon^2/32\), with strict inequalities. Almost everywhere under \(dx\,dy\) suffices since the pair inputs, including the cross-ring draws, are absolutely continuous with respect to this measure. The same chosen response for a given pair and level must be used throughout each expectation. These are statements about the scale of an absolute error in \(\ell\), without a bound on errors in the underlying transfer integrals.
 
 One copy of the statistic at a main level uses at most \(1+nN\) first-ring draws, \(n\) second-ring draws and \(n(2N+1)\) binary comparisons, by counting the common anchor, at most \(N-1\) extra anchors per repetition and the three main calls. The additional discrete choices can be drawn directly from their prescribed distributions. Since \(\kappa=2^{-92}e^{-5D}\) and \(\epsilon=2^{-166}e^{-9D}\), one has
 \[
