@@ -11,7 +11,7 @@ Take the fundamental \(SU(2)\) Wilson ring with even time period \(m=2r\ge4\), s
 \]
 Thus \(Z_q(s)\) uses \(q\) ordinary Wilson arms, each of length \(r\), joined by \(q\) link heat seams. No ordinary crossing has its Wilson coupling changed. All spatial center sectors of the projected transfer are kept.
 
-Let \(S_m=N(0)\), \(S_{2m}={\rm Tr}\,T^{2m}/\|T\|_{\rm op}^{2m}\), and \(K_m=2\log S_m-\log S_{2m}\). Put \(\delta=1/40\). Then
+Let \(S_m=N(0)\), \(S_{2m}={\rm Tr}\,T^{2m}/\|T\|_{\rm op}^{2m}\), and \(K_m=2\log S_m-\log S_{2m}\). Put \(\delta=1/40\). In fact only \(\log S_m\ge1/40\) is needed for the conclusion below, which follows under the displayed premise since \(S_{2m}\ge1\).
 \[
   K_m\ge1/20
   \ \Longrightarrow\
@@ -46,7 +46,7 @@ In particular \(b\) is bounded by an absolute constant when \(t\ge\sqrt V\). At 
 
 ### 1. Trace curvature and the cutoff
 
-The Wilson kernel is smooth, symmetric, pointwise positive and positive semidefinite, as verified in Section 2. In particular \(R\) is a nonzero positive trace-class operator. All \(A_s\) are positive semidefinite, and their continuity in Hilbert–Schmidt norm on \(s\ge0\) follows by finite-rank approximation and strong continuity of the heat. Their norms are positive since the overlap with the constant vector is positive. For an explicit cutoff take
+The Wilson kernel is smooth, symmetric, pointwise positive and positive semidefinite, as verified in Section 2. In particular \(R\) is a nonzero positive trace-class operator. All \(A_s\) are positive semidefinite, and their continuity in Hilbert–Schmidt norm on \(s\ge0\) follows by finite-rank approximation and strong continuity of the heat. The operator norm is continuous as well by domination by the Hilbert–Schmidt norm. Their norms are positive since the overlap with the constant vector is positive. For an explicit cutoff take
 \[
  \begin{split}
  \kappa&=e^3\sum_{\ell\ge1}(\ell+1)^2(2\ell+1)^2\ell^4 e^{-\ell(\ell+2)},\\
@@ -112,14 +112,14 @@ Here and below take \(Q\le Q_*\), in particular \(s\ge1\). For a subset \(E\) of
 \]
 The next bounds hold in the complex disk \(|z|\le(144\eta)^{-1}\), which contains \(z=1\) in its interior.
 
-Expand by selected links. Every selection with a degree-one vertex vanishes after integration there. The other selections factor over connected components, by independence of the \(w_i\). Thus \(L_E\) is a sum over families of vertex-disjoint nonempty connected edge sets with no degree-one vertex, each component of size \(h\) contributing a weight of modulus at most \((|z|\eta)^h\). The spatial graph is simple and bipartite. Each component contains a cycle, so \(h\ge4\) and the number of vertices is at most \(h\). At most \(6^{2h}\) connected \(h\)-edge sets contain a prescribed vertex, by doubling edges and taking a closed Euler walk from that vertex.
+Expand by selected links. Every selection with a degree-one vertex vanishes after integration there. The other selections factor over connected components, by independence of the \(w_i\). Thus \(L_E\) is a sum over families of vertex-disjoint nonempty connected edge sets with no degree-one vertex, each component of size \(h\) contributing a weight of modulus at most \((|z|\eta)^h\). The spatial graph is simple and bipartite since \(n=4r\ge8\). Each component contains a cycle, so \(h\ge4\) and the number of vertices is at most \(h\). At most \(6^{2h}\) connected \(h\)-edge sets contain a prescribed vertex, by doubling edges and taking a closed Euler walk from that vertex.
 
 Let \(L_E[A]\) restrict all selected links to vertices in \(A\). For \(i\in A\) the ratio \(L_E[A]/L_E[A\setminus\{i\}]\) lies within \(1/2\) of one. To prove this induct on \(|A|\) starting from the empty set with value one. Separate families by the component containing \(i\), if present. After deleting \(i\) its other vertices cost at most \(2^{h-1}\) in the ratio by induction. Thus the difference from one has modulus at most
 \[
       \sum_{h\ge4}6^{2h}(|z|\eta)^h2^{h-1}
                    \le\sum_{h\ge4}(72|z|\eta)^h\le1/8 .
 \]
-This proves nonvanishing at every step, including for complex \(z\). With \(k=|E|\ge1\), deletion of at most \(2k\) incident vertices gives \(|L_E|\ge2^{-2k}\) and the analytic logarithm from zero satisfies \(|\log L_E|\le2k\), using the series of the log of each ratio. At \(z=1\) it is the real logarithm, since on the real segment from zero the factors are convex combinations of \(1\) and positive heat kernels.
+This proves nonvanishing at every step, including for complex \(z\) in the indicated disk. Since \(144\eta=Q/(72\cdot2^{21})<1\), the disk includes \(z=1\) in its interior. At this value \(1/2\le k_s\le2\) on each link, so \(2^{-3V}\le F_s(x)\le2^{3V}\) directly by integration. With \(k=|E|\ge1\), deletion of at most \(2k\) incident vertices gives \(|L_E|\ge2^{-2k}\) and the analytic logarithm from zero satisfies \(|\log L_E|\le2k\), using the series of the log of each ratio. At \(z=1\) it is the real logarithm, since on the real segment from zero the factors are convex combinations of \(1\) and positive heat kernels.
 
 Use independent great-circle parameters for each of the two link arguments on each edge. Every mixed derivative of \(L_E\) of total order at most four has modulus at most \(2^k\), since any prescribed link parameter differentiates only its own factor. Each derivative of the logarithm of order one through four is a sum of products of derivatives divided by powers of \(L_E\). The sum of the absolute integer coefficients is at most 100 by the product rule, with at most four factors of the type \((\partial^\alpha L_E)/L_E\) in each product. Hence \(2^{20k}\) bounds these derivatives and the logarithm itself in the disk. This estimate and Cauchy coefficient bounds also apply after differentiating the logarithm on the original real field arguments.
 
@@ -137,7 +137,7 @@ The same bound applies when for each support one takes the supremum over the cho
 
 ### 4. Two gains from the nonwinding part
 
-Consider a surviving support of degree \(4\le j<n\) and choose a root vertex \(i\) in it. Independently in \(x\) and \(y\) use site rotations to put a spanning tree of the support at the identity. Each remaining chord is conjugate up to orientation to the holonomy around its simple fundamental cycle of length at most \(j\). All such cycles lift to closed walks in the cubic lattice since a winding requires at least \(n\) steps.
+Consider a surviving support of degree \(4\le j<n\) and choose a root vertex \(i\) in it. Independently in \(x\) and \(y\) use site rotations to put a spanning tree of the support at the identity. In the tree gauge each remaining oriented chord equals the holonomy of its simple fundamental cycle based at its tail. Its length is at most the number of vertices of the support, in turn at most its number of edges and hence at most \(j\). All such cycles lift to closed walks in the cubic lattice since a winding requires at least \(n\) steps.
 
 Let \(\mathcal P(i,j)\) contain the three orientations of all elementary plaquettes whose bases lie in the periodic sup-norm box of radius \(3j\) about \(i\), and \(P_{i,j}(x)=\sum_{p\in\mathcal P(i,j)}p(x)\). To bound a lifted cycle, sort its steps by coordinate direction using at most \(j^2\) adjacent moves of perpendicular steps, then cancel the opposite steps in each coordinate. The sorted path cancels because the displacement in the lift is zero. Each swap changes the product by a translated or conjugated elementary face, possibly inverted. Its Euclidean quaternion distance from the original product is at most \(\sqrt{2P_{i,j}(x)}\). All intermediate paths have length at most \(j\) starting at a vertex within distance \(j\) of \(i\), so the stated box contains all required plaquettes, also after projection to the torus. The angular distance to identity is at most \(\pi/2\) times the Euclidean distance. Thus the sum of the geodesic lengths moving from the identity to all the tree-fixed chords is at most
 \[
@@ -198,7 +198,7 @@ To distribute (9) among the requested faces, assign half of each selected-end ma
 \[
              \gamma_c=(2/t)\sum_{p\subset\partial c} z_p\in[0,1].
 \]
-Reduce all its assigned coefficients by the fraction \(\gamma_c\). This gives relief at least \(z_p\) on every face since both incident cubes include it. All other terms, including both \(F_s\), remain unchanged. Let \(Z(\gamma)\) denote the resulting tilted integral with cube pattern \(\gamma\), and \(Z(h)\) its value at a constant pattern \(h\).
+Here \(\gamma_c\le1\) follows from the six prices with \(z_p\le1/12\) and \(t\ge1\), so all reduced crossing coefficients remain nonnegative. Reduce all its assigned coefficients by the fraction \(\gamma_c\). This gives relief at least \(z_p\) on every face since both incident cubes include it. All other terms, including both \(F_s\), remain unchanged. Let \(Z(\gamma)\) denote the resulting tilted integral with cube pattern \(\gamma\), and \(Z(h)\) its value at a constant pattern \(h\).
 
 We verify the spatial repetition inequality
 \[
@@ -208,7 +208,7 @@ In this product each occurrence on the right means a constant pattern. Keep the 
 \[
              k_s(x_{ij},w_i w_j^{-1})=k_s(w_i,x_{ij}w_j).
 \]
-The equality follows from bi-invariance and symmetry. Treat these spins as transforming by left site rotation. When slicing perpendicular to any spatial direction the state space in one plane comprises every transverse link of the open cylinder in that plane, including its ordinary time links, and both sets of boundary spins there. There is no spin at an interior time and no wrap in the ordinary time direction. The crossing links in the selected spatial direction include those at both time boundaries.
+The equality follows from bi-invariance and symmetry, in particular \(k_s(g,\mathbf1)=k_s(g^{-1},\mathbf1)\). Treat these spins as transforming by left site rotation. When slicing perpendicular to any spatial direction the state space in one plane comprises every transverse link of the open cylinder in that plane, including its ordinary time links, and both sets of boundary spins there. There is no spin at an interior time and no wrap in the ordinary time direction. The crossing links in the selected spatial direction include those at both time boundaries.
 
 For one spatial slab with its crossing links set to identity, the transverse-link crossing kernels are \(e^{a_e(x_e\cdot y_e-1)}\) with nonnegative coefficients. This includes the links along ordinary time, using the temporal plaquettes in the slab. Each endpoint spin crossing supplies \(k_s(w_i,w'_i)\), a positive semidefinite kernel by its heat spectrum. These kernels form a tensor product commuting with simultaneous site rotations on the two planes. Restoring the crossing links and integrating them composes with the commuting site projection, since each link rotates the far plane variable at the corresponding vertex, including its spin if present. Internal magnetic and temporal terms and the spin interactions inside each plane give identical multipliers at the two ends of this slab. For a selected-end face in a plane the slab contributes exactly the portion of its coefficient assigned to the incident cube **in this slab**. The parallel face at the other end receives the identical portion. For a crossing face all incident cube portions already belong to this slab. Other internal terms can be split equally between adjacent slabs. Hence the slab operator is a positive semidefinite Hilbert–Schmidt operator, obtained by conjugating the projected kernel by the common internal multiplier. Multiplying around the spatial ring restores the original integral, even for nonuniform cube coefficients.
 
