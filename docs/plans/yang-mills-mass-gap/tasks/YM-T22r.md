@@ -1,0 +1,3 @@
+# YM-T22r | Independent score reduction for the two Astra evaluations
+
+Independently reduce the anonymized YM-T22 and YM-T23 evidence tables against the registered denominators. Check both route settings, timing and allowed rounds, paired case counts, exact planted steps, disputed labels, controls, failure classes, rubrics and recommendation rules. Separate a cross-check of the recorded data from a replay of the underlying models and keep the private material out of the repository. Use an independent mathematical reader on the counterexample to the fresh-case wording. No model remeasurement or Lean runs.
