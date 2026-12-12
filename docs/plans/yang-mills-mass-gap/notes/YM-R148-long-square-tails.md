@@ -48,7 +48,7 @@ The two estimates are simultaneous at the selected index. They can be supplied b
  \sigma_i((0,b])=0\qquad
  (b\ge0,\ (99/100)^2<e^{-2Lb}).
 \]
-Thus \(b<\log(100/99)/L\). There is no conclusion at zero or at the upper threshold. The unaveraged form one_measure uses \(D_j\) directly without the index law. Continuity really matters for the averaged inference. Changing a zero family to a low positive atom at a single point of the Lebesgue unit interval keeps every average zero, so the zero mark still satisfies (1) while that point violates exclusion.
+Thus \(b<\log(100/99)/L\). There is no conclusion at zero or at the upper threshold. The unaveraged form one_measure uses \(D_j\) directly without the index law. Continuity really matters for the averaged inference. Changing a zero family to a low positive atom at a single point of the Lebesgue unit interval keeps every average zero, so the zero mark still satisfies (1) while that point violates exclusion. The modified differences are discontinuous there.
 
 ### Why no clipping rate is needed
 
@@ -83,7 +83,7 @@ python3 -I -B YM-R148/verify.py EVIDENCE STAGED YM-R148/lean-audit.txt YM-R147/l
 
 The clean run checked 85 sources and 265 axiom reports. The 72 shared sources and 212 reports agreed with YM-R147, and the three further sources and 15 reports agreed with YM-R134B. The remaining 38 reports include an explicit check of YMR147.closed_eval. The only listed axioms are drawn from propext, Classical.choice and Quot.sound. Transcript SHA-256 1e054548b6f5565b2feb7c4b283ec9b9df2e00c4eaeab63a3d000efa9696ed29. A fresh stage made with the two commands above matched the build inputs byte for byte.
 
-Opus 5.5 report cd44e04be6dea959244905f7cf6b462bd0e8d57b9d26ab1c57c707e683d5f3a0 accepted the conditional comparison and requested separation of the short supplement and explicit normalization. The seed sizes here follow RawWilson. Kimi K3.1 report 4375ab3dafcb7d97e2cbce649557f49e1878b58c897f82974958e7a11157af8a requested changes to the interpretation. In particular, bounded long second moments alone do not supply SmallTails. The null-point warning above adapts its example. The positive-transfer obstruction is detailed in YM-R148b, including its own review. These source readings did not rerun the kernel.
+Opus 5.5 report cd44e04be6dea959244905f7cf6b462bd0e8d57b9d26ab1c57c707e683d5f3a0 accepted the conditional comparison and requested separation of the short supplement and explicit normalization. The seed sizes here follow RawWilson. Kimi K3.1 report 4375ab3dafcb7d97e2cbce649557f49e1878b58c897f82974958e7a11157af8a requested changes to the interpretation. In particular, bounded long second moments alone do not supply SmallTails. The null-point warning above adapts its example. The positive-transfer obstruction is detailed in YM-R148b, including its own review. A fresh Kimi K3.1 reading of the revised statement at 5ed4bf36, response 9f562cebf78a77d479ad0d1382cffcecdd9141a1434526ec9a5110a28e834414, accepted the distinctions, comparison, strict band and example. These source readings did not rerun the kernel.
 
 ## Not done / not checked
 
