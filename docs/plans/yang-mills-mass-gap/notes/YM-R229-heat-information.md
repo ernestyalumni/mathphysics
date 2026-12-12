@@ -4,7 +4,7 @@
 
 Ordinary stationary endpoint information can tend to zero while a smooth ensemble retains any prescribed positive information and its mean square-root Dirichlet energy times elapsed time tends to zero. This happens for local elliptic diffusions on the same flat two-torus. Only the smooth positive equilibrium density changes. In this example the mean log return density at twice the elapsed time diverges. An exceptional family of heat paths makes the return and transition statistics substantially different.
 
-There is a replacement with an explicit defect. One may charge the large changes in each actual likelihood along a stationary heat step, and bound the other changes by its initial Dirichlet energy. For an ensemble of uniformly bounded likelihoods a further regularization gives an arbitrarily small additive defect, without requiring a positive lower bound. A Wilson application would need an estimate on the actual optimizing ensembles or on their heat evolutions.
+There is a replacement with an explicit defect. One may charge the large changes in each actual likelihood along a stationary heat step, and bound the other changes by its initial Dirichlet energy. For an ensemble of uniformly bounded likelihoods a further regularization gives an arbitrarily small additive defect, without requiring a positive lower bound. Its energy factor grows logarithmically with the upper cutoff divided by the mixing proportion. A Wilson application would need an estimate on the actual optimizing ensembles or on their heat evolutions.
 
 ## Labels
 
@@ -64,7 +64,7 @@ There exist \(a>0\) and a probability \(\nu\), both independent of \(n\), such t
 \[
  u'(d)(v_n-1)/[1+u(d)(v_n-1)]\ge -\|u'\|_\infty M.
 \]
-For \(v_n<1\) the drift is outward. For \(v_n\ge1\) the denominator is at least one. The distance process up to \(h\) has noise \(\sqrt2\,dB\) and an inward-boundary reflection at zero pushing the distance upward. For \(C=\|u'\|_\infty M\), the event \(\sqrt2 B_1>h+C\) forces a hit by time one, using any Brownian continuation after the hit. This gives a uniform positive lower probability. Start directly at time zero when the initial radial point lies in \(K\). At the hitting time, the independent flat radial and angular Brownian motions until exit from \(J\) have product transition density given by the Dirichlet interval heat kernel and the circle heat kernel. For elapsed times in \([1,2]\) this density is bounded below on radial starts and ends in \(K\) and on all angles. This follows from continuity and strict positivity on the indicated compact sets. The strong Markov property gives the asserted minorization with \(\nu\) uniform on \(K\times S^1\).
+For \(v_n<1\) the drift is outward. For \(v_n\ge1\) the denominator is at least one. Up to the first hit of \(h\), apply Tanaka's formula in the signed radial coordinate. The distance process has a nonnegative local-time term at zero and martingale part \(\sqrt2\,B\), where \(B\) is the integral of the sign of the signed coordinate against the driving Brownian motion. Its quadratic variation is elapsed time since the diffusion spends zero Lebesgue time at zero. This Brownian motion can be continued after the hit. For \(C=\|u'\|_\infty M\), the event \(\sqrt2 B_1>h+C\) forces a hit by time one, using any Brownian continuation after the hit. This gives a uniform positive lower probability. Start directly at time zero when the initial radial point lies in \(K\). At the hitting time, the independent flat radial and angular Brownian motions until exit from \(J\) have product transition density given by the Dirichlet interval heat kernel and the circle heat kernel. For elapsed times in \([1,2]\) this density is bounded below on radial starts and ends in \(K\) and on all angles. This follows from continuity and strict positivity on the indicated compact sets. If \(p_0=\Pr(\sqrt2 B_1>h+C)\) and \(q_0>0\) is this common density lower bound, the strong Markov property gives the minorization with \(\nu\) uniform on \(K\times S^1\) and \(a=p_0 q_0 |K|>0\), where \(|K|\) is radial length. Decreasing \(a\) if necessary, take it less than one.
 
 Writing \(P_2=a\nu+(1-a)Q\) row by row, joint convexity and data processing give
 \[
@@ -98,7 +98,7 @@ For any prescribed \(d_*>0\) and \(D_0>d_*\), give the original ensemble a combi
  D_0^{\rm new}=d_*,\qquad I(s_n)\to0,\qquad s_n E_0^{\rm new}\to0.
                                                                     \tag{8}
 \]
-For any fixed finite constants \(c,C\), an inequality \(D_0\le cI(s)+CsE_0+\delta\) on this class requires \(\liminf\delta_n\ge d_*\) on (8). This rules out a uniform vanishing defect, even at one fixed value of ensemble entropy. A finite absolute defect uniform in \(d_*\) also fails, by choosing \(d_*\) larger. The assumption \(E_0\le a_*D_0\) for any prescribed \(a_*>0\) holds eventually. Equivalently, rescaling each generator by \(s_n\) puts the example at time one with \(E_0^{\rm new}/D_0^{\rm new}\to0\). The unrescaled statements already use one common flat metric.
+For any fixed finite constants \(c,C\), an inequality \(D_0\le cI(s)+CsE_0+\delta\) on this class requires \(\liminf\delta_n\ge d_*\) on (8). This rules out a uniform vanishing defect, even at one fixed value of ensemble entropy. A finite absolute defect uniform in \(d_*\) also fails, by choosing \(d_*\) larger. For each \(d_*>0\) use sufficiently large \(n\) that \(D_0>d_*\). The scale-free ratio \(s_n E_0^{\rm new}/D_0^{\rm new}=O(1/\sqrt{\log n})\) tends to zero. Equivalently, rescaling each generator by \(s_n\) puts the example at time one with \(E_0^{\rm new}/D_0^{\rm new}\to0\). The unrescaled statements already use one common flat metric.
 
 #### 3.3. Mean log return density diverges in the same smooth example
 
@@ -143,9 +143,9 @@ The ratio of the two sides before introducing \(c_R\) is \(4z\coth z\) with \(z=
 \[
                  D_0\le I(s)+c_R s E_0+\mathcal T_R.          \tag{11}
 \]
-The exceptional charge is weighted by the changed likelihood as well as its logarithm. For example it can be bounded by \(\tfrac12\sum_{j\ge0}(\log R+(j+1)\log 2)\sum_i\pi_i\mathbb E[|a_i-b_i|{\bf1}_{2^jR<R_i\le2^{j+1}R}]\). A probability cutoff by itself supplies no corresponding universal cost. For positive smooth finite ensembles compactness makes each term finite at a fixed box.
+The exceptional charge is weighted by the changed likelihood as well as its logarithm. For example it can be bounded by \(\tfrac12\sum_{j\ge0}(\log R+(j+1)\log 2)\sum_i\pi_i\mathbb E[|a_i-b_i|{\bf1}_{2^jR<R_i\le2^{j+1}R}]\). A probability cutoff by itself supplies no corresponding universal cost. For positive smooth finite ensembles compactness makes each term finite at each fixed volume.
 
-An absolute upper cutoff is another sufficient input. If \(h_i\le L_*\) for all labels, choose \(0<\eta<1\) and use \(\widetilde h_i=(1-\eta)h_i+\eta\). These form an ensemble with ratio at most \(R=((1-\eta)L_*+\eta)/\eta\), and \(R>1\) unless every \(h_i\) is constant. Revealing the independent mixing choice and then forgetting it shows \((1-\eta)D_0\le\widetilde D_0+h_2(\eta)\), where \(h_2\) is binary entropy. Convexity of entropy and of the square-root Dirichlet energy gives \(\widetilde D_s\le(1-\eta)D_s\) and \(\widetilde E_0\le(1-\eta)E_0\). Using the proof of (11) with \(\widetilde D_s\) in place of \(I(s)\) yields
+An absolute upper cutoff is another sufficient input. If \(h_i\le L_*\) for all labels, choose \(0<\eta<1\) and use \(\widetilde h_i=(1-\eta)h_i+\eta\). These form an ensemble with ratio at most \(R=((1-\eta)L_*+\eta)/\eta\), so \(R>1\). For a finite ensemble the mean constraint itself gives \(L_*=1/\min_i\pi_i\), which can diverge under refinement of labels. Revealing the independent mixing choice and then forgetting it shows \((1-\eta)D_0\le\widetilde D_0+h_2(\eta)\), where \(h_2\) is binary entropy. Convexity of entropy and of the square-root Dirichlet energy gives \(\widetilde D_s\le(1-\eta)D_s\) and \(\widetilde E_0\le(1-\eta)E_0\). Using the proof of (11) with \(\widetilde D_s\) in place of \(I(s)\) yields
 \[
               D_0\le I(s)+c_R sE_0+\frac{h_2(\eta)}{1-\eta}.  \tag{12}
 \]
@@ -160,7 +160,12 @@ For a genuine candidate ensemble, any \(R>1,\eta_1\ge0,\delta\ge0\) with
 \[
        D_0\le\frac{I(s)+\delta}{1-\eta_1-c_R s\gamma}.         \tag{13}
 \]
-A bound through (2) or the likelihood cutoff (12) can serve the same role with its indicated constants. Each test requires control on the chosen finite-volume optimizer or all justified approximate optimizers, with the physical size, coupling, elapsed heat time and additive error tracked along the intended sequence. None of those physical controls follows from a scalar mean-energy budget, and no physical mass gap follows from the comparison above.
+A bound through (2) can serve the same role. With the automatic finite-label cutoff, (12) gives
+\[
+     D_0\le\frac{I(s)+h_2(\eta)/(1-\eta)}{1-c_Rs\gamma}
+               \quad\text{when }c_Rs\gamma<1 .
+\]
+Its denominator needs control since \(c_R\sim\log R\) as \(R\to\infty\). Thus finite-label admissibility does not by itself control arbitrarily fine label partitions. Each test requires control on the chosen finite-volume optimizer or all justified approximate optimizers, with the physical size, coupling, elapsed heat time and additive error tracked along the intended sequence. None of those physical controls follows from a scalar mean-energy budget, and no physical mass gap follows from the comparison above.
 
 ## Not done / not checked
 
