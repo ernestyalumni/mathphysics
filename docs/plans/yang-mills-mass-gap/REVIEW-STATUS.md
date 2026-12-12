@@ -16,11 +16,19 @@ Existence of the continuum theory is a claim of the November source, kernel-chec
 
 | Note | Review | Reviewer's family | Verdict |
 |---|---|---|---|
+| YM-R129 | `YM-R129r-claude-spherical-review.md` | Claude | Wilson normalization and independent exact directed endpoint comparisons accepted through 0.326 and 0.348. Fixed box. |
+| YM-R130 | `YM-R130r-kimi-magnetic.md` | Kimi | Magnetic trace obstruction rederived; no conclusion on the actual Perron-normalized purity. |
+| YM-R131 | `YM-R131r-kimi-nonbacktracking.md` and `YM-R131r-exact-endpoints.md` | Kimi | Analytic comparison and independent rational reimplementation verify 1/80 through 0.370 and 1/45 through 0.395. |
+| YM-R132 | `YM-R132r-kimi-slab.md` | Kimi | Conditional spin mixing accepted for spatial period at least two. Area-law implication uses a cited theorem. |
+| YM-A06 | `YM-A06r-claude-lean-replay.md` | Claude | Proposition 5 kernel replay and conditional content audit accepted. |
+| YM-A07 and YM-A08 | A07r and A08r replay records | Claude | Both kernel transcripts reproduced. Content and native source attachment audits remain open. |
+| YM-N19 | N19r Kimi and Claude independent reductions | Kimi and Claude | All six decisions reproduced. Kimi's implementation was blind at all sizes; Claude's at six and eight. |
+| YM-N20, side six | `YM-N20r-claude-joint-swap.md` and the producer closeout | Claude and Codex | 80 streams. Precision gate fails despite the central value. Both lines inconclusive. The corrected distance of the upper endpoint from the primary threshold is 0.008851235146. |
 | YM-R114b and YM-R120 | `YM-R114br-weighted-response.md`, `YM-R120r-width-audit.md` | Codex | All 21 archived outputs reproduced. R114b's corrected domain stands. R120's universal dominance claim fails and one proof sign needs correction. |
 | YM-R07, R113 and R122, sample | `YM-R122r-literature-audit.md` | Codex | Changes to local support, static-potential citation, theorem versions and coupling conversions. Sampled review only. |
 | YM-R125 | `YM-R125r-kimi-flat-flux.md` | Kimi | Finite Ising gauge flat sectors, explicit suppression, cluster cancellation and fixed-coupling log-eight limit rederived. Author supplied the requested lifting and purity explanations. |
 | YM-R127, revised | `YM-R127r-kimi-native-periods.md` | Kimi | Paper proof accepted at the original frequent 1/45 seed. Native periods need not be dyadic. A07 and the original source-row attachment are separate questions. |
-| YM-R128 | `YM-R128r-kimi-symmetric-width.md` | Kimi | The abstract symmetric counterexample with positive-semidefinite ordinary transfer traces is accepted. The positive-definite addendum was written after this review. |
+| YM-R128 | `YM-R128r-kimi-symmetric-width.md` | Kimi | The abstract symmetric counterexample with positive-semidefinite ordinary transfer traces is accepted. An independent addendum review also accepted the strictly positive extension, with changing state counts. |
 | YM-R129, analytic part | `YM-R129r-kimi-spherical.md` | Kimi | Wilson normalization, rank-one comparison and determinant independently rederived. Improved 0.326 and 0.348 endpoint arithmetic is outside this review. |
 | YM-N18 | independent Claude reduction `YM-N18r-claude-independent-reduction.md` | Claude | Two native estimates and every registered gate reproduced by an independently written Rust reducer. The n=4 finding obstructs the sign-only reconstruction. |
 | YM-R116 | `YM-R116r-claude-review.md` | Claude | Two dyadic expansions and exact signs accepted. A transfer built independently reproduces all 20 rows, with five trial ratios above one. |
