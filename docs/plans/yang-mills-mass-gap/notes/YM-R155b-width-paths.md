@@ -27,6 +27,19 @@ Then \(K_{b_k}(\beta)\le x\). Indeed the first cost starts at zero. If the previ
 
 For a fixed list and these fixed allowances, taking the largest affordable endpoint at each step reaches the furthest possible parameter. The primitive of \(g_i\) is continuous and nondecreasing. Starting a step later can only increase its largest affordable endpoint, which proves the assertion by induction. If the end is reached early, remaining intervals can have zero length. The test uses no actual first-passage times of \(K\).
 
+### 1a. A concrete target independent of the partition costs
+
+Write \(a_M=\beta(N,p)/\log M>0\) at \(M>1\). For a fixed \(L\ge512\) put \(J=\lceil\log_2(LM)\rceil\). Use the dyadic widths \(b_j=2^j\) from \(j=9\) through \(J\). Starting at \(t_8=0\), take \(t_j=a_M\log(2^j/L)\) clipped to \([0,\beta]\). Then \(t_J=\beta\), \(b_J<2LM\), and on every nonempty interval of positive length
+\[
+       L\le b_j M^{-t/\beta}\le 2L,\qquad t_j-t_{j-1}\le a_M\log 2.
+\]
+The upper inequality on the length ratio follows from the start of the interval, the lower from its end. Thus the following one local bound would suffice on frequent native pairs. If \(a_M\le a+\epsilon\) for fixed \(\epsilon>0\), require on these intervals, almost everywhere,
+\[
+     b_j^8 C_{b_j}(t)\ \le\
+       \left[\frac{\Delta}{24(a+\epsilon)\log 2}\right]^2.            \tag{1a}
+\]
+Indeed (1) holds with \(x=e^{-1}/c\) since even the first allowance is at least \(\Delta\). One can use the mean integral bound of (1) directly if there are spikes. The function \(M^{t/\beta}\) is only a chosen interpolation between the two endpoints. It is not asserted to be a physical running scale. The parameter \(\beta\) is the actual endpoint here. Using \(a\log M\) in its place could miss an unbounded remainder.
+
 ### 2. A sharp upper envelope for relaxed scalar rules
 
 Here relax \(c\) to \(17\), so the cutoff \(A=\Psi(1/17)\) is a fixed point of
