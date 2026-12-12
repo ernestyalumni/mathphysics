@@ -5,11 +5,11 @@
 Opus 5.5 accepted the diagonal argument conditional on the finite estimates of YM-R138, and requested clarification of the scope, the numerical record and the apparent conflict with the earlier obstruction.
 The author added the derivative calculation to §5 of YM-R138b and lists all 11 arithmetic comparisons below.
 For the earlier global construction at fixed \(m\), the larger cost satisfies \(K_j\to\phi(w^{(j/m)^4})\) for each fixed \(j>m\).
-At \(j=\lceil6m/5\rceil\) the limit is below \(0.002\) throughout the stated jump window, even when the local first variation is positive.
+For each fixed \(m,w\) in the stated jump window, \(K_{\lceil6m/5\rceil}<0.002\) eventually along that sequence, even when the local first variation is positive.
 
 ## Labels
 
-**source-claims** for the mathematical reader's assessment. **conjectured** for the new symbolic consistency calculation under the program's standard for paper proofs. The author supplies this response to one independent mathematical reader. The comparison table transcribes the earlier rational record. The referee used hand estimates and ran no software.
+**source-claims** for the mathematical reader's assessment. **conjectured** for the new symbolic consistency calculation under the program's standard for paper proofs. The original diagonal comparison and this subsequent consistency calculation each received a separate Opus 5.5 reading. The comparison table transcribes the earlier rational record. The referee used hand estimates and ran no software.
 
 ## Evidence
 
@@ -23,9 +23,23 @@ The original `notes/YM-R138b-diagonal.md` has SHA-256 `1b5eee5e633891e287cce8f34
 4. **Periods.** The multiple \(4096=2^{12}\) preserves the dyadic period form at sufficiently large exponents. The multiple 23 does not. Both lengths keep the regulator's own coupling and are independent of the intermediate jump count.
 5. **Arithmetic.** The table identifies all the recorded enclosures. The explicit integer comparisons for the fixed lengths are separate and now shown in §6.
 
+### Independent reading of the consistency argument
+
+The second Opus 5.5 response, SHA-256 `a8eb83b994c69d81205a68b4c9dbb77aaf9299df3b973973910be06e8f04d1f2`, checked the baseline powers, primary terms, integrality of the corrections, coordinate changes, tuning and jump bound against the global construction. The reader accepted that computation with two omissions in its presentation. The revision gives the definitions, proves the upper bound on \(\phi\), states the order of limits and confines the conclusion to abstract arrays. This reading did not cover the diagonal proof, the arithmetic transcript or the hashes.
+
 ### Consistency of the construction
 
-Follow `ledger/evidence/YM-R138/global-traces.md` §§2–5, with its own symbols \(a,b,c,l,m,T,G,D,\tau,Q,J\). In particular \(T=(2m)^3\). Each array in that sequence has the exact prescribed cost \(K_m=\phi(w)\) after the final tuning. This gives no right to set \(K_j=K_m\) at another side \(j\). Fix any integer \(j>m\), let \(\eta=j/m\), and take \(l\to\infty\) with \(j,m\) fixed.
+The unnormalized cost is the following linear combination of logs. It contains no entropy term and no division by side or volume.
+\[
+ K_j(Z)=2\log Z(j,2j,2j,2j)-\log Z(2j,2j,2j,2j).
+\]
+The contribution of a binary factor with short ratio \(v\ge0\) and long ratio \(v^2\) is
+\[
+ \phi(v)=2\log(1+v)-\log(1+v^2)
+        =\log\left(1+\frac{2v}{1+v^2}\right)\le2v .
+\]
+
+Follow `ledger/evidence/YM-R138/global-traces.md` §§2–5, with its own symbols \(a,b,c,l,m,T,G,D,\tau,Q,J\). Fix \(m\ge2\) and \(0<w\le1/4\), with \(T=(2m)^3\). Take \(l>w^{-2}\) sufficiently large for the prescribed rounding, so \(w_l=w-l^{-1/2}>0\). Each array in that sequence has the exact prescribed cost \(K_m=\phi(w)\) after the final tuning. This gives no right to set \(K_j=K_m\) at another side \(j\). Fix any integer \(j>m\), let \(\eta=j/m\), and take \(l\to\infty\) with \(j,m\) fixed.
 
 At the two new points \((j,2j,2j,2j)\) and \((2j,2j,2j,2j)\), all coordinates exceed \(m\). Their volumes are \(mT\eta^4\) and \(2mT\eta^4\), respectively. The following estimates account for every term of the construction.
 
@@ -34,15 +48,15 @@ At the two new points \((j,2j,2j,2j)\) and \((2j,2j,2j,2j)\), all coordinates ex
   \[
        O\big((1+l^{X-m})a^{-(X-m)Y/m}\big)=o(1).
   \]
-  The \(J\) term is \(O(a^{T-1-V/m})=O(a^{-1})\). The finite sum therefore vanishes in the limit.
-- **Rational corrections (A3) and repeated-side terms (A5).** Their combined value is positive and at most \(l^{-2}\) at the original short point for the chosen parameters. On the region with all coordinates at least \(m\), the correction sum by itself is an ordinary finite positive trace in every variable. Indeed, in (A3) every exceptional \(r\) is below \(m\), so the coefficient \(kN^{X-r-1}\) in the \(Y\) expansion is integral there. The \(X\) expansion is integral everywhere. In (A5) the two types of axis both have integer expansions. Consequently when enlarging one length from \(x\) to \(x'\ge x\), this sum changes from \(\epsilon\) to at most \(\epsilon^{x'/x}\) by the power norm bound. Starting with \(\epsilon\le l^{-2}<1\), enlarge each coordinate in turn to either new point. The correction sum remains at most \(l^{-2}\) without any new selection of parameters.
-- **Final tuning.** The multiplier \(1+\sigma^V\) tends to one because \(\sigma^{mT}\to0\) and \(V\ge mT\).
+  The \(J\) term is \(O(a^{T-1-V/m})=O(a^{T(1-\eta^4)-1})\). The finite sum therefore vanishes in the limit.
+- **Rational corrections (A3) and repeated-side terms (A5).** Their combined mass at the original short point is positive and strictly less than \(l^{-2}\) for the chosen parameters. On the region with all coordinates at least \(m\), the correction sum by itself is an ordinary finite positive trace in every variable. Indeed, in (A3) every exceptional \(r\) is below \(m\), so the coefficient \(kN^{X-r-1}\) in the \(Y\) expansion is integral there. The \(X\) expansion is integral everywhere. In (A5) the two types of axis both have integer expansions. Consequently when enlarging one length from \(x\) to \(x'\ge x\), this sum changes from \(\epsilon\) to at most \(\epsilon^{x'/x}\) by the power norm bound. Starting with \(\epsilon\le l^{-2}<1\), enlarge each coordinate in turn to either new point. The correction sum remains at most \(l^{-2}\) without any new selection of parameters.
+- **Final tuning.** The remaining cost tends to zero from above. Since \(\phi\) is continuous and strictly increasing on \([0,1)\) with \(\phi(0)=0\), its small inverse gives \(\sigma^{mT}\to0\). Thus \(1+\sigma^V\to1\) for \(V\ge mT\).
 
 The limiting baseline values are positive. Taking logarithms proves
 \[
               \lim_{l\to\infty} K_j=\phi\big(w^{(j/m)^4}\big).
 \]
-For \(j=\lceil6m/5\rceil\), \((j/m)^4\ge1296/625>2\). In the jump window \(w\le63/2000\), so the limiting cost is bounded by \(2w^2\le 2(63/2000)^2<0.002\). The matrices at a fixed box still share all positive integer time lengths. Thus the asymptotic local extremizer is consistent with strong decay at a finite jump. It does not force the cost to stay large.
+For \(j=\lceil6m/5\rceil\), \((j/m)^4\ge1296/625>2\). In the jump window \(w\le63/2000\), so the limiting cost is bounded by \(2w^2\le 2(63/2000)^2<0.002\). For every fixed \(m,w\) in this window the array at finite \(l\) therefore has \(K_j<0.002\) for all \(l\ge l_0(m,w)\). No uniformity in \(m,w\) is claimed. Each array satisfies (A1) on every axis. This resolves the apparent conflict only within those abstract hypotheses. It yields no conclusion for Wilson arrays.
 
 ### Record of the 11 arithmetic comparisons
 
@@ -80,8 +94,8 @@ From the companion plan folder the author ran `python3 -I -B ledger/evidence/YM-
 
 ## Not done / not checked
 
-The extra consistency argument has not itself been independently reviewed. The two original enclosures share their formula assembly. The mathematical referee's hand estimates do not count as a separate-family numerical replay. No new lattice data, formal certificate, or physical starting bound is provided.
+The two original enclosures share their formula assembly. The mathematical referee's hand estimates do not count as a separate-family numerical replay. No new lattice data, formal certificate, or physical starting bound is provided.
 
 ## Resume here
 
-Review the consistency calculation on the four full-direction axes at the two larger target boxes. Any use of the threshold should state its minimum side and note that the fixed multiples are consequences for a given regulator, without a new estimate of its initial cost.
+Any use of the threshold should state its minimum side and note that the fixed multiples are consequences for a given regulator, without a new estimate of its initial cost.
