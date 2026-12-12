@@ -27,7 +27,7 @@ that
     &=\tfrac32 L+\log L+O(1+d\log(2b)+d^2 L).
  \end{aligned}                                                       \tag{1}
 \]
-The constants are uniform down to smaller choices of \(c_0\). Thus \(K_b/L\to3/2\) if \(b=o(\sqrt t)\) within the stated range. Decrease \(c_0\) if needed. Even on the upper edge we get \(L\le K_b\le 2L\). With \(b_0=\lfloor c_0\sqrt t\rfloor\), use the same-coupling spatial comparison of YM-R165 to conclude
+The error constants in (1) are uniform down to smaller choices of \(c_0\). The density constant below may depend on that final choice. Thus \(K_b/L\to3/2\) if \(b=o(\sqrt t)\) within the stated range, since \(d\log(2b)+d^2L=o(L)\). These errors need not themselves tend to zero. Decrease \(c_0\) if needed. Even on the upper edge we get \(L\le K_b\le 2L\). With \(b_0=\lfloor c_0\sqrt t\rfloor\), use the same-coupling spatial comparison of YM-R165 to conclude
 \[
  \boxed{\displaystyle
         0\le \frac{K(h,n,t)}{(2n)^3}\le C\,\frac{\log t}{t^{3/2}}
@@ -80,21 +80,21 @@ by \(\|\lambda x\|_3\le C b^{1/3}\epsilon,\ \|p\|_3\le C b^{1/3}|p|_+\). Fix a p
 
 The convex variance inequality of YM-R327 gives
 \({\rm Var}\,f\le C\mathbb E|\nabla f|_-^2\)
-also under added linear tilts. Without tilts, translation invariance and the removed constant imply \(\mathbb E x=0\). Integrating the tilted linear variance gives centered sub-Gaussian linear forms in the dual metric, hence \(\sup_i\mathbb E|x_i|^p\le C_p\) for each fixed \(p\) since \(D^{-1}\) has bounded diagonal. This holds for both interpolations and for the full centered Gaussian.
+also under added linear tilts. Without tilts every law for \(U_s\) and \(U_1+r\Delta\) is translation invariant: the domain and polynomial terms are invariant, and the pinned Jacobian differs from the mean-zero one by a constant. In particular \(\mathbb E x=0\). Every equivariant slice-valued map has zero mean, including the gradients and \(H u\) used below, since the slice contains no nonzero constant. Integrating the tilted linear variance gives centered sub-Gaussian linear forms in the dual metric, hence \(\sup_i\mathbb E|x_i|^p\le C_p\) for each fixed \(p\) since \(D^{-1}\) has bounded diagonal. This holds for both interpolations and for the full centered Gaussian.
 
-In particular \(m=\mathbb E\big([x]_5\big)\le C\) uniformly, where the expectation is of the scalar norm. Decrease \(c_0\) so \(M_5\ge4C\). The function \([x]_5\) is \(C W^{-1/5}\)-Lipschitz in \(|\cdot|_+\), by \(\|p\|_5\le\|p\|_4\le C|p|_+\). For \(Y=[x]_5-m\), apply the variance bound first to \(Y\), then to \(|Y|^j\):
+In particular \(m=\mathbb E\big([x]_5\big)\le C\) uniformly, where the expectation is of the scalar norm. Decrease \(c_0\) so \(M_5\ge4C\). The function \([x]_5\) is \(C W^{-1/5}\)-Lipschitz in \(|\cdot|_+\), by \(\|p\|_5\le\|p\|_4\le C|p|_+\). For \(Y=[x]_5-m\), apply the variance bound first to \(Y\), obtaining \(\mathbb E Y^2\le C W^{-2/5}\). Then for \(j\ge2\) apply it to \(|Y|^j\) to get
 \[
  \mathbb E|Y|^{2j}\le (\mathbb E|Y|^j)^2+
                    Cj^2 W^{-2/5}\mathbb E|Y|^{2j-2}.
 \]
-Cauchy bounds the first term by \(\mathbb E|Y|^2\,\mathbb E|Y|^{2j-2}\). This argument uses Lipschitz approximation at zero. Consequently for any fixed even \(p\)
+Cauchy bounds the first term by \(\mathbb E|Y|^2\,\mathbb E|Y|^{2j-2}\). This argument uses Lipschitz approximation at zero and gives \(\mathbb E|Y|^{2j}\le C_j W^{-2j/5}\) by induction. Consequently for any fixed even \(p\), with \(\epsilon^{-p}\) included in the constants,
 \[
  \Pr\{[x]_5\ge M_5/2\}\le C_p(\lambda b W^{-1/5})^p
                   \le C'_p t^{-2p/5},                              \tag{4}
 \]
 since \(b\le\sqrt t\). This bound holds on each actual domain. It also bounds the lost Gaussian mass when restricting the full Gaussian.
 
-Take \(p=1024\). In the cubic divergence identities YM-R341 (10) insert a cutoff equal to one up to \(M_5/2\) and zero from \(3M_5/4\) on, a smooth scalar cutoff of \([x]_5/M_5\). Its Euclidean gradient is \(O(W^{-1/5}/M_5)\). On \(\mathcal H_5\), \(\|x\|_2\le C\sqrt W M_5\le Ct\), \(\|G\|\le Cb^2\), and \(W\le Ct^2\). The polynomial bounds of YM-R341 after (10) therefore still apply. In particular the Hessians of \(C_3,R,T\) have norm at most \(t^3\) for large \(t\) by bounded local coefficients and YM-R351 (16). All terms discarded there, including the subtracted mean products and the cutoff gradient, cost at most \(O(t^{100})\) times (4). The unrestricted Gaussian comparisons at \(s=0\) use Cauchy with (4), since Gaussian moments of \(\|x\|_2\) in each fixed order \(p'\) are \(O_{p'}(W^{p'/2})\). Thus the identities with errors \(O(t^{-20})\) and the initial Gaussian moment comparisons hold on this domain.
+Take \(p=1024\). In the cubic divergence identities YM-R341 (10) insert a cutoff equal to one up to \(M_5/2\) and zero from \(3M_5/4\) on, a smooth scalar cutoff of \([x]_5/M_5\). Integrate the cutoff vector field by parts before estimating any errors, so there is no domain boundary term. Its cutoff's Euclidean gradient is \(O(W^{-1/5}/M_5)\). On \(\mathcal H_5\), \(\|x\|_2\le C\sqrt W M_5\le Ct\), \(\|G\|\le Cb^2\), and \(W\le Ct^2\). The polynomial bounds of YM-R341 after (10) therefore still apply. In particular the Hessians of \(C_3,R,T\) have norm at most \(t^3\) for large \(t\) by bounded local coefficients and YM-R351 (16). All terms discarded there, including the subtracted mean products and the cutoff gradient, cost at most \(O(t^{100})\) times (4). The unrestricted Gaussian comparisons at \(s=0\) use Cauchy with (4), since Gaussian moments of \(\|x\|_2\) in each fixed order \(p'\) are \(O_{p'}(W^{p'/2})\). Thus the identities with errors \(O(t^{-20})\) and the initial Gaussian moment comparisons hold on this domain.
 
 ### 3. The variance estimates at the larger endpoint
 
@@ -138,11 +138,12 @@ The first line follows from (5), (6), \(Q u=\nabla C_3\) and \(\nabla A_4=2H u\)
 \[
               \lambda\|D^{-1/2} H D^{-1/2}\|\le C\epsilon
 \]
-from Section 1. For \(f=R,T\), the gradient of \(\langle\nabla f,u\rangle\) is \(f''u+H G\nabla f\). By (6) the first term costs \(C\lambda^2 b^2 W L\) in expected squared dual norm times \(\lambda^2\). The second costs \(C\epsilon^2 W L\) in the same units. For
+from Section 1. For \(f=R,T\), the gradient of \(\langle\nabla f,u\rangle\) is \(f''u+H G\nabla f\). By (6),
+\(\lambda^2\mathbb E|f''u|_-^2\le\lambda^2\|D^{-1}\|\mathbb E\|f''u\|_2^2\le C c_0^2 W L\). The second costs \(C\epsilon^2 W L\) in the same units. For
 \[
                \nabla B_5=2H(u)u+4H G H u
 \]
-the last term similarly costs \(C\epsilon^2 W L\) by (5). It remains to estimate \(H(u)u\). For unit \(|p|_+\), the curl representation of \(C_3'''[p,u,u]\) at zero background, and the \(O(1/b)\) coefficient change away from zero, give
+obtained by differentiating \(B_5=2\langle u,H u\rangle\) with \(u'=G H\) and using symmetry of the polarized cubic in the derivative of \(H\), the last term similarly costs \(C\epsilon^2 W L\) by (5). It remains to estimate \(H(u)u\). For unit \(|p|_+\), the curl representation of \(C_3'''[p,u,u]\) at zero background, and the \(O(1/b)\) coefficient change away from zero, give
 \[
  |H(u)u|_-\le C\big(\|u\|_4^2+|u|_+\|u\|_4\big).
 \]
@@ -187,12 +188,14 @@ Indeed the \(P_*\) and \(T\) means come with \(\lambda^3\), the \(N_*\) mean wit
 
 ### 5. The ordinary integral and the thermal cost
 
-Decrease \(c_0\) once more for YM-R351 (4), with the chart parameters already fixed. It gives \(I_{\rm chart}\le I_N\le32 I_{\rm chart}\). This factor suffices even when the probability error in YM-R351 (3) is only a small constant. No handle weight occurs. In \(I_{\rm chart}\) the inner integral by (3), including the constant factors from the integrand, is
+The order of constants is a fixed curvature margin below the uniform background lower bound, then \(\epsilon,\kappa\) small enough for that margin and the cited chart estimates, then \(c_0\) small enough for curvature, \(c_0\le \epsilon/(4C)\) in Section 2 and YM-R351 (4), then \(t\) large. Here \(C\) bounds the first moment using only the fixed margin. All preceding estimates hold with these constants when \(c_0\) decreases, as do the bound 32 and the uniform constants in YM-R340. It gives \(I_{\rm chart}\le I_N\le32 I_{\rm chart}\). This factor suffices even when the probability error in YM-R351 (3) is only a small constant. No handle weight occurs. In \(I_{\rm chart}\) the inner integral by (3), including the constant factors from the integrand, is
 \[
  e^{-t S_0}\,J(a,0)\,(2\pi/t)^{q/2}(\det Q)^{-1/2}
                          \exp\big(W\beta_N(a)/t+O(F)\big).
 \]
-By YM-R340 (1), \(W|\beta_N(a)-\beta|/t\le C d\log(2b)\). Bound this factor above and below pointwise inside the exponential. Apply YM-R326 (10) on the same angular domain, since \(t\ge\log^2(2b)\) for large \(t\). The result is
+By YM-R340 (1), \(W|\beta_N(a)-\beta|/t\le C d\log(2b)\). This follows from \(|a|\le C/b\) and can grow with \(t\). Bound the exponential above and below by \(\exp(\pm C d\log(2b))\) before integrating. No bounded exponential or linearization of that error is needed.
+
+The angular input YM-R326 (10) concerns precisely \(\int_{\mathcal A}e^{-t S_0} J(a,0)(\det Q)^{-1/2} da\) on this cap and tube with fixed \(\kappa\), without a transverse domain constraint. It assumes comparable periods, \(t\) large and \(t\ge\log^2(2b)\), all satisfied throughout the new range. In that argument the upper comparison pays \(\exp(C\log^2(2b)/t)\) by spending half of \(tS_0\), and the lower comparison uses \(tS_0\le C\) in a subset of the angular tube. Thus the cited two-sided comparison to \(W^{-9/2}D_N^{-3}t^{-3}L\) has bounded constants here. Multiplication by the two pointwise bounds above preserves the sandwich with the displayed log error. The result is
 \[
  \begin{split}
  I_N={}&c_H^{3W+1} W^6 (2\pi/t)^{q/2}
@@ -201,9 +204,9 @@ By YM-R340 (1), \(W|\beta_N(a)-\beta|/t\le C d\log(2b)\). Bound this factor abov
                     O(1+d\log(2b)+d^2L)\right).
  \end{split}
 \]
-Use \(q/2=9W/2-9/2\) and the **exact** \(j(t)\) to get the first line of (1).
+The factor \(e^{O(1)}\) here absorbs numerical angular constants and the coverage factor of at most 32. Use \(q/2=9W/2-9/2\) and the **exact** \(j(t)\) to get the first line of (1).
 
-The ratio \(D_C/D_B^2=4/(b^2\Phi_b(2b))\) from YM-R346 Section 3 has \(\Phi_b(2b)\asymp1\), uniformly in \(b\). Thus the term from \(W_B^3/W_C^{3/2}=8b^6\) cancels the scalar \(\log b\) dependence. Both \(W B_*(t)\) terms cancel in the time doubling. This proves the second line of (1). Its constants were fixed by upper bounds on \(c_0\) only. Taking \(c_0\) sufficiently small, then \(t\) sufficiently large, absorbs the errors and \(\log L\) into \(L/2\). Finally use YM-R165 (1) at \(b_0\), namely \(0\le K(h,n,t)\le(2n/b_0-1)^3 K_{b_0}\), to give (2).
+The ratio \(D_C/D_B^2=4/(b^2\Phi_b(2b))\) from YM-R346 Section 3 has \(\Phi_b(2b)\asymp1\), uniformly in \(b\). Thus the term from \(W_B^3/W_C^{3/2}=8b^6\) cancels the scalar \(\log b\) dependence. Both \(W B_*(t)\) terms cancel in the time doubling. This proves the second line of (1). Its constants were fixed by upper bounds on \(c_0\) only. Taking \(c_0\) sufficiently small, then \(t\) sufficiently large, absorbs the errors and \(\log L\) into \(L/2\). Finally use YM-R165 (1) at \(b_0\), namely \(0\le K(h,n,t)\le(2n/b_0-1)^3 K_{b_0}\), at fixed \(t\). Since \(b_0\ge c_0\sqrt t/2\), (2) holds with \(C=16c_0^{-3}\).
 
 ## Not done / not checked
 
