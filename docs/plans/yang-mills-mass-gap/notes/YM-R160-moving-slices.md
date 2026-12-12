@@ -17,7 +17,7 @@ Keep the finite-volume setting of YM-R155. Assume a connected compact matrix gau
  A=A_t=T_t^{b/2}/\sqrt{Z_b(t)},\quad
  p(x,y)=A(x,y)^2,\qquad h(x)=\int p(x,y)\,dy .
 \]
-Here the square in \(p\) is **pointwise**. This is the joint density of the two opposite slices, \(h\) their common marginal. All kernels are real, symmetric and strictly positive as functions. At fixed volume they depend smoothly on the slice variables and the bare \(t\) by the finite integral formula. They are bounded away from zero on compact parameter intervals at fixed volume.
+Use the positive semidefinite transfer of YM-R155. In fact \(4\mid b\) already makes \(A\) a nonnegative operator by the even power of the self-adjoint step. Here the square in \(p\) is **pointwise**. This is the joint density of the two opposite slices, \(h\) their common marginal. All kernels are real, symmetric and strictly positive as functions. At fixed volume they depend smoothly on the slice variables and the bare \(t\) by the finite integral formula. They are bounded away from zero on compact parameter intervals at fixed volume.
 
 At a given parameter take any smooth spatial vector field \(v\) on \(\mathcal S\). Write \(\operatorname{div}\) relative to Haar and use the same field at both ends. The log-density derivatives are
 \[
@@ -27,7 +27,7 @@ At a given parameter take any smooth spatial vector field \(v\) on \(\mathcal S\
 \]
 In this notation \(v_x\) means differentiation along \(v(x)\). Integration over \(y\) gives \(\mathbb E_p[Y\mid x]=l(x)\). Both variables have mean zero.
 
-If \(\Phi_s\) is the local flow of \(v\), change variables in \(A_{t+s}\) by \(\Phi_s\) at both arguments and include the square root of its Haar Jacobian at each. This is unitary conjugation, preserving all traces under consideration. At \(s=0\) the derivative of this kernel is \(\dot A_v=AY/2\) pointwise. Thus
+If \(\Phi_s\) is the local flow of \(v\), change variables in \(A_{t+s}\) by \(\Phi_s\) at both arguments and include the square root of its Haar Jacobian at each. This is unitary conjugation, preserving all traces under consideration. The variation relative to the fixed frame is the commutator \([v+\tfrac12\operatorname{div}v,A]\) on smooth functions. Thus \(K_b'\) is independent of the trial field. At \(s=0\) the derivative of this kernel is \(\dot A_v=AY/2\) pointwise. Thus
 \[
  \|\dot A_v\|_{\rm HS}^2=\tfrac14\mathbb E_pY^2,\qquad
  \langle A,\dot A_v\rangle_{\rm HS}=0 .
@@ -49,7 +49,7 @@ Therefore \(u=(I+P)^{-1}l\) exists with \(\|u\|\le\|l\|\). For
 \]
 The factor two follows by expanding the square of \(u(x)+u(y)\). At fixed parameter \(p,h\) are positive on compact sets and \(u=l-Pu\) has a smooth version. There are no integrability issues under the products used next.
 
-Draw \((x,y),(z,w)\) independently from \(p\). Put
+Draw \((x,y),(z,w)\) independently from \(p\). All expectations of a four-variable expression below use \(p(x,y)p(z,w)\,dx\,dy\,dz\,dw\). Put
 \[
  \Gamma=Y(x,y)+Y(z,w)-Y(x,w)-Y(z,y),\qquad
  \bar\Gamma(x,y)=\mathbb E[\Gamma\mid x,y].
@@ -82,7 +82,7 @@ Let \(X_{g,s}\) be the divergence-free field generating left multiplication by \
         \partial_s a(g_s x)
           =\operatorname{div}_x\big(a(g_s x)X_{g,s}(x)\big)
 \]
-follows by the chain rule and invariance of Haar. Integrate this field over \(0\le s\le1\) and over Haar \(g\). The divergence of the result is \(-a(x)\), since \(\int a(gx)\,dg=0\). Divide by \(h\) to obtain \(v\). At fixed volume the speed bound and compactness permit spatial differentiation under these integrals, and one can use the same paths for all parameters. This yields \(l=0\). There is **no** claim of a uniform norm bound or computational efficiency for this solution.
+follows by the chain rule and invariance of Haar. Integrate this field over \(0\le s\le1\) and over Haar \(g\). The divergence of the result is \(-a(x)\), since \(\int a(gx)\,dg=0\). Divide by \(h\) to obtain \(v\). At fixed volume the speed bound and compactness permit spatial differentiation under these integrals, and one can use the same paths for all parameters. This yields \(l=0\). Hence \(u=0,\ R=Y\), and the minimizing trial in (4) is \(-f\). This justifies using (4) without a resolvent in the exact transport case. There is **no** claim of a uniform norm bound or computational efficiency for this solution.
 
 For such a choice, the following is a sufficient test at \(b=4LM\) with fixed positive integer \(L\) on frequent regulator pairs:
 \[
@@ -90,7 +90,7 @@ For such a choice, the following is a sufficient test at \(b=4LM\) with fixed po
        \|\bar\Gamma_t(x,y)-q_t(x)-q_t(y)\|_{L^2(p_t)}\,dt
                     \le \Psi(1/17).                                  \tag{6}
 \]
-Allow any measurable trial family with the indicated integrability. By (1), (2), (4) and \(K_b(0)=0\), this implies \(K_b(\beta)\le1/17\). As in YM-R154 §2, frequency means arbitrarily large returned periods each with arbitrarily fine hits, and a uniformly bounded physical length suffices for the six-percent conclusion at a possibly larger fixed integer length. One may instead use the integral of the square root of the right side of (5), for a trial field that leaves a marginal defect. The explicit transport here still needs single-slice statistics of the Wilson law.
+Allow any measurable trial family with the indicated integrability. By (1), (2), (4) and \(K_b(0)=0\), this implies \(K_b(\beta)\le1/17\). As in YM-R154 §2, frequency means arbitrarily large returned periods each with arbitrarily fine hits, and a uniformly bounded physical length suffices for the six-percent conclusion at a possibly larger fixed integer length. One may instead use the integral of the square root of the right side of (5), for a trial field that leaves a marginal defect. At the optimal trial the left side of (6) is exactly the integral of \(\|Y\|_p/2\). The sufficient bound therefore controls the total variation of the angle along the path, which can cost more than its terminal change. The explicit transport here still needs single-slice statistics of the Wilson law.
 
 ### 4. Dependence on separated faces
 
@@ -104,11 +104,11 @@ There is no mixed derivative of the action itself because no face meets both end
 
 ### 5. Why the mean trial can help
 
-Consider just the algebra of (2)–(5) on two states with uniform marginal and joint masses \((1-s)/2\) on each diagonal pair and \(s/2\) on each off-diagonal pair, \(0<s<1/2\). Use \(s\) as parameter and \(v=0\). The pointwise square root matrix is positive as an operator. There is no marginal defect. The score equals \(-1/(1-s)\) on the diagonal and \(1/s\) off it, so \(\mathbb E_pY^2=1/[s(1-s)]\). Two distinct diagonal pairs occur with probability \((1-s)^2/2\). Then \(\Gamma=-2/[s(1-s)]\), giving \(\mathbb E\Gamma^2\ge2/s^2\). Near zero the upper speed from (5) is not integrable, whereas the exact speed from (4) is. Rare crossed pairs therefore make a uniform second-moment demand substantially stronger even in finite dimension. This example only tests the algebra. It does not realize a Wilson family.
+Consider just the algebra of (2)–(5) on two states with uniform marginal and joint masses \((1-s)/2\) on each diagonal pair and \(s/2\) on each off-diagonal pair, \(0<s<1/2\). Use \(s\) as parameter and \(v=0\). The pointwise square root matrix is positive as an operator. There is no marginal defect. The score equals \(-1/(1-s)\) on the diagonal and \(1/s\) off it, so \(\mathbb E_pY^2=1/[s(1-s)]\). Two distinct diagonal pairs occur with probability \((1-s)^2/2\). Then \(\Gamma=-2/[s(1-s)]\), giving \(\mathbb E\Gamma^2\ge2/s^2\). Near zero the upper speed from (5) is not integrable, whereas the exact speed from (4) is. The original diagonal pairs can be common, although the corresponding off-diagonal pairs are rare in \(p\). Here \(\operatorname{Tr}A^4=(1+4s(1-s))/2\), so the divergence occurs near \(K=\log 2\). This symmetric example alone does not compare the tests at small \(K\). At exact independence with two conditionally centered arguments, the four entries of the cross difference of \(R\) are pairwise orthogonal, so \(\mathbb E\Gamma^2=4\mathbb E_p R^2\). This example only tests the algebra. It does not realize a Wilson family.
 
 ## Not done / not checked
 
-GAP: there is no estimate of (6) for the required physical sequence. A single spatial slice still has volume proportional to \(b^3\). Existence of a smooth transport and an exact additive projection gives no bound on the dependence that survives them. A bound for typical matched endpoints alone cannot be substituted in (5). No numerical or continuum inference is drawn.
+GAP: there is no estimate of (6) for the required physical sequence. Even uniform control on each individual local force would leave the number of endpoint pairs to pay for, unless one proves cancellations or quantitative spatial decay. A single spatial slice still has volume proportional to \(b^3\). Existence of a smooth transport and an exact additive projection gives no bound on the dependence that survives them. A bound for typical matched endpoints alone cannot be substituted in (5). No numerical or continuum inference is drawn.
 
 ## Resume here
 
