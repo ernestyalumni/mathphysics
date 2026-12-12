@@ -2,7 +2,7 @@
 
 ## Result
 
-Let \(M\) be a connected, compact smooth Riemannian manifold without boundary, \(\mu\) a probability with smooth strictly positive density, and \(G\) a compact group of isometries preserving \(\mu\). Work throughout with real \(G\)-invariant functions, including the case of the trivial group. Fix \(\theta>0\). For a probability \(\eta\) use
+Let \(M\) be a connected, compact smooth Riemannian manifold without boundary, \(\mu\) a probability with smooth strictly positive density, and \(G\) a compact group of isometries preserving \(\mu\). Work throughout with real \(G\)-invariant functions, including the case of the trivial group. The metric is fixed in the optimization. For a one-point manifold the identity below is immediate, so assume positive dimension in its proof. Fix \(\theta>0\). For a probability \(\eta\) use
 \[
  \mathcal E_\eta(f)=\int|\nabla f|^2d\eta,\qquad
  \operatorname{Ent}_\eta(h)=\int h\log h\,d\eta
@@ -52,7 +52,7 @@ Direct expansion and integration by parts give
 \[
              B_\mu(fg)-\int V_f f^2g^2d\mu=B_\nu(g).                 \tag{4}
 \]
-Indeed the change of entropy adds \(\int f^2g^2\log f^2d\mu\), and the extra gradient terms give \(\int\langle\nabla f,\nabla(fg^2)\rangle d\mu=\int f g^2L_\mu f\,d\mu\) on smooth tests. The identity extends to \(H^1\) by smooth approximation and Sobolev embedding into some \(L^p,\ p>2\). Invariance can be preserved by group averaging or the commuting heat.
+Indeed the change of entropy adds \(\int f^2g^2\log f^2d\mu\), and the extra gradient terms give \(\int\langle\nabla f,\nabla(fg^2)\rangle d\mu=\int f g^2L_\mu f\,d\mu\) on smooth tests. Both (2) when assumed and (4) extend to \(H^1\) by smooth approximation and Sobolev embedding into some \(L^p,\ p>2\). Invariance can be preserved by group averaging or the commuting heat.
 
 If \(\nu\in\mathcal S_\theta\), (4) gives \(B_\mu(u)\le\int V_fu^2\,d\mu\). With \(u=\sqrt{h_i}\), average this inequality and use the exact mean in (1). We get
 \[
@@ -82,11 +82,19 @@ In particular \(b\le C_{\theta/2}-(\theta/2)E\). On any sequence where \(b\) is 
 
 ### 3. Mixtures and the dual potential
 
-First allow arbitrary probability mixtures \(\sigma\) on \(\mathscr P\) with barycenter \(\mu\), and maximize \(\int b(\lambda)d\sigma(\lambda)\). The barycenter map is weakly continuous by testing on continuous functions on \(M\). The objective is upper semicontinuous by the bounded-above upper semicontinuity just proved. Compactness gives a maximizer. The value is finite and at least zero by the point mass at \(\mu\). By (6) any candidate of finite objective has \(\int E\,d\sigma<\infty\) and \(\int D\,d\sigma<\infty\).
+First allow arbitrary probability mixtures \(\sigma\) on \(\mathscr P\) with barycenter \(\mu\), and maximize \(\int b(\lambda)d\sigma(\lambda)\). The barycenter map is weakly continuous by testing on continuous functions on \(M\). The objective is upper semicontinuous by the bounded-above upper semicontinuity just proved. Compactness gives a maximizer. The relaxed value \(\widetilde\Gamma_\mu(\theta)\) is finite and at least zero by the point mass at \(\mu\). By (6) any candidate of finite objective has \(\int E\,d\sigma<\infty\) and \(\int D\,d\sigma<\infty\).
 
 This relaxation does not increase (1). Partition \(\mathscr P\) into finitely many Borel sets of diameter at most \(1/n\) in a compatible metric. Replace each cell of positive probability by its own conditional barycenter \(\lambda_A\) with weight \(\sigma(A)\). For each continuous test the values on \(\lambda\) and \(\lambda_A\) differ by at most the uniform oscillation of the test integral on cells. Thus the replacement \(\lambda_{A(\lambda)}\) converges weakly to \(\lambda\) almost everywhere, omitting null cells of all partitions. The overall mean stays exactly \(\mu\).
 
-The energy \(E\) is convex. For a finite mixture the square root of the density is the Euclidean norm of the vector of its weighted square roots, so the squared derivative is bounded by the sum of their squared derivatives. Lower semicontinuity extends Jensen to probability barycenters. For clarity, the closed convex epigraph of \(E\) in signed measures with the weak topology times the real line is separated from each point below it by a continuous affine functional. A barycenter of epigraph points of finite mean height therefore belongs to this epigraph. Consequently the new total energy is at most \(\int E\,d\sigma\). Lower semicontinuity of \(D\) and Fatou give \(\liminf_n\sum_A\sigma(A)D(\lambda_A)\ge\int D\,d\sigma\). Each finite replacement is admissible in (1) and the liminf of its objective is at least the relaxed value. This also justifies using finite partitions without approximating the mean by a nearby law.
+The energy \(E\) is convex. For a finite mixture the square root of the density is the Euclidean norm of the vector of its weighted square roots, so the squared derivative is bounded by the sum of their squared derivatives. Lower semicontinuity extends Jensen to probability barycenters. For clarity, the closed convex epigraph of \(E\) in signed measures with the weak topology times the real line is separated from each point below it by a continuous affine functional. A barycenter of epigraph points of finite mean height therefore belongs to this epigraph. Consequently each positive-mass cell has finite energy and the new total energy is at most \(\int E\,d\sigma\). Write \(\lambda_n(\lambda)\) for the conditional barycenter of the cell containing \(\lambda\). It is a measurable, finite-valued function of \(\lambda\). For \(F=E\) or \(D\), Jensen gives \(\int F(\lambda_n(\lambda))d\sigma(\lambda)\le\int F(\lambda)d\sigma(\lambda)\) **at each finite partition**. For \(D\), convexity and weak lower semicontinuity also follow from the supremum over continuous \(b_0\) of \(\int b_0 d\lambda-\log\int e^{b_0}d\mu\). At the limit we have both inequalities
+\[
+ \int F(\lambda)d\sigma(\lambda)
+ \le \int\liminf_{n\to\infty} F(\lambda_n(\lambda))d\sigma(\lambda)
+ \le \liminf_{n\to\infty}\sum_A\sigma(A) F(\lambda_A)
+ \le \limsup_{n\to\infty}\sum_A\sigma(A) F(\lambda_A)
+ \le \int F(\lambda)d\sigma(\lambda) .
+\]
+The first step is pointwise lower semicontinuity at the almost everywhere weak limit just established. The second is Fatou for the nonnegative functions on the fixed mixture space. Both integrals are finite. The values at finite partitions may be strictly smaller than the limiting value. We have convergence for the two terms separately and hence convergence of their difference with the energy coefficient. Each finite replacement is admissible in (1), so \(\Gamma_\mu(\theta)\ge\widetilde\Gamma_\mu(\theta)\). Conversely every finite ensemble is a discrete mixture. This also justifies using finite partitions without approximating the mean by a nearby law.
 
 Now consider the convex set of pairs
 \[
@@ -100,7 +108,7 @@ where \(\mathscr P(\mathscr P)\) here denotes all probabilities on \(\mathscr P\
               \qquad \int V\,d\mu\le\Gamma_\mu(\theta)+\varepsilon .
                                                                     \tag{7}
 \]
-For instance take \(V=\Gamma_\mu(\theta)+\varepsilon+(\int Wd\mu-W)/c\). It can be group averaged. A uniform smooth approximation, averaged again and shifted upward by the approximation error, gives a smooth invariant majorant with cost at most \(\Gamma_\mu(\theta)+2\varepsilon\).
+For instance take \(V=\Gamma_\mu(\theta)+\varepsilon+(\int Wd\mu-W)/c\). It can be group averaged. A uniform smooth approximation with error at most \(\varepsilon/2\), averaged again and shifted upward by the approximation error, gives a smooth invariant majorant with cost at most \(\Gamma_\mu(\theta)+2\varepsilon\).
 
 ### 4. Strictly positive contact for a smooth potential
 
@@ -126,7 +134,7 @@ Let \(\Delta_\mu=-L_\mu\). On \(0\le f\le1\) we have
 \[
               \Delta_\mu f\le C f(1-\log f)
 \]
-with the continuous convention at zero. The function \(z(1-\log z)\) is increasing on \([0,1]\). Take any point where \(f>0\). In geodesic distance \(r\) from this point choose \(0<r_0<R\) below the injectivity radius with \(f\ge b>0\) on \(r\le r_0\) and \(b\le1\). On the closed annulus \(\Delta_\mu r\) is bounded in magnitude by \(K\). Set
+with \(C=\max(\|U\|_\infty,2)/\theta\) and the continuous convention at zero. The function \(z(1-\log z)\) is increasing on \([0,1]\). Take any point where \(f>0\). In geodesic distance \(r\) from this point choose \(0<r_0<R\) below the injectivity radius with \(f\ge b>0\) on \(r\le r_0\) and \(b\le1\). On the closed annulus \(\Delta_\mu r\) is bounded in magnitude by \(K\) depending on the annulus. Choose \(A\) after fixing that bound. Set
 \[
              z=b e^{-A(R-r_0)}(e^{A(R-r)}-1),\quad
              y=b e^{-A(R-r_0)}e^{A(R-r)} .
@@ -136,7 +144,7 @@ We have \(0\le z\le y\le1\) and \(z\le f\) on both boundaries. For sufficiently 
     \Delta_\mu z\ge(A^2-AK)y
        > C(1-\log b+A(R-r_0))y\ge C z(1-\log z).
 \]
-At a positive interior maximum of \(z-f\), \(0\le f<z\le1\) and the inequalities would give \(\Delta_\mu(z-f)>0\), a contradiction. This proves \(f>0\) in the open ball of radius \(R\). Compactness supplies a common positive radius below the injectivity radii. A chain of overlapping balls along paths from the positive set proves strict positivity everywhere by taking each next center in the preceding open ball. Equation (8) now gives smoothness by elliptic bootstrap. This proof needs no smoothness of the space of gauge orbits.
+At a positive interior maximum of \(z-f\), \(0\le f<z\le1\) and the inequalities would give \(\Delta_\mu(z-f)>0\), a contradiction. This proves \(f>0\) in the open ball of radius \(R\). Compactness supplies a common positive radius below the injectivity radii. Any point in the closure of the positive set therefore lies in such a ball about a positive center. The positive set is open, closed and nonempty, hence the whole manifold. Equation (8) now gives smoothness by elliptic bootstrap. This proof needs no smoothness of the space of gauge orbits.
 
 Dividing (8) by \(f\) gives \(U=V_f\). Use (4) with \(v=fg\) in the contact inequality. Then \(\nu=f^2\mu\) satisfies (2). Its cost in (5) is exactly \(\int U\,d\mu\le\Gamma_\mu(\theta)+2\varepsilon\). This proves (3) by taking the infimum and letting \(\varepsilon\downarrow0\). The class used in (2) can be restricted to smooth invariant functions even though the contact argument allowed all invariant \(H^1\) tests.
 
@@ -150,9 +158,9 @@ One can restrict (1) to strictly positive smooth ensembles without changing it. 
                                                                     \tag{9}
 \]
 
-For product laws and product symmetry groups the cost adds. For a finite label with conditional densities on two independent fields, the entropy chain rule separates the marginal information on the first field from the conditional information on the second. For fixed first coordinate the conditional label priors are the original priors times the first marginal likelihoods. The mean with these priors is one on the second field, since the base law is a product. Differentiation in the second field therefore charges exactly its part of the energy upon integrating over the first. The gradient of the square root of a marginal density on the first field is bounded in squared norm by the average first-field gradient square of the original square root, by Cauchy–Schwarz. These arguments on smooth positive families give the upper bound by the sum. Product ensembles give the reverse bound. In an interacting field the differentiated conditional law adds a covariance term, so a product argument without that term cannot eliminate Wilson links.
+For product laws with product metrics and product symmetry groups the cost adds. For a finite label with conditional densities on two independent fields, the entropy chain rule separates the marginal information on the first field from the conditional information on the second. For fixed first coordinate the conditional label priors are the original priors times the first marginal likelihoods. The mean with these priors is one on the second field, since the base law is a product. Differentiation in the second field therefore charges exactly its part of the energy upon integrating over the first. The gradient of the square root of a marginal density on the first field is bounded in squared norm by the average first-field gradient square of the original square root, by Cauchy–Schwarz. These arguments on smooth positive families give the upper bound by the sum. Product ensembles give the reverse bound. In an interacting field the differentiated conditional law adds a covariance term, so a product argument without that term cannot eliminate Wilson links.
 
-In the periodic Wilson setting of YM-R227, at each weighted observation optimization the maximizing ensemble is already smooth, positive and invariant with mean one. Hence one can replace \(H(\theta)\) by \(\Gamma_\mu(\theta)\) in the proof there, using continuity in \(\theta>0\) as the observation weights are enlarged. In particular with \(\theta=q^2d^2/(2t Q_*)\), the estimate is
+In the periodic Wilson setting of YM-R227, at each weighted observation optimization the maximizing ensemble is already smooth, positive and invariant with mean one. Hence one can replace \(H(\theta)\) by \(\Gamma_\mu(\theta)\) in the proof there, first with \(\theta_w=q^2d^2/(2tQ_w)\). For the compactly supported weights in YM-R227 Section 4 one has \(Q_w\to Q_*>0\), so continuity on the positive half-line applies. In particular with \(\theta=q^2d^2/(2t Q_*)\), the estimate is
 \[
       I_v\le q I_u +2(1-q)\Gamma_\mu(\theta).
 \]
@@ -160,7 +168,7 @@ All of (9) in YM-R227 then holds with the same substitution. For an upper bound 
 
 ## Not done / not checked
 
-GAP: no family of comparison laws with an adequate budget for Wilson fields at physical running has been constructed. The compactness and regularity arguments at fixed dimension give no bounds uniform in the number of links. The identity concerns upper bounds valid for all exact-mean ensembles, and no lower bound on the physical transfer follows. This does not establish a physical seed, continuum construction or mass gap.
+GAP: no family of comparison laws with an adequate budget for Wilson fields at physical running has been constructed. The compactness and regularity arguments at fixed dimension give no bounds uniform in the number of links. Connectedness cannot be dropped in general. On two disjoint connected components with trivial group, any positive smooth law violates (2) on a component indicator of zero energy. The right side of (3) would be infinite, whereas (6) still bounds the left side. The identity concerns upper bounds valid for all exact-mean ensembles, and no lower bound on the physical transfer follows. This does not establish a physical seed, continuum construction or mass gap.
 
 ## Resume here
 
