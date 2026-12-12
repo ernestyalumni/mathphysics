@@ -8,13 +8,13 @@ The quadratic allowance in YM-R222 can be increased to cover the cubic spatial c
 \]
 At time \(m=LM\) and coefficient \(C=A M^2/t\), one may take \(s=cL\) with a sufficiently large fixed \(c\) depending on the other constants. In particular any \(s_L/L\to\infty\) suffices for the exact inequality. There is no factor of \(\log L\) in the required gain. The estimate acts on log likelihoods both above and below \(s\).
 
-Alternatively assume ordinary invariant Poincaré with coefficient \(C\). A single low-frequency test suffices. At the cutoff \(\Lambda=s/C\), require
+Alternatively assume ordinary invariant Poincaré with coefficient \(C\). A single low-frequency test suffices. With the same choice of \(s_L\) and joint fine-mesh hits as in Section 6, at the cutoff \(\Lambda=s_L/C\) require
 \[
        \sup\left\{\operatorname{Ent}_\mu(f^2):
                \|f\|_2=1,\ f\ \text{in the invariant spectral subspace }
                             [0,\Lambda]\right\}=o(L^2).
 \]
-This controls the concentration of arbitrary unit vectors in that subspace. It allows an entropy defect on a scale growing with \(L\). It does not require a spectral estimate on any conditioned field.
+Here \(s_L/L\to\infty\) or \(s_L=cL\) with the strict large-\(L\) margin (16). Both alternatives require one bounded smaller strip cost on those hits. This controls the concentration of arbitrary unit vectors in that subspace. It allows an entropy defect on a scale growing with \(L\). It does not require a spectral estimate on any conditioned field.
 
 ## Labels
 
@@ -68,7 +68,7 @@ To see this, compare
          \phi(z)=z\log z-z+1,\qquad \psi(z)=qz+1-q-z^q .
 \]
 Both vanish with first derivative at one. Below \(e^s\) their second derivative ratio is \(\psi''/\phi''=q(1-q)z^{q-1}\ge1/(2es)\), giving \(\phi\le 2es\,\psi\), including the limit at zero. For \(e^s\le z\le e^R\),
-\(\psi(z)\ge(1/2-e^{-1})z\ge z/8\) while \(\phi(z)\le Rz\). Finally, \(\int\psi(h)=1-\int h^q\le1-(\int h^q)^{1/q}\) by concavity of the power \(q\). This proves (3).
+\(\psi(z)\ge(1/2-e^{-1})z\ge z/8\) while \(\phi(z)\le Rz\). Finally, \(\int\psi(h)=1-\int h^q\le1-(\int h^q)^{1/q}\) since Jensen gives \(0\le x=\int h^q\le1\), hence \(x^{1/q}\le x\). This proves (3).
 
 Consequently (1) gives
 \[
@@ -213,7 +213,7 @@ The spectral steps may also be combined with any available Beckner steps in (9).
 
 ### 6. One bounded physical reference
 
-Take \(t\sim a\log M\), \(a>0\), \(m=LM\) even and \(r=bM\) with positive integer multipliers \(L>2b\). Assume \(K_r=K(r;r)\le B<\infty\) at the same coupling, in the smaller spatial volume. By YM-R165 (1) and monotonicity of the normalized traces,
+Take \(t\sim a\log M\), \(a>0\), \(m=LM\) even and \(r=bM\) with positive integer multipliers \(L>2b\). Assume \(K_r=K(r;r)\le B<\infty\) at the same coupling, in the smaller spatial volume. The projected transfer is positive semidefinite by the real exponential series and the commuting site projection, as used in YM-R216 Section 6. Thus \(1\le S_{2r}\le S_r\) and \(S_m\ge1\), so \(K_0\le2\log S_r\le2K(r;m)\). Importing the spatial comparison \(K(r;m)\le(2L/b-1)^3 K_r\) from YM-R165 (1) gives
 \[
         R_0\le \overline R_L=\max\{1,8(2L/b-1)^3 B\}.              \tag{15}
 \]
@@ -223,7 +223,12 @@ The right side is cubic in \(L\) and independent of \(M\). Take \(C=A M^2/t\), \
 \[
                   79\cdot8\, c_A\sqrt{B/(c b^3)}<1/2 .             \tag{16}
 \]
-Indeed the square-root term divided by \(LM\) has limsup at most the left side. The available distance divided by \(LM\) tends to \(1/2\).
+Indeed the square-root term divided by \(LM\) has limsup at most the left side. The available fraction is \(1/2-b/L\), which tends to \(1/2\) as \(L\) increases. At fixed \(L\) a sufficient strict inequality for all sufficiently fine joint hits is
+\[
+     c_A(24\lceil\log_2\overline R_L\rceil+196+
+                     79\sqrt{\overline R_L/s_L})<L/2-b .
+\]
+The strict margin absorbs the ceilings in (2) as \(M\to\infty\). The hypothesis \(C=A M^2/t\) is the scaling input. Logarithmic running of \(t\) alone supplies no functional estimate.
 * Assume invariant Poincaré with \(C_P=C\), and one (1) at coefficient \(C\) with \(\epsilon\le1/160\). In (11) it suffices that \(s_L/L\to\infty\) and \(s_L=o(L^2)\). A fixed \(s_L=cL\) works with 219 in place of 79 in (16).
 * Assume invariant Poincaré with \(C_P=C\), and for one cutoff \(s_L/C_P\) have \(D_\Lambda=o(L^2)\). Then (14) suffices for \(s_L/L\to\infty\), or for \(s_L=cL\) with (16). For example the logarithm of the indicated \(2\)-to-\(4\) norm can be \(o(L^2)\). This is a uniform assertion at the chosen multiplier over the specified fine-mesh hits, or equivalently here one may take the limsup along them before sending \(L\) to infinity.
 
@@ -240,9 +245,9 @@ If the full logarithmic Sobolev inequality \(\operatorname{Ent}_\mu(f^2)\le 2C\m
 \]
 Indeed the tangent bound for \(u^{1/q}\) gives \(1-u^{1/q}\le(1-u)/q\), and \(1-\int |f|^{2q}\le(1-q)\operatorname{Ent}_\mu(f^2)\) by the tangent at one of the convex moment function in the exponent. Thus a full inequality supplies the single-exponent test up to a numerical constant. For the scalar Gaussian comparison with covariance operator bounded by \(C\), the Gaussian entropy inequality proved by the heat-flow argument in YM-R215 Section 6 gives these same bounds. This checks the functional inputs. It does not transfer the Wilson spatial comparison to a Gaussian field.
 
-Two finite probability spaces distinguish the tests. For a coordinate refreshed from its marginal at rate \(a_1\), take its energy to be \(a_1\) times the expected variance in that coordinate conditional on all others. Add the energies of independent coordinates.
+Here are three comparisons on finite probability spaces. For a coordinate refreshed from its marginal at rate \(a_1\), take its energy to be \(a_1\) times the expected variance in that coordinate conditional on all others. Add the energies of independent coordinates.
 
-1. Take an independent fair bit and a rare bit of success probability \(e^{-s^2}\). Use rates \(1/C_0\) and \(2s/C_0\), with fixed \(C_0>0\). The simultaneous eigenfunctions are products of the constant and centered bit functions, with eigenvalues the sums of the participating rates. At cutoff \(s/(12C_0)\) the low space consists only of functions of the fair bit, or just constants. For a normalized \(f\) on the fair bit, \(f^2\le2\) and
+1. Take an independent fair bit and a rare bit of success probability \(e^{-s^2}\). Use rates \(1/C_0\) and \(2s/C_0\), with fixed \(C_0>0\). The simultaneous eigenfunctions are products of the constant and centered bit functions, with eigenvalues the sums of the participating rates. At cutoff \(s/(12C_0)\) the low space consists of functions of the fair bit for \(s\ge12\), and just constants for \(s<12\). For a normalized \(f\) on the fair bit, \(f^2\le2\) and
 \[
        \operatorname{Ent}(f^2)\le2(2+\log2)\operatorname{Var}|f|
                                      \le6\operatorname{Var} f .
@@ -255,7 +260,9 @@ For the first bound use \(z\log z-z+1\le(2+\log2)(\sqrt z-1)^2\) up to \(2\), by
 \]
 The right side of the exact (1) tends to zero for any fixed multiple of \(C_0\). This shows why a bound on one low-frequency entropy supremum can be useful even when the normalized Beckner estimate is unavailable.
 
-These are checks of implications between forms. Neither bit model is asserted to have the Gaussian crossings, geometry or physical trace of the Wilson ring.
+3. At the specified cutoff the converse can fail as well. Use a rare bit of success probability \(e^{-L^3}\) at refresh rate \(3s/(4C_0)\) with \(s=cL\ge2\). For \(p=2-2/s\ge1\), \(\mathcal B_p(f)\le\operatorname{Var}|f|\le\operatorname{Var} f\) since \(\|f\|_p\ge\|f\|_1\). Thus (1) holds exactly with \(C=C_0\), and \(C_0\) is also an admissible Poincaré coefficient. The subspace through \(s/C_0\) contains both states' indicator functions and \(D_{s/C_0}=L^3\). A change of cutoff by a constant factor could remove the nonconstant state from the test.
+
+These are checks of implications between forms. No bit model is asserted to have the Gaussian crossings, geometry or physical trace of the Wilson ring.
 
 ## Not done / not checked
 
