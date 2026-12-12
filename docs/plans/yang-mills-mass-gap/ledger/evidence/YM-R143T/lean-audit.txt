@@ -1,0 +1,23 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+17b4bb50cf7c762274c8c7c19a278f34dcb58213f376c833daa45e8bcf49eb80  Three.lean
+@unprojected : ∀ {R S A u w : ℝ},
+  1 ≤ R →
+    R ≤ 53 / 50 →
+      0 ≤ u →
+        u ≤ 1 → 0 ≤ A → A ≤ R * u → S ≤ u * √((R - 1) / 6) → w ≤ S + √(R / 6) * (1 - u) * √(full A) → w ≤ √(7 * R / 12)
+@three_color : ∀ {R S A u w : ℝ},
+  1 ≤ R →
+    R ≤ 53 / 50 →
+      0 ≤ u →
+        u ≤ 1 → 0 ≤ A → A ≤ R * u → S ≤ u * √((R - 1) / 6) → w ≤ S + √(R / 6) * (1 - u) * √(projected A) → w < 39 / 50
+@joined : ∀ {R u : ℝ}, 1 ≤ R → R ≤ 53 / 50 → 0 ≤ u → u ≤ 1 → bracket R u (projected (R * u)) < 1852 / 1000
+@near_bound : ∀ {R u x : ℝ}, R ≤ 53 / 50 → 0 ≤ u → u ≤ 1 → 0 ≤ x → x ^ 2 = R * u → bracket R u (3 + 3 * x) < 1852 / 1000
+'YMR143T.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR143T.unprojected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR143T.projected_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR143T.small_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR143T.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR143T.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR143T.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR143T.three_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS YMR143T scalar inequalities
