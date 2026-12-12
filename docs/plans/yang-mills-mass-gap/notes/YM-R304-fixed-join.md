@@ -47,7 +47,7 @@ In the trace \({\rm Tr}((R\otimes R)W_\pm (R\otimes R)W_+)\) keep all four ordin
       \mathbb E_-D&=K(s)-D(P_-\Vert P_+).
  \end{aligned}                                                       \tag{3}
 \]
-In (3) the scalar \(D\) inside an expectation denotes the log ratio of the two weights. \(D(P\Vert Q)\) denotes relative entropy. Since \(A_s\) is positive, \(Z_4(s)\le Z_2(s)^2\). It suffices to bound \(|\mathbb E_\pm D|\) at the two endpoints. In particular only the direct law is needed for (1).
+In (3) the scalar \(D\) inside an expectation denotes the log ratio of the two weights. \(D(P\Vert Q)\) denotes relative entropy. Since \(A_s\) is self-adjoint, \(Z_4(s)\le Z_2(s)^2\). It suffices to bound \(|\mathbb E_\pm D|\) at the two endpoints. In particular only the direct law is needed for (1). For (2) take the difference of the two expectations, allowing twice the common bound.
 
 The same intensity occurs in all four terms
 \[
@@ -84,7 +84,7 @@ Apply this expansion also on each induced vertex subset of \(F\). Separating the
 \[
                    \sum_{k\ge4}6^{2k}(C_2/D_0)^k2^{k-1}<1/2 .
 \]
-The last factor pays for deleting the other vertices by induction, starting with the empty set. Thus the logarithm is analytic, by summing the deletion logarithms on disks centered at one. Its absolute value is bounded by \(C|S|\) for \(F\subset S\) since only vertices incident to \(S\) need be removed. Cauchy's coefficient estimate in \(w\), and the Cauchy estimates in at most five perturbed scalar coordinates, give (6) after summing over \(F\subset S\). The same bounds apply at any real fields by choosing a logarithm of length at most \(\pi\) for each link.
+The last factor pays for deleting the other vertices by induction, starting with the empty set. Thus the logarithm is analytic, by summing the principal logarithms of the deletion ratios on disks centered at one. Its absolute value is bounded by \(C|S|\) for \(F\subset S\) since only vertices incident to \(S\) need be removed. Cauchy's coefficient estimate in \(w\), and the Cauchy estimates in at most five perturbed scalar coordinates, give (6) after summing over \(F\subset S\). The same bounds apply at any real fields by choosing a logarithm of length at most \(\pi\) for each link.
 
 Separate gauge invariance holds by a change of site spins in each \(B_F\). The alternating sum selects exactly the union \(S\) of the edges occurring in a term of the formal log, retaining repetitions in the degree \(j\). Such a term can only involve at most \(j\) distinct edges, and every nonempty selected set before taking the log has at least four edges. For disconnected \(S\) each \(\log B_F\) splits as a sum over the disjoint vertex components of \(S\), giving zero by inclusion and exclusion. Summing back over all supports gives \([w^j]\log B_E\). Choose \(h_0\) so the disk contains \(w=1\) in its interior and the estimates below converge. Evaluation at one gives (5) with the real logarithm by positivity on \([0,1]\).
 
@@ -96,7 +96,7 @@ Indeed there are at most \(V\sum_{k\le j} 6^{2k}\) candidate supports. We allow 
 
 ### 3. Reducing arbitrary short supports to central face variables
 
-Now let \(4\le j<c\ell\), choosing \(c\) small enough below. Fix \(S\). It fits in a spatial coordinate cube of side \(2j+3\) after unwrapping from one of its vertices. Use identical cubes in all four endpoint fields. Center each cube in the bottom of a patch of side \(\ell\) and depth \(\ell\) as in YM-R292 Section 6, with margins at least \(\ell/4\). The patches run inward along four distinct arms. The assumptions ensure this choice for all large \(t\). Take the **same** tree and ordering for all the face tests of a given patch. All moment estimates in this and the next section hold under either \(P_+\) or \(P_-\), for any fixed moment order, with no joint independence assumption.
+Now let \(4\le j<c\ell\), taking \(c=1/10\) and \(t\) large enough that \(c\ell\ge5\). Fix \(S\). It fits in a spatial coordinate cube of side \(2j+3\) after unwrapping from one of its vertices. Use identical cubes in all four endpoint fields. Center each cube in the bottom of a patch of side \(\ell\) and depth \(\ell\) as in YM-R292 Section 6, with margins at least \(\ell/4\). The patches run inward along four distinct arms. All swap faces in each cube are bottom magnetic faces of the same patch. Its position and frame are not adjusted again for different coordinates. The assumptions ensure this choice for all large \(t\). Take the **same** tree and ordering for all the face tests of a given patch. All moment estimates in this and the next section hold under either \(P_+\) or \(P_-\), for any fixed moment order, with no joint independence assumption.
 
 First gauge each full patch by the ordered tree of YM-R292. Denote the resulting bottom link and based face by \(\widehat U_e,\widehat U_f\), and let \(X_f=\sqrt t\,{\rm Im}\widehat U_f\), where the imaginary quaternion is a real three-vector. The inputs are
 \[
@@ -161,7 +161,7 @@ For any one such monomial, the combination in (4) is a product of an incoming qu
            C j\,2^j(D_0\delta)^j
                     \left(\sum_{e\in S}(|v_e|+|u_e|)\right)^5.
 \]
-This also bounds the remainder after subtraction up to a constant. By (9) its expectation is bounded by \(C(1+j)^C2^j(D_0\delta)^j t^{-5/2}\). The logarithm can be chosen on the entire group because only its value is used here, with a uniform forward Taylor estimate on the closed ball. It need not be differentiated as a function of the field.
+This is applied separately to all four pairs. Each fifth derivative after subtraction is bounded by at most four times the same supremum, so the bound also covers the subtracted remainder. By (9) its expectation is bounded by \(C(1+j)^C2^j(D_0\delta)^j t^{-5/2}\). The logarithm can be chosen on the entire group because only its value is used here, with a uniform forward Taylor estimate on the closed ball. It need not be differentiated as a function of the field.
 
 Use \(t^{-5/2}\le t^{-2}/\ell\), (7) and the large-degree estimate in Section 2. We obtain
 \[
