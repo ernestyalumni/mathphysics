@@ -2,7 +2,7 @@
 
 ## Result
 
-Two fixed local actions on periodic four-dimensional boxes have symmetric positive transfers on every axis, no finite-coupling transition, and the same leading action and heat per site as the estimate in YM-R161b. Their cut projection loses the bulk heat even pointwise. For both, every positive excited level has the same leading relative rate \(1/a\) for fixed \(a>0\). At \(t=a\log M\) one family fails every fixed width \(LM\). Its first successful width is asymptotic to \((3/2)M\log M\). The other family passes for every integer \(L\ge2\). The distinction is the size of the subleading term in the motion of each level, accumulated over many levels.
+Two fixed local actions on periodic four-dimensional boxes have symmetric positive transfers on every axis, no finite-coupling transition, and the same leading action and heat per site as the estimate in YM-R161b. Their cut projection loses the bulk heat even pointwise. For both, every positive excited level has the same leading relative rate \(1/a\) for fixed \(a>0\). At \(t=a\log M\) one family fails every fixed width \(LM\). Its first successful width is asymptotic to \((3/2)M\log M\). The other family passes for every integer \(L\ge2\). The difference in the common rate accumulates along the coupling interval. The same spatial multiplicity then turns a factor of \(\log M\) in the excitation energy into opposite width decisions.
 
 ## Labels
 
@@ -50,7 +50,7 @@ For a face variable, \(t y_p\) has density proportional to \(u^{\alpha-1}e^{-u}\
 \]
 Mean bond action per site and variance of the sum per site come from the negative first and positive second \(t\)-derivative divided by \(n\). In the first term \(\log d\) contributes zero in A, and \(1,1\) in B after the indicated scalings, since \(\log d=-\log z+\log(1-e^{-z})\). The last two terms have per-site first and second derivatives \(O_a(q)\) for \(z\) large. Indeed the first two derivatives of \(q,\eta\) are \(O_a(q)\), \(\eta\ge1/2\) eventually and \(\eta^n\le e^{-2nq}\). The quadratic terms cost at most \(C_a n q^2 e^{-2nq}\le C_a' q\) per site. Thus the total limits are \(6(3/4)\) and \(6(1/12)+4\), respectively, with exponentially small errors up to fixed powers of \(t\).
 
-For even short time \(b\), take the cut data to be all signs at times \(0,b/2\). The projected variance divided by \(W/t^2\) tends to zero for both families, even **before** a parameter average. To verify it, condition first on every sign. The face variables are independent of these. In A the conditional mean bond action is the mismatch count times \(1/a\). In B, if the mean matched price is \(m_t\), the conditional mean is
+For even short time \(b\), take the cut data to be all signs at times \(0,b/2\). The projected variance \(\operatorname{Var}(\mathbb E[S\mid\text{cut data}])\) divided by \(W/t^2\) tends to zero for both families, even **before** a parameter average. To verify it, condition first on every sign. The face variables are independent of these. In A the conditional mean bond action is the mismatch count times \(1/a\). In B, if the mean matched price is \(m_t\), the conditional mean is
 \(4Wm_t+(1/a-m_t)\,\#\{\text{mismatches}\}\).
 The count has variance \(O(Wq)\) for both. For each chain this follows by applying \((q\partial_q)^2\) to \(n\log(1+q)+\log(1+\eta^n)\) with the other factors held constant, using the same bounds as in (2). Projecting further to the two cuts only reduces variance.
 
@@ -68,7 +68,7 @@ At \(t=a\log M\), \(q_A=1/M,\ q_B=\log M/(M-1)\). Use \(-\log\eta=2q+O(q^3)\). I
 \]
 Thus B passes the six-percent cost cap for each \(L\ge2\). This comparison uses the same native endpoint \(a\log M\) throughout.
 
-There is an additive refinement of the first successful width. For fixed \(0<x\le1/17\) let \(b_x\) be the first integer \(b\ge512\) with \(K_b(t)\le x\). As \(q\to0\) put \(u=\log(1/q)\). Both families obey
+There is an additive refinement of the first successful width. For fixed \(0<x\le1/17\) let \(b_x\) be the first integer \(b\ge512\) with \(K_b(t)\le x\). The six-percent choice is \(x=\log(53/50)<1/17\). As \(q\to0\) put \(u=\log(1/q)\). Both families obey
 \[
           q b_x=\tfrac32(u+\log u)+\tfrac12\log(54/x)+o(1).          \tag{5}
 \]
@@ -102,7 +102,14 @@ At fixed active cost \(K_b=x\in(0,1/17]\) and \(b\to\infty\), one has \(N r\to x
  \frac{K_b'}{K_b}
    =\frac{r k'(r)}{k(r)}\,\frac{b\eta'}{\eta}\sim\frac3a\log b
 \]
-in both families, since \(b(-\log\eta)=-\log r=3\log b+O(1)\). Thus a uniform bound on \(U_j\), even together with a common leading rate for \(h_j\), does not give a bounded total response there.
+in both families. Indeed \(t\to\infty\) along such a sequence, since bounded coupling would give a uniformly exponentially small \(r\) and vanishing cost. Thus \(h_j\to1/a\), and \(b(-\log\eta)=-\log r=3\log b+O(1)\). Thus a uniform bound on \(U_j\), even together with a common leading rate for \(h_j\), does not give a bounded total response there.
+
+For a concrete test take the linear schedule \(\tau(s)=a\log(s/L)\) of YM-R163 with \(L\ge512\) and \(x=1/50\). On \(m<s<m+1\) the transverse multiplicity is \(N=(2m+2)^3\). The ordinary endpoint formula (3) still holds with this \(N\) and with spectral time \(s\) in place of \(b\). A spatial jump multiplies the cost by \((1+1/m)^3\). In B,
+\[
+   2s q=2L z/(1-e^{-z})\ge 2L\max(1,z),\qquad z=\log(s/L).
+\]
+Using \(K\le2N e^{-2s q}\), the whole path lies below
+\(2(2eL+2)^3 e^{-2L}<x\) by splitting at \(z=1\). Hence the thin-band condition holds vacuously. In A the endpoint eventually exceeds \(x\). By the same single-jump bound and continuity within each interval, the path spends an open interval in the band before it can exit upwards. There (6) of this note gives \(a\mathcal H>1\), so the test fails. This comparison is at one fixed cap. The test in YM-R163 distinguishes these paths and is stronger than retaining only the leading rates. The zero-coupling endpoint uses the transfer itself and no spectral rate.
 
 ### 5. The signed projection is almost sharp on the band
 
@@ -129,7 +136,7 @@ The last line times \(-2\) agrees with the direct derivative of (3). Since \(z_*
  \operatorname{Corr}_p(L,R)^2=\frac{N z_*}{(1+z_*)^N-1}
                  \ \longrightarrow\ \frac{x/2}{e^{x/2}-1}.            \tag{7}
 \]
-The limiting ratio exceeds \(0.994\) for \(0<x\le e^{-1}/16.99\). Indeed \(u=x/2<0.011\) and \((e^u-1)/u\le1+u/[2(1-u)]\) by the series. Moreover \(1+L\) has bounded moments of each fixed positive integer order along such a sequence. Each independent factor is \(1+O(\sqrt r)\), has expectation one and thus has that integer moment \(1+O_j(r)\) by the binomial expansion. Use bounded \(N r\). Rare unbounded second moments of the likelihood ratio cannot explain the loss here.
+The limiting ratio exceeds \(0.994\) for \(0<x\le e^{-1}/16.99\), the smaller interval suggested by the calibrated scale. This numerical lower bound is restricted to that interval. Indeed \(u=x/2<0.011\) and \((e^u-1)/u\le1+u/[2(1-u)]\) by the series. Moreover \(1+L\) has bounded moments of each fixed positive integer order along such a sequence. Each independent factor is \(1+O(\sqrt r)\), has expectation one and thus has that integer moment \(1+O_j(r)\) by the binomial expansion. Use bounded \(N r\). Rare unbounded second moments of the likelihood ratio cannot explain the loss here.
 
 ## Not done / not checked
 
