@@ -58,7 +58,7 @@ Fix one real component of a quaternion, allowing either overall sign. On the amb
  f(Z)=\text{the chosen signed component of }
                               \prod_{i=1}^r p(Z_{e_i}).
 \]
-On \(\mathcal X\) this gives the component of \(H\). The smooth extension satisfies \(|p|\le1\), with bounded derivatives through order three by its explicit formula. In particular
+On \(\mathcal X\) this gives the component of \(H\). The smooth extension satisfies \(|p|\le1\), with globally bounded derivatives through order three. Each differentiated rational function is bounded on the unit ball and decays at infinity by comparing the numerator and denominator degrees. In particular
 \[
         \|\nabla f\|^2\le C r,\qquad
                 \|f''\|_{\rm op}\le\|f''\|_{\rm HS}\le C r.         \tag{5}
@@ -119,12 +119,12 @@ The middle operator has norm at most one, with no need for an inverse at zero sp
 \]
 The final projection averages \(Q\) even when the last crossing is shifted. For \(n\ge2\) the kernel trace follows by the Hilbert–Schmidt product identity, with bounded continuous kernels on the compact layer space. Their continuity follows by dominated convergence in the factor integrals, since \(\nabla f\) is bounded at each finite \(r\). For \(n=1\) use the two Hilbert–Schmidt factors \((A_+F)^*\) and \(A_-F P\) directly. The restriction equality holds since \(P\) annihilates the complementary subspace.
 
-All scalar factors are positive. Schatten Hölder applied to the \(2n\) square roots with norm-one or contractive intervening factors yields
+All scalar factors are positive, so \(Z(s)\) equals the absolute value of the trace just displayed. Schatten Hölder applied to the \(2n\) square roots with norm-one or contractive intervening factors yields
 \[
           0< Z(s)\le{\rm Tr}_{\mathscr H_*}\overline K^n
               ={\rm Tr}(K^nP_*)\le C_3(1+t)^3 Z(0).               \tag{8}
 \]
-For the last comparison use YM-R330 (9)–(10) in the **unshifted** integral. At most two site rotations in the last crossing are fixed at identity. Given the other variables, the log of the integrand as a function of one such rotation has second derivative at most \(24t\) in absolute value on a unit-speed great circle. There are at most six edge incidences, and a loop at that site may involve both a factor and its inverse. On a ball of radius \((1+12t)^{-1/2}\) around a maximum the integrand is at least \(e^{-1}\) times its maximum. The Haar ball volume is at least \(c(1+t)^{-3/2}\). Restore each omitted integral in turn. This proves (8) including \(x=y\).
+For the last comparison use YM-R330 (9)–(10) in the **unshifted** integral. At most two site rotations in the last crossing are fixed at identity. Given the other variables, the log of the integrand as a function of one such rotation has second derivative at most \(24t\) in absolute value on a unit-speed great circle. There are at most six edge incidences, and a loop at that site may involve both a factor and its inverse. On a ball of radius \((1+12t)^{-1/2}\) around a maximum the integrand is at least \(e^{-1}\) times its maximum. The Haar ball volume is at least \(c(1+t)^{-3/2}\). For two distinct sites write \(I(q_x,q_y)\) for the integrand at fixed remaining variables and \(D=C_1(1+t)^{3/2}\) for the one-site cost in YM-R330. First \(I(1,1)\le D\int I(q_x,1)\,dq_x\). For every \(q_x\) separately use \(I(q_x,1)\le D\int I(q_x,q_y)\,dq_y\), so \(C_3\) may be taken as \(C_1^2\) with \(C_1\ge1\). For coincident sites restore one integral. This proves (8) including \(x=y\).
 
 Multiply the pointwise lower bounds (7) in the cyclic integral and then use (8). Writing \(\mathbb E\) for the original periodic probability in the temporal coordinates, we have
 \[
@@ -196,7 +196,7 @@ Fix a desired failure probability \(0<\delta<1\) and put
 \]
 with an absolute \(C_4\) sufficiently large that \(T\ge1\). If \(\rho\) exceeds a sufficiently small fixed \(\rho_0>0\), the conclusion \(d\le C\rho\) follows from \(d\le2\) by taking \(C\ge2/\rho_0\). We can therefore suppose \(\rho\le\rho_0\le1\). This implies \(r\le t,\ r\ell\le t,\ r^2 T/t\le\rho^2\), using \(r\le\ell\).
 
-Apply YM-R330 (3) to the list (4) for every \(j<\ell\) and every subinterval, including each length-one edge. There are at most \(\ell r^2\le t^2\) entries. Thus the logarithm in that estimate at failure probability \(\delta/2\) is at most \(C T\), with constant independent of all periods. With failure at most \(\delta/2\), on every crossing under consideration,
+Apply YM-R330 (3) to the list (4) for every \(j<\ell\) and every subinterval, including each length-one edge. The list has \(\ell r(r+1)/2\le\ell r^2\le t^2\) entries using \(r\ell\le t\) and \(r\le t\). In each application of the strip estimate the spatial run is the long axis and the time edge is the unit width. Thus the logarithm in that estimate at failure probability \(\delta/2\) is at most \(C T\), with constant independent of all periods. With failure at most \(\delta/2\), on every crossing under consideration,
 \[
  \Delta\le C_5\sqrt{r T/t},\qquad
     \max_i |D_i|\le C_5\sqrt{T/t},\qquad
@@ -220,7 +220,7 @@ for \(C_6\ge C_2+1,\ C_4\ge16 C_3\). The signed observables can be defined separ
 \[
                   \Pr_t\{d>C_7\rho\}\le\delta .
 \]
-The constants \(C_4,C_5,\rho_0,C_7\) can be fixed in that order. In the case \(\rho>\rho_0\) enlarge \(C_7\) as above.
+Take \(C_4\ge\max(e,16 C_3)\) first. This fixes a uniform \(C_5\) and permits the choice of \(\rho_0\). If the deterministic error in (12) is bounded by \(\kappa'\rho\), take \(C_7\ge 2(C_6+\kappa')\) to combine the four coordinate bounds. In the case \(\rho>\rho_0\) enlarge \(C_7\) as above.
 
 For any \(u\ge0\) substitute \(\delta=C_4(1+t)^3\exp(-t u^2/(C_7^2 r\ell))\) whenever this is less than one, using the trivial probability bound otherwise. This proves (1). A union bound gives (2). For the moment statement, the positive part of \(ctd^2/(r\ell)-\log(C(1+t)^3)\) has tail bounded by \(e^{-z}\) at level \(z>0\). Its square root has \(q\)-th norm at most \(C'\sqrt q\) by integration.
 
