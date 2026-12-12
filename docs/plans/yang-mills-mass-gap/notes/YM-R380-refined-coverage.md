@@ -84,7 +84,7 @@ Write \(C_s=\chi(\rho_p/s)\) for the smooth scalar multiplier of YM-R379 Section
 \[
                                  \|C_{s_0}u\|_\infty\le C\tau r.    \tag{6}
 \]
-The kernel first differences and sampled endpoints of the length-\(n_0\) blocks cost \(C s_0\) in total and the partial sums cost \(C\tau\sqrt{n_0}\).
+The kernel first differences and sampled endpoints of the length-\(n_0\) blocks cost \(C s_0\) in total and the partial sums cost \(C\tau\sqrt{n_0}\). Their product is \(C\tau s_0\sqrt{n_0}\le C'\tau r\), since \(n_0\) is comparable to \(s_0^{-1}\). Equivalently this uses a block average, with the inverse length paid by the kernel.
 
 ### 3. A second local test for the transverse frequencies
 
@@ -147,6 +147,8 @@ since the exponents are bounded by \(C\tau\) there. Thus \(|k_y-k_x|\le C\tau d(
 \]
 on every internal link. Indeed \(k_y k_{y+i}^{-1}=1+(k_y-k_{y+i})k_{y+i}^{-1}\). Replacing its right factor in the difference by \(k_x^{-1}\) costs \(C\tau^2(1+d(y,x))\). The linear term \(k_y B_{y,i} k_{y+i}^{-1}\) can be replaced by its conjugation at \(x\) at the same cost. Both exponential expansion errors are \(O(\tau^2)\). These estimates do not require that the relative frame be close to one throughout the cube.
 
+For this one output site \(x\), extend \(B\) and the remainder in (12) by zero off the internal links. Use the previously defined zero extension of the site array \(\xi\) and apply the difference **after** extension. Keep \(a^0\) constant globally. There is no assertion of (12) at a crossing edge. Each missing term starts at distance at least \(m/3\) from \(x\) for large \(m\).
+
 Apply the row of \(K\) at \(x\). On the full lattice \(K\) kills \(d\xi\) and \(a^0\). The corresponding truncated errors, and the omitted part of the \(u\) sum, cost at most \(C(s_0m)^{-4}\) by (8) and bounded entries of all three arrays. The one constant color rotation at \(x\) commutes with \(K\), so the \(B\) term is bounded by (9). The remainder costs at most \(C\tau^2(L+s_0^{-1})\). Since \(\tau/(r s_0)=t^{-1/8}\sqrt L=o(1)\), we obtain
 \[
                                   \|K u\|_\infty\le C\tau r.        \tag{13}
@@ -164,7 +166,12 @@ Use the continuation of YM-R379 Section 4, starting from the frame of Section 2.
    &=M_0(a)(\xi,w,h)_{x,i}+N_{x,i},
  \end{aligned}                                                        \tag{14}
 \]
-where \(L_z\) denotes the right-trivialized exponential differential and \(M_0(a)\) uses \(v=0\). Set
+where \(L_z\) denotes the right-trivialized exponential differential and \(M_0(a)\) uses \(v=0\). In this differential the gauge velocity has mean zero and the slice velocity has no constant component. Thus the constant mode of (14) is
+\[
+  \overline{Y-N}_i=(I-{\rm Ad}(A_i))\bar\xi+\bar w_i+L_{a_i}h_i
+                     = L_{a_i}h_i,
+\]
+which determines \(h_i\) by inversion. Set
 \[
  \begin{aligned}
    V&=\|v\|_\infty,\qquad V_r=\|C_r v\|_\infty,\qquad X=\|\xi\|_\infty,\\
