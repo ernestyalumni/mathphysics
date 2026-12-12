@@ -46,7 +46,7 @@ In particular the logarithmic loss is absent when \(n\ge\sqrt t\log t\). Only an
 
 ## Labels
 
-**conjectured**. Finite paper inequality. It uses transfer positivity, interchange of axes and the discrete secant comparison from YM-R165. There is no formal replay or numerical test. The last deduction is conditional on the two estimates in (2).
+**conjectured**. Finite paper inequality. Assume the same finite-parameter Wilson transfer and axis hypotheses as in YM-R165 for all spectator lengths. In particular, the integral with any direction as time \(j\ge2\) is the trace of the \(j\)-th power of a nonzero positive compact operator with square trace class and a positive top eigenvalue represented in that trace. The one-site normalization, if used, scales this operator by a fixed positive factor at each fixed transverse geometry. Isotropy interchanges lengths even on nonsquare tori. The log moment is convex, the doubling cost is nonnegative and nonincreasing in time, and the one-axis comparison of YM-R165 holds for arbitrary positive spectator lengths. There is no formal replay or numerical test. The last deduction is conditional on the two estimates in (2).
 
 ## Evidence
 
@@ -79,6 +79,13 @@ The second inequality is the discrete secant comparison in YM-R165. Thus
 \[
  2F(u)-G(u)\le K_b+(u-2b)\frac{D_b}{b}.                            \tag{4}
 \]
+With one more time length available one can replace \(D_b\) on the right of (4) by the smaller
+\[
+ \widetilde D_b=b(2p_F-G(2b+1)+G(2b))
+   =b(2p_F-p_G)+b(z_G(2b)-z_G(2b+1)).
+\]
+Indeed for \(u\ge2b+1\) all later increments are at least \(G(2b+1)-G(2b)\), which itself is at least the preceding secant slope. Equality of the lines at \(u=2b\) handles that case. Thus \(0\le\widetilde D_b\le D_b\), and the replacement also works in the propagation bounds of (1). This refinement is not needed in (3).
+
 The price of any subsequent elongation in this first direction is governed by the excess, whereas the initial cost remains \(K_b\). Replacing \(p_F\) by the elementary upper bound \(F(2b)/(2b)\) would give only the previous multiplier \(x-1\) at \(u=2n\).
 
 Keep the first spatial length equal to \(2n\), the shorter time equal to \(b\), and extend the next spatial axis from \(2b\) to \(2n\). The single-axis comparison of YM-R165 Section 1 applies with arbitrary spectator lengths \(2n,2b\). It incurs \(x-1\). Extend the last spatial direction with spectator lengths \(2n,2n\) at the same price. Finally increase the shorter time \(b\) to \(h\) by the nonincreasing time cost at fixed spatial periods. This gives the second line of (1). The last line follows from \((x-1)^2\le x^2,\ 0\le x-2\le x\) and \(x^3b^3=(2n)^3\). Under (2) we have \(D_b\le2C\), giving (3).
