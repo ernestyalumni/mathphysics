@@ -26,7 +26,7 @@ In particular the coefficient \(9/2\) of the full heat is absent from the cut pr
 
 ## Labels
 
-**conjectured** in the ledger. Paper argument. No measurement or kernel replay. The proof develops the tree and score construction of YM-R161. It does not use its large-box hypothesis or the sharper candidate scores in YM-R158s.
+**conjectured** in the ledger. Paper argument with three independent readings recorded in YM-R161r. No measurement or kernel replay. The proof develops the tree and score construction of YM-R161. It does not use its large-box hypothesis or the sharper candidate scores in YM-R158s.
 
 ## Evidence
 
@@ -63,7 +63,7 @@ For the pressure tree let \(D\) consist of chords **contained in a boundary face
 \[
                     \det Q_B/\det (Q_B)_{II}\ge1 .                  \tag{6}
 \]
-To see this, minimize the squared curl over \(I\). Every boundary face term is independent of \(I\). The boundary curl on \(D\) has full column rank. Indeed, a curl-free edge assignment there is a gradient. Construct potentials separately on bottom and top by summing along coordinate paths, which are interchangeable by elementary squares. Extend the bottom potential up all vertical columns over the boundary of the three-dimensional base. Vertical squares give the correct horizontal differences on the sides. The resulting values at the rim of the top differ from its potential by one constant since that rim is connected. Adjust that constant. This gives a potential on the whole boundary. Its differences vanish on the spanning boundary tree, so it is constant. The boundary curl Gram matrix is therefore positive definite with integer entries in the three copies of the ordinary incidence basis. Its determinant is at least one. The Schur complement dominates this matrix as a quadratic form, proving (6).
+To see this, minimize the squared curl over \(I\). Here boundary faces mean those contained in a boundary facet. Every boundary face term is independent of \(I\). The boundary curl on \(D\) has full column rank. Indeed, a curl-free edge assignment there is a gradient. Construct potentials separately on bottom and top by summing along coordinate paths, which are interchangeable by elementary squares. Extend the bottom potential up all vertical columns over the boundary of the three-dimensional base. Vertical squares give the correct horizontal differences on the sides. The resulting values at the rim of the top differ from its potential by one constant since that rim is connected. Adjust that constant. This gives a potential on the whole boundary. Its differences vanish on the spanning boundary tree, so it is constant. The boundary curl Gram matrix is therefore positive definite with integer entries in the three copies of the ordinary incidence basis. Its determinant is at least one. The Schur complement dominates this matrix as a quadratic form, proving (6).
 
 ### 2. The open box with and without boundary restrictions
 
@@ -80,9 +80,9 @@ The face products minus one have the vector expansion \(C_Bz+R\) in quaternion c
 \[
              |S_B-q|\le C(\ell^2 u+\ell^4u^2)q .                   \tag{8}
 \]
-Let \(s=A\ell^4/T\) for a large absolute \(A\). When either \(S_B\le s\) or \(q\le s\), we have \(u\le C\sqrt A\,\ell^3/\sqrt T\). The relative error in (8) is at most \(\epsilon=C_A/\ell\), since \(\ell^{12}\le 4^{12}T\). Take the lower thresholds on \(\ell,T\) large enough that \(\epsilon<1/2\).
+Let \(s=A\ell^4/T\) for a large absolute \(A\). When either \(S_B\le s\) or \(q\le s\), we have \(u\le C\sqrt A\,\ell^3/\sqrt T\). The relative error in (8) is at most \(C_A(\ell^5 T^{-1/2}+\ell^{10}T^{-1})\le\epsilon=C'_A/\ell\), since \(\ell^{12}\le 4^{12}T\). Take the lower thresholds on \(\ell,T\) large enough that \(\epsilon<1/2\).
 
-For clarity the tail comparison needs two steps. For \(S_B>a\ell^{-6}\), with a sufficiently small constant \(a>0\), the integral is bounded by \(e^{-caT/\ell^6}\), negligible relative to \(G_B(v)\ge e^{-C\ell^4\log T}\) since \(T/(\ell^{10}\log T)\to\infty\) uniformly. For \(s<S_B\le a\ell^{-6}\), (4) and (8) give \(S_B\ge q/2\) by the choice of \(a\). Thus
+For clarity the tail comparison needs two steps. For \(S_B>a\ell^{-6}\), with a sufficiently small constant \(a>0\), the integral is bounded by \(e^{-caT/\ell^6}\), negligible relative to \(G_B(v)\ge e^{-C\ell^4\log T}\) since \(T/(\ell^{10}\log T)\to\infty\) uniformly. For \(s<S_B\le a\ell^{-6}\), (4) gives \(u^2\le Ca\ell^{-4}\), and (8) gives \(|S_B-q|\le C(\sqrt a+a)q\). Choose \(a\) small so \(S_B\ge q/2\). Thus
 \[
  e^{-v S_B}\le e^{-vs/2} e^{-v q/4}.
 \]
@@ -105,7 +105,7 @@ Below, use \(Z_B^D(t)\) in each box and put **all** translated crossing links wi
 \[
  \log Z_b(t)=\sum_B\log G_B(t)-\tfrac32 D_*\log t+O(W/\ell).         \tag{9}
 \]
-Here \(J_*\log T=O(W/\ell)\) because \(\ell=M\). The coefficient of \(-\log t\) divided by \(W\) is \(9/2+O(1/\ell)\). Subtract at \(T\) before replacing the coefficient, so only a bounded \(\log(t/T)\) multiplies the error.
+Here \(J_*\log T=O(W/\ell)\) because \(\ell=M\). In fact \(\sum_B q_B+D_*=3W+\#\{\text{boxes}\}\), since each tree removes \(n_B-1\) links. The coefficient of \(-\log t\) divided by \(W\) is \(9/2+O(\ell^{-4})\). Subtract at \(T\) before replacing the coefficient, so only a bounded \(\log(t/T)\) multiplies the error.
 
 ### 4. One box and four unrestricted holonomies
 
@@ -117,11 +117,11 @@ If \(b<4M\), now take a single open box of all the sites, \(\ell=b\). Its seams 
 \]
 The two products in each difference are transports along two full coordinate loops taken in the opposite orders. Interchange their runs, using the \(N_i N_j\) faces of the based plane once each, including wrapping faces. Cauchy gives \(|g_i g_j-g_j g_i|^2\le2N_i N_j\sum_{\rm plane} c_p\). The six plane face sets are disjoint, so \(J\le8b^2 S\).
 
-Reserve a fraction \(1/b\) of the action for this bound. At \(t'=(1-1/b)t\) keep the internal faces and the single-wrap tree faces of section 3, one tree per direction on the **open** transverse grid rooted at \(g_i\). The two transverse links on each selected square are internal. Integrating out nonroot seam links gives
+Reserve a fraction \(1/b\) of the action for this bound. At \(t'=(1-1/b)t\ge T/4\) keep the internal faces and the single-wrap tree faces of section 3, one tree per direction on the **open** transverse grid rooted at \(g_i\). The two transverse links on each selected square are internal. Integrating out nonroot seam links gives
 \[
             Z_b(t)\le Z_B(t') j(t')^{D_*-4}H(t/(8b^3)).              \tag{10}
 \]
-For a lower bound, restrict boundary chords as in (7) and every other wrapping link of direction \(i\) to within \(T^{-1/2}\) of \(g_i\). The four roots remain unrestricted. Single-wrap squares have price \(O(1/T)\), since the two tangential links lie on the boundary and the two wrapping links are near the same element. For a double wrap in \(i,j\) the price is at most \(|g_i g_j-g_j g_i|^2+16/T\), by approximating its four factors and squaring the distance. Each pair has \(W/(N_iN_j)\le4b^2\) such squares. Consequently
+For a lower bound, restrict boundary chords as in (7) and every other wrapping link of direction \(i\) to within \(T^{-1/2}\) of \(g_i\). Haar masses of the translated balls are independent of their centers, so the four roots remain unrestricted. Single-wrap squares have price \(O(1/T)\), since the two tangential links lie on the boundary and the two wrapping links are near the same element. For a double wrap in \(i,j\) the price is at most \(|g_i g_j-g_j g_i|^2+16/T\), by approximating its four factors and squaring the distance. Each pair has \(W/(N_iN_j)\le4b^2\) such squares. Consequently
 \[
        Z_b(t)\ge Z_B^D(t)e^{-Cb^3}(cT^{-3/2})^{D_*-4}H(4b^2t).      \tag{11}
 \]
@@ -150,13 +150,13 @@ Use the invariant orthonormal derivatives \(L_i\) of YM-R161 section 4 in the un
  \quad Y=PD,\quad B_1=\operatorname{div}Y=\operatorname{tr}(PH),
  \quad R_B=tD^{\mathsf T}PD-B_1 .
 \]
-These fields are global and smooth, with \(H=Q\) at all chords equal to one. The letter \(H\) here denotes a matrix of derivatives, separate from the integral in section 4. From (5), \(\|P\|_{\rm op}\le C\ell^4\). By face locality,
+These fields are global and smooth, with \(H=Q\) at all chords equal to one. There the gradient vanishes, so the first-order terms from differentiating the frame vanish. The letter \(H\) here denotes a matrix of derivatives, separate from the integral in section 4. Restricting the quadratic bound of (5) to the principal block gives \(\|P\|_{\rm op}\le C\ell^4\). By face locality,
 \[
  \mathbb E_t\|H-Q\|_{\rm HS}^2
          \le C\sum_{e\ {\rm chord\ in}\ B}\mathbb E_t |z_e|^2
          \le C\ell^4\ell^2\log T/T .                                \tag{14}
 \]
-Indeed an entry is a sum over common faces, each term differs from its identity value by at most a constant times the sum of the incident chord lengths, and each face contributes to a bounded number of entries.
+The sum includes the frozen chords of the box. Indeed an entry is a sum over common faces, each term differs from its identity value by at most a constant times the sum of the incident chord lengths, and each face contributes to a bounded number of entries.
 
 Haar integration by parts gives \(\mathbb E_t[f R_B]=\mathbb E_t L_Y f\) with \(L_Y=\sum_i Y_i L_i\). The scores are centered given the other variables, hence centered given the two cuts. They are pairwise orthogonal as no other box score depends on these unfrozen variables. As in YM-R161 (5),
 \[
@@ -174,7 +174,7 @@ In expectation the last two terms equal
        \frac2t P_{ir}P_{jq}\mathbb E_t L_q L_i H_{rj}
             -\frac1t P_{aq}P_{ij}\mathbb E_t L_q L_a H_{ji}.        \tag{15}
 \]
-This is one more application of the scalar Haar identity to each component of \(Y\). No derivatives have been interchanged. Fourth derivatives require all four indices on one common face, including repetitions, and are bounded. Thus (15) costs at most \(C\ell^4\ell^8/T\) per box.
+This is one more application of the scalar Haar identity to each component of \(Y\). No derivatives have been interchanged. Fourth derivatives require all four indices on one common face, including repetitions, and are bounded. Each entry of \(P\) is bounded by its operator norm. Thus (15) costs at most \(C\ell^{12}/T\) per box.
 
 The remaining expression has an exact cancellation.
 \[
