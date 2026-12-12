@@ -2,7 +2,7 @@
 
 ## Result
 
-At fixed spatial size, the logarithm of a stationary Wilson transfer trace and the decrease of that logarithm are exact order-\(1/2\) Rényi quantities in two fair-label experiments. The traces include all multiplicities. One experiment uses opposite slices of an ordinary periodic Wilson ring, and the other adds a stationary branch to that ring. Their label scores are bounded by one. An estimate on any chosen observation of the branch gives a sufficient lower bound on the decrease. Coarsening the reference experiment requires a separate reconstruction charge.
+At fixed spatial size, the logarithm of a stationary Wilson transfer trace equals the order-\(1/2\) Rényi divergence in a reference experiment. The decrease of that logarithm is **half** this type of divergence in a separate branch experiment. The traces include all multiplicities. One experiment uses opposite slices of an ordinary periodic Wilson ring, and the other adds a stationary branch to that ring. Their label scores are bounded by one. An estimate on any chosen observation of the branch gives a sufficient lower bound on the decrease. Coarsening the reference experiment requires a separate reconstruction charge.
 
 A second sufficient test uses only indicators of superlevel sets of the actual transfer rows. It allows finite threshold lists, missing thresholds, exceptional starting slices and a clipped tail, with explicit costs. The test contracts the logarithm of the entire trace up to an absolute error. At a stride of order one physical length, a bounded cost at a smaller reference width then suffices for six-percent hits. Neither the indicator test nor the reference bound is established on the physical Wilson sequence.
 
@@ -35,6 +35,14 @@ For \(r,h\ge1\) integers, set \(f_x(y)=p_r(x,y)\), \(M_x=\int f_x^2\,d\pi\), \(z
   \]
   A computation using an ordinary finite-time open transition in place of the stationary \(P\) would need an additional comparison.
 
+The branch uses the actual ground function \(\psi_0\). With slice Haar reference and physical transfer \(T\) of largest eigenvalue \(\lambda_0\), one has
+\[
+ \pi(dx)=\psi_0(x)^2 dx,\qquad
+ f_x(y)=\frac{T^r(x,y)}{\lambda_0^r\psi_0(x)\psi_0(y)},\qquad
+ P^h(y,dv)=\frac{T^h(y,v)\psi_0(v)}{\lambda_0^h\psi_0(y)}\,dv .
+\]
+The cancellation in \(C_r\) does not apply to the independent stationary draws in \(B\) or the branch law in (2). In particular a raw path of length \(h\) with free far end is not this branch. These formulas are statements in probability, with no claim of an efficient way to draw exact samples.
+
 For any fair experiment let \(m=(V+W)/2\) and \(w=(dV-dW)/(dV+dW)\). Then \(|w|\le1\), and \(\mathcal A=E_m\sqrt{1-w^2}\). After an observation \(U\) drawn with the same channel under both labels, the score is \(E_m[w\mid U]\). Concavity gives \(\mathcal A_{\rm full}\le\mathcal A_U\). In (2) this yields \(z-z'\ge E_m[(E_m[w\mid U])^2]/2\). In particular any bounded antisymmetric \(\phi(x,y,v)=-\phi(x,v,y)\) of nonzero second moment gives
 \[
                   z-z'\ge\frac{(E_L\phi)^2}{2E_L\phi^2}.
@@ -66,7 +74,7 @@ Fix \(1<p<2\). For each required \(r\), \(\pi\)-almost every anchor \(x\), and t
                  \le e^\eta a_x(u)^{2/p},\qquad \eta\ge0 .
  \tag{5}
 \]
-The shape of a level set can depend on \(r,x\), although only the ordering of the row matters for its indicators. The assertion needs two-time transition estimates and can be difficult for nonlocal gauge-invariant sets. It avoids an optimization over path tilts, arbitrary spatial test functions or arbitrary sets.
+The shape of a level set can depend on \(r,x\), and its ordering in the second variable depends on the division by \(\psi_0(y)\). The masses, thresholds and tail charges below all use the normalized rows. Replacing them by raw transfer kernels would need a new argument. The assertion needs two-time transition estimates and can be difficult for nonlocal gauge-invariant sets. It avoids an optimization over path tilts, arbitrary spatial test functions or arbitrary sets.
 
 Define \(\|g\|_{h}=\langle g,P^h g\rangle_\pi^{1/2}\). This seminorm satisfies the triangle inequality by spectral positivity and is bounded by \(\|g\|_2\). For positive functions it is monotone under pointwise domination because \(P^h\) has a nonnegative kernel. These two positivity properties have separate uses. With all thresholds good, the layer representation of \(f_x\) and (5) give
 \[
@@ -105,7 +113,7 @@ This makes sense for any measurable cutoffs and exceptions. Since \(B_x(u)\le\sq
 \]
 The absolute bound \(\|e_x\|_2\le\zeta\) also suffices. The tail can always be charged by \(\|(f_x-R_x)_+\|_2\), which uses no root of a Markov kernel in a sampling prescription. An entire exceptional anchor may be charged by taking \(R_x=0\). For anchor set \(E\), the elementary square cost in that case is \(\int_E M_x\,d\pi=S_{2r}\,C_r\{x\in E\}\). Thus its size under \(\pi\) alone gives no bound of the required type.
 
-There is a finite threshold version. Choose \(u_0>0\), step \(1+s>1\), levels \(u_j=u_0(1+s)^j\) for \(0\le j\le J\), \(R=u_J\), and widths \(\Delta_j=u_{j+1}-u_j\). Test (5) for \(0\le j<J\) and define \(e_x\) by replacing the integral in (8) by the sum of the excesses times \(\Delta_j\) at the unverified levels, and taking this \(R\). For \(J\ge1\), the positive function \(u_0+\sum_{j<J}\Delta_j\mathbf1_{f_x>u_j}+(f_x-R)_+\) dominates \(f_x\). The first interval can always be charged by \(\Delta_0\), since \(B_x(u_0)\le1\). For \(j\ge1\), monotonicity of the tail gives
+There is a finite threshold version. Choose \(u_0>0\), step \(1+s>1\), levels \(u_j=u_0(1+s)^j\) for \(0\le j\le J\), \(R=u_J\), and widths \(\Delta_j=u_{j+1}-u_j\). Test (5) for \(1\le j<J\) and define \(e_x\) by replacing the integral in (8) by the sum of the excesses times \(\Delta_j\) at the unverified levels among \(1\le j<J\), and taking this \(R\). For \(J\ge1\), the positive function \(u_0+\sum_{j<J}\Delta_j\mathbf1_{f_x>u_j}+(f_x-R)_+\) dominates \(f_x\). The first interval can always be charged by \(\Delta_0\), since \(B_x(u_0)\le1\). For \(j\ge1\), monotonicity of the tail gives
 \[
  \Delta_j a_x(u_j)^{1/p}
  \le(1+s)\int_{u_{j-1}}^{u_j}a_x(u)^{1/p}\,du .
@@ -117,7 +125,7 @@ Consequently
 \]
 under the exceptional charge in (9). No bound on \(\sup f_x\) is required. If the selected finite cutoff misses a large part of the squared row after propagation, (8) makes that failure visible.
 
-For definite constants choose \(p=65/64\) and \(0\le\eta,\zeta\le1/1024\), \(0<s,u_0\le1/1024\). Then \(\theta=2/65\). Since \(-\log(1-1/64)\le1/63\) and \(\log2\ge2/3\), \(\log C_p\le (64/65)(1/63-1/96)\le11/2016\). The first term in \(D_*\) is at least one. Using \(\log(1+x)\le x\) gives
+For definite constants choose \(p=65/64\) and \(0\le\eta,\zeta\le1/1024\), \(0<s,u_0\le1/1024\). Then \(\theta=2/65\). Since \(-\log(1-1/64)\le1/63\) and \(\log2\ge2/3\), \(\log C_p\le (64/65)(1/63-1/96)\le11/2016\). In (6) the scalar bound on \(\int a_x^{1/p}\) applied to the constant density one gives \(C_p\ge1\). Thus the first term in \(D_*\) is at least one. Using \(\log(1+x)\le x\) gives
 \[
  \frac{2\log D_*}{1-\theta}
  \le \frac{130}{63}\left(\frac{11}{2016}
