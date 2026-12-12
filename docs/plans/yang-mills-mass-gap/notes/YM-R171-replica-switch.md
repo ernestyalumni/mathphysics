@@ -1,10 +1,10 @@
-# YM-R171 | A positive sheet-switching test and why it fails before gauge fixing
+# YM-R171 | The ungauged sheet-matching event becomes rare
 
 ## Result
 
 For the actual four-dimensional fundamental \(SU(2)\) Wilson integral a finite positive expansion compares two independent tori with their connected double. It gives a sufficient event for switching between the boundary conditions. One may average over the eight transverse center twists at the cost of an explicit electric-flux factor. Both the unaveraged and the averaged event become **rare** at weak coupling on large boxes before tree gauge fixing, even if arbitrary common face signs are allowed in the event. The upper bound below is uniform as the bare parameter and the shortest side diverge independently at bounded aspect ratio.
 
-This rules out proving the required large partition ratio just by the probability that all active terms can be matched by a single sheet relabeling. It gives no upper bound on the partition ratio itself. A common lifted forest gauge gives a different positive expansion for which the present rarity proof does not apply.
+This specific lower bound from exact matching of all active rows tends to zero in the unfixed expansion. It gives no upper bound on the partition ratio itself. A common lifted forest gauge gives a different positive expansion for which the present rarity proof does not apply.
 
 ## Labels
 
@@ -38,7 +38,7 @@ where \(\zeta=0\) denotes independent copies and \(\zeta=1\) the double. This fo
 
 Take \(\mathcal B\) to be the eight face sign patterns supported on the \(i\)-time seam obtained from the three transverse center seams. More explicitly, choose any subset of the transverse axes \(j\), and change the \(ij\)-face sign exactly when the face crosses both the \(i\)-seam and a selected \(j\)-seam. On the connected double there are two copies of the time seam. Multiplying the selected transverse seam links throughout one time half by \(-1\) produces precisely the two sets of sign changes. Spatial plaquettes are unchanged because the chosen transverse edge field is closed. Thus the pulled-back partition on the connected double equals \(Z_D\) for each \(b\in\mathcal B\).
 
-On the base, let \(T\) be the physical positive transfer for axis \(i\). The transverse center changes act by commuting unitary involutions \(H_b\) preserving the spatial weight and commuting with \(T\). Closing the slab product with \(H_b\) changes exactly the specified crossing faces. Hence \(Z_b=\operatorname{Tr}(T^{N_i}H_b)\). The orthogonal character projections of this group give nonnegative normalized trace weights \(p_e\) summing to one, with \(e\) now the three-bit electric label. Therefore
+On the base, let \(T\) be the physical positive transfer for axis \(i\). The transverse center changes act by commuting unitary involutions \(H_b\) preserving the spatial weight and commuting with \(T\). Closing the slab product with \(H_b\) changes exactly the specified crossing faces. The center moves commute with the site gauge projection because their signs are central. The kernel proof of positivity is given in section 4 with every cell retained. Hence \(Z_b=\operatorname{Tr}(T^{N_i}H_b)\) and \(Z_D=\operatorname{Tr}(T^{2N_i})\). The orthogonal character projections of this group give nonnegative normalized trace weights \(p_e\) summing to one, with \(e\) now the three-bit electric label. Therefore
 \[
         F=\tfrac18\sum_{b\in\mathcal B}(Z_b/Z_0)^2=\sum_e p_e^2.        \tag{2}
 \]
@@ -57,7 +57,7 @@ The following sampling rule defines a probability without simulating the joined 
 \[
         a_{p,S}=\sum_{e\in S}v_e+(\delta c)_p+h_p.                    \tag{3}
 \]
-Here \(\delta c\) is the sum around a face. In the unaveraged version impose \(h=0\). One may impose \(c=0\) as well.
+Here \(\delta c\) is the sum around a face. In the unaveraged version impose \(h=0\). One may impose \(c=0\) as well. For the positive comparison the allowed backgrounds in the translation range over the same group as in the sampling rule. Enlarging to arbitrary face bits will only be used to upper bound the event probability.
 
 We claim
 \[
@@ -77,14 +77,14 @@ For example, success in (4) with \(F\Pr(G)\ge50/53\) on \(B_m\) for the short di
 
 ### 4. A bound on rough plaquettes with a time twist
 
-For \(t\ge1\), \(0<\gamma<1\), call a face rough for a field if its signed price exceeds \(\gamma\). Let \(Z_b(L)\) denote the unnormalized integral with this event imposed on every face of a fixed set \(L\). Then
+For \(t\ge1\), \(0<\gamma<1\), call a face rough for a field if its signed price \(1-(-1)^{b_p}\tau(U_p)\) exceeds \(\gamma\). Let \(Z_b(L)\) denote the unnormalized integral with this event imposed on every face of a fixed set \(L\). Then
 \[
             Z_b(L)\le Z_0\,v(t)^{|L|},\qquad
             v(t)=C t^{24}e^{-t\gamma},                              \tag{5}
 \]
 where \(C\) is absolute and the constant in \(v\) may be increased. We keep \(Z_0\) on the right even when \(b\ne0\).
 
-Select the four-cells incident to none of \(L\), at least \(W-4|L|\) of them. Each chosen cell carries a quarter of the original signed price on each of its 24 two-faces. The total retained fraction on every face is at most one and on marked faces it is zero. Since all prices are nonnegative, one can extract the factor \(e^{-t\gamma|L|}\) and upper bound what remains by the integral of these quarter prices.
+Select the four-cells incident to none of \(L\), at least \(\max(0,W-4|L|)\) of them. Each chosen cell carries a quarter of the original signed price on each of its 24 two-faces. The total retained fraction on every face is at most one and on marked faces it is zero. Since all prices are nonnegative, one can extract the factor \(e^{-t\gamma|L|}\) and upper bound what remains by the integral of these quarter prices.
 
 If \(k\) cells were retained this integral is at most \(Z_0^{k/W}\), also in the twisted case. Here are the details at the seam. Decompose in slabs perpendicular to \(i\). Without the twist each selected pattern in one slab has a positive semidefinite symmetric kernel \(A_j\) on spatial Haar slices. The two ends have the same internal face pattern. At time links fixed to identity each crossing edge has a positive multiple of the kernel \(e^{w\langle U,V\rangle}\) with \(w\ge0\), positive semidefinite by tensor powers. Integrating the independent time links averages over site gauges of one slice. This orthogonal projection commutes with the kernel by simultaneous gauge invariance, preserving positivity. Conjugating by the common internal weights preserves it too. At the last slab the twist amounts to evaluating at \(H_b X\) on its upper slice. The internal weights are unchanged there shape by shape since the transverse center pattern is closed. Thus the trace product has just a final unitary factor. By Schatten Hölder with \(l=N_i\) slabs the integral is at most
 \[
@@ -92,7 +92,7 @@ If \(k\) cells were retained this integral is at most \(Z_0^{k/W}\), also in the
 \]
 The operators are Hilbert–Schmidt and \(l\ge2\). This bound uses unitarity without assuming commutation of the distinct slab operators. Each trace repeats the original untwisted pattern of that slab. Apply the same bound to the three remaining directions, preserving previous repetitions. The final geometric mean runs once over the original cells, giving \(Z_0\) for a retained cell and one otherwise. This proves the stated power, including odd periods.
 
-On the event that every link is within \(t^{-1/2}\) of the identity, every plaquette has price at most \(C/t\), using the triangle inequality and the squared chord formula. The Haar measure of each such ball is at least \(ct^{-3/2}\) by the radial density on the three-sphere. Thus \(Z_0^{1/W}\ge c' t^{-6}\) since there are \(4W\) links. Losing at most four cells per mark gives (5). This argument requires neither disjointness nor a twisted-sector lower bound.
+On the event that every link is within \(t^{-1/2}\) of the identity, every plaquette has price at most \(C/t\), using the triangle inequality and the squared chord formula. The Haar measure of each such ball is at least \(ct^{-3/2}\) by the radial density on the three-sphere. Thus \(Z_0^{1/W}\ge c' t^{-6}\) since there are \(4W\) links. As \(0<Z_0\le1\), \(Z_0^{k/W}\le Z_0(Z_0^{-1/W})^{4|L|}\), also when \(4|L|>W\). This proves (5). This argument requires neither disjointness nor a twisted-sector lower bound.
 
 ### 5. Active rows determine the sheet locally
 
@@ -128,13 +128,13 @@ There are at most \(N_iN_j4^m\) candidate walks and at most \(2^m\) choices of a
            \Pr(G)\le8N_iN_j\sum_{m\ge n}
                         (8\epsilon(t)^{1/36})^m .                  \tag{8}
 \]
-This inequality is informative once the base is less than one. It tends to zero for \(N_i,N_j\) comparable, \(n\to\infty,\ t\to\infty\), in particular at every \(n\) proportional to \(M\) and \(t\sim a\log M\) with \(a>0\). No quantitative simulation threshold is inferred.
+The integer lower bound on the disjoint family size is \(\lceil m/36\rceil\), rounded down in the exponent of (8) when \(\epsilon<1\). For convergence one needs \(\epsilon(t)<8^{-36}\), a very restrictive sufficient threshold. Write \(x=8\epsilon(t)^{1/36}\). The right side of (8) is \(8N_iN_j x^n/(1-x)\) when \(x<1\). At \(x\le1/2\), \(n^2x^n\le x^3\sup_{k\ge3}k^2 2^{3-k}\) for all \(n\ge3\). Thus the bound tends to zero even uniformly in the lengths at bounded plane aspect ratio as \(t\to\infty\). It tends to zero for \(N_i,N_j\) comparable, \(n\to\infty,\ t\to\infty\), in particular at every \(n\) proportional to \(M\) and \(t\sim a\log M\) with \(a>0\). No quantitative simulation threshold is inferred.
 
 ### 7. What changes under a tree gauge
 
 One may choose a deterministic spanning tree in the base and set the voltage on its edges to zero by choosing lifted sections recursively along the tree. Its lifts are two trees in either geometry. Integrate in Haar coordinates setting the lifted tree edges to identity in both copies. This is exact because the normalized tree gauge variables factor out by invariance at the vertices, also for a central background. The remaining chord variables still have the product Haar reference. Use the same binary expansion on these chords. A common link sign average can be restricted to signs zero on the tree, since every edge sign field has such a representative modulo site coboundaries. The agreeing tree links have \(D_e=0\), so no nonzero active row uses such an edge in \(S\). The certificate is valid on the reduced variables.
 
-Fresh independent site rotations of just the second copy no longer preserve the gauge choice. The proof of (7) breaks there. In particular when both inputs are gauge copies of the trivial connection, the tree-fixed inputs have all links equal, all active rows have \(S=\varnothing\) and the certificate succeeds. A field-dependent alignment would require a new proof of the reference measure and the allowed relabelings.
+Fresh independent site rotations of just the second copy no longer preserve the gauge choice. The proof of (7) breaks there. A square with exactly one chord is always poor. Its only possibly nonzero coefficient has empty subset, so none of its active equations constrains the swap of that chord. In particular when both inputs are gauge copies of the trivial connection, the tree-fixed inputs have all links equal, all active rows have \(S=\varnothing\) and the certificate succeeds. A field-dependent alignment would require a new proof of the reference measure and the allowed relabelings.
 
 For a test of the unaveraged event take the first field identically one and the second identically one except for \(-1\) on all edges of a transverse \(j\)-seam. Both have zero ordinary action. In any face the only nonzero coefficient is \(2t\) on the subset of negative edges, which is even. On the \(ij\)-faces meeting that seam the active equation with \(c=h=0\) relates the two transverse seam edges on successive \(i\)-slices. Summing around a full \(i\)-line would give zero from the edge labels and one from the sheet change. Thus a complete set of these active rows on a line is impossible under \(G\). There are \(N_k N_\ell\) disjoint such lines, \(k,\ell\) the remaining axes. For this fixed pair the basic success probability is at most
 \[
