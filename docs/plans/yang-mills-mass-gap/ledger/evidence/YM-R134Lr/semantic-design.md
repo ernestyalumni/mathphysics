@@ -1,0 +1,7 @@
+# YM-R134Lr | Semantic tests after the finite replay
+
+The statement referee requested a separate test for orientation, normalization and the physical placement of links. Keep the first comparison untouched. Use the same reviewed offline image and source revisions. Regenerate the sixteen staged modules in an empty directory and compare all their bytes. Check all cut markers as well as the global replacements in the original staging script.
+
+Predict that the matrix price unfolds to one minus the real normalized trace, each full product is a probability law, a field equal to the identity except at one specified link in axis zero has total spatial-plus-temporal price exactly six times the single price on any four-torus with all side lengths at least two, and the cost at zero coupling is exactly zero. Derive the six from the actual oriented plaquette sum. Use the product-field definitions directly. Check that replacing the count by twelve would be false when the single price is positive. Do not add new physical assumptions.
+
+A successful development pass must be followed by a clean offline compilation of every dependency and test, with no proof holes and only standard foundations in all printed declarations. Fail the test on any dependency mismatch. Distinguish broken test code from a failure of the theorem and preserve the final diagnostic if unresolved. Have a second family check the independent test statement before relying on the extension. This does not test the physical seed.
