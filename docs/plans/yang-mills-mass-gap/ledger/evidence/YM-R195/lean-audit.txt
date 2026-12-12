@@ -1,0 +1,60 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+29ca04e71ddb98815793855cc96dd4d0e2c565c47cb354c6ec4325e22b3d536d  CubeColor.lean
+'YMR195.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.one_per_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.one_per_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED CubeColor
+983f23171f7504d317c471f4c910a9f5b82007328b31426ffe24fe35bc9abede  SphereTensors.lean
+'YMR195.tfTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.tfPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.tfNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.tfSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.tfCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.scalarSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.sixSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.tensorSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.lastSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.weightedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.productGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED SphereTensors
+715e056071df0cb1685f7e676543514ea129d82331157a31accfe8cd5c158312  RouteAlgebra.lean
+'YMR195.velocityCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.velocityEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.junctions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.kappaRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.factorWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.youngRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.cornerGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.bracketNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.routeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.scaleUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.vertexIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.vertexCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.residualHessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED RouteAlgebra
+0164c16988450bf162a4041280e7d7e06411becf997d1c344a6c09b609cfaed6  Marginal.lean
+'YMR195.tiltBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.diagonalPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.diagonalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.marginalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.positiveRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.twoMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.conditionalSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.gradientCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.varianceConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED Marginal
+13e2b682b035a6b842dac194bf255e6f8113bc8f90ff0bbde3cd0992d0d5c5c9  StripWidth.lean
+'YMR195.coshSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.coshCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.weightRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.tiltHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.expThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.widthLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.widthSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR195.stripWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED StripWidth
+PASS 5 files 48 reports
