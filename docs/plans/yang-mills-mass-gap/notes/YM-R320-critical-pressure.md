@@ -13,7 +13,7 @@ the following paper estimate holds, with the **same** bounded \(\gamma_N\) as in
   \left(\log t+\gamma_N+
         O\!\left(t^{-1/4}+\sqrt u+u\log t\right)\right).}           \tag{1}
 \]
-Here and below \(A\) is sufficiently large. Resolving the bounded term in the bracket requires \(u\log t\to0\). At the endpoint \(t=A b^4\), (1) is a relative estimate with a bounded error of order \(1/A\) as \(b\) increases.
+Here and below \(A\) is sufficiently large. Resolving the bounded term in the bracket requires \(u\log t\to0\). At the endpoint \(t=A b^4\), the error **relative to the leading term** is bounded by \(C/A+o(1)\) as \(b\) increases. The additive error in the bracket can grow like \((\log t)/A\).
 
 For the strip \(B=(b,2b,2b,2b)\) and cube \(C=(2b,2b,2b,2b)\), put \(K_b=2\log Z_B-\log Z_C\). With \(\Phi_b(2b)\) from YM-R162 Section 7,
 \[
@@ -41,7 +41,7 @@ Write \(f_p=|1-U_p|\) for a quaternion chord, \(X_p=t f_p^2\), and \(\rho=b^{7/4
 \[
                    \Pr_t(\rho>c)\le C_{c,L}t^{-L}.                \tag{4}
 \]
-In particular \(A\) need not depend on \(L\). We will use a fixed small \(c\) for the chart.
+In particular \(A\) need not depend on \(L\). The threshold for the large-\(t\) estimates in the proof of (4) may depend on \(c,L\). We will use a fixed small \(c\) for the chart.
 
 For any set \(F\) of distinct faces let \(\mathcal J\) be the union of incident unit four-cubes. The price \(M_d\) at cube \(d\) assigns a quarter of each face price \(f_p^2/2\) to each incident cube as in YM-R314 Section 1. Reduce all the indicated cube coefficients by half. Their sum includes the entire prices of the faces of \(F\). The same four successive slab repetitions at arbitrary periods give
 \[
@@ -50,7 +50,7 @@ For any set \(F\) of distinct faces let \(\mathcal J\) be the union of incident 
    \le \big(I_N(t/2)/I_N(t)\big)^{|\mathcal J|/W}
    \le \exp\left(C |F|(1+b^{-1}\log t)\right).                     \tag{5}
 \]
-Indeed every final constant pattern has the coefficient of one of the original cubes, each original cube occurring with weight \(1/W\). Also \(|\mathcal J|\le4|F|\). For the last inequality take the first period \(m=N_1\) as time and \(V=W/m\). In temporal gauge on the first \(m-1\) crossings, the \((3m+1)V\) remaining Haar links can all be restricted to distance \(t^{-1/2}\) of identity. This gives
+Each axis has at least three slabs, and the price reductions are fractions zero and one half. Every final constant pattern has the coefficient of one of the original cubes, each original cube occurring with weight \(1/W\). Also \(|\mathcal J|\le4|F|\). For the last inequality take the first period \(m=N_1\) as time and \(V=W/m\). In temporal gauge on the first \(m-1\) crossings, the \((3m+1)V\) remaining Haar links can all be restricted to distance \(t^{-1/2}\) of identity. This gives
 \(\log I_N(t)\ge-CW-\tfrac32(3m+1)V\log t\) by the group ball volume and \(tS\le48W\) there. For \(I_N(t/2)\) keep only the temporal faces on the open crossings. Integrating the \(3V\) spatial-link paths gives the upper bound \(j(t/2)^{3(m-1)V}\), with \(j(t/2)\le C t^{-3/2}\). The gauge change uses successive time-link products and other Haar variables are rotated conditionally on them. This is the rectangular version of YM-R309 Section 3.
 
 First suppose \(\log t>b\). If \(\rho>c\), then \(\max X_p\ge c' t/b^4\), since \(W\le16b^4\). A union bound using (5) is smaller than \(C_{c,L}t^{-L}\) since \(b<\log t\). For \(\log t\le b\), the right side of (5) is at most \(C_1^{|F|}\). Put \(H=C_L\log t\ge1\) with \(C_L\) sufficiently large. The probability some \(X_p>H\) is \(O_L(t^{-L})\), by (5) and \(W\le16t/A\). For \(\lambda=(8H^7)^{-1}\) and \(x\ge0\) we have
@@ -72,7 +72,7 @@ The second inequality uses \(t/b^4\ge A\). Together the two events prove (4). In
 
 ### 2. Weighted coverage and the conditional constant
 
-Use the smooth class cutoff of YM-R162 Section 1, \(0\le\chi\le1\), supported within angle \(0.53\pi\), with \(\chi(h)+\chi(-h)=1\). Write \(w=\prod_i\chi(H_i(0))\) on the four based handles. For any function of the face prices, integration with the factor \(16w\) leaves its integral unchanged. This follows by averaging the sixteen center translations of the wrapping links. In particular (4) applies unchanged to the weighted probability.
+Use the smooth class cutoff of YM-R162 Section 1, \(0\le\chi\le1\), supported within angle \(0.53\pi\), with \(\chi(h)+\chi(-h)=1\). In particular \(\chi\) is \(C^2\), \(\chi(1)=1\), and the cap in constant coordinates contains the support of the corresponding function of \(\exp(N_i a_i)\) within its principal branch. Write \(w=\prod_i\chi(H_i(0))\) on the four based handles. For any function of the face prices, integration with the factor \(16w\) leaves its integral unchanged. This follows by averaging the sixteen center translations of the wrapping links. In particular (4) applies unchanged to the weighted probability.
 
 Use the ordinary chart (5)–(6) of YM-R314, its fixed small constants \(\kappa,e\), the allowed angular domain \(\mathcal A\), and the two transverse domains
 \[
@@ -127,7 +127,9 @@ In the product notation the determinant ratio occurs once. The ordinary zero ind
 \[
                   |\log L(a)-\log L_*(a)|\le C W d^2.               \tag{9}
 \]
-Indeed the Taylor estimate in the proof of YM-R314 (12) bounds the difference between \(\log L(a)\) and \(\log L(\tilde a)\) by \(C W d^2\), with zero first variation. The collinear value is exactly \(L_*(\tilde a)\) by YM-R162 (6), including arbitrary axial signs. The squared lengths change in total by \(d^2\) by orthogonal projection. The derivative bound YM-R162 (7), integrated in one twist coordinate at a time, therefore bounds the change of the log scalar ratio by \(C b^2 d^2\). The sinc factors cost \(O(d^2)\). This proves (9).
+Indeed the Taylor estimate in the proof of YM-R314 (12) bounds the difference between \(\log L(a)\) and \(\log L(\tilde a)\) by \(C W d^2\), with zero first variation. The collinear value is exactly \(L_*(\tilde a)\) by YM-R162 (6), including arbitrary axial signs. The squared lengths change in total by \(d^2\) by orthogonal projection. For each \(i\), the derivative bound YM-R162 (7) integrated from \(2N_i|\tilde a_i|\) to \(2N_i|a_i|\) at fixed remaining twists costs at most
+\(C N_i^2(|a_i|^2-|\tilde a_i|^2)=C N_i^2|a_i-\tilde a_i|^2\),
+since the integrand is bounded by \(C|\theta_i|\). Summing bounds the change of the log scalar ratio by \(C b^2 d^2\). The sinc factors cost \(O(d^2)\). This proves (9).
 
 Use \(y_i=W^{1/4}{\rm Im}\,\exp a_i\), \(f(y)=\sum_{i<j}|y_i\times y_j|^2\), so \(S_0=2f(y)\). Let \(R=\max_i |y_i|\). If \(R>0\) choose an axis along one largest vector, say the first. Write \(y_j\), \(j=2,3,4\), with longitudinal and perpendicular parts, and collect the six perpendicular coordinates as \(z\). Then \(S_0\ge2R^2|z|^2\), and taking this axis in the definition of \(d\) gives \(W d^2\le C\sqrt W |z|^2\). Also \(W d^2\le C\sqrt{WS_0}\) by YM-R314 (10). Thus
 \[
@@ -167,7 +169,7 @@ Apply YM-R162 Section 6 with \(x=(2t)^{-1/2}\). The leading integral is \(\pi^6 
  16 h_0(t/(2\pi))^{9/2}\pi^6(2t)^{-3}
                          =t^{3/2}/(2^{9/2}\sqrt\pi).
 \]
-All relative errors can be made smaller than \(1/2\) by taking \(A\) large and then \(t\) large. Taking logs of (1), the ratio \(D_C/D_B^2=4/(b^2\Phi_b(2b))\) cancels the size powers as in YM-R162 Section 7. The product \(\Phi_b(2b)\) is bounded below by a positive constant. This proves (2). Finally take \(b=\lfloor c_0 t^{1/4}\rfloor\) with \(A c_0^4\le1\), and use \(K(h;n,t)\le(2n/b-1)^3 K_b\) for all \(h,n\ge b\) by YM-R165 (1). The bulk normalization cancels exactly. This gives (3).
+The absolute value of \(\gamma_N\) plus the absolute bracket error is at most \((\log t)/2\) by taking \(A\) large and then \(t\) large. Taking logs of (1), the ratio \(D_C/D_B^2=4/(b^2\Phi_b(2b))\) cancels the size powers as in YM-R162 Section 7. The product \(\Phi_b(2b)\) is bounded below by a positive constant. This proves (2). Finally take \(b=\lfloor c_0 t^{1/4}\rfloor\) with \(A c_0^4\le1\), and use \(K(h;n,t)\le(2n/b-1)^3 K_b\) for all \(h,n\ge b\) by YM-R165 (1). The bulk normalization cancels exactly. This gives (3).
 
 ## Not done / not checked
 
