@@ -85,7 +85,7 @@ Take a finite measurable partition label \(A\) of \(X\), with probabilities \(\r
 \]
 The probabilities are in the true joint law. At \(u=1\) the ratios are cell averages of (3), and at every subsequent \(v>u\) they obey
 \(f_{a,v}=\mathbb E_\mu[f_{a,u}(C_u)\mid C_v]\).
-This follows from the Markov property. Thus the initial cap in (3) persists and \(\tau_u(z_J)=0\) for every \(u\). The full-field tilts \(f_{a,u}(C_u)\) are invariant because the gauge rotations of the screening layers fix \(X\). They average to the density one.
+This follows from the Markov property. Thus the initial cap in (3) persists and \(\tau_u(z_J)=0\) for every \(u\). At \(u\ge1\) take an invariant version by averaging the gauge rotations on the layers. The full-field tilts \(f_{a,u}(C_u)\) are invariant because the gauge rotations of the screening layers fix \(X\). They average to the density one.
 
 For \(1\le j<J\), under (1) we have
 \[
@@ -147,7 +147,7 @@ Here is the variational step. Let \(w\) be a compactly supported bounded probabi
 \]
 as in YM-R225 (8). The clipped square root is Lipschitz and (7) applies in the form domain. Choose \(\alpha=2\sqrt{131\,tQ_w/\Lambda_0}\). At this maximizer (7) forces \(D(\xi\Vert\mu)\le8\cdot131\,\epsilon\). By projection \(\Phi_w(\xi)\le d D(\xi\Vert\mu)\), so the maximum is bounded by \(8d\cdot131\,\epsilon\).
 
-For the original input \(h(C_u)\) the channel from each observation to the right bank is unchanged by the tilt, by conditional independence. Thus \(\Phi_w(h\mu)\ge dH_v\). Consequently \(dH_v\le\alpha H_u+8d\cdot131\,\epsilon\). Use weights proportional to \((2e^{2\sigma}+14e^{-2\sigma})^{-1}\) on growing bounded intervals to pass to \(Q_w\to Q_*\). The definition of \(d_0\) now proves (8). The input cap is preserved by projection to each new layer. Restarting with the output likelihood leaves the law of the future unchanged. Thus after sixteen such steps and any further distance, data processing and the geometric sum give
+For the original input \(h(C_u)\) the channel from each observation to the right bank is unchanged by the tilt, by conditional independence. Thus \(\Phi_w(h\mu)\ge dH_v\). Consequently \(dH_v\le\alpha H_u+8d\cdot131\,\epsilon\). Use weights proportional to \((2e^{2\sigma}+14e^{-2\sigma})^{-1}\) on growing bounded intervals to pass to \(Q_w\to Q_*\). The left side is fixed. Take this limit in the closed inequality first. Only then use the definition of \(d_0\) to obtain (8). The input cap is preserved by projection to each new layer. Restarting with the output likelihood leaves the law of the future unchanged. Thus after sixteen such steps and any further distance, data processing and the geometric sum give
 \[
              H_l\le129\cdot 2^{-16}+16\cdot131\,\epsilon             \tag{9}
 \]
@@ -172,7 +172,7 @@ By (5), \(\tau_{u_*}(R)\le3e^{-25}\). The integrated tail is at most
            I(A;Y)\le129\cdot2^{-16}+16\cdot131\cdot10^{-6}
                                       +1308e^{-25}<1/100 .
 \]
-The upper bound is independent of the partition. At fixed volume the likelihood of \(X,Y\) against their product of marginals is continuous and bounded away from zero by strict positivity on the compact slices. Its cell averages converge uniformly outside null cells as partition diameters tend to zero. The logs also converge, proving the same bound for \(I(X;Y)\).
+The upper bound is independent of the partition, so one can take the supremum over finite partitions of the first variable. Here is the direct compact-space verification. At fixed volume the likelihood of \(X,Y\) against their product of marginals is continuous and bounded away from zero by strict positivity on the compact slices. Its cell averages converge uniformly outside null cells as partition diameters tend to zero. The logs also converge, proving the same bound for \(I(X;Y)\).
 
 Finally, the joint density of \(X,Y\) relative to slice Haar is \(T^l(x,y)^2/\operatorname{Tr}T^m\). The kernel and its powers have nonnegative entries by positivity of the Boltzmann weights and Haar integration. The symmetric kernel is positive semidefinite by the exponential series and the commuting gauge projection. The affinity with the product of the two marginals is at least \(e^{-I(X;Y)/2}\) by Jensen and at most \(\|T\|^l/\sqrt{\operatorname{Tr}T^m}\) by the operator norm. Since \(\operatorname{Tr}T^{2m}\ge\|T\|^{2m}\), this gives \(K_m\le2I(X;Y)\). This proves (2).
 
@@ -185,7 +185,7 @@ Take \(m=LM\) even with integer multiplier \(L\) and \(t\sim a\log M\), \(a>0\).
 \]
 We may use equality in (11), since decreasing a cutoff cannot increase either diagonal. The largest tested log threshold is at most \(\max(64,24tV)\). The normalized distance in (2) is at most
 \[
- \frac{J+15}{m}
+ \frac{J+16}{m}
    +64\sqrt{\frac{131Q_*}{c}}\,
           \frac{z_0^{-(1+\delta)/2}}{\sqrt{g_L(z_0)}}
    +28\sqrt{\frac{2Q_*}{c}}
@@ -238,7 +238,7 @@ When the second term dominates, only the constant occurs. This includes \(j=0\).
 
 For a check of the allowance in (6), consider an independent two-state coordinate with rare probability \(p\le1/2\), refreshed at an arbitrarily small positive rate. A normalized centered eigenfunction has squared values \((1-p)/p\) on the rare atom and \(p/(1-p)\) on the common one. If it is the only nonconstant eigenfunction below \(\Lambda_0\), its contribution to \(N(\Lambda_0,z_0)-1\) is at most \(p(e^{144}+1)\). Thus even the stronger first line of (1) can hold while the gap of \(\mathcal L\) tends to zero at any chosen rate.
 
-For example append this coordinate to the Gaussian comparison in Section 6 and take \(p(e^{144}+1)\le10^{-6}\). At the first cutoff the original nonconstant Gaussian modes are absent. At the larger cutoffs the ordinary count increases by at most a factor two, still within the test since \(32\log8+z_j/4\le z_j\) for \(z_j\ge128\). This calculation only tests the spectral conditions. It does not give the augmented model a Wilson crossing or show that such a rare mode occurs in the physical theory. A delocalized slow mode can violate (6). The clipped diagonal is an integral under the original law and does not permit arbitrary deletion of slow eigenvalues.
+For example append this coordinate to the Gaussian comparison in Section 6 and take \(p(e^{144}+1)\le10^{-6}\). At the first cutoff the original nonconstant Gaussian modes are absent. Retain the truncated test at \(j=0\), since an ordinary count can now include the rare mode. The additional coordinate is a jump process used for counting alone. At the larger cutoffs the ordinary count increases by at most a factor two, still within the test since \(32\log8+z_j/4\le z_j\) for \(z_j\ge128\). This calculation only tests the spectral conditions. It does not give the augmented model a Wilson crossing or show that such a rare mode occurs in the physical theory. A delocalized slow mode can violate (6). The clipped diagonal is an integral under the original law and does not permit arbitrary deletion of slow eigenvalues.
 
 ## Not done / not checked
 
