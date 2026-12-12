@@ -7,7 +7,7 @@ The correlation estimate of YM-R198 can be improved by a complex change of weigh
 Here are two conditional applications.
 
 * In the unscaled test of YM-R198 take \(g=c t(\log m)^2/m^2\). The sufficient condition \(c>54\) can be lowered to \(c>27/2\). A uniform coefficient at this scale is a very demanding hypothesis.
-* In the screened information test of YM-R209 with a bounded reference cost, use \(m=LM\). The estimate works with \(g=c t(\log L)^2/m^2\), again for \(c>27/2\), uniformly in the mesh along the stated hits. This replaces a logarithm of the number of lattice sites along a side by a logarithm of a **fixed physical multiplier**. The relaxation coefficient in units of \(M^2/t\) can grow as \(L^2/(c\log^2 L)\). The absolute reference bound and the relaxation estimate remain open.
+* In the screened information test of YM-R209 with a bounded reference cost, use \(m=LM\). The estimate works with \(g=c t(\log L)^2/m^2\), again for \(c>27/2\), uniformly in the mesh along the stated hits. The shift from a logarithm of the lattice size to a logarithm of the **fixed physical multiplier** is already available from YM-R209 (4) with \(c>54\). Here the improved exponent reduces the sufficient constant. The relaxation coefficient in units of \(M^2/t\) can grow as \(L^2/(c\log^2 L)\). The absolute reference bound and the relaxation estimate remain open.
 
 ## Labels
 
@@ -44,7 +44,7 @@ All unqualified norms here are in \(L^2\). In particular \(R_g(F)=0\) if the spe
  R_g(F)&\le e^{-A(1-1/(4h))} e^{Ah}\|P_{Ah/g}F\|\qquad(h>0).
  \end{split}                                                       \tag{3}
 \]
-Indeed \(1-\sqrt{1-q}\ge q/2\) on \([0,1]\), and \(\sqrt{1-q}-h(1-q)\le1/(4h)\) by completing a square. In particular a one-time relaxation bound at rate \(g\) suffices in (2), with \(h\ge1/(4d_2)\) and \(C_0+C_1\) in place of \(C_0\). These times differ from the one used in YM-R209.
+Indeed \(1-\sqrt{1-q}\ge q/2\) on \([0,1]\), and \(\sqrt{1-q}-h(1-q)\le1/(4h)\) by completing a square. In particular the one-time bound \(\|P_{Ah/g}F\|\le e^{-Ah}\|F\|\) suffices in (2), with \(h\ge1/(4d_2)\) and \(C_0+C_1\) in place of \(C_0\). These times differ from the one used in YM-R209.
 
 All these estimates pass to the \(L^2\) norm of the regression of \(F\) onto the second list, by taking the supremum over \(G\). They also pass to vectors of observations, and to square-integrals over posterior settings with the same parameters, by the triangle inequality in the corresponding direct sum or integral. In particular it suffices to have the one-time heat estimate in that norm. This does not require the bound separately on every component or every posterior.
 
@@ -127,7 +127,11 @@ On it define
                        \qquad a=a(q)=\sqrt{1-q}.                    \tag{6}
  \end{split}
 \]
-This removes the possible pole at each \(a\) before applying the maximum principle. Indeed the divided difference is the integral of the derivative along a segment. The remaining denominator \(z+a\) has real part at least \(d_0\). In the first term, \(|z^2+q-1|\ge d_0^2\) by factoring at the two imaginary roots, so the ratio is bounded by \(1+(1+H^2)/d_0^2\). These estimates, also valid locally with slightly enlarged constants, give analyticity on the open right half-plane and continuity on the closed segment.
+This removes the possible pole at each \(a\) before applying the maximum principle. Indeed the divided difference, with the continuous value at the possible pole, is
+\[
+            \frac{e^{Az}-e^{Aa}}{z-a}
+                   = A\int_0^1 e^{A(a+v(z-a))}\,dv .
+\] The remaining denominator \(z+a\) has real part at least \(d_0\). In the first term, \(|z^2+q-1|\ge d_0^2\) by factoring at the two imaginary roots, so the ratio is bounded by \(1+(1+H^2)/d_0^2\). These estimates, also valid locally with slightly enlarged constants, give analyticity on the open right half-plane and continuity on the closed segment.
 
 Write \(N_A=\int_{(0,1)}e^{Aa}\,d|\tau|\le e^A R_g(F)\). On the vertical boundary, the first term in (6) costs at most \((1+(1+H^2)/d_0^2)e^{A d_0}\). For \(a\le d_1\) the low integrand costs at most
 \[
@@ -135,7 +139,7 @@ Write \(N_A=\int_{(0,1)}e^{Aa}\,d|\tau|\le e^A R_g(F)\). On the vertical boundar
 \]
 For \(a>d_1\), \(|z-a||z+a|\ge d_1^2-d_0^2\), so this part costs at most \(2N_A/(d_1^2-d_0^2)\).
 
-On the circular boundary write \(x=\operatorname{Re} z\). There \(w\) stays off the nonpositive axis and
+On the circular boundary write \(x=\operatorname{Re} z\). Since \(x\ge d_0>0\), the imaginary part of \(w\) is nonzero when \(z\) is nonreal. The only real point on this arc is \(H>1\), where \(w>0\). For the square root with positive real part use \((\operatorname{Re}\sqrt\zeta)^2=(|\zeta|+\operatorname{Re}\zeta)/2\) and \(|z^2-1|^2=(H^2+1)^2-4x^2\). Thus
 \[
  \begin{aligned}
  (\operatorname{Re}\sqrt{z^2-1})^2
@@ -150,7 +154,7 @@ The identity follows by squaring \(|z^2-1|\), and the inequality uses \(|z^2-1|\
            \frac{(\operatorname{Re}\sqrt w)^2}{3t}\right)
                   \ \ge\ A x .
 \]
-On this arc we can write (6) as \(e^{Az}\Psi(w)\) minus the integral of \(q e^{Aa}/(z^2-a^2)\) over \(q<1\). The first part costs at most the displayed secant bound by (4). The integral costs at most \(N_A/(H^2-1)\).
+On this arc we can write (6) as \(e^{Az}\Psi(w)\) minus the integral of \(q e^{Aa}/(z^2-a^2)\) over \(q<1\). The first part costs at most the displayed secant bound by (4) since the multiplier \(e^{A x}\) is canceled by \(e^{-\kappa D}\). The integral costs at most \(N_A/(H^2-1)\).
 
 The maximum modulus principle at \(z=1\) now gives
 \[
@@ -182,7 +186,7 @@ For a separate consequence on Wilson tori, assume at one fixed spatial size and 
               \operatorname{arcosh}\left(1+\frac{g(H^2-1)}{3t}\right).
                                                                     \tag{8}
 \]
-For the stationary limit, normalize the excited eigenfunction in slice Haar and divide by the normalized positive ground function. The quotient is bounded at fixed size, and has mean zero and variance one under the ground marginal. Use centered and variance-normalized versions under the actual finite periodic law before taking its limit. Under the limiting stationary law its correlation is precisely \((\lambda_j/\lambda_0)^D\). The \(D\)-independent prefactor disappears before sending \(d_2\) to zero. At small \(g/t\) the limiting coefficient improves the one in YM-R193 (3), since \(2/3>\pi/(3\sqrt3)\). The arguments can be used separately at other parameter values. A bound on the largest excited transfer ratio alone omits the number of excited states.
+For the stationary limit, normalize the excited eigenfunction in slice Haar and divide by the normalized positive ground function. The quotient is bounded at fixed size, and has mean zero and variance one under the ground marginal. Use centered and variance-normalized versions under the actual finite periodic law before taking its limit. Under the limiting stationary law its correlation is precisely \((\lambda_j/\lambda_0)^D\). The \(D\)-independent prefactor disappears before sending \(d_2\) to zero. At small \(g/t\) the limiting coefficient improves the one in YM-R193 (3), since the earlier rate \(\operatorname{arcosh}(1+\pi g/(6\sqrt3\,t))\) has squared leading coefficient \(\pi/(3\sqrt3)<2/3\). The arguments can be used separately at other parameter values. A bound on the largest excited transfer ratio alone omits the number of excited states.
 
 ### 5. Information estimates
 
@@ -190,7 +194,7 @@ For the link-by-link bound of YM-R198, use the hypotheses of its Section 2 inclu
 \[
          \alpha=\min(1,(C_0+C_1)^2 e^{-2(1-d_2)A}).
 \]
-The squared regression coefficient in YM-R198 (5) is at most \(\alpha\). The same integration over the spin gives
+The centered one-link conditional density is a function only of links sharing a plaquette with the specified link. These times are within one unit of that link, so \(D=m/2-w-1\) in the notation of YM-R198 suffices. The squared regression coefficient in YM-R198 (5) is at most \(\alpha\). The same integration over the spin gives
 \[
      K_m\le 2N(H_t-1)\alpha+2\log H_t\sum_i p_i^{\rm bad}.           \tag{9}
 \]
@@ -201,11 +205,11 @@ For \(t\sim a\log m,\ a>0,\ N=O(m^3),\ D=m/2-O(1)\) and \(g=c t(\log m)^2/m^2\),
 \]
 For \(c>27/2\) choose the constants so this exceeds three. Then the first term of (9) tends to zero since \(H_t=O((1+t)^{3/2})\). For instance the second term at most \(1/40\) gives \(K_m<1/20\) eventually. A uniform full-field gap of that size would force vanishing separated correlations at any fixed positive fraction of \(m\). The one-time formulation does not require such a uniform assertion.
 
-For YM-R209 take a reference \(r=bM\) and \(m=LM\) even, positive integer multipliers with \(L>2b\). Here \(D=m/2-r\). At the same bare parameter use \(K_{bM}\le B<\infty\) and \(\Lambda(E)\le1/40\) in the notation of that note. On good observations use a scalar gap on the invariant space of at least
+For YM-R209 take a reference \(r=bM\) and \(m=LM\) even, positive integer multipliers with \(L>2b\). Here \(D=m/2-r\). At the same bare parameter use \(K_{bM}\le B<\infty\) and \(\Lambda(E)\le1/40\) in the notation of that note. The exceptional budget includes any tails of the observation window. For \(t\sim a\log M,\ a>0\), the window \(1/m\le u\le (1+t^2)m^4\) gives a vanishing outside charge by YM-R209 (6). On good observations use a scalar gap on the invariant space of at least
 \[
                   g=c\,t(\log L)^2/m^2,\qquad c>27/2 .
 \]
-Alternatively write \(f_\theta(C)\) for the centered vector regression on the two screening slices and \(d\pi=du\,p_u(d\theta)\). It suffices to have, on the good set \(E^c\),
+Use full gauge invariance with the averaged tilt and invariance off time zero with the ordinary tilt. Alternatively write \(f_\theta(C)\) for the centered vector regression on the two screening slices and \(d\pi=du\,p_u(d\theta)\). It suffices to have, on the good set \(E^c\),
 \[
   \int_{E^c}\|P_{Ah/g}^{\nu_\theta} f_\theta\|^2\,d\pi
         \le e^{-2Ah}\int_{E^c}\|f_\theta\|^2\,d\pi,\qquad
@@ -226,7 +230,7 @@ One can also use the low spectral integral directly. For example let \(T=\Lambda
 \[
        K_m\le (C_0 e^{-(1-d_2)A}\sqrt T+C_1 R)^2+\Lambda(E).         \tag{11}
 \]
-In particular a bounded reference and \(R\to0\) in the two successive limits would suffice under the same absolute exceptional allowance. This test charges the information that actually has low energy, including its spectral weight. No bound on the largest heat relaxation time of an unrelated observable follows from it.
+In particular, since \(T\le4(2L/b-1)^3 B\), a bounded reference and \(\lim_{L\to\infty}\limsup_{M\to\infty\text{ along hits}} R=0\) on the eligible multipliers suffice with the same \(c>27/2\), good sets and absolute exceptional allowance. This test charges the information that actually has low energy, including its spectral weight. No bound on the largest heat relaxation time of an unrelated observable follows from it.
 
 ## Not done / not checked
 
