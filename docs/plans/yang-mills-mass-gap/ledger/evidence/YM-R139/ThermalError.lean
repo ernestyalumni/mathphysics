@@ -37,8 +37,8 @@ theorem column_error (h : Fits a k (j*L) M P n) (A : MatrixAt s)
     Nat.mul_assoc] using re
 
 /-- Use one diagonalization, one source and one width for all three terms. -/
-theorem measured_step (A : MatrixAt s) (h₀ : Fits a k (j*L) M P n)
-    (h₁ : Fits a k ((j+1)*L) M P n) (h₂ : Fits a k ((j+2)*L) M P n)
+theorem measured_step {k₁ k₂ : ℕ} (A : MatrixAt s) (h₀ : Fits a k (j*L) M P n)
+    (h₁ : Fits a k₁ ((j+1)*L) M P n) (h₂ : Fits a k₂ ((j+2)*L) M P n)
     (edge : YMR134.Margin K (L*M) (2*n) (99/100) z)
     (tail : 9*z^2/16 ≤ ε^2/J) (he : 0 < ε) (hp : 0 < J)
     (f₀ : reflected h₀ K A ≤ J) (f₁ : reflected h₁ K A ≤ J)
