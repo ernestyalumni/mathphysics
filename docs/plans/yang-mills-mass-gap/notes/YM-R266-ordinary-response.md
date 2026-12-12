@@ -19,7 +19,7 @@ The divergence in the first line is taken with all other raw links fixed. Use th
              \quad\Longrightarrow\quad K_m=2\log S_m-\log S_{2m}<1/20 .
  \quad}                                                            \tag{2}
 \]
-The trial operator is chosen independently of the transfer spectrum. For \(B=\nabla\log\phi\) with positive invariant trial function \(\phi\), its second eigenvalue is the invariant gradient gap of the trial density proportional to \(\phi^2\). No hypothesis on the true Wilson slice gap is used in (2).
+One may choose the trial operator independently of the transfer spectrum. For \(B=\nabla\log\phi\) with positive invariant trial function \(\phi\), its second eigenvalue is the invariant gradient gap of the trial density proportional to \(\phi^2\). No hypothesis on the true Wilson slice gap is used in (2).
 
 This criterion uses one ordinary ring, one signed step average, and a trial spectral inequality. It avoids a layer insertion, a partition normalization estimate and a time tail. There is also an exact positive conditional form, and a version permitting a specified exceptional low subspace. The uncorrected one-step squared residual cannot work at large volume. Even the signed test requires a very accurate slice predictor. A massive Gaussian control illustrates the required spatial dependence.
 
@@ -73,7 +73,7 @@ The magnetic force cancels in the first line. Conditional orthogonality and refl
      &=\iint|(\nabla_x-B(x))k(x,z)|^2\,dx\,dz .                      \tag{5}
  \end{split}
 \]
-The middle line uses only two neighboring crossings. It is nonnegative in expectation, with no sign assertion on individual fields.
+The middle line uses only two neighboring crossings. All conditional means here are population quantities. An estimated predictor would have its own approximation and estimation errors. It is nonnegative in expectation, with no sign assertion on individual fields.
 
 In fact one neighboring crossing suffices. The gradient in \(X\) of the full log weight with the other links fixed is \(G^++G^-\). Integrating the divergence of \(G^+\) gives
 \[
@@ -95,13 +95,19 @@ For each \(z\) the function \(k(\cdot,z)\) is invariant. It follows from (5) tha
      U_B=\sum_{j\ge1}\nu_j
                  \langle\psi_j,(T^m/Z_m)\psi_j\rangle .
 \]
-Indeed the integral operator \(k\) composed with its adjoint is \(T^m/Z_m\). The weights sum to one since \(\iint k^2=1\). Each weight is at most \(1/S_m\) by operator norm. Thus the total weight from the second eigenfunction onward is at least \(1-1/S_m\), proving the first inequality in (2). As \(S_{2m}\ge1\), \(K_m\le2\log S_m\), proving the strict implication.
+Indeed the integral operator \(k\) composed with its adjoint is \(T^m/Z_m\). The step satisfies \(T=P_{\rm site} T P_{\rm site}\) by the gauge averaging, so no trace weight is lost outside this invariant basis. The weights sum to one since \(\iint k^2=1\). Each weight is at most \(1/S_m\) by operator norm. Thus the total weight from the second eigenfunction onward is at least \(1-1/S_m\), proving the first inequality in (2). As \(S_{2m}\ge1\), \(K_m\le2\log S_m\), proving the strict implication.
 
 If \(B=\nabla\log\phi\), multiplication by \(\phi\) converts \(Q_B\) into \(\int|\nabla f|^2\phi^2 dx\) on the weighted space. Indeed \((\nabla-B)(\phi f)=\phi\nabla f\). The bottom eigenvalue is zero, simple by connectedness, and \(\nu_2\) is the positive invariant gap of that space. An explicit invariant trial can therefore be tested without identifying the stationary ground function. For a general \(B\) a shifted inequality also follows,
 \[
         U_B-\nu_1\ge(\nu_2-\nu_1)(1-1/S_m).
 \]
-This alternative needs separate control of \(\nu_1\). The obstruction in Section 5 for the unshifted quotient makes no assertion about an unknown subtraction of the bottom energy.
+This alternative needs separate control of \(\nu_1\). In fact the shift is exactly a change to a gradient trial. Let \(\phi>0\) be the ground function of the full scalar Schrödinger operator \(H_B\) in (1). It exists and is simple on the connected compact product, by minimization, elliptic regularity and the strong maximum principle applied to a nonnegative minimizer. Simplicity follows also by expanding the form about this positive function as below. Invariance of the potential makes the normalized positive function invariant by uniqueness, so the bottom energy is \(\nu_1\) also on the restricted space. With \(B_*=\nabla\log\phi\) the eigenfunction equation gives
+\[
+ \operatorname{div}B_*+|B_*|^2=\Delta\phi/\phi
+                          =\operatorname{div}B+|B|^2-\nu_1,
+ \qquad H_{B_*}=H_B-\nu_1 .
+\]
+Its zero form forces \(f/\phi\) to be constant, proving simplicity. It follows from (1) and (6) that \(U_{B_*}=U_B-\nu_1\) and \({\rm Err}(B_*)={\rm Err}(B)-\nu_1\). Even for a local \(B\), this calculation gives no locality for \(B_*\).
 
 ### 3. Exact removal of interior noise
 
@@ -142,7 +148,7 @@ But \(D=\mathbb E_\mu\langle\Pi H,H\rangle\le\mathbb E_\mu\|\Pi H\|\). This prov
 There are absolute \(c,C>0\) such that for \(t\ge1\) and every smooth equivariant \(B\),
 \[
  \begin{split}
-       {\cal R}_B&=\mathbb E|G^+-B(X)|^2\ge c t V,\\
+       {\cal R}_B&=\mathbb E|G^+-B(X)|^2\ge U_B+c t V,\\
        \nu_2(B)&\le \frac d{d-1}{\rm Err}(B)+C d^2 t
                            \qquad(d=3,5,7,\ldots).                  \tag{9}
  \end{split}
@@ -153,9 +159,9 @@ In particular along growing volumes with positive \(\nu_2(B)\),
 \]
 Indeed \({\rm Err}(B)\le{\cal R}_B\) by conditional expectation. First fix \(d\) and then send \(d\) to infinity in (9). The same conclusion holds for \(U_B/\nu_2(B)\) whenever \({\rm Err}(B)/t\to\infty\), by (6). Even if one starts with a signed or corrected estimator, a large total score error cannot be compensated by choosing a large trial second eigenvalue in (2).
 
-For the first line of (9) condition on all links except the single new spatial link entering \(Y_e\) in (3). Its conditional law after rotation has density proportional to \(e^{\kappa v\cdot y}\) on the unit three-sphere, with \(v\) unit and \(0\le\kappa\le6t\), since the six incident plaquette traces are linear in this link. Each unit direction orthogonal to \(v\) has variance at least \(c_1/(1+\kappa)\). For \(\kappa\le1\) use comparison with Haar. For \(\kappa\ge1\) the radial angle from \(v\) has density proportional to \(\sin^2\theta\,e^{-\kappa(1-\cos\theta)}\). Its normalizing integral is at most \(C_1\kappa^{-3/2}\) by \(1-\cos\theta\ge2\theta^2/\pi^2\). The interval \([1/(2\sqrt\kappa),1/\sqrt\kappa]\) has probability bounded below by a constant, using \(1-\cos\theta\le\theta^2/2\) and \(\sin\theta\ge2\theta/\pi\) there. Conditional on the angle the transverse direction is uniform on the two-sphere, giving the stated variance. At least two orthogonal directions survive projection onto the tangent space of \(x_e\). The other terms and \(B(X)\) are fixed under this conditioning. This gives a lower bound of order \(t\) per link. Sum over the \(3V\) spatial links.
+For the first line of (9) condition on all links except the single new spatial link entering \(Y_e\) in (3). Its conditional law after rotation has density proportional to \(e^{\kappa v\cdot y}\) on the unit three-sphere, with \(v\) unit and \(0\le\kappa\le6t\), since the six incident plaquette traces are linear in this link. Each unit direction orthogonal to \(v\) has variance at least \(c_1/(1+\kappa)\). For \(\kappa\le1\) use comparison with Haar. For \(\kappa\ge1\) the radial angle from \(v\) has density proportional to \(\sin^2\theta\,e^{-\kappa(1-\cos\theta)}\). Its normalizing integral is at most \(C_1\kappa^{-3/2}\) by \(1-\cos\theta\ge2\theta^2/\pi^2\). The interval \([1/(2\sqrt\kappa),1/\sqrt\kappa]\) has probability bounded below by a constant, using \(1-\cos\theta\le\theta^2/2\) and \(\sin\theta\ge2\theta/\pi\) there. Conditional on the angle the transverse direction is uniform on the two-sphere, giving the stated variance. At least two orthogonal directions survive projection onto the tangent space of \(x_e\). The other terms and \(B(X)\) are fixed under this conditioning. This gives a lower bound of order \(t\) per link. The conditioning field includes \(X,Z\) because the next spatial slice is distinct from both endpoints when \(m\ge4\). Thus each such conditional variance bounds from below, after averaging, the corresponding mean squared deviation of \(G^+\) from \(g(X,Z)\). Sum over the \(3V\) spatial links and apply \({\cal R}_B=U_B+\mathbb E|G^+-g|^2\).
 
-For the second line of (9), take the angle \(\theta\in[0,\pi]\) of a single magnetic plaquette on the slice. Its density under \(\mu\) is at most \(C_2\sqrt t\). To prove this, condition on all but one link in that plaquette. Its product, possibly after inversion and translations, has the spherical law above, for a tilt direction making an angle \(\beta\) with the identity. The radial variable now measures the angle from the identity. Its conditional density is bounded by
+For the second line of (9), take the angle \(\theta\in[0,\pi]\) of a single magnetic plaquette on the slice. Its density under \(\mu\) is at most \(C_2\sqrt t\). To prove this, condition in the entire raw space-time ring on every link except one member of that plaquette. Its product, possibly after inversion and translations, has the spherical law above, for a tilt direction making an angle \(\beta\) with the identity. The radial variable now measures the angle from the identity. Its conditional density is bounded by
 \[
  C_3(1+\kappa)^{3/2}\sin^2\theta\,
        \frac{\exp[-\kappa(1-\cos(\theta-\beta))]}
@@ -168,7 +174,7 @@ Let \(u\) be the cumulative distribution function of that angle evaluated at the
          (d-1)\nu_2(B)\le\sum_j Q_B(\sqrt p\, f_j)
                           \le d\,{\rm Err}(B)+C_6 d^3 t .
 \]
-The lower bound follows from the eigenbasis expansion, since total weight on one first eigenfunction is at most one. This proves (9).
+The lower bound follows from the eigenbasis expansion, since total weight on one first eigenfunction is at most one. This proves (9). In particular, setting \(d=3\) shows that any successful test (2) must satisfy \(U_B\le 9C t\,\delta/(1-3\delta/2)\) with \(\delta=1-e^{-1/40}\), since \({\rm Err}(B)\le U_B\). At a shifted bottom the same statements apply with \(B_*\), \(\nu_2-\nu_1\) and \({\rm Err}(B)-\nu_1\). These are necessary bounds. An \(O(t)\) cost alone does not ensure a sufficiently small ratio.
 
 ### 6. A massive scalar calibration
 
@@ -215,4 +221,4 @@ GAP: No Wilson predictor with a certified trial gap and small signed energy has 
 
 ## Resume here
 
-Try a spatially nonlocal trial with an independently controlled invariant gradient gap. The trial must approximate a half score of the ordinary slice. The single-crossing sign in (1) and the independently variable interior divergences in (7) give two different routes for checking its energy. Any analysis of a shifted bottom level must include the cost of identifying that level.
+Try a spatially nonlocal trial with an independently controlled invariant gradient gap. The trial must approximate a half score of the ordinary slice. YM-R267 and YM-R270 study obstructions for that task in the Wilson law, separately from the Gaussian computation in Section 6. The single-crossing sign in (1) and the independently variable interior divergences in (7) give two different routes for checking its energy. Any analysis of a shifted bottom level must include the cost of identifying that level.
