@@ -21,8 +21,8 @@ With \(\mathcal C_b=(X_{-b},X_b)\), we obtain on paper
 \]
 Here \(b\) is the slab radius, \(R\) the spatial patch scale and \(r\) the finest observation scale. Equation (2) has the form of YM-R343 (2) with a weaker temperature requirement. Consequences include the following.
 
-* At \(r=b,\ R=\lceil b(\log t)^{1/3}\rceil\) under (1), the conditional cost beyond the cap information is at most \(C V_{\rm sp}/b^3+C b^2\bar E/t\). In particular the temperature condition holds eventually for every fixed \(b=\lfloor t^a\rfloor,\ 0<a<1/2\).
-* At \(R=b\) and \(r=\lfloor b/(\log t)^{1/4}\rfloor\ge2\),
+* At \(r=b,\ R=\lceil b(\log t)^{1/3}\rceil\) under (1), including \(m\ge100L\lceil b(\log t)^{1/3}\rceil\), the conditional cost beyond the cap information is at most \(C V_{\rm sp}/b^3+C b^2\bar E/t\). In particular the temperature condition holds eventually for every fixed \(b=\lfloor t^a\rfloor,\ 0<a<1/2\).
+* At \(R=b\) and \(r=\lfloor b/(\log t)^{1/4}\rfloor\ge2\), requiring \(b\ge2(\log t)^{1/4}\),
 \[
       \Gamma(\theta)\le2K(b;m,t)+ C V_{\rm sp}\log t/b^3
                 \quad\left(\theta\ge C_0 b^2/(t\sqrt{\log t})\right). \tag{3}
@@ -41,7 +41,7 @@ The second term of (3) per site has order \(t^{-3/2}(\log t)^{11/2}\) at \(b=\lf
 
 Write the slab at times \(0,\ldots,H=2b\), with fixed spatial caps \(U^-,U^+\). An edge \(i\) is free if temporal or interior spatial, and \(\mathcal B\) is the list of all free links. Use \(W_i\) for the comparison field repeating \(U^-\) at every level including the top, with identity temporal links. For a spatial site \(s\), let \(P_{s,j}\) be the product of temporal links from the bottom to level \(j\), and \(g_s=P_{s,H}\).
 
-Use the spatial anchor grid with spacings in \([b,2b]\) from YM-R343 and the separate spatial patch grid of spacings in \([L R,2 L R]\). Set
+Use the spatial anchor grid with spacings in \([b,2b]\) from YM-R343 and the separate spatial patch grid of spacings in \([L R,2 L R]\). For YM-R336 Section 4 use the patch between the two neighboring grid vertices on every coordinate, enlarged by four sites at each end. Thus each side is between \(2LR\) and \(4LR+8\le5LR\), and lies within radius \(3LR\) of its vertex. Exchanges within this lift have sides at most \(5LR\) and fit the local witness. Use the unique short displacement lifts and a single fixed coordinate order for runs throughout. Every sphere net is fixed and finite. It is evaluated at the current quaternion. The centers \(c_p,V_i\) identified by the record stay fixed, including during chart differentiation. Set
 \[
      \eta=\epsilon_0/R,\qquad
      \delta=\lambda b\eta,\qquad
@@ -58,7 +58,7 @@ For any specified link, anchor, vertex or patch, use a deterministic local witne
                         |U_{\partial\mathcal R}-1|\le\tau\sqrt{p q}.
                                                                          \tag{6}
 \]
-The number of entries is at most \(C_L R^6\), by counting starting vertices and side lengths. Every side lies within its own period. YM-R338 (2) gives failure probability at most \(C t^{-30}\) for each such specified witness after increasing \(M\). This uses only \(R\le C\sqrt t\) and the unconditional ordinary periodic law. The bound also controls rectangles of \(W\), since the mixed ones for \(W\) have identity product and its spatial ones are those on the bottom. We use no simultaneous event over the whole physical torus.
+With \(M\) large enough the individual tail is at most \(C_L t^{-30}R^{-6}\) by YM-R338 (2) and \(R^6\le C t^3\). This applies in space and in mixed directions with temporal length at most \(2b<m\). The number of entries is at most \(C_L R^6\), by counting starting vertices and side lengths. Every side lies within its own period. YM-R338 (2) gives failure probability at most \(C t^{-30}\) for each such specified witness after increasing \(M\). This uses only \(R\le C\sqrt t\) and the unconditional ordinary periodic law. The bound also controls rectangles of \(W\), since the mixed ones for \(W\) have identity product and its spatial ones are those on the bottom. We use no simultaneous event over the whole physical torus.
 
 ### 2. Interpolate two fields on nested grids
 
@@ -99,7 +99,7 @@ For sufficiently small \(h(d_0+\tau)\), (8) gives \(|Z|\ge3/4\) throughout, and
                    d_k\le 2(d_0+C_1 k\tau),\qquad
                    d_K\le C(d_0+\tau\log(2h)).                      \tag{10}
 \]
-Indeed on the inductive bounds the sum of the denominator losses up to any step is bounded by
+Nesting puts each child edge in a closed parent. Directions at unit length between old vertices need no change. Write \(\ell_i=C_2 h_i^2(d_i+\tau)^2\). Prove simultaneously \(d_j\le\prod_{i<j}(1-\ell_i)^{-1}(d_0+C_1j\tau)\) and \(\sum_{i<j}\ell_i\le(\log 2)/2\). Indeed on the inductive bounds the sum of the denominator losses up to any step is bounded by
 \(C h^2\sum_{k\ge0}4^{-k}(d_0+(k+1)\tau)^2\le C' h^2(d_0+\tau)^2\).
 Choose this small enough that the product of the inverse denominators is at most two, also ensuring the asserted lower bound in (8). Unrolling (9) proves the induction even when \(d_0\) is much larger than \(\tau\).
 
@@ -126,7 +126,7 @@ The averaged choice is significant for derivatives. Given the caps, the \(g_s\)'
 \]
 The sum of the squared free derivatives of the amplitudes of a single anchor is at most \(C/(b^2\delta^2)\) on **every** field. The direct product \(g_p\) has the bound \(C H/\delta^2\) for its sampled amplitudes. The latter cost can be too large after multiplication by \(b^2/t\) on the range (1).
 
-The anchor entropy proof of YM-R343 Section 2 still works. Predict a neighboring anchor by transporting the preceding center along the two straight cap edges. The true transport discrepancy is bounded by \(C b\tau\) using one full rectangle. Equation (12) at the two anchors then puts the new center within \(C\delta\) of the prediction, except on a set of probability at most \(C t^{-30}\) under the original law, uniformly for supported choices. The witnesses may be taken in the single specified box for that pair, since both half-open blocks and the connecting path are within \(4b\) per coordinate. The separated net has only a bounded number of centers in this ball, and the special symbol adds at most one. Along a rooted spanning tree of the grid the first symbol costs \(C(1+\log(R/b))\) and each subsequent one costs at most \(C+C t^{-30}\log t\) by revealing the success bit and using the full alphabet only on failure. This uses unconditional failure probabilities averaged over the actual prior histories. As \(m\ge100 L R\), the total is at most \(C V_{\rm sp}/b^3\).
+The anchor entropy proof of YM-R343 Section 2 still works. Predict a neighboring anchor by transporting the preceding center along the two straight cap edges. The true transport discrepancy is bounded by \(C b\tau\) using one full rectangle. Equation (12) at the two anchors then puts the new center within \(C\delta\) of the prediction, except on a set of probability at most \(C t^{-30}\) under the original law, uniformly for supported choices. The witnesses may be taken in the single specified box for that pair, since both half-open blocks and the connecting path are within \(4b\) per coordinate. Count success by the center lying within \(C\delta\) of that predictor. This uses only the caps and revealed symbols and changes no history amplitude. The binary entropy of failure is averaged by concavity, and the full net has size at most \(C(R/(\lambda\epsilon_0 b))^3\). The separated net has only a bounded number of centers in this ball, and the special symbol adds at most one. Along a rooted spanning tree of the grid the first symbol costs \(C(1+\log(R/b))\) and each subsequent one costs at most \(C+C t^{-30}\log t\) by revealing the success bit and using the full alphabet only on failure. This uses unconditional failure probabilities averaged over the actual prior histories. As \(m\ge100 L R\), the total is at most \(C V_{\rm sp}/b^3\).
 
 ### 4. Interior frames, the top cap and normalization failures
 
@@ -156,9 +156,9 @@ by the choices of \(\lambda\) and the threshold in (5). In particular every spec
 
 #### 4.1. Free derivatives of the sequential choices
 
-At fixed caps and a fixed branch history, normalizations used with positive probability have \(|Z|>1/2\). The top is fixed as proved above. A path product \(U_{v,z}\) involves \(O(b)\) distinct links and its squared Hilbert–Schmidt derivative is at most \(C b\). If the largest derivative norm of the old frames on a supported prefix is \(D_k\), then the derivative of (7) has norm at most \(D_k+C\sqrt b\), using the sum of the weights. The normalization has operator derivative at most 2 and the fallback derivative norm is at most \(C\sqrt b\). Therefore
+At fixed caps and a fixed branch history, normalizations used with positive probability have \(|Z|>1/2\). The top is fixed as proved above. A path product \(U_{v,z}\) involves \(O(b)\) distinct links and its squared Hilbert–Schmidt derivative is at most \(C b\). If the largest operator derivative norm of the old frames on a supported prefix is \(D_k\), then the derivative of (7) has norm at most \(D_k+C\sqrt b\), using the sum of the weights. The normalization has operator derivative at most 2 and the fallback derivative norm is at most \(C\sqrt b\). Therefore
 \[
-                    D_{k+1}\le2D_k+C\sqrt b,\qquad
+                    D_{k+1}\le2D_k+2C\sqrt b,\qquad
                     D_0=0,\qquad D_K\le C b^{3/2}.                  \tag{14}
 \]
 Here the interior depth is \(K=\lceil\log_2(2b)\rceil\). The same bound holds for the derivatives of \(Z\) and each transformed \(A_i\). No estimate of the derivative as a function of the discrete anchors is used.
@@ -209,11 +209,12 @@ Specifically let \(\gamma_d\) be the unweighted prior chart measure of mass \(m_
 \[
          \nu=p_d\gamma_d/P_d,\qquad
          \omega=\gamma_d/m_d,\qquad
-                      D_{\rm KL}(\nu\Vert\omega)\le-\log P_d .
+                      D_{\rm KL}(\nu\Vert\omega)
+                       =\int\log(p_dm_d/P_d)\,d\nu\le-\log P_d .
 \]
 At the same fixed caps and record, let \(Y\) be the list (17) in YM-R343. It observes \(u_{\mathcal F}\) with independent scalar noise variance \(1/(K_0 t)\), then all successive linear means \(\mathcal M_s u\) at scales \(s\) from \(R\) to \(r\) by ceiling-halving, with independent scalar variances \(s^2/(K_0 t)\), stopping exactly at \(r\). Here \(K_0\) is the fixed large constant of that comparison. The background, fixed top and maps are held unchanged through every observation. The channel from \(u\) is identical under both laws. The hypotheses of YM-R343 (9) hold by the same patch tests, \(R\eta=\epsilon_0\) small and (1) here implying \(t\ge A R^2\) for large \(A\).
 
-The initial observations of \(\mathcal F\) and the means at \(R\) cost at most \(C V_{\rm sp} R^{-3}\log t\) by (15) and the Gaussian scalar variance bound, since the means have at most \(C V_{\rm sp}/R^3\) rows with magnitude at most \(C R^2\) each. At the finer stages YM-R343 (19)–(22) apply. In brief, the preceding comparison posterior has curvature \(c t/s_{\rm prev}^2\) on the same convex domain, the next mean map has norm at most one and the next noise variance is \(s^2/(K_0 t)\) with \(s_{\rm prev}\le2s\). Therefore the next output, centered by its comparison conditional predictor and divided by its noise standard deviation, has a conditional squared exponential moment bounded by \(e^{C d_s}\) for a fixed small exponent, where \(d_s\) is its row count. These output quantities are measurable through their respective stages, so the exponential moment iterates. Data processing bounds the divergence of the entire output law by \(-\log P_d\). The entropy inequality transfers the sum of squared prediction errors to the actual law at this one divergence cost. Gaussian comparison at the same noise covariance then bounds the actual label information of the refinements. The summed row count is at most \(C V_{\rm sp} b/r^4\), and the average divergence cost is at most \(H(D\mid\mathcal C_b)\) by (15). Hence
+The initial observations of \(\mathcal F\) and the means at \(R\) cost at most \(C V_{\rm sp} R^{-3}\log t\) by (15) and the Gaussian scalar variance bound, since the means have at most \(C V_{\rm sp}/R^3\) rows with magnitude at most \(C R^2\) each. These are second-norm normalized sums, so the variance-to-noise ratio is at most \(C K_0tR^2\). Each costs at most \(\tfrac12\log(1+C K_0tR^2)=O(\log t)\). This uses (1) and does not need uniformly bounded averages in that normalization. At the finer stages YM-R343 (19)–(22) apply. In brief, the preceding comparison posterior has curvature \(c t/s_{\rm prev}^2\) on the same convex domain, the next mean map has norm at most one and the next noise variance is \(s^2/(K_0 t)\) with \(s_{\rm prev}\le2s\). Therefore the next output, centered by its comparison conditional predictor and divided by its noise standard deviation, has a conditional squared exponential moment bounded by \(e^{C d_s}\) for a fixed small exponent, where \(d_s\) is its row count. These output quantities are measurable through their respective stages, so the exponential moment iterates. Data processing bounds the divergence of the entire output law by \(-\log P_d\). The entropy inequality transfers the sum of squared prediction errors to the actual law at this one divergence cost. Gaussian comparison at the same noise covariance then bounds the actual label information of the refinements. The summed row count is at most \(C V_{\rm sp} b/r^4\), and the average divergence cost is at most \(H(D\mid\mathcal C_b)\) by (15). Hence
 \[
          I(A:Y\mid\mathcal C_b,D)
              \le C V_{\rm sp}\left(\frac{\log t}{R^3}
