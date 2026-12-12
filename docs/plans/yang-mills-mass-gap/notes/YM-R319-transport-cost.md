@@ -20,7 +20,7 @@ For the Gaussian \(g_{\mathcal U}\) of precision \(tQ\) conditioned on this same
                    D_{\rm KL}(g_{\mathcal U}\Vert\nu_{\mathcal U})
                                   \le C W/t .                       \tag{2}
 \]
-The constants may depend on \(e,a,B,c\), the number of components and the local bounds. The improvement over YM-R316 (2) is the upper comparison. It pays a squared gradient in the **reference Gaussian**. There the two remaining Gaussian factors of a quadratic coordinate multiply inside a single Fourier convolution with the Green kernel.
+Only the displayed direction of relative entropy is asserted. Both domains are invariant under \(v\mapsto-v\). The constants may depend on \(e,a,B,c\), the number of components and the local bounds. The improvement over YM-R316 (2) is the upper comparison. It pays a squared gradient in the **reference Gaussian**. There the two remaining Gaussian factors of a quadratic coordinate multiply inside a single Fourier convolution with the Green kernel.
 
 ## Labels
 
@@ -30,7 +30,7 @@ The constants may depend on \(e,a,B,c\), the number of components and the local 
 
 ### 1. A transport inequality on the ellipsoid
 
-Write \(E_0(w)=t\langle w,Qw\rangle/2\) and \(V(v)=t(S(v)-S(0))-B\|v\|_2^2\). Use the full ellipsoid \(\mathcal B\) in this section. With \(A\) large, \(V''\succeq\kappa tD\) there for \(\kappa=c/2\), since \(\|D^{-1}\|\le C b^2\). Write \(G_{\mathcal B}=\int_{\mathcal B}e^{-E_0}\), and let \(\mathbb E_0\) be expectation under its normalized density. Then
+Write \(E_0(w)=t\langle w,Qw\rangle/2\) and \(V(v)=t(S(v)-S(0))-B\|v\|_2^2\). Use the full ellipsoid \(\mathcal B\) in this section. With \(A\) large, \(V''\succeq\kappa tD\) there for \(\kappa=c/2\), since \(\|D^{-1}\|\le C b^2\) and we impose \(t\ge4BC b^2/c\) as well as the Gaussian probability bound after (5). Write \(G_{\mathcal B}=\int_{\mathcal B}e^{-E_0}\), and let \(\mathbb E_0\) be expectation under its normalized density. Then
 \[
  \log\frac{\int_{\mathcal B}e^{-V}}{G_{\mathcal B}}
        \le \mathbb E_0(E_0-V)
@@ -52,7 +52,7 @@ Since the Jacobian is triangular with positive diagonal, \(\log\det T'\le {\rm d
 \]
 To verify it, integrate first on \(r\mathcal B\), \(0<r<1\), with the same normalized Gaussian density. The exterior unit normal \(n\) at \(w\in\partial(r\mathcal B)\) supports \(\mathcal B\) at \(w/r\). Thus
 \(\langle T(w)-w,n\rangle\le(r^{-1}-1)\langle w,n\rangle\).
-The upper bound on the boundary integral tends to zero at every fixed finite dimension. The trace \({\rm div}\,T\) is nonnegative, so monotone convergence applies to it, and the other volume terms have limits by boundedness. This proves (4) without assuming boundary differentiability of the transport. Finally use
+For normalized density \(\rho_0\), the integral of \(\langle w,n\rangle\rho_0\) on this boundary equals \(\int_{r\mathcal B}(q-\langle w,\nabla E_0\rangle)\rho_0\le q\). The upper bound on the boundary integral thus tends to zero at every fixed finite dimension. The trace \({\rm div}\,T\) is nonnegative, so monotone convergence applies to it, and the other volume terms have limits by boundedness. This proves (4) without assuming boundary differentiability of the transport. Finally use
 \[
        V(T)\ge V(w)+\langle\nabla V(w),T-w\rangle
                              +(\kappa t/2)\|D^{1/2}(T-w)\|^2
@@ -66,7 +66,7 @@ Put \(F=S-S(0)-\langle v,Qv\rangle/2\). The linear term vanishes by translation 
  \mathbb E_g\|v\|_2^2+\mathbb E_g\langle v,Dv\rangle\le C W/t,
  \qquad \mathbb E_g |v_\alpha|^{2k}\le C_k t^{-k}                   \tag{5}
 \]
-for each ambient scalar coordinate \(\alpha\). These follow from \(Q\succeq cD\), \({\rm Tr}\,D^{-1}\le C W\), the bounded diagonal of the extended inverse and Gaussian moments. Each domain in the Result therefore has probability at least \(1-CW/t\ge1/2\). Even nonnegative moment bounds can be used under either restriction with a factor two. Symmetry eliminates the cubic Taylor term in the mean of \(F\), and bounded incidence gives a remaining error \(C\sum_\alpha |v_\alpha|^4\). Hence
+for each ambient scalar coordinate \(\alpha\). These follow from \(Q\succeq cD\), \({\rm Tr}\,D^{-1}\le C W\), the bounded diagonal of the extended inverse in dimension four and Gaussian moments. Each domain in the Result therefore has probability at least \(1-CW/t\ge1/2\). Even nonnegative moment bounds can be used under either restriction with a factor two. Symmetry eliminates the cubic Taylor term in the mean of \(F\), and bounded incidence gives a remaining error \(C\sum_\alpha |v_\alpha|^4\). Hence
 \[
        |\mathbb E_0(E_0-V)|\le C W/t .
 \]
@@ -101,7 +101,7 @@ Let \(\lambda_k=4\sum_i\sin^2(\pi k_i/N_i)\), \(P(k)=1/\lambda_k\) for \(k\ne0\)
       ={\bf1}_{k=l}\Sigma_{ij}(k),\qquad
               0\preceq\Sigma(k)\preceq C t^{-1}P(k) I .
 \]
-Without conjugation the matching condition is \(k=-l\), by reality. For \(k\ne0\),
+In particular \(|\Sigma_{jl}(k)|^2\le\Sigma_{jj}(k)\Sigma_{ll}(k)\). Without conjugation the matching condition is \(k=-l\), by reality. For \(k\ne0\),
 \[
        \widehat Y(k)=W^{-1/2}\sum_p c_{k,p}
                           \widehat v_j(p)\widehat v_l(k-p),
@@ -122,7 +122,7 @@ For the first inequality use Hölder with three factors, each the square root of
 
 ### 4. Both domains and the entropy direction
 
-Equations (3) and (5)–(7) give the upper bound with \(V\) on the full ellipsoid. This controls either domain and every permitted \(R\). For the lower bound take expectation under the Gaussian conditioned on the desired domain, use \(\log\Pr_g(\mathcal U)\ge -C W/t\) and Jensen on \(\exp[-t F+R]\). The mean exponent has absolute value at most \(C W/t\) by the same symmetry and moment calculation as in Section 2. This proves (1). In fact
+Equations (3) and (5)–(7) give the upper bound with \(V\) on the full ellipsoid. Indeed \(Z_{\mathcal U}\le\int_{\mathcal B} e^{-V}\) and \(G_{\mathcal B}\le G\), so this controls either domain and every permitted \(R\). For the lower bound take expectation under the Gaussian conditioned on the desired domain, use \(\log\Pr_g(\mathcal U)\ge -C W/t\) and Jensen on \(\exp[-t F+R]\). The mean exponent has absolute value at most \(C W/t\) by the same symmetry and moment calculation as in Section 2. This proves (1). In fact
 \[
  D_{\rm KL}(g_{\mathcal U}\Vert\nu_{\mathcal U})
      =\log(Z_{\mathcal U}/G)-\log\Pr_g(\mathcal U)
@@ -136,4 +136,4 @@ GAP: the comparison is on a single translation-invariant linear slice with unifo
 
 ## Resume here
 
-Use (1) at each constant background for which the slice Hessian is uniformly comparable to the ordinary Laplacian and the actual Jacobian satisfies the two-sided log bound. Keep separate estimates for the volume of the remaining backgrounds.
+Use (1) at each constant background with a uniform lower bound by \(cD\) throughout the ellipsoid, the stated local derivative bounds, and a two-sided log-Jacobian bound with \(B\) independent of the volume. Keep separate estimates for the volume of the remaining backgrounds.
