@@ -248,7 +248,7 @@ Conversely put \(b=2h+1\) and \(d=m/2-b>0\). The two strings are obtained by sep
 \[
  \frac{T^b(a_1,a_2)T^d(a_2,a_3)T^b(a_3,a_4)T^d(a_4,a_1)}{Z_m}.
 \]
-Apply the positive semidefinite diagonal bound to each factor of length \(d\). The resulting product majorant across the two pairs integrates to at most \((\|T\|^b Z_d)^2/Z_m\) by the operator norm. Divergence to its normalization bounds their mutual information from above. Since \(1\le s_{2d}\le s_d\), YM-R165 gives
+Apply the positive semidefinite diagonal bound to each factor of length \(d\). The resulting product majorant across the two pairs integrates to at most \((\|T\|^b Z_d)^2/Z_m\) by the operator norm. Divergence to its normalization bounds their mutual information from above. Drop \(-2\log s_m\le0\) in the upper bound. Since \(1\le s_{2d}\le s_d\), \(\log s_d\le2\log s_d-\log s_{2d}=K(d;m)\) on spatial periods \(2m\). Apply YM-R165 to this last quantity at \(u\le d\) to get
 \[
                   2I(S_X;S_Y)
             \le4\log s_d-2\log s_m
@@ -256,7 +256,7 @@ Apply the positive semidefinite diagonal bound to each factor of length \(d\). T
 \]
 Here \(K_u(t)\) uses time \(u\) and spatial periods \(2u\) at the original coupling.
 
-As \(M\to\infty\), require a fixed positive integer length multiplier before frequency. Either \(k(S_X,S_Y)\le1/40\) or \(I(S_X;S_Y)\le1/80\) implies the physical six-percent condition \(50Z_m^2\le53Z_{2m}\). Conversely a physical hit at \(m_0\ge512\) has \((1699/100)K_{m_0}\le99/100\). At \(m=6j m_0\), \(u=m/3\), with \(j\) a sufficiently large fixed integer, eventually \(u\le d\). YM-R134L gives \((1699/100)K_u(t)\le(99/100)^{2j}\). The multiplier in (20) is fixed, so both string tests hold. This proves equivalence after a fixed change of length. In particular one can require an even multiplier for the string tests.
+As \(M\to\infty\), require a fixed positive integer length multiplier before frequency. Either \(k(S_X,S_Y)\le1/40\) or \(I(S_X;S_Y)\le1/80\) implies the physical six-percent condition \(50Z_m^2\le53Z_{2m}\). Conversely a physical hit at \(m_0=L_0M\ge512\) on the same mesh has \((1699/100)K_{m_0}\le99/100\). At \(m=6j m_0\), \(u=m/3\), with \(j\) a sufficiently large fixed integer, eventually \(u\le d\). YM-R134L gives \((1699/100)K_u(t)\le(99/100)^{2j}\). The multiplier in (20) is fixed, so both string tests hold. For example \(j=600\) suffices by \((99/100)^{600}\le1/400\) from YM-R168. This proves equivalence after a fixed change of length. In particular one can require an even multiplier for the string tests.
 
 ### 7. Why the exact alphabet cannot be finite
 
