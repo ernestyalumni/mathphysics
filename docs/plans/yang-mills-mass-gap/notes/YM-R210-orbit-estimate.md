@@ -17,14 +17,14 @@ For \(0<U\le 288^{-2}\), every \(q\ge0\) and any Wilson coupling \(t\ge0\),
        &\ \le\ C V\big[A^2 U^4+U z(U)^{2R_*}\big].
  \end{split}                                                        \tag{1}
 \]
-The second term allows paths reaching the periodic exterior. The bound (1) alone also covers the smaller even periods \(4\le\ell<16\) by YM-R207 (1), since \(R_*\le3\) there and \(U^4\le U z(U)^{2R_*}\). On the physical trajectory \(m=LM\), spatial periods \(2m\) and \(t\sim a\log M,\ a>0\), the plaquette bound gives \(A\le C/t\). In fact, for an absolute \(u_*>0\) and all sufficiently large physical boxes,
+The second term allows paths reaching the periodic exterior. The bound (1) alone also covers the smaller even periods \(4\le\ell<16\) by YM-R207 (1), since \(R_*\le3\) there and \(U^4\le U z(U)^{2R_*}\). On the physical trajectory \(m=LM\), spatial periods \(2m\) and \(t\sim a\log M,\ a>0\), the plaquette bound gives \(A\le C/t\). In fact, for an absolute \(u_*>0\) and all sufficiently large physical boxes along the given trajectory,
 \[
                \overline B_U(0)\asymp V U^4/t^2
                                   \qquad (0<U\le u_*).              \tag{2}
 \]
 The positive lower bound here concerns zero heat time only.
 
-At positive heat time, or for prediction from \(Y\), the exact score can be replaced by a function of a list of contractible loops of length at most 14 in a box of radius \(C_0\log m\), at arbitrarily small inverse-polynomial error in the **total** test for a suitable fixed \(C_0\). The posterior and heat operator in this assertion are still the original gauge-averaged ones. Section 7 specifies a sufficient estimate on the loop functions that is open.
+At positive heat time, or for prediction from \(Y\), the exact score can be replaced by a function of a list of contractible loops of length at most 14 in a box of radius \(C_0\log m\), at arbitrarily small inverse-polynomial error in the **total** test with \(C_0\) chosen according to the requested power. The posterior and heat operator in this assertion are still the original gauge-averaged ones. Section 7 specifies a sufficient estimate on the loop functions that is open.
 
 ## Labels
 
@@ -101,7 +101,7 @@ In fact the connection event in section 2 depends only on the choices of factors
 \]
 so the absolute first and second derivatives divided by the factor are at most \(C(1+r_f)D\) and \(C(1+r_f)^2D^2\). At zero tilt the active term vanishes identically. This is the reason for the smaller constant in (4). The same bounds hold for ordinary link factors, and inactive factors are fixed. Products and their normalizers therefore have relative derivative bounds \(C D M_R\) and \(C D^2 M_R^2\), also for the reciprocal normalizers by differentiation. The two endpoint observables have norm one and derivatives bounded by \(D,D^2\). Thus the differentiated integral is bounded by \(C D^2 M_R^2\) times the original event probability, proving (6).
 
-Each local score is invariant under simultaneous conjugation of all background links. Its first derivative at the all-identity field vanishes since a linear functional of the imaginary link tangents invariant under every simultaneous rotation is zero, as seen by averaging the tangents. Write \(\mathbf1\) for the all-identity field. Taylor's formula in \(v\) consequently bounds
+Each local score is invariant under simultaneous conjugation of all background links with \(\theta\) held fixed. Indeed replacing \(x_{vw}\) by \(c x_{vw}c^{-1}\) is absorbed by changing every integration variable \(g_v\) to \(g_v c\). This preserves the group measure and includes the marked observable as well as the exponent. Its first derivative at the all-identity field vanishes since a linear functional of the imaginary link tangents invariant under every simultaneous rotation is zero, as seen by averaging the tangents. Write \(\mathbf1\) for the all-identity field. Taylor's formula in \(v\) consequently bounds
 \[
              |\Delta_R(x(1))-\Delta_R(\mathbf1)|
                             \le C D^2 M_R^2 H_{R-1}(\theta).          \tag{7}
@@ -170,7 +170,7 @@ We used \(\sum_{r\ge5}r^{10}z^{r-1}\le C z^4\). Squaring the first bound, summin
        \big|\sqrt{\mathcal D_U(K)}-\sqrt{\mathcal D_U^{\rm cub}(K)}\big|
            \le C\sqrt V\big[A U^{5/2}+\sqrt U\,z(U)^{R_*}\big].       \tag{13}
 \]
-This is an absolute estimate uniform in volume, with the full cost of the \(3V\) links. The observation, centering and contraction on the right-hand comparison still use the actual posterior. On physical boxes the right side is \(o(1)\) up to \(U=o(t^{2/5}m^{-3/5})\). On that longer interval one would still have to bound the cubic test.
+This is an absolute estimate with a volume-independent constant and the full cost of the \(3V\) links. The observation, centering and contraction on the right-hand comparison still use the actual posterior. On physical boxes the right side is \(o(1)\) up to \(U=o(t^{2/5}m^{-3/5})\). On that longer interval one would still have to bound the cubic test.
 
 No claim about torus holonomies entered (8). Beyond the last embedded chart one uses (5), with all paths in the common graph counted before they reach its boundary. There is a reason to allow a separate term. Consider the all-identity field and another obtained by flipping a center seam. They have identical plaquettes. Along one simple straight winding of length \(l\) crossing the seam, take one edge \(e\) unobserved in the tilt, put tilt \(\varepsilon\) in the real coordinate of every other edge of that winding and set the rest to zero. In the real component of \(b_{\theta,e}\) the coefficient of \(\varepsilon^{l-1}\) is the real winding divided by \(4^{l-1}\). Indeed only a list containing the entire cycle can depend on its holonomy, and with one occurrence of \(e\) the vertex parities force one occurrence of every other edge at this order. The same Haar projection as in section 4 has tensor squared norm \(4^{l-1}\), and the all-real coefficient is one. Thus a pointwise estimate solely in terms of plaquette prices on the torus would miss actual field dependence. This example gives no lower bound on the physical probability of any prescribed background.
 
@@ -178,7 +178,7 @@ No claim about torus holonomies entered (8). Beyond the last embedded chart one 
 
 For \(t\ge1\) with \((\log t)/m\) bounded, the one-face exponential moment of YM-R207 section 3 gives \(A\le C/t\). Indeed \(y^4\le C e^{y/2}\) for \(y\ge0\). Along the stated physical trajectory we may eventually take the common bound \((\log t)/m\le1\). This proves the required estimate on \(A\) with an absolute constant.
 
-We show that the centered cubic term has joint \(L^2\) norm at least \(c\,u^{3/2}/(1+t)\). Given the tilt and all representative links except \(x_e\), write \(W_p=x_e\cdot d_p\) for each incident plaquette, with \(d_p\) a unit four-vector determined by the other links. Therefore
+We show that the centered cubic term has joint \(L^2\) norm at least \(c\,u^{3/2}/(1+t)\). Given the tilt and every other link of the **four-dimensional** representative field except \(x_e\), write \(W_p=x_e\cdot d_p\) for each incident plaquette, with \(d_p\) a unit four-vector determined by the other links. Therefore
 \[
     L_e(\theta,x)=D_e x_e,\qquad
     D_e=\frac1{64}\sum_{p\ni e}
@@ -191,7 +191,7 @@ The conditional density of \(x_e\) is an ordinary Wilson link tilt of strength a
 \]
 To check the ordinary link estimate, at strength \(a\le2\) use bounded density ratios to Haar. At \(a>2\), orient the first coordinate \(v\) along the tilt. The density of \(w=a(1-v)\) is proportional on \([0,2a]\) to \(e^{-w}\sqrt{w(2-w/a)}\), by the sphere area formula. Its normalizer is bounded above, and each of \([1/4,1/2]\) and \([1,3/2]\) has probability bounded below. Hence \(\operatorname{Var}v\ge c/a^2\) by taking two independent draws, and each perpendicular variance is \(\mathbb E(1-v^2)/3\ge c/a\). Symmetry removes cross terms. This proves (14).
 
-Now compute an expectation under the full representative and noise law, conditioning on the representative and the latent rotations. The factor \(e^{-2r_e}\) is independent of the other observed links and has expectation bounded below for \(u\le1\), for example by restricting \(|G_e|\le1\). The part of \(D_e\) cubic in the centered Gaussians replaces each of its three tilt factors by \(\sqrt u\,G_f\). Those three links are distinct, so this part is orthogonal to all terms of smaller total degree. The contributions for distinct plaquettes are orthogonal as well, since there is a complementary edge occurring only once. The sum of their expected squared Frobenius norms equals
+Now compute an expectation under the full representative and noise law, conditioning on the representative and the latent rotations. The factor \(e^{-2r_e}\) is independent of the other observed links and has expectation bounded below for \(u\le1\), for example by restricting \(|G_e|\le1\). The part of \(D_e\) cubic in the centered Gaussians replaces each of its three tilt factors by \(\sqrt u\,G_f\). Those three links are distinct, so this part is orthogonal to all terms of smaller total degree. The contributions for distinct plaquettes are orthogonal as well, since there is a complementary edge occurring only once. The sum of the expected squared Frobenius norms of just the cubic-in-Gaussian parts equals
 \[
                     \frac{4\cdot64}{64^2}\,u^3=\frac{u^3}{16}.
 \]
@@ -224,7 +224,7 @@ For each fixed \(\theta\) the free-box score is a function of the gauge orbit of
       \operatorname{Re}(a X_f b X_f^{-1}),\qquad
        a\in\{p_x,q_x,p_xq_x\},\quad b\in\{p_y,q_y\}.
 \]
-They recover both transported vectors by their dot products with this basis, hence the adjoint link in the two frames. Choose measurable quaternion lifts of the rotations. The signs of the elementary plaquette real parts, nonzero almost surely, determine the required products of the missing signs on each face. Two solutions differ by a closed sign cochain, a vertex gauge since the entire cubical box is contractible. One can choose the first consistent sign assignment in a finite ordering. This recovers the gauge orbit. There are \(O(R^3)\) real traces in the list and each is a contractible walk of length at most 14. No winding signs occur in this local reconstruction. It is the uncentered score at a fixed observation that only uses the local data. Centering still uses the full posterior.
+They recover both transported vectors by their dot products with this basis, hence the adjoint link in the two frames. Choose measurable quaternion lifts of all the recovered rotations. **Also include \(\operatorname{Re}U_p\) for every elementary face of the free box**, in all three planes, in the recorded list. This adds \(O(R^3)\) loops of length four. The face values are nonzero almost surely. Compare them to the corresponding oriented products of the chosen lifts to determine the required products of the missing central signs. Using only the two planes chosen for the frames would leave the third plane unchecked. Two solutions differ by a closed sign cochain, a vertex gauge since the entire cubical box is contractible. One can choose the first consistent sign assignment in a finite ordering. This recovers the gauge orbit. There are \(O(R^3)\) real traces in the list and each is a contractible walk of length at most 14. No winding signs occur in this local reconstruction. It is the uncentered score at a fixed observation that only uses the local data. Centering still uses the full posterior.
 
 For one quantitative sufficient condition, write \(\mathcal L_{e,r}\) for the sigma field generated by this list in \(Q_r\) around \(e\). It also determines smaller-box scores since the recovered larger orbit restricts to a smaller orbit. Define
 \[
