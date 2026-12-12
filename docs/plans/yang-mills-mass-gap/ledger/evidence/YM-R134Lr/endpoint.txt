@@ -1,0 +1,7 @@
+c371b9688e7b83b58a339d7a3d32fefbcb663c061a4d03f912a896b83603457e  RawEndpoint.lean
+'YMR134.Audit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.full_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.endpoint_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR134.Audit.endpoint_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED RawEndpoint
+PASS 27 files
