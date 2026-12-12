@@ -11,10 +11,10 @@ from sys import argv
 PRESSURE = "6fbd24ea6f65c31a3eb353fb17103277adc49494ae56f9c244437968d222f8f9"
 SIGNED = "692200f1ee59a0c3b57a1b4c4880c307a093c0f5d8b2452acf023d226af5c847"
 EXTRA = {
-    "OnlyCubes": "40c980cd2fb684206d8b1fb881c7089f2ec35f840a69f5299a0598a8501fdc7a",
-    "AllRectangles": "23e34f16ac28fbb4c61bda4485bbfc850180a883b8ec3e8e64d8b240d94aba03",
-    "CubeAction": "de042663f3c4046305e10b74f436cc504930654cc1482b1e9edfc529b3ee7ace",
-    "Eventually": "39e427df89acc0d3e4f74dadfe24cb112c04ea7c11a1df94ef4a087488afd595",
+    "OnlyCubes": "9c89bbc2c2dd0c8b3e4290ac0c1a21f005f8069404e31a4217275383b12e2be6",
+    "AllRectangles": "a7c2610ba0a270c63e95ae97dec0eecbcb89e000c40de97e0cecd407959992ba",
+    "CubeAction": "5c8aecf3b0647a46826546c83396dcdfe6d5c6bb51d7b2ab8e780e020d652fc0",
+    "Eventually": "536c89efebb02edf65f9952bae2dba5a9d96c1186f7d7f3f0619923fe6a38491",
 }
 
 
