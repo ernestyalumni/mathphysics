@@ -158,6 +158,12 @@ we have
 \]
 The smoothed part has mean zero and is bounded by its maximum gradient times the diameter. For the complement use the multiplier \((1-C_r)D^{-1}d^*\) on \(d\xi\) with \(D=d^*d\). A smooth dyadic shell of radius \(s\gtrsim r\) has kernel bounded by \(C s^3(1+s d)^{-6}\) by the argument of (8) with the order-minus-one symbol. Its first norm is \(O(s^{-1})\), and the shell norms sum to \(O(r^{-1})\).
 
+The scalar convolution \(C_r\) commutes with shifts and divergence, so preserves both the mean-zero condition and the slice. For \(Q_{x,i}={\rm Ad}(A_i)\xi_{x+i}\) and any fixed bilinear component of its product with \(v\), use
+\[
+             C_r(Qv)=Q C_r v+[C_r,Q]v .
+\]
+The bounds \(\|Q\|_\infty\le X,\ \|\nabla Q\|_\infty\le C A\) and (9) give \(C(X\|C_rv\|_\infty+r^{-1}V A)\) with \(V=\|v\|_\infty\). This is why the linear term does not cost the unsmoothed \(X V\).
+
 Write \(V=\|v\|_\infty,\ V_s=\|C_r v\|_\infty\), and denote the right side of (11) minus \(M_0(a)(\xi,w,h)\) by \(N\). For \(V\) small,
 \[
  \begin{aligned}
