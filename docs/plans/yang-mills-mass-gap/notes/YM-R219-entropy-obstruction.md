@@ -62,7 +62,13 @@ Consider the input event \(A=\{\theta_0\in H\}\) and the distant event \(B=\{q(\
              3^{n+1}\exp\{K+8(n+1)-J\epsilon_n\}=o(1).             \tag{4}
  \end{split}
 \]
-For the first inequality the all-high box has unnormalized mass \(3^{-(n+1)}e^{-K-8(n+1)}\). The second uses (2) at \(n\) and (3). For the third, \(\sum_{i<n}u_i(1-u_{i+1})\ge u_0-u_n\) by \(0\le u_i\le1\). On \(A\cap B^c\) this gives at least \(\epsilon_n\), and \(J\epsilon_n=n^{11/8}\) dominates \(K\) and \(n\).
+For the first inequality the all-high box has unnormalized mass \(3^{-(n+1)}e^{-K-8(n+1)}\). The second uses (2) at \(n\) and (3). For the third, \(\sum_{i<n}u_i(1-u_{i+1})\ge u_0-u_n\) by \(0\le u_i\le1\). On \(A\cap B^c\) this gives at least \(\epsilon_n\). In the conditional probability the normalizer cancels exactly. With integration against product **probability** Haar,
+\[
+  \mu(B^c\mid A)
+  =\frac{\int_{A\cap B^c} e^{-E}}{\int_A e^{-E}}
+  \le \frac{e^{-J\epsilon_n}}{3^{-(n+1)}e^{-K-8(n+1)}} .
+\]
+The numerator uses just the upper bound one on the product Haar mass of the event. Now \(J\epsilon_n=n^{11/8}\) dominates \(K\) and \(n\).
 
 Take the law \(\nu=\mu(\cdot\mid A)\). Its input divergence is \(\log(1/\mu(A))\). The divergence at \(\theta_n\) is at least the binary divergence on \(B\), hence at least
 \(\nu(B)\log(1/\mu(B))-\log 2\). By (4) and data processing,
