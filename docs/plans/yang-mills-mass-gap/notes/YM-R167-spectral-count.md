@@ -79,7 +79,13 @@ For the trial links the same word comparison applies. With \(\theta_i\) the hand
 \]
 The trial gauge is based. The actual roots are within \(C b^{-1/2} S^{1/4}\le C_A b^{1/2}l^{1/4}=o(b^{-2})\) in **unscaled** constant coordinates of a commuting quadruple. Indeed the largest-vector argument of YM-R162 applied to the handles costs \(C b^{1/2}S^{1/4}\), followed by the Lipschitz logarithm and division by \(N_i\). Bounded incidence in (3) bounds the change of the derivative by \(C|a^0-\tilde a|\) in operator norm. Hence (4) holds at the trial point.
 
-In exponential coordinates the derivative has a uniform Lipschitz bound in the scaled metrics, by the local formulas of YM-R162 section 2. Apply the contraction argument in a ball of radius \(c/b\) in mean-zero parameters. Composing the nonlinear remainder with the inverse in (4) gives Lipschitz constant at most \(C c<1/2\), covering an image ball of radius \(c'/b^2\). By (6) the full displacement \(u\) has norm \(O(bE)\). Using the last bound in (4) on the linear equation with remainder gives the stronger estimate
+We distinguish the **output** displacement \(y\) from the **parameter** displacement \(u=(\zeta,a-a^0,v)\). Center each link chart at its trial value. Undoing the tree gauge is an isometry and the componentwise logarithms on small balls are uniformly Lipschitz in the sum-of-squares norm. Consequently \(\|y\|\le C E=o(b^{-2})\) by (6), with no inverse factor. The parameter norm is \((\|\zeta\|^2+W|a-a^0|^2+\|v\|^2)^{1/2}\).
+
+In exponential coordinates the derivative has a uniform Lipschitz bound in these scaled metrics by YM-R162 section 2. The equation is \(y=D_m u+N(u)\), with \(N(0)=0\) and \(\|N'(u)\|\le C\|u\|\). On the parameter ball of radius \(c/b\), the map
+\[
+          u\longmapsto D_m^{-1}y-D_m^{-1}N(u)
+\]
+has Lipschitz constant \(C c<1/2\) for fixed small \(c\) and value of norm \(O(bE)=o(1/b)\) at zero. It maps the ball to itself. Thus the image contains the target and the resulting **parameter** displacement satisfies \(\|u\|\le2\|D_m^{-1}y\|=O(bE)\). The image ball of radius \(c'/b^2\) applies to \(y\), whereas \(u\) is in the parameter ball of radius \(c/b\). Use the last bound in (4) in \(u=D_m^{-1}(y-N(u))\) to obtain
 \[
        \|v\|+\sqrt W\,|a-a^0|\le C(E+\|u\|^2)=O(E)=o(b^{-2}).
 \]
@@ -110,7 +116,7 @@ in the direction \(d\) vanishes. A simultaneous color rotation by \(\pi\) about 
  |\operatorname{tr}(Q^{-1}Q'Q^{-1}Q')|
                          \le C W(1+b^2)
 \]
-by (7). For the log Jacobian use (5). The analogous trace terms for the possibly nonsymmetric matrix in (3) are \(O(W)\), by \(\|D_m^{-1}\|_{\rm HS}\le C\sqrt W\), bounded operator derivatives, dimension \(O(W)\) and the Hilbert–Schmidt trace inequality. These derivative bounds also hold in unit Euclidean \(v\) directions throughout \(\|v\|\le R\), since (4) persists and the local derivative tensors are bounded using maximum entries. It follows that at \(v=0\) the change of the log ratio away from \(\bar a\) is \(O(W b^2 |d|^2)=O(b^6\sqrt l)\).
+by (7). For the log Jacobian use (5). The analogous trace terms for the possibly nonsymmetric matrix in (3) are \(O(W)\), by \(\|D_m^{-1}\|_{\rm HS}\le C\sqrt W\), bounded operator derivatives, \(\|D_m^{-1}D_m'\|_{\rm HS}\le C\sqrt W\), dimension \(O(W)\) and the Hilbert–Schmidt trace inequality. These derivative bounds also hold in unit Euclidean \(v\) directions throughout \(\|v\|\le R\), since (4) persists and the local derivative tensors are bounded using maximum entries. It follows that at \(v=0\) the change of the log ratio away from \(\bar a\) is \(O(W b^2 |d|^2)=O(b^6\sqrt l)\).
 
 Apply YM-R162 (6) at \(\bar a\) and replace signed projected lengths by \(|a_i|\) in that formula. The shifted product is even in each shift, and the derivative estimate (7) of that note bounds the change of its logarithm by \(C b^2\sum_i(|a_i|^2-|\bar a_i|^2)=C b^2 |d|^2\). The smooth even log sinc factors have the corresponding bound without \(b^2\). The sign weight stays at the **original** \(a\). This recovers the angular amplitude of YM-R162 (13) up to a uniform relative \(O(b^6\sqrt l)\) in the determinant factor. The full action \(S_0\) of the constant block is retained exactly, including the noncommutativity.
 
