@@ -24,3 +24,9 @@ No lattice measurement is planned. A bounded single-step spatial observable need
 ## Concrete fixed-source check
 
 Specialize to the normalized real trace of an elementary spatial plaquette at specified locations and distinct spatial directions. Require an exact pointwise bound of one from the Wilson price range and invariance under vertex gauge rotations. The same choices of plaquettes should work for every tolerance and across finite supports. The predicted reflected bound is one. Limit existence, a nonzero limiting variance and any identification with renormalized continuum observables remain outside the claim.
+
+## Conditional cluster test and check for a trivial limit
+
+Before testing compactness, predict that a single ultrafilter refining the given frequent seed admits limits of all first and second moments for a fixed family with eventual pointwise bounds, including arbitrary letter sets. The decision criterion is an explicit common finer filter, an eventual seed there and a simultaneous centered inequality for every finite coefficient vector. The result must distinguish this from convergence or uniqueness on the original filter.
+
+Check the zero-shift normalization and the possibility of a trivial plaquette limit. The predicted exact matrix identity is the ordinary thermal correlation of two diagonal multipliers separated by the designated time, with no extra step. For real observables in the unit ball, first moments tending to one should force all the pair moments to tend to one. A direct finite-volume entropy estimate suggests that the unrenormalized normalized plaquette has this behavior as the bare coupling tends to infinity. Mark separately any part requiring a paper argument, physical calibration or further review.
