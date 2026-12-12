@@ -1,0 +1,5 @@
+# YM-R168r | Independent replay and statement audit of Wilson pressure
+
+Use the YM-R168 additions frozen at 5388cc18 and the report at 7cc8b3d6. Rebuild the YM-R165 baseline and five extensions from a fresh stage. Require a session of another family to initiate a new compilation of the public inputs, read the proofs, check the definitions of pressure and the original partition integrals and validate the full transcript through its end. Use the investigator-supplied fixed tools, public staging and prescribed isolated offline environment only. Record failures and limitations explicitly.
+
+Expect 37 sources, 123 axiom reports, the baseline hash with restored footer, and the 199-line digest in the report. Require rejection of four altered transcripts, changing a baseline digest, substituting an axiom in wilson_cube, dropping the final line and appending an extra line. Check all signs, volume and parameter conventions, and the order of fixed length and frequency in the four equivalences. Separate the formal comparisons from the paper consequences, the sharpness controls of YM-R168s and any actual physical input.
