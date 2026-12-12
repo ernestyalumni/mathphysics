@@ -67,7 +67,12 @@ For smaller penalties we give a separate estimate
             \Gamma_U(v)\le C m V\big(\log t+\log_+(1/v)\big),
                            \qquad v>0.                           \tag{6}
 \]
-Indeed, reveal the \(4mV\) positive links in any fixed order. The cost at \(e\) is at most \(I(U_e:U_{\ne e})+I(A:U_e\mid U_{\ne e})\) by enlarging the other argument and using nonnegativity. The one-link conditional probability is proportional to \(e^{w\cdot u}\) relative to probability Haar on the unit three-sphere, \(|w|\le6t\), since the link is in six faces. A chord ball of radius \((1+|w|)^{-1/2}\) around a maximum has volume at least \(c(1+|w|)^{-3/2}\) and exponent loss at most \(1/2\). The conditional density is at most \(C(1+t)^{3/2}\). Its mean divergence to Haar bounds the first information by \(C\log t\).
+Indeed, reveal the \(4mV\) positive links in any fixed order. The cost at \(e\) is at most \(I(U_e:U_{\ne e})+I(A:U_e\mid U_{\ne e})\) by the two expansions
+\[
+ I(A:U_e\mid U_{<e})\le I(A,U_{<e}:U_e)
+ \le I(A,U_{\ne e}:U_e)=I(U_{\ne e}:U_e)+I(A:U_e\mid U_{\ne e}).
+\]
+Both inequalities simply add nonnegative information. This does not assume that conditioning on more links always reduces conditional mutual information. The one-link conditional probability is proportional to \(e^{w\cdot u}\) relative to probability Haar on the unit three-sphere, \(|w|\le6t\), since the link is in six faces. A chord ball of radius \((1+|w|)^{-1/2}\) around a maximum has volume at least \(c(1+|w|)^{-3/2}\) and exponent loss at most \(1/2\). The conditional density is at most \(C(1+t)^{3/2}\). Its mean divergence to Haar bounds the first information by \(C\log t\).
 
 Partition the largest-component quaternion charts into rectangles with side lengths at most
 \[
