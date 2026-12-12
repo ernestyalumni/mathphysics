@@ -1,6 +1,6 @@
 # YM-R145 | Recovering more than the top overlap with cut-torus moments
 
-This appendix proves (8) of `notes/YM-R145-layer-angle.md`. It applies when \(a,b\) are even. It includes \(m=2\) by \(a=b=0\).
+This appendix proves (8) of `notes/YM-R145-layer-angle.md`. It applies when \(a,b\) are even. Use the identical pair of gaps to compute \(F\) in the main note and \(C\) below. Integer flanking lengths \(a/2,b/2\) are needed for this physical cut-slice construction. Their period \(2(a/2)+2(b/2)+2\) is even. The operator formula with half-integer powers alone does not supply a physical cut law. It includes \(m=2\) by \(a=b=0\).
 
 ## 1. Which observables and which laws?
 
@@ -16,7 +16,7 @@ Write \(n_0(x,y)=u(x)v(y)\) with \(u,v\) positive and normalized in \(L^2(\nu)\)
 \]
 The two spatial actions at \(m=2\) occur once each, even when the two time layers have zero strength. Unused time links integrate to one.
 
-Choose finite real families \((f_i)\), \((g_j)\) orthonormal with respect to \(\mu_x,\mu_y\), respectively, including the constant \(1\) first in each. They may be obtained by orthonormalizing bounded trial observables under these same laws, removing exact linear dependencies. Define the rectangular moment matrix
+Choose finite real families \((f_i)\), \((g_j)\) orthonormal with respect to \(\mu_x,\mu_y\), respectively, including the constant \(1\) first in each. These are the marginals at \((0,0)\) even though the moment matrix is evaluated at \((0,1)\). The families may be obtained by orthonormalizing bounded trial observables under these same laws, removing exact linear dependencies. Define the rectangular moment matrix
 \[
                          C_{ij}=\mathbb E_{0,1} f_i(x)g_j(y).
  \tag{M1}

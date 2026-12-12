@@ -4,7 +4,8 @@
 
 On one torus weaken the electric plaquettes on two distinct time steps. The squared angular speed of a normalized transfer kernel equals the connected correlation of these two plaquette sums when their strengths are equal.
 For any \(m\ge2\), a bound on the integral of this speed implies the full cost bound \(K_m\le q\) by (5). No slab kernel or partition ratio is required as input.
-A signed integral at unequal strengths yields the exact rank-one overlap. Finitely many ordinary cut-torus moments can then strengthen the test for even \(m\).
+The signed test \(F\le q/2\) in (6) uses the exact rank-one overlap, and is implied by (5). When that signed integral is accessible, it gives the stronger uncorrected test. Both can fail at arbitrarily small \(K_m\).
+Finitely many ordinary cut-torus moments can strengthen the test for even \(m\).
 The angle threshold is sharp for the class of finite positive transfer matrices of unbounded rank. The binary threshold needs a rank restriction.
 A second construction uses two copies with direct and crossed time links. Its full angle has cosine \(e^{-K_m}\).
 The cutoff-uniform physical correlation estimate remains open.
@@ -37,7 +38,7 @@ Let \(\nu\) be spatial product Haar measure. For neighboring spatial configurati
  H(X,Y)=\sum_{x,i}P(X_i(x)Y_i(x)^{-1}),\quad
  (g.Y)_i(x)=g(x)Y_i(x)g(x+e_i)^{-1}.
 \]
-Here \(dg\) is probability Haar for one time link per spatial site. Inside the integral the plaquette word is \(X_i(x)g(x+e_i)Y_i(x)^{-1}g(x)^{-1}\). Composing time steps integrates every time link once and supplies both spatial half weights at each slice. The operators are self-adjoint, Hilbert–Schmidt and positive semidefinite. Indeed \(\Re\operatorname{Tr}(UV^*)/d\) is a real Gram kernel, so exponentiation with a nonnegative coefficient preserves positivity by the power series. The link products and endpoint weights preserve it as well. The simultaneous gauge invariance of the resulting kernel makes the one-sided gauge average equal to the double average with independent gauges, preserving positivity. Every kernel is strictly positive pointwise. Write \(T=T_1\). In particular \(T_0=w\otimes w\) has rank one.
+Here \(dg\) is probability Haar for one time link per spatial site. Inside the integral the plaquette word is \(X_i(x)g(x+e_i)Y_i(x)^{-1}g(x)^{-1}\). Composing time steps integrates every time link once and supplies both spatial half weights at each slice. The operators are self-adjoint, Hilbert–Schmidt and positive semidefinite. Indeed \(\Re\operatorname{Tr}(UV^*)/d\) is a real Gram kernel, so exponentiation with a nonnegative coefficient preserves positivity by the power series. The link products and endpoint weights preserve it as well. The simultaneous gauge invariance of the resulting kernel makes the one-sided gauge average equal to the double average with independent gauges, preserving positivity. This argument averages over the site gauges. For fixed time links the electric kernel can even fail to be symmetric. The angle proof requires the positivity of \(T\) for the spectral powers and the endpoint spectrum. Intermediate \(T_s\) need only the symmetry, differentiability and integrability used below. Every integrated Wilson kernel here is strictly positive pointwise. Write \(T=T_1\). In particular \(T_0=w\otimes w\) has rank one.
 
 Use the real Hilbert–Schmidt space of operators on \(L^2(\nu)\) and define
 \[
@@ -53,6 +54,8 @@ Differentiation of the bounded finite-volume integrals gives \(\partial_s\partia
                         g(s)=\|n'_s\|_2^2\ge0.                    \tag{3}
 \]
 All derivatives exist in Hilbert–Schmidt norm by the bounded plaquette prices and the bounded flanking powers in (2). The formula concerns the connected **total** correlation between the two layers. It does not impose a sign on the individual summands or every off-diagonal \(c(s,t)\).
+
+At zero strength the chosen layer's time links are independent Haar, even conditional on all remaining variables. Let \(d_0\) be the dimension of the invariant subspace in the representation. Since a spatial edge has distinct endpoints, each of its two time links averages to the orthogonal projection onto that subspace. All representation matrices act there as the identity. Thus the conditional mean of the electric sum is the constant \(3B^3(1-d_0/d)\). Consequently \(c(0,t)=c(s,0)=0\) and \(g(0)=0\).
 
 ### 3. The threshold for any rank
 
@@ -87,6 +90,12 @@ The exact rank-one overlap is available from local action observables alone. Def
 \]
 The first identity follows by integrating the mixed derivative and symmetry of (2). For the last integrate the derivative of \(\log\mathcal Z(t,t)-2\log\mathcal Z(0,t)\) and use equality of the two first derivatives on the diagonal. Thus \(K_m\le2F\). A proof of \(F\le q/2\) would suffice. Upper bounds on both means separately need not control the cancellation in their difference.
 
+For \(\ell<\pi/2\), the exact ordering is
+\[
+             K_m\le 2F=-4\log r\le -4\log\cos\ell .
+\]
+Thus (5) implies \(F\le q/2\), and the latter needs just the signed first-moment difference in (6). For examples separating the tests, see `notes/YM-R145r-review-record.md`. This comparison concerns the raw path only. The cut rotations of YM-R145b change the endpoint vectors used to bound the same singular values.
+
 More explicitly let \(h_D(x)\) be the sum of the three mixed prices at site \(x\) of layer \(D\). Spatial translations give
 \[
  g(s)=\beta^2 B^3\sum_{z\in(\mathbb Z/B)^3}
@@ -95,7 +104,7 @@ More explicitly let \(h_D(x)\) be the sum of the three mixed prices at site \(x\
 \]
 The signed sum is at zero spatial momentum. A sufficient average bound on the integrated sum in (7), including the \(\beta^2\) factor, is \(B^{-3}\arccos(e^{-q/4})^2\). Equivalently the spatially averaged covariance including \(\beta^2\) needs scale \(B^{-6}\) with that coefficient. This is a quantitative target, without a proof that it holds.
 
-For a deterministic quadrature error bound, put \(M=6B^3\). Differentiating \(c\) in either argument gives \(-\beta^3\) times the expectation of a product of three centered sums, one repeated. Each partial derivative is bounded by \(\beta^3 M^3\) in absolute value. Thus a uniform \(j\)-by-\(j\) midpoint average approximates \(F\) to error at most \(\beta^3M^3/j\). The same bound applies to the \(j\)-point midpoint average of \(g\) for \(\int g\), using \(|g'|\le2\beta^3 M^3\). These bounds control parameter discretization only. They do not estimate any Gibbs average.
+For a deterministic quadrature error bound, put \(M=6B^3\). Differentiating \(c\) in either argument gives \(-\beta^3\) times the expectation of a product of three centered sums, one repeated. Each partial derivative is bounded by \(\beta^3 M^3\) in absolute value. Thus a uniform \(j\)-by-\(j\) midpoint average approximates \(F\) to error at most \(\beta^3M^3/(2j)\) since the average distance to a cell midpoint in each coordinate is \(1/(4j)\). The same bound applies to the \(j\)-point midpoint average of \(g\) for \(\int g\), using \(|g'|\le2\beta^3 M^3\). The resulting number of cells for a fixed absolute tolerance may be impractical. These bounds control parameter discretization only. They do not estimate any Gibbs average.
 
 ### 5. Is the binary answer sharp?
 
@@ -115,23 +124,26 @@ Here is a positive transfer family attaining these statements. On \(D\) states l
 \]
 This angle increases from zero, so its final value equals \(\ell\). The associated purity is exactly \(\cos^4\ell+\sin^4\ell/(D-1)\). At any fixed \(0<\ell<\pi/2\) choose \(D-1>\tan^2\ell\) and then \(z_1=(\tan^2\ell/(D-1))^{1/m}\), realized by a unique \(\gamma>0\). Sending \(D\to\infty\) proves sharpness of the rank-free angle estimate in this class. The two-state example attains the binary threshold. No such two-state reduction was assumed for Wilson fields.
 
+At small \(q\), the squared thresholds expand as \(q/2-q^2/24+O(q^3)\) for unrestricted rank and \(q/2+q^2/12+O(q^3)\) for binary rank. Expand the two costs \(-4\log\cos\ell=2\ell^2+\ell^4/3+O(\ell^6)\) and \(-\log(\cos^4\ell+\sin^4\ell)=2\ell^2-2\ell^4/3+O(\ell^6)\) and invert. Thus even the binary improvement in squared threshold starts only at second order.
+
 ### 6. Two further tests and the physical quantifiers
 
 For even \(m\), choose even \(a,b\) with \(a+b=m-2\) and difference at most two. The first appendix shows that a finite matrix \(C\) of moments from the cut torus improves the upper bound to
 \[
                 K_m\le 2F-\log\operatorname{Tr}((CC^\top)^2).       \tag{8}
 \]
-A complete basis recovers the exact cost. The second appendix gives an alternative path which requires no spectral rank approximation, using correlations of gauge-invariant plaquette sums on two copies.
+Use **the same gaps** for \(F\) and \(C\) in (8). If \(m=4k\), one choice is \(a=2k-2,\ b=2k\), replacing the odd balanced gaps in §1. For \(m=4k+2\), take \(a=b=2k\). A complete basis recovers the exact cost. The second appendix gives an alternative path which requires no spectral rank approximation, using correlations of gauge-invariant plaquette sums on two copies.
 
-For the interface in YM-R56, fix a positive integer physical \(L\) before the original ordered filter, take \(m=L\) times the mesh denominator, and use the common coupling of that regulator. Require the chosen test with \(q=1/45\) and \(\beta\ge0\) frequently in the original order, with period index outside and mesh index inside. Thus arbitrarily large period indices must each admit arbitrarily far mesh indices satisfying the test. If using (8), require even \(m\) on those indices. The isotropic cost applies to all axes by relabeling. The original period and continuum attachment hypotheses would still be needed. No substitutions of other couplings or outer-period geometries have been made.
+For the interface in YM-R56, fix a positive integer physical \(L\) before the original ordered filter, take \(m=L\) times the mesh denominator, and use the common coupling of that regulator. Require the chosen test with \(q=1/45\) and \(\beta\ge0\) frequently in the original order, with period index outside and mesh index inside. Thus arbitrarily large period indices must each admit arbitrarily far mesh indices satisfying the test. If using (8), require even \(m\) on those indices. Relabeling the axes of the box preserves the isotropic action and product Haar, so each choice of the short direction has the same cost. The original period and continuum attachment hypotheses would still be needed. No substitutions of other couplings or outer-period geometries have been made.
 
 ### 7. Source inspection
 
-For the standard transfer and target see `notes/YM-R54-unequal-wilson-transfer.md` and `notes/YM-R56-original-wilson-seed-to-band.md`. The earlier YM-R28 covariance uses pinned endpoints and an interior interpolation. Equations (1)–(7) here use unconditioned expectations with two modified **steps** of a single torus. The open-strip input of YM-R57 instead uses a partition ratio involving a variable dressing. The packet is `tasks/YM-R145.md`. Inspection of these background statements from the plan folder used
+For the standard transfer and target see `notes/YM-R54-unequal-wilson-transfer.md` and `notes/YM-R56-original-wilson-seed-to-band.md`. The period and mesh order is stated in `notes/YM-O09-claude-series-review.md` at line 34. The earlier YM-R28 covariance uses pinned endpoints and an interior interpolation. Equations (1)–(7) here use unconditioned expectations with two modified **steps** of a single torus. The open-strip input of YM-R57 instead uses a partition ratio involving a variable dressing. The packet is `tasks/YM-R145.md`. Inspection of these background statements from the plan folder used
 
 ```sh
 sed -n '1,15p' notes/YM-R54-unequal-wilson-transfer.md
 sed -n '1,24p' notes/YM-R56-original-wilson-seed-to-band.md
+sed -n '34p' notes/YM-O09-claude-series-review.md
 sed -n '1,44p' notes/YM-R28-boundary-covariance.md
 sed -n '1,31p' notes/YM-R57-one-open-ratio.md
 ```
@@ -144,4 +156,4 @@ The proofs above are analytic. No additional numerical output is used.
 
 ## Resume here
 
-Determine whether a choice of trial fields at the two cut slices can remove changes to the individual boundary vectors while controlling the connected correlation. A separate check should stress the half-powers on odd periods, the shared slices at \(m=2\), and the exact positivity or lack thereof needed in each argument.
+Compare the signed criterion here with the variational criterion in `notes/YM-R145b-cut-rotations.md`. Establish a uniform bound on at least one of the relevant observables before using any threshold.
