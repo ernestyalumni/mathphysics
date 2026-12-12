@@ -2,7 +2,7 @@
 
 ## Result
 
-On either of the YM-R240 and YM-R245 exteriors the random quadratic energy controls the squared box averages of the **lengths** of the gradients of the optimizing ensemble, with an error vanishing even after multiplication by the entropy time. The boxes can have side \(m^{1/8}\) at period \(m\). In particular one can retain quadratic energy for \(n^{7/8}\) low frequency directions up to constant factors, where \(n\) counts the retained links. More generally \(p=35/4\) in the inverse moment bound allows box side \(m^{4/39}\) rounded up and rank of order \(n^{35/39}\). Any choice of link frames can depend on the field.
+On either of the YM-R240 and YM-R245 exteriors the random quadratic energy controls the squared box averages of the **lengths** of the gradients of the optimizing ensemble, with an error vanishing even after multiplication by the entropy time. For any available \(p\ge7\) the boxes can have side \(m^{1/8}\) rounded up at even period \(m\). In particular one can retain quadratic energy for \(n^{7/8}\) low frequency directions up to constant factors, where \(n\) counts the retained links. More generally \(p=35/4\) in the inverse moment bound allows box side \(m^{4/39}\) rounded up and rank of order \(n^{35/39}\). Any choice of link frames can depend on the field.
 
 The proof estimates the fraction of links with an exceptional coefficient **inside** each box. It does not require simultaneous small coefficients or a net over the space of directions. It permits a test on the soft part of the entropy together with the mixed energy of YM-R248 on the rest. The entropy test is open. A smooth ensemble on a product of circles shows a limitation of using the moment and slope bounds alone.
 
@@ -20,7 +20,7 @@ Use orthonormal coordinates at each exterior link. Take \(n\) links, with a law 
  B_e^{-1}\le A_0+\sum_b n_{be}R_b,\qquad
  \sum_b n_{be}=6,\qquad \sum_e n_{be}\le108,                       \tag{1}
 \]
-where the \(n_{be}\) are deterministic nonnegative integers. The \(B_e\) are positive and \(R_b\) nonnegative. Here \(A_0=1+864\cdot436^2\) and for finite sets of **distinct** blocks
+where the \(n_{be}\) are deterministic nonnegative integers. The \(B_e\) are positive and \(R_b\) nonnegative. Here \(A_0=1+864\cdot436^2\) and for finite sets of **distinct** original blocks
 \[
               \int\prod_{b\in H}R_b^p\,d\rho\le a^{p|H|},
        \qquad 1<p<14013/1600,\qquad a\le C_p e^{-c_p t}.
@@ -99,7 +99,7 @@ For the actual optimizing families of YM-R238 use \(F_i=\sqrt{\pi_i g_i}\) with 
  R=\lceil m^\delta\rceil,\qquad
  \frac1{p+1}\le\delta<1,\qquad T=R^4/(\log n)^2 .
 \]
-At fixed \(L\), \(m=LM\), \(t\sim a_0\log M\) with \(a_0>0\), one has \(s_0\asymp n^\delta\), and \(a\) decreases at least as a positive power of \(n^{-1}\). The three terms in \(n(1+t)^3 h\) tend to zero. The first has the factor \(\exp[-(\log n)^2/216]\). The second and third are bounded up to logarithms by \(n^{1-(p+1)\delta}a^p\) and \(n^{1-2p\delta}a^{2p}\). This uses the decay of \(a\) at the endpoint. The slope condition holds on every sufficiently fine mesh including the last stride with \(\alpha=\lfloor m/(8\cdot 2^J)\rfloor/64,\ J=\lceil\log_2\log_2 m\rceil\). Thus the error is uniformly \(o(1)\) across this list. The power claims in the result follow from \(1/(1+35/4)=4/39\).
+At fixed \(L\), \(m=LM\) even, \(t\sim a_0\log M\) with \(a_0>0\), one has \(s_0\asymp n^\delta\), and \(a\) decreases at least as a positive power of \(n^{-1}\). The three terms in \(n(1+t)^3 h\) tend to zero. The first has the factor \(\exp[-(\log n)^2/216]\). The second and third are bounded up to logarithms by \(n^{1-(p+1)\delta}a^p\) and \(n^{1-2p\delta}a^{2p}\). This uses the decay of \(a\) at the endpoint. The slope condition holds on every sufficiently fine mesh including the last stride with \(\alpha=\lfloor m/(8\cdot 2^J)\rfloor/64,\ J=\lceil\log_2\log_2 m\rceil\). Thus the error is uniformly \(o(1)\) across this list. The power claims in the result follow from \(1/(1+35/4)=4/39\).
 
 For example in YM-R248 (3) let the label have posterior probabilities \(F_i^2\) under the field law, let \(D\) be its information, and let \(D_s\) be its information in a coarse record of that field, conditionally independent of the label given the field. Use the hypotheses
 \[
@@ -118,13 +118,13 @@ By YM-R248 (5) for \(p>3\) the last term summed with the restart weights \(64^{-
 
 ### 4. A limitation from smooth product ensembles
 
-The exponent \(1/(p+1)\) cannot be decreased uniformly from the stated input when there is no quantitative lower bound on the exponential rate of decay of \(a\) other than positivity. Here is an example for every \(0<\delta<1/(p+1)\). Use \(n=m^4\) independent unit circles of circumference one, with uniform coordinates \(x_e\), partitioned into boxes as above with \(s_0=R^4\asymp n^\delta\), maximum size \(16s_0\). Let \(H_0=s_0\log n,\ a=n^{-\epsilon}\), \(u=(a/H_0)^p\) with \(0<\epsilon<(1-(p+1)\delta)/p\). Use one block per index, \(n_{be}=6\mathbf1_{\{b=e\}}\), \(R_e=H_0\mathbf1_{\{x_e\in(0,u)\}}\), \(W=\operatorname{diag}(B_e)\), \(B_e^{-1}=1+6R_e\). The joint moment input holds exactly, and \(t=\log n\) allows the stated decay of \(a\).
+First assume only the moment bound at **one** specified \(p\), with no quantitative lower bound on the rate of exponential decay of \(a\) other than positivity. In this class \(1/(p+1)\) cannot be decreased uniformly. Here is an example for every \(0<\delta<1/(p+1)\). Use \(n=m^4\) independent unit circles of circumference one, with uniform coordinates \(x_e\), indexed by the torus of sides \((m,m,m,m)\), partitioned into boxes of sides in \([R,2R]\) with \(s_0=R^4\asymp n^\delta\), maximum size \(16s_0\). Let \(H_0=s_0\log n,\ a=n^{-\epsilon}\), \(u=(a/H_0)^p\) with \(0<\epsilon<(1-(p+1)\delta)/p\). Use one block per index, \(n_{be}=6\mathbf1_{\{b=e\}}\), \(R_e=H_0\mathbf1_{\{x_e\in(0,u)\}}\), \(W=\operatorname{diag}(B_e)\), \(B_e^{-1}=1+6R_e\). The joint moment input holds exactly, and \(t=\log n\) allows the stated decay of \(a\).
 
-Take a fixed nonconstant smooth real function \(\psi\) supported in \((0,1)\), choose \(S= t/\alpha\), \(\alpha\asymp m\), and take the product of the binary channels with posterior weights
+Take a fixed nonconstant smooth real function \(\psi\) supported in \((0,1)\) with \(|\psi'|\le1\), choose \(S= t/\alpha\), \(\alpha\asymp m\), and take the product of the binary channels with posterior weights
 \[
         u_{e,\pm}=(1\pm S u\,\psi(x_e/u))/2 ,
 \]
-extended constantly outside \((0,u)\). The complete label likelihoods are normalized by their positive priors, and their mean with these priors is one pointwise. For the square roots \(F_i\) of their joint posterior probabilities, each coordinate log slope is \(O(S)\) and
+extended constantly outside \((0,u)\). For \(i\in\{+,-\}^n\) put \(F_i^2=\prod_e u_{e,i_e}\), \(\pi_i=\int F_i^2\), \(g_i=F_i^2/\pi_i\). For large \(n\) all priors and likelihoods are strictly positive and \(\sum_i\pi_i g_i=1\) pointwise. For the square roots \(F_i\) of their joint posterior probabilities, each coordinate log slope is \(O(S)\) and
 \[
  G_e^2=\frac{S^2\psi'(x_e/u)^2}{4(1-S^2u^2\psi(x_e/u)^2)}
                        \quad(0<x_e<u),
@@ -135,7 +135,17 @@ Also \(\sum_i d_eF_i\,d_{e'}F_i=0\) for different coordinates by the product rul
    \int\sum_i|P dF_i|^2\gtrsim n S^2 u/s_0,\qquad
               \mathcal E_W\lesssim n S^2 u/H_0 .
 \]
-Their ratio diverges. Even after subtraction of any fixed multiple of the weighted energy the projected energy times \(\theta=\alpha^2/(32t)\) diverges since \(n u/s_0\) does. The example concerns smooth test ensembles with the indicated slope order. The coefficient is measurable, and can also be smoothed using a plateau on the derivative support inside the same interval with no increase in moments. It says nothing about the additional structure of an optimizer or the actual Wilson coefficients.
+Their ratio diverges at least as \(\log n\). The same projected lower bound holds for any deterministic orthogonal projection of rank comparable to \(n/s_0\), including the Fourier examples. In fact the integrated matrix of derivatives summed over labels is a scalar multiple of the identity here. Even after subtraction of any fixed multiple of the weighted energy the projected energy times \(\theta=\alpha^2/(32t)\) diverges since \(n u/s_0\) does. The example concerns smooth test ensembles with the indicated slope order. The coefficient is measurable, and can also be smoothed using a plateau on the derivative support inside the same interval with no increase in moments. Now take the **whole range** \(1<p<\bar p=14013/1600\), allowing \(p\)-dependent constants and positive decay rates as in Section 1. Section 3 gives every \(\delta>1/(1+\bar p)\) below one by choosing a fixed \(p\) in this interval. For \(0<\delta\le1/(1+\bar p)\) repeat the example with
+\[
+          u=H_0^{-\bar p}\exp(\sqrt{\log n}) .
+\]
+For each fixed \(p<\bar p\) the \(p\)-th moment of \(R_e\) is \(H_0^{p-\bar p}\exp(\sqrt{\log n})\), at most \(C_p\exp(-\delta(\bar p-p)t/2)\) with \(t=\log n\). Independence gives all distinct-index bounds simultaneously. Yet
+\[
+             n u/s_0\asymp n^{1-(1+\bar p)\delta}
+                    (\log n)^{-\bar p}\exp(\sqrt{\log n})
+                          \longrightarrow\infty .
+\]
+This includes equality, which uses no moment at \(\bar p\). The convenient exponent \(4/39\) for the Wilson upper estimate lies strictly above \(1/(1+\bar p)\). The obstruction uses the abstract decay and slope inputs only. It says nothing about sharper quantitative moment bounds, additional structure of an optimizer or the actual Wilson coefficients.
 
 ## Not done / not checked
 
