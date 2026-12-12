@@ -6,7 +6,12 @@ Take the periodic four-dimensional lattice with integer sides \(b\le N_i\le2b\),
 \[
      \delta=\max_p |U_p-1|,\qquad \rho=b^2\delta ,
 \]
-where \(p\) runs over elementary plaquettes. For \(\rho\le c_*\) with an absolute \(c_*>0\), the following hold after a choice of center signs. One can use **any** signs putting the four based handles in the angle cap through \(0.53\pi\). In particular this covers the weight support of YM-R162.
+where \(p\) runs over elementary plaquettes. For \(\rho\le c_*\) with an absolute \(c_*>0\), the following hold after a choice of center signs. One can use **any** signs putting the four based handles in the angle cap through \(0.53\pi\). In particular this covers the weight support of YM-R162. In both representations below \(U\) means the **signed** field
+\[
+ U_{x,i}=\varepsilon_i^{{\bf1}_{x_i=N_i-1}}U^{\rm orig}_{x,i},
+                      \qquad\varepsilon_i\in\{-1,+1\}.
+\]
+Reinsert those signs to recover the original field.
 
 1. Write \(H_i\) for the straight handles based at zero with the chosen signs, \(a_i^0=N_i^{-1}\log H_i\) in the principal logarithm and \(A_i^0=e^{a_i^0}\). Signs can always be chosen to give \(|N_i a_i^0|\le\pi/2\). There is a periodic unit quaternion field \(P_x\), \(P_0=1\), for which
 \[
@@ -209,17 +214,17 @@ Write \(V_*=\|v\|_\infty\). At the current \(a,v\) compare a face in \(\Psi\), a
 \]
 under (9). This argument uses the constant face separately. A bound by the square of the largest constant angle in place of (13) would give an error independent of the plaquette smallness.
 
-Take \(r=b/512\) in (11), with (12) and (14). We obtain
+No integrality or lower bound of one on the real smoothing radius is needed. Take \(r=b/512\) in (11), with (12) and (14). We obtain
 \[
         V_*\le \left(4\cdot512^2 C_1+
                      \tfrac6{512}C_3\right)b\delta
                      +\tfrac{198}{512} V_* .
 \]
-The last coefficient is below \(1/2\). Thus \(V_*\le C_4 b\delta\), \(bV_*\le1/400\), and (14) gives \(\|dv\|_\infty\le C_5\delta\). Both strict conditions for continuation have a fixed margin. At every finite \(b\) the gauge variables are compact and the other variables remain in a bounded closed subset of the smooth inverse region. The differential equation therefore continues to \(\tau=1\). Finally \((4W)^{1/4}\le3b\) and \(\sqrt{6W}\le10b^2\) yield the two summed estimates in (3).
+The last coefficient is below \(1/2\). Thus \(V_*\le C_4 b\delta\), \(bV_*\le1/400\), and (14) gives \(\|dv\|_\infty\le C_5\delta\). Both strict conditions for continuation have a fixed margin. In particular if the supremum of times through which the solution satisfies (9) were below one, the same improved bounds would hold up to that supremum. At every finite \(b\) the gauge variables are compact and the other variables remain in a bounded closed subset of the smooth inverse region. The differential equation therefore continues to \(\tau=1\). Finally \((4W)^{1/4}\le3b\) and \(\sqrt{6W}\le10b^2\) yield the two summed estimates in (3).
 
 ### 5. Pinning, angles and sign scope
 
-At \(\tau=1\) put \(R=G_0\). Returning from (1) to the signed original field, take \(g_x=P_x^{-1}G_x R^{-1}\) and conjugate \(a,v\) by \(R\). Then \(g_0=1\), and (2) holds with these conjugated parameters. The estimates of norms, angle lengths and cross products are unchanged. To see the direction estimate for the new \(a\), the product on the based loop is exactly \(H_i\) and is within \(N_i\|v\|_\infty\le2 C_4\rho\) of \(e^{N_i a_i}\). On the closed angle cap through \(0.55\pi\) the principal logarithm is \(2\)-Lipschitz in the chord. Indeed for unit axes \(n,n'\) and angles \(r,s\) on that cap,
+At \(\tau=1\) put \(R=G_0\). Returning from (1) to the signed original field, take \(g_x=P_x^{-1}G_x R^{-1}\) and conjugate \(a,v\) by \(R\). Then \(g_0=1\), and (2) holds for \(U^{(\rm signed)}\) as defined in the Result with these conjugated parameters. The final conjugating element \(R\) need not be close to one. The estimates of norms, angle lengths and cross products are unchanged. To see the direction estimate for the new \(a\), the product on the based loop is exactly \(H_i\) and is within \(N_i\|v\|_\infty\le2 C_4\rho\) of \(e^{N_i a_i}\). On the closed angle cap through \(0.55\pi\) the principal logarithm is \(2\)-Lipschitz in the chord. Indeed for unit axes \(n,n'\) and angles \(r,s\) on that cap,
 \[
  \begin{aligned}
     |e^{rn}-e^{sn'}|^2
