@@ -88,7 +88,7 @@ If the maximum is over the empty set or the integral is zero, set the common ter
         e^{-\eta} L^0(e,z)
                   \le L^0(e,B_*)p_*(z)\le e^\eta L^0(e,z).         \tag{6}
 \]
-For example, maximize the expression containing \(e'\) at a fixed \(z\), bound the other occurrence by its maximum at \(z'\), and integrate in \(z'\). Exchanging the two points gives the other inequality. The maximum is continuous before restricting to \(B_*\), by compactness. There are only finitely many wall and tag choices at each size. If \(E_*\ne\varnothing\) and the normalizer vanishes, \(B_*\) is Haar null by strict positivity. In that case observations with \(z\in B_*\) have conditional probability zero, by the density in (2). The union of these exceptional null cases over the finitely many choices stays null.
+For example, maximize the expression containing \(e'\) at a fixed \(z\), bound the other occurrence by its maximum at \(z'\), and integrate in \(z'\). Exchanging the two points gives the other inequality. The maximum is continuous before restricting to \(B_*\), by compactness. There are only finitely many wall and tag choices at each size. If \(E_*\ne\varnothing\) and the normalizer vanishes, \(B_*\) is Haar null by strict positivity. In that case the original event with these labels and \(z\in B_*\) has probability zero, by the density in (2). The union of these exceptional null cases over the finitely many choices stays null.
 
 Split \(L=L(W,e,z)\) as
 \[
@@ -168,7 +168,7 @@ Fix an emitted string, denoted by \(s_0\). In (2) multiply each \(L_i\) by the p
 \]
 for nonnegative measurable functions. Multiple factors may refer to the very same raw wall values. Each such value is on just one side in (13), so taking the product does not reconnect the two sides. Consistency of simultaneous refinements of an exterior wall is imposed on that exterior coordinate, with a single Haar integration. Center-side functions of different columns may still interact through a shared inner wall.
 
-For every string of positive probability, normalizing the two factors proves conditional independence. The \(B\) factor then gives a probability kernel to reconstruct the complete central crossing, including the unquantized values of its central wall links. Summing (13) over the countable alphabet is valid by nonnegativity. It follows that the reconstruction has zero error after the string is drawn. No assertion of independence between different columns given the string is needed.
+For every string of positive probability, normalizing the two factors proves conditional independence. Assign an arbitrary fixed kernel at strings of probability zero. The \(B\) factor then gives a probability kernel to reconstruct the complete central crossing, including the unquantized values of its central wall links. Summing (13) over the countable alphabet is valid by nonnegativity. It follows that the reconstruction has zero error after the string is drawn. No assertion of independence between different columns given the string is needed.
 
 ### 5. Expected code length and concentration
 
