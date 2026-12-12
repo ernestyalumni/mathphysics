@@ -1,0 +1,7 @@
+138fcc296e73cf7c51685bb2c6777099ef1198499376f7467c55689d808ea718  FiniteCheck.lean
+'YM.GraphWilson.Seam.Audit.strict_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.Audit.paired_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.Audit.both_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.GraphWilson.Seam.Audit.flux_open_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED FiniteCheck
+PASS 53 files
