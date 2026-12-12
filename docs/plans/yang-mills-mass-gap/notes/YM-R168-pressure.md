@@ -2,7 +2,7 @@
 
 ## Result
 
-For the actual periodic Wilson integrals at a common nonnegative coupling, the infinite-volume pressure exists through all rectangular limits with every period tending to infinity. The **absolute** excess log partition on a strip is between one half and eight times the transfer cost. Four tests involving the infinite-volume pressure are equivalent to the six-percent test when the fixed length multiplier may be changed. The strongest of our formal cube tests asks for an excess of at most \(1/256\). It needs only one cube size at each hit.
+For the actual periodic Wilson integrals at a common nonnegative coupling, the infinite-volume pressure exists through all rectangular limits with every period tending to infinity. The **absolute** excess log partition on a strip is between one half and eight times the transfer cost. Four tests involving the infinite-volume pressure are equivalent to the six-percent test when the fixed length multiplier may be changed. The strongest of our formal cube tests asks for an excess of at most \(1/256\). It compares one finite cube at each hit with an infimum over all cubes. Computing the excess from a single finite cube without that reference is not justified. Section 6 gives a related test involving only two finite cubes.
 
 The estimates are unconditional finite comparisons and a fixed-coupling limit. The use of any test as a physical seed requires an additional smallness estimate which is open.
 
@@ -64,7 +64,7 @@ OneAxis.lean and Pressure.lean implement section 2. LimitBoxes.lean proves the i
 
 ### 4. Frequency and the fixed length
 
-Use \(\mathrm{Six}(t,m)\) for \(t\ge0\) and \(50Z_t(B_m)^2\le53 Z_t(C_{2m})\). Each pressure test also includes \(t\ge0\). The following pointwise implications hold at \(m\ge512\).
+Use \(\mathrm{Six}(t,m)\) for \(t\ge0\) and \(50Z_t(B_m)^2\le53 Z_t(C_{2m})\). Uniform.lean defines this predicate locally. Its body agrees by inspection with Six in YM-R157 RawRate.lean. No identification lemma between the two namespaces is used here. Each pressure test also includes \(t\ge0\) and uses the full infinite-volume reference at that parameter. The following pointwise implications hold at \(m\ge512\).
 
 | Given at \(m\) | Conclusion |
 |---|---|
@@ -110,7 +110,7 @@ First, there is also a test involving **only cubes** and no infinite-volume quan
 \]
 Then \(K_m\le R(m)\le16D(m)\). Thus \(R(m)\le1/20\) implies Six at \(m\), and Six at \(m\) implies \(R(1200m)\le1/20\). The same reasoning gives another equivalence of (2). The subtraction involves the full log partitions and uses two sizes at a single coupling.
 
-Second, specialize on paper to the ordinary fundamental \(SU(2)\) integral \(I_N(t)\) and one-link normalizer \(j(t)\) of YM-R162. Assume the enlarged cold estimate of YM-R167 and the scalar determinant estimate (11) of YM-R166 for the ordinary torus. Put \(h=\lfloor t^{1/15}\log t\rfloor\). On \(C_{2h}\), take \(b=h\) in the cold comparison. The \(2\log h\) term in the scalar log determinant cancels the logarithm from \(V^{3/2}\) up to a constant. Thus
+Second, specialize on paper to the ordinary fundamental \(SU(2)\) integral \(I_N(t)\) and one-link normalizer \(j(t)\) of YM-R162. In this application \(p=V^{-1}\log I_N\) before dividing by any powers of \(j(t)\). Assume the enlarged cold estimate of YM-R167 and the scalar determinant estimate (11) of YM-R166 uniformly at both strip and cube aspects of the ordinary torus. Put \(h=\lfloor t^{1/15}\log t\rfloor\). On \(C_{2h}\), take \(b=h\) in the cold comparison. The \(2\log h\) term in the scalar log determinant cancels the logarithm from \(V^{3/2}\) up to a constant. Thus
 \[
  p(C_{2h})-3\log j(t)=-3d_\infty+O((\log t)/h^4),
  \qquad K_h(t)=O(\log t),
@@ -124,7 +124,7 @@ The same bound holds uniformly for all rectangular pressures with shortest side 
 
 ## Not done / not checked
 
-GAP: the pressure estimate in section 6 is per site. On physical cubes of side \(LM\) at \(t\sim a\log M\) its error times the volume can grow without bound. The needed information is the finite-size excess to precision of order one, including its constant. Neither a physical Wilson seed nor a continuum mass gap or uniqueness has been proved.
+GAP: the pressure estimate in section 6 is per site. On physical cubes of side \(LM\) at \(t\sim a\log M\) the resulting upper bound on total error diverges. The actual size of the correction remains undetermined. The needed information is the finite-size excess to precision of order one, including its constant. Neither a physical Wilson seed nor a continuum mass gap or uniqueness has been proved.
 
 ## Resume here
 
