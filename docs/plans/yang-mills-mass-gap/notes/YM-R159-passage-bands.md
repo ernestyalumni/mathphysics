@@ -2,7 +2,7 @@
 
 ## Result
 
-Assume the lower-length conclusion of YM-R153 and the running and mesh assumptions of YM-R154 §3. A necessary response estimate holds through **every fixed subband**, on a set of widths of positive lower logarithmic density among all multiples of four. It retains the actual bare endpoint, including any additive error. A separate result tests the particular linear interpolation in YM-R155b. Success of this interpolation even along one sequence would force a one-sided additive constraint at every sufficiently late native endpoint. No such constraint on the original seed is inferred.
+Assume the lower-length conclusion of YM-R153 and the running and mesh assumptions of YM-R154 §3. For each \(1\le u<v\le2\) and each tolerance \(\epsilon>0\), the normalized response estimate in section 2 holds on a set of multiples of four of lower logarithmic density at least \(\epsilon/(1+\epsilon)\). This set can depend on the band and tolerance. It retains the actual bare endpoint, including any additive error. A separate result tests the particular linear interpolation in YM-R155b. Success of this interpolation even along one sequence would force a one-sided additive constraint at every sufficiently late native endpoint. No such constraint on the original seed is inferred.
 
 ## Labels
 
@@ -16,7 +16,7 @@ Fix one family as in YM-R153. Write \(s_N=\log M_N\), \(\beta=\beta(N,p)\), \(c=
 
 * \(K_b\ge0,\ K_b(0)=0\), \(K_b\) continuously differentiable with \(D_b=K_b'\). For \(n\ge b\ge512\), \(K_b(t)\le1/17\) implies \(cK_n(t)\le(cK_b(t))^{n/b}\).
 * There are \(\eta>0\) and \(p_0\) such that for each \(p\ge p_0\), for all sufficiently large \(N\) depending on \(p\), \(K_b(\beta)>1/17\) for all \(512\le b\le\eta M_N\).
-* \(s_N\to\infty,\ s_{N+1}/s_N\to1,\ \beta(N,p)/s_N\to a>0\) uniformly in \(p\).
+* \(s_N\to\infty,\ s_{N+1}/s_N\to1,\ \beta(N,p)/s_N\to a>0\) uniformly in \(p\). We use the explicit order of WilsonData.running at November pin c1bb5a5566b2bad9d593980d470439f815895317, lean/YangMills/LatticeFields.lean lines 50–54. For each positive tolerance the mesh threshold precedes the quantifier over all periods. Use also WilsonLattice.lean lines 35–50 for reciprocal mesh, and CutoffTrajectory.lean lines 15–39 for the logarithmic step. The fixed-period first-passage bound only needs running at that period.
 
 Choose \(1\le u<v\le2\), and put \(x=e^{-u}/c,\ y=e^{-v}/c,\ r=v/u>1\). For integers \(n\ge128\) let \(T_n\) be the first time \(K_{4n}=x\). It exists by the second input at any fixed sufficiently large \(p\) and continuity in \(t\). In particular
 \[
@@ -42,7 +42,7 @@ Write \(\delta_k=T_k-T_{k-1}\) for \(k\ge129\). In the sum of the right sides of
 \[
       \sum_{k\le n<rk}\frac1n\ \le\ \log r+\frac1k .
 \]
-Indeed \(\lfloor n/r\rfloor<k\) is equivalent to \(n<rk\). The endpoint errors have bounded sum, since by summation by parts \(\sum_{k=129}^B\delta_k/k\) is at most \(T_B/B+\sum_{k=129}^{B-1}T_k/[k(k+1)]\). Thus
+Indeed \(\lfloor n/r\rfloor<k\) is equivalent to \(n<rk\). The endpoint errors have bounded sum by \(T_k=O(\log k)\) from section 1, since by summation by parts \(\sum_{k=129}^B\delta_k/k\) is at most \(T_B/B+\sum_{k=129}^{B-1}T_k/[k(k+1)]\). Thus
 \[
  \sum_{n=n_0}^{B}\frac1{nH_n}\le T_B+O_{u,v}(1),\qquad
  \sum_{n=n_0}^{B}\frac{H_n}{n}\ \ge\
@@ -69,15 +69,15 @@ The same proof applies to any positive numbers \(Q_n\) satisfying (2) in place o
  Q_n=\frac{24\log r}{\Psi(x)-\Psi(y)}
               \sup_{I_n} b^4\sqrt{C_b}.
 \]
-Here \(p_C,p_S\) are the cube and short-strip price means, \(C_b\) is an admissible opposite covariance, and \(\Psi(z)=\arccos(e^{-z/4})\). Use a bounded choice for finite suprema, or any finite dominating numbers satisfying (2). For the first expression, \(z\log(1/(cz))\ge vy\) on \([y,x]\). For the second, integrate the angle across \(I_n\). Taking \(u=1\) and \(v\downarrow1\), the corresponding limiting lower thresholds for the two unnormalized suprema as \(\epsilon\downarrow0\) are \(1/(96ace)\) and \(x/[96a\sqrt{e^{x/2}-1}]\), respectively. This means that every strictly smaller threshold is obtained on a positive lower logarithmic density for an appropriate **fixed** band and tolerance. No positive density at an exact limiting threshold and no simultaneous set across infinitely many bands is claimed.
+Here \(p_C,p_S\) are the cube and short-strip price means, \(C_b\) is an admissible opposite covariance, and \(\Psi(z)=\arccos(e^{-z/4})\). Require finite suprema, for example by using a bounded admissible choice, or use any finite dominating numbers satisfying (2). For the first expression, \(z\log(1/(cz))\ge vy\) on \([y,x]\). For the second, integrate the angle across \(I_n\). Taking \(u=1\) and \(v\downarrow1\), the corresponding limiting lower thresholds for the two unnormalized suprema as \(\epsilon\downarrow0\) are \(1/(96ace)\) and \(x/[96a\sqrt{e^{x/2}-1}]\), respectively. This means that every strictly smaller threshold is obtained on a positive lower logarithmic density for an appropriate **fixed** band and tolerance. No positive density at an exact limiting threshold and no simultaneous set across infinitely many bands is claimed.
 
 ### 4. A test of one particular path
 
-Now additionally suppose the sufficient interpolated test (1a) of YM-R155b passes with fixed \(L\ge512,\epsilon>0\) on **some sequence** with \(M\to\infty\). The periods can vary. Write \(a_M=\beta/\log M\) at each passing endpoint, and \(d_+=e^{-1}/c,\ d_-=e^{-2}/c\), \(\Delta=\Psi(d_+)-\Psi(d_-)\). For all sufficiently late such passes \(a_M\le a+\epsilon/2\). Every allocated integral of \(g_i=24b_i^4\sqrt{C_{b_i}}\) is at most
+Now additionally suppose the sufficient interpolated test (1a) of YM-R155b passes with fixed \(L\ge512,\sigma>0\) on **some sequence of native endpoints** \((N_k,p_k)\) of this same family with \(N_k\to\infty\), \(M_{N_k}\to\infty\) and \(a_{M_{N_k}}\to a\) from either side. The periods can vary. Write \(a_M=\beta/\log M\) at each passing endpoint, and \(d_+=e^{-1}/c,\ d_-=e^{-2}/c\), \(\Delta=\Psi(d_+)-\Psi(d_-)\). For all sufficiently late such passes \(a_M\le a+\sigma/2\). Every allocated integral of \(g_i=24b_i^4\sqrt{C_{b_i}}\) is at most
 \[
- \frac{a+\epsilon/2}{a+\epsilon}\Delta .
+ \frac{a+\sigma/2}{a+\sigma}\Delta .
 \]
-The first step starts at zero. Each later width starts at most at \(d_-\) by doubling. The prefix proof in YM-R155b therefore gives a uniform angle margin \(\epsilon\Delta/[2(a+\epsilon)]\) below \(\Psi(d_+)\) throughout each step. Earlier zero-duration steps do not matter.
+The first step starts at zero. Each later width starts at most at \(d_-\) by doubling. The prefix proof in YM-R155b therefore gives a uniform angle margin \(\sigma\Delta/[2(a+\sigma)]\) below \(\Psi(d_+)\) throughout each step. Earlier zero-duration steps do not matter.
 
 For a fixed dyadic \(2^j>L\), take any \(0\le t<a\log(2^j/L)\). A sufficiently late passing path ends beyond \(t\) and has reached \(t\) using only widths up to \(2^j\), because its assigned endpoint there is \(a_M\log(2^j/L)\). Growth from its current width gives \(K_{2^j}(t)<d_+\). This works for each fixed \(t\) with a possibly different path. Consequently the first passage \(\tau_j\) at \(d_+\) satisfies
 \[
@@ -95,7 +95,7 @@ There is also a finite comparison that does not need the strict margin. If \((\b
         \log M'-(\beta'/\beta)\log M < \log(2L/\eta)
         \qquad(\beta>0).
 \]
-Indeed the width in use at that earlier parameter is at most \(2L M^{\beta'/\beta}\), yet has to exceed \(\eta M'\). No relation between the respective choices of trials is needed.
+Indeed take the first step ending at or after \(\beta'\). Its width is at most \(2L M^{\beta'/\beta}\), yet has to exceed \(\eta M'\). No relation between the respective choices of trials is needed.
 
 ## Not done / not checked
 
