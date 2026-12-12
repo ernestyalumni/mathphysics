@@ -10,11 +10,11 @@ For every integer \(r\ge1\), there are real symmetric, positive definite, entryw
  k(p_t)-k(q_t)&=\Theta(t).
  \end{split}                                                            \tag{1}
 \]
-Here \(k(p)=-\log\operatorname{Tr}[(\sqrt p\,\sqrt p^{\,*})^2]\) with pointwise square roots. Thus even at a fixed large time no finite universal multiplier of the discarded mutual information bounds the change in cost. The square-root dependence in YM-R135 is necessary at this level of generality.
+Here \(k(p)=-\log\operatorname{Tr}[(\sqrt p\,\sqrt p^{\,*})^2]\) with pointwise square roots. Thus even at a fixed large time no finite universal multiplier of the discarded mutual information bounds the change in cost. This rules out \(k(p)\le k(q)+C\Delta I\), including a multiplier locally bounded as a function of the positive coarse cost. The coefficient **one** on \(k(q)\) matters. A threshold criterion allowing an additional multiple of \(k(q)\) is compatible with (1), since one can bound a square-root cross term by a weighted sum. The fixed power \(r\) stays unchanged while \(T_t\) varies.
 
 ## Labels
 
-Paper counterexample for finite positive transfer matrices. Independent review pending. These matrices need not satisfy the Wilson action or the common rectangular constraints across four axes.
+Paper counterexample for finite positive transfer matrices. Independent paper review in YM-R135r. These matrices need not satisfy the Wilson action or the common rectangular constraints across four axes.
 
 ## Evidence
 

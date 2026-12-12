@@ -16,7 +16,7 @@ Here the two mutual informations are finite and measured in nats. More generally
 
 ## Labels
 
-Paper argument for probability tables and dominated boundary laws. Conditional implication for the original Wilson family via R134. Opus accepted the mathematical inequalities and requested precision edits, included here. Neither input of (1) has been obtained on a physical continuum trajectory.
+Paper argument for probability tables and dominated boundary laws. Conditional implication for the original Wilson family via R134. Opus accepted the conditional paper result after the precision edits recorded in YM-R135r. Neither input of (1) has been obtained on a physical continuum trajectory.
 
 ## Evidence
 
@@ -133,7 +133,7 @@ For the inequality integrate the second derivative \(1/(1-t^2)\) twice from zero
 
 ### Physical substitution and sources
 
-For an even short side \(m\) and transverse sides \(2m\), set \(A=T^{m/2}/\sqrt{\operatorname{Tr}T^m}\) using the **same** transverse slice of side \(2m\) in both traces. Use normalized product Haar measure on the two copies. The Wilson kernel is pointwise strictly positive by its continuous positive Boltzmann integrand, independently of the positive semidefinite property (C23). Its positive integer powers are pointwise positive by integration. The opposite-boundary joint density is \(p=A^2\) pointwise, by closing the two equal halves and using symmetry. Contraction gives \(P(A)=\operatorname{Tr}T^{2m}/(\operatorname{Tr}T^m)^2=e^{-K_m}\). This is the R13 boundary identity. Thus (1) gives a sufficient starting estimate in R134 for even \(m\ge128\). If at one fixed physical integer length \(L\) both input bounds hold together frequently on the original ordered family at its own nonnegative coupling and \(m=LM\) is even there, then \(m\ge128\) eventually by mesh growth. With these conditions all the other R134 construction and attachment hypotheses give the conditional excluded band \(0<E\le u\) for \(u<\log(18/17)/L\). The coarse observables and the reconstruction may change with the regulator. The length, thresholds and ordered family must stay fixed.
+For an even short side \(m\) and transverse sides \(2m\), set \(A=T^{m/2}/\sqrt{\operatorname{Tr}T^m}\) using the **same** transverse slice of side \(2m\) in both traces. Use normalized product Haar measure on the two copies. The Wilson kernel is pointwise strictly positive by its continuous positive Boltzmann integrand, independently of the positive semidefinite property (C23). Its positive integer powers are pointwise positive by integration. The opposite-boundary joint density is \(p=A^2\) pointwise, by closing the two equal halves and using symmetry. Contraction gives \(P(A)=\operatorname{Tr}T^{2m}/(\operatorname{Tr}T^m)^2=e^{-K_m}\). This is the R13 boundary identity. Thus (1) gives a sufficient starting estimate in R134 for even \(m\ge128\). Assume \(M\to\infty\) along the original order. Require that frequently on that order, at a common nonnegative coupling fixed by the regulator and one fixed positive integer physical length \(L\), the side \(m=LM\) is even and both input bounds hold together. Then \(m\ge128\) eventually. Under the remaining R134 hypotheses on periods, construction and attachment this gives the conditional excluded band \(0<E\le u\) for \(u<\log(18/17)/L\). The coarse observables and the reconstruction may change with the regulator. The length, thresholds and ordered family must stay fixed.
 
 Source checks from the plan directory are
 
