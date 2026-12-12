@@ -12,7 +12,7 @@ with sufficiently small fixed \(c_A>0\), one event of probability at least \(1-t
 \[
                 d\le C_A\left(R^{2/3}\delta+R^3\delta^3\right).     \tag{2}
 \]
-Here \(b_*\) is a sufficiently large absolute constant. The second term in (2) matters at the largest sizes. We do not obtain a uniform perimeter law.
+For the rectangle bound take \(b_*\) large enough that \(\lceil(2b)^{1/3}\rceil<b\). For chart coverage it also depends on the fixed \(\epsilon,\kappa\) below. The second term in (2) matters at the largest sizes. We do not obtain a uniform perimeter law.
 
 On this event the field is covered by the sixteen wrapping sign translates of the injective chart
 \[
@@ -25,7 +25,7 @@ On this event the field is covered by the sixteen wrapping sign translates of th
 \]
 Use imaginary quaternion coordinates, the set \(\mathcal C\) of collinear tuples including zero, Euclidean link lengths and the fixed small chart constants of YM-R339. When the four based handle angles are already at most \(0.53\pi\), the unshifted chart suffices. Thus the probability error for the handle cutoff in YM-R339 applies in the larger range (1).
 
-Conversely, for these fixed chart constants and all sufficiently large \(b\), at **every** \(t>0\) the probability of the union \(\mathcal U\) of these sixteen images satisfies
+Conversely, for these fixed chart constants and all sufficiently large \(b\), including \(b\ge4C_7\) in Section 6, at **every** \(t>0\) the probability of the union \(\mathcal U\) of these sixteen images satisfies
 \[
           \boxed{\displaystyle
             \Pr_t(\mathcal U)\le
@@ -51,7 +51,7 @@ Put \(D=\lceil R^{1/3}\rceil\). The remaining two transverse directions have per
 
 Denote the ordered product by \(H_{uv}(X)\) and put \(\overline H(X)=D^{-2}\sum_{u,v}H_{uv}(X)\). Each path uses \(q=r+2u+2v\le C R\) distinct underlying positive links. The connectors at the two ends have distinct fixed coordinates in the original path direction, within a connector the axes differ, and the long run uses a different axis again. No individual run goes beyond its period. Across paths the \(r\)-step runs are disjoint from one another, since their ordered pairs of offsets are distinct mod the corresponding periods. Connectors in different paths may overlap. Every path transforms by the same left and right endpoint rotations. Their average need not have unit norm.
 
-Let \(\mathcal E\) be the event on which the estimate in YM-R338 (2) holds for every rectangle in the box, at failure probability at most \(t^{-A}/2\). The list has at most \(C W b^2\le C't^3\) terms under (1), using \(c_A\le1\). Thus each chord for lengths \(p,q'\) on \(\mathcal E\) is bounded by \(C_A\sqrt{p q'}\,\delta\). In particular at both endpoint layers \(j=0,\ell\),
+Let \(\mathcal E\) be the event on which the estimate in YM-R338 (2) holds for every rectangle in the box, at failure probability at most \(t^{-A}/2\). The list has at most \(C W b^2\le C't^3\) terms under (1), using \(c_A\le1,\ b^2\le t\) for large \(t\). This list includes both orientations, all bases and all periods, in particular every straight subinterval and each displaced connector comparison used below. Thus each chord for lengths \(p,q'\) on \(\mathcal E\) is bounded by \(C_A\sqrt{p q'}\,\delta\). In particular at both endpoint layers \(j=0,\ell\),
 \[
        |H(Y_j)-\overline H(Y_j)|
           \le C_A \sqrt{rD}\,\delta\le C'_A R^{2/3}\delta .          \tag{5}
@@ -81,11 +81,16 @@ where \(G\) is a standard Gaussian on the transverse ambient space. We claim
 \]
 The expectation here is in the temporal coordinates of the original probability, without conditioning on \(\mathcal E\).
 
-Here are the changes in YM-R338 (5)–(9). Use the same Gaussian factor \(F\) for the unprojected kernel \(K=F^* F\), and the opposite midpoint transformations \(Z\mapsto Z\pm h\nabla f(Z)\) at \(h=s/(2t)\), each acting on functions with the square root of its Jacobian. By (6) these are invertible and give unitary changes when \(c_1\) is small enough. The shifted scalar kernel is positive and its ratio to the original is bounded below by
+**Shifted-trace lemma.** For any smooth real \(f\) on the ambient layer invariant under site rotations off the two distinct endpoints, with \(\|\nabla f\|^2\le G_0\), \(\|f''\|_{\rm HS}\le H_0\) everywhere, the left side of (7) is bounded by
 \[
-       \exp\big(s B_f(X,Y)-C s^2 R^{1/3}/t-C s^2 R^2/t^2\big).
+ C(1+t)^3\exp\{C\ell s^2(G_0/t+H_0^2/t^2)\}
+                   \quad\text{if } |s|H_0/t\le c .
 \]
-The gradient square gives the first cost and the product of Jacobians \(\sqrt{\det(I-h^2 f''(Z)^2)}\) gives the second. Since \(R^{5/3}\le C t\) under (1), the second is absorbed by the first. On the other hand the shifted operator factors between two square roots of the original kernel on the subspace invariant under rotations outside \(\{x,y\}\), with a contraction in between by polar decomposition. The only omitted rotations in this comparison are at \(x,y\), independent of the number of paths and of any connector overlaps. The cyclic integral is at most the unshifted one with those two rotations fixed at identity, by Schatten Hölder on the \(2n\) square roots with the closing projection retained. Restoring the two rotations costs at most \(C(1+t)^3\) by the one-site integral estimate of YM-R330. Multiplying the scalar lower bounds inside the cyclic integral proves (7), with the full closing transport also when \(\ell=n\).
+The argument below retains the two costs separately until substituting \(G_0=C R^{1/3}, H_0=C R\) from (6). Use the same Gaussian factor \(F\) for the unprojected kernel \(K=F^* F\), and the opposite midpoint transformations \(Z\mapsto Z\pm h\nabla f(Z)\) at \(h=s/(2t)\), each acting on functions with the square root of its Jacobian. The perturbations have Lipschitz constant less than \(1/2\) by the stated condition. The maps are invertible by contraction and implement unitary changes by the Jacobian formula. The shifted scalar kernel is positive and its ratio to the original is bounded below by
+\[
+       \exp\big(s B_f(X,Y)-C s^2 G_0/t-C s^2 H_0^2/t^2\big).
+\]
+The gradient square gives the first cost and the product of Jacobians \(\sqrt{\det(I-h^2 f''(Z)^2)}\) gives the second. This follows by Jensen at the Gaussian midpoint, bounding \(\log(1-z)\) below by \(-2z\) on the squared Hessian eigenvalues after scaling by \(h^2\). On the other hand the shifted operator factors between two square roots of the original kernel on the subspace invariant under rotations outside \(\{x,y\}\), with a contraction in between by polar decomposition. The only omitted rotations in this comparison are at \(x,y\), independent of the number of paths and of any connector overlaps. The cyclic integral is at most the unshifted one with those two rotations fixed at identity, by Schatten Hölder on the \(2n\) square roots with the closing projection retained. Restoring the two rotations costs at most \(C(1+t)^3\) by the one-site integral estimate of YM-R330. Multiplying the scalar lower bounds inside the cyclic integral proves the lemma. Substitution from (6) and \(R^{5/3}\le C t\) absorb the second cost into the first, giving (7) with the full closing transport also when \(\ell=n\).
 
 ### 3. Nonlinear remainder and all simultaneous comparisons
 
@@ -107,7 +112,7 @@ For the signed component \(f_{uv}\) of this one path with the same extension, th
         \le C D_*\left(\Delta^2+\sum_i|D_i|^2+q/t\right)
         \le C'_A R^2\delta^3 .                                    \tag{8}
 \]
-The argument applies verbatim to the list of distinct oriented variables. On a negative edge quaternion conjugation is a fixed real orthogonal linear map, commutes with \(p\), and sends the corresponding independent Gaussian perturbation to a standard one. The ambient directional derivative in \(X-Y\) transforms to the derivative in the list of \(D_i\)'s by the chain rule. In particular the ordered identity (11) of YM-R338 has the same sign on the difference of the two products. The error from replacing the expected midpoint derivative by its value at the deterministic midpoint sums over \(q\) distinct variables on this one path. No independence between paths is used. Linearity of \(f\mapsto B_f\) and the triangle inequality allow averaging (8). Summing over the crossings gives
+Indeed for the ordered list write \(A_i=(X_i+Y_i)/2\), \(C_I=\prod_I X_i-\prod_I Y_i\), \(L_I=\sum_{j\in I}A_{I_{<j}}D_j A_{I_{>j}}\) with ordered products \(A_J\). The identity \(C_I-L_I=\frac14\sum_{j\in I} C_{I_{<j}}D_j L_{I_{>j}}\) holds for these exact entries. It gives \(\max_I|L_I|\le2\Delta\), hence error \(O(D_*\Delta^2)\). The midpoint derivative adds the factor \(\prod_i(1-|D_i|^2/8)^{-1}=1+O(\sum_i|D_i|^2)\) since \(A_i\cdot D_i=0\). Bounded derivatives of \(p\) through order three give the remaining \(O(qD_*/t)\) by Gaussian Taylor expansion separately at each link and telescoping. On a negative edge quaternion conjugation is a fixed real orthogonal linear map, commutes with \(p\), and sends the corresponding independent Gaussian perturbation to a standard one. The ambient directional derivative in \(X-Y\) transforms to the derivative in the list of \(D_i\)'s by the chain rule. In particular the ordered identity (11) of YM-R338 has the same sign on the difference of the two products. The error from replacing the expected midpoint derivative by its value at the deterministic midpoint sums over \(q\) distinct variables on this one path. No independence between paths is used. Linearity of \(f\mapsto B_f\) and the triangle inequality allow averaging (8). Summing over the crossings gives
 \[
    \left|\sum_{j<\ell} B_f(Y_j,Y_{j+1})-
                               (f(Y_0)-f(Y_\ell))\right|
@@ -121,11 +126,11 @@ Next, in (7) set \(s=\sqrt{t L/(\ell R^{1/3})}\). Then
 \]
 Decrease \(c_A\) to fit the condition in (7). The probability that the crossing sum exceeds \(C_2\sqrt{\ell R^{1/3}}\,\delta\) is at most \(C(1+t)^3 t^{C_1-C_2}\). Both signs and all four real components are included by taking eight choices in advance. There are \(O(W b^2)\) candidate placements and lengths for the unsplit rectangles with distinct transverse endpoints. Taking \(C_2\) sufficiently large in terms of \(A\), the total failure probability is at most \(t^{-A}/2\). Intersect with \(\mathcal E\). The quaternion norm is at most twice the largest absolute component, and \(\sqrt{\ell R^{1/3}}\le R^{2/3}\). Thus (5), (9) and the bound on the crossing sums prove (2) for every rectangle with \(r\) strictly less than its period.
 
-When \(r\) is a full period, split that run into two positive pieces of lengths \(\lfloor r/2\rfloor,\lceil r/2\rceil\), **keeping the time length fixed**. The two resulting rectangles have distinct transverse endpoints separately and belong to the preceding list. Their oriented boundaries, with one moved to a common base by conjugation, give the original boundary by cancellation along the internal time run. Equivalently compare the ordered products of the two transverse pieces at the two time layers and telescope. This works with \(Y_n=Q\cdot Y_0\) when both sides wind, irrespective of which of the two lengths is larger after the split. The two values of \(\max(r',\ell)\) are at most the original \(R\), so the sum of their bounds costs at most twice the right-hand side of (2). This completes the simultaneous estimate.
+If \(r\) is a full period then \(x=y\) and the common connectors could repeat a link. In that case split that run into two positive pieces of lengths \(\lfloor r/2\rfloor,\lceil r/2\rceil\), **keeping the time length fixed**. The two resulting rectangles have distinct transverse endpoints separately and belong to the preceding list. Their oriented boundaries, with one moved to a common base by conjugation, give the original boundary by cancellation along the internal time run. Equivalently compare the ordered products of the two transverse pieces at the two time layers and telescope. This works with \(Y_n=Q\cdot Y_0\) when both sides wind, irrespective of which of the two lengths is larger after the split. The two values of \(\max(r',\ell)\) are at most the original \(R\), so the sum of their bounds costs at most twice the right-hand side of (2). This completes the simultaneous estimate.
 
 ### 4. Summable errors in the periodic frame
 
-For the deterministic argument enlarge the constant in (2) into the single parameter \(\eta=C_A\delta\). Since \(R\le2b,\ b\delta\le c_A\le1\), the bound implies
+For the deterministic argument enlarge the constant in (2) into the single parameter \(\eta=C_A\delta\). Since \(R\le2b,\ b\delta\le c_A\le1\), we have \(R^3\delta^3=(\delta R^2/b)bR\delta^2\le 2c_A^2\delta R^2/b\), so the bound implies
 \[
              d\le\eta\big(R^{2/3}+R^2/b\big).                      \tag{10}
 \]
@@ -141,7 +146,7 @@ Use the nested grids of YM-R339 Section 2 with coordinates \(\lfloor j N_i/2^k\r
  K=\lceil\log_2(2b)\rceil,\qquad
  R_k=2b/2^k,\qquad \phi_k=R_k^{-1/3}+R_k/b,\qquad 0\le k<K.
 \]
-At the \(k\)-th refinement the positive parent and child lengths are between \(c R_k\) and \(C R_k\). In particular every exchange in YM-R339 Section 3 costs at most \(C\eta R_k\phi_k\). For clarity, \(d_k\) there is the maximum discrepancy per unit length between the coarse link in the chosen frame and the constant link. The initial value is \(d_0=0\). Each child frame is the unit normalization of the multilinear weighted sum over the sixteen lifted parent corners of
+At the \(k\)-th refinement the positive parent and child lengths are between \(c R_k\) and \(C R_k\). Indeed before rounding the lengths at the two levels are in \([R_k/4,R_k]\) by \(N_i\in[b,2b]\). A positive rounded gap differs by less than one and is at least one. Repetitions occur only when the mesh is below one and the distinct gaps are one. Thus for \(R_k\ge8\) the lower bound is \(R_k/8\), and for \(R_k<8\) positivity suffices. In particular every exchange in YM-R339 Section 3 costs at most \(C\eta R_k\phi_k\). For clarity, \(d_k\) there is the maximum discrepancy per unit length between the coarse link in the chosen frame and the constant link. The initial value is \(d_0=0\). Each child frame is the unit normalization of the multilinear weighted sum over the sixteen lifted parent corners of
 \[
              A_{v,z}^{-1}P_v U_{v,z},
 \]
@@ -186,7 +191,7 @@ For \(s\le1\) use the unit faces, and for the second bound split the time in hal
 \[
              \|v\|_\infty\le C\rho^{-2}\eta+C\eta+C\rho/b .
 \]
-Choose \(\rho\) small in terms of \(\epsilon\), then \(b\eta\) small, and \(b_*\) large, giving \(b\|v\|_\infty\le\epsilon/2\). This precludes an exit and the finite-dimensional flow reaches one by the same strict margins as in YM-R339. Undo the frame and pin the gauge. The injectivity in YM-R325 is a deterministic statement on this domain, unchanged by (1).
+With probability constants fixed in terms of \(A\), choose \(\rho\) small in terms of \(\epsilon\), shrink \(c_A\) for \(b\eta\) small in terms of \(\rho,\epsilon,\kappa\), then take \(b_*\) large with \(\rho b_*\ge1\) and finally \(t\) large, giving \(b\|v\|_\infty\le\epsilon/2\). This precludes an exit and the finite-dimensional flow reaches one by the same strict margins as in YM-R339. Undo the frame and pin the gauge. The injectivity in YM-R325 is a deterministic statement on this domain, unchanged by (1).
 
 For general handles choose the wrapping signs so the four angles are at most \(\pi/2\). All rectangle chords on the periodic lift remain the same because their net winding is zero. This proves the claimed coverage. If \(w\) is the product of handle cutoffs of YM-R162 Section 1, then \(w>0\) already puts all the angles below \(0.53\pi\). The missing contribution to \(16\int w F\,d\Pr_t\) on the unshifted image is bounded by \(16t^{-A}\sup|F|\) for every bounded \(F\).
 
