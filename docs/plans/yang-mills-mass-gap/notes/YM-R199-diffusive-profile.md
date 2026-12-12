@@ -145,7 +145,7 @@ Throughout the list for sufficiently large \(m\),
 \]
 Only \(S\) and the \(J\) times \(s_{j+2}\) for \(0\le j<J\) need an input. The smallest is \(S/2^{J+1}\), of order \(m^2/(t(\log m)^2)\). This uses a logarithmic cutoff in the list of earlier times, while the largest heat time is of order \(m^2/t\).
 
-Suppose for arbitrarily large fixed \(L\), at arbitrarily fine applicable meshes for each such \(L\), the **same mesh** satisfies (1) on this whole list with common \(A,\eta\). Here and in this quantifier, \(N\le C_0 V,\ w\le w_0\) with common finite \(C_0,w_0\). For \(D\ge m/4\) we have \(\sqrt V/D^{3/2}\le\sqrt{512}\). For \(s=S/2^k\) the square root in (1) is bounded by
+Suppose for arbitrarily large fixed \(L\), at arbitrarily fine applicable meshes for each such \(L\), the **same mesh** satisfies (1) on this whole list with common \(A,\eta\). Here and in this quantifier, \(N\le C_0 V,\ w\le w_0\) with common finite \(C_0,w_0\). All four constants \(A,\eta,C_0,w_0\) are independent of the running \(t\), the mesh and the multiplier. For \(D\ge m/4\) we have \(\sqrt V/D^{3/2}\le\sqrt{512}\). For \(s=S/2^k\) the square root in (1) is bounded by
 \[
         \sqrt{512 A}\, 2^{3k/4}
                    \left(1+\frac{L^2}{16\cdot 2^k}\right)^{-\eta/2}.
