@@ -64,7 +64,7 @@ Omit \(E_a\) alone and renormalize to \(\mu_x^\circ\). Its marginal on \(X_a,X_{
 \]
 Here \(E_a\ge0\) and Jensen applies.
 
-There is a smaller bound at large \(t\). Add independent standard real Gaussian noise \(N\) of dimension \(n=12V\) to the signal \(Z=\sqrt t(X_a+G_a\cdot X_{a+1})+N\). Given \(Z\) the two sides are independent, with \(G_a\) on the right. Indeed the cross term of the normal density cancels \(t X_a\cdot(G_a\cdot X_{a+1})\) in the log reference. Thus \(I_{a+1}^x\) is at most the information between the triple \((X_a,G_a,X_{a+1})\) and \(Z\). Compare the conditional normal to \(N(0,(1+t)I_n)\). The mean divergence to this fixed law bounds the information from above and is at most \(n\log(1+t)/2\) since the squared signal length is at most \(nt\). This proves \(I_{a+1}^x\le C(t,V)\) also for \(b=1\), when \(a+1=r\).
+There is a smaller bound at large \(t\). Add independent standard real Gaussian noise \(N\) of dimension \(n=12V\) to the signal \(Z=\sqrt t(X_a+G_a\cdot X_{a+1})+N\). Given \(Z\) the two sides are independent, with \(G_a\) on the right. Indeed the cross term of the normal density cancels \(t X_a\cdot(G_a\cdot X_{a+1})\) in the log reference. Thus \(I_{a+1}^x\) is at most the information between the triple \((X_a,G_a,X_{a+1})\) and \(Z\). Compare the conditional normal to \(N(0,(1+t)I_n)\). The mean divergence to this fixed law bounds the information from above and is at most \(n\log(1+t)/2\) since each list contains \(3V\) unit quaternions. In detail \(|X_a|^2=|G_a\cdot X_{a+1}|^2=3V=n/4\), so the squared signal length is at most \(4t(3V)=nt\). This proves \(I_{a+1}^x\le C(t,V)\) also for \(b=1\), when \(a+1=r\).
 
 ### 2. Return of one level with the pin held fixed
 
@@ -86,7 +86,7 @@ Here is the comparison of YM-R271 in this setting. The map \(T_y f=(P_{\theta/2}
 \[
        \|M_{\sqrt{g/W}}P_{\theta/2}\|\le1,\qquad P_\theta\preceq M_{W/g}
 \]
-by multiplying by the adjoint and conjugating. All multipliers are positive, bounded above and away from zero, and invariant by equivariance of the conditional measures. On the invariant subspace take logarithms and test on \(\sqrt h\). Indeed one may first add \(\varepsilon I\) to both sides and use inverse order inside
+by multiplying by the adjoint and conjugating. All multipliers are positive, bounded above and away from zero, and invariant by equivariance of the conditional measures. The invariant multipliers commute with gauge averaging. On the invariant subspace \(P_\theta=e^{-\theta\mathcal L}\) has zero kernel as an operator, and \(\sqrt h\) is smooth in the generator domain. Take logarithms there and test on \(\sqrt h\). Indeed one may first add \(\varepsilon I\) to both sides and use inverse order inside
 \(\log x=\int_0^\infty[(1+s)^{-1}-(x+s)^{-1}]\,ds\).
 Spectral monotone convergence after subtracting a fixed upper bound on the heat side, and uniform convergence on the multiplier side, give
 \[
@@ -162,7 +162,7 @@ The last line uses (4) and (5). We show for invariant input that
          \int |dF_\nu|^2\,d\nu\le\frac{tQ_0}{k^2}\sum_i p_n^2 C_i.     \tag{6}
 \]
 
-Here are the metric details from YM-R273, with a single arm. In any fixed tangent let \(U,V'\) be the variations of \(X,Y\) due to the spatial links alone. For the variation of \(G_i\), use left generator \(\xi\), inducing site variations \(p,q'\) on \(X,Y\) respectively. The actual variation of \(Y\) is \(V'+q'\). Each of \(|p|^2,|q'|^2\) is at most \(12|\xi|^2\) by summing twice the endpoint squares over edges of degree six. Summed over **all** cuts, \(|U|^2+|V'|^2\) costs at most twice the squared spatial tangent norm, and \(|\xi|^2\) at most the squared time-link tangent norm.
+Here are the metric details from YM-R273, with a single arm. In any fixed tangent let \(U,V'\) be the variations of \(X,Y\) due to the spatial links alone. For the variation of \(G_i\), use left generator \(\xi\), writing the corresponding infinitesimal site rotations of \(X,Y\) as \(p,q'\), respectively. The actual variations are \(U,V'+q'\). The term \(p\) arises only in the simultaneous gauge adjustment. Each of \(|p|^2,|q'|^2\) is at most \(12|\xi|^2\) by summing twice the endpoint squares over edges of degree six. Summed over **all** cuts, \(|U|^2+|V'|^2\) costs at most twice the squared spatial tangent norm, and \(|\xi|^2\) at most the squared time-link tangent norm.
 
 The old frame \(i\) is interior, so its independent gauge action rotates \(X,Y\) together. The output likelihood under invariant input and reference is invariant under this orthogonal action. Thus in differentiating the **Gaussian-averaged** log likelihood we may add any multiple of the simultaneous rotation of the mean. For \(s>0\) put \(A=e^s,\ B'=e^{-s}\) and take multiples \(c,-(1+c)\) at \(s,-s\), respectively. The adjusted means' derivatives divided by \(\sqrt t\) are
 \[
@@ -212,7 +212,7 @@ Reveal the triple first, then extend successively left and right. The reference 
 
 Fix any finite positive priors \(\pi_\lambda\). Maximize
 \(B_*=\max(\bar\Phi-q\bar D)\)
-over invariant input probability laws with prior mean \(\mu_x\). This family is weakly compact, with likelihoods bounded by reciprocal priors. The cost is lower semicontinuous. Output divergences are continuous by weak convergence of shifted Gaussian mixtures, the common Gaussian tails and at most linear growth of the log ratios on our compact amplitude support. A maximizer exists.
+over invariant input probability laws with prior mean \(\mu_x\). This family is weakly compact, with likelihoods bounded by reciprocal priors. The cost is lower semicontinuous. Output divergences are continuous by weak convergence of shifted Gaussian mixtures, the common Gaussian tails and at most linear growth of the log ratios on our compact amplitude support. In fact if the shifted means have norms at most \(\sigma\), each density divided by the standard Gaussian lies between \(e^{-\sigma|z|-\sigma^2/2}\) and \(e^{\sigma|z|}\). The bound \(2\sigma|z|+\sigma^2/2\) on the absolute log ratio is integrable against the common upper density. A maximizer exists.
 
 For this maximizer set \(F_\lambda=F_{\nu_\lambda}\). For any competitor \(\zeta\) the difference \(\Phi(\zeta)-\int F_\lambda d\zeta\) is the mean output divergence relative to the outputs of \(\nu_\lambda\). It is nonnegative, with equality at \(\nu_\lambda\). Thus the maximizing family also maximizes the linearized benefit minus cost. Its likelihoods are
 \[
@@ -326,7 +326,7 @@ by the piecewise linear Green function. Its squared correlation between \(a,r\) 
 \[
         d\ge(4/\pi^2)e^{-\pi^2s/m^2}.
 \]
-In particular at the first backward scale \(j=0\) the active times of (2) satisfy \(c_k m^2\le s_0\le m^2\), using \(M_\ell\le\ell^2\) from \(c_n\le n\) by induction. The mean log return stays bounded below by \(f((4/\pi^2)e^{-\pi^2})>0\), precluding (11) in the massless control even after translation averaging. These examples concern Gaussian laws only.
+In particular if \(m\ge16k\), so \(J\ge1\), at the first backward scale \(j=0\) the active times of (2) satisfy \(c_k m^2\le s_0\le m^2\), using \(M_\ell\le\ell^2\) from \(c_n\le n\) by induction. The mean log return stays bounded below by \(f((4/\pi^2)e^{-\pi^2})>0\), precluding (11) in the massless control even after translation averaging. These examples concern Gaussian laws only.
 
 ### 9. Choosing lengths from the return curve
 
@@ -338,7 +338,7 @@ Take \(q=1/16\), and either \(k=16,\ D=378\) or \(k=32,\ D=189\), so \(t\theta\g
  h=\frac{1}{64 k\sqrt D},\qquad F(d)=\mathcal H(m^2d^2/t),\qquad
  A_m=\int_{h/J}^h\log(1+F(d))\,dd .
 \]
-The averaged return \(\mathcal H\) first averages over the pin and then over the single observed spatial level \(i=a+1,\ldots,r\). It already uses a log diagonal, as defined above. Write \(C(t,V)=\min\{3tV,6V\log(1+t)\}\). If \(A_m\le h\log(2)/4\), then
+The averaged return \(\mathcal H\) first averages over the pin and then over the single observed spatial level \(i=a+1,\ldots,r\). It already uses a log diagonal, as defined above. Write \(C(t,V)=\min\{3tV,6V\log(1+t)\}\). If \(m\ge64k\) and \(A_m\le h\log(2)/4\), then
 \[
  \boxed{\displaystyle B\le q^J C(t,V)+\frac{10A_m}{h\log 2}.}           \tag{A}
 \]
