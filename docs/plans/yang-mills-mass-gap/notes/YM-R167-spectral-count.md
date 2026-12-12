@@ -14,7 +14,7 @@ For \(m=\lfloor t^{1/15}\log t\rfloor\), \(n\ge m\), and any short time \(h\ge m
             \frac{K(h;n,t)}{(2n)^3}
               \le \frac{C}{t^{1/5}(\log t)^2}.                      \tag{2}
 \]
-At \(t\sim a\log M,\ n=LM\), the same order bounds the log number of normalized transfer levels up to \(E_0/M\) and the thermal entropy, each divided by the number of spatial sites. This order still allows a growing total.
+At \(t\sim a\log M,\ n=LM\), the same order bounds the log number of normalized transfer levels up to \(E_0/M\) and the thermal entropy, each divided by the number of spatial sites. For the count and entropy statement we take \(n\ge2m\), automatic eventually on this trajectory. This order still allows a growing total. The threshold \(t_0\) is unspecified. The logarithmic losses can make convergence extremely slow. This is an asymptotic statement with no numerical applicability threshold established.
 
 ## Labels
 
@@ -27,7 +27,7 @@ Use exactly the Haar, price, determinant and twist conventions of YM-R162. In th
        l=\frac{\log t}{t},\quad s=A W l,\qquad R=C_* b\sqrt s
                                                  \le C_A b^3\sqrt l .
 \]
-Take \(A,C_*\) sufficiently large, fixed independently of \(b,t\). Their dependence in estimates is allowed. In particular \(b^7\sqrt l=o(1)\), \(b^3 l^{1/4}=o(1)\), and \(b^{14}/t=o(1)\) under (1). All estimates concern comparison as \(t\to\infty\) uniformly over this range. We give the changes needed in place of the earlier chart and error bounds that use the power 48.
+Choose the fixed \(c_0\) of section 5 small first, then \(C_*\) large using the uniform Hessian lower bound at the commuting field with a fixed safety factor. This choice is independent of \(A\) since \(R\) already contains \(\sqrt s\). Choose \(A\) large enough for all tail estimates with these fixed fractions of \(s\), and only then \(t_0\) sufficiently large for all perturbations. Constants in the estimates may depend on these fixed choices. In particular \(b^7\sqrt l=o(1)\), \(b^3 l^{1/4}=o(1)\), and \(b^{14}/t=o(1)\) under (1). All estimates concern comparison as \(t\to\infty\) uniformly over this range. We give the changes needed in place of the earlier chart and error bounds that use the power 48.
 
 ### 1. Separating the pin from the inverse estimate
 
@@ -49,7 +49,7 @@ where \(L_z\) is the right-translated differential of \(\exp\) at \(z\). The sub
 \[
           \zeta=\frac{z^*Y}{z^*w_k},\qquad dv=Y-w_k\zeta
 \]
-with \(w_k\) the shifted gradient vector in that formula. In the constant block invert \(L_{a_i}\). Consequently
+with \(w_k\) the shifted gradient vector in that formula. In the constant Fourier block the mean-zero gauge tangent and each zero-sum transverse component vanish, so invert \(L_{a_i}\). Consequently
 \[
  \|D_m^{-1}\|\le Cb,\qquad
  \|D_m^{-1}\|_{\rm HS}\le C\sqrt W,\qquad
@@ -73,9 +73,9 @@ These may fail to commute. In the coordinate-ordered tree gauge of YM-R162, put 
 
 First compare the actual tree-gauge links to one for ordinary edges and to \(H_i\) for wrapping edges. Sort the appended \(i\)-step to the left through later runs. On a wrap also move the entire \(i\)-run through the earlier runs. For a given other direction \(j\), this sweeps a grid of size \(1\times x_j\) or \(N_i\times x_j\). Each such grid uses distinct elementary faces even after taking periods, and different \(j\)'s have different orientations. The error of a swap is the chord distance of the corresponding plaquette to one since remaining factors are isometries. Cauchy–Schwarz bounds the total for each link by \(Cb\sqrt S\). Interchanging the two full based runs in the \(ij\)-plane likewise gives \(|H_iH_j-H_jH_i|\le C b\sqrt S\).
 
-For the trial links the same word comparison applies. With \(\theta_i\) the handle angle, \(\sin(\theta_i/N_i)/\sin\theta_i\le C/b\) on the support, with the continuous ratio at zero. Since a difference of quaternion products in opposite orders is twice the cross product of their imaginary parts, each root swap costs at most \(C b^{-1}\sqrt S\). There are at most \(Cb^2\) swaps for a link. Thus the two configurations, after undoing the tree gauge, have total distance
+For the trial links the same word comparison applies. With \(\theta_i\) the handle angle, \(\sin(\theta_i/N_i)/\sin\theta_i\le C/b\) on the support, with the continuous ratio at zero. Since a difference of quaternion products in opposite orders is twice the cross product of their imaginary parts, each root swap costs at most \(C b^{-1}\sqrt S\). There are at most \(Cb^2\) swaps for a link. After undoing the tree gauge, combine these errors in the Euclidean product metric. Each of the \(4W\) link errors is at most \(C b\sqrt S\), so their sum of squares is at most \(C W b^2 S\). The total distance satisfies
 \[
-                  E\le C b^3\sqrt S\le C_A b^5\sqrt l=o(b^{-2}) .   \tag{6}
+                  E\le C\sqrt W b\sqrt S\le C b^3\sqrt S\le C_A b^5\sqrt l=o(b^{-2}) .   \tag{6}
 \]
 The trial gauge is based. The actual roots are within \(C b^{-1/2} S^{1/4}\le C_A b^{1/2}l^{1/4}=o(b^{-2})\) in **unscaled** constant coordinates of a commuting quadruple. Indeed the largest-vector argument of YM-R162 applied to the handles costs \(C b^{1/2}S^{1/4}\), followed by the Lipschitz logarithm and division by \(N_i\). Bounded incidence in (3) bounds the change of the derivative by \(C|a^0-\tilde a|\) in operator norm. Hence (4) holds at the trial point.
 
@@ -93,7 +93,7 @@ Here \(b^2E=o(1)\) by the strict slack in (6). In particular the angular buffer 
 
 ### 3. Injectivity in the weighted region
 
-Use the original angle cap of the chart, \(S_0\le2s\), and \(\|v\|\le R\). By the last estimate this covers all required configurations. Within this domain, \(S_0=2W\sum_{i<j}|\operatorname{Im}\exp a_i\times\operatorname{Im}\exp a_j|^2\). Project each \(a_i\) onto the direction of a largest one, breaking ties in order. If all vanish take any fixed direction. Denote the projections by \(\bar a_i\) and the differences by \(d_i\). Then \(|d|\le C_A l^{1/4}\), by the cross-product bound and uniform comparability of the imaginary and angle lengths on the caps. The \(v\)-Hessian lower bound persists throughout the domain. The pinned inverse at \((g,a,0)\) is bounded in norm by \(Cb^3\), since it is a perturbation of the commuting pinned derivative of norm difference \(O(l^{1/4})=o(b^{-3})\).
+Use the original angle cap of the chart, \(S_0\le2s\), and \(\|v\|\le R\). By the last estimate this covers all required configurations. Within this domain, \(S_0=2W\sum_{i<j}|\operatorname{Im}\exp a_i\times\operatorname{Im}\exp a_j|^2\). Project each \(a_i\) onto the direction of a largest one, breaking ties in order. If all vanish take any fixed direction. Denote the projections by \(\bar a_i\) and the differences by \(d_i\). Then \(|d|\le C_A l^{1/4}\), by the cross-product bound and uniform comparability of the imaginary and angle lengths on the caps. Indeed if the largest length is \(O_A(l^{1/4})\) this is immediate. Otherwise divide each \(O_A(\sqrt l)\) cross product by the largest length. The segment \(\bar a+\tau d\), \(0\le\tau\le1\), stays within the caps since \(|\bar a_i+\tau d_i|\le|a_i|\). The \(v\)-Hessian lower bound persists throughout the domain. The pinned inverse at \((g,a,0)\) is bounded in norm by \(Cb^3\), since it is a perturbation of the commuting pinned derivative of norm difference \(O(l^{1/4})=o(b^{-3})\).
 
 If two representations give the same field, their four straight transports differ from their corresponding \(\exp(N_i a_i)\) by \(O(\sqrt b R)\) by Cauchy along each path. The cap logarithm gives \(|a-a'|\le C b^{-1/2}R\). Comparing transports along the tree to each site from the common pin then gives \(d(g_x,g'_x)\le C\sqrt b R\) at **each** site.
 
@@ -127,7 +127,7 @@ For each such \(a\) put
  V=t v^{\mathsf T}Q_a v/2,\quad T=t\|v\|^2,\quad S_*=S_0+V/t,\quad
  X=tS_0+V-q/2-3,\quad A_v=t(S-S_*),\quad D_v=\log(J(a,v)/J(a,0)).
 \]
-On the domain in section 3, \(|A_v|\le CRT\) by stationarity and bounded third derivatives, and \(T\le Cb^2 V\) by (7). Since \(b^2R=o(1)\), \(S=S_0+(1+o(1))V/t\) uniformly. Restrict first to \(S_*\le c_0s\) for a sufficiently small fixed \(c_0>0\) and the original angle bounds. This gives a set symmetric in \(v\), contained in the chart domain with the fixed \(C_*\). Every omitted portion with positive sign weight has actual action at least \(c_0s/2\) or lies in the original \(S>s\) tail. The raw Haar bound already used applies to these omissions as well after choosing \(A\) large enough from the outset.
+On the domain in section 3, \(|A_v|\le C\max_e|v_e|T\le CRT\) by stationarity, bounded incidence and bounded third derivatives, and \(T\le Cb^2 V\) by (7). Since \(b^2R=o(1)\), \(S=S_0+(1+o(1))V/t\) uniformly. Restrict first to \(S_*\le c_0s\) for a sufficiently small fixed \(c_0>0\) and the original angle bounds. This gives a set symmetric in \(v\), contained in the chart domain with the fixed \(C_*\). Every omitted portion with positive sign weight has actual action at least \(c_0s/2\) or lies in the original \(S>s\) tail. The raw Haar bound already used applies to these omissions as well after choosing \(A\) large enough from the outset.
 
 Taylor expansion at \(v=0\) gives
 \[
