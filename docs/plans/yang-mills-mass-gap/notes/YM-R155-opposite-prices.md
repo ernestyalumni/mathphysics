@@ -2,9 +2,9 @@
 
 ## Result
 
-For the Wilson family, an upper bound on an integral of **connected price correlations on ordinary short tori** would suffice for the physical seed. Each integrand uses two disjoint marks, halfway around a single periodic box. It can use a local price, a spatial average, or a corrected average. No partition ratio or selection of an active scale occurs in this sufficient test.
+For the Wilson family a **single chosen width** \(b=4LM\) gives a sufficient test using two disjoint price marks halfway around the ordinary short torus. The test (6a) uses no partition ratios. The marks can be local prices, spatial averages, or corrected averages. The initial proposal (6) using a maximum over all widths has a fatal obstruction under YM-R153. We retain its derivation so the distinction is checkable.
 
-A commutator calculation gives the exact infimum over a class of corrections. In the other direction the positive lower length in YM-R153 forces a nonzero cost for each passage of the relevant scale. Neither the upper bound nor the existence of any seed on the tuned trajectory has been proved.
+A commutator calculation gives the exact infimum over a class of corrections. In the other direction the positive lower length in YM-R153 forces a nonzero cost for each passage of the relevant scale. The one-width upper bound remains open, as does the existence of any seed on the tuned trajectory.
 
 ## Labels
 
@@ -14,7 +14,7 @@ A commutator calculation gives the exact infimum over a class of corrections. In
 
 ### 1. A symmetric layer price
 
-Fix \(b=2^j,\ j\ge9\), spatial side \(2b\) and nonnegative bare parameter \(t\). Set \(V=(2b)^3\). Use the same coupling on time periods \(b\) (strip) and \(2b\) (cube). Let \(X_s\) be the spatial configuration at time \(s\) and \(u_s\) the time links from \(s\) to \(s+1\). At spatial site \(x\) put
+Fix an integer \(b\ge512\) divisible by four, spatial side \(2b\) and nonnegative bare parameter \(t\). Set \(V=(2b)^3\). Use the same coupling on time periods \(b\) (strip) and \(2b\) (cube). Let \(X_s\) be the spatial configuration at time \(s\) and \(u_s\) the time links from \(s\) to \(s+1\). At spatial site \(x\) put
 \[
  e_s(x)=\frac{1}{6}\left(
    \sum_{i=1}^3 P_{0i}(x,s)
@@ -67,7 +67,7 @@ This includes \(K_b=0\) without division. No pointwise sign for the off-diagonal
 \]
 The scalar form of (3) holds with \(C_b\). It also follows by splitting both moment traces in a transfer eigenbasis and dropping the nonnegative off-diagonal squares in the opposite-mark variance.
 
-### 3. An upper criterion with no ratios to measure
+### 3. The maximum test and its obstruction
 
 Let \(c=1699/100,\ d_-=e^{-2}/c,\ d_+=e^{-1}/c\), and define
 \[
@@ -80,7 +80,7 @@ For \(x>0\), \(\Psi'(x)=1/(4\sqrt{e^{x/2}-1})\). In the open band \(d_-<K_b<d_+\
 \]
 This change of variable cancels the purity factor exactly in the bound.
 
-Replace the clipped function of YM-R154 by one equal to zero below the band, \(\log 2\) above, and
+Now specialize to dyadic widths. Replace the clipped function of YM-R154 by one equal to zero below the band, \(\log 2\) above, and
 \((\log2)(\Psi(x)-\Psi(d_-))/\Delta\) inside. Its finite dyadic sum differs from \(I_J\) by at most \(\log2\), since only one term can be intermediate. It starts at zero. Applying (4) almost everywhere and integrating gives
 \[
  I_J(\beta)\le\log2+
@@ -95,15 +95,38 @@ Thus for \(J=\max(9,\lceil2\log_2 M\rceil)\) it would suffice, on the frequent n
    \max_{9\le j\le J} 2^{4j}\sqrt{C_{2^j}(t)}\,dt
        \le \frac{\Delta}{24\log2}\log M + O(1).\quad}                 \tag{6}
 \]
-The additive constant must be uniform on the hits. This is **one-sided**. The maximum can be dominated by an inactive scale and the absolute value can lose cancellations. There is no claim of necessity of this particular upper test.
+The additive constant must be uniform on the hits. This is a formal sufficient condition only. **It is impossible on the lower-length hypotheses** for the following reason.
 
-There are two checks on the required accuracy. On the hypotheses of YM-R153 and YM-R154, (5) and the lower bound on \(I_J\) force the reverse lower estimate with the same leading coefficient and a bounded subtraction. More locally, use the last lower hit \(s_j\) before the first upper hit \(T_j\) of YM-R154 §3. Then
+Replace \(d_+,d_-\) by \(x=e^{-u}/c,\ y=e^{-2u}/c\) for \(1\le u\le\log 4\). The growth theorem still gives at most one active dyadic width because \(cy=(cx)^2\) and \(x<1/17\). The new clipped sum is at least \(\log M-O(1)\) by YM-R153, since every level up to \(\eta M\) is full. Integrating its derivative forces the *same left side* of (6) to be at least
+\[
+ \frac{\Delta(u)}{24\log2}\log M-O(1),\qquad
+ \Delta(u)=\Psi(x)-\Psi(y).
+\]
+But
+\[
+ 4\Delta'(u)=\frac{2y}{\sqrt{e^{y/2}-1}}-\frac{x}{\sqrt{e^{x/2}-1}}>0 .
+\]
+Indeed \(2\sqrt{y/x}\ge1\), while \(z/(e^{z/2}-1)\) is strictly decreasing for \(z>0\) by strict convexity of the exponential. Thus \(\Delta(\log4)>\Delta(1)=\Delta\), contradicting (6) on any frequent set. This uses the same choices of the price bounds independently of the proof's clipping function, including the pointwise optimized values of section 4. It also explains why dropping the active-scale condition can destroy a seemingly well-normalized target.
+
+The maximum can instead be restricted to the unique active width for the original band, with zero contribution if there is none. The corresponding upper condition is still sufficient by (4). This proof of impossibility does not apply to that integral, which now uses the cost to select a width.
+
+For a bound local to each passage use the last lower hit \(s_j\) before the first upper hit \(T_j\) of YM-R154 §3. Then
 \[
  \int_{s_j}^{T_j} b_j^4\sqrt{C_{b_j}}\,dt\ge\Delta/24,\qquad
  \int_{s_j}^{T_j} b_j^8 C_{b_j}\,dt\ge
                  \frac{\Delta^2}{576(T_j-s_j)}.                        \tag{7}
 \]
 These intervals have disjoint interiors. For the fraction of levels in YM-R154 (6) with \(T_j-T_{j-1}\le(1+\epsilon)a\log2\), the supremum of \(b_j^8 C_{b_j}\) on the open interval is at least \([\Delta/(24(1+\epsilon)a\log2)]^2\). Here \(a\) is the logarithmic running coefficient. Neither the first passage nor the maximizing parameter need be a sampled physical coupling.
+
+### 3a. A one-width test
+
+There is a different sufficient test involving **no** selection by a partition cost. The derivative bound (4) holds wherever \(K_b>0\), without the active restriction. For clarity at zero apply it first to \(\Psi(K_b+\varepsilon)\), \(\varepsilon>0\). Its derivative in absolute value is bounded by \(24b^4\sqrt{C_b}\) everywhere, since (3) controls \(D_b\) and the denominator increases. Integrate from \(0\) to \(\beta\), using \(K_b(0)=0\), and let \(\varepsilon\downarrow0\). Thus for fixed \(L\) a positive integer, with \(b=4LM\), the sufficient hypothesis is
+\[
+   \boxed{\qquad
+   b^4\int_0^{\beta(N,p)}\sqrt{C_b(t)}\,dt
+                \le\frac{\Psi(1/17)}{24} .\qquad}                    \tag{6a}
+\]
+It gives \(K_b(\beta)\le1/17\) by strict monotonicity of \(\Psi\). The factor four ensures that both half-strip placements are integral. The same spatial length \(2b\) is used throughout this integral, at every intermediate \(t\). A frequent (6a) gives the second condition of YM-R154 §2 with \(B=4L\). For example (2) there gives \(K_{1700b}\le e^{-1}/c<\log(53/50)\). There is no requirement here that \(b\) range over powers of two. The estimate can be too strong if the cost makes an earlier large excursion. The contradiction for the maximum in (6) does not establish that (6a) is attainable.
 
 ### 4. Canceling changes of basis with a trial function
 
@@ -116,7 +139,7 @@ Stationarity preserves both means. Reversal interchanges the two terms and chang
 \[
              C^j=(BT+TB)/2 + J_jT-TJ_j .
 \]
-The subscript \(j\) denotes a trial function here. This is a real-space correction by an exact time difference. Every such choice is admissible in (5). A finite collection gives an upper bound by taking the smallest opposite covariance. The covariance as a function of linear coefficients of the trials is a nonnegative quadratic polynomial, by the centered Gram representation.
+The subscript \(j\) denotes a trial function here. This is a real-space correction by an exact time difference. Every such choice is admissible in (5) and (6a). A finite collection gives an upper bound by taking the smallest opposite covariance. The covariance as a function of linear coefficients of the trials is a nonnegative quadratic polynomial, by the centered Gram representation.
 
 There is an exact description of the infimum over all these trials. Let \(P_\lambda\) project onto the whole \(\lambda\)-eigenspace of \(T\). Then
 \[
@@ -149,8 +172,8 @@ See YM-R149 §1 for the continuous kernel argument, YM-R152 §§2–3 for foldin
 
 ## Not done / not checked
 
-GAP: no uniform upper bound of the strength (6) has been established. Positive transfer alone gives a sign for the connected reading at the reflected separation. A bound independent of volume on the unscaled covariance is useless after multiplication by \(b^8\). A finite list of fitted trial functions cannot certify the needed uniform estimate. The criterion is sufficient for a frequency statement in a specified order, with all additional assumptions of a physical attachment still required for the corresponding band.
+GAP: no upper bound of the strength (6a) has been established for the required sequence. The original maximum test (6) fails under the stated hypotheses. Positive transfer alone gives a sign for the connected reading at the reflected separation. A bound independent of volume on the unscaled covariance is useless after multiplication by \(b^8\). A finite list of fitted trial functions cannot certify the needed uniform estimate. The criterion is sufficient for a frequency statement in a specified order, with all additional assumptions of a physical attachment still required for the corresponding band.
 
 ## Resume here
 
-Use finite-range trial functions first and keep the unfitted constant trial as a control. Seek an analytic upper bound for the spatially averaged and corrected price under the short periodic law. Check separately whether the maximum over inactive scales in (6) is affordable. A failure of (6) would leave the signed test of YM-R154 open.
+Use finite-range trial functions first and keep the unfitted constant trial as a control. Seek an analytic upper bound for the spatially averaged and corrected price under the short periodic law. Use (6a) at one chosen width, or retain the active scale. The failure of the maximum condition leaves the signed test of YM-R154 open.
