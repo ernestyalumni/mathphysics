@@ -1,0 +1,19 @@
+YM-N20b producer reduction (Claude); frozen N20 instrument; exp(-1/45) = 0.9780228725
+pilot: 32 estimates, largest tau = 3.026524, B = 32, draws 1024, warm-up 4096: ELIGIBLE
+Haar null: crossed H prevalence 0.5056: passes
+Haar null joint: mean W = 1.051924 (SE 0.009389), mean S = +0.008427 (SE 0.008748): passes
+Haar null winding: mean W = 1.049861 (SE 0.009217), mean S = +0.008821 (SE 0.008845): passes
+production: 16 pairs, 1024 draws per chain, B = 32
+primary joint: mean W = 0.95568064  SE = 0.00355026  interval [0.94218964, 0.96917164]  half-width 0.013491 (gate 0.006): FAILS
+winding-only (descriptive): mean W = 0.95776075  SE = 0.00329662  interval [0.94523359, 0.97028792]
+paired difference joint - winding (descriptive): -0.00208011  SE = 0.00055451  interval [-0.00418724, +0.00002702]
+product null: crossed H prevalence 0.5236: passes
+product null joint: mean W = 1.059710 (SE 0.004871), mean S = +0.003774 (SE 0.005287): passes
+product null winding: mean W = 1.058118 (SE 0.004714), mean S = +0.003414 (SE 0.005457): passes
+hot-cold joint W: hot 0.956284 cold 0.955077 difference +0.001207 limit 0.027902: passes
+hot-cold winding W: hot 0.957746 cold 0.957775 difference -0.000029 limit 0.025934: passes
+hot-cold mean neutral block: hot 0.895832 cold 0.895834 difference -0.000002 limit 0.002000: passes
+hot-cold absolute temporal line: hot 0.050677 cold 0.050646 difference +0.000030 limit 0.015000: passes
+hot-cold mean absolute spatial line / v_s: hot 1.191360 cold 1.193358 difference -0.001998 limit 0.050000: passes
+gates: nulls true, hot-cold true, half-width false
+classification: primary 1/45: INCONCLUSIVE (gates); descriptive 1/80: INCONCLUSIVE (gates)
