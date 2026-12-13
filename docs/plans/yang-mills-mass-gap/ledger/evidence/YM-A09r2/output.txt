@@ -1,0 +1,50 @@
+YM-A09r2 Q8 control (Claude). Tolerance 1e-10 relative unless stated.
+--- beta = 0.7
+PASS kernel symmetric; h(cX)=h(X); K(cX,cY)=K(X,Y): true true true
+PASS M positive semidefinite (Cholesky of M + 1e-13 Tr M): 
+PASS t=1: Tr M^t = Z(1,1,1,1): 2.346679382654e-1 vs 2.346679382654e-1
+PASS t=1: sum_X M^t(cX,X) = V(1,1,1,1): 1.080147289193e-1 vs 1.080147289193e-1
+PASS t=1: negative control, whole price reversed on the stack, differs: 4.380213e-1
+PASS t=1: V < Z: (Z-V)/2 = 6.332660e-2
+PASS t=2: Tr M^t = Z(2,1,1,1): 5.679646288638e-3 vs 5.679646288639e-3
+PASS t=2: sum_X M^t(cX,X) = V(2,1,1,1): 4.756917924665e-3 vs 4.756917924665e-3
+PASS t=2: negative control, whole price reversed on the stack, differs: 1.929025e-2
+PASS t=2: V < Z: (Z-V)/2 = 4.613642e-4
+PASS t=2: stack at x0=1 gives the same V (translation): 4.756917924665e-3
+PASS t=2: two stacks give Z (even parity is removable): 5.679646288639e-3 vs 5.679646288639e-3
+PASS exchange: V(1,2,1,1) = V(2,1,1,1): 4.756917924665e-3
+PASS permutation: Z(1,1,2,1) = Z(2,1,1,1): 5.679646288639e-3
+PASS g odd, norm one, E g = lambda g with lambda = (e^-b c_b)^3 rho: lambda = 2.6280810188e-2, max |Eg - lambda g| = 1.46e-16
+PASS Rayleigh numerator <psi, K psi> of psi = g/h equals lambda: 2.6280810188e-2
+PASS t=1: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 6.332660e-2 >= 1.224813e-2
+PASS t=2: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 4.613642e-4 >= 1.500167e-4
+PASS t=3: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 7.176753e-6 >= 1.837423e-6
+PASS t=4: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 1.313152e-7 >= 2.250500e-8
+PASS twisted transverse M_v positive semidefinite: 
+PASS t=1: Tr M_v^t = V(1,1,1,1): 1.080147289193e-1 vs 1.080147289193e-1
+PASS t=2: Tr M_v^t = V(1,1,2,1): 1.685049781301e-3 vs 1.685049781301e-3
+--- beta = 1.9
+PASS kernel symmetric; h(cX)=h(X); K(cX,cY)=K(X,Y): true true true
+PASS M positive semidefinite (Cholesky of M + 1e-13 Tr M): 
+PASS t=1: Tr M^t = Z(1,1,1,1): 1.829762593091e-1 vs 1.829762593091e-1
+PASS t=1: sum_X M^t(cX,X) = V(1,1,1,1): 2.966274880932e-2 vs 2.966274880932e-2
+PASS t=1: negative control, whole price reversed on the stack, differs: 1.325960e0
+PASS t=1: V < Z: (Z-V)/2 = 7.665676e-2
+PASS t=2: Tr M^t = Z(2,1,1,1): 4.595038492102e-4 vs 4.595038492102e-4
+PASS t=2: sum_X M^t(cX,X) = V(2,1,1,1): 1.165111077430e-4 vs 1.165111077430e-4
+PASS t=2: negative control, whole price reversed on the stack, differs: 5.208185e-3
+PASS t=2: V < Z: (Z-V)/2 = 1.714964e-4
+PASS t=2: stack at x0=1 gives the same V (translation): 1.165111077430e-4
+PASS t=2: two stacks give Z (even parity is removable): 4.595038492102e-4 vs 4.595038492102e-4
+PASS exchange: V(1,2,1,1) = V(2,1,1,1): 1.165111077430e-4
+PASS permutation: Z(1,1,2,1) = Z(2,1,1,1): 4.595038492102e-4
+PASS g odd, norm one, E g = lambda g with lambda = (e^-b c_b)^3 rho: lambda = 7.0373356814e-3, max |Eg - lambda g| = 1.39e-17
+PASS Rayleigh numerator <psi, K psi> of psi = g/h equals lambda: 7.0373356814e-3
+PASS t=1: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 7.665676e-2 >= 4.047250e-4
+PASS t=2: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 1.714964e-4 >= 1.638023e-7
+PASS t=3: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 4.642682e-7 >= 6.629490e-11
+PASS t=4: Tr(P_- M^t) = (Z-V)/2 >= (lambda / int psi^2)^t: 1.518709e-9 >= 2.683120e-14
+PASS twisted transverse M_v positive semidefinite: 
+PASS t=1: Tr M_v^t = V(1,1,1,1): 2.966274880932e-2 vs 2.966274880932e-2
+PASS t=2: Tr M_v^t = V(1,1,2,1): 6.115762928999e-5 vs 6.115762928999e-5
+ALL CHECKS PASSED
