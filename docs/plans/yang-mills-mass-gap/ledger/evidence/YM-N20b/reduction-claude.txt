@@ -1,0 +1,18 @@
+YM-N20b producer reduction (Claude); frozen N20 instrument; exp(-1/45) = 0.9780228725
+Haar null: crossed H prevalence 0.5098: passes
+Haar null joint: mean W = 1.060188 (SE 0.011122), mean S = -0.001646 (SE 0.008755): passes
+Haar null winding: mean W = 1.057376 (SE 0.010177), mean S = -0.000630 (SE 0.008272): passes
+production: 192 pairs, 1024 draws per chain, B = 32
+primary joint: mean W = 0.95541145  SE = 0.00084373  interval [0.95220528, 0.95861762]  half-width 0.003206 (gate 0.006): passes
+winding-only (descriptive): mean W = 0.95687996  SE = 0.00083802  interval [0.95369548, 0.96006444]
+paired difference joint - winding (descriptive): -0.00146851  SE = 0.00014677  interval [-0.00202622, -0.00091080]
+product null: crossed H prevalence 0.5273: passes
+product null joint: mean W = 1.063592 (SE 0.001321), mean S = +0.000072 (SE 0.001266): passes
+product null winding: mean W = 1.061901 (SE 0.001299), mean S = -0.000286 (SE 0.001245): passes
+hot-cold joint W: hot 0.956539 cold 0.954284 difference +0.002255 limit 0.008000: passes
+hot-cold winding W: hot 0.957935 cold 0.955825 difference +0.002111 limit 0.008000: passes
+hot-cold mean neutral block: hot 0.895828 cold 0.895842 difference -0.000014 limit 0.002000: passes
+hot-cold absolute temporal line: hot 0.050141 cold 0.050211 difference -0.000070 limit 0.015000: passes
+hot-cold mean absolute spatial line / v_s: hot 1.191351 cold 1.193361 difference -0.002010 limit 0.050000: passes
+gates: nulls true, hot-cold true, half-width true
+classification: primary 1/45: EXCLUDES; descriptive 1/80: EXCLUDES
