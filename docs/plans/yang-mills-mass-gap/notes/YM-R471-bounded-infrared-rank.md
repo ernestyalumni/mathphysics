@@ -33,8 +33,10 @@ require both conditions.
    subexponential growth of the ratio times the shorter reading.
    The shorter reading uses the long-torus insertion and coupling.
 
-Use the ordinary fixed-period point returns and their outer returns
-for reflected gaps in an open interval about \(d\), with the separated
+Use the native matched fixed-period point returns of R152s and
+the original unselected word return throughout. The public
+smeared return by itself supplies no moving-point statement.
+Apply these point returns to reflected gaps in an open interval about \(d\), with the separated
 geometry of R106. The shorter rectangle in (1) need only obey a
 one-sided bound.
 
@@ -47,7 +49,12 @@ of the reflected pair gives
        \sum_{i,j}|A_{ji}|^2 e^{-(P-2\sigma-\tau)E_i-\tau E_j}. \tag{2}
 \]
 Changing \(\tau\) changes the two powers of the same transfer by
-opposite amounts, with the same insertion. At \(\tau=d\) this is
+opposite amounts, with the same insertion. Round the native word
+anchors once and then perform exact lattice shifts and reflections
+of the fixed block. Fold the whole finite stencil into that block
+using the normalized step factors as in R152 section 2. Gauge
+invariance under the boundary site rotations puts the folded
+insertion on the physical space. At \(\tau=d\) this is
 the mass of a positive measure \(\mu_{a,P}\) on \(\mathbb R\).
 Each summand is at \(\Delta=E_j-E_i\), and changing the gap by \(s\)
 computes its bilateral Laplace transform at \(s\).
@@ -66,7 +73,9 @@ positive differences from the common list of low eigenvalues.
 At a fixed outer period extract a converging list of low
 eigenvalues in the compact cube \([0,\Lambda]^D\). Pad shorter
 lists with zeros and sort. At the outer limit extract again.
-Both choices concern only the transfer spectrum.
+Fix both cofinal choices from the word-independent spectrum.
+Later extraction of a word measure preserves the chosen list
+limits.
 
 At fixed period, readings on both sides of \(d\) converge and
 bound \(\int e^{\delta|\Delta|}d\mu_{a,P}\) for some
@@ -138,3 +147,23 @@ rank at growing time does not establish the count.
 matching and sampled transfer, the moving-point return near
 \(d\), and covariance in each character. Neither quantitative
 hypothesis is established along physical running couplings.
+
+## Review and pinned source checks
+
+A Kimi K3.1 audit of `713f9114` independently checked the positive
+tail, bilateral uniqueness, common-list argument and boosts. Its
+response digest was
+`b11e034e41ab42d3c87ad473792c61c7cb3621c875091b45b8431b232afb01c3`.
+Both audits require the exact shorter insertion and the two-sided
+native point returns. A Codex source audit identified the
+fixed-period point witnesses in `lean/YangMills/FiniteVolume.lean`
+and the native final Wilson data and original unselected words
+used by R152s. On the November pin R106 uses
+`lean/YM/Phase/Mixture.lean` for continuity and full support and
+`lean/YM/EveryPhase/Extension.lean` and `Projection.lean`
+for the onto maps and physical projections. In
+`lean/YM/Fields/Spectrum.lean`, `Action.placed` gives the
+spectral covariance under the Lorentz dual, with the explicit
+boost from `lean/YM/Mink/Boost.lean`. Only the conditional
+implication and source interface are reviewed here. The needed
+Wilson estimates remain unproved.
