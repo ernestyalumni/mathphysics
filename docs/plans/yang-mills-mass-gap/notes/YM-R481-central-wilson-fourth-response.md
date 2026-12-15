@@ -141,3 +141,13 @@ Neither term includes an exterior torus action.
 **Status.** Author derivation on one fixed block. The
 intermediate-coupling sign is an open numerical and
 analytic test. There is no cutoff-uniform estimate here.
+
+## Registered comparison
+
+R481a certifies a negative response at all 16 prescribed
+dimension/coupling pairs. The exact-width intervals and
+the paired RTX/independent ARM checks are recorded in
+`../ledger/evidence/YM-R481a/result.md`. The four-dimensional
+value at beta 1 is approximately -4.06302616130. The
+full fourth variation needs the signed covariance and
+cumulant terms in (2).
