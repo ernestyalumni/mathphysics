@@ -72,15 +72,22 @@ def bessel(n, x):
 
 @cache
 def ladder(s):
+    def rounded(lo, hi):
+        # For s>0 the direct path makes each exact entry strictly
+        # positive, also when its lower enclosure endpoint is zero.
+        if s > 0 and 0 < hi*Q <= S:
+            return 1
+        return up(lo, hi)
+
     b = [bessel(i, 4*s) for i in range(2*M+1)]
     g = [[0 for _ in I] for _ in I]
     for i in range(M):
         for j in range(i, M):
             low, high = b[j-i]
             x, y = b[i+j+2]
-            g[i][j] = g[j][i] = up(low-y, high-x)
+            g[i][j] = g[j][i] = rounded(low-y, high-x)
         sums = [sum(b[k][a] for k in range(M-i, M+i+2)) for a in (0, 1)]
-        g[M][i] = g[i][M] = up(*sums)
+        g[M][i] = g[i][M] = rounded(*sums)
     g[M][M] = up(*positive_exp(4*s))
     return g
 
