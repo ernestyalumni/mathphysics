@@ -59,9 +59,13 @@ tangent onto the based vertical subspace is O(|X|+|Y|).
 Removing it changes the quadratic form of the slice metric
 by O((|X|+|Y|)^2). Thus the quotient inverse metric has the
 same order of deviation from identity. Integration over
-based orbits gives a positive smooth density. Conjugating
-this density to local Lebesgue measure introduces a bounded
-O(h²) potential on closed smaller charts. The spatial
+based orbits gives a positive smooth density. Let the density be \(\rho\) and set \(a_i=\partial_i\log\rho/2\).
+Writing the local wavefunction as \(\rho^{-1/2}f\) replaces
+each \(\partial_i\) in the kinetic form by \(\partial_i-a_i\).
+The cross term is \(-g^{ij}a_i\partial_j|f|^2\).
+Integration by parts adds the potential
+\(h^2[\partial_j(g^{ij}a_i)+g^{ij}a_i a_j]/2\),
+bounded by O(h²) on closed smaller charts. The spatial
 translation invariance of the Wilson potential on the linear
 slice makes its gradient in nonconstant directions vanish
 at \(X=0\) for every Y. Hence
@@ -88,14 +92,17 @@ level is uniformly separated in this chart.
 
 ## 2. Localization near the constant modes
 
-The harmonic lower bound of R464 on the complement of fixed
-small neighborhoods of the eight central orbits gives an
-energy at least \(h(e_*+c)\) for some fixed c>0. One uses
-support-restricted versions of the same finite chart
-oscillator argument. The compact set of remaining flat
-holonomies has a positive coefficient margin. Away from
-the flat set V itself is positive. An IMS partition into
-these regions and the eight charts has O(h²) cost.
+The support-restricted harmonic lower bound away from fixed
+small neighborhoods of the eight central orbits is
+\(h(e_*+c)\) for some fixed c>0 and all small h. Cover the
+compact remaining flat set by charts in which the local
+oscillator lower bound of R464 is at least \(h(e_*+2c)\),
+choosing c below half its strict minimum harmonic margin.
+Use a partition supported in those charts and away from
+the zero set, where V has a positive minimum on the
+support. The fixed IMS error is O(h²). Apply this form
+estimate to the exterior function in a fixed partition
+into the exterior and the eight central charts.
 
 In the charts (3) gives \(V\ge c_X |X|^2+V_0(Y)\).
 On fixed smaller charts use an Agmon weight
@@ -111,9 +118,11 @@ the weighted potential is bounded by Ch on that region,
 where the weight is bounded, and the positive complement
 dominates a multiple of h. For a fixed finite span the
 same estimate follows by summing the bounds for its
-eigenvectors. An X cutoff at radius \(h^\rho\),
-\(4/9<\rho<1/2\), therefore costs exponentially small
-norm and IMS error. Its cubic Taylor remainder in (3)
+eigenvectors. An X cutoff at radius \(h^\rho\), \(4/9<\rho<1/2\),
+uses the small exterior norm on its derivative annulus.
+There \(F\ge a' h^{2\rho}\), so the shrinking IMS energy
+cost is at most \(C h^{2-2\rho}\exp(-2a'/h^{1-2\rho})\)
+on each fixed low span. Its cubic Taylor remainder in (3)
 is \(o(h^{4/3})\) throughout the localized region.
 
 The form \(-h^2\Delta_Y/2+(2/N)\sum|Y_i\times Y_j|^2\)
@@ -180,8 +189,15 @@ the sums over all charts. The lost fast and exterior norms
 tend to zero on each fixed low spectral span by the relative
 form estimate. The covariance of the fast positive Gaussian
 under global rotations places f in the adjoint-invariant
-subspace. The resulting one-copy map is an asymptotic isometry on each fixed low span. Min-max then
-gives the comparison from below with multiplicity.
+subspace. The one-copy map is an asymptotic isometry on every fixed
+low span. Construct the upper trials below first, fixing j so
+the first j+1 physical levels lie below \(he_*+C_jh^{4/3}\).
+Project their span into the slow space. The image has dimension
+j+1 for small h. After subtracting the global baseline, the
+relative form estimate gives a slow Rayleigh upper bound
+\((E_j(G_h)-he_*)h^{-4/3}+o(1)\) uniformly on the image.
+The slow min-max principle makes \(\nu_j\) no larger than
+this value. This yields the lower comparison with multiplicity.
 
 For the upper bound choose any fixed finite family of
 smooth, compactly supported, adjoint-invariant slow
@@ -208,3 +224,11 @@ shrinking lattice spacing are additional research
 requirements. Status: proposed derivation. Independent
 review is needed in particular for the gauge-slice kinetic
 form, the joint localization and the neutral multiplicity.
+
+An independent Kimi K3.1 source review of `1f15684e`
+recomputed the quartic normalization, metric cancellation and
+localization exponents. Its verdict required the
+support-restricted estimate, quotient-density form,
+weighted shrinking IMS and ordered spectral min-max steps made
+explicit here. Independent response SHA-256
+`cce5f1c9b2b1b05a2cd5522cb06e20be4a052aa46d9290bd52cef909a57ed89d`.
