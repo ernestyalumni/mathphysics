@@ -153,3 +153,18 @@ mass gap open.
 Status: author derivation, pending independent source review of
 axis rotation, the gauge trace in (4), the odd embedding
 in (5), and scaling of the minorization.
+
+## Cross-family review
+
+Kimi K3.1 independently reviewed source pin `77d4011e`. The reader
+reconstructed the common normalization, odd-sector interval and
+straight-loop embedding, including the use of the same shared
+site gauges in the exterior trace. It agreed with the positivity
+argument through the ordinary Wilson kernel and the finite-mesh
+minorization. Its verdict is scoped to the cited seam identity and
+standard Wilson transfer construction. A zero-spatial-coupling
+test makes the magnetic background invisible and confirms the need
+for a nonzero coupling through the selected winding direction.
+This review does not use the R463b two-sided thermal claim. The
+independent review response has SHA-256
+`17561b3ed164956daa9c0a7b40700694dcb8d01edaed0841113cd3c16f7a332e`.
