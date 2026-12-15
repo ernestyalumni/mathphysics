@@ -1,0 +1,12 @@
+# YM-N22 sampler/format G6 pin — CPU audit fixtures
+# Date: 2026-12-14 (local desktop)
+# Command: cargo run --example joint_boundary_swap --release -- audit
+# CARGO_TARGET_DIR: workspace2/repos/mathphysics-cargo-target
+# cuda feature: off (audit is CPU-only)
+# Outcome: PASS
+
+nonconstant two-replica law: affinity and mean reciprocal score = 7/8
+n=6 flat=pass full-vs-pair=pass locality=pass gauge=pass center-cuts=3/3
+n=6 two-slice CPU observation seconds=0.018199
+n=8 flat=pass full-vs-pair=pass locality=pass gauge=pass center-cuts=3/3
+n=8 two-slice CPU observation seconds=0.073758
