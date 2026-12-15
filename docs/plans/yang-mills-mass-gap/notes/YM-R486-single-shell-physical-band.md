@@ -121,3 +121,37 @@ The double logarithm in (13) sets a stringent precision
 requirement. A certified comparison of bounded
 Lipschitz readings can instead be inserted directly
 in the taper argument.
+
+## Source review and a direct comparison option
+
+For the taper in §3, clip all selected intervals to \(J\)
+and take their closures before forming the distance
+cutoff. This can only enlarge their selected mass inside
+\(J\) and keeps the total length bound. For each large
+outer period \(P\) the cutoff estimates apply below its
+own native threshold \(a_0(P)\). Thus no statement on an
+arbitrary diagonal is used.
+
+A direct bounded-Lipschitz error \(\xi_P\to0\) between
+the same measures suffices if \(K_P\xi_P\to0\), by
+taking \(h_P=\sqrt{\xi_P/\max(1,K_P)}\).
+A uniform distribution-function error \(\xi_P\) on the
+fixed neighborhood is stronger for this purpose: after
+merging overlapping intervals, their total measure differs
+by at most \(2K_P\xi_P\) using one-sided endpoint values.
+The limiting measure has no atom there.
+
+A separate Codex reading checked the open-support
+transport and the complex-strip estimate. A Grok 4.7
+Cursor audit did not verify the argument. Its proposed
+obstruction involving support at \(E=b,\mathbf p\ne0\)
+actually lies on an orbit that violates the assumed
+empty interval. Full Lorentz covariance forbids that
+point when the assumption holds. The lower spectral edge
+can equal \(b\), for example for a massive orbit of rest
+mass \(b\). Its complex-strip objections discarded the
+analyticity or the compact Fourier support that the
+proof assumes. Its list examples lacked the specified
+native order or did not contradict the sublinear
+count condition. No independent family acceptance is
+inferred from that review.
