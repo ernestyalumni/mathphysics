@@ -54,6 +54,23 @@ Its largest eigenvalue is at most \(b+\ell/(b-\eta)\) by the square root inequal
 \]
 The function \((1+\min(x,x^2))/(1+x)^2\) decreases on \(x\ge0\). It bounds the purity from above when \(x\) is the full vacuum-normalized excited weight, by YM-N06. Its value at \(s_{\rm low}\) therefore bounds the purity from above. The code compares its rational bounds to a rational enclosure of \(e^{1/45}\) before printing outward-rounded decimals. At \(t=0\) the electric factor is exactly rank one and purity one.
 
+### 4. Hand bounds that decide the two nontrivial crossover fixtures
+
+The classifications at \(s=1/16\) can also be checked without the computed moment table. Write \(b_0=\langle 1,W1\rangle\). For each unweighted Haar vector part, \(\mathbb E|v_i|^2=3/4\). Isotropy and independence give \(\mathbb E|v_i\times v_j|^2=(2/3)(3/4)^2\), so \(\mathbb E C=9/8\). The inequalities \(1-x\le e^{-x}\le1-x+x^2/2\) and \(C^2\le3C\) yield
+\[
+ 55/64\le b_0\le907/1024.
+\]
+On every retained state, \(W\in[5/8,1]\) gives variance at most \(9/256\). This follows by taking the mean square deviation from the midpoint of that interval, an upper bound on variance.
+
+**Pass at \(t=3/16\).** Put \(r=I_2(t)/I_1(t)\le3/64\). The retained excited second trace is at most \(3r^2+6r^4+5r^6<7/1000\). The retained first electric trace is \(1+3r+6r^2+5r^3<6/5\), and \(\eta=a_2=3/2048\). Hence \(2\ell<1/7500\). Even before gauge projection the per-link retained electric second trace \(X\) is at most \(1+4(3/64)^2<101/100\). Its omitted second trace \(Y\) is less than \(1/50000\): the first factorial-majorant term is \(9(3/2048)^2\) and the ratio of subsequent terms is at most \(1/1024\). Therefore \(H\le(X+Y)^3-X^3<1/16000\). If \(E\) bounds the combined retained excited trace, leakage and high trace, then \(E<9/1250\). Using only \(b_0^4\) in the lower purity numerator gives
+\[
+ \kappa\le2\log(1+E/b_0^2)<2/100<1/45.
+\]
+
+**Exclusion at \(t=1/4\).** In a single scalar excitation the density on its link is \(4a_i^2\). The vector's mean squared length in that link is \(1/2\), since \(\mathbb E a_i^2=1/4\) and \(\mathbb E a_i^4=1/8\) in unweighted Haar measure. Thus the three terms of \(\mathbb E C\) total \(7/8\) for each of the three single scalar excitations, and its magnetic entry is at least \(57/64\). The electric Bessel series gives \(r\ge(1/16)e^{-1/128}\ge127/2048\) using \(S_0(x)\le e^{x/2}\) at \(x=1/64\). Consequently \(b_i\ge(57/64)(127/2048)\) for these excitations.
+
+The upper retained spectral edge is at most \(b=907/1024\), because all nonvacuum entries are at most \(r\le1/16\). Here \(\eta=1/384\) and the retained first electric trace is less than \(5/4\). Therefore \(b-\eta>7/8\) and \(\ell<1/8000\). The two-block upper bound yields \(\lambda_0<89/100\). Each of the three retained single scalar energies then contributes at least \((31/500)^2\) to the normalized excited second trace by min–max. With \(x=3(31/500)^2\), one has \((1+x)^2/(1+x^2)>45/44\ge e^{1/45}\), proving \(\kappa>1/45\). The inequality is sufficient irrespective of the other states. These hand checks establish the same two directions with looser bounds than the six-fixture arithmetic.
+
 ### Reproduction
 
 From the evidence directory and with a scratch output directory:
