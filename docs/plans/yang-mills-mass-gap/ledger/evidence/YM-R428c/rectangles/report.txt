@@ -1,0 +1,7 @@
+case 0 iteration 4 electric upper 1e-15 925871072 gain True
+case 1 iteration 4 electric upper 1e-15 435415616 gain True
+case 2 iteration 4 electric upper 1e-15 1205765196 gain True
+case 3 iteration 4 electric upper 1e-15 880467618 gain True
+case 3 below 1.3e-6 True
+case 4 iteration 4 electric upper 1e-15 761684139 gain True
+case 5 iteration 4 electric upper 1e-15 663834238 gain True
