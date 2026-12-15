@@ -1,0 +1,87 @@
+rows=160 readers=equal constant_sector_rows=pass
+fixture=equal_positive_eigenvalues resolved_equality=pass scalar_strict=pass purity_exact=61/116
+case=A exact_period8_purity=2275682001392617974267324599658536266630396749594331699862664296765730676809205591372055900065793/2275985643539798962764722332580107494764271294785057014263009623283513157583039818759448110829569 purity_lower=0.999866588724738 threshold=certified strict_latest_s_resolved=true
+case=A eps=0 s=1 scalar_lower=0.720114427947276 best_cut_lower=0.968354347335250 cut_masks=7 resolved_lower=0.989685880093349 resolved_threshold=certified
+case=A eps=0 s=2 scalar_lower=0.968867009443582 best_cut_lower=0.999681162102211 cut_masks=7 resolved_lower=0.999807457032343 resolved_threshold=certified
+case=A eps=0 s=3 scalar_lower=0.996120838632047 best_cut_lower=0.999865097387673 cut_masks=7 resolved_lower=0.999866135997655 resolved_threshold=certified
+case=A eps=0 r449_scalar=0.999483722322279 r449_best_cut=0.999866574449803 r449_cut_masks=7 r449_resolved=0.999866587850222 combined_resolved=0.999866587850222 combined_any_group=0.999866587850222 combined_threshold=certified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=3>2>1
+case=A eps=1/10000 s=1 scalar_lower=0.719706499091633 best_cut_lower=0.967805796069737 cut_masks=7 resolved_lower=0.989125244987532 resolved_threshold=certified
+case=A eps=1/10000 s=2 scalar_lower=0.968189073738370 best_cut_lower=0.998981665115512 cut_masks=7 resolved_lower=0.999107871674544 resolved_threshold=certified
+case=A eps=1/10000 s=3 scalar_lower=0.995025762864514 best_cut_lower=0.998765905405650 cut_masks=7 resolved_lower=0.998766942873846 resolved_threshold=certified
+case=A eps=1/10000 r449_scalar=0.999074034030738 r449_best_cut=0.999466627151833 r449_cut_masks=7 r449_resolved=0.999466678453814 combined_resolved=0.999466678453814 combined_any_group=0.999466678453814 combined_threshold=certified scalar_s_rank=3>2>1 one_cut_s_rank=2>3>1 resolved_s_rank=2>3>1
+case=A eps=1/1000 s=1 scalar_lower=0.716047346997750 best_cut_lower=0.962885250528421 cut_masks=7 resolved_lower=0.984096306502361 resolved_threshold=certified
+case=A eps=1/1000 s=2 scalar_lower=0.962111987471928 best_cut_lower=0.992711301276288 cut_masks=7 resolved_lower=0.992836715667586 resolved_threshold=certified
+case=A eps=1/1000 s=3 scalar_lower=0.985228969486017 best_cut_lower=0.988932287449289 cut_masks=7 resolved_lower=0.988933314702815 resolved_threshold=certified
+case=A eps=1/1000 r449_scalar=0.995391778038889 r449_best_cut=0.995872039939452 r449_cut_masks=7 r449_resolved=0.995872432355608 combined_resolved=0.995872432355608 combined_any_group=0.995872432355608 combined_threshold=certified scalar_s_rank=3>2>1 one_cut_s_rank=2>3>1 resolved_s_rank=2>3>1
+case=A eps=1/100 s=1 scalar_lower=0.680634137609734 best_cut_lower=0.915264297617185 cut_masks=7 resolved_lower=0.935426328593413 resolved_threshold=uncertified
+case=A eps=1/100 s=2 scalar_lower=0.903679752318137 best_cut_lower=0.932420668843342 cut_masks=7 resolved_lower=0.932538466404895 resolved_threshold=uncertified
+case=A eps=1/100 s=3 scalar_lower=0.892846733179630 best_cut_lower=0.896202801106822 cut_masks=7 resolved_lower=0.896203732037582 resolved_threshold=uncertified
+case=A eps=1/100 r449_scalar=0.959048493486837 r449_best_cut=0.960405456514369 r449_cut_masks=7 r449_resolved=0.960409260194406 combined_resolved=0.960409260194406 combined_any_group=0.960409260194406 combined_threshold=uncertified scalar_s_rank=2>3>1 one_cut_s_rank=2>1>3 resolved_s_rank=1>2>3
+case=A eps=1/20 s=1 scalar_lower=0.546171227535720 best_cut_lower=0.734448945956084 cut_masks=7 resolved_lower=0.750627860000231 resolved_threshold=uncertified
+case=A eps=1/20 s=2 scalar_lower=0.688555694990558 best_cut_lower=0.710454737988824 cut_masks=7 resolved_lower=0.710544493437758 resolved_threshold=uncertified
+case=A eps=1/20 s=3 scalar_lower=0.582411223775571 best_cut_lower=0.584600414322966 cut_masks=7 resolved_lower=0.584601021576713 resolved_threshold=uncertified
+case=A eps=1/20 r449_scalar=0.807089158326160 r449_best_cut=0.812345937114801 r449_cut_masks=7 r449_resolved=0.812364916591128 combined_resolved=0.812364916591128 combined_any_group=0.812364916591128 combined_threshold=uncertified scalar_s_rank=2>3>1 one_cut_s_rank=1>2>3 resolved_s_rank=1>2>3
+case=B exact_period8_purity=45907691046181297854190105889/59339624368431919156439773448 purity_lower=0.773643101633850 threshold=uncertified strict_latest_s_resolved=true
+case=B eps=0 s=1 scalar_lower=0.219068105806175 best_cut_lower=0.387721151413377 cut_masks=7 resolved_lower=0.652361150145288 resolved_threshold=uncertified
+case=B eps=0 s=2 scalar_lower=0.412449594469394 best_cut_lower=0.657302595968601 cut_masks=7 resolved_lower=0.759958874981268 resolved_threshold=uncertified
+case=B eps=0 s=3 scalar_lower=0.534013559452036 best_cut_lower=0.733671248454568 cut_masks=7 resolved_lower=0.771764548827309 resolved_threshold=uncertified
+case=B eps=0 r449_scalar=0.412449594469394 r449_best_cut=0.766175056439263 r449_cut_masks=7 r449_resolved=0.773577075552431 combined_resolved=0.773577075552431 combined_any_group=0.773577075552431 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=3>2>1
+case=B eps=1/10000 s=1 scalar_lower=0.218944008581843 best_cut_lower=0.387501515978414 cut_masks=7 resolved_lower=0.651991602019162 resolved_threshold=uncertified
+case=B eps=1/10000 s=2 scalar_lower=0.412160995204515 best_cut_lower=0.656842668140951 cut_masks=7 resolved_lower=0.759427116493446 resolved_threshold=uncertified
+case=B eps=1/10000 s=3 scalar_lower=0.533426496832913 best_cut_lower=0.732864694094536 cut_masks=7 resolved_lower=0.770916116967555 resolved_threshold=uncertified
+case=B eps=1/10000 r449_scalar=0.412160995204515 r449_best_cut=0.765814879603694 r449_cut_masks=7 r449_resolved=0.773263339777772 combined_resolved=0.773263339777772 combined_any_group=0.773263339777772 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=3>2>1
+case=B eps=1/1000 s=1 scalar_lower=0.217830847274482 best_cut_lower=0.385531369835000 cut_masks=7 resolved_lower=0.648676727915991 resolved_threshold=uncertified
+case=B eps=1/1000 s=2 scalar_lower=0.409573961337412 best_cut_lower=0.652719827193821 cut_masks=7 resolved_lower=0.754660378027593 resolved_threshold=uncertified
+case=B eps=1/1000 s=3 scalar_lower=0.528174502998057 best_cut_lower=0.725649077926196 cut_masks=7 resolved_lower=0.763325855295993 resolved_threshold=uncertified
+case=B eps=1/1000 r449_scalar=0.409573961337412 r449_best_cut=0.762577250555728 r449_cut_masks=7 r449_resolved=0.770443539309693 combined_resolved=0.770443539309693 combined_any_group=0.770443539309693 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=3>2>1
+case=B eps=1/100 s=1 scalar_lower=0.207057691786868 best_cut_lower=0.366464330228109 cut_masks=7 resolved_lower=0.616595434846280 resolved_threshold=uncertified
+case=B eps=1/100 s=2 scalar_lower=0.384699183418240 best_cut_lower=0.613077998665784 cut_masks=7 resolved_lower=0.708827363529951 resolved_threshold=uncertified
+case=B eps=1/100 s=3 scalar_lower=0.478649018812964 best_cut_lower=0.657606940850727 cut_masks=7 resolved_lower=0.691750869453344 resolved_threshold=uncertified
+case=B eps=1/100 r449_scalar=0.384699183418240 r449_best_cut=0.730585228067077 r449_cut_masks=7 r449_resolved=0.742616406838478 combined_resolved=0.742616406838478 combined_any_group=0.742616406838478 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=2>3>1
+case=B eps=1/20 s=1 scalar_lower=0.166152338598670 best_cut_lower=0.294067344008987 cut_masks=7 resolved_lower=0.494783712620672 resolved_threshold=uncertified
+case=B eps=1/20 s=2 scalar_lower=0.293120226409138 best_cut_lower=0.467132683200947 cut_masks=7 resolved_lower=0.540088584115878 resolved_threshold=uncertified
+case=B eps=1/20 s=3 scalar_lower=0.312226668302934 best_cut_lower=0.428962383969575 cut_masks=7 resolved_lower=0.451234747750465 resolved_threshold=uncertified
+case=B eps=1/20 r449_scalar=0.293120226409138 r449_best_cut=0.596041454593580 r449_cut_masks=7 r449_resolved=0.626343950847536 combined_resolved=0.626343950847536 combined_any_group=0.626343950847536 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=2>3>1 resolved_s_rank=2>1>3
+case=C exact_period8_purity=25352049717465748489953547173093461194670593/103214247339737205293393320905191850301219969 purity_lower=0.245625486508830 threshold=uncertified strict_latest_s_resolved=true
+case=C eps=0 s=1 scalar_lower=0.141908968288065 best_cut_lower=0.212235185822366 cut_masks=4 resolved_lower=0.223650106199559 resolved_threshold=uncertified
+case=C eps=0 s=2 scalar_lower=0.182828709237381 best_cut_lower=0.234103948744550 cut_masks=4 resolved_lower=0.244365217814280 resolved_threshold=uncertified
+case=C eps=0 s=3 scalar_lower=0.204653951211217 best_cut_lower=0.236999359698408 cut_masks=4 resolved_lower=0.245537743448084 resolved_threshold=uncertified
+case=C eps=0 r449_scalar=0.182828709237381 r449_best_cut=0.234103948744551 r449_cut_masks=4 r449_resolved=0.245623844145949 combined_resolved=0.245623844145949 combined_any_group=0.245623844145949 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=3>2>1
+case=C eps=1/10000 s=1 scalar_lower=0.141828580004214 best_cut_lower=0.212114959295692 cut_masks=4 resolved_lower=0.223523413373608 resolved_threshold=uncertified
+case=C eps=1/10000 s=2 scalar_lower=0.182700780317599 best_cut_lower=0.233940141509874 cut_masks=4 resolved_lower=0.244194230563551 resolved_threshold=uncertified
+case=C eps=1/10000 s=3 scalar_lower=0.204428966877982 best_cut_lower=0.236738816754560 cut_masks=4 resolved_lower=0.245267813915000 resolved_threshold=uncertified
+case=C eps=1/10000 r449_scalar=0.182700780317599 r449_best_cut=0.233940141509875 r449_cut_masks=4 r449_resolved=0.245525225552302 combined_resolved=0.245525225552302 combined_any_group=0.245525225552302 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=3>2>1
+case=C eps=1/1000 s=1 scalar_lower=0.141107491135140 best_cut_lower=0.211036518433437 cut_masks=4 resolved_lower=0.222386969327168 resolved_threshold=uncertified
+case=C eps=1/1000 s=2 scalar_lower=0.181554012157276 best_cut_lower=0.232471756398225 cut_masks=4 resolved_lower=0.242661483040205 resolved_threshold=uncertified
+case=C eps=1/1000 s=3 scalar_lower=0.202416206581889 best_cut_lower=0.234407941154176 cut_masks=4 resolved_lower=0.242852963782475 resolved_threshold=uncertified
+case=C eps=1/1000 r449_scalar=0.181554012157276 r449_best_cut=0.232471756398226 r449_cut_masks=4 r449_resolved=0.244638871389366 combined_resolved=0.244638871389366 combined_any_group=0.244638871389366 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=3>2>1 resolved_s_rank=3>2>1
+case=C eps=1/100 s=1 scalar_lower=0.134128805785997 best_cut_lower=0.200599386800821 cut_masks=4 resolved_lower=0.211388483901630 resolved_threshold=uncertified
+case=C eps=1/100 s=2 scalar_lower=0.170527638024506 best_cut_lower=0.218352979672275 cut_masks=4 resolved_lower=0.227923850597819 resolved_threshold=uncertified
+case=C eps=1/100 s=3 scalar_lower=0.183436190354346 best_cut_lower=0.212428147134217 cut_masks=4 resolved_lower=0.220081302998318 resolved_threshold=uncertified
+case=C eps=1/100 r449_scalar=0.170527638024506 r449_best_cut=0.218352979672276 r449_cut_masks=4 r449_resolved=0.235893070299598 combined_resolved=0.235893070299598 combined_any_group=0.235893070299598 combined_threshold=uncertified scalar_s_rank=3>2>1 one_cut_s_rank=2>3>1 resolved_s_rank=2>3>1
+case=C eps=1/20 s=1 scalar_lower=0.107630943639272 best_cut_lower=0.160969906265174 cut_masks=4 resolved_lower=0.169627559594533 resolved_threshold=uncertified
+case=C eps=1/20 s=2 scalar_lower=0.129932950266795 best_cut_lower=0.166373305682490 cut_masks=4 resolved_lower=0.173665798033789 resolved_threshold=uncertified
+case=C eps=1/20 s=3 scalar_lower=0.119656926702905 best_cut_lower=0.138568617142406 cut_masks=4 resolved_lower=0.143560833283113 resolved_threshold=uncertified
+case=C eps=1/20 r449_scalar=0.129932950266795 r449_best_cut=0.166373305682491 r449_cut_masks=4 r449_resolved=0.199373599537181 combined_resolved=0.199373599537181 combined_any_group=0.199373599537181 combined_threshold=uncertified scalar_s_rank=2>3>1 one_cut_s_rank=2>1>3 resolved_s_rank=2>1>3
+case=Z exact_period8_purity=1 purity_lower=1.000000000000000 threshold=certified strict_latest_s_resolved=false
+case=Z eps=0 s=1 scalar_lower=1.000000000000000 best_cut_lower=1.000000000000000 cut_masks=1,2,3,4,5,6,7 resolved_lower=1.000000000000000 resolved_threshold=certified
+case=Z eps=0 s=2 scalar_lower=1.000000000000000 best_cut_lower=1.000000000000000 cut_masks=1,2,3,4,5,6,7 resolved_lower=1.000000000000000 resolved_threshold=certified
+case=Z eps=0 s=3 scalar_lower=1.000000000000000 best_cut_lower=1.000000000000000 cut_masks=1,2,3,4,5,6,7 resolved_lower=1.000000000000000 resolved_threshold=certified
+case=Z eps=0 r449_scalar=1.000000000000000 r449_best_cut=1.000000000000000 r449_cut_masks=1,2,3,4,5,6,7 r449_resolved=1.000000000000000 combined_resolved=1.000000000000000 combined_any_group=1.000000000000000 combined_threshold=certified scalar_s_rank=1=2=3 one_cut_s_rank=1=2=3 resolved_s_rank=1=2=3
+case=Z eps=1/10000 s=1 scalar_lower=0.999433522173961 best_cut_lower=0.999433522173961 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.999433522173961 resolved_threshold=certified
+case=Z eps=1/10000 s=2 scalar_lower=0.999300279916020 best_cut_lower=0.999300279916020 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.999300279916020 resolved_threshold=certified
+case=Z eps=1/10000 s=3 scalar_lower=0.998900659714100 best_cut_lower=0.998900659714100 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.998900659714100 resolved_threshold=certified
+case=Z eps=1/10000 r449_scalar=0.999600054989001 r449_best_cut=0.999600054989001 r449_cut_masks=1,2,3,4,5,6,7 r449_resolved=0.999600054989001 combined_resolved=0.999600054989001 combined_any_group=0.999600054989001 combined_threshold=certified scalar_s_rank=1>2>3 one_cut_s_rank=1>2>3 resolved_s_rank=1>2>3
+case=Z eps=1/1000 s=1 scalar_lower=0.994352174055003 best_cut_lower=0.994352174055003 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.994352174055003 resolved_threshold=certified
+case=Z eps=1/1000 s=2 scalar_lower=0.993027916209538 best_cut_lower=0.993027916209538 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.993027916209538 resolved_threshold=certified
+case=Z eps=1/1000 s=3 scalar_lower=0.989065714998004 best_cut_lower=0.989065714998004 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.989065714998004 resolved_threshold=certified
+case=Z eps=1/1000 r449_scalar=0.996005489018471 r449_best_cut=0.996005489018471 r449_cut_masks=1,2,3,4,5,6,7 r449_resolved=0.996005489018471 combined_resolved=0.996005489018471 combined_any_group=0.996005489018471 combined_threshold=certified scalar_s_rank=1>2>3 one_cut_s_rank=1>2>3 resolved_s_rank=1>2>3
+case=Z eps=1/100 s=1 scalar_lower=0.945174976635195 best_cut_lower=0.945174976635195 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.945174976635195 resolved_threshold=uncertified
+case=Z eps=1/100 s=2 scalar_lower=0.932718054707135 best_cut_lower=0.932718054707135 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.932718054707135 resolved_threshold=uncertified
+case=Z eps=1/100 s=3 scalar_lower=0.896323717517805 best_cut_lower=0.896323717517805 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.896323717517805 resolved_threshold=uncertified
+case=Z eps=1/100 r449_scalar=0.960539182142398 r449_best_cut=0.960539182142398 r449_cut_masks=1,2,3,4,5,6,7 r449_resolved=0.960539182142398 combined_resolved=0.960539182142398 combined_any_group=0.960539182142398 combined_threshold=uncertified scalar_s_rank=1>2>3 one_cut_s_rank=1>2>3 resolved_s_rank=1>2>3
+case=Z eps=1/20 s=1 scalar_lower=0.758450610540619 best_cut_lower=0.758450610540619 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.758450610540619 resolved_threshold=uncertified
+case=Z eps=1/20 s=2 scalar_lower=0.710681330130121 best_cut_lower=0.710681330130121 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.710681330130121 resolved_threshold=uncertified
+case=Z eps=1/20 s=3 scalar_lower=0.584679289086437 best_cut_lower=0.584679289086437 cut_masks=1,2,3,4,5,6,7 resolved_lower=0.584679289086437 resolved_threshold=uncertified
+case=Z eps=1/20 r449_scalar=0.812482189776893 r449_best_cut=0.812482189776893 r449_cut_masks=1,2,3,4,5,6,7 r449_resolved=0.812482189776893 combined_resolved=0.812482189776893 combined_any_group=0.812482189776893 combined_threshold=uncertified scalar_s_rank=1>2>3 one_cut_s_rank=1>2>3 resolved_s_rank=1>2>3
+prediction=strict_latest_s_in_at_least_one_nonconstant_case outcome=pass cases=A,B,C
