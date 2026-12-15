@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+3050776a7f849641991c09fc112f05c60b40d9193782fc91f0ffc82545e923de  SectorCertificates.lean
+'YMFormal.collisionScore_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFormal.finite_collision_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFormal.purity_backward_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFormal.normalized_collision_from_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
