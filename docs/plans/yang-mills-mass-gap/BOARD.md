@@ -27,6 +27,7 @@ Tracker items: YM-R01 = local:1, R02 = 2, R03 = 3, R04 = 4, R05 = 5, R08 = 6, A0
 | [YM-R07](tasks/YM-R07.md) | Literature baseline table | T2 | ready |
 | [YM-W01](tasks/YM-W01.md) | Upstream watch (recurring) | T1 | ready |
 | [YM-W02](tasks/YM-W02.md) | Jaffe–Witten text and Clay rules, quoted | T1–T2 | ready |
+| YM-R410 | Read Meurice arXiv:2612.06189: tensor renormalization group route to the gap | T2 | ready: TRG approach to proving the gap via transfer-matrix spectrum and Fisher zeros; may be relevant to seed bounds at finite lattice spacing |
 
 ## Wave 2 — after wave 1 deliverables
 

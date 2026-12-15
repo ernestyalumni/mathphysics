@@ -37,6 +37,6 @@
   },
   {
     "id": "arxiv-recent-leads",
-    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Yang-Mills%22%20AND%20all%3A%22mass%20gap%22&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending"
+    "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22Yang-Mills%22+OR+all%3A%22Yang+Mills%22%29+AND+%28all%3A%22mass+gap%22+OR+all%3A%22gap%22+OR+all%3A%22existence%22+OR+all%3A%22confinement%22+OR+all%3A%22glueball%22%29%29+AND+%28cat%3Amath-ph+OR+cat%3Amath.PR+OR+cat%3Ahep-th+OR+cat%3Ahep-lat+OR+cat%3Amath.AP%29&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending"
   }
 ]
