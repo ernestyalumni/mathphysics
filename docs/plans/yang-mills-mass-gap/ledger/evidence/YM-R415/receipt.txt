@@ -1,0 +1,11 @@
+Exact projector device receipts
+RTX 3060 CUDA 13.0.48
+RTX 3070 CUDA 12.6.85
+
+889c362647e68462b9aff7dbf32777df159fab3e092f102a1123d0a91b026f75  desktop.csv
+889c362647e68462b9aff7dbf32777df159fab3e092f102a1123d0a91b026f75  laptop.csv
+889c362647e68462b9aff7dbf32777df159fab3e092f102a1123d0a91b026f75  pairings.csv
+fe63ee9261239ccbe6869aee34af7a55b4a2a48c8fd0b33c14c4de85b4563fe0  orientation-mutant.csv
+
+PASS 9216 exact entries per device, two rank-five projectors, odd projector zero
+REJECT orientation mutation: 800 entries changed
