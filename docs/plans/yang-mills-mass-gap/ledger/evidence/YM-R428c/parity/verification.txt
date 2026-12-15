@@ -1,0 +1,5 @@
+matched 54 sign rows, 404 costs and all 404 L4d mass and absolute orbit sums
+beta4 2691148233360267091493695 1343503787538929036302144 factor>1.5 True
+improvements 404
+other-beta4 2691148233360267091493695 1343503787538929036302144 factor>1.5 True
+other-improvements 404
