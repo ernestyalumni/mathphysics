@@ -74,9 +74,11 @@ and use direct real-space signed fine face curls to compute its
 exact Rayleigh quotient. Require that quotient to be at most the
 upper endpoint and at least the lower endpoint. The imaginary
 coordinate of the norm and of the Rayleigh quotient is exactly
-zero. Complex test vectors give valid upper bounds for the real
-scalar operator by splitting the norms into real and imaginary
-parts.
+zero. Require exact agreement with the block Rayleigh quotient.
+At both final endpoints also check the limiting block with ordinary
+rational Hermitian elimination. Complex test vectors also give
+upper bounds for the real scalar operator because the squared norms
+are the sums of their real and imaginary contributions.
 
 ## Registered decisions
 
@@ -88,7 +90,8 @@ parts.
 - Both minimum intervals have width exactly \(2^{-16}\), have
   strictly positive lower endpoints, and the direct real-space
   rational witness falls within the enclosure.
-- Print the path counts, each shape's character count, exact lower
+- Print the path counts, SHA-256 of each exact matrix in row order,
+  each shape's character count, exact lower
   and upper endpoints, failing character and pivot index, and
   exact full-lattice witness Rayleigh quotient. Preserve failed
   checks distinctly from the result.

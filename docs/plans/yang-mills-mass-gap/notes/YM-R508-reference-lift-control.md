@@ -19,7 +19,7 @@ the copied links and all five face quantities.
 
 For the two nonflat seam hinge fixtures the curvature corrections
 are \(58/421\) and \(8976/38425\) on both shapes. Dropping the
-commutator fails precisely on those hinge tests. The dense probe
+commutator fails on both nonflat hinge tests. The dense probe
 shows that the summed curvature correction can have either sign.
 In all three flat gauge frames the curvature term is zero, and the
 Hessians agree within each shape and probe.
