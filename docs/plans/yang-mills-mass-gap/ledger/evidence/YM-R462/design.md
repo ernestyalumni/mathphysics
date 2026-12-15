@@ -16,7 +16,10 @@ Build the R459 Gaussian lower and Lobatto upper polynomials
 from the exact central grouped data as in R459. For the
 Lobatto support use the upper group fourth moment from the
 primitive Walsh envelope, clipped above if the ordinary
-upper trace is smaller. Use common witnesses across the three
+upper trace is smaller. If a group has zero central mass but positive
+feasible upper mass, use the identically zero lower polynomial and
+the upper polynomial M^4 y^3. This pair remains valid on [0,M].
+An exactly zero upper moment contributes zero. Use common witnesses across the three
 error-propagation variants below. In the secant and tangent
 replace the bounds on the fourth moment B by the primitive
 ordinary interval and take the tangent at the same central B.
