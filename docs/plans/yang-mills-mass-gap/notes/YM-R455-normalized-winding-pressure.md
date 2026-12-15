@@ -49,3 +49,8 @@ Its coefficients are \(p_e\) by the transfer insertion identity. The numerator h
 ## Review scope
 
 Author derivation conditional on the cited histories and their gauge representation bounds. The older winding and charged trace comparisons are YM-R436 and YM-R438b. Here all eight electric sectors are retained simultaneously, and the pressure normalization does not pay an upper estimate of the ordinary neutral partition. No inference about magnetic twist classes, the neutral finite-size seed, or the isotropic spatial continuum follows from (1).
+
+
+## Independent audit
+
+Kimi K3.1 Pro independently checked (2), the weighted insertion at every cyclic cut, the polymer deletion and normalization. Its conditional acceptance at 956809c9 identified one precise source check: neutrality of the summed Wilson drift would be insufficient to tag individual histories. R455b makes the termwise assertion explicit by grading each link by its twice-spin parity. Every irreducible output of a product adds parities on that link, electric multipliers and Fourier block projections are diagonal, and every retained member of the Wilson multilinear defect uses exactly the same leaf parity. Thus the individual history selection follows from the concrete fusion and drift representation, conditional on the source's absolute convergence estimates. Evaluation of the deletion ratios is real at the real couplings here; norm distance from one then gives positivity. The review did not independently prove the full K7 or K7b prerequisites.
