@@ -170,7 +170,8 @@ def retained_rows():
 
 
 def verify_inventory(basis, partial, outside, t):
-    if [sum(mask == q for mask, _ in basis) for q in range(8)] != [1, 1, 1, 2, 1, 2, 2, 5]:
+    expected = [invariants(*(q >> axis & 1 for axis in range(3))) for q in range(8)]
+    if [sum(mask == q for mask, _ in basis) for q in range(8)] != expected:
         raise ValueError("incomplete retained electric parity sectors")
     if len(partial) != 8 or any(x < 0 for x in partial) or outside < 0:
         raise ValueError("invalid upper trace certificate")
@@ -260,6 +261,8 @@ def main():
             print(f"{label},{degree},{v.numerator},{v.denominator}")
         return
     if len(args) == 3 and args[0] == "check":
+        if Path(args[1]).samefile(args[2]):
+            raise ValueError("moment inputs must be distinct files")
         ours, independent = (read_moments(p) for p in args[1:])
         if ours != independent:
             raise ValueError("independent exact Haar moments differ")
