@@ -1,0 +1,15 @@
+<language>C++</language>
+<TARGET>src/ising_block.cu</TARGET>
+<goal>One bounded CUDA C++17 calibration of spatial HOTRG-style compression on a periodic anisotropic Ising row of width two. This is not a gauge calculation, a continuum gap bound, or a full iterative HOTRG solver.</goal>
+<model>
+For each direction K in [0,2], factor exp(K s t) as sum_b Q(s,b) Q(t,b), with Q(s,0)=sqrt(cosh K), Q(s,1)=s sqrt(sinh K). Integrate each spin to obtain A[l,r,u,d], zero for odd total index sum and otherwise 2 times the product of the column factors at s=+1. Index 2*u0+u1 labels a pair; its parity is the sum of its bits mod 2. On CUDA form B[l,r,u,d] = sum_h A[l,h,u0,d0] A[h,r,u1,d1]. Close the remaining spatial bond by T[u,d] = sum_l B[l,l,u,d]. The periodic ring counts two spatial bonds. Use FP64; never substitute a CPU contraction for the device kernel.
+</model>
+<compression>
+Form G[u,v] = sum_l,r,d B[l,r,u,d] B[l,r,v,d] on the host. Diagonalize each parity block with stable 2x2 arithmetic; sort eigenvectors by descending Gram eigenvalue with deterministic even-first tie handling. Use the same orthonormal rank-r isometry U on both temporal legs, preserving parity and positive semidefiniteness. Diagonalize full and compressed T in their parity sectors. Sort eigenvalues descending within each sector; group even first. Clip roundoff-sized negative eigenvalues only and reject larger negatives. Show the top two retained eigenvalues' parity and lattice gap -log(lambda1/lambda0); emit null for the gap when fewer than two states are kept or the second eigenvalue is zero. At Kt=0 explicitly zero modes whose exact eigenvalue is zero; do not threshold away small positive gaps. Report discarded Gram trace fraction, ||T-U(U^T T U)U^T||_F/lambda0 and the maximum ordered eigenvalue error after zero-padding the compressed spectrum, divided by lambda0. These are diagnostics for this finite model; Gram loss is not a bound on the transfer error.
+</compression>
+<interface>
+Run `ym_trg Kx Kt rank` with real finite couplings in [0,2] and integral rank 1–4. Invalid input: nonzero exit, usage on stderr, no stdout. CUDA failure: nonzero exit, useful diagnostic on stderr, no stdout. Success: JSON with `full`, `retained` (two arrays of eigenvalues grouped even/odd), `top_parities` (up to two strings), `gap` (number or null), `z3`, `retained_z3` (trace of cube), `discarded_gram_fraction`, `relative_frobenius_residual`, and `relative_spectral_error`.
+</interface>
+<verification>
+The separately maintained tests/acceptance.py directly enumerates spin rows and the three-row torus, without using the tensor or CUDA code. Full rank must reproduce both parity spectra and Tr(T^3) within 2e-12 relative/absolute tolerance for the registered fixtures. Ranks 1–3 must report ordered errors bounded by the normalized transfer residual to 2e-12 slack; rank 2 must expose an error above 1e-4 for Kx=0.31, Kt=0.47. The Kx=0 gap obeys -log(tanh Kt) when Kt>0. Do not treat successful fixtures as evidence for O(3) or Yang–Mills.
+</verification>
