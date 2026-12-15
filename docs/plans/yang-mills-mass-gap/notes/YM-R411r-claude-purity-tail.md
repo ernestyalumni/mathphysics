@@ -96,3 +96,39 @@ The Maxwell control of YM-R701 E2 applies to the tail as well. Free photons put 
 | Theorem (a)–(c), the block identity, the spectral form | **proved** here |
 | Controls 1–4 | exact |
 | The computational route, and the first unresolved estimate | a reading, together with YM-R124, YM-R124r, YM-R130 and YM-R701 |
+
+## Part 2. Audit of YM-R411 at `0c73759f`
+
+The author's note was opened at 06:55 UTC, after Part 1 was committed (`2b7e62a3`). The note's SHA-256 prefix is `f76080a6b97e514a`. The author's blocks $B=PKP$, $F=QKP$, $C=QKQ$, $G=F^*F$ correspond to Part 1's $A$, $B^*$, $C$.
+
+**Verdict: accept with changes.** Every inequality is correct, and the controls are exact. The changes below add the volume loss and the open input that the note leaves implicit.
+
+1. **(1) and (3) agree with Part 1.** The note's $R=2\operatorname{Tr}G+\operatorname{Tr}C^2$ is Part 1's $\varepsilon$, with the off-diagonal block counted twice. Its test (3), $R/a\le\sqrt{p_Be^d}-1$, is Part 1's (c), with $p_B=e^{-\kappa_A}$. The rational acceptance rule $(1+d)N\ge U^2$ is conservative, because $1+d\le e^d$.
+2. **(2) is correct, and sharper than Part 1's (b).** Rederived: $K^2$ has blocks $B^2+G$, $FB+CF$ and $FF^*+C^2$.
+   - The dropped cross terms $\operatorname{Tr}(BF^*CF)$ and $\operatorname{Tr}(C^2FF^*)$ are traces of products of two positive operators, hence nonnegative.
+   - $\|FB\|_2^2=\operatorname{Tr}(B^2G)$ and $\|FF^*\|_2^2=\operatorname{Tr}G^2$.
+   - The numerator $\operatorname{Tr}B^4+4\operatorname{Tr}(B^2G)+2\operatorname{Tr}G^2$ exceeds $\|PK^2P\|_2^2=\operatorname{Tr}B^4+2\operatorname{Tr}(B^2G)+\operatorname{Tr}G^2$.
+3. **The controls are exact.** For $K=\begin{pmatrix}1&1/4\\1/4&1/4\end{pmatrix}$: $\det K=3/16$, $R=3/16$, numerator $322/256$, exact $\operatorname{Tr}K^4=(361-18)/256$, so $256/361\le322/361\le343/361$. The family $\operatorname{diag}(1,m^{-1/2}I_m)$ has purity $(1+1/m)/4$, the same as Part 1's control 3 with $c=1$.
+4. **(5) and (6) are correct.** By Weyl's inequality $\lambda_{i+j-1}(S+E)\le\lambda_i(S)+\lambda_j(E)$ with $i=k+1$, one gets $\lambda_{k+j}(T)\le\lambda_j(E)$. With $E\ge0$, $\mu_i\le\lambda_i(T)\le\mu_i+\|E\|$. The counting index is right. The bounds $\|E\|\le\|h\|_\infty^2\|D_{\rm hi}\|$ and $\operatorname{Tr}E^n\le\|h\|_\infty^{2n}\operatorname{Tr}D_{\rm hi}^n$ hold by the stated similarity and min–max.
+
+**Changes requested.**
+
+- **(i) Quantify the volume loss of the electric truncation.** With $D_{\rm lo}$ the per-link cutoff $j\le J$, the relative omitted electric mass is $\operatorname{Tr}D_{\rm hi}^n/\operatorname{Tr}D_{\rm lo}^n=(t/t_J)^{|E|}-1$. Here $t=\sum_j(2j+1)^2r_j^n$ and $r_j=I_{2j+1}(\beta)/I_1(\beta)$.
+  - On G6 ($\beta=2.3235$, $n=6$, $|E|=3\cdot12^3=5184$), the per-link omitted weights are $5.08\times10^{-2}$ for $J=0$, $2.10\times10^{-4}$ for $J=\frac12$, and $1.54\times10^{-7}$ for $J=1$.
+  - The relative omitted mass is then about $e^{257}$, about $1.8$, and about $10^{-3}$.
+  - Only $J\ge1$ meets the budget $0.0112$. That retains 14 states per link, a rank of up to $14^{5184}$ before gauge projection.
+  - So $\log(1+R/a)$ grows linearly with the number of slice links, and keeping it within budget needs a retained rank exponential in the slice volume. Moreover $\|h\|_\infty^{2n}$ discards the magnetic suppression, an additional extensive factor.
+  - The note's "can be too large" should state this as an obstruction for G6.
+- **(ii) Name the open input in (4).** $\operatorname{Tr}(QKQ)\le H$ is an upper bound on the omitted part of $\operatorname{Tr}K=Z(n/2,2n,2n,2n)$, a Wilson partition function at relative precision $\lesssim1/90$. It is the same input as Part 1's tail estimate, the tail of YM-R701's E.
+- **(iii) Add the trial-state obstruction (Part 1, control 4).** For a $P$ built from product or local states, $R/a$ contains $2L(\langle H\rangle_\chi-E_0)$, which is extensive. A retained block must contain the true vacuum to Hilbert–Schmidt accuracy $o(1/90)$.
+
+**Computational route to an actual upper error bound** (as in Part 1). The two-sided polynomial truncation of YM-R124 is rigorous. Its error $2m\log(1+\epsilon_k)$ is linear in the plaquette count, and its cost is the exact contraction. Route (6) is also rigorous, but on G6 it needs a retained rank of order $14^{|E|}$.
+
+**The first unresolved Wilson estimate.** Both notes agree on it: an upper bound on the omitted trace, $H$ in the note and $s_{\rm om}$ in Part 1, at the same physical length, uniform along the original mesh–volume filter, in every flux sector.
+
+### Labels (Part 2)
+
+| Statement | Label |
+|---|---|
+| Items 1–4 | **reproduced** by an independent derivation (Part 1, frozen first) |
+| The G6 electric-truncation numbers | computed here from Bessel series; the exact per-link weights are elementary |
