@@ -188,7 +188,7 @@ evidence directories, GRAPH as the K5c1 binary and a
 fresh output directory. Sources are at `8130844a`.
 All verification uses the Python standard library.
 
-FENCEsh
+```sh
 PARENT="$SRC/.."
 python3 -I -B "$SRC/evaluation.py" ritz >ritz.txt
 python3 -I -B "$SRC/ritz.py" "$PARENT/seven/forms.txt" "$PARENT/levels/levels.txt" >other-ritz.txt
@@ -198,7 +198,7 @@ python3 -I -B "$SRC/decision.py" decide
 python3 -I -B "$SRC/pick.py" other-heat.txt >other-decisions.txt
 python3 -I -B "$SRC/decision.py" compare >verify.log
 sha256sum -c "$SRC/results.sha256"
-FENCE
+```
 
 The decision table lists c, p, tier, family or wildcard,
 pass count, definite failure count, undecided count, rank
