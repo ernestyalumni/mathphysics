@@ -199,9 +199,9 @@ response. Thus every cycle stiffness is \(\beta+O_d(1)\)
 at fixed block size.
 
 The spherical pairing expansion is the standard random-wire
-representation of \(O(N)\) spins. See B. Lees and L. Taggi,
+representation of \(O(N)\) spins. See C. Benassi and D. Ueltschi,
 *Loop Correlations in Random Wire Models*, Commun. Math. Phys.
-376 (2020), 1595–1630. The Hessian computation and simple-loop
+374 (2020), 525–547, section 6, doi:10.1007/s00220-019-03474-9. The Hessian computation and simple-loop
 insertion estimate above apply it to these Wilson connectors.
 An independent Codex derivation checked the calculations and
 supplied the insertion and Ward refinements. This is a fixed
