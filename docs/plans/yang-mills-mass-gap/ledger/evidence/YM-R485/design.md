@@ -70,3 +70,11 @@ before the first run. Use positive definiteness of each
 threads explicitly and use at most one ARM CPU. Budget each
 RTX for up to 15 minutes core and 30 minutes optional
 stretch, with fresh samples, machine claims and releases.
+
+## Stretch extension before acquisition
+
+All core comparisons passed. Extend the frozen ARM reader
+to the three registered stretch meshes before opening
+stretch data. Use one niced ARM CPU for up to 30 minutes
+with a fresh resource sample. Both RTX builds also run
+all three meshes. Implementations and tolerances stay fixed.
