@@ -6,7 +6,7 @@ For periodic fundamental \(SU(2)\) Wilson action, positive transfer and all 64 c
 \[
               \Delta(2n)=16\log Z((2n)^4)-\log Z((4n)^4).
 \]
-The procedure can also bound the ordinary last-leg purity defect on \(2n\times(4n)^3\). It uses no direct contraction at a side \(4n\). It succeeds only while a stated normalized block-purity recurrence remains in its domain and produces a sufficiently small ordinary bound. The inputs retain electric charges and signed magnetic Fourier coefficients. Averaging twists alone cannot substitute for the return to the ordinary trace.
+The procedure can also bound the ordinary last-leg purity defect on \(2n\times(4n)^3\). It uses no direct contraction at a side \(4n\), a feature also available from the ordinary-only lift. The resolved comparison succeeds only while a stated normalized block-purity recurrence remains in its domain and produces a sufficiently small ordinary bound. The inputs retain electric charges and signed magnetic Fourier coefficients. Averaging twists alone cannot substitute for the return to the ordinary trace.
 
 This extends the flux-free construction of Francescato, Hexagon 2612.00919v1, Theorem 2.1 and Section 6.1, from one magnetic bit to three in a time cut. In four dimensions some Fourier modes can miss the doubled axis. Their propagation needs a different formula because the charge squaring step for a touched mode cannot be applied to them.
 
@@ -71,7 +71,7 @@ Use (1), square the charged trace in each magnetic block, and bound the sum of s
                     -q^{-1}\sum_m (-1)^{f\cdot m}A_m^2(1-P_m)\right).
                                                                   \tag{5}
 \]
-This is the Fourier transform of the updated block weights, and the last term is bounded in absolute value by \(\eta_i\). In three dimensions the unique nontrivial spatial magnetic mode is touched by each transverse doubling. In four dimensions a pair disjoint from the doubled axis cannot be propagated by (4). In a toy two-block rank-one example with unequal block traces and no internal excitations, the untouched normalized sign has a nonzero term linear in its old value; a quadratic replacement of (5) is thus generally false.
+This is the Fourier transform of the updated block weights, and the last term is bounded in absolute value by \(\eta_i\). With a fixed time axis in three dimensions, each of the other two axes is incident to the unique spatial magnetic pair. In four dimensions there are three spatial magnetic pairs, so a transverse doubling can miss one of them. Along any doubled axis an untouched pair requires (5). In a toy two-block rank-one example with unequal block traces and no internal excitations, the untouched normalized sign has a nonzero term linear in its old value; a quadratic replacement of (5) is thus generally false.
 
 ### 3. Rational recursion using only the basic boxes
 
@@ -111,4 +111,6 @@ This uses \(Z((4n)^4)\ge\bar Z((4n)^4)\) and the exact ordinary return \(R(x_*)\
 
 ## Not done / not checked
 
-GAP: The procedure can reduce the largest required side for a candidate seed from \(4n\) to \(2n\) when the center-projected and Fourier inputs are sufficiently small. It cannot make a false seed true. Those inputs, especially the ordinary return and neutral spectral weight, are unproved on the physical weak-coupling trajectory. Before relying on the reduction, check the six-plane canonical twists and the dynamic arithmetic in a solvable finite gauge model, then ask whether the domain and tolerance are met at an actual Wilson scale. No use of rank-one assumptions on the neutral block is licensed.
+The ordinary-only recurrence also starts with the basic boxes by setting \(q=1,J=0,R=0\) and using the ordinary positive transfer on each cut. Compare the two procedures on the same volumes before attributing a gain to twist resolution. The magnetic imbalance and return can make the twisted certificate weaker, while sector resolution supplies additional input. The independent source audit is recorded in YM-R447r.
+
+GAP: Those inputs, especially the ordinary return and neutral spectral weight, are unproved on the physical weak-coupling trajectory. Before relying on the reduction, check the six-plane canonical twists and the dynamic arithmetic in a solvable finite gauge model, then ask whether the domain and tolerance are met at an actual Wilson scale. No use of rank-one assumptions on the neutral block is licensed.
