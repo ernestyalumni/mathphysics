@@ -33,7 +33,7 @@ or obstruction to a local tensor network of fixed bond dimension.
 
 The free-gas entropy constant, the saddle at the identity of
 the color group and the information-spectrum method have
-precedents. See [Elze, Greiner and Rafelski on the color constraint](https://doi.org/10.1016/0370-2693(83)90988-7),
+precedents. See [Gorenstein, Lipskikh, Petrov and Zinovjev on the color constraint](https://doi.org/10.1016/0370-2693(83)90988-7),
 [Auberson et al. on gas partition functions and state densities](https://doi.org/10.1063/1.527082)
 and [Hayashi on second-order fixed-length coding](https://arxiv.org/abs/cs/0503089).
 Below the geometry, the color integral, the quantile and the
@@ -186,7 +186,7 @@ with **no** surface term of order \(u^{-2}\). Hence
 \]
 At finite L, replacing the dispersion by \(\pi a|k|\)
 changes \(F+M\) by \(O(a^{-3}p^{-2})\) for growing p.
-Indeed \( |x_k-\pi a|k||\le C (a|k|)^3/p^2\) by Taylor's
+Indeed \( \big|x_k-\pi a|k|\big|\le C (a|k|)^3/p^2\) by Taylor's
 inequality on the compact range of sine arguments, and
 \(|h'|=x b(x)\). Comparability with \(a|k|\) makes the
 summand error \(O(p^{-2}(a|k|)^2 e^{-c a|k|})\).
@@ -202,8 +202,8 @@ This step is conditional on L5a (2). Take even integers
 \[
         {p L^4\over\sqrt\beta}\,a^{-9/(2p)}\to0.           \tag{6}
 \]
-This implies the large-coupling hypothesis of L5a. For
-\(p\to\infty\) even \(\beta\ge c L^{10}\) suffices for
+This implies the large-coupling hypothesis of L5a. When
+\(p\to\infty\), any \(\beta\ge c L^{10}\) with fixed c>0 suffices for
 (6), by \(p/L=O(a)\). No claim of necessity is intended.
 For fixed even p use (6) itself.
 
@@ -231,7 +231,7 @@ and then changing the denominator. The p-th powers differ
 by at most \(2pd\). In particular
 \[
  |B_R(T)-B_R(G)|\le 2pd,\qquad
- 0\le B_R(T)-{\mathrm{Tr}(P_G T P_G)^p\over\mathrm{Tr}\,T^p}
+ 0\le B_R(T)-{\mathrm{Tr}[(P_G T P_G)^p]\over\mathrm{Tr}\,T^p}
        \le 4pd,
 \]
 where \(P_G\) selects any first R states of G. The bounds
