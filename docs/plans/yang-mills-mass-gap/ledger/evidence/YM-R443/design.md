@@ -1,0 +1,16 @@
+# YM-R443. Electric contraction of a patch exterior
+
+## Geometry and records
+
+Use periodic \(2^3\) and all eight center sectors from C2 at 4ac059ee. For the exterior, delete the positive x-links at \((0,0,0)\) and \((0,1,0)\) and positive y-links at \((0,0,0)\) and \((1,0,0)\). The four lower horizontal edge pairs leave only their seam members. Vertical and upper pairs are unchanged. Use one twist bit per axis and apply it only to the corresponding physical seam links, including the lower survivors.
+
+Input one line ID K PRIME W0 ... WK per case and prime. Uniform retained weights on all present links. Deleted links are label-zero identity with weight one even when W0 differs from one. Emit GEOMETRY ID PRIME T0 ... T7, geometry full or ext, with eight canonical residues. Exact CRT product exceeds \((\sum_{i\le K}(i+1)^2 W_i)^{24}\) for W0 at least one. Primes odd, below \(2^{26}\), distinct and permitting the independent quadrature of order \(2(N+1)\), \(N=3K+1\).
+
+Original CUDA may reuse the C2 fusion implementation. Use a lower x and y pair matrix \(\delta_{ab} w_a(-1)^{a m_{\rm axis}}\), unmodified upper/vertical, and two distinct square tensors. No C2 full cubic symmetry shortcut is allowed in ext. Independent CPU may reuse the exact C2 Gauss-Chebyshev quadrature but must generate each of the four white tensors from its physical link list. For the two white corners in z=0 remove one member of the horizontal character product and retain its seam sign. For K=1 use a separate even-flow enumeration with local Catalan multiplicities as a rank control.
+
+## Gates and predictions
+
+- Pilot weights one at K=1,2 and \(W_i=2^{K-i}\) at K=2. Compare all twist readings from the two algorithms and the common C2 full ranks. Exterior rank is positive in every sector at K=1 since a remaining doubled winding pair exists in each axis. Total exterior rank is strictly below full. Test deleting both lower pair links and losing only the surviving lower seam twists. The first changes at least an untwisted reading; the second preserves all untwisted readings and changes a twisted one.
+- Freeze reader pins and rank/weighted input producer before any run. First pilot within 180 seconds and under 1 GiB per device. If matched, compute K=4,6,8 at \(t=2.3898\) for \(n=2,4,6\) using C2 lower-endpoint weights with scales \(Q=10^{45}\), \(S=10^{22}\). A new cap beyond that requires a separate pre-run design. Predict higher exterior retention at n=6 than at n=2 and \(0.99<Z_{\rm ext}/Z_0<1\) at n=6. Judge only directed intervals.
+- Continue the C2 positive one-bond tail on the electric totals. For each graph with E surviving links use \(B_E\le Z_E\le B_E/(1-\eta_E)\), where \(\eta_E=E[\sum_{i>K}(i+1)^2 a_i^n+(n/Q+1/S)\sum_{i=1}^K(i+1)^2]\). Use pointwise positivity of each other exact character kernel under Haar conjugacy averaging. Divide each reconstructed integer by \(S^E\); E=24 for full and 20 for ext. No twisting argument is used in the tail step. Report the directed ratio and the coefficient in the R443 note.
+- Paper and short niced desktop GPU plus independent CPU. The laptop can replicate the GPU contraction after exact pilot matching. Prior sample and coordination claims before every run. No overlapping C2 assignment. This is an electric computation only.
