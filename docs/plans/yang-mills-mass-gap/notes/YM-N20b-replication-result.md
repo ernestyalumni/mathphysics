@@ -40,12 +40,12 @@ Two independent reducers, written by different model families from the same regi
 
 Every step was committed and pushed on `ym/YM-N20b-claude-replication-design` before the data it governs existed:
 
-1. Design and predictions: `47e2c5de`.
-2. Registration and the producer's frozen reducer, validated on N20: `83e3076c`.
-3. Device fixture and pilot ($B=32$): `9453b96a`.
-4. The independent reducer, written by Grok 4.7 in a sandbox from the public documents only, frozen unchanged: `8bc93e17`. Its N20 validation: `6d325acf`.
-5. Production seal: `0493aed7`. The manifest has 384 streams.
-6. Producer reduction: `6cb00b36`. Independent reduction: `1de4ae74`.
+1. Design and predictions: `f9cb4975`.
+2. Registration and the producer's frozen reducer, validated on N20: `6d552297`.
+3. Device fixture and pilot ($B=32$): `75440e86`.
+4. The independent reducer, written by Grok 4.7 in a sandbox from the public documents only, frozen unchanged: `64159dae`. Its N20 validation: `4d189872`.
+5. Production seal: `63ce1679`. The manifest has 384 streams.
+6. Producer reduction: `e7eac36e`. Independent reduction: `49bd2ac2`.
 
 The device fixture gave byte-identical streams on the two GPUs and CUDA versions. Production ran from December 13, 20:09 UTC, to December 14, 00:36 UTC:
 
