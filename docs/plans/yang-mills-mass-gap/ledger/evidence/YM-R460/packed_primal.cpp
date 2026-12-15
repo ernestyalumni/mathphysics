@@ -311,12 +311,13 @@ Decision eliminate(const Geometry& geometry, const Mask& mask)
     return {Status::compatible, Reason::elimination, work};
 }
 
-Decision classify(const Header& h, const Geometry& geometry, const Frame& frame)
+Decision classify(const Header& h, const Geometry& geometry, const Frame& frame,
+                  bool all_g6)
 {
     if (frame.witness) {
         return {Status::incompatible, Reason::plane, 0};
     }
-    if (h.cell == large_cell && frame.id >= large_cell_prefix) {
+    if (h.cell == large_cell && !all_g6 && frame.id >= large_cell_prefix) {
         return {Status::unknown, Reason::outside_prefix, 0};
     }
     return eliminate(geometry, frame.mask);
@@ -350,7 +351,7 @@ const char* name(Reason reason)
     throw std::logic_error("invalid reason");
 }
 
-void reduce(std::istream& input)
+void reduce(std::istream& input, bool all_g6)
 {
     const Header h = read_header(input);
     const Geometry geometry(h.shape);
@@ -378,7 +379,7 @@ void reduce(std::istream& input)
     results.reserve(h.frames);
     for (const auto& frame : frames) {
         const auto start = std::chrono::steady_clock::now();
-        const Decision result = classify(h, geometry, frame);
+        const Decision result = classify(h, geometry, frame, all_g6);
         const auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(
             std::chrono::steady_clock::now() - start);
         results.push_back({result, elapsed.count()});
@@ -399,15 +400,16 @@ void reduce(std::istream& input)
 
 }  // namespace
 
-int main(int argc, char**)
+int main(int argc, char** argv)
 {
-    if (argc != 1) {
-        std::cerr << "usage: packed-primal < CHAIN\n";
+    const bool all_g6 = argc == 2 && std::string(argv[1]) == "--all-g6";
+    if (argc != 1 && !all_g6) {
+        std::cerr << "usage: packed-primal [--all-g6] < CHAIN\n";
         return 2;
     }
     std::ios::sync_with_stdio(false);
     try {
-        reduce(std::cin);
+        reduce(std::cin, all_g6);
     } catch (const std::exception& error) {
         std::cerr << "packed-primal: " << error.what() << '\n';
         return 1;
