@@ -213,3 +213,23 @@ uses related site reflections for a different marked event.
 The neutral Wilson estimates above are local. They do not
 supply the marked spectral concentration in R471a or the
 physical mass gap.
+
+## R473a exact odd- and even-torus control
+
+Both CUDA devices produced identical 67,371,069-byte curvature
+histograms. The ranks 22 and 14 give 4,194,304 and 16,384 distinct
+curvatures. Each direct histogram passed the Bianchi, complement
+and multiplicity checks. The Kimi exact plane contraction on ARM
+agreed byte for byte with the direct reduction on all 496 canonical
+rows. The row digest is
+`96a7e5c31b67a7429d2be9be056bb6fc04245ba57894c2a3071e232c7d49985c`.
+The CUDA histogram digest is
+`9d2c4f4fe4ada38a58890048ab8208caca899c9ee2db695685dba88eb8a03b6f`.
+
+The 96 axis comparisons gave 56 strict inequalities and 40
+equalities. The 32 complete repetitions gave 24 strict
+inequalities and eight equalities. Both odd-box spike
+predictions passed. The raw histograms remain outside the repository.
+The archived canonical rows are in the R473a evidence directory.
+This Abelian control checks the positive transfer geometry and
+arithmetic. It does not test the nonlinear SU(2) pressure estimate.
