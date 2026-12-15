@@ -2,7 +2,7 @@
 
 ## Result
 
-For periodic fundamental \(SU(2)\) Wilson action, positive transfer and all six \(\mathbb Z_2\) twists on boxes with sides in \(\{n,2n\}\) give a finite arithmetic procedure for bounding the **ordinary** cube defect
+For periodic fundamental \(SU(2)\) Wilson action, positive transfer and all 64 combinations of the six \(\mathbb Z_2\) twist bits on boxes with sides in \(\{n,2n\}\) give a finite arithmetic procedure for bounding the **ordinary** cube defect
 \[
               \Delta(2n)=16\log Z((2n)^4)-\log Z((4n)^4).
 \]
@@ -81,14 +81,14 @@ If \(L=L_i(x)>0\) and \(J^2\le J_+^2=\sum_{h\in M_i\setminus0}U_h(x)^2\), use th
 \[
 \begin{aligned}
  G_i(x)&=1-\tfrac q2\max\{(1+J_+^2)/L-1,0\}^2,\\
- U_f(D_i x)&\le_{\rm choice}\min\{1,q\,U_{f_E}(x)^2/L\},
+ |r_f(D_i x)|&\le\min\{1,q\,U_{f_E}(x)^2/L\},
                              && f_E\ne0,\\
- U_f(D_i x)&\le_{\rm choice}\min\{1,[\sum_{h\in M_i}U_h(x)U_{f+h}(x)
+ |r_f(D_i x)|&\le\min\{1,[\sum_{h\in M_i}U_h(x)U_{f+h}(x)
                                +1+J_+^2-L]/L\},
                              &&f\in M_i\setminus0.
 \end{aligned}                                                     \tag{6}
 \]
-The notation in the last two lines means choose the displayed upper endpoint for \(|r_f(D_i x)|\), or use a tighter independently justified endpoint. \(G_i(x)\) is a lower endpoint for the purity in (3).
+Choose the displayed upper endpoint for \(|r_f(D_i x)|\), or use a tighter independently justified endpoint. \(G_i(x)\) is a lower endpoint for the purity in (3).
 
 For different axes i,j the commuting-doubling identity holds for the single function \(\log\bar Z\). Its multiplicative version gives
 \[
@@ -99,6 +99,8 @@ For different axes i,j the commuting-doubling identity holds for the single func
 Here the denominator uses \(e^{-\bar d_j(x)}\le1+J_j^2(x)\); no sign assumption on \(\bar d_j(x)\) is needed.
 
 Induct on the sum of exponents in \(\ell\in\{0,1,2\}^4\). On a basic box all modes and all \(L_i\) for \(\ell_i=0\) are inputs. For \(\ell_i=1\) on a basic box use (3) on the corresponding parent with exponent i reduced to zero. For a nonbasic box choose a parent \(x\) by reducing one exponent \(\ell_j=2\) to one, and use (6) to obtain all mode bounds at the new box, taking a tighter bound if more than one parent is usable. To compute its \(L_i\) with \(\ell_i\le1\), use j distinct from i and (7). Its apparent same-level input \(L_j(D_i x)\) has j exponent one. Use (3) on the box \(D_j^{-1}D_i x\), whose total exponent is strictly lower, so this calculation does not form a cycle. If a required lower bound is nonpositive the procedure does not certify that continuation. The bound for \(L_i\) itself can also use (3) when \(\ell_i=1\). Keep the strongest valid lower endpoint.
+
+When only the ordinary trace and the twist average are available on a basic box, the preceding transfer proof still gives each \(Z[0]-Z[z]\ge0\). The constant part cancels in a nontrivial Fourier mode, so \( |r_f| \le [\sum_z(Z[0]-Z[z])]/\sum_z Z[z]=R\). One may initialize all nonzero mode bounds by \(\min(1,R)\). This uses fewer input observables and can give a looser continuation. It still requires a small ordinary return on the starting cube.
 
 At \(x_*=(2n)^4\), obtain purity bounds along a successive four-direction doubling path. If \(L_k\) is the bound at its k-th edge, \(k=0,\ldots,3\), telescoping gives
 \[
