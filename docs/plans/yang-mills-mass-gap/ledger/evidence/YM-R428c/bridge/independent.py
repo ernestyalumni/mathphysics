@@ -35,7 +35,7 @@ E45 = (taylor(45, 10), taylor(45, 9))
 E80 = (taylor(80, 10), taylor(80, 9))
 
 rows = {}
-for line in open(sys.argv[1]).read().split("\n"):
+for line in open(sys.argv[1]):
     t = line.split()
     assert len(t)==14
     Ns = t[0]
