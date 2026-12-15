@@ -1,4 +1,4 @@
-# YM-R428c K5. A thermal transition and a rank law at small spatial interaction
+# YM-R428c K5. A thermal crossover and a rank law at small spatial interaction
 
 ## Result
 
@@ -16,8 +16,9 @@ The sector sum is over the whole physical space.
 | Wilson, temporal t and spatial s | \(-\log(I_2(t)/I_1(t))\) | \(8s/(1-e^{-4\kappa})\) |
 
 In the second setting t may vary with L and is strictly
-positive. Use \(p>0\), an integer for Wilson path integrals.
-Define \(q=p\kappa\).
+positive. Both spectral sums allow real \(p>0\) by
+positive functional calculus. The Wilson path integral
+uses integer p. Define \(q=p\kappa\).
 
 **Proposed theorem conditional on K1, K3a, K3b, K4a and
 K4b in the respective settings.** If
@@ -67,8 +68,9 @@ For the specific Wilson aspect \(L=2p\), take
                  \qquad b\ \text{fixed and real}.              \tag{4}
 \]
 Then \(\lambda=24e^{-3b}\). In particular \(H_p\)
-tends to \(48e^{-3b}\). This describes a transition as
-temporal coupling and volume increase together. It
+tends to \(48e^{-3b}\). The limiting cost is a
+smooth function of b. We use crossover to describe this
+change as coupling and volume increase together. It
 does not hold here along an isotropic weak-coupling
 trajectory. The physical lengths of this anisotropic
 box need not have fixed ratios.
@@ -155,8 +157,7 @@ intertwiners at different vertices.
 
 ### 2. Weighting well separated squares
 
-This section uses only the graph for sufficiently
-large even L. For an arbitrary assignment of nonnegative
+The graph argument here uses even \(L\ge4\). For an arbitrary assignment of nonnegative
 edge labels, connect active bonds by common vertices.
 Call a component pure if it consists of an elementary
 square with all four labels one. Say that two distinct
@@ -191,6 +192,8 @@ The former good component, mandatory in every maximum,
 is lost. The argument applies also when intermediate
 labels are unrestricted.
 
+Apply the following weights only once \(0<|\xi|\le v\),
+which eventually covers every nonzero term of (1).
 Use \(\rho=|\xi|/v\in(0,1]\) and
 \(w_\alpha=\rho^{-G(\alpha)}\). The weights are bounded
 between one and \(\rho^{-V/4}\) at each finite size.
@@ -247,7 +250,7 @@ good squares preserves injectivity on the decorated
 images. Dropping restrictions on their subset contributes
 at most \((1+z_g^4)^N\le\exp(N z_g^4)\).
 
-For sufficiently large L all remaining length-four
+For even \(L\ge6\) all remaining length-four
 primitive words are square types and all longer words
 have even length at least six. Call the latter long
 words. In the remaining multiset, a square appearing
@@ -347,7 +350,7 @@ of two costs **inside** the interval.
 
 Work on the unweighted space X of K4b. Choose a small
 complex disk \(|\xi|<v_j\) with \(v_j\le v\) and
-\(D(v_j)<\epsilon_j\) in (5). The analytic ground-log
+\(D(v_j)<\min(\epsilon_j,1/2)\) in (5). The analytic ground-log
 series and drift estimates apply in that disk. All
 analytic operators below act at a fixed finite volume
 and fixed t when applicable. Only the disk and the
@@ -442,10 +445,12 @@ Thus factoring the resolvent with the diagonal inverse
 on the input gives a Neumann series, and the inverse is
 compact. On horizontal lines of sufficiently large
 imaginary part and real parts between \(a_j\) and
-\(b_j\), the same diagonal bound holds after decreasing
-\(\epsilon_j\) if needed. For example split the
-normalized diagonal costs at \(2b_j\), and use heights
-\(\pm 2b_j\). There is no spectrum in this strip above
+\(b_j\), the diagonal estimate is at most two.
+Indeed split the normalized diagonal costs at
+\(2b_j\) and use heights \(\pm 2b_j\). Below the split
+use the vertical distance. Above it use the horizontal
+distance. This explains the additional \(1/2\) in the
+disk choice. There is no spectrum in this strip above
 or below those heights. Use the resulting finite
 rectangle for the band. Here \(D_j(\xi)\) is simply
 the trace of the operator on this analytic finite-rank
@@ -487,8 +492,9 @@ satisfies \(|\alpha|\le4j\). Every connected physical
 component has total twice-spin at least four. If there
 are j components they must be vertex-disjoint elementary
 fundamental squares and have exact normalized energy
-\(4j\). This uses that L eventually exceeds every fixed
-degree under consideration. There are
+\(4j\). For this assertion and the
+rank count, take even \(L\ge4j+2\), excluding winding
+components of the degrees in question. There are
 \(N^j/j!+O_j(N^{j-1})\) such choices. Each square excludes
 only a bounded number of choices meeting its vertices,
 so the count of ordered tuples with a collision is
@@ -586,7 +592,7 @@ excitation band with a zero fraction and leaves only
 the vacuum. The rank law is spectral and does not
 construct an optimal tensor compression.
 
-### 7. Interpretation of the transition
+### 7. Interpretation of the crossover
 
 For the specific trajectory (4), K3b Section 7 gives
 \[
@@ -619,7 +625,10 @@ low-temperature thermodynamics has a substantial history.
 For SU(2) see Langelage, Münster and Philipsen,
 [Strong coupling expansion for finite temperature
 Yang-Mills theory in the confined phase](https://arxiv.org/abs/0805.1163),
-especially Section 3.1 on the free energy expansion.
+Section 3.1, equations (29)–(30). The authors match the
+first terms of the lattice free energy to a dilute gas of
+glueball excitations. That observation and the underlying
+strong-coupling expansion precede the present calculation.
 The proof above uses a particular joint limit of the
 couplings, spatial size and time. It uses the full
 normalized spectrum and no extrapolation of a
@@ -630,14 +639,17 @@ finite-order pressure series.
 K1 at `4b15012d`, K3a at `e15b1d32`, K3b at `ff75f553`,
 K4a at `d3d8bca5` and K4b at `4fc45061` are the relevant
 inputs. Sol checked the packing, cluster mean and rank
-steps on paper. A fresh cross-family source review of the
-combined theorem remains open. This is an analytic proof
-proposal without a new numerical measurement.
+steps on paper. A blinded Opus review of `b3b6aca4` reported
+conditional acceptance with presentation clarifications.
+This revision records the size and contour conditions,
+real spectral powers and interpretation of the limit.
+The source review is conditional on the indicated inputs.
+It is independent of numerical measurements.
 
 At (4) the dimensionless product \(st\) tends to zero.
 This is a restrictive anisotropic path. Formula (2)
 does not prove a continuum mass gap, a bound at fixed
-nonzero magnetic product in the transition window, or
+nonzero magnetic product in the crossover window, or
 the accuracy of a specific tensor network. The two
 scales in (1) also differ from taking the thermodynamic
 limit of local observables before considering a spectral
