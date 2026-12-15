@@ -1,0 +1,9 @@
+case 0 20 4 k 4 mid-tail-cost-old upper in 1e-15 80198 433 80631 5498242 ratio upper in 1e-12 76299306939 margin floor in 1e-15 41853080653 cut needed upper in 1e-15 0
+case 1 20 4 k 4 mid-tail-cost-old upper in 1e-15 1899228 64018 1963246 182081264 ratio upper in 1e-12 117069534751 margin floor in 1e-15 13692480847 cut needed upper in 1e-15 0
+case 2 12 4 k 4 mid-tail-cost-old upper in 1e-15 5611552017 14932318 5626484334 1405901699386 ratio upper in 1e-12 1000000000000 margin floor in 1e-15 -2809396849 cut needed upper in 1e-15 2809396849
+case 2 14 4 k 4 mid-tail-cost-old upper in 1e-15 2042820684 14932318 2057753001 480751927929 ratio upper in 1e-12 987926346456 margin floor in 1e-15 57054981 cut needed upper in 1e-15 0
+case 2 16 4 k 4 mid-tail-cost-old upper in 1e-15 648901921 14932318 663834238 129819224919 ratio upper in 1e-12 824242566265 margin floor in 1e-15 830555314 cut needed upper in 1e-15 0
+case 2 18 4 k 4 mid-tail-cost-old upper in 1e-15 193426752 14932318 208359069 35055566457 ratio upper in 1e-12 896546424963 margin floor in 1e-15 488877851 cut needed upper in 1e-15 0
+case 2 20 4 k 4 mid-tail-cost-old upper in 1e-15 53231833 14932318 68164150 7730751040 ratio upper in 1e-12 976141810996 margin floor in 1e-15 112743713 cut needed upper in 1e-15 0
+D x4 True strict target True full decision True
+case 2 20 5 k 4 mid-tail-cost-old upper in 1e-15 53243004 14932318 68175321 7730751040 ratio upper in 1e-12 976431801516 margin floor in 1e-15 111373340 cut needed upper in 1e-15 0
