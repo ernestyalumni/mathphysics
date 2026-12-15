@@ -10,7 +10,7 @@ With spatial coupling \(s=1/16\), the full periodic SU(2) purity at time periods
 
 ## Evidence
 
-The registered design and predictions are at `d8a25a91`, the rational reducer at `a4058739`, and the unchanged independent moment oracle at `110ccaa9`. All three precede the run. The receipt records the six results and three rejected controls. Use the probability Haar measure and an electric normalization with leading constant eigenvalue one. A common transfer scalar cancels from \(Z_4/Z_2^2\).
+The registered design and predictions are at `fbfecd63`, the rational reducer at `5e2ab517`, and the unchanged independent moment oracle at `ce2a14cf`. All three precede the run. The receipt records the six results and three rejected controls. Use the probability Haar measure and an electric normalization with leading constant eigenvalue one. A common transfer scalar cancels from \(Z_4/Z_2^2\).
 
 ### 1. The transfer and the retained space
 

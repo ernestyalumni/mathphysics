@@ -52,7 +52,7 @@ The producer assembled the two and four site matrices in blocks of the parity of
 
 ### Reproduction
 
-Registration 953063c3, initial producer and decision code 86ac86ce, serialization correction eab82bf0. The first file had an extra common factor in its integer encoding, described in encoding.md. The independent reducer rejected it even though all 48 normalized lines matched. The corrected rerun preserves the normalized output exactly. Claude Sonnet 5.5 independently reconstructed the traces, retained block, and nonzero transitions. The coordinator appended a nonzero exit status on its printed failures. In ledger/evidence/YM-R428b with OUT an external directory, run
+Registration d6d44832, initial producer and decision code b420ac78, serialization correction 5fb321f3. The first file had an extra common factor in its integer encoding, described in encoding.md. The independent reducer rejected it even though all 48 normalized lines matched. The corrected rerun preserves the normalized output exactly. Claude Sonnet 5.5 independently reconstructed the traces, retained block, and nonzero transitions. The coordinator appended a nonzero exit status on its printed failures. In ledger/evidence/YM-R428b with OUT an external directory, run
 
 ```sh
 python3 -I -B exact.py > "$OUT/raw.csv" 2> "$OUT/producer.log"

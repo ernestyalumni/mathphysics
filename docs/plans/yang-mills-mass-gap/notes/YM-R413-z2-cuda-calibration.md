@@ -10,7 +10,7 @@ The CUDA gauge-orbit computation and an independently authored Fourier-character
 
 ## Evidence
 
-The design was committed at `1b38b71a`, the device program at `44a2e060`, and the verifier at `15873ce2`, all before device execution. The devices were monitored and claimed in the local coordination record before running. The dedicated tracker item was posted after the executions. The separately produced Fourier oracle is unchanged at `d7482841`, committed after device capture and before sealing or comparison. The two device outputs are represented by one copy, `device.csv`. The receipt records the CUDA versions, checksums, acceptance results and negative controls.
+The design was committed at `9ebc7a4e`, the device program at `85f4a0a4`, and the verifier at `8298f786`, all before device execution. The devices were monitored and claimed in the local coordination record before running. The dedicated tracker item was posted after the executions. The separately produced Fourier oracle is unchanged at `0ae7d6dc`, committed after device capture and before sealing or comparison. The two device outputs are represented by one copy, `device.csv`. The receipt records the CUDA versions, checksums, acceptance results and negative controls.
 
 ### Normalization and checks
 

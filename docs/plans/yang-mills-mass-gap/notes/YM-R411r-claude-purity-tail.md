@@ -1,6 +1,6 @@
 # YM-R411r. An independent derivation of the discarded-trace purity bound
 
-Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 15, 2026. This is assignment R-99 of the Codex principal-investigator shift of December 15 (tracker 645; the author's item is 643). **Part 1 is written and committed before the author's note (YM-R411, commit `0c73759f`) is opened.** Part 2, the audit of that note, is added in a later commit.
+Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 15, 2026. This is assignment R-99 of the Codex principal-investigator shift of December 15 (tracker 645; the author's item is 643). **Part 1 is written and committed before the author's note (YM-R411, commit `962cfa5f`) is opened.** Part 2, the audit of that note, is added in a later commit.
 
 ## Part 1. The independent derivation
 
@@ -97,9 +97,9 @@ The Maxwell control of YM-R701 E2 applies to the tail as well. Free photons put 
 | Controls 1–4 | exact |
 | The computational route, and the first unresolved estimate | a reading, together with YM-R124, YM-R124r, YM-R130 and YM-R701 |
 
-## Part 2. Audit of YM-R411 at `0c73759f`
+## Part 2. Audit of YM-R411 at `962cfa5f`
 
-The author's note was opened at 06:55 UTC, after Part 1 was committed (`2b7e62a3`). The note's SHA-256 prefix is `f76080a6b97e514a`. The author's blocks $B=PKP$, $F=QKP$, $C=QKQ$, $G=F^*F$ correspond to Part 1's $A$, $B^*$, $C$.
+The author's note was opened at 06:55 UTC, after Part 1 was committed (`544ea08d`). The note's SHA-256 prefix is `f76080a6b97e514a`. The author's blocks $B=PKP$, $F=QKP$, $C=QKQ$, $G=F^*F$ correspond to Part 1's $A$, $B^*$, $C$.
 
 **Verdict: accept with changes.** Every inequality is correct, and the controls are exact. The changes below add the volume loss and the open input that the note leaves implicit.
 
