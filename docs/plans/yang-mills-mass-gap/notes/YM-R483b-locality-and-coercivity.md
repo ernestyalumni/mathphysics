@@ -175,3 +175,20 @@ of \(b\) or the renormalization of a sequence of blockings.
 The local path comparison and the paper derivation of
 the R483 determinant were independently checked in
 the Codex audit. A cross-family proof review is pending.
+
+## Relation to the straight-path estimates in the literature
+
+Bhattacharjee, Bhattacharya, Lockwood and Romanov,
+*Explicit Lattice Yang–Mills Mass Gap for Every Compact
+Simple Group Reducing the Continuum Gap to One Cube*,
+arXiv:2610.00341v5, §12.2, use the same straight-path
+fiber with product Haar. Theorem 12.21 proves an explicit
+global coercivity bound relative to their reconstructed
+coarse field, and Theorem 12.23 gives partition and
+flat-fiber second-moment bounds. Equation (4) here is
+their flat case in four dimensions, also obtained here
+by local path swaps. The centering of (5) uses the actual
+stationary Wilson minimizer for small prescribed data.
+Proposition 12.24 in that paper exhibits deterioration
+under repeated straight-path blocking, a limitation of the
+observation map used here. [Source, v5, §12.2](https://hexagonmath.org/pdf/2610.00341v5#page=81)

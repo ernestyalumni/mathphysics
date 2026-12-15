@@ -184,3 +184,10 @@ by three blocks in \(d=2\), and 45 by 45 blocks in \(d=4\).
 In \(d=2\) the squared coarse source curl sums to \(16\),
 so the predicted leading and one-loop terms are \(4\)
 and \(-13/2\), respectively.
+
+Bhattacharjee, Bhattacharya, Lockwood and Romanov previously
+used this straight-path, product-Haar fiber in dimension four.
+Their global coercivity and block-composition comparison are
+in §12.2. The coefficient evaluated here is the full
+background-dependent determinant on that fiber.
+[arXiv:2610.00341v5, §12.2](https://hexagonmath.org/pdf/2610.00341v5#page=81)
