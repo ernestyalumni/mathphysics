@@ -9,7 +9,7 @@ assert len(src)==48
 data={}
 for row in src:
     p,q,L,m,S,A,B,X,c=map(int,row.values())
-    assert c==(q**(L+1)*(5*q*q)**L)**(2*m)
+    assert c==(q**(L+1)*(5*q)**L)**(2*m)
     assert S>=A>=X>0 and X**2<=B<=X*A and A*A<=(1+3*L)*B
     t=S-A
     data[p,q,L,m]=F(t,S),F(B,S*S),F(B+t*(2*X+t),S*S),F(S,c),F(A,c),F(B,c*c)

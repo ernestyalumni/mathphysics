@@ -83,7 +83,7 @@ def run():
                 X=F(u,unit)**(2*m)
                 S=T[m][L]
                 assert S>=A>=X>0 and X**2<=B<=X*A and A*A<=(1+3*L)*B
-                scale=(unit*(5*q*q)**L)**(2*m)
+                scale=(unit*(5*q)**L)**(2*m)
                 out.writerow([p,q,L,m,integer(S*scale),integer(A*scale),
                               integer(B*scale**2),integer(X*scale),scale])
                 if L in [2,4]:
