@@ -302,7 +302,7 @@ fn run() -> Result<(), Box<dyn Error>> {
             accepted += usize::from(swapped);
         }
         validate_origins(&rungs)?;
-        if postburn != 0 && postburn % HIGH_PERIOD == 0 {
+        if postburn % HIGH_PERIOD == HIGH_PERIOD - 1 {
             let high = &rungs[BETAS.len() - 1];
             let posterior = stage_posteriors(&high.lattice, &sheet, 0, &bias)?;
             let [raw0, raw16] = endpoints(&posterior.raw);

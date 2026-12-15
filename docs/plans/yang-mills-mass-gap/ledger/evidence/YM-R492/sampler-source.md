@@ -20,9 +20,12 @@ The ASCII ledger starts with all the burn-in proposals. Its global
 barrier ID starts at zero with update 16 and alternating lower-rung
 parity starts even. The first postburn barrier is 64 at update 1040.
 Each `SWAP` gives the two states before the proposed exchange. The
-`HIGH` rows are emitted every fourth postburn barrier after all
-exchanges, with the raw and joint endpoint probabilities at color
-zero. The endpoint bias correction remains `-0.9`.
+`HIGH` rows follow the exchange at postburn ordinals 3, 7, ..., 1023,
+when the high rung participates in the adjacent pairing. They give
+the raw and joint endpoint probabilities at color zero. The 64
+ordinals congruent to 15 modulo 16 also contain both pre-swap fields,
+so the high rung's post-swap field can be selected for an independent
+posterior check. The endpoint bias correction remains `-0.9`.
 
 Under the pre-data audit amendment `b97c3a42`, postburn ordinals
 15 and 16 in each consecutive set of 16 are audited. Each
