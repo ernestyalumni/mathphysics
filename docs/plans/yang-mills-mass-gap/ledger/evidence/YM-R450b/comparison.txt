@@ -1,0 +1,1 @@
+matched 12393 exact rows; full-rank and shift controls passed; rejected seam mutant on witness (0, 0, 26)
