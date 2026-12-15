@@ -19,7 +19,7 @@ WORD_BITS = 64
 WORD_BUDGET = 25_000_000
 G6_SECONDS = 60.0
 G6_FRAMES = 16
-SMALL_CELLS = frozenset((0, 1))
+SMALL_CELLS = frozenset((0, 1, 2))
 SEED0 = 9453000000
 
 # Orientation order is the external face order.
@@ -395,7 +395,7 @@ def classify(chain: Chain) -> None:
             chain.statuses.append("unknown")
             chain.design_unknown += 1
             continue
-        frame_deadline = deadline if frame_id < G6_FRAMES else None
+        frame_deadline = deadline if chain.cell == 3 and frame_id < G6_FRAMES else None
         tick = time.perf_counter()
         status, words, reason = solve_frame(chain.geometry, mask, frame_deadline)
         chain.solve_seconds += time.perf_counter() - tick
