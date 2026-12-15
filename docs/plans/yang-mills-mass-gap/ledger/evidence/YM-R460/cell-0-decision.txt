@@ -1,0 +1,10 @@
+coverage cell=0 exact_checked=256/256 policy=independently-checked-subset
+chain 0 0 0 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+chain 0 0 1 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+chain 0 0 2 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+chain 0 0 3 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+chain 0 1 0 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+chain 0 1 1 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+chain 0 1 2 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+chain 0 1 3 compatible=32:32/32 halves=16:16 16:16 pure_plane=0/32
+descriptive_harmonic cell=0 interval=[1,1] decimal=[1.0000000,1.0000000] prediction=match
