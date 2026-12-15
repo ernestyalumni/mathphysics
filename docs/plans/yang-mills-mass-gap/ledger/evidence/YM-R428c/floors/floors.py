@@ -49,7 +49,7 @@ def search(G, root, S, E, I, c):
     from scipy.sparse import diags
     from scipy.sparse.linalg import cg, eigsh
 
-    H = diags([G.K[i] for i in I])-float(c)*abs(S)/2
+    H = diags([G.K[i] for i in I], dtype=float)-float(c)*abs(S)/2
     edge = np.array([G.degree[i] >= 18 for i in I], dtype=float)
     one = np.ones(len(I))
     target = float(E)
@@ -135,7 +135,8 @@ def compute_terms(G, name):
     for i, v in x.items():
         k = G.K[i]
         mass[k] = mass.get(k, 0)+G.R[i]*v**2/(norm*scale**2)
-    mass = {k: mass.get(k, 0) for k in set(mass) | {9, 12, 13, 16}}
+    mass = {k: mass.get(k, F(0)) for k in set(mass) | {9, 12, 13, 16}}
+    check(all(isinstance(value, F) for value in mass.values()), "exact zero fill")
     check(mass == free_masses(name), ("free shell masses", name, mass))
     out = [sum(mass.values())]
     for depth in range(5):
