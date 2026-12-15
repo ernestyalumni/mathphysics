@@ -315,8 +315,8 @@ class IndependentReader:
         spec = self.reference.REGISTERED[cell]
         if shape != tuple(int(value) for value in spec["L"]):
             fail("lattice shape does not match R461 registration")
-        if beta_token != spec["beta"]:
-            fail("BETA does not match the immutable R461 beta string")
+        if parse_float(beta_token, "BETA") != float(spec["beta"]):
+            fail("BETA does not match the immutable R461 beta")
         if bias != BIASES[cell]:
             fail("BIAS does not match the registered value for cell {}".format(cell))
         if not header_value_matches(first_token, spec["first"]):

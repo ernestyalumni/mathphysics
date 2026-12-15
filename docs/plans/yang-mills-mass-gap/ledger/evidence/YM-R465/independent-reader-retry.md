@@ -9,3 +9,10 @@ The R465 parser continues to reject all other acquisition
 cell IDs. This startup correction did not change any
 posterior, label decision, trace, or output tolerance.
 Replay from the same sealed zero-coupling acquisitions.
+
+The next startup check required the original short beta spelling,
+while the registered sampler writes scientific notation. The
+reader now parses finite beta and compares its binary64 value to
+the identical pinned R461 value. This only matches the declared
+serialization convention. The values, data, RNG replay, and
+gate tolerance are unchanged.
