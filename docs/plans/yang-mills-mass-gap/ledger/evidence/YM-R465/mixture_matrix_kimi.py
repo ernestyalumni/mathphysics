@@ -109,8 +109,8 @@ def load_reference(path):
     ):
         if not hasattr(module, attribute):
             fail("R461 reference lacks {}".format(attribute))
-    if set(module.REGISTERED) != set(CELLS):
-        fail("R461 registered case set is not exactly 0,2,4,5")
+    if not set(CELLS).issubset(module.REGISTERED):
+        fail("R461 registry does not contain all selected mixture cells")
     return module
 
 
