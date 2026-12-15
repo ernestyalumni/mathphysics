@@ -93,7 +93,7 @@ quadratic inequality the lower bound
 Take \(b=\sqrt2/3\). The infimum is
 \(3(81/64)^{1/3}\). Scaling the kinetic and linear coefficients
 back multiplies a one-column energy by \(2^{1/3}\).
-Summing the three bins gives \(9(81/32)^{1/3}\).
+Summing the three column bounds gives \(9(81/32)^{1/3}\).
 The inequality can be checked on smooth compact radial
 functions away from zero and extended by the form core.
 
@@ -123,5 +123,18 @@ zero-mode Hamiltonian. Its use for the compact rotor
 requires the weak-coupling spectral identification and
 the corresponding parity covariance. Its use for a
 shrinking spatial mesh requires a separate argument.
-Status: author derivation pending cross-family review and
-exact Gaussian moment comparison.
+## 4. Exact Gaussian matrix check
+
+The test in R468a ran two frozen programs. The desktop program at
+source pin `611adf2a` recursed on invariant Gram moments. The Mac
+program at source pin `98a0b859`, authored independently by Kimi,
+expanded polynomials and derivatives in Cartesian coordinates.
+Each emitted 330 reduced rational rows. Both exited successfully and
+their output bytes agreed, with SHA-256
+`79c965aa52defebfb200dd0c2d09a0fc7e485734413957b330e5f87030f6e01b`.
+The reader checks the determinant normalization
+(3/(4\alpha^3)), the three one-vector energy quotients in section 3,
+and the vanishing scalar-to-traceless cross entries. The ten test
+polynomials include one linear dependence. Matrix evaluation checks
+the tested polynomial forms. The self-adjoint identification and
+odd lower bound are separate analytic steps awaiting source review.

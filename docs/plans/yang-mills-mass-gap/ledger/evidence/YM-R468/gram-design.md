@@ -2,7 +2,7 @@
 
 Use the ordered basis P of ten polynomials in G:
 1, G11, G22, G33, G12, G13, G23, G11-G22, (tr G)^2, det G.
-The first ten are a testing list; linear dependence is
+The ten polynomials form a testing list; linear dependence is
 allowed for arithmetic verification. For alpha=2 and 5/2
 build matrices in three cases: d3e, d3o, d5e. Each function
 is P(G)e^(-alpha tr G/2) in an even case. Multiply by det X
