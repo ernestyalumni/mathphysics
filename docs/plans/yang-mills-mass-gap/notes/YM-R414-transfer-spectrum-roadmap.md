@@ -77,6 +77,22 @@ The local starting collection contains Meurice 2612.06189v1, the directly tensor
 
 Read Liu et al., “Exact blocking formulas for spin and gauge models,” arXiv:1307.6543, before moving the gauge projector into a block tensor. For truncation use Xie et al., arXiv:1201.1144, and Meurice–Sakai–Unmuth-Yockey, arXiv:2010.06539. Kuwahara–Tsuchiya, arXiv:2205.08883, numerically study 3D SU(2) free energy. Luo–Kuramashi, arXiv:2406.08865, study \(O(3)\) at finite density. Use these as implementation references with the stated model and observable. A contour control can begin with Denbleyker et al., arXiv:1309.6623.
 
+### 6. An exact \(O(3)\) coefficient to test on CUDA
+
+Use a fixed periodic spatial ring of length \(\ell\) with spatial coupling \(s\) and temporal coupling \(t\). Normalize the single-rotor temporal kernel by \(\sinh(t)/t\), so its constant eigenvalue is 1 and its one-coordinate eigenvalue is
+\[
+ r(t)=\coth(t)-1/t=t/3-t^3/45+O(t^5).
+\]
+Use \(K\) for the product of normalized temporal kernels and \(U=\sum_i x_i\cdot x_{i+1}\). The symmetrized transfer is \(K^{1/2}\exp(sU)K^{1/2}\). In the one-triplet basis \(\sqrt3\,x_i^a\), \(U\) has matrix equal to the ring adjacency divided by three, because \(\int x^a x^b\,dx=\delta_{ab}/3\). Its zero-momentum eigenvalue is \(2/3\), with both periodic bonds counted at \(\ell=2\).
+
+For \(\ell\ge3\), the diagonal of \(U^2/2\) is \(\ell/6\). Each two-edge path between distinct endpoints contributes \(1/9\). The first factor \(1/3\) comes from integrating out the middle spin. The second comes from the endpoint matrix element of \(x_i\cdot x_j\) in the normalized basis. At momentum zero these contributions sum to \(2/9\) in addition to the diagonal. The vacuum block has the same \(\ell/6\) coefficient and no path contribution. The spin-one block is separated from the other spin-one states by order \(t\) at small \(t>0\). Indeed on the complement of constants and coordinates a one-rotor temporal kernel is \(O(t^2)\) in operator norm by the Taylor remainder, and on the product complement of the vacuum and one triplet at least two coordinate factors or a higher harmonic are required. The off-diagonal block to higher spin-one modes is \(O_\ell(|s|t^{3/2})\). Thus its Schur correction near \(r(t)\) is \(O_\ell(s^2 t^2)\). Mixing of the vacuum with the remaining scalar states costs \(O_\ell(s^2t^2)\) since their unperturbed eigenvalues are \(O_\ell(t^2)\). For \(s=t=\beta\), small positive \(\beta\), the leading spin-one to vacuum ratio is
+\[
+ \frac{\lambda_1}{\lambda_0}
+ =\frac{\beta}{3}+\frac{2\beta^2}{9}+\frac{7\beta^3}{135}
+   +O_\ell(\beta^4).
+\]
+The resulting coefficient of \(\beta^2\) in the gap is \(1/15\), as in Meurice v1's strong-coupling Appendix. At \(\ell=2\), \(U=2 x_0\cdot x_1\). The \(U^2/2\) block has no off-diagonal term between the two one-triplet sites, by odd parity. Its equal diagonal contribution cancels against the vacuum. The resulting ratio has coefficient \(-1/45\) at order \(\beta^3\), and the gap coefficient is \(13/45\). This is an explicit negative control against applying the wider-ring coefficient to a two-site transfer. The estimates are for fixed \(\ell\), with no uniform error claimed as \(\ell\) grows.
+
 ## Not done / not checked
 
 GAP: No physical SU(2) discarded trace on the G6 box is enclosed here. No assertion is made about the zero-free corridor on the physical Wilson trajectory. A successful finite-box purity computation would still leave the repeated physical-scale seed estimate on the original regulator and volume family.
