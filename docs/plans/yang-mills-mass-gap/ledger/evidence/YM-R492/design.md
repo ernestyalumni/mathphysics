@@ -32,8 +32,10 @@ continuous. Each attempt logs:
     SWAP chain barrier update rung stage_i stage_j tag_i tag_j S_i S_j log_ratio uniform accept
 
 Store the two pre-swap full fields in the existing
-R491 little-endian quaternion convention at every
-sixteenth postburn barrier for all its attempted swaps.
+R491 little-endian quaternion convention at postburn
+ordinals 15 and 16 of each consecutive sixteen barriers,
+for all their attempted swaps. The consecutive pair
+audits both pairing parities, including the high rung.
 Give each field a unique chain/barrier/rung/slot key.
 At every fourth postburn barrier report the high-rung
 stage and raw and joint conditional endpoint weights
