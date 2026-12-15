@@ -49,3 +49,40 @@ needs to be measured. An observed finite endpoint rate or
 a variance reduction gives no equilibrium confidence by
 itself. The first experiment stays on a single 4^4 box,
 at couplings where R453 measured the global overlap.
+
+## Registered pilot result
+
+The CUDA acquisitions ran all 24 chains on both GPUs. An independent
+Kimi complex-matrix reader and the quaternion reader agreed on 6,400
+complete categorical decisions and their switch counts. The largest
+absolute difference among the recorded endpoint probabilities was
+\(1.78\times10^{-15}\). At zero coupling both endpoint weights were
+\(1/17\) and both log ratios were exactly zero. At \(\beta=2.3898\)
+both modes passed the registered empirical endpoint floor of .005.
+
+The numbers below use each mode's own conditional endpoint weights.
+The log ratios are finite-trajectory diagnostics. Both endpoint
+biases are zero, so the reported diagnostic is \(\log(p_{16}/p_0)\).
+
+| Beta | Mode | Stage switch fraction | Mean recorded stage jump | Mean \(p_0\) | Mean \(p_{16}\) | Pilot log ratio |
+|---:|:---|---:|---:|---:|---:|---:|
+| .5 | Full field | .90527 | 4.5264 | .05919 | .05774 | -.02468 |
+| .5 | Joint | .91943 | 4.8164 | .05917 | .05990 | .01241 |
+| 2.3898 | Full field | .27563 | .3940 | .33965 | .12992 | -.96102 |
+| 2.3898 | Joint | .32959 | .4663 | .37148 | .09543 | -1.35913 |
+
+Both high-coupling modes visited each endpoint in all four replicas.
+This is an observation about recorded labels. The joint mode's
+mean conditional weight at stage 16 fell from .14481 in the first
+half to .04604 in the second half. The length-adjusted influence
+variance also continued growing across the measured block lengths.
+The two high-coupling log ratios differ by .398 in their central
+readings. These diagnostics do not establish an equilibrium
+estimate or usable error interval. In particular the endpoint floor
+did not detect the remaining time dependence.
+
+The complete occupancy and half-chain diagnostics, plus influence
+variances through block length 128 where available, are in the three
+aggregate JSON reports in the R470 evidence directory. Device and
+reader seals precede the acquisition. No calibrated primitive trace
+input for R462, larger-volume seed, or continuum result follows.
