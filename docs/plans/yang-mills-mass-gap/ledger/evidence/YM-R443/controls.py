@@ -184,6 +184,10 @@ def compare(args):
             require(all(variant[key][0] == orig[key][0] for key in keys) == keep,
                     "mutant made the wrong change to untwisted rows")
             print("mutant", "lost-seam" if keep else "drop-both", "rejected", sep="\t")
+    if args.equivalent_seams:
+        equivalent = parse([args.equivalent_seams], specs)
+        require(equivalent == orig, "paired lower seam omissions should be equivalent")
+        print("mutant", "paired-seam-equivalence", "matched", sep="\t")
     bounds = {}
     for case, (k, n, w) in specs.items():
         full, ext = [crt_sectors(orig, mode, case, k, w) for mode in MODES]
@@ -223,6 +227,7 @@ def main():
     read.add_argument("--independent", type=Path, nargs="+", required=True)
     read.add_argument("--drop-both", type=Path)
     read.add_argument("--lost-seam", type=Path)
+    read.add_argument("--equivalent-seams", type=Path)
     args = parser.parse_args()
     if args.cmd == "input":
         input_rows(cases(args.phase))

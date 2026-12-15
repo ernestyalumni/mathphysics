@@ -16,7 +16,7 @@
 //             lower (z=0) horizontal pairs keeps only its seam member, which keeps its
 //             twist sign. Vertical and upper pairs unchanged. 20 links.
 //   dropboth  control: delete both members of the four lower pairs. 16 links.
-//   lostseam  control: ext, but the four lower seam survivors carry no twist sign.
+//   lostseam  control: ext, but only the x seam at (1,0,0) loses its twist.
 //
 // Each of the four white tensors (white sites 1,2,4,7) is generated from its own
 // physical link list; no cubic-symmetry shortcut is used in any geometry.
@@ -227,7 +227,7 @@ static std::vector<Link> physical_links(Geometry g) {
     for (int k = 0; k < 4; ++k) {
         Link &l = L[3 * survivor[k][0] + survivor[k][1]];
         if (g == DROPBOTH) l.present = false;
-        if (g == LOSTSEAM) l.twisted = false;
+        if (g == LOSTSEAM && k == 0) l.twisted = false;
     }
     return L;
 }
@@ -253,7 +253,7 @@ static void audit(Geometry g, const std::vector<Link> &L) {
             if (lower && g != FULL) {
                 want_inner = false;
                 want_seam = (g != DROPBOTH);
-                want_twist = (g != LOSTSEAM);
+                want_twist = (g != LOSTSEAM || r != 0 || s != site(0, 0, 0));
             }
             if (inner.present != want_inner || seam.present != want_seam ||
                 (seam.present && seam.twisted != want_twist))
