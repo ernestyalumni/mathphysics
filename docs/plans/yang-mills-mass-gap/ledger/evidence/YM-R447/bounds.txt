@@ -1,0 +1,17 @@
+rows=960 mode=full readers=equal collapsed=pass constant_rows=pass untouched=1/8->16/65 quadratic_shortcut=8/65:rejected
+mutant=swap-01-23 rejected=A,B differing_rows_A=32 differing_rows_B=32 constant_rows_Z=0
+case=A variant=ordinary-baseline short_time=1 spatial_sides=2,2,2 purity_exact=39416595621145847062274713693847288243263592770844126062546876307087287893666182010000195450907245530849967309586433/43404824311502530637657610049334852815843705142026880045041745787111870704888879884841027467633859377808209235417089 purity_lower=0.90811554352266
+case=A variant=resolved cube_lower=unavailable route=- paths=0/24 seed_1_over_45=uncertified last_leg_axis_0_1_2_3=unavailable,unavailable,unavailable,unavailable first_nonpositive=repeat:box=1x2x4x4,axis=1,time=2,lo=-25.24212546895078 stops=12
+prediction=A_resolved_cube_at_least_0.99 outcome=fail
+case=A variant=coarse-return-only cube_lower=unavailable route=- paths=0/24 seed_1_over_45=uncertified last_leg_axis_0_1_2_3=unavailable,unavailable,unavailable,unavailable first_nonpositive=repeat:box=1x1x1x2,axis=3,time=2,lo=-5.96938018563843 stops=28
+case=A variant=ordinary-baseline cube_lower=unavailable route=- paths=0/24 seed_1_over_45=uncertified last_leg_axis_0_1_2_3=unavailable,unavailable,unavailable,unavailable first_nonpositive=repeat:box=1x1x2x4,axis=2,time=2,lo=-1.39672434923251 stops=40
+case=B variant=ordinary-baseline short_time=1 spatial_sides=2,2,2 purity_exact=5061222524225243354268347634689/309577064548955589402175503125000 purity_lower=0.01634882910851
+case=B variant=resolved cube_lower=unavailable route=- paths=0/24 seed_1_over_45=uncertified last_leg_axis_0_1_2_3=unavailable,unavailable,unavailable,unavailable first_nonpositive=repeat:box=1x1x2x4,axis=2,time=2,lo=-2179.28399923285144 stops=28
+prediction=B_no_seed_certificate outcome=pass
+case=B variant=coarse-return-only cube_lower=unavailable route=- paths=0/24 seed_1_over_45=uncertified last_leg_axis_0_1_2_3=unavailable,unavailable,unavailable,unavailable first_nonpositive=repeat:box=1x1x1x2,axis=3,time=2,lo=-92.39289600000001 stops=32
+case=B variant=ordinary-baseline cube_lower=unavailable route=- paths=0/24 seed_1_over_45=uncertified last_leg_axis_0_1_2_3=unavailable,unavailable,unavailable,unavailable first_nonpositive=repeat:box=1x1x1x2,axis=3,time=2,lo=-3.79260800000000 stops=32
+case=Z variant=ordinary-baseline short_time=1 spatial_sides=2,2,2 purity_exact=1 purity_lower=1.00000000000000
+case=Z variant=resolved cube_lower=1.00000000000000 route=0123 paths=24/24 seed_1_over_45=certified last_leg_axis_0_1_2_3=1.00000000000000,1.00000000000000,1.00000000000000,1.00000000000000 first_nonpositive=none stops=0
+case=Z variant=coarse-return-only cube_lower=1.00000000000000 route=0123 paths=24/24 seed_1_over_45=certified last_leg_axis_0_1_2_3=1.00000000000000,1.00000000000000,1.00000000000000,1.00000000000000 first_nonpositive=none stops=0
+case=Z variant=ordinary-baseline cube_lower=1.00000000000000 route=0123 paths=24/24 seed_1_over_45=certified last_leg_axis_0_1_2_3=1.00000000000000,1.00000000000000,1.00000000000000,1.00000000000000 first_nonpositive=none stops=0
+constant_lift_Z=pass
