@@ -1,0 +1,29 @@
+L=1 field=0 empty=0 empty_positive_weight=0 zero_weight_masks=0 cosets=64
+q=2 L=1 field=0 partitions=64 signs=64+ordinary sign_drop_min=2/17 h=1 sign_drop_max=12746944/24137569 h=63 ordinary_drop=11919241152/24137569
+q=3 L=1 field=0 partitions=64 signs=64+ordinary sign_drop_min=1/41 h=1 sign_drop_max=654104241/4750104241 h=63 ordinary_drop=659216029823/4750104241
+L=1 field=1 empty=0 empty_positive_weight=0 zero_weight_masks=56 cosets=64
+q=2 L=1 field=1 partitions=64 signs=64+ordinary sign_drop_min=2/17 h=1 sign_drop_max=1 h=2 ordinary_drop=7944/4913
+q=3 L=1 field=1 partitions=64 signs=64+ordinary sign_drop_min=1/41 h=1 sign_drop_max=1 h=2 ordinary_drop=5023/68921
+L=1 field=2 empty=0 empty_positive_weight=0 zero_weight_masks=60 cosets=64
+q=2 L=1 field=2 partitions=64 signs=64+ordinary sign_drop_min=2/17 h=2 sign_drop_max=1 h=1 ordinary_drop=61692/289
+q=3 L=1 field=2 partitions=64 signs=64+ordinary sign_drop_min=1/41 h=2 sign_drop_max=1 h=1 ordinary_drop=393983/1681
+L=2 field=0 empty=0 empty_positive_weight=0 zero_weight_masks=0 cosets=64
+q=2 L=2 field=0 partitions=64 signs=64+ordinary sign_drop_min=2/257 h=1 sign_drop_max=44952816034/83396175409 h=63 ordinary_drop=210207975512449536/409725409784417
+q=3 L=2 field=0 partitions=64 signs=64+ordinary sign_drop_min=1/3281 h=1 sign_drop_max=337126488702761/2434278488702761 h=63 ordinary_drop=23491688436086159302543/167772907719882990881
+L=2 field=1 empty=1024 empty_positive_weight=0 zero_weight_masks=4032 cosets=96
+q=2 L=2 field=1 partitions=64 signs=64+ordinary sign_drop_min=2/17 h=1 sign_drop_max=1 h=8 ordinary_drop=879936/36125
+q=3 L=2 field=1 partitions=64 signs=64+ordinary sign_drop_min=1/41 h=1 sign_drop_max=1 h=8 ordinary_drop=1571267/210125
+L=2 field=2 empty=1024 empty_positive_weight=4 zero_weight_masks=4080 cosets=96
+q=2 L=2 field=2 partitions=64 signs=64+ordinary sign_drop_min=1/16 h=2 sign_drop_max=1 h=1 ordinary_drop=993/16
+q=3 L=2 field=2 partitions=64 signs=64+ordinary sign_drop_min=1/81 h=2 sign_drop_max=1 h=1 ordinary_drop=5023/81
+L=3 field=0 empty=0 empty_positive_weight=0 zero_weight_masks=0 cosets=64
+q=2 L=3 field=0 partitions=64 signs=64+ordinary sign_drop_min=2/4097 h=1 sign_drop_max=5515393905745004781856/8155267000690561422481 h=63 ordinary_drop=5079807681676140993513408/8155267000690561422481
+q=3 L=3 field=0 partitions=64 signs=64+ordinary sign_drop_min=1/265721 h=1 sign_drop_max=1224045433638040730420303619921/6142318679149196442420303619921 h=63 ordinary_drop=1229799195522122436140626837097783/6142318679149196442420303619921
+L=3 field=1 empty=159744 empty_positive_weight=512 zero_weight_masks=260096 cosets=144
+q=2 L=3 field=1 partitions=64 signs=64+ordinary sign_drop_min=1/16 h=2 sign_drop_max=1 h=8 ordinary_drop=6549/578
+q=3 L=3 field=1 partitions=64 signs=64+ordinary sign_drop_min=1/81 h=2 sign_drop_max=1 h=8 ordinary_drop=59240923/17020125
+L=3 field=2 empty=98304 empty_positive_weight=96 zero_weight_masks=261888 cosets=96
+q=2 L=3 field=2 partitions=64 signs=64+ordinary sign_drop_min=1/136 h=2 sign_drop_max=1 h=4 ordinary_drop=7142787/49130
+q=3 L=3 field=2 partitions=64 signs=64+ordinary sign_drop_min=1/3321 h=2 sign_drop_max=1 h=4 ordinary_drop=2456280211/27913005
+rows=798912 readers=3 compared_partitions=1152 empty=260096 mutant=wrong-01-23:rejected changed_pilot_rows=7216 identity_single_face=6148914691236517205->4294967295
+exact_drop_extrema coordinates=(value,q,L,field) sign_min 1/265721 3 3 0 sign_max 1 3 3 2 ordinary_min 5023/68921 3 1 1 ordinary_max 5079807681676140993513408/8155267000690561422481 2 3 0

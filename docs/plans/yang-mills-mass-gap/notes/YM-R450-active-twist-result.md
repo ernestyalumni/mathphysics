@@ -1,0 +1,11 @@
+# YM-R450. Exact affine center-twist calibration
+
+The desktop and laptop GPUs and an independent Opus configuration-space implementation on ARM64 agreed byte for byte on **798,912** exact rank and affine-class records. The matched pilot had 12,480 rows. The independent CPU oracle computes the ranks of restricted center-curvature syndromes and tests right-hand sides by direct membership. The CUDA reader eliminates link columns with the twist columns carried along. A third exact arithmetic routine checked the collapsed geometry and all **1,152** partition functions, followed by the conditional means and second moments.
+
+The deliberately swapped 01 and 23 columns change 7,216 pilot rows. The designated identity single-face witness changes the allowed-set mask from 6148914691236517205 to 4294967295, with link rank zero. In full arithmetic 260,096 masks have no compatible class, including active masks of zero weight. The individual sign variance reduction ranges from \(1/265721\) to 1 on these fixed-adjoint fields. This spread is a direct warning against using strict variance improvement as evidence of a useful algorithm at every coupling. It measures no chain autocorrelation.
+
+The CUDA replays took 0.53 and 0.81 seconds on the desktop and laptop devices. The independent ARM64 execution took 2.55 seconds. All resources were released. Design c5f30717, CUDA 7ede6026, arithmetic bf61284b, independent configuration oracle 996e13f4.
+
+Notation clarification from the independent source review: the derivation uses the signed physical half-trace in \(1-\exp(-2\beta\,t_p)\). In the fixture design \(t_p\) instead denotes \(2|h_p|\), so its positive-trace activation probability is \(1-q^{-2t_p}\). The unnormalized arithmetic used exactly \(V_P|S_P|\) as the total weight of an active fiber, with \(V_P\) the mass per allowed twist. Those two choices are checked by the direct partitions and both independent moment expressions.
+
+**Reproduced** for the exact finite fiber calculations. The shapes have only one noncollapsed direction. A genuinely mixed incidence benchmark and a Wilson equilibration and timing study are separate steps. No physical seed follows from these fixed-adjoint fixtures.
