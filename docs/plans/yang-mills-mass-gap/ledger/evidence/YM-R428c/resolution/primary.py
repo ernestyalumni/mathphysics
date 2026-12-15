@@ -66,6 +66,8 @@ def run(graph, inputs):
                 check((d, c, "E", len(q), len(tail)) ==
                       (int(degree), F(a, b), tag, int(n), int(n)), "input row")
                 orig = {i: -int(x) for i, x in zip(q, tail)}
+                # All six face keys belong to the cyclic orbit, including two zeros.
+                orig.update({i: 0 for i in graph.faces})
                 orig.update({i: v*U for i, v in graph.mark("E").items()})
                 for J in range(1, 6):
                     x = {i: v for i, v in orig.items() if link[i] <= J}
