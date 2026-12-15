@@ -80,3 +80,10 @@ Retain failed predictions and independently verified raw
 reductions. These pilot diagnostics have no calibrated
 equilibrium uncertainty and cannot certify the exact
 finite-beta Hessian. Their scope is the local Wilson fiber.
+
+The first free link in a frame is the smallest raw link
+index among its free links. In the first-parity forest,
+the parent removes the lowest set parity bit. Equivalently
+a direction-mu forest link starts at a parity with bit
+mu zero and all lower bits zero. The prescribed positive
+second half starts at parity exactly (1 shifted by mu).
