@@ -17,3 +17,10 @@ use the symmetry of the two orientations or explicit
 two-component mode sums. Record the momentum-zero
 test and cross-family error. Exact inequality comes
 from the analysis. No physical Wilson inference follows.
+
+After the core calculation returned all five matching rows,
+R496b (34) was derived. Add the exact prediction average
+=255/512 within 2e-8 for optional L=64, N=256. Both RTX
+devices and the independent local Qwen-derived CPU reader
+will repeat the stretch only with a fresh device claim.
+No core result was changed.

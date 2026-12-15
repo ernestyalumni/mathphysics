@@ -133,3 +133,36 @@ scale than the unscaled first character alone indicates.
 This result controls a random observation in a Gaussian
 calibration and does not identify the distribution of
 a non-Abelian coarse channel.
+
+## 3. Exact constant for the transverse average
+
+There is a further simplification of (33) and of the
+finite-grid expression. Let \(a_\mu(p)=4\sin^2(p_\mu/2)\).
+Since \(|1-e^{i Lp_\mu}|^2=a_\mu(p)|S_L(p_\mu)|^2\),
+the sum of the two orientation contributions is
+\[
+ \beta v_{\rm av}
+   =N^{-4} L^{-4}\sum_{p\ne0}
+     \frac{a_0(p)+a_1(p)}{\sum_\mu a_\mu(p)}
+                     \prod_{\mu=0}^3 |S_L(p_\mu)|^2 .
+\]
+On the equal-size torus the product factor and nonzero
+grid are invariant under every coordinate permutation.
+The ratio therefore has averaged sum exactly one half
+of the same product sum without the ratio. The product
+sum is \(N^4 L^4\) by Parseval. Removing the zero-mode
+term subtracts \(L^8\). Hence
+\[
+               \beta v_{\rm av}
+                    =\tfrac12[1-(L/N)^4].             \tag{34}
+\]
+In particular \(\Gamma_s=\tfrac12(1-s^{-4})\). The analogous
+calculation in dimension \(d\ge2\), with \(L^{d-2}\)
+transverse translates, gives
+\((2/d)L^{4-d}[1-(L/N)^d]\).
+The calculation concerns the curl of the uniform box
+current and the exact zero-mode deletion. In four
+dimensions with \(N=4L\) the constant is \(255/512\).
+This identity was derived after the sealed core output
+suggested it and before the separately registered
+stretch comparison.
