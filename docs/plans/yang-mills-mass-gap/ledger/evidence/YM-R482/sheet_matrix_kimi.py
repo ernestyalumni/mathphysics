@@ -379,15 +379,21 @@ class LineCursor:
 
 def check_switches(records, stride, switches):
     hidden = stride // 4 - 1
-    possible = set(range(hidden + 1))
     visible = sum(before != after for _, before, after in records)
-    for previous, current in zip(records, records[1:]):
-        if previous[2] == current[1]:
-            counts = (0, *range(2, hidden + 1))
-        else:
-            counts = range(1, hidden + 1)
-        possible = {old + extra for old in possible for extra in counts}
-    require(switches - visible in possible, "postburn switch count contradicts the visible stages")
+    differing = sum(previous[2] != current[1]
+                    for previous, current in zip(records, records[1:]))
+
+    # The first unobserved segment admits 0 through hidden changes.
+    # Later segments admit 1 through hidden for differing endpoints and
+    # zero or 2 through hidden for agreeing endpoints. When hidden is at
+    # least two, the initial interval's width fills that last gap, so
+    # summing the sets gives every integer between the extrema.
+    if hidden >= 2:
+        maximum = hidden * len(records)
+    else:
+        maximum = hidden * (1 + differing)
+    require(differing <= switches - visible <= maximum,
+            "postburn switch count contradicts the visible stages")
 
 
 def replay_zero(records, seed, replica, burn, refreshes, switches):
