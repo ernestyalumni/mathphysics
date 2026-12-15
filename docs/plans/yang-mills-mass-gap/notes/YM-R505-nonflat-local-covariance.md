@@ -125,6 +125,15 @@ Reflection and coarse temporal translation preserve
 the constrained minimizer up to the rooted gauge.
 Indeed they preserve the energy and observations on
 the quotient, and R483b gives a unique minimizer.
+The rooted chart is equivariant under coarse-time shifts,
+so that minimizer is a one-slab profile. On replicated
+profiles the action is exactly (M) times the same
+one-slab action, including at (M=2) where the same
+boundary values have distinct labels in the two slabs.
+Each finite-period minimizer therefore minimizes the
+same replicated-profile action. Uniqueness on any one
+period proves that the profile used in the mark is
+independent of (M).
 Consequently the reflected marked cost compares a
 bounded word in the links with the same word evaluated
 at that minimizer. Its squared distance is bounded by
