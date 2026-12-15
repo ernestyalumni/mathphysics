@@ -102,9 +102,13 @@ def bounds(spec,num,zp,hist,U):
         t=I.rational(1000-f,1000)
         lt=t.transcend('ln')
         options=[]
+        previous_n,previous_b=G,0
         for s,forward,reverse in moments:
             n,b=rates(lt,s,ZERO,ZERO)
-            assert b<=t.lo<=t.hi<=n and n-b<=1000
+            assert previous_b<b<t.lo<=t.hi<n<previous_n and t.lo==t.hi
+            assert (n-1000)**s<=G*t.lo**(s-1)<=n**s
+            assert G*b**(s-1)<=t.lo**s<=G*(b+1000)**(s-1)
+            previous_n,previous_b=n,b
             n,b=rates(lt,s,forward,reverse)
             assert 0<b<=t.lo<=t.hi<=n<G
             options.append((n,b,s))
