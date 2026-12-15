@@ -103,6 +103,20 @@ also approximated. A full bound on \(e\), including the
 complement of the transferred subspace, remains necessary.
 
 **Status.** Author proof of a finite certificate and its
-stability. The Hölder-free Lipschitz estimate comes from
-smoothing the effect away from both endpoints. No efficiency
+stability. Smoothing the effect away from both endpoints gives the linear
+operator-error estimate. No efficiency
 bound or continuum input is established on full Wilson tori.
+
+## R474a exact finite-field control
+
+All three executions agreed on 9,576 records. The same deterministic
+CUDA positive-effect reader ran on both RTX GPUs. The independent
+Kimi mixed-power expansion ran on the Mac. Each record agrees in
+four prime fields. The shared canonical SHA-256 is
+`5f1fe3e9570916a964185cb783b1b42e875bb439cd3eed41d8b02df47f062b2d`.
+The diagonal-electric scalar calculation, total binomial weight,
+equal-heat symmetry and unequal-heat asymmetry checks passed all
+registered cases. The largest physical strip in this calibration
+has 32 states. This validates the modular contraction arithmetic.
+It does not certify a full Wilson compression error or the
+physical marked concentration premise of R471a.
