@@ -1,0 +1,31 @@
+YM-R428c H review controls and replay (Claude; from the note at 7f3a9214; binary64)
+box [2, 4, 4, 4]: 768 faces; every face has a long axis: true; long-time checks passed 1152, failed 0; time-two negative control: 384 of 384 share a second face
+box [4, 4, 4, 4]: 1536 faces; every face has a long axis: true; long-time checks passed 3072, failed 0; time-two negative control: 0 of 0 share a second face
+box [3, 6, 6, 6]: 3888 faces; every face has a long axis: true; long-time checks passed 5832, failed 0; time-two negative control: 0 of 0 share a second face
+box [6, 6, 6, 6]: 7776 faces; every face has a long axis: true; long-time checks passed 15552, failed 0; time-two negative control: 0 of 0 share a second face
+a_i(x) nonincreasing in i, nondecreasing in x on x = 0..20, i <= 60: true
+b=0.545: sum d^2 a = 1.662128188932e0 vs e^b/c = 1.662128188932e0; alternating sum = 5.588349117737e-1 vs 1/C = 5.588349117737e-1
+b=2.3898: sum d^2 a = 5.726216760579e0 vs e^b/c = 5.726216760579e0; alternating sum = 4.809654478016e-2 vs 1/C = 4.809654478016e-2
+b=8: sum d^2 a = 2.981903721792e1 vs e^b/c = 2.981903721792e1; alternating sum = 3.355690564309e-6 vs 1/C = 3.355690563279e-6
+p=6, b=2.3898, H2 at K=8..11 (note: 0.008500, 0.000116, 1.861e-6, 2.846e-8):
+  K=8: H2 8.499201e-3  (eta 1.949e-3; H0 vacuum relative 1.3964e-4)
+  K=9: H2 1.150439e-4  (eta 2.500e-4; H0 vacuum relative 3.5138e-6)
+  K=10: H2 1.860165e-6  (eta 2.902e-5; H0 vacuum relative 7.0764e-8)
+  K=11: H2 2.845994e-8  (eta 3.077e-6; H0 vacuum relative 1.1566e-9)
+p=  4 b=2.04  : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [7, 11, 8, 9, 12]  note [7, 11, 8, 9, 12]  match
+p=  6 b=2.27  : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [8, 12, 9, 10, 12]  note [8, 12, 9, 10, 12]  match
+p=  8 b=2.37  : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [9, 13, 9, 11, 13]  note [9, 13, 9, 11, 13]  match
+p= 16 b=2.6   : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [10, 14, 10, 12, 14]  note [10, 14, 10, 12, 14]  match
+p= 32 b=3     : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [11, 16, 12, 14, 16]  note [11, 16, 12, 14, 16]  match
+p= 64 b=4     : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [14, 20, 14, 16, 19]  note [14, 20, 14, 16, 19]  match
+p=  6 b=2.3898: caps H0,H1,H2,H2@1e-6,H2@1e-10 = [8, 12, 9, 11, 13]  note [8, 12, 9, 11, 13]  match
+p=  8 b=2.4734: caps H0,H1,H2,H2@1e-6,H2@1e-10 = [9, 13, 9, 11, 13]  note [9, 13, 9, 11, 13]  match
+p=  2 b=0.352 : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [2, 5, 3, 4, 5]  note [2, 5, 3, 4, 5]  match
+p=  2 b=0.545 : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [3, 6, 3, 5, 6]  note [3, 6, 3, 5, 6]  match
+p=  2 b=0.6   : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [3, 6, 4, 5, 6]  note [3, 6, 4, 5, 6]  match
+p=  2 b=1     : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [4, 7, 5, 6, 8]  note [4, 7, 5, 6, 8]  match
+p=  2 b=2.3898: caps H0,H1,H2,H2@1e-6,H2@1e-10 = [7, 10, 8, 10, 12]  note [7, 10, 8, 10, 12]  match
+p= 16 b=4     : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [12, 17, 13, 15, 17]  note [12, 17, 13, 15, 17]  match
+p= 64 b=6     : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [17, 23, 18, 20, 22]  note [17, 23, 18, 20, 22]  match
+p=128 b=8     : caps H0,H1,H2,H2@1e-6,H2@1e-10 = [21, 28, 22, 24, 27]  note [21, 28, 22, 24, 27]  match
+table rows with a mismatch: 0 of 16
