@@ -24,6 +24,13 @@ Design 59874c5a, CUDA b912eadf, controls and input rule 8d3329f5, and independen
 
 The algebra and tail transfer use the C2 reference at 4ac059ee. Its geometry symmetry shortcut was removed here. The retained trace was bounded separately on the two graphs and divided only after converting each geometry's electric scale, which is \(S^{20}\) for the exterior and \(S^{24}\) for the full cube. The positivity argument controls the untwisted all-spin trace, not each signed twist separately.
 
+
+## Portability replay
+
+The full frozen dataset was replayed without changing the physical graph, cap, periods or reader input. The independent ARM64 CPU reader finished in 7.52 seconds. The second CUDA device finished in 0.72 seconds. Both outputs are byte-identical to the original two complete streams. Each contains 1,284 rows and 111,454 bytes, with SHA-256
+`1d52ff13371987609333c69c92145a18e9fb0112b2734afec03b03defeb296bd`.
+The separate replay registrations are 9a3149b6 and 9a6bbe1b. These timings do not isolate an architecture effect because the machine configurations and the CUDA and CPU implementations differ.
+
 ## Not done / not checked
 
 GAP: The finite trace ranges specify the first non-Abelian local fitting slope and gain. They do not certify the repeated trace of a spatially interacting compressed transfer, the physical seed, or a continuum mass gap.
