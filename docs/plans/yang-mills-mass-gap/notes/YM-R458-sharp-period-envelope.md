@@ -56,7 +56,7 @@ the breakpoints. Under verified input intervals use
  Q_e^- = B_e^-/(A_e^+)^a,\qquad
  w_e^- = \frac{B_e^-}{B_e^-+\sum_{f\ne e}B_f^+}.         \tag{3}
 \]
-A zero lower mass contributes zero. Cap \\(w_e^-\\) from below
+A zero lower mass contributes zero. Bound \\(w_e^-\\) from below
 also by \\(B_e^-/B^+\\) when an independent upper bound on the
 total is available, by taking the larger lower endpoint. If
 \\(Q_e^->1\\) or a total upper bound is below a positive block lower
