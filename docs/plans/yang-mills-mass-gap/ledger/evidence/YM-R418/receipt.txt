@@ -1,0 +1,13 @@
+SHA-256 of both exact moment transcripts
+9f12e53ac5e02fbf32936a78b52fd749af60e132fdccb19733b7f9a9182e6f04
+
+PASS 49 exact Haar moments independently reproduced
+s=1/16 t=0 P=[1.000000000000, 1.000000000000] PASSES mix<=0.000000000000 tail<=0.000000000000
+s=0 t=1/4 P=[0.976914482021, 0.977044706990] EXCLUDES mix<=0.000000000000 tail<=0.000020523109
+s=1/16 t=1/8 P=[0.993781689604, 0.993804576229] PASSES mix<=0.000002429742 tail<=0.000001274357
+s=1/16 t=3/16 P=[0.986077981684, 0.986157150860] PASSES mix<=0.000005684290 tail<=0.000006469051
+s=1/16 t=1/4 P=[0.975420220436, 0.975629080882] EXCLUDES mix<=0.000010512913 tail<=0.000020523109
+s=1/16 t=1/2 P=[0.906181021697, 0.908759620225] EXCLUDES mix<=0.000049414708 tail<=0.000336767603
+REJECT short moment table: incomplete moment list
+REJECT missing electric parity sector: incomplete retained electric parity sectors
+REJECT omitted infinite spin tail: unaccounted high-spin tail or parity sector
