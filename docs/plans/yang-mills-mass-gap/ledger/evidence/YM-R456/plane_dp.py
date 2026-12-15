@@ -5,7 +5,7 @@ import argparse
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import permutations, product
-from math import factorial, lcm
+from math import factorial, lcm, prod
 import sys
 
 
