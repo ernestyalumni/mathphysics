@@ -1,0 +1,6 @@
+bytes 145103844 sha256 0ee7109d2b4e2e866730fc9b32c28a1b857d24c5db5a0b4dd5ecc42cdfffe127 input.bin alternate.bin
+bytes 37182064 sha256 b7196ff18b8af40266d3d4f7a6453e4852d18c9447c90031ee2c111569e74d88 desktop.bin laptop.bin mac.bin
+R 32 columns 89 forbidden zeros 394 strict reductions 6742
+reached 89 nonidentity stabilizers 282 max grid asymmetry 2
+identical old Z entries 1710580 identical old pairs 7298
+asymmetry prediction True
