@@ -161,8 +161,8 @@ def evaluate(dst,trial=None,fault=None):
                             avg=min(F(1),W/lo)
                             total=min(F(1),(top+W)/(lo+top))
                             assert 0<=avg<=total and optimal<=total<=1
-                            if h==j==0:
-                                assert bare<=delta[0]
+                            if h==j==0 and bare>delta[0]:
+                                raise ValueError("vacuum lower exceeds upper")
                             vals=(delta[0],avg,total)
                             add(result,("loss",n,i,q,h,g,j),
                                 (*map(up,vals),*map(mask,vals)))
@@ -189,7 +189,7 @@ def verify(dst):
     one=(23898,1000,6)
     sub={k:v for k,v in b.items() if k[1:4]==one}
     for fault in ("surface","multiplicity","period","argument"):
-        reject(fault,match,evaluate(dst,one,fault),sub)
+        reject(fault,lambda:match(evaluate(dst,one,fault),sub))
 
     def first(n,i,q,h,g,bit,component=2):
         return next((j for j in JS if a["loss",n,i,q,h,g,j][3+component]&(1<<bit)),99)
