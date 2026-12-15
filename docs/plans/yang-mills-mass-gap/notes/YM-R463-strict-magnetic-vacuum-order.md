@@ -74,11 +74,7 @@ The gauge projection in this exterior trace uses all vertices,
 including any shared with the erased loop. For each site gauge
 variable g in the Haar projection, the exterior factor
 \(\operatorname{Tr}(\Gamma_{\rm out}(g) A_{\rm out}^{\ell})\)
-is nonnegative because \(A_{\rm out}\) has a nonnegative integral
-kernel. This kernel is obtained from the square root of D only
-if that square root has a pointwise kernel of known sign. There is
-a simpler identity that avoids that requirement. In the trace,
-use
+can be evaluated by cyclically moving the two square roots of D:
 \[
  \operatorname{Tr}(\Gamma_{\rm out}(g) A_{\rm out}^{\ell})
     =\operatorname{Tr}(\Gamma_{\rm out}(g)
@@ -89,7 +85,7 @@ justify the equality, and the expression on the right has a
 positive kernel from D and W. Each loop link's separate gauge
 factor is the trace of a unitary times \(D_e^\ell\), hence
 has absolute value at most \(\operatorname{Tr}D_e^\ell\).
-Those traces are the finite sums
+Those traces are the convergent series
 \[
  K_e=\sum_{n\ge0}(n+1)^2 a_{e,n}^{\ell}.
 \]
@@ -140,9 +136,8 @@ the lower to upper uniform bounds on the normalized
 gauge-projected symmetric Wilson kernel is \(d=e^{-2S}\).
 Normalized Haar and the constant trial function give
 \(\operatorname{Tr}T_{m'}/\lambda_{m'}\le d^{-1}\).
-The ground-function Markov transform minorizes the stationary-independent
-probability with density proportional to the positive ground
-function by d. Its oscillation contraction gives
+The ground-function Markov transform dominates d times the common probability measure with density
+proportional to the positive ground function. Its oscillation contraction gives
 \(\lambda_{m',2}/\lambda_{m'}\le1-d\). Thus any integer p
 satisfying \((d^{-1}-1)(1-d)^{p-1}\le c\) gives
 \[
@@ -156,5 +151,5 @@ state inside the ordinary magnetic background and the continuum
 mass gap open.
 
 Status: author derivation, pending independent source review of
-axis rotation, shade of the gauge trace in (4), the odd embedding
+axis rotation, the gauge trace in (4), the odd embedding
 in (5), and scaling of the minorization.
