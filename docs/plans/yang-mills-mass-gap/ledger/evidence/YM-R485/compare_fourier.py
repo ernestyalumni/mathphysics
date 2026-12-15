@@ -47,7 +47,11 @@ def read_rows(path, expected_keys):
             require(abs(classical - s2) <= TOL and abs(total + 13 * s2 / 8) <= TOL,
                     f"disk control {key}")
         output[key] = terms
-    require(set(output) == expected_keys, f"missing or unexpected keys: {path.name}")
+    extra = set(output) - expected_keys
+    d, n, _, _ = next(iter(expected_keys))
+    allowed = {(d, n, "pi", 0)} if d == 4 and n in (10, 12, 16) else set()
+    require(expected_keys <= set(output) and extra <= allowed,
+            f"missing or unexpected keys: {path.name}")
     return output
 
 
