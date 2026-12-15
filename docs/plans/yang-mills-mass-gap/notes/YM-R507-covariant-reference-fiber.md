@@ -6,7 +6,7 @@ small-field condition then concerns coarse plaquette angles,
 without a small-link gauge for the whole patch. Together
 with the ordinary one-face curvature tail this gives an
 exponential error in beta for the residual of bounded
-fine marks after one exact straight factor-two observation.
+fine marks with a uniform chart Lipschitz bound after one exact straight factor-two observation.
 
 Use the untwisted ordinary SU(2) Wilson law in dimension
 three or four, even fine extents at least four, R83d's
@@ -36,6 +36,8 @@ One fixed coarse-link near-identity condition is
 therefore unnecessary. Let \(\varepsilon\) bound the
 relevant coarse plaquette angles, so it also bounds the
 reference fine plaquette angles on the interaction patch.
+Include every face used in a path comparison below, even if
+only its conjugating path meets the perturbation support.
 
 In the rooted forest section write \(U_e=e^{y_e}U^\circ_e\).
 The free coordinate \(y_e\) transforms by conjugation
