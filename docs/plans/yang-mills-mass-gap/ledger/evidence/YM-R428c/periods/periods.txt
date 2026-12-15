@@ -1,0 +1,49 @@
+L 8 rank 1 first 8 8 range 4 12
+L 8 rank 32 first 8 8 range 4 12
+L 8 rank 64 first 7 7 range 4 12
+L 8 rank 96 first 7 7 range 4 12
+L 8 rank 4096 first 7 7 range 4 12
+L 8 H 0 first 8 8 range 4 12
+L 8 checked 20 reverse decisions periods 8
+test L 8 rank96 passed H_after True
+L 12 rank 1 first 11 11 range 6 18
+L 12 rank 32 first 11 11 range 6 18
+L 12 rank 64 first 10 10 range 6 18
+L 12 rank 96 first 10 10 range 6 18
+L 12 rank 4096 first 9 9 range 6 18
+L 12 H 0 first 11 11 range 6 18
+L 12 checked 20 reverse decisions periods 12
+test L 12 rank96 passed H_after True
+L 16 rank 1 first 15 15 range 8 24
+L 16 rank 32 first 14 14 range 8 24
+L 16 rank 64 first 13 13 range 8 24
+L 16 rank 96 first 13 13 range 8 24
+L 16 rank 4096 first 11 11 range 8 24
+L 16 H 0 first 15 15 range 8 24
+L 16 checked 20 reverse decisions periods 13
+test L 16 rank96 passed H_after True
+L 32 rank 1 first 28 28 range 16 48
+L 32 rank 32 first 26 26 range 16 48
+L 32 rank 64 first 25 25 range 16 48
+L 32 rank 96 first 24 24 range 16 48
+L 32 rank 4096 first 21 21 range 16 48
+L 32 H 0 first 28 28 range 16 48
+L 32 checked 20 reverse decisions periods 17
+test L 32 rank96 passed H_after True
+L 64 rank 1 first 55 55 range 32 96
+L 64 rank 32 first 50 50 range 32 96
+L 64 rank 64 first 48 48 range 32 96
+L 64 rank 96 first 47 47 range 32 96
+L 64 rank 4096 first 41 41 range 32 96
+L 64 H 0 first 54 54 range 32 96
+L 64 checked 20 reverse decisions periods 23
+test L 64 rank96 passed H_after True
+L 128 rank 1 first 108 108 range 64 192
+L 128 rank 32 first 98 98 range 64 192
+L 128 rank 64 first 95 95 range 64 192
+L 128 rank 96 first 93 93 range 64 192
+L 128 rank 4096 first 81 81 range 64 192
+L 128 H 0 first 107 107 range 64 192
+L 128 checked 20 reverse decisions periods 28
+test L 128 rank96 passed H_after True
+test H_after_count 6 unknown 0 passed
