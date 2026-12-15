@@ -1,0 +1,9 @@
+version: "1.0"
+contexts:
+  ising_block:
+    paths: ["prompts/ising_block_cpp.prompt", "src/ising_block.cu", "tests/acceptance.py"]
+    defaults:
+      prompts_dir: prompts
+      generate_output_path: src/ising_block.cu
+      test_output_path: tests/
+      default_language: cpp

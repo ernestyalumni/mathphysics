@@ -1,0 +1,22 @@
+YM-R410 Ising instrument fixture, 2026-12-15 UTC
+Design and acceptance oracle frozen before GPU runs: 884c3a21
+
+SHA-256 (relative to CppMath/ym-trg):
+c33ef00edaf6b8663715b9338308f08a028506c9d1c03d296999e4cfff3b110d  CMakeLists.txt
+f4c3c7de69d75ce245f5821df4c915a66599a382ec0c99eb59df55946ba5dfef  src/ising_block.cu
+31e9b83357201c00a5425adce275b7c4691e63025d6f6e3da7326320827287ce  tests/acceptance.py
+
+Replay from the repository root, setting CUDA_VISIBLE_DEVICES to the intended GPU:
+  cmake -S CppMath/ym-trg -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
+  cmake --build "$build" --parallel 2
+  ctest --test-dir "$build" --output-on-failure
+  "$build/ym_trg" 0.31 0.47 2
+  "$build/ym_trg" 0.31 0.47 4
+
+CTest summary (both from source, SM 86):
+Desktop RTX 3060, CUDA 13.0.48: ising_block_acceptance passed (2.15 s).
+Laptop RTX 3070, CUDA 12.6.85: ising_block_acceptance passed (2.02 s).
+
+Matching JSON stdout, ranks 2 and 4, respectively:
+{"full":[[6.3286121593376308,0.74362195841064016],[4.0326722080641648,1.1669916931351938]],"retained":[[6.2935995579432964],[4.0326722080641648]],"top_parities":["even","odd"],"gap":0.44510393865080511,"z3":321.05095021799599,"retained_z3":314.86678389499923,"discarded_gram_fraction":0.1152456384410062,"relative_frobenius_residual":0.24257777749654144,"relative_spectral_error":0.18439930647564509}
+{"full":[[6.3286121593376308,0.74362195841064016],[4.0326722080641648,1.1669916931351938]],"retained":[[6.3286121593376308,0.74362195841064005],[4.0326722080641648,1.1669916931351936]],"top_parities":["even","odd"],"gap":0.45065172884478044,"z3":321.05095021799599,"retained_z3":321.05095021799599,"discarded_gram_fraction":0,"relative_frobenius_residual":1.6826572541813619e-16,"relative_spectral_error":3.5085829141451307e-17}
