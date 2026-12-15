@@ -37,9 +37,13 @@ ordinals 15 and 16 of each consecutive sixteen barriers,
 for all their attempted swaps. The consecutive pair
 audits both pairing parities, including the high rung.
 Give each field a unique chain/barrier/rung/slot key.
-At every fourth postburn barrier report the high-rung
+At postburn ordinals 3, 7, ..., 1023 report the high-rung
 stage and raw and joint conditional endpoint weights
 after exchange, using color zero with no new update.
+Every sixteenth-block ordinal 15 audits the pre-swap
+fields of both parties to the active high-rung exchange.
+The independent reader recomputes the high posterior
+there on the selected post-swap field.
 Retain high-rung occupancy and log odds with the
 -0.9 correction. Independently recompute all swaps
 from their energies and Philox, and all audited
