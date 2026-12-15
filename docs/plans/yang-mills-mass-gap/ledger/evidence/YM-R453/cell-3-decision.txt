@@ -1,0 +1,10 @@
+coverage cell=3 exact_checked=0/128 policy=plane-cap-only
+chain 3 0 0 compatible=0:128/128 halves=0:64 0:64 pure_plane=0/128
+chain 3 0 1 compatible=0:128/128 halves=0:64 0:64 pure_plane=0/128
+chain 3 0 2 compatible=0:128/128 halves=0:64 0:64 pure_plane=0/128
+chain 3 0 3 compatible=0:127/128 halves=0:64 0:63 pure_plane=1/128
+chain 3 1 0 compatible=0:128/128 halves=0:64 0:64 pure_plane=0/128
+chain 3 1 1 compatible=0:128/128 halves=0:64 0:64 pure_plane=0/128
+chain 3 1 2 compatible=0:128/128 halves=0:64 0:64 pure_plane=0/128
+chain 3 1 3 compatible=0:127/128 halves=0:63 0:64 pure_plane=1/128
+descriptive_harmonic cell=3 interval=[0,511/512] decimal=[0.0000000,0.9980469] prediction=unresolved

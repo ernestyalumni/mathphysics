@@ -1,0 +1,10 @@
+coverage cell=1 exact_checked=1024/1024 policy=independently-checked-subset
+chain 1 0 0 compatible=125:125/128 halves=64:64 61:61 pure_plane=3/128
+chain 1 0 1 compatible=128:128/128 halves=64:64 64:64 pure_plane=0/128
+chain 1 0 2 compatible=128:128/128 halves=64:64 64:64 pure_plane=0/128
+chain 1 0 3 compatible=127:127/128 halves=63:63 64:64 pure_plane=1/128
+chain 1 1 0 compatible=127:127/128 halves=63:63 64:64 pure_plane=1/128
+chain 1 1 1 compatible=128:128/128 halves=64:64 64:64 pure_plane=0/128
+chain 1 1 2 compatible=127:127/128 halves=64:64 63:63 pure_plane=1/128
+chain 1 1 3 compatible=128:128/128 halves=64:64 64:64 pure_plane=0/128
+descriptive_harmonic cell=1 interval=[32385/32576,32385/32576] decimal=[0.9941368,0.9941368] prediction=match
