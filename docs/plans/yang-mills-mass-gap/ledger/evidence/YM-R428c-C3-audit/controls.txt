@@ -1,0 +1,8 @@
+YM-R428c C3 review controls (Claude; from the note at 436213bd)
+2^3 graph: 24 bonds, 24 plaquettes, 24 distinct supports, four distinct bonds each: true; pairs with equal vertex sets but different bonds: 36 (e.g. v0 plane01 and v1 plane01)
+closed mod-two plaquette subsets by size: [(0, 1), (4, 6), (6, 8), (8, 111), (10, 120), (12, 532), (14, 120), (16, 111), (18, 8), (20, 6), (24, 1)]; total 1024
+the staggered sign negates every plaquette: true
+P_(i,e) idempotent for i <= 7: worst |P^2 - P| 1.1e-16
+equation (2) as an operator identity on V_i (x) V_l, i,l <= 7, all shifts and channels (785 channel values; 341 with i,l <= 5): worst entry error 2.0e-13
+single plaquette: |<loop 1|X|0>|^2 = 1 (exact 1); |<0|X|loop 1>|^2 = 1 (exact 1); |<loop 2|X|loop 1>|^2 = 0.9999999999999998 (exact 1); mixed shift at a two-valent vertex U = 0 (exact 0)
+s^2 coefficient, q=6, random D and X: exact 33.142003386468367; (1) unfolded 33.142003386468367; (1) folded 33.142003386468375; negative controls: c_(q/2)=2 gives 37.686422, factor q/4 gives 66.284007
