@@ -1,0 +1,17 @@
+chain 0 0 0 switches 14 refreshes 32
+chain 0 0 1 switches 12 refreshes 32
+chain 0 0 2 switches 17 refreshes 32
+chain 0 0 3 switches 19 refreshes 32
+switch_fraction 0 0 0.484375
+estimator 0 0 raw-label p 0.4765625 stage_log_ratio -0.0938187552177 influence_var 4.04037383754 block8_var 5.95112366704
+estimator 0 0 label-given-field p 0.5 stage_log_ratio 0 influence_var 0 block8_var 0
+estimator 0 0 joint-link-conditional p 0.5 stage_log_ratio 0 influence_var 0 block8_var 0
+chain 0 1 0 switches 14 refreshes 32
+chain 0 1 1 switches 19 refreshes 32
+chain 0 1 2 switches 13 refreshes 32
+chain 0 1 3 switches 7 refreshes 32
+switch_fraction 0 1 0.4140625
+estimator 0 1 raw-label p 0.4375 stage_log_ratio -0.251314428281 influence_var 4.09548806399 block8_var 6.87998656253
+estimator 0 1 label-given-field p 0.5 stage_log_ratio 0 influence_var 0 block8_var 0
+estimator 0 1 joint-link-conditional p 0.5 stage_log_ratio 0 influence_var 0 block8_var 0
+coverage 0 256 max_posterior_difference 0

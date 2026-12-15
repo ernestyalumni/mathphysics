@@ -1,0 +1,17 @@
+chain 5 0 0 switches 50 refreshes 512
+chain 5 0 1 switches 36 refreshes 512
+chain 5 0 2 switches 49 refreshes 512
+chain 5 0 3 switches 41 refreshes 512
+switch_fraction 5 0 0.0859375
+estimator 5 0 raw-label p 0.546875 stage_log_ratio -0.671947768497 influence_var 4.04336517791 block8_var 10.2427491606
+estimator 5 0 label-given-field p 0.537882730334 stage_log_ratio -0.708178126272 influence_var 3.28976703165 block8_var 8.08217563401
+estimator 5 0 joint-link-conditional p 0.532200860514 stage_log_ratio -0.731018039214 influence_var 2.78967742494 block8_var 5.68869928607
+chain 5 1 0 switches 86 refreshes 512
+chain 5 1 1 switches 78 refreshes 512
+chain 5 1 2 switches 70 refreshes 512
+chain 5 1 3 switches 87 refreshes 512
+switch_fraction 5 1 0.15673828125
+estimator 5 1 raw-label p 0.451171875 stage_log_ratio -1.05593695881 influence_var 4.04641743244 block8_var 6.64144852555
+estimator 5 1 label-given-field p 0.465799121417 stage_log_ratio -0.997017474079 influence_var 3.2957103846 block8_var 5.37088122156
+estimator 5 1 joint-link-conditional p 0.462943933606 stage_log_ratio -1.00849654272 influence_var 2.79448673207 block8_var 4.86196504145
+coverage 5 1024 max_posterior_difference 1.16573417586e-15
