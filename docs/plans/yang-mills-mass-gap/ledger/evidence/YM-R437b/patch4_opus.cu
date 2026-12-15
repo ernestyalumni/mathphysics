@@ -44,7 +44,7 @@ constexpr uint32_t EMPTY = 0;
 constexpr int THREADS = 1024;
 constexpr size_t SHARED_BYTES = size_t(N) * 4;
 constexpr size_t GPU_LIMIT = size_t(768) << 20;
-constexpr size_t MAX_INPUT = size_t(64) << 20;
+constexpr size_t INPUT_BYTE_CAP = size_t(64) << 20;
 static_assert(LOGN == 4 + 4 + 4 + 2, "WHT pass schedule assumes N = 2^14");
 static_assert(HALF % THREADS == 0, "each thread must own the same number of half-rows");
 
@@ -177,7 +177,7 @@ std::vector<unsigned char> readAll() {
   size_t got;
   while ((got = std::fread(buf, 1, sizeof buf, stdin)) > 0) {
     bytes.insert(bytes.end(), buf, buf + got);
-    if (bytes.size() > MAX_INPUT) fail("input exceeds 64 MiB, larger than the full run");
+    if (bytes.size() > INPUT_BYTE_CAP) fail("input exceeds 64 MiB, larger than the full run");
   }
   if (std::ferror(stdin)) fail("read error on stdin");
   return bytes;
