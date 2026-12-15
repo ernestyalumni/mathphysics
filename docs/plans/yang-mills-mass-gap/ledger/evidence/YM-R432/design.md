@@ -1,0 +1,56 @@
+# YM-R432. Registered common exact gauge fixture for R429 and R430
+
+The raw periodic checks are primary. The compressed moments check the separate vacuum-normalized interface. This is the prospective design, frozen before either numerical reducer runs.
+
+## Geometry and normalization
+
+Use spatial periods (1,1,2), vertices site 0 and 1, six indexed positive bonds in site-major axis order. x and y links are self-loops and z0 and z1 are distinct positive links connecting the same vertices. The nontrivial gauge transformation flips the two z links. Keep all six indexed spatial plaquettes, including the two xy identities. The two xz plaquettes have mask x0 XOR x1 and the two yz plaquettes have mask y0 XOR y1. Their repetitions are part of the Wilson weight. At each plaquette the positive weight is 1. Use negative spatial weight u=1/2 and negative temporal weight v=1/3.
+
+Write the physical symmetric transfer as S=hKh with the temporal constant eigenvalue normalized to one. If d_x and d_y are the indicators of unequal x and y pairs, then the spatial weight is u^(2d_x+2d_y) and h=2^(-d_x-d_y). Absolute traces here use this agreed electric normalization. The vacuum-normalized transfer X=S/Λ for the R429 moments uses the independent full vacuum Λ. All raw R430 traces normalize by Tr(S^M). Each center sector has dimension 4, with total dimension 32.
+
+## Two independent exact constructions
+
+- Orbit calculation. Canonicalize all 64 link strings modulo the nontrivial gauge flip by fixing z0 positive. Use the orthonormal orbit basis, with constant link Haar probability. For each pair of canonical representatives c,c', sum over the two gauge images of c' the product over the six links of 3 for agreement and 1 for a flip, divided by 4^6. This is K. Multiply by h on both sides. The matrix J=2^16 S has integer entries. Compute raw C_A(k) using integer J powers and the same total exponent M in numerator and denominator. Multiplication by a character is the diagonal sign on its link set. Construct a sector projector separately by summing the center permutations with the eight character signs.
+- Character calculation. Independently construct six indexed link masks and enumerate masks m with m_z0=m_z1. The K entry is diagonal 2^(-|m|). Independently collect the repeated spatial face factors before taking the square root. The two characteristic factors for h are (3I+S_{x0 XOR x1})/4 and (3I+S_{y0 XOR y1})/4, where S_D shifts m by XOR with D. A multiplier that is the product of links in mask D has action S_D. Read center bits as the parities of the x, y, and z seam intersections. Contract exact rational powers of S=hKh. The two solvers share the geometry and mathematical normalization, and neither imports the other's implementation or intermediate tables.
+
+The audit checks equality of normalized full raw trace powers at M=1,2,6, the eight sector dimensions and trace powers, and the inserted traces. Agreement of unnormalized outputs is checked only after division by the exact integer scale in the orbit calculation. A diagnostic full matrix comparison can use the independent orthonormal Walsh correspondence on the quotient; its matrix conjugation uses integer signs divided by 32. Dropping either copy of a nonconstant spatial plaquette must fail the input geometry check and the inserted comparisons. Dropping a center sector must fail the sector and full-trace checks.
+
+## Frozen hand predictions
+
+The two pair factors of S each have even-flux block [[37,15],[15,13]]/64 and odd-flux block [[5,3],[3,5]]/16. The z factor has eigenvalues 1 and 1/4. In a single x or y factor the even eigenvalues are λ±=(25±3√41)/64 and the odd eigenvalues are 1/2 and 1/8. The vacuum Λ=λ+² is simple. Let a=λ−/λ+ and d=a². The global first excitation ratio is (1/2)/λ+ and is charged in x or y. The neutral first ratio is a. A hand bracket is .1309<a<.1311, from 6.4031<√41<6.4032. The even x factor satisfies [K,h²]_{00,11}=9/32, so this is a noncommuting electric and magnetic control.
+
+### Raw periodic R430
+
+Freeze \(M=6,s=1,R=2\); record three periodic readings \(C(1), C(2), C(3)\) on each row, and compute \(D_1=C(1)-C(2)\), \(D_2=C(2)-C(3)\), \(L_b=bD_1-D_2\), with calibration \(b_2(q)=q/(1+q+q^2)\). Require \(D_1>0\) in every single-pair sign row. The sign gates are exact and use the raw normalized trace with all sectors in the denominator.
+
+- Neutral multiplier \(E_x=x_0x_1\) is an actual spatial plaquette. In the even x factor it exchanges the character coordinates. In the odd x factor it is diagonal in the odd eigenbasis, so the only unequal paired ratio is \(a\). Expect \(D_2/D_1=64/561\) because \(\lambda_+\lambda_-=1/16\) and \(\lambda_+^2+\lambda_-^2=497/1024\). Calibrated signs at \(q=1/8,a,1/5\) are minus, zero, plus. At the algebraic endpoint enter the exact rational \(b_2(a)=64/561\). Uncalibrated \(q=1/8\) gives a positive sign.
+- Winding multiplier \(W_z=z_0z_1\). Only ratio \(1/4\) occurs in an unequal transition. The three normalized traces are \((1028,272,128)/4097\). Calibrated signs at \(q=1/5,1/4,1/2\) are minus, zero, plus. At \(q=1/5\) calibrated \(L_b=-684/(31\cdot4097)\); uncalibrated \(L_q=36/(5\cdot4097)\).
+- Mixed multiplier \(E_x+W_z/4\) at \(q=1/5\). The mixed terms vanish by z-center symmetry. The calibrated value is positive despite a nonzero slow z pair. In the even x factor the squared off-diagonal insertion is \(16/41\). The occupation of its leading state in the x factor at period six is greater than 1/2, since the sum of all three other normalized sixth powers is at most \(3(3/4)^6<1\). Thus \(D_1(E_x)>(16/41)(1/2)(.13)(.86)(.99)>.021\). Its positive contribution \(D_1(E_x)(5/31-64/561)>.0008\) exceeds the magnitude of the winding contribution divided by 16, which is less than .0004.
+- Optional orientation mutant. Keep only \(A=P_{z,+}W_zP_{z,-}\). The one-direction raw reading at \(q=1/5\) has a positive wrapped sign. The average with the adjoint reading has the correct negative calibrated sign. Label it a synthetic gauge-sector operator.
+
+### Common R429 residual interface
+
+Use neutral even eigenvectors \(u_+=(5,\sqrt{41}-4)\), \(u_-=(4-\sqrt{41},5)\) in the symmetric physical character basis. They are orthogonal and have equal squared norms. Define \(v_a=u_-\otimes u_+\otimes z_+\), \(v_d=u_-\otimes u_-\otimes z_+\), the unnormalized excitations with ratios \(a,d\). The corresponding centered plaquette directions can also be formed by applying \(E_x-\langle E_x\rangle_\Omega\) and \((E_x-\langle E_x\rangle_\Omega)(E_y-\langle E_y\rangle_\Omega)\) to the vacuum and rescaling. Match dictionary Gram matrices before any sign comparison.
+
+- Restricted one-column dictionary \(V=(v_a+v_d)\). Set the shared exact trial scalar \(Y=(a+d)/2\). After dividing by \(M_0\), the ordinary direct four-time form is \(f_q=[(q-a)(1-a)^2+(q-d)(1-d)^2]/2\), the residual width is \(g=(a-d)^2/4\), the filter Gram is \(D=[(1-a)^2+(1-d)^2]/2\), and the endpoints are \(f_q-(1-Y)g,\ f_q+Yg\). At \(q=1/16\) the upper endpoint is negative. At \(q=7/100\) the true sign is positive but the interval straddles zero. At \(q=1/12\) the lower endpoint is positive. The relative width gate \(g<D/250\) passes on all three. The stated bracket for \(a\) suffices for these strict comparisons.
+- Enriched \(V=(v_a,v_d)\). The residual width vanishes with diagonal trial \(Y=\operatorname{diag}(a,d)\); at \(q=7/100\) the direction \(v_a\) is negative. The one-column \(V=(v_d)\) passes \(q=1/10\) while \(v_a\) fails, giving a hidden neutral mode. At \(q=1/2\) the full neutral sector passes and both charged first modes fail.
+- Test exact two-moment endpoints and direct cubic moments over \(\mathbb Q(\sqrt{41})\), using the exact full vacuum ratio. In a separately labeled directed-rational normalization test enclose \(\sqrt{41}\) with rational grid \(10^{-12}\) by integer squaring. Form a lower/upper interval for \(\Lambda\), use the upper end to normalize \(S\) to a positive contraction, freeze a rational trial action, and use R429 equation (5). Require per-unit-Gram normalization padding at most \(10^{-7}\) and verify the same three strict scalar outcomes. Each direct exact value must fall in its interval; never count a straddle as a pass. Gram-relative slack for differences between exact and padded results must be explicit.
+
+## Run gate and limits
+
+Freeze all table rows, the quotient and character readers, the independent oracle and decisions before any run. On exact rational rows the tolerance is zero. For the algebraic notation convert to exact rational calibrated coefficients where specified. If a contraction with approximation is added later, register its precision and enclose every input moment before checking the one-sided signs. No sampled floating eigenvalue may be used as the normalizer.
+
+An optional additional thermal control uses \(u_x=1/2,u_y=2/3\) and \(v=1/3\). Then \(\lambda_{+,y}=(65+\sqrt{1921})/144\), all full vacuum ratios are below \(3/4\), and the ratio between the leading charged x and y excitations is \(\lambda_{+,x}/\lambda_{+,y}>.9\). The synthetic self-adjoint operator exchanging only those two eigenvectors annihilates the vacuum and gives a negative calibrated thermal sign at \(q=3/4\). Keep this outside the required row set unless registered in advance. It is a diagnostic spectral operator.
+
+Neither the two collapsed spatial directions nor the finite group model represent a physical continuum box. The raw thermal and vacuum-normalized matrices answer different questions. A successful execution checks these deterministic certificates on this control only.
+
+
+## Registered decision rule
+
+The required fixture is the main geometry and coupling above. In the raw stage use the neutral, winding, mixed, and one-direction/adjoint controls. Compare all eight center-sector traces and the full trace at powers 1, 2, and 6. For (C(k)) at (k=1,2,3), compare the normalized values through exact fractions. Freeze the row schema before code execution. The optional second coupling is outside this run.
+
+In the contraction stage report the exact three-time form (V^*(q-X)(1-X)V) on the same dictionary alongside the cubic interval. On the one-dimensional mixed dictionary the three-time signs at (q=1/16,7/100,1/12) are negative, negative, positive. This directly tests the distinction between the three-time spectral decision and a cubic consistency diagnostic. Use all declared rows and reject if either independently authored reader disagrees with an exact value or a registered sign or width. For the directed normalization check, compare the exact reference cubic reading to the padded enclosure. The near-zero guard is relative to the Gram, and a straddling interval remains unresolved.
+
+Two implementations are required, one direct orbit reducer and one independently authored character reducer from another model family. Their source and the decision rule must be frozen before execution and before comparing outputs. Record exact implementation and result pins and the machine claim. One niced CPU is sufficient. No GPU allocation is needed at dimension 32.
+
+The scope is a correctness control for the present raw and normalized tensor interfaces. A pass neither estimates the full continuum spectral gap nor supplies a Wilson seed.
