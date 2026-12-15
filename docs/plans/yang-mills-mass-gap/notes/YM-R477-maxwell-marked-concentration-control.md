@@ -84,3 +84,26 @@ massless continuum example.
 the free Maxwell Wick square, not a substitute for an
 interacting Wilson insertion. The numerical shell check
 below is an arithmetic control of this example.
+
+## Exact shell calibration
+
+The two RTX programs and the independent Kimi recurrence on the Mac
+agreed byte for byte on 262,145 shell counts and 480 ordered pair
+counts, canonical SHA-256
+`100c872236d92c43f9604aac9b76a948defb612d4d1a54eff982d1da5383c0d6`.
+The independent shell computation uses Jacobi's two-square formula
+as stated in NIST DLMF section 27.13. The directed weight rows have
+SHA-256
+`99143da6302a36f5f3a291c04b2b576b2bfc6e72db01de7febdcec4f7055e55c`.
+The two prescribed R64 gates passed.
+
+At R64 the vacuum mass on [4,8) is enclosed by
+[.03054574690, .03054574834]. The infinite-volume integral
+is approximately .03054574698046. Any interval of width at most
+1/R meets the interiors of at most two adjacent bins. Summing the
+largest directed two-bin bound seven times gives a relative band
+mass at most .065728. At R8, 16, 32 and 64 the single-interval
+relative upper bounds are respectively .075095, .037555,
+.018779 and .009390. This checks that the fixed number of
+shrinking intervals loses the marked weight in the massless
+model. The computed directed rows are archived under R477a.
