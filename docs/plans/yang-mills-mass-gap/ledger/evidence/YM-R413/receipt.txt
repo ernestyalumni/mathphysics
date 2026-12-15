@@ -1,0 +1,21 @@
+Runtime receipts
+RTX 3060 CUDA 13.0.48
+RTX 3070 CUDA 12.6.85
+
+348d1b179d996573b5ff517b855fca02d110c63a0fd29858b627dcae8c1bf747  desktop.raw.csv
+348d1b179d996573b5ff517b855fca02d110c63a0fd29858b627dcae8c1bf747  laptop.raw.csv
+44a12ab9670da52c7ae06f733108d162be55163011e1c65465cd0bca5706cb43  drop_plaquette.raw.csv
+348d1b179d996573b5ff517b855fca02d110c63a0fd29858b627dcae8c1bf747  fourier.csv
+
+case 0: u=1 v=1 purity=1.000000000000 nonzero sectors=1
+case 1: u=1 v=1/2 purity=0.408202122231 nonzero sectors=8
+case 2: u=3/4 v=0 purity=0.009151139557 nonzero sectors=8
+case 3: u=1/2 v=1/4 purity=0.137101461192 nonzero sectors=8
+case 4: u=1/4 v=3/4 purity=0.667608406617 nonzero sectors=8
+case 5: u=3/4 v=1/2 purity=0.407063513048 nonzero sectors=8
+case 6: u=1/2 v=1 purity=1.000000000000 nonzero sectors=1
+PASS 504 rows, 1512 trace residues per device
+
+REJECT missing_sector.csv: expected 504 rows
+REJECT changed_residue.csv: trace residue mismatch
+REJECT drop_plaquette.raw.csv: trace residue mismatch
