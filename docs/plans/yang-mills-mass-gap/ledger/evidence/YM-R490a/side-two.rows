@@ -1,0 +1,10 @@
+JET 0 2 2 classical 0 0 -1/4
+JET 0 2 2 longitudinal 0 0 3/32
+JET 0 2 2 transverse 0 0 -5/16
+JET 0 2 2 phase 0 0 5/8
+JET 0 2 2 total 0 0 13/32
+JET 0 4 2 classical 0 0 -1
+JET 0 4 2 longitudinal 0 0 15/64
+JET 0 4 2 transverse 4157/96 0 1243321/64512
+JET 0 4 2 phase -20192357/470400 0 -1445227883849/79659417600
+JET 0 4 2 total 58981/156800 0 108695062951/79659417600
