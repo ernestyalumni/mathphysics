@@ -21,3 +21,19 @@ these fixed finite-field records. This validation addresses
 the arithmetic in R483 (3). It does not test the
 thermodynamic limit or certify a four-dimensional
 rational reconstruction by itself.
+
+## Corrected independent seal
+
+The initial ARM run stopped on its internal exact
+(D_0G=I) gate before emitting any records. The review
+found that its augmented inversion matrix needed an
+identity on the right. The one-line correction at
+ecf9ab1e was assembled without use of the primary
+outputs, retains the entire gate, and leaves the
+primary source and stream unchanged.
+
+Corrected source SHA-256
+e7de56dae5a09689d40f6ee936c234fce6f8141e865e099ff174f561a54a80be.
+
+Corrected ARM executable SHA-256
+2894025e313fda1caaf8d72bb76da95aeda0214649377a2abcda28b48603295a.
