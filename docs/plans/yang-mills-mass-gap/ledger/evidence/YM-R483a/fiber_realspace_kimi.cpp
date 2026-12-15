@@ -208,6 +208,7 @@ bool invertD0(const Geometry& g, const Field& F,
         std::vector<int> a(T * width, 0);
 
         for (int t = 0; t < T; ++t) {
+            a[t * width + T + t] = 1;
             for (int u = 0; u < T; ++u) {
                 int value = 0;
                 for (int v = 0; v < R; ++v) {
