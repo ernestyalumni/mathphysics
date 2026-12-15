@@ -221,7 +221,7 @@ def verify(dst):
     other=Counter()
     for idx,j,k,w,ids,loops in rows():
         sums[j,k]+=a[idx]*w
-        other[j,k]+=b[idx]*g["cell",j,k,*ids]
+        other[j,k]+=b[idx]*g[("cell",j,k,*ids)]
         count[j,k]+=1
     assert sums==other
     assert sums[1,2]==sums[2,2] and sums[1,4]==sums[2,4]
