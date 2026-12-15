@@ -80,7 +80,7 @@ def solve(L, w, C, K):
                     g = getrow(u).__getitem__
                     for e in lst:
                         W = frozenset(map(g, e[0]))
-                    acc[W] = (W, e[1], e[2])
+                        acc[W] = (W, e[1], e[2])
             res.append(acc)
         return res
 
