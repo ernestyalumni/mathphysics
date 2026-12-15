@@ -5,7 +5,7 @@ import sys
 
 betas = [0.1,0.3,0.6,1.,1.2,1.4,1.6,1.8,2.]
 core = {(b,L,n) for b in betas for L in range(2,7)
-        for n in range(2, min(7,9-L))}
+        for n in range(2, 7 if L<=3 else 9-L)}
 assert __debug__ and len(core)==144 and len(sys.argv)==5
 
 def load(name,select):
