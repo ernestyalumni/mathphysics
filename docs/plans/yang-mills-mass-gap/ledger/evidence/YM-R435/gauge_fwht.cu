@@ -10,6 +10,7 @@
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -556,14 +557,23 @@ void run_stage_i(const Geometry &geometry) {
     }
 }
 
-void run_stage_ii(const Geometry &geometry, bool full) {
-    constexpr int rows = sectors * rows_per_sector;
+constexpr int fourth_rows = sectors * rows_per_sector;
+
+struct FourthResult {
+    std::array<Word, fourth_rows> sums;
+    std::vector<Word> samples;
+    double seconds;
+    std::size_t global_bytes;
+    int shared_bytes;
+};
+
+FourthResult compute_fourth(const Geometry &geometry, bool full, const Modulus &mod) {
+    constexpr int rows = fourth_rows;
     constexpr int batch_size = 128;
     const int dimension = geometry.dimension();
     const int shared_bytes = dimension * sizeof(Word);
     const int sample_size = static_cast<int>(geometry.sample_differences.size());
     const int differences = full ? dimension : sample_size;
-    const Modulus mod(primes.front());
     const auto electric = electric_rows(geometry);
     const auto magnetic = magnetic_coefficients(geometry, true, mod);
     const Word inverse = mod.inverse_size(dimension);
@@ -609,22 +619,50 @@ void run_stage_ii(const Geometry &geometry, bool full) {
     const std::size_t global_bytes = sizeof(Word) * (
         2 * electric.diagonal.size() + magnetic.size() + rows * std::min(batch_size, differences)
     ) + sizeof(int) * sample_size;
-    std::cerr << "stage-ii differences " << differences << " seconds " << seconds
-              << " global-bytes " << global_bytes << " dynamic-shared-bytes "
-              << shared_bytes << '\n';
+    return {sums, full ? std::vector<Word>{} : std::move(results),
+            seconds, global_bytes, shared_bytes};
+}
+
+void run_stage_ii(const Geometry &geometry, bool full) {
+    const Modulus mod(primes.front());
+    const auto result = compute_fourth(geometry, full, mod);
+    const int sample_size = static_cast<int>(geometry.sample_differences.size());
+    const int differences = full ? geometry.dimension() : sample_size;
+    std::cerr << "stage-ii differences " << differences << " seconds " << result.seconds
+              << " global-bytes " << result.global_bytes << " dynamic-shared-bytes "
+              << result.shared_bytes << '\n';
 
     for (int sector = 0; sector < sectors; ++sector) {
         const int row = rows_per_sector * sector;
         if (full) {
             std::cout << "sample cube interacting " << sector << ' ' << mod.p << " all "
-                      << sums[row] << ' ' << sums[row + 1] << '\n';
+                      << result.sums[row] << ' ' << result.sums[row + 1] << '\n';
         } else {
             for (int j = 0; j < sample_size; ++j) {
                 const Word mask = geometry.neutral[geometry.sample_differences[j]];
                 std::cout << "sample cube interacting " << sector << ' ' << mod.p << ' ' << mask
-                          << ' ' << results[row * sample_size + j]
-                          << ' ' << results[(row + 1) * sample_size + j] << '\n';
+                          << ' ' << result.samples[row * sample_size + j]
+                          << ' ' << result.samples[(row + 1) * sample_size + j] << '\n';
             }
+        }
+    }
+}
+
+void run_full_fourth(const Geometry &geometry) {
+    std::array<std::array<Word, fourth_rows>, primes.size()> sums{};
+    for (std::size_t i = 0; i < primes.size(); ++i) {
+        const auto result = compute_fourth(geometry, true, Modulus(primes[i]));
+        sums[i] = result.sums;
+        std::cerr << "fourth prime " << primes[i] << " seconds " << result.seconds
+                  << " global-bytes " << result.global_bytes << " dynamic-shared-bytes "
+                  << result.shared_bytes << '\n';
+    }
+
+    for (int sector = 0; sector < sectors; ++sector) {
+        const int row = rows_per_sector * sector;
+        for (std::size_t i = 0; i < primes.size(); ++i) {
+            std::cout << "fourth cube interacting " << sector << ' ' << primes[i] << ' '
+                      << sums[i][row] << ' ' << sums[i][row + 1] << '\n';
         }
     }
 }
@@ -644,12 +682,17 @@ int main(int argc, char **argv) {
                              option == "--stage-ii-full");
                 return 0;
             }
+            if (option == "--full-fourth") {
+                run_full_fourth(make_geometry("cube", {2, 2, 2}, false));
+                return 0;
+            }
             if (option == "--drop-plaquette") {
                 run_stage_i(make_geometry("cube", {2, 2, 2}, true));
                 return 0;
             }
         }
-        std::cerr << "usage: gauge_fwht [--stage-ii-sample|--stage-ii-full|--drop-plaquette]\n";
+        std::cerr << "usage: gauge_fwht "
+                     "[--stage-ii-sample|--stage-ii-full|--full-fourth|--drop-plaquette]\n";
         return 2;
     } catch (const std::exception &error) {
         std::cerr << "gauge_fwht: " << error.what() << '\n';
