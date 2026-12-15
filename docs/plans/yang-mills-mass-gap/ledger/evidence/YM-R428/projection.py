@@ -79,4 +79,3 @@ if __name__=="__main__":
         scan()
     else:
         reduce(sys.argv[1],sys.argv[2])
-

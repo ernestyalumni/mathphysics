@@ -124,4 +124,3 @@ if __name__=="__main__":
                         if L>2:
                             a,loss=step(a,cap)
                         print(b,ell,cap,L,*stats(a),loss,sep=",",flush=True)
-

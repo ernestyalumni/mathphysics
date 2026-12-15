@@ -160,4 +160,3 @@ int main(int argc,char **argv){
     CHECK(cublasDestroy(h));
 #endif
 }
-

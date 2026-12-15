@@ -61,4 +61,3 @@ Report log Tr(T), log Tr(T^2), log Tr(T^4) of the stride-2 operator,
 the ratio Tr(T^4)/Tr(T^2)^2 and log(lambda0/lambda1)/2. Require all five
 to agree with the direct calculation within 1e-8 absolute at cap 16.
 Record cap 9 differences as diagnostics without a certification claim.
-

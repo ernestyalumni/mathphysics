@@ -42,4 +42,3 @@ S3 beta=1.4 L=32 D=16, lower=0 or interval width>.05.
 Report which widths retain a positive lower endpoint at each beta and D.
 The change in blocking is a follow-up to observed failures, not an independent
 replication of HOTRG or an adjustment to its screen.
-

@@ -59,4 +59,3 @@ breaks continuous symmetry. The grid is the only physical approximation to
 the finite-width transfer here aside from numerical solution. No truncation
 of virtual bonds is used. This gives reference data for testing coarse
 graining. It cannot certify infinite volume, asymptotic scaling or 4D gauge theory.
-

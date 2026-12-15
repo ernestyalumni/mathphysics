@@ -51,4 +51,3 @@ for b in betas:
     if b==2:
         coarse=abs(gap(b,4,3,1)/gap(b,4,3)-1)
         print("P2",coarse,max(angular,coarse)>.01,"P3",width>.10,file=sys.stderr)
-

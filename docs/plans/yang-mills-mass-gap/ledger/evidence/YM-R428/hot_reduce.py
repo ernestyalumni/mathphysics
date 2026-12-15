@@ -32,4 +32,3 @@ for b in betas:
 print("H1",change(a[.1,3,16,4],direct[.1,4,4])<.01)
 print("H2",change(a[2.,3,9,4],direct[2.,4,4])>.01)
 print("H3",change(a[1.4,3,9,32],a[1.4,3,16,32])>.02)
-
