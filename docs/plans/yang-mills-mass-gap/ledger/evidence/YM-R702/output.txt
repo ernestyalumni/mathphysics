@@ -1,0 +1,27 @@
+YM-R702 Gaussian cMERA calibration, free scalar in 1+1D, m = 1, Lambda = 10, M = 10.049875621121
+A. max |f_quadrature - (1/2)log(eps/M)| over 8 momenta: 2.220e-16
+B. energy excess over exact vacuum, modes |k| < Lambda (exact low-mode energy 8.236027914316)
+   closed-form chi on the same quadrature: 4.477e-15
+   bins   2  excess 4.177256e-02  relative 5.072e-03  max|chi_opt - bin avg of Eq.(43)| 3.144e-01
+   bins   4  excess 1.399035e-03  relative 1.699e-04  max|chi_opt - bin avg of Eq.(43)| 3.402e-02
+   bins   8  excess 9.981503e-05  relative 1.212e-05  max|chi_opt - bin avg of Eq.(43)| 1.692e-02
+   bins  16  excess 5.723116e-06  relative 6.949e-07  max|chi_opt - bin avg of Eq.(43)| 3.870e-03
+   bins  32  excess 3.450694e-07  relative 4.190e-08  max|chi_opt - bin avg of Eq.(43)| 1.003e-03
+   bins  64  excess 2.127811e-08  relative 2.584e-09  max|chi_opt - bin avg of Eq.(43)| 2.504e-04
+C. <phi(0)phi(x)>: exact (cosh integral, series/asymptotic) vs cMERA (k grid, sinh grid);
+   tail = leading large-x prediction -cos(Lambda x) Lambda / (2 pi x^2 M^3) for the difference
+   x =  0.5  exact 1.471258647e-01 1.471258647e-01  cMERA 1.473832733e-01 1.473832733e-01  diff +2.5741e-04  tail -1.7791e-03  rel.diff +1.7496e-03
+   x =  1.0  exact 6.700812051e-02 6.700812051e-02  cMERA 6.841090717e-02 6.841090717e-02  diff +1.4028e-03  tail +1.3156e-03  rel.diff +2.0935e-02
+   x =  2.0  exact 1.812677284e-02 1.812677284e-02  cMERA 1.793471643e-02 1.793471643e-02  diff -1.9206e-04  tail -1.5997e-04  rel.diff -1.0595e-02
+   x =  4.0  exact 1.776117612e-03 1.776117612e-03  cMERA 1.837670988e-03 1.837670988e-03  diff +6.1553e-05  tail +6.5359e-05  rel.diff +3.4656e-02
+   x =  8.0  exact 2.331153675e-05 2.331153701e-05  cMERA 2.661216838e-05 2.661216838e-05  diff +3.3006e-06  tail +2.7044e-06  rel.diff +1.4159e-01
+   x = 16.0  exact 5.569486642e-09 5.569486642e-09  cMERA 5.963295242e-06 5.963295242e-06  diff +5.9577e-06  tail +5.9756e-06  rel.diff +1.0697e+03
+D. UV energy excess of modes Lambda < |k| < K (quadrature, closed form)
+   K =    20  2.6242203257  2.6242203257
+   K =    40  71.0367680099  71.0367680099
+   K =    80  903.7755472975  903.7755472975
+E. log-fidelity density -(1/L) log|<cMERA|vac>| with regulator K (two grids)
+   K =     20  0.0365525556  0.0365525556
+   K =    100  4.3387986388  4.3387986388
+   K =   1000  184.8346225806  184.8346225806
+CHECK pass
