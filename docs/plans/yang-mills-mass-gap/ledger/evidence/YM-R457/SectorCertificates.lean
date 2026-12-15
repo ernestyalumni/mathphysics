@@ -15,8 +15,11 @@ theorem collisionScore_add_le {a b c d : ℝ}
     (hba : b ≤ a ^ 2) (hdc : d ≤ c ^ 2) :
     collisionScore (a + c) (b + d) ≤
       collisionScore a b + collisionScore c d := by
-  have hprod : b * d ≤ a ^ 2 * c ^ 2 :=
-    simpa only [mul_comm] using mul_le_mul hdc hba hb (sq_nonneg c)
+  have hprod : b * d ≤ a ^ 2 * c ^ 2 := by
+    calc
+      b * d = d * b := mul_comm b d
+      _ ≤ c ^ 2 * a ^ 2 := mul_le_mul hdc hba hb (sq_nonneg c)
+      _ = a ^ 2 * c ^ 2 := mul_comm _ _
   have hab : 0 ≤ a ^ 2 - b := sub_nonneg.mpr hba
   have hcd : 0 ≤ c ^ 2 - d := sub_nonneg.mpr hdc
   have h₁ : 0 ≤ 2 * a * c * ((a ^ 2 - b) + (c ^ 2 - d)) := by positivity
@@ -92,8 +95,7 @@ theorem normalized_collision_from_blocks (a b c : ℕ → ℝ)
   have hne : B ≠ 0 := ne_of_gt hpos
   rw [show 1 - (A ^ 2 / B - 1) ^ 2 / 2 = collisionScore A B / B ^ 2 by
     unfold collisionScore
-    field_simp
-    <;> ring]
+    field_simp]
   exact div_le_div_of_nonneg_right ((finite_collision_refinement a b ha hb hba n).trans
     (Finset.sum_le_sum fun i _ => hbc i)) (sq_nonneg B)
 
