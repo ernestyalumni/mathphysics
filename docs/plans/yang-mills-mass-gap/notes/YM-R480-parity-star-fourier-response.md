@@ -113,3 +113,17 @@ the exact R479 center Hessian and the R479c large-beta
 correction. The reference Schur term is massless. This
 local fluctuation coefficient does not prove a screening
 term in a continuum action.
+
+## R480a exact Fourier audit
+
+The two CUDA implementations of the direct oriented-face
+reader and the independent Qwen-assisted analytic reader
+on the Mac gave identical 26,112 records over both prime
+fields. They cover every momentum and six amplitudes on
+the side-four and side-eight four-tori. The direct
+grounded projection, gauge-zero, zero-momentum, Walsh
+norm and transverse gates passed. Canonical stream
+SHA-256
+`b840e4d819536126caf124d50c8f06a148d98cd4cd5d5063b9041758d5f06157`.
+The artificial weights in this fixture check the
+normalization and phase conventions of (1).
