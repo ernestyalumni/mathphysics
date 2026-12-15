@@ -441,6 +441,139 @@ $m_{\mathrm{phys}}=c\,\Lambda$ corresponds to a lattice mass
 \end{equation}
 up to powers of $\beta$ from higher loops: exponentially small in $\beta$.
 
+\subsection{The two-loop spacing for \texorpdfstring{$SU(2)$}{SU(2)}}
+For \(SU(2)\) the Wilson coupling in Eq.~\eqref{ym:slope} is
+\(\beta=4/g^2\), and the one-loop slope is
+\(b_*=11/(3\pi^2)\). The two-loop renormalization-group equation adds one
+more term. Write
+\begin{equation}\label{ym:two-loop-beta}
+ \mu\frac{dg}{d\mu}=-b_0 g^3-b_1 g^5+O(g^7),
+\end{equation}
+with the one-loop coefficient already fixed by Eq.~\eqref{ym:beta-function},
+\begin{equation}\label{ym:b0-su2}
+ b_0=\frac{11}{24\pi^2},
+\end{equation}
+and the standard pure-gauge two-loop coefficient at \(N=2\), in the
+conventions used by Meurice \cite{Meurice2026TRG},
+\begin{equation}\label{ym:b1-su2}
+ b_1=\frac{34 N^2}{3(16\pi^2)^2}
+ =\frac{17}{96\pi^4}.
+\end{equation}
+The ratio that appears in the integrated formula is
+\begin{equation}\label{ym:b1-over-b0}
+ \frac{b_1}{2b_0^2}
+ =\frac{17/(96\pi^4)}{2\cdot 121/(576\pi^4)}
+ =\frac{17}{96}\cdot\frac{576}{242}
+ =\frac{17\cdot 6}{242}
+ =\frac{51}{121}.
+\end{equation}
+
+Set \(u=1/g^2\). Then \(du=-(2/g^3)\,dg\), so \(dg/g^3=-du/2\). Divide
+Eq.~\eqref{ym:two-loop-beta} by \(\mu\) and rearrange:
+\begin{equation}\label{ym:dln-mu}
+ d\ln\mu
+ =\frac{dg}{-g^3(b_0+b_1 g^2)}
+ =\frac{du/2}{b_0+b_1/u}
+ =\frac{u\,du}{2(b_0 u+b_1)}.
+\end{equation}
+Split the integrand:
+\begin{equation}\label{ym:split-integrand}
+ \frac{u}{2(b_0 u+b_1)}
+ =\frac{1}{2b_0}\left(1-\frac{b_1}{b_0 u+b_1}\right).
+\end{equation}
+Integrate from a reference scale up to \(\mu\), and define the integration
+constant to be \(\Lambda\):
+\begin{equation}\label{ym:integrated-u}
+ \ln\frac{\mu}{\Lambda}
+ =\frac{1}{2b_0 g^2}
+ -\frac{b_1}{2b_0^2}\ln\frac{b_0}{g^2}
+ +O(g^2).
+\end{equation}
+Since \(\ln(b_0/g^2)=-\ln(b_0 g^2)+2\ln b_0\), the constant \(2\ln b_0\) may
+be absorbed into the definition of \(\Lambda\). Therefore
+\begin{equation}\label{ym:mu-over-lambda}
+ \frac{\mu}{\Lambda}
+ =\exp\Bigl(\frac{1}{2b_0 g^2}\Bigr)\,
+ (b_0 g^2)^{b_1/(2b_0^2)}\bigl(1+O(g^2)\bigr).
+\end{equation}
+The lattice spacing is the cutoff, \(a=1/\mu\), so
+\begin{equation}\label{ym:a-lambda-general}
+ a\Lambda
+ =\exp\Bigl(-\frac{1}{2b_0 g^2}\Bigr)\,
+ (b_0 g^2)^{-51/121}\bigl(1+O(g^2)\bigr).
+\end{equation}
+Now substitute \(g^2=4/\beta\) and \(b_0=11/(24\pi^2)\):
+\begin{align}
+ \frac{1}{2b_0 g^2}
+ &=\frac{1}{2}\cdot\frac{24\pi^2}{11}\cdot\frac{\beta}{4}
+ =\frac{3\pi^2}{11}\,\beta,
+ \label{ym:exponent-check}\\
+ b_0 g^2
+ &=\frac{11}{24\pi^2}\cdot\frac{4}{\beta}
+ =\frac{11}{6\pi^2\beta}.
+ \label{ym:prefactor-check}
+\end{align}
+Hence
+\begin{equation}\label{ym:a-lambda-su2}
+ a\Lambda
+ =\Bigl(\frac{6\pi^2\beta}{11}\Bigr)^{51/121}
+ \exp\Bigl(-\frac{3\pi^2}{11}\,\beta\Bigr)
+ \bigl(1+O(\beta^{-1})\bigr).
+\end{equation}
+The leading exponential agrees with the one-loop law
+Eq.~\eqref{ym:scaling-law}, because \(b_*=11/(3\pi^2)\) and
+\(\beta/b_*=(3\pi^2/11)\beta\). The power of \(\beta\) is the two-loop
+correction. It grows slowly. The exponential still dominates.
+
+Keep a physical length \(L_{\mathrm{phys}}=na\) fixed. Then the number of
+sites on that side is
+\begin{equation}\label{ym:sites-from-a}
+ n=\frac{L_{\mathrm{phys}}}{a}
+ =\frac{L_{\mathrm{phys}}\Lambda}{a\Lambda}.
+\end{equation}
+Equation \eqref{ym:a-lambda-su2} makes \(a\Lambda\) exponentially small as
+\(\beta\) increases, so \(n\) is exponentially large.
+
+Doubling the spacing at fixed \(\Lambda\) means \(a(\beta+\Delta\beta)=2a(\beta)\).
+Using only the exponential, which is the leading change,
+\begin{equation}\label{ym:doubling-ratio}
+ \frac{a(\beta+\Delta\beta)}{a(\beta)}
+ =\exp\Bigl(-\frac{3\pi^2}{11}\,\Delta\beta\Bigr)=2.
+\end{equation}
+Take the logarithm:
+\begin{equation}\label{ym:doubling-shift}
+ -\frac{3\pi^2}{11}\,\Delta\beta=\ln 2,
+ \qquad
+ \Delta\beta=-\frac{11}{3\pi^2}\ln 2.
+\end{equation}
+Since \(\pi^2=9.8696044\ldots\) and \(\ln 2=0.693147\ldots\),
+\begin{equation}\label{ym:doubling-number}
+ \frac{11}{3\pi^2}\ln 2=0.2575118\ldots\simeq 0.258.
+\end{equation}
+Thus doubling \(a\) lowers \(\beta\) by about \(0.258\). Equivalently,
+halving \(a\) raises \(\beta\) by that amount. A continuum extrapolation at
+fixed physical volume therefore moves \(\beta\) by a few tenths and
+multiplies the number of sites by powers of two at each such step.
+
+The same formula gives the number of sites explicitly. Fix \(L_{\mathrm{phys}}=1/\Lambda\) in this scheme so that
+\(n=1/(a\Lambda)\). For illustration, dropping the correction factor in
+Eq.~\eqref{ym:a-lambda-su2} gives
+\begin{align*}
+\beta=2.0&\colon& a\Lambda&=1.25\times 10^{-2},& n&=80,\\
+\beta=2.3&\colon& a\Lambda&=5.91\times 10^{-3},& n&=169,\\
+\beta=2.5&\colon& a\Lambda&=3.58\times 10^{-3},& n&=280,\\
+\beta=2.8&\colon& a\Lambda&=1.67\times 10^{-3},& n&=598,\\
+\beta=3.0&\colon& a\Lambda&=1.01\times 10^{-3},& n&=995.
+\end{align*}
+In four dimensions the lattice has \(n^4\) sites. At \(\beta=2.3\) that is
+about \(8\times 10^8\) sites for a box whose side is \(1/\Lambda\). At
+\(\beta=2.8\) it is about \(1.3\times 10^{11}\) sites. The mass gap, if it
+is a fixed multiple of \(\Lambda\), is the lattice number
+\(m_{\mathrm{lat}}=a m_{\mathrm{phys}}\), which is the same exponentially
+small scale in \(\beta\). The numerical examples use the asymptotic
+two-loop expression at moderate coupling. A quantitative lattice spacing
+assignment there needs scale setting and control of cutoff effects.
+
 \subsection{The existence theorem}
 \begin{definition}\label{ym:def:family}
 A Wilson family for $(m,G,\mathfrak g)$ consists of strictly increasing

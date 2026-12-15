@@ -1424,3 +1424,113 @@ backgrounds provide a useful comparison
 \cite{JaffeRitter2007Curved}; their geometric hypotheses and models
 must not be replaced by an assertion about arbitrary four-manifolds
 or interacting four-dimensional Yang--Mills theory.
+
+\subsection{Osterwalder--Schrader axioms}
+\label{qft:sec:os-axioms-and-gap}
+Let $\mu_{V,\beta}$ be a Euclidean probability measure on a finite lattice
+of volume $V$ at coupling $\beta$. For test functions $f_1,\ldots,f_n$ of
+compact support, the Schwinger function is the moment
+\begin{equation}\label{qft:schwinger-moment}
+ S_n(f_1,\ldots,f_n)
+ =\int \varphi(f_1)\cdots\varphi(f_n)\,\mu_{V,\beta}(d\varphi).
+\end{equation}
+For bounded lattice fields, the finite-volume partition function with
+linear sources is entire in the coupling and sources by uniform convergence
+on compact parameter sets \cite{Meurice2026TRG}. Normalized moments are
+ratios and may have poles at partition-function zeros. The Euclidean
+reconstruction hypotheses concern continuum Schwinger functions and their
+growth as distributions. Finite-volume analyticity in a bare parameter
+does not establish those hypotheses.
+
+The reconstruction theorem of Osterwalder and Schrader uses five
+hypotheses on the infinite-volume Schwinger functions
+\cite{OsterwalderSchrader1973,OsterwalderSchrader1975}. In the numbering of
+\cite{Meurice2026TRG} they are the following statements.
+
+\begin{enumerate}
+\item[\textbf{OS0.}]
+The analyticity used in reconstruction concerns continuation in spacetime
+variables under the Euclidean regularity assumptions. The needed
+distributional boundary values and growth bounds are part of the
+reconstruction problem.
+\item[\textbf{OS1.}]
+The family $\{S_n\}_{n\ge0}$ satisfies the growth estimates in $n$ and in
+the test functions stated in Section~IV of
+\cite{OsterwalderSchrader1975}.
+\item[\textbf{OS2.}]
+For every Euclidean isometry $g$, including reflections,
+\begin{equation}\label{qft:os2}
+ S_n(f_1\circ g^{-1},\ldots,f_n\circ g^{-1})=S_n(f_1,\ldots,f_n).
+\end{equation}
+\item[\textbf{OS3.}]
+For every $F\in\mathcal V_+$,
+\begin{equation}\label{qft:os3}
+ (F,F)_{\rm OS}\ge0,
+\end{equation}
+with the inner product \eqref{qft:os-inner-product}. The quotient
+\eqref{qft:os-hilbert-space} then carries
+\begin{equation}\label{qft:os3-semigroup}
+ T(\tau)=e^{-\tau H},\qquad H=H^*\ge0,\qquad H\Omega=0.
+\end{equation}
+At a fixed lattice regulator, a positive one-step transfer on the physical
+slice has nonnegative eigenvalues. This lattice check permits degeneracy of
+its top eigenvalue. The continuum assertion uses reflection positivity of
+the limiting Schwinger functions.
+\item[\textbf{OS4.}]
+For local observables $A$ and $B$,
+\begin{equation}\label{qft:os4}
+ \lim_{|\mathbf x-\mathbf y|\to\infty}
+ G^c_{A,B}(\mathbf x,\mathbf y)=0,
+\end{equation}
+which is \eqref{qft:clustering-factorization}. The vacuum is then unique.
+The limit does not require a rate.
+\end{enumerate}
+
+The theorem states the implication
+\begin{equation}\label{qft:os-implies-wightman}
+ \text{OS0--OS4}
+ \Longrightarrow
+ \text{a Wightman theory}.
+\end{equation}
+The right-hand side means a Hilbert space, a vacuum vector $\Omega$, a
+self-adjoint Hamiltonian $H\ge0$, unitary Poincaré transformations, and
+local field operators. The Clay statement quoted above asks for
+\eqref{qft:os-implies-wightman} and, in addition, for
+\begin{equation}\label{qft:gap-extra}
+ \operatorname{spec}(H)\subset\{0\}\cup[\Delta,\infty)
+ \quad\text{for some }\Delta>0,
+\end{equation}
+with the mass $m$ of Eq.~\eqref{qft:mass-gap-definition} finite and
+positive. The relativistic free massless scalar provides an example with
+$\operatorname{spec}(H)=[0,\infty)$ and the reconstruction properties
+above. Therefore
+\begin{equation}\label{qft:os-not-sufficient}
+ \text{OS0--OS4}\not\Longrightarrow\text{\eqref{qft:gap-extra}}.
+\end{equation}
+The existence half of the Clay statement uses OS0--OS4. The mass-gap half
+does not follow from them.
+
+On a lattice transfer matrix with $\lambda_0>\lambda_1\ge0$, the gap in
+lattice units is
+\begin{equation}\label{qft:transfer-gap-rate}
+ m_{\mathrm{gap}}=-\log\frac{\lambda_1}{\lambda_0}.
+\end{equation}
+Equations \eqref{qft:gap-implies-euclidean-decay} and
+\eqref{qft:euclidean-decay-implies-gap} are the two directions
+\begin{equation}\label{qft:gap-iff-decay}
+ \eqref{qft:gap-extra}
+ \Longleftrightarrow
+ C_A(\tau)\le K_A e^{-\tau\Delta}
+ \quad\text{for every tested }A\text{ and sufficiently large }\tau,
+\end{equation}
+when the vectors $\psi_A$ span a dense subspace of $\Omega^\perp$ and
+$\Omega$ spans the zero-energy space. The constants $K_A$ may depend on the
+observable. Spatial clustering uses covariance and locality in addition to
+the spectral estimate, as explained above. Equation~\eqref{qft:os4} gives
+a factorization limit without a rate.
+
+OS0 and OS1 control the existence and growth of $S_n$. OS2 is
+\eqref{qft:os2}. OS3 is \eqref{qft:os3} and produces $H\ge0$. The mass gap
+is the additional inequality \eqref{qft:gap-extra}. A finite tensor
+calculation can test a regulator identity. To use it in reconstruction,
+one needs uniform estimates and a justified limit.

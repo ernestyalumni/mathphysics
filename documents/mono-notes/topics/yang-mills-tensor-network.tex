@@ -1,0 +1,449 @@
+\clearpage
+\phantomsection
+\section{From a character expansion to one tensor}
+\label{ym:sec:tensor-network}
+\textit{Source: Liu, Meurice, Qin, Unmuth-Yockey, Xiang, Xie, Yu, and Zou,
+Phys.\ Rev.\ D \textbf{88}, 056005 (2013) \cite{LiuMeuriceEtAl2013},
+the paper cited for the asymmetric recombination in Meurice,
+arXiv:2612.06189 \cite{Meurice2026TRG}.}
+
+A tensor here is a finite or countably indexed array of complex numbers. A
+contraction is a sum over one shared index. The partition function becomes a
+full contraction of these arrays. No field remains in the sum. The transfer
+matrix of Eq.~\eqref{ym:transfer-gap} is one way of grouping the same
+contraction.
+
+\subsection{One tensor at each site, for a spin model}
+Consider the two-dimensional Ising model. A spin
+$\sigma_x\in\{+1,-1\}$ sits at each site $x$ of a square lattice. The energy
+of a nearest-neighbor pair is $-\beta\sigma_x\sigma_y$, so the Boltzmann
+weight of that link is $e^{\beta\sigma_x\sigma_y}$. The partition function is
+the sum of the product of these weights over every spin.
+
+The elementary identity
+\begin{equation}\label{ym:ising-link-split}
+ e^{\beta\sigma_1\sigma_2}
+ =\cosh\beta\sum_{n=0}^{1}
+  \bigl(\sqrt{\tanh\beta}\,\sigma_1\bigr)^{n}
+  \bigl(\sqrt{\tanh\beta}\,\sigma_2\bigr)^{n}
+\end{equation}
+writes the link weight as a sum over a discrete label $n\in\{0,1\}$. Each
+factor depends on only one endpoint. Assign the left factor to the left site
+and the right factor to the right site. At a site $i$ four such factors meet,
+one from each direction. Summing over the two values of $\sigma_i$ produces
+the array
+\begin{equation}\label{ym:ising-tensor}
+ T^{(i)}_{x x' y y'}
+  =f_x f_{x'} f_y f_{y'}\,
+   \delta\bigl(x+x'+y+y'\bmod 2\bigr),
+\end{equation}
+with $f_0=1$ and $f_1=\sqrt{\tanh\beta}$. The four indices are the labels on
+the four half-links leaving the site. The Kronecker condition says that the
+site sum vanishes unless an even number of those labels equal $1$.
+
+Here the spin sum at a site uses probability measure. To recover the
+partition function with counting measure, restore a factor of two per
+site and \(\cosh\beta\) per bond. If two sites share a link, their tensors
+share one index. Writing \(V\) for the number of sites and \(N_b\) for the
+number of bonds, the complete sum gives
+\begin{equation}\label{ym:ising-contraction}
+ Z=2^V(\cosh\beta)^{N_b}\sum_{\text{all shared indices}}
+    \prod_{i} T^{(i)}_{x_i x_i' y_i y_i'}.
+\end{equation}
+The symbol $\operatorname{Tr}$ in this literature means exactly this complete
+sum. The four legs of $T^{(i)}$ are of one kind. A square block of four sites
+is contracted on its four internal legs and leaves a new array of the same
+rank, with each new index a pair of old indices. That is a symmetric
+construction: every direction is treated by the same formula.
+
+The $O(2)$ model is the same pattern with a larger index set. The link weight
+$e^{\beta\cos(\theta_i-\theta_j)}$ has the Fourier expansion
+$\sum_{n\in\mathbb Z} e^{in(\theta_i-\theta_j)} I_n(\beta)$. Collecting the
+characters at one site and integrating $\theta_i$ gives
+\begin{equation}\label{ym:o2-tensor}
+ T^{i}_{n_x n_{x'} n_y n_{y'}}
+ =\sqrt{I_{n_x}(\beta)I_{n_{x'}}(\beta)
+        I_{n_y}(\beta)I_{n_{y'}}(\beta)}\,
+  \delta_{n_x+n_y,\,n_{x'}+n_{y'}}.
+\end{equation}
+Again one array sits at each site, and every leg carries an integer.
+
+\subsection{Why a gauge theory needs two arrays}
+A gauge field does not live at a site. On the lattice it is a group element
+$U_{x,\mu}$ on the oriented link from $x$ to $x+\hat\mu$. The Wilson weight
+depends on the plaquette product
+\begin{equation}\label{ym:tn-plaquette}
+ U_{x,\mu\nu}
+ =U_{x,\mu}U_{x+\hat\mu,\nu}
+  U_{x+\hat\nu,\mu}^{\dagger}U_{x,\nu}^{\dagger}.
+\end{equation}
+The character expansion is therefore an expansion of a function of that
+product, not of a function of two neighboring spins.
+
+Take three-dimensional $\mathbb Z_2$ gauge theory, the smallest case in which
+both arrays appear. A variable $\sigma_\ell=\pm1$ sits on each link. The
+plaquette weight is $e^{\beta\sigma_1\sigma_2\sigma_3\sigma_4}$. The same
+splitting used for the Ising link, now with a fourth root because four links
+share the plaquette, produces a label $n\in\{0,1\}$ on that plaquette. After
+the four factors belonging to one link are collected and the link variable is
+summed, the link carries
+\begin{equation}\label{ym:z2-A}
+ A^{(l)}_{n_1 n_2 n_3 n_4}
+ =\bigl(\tanh\beta\bigr)^{(n_1+n_2+n_3+n_4)/4}
+  \,\delta\bigl(n_1+n_2+n_3+n_4\bmod 2\bigr).
+\end{equation}
+The four indices of $A^{(l)}$ are the plaquette labels of the four plaquettes
+that contain the link $l$. This is the electric array: it records how the
+link variable couples those plaquettes.
+
+The four links around one plaquette must be given the same expansion label.
+That constraint is a second array, attached to the plaquette rather than to
+the link:
+\begin{equation}\label{ym:z2-B}
+ B^{(p)}_{m_1 m_2 m_3 m_4}
+ =\begin{cases}
+    1 & \text{if }m_1=m_2=m_3=m_4,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+This is the magnetic array. The partition function is the contraction of
+every $A$ with every $B$ along the indices they share,
+\begin{equation}\label{ym:z2-Z}
+ Z=(2\cosh\beta)^{3V}
+  \sum \prod_{l} A^{(l)}\prod_{p} B^{(p)},
+\end{equation}
+where $V$ is the number of sites. No $\sigma$ remains. For $U(1)$ the same
+geometry holds with integers instead of bits, and
+\begin{equation}\label{ym:u1-A}
+ A_{n_1\cdots n_{2(D-1)}}
+ =\prod_{i=1}^{2(D-1)} I_{n_i}(\beta)^{1/4}
+  \;\delta\!\left(\sum_{i=1}^{2(D-1)}(-1)^{i+1} n_i\right)
+\end{equation}
+in $D$ dimensions. The fourth root replaces the square root of the spin
+models because four links, not two sites, share one Boltzmann weight. The
+magnetic array $B$ is again the diagonal tensor that forces the four
+plaquette indices to be equal.
+
+\subsection{The asymmetric recombination}
+A spin blocking formula consumes one species of array. A gauge lattice has
+two species, so the formula does not apply until they have been packed into
+one species. The asymmetric packing does this inside each unit cube, without
+adding new arrays.
+
+In a three-dimensional cube, select three links and three plaquettes that
+together have twelve legs pointing out of the cube and no uncontracted index
+inside it. Six of the outward legs come from $A$ tensors and six from
+$B$ tensors. Group the two legs that point in the same lattice direction
+into one combined index, the product state
+\begin{equation}\label{ym:product-state}
+ X=x_1\otimes x_2,\qquad
+ X'=x_1'\otimes x_2',
+\end{equation}
+and likewise for $Y,Y'$ and $Z,Z'$. The contraction of those three $A$'s and
+three $B$'s on their internal indices is a single array of rank six,
+\begin{equation}\label{ym:T6}
+ T_{6}{}_{X X' Y Y' Z Z'},
+\end{equation}
+and
+\begin{equation}\label{ym:T6-Z}
+ Z=(2\cosh\beta)^{3V}
+  \sum \prod_{c} T_{6}^{(c)}.
+\end{equation}
+The product runs over the cubes of the original lattice. Equation
+\eqref{ym:T6-Z} has the same shape as the spin contraction
+\eqref{ym:ising-contraction}.
+
+The construction is asymmetric for a definite reason. In the positive $x$
+direction the combined index $X$ is a pair of legs of an $A$ tensor. In the
+opposite direction the combined index $X'$ is a pair of legs of a $B$
+tensor. The same mismatch holds for $y$ and $z$. The two ends of a line
+through the cube are therefore not interchangeable, even though both are
+called an index of $T_6$. A spin tensor has no such mismatch: all four of
+its legs were produced by the same site sum.
+
+One coarse-graining step in the $x$ direction contracts the facing indices
+of two neighboring copies and forms product states from the uncontracted
+pairs,
+\begin{equation}\label{ym:T6-block}
+ \begin{aligned}
+ &T_{6}'{}_{X X''\,\tilde Y(Y_1,Y_2)\,\tilde Y'(Y_1',Y_2')\,
+            \tilde Z(Z_1,Z_2)\,\tilde Z'(Z_1',Z_2')}\\
+ &\qquad=\sum_{X'}
+    T_{6}{}_{X X' Y_1 Y_1' Z_1 Z_1'}\,
+    T_{6}{}_{X' X'' Y_2 Y_2' Z_2 Z_2'}.
+ \end{aligned}
+\end{equation}
+The new array is again rank six. Repeating the step in $x$, then $y$, then
+$z$ doubles the lattice spacing in every direction. Each step is an equality
+of finite sums. It becomes an approximation only when the combined indices
+are truncated to a finite set.
+
+In four dimensions the same packing uses four $A$ tensors, each with six
+legs, and six $B$ tensors, each with four legs, inside one hypercube. Three
+legs point along each of the four directions. Combining those three legs
+into one index produces one rank-eight array, which is then blocked by the
+four-dimensional spin rule. The opposite faces of the hypercube again belong
+to different species of tensor.
+
+\subsection{What the symmetric alternative changes}
+The $A$ and $B$ arrays separately have no positive-versus-negative mismatch,
+but a block of two plaquettes does not close on $B$ alone. The $A$ tensor on
+the shared link grows two new legs orthogonal to the plaquette. The
+symmetric formulation keeps those legs instead of discarding them. For a
+plaquette in the $xy$ plane one enlarges $B$ to
+\begin{equation}\label{ym:B-tilde}
+ \tilde B_{n_1 n_2 n_3 n_4 z z'}
+  =B_{n_1 n_2 n_3 n_4}\,\delta_{z z'},
+\end{equation}
+and one places at the center of each cube the initial array
+\begin{equation}\label{ym:C-initial}
+ C_{x x' y y' z z'}
+ =\delta_{x x'}\delta_{y y'}\delta_{z z'}.
+\end{equation}
+Blocking then alternates $A$ with $\tilde B$ and $\tilde B$ with $C$. The
+species remain distinct. The asymmetric $T_6$ is the version that matches
+the single-tensor blocking used for spins. The symmetric version is an
+equivalent exact rewriting, not a different physical model.
+
+\subsection{The transfer matrix is a matrix product operator}
+\label{ym:sec:mpo}
+Fix a finite spatial lattice with sites labeled $x=1,\ldots,L$. At each
+site the tensor leg that points in the Euclidean time direction carries an
+index $\alpha_x$ in a set $I$. For the $O(3)$ model, $I$ is the set of
+pairs $(\ell,m)$. For this one-dimensional spatial row the tensor boundary space is the
+tensor product of one copy of $\ell^2(I)$ at each site,
+\begin{equation}\label{ym:slice-hilbert}
+ \mathcal H=\bigotimes_{x=1}^{L}\ell^2(I),
+ \qquad
+ |\alpha\rangle=\bigotimes_{x=1}^{L}|\alpha_x\rangle.
+\end{equation}
+A vector $|\alpha\rangle$ specifies the labels on the open time legs.
+The higher-dimensional gauge construction also carries matrix and
+intertwiner indices. To identify the physical transfer in gauge theory,
+one must impose the site gauge projection on the spatial-link Hilbert
+space and verify the relation between the tensor boundary and that
+physical space.
+
+Between two successive time slices the local tensor at site $x$ still has
+spatial legs. Write those legs $s_x$ and $s_{x+1}$, with the periodic
+identification $s_{L+1}=s_1$. The local array is a number
+\begin{equation}\label{ym:local-W}
+ W^{\alpha_x'}_{\alpha_x}(s_x,s_{x+1})\in\mathbb C.
+\end{equation}
+The lower index $\alpha_x$ is the label on the incoming time leg. The
+upper index $\alpha_x'$ is the label on the outgoing time leg. The two
+arguments $s_x,s_{x+1}$ are the labels on the spatial legs that this site
+shares with its neighbors. On a higher-dimensional spatial slice, the corresponding contraction
+uses a network over the remaining spatial directions. The product formula
+below describes the spatial row.
+
+Define an operator $\mathbb T$ on $\mathcal H$ by contracting every spatial
+leg and leaving the time legs free:
+\begin{equation}\label{ym:mpo-element}
+ \langle\alpha'|\mathbb T|\alpha\rangle
+ =\sum_{s_1,\ldots,s_L}
+  \prod_{x=1}^{L}
+  W^{\alpha_x'}_{\alpha_x}(s_x,s_{x+1}).
+\end{equation}
+The sum is the contraction drawn as a row of vertical lines joined by
+horizontal lines. Equation \eqref{ym:mpo-element} is the statement that
+$\mathbb T$ is a matrix product operator. To see the product, regard the
+spatial indices as the indices of a product of matrices, one matrix at each
+site, whose entries are operators on the local space $\ell^2(I)$:
+\begin{equation}\label{ym:mpo-matrices}
+ \bigl(M_x(s_x,s_{x+1})\bigr)^{\alpha_x'}_{\alpha_x}
+ =W^{\alpha_x'}_{\alpha_x}(s_x,s_{x+1}).
+\end{equation}
+Then
+\begin{equation}\label{ym:mpo-product}
+ \mathbb T
+ =\sum_{s_1,\ldots,s_L}
+  M_1(s_1,s_2)\otimes M_2(s_2,s_3)\otimes\cdots\otimes M_L(s_L,s_1).
+\end{equation}
+Each $M_x(s_x,s_{x+1})$ acts on the factor $\ell^2(I)$ at site $x$. The sum
+over $s_2,\ldots,s_L$ multiplies those matrices along the spatial circle.
+Open boundary conditions in space are the same formula with the first and
+last spatial labels fixed at the trivial representation, rather than summed
+periodically.
+
+\subsection{Partition function and averages are spectral data}
+Assume periodic boundary conditions in time, with $N_\tau$ sites. Stacking
+$N_\tau$ copies of $\mathbb T$ and contracting the time indices is ordinary
+matrix multiplication. The full contraction is the matrix trace
+\begin{equation}\label{ym:tn-transfer}
+ Z=\operatorname{Tr}\bigl(\mathbb T^{N_\tau}\bigr).
+\end{equation}
+In finite dimension suppose $\mathbb T$ is diagonalizable. For an
+infinite-dimensional physical transfer use the compact self-adjoint
+spectral decomposition and assume the relevant powers are trace class.
+Write
+\begin{equation}\label{ym:T-spectral}
+ \mathbb T=\sum_j\lambda_j\,|r_j\rangle\langle\ell_j|,
+ \qquad
+ \langle\ell_i|r_j\rangle=\delta_{ij},
+\end{equation}
+with the sum running over a basis of right eigenvectors $|r_j\rangle$ and
+left eigenvectors $\langle\ell_j|$. Then
+\begin{equation}\label{ym:T-power}
+ \mathbb T^{N_\tau}=\sum_j\lambda_j^{N_\tau}\,|r_j\rangle\langle\ell_j|,
+\end{equation}
+and the trace collapses to a sum of powers,
+\begin{equation}\label{ym:Z-eigen}
+ Z=\sum_j\lambda_j^{N_\tau}.
+\end{equation}
+This is the reduction of the partition function. Every field integral that
+was converted into a tensor contraction has been replaced by
+Eq.~\eqref{ym:Z-eigen}.
+
+An observable inserted on one time slice is an operator $O$ on
+$\mathcal H$. Its expectation in the periodic theory is
+\begin{equation}\label{ym:one-point-trace}
+ \langle O\rangle
+ =\frac{\operatorname{Tr}\bigl(O\,\mathbb T^{N_\tau}\bigr)}
+       {\operatorname{Tr}\bigl(\mathbb T^{N_\tau}\bigr)}
+ =\frac{\sum_{j}\lambda_j^{N_\tau}\,\langle\ell_j|O|r_j\rangle}
+       {\sum_{k}\lambda_k^{N_\tau}}.
+\end{equation}
+The second equality substitutes Eq.~\eqref{ym:T-power} and uses
+$\langle\ell_j|r_k\rangle=\delta_{jk}$. Thus $\langle O\rangle$ is a ratio
+of spectral sums. It depends on $O$ only through the diagonal matrix
+elements $\langle\ell_j|O|r_j\rangle$.
+
+For two operators $A$ and $B$ separated by $\tau$ time steps,
+$1\le\tau\le N_\tau-1$,
+\begin{equation}\label{ym:two-point-trace}
+ \begin{aligned}
+ C(A,B;\tau)
+ &=\frac{\operatorname{Tr}\bigl(A\,\mathbb T^{\tau}\,B\,
+          \mathbb T^{N_\tau-\tau}\bigr)}{Z}\\
+ &=\frac{1}{Z}\sum_{j,k}
+    \lambda_j^{\tau}\,\lambda_k^{N_\tau-\tau}
+    \langle\ell_k|A|r_j\rangle
+    \langle\ell_j|B|r_k\rangle.
+ \end{aligned}
+\end{equation}
+Order the eigenvalues so that $|\lambda_0|\ge|\lambda_1|\ge|\lambda_2|\ge\cdots$.
+If $\lambda_0$ is simple and $|\lambda_0|>|\lambda_1|$, divide numerator and
+denominator by $\lambda_0^{N_\tau}$. For a trace-class positive transfer the excited contribution to the
+one-point trace then tends to zero by summability. The same holds for a
+finite diagonalizable matrix with a simple dominant eigenvalue. Thus
+\begin{equation}\label{ym:infinite-time-one-point}
+ \lim_{N_\tau\to\infty}\langle O\rangle
+ =\langle\ell_0|O|r_0\rangle,
+\end{equation}
+provided the left and right eigenvectors of $\lambda_0$ are normalized by
+$\langle\ell_0|r_0\rangle=1$. The same limit applied to
+Eq.~\eqref{ym:two-point-trace}, with $\tau$ fixed and
+$N_\tau-\tau\to\infty$, leaves the vacuum on the long time arc. Subtracting the vacuum one-point
+product gives the exact connected sum
+\begin{equation}\label{ym:connected-decay}
+ \begin{aligned}
+ &C(A,B;\tau)-\langle A\rangle\langle B\rangle\\
+ &\qquad=
+ \sum_{j\ge1}\Bigl(\frac{\lambda_j}{\lambda_0}\Bigr)^\tau
+ \langle\ell_0|A|r_j\rangle\langle\ell_j|B|r_0\rangle.
+ \end{aligned}
+\end{equation}
+For a positive transfer with simple vacuum the finite-slice energy gap in
+lattice units is
+\begin{equation}\label{ym:gap-from-ratio}
+ m_{\mathrm{gap}}=-\log\frac{\lambda_1}{\lambda_0},
+\end{equation}
+which is Eq.~\eqref{qft:transfer-gap-rate}. The rate of a self-adjoint
+observable's vacuum autocorrelation equals this gap if its centered vacuum
+vector overlaps the first excited eigenspace. Selection rules can yield
+faster decay. Equations
+\eqref{ym:Z-eigen}, \eqref{ym:one-point-trace}, and
+\eqref{ym:connected-decay} are the precise form of the statement that the
+partition function and the averaged observables have been reduced to the
+eigenvalues and eigenvectors of $\mathbb T$.
+
+\subsection{Positivity, a simple largest eigenvalue, and the gap}
+Reflection positivity, OS3 in Section~\ref{qft:sec:os-axioms-and-gap},
+applied to a transfer matrix that implements a Euclidean time step, forces
+every eigenvalue to be nonnegative:
+\begin{equation}\label{ym:os3-eigen}
+ \lambda_j\ge0\qquad\text{for every }j.
+\end{equation}
+Under Eq.~\eqref{ym:os3-eigen} the logarithm in
+Eq.~\eqref{ym:gap-from-ratio} is defined in $[0,+\infty]$, and
+\begin{equation}\label{ym:hamiltonian-from-T}
+ H=-\log(\mathbb T/\lambda_0)
+\end{equation}
+defines a nonnegative self-adjoint generator on the positive spectral
+subspace, with $H|r_0\rangle=0$. Zero transfer modes are omitted from the
+logarithm.
+Equation \eqref{ym:os3-eigen} does not force $\lambda_0>\lambda_1$.
+
+At a fixed finite slice, a simple largest eigenvalue and positivity give
+\begin{equation}\label{ym:os4-eigen}
+ \lambda_0>\lambda_1\ge0.
+\end{equation}
+Equation \eqref{ym:infinite-time-one-point} then says that every one-point
+function converges to the expectation in the single vector $|r_0\rangle$.
+This gives time clustering on the fixed slice. If the top eigenspace
+has several dimensions, the periodic long-time trace samples that whole
+space. Clustering in a selected continuum vacuum requires separate
+control of the limits.
+
+At small $\beta$ the horizontal couplings can be set to zero first. The
+spin transfer matrix is then a tensor product of single-site operators.
+For the two-dimensional $O(3)$ model, expanding around the decoupled
+rotors and restoring the isotropic spatial couplings gives the
+strong-coupling expression in \cite{Meurice2026TRG} for a periodic spatial
+ring of width at least three:
+\begin{equation}\label{ym:o3-strong-gap}
+ m_{\mathrm{gap}}
+ =-\log\frac{\beta}{3}-\frac23\beta+\frac1{15}\beta^2+\cdots.
+\end{equation}
+Restoring the horizontal couplings and sending $\beta$ and $L$ to the
+continuum values is the step that is not given by
+Eqs.~\eqref{ym:Z-eigen}--\eqref{ym:gap-from-ratio}. Those equations hold at
+finite volume whenever $\mathbb T$ is diagonalizable. They become a
+continuum mass gap only when Eq.~\eqref{ym:os4-eigen} survives those limits
+with $m_{\mathrm{gap}}$ bounded below in physical units.
+
+\subsection{Fisher zeros, and when they are polynomial roots}
+Allow the coupling in Eq.~\eqref{ym:Z-eigen} to be complex. A Fisher zero
+is a point \(\beta\in\mathbb C\) at which \(Z(\beta)=0\). The trace powers may cancel at complex coupling. Equal modulus of two
+eigenvalues is neither necessary for a finite sum of several terms to
+vanish nor sufficient for cancellation. For instance
+\(\mathbb T_L(\beta)=e^\beta\operatorname{diag}(1,e^{-1/L})\) has
+\(Z=e^{N_\tau\beta}(1+e^{-N_\tau/L})\) with no zeros, although its
+real transfer gap tends to zero. A zero-free estimate needs additional
+hypotheses linking it to the infrared spectrum.
+
+For the Ising model, Eq.~\eqref{ym:ising-link-split} gives
+\begin{equation}\label{ym:ising-polynomial}
+ Z(\beta)=2^V(\cosh\beta)^{N_b}\,P(\tanh\beta),
+\end{equation}
+where \(N_b\) is the number of bonds and \(P\) is a polynomial with integer
+coefficients. Where \(\cosh\beta\ne0\), a Fisher zero corresponds to
+a root of the polynomial under \(u=\tanh\beta\). At zeros of
+\(\cosh\beta\) one evaluates the analytic continuation of the whole
+expression. The one-coupling calculation is a univariate problem. The degree of \(P\) grows
+with the volume, so the practical tool is a certified univariate solver, for
+example the eigenvalues of the companion matrix computed in interval
+arithmetic. A GPU helps only when that degree is large. It does not change
+the problem into algebraic geometry.
+
+For \(\mathrm{SU}(2)\) the plaquette weight is not a polynomial in \(\beta\).
+Its character coefficients are modified Bessel functions, which are entire
+functions of \(\beta\). The finite-volume partition function is therefore an
+entire function, not a polynomial. A truncated power series is a polynomial
+only after the remainder has been thrown away. Roots of that polynomial can
+move by more than the distance one is trying to measure, unless a bound on
+the remainder is proved. Homotopy continuation and Gröbner bases apply to
+the truncated polynomial. They do not apply to the exact Wilson integral.
+The computation that matches the exact object is a certified bound on an
+entire function, for example an argument-principle count on a contour with
+an explicit truncation error.
+
+A multivariate formulation does appear if every plaquette is given its own
+coupling \(\beta_p\). After extracting the product of the corresponding
+\(\cosh\beta_p\) factors, the \(\mathbb Z_2\) gauge partition function is
+a polynomial in \(u_p=\tanh\beta_p\). The one-coupling problem restricts
+this polynomial to the diagonal. The number \(6n^4\) of plaquettes
+bounds its degree on a four-dimensional periodic cube. The corresponding
+\(\mathrm{SU}(2)\) partition function retains the entire-function
+truncation problem described above.
