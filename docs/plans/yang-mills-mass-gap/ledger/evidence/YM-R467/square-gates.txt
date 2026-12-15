@@ -1,0 +1,3 @@
+prediction b=16 full_oscillator=pass/pass/pass b_cap_ground_rise_ge_1=pass six_b_agreement=pass/pass/pass
+prediction b=32 full_oscillator=pass/pass/pass b_cap_ground_rise_ge_1=pass six_b_agreement=pass/pass/pass
+prediction b=64 full_oscillator=pass/pass/pass b_cap_ground_rise_ge_1=pass six_b_agreement=pass/pass/pass
