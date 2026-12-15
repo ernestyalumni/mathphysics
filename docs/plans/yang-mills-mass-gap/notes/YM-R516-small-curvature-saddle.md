@@ -145,7 +145,7 @@ stability of the induced action and the physical
 infrared estimate still require additional inputs.
 
 For the general background-field method see
-[Bałaban's variational problem](https://doi.org/10.1007/BF01211162)
+[Bałaban's variational problem](https://doi.org/10.1007/BF01229381)
 and the straight-path fiber in the
 [October constructive study, §12.2](https://hexagonmath.org/pdf/2610.00341v5#page=81).
 The proof here concerns this direct copied lift and
