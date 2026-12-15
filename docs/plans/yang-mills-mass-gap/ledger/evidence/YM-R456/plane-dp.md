@@ -52,3 +52,9 @@ implementation also checks the factorial rotor lower bound at even
 area and strict Wilson monotonicity in r on every requested shape.
 These checks validate the finite coefficient formula and do not
 supply a uniform remainder or a continuum gap.
+
+The independent Kimi K3.1 reader was given the formulas, geometry, and
+decision rule. It uses separate indexed bond adjacency and rank-common
+denominators. Keep its raw `CYL CASE L NUM DEN` records, and remove only the
+leading `CYL ` in the comparison. A missing prefix, nonzero exit, missing
+record, or byte mismatch after normalization fails the agreement gate.
