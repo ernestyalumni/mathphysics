@@ -1,0 +1,16 @@
+coverage 0 128 max_relative 0
+estimator 0 raw log_ratio 0 minus 1 plus 1 pooled_var 0 block8_var 0
+chain 0 raw 0 log_ratio 0 within_var 0 half_difference 0
+chain 0 raw 1 log_ratio 0 within_var 0 half_difference 0
+chain 0 raw 2 log_ratio 0 within_var 0 half_difference 0
+chain 0 raw 3 log_ratio 0 within_var 0 half_difference 0
+init 0 raw hot 0 1 1
+init 0 raw cold 0 1 1
+estimator 0 conditional log_ratio 0 minus 1 plus 1 pooled_var 0 block8_var 0
+chain 0 conditional 0 log_ratio 0 within_var 0 half_difference 0
+chain 0 conditional 1 log_ratio 0 within_var 0 half_difference 0
+chain 0 conditional 2 log_ratio 0 within_var 0 half_difference 0
+chain 0 conditional 3 log_ratio 0 within_var 0 half_difference 0
+init 0 conditional hot 0 1 1
+init 0 conditional cold 0 1 1
+pooled_variance_ratio 0 zero

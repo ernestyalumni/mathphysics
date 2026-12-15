@@ -1,0 +1,16 @@
+coverage 4 512 max_relative 4.64599764331e-15
+estimator 4 raw log_ratio -0.462957352467 minus 1.43616213953 plus 2.28172498039 pooled_var 3.88703993412 block8_var 3.59265519901
+chain 4 raw 0 log_ratio -0.201788841426 within_var 3.89607617804 half_difference -0.0523082046642
+chain 4 raw 1 log_ratio -0.395729312263 within_var 4.21127340104 half_difference 0.221057069737
+chain 4 raw 2 log_ratio -0.587154068209 within_var 3.69334351953 half_difference 0.0760064833944
+chain 4 raw 3 log_ratio -0.68250130198 within_var 3.56676306973 half_difference 0.0125946818106
+init 4 raw hot -0.394590428196 1.47670845494 2.19110508645
+init 4 raw cold -0.53054309562 1.39561582412 2.37234487432
+estimator 4 conditional log_ratio -0.528358953613 minus 1.36252945545 plus 2.31104966004 pooled_var 2.34802229016 block8_var 2.31335978946
+chain 4 conditional 0 log_ratio -0.376067666636 within_var 2.27791897982 half_difference -0.107534151822
+chain 4 conditional 1 log_ratio -0.371254925142 within_var 2.57281656147 half_difference -0.0332031083128
+chain 4 conditional 2 log_ratio -0.673528377008 within_var 2.29877640981 half_difference 0.101101848164
+chain 4 conditional 3 log_ratio -0.707638224156 within_var 2.16633551659 half_difference 0.259111653524
+init 4 conditional hot -0.524713047978 1.35859306313 2.29598673235
+init 4 conditional cold -0.531970723354 1.36646584777 2.32611258774
+pooled_variance_ratio 4 0.604064360016
