@@ -193,43 +193,6 @@ def posterior(minus_weight, plus_weight, exponential_bias, description):
     return result
 
 
-def flatten_key(key):
-    if isinstance(key, (tuple, list)):
-        result = []
-        for item in key:
-            result.extend(flatten_key(item))
-        return result
-    if isinstance(key, str):
-        stripped = key.strip()
-        if (
-            len(stripped) >= 2
-            and stripped[0] in "(["
-            and stripped[-1] in ")]"
-        ):
-            stripped = stripped[1:-1]
-        if "," in stripped:
-            return [part.strip() for part in stripped.split(",")]
-    return [key]
-
-
-def coordinate_rows_match(coordinate_tokens, expected_key):
-    components = flatten_key(expected_key)
-    if len(coordinate_tokens) == len(components) and all(
-        scalar_matches(token, component)
-        for token, component in zip(coordinate_tokens, components)
-    ):
-        return True
-
-    # Also accept the single-token coordinate-key spelling if used by R461.
-    if len(coordinate_tokens) == 1:
-        token = coordinate_tokens[0]
-        joined = ",".join(str(component).strip() for component in components)
-        original = str(expected_key).replace(" ", "")
-        if token == joined or token.replace(" ", "") == original:
-            return True
-    return False
-
-
 class TokenLines:
     def __init__(self, text):
         self.lines = [
@@ -384,22 +347,17 @@ class IndependentReader:
             matrix_links = {}
             for expected_key in required:
                 link, link_line = lines.take()
-                if len(link) < 7 or link[0] != "LINK":
-                    fail("expected LINK at line {}".format(link_line))
-                link_id = parse_int(link[1], "LINK ID")
-                if link_id != frame_id:
-                    fail("LINK ID does not match its FRAME ID")
-                payload = link[2:]
-                coordinate_tokens = payload[:-4]
-                quaternion_tokens = payload[-4:]
-                if not coordinate_rows_match(coordinate_tokens, expected_key):
+                if len(link) != 10 or link[0] != "LINK":
+                    fail("expected canonical LINK at line {}".format(link_line))
+                coordinate_key = tuple(parse_int(value) for value in link[1:6])
+                if coordinate_key != expected_key:
                     fail(
                         "LINK rows are not exactly the R461 coordinate-sorted keys "
                         "at line {}".format(link_line)
                     )
                 quaternion = [
                     parse_float(token, "quaternion component")
-                    for token in quaternion_tokens
+                    for token in link[6:10]
                 ]
                 norm = math.sqrt(math.fsum(value * value for value in quaternion))
                 if abs(norm - 1.0) > 1.0e-8:

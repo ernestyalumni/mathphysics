@@ -16,3 +16,11 @@ reader now parses finite beta and compares its binary64 value to
 the identical pinned R461 value. This only matches the declared
 serialization convention. The values, data, RNG replay, and
 gate tolerance are unchanged.
+
+A third parser mismatch treated the first coordinate in a LINK
+row as an added frame ID. The design deliberately reuses the
+R461 LINK layout. Check exactly five coordinate/direction
+tokens after LINK, compare to the pinned geometry order, and
+read the four quaternion components. The surrounding FRAME and
+END continue to validate the frame ID. Neither posterior
+computation nor Philox replay was changed.
