@@ -37,9 +37,9 @@ def load(path):
 
 def test_traces(table):
     centers = tuple(product((0, 1), repeat=3))
-    require(all(table["dimension", *bits] == 4 for bits in centers), "center dimensions")
+    require(all(table[("dimension", *bits)] == 4 for bits in centers), "center dimensions")
     for period in (1, 2, 6):
-        parts = [F(table["sector", *bits, period]) for bits in centers]
+        parts = [F(table[("sector", *bits, period)]) for bits in centers]
         require(all(part > 0 for part in parts), "positive sector traces")
         require(sum(parts) == F(table["full", period]), "full trace sector sum")
 
@@ -120,7 +120,7 @@ def enclosed(value, bounds):
 
 
 def test_moments(table):
-    one, a = Q(1), Q(F(497, 128), -F(75, 128))
+    a = Q(F(497, 128), -F(75, 128))
     d = a * a
     lam = Q(F(25, 64), F(3, 64))
     norm = power(Q(82, -8), 2)
