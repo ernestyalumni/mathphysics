@@ -83,6 +83,17 @@ The coefficient norm and the negative-energy atom contribution
 \]
 at fixed \(z_*>1\). The exponent in the second line is positive. To see
 this, \(\cosh(\log z_*)=(z_*+z_*^{-1})/2 < 2z_*-1\) for \(z_*>1\).
+A fixed \(z_*\) models a negative energy difference of increasing
+magnitude when the physical time step scales as \(1/n\). For a fixed
+negative physical energy difference use instead \(z_*=e^{a/n}\)
+with \(a>0\) fixed. Then \(z_*^{-n}=e^{-a}\), and
+\(2z_*/z_g-1=1+2(a+2)/n+O(n^{-2})\). In this case
+\[
+ \log\mathcal A_n
+ =\log\varepsilon+4(\sqrt{a+2}-1)\sqrt n+O(1).
+\]
+The thermal contribution has root-exponential growth at fixed
+negative energy and fixed atom weight.
 
 For the unshifted fixture put \(W=DX\), which always has the
 Gamma distribution of shape 8 and rate 1. The true shell probability
