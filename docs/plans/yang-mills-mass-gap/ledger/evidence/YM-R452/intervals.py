@@ -6,7 +6,7 @@ import hashlib
 import sys
 from fractions import Fraction
 from itertools import combinations, permutations, product
-from math import isqrt
+from math import isqrt, prod
 from pathlib import Path
 from typing import NamedTuple
 
