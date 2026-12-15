@@ -121,3 +121,25 @@ R483b makes both the saddle and its coercivity uniform
 on that set. A follow-up would require derivative
 control for the normalized Gibbs integral on this family,
 rather than taking derivatives of (8) without a bound.
+
+## Antecedents
+
+Chatterjee, *The leading term of the Yang–Mills free
+energy*, J. Funct. Anal. 271 (2016), 2944–3003,
+Theorem 2.1 and §4, proves the leading Gaussian weak-coupling
+free-energy asymptotic for unconditioned (U(N)) boxes.
+The proof also uses separated blocks and localized Gaussian
+approximations. Equation (8) here addresses the SU(2)
+straight-path conditional fiber over small coarse fields and
+uses uniform coercivity about the constrained stationary field.
+[Chatterjee, arXiv:1602.01222](https://arxiv.org/html/1602.01222)
+
+The group-valued block fiber with product Haar, global
+coercivity relative to a reconstructed field, and bounds on
+its conditional partition were established in dimension four
+by Bhattacharjee, Bhattacharya, Lockwood and Romanov,
+arXiv:2610.00341v5, §12.2, Theorems 12.21 and 12.23.
+The comparison in (8) uses the full Hessian at the stationary
+field as its determinant reference. The composition obstruction
+for this straight-path map in their Proposition 12.24 also
+applies to (8). [Source, v5, §12.2](https://hexagonmath.org/pdf/2610.00341v5#page=81)
