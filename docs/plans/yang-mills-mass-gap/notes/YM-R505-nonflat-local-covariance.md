@@ -188,7 +188,7 @@ enlarged constant. The cutoff is removed in this
 bound before any temporal limit. Geometry requires
 fine extents at least four and even.
 
-In the time-static setting the even-plane observable
+In the time-static setting in dimension at least three, use the even-plane observable
 \(\min\{1,\beta(1-\tau(V_e(u_e^*)^{-1}))\}\) is
 gauge invariant in the rooted frame and has principal
 chart Lipschitz constant at most \(\sqrt{2\beta}\).
@@ -204,7 +204,7 @@ as R501. Its marked weight below any fixed rate
 The fixed physical coarse-step conversion multiplies
 the rate threshold by the coarse time spacing as in
 R488. If \(A_s\) is bounded the prefactor is uniform.
-For \(A_s=O(\beta)\) the polynomial prefactor still
+For \(A_s\le c_*\beta\) the polynomial prefactor still
 allows an exponential bound at any fixed interior
 rate. Arbitrary time-dependent fixed backgrounds
 have no translation-invariant transfer assertion in
