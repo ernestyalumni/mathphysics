@@ -136,3 +136,17 @@ These extend the research agenda, not the Millennium prize conditions. [Roadmap]
 R14 has four kernel-checked lemmas and exact controls. Its open task is the finite-to-continuum identification of vacuum moments along a calibrated sequence. A03's independent Codex pass is frozen in the tracker pending the blind Claude pass. [R14](notes/YM-R14-phase-gap.md) · [A03](notes/YM-A03-spec-redteam-codex.md).
 
 R21 has a kernel-checked wider conditional F03 criterion. R22 supplies a certified truncation budget and a finite contraction target. R23 supplies a continuous SU(2) strong-coupling example, with the operator comparison awaiting independent review as a whole. The weak-coupling seed remains open. [R21](notes/YM-R21-wider-short-side-seed.md) · [R22](notes/YM-R22-positive-truncation.md) · [R23](notes/YM-R23-continuous-cube.md).
+
+## Literature priority check and follow-ups — 14 December 2026 UTC
+
+[YM-L01](notes/YM-L01-literature-priority-check.md) compares seven result groups of the program with the September–December 2026 record. The note is an **unreviewed draft** by one model family (Grok). Follow-up items below are unclaimed.
+
+| ID | Title | Tier | Status | Depends on |
+|---|---|---|---|---|
+| YM-L01r | Cross-family review of YM-L01, with Google Scholar and INSPIRE citation searches | T2–T3 | ready | — |
+| YM-L02 | Read Sessford Thm 5.8 and Bhattacharjee et al. continuum step against C78, A07/A08 and R119 | T3 | ready | — |
+| YM-L03 | Compare R107 side by side with Misumi arXiv:2612.00849 and Shiori Rin; confirm whether θ equals ρ; R107 should cite both | T3 | ready | — |
+| YM-L04 | Gauge–Higgs check on R112: locate where its proof relies on pure SU(2) center symmetry | T3 | ready | — |
+| YM-L05 | Find the date and dimension of Sussman–Alpöge "Theorem BH" | T2 | ready | — |
+| YM-L06 | Update R113 and R122 to point to YM-L01 | T1 | ready | YM-L01r |
+| YM-L07 | Retrieve Preprints.org 202611.1282 and Hexagon 2610.00341 (scripted fetches returned no usable text) | T2 | ready | — |

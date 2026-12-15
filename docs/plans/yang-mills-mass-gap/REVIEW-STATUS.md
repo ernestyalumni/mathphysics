@@ -63,6 +63,8 @@ Reviews made on December 6 at the request of the principal investigator of that 
 
 ## Not reviewed
 
+**Pending cross-family review:** YM-L01 (literature priority check, December 14; authored by Grok, needs review by another model family before any verdict is relied on).
+
 **Unattended literature drafts of December 10 with partial source coverage:** YM-R07 (literature table; partial), YM-R113 (place of the program's statements in the literature; partial), YM-R122 (where YM-R118 and YM-R119 stand in the literature). Their original headers predate the sample review. Consult the review for its exact coverage. The three literature drafts now have a bounded primary-source review in YM-R122r. Their remaining quotations and any claim of novelty are open. The reading guide has not received a full review.
 
 Every other note that entered with the gathering of December 9 and 10, in particular: YM-R67, YM-R68, YM-R69, YM-R72, YM-R74, YM-R75, YM-R76, YM-R77, YM-R78, YM-R80, YM-R82, YM-R82a; the fixed-box line YM-R83 to YM-R83k; YM-R84, YM-R84b, YM-R85, YM-R87, YM-R87b, YM-R90; the criteria in terms of correlations YM-R91, YM-R91b, YM-R92, YM-R94, YM-R94b, YM-R97, YM-R100, YM-R101, YM-R101b, YM-R101c, YM-R102, YM-R102b, YM-R105 (those marked kernel-checked were checked by their author; no isolated replay was made here, except for YM-R106); YM-R98, YM-R99; YM-G03d, YM-G03e; the measurements and designs YM-N09e, YM-N10, YM-N11b, YM-N12, YM-N12b, YM-N12c, YM-N15 (shelved); YM-R108, YM-R109v, YM-R110; and the assessment `YM-PI-2026-12-08-second-pi.md`. Their own labels apply ("conjectured" for a paper proof that nobody else has checked).
