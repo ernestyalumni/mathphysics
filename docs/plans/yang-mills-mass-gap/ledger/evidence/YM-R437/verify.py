@@ -17,9 +17,12 @@ def read_baseline(path):
         parts = row.split()
         if parts[:2] != ["sector", "cube"]:
             continue
-        _, _, coupling, sector, mode, dim, _, z2, p0, other, marked = parts
+        _, _, coupling, sector, mode, dim, _, z2, p0, reject, marked = parts
         require(mode == "integer" and dim == "16384", "wrong baseline format")
-        require(int(z2) == int(p0) + int(other), "wrong baseline partition")
+        retained_once = int(z2) - int(reject)
+        require(0 <= int(p0) <= retained_once <= int(z2), "wrong baseline retention")
+        if coupling == "free":
+            require(int(p0) == retained_once, "free repeated and one-time retention differ")
         sectors[coupling, int(sector)] = tuple(map(int, (z2, p0, marked)))
     require(len(sectors) == 16, "missing Stage I baseline records")
     return sectors
