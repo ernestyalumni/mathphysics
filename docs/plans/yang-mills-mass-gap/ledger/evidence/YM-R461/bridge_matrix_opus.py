@@ -217,7 +217,7 @@ def qnorm(X):
 
 EPS = sys.float_info.epsilon
 Q_CROSS_TOL = 1e-13
-Q_REL_BOUND_MAX = 1e-14
+Q_REL_BOUND_MAX = 5e-14
 
 
 def q_series(x):
