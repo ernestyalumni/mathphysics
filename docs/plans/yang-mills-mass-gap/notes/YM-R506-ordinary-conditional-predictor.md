@@ -179,8 +179,8 @@ unconditioned transfer on a fixed transverse torus
 large enough for the patch. Place the real residual
 \(f-F_Q(W)\) in one time slab entirely on the future
 side of an even fine-time cut and use its time reflection
-for the opposite slab. Shift by \(k\) coarse-time steps
-between those marked slabs, using an even coarse reflection
+for the opposite slab. Leave \(k\) empty coarse-time steps
+between those marked slabs, using a coarse-grid reflection
 placement so that the straight observation map is
 preserved. For negative-time and translated reflected
 marks at sufficiently separated positions, the reflected
@@ -201,8 +201,16 @@ bounded future word. Subtract the finite-period mean
 and take the temporal vacuum limit along periods
 containing both slabs. This uses the positive compact
 transfer and its simple vacuum as in R471/R488, now for
-the ordinary law. The finite estimate (4) is still
-valid at all those periods. The limit has positive
+the ordinary law. For a real mark with kernel \(B\)
+spanning \(\ell\) coarse steps, the ordinary numerator is
+\(\operatorname{Tr}(B^*K^k B K^{M-2\ell-k})\)
+up to orientation, with denominator \(\operatorname{Tr}K^M\).
+Center the mark by replacing \(B\) by \(B-m_M K^\ell\)
+for the finite-period mean \(m_M\).
+The vacuum vector is
+\(\lambda_0^{-\ell}(B-m_{\rm vac}K^\ell)\psi_0\).
+Reflect the original predictor including its tree choice.
+The estimate (4) still holds. The limit has positive
 spectral measure \(\mu_r\) for the centered residual on
 the vacuum-normalized coarse-step transfer, with
 \(x=-\log t\) for its transfer ratio \(t\). Hence
@@ -218,8 +226,8 @@ fixed coarse rate. For physical energy \(\Lambda\) and
 fine spacing \(a\), its threshold is \(h=2a\Lambda\).
 The statement compares the two marks embedded in the
 same future slab. If the embedding entails an additional
-time shift \(O(aR)\), its effect on a fixed finite
-physical band tends to zero when \(aR\to0\).
+time shift \(O(aR)\), the semigroup factor of the identical insertion tends to one
+on a fixed finite physical band when \(aR\to0\).
 
 The ordinary conclusion isolates the coarse predictor
 as the remaining part of this observable. It is a
