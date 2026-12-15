@@ -1,13 +1,15 @@
 # YM-R506. A local coarse predictor in the ordinary Wilson law
 
 Consider the ordinary neutral SU(2) Wilson law on a
-rectangular periodic lattice in dimension three or four.
+rectangular periodic lattice in dimension three or four, with
+even fine extents at least four.
 Use the exact straight factor-two coarse observations
 \(W\). The one-face curvature tail of R83d, the
 free-coordinate coercivity of R483b, and the local
 weighted covariance estimate in R501 are inputs.
 
-A bounded local gauge-invariant fine observable admits a
+A bounded local gauge-invariant fine observable with a uniform
+chart Lipschitz bound admits a
 coarse-only local predictor. The residual is almost
 orthogonal to every bounded observable outside its fine
 patch, including observables of the whole coarse field.
