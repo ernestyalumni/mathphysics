@@ -1,0 +1,84 @@
+{
+  "beta": 0,
+  "block_variance": {
+    "1": {
+      "blocks": 4096,
+      "length_times_variance": 0.0
+    },
+    "8": {
+      "blocks": 512,
+      "length_times_variance": 0.0
+    },
+    "16": {
+      "blocks": 256,
+      "length_times_variance": 0.0
+    },
+    "32": {
+      "blocks": 128,
+      "length_times_variance": 0.0
+    },
+    "64": {
+      "blocks": 64,
+      "length_times_variance": 0.0
+    },
+    "128": {
+      "blocks": 32,
+      "length_times_variance": 0.0
+    },
+    "256": {
+      "blocks": 16,
+      "length_times_variance": 0.0
+    }
+  },
+  "cell": 0,
+  "dimension": 2,
+  "maximum_reader_error": 0.0,
+  "means": {
+    "first_scalar_fourth": 0.12136492819761903,
+    "first_scalar_squared": 0.2463580848570204,
+    "response": 0.0,
+    "score": 0.0,
+    "tangent": 0.0
+  },
+  "paired_frames": 4096,
+  "predictions": {
+    "haar_fourth": true,
+    "haar_second": true
+  },
+  "replica_response_quarters": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "response_halves": [
+    0.0,
+    0.0
+  ],
+  "response_quarters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}
