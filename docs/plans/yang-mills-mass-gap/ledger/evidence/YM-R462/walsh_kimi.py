@@ -254,7 +254,7 @@ def solve_row(tag, primitive_box, group_data, central_B):
                 else:
                     lo += weight * primitive_hi
                     hi += weight * primitive_lo
-            if j == 0 and lo < 0:
+            if lo < 0:
                 lo = F0
             intervals.append((lo, hi))
 
