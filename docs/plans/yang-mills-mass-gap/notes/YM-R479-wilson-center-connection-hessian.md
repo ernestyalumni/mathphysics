@@ -211,14 +211,14 @@ one-center block calculation, with no cutoff-uniform claim.
 
 The directed positive-series computation enclosed all 32 channel
 values. The maximum interval width was below
-(4.74	imes10^{-34}). Both RTX devices produced identical
+\(4.74\times10^{-34}\). Both RTX devices produced identical
 64 angular rows. The Mac Bessel-based reader's 64 rows and eight
 independent d=2 character values agreed with the bounds within
 the registered allowance. The largest actual distance from
-a bound was (7.38	imes10^{-15}). The small-coupling
+a bound was \(7.38\times10^{-15}\). The small-coupling
 coefficient and high-coupling positivity gates passed.
 
-For example, at (\beta=8) in four dimensions, the central
+For example, at \(\beta=8\) in four dimensions, the central
 stiffnesses in A, B, C order are approximately
 (7.5283787888291,7.5178955588356,7.5039790874115).
 The two-dimensional square-channel value there is
