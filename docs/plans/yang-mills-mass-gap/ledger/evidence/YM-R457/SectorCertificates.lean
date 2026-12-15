@@ -8,7 +8,7 @@ open Finset
 namespace YMFormal
 
 /-- Scalar fourth-trace lower score from first and second block moments. -/
-def collisionScore (a b : ℝ) : ℝ := b ^ 2 - (a ^ 2 - b) ^ 2 / 2
+noncomputable def collisionScore (a b : ℝ) : ℝ := b ^ 2 - (a ^ 2 - b) ^ 2 / 2
 
 theorem collisionScore_add_le {a b c d : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
@@ -16,7 +16,7 @@ theorem collisionScore_add_le {a b c d : ℝ}
     collisionScore (a + c) (b + d) ≤
       collisionScore a b + collisionScore c d := by
   have hprod : b * d ≤ a ^ 2 * c ^ 2 :=
-    mul_le_mul hba hdc hb (sq_nonneg a)
+    simpa only [mul_comm] using mul_le_mul hdc hba hb (sq_nonneg c)
   have hab : 0 ≤ a ^ 2 - b := sub_nonneg.mpr hba
   have hcd : 0 ≤ c ^ 2 - d := sub_nonneg.mpr hdc
   have h₁ : 0 ≤ 2 * a * c * ((a ^ 2 - b) + (c ^ 2 - d)) := by positivity
@@ -57,7 +57,7 @@ theorem finite_collision_refinement (a b : ℕ → ℝ)
     have hsumB : 0 ≤ ∑ i ∈ range n, b i := Finset.sum_nonneg fun i _ => hb i
     exact (collisionScore_add_le hsumA hsumB (ha n)
       (sum_second_le_first_sq a b ha hba n) (hba n)).trans
-      (add_le_add_right ih _)
+      (add_le_add ih le_rfl)
 
 /-- An upper bound on normalized collision gives an upper bound on purity. -/
 theorem purity_backward_upper {p u : ℝ}
@@ -79,6 +79,24 @@ theorem purity_backward_upper {p u : ℝ}
   have hcancel : p * (1 / p) = 1 := by field_simp
   exact (mul_le_mul_of_nonneg_left hbound hp.le).trans_eq hcancel
 
+/-- A bounded fourth block moment lifts to the normalized full collision. -/
+theorem normalized_collision_from_blocks (a b c : ℕ → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)
+    (hba : ∀ i, b i ≤ (a i) ^ 2) (hbc : ∀ i, collisionScore (a i) (b i) ≤ c i)
+    (n : ℕ) (hpos : 0 < ∑ i ∈ range n, b i) :
+    1 - (((∑ i ∈ range n, a i) ^ 2) / (∑ i ∈ range n, b i) - 1) ^ 2 / 2 ≤
+      (∑ i ∈ range n, c i) / (∑ i ∈ range n, b i) ^ 2 := by
+  let A := ∑ i ∈ range n, a i
+  let B := ∑ i ∈ range n, b i
+  change 1 - (A ^ 2 / B - 1) ^ 2 / 2 ≤ (∑ i ∈ range n, c i) / B ^ 2
+  have hne : B ≠ 0 := ne_of_gt hpos
+  rw [show 1 - (A ^ 2 / B - 1) ^ 2 / 2 = collisionScore A B / B ^ 2 by
+    unfold collisionScore
+    field_simp
+    <;> ring]
+  exact div_le_div_of_nonneg_right ((finite_collision_refinement a b ha hb hba n).trans
+    (Finset.sum_le_sum fun i _ => hbc i)) (sq_nonneg B)
+
 example : (4 / 5 : ℝ) = 1 / (1 + Real.sqrt (2 * (1 - 31 / 32))) := by
   have hs : Real.sqrt (2 * (1 - 31 / 32)) = (1 / 4 : ℝ) := by
     rw [show (2 * (1 - 31 / 32) : ℝ) = (1 / 4 : ℝ) ^ 2 by norm_num,
@@ -89,5 +107,6 @@ example : (4 / 5 : ℝ) = 1 / (1 + Real.sqrt (2 * (1 - 31 / 32))) := by
 #print axioms collisionScore_add_le
 #print axioms finite_collision_refinement
 #print axioms purity_backward_upper
+#print axioms normalized_collision_from_blocks
 
 end YMFormal
