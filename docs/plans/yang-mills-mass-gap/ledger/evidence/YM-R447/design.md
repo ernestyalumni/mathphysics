@@ -1,0 +1,22 @@
+# YM-R447. Registered finite exact validation of the 4D twist lift
+
+## Inputs and exact transfer checks
+
+Use pure \(\mathbb Z_2\) gauge action on the five periodic 4D basic shapes with lengths sorted in \(\{1,2\}\). Use integer plaquette weights \(c_0\pm c_1\) with case A \(c_0=16,c_1=1\), case B \(c_0=3,c_1=1\), and the constant-weight case Z \(c_0=2,c_1=0\). All variables have normalized counting Haar. Place each of the six independent plaquette twists at the pair seam coordinates \(x_i=L_i-1,x_j=L_j-1\), with the other coordinates unrestricted. Include all 64 twists in lexicographic binary bit order assigned to planes \(01,02,03,12,13,23\), least-significant bit first. Emit one row CASE L0 L1 L2 L3 MASK Z per case, sorted shape and increasing mask. Emit exact integer decimal Z. Cases in order A, B, Z.
+
+The primary transfer oracle uses a separate basis of even spatial electric flows split into 8 center-flux sectors. At each shape use coordinate zero as the time axis. The electric eigenvalue of flow x is \(c_0^{E-|x|}c_1^{|x|}\). Form the magnetic coefficients \(m_v\) on the neutral character group by multiplying the individual spatial face factors, with the correct magnetic stack signs and collapsed-face incidence multiplicities. For time length one use \(m_0\sum_{x\in e}d_x\); for time length two use \(\sum_v m_v^2\sum_{x\in e}d_xd_{x\oplus v}\), with an exact XOR autocorrelation if needed. Apply electric signs only in the final three-sector-character sum.
+
+The independent oracle uses the spatial configuration quotient fixed on a spanning tree. For a spatial quotient difference r, average \(\prod_{\ell=1}^E(c_0+c_1(-1)^{r_\ell+(\partial g)_\ell})\) over the site gauges g with one root held fixed. Call the resulting unscaled temporal field kernel \(K(r)\). Let \(M(x)\) be the product of spatial face weights evaluated on quotient state x with the prescribed magnetic twists. Let \(\tau\) be the quotient group representative of the three commuting temporal cut shifts prescribed by the electric twist pattern. With \(H\) the size of the quotient, use
+\[
+        Z_1=\frac{K(\tau)}H\sum_x M(x),\qquad
+        Z_2=\frac1{H^2}\sum_{v}K(v)K(v+\tau)\sum_x M(x)M(x+v).
+\]
+The second exact autocorrelation may use an unnormalized Walsh transform. The normalization includes the gauge average separately from the quotient average. The independent code may choose a different spanning tree and use direct enumeration for small shapes. Both methods must preserve physical loops with length-one coordinate incidences instead of deleting indexed plaquettes. Require all values integral and strictly positive.
+
+## Decision and control
+
+Freeze both programs and the arithmetic reducer before generating data. Compare all \(3\cdot5\cdot64=960\) exact rows. Pilot may compare first and last shapes only and save timings; allow 180 seconds and <1 GiB per CPU for pilot. For a reasonable matched pilot, use the complete finite dataset under a separate low-priority 20-minute cap. A GPU acceleration is optional and separately registered if needed.
+
+At shape \(1^4\), \(Z=\prod_{i<j}(c_0+(-1)^{z_{ij}}c_1)\) exactly. In case Z, \(Z=2^{6\prod_iL_i}\) at every shape and twist, and the lift gives partition ratio one. Test an intentional swapped-plane mapping on \((1,1,2,2)\) using the inequivalent planes 01 and 23. Such a mutant cannot pass cases A or B. Test the untouched Fourier update using eight rank-one magnetic blocks with equal multiplicities of traces \(9/8,7/8\), assigned by a single character. The original coefficient is \(1/8\) and after untouched doubling \(16/65\). This should reject a replacement by any simple squaring rule with the touched-mode factor \(q=8\). The period-one physical \(SU(2)\) analog is described separately in the note.
+
+Apply the rational lift, using all 16 oriented basic boxes reconstructed from the five sorted shapes by stable axis relabeling of the twists. Preserve positivity and domain tests. Report (i) the lower bound on \(e^{-\Delta(2)}\) using resolved Fourier bounds, (ii) the lower bound obtained by using only the ordinary and center-averaged partitions, and (iii) the lower bound on the last-leg purity with time length two and spatial sides four when available. A value at least \(0.99\) for (i) in case A and no \(1/45\) defect certificate in case B are prespecified predictions. Failure of a prediction or of the recursion domain is an outcome rather than a reason to change the input. The test is an exact finite-group calibration and does not transfer a value to \(SU(2)\).
