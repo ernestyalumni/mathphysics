@@ -17,7 +17,7 @@ absolute recomposition difference is \(1.990\cdot10^{-13}\).
 The primary \(d=4,\beta=8\) prediction of at most 1.7343
 fails, as does the stretch target below one. The high-beta
 variance and half-mean gates pass. The \(d=4,\beta=8\)
-link window had 164 free-link occurrences in the cutoff
+link window had 185 free-link occurrences in the cutoff
 shoulder out of 2,949,120, and none in the exterior.
 The \(d=4,\beta=32,128\) windows stayed on the plateau on
 all replayed fields. The lack of variance improvement at
