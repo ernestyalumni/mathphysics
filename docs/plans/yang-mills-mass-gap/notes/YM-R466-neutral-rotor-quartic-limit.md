@@ -158,16 +158,29 @@ the projected kinetic inequality is
 This follows by differentiating f and using the uniform
 Gaussian derivative bound. Choose \(\epsilon\to0\)
 slowly enough that \(h^2/\epsilon=o(h^{4/3})\).
-The fast orthogonal mass costs at least ch. It tends to
-zero on each fixed low spectral span. The slow lower form
-on f is the rescaled (2), up to relative o(1) and the
-additive \(o(h^{4/3})\), by the multiplicative V0 bound
-and the rescaling \(Y=h^{1/3}y\). The exact center cut
-invariance identifies the projections on all eight charts,
-so the even sector has one copy of (2). The covariance
-of the fast positive Gaussian under global rotations
-places f in the adjoint-invariant subspace. The map is an
-asymptotic isometry on each fixed low span. Min-max then
+Retain the baseline \(he_*\|\psi\|^2\) on the *entire* low
+spectral span before subtracting it. Each piece of the
+partition-of-squares, including every fixed-chart and
+Y-exterior region, supplies this baseline on its own norm.
+On an inner patch the relative form controls the projected
+quartic form after the rescaling \(Y=h^{1/3}y\), plus a
+positive fast orthogonal cost at least ch times its mass.
+The exterior pieces have further costs at least
+\(ch^{1+\gamma}\) on the Y-exterior mass and ch on the
+fixed-chart exterior mass. All negative errors after the
+global subtraction are \(o(h^{4/3})\|\psi\|^2\).
+The exponential X discard is absorbed in this error. In
+particular none of the baseline is estimated by the projected
+norm alone.
+
+The exact center invariance identifies the eight local
+projected maps by unitary translation. Normalize one local
+map by \(\sqrt 8\), so its squared norm and quartic form are
+the sums over all charts. The lost fast and exterior norms
+tend to zero on each fixed low spectral span by the relative
+form estimate. The covariance of the fast positive Gaussian
+under global rotations places f in the adjoint-invariant
+subspace. The resulting one-copy map is an asymptotic isometry on each fixed low span. Min-max then
 gives the comparison from below with multiplicity.
 
 For the upper bound choose any fixed finite family of
