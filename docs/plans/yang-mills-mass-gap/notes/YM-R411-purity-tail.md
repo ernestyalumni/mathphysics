@@ -55,7 +55,7 @@ For \(K=\operatorname{diag}(1,m^{-1/2}I_m)\) with the same retained coordinate, 
 
 ### 3. What a Wilson computation would have to enclose
 
-Choose \(P\) blockwise over the eight electric-flux sectors, keeping every sector in the full trace even when its retained projection is zero. The matrices \(PKP\) and \(PK^2P\) use the same spatial side, gauge projection, and time-transfer normalization. A contraction that reports bounds on these matrices and on \(\operatorname{Tr}(QKQ)^2=\|C\|_{\rm HS}^2\) supplies (2). One sufficient pair of complementary inputs is
+Choose \(P\) blockwise over the eight electric-flux sectors, keeping every sector in the full trace even when its retained projection is zero. The matrices \(PKP\) and \(PK^2P\) use the same spatial side, gauge projection, and time-transfer normalization. A contraction that reports bounds on these matrices and on \(\operatorname{Tr}[(QKQ)^2]=\|C\|_{\rm HS}^2\) supplies (2). One sufficient pair of complementary inputs is
 \[
  \|QKQ\|\le\eta,\qquad
  \operatorname{Tr}(QKQ)\le H,\qquad
@@ -83,6 +83,25 @@ For a concrete positive truncation of this kind, use YM-R129, “Rank one on the
  \operatorname{Tr}E^n\le\|h\|_\infty^{2n}\operatorname{Tr}D_{\rm hi}^n .
 \]
 For the second inequality, the nonzero eigenvalues of \(E\) equal those of \(D_{\rm hi}^{1/2}\Pi h^2\Pi D_{\rm hi}^{1/2}\). The latter operator is bounded in the quadratic form order by \(\|h\|_\infty^2 D_{\rm hi}\); apply min–max before taking powers of the eigenvalues. This bound omits the magnetic suppression and can be too large. YM-R130 shows a related extensive loss for an electric reference missing the vacuum contribution. It does not by itself give a quantitative lower bound on the error of (6).
+
+### 4. Volume loss in the electric and rank-one comparisons
+
+Before gauge projection, set \(L_E=|E|\) for the number of spatial links, and write
+\[
+ t_n=\sum_{j\ge0}(2j+1)^2 r_j^n,\qquad
+ t_{n,J}=\sum_{j\le J}(2j+1)^2 r_j^n,\qquad
+ r_j=I_{2j+1}(\beta)/I_1(\beta).
+\]
+For a product electric cutoff the ratio of omitted to retained electric trace is exactly \((t_n/t_{n,J})^{L_E}-1\). This follows by factoring each trace over links. At fixed finite \(J\), \(t_n>t_{n,J}\) for positive \(\beta\); increasing the number of links while holding \(\beta,n\) fixed makes the ratio grow exponentially. In the G6 geometry \(L_E=5184\), \(n=6\) and \(\beta=2.3235\). The independent YM-R411r comparison estimates the unprojected ratios as roughly \(1.8\) at \(J=1/2\) and \(10^{-3}\) at \(J=1\). Its per-link sums use the positive Bessel series. Even the latter cutoff has \(1^2+2^2+3^2=14\) basis states per link before projection. These figures explain the size of the candidate computation. They give no lower bound on the necessary gauge-invariant rank, and the interaction and vacuum normalization can still defeat this upper comparison.
+
+For a rank-one \(P=|\chi\rangle\langle\chi|\) at half-time \(L/2\), write \(K=e^{-LH/2}\) with vacuum energy \(E_0\). If \(\chi\) has finite energy, Jensen gives the sufficient bound
+\[
+ \kappa\le 2\log(1+s)+2L\bigl(\langle\chi,H\chi\rangle-E_0\bigr),
+ \qquad s=\operatorname{Tr}e^{-L(H-E_0)}-1 .
+\]
+A trial state with a positive energy excess per site makes this Jensen bound extensive. This conditional statement does not estimate the actual purity or assert an energy excess for every product ansatz. The obstruction concerns the proposed certificate.
+
+For (4), \(H\) bounds the omitted trace **at half-period**. It is an open Wilson input. The product \(\eta H\), where \(\eta\) also comes from the omitted block, must control the discarded full-period mass. This is closely related to the full-period spectral target in YM-R701. A half-period trace bound alone is a different quantity.
 
 ## Not done / not checked
 
