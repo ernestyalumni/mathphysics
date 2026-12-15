@@ -11,8 +11,9 @@ R461's local conditional diagnostic before any new data.
 
 Use two controlled modes, 0 (sign given full field) and 1
 (sign jointly refreshed with its marked links). At each barrier
-do four existing native full heat bath plus two overrelaxation
-updates on the field for that label. Then take the registered
+perform four existing native composite updates for that label,
+each with one full heat-bath and two overrelaxation sweeps. Then
+take the registered
 Gibbs refresh. The burn, frame stride and replay counters are
 in full field updates. All are multiples of four. Initialize
 hot or cold according to replica parity and initialize label
