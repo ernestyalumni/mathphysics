@@ -13,10 +13,12 @@ afterwards. It contributes a separate bounded Hessian.
 For an arbitrary block configuration let
 \(\Theta^2=\sum_p\theta_p^2\), where \(\theta_p\) is the plaquette
 angle. First apply the ordered axial tree gauge on the full box.
-The angle of each axial link is at most \(C_db^{1/2}\Theta\).
+Every link in the ordered axial gauge, including every non-tree
+link traversed by an R475 loop, has angle at most \(C_db^{1/2}\Theta\).
 Indeed its rooted edge loop is the strip formed by sliding the
 edge past \(O_d(b)\) transverse steps along the ordered paths.
-Its distinct faces give this bound by Cauchy–Schwarz. In the
+Its distinct faces are contained in the closed block and give
+this bound by Cauchy–Schwarz. In the
 R475 boundary-tree and column gauge each chord angle is the
 angle of a rooted loop of length \(O_d(b)\), regardless of
 the gauge in which that loop is evaluated. Estimating it in
@@ -59,8 +61,10 @@ Choose a smooth compactly supported cutoff in an identity
 exponential chart on SU(2), equal to one on a fixed smaller
 ball. For each small vector \(a\) flow for time one along the
 chart vector field \(\chi(X)a\), extended by zero. Its group
-diffeomorphism \(G_a\) agrees with \(X\mapsto X+a\) on the
-chart containing the R476 integration path. Its group
+diffeomorphism \(G_a\) agrees with \(X\mapsto X+a\) for every chart point whose swept
+segment \(X+ta\), \(0\le t\le1\), lies in the fixed inner ball.
+Choose the boundary and integration radii so all such segments
+remain there. Its group
 displacement is at most \(C|a|\) everywhere. Both the full
 integral and the restricted integral can therefore use the
 same smooth potential on the full Haar product, with
@@ -118,4 +122,10 @@ transitions and repeated scales, remains open.
 **Status.** The fixed-domain flow and uniform omission argument
 were supplied by an independent Codex reviewer of R476. The
 argument uses the same block action and conventions as R475
-and R476. A separate model-family audit is still requested.
+and R476. An independent Kimi K3.1 review agreed with the one-block
+bound and requested the explicit strip and swept-flow clauses above.
+Its review digest is
+`60f8d50ea3c6580a69fffccabbce8855e3e980e865b9d9c9ad6812546eba8649`.
+For the restricted Prékopa lower bound in R476, subtract only
+the boundary quadratic or keep the remaining Gaussian factor
+in the interior integrand.
