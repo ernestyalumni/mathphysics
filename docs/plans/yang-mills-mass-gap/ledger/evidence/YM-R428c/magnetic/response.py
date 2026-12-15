@@ -17,7 +17,7 @@ DOUBLE=tuple((n,q) for n,q in TUPLES if (n,2*q) in TUPLES)
 ACTIVE=tuple((i,e) for i in range(6) for e in (-1,1) if i+e>=0)
 SCALE=4*lcm(*((i+1)*(i+1+e) for i,e in ACTIVE))
 H_SHA="9dde92046b75a19a8d5aa47b48ece29fd552e032fbf3dd7ce86d61e17003ef83"
-C_SHA="f2e396a18cb5a894463846ac4fad81baec3f7a4f953a3da1260530e339bd2481"
+C_SHA="f2e396a18cb5e894463846ac4fad81baec3f7a4f953a3da1260530e339bd2481"
 M_SHA="cf38466fd88f0394e869eaa7f1a48bc476f21982ff4c8ab86b4d5188180b8432"
 
 
