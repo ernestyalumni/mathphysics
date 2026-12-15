@@ -1,0 +1,9 @@
+YM-R428c D2 controls (Claude)
+colouring: 192 squares on the 4^3 slice, 0 with a repeated colour
+square counts: 192 squares; ordered pairs sharing one bond 2304 (= 12 per square), sharing two or more 0, sharing none 34368 (= 179 per square); squares per bond min 4 max 4
+marked second derivatives (6), all e,d and degrees 0..8: worst relative difference 0.00e0
+marked first derivatives (6): worst relative difference 0.00e0
+degrees (4,4): T 8100.0 vs 8100.0; L 43200.0 vs 43200.0; J brute 194400.0, formula (7) 194400.0 AGREE, without diagonal terms 136800.0 fails (negative control)
+degrees (4,6): T 49320.0 vs 49320.0; L 394560.0 vs 394560.0; J brute 2826720.0, formula (7) 2826720.0 AGREE, without diagonal terms 2039520.0 fails (negative control)
+degrees (6,6): T 300304.0 vs 300304.0; L 3603648.0 vs 3603648.0; J brute 40223328.0, formula (7) 40223328.0 AGREE, without diagonal terms 30648672.0 fails (negative control)
+degrees (6,8): T 1632492.0 vs 1632492.0; L 26119872.0 vs 26119872.0; J brute 395932320.0, formula (7) 395932320.0 AGREE, without diagonal terms 309308832.0 fails (negative control)

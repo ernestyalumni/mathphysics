@@ -1,0 +1,12 @@
+YM-R428c D2 independent replay (Claude; from the note at 01b85110; binary64)
+identities sum_e I = n z, neutral sum_e I = n z, sum_d H_ed = (n-1) I_e: worst relative error 3.2e-15
+degree 4: z by flux [768.0, 64.0, 64.0, 0.0, 64.0, 0.0, 0.0, 0.0]
+odd degrees: total |z| 0.0e0
+beta 0.545: C = 0.000885137887789 (note 0.000885137887822, rel diff 3.7e-11); below 1/80: true, below 1/45: true
+beta 0.600: C = 0.003753749248457; LL 0.000181371412596 2PH 0.000595442184298 2WH 0.000384910665043 HH 0.000708282856426 rem 0.000006867505866
+beta 0.642: C = 0.012142285026809 (note 0.012142285026991, rel diff 1.5e-11); below 1/80: true, below 1/45: true
+beta 0.643: C = 0.012525581423851 (note 0.012525581423759, rel diff 7.3e-12); below 1/80: false, below 1/45: true
+beta 0.659: C = 0.021667283849667 (note 0.021667283849994, rel diff 1.5e-11); below 1/80: false, below 1/45: true
+beta 0.660: C = 0.022516889209141 (note 0.022516889209293, rel diff 6.8e-12); below 1/80: false, below 1/45: false
+scan threshold 0.012500: last passing grid beta 0.642
+scan threshold 0.022222: last passing grid beta 0.659
