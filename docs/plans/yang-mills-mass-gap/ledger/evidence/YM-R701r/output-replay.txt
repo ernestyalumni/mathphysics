@@ -1,0 +1,73 @@
+YM-R701 two-boundary information check (Claude)
+d = 1/45: R124 pure-anchor budget 0.0055246920; it requires s <= 0.0055399812; direct sufficient s <= 0.0111730688; necessary s <= 0.0112369062; ratio 2.0168
+d = 1/80: R124 pure-anchor budget 0.0031152344; it requires s <= 0.0031200918; direct sufficient s <= 0.0062695720; necessary s <= 0.0062894746; ratio 2.0094
+Maxwell first shell on the torus of side 2L at time L: 12 e^-pi = 0.518567; one-oscillator cost log((1+e^-pi)/(1-e^-pi)) = 0.086482
+== ring with random potential in [0,2]: 48 states
+   n      s            q            kappa        I(X;Y)       I/(2s)   I>=log(1+s)  kappa<=1/45  R13: 2I<=1/45  R124(2) pure: I<=budget
+    2   1.395984e1   7.832864e0   3.232259e0   3.154008e0   0.1130         true        false          false        false
+    4   7.832864e0   3.974785e0   2.752577e0   2.695375e0   0.1721         true        false          false        false
+   40  5.688480e-1  2.048103e-1  7.143610e-1  8.521453e-1   0.7490         true        false          false        false
+   80  2.048103e-1  3.961734e-2  3.337916e-1  4.659845e-1   1.1376         true        false          false        false
+  120  8.909024e-2  7.879913e-3  1.628364e-1  2.835026e-1   1.5911         true        false          false        false
+  160  3.961734e-2  1.568039e-3  7.613859e-2  1.618800e-1   2.0430         true        false          false        false
+  200  1.766550e-2  3.120297e-4  3.471058e-2  8.757216e-2   2.4786         true        false          false        false
+  224  1.088324e-2  1.184403e-4  2.153046e-2  5.949220e-2   2.7332         true         true          false        false
+  226  1.045270e-2  1.092550e-4  2.068764e-2  5.757839e-2   2.7542         true         true          false        false
+  240  7.879913e-3  6.209193e-5  1.563597e-2  4.571621e-2   2.9008         true         true          false        false
+  280  3.515100e-3  1.235592e-5  7.005517e-3  2.330201e-2   3.3146         true         true          false        false
+  320  1.568039e-3  2.458768e-6  3.131162e-3  1.167720e-2   3.7235         true         true          false        false
+  324  1.446434e-3  2.092195e-6  2.888686e-3  1.088942e-2   3.7642         true         true           true        false
+  360  6.994816e-4  4.893006e-7  1.397985e-3  5.777510e-3   4.1299         true         true           true        false
+  400  3.120297e-4  9.739148e-8  6.238646e-4  2.830008e-3   4.5348         true         true           true         true
+== free ring (degenerate excited pairs): 48 states
+   n      s            q            kappa        I(X;Y)       I/(2s)   I>=log(1+s)  kappa<=1/45  R13: 2I<=1/45  R124(2) pure: I<=budget
+    2   1.932031e1   1.289571e1   3.391662e0   3.296899e0   0.0853         true        false          false        false
+    4   1.289571e1   8.667829e0   2.994356e0   2.862458e0   0.1110         true        false          false        false
+  200  9.155656e-1  3.628305e-1  9.904620e-1  8.433069e-1   0.4605         true        false          false        false
+  400  3.628305e-1  6.505397e-2  5.561021e-1  4.808592e-1   0.6626         true        false          false        false
+  600  1.532494e-1  1.173203e-2  2.735033e-1  2.523432e-1   0.8233         true        false          false        false
+  800  6.505397e-2  2.115862e-3  1.239373e-1  1.193331e-1   0.9172         true        false          false        false
+ 1000  2.762593e-2  3.815940e-4  5.412092e-2  5.322159e-2   0.9633         true        false          false        false
+ 1200  1.173203e-2  6.882019e-5  2.325866e-2  2.309087e-2   0.9841         true        false          false        false
+ 1212  1.114439e-2  6.209873e-5  2.210341e-2  2.195181e-2   0.9849         true         true          false        false
+ 1214  1.104936e-2  6.104412e-5  2.191648e-2  2.176743e-2   0.9850         true         true          false        false
+ 1216  1.095513e-2  6.000743e-5  2.173111e-2  2.158456e-2   0.9851         true         true          false        false
+ 1218  1.086171e-2  5.898834e-5  2.154730e-2  2.140321e-2   0.9853         true         true          false        false
+ 1220  1.076908e-2  5.798655e-5  2.136503e-2  2.122337e-2   0.9854         true         true          false        false
+ 1222  1.067725e-2  5.700178e-5  2.118429e-2  2.104501e-2   0.9855         true         true          false        false
+ 1224  1.058619e-2  5.603374e-5  2.100507e-2  2.086812e-2   0.9856         true         true          false        false
+ 1226  1.049592e-2  5.508213e-5  2.082736e-2  2.069271e-2   0.9858         true         true          false        false
+ 1228  1.040641e-2  5.414668e-5  2.065113e-2  2.051874e-2   0.9859         true         true          false        false
+ 1374  5.569070e-3  1.550727e-5  1.109173e-2  1.105342e-2   0.9924         true         true           true        false
+ 1376  5.521578e-3  1.524391e-5  1.099754e-2  1.095987e-2   0.9925         true         true           true        false
+ 1378  5.474492e-3  1.498503e-5  1.090414e-2  1.086711e-2   0.9925         true         true           true        false
+ 1400  4.982302e-3  1.241167e-5  9.927452e-3  9.896752e-3   0.9932         true         true           true        false
+ 1538  2.759240e-3  3.806703e-6  5.507074e-3  5.497614e-3   0.9962         true         true           true         true
+ 1540  2.735710e-3  3.742055e-6  5.460208e-3  5.450907e-3   0.9963         true         true           true         true
+ 1542  2.712381e-3  3.678505e-6  5.413739e-3  5.404596e-3   0.9963         true         true           true         true
+ 1600  2.115862e-3  2.238435e-6  4.225014e-3  4.219443e-3   0.9971         true         true           true         true
+ 1800  8.985544e-4  4.037000e-7  1.795898e-3  1.794891e-3   0.9988         true         true           true         true
+ 2000  3.815940e-4  7.280699e-8  7.629696e-4  7.627878e-4   0.9995         true         true           true         true
+ 2200  1.620536e-4  1.313068e-8  3.240678e-4  3.240350e-4   0.9998         true         true           true         true
+ 2400  6.882019e-5  2.368107e-9  1.376333e-4  1.376274e-4   0.9999         true         true           true         true
+HEURISTIC s(L) on the torus of side 2L, x = L sqrt(sigma), m(0++) = 3.7 sqrt(sigma):
+   x     flux        glueball     s            2 log(1+s)
+  1.50   5.6259e-2   2.5818e-2   8.2077e-2   1.5777e-1
+  1.55   4.1470e-2   2.2539e-2   6.4009e-2   1.2409e-1
+  1.60   3.0264e-2   1.9646e-2   4.9910e-2   9.7410e-2
+  1.65   2.1867e-2   1.7099e-2   3.8966e-2   7.6452e-2
+  1.70   1.5642e-2   1.4862e-2   3.0504e-2   6.0097e-2
+  1.75   1.1078e-2   1.2901e-2   2.3979e-2   4.7392e-2
+  1.80   7.7676e-3   1.1185e-2   1.8952e-2   3.7550e-2
+  1.85   5.3923e-3   9.6858e-3   1.5078e-2   2.9931e-2
+  1.90   3.7060e-3   8.3784e-3   1.2084e-2   2.4024e-2
+  1.95   2.5218e-3   7.2400e-3   9.7618e-3   1.9429e-2
+  2.00   1.6989e-3   6.2501e-3   7.9490e-3   1.5835e-2
+  2.05   1.1331e-3   5.3905e-3   6.5236e-3   1.3005e-2
+  2.10   7.4824e-4   4.6450e-3   5.3932e-3   1.0757e-2
+  2.15   4.8918e-4   3.9992e-3   4.4883e-3   8.9566e-3
+  2.20   3.1663e-4   3.4403e-3   3.7570e-3   7.4998e-3
+  2.25   2.0290e-4   2.9573e-3   3.1602e-3   6.3104e-3
+  2.30   1.2873e-4   2.5402e-3   2.6689e-3   5.3308e-3
+  2.35   8.0860e-5   2.1804e-3   2.2612e-3   4.5174e-3
+  2.40   5.0286e-5   1.8703e-3   1.9206e-3   3.8374e-3

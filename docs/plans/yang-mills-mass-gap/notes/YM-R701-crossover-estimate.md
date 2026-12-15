@@ -13,7 +13,7 @@ Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 13, 2026. This is a
    - **Units:** $L_*$ is measured in the physical scale that the family holds fixed, for instance $L_*\sqrt\sigma$.
    - **Expected size.** A heuristic count (Evidence E4) puts the $\frac1{45}$ crossover near $L\sqrt\sigma\approx1.92$ and the $\frac1{80}$ crossover near $2.06$. Only three flux sectors and the $0^{++}$ glueball gas enter that count. At N20's nominal $1.65$ it gives $\kappa\lesssim0.076$, consistent with N20's lower estimate $\kappa\ge-\log\bar W\approx0.045$.
 
-   E is the seed itself, stated spectrally: $\kappa=2\log(1+s)-\log(1+q)$.
+   The exact spectral form of the seed uses both moments: $\kappa=2\log(1+s)-\log(1+q)$.
 2. **The Abelian filter: E passes it.**
    - For the free Maxwell field on the torus of side $2L$, the twelve one-photon states of the first momentum shell already give $s\ge12e^{-\pi}=0.5186$ at **every** $L$, hence $\kappa\ge0.597$ (Evidence E2).
    - For the deconfined $\mathbb Z_2$ gauge theory, the eight holonomy sectors give $s\to7$ and $\kappa\to\log8$ (YM-R124g, item 3).
@@ -40,7 +40,7 @@ Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 13, 2026. This is a
 
 **Answer to the assignment.**
 
-- A uniform estimate on the true vacuum-normalized weight is the right target. It is physically expected beyond $L\sqrt\sigma\approx2$, it is not obstructed by YM-R130, and it passes the Abelian filter. It is not yet proved, and it is equivalent to the seed.
+- A uniform estimate on the true vacuum-normalized weight is the right target. It is physically expected beyond $L\sqrt\sigma\approx2$, it is not obstructed by YM-R130, and it passes the Abelian filter. It is not yet proved, and the stated numerical threshold is sufficient for the seed. YM-R124 gives a slightly larger necessary threshold.
 - A uniform estimate on the YM-R124 conditional entropy can hold only if it is stronger than E: by a factor of at least 2 in $s$ with a product anchor, typically by 4 or more. Otherwise it needs a correlated anchor that already certifies E at the coarse level.
 - No change of reference avoids the infrared input.
 
