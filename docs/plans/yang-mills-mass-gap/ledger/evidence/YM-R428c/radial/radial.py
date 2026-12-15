@@ -70,8 +70,8 @@ def check_steps(n,steps):
         r,h=steps[j]
         # sinh(h)=(1/r-r)/2, decreasing in the ratio r.
         if not (0<r and r+1<=last[0] and 0<last[1]+1<=h and
-                10000*(A*A-(r+1)**2)>=(2*j+1)*n*(r+1)*A and
-                10000*(A*A-r*r)<=2*(j+1)*n*r*A):
+                n*(A*A-(r+1)**2)>=(2*j+1)*10000*(r+1)*A and
+                n*(A*A-r*r)<=2*(j+1)*10000*r*A):
             raise ValueError(("barriers",n,j,r,h))
         last=r,h
         H.append(H[-1]+h)
