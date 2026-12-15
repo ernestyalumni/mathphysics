@@ -37,8 +37,9 @@ def grid(n):
     if n:
         t=F(n,10000)
         w=[F(1,j) for j in [10000,1000,200,100,50,40,32,25,20]]
-        w.extend([F(9,200),t,1/(64*ceil(6*(1+t),1)),1/(4*(t+6))])
+        w.extend([F(9,200),t,F(1,64*ceil(6*(1+t),1)),1/(4*(t+6))])
         u.update(x*t for x in w)
+    assert all(isinstance(x,F) for x in u)
     return sorted(u)
 
 
