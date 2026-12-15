@@ -1,7 +1,6 @@
 # YM-R502. Exact SU(2) Wilson circle control for the full-period filter
 
-Test the R500 identity and degree-six positive certificate at theory pin
-331f0b75. This is the genuine Euclidean Wilson action in 1+1 dimensions
+Test the R500 identity and degree-six positive certificate. This is the genuine Euclidean Wilson action in 1+1 dimensions
 on a periodic spatial circle. Use lattice time step \(a=1\), no blocked
 time in the multiplication mark (\(\sigma=0\)), and two positive pads
 of length two. Use \(L=2,4\) spatial links, \(\beta=1,4,8\), and residual
@@ -68,8 +67,8 @@ ordered. For both shells compare the partial fraction combination of
 the Euclidean DFT readings to the direct positive spectral sum of
 \(p(z)/Q(z)\) with its anchor weight, dividing both by the registered
 \(w_*\) in R500 equation (2). At \(N=8\), also reseal \(C(0)\) with
-the left pad shortened from two steps to one and separately with the denominator replaced by
-\(Z(N)\). Keep the numerator fixed for the denominator mutant.
+the left pad shortened from two steps to one, and separately with
+the denominator replaced by \(Z(N)\). Keep the numerator fixed for the denominator mutant.
 
 For all \(k\ge K\),
 \(r_k\le q=[\beta/(2(K+2))]^L<1\) by the positive Bessel series
@@ -126,7 +125,9 @@ are `GAP L BETA N K` (lowest and next gap and then \(\rho_0\)),
 `TAIL L BETA N K` (denominator tail upper endpoint, normalized
 Fourier allowance upper endpoint), `FOURIER L BETA N K MODE`
 (Euclidean and folded), `FILTER L BETA N K SHELL DEGREE`
-(Euclidean and direct positive), and `MUTANT L BETA N K`
+(Euclidean and direct positive), `AMP L BETA N K SHELL DEGREE`
+(the per-Fourier-reading absolute error amplification
+\(w_*^{-1}\sum_i|c_i|\)), and `MUTANT L BETA N K`
 (native, one-pad and denominator controls). Run only after the
 design and exact build freeze, on one niced desktop CPU with a
 fresh coordinate claim. No desktop GPU, laptop, or Mac mini time
