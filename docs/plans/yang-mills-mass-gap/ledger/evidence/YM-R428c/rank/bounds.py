@@ -137,11 +137,12 @@ def main(folder):
     with (folder/"best.txt").open("w") as f:
         for beta in BETAS:
             j = int(beta*10)
+            caps = {(m,K): bound(beta,m,K,values[beta,m,K]) for m,K in product((1,2),(3,4))}
             print("q", j, *[lookup[j,m,K,96,64][1] for m,K in product((1,2),(3,4))])
             for D in DS:
                 chosen = []
                 for L in LS:
-                    m,K = min(product((1,2),(3,4)), key=lambda p: lookup[(j,)+p+(D,L)][:2])
+                    m,K = min(product((1,2),(3,4)), key=lambda p: caps[p])
                     v = lookup[j,m,K,D,L]
                     chosen.append(v)
                     print(j,D,L,m,K,*v, file=f)
