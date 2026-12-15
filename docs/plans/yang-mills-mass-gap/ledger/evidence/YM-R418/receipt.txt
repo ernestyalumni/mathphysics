@@ -11,3 +11,7 @@ s=1/16 t=1/2 P=[0.906181021697, 0.908759620225] EXCLUDES mix<=0.000049414708 tai
 REJECT short moment table: incomplete moment list
 REJECT missing electric parity sector: incomplete retained electric parity sectors
 REJECT omitted infinite spin tail: unaccounted high-spin tail or parity sector
+
+Post-review replay, strengthened verifier at 2547b7c8
+PASS both 49-row moment files and six decisions unchanged
+REJECT same-file moment comparison
