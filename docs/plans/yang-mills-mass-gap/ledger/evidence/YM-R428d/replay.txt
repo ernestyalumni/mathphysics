@@ -1,0 +1,24 @@
+YM-R428d independent replay of D0/D1 at L=4 (Claude; written from the note at a068e134)
+theta control (same-bond pairs excluded) n=1: brute force 0.000000  [x^n] det(I-xB)^-2 0.000000  AGREE
+theta control (same-bond pairs excluded) n=2: brute force 12.000000  [x^n] det(I-xB)^-2 12.000000  AGREE
+theta control (same-bond pairs excluded) n=3: brute force 0.000000  [x^n] det(I-xB)^-2 0.000000  AGREE
+theta control (same-bond pairs excluded) n=4: brute force 90.000000  [x^n] det(I-xB)^-2 90.000000  AGREE
+theta control (same-bond pairs excluded) n=5: brute force 0.000000  [x^n] det(I-xB)^-2 0.000000  AGREE
+theta control (same-bond pairs excluded) n=6: brute force 548.000000  [x^n] det(I-xB)^-2 548.000000  AGREE
+theta control (same-bond pairs excluded) n=7: brute force 0.000000  [x^n] det(I-xB)^-2 0.000000  AGREE
+theta control (same-bond pairs excluded) n=8: brute force 2979.000000  [x^n] det(I-xB)^-2 2979.000000  AGREE
+theta control (same-bond pairs ALLOWED, negative control) n=1: brute force 0.000000  [x^n] det(I-xB)^-2 0.000000  AGREE
+theta control (same-bond pairs ALLOWED, negative control) n=2: brute force 18.000000  [x^n] det(I-xB)^-2 12.000000  DIFFER
+theta control (same-bond pairs ALLOWED, negative control) n=3: brute force 0.000000  [x^n] det(I-xB)^-2 0.000000  AGREE
+theta control (same-bond pairs ALLOWED, negative control) n=4: brute force 243.000000  [x^n] det(I-xB)^-2 90.000000  DIFFER
+theta control (same-bond pairs ALLOWED, negative control) n=5: brute force 0.000000  [x^n] det(I-xB)^-2 0.000000  AGREE
+theta control (same-bond pairs ALLOWED, negative control) n=6: brute force 2916.000000  [x^n] det(I-xB)^-2 548.000000  DIFFER
+D0 1/80: beta 0.491: 0.012269714952072 (note 0.012269714952071, rel diff 9.2e-14) pass=true; beta 0.492: 0.012572286053970 (note 0.012572286053971, rel diff 9.5e-14) fails=true
+D0 1/45: beta 0.515: 0.021990020338021 (note 0.021990020338020, rel diff 4.7e-14) pass=true; beta 0.516: 0.022530714427517 (note 0.022530714427515, rel diff 1.1e-13) fails=true
+D1 1/80: beta 0.523: 0.012382163456563 (note 0.012382163456565, rel diff 1.8e-13) pass=true; beta 0.524: 0.012709682892011 (note 0.012709682892010, rel diff 9.5e-14) fails=true
+D1 1/45: beta 0.545: 0.021956661723604 (note 0.021956661723606, rel diff 8.5e-14) pass=true; beta 0.546: 0.022535047871949 (note 0.022535047871947, rel diff 1.0e-13) fails=true
+at beta=0.500: x=0.123718 r=0.433333 D0=0.01527417 D1=0.00676706
+scan D0 threshold 0.012500: last passing grid beta 0.491
+scan D0 threshold 0.022222: last passing grid beta 0.515
+scan D1 threshold 0.012500: last passing grid beta 0.523
+scan D1 threshold 0.022222: last passing grid beta 0.545
