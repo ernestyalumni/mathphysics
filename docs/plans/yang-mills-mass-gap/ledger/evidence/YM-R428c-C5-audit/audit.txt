@@ -1,0 +1,29 @@
+77 | struct Decision { guard: bool, lo: f64, hi: f64, sign: bool, three: bool, all: bool }
+YM-R428c C5a/C5b review (Claude; from the notes at 6c64d601 and d10328f4; binary64)
+target empty    : k=2 repeated 24, strip 0; k=4 single face x4 24, two doubled 276, strip+doubled (incl. tripled) 0, four distinct 6
+target neighbor : k=2 repeated 0, strip 2; k=4 single face x4 0, two doubled 0, strip+doubled (incl. tripled) 48, four distinct 0
+target opposite : k=2 repeated 0, strip 0; k=4 single face x4 0, two doubled 0, strip+doubled (incl. tripled) 0, four distinct 8
+E M^4 = 107.0625 (1713/16 = 107.0625); E B0^2 M^4 = 107.25 (429/4 = 107.25); E B0B1 M^4 = 8.75 (35/4); E B0B3 M^4 = 0.75 (3/4)
+  channel d=+2: m2 = 6.5 , m4 = 125.5
+  channel d=+0: m2 = 6 , m4 = 106.5
+  channel d=-2: m2 = 5.5 , m4 = 90.5
+t=2.3898: x = 0.24214908426926954, c = 0.17635541023280024; electric gap -log x = 1.41820169180732369 (note [1.41820169180732377, ...379])
+curvature 1/4 + x/(1+x) + 3cx/(2(1-cx)) = 0.51185762217314246 (note [0.51185762217314242, ...243])
+t=2.3898, s=0.01: ratio in [0.24216129963082092, 0.24216198263615629] (note [0.24216129963082092, 0.24216198263615629]); -log in [1.41814842700388977, 1.41815124745609755] (note [1.41814842700388978, 1.41815124745609749])
+t=8, s=0.001: gap in [0.39873176473173755, 0.39873179036209044] (note [0.39873176473173763, 0.39873179036209063])
+t=0.352 : last passing on the 0.0025 grid: guard 0.2025, sign 0.1725, all branches 0.1475; note [0.2, 0.15, 0.125]; note's endpoint passes here: true
+t=0.545 : last passing on the 0.0025 grid: guard 0.1650, sign 0.1650, all branches 0.1250; note [0.15, 0.15, 0.125]; note's endpoint passes here: true
+t=0.6   : last passing on the 0.0025 grid: guard 0.1575, sign 0.1575, all branches 0.1200; note [0.15, 0.15, 0.1]; note's endpoint passes here: true
+t=1     : last passing on the 0.0025 grid: guard 0.1175, sign 0.1175, all branches 0.0875; note [0.1, 0.1, 0.08]; note's endpoint passes here: true
+t=2.04  : last passing on the 0.0025 grid: guard 0.0675, sign 0.0675, all branches 0.0450; note [0.06, 0.06, 0.045]; note's endpoint passes here: true
+t=2.27  : last passing on the 0.0025 grid: guard 0.0600, sign 0.0600, all branches 0.0375; note [0.06, 0.06, 0.0375]; note's endpoint passes here: true
+t=2.37  : last passing on the 0.0025 grid: guard 0.0575, sign 0.0575, all branches 0.0375; note [0.0575, 0.0575, 0.0375]; note's endpoint passes here: true
+t=2.3898: last passing on the 0.0025 grid: guard 0.0575, sign 0.0575, all branches 0.0350; note [0.0575, 0.0575, 0.035]; note's endpoint passes here: true
+t=2.4734: last passing on the 0.0025 grid: guard 0.0550, sign 0.0550, all branches 0.0350; note [0.055, 0.055, 0.035]; note's endpoint passes here: true
+t=2.6   : last passing on the 0.0025 grid: guard 0.0525, sign 0.0525, all branches 0.0325; note [0.0525, 0.0525, 0.0325]; note's endpoint passes here: true
+t=3     : last passing on the 0.0025 grid: guard 0.0450, sign 0.0450, all branches 0.0275; note [0.045, 0.045, 0.0275]; note's endpoint passes here: true
+t=4     : last passing on the 0.0025 grid: guard 0.0325, sign 0.0325, all branches 0.0175; note [0.0325, 0.0325, 0.0175]; note's endpoint passes here: true
+t=6     : last passing on the 0.0025 grid: guard 0.0225, sign 0.0225, all branches 0.0100; note [0.0225, 0.0225, 0.01]; note's endpoint passes here: true
+t=8     : last passing on the 0.0025 grid: guard 0.0150, sign 0.0150, all branches 0.0050; note [0.015, 0.015, 0.005]; note's endpoint passes here: true
+registered grid: 504 fixtures including s=0; guard failures 145 (note 145), admitted 359 (note 359)
+negative control (off-diagonal parity block dropped, O=0) at t=2.3898, s=0.01: upper ratio 0.24216178869952759 instead of 0.24216198263615629; all-branch endpoint on the 0.0025 grid becomes 0.0475 instead of 0.0350
