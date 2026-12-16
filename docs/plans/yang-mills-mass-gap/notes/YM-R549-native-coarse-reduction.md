@@ -7,7 +7,7 @@ representation. Subject to the ordinary curvature and paper
 annular inputs of R546, every fixed separated native word can
 be replaced in its ordinary fixed-period cutoff reading by
 a product of actual coarse-only predictions. The source
-bounds give the required polynomial norms of the native
+bounds give the required full-cylinder polynomial norms of the native
 cutoff cylinders. This leaves the physical spectrum of the
 coarse-only predictions as a separate problem.
 
@@ -22,67 +22,44 @@ The \(\mathtt{bare\_coord}\) and \(\mathtt{reads}\) fields of
 \(\mathtt{TransferData.Based}\) in
 \(\mathtt{lean/YM/Source/Insertion.lean}\) give
 \(x_N=T.\mathtt{terminal}^{-1}v\) and \(x_r=v\).
-The \(\mathtt{front}\) inequality in the same structure is
-on the core, namely the vector with the unit coordinate
-deleted. Iterating it gives
+At the pinned revision the \(\mathtt{back}\) inequality in
+\(\mathtt{TransferData.Based}\) controls the **full**
+coefficient norm, including its unit coordinate:
 \[
- \|\operatorname{core}x_N\|_1
-   \le \|\operatorname{core}v\|_1
-       \prod_{m=r}^{N-1}\big[c_{m+1} b_m^d\big],
+   \|x_{m+1}\|_1\le c_{m+1}\|x_m\|_1,\qquad
+   \|x_N\|_1\le\|v\|_1\prod_{m=r}^{N-1}c_{m+1}.
 \]
-where \(b_m\) is the scheduled blocking factor and \(c_{m+1}\)
-is the priced \(\mathtt{columns}\) of that step. By
-\(\mathtt{Schedule.a\_step}\) the product of the \(b_m^d\)
-is \((a_r/a_N)^d\).
-
+Here \(c_{m+1}\) is the priced \(\mathtt{columns}\) of that step.
+The \(\mathtt{front}\) inequality runs in the reverse direction.
 The stage \(\mathtt{logCost}\) and \(\mathtt{deep}\) conditions
 of \(\mathtt{Calendar.Fits}\) in
 \(\mathtt{lean/YM/RG/History.lean}\) give
-\(\log c_{m+1}\le J(m+1)^{-2}\log b_m\) and
-\(J(m)\to\infty\). Thus for every \(\eta>0\), the product
-of the \(c_{m+1}\) is at most \(C_\eta a_N^{-\eta}\).
-Indeed split off finitely many factors before
-\(J(m+1)^{-2}\le\eta\), and use the log mesh identity
-after that point. This bound is uniform in \(p\).
+\(\log c_{m+1}\le J(m+1)^{-2}\log b_m\) and \(J(m)\to\infty\).
+For every \(\eta>0\), split off finitely many factors before
+\(J(m+1)^{-2}\le\eta\), and apply \(\mathtt{Schedule.a\_step}\)
+to the tail. This gives \(\prod c_{m+1}\le C_\eta a_N^{-\eta}\)
+uniformly in \(p\).
 
-In \(\mathtt{History.lean}\) the threshold is
+The threshold in \(\mathtt{History.lean}\) is
 \(\vartheta_N=\widehat\beta_N^{-1/2}\operatorname{monitor}_N\)
 with \(\operatorname{monitor}_N\ge1\) and
 \(\widehat\beta_N=\bar\beta+G.\mathtt{slopeConstant}\log(1/a_N)\).
-Every fixed grade-two coordinate exponent \(g_{i,2}\)
-therefore costs at most \(C(1+\log(1/a_N))^{g_{i,2}/2}\).
-The exponent here is the second discrete component of
-the frame's grade, and is bounded for a fixed frame.
-The finite-stencil polynomial in \(\mathtt{Source/Local.lean}\)
-has a coefficient-sum sup bound for each basis vector, since
-the unitary representation entries are bounded. Putting the
-three factors together with the \(a_N^{-d}\) in
-\(\mathtt{initial}\), the core cylinder obeys, for every
-\(\varepsilon>0\),
+Every coordinate exponent \(g_{i,2}\) costs at most
+\(C(1+\log(1/a_N))^{g_{i,2}/2}\) since it is fixed for the
+frame. The finite-stencil polynomial in
+\(\mathtt{Source/Local.lean}\) has a coefficient-sum sup bound
+for each basis vector because the unitary matrix entries are
+bounded. Combining these with \(a_N^{-d}\) in
+\(\mathtt{initial}\) shows that for every \(\varepsilon>0\),
 \[
-                        \|O^\circ_{N,p}(v)\|_\infty
-                                      \le C_\varepsilon a_N^{-2d-\varepsilon}.
+             \|O_{N,p}(v)\|_\infty
+                                 \le C_\varepsilon a_N^{-d-\varepsilon}.
                                                                     \tag{1}
 \]
-This proof needs no norm bound for the inverse terminal map
-on its unit coordinate.
-
-By \(\mathtt{Frame.core}\), \(\mathtt{scaled\_unit}\) and
-\(\mathtt{SectionData.Sound.unit}\), the difference
-\(O_{N,p}(v)-O^\circ_{N,p}(v)\) is a scalar constant.
-At fixed \(p\), the one-point Wilson return from
-\(\mathtt{FixedPointReturns.fixedPeriod}\) makes the ordinary
-expectation of \(O_{N,p}(v)\) bounded along the cutoff.
-Use the single point at the origin, which is inside the
-period patch, and \(\mathtt{WilsonBridge.moment\_eq}\).
-Translation covariance gives the same expectation at the
-moving insertion sites. Thus the scalar difference has
-absolute value at most a fixed-period constant plus (1).
-The full cylinder has the same polynomial bound, with a
-fixed-period constant. This also handles words with more
-than one insertion; it does not drop each unit component
-inside a product. For a single trace time difference one
-could instead use exact cancellation of constants as in R545.
+This includes the scalar unit coordinate and uses the full
+terminal vector. The fixed-period one-point normalization is
+not needed for the sup bound. A constant may still be
+subtracted in a single trace time difference as in R545.
 
 ## 2. Matching the cutoff geometry and limits
 
@@ -106,8 +83,9 @@ choose a local box of radius
 \(\lceil A\beta(N,p,N)+D\log(1/a_N)\rceil\), enlarged by
 its fixed stencil half width. At fixed physical period
 the boxes fit and are disjoint at all sufficiently fine
-cutoffs, uniformly for moving points in a compact
-separated family. Also their physical widths shrink
+cutoffs, uniformly for moving points in a compact subset of the
+native period patch with nonzero separation also modulo the
+period. Also their physical widths shrink
 to zero and \(\log(1+R)=o(\beta)\). R546 gives the
 conditional prediction error with no whole-transverse
 restriction. Telescope the product of the finitely many
