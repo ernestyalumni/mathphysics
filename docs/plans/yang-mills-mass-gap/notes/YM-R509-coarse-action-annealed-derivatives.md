@@ -156,3 +156,7 @@ in every coarse background nor the covariant conditional
 Hessian of the next eliminated shell. They provide
 specific one-step inputs to compare with the hypotheses
 of a multiscale construction.
+
+## Relation to published work
+
+[One Cube Estimate, v7](https://hexagonmath.org/2610.00341v7), Proposition 144, gives the induced-action Hessian identity as mean action curvature minus force covariance. Its Propositions 148 and 149 concern stronger whole-tower estimates under additional hypotheses. The bounds above use an annealed estimate at the first Wilson pushforward only.
