@@ -43,8 +43,9 @@ of this packet).
    complex predictor averaging; neither the diff nor the note contains such text.
 6. **Ledger.** 38 premises: 23 source-proved, 10 conditional, 5 unavailable. The earliest
    unavailable premise in dependency order is C8, a modulus for the fixed-period cutoff return:
-   the source statement is qualitative (`∃ δ`, eventually in `N`). It precedes the outer modulus,
-   the numerical constants of R546, and the sign itself.
+   the source statement is qualitative (`∃ δ`, eventually in `N`) and its proof passes through a
+   compactness argument and a `CauchySeq` statement. It precedes the outer modulus, the numerical
+   constants of R546, and the sign itself.
 
 ## Labels
 
@@ -196,6 +197,30 @@ $\prod_{m=r}^{N-1}c_{m+1}\le(a_r/a_N)^{1/(d+3)^2}$. For $d=4$ the exponent is $1
   even multiple; the source return also allows moving nodes, so commensurability is a convenience
   for matched placements and not a condition of the limit statements.
 
+### How the source proves the fixed-period return (status of premise C8)
+
+I followed the proof of `fixedPeriod` three levels down, to see whether a rate is exposed.
+
+1. `NOV:Solution/PointReturns.lean:192–234` (`Uniform.compact`) proves the `∃ δ, ∀ᶠ N` statement
+   by contradiction (`by_contra!` at line 203) and sequential compactness (line 206), from a
+   hypothesis `Cluster`.
+2. `NOV:YM/FullVolume/Strings.lean:55–58`: `Cluster` is continuity of the limit on the no-hit set
+   together with convergence along every sequence of nodes that approaches a point. It has no rate.
+3. `Cluster` comes from `PositionsUV` (`NOV:YM/FullVolume/Profiles.lean:25–36, 42`), which is
+   `positioned (M : FixedBounds C) (h : Purchased C e)`. `NOV:YM/FullVolume/Tuned.lean:58`:
+   `Purchased` is a `CauchySeq` statement at grid points, with no rate.
+   `NOV:YM/FullVolume/Discrete.lean:50`: `FixedBounds` supplies uniform difference bounds; they give
+   the Lipschitz modulus in positions used at `PointReturns.lean:28–55` (`SpatialModulus.purchased`),
+   whose constant is an existence statement.
+4. `Purchased` for the issued family is `NOV:YM/FullVolume/Fields/Filled.lean:30–44`
+   (`Campaign.sees`, `purchased`), which obtains the Cauchy property from `Rising.cinema`.
+
+So the three statements between the renormalization-group estimates and the public theorem are
+qualitative, and the last step is a compactness argument. GAP: `Rising.cinema` and what it rests
+on were not opened; if the Cauchy property there is proved by a summable explicit bound, a rate
+at grid points exists inside the proof, and item 3 would carry it to compact sets with a Lipschitz
+loss. That is the first place where C8 could become available.
+
 ### The telescope (Result 4)
 
 Let $f_i=O_{N,p}(v_i,x_i)$, $1\le i\le n$, with $M_i=\|f_i\|_\infty$, and let $F_i$ be the
@@ -271,7 +296,7 @@ are on the tracker); **U** unavailable (no source or program statement supplies 
 | C5 | The five delays have centered representatives in the patch iff $d>0$ and $d+4t<P$ (literal fixed-reflection placement: $d+8t<P$) | S | Derivation above; `LatticeFamily.lean:87–91`; `LatticeFields.lean:20–27, 63–65` |
 | C6 | Cutoff return at fixed period, uniform on compacts, moving nodes (qualitative) | S | `FiniteVolume.lean:37–42`; `Solution.lean:35` |
 | C7 | Outer return to `correlation none` along the refined indices (qualitative) | S | `Existence.lean:24–26, 41–46`; `PointReturns.lean:333–343` |
-| C8 | A modulus for C6 at the five delays of the chosen token | U | The statement has `∃ δ` and `∀ᶠ N` only. GAP: the internal proof was not searched for a rate |
+| C8 | A modulus for C6 at the five delays of the chosen token | U | The statement has `∃ δ` and `∀ᶠ N` only; its proof is by compactness from a `CauchySeq` statement (`PointReturns.lean:192–234`; `Strings.lean:55–58`; `Tuned.lean:58`). GAP: `Rising.cinema` (`Filled.lean:37`) was not opened |
 | C9 | A modulus for C7, or an identification of the refined indices | U | `VolumeLimit.lean:9–16` is an existence statement |
 | C10 | The grade-four trace label, a lattice token for it, and the unit insertion | S | `CorrelationHierarchy.lean:146–158, 184–187`; `LatticeFields.lean:78`; `LatticeSections.lean:25–26`; `Construction.lean:99–101` |
 | C11 | The bare coupling depends on the period index | S | `NativeLattice.lean:17`; `History.lean:220–221, 230` |
@@ -318,8 +343,10 @@ None changes a conclusion.
 - The folded kernel and the finite-period sign of the R551 period note were not opened; that is
   another packet's subject.
 - E1 was not reopened in the source; it rests on YM-R106.
-- GAP: whether the internal proof of `fixedPeriod` carries a rate for the two-point reading of a
-  grade-four token was not searched. C8 is unavailable from the public statement.
+- GAP: the proof of `fixedPeriod` was followed to `Campaign.sees` and no further. Whether
+  `Rising.cinema` proves the Cauchy property with an explicit rate for the two-point reading of a
+  grade-four token is not known. C8 is unavailable from the public statement and from the three
+  intermediate statements.
 - GAP: no SU(2) instance of the gauge-group structure was located.
 - The constants $L$ and $G$ of Result 2 were not computed for the issued grade-four frame.
 - Result 2 has no reviewer yet. It needs a different model family.
@@ -331,14 +358,18 @@ None changes a conclusion.
 2. C11: a lattice measurement that holds $\beta$ fixed while the period changes is not literally
    on the issued family. Should the registered comparisons state which $(N,p)$ coupling they
    target?
-3. C8: is a search of the source's fixed-period proof for an explicit rate worth a packet? It
-   would be a source-reading task for a smaller model, with a decision rule: a rate that is
-   polynomial in $a_N$ at fixed period, or a documented absence.
+3. C8: is a search of `Rising.cinema` and its dependencies for an explicit rate worth a packet?
+   It is a source-reading task suited to a smaller model, with a decision rule: either a bound on
+   successive differences at grid points that is summable with a stated dependence on $a_N$ at
+   fixed period, or a documented place where the proof again passes through a qualitative limit.
 
 ## Resume here
 
 Done: the ledger above, the source reading of R549 Section 1, the patch and return quantifiers,
-the telescope arithmetic, the R546 diff. Next concrete step: have Result 2 checked by another
-family, then search `NOV:Solution/PointReturns.lean` (`rows`, `nativeReturns`) and its dependencies
-for a quantitative form of `fixedPeriod` (premise C8). After that, C9 requires reading how
-`run.refine` selects indices (`NOV:Comparators/Existence/Solution.lean:38–71`).
+the telescope arithmetic, the R546 diff, and the proof chain of `fixedPeriod` down to
+`Campaign.sees`. Next concrete step: have Result 2 checked by another family, then open
+`Rising.cinema` as called at `NOV:YM/FullVolume/Fields/Filled.lean:37` and look for a quantitative
+Cauchy bound (premise C8). After that, C9 requires reading how `run.refine` selects indices
+(`NOV:Comparators/Existence/Solution.lean:38–71`); I would expect a compactness selection there
+as well, since the source states that every increasing sequence of volumes only has a convergent
+subsequence.
