@@ -41,4 +41,8 @@
   [pass] every frequency contributes with the sign of x - q
   [pass] direction 3 - 4x on a single atom x = 3/4: fold form negative for u = 1/20, ..., 19/20
 
+## F. Thermal form against the vacuum form of the same box (inequality (T) of the note)
+  [pass] u = Z - 1 = x^20 <= e^kappa - 1 = 123834728448/1102998412177
+  [pass] B = thermal five-reading form; (B - B_vac)^2 = u (Q - B^2) on two levels, three directions
+
 ALL CHECKS PASSED

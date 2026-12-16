@@ -339,6 +339,32 @@ fn main() {
         check(negative, "direction 3 - 4x on a single atom x = 3/4: fold form negative for u = 1/20, ..., 19/20".to_string());
     }
 
+    println!("\n## F. Thermal form against the vacuum form of the same box (inequality (T) of the note)");
+    {
+        // Swap of two levels, x = 3/4, W = 2, d = 0, t = 1, five readings, M = 20, block length l = 8.
+        // h_0 = x^2 (1-x)(x-q)(z0+z1 x)^2, h_1 = -x^-6 (1-x)(1-qx)(z0 x+z1)^2, weights 1/Z and x^20/Z.
+        let m = 20u32;
+        let zp = one.add(x34.pow(m));
+        let zhalf = one.add(x34.pow(m / 2));
+        let u = zp.sub(one);
+        let exp_kappa = zhalf.mul(zhalf).div(zp);
+        check(u.le(exp_kappa.sub(one)), format!("u = Z - 1 = x^20 <= e^kappa - 1 = {}", exp_kappa.sub(one).show()));
+        let model = Model { k: zero, atoms: vec![(x34, x34.pow(2).div(zp), x34.pow(2).div(zp))], u_len: m - 4 };
+        let mut all = true;
+        for z in [[one, zero], [one, one], [one, one.neg()]] {
+            let h0 = x34.pow(2).mul(one.sub(x34)).mul(x34.sub(half)).mul(z[0].add(z[1].mul(x34)).pow(2));
+            let h1 = one.div(x34.pow(6)).mul(one.sub(x34)).mul(one.sub(half.mul(x34))).mul(z[0].mul(x34).add(z[1]).pow(2)).neg();
+            let p = one.div(zp);
+            let b = p.mul(h0).add(one.sub(p).mul(h1));
+            let qq = p.mul(h0).mul(h0).add(one.sub(p).mul(h1).mul(h1));
+            let direct = form(&z, half, &|n| model.g(0, n));
+            all &= b.eq(direct);
+            // Equality case of |B - B_vac|^2 <= u (Q - B^2) for two labels.
+            all &= b.sub(h0).mul(b.sub(h0)).eq(u.mul(qq.sub(b.mul(b))));
+        }
+        check(all, "B = thermal five-reading form; (B - B_vac)^2 = u (Q - B^2) on two levels, three directions".to_string());
+    }
+
     println!();
     if failed == 0 {
         println!("ALL CHECKS PASSED");
