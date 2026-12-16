@@ -447,3 +447,75 @@ this polynomial to the diagonal. The number \(6n^4\) of plaquettes
 bounds its degree on a four-dimensional periodic cube. The corresponding
 \(\mathrm{SU}(2)\) partition function retains the entire-function
 truncation problem described above.
+
+\subsection{The Levin--Nave contraction}
+On the honeycomb lattice, Levin and Nave \cite{LevinNave2007} place one
+cyclically symmetric tensor \(T_{ijk}\) at each site, with each index in
+\(\{1,\ldots,D\}\). A configuration assigns an index to every bond. The
+Boltzmann weight is the product of the tensors, one factor for each site,
+and the partition function is the sum of that product over every bond index.
+That sum is the full contraction of the network.
+
+Each coarse-graining step has two parts. The first replaces two neighboring
+tensors by an approximate factorization. View the contraction on the shared
+index as a matrix with rows \((l,i)\) and columns \((j,k)\),
+\begin{equation}\label{ym:levin-M}
+ M_{li,jk}=\sum_{m=1}^{D} T_{ijm}\,T_{klm}.
+\end{equation}
+This matrix is \(D^2\times D^2\). Its singular-value decomposition is
+\begin{equation}\label{ym:levin-svd}
+ M_{li,jk}=\sum_{n=1}^{D^2} s_n\,U_{li,n}\,V^*_{jk,n},
+\end{equation}
+with \(s_1\ge s_2\ge\cdots\ge 0\) and with \(U,V\) unitary. Keep the \(D\)
+largest singular values and the corresponding columns \(\tilde U,\tilde V\).
+Set
+\begin{equation}\label{ym:levin-S}
+ S^A_{lin}=\sqrt{s_n}\,\tilde U_{li,n},\qquad
+ S^B_{jkn}=\sqrt{s_n}\,\tilde V^*_{jk,n}.
+\end{equation}
+Then
+\begin{equation}\label{ym:levin-approx}
+ \sum_{n=1}^{D} S^A_{lin}\,S^B_{jkn}
+ \approx\sum_{m=1}^{D} T_{ijm}\,T_{klm},
+\end{equation}
+and the squared Frobenius error is exactly the discarded tail,
+\begin{equation}\label{ym:levin-error}
+ \Bigl\|M-\sum_{n=1}^{D} S^A_{\cdot n}(S^B_{\cdot n})^{\mathsf T}\Bigr\|_F^2
+ =\sum_{n=D+1}^{D^2} s_n^2.
+\end{equation}
+The second part of the step is exact. Three of the new tensors around a
+triangle are contracted on the internal bonds,
+\begin{equation}\label{ym:levin-coarse}
+ T'_{ijk}=\sum_{p,q,r} S_{kpq}\,S_{jqr}\,S_{irp}.
+\end{equation}
+Repeating this replacement produces a honeycomb lattice with one third as
+many sites, and with \(T\) replaced by \(T'\). Iterating the map computes
+\(Z\) for a lattice whose linear size grows by \(\sqrt{3}\) at each step,
+while the index range stays equal to \(D\).
+
+The same singular-value cut is accurate when the classical model is not
+critical. A large triangle, after the interior spins have been summed, is a
+wave function of the spins on its three sides. If the two-dimensional
+classical model has a finite correlation length, that wave function is the
+ground state of a gapped one-dimensional Hamiltonian, up to an error that is
+exponentially small in the size of the triangle. The eigenvalues of the
+reduced density matrix of a segment of the boundary then satisfy
+\begin{equation}\label{ym:levin-spectrum}
+ \lambda_m\sim\exp\bigl(-c\,(\log m)^2\bigr)
+\end{equation}
+for a positive constant \(c\). Truncating to the largest \(D\) of them
+therefore costs an error of that order. Equation \eqref{ym:levin-spectrum}
+is a consequence of a gap. It is not a proof that a gap exists. At a
+critical point the decay \eqref{ym:levin-spectrum} fails, and the same bond
+dimension \(D\) leaves a larger error. The numerical method is consequently
+most accurate in the region where a gap is already present, and least
+controlled where the correlation length is large.
+
+This contraction is not the blocking drawn by Meurice. Levin and Nave
+reconnect bonds on the honeycomb lattice and then contract triangles.
+Meurice's figure is the higher-order scheme of Xie, Chen, Qin, Zhu, Yang,
+and Xiang, in which a square of four tensors is blocked while a
+neighborhood of the block is retained. Both schemes approximate a
+contraction by a singular-value truncation. They are different algorithms.
+Neither one, by itself, proves Eq.~\eqref{ym:os4-eigen} for the
+\(\mathrm{SU}(2)\) transfer matrix.
