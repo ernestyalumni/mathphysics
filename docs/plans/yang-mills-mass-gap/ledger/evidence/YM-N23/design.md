@@ -101,3 +101,18 @@ Every run records, at each step, the discarded eigenvalue fraction.
 - *Reducers.* The producer reducer and an independent reducer by a different model family (Grok 4.7, written from this file alone and frozen before the production runs) must agree on every decision. Disagreements are reported, not resolved silently.
 - *What the results can and cannot be.* HOTRG errors are not rigorously bounded. Every statement is **reproduced** or **inconclusive**, never a theorem. Discarded-weight bookkeeping is recorded as data toward the board's "certificate that controls discarded states". It is not such a certificate.
 - *Resources.* The desktop RTX 3060 (CUDA index 1) and the laptop RTX 3070 are each claimed in the coordination STATUS file, after a fresh `ym-mon -1`, before use and released after. Jobs run at nice 10. Outputs are text, kept at a few megabytes.
+
+## Amendment 1 (December 16, 16:35 UTC, before any of these numbers were computed)
+
+The first O(3) checks (development runs, not production) showed HOTRG discarded fractions of 1e-2 to 4e-2 per step at beta = 1.2 with l_max = 3, chi <= 48. They also showed spurious non-decaying eigenvalues near 2.5e-3 and a negative kappa at p >= 32, so O(3) needs a much larger effective chi. This amendment adds an exact seed analog that needs no truncation.
+
+**E2-Ising, exact.**
+- *Setup.* In the disordered phase (K < K_c) the row transfer gap is m = 2(K* - K), with tanh K* = exp(-2K). For z in {1, 2, ..., 12} and p in {16, 64, 256, 1024, 4096}, solve 2(K*(K) - K) = z/p for K. Then compute kappa(z, p) = 2 log Z(p x 2p) - log Z(2p x 2p) by Kaufman's exact formula.
+- *Implementations.* There are two independent ones: the producer's in Rust, and Grok's oracle extended to these arguments. Decisions require agreement to 1e-10 absolute.
+- *Ordered control.* K > K_c with m = 2(K - K*), the same z and p.
+- **Prediction I1.** At fixed z, kappa(z, p) converges as p grows. The change from p = 1024 to 4096 is at most 1e-3 relative for z <= 10.
+- **Prediction I2.** The thresholds of the limit function satisfy z*_45 in [4.5, 6] and z*_80 in [5, 6.5].
+- **Prediction I3, ordered control.** kappa tends to log 2 = 0.693... as p grows at every fixed z >= 2, because of the two-fold vacuum degeneracy. There is no seed in the ordered phase at any size, even though the excitations above each vacuum are gapped.
+- **HOTRG cross-check.** The GPU HOTRG reproduces kappa(z, p) for p <= 256 with chi = 48 to 1e-6 absolute off-critical.
+
+**O(3) precision change.** A single-precision (FP32) GEMM path may be added for the chi^7 contraction to reach chi = 96-128. FP64 stays in the Gram matrices, the eigenproblems, the traces and the logarithms. Any FP32 result must agree with FP64 at chi = 48 to 1e-5 relative in kappa before it is used. The E1 and E2 decision rules are otherwise unchanged.
