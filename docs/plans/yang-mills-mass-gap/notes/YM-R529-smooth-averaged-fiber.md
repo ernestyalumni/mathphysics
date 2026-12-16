@@ -86,8 +86,15 @@ on this exact fiber, up to a constant independent of \(z\), is
 The signs follow by writing the full density as \(e^{-\beta H}\)
 times the factor in (2). Every Jacobian term and its derivatives
 have fixed range. The coarse law uses the integral of this same
-conditional density. The formula does not replace it by a flat
-Haar density on the fiber.
+conditional density. For a sign check, if all followers equal
+(A) and (V_0=Ae^x) is in the linear log core, the outgoing
+map is (Ae^{(1-lambda)x}). Its volume Jacobian at
+(r=|x|) is
+[
+   J=(1-lambda)rac{sin^2((1-lambda)r)}{sin^2 r},
+]
+with value ((1-lambda)^3) at zero. The factor in the conditional
+density is its reciprocal.
 
 ## 3. Relative nonlinear coercivity
 
@@ -108,7 +115,9 @@ the lift to adjacent cells across a torus seam. Each loop is a
 product of bounded conjugates of fine plaquettes: in the lifted
 rectangular brick, reorder steps along different axes by commuting
 them across unit squares, then cancel backtracking steps. Only
-bounded-length templates occur, so each fine link or plaquette
+bounded-length templates occur. If a swap places the plaquette
+at a different corner, include the bounded change-of-base path
+in its conjugator. Thus each fine link or plaquette
 appears in uniformly many of these words.
 
 Compare a factor \(CPC^{-1}\) in the two configurations. Changing
@@ -227,11 +236,18 @@ physical spectral edge.
 The covariant copied section and cutoff path averaging already
 appear in [One Cube Estimate, v7](https://hexagonmath.org/2610.00341v7).
 Its Theorems 363 and 367 give regular-field Hessian and covariance
-estimates on a cutoff-average chart. R517 compares those hypotheses.
-The argument here uses separate interface groups and a short
-logarithm with an explicit global anchor inverse; its exact
-nonconstant Haar factor and global curved-comparator bound keep
-track of the entire one-step fiber. The straight-path precursor
+estimates on a cutoff-average chart. In §XIII C, Theorems 440
+and 441 (printed pp. 243–244) also prove the global projected
+anchor contraction and determinant bound, and Proposition 444
+(printed p. 246) gives its exact product inverse-Jacobian Haar law.
+For SU(2) their projected imaginary quaternion is precisely (1)
+with (f(r)=sin r) and the corresponding paths and weights.
+Consequently the global inverse and Haar law are established
+constructions. Here (1) uses a radially clipped version on
+disjoint interface groups, and Sections 3–5 concern relative
+curved-comparator coercivity, the conditional minimum including
+the Haar determinant, and the specified temporal reflection geometry.
+The straight-path precursor
 is R516. For Wilson reflection positivity see
 [Osterwalder and Seiler](https://doi.org/10.1016/0003-4916(78)90039-8).
 A source-level independent review is pending. Iterating the map
