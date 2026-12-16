@@ -18,8 +18,11 @@ def read(path):
             raise ValueError("duplicate fixture")
         fields = {}
         for name, value in row["fields"].items():
-            lo, hi = value.split("/")
-            fields[name] = Q(int(lo, 16), int(hi, 16))
+            if type(value) is int:
+                fields[name] = Q(value)
+            else:
+                lo, hi = value.split("/")
+                fields[name] = Q(int(lo, 16), int(hi, 16))
         rows[key] = fields
     return rows
 
