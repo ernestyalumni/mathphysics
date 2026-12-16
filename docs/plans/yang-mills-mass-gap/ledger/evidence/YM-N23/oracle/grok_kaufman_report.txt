@@ -1,0 +1,37 @@
+I will implement Kaufman's finite-torus formula in log space, check it by enumerating every torus with at most 20 sites, and then run the square and aspect-ratio scans.
+
+Kaufman’s formula matches brute-force enumeration to `7.1054273576010019e-15` in `log Z`. The full run is in `kaufman_output.txt` (exit status 0, line `PASS`).
+
+**Formula as implemented.** `m` is the number of rows (transfer-matrix power), `n` the number of columns (mode index), `N = m n`, and `K_c = (1/2) ln(1 + √2)`. With `cosh(2K*) = coth(2K)`,
+
+`cosh γ_k = cosh(2K) coth(2K) − cos(π k / n)`, `γ_k = arcosh(…) ≥ 0` for `k ≠ 0`.
+
+`γ_0 = −arcosh(cosh(2K) coth(2K) − 1)` when `sinh(2K) < 1`, `γ_0 = 0` when `sinh(2K) = 1`, and `γ_0 = +arcosh(…)` when `sinh(2K) > 1`.
+
+`C_odd = ∏_{r=0}^{n−1} 2 cosh(m γ_{2r+1}/2)`, `S_odd = ∏ 2 sinh(m γ_{2r+1}/2)`,
+
+`C_even = ∏_{r=0}^{n−1} 2 cosh(m γ_{2r}/2)`, `S_even = ∏ 2 sinh(m γ_{2r}/2)`.
+
+`Z = (1/2) (2 sinh(2K))^{N/2} (C_odd + S_odd + C_even + S_even)`.
+
+`S_even` is negative for `K < K_c` because `sinh` is odd and only `γ_0` is negative. Each product is a sum of `ln(2 cosh)` or `ln|2 sinh|`, with `ln(2 cosh x) = |x| + ln(1 + e^{−2|x|})` and `ln|2 sinh x| = |x| + ln(1 − e^{−2|x|})` for `|x| > 32`. The four terms are combined by a signed log-sum-exp. The given critical coupling equals the `f64` value of `K_c`, and the program prints `γ_0 = 0` there.
+
+**Brute force.** All 135 tori with `m, n ≥ 2` and `m n ≤ 20`, at the five requested couplings: maximum `|log Z_brute − log Z_Kaufman| = 7.1054273576010019e-15` (one ulp of `log Z` on the worst case, the `8×2` torus at `K = 1`). The same bound holds for every `1×n` torus with `2 ≤ n ≤ 20`, which covers `κ` at `p = 1`.
+
+**Free energy.** Quadrature is Gauss–Legendre of order 160 on `[0, π]` for
+
+`f = (1/2) ln(2 sinh(2K)) + (1/(2π)) ∫_0^π γ(θ) dθ`, `γ(θ) ≥ 0`.
+
+Order 96 and 160 agree to about `5×10^{−16}`. Weight sum is 2 and `∫_0^π sin θ dθ` is 2, to about 2 ulps. Computed values:
+
+| `K` | `f` |
+|---|---|
+| 0.3 | `7.9055907095126321e-1` |
+| `K_c` | `9.2969539834160941e-1` |
+| 0.6 | `1.2101323882884132e0` |
+
+At `K_c` this matches `(1/2) ln 2 + 2G/π` to `6.66×10^{−16}`, with Catalan's `G` summed as `9.1596559417721890e-1`. For `K = 0.3` and `K = 0.6` the same `f` agrees with the `κ = 2 sinh(2K)/cosh²(2K)` integrand to about `5×10^{−16}`. `log Z(L,L)/L²` moves toward `f` on every scan. At `K = 0.3` the gap is `5.9×10^{−12}` by `L = 32` and roundoff by `L = 64`. At `K_c`, `(log Z/L² − f) L²` settles near `0.63991` (`0.63991318765329197` at `L = 256`). At `K = 0.6`, `log Z/L² − f` equals `ln 2 / L²` from `L = 32` onward, to a few ulps (`1.0576586617183636e-5` at `L = 256`).
+
+**`κ = 2 log Z(p, 2p) − log Z(2p, 2p)`.** At `K = 0.6` it reaches `ln 2` (`6.9314718056011770e-1` at `p = 32`, then ulp-level noise). At `K_c` and `p = 128` it is `7.8504859181703068e-1`, still moving by about `6.6×10^{−5}` from `p = 64`.
+
+**Difficulty.** For `K = 0.3`, `κ` is `2.186×10^{−4}`, `1.199×10^{−8}`, then `0` at `p = 64` and `p = 128`. Those zeros are `f64` cancellation: `log Z` is several times `10^4`, and `2 log Z(p, 2p)` and `log Z(2p, 2p)` agree to every stored bit. The `κ`-form Onsager integrand has a kink at `φ = π/2` when `K = K_c`; order-160 Gauss–Legendre misses `f` there by `1.25×10^{−5}`. The `γ` integral is the value reported above.

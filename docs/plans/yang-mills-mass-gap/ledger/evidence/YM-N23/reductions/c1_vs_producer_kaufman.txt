@@ -1,0 +1,73 @@
+K 0.3 chi 16 P    2 per-site dlogZ(Px2P) 3.33e-16 dlogZ(2Px2P) 1.11e-16 kappa_hotrg 6.526219900107e-1 kappa_exact 6.526219900107e-1 dkappa 3.55e-15
+K 0.3 chi 16 P    4 per-site dlogZ(Px2P) 3.33e-16 dlogZ(2Px2P) 4.44e-16 kappa_hotrg 2.468878629881e-1 kappa_exact 2.468878629881e-1 dkappa 7.11e-15
+K 0.3 chi 16 P    8 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 5.16e-10 kappa_hotrg 2.568376667196e-2 kappa_exact 2.568363461671e-2 dkappa 1.32e-7
+K 0.3 chi 16 P   16 per-site dlogZ(Px2P) 4.71e-10 dlogZ(2Px2P) 1.41e-10 kappa_hotrg 2.182833101187e-4 kappa_exact 2.186206668284e-4 dkappa 3.37e-7
+K 0.3 chi 16 P   32 per-site dlogZ(Px2P) 1.41e-10 dlogZ(2Px2P) 1.40e-10 kappa_hotrg 8.151801011991e-9 kappa_exact 1.199123289553e-8 dkappa 3.84e-9
+K 0.3 chi 16 P   64 per-site dlogZ(Px2P) 1.40e-10 dlogZ(2Px2P) 1.40e-10 kappa_hotrg 5.456968210638e-11 kappa_exact 0.000000000000e0 dkappa 5.46e-11
+K 0.3 chi 16 P  128 per-site dlogZ(Px2P) 1.40e-10 dlogZ(2Px2P) 1.40e-10 kappa_hotrg 4.365574568510e-11 kappa_exact 0.000000000000e0 dkappa 4.37e-11
+SUMMARY K 0.3 chi 16 off-critical max per-site dlogZ 5.16e-10 max dkappa 3.37e-7 (chi < 32, not gating)
+K 0.3 chi 32 P    2 per-site dlogZ(Px2P) 3.33e-16 dlogZ(2Px2P) 1.11e-16 kappa_hotrg 6.526219900107e-1 kappa_exact 6.526219900107e-1 dkappa 3.55e-15
+K 0.3 chi 32 P    4 per-site dlogZ(Px2P) 3.33e-16 dlogZ(2Px2P) 4.44e-16 kappa_hotrg 2.468878629881e-1 kappa_exact 2.468878629881e-1 dkappa 7.11e-15
+K 0.3 chi 32 P    8 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 2.51e-12 kappa_hotrg 2.568363525995e-2 kappa_exact 2.568363461671e-2 dkappa 6.43e-10
+K 0.3 chi 32 P   16 per-site dlogZ(Px2P) 2.48e-12 dlogZ(2Px2P) 8.44e-13 kappa_hotrg 2.186189935856e-4 kappa_exact 2.186206668284e-4 dkappa 1.67e-9
+K 0.3 chi 32 P   32 per-site dlogZ(Px2P) 8.43e-13 dlogZ(2Px2P) 6.65e-13 kappa_hotrg 1.126181814470e-8 kappa_exact 1.199123289553e-8 dkappa 7.29e-10
+K 0.3 chi 32 P   64 per-site dlogZ(Px2P) 6.65e-13 dlogZ(2Px2P) 6.65e-13 kappa_hotrg 0.000000000000e0 kappa_exact 0.000000000000e0 dkappa 0.00e0
+K 0.3 chi 32 P  128 per-site dlogZ(Px2P) 6.65e-13 dlogZ(2Px2P) 6.65e-13 kappa_hotrg 0.000000000000e0 kappa_exact 0.000000000000e0 dkappa 0.00e0
+SUMMARY K 0.3 chi 32 off-critical max per-site dlogZ 2.51e-12 max dkappa 1.67e-9 PASS
+K 0.3 chi 48 P    2 per-site dlogZ(Px2P) 3.33e-16 dlogZ(2Px2P) 1.11e-16 kappa_hotrg 6.526219900107e-1 kappa_exact 6.526219900107e-1 dkappa 3.55e-15
+K 0.3 chi 48 P    4 per-site dlogZ(Px2P) 3.33e-16 dlogZ(2Px2P) 4.44e-16 kappa_hotrg 2.468878629881e-1 kappa_exact 2.468878629881e-1 dkappa 7.11e-15
+K 0.3 chi 48 P    8 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 1.92e-12 kappa_hotrg 2.568363510721e-2 kappa_exact 2.568363461671e-2 dkappa 4.91e-10
+K 0.3 chi 48 P   16 per-site dlogZ(Px2P) 1.92e-12 dlogZ(2Px2P) 2.95e-13 kappa_hotrg 2.186189998383e-4 kappa_exact 2.186206668284e-4 dkappa 1.67e-9
+K 0.3 chi 48 P   32 per-site dlogZ(Px2P) 2.95e-13 dlogZ(2Px2P) 1.10e-13 kappa_hotrg 1.123407855630e-8 kappa_exact 1.199123289553e-8 dkappa 7.57e-10
+K 0.3 chi 48 P   64 per-site dlogZ(Px2P) 1.10e-13 dlogZ(2Px2P) 1.10e-13 kappa_hotrg 1.818989403546e-12 kappa_exact 0.000000000000e0 dkappa 1.82e-12
+K 0.3 chi 48 P  128 per-site dlogZ(Px2P) 1.10e-13 dlogZ(2Px2P) 1.10e-13 kappa_hotrg -7.275957614183e-12 kappa_exact 0.000000000000e0 dkappa 7.28e-12
+SUMMARY K 0.3 chi 48 off-critical max per-site dlogZ 1.92e-12 max dkappa 1.67e-9 PASS
+K 0.4406867935 chi 16 P    2 per-site dlogZ(Px2P) 6.66e-16 dlogZ(2Px2P) 7.77e-16 kappa_hotrg 8.819532436332e-1 kappa_exact 8.819532436332e-1 dkappa 1.78e-15
+K 0.4406867935 chi 16 P    4 per-site dlogZ(Px2P) 8.88e-16 dlogZ(2Px2P) 9.99e-16 kappa_hotrg 8.135422387280e-1 kappa_exact 8.135422387280e-1 dkappa 7.11e-15
+K 0.4406867935 chi 16 P    8 per-site dlogZ(Px2P) 7.77e-16 dlogZ(2Px2P) 1.09e-7 kappa_hotrg 7.909901663181e-1 kappa_exact 7.909623635471e-1 dkappa 2.78e-5
+K 0.4406867935 chi 16 P   16 per-site dlogZ(Px2P) 1.13e-7 dlogZ(2Px2P) 2.80e-7 kappa_hotrg 7.866222778255e-1 kappa_exact 7.864510914434e-1 dkappa 1.71e-4
+K 0.4406867935 chi 16 P   32 per-site dlogZ(Px2P) 3.08e-7 dlogZ(2Px2P) 3.91e-7 kappa_hotrg 7.857219268631e-1 kappa_exact 7.853795555889e-1 dkappa 3.42e-4
+K 0.4406867935 chi 16 P   64 per-site dlogZ(Px2P) 4.22e-7 dlogZ(2Px2P) 4.41e-7 kappa_hotrg 7.854197614070e-1 kappa_exact 7.851146408721e-1 dkappa 3.05e-4
+K 0.4406867935 chi 16 P  128 per-site dlogZ(Px2P) 4.61e-7 dlogZ(2Px2P) 4.72e-7 kappa_hotrg 7.857485457207e-1 kappa_exact 7.850485918243e-1 dkappa 7.00e-4
+SUMMARY K 0.4406867935 chi 16 critical max per-site dlogZ 4.72e-7 max dkappa 7.00e-4 (reported, not gating)
+K 0.4406867935 chi 32 P    2 per-site dlogZ(Px2P) 6.66e-16 dlogZ(2Px2P) 7.77e-16 kappa_hotrg 8.819532436332e-1 kappa_exact 8.819532436332e-1 dkappa 1.78e-15
+K 0.4406867935 chi 32 P    4 per-site dlogZ(Px2P) 8.88e-16 dlogZ(2Px2P) 9.99e-16 kappa_hotrg 8.135422387280e-1 kappa_exact 8.135422387280e-1 dkappa 7.11e-15
+K 0.4406867935 chi 32 P    8 per-site dlogZ(Px2P) 7.77e-16 dlogZ(2Px2P) 4.95e-10 kappa_hotrg 7.909624901515e-1 kappa_exact 7.909623635471e-1 dkappa 1.27e-7
+K 0.4406867935 chi 32 P   16 per-site dlogZ(Px2P) 5.53e-10 dlogZ(2Px2P) 5.39e-9 kappa_hotrg 7.864560457981e-1 kappa_exact 7.864510914434e-1 dkappa 4.95e-6
+K 0.4406867935 chi 32 P   32 per-site dlogZ(Px2P) 5.81e-9 dlogZ(2Px2P) 1.54e-8 kappa_hotrg 7.854189395653e-1 kappa_exact 7.853795555889e-1 dkappa 3.94e-5
+K 0.4406867935 chi 32 P   64 per-site dlogZ(Px2P) 1.71e-8 dlogZ(2Px2P) 2.31e-8 kappa_hotrg 7.852127245696e-1 kappa_exact 7.851146408721e-1 dkappa 9.81e-5
+K 0.4406867935 chi 32 P  128 per-site dlogZ(Px2P) 2.52e-8 dlogZ(2Px2P) 2.65e-8 kappa_hotrg 7.851361483554e-1 kappa_exact 7.850485918243e-1 dkappa 8.76e-5
+SUMMARY K 0.4406867935 chi 32 critical max per-site dlogZ 2.65e-8 max dkappa 9.81e-5 (reported, not gating)
+K 0.4406867935 chi 48 P    2 per-site dlogZ(Px2P) 6.66e-16 dlogZ(2Px2P) 7.77e-16 kappa_hotrg 8.819532436332e-1 kappa_exact 8.819532436332e-1 dkappa 1.78e-15
+K 0.4406867935 chi 48 P    4 per-site dlogZ(Px2P) 8.88e-16 dlogZ(2Px2P) 9.99e-16 kappa_hotrg 8.135422387280e-1 kappa_exact 8.135422387280e-1 dkappa 7.11e-15
+K 0.4406867935 chi 48 P    8 per-site dlogZ(Px2P) 7.77e-16 dlogZ(2Px2P) 1.42e-11 kappa_hotrg 7.909623671890e-1 kappa_exact 7.909623635471e-1 dkappa 3.64e-9
+K 0.4406867935 chi 48 P   16 per-site dlogZ(Px2P) 2.03e-11 dlogZ(2Px2P) 4.22e-10 kappa_hotrg 7.864515026777e-1 kappa_exact 7.864510914434e-1 dkappa 4.11e-7
+K 0.4406867935 chi 48 P   32 per-site dlogZ(Px2P) 4.34e-10 dlogZ(2Px2P) 2.25e-9 kappa_hotrg 7.853869973637e-1 kappa_exact 7.853795555889e-1 dkappa 7.44e-6
+K 0.4406867935 chi 48 P   64 per-site dlogZ(Px2P) 2.35e-9 dlogZ(2Px2P) 4.07e-9 kappa_hotrg 7.851427717269e-1 kappa_exact 7.851146408721e-1 dkappa 2.81e-5
+K 0.4406867935 chi 48 P  128 per-site dlogZ(Px2P) 4.49e-9 dlogZ(2Px2P) 5.21e-9 kappa_hotrg 7.850962844605e-1 kappa_exact 7.850485918243e-1 dkappa 4.77e-5
+SUMMARY K 0.4406867935 chi 48 critical max per-site dlogZ 5.21e-9 max dkappa 4.77e-5 (reported, not gating)
+K 0.6 chi 16 P    2 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 4.44e-16 kappa_hotrg 7.859782984861e-1 kappa_exact 7.859782984861e-1 dkappa 0.00e0
+K 0.6 chi 16 P    4 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 2.22e-16 kappa_hotrg 7.069098009956e-1 kappa_exact 7.069098009956e-1 dkappa 1.42e-14
+K 0.6 chi 16 P    8 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 1.21e-9 kappa_hotrg 6.933862851952e-1 kappa_exact 6.933859762719e-1 dkappa 3.09e-7
+K 0.6 chi 16 P   16 per-site dlogZ(Px2P) 1.21e-9 dlogZ(2Px2P) 1.21e-9 kappa_hotrg 6.931472258464e-1 kappa_exact 6.931472270305e-1 dkappa 1.18e-9
+K 0.6 chi 16 P   32 per-site dlogZ(Px2P) 1.21e-9 dlogZ(2Px2P) 1.21e-9 kappa_hotrg 6.931471806511e-1 kappa_exact 6.931471805610e-1 dkappa 9.00e-11
+K 0.6 chi 16 P   64 per-site dlogZ(Px2P) 1.21e-9 dlogZ(2Px2P) 1.21e-9 kappa_hotrg 6.931471805619e-1 kappa_exact 6.931471805619e-1 dkappa 0.00e0
+K 0.6 chi 16 P  128 per-site dlogZ(Px2P) 1.21e-9 dlogZ(2Px2P) 1.21e-9 kappa_hotrg 6.931471805729e-1 kappa_exact 6.931471805729e-1 dkappa 0.00e0
+SUMMARY K 0.6 chi 16 off-critical max per-site dlogZ 1.21e-9 max dkappa 3.09e-7 (chi < 32, not gating)
+K 0.6 chi 32 P    2 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 4.44e-16 kappa_hotrg 7.859782984861e-1 kappa_exact 7.859782984861e-1 dkappa 0.00e0
+K 0.6 chi 32 P    4 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 2.22e-16 kappa_hotrg 7.069098009956e-1 kappa_exact 7.069098009956e-1 dkappa 1.42e-14
+K 0.6 chi 32 P    8 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 1.46e-12 kappa_hotrg 6.933859766464e-1 kappa_exact 6.933859762719e-1 dkappa 3.75e-10
+K 0.6 chi 32 P   16 per-site dlogZ(Px2P) 1.46e-12 dlogZ(2Px2P) 1.46e-12 kappa_hotrg 6.931472270267e-1 kappa_exact 6.931472270305e-1 dkappa 3.87e-12
+K 0.6 chi 32 P   32 per-site dlogZ(Px2P) 1.46e-12 dlogZ(2Px2P) 1.46e-12 kappa_hotrg 6.931471805601e-1 kappa_exact 6.931471805610e-1 dkappa 9.09e-13
+K 0.6 chi 32 P   64 per-site dlogZ(Px2P) 1.46e-12 dlogZ(2Px2P) 1.46e-12 kappa_hotrg 6.931471805619e-1 kappa_exact 6.931471805619e-1 dkappa 0.00e0
+K 0.6 chi 32 P  128 per-site dlogZ(Px2P) 1.45e-12 dlogZ(2Px2P) 1.45e-12 kappa_hotrg 6.931471805583e-1 kappa_exact 6.931471805729e-1 dkappa 1.46e-11
+SUMMARY K 0.6 chi 32 off-critical max per-site dlogZ 1.46e-12 max dkappa 3.75e-10 PASS
+K 0.6 chi 48 P    2 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 4.44e-16 kappa_hotrg 7.859782984861e-1 kappa_exact 7.859782984861e-1 dkappa 0.00e0
+K 0.6 chi 48 P    4 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 2.22e-16 kappa_hotrg 7.069098009956e-1 kappa_exact 7.069098009956e-1 dkappa 1.42e-14
+K 0.6 chi 48 P    8 per-site dlogZ(Px2P) 4.44e-16 dlogZ(2Px2P) 1.23e-13 kappa_hotrg 6.933859763034e-1 kappa_exact 6.933859762719e-1 dkappa 3.15e-11
+K 0.6 chi 48 P   16 per-site dlogZ(Px2P) 1.24e-13 dlogZ(2Px2P) 1.18e-13 kappa_hotrg 6.931472270237e-1 kappa_exact 6.931472270305e-1 dkappa 6.82e-12
+K 0.6 chi 48 P   32 per-site dlogZ(Px2P) 1.17e-13 dlogZ(2Px2P) 1.17e-13 kappa_hotrg 6.931471805601e-1 kappa_exact 6.931471805610e-1 dkappa 9.09e-13
+K 0.6 chi 48 P   64 per-site dlogZ(Px2P) 1.18e-13 dlogZ(2Px2P) 1.18e-13 kappa_hotrg 6.931471805619e-1 kappa_exact 6.931471805619e-1 dkappa 0.00e0
+K 0.6 chi 48 P  128 per-site dlogZ(Px2P) 1.17e-13 dlogZ(2Px2P) 1.16e-13 kappa_hotrg 6.931471805583e-1 kappa_exact 6.931471805729e-1 dkappa 1.46e-11
+SUMMARY K 0.6 chi 48 off-critical max per-site dlogZ 1.24e-13 max dkappa 3.15e-11 PASS
+C1 GATE PASS
