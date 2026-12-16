@@ -87,13 +87,13 @@ The signs follow by writing the full density as \(e^{-\beta H}\)
 times the factor in (2). Every Jacobian term and its derivatives
 have fixed range. The coarse law uses the integral of this same
 conditional density. For a sign check, if all followers equal
-(A) and (V_0=Ae^x) is in the linear log core, the outgoing
-map is (Ae^{(1-lambda)x}). Its volume Jacobian at
-(r=|x|) is
-[
-   J=(1-lambda)rac{sin^2((1-lambda)r)}{sin^2 r},
-]
-with value ((1-lambda)^3) at zero. The factor in the conditional
+\(A\) and \(V_0=Ae^x\) is in the linear log core, the outgoing
+map is \(Ae^{(1-\lambda)x}\). Its volume Jacobian at
+\(r=|x|\) is
+\[
+   J=(1-\lambda)\frac{\sin^2((1-\lambda)r)}{\sin^2 r},
+\]
+with value \((1-\lambda)^3\) at zero. The factor in the conditional
 density is its reciprocal.
 
 ## 3. Relative nonlinear coercivity
