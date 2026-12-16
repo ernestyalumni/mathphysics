@@ -1,5 +1,6 @@
 """Count face parity classes, then compose integer Wilson slab matrices."""
 
+import argparse
 from fractions import Fraction
 from itertools import product
 
@@ -29,10 +30,11 @@ def transfer(ratios, destination):
 
 
 def slab_weights(name):
-    if name == "A":
+    if name in ("A", "C"):
         size, midpoint = 16, 8
+        offset = 1 + (name == "C")
         template = [
-            tuple(1024 if t in range(12, 14) else 1 + (t + e) % 2 for e in range(7))
+            tuple(1024 if t in range(12, 14) else offset + (t + e) % 2 for e in range(7))
             for t in range(size)
         ]
         onsite = [
@@ -123,5 +125,8 @@ def write_fixture(name):
 
 
 if __name__ == "__main__":
-    for fixture in ("A", "B"):
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--stretch", action="store_true")
+    fixtures = ("C",) if cli.parse_args().stretch else ("A", "B")
+    for fixture in fixtures:
         write_fixture(fixture)

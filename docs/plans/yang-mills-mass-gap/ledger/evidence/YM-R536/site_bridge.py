@@ -1,5 +1,6 @@
 """Exact Wilson bridges by summing temporal gauges and fixing path states."""
 
+import argparse
 from fractions import Fraction
 from itertools import product
 
@@ -40,12 +41,13 @@ def slab(links, spatial):
 
 
 def fixture(name):
-    if name == "A":
+    if name in ("A", "C"):
         count, center = 16, 8
+        minimum = 2 if name == "C" else 1
         temporal = [
             (1024,) * len(EDGES)
             if t in (12, 13)
-            else tuple(1 + (t + edge) % 2 for edge in range(len(EDGES)))
+            else tuple(minimum + (t + edge) % 2 for edge in range(len(EDGES)))
             for t in range(count)
         ]
         spatial = [
@@ -108,7 +110,10 @@ def complete(name, variant, kernels, count, center):
 
 
 def main():
-    for name in "AB":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stretch", action="store_true")
+    selection = "C" if parser.parse_args().stretch else "AB"
+    for name in selection:
         temporal, spatial, center, windows = fixture(name)
         count = len(temporal)
         kernels = [slab(links, spatial[t + 1]) for t, links in enumerate(temporal)]

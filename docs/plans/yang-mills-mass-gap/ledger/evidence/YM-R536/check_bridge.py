@@ -7,7 +7,9 @@ from math import prod
 from pathlib import Path
 
 STATES = range(4)
-FIXTURES = {"A": (16, ((1, 3), (4, 6), (9, 11), (12, 14))), "B": (10, ((1, 3),))}
+LADDER_WINDOWS = ((1, 3), (4, 6), (9, 11), (12, 14))
+CORE = {"A": (16, 8, LADDER_WINDOWS), "B": (10, 5, ((1, 3),))}
+STRETCH = {"C": (16, 8, LADDER_WINDOWS)}
 VARIANTS = ("reflection", "stiff")
 
 
@@ -59,7 +61,7 @@ def display(value):
     return f"{float(value):.12g}"
 
 
-def evaluate(rows, name, windows):
+def evaluate(rows, name, center, windows):
     pairs = tuple(product(STATES, repeat=2))
 
     def record(tag, *arguments):
@@ -89,7 +91,7 @@ def evaluate(rows, name, windows):
         block = {pair: distribution("WINDOW", start, end, *pair) for pair in pairs}
         reference = block[(0, 0)]
         delta = max(tv(row, reference) for row in block.values())
-        if (name, start, end) == ("A", 12, 14):
+        if name in ("A", "C") and (start, end) == (12, 14):
             opposing = tv(reference, block[(3, 3)])
             require(opposing > Fraction(1, 2), "defective-window control too weak")
             coefficient = Fraction(1)
@@ -97,9 +99,11 @@ def evaluate(rows, name, windows):
         else:
             coefficient = 2 * delta
             require(coefficient < Fraction(1, 4), f"{name} weak good window {start}:{end}")
+            if name == "C":
+                require(coefficient > 0, f"{name} degenerate good window {start}:{end}")
         print("WINDOW", name, start, end, "DELTA", display(delta),
               "COEFFICIENT", display(coefficient))
-        (left if end <= (8 if name == "A" else 5) else right).append(coefficient)
+        (left if end <= center else right).append(coefficient)
 
     c_left, c_right = Fraction(prod(left)), Fraction(prod(right))
     max_left = max(
@@ -114,6 +118,10 @@ def evaluate(rows, name, windows):
     require(max_left <= c_left, f"{name} forward one-endpoint contraction fails")
     require(max_right <= c_right, f"{name} reverse one-endpoint contraction fails")
     require(max_pair <= c_left + c_right, f"{name} paired endpoint contraction fails")
+    if name == "C":
+        require(max_left > 0 and max_right > 0, "held-out endpoint effect vanishes")
+        require(0 < max_pair < c_left + c_right < Fraction(1, 4), "held-out paired bound")
+        require(0 < c_left < min(left), "held-out product does not improve either factor")
     print("CONTRACT", name, "LEFT", display(max_left), display(c_left),
           "RIGHT", display(max_right), display(c_right),
           "BOTH", display(max_pair), display(c_left + c_right))
@@ -151,16 +159,19 @@ def main():
     parser.add_argument("site", type=Path)
     parser.add_argument("parity", type=Path)
     parser.add_argument("--independent", type=Path)
+    parser.add_argument("--stretch", action="store_true")
     args = parser.parse_args()
+    require(not (args.independent and args.stretch), "independent data cover core only")
+    decisions = STRETCH if args.stretch else CORE
     primary = args.site.read_bytes()
     secondary = args.parity.read_bytes()
     require(primary == secondary, "site-spin and parity ledgers differ")
     rows = parse_fractions(primary.decode())
-    keys = set().union(*(expected_keys(name, *fixture) for name, fixture in FIXTURES.items()))
+    keys = set().union(*(expected_keys(name, n, windows) for name, (n, _, windows) in decisions.items()))
     require(rows.keys() == keys, "ledger schema mismatch")
     print("WILSON_LEDGERS", len(rows), "BYTE_IDENTICAL")
-    for name, (_, windows) in FIXTURES.items():
-        evaluate(rows, name, windows)
+    for name, (_, center, windows) in decisions.items():
+        evaluate(rows, name, center, windows)
     if args.independent is not None:
         compare_independent(args.independent, rows)
     print("R536_PASS")

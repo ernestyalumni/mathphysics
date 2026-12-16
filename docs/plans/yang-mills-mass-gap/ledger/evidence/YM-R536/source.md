@@ -27,3 +27,6 @@ nice -n 10 timeout 120 python3 -B "$R536_PACKET/check_bridge.py" \
 The optional `--independent "$R536_OTHER"` comparison accepts only
 `BRIDGE FIXTURE X Y Z NUM DEN` rows and reduces them to exact fractions
 before comparing all 128 values.
+
+The separately registered C fixture uses the same commands with
+`--stretch` on both producers and on the comparator.
