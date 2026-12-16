@@ -124,8 +124,8 @@ This implements the reflected comparison of R506 and R507
 with an adjustable temporal margin on the controlled
 sections. The size restriction may exclude a fixed positive
 physical transverse volume at the proposed running coupling. For
-\(eta\sim B\log(1/a)\) and fixed positive spatial side, the
-size requirement needs \(	heta B\ge3\), with strict inequality
+\(\beta\sim B\log(1/a)\) and fixed positive spatial side, the
+size requirement needs \(\theta B\ge3\), with strict inequality
 sufficient for the leading terms.
 Also \(F_R\) is time-local on the window and depends on
 coarse data across the full spatial section. Equation (3)
