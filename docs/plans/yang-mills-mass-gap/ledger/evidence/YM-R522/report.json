@@ -1,0 +1,697 @@
+{
+  "summary": {
+    "gauges": 8,
+    "controls": 56,
+    "directional_gradients_audited": 576,
+    "max_finite_difference_error": 2.2575976750654106e-11,
+    "max_gauge_field_error": 1.7763568394002505e-15,
+    "max_gauge_gradient_error": 3.24008041752727e-15,
+    "sampled_ratio_range": [
+      0.5469117338390844,
+      3.8375799661216172
+    ],
+    "failures": []
+  },
+  "cases": [
+    {
+      "case": 0,
+      "denominator": 0,
+      "gauges": [
+        {
+          "updates": 0,
+          "reference_energy": 8.526512829121202e-14,
+          "candidate_energy": 8.526512829121202e-14,
+          "reference_gradient": 1.1102230246251565e-16,
+          "candidate_gradient": 1.1102230246251565e-16,
+          "max_reference_displacement": 0.0,
+          "max_coarse_link_angle": 1.176005207095135,
+          "max_coarse_plaquette_angle": 1.1102230246251568e-16,
+          "max_candidate_fine_angle": 1.1102230246251568e-16,
+          "finite_difference_error": 6.366462912410498e-12,
+          "finite_difference_step": 8.185452315956354e-12,
+          "reference_rebuild_error": 0.0,
+          "displacement_rebuild_error": 2.220446049250313e-16,
+          "ratio_error": 1.2434497875801753e-13,
+          "small_ray_power": 1.9996228600423236,
+          "controls": [
+            {
+              "energy": 0.0791821639258724,
+              "energy_excess": 0.07918216392578714,
+              "squared_log_norm": 0.020645970108736054,
+              "ratio": 3.8352358115776943,
+              "matrix_ratio": 3.83523581157757
+            },
+            {
+              "energy": 1.2662524187695443,
+              "energy_excess": 1.266252418769459,
+              "squared_log_norm": 0.3303054854818601,
+              "ratio": 3.8335797448904305,
+              "matrix_ratio": 3.8335797448904163
+            },
+            {
+              "energy": 20.111895622816746,
+              "energy_excess": 20.11189562281666,
+              "squared_log_norm": 5.277214181654266,
+              "ratio": 3.811081932723852,
+              "matrix_ratio": 3.8110819327238517
+            },
+            {
+              "energy": 1515.2064719690686,
+              "energy_excess": 1515.2064719690686,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8774097585350674,
+              "matrix_ratio": 0.8774097585350674
+            },
+            {
+              "energy": 1608.290561269312,
+              "energy_excess": 1608.290561269312,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469489696488683,
+              "matrix_ratio": 0.5469489696488683
+            },
+            {
+              "energy": 11.999999999999874,
+              "energy_excess": 11.999999999999789,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.215854203708032,
+              "matrix_ratio": 1.215854203708032
+            },
+            {
+              "energy": 1126.1672724145435,
+              "energy_excess": 1126.1672724145435,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.6400008705345441,
+              "matrix_ratio": 1.6400008705345441
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true,
+            "flat_control": true,
+            "flat_cut_control": true
+          }
+        },
+        {
+          "updates": 0,
+          "reference_energy": 1.461053500406706e-13,
+          "candidate_energy": 1.461053500406706e-13,
+          "reference_gradient": 8.504321503600488e-16,
+          "candidate_gradient": 8.504321503600488e-16,
+          "max_reference_displacement": 0.0,
+          "max_coarse_link_angle": 2.7951054023407873,
+          "max_coarse_plaquette_angle": 3.875855204496219e-16,
+          "max_candidate_fine_angle": 3.875855204496219e-16,
+          "finite_difference_error": 1.6674146294017495e-11,
+          "finite_difference_step": 1.1823431123048067e-11,
+          "reference_rebuild_error": 2.220446049250313e-16,
+          "displacement_rebuild_error": 6.661338147750939e-16,
+          "ratio_error": 8.970602038971265e-14,
+          "small_ray_power": 1.9996228600432577,
+          "controls": [
+            {
+              "energy": 0.07918216392582567,
+              "energy_excess": 0.07918216392567956,
+              "squared_log_norm": 0.020645970108736044,
+              "ratio": 3.835235811572485,
+              "matrix_ratio": 3.8352358115723955
+            },
+            {
+              "energy": 1.2662524187695245,
+              "energy_excess": 1.2662524187693784,
+              "squared_log_norm": 0.3303054854818602,
+              "ratio": 3.8335797448901863,
+              "matrix_ratio": 3.833579744890187
+            },
+            {
+              "energy": 20.111895622816714,
+              "energy_excess": 20.11189562281657,
+              "squared_log_norm": 5.277214181654267,
+              "ratio": 3.8110819327238343,
+              "matrix_ratio": 3.8110819327238348
+            },
+            {
+              "energy": 1515.2064719690686,
+              "energy_excess": 1515.2064719690684,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8774097585350674,
+              "matrix_ratio": 0.8774097585350673
+            },
+            {
+              "energy": 1608.290561269312,
+              "energy_excess": 1608.2905612693119,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469489696488683,
+              "matrix_ratio": 0.5469489696488683
+            },
+            {
+              "energy": 11.999999999999895,
+              "energy_excess": 11.99999999999975,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.215854203708028,
+              "matrix_ratio": 1.2158542037080284
+            },
+            {
+              "energy": 1126.1672724145435,
+              "energy_excess": 1126.1672724145433,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.640000870534544,
+              "matrix_ratio": 1.640000870534544
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true,
+            "flat_control": true,
+            "flat_cut_control": true
+          }
+        }
+      ],
+      "transport": {
+        "field_error": 4.440892098500626e-16,
+        "gradient_error": 7.302491944471968e-16,
+        "passed": true
+      }
+    },
+    {
+      "case": 1,
+      "denominator": 64,
+      "gauges": [
+        {
+          "updates": 3413,
+          "reference_energy": 0.032146093131450115,
+          "candidate_energy": 0.002836645934054416,
+          "reference_gradient": 0.12557805338717823,
+          "candidate_gradient": 1.9990600751639256e-10,
+          "max_reference_displacement": 0.02712159768433957,
+          "max_coarse_link_angle": 1.1762085993405393,
+          "max_coarse_plaquette_angle": 0.05370626293214239,
+          "max_candidate_fine_angle": 0.01911870148641793,
+          "finite_difference_error": 2.2575976750654106e-11,
+          "finite_difference_step": 2.000888343900442e-11,
+          "reference_rebuild_error": 0.0,
+          "displacement_rebuild_error": 3.3306690738754696e-16,
+          "ratio_error": 4.263256414560601e-14,
+          "small_ray_power": 1.9996230745303407,
+          "controls": [
+            {
+              "energy": 0.08203188605565837,
+              "energy_excess": 0.07919524012160395,
+              "squared_log_norm": 0.02064597010873608,
+              "ratio": 3.8358691649995893,
+              "matrix_ratio": 3.8358691649995467
+            },
+            {
+              "energy": 1.2692985510539572,
+              "energy_excess": 1.2664619051199026,
+              "squared_log_norm": 0.3303054854818602,
+              "ratio": 3.834213964906904,
+              "matrix_ratio": 3.8342139649069007
+            },
+            {
+              "energy": 20.1180721894268,
+              "energy_excess": 20.115235543492748,
+              "squared_log_norm": 5.277214181654266,
+              "ratio": 3.8117148273840114,
+              "matrix_ratio": 3.8117148273840105
+            },
+            {
+              "energy": 1515.1011793378657,
+              "energy_excess": 1515.0983426919315,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8773471441754416,
+              "matrix_ratio": 0.8773471441754416
+            },
+            {
+              "energy": 1608.275461377133,
+              "energy_excess": 1608.272624731199,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469428697740844,
+              "matrix_ratio": 0.5469428697740844
+            },
+            {
+              "energy": 12.002689581269271,
+              "energy_excess": 11.999852935335216,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.2158393029421455,
+              "matrix_ratio": 1.2158393029421455
+            },
+            {
+              "energy": 1126.211487202029,
+              "energy_excess": 1126.2086505560949,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.6400611281799469,
+              "matrix_ratio": 1.640061128179947
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true
+          }
+        },
+        {
+          "updates": 3413,
+          "reference_energy": 0.032146093131510955,
+          "candidate_energy": 0.002836645934035098,
+          "reference_gradient": 0.1255780533871781,
+          "candidate_gradient": 1.9990598926687177e-10,
+          "max_reference_displacement": 0.027121597684340186,
+          "max_coarse_link_angle": 2.8154872364007355,
+          "max_coarse_plaquette_angle": 0.05370626293214247,
+          "max_candidate_fine_angle": 0.019118701486417828,
+          "finite_difference_error": 2.119705038913145e-11,
+          "finite_difference_step": 1.6370904631912708e-11,
+          "reference_rebuild_error": 2.220446049250313e-16,
+          "displacement_rebuild_error": 4.440892098500626e-16,
+          "ratio_error": 2.708944180085382e-14,
+          "small_ray_power": 1.9996230745300232,
+          "controls": [
+            {
+              "energy": 0.0820318860556759,
+              "energy_excess": 0.07919524012164081,
+              "squared_log_norm": 0.020645970108736048,
+              "ratio": 3.8358691650013808,
+              "matrix_ratio": 3.835869165001408
+            },
+            {
+              "energy": 1.2692985510539696,
+              "energy_excess": 1.2664619051199346,
+              "squared_log_norm": 0.33030548548186006,
+              "ratio": 3.834213964907001,
+              "matrix_ratio": 3.834213964906981
+            },
+            {
+              "energy": 20.118072189426808,
+              "energy_excess": 20.115235543492773,
+              "squared_log_norm": 5.277214181654267,
+              "ratio": 3.8117148273840162,
+              "matrix_ratio": 3.8117148273840162
+            },
+            {
+              "energy": 1515.1011793378655,
+              "energy_excess": 1515.0983426919315,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8773471441754416,
+              "matrix_ratio": 0.8773471441754417
+            },
+            {
+              "energy": 1608.275461377133,
+              "energy_excess": 1608.2726247311991,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469428697740844,
+              "matrix_ratio": 0.5469428697740844
+            },
+            {
+              "energy": 12.00268958126929,
+              "energy_excess": 11.999852935335255,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.2158393029421495,
+              "matrix_ratio": 1.2158393029421497
+            },
+            {
+              "energy": 1126.211487202029,
+              "energy_excess": 1126.208650556095,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.640061128179947,
+              "matrix_ratio": 1.6400611281799473
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true
+          }
+        }
+      ],
+      "transport": {
+        "field_error": 1.7208456881689926e-15,
+        "gradient_error": 2.6444558348672366e-15,
+        "passed": true
+      }
+    },
+    {
+      "case": 2,
+      "denominator": 32,
+      "gauges": [
+        {
+          "updates": 3592,
+          "reference_energy": 0.12846695292136845,
+          "candidate_energy": 0.011340508195468058,
+          "reference_gradient": 0.250775980150046,
+          "candidate_gradient": 1.9930260751321306e-10,
+          "max_reference_displacement": 0.05422946969068873,
+          "max_coarse_link_angle": 1.1768180776567112,
+          "max_coarse_plaquette_angle": 0.10737260334232689,
+          "max_candidate_fine_angle": 0.03822597141276579,
+          "finite_difference_error": 1.9552879307288218e-11,
+          "finite_difference_step": 2.000888343900442e-11,
+          "reference_rebuild_error": 0.0,
+          "displacement_rebuild_error": 3.3306690738754696e-16,
+          "ratio_error": 3.241851231905457e-14,
+          "small_ray_power": 1.9996233142934037,
+          "controls": [
+            {
+              "energy": 0.0905481937282625,
+              "energy_excess": 0.07920768553279445,
+              "squared_log_norm": 0.020645970108736058,
+              "ratio": 3.8364719659881135,
+              "matrix_ratio": 3.836471965988081
+            },
+            {
+              "energy": 1.2780018568876494,
+              "energy_excess": 1.2666613486921814,
+              "squared_log_norm": 0.3303054854818602,
+              "ratio": 3.834817780408144,
+              "matrix_ratio": 3.834817780408133
+            },
+            {
+              "energy": 20.129759600633374,
+              "energy_excess": 20.118419092437907,
+              "squared_log_norm": 5.277214181654266,
+              "ratio": 3.8123180905519582,
+              "matrix_ratio": 3.8123180905519587
+            },
+            {
+              "energy": 1514.9968920558022,
+              "energy_excess": 1514.9855515476067,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8772818302710081,
+              "matrix_ratio": 0.8772818302710083
+            },
+            {
+              "energy": 1608.2596910168538,
+              "energy_excess": 1608.2483505086584,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469346145736079,
+              "matrix_ratio": 0.5469346145736079
+            },
+            {
+              "energy": 12.01075244180206,
+              "energy_excess": 11.999411933606591,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.215794620125013,
+              "matrix_ratio": 1.2157946201250132
+            },
+            {
+              "energy": 1126.2593818992161,
+              "energy_excess": 1126.2480413910207,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.640118491775171,
+              "matrix_ratio": 1.640118491775171
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true
+          }
+        },
+        {
+          "updates": 3592,
+          "reference_energy": 0.12846695292143906,
+          "candidate_energy": 0.01134050819545096,
+          "reference_gradient": 0.2507759801500458,
+          "candidate_gradient": 1.993025786669471e-10,
+          "max_reference_displacement": 0.054229469690689334,
+          "max_coarse_link_angle": 2.8348664116549975,
+          "max_coarse_plaquette_angle": 0.10737260334232683,
+          "max_candidate_fine_angle": 0.03822597141276591,
+          "finite_difference_error": 1.9453957743132924e-11,
+          "finite_difference_step": 2.000888343900442e-11,
+          "reference_rebuild_error": 2.220446049250313e-16,
+          "displacement_rebuild_error": 5.551115123125783e-16,
+          "ratio_error": 6.195044477408373e-13,
+          "small_ray_power": 1.9996233142929347,
+          "controls": [
+            {
+              "energy": 0.09054819372829936,
+              "energy_excess": 0.0792076855328484,
+              "squared_log_norm": 0.02064597010873604,
+              "ratio": 3.83647196599073,
+              "matrix_ratio": 3.8364719659901105
+            },
+            {
+              "energy": 1.2780018568876717,
+              "energy_excess": 1.2666613486922207,
+              "squared_log_norm": 0.3303054854818601,
+              "ratio": 3.834817780408264,
+              "matrix_ratio": 3.8348177804082475
+            },
+            {
+              "energy": 20.129759600633374,
+              "energy_excess": 20.11841909243792,
+              "squared_log_norm": 5.277214181654267,
+              "ratio": 3.8123180905519614,
+              "matrix_ratio": 3.8123180905519596
+            },
+            {
+              "energy": 1514.996892055802,
+              "energy_excess": 1514.9855515476065,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8772818302710081,
+              "matrix_ratio": 0.8772818302710081
+            },
+            {
+              "energy": 1608.2596910168538,
+              "energy_excess": 1608.2483505086584,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469346145736079,
+              "matrix_ratio": 0.5469346145736079
+            },
+            {
+              "energy": 12.01075244180207,
+              "energy_excess": 11.99941193360662,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.2157946201250158,
+              "matrix_ratio": 1.2157946201250156
+            },
+            {
+              "energy": 1126.2593818992161,
+              "energy_excess": 1126.2480413910207,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.6401184917751712,
+              "matrix_ratio": 1.640118491775171
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true
+          }
+        }
+      ],
+      "transport": {
+        "field_error": 1.7763568394002505e-15,
+        "gradient_error": 2.97544952366842e-15,
+        "passed": true
+      }
+    },
+    {
+      "case": 3,
+      "denominator": 16,
+      "gauges": [
+        {
+          "updates": 3771,
+          "reference_energy": 0.5119972154089902,
+          "candidate_energy": 0.04526461310514007,
+          "reference_gradient": 0.49852797967374285,
+          "candidate_gradient": 1.9944103717629177e-10,
+          "max_reference_displacement": 0.10835048148599052,
+          "max_coarse_link_angle": 1.1792455674342048,
+          "max_coarse_plaquette_angle": 0.21442623355590326,
+          "max_candidate_fine_angle": 0.0763618825643587,
+          "finite_difference_error": 2.0401378900772777e-11,
+          "finite_difference_step": 1.7280399333685637e-11,
+          "reference_rebuild_error": 0.0,
+          "displacement_rebuild_error": 3.3306690738754696e-16,
+          "ratio_error": 1.127986593019159e-13,
+          "small_ray_power": 1.9996238652159322,
+          "controls": [
+            {
+              "energy": 0.12449517437555946,
+              "energy_excess": 0.07923056127041939,
+              "squared_log_norm": 0.02064597010873608,
+              "ratio": 3.837579966121039,
+              "matrix_ratio": 3.8375799661209262
+            },
+            {
+              "energy": 1.3122927501995578,
+              "energy_excess": 1.2670281370944179,
+              "squared_log_norm": 0.3303054854818602,
+              "ratio": 3.8359282324543797,
+              "matrix_ratio": 3.8359282324543837
+            },
+            {
+              "energy": 20.16955004862545,
+              "energy_excess": 20.12428543552031,
+              "squared_log_norm": 5.277214181654267,
+              "ratio": 3.813429726896527,
+              "matrix_ratio": 3.813429726896528
+            },
+            {
+              "energy": 1514.7921417231685,
+              "energy_excess": 1514.7468771100632,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8771436211988537,
+              "matrix_ratio": 0.8771436211988536
+            },
+            {
+              "energy": 1608.226334860878,
+              "energy_excess": 1608.1810702477728,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469117338390844,
+              "matrix_ratio": 0.5469117338390844
+            },
+            {
+              "energy": 12.042915900705506,
+              "energy_excess": 11.997651287600366,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.215616229387687,
+              "matrix_ratio": 1.2156162293876869
+            },
+            {
+              "energy": 1126.3661373027,
+              "energy_excess": 1126.3208726895948,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.6402245536329336,
+              "matrix_ratio": 1.6402245536329334
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true
+          }
+        },
+        {
+          "updates": 3771,
+          "reference_energy": 0.5119972154090511,
+          "candidate_energy": 0.04526461310513674,
+          "reference_gradient": 0.49852797967374257,
+          "candidate_gradient": 1.9944058640847195e-10,
+          "max_reference_displacement": 0.10835048148599119,
+          "max_coarse_link_angle": 2.86975628630764,
+          "max_coarse_plaquette_angle": 0.21442623355590318,
+          "max_candidate_fine_angle": 0.07636188256435875,
+          "finite_difference_error": 2.054172457133241e-11,
+          "finite_difference_step": 2.000888343900442e-11,
+          "reference_rebuild_error": 2.220446049250313e-16,
+          "displacement_rebuild_error": 4.440892098500626e-16,
+          "ratio_error": 1.6431300764452317e-14,
+          "small_ray_power": 1.999623865215831,
+          "controls": [
+            {
+              "energy": 0.12449517437556801,
+              "energy_excess": 0.07923056127043127,
+              "squared_log_norm": 0.020645970108736065,
+              "ratio": 3.8375799661216172,
+              "matrix_ratio": 3.8375799661216337
+            },
+            {
+              "energy": 1.312292750199567,
+              "energy_excess": 1.2670281370944303,
+              "squared_log_norm": 0.3303054854818601,
+              "ratio": 3.835928232454418,
+              "matrix_ratio": 3.835928232454413
+            },
+            {
+              "energy": 20.16955004862548,
+              "energy_excess": 20.124285435520346,
+              "squared_log_norm": 5.277214181654267,
+              "ratio": 3.813429726896534,
+              "matrix_ratio": 3.8134297268965334
+            },
+            {
+              "energy": 1514.7921417231685,
+              "energy_excess": 1514.7468771100632,
+              "squared_log_norm": 1726.9086162192602,
+              "ratio": 0.8771436211988537,
+              "matrix_ratio": 0.8771436211988536
+            },
+            {
+              "energy": 1608.226334860878,
+              "energy_excess": 1608.1810702477728,
+              "squared_log_norm": 2940.4764439026303,
+              "ratio": 0.5469117338390844,
+              "matrix_ratio": 0.5469117338390844
+            },
+            {
+              "energy": 12.042915900705522,
+              "energy_excess": 11.997651287600386,
+              "squared_log_norm": 9.869604401089358,
+              "ratio": 1.2156162293876889,
+              "matrix_ratio": 1.2156162293876889
+            },
+            {
+              "energy": 1126.3661373027,
+              "energy_excess": 1126.3208726895948,
+              "squared_log_norm": 686.6869967254828,
+              "ratio": 1.6402245536329336,
+              "matrix_ratio": 1.6402245536329336
+            }
+          ],
+          "gates": {
+            "fixed_and_norm": true,
+            "reference_and_displacements": true,
+            "energy_and_norm": true,
+            "geometry_metadata": true,
+            "finite_differences": true,
+            "stationary": true,
+            "lift_radius": true,
+            "displacement_ratios": true,
+            "small_ray_power": true
+          }
+        }
+      ],
+      "transport": {
+        "field_error": 1.5543122344752192e-15,
+        "gradient_error": 3.24008041752727e-15,
+        "passed": true
+      }
+    }
+  ]
+}
