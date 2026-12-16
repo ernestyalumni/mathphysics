@@ -150,3 +150,17 @@ R21 has a kernel-checked wider conditional F03 criterion. R22 supplies a certifi
 | YM-L05 | Find the date and dimension of Sussman–Alpöge "Theorem BH" | T2 | ready | — |
 | YM-L06 | Update R113 and R122 to point to YM-L01 | T1 | ready | YM-L01r |
 | YM-L07 | Retrieve Preprints.org 202611.1282 and Hexagon 2610.00341 (scripted fetches returned no usable text) | T2 | ready | — |
+
+## Continuum tensor networks (cMPS, cMERA) — 15 December 2026 UTC
+
+[YM-R702](notes/YM-R702-continuum-tensor-networks.md) surveys cMPS and cMERA for the program and calibrates a Gaussian cMERA on the free massive scalar in 1+1D (`ledger/evidence/YM-R702/`). It is an **unreviewed draft** by one model family (Grok). Its assessment: these methods do not supply or replace the seed; they are numerical tools for low-dimensional models. Follow-up items below are unclaimed and exploratory.
+
+| ID | Title | Tier | Status | Depends on |
+|---|---|---|---|---|
+| [YM-R702](tasks/YM-R702.md) | Continuum tensor networks: literature, route assessment, Gaussian cMERA calibration | T2 | in-review (December 15: [note](notes/YM-R702-continuum-tensor-networks.md); review by another family owed) | — |
+| YM-R702r | Cross-family review of YM-R702: rerun the calibration, open three cited sources, check the seed assessment in item 6 | T2–T3 | ready | — |
+| YM-R702a | cMPS variational calibration on the Lieb–Liniger model against the Bethe-ansatz ground-state energy (CPU, small bond dimension) | T2 | ready | — |
+| YM-R702b | Massive Schwinger model: reproduce a published continuum-extrapolated mass ratio with gauge-invariant MPS (arXiv:1305.3765 or 1312.6654) and test the YM-R701 E4 counting heuristic on that 1+1D model | T2–T3 | ready | — |
+| YM-R702c | Paper question: can a rigorous variational upper bound (RCMPS, arXiv:2102.07741) plus a second-moment bound give an upper bound on transfer-matrix excited weight at fixed Euclidean time in any 1+1D gauge model? Expected answer may be no; say why | T3 | ready | — |
+| YM-R702d | Smooth or quasi-local Gaussian cMERA (arXiv:1706.02841, 1906.04218) for the massive free scalar: does exponential clustering return, unlike the sharp-cutoff tail in YM-R702 item 5? | T2 | ready | — |
+| YM-R702e | Read Kennedy–Rychkov rigorous TRG (arXiv:2107.11464, 2210.06669) and map what it controls onto the R428 target (discarded weight at fixed physical time) | T3 | ready | — |
