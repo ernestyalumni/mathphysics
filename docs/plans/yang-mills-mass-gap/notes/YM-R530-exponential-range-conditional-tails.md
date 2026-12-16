@@ -124,7 +124,8 @@ at most \(\zeta\) and absolute Hessian block row sums at most
 \(\zeta\) on the full log chart, in coordinates centered at
 all points within \(C\zeta\) of the center. Assume the same
 exponential block bound for the perturbed action in those
-charts. For sufficiently small \(\zeta\), the center of
+charts and the full-ball translation bound specified below.
+For sufficiently small \(\zeta\), the center of
 \(H_0+G\) moves by \(O(\zeta)\) per link and (1) still holds.
 
 For the Newton contraction the inverse of the reference Hessian
