@@ -132,3 +132,11 @@ A development comparison of the GPU HOTRG with the producer's Kaufman implementa
 - *Gaps.* The eigenvalues of M (level k) and of C (level k) give the same finite-size gap by the model's rotation symmetry, for widths 2p_k and 2p_k respectively. Their agreement is recorded as an internal check. A gap is accepted only if both agree to 1% relative, in addition to the convergence rule. The old Tr M estimator is kept in the records for transparency but is not used.
 
 These are the only changes. The predictions and decision rules of the design and of amendment 1 stand.
+
+## Amendment 3 (December 16, 16:46 UTC, before any production O(3) or O(2) run)
+
+- **Development facts.** C1 passed against the producer's Kaufman table (the formal oracle check by Grok is pending). At beta = 1.2, O(3) HOTRG discards up to 3e-2 of the Gram weight per step at chi = 64, and l_max = 4 changes this by less than 1%. At beta = 0.3 the HOTRG gap at W = 8 is 2.110, against 2.1086 from the strong-coupling series.
+- **Expected outcomes.** The E1 ladder is run in full as registered. At beta >= 1.2 it is expected to be unresolved; that is a valid outcome and will be reported as such. kmax = 7 (p_k up to 128), so kappa(P) is available for P <= 128.
+- **O(2) control ladder (previously unspecified).** (n_max, chi) in {(4,32), (4,48), (6,48), (6,64), (8,64)} at beta = 1.5 and kmax = 7, with the E2 convergence rule applied to kappa(P). Prediction E2d is unchanged.
+- **E2 for O(3).** The extra-beta part, beta chosen to span zeta at each p >= 16, needs m_inf from converged E1 values with W m >= 8. It will be run only for the beta range where E1 converges. Otherwise E2a-c are reported as inconclusive, together with the measured obstruction (the discarded weight).
+- **Scripts.** `CppMath/ym-hotrg/run_e1.sh` and `run_e2d.sh`, committed with this amendment.
