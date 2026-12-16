@@ -235,3 +235,7 @@ ordinary-law event removal and a bounded-mark residual
 estimate. The straight-path Haar fiber and its local
 comparison also appear in
 [Bhattacharjee, Bhattacharya, Lockwood and Romanov, §12.2](https://hexagonmath.org/pdf/2610.00341v5#page=81).
+
+## Relation to published work
+
+The straight-path lift, including its copied fine plaquettes, appears in [One Cube Estimate, v7](https://hexagonmath.org/2610.00341v7), §XII B just before Lemma 346 and Proposition 525(i). Lemma 570 gives the covariant plaquette variations. This note uses these constructions for a bounded residual estimate in the ordinary fine Wilson measure, with its stated support and coarse-curvature restrictions.
