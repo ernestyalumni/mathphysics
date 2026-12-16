@@ -37,8 +37,10 @@ The original period there has duplicate endpoint state \(x=y\).
 
 - **A:** \(n=16\), mark at 8. Temporal slabs 12 and 13 have every
   \(r=1024\). Elsewhere use \(r_{t,e}=1+((t+e)\bmod 2)\). For
-  \(12\le (j\bmod16)\le14\), use \(b_{j,0}=b_{j,1}=1\). Elsewhere
-  use \((1+(j\bmod2),1+((j+1)\bmod3))\). Good windows are [1,3],
+  \(12\le (j\bmod16)\le14\), use \(b_{j,0}=b_{j,1}=1\). In the
+  remaining cases define \(j_* = j\bmod16\) and use
+  \((1+(j_*\bmod2),1+((j_*+1)\bmod3))\), so \(b_{16}=b_0=(1,2)\).
+  Good windows are [1,3],
   [4,6], [9,11]. Treat [12,14] as defective with coefficient 1.
 - **B:** \(n=10\), mark at 5. All \(b=1\). Every temporal edge
   has \(r=2\) for \(t<5\), and \(r=1024\) for \(5\le t<10\).
