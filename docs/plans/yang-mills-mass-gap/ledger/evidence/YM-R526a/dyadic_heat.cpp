@@ -207,7 +207,10 @@ std::vector<int> sizes(const std::string& stage)
     if (stage == "held") {
         return {64};
     }
-    throw std::runtime_error("stage must be pilot, core, or held");
+    if (stage == "stretch") {
+        return {128};
+    }
+    throw std::runtime_error("stage must be pilot, core, held, or stretch");
 }
 
 }  // namespace
@@ -215,17 +218,19 @@ std::vector<int> sizes(const std::string& stage)
 int main(int argc, char** argv)
 {
     if (argc != 2) {
-        std::cerr << "usage: r526a-dyadic-heat pilot|core|held\n";
+        std::cerr << "usage: r526a-dyadic-heat pilot|core|held|stretch\n";
         return 2;
     }
     try {
         std::cout << std::scientific << std::setprecision(19);
-        for (const auto length : sizes(argv[1])) {
+        const std::string stage(argv[1]);
+        const bool stretch = stage == "stretch";
+        for (const auto length : sizes(stage)) {
             const auto modes = direct_dft(length);
-            const auto low = positive_heat_integral(length, modes, 16);
+            const auto low = positive_heat_integral(length, modes, stretch ? 20 : 16);
             const auto high = positive_heat_integral(length, modes, 24);
             for (int law = 0; law < laws; ++law) {
-                std::cout << "HEAT " << length << ' ' << 4 * length << ' ' << names[law] << ' '
+                std::cout << (stretch ? "HEAT20 " : "HEAT ") << length << ' ' << 4 * length << ' ' << names[law] << ' '
                           << low.values[law] << ' ' << high.values[law] << ' '
                           << low.ideal_bound << ' ' << high.ideal_bound << '\n';
             }

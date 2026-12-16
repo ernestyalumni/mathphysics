@@ -62,3 +62,20 @@ independently frozen pilot records with schema
 The same endpoint and CPU-agreement limits apply to these records.
 The growth command applies the preregistered finite-size forecasts
 separately from the platform and arithmetic gates.
+
+## Additional L128 holdout
+
+The separately registered extension adds the selector `stretch`.
+It evaluates (L=128) with the same CUDA kernel. The heat
+reader uses orders 20 and 24 in that stage and emits
+`HEAT20 L N LAW V20 V24 BOUND20 BOUND24`. The inputs to
+earlier stages and their output formats are unchanged.
+Use the RTX's CUDA UUID when the host's PCI and CUDA enumeration
+orders differ. The held-out reconciliation reads the prior core and
+held outputs together with the three new streams.
+
+```sh
+"$R526A_BUILD/r526a-dyadic-gpu" stretch > "$R526A_GPU_STRETCH_ROWS"
+nice -n 10 "$R526A_BUILD/r526a-dyadic-heat" stretch > "$R526A_HEAT_STRETCH_ROWS"
+python3 -B "$R526A_PACKET/check_stretch.py"     "$R526A_DESKTOP_STRETCH" "$R526A_LAPTOP_STRETCH" "$R526A_HEAT_STRETCH_ROWS"     "$R526A_DESKTOP_CORE" "$R526A_DESKTOP_HELD"
+```

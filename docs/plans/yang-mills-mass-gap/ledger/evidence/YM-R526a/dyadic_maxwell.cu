@@ -272,7 +272,10 @@ std::vector<int> stages(const std::string& stage)
     if (stage == "held") {
         return {64};
     }
-    throw std::runtime_error("stage must be pilot, core, or held");
+    if (stage == "stretch") {
+        return {128};
+    }
+    throw std::runtime_error("stage must be pilot, core, held, or stretch");
 }
 
 }  // namespace
@@ -280,7 +283,7 @@ std::vector<int> stages(const std::string& stage)
 int main(int argc, char** argv)
 {
     if (argc != 2) {
-        std::cerr << "usage: r526a-dyadic-gpu pilot|core|held\n";
+        std::cerr << "usage: r526a-dyadic-gpu pilot|core|held|stretch\n";
         return 2;
     }
     try {
