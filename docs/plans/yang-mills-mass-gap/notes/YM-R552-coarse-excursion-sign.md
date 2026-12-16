@@ -151,6 +151,28 @@ first binary coordinate gives \(M_n=(3/5)^n\) for any \(r\),
 even with \(r>q\). This locates the scope of the cyclic-space
 test without changing the visible data.
 
+### A five-reading test for the first native word
+
+For one word set \(C_j=C(d+jt)\) and \(g_j=C_j-C_{j+1}\),
+with \(0\le j\le 3\) for the differences. If
+\(u=e^{-dH/2}(1-X)^{1/2}v\), the form of \(X-q\)
+on \(u,Xu\) is
+\[
+ \begin{pmatrix}
+ g_1-qg_0 & g_2-qg_1 \\
+ g_2-qg_1 & g_3-qg_2
+ \end{pmatrix}.                                                \tag{4}
+\]
+Thus five matched readings \(C_0,\ldots,C_4\) already
+test one mixed time translate without any estimate of \(b\).
+A negative determinant certifies a positive direction even
+when both single-vector defects are nonpositive. For fixed
+native return error bounds, either certify this determinant
+with directed intervals or choose a rational combination
+and pay its entry errors directly using R551. A positive
+direction is a one-sided result. Passing this finite test
+still leaves the higher excursions and other words open.
+
 ### 4. What the conditional fiber estimate would need to pay
 
 Here is one possible bound on \(b\), with explicit new hypotheses.
