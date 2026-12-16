@@ -11,7 +11,7 @@ same CUDA source. A single-field comparison against the
 independent calculation preceded both full runs.
 
 The inputs are the approximate Schur vectors from K5c3
-at `05e2d48e`, along with the seven free vectors.
+at `8b9b2c69`, along with the seven free vectors.
 The resulting matrices include every cross term between
 those snapshots within the same representation. They
 allow a later reduced-subspace test at an intermediate
@@ -23,7 +23,7 @@ neither acceptable retention nor a spectral error.
 ## Construction and symmetry check
 
 Use the word order, metric R and \(H(c)=K-cS/2\) of K5c1
-at `8745f2a9`. Let \(w\) be the nonnormalized face seed
+at `e0efa6f0`. Let \(w\) be the nonnormalized face seed
 in A, E or T. Let \(z\ne0\) and Y be the proposed root
 and approximate complementary solve from K5c3. In either
 scalar column reconstruct
@@ -139,8 +139,8 @@ The largest scaled coordinate needs 120 magnitude bits.
 The registered twice-bound has 733 bits and the product
 of primes has 1,077. The seed normalization, signed pole,
 metric replacement, saturation, crossing and symmetry
-controls passed. The design is `dd005980`, and both sources
-are frozen at `43bd0988` in
+controls passed. The design is `a8c842be`, and both sources
+are frozen at `484eee00` in
 `ledger/evidence/YM-R428c/snapshots`. The byte digests
 in `results.sha256` cover the pilot, full streams,
 unreduced columns, divisors and independent integer forms.

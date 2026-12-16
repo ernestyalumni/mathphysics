@@ -5,7 +5,7 @@ The quaternion reader and Opus 5.5 complex matrix reader agreed
 on all four bridge weights in all 2,688 sealed frames. The largest
 relative difference was 6.19e-15, below the registered 2e-11
 threshold. At beta zero all four weights were exactly one.
-The auxiliary Bessel diagnostic correction at `f176327f`
+The auxiliary Bessel diagnostic correction at `60823257`
 preceded the rerun of the first nonzero cell on unchanged sealed
 fields. No matching tolerance or sampler was changed.
 

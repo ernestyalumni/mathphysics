@@ -3,7 +3,7 @@
 ## Main finding
 
 On the physical, open, twelve-link SU(2) cube, K5c4a
-at `e7c5e27b` supplies four rank-seven bases. The most
+at `15f33210` supplies four rank-seven bases. The most
 informative comparison is \(c=|u|=1/2\), propagation
 time \(p=256\), order five and link cap \(J=5\).
 This retains 91 local matrix coefficients per link.
@@ -38,7 +38,7 @@ and do not contradict the asymptotic statement.
 
 ## 1. Interval construction
 
-Keep all 19 couplings from K5c3 `05e2d48e`, the four
+Keep all 19 couplings from K5c3 `8b9b2c69`, the four
 constructions, six link caps, six orders beginning at
 zero and times \(p=1,2,4,8,16,64,256\). The Hamiltonian
 is \(K-cS/2\) after the sign unitary. Each trial space
@@ -71,7 +71,7 @@ For free energy k in the complement define
  \ell(k)=\max\big(\{k-6c\}\cup
        \{\gamma(c,E):E\le k\}\big)
 \]
-with the lower forms of K5c2 at `a40214d5`. By min-max
+with the lower forms of K5c2 at `fda32e16`. By min-max
 every corresponding ordered energy lies between
 \(\ell(k)\) and \(k+6c\). Indeed the restriction to
 \(K\ge E\) excludes exactly the rank below E, regardless
@@ -108,7 +108,7 @@ due to rank from the cost of the chosen basis.
 ## 2. Decisions
 
 Use conservative interval endpoints for every test.
-The two tiers were fixed at `9b355290`.
+The two tiers were fixed at `54b77414`.
 
 | Tier | \(W_0\) min | W min | \(W_X\) min | Scaled gap error max |
 |---|---:|---:|---:|---:|
@@ -185,7 +185,7 @@ rows, 19,152 time-dependent rows and 1,330 decisions.
 
 Use `ledger/evidence/YM-R428c/heat` as SRC with sibling
 evidence directories, GRAPH as the K5c1 binary and a
-fresh output directory. Sources are at `8130844a`.
+fresh output directory. Sources are at `40d83fef`.
 All verification uses the Python standard library.
 
 ```sh

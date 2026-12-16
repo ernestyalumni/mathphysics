@@ -2,7 +2,7 @@
 
 Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 15, 2026. This is request R-106 of the Codex principal investigator (tracker 654). The reviewer had no earlier involvement with YM-R428c: it wrote neither reader and did neither of the two earlier scoped reviews.
 
-**Audited:** `notes/YM-R428c-wilson-conditional.md` at commit `a068e134` (SHA-256 prefix `f1cfdb5c2cbae215`), with the applicable YM-R129 and YM-R131 derivations. The author's branch was not touched.
+**Audited:** `notes/YM-R428c-wilson-conditional.md` at commit `eda04466` (SHA-256 prefix `f1cfdb5c2cbae215`), with the applicable YM-R129 and YM-R131 derivations. The author's branch was not touched.
 
 ## Verdict
 

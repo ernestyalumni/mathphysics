@@ -2,7 +2,7 @@
 
 ## What was checked
 
-Take the physical SU(2) open cube, K5c1 at `8745f2a9`,
+Take the physical SU(2) open cube, K5c1 at `e0efa6f0`,
 with \(M=S/2,\ H=K-uM\). At fixed trial rank seven, vary
 the basis construction, series order up to five and link
 projection. The RTX 3060 and RTX 3070 produced identical
@@ -79,7 +79,7 @@ equation before normalization using
 U uses the Taylor coefficients through the chosen order
 of \(e^{u g_1+u^2g_2}\) times each character. C uses the
 same vacuum and reverses the sign of each log term that
-touches the marked links, as in K5b at `20003d0b`.
+touches the marked links, as in K5b at `baddbd3b`.
 This is a small-graph version with a global series cutoff.
 It tests a specific finite prescription and does not
 assume the large-volume estimates of K5b.
@@ -154,7 +154,7 @@ metric \(1/256\), detecting the unweighted calculation.
 ## Reproduction
 
 Use `ledger/evidence/YM-R428c/seven`, design `48470551`
-and frozen sources `6a02eaa3`. The source inspection
+and frozen sources `889d1553`. The source inspection
 corrected two indexing errors before any run. See
 `review.md`. Build `seven.cu` as CUDA C++17, including
 the K5c1 `opencube` directory for `cube.cuh`. Use the

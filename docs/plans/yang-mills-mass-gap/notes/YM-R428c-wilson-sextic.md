@@ -3,7 +3,7 @@
 ## Statement and scope
 
 Use the centered face coordinates of
-[C7c](YM-R428c-wilson-isotropic.md), `e418fc4f`, even periodic
+[C7c](YM-R428c-wilson-isotropic.md), `4ae6f4d1`, even periodic
 spatial side \(L\ge10\), SU(2) Wilson transfer, temporal t and
 spatial s, \(x=I_2(t)/I_1(t)\). Write \(\mathcal E_L\) for
 the matrix of vacuum-subtracted log energies of the entire
@@ -49,7 +49,7 @@ for the two masses. Use the printed scan for the rational
 coefficients. We make no priority claim for the isotropic
 series. The two-variable argument here uses a Sol paper
 derivation and a separate reconstruction. The
-[exact cube test](YM-R428c-wilson-hexagons.md) at `aaddf39a`
+[exact cube test](YM-R428c-wilson-hexagons.md) at `523a2b76`
 checks the local weights. It does not by itself entail (1).
 The uniform statement remains a proof candidate.
 

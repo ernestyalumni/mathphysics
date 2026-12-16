@@ -36,7 +36,7 @@ calculations. They have no eigenvalue verdict.
 
 ## Reproduction
 
-Design 7ae77d3a, programs 2fd71acd. Use SRC for
+Design e402182b, programs 79567ebf. Use SRC for
 `ledger/evidence/YM-R428c/grid`, PAST for the
 L2b R=32 directory, OLD for the L1a directory.
 Use absolute paths, registered claims and separate

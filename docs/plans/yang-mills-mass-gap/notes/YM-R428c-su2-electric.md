@@ -30,8 +30,8 @@ for the analytic comparison with the full electric trace.
 
 ## Evidence
 
-The design is at `daa06854`, tensor and independent reader sources
-at `bdaed5de`, and the producer and checks at `3a6b3a3e`.
+The design is at `6ecc026b`, tensor and independent reader sources
+at `e1c29a5c`, and the producer and checks at `223c0cb2`.
 No measurement preceded these commits.
 
 ### 1. Exact finite contraction

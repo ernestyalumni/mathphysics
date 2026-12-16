@@ -2,7 +2,7 @@
 
 ## Result
 
-The independent Opus 5.5 source audit accepts both bounds in the logarithmic rotor derivation at commit 4b15012d. A separate Codex derivation reached the same verdict. The result concerns the continuous-time SU(2) Hamiltonian at fixed spatial mesh on even periodic cubes with side at least four. It estimates the complete gauge-invariant gap in that geometry.
+The independent Opus 5.5 source audit accepts both bounds in the logarithmic rotor derivation at commit 101f71bf. A separate Codex derivation reached the same verdict. The result concerns the continuous-time SU(2) Hamiltonian at fixed spatial mesh on even periodic cubes with side at least four. It estimates the complete gauge-invariant gap in that geometry.
 
 ## Labels
 

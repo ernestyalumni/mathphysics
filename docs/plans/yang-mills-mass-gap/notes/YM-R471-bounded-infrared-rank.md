@@ -150,7 +150,7 @@ hypothesis is established along physical running couplings.
 
 ## Review and pinned source checks
 
-A Kimi K3.1 audit of `713f9114` independently checked the positive
+A Kimi K3.1 audit of `4f8c69ab` independently checked the positive
 tail, bilateral uniqueness, common-list argument and boosts. Its
 response digest was
 `b11e034e41ab42d3c87ad473792c61c7cb3621c875091b45b8431b232afb01c3`.

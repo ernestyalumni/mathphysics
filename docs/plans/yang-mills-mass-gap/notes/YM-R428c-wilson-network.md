@@ -29,8 +29,8 @@ strand majorant and its small-coupling restriction in YM-R428c D.
 
 ## Evidence
 
-The preregistration is at `75186c2d`, the directed recurrence at
-`19a98223` and the independent positive series reader at `98fa70b4`.
+The preregistration is at `34a840af`, the directed recurrence at
+`fa8fb3b3` and the independent positive series reader at `9bf2ba76`.
 All three preceded execution. The error budget is the one used in
 YM-R22. The new object being bounded is a difference of log partition
 ratios. There is no inferred gap or Monte Carlo input in the bound.

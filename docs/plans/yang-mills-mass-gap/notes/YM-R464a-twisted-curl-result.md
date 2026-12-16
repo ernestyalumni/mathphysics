@@ -9,7 +9,7 @@ oriented links on a side of length two and two unequal-side
 rectangles. All eight holonomy sign masks were checked. The
 registered identity diagonal and first-power 12V checks passed.
 
-The source and binary pins used in replay are in `dcace0a6`.
+The source and binary pins used in replay are in `b7ff7b9d`.
 The canonical exact stream SHA-256 is
 `020637d359383d9b858f83a621cb95fc5811a807fccdcb52ce44ce1f2268fd92`.
 The output is archived under `ledger/evidence/YM-R464/`.

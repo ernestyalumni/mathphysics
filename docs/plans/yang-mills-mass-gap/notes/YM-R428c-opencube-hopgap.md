@@ -128,8 +128,8 @@ intersection was nonempty at every beta.
 ## Reproduction
 
 [Registration](../ledger/evidence/YM-R428c/hopgap/design.md)
-`ba2d24ff` and reducers `c3237f61` preceded the
-reductions of the accepted L2b files at `57b5eb6a`.
+`8592f278` and reducers `e6ee35c0` preceded the
+reductions of the accepted L2b files at `fab905e2`.
 The two readers are adaptations of the L1b programs.
 The second statistics and decision programs were
 originally written by Kimi K3.1 Pro via Pi. The

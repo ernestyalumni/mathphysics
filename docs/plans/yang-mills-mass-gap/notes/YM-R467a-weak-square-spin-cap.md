@@ -6,7 +6,7 @@ used the registered tail Schur comparison to bracket the three
 lowest energies of the untruncated one-plaquette model.
 The canonical stream SHA-256 is
 `59fd25bd74e30dfc7025c0a64aa1ab9cd68c4e29de8b7f0bdd31a8a6f01adc34`.
-Both source pins were frozen at `e27f04d6` before the runs.
+Both source pins were frozen at `6a1617a5` before the runs.
 All registered oscillator proximity, b-cap rise and 6b-cap
 accuracy predictions at b=16,32,64 passed.
 

@@ -79,7 +79,7 @@ arithmetic endpoints.
 
 ## Reproduction
 
-Design 7971dee4 and reducer dc73276f. Use the L5e private
+Design 8809aa09 and reducer 89e08a44. Use the L5e private
 data directory with both polynomial sets and run the
 adjacent periods/period.py in isolated Python. The complete
 arrays are compared bytewise again. Chinese remaindering

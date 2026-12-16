@@ -13,8 +13,8 @@ ordered-partition decomposition on the same plane.
 
 The first primary pilot stopped without a result at a missing
 standard-library import in its separate small-fixture check.
-The single-line import correction was committed at `93ab3b8d` before
-rerunning. The independent source remained frozen at `37a05067`.
+The single-line import correction was committed at `f7748e47` before
+rerunning. The independent source remained frozen at `801bc696`.
 The pilot and full comparison then passed with both readers exiting zero.
 
 The exact coefficient stream is in `ledger/evidence/YM-R456/`. This

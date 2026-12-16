@@ -9,8 +9,8 @@ next step. There are ten equal couplings, 291 external
 orbit representatives and 8,168 external rows through
 total label 20. The construction uses [L2a](YM-R428c-opencube-wider.md)
 and the [L1a](YM-R428c-opencube-isostep.md) arithmetic.
-The fixed inputs and checks are at `9835eec7`,
-`fd1d833d` and `d708035a`.
+The fixed inputs and checks are at `d2c9b428`,
+`abad643c` and `f28bf016`.
 
 The two independently built sparse inputs agreed in
 each case. All three machines returned identical

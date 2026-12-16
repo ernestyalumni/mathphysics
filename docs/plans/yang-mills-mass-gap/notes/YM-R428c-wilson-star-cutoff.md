@@ -3,7 +3,7 @@
 ## Result
 
 Retain the notation and ordinary Wilson vacuum of
-[L6b](YM-R428c-wilson-global-spin.md) at `4f9741e1`.
+[L6b](YM-R428c-wilson-global-spin.md) at `c5a673c3`.
 For every fixed \(0<f<1\) and every even spatial side
 \(L\ge4\), \(\beta\ge1\), the following is a proposed
 two-sided estimate uniform in volume and coupling:

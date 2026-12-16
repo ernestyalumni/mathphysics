@@ -15,14 +15,14 @@ energies, \(E_0=0\), and use
 \]
 The thermal probabilities are \(\pi_i=e^{-qE_i}/Z_p\).
 Stay inside the common small coupling window of
-K7b at `336b846f` and K8a at `d2a05af0`.
+K7b at `f98936dc` and K8a at `482104f7`.
 Assume
 \[
         z\to\infty,\qquad z=o(L^2),\qquad
         B_p\longrightarrow \mu\in(0,\infty).                  \tag{1}
 \]
 This includes the fixed-product Wilson scaling of
-K8b at `c879a6dd`. Put \(g=g(\xi,t)\) for the
+K8b at `463dd0d0`. Put \(g=g(\xi,t)\) for the
 normalized bottom on the infinite spatial lattice
 in the **limiting torus dispersion** sense of K8a.
 Use its current value for every member of the
@@ -288,7 +288,7 @@ shape-zero Gamma variable in the argument.
 
 The inversion in §§2–4 works for any one-band
 fine limit with a finite two-sided exponential
-moment. In particular return to K6 at `eca8fe87`,
+moment. In particular return to K6 at `37670cf0`,
 where \(q\xi^2\to\sigma<\infty\) and
 \(N e^{-4q}\to\lambda\in(0,\infty)\).
 Use center four in place of g and just the first

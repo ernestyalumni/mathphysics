@@ -7,11 +7,11 @@ the **deleted scalar Hamiltonian entry** at the K5c6b
 endpoint was \(10^{-30}\). At \(10^{-18}\) and
 \(10^{-24}\) the scalar energy endpoints agreed with
 the erroneous version. This confirms the earlier
-missed control at `23d2779d`. The intervals below
+missed control at `7f0712ba`. The intervals below
 give mutant minus correct, keeping the full Gram
 matrix and dropping both conjugate entries in H.
 They use \(c=2,d=20,J=5\) and the two directly
-fitted scalar columns of K5c6a `0bb5f9d2`.
+fitted scalar columns of K5c6a `ae4e5bbf`.
 
 | Ordered level | Difference in units of \(10^{-30}\) |
 |---|---:|
@@ -66,8 +66,8 @@ any classification in K5c6b.
 
 ## Replay
 
-Design `bcfb0b55`, readers `20826367` with
-primary correction `332587a1`. Set SRC to the
+Design `83de8ea6`, readers `20826367` with
+primary correction `3d0c134e`. Set SRC to the
 absolute `ledger/evidence/YM-R428c/resolution`
 path. Use GRAPH from K5c1, EXPANDED from K5c3
 and FORMS as K5c6a's `independent.txt`.

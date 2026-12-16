@@ -18,7 +18,7 @@ in all sectors. This is the coupling-independent omitted-state variance of \(M\)
 
 The sector dimensions are \(7,6,6,6,34,24,24,18\). The vacuum magnetic entries are \(1/2\) and \(49/24\). The \(\chi(X_0)\) to \(\chi(X_1)\) entries are \(1/2\) and \(1\); both first-moment diagonals are \(3/4\). The missing-bond control gives rank \(25\) and reduces the first off-diagonal to \(1/4\). Treating both z bonds as the seam retains the total rank \(125\) while incorrectly moving all dimensions into the z-even sectors. Both algorithms reject these substitutions by their independent control. The independent pilot additionally checks twelve entries by direct contraction of the binary wires.
 
-The registration 45e51ccd, exact comparison 0f682009 and two sources 091fa273 and 3c43b6e3 were committed before either pilot. The full exact verification uses rational pivots on the joint Gram and magnetic block, independent of any floating diagnostic. The original full evaluation took 0.25 seconds on one niced desktop CPU. The independent full evaluation took 1.34 seconds on one niced laptop CPU. The pilot and full file hashes are in the evidence directory. Both resources are released.
+The registration 54dc1aa4, exact comparison ac7c3bab and two sources f8e3bb3b and 9703a3d6 were committed before either pilot. The full exact verification uses rational pivots on the joint Gram and magnetic block, independent of any floating diagnostic. The original full evaluation took 0.25 seconds on one niced desktop CPU. The independent full evaluation took 1.34 seconds on one niced laptop CPU. The pilot and full file hashes are in the evidence directory. Both resources are released.
 
 ## Not done / not checked
 

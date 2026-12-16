@@ -54,7 +54,7 @@ interval.
 ## Evidence
 
 [Preregistration](../ledger/evidence/YM-R428c/twotrial/design.md)
-13369d4b and programs ee26fa45. The desktop and independent
+d897ee2f and programs d6f02cf5. The desktop and independent
 Kimi K3.1 Pro via Pi ARM64 readers agreed on all 15147
 matrix rows and 795 pair evaluations. All 5610 old interval
 entries and 50 old full-height trial vectors matched.

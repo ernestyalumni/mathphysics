@@ -3,7 +3,7 @@
 ## Proposed result
 
 Use the even periodic physical SU(2) systems of K9a
-at `4a8d5a86`. Take \(N=3L^3\to\infty\) at fixed
+at `e16eea33`. Take \(N=3L^3\to\infty\) at fixed
 spatial mesh. Either use the rotor with \(K-uM\),
 \(\kappa=3/2\), or the symmetric Wilson step with
 \(t\ge t_0>0\), \(\kappa=-\log(I_2(t)/I_1(t))\).
@@ -64,10 +64,10 @@ weight follows.
 
 **Conjectured** pending source review. The inputs
 are the analytic local columns of K9a, the minimum
-of K8a at `d2a05af0` and the full pressure comparison
-of K7b at `336b846f`. The comparisons to K6, K8b
+of K8a at `482104f7` and the full pressure comparison
+of K7b at `f98936dc`. The comparisons to K6, K8b
 and K8c use their additional hypotheses. This note
-extends the construction of K5b at `20003d0b`.
+extends the construction of K5b at `baddbd3b`.
 The local link cutoff grows with N and the rank
 counts a complete spatial slice. No efficient
 contraction bound or fixed bond dimension follows.
@@ -624,8 +624,8 @@ coefficients or a separate rounding budget.
 ## Interpretation and open questions
 
 The construction attains K8c's critical ranks at
-`4d94ca51` under its additional assumptions and
-the dispersed K6 law at `eca8fe87` for the periods
+`9ec19e30` under its additional assumptions and
+the dispersed K6 law at `37670cf0` for the periods
 allowed here. It includes cases with fixed nonzero
 \(st\). The estimates are asymptotic and the chosen
 collars and box sizes are large. The final number

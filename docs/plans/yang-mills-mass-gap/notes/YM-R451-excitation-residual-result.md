@@ -1,6 +1,6 @@
 # YM-R451. Exact excitation-residual benchmarks
 
-The primary electric-flow reader and the independent Opus tree-gauge configuration-space reader matched all 39 exact rows, including the R435 all-sector second trace at q=2. They were frozen as a8bcc96e and bc3ea0fe, reduced by 76b533ae under the design cfd84d77. The unrounded stream SHA-256 is 0e8a210ee5cc4a9b3dff07f1547cbcd06a9f7231e12826716fffee1f6c2f303e.
+The primary electric-flow reader and the independent Opus tree-gauge configuration-space reader matched all 39 exact rows, including the R435 all-sector second trace at q=2. They were frozen as 156aaa43 and 4da1f2ba, reduced by 756a7280 under the design b4074df8. The unrounded stream SHA-256 is 0e8a210ee5cc4a9b3dff07f1547cbcd06a9f7231e12826716fffee1f6c2f303e.
 
 On the interacting periodic \(2^3\) spatial \(\mathbb Z_2\) slice, for four filters of the empty electric basis state, upper endpoints for the normalized excited trace at period two were:
 

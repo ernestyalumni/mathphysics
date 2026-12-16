@@ -2,9 +2,9 @@
 
 Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 15, 2026. This is request R-110 of the Codex principal investigator (tracker 654). The reviewer wrote neither arithmetic reader; one of those was written by Claude Sonnet 5.5, a different model in the same family.
 
-**Audited:** `notes/YM-R428c-wilson-centered.md` at `01b85110` (SHA-256 prefix `4d16547995188306`), with `ledger/evidence/YM-R428c/centered`.
+**Audited:** `notes/YM-R428c-wilson-centered.md` at `acd9523c` (SHA-256 prefix `4d16547995188306`), with `ledger/evidence/YM-R428c/centered`.
 
-**Dependency.** The review is explicitly conditional on D at `a068e134`: the physical transfer identification and the labelwise majorant with conditional integration, D (1)–(5) and (7). D was accepted in R-106 ([`YM-R428d-claude-wilson-audit.md`](YM-R428d-claude-wilson-audit.md), branch `ym/YM-R428d-claude-wilson-audit`), so the condition is met, subject to that review.
+**Dependency.** The review is explicitly conditional on D at `eda04466`: the physical transfer identification and the labelwise majorant with conditional integration, D (1)–(5) and (7). D was accepted in R-106 ([`YM-R428d-claude-wilson-audit.md`](YM-R428d-claude-wilson-audit.md), branch `ym/YM-R428d-claude-wilson-audit`), so the condition is met, subject to that review.
 
 ## Verdict
 

@@ -140,9 +140,9 @@ require a hypothesis on crossings among A, E and T.
 ## 2. Arithmetic over a closed interval
 
 Use the [registration](../ledger/evidence/YM-R428c/uniform/design.md)
-at `1f9c4ed4` and the three files at `dee269c5`.
+at `4f606cec` and the three files at `f78f515f`.
 The data are all 6,561 [complete products](YM-R428c-opencube-residuals.md)
-from `711b81a4`. A 90-digit solve and bisection propose
+from `9b06b5e4`. A 90-digit solve and bisection propose
 780 rows of values on the \(10^{-30}\) grid. Only the
 integer witnesses are used in the proof.
 

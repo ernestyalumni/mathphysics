@@ -32,8 +32,8 @@ convention. Review status appears at the end of the note.
 
 ## Evidence
 
-The preregistration is `d7f7386e`, the signed-walk implementation
-`e8a774f3` and the independent Fourier implementation `ac22a09a`.
+The preregistration is `8ecb4c60`, the signed-walk implementation
+`f62c700e` and the independent Fourier implementation `7d841907`.
 Both implementations were frozen before the first arithmetic run.
 
 ### 1. Normalization and the projection that removes just one state

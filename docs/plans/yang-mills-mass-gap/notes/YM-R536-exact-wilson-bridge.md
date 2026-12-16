@@ -57,10 +57,10 @@ propagation. On the original period the shared endpoint obeys \(x=y\).
 Removing the right arc from the covariance comparison fails in B
 because the right half is stiff, even though the left half mixes.
 
-The original design `3153567e` and terminal-periodicity clarification
-`249d3eb0` were frozen before the exact readers at `79116204` ran.
-The C geometry and decisions were committed at `49527f95`, after A and
-B and before the C source `eb02e45e` ran. Default selector replays from
+The original design `5cd802b4` and terminal-periodicity clarification
+`a9f261e6` were frozen before the exact readers at `79116204` ran.
+The C geometry and decisions were committed at `93c0ce45`, after A and
+B and before the C source `4f22174e` ran. Default selector replays from
 the C commit reproduced both original byte streams. The original
 runs took 0.11 and 0.04 seconds on one niced desktop CPU, and the held
 runs took 0.08 and 0.04 seconds. See the exact commands in

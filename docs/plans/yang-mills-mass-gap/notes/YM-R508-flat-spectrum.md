@@ -57,7 +57,7 @@ The preregistration and arithmetic are in
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R508/spectral-design.md`
 and
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R508/flat_spectrum.py`,
-sealed at `021e953f\). The check ran under Python 3.10.12 in
+sealed at `cb6d0198\). The check ran under Python 3.10.12 in
 19.20 seconds on one low-priority CPU with 17,536 KiB maximum
 resident memory.
 

@@ -85,7 +85,7 @@ to source review of the proof and its dependencies.
 
 ### 1. A local refinement of the drift bound
 
-Use the Fourier notation of K4b at `4fc45061`, the orientation
+Use the Fourier notation of K4b at `799e8240`, the orientation
 of K1, and \(k_\alpha=\sum_e k_{\alpha_e}\) for the free
 cost. Here \(k_i=i(i+2)/2\) in K1 and \(k_i=L_i(t)\)
 in K3b. In both cases \(k_i\ge i\kappa\).
@@ -636,10 +636,10 @@ finite-order pressure series.
 
 ## Not done / not checked
 
-K1 at `4b15012d`, K3a at `e15b1d32`, K3b at `ff75f553`,
-K4a at `d3d8bca5` and K4b at `4fc45061` are the relevant
+K1 at `101f71bf`, K3a at `92d59987`, K3b at `4ea6a8a2`,
+K4a at `a461b895` and K4b at `799e8240` are the relevant
 inputs. Sol checked the packing, cluster mean and rank
-steps on paper. A blinded Opus review of `b3b6aca4` reported
+steps on paper. A blinded Opus review of `b56856e8` reported
 conditional acceptance with presentation clarifications.
 This revision records the size and contour conditions,
 real spectral powers and interpretation of the limit.

@@ -11,7 +11,7 @@ remain in their original records.
 
 The primary ran on x86-64 and the independent dual on ARM64.
 Both verified the same sealed input hashes. The algorithms and
-extended resource windows were registered at `c22bef0b`. The
+extended resource windows were registered at `a8e0b77e`. The
 byte-identical canonical stream SHA-256 is
 `d3fc164c44b9273ce9f72114f2c11640e385bc269242eb384504b71793079703`.
 It is recorded in `ledger/evidence/YM-R460/full-g6-status.txt`.

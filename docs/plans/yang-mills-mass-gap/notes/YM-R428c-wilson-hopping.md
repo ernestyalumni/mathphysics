@@ -14,7 +14,7 @@ m denote the lowest eigenvalue, a the mean, b
 the hopping coefficient and h the highest eigenvalue.
 
 Conditional on the coefficient calculation in K6
-at `eca8fe87`, there are precisely two positive
+at `37670cf0`, there are precisely two positive
 sign thresholds of the specified edge and mean,
 independent of the spatial side in this family.
 The following intervals have strict endpoints,
@@ -86,7 +86,7 @@ Both grid points occur on every stipulated torus.
 Its diagonal is zero. Since \(l\le8\kappa/3\),
 strict convexity and decrease of \(\phi\) give
 \(\phi(2\kappa)+3\phi(2\kappa+l)>4\phi(4\kappa)\)
-as in K8a at `d2a05af0`. Hence \(b<0\), and the
+as in K8a at `482104f7`. Hence \(b<0\), and the
 matrix \(a\mathbf1+bG\) gives the listed extrema
 and mean. The variable \(\xi\) instead of s would
 multiply all shifts by \(((1-x^4)/8)^2\).
@@ -99,7 +99,7 @@ and h tending to \(1/8\) and b to zero. As
 ### 2. Lower edge
 
 Both x and w strictly increase from zero to one
-by K3a at `e15b1d32`. For \(0<x\le3/8\),
+by K3a at `92d59987`. For \(0<x\le3/8\),
 \[
      m=1/8+13U/2-3V/2-9W/2-Y/4
 \]
@@ -223,8 +223,8 @@ signs even at the final mesh neighbors.
 
 ### 5. Reproduction and exclusions
 
-The registration is `1f2c0450` and both sources
-were frozen at `6abcfcb8`. The first reader starts
+The registration is `dfc3dd53` and both sources
+were frozen at `c32f546d`. The first reader starts
 at high Bessel index with ratio interval \([0,1]\)
 and iterates the decreasing fractional-linear
 backward recursion, rounding out at \(10^{-70}\).

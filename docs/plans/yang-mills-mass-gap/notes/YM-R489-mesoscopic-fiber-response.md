@@ -1,7 +1,7 @@
 # YM-R489. Mesoscopic Wilson fiber response after exact classical subtraction
 
 Use R483, R483b and the local Hessian estimate of R487b at
-e8a843fd. These estimates yield a limiting Maxwell-type
+b4285bc5. These estimates yield a limiting Maxwell-type
 quadratic response of the actual flat-fiber conditional
 Wilson free energy for smooth localized sources whose
 support grows sufficiently slowly with beta. The exact

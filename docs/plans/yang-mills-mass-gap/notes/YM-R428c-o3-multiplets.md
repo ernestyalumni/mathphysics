@@ -26,9 +26,9 @@ any continuum limit and the SU(2) program.
 
 ## Evidence
 
-The design at `6c21ed78` precedes the implementation at
-`5dd1c94a`. The two reductions and the mutation check are at
-`94cd7b7e`. Each 216-record sweep uses six couplings, three
+The design at `33068cac` precedes the implementation at
+`b10cf428`. The two reductions and the mutation check are at
+`5f01e381`. Each 216-record sweep uses six couplings, three
 caps, two filters and six widths. One device used degree three, the
 other degree four. A six-record architectural repeat used the same
 degree, cap, beta and filter.

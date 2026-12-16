@@ -1,7 +1,7 @@
 # YM-R428c L5h check. Why a small gap cannot reverse thermal purity
 
 A tool-free local Qwen 27B check of the first-passage code
-at e281bbc7 agreed with the scale factors in the H test but
+at fe70a80c agreed with the scale factors in the H test but
 suggested that a small spectral gap might make H oscillate.
 That objection is incorrect for a fixed positive transfer.
 The answer from Qwen is a disputed review, not a second

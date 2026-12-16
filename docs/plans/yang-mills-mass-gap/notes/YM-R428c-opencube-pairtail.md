@@ -182,9 +182,9 @@ integer trial vectors on the entire cut.
 
 ## Reproduction
 
-Design `1ccdd7fd`, orbit and margin programs
-`57638e95`, independent full and margin programs
-`0dd09e18`. All 40 iteration records and all eight
+Design `e6361e5e`, orbit and margin programs
+`9e1cb1b3`, independent full and margin programs
+`b9deb2df`. All 40 iteration records and all eight
 final decisions match exactly. The desktop CPU took
 about 31 seconds for the grouped calculation. The
 ARM64 Mac used about 96 seconds for the full one.

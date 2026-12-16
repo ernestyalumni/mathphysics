@@ -113,7 +113,7 @@ of L4d are unchanged.
 
 ## Evidence and independence
 
-Design 4c355002, implementations 57f28d6f. The
+Design 3414cf9b, implementations 3e1ad00e. The
 desktop summed by total order after first convolving
 the two sign sequences. The ARM64 calculation used
 the earlier independent Kimi K3.1 Pro label and

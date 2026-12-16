@@ -134,8 +134,8 @@ temporary release entry was corrected when the surviving
 process was found. All files finished without rerunning a
 channel. The laptop had completed its independent batch.
 
-Design 676d4f81, polynomial sources 470817b9, four matched
-pilot arrays 8b0bd27b, and reductions b9387e8c. See
+Design 1d969a5b, polynomial sources 44dd3834, four matched
+pilot arrays fb2c3289, and reductions 8a49d1b8. See
 [the registered procedure](../ledger/evidence/YM-R428c/quantile/design.md),
 [integer bounds](../ledger/evidence/YM-R428c/quantile/ranks.txt)
 and [array hashes](../ledger/evidence/YM-R428c/quantile/results.sha256).

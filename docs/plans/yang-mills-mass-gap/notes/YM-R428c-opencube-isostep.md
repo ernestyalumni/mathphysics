@@ -12,7 +12,7 @@ shell tests are zero. The largest asymmetry on representative
 pairs is three units of \(2^{-60}\).
 
 The [design](../ledger/evidence/YM-R428c/isostep/design.md)
-at `da4ce885` and sources at `ffb99d8e` specify
+at `d40f84c4` and sources at `9329baea` specify
 the two contractions. The matrices here approximate the
 exponential of a **compressed generator**. An estimate of
 the full physical transfer still needs an exterior temporal

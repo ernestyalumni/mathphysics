@@ -2,7 +2,7 @@
 
 The desktop rational-power reader and the independent Opus 5.5
 dyadic reader on ARM64 agreed byte for byte on 541 endpoint rows.
-Both readers were frozen at `32c62b4f` before arithmetic. Each
+Both readers were frozen at `9e2cd81f` before arithmetic. Each
 stream has SHA-256
 `7ee69ef6cfd6b0e9318ab5110e6ced9c1be019ea6a3ed675fa0c1fdaeafc6339`.
 The gate summary has SHA-256

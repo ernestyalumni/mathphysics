@@ -53,7 +53,7 @@ is rounded separately in each floating-point implementation.
 
 The design is
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R526a/design.md`
-and the CUDA, heat, and comparison sources were sealed at `3ebd4741`.
+and the CUDA, heat, and comparison sources were sealed at `efd50e67`.
 The Mac direct reader used an offline Qwen-derived arithmetic draft.
 The endpoint assertion, digit bit length, and overall divisor were
 corrected by Codex before the source freeze and before either

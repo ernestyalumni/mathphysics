@@ -5,8 +5,8 @@
 Take the physical SU(2) rotor on the twelve links of the
 open spatial cube. Fix its spatial mesh. Write
 \(H=K-uS/2,\ c=|u|\) in K5c1 normalization. Conditional
-on the K5c1 tensor at `8745f2a9` and the K5c2
-complement and initial interval at `a40214d5`, the
+on the K5c1 tensor at `e0efa6f0` and the K5c2
+complement and initial interval at `fda32e16`, the
 following result is supported by two exact arithmetic
 implementations of the interval certificate.
 
@@ -23,7 +23,7 @@ one another there. This is a return to the **free value**
 of a positive finite-geometry gap. It says nothing about
 a critical point or a change of phase.
 
-K5c3 at `05e2d48e` proved at least one return between
+K5c3 at `8b9b2c69` proved at least one return between
 7/8 and one. Its trial vectors supply inputs here, with
 the right hand side rescaled as below. The new comparison
 covers entire closed intervals and checks a derivative
@@ -164,8 +164,8 @@ with \(D_E,D_T\).
 
 ## 4. Certificate and scope
 
-The design is `6f8235ea` and the implementations are
-`5c515bf9`. All 1,232 scalar products agreed. The
+The design is `27352f25` and the implementations are
+`c0c3db86`. All 1,232 scalar products agreed. The
 partition has maximum subdivision depth seven and the
 two implementations match on all 365 closed cells
 and 34 further point tests. A second union check sums

@@ -12,7 +12,7 @@ in [K5c6a](YM-R428c-opencube-snapshots.md).
 The finite spatial graph and untruncated Hamiltonian are those
 of [K5c1](YM-R428c-opencube-tensor.md). Use the committed
 [design](../ledger/evidence/YM-R428c/residuals/design.md)
-at `8c030d16` and the readers at `2d420192`. The
+at `19505f11` and the readers at `bd495c61`. The
 probes come from [K5c3](YM-R428c-opencube-levels.md), with
 the E projector of K5c6a. The free mark norms are 6, 4 and 2.
 All arithmetic below is for this open cube only.

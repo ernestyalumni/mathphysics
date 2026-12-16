@@ -2,7 +2,7 @@
 
 ## Verdict
 
-An independent Opus 5.5 source review of pin 3975c02e accepted the transfer formulas, inequalities (1)–(8), and the finite ordinary cube and last-leg applications. It identified an overstated advantage, corrected in the companion note. Standard ordinary transfer positivity and the same rectangular recursion can already avoid a direct contraction at the largest side. The center-resolved construction is an alternative that may use different input information and may be weaker.
+An independent Opus 5.5 source review of pin 5b60f814 accepted the transfer formulas, inequalities (1)–(8), and the finite ordinary cube and last-leg applications. It identified an overstated advantage, corrected in the companion note. Standard ordinary transfer positivity and the same rectangular recursion can already avoid a direct contraction at the largest side. The center-resolved construction is an alternative that may use different input information and may be weaker.
 
 The reviewer had the public proof and reference notes only. It did not see the exact lattice data, other reviews, or any downstream proof claim. This note records the PI's comparison and interpretation of its numbered findings.
 

@@ -6,7 +6,7 @@ Keep the spatial mesh fixed on even periodic cubes
 with \(N=3L^3\). Consider the physical SU(2) Wilson
 step with temporal coupling t and spatial coupling s.
 Use the rotor \(K-uM\) in the normalization of K8a
-at `d2a05af0`. Write \(\Delta_R(u)\) for the
+at `482104f7`. Write \(\Delta_R(u)\) for the
 infinite-side limit of its dimensionless **finite-box**
 gap and \(\mathcal H_R(u)\) for the Hessian of its
 lowest dispersion at momentum zero in the same energy
@@ -19,7 +19,7 @@ The first meaning of this limit is spectral convergence
 on the tori. Identifying the gap in an infinite-volume
 reconstruction is a separate issue.
 
-**Conditional on K7b at `336b846f` and K8a**, fix a
+**Conditional on K7b at `f98936dc` and K8a**, fix a
 sufficiently small **nonzero** u and any \(c\in\mathbb R\).
 Take integer \(p\to\infty\) with
 \[

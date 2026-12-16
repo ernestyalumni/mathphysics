@@ -3,7 +3,7 @@
 ## Result
 
 Use the physical SU(2) transfer \(A=\sqrt D e^{sM}\sqrt D\)
-of K4e at `b79ef5c5`. Let the spatial side L grow,
+of K4e at `8aba91a1`. Let the spatial side L grow,
 \(N=3L^3\), and assume for fixed constants
 \(\rho,c>0,\ U<\infty\) that
 \[

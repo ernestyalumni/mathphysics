@@ -3,7 +3,7 @@
 ## Result
 
 Use the same finite rational Wilson polynomial as YM-R428c H at
-`7f3a9214`. On the \(6\times12^3\) box at \(\beta=2.3898\), the
+`3f4d6070`. On the \(6\times12^3\) box at \(\beta=2.3898\), the
 proposed absolute cost error at twice-spin cutoff eight is below
 \(6.195\,10^{-6}\). The dimension per link before gauge projection
 is 285. At cutoff nine the cost error is below \(8.849\,10^{-9}\).
@@ -27,7 +27,7 @@ the leading eigenvalue of the full transfer as denominator.
 
 ## Evidence
 
-The design is at `02dae397` and the two readers at `69daf318`.
+The design is at `6c0fe405` and the two readers at `91438e4b`.
 Use the definitions of H, in particular
 \(f_z=(1-z)f+zF\) and the uniform bound on the one-link average
 \(b_1\) after a marked face is removed. In the full polynomial

@@ -3,7 +3,7 @@
 ## Result
 
 Use the continuous-time SU(2) rotor Hamiltonian of R100 and
-K1 at `4b15012d`. Fix the spatial mesh and an **even periodic
+K1 at `101f71bf`. Fix the spatial mesh and an **even periodic
 cubic side \(L\ge6\)**. Write \(u=bB\), so that the
 dimensionless Hamiltonian on the full gauge-invariant space is
 \(BH=K-uM\), with electric edge cost \(k_i=i(i+2)/2\) at
@@ -325,8 +325,8 @@ analytic radius for each labeled momentum eigenvector.
 
 ### 6. Directed values and independent reduction
 
-The design was frozen at `43403d32` and all three programs at
-`b0312645`. The first reader computes the double commutator
+The design was frozen at `925d8f10` and all three programs at
+`13c3bd80`. The first reader computes the double commutator
 and return contribution separately. The independent arithmetic
 uses the ordinary second-order expression of R100.
 One reader uses the quadratic recursion in K1 and clears the

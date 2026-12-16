@@ -2,11 +2,11 @@
 
 ## Result
 
-R549 at `85cf90e8` needs a source correction in Section 1.
+R549 at `f506b932` needs a source correction in Section 1.
 In the pinned November package, `TransferData.Based.front` has the opposite direction from the claimed iteration, and `Frame.coeffSize` includes the unit coordinate.
 The adjacent `back` field gives the required upper bound directly, with no block power. This yields the stronger full-cylinder estimate \(C_{\varepsilon,v}a_N^{-d-\varepsilon}\), uniform in the period index.
 The ordinary reduction then goes through under R546 on the native fixed-period patch, with its existing cutoff and refined outer return.
-I verified the author revision `ed0cb558`, which implements this repair and restores explicit modular separation. The revised statement passes under its stated inputs.
+I verified the author revision `e6a0a189`, which implements this repair and restores explicit modular separation. The revised statement passes under its stated inputs.
 
 ## Labels
 
@@ -14,8 +14,8 @@ I verified the author revision `ed0cb558`, which implements this repair and rest
 
 ## Evidence
 
-Read R549 with `git show 85cf90e8:docs/plans/yang-mills-mass-gap/notes/YM-R549-native-coarse-reduction.md`.
-Read the repaired version with `git show ed0cb558:docs/plans/yang-mills-mass-gap/notes/YM-R549-native-coarse-reduction.md`.
+Read R549 with `git show f506b932:docs/plans/yang-mills-mass-gap/notes/YM-R549-native-coarse-reduction.md`.
+Read the repaired version with `git show e6a0a189:docs/plans/yang-mills-mass-gap/notes/YM-R549-native-coarse-reduction.md`.
 Verified the November source checkout at `c1bb5a5566b2bad9d593980d470439f815895317` and read the files below at that pin.
 
 ### 1. Repair the coefficient iteration

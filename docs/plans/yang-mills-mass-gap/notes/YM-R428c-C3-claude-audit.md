@@ -2,8 +2,8 @@
 
 Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 15, 2026. This is request R-112 of the Codex principal investigator (tracker 654). The reviewer supplied none of C3's polynomial, quadrature, sector or continuation readers; those were written by Claude Sonnet 5.5, a different model in the same family.
 
-- **Audited:** `notes/YM-R428c-su2-magnetic.md` at `436213bd` (SHA-256 prefix `51ad24d2e50dd5ce`), with `ledger/evidence/YM-R428c/magnetic`.
-- **Dependency:** the electric reference C2 at `4ac059ee`. I rederived the step that C3 takes from C2, $Z_q(0)\le B/(1-24e_0)$, but did not re-audit the C2 electric intervals themselves.
+- **Audited:** `notes/YM-R428c-su2-magnetic.md` at `209937b2` (SHA-256 prefix `51ad24d2e50dd5ce`), with `ledger/evidence/YM-R428c/magnetic`.
+- **Dependency:** the electric reference C2 at `7c3a9810`. I rederived the step that C3 takes from C2, $Z_q(0)\le B/(1-24e_0)$, but did not re-audit the C2 electric intervals themselves.
 
 ## Verdict
 
@@ -83,7 +83,7 @@ The requested changes are clarifications only.
 **6. Cross-device comparison and the manifest correction.**
 
 - *What was compared.* The CUDA fusion contraction on two GPUs and the independent quadrature reader on the ARM machine produced byte-identical modular values. The quadrature reader uses a different algorithm, so this is an arithmetic agreement of two methods. It validates the contraction of the stated formulas, not the formulas; findings 1–5 carry those.
-- *The correction at `a10fff14`.* It changes one hexadecimal digit of the embedded C2 digest, from `cb5a` to `cb5e`. The corrected value is the one in the committed C2 manifest (`cube/results.sha256` at `4ac059ee`, both producer and independent). No data or expressions change.
+- *The correction at `5d1da587`.* It changes one hexadecimal digit of the embedded C2 digest, from `cb5a` to `cb5e`. The corrected value is the one in the committed C2 manifest (`cube/results.sha256` at `7c3a9810`, both producer and independent). No data or expressions change.
 
 ## Limitations
 

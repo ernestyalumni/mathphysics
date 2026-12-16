@@ -87,11 +87,11 @@ to agree coefficient by coefficient.
 
 ## Acquisition and scope
 
-Design 777d3b92, inputs and series programs 74a04907, rank
-reducer bbe6f4f6, four-pilot check 253a8835. All six sets
+Design de585d41, inputs and series programs 07f14e8d, rank
+reducer f21bdbde, four-pilot check c2d937b1. All six sets
 of bins agreed. The laptop's single CPU core reached 97–98 C,
 so the remaining angular groups were split across three
-low-priority desktop cores under ba0cd17d. The laptop
+low-priority desktop cores under dac11f3f. The laptop
 completed the Newton series and was released.
 All 72 pairs matched byte for byte over 37,748,736 modular
 coefficients. All 24 rank intervals had upper/lower ratio

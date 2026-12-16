@@ -15,8 +15,8 @@ fundamental checks. All tested reverse actions have
 the correct signed metric adjunction.
 
 [Registration](../ledger/evidence/YM-R428c/recoupling/design.md)
-`b7370514`, first code `4ee767c0` and independent
-code `186776ad`. The signed recursion gives 67,276
+`f051198e`, first code `55fe99ec` and independent
+code `9fdb07ed`. The signed recursion gives 67,276
 negative entries in the chosen triangular half.
 Only the squares have independent verification.
 Subsequent absolute upper bounds need no sign choice.

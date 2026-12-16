@@ -2,9 +2,9 @@
 
 The spatial trial family consists of the 435 products in
 [the registration](../ledger/evidence/YM-R428c/facegram/design.md)
-`5d20c389`. Orbit summation gives 33 independent
-trial functions. The two exact programs at `f486bcb8`
-and `18ff0a96` agree on all 278 nonzero electric
+`ce8bfbf8`. Orbit summation gives 33 independent
+trial functions. The two exact programs at `d16868ef`
+and `139581bf` agree on all 278 nonzero electric
 coefficients, including **three negative coefficients**.
 Summing the electric signatures at unit multiplier agrees
 with a separate sphere calculation for all 561 entries

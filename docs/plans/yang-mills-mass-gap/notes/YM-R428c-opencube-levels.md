@@ -2,8 +2,8 @@
 
 ## Result
 
-Use K5c1's twelve-link physical rotor at `8745f2a9` and
-K5c2's complementary form at `a40214d5`. The dimensionless
+Use K5c1's twelve-link physical rotor at `e0efa6f0` and
+K5c2's complementary form at `fda32e16`. The dimensionless
 Hamiltonian is \(H=K-uS/2\) and \(c=|u|\). All gauge
 constraints on the eight vertices are imposed and the
 spectrum includes every allowed spin. The following are
@@ -157,7 +157,7 @@ are examples where a low cost calculation is insufficient.
 
 ## 4. Reproduction and limitations
 
-The design is `42e6332c` and the readers are `192a6d2a`.
+The design is `53da703f` and the readers are `31ec6a99`.
 Use `ledger/evidence/YM-R428c/levels` as SRC with the
 sibling `floors` sources and checked certificate files in
 place. GRAPH is the K5c1 binary. In a fresh output

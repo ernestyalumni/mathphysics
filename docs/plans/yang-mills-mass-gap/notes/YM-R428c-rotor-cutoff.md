@@ -507,7 +507,7 @@ The variational upper bound on the **full** gap is
 therefore \(6/(1-1/9)=27/4<8\), independently of K1.
 
 Here is an additional state count conditional on K1
-at commit `4b15012d`, for even \(L\ge4\). At this coupling
+at commit `101f71bf`, for even \(L\ge4\). At this coupling
 the K1 lower gap is \(g=\sqrt{101/8}\).
 Let \(V:\mathbb C^N\to{\cal H}_{\rm phys}\) have
 columns \(f_P\) and put \(D=V^*(H-E_0)V\). Distinct
@@ -541,7 +541,7 @@ cross that edge after compression.
 
 ### 7. Directed comparisons
 
-The design is at `4a862d04` and both readers at `d94ba456`,
+The design is at `c24b2207` and both readers at `7ac41228`,
 before execution. The second reader is by Claude Sonnet
 using a scalar specification without outcomes. I omitted
 the first paragraph giving \(k_i,N\) when passing that

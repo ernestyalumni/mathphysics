@@ -24,9 +24,9 @@ gap. This is a limitation of a particular trace diagnostic.
 
 ## Evidence
 
-The design at `a02d327f`, producer at `f698bb79` and reduction and blind
-readers at `d602fc04` predate the run. The exact selection clarification
-is at `d15ee1ca`. The arithmetic uses Python integers and rational
+The design at `0a017243`, producer at `104c4048` and reduction and blind
+readers at `5999a878` predate the run. The exact selection clarification
+is at `c1fb44cc`. The arithmetic uses Python integers and rational
 numbers, with upward root rounding by integer power comparison.
 
 ### Bounding all spatial compressions at once

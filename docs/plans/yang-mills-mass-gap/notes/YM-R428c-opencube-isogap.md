@@ -57,7 +57,7 @@ comparison. The proof uses K5c1 and L1a with no assumed
 fit of a low spectrum. A separate Sol paper check accepted
 the excursion identity and the spectral comparison with
 a positive vacuum lower bound. The thresholds and the
-two reductions were frozen at `317406e4` and `9c354a1c`.
+two reductions were frozen at `72438a32` and `0d7cbefe`.
 This does not address uniformity in spatial volume or
 the continuum mass gap. At finite volume strict positivity
 of a Wilson kernel is itself enough for simplicity of

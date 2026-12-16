@@ -52,9 +52,9 @@ existence bound and may be very small.
 
 **Conjectured** pending source review. This is a paper
 argument. The proof uses the product estimates of K1
-at `4b15012d` and K3a at `e15b1d32`, the Wilson
-ground recursion at `ff75f553`, and the path and
-ordered-energy estimates of K4b at `4fc45061`.
+at `101f71bf` and K3a at `92d59987`, the Wilson
+ground recursion at `4ea6a8a2`, and the path and
+ordered-energy estimates of K4b at `799e8240`.
 The uniform estimates on arbitrary subsets of the
 spatial edges are derived here. K5 and K6 are not
 inputs. The time convention is important to the

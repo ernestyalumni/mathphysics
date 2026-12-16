@@ -35,10 +35,10 @@ the review convention. **Inconclusive** for continuum scaling.
 
 ## Evidence
 
-The quadratic response was registered at `ab3c8bea` and the
-separate remainder and interval decisions at `0038cfc1`. All
-solvers were frozen at `df93e68b`. One digit of the C2 checksum
-in the analysis was restored at `a10fff14` from the original
+The quadratic response was registered at `7a4ea597` and the
+separate remainder and interval decisions at `48011247`. All
+solvers were frozen at `9d0b7686`. One digit of the C2 checksum
+in the analysis was restored at `5d1da587` from the original
 manifest after the first reduction stopped at the digest check.
 The original electric files matched that manifest. No measured
 input, decision or analytic expression changed.
@@ -46,7 +46,7 @@ input, decision or analytic expression changed.
 ### 1. Differentiating the physical transfer
 
 Use the graph, distinct positive links, probability Haar measure
-and three-bit electric sectors of C2 at `4ac059ee`. Let D be the
+and three-bit electric sectors of C2 at `7c3a9810`. Let D be the
 product of the Wilson temporal convolutions on gauge-invariant
 states, with \(a_i=I_{i+1}(t)/I_1(t)\) on twice-spin i,
 \(d_i=i+1\) and \(a_0=1\). For each of the 24 spatial

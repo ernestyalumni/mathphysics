@@ -1,7 +1,7 @@
 # YM-R484. A volume-uniform saddle pressure for the exact Wilson fiber
 
 Assume the R483b coercivity and uniform stationary-chart
-bounds at c360d45d. Let \(N\) be the number of free fine
+bounds at f45bad6e. Let \(N\) be the number of free fine
 links and \(H_*=H_W(u^*(W))\) after fixing the coarse
 observations. In fixed dimension \(d\ge2\), for all
 periodic even \(L\ge4\), all sufficiently small

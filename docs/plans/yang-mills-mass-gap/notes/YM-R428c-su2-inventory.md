@@ -30,8 +30,8 @@ purity on its own. The separate R428c D estimate treats every spin.
 
 ## Evidence
 
-The design is `cdd96844`, the blind Python reader `94cd7b7e` and
-the CUDA enumerator `6a42cc15`. The verifier is at `e8a774f3`.
+The design is `468d8737`, the blind Python reader `5f01e381` and
+the CUDA enumerator `f78af65f`. The verifier is at `f62c700e`.
 For each of the \(2^{24}\) edge subsets the device computes incident
 degrees using separate masks for the two bonds joining any adjacent
 sites. Odd incidence kills the block. The invariant dimensions at

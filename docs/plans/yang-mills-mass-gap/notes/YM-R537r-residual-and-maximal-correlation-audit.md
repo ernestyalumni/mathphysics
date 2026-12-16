@@ -2,10 +2,10 @@
 
 ## Result
 
-R537 at `2bd18dea` passes conditional on R535 with its period and retained-data clarifications.
+R537 at `ab969763` passes conditional on R535 with its period and retained-data clarifications.
 The finite-cylinder TV argument and the reflected vector are valid at fixed transverse geometry.
 The period inequality counts coarse time steps, and the trace-norm limit uses powers of the transfer on the interval complementary to the cylinder.
-R538 at `c8838709` passes under its convex chart hypothesis.
+R538 at `a20c425b` passes under its convex chart hypothesis.
 The conditional score and weighted gradient proof give a centered \(L^2\) contraction independent of the sizes of the two link sets.
 A rare-state example rules out transferring that bound by TV comparison alone.
 
@@ -16,9 +16,9 @@ Inputs from R535, R516, and R501 retain their original status.
 
 ## Evidence
 
-- `mathphysics@2bd18dea:docs/plans/yang-mills-mass-gap/notes/YM-R537-ordinary-reflected-residual.md`.
-- `mathphysics@c8838709:docs/plans/yang-mills-mass-gap/notes/YM-R538-maximal-correlation-in-convex-fiber.md`.
-- `mathphysics@4812f7db:docs/plans/yang-mills-mass-gap/notes/YM-R535-ordinary-conditional-forgetting.md`, Sections 1, 3, and 4 and prior audit `4d526c70`.
+- `mathphysics@ab969763:docs/plans/yang-mills-mass-gap/notes/YM-R537-ordinary-reflected-residual.md`.
+- `mathphysics@a20c425b:docs/plans/yang-mills-mass-gap/notes/YM-R538-maximal-correlation-in-convex-fiber.md`.
+- `mathphysics@10028d97:docs/plans/yang-mills-mass-gap/notes/YM-R535-ordinary-conditional-forgetting.md`, Sections 1, 3, and 4 and prior audit `6b6b2a95`.
 - `mathphysics@71156049:docs/plans/yang-mills-mass-gap/notes/YM-R501-local-flat-covariance.md`, Section 2 for the wall construction and weighted derivative estimate.
 
 Read the pinned versions with `git show <pin>:<path>`.

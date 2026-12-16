@@ -4,4 +4,4 @@ Both CUDA devices and an independent Opus cycle-space implementation on ARM64 ma
 
 The CUDA implementation tracks link-column pivots while maintaining augmented equations. The independent oracle identifies dependencies of active boundaries and evaluates their six seam periods and sign pairings. It also compares two seam placements and checks the pure coordinate planes. These are independent synthetic topology controls, not physical Wilson draws and not a timing statement on a large torus.
 
-Registration ba3e7af7, CUDA 6378c3ce, independent cee04d7e, comparison 86fe9061. The complete stream has SHA-256 6d5051858abbc35290601ddba29cb570e3218db490a83c5f58ca4ee1d424e45b. All allocations were released. The next application is the separately registered one-cut Wilson feasibility pilot R453.
+Registration 90dd0700, CUDA aaac1dbf, independent 2783644d, comparison be9ed3e3. The complete stream has SHA-256 6d5051858abbc35290601ddba29cb570e3218db490a83c5f58ca4ee1d424e45b. All allocations were released. The next application is the separately registered one-cut Wilson feasibility pilot R453.

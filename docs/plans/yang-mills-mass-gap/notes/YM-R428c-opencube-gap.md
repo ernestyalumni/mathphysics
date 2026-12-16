@@ -3,7 +3,7 @@
 ## Scope and result
 
 Use the full physical SU(2) rotor on the single open cube
-of K5c1 at `8745f2a9`. Write \(M=S/2\), \(H=K-uM\), and
+of K5c1 at `e0efa6f0`. Write \(M=S/2\), \(H=K-uM\), and
 \(\Delta=E_1(H)-E_0(H)\) with eigenvalues counted from zero
 and with multiplicity. The spatial mesh is fixed. The
 following is a proposed computer-assisted bound in these
@@ -245,15 +245,15 @@ resolvent correction. For \(a=\eta-1/500\), the inequalities
 ## 4. Portable verification and status
 
 Use `ledger/evidence/YM-R428c/floors` with the K5c1 binary
-as GRAPH. Primary design `e156ffc5`, search and readers
-`51a5a7b9`. A first scalar check stopped because an absent
+as GRAPH. Primary design `fcf8f506`, search and readers
+`2a4ad167`. A first scalar check stopped because an absent
 shell mass was filled with an integer zero, triggering
 floating division on that summand. The Fraction-zero
-repair `b7a37eb7` used the original witnesses and reproduced
+repair `538679ed` used the original witnesses and reproduced
 the pre-stop summaries byte for byte. Both verification
 programs then matched. See `first-term.md`.
 
-The portable version at `dd327bca` sums the transformed
+The portable version at `15a6f97e` sums the transformed
 witnesses over the 48 cube symmetries. The file shrinks
 from 13,773,535 to 538,599 bytes. Both exact readers
 check the lifted entries afresh, so no symmetry assumption

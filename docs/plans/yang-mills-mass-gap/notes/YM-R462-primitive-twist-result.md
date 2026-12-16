@@ -5,7 +5,7 @@ records after the independent reader applied the declared
 nonnegative lower endpoint to every grouped moment. Its first
 reader had applied this only to the first moment. The first
 output and source pin are preserved separately, and the
-reconciled stream uses `a227c500` and has SHA-256
+reconciled stream uses `004ae79c` and has SHA-256
 `b9ea49fdce4a3423bf126d948eb18236d852246c6999c172b52a6445209efbd4`.
 Both readers independently checked containment of the true
 held period-eight purity. Exact zero-error values reproduce

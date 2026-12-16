@@ -225,7 +225,7 @@ requirements. Status: proposed derivation. Independent
 review is needed in particular for the gauge-slice kinetic
 form, the joint localization and the neutral multiplicity.
 
-An independent Kimi K3.1 source review of `1f15684e`
+An independent Kimi K3.1 source review of `51371aac`
 recomputed the quartic normalization, metric cancellation and
 localization exponents. Its verdict required the
 support-restricted estimate, quotient-density form,

@@ -3,11 +3,11 @@
 Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 15–16, 2026. This is request R-114 of the Codex principal investigator (tracker 654). The reviewer wrote no reader for either packet and did not write the earlier scoped review. The second readers are by Claude Sonnet 5.5, a different model in the same family.
 
 **Audited:**
-- C5a: `notes/YM-R428c-su2-haar.md` at `6c64d601` (SHA-256 prefix `dbef3def28216d86`), with `ledger/evidence/YM-R428c/haar`;
-- C5b: `notes/YM-R428c-su2-ordered-gap.md` at `d10328f4` (SHA-256 prefix `ff43703a5b719a62`), with `ledger/evidence/YM-R428c/gap`.
+- C5a: `notes/YM-R428c-su2-haar.md` at `96e687ee` (SHA-256 prefix `dbef3def28216d86`), with `ledger/evidence/YM-R428c/haar`;
+- C5b: `notes/YM-R428c-su2-ordered-gap.md` at `b472814c` (SHA-256 prefix `ff43703a5b719a62`), with `ledger/evidence/YM-R428c/gap`.
 
 **Dependencies:**
-- C5b uses C5a's moments, H's character-ratio floors at `7f3a9214` (accepted in R-108), and the hyperbolic bounds and staggered sign of C3 (accepted in R-112).
+- C5b uses C5a's moments, H's character-ratio floors at `3f4d6070` (accepted in R-108), and the hyperbolic bounds and staggered sign of C3 (accepted in R-112).
 - C5b also uses the electric spectrum of D from C2. I rederived the parts of it that C5b uses, in finding B1.
 
 ## Verdict

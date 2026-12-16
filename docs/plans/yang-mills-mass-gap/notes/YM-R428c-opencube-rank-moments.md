@@ -97,14 +97,14 @@ positive projection through order 512 with its occupation
 remainder. The recomputed log Z for P overlaps the tighter
 L5c interval. The latter supplies F(0) in both moment ratios.
 
-The first run of fd143d21 stopped on a false zero-moment
+The first run of 77a7a290 stopped on a false zero-moment
 control before computing any rank. Identical distributions
 give the exact condition \(Q(A)\le\tau\), but finite-order
 Hölder alone has slack. The [correction](../ledger/evidence/YM-R428c/tilt/control.md)
 checks the two powers of \(\tau\) and their convergence
 direction at zero D. Only that control changed. The full
-reduction 211dcfab passed the corrected controls. The
-design was 9935ecb3. The earlier modular outputs were
+reduction 31bc8b42 passed the corrected controls. The
+design was 18d7ca05. The earlier modular outputs were
 compared again and read with both Chinese remainder and
 rank implementations, including the previously frozen
 offline Qwen functions. A separate Codex Sol source check

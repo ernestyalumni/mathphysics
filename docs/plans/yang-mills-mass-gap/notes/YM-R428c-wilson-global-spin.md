@@ -3,7 +3,7 @@
 ## Proposed result
 
 Use the ordinary Wilson vacuum and original link coordinates
-of [L6a](YM-R428c-wilson-schmidt.md) at `734f42d0`.
+of [L6a](YM-R428c-wilson-schmidt.md) at `74a7a69f`.
 Let \(E=3L^3\), spatial side L even and at least four,
 \(\beta\ge1\). Let \(P_J\) keep **all** twice-spin labels
 through J on every link. Write

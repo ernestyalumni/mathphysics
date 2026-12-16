@@ -260,8 +260,8 @@ by summing all their multiplicities before testing overlaps.
 
 ### 5. Machine checks and the comparison
 
-The registration is `2d77ce03` and the enumeration sources
-are at `106b1bab`. One program enumerates base-five words after
+The registration is `6c478dcd` and the enumeration sources
+are at `1ddc299d`. One program enumerates base-five words after
 each of six possible first steps, checking the lifted
 endpoint modulo L and the closing turn. Its CUDA kernels
 compute the walks, seam sectors and the local fusion
@@ -303,7 +303,7 @@ Before enumeration the independent reducer's dictionary
 was changed to retain translated coordinates in its
 values. That edit placed an insertion outside its
 inner loop. The first reduction stopped at an exact
-divisibility check. `e7ec57cf` corrects only the indentation.
+divisibility check. `6654c57f` corrects only the indentation.
 Both reductions were replayed on the **unchanged** three
 machine outputs. The original producer result is identical
 to the replay. The independent reduction now agrees

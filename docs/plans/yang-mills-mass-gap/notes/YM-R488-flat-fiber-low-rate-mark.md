@@ -2,7 +2,7 @@
 
 Consider the SU(2) Wilson law with every straight factor-two
 coarse link prescribed to be the identity. Assume the flat-fiber
-bounds of R483b (c360d45d), R487 (b631b144), and R487b (e8a843fd).
+bounds of R483b (f45bad6e), R487 (cc9beb25), and R487b (b4285bc5).
 A bounded scalar mark on one even time plane has small spectral
 weight below a fixed positive coarse-time rate. The bound is
 uniform in the transverse torus and tends to zero at large beta.

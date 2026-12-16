@@ -3,7 +3,7 @@
 ## Result
 
 Use the two fixed-spatial-mesh problems and notation of
-K5 at `0a7ff603` on even periodic spatial cubes. Let
+K5 at `2609cd03` on even periodic spatial cubes. Let
 \(N=3L^3,\ q=p\kappa\), and suppose
 \[
  |\xi|^2\log N\to0,\qquad N e^{-4q}\to\lambda\in(0,\infty).
@@ -659,8 +659,8 @@ contraction is being assumed.
 
 ## Not done / not checked
 
-K1 at `4b15012d`, K3a at `e15b1d32`, K3b at `ff75f553`, K4a at `d3d8bca5`,
-K4b at `4fc45061` and K5 at `0a7ff603` are inputs. The projection
+K1 at `101f71bf`, K3a at `92d59987`, K3b at `4ea6a8a2`, K4a at `a461b895`,
+K4b at `799e8240` and K5 at `2609cd03` are inputs. The projection
 in §6 acts on the symmetric Wilson transfer basis, unlike
 the electric-basis compression of K4e. The two estimates
 should not be substituted for one another. Sol reviewed

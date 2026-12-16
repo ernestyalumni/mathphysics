@@ -156,7 +156,7 @@ in (5), and scaling of the minorization.
 
 ## Cross-family review
 
-Kimi K3.1 independently reviewed source pin `77d4011e`. The reader
+Kimi K3.1 independently reviewed source pin `0f9a04ce`. The reader
 reconstructed the common normalization, odd-sector interval and
 straight-loop embedding, including the use of the same shared
 site gauges in the exterior trace. It agreed with the positivity

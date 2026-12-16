@@ -3,7 +3,7 @@
 The exact electric-character reader on x86-64 and an independent Opus
 5.5 configuration-quotient reader on ARM64 agreed byte for byte on all
 160 registered period and sector moments. Their sources and reducer
-were frozen at `81f8758d` before the run. The SHA-256 of either
+were frozen at `f6a69623` before the run. The SHA-256 of either
 canonical input is
 `01ed3a83ea8822024bb861afc69ee0086f37269c17689c994406c908ea1049fb`.
 The directed report hash is

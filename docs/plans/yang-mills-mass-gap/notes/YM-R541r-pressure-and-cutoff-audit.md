@@ -3,8 +3,8 @@
 ## Result
 
 R541 at `11004177` retains its \(\beta^{-1}\) factor through two coarse derivatives and the comparison between full and confined stationary centers.
-R542 at `a9b5d3d3` gives exponentially small local derivatives of the normalized Gaussian cutoff factor.
-R543 at `ad7d4951` passes for uniformly small-curvature backgrounds on the stated transverse sections.
+R542 at `713be696` gives exponentially small local derivatives of the normalized Gaussian cutoff factor.
+R543 at `7b46120a` passes for uniformly small-curvature backgrounds on the stated transverse sections.
 Its reset argument applies uniformly to partial cutoffs. The time Hessian bound uses all transverse sites, with the section restriction absorbing that cost.
 The three estimates combine with the signs \(+J_{\rm Gaussian}-J_{\rm Wilson}\) in the negative log partition function.
 
@@ -18,13 +18,13 @@ The Wilson chart-removal terms are local only in time across the entire section.
 Read the following pinned notes with `git show <pin>:<path>`.
 
 - `mathphysics@11004177:docs/plans/yang-mills-mass-gap/notes/YM-R541-local-convex-pressure-remainder.md`.
-- `mathphysics@a9b5d3d3:docs/plans/yang-mills-mass-gap/notes/YM-R542-local-gaussian-chart-removal.md`.
-- `mathphysics@ad7d4951:docs/plans/yang-mills-mass-gap/notes/YM-R543-wilson-chart-removal-in-time.md`.
-- `mathphysics@4680c708:docs/plans/yang-mills-mass-gap/notes/YM-R532-local-determinant-potentials.md`, Section 1 for the confined center.
-- `mathphysics@c8838709:docs/plans/yang-mills-mass-gap/notes/YM-R538-maximal-correlation-in-convex-fiber.md` and its audit at `2d3baeb1`.
-- `mathphysics@db10a0f0:docs/plans/yang-mills-mass-gap/notes/YM-R516-small-curvature-saddle.md`, Sections 2–3.
-- `mathphysics@742fc687:docs/plans/yang-mills-mass-gap/notes/YM-R518-conditional-local-surgery.md`, Sections 2–3, and `mathphysics@04a2a62f:docs/plans/yang-mills-mass-gap/notes/YM-R524-conditional-boundary-influence.md`, Section 1.
-- `mathphysics@afc408a4:docs/plans/yang-mills-mass-gap/notes/YM-R533-hard-fiber-transfer-gap.md`, full-plane bridge estimate. The inhomogeneous version is `4812f7db`, audited at `4d526c70`.
+- `mathphysics@713be696:docs/plans/yang-mills-mass-gap/notes/YM-R542-local-gaussian-chart-removal.md`.
+- `mathphysics@7b46120a:docs/plans/yang-mills-mass-gap/notes/YM-R543-wilson-chart-removal-in-time.md`.
+- `mathphysics@d2345cdb:docs/plans/yang-mills-mass-gap/notes/YM-R532-local-determinant-potentials.md`, Section 1 for the confined center.
+- `mathphysics@a20c425b:docs/plans/yang-mills-mass-gap/notes/YM-R538-maximal-correlation-in-convex-fiber.md` and its audit at `6140320e`.
+- `mathphysics@ee98af08:docs/plans/yang-mills-mass-gap/notes/YM-R516-small-curvature-saddle.md`, Sections 2–3.
+- `mathphysics@390ad2f7:docs/plans/yang-mills-mass-gap/notes/YM-R518-conditional-local-surgery.md`, Sections 2–3, and `mathphysics@5dcf479a:docs/plans/yang-mills-mass-gap/notes/YM-R524-conditional-boundary-influence.md`, Section 1.
+- `mathphysics@360e55f9:docs/plans/yang-mills-mass-gap/notes/YM-R533-hard-fiber-transfer-gap.md`, full-plane bridge estimate. The inhomogeneous version is `10028d97`, audited at `6b6b2a95`.
 
 ### 1. R541 centered power counting and patch replacements
 

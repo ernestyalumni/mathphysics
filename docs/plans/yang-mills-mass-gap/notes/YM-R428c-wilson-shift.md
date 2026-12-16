@@ -2,7 +2,7 @@
 
 ## Proposed theorem
 
-Use the periodic SU(2) model of C7a at `89e91e3d`
+Use the periodic SU(2) model of C7a at `33b3271d`
 with even spatial side \(L\ge6\), temporal coupling
 \(t>0\), \(x=I_2(t)/I_1(t)\) and \(\kappa=-\log x\).
 Keep a fixed nonzero parameter \(\xi\) and vary t
@@ -54,10 +54,10 @@ concern different paths.
 
 **Conjectured** pending source review. Use C7a's
 scalar sign proof, the Wilson ratios and periodic
-logarithm of K3a at `e15b1d32` and K3b at
-`ff75f553`, the K6 group calculation at `eca8fe87`,
-the positive majorants of K7 §1 at `4fa8db0e`
-and the first minimum of K8a at `d2a05af0`.
+logarithm of K3a at `92d59987` and K3b at
+`4ea6a8a2`, the K6 group calculation at `37670cf0`,
+the positive majorants of K7 §1 at `23c9bae3`
+and the first minimum of K8a at `482104f7`.
 This note adds the end \(t\downarrow0\), where
 normalizing a generator by \(\kappa\) would
 collapse the free spectral separation in the
@@ -100,7 +100,7 @@ is obtained on any one edge after division by
 \(F(z)=\sum_{n\ge2} c_n z^n/n!\), gives
 \(\sup_\tau R(\tau)\le R_*\) on a fixed disk,
 where \(F'(R_*)<1/5\), for instance the disk of
-K7b §1 at `336b846f`. Moreover
+K7b §1 at `f98936dc`. Moreover
 \[
  \|\mathcal D(\tau)\|\le F'(R(\tau)),\qquad
  \int_0^1 R(\tau)d\tau\le

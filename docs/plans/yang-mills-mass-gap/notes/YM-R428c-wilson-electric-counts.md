@@ -54,9 +54,9 @@ and estimates of a physical gap remain distinct tasks.
 ## Checks
 
 The [registration](../ledger/evidence/YM-R428c/electric-budget/design.md)
-is at `ce1d2813`, the paper proof at `47651a50`,
-implementations at `24e59fd9` and input hashes at
-`c67ea58f`. The CUDA binaries and the Mac Qwen
+is at `186e0045`, the paper proof at `4bc7e0b6`,
+implementations at `a6c411cd` and input hashes at
+`9dfee155`. The CUDA binaries and the Mac Qwen
 polynomial routine are unchanged from L6g.
 The machines independently evaluated the charges by
 rational expressions using different forms of the

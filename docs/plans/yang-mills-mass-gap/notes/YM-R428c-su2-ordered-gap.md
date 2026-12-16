@@ -58,7 +58,7 @@ center sectors and translations. D is positive trace class.
 All spatial links of C5a are present and \(\|M\|\le24\).
 
 On a single link let \(a_i=I_{i+1}(t)/I_1(t)\) for twice-spin i.
-Then \(a_i\le a_1^i\). To see this, as in H at `7f3a9214`,
+Then \(a_i\le a_1^i\). To see this, as in H at `3f4d6070`,
 \(I_{j+1}/I_j\) is the tilted mean of a sphere coordinate.
 After folding to \(u\in[0,1]\) it is the mean of
 \(u\tanh(tu)\) with density proportional to
@@ -90,7 +90,7 @@ in the neutral sector every level below its top is below x.
 In each one-bit sector split by the two transverse translations.
 The four characters give four orthogonal leading loop vectors,
 one per channel. Their adjacency eigenvalues are \(d=2,0,0,-2\)
-as in C5a at `6c64d601`. The two zero modes are interchanged
+as in C5a at `96e687ee`. The two zero modes are interchanged
 by an axis symmetry. The first eigenvalue in each channel is
 at most \(xe^z<1\), and the remaining ones are below x.
 All other sectors have top below x.
@@ -232,7 +232,7 @@ first excitation use \(L_2>\max(U_0,U_{-2})\). Adding
 \(L_0>U_{-2}\) resolves all branch groups of multiplicities
 3, 6 and 3, with cubic symmetry giving exact degeneracies.
 
-The design is at `af131bae`, both sources at `746e8781`.
+The design is at `de407b35`, both sources at `d090e73e`.
 Use H's independently matched floors at \(10^{45}\) for the
 first two character ratios, adding one unit for upper endpoints.
 Use upper x,c for F,G and upper H and lower x,c for lower H.

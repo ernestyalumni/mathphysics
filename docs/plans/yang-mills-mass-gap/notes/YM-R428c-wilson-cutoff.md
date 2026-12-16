@@ -542,12 +542,12 @@ An upper bound alone does not imply a positive gap.
 
 ### 6. Numerical controls and reproducibility
 
-The comparison was registered at `f38a4ce5` and the two
-readers frozen at `c2044b45`. At the start of case 16
+The comparison was registered at `630cd047` and the two
+readers frozen at `fca05efc`. At the start of case 16
 the primary implementation stopped on a tiny
 positive ladder entry. The interval for its ceiling
 in units of \(10^{-24}\) contained both zero and one.
-At `e53490cd` we used strict positivity for \(s>0\)
+At `487b7a9e` we used strict positivity for \(s>0\)
 from the direct path in the ladder. When the upper
 endpoint is at most one unit and positive, the ceiling
 is then exactly one. No other endpoint was relaxed.

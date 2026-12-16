@@ -85,7 +85,7 @@ range would not justify the same step.
 
 ## Reproduction
 
-Registration ac93923d and programs 3e81c461 preceded
+Registration 9c2a1de2 and programs 82f93bf3 preceded
 the reductions. SRC is the absolute path to
 `ledger/evidence/YM-R428c/rectangles`. Use the wide
 word data WIDE from L2a, and squares REC from L3c.

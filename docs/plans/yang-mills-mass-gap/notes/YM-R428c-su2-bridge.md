@@ -27,7 +27,7 @@ independent proof review. **Inconclusive** on scaling.
 
 ## Evidence
 
-Start from C3 at `436213bd`. Keep its original sector estimates
+Start from C3 at `209937b2`. Keep its original sector estimates
 and its failed C3R-6 sign test. This refinement uses positivity
 of the untwisted sum over sectors throughout.
 
@@ -192,10 +192,10 @@ At \(|s|=0.0001\) it lies in
 \([0.99516443823667560,0.99516443823703705]\).
 The lower endpoint at zero exceeds 0.99516443826645911.
 
-The design was frozen at `0d0bb817` and the two readers at
-`30db683d`. The stricter input check added during review read
+The design was frozen at `30d177a7` and the two readers at
+`9474b7e4`. The stricter input check added during review read
 the terminating newline as a spurious empty row on the first
-attempt. At `1d9b7521` the reader was changed to iterate over
+attempt. At `15f170d5` the reader was changed to iterate over
 physical lines. All nine rows have 14 fields. The same input
 and both readers were rerun. All 522 records matched between
 the Codex implementation and Claude Sonnet's separate rational

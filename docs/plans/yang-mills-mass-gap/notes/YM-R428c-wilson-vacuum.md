@@ -22,12 +22,12 @@ network representation of that vector.
 **Reproduced** for the two arithmetic reductions. **Conjectured**
 for the argument under the program's proof review convention,
 conditional on the full labelwise bound and D1 analysis in
-YM-R428c D at `a068e134`. **Inconclusive** for continuum scaling.
+YM-R428c D at `eda04466`. **Inconclusive** for continuum scaling.
 
 ## Evidence
 
-The design is at `c7b636c8`, the producer at `079942cc` and the
-independent reader at `f3094397`. The predictions, decision rule and
+The design is at `b94dfd11`, the producer at `ee69b8e1` and the
+independent reader at `27417ee7`. The predictions, decision rule and
 both codes were committed before the registered run.
 
 ### 1. The omitted spin weight

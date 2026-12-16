@@ -117,8 +117,8 @@ these cuts and error inequalities.
 
 ## Reproduction
 
-Design 9151846f, raw reducers ddc98dc9, decision programs
-371ac26e. Use absolute SRC for `ledger/evidence/YM-R428c/cover`,
+Design ca80b547, raw reducers be94b864, decision programs
+8317cfff. Use absolute SRC for `ledger/evidence/YM-R428c/cover`,
 GRAPH for the K5c1 word graph, ORIG for L1a data, NEW
 for L4a and PAST for the R=32 L2c reduction. Use fresh
 scratch and claim each host. Run the other statistics

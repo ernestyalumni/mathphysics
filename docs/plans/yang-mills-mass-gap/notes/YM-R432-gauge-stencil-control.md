@@ -10,7 +10,7 @@ The exact orbit reader and independently authored Claude Opus 5.5 character read
 
 ## Evidence
 
-Use the absolute normalization, geometry, and couplings in `ledger/evidence/YM-R432/design.md`. The reader schema and hand predictions were frozen before execution at `fb0e4f14`. The orbit source was frozen at `46a0742f` and the blinded Opus character source at `25f6fe32`. The exact decision code was frozen at `bd15f376`. It initially failed to parse a starred subscript under Python 3.10. Commit `23fe8be9` fixed the parser syntax. Both original reader files were preserved and passed the unchanged decision rule.
+Use the absolute normalization, geometry, and couplings in `ledger/evidence/YM-R432/design.md`. The reader schema and hand predictions were frozen before execution at `3edcf5e9`. The orbit source was frozen at `871de415` and the blinded Opus character source at `41f7248c`. The exact decision code was frozen at `bbfa45e6`. It initially failed to parse a starred subscript under Python 3.10. Commit `b9297491` fixed the parser syntax. Both original reader files were preserved and passed the unchanged decision rule.
 
 ### Periodic readings
 

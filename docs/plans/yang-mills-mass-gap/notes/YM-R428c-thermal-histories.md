@@ -3,7 +3,7 @@
 ## Proposed result
 
 Use the periodic spatial graph, periods, couplings and
-physical traces of K7 at `4fa8db0e`. In particular
+physical traces of K7 at `23c9bae3`. In particular
 \(N=3L^3\) on an even cube of side \(L\ge6\),
 \(q=p\kappa\), and \(B_p\) is the vacuum-normalized
 weight of the first N **excitations**. The period p

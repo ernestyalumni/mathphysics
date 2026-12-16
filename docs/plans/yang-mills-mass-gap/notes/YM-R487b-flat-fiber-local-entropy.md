@@ -14,8 +14,8 @@ improves the absolute error in the local pressure Hessian to
 
 **Conjectured.** Conditional paper proof in the program's truth
 standard. The inputs are the uniform geometry of R483b, the
-flat-fiber moments of R487 at `b631b144`, and the localized
-source estimates of R487a at `7e230f7d`.
+flat-fiber moments of R487 at `cc9beb25`, and the localized
+source estimates of R487a at `4858481d`.
 
 ## Evidence
 

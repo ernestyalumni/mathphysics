@@ -46,7 +46,7 @@ with the directly evaluated Hessian on either shape.
 | One edited crossing link | \(5048/421\) | \(58/421\) | \(5106/421\) |
 | Two edited crossing links | \(459462/38425\) | \(8976/38425\) | \(468438/38425\) |
 
-The full source and prediction freeze is `602da0c6\). See
+The full source and prediction freeze is `e4b690b5\). See
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R508/design.md`
 for the fixtures and
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R508/source.md`

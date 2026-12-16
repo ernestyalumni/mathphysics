@@ -103,8 +103,8 @@ No approximation of magnetic excursions is used.
 
 ## Verification and scope
 
-The experiment was registered at `63b1b0da`. The
-paired interval readers at `26965f34` matched on
+The experiment was registered at `44b2100f`. The
+paired interval readers at `e551cb7a` matched on
 **5,610 symmetric matrix records**. The desktop used
 fraction-free elimination on integer midpoint matrices
 and checked the solution against each original system.

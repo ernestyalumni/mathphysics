@@ -144,10 +144,10 @@ shift alone by strict Jensen, as in R439. At zero,
 
 **Conjectured** pending source review. The proof is a
 paper argument at fixed spatial lattice spacing. It
-uses K1 at `4b15012d`, the local projections of K2 at
-`0d95e1bd`, K3a at `e15b1d32`, K3b at `ff75f553`, K4a at
-`d3d8bca5`, K4b at `4fc45061` and K5 at `0a7ff603`
-in their respective settings. R439 at `e66722e6`
+uses K1 at `101f71bf`, the local projections of K2 at
+`e7ef3b2b`, K3a at `92d59987`, K3b at `4ea6a8a2`, K4a at
+`a461b895`, K4b at `799e8240` and K5 at `2609cd03`
+in their respective settings. R439 at `e5fbbf41`
 gives the full first-band rotor result independently.
 No numerical thermal trace enters the proof.
 
@@ -207,7 +207,7 @@ block before the \(\delta\) factor. Thus the integral of
 \(\|Ky\|\) is at most \(\|(1-e^{-K})v\|/(1-\delta)\)
 and the endpoint deviation from \(e^{-K}v\) is at
 most \(\delta\) times this bound. This is also K5b
-at `20003d0b`, equation (11). It applies first on
+at `baddbd3b`, equation (11). It applies first on
 the graph domain and extends by density. Both families
 are analytic on their fixed-volume domains, with the
 same disk in (8). In particular a time step tending

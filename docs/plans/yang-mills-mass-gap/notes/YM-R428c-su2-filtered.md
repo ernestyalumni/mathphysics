@@ -36,7 +36,7 @@ continuum.
 ### 1. A full-trace estimate on the omitted part
 
 Use the positive transfer \(A=\sqrt D e^{sM}\sqrt D\) from
-C5b at `d10328f4`, including its ordering hypothesis
+C5b at `b472814c`, including its ordering hypothesis
 \(x e^{24|s|}<1\). List its eigenvalues in decreasing order
 from zero. The best rank-thirteen loss for its qth power is
 \[
@@ -211,7 +211,7 @@ a \(10^{-6}\) full upper. All six registered predictions held.
 
 ### 4. Independent reduction
 
-The design is at `390a9e23`, both readers at `4c1d9813`.
+The design is at `e26bc2a9`, both readers at `83351a96`.
 The inputs are pinned to C2 and C5b. The closed histogram is
 checked against both C1 files. The first reader uses the
 even terms of the binomial expansion of the two conjugate
@@ -220,7 +220,7 @@ Its input interface was adjusted to read the named file
 before the freeze. Both files were byte-identical on 7,992
 records before the negative checks. The deliberately missing
 period already violated the vacuum lower-versus-upper inequality
-while constructing the fault. The harness at `81f6256f` accepts
+while constructing the fault. The harness at `2d4d9155` accepts
 that early rejection and repeats all four controls. It verified
 the unchanged output files and rejected a missing closed
 surface, an incorrect multiplicity, the missing period and a

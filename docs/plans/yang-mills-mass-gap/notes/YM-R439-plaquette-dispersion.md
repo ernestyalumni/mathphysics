@@ -2,7 +2,7 @@
 
 ## Result
 
-Consider the physical \(SU(2)\) rotor \(BH=K-uM\) of YM-R428c K1 on the periodic spatial cube of even side \(L\ge6\). In the notation of K2, the electric fundamental plaquette band is at energy six. Conditional on K1 at 4b15012d and the off-shell Schur estimate of K2 at 0d95e1bd, there are exactly three physical energies in \((5,7)\), relative to the true vacuum, at every spatial momentum \(k\) for sufficiently small real \(|u|\). The allowable coupling interval and the constant in the following estimate are uniform in \(L,k\). Write the three energies and the eigenvalues of \(H_2(k)\) in increasing order, with multiplicity. Then
+Consider the physical \(SU(2)\) rotor \(BH=K-uM\) of YM-R428c K1 on the periodic spatial cube of even side \(L\ge6\). In the notation of K2, the electric fundamental plaquette band is at energy six. Conditional on K1 at 101f71bf and the off-shell Schur estimate of K2 at e7ef3b2b, there are exactly three physical energies in \((5,7)\), relative to the true vacuum, at every spatial momentum \(k\) for sufficiently small real \(|u|\). The allowable coupling interval and the constant in the following estimate are uniform in \(L,k\). Write the three energies and the eigenvalues of \(H_2(k)\) in increasing order, with multiplicity. Then
 \[
              \Delta_\ell(k,u)=6+u^2 h_\ell(k)+O(u^4),
               \qquad \ell=1,2,3.                                  \tag{1}

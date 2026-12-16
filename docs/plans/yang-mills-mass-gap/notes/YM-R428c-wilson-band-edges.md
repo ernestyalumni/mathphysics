@@ -2,7 +2,7 @@
 
 ## Result
 
-Use [C7d-2](YM-R428c-wilson-sextic.md) at `a7da65f2`, on
+Use [C7d-2](YM-R428c-wilson-sextic.md) at `156044a7`, on
 even periodic spatial cubes of side \(L\ge10\). The assertions
 are conditional on that calculation and the uniform analytic
 bounds of [C7c](YM-R428c-wilson-isotropic.md). Use isotropic

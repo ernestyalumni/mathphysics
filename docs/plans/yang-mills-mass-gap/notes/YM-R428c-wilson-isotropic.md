@@ -3,7 +3,7 @@
 ## Proposed result
 
 Take the periodic physical SU(2) Wilson model of
-C7b at `aa026faa`, even spatial side \(L\ge6\).
+C7b at `ba79b433`, even spatial side \(L\ge6\).
 Use temporal t, spatial s, \(x=I_2(t)/I_1(t)\)
 and \(\kappa=-\log x\). The dimension of the first
 excited group is \(N=3L^3\). Use the true vacuum
@@ -63,8 +63,8 @@ Some pairs contribute to both matrices.
 **Conjectured** under the review convention.
 This uses the K1 Fourier algebra, K3a/K3b log and
 ratio formulation, the second coefficient in K6
-at `eca8fe87`, K7's termwise bounds at `4fa8db0e`,
-and the local symbol argument in K8a at `d2a05af0`.
+at `37670cf0`, K7's termwise bounds at `23c9bae3`,
+and the local symbol argument in K8a at `482104f7`.
 No measured data enter the proof.
 
 The **isotropic coefficients and effective matrix
@@ -333,7 +333,7 @@ This gives
 
 The coefficient of \(s^2\) at \(t>0\) in these
 coordinates is \(a_{\rm diag}\mathbf1+bG\)
-from C7a at `89e91e3d` and C7b (2). Using
+from C7a at `33b3271d` and C7b (2). Using
 \(x=t/4+O(t^3)\) and \(I_3/I_2=t/6+O(t^3)\)
 gives \(a_{\rm diag}=1/8-3t^2/64+O(t^4)\)
 and \(b=-t^2/256+O(t^4)\).

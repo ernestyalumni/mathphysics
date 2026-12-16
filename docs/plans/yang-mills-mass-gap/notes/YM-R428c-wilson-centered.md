@@ -32,7 +32,7 @@ convention. **Inconclusive** for any continuum inference.
 ## Evidence
 
 This argument assumes the physical transfer identification and
-the **labelwise** majorant (3)–(5) in YM-R428c D at `a068e134`.
+the **labelwise** majorant (3)–(5) in YM-R428c D at `eda04466`.
 The earlier proof is unchanged. Write \(b=\beta,\ x=h(b)\),
 \(r=h(4b),\ y=h(3b)\), \(u=4br/6\) with h as in D. The geometry
 here is always the periodic spatial graph of side four, with
@@ -314,8 +314,8 @@ observable.
 
 ### 6. Independent arithmetic and failure tests
 
-The design is at `3e8cabe5`, the signed-walk source at
-`9fe99cba` and the two independent readers at `c5a14e5f`.
+The design is at `47cbea15`, the signed-walk source at
+`8ee99bc8` and the two independent readers at `8268978e`.
 All were committed before the calculation. One implementation
 propagates signed rows and uses character orthogonality to sum
 flux products. The independent Claude Sonnet 5.5 implementation

@@ -100,13 +100,13 @@ would be a multiple of the ground eigenvector. The same
 argument holds under the bounded similarity to the
 symmetric transfer.
 
-* In K1 at `4b15012d`, \(K=-\sum_e\Delta_e/2\),
+* In K1 at `101f71bf`, \(K=-\sum_e\Delta_e/2\),
   \(u=bB\), \(g\) is the centered ground logarithm and
   \(\mathcal B=\Pi\Gamma(g,\cdot)K^{-1}\). The sign here
   corresponds to the **evolution** in (3). Multiply the
   projected ratio by \(e^{-\tau\Delta}\). K1 gives
   \(\delta=1-\sqrt{1-8|u|/3+5u^2/18}\) within its radius.
-* In K3b at `ff75f553`, \(K=\mathcal L\),
+* In K3b at `4ea6a8a2`, \(K=\mathcal L\),
   \(\mathcal B(\tau)=\Pi\mathcal N'(g(\tau))K^{-1}\),
   and use \(\delta=F'(R)\) under its criterion (2).
   The quotient is continuous at the kick because the same
@@ -246,7 +246,7 @@ sector. In a nonneutral sector no constant needs removal.
 These are energies relative to the **common physical
 vacuum**, including any nonneutral sector's lowest energy.
 
-For unweighted (1), apply K4a at `d3d8bca5`, with
+For unweighted (1), apply K4a at `a461b895`, with
 \(z=e^{-p\kappa(1-\delta)}\). This proves the first two
 inequalities in (2). There are at most \(6L^3 5^{n-1}\)
 rooted oriented walks of length n, and only even lengths
@@ -324,7 +324,7 @@ center sign of K2. The two sharper bounds are
 \]
 For the return, the multiplier in (8) reduces to
 \(\gamma/8\). Use \(\|PMQ\|\le1/4\) from the labelwise
-calculation in K2 at `0d95e1bd` Section 3. It uses the same
+calculation in K2 at `e7ef3b2b` Section 3. It uses the same
 Fourier blocks on this graph, independently of the
 electric cost function. For the forward direction the
 table for a fixed unscaled input character is as follows.

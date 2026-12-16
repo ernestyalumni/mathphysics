@@ -3,7 +3,7 @@
 ## Proposed theorem
 
 Take the fixed-spatial-mesh SU(2) models of K8a at
-`d2a05af0` on even periodic cubes, \(L\ge6\).
+`482104f7` on even periodic cubes, \(L\ge6\).
 Fix \(t_0>0\). Use Wilson time with \(t\ge t_0\)
 and \(s=\xi(1-e^{-4\kappa})/8\), or the rotor with
 \(u=3\xi/4,\ \kappa=3/2\). Time r is normalized so
@@ -55,12 +55,12 @@ subsequent tensor approximations.
 
 ## Labels and scope
 
-**Conjectured** pending source review. K1 at `4b15012d`,
-K3a at `e15b1d32`, K3b at `ff75f553` and the first
-group in K6 at `eca8fe87` underlie the argument.
-Use K7 §1 at `4fa8db0e` for drift and subgraph
+**Conjectured** pending source review. K1 at `101f71bf`,
+K3a at `92d59987`, K3b at `4ea6a8a2` and the first
+group in K6 at `37670cf0` underlie the argument.
+Use K7 §1 at `23c9bae3` for drift and subgraph
 bounds and K8a for the spectral minimum. K7's
-pressure comparison is not needed. R433 at `f0ef580d`
+pressure comparison is not needed. R433 at `6f491112`
 uses the rotor ground logarithm to obtain a local
 Gibbs limit and a lower gap estimate in a path
 reconstruction. Here we use a potentially smaller

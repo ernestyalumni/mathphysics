@@ -200,7 +200,7 @@ to control **all** higher products.
 
 ### 3. Physical Fourier products
 
-Use K1 at `4b15012d` for the black-to-white orientation of a
+Use K1 at `101f71bf` for the black-to-white orientation of a
 bipartite finite graph. The physical Fourier norm sums
 the trace norms of the coefficient matrices in
 \(f=\sum_\alpha\operatorname{Tr}(C_\alpha\pi_\alpha)\).
@@ -338,11 +338,11 @@ allowed.
 
 ### 6. Directed checks
 
-The registration is `7bd6895b`. Both readers were frozen
-at `635a6df7`. The first run stopped at the first barrier
+The registration is `dc1f4c4c`. Both readers were frozen
+at `28a03e13`. The first run stopped at the first barrier
 test before writing rows. It used \(1/t\) in place of t
 after clearing denominators in \(t\sinh h_j\). The
-implementation correction `cb3ed500` preserved the design
+implementation correction `30563637` preserved the design
 and the independent reader.
 
 The first program brackets the continued fraction backwards

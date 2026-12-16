@@ -10,7 +10,7 @@ one open spatial cube.
 ## Graph calculation
 
 The [registration](../ledger/evidence/YM-R428c/hexagons/design.md)
-is `8256325b`, with sources at `7a03424d`. Use the
+is `3c7c25fe`, with sources at `123105ff`. Use the
 physical graph and metric of [K5c1](YM-R428c-opencube-tensor.md).
 Let S sum its six unnormalized fundamental traces, \(D=420^4\).
 Both cards multiply by DS for ten successive steps, starting

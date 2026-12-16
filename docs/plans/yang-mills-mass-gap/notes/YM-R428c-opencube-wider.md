@@ -3,7 +3,7 @@
 ## Result and correction
 
 [The degree-36 construction](../ledger/evidence/YM-R428c/widecube/design.md)
-at `4d53ca0b`, `ca2a0517` produced **798,849**
+at `843209f8`, `c1add47e` produced **798,849**
 states and **26,850,708** directed moves. The RTX 3060
 and RTX 3070 ran the same CUDA calculation. The ARM64
 Mac used the independent polynomial calculation from
@@ -16,7 +16,7 @@ moves byte for byte after index remapping.
 All 8,011,152 negative moves preserve degree. The original
 verifier stopped at its first `mixed exits` test.
 [An amended control](../ledger/evidence/YM-R428c/widecube/sign-control.md)
-at `b4700407` registered an explanation before examining
+at `90b6e558` registered an explanation before examining
 the individual crossing counts. The new check used the same
 files. Every move passed its predicted sign. This is a
 sign convention on a trivalent open cube. Signed paths

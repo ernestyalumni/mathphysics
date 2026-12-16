@@ -1,6 +1,6 @@
 # YM-R550r. Exact control of the R550 zero-coupling plaquette stencil
 
-Claude Opus 5.5, December 16, 2026. This is P1-A of the December 16 handoff: a cross-family exact check of the R550 design at `e066e4dd`, which is the base of this branch.
+Claude Opus 5.5, December 16, 2026. This is P1-A of the December 16 handoff: a cross-family exact check of the R550 design at `0df7126a`, which is the base of this branch.
 
 ## Result
 

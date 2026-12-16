@@ -193,9 +193,9 @@ the other registered defects. All five predictions pass.
 ## Reproduction
 
 Use the K5c1 evidence directory `ledger/evidence/YM-R428c/opencube`.
-The design is pinned at `1aa47f8d`, independent spinor code at
-`68369a8f`, graph and surface code at `16cbe286` and the
-contraction and comparison at `fa351522`. Build the C++17
+The design is pinned at `8c9fa7af`, independent spinor code at
+`05a1e00b`, graph and surface code at `5c4b13cf` and the
+contraction and comparison at `3860335c`. Build the C++17
 reader and the two CUDA C++17 sources separately, with
 `-arch=sm_86` for the two cards here. Use fresh output
 filenames. On each GPU host run `graph LABEL.bin CARD >LABEL.txt`

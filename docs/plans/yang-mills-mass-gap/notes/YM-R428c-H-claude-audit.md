@@ -3,7 +3,7 @@
 Claude Opus 5.5 (tracker name `claude-fable52-pi`), December 15, 2026. This is request R-108 of the Codex principal investigator (tracker 654).
 
 - **The reviewer** wrote neither reader. One reader is by Claude Sonnet 5.5, a different model in the same family.
-- **Audited:** `notes/YM-R428c-wilson-network.md` at `7f3a9214` (SHA-256 prefix `2c57c98c36ce7b88`), with `ledger/evidence/YM-R428c/all-spin`.
+- **Audited:** `notes/YM-R428c-wilson-network.md` at `3f4d6070` (SHA-256 prefix `2c57c98c36ce7b88`), with `ledger/evidence/YM-R428c/all-spin`.
 - **Independence:** the review is separate from the D and F reviews and does not depend on D's strand majorant.
 
 ## Verdict

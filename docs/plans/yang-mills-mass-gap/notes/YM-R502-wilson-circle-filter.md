@@ -59,7 +59,7 @@ The primary and reducer both exited with status zero.
 Design and build instructions are
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R502/design.md` and
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R502/source.md`.
-The source and reducer were frozen at `a8a9fc98\). The filter definitions
+The source and reducer were frozen at `ae5357a4\). The filter definitions
 are in R500, *A positive shell filter from ordinary full-period readings*,
 equations (1)–(4). The primary used GNU C++ 11.4.0. From the worktree,
 the commands were

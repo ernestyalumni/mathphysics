@@ -37,8 +37,8 @@ The five variances decrease in the displayed order. The line variance
 exceeds \(L/4\) and grows by about \(2.019\) at this doubling. The
 uniform result agrees with the exact \(255/512\) endpoint.
 
-The design was committed at `653ed2e9` and the CUDA, heat, and comparison
-changes at `2fb9dd93`. The two RTX runs took 1.26 and 1.04 seconds.
+The design was committed at `10c74f39` and the CUDA, heat, and comparison
+changes at `f93b85a7`. The two RTX runs took 1.26 and 1.04 seconds.
 The niced desktop CPU heat calculation took 0.55 seconds. See
 `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R526a/source.md`
 for the build and stretch reduction commands.

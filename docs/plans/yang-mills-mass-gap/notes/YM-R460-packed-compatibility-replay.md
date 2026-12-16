@@ -17,9 +17,9 @@ The exact prefix is not a complete-trajectory or equilibrium
 confidence interval. The original G6 prediction for the complete
 trajectory is unresolved in this replay.
 
-The packed source pin is `4b321965`, compiled source SHA-256
+The packed source pin is `8e120cbe`, compiled source SHA-256
 `9d250412b77596710d957cd5bc31d670e88267ab32fac33e433a7806a402c5e3`,
-and independent source pin `f1db1514`. Compatible witnesses in
+and independent source pin `1a72383b`. Compatible witnesses in
 other cells and the fallback limitations can be checked using
 `ledger/evidence/YM-R460/`. No new chains or production seed
 data were acquired.

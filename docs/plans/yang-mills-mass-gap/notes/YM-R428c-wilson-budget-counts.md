@@ -63,9 +63,9 @@ display only.
 
 ## Verification
 
-* The design is at `89145a79`. The programs and
-  clarifications are at `00995c43`. CUDA input and
-  independent builds were pinned at `ad68571a`.
+* The design is at `ef37fc14`. The programs and
+  clarifications are at `a4e07ee1`. CUDA input and
+  independent builds were pinned at `91590291`.
 * The RTX 3060 and laptop RTX 3070 propagated the two
   parity counts directly. The 126,582 modular channels
   were identical on the two devices. In each channel

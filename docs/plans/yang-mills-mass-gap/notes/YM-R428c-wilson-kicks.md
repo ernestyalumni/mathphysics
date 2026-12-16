@@ -19,7 +19,7 @@ Let \(\lambda_0>\lambda_1\) be the first two eigenvalues
 across **all** physical flux sectors, and write
 \(\Delta_{s,t,L}=-\log(\lambda_1/\lambda_0)\).
 
-**Proposed theorem, using K3a at `e15b1d32`.** At fixed spatial
+**Proposed theorem, using K3a at `92d59987`.** At fixed spatial
 mesh, uniformly in the stated spatial sides,
 \[
  \begin{array}{ll}
@@ -412,12 +412,12 @@ the limits of infinite volume and vanishing time step.
 
 ### 6. Independent scalar calculations
 
-The design at `46336fc5` uses the two matching radial
-tables from K3a. The two implementations at `99e21c56`
+The design at `a243fda2` uses the two matching radial
+tables from K3a. The two implementations at `93b0025f`
 use the same conservative endpoints. In the first
 implementation an extra R98 input was initially passed
 as a Python float. The arithmetic stopped on that type,
-and `46a7a4a3` required rational input for the entire grid
+and `d896ffab` required rational input for the entire grid
 before replay. The incomplete file was excluded.
 The second reader was unchanged.
 

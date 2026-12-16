@@ -52,7 +52,7 @@ The equal-application comparison uses four applications on each of four represen
 
 ### Reproduction
 
-Design 3e3f94f3, producer 7dd96dfe. In the adaptive evidence directory, with OUT external and REF the R428b corrected raw CSV matching the pinned digest, run
+Design b6d5e988, producer 048cc344. In the adaptive evidence directory, with OUT external and REF the R428b corrected raw CSV matching the pinned digest, run
 
 ```sh
 python3 -B -I adaptive.py > "$OUT/raw.csv"

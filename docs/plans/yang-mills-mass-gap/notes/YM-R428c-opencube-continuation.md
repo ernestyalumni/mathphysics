@@ -36,9 +36,9 @@ rank-seven method are different statements.
 
 ## Method and provenance
 
-Use the exact integer forms of K5c6a `0bb5f9d2`,
+Use the exact integer forms of K5c6a `ae4e5bbf`,
 the full-space energy and tail enclosures in K5c2
-`a40214d5`, K5c3 `05e2d48e` and K5c4b `b831da1d`.
+`fda32e16`, K5c3 `8b9b2c69` and K5c4b `1d0e7e97`.
 All thermal claims here are conditional on those inputs.
 This is a test of
 [eigenvector continuation](https://arxiv.org/abs/1711.07090)
@@ -46,7 +46,7 @@ and simpler reuse rules on the fixed 12-link geometry.
 The existing Schur probe arrays have a cost. Counting
 the final trial states does not charge their acquisition.
 
-The design is `33b8b0c8`. For each node and cut the
+The design is `c749d2f7`. For each node and cut the
 four representative columns G,A,E,T carry the two scalar
 copies, a doublet and a triplet. The treatments are
 
@@ -184,7 +184,7 @@ the output directory of K5c6a, HEAT to the K5c4b
 outputs and GRAPH to the graph of K5c1. Use Python
 3.10 or newer for the complete replay. Independent
 pencil arithmetic also ran on Python 3.9.6.
-The source pin is `59075a4a`. The files `primary.err`
+The source pin is `a8946127`. The files `primary.err`
 and `ranks.log` are part of the evidence.
 
 ```sh

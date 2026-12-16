@@ -169,10 +169,10 @@ the mask calculation and enumerates the final labels. These
 readers were supplied by Claude Sonnet independently of the
 matrix pairing implementation.
 
-The design was frozen at `46a8ff7a`, the sources at `3269540f`.
+The design was frozen at `79b50e70`, the sources at `8e84366b`.
 A Python 3.10 parse failure before any diagram was produced
 required explicit tuple parentheses in one dictionary key at
-`11afad5c`. The results agreed on all 768 diagrams, 40 common
+`46ce1c13`. The results agreed on all 768 diagrams, 40 common
 paths and ten moment sums. The controls rejected a merged
 parallel edge, a missing zero channel, an incorrect loop
 normalization and a single reversed link. C5a-1, C5a-2 and

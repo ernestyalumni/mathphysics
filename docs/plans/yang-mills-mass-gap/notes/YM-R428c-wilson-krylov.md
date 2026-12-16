@@ -35,12 +35,12 @@ interacting seed value and any continuum conclusion.
 ## Evidence
 
 Use the normalized original and rational weights f and F of H at
-`7f3a9214` and the interpolation \(f_z=(1-z)f+zF\).
+`3f4d6070` and the interpolation \(f_z=(1-z)f+zF\).
 Assume H's positivity condition \(\eta<1\). For any fixed finite
 coupling it is possible to meet this condition by taking the cap K
 and coefficient accuracy large enough. The computations retain the
 specific \(10^{45}\) rounding grid of H. Use the per-face bounds
-\(\tau_3,\tau_4\) of I at `8378044c`. Write
+\(\tau_3,\tau_4\) of I at `7044cd42`. Write
 \[
  V=L^3,\quad E=3V,\quad
  R=2pE\tau_4,\quad A=pE\tau_4,\quad
@@ -273,8 +273,8 @@ trial by itself supplies no nonzero-sector amplitudes.
 
 ### 4. Directed arithmetic and verification
 
-The preregistration is at `c465b00e` and both readers at
-`dc8a7112`. Let \(m(x)=\lceil\log_2(x^{256})\rceil\). The
+The preregistration is at `cc48a3bc` and both readers at
+`91ae3573`. Let \(m(x)=\lceil\log_2(x^{256})\rceil\). The
 integer estimates of \(256\log_2 M_i\) are
 \[
  b_0=E m(C),\qquad b_1=(E-V+1)m(C),\qquad

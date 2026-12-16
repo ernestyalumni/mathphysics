@@ -30,10 +30,10 @@ scaling, the exponential O(3) gap and the Wilson seed.
 
 ## Evidence
 
-The design is pinned at `3085a24d`. CUDA, the directed reader
-and both independent scripts are at `e924ca54`. The hardware ran
+The design is pinned at `dcad38bf`. CUDA, the directed reader
+and both independent scripts are at `e108f70d`. The hardware ran
 only after these commits. The finite-model meanings of the
-compressed and full traces agree with A at `e02854cb`.
+compressed and full traces agree with A at `147f7ed1`.
 
 ### 1. Exact rotation with open boundaries
 

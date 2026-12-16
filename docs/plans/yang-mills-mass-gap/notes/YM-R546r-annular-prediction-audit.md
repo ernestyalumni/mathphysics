@@ -2,7 +2,7 @@
 
 ## Result
 
-R546 at `ae6fa195` passes under the pinned joint coarse curvature tail.
+R546 at `954fd50a` passes under the pinned joint coarse curvature tail.
 Localized relative coercivity includes all path-comparison faces and all action plaquettes incident to a varied link. A constant-thickness enlargement contains both sets, including plaquettes straddling a wall.
 The annular bridge comparison, inward kernel composition, disjoint witness estimate, and conditioning on retained coarse observations yield (1) without a whole-transverse-section bound.
 At logarithmic tuning the physical buffer shrinks for a finite number of separated native marks whose exact finite-cutoff norms obey the stated polynomial bound.
@@ -15,14 +15,14 @@ At logarithmic tuning the physical buffer shrinks for a finite number of separat
 
 Read these pinned versions with `git show <pin>:<path>`.
 
-- `mathphysics@ae6fa195:docs/plans/yang-mills-mass-gap/notes/YM-R546-ordinary-spacetime-prediction.md`.
-- `mathphysics@c360d45d:docs/plans/yang-mills-mass-gap/notes/YM-R483b-locality-and-coercivity.md`, Section 1 for local path reach.
-- `mathphysics@a262d0e0:docs/plans/yang-mills-mass-gap/notes/YM-R507-covariant-reference-fiber.md`, Sections 1–2 for the copied lift and all path-swap faces.
-- `mathphysics@db10a0f0:docs/plans/yang-mills-mass-gap/notes/YM-R516-small-curvature-saddle.md`, Sections 2–3.
-- `mathphysics@742fc687:docs/plans/yang-mills-mass-gap/notes/YM-R518-conditional-local-surgery.md`, Sections 2–3, and `mathphysics@04a2a62f:docs/plans/yang-mills-mass-gap/notes/YM-R524-conditional-boundary-influence.md`, Section 1.
-- `mathphysics@afc408a4:docs/plans/yang-mills-mass-gap/notes/YM-R533-hard-fiber-transfer-gap.md`, full-layer midpoint comparison.
-- `mathphysics@4d9762b3:docs/plans/yang-mills-mass-gap/notes/YM-R509-coarse-action-annealed-derivatives.md`, equation (4), and `mathphysics@3092a153:docs/plans/yang-mills-mass-gap/notes/YM-R473-wilson-joint-curvature-tails.md`, Sections 1–3.
-- `mathphysics@750573fb:docs/plans/yang-mills-mass-gap/notes/YM-R545-native-trace-coarse-return.md`, normalization and finite support.
+- `mathphysics@954fd50a:docs/plans/yang-mills-mass-gap/notes/YM-R546-ordinary-spacetime-prediction.md`.
+- `mathphysics@f45bad6e:docs/plans/yang-mills-mass-gap/notes/YM-R483b-locality-and-coercivity.md`, Section 1 for local path reach.
+- `mathphysics@52d406ee:docs/plans/yang-mills-mass-gap/notes/YM-R507-covariant-reference-fiber.md`, Sections 1–2 for the copied lift and all path-swap faces.
+- `mathphysics@ee98af08:docs/plans/yang-mills-mass-gap/notes/YM-R516-small-curvature-saddle.md`, Sections 2–3.
+- `mathphysics@390ad2f7:docs/plans/yang-mills-mass-gap/notes/YM-R518-conditional-local-surgery.md`, Sections 2–3, and `mathphysics@5dcf479a:docs/plans/yang-mills-mass-gap/notes/YM-R524-conditional-boundary-influence.md`, Section 1.
+- `mathphysics@360e55f9:docs/plans/yang-mills-mass-gap/notes/YM-R533-hard-fiber-transfer-gap.md`, full-layer midpoint comparison.
+- `mathphysics@7697ce2c:docs/plans/yang-mills-mass-gap/notes/YM-R509-coarse-action-annealed-derivatives.md`, equation (4), and `mathphysics@7cf66fb2:docs/plans/yang-mills-mass-gap/notes/YM-R473-wilson-joint-curvature-tails.md`, Sections 1–3.
+- `mathphysics@c9c4bfe5:docs/plans/yang-mills-mass-gap/notes/YM-R545-native-trace-coarse-return.md`, normalization and finite support.
 
 ### 1. Annular saddle and crossing faces
 

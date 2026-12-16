@@ -2,7 +2,7 @@
 
 ## Proposed result
 
-Use the SU(2) conventions of K6 at `eca8fe87`, on
+Use the SU(2) conventions of K6 at `37670cf0`, on
 an even periodic cubic spatial lattice of side \(L\ge6\),
 \(N=3L^3\). Use the entire physical Hilbert space and
 normalize excitation energies by the free cost \(\kappa\)
@@ -69,7 +69,7 @@ hold all the way to that explicit endpoint is made.
 uses K6 §§1–4 for the normalized first-band matrix,
 the ground transforms in K1 and K3b, the link estimates
 in K3a and the ancestry of the drift as in K5 §1.
-R100, K2 and R439 at `e66722e6` give the rotor
+R100, K2 and R439 at `e5fbbf41` give the rotor
 second-order antecedents. K7's thermal estimate is
 not needed for this spectral argument. There is no
 assertion on removal of the spatial regulator.

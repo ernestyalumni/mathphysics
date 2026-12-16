@@ -379,8 +379,8 @@ without additional work.
 
 ### 7. Exact finite controls and replay
 
-The design is at `46ac09ee`, the two implementations at
-`97264d1c`. The first uses the fusion rule, determinants
+The design is at `ec4644cf`, the two implementations at
+`5427fc52`. The first uses the fusion rule, determinants
 of the monomial-basis tridiagonal matrices for twice the signed
 Casimir difference, explicit inverse matrices on a square,
 directed lattice incidences and the positive coefficient

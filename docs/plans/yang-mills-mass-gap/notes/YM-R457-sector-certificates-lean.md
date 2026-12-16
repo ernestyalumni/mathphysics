@@ -2,7 +2,7 @@
 
 Lean 4.35.0 compiled the isolated finite-real-algebra kernel
 `ledger/evidence/YM-R457/SectorCertificates.lean` at source pin
-`a36aa14d`. The source digest in the offline transcript is
+`9ca405ae`. The source digest in the offline transcript is
 `3050776a7f849641991c09fc112f05c60b40d9193782fc91f0ffc82545e923de`.
 The four printed theorem axiom sets contain `propext`,
 `Classical.choice`, and `Quot.sound`. The successful check has no

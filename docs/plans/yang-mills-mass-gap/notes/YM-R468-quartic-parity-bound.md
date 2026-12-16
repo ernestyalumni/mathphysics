@@ -126,8 +126,8 @@ shrinking spatial mesh requires a separate argument.
 ## 4. Exact Gaussian matrix check
 
 The test in R468a ran two frozen programs. The desktop program at
-source pin `611adf2a` recursed on invariant Gram moments. The Mac
-program at source pin `98a0b859`, authored independently by Kimi,
+source pin `10e883f1` recursed on invariant Gram moments. The Mac
+program at source pin `7647cb98`, authored independently by Kimi,
 expanded polynomials and derivatives in Cartesian coordinates.
 Each emitted 330 reduced rational rows. Both exited successfully and
 their output bytes agreed, with SHA-256
