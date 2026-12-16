@@ -155,6 +155,10 @@ data.
   energies by more than \(2\cdot10^{-10}\). For \(\delta=0\),
   predict both reference and candidate energies and
   maximum gradients are within \(2\cdot10^{-10}\) of zero.
+- For the flat cases, control 5 has exact excess 12 and
+  squared relative angle \(\pi^2\). Its single center flip
+  changes six identity plaquettes to minus identity.
+  Predict agreement within absolute \(2\cdot10^{-9}\) in both.
 - Predict the large-gauge coarse links attain maximum
   angle at least one, while in both gauges the maximum
   candidate displacement from the copied lift is at
