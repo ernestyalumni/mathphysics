@@ -47,7 +47,8 @@ at most the threshold in R516. Complete such a coarse window
 to a periodic coarse field by reflection at its final plane
 and then at its initial plane. Spatial bonds are copied on
 reflected slices and time bonds are copied with inverse
-orientation. The completed period is \(4k\). Every coarse
+orientation. Repeat the resulting \(4k\)-periodic field twice
+if using the strict period inequality in R533. Every coarse
 plaquette in this completion is already in the window or is
 a reflected transported inverse of one there. In particular a
 change of temporal holonomy at the completion seam is allowed;
@@ -159,7 +160,11 @@ using the two intervening arcs.
 
 Let \(F(W)=\mathbb E[f\mid W]\) for a fixed plane mark, and
 let \(F_R=\mathbb E[f\mid W|_{[-R,R]}]\) with \(R\) chosen
-below half the coarse time period. For two coarse histories
+below half the coarse time period. This conditioning includes
+every spatial coarse bond on both endpoint planes and every
+temporal coarse bond inside the indicated slabs. The mark is
+measurable in the rooted interior plane, with any prescribed
+local \(W\) inputs also within the window. For two coarse histories
 agreeing on this window the exact local bridge kernels agree.
 Their expectations at the center can differ only through
 the distributions of the fine endpoint planes, because
