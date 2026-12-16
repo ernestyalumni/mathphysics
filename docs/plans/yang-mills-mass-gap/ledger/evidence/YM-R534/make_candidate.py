@@ -63,26 +63,31 @@ def candidates(n, dim, inverses, maximum_radius):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--mesh", type=int, choices=(8, 12), required=True)
+    parser.add_argument("--mesh", type=int, choices=(8, 12, 14), required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     n = args.mesh
-    radii = (2, 3) if n == 8 else (4, 5)
+    radii = {8: (2, 3), 12: (4, 5), 14: (5, 6)}[n]
     dim, _, matrices = hessian(4)
     inverses, numerical_residual = inverse_samples(n, dim, matrices)
     all_candidates, imag = candidates(n, dim, inverses, radii[-1])
+    del inverses
     drows = list(ledger_rows(matrices))
     for radius in radii:
         chosen = {r: block for r, block in all_candidates.items() if sum(map(abs, r)) <= radius}
-        record = {
-            "dim": dim, "bits": BITS, "D": drows, "P": list(ledger_rows(chosen)),
-        }
+        record = {"dim": dim, "bits": BITS, "D": drows}
         path = args.out / f"mesh{n}-radius{radius}.json"
+        entry_count = 0
         with path.open("x", encoding="utf-8") as out:
-            json.dump(record, out, separators=(",", ":"))
-            out.write("\n")
+            out.write(json.dumps(record, separators=(",", ":"))[:-1] + ',"P":[')
+            for row in ledger_rows(chosen):
+                if entry_count:
+                    out.write(",")
+                out.write(json.dumps(row, separators=(",", ":")))
+                entry_count += 1
+            out.write("]}\n")
         print(f"{n=} {radius=} Laurent_blocks={len(chosen)} D_entries={len(drows)} "
-              f"P_entries={len(record['P'])} inverse_sample_residual={numerical_residual:.8e} "
+              f"P_entries={entry_count} inverse_sample_residual={numerical_residual:.8e} "
               f"retained_imaginary={imag:.8e}")
 
 
