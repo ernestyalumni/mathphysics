@@ -25,7 +25,7 @@ the transverse admissibility condition still holds.
 
 ## 1. Exact residual separation and its local replacement
 
-Work first in even time period \(M\) with \(M>4R\). Write
+Work first in a period of \(M>4R\) coarse time steps with even \(M\). Write
 \(F_\infty(W)=\mathbb E[f\mid W]\) in that finite-period
 ordinary law. Its residual at separation \(r\) satisfies the
 exact identity
@@ -57,8 +57,8 @@ At fixed transverse geometry, \(\beta,R\), ordinary bounded
 finite-slab laws converge in total variation as
 \(M\to\infty\) to the vacuum laws. For example use the
 ordinary positive integral transfer, whose largest eigenvalue
-is simple, and the trace-norm convergence of its normalized
-exterior powers. The operator with a bounded slab insertion
+is simple, and the trace-norm convergence of powers of the normalized
+transfer on the complementary time interval. The operator with a bounded slab insertion
 has kernel dominated in absolute value by the insertion bound
 times the unmarked slab kernel, so this convergence is uniform
 over cylinder tests of norm at most one. The joint laws of
@@ -89,7 +89,8 @@ inner product is exactly the covariance at center separation
 squared norm of its slab vector. This gives (1) using
 ordinary Wilson reflection positivity. Gauge-invariant
 bounded measurable cylinder marks are allowed by approximation
-in the finite-window \(L^2\) norm. The mean of \(h_R\) is
+in the finite-window \(L^2\) norm. If needed, choose the conditional
+version by coarse gauge and center-reflection averaging. The mean of \(h_R\) is
 zero, so its slab vector is vacuum orthogonal.
 
 For the ordinary coarse-step normalized transfer \(T\), let
@@ -122,7 +123,10 @@ proved here.
 This implements the reflected comparison of R506 and R507
 with an adjustable temporal margin on the controlled
 sections. The size restriction may exclude a fixed positive
-physical transverse volume at the proposed running coupling.
+physical transverse volume at the proposed running coupling. For
+\(eta\sim B\log(1/a)\) and fixed positive spatial side, the
+size requirement needs \(	heta B\ge3\), with strict inequality
+sufficient for the leading terms.
 Also \(F_R\) is time-local on the window and depends on
 coarse data across the full spatial section. Equation (3)
 therefore does not establish a native local physical mass
