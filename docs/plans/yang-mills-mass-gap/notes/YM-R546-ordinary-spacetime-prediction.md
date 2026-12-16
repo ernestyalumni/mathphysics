@@ -32,9 +32,11 @@ This is the localization needed from R516. Let \(I\) be any
 set of fine free variables in a local lifted brick, including
 an annulus with a hole. Fix all exterior free variables at
 the copied lift. Assume the coarse plaquettes are small on
-a fixed thickening of \(I\), chosen to contain all the relative
-path and action stencils of variables in \(I\). The reference
-fine plaquettes there are small. Smallness of coarse plaquettes
+a fixed thickening of \(I\). The stencil list includes the
+relative path faces, including fixed spectator faces whose
+conjugators move, and every action plaquette with a variable
+link, including those crossing a wall. The reference fine
+plaquettes in that list are small. Smallness of coarse plaquettes
 in the hole or beyond that thickening is not required.
 
 The R516 relative link-to-plaquette comparison only sums
@@ -171,8 +173,9 @@ local coarse observations is an average of these core
 expectations, so it lies in their range. Integrating the
 oscillation proves (1). To define the local coarse
 observation list, include every coarse link in any action
-term touching the box and every coarse plaquette stencil
-tested by the windows. A fixed enlargement suffices.
+term touching the box, every coarse plaquette stencil tested
+by the windows, and every coarse input of the rooted mark
+itself. A fixed enlargement suffices.
 
 ## 4. Consequence for native readings
 
