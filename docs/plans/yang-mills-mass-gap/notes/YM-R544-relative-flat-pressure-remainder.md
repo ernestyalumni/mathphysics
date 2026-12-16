@@ -12,9 +12,12 @@ Subtract from any link direction \(a\) the tree gradient
 whose increments agree with \(a\) on a coordinate-ordered
 rooted tree. Each remaining nontree coordinate is the
 circulation around the loop closed by that tree. Its length
-is \(O(r)\); swapping adjacent steps fills it with \(O(r^2)\)
-unit faces inside the box. Cauchy–Schwarz for each resulting
-face sum, and then summing the \(O((1+r)^d)\) possible
+is \(O(r)\). Move the single nontree edge step through the
+remaining coordinate segments in the ordered tree path. The
+result is one unit-width strip per remaining direction, with
+each unit face used at most once and a total of \(O(r)\) faces
+inside the box. Cauchy–Schwarz for each resulting face sum,
+and then summing the \(O((1+r)^d)\) possible
 links, gives
 \[
   |\nabla^2\psi_X[a,a]|
