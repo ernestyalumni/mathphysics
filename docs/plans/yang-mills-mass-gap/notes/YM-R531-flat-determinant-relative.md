@@ -194,7 +194,7 @@ than an absolute Hessian bound.
 
 Gauge-invariant transverse vacuum polarization and the
 background-field calculation are established. For the latter
-see [Bałaban's background propagators](https://doi.org/10.1007/BF01238811)
+see [Bałaban's background propagators](https://doi.org/10.1007/BF01240355)
 and the expression for a local relative defect in
 [One Cube Estimate, v7, Theorem 652 and Corollary 663](https://hexagonmath.org/2610.00341v7).
 R517 compares their hypotheses. That whole-tower condition
