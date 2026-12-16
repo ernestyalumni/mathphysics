@@ -1,0 +1,44 @@
+# YM-R551r exact controls
+
+## A. Controls of the audited note, reproduced (swap of two levels, x = 3/4, q = 1/2, d = 0)
+  [pass] M = 6: numerators [225, 216, 225] in units 1/256
+  [pass] M = 6: Z B_q = -27/512 (raw sign negative)
+  [pass] M = 8: numerators [3033, 2700, 2592] in units 1/4096
+  [pass] M = 8: Z B_q = -117/8192 (raw sign negative)
+  [pass] vacuum defect x^2 (1-x)(x-q) = 9/256
+  [pass] M = 8: u = 2/7, Z B_u = 45/14336 > 0
+  [pass] excited-only: Z B_q 4^12 = (9/64) * 4547/32768 > 0
+  [pass] 21:5 mixture numerators [121810, 90064, 76960, 73216]
+  [pass] late ratio L2/L1 = 2/7 = r_2(1/2)
+  [pass] early ratio L1/L0 = 168/407 < r_4(1/2) = 14/31
+
+## B. New discriminators for (9): each allowance in E- and E+ is needed
+  [pass] forward atom 4/5: B_u[D_V] - B_q[C] = -41313/968750
+  [pass]   below -(q-u) C(d+t) = -6/155: the C(0) term of E- cannot be dropped
+  [pass]   equals (q-u)[C(d)-C(d+t)] - x^(V-d-2t)(1-x)(1-ux)
+  [pass] reverse atom 4/5: B_u[D_V] - B_q[C] = 131948544/7568359375
+  [pass]   above (q-u) C(d) = 25165824/7568359375: the C(U) term of E+ cannot be dropped
+
+## C. New discriminator for (12): an early calibrated pass does not give the late premise
+  [pass] 5:1 mixture: early L1/L0 = 1488/3487 <= r_4(1/2) = 14/31 (passes)
+  [pass] 5:1 mixture: late L2/L1 = 9/31 > r_2(1/2) = 2/7 (fails)
+
+## D. Five readings: thermal decomposition of the translated form, and palindromic calibration
+  [pass] M = 12: raw entries (m00, m01, m11) = (4547/2, 642, -936)
+  [pass] M = 12: equals forward minus reverse rank-one parts
+      raw form in directions (1,1), (1,-1), (0,1): 5243/2, 107/2, -936
+  [pass] M = 12: n_1 = 4, u_1 = 14/31; calibrated forms for 1+x and 1-x = 138670/31, 2830/31 (both positive)
+  [pass] M = 12: both equal the calibrated kernel
+  [pass] M = 10: raw entries (m00, m01, m11) = (107/2, -78, -216)
+  [pass] M = 10: equals forward minus reverse rank-one parts
+      raw form in directions (1,1), (1,-1), (0,1): -637/2, -13/2, -216
+  [pass] M = 10: n_1 = 2, u_1 = 2/7; calibrated forms for 1+x and 1-x = 70, 10/7 (both positive)
+  [pass] M = 10: both equal the calibrated kernel
+
+## E. General exact test of the five-reading decomposition and of palindromic calibration
+  [pass] raw form = int (x-q)(z0+z1 x)^2 dnu+ - int (1-qx)(z0 x+z1)^2 dnu-, six directions, d = 0, 1
+  [pass] calibrated fold form = int e^(-d w)(1-x)(1-x^(n_k+1)) p^2 [r_(n_k)(x) - r_(n_k)(q)] d rho_V, five polynomials
+  [pass] every frequency contributes with the sign of x - q
+  [pass] direction 3 - 4x on a single atom x = 3/4: fold form negative for u = 1/20, ..., 19/20
+
+ALL CHECKS PASSED
