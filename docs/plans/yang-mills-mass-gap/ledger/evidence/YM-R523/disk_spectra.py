@@ -67,7 +67,7 @@ def weighted_trace(grid, characters, x, n):
 
 def absolute_dimension_one(grid, x):
     """Use the exact full Fourier normalization, e^x/I_0(x)."""
-    cutoff = x//2+96
+    cutoff = x//2+192
     ratios = bessel_ratios(grid, x, cutoff)
     relative = grid.one
     tail_factor = Q(x, 2*(cutoff+1)-x)
@@ -81,13 +81,13 @@ def absolute_dimension_one(grid, x):
 
 
 def traces_from_poisson(grid, beta):
-    cutoff = beta//2+64
+    cutoff = beta//2+128
     characters = poisson_characters(grid, beta, cutoff)
     return {n: weighted_trace(grid, characters, beta, n) for n in DEGREES}
 
 
 def traces_from_ratios(grid, beta):
-    cutoff = beta//2+64
+    cutoff = beta//2+128
     ratios = bessel_ratios(grid, beta, cutoff)
     relative = grid.one
     characters = [relative]

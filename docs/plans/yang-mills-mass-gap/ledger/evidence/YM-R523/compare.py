@@ -28,7 +28,7 @@ def read(path):
         for name in ("first", "second"):
             a, b = fields[name]
             if b-a >= Q(1, 2**160):
-                raise ArithmeticError("directed enclosure too wide")
+                raise ArithmeticError(f"directed enclosure too wide for {key} {name} in {path}")
         rows[key] = fields
     if tuple(rows) != tuple((beta, n) for beta in BETAS for n in DEGREES):
         raise ValueError("missing or reordered fixtures")
