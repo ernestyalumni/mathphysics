@@ -1,0 +1,9 @@
+YM-R550r zero-coupling stencil control (Claude Opus 5.5; R550 at e066e4dd, R511 chart)
+L=4: forest 240, prescribed 64, free 720 (cells 16; P1 holds); stencil bases 16, all four links distinct and free at 16 (P2 holds)
+L=6: forest 1215, prescribed 324, free 3645 (cells 81; P1 holds); stencil bases 81, all four links distinct and free at 81 (P2 holds)
+L=8: forest 3840, prescribed 1024, free 11520 (cells 256; P1 holds); stencil bases 256, all four links distinct and free at 256 (P2 holds)
+control: R511's even-root (1,2) plaquette link kinds [Forest, Free, Forest, Forest] (R511 states three forest links and one free)
+2T has 24 elements; 126 monomials of degree <= 5 match the S^3 moments to 0.0e0
+P3: E[tau(U_P)] = 0, E[tau(U_P)^2] = 0.25 (exact over 2T^4, 331776 words; P3 holds)
+P4: two-copy E[f1 f2]: correct 0; coupled copies 0.25; all four links fixed 0.25; one link fixed 0 (P4 holds: the one-link mutation is invisible to this mark)
+P5: single rooted-link mark: correct 0, link wrongly fixed 0.25 (P5 holds)
