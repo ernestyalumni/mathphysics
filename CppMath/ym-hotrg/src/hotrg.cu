@@ -273,6 +273,29 @@ static void observables(const double* T, int dx, int dy, Work& w, double& diag, 
     top.clear(); for (int j = 0; j < std::min(n, 12); ++j) top.push_back(ev[n - 1 - j]);
 }
 
+// Column transfer of height two blocks with periodic time (no self-loop):
+//   C[(xa xb),(xa' xb')] = sum_{y,y''} T[xa][xa'][y][y''] T[xb][xb'][y''][y]
+// Tr C^4 is the torus of 2 x 4 blocks (time 2p, space 4p); also returns the top eigenvalues of C.
+static void column_observables(const double* T, int dx, int dy, Work& w, double& trC4, double& casym, std::vector<double>& top) {
+    // P[(xb xb'),(y y'')] = T[xb][xb'][y''][y]  (swap the last two axes)
+    permute(T, w.a, {dx, dx, dy, dy}, {0, 1, 3, 2});
+    int n = dx * dx;
+    gemm_rm(false, true, n, n, dy * dy, T, w.a, w.b);                    // C4[(xa xa'),(xb xb')] = T . P^T
+    permute(w.b, w.c, {dx, dx, dx, dx}, {0, 2, 1, 3});                  // C[(xa xb),(xa' xb')]
+    gemm_rm(false, false, n, n, n, w.c, w.c, w.d);                       // C^2
+    permute(w.d, w.a, {n, n}, {1, 0});                                   // (C^2)^T
+    CB(cublasDdot(g_cb, n * n, w.d, 1, w.a, 1, &trC4));                 // Tr C^4 = sum (C^2)_ab (C^2)_ba
+    permute(w.c, w.d, {n, n}, {1, 0});                                   // C^T
+    const double m1 = -1.0, one = 1.0, half = 0.5;
+    CK(cudaMemcpy(w.a, w.d, sizeof(double) * (size_t)n * n, cudaMemcpyDeviceToDevice));
+    CB(cublasDaxpy(g_cb, n * n, &m1, w.c, 1, w.a, 1));
+    casym = frob(w.a, (long long)n * n) / std::max(1e-300, frob(w.c, (long long)n * n));
+    CB(cublasDaxpy(g_cb, n * n, &one, w.d, 1, w.c, 1));
+    scal(w.c, (long long)n * n, half);
+    std::vector<double> ev; syevd(w.c, n, ev);
+    top.clear(); for (int j = 0; j < std::min(n, 12); ++j) top.push_back(ev[n - 1 - j]);
+}
+
 int main(int argc, char** argv) {
     if (argc < 6) { fprintf(stderr, "usage: hotrg <ising|o2|o3> <beta> <cutoff> <chi> <kmax>\n"); return 1; }
     std::string model = argv[1]; double beta = atof(argv[2]); int cutoff = atoi(argv[3]), chi = atoi(argv[4]), kmax = atoi(argv[5]);
@@ -327,6 +350,13 @@ int main(int argc, char** argv) {
         printf("rec model %s beta %.10g cutoff %d chi %d k %d p %lld dx %d dy %d logZ_pxp %.17g logZ_px2p %.17g logZ_2px2p %.17g kappa %.17g trM %.17g trM2 %.17g Masym %.3e eig",
                model.c_str(), beta, cutoff, chi, k, p, dx, dy, lz_pp, lz_p2p, lz_2p2p, kappa, trM, trM2, masym);
         for (double v : top) printf(" %.17g", v);
+        printf("\n");
+        double trC4, casym; std::vector<double> ctop;
+        column_observables(T, dx, dy, w, trC4, casym, ctop);
+        double lz_2p4p = pref(8.0 * p * p) + std::log(trC4);
+        printf("col model %s beta %.10g cutoff %d chi %d k %d p %lld logZ_2px4p %.17g trC4 %.17g Casym %.3e eig",
+               model.c_str(), beta, cutoff, chi, k, p, lz_2p4p, trC4, casym);
+        for (double v : ctop) printf(" %.17g", v);
         printf("\n");
         fflush(stdout);
     }

@@ -116,3 +116,19 @@ The first O(3) checks (development runs, not production) showed HOTRG discarded 
 - **HOTRG cross-check.** The GPU HOTRG reproduces kappa(z, p) for p <= 256 with chi = 48 to 1e-6 absolute off-critical.
 
 **O(3) precision change.** A single-precision (FP32) GEMM path may be added for the chi^7 contraction to reach chi = 96-128. FP64 stays in the Gram matrices, the eigenproblems, the traces and the logarithms. Any FP32 result must agree with FP64 at chi = 48 to 1e-5 relative in kappa before it is used. The E1 and E2 decision rules are otherwise unchanged.
+
+## Amendment 2 (December 16, 16:40 UTC, before any production run)
+
+A development comparison of the GPU HOTRG with the producer's Kaufman implementation (Ising, K = 0.3, chi = 48) found two things.
+
+- *The accurate route.* log Z(2p x 2p) = pref + log Tr M^2 agrees with the exact value to 5e-10 or better.
+- *The inaccurate routes.* log Z(p x 2p) = pref + log Tr M, and the single-tensor trace, are off by 1e-6 to 2.5e-6. Both close a time loop on a single block, which is a self-contraction the isometries are not built for. The resulting kappa was wrong by 5e-6 at p = 8 and by 4% at p = 16, and this error was independent of chi.
+- *The producer's implementation.* It passed brute force with g_0 = 2(K - K*), after the opposite sign failed by about log 2.
+
+**The estimator is therefore changed, for all experiments, to one in which every period is at least two blocks.**
+- *Column transfer.* At level k (block side p_k = 2^k) the column transfer of height two blocks is C[(xa xb),(xa' xb')] = sum_{y,y''} T[xa][xa'][y][y''] T[xb][xb'][y''][y], and Tr C^4 = Z(2p_k x 4p_k).
+- *The cost.* With P = 2p_k, kappa(P) = 2 log Z(P x 2P) at level k (Tr C^4) - log Z(2P x 2P) at level k+1 (Tr M^2). The prefactor bookkeeping is exact.
+- *Development check.* The new estimator gives kappa(16) = 2.186190e-4 against the exact 2.186207e-4, a difference of 1.6e-9.
+- *Gaps.* The eigenvalues of M (level k) and of C (level k) give the same finite-size gap by the model's rotation symmetry, for widths 2p_k and 2p_k respectively. Their agreement is recorded as an internal check. A gap is accepted only if both agree to 1% relative, in addition to the convergence rule. The old Tr M estimator is kept in the records for transparency but is not used.
+
+These are the only changes. The predictions and decision rules of the design and of amendment 1 stand.
