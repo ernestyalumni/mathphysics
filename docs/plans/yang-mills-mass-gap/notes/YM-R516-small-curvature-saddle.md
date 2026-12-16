@@ -151,3 +151,7 @@ and the straight-path fiber in the
 The proof here concerns this direct copied lift and
 the global relative plaquette comparison for one
 straight-path step.
+
+## Relation to published work
+
+[One Cube Estimate, v7](https://hexagonmath.org/2610.00341v7), Theorem 347 and Proposition 348, gives global chordal and classical action comparisons on the straight-path fiber, including the flat case with unrestricted holonomy. The estimate here is a relative excess around the stationary fine field at small nonzero coarse curvature. R517 compares the hypotheses in detail.
