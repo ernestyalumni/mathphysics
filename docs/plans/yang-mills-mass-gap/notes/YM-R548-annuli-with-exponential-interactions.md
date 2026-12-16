@@ -50,7 +50,8 @@ full-chart translation bound, gives a nearby stationary
 center with the same global excess and small-chart Hessian
 floor. This argument truncates a specified interaction
 representation, so the truncated model still uses only local
-coarse inputs. It need not truncate the actual coarse law.
+coarse inputs in the box and a padding of the truncation
+radius plus the fixed stencil enlargement. It need not truncate the actual coarse law.
 
 ## Uniform boundary comparison after truncation
 
