@@ -1,0 +1,12 @@
+[
+  {
+    "filename": "ising_block_cpp.prompt",
+    "filepath": "src/ising_block.cu",
+    "description": "FP64 spatial tensor block and parity-preserving transfer-spectrum calibration",
+    "reason": "YM-R410: check truncation against an independent finite-volume spin oracle before a gauge calculation",
+    "dependencies": [],
+    "priority": 1,
+    "tags": ["cpp", "cuda", "manual-adoption", "yang-mills"],
+    "interface": {"type": "cli"}
+  }
+]
