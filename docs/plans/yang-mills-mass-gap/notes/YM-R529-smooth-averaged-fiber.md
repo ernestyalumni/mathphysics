@@ -40,7 +40,7 @@ equivariant, and odd under inversion. In the unit round metric
 its differential norm is bounded by the larger of \(|f'|\) and
 \(|f|/\sin r\) on the support, hence by \(K=r_*/\sin r_*\).
 
-Fix \(\lambda<1\), choose \(r_*\) so \(\kappa=\lambda K<1\), and set
+Fix \(0\le\lambda<1\), choose \(r_*\) so \(\kappa=\lambda K<1\), and set
 \[
  F=\sum_{j>0}\omega_j\ell(V_0^{-1}V_j),\qquad
  W=B(V)=V_0e^{\lambda F}.                                      \tag{1}
@@ -187,8 +187,8 @@ energy.
 
 ## 5. A time-reflection-compatible choice
 
-In each cell choose a tree on its even-time spatial slice and
-attach every odd-time site by its vertical link to the corresponding
+Use a single translated spatial tree template on the even-time
+slice of every cell, and attach every odd-time site by its vertical link to the corresponding
 even-time site. For a coarse spatial bond use only even-time
 crossing paths, with the root trees in that slice. For a coarse
 temporal bond each of its crossing paths consists of the even-time
@@ -212,11 +212,13 @@ equivariance of \(\ell\),
 Consequently the pullback commutes with these reflections.
 On tori of fine temporal period divisible by four, choose either
 the two even or the two odd fine-time reflection planes. A coarse
-observable supported on bonds whose paths stay in the designated
-fine half pulls back to that half. The ordinary fine Wilson
+observable supported on bonds whose anchor and every active
+path stay in the designated fine half pulls back to that half. The ordinary fine Wilson
 reflection positivity therefore gives the reflected square
 inequality for these observables in the pushed-forward coarse
-law. This uses only fine reflection positivity and equality of
+law. In particular temporal bonds crossing an odd reflection plane
+are outside this half-supported algebra. This uses only fine reflection
+positivity and equality of
 the pullback measures. It gives no lower bound on the coarse
 physical spectral edge.
 
