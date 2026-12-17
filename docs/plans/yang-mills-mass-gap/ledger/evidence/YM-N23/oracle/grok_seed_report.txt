@@ -1,0 +1,32 @@
+I'll read the existing Kaufman program and the earlier specification so the seed mode matches the same transfer-matrix formulas.
+
+The seed mode has to cancel the bulk free energy before the subtraction, because at `p = 4096` a direct `log Z` difference is lost in rounding. I'll add that form, with a root finder for the gap, and check it against the direct formula for `p <= 64`.
+
+The seed path is in place. Next I’ll compile it and fix whatever the compiler flags.
+
+The canceled seed evaluator is in `kaufman.rs`, and the full run is in `seed_output.txt` (120 lines, `seed_status ok`).
+
+**Cancellation.** With n = 2p on both tori,
+
+κ = 2 ln Z(p, 2p) − ln Z(2p, 2p) = −ln 2 + 2 ln Σ(p) − ln Σ(2p).
+
+The bulk piece (mn/2) ln(2 sinh 2K) drops because 2·(p n/2) = (2p·n/2). Each factor is split as
+
+ln(2 cosh(mγ/2)) = a/2 + ln(1 + e^{−a}), ln|2 sinh(mγ/2)| = a/2 + ln(1 − e^{−a}),
+
+where a = m|γ|. The sector bracket is
+
+B = ln(∏(1 + e^{−a}) + sgn ∏(1 − e^{−a})),
+
+with sgn = +1 on the odd modes and, on the even modes, −1 for K < K_c and +1 for K > K_c. If A_odd and A_even are the sums of |γ| and Δ = A_odd − A_even, then
+
+ln Σ(m) = (m/2) A_even + L(m), L(m) = ln(e^{(m/2)Δ + B_odd(m)} + e^{B_even(m)}),
+
+and 2 ln Σ(p) − ln Σ(2p) = 2L(p) − L(2p). With σ = (p/2)Δ that difference is
+
+- σ ≥ 0: 2 B_odd(p) − B_odd(2p) + 2 ln(1 + e^{B_even(p) − B_odd(p) − σ}) − ln(1 + e^{B_even(2p) − B_odd(2p) − 2σ})
+- σ < 0: 2 B_even(p) − B_even(2p) + 2 ln(1 + e^{σ + B_odd(p) − B_even(p)}) − ln(1 + e^{2σ + B_odd(2p) − B_even(2p)})
+
+The spectrum at gap g = z/p is γ(θ) = 2 asinh(√(sinh²(g/2) + sin²(θ/2))), θ = πk/n. The root finder (bisection, then Newton) solves 2|K* − K| = z/p; the largest |gap(K) − z/p| is 2.22×10^{−16}.
+
+**Check against the direct formula for p ≤ 64.** The maximum |κ_direct − κ_canceled| is **2.9930502520869595×10^{−12}**, on the ordered side at z = 2, p = 64 (direct 7.0886198327934835×10^{−1}, canceled 7.0886198327635530×10^{−1}). At p = 16 the maximum is 2.1904700275854339×10^{−13}.

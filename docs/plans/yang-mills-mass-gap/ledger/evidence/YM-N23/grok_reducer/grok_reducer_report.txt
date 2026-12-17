@@ -1,0 +1,60 @@
+I'll read the registration and the two format samples in this directory, then write the reducer from those rules alone.
+
+The registration and the samples fix the record layout and the decision rules. I’ll implement those rules in one Rust file and check it against the two format samples.
+
+The reducer is `reduce.rs`. On the two format samples every decision is **UNRESOLVED**, and the tables match the amendment-2 definitions.
+
+Ising, `K=0.3`, `chi=16`: the maximum discarded fraction is `1.963773e-5` at step 5. `kappa(16) = 2.182833e-4`, from `2·logZ_2px4p` at `k=3` minus `logZ_2px2p` at `k=4`. O(3), `beta=0.3`, `cutoff=2`, `chi=16`: the maximum discarded fraction is `1.229153e-3` at step 1. `m_M(W=4) = 2.109518`, next to the strong-coupling value `2.108585`.
+
+| k | p_k | W=P | Ising kappa | Ising m_M | O(3) kappa | O(3) m_M |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 1 | 2 | 6.526e-1 | 8.292e-1 | 2.382e-1 | 2.131 |
+| 1 | 2 | 4 | 2.469e-1 | 6.655e-1 | 5.253e-3 | 2.110 |
+| 2 | 4 | 8 | 2.568e-2 | 6.350e-1 | 1.088e-6 | 2.173 |
+| 3 | 8 | 16 | 2.183e-4 | 6.334e-1 | 2.487e-14 | 2.184 |
+| 4 | 16 | 32 | 8.152e-9 | 6.446e-1 | NA | 2.183 |
+| 5 | 32 | 64 | 5.457e-11 | 4.231e-1 | | |
+| 6 | 64 | 128 | 4.366e-11 | 2.119e-1 | | |
+| 7 | 128 | 256 | NA | 1.061e-1 | | |
+
+`m_C` is printed beside `m_M`. The last level has a gap and no kappa, because kappa needs the next level's `rec`.
+
+Compile with `rustc -O reduce.rs`. Pass the run files on the command line.
+
+## Rules as implemented
+
+Betas are grouped by rounding to 6 decimal places. A registered beta matches within `1e-6`. If the same level appears twice, the later record wins. Eigenvalues are sorted descending before use. A level whose `p` is not `2^k` is ignored for decisions. A missing or unreadable file keeps a **FAIL** and turns a **PASS** into **UNRESOLVED**.
+
+**Block and cost.** At level `k`, `p_k = 2^k` and `W = P = 2 p_k`. `kappa(P) = 2·[col at k].logZ_2px4p − [rec at k+1].logZ_2px2p`. The `rec` `kappa` field is ignored.
+
+**Gaps.** `m_M = −ln(λ1/λ0) / p_k` and `m_C = −ln(μ1/μ0) / p_k`, with `λ0` the largest eigenvalue and `λ1` the next. If the ratio is not strictly inside `(0, 1)`, or fewer than two finite eigenvalues exist, the gap is undefined. The value used after acceptance is `m_M` of the top rung.
+
+**Symmetric relative difference.** `srel(a,b) = |a−b| / max(|a|,|b|)`. Both zero counts as 0.
+
+**O(3) ladder**, in order: `(ℓ,χ) = (3,32), (3,48), (4,48), (4,64), (5,64)`. Convergence uses `(4,64)` then `(5,64)` only. An extra higher rung is not substituted.
+
+**O(2) ladder:** `(n,χ) = (4,32), (4,48), (6,48), (6,64), (8,64)`. Convergence uses `(6,64)` then `(8,64)`.
+
+**Gap acceptance.** Both rungs must have a defined positive gap, `|m_M − m_C| / m_M ≤ 0.01` on each rung, and `srel(m_M top, m_M previous) ≤ 0.01`. Otherwise the width is not accepted.
+
+**Kappa convergence.** The reported value is the top rung. It is converged if `srel ≤ 0.02` or `|Δ| ≤ 2e-4`.
+
+**m_inf(β).** Among accepted widths, the largest `W` with `W·m ≥ 8`. Any available `W`, not only `{16,32,64,128}`. If none, that beta has no `m_inf`. `ζ = m_inf·P`.
+
+A **FAIL** needs a decisive violation of an accepted number. A **PASS** needs every registered input. Incomplete ladders or undefined gaps stay **UNRESOLVED**.
+
+**E1a.** For every `β` in `{0.1, 0.2, 0.3}`, and any other present `β ≤ 0.3` that has the convergence pair, all four `W` in `{16,32,64,128}` must be accepted and `|m − s| / |s| ≤ 0.02`, where `s = −ln(β/3) − 2β/3 + β²/15`. The full ladder must be present. An extra `β ≤ 0.3` with no convergence pair is ignored. An accepted gap outside 2% is a **FAIL**.
+
+**E1b.** On the top rung only, `λ1`, `λ2`, and `λ3` are the three eigenvalues below the largest. The spread is `(max−min) / max(|λ1|,|λ2|,|λ3|)`, and it must be `≤ 1e-6`. All three zero counts as spread 0. Every registered E1 beta and every `W` in `{16,32,64,128}` is required. A measured spread above `1e-6` is a **FAIL**.
+
+**E1c.** `ξ = 0.0125 · e^{2πβ} / (2πβ) · (1 − 0.091/β)`. For `β` in `{1.2, 1.3, 1.4, 1.5, 1.6}`, every grid `W` must be accepted. Where `W·m ≥ 8`, the product `m·ξ` must lie in `[1, 2]`. At fixed `W`, products must strictly decrease as `β` increases. **PASS** also requires the full ladder, at least one qualifying width for every registered beta, and at least one width shared by two betas. A product outside `[1, 2]`, or a rise with `β`, is a **FAIL**.
+
+**E1d.** For each `β` in `{1.4, 1.5, 1.6, 1.7, 1.8}`, take accepted widths and start at the smallest `W` with `W·m > 1`. From there through every larger accepted `W`, `m` must strictly decrease, and the tail must contain at least two widths. All four grid widths must be accepted and the ladder complete. An increase on an incomplete set is still a **FAIL**.
+
+**E2a.** Window `3 ≤ ζ ≤ 8`, and only `P ≥ 32`. `ln κ` is interpolated linearly in `ζ` between the nearest positive converged samples. There is no extrapolation. A sample within `1e-6` of the target is an exact hit. Several positive hits are combined by the geometric mean. A nonpositive sample is not crossed by the interpolant. Two curves agree when every `κ > 0` and `(max−min)/max ≤ 0.10`. The tested `ζ` values are 3, 8, and every sample inside the window. **PASS** requires at least two `P` whose interpolant is defined at both 3 and 8, no nonpositive sample inside the window, every matched comparison inside 10%, and the full ladder on every beta that supplies a window point. A disagreement is a **FAIL**. Duplicate `ζ` at one `P`, inside the window, whose kappas differ by more than 10% is a **FAIL**.
+
+**E2b.** For each `P ≥ 32`, `ζ*_d` is the first downward crossing of `1/d` as `ζ` increases. An exact hit `κ = 1/d` wins at the smallest such `ζ`. Otherwise the first adjacent pair with `κ_left > 1/d > κ_right`, both positive, is interpolated in `ln κ`. Upward crossings are ignored. `ζ*_45` must lie in `[5, 8]` and `ζ*_80` in `[5.5, 9]`. **PASS** requires at least one value for each `d`, every computed value inside its interval, and the full ladder. A `P` that never brackets the threshold does not veto a **PASS**. A value outside the interval is a **FAIL**.
+
+**E2c.** At every converged sample with `ζ ≥ 5`, any `P`: `6 e^{−ζ} ≥ κ/2`. The inequality is applied to the samples, not to the interpolant. A nonpositive `κ` satisfies it. **PASS** requires at least one such sample and the full ladder.
+
+**E2d.** O(2) at `β = 1.5`. For every `P` in `[8, 256]` where the top rung can form kappa, that kappa must converge. Each converged value must be `≥ 0.1` and `≥ 1/45`. For the converged `P ≥ 32`, `(max−min)/max ≤ 0.20`. A single such `P` has variation 0. **PASS** also requires at least one `P` in range, at least one `P ≥ 32`, and the full O(2) ladder. `P` outside `[8, 256]` is ignored. A converged value below either floor, or a variation above 20% on the converged subset, is a **FAIL**. A kappa that does not converge is **UNRESOLVED**, unless some other converged kappa already fails.
