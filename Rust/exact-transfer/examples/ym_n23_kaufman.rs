@@ -41,7 +41,16 @@ fn log_bracket(m: usize, g: &[f64]) -> (f64, f64) {
         else { a3 += c - y; a4 += s - y; s4 *= sg; }
     }
     // even terms carry exp(sum_even y - lin) relative to lin
-    let even_lin: f64 = g.iter().enumerate().filter(|(j, _)| j % 2 == 0).map(|(_, &gk)| mf * gk / 2.0).sum::<f64>() - lin;
+    // Pairwise differences of neighboring momenta with Neumaier summation. The first version took the
+    // difference of two sums of size ~1e7 at p = 4096 and lost about 1e-8 (found against Grok's oracle).
+    let (mut even_lin, mut comp) = (0.0f64, 0.0f64);
+    for r in 0..g.len() / 2 {
+        let v = mf * (g[2 * r] - g[2 * r + 1]) / 2.0;
+        let t = even_lin + v;
+        comp += if even_lin.abs() >= v.abs() { (even_lin - t) + v } else { (v - t) + even_lin };
+        even_lin = t;
+    }
+    let even_lin = even_lin + comp;
     let sg = 1.0;
     terms.push((a1, 1.0)); terms.push((a2, sg * s2)); terms.push((a3 + even_lin, 1.0)); terms.push((a4 + even_lin, sg * s4));
     let mx = terms.iter().map(|t| t.0).fold(f64::NEG_INFINITY, f64::max);

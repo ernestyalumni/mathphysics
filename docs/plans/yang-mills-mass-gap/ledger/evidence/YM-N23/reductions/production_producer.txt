@@ -1,0 +1,170 @@
+# YM-N23 producer reducer
+E1 beta 0.1    W  16 m_M ladder [2.50896 2.50896 2.50896 2.56273 2.56265] m_C(top) 2.56270 converged true M~C true maxdisc(top) 3.94e-8
+   E1a check beta 0.1 W 16: m 2.56265 SC 3.33520 not ok
+E1 beta 0.1    W  32 m_M ladder [1.25448 1.25448 1.25448 1.28138 1.28137] m_C(top) 1.28137 converged true M~C true maxdisc(top) 3.94e-8
+   E1a check beta 0.1 W 32: m 1.28137 SC 3.33520 not ok
+E1 beta 0.1    W  64 m_M ladder [0.62724 0.62724 0.62724 0.64069 0.64069] m_C(top) 0.64069 converged true M~C true maxdisc(top) 3.94e-8
+   E1a check beta 0.1 W 64: m 0.64069 SC 3.33520 not ok
+E1 beta 0.1    W 128 m_M ladder [0.31362 0.31362 0.31362 0.32035 0.32034] m_C(top) 0.32034 converged true M~C true maxdisc(top) 3.94e-8
+   E1a check beta 0.1 W 128: m 0.32034 SC 3.33520 not ok
+E1 beta 0.2    W  16 m_M ladder [1.98793 1.98792 1.98792 2.56896 2.56896] m_C(top) 2.56897 converged true M~C true maxdisc(top) 2.14e-6
+   E1a check beta 0.2 W 16: m 2.56896 SC 2.57738 ok
+E1 beta 0.2    W  32 m_M ladder [0.99397 0.99397 0.99397 1.28449 1.28449] m_C(top) 1.28449 converged true M~C true maxdisc(top) 2.14e-6
+   E1a check beta 0.2 W 32: m 1.28449 SC 2.57738 not ok
+E1 beta 0.2    W  64 m_M ladder [0.49699 0.49699 0.49699 0.64225 0.64225] m_C(top) 0.64225 converged true M~C true maxdisc(top) 2.14e-6
+   E1a check beta 0.2 W 64: m 0.64225 SC 2.57738 not ok
+E1 beta 0.2    W 128 m_M ladder [0.24850 0.24850 0.24850 0.32113 0.32113] m_C(top) 0.32113 converged true M~C true maxdisc(top) 2.14e-6
+   E1a check beta 0.2 W 128: m 0.32113 SC 2.57738 not ok
+E1 beta 0.3    W  16 m_M ladder [1.68195 1.68190 1.68190 2.13464 2.13464] m_C(top) 2.13736 converged true M~C true maxdisc(top) 1.84e-5
+   E1a check beta 0.3 W 16: m 2.13464 SC 2.10859 ok
+E1 beta 0.3    W  32 m_M ladder [0.84102 0.84099 0.84099 1.08072 1.08072] m_C(top) 1.08072 converged true M~C true maxdisc(top) 1.84e-5
+   E1a check beta 0.3 W 32: m 1.08072 SC 2.10859 not ok
+E1 beta 0.3    W  64 m_M ladder [0.42053 0.42051 0.42051 0.54038 0.54038] m_C(top) 0.54038 converged true M~C true maxdisc(top) 1.84e-5
+   E1a check beta 0.3 W 64: m 0.54038 SC 2.10859 not ok
+E1 beta 0.3    W 128 m_M ladder [0.21027 0.21027 0.21027 0.27020 0.27020] m_C(top) 0.27020 converged true M~C true maxdisc(top) 1.84e-5
+   E1a check beta 0.3 W 128: m 0.27020 SC 2.10859 not ok
+E1 beta 0.5    W  16 m_M ladder [1.29369 1.29290 1.29290 1.50920 1.50920] m_C(top) 1.50815 converged true M~C true maxdisc(top) 3.25e-4
+E1 beta 0.5    W  32 m_M ladder [0.64715 0.64675 0.64675 0.82273 0.82273] m_C(top) 0.82273 converged true M~C true maxdisc(top) 3.25e-4
+E1 beta 0.5    W  64 m_M ladder [0.32372 0.32353 0.32353 0.41151 0.41151] m_C(top) 0.41151 converged true M~C true maxdisc(top) 3.25e-4
+E1 beta 0.5    W 128 m_M ladder [0.16194 0.16184 0.16184 0.20583 0.20583] m_C(top) 0.20583 converged true M~C true maxdisc(top) 3.25e-4
+E1 beta 0.8    W  16 m_M ladder [0.86829 0.86797 0.86797 0.87113 0.87113] m_C(top) 0.85733 converged true M~C false maxdisc(top) 4.89e-3
+E1 beta 0.8    W  32 m_M ladder [0.46982 0.46546 0.46546 0.58716 0.58716] m_C(top) 0.58716 converged true M~C true maxdisc(top) 4.89e-3
+E1 beta 0.8    W  64 m_M ladder [0.23597 0.23378 0.23378 0.29465 0.29465] m_C(top) 0.29465 converged true M~C true maxdisc(top) 4.89e-3
+E1 beta 0.8    W 128 m_M ladder [0.11851 0.11742 0.11742 0.14786 0.14786] m_C(top) 0.14786 converged true M~C true maxdisc(top) 4.89e-3
+E1 beta 1      W  16 m_M ladder [0.55472 0.55416 0.55416 0.55387 0.55387] m_C(top) 0.55056 converged true M~C true maxdisc(top) 1.42e-2
+E1 beta 1      W  32 m_M ladder [0.38769 0.41914 0.41914 0.47363 0.47363] m_C(top) 0.47365 converged true M~C true maxdisc(top) 1.42e-2
+E1 beta 1      W  64 m_M ladder [0.19661 0.19083 0.19083 0.23964 0.23964] m_C(top) 0.23964 converged true M~C true maxdisc(top) 1.42e-2
+E1 beta 1      W 128 m_M ladder [0.09969 0.09678 0.09678 0.12123 0.12123] m_C(top) 0.12123 converged true M~C true maxdisc(top) 1.42e-2
+E1 beta 1.2    W  16 m_M ladder [0.31579 0.31486 0.31486 0.31655 0.31655] m_C(top) 0.31432 converged true M~C true maxdisc(top) 3.25e-2
+E1 beta 1.2    W  32 m_M ladder [0.32461 0.32183 0.32182 0.33049 0.33049] m_C(top) 0.32873 converged true M~C true maxdisc(top) 3.25e-2
+E1 beta 1.2    W  64 m_M ladder [0.16950 0.18620 0.18619 0.19684 0.19684] m_C(top) 0.19685 converged true M~C true maxdisc(top) 3.25e-2
+E1 beta 1.2    W 128 m_M ladder [0.08788 0.09396 0.09210 0.10163 0.10163] m_C(top) 0.10163 converged true M~C true maxdisc(top) 3.25e-2
+E1 beta 1.3    W  16 m_M ladder [0.22964 0.22648 0.22648 0.22573 0.22573] m_C(top) 0.22506 converged true M~C true maxdisc(top) 4.56e-2
+E1 beta 1.3    W  32 m_M ladder [0.23195 0.22820 0.22819 0.22982 0.22982] m_C(top) 0.23334 converged true M~C false maxdisc(top) 4.56e-2
+E1 beta 1.3    W  64 m_M ladder [0.16039 0.17175 0.17175 0.18393 0.18393] m_C(top) 0.18586 converged true M~C false maxdisc(top) 4.56e-2
+E1 beta 1.3    W 128 m_M ladder [0.08468 0.08736 0.08736 0.09655 0.09655] m_C(top) 0.09655 converged true M~C true maxdisc(top) 4.56e-2
+E1 beta 1.4    W  16 m_M ladder [0.16091 0.15926 0.15925 0.16007 0.16007] m_C(top) 0.15976 converged true M~C true maxdisc(top) 6.63e-2
+E1 beta 1.4    W  32 m_M ladder [0.15270 0.15013 0.15012 0.15018 0.15018] m_C(top) 0.15237 converged true M~C false maxdisc(top) 6.63e-2
+E1 beta 1.4    W  64 m_M ladder [0.14919 0.15917 0.15916 0.15792 0.15792] m_C(top) 0.16399 converged true M~C false maxdisc(top) 6.63e-2
+E1 beta 1.4    W 128 m_M ladder [0.08089 0.08149 0.08148 0.09463 0.09463] m_C(top) 0.09465 converged true M~C true maxdisc(top) 6.63e-2
+E1 beta 1.5    W  16 m_M ladder [0.11641 0.11578 0.11576 0.11648 0.11648] m_C(top) 0.11767 converged true M~C false maxdisc(top) 9.23e-2
+E1 beta 1.5    W  32 m_M ladder [0.10003 0.09747 0.09745 0.09752 0.09752] m_C(top) 0.09967 converged true M~C false maxdisc(top) 9.23e-2
+E1 beta 1.5    W  64 m_M ladder [0.10207 0.10961 0.10958 0.09802 0.09802] m_C(top) 0.10455 converged true M~C false maxdisc(top) 9.23e-2
+E1 beta 1.5    W 128 m_M ladder [0.07694 0.07530 0.07529 0.09000 0.09000] m_C(top) 0.08999 converged true M~C true maxdisc(top) 9.23e-2
+E1 beta 1.6    W  16 m_M ladder [0.08972 0.08949 0.08945 0.09060 0.09060] m_C(top) 0.09199 converged true M~C false maxdisc(top) 1.13e-1
+E1 beta 1.6    W  32 m_M ladder [0.06864 0.06376 0.06372 0.06552 0.06552] m_C(top) 0.06770 converged true M~C false maxdisc(top) 1.13e-1
+E1 beta 1.6    W  64 m_M ladder [0.06457 0.05741 0.05736 0.05860 0.05860] m_C(top) 0.06211 converged true M~C false maxdisc(top) 1.13e-1
+E1 beta 1.6    W 128 m_M ladder [0.06827 0.06293 0.06289 0.06320 0.06320] m_C(top) 0.06948 converged true M~C false maxdisc(top) 1.13e-1
+E1 beta 1.7    W  16 m_M ladder [0.07368 0.07345 0.07339 0.07442 0.07442] m_C(top) 0.07599 converged true M~C false maxdisc(top) 1.32e-1
+E1 beta 1.7    W  32 m_M ladder [0.04980 0.04635 0.04631 0.04800 0.04800] m_C(top) 0.05053 converged true M~C false maxdisc(top) 1.32e-1
+E1 beta 1.7    W  64 m_M ladder [0.04240 0.03447 0.03442 0.03671 0.03671] m_C(top) 0.03975 converged true M~C false maxdisc(top) 1.32e-1
+E1 beta 1.7    W 128 m_M ladder [0.04312 0.03303 0.03296 0.03619 0.03619] m_C(top) 0.04027 converged true M~C false maxdisc(top) 1.32e-1
+E1 beta 1.8    W  16 m_M ladder [0.06235 0.06324 0.06315 0.06427 0.06427] m_C(top) 0.06596 converged true M~C false maxdisc(top) 1.39e-1
+E1 beta 1.8    W  32 m_M ladder [0.03946 0.03734 0.03728 0.03897 0.03897] m_C(top) 0.04146 converged true M~C false maxdisc(top) 1.39e-1
+E1 beta 1.8    W  64 m_M ladder [0.03078 0.02421 0.02415 0.02638 0.02638] m_C(top) 0.02918 converged true M~C false maxdisc(top) 1.39e-1
+E1 beta 1.8    W 128 m_M ladder [0.03304 0.01968 0.01961 0.02292 0.02292] m_C(top) 0.02581 converged true M~C false maxdisc(top) 1.39e-1
+VERDICT E1a FAIL (12 checks)
+VERDICT E1b FAIL (32 converged points; failures ["0.1/16", "0.1/32", "0.1/64", "0.1/128", "0.2/16", "0.2/32", "0.2/64", "0.2/128", "0.3/32", "0.3/64", "0.3/128", "0.5/32", "0.5/64", "0.5/128", "0.8/32", "0.8/64", "0.8/128", "1/32", "1/64", "1/128", "1.2/64", "1.2/128", "1.3/128", "1.4/128", "1.5/128"])
+VERDICT E1c FAIL values [(1.2, 0.2929564479121818), (1.3, 0.48459908482150593), (1.4, 0.8312181839297735), (1.5, 1.3894753398086472)]
+VERDICT E1d data [(1.4, [(16, 0.16007154789577854), (128, 0.09463407136279418)])]
+E2 beta 0.1    P   2 kappa top 2.664847e-2 prev 2.664847e-2 converged true m_inf 0.32034
+E2 beta 0.1    P   4 kappa top 5.989038e-5 prev 5.989038e-5 converged true m_inf 0.32034
+E2 beta 0.1    P   8 kappa top 1.547167e-10 prev 1.547231e-10 converged true m_inf 0.32034
+E2 beta 0.1    P  16 kappa top 4.440892e-16 prev 1.065814e-14 converged true m_inf 0.32034
+E2 beta 0.1    P  32 kappa top -3.552714e-15 prev 3.552714e-15 converged true m_inf 0.32034
+E2 beta 0.1    P  64 kappa top -7.105427e-15 prev -7.105427e-15 converged true m_inf 0.32034
+E2 beta 0.1    P 128 kappa top 0.000000e0 prev 0.000000e0 converged true m_inf 0.32034
+E2 beta 0.2    P   2 kappa top 1.063548e-1 prev 1.063548e-1 converged true m_inf 0.32113
+E2 beta 0.2    P   4 kappa top 9.883361e-4 prev 9.883361e-4 converged true m_inf 0.32113
+E2 beta 0.2    P   8 kappa top 4.631711e-8 prev 4.631711e-8 converged true m_inf 0.32113
+E2 beta 0.2    P  16 kappa top 0.000000e0 prev -1.776357e-15 converged true m_inf 0.32113
+E2 beta 0.2    P  32 kappa top -3.552714e-14 prev -2.842171e-14 converged true m_inf 0.32113
+E2 beta 0.2    P  64 kappa top 0.000000e0 prev -2.842171e-14 converged true m_inf 0.32113
+E2 beta 0.2    P 128 kappa top 0.000000e0 prev 0.000000e0 converged true m_inf 0.32113
+E2 beta 0.3    P   2 kappa top 2.382376e-1 prev 2.382376e-1 converged true m_inf 0.27020
+E2 beta 0.3    P   4 kappa top 5.253331e-3 prev 5.253331e-3 converged true m_inf 0.27020
+E2 beta 0.3    P   8 kappa top 1.494754e-6 prev 1.494754e-6 converged true m_inf 0.27020
+E2 beta 0.3    P  16 kappa top 6.039613e-14 prev 8.171241e-14 converged true m_inf 0.27020
+E2 beta 0.3    P  32 kappa top 1.421085e-14 prev 1.421085e-14 converged true m_inf 0.27020
+E2 beta 0.3    P  64 kappa top 5.684342e-14 prev 0.000000e0 converged true m_inf 0.27020
+E2 beta 0.3    P 128 kappa top 0.000000e0 prev 0.000000e0 converged true m_inf 0.27020
+E2 beta 0.5    P   2 kappa top 6.481044e-1 prev 6.481044e-1 converged true m_inf 0.20583
+E2 beta 0.5    P   4 kappa top 4.634293e-2 prev 4.634293e-2 converged true m_inf 0.20583
+E2 beta 0.5    P   8 kappa top 1.575659e-4 prev 1.575659e-4 converged true m_inf 0.20583
+E2 beta 0.5    P  16 kappa top 9.929977e-10 prev 9.929835e-10 converged true m_inf 0.20583
+E2 beta 0.5    P  32 kappa top 1.205080e-10 prev 1.205649e-10 converged true m_inf 0.20583
+E2 beta 0.5    P  64 kappa top 1.195986e-10 prev 1.195986e-10 converged true m_inf 0.20583
+E2 beta 0.5    P 128 kappa top 1.191438e-10 prev 1.182343e-10 converged true m_inf 0.20583
+E2 beta 0.8    P   2 kappa top 1.503557e0 prev 1.503557e0 converged true m_inf 0.14786
+E2 beta 0.8    P   4 kappa top 3.704142e-1 prev 3.704142e-1 converged true m_inf 0.14786
+E2 beta 0.8    P   8 kappa top 1.579266e-2 prev 1.579266e-2 converged true m_inf 0.14786
+E2 beta 0.8    P  16 kappa top 1.749702e-5 prev 1.749702e-5 converged true m_inf 0.14786
+E2 beta 0.8    P  32 kappa top 2.245908e-7 prev 2.245910e-7 converged true m_inf 0.14786
+E2 beta 0.8    P  64 kappa top 2.102543e-7 prev 2.102538e-7 converged true m_inf 0.14786
+E2 beta 0.8    P 128 kappa top 1.968783e-7 prev 1.968783e-7 converged true m_inf 0.14786
+E2 beta 1      P   2 kappa top 2.045801e0 prev 2.045798e0 converged true m_inf 0.12123
+E2 beta 1      P   4 kappa top 9.295475e-1 prev 9.295475e-1 converged true m_inf 0.12123
+E2 beta 1      P   8 kappa top 1.409600e-1 prev 1.409600e-1 converged true m_inf 0.12123
+E2 beta 1      P  16 kappa top 2.165931e-3 prev 2.165931e-3 converged true m_inf 0.12123
+E2 beta 1      P  32 kappa top 8.460394e-6 prev 8.460394e-6 converged true m_inf 0.12123
+E2 beta 1      P  64 kappa top 6.975230e-6 prev 6.975230e-6 converged true m_inf 0.12123
+E2 beta 1      P 128 kappa top 5.894723e-6 prev 5.894723e-6 converged true m_inf 0.12123
+E2 beta 1.2    P   2 kappa top 2.445791e0 prev 2.445773e0 converged true m_inf 0.10163
+E2 beta 1.2    P   4 kappa top 1.639594e0 prev 1.639594e0 converged true m_inf 0.10163
+E2 beta 1.2    P   8 kappa top 6.801690e-1 prev 6.801690e-1 converged true m_inf 0.10163
+E2 beta 1.2    P  16 kappa top 7.363649e-2 prev 7.363648e-2 converged true m_inf 0.10163
+E2 beta 1.2    P  32 kappa top 5.475659e-4 prev 5.475658e-4 converged true m_inf 0.10163
+E2 beta 1.2    P  64 kappa top 1.045102e-4 prev 1.045102e-4 converged true m_inf 0.10163
+E2 beta 1.2    P 128 kappa top 7.340222e-5 prev 7.340223e-5 converged true m_inf 0.10163
+E2 beta 1.3    P   2 kappa top 2.596144e0 prev 2.596103e0 converged true m_inf 0.09655
+E2 beta 1.3    P   4 kappa top 1.932945e0 prev 1.932945e0 converged true m_inf 0.09655
+E2 beta 1.3    P   8 kappa top 1.141204e0 prev 1.141203e0 converged true m_inf 0.09655
+E2 beta 1.3    P  16 kappa top 2.755471e-1 prev 2.755469e-1 converged true m_inf 0.09655
+E2 beta 1.3    P  32 kappa top 8.871288e-3 prev 8.871281e-3 converged true m_inf 0.09655
+E2 beta 1.3    P  64 kappa top 2.632890e-4 prev 2.632890e-4 converged true m_inf 0.09655
+E2 beta 1.3    P 128 kappa top 1.711205e-4 prev 1.711205e-4 converged true m_inf 0.09655
+E2 beta 1.4    P   2 kappa top 2.722698e0 prev 2.722618e0 converged true m_inf 0.09463
+E2 beta 1.4    P   4 kappa top 2.159604e0 prev 2.159603e0 converged true m_inf 0.09463
+E2 beta 1.4    P   8 kappa top 1.592971e0 prev 1.592970e0 converged true m_inf 0.09463
+E2 beta 1.4    P  16 kappa top 7.303525e-1 prev 7.303518e-1 converged true m_inf 0.09463
+E2 beta 1.4    P  32 kappa top 8.950610e-2 prev 8.950592e-2 converged true m_inf 0.09463
+E2 beta 1.4    P  64 kappa top 1.132328e-3 prev 1.132325e-3 converged true m_inf 0.09463
+E2 beta 1.4    P 128 kappa top 3.524237e-4 prev 3.524236e-4 converged true m_inf 0.09463
+E2 beta 1.5    P   2 kappa top 2.830919e0 prev 2.830770e0 converged true m_inf 0.09000
+E2 beta 1.5    P   4 kappa top 2.333134e0 prev 2.333130e0 converged true m_inf 0.09000
+E2 beta 1.5    P   8 kappa top 1.941550e0 prev 1.941547e0 converged true m_inf 0.09000
+E2 beta 1.5    P  16 kappa top 1.345717e0 prev 1.345713e0 converged true m_inf 0.09000
+E2 beta 1.5    P  32 kappa top 4.338227e-1 prev 4.338192e-1 converged true m_inf 0.09000
+E2 beta 1.5    P  64 kappa top 2.391395e-2 prev 2.391357e-2 converged true m_inf 0.09000
+E2 beta 1.5    P 128 kappa top 1.122910e-3 prev 1.122902e-3 converged true m_inf 0.09000
+E2 beta 1.6    P   2 kappa top 2.926952e0 prev 2.926693e0 converged true m_inf -
+E2 beta 1.6    P   4 kappa top 2.479409e0 prev 2.479399e0 converged true m_inf -
+E2 beta 1.6    P   8 kappa top 2.176890e0 prev 2.176883e0 converged true m_inf -
+E2 beta 1.6    P  16 kappa top 1.825965e0 prev 1.825957e0 converged true m_inf -
+E2 beta 1.6    P  32 kappa top 1.123410e0 prev 1.123398e0 converged true m_inf -
+E2 beta 1.6    P  64 kappa top 2.482485e-1 prev 2.482419e-1 converged true m_inf -
+E2 beta 1.6    P 128 kappa top 7.408011e-3 prev 7.407696e-3 converged true m_inf -
+E2 beta 1.7    P   2 kappa top 3.013334e0 prev 3.012906e0 converged true m_inf -
+E2 beta 1.7    P   4 kappa top 2.602853e0 prev 2.602830e0 converged true m_inf -
+E2 beta 1.7    P   8 kappa top 2.343050e0 prev 2.343037e0 converged true m_inf -
+E2 beta 1.7    P  16 kappa top 2.138860e0 prev 2.138846e0 converged true m_inf -
+E2 beta 1.7    P  32 kappa top 1.760167e0 prev 1.760146e0 converged true m_inf -
+E2 beta 1.7    P  64 kappa top 9.069375e-1 prev 9.069052e-1 converged true m_inf -
+E2 beta 1.7    P 128 kappa top 1.136199e-1 prev 1.136102e-1 converged true m_inf -
+E2 beta 1.8    P   2 kappa top 3.092211e0 prev 3.091536e0 converged true m_inf -
+E2 beta 1.8    P   4 kappa top 2.708328e0 prev 2.708286e0 converged true m_inf -
+E2 beta 1.8    P   8 kappa top 2.493384e0 prev 2.493356e0 converged true m_inf -
+E2 beta 1.8    P  16 kappa top 2.340139e0 prev 2.340112e0 converged true m_inf -
+E2 beta 1.8    P  32 kappa top 2.127580e0 prev 2.127546e0 converged true m_inf -
+E2 beta 1.8    P  64 kappa top 1.612992e0 prev 1.612928e0 converged true m_inf -
+E2 beta 1.8    P 128 kappa top 5.385764e-1 prev 5.385113e-1 converged true m_inf -
+VERDICT E2a data [(0.5, 32, 6.5866494974572225, 1.20508047984913e-10), (0.8, 32, 4.731564885025772, 2.2459084902948234e-7), (1.0, 32, 3.8792446170801824, 8.460393701170688e-6), (1.0, 64, 7.758489234160365, 6.975230462558102e-6), (1.2, 32, 3.2520004092650114, 0.0005475658904288139), (1.2, 64, 6.504000818530023, 0.0001045101998897735), (1.3, 32, 3.08947230957794, 0.008871288480349904), (1.3, 64, 6.17894461915588, 0.00026328897729399614), (1.4, 32, 3.028290283609414, 0.08950609856128722), (1.4, 64, 6.056580567218828, 0.0011323279668431496), (1.5, 64, 5.7602739220434565, 0.023913952418297413)]
+VERDICT E2b zeta*_45 1.032 (registered range [5,8])
+VERDICT E2b zeta*_80 1.052 (registered range [5.5,9])
+VERDICT E2c FAIL on 26 points
+E2d P   8 kappa ladder [1.90311 1.89467 1.89468 1.89392 1.89392] converged true maxdisc(top) 8.68e-2
+E2d P  16 kappa ladder [1.90585 1.89026 1.89026 1.88681 1.88681] converged true maxdisc(top) 8.68e-2
+E2d P  32 kappa ladder [1.93124 1.90160 1.90161 1.89130 1.89130] converged true maxdisc(top) 8.68e-2
+E2d P  64 kappa ladder [1.98002 1.92965 1.92966 1.90505 1.90505] converged true maxdisc(top) 8.68e-2
+E2d P 128 kappa ladder [2.04705 1.97373 1.97374 1.93359 1.93359] converged true maxdisc(top) 8.68e-2
+VERDICT E2d PASS
