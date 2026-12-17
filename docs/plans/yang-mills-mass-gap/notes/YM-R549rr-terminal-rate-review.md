@@ -129,6 +129,49 @@ coordinate has error \(\epsilon_n/(1+\epsilon_n)\).
 The abstract bounded inverse and qualitative Cauchy
 properties alone permit every such speed.
 
+## 4. The two estimates below the fixed-input comparison
+
+The next layer separates a countable summation from the
+finite collection of comparisons needed for a prescribed tolerance.
+
+- In `lean/YM/FullVolume/Rank/Stitch.lean`, lines 104–130, `Boutique.linters` compares
+  main, regular, and forced columns one at a time. The common
+  unit column is exactly fixed at lines 108–121. The other
+  main columns use `graces`, the regular columns use
+  `perfume`, and the forced columns use `verdun`.
+  The summable dominating budgets used at lines 124–130
+  come from `dolls` (lines 63–77), with the main term
+  finite and the remaining budgets taken from the regular
+  and forced bounds of the fixed input.
+- `lean/YM/FullVolume/Rank/Wind.lean`, lines 27–49, shows explicitly how to turn
+  this into an estimate. Write \(w_j\) for a common
+  dominating budget of both components at column \(j\).
+  For a finite set \(J\), give the difference at each
+  retained column a certified cost \(\delta_j(n,n')\).
+  The upper bound on the remerged remainder is then
+  \[
+       \sum_{j\in J}\delta_j(n,n')+
+                       2\sum_{j\notin J}w_j .
+  \]
+  The coefficient error has the same triangle-inequality
+  bound if the retained costs also cover the coefficient
+  norm. The factor two pays each omitted component once.
+  A numerical tail estimate and a finite list of
+  two-cutoff comparisons therefore suffice to make the
+  summation effective. A plain summability assertion
+  provides no computable choice of the finite set.
+- The nontrivial column comparisons pass through
+  `Boutique.brioche` in `lean/YM/FullVolume/Rank/Brunch.lean`, lines 47–64. It uses
+  `Boutique.micro` in `lean/YM/FullVolume/Rank/Lyrics.lean`, lines 82–105. The latter calls
+  `Umbra.spanV (FullVolume/Umbra/Bale.lean:62–76)` for the regular component and `Umbra.backdrop (FullVolume/Umbra/Liner.lean:46–61)`
+  for the two real parts of the forced contribution.
+  This splits the remaining analytic work into effective
+  local activity comparisons and effective forced-slot
+  comparisons, before the known summation and inverse
+  steps. The displayed source contracts summarize
+  convergence through `SeatE.cost` and `Credit` rather
+  than providing numerical two-cutoff envelopes.
+
 ## Resume here
 
 For the fixed-period cutoff error, start with a numerical
