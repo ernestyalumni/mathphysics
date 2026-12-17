@@ -1004,6 +1004,37 @@ fn averaged_ratio(
                 den_tr += scale * (2.0 * vg * vg + 4.0 * m2 * vg);
             }
         }
+        // Standard errors of the two second-order ratios when a class was sampled.
+        let mut var_sq = 0.0f64;
+        let mut var_tr = 0.0f64;
+        for (mult, n_r, gs, ds) in &data {
+            let s = gs.len();
+            if s < *n_r && s > 1 {
+                let sf = s as f64;
+                let fpc = 1.0 - sf / *n_r as f64;
+                let spread = |e: Vec<f64>| {
+                    let mean = e.iter().sum::<f64>() / sf;
+                    e.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>() / (sf - 1.0)
+                };
+                let e_sq: Vec<f64> = (0..s).map(|i| ds[i] * ds[i] - (num_sq / den_sq) * gs[i] * gs[i]).collect();
+                let e_tr: Vec<f64> = (0..s)
+                    .map(|i| {
+                        let m2 = (sigma2 - gs[i]).max(0.0);
+                        2.0 * ds[i] * ds[i] + 4.0 * m2 * ds[i] - (num_tr / den_tr) * (2.0 * gs[i] * gs[i] + 4.0 * m2 * gs[i])
+                    })
+                    .collect();
+                let weight = mult * *n_r as f64;
+                var_sq += weight * weight * spread(e_sq) / sf * fpc;
+                var_tr += weight * weight * spread(e_tr) / sf * fpc;
+            }
+        }
+        if var_sq > 0.0 || var_tr > 0.0 {
+            println!(
+                " second order, sampled: standard errors {:.1e} (centered squares) and {:.1e} (squares F_P^2)",
+                var_sq.sqrt() / den_sq,
+                var_tr.sqrt() / den_tr
+            );
+        }
         println!(
             " second order: unconditional Var(F_P) = {:.12e} (CG {} iterations, residual {:.2e}); centered squares: sum (V_G - V_F)^2 / sum V_G^2 = {:.12}; squares F_P^2: ratio = {:.12}",
             sigma2,
@@ -1140,8 +1171,30 @@ fn run_case(
     secs / singles.len().max(1) as f64
 }
 
+/// Sample size per representative class for the n' = 8 mode.
+const SAMPLE_SIZE_N8: usize = 120;
+
 fn main() {
     let t_start = Instant::now();
+    if std::env::args().any(|a| a == "n8") {
+        // Added by the lead researcher: class-averaged ratios at n' = 8 on 20^4, from a sample.
+        println!(
+            "YM-AX1 free field, d = 4, n' = 8, N = 20: class-averaged one-plaquette ratios from a sample of {} plaquettes of R per representative class (uniform, without replacement, fixed seed)",
+            SAMPLE_SIZE_N8
+        );
+        let lat20 = Lattice::new(4, 20);
+        let mut tally = Tally::new();
+        let out = averaged_ratio(&lat20, 8, &class_reps(4), Some(SAMPLE_SIZE_N8), &mut tally);
+        println!(
+            " d=4 n'=8: ratio(8) = {:.6} +- {:.1e} (sample estimate, delta method with finite-population correction); n' * ratio = {:.4}; time {:.0} s",
+            out.ratio,
+            out.se,
+            8.0 * out.ratio,
+            out.seconds
+        );
+        println!(" {}", tally.cg_line());
+        return;
+    }
     println!("YM-AX1 Gaussian cube test: free lattice gauge field, cube-conditional variances of coarse plaquette fluxes");
     println!("Density exp(-Q/2), Q = sum of f^2 over plaquettes; block side 2; V_F = variance given all links outside V'; V_G = variance given all coarse links not in T; lambda = 1 - V_F/V_G.");
     println!("Solver: conjugate gradients from zero, matrix-free, stop at relative residual 1e-11 or 20000 iterations; the residual printed is the true one, |b - M x|/|b|.");
