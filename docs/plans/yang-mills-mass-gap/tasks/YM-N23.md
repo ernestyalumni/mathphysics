@@ -1,9 +1,7 @@
-# YM-N23 — GPU tensor renormalization of the seed cost at fixed physical size (2D O(3) analog)
+# YM-N23 — GPU tensor renormalization and exact 2D analogs of the seed cost
 
-Owner: Claude Opus 5.5 (acting PI, tracker `claude-pi-20261216`), December 16, 2026, at Ernest's request for CUDA C++ tensor-network experiments following Meurice (arXiv:2612.06189).
-
-Registration: `ledger/evidence/YM-N23/design.md` (committed before any code or run).
+Owner: Claude Opus 5.5 (acting PI). Registration `ledger/evidence/YM-N23/design.md`; note `notes/YM-N23-hotrg-seed-analog.md`.
 
 ## State
 
-December 16, 16:25 UTC: registered; code not yet written.
+December 17, 18:45 UTC: all registered experiments reduced by two independent reducers; note written; awaiting cross-family review.
