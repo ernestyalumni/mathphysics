@@ -1,0 +1,94 @@
+## A. Geometry: coarse plaquettes of R as (touched, untouched) fine plaquettes
+  n' = 2, base (0, 0): |R| =  3, touched fine =   8; coarse plaquettes with 0,1,2,3 untouched: 1 0 2 0
+  n' = 2, base (1, 0): |R| =  4, touched fine =   8; coarse plaquettes with 0,1,2,3 untouched: 1 0 1 2
+  n' = 2, base (0, 1): |R| =  4, touched fine =   8; coarse plaquettes with 0,1,2,3 untouched: 1 0 1 2
+  n' = 2, base (1, 1): |R| =  4, touched fine =   8; coarse plaquettes with 0,1,2,3 untouched: 0 1 2 1
+  n' = 3, base (0, 0): |R| =  8, touched fine =  15; coarse plaquettes with 0,1,2,3 untouched: 1 0 4 3
+  n' = 3, base (1, 0): |R| =  6, touched fine =  15; coarse plaquettes with 0,1,2,3 untouched: 2 0 3 1
+  n' = 3, base (0, 1): |R| =  6, touched fine =  15; coarse plaquettes with 0,1,2,3 untouched: 2 0 3 1
+  n' = 3, base (1, 1): |R| =  4, touched fine =  15; coarse plaquettes with 0,1,2,3 untouched: 3 1 0 0
+  n' = 4, base (0, 0): |R| =  8, touched fine =  24; coarse plaquettes with 0,1,2,3 untouched: 4 0 4 0
+  n' = 4, base (1, 0): |R| =  9, touched fine =  24; coarse plaquettes with 0,1,2,3 untouched: 4 0 3 2
+  n' = 4, base (0, 1): |R| =  9, touched fine =  24; coarse plaquettes with 0,1,2,3 untouched: 4 0 3 2
+  n' = 4, base (1, 1): |R| =  9, touched fine =  24; coarse plaquettes with 0,1,2,3 untouched: 3 1 4 1
+  n' = 5, base (0, 0): |R| = 15, touched fine =  35; coarse plaquettes with 0,1,2,3 untouched: 4 0 8 3
+  n' = 5, base (1, 0): |R| = 12, touched fine =  35; coarse plaquettes with 0,1,2,3 untouched: 6 0 5 1
+  n' = 5, base (0, 1): |R| = 12, touched fine =  35; coarse plaquettes with 0,1,2,3 untouched: 6 0 5 1
+  n' = 5, base (1, 1): |R| =  9, touched fine =  35; coarse plaquettes with 0,1,2,3 untouched: 8 1 0 0
+  n' = 6, base (0, 0): |R| = 15, touched fine =  48; coarse plaquettes with 0,1,2,3 untouched: 9 0 6 0
+  n' = 6, base (1, 0): |R| = 16, touched fine =  48; coarse plaquettes with 0,1,2,3 untouched: 9 0 5 2
+  n' = 6, base (0, 1): |R| = 16, touched fine =  48; coarse plaquettes with 0,1,2,3 untouched: 9 0 5 2
+  n' = 6, base (1, 1): |R| = 16, touched fine =  48; coarse plaquettes with 0,1,2,3 untouched: 8 1 6 1
+  n' = 8, base (0, 0): |R| = 24, touched fine =  80; coarse plaquettes with 0,1,2,3 untouched: 16 0 8 0
+  n' = 8, base (1, 0): |R| = 25, touched fine =  80; coarse plaquettes with 0,1,2,3 untouched: 16 0 7 2
+  n' = 8, base (0, 1): |R| = 25, touched fine =  80; coarse plaquettes with 0,1,2,3 untouched: 16 0 7 2
+  n' = 8, base (1, 1): |R| = 25, touched fine =  80; coarse plaquettes with 0,1,2,3 untouched: 15 1 8 1
+  [pass] every touched fine plaquette lies in R; R is one component under shared links of T; each has a touched one
+
+## B. The reduction to (x_P, e_P), checked by enumeration of the fine plaquettes (n' = 2)
+  [pass] base (0, 0): enumerated law of (X, E) equals the product formula, tau = 1/2 and 9/10, z = +1 and -1
+  [pass] base (1, 0): enumerated law of (X, E) equals the product formula, tau = 1/2 and 9/10, z = +1 and -1
+  [pass] base (0, 1): enumerated law of (X, E) equals the product formula, tau = 1/2 and 9/10, z = +1 and -1
+  [pass] base (1, 1): enumerated law of (X, E) equals the product formula, tau = 1/2 and 9/10, z = +1 and -1
+
+## C. Haar refinement: fine plaquettes uniform given each coarse plaquette (n' = 2)
+  [pass] base (0, 0): the joint law of (X, Y) is a product, so rho = 0 exactly (coarse tilt 3/5, both z)
+  [pass] base (1, 0): the joint law of (X, Y) is a product, so rho = 0 exactly (coarse tilt 3/5, both z)
+  [pass] base (0, 1): the joint law of (X, Y) is a product, so rho = 0 exactly (coarse tilt 3/5, both z)
+  [pass] base (1, 1): the joint law of (X, Y) is a product, so rho = 0 exactly (coarse tilt 3/5, both z)
+
+## D. rho^2 for one cube: sup over z of the second singular value squared
+  columns: tau; then for each class of the base point: rho^2 (numerical) | max over P of the one-plaquette ratio (exact formula, no constraint)
+  n' = 2
+    tau =    1/100:  0.000000 | 0.000000  0.000100 | 0.000100  0.000100 | 0.000100  0.000100 | 0.000100
+    tau =     1/10:  0.000100 | 0.000100  0.010000 | 0.010000  0.010000 | 0.010000  0.010000 | 0.010000
+    tau =      1/2:  0.062257 | 0.058824  0.247817 | 0.247059  0.247817 | 0.247059  0.247094 | 0.247059
+    tau =     9/10:  0.458661 | 0.396172  0.718237 | 0.666393  0.718237 | 0.666393  0.680365 | 0.666393
+    tau =   99/100:  0.499596 | 0.489951  0.762476 | 0.742413  0.762476 | 0.742413  0.724644 | 0.742413
+    tau = 999/1000:  0.499996 | 0.499000  0.762912 | 0.749249  0.762912 | 0.749249  0.725093 | 0.749249
+    largest over the four classes at tau = 999/1000: 0.762912
+  n' = 3
+    tau =    1/100:  0.000100 | 0.000100  0.000100 | 0.000100  0.000100 | 0.000100  0.000000 | 0.000000
+    tau =     1/10:  0.010000 | 0.010000  0.010000 | 0.010000  0.010000 | 0.010000  0.000001 | 0.000001
+    tau =      1/2:  0.247059 | 0.247059  0.247059 | 0.247059  0.247059 | 0.247059  0.011765 | 0.011765
+    tau =     9/10:  0.695172 | 0.666393  0.670082 | 0.666393  0.670082 | 0.666393  0.170373 | 0.177292
+    tau =   99/100:  0.798062 | 0.742413  0.729368 | 0.742413  0.729368 | 0.742413  0.199677 | 0.242514
+    tau = 999/1000:  0.799445 | 0.749249  0.730095 | 0.749249  0.730095 | 0.749249  0.199997 | 0.249250
+    largest over the four classes at tau = 999/1000: 0.799445
+  n' = 4
+    tau =    1/100:  0.000000 | 0.000000  0.000100 | 0.000100  0.000100 | 0.000100  0.000100 | 0.000100
+    tau =     1/10:  0.000100 | 0.000100  0.010000 | 0.010000  0.010000 | 0.010000  0.010000 | 0.010000
+    tau =      1/2:  0.058824 | 0.058824  0.247059 | 0.247059  0.247059 | 0.247059  0.247059 | 0.247059
+    tau =     9/10:  0.428171 | 0.396172  0.673765 | 0.666393  0.673765 | 0.666393  0.667016 | 0.666393
+    tau =   99/100:  0.557384 | 0.489951  0.757775 | 0.742413  0.757775 | 0.742413  0.735934 | 0.742413
+    tau = 999/1000:  0.559332 | 0.499000  0.759142 | 0.749249  0.759142 | 0.749249  0.737087 | 0.749249
+    largest over the four classes at tau = 999/1000: 0.759142
+  [pass] rho^2 <= tau^2 (1 + 1e-4) for tau <= 1/10 in every case computed
+  [pass] rho^2 does not decrease along the six couplings in any case computed
+  [pass] at tau = 999/1000 the largest rho^2 over the four classes lies between 0.75 and 0.81 for n' = 2, 3, 4: bounded below one, not small
+  [pass] one-plaquette ratio (2,2) at tau = 1/2 is tau^4/(1+tau^4) = 1/17
+  [pass] as tau -> 1 the ratio tends to untouched/4: 1/2, 3/4, 1/4
+
+## E. Averaged form for functions of one coarse plaquette
+  ratio(n') = sum over cube positions of Var(E[x_P | F] | G) / sum of Var(x_P | G), z averaged with weight (1 + z tau^M)/2
+  [pass] closed forms for Var(x_P | G) and Var(E[x_P | F] | G) equal the tables, n' = 2 and 4, tau = 9/10
+  tau =      1/2:  n'=2: 0.10760 (x n' = 0.215)  n'=4: 0.05916 (x n' = 0.237)  n'=8: 0.03042 (x n' = 0.243)  n'=16: 0.01515 (x n' = 0.242)  n'=32: 0.00750 (x n' = 0.240)
+  tau =     9/10:  n'=2: 0.46598 (x n' = 0.932)  n'=4: 0.26273 (x n' = 1.051)  n'=8: 0.15550 (x n' = 1.244)  n'=16: 0.08691 (x n' = 1.391)  n'=32: 0.04626 (x n' = 1.480)
+  tau = 999/1000:  n'=2: 0.51704 (x n' = 1.034)  n'=4: 0.32996 (x n' = 1.320)  n'=8: 0.19543 (x n' = 1.563)  n'=16: 0.10893 (x n' = 1.743)  n'=32: 0.05800 (x n' = 1.856)
+  [pass] the averaged one-plaquette ratio decreases with n' at each coupling
+  [pass] at tau = 999/1000 it is below 2/n' for n' = 2, ..., 32 and below 0.06 at n' = 32, while rho^2 for one cube is near 3/4
+  the sum of all coarse plaquettes of R (the function F = total coarse action), from the tables:
+  tau =     9/10:  n'=2: 0.54950  n'=3: 0.38842  n'=4: 0.28324
+  tau = 999/1000:  n'=2: 0.64837  n'=3: 0.59835  n'=4: 0.50895
+  [pass] for the total coarse action the ratio is below 3/4 in each case computed
+
+## F. A hidden-sign law: fine plaquettes with mean (sign) tau in three of the four places of each coarse plaquette
+  lower bound for rho^2 at a balanced coarse exterior when the fine exterior determines the sign: E[(E[sign | X])^2], |R| coarse plaquettes of mean (sign) tau^4
+  tau = 9/10, |R| =   3: 0.736569
+  tau = 9/10, |R| =   8: 0.950801
+  tau = 9/10, |R| =  15: 0.994695
+  tau = 9/10, |R| =  24: 0.999647
+  tau = 9/10, |R| =  99: 1.000000
+  [pass] the bound increases with |R| and exceeds 0.999 at |R| = 99
+
+ALL 19 CHECKS PASSED
