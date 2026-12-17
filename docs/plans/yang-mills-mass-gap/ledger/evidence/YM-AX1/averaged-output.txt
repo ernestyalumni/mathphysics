@@ -1,0 +1,90 @@
+## A. The formulas against the tables of YM-HEX7b
+  tau =     9/10, n' = 2: total coarse action 0.54950, one plaquette 0.46598
+  tau =     9/10, n' = 3: total coarse action 0.38842, one plaquette 0.33027
+  tau =     9/10, n' = 4: total coarse action 0.28324, one plaquette 0.26273
+  tau = 999/1000, n' = 2: total coarse action 0.64837, one plaquette 0.51704
+  tau = 999/1000, n' = 3: total coarse action 0.59835, one plaquette 0.40166
+  tau = 999/1000, n' = 4: total coarse action 0.50895, one plaquette 0.32996
+  [pass] closed forms reproduce the ten values printed by the HEX7b control to five decimals
+
+## B. The linear class: supremum over plane waves of N(k)/D(k), 48 x 48 grid of k (floating point)
+  largest relative difference between floating point and exact forms at n' = 8: 2.60e-11
+  [pass] floating-point forms agree with the exact ones at n' = 8 to relative 1e-7, four couplings, four classes
+  columns: n'; supremum; n' x supremum; value at k = 0 (total coarse action); one plaquette (trace); cut fraction; naive = max one-plaquette ratio x cut fraction
+  tau = 1/2
+    n' =  2: sup = 0.10777 at k = (0.000, 0.000); n' x sup = 0.216; k = 0: 0.10777; one plaquette: 0.10760; cut fraction 0.80000; naive 0.19765
+    n' =  4: sup = 0.05916 at k = (0.000, 0.000); n' x sup = 0.237; k = 0: 0.05916; one plaquette: 0.05916; cut fraction 0.57143; naive 0.14118
+    n' =  8: sup = 0.03042 at k = (0.000, 0.000); n' x sup = 0.243; k = 0: 0.03042; one plaquette: 0.03042; cut fraction 0.36364; naive 0.08984
+    n' = 16: sup = 0.01515 at k = (0.000, 0.000); n' x sup = 0.242; k = 0: 0.01515; one plaquette: 0.01515; cut fraction 0.21053; naive 0.05201
+    n' = 32: sup = 0.00750 at k = (0.000, 0.000); n' x sup = 0.240; k = 0: 0.00750; one plaquette: 0.00750; cut fraction 0.11429; naive 0.02824
+    n' = 64: sup = 0.00372 at k = (0.000, 0.000); n' x sup = 0.238; k = 0: 0.00372; one plaquette: 0.00372; cut fraction 0.05970; naive 0.01475
+    n' = 128: sup = 0.00185 at k = (0.000, 0.000); n' x sup = 0.237; k = 0: 0.00185; one plaquette: 0.00185; cut fraction 0.03053; naive 0.00754
+  tau = 9/10
+    n' =  2: sup = 0.54950 at k = (0.000, 0.000); n' x sup = 1.099; k = 0: 0.54950; one plaquette: 0.46598; cut fraction 0.80000; naive 0.53311
+    n' =  4: sup = 0.28324 at k = (0.000, 0.000); n' x sup = 1.133; k = 0: 0.28324; one plaquette: 0.26273; cut fraction 0.57143; naive 0.38080
+    n' =  8: sup = 0.15550 at k = (0.000, 0.000); n' x sup = 1.244; k = 0: 0.15550; one plaquette: 0.15550; cut fraction 0.36364; naive 0.24232
+    n' = 16: sup = 0.08691 at k = (0.000, 0.654); n' x sup = 1.391; k = 0: 0.08691; one plaquette: 0.08691; cut fraction 0.21053; naive 0.14029
+    n' = 32: sup = 0.04626 at k = (0.000, 0.393); n' x sup = 1.480; k = 0: 0.04626; one plaquette: 0.04626; cut fraction 0.11429; naive 0.07616
+    n' = 64: sup = 0.02391 at k = (0.000, 0.393); n' x sup = 1.530; k = 0: 0.02391; one plaquette: 0.02391; cut fraction 0.05970; naive 0.03978
+    n' = 128: sup = 0.01216 at k = (0.000, 0.000); n' x sup = 1.557; k = 0: 0.01216; one plaquette: 0.01216; cut fraction 0.03053; naive 0.02035
+  tau = 99/100
+    n' =  2: sup = 0.64389 at k = (0.000, 0.000); n' x sup = 1.288; k = 0: 0.64389; one plaquette: 0.51651; cut fraction 0.80000; naive 0.59393
+    n' =  4: sup = 0.49343 at k = (0.000, 0.000); n' x sup = 1.974; k = 0: 0.49343; one plaquette: 0.32865; cut fraction 0.57143; naive 0.42424
+    n' =  8: sup = 0.29223 at k = (0.000, 0.000); n' x sup = 2.338; k = 0: 0.29223; one plaquette: 0.19283; cut fraction 0.36364; naive 0.26997
+    n' = 16: sup = 0.11362 at k = (0.000, 0.000); n' x sup = 1.818; k = 0: 0.11362; one plaquette: 0.10639; cut fraction 0.21053; naive 0.15630
+    n' = 32: sup = 0.05687 at k = (0.000, 0.000); n' x sup = 1.820; k = 0: 0.05687; one plaquette: 0.05687; cut fraction 0.11429; naive 0.08485
+    n' = 64: sup = 0.02948 at k = (0.000, 0.393); n' x sup = 1.887; k = 0: 0.02948; one plaquette: 0.02948; cut fraction 0.05970; naive 0.04432
+    n' = 128: sup = 0.01502 at k = (0.000, 0.393); n' x sup = 1.923; k = 0: 0.01502; one plaquette: 0.01502; cut fraction 0.03053; naive 0.02267
+  tau = 999/1000
+    n' =  2: sup = 0.64837 at k = (0.000, 0.000); n' x sup = 1.297; k = 0: 0.64837; one plaquette: 0.51704; cut fraction 0.80000; naive 0.59940
+    n' =  4: sup = 0.50895 at k = (0.000, 0.000); n' x sup = 2.036; k = 0: 0.50895; one plaquette: 0.32996; cut fraction 0.57143; naive 0.42814
+    n' =  8: sup = 0.33888 at k = (0.000, 0.000); n' x sup = 2.711; k = 0: 0.33888; one plaquette: 0.19543; cut fraction 0.36364; naive 0.27245
+    n' = 16: sup = 0.19422 at k = (0.000, 0.000); n' x sup = 3.108; k = 0: 0.19422; one plaquette: 0.10893; cut fraction 0.21053; naive 0.15774
+    n' = 32: sup = 0.08828 at k = (0.000, 0.000); n' x sup = 2.825; k = 0: 0.08828; one plaquette: 0.05800; cut fraction 0.11429; naive 0.08563
+    n' = 64: sup = 0.03038 at k = (0.000, 0.000); n' x sup = 1.945; k = 0: 0.03038; one plaquette: 0.03002; cut fraction 0.05970; naive 0.04473
+    n' = 128: sup = 0.01530 at k = (0.000, 0.393); n' x sup = 1.958; k = 0: 0.01530; one plaquette: 0.01530; cut fraction 0.03053; naive 0.02288
+  tau = 9999/10000
+    n' =  2: sup = 0.64877 at k = (0.000, 0.000); n' x sup = 1.298; k = 0: 0.64877; one plaquette: 0.51705; cut fraction 0.80000; naive 0.59994
+    n' =  4: sup = 0.51027 at k = (0.000, 0.000); n' x sup = 2.041; k = 0: 0.51027; one plaquette: 0.32997; cut fraction 0.57143; naive 0.42853
+    n' =  8: sup = 0.34253 at k = (0.000, 0.000); n' x sup = 2.740; k = 0: 0.34253; one plaquette: 0.19546; cut fraction 0.36364; naive 0.27270
+    n' = 16: sup = 0.20336 at k = (0.000, 0.000); n' x sup = 3.254; k = 0: 0.20336; one plaquette: 0.10899; cut fraction 0.21053; naive 0.15788
+    n' = 32: sup = 0.11050 at k = (0.000, 0.000); n' x sup = 3.536; k = 0: 0.11050; one plaquette: 0.05810; cut fraction 0.11429; naive 0.08571
+    n' = 64: sup = 0.05462 at k = (0.000, 0.000); n' x sup = 3.496; k = 0: 0.05462; one plaquette: 0.03009; cut fraction 0.05970; naive 0.04477
+    n' = 128: sup = 0.02051 at k = (0.000, 0.000); n' x sup = 2.626; k = 0: 0.02051; one plaquette: 0.01532; cut fraction 0.03053; naive 0.02290
+  [pass] n' times the supremum over the linear class is below 4 for n' = 2, ..., 128 at each of the five couplings
+  [pass] the supremum over the grid of plane waves exceeds the value at k = 0 (the total coarse action) by less than one part in a thousand in every case
+  [pass] the naive bound (largest one-plaquette ratio times the fraction of cut plaquettes) is exceeded in at least one case
+
+## C. Coarse plaquettes of R with an untouched fine plaquette in their tiling ('cut'), dimensions 2, 3, 4
+  classes of the base point by the number k of odd coordinates, multiplicity binomial(d, k)
+  d = 2, n' =  2: cut fraction 0.80000, n' x fraction = 1.600; k=0: 2/3 k=1: 3/4 k=2: 4/4
+  d = 2, n' =  4: cut fraction 0.57143, n' x fraction = 2.286; k=0: 4/8 k=1: 5/9 k=2: 6/9
+  d = 2, n' =  8: cut fraction 0.36364, n' x fraction = 2.909; k=0: 8/24 k=1: 9/25 k=2: 10/25
+  d = 2, n' = 16: cut fraction 0.21053, n' x fraction = 3.368; k=0: 16/80 k=1: 17/81 k=2: 18/81
+  d = 3, n' =  2: cut fraction 0.80000, n' x fraction = 1.600; k=0: 6/9 k=1: 8/11 k=2: 10/12 k=3: 12/12
+  d = 3, n' =  4: cut fraction 0.57143, n' x fraction = 2.286; k=0: 24/48 k=1: 28/52 k=2: 32/54 k=3: 36/54
+  d = 3, n' =  8: cut fraction 0.36364, n' x fraction = 2.909; k=0: 96/288 k=1: 104/296 k=2: 112/300 k=3: 120/300
+  d = 3, n' = 16: cut fraction 0.21053, n' x fraction = 3.368; k=0: 384/1920 k=1: 400/1936 k=2: 416/1944 k=3: 432/1944
+  d = 4, n' =  2: cut fraction 0.80000, n' x fraction = 1.600; k=0: 12/18 k=1: 15/21 k=2: 18/23 k=3: 21/24 k=4: 24/24
+  d = 4, n' =  4: cut fraction 0.57143, n' x fraction = 2.286; k=0: 96/192 k=1: 108/204 k=2: 120/212 k=3: 132/216 k=4: 144/216
+  d = 4, n' =  8: cut fraction 0.36364, n' x fraction = 2.909; k=0: 768/2304 k=1: 816/2352 k=2: 864/2384 k=3: 912/2400 k=4: 960/2400
+  d = 4, n' = 12: cut fraction 0.26667, n' x fraction = 3.200; k=0: 2592/10368 k=1: 2700/10476 k=2: 2808/10548 k=3: 2916/10584 k=4: 3024/10584
+  [pass] n' times the fraction of cut plaquettes is below 4 in every case computed
+  [pass] the fraction of cut plaquettes is the same in dimensions 2, 3 and 4 at n' = 2, 4, 8 (exact integer comparison)
+
+## D. The hypothesis of the counting lemma in the two-dimensional control
+  for each cut plaquette q, the direction v (axis or diagonal) with the longest run q + s v, s = 1, 2, ..., inside the uncut plaquettes of R;
+  J = number of directions used, m = shortest such run; the lemma gives N1 <= J/(J+m) N2 for the class
+  n' =  4:  base [0, 0]: J = 2, m = 2, J/(J+m) = 0.5000, |C|/|R| = 0.5000;  base [1, 0]: J = 3, m = 2, J/(J+m) = 0.6000, |C|/|R| = 0.5556;  base [0, 1]: J = 3, m = 2, J/(J+m) = 0.6000, |C|/|R| = 0.5556;  base [1, 1]: J = 4, m = 1, J/(J+m) = 0.8000, |C|/|R| = 0.6667;
+          largest J/(J+m) over the classes: 0.8000; times n': 3.200
+  n' =  8:  base [0, 0]: J = 2, m = 4, J/(J+m) = 0.3333, |C|/|R| = 0.3333;  base [1, 0]: J = 3, m = 4, J/(J+m) = 0.4286, |C|/|R| = 0.3600;  base [0, 1]: J = 3, m = 4, J/(J+m) = 0.4286, |C|/|R| = 0.3600;  base [1, 1]: J = 4, m = 3, J/(J+m) = 0.5714, |C|/|R| = 0.4000;
+          largest J/(J+m) over the classes: 0.5714; times n': 4.571
+  n' = 16:  base [0, 0]: J = 2, m = 8, J/(J+m) = 0.2000, |C|/|R| = 0.2000;  base [1, 0]: J = 3, m = 8, J/(J+m) = 0.2727, |C|/|R| = 0.2099;  base [0, 1]: J = 3, m = 8, J/(J+m) = 0.2727, |C|/|R| = 0.2099;  base [1, 1]: J = 4, m = 7, J/(J+m) = 0.3636, |C|/|R| = 0.2222;
+          largest J/(J+m) over the classes: 0.3636; times n': 5.818
+  n' = 32:  base [0, 0]: J = 2, m = 16, J/(J+m) = 0.1111, |C|/|R| = 0.1111;  base [1, 0]: J = 3, m = 16, J/(J+m) = 0.1579, |C|/|R| = 0.1142;  base [0, 1]: J = 3, m = 16, J/(J+m) = 0.1579, |C|/|R| = 0.1142;  base [1, 1]: J = 4, m = 15, J/(J+m) = 0.2105, |C|/|R| = 0.1176;
+          largest J/(J+m) over the classes: 0.2105; times n': 6.737
+  n' = 64:  base [0, 0]: J = 2, m = 32, J/(J+m) = 0.0588, |C|/|R| = 0.0588;  base [1, 0]: J = 3, m = 32, J/(J+m) = 0.0857, |C|/|R| = 0.0597;  base [0, 1]: J = 3, m = 32, J/(J+m) = 0.0857, |C|/|R| = 0.0597;  base [1, 1]: J = 4, m = 31, J/(J+m) = 0.1143, |C|/|R| = 0.0606;
+          largest J/(J+m) over the classes: 0.1143; times n': 7.314
+  [pass] every cut plaquette has an inward run of length at least one, for n' = 4, ..., 64 and all four classes
+
+ALL 8 CHECKS PASSED

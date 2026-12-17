@@ -1,0 +1,245 @@
+YM-AX1 Gaussian cube test: free lattice gauge field, cube-conditional variances of coarse plaquette fluxes
+Density exp(-Q/2), Q = sum of f^2 over plaquettes; block side 2; V_F = variance given all links outside V'; V_G = variance given all coarse links not in T; lambda = 1 - V_F/V_G.
+Solver: conjugate gradients from zero, matrix-free, stop at relative residual 1e-11 or 20000 iterations; the residual printed is the true one, |b - M x|/|b|.
+
+== V2: pure-gauge null vectors and gauge invariance of every F_P ==
+V2 [pass] d=2 N=8: |Q gauge|/|gauge| = 0.000e0 (generic vector: 3.309e0); max |a_P . gauge| over 16 coarse plaquettes = 0.000e0; max |a_P - B^T tiling| = 0.0e0
+V2 [pass] d=2 N=10: |Q gauge|/|gauge| = 0.000e0 (generic vector: 3.210e0); max |a_P . gauge| over 25 coarse plaquettes = 2.220e-16; max |a_P - B^T tiling| = 0.0e0
+V2 [pass] d=2 N=12: |Q gauge|/|gauge| = 0.000e0 (generic vector: 3.599e0); max |a_P . gauge| over 36 coarse plaquettes = 0.000e0; max |a_P - B^T tiling| = 0.0e0
+V2 [pass] d=2 N=20: |Q gauge|/|gauge| = 0.000e0 (generic vector: 3.107e0); max |a_P . gauge| over 100 coarse plaquettes = 2.220e-16; max |a_P - B^T tiling| = 0.0e0
+V2 [pass] d=4 N=8: |Q gauge|/|gauge| = 0.000e0 (generic vector: 7.365e0); max |a_P . gauge| over 1536 coarse plaquettes = 2.220e-16; max |a_P - B^T tiling| = 0.0e0
+V2 [pass] d=4 N=12: |Q gauge|/|gauge| = 0.000e0 (generic vector: 7.350e0); max |a_P . gauge| over 7776 coarse plaquettes = 2.220e-16; max |a_P - B^T tiling| = 0.0e0
+V2 overall [pass]: largest |Q gauge|/|gauge| = 0.000e0, largest |a_P . gauge| = 2.220e-16
+
+== V1: d = 2, lambda(F_P) = 1 - t_P (1 - t_P/m_t) / (4 (1 - 4/M)), M = 4|R|, all four classes, n' = 2, 3, 4, N = 2n'+4 ==
+   example n'=2 x'=(0,0), coarse plaquette with fine base point (-2,0): t=2 m_t=8 M=12 lambda=0.437500000000 (7/16 = 0.437500000000) V_F=1.500000000000 V_G=2.666666666667
+V1 [pass] d=2 N=8 n'=2 x'=(0,0): |V'|=8 links, |T|=2, |R|=3, touched fine plaquettes=8, of which 8 have even transverse coordinates (all of those in tilings of R: yes), m_t=8, hist u_P [u=0:1 u=1:0 u=2:2 u=3:0 u=4:0], columns V_F=8 V_G=98, rows V_F=8 V_G=64
+   M=12 max |lambda - formula| = 1.110e-16; max |V_F - t(1-t/m_t)| = 0.000e0; max |V_G - 4(1-4/M)| = 4.441e-16; CG iterations max V_F 5 V_G 16
+V1 [pass] d=2 N=8 n'=2 x'=(1,0): |V'|=8 links, |T|=3, |R|=4, touched fine plaquettes=8, of which 8 have even transverse coordinates (all of those in tilings of R: yes), m_t=8, hist u_P [u=0:1 u=1:0 u=2:1 u=3:2 u=4:0], columns V_F=8 V_G=99, rows V_F=8 V_G=64
+   M=16 max |lambda - formula| = 1.110e-16; max |V_F - t(1-t/m_t)| = 0.000e0; max |V_G - 4(1-4/M)| = 8.882e-16; CG iterations max V_F 5 V_G 21
+V1 [pass] d=2 N=8 n'=2 x'=(0,1): |V'|=8 links, |T|=3, |R|=4, touched fine plaquettes=8, of which 8 have even transverse coordinates (all of those in tilings of R: yes), m_t=8, hist u_P [u=0:1 u=1:0 u=2:1 u=3:2 u=4:0], columns V_F=8 V_G=99, rows V_F=8 V_G=64
+   M=16 max |lambda - formula| = 2.220e-16; max |V_F - t(1-t/m_t)| = 0.000e0; max |V_G - 4(1-4/M)| = 8.882e-16; CG iterations max V_F 5 V_G 21
+V1 [pass] d=2 N=8 n'=2 x'=(1,1): |V'|=8 links, |T|=4, |R|=4, touched fine plaquettes=8, of which 8 have even transverse coordinates (all of those in tilings of R: yes), m_t=8, hist u_P [u=0:0 u=1:1 u=2:2 u=3:1 u=4:0], columns V_F=8 V_G=100, rows V_F=8 V_G=64
+   M=16 max |lambda - formula| = 1.110e-16; max |V_F - t(1-t/m_t)| = 2.220e-16; max |V_G - 4(1-4/M)| = 8.882e-16; CG iterations max V_F 4 V_G 13
+V1 [pass] d=2 N=10 n'=3 x'=(0,0): |V'|=18 links, |T|=8, |R|=8, touched fine plaquettes=15, of which 15 have even transverse coordinates (all of those in tilings of R: yes), m_t=15, hist u_P [u=0:1 u=1:0 u=2:4 u=3:3 u=4:0], columns V_F=18 V_G=158, rows V_F=15 V_G=100
+   M=32 max |lambda - formula| = 2.220e-16; max |V_F - t(1-t/m_t)| = 8.882e-16; max |V_G - 4(1-4/M)| = 4.441e-16; CG iterations max V_F 9 V_G 36
+V1 [pass] d=2 N=10 n'=3 x'=(1,0): |V'|=18 links, |T|=6, |R|=6, touched fine plaquettes=15, of which 15 have even transverse coordinates (all of those in tilings of R: yes), m_t=15, hist u_P [u=0:2 u=1:0 u=2:3 u=3:1 u=4:0], columns V_F=18 V_G=156, rows V_F=15 V_G=100
+   M=24 max |lambda - formula| = 1.110e-16; max |V_F - t(1-t/m_t)| = 4.441e-16; max |V_G - 4(1-4/M)| = 4.441e-16; CG iterations max V_F 9 V_G 31
+V1 [pass] d=2 N=10 n'=3 x'=(0,1): |V'|=18 links, |T|=6, |R|=6, touched fine plaquettes=15, of which 15 have even transverse coordinates (all of those in tilings of R: yes), m_t=15, hist u_P [u=0:2 u=1:0 u=2:3 u=3:1 u=4:0], columns V_F=18 V_G=156, rows V_F=15 V_G=100
+   M=24 max |lambda - formula| = 3.331e-16; max |V_F - t(1-t/m_t)| = 8.882e-16; max |V_G - 4(1-4/M)| = 4.441e-16; CG iterations max V_F 9 V_G 31
+V1 [pass] d=2 N=10 n'=3 x'=(1,1): |V'|=18 links, |T|=4, |R|=4, touched fine plaquettes=15, of which 15 have even transverse coordinates (all of those in tilings of R: yes), m_t=15, hist u_P [u=0:3 u=1:1 u=2:0 u=3:0 u=4:0], columns V_F=18 V_G=154, rows V_F=15 V_G=100
+   M=16 max |lambda - formula| = 1.110e-16; max |V_F - t(1-t/m_t)| = 8.882e-16; max |V_G - 4(1-4/M)| = 8.882e-16; CG iterations max V_F 8 V_G 22
+V1 [pass] d=2 N=12 n'=4 x'=(0,0): |V'|=32 links, |T|=8, |R|=8, touched fine plaquettes=24, of which 24 have even transverse coordinates (all of those in tilings of R: yes), m_t=24, hist u_P [u=0:4 u=1:0 u=2:4 u=3:0 u=4:0], columns V_F=32 V_G=224, rows V_F=24 V_G=144
+   M=32 max |lambda - formula| = 2.998e-15; max |V_F - t(1-t/m_t)| = 1.110e-14; max |V_G - 4(1-4/M)| = 8.882e-16; CG iterations max V_F 14 V_G 37
+V1 [pass] d=2 N=12 n'=4 x'=(1,0): |V'|=32 links, |T|=10, |R|=9, touched fine plaquettes=24, of which 24 have even transverse coordinates (all of those in tilings of R: yes), m_t=24, hist u_P [u=0:4 u=1:0 u=2:3 u=3:2 u=4:0], columns V_F=32 V_G=226, rows V_F=24 V_G=144
+   M=36 max |lambda - formula| = 2.887e-15; max |V_F - t(1-t/m_t)| = 1.110e-14; max |V_G - 4(1-4/M)| = 8.882e-16; CG iterations max V_F 14 V_G 39
+V1 [pass] d=2 N=12 n'=4 x'=(0,1): |V'|=32 links, |T|=10, |R|=9, touched fine plaquettes=24, of which 24 have even transverse coordinates (all of those in tilings of R: yes), m_t=24, hist u_P [u=0:4 u=1:0 u=2:3 u=3:2 u=4:0], columns V_F=32 V_G=226, rows V_F=24 V_G=144
+   M=36 max |lambda - formula| = 3.553e-15; max |V_F - t(1-t/m_t)| = 1.332e-14; max |V_G - 4(1-4/M)| = 8.882e-16; CG iterations max V_F 14 V_G 39
+V1 [pass] d=2 N=12 n'=4 x'=(1,1): |V'|=32 links, |T|=12, |R|=9, touched fine plaquettes=24, of which 24 have even transverse coordinates (all of those in tilings of R: yes), m_t=24, hist u_P [u=0:3 u=1:1 u=2:4 u=3:1 u=4:0], columns V_F=32 V_G=228, rows V_F=24 V_G=144
+   M=36 max |lambda - formula| = 5.107e-15; max |V_F - t(1-t/m_t)| = 1.821e-14; max |V_G - 4(1-4/M)| = 1.332e-15; CG iterations max V_F 13 V_G 29
+V1 overall [pass]: largest |lambda - formula| = 5.107e-15 (tolerance 1e-7)
+
+== d = 2 averaged one-plaquette ratio (same code path as d = 4), representatives k = 0, 1, 2 with multiplicities 1, 2, 1 ==
+d=2 n'=2 N=8:
+ class 0 multiplicity 1: d=2 N=8 n'=2 x'=(0,0): |V'|=8 links, |T|=2, |R|=3, touched fine plaquettes=8, of which 8 have even transverse coordinates (all of those in tilings of R: yes), m_t=8, hist u_P [u=0:1 u=1:0 u=2:2 u=3:0 u=4:0], columns V_F=8 V_G=98, rows V_F=8 V_G=64
+   full pass over R: sum V_G = 8.000000000000e0, sum (V_G - V_F) = 3.000000000000e0, class ratio = 0.375000000000, P with lambda > 0.05: 3 of 3, lambda min 2.500000e-1 max 4.375000e-1
+   by u_P: u=0: n=1 mean V_F=2.000000000e0 mean V_G=2.666666667e0 mean lambda=0.250000000; u=2: n=2 mean V_F=1.500000000e0 mean V_G=2.666666667e0 mean lambda=0.437500000
+   CG: 3 solve pairs; V_F iterations mean 4.7 max 5; V_G iterations mean 13.3 max 16; largest true relative residual 1.073e-15; solves above 1e-8: 0; time 0.00 s
+ class 1 multiplicity 2: d=2 N=8 n'=2 x'=(1,0): |V'|=8 links, |T|=3, |R|=4, touched fine plaquettes=8, of which 8 have even transverse coordinates (all of those in tilings of R: yes), m_t=8, hist u_P [u=0:1 u=1:0 u=2:1 u=3:2 u=4:0], columns V_F=8 V_G=99, rows V_F=8 V_G=64
+   full pass over R: sum V_G = 1.200000000000e1, sum (V_G - V_F) = 6.750000000000e0, class ratio = 0.562500000000, P with lambda > 0.05: 4 of 4, lambda min 3.333333e-1 max 7.083333e-1
+   by u_P: u=0: n=1 mean V_F=2.000000000e0 mean V_G=3.000000000e0 mean lambda=0.333333333; u=2: n=1 mean V_F=1.500000000e0 mean V_G=3.000000000e0 mean lambda=0.500000000; u=3: n=2 mean V_F=8.750000000e-1 mean V_G=3.000000000e0 mean lambda=0.708333333
+   CG: 4 solve pairs; V_F iterations mean 4.5 max 5; V_G iterations mean 21.0 max 21; largest true relative residual 3.513e-12; solves above 1e-8: 0; time 0.00 s
+ class 2 multiplicity 1: d=2 N=8 n'=2 x'=(1,1): |V'|=8 links, |T|=4, |R|=4, touched fine plaquettes=8, of which 8 have even transverse coordinates (all of those in tilings of R: yes), m_t=8, hist u_P [u=0:0 u=1:1 u=2:2 u=3:1 u=4:0], columns V_F=8 V_G=100, rows V_F=8 V_G=64
+   full pass over R: sum V_G = 1.200000000000e1, sum (V_G - V_F) = 6.250000000000e0, class ratio = 0.520833333333, P with lambda > 0.05: 4 of 4, lambda min 3.750000e-1 max 7.083333e-1
+   by u_P: u=1: n=1 mean V_F=1.875000000e0 mean V_G=3.000000000e0 mean lambda=0.375000000; u=2: n=2 mean V_F=1.500000000e0 mean V_G=3.000000000e0 mean lambda=0.500000000; u=3: n=1 mean V_F=8.750000000e-1 mean V_G=3.000000000e0 mean lambda=0.708333333
+   CG: 4 solve pairs; V_F iterations mean 4.0 max 4; V_G iterations mean 13.0 max 13; largest true relative residual 6.139e-16; solves above 1e-8: 0; time 0.00 s
+ weighted totals: sum V_G = 4.400000000000e1, sum (V_G - V_F) = 2.275000000000e1
+ second order: unconditional Var(F_P) = 3.750000000000e0 (CG 8 iterations, residual 5.17e-16); centered squares: sum (V_G - V_F)^2 / sum V_G^2 = 0.293894974227; squares F_P^2: ratio = 0.369445598007
+ d=2 n'=2: ratio = 0.517045454545, exact formula = 0.517045454545, difference = -1.110e-16 [pass]; n' * ratio = 1.034090909091
+d=2 n'=4 N=12:
+ class 0 multiplicity 1: d=2 N=12 n'=4 x'=(0,0): |V'|=32 links, |T|=8, |R|=8, touched fine plaquettes=24, of which 24 have even transverse coordinates (all of those in tilings of R: yes), m_t=24, hist u_P [u=0:4 u=1:0 u=2:4 u=3:0 u=4:0], columns V_F=32 V_G=224, rows V_F=24 V_G=144
+   full pass over R: sum V_G = 2.800000000000e1, sum (V_G - V_F) = 7.333333333333e0, class ratio = 0.261904761905, P with lambda > 0.05: 4 of 8, lambda min 4.761905e-2 max 4.761905e-1
+   by u_P: u=0: n=4 mean V_F=3.333333333e0 mean V_G=3.500000000e0 mean lambda=0.047619048; u=2: n=4 mean V_F=1.833333333e0 mean V_G=3.500000000e0 mean lambda=0.476190476
+   CG: 8 solve pairs; V_F iterations mean 13.2 max 14; V_G iterations mean 34.8 max 37; largest true relative residual 6.678e-12; solves above 1e-8: 0; time 0.00 s
+ class 1 multiplicity 2: d=2 N=12 n'=4 x'=(1,0): |V'|=32 links, |T|=10, |R|=9, touched fine plaquettes=24, of which 24 have even transverse coordinates (all of those in tilings of R: yes), m_t=24, hist u_P [u=0:4 u=1:0 u=2:3 u=3:2 u=4:0], columns V_F=32 V_G=226, rows V_F=24 V_G=144
+   full pass over R: sum V_G = 3.200000000000e1, sum (V_G - V_F) = 1.125000000000e1, class ratio = 0.351562500000, P with lambda > 0.05: 9 of 9, lambda min 6.250000e-2 max 7.304688e-1
+   by u_P: u=0: n=4 mean V_F=3.333333333e0 mean V_G=3.555555556e0 mean lambda=0.062500000; u=2: n=3 mean V_F=1.833333333e0 mean V_G=3.555555556e0 mean lambda=0.484375000; u=3: n=2 mean V_F=9.583333333e-1 mean V_G=3.555555556e0 mean lambda=0.730468750
+   CG: 9 solve pairs; V_F iterations mean 13.2 max 14; V_G iterations mean 34.9 max 39; largest true relative residual 8.401e-12; solves above 1e-8: 0; time 0.00 s
+ class 2 multiplicity 1: d=2 N=12 n'=4 x'=(1,1): |V'|=32 links, |T|=12, |R|=9, touched fine plaquettes=24, of which 24 have even transverse coordinates (all of those in tilings of R: yes), m_t=24, hist u_P [u=0:3 u=1:1 u=2:4 u=3:1 u=4:0], columns V_F=32 V_G=228, rows V_F=24 V_G=144
+   full pass over R: sum V_G = 3.200000000000e1, sum (V_G - V_F) = 1.108333333333e1, class ratio = 0.346354166667, P with lambda > 0.05: 9 of 9, lambda min 6.250000e-2 max 7.304687e-1
+   by u_P: u=0: n=3 mean V_F=3.333333333e0 mean V_G=3.555555556e0 mean lambda=0.062500000; u=1: n=1 mean V_F=2.625000000e0 mean V_G=3.555555556e0 mean lambda=0.261718750; u=2: n=4 mean V_F=1.833333333e0 mean V_G=3.555555556e0 mean lambda=0.484375000; u=3: n=1 mean V_F=9.583333333e-1 mean V_G=3.555555556e0 mean lambda=0.730468750
+   CG: 9 solve pairs; V_F iterations mean 13.0 max 13; V_G iterations mean 26.1 max 29; largest true relative residual 6.751e-12; solves above 1e-8: 0; time 0.00 s
+ weighted totals: sum V_G = 1.240000000000e2, sum (V_G - V_F) = 4.091666666667e1
+ second order: unconditional Var(F_P) = 3.888888888889e0 (CG 16 iterations, residual 5.75e-16); centered squares: sum (V_G - V_F)^2 / sum V_G^2 = 0.173034163716; squares F_P^2: ratio = 0.198267121597
+ d=2 n'=4: ratio = 0.329973118280, exact formula = 0.329973118280, difference = 4.441e-16 [pass]; n' * ratio = 1.319892473118
+d=2 n'=8 N=20:
+ class 0 multiplicity 1: d=2 N=20 n'=8 x'=(0,0): |V'|=128 links, |T|=32, |R|=24, touched fine plaquettes=80, of which 80 have even transverse coordinates (all of those in tilings of R: yes), m_t=80, hist u_P [u=0:16 u=1:0 u=2:8 u=3:0 u=4:0], columns V_F=128 V_G=632, rows V_F=80 V_G=400
+   full pass over R: sum V_G = 9.200000000000e1, sum (V_G - V_F) = 1.560000000000e1, class ratio = 0.169565217391, P with lambda > 0.05: 8 of 24, lambda min 8.695652e-3 max 4.913043e-1
+   by u_P: u=0: n=16 mean V_F=3.800000000e0 mean V_G=3.833333333e0 mean lambda=0.008695652; u=2: n=8 mean V_F=1.950000000e0 mean V_G=3.833333333e0 mean lambda=0.491304348
+   CG: 24 solve pairs; V_F iterations mean 42.5 max 44; V_G iterations mean 66.6 max 71; largest true relative residual 9.962e-12; solves above 1e-8: 0; time 0.01 s
+ class 1 multiplicity 2: d=2 N=20 n'=8 x'=(1,0): |V'|=128 links, |T|=36, |R|=25, touched fine plaquettes=80, of which 80 have even transverse coordinates (all of those in tilings of R: yes), m_t=80, hist u_P [u=0:16 u=1:0 u=2:7 u=3:2 u=4:0], columns V_F=128 V_G=636, rows V_F=80 V_G=400
+   full pass over R: sum V_G = 9.600000000000e1, sum (V_G - V_F) = 1.957500000000e1, class ratio = 0.203906250000, P with lambda > 0.05: 9 of 25, lambda min 1.041667e-2 max 7.428385e-1
+   by u_P: u=0: n=16 mean V_F=3.800000000e0 mean V_G=3.840000000e0 mean lambda=0.010416667; u=2: n=7 mean V_F=1.950000000e0 mean V_G=3.840000000e0 mean lambda=0.492187500; u=3: n=2 mean V_F=9.875000000e-1 mean V_G=3.840000000e0 mean lambda=0.742838542
+   CG: 25 solve pairs; V_F iterations mean 42.5 max 45; V_G iterations mean 64.8 max 69; largest true relative residual 9.931e-12; solves above 1e-8: 0; time 0.01 s
+ class 2 multiplicity 1: d=2 N=20 n'=8 x'=(1,1): |V'|=128 links, |T|=40, |R|=25, touched fine plaquettes=80, of which 80 have even transverse coordinates (all of those in tilings of R: yes), m_t=80, hist u_P [u=0:15 u=1:1 u=2:8 u=3:1 u=4:0], columns V_F=128 V_G=640, rows V_F=80 V_G=400
+   full pass over R: sum V_G = 9.600000000000e1, sum (V_G - V_F) = 1.952500000000e1, class ratio = 0.203385416667, P with lambda > 0.05: 10 of 25, lambda min 1.041667e-2 max 7.428385e-1
+   by u_P: u=0: n=15 mean V_F=3.800000000e0 mean V_G=3.840000000e0 mean lambda=0.010416667; u=1: n=1 mean V_F=2.887500000e0 mean V_G=3.840000000e0 mean lambda=0.248046875; u=2: n=8 mean V_F=1.950000000e0 mean V_G=3.840000000e0 mean lambda=0.492187500; u=3: n=1 mean V_F=9.875000000e-1 mean V_G=3.840000000e0 mean lambda=0.742838542
+   CG: 25 solve pairs; V_F iterations mean 42.2 max 43; V_G iterations mean 46.5 max 51; largest true relative residual 8.778e-12; solves above 1e-8: 0; time 0.00 s
+ weighted totals: sum V_G = 3.800000000000e2, sum (V_G - V_F) = 7.427500000000e1
+ second order: unconditional Var(F_P) = 3.960000000000e0 (CG 43 iterations, residual 7.98e-12); centered squares: sum (V_G - V_F)^2 / sum V_G^2 = 0.101910825205; squares F_P^2: ratio = 0.107465079282
+ d=2 n'=8: ratio = 0.195460526316, exact formula = 0.195460526316, difference = -1.082e-15 [pass]; n' * ratio = 1.563684210526
+d = 2 solves: CG: 185 solve pairs; V_F iterations mean 23.0 max 45; V_G iterations mean 40.6 max 71; largest true relative residual 9.962e-12; solves above 1e-8: 0
+d = 2 solves: V3 [pass] 0 <= V_F <= V_G (1 + 1e-9) in 185 of 185 solve pairs; largest V_F/V_G = 0.991304347826; smallest V_F = 8.750000e-1
+Validation status before the four-dimensional results: V1 [pass] V2 [pass] V3 (d = 2 solves) [pass]
+elapsed 0.1 s
+
+== d = 4 results ==
+Run A: d=4 N=8 n'=2 x'=(0,0,0,0): |V'|=64 links, |T|=4, |R|=18, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:12 u=3:0 u=4:0], columns V_F=64 V_G=15364, rows V_F=192 V_G=24576
+   g1 = F_P, plane (0,1), fine base point (-2,0,0,0) (in R: yes): t_P=2 u_P=2 (expected t=2 [pass]), V_F = 3.903549036634e-1, V_G = 5.324879440516e-1, lambda = 0.266922550972; CG iterations V_F 19 V_G 48, true residuals 3.41e-15 8.99e-12
+   g2 = F_P, plane (0,1), fine base point (0,0,0,0) (in R: yes): t_P=4 u_P=0 (expected t=4 [pass]), V_F = 6.726924415150e-1, V_G = 8.115270610021e-1, lambda = 0.171078237755; CG iterations V_F 12 V_G 40, true residuals 1.85e-16 6.55e-12
+   g3 = sum of F_P over the 18 plaquettes of R: 80 nonzero fine-link coefficients; |W_F^T a| = 0.000e0, |W_G^T a| = 0.000e0: both right-hand sides vanish exactly, so g3 is a function of the coarse links outside T alone; V_F = 0, V_G = 0, lambda = 0/0 (undefined); no solve performed
+Run B: d=4 N=8 n'=2 x'=(1,1,1,1): |V'|=64 links, |T|=8, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:0 u=1:6 u=2:12 u=3:6 u=4:0], columns V_F=64 V_G=15368, rows V_F=192 V_G=24576
+   g1 = F_P, plane (0,1), fine base point (2,2,2,2) (in R: yes): t_P=1 u_P=3 (expected t=1 [pass]), V_F = 3.143144244665e-1, V_G = 8.216159920634e-1, lambda = 0.617443638509; CG iterations V_F 12 V_G 43, true residuals 7.03e-17 6.08e-12
+   g3 = sum of F_P over the 24 plaquettes of R: 96 nonzero fine-link coefficients; |W_F^T a| = 0.000e0, |W_G^T a| = 0.000e0: both right-hand sides vanish exactly, so g3 is a function of the coarse links outside T alone; V_F = 0, V_G = 0, lambda = 0/0 (undefined); no solve performed
+elapsed 0.1 s
+
+-- averaged one-plaquette ratio, d = 4, n' = 2, N = 8, representatives k = 0..4 with multiplicities 1, 4, 6, 4, 1 --
+ class 0 multiplicity 1: d=4 N=8 n'=2 x'=(0,0,0,0): |V'|=64 links, |T|=4, |R|=18, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:12 u=3:0 u=4:0], columns V_F=64 V_G=15364, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.125901769463e1, sum (V_G - V_F) = 2.538604201581e0, class ratio = 0.225472973792, P with lambda > 0.05: 18 of 18, lambda min 1.710782e-1 max 2.669226e-1
+   by u_P: u=0: n=6 mean V_F=6.726924415e-1 mean V_G=8.115270610e-1 mean lambda=0.171078238; u=2: n=12 mean V_F=3.903549037e-1 mean V_G=5.324879441e-1 mean lambda=0.266922551
+   CG: 18 solve pairs; V_F iterations mean 16.7 max 19; V_G iterations mean 45.3 max 48; largest true relative residual 8.995e-12; solves above 1e-8: 0; time 0.14 s
+ class 1 multiplicity 4: d=4 N=8 n'=2 x'=(1,0,0,0): |V'|=64 links, |T|=5, |R|=21, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:9 u=3:6 u=4:0], columns V_F=64 V_G=15365, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.407893973293e1, sum (V_G - V_F) = 5.241328719907e0, class ratio = 0.372281494156, P with lambda > 0.05: 21 of 21, lambda min 1.710285e-1 max 6.174978e-1
+   by u_P: u=0: n=6 mean V_F=6.012527414e-1 mean V_G=8.148900380e-1 mean lambda=0.261792450; u=2: n=9 mean V_F=4.367428334e-1 mean V_G=6.559039485e-1 mean lambda=0.325519115; u=3: n=6 mean V_F=2.165681773e-1 mean V_G=5.477439947e-1 mean lambda=0.604617888
+   CG: 21 solve pairs; V_F iterations mean 20.3 max 24; V_G iterations mean 48.9 max 53; largest true relative residual 8.488e-12; solves above 1e-8: 0; time 0.18 s
+ class 2 multiplicity 6: d=4 N=8 n'=2 x'=(1,1,0,0): |V'|=64 links, |T|=6, |R|=23, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:5 u=1:1 u=2:8 u=3:9 u=4:0], columns V_F=64 V_G=15366, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.689886177123e1, sum (V_G - V_F) = 7.748218130235e0, class ratio = 0.458505326283, P with lambda > 0.05: 23 of 23, lambda min 1.709127e-1 max 6.190526e-1
+   by u_P: u=0: n=5 mean V_F=5.734172735e-1 mean V_G=8.175804196e-1 mean lambda=0.298405149; u=1: n=1 mean V_F=4.002085095e-1 mean V_G=8.216159921e-1 mean lambda=0.512900779; u=2: n=8 mean V_F=4.483489875e-1 mean V_G=7.797539671e-1 mean lambda=0.420271244; u=3: n=9 mean V_F=2.551729849e-1 mean V_G=6.390346605e-1 mean lambda=0.600064923
+   CG: 23 solve pairs; V_F iterations mean 21.8 max 23; V_G iterations mean 49.7 max 54; largest true relative residual 9.169e-12; solves above 1e-8: 0; time 0.19 s
+ class 3 multiplicity 4: d=4 N=8 n'=2 x'=(1,1,1,0): |V'|=64 links, |T|=7, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:3 u=1:3 u=2:9 u=3:9 u=4:0], columns V_F=64 V_G=15367, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.971878380952e1, sum (V_G - V_F) = 9.770426599643e0, class ratio = 0.495488296541, P with lambda > 0.05: 24 of 24, lambda min 2.868802e-1 max 6.240600e-1
+   by u_P: u=0: n=3 mean V_F=5.859106468e-1 mean V_G=8.216159921e-1 mean lambda=0.286880182; u=1: n=3 mean V_F=4.643082551e-1 mean V_G=8.216159921e-1 mean lambda=0.434884107; u=2: n=9 mean V_F=4.279592553e-1 mean V_G=8.216159921e-1 mean lambda=0.479124969; u=3: n=9 mean V_F=3.273408007e-1 mean V_G=8.216159921e-1 mean lambda=0.601589059
+   CG: 24 solve pairs; V_F iterations mean 21.5 max 23; V_G iterations mean 47.0 max 51; largest true relative residual 9.800e-12; solves above 1e-8: 0; time 0.19 s
+ class 4 multiplicity 1: d=4 N=8 n'=2 x'=(1,1,1,1): |V'|=64 links, |T|=8, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:0 u=1:6 u=2:12 u=3:6 u=4:0], columns V_F=64 V_G=15368, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.971878380952e1, sum (V_G - V_F) = 8.030583632732e0, class ratio = 0.407255523987, P with lambda > 0.05: 24 of 24, lambda min 2.016380e-1 max 6.174436e-1
+   by u_P: u=1: n=6 mean V_F=6.559469927e-1 mean V_G=8.216159921e-1 mean lambda=0.201637993; u=2: n=12 mean V_F=4.888859728e-1 mean V_G=8.216159921e-1 mean lambda=0.404970232; u=3: n=6 mean V_F=3.143144245e-1 mean V_G=8.216159921e-1 mean lambda=0.617443639
+   CG: 24 solve pairs; V_F iterations mean 15.0 max 18; V_G iterations mean 43.0 max 43; largest true relative residual 6.085e-12; solves above 1e-8: 0; time 0.17 s
+ weighted totals: sum V_G = 2.675618663013e2, sum (V_G - V_F) = 1.171055178939e2
+ second order: unconditional Var(F_P) = 1.367113444666e0 (CG 33 iterations, residual 4.95e-12); centered squares: sum (V_G - V_F)^2 / sum V_G^2 = 0.209078254903; squares F_P^2: ratio = 0.351833162055
+ d=4 n'=2: ratio(2) = 0.437676412983 (full pass, no sampling); n' * ratio = 0.875352825967; time 0.9 s
+
+-- cross-check of the multiplicity weighting: d = 4, n' = 2, N = 8, all 16 classes x' in {0,1}^4, each with weight 1 --
+ class 0 multiplicity 1: d=4 N=8 n'=2 x'=(0,0,0,0): |V'|=64 links, |T|=4, |R|=18, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:12 u=3:0 u=4:0], columns V_F=64 V_G=15364, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.125901769463e1, sum (V_G - V_F) = 2.538604201581e0, class ratio = 0.225472973792, P with lambda > 0.05: 18 of 18, lambda min 1.710782e-1 max 2.669226e-1
+   by u_P: u=0: n=6 mean V_F=6.726924415e-1 mean V_G=8.115270610e-1 mean lambda=0.171078238; u=2: n=12 mean V_F=3.903549037e-1 mean V_G=5.324879441e-1 mean lambda=0.266922551
+   CG: 18 solve pairs; V_F iterations mean 16.7 max 19; V_G iterations mean 45.3 max 48; largest true relative residual 8.995e-12; solves above 1e-8: 0; time 0.13 s
+ class 1 multiplicity 1: d=4 N=8 n'=2 x'=(1,0,0,0): |V'|=64 links, |T|=5, |R|=21, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:9 u=3:6 u=4:0], columns V_F=64 V_G=15365, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.407893973293e1, sum (V_G - V_F) = 5.241328719907e0, class ratio = 0.372281494156, P with lambda > 0.05: 21 of 21, lambda min 1.710285e-1 max 6.174978e-1
+   by u_P: u=0: n=6 mean V_F=6.012527414e-1 mean V_G=8.148900380e-1 mean lambda=0.261792450; u=2: n=9 mean V_F=4.367428334e-1 mean V_G=6.559039485e-1 mean lambda=0.325519115; u=3: n=6 mean V_F=2.165681773e-1 mean V_G=5.477439947e-1 mean lambda=0.604617888
+   CG: 21 solve pairs; V_F iterations mean 20.3 max 24; V_G iterations mean 48.9 max 53; largest true relative residual 8.488e-12; solves above 1e-8: 0; time 0.17 s
+ class 2 multiplicity 1: d=4 N=8 n'=2 x'=(0,1,0,0): |V'|=64 links, |T|=5, |R|=21, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:9 u=3:6 u=4:0], columns V_F=64 V_G=15365, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.407893973293e1, sum (V_G - V_F) = 5.241328719907e0, class ratio = 0.372281494156, P with lambda > 0.05: 21 of 21, lambda min 1.710285e-1 max 6.174978e-1
+   by u_P: u=0: n=6 mean V_F=6.012527414e-1 mean V_G=8.148900380e-1 mean lambda=0.261792450; u=2: n=9 mean V_F=4.367428334e-1 mean V_G=6.559039485e-1 mean lambda=0.325519115; u=3: n=6 mean V_F=2.165681773e-1 mean V_G=5.477439947e-1 mean lambda=0.604617888
+   CG: 21 solve pairs; V_F iterations mean 20.3 max 24; V_G iterations mean 48.9 max 53; largest true relative residual 8.488e-12; solves above 1e-8: 0; time 0.17 s
+ class 3 multiplicity 1: d=4 N=8 n'=2 x'=(1,1,0,0): |V'|=64 links, |T|=6, |R|=23, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:5 u=1:1 u=2:8 u=3:9 u=4:0], columns V_F=64 V_G=15366, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.689886177123e1, sum (V_G - V_F) = 7.748218130235e0, class ratio = 0.458505326283, P with lambda > 0.05: 23 of 23, lambda min 1.709127e-1 max 6.190526e-1
+   by u_P: u=0: n=5 mean V_F=5.734172735e-1 mean V_G=8.175804196e-1 mean lambda=0.298405149; u=1: n=1 mean V_F=4.002085095e-1 mean V_G=8.216159921e-1 mean lambda=0.512900779; u=2: n=8 mean V_F=4.483489875e-1 mean V_G=7.797539671e-1 mean lambda=0.420271244; u=3: n=9 mean V_F=2.551729849e-1 mean V_G=6.390346605e-1 mean lambda=0.600064923
+   CG: 23 solve pairs; V_F iterations mean 21.8 max 23; V_G iterations mean 49.7 max 54; largest true relative residual 9.169e-12; solves above 1e-8: 0; time 0.18 s
+ class 4 multiplicity 1: d=4 N=8 n'=2 x'=(0,0,1,0): |V'|=64 links, |T|=5, |R|=21, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:9 u=3:6 u=4:0], columns V_F=64 V_G=15365, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.407893973293e1, sum (V_G - V_F) = 5.241328719907e0, class ratio = 0.372281494156, P with lambda > 0.05: 21 of 21, lambda min 1.710285e-1 max 6.174978e-1
+   by u_P: u=0: n=6 mean V_F=6.012527414e-1 mean V_G=8.148900380e-1 mean lambda=0.261792450; u=2: n=9 mean V_F=4.367428334e-1 mean V_G=6.559039485e-1 mean lambda=0.325519115; u=3: n=6 mean V_F=2.165681773e-1 mean V_G=5.477439947e-1 mean lambda=0.604617888
+   CG: 21 solve pairs; V_F iterations mean 20.3 max 24; V_G iterations mean 48.9 max 53; largest true relative residual 8.488e-12; solves above 1e-8: 0; time 0.17 s
+ class 5 multiplicity 1: d=4 N=8 n'=2 x'=(1,0,1,0): |V'|=64 links, |T|=6, |R|=23, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:5 u=1:1 u=2:8 u=3:9 u=4:0], columns V_F=64 V_G=15366, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.689886177123e1, sum (V_G - V_F) = 7.748218130235e0, class ratio = 0.458505326283, P with lambda > 0.05: 23 of 23, lambda min 1.709127e-1 max 6.190526e-1
+   by u_P: u=0: n=5 mean V_F=5.734172735e-1 mean V_G=8.175804196e-1 mean lambda=0.298405149; u=1: n=1 mean V_F=4.002085095e-1 mean V_G=8.216159921e-1 mean lambda=0.512900779; u=2: n=8 mean V_F=4.483489875e-1 mean V_G=7.797539671e-1 mean lambda=0.420271244; u=3: n=9 mean V_F=2.551729849e-1 mean V_G=6.390346605e-1 mean lambda=0.600064923
+   CG: 23 solve pairs; V_F iterations mean 21.8 max 23; V_G iterations mean 49.7 max 54; largest true relative residual 9.169e-12; solves above 1e-8: 0; time 0.19 s
+ class 6 multiplicity 1: d=4 N=8 n'=2 x'=(0,1,1,0): |V'|=64 links, |T|=6, |R|=23, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:5 u=1:1 u=2:8 u=3:9 u=4:0], columns V_F=64 V_G=15366, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.689886177123e1, sum (V_G - V_F) = 7.748218130235e0, class ratio = 0.458505326283, P with lambda > 0.05: 23 of 23, lambda min 1.709127e-1 max 6.190526e-1
+   by u_P: u=0: n=5 mean V_F=5.734172735e-1 mean V_G=8.175804196e-1 mean lambda=0.298405149; u=1: n=1 mean V_F=4.002085095e-1 mean V_G=8.216159921e-1 mean lambda=0.512900779; u=2: n=8 mean V_F=4.483489875e-1 mean V_G=7.797539671e-1 mean lambda=0.420271244; u=3: n=9 mean V_F=2.551729849e-1 mean V_G=6.390346605e-1 mean lambda=0.600064923
+   CG: 23 solve pairs; V_F iterations mean 21.8 max 23; V_G iterations mean 49.7 max 54; largest true relative residual 9.169e-12; solves above 1e-8: 0; time 0.19 s
+ class 7 multiplicity 1: d=4 N=8 n'=2 x'=(1,1,1,0): |V'|=64 links, |T|=7, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:3 u=1:3 u=2:9 u=3:9 u=4:0], columns V_F=64 V_G=15367, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.971878380952e1, sum (V_G - V_F) = 9.770426599643e0, class ratio = 0.495488296541, P with lambda > 0.05: 24 of 24, lambda min 2.868802e-1 max 6.240600e-1
+   by u_P: u=0: n=3 mean V_F=5.859106468e-1 mean V_G=8.216159921e-1 mean lambda=0.286880182; u=1: n=3 mean V_F=4.643082551e-1 mean V_G=8.216159921e-1 mean lambda=0.434884107; u=2: n=9 mean V_F=4.279592553e-1 mean V_G=8.216159921e-1 mean lambda=0.479124969; u=3: n=9 mean V_F=3.273408007e-1 mean V_G=8.216159921e-1 mean lambda=0.601589059
+   CG: 24 solve pairs; V_F iterations mean 21.5 max 23; V_G iterations mean 47.0 max 51; largest true relative residual 9.800e-12; solves above 1e-8: 0; time 0.18 s
+ class 8 multiplicity 1: d=4 N=8 n'=2 x'=(0,0,0,1): |V'|=64 links, |T|=5, |R|=21, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:6 u=1:0 u=2:9 u=3:6 u=4:0], columns V_F=64 V_G=15365, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.407893973293e1, sum (V_G - V_F) = 5.241328719907e0, class ratio = 0.372281494156, P with lambda > 0.05: 21 of 21, lambda min 1.710285e-1 max 6.174978e-1
+   by u_P: u=0: n=6 mean V_F=6.012527414e-1 mean V_G=8.148900380e-1 mean lambda=0.261792450; u=2: n=9 mean V_F=4.367428334e-1 mean V_G=6.559039485e-1 mean lambda=0.325519115; u=3: n=6 mean V_F=2.165681773e-1 mean V_G=5.477439947e-1 mean lambda=0.604617888
+   CG: 21 solve pairs; V_F iterations mean 20.3 max 24; V_G iterations mean 48.9 max 53; largest true relative residual 8.488e-12; solves above 1e-8: 0; time 0.17 s
+ class 9 multiplicity 1: d=4 N=8 n'=2 x'=(1,0,0,1): |V'|=64 links, |T|=6, |R|=23, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:5 u=1:1 u=2:8 u=3:9 u=4:0], columns V_F=64 V_G=15366, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.689886177123e1, sum (V_G - V_F) = 7.748218130235e0, class ratio = 0.458505326283, P with lambda > 0.05: 23 of 23, lambda min 1.709127e-1 max 6.190526e-1
+   by u_P: u=0: n=5 mean V_F=5.734172735e-1 mean V_G=8.175804196e-1 mean lambda=0.298405149; u=1: n=1 mean V_F=4.002085095e-1 mean V_G=8.216159921e-1 mean lambda=0.512900779; u=2: n=8 mean V_F=4.483489875e-1 mean V_G=7.797539671e-1 mean lambda=0.420271244; u=3: n=9 mean V_F=2.551729849e-1 mean V_G=6.390346605e-1 mean lambda=0.600064923
+   CG: 23 solve pairs; V_F iterations mean 21.8 max 23; V_G iterations mean 49.7 max 54; largest true relative residual 9.169e-12; solves above 1e-8: 0; time 0.19 s
+ class 10 multiplicity 1: d=4 N=8 n'=2 x'=(0,1,0,1): |V'|=64 links, |T|=6, |R|=23, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:5 u=1:1 u=2:8 u=3:9 u=4:0], columns V_F=64 V_G=15366, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.689886177123e1, sum (V_G - V_F) = 7.748218130235e0, class ratio = 0.458505326283, P with lambda > 0.05: 23 of 23, lambda min 1.709127e-1 max 6.190526e-1
+   by u_P: u=0: n=5 mean V_F=5.734172735e-1 mean V_G=8.175804196e-1 mean lambda=0.298405149; u=1: n=1 mean V_F=4.002085095e-1 mean V_G=8.216159921e-1 mean lambda=0.512900779; u=2: n=8 mean V_F=4.483489875e-1 mean V_G=7.797539671e-1 mean lambda=0.420271244; u=3: n=9 mean V_F=2.551729849e-1 mean V_G=6.390346605e-1 mean lambda=0.600064923
+   CG: 23 solve pairs; V_F iterations mean 21.8 max 23; V_G iterations mean 49.7 max 54; largest true relative residual 9.169e-12; solves above 1e-8: 0; time 0.19 s
+ class 11 multiplicity 1: d=4 N=8 n'=2 x'=(1,1,0,1): |V'|=64 links, |T|=7, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:3 u=1:3 u=2:9 u=3:9 u=4:0], columns V_F=64 V_G=15367, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.971878380952e1, sum (V_G - V_F) = 9.770426599643e0, class ratio = 0.495488296541, P with lambda > 0.05: 24 of 24, lambda min 2.868802e-1 max 6.240600e-1
+   by u_P: u=0: n=3 mean V_F=5.859106468e-1 mean V_G=8.216159921e-1 mean lambda=0.286880182; u=1: n=3 mean V_F=4.643082551e-1 mean V_G=8.216159921e-1 mean lambda=0.434884107; u=2: n=9 mean V_F=4.279592553e-1 mean V_G=8.216159921e-1 mean lambda=0.479124969; u=3: n=9 mean V_F=3.273408007e-1 mean V_G=8.216159921e-1 mean lambda=0.601589059
+   CG: 24 solve pairs; V_F iterations mean 21.5 max 23; V_G iterations mean 47.0 max 51; largest true relative residual 9.800e-12; solves above 1e-8: 0; time 0.18 s
+ class 12 multiplicity 1: d=4 N=8 n'=2 x'=(0,0,1,1): |V'|=64 links, |T|=6, |R|=23, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:5 u=1:1 u=2:8 u=3:9 u=4:0], columns V_F=64 V_G=15366, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.689886177123e1, sum (V_G - V_F) = 7.748218130235e0, class ratio = 0.458505326283, P with lambda > 0.05: 23 of 23, lambda min 1.709127e-1 max 6.190526e-1
+   by u_P: u=0: n=5 mean V_F=5.734172735e-1 mean V_G=8.175804196e-1 mean lambda=0.298405149; u=1: n=1 mean V_F=4.002085095e-1 mean V_G=8.216159921e-1 mean lambda=0.512900779; u=2: n=8 mean V_F=4.483489875e-1 mean V_G=7.797539671e-1 mean lambda=0.420271244; u=3: n=9 mean V_F=2.551729849e-1 mean V_G=6.390346605e-1 mean lambda=0.600064923
+   CG: 23 solve pairs; V_F iterations mean 21.8 max 23; V_G iterations mean 49.7 max 54; largest true relative residual 9.169e-12; solves above 1e-8: 0; time 0.18 s
+ class 13 multiplicity 1: d=4 N=8 n'=2 x'=(1,0,1,1): |V'|=64 links, |T|=7, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:3 u=1:3 u=2:9 u=3:9 u=4:0], columns V_F=64 V_G=15367, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.971878380952e1, sum (V_G - V_F) = 9.770426599643e0, class ratio = 0.495488296541, P with lambda > 0.05: 24 of 24, lambda min 2.868802e-1 max 6.240600e-1
+   by u_P: u=0: n=3 mean V_F=5.859106468e-1 mean V_G=8.216159921e-1 mean lambda=0.286880182; u=1: n=3 mean V_F=4.643082551e-1 mean V_G=8.216159921e-1 mean lambda=0.434884107; u=2: n=9 mean V_F=4.279592553e-1 mean V_G=8.216159921e-1 mean lambda=0.479124969; u=3: n=9 mean V_F=3.273408007e-1 mean V_G=8.216159921e-1 mean lambda=0.601589059
+   CG: 24 solve pairs; V_F iterations mean 21.5 max 23; V_G iterations mean 47.0 max 51; largest true relative residual 9.800e-12; solves above 1e-8: 0; time 0.18 s
+ class 14 multiplicity 1: d=4 N=8 n'=2 x'=(0,1,1,1): |V'|=64 links, |T|=7, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:3 u=1:3 u=2:9 u=3:9 u=4:0], columns V_F=64 V_G=15367, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.971878380952e1, sum (V_G - V_F) = 9.770426599643e0, class ratio = 0.495488296541, P with lambda > 0.05: 24 of 24, lambda min 2.868802e-1 max 6.240600e-1
+   by u_P: u=0: n=3 mean V_F=5.859106468e-1 mean V_G=8.216159921e-1 mean lambda=0.286880182; u=1: n=3 mean V_F=4.643082551e-1 mean V_G=8.216159921e-1 mean lambda=0.434884107; u=2: n=9 mean V_F=4.279592553e-1 mean V_G=8.216159921e-1 mean lambda=0.479124969; u=3: n=9 mean V_F=3.273408007e-1 mean V_G=8.216159921e-1 mean lambda=0.601589059
+   CG: 24 solve pairs; V_F iterations mean 21.5 max 23; V_G iterations mean 47.0 max 51; largest true relative residual 9.800e-12; solves above 1e-8: 0; time 0.18 s
+ class 15 multiplicity 1: d=4 N=8 n'=2 x'=(1,1,1,1): |V'|=64 links, |T|=8, |R|=24, touched fine plaquettes=192, of which 48 have even transverse coordinates (all of those in tilings of R: yes), m_t=48, hist u_P [u=0:0 u=1:6 u=2:12 u=3:6 u=4:0], columns V_F=64 V_G=15368, rows V_F=192 V_G=24576
+   full pass over R: sum V_G = 1.971878380952e1, sum (V_G - V_F) = 8.030583632732e0, class ratio = 0.407255523987, P with lambda > 0.05: 24 of 24, lambda min 2.016380e-1 max 6.174436e-1
+   by u_P: u=1: n=6 mean V_F=6.559469927e-1 mean V_G=8.216159921e-1 mean lambda=0.201637993; u=2: n=12 mean V_F=4.888859728e-1 mean V_G=8.216159921e-1 mean lambda=0.404970232; u=3: n=6 mean V_F=3.143144245e-1 mean V_G=8.216159921e-1 mean lambda=0.617443639
+   CG: 24 solve pairs; V_F iterations mean 15.0 max 18; V_G iterations mean 43.0 max 43; largest true relative residual 6.085e-12; solves above 1e-8: 0; time 0.16 s
+ weighted totals: sum V_G = 2.675618663013e2, sum (V_G - V_F) = 1.171055178939e2
+ second order: unconditional Var(F_P) = 1.367113444666e0 (CG 33 iterations, residual 4.95e-12); centered squares: sum (V_G - V_F)^2 / sum V_G^2 = 0.209078254903; squares F_P^2: ratio = 0.351833162055
+ d=4 n'=2 from all 16 classes: ratio(2) = 0.437676412983; difference from the representative computation = -5.551e-17 [pass]; time 2.8 s
+elapsed 3.8 s
+
+Run C: d=4 N=12 n'=4 x'=(0,0,0,0): |V'|=1024 links, |T|=64, |R|=192, touched fine plaquettes=2304, of which 576 have even transverse coordinates (all of those in tilings of R: yes), m_t=576, hist u_P [u=0:96 u=1:0 u=2:96 u=3:0 u=4:0], columns V_F=1024 V_G=77824, rows V_F=2304 V_G=124416
+   g1 = F_P, plane (0,1), fine base point (-2,0,0,0) (in R: yes): t_P=2 u_P=2 (expected t=2 [pass]), V_F = 4.168175916097e-1, V_G = 6.053522487038e-1, lambda = 0.311446199296; CG iterations V_F 51 V_G 70, true residuals 7.48e-12 6.78e-12
+   g2 = F_P, plane (0,1), fine base point (0,0,0,0) (in R: yes): t_P=4 u_P=0 (expected t=4 [pass]), V_F = 1.230188272029e0, V_G = 1.345772848330e0, lambda = 0.085887136485; CG iterations V_F 49 V_G 60, true residuals 7.32e-12 8.88e-12
+   g3 = sum of F_P over the 192 plaquettes of R: 528 nonzero fine-link coefficients; |W_F^T a| = 0.000e0, |W_G^T a| = 0.000e0: both right-hand sides vanish exactly, so g3 is a function of the coarse links outside T alone; V_F = 0, V_G = 0, lambda = 0/0 (undefined); no solve performed
+elapsed 3.9 s
+
+-- averaged one-plaquette ratio, d = 4, n' = 4, N = 12, representatives k = 0..4 with multiplicities 1, 4, 6, 4, 1 --
+ calibration: 0.059 s per single-plaquette solve pair in run C, 1040 plaquettes in R over the five representatives, projected full pass 61 s (budget 900 s): FULL PASS
+ class 0 multiplicity 1: d=4 N=12 n'=4 x'=(0,0,0,0): |V'|=1024 links, |T|=64, |R|=192, touched fine plaquettes=2304, of which 576 have even transverse coordinates (all of those in tilings of R: yes), m_t=576, hist u_P [u=0:96 u=1:0 u=2:96 u=3:0 u=4:0], columns V_F=1024 V_G=77824, rows V_F=2304 V_G=124416
+   full pass over R: sum V_G = 1.746319134299e2, sum (V_G - V_F) = 3.061925446668e1, class ratio = 0.175335961597, P with lambda > 0.05: 174 of 192, lambda min 2.435695e-2 max 3.716978e-1
+   by u_P: u=0: n=96 mean V_F=1.022490100e0 mean V_G=1.110535040e0 mean lambda=0.082162755; u=2: n=96 mean V_F=4.776417641e-1 mean V_G=7.085473920e-1 mean lambda=0.321315013
+   CG: 192 solve pairs; V_F iterations mean 51.1 max 54; V_G iterations mean 68.7 max 72; largest true relative residual 9.978e-12; solves above 1e-8: 0; time 12.68 s
+ class 1 multiplicity 4: d=4 N=12 n'=4 x'=(1,0,0,0): |V'|=1024 links, |T|=72, |R|=204, touched fine plaquettes=2304, of which 576 have even transverse coordinates (all of those in tilings of R: yes), m_t=576, hist u_P [u=0:96 u=1:0 u=2:84 u=3:24 u=4:0], columns V_F=1024 V_G=77832, rows V_F=2304 V_G=124416
+   full pass over R: sum V_G = 1.940062968777e2, sum (V_G - V_F) = 4.795899053570e1, class ratio = 0.247203267665, P with lambda > 0.05: 189 of 204, lambda min 2.231931e-2 max 6.237717e-1
+   by u_P: u=0: n=96 mean V_F=9.863140363e-1 mean V_G=1.112025034e0 mean lambda=0.119154270; u=2: n=84 mean V_F=5.330823504e-1 mean V_G=8.492160215e-1 mean lambda=0.365276101; u=3: n=24 mean V_F=2.742600593e-1 mean V_G=6.632394932e-1 mean lambda=0.588996239
+   CG: 204 solve pairs; V_F iterations mean 52.0 max 55; V_G iterations mean 74.8 max 82; largest true relative residual 9.993e-12; solves above 1e-8: 0; time 13.72 s
+ class 2 multiplicity 6: d=4 N=12 n'=4 x'=(1,1,0,0): |V'|=1024 links, |T|=80, |R|=212, touched fine plaquettes=2304, of which 576 have even transverse coordinates (all of those in tilings of R: yes), m_t=576, hist u_P [u=0:92 u=1:4 u=2:80 u=3:36 u=4:0], columns V_F=1024 V_G=77840, rows V_F=2304 V_G=124416
+   full pass over R: sum V_G = 2.105891254962e2, sum (V_G - V_F) = 6.131896393054e1, class ratio = 0.291178206786, P with lambda > 0.05: 198 of 212, lambda min 2.157371e-2 max 6.237778e-1
+   by u_P: u=0: n=92 mean V_F=9.844347195e-1 mean V_G=1.125181737e0 mean lambda=0.130917623; u=1: n=4 mean V_F=5.420877403e-1 mean V_G=8.392122953e-1 mean lambda=0.354051718; u=2: n=80 mean V_F=5.683376202e-1 mean V_G=9.611132627e-1 mean lambda=0.405941000; u=3: n=36 mean V_F=3.074112997e-1 mean V_G=7.451804305e-1 mean lambda=0.588554811
+   CG: 212 solve pairs; V_F iterations mean 52.3 max 55; V_G iterations mean 74.9 max 85; largest true relative residual 9.969e-12; solves above 1e-8: 0; time 14.41 s
+ class 3 multiplicity 4: d=4 N=12 n'=4 x'=(1,1,1,0): |V'|=1024 links, |T|=88, |R|=216, touched fine plaquettes=2304, of which 576 have even transverse coordinates (all of those in tilings of R: yes), m_t=576, hist u_P [u=0:84 u=1:12 u=2:84 u=3:36 u=4:0], columns V_F=1024 V_G=77848, rows V_F=2304 V_G=124416
+   full pass over R: sum V_G = 2.216216233349e2, sum (V_G - V_F) = 6.748152724897e1, class ratio = 0.304489815721, P with lambda > 0.05: 207 of 216, lambda min 2.162812e-2 max 6.237955e-1
+   by u_P: u=0: n=84 mean V_F=1.021463642e0 mean V_G=1.153322396e0 mean lambda=0.117813098; u=1: n=12 mean V_F=6.120504454e-1 mean V_G=8.392122953e-1 mean lambda=0.270684607; u=2: n=84 mean V_F=5.795065016e-1 mean V_G=1.005480380e0 mean lambda=0.422787738; u=3: n=36 mean V_F=3.420555186e-1 mean V_G=8.392122953e-1 mean lambda=0.592408833
+   CG: 216 solve pairs; V_F iterations mean 52.2 max 55; V_G iterations mean 67.3 max 76; largest true relative residual 9.820e-12; solves above 1e-8: 0; time 13.42 s
+ class 4 multiplicity 1: d=4 N=12 n'=4 x'=(1,1,1,1): |V'|=1024 links, |T|=96, |R|=216, touched fine plaquettes=2304, of which 576 have even transverse coordinates (all of those in tilings of R: yes), m_t=576, hist u_P [u=0:72 u=1:24 u=2:96 u=3:24 u=4:0], columns V_F=1024 V_G=77856, rows V_F=2304 V_G=124416
+   full pass over R: sum V_G = 2.216216233349e2, sum (V_G - V_F) = 6.034620001822e1, class ratio = 0.272293827245, P with lambda > 0.05: 210 of 216, lambda min 2.167564e-2 max 6.237715e-1
+   by u_P: u=0: n=72 mean V_F=1.112388869e0 mean V_G=1.205674079e0 mean lambda=0.078960080; u=1: n=24 mean V_F=7.151395185e-1 mean V_G=8.392122953e-1 mean lambda=0.147844327; u=2: n=96 mean V_F=5.851609883e-1 mean V_G=9.846968694e-1 mean lambda=0.402149428; u=3: n=24 mean V_F=3.268592260e-1 mean V_G=8.392122953e-1 mean lambda=0.610516638
+   CG: 216 solve pairs; V_F iterations mean 51.6 max 55; V_G iterations mean 52.7 max 54; largest true relative residual 9.854e-12; solves above 1e-8: 0; time 10.26 s
+ weighted totals: sum V_G = 3.322299970592e3, sum (V_G - V_F) = 9.206413092068e2
+ second order: unconditional Var(F_P) = 1.368907218815e0 (CG 51 iterations, residual 9.12e-12); centered squares: sum (V_G - V_F)^2 / sum V_G^2 = 0.098784303684; squares F_P^2: ratio = 0.196075804680
+ d=4 n'=4: ratio(4) = 0.277109628076 (full pass, no sampling); n' * ratio = 1.108438512303; time 64.5 s
+
+== Summary ==
+V1 [pass]: largest |lambda - formula| = 5.107e-15
+V2 [pass]: largest |Q gauge|/|gauge| = 0.000e0, largest |a_P . gauge| = 2.220e-16
+V3 [pass] 0 <= V_F <= V_G (1 + 1e-9) in 1700 of 1700 solve pairs; largest V_F/V_G = 0.991304347826; smallest V_F = 2.095133e-1
+CG: 1700 solve pairs; V_F iterations mean 39.9 max 55; V_G iterations mean 59.1 max 85; largest true relative residual 9.993e-12; solves above 1e-8: 0
+d = 4 only: CG: 1515 solve pairs; V_F iterations mean 42.0 max 55; V_G iterations mean 61.4 max 85; largest true relative residual 9.993e-12; solves above 1e-8: 0
+d=2 n'=2: ratio = 0.517045454545, exact = 0.517045454545, n' * ratio = 1.034090909091
+d=2 n'=4: ratio = 0.329973118280, exact = 0.329973118280, n' * ratio = 1.319892473118
+d=2 n'=8: ratio = 0.195460526316, exact = 0.195460526316, n' * ratio = 1.563684210526
+d = 2 averaged-ratio cross-check against the exact formula: [pass]
+d=4 n'=2: ratio(2) = 0.437676412983, n' * ratio = 0.875352825967 (full pass); all-16-classes value 0.437676412983
+d=4 n'=4: ratio(4) = 0.277109628076, n' * ratio = 1.108438512303 (full pass)
+total run time 68.5 s
