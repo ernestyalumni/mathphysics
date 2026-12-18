@@ -1,0 +1,34 @@
+PILOT pair=0 series=joint tau=0.5289615363 lag=4 constant=false capped=false
+PILOT pair=0 series=winding tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=0 series=time-A tau=0.9081874920 lag=10 constant=false capped=false
+PILOT pair=0 series=block-A tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=0 series=spatial-A tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=0 series=time-B tau=0.7804624018 lag=6 constant=false capped=false
+PILOT pair=0 series=block-B tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=0 series=spatial-B tau=0.6759485044 lag=6 constant=false capped=false
+PILOT pair=1 series=joint tau=0.5532138195 lag=4 constant=false capped=false
+PILOT pair=1 series=winding tau=0.5650318977 lag=4 constant=false capped=false
+PILOT pair=1 series=time-A tau=0.7718946844 lag=6 constant=false capped=false
+PILOT pair=1 series=block-A tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=1 series=spatial-A tau=0.5082889598 lag=4 constant=false capped=false
+PILOT pair=1 series=time-B tau=1.1229755919 lag=8 constant=false capped=false
+PILOT pair=1 series=block-B tau=0.5065429664 lag=4 constant=false capped=false
+PILOT pair=1 series=spatial-B tau=0.5804770912 lag=6 constant=false capped=false
+PILOT pair=2 series=joint tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=2 series=winding tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=2 series=time-A tau=1.1106875186 lag=10 constant=false capped=false
+PILOT pair=2 series=block-A tau=0.5180378594 lag=4 constant=false capped=false
+PILOT pair=2 series=spatial-A tau=0.5604417568 lag=6 constant=false capped=false
+PILOT pair=2 series=time-B tau=0.8248782921 lag=8 constant=false capped=false
+PILOT pair=2 series=block-B tau=0.5706405283 lag=6 constant=false capped=false
+PILOT pair=2 series=spatial-B tau=0.5276720540 lag=4 constant=false capped=false
+PILOT pair=3 series=joint tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=3 series=winding tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=3 series=time-A tau=0.9569228538 lag=8 constant=false capped=false
+PILOT pair=3 series=block-A tau=0.5000000000 lag=2 constant=false capped=false
+PILOT pair=3 series=spatial-A tau=0.6027937877 lag=4 constant=false capped=false
+PILOT pair=3 series=time-B tau=1.0780789667 lag=12 constant=false capped=false
+PILOT pair=3 series=block-B tau=0.6617135254 lag=6 constant=false capped=false
+PILOT pair=3 series=spatial-B tau=0.6187304090 lag=6 constant=false capped=false
+WARM 4096 DRAWS 1024 STRIDE 8
+ELIGIBLE block=16
