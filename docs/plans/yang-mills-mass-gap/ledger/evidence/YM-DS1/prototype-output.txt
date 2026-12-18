@@ -1,0 +1,81 @@
+YM-DS1 Z2 prototype (registration: prototype-registration.md)
+weight exp(beta sum_p sigma_p); Hamming metric; sup over a superset of boundary signs
+
+C3a one coordinate: W1 = 0.300000000000000 (expected 0.3)
+C3b product measures, 2000 pairs: max |W1 - sum TV| = 8.88e-16
+C3c random pairs, 20000: max dual gap 2.44e-15, max Lipschitz violation 0.00e0, max (marginal bound - W1) 2.11e-15
+C2 line field sigma (classes x0x1x2x3 = 0000..1111): [0, 1, 3, 3, 2, 1, 2, 0, 0, 2, 1, 2, 3, 3, 1, 0]; one fixed link per plaquette and straight lines: true
+
+Z2 class ceiling (620/49) tanh(2b)/2 = 1: beta_cc = 0.0797005
+
+==== gauge LF (line field of the source) ====
+free classes 48, free-partner histogram per cell: 12:48  (K = 12)
+C1 counts as registered: true
+blocks containing each free link: all six: true
+plaquette blocks touching partners, summed over classes: 2496; distinct patterns: 2
+block sizes (free links per plaquette) among them: 1:0 2:0 3:2496 4:0
+C4 single-link coefficient tanh(2b)/2 where at most three of the other five plaquettes are fixed (b = 0.07): true
+C5 beta = 1e-4: max L/R / (tanh(2b)/2) = 10.00073, first-order count max = 10.00000; column max / c = 12.00000
+beta_1   (max column sum = 1)      = 0.0841181
+beta_row (max row sum = 1)         = 0.0841181
+beta_rho (Perron root = 1)         = 0.0841181
+beta_P   (plaquette family, L/R=1) = 0.0929782   worst class: x=[0, 0, 0, 0] mu=1
+gain beta_P / beta_1 = 1.10533;  beta_P / beta_rho = 1.10533
+verdict against the class ceiling 0.0797005: PASSES_CEILING
+  beta 0.0500: col max 0.59801  row max 0.59801  Perron 0.59801  plaquette L/R max 0.51951
+  beta 0.0600: col max 0.71656  row max 0.71656  Perron 0.71656  plaquette L/R max 0.62840
+  beta 0.0700: col max 0.83455  row max 0.83455  Perron 0.83455  plaquette L/R max 0.73903
+  beta 0.0797: col max 0.94838  row max 0.94838  Perron 0.94838  plaquette L/R max 0.84805
+  beta 0.0900: col max 1.06849  row max 1.06849  Perron 1.06849  plaquette L/R max 0.96564
+W1 calls 40596; max dual gap 1.58e-15; max Lipschitz violation 0.00e0
+
+==== gauge G116 (first link of every coarse path fixed) ====
+free classes 60, free-partner histogram per cell: 15:16 17:12 18:32  (K = 18)
+C1 counts as registered: true
+blocks containing each free link: all six: true
+plaquette blocks touching partners, summed over classes: 3792; distinct patterns: 6
+block sizes (free links per plaquette) among them: 1:0 2:144 3:396 4:3252
+C4 single-link coefficient tanh(2b)/2 where at most three of the other five plaquettes are fixed (b = 0.07): true
+C5 beta = 1e-4: max L/R / (tanh(2b)/2) = 15.00073, first-order count max = 15.00000; column max / c = 18.00000
+beta_1   (max column sum = 1)      = 0.0557859
+beta_row (max row sum = 1)         = 0.0557859
+beta_rho (Perron root = 1)         = 0.0586421
+beta_P   (plaquette family, L/R=1) = 0.0644846   worst class: x=[0, 1, 1, 1] mu=3
+gain beta_P / beta_1 = 1.15593;  beta_P / beta_rho = 1.09963
+verdict against the class ceiling 0.0797005: BELOW_CEILING
+  beta 0.0500: col max 0.89701  row max 0.89701  Perron 0.85369  plaquette L/R max 0.76913
+  beta 0.0600: col max 1.07485  row max 1.07485  Perron 1.02294  plaquette L/R max 0.92807
+  beta 0.0700: col max 1.25183  row max 1.25183  Perron 1.19138  plaquette L/R max 1.08904
+  beta 0.0797: col max 1.42257  row max 1.42257  Perron 1.35387  plaquette L/R max 1.24724
+  beta 0.0900: col max 1.60273  row max 1.60273  Perron 1.52533  plaquette L/R max 1.41763
+W1 calls 247204; max dual gap 1.26e-14; max Lipschitz violation 0.00e0
+
+==== gauge W4F (forest of YM-W4, E4) ====
+free classes 49, free-partner histogram per cell: 10:1 11:6 12:5 13:13 14:11 15:13  (K = 15)
+C1 counts as registered: true
+blocks containing each free link: all six: true
+plaquette blocks touching partners, summed over classes: 2604; distinct patterns: 15
+block sizes (free links per plaquette) among them: 1:13 2:352 3:1404 4:835
+C4 single-link coefficient tanh(2b)/2 where at most three of the other five plaquettes are fixed (b = 0.07): true
+C5 beta = 1e-4: max L/R / (tanh(2b)/2) = 12.50088, first-order count max = 12.50000; column max / c = 15.00000
+beta_1   (max column sum = 1)      = 0.0670660
+beta_row (max row sum = 1)         = 0.0670660
+beta_rho (Perron root = 1)         = 0.0745173
+beta_P   (plaquette family, L/R=1) = 0.0756255   worst class: x=[1, 0, 1, 1] mu=0
+gain beta_P / beta_1 = 1.12763;  beta_P / beta_rho = 1.01487
+verdict against the class ceiling 0.0797005: BELOW_CEILING
+  beta 0.0500: col max 0.74751  row max 0.74751  Perron 0.67370  plaquette L/R max 0.64829
+  beta 0.0600: col max 0.89570  row max 0.89570  Perron 0.80726  plaquette L/R max 0.78389
+  beta 0.0700: col max 1.04319  row max 1.04319  Perron 0.94019  plaquette L/R max 0.92159
+  beta 0.0797: col max 1.18548  row max 1.18548  Perron 1.06842  plaquette L/R max 1.05721
+  beta 0.0900: col max 1.33561  row max 1.33561  Perron 1.20373  plaquette L/R max 1.20346
+W1 calls 617180; max dual gap 1.26e-14; max Lipschitz violation 0.00e0
+
+==== summary ====
+gauge | K | beta_1 | beta_rho | beta_P | beta_P/beta_1 | ceiling
+LF (line field of the source) | 12 | 0.08412 | 0.08412 | 0.09298 | 1.1053 | PASSES
+G116 (first link of every coarse path fixed) | 18 | 0.05579 | 0.05864 | 0.06448 | 1.1559 | BELOW
+W4F (forest of YM-W4, E4) | 15 | 0.06707 | 0.07452 | 0.07563 | 1.1276 | BELOW
+
+all checks pass: true
+elapsed 16.0 s
