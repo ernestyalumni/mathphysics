@@ -1,0 +1,3 @@
+sigma = 0.1175123293
+excited strings g(6) part = 2.007928e-03
+two-flux g(6) part = 1.575255e-04

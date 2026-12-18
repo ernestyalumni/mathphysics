@@ -1,12 +1,18 @@
 # CPU release builds (no cuda feature) on the desktop, rustc of the repository toolchain.
 # dispersion_scan: source 2fa25912... (registration commit and addendum A; unchanged).
 c0fc7b62266b881b124a679329ba20e1bac980c3720c51ff77a47a2f3013a13f  dispersion_scan
-# dispersion_fit, three builds: registration source 6371ef08... (V0, V1, V2 first runs);
-# print precision widened, source c6b686fe... (V3-V5 first runs, V0 and V2 reruns, identical);
-# final, label of one MB group renamed, source e2ef4ec0... (V3-V5 outputs in this folder, V6).
+# dispersion_fit, four builds:
+#   registration source 6371ef08... (V0, V1, V2 first runs);
+#   print precision widened, source c6b686fe... (V3-V5 first runs; V0 and V2 reruns, identical);
+#   one MB group label renamed, source e2ef4ec0... (V3-V5 reruns; first V6 reduction);
+#   label string STRADDLES fixed, source 8a04b09b... (V6 kappa output differs only in its LABEL line);
+#   final, American spelling in the new code ("two-color"), source 962e6f12...: reproduces every output in this
+#   folder byte for byte (V2, V3-V6, predict), except the first selftest line, which was regenerated with it.
 9ef16add952cb5de792f65cbb2330e6613d480388846870843556a2332c3785e  dispersion_fit (registration source)
 c8c27bf160eae349804f938f0a8acb8d1aad3cc425ea68289c37b431b9daeebc  dispersion_fit (precision widened)
-717f98cc59f39f10130c79eaadbd410a1804a5946253d1b4b6d675f527423d48  dispersion_fit (final, addendum A)
+717f98cc59f39f10130c79eaadbd410a1804a5946253d1b4b6d675f527423d48  dispersion_fit (group label renamed)
+be916eb04cc442bf8cad3d692fb481851f99d6c050db9870484fbecfc922a514  dispersion_fit (label string fixed)
+91094aa7e34f860ddcb8d829906d2383e2584fe59aea059c89fa5ae8985379bf  dispersion_fit (final, addendum A)
 # master 176d2e098
 8790056164d5b32a1ead53fab57749b50d4c86fb10831c382f08c92ec0a974ee  master/dispersion_scan
 c251a4312df5993c712eea70d580023582bd944587de2fd912f775b2e9cd40d4  master/dispersion_fit

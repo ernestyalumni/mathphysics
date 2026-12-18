@@ -20,7 +20,11 @@ Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet as
    - `dispersion_fit` gains the modes `kappa`, `predict`, `synth` and `selftest`, reusing its reader and variational routines.
 
    Old invocations of both programs give byte-identical output (validations V1, V2).
-4. **Validation on the CPU** (one core, nice 19): V0 to V5 pass as registered; V6 is in the addendum. The selftests, the synthetic streams with exact energies, and the β = 0 null all behave as stated in advance. The free-boson Fock κ agrees with the separate YM-N23 program to all printed digits.
+4. **Validation on the CPU** (one core, nice 19): V0 to V6 all pass as registered.
+   - The selftests, the synthetic streams with exact energies, and the β = 0 null all behave as stated in advance.
+   - The free-boson Fock κ agrees with the separate YM-N23 program to all printed digits.
+   - V6 is a short replication of YM-N07 at β = 2.30 on 12³ × 16 with 3000 measurements. The rest energies agree with YM-N07 within 0.12 and 0.66 combined errors.
+   - V6 found one printing error, the STRADDLES label string, now fixed (addendum A1). It also showed that at that small sample a single noisy low class can move κ by about 0.007 (addendum A6).
 5. **Prediction** (registered, from YM-N07's energies at n = 6 extrapolated to β = 2.3235): **ESTIMATE_ABOVE_1/45**, with κ̂ ≈ 0.044 (MA). The measured states alone give 0.034 (M0), and the generous model 0.076 (MB). The difference from YM-R701's 0.013 is mostly the torelons' transverse-momentum towers (≈ 6·10⁻³ in g(6)) and the relativistic 0⁺⁺ tower (≈ 1.1·10⁻² against R701's ≈ 5·10⁻³). DS1b's ≈ 0.03 is close to the measured-only value.
 6. **The 2⁺⁺.** The existing operators did not reach the 2⁺⁺: the plaquette operator was summed over orientations, which is A1 only. The new `epp` channel measures the E part (2 of 5 states) at rest. The T2 part needs nonplanar loops; it and the moving 2⁺⁺ are modeled.
 
@@ -32,6 +36,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet as
 | One single-flux sector per direction in SU(2) | standard (center Z₂; real traces), restated, not new |
 | Old program outputs unchanged (V1, V2) | **reproduced** (byte-identical, evidence below) |
 | Selftests S1–S6, synthetic recoveries V3, V4, β = 0 null V5 | **reproduced** (registered expectations met; no second-family review yet) |
+| V6: rest energies at β = 2.30 agree with YM-N07 | **reproduced** (different seed, sample and code version; within 0.7 combined errors) |
 | Free-boson Fock κ against `ym_n23_free_kappa` (V0b) | **reproduced** (agreement to seven digits) |
 | Predictions of κ̂ | **conjectured** (model inputs extrapolated, glueball ratios from memory) |
 | Glueball ratio constants in MA and MB | from memory, unverified; model definitions, not claims |
@@ -39,7 +44,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet as
 
 ## Evidence
 
-All commands were run from a scratch directory with the binaries built at the commit cited, on one core (`taskset -c 11 nice -n 19`). Outputs are in `ledger/evidence/YM-N25/validation/`; stream digests are in `validation/STREAMS.sha256`.
+All commands were run from a scratch directory with the binaries built at the commit cited, pinned with `taskset` at nice 19. V6 ran on one core for 30 minutes. The short runs (V0–V5, the fixture reference and the awk checks, each under a minute) ran on a second core while V6 was running. Outputs are in `ledger/evidence/YM-N25/validation/`; stream digests are in `validation/STREAMS.sha256`.
 
 - **Build.** `cargo build --release --example dispersion_scan --example dispersion_fit` in `Rust/lattice-gauge`, at the registration commit and after addendum A. The master binaries are from `176d2e098`.
 - **V0.** `dispersion_fit selftest` → `v0-selftest.txt`: 0 failures. **V0b:** `cargo run --release --example ym_n23_free_kappa` in `Rust/exact-transfer` → `v0b-n23-free-kappa.txt`. Its N = 1 column equals S2 at z = 2..10.
@@ -56,7 +61,13 @@ All commands were run from a scratch directory with the binaries built at the co
 - **V5.** `dispersion_scan 4 8 0 10 4000 1 9250000902 100 v5 cpu epp; dispersion_fit kappa 2 8 v5-disp.tsv` → `v5-kappa.txt`.
   - The entries beyond four jackknife errors are 1 of 400 (G), 1 of 240 (P) and 0 of 40 (E), against a registered limit of 1%.
   - G2 fails at both t*, and the label is INCONCLUSIVE_FIT.
-- **V6.** See addendum A of the registration.
+- **Additional checks, not registered (addendum A5).** `validation/x1-strings-check.awk`, `x2-band-check.awk` and `x3-mb-check.awk` are separate awk programs that sum over all momenta directly. Every MA part of the prediction agrees with `predict` in all printed digits: the bands, the 2⁺⁺ at rest and moving, 0⁺⁺\*, 0⁻⁺, the excited strings and the two-flux strings. So does every MB-specific part.
+- **V6.** `dispersion_scan 12 16 2.30 2000 3000 5 9250000903 100 v6 cpu epp` took 29.6 min on one core, then `dispersion_fit kappa 6 8 v6-disp.tsv` → `v6-kappa.txt`, and the old mode `6 8` with master and new binaries (identical).
+  - G (0,0,0): E₁ = 1.2222(821), against YM-N07's 1.2319(52).
+  - P (0,0): E₁ = 1.5046(423), against 1.5329(65).
+  - E at t = 1: 1.79(22), heavier but not usable.
+  - G2 passes.
+  - Descriptive only: κ(M0) = 0.032(5), κ(MA) = 0.042(8), STRADDLES at this sample size. The production has about 40 times the data.
 - **Timing.** Master binary, 12³ × 24, one core: 0.104 s per update and 0.35 s per measurement (registration section 3).
 - **Seeds.** The band 9250000000–9250000099 does not occur in `master`, the 30 local `ym/*` branches (docs, Rust) or the private run folders (search of December 18).
 
@@ -80,7 +91,7 @@ All commands were run from a scratch directory with the binaries built at the co
 - **Done.**
   - Registration `2b4e10683`, with addendum A.
   - Code: the `epp` channel; the `kappa`, `predict`, `synth` and `selftest` modes.
-  - Validations V0–V5 passed; V6 is recorded in addendum A.
+  - Validations V0–V6 passed, recorded in addendum A, with three additional awk checks of every model part.
   - The brief for Grok.
   - The production commands in registration section 6.
 - **Next, in order.**

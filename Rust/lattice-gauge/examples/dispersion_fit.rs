@@ -562,11 +562,11 @@ mod n25 {
         (c + (c * c + 4.0 * l2 * e * e).sqrt()) / (2.0 * l2)
     }
 
-    /// Number of states of two transverse polarizations at phonon level N (partitions into two colours), N = 0..=max.
-    pub fn two_colour_partitions(max: usize) -> Vec<f64> {
+    /// Number of states of two transverse polarizations at phonon level N (partitions into two colors), N = 0..=max.
+    pub fn two_color_partitions(max: usize) -> Vec<f64> {
         let mut p = vec![0.0; max + 1];
         p[0] = 1.0;
-        for _colour in 0..2 {
+        for _color in 0..2 {
             for k in 1..=max {
                 for n in k..=max {
                     p[n] += p[n - k];
@@ -648,7 +648,7 @@ mod n25 {
             }
         }
         let sigma = sigma_from_torelon(et, l);
-        let p2 = two_colour_partitions(STRING_LEVELS);
+        let p2 = two_color_partitions(STRING_LEVELS);
         let lf = l as f64;
         for (c, (key, mult)) in inp.p_keys.iter().enumerate() {
             for nl in 0..=STRING_LEVELS {
@@ -843,7 +843,12 @@ mod n25 {
             return;
         }
         println!("GATE G3 passes (upper end >= {N22_LOWER})");
-        println!("LABEL ESTIMATE_{}_1/45", label(lo, hi, 1.0 / 45.0));
+        let registered = match label(lo, hi, 1.0 / 45.0) {
+            "ABOVE" => "ESTIMATE_ABOVE_1/45",
+            "BELOW" => "ESTIMATE_BELOW_1/45",
+            _ => "STRADDLES",
+        };
+        println!("LABEL {registered}");
         println!("descriptive: {} 1/80", label(lo, hi, 1.0 / 80.0));
     }
 
@@ -939,10 +944,10 @@ mod n25 {
                 failures += 1;
             }
         };
-        // S1 two-colour partitions (OEIS A000712)
-        let p2 = two_colour_partitions(9);
+        // S1 two-color partitions (OEIS A000712)
+        let p2 = two_color_partitions(9);
         let want = [1.0, 2.0, 5.0, 10.0, 20.0, 36.0, 65.0, 110.0, 185.0, 300.0];
-        check("S1 two-colour partitions", p2 == want, format!("{p2:?}"));
+        check("S1 two-color partitions", p2 == want, format!("{p2:?}"));
         // S2 free boson on a ring: Fock model against sum log((1+q)/(1-q)); values for comparison with ym_n23_free_kappa
         for z in [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0] {
             let lv: Vec<(usize, f64, f64)> = (-2000i64..=2000).map(|k| (0, (z * z + (PI * k as f64).powi(2)).sqrt(), 1.0)).collect();

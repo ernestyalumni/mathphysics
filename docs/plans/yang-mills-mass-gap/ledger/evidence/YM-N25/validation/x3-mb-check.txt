@@ -1,0 +1,4 @@
+MB 2++ moving 7.858269e-03
+MB 0++* (= 0-+) 2.333964e-03
+MB 8 heavier 1.789952e-03
+MB excited strings 6.275421e-03

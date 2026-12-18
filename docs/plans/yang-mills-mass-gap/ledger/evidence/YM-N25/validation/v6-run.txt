@@ -1,0 +1,1 @@
+dispersion_scan L=12 T=16 beta=2.3 therm=2000 meas=3000 every=5 seed=9250000903 bin=100 bins=30 gpu=false minutes=29.6 epp

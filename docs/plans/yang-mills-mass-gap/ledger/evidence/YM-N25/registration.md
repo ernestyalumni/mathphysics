@@ -280,13 +280,15 @@ Inputs are extrapolated from YM-N07 at n = 6 (12³ × 16; E₁ at β = 2.25 and 
 
 ## Addendum A (December 18, 2026, after the CPU validation, before any production stream)
 
-**A1. Two changes to the reducer's printing; the procedure is unchanged.**
+**A1. Four changes to the reducer's printing; the procedure is unchanged.**
+- American spelling in the new code: `two_color_partitions`; the selftest line reads "two-color".
+- The registered labels are `ESTIMATE_ABOVE_1/45`, `ESTIMATE_BELOW_1/45` and `STRADDLES`. The registered build printed the third as `ESTIMATE_STRADDLES_1/45`; V6 showed this. It now prints `STRADDLES`.
 - The `kappa` and `predict` modes print energies, κ, errors and the interval with ten decimals instead of five or six. The registered tolerances of V3, V4 and section 8 need this.
 - The MB group "2⁻⁺ and 1⁺⁻" is renamed "8 heavier C = + states per momentum". SU(2) has no C = − states, so "1⁺⁻" in sections 2 and 5.3 is an error. Section 5.3's "2⁻⁺ and 1⁺⁻" is to be read as "2⁻⁺ and three further C = + states". The number of states (8), their mass (1.25 m_E) and every computed value are unchanged.
 - Sources after this addendum:
-  - `examples/dispersion_fit.rs`: SHA-256 `e2ef4ec0…3480c35`;
+  - `examples/dispersion_fit.rs`: SHA-256 `962e6f12…ed2e92a7`;
   - `examples/dispersion_scan.rs`: unchanged (`2fa25912…5fd66c`).
-- The new build reproduces the outputs of V0 and of V2 (old mode) byte for byte. In V3–V5 its outputs differ from the earlier build only in the group label.
+- The new build reproduces the outputs of V0, of V2 and of the V6 old mode byte for byte. Its `kappa` outputs differ from the earlier builds only in the group label (V3, V4) and in the label line (V6).
 - Binary digests: `validation/BINARIES.sha256`.
 
 **A2. CUDA build.** On the desktop (CUDA 13.0, `sm_86`), `cargo build --release --features cuda --example dispersion_scan --example dispersion_fit` compiles. It was not run, because the GPUs were in use.
@@ -304,4 +306,20 @@ Inputs are extrapolated from YM-N07 at n = 6 (12³ × 16; E₁ at β = 2.25 and 
 | V3 | pass: 113 rows, the largest deviation of E_t (t = 0..4) from its set value is 1.1·10⁻⁹, jackknife errors below 10⁻¹⁰, t′ = t* everywhere; κ(M0) = 3.4368952607 (t* = 2) and 3.4368952633 (t* = 3) against 3.436895262165, relative 4.3·10⁻¹⁰ and 3.3·10⁻¹⁰; ESTIMATE_ABOVE_1/45 |
 | V4 | pass: the stream path and `predict` agree in all ten printed decimals for M0, MA and MB at both t* (0.0338422637, 0.0436068944, 0.0762043356) |
 | V5 | pass: entries beyond four jackknife errors, 1 of 400 (G), 1 of 240 (P), 0 of 40 (E); G2 fails at both t*; INCONCLUSIVE_FIT |
-| V6 | running at the time of this commit; result in the next commit |
+| V6 | pass: 30 complete bins (3000 measurements, 29.6 min on one core). E₁ of G (0,0,0) is 1.2222(821) against YM-N07's 1.2319(52), −0.12 combined errors; E₁ of P (0,0) is 1.5046(423) against 1.5329(65), −0.66. The E channel at t = 1 is 1.79(22), above 1.22; it is not usable (error > 0.1), so m_E falls back to the ratio. G2 passes at both t*, with t′ = 1 for the anchors. The old mode gives identical output with master. Descriptive, not a pass condition: κ(M0) = 0.032(5), κ(MA) = 0.042(8), κ(MB) = 0.11(4), so STRADDLES at this sample size |
+
+**A6. What V6 shows about the production (not a change of procedure).**
+- With 3000 measurements in 8 groups of 3 bins, 82 of 84 G classes fall back from t = 2 to t = 1 at t* = 2.
+- One low class, (0,0,1), passes at t = 2 with E = 1.168, below the rest energy. With YM-N07's 1.3385 instead, the class would contribute 1.95·10⁻³ to g(6) rather than 5.43·10⁻³. So it makes κ(M0) about 0.007 high, within twice its jackknife error of 0.005.
+- The production has about 40 times the measurements and 1.5 times the slices, so the errors at t = 2 should be about 8 times smaller, and the low classes should not fall back.
+- MB is large here because almost every class fell back, and MB then takes the free lattice relation. In the production this should not happen to the low classes.
+
+**A5. An additional check, not registered.** `validation/x1-strings-check.awk` is written separately in awk. It sums over the 144 transverse momenta directly instead of over classes, and recomputes two parts of MA at E_T = 1.32:
+- the excited strings, 2.007928·10⁻³;
+- the two-flux strings, 1.575255·10⁻⁴.
+
+Both equal the `predict` output in all printed digits (`x1-strings-check.txt`, `v4-predict.txt`).
+
+`validation/x2-band-check.awk` does the same for the other MA parts, summing over all 1728 momenta directly: the 0⁺⁺ band, the torelon band, the E⁺⁺ and 2⁺⁺ at rest, the moving 2⁺⁺, and the 0⁺⁺\* and 0⁻⁺ towers. All seven equal the `predict` output in all printed digits, which also checks the class multiplicities of the template.
+
+`validation/x3-mb-check.awk` does the same for MB, with the free lattice relation: the moving 2⁺⁺, the 0⁺⁺\* and 0⁻⁺, the 8 heavier states, and the excited strings with min(Nambu–Goto, free string). All agree in all printed digits.
