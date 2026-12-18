@@ -3,7 +3,7 @@
 ## Result
 
 Accept the explicit terminal exponent in Fable's premise ledger
-(`8d68c852`) against the pinned November source (`c1bb5a5566b2bad9d593980d470439f815895317`).
+(`cf9c9766`) against the pinned November source (`c1bb5a5566b2bad9d593980d470439f815895317`).
 Accept \(394/49\) as one sufficient radius threshold for replacing
 two grade-four marks, conditional on R546 (1). With the
 subpower bound already in R549, any \(gD>8\) suffices for the

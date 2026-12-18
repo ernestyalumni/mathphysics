@@ -2,11 +2,11 @@
 
 ## Verdict
 
-**Changes** to AX1 at `a2d2f577`. Accept the averaged split,
+**Changes** to AX1 at `caccdd32`. Accept the averaged split,
 Theorem A for independent cells, and the two individual Gaussian
 quadratic formulas. Correct the universal assertion about the
 gauge-invariant maximal correlation and the constant in Result 3.
-The original HEX7b review `e12089cae` and tracker comment 1902 already
+The original HEX7b review `c94bc5488` and tracker comment 1902 already
 cover the sufficiency of averaged (X) for Theorem 114. This review
 reopens the source and confirms it. No new numerical acquisition.
 
@@ -30,7 +30,7 @@ The latter uses (D) on this same family and orthogonal projection
 onto the complement of the coarse functions. With (F) the Young
 bound is the printed one with \(\bar\eta=\bar\rho\sqrt{RC_F}/n'^2\).
 The unequal-charge variant has the separate condition
-\(\bar\rho^2+\bar\eta^2<1\), as established in `e12089cae`. A summable
+\(\bar\rho^2+\bar\eta^2<1\), as established in `c94bc5488`. A summable
 tower of these losses still requires the stated scale control on
 \(C_F\) and \(R/n'^4\) (uniform bounds suffice). The averaged form
 alone supplies neither. Theorem 119(ii) gives the coarse operator

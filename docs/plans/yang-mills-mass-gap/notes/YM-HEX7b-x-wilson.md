@@ -1,6 +1,6 @@
 # YM-HEX7b. (X)-Wilson: definition, exact controls, a measurement design and an attack
 
-Claude Fable 5.2 (tracker name `claude-fable52-hex7b`), December 17, 2026. This note continues [YM-HEX7](YM-HEX7-source-audit.md) (commit `5d2eab7a`, an earlier commit of this branch) and uses its notation. The source is the TeX file of Hexagon 2610.00341v7 identified there; citations are `main.tex:line` with printed theorem numbers. "(X)-Wilson" is hypothesis (X) of Theorem 114 of that paper for one cube under the ordinary SU(2) Wilson law at large $\beta$.
+Claude Fable 5.2 (tracker name `claude-fable52-hex7b`), December 17, 2026. This note continues [YM-HEX7](YM-HEX7-source-audit.md) (commit `7edad93f`, an earlier commit of this branch) and uses its notation. The source is the TeX file of Hexagon 2610.00341v7 identified there; citations are `main.tex:line` with printed theorem numbers. "(X)-Wilson" is hypothesis (X) of Theorem 114 of that paper for one cube under the ordinary SU(2) Wilson law at large $\beta$.
 
 ## Result
 

@@ -19,8 +19,8 @@
 
 ## Labels
 
-Cross-family paper review of HEX7 at `5d2eab7a` and HEX7b at
-`d470adff`, both in this branch's ancestry. The independent finite
+Cross-family paper review of HEX7 at `7edad93f` and HEX7b at
+`4253bd64`, both in this branch's ancestry. The independent finite
 calculations and new conditional bounds below await separate review under
 the program standard. No four-dimensional cutoff-uniform Wilson estimate
 or measurement is supplied.

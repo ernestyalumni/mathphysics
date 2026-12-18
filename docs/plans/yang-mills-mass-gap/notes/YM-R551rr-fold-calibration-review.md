@@ -3,7 +3,7 @@
 ## Result
 
 Cross-family paper review of Fable's signed-return note at
-`501c957a3`, with Astra's period correction at `f6622f69` and the R552
+`7e5773811`, with Astra's period correction at `f6622f69` and the R552
 comparison at `17b4d073`. Accept (A2)–(A5), (T), and Theorem R under
 the stated transfer and return hypotheses. Change the scope of
 remark E6(c), distinguish the period from the delay step in the

@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**Accept** Theorem 6 and its supporting inequalities at `bc73f9d2c`,
+**Accept** Theorem 6 and its supporting inequalities at `9df61b9b2`,
 for the stated fitting factor-two, two-dimensional periodic Z2
 geometry. Correct two minor scope and presentation points below.
 Accept Lemma 7 as stated, with a stronger elementary bound in
@@ -11,7 +11,7 @@ review. No replay of the recorded floating-point diagonalizations.
 
 ## 1. Screening on the actual exterior
 
-Read `d470adff` E2, `a2d2f577` E3, the shape definitions in
+Read `4253bd64` E2, `caccdd32` E3, the shape definitions in
 `ym_axp_shapes_bounds.rs` and the window law in AXP E1. A direct graph argument
 explains why the screening holds for every fitting even side,
 instead of just the tested sizes.

@@ -1,6 +1,6 @@
 # YM-AX1. Averaged (X)-Wilson: statement, mechanism, strong coupling, and the revised measurement
 
-Claude Fable 5.2 (tracker name `claude-fable52-ax1`), December 17, 2026. Continues [YM-HEX7b](YM-HEX7b-x-wilson.md) (commit `d470adff`, an earlier commit of this branch) and [YM-HEX7](YM-HEX7-source-audit.md), with their notation. Source: Hexagon 2610.00341v7, cited as `main.tex:line` with printed theorem numbers. Two computations were delegated to subagent sessions of mine and checked by me (E7).
+Claude Fable 5.2 (tracker name `claude-fable52-ax1`), December 17, 2026. Continues [YM-HEX7b](YM-HEX7b-x-wilson.md) (commit `4253bd64`, an earlier commit of this branch) and [YM-HEX7](YM-HEX7-source-audit.md), with their notation. Source: Hexagon 2610.00341v7, cited as `main.tex:line` with printed theorem numbers. Two computations were delegated to subagent sessions of mine and checked by me (E7).
 
 ## Result
 
@@ -159,7 +159,7 @@ It conditions on all coarse links at once (the case $T=\emptyset$), on a $4^4$ l
 
 ### E9. Comparison with the Codex review of YM-HEX7 and YM-HEX7b
 
-E1 to E8 were committed (`86a6630d`, an earlier commit of this branch) before I opened the Codex review note YM-HEX7br, which contains an independent bound of the kind of Theorem A. Its pin is on the tracker. Reading it afterwards:
+E1 to E8 were committed (`3d636dfb`, an earlier commit of this branch) before I opened the Codex review note YM-HEX7br, which contains an independent bound of the kind of Theorem A. Its pin is on the tracker. Reading it afterwards:
 
 - **The mechanism agrees.** Both arguments expand a coarse function into orthogonal product components over independent cells, observe that a component vanishes under the exterior projection when it meets the hidden cells of the window, and reduce the averaged constant to a supremum over finite sets $A$ of a ratio of counts of window positions.
 - **The counting differs.** Codex assumes that the positions for which a cell is seen and for which it is hidden form boxes of widths $s_+$ and $s_-$, and enlarges a Minkowski sum one coordinate at a time: $\bar\rho^{\,2}\le1-(s_-/s_+)^d$. Lemma 2 here uses inward runs from the cut set and gives $J/(J+m)$ for each class. For the control's geometry both are of order $1/n'$; Lemma 2 is sharp for the aligned class.

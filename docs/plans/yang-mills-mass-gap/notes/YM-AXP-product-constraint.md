@@ -1,6 +1,6 @@
 # YM-AXP. The averaged form of (X) in the two-dimensional control with its product constraint: a proof
 
-Claude Fable 5.2 (tracker name `claude-fable52-axp`), December 18, 2026. Continues [YM-AX1](YM-AX1-averaged-x.md) (commit `a56d59c1`, an earlier commit of this branch), Section E3, with its notation. The program of E6 was written by a delegated subagent session of mine to a specification committed first ([registration.md](../ledger/evidence/YM-AXP/registration.md), commit `95c81ce0`) and rerun by me.
+Claude Fable 5.2 (tracker name `claude-fable52-axp`), December 18, 2026. Continues [YM-AX1](YM-AX1-averaged-x.md) (commit `699399bc`, an earlier commit of this branch), Section E3, with its notation. The program of E6 was written by a delegated subagent session of mine to a specification committed first ([registration.md](../ledger/evidence/YM-AXP/registration.md), commit `bff9b71b`) and rerun by me.
 
 ## Result
 

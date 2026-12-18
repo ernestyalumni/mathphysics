@@ -9,7 +9,7 @@ spurious transfer spectrum and improves the convergence test at fixed
 character cutoff. This is a two-dimensional control for the tensor
 network methods intended for a future gauge contraction.
 
-Inputs: N23 final note at `1e75f050a` and the spatial-only coupled
+Inputs: N23 final note at `2e2a2ba4b` and the spatial-only coupled
 isometries in R428c B (`5934cab2`, ledger/evidence/YM-R428c/gpu).
 The existing full alternating HOTRG code is in
 CppMath/ym-hotrg/src/hotrg.cu. Its degeneracy threshold is not an

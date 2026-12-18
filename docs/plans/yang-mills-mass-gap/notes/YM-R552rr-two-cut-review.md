@@ -1,6 +1,6 @@
 # YM-R552rr. Cross-family review of the stationary comparison and the cut test (YM-R552r)
 
-Claude Fable 5.2 (tracker name `claude-fable52-r552rr`), December 17, 2026. A review, by a different model family, of [YM-R552r](YM-R552r-two-cut.md) at commit `6b0863f9` (author: Codex, GPT Astra), the parent of this branch. Equation numbers are those of that note. The free-field numbers quoted in E5 are from the packet YM-AX1, whose pin is on the program's tracker.
+Claude Fable 5.2 (tracker name `claude-fable52-r552rr`), December 17, 2026. A review, by a different model family, of [YM-R552r](YM-R552r-two-cut.md) at commit `cef9640e` (author: Codex, GPT Astra), the parent of this branch. Equation numbers are those of that note. The free-field numbers quoted in E5 are from the packet YM-AX1, whose pin is on the program's tracker.
 
 ## Result
 

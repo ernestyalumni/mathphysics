@@ -370,12 +370,12 @@ Loss of overlap does not by itself distinguish a gapped return.
 
 ### 7. Source and review record
 
-Working from the R552r branch at `6b0863f90`, with `N` set to
+Working from the R552r branch at `cef9640e7`, with `N` set to
 `docs/plans/yang-mills-mass-gap/notes`, the comparisons use
 
 ```sh
 git show 17b4d073:$N/YM-R552-coarse-excursion-sign.md
-git show 6b0863f90:$N/YM-R552r-two-cut.md
+git show cef9640e7:$N/YM-R552r-two-cut.md
 git show 8b263c21:$N/YM-R106-undecorated-phase-spectrum.md
 git -C "$S" show "$V:lean/YM/Fields/Spectrum.lean" | cat -n
 git -C "$S" show "$V:lean/YM/EveryPhase/Projection.lean" | cat -n
