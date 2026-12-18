@@ -1,0 +1,89 @@
+YM-D1: the layer recursion on multi-particle spaces of a free scalar field on a ring of 8 sites
+
+## m^2 = 0.01: theta = 0.0999583801
+  C1: norm of (P_I - P_R)(P_I' - P_R) against sinh(theta)/sinh(s theta)
+    s = 2: norm = 0.497512437811, formula = 0.497512437811, 1/s = 0.500000, difference 1.11e-16 [pass]
+    s = 3: norm = 0.328936548140, formula = 0.328936548140, 1/s = 0.333333, difference 1.55e-15 [pass]
+    s = 4: norm = 0.243866691736, formula = 0.243866691736, 1/s = 0.250000, difference 6.66e-16 [pass]
+    s = 5: norm = 0.192229764949, formula = 0.192229764949, 1/s = 0.200000, difference 1.05e-15 [pass]
+    s = 6: norm = 0.157340663350, formula = 0.157340663350, 1/s = 0.166667, difference 1.17e-15 [pass]
+    s = 7: norm = 0.132052938338, formula = 0.132052938338, 1/s = 0.142857, difference 1.94e-16 [pass]
+  n = 1 particles (dimension 8)
+    s = 2: C2 smallest eigenvalue 1.231e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.7487562189, 1/Gamma_s = 0.7984071776, uniform = 0.800000 [pass]
+    s = 3: C2 smallest eigenvalue 1.604e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.5972281176, 1/Gamma_s = 0.6393736403, uniform = 0.642857 [pass]
+    s = 4: C2 smallest eigenvalue 1.746e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4955766855, 1/Gamma_s = 0.5279231417, uniform = 0.533333 [pass]
+    s = 5: C2 smallest eigenvalue 1.785e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4224484575, 1/Gamma_s = 0.4472348638, uniform = 0.454545 [pass]
+    s = 6: C2 smallest eigenvalue 1.765e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3671714840, 1/Gamma_s = 0.3864435718, uniform = 0.395604 [pass]
+    s = 7: C2 smallest eigenvalue 1.707e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3238205528, 1/Gamma_s = 0.3390523072, uniform = 0.350000 [pass]
+  n = 2 particles (dimension 64)
+    s = 2: C2 smallest eigenvalue 2.469e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.7486365591, 1/Gamma_s = 0.7984071776, uniform = 0.800000 [pass]
+    s = 3: C2 smallest eigenvalue 3.226e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.5967878442, 1/Gamma_s = 0.6393736403, uniform = 0.642857 [pass]
+    s = 4: C2 smallest eigenvalue 3.501e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4945410947, 1/Gamma_s = 0.5279231417, uniform = 0.533333 [pass]
+    s = 5: C2 smallest eigenvalue 3.544e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4201067623, 1/Gamma_s = 0.4472348638, uniform = 0.454545 [pass]
+    s = 6: C2 smallest eigenvalue -1.561e-15 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3635135692, 1/Gamma_s = 0.3864435718, uniform = 0.395604 [pass]
+    s = 7: C2 smallest eigenvalue -1.992e-15 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3191364164, 1/Gamma_s = 0.3390523072, uniform = 0.350000 [pass]
+
+## m^2 = 0.1: theta = 0.3149247566
+  C1: norm of (P_I - P_R)(P_I' - P_R) against sinh(theta)/sinh(s theta)
+    s = 2: norm = 0.476190476190, formula = 0.476190476190, 1/s = 0.500000, difference 2.22e-16 [pass]
+    s = 3: norm = 0.293255131965, formula = 0.293255131965, 1/s = 0.333333, difference 7.77e-16 [pass]
+    s = 4: norm = 0.197589409208, formula = 0.197589409208, 1/s = 0.250000, difference 4.44e-16 [pass]
+    s = 5: norm = 0.138540613181, formula = 0.138540613181, 1/s = 0.200000, difference 2.78e-16 [pass]
+    s = 6: norm = 0.099039220522, formula = 0.099039220522, 1/s = 0.166667, difference 1.39e-17 [pass]
+    s = 7: norm = 0.071502009099, formula = 0.071502009099, 1/s = 0.142857, difference 1.39e-17 [pass]
+  n = 1 particles (dimension 8)
+    s = 2: C2 smallest eigenvalue 1.080e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.7380952381, 1/Gamma_s = 0.7846975089, uniform = 0.800000 [pass]
+    s = 3: C2 smallest eigenvalue 1.154e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.5745807590, 1/Gamma_s = 0.6110467023, uniform = 0.642857 [pass]
+    s = 4: C2 smallest eigenvalue 9.587e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4616581551, 1/Gamma_s = 0.4869249317, uniform = 0.533333 [pass]
+    s = 5: C2 smallest eigenvalue 7.035e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3789385582, 1/Gamma_s = 0.3961840447, uniform = 0.454545 [pass]
+    s = 6: C2 smallest eigenvalue 4.751e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3161220078, 1/Gamma_s = 0.3279901740, uniform = 0.395604 [pass]
+    s = 7: C2 smallest eigenvalue 3.021e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.2672972878, 1/Gamma_s = 0.2755991380, uniform = 0.350000 [pass]
+  n = 2 particles (dimension 64)
+    s = 2: C2 smallest eigenvalue 2.213e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.7370063536, 1/Gamma_s = 0.7846975089, uniform = 0.800000 [pass]
+    s = 3: C2 smallest eigenvalue 2.396e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.5707423025, 1/Gamma_s = 0.6110467023, uniform = 0.642857 [pass]
+    s = 4: C2 smallest eigenvalue 1.888e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4530425858, 1/Gamma_s = 0.4869249317, uniform = 0.533333 [pass]
+    s = 5: C2 smallest eigenvalue 1.201e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3602180349, 1/Gamma_s = 0.3961840447, uniform = 0.454545 [pass]
+    s = 6: C2 smallest eigenvalue 1.301e-15 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.2903499377, 1/Gamma_s = 0.3279901740, uniform = 0.395604 [pass]
+    s = 7: C2 smallest eigenvalue -2.896e-15 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.2393659354, 1/Gamma_s = 0.2755991380, uniform = 0.350000 [pass]
+  n = 3 particles (dimension 512)
+    s = 2: C2 smallest eigenvalue 3.400e-2 [pass]
+    s = 3: C2 smallest eigenvalue 3.867e-2 [pass]
+    s = 4: C2 smallest eigenvalue 3.121e-2 [pass]
+    s = 5: C2 smallest eigenvalue -6.875e-16 [pass]
+    s = 6: C2 smallest eigenvalue -2.640e-15 [pass]
+    s = 7: C2 smallest eigenvalue -2.268e-15 [pass]
+
+## m^2 = 1: theta = 0.9624236501
+  C1: norm of (P_I - P_R)(P_I' - P_R) against sinh(theta)/sinh(s theta)
+    s = 2: norm = 0.333333333333, formula = 0.333333333333, 1/s = 0.500000, difference 5.55e-16 [pass]
+    s = 3: norm = 0.125000000000, formula = 0.125000000000, 1/s = 0.333333, difference 2.78e-16 [pass]
+    s = 4: norm = 0.047619047619, formula = 0.047619047619, 1/s = 0.250000, difference 1.45e-15 [pass]
+    s = 5: norm = 0.018181818182, formula = 0.018181818182, 1/s = 0.200000, difference 1.13e-15 [pass]
+    s = 6: norm = 0.006944444444, formula = 0.006944444444, 1/s = 0.166667, difference 5.81e-16 [pass]
+    s = 7: norm = 0.002652519894, formula = 0.002652519894, 1/s = 0.142857, difference 2.10e-16 [pass]
+  n = 1 particles (dimension 8)
+    s = 2: C2 smallest eigenvalue 3.704e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.6666666667, 1/Gamma_s = 0.6923076923, uniform = 0.800000 [pass]
+    s = 3: C2 smallest eigenvalue 1.042e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4615384615, 1/Gamma_s = 0.4748557296, uniform = 0.642857 [pass]
+    s = 4: C2 smallest eigenvalue 1.944e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3367346939, 1/Gamma_s = 0.3436289258, uniform = 0.533333 [pass]
+    s = 5: C2 smallest eigenvalue 3.117e-4 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.2588235294, 1/Gamma_s = 0.2627944415, uniform = 0.454545 [pass]
+    s = 6: C2 smallest eigenvalue 4.715e-5 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.2078853047, 1/Gamma_s = 0.2104116630, uniform = 0.395604 [pass]
+    s = 7: C2 smallest eigenvalue 6.976e-6 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.1728640363, 1/Gamma_s = 0.1745990193, uniform = 0.350000 [pass]
+  n = 2 particles (dimension 64)
+    s = 2: C2 smallest eigenvalue 9.113e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.6613164716, 1/Gamma_s = 0.6923076923, uniform = 0.800000 [pass]
+    s = 3: C2 smallest eigenvalue 1.802e-2 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.4472529548, 1/Gamma_s = 0.4748557296, uniform = 0.642857 [pass]
+    s = 4: C2 smallest eigenvalue 2.853e-3 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.3106150832, 1/Gamma_s = 0.3436289258, uniform = 0.533333 [pass]
+    s = 5: C2 smallest eigenvalue 3.177e-4 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.2166845365, 1/Gamma_s = 0.2627944415, uniform = 0.454545 [pass]
+    s = 6: C2 smallest eigenvalue -2.475e-15 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.1774901773, 1/Gamma_s = 0.2104116630, uniform = 0.395604 [pass]
+    s = 7: C2 smallest eigenvalue -1.765e-15 [pass]; C3 sup (PHI_s - PHI_(s-1))/PHI_s = 0.1507997252, 1/Gamma_s = 0.1745990193, uniform = 0.350000 [pass]
+
+## Scalar cubes: the recursion with the exact rho_i (massless, transverse side t = s)
+  columns: s; loss of one layer 1/Gamma_s; power = d s/Gamma_s
+  d = 1: s=4: 0.5333, 2.133; s=8: 0.3137, 2.510; s=16: 0.1711, 2.738; s=32: 0.0895, 2.864; s=64: 0.0458, 2.931; s=128: 0.0232, 2.965; s=1024: 0.0029, 2.996;
+  d = 2: s=4: 0.4111, 3.289; s=8: 0.2259, 3.615; s=16: 0.1191, 3.811; s=32: 0.0613, 3.921; s=64: 0.0311, 3.980; s=128: 0.0157, 4.011; s=1024: 0.0020, 4.039;
+  d = 3: s=4: 0.3617, 4.340; s=8: 0.1940, 4.655; s=16: 0.1012, 4.855; s=32: 0.0518, 4.974; s=64: 0.0262, 5.039; s=128: 0.0132, 5.073; s=1024: 0.0017, 5.104;
+  d = 4: s=4: 0.3351, 5.361; s=8: 0.1775, 5.681; s=16: 0.0922, 5.898; s=32: 0.0471, 6.030; s=64: 0.0238, 6.104; s=128: 0.0120, 6.144; s=1024: 0.0015, 6.180;
+  [pass] at s = 1024 the allowed power is within 0.25 of d + 2 in dimensions 1 to 4
+  d = 4, box (4; 4,4,4): Gamma_4 = 2.984449, kept fraction 0.664930; with rho_i <= 1/i: kept 0.466667
+  d = 4, transverse (4,4,4): theta = 1.025003; rho_2 = 0.317874, rho_3 = 0.112402, rho_4 = 0.040254, rho_5 = 0.014440, rho_6 = 0.005181
+
+Summary: 97 passed, 0 failed

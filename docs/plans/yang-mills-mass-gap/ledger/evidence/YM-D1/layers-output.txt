@@ -1,0 +1,45 @@
+YM-D1 free-field layer test: canonical correlation rho_s of the two end layers of an aligned box of coarse links, given the coarse exterior of the box
+mode: layers (d = 4, N = 20; boxes of coarse sites with sides (s; t1, t2, t3), T = all coarse links based in the box, layers along the first coordinate; gauge validation VD only)
+model: free field, energy (1/2) a.Q a, Q = B^T B; block side 2
+shapes: transverse (4,4,4) with s = 2, ..., 6, and (3,4,4), (3,3,4), (3,3,3) with s = 2, 3, 4
+solver: conjugate gradients from zero, matrix-free, stop at relative residual 1e-11 or 20000 iterations; a solve above 1e-8 is flagged
+Lanczos iteration: rho^2 is the largest eigenvalue of Pi_U Pi_U' Pi_U; start: fluctuation direction of a seeded random combination of the fluxes of the coarse plaquettes that touch the first layer, projected onto U; rq[k] is the largest Ritz value after k steps, a lower bound that increases with k; stop when steps >= 12 and |rq - rq 5 steps earlier| <= 1e-8 rq, or rq < 1e-12, or after 150 steps; every Lanczos vector is gauge fixed
+recursion: Gamma_1 = 1, Gamma_s = 1 + (1 - rho_s)^2 Gamma_(s-1); kept_s = 1 - 1/Gamma_s is the fraction of the averaged conditional variance kept when one end layer is removed from s layers
+seed 0x1e772026121800d1, combined with the box
+
+== VD: gauge invariance ==
+VD [pass] d=4 N=20 (640000 links, 960000 plaquettes): |Q d chi|/|d chi| = 0.000e0 (generic vector: 7.343631e0); max |F_P . d chi| over all 60000 coarse plaquettes = 2.220e-16; max |a_P - B^T tiling| = 0.0e0
+
+== boxes with transverse sides (4, 4, 4) ==
+box (2; 4,4,4): |T(R)| = 512, layer = 256 coarse links; rq[1]=5.004024390e-2 rq[2]=4.004985729e-1 rq[5]=4.442571862e-1 rq[10]=4.507568329e-1 rq[20]=4.523950510e-1 final rq[39]=4.525397068e-1; steps 39; converged; rho^2 = 4.525397068e-1, rho = 6.727107155e-1, s rho = 1.345421, (s-1) rho = 0.672711; Gamma_s = 1.107118, kept_s = 0.096754; final vector: energy fraction in W_I = 3.383e-17 [pass]; time 77.8 s
+box (3; 4,4,4): |T(R)| = 768, layer = 256 coarse links; rq[1]=2.904719095e-4 rq[2]=1.166032928e-2 rq[5]=2.216987172e-2 rq[10]=2.232766866e-2 final rq[15]=2.232766866e-2; steps 15; converged; rho^2 = 2.232766866e-2, rho = 1.494244580e-1, s rho = 0.448273, (s-1) rho = 0.298849; Gamma_s = 1.800977, kept_s = 0.444746; final vector: energy fraction in W_I = 6.079e-17 [pass]; time 31.7 s
+box (4; 4,4,4): |T(R)| = 1024, layer = 256 coarse links; rq[1]=3.107499749e-5 rq[2]=3.242442384e-3 rq[5]=3.960531320e-3 rq[10]=3.960896444e-3 final rq[12]=3.960896444e-3; steps 12; converged; rho^2 = 3.960896444e-3, rho = 6.293565320e-2, s rho = 0.251743, (s-1) rho = 0.188807; Gamma_s = 2.581419, kept_s = 0.612616; final vector: energy fraction in W_I = 4.979e-16 [pass]; time 27.4 s
+box (5; 4,4,4): |T(R)| = 1280, layer = 256 coarse links; rq[1]=1.111015407e-5 rq[2]=6.891826686e-4 rq[5]=7.597500316e-4 rq[10]=7.597501428e-4 final rq[12]=7.597501428e-4; steps 12; converged; rho^2 = 7.597501428e-4, rho = 2.756356550e-2, s rho = 0.137818, (s-1) rho = 0.110254; Gamma_s = 3.441074, kept_s = 0.709393; final vector: energy fraction in W_I = 2.989e-14 [pass]; time 26.8 s
+box (6; 4,4,4): |T(R)| = 1536, layer = 256 coarse links; rq[1]=7.633758478e-7 rq[2]=1.118531936e-4 rq[5]=1.492708616e-4 rq[10]=1.492708621e-4 rq[20]=1.492719480e-4 final rq[34]=1.492722029e-4; steps 34; converged; rho^2 = 1.492722029e-4, rho = 1.221770039e-2, s rho = 0.073306, (s-1) rho = 0.061089; Gamma_s = 4.357503, kept_s = 0.770511; final vector: energy fraction in W_I = 2.870e-12 [pass]; time 79.3 s
+
+== boxes with transverse sides (3, 4, 4) ==
+box (2; 3,4,4): |T(R)| = 384, layer = 192 coarse links; rq[1]=4.629745231e-2 rq[2]=4.078131635e-1 rq[5]=4.422354867e-1 rq[10]=4.476787953e-1 rq[20]=4.517299669e-1 final rq[46]=4.522592181e-1; steps 46; converged; rho^2 = 4.522592181e-1, rho = 6.725022068e-1, s rho = 1.345004, (s-1) rho = 0.672502; Gamma_s = 1.107255, kept_s = 0.096866; final vector: energy fraction in W_I = 1.357e-16 [pass]; time 89.1 s
+box (3; 3,4,4): |T(R)| = 576, layer = 192 coarse links; rq[1]=4.071419971e-4 rq[2]=8.396267046e-3 rq[5]=2.258257773e-2 rq[10]=2.269123000e-2 final rq[15]=2.269123000e-2; steps 15; converged; rho^2 = 2.269123000e-2, rho = 1.506360847e-1, s rho = 0.451908, (s-1) rho = 0.301272; Gamma_s = 1.798795, kept_s = 0.444072; final vector: energy fraction in W_I = 1.252e-16 [pass]; time 32.9 s
+box (4; 3,4,4): |T(R)| = 768, layer = 192 coarse links; rq[1]=2.863950440e-5 rq[2]=3.090836027e-3 rq[5]=3.710256420e-3 rq[10]=3.710268130e-3 final rq[12]=3.710268130e-3; steps 12; converged; rho^2 = 3.710268130e-3, rho = 6.091197033e-2, s rho = 0.243648, (s-1) rho = 0.182736; Gamma_s = 2.586332, kept_s = 0.613352; final vector: energy fraction in W_I = 7.048e-17 [pass]; time 28.3 s
+
+== boxes with transverse sides (3, 3, 4) ==
+box (2; 3,3,4): |T(R)| = 288, layer = 144 coarse links; rq[1]=3.026914989e-2 rq[2]=3.859262137e-1 rq[5]=4.438478047e-1 rq[10]=4.498821416e-1 rq[20]=4.506431206e-1 final rq[38]=4.507337320e-1; steps 38; converged; rho^2 = 4.507337320e-1, rho = 6.713670620e-1, s rho = 1.342734, (s-1) rho = 0.671367; Gamma_s = 1.108000, kept_s = 0.097473; final vector: energy fraction in W_I = 7.132e-17 [pass]; time 67.9 s
+box (3; 3,3,4): |T(R)| = 432, layer = 144 coarse links; rq[1]=4.004603121e-4 rq[2]=1.200002614e-2 rq[5]=1.661160686e-2 rq[10]=1.717338967e-2 final rq[15]=1.717338969e-2; steps 15; converged; rho^2 = 1.717338969e-2, rho = 1.310472804e-1, s rho = 0.393142, (s-1) rho = 0.262095; Gamma_s = 1.836627, kept_s = 0.455524; final vector: energy fraction in W_I = 1.092e-16 [pass]; time 30.0 s
+box (4; 3,3,4): |T(R)| = 576, layer = 144 coarse links; rq[1]=3.231984395e-5 rq[2]=1.711873737e-3 rq[5]=2.445061642e-3 rq[10]=2.445755817e-3 final rq[13]=2.445755817e-3; steps 13; converged; rho^2 = 2.445755817e-3, rho = 4.945458338e-2, s rho = 0.197818, (s-1) rho = 0.148364; Gamma_s = 2.659460, kept_s = 0.623984; final vector: energy fraction in W_I = 1.452e-15 [pass]; time 27.5 s
+
+== boxes with transverse sides (3, 3, 3) ==
+box (2; 3,3,3): |T(R)| = 216, layer = 108 coarse links; rq[1]=5.828923137e-2 rq[2]=4.080777754e-1 rq[5]=4.414630104e-1 rq[10]=4.479276946e-1 rq[20]=4.483113505e-1 final rq[25]=4.483113507e-1; steps 25; converged; rho^2 = 4.483113507e-1, rho = 6.695605654e-1, s rho = 1.339121, (s-1) rho = 0.669561; Gamma_s = 1.109190, kept_s = 0.098441; final vector: energy fraction in W_I = 2.485e-16 [pass]; time 42.2 s
+box (3; 3,3,3): |T(R)| = 324, layer = 108 coarse links; rq[1]=7.671607049e-4 rq[2]=9.508070663e-3 rq[5]=1.313954802e-2 rq[10]=1.318959957e-2 final rq[13]=1.318959957e-2; steps 13; converged; rho^2 = 1.318959957e-2, rho = 1.148459819e-1, s rho = 0.344538, (s-1) rho = 0.229692; Gamma_s = 1.869048, kept_s = 0.464968; final vector: energy fraction in W_I = 2.248e-16 [pass]; time 25.2 s
+box (4; 3,3,3): |T(R)| = 432, layer = 108 coarse links; rq[1]=3.998083805e-5 rq[2]=1.553600453e-3 rq[5]=1.625920614e-3 rq[10]=1.625921292e-3 final rq[12]=1.625921292e-3; steps 12; converged; rho^2 = 1.625921292e-3, rho = 4.032271434e-2, s rho = 0.161291, (s-1) rho = 0.120968; Gamma_s = 2.721357, kept_s = 0.632536; final vector: energy fraction in W_I = 1.536e-16 [pass]; time 23.6 s
+
+== Summary ==
+transverse (4,4,4): rho_2 = 0.672711 rho_3 = 0.149424 rho_4 = 0.062936; kept_4 = 0.612616 rho_5 = 0.027564 rho_6 = 0.012218
+transverse (3,4,4): rho_2 = 0.672502 rho_3 = 0.150636 rho_4 = 0.060912; kept_4 = 0.613352
+transverse (3,3,4): rho_2 = 0.671367 rho_3 = 0.131047 rho_4 = 0.049455; kept_4 = 0.623984
+transverse (3,3,3): rho_2 = 0.669561 rho_3 = 0.114846 rho_4 = 0.040323; kept_4 = 0.632536
+one coarse layer removed in each direction from the box (4,4,4,4): kept fraction = product of kept_4 over the four shapes = 0.148305; bound on the loss for all functions = 0.851695
+rule: largest (s-1) rho_s over s >= 3 = 0.301272; s rho_s at s = 6 over s = 3, first shape: 0.073306 / 0.448273 = 0.163530
+VE [pass] no solve above 1e-8: 644 solves, 0 flagged, largest true relative residual 9.997e-12
+peak resident memory 282 MB
+tagged checks: 16 pass, 0 FAIL
+wall time 610.1 s

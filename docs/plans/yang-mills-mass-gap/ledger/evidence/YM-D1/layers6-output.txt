@@ -1,0 +1,27 @@
+YM-D1 free-field layer test: canonical correlation rho_s of the two end layers of an aligned box of coarse links, given the coarse exterior of the box
+mode: layers (d = 4, N = 20; boxes of coarse sites with sides (s; t1, t2, t3), T = all coarse links based in the box, layers along the first coordinate; gauge validation VD only)
+model: free field, energy (1/2) a.Q a, Q = B^T B; block side 2
+shapes: transverse (6,6,6) with s = 2, ..., 6 (argument layers6; the cube of six coarse layers)
+solver: conjugate gradients from zero, matrix-free, stop at relative residual 1e-11 or 20000 iterations; a solve above 1e-8 is flagged
+Lanczos iteration: rho^2 is the largest eigenvalue of Pi_U Pi_U' Pi_U; start: fluctuation direction of a seeded random combination of the fluxes of the coarse plaquettes that touch the first layer, projected onto U; rq[k] is the largest Ritz value after k steps, a lower bound that increases with k; stop when steps >= 12 and |rq - rq 5 steps earlier| <= 1e-8 rq, or rq < 1e-12, or after 150 steps; every Lanczos vector is gauge fixed
+recursion: Gamma_1 = 1, Gamma_s = 1 + (1 - rho_s)^2 Gamma_(s-1); kept_s = 1 - 1/Gamma_s is the fraction of the averaged conditional variance kept when one end layer is removed from s layers
+seed 0x1e772026121800d1, combined with the box
+
+== VD: gauge invariance ==
+VD [pass] d=4 N=20 (640000 links, 960000 plaquettes): |Q d chi|/|d chi| = 0.000e0 (generic vector: 7.343631e0); max |F_P . d chi| over all 60000 coarse plaquettes = 2.220e-16; max |a_P - B^T tiling| = 0.0e0
+
+== boxes with transverse sides (6, 6, 6) ==
+box (2; 6,6,6): |T(R)| = 1728, layer = 864 coarse links; rq[1]=2.715269199e-2 rq[2]=4.099257820e-1 rq[5]=4.409575698e-1 rq[10]=4.503506439e-1 rq[20]=4.549599600e-1 rq[50]=4.555113895e-1 final rq[66]=4.555117530e-1; steps 66; converged; rho^2 = 4.555117530e-1, rho = 6.749161081e-1, s rho = 1.349832, (s-1) rho = 0.674916; Gamma_s = 1.105680, kept_s = 0.095579; final vector: energy fraction in W_I = 4.963e-16 [pass]; time 160.7 s
+box (3; 6,6,6): |T(R)| = 2592, layer = 864 coarse links; rq[1]=3.839983382e-4 rq[2]=1.952667312e-2 rq[5]=4.153071045e-2 rq[10]=4.155751445e-2 final rq[15]=4.155751466e-2; steps 15; converged; rho^2 = 4.155751466e-2, rho = 2.038566032e-1, s rho = 0.611570, (s-1) rho = 0.407713; Gamma_s = 1.700829, kept_s = 0.412051; final vector: energy fraction in W_I = 5.143e-17 [pass]; time 40.7 s
+box (4; 6,6,6): |T(R)| = 3456, layer = 864 coarse links; rq[1]=9.354238011e-5 rq[2]=1.011159410e-2 rq[5]=1.068084700e-2 rq[10]=1.084343639e-2 final rq[13]=1.084343639e-2; steps 13; converged; rho^2 = 1.084343639e-2, rho = 1.041318222e-1, s rho = 0.416527, (s-1) rho = 0.312395; Gamma_s = 2.365051, kept_s = 0.577176; final vector: energy fraction in W_I = 2.427e-16 [pass]; time 37.1 s
+box (5; 6,6,6): |T(R)| = 4320, layer = 864 coarse links; rq[1]=1.296635916e-5 rq[2]=2.906829639e-3 rq[5]=3.217968819e-3 rq[10]=3.220173910e-3 final rq[12]=3.220173910e-3; steps 12; converged; rho^2 = 3.220173910e-3, rho = 5.674657620e-2, s rho = 0.283733, (s-1) rho = 0.226986; Gamma_s = 3.104250, kept_s = 0.677861; final vector: energy fraction in W_I = 2.425e-16 [pass]; time 35.8 s
+box (6; 6,6,6): |T(R)| = 5184, layer = 864 coarse links; rq[1]=3.033090210e-6 rq[2]=8.410303793e-4 rq[5]=9.774438300e-4 rq[10]=9.774667264e-4 final rq[12]=9.774667264e-4; steps 12; converged; rho^2 = 9.774667264e-4, rho = 3.126446427e-2, s rho = 0.187587, (s-1) rho = 0.156322; Gamma_s = 3.913178, kept_s = 0.744453; final vector: energy fraction in W_I = 2.998e-16 [pass]; time 37.9 s
+
+== Summary ==
+transverse (6,6,6): rho_2 = 0.674916 rho_3 = 0.203857 rho_4 = 0.104132 rho_5 = 0.056747 rho_6 = 0.031264; kept_6 = 0.744453
+one end layer removed from the cube of six coarse layers: kept fraction kept_6 = 0.744453, loss 0.255547; six times the loss = 1.533280
+rule: largest (s-1) rho_s over s >= 3 = 0.407713; s rho_s at s = 6 over s = 3, first shape: 0.187587 / 0.611570 = 0.306730
+VE [pass] no solve above 1e-8: 251 solves, 0 flagged, largest true relative residual 9.993e-12
+peak resident memory 288 MB
+tagged checks: 7 pass, 0 FAIL
+wall time 312.4 s

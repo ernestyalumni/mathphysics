@@ -1,0 +1,10 @@
+YM-D1 layer routine, validation in two dimensions (N = 20): rho_s against (t+1)/(s(t+1) - 1)
+box (2; 4): |T(R)| = 16, layer = 8 coarse links; steps 2; converged; rho = 0.555555555556, formula = 0.555555555556, difference 1.94e-14 [pass]
+box (3; 4): |T(R)| = 24, layer = 8 coarse links; steps 2; converged; rho = 0.357142857143, formula = 0.357142857143, difference 8.66e-15 [pass]
+box (4; 4): |T(R)| = 32, layer = 8 coarse links; steps 2; converged; rho = 0.263157894737, formula = 0.263157894737, difference 4.86e-14 [pass]
+box (5; 4): |T(R)| = 40, layer = 8 coarse links; steps 2; converged; rho = 0.208333333333, formula = 0.208333333333, difference 3.71e-14 [pass]
+box (3; 2): |T(R)| = 12, layer = 4 coarse links; steps 2; converged; rho = 0.375000000000, formula = 0.375000000000, difference 8.64e-14 [pass]
+box (4; 6): |T(R)| = 48, layer = 12 coarse links; steps 2; converged; rho = 0.259259259259, formula = 0.259259259259, difference 3.60e-14 [pass]
+VE [pass] no solve above 1e-8: 42 solves, 0 flagged
+tagged checks: 7 pass, 0 FAIL
+wall time 0.0 s

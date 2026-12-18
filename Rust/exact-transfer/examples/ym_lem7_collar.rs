@@ -1987,14 +1987,474 @@ fn run_power_modes(n12: bool, t_start: Instant) {
     }
 }
 
+// ---------------------------------------------------------------------------
+// YM-D1, mode `layers`: the canonical correlation of the two end layers of an
+// aligned box of coarse links, given the coarse exterior of the box. Added by
+// the lead for the note YM-D1; the other modes do not call anything below.
+// ---------------------------------------------------------------------------
+
+const LAYER_MIN_STEPS: usize = 12;
+const LAYER_LAG: usize = 5;
+const LAYER_REL: f64 = 1.0e-8;
+const LAYER_MAX_STEPS: usize = 150;
+const SEED_LAYER: u64 = 0x1E77_2026_1218_00D1;
+
+/// The coarse links based at the coarse sites of the box `base + [0, sides)`
+/// (coarse coordinates), marked on the first fine link of their path.
+fn box_coarse_links(
+    lat: &Lattice,
+    csites: &[usize],
+    base: &[i64; MAXD],
+    sides: &[i64; MAXD],
+) -> (Vec<bool>, usize) {
+    let half = (lat.n / 2) as i64;
+    let mut in_t = vec![false; lat.nlinks()];
+    let mut count = 0usize;
+    for &cs in csites {
+        let c = lat.coords(cs);
+        if (0..lat.d).all(|i| (c[i] / 2 - base[i]).rem_euclid(half) < sides[i]) {
+            for nu in 0..lat.d {
+                in_t[lat.coarse_path(cs, nu)[0]] = true;
+                count += 1;
+            }
+        }
+    }
+    (in_t, count)
+}
+
+/// phi minus its Q-orthogonal projection onto the span of the columns of `op`.
+fn remove_span(
+    op: &Reduced,
+    phi: &[f64],
+    q_phi: &[f64],
+    what: &str,
+    st: &mut Stats,
+) -> Vec<f64> {
+    let b = reduce_dense(op, q_phi);
+    let (y, _) = solve_vector(op, &b, what, st);
+    let p = expand(op, &y);
+    phi.iter().zip(p.iter()).map(|(a, b)| a - b).collect()
+}
+
+/// The largest eigenvalue of the symmetric tridiagonal matrix with diagonal
+/// `alphas` and off-diagonal `betas` (one entry fewer), by bisection on the
+/// number of eigenvalues below a value (Sturm sequence).
+fn largest_ritz_value(alphas: &[f64], betas: &[f64]) -> f64 {
+    let k = alphas.len();
+    if k == 1 {
+        return alphas[0];
+    }
+    let mut lo = f64::INFINITY;
+    let mut hi = f64::NEG_INFINITY;
+    for i in 0..k {
+        let left = if i > 0 { betas[i - 1].abs() } else { 0.0 };
+        let right = if i + 1 < k { betas[i].abs() } else { 0.0 };
+        lo = lo.min(alphas[i] - left - right);
+        hi = hi.max(alphas[i] + left + right);
+    }
+    let below = |x: f64| -> usize {
+        let mut count = 0usize;
+        let mut d = 1.0f64;
+        for i in 0..k {
+            let coupling = if i > 0 { betas[i - 1] * betas[i - 1] / d } else { 0.0 };
+            d = alphas[i] - x - coupling;
+            if d == 0.0 {
+                d = -1.0e-300;
+            }
+            if d < 0.0 {
+                count += 1;
+            }
+        }
+        count
+    };
+    for _ in 0..200 {
+        let mid = 0.5 * (lo + hi);
+        if below(mid) == k {
+            hi = mid;
+        } else {
+            lo = mid;
+        }
+        if hi - lo <= 1.0e-15 * hi.abs().max(1.0e-300) {
+            break;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+struct LayerOut {
+    rq: f64,
+    steps: usize,
+    converged: bool,
+    trace: String,
+    span_fraction: f64,
+    n_r: usize,
+    n_layer: usize,
+    seconds: f64,
+}
+
+/// Power iteration for the largest eigenvalue rho^2 of Pi_U Pi_U' Pi_U on the
+/// fluctuations given the coarse exterior of the box R. With I = R without
+/// its first layer and I' = R without its last layer (layers along the first
+/// coordinate), U is the Q-orthogonal complement of the fluctuations that
+/// leave the coarse links outside T(I) unchanged, and U' the same for I'. A
+/// vector of U represents a functional of the coarse links outside T(I),
+/// centered given the coarse exterior of R; so rho is the largest canonical
+/// correlation between the first and the last layer given that exterior. The
+/// Rayleigh quotient is a lower bound that increases to rho^2.
+fn layer_correlation(
+    lat: &Lattice,
+    csites: &[usize],
+    base: &[i64; MAXD],
+    sides: &[i64; MAXD],
+    seed: u64,
+    st: &mut Stats,
+) -> LayerOut {
+    let t0 = Instant::now();
+    let (in_r, n_r) = box_coarse_links(lat, csites, base, sides);
+    let mut shorter = *sides;
+    shorter[0] -= 1;
+    let mut shifted = *base;
+    shifted[0] += 1;
+    let (in_i, _) = box_coarse_links(lat, csites, &shifted, &shorter);
+    let (in_ip, _) = box_coarse_links(lat, csites, base, &shorter);
+    let op_r = op_coarse_exterior_fixed(lat, csites, &in_r);
+    let op_i = op_coarse_exterior_fixed(lat, csites, &in_i);
+    let op_ip = op_coarse_exterior_fixed(lat, csites, &in_ip);
+    let gauge = ForestGauge::build(lat, csites, &in_r);
+    let in_layer: Vec<bool> = in_r
+        .iter()
+        .zip(in_i.iter())
+        .map(|(&a, &b)| a && !b)
+        .collect();
+    let n_layer = in_layer.iter().filter(|&&b| b).count();
+
+    // Start: the fluctuation direction of a seeded random combination of the
+    // fluxes of the coarse plaquettes that touch the first layer, projected
+    // onto U.
+    let plaquettes = coarse_plaquettes_touching(lat, csites, &in_layer);
+    let mut rng = Rng(seed);
+    let mut func: Vec<(usize, f64)> = Vec::with_capacity(8 * plaquettes.len());
+    for cp in &plaquettes {
+        let r = 2.0 * rng.uniform() - 1.0;
+        for &(l, c) in &cp.coef {
+            func.push((l, r * c));
+        }
+    }
+    let b = op_r.reduce(&func);
+    let (y, _) = solve_vector(&op_r, &b, "start of the layer iteration", st);
+    let start = expand(&op_r, &y);
+    let q_start = lat.apply_q(&start);
+    let mut phi = remove_span(&op_i, &start, &q_start, "projection onto W_I", st);
+    let e_start = energy(lat, &phi);
+    assert!(e_start > 0.0, "the start of the layer iteration has no energy");
+    let scale = 1.0 / e_start.sqrt();
+    for x in phi.iter_mut() {
+        *x *= scale;
+    }
+    gauge.fix(lat, &mut phi);
+
+    // Lanczos for T = Pi_U Pi_U' Pi_U in the energy inner product, started at
+    // phi. The largest eigenvalue of the tridiagonal matrix (the largest Ritz
+    // value) is a lower bound for rho^2 that increases with the steps; its
+    // first value is the Rayleigh quotient of the start. A plain power
+    // iteration, tried first, needed more than 300 steps for one box.
+    let mut alphas: Vec<f64> = Vec::new();
+    let mut betas: Vec<f64> = Vec::new();
+    let mut hist: Vec<f64> = Vec::new();
+    let mut converged = false;
+    let mut q_phi = lat.apply_q(&phi);
+    let mut previous: Option<(Vec<f64>, Vec<f64>)> = None;
+    loop {
+        let psi = remove_span(&op_ip, &phi, &q_phi, "projection onto W_I'", st);
+        let q_psi = lat.apply_q(&psi);
+        let mut w = remove_span(&op_i, &psi, &q_psi, "projection onto W_I", st);
+        let mut q_w = lat.apply_q(&w);
+        let alpha = dot(&phi, &q_w);
+        alphas.push(alpha);
+        let top = largest_ritz_value(&alphas, &betas);
+        hist.push(top);
+        let k = hist.len();
+        if top < POWER_ZERO {
+            converged = true;
+            break;
+        }
+        if k >= LAYER_MIN_STEPS && (top - hist[k - 1 - LAYER_LAG]).abs() <= LAYER_REL * top {
+            converged = true;
+            break;
+        }
+        if k >= LAYER_MAX_STEPS {
+            break;
+        }
+        for i in 0..w.len() {
+            w[i] -= alpha * phi[i];
+            q_w[i] -= alpha * q_phi[i];
+        }
+        if let Some((ref before, ref q_before)) = previous {
+            let beta = betas[betas.len() - 1];
+            for i in 0..w.len() {
+                w[i] -= beta * before[i];
+                q_w[i] -= beta * q_before[i];
+            }
+        }
+        let beta_squared = dot(&w, &q_w);
+        if !(beta_squared > 1.0e-18) {
+            // The Krylov space is invariant to the accuracy of the solves
+            // (relative residual 1e-11): the Ritz values are eigenvalues.
+            converged = true;
+            break;
+        }
+        let beta = beta_squared.sqrt();
+        betas.push(beta);
+        for i in 0..w.len() {
+            w[i] /= beta;
+            q_w[i] /= beta;
+        }
+        // Q annihilates the gradient that the gauge fixing subtracts, so q_w
+        // stays Q w.
+        gauge.fix(lat, &mut w);
+        previous = Some((phi, q_phi));
+        phi = w;
+        q_phi = q_w;
+    }
+    let steps = hist.len();
+    let rq = hist[steps - 1];
+    let mut parts: Vec<String> = Vec::new();
+    for &k in [1usize, 2, 5, 10, 20, 50, 100, 200].iter() {
+        if k < steps {
+            parts.push(format!("rq[{}]={:.9e}", k, hist[k - 1]));
+        }
+    }
+    parts.push(format!("final rq[{}]={:.9e}", steps, rq));
+    let (span_fraction, _) = span_fraction(lat, &op_i, &phi, seed ^ SEED_SHIFT, st);
+    LayerOut {
+        rq,
+        steps,
+        converged,
+        trace: parts.join(" "),
+        span_fraction,
+        n_r,
+        n_layer,
+        seconds: t0.elapsed().as_secs_f64(),
+    }
+}
+
+/// The mode `layers`: d = 4, N = 20, aligned boxes of coarse sites with sides
+/// (s; t1, t2, t3).
+fn run_layer_mode(t_start: Instant, wide: bool) {
+    println!("YM-D1 free-field layer test: canonical correlation rho_s of the two end layers of an aligned box of coarse links, given the coarse exterior of the box");
+    println!("mode: layers (d = 4, N = 20; boxes of coarse sites with sides (s; t1, t2, t3), T = all coarse links based in the box, layers along the first coordinate; gauge validation VD only)");
+    println!("model: free field, energy (1/2) a.Q a, Q = B^T B; block side 2");
+    println!(
+        "shapes: {}",
+        if wide {
+            "transverse (6,6,6) with s = 2, ..., 6 (argument layers6; the cube of six coarse layers)"
+        } else {
+            "transverse (4,4,4) with s = 2, ..., 6, and (3,4,4), (3,3,4), (3,3,3) with s = 2, 3, 4"
+        }
+    );
+    println!(
+        "solver: conjugate gradients from zero, matrix-free, stop at relative residual {:.0e} or {} iterations; a solve above {:.0e} is flagged",
+        CG_TOL, CG_MAXIT, CG_FLAG
+    );
+    println!(
+        "Lanczos iteration: rho^2 is the largest eigenvalue of Pi_U Pi_U' Pi_U; start: fluctuation direction of a seeded random combination of the fluxes of the coarse plaquettes that touch the first layer, projected onto U; rq[k] is the largest Ritz value after k steps, a lower bound that increases with k; stop when steps >= {} and |rq - rq {} steps earlier| <= {:.0e} rq, or rq < {:.0e}, or after {} steps; every Lanczos vector is gauge fixed",
+        LAYER_MIN_STEPS, LAYER_LAG, LAYER_REL, POWER_ZERO, LAYER_MAX_STEPS
+    );
+    println!(
+        "recursion: Gamma_1 = 1, Gamma_s = 1 + (1 - rho_s)^2 Gamma_(s-1); kept_s = 1 - 1/Gamma_s is the fraction of the averaged conditional variance kept when one end layer is removed from s layers"
+    );
+    println!("seed {:#018x}, combined with the box", SEED_LAYER);
+    println!();
+
+    let mut ck = Checks { pass: 0, fail: 0 };
+    let mut st = Stats::new();
+    let mut rng = Rng(SEED_GAUGE);
+    let lat = Lattice::new(4, 20);
+    let csites = lat.coarse_sites();
+    println!("== VD: gauge invariance ==");
+    drop(validate_gauge(&lat, &mut rng, &mut ck));
+    println!();
+
+    let shapes: Vec<[i64; 3]> = if wide {
+        vec![[6, 6, 6]]
+    } else {
+        vec![[4, 4, 4], [3, 4, 4], [3, 3, 4], [3, 3, 3]]
+    };
+    let base: [i64; MAXD] = [1, 1, 1, 1];
+    let mut kept_four: Vec<f64> = Vec::new();
+    let mut worst_cubic = 0.0f64;
+    let mut trend = (f64::NAN, f64::NAN);
+    let mut summary: Vec<String> = Vec::new();
+    for (index, t) in shapes.iter().enumerate() {
+        let longs: &[i64] = if wide || index == 0 { &[2, 3, 4, 5, 6] } else { &[2, 3, 4] };
+        let mut gamma = 1.0f64;
+        let mut row = format!("transverse ({},{},{}):", t[0], t[1], t[2]);
+        println!("== boxes with transverse sides ({}, {}, {}) ==", t[0], t[1], t[2]);
+        for &s in longs {
+            let sides: [i64; MAXD] = [s, t[0], t[1], t[2]];
+            let seed = SEED_LAYER ^ ((s as u64) << 8) ^ (index as u64) ^ ((wide as u64) << 20);
+            let out = layer_correlation(&lat, &csites, &base, &sides, seed, &mut st);
+            let rho = out.rq.max(0.0).sqrt();
+            gamma = 1.0 + (1.0 - rho) * (1.0 - rho) * gamma;
+            let kept = 1.0 - 1.0 / gamma;
+            let ok = out.rq <= 1.0 + RQ_UPPER_SLACK && out.span_fraction <= WS_TOL;
+            println!(
+                "box ({}; {},{},{}): |T(R)| = {}, layer = {} coarse links; {}; steps {}; {}; rho^2 = {:.9e}, rho = {:.9e}, s rho = {:.6}, (s-1) rho = {:.6}; Gamma_s = {:.6}, kept_s = {:.6}; final vector: energy fraction in W_I = {:.3e} {}; time {:.1} s",
+                s,
+                t[0],
+                t[1],
+                t[2],
+                out.n_r,
+                out.n_layer,
+                out.trace,
+                out.steps,
+                if out.converged { "converged" } else { "not converged" },
+                out.rq,
+                rho,
+                s as f64 * rho,
+                (s - 1) as f64 * rho,
+                gamma,
+                kept,
+                out.span_fraction,
+                ck.tag(ok),
+                out.seconds
+            );
+            row.push_str(&format!(
+                " rho_{} = {:.6}{}",
+                s,
+                rho,
+                if out.converged { "" } else { "*" }
+            ));
+            if s >= 3 {
+                worst_cubic = worst_cubic.max((s - 1) as f64 * rho);
+            }
+            if index == 0 && s == 3 {
+                trend.0 = s as f64 * rho;
+            }
+            if index == 0 && s == 6 {
+                trend.1 = s as f64 * rho;
+            }
+            if (!wide && s == 4) || (wide && s == 6) {
+                kept_four.push(kept);
+                row.push_str(&format!("; kept_{} = {:.6}", s, kept));
+            }
+        }
+        summary.push(row);
+        println!();
+    }
+
+    println!("== Summary ==");
+    for row in &summary {
+        println!("{}", row);
+    }
+    let product: f64 = kept_four.iter().product();
+    if wide {
+        println!(
+            "one end layer removed from the cube of six coarse layers: kept fraction kept_6 = {:.6}, loss {:.6}; six times the loss = {:.6}",
+            product,
+            1.0 - product,
+            6.0 * (1.0 - product)
+        );
+    } else {
+        println!(
+            "one coarse layer removed in each direction from the box (4,4,4,4): kept fraction = product of kept_4 over the four shapes = {:.6}; bound on the loss for all functions = {:.6}",
+            product,
+            1.0 - product
+        );
+    }
+    println!(
+        "rule: largest (s-1) rho_s over s >= 3 = {:.6}; s rho_s at s = 6 over s = 3, first shape: {:.6} / {:.6} = {:.6}",
+        worst_cubic,
+        trend.1,
+        trend.0,
+        trend.1 / trend.0
+    );
+    println!(
+        "VE {} no solve above {:.0e}: {} solves, {} flagged, largest true relative residual {:.3e}",
+        ck.tag(st.flagged == 0),
+        CG_FLAG,
+        st.solves,
+        st.flagged,
+        st.res_max
+    );
+    if let Some(mb) = peak_resident_mb() {
+        println!("peak resident memory {:.0} MB", mb);
+    }
+    println!("tagged checks: {} pass, {} FAIL", ck.pass, ck.fail);
+    println!("wall time {:.1} s", t_start.elapsed().as_secs_f64());
+    if ck.fail > 0 {
+        std::process::exit(1);
+    }
+}
+
+/// The mode `layers2d`: validation of the layer routine in two dimensions,
+/// where the coarse plaquette fluxes of a box are independent and identically
+/// distributed given the exterior, up to their fixed sum. For a box of coarse
+/// sites with sides (s; t) the plaquettes that touch the box number
+/// n = (s+1)(t+1) - 1, those that touch only the first (or only the last)
+/// layer number t + 1, and the canonical correlation of two disjoint groups of
+/// a out of n such variables is a/(n - a): rho_s = (t+1)/(s(t+1) - 1).
+fn run_layer_validation(t_start: Instant) {
+    println!("YM-D1 layer routine, validation in two dimensions (N = 20): rho_s against (t+1)/(s(t+1) - 1)");
+    let mut ck = Checks { pass: 0, fail: 0 };
+    let mut st = Stats::new();
+    let lat = Lattice::new(2, 20);
+    let csites = lat.coarse_sites();
+    let base: [i64; MAXD] = [1, 1, 0, 0];
+    for &(s, t) in &[(2i64, 4i64), (3, 4), (4, 4), (5, 4), (3, 2), (4, 6)] {
+        let sides: [i64; MAXD] = [s, t, 0, 0];
+        let seed = SEED_LAYER ^ ((s as u64) << 8) ^ ((t as u64) << 16);
+        let out = layer_correlation(&lat, &csites, &base, &sides, seed, &mut st);
+        let rho = out.rq.max(0.0).sqrt();
+        let expected = (t + 1) as f64 / (s * (t + 1) - 1) as f64;
+        println!(
+            "box ({}; {}): |T(R)| = {}, layer = {} coarse links; steps {}; {}; rho = {:.12}, formula = {:.12}, difference {:.2e} {}",
+            s,
+            t,
+            out.n_r,
+            out.n_layer,
+            out.steps,
+            if out.converged { "converged" } else { "not converged" },
+            rho,
+            expected,
+            (rho - expected).abs(),
+            ck.tag((rho - expected).abs() <= 1.0e-7 && out.span_fraction <= WS_TOL)
+        );
+    }
+    println!(
+        "VE {} no solve above {:.0e}: {} solves, {} flagged",
+        ck.tag(st.flagged == 0),
+        CG_FLAG,
+        st.solves,
+        st.flagged
+    );
+    println!("tagged checks: {} pass, {} FAIL", ck.pass, ck.fail);
+    println!("wall time {:.1} s", t_start.elapsed().as_secs_f64());
+    if ck.fail > 0 {
+        std::process::exit(1);
+    }
+}
+
 fn main() {
     let t_start = Instant::now();
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "layers2d") {
+        run_layer_validation(t_start);
+        return;
+    }
+    if args.iter().any(|a| a == "layers6") {
+        run_layer_mode(t_start, true);
+        return;
+    }
+    if args.iter().any(|a| a == "layers") {
+        run_layer_mode(t_start, false);
+        return;
+    }
     if args
         .iter()
         .any(|a| a != "n8" && a != "reduced" && a != "n12" && a != "j0long")
     {
-        eprintln!("usage: ym_lem7_collar [n8 [reduced] | n12 | j0long]");
+        eprintln!("usage: ym_lem7_collar [n8 [reduced] | n12 | j0long | layers | layers6 | layers2d]");
         std::process::exit(2);
     }
     if args.iter().any(|a| a == "n12" || a == "j0long") {
