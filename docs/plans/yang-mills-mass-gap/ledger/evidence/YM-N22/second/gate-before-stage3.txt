@@ -1,0 +1,5 @@
+N22 gate before stage 3: second reducer (Grok, c85d9928) versus producer (5d9d3968)
+interacting marginal: m, u, vs agree to about 1e-16 relative
+Haar marginal: m, vs agree to 1e-16; u to 7e-15 relative (gate 1e-12)
+fit: same choice (joint clipped a=0.25 b=0.25; winding clipped a=0.25 b=0); affinities agree to 2e-17
+AGREES
