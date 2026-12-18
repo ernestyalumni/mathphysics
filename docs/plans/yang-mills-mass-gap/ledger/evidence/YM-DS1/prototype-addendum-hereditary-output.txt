@@ -1,0 +1,26 @@
+YM-DS1 Z2 prototype (registration: prototype-registration.md)
+weight exp(beta sum_p sigma_p); Hamming metric; sup over a superset of boundary signs
+
+C3a one coordinate: W1 = 0.300000000000000 (expected 0.3)
+C3b product measures, 2000 pairs: max |W1 - sum TV| = 8.88e-16
+C3c random pairs, 20000: max dual gap 2.44e-15, max Lipschitz violation 0.00e0, max (marginal bound - W1) 2.11e-15
+C2 line field sigma (classes x0x1x2x3 = 0000..1111): [0, 1, 3, 3, 2, 1, 2, 0, 0, 2, 1, 2, 3, 3, 1, 0]; one fixed link per plaquette and straight lines: true
+
+Z2 class ceiling (620/49) tanh(2b)/2 = 1: beta_cc = 0.0797005
+
+==== addendum B: hereditary plaquette family (prototype-addendum-hereditary.md) ====
+
+-- gauge LF (line field of the source) --
+LF unweighted hereditary ratio at beta_P = 0.0929782: 1.012845; maximizing subsets: whole 2112, one frozen 384, two frozen 0
+W1 calls 1384; max dual gap 9.44e-16; max Lipschitz violation 0.00e0
+
+-- gauge W4F (forest of YM-W4, E4) --
+B1 whole blocks only, weighted, at beta_cc: ratio 0.9576222 (addendum A: 0.957622): true
+W4F weighted hereditary ratio at beta_cc = 0.0797005: 0.974921  (PASSES_CEILING_HEREDITARY)  [8.2 s]
+  maximizing subset relative to the block, over (block, k) pairs: whole 423, one link frozen 1368, two frozen 813, three frozen 0
+W4F weighted hereditary ratio at beta_Pw = 0.0829946: 1.018366
+beta_Ph (W4F, weighted, hereditary) = 0.081607; against the ceiling 0.0797005: PASSES
+W1 calls 20791782; max dual gap 2.30e-15; max Lipschitz violation 5.55e-16
+
+all checks pass: true
+elapsed 130.6 s

@@ -1,6 +1,6 @@
 # YM-DS1. A finite-box Dobrushin–Shlosman condition for the block variables, and DS1b: upper bounds on κ at G6
 
-Claude Opus 5.5 (tracker name `claude-opus55-ds1`), December 18, 2026. Packets DS1 (primary) and DS1b (secondary), assigned by the acting PI. Branch based on master `176d2e09`. Source: Hexagon 2610.00341v7, cited as `main.tex:line` with the printed theorem numbers. The notes YM-W2, YM-W3, YM-W4, YM-SYN1 and YM-L1 are on local branches that are not yet on master; they are cited by name, and their tips are on the tracker thread. Registrations on this branch: `4da968f3a` (prototype, before its program), `64bab5493` (addendum A, before its code).
+Claude Opus 5.5 (tracker name `claude-opus55-ds1`), December 18, 2026. Packets DS1 (primary) and DS1b (secondary), assigned by the acting PI. Branch based on master `176d2e09`. Source: Hexagon 2610.00341v7, cited as `main.tex:line` with the printed theorem numbers. The notes YM-W2, YM-W3, YM-W4, YM-SYN1 and YM-L1 are on local branches that are not yet on master; they are cited by name, and their tips are on the tracker thread. Registrations on this branch: `4da968f3a` (prototype, before its program), `64bab5493` (addendum A, before its code), `3642239d7` (addendum B, before its code).
 
 ## Result
 
@@ -8,8 +8,8 @@ Claude Opus 5.5 (tracker name `claude-opus55-ds1`), December 18, 2026. Packets D
 2. **The implication.** The source's Lemma 668 (`main.tex:49683–49743`), rerun with blocks truncated by the frozen links, turns the condition into the decay lemma (i) of its Lemma 117 with rate λ < log(1/α)/r. The proof of Lemma 117(ii) (`main.tex:9227–9245`) uses only (i), so the L² covariance bound follows, and YM-W2's Propositions 1 and 3 and Theorem 2 then give (L) and screening across a collar at that β (E3; **conjectured**, my adaptation, no second reader).
 3. **Why there is no partner-count ceiling.** For cubes of side n the first-order part of the averaged coefficient is at most (β/4)(18/n − 3/n²) (the source's Lemma 71(i), `main.tex:6323`): 8.25·β/4 at n = 2, against 18·β/4 for single links. What remains is the amplification of the block's response, which no one has computed for SU(2) (E4).
 4. **Cost.** For blocks of one to four SU(2) links a certified bound is a paper computation of the size of the source's Theorem 3, with interval constants on one core and no GPU. For cubes (about 60 links in the Lemma 116 gauge, 180 real dimensions, boundary parameters in the hundreds) no known rigorous method encloses the supremum. A GPU proof of the kind in the source's `anc/` folder (rational certificates over a two-torus of phases) is not realistic for cubes (E5).
-5. **Z2 prototype** (4D Z2 gauge theory, same β normalization, exact enumeration in floating point, registered first). The plaquette family beats the single-link threshold by ×1.105 (line field), ×1.156 (Lemma 116 gauge) and ×1.128 (YM-W4 forest). With weights from the single-link Perron vector, the forest reaches **β = 0.0830, above the Z2 analog 0.0797 of the class ceiling**. The Lemma 116 gauge stays below (0.0672). So a box condition with blocks as small as one plaquette passes the single-link class ceiling in this model (E6).
-6. **Expected SU(2) reach.** This is a heuristic ratio transfer from Z2, calibrated on the line field. The weighted plaquette family in the YM-W4 forest lands at about 0.31–0.33, straddling 0.316. In the Lemma 116 gauge it lands at about 0.25–0.27. Side-two cubes have first-order limit 0.485 and an unknown amplification; my guess is 0.33–0.45. Only a computation can say (E7).
+5. **Z2 prototype** (4D Z2 gauge theory, same β normalization, exact enumeration in floating point, registered first). The plaquette family beats the single-link threshold by ×1.105 (line field), ×1.156 (Lemma 116 gauge) and ×1.128 (YM-W4 forest). With weights from the single-link Perron vector, the forest reaches **β = 0.0830, above the Z2 analog 0.0797 of the class ceiling**. The Lemma 116 gauge stays below (0.0672). In the hereditary form (blocks truncated by frozen links in every way, which the decay lemma needs) the forest still reaches **β = 0.0816 > 0.0797**. So a box condition with blocks as small as one plaquette passes the single-link class ceiling in this model (E6).
+6. **Expected SU(2) reach.** This is a heuristic ratio transfer from Z2, calibrated on the line field. The weighted plaquette family in the YM-W4 forest lands at about 0.31–0.33, straddling 0.316; in the hereditary form it lands at 0.31–0.32. In the Lemma 116 gauge it lands at about 0.25–0.27. Side-two cubes have first-order limit 0.485 and an unknown amplification; my guess is 0.33–0.45. Only a computation can say (E7).
 7. **Registration of the real computation, design only:** `ledger/evidence/YM-DS1/design.md`. Stage A is a certified plaquette family for SU(2) on CPU. Stage B is a GPU estimate for side-two cubes. Not run.
 8. **DS1b.** No method gives an upper bound on κ at G6 that is a certificate:
    - reflection positivity and chessboard bounds point the wrong way;
@@ -31,7 +31,7 @@ No status changes. Nothing here is a proof of (L), of collar screening or of a s
 | First-order count 18/n − 3/n² for cube families (E4) | **conjectured** (arithmetic on Lemma 71(i); the bound by the ungauged count is immediate) |
 | Prototype thresholds and gains (E6) | **reproduced** in the narrow sense: one program of mine, all registered checks pass (the known value artanh(1/6)/2 of the line field and the partner histograms of YM-W4 are reproduced); the new numbers have no second reader |
 | SU(2) reach estimates (E7), DS1b spectral count | **heuristic** (not a truth label of the standard; nothing rests on them) |
-| DS1b verdicts | **conjectured** (feasibility arguments, E-B) |
+| DS1b verdicts | **conjectured** (feasibility arguments, DS1b section) |
 
 ## Evidence
 
@@ -138,7 +138,7 @@ Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 conseque
 | side-2 cubes, W4F | ≈ 49 | ≈ 147 | several hundred real | none known |
 
 - **Methods and cost.**
-  - *Analytic, for blocks of at most four links.* This is the source's route for triples (`main.tex:2628–2928`). Integrate one link (or two opposite links of a four-link block) in closed form with Z₀(c) = 2I₁(|c|)/|c|. Bound the covariances of the remaining two- or three-site law by its tilt and Poincaré lemmas, and close by a two- or three-site Dobrushin argument. The constants are Bessel-ratio enclosures. Cost: a derivation of a few pages per block shape plus seconds of interval arithmetic. No GPU.
+  - *Analytic, for blocks of at most four links.* This is the source's route for triples (`main.tex:2628–2928`). Integrate one link in closed form with Z₀(c) = 2I₁(|c|)/|c|; for a four-link block only one link can be integrated this way, since two opposite links are coupled through the plaquette term. Bound the covariances of the remaining one-, two- or three-site law by its tilt and Poincaré lemmas, and close by a two- or three-site Dobrushin argument. The constants are Bessel-ratio enclosures. Cost: a derivation of a few pages per block shape plus seconds of interval arithmetic. No GPU.
   - *Interval quadrature.* Integrals over (S³)^m with rigorous error cost about h^{−3m} cells. At m = 3 and h = 0.05 that is about 5·10¹¹, at the edge of a GPU. The supremum over parameters by branch and bound is feasible to about ten dimensions. Beyond m = 3 this route is out of reach.
   - *Cubes.* A coupling bounds W1 at one boundary configuration from above in expectation (Monte Carlo), which is not a certificate. The supremum over hundreds of dimensions cannot be enclosed. I know no method.
 - **Is a GPU computer-assisted proof realistic?**
@@ -149,8 +149,8 @@ Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 conseque
 ### E6. The Z2 prototype
 
 - **Model.** 4D Z2 gauge theory with weight exp(β Σ_p σ_p), the SU(2) weight restricted to the center, same β. Gauges LF (a line field of the source, found by exhaustive search and checked to have one fixed link per plaquette and straight lines), G116 and W4F. Discrete metric, Hamming on blocks. W1 by min-cost flow on the hypercube, with a dual certificate checked on every call (largest gap 2.3·10⁻¹⁵). The supremum over boundaries is taken over a superset (every plaquette sign with a free outside link is free), which is conservative.
-- **Families.** Single links (Dobrushin, column form, and the Perron root of the class matrix); plaquette blocks, with all 6 blocks of each link counted, unweighted (registered run) and weighted by the left Perron vector of the single-link matrix (addendum A).
-- **Results** (`prototype-output.txt`, 16 s; `prototype-addendum-weighted-output.txt`, 319 s):
+- **Families.** Single links (Dobrushin, column form, and the Perron root of the class matrix); plaquette blocks, with all 6 blocks of each link counted, unweighted (registered run), weighted by the left Perron vector of the single-link matrix (addendum A), and weighted and hereditary (addendum B): for each block, the maximum over every nonempty subset of its free links, the others frozen, with the sign of the internal plaquette free when a link of it is frozen. Taking the maximum block by block is sufficient for every frozen pattern at once.
+- **Results** (`prototype-output.txt`, 16 s; `prototype-addendum-weighted-output.txt`, 319 s; `prototype-addendum-hereditary-output.txt`, 131 s):
 
 | gauge | K | β₁ (max column sum) | β_ρ (Perron) | β_P plaquette | β_Pw weighted plaquette | β_Pw/β_ρ | against 0.0797 |
 |---|---|---|---|---|---|---|---|
@@ -158,13 +158,19 @@ Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 conseque
 | G116 | 18 | 0.055786 | 0.058642 | 0.064485 | 0.067246 | 1.147 | below |
 | W4F | 15 | 0.067066 | 0.074517 | 0.075626 | **0.082995** | 1.114 | **passes** |
 
+- **Hereditary form (addendum B).**
+  - W4F, weighted: ratio 0.974921 at the ceiling 0.0797005 (whole blocks only: 0.957622, as in addendum A, check B1) and 1.018366 at 0.0829946. Threshold **β_Ph = 0.081607, passes**.
+  - Over the 2604 (block, k) pairs the maximizing truncation keeps the whole block in 423 cases, freezes one link in 1368 and two in 813.
+  - LF, unweighted: ratio 1.012845 at its whole-block threshold 0.0929782, with maximizers whole triples (2112) or pairs (384), never single links.
+  - Truncation costs about 1.7 percent in the threshold of the forest. It does not remove the passage of the ceiling.
+
 - **What the numbers show.**
   - At β → 0 the plaquette ratio tends to the first-order count (10.000 in LF, 12.500 in W4F, against 12 and 15 for single links). The registered check C5 passed.
   - The gain over that count comes with an amplification: at β_P in W4F the effective count is 13.3 against the first-order 12.5.
   - The unweighted plaquette family gains only 1.5 percent over the weighted single link in W4F. Weights and blocks together gain 11.4 percent and pass the ceiling.
   - Z2 class ceiling: (620/49)·tanh(2β)/2 = 1, β = 0.0797005, the analog of the source's Theorem 2 with YM-W4's mean count.
 - **Checks.** C1 (the partner histograms of YM-W4 E4, exactly), C2, C3 (product measures to 9·10⁻¹⁶, 20000 random pairs with dual gap below 3·10⁻¹⁵), C4, C5 and A1 (LF weights constant, β_Pw = β_P to 10⁻⁷) all pass. The registered mode reruns identically apart from the timing line.
-- **Predictions.** Registered: P1 held in its formula, artanh(1/6)/2; the decimal I wrote, 0.084083, was a slip for 0.084118. P2 to P8 held. Addendum: A-P1 **failed** (I predicted the forest stays below the ceiling, β_Pw ∈ [0.076, 0.080]; it is 0.0830). A-P2 to A-P4 held.
+- **Predictions.** Registered: P1 held in its formula, artanh(1/6)/2; the decimal I wrote, 0.084083, was a slip for 0.084118. P2 to P8 held. Addendum A: A-P1 **failed** (I predicted the forest stays below the ceiling, β_Pw ∈ [0.076, 0.080]; it is 0.0830). A-P2 to A-P4 held. Addendum B: B-P1 held (0.9749 against my best guess 0.975), B-P3 held (1.0128), B-P4 held (0.08161 ∈ [0.0790, 0.0830]), B-P5 held. B-P2 ("the maximizers are pairs, not single links") is **not decided** by the output as written: it records the number of frozen links, not the size of the subset. In LF it held; in W4F the sizes were not separated.
 - **Departure.** The first registered run stopped in the W1 solver on a rounding residue (G116, a source excess just above the tolerance 10⁻¹⁵ with no sink left). Its output is kept as `prototype-output-run1-solver-stop.txt`. The tolerance was raised to 10⁻¹³ with a test that the residue is below 10⁻¹¹; the dual check guards every value. LF values are identical in both runs.
 - **Limits.** Z2 only. Floating point, not intervals. No cube blocks: a side-two cube has 49 to 60 free links, 2^49 states and more.
 
@@ -174,7 +180,7 @@ Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 conseque
   - YM-W4's weighted single-link value in W4F is 4/13.5189 = 0.2959.
   - Times the Z2 gain 1.1138 this gives 0.330.
   - Calibration on the line field: the Z2 gain 1.105 against SU(2) gains of 1.044 (the source's certified bound, 0.348), 1.071 (its floating-point bound, 0.357, Remark 18) and 1.100 (the limit of that bound form, 0.3667, Remark 18, `main.tex:2930–2945`). The discount factors are 0.945, 0.969 and 0.995.
-  - Estimate for W4F: 0.31 to 0.33, straddling 0.3161.
+  - Estimate for W4F: 0.31 to 0.33, straddling 0.3161. With the hereditary Z2 gain 0.081607/0.074517 = 1.0951 in place of 1.1138, which is the form the decay lemma needs: 0.324 before the discount, and 0.306, 0.314 or 0.322 after it.
   - For G116, the Z2 Perron root at β_ρ gives an effective count of 17.13, so the weighted single-link value is about 4/17.13 = 0.234, and the weighted plaquette family is 0.25 to 0.27.
 - **Side-two cubes.** The first-order limit is 0.485 (E4). With an amplification between 1 and 1.5 the range is 0.33 to 0.45. This is a guess, which Stage B of the design would test.
 - **What it would take to pass 0.3161 with a certificate.** Most plausibly the weighted plaquette family in W4F (Stage A) together with Lemma 116 for a forest. Next, blocks of two adjacent plaquettes, at the edge of the analytic method.
@@ -183,7 +189,7 @@ Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 conseque
 
 From `Rust/exact-transfer`:
 - `nice -n 19 cargo run -q --offline --release --example ym_ds1_z2_prototype` writes `ledger/evidence/YM-DS1/prototype-output.txt`.
-- Add `-- weighted` for the addendum.
+- Add `-- weighted` for addendum A and `-- hereditary` for addendum B.
 - `--example ym_ds1b_spectral_count` gives the DS1b heuristic.
 
 All are standard library only and run on one core.

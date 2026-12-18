@@ -294,10 +294,12 @@ struct LinkPat {
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 struct Pattern {
     internal: bool,
+    /// sign of the internal plaquette term (+1 for whole blocks; free for truncated ones)
+    isign: i8,
     links: Vec<LinkPat>,
 }
 
-fn block_law(beta: f64, internal: bool, h: &[i64]) -> Vec<f64> {
+fn block_law(beta: f64, internal: bool, isign: i8, h: &[i64]) -> Vec<f64> {
     let m = h.len();
     let n = 1usize << m;
     let mut w = vec![0.0f64; n];
@@ -312,7 +314,7 @@ fn block_law(beta: f64, internal: bool, h: &[i64]) -> Vec<f64> {
             e += (h[i] * y) as f64;
         }
         if internal {
-            e += prod as f64;
+            e += (isign as i64 * prod) as f64;
         }
         ex[u] = beta * e;
         e_max = e_max.max(ex[u]);
@@ -365,8 +367,8 @@ fn pattern_sup(beta: f64, pat: &Pattern, st: &mut Stats) -> f64 {
             h[i] = choices[i][idx[i]].0;
             h2[i] = choices[i][idx[i]].1;
         }
-        let a = block_law(beta, pat.internal, &h);
-        let b = block_law(beta, pat.internal, &h2);
+        let a = block_law(beta, pat.internal, pat.isign, &h);
+        let b = block_law(beta, pat.internal, pat.isign, &h2);
         let (w, gap, lip) = w1_hypercube(m, &a, &b, &cost);
         st.calls += 1;
         st.max_gap = st.max_gap.max(gap);
@@ -428,7 +430,7 @@ fn make_pattern_w(
         links.push(LinkPat { frozen, free, has_k, w_bits: wt(i).to_bits() });
     }
     links.sort();
-    Pattern { internal: internal.is_some(), links }
+    Pattern { internal: internal.is_some(), isign: 1, links }
 }
 
 struct Model {
@@ -629,6 +631,148 @@ fn weighted_ds(g: &Gauge, md: &Model, beta: f64, st: &mut Stats) -> (f64, f64, f
         ratio_max = ratio_max.max(lsum / md.r_k[kb] as f64);
     }
     (ratio_max, wmin, wmax, rho)
+}
+
+/// Addendum B: hereditary plaquette family. For each block, the maximum over
+/// nonempty subsets Q of its free links (the others frozen) and, for proper
+/// subsets, over the sign of the internal plaquette term. Weighted (left
+/// Perron vector at the same beta) if `weighted`. If `full_only`, only Q = B
+/// (check B1). Returns (max ratio, histogram of the size of the maximizing
+/// subset relative to the block size: [same size, one less, two less, three less]).
+fn hereditary_ds(
+    g: &Gauge,
+    md: &Model,
+    beta: f64,
+    st: &mut Stats,
+    weighted: bool,
+    full_only: bool,
+) -> (f64, [usize; 4]) {
+    let nfree = md.free_reps.len();
+    let mut cls_idx = HashMap::new();
+    for (a, l) in md.free_reps.iter().enumerate() {
+        cls_idx.insert((class_of(&l.x), l.mu), a);
+    }
+    let mut w = vec![1.0f64; nfree];
+    if weighted {
+        let mut cache1: HashMap<Pattern, f64> = HashMap::new();
+        let mut mat = vec![vec![0.0f64; nfree]; nfree];
+        for kb in 0..nfree {
+            for (e, pat) in &md.single[kb] {
+                let c = *cache1.entry(pat.clone()).or_insert_with(|| pattern_sup(beta, pat, st));
+                let a = cls_idx[&(class_of(&e.x), e.mu)];
+                mat[a][kb] += c;
+            }
+        }
+        for _ in 0..20000 {
+            let mut nw = w.clone();
+            for b in 0..nfree {
+                for a in 0..nfree {
+                    nw[b] += mat[a][b] * w[a];
+                }
+            }
+            let nrm = nw.iter().cloned().fold(0.0f64, f64::max);
+            for b in 0..nfree {
+                nw[b] /= nrm;
+            }
+            w = nw;
+        }
+    }
+    let wt = |l: &Link| -> f64 { w[cls_idx[&(class_of(&l.x), l.mu)]] };
+    let mut cache: HashMap<Pattern, f64> = HashMap::new();
+    let mut ratio_max = 0.0f64;
+    let mut hist = [0usize; 4];
+    for (kb, k) in md.free_reps.iter().enumerate() {
+        let mut lsum = 0.0;
+        for (p, _) in &md.plaq[kb] {
+            let b: Vec<Link> = plaq_links(p).iter().cloned().filter(|l| !g.is_fixed(l)).collect();
+            let nb = b.len();
+            let mut best = 0.0f64;
+            let mut best_drop = 0usize;
+            for mask in 1usize..(1 << nb) {
+                if full_only && mask != (1 << nb) - 1 {
+                    continue;
+                }
+                let q: Vec<Link> = (0..nb).filter(|i| (mask >> i) & 1 == 1).map(|i| b[i]).collect();
+                let signs: &[i8] = if q.len() == nb { &[1] } else { &[1, -1] };
+                for &s in signs {
+                    let mut pat = make_pattern_w(g, &q, Some(p), k, &wt);
+                    pat.isign = s;
+                    let v = *cache.entry(pat.clone()).or_insert_with(|| pattern_sup(beta, &pat, st)) / w[kb];
+                    if v > best + 1e-15 {
+                        best = v;
+                        best_drop = nb - q.len();
+                    }
+                }
+            }
+            if best > 0.0 {
+                hist[best_drop.min(3)] += 1;
+            }
+            lsum += best;
+        }
+        ratio_max = ratio_max.max(lsum / md.r_k[kb] as f64);
+    }
+    (ratio_max, hist)
+}
+
+fn run_hereditary(gauges: &[Gauge], beta_cc: f64, mut all_ok: bool, t0: Instant) {
+    println!("\n==== addendum B: hereditary plaquette family (prototype-addendum-hereditary.md) ====");
+    for g in gauges {
+        let is_lf = g.name.starts_with("LF");
+        let is_w4 = g.name.starts_with("W4F");
+        if !is_lf && !is_w4 {
+            continue;
+        }
+        println!("\n-- gauge {} --", g.name);
+        let md = build(g);
+        let mut st = Stats { calls: 0, max_gap: 0.0, max_lip: 0.0 };
+        if is_w4 {
+            let (r_full, _) = hereditary_ds(g, &md, beta_cc, &mut st, true, true);
+            let b1 = (r_full - 0.957622).abs() < 1e-6;
+            println!("B1 whole blocks only, weighted, at beta_cc: ratio {:.7} (addendum A: 0.957622): {}", r_full, b1);
+            all_ok &= b1;
+            let t1 = Instant::now();
+            let (r_cc, hist) = hereditary_ds(g, &md, beta_cc, &mut st, true, false);
+            let dt = t1.elapsed().as_secs_f64();
+            println!(
+                "W4F weighted hereditary ratio at beta_cc = {:.7}: {:.6}  ({})  [{:.1} s]",
+                beta_cc,
+                r_cc,
+                if r_cc < 1.0 { "PASSES_CEILING_HEREDITARY" } else { "BELOW" },
+                dt
+            );
+            println!(
+                "  maximizing subset relative to the block, over (block, k) pairs: whole {}, one link frozen {}, two frozen {}, three frozen {}",
+                hist[0], hist[1], hist[2], hist[3]
+            );
+            let (r_pw, _) = hereditary_ds(g, &md, 0.0829946, &mut st, true, false);
+            println!("W4F weighted hereditary ratio at beta_Pw = 0.0829946: {:.6}", r_pw);
+            if dt < 120.0 {
+                let b = bisect_tol(|b| hereditary_ds(g, &md, b, &mut st, true, false).0, 0.0700, 0.0830, 1e-5);
+                println!(
+                    "beta_Ph (W4F, weighted, hereditary) = {:.6}; against the ceiling {:.7}: {}",
+                    b,
+                    beta_cc,
+                    if b > beta_cc { "PASSES" } else { "BELOW" }
+                );
+            } else {
+                println!("evaluation slower than two minutes: threshold not computed (registered fallback)");
+            }
+        }
+        if is_lf {
+            let (r, hist) = hereditary_ds(g, &md, 0.0929782, &mut st, false, false);
+            println!(
+                "LF unweighted hereditary ratio at beta_P = 0.0929782: {:.6}; maximizing subsets: whole {}, one frozen {}, two frozen {}",
+                r, hist[0], hist[1], hist[2]
+            );
+        }
+        println!(
+            "W1 calls {}; max dual gap {:.2e}; max Lipschitz violation {:.2e}",
+            st.calls, st.max_gap, st.max_lip
+        );
+        all_ok &= st.max_gap < 1e-12 && st.max_lip < 1e-12;
+    }
+    println!("\nall checks pass: {}", all_ok);
+    println!("elapsed {:.1} s", t0.elapsed().as_secs_f64());
 }
 
 fn bisect<F: FnMut(f64) -> f64>(mut f: F, lo0: f64, hi0: f64) -> f64 {
@@ -832,6 +976,10 @@ fn main() {
     println!("\nZ2 class ceiling (620/49) tanh(2b)/2 = 1: beta_cc = {:.7}", beta_cc);
     if std::env::args().any(|a| a == "weighted") {
         run_weighted(&gauges, beta_cc, all_ok, t0);
+        return;
+    }
+    if std::env::args().any(|a| a == "hereditary") {
+        run_hereditary(&gauges, beta_cc, all_ok, t0);
         return;
     }
 
