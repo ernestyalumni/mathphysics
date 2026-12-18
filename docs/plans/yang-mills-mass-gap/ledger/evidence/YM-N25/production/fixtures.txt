@@ -1,0 +1,2 @@
+2026-12-18 21:09:04 UTC START fixtures
+fixture-desktop exit 0 sha256 99d8380b9a179b6fa24a7732a944c182ae80a3d3d3a39c783e23a36311744cc7
