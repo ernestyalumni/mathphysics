@@ -151,9 +151,9 @@ def coupled_spectrum(gram, spins, matrices):
             maximum_magnetic_error = max(maximum_magnetic_error, float(magnetic_error))
             for k, value in enumerate(means):
                 spectrum.append((j, sign, k, float(value)))
-    commutator = max(relative_norm(matmul(g, g)ram - gram @ g, gram) for g in joint_generators)
+    commutator = max(relative_norm(matmul(g, gram) - matmul(gram, g), gram) for g in joint_generators)
     wrong_generators = [np.kron(g, identity) - np.kron(identity, g) for g in matrices]
-    wrong_commutator = max(relative_norm(matmul(g, g)ram - gram @ g, gram) for g in wrong_generators)
+    wrong_commutator = max(relative_norm(matmul(g, gram) - matmul(gram, g), gram) for g in wrong_generators)
     return spectrum, commutator, wrong_commutator, maximum_magnetic_error
 
 
