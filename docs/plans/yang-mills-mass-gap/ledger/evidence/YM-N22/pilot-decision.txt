@@ -1,0 +1,2 @@
+N22 pilot decision: producer (pilot-producer.txt) and second reducer (pilot-second.txt) agree
+ELIGIBLE B = 8
