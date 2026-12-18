@@ -277,3 +277,31 @@ Inputs are extrapolated from YM-N07 at n = 6 (12³ × 16; E₁ at β = 2.25 and 
 - **Bias of the effective masses.** At t ≤ 3 they lie above the lowest energy of each class when excited states contribute, which lowers g. Noise in E raises e^{−τE} on average by a factor of about e^{τ²σ²/2}, negligible for the low classes. The net bias is not measured; the t* = 3 variant shows its size.
 - **Models.** The model constants are not measured. MB is generous by design: the free lattice relation lies far below the measured energies at high momenta in YM-N07.
 - **Not a certificate.** A certificate on either side would need bounds this method cannot give.
+
+## Addendum A (December 18, 2026, after the CPU validation, before any production stream)
+
+**A1. Two changes to the reducer's printing; the procedure is unchanged.**
+- The `kappa` and `predict` modes print energies, κ, errors and the interval with ten decimals instead of five or six. The registered tolerances of V3, V4 and section 8 need this.
+- The MB group "2⁻⁺ and 1⁺⁻" is renamed "8 heavier C = + states per momentum". SU(2) has no C = − states, so "1⁺⁻" in sections 2 and 5.3 is an error. Section 5.3's "2⁻⁺ and 1⁺⁻" is to be read as "2⁻⁺ and three further C = + states". The number of states (8), their mass (1.25 m_E) and every computed value are unchanged.
+- Sources after this addendum:
+  - `examples/dispersion_fit.rs`: SHA-256 `e2ef4ec0…3480c35`;
+  - `examples/dispersion_scan.rs`: unchanged (`2fa25912…5fd66c`).
+- The new build reproduces the outputs of V0 and of V2 (old mode) byte for byte. In V3–V5 its outputs differ from the earlier build only in the group label.
+- Binary digests: `validation/BINARIES.sha256`.
+
+**A2. CUDA build.** On the desktop (CUDA 13.0, `sm_86`), `cargo build --release --features cuda --example dispersion_scan --example dispersion_fit` compiles. It was not run, because the GPUs were in use.
+
+**A3. Device-fixture reference.** The CPU stream of the fixture command of section 6 (`dispersion_scan 4 8 2.3235 50 20 1 9250000099 10 fixture-cpu cpu epp`) has SHA-256 `d345f101…8b8c5` (in `validation/STREAMS.sha256`). The GPU fixtures are compared with it. Identity is expected, since the update kernels are built with `-fmad=false` to reproduce the CPU arithmetic, but it is informational and not a gate.
+
+**A4. Validation results.** Every expectation of section 7 was registered at `2b4e10683` before the run. Outputs are in `validation/`.
+
+| # | result |
+|---|---|
+| V0 | pass: 0 failures (`v0-selftest.txt`) |
+| V0b | pass: `ym_n23_free_kappa`, N = 1 column, equals S2 at z = 2..10 in all seven printed digits (`v0b-n23-free-kappa.txt`) |
+| V1 | pass: master and new streams identical (SHA-256 `6cfe8bd8…`); the `epp` stream with its 5 E lines removed is identical to them |
+| V2 | pass: old-mode output identical between master and new binaries, on the plain stream and on the `epp` stream |
+| V3 | pass: 113 rows, the largest deviation of E_t (t = 0..4) from its set value is 1.1·10⁻⁹, jackknife errors below 10⁻¹⁰, t′ = t* everywhere; κ(M0) = 3.4368952607 (t* = 2) and 3.4368952633 (t* = 3) against 3.436895262165, relative 4.3·10⁻¹⁰ and 3.3·10⁻¹⁰; ESTIMATE_ABOVE_1/45 |
+| V4 | pass: the stream path and `predict` agree in all ten printed decimals for M0, MA and MB at both t* (0.0338422637, 0.0436068944, 0.0762043356) |
+| V5 | pass: entries beyond four jackknife errors, 1 of 400 (G), 1 of 240 (P), 0 of 40 (E); G2 fails at both t*; INCONCLUSIVE_FIT |
+| V6 | running at the time of this commit; result in the next commit |

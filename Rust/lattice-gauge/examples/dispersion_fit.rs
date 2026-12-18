@@ -501,7 +501,7 @@ mod n25 {
         "2++ moving, model (5 states per momentum)",
         "0++* tower, model",
         "0-+ tower, model",
-        "2-+ and 1+- towers, model (MB only)",
+        "8 heavier C=+ states per momentum, model (MB only)",
         "excited strings, model (x3 directions)",
         "two-flux strings, model (3 sectors)",
         "three-flux string, model",
@@ -743,7 +743,7 @@ mod n25 {
         let fmt = |cl: &Class, t: usize| -> String {
             let x = cl.full[t];
             let err = jk_err(&cl.jk.iter().map(|v| v[t]).collect::<Vec<_>>());
-            if x.is_finite() && err.is_finite() { format!("{x:8.5}({err:7.5})") } else { "        -        ".to_string() }
+            if x.is_finite() && err.is_finite() { format!("{x:.10}({err:.10})") } else { "-".to_string() }
         };
         println!("channel class key mult | E_t (jackknife error), t = 0..{} | t used at t* = 2, 3", shown - 1);
         let row = |name: &str, c: usize, key: &[usize], mult: usize, cl: &Class| {
@@ -810,8 +810,8 @@ mod n25 {
                 ee: te.map(|t| value(&e, t, s)),
             };
             let full_inputs = inputs(None);
-            println!("t* = {ts}: m0 = {:.5}, E_T = {:.5}, mE = {}, sigma_eff = {:.5}", full_inputs.eg[0].unwrap().0, full_inputs.ep[0].unwrap().0,
-                full_inputs.ee.map(|x| format!("{x:.5}")).unwrap_or("unmeasured (ratio to m0)".into()),
+            println!("t* = {ts}: m0 = {:.10}, E_T = {:.10}, mE = {}, sigma_eff = {:.10}", full_inputs.eg[0].unwrap().0, full_inputs.ep[0].unwrap().0,
+                full_inputs.ee.map(|x| format!("{x:.10}")).unwrap_or("unmeasured (ratio to m0)".into()),
                 sigma_from_torelon(full_inputs.ep[0].unwrap().0, h.l));
             let jk_inputs: Vec<Inputs> = (0..nb).map(|b| inputs(Some(b))).collect();
             for model in [Model::M0, Model::MA, Model::MB] {
@@ -821,7 +821,7 @@ mod n25 {
                 let err = jk_err(&k_jk);
                 let fock = model != Model::M0;
                 let (l1, l2) = (log_one_plus_g(&lv, n, fock), log_one_plus_g(&lv, 2.0 * n, fock));
-                println!("VARIANT t*={ts} {}: kappa = {k_full:.6} +- {err:.6}  [{:.6}, {:.6}]  log(1+g(n)) = {l1:.6}  log(1+g(2n)) = {l2:.6e}",
+                println!("VARIANT t*={ts} {}: kappa = {k_full:.10} +- {err:.10}  [{:.10}, {:.10}]  log(1+g(n)) = {l1:.10}  log(1+g(2n)) = {l2:.10e}",
                     model.name(), k_full - 2.0 * err, k_full + 2.0 * err);
                 let comp = components(&lv, n);
                 for (gi, x) in comp.iter().enumerate() {
@@ -837,7 +837,7 @@ mod n25 {
             println!("LABEL INCONCLUSIVE_FIT (gate G2)");
             return;
         }
-        println!("INTERVAL [{lo:.6}, {hi:.6}] (union over M0, MA, MB and t* = 2, 3 of kappa +- 2 jackknife errors)");
+        println!("INTERVAL [{lo:.10}, {hi:.10}] (union over M0, MA, MB and t* = 2, 3 of kappa +- 2 jackknife errors)");
         if hi < N22_LOWER {
             println!("LABEL INCONSISTENT_WITH_N22 (gate G3: upper end below {N22_LOWER})");
             return;
@@ -865,7 +865,7 @@ mod n25 {
         println!("YM-N25 prediction: L={} n={n}; continuum dispersion from m0 = {m0}, E_T = {et}; mE = {me}", h.l);
         for model in [Model::M0, Model::MA, Model::MB] {
             let lv = levels(&inp, model);
-            println!("{}: kappa = {:.6}", model.name(), kappa(&lv, n, model));
+            println!("{}: kappa = {:.10}", model.name(), kappa(&lv, n, model));
             for (gi, x) in components(&lv, n).iter().enumerate() {
                 if *x > 0.0 {
                     println!("    g(n) part: {:52} {x:.6e}", GROUPS[gi]);

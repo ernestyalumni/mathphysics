@@ -1,0 +1,28 @@
+v1-epp-disp.tsv: 4 complete bins of 10 measurements, 4 jackknife bins of 1
+L=4 T=8 n=2 replicas=1 jackknife bins=4 measurements=40
+G: class  mult  free(E_1 of class 0)  E_0  E_1  E_2   (errors in units of 1e-4)
+G   0 (0,0,0)    1   0.0379   2.0422(1263)        -              -      
+G   1 (0,0,1)    6   1.3174   2.2965(1899)   1.1343(2786)   0.3860(18542)
+G   2 (0,0,2)    3   1.7630   2.6202(1972)        -              -      
+G   3 (0,1,1)   12   1.7630   2.8614(4212)        -              -      
+G   4 (0,1,2)   12   2.0636   3.1183(2771)   1.0225(6823)        -      
+G   5 (0,2,2)    3   2.2926   3.1519(6509)        -              -      
+G   6 (1,1,1)    8   2.0636   2.9777(2161)        -              -      
+G   7 (1,1,2)   12   2.2926   2.8790(2362)   0.7630(4762)        -      
+G   8 (1,2,2)    6   2.4780   3.2602(2671)        -              -      
+G   9 (2,2,2)    1   2.6340   2.3667(4160)        -              -      
+P: class  mult  free(E_1 of class 0)  E_0  E_1  E_2   (errors in units of 1e-4)
+P   0 (0,0)    1   0.8173   1.8189(2720)   0.8173(9043)        -      
+P   1 (0,1)    4   1.5003   2.1446( 753)        -              -      
+P   2 (0,2)    2   1.8800   2.1515(2870)        -              -      
+P   3 (1,1)    4   1.8800   2.6580(2133)        -              -      
+P   4 (1,2)    4   2.1506   2.5701(1353)   1.2370(5247)  -0.2495(5288)
+P   5 (2,2)    1   2.3620   2.7012(2344)        -              -      
+sums for n = 2; seed threshold: s <= 0.00629, F(s) <= 0.0125
+four states, E_1                             s = 0.095766(0.053862)  F(s) = 0.17378(0.08438)  F at s - 2 err = 0.00000
+free dispersion on E_1 of class 0            s = 0.455076(0.106429)  F(s) = 0.56190(0.05921)  F at s - 2 err = 0.37678
+G band measured, E_1 (10 classes on E_0)     s = 0.316861(0.060685)  F(s) = 0.45483(0.04983)  F at s - 2 err = 0.31961
+G and P bands measured, E_1 (16 classes on E_0) s = 0.705371(0.107539)  F(s) = 0.66374(0.01663)  F at s - 2 err = 0.58252
+G band measured, E_0 (0 classes on E_0)      s = 0.316861(0.060685)  F(s) = 0.45483(0.04983)  F at s - 2 err = 0.31961
+G and P bands measured, E_0 (0 classes on E_0) s = 0.705371(0.107539)  F(s) = 0.66374(0.01663)  F at s - 2 err = 0.58252
+ratio of the G band to its zero-momentum term: measured E_1 14.13, measured E_0 14.13, free 22.34

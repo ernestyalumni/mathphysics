@@ -1,0 +1,90 @@
+# YM-N25. A registered spectral estimate of the seed cost κ at G6: design, code and validation
+
+Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet assigned by the acting PI on local tracker item 13. Based on `master` `176d2e098`. Registration: `ledger/evidence/YM-N25/registration.md`, committed at `2b4e10683` before any N25 stream existed. The production runs (about 4 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
+
+## Result
+
+1. **The question is now a registered measurement.** It asks on which side of 1/45 the measured low spectrum of the 12³ torus at β = 2.3235 puts κ = 2 log(1 + g(6)) − log(1 + g(12)). The registration fixes everything in advance:
+   - the lattice (12³ × 24) and the operators;
+   - a stopping rule by wall time, and the seeds (band checked unused);
+   - the energy rule: variational, effective masses at t* = 2 and 3 with fallback;
+   - the counting of every state with its multiplicity;
+   - three models for the states the operators do not reach;
+   - the interval, the gates, the labels and the predictions.
+2. **Counting** (registration 5.2):
+   - the 0⁺⁺ band counts one state per momentum (1728);
+   - the torelon band counts 3 × 144 states, one per direction and transverse momentum. In SU(2) the flux is Z₂ and Tr U = Tr U†, so each direction has **one** single-flux sector;
+   - the E⁺⁺ at rest counts 2 states.
+3. **New code**:
+   - `dispersion_scan` gains an opt-in E⁺⁺ channel at rest (`epp`);
+   - `dispersion_fit` gains the modes `kappa`, `predict`, `synth` and `selftest`, reusing its reader and variational routines.
+
+   Old invocations of both programs give byte-identical output (validations V1, V2).
+4. **Validation on the CPU** (one core, nice 19): V0 to V5 pass as registered; V6 is in the addendum. The selftests, the synthetic streams with exact energies, and the β = 0 null all behave as stated in advance. The free-boson Fock κ agrees with the separate YM-N23 program to all printed digits.
+5. **Prediction** (registered, from YM-N07's energies at n = 6 extrapolated to β = 2.3235): **ESTIMATE_ABOVE_1/45**, with κ̂ ≈ 0.044 (MA). The measured states alone give 0.034 (M0), and the generous model 0.076 (MB). The difference from YM-R701's 0.013 is mostly the torelons' transverse-momentum towers (≈ 6·10⁻³ in g(6)) and the relativistic 0⁺⁺ tower (≈ 1.1·10⁻² against R701's ≈ 5·10⁻³). DS1b's ≈ 0.03 is close to the measured-only value.
+6. **The 2⁺⁺.** The existing operators did not reach the 2⁺⁺: the plaquette operator was summed over orientations, which is A1 only. The new `epp` channel measures the E part (2 of 5 states) at rest. The T2 part needs nonplanar loops; it and the moving 2⁺⁺ are modeled.
+
+## Labels
+
+| Statement | Label |
+|---|---|
+| Registration, procedure, multiplicities, production commands | design (registered at `2b4e10683`, addendum A) |
+| One single-flux sector per direction in SU(2) | standard (center Z₂; real traces), restated, not new |
+| Old program outputs unchanged (V1, V2) | **reproduced** (byte-identical, evidence below) |
+| Selftests S1–S6, synthetic recoveries V3, V4, β = 0 null V5 | **reproduced** (registered expectations met; no second-family review yet) |
+| Free-boson Fock κ against `ym_n23_free_kappa` (V0b) | **reproduced** (agreement to seven digits) |
+| Predictions of κ̂ | **conjectured** (model inputs extrapolated, glueball ratios from memory) |
+| Glueball ratio constants in MA and MB | from memory, unverified; model definitions, not claims |
+| The production result | not run |
+
+## Evidence
+
+All commands were run from a scratch directory with the binaries built at the commit cited, on one core (`taskset -c 11 nice -n 19`). Outputs are in `ledger/evidence/YM-N25/validation/`; stream digests are in `validation/STREAMS.sha256`.
+
+- **Build.** `cargo build --release --example dispersion_scan --example dispersion_fit` in `Rust/lattice-gauge`, at the registration commit and after addendum A. The master binaries are from `176d2e098`.
+- **V0.** `dispersion_fit selftest` → `v0-selftest.txt`: 0 failures. **V0b:** `cargo run --release --example ym_n23_free_kappa` in `Rust/exact-transfer` → `v0b-n23-free-kappa.txt`. Its N = 1 column equals S2 at z = 2..10.
+- **V1, V2.** `dispersion_scan 4 8 2.0 20 40 2 9250000901 10 <prefix> cpu [epp]`, master and new binaries.
+  - The streams are byte-identical (sha256 `6cfe8bd8…`).
+  - The `epp` stream equals them after the `# E` and `E` lines are removed.
+  - `dispersion_fit 2 4` gives identical output from both binaries, on both streams.
+- **V3.** `dispersion_fit synth <template> v3-disp.tsv flat 1.0 1.2 1.5 16; dispersion_fit kappa 6 8 v3-disp.tsv` → `v3-kappa.txt`:
+  - the largest deviation of any E_t (t ≤ 4) from its set value is 1.1·10⁻⁹;
+  - every jackknife error is below 10⁻¹⁰, and t′ = t* everywhere;
+  - κ(M0) = 3.4368952607 and 3.4368952633 against the closed form 3.436895262165, relative deviations 4.3·10⁻¹⁰ and 3.3·10⁻¹⁰;
+  - the label is ESTIMATE_ABOVE_1/45.
+- **V4.** The same with `cont 1.17 1.32 1.80` → `v4-kappa.txt`, compared with `v4-predict.txt`. κ(M0, MA, MB) = 0.0338422637, 0.0436068944, 0.0762043356 by both paths, identical to ten decimals at both t*.
+- **V5.** `dispersion_scan 4 8 0 10 4000 1 9250000902 100 v5 cpu epp; dispersion_fit kappa 2 8 v5-disp.tsv` → `v5-kappa.txt`.
+  - The entries beyond four jackknife errors are 1 of 400 (G), 1 of 240 (P) and 0 of 40 (E), against a registered limit of 1%.
+  - G2 fails at both t*, and the label is INCONCLUSIVE_FIT.
+- **V6.** See addendum A of the registration.
+- **Timing.** Master binary, 12³ × 24, one core: 0.104 s per update and 0.35 s per measurement (registration section 3).
+- **Seeds.** The band 9250000000–9250000099 does not occur in `master`, the 30 local `ym/*` branches (docs, Rust) or the private run folders (search of December 18).
+
+## Not done / not checked
+
+- **The production run and its reduction.** Not run, by design; the PI launches them after the current GPU run.
+- **The second reducer.** Not written: the brief is `ledger/evidence/YM-N25/BRIEF-second-reducer.md`.
+- **CUDA.** The `cuda` build of both programs compiles: `cargo build --release --features cuda`, CUDA 13.0, `sm_86`, on the desktop. It was **not run**, because the GPUs were busy and not to be touched. The `epp` code is on the CPU side of the measurement loop, which the GPU path shares, but a GPU fixture against the CPU is the PI's first step (registration section 6).
+- **Operators.** T2⁺⁺, 0⁻⁺, 0⁺⁺\* and the excited and multi-flux strings have no operators. Their contributions are modeled, with constants from memory (unverified).
+- **Model size.** At the predicted inputs, the modeled part of g(6) is 4.7·10⁻³ in MA, about 22% of its g(6) of 2.2·10⁻². In MB it is 2.1·10⁻², 1.2 times the measured part of 1.7·10⁻². MB uses the free lattice relation, which YM-N07 found far below the measured energies at high momenta. MB is therefore a generous upper model, not a likely value.
+- **Bias.** The bias of effective masses at t ≤ 3 is not measured beyond the t* = 3 variant.
+- **Review.** No review by another model family yet.
+
+## Questions for the PI
+
+1. The interval includes M0 (the measured states only) as its lower model, so ESTIMATE_ABOVE_1/45 requires that the measured states alone exceed 1/45 by two errors. Keep this as registered? It is the conservative reading.
+2. If the production gives ESTIMATE_ABOVE_1/45, the next spectral cell is G8 (16³, x ≈ 2.05 at a finer spacing). The same programs run unchanged at L = 16 (T = 32 suggested). It costs about (16/12)⁴ ≈ 3.2 times more per measurement.
+
+## Resume here
+
+- **Done.**
+  - Registration `2b4e10683`, with addendum A.
+  - Code: the `epp` channel; the `kappa`, `predict`, `synth` and `selftest` modes.
+  - Validations V0–V5 passed; V6 is recorded in addendum A.
+  - The brief for Grok.
+  - The production commands in registration section 6.
+- **Next, in order.**
+  1. The PI gives Grok the brief. Its reducer is committed under `ledger/evidence/YM-N25/second/` before any production stream is read.
+  2. The PI builds with `--features cuda` on both machines, runs the device fixture, claims the cards, and launches the six streams (registration section 6).
+  3. Reduce with `dispersion_fit kappa 6 8 <six files>`, with the replica split and the descriptive old-mode fit. Run the second reducer and compare per section 8. Then write the result into this note.
+- **If the label is STRADDLES**, the spread will most likely come from MB. Look at the MA–M0 difference first: a larger sample does not narrow the model spread, but a T2⁺⁺ or moving-2⁺⁺ operator would.

@@ -1,0 +1,1 @@
+v3-disp.tsv: 16 complete bins of 100 measurements, 8 jackknife bins of 2
