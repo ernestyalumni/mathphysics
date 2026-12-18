@@ -8,7 +8,7 @@ I checked E1–E3, including the common Gaussian subspace, the four nested exter
 
 The four-projection argument of E2 gives the stated recursion: the end-layer correlation controls the error when replacing the larger window by either translated smaller window. Translation makes the two smaller sums equal. Iterating the resulting nonnegative differences gives the displayed Gamma_s bound. This applies to all square-integrable functions under the stated canonical correlation hypothesis.
 
-I independently evaluated the three-window example at the end of E1. On the one-particle span of b,c, the projection onto the combined span is the identity, while the two smaller projections sum to the identity and the smaller common projections vanish. The layer ratio is 1/2. On the normalized symmetric tensor b tensor c + c tensor b, the separate one-particle spans have zero tensor-square projection, while the combined span retains the tensor. This gives 2/3 as in the note. A linear-only inequality therefore cannot establish the all-function layer bound.
+I independently evaluated the three-window example at the end of E1. On the one-particle span of b,c, the projection onto the combined span is the identity, while the two smaller projections sum to the identity and the smaller common projections vanish. The layer ratio is 1/2. On the normalized symmetric tensor b tensor c + c tensor b, each of the three outer projections onto states with at least one particle in the window is the identity on that tensor. Only the combined inner window retains it. The retained fraction is 1/3 and the loss is 2/3, as in the note. A linear-only inequality therefore cannot establish the all-function layer bound.
 
 ## 2. Scalar theorem and a zero-mode counterexample
 
