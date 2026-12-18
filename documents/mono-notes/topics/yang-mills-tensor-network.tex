@@ -519,3 +519,376 @@ neighborhood of the block is retained. Both schemes approximate a
 contraction by a singular-value truncation. They are different algorithms.
 Neither one, by itself, proves Eq.~\eqref{ym:os4-eigen} for the
 \(\mathrm{SU}(2)\) transfer matrix.
+
+\subsection{Vacuum-normalized half-period cost}
+\label{ym:tn-progress-cost}
+
+Let \(T\) be a positive transfer on a finite spatial slice, with
+simple vacuum eigenvalue \(\lambda_0>0\), vacuum projector \(P_0\),
+and ordered eigenvalues \(\lambda_0>\lambda_1\ge\lambda_2\ge\cdots\ge0\).
+One lattice time step has length \(a>0\). The energy difference read
+from a block of \(s\) steps is \((sa)^{-1}\log(\lambda_0^s/\lambda_j^s)\).
+A correlator detects the least energy with nonzero overlap in its
+channel. In a gauge theory the vacuum's sector and the other
+electric-flux sectors must be distinguished.
+
+For a periodic time of \(m\) steps write \(Z(m)=\operatorname{Tr}T^m\)
+at the same spatial section and coupling. For an even integer \(n\)
+put \(K=T^{n/2}\). The half-period cost is
+\begin{equation}\label{ym:tn-progress-kappa}
+\begin{split}
+e^{-\kappa}
+  &=\frac{Z(2n)}{Z(n)^2}
+    =\frac{\operatorname{Tr}K^4}{(\operatorname{Tr}K^2)^2},\\
+\kappa&=2\log Z(n)-\log Z(2n).
+\end{split}
+\end{equation}
+The four-dimensional Wilson cost on two particular periodic boxes is
+\begin{equation}\label{ym:tn-progress-wilson-kappa}
+\kappa=2\log Z(p,2p,2p,2p)-\log Z(2p,2p,2p,2p).
+\end{equation}
+The first argument gives the temporal period. For the
+two-dimensional control the corresponding boxes are
+\(p\times2p\) and \(2p\times2p\).
+
+Write \(r_j=\lambda_j/\lambda_0\) and
+\(s_m=\sum_{j\ge1}r_j^m\). Substitution of
+\(Z(m)=\lambda_0^m(1+s_m)\) gives
+\begin{equation}\label{ym:tn-progress-normalized}
+\kappa=2\log(1+s_n)-\log(1+s_{2n}).
+\end{equation}
+Since \(0\le r_j\le1\), one has \(0\le s_{2n}\le s_n\). Hence
+\begin{equation}\label{ym:tn-progress-excited-weight}
+\log(1+s_n)\le\kappa\le2\log(1+s_n).
+\end{equation}
+In particular \(r_1^n\le s_n\le e^\kappa-1\).
+This bounds the full excited thermal weight including multiplicities.
+If \(N\) excited levels all have ratio \(r\in(0,1)\), then
+\(s_n=Nr^n\), and the cost can increase although the first gap is held
+fixed. A bound on one spectral ratio alone gives no bound on \(N\).
+
+The mass-gap program studies the seed condition \(\kappa\le1/45\) on
+boxes of the shape \eqref{ym:tn-progress-wilson-kappa} at a bounded
+physical short period along the tuned trajectory. To pass a transfer
+bound into the continuum, one would need a common positive decay rate,
+for example
+\begin{equation}\label{ym:tn-progress-spectral}
+\bigl\|(T/\lambda_0)^m(1-P_0)\bigr\|
+\le C e^{-Mma},
+\qquad M>0,
+\end{equation}
+with the required uniformity in the mesh, volume and time separation.
+After reconstruction, a bound of this shape on a determining family
+of vacuum-subtracted vectors excludes positive spectral weight below
+\(M\): any weight in \((0,M-\epsilon]\) would decay at most as rapidly
+as \(e^{-(M-\epsilon)t}\). The two return limits and control of the
+vacuum subtraction are therefore part of the proof. Finite eigenvalue
+ratios can scale as \(e^{-a^2}\) or \(e^{-Ma}\), with very different
+physical masses.
+
+\subsection{Cutoff and contraction error}
+\label{ym:tn-progress-errors}
+
+A character cutoff replaces a local interaction by a finite
+representation sum. Tensor blocking subsequently approximates the
+contraction of that finite network. Equation \eqref{ym:levin-error}
+gives the squared Frobenius size of one singular-value discard;
+a retained spectral window additionally needs error control on the
+transfer and its ordered low-energy levels.
+
+For a finite real symmetric transfer \(T\) let \(V\) be an isometry,
+\(C=V^*TV\), and \(S=\operatorname{Tr}T^{2m}\).
+With \(x_i=s_i(C)^{2m}\), where \(s_i(C)\) are the singular values,
+set \(A=\sum_i x_i\), \(B=\sum_i x_i^2\), \(X=\max_i x_i\), and
+\(\eta=S-A\). Pad the compressed list by zeros.
+The ordered singular-value inequality for compression gives
+\(d_i=s_i(T)^{2m}-x_i\ge0\), with \(\sum_i d_i=\eta\).
+Expanding \(\sum_i(x_i+d_i)^2\), and bounding
+\(\sum_i x_i d_i\le X\eta\) and \(\sum_i d_i^2\le\eta^2\), gives
+\begin{equation}\label{ym:tn-progress-purity}
+\frac{B}{S^2}\le
+\frac{\operatorname{Tr}T^{4m}}{S^2}
+\le\frac{B+2X\eta+\eta^2}{S^2}.
+\end{equation}
+These even-power traces remain meaningful for the signed
+finite harmonic controls. Repeated compression has its own error,
+because \(C^m\) and \(V^*T^mV\) generally differ.
+
+In the degree-one \(\mathrm{O}(3)\) control the normalized link
+weight is \(1+3r\,s\cdot t\), with independent parameter
+\(r=i_1(\beta)/i_0(\beta)\). The four leg functions are
+\(1,\sqrt{3r}\,s_i\), \(i=1,2,3\).
+A fixed empty-word plus single-component subspace has rank
+\(k=1+3L\) on a spatial ring of \(L\) sites. At \(r=1/2\) the
+link weight takes negative values. Exact finite arithmetic
+compared the even powers on the same retained space.
+Doubling the period from two to four lowered the missing fraction
+in \(13\) of \(24\) cases and raised it in \(11\).
+At \(r=1/4,L=32\), the missing fractions are \(0.989217\)
+and \(0.829358\). The period-four purity interval is
+\([0.009898,0.861606]\). If the retained leading singular value
+\(u\) is strictly smaller than \(\|T\|\), then
+\[
+\frac{A}{S}\le k\left(\frac{u}{\|T\|}\right)^{2m}\longrightarrow0
+\]
+at fixed width and basis. This is a mechanism for the loss from
+a static subspace.
+
+There are three very different sizes to consider in a gauge
+contraction: the number of Peter--Weyl labels and matrix coefficients
+on an original link, the dimension of a global retained transfer
+space, and the dimensions of internal tensor bonds.
+Even a precisely controlled finite character polynomial can produce
+a very large physical transfer after imposing gauge invariance.
+Adaptive bases must also distinguish the first excited
+weights from the full trace, particularly at long periods.
+The exact blocking formulas and the subsequent approximations
+are discussed by Liu et al.\ \cite{LiuMeuriceEtAl2013} and
+Meurice \cite{Meurice2026TRG}.
+
+\subsection{Exact Ising control and continuous-spin tests}
+\label{ym:tn-progress-ising}
+
+In the disordered two-dimensional Ising model let \(m\) be the
+mass in time-step units from the row-transfer gap and set \(z=mp\).
+Using the Ising transfer of Kaufman \cite{Kaufman1949},
+the exact partition-function control on the \(1{:}2\) torus
+has relative changes at most \(1.01\times10^{-5}\) over the
+tested sizes \(p=1024\) to \(4096\) for fixed \(z\le10\).
+The estimated limiting thresholds are
+\[
+ z^*_{45}=5.158,\qquad z^*_{80}=5.785
+\]
+for \(\kappa=1/45,1/80\), respectively. Two independent
+evaluations agree on all \(120\) tabulated cases to
+\(1.5\times10^{-11}\).
+If the top eigenvalue is exactly \(q\)-fold degenerate then
+\(1+s_n\ge q\), so \(\kappa\ge\log q\).
+The ordered Ising comparison approaches the two-vacuum obstruction
+\(\log2\) at large physical size. Finite periodic transfers with
+a small tunneling splitting need their own finite-size estimate.
+
+For \(N\) free massive bosons on that same torus the spatial
+momenta are \(k_j=\pi j/p\) in lattice-time units,
+\(j\in\mathbb Z\). The vacuum-normalized partition of each mode
+at period \(p\) is \((1-q_j)^{-1}\), with
+\[
+q_j=\exp\left(-z\sqrt{1+(\pi j/z)^2}\right).
+\]
+The partition at period \(2p\) uses \(q_j^2\).
+Substitution into \eqref{ym:tn-progress-kappa} gives
+\begin{equation}\label{ym:tn-progress-boson}
+\kappa=N\sum_{j\in\mathbb Z}\log\frac{1+q_j}{1-q_j}.
+\end{equation}
+For \(N=1\) the thresholds are \(5.16\) and \(5.79\).
+The cost is about \(0.5\%\) high relative to the Ising comparison
+near \(z=5\); the integer-momentum Majorana trace gives the
+corresponding Ising form. For a free triplet, \(N=3\),
+the thresholds are approximately \(6.35\) and \(6.97\).
+These estimates provide reference scales for a massive theory.
+
+Off-critical Ising HOTRG at bond dimension \(\chi\ge32\)
+agrees with the independent partition oracle to
+\(2.5\times10^{-12}\) per site and \(1.7\times10^{-9}\)
+in the half-period cost. Reading \(\log Z\) with a single blocked
+self-trace introduced a bias of order \(10^{-6}\), which mattered
+when the cost itself was small; the calibrated estimate reads
+periods of at least two blocks.
+
+For the \(\mathrm{O}(3)\) transfer at \(\beta\ge1.2\),
+the measured Gram discard in one step can reach
+\(3.3\times10^{-2}\) at \(\beta=1.2\) and \(0.14\) at
+\(\beta=1.8\), even for \(\chi\le64\).
+The spurious normalized eigenvalue scale is about
+\(10^{-3}\) at \(\beta=1.2\). The two highest
+harmonic rungs used degrees four and five with the same
+bond dimension 64, so their agreement cannot certify convergence
+in \(\chi\). The resulting \(\mathrm{O}(3)\) scaling verdicts
+are inconclusive. The massless \(\mathrm{O}(2)\) control at
+\(\beta=1.5\) gives costs about \(1.89\)--\(1.93\) for
+periods eight through 128 on the top rung, well above either
+threshold; at period 128 the cost still changes by about
+\(2\%\) from \(\chi=48\) to 64.
+These are numerical analogs on a fixed sequence of two-dimensional
+regulated models. They motivate complete angular multiplet
+selection and independent variation of the harmonic and bond cuts.
+
+Direct finite-width \(\mathrm{O}(3)\) transfer calculations
+also show the scale of the obstruction: at \(\beta=0.1\)
+the width-four vector rate is \(3.33522134\), within \(0.000024\)
+of the quoted strong-coupling approximation. At \(\beta=2\)
+the rate is \(0.17030177\) on the corresponding finite quadrature,
+and the change from width three to four is \(29.62\%\), while
+the angular-resolution change from three to four is \(16.49\%\).
+Both finite-width and angular errors matter.
+
+\subsection{Reviewed finite \(\mathrm{SU}(2)\) estimates}
+\label{ym:tn-progress-su2}
+
+Write \(b=\beta\ge0\) and \(x(U)=\operatorname{Re}\operatorname{Tr}U/2\).
+With probability Haar measure,
+\[
+c(b)=2I_1(b)/b,\qquad a_i(b)=I_{i+1}(b)/I_1(b).
+\]
+At \(b=0\) use \(c=1,\ a_i=\mathbf1_{i=0}\).
+For twice-spin \(i\) the representation dimension is \(d_i=i+1\)
+and its character is \(\chi_i\). The normalized Wilson weight is
+\[
+ f(U)=e^{b x(U)}/c(b)=\sum_{i\ge0} d_i a_i(b)\chi_i(U).
+\]
+The factor \(c\) cancels in the ratio on the boxes of
+\eqref{ym:tn-progress-wilson-kappa}.
+
+Choose rational coefficients \(0\le \tilde a_i\le a_i\) through
+the cutoff \(K\), with \(\tilde a_0=1\), zero above \(K\), and
+\(a_i-\tilde a_i\le1/Q\) for \(1\le i\le K\).
+Let \(F=\sum_i d_i\tilde a_i\chi_i\),
+\(D_K=\sum_{i=0}^K d_i^2\), \(R=(D_K-1)/Q\).
+Use upper bounds \(A,B,C\) for
+\[
+\sum_{i>K}d_i^2 a_i(b),\qquad a_{K+1}(5b),\qquad e^b c(b),
+\]
+respectively, with \(B\le1\).
+When \(\eta=C(A+R)<1\), every interpolating face weight
+\(f_z=(1-z)f+zF\), \(0\le z\le1\), stays strictly positive
+with nonnegative convolution coefficients.
+For \(p\ge2\), the two boxes in
+\eqref{ym:tn-progress-wilson-kappa} admit a time direction
+for each marked face of length at least \(4\).
+The two opposite spatial links of that face share no other face.
+Deleting the face therefore permits two independent conditional
+link integrals, each with unmodified quaternion tilt radius
+at most \(5b\). The norm of each tail representation average
+is bounded by
+\[
+ b_1=\min\left(1,\frac{B+(1+\eta)^5-1}{(1-\eta)^5}\right).
+\]
+The marked insertion of \(d_i\chi_i\) has nonnegative
+integrated weight because it projects a temporal convolution
+onto its \(i\)-th representation in the positive physical trace.
+If \(Z(z)\) is the interpolating partition function on a box
+with \(M_f\) faces, this yields
+\[
+0\le-\frac{\partial\log Z(z)}{\partial z}
+   \le M_f(Ab_1^2+R).
+\]
+The short and long box face counts are \(48p^4\) and \(96p^4\).
+Both twice the short-box log deficit and the long-box log deficit
+therefore lie in \([0,96p^4(Ab_1^2+R)]\). Subtracting yields
+the reviewed full-trace cutoff bound
+\begin{equation}\label{ym:tn-progress-H}
+|\kappa-\kappa_K|\le96p^4(Ab_1^2+R).
+\end{equation}
+The character bound gives \(b_1=1\) as a less restrictive
+alternative. This argument concerns the physical trace summed
+over the electric-flux sectors.
+
+At \(\beta=2.3898\) on \(6\times12^3\) and \(12^4\),
+twice-spin cutoff nine gives an absolute cost error below
+\(0.000116\). The number of matrix coefficients per original link
+before gauge projection is \(D_9=385\). The two finite network
+partitions themselves have yet to be contracted with a controlled
+accuracy on those boxes. Separately, an independently reduced finite
+statistical replication with 192 pairs at that same coupling found
+an interval \([0.95220528,0.95861762]\) for a score whose expectation
+bounds the exact purity from above. Within its statistical model
+the interval excludes the target \(e^{-1/45}=0.97802287\).
+A new contraction there should reproduce or explain that finite
+comparison.
+
+A separate reviewed all-spin estimate treats the strong-coupling
+expansion on \(2\times4^3\) and \(4^4\). In that calculation
+\(A_{\rm el}=\sqrt D\,(W/\!\int W)\sqrt D\) has the normalized
+nonzero spectrum of the Wilson transfer, with spatial weight \(W\)
+and electric convolution \(D\). The empty electric vector \(e\)
+satisfies \(De=e\) and
+\(\langle e,A_{\rm el}e\rangle=1\), so the largest eigenvalue
+is at least one. For \(Q=1-|e\rangle\langle e|\),
+interlacing bounds the excited squared trace by
+\(\|QA_{\rm el}Q\|_{\mathrm{HS}}^2\). By
+\eqref{ym:tn-progress-normalized},
+\[
+ \kappa\le2\|QA_{\rm el}Q\|_{\mathrm{HS}}^2.
+\]
+The character-majorant and vertex Haar matching estimates give
+\[
+\begin{array}{ll}
+ \kappa<1/80,&0\le\beta\le0.523,\\
+ \kappa<1/45,&0\le\beta\le0.545.
+\end{array}
+\]
+Every spin and all eight electric fluxes are included, on these
+specified isotropic periodic boxes.
+
+On the finite spatial \(2^3\) torus at temporal coupling
+\(t=2.3898\) and spatial coupling \(s=0.01\), the independently
+reviewed anisotropic enclosure is
+\begin{equation}\label{ym:tn-progress-cube}
+\begin{split}
+0.24216129963082092&\le\lambda_1/\lambda_0\\
+&\le0.24216198263615629 .
+\end{split}
+\end{equation}
+The first excitation is a threefold one-bit winding state. The
+vacuum-sector gap has a different value. The enclosed transfer
+ratio is tied to the fixed anisotropic geometry.
+
+\subsection{Adaptive bases and continuum return}
+\label{ym:tn-progress-return}
+
+On a single open spatial \(\mathrm{SU}(2)\) cube, a continuous-time
+rotor calculation examines a fixed 35-dimensional physical trial
+span built from five couplings. Retaining seven Ritz states is
+proposed to approximate the vacuum and first six excited heat
+weights uniformly for \(0\le c\le2\) and \(2\le p\le256\), where
+the rotor generator is \(H=K-cS/2\),
+\(2K=\sum_e i_e(i_e+2)\), with \(S\) the sum of the six
+fundamental traces. The reported candidate error in the
+first gap is \(p|\Delta'-\Delta|\le0.00698368\), while the
+proposed retained fraction of the first six excited weights is
+at least \(0.99301632\). The local twice-spin cutoff is four
+(55 matrix coefficients on a link before the invariant projection).
+This proposed estimate has a fixed spatial regulator and open
+boundary conditions; its full proof review remains pending.
+
+Other proposed bounds allocate a joint spin budget over disjoint
+blocks of links. They aim to reduce the effective state count
+per link, while controlling the compressed heat trace and
+individual ordered eigenvalues. A shared budget can retain a
+large single-link label, so its average per-link dimension does
+not directly determine the tensor bond dimension of the contraction.
+Both local regulator control and a genuine interacting contraction
+are needed for the periodic-box comparison.
+
+The continuum variational question can be expressed using the
+same heat trace. Let \(A=e^{-LH}\), \(\lambda=\|A\|=e^{-LE_0}\),
+and \(s=\operatorname{Tr}A/\lambda-1\) for a simple vacuum.
+For normalized \(\psi\) in the form domain, Jensen's inequality
+and the variational principle give
+\begin{equation}\label{ym:tn-progress-rayleigh}
+ e^{-L\langle H\rangle_\psi}
+ \le q_\psi:=\langle\psi,A\psi\rangle\le\lambda .
+\end{equation}
+If \(B_+\) is a certified upper bound on
+\(\operatorname{Tr}[(1-P_\psi)A]\), then
+\[
+s\le\frac{\operatorname{Tr}A}{q_\psi}-1\le B_+/q_\psi .
+\]
+Equation \eqref{ym:tn-progress-excited-weight} therefore gives
+\(\kappa\le1/45\) whenever
+\(B_+/q_\psi\le e^{1/90}-1\) at the same volume and physical time.
+Even an exact variational vacuum has no information about this
+residual heat trace. A finite-rank excited Ritz energy bound
+typically gives a lower bound on its Boltzmann weight. A
+continuum variational ansatz such as a continuous matrix product
+state or a continuous entanglement renormalization construction
+must also control the spectral complement, with the correct
+gauge constraint and ultraviolet normalization.
+
+A proof must establish the needed spectral or thermal inequalities
+at the physical scales of the tuned four-dimensional theory, with
+regulated contraction errors and the ordered cutoff and volume
+returns justified on the determining observables. The finite
+controls and conditional estimates locate several parts of that
+problem; the continuum mass gap remains open
+\cite{JaffeWitten2006}.
