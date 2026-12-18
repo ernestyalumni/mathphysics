@@ -1,5 +1,8 @@
 //! Correlators of the 0++ plaquette operator and of the torelon at every lattice momentum, binned.
-//! Usage: dispersion_scan <L> <T> <beta> <therm> <meas> <every> <seed> <bin> <out-prefix> [gpu]
+//! Usage: dispersion_scan <L> <T> <beta> <therm> <meas> <every> <seed> <bin> <out-prefix> [gpu|cpu] [epp]
+//!
+//! With the optional last argument `epp` (YM-N25) the program also measures the E++ plaquette operator at zero
+//! momentum (below); without it the output is unchanged.
 //!
 //! Lattice L^3 x T, time = direction 3, the same updates, measurement schedule and smearing (0, 4, 8, 16 APE steps,
 //! alpha 0.5, spatial links only) as `torelon_scan`, so the same seed gives the same configurations.
@@ -19,8 +22,14 @@
 //! <bin> measurements one block is written and flushed; each line of a block is
 //!   G <bin index> <class> <measurements> <sums of A_ij(t), i <= j, t = 0..T/2>      (glueball)
 //!   P <bin index> <class> <measurements> <the same for the torelon>
+//!   E <bin index> 0 <measurements> <the same for the E++ operator at rest>           (only with `epp`)
 //!   GB <bin index> 0 <measurements> <sums of (1/T) sum_t o_i(0, t), i = 0..3>      (for the vacuum subtraction)
-//! Sums are over the measurements of the bin. A partial last bin is not written.
+//! Sums are over the measurements of the bin. A partial last bin is not written. GB is the last line of a block.
+//!
+//! E++ (with `epp`): with s_ab(t) = L^-3 sum_x a0 of the plaquette in the spatial plane (a, b) at (x, t), the two
+//! components e_1 = (s_01 - s_02)/sqrt 2 and e_2 = (s_01 + s_02 - 2 s_12)/sqrt 6 span the two-dimensional E
+//! representation of the cubic group; A_ij(t) is the mean over the two components, and the header has the line
+//! `# E 0 2` (class 0, two states). Its expectation vanishes by cubic symmetry, so no vacuum term is written.
 use lattice_gauge::glueball::ape_step;
 use lattice_gauge::su2::Quaternion;
 use lattice_gauge::torus::Torus;
@@ -33,22 +42,42 @@ const LEVELS: usize = 4;
 type Cx = (f64, f64);
 
 /// a(x, t): mean of a0 over the three spatial plaquettes based at the site; entry [t][x0 + L (x1 + L x2)].
-fn plaquette_field(torus: &Torus, links: &[Quaternion], l: usize, nt: usize) -> Vec<Vec<Cx>> {
+/// If `planes` is given, planes[t][o] also receives the sum over the slice of a0 of the plaquettes in the plane
+/// o = (0,1), (0,2), (1,2).
+fn plaquette_field(torus: &Torus, links: &[Quaternion], l: usize, nt: usize, mut planes: Option<&mut Vec<[f64; 3]>>) -> Vec<Vec<Cx>> {
     let mut out = vec![vec![(0.0, 0.0); l * l * l]; nt];
     let link = |s: usize, m: usize| links[torus.link_index(s, m)];
     for site in 0..torus.site_count() {
         let x = torus.site_coordinates(site);
         let mut sum = 0.0;
+        let mut o = 0;
         for mu in 0..3 {
             let x_mu = torus.neighbor(site, mu, true);
             for nu in mu + 1..3 {
                 let x_nu = torus.neighbor(site, nu, true);
-                sum += link(site, mu).mul(link(x_mu, nu)).mul(link(x_nu, mu).conj()).mul(link(site, nu).conj()).half_trace();
+                let p = link(site, mu).mul(link(x_mu, nu)).mul(link(x_nu, mu).conj()).mul(link(site, nu).conj()).half_trace();
+                sum += p;
+                if let Some(acc) = planes.as_deref_mut() {
+                    acc[x[3]][o] += p;
+                }
+                o += 1;
             }
         }
         out[x[3]][x[0] + l * (x[1] + l * x[2])].0 = sum / 3.0;
     }
     out
+}
+
+/// The two E++ components (e_1, e_2) of every slice from the plane sums, normalized by `norm` = L^-3; entry [t][c].
+fn epp_components(planes: &[[f64; 3]], norm: f64) -> Vec<Vec<Cx>> {
+    planes
+        .iter()
+        .map(|s| {
+            let e1 = (s[0] - s[1]) / std::f64::consts::SQRT_2;
+            let e2 = (s[0] + s[1] - 2.0 * s[2]) / 6f64.sqrt();
+            vec![(e1 * norm, 0.0), (e2 * norm, 0.0)]
+        })
+        .collect()
 }
 
 /// P(j; y, t): a0 of the loop winding once around direction j; entry [j][t][u + L v], (u, v) the other two spatial
@@ -160,8 +189,8 @@ fn write_line(f: &mut impl Write, kind: &str, bin: usize, class: usize, n: usize
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
-    if a.len() < 10 {
-        eprintln!("usage: dispersion_scan <L> <T> <beta> <therm> <meas> <every> <seed> <bin> <out-prefix> [gpu]");
+    if a.len() < 10 || a[10..].iter().any(|s| !["gpu", "cpu", "epp"].contains(&s.as_str())) {
+        eprintln!("usage: dispersion_scan <L> <T> <beta> <therm> <meas> <every> <seed> <bin> <out-prefix> [gpu|cpu] [epp]");
         std::process::exit(2);
     }
     let (l, nt): (usize, usize) = (a[1].parse().unwrap(), a[2].parse().unwrap());
@@ -169,7 +198,8 @@ fn main() {
     let (therm, meas, every): (usize, usize, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap());
     let seed: u64 = a[7].parse().unwrap();
     let bin: usize = a[8].parse().unwrap();
-    let use_gpu = a.get(10).map(|s| s == "gpu").unwrap_or(false);
+    let use_gpu = a[10..].iter().any(|s| s == "gpu");
+    let epp = a[10..].iter().any(|s| s == "epp");
     let tmax = nt / 2;
     let mut lattice = Lattice::hot(&[l, l, l, nt], beta, seed, 0).unwrap();
     #[cfg(feature = "cuda")]
@@ -197,9 +227,13 @@ fn main() {
     for (c, key) in p_keys.iter().enumerate() {
         writeln!(f, "# P {c} {} {} {}", key[0], key[1], p_mult[c]).unwrap();
     }
+    if epp {
+        writeln!(f, "# E 0 2").unwrap();
+    }
     f.flush().unwrap();
     let mut g_acc = vec![vec![0.0; width]; g_keys.len()];
     let mut p_acc = vec![vec![0.0; width]; p_keys.len()];
+    let mut e_acc = vec![vec![0.0; width]; 1];
     let mut b_acc = vec![0.0; LEVELS];
     let (mut in_bin, mut bins_written) = (0usize, 0usize);
     let (g_norm, p_norm) = (1.0 / (l * l * l) as f64, 1.0 / (l * l) as f64);
@@ -235,12 +269,17 @@ fn main() {
         let mut done = 0;
         let mut glue: Vec<Vec<Vec<Cx>>> = Vec::with_capacity(LEVELS);
         let mut tor: Vec<Vec<Vec<Vec<Cx>>>> = vec![Vec::with_capacity(LEVELS); 3];
+        let mut epp_levels: Vec<Vec<Vec<Cx>>> = Vec::with_capacity(LEVELS);
         for &steps in STEPS.iter() {
             while done < steps {
                 links = ape_step(&lattice.torus, &links, 3, 0.5);
                 done += 1;
             }
-            let mut field = plaquette_field(&lattice.torus, &links, l, nt);
+            let mut planes = vec![[0.0; 3]; nt];
+            let mut field = plaquette_field(&lattice.torus, &links, l, nt, if epp { Some(&mut planes) } else { None });
+            if epp {
+                epp_levels.push(epp_components(&planes, g_norm));
+            }
             let parseval: f64 = field[0].iter().map(|z| z.0 * z.0).sum();
             for (t, slice) in field.iter_mut().enumerate() {
                 dft(slice, l, 3, &twiddle);
@@ -269,6 +308,10 @@ fn main() {
         for dir in tor.iter() {
             accumulate(dir, &p_class, &p_weight, nt, tmax, &mut p_acc);
         }
+        if epp {
+            // the two components play the role of two momenta of one class, each with weight 1/2
+            accumulate(&epp_levels, &[0, 0], &[0.5], nt, tmax, &mut e_acc);
+        }
         for i in 0..LEVELS {
             b_acc[i] += (0..nt).map(|t| glue[i][t][0].0).sum::<f64>() / nt as f64;
         }
@@ -282,6 +325,10 @@ fn main() {
                 write_line(&mut f, "P", bins_written, c, in_bin, v);
                 v.iter_mut().for_each(|x| *x = 0.0);
             }
+            if epp {
+                write_line(&mut f, "E", bins_written, 0, in_bin, &e_acc[0]);
+                e_acc[0].iter_mut().for_each(|x| *x = 0.0);
+            }
             write_line(&mut f, "GB", bins_written, 0, in_bin, &b_acc);
             b_acc.iter_mut().for_each(|x| *x = 0.0);
             f.flush().unwrap();
@@ -290,7 +337,8 @@ fn main() {
         }
     }
     println!(
-        "dispersion_scan L={l} T={nt} beta={beta} therm={therm} meas={meas} every={every} seed={seed} bin={bin} bins={bins_written} gpu={use_gpu} minutes={:.1}",
-        t0.elapsed().as_secs_f64() / 60.0
+        "dispersion_scan L={l} T={nt} beta={beta} therm={therm} meas={meas} every={every} seed={seed} bin={bin} bins={bins_written} gpu={use_gpu} minutes={:.1}{}",
+        t0.elapsed().as_secs_f64() / 60.0,
+        if epp { " epp" } else { "" }
     );
 }

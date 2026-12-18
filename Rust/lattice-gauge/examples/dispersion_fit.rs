@@ -23,6 +23,22 @@
 //! In the E_1 sums a class uses E_1 only if it exists in the full sample and in every jackknife sample
 //! (c(2)/c(1) > 0) with a jackknife error of at most 0.1; otherwise it uses E_0, and the number of such classes is
 //! printed. Monte Carlo certifies nothing.
+//!
+//! Further modes (YM-N25, registration `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N25/registration.md`, which
+//! states every rule below in full):
+//!   dispersion_fit kappa <n> <bins per replica> <replica-disp.tsv>[:...]
+//!       the spectral estimate kappa-hat = 2 log(1 + g(n)) - log(1 + g(2n)) from streams written with `epp`: energies
+//!       of every class at effective-mass times t* = 2 and 3 with fallback to smaller t, three models for the states
+//!       the operators do not reach (M0 measured states only; MA central; MB upper), jackknife errors, the interval,
+//!       the gates and the label.
+//!   dispersion_fit predict <template-disp.tsv> <n> <m0> <ET> <mE>
+//!       the same models with every class on the continuum dispersion from assumed energies at rest (predictions).
+//!   dispersion_fit synth <template-disp.tsv> <out-disp.tsv> <flat|cont> <m0> <ET> <mE> <bins>
+//!       a synthetic stream with the template's classes whose correlators are exact sums of four states, the lowest
+//!       at the given energy (validation).
+//!   dispersion_fit selftest
+//!       exact checks of the model arithmetic (validation).
+//! A template is any `dispersion_scan ... epp` file; one with no bins (meas = 0) carries just the classes.
 use std::io::BufRead;
 
 const LEVELS: usize = 4;
@@ -36,6 +52,8 @@ struct Header {
     tmax: usize,
     g: Vec<(Vec<usize>, usize)>,
     p: Vec<(Vec<usize>, usize)>,
+    /// number of states of the E++ channel at rest (`# E 0 2`), if the stream has it
+    e: Option<usize>,
 }
 
 /// Sums over the measurements of one bin.
@@ -45,11 +63,12 @@ struct Bin {
     g: Vec<Vec<f64>>,
     p: Vec<Vec<f64>>,
     b: Vec<f64>,
+    e: Vec<f64>,
 }
 
 fn read_file(path: &str) -> (Header, Vec<Bin>) {
     let f = std::io::BufReader::new(std::fs::File::open(path).unwrap_or_else(|e| panic!("{path}: {e}")));
-    let mut h = Header { l: 0, nt: 0, tmax: 0, g: Vec::new(), p: Vec::new() };
+    let mut h = Header { l: 0, nt: 0, tmax: 0, g: Vec::new(), p: Vec::new(), e: None };
     let mut bins: Vec<Bin> = Vec::new();
     let mut cur: Option<(usize, Bin)> = None;
     for line in f.lines() {
@@ -71,6 +90,10 @@ fn read_file(path: &str) -> (Header, Vec<Bin>) {
                 }
                 "G" => h.g.push((w[2..5].iter().map(|x| x.parse().unwrap()).collect(), w[5].parse().unwrap())),
                 "P" => h.p.push((w[2..4].iter().map(|x| x.parse().unwrap()).collect(), w[4].parse().unwrap())),
+                "E" => {
+                    assert!(w.len() == 3 && w[1] == "0", "{path}: malformed E header {line:?}");
+                    h.e = Some(w[2].parse().unwrap());
+                }
                 _ => {}
             }
             continue;
@@ -86,16 +109,19 @@ fn read_file(path: &str) -> (Header, Vec<Bin>) {
             Err(_) => continue,
         };
         if cur.as_ref().map(|c| c.0 != bin).unwrap_or(true) {
-            cur = Some((bin, Bin { n, g: vec![Vec::new(); h.g.len()], p: vec![Vec::new(); h.p.len()], b: Vec::new() }));
+            cur = Some((bin, Bin { n, g: vec![Vec::new(); h.g.len()], p: vec![Vec::new(); h.p.len()], b: Vec::new(), e: Vec::new() }));
         }
         let c = &mut cur.as_mut().unwrap().1;
         match w[0] {
             "G" if class < h.g.len() && vals.len() == width => c.g[class] = vals,
             "P" if class < h.p.len() && vals.len() == width => c.p[class] = vals,
+            "E" if h.e.is_some() && class == 0 && vals.len() == width => c.e = vals,
             "GB" if vals.len() == LEVELS => {
                 c.b = vals;
                 // GB is the last line of a block: keep the bin only if every class arrived
-                if c.g.iter().all(|v| v.len() == width) && c.p.iter().all(|v| v.len() == width) {
+                if c.g.iter().all(|v| v.len() == width) && c.p.iter().all(|v| v.len() == width)
+                    && (h.e.is_none() || c.e.len() == width)
+                {
                     bins.push(c.clone());
                 }
                 cur = None;
@@ -119,6 +145,9 @@ fn add(into: &mut Bin, x: &Bin) {
         }
     }
     for (u, v) in into.b.iter_mut().zip(&x.b) {
+        *u += v;
+    }
+    for (u, v) in into.e.iter_mut().zip(&x.e) {
         *u += v;
     }
 }
@@ -254,15 +283,16 @@ fn project(c: &M4, v: &[f64; LEVELS]) -> f64 {
     (0..LEVELS).map(|i| (0..LEVELS).map(|j| v[i] * c[i][j] * v[j]).sum::<f64>()).sum()
 }
 
-/// Effective masses E_0, E_1, E_2 of one class: full sample and each jackknife sample; NaN where c(t+1)/c(t) <= 0.
+/// Effective masses E_t, t = 0..tmax-1, of one class: full sample and each jackknife sample; NaN where
+/// c(t+1)/c(t) <= 0. The original mode prints E_0, E_1, E_2.
 struct Class {
-    full: [f64; 3],
-    jk: Vec<[f64; 3]>,
+    full: Vec<f64>,
+    jk: Vec<Vec<f64>>,
     one_level: bool,
 }
 
-fn eff(c: &[f64]) -> [f64; 3] {
-    let mut e = [f64::NAN; 3];
+fn eff(c: &[f64]) -> Vec<f64> {
+    let mut e = vec![f64::NAN; c.len() - 1];
     for (t, x) in e.iter_mut().enumerate() {
         let r = c[t + 1] / c[t];
         if c[t] > 0.0 && r > 0.0 {
@@ -283,17 +313,18 @@ fn big_f(s: f64) -> f64 {
     ((1.0 + s) * (1.0 + s) / (1.0 + s * s)).ln()
 }
 
-fn main() {
-    let args: Vec<String> = std::env::args().collect();
-    if args.len() != 4 {
-        eprintln!("usage: dispersion_fit <n> <bins per replica> <replica-disp.tsv>[:<replica-disp.tsv>...]");
-        std::process::exit(2);
-    }
-    let n: f64 = args[1].parse().unwrap();
-    let bins_per: usize = args[2].parse().unwrap();
+/// The pooled jackknife bins of all replicas: `bins_per` contiguous groups of whole bins per replica.
+struct Pool {
+    h: Header,
+    bins: Vec<Bin>,
+    all: Bin,
+    total: usize,
+}
+
+fn load(bins_per: usize, list: &str) -> Pool {
     let mut header: Option<Header> = None;
     let mut bins: Vec<Bin> = Vec::new();
-    for path in args[3].split(':') {
+    for path in list.split(':') {
         let (h, raw) = read_file(path);
         let size = raw.len() / bins_per;
         assert!(size >= 1, "{path}: {} complete bins, fewer than {bins_per}", raw.len());
@@ -306,60 +337,93 @@ fn main() {
         }
         eprintln!("{path}: {} complete bins of {} measurements, {bins_per} jackknife bins of {size}", raw.len(), raw[0].n);
         if let Some(h0) = &header {
-            assert!(h0.l == h.l && h0.nt == h.nt && h0.g.len() == h.g.len() && h0.p.len() == h.p.len(), "{path}: different lattice");
+            assert!(h0.l == h.l && h0.nt == h.nt && h0.g.len() == h.g.len() && h0.p.len() == h.p.len() && h0.e == h.e, "{path}: different lattice");
         } else {
             header = Some(h);
         }
     }
     let h = header.unwrap();
-    let nb = bins.len();
     let total: usize = bins.iter().map(|b| b.n).sum();
     let mut all = bins[0].clone();
     for x in &bins[1..] {
         add(&mut all, x);
     }
-    // mean of a sum vector with bin `skip` left out
-    let mean = |sum: &[f64], part: Option<(&[f64], usize)>| -> Vec<f64> {
-        match part {
-            None => sum.iter().map(|x| x / total as f64).collect(),
-            Some((p, np)) => sum.iter().zip(p).map(|(x, y)| (x - y) / (total - np) as f64).collect(),
+    Pool { h, bins, all, total }
+}
+
+/// Mean of a sum vector over all measurements, or with one jackknife bin (its sums, its count) left out.
+fn pool_mean(total: usize, sum: &[f64], part: Option<(&[f64], usize)>) -> Vec<f64> {
+    match part {
+        None => sum.iter().map(|x| x / total as f64).collect(),
+        Some((p, np)) => sum.iter().zip(p).map(|(x, y)| (x - y) / (total - np) as f64).collect(),
+    }
+}
+
+/// Correlator matrices of one class in the full sample (None) or with jackknife bin b left out.
+fn class_matrices(pool: &Pool, sum: &dyn Fn(&Bin) -> &Vec<f64>, vacuum: bool, skip: Option<usize>) -> Vec<M4> {
+    let (all, total) = (&pool.all, pool.total);
+    match skip {
+        None => {
+            let b_full = pool_mean(total, &all.b, None);
+            matrices(&pool_mean(total, sum(all), None), if vacuum { Some(&b_full) } else { None }, pool.h.tmax)
         }
+        Some(k) => {
+            let b = &pool.bins[k];
+            let bj = pool_mean(total, &all.b, Some((&b.b, b.n)));
+            matrices(&pool_mean(total, sum(all), Some((sum(b), b.n))), if vacuum { Some(&bj) } else { None }, pool.h.tmax)
+        }
+    }
+}
+
+/// Variational analysis of one class (the rule stated at the top of the file).
+fn analyse(pool: &Pool, sum: &dyn Fn(&Bin) -> &Vec<f64>, vacuum: bool) -> Class {
+    let full = class_matrices(pool, sum, vacuum, None);
+    let (v, one_level) = match variational_vector(&full[0], &full[1]) {
+        Some(v) => (v, false),
+        None => ([0.0, 0.0, 0.0, 1.0], true),
     };
-    let analyse = |sum: &dyn Fn(&Bin) -> &Vec<f64>, vacuum: bool| -> Class {
-        let b_full = mean(&all.b, None);
-        let full = matrices(&mean(sum(&all), None), if vacuum { Some(&b_full) } else { None }, h.tmax);
-        let (v, one_level) = match variational_vector(&full[0], &full[1]) {
-            Some(v) => (v, false),
-            None => ([0.0, 0.0, 0.0, 1.0], true),
-        };
-        let corr = |c: &Vec<M4>, v: &[f64; LEVELS]| -> Vec<f64> { c.iter().map(|m| project(m, v)).collect() };
-        // the variational vector is solved again in every jackknife sample (as in `glueball_fit` since YM-O07)
-        let mut one_level = one_level;
-        let jk = bins.iter().map(|b| {
-            let bj = mean(&all.b, Some((&b.b, b.n)));
-            let c = matrices(&mean(sum(&all), Some((sum(b), b.n))), if vacuum { Some(&bj) } else { None }, h.tmax);
-            let vb = if one_level { None } else { variational_vector(&c[0], &c[1]) };
-            match vb {
-                Some(vb) => eff(&corr(&c, &vb)),
-                None => {
-                    one_level = true;
-                    [f64::NAN; 3]
-                }
+    let corr = |c: &Vec<M4>, v: &[f64; LEVELS]| -> Vec<f64> { c.iter().map(|m| project(m, v)).collect() };
+    // the variational vector is solved again in every jackknife sample (as in `glueball_fit` since YM-O07)
+    let mut one_level = one_level;
+    let jk = (0..pool.bins.len()).map(|k| {
+        let c = class_matrices(pool, sum, vacuum, Some(k));
+        let vb = if one_level { None } else { variational_vector(&c[0], &c[1]) };
+        match vb {
+            Some(vb) => eff(&corr(&c, &vb)),
+            None => {
+                one_level = true;
+                vec![f64::NAN; pool.h.tmax]
             }
-        }).collect::<Vec<_>>();
-        if one_level {
-            // C(0) failed to be positive definite in the full sample or in a jackknife sample: one level throughout
-            let v1 = [0.0, 0.0, 0.0, 1.0];
-            let jk = bins.iter().map(|b| {
-                let bj = mean(&all.b, Some((&b.b, b.n)));
-                eff(&corr(&matrices(&mean(sum(&all), Some((sum(b), b.n))), if vacuum { Some(&bj) } else { None }, h.tmax), &v1))
-            }).collect();
-            return Class { full: eff(&corr(&full, &v1)), jk, one_level };
         }
-        Class { full: eff(&corr(&full, &v)), jk, one_level }
-    };
-    let g: Vec<Class> = (0..h.g.len()).map(|c| analyse(&|b: &Bin| &b.g[c], c == 0)).collect();
-    let p: Vec<Class> = (0..h.p.len()).map(|c| analyse(&|b: &Bin| &b.p[c], false)).collect();
+    }).collect::<Vec<_>>();
+    if one_level {
+        // C(0) failed to be positive definite in the full sample or in a jackknife sample: one level throughout
+        let v1 = [0.0, 0.0, 0.0, 1.0];
+        let jk = (0..pool.bins.len()).map(|k| eff(&corr(&class_matrices(pool, sum, vacuum, Some(k)), &v1))).collect();
+        return Class { full: eff(&corr(&full, &v1)), jk, one_level };
+    }
+    Class { full: eff(&corr(&full, &v)), jk, one_level }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    match args.get(1).map(|s| s.as_str()) {
+        Some("kappa") => return n25::kappa_mode(&args),
+        Some("predict") => return n25::predict_mode(&args),
+        Some("synth") => return n25::synth_mode(&args),
+        Some("selftest") => return n25::selftest_mode(),
+        _ => {}
+    }
+    if args.len() != 4 {
+        eprintln!("usage: dispersion_fit <n> <bins per replica> <replica-disp.tsv>[:<replica-disp.tsv>...]");
+        std::process::exit(2);
+    }
+    let n: f64 = args[1].parse().unwrap();
+    let bins_per: usize = args[2].parse().unwrap();
+    let pool = load(bins_per, &args[3]);
+    let (h, nb, total) = (&pool.h, pool.bins.len(), pool.total);
+    let g: Vec<Class> = (0..h.g.len()).map(|c| analyse(&pool, &|b: &Bin| &b.g[c], c == 0)).collect();
+    let p: Vec<Class> = (0..h.p.len()).map(|c| analyse(&pool, &|b: &Bin| &b.p[c], false)).collect();
     assert!(h.g[0].0.iter().all(|&k| k == 0) && h.p[0].0.iter().all(|&k| k == 0), "class 0 is not zero momentum");
     println!("L={} T={} n={n} replicas={} jackknife bins={nb} measurements={total}", h.l, h.nt, args[3].split(':').count());
     let free = |e0: f64, key: &[usize]| -> f64 {
@@ -412,4 +476,513 @@ fn main() {
     }
     println!("ratio of the G band to its zero-momentum term: measured E_1 {:.2}, measured E_0 {:.2}, free {:.2}",
         band(&g, &h.g, 1, None) / single(&g[0], None), band(&g, &h.g, 0, None) / (-n * g[0].full[0]).exp(), free_band(None) / single(&g[0], None));
+}
+
+/// YM-N25: the spectral estimate of the seed cost kappa = 2 log(1 + g(n)) - log(1 + g(2n)), g(t) the sum of
+/// exp(-t E) over the excited states of the transfer matrix on the L^3 torus, every flux sector. The rules are those
+/// of `ledger/evidence/YM-N25/registration.md`; this module only implements them. An estimate, not a bound.
+mod n25 {
+    use super::*;
+    use std::f64::consts::PI;
+    use std::io::Write;
+
+    /// The two effective-mass times of the registration; the first is primary.
+    pub const T_STARS: [usize; 2] = [2, 3];
+    /// The lower bound kappa >= 0.0019 of YM-N22 (consistency gate).
+    pub const N22_LOWER: f64 = 0.0019;
+    /// Highest phonon level N + N' of the excited closed strings.
+    pub const STRING_LEVELS: usize = 60;
+    /// Names of the contributions, in the order of the group index of a level.
+    pub const GROUPS: [&str; 11] = [
+        "0++ band, measured",
+        "torelon band, measured (x3 directions)",
+        "E++ at rest, measured (2 states)",
+        "2++ at rest, model (T2: 3 states; 5 if E++ unmeasured)",
+        "2++ moving, model (5 states per momentum)",
+        "0++* tower, model",
+        "0-+ tower, model",
+        "2-+ and 1+- towers, model (MB only)",
+        "excited strings, model (x3 directions)",
+        "two-flux strings, model (3 sectors)",
+        "three-flux string, model",
+    ];
+
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    pub enum Model {
+        M0,
+        MA,
+        MB,
+    }
+
+    impl Model {
+        pub fn name(self) -> &'static str {
+            match self {
+                Model::M0 => "M0",
+                Model::MA => "MA",
+                Model::MB => "MB",
+            }
+        }
+    }
+
+    /// E_t usable: finite in the full sample and every jackknife sample, and jackknife error <= 0.1 unless t = 0.
+    pub fn usable(cl: &Class, t: usize) -> bool {
+        t < cl.full.len()
+            && cl.full[t].is_finite()
+            && cl.jk.iter().all(|e| e[t].is_finite())
+            && (t == 0 || jk_err(&cl.jk.iter().map(|e| e[t]).collect::<Vec<_>>()) <= E1_MAX_ERROR)
+    }
+
+    /// The time used at t*: the largest usable t <= t*, or None.
+    pub fn chosen_t(cl: &Class, t_star: usize) -> Option<usize> {
+        (0..=t_star.min(cl.full.len() - 1)).rev().find(|&t| usable(cl, t))
+    }
+
+    fn value(cl: &Class, t: usize, s: Option<usize>) -> f64 {
+        match s {
+            None => cl.full[t],
+            Some(b) => cl.jk[b][t],
+        }
+    }
+
+    /// Energy of a state of energy `rest` at rest with momentum 2 pi k / L: continuum E^2 = rest^2 + sum p_a^2 with
+    /// p_a = 2 pi min(k_a, L - k_a) / L, or the free lattice relation 4 sinh^2(E/2) = 4 sinh^2(rest/2) + sum 4 sin^2(p_a/2).
+    pub fn disp(rest: f64, key: &[usize], l: usize, lattice: bool) -> f64 {
+        if lattice {
+            let s = 4.0 * (rest / 2.0).sinh().powi(2) + key.iter().map(|&k| 4.0 * (PI * k as f64 / l as f64).sin().powi(2)).sum::<f64>();
+            2.0 * (s.sqrt() / 2.0).asinh()
+        } else {
+            let p2: f64 = key.iter().map(|&k| (2.0 * PI * k.min(l - k) as f64 / l as f64).powi(2)).sum();
+            (rest * rest + p2).sqrt()
+        }
+    }
+
+    /// String tension of the Nambu-Goto ground state of a string of length L with energy e: (sigma L)^2 - (2 pi/3) sigma = e^2.
+    pub fn sigma_from_torelon(e: f64, l: usize) -> f64 {
+        let (l2, c) = ((l * l) as f64, 2.0 * PI / 3.0);
+        (c + (c * c + 4.0 * l2 * e * e).sqrt()) / (2.0 * l2)
+    }
+
+    /// Number of states of two transverse polarizations at phonon level N (partitions into two colours), N = 0..=max.
+    pub fn two_colour_partitions(max: usize) -> Vec<f64> {
+        let mut p = vec![0.0; max + 1];
+        p[0] = 1.0;
+        for _colour in 0..2 {
+            for k in 1..=max {
+                for n in k..=max {
+                    p[n] += p[n - k];
+                }
+            }
+        }
+        p
+    }
+
+    /// Energies of one sample: per class, Some((E, fell back to t < t*)) or None; E++ at rest if usable at t >= 1.
+    pub struct Inputs<'a> {
+        pub l: usize,
+        pub g_keys: &'a [(Vec<usize>, usize)],
+        pub p_keys: &'a [(Vec<usize>, usize)],
+        pub eg: Vec<Option<(f64, bool)>>,
+        pub ep: Vec<Option<(f64, bool)>>,
+        pub ee: Option<f64>,
+    }
+
+    /// Single-particle levels (group, energy, number of states) of a model.
+    pub fn levels(inp: &Inputs, model: Model) -> Vec<(usize, f64, f64)> {
+        let l = inp.l;
+        let lattice = model == Model::MB;
+        let m0 = inp.eg[0].expect("anchor m0").0;
+        let et = inp.ep[0].expect("anchor E_T").0;
+        let mut out = Vec::new();
+        for (c, (key, mult)) in inp.g_keys.iter().enumerate() {
+            let e = match inp.eg[c] {
+                Some((e, fell)) if model == Model::MB && fell => Some(e.min(disp(m0, key, l, true))),
+                Some((e, _)) => Some(e),
+                None if model == Model::MB => Some(disp(m0, key, l, true)),
+                None => None,
+            };
+            if let Some(e) = e {
+                out.push((0, e, *mult as f64));
+            }
+        }
+        for (c, (key, mult)) in inp.p_keys.iter().enumerate() {
+            let e = match inp.ep[c] {
+                Some((e, fell)) if model == Model::MB && fell => Some(e.min(disp(et, key, l, true))),
+                Some((e, _)) => Some(e),
+                None if model == Model::MB => Some(disp(et, key, l, true)),
+                None => None,
+            };
+            if let Some(e) = e {
+                out.push((1, e, 3.0 * *mult as f64));
+            }
+        }
+        if let Some(ee) = inp.ee {
+            out.push((2, ee, 2.0));
+        }
+        if model == Model::M0 {
+            return out;
+        }
+        let me = inp.ee.unwrap_or(if model == Model::MA { 1.45 } else { 1.35 } * m0);
+        let (r_star, r_ps) = if model == Model::MA { (1.05, 1.10) } else { (0.95, 0.95) };
+        out.push((3, me, if inp.ee.is_some() { 3.0 } else { 5.0 }));
+        // MA: a modeled state of energy `rest` at rest moves with the measured momentum term of the same class of its
+        // band, E^2 = rest^2 + (E_band^2 - E_band(rest)^2), or the continuum term if the class has no energy;
+        // MB: the free lattice relation.
+        let tower = |rest: f64, key: &[usize], band: Option<(f64, bool)>, anchor: f64| -> f64 {
+            if lattice {
+                return disp(rest, key, l, true);
+            }
+            match band {
+                Some((e, _)) => (rest * rest + (e * e - anchor * anchor).max(0.0)).sqrt(),
+                None => disp(rest, key, l, false),
+            }
+        };
+        for (c, (key, mult)) in inp.g_keys.iter().enumerate() {
+            let m = *mult as f64;
+            if c != 0 {
+                out.push((4, tower(me, key, inp.eg[c], m0), 5.0 * m));
+            }
+            out.push((5, tower(r_star * me, key, inp.eg[c], m0), m));
+            out.push((6, tower(r_ps * me, key, inp.eg[c], m0), m));
+            if model == Model::MB {
+                out.push((7, tower(1.25 * me, key, inp.eg[c], m0), 8.0 * m));
+            }
+        }
+        let sigma = sigma_from_torelon(et, l);
+        let p2 = two_colour_partitions(STRING_LEVELS);
+        let lf = l as f64;
+        for (c, (key, mult)) in inp.p_keys.iter().enumerate() {
+            for nl in 0..=STRING_LEVELS {
+                for nr in 0..=STRING_LEVELS - nl {
+                    if nl + nr == 0 {
+                        continue;
+                    }
+                    let level = (nl + nr) as f64;
+                    let q = 2.0 * PI * (nl as f64 - nr as f64) / lf;
+                    let ng = (et * et + 4.0 * PI * sigma * level + q * q).sqrt();
+                    let rest = if lattice { ng.min(et + 2.0 * PI * level / lf) } else { ng };
+                    out.push((8, tower(rest, key, inp.ep[c], et), 3.0 * *mult as f64 * p2[nl] * p2[nr]));
+                }
+            }
+        }
+        let c = 2.0 * PI / 3.0 * sigma;
+        let (d2, d3) = ((2.0 * (sigma * lf).powi(2) - c).sqrt(), (3.0 * (sigma * lf).powi(2) - c).sqrt());
+        for k1 in 0..l {
+            for k3 in 0..l {
+                out.push((9, disp(d2, &[k1, (l - k1) % l, k3], l, lattice), 3.0));
+                let k2 = k3;
+                out.push((10, disp(d3, &[k1, k2, (2 * l - k1 - k2) % l], l, lattice), 1.0));
+            }
+        }
+        out
+    }
+
+    /// log(1 + g(tau)): single particles only (M0), or the free Bose gas over the levels (MA, MB).
+    pub fn log_one_plus_g(levels: &[(usize, f64, f64)], tau: f64, fock: bool) -> f64 {
+        if fock {
+            -levels.iter().map(|&(_, e, m)| m * (-(-tau * e).exp()).ln_1p()).sum::<f64>()
+        } else {
+            levels.iter().map(|&(_, e, m)| m * (-tau * e).exp()).sum::<f64>().ln_1p()
+        }
+    }
+
+    pub fn kappa(levels: &[(usize, f64, f64)], n: f64, model: Model) -> f64 {
+        let fock = model != Model::M0;
+        2.0 * log_one_plus_g(levels, n, fock) - log_one_plus_g(levels, 2.0 * n, fock)
+    }
+
+    /// Contributions sum m exp(-tau E) per group.
+    pub fn components(levels: &[(usize, f64, f64)], tau: f64) -> [f64; 11] {
+        let mut c = [0.0; 11];
+        for &(g, e, m) in levels {
+            c[g] += m * (-tau * e).exp();
+        }
+        c
+    }
+
+    pub fn label(lo: f64, hi: f64, line: f64) -> &'static str {
+        if lo > line {
+            "ABOVE"
+        } else if hi < line {
+            "BELOW"
+        } else {
+            "STRADDLES"
+        }
+    }
+
+    /// The sums of class c of channel G, P or E in a bin.
+    fn channel<'a>(b: &'a Bin, name: &str, c: usize) -> &'a Vec<f64> {
+        match name {
+            "G" => &b.g[c],
+            "P" => &b.p[c],
+            _ => &b.e,
+        }
+    }
+
+    fn usage(text: &str) -> ! {
+        eprintln!("usage: {text}");
+        std::process::exit(2);
+    }
+
+    pub fn kappa_mode(args: &[String]) {
+        if args.len() != 5 {
+            usage("dispersion_fit kappa <n> <bins per replica> <replica-disp.tsv>[:<replica-disp.tsv>...]");
+        }
+        let n: f64 = args[2].parse().unwrap();
+        let bins_per: usize = args[3].parse().unwrap();
+        let pool = load(bins_per, &args[4]);
+        let h = &pool.h;
+        assert!(h.e == Some(2), "kappa needs streams written with `epp` (header line `# E 0 2`)");
+        assert!(h.g[0].0.iter().all(|&k| k == 0) && h.p[0].0.iter().all(|&k| k == 0), "class 0 is not zero momentum");
+        assert!(h.g.iter().map(|x| x.1).sum::<usize>() == h.l.pow(3) && h.p.iter().map(|x| x.1).sum::<usize>() == h.l.pow(2), "multiplicities");
+        let nb = pool.bins.len();
+        let g: Vec<Class> = (0..h.g.len()).map(|c| analyse(&pool, &|b: &Bin| &b.g[c], c == 0)).collect();
+        let p: Vec<Class> = (0..h.p.len()).map(|c| analyse(&pool, &|b: &Bin| &b.p[c], false)).collect();
+        let e = analyse(&pool, &|b: &Bin| &b.e, false);
+        println!("YM-N25 kappa reducer: L={} T={} n={n} replicas={} jackknife bins={nb} measurements={}", h.l, h.nt, args[4].split(':').count(), pool.total);
+        let shown = 5.min(h.tmax);
+        let fmt = |cl: &Class, t: usize| -> String {
+            let x = cl.full[t];
+            let err = jk_err(&cl.jk.iter().map(|v| v[t]).collect::<Vec<_>>());
+            if x.is_finite() && err.is_finite() { format!("{x:8.5}({err:7.5})") } else { "        -        ".to_string() }
+        };
+        println!("channel class key mult | E_t (jackknife error), t = 0..{} | t used at t* = 2, 3", shown - 1);
+        let row = |name: &str, c: usize, key: &[usize], mult: usize, cl: &Class| {
+            let cols: Vec<String> = (0..shown).map(|t| fmt(cl, t)).collect();
+            let used: Vec<String> = T_STARS.iter().map(|&ts| chosen_t(cl, ts).map(|t| t.to_string()).unwrap_or("-".into())).collect();
+            println!("{name} {c:3} ({}) {mult:5} | {} | {}{}", key.iter().map(|k| k.to_string()).collect::<Vec<_>>().join(","),
+                cols.join(" "), used.join(" "), if cl.one_level { "  1lvl" } else { "" });
+        };
+        for (c, (key, mult)) in h.g.iter().enumerate() {
+            row("G", c, key, *mult, &g[c]);
+        }
+        for (c, (key, mult)) in h.p.iter().enumerate() {
+            row("P", c, key, *mult, &p[c]);
+        }
+        row("E", 0, &[0, 0, 0], 2, &e);
+        // diagnostic: entries C_ij(t), t = 1..4, against their jackknife errors
+        let tz = 4.min(h.tmax);
+        for (name, count) in [("G", h.g.len()), ("P", h.p.len()), ("E", 1)] {
+            let (mut above, mut entries, mut zmax) = (0usize, 0usize, 0.0f64);
+            for c in 0..count {
+                let vacuum = name == "G" && c == 0;
+                let full = class_matrices(&pool, &|b: &Bin| channel(b, name, c), vacuum, None);
+                let jk: Vec<Vec<M4>> = (0..nb).map(|k| class_matrices(&pool, &|b: &Bin| channel(b, name, c), vacuum, Some(k))).collect();
+                for t in 1..=tz {
+                    for i in 0..LEVELS {
+                        for j in i..LEVELS {
+                            let err = jk_err(&jk.iter().map(|m| m[t][i][j]).collect::<Vec<_>>());
+                            let z = if err > 0.0 { (full[t][i][j] / err).abs() } else { f64::INFINITY };
+                            entries += 1;
+                            if z > 4.0 {
+                                above += 1;
+                            }
+                            zmax = zmax.max(z);
+                        }
+                    }
+                }
+            }
+            println!("diagnostic {name}: entries C_ij(t), t = 1..{tz}: {entries}, with |C/err| > 4: {above} ({:.2}%), max |C/err| = {zmax:.2}",
+                100.0 * above as f64 / entries as f64);
+        }
+        // gates and the six variants
+        let mut lo = f64::INFINITY;
+        let mut hi = f64::NEG_INFINITY;
+        let mut anchors_ok = true;
+        for &ts in T_STARS.iter() {
+            let tg = chosen_t(&g[0], ts);
+            let tp = chosen_t(&p[0], ts);
+            let te = chosen_t(&e, ts).filter(|&t| t >= 1);
+            let fall = |cls: &Vec<Class>| cls.iter().filter(|cl| chosen_t(cl, ts) != Some(ts)).count();
+            let none = |cls: &Vec<Class>| cls.iter().filter(|cl| chosen_t(cl, ts).is_none()).count();
+            println!("t* = {ts}: anchors t used: 0++ {:?}, torelon {:?}, E++ {:?}; classes below t*: G {} of {}, P {} of {}; without energy: G {}, P {}",
+                tg, tp, te, fall(&g), g.len(), fall(&p), p.len(), none(&g), none(&p));
+            if !(tg.unwrap_or(0) >= 1 && tp.unwrap_or(0) >= 1) {
+                anchors_ok = false;
+                println!("t* = {ts}: GATE G2 FAILS (0++ or torelon at rest not usable at t >= 1)");
+                continue;
+            }
+            let inputs = |s: Option<usize>| Inputs {
+                l: h.l,
+                g_keys: &h.g,
+                p_keys: &h.p,
+                eg: g.iter().map(|cl| chosen_t(cl, ts).map(|t| (value(cl, t, s), t < ts))).collect(),
+                ep: p.iter().map(|cl| chosen_t(cl, ts).map(|t| (value(cl, t, s), t < ts))).collect(),
+                ee: te.map(|t| value(&e, t, s)),
+            };
+            let full_inputs = inputs(None);
+            println!("t* = {ts}: m0 = {:.5}, E_T = {:.5}, mE = {}, sigma_eff = {:.5}", full_inputs.eg[0].unwrap().0, full_inputs.ep[0].unwrap().0,
+                full_inputs.ee.map(|x| format!("{x:.5}")).unwrap_or("unmeasured (ratio to m0)".into()),
+                sigma_from_torelon(full_inputs.ep[0].unwrap().0, h.l));
+            let jk_inputs: Vec<Inputs> = (0..nb).map(|b| inputs(Some(b))).collect();
+            for model in [Model::M0, Model::MA, Model::MB] {
+                let lv = levels(&full_inputs, model);
+                let k_full = kappa(&lv, n, model);
+                let k_jk: Vec<f64> = jk_inputs.iter().map(|x| kappa(&levels(x, model), n, model)).collect();
+                let err = jk_err(&k_jk);
+                let fock = model != Model::M0;
+                let (l1, l2) = (log_one_plus_g(&lv, n, fock), log_one_plus_g(&lv, 2.0 * n, fock));
+                println!("VARIANT t*={ts} {}: kappa = {k_full:.6} +- {err:.6}  [{:.6}, {:.6}]  log(1+g(n)) = {l1:.6}  log(1+g(2n)) = {l2:.6e}",
+                    model.name(), k_full - 2.0 * err, k_full + 2.0 * err);
+                let comp = components(&lv, n);
+                for (gi, x) in comp.iter().enumerate() {
+                    if *x > 0.0 {
+                        println!("    g(n) part: {:52} {x:.6e}", GROUPS[gi]);
+                    }
+                }
+                lo = lo.min(k_full - 2.0 * err);
+                hi = hi.max(k_full + 2.0 * err);
+            }
+        }
+        if !anchors_ok {
+            println!("LABEL INCONCLUSIVE_FIT (gate G2)");
+            return;
+        }
+        println!("INTERVAL [{lo:.6}, {hi:.6}] (union over M0, MA, MB and t* = 2, 3 of kappa +- 2 jackknife errors)");
+        if hi < N22_LOWER {
+            println!("LABEL INCONSISTENT_WITH_N22 (gate G3: upper end below {N22_LOWER})");
+            return;
+        }
+        println!("GATE G3 passes (upper end >= {N22_LOWER})");
+        println!("LABEL ESTIMATE_{}_1/45", label(lo, hi, 1.0 / 45.0));
+        println!("descriptive: {} 1/80", label(lo, hi, 1.0 / 80.0));
+    }
+
+    pub fn predict_mode(args: &[String]) {
+        if args.len() != 7 {
+            usage("dispersion_fit predict <template-disp.tsv> <n> <m0> <ET> <mE>");
+        }
+        let (h, _) = read_file(&args[2]);
+        let n: f64 = args[3].parse().unwrap();
+        let (m0, et, me): (f64, f64, f64) = (args[4].parse().unwrap(), args[5].parse().unwrap(), args[6].parse().unwrap());
+        let inp = Inputs {
+            l: h.l,
+            g_keys: &h.g,
+            p_keys: &h.p,
+            eg: h.g.iter().map(|(k, _)| Some((disp(m0, k, h.l, false), false))).collect(),
+            ep: h.p.iter().map(|(k, _)| Some((disp(et, k, h.l, false), false))).collect(),
+            ee: Some(me),
+        };
+        println!("YM-N25 prediction: L={} n={n}; continuum dispersion from m0 = {m0}, E_T = {et}; mE = {me}", h.l);
+        for model in [Model::M0, Model::MA, Model::MB] {
+            let lv = levels(&inp, model);
+            println!("{}: kappa = {:.6}", model.name(), kappa(&lv, n, model));
+            for (gi, x) in components(&lv, n).iter().enumerate() {
+                if *x > 0.0 {
+                    println!("    g(n) part: {:52} {x:.6e}", GROUPS[gi]);
+                }
+            }
+        }
+    }
+
+    /// Amplitudes A[i][s] of state s in smearing level i for the synthetic streams; invertible.
+    const AMP: [[f64; 4]; 4] = [[1.0, 0.5, 0.25, 0.125], [0.8, 1.0, 0.4, 0.2], [0.6, 0.7, 1.0, 0.3], [0.5, 0.5, 0.6, 1.0]];
+
+    /// Sums of A_ij(t) (i <= j, t = 0..tmax) for one bin of `count` measurements: four states at E + 0.6 s, plus b_i b_j.
+    fn synthetic_line(e: f64, tmax: usize, count: usize, b: Option<&[f64; 4]>) -> Vec<f64> {
+        let mut v = Vec::new();
+        for i in 0..LEVELS {
+            for j in i..LEVELS {
+                for t in 0..=tmax {
+                    let c: f64 = (0..4).map(|s| AMP[i][s] * AMP[j][s] * (-(e + 0.6 * s as f64) * t as f64).exp()).sum();
+                    v.push(count as f64 * (c + b.map(|b| b[i] * b[j]).unwrap_or(0.0)));
+                }
+            }
+        }
+        v
+    }
+
+    pub fn synth_mode(args: &[String]) {
+        if args.len() != 9 {
+            usage("dispersion_fit synth <template-disp.tsv> <out-disp.tsv> <flat|cont> <m0> <ET> <mE> <bins>");
+        }
+        let (h, _) = read_file(&args[2]);
+        let cont = match args[4].as_str() {
+            "flat" => false,
+            "cont" => true,
+            _ => usage("dispersion: flat or cont"),
+        };
+        let (m0, et, me): (f64, f64, f64) = (args[5].parse().unwrap(), args[6].parse().unwrap(), args[7].parse().unwrap());
+        let bins: usize = args[8].parse().unwrap();
+        let count = 100;
+        let b = [0.5, 0.6, 0.7, 0.8];
+        let mut f = std::io::BufWriter::new(std::fs::File::create(&args[3]).unwrap());
+        writeln!(f, "# dispersion_scan L={} T={} beta=synthetic therm=0 meas={} every=1 seed=0 bin={count} tmax={} levels=0,4,8,16", h.l, h.nt, bins * count, h.tmax).unwrap();
+        for (c, (k, m)) in h.g.iter().enumerate() {
+            writeln!(f, "# G {c} {} {} {} {m}", k[0], k[1], k[2]).unwrap();
+        }
+        for (c, (k, m)) in h.p.iter().enumerate() {
+            writeln!(f, "# P {c} {} {} {m}", k[0], k[1]).unwrap();
+        }
+        writeln!(f, "# E 0 2").unwrap();
+        let line = |f: &mut std::io::BufWriter<std::fs::File>, kind: &str, bin: usize, class: usize, v: &[f64]| {
+            writeln!(f, "{kind}\t{bin}\t{class}\t{count}\t{}", v.iter().map(|x| format!("{x:.10e}")).collect::<Vec<_>>().join("\t")).unwrap();
+        };
+        for bin in 0..bins {
+            for (c, (k, _)) in h.g.iter().enumerate() {
+                let e = if cont { disp(m0, k, h.l, false) } else { m0 };
+                line(&mut f, "G", bin, c, &synthetic_line(e, h.tmax, count, if c == 0 { Some(&b) } else { None }));
+            }
+            for (c, (k, _)) in h.p.iter().enumerate() {
+                let e = if cont { disp(et, k, h.l, false) } else { et };
+                line(&mut f, "P", bin, c, &synthetic_line(e, h.tmax, count, None));
+            }
+            line(&mut f, "E", bin, 0, &synthetic_line(me, h.tmax, count, None));
+            line(&mut f, "GB", bin, 0, &b.iter().map(|x| count as f64 * x).collect::<Vec<_>>());
+        }
+    }
+
+    pub fn selftest_mode() {
+        let mut failures = 0;
+        let mut check = |name: &str, ok: bool, detail: String| {
+            println!("{} {name}: {detail}", if ok { "PASS" } else { "FAIL" });
+            if !ok {
+                failures += 1;
+            }
+        };
+        // S1 two-colour partitions (OEIS A000712)
+        let p2 = two_colour_partitions(9);
+        let want = [1.0, 2.0, 5.0, 10.0, 20.0, 36.0, 65.0, 110.0, 185.0, 300.0];
+        check("S1 two-colour partitions", p2 == want, format!("{p2:?}"));
+        // S2 free boson on a ring: Fock model against sum log((1+q)/(1-q)); values for comparison with ym_n23_free_kappa
+        for z in [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0] {
+            let lv: Vec<(usize, f64, f64)> = (-2000i64..=2000).map(|k| (0, (z * z + (PI * k as f64).powi(2)).sqrt(), 1.0)).collect();
+            let ours = kappa(&lv, 1.0, Model::MA);
+            let closed: f64 = lv.iter().map(|&(_, w, _)| {
+                let q = (-w).exp();
+                ((1.0 + q) / (1.0 - q)).ln()
+            }).sum();
+            check(&format!("S2 free boson z = {z}"), ((ours - closed) / closed).abs() < 1e-10, format!("N=1 {ours:.6e} closed form {closed:.6e}"));
+        }
+        // S3 purity identity on an explicit spectrum: -log Tr rho_6^2 = 2 log(1+g(6)) - log(1+g(12))
+        let spectrum = [0.3, 0.7, 0.7, 1.1, 2.0];
+        let lv: Vec<(usize, f64, f64)> = spectrum.iter().map(|&x| (0, x, 1.0)).collect();
+        let z6: f64 = 1.0 + spectrum.iter().map(|x| (-6.0 * x).exp()).sum::<f64>();
+        let z12: f64 = 1.0 + spectrum.iter().map(|x| (-12.0 * x).exp()).sum::<f64>();
+        let direct = -(z12 / (z6 * z6)).ln();
+        let ours = kappa(&lv, 6.0, Model::M0);
+        check("S3 purity identity", (ours - direct).abs() < 1e-14, format!("{ours:.15} against {direct:.15}"));
+        // S4 Nambu-Goto ground state from the inverted tension
+        for et in [0.8, 1.3115, 2.0] {
+            let s = sigma_from_torelon(et, 12);
+            let back = ((s * 12.0).powi(2) - 2.0 * PI / 3.0 * s).sqrt();
+            check(&format!("S4 sigma round trip E_T = {et}"), (back - et).abs() < 1e-12, format!("sigma = {s:.8}, E = {back:.15}"));
+        }
+        // S5 dispersion relations
+        let (c0, l0) = (disp(1.0, &[0, 0, 0], 12, false), disp(1.0, &[0, 0, 0], 12, true));
+        check("S5 rest energy", (c0 - 1.0).abs() < 1e-15 && (l0 - 1.0).abs() < 1e-15, format!("{c0} {l0}"));
+        let (c1, l1) = (disp(1.0, &[1, 0, 0], 12, false), disp(1.0, &[0, 0, 11], 12, true));
+        check("S5 momentum (0,0,1)", (c1 - (1.0 + (PI / 6.0).powi(2)).sqrt()).abs() < 1e-15 && l1 < c1,
+            format!("continuum {c1:.12}, lattice {l1:.12}"));
+        // S6 flux towers: L^2 states per sector
+        let inp_keys_g = vec![(vec![0, 0, 0], 1usize)];
+        let inp_keys_p = vec![(vec![0, 0], 1usize)];
+        let inp = Inputs { l: 12, g_keys: &inp_keys_g, p_keys: &inp_keys_p, eg: vec![Some((1.0, false))], ep: vec![Some((1.3, false))], ee: Some(1.8) };
+        let lv = levels(&inp, Model::MA);
+        let count = |g: usize| lv.iter().filter(|x| x.0 == g).map(|x| x.2).sum::<f64>();
+        check("S6 flux sectors", count(9) == 3.0 * 144.0 && count(10) == 144.0, format!("two-flux {} three-flux {}", count(9), count(10)));
+        println!("selftest: {failures} failures");
+        if failures > 0 {
+            std::process::exit(1);
+        }
+    }
 }
