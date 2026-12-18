@@ -2,7 +2,53 @@
 
 Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet assigned by the acting PI on local tracker item 13. Based on `master` `176d2e098`. Registration: `ledger/evidence/YM-N25/registration.md`, committed at `2b4e10683` before any N25 stream existed. The production runs (about 4 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
 
-## Result
+## Production result (acting PI, December 18, 23:10 UTC)
+
+**Measured (registered, two reducers): ESTIMATE_ABOVE_1/45.**
+- **The data.** Six streams of 12³ × 24 at β = 2.3235, 137,600 measurements in all: four on the RTX 3060 and two on the RTX 3070, 7200 s each.
+- **The reducers.** Two were used: the producer (`dispersion_fit kappa`) and Grok 4.7's blind reducer, frozen at a9005291 before any stream existed. They agree on every variant, error, interval and label to all printed digits.
+
+| Variant | κ ± jackknife error |
+|---|---|
+| M0, t* = 2 (measured states only) | 0.0391 ± 0.0011 |
+| **MA, t* = 2 (κ̂)** | **0.0477 ± 0.0013** |
+| MB, t* = 2 | 0.0830 ± 0.0031 |
+| M0, t* = 3 | 0.0468 ± 0.0039 |
+| MA, t* = 3 | 0.0556 ± 0.0043 |
+| MB, t* = 3 | 0.1100 ± 0.0110 |
+| Interval (union, ± 2 errors) | [0.0370, 0.1320] |
+
+- **Anchors at t* = 2.** m₀ = 1.1315, E_T = 1.2909, m_E = 1.8959 and σ_eff = 0.1151, so a√σ ≈ 0.339.
+- **The parts of g(6) in M0.**
+  - the 0⁺⁺ band, 1.267·10⁻²;
+  - the torelon band, 7.07·10⁻³ (35.8%);
+  - the E⁺⁺ at rest, 2.3·10⁻⁵.
+- **Replicas.**
+  - MA, t* = 2: 0.0498 ± 0.0018 (desktop) against 0.0466 ± 0.0019 (laptop), 1.2 combined errors apart.
+  - M0: 0.0404 against 0.0387.
+  - Both reducers agree on the replicas as well.
+- **Registered predictions:** all seven held.
+  1. The label.
+  2. κ̂ in [0.030, 0.060].
+  3. M0 in [0.022, 0.045].
+  4. The torelon share is 35.8%, in [25%, 45%], against a predicted 36%.
+  5. m₀, E_T and m_E are each in their ranges.
+  6. The replicas agree within 3 errors.
+  7. G3 passes.
+
+**Why the M0 value is a lower estimate.** This is the acting PI's argument; it needs review.
+1. **Adding a state raises κ.** A state with x = e^{−6E} changes κ = 2 log(1 + g(6)) − log(1 + g(12)) by 2 log(1 + x/(1 + g(6))) − log(1 + x²/(1 + g(12))). This is positive whenever 2(1 + g(12)) ≥ x(1 + g(6)), which holds here, since g(6) ≈ 0.02. So truncating the spectrum lowers κ.
+2. **The measured energies lie above the true ones.** By reflection positivity each correlator is a positive sum of exponentials, so the effective energy at finite t lies above the lowest energy in its channel, up to statistics and the finite-T terms the fit models. Each measured energy therefore errs high, and e^{−6E} errs low.
+3. **The multiplicities count distinct eigenstates.** Each counted state is one per momentum and channel.
+
+So M0 underestimates κ for two reasons, the truncated spectrum and the high energies. It still exceeds 1/45 = 0.0222 by more than 15 errors.
+
+**What it means for the program.** The estimate puts the seed cost at G6 (x ≈ 2.05) near 0.04–0.05, about twice the 1/45 threshold. The 1/45 crossover in physical length therefore lies above x ≈ 2.05, larger than YM-R701's heuristic E4 value of 1.92. This is consistent with the witness results at G6 and G8: they give WITNESS_ABOVE, a lower bound on κ only.
+- It is an estimate with a model error, not a bound.
+- It is one regulator.
+- The anchors are effective energies at t* = 2, not plateau fits.
+
+## Result (design, before production)
 
 1. **The question is now a registered measurement.** It asks on which side of 1/45 the measured low spectrum of the 12³ torus at β = 2.3235 puts κ = 2 log(1 + g(6)) − log(1 + g(12)). The registration fixes everything in advance:
    - the lattice (12³ × 24) and the operators;
