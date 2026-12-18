@@ -1,0 +1,40 @@
+YM-AM1: variance of the coarse plaquette angle in the free field (times kappa)
+
+## Box of side 32
+  b     I_straight      I_straight/b    I_averaged      I_averaged/I(1)
+  1     0.49999952      0.49999952      0.49999952      1.000000
+  2     1.36930386      0.68465193      0.23482709      0.469655
+  4     3.26135802      0.81533950      0.17198472      0.343970
+  8     7.16565362      0.89570670      0.15334174      0.306684
+  16    15.06676302     0.94167269      0.10576668      0.211534
+  [pass] the fine plaquette: I(1) = 0.499999523163, exact value 0.499999523163
+  [pass] at b = 1 the two currents are the same (0.000e0)
+
+## Box of side 64
+  b     I_straight      I_straight/b    I_averaged      I_averaged/I(1)
+  1     0.49999997      0.49999997      0.49999997      1.000000
+  2     1.36931106      0.68465553      0.23483429      0.469669
+  4     3.26147617      0.81536904      0.17210286      0.344206
+  8     7.16773382      0.89596673      0.15541783      0.310836
+  16    15.11319142     0.94457446      0.14904409      0.298088
+  32    31.10132187     0.97191631      0.10465681      0.209314
+  [pass] the fine plaquette: I(1) = 0.499999970198, exact value 0.499999970198
+  [pass] at b = 1 the two currents are the same (0.000e0)
+
+## Registered predictions
+  2. I_straight/b at b = 16, N = 64: 0.944574; increasing in b: true; predicted between 0.8 and 1.02: true
+  3. I_averaged between 0.1 and 1 for b >= 2: true; successive differences 0.016685, 0.006374; halving: true
+  4. largest relative difference between N = 32 and N = 64 for b <= 8: 1.336e-2; below 2 percent: true
+  ratio I_averaged/I_straight at b = 16, N = 64: 0.009862
+
+## For SU(2) at coupling beta (kappa = beta/4, three components)
+  lowest order: 1 - <tr W/2> = (3/8) Var = 1.5 I / beta
+  b     straight: 1.5 I/beta at beta = 2.3    averaged: 1.5 I/beta at beta = 2.3
+  1     0.3261                                0.3261
+  2     0.8930                                0.1532
+  4     2.1270                                0.1122
+  8     4.6746                                0.1014
+  16    9.8564                                0.0972
+  32    20.2835                               0.0683
+
+Summary: 4 passed, 0 failed; wall time 0 s
