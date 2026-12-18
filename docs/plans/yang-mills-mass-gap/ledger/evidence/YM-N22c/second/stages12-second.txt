@@ -1,0 +1,14 @@
+# Second reducer (frozen 4ef84f2f) on stages 1-2
+## marginal c=1
+m 8.9879757062337262e-1
+u -4.1778126635923415e-7
+vs 2.8982923792475997e1
+## marginal c=0
+m 5.2916731718103449e-1
+u -6.3685058767594004e-6
+vs 1.5831897713628246e1
+## fit
+joint clipped 0.25 0.125 9.9586039430828854e-1
+winding clipped 0.25 0 9.9716506310478714e-1
+## agreement
+Same grid points (joint clipped 1/4 1/8; winding clipped 1/4 0); m, u, vs and affinities agree with the producer to relative 1e-14 or better.
