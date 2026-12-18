@@ -41,3 +41,37 @@ Links of $\mathbb Z^4$ are $(x,\mu)$; two links are partners if they share a pla
 2. Part B: $K=14$ is attained at period two, by a forest with 15 links per cell (a spanning tree of the 16 site classes). So the answer to the packet's question is no for twelve partners, and the best range by this route is $\beta<\frac27\approx0.286$, between $\frac29$ and $\frac13$.
 3. The spectral radius of the free-partner graph of the best period-two forest is between $13$ and $14$.
 4. Part C finds no forest with $K\le13$ within its budget.
+
+## Addendum (December 18, after the first run; committed before the programs below exist)
+
+**What the first run gave** (commit `4065720c`, `forest-search-output.txt`). Part A as predicted: eight exact covers at period two, none with (C1). Part B: $K\le13$ excluded at period two by exhaustive backtracking; a forest with $K=15$ found and verified; $K\le14$ not decided (the backtracking stopped at its limit of 240 s, and local searches of about 90 s and 60 s found nothing). Part C: nothing below fifteen found at period four. Prediction 2 is therefore not confirmed.
+
+Two departures from the text above, both in that run: the backtracking was run for $K=13,14,15$ in turn with a limit of 240 s each, and Part C searched $K\le14$ (300 s) as well as $K\le13$ (600 s).
+
+### A1. Decide $K\le14$ at period two
+
+The same question as Part B with a stronger exhaustive search: backtracking with propagation (a free link that can only just reach its number of fixed partners forces them; a link that closes a cycle is forced free; a link that could not be free is forced fixed; a bound on what the remaining tree links can supply), branching on the most constrained link, over all sixteen markings, limit 30 minutes. $K\le13$ and $K\le15$ are run first as controls against the first run. A check that the reflection of one direction is a symmetry of the partner structure that exchanges the two links of that path (so that the sixteen markings are equivalent) is added; all sixteen are searched anyway if time allows.
+
+### A2. A second count, for the measure conditioned on all block variables
+
+In the proof of the source's Lemma 117 (i) the sums are over the links of the set $V$ whose variables are integrated (`main.tex:9212–9225`). When the block variables are conditioned on, the marked links (the free link of every coarse path) are frozen and are not in $V$. Call a link *inert* if it is fixed or marked, and
+
+$$K'(F)=\max_{e\ \text{not inert}}\#\{\text{partners of } e \text{ that are not inert}\}.$$
+
+Then the lemma holds for the measure conditioned on all block variables with $\xi=K'(F)\beta/4$. Where the block variables of a region are integrated, $K(F)$ is the count there; A2 is about the fully conditioned measure only (the fibre measure of the source's Theorem 118).
+
+**Claim on paper.** Under (C1) and (C4), $K'(F)\ge12$ at every period. (All path links are inert, $\tfrac12$ per site, and the eight at a coarse site form 24 pairs of partners; the forest has at most $\tfrac{15}{16}$ links per site; with seven inert partners required the count fails.)
+
+**Search.** Period two: the exhaustive search of A1 with this count, for $K'\le11,12,13,\dots$ in turn until a forest is found, limit 15 minutes each, verified on a torus of side four by direct construction. Period four: local search with restarts for every value below the period-two result down to twelve, ten minutes each; not exhaustive. For reference the program also reports $K'$ for the gauge of Lemma 116 alone (no link fixed off the paths).
+
+### Decision rule for the addendum
+
+- A1: if a forest with $K\le14$ exists at period two, the range for statements with integrated block variables becomes $\beta<\frac27$ with it; if the search is complete without one, the least count at period two is fifteen, $\beta<\frac4{15}$. If the limit is reached, say so.
+- A2: if $K'\le11$ is found, the claim is wrong and is withdrawn. If $K'=12$ is found at either period, the fully conditioned measure has the decay lemma for $\beta<\frac13$ with that forest. Otherwise report the least $K'$ found and the range $\beta<4/K'$; period four stays open.
+
+### Predictions for the addendum
+
+5. A1: no forest with $K\le14$ at period two; the search completes.
+6. A2 at period two: $K'\le12$ is excluded and $K'=13$ is attained. (On paper a spanning tree would have to be a path from one arm of the star at the coarse site, which the two-coloring of the sixteen site classes forbids; not written out.)
+7. A2 at period four: the local search does not find $K'=12$.
+8. With no link fixed off the paths, $K'=18$.
