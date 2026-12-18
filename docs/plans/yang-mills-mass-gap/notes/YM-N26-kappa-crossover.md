@@ -63,7 +63,8 @@ All commands ran from a scratch directory with binaries built at the commit cite
 
 - **The production and its reduction.** Not run, by design. The commands are in registration section 9; the reduction is in sections 6–8.
 - **The second reducer.** Not written; the brief is `ledger/evidence/YM-N26/BRIEF-second-reducer.md`.
-- **CUDA.** Not built or run in this packet. `dispersion_scan` is unchanged from N25, whose CUDA build ran in N25's production. The N26 fixture differs from N25's in β and seed; its CPU reference is recorded (W9).
+- **CUDA.** The `cuda` build of both programs compiles at the registration commit (addendum A7). It was **not run** on a GPU. `dispersion_scan` is unchanged from N25, whose CUDA build ran in N25's production. The N26 fixture differs from N25's in β and seed; its CPU reference is recorded (W9).
+- **Gate G1** (L = 2n, T = 4n) is not enforced by the producer's reducer, which only prints L, T and n; the PI reads the line, and the second reducer is asked to reject (addendum A6).
 - **Laptop timing at L = 14, 16.** Not measured; it is scaled from N25's 1.72 per-stream factor. Three laptop streams are one more than N25 ran; thermal throttling was not tested.
 - **The crossover resolution.** Three points at one β, with the crossing expected between the first two. The log-linear interpolation error (about 0.01 in x in the model) is larger than the expected statistical error of x* (about 0.004). A finer bracket would need a further coupling at n = 6 or 7 (for example n = 7 at β ≈ 2.35, x ≈ 2.2, by the same scale interpolation).
 - **The regulator check** is at x ≈ 2.05 only, and its rule compares physical times that differ by 12% (stated bias +0.7 combined errors). The equal-physical-time comparison (t* = 4 against 3) is about three times weaker and is descriptive.

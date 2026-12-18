@@ -328,3 +328,7 @@ Grok writes an independent generalization of its N25 reducer from `BRIEF-second-
 **A4. The registered predictions through the crossover mode** (a computation on the predicted κ at (a) and (b) with zero error and N25's measured values; no N26 data). For 1/45: x*_M0 = 2.204751, x*_MA = 2.240068; for 1/80: 2.362104 and 2.383394; all bracketed between n = 6 and n = 7. They agree with the hand values of section 10 (2.20, 2.24, 2.36, 2.38).
 
 **A5. Ready for production.** The second reducer is to be written from `BRIEF-second-reducer.md` and frozen before any N26 stream is read; then section 9.
+
+**A6. Gate G1 in the producer's reducer.** `dispersion_fit kappa` prints L, T and n on its first line but does not itself reject a stream with L ≠ 2n or T ≠ 4n; it never did. The PI checks that line for each reduction of section 6. The second reducer rejects such a stream (brief, item 1), so a wrong n would also show as a disagreement.
+
+**A7. CUDA build.** `cargo build --release --features cuda --example dispersion_scan --example dispersion_fit` compiles at `9c49a95e3` (CUDA 13.0, desktop). It was **not run** on a GPU. The `cuda`-feature `dispersion_fit` gives output identical to the CPU build on W0 (`selftest`), W3 (a) and W6. `dispersion_scan` is unchanged since N25, whose CUDA build ran its production.
