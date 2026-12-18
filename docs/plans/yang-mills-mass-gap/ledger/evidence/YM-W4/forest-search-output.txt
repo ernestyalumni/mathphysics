@@ -1,0 +1,24 @@
+YM-W4: forests of fixed links and the block variables
+
+## A. Exactly one fixed link in every plaquette
+  [pass] period 2: at every coarse site the four first links are pairwise partners, and so are the four second links ending there (1 coarse sites, 4 paths)
+  [pass] period 4: at every coarse site the four first links are pairwise partners, and so are the four second links ending there (16 coarse sites, 64 paths)
+  period 2: 8 sets with exactly one link in every plaquette; 8 without a cycle in Z^4; 8 with one outgoing link at every site, of which 8 without a cycle; 0 satisfy (C1); the largest number of the four paths served by one of them is 0
+  [pass] none of them satisfies (C1)
+  [pass] at most two of the four paths are served (claim 1)
+
+## B. Period two: the least number of free partners under (C1) and (C4)
+  [pass] K <= 13: no forest, by exhaustive backtracking over the 16 markings (246365863 nodes); this is claim 3
+  K <= 14: backtracking stopped at its time limit after 773428390 nodes; not decided by it
+  K <= 14: local search finds none in 60 s
+  K <= 15: a forest exists (backtracking, 7910798 nodes)
+  least K at period two: 15 (smaller values not all excluded); forest with 15 fixed link classes (x; direction): (0,0,0,0;0) (0,0,0,0;1) (0,0,0,0;2) (0,0,0,0;3) (1,0,0,0;1) (1,0,0,0;2) (1,0,0,0;3) (0,1,1,0;0) (0,1,1,0;1) (0,1,0,1;0) (1,1,0,1;3) (1,0,1,1;1) (1,0,1,1;2) (0,1,1,1;1) (1,1,1,1;0)
+  [pass] verified on the torus of side 4: forest, one fixed link on every coarse path, at most one coarse site per tree; largest number of free partners 15; free links by number of free partners: 9: 16, 10: 16, 11: 32, 12: 80, 13: 128, 14: 272, 15: 240
+  plaquette classes by number of fixed links (0, 1, 2, 3, 4): [31, 43, 19, 3, 0]; spectral radius of the free-partner graph 13.7803; 4/K = 0.2667, 4/radius = 0.2903
+
+## C. Period four: local search below the period-two value (not exhaustive)
+  K <= 14: no forest found in 300 s
+  K <= 13: no forest found in 600 s
+  best counts: period two 15, period four 15; ranges beta < 0.2667 and beta < 0.2667
+
+Summary: 6 passed, 0 failed; wall time 1278 s
