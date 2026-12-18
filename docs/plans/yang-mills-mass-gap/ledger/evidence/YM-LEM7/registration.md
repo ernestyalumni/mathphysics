@@ -51,3 +51,19 @@ Separately, **usable at the computed sizes** means $\varepsilon_c(j)+\sqrt{\delt
 3. The class-averaged $\tilde\lambda$ at $j=1$ is below one third of $\varepsilon_c^2(1)$, and the class-averaged $\varepsilon_1^2$ is below half of the class-averaged $\tilde\lambda$.
 4. $\delta_{\rm lin}(j)$ is within $0.05$ of the fraction of plaquettes lost, $1-\sum_k\binom4k\lvert R''_k\rvert/\sum_k\binom4k\lvert R_k\rvert$.
 5. Not usable at the computed sizes: $\varepsilon_c+\sqrt{\delta_{\rm lin}}\ge1$ for every $j\ge1$ at $n'=4$ and $8$. The extrapolated threshold is between $n'=32$ and $n'=256$.
+
+## Addendum, written after the runs at $n'=4$ and $8$ and before any run at $n'=12$
+
+December 18, 2026, 08:40 UTC. The registered runs are complete (outputs `collar-output.txt`, `collar-n8-output.txt`). By the rule above the verdict is **inconclusive**: (a) and (c) hold, (b) fails ($\varepsilon_c(1)=0.217$ at $n'=4$ and $0.359$ at $n'=8$), and neither condition for a refutation is met. That verdict stands and is not revised by what follows.
+
+**Why (b) failed.** At a fixed collar the constant grows with the inner cube: the supremum runs over more coarse functionals. At $n'=4$, $j=1$ the inner cube has side $2$ and eight coarse links. Two sizes do not show whether the constant at a fixed collar saturates.
+
+**Additional run.** $n'=12$ on the torus of side $28$, collars $j=1$ and $j=2$ (inner sides $10$ and $8$), five classes, power iteration only (no single plaquettes, no layer loss). Separately, the collar zero at $n'=4$ is repeated with up to $1500$ steps, because three of its five classes had not converged after $150$.
+
+**Rule for the addendum.** With $\varepsilon_c(j;n')$ the largest value over the classes:
+
+- **saturating** if $\varepsilon_c(1;12)\le1.15\,\varepsilon_c(1;8)$ and $\varepsilon_c(2;12)\le0.75\,\varepsilon_c(1;12)$. Then the addendum reads: viable in this model as far as screening goes, a necessary condition only, because the layer loss is known on single plaquettes alone.
+- **still growing** if $\varepsilon_c(1;12)\ge1.3\,\varepsilon_c(1;8)$: the screening constant at a fixed collar is not shown to stay away from one.
+- **undecided** in between.
+
+**Predictions.** $\varepsilon_c^2(1;12)$ between $0.129$ and $0.170$ (saturating). $\varepsilon_c^2(2;12)$ between $0.011$ and $0.025$, larger than the $0.0104$ at $n'=8$ because the inner cube grows from side $4$ to $8$. Collar zero at $n'=4$: the largest class value converges to a number between $0.68$ and $0.80$; my registered prediction of at least $0.8$ is then wrong.
