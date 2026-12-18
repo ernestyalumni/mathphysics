@@ -39,6 +39,14 @@
 //!   dispersion_fit selftest
 //!       exact checks of the model arithmetic (validation).
 //! A template is any `dispersion_scan ... epp` file; one with no bins (meas = 0) carries just the classes.
+//!
+//! YM-N26 (registration `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N26/registration.md`): every mode takes n
+//! from its arguments and L, T, tmax and the classes from the stream header, so it applies to any L = 2n. Added:
+//!   dispersion_fit kappa <n> <bins per replica> <files> [<t* list> [<G3 lower bound>]]
+//!       optional effective-mass times (comma-separated, the first primary; default 2,3) and lower bound of gate G3
+//!       (default 0.0019); without them the output is unchanged.
+//!   dispersion_fit crossover <line> <x:kappa:error> ...      log-linear crossing of a line in x (formula at the mode)
+//!   dispersion_fit regulator <kappa:error> <kappa:error> ... the regulator comparisons, |z| <= 3 for each pair
 use std::io::BufRead;
 
 const LEVELS: usize = 4;
@@ -412,6 +420,8 @@ fn main() {
         Some("predict") => return n25::predict_mode(&args),
         Some("synth") => return n25::synth_mode(&args),
         Some("selftest") => return n25::selftest_mode(),
+        Some("crossover") => return n25::crossover_mode(&args),
+        Some("regulator") => return n25::regulator_mode(&args),
         _ => {}
     }
     if args.len() != 4 {
@@ -724,11 +734,20 @@ mod n25 {
     }
 
     pub fn kappa_mode(args: &[String]) {
-        if args.len() != 5 {
-            usage("dispersion_fit kappa <n> <bins per replica> <replica-disp.tsv>[:<replica-disp.tsv>...]");
+        if !(5..=7).contains(&args.len()) {
+            usage("dispersion_fit kappa <n> <bins per replica> <replica-disp.tsv>[:<replica-disp.tsv>...] [<t* list> [<G3 lower bound>]]");
         }
         let n: f64 = args[2].parse().unwrap();
         let bins_per: usize = args[3].parse().unwrap();
+        // YM-N26: the effective-mass times (comma-separated, the first primary; default 2,3) and the lower bound of
+        // gate G3 (default 0.0019, YM-N22 at G6) may be given; without them the output is that of YM-N25.
+        let t_stars: Vec<usize> = match args.get(5) {
+            Some(s) => s.split(',').map(|x| x.parse().unwrap()).collect(),
+            None => T_STARS.to_vec(),
+        };
+        assert!(t_stars.iter().all(|&t| t >= 1), "every t* must be at least 1");
+        let g3_lower: f64 = args.get(6).map(|s| s.parse().unwrap()).unwrap_or(N22_LOWER);
+        let t_text = t_stars.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(", ");
         let pool = load(bins_per, &args[4]);
         let h = &pool.h;
         assert!(h.e == Some(2), "kappa needs streams written with `epp` (header line `# E 0 2`)");
@@ -745,10 +764,10 @@ mod n25 {
             let err = jk_err(&cl.jk.iter().map(|v| v[t]).collect::<Vec<_>>());
             if x.is_finite() && err.is_finite() { format!("{x:.10}({err:.10})") } else { "-".to_string() }
         };
-        println!("channel class key mult | E_t (jackknife error), t = 0..{} | t used at t* = 2, 3", shown - 1);
+        println!("channel class key mult | E_t (jackknife error), t = 0..{} | t used at t* = {t_text}", shown - 1);
         let row = |name: &str, c: usize, key: &[usize], mult: usize, cl: &Class| {
             let cols: Vec<String> = (0..shown).map(|t| fmt(cl, t)).collect();
-            let used: Vec<String> = T_STARS.iter().map(|&ts| chosen_t(cl, ts).map(|t| t.to_string()).unwrap_or("-".into())).collect();
+            let used: Vec<String> = t_stars.iter().map(|&ts| chosen_t(cl, ts).map(|t| t.to_string()).unwrap_or("-".into())).collect();
             println!("{name} {c:3} ({}) {mult:5} | {} | {}{}", key.iter().map(|k| k.to_string()).collect::<Vec<_>>().join(","),
                 cols.join(" "), used.join(" "), if cl.one_level { "  1lvl" } else { "" });
         };
@@ -788,7 +807,7 @@ mod n25 {
         let mut lo = f64::INFINITY;
         let mut hi = f64::NEG_INFINITY;
         let mut anchors_ok = true;
-        for &ts in T_STARS.iter() {
+        for &ts in t_stars.iter() {
             let tg = chosen_t(&g[0], ts);
             let tp = chosen_t(&p[0], ts);
             let te = chosen_t(&e, ts).filter(|&t| t >= 1);
@@ -837,12 +856,12 @@ mod n25 {
             println!("LABEL INCONCLUSIVE_FIT (gate G2)");
             return;
         }
-        println!("INTERVAL [{lo:.10}, {hi:.10}] (union over M0, MA, MB and t* = 2, 3 of kappa +- 2 jackknife errors)");
-        if hi < N22_LOWER {
-            println!("LABEL INCONSISTENT_WITH_N22 (gate G3: upper end below {N22_LOWER})");
+        println!("INTERVAL [{lo:.10}, {hi:.10}] (union over M0, MA, MB and t* = {t_text} of kappa +- 2 jackknife errors)");
+        if hi < g3_lower {
+            println!("LABEL INCONSISTENT_WITH_N22 (gate G3: upper end below {g3_lower})");
             return;
         }
-        println!("GATE G3 passes (upper end >= {N22_LOWER})");
+        println!("GATE G3 passes (upper end >= {g3_lower})");
         let registered = match label(lo, hi, 1.0 / 45.0) {
             "ABOVE" => "ESTIMATE_ABOVE_1/45",
             "BELOW" => "ESTIMATE_BELOW_1/45",
@@ -877,6 +896,84 @@ mod n25 {
                 }
             }
         }
+    }
+
+    /// A number written as a decimal or as a fraction `p/q`.
+    fn number(s: &str) -> f64 {
+        match s.split_once('/') {
+            Some((p, q)) => p.parse::<f64>().unwrap() / q.parse::<f64>().unwrap(),
+            None => s.parse().unwrap(),
+        }
+    }
+
+    /// YM-N26: where kappa crosses `line`, by log-linear interpolation in x between the first pair of neighboring
+    /// points (x increasing) with kappa_i > line >= kappa_(i+1). With a = ln kappa_i, b = ln kappa_(i+1), l = ln line:
+    ///   x* = x_i + (x_(i+1) - x_i) (a - l) / (a - b),
+    ///   err(x*) = (x_(i+1) - x_i) / (a - b)^2 * sqrt( ((l - b) err_i / kappa_i)^2 + ((a - l) err_(i+1) / kappa_(i+1))^2 ),
+    /// the points being independent. If no point lies at or below the line, or the first does, the same formula through
+    /// the last (first) two points is printed as an extrapolation, descriptive only.
+    pub fn crossover_mode(args: &[String]) {
+        if args.len() < 5 {
+            usage("dispersion_fit crossover <line> <x:kappa:error> <x:kappa:error> [<x:kappa:error> ...]   (x increasing)");
+        }
+        let line = number(&args[2]);
+        let pts: Vec<(f64, f64, f64)> = args[3..].iter().map(|s| {
+            let v: Vec<f64> = s.split(':').map(|x| x.parse().unwrap()).collect();
+            assert!(v.len() == 3 && v[1] > 0.0 && v[2] >= 0.0, "point {s:?}: x:kappa:error with kappa > 0");
+            (v[0], v[1], v[2])
+        }).collect();
+        assert!(pts.windows(2).all(|w| w[0].0 < w[1].0), "x must increase");
+        let ln = line.ln();
+        let through = |p: (f64, f64, f64), q: (f64, f64, f64)| -> (f64, f64) {
+            let (a, b) = (p.1.ln(), q.1.ln());
+            let x = p.0 + (q.0 - p.0) * (a - ln) / (a - b);
+            let e = (q.0 - p.0) / ((a - b) * (a - b)) * (((ln - b) * p.2 / p.1).powi(2) + ((a - ln) * q.2 / q.1).powi(2)).sqrt();
+            (x, e)
+        };
+        println!("YM-N26 crossover of kappa = {line:.10} (log-linear in x)");
+        for p in &pts {
+            println!("point x = {:.6}  kappa = {:.10} +- {:.10}  {}", p.0, p.1, p.2, if p.1 > line { "above" } else { "at or below" });
+        }
+        let downs: Vec<usize> = (0..pts.len() - 1).filter(|&i| pts[i].1 > line && pts[i + 1].1 <= line).collect();
+        let ups = (0..pts.len() - 1).filter(|&i| pts[i].1 <= line && pts[i + 1].1 > line).count();
+        if pts[0].1 <= line {
+            let (x, e) = through(pts[0], pts[1]);
+            println!("CROSSOVER FIRST_POINT_AT_OR_BELOW: x* <= {:.6}; extrapolation through the first two points (descriptive): x* = {x:.6} +- {e:.6}", pts[0].0);
+        } else if let Some(&i) = downs.first() {
+            let (x, e) = through(pts[i], pts[i + 1]);
+            println!("CROSSOVER BRACKETED between x = {:.6} and {:.6}: x* = {x:.6} +- {e:.6}", pts[i].0, pts[i + 1].0);
+        } else {
+            let m = pts.len();
+            let (x, e) = through(pts[m - 2], pts[m - 1]);
+            let ext = if pts[m - 1].1 < pts[m - 2].1 { format!("x* = {x:.6} +- {e:.6}") } else { "none (kappa does not decrease)".to_string() };
+            println!("CROSSOVER NO_POINT_BELOW: x* > {:.6}; extrapolation through the last two points (descriptive): {ext}", pts[m - 1].0);
+        }
+        if downs.len() + ups > 1 {
+            println!("NOTE the points cross the line {} times; the first downward crossing is reported", downs.len() + ups);
+        }
+    }
+
+    /// YM-N26: the regulator check. Each pair is kappa:error of the new point and of the reference; z = (k1 - k2) /
+    /// sqrt(e1^2 + e2^2); CONSISTENT if every |z| <= 3.
+    pub fn regulator_mode(args: &[String]) {
+        if args.len() < 4 || args.len() % 2 != 0 {
+            usage("dispersion_fit regulator <kappa:error new> <kappa:error reference> [<kappa:error new> <kappa:error reference> ...]");
+        }
+        let pair = |s: &str| -> (f64, f64) {
+            let v: Vec<f64> = s.split(':').map(|x| x.parse().unwrap()).collect();
+            assert!(v.len() == 2 && v[1] >= 0.0, "{s:?}: kappa:error");
+            (v[0], v[1])
+        };
+        let mut all = true;
+        for (i, w) in args[2..].chunks(2).enumerate() {
+            let ((k1, e1), (k2, e2)) = (pair(&w[0]), pair(&w[1]));
+            let comb = (e1 * e1 + e2 * e2).sqrt();
+            let z = (k1 - k2) / comb;
+            all &= z.abs() <= 3.0;
+            println!("comparison {}: {k1:.10} +- {e1:.10} against {k2:.10} +- {e2:.10}: difference {:.10} +- {comb:.10}, z = {z:.4}{}",
+                i + 1, k1 - k2, if z.abs() <= 3.0 { "" } else { "  BEYOND 3" });
+        }
+        println!("REGULATOR {}", if all { "CONSISTENT" } else { "DIFFERS" });
     }
 
     /// Amplitudes A[i][s] of state s in smearing level i for the synthetic streams; invertible.
