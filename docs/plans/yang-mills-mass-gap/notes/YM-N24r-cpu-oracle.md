@@ -10,7 +10,7 @@ compressed-tensor production measurements and no physical gap claim.
 The initial Cartesian polynomial moments, direct six-index merge,
 and angular Casimir method are independent of the prospective
 CUDA producer. The maximum weighted spectral discrepancy with
-the dense Gram is below (10^{-14}), and both deliberate wrong
+the dense Gram is below $10^{-14}$, and both deliberate wrong
 conventions exceed the registered thresholds in every case.
 The same-spatial-section partition comparison and the alternate
 merge axis pass. The eight cases are now sealed. Hold the detailed
@@ -27,10 +27,10 @@ implementation.
   and frozen at `ac3bdacb4` before direct comparison.
 - The second run produced eight finite rows with zero stderr.
   Comparing the two streams gave maximum relative partition
-  error (1.078\times10^{-15}), maximum spectral difference
-  divided by largest eigenvalue (6.616\times10^{-16}), maximum
-  retained fraction difference (3.331\times10^{-16}), and
-  maximum absolute cost difference (1.777\times10^{-15}).
+  error $1.078\times10^{-15}$, maximum spectral difference
+  divided by largest eigenvalue $6.616\times10^{-16}$, maximum
+  retained fraction difference $3.331\times10^{-16}$, and
+  maximum absolute cost difference $1.777\times10^{-15}$.
   All 24 rank decisions agree.
 - SHA-256 of dense arithmetic stream:
   `a2022f54a6f599796132c15e4c4dae4dd5cb23a856b4d9235ae45e7aecbcd7c6`.
