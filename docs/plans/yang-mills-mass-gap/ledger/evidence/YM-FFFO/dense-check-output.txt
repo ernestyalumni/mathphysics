@@ -1,0 +1,340 @@
+YM-FFFO dense check: independent implementation (momentum-space covariance, dense Cholesky, double-double arithmetic)
+lattice: d = 4, periodic, N = 8; block side 2; cube side n' = 2
+momentum-space matrix: K(k)_{mu nu} = (s + eps) delta_{mu nu} - c_mu conj(c_nu), c_mu = exp(i k_mu) - 1, s = sum_mu |c_mu|^2 = sum_mu 4 sin^2(k_mu / 2)
+inverse: K(k)^(-1)_{mu nu} = (delta_{mu nu} + c_mu conj(c_nu) / eps) / (s + eps), checked against K K^(-1) = I and a numerical 4 x 4 inversion
+covariance table: S[mu][nu][r] = Cov(A[x][mu], A[x+r][nu]) = N^(-4) sum_k Re( K(k)^(-1)_{mu nu} exp(-i k.r) )
+
+arithmetic check: max(|sqrt(1/2)^2 - 1/2|, |3 (1/3) - 1|) = 2.465e-32 [pass]
+geometry check: every coarse plaquette vector equals the sum of its four fine plaquette vectors [pass]
+
+-- eps = 1e-4 --
+eps=1e-4 self-check 0: closed-form 4 x 4 inverse, max|K Sigma - I| = 9.593e-28; numerical inverse vs closed form, max deviation times eps = 1.239e-27 [pass]
+eps=1e-4 self-check 1 link ((0,0,0,0),0): max|(Q + eps I) Sigma e_l - e_l| = 9.265e-27 [pass]
+eps=1e-4 self-check 1 link ((3,5,1,7),2): max|(Q + eps I) Sigma e_l - e_l| = 2.049e-27 [pass]
+eps=1e-4 self-check 1 link ((7,7,7,7),3): max|(Q + eps I) Sigma e_l - e_l| = 2.388e-27 [pass]
+eps=1e-4 class 1 x'=(0,0,0,0) self-check 2: dim G = 1020, symmetry (relative) = 8.584e-33, Cholesky ok, residual max|G x - u| = 7.317e-29, |V_G(w.w) - V_G(u.x)| = 1.294e-31, |V_G - V_G(reversed ordering)| = 1.305e-28 [pass]
+eps=1e-4 class 1 x'=(0,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-4 class 2 x'=(1,0,0,0) self-check 2: dim G = 1019, symmetry (relative) = 8.584e-33, Cholesky ok, residual max|G x - u| = 7.669e-29, |V_G(w.w) - V_G(u.x)| = 6.163e-32 [pass]
+eps=1e-4 class 2 x'=(1,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-4 class 3 x'=(1,1,0,0) self-check 2: dim G = 1018, symmetry (relative) = 8.584e-33, Cholesky ok, residual max|G x - u| = 8.340e-29, |V_G(w.w) - V_G(u.x)| = 6.163e-32 [pass]
+eps=1e-4 class 3 x'=(1,1,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.387e-1 [pass]
+eps=1e-4 class 4 x'=(1,1,1,0) self-check 2: dim G = 1017, symmetry (relative) = 8.584e-33, Cholesky ok, residual max|G x - u| = 1.157e-28, |V_G(w.w) - V_G(u.x)| = 4.930e-32 [pass]
+eps=1e-4 class 4 x'=(1,1,1,0) monotonicity: min over P in R of (V_G - V_F) = 2.357e-1 [pass]
+eps=1e-4 class 5 x'=(1,1,1,1) self-check 2: dim G = 1016, symmetry (relative) = 8.584e-33, Cholesky ok, residual max|G x - u| = 8.455e-29, |V_G(w.w) - V_G(u.x)| = 1.233e-32 [pass]
+eps=1e-4 class 5 x'=(1,1,1,1) monotonicity: min over P in R of (V_G - V_F) = 1.657e-1 [pass]
+
+-- eps = 1e-5 --
+eps=1e-5 self-check 0: closed-form 4 x 4 inverse, max|K Sigma - I| = 1.091e-26; numerical inverse vs closed form, max deviation times eps = 1.444e-26 [pass]
+eps=1e-5 self-check 1 link ((0,0,0,0),0): max|(Q + eps I) Sigma e_l - e_l| = 2.601e-26 [pass]
+eps=1e-5 self-check 1 link ((3,5,1,7),2): max|(Q + eps I) Sigma e_l - e_l| = 2.321e-26 [pass]
+eps=1e-5 self-check 1 link ((7,7,7,7),3): max|(Q + eps I) Sigma e_l - e_l| = 3.135e-26 [pass]
+eps=1e-5 class 1 x'=(0,0,0,0) self-check 2: dim G = 1020, symmetry (relative) = 3.434e-33, Cholesky ok, residual max|G x - u| = 1.506e-27, |V_G(w.w) - V_G(u.x)| = 1.294e-31, |V_G - V_G(reversed ordering)| = 1.358e-28 [pass]
+eps=1e-5 class 1 x'=(0,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-5 class 2 x'=(1,0,0,0) self-check 2: dim G = 1019, symmetry (relative) = 3.434e-33, Cholesky ok, residual max|G x - u| = 1.498e-27, |V_G(w.w) - V_G(u.x)| = 8.628e-32 [pass]
+eps=1e-5 class 2 x'=(1,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-5 class 3 x'=(1,1,0,0) self-check 2: dim G = 1018, symmetry (relative) = 3.434e-33, Cholesky ok, residual max|G x - u| = 5.723e-28, |V_G(w.w) - V_G(u.x)| = 1.849e-32 [pass]
+eps=1e-5 class 3 x'=(1,1,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.387e-1 [pass]
+eps=1e-5 class 4 x'=(1,1,1,0) self-check 2: dim G = 1017, symmetry (relative) = 3.434e-33, Cholesky ok, residual max|G x - u| = 1.033e-27, |V_G(w.w) - V_G(u.x)| = 3.698e-32 [pass]
+eps=1e-5 class 4 x'=(1,1,1,0) monotonicity: min over P in R of (V_G - V_F) = 2.357e-1 [pass]
+eps=1e-5 class 5 x'=(1,1,1,1) self-check 2: dim G = 1016, symmetry (relative) = 3.434e-33, Cholesky ok, residual max|G x - u| = 1.070e-27, |V_G(w.w) - V_G(u.x)| = 2.465e-32 [pass]
+eps=1e-5 class 5 x'=(1,1,1,1) monotonicity: min over P in R of (V_G - V_F) = 1.657e-1 [pass]
+
+-- eps = 1e-6 --
+eps=1e-6 self-check 0: closed-form 4 x 4 inverse, max|K Sigma - I| = 1.099e-25; numerical inverse vs closed form, max deviation times eps = 1.432e-25 [pass]
+eps=1e-6 self-check 1 link ((0,0,0,0),0): max|(Q + eps I) Sigma e_l - e_l| = 5.751e-25 [pass]
+eps=1e-6 self-check 1 link ((3,5,1,7),2): max|(Q + eps I) Sigma e_l - e_l| = 1.557e-25 [pass]
+eps=1e-6 self-check 1 link ((7,7,7,7),3): max|(Q + eps I) Sigma e_l - e_l| = 4.470e-25 [pass]
+eps=1e-6 class 1 x'=(0,0,0,0) self-check 2: dim G = 1020, symmetry (relative) = 5.494e-33, Cholesky ok, residual max|G x - u| = 1.341e-26, |V_G(w.w) - V_G(u.x)| = 3.698e-32, |V_G - V_G(reversed ordering)| = 4.891e-26 [pass]
+eps=1e-6 class 1 x'=(0,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-6 class 2 x'=(1,0,0,0) self-check 2: dim G = 1019, symmetry (relative) = 5.494e-33, Cholesky ok, residual max|G x - u| = 6.435e-27, |V_G(w.w) - V_G(u.x)| = 3.698e-32 [pass]
+eps=1e-6 class 2 x'=(1,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-6 class 3 x'=(1,1,0,0) self-check 2: dim G = 1018, symmetry (relative) = 5.494e-33, Cholesky ok, residual max|G x - u| = 1.421e-26, |V_G(w.w) - V_G(u.x)| = 4.930e-32 [pass]
+eps=1e-6 class 3 x'=(1,1,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.387e-1 [pass]
+eps=1e-6 class 4 x'=(1,1,1,0) self-check 2: dim G = 1017, symmetry (relative) = 5.494e-33, Cholesky ok, residual max|G x - u| = 1.065e-26, |V_G(w.w) - V_G(u.x)| = 1.048e-31 [pass]
+eps=1e-6 class 4 x'=(1,1,1,0) monotonicity: min over P in R of (V_G - V_F) = 2.357e-1 [pass]
+eps=1e-6 class 5 x'=(1,1,1,1) self-check 2: dim G = 1016, symmetry (relative) = 5.494e-33, Cholesky ok, residual max|G x - u| = 1.088e-26, |V_G(w.w) - V_G(u.x)| = 1.849e-31 [pass]
+eps=1e-6 class 5 x'=(1,1,1,1) monotonicity: min over P in R of (V_G - V_F) = 1.657e-1 [pass]
+
+-- eps = 1e-14 (extra, not part of the extrapolation) --
+eps=1e-14 self-check 0: closed-form 4 x 4 inverse, max|K Sigma - I| = 1.334e-17; numerical inverse vs closed form, max deviation times eps = 1.294e-17 [pass]
+eps=1e-14 self-check 1 link ((0,0,0,0),0): max|(Q + eps I) Sigma e_l - e_l| = 3.810e-17 [pass]
+eps=1e-14 self-check 1 link ((3,5,1,7),2): max|(Q + eps I) Sigma e_l - e_l| = 9.379e-17 [pass]
+eps=1e-14 self-check 1 link ((7,7,7,7),3): max|(Q + eps I) Sigma e_l - e_l| = 7.624e-17 [pass]
+eps=1e-14 class 1 x'=(0,0,0,0) self-check 2: dim G = 1020, symmetry (relative) = 1.844e-33, Cholesky ok, residual max|G x - u| = 7.251e-19, |V_G(w.w) - V_G(u.x)| = 7.087e-32, |V_G - V_G(reversed ordering)| = 1.264e-19 [pass]
+eps=1e-14 class 1 x'=(0,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-14 class 2 x'=(1,0,0,0) self-check 2: dim G = 1019, symmetry (relative) = 1.844e-33, Cholesky ok, residual max|G x - u| = 1.162e-18, |V_G(w.w) - V_G(u.x)| = 4.930e-32 [pass]
+eps=1e-14 class 2 x'=(1,0,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.388e-1 [pass]
+eps=1e-14 class 3 x'=(1,1,0,0) self-check 2: dim G = 1018, symmetry (relative) = 1.844e-33, Cholesky ok, residual max|G x - u| = 7.549e-19, |V_G(w.w) - V_G(u.x)| = 2.465e-32 [pass]
+eps=1e-14 class 3 x'=(1,1,0,0) monotonicity: min over P in R of (V_G - V_F) = 1.387e-1 [pass]
+eps=1e-14 class 4 x'=(1,1,1,0) self-check 2: dim G = 1017, symmetry (relative) = 1.844e-33, Cholesky ok, residual max|G x - u| = 6.161e-19, |V_G(w.w) - V_G(u.x)| = 2.095e-31 [pass]
+eps=1e-14 class 4 x'=(1,1,1,0) monotonicity: min over P in R of (V_G - V_F) = 2.357e-1 [pass]
+eps=1e-14 class 5 x'=(1,1,1,1) self-check 2: dim G = 1016, symmetry (relative) = 1.844e-33, Cholesky ok, residual max|G x - u| = 1.247e-18, |V_G(w.w) - V_G(u.x)| = 6.163e-32 [pass]
+eps=1e-14 class 5 x'=(1,1,1,1) monotonicity: min over P in R of (V_G - V_F) = 1.657e-1 [pass]
+
+self-check 0 (closed-form 4 x 4 inverse: K Sigma = I, and numerical inversion), all eps: [pass]
+self-check 1 ((Q + eps I) Sigma e_l = e_l to 1e-9, three links), all eps: [pass]
+self-check 2 (G symmetric to 1e-9, Cholesky, residual to 1e-8, second ordering), all eps and classes: [pass]
+
+== class results (sums over P in R) ==
+class 1 x'=(0,0,0,0) |T| = 4
+class 1 x'=(0,0,0,0) |R| = 18
+class 1 x'=(0,0,0,0) sum_VG eps=1e-4 = 1.12585663267e1
+class 1 x'=(0,0,0,0) sum_VG eps=1e-5 = 1.12589725553e1
+class 1 x'=(0,0,0,0) sum_VG eps=1e-6 = 1.12590131807e1
+class 1 x'=(0,0,0,0) sum_VG extrapolated = 1.12590176946e1
+class 1 x'=(0,0,0,0) sum_VG indicator = -2.81764819535e-9
+class 1 x'=(0,0,0,0) sum_VF eps=1e-4 = 8.72022848432e0
+class 1 x'=(0,0,0,0) sum_VF eps=1e-5 = 8.72039499176e0
+class 1 x'=(0,0,0,0) sum_VF eps=1e-6 = 8.72041164292e0
+class 1 x'=(0,0,0,0) sum_VF extrapolated = 8.72041349305e0
+class 1 x'=(0,0,0,0) sum_VF indicator = -4.58888118297e-10
+class 1 x'=(0,0,0,0) sum_(VG-VF) eps=1e-4 = 2.53833784241e0
+class 1 x'=(0,0,0,0) sum_(VG-VF) eps=1e-5 = 2.53857756352e0
+class 1 x'=(0,0,0,0) sum_(VG-VF) eps=1e-6 = 2.53860153775e0
+class 1 x'=(0,0,0,0) sum_(VG-VF) extrapolated = 2.53860420156e0
+class 1 x'=(0,0,0,0) sum_(VG-VF) indicator = -2.35876007705e-9
+class 1 x'=(0,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-4 = 2.25458354887e-1
+class 1 x'=(0,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-5 = 2.25471511815e-1
+class 1 x'=(0,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-6 = 2.25472827593e-1
+class 1 x'=(0,0,0,0) ratio sum_(VG-VF)/sum_VG extrapolated = 2.25472973791e-1
+class 1 x'=(0,0,0,0) ratio sum_(VG-VF)/sum_VG indicator = -9.50539306157e-11
+class 2 x'=(1,0,0,0) |T| = 5
+class 2 x'=(1,0,0,0) |R| = 21
+class 2 x'=(1,0,0,0) sum_VG eps=1e-4 = 1.40783389977e1
+class 2 x'=(1,0,0,0) sum_VG eps=1e-5 = 1.40788796555e1
+class 2 x'=(1,0,0,0) sum_VG eps=1e-6 = 1.40789337251e1
+class 2 x'=(1,0,0,0) sum_VG extrapolated = 1.40789397329e1
+class 2 x'=(1,0,0,0) sum_VG indicator = -4.27951844141e-9
+class 2 x'=(1,0,0,0) sum_VF eps=1e-4 = 8.83741021278e0
+class 2 x'=(1,0,0,0) sum_VF eps=1e-5 = 8.83759093248e0
+class 2 x'=(1,0,0,0) sum_VF eps=1e-6 = 8.83760900496e0
+class 2 x'=(1,0,0,0) sum_VF extrapolated = 8.83761101302e0
+class 2 x'=(1,0,0,0) sum_VF indicator = -5.65118021650e-10
+class 2 x'=(1,0,0,0) sum_(VG-VF) eps=1e-4 = 5.24092878497e0
+class 2 x'=(1,0,0,0) sum_(VG-VF) eps=1e-5 = 5.24128872304e0
+class 2 x'=(1,0,0,0) sum_(VG-VF) eps=1e-6 = 5.24132472019e0
+class 2 x'=(1,0,0,0) sum_(VG-VF) extrapolated = 5.24132871987e0
+class 2 x'=(1,0,0,0) sum_(VG-VF) indicator = -3.71440041976e-9
+class 2 x'=(1,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-4 = 3.72268971915e-1
+class 2 x'=(1,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-5 = 3.72280241843e-1
+class 2 x'=(1,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-6 = 3.72281368924e-1
+class 2 x'=(1,0,0,0) ratio sum_(VG-VF)/sum_VG extrapolated = 3.72281494155e-1
+class 2 x'=(1,0,0,0) ratio sum_(VG-VF)/sum_VG indicator = -9.77697737837e-11
+class 3 x'=(1,1,0,0) |T| = 6
+class 3 x'=(1,1,0,0) |R| = 23
+class 3 x'=(1,1,0,0) sum_VG eps=1e-4 = 1.68980478377e1
+class 3 x'=(1,1,0,0) sum_VG eps=1e-5 = 1.68987803709e1
+class 3 x'=(1,1,0,0) sum_VG eps=1e-6 = 1.68988536311e1
+class 3 x'=(1,1,0,0) sum_VG extrapolated = 1.68988617711e1
+class 3 x'=(1,1,0,0) sum_VG indicator = -7.66398036801e-9
+class 3 x'=(1,1,0,0) sum_VF eps=1e-4 = 9.15040073698e0
+class 3 x'=(1,1,0,0) sum_VF eps=1e-5 = 9.15061934977e0
+class 3 x'=(1,1,0,0) sum_VF eps=1e-6 = 9.15064121186e0
+class 3 x'=(1,1,0,0) sum_VF extrapolated = 9.15064364098e0
+class 3 x'=(1,1,0,0) sum_VF indicator = -8.97637484023e-10
+class 3 x'=(1,1,0,0) sum_(VG-VF) eps=1e-4 = 7.74764710071e0
+class 3 x'=(1,1,0,0) sum_(VG-VF) eps=1e-5 = 7.74816102113e0
+class 3 x'=(1,1,0,0) sum_(VG-VF) eps=1e-6 = 7.74821241926e0
+class 3 x'=(1,1,0,0) sum_(VG-VF) extrapolated = 7.74821813017e0
+class 3 x'=(1,1,0,0) sum_(VG-VF) indicator = -6.76634288399e-9
+class 3 x'=(1,1,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-4 = 4.58493618620e-1
+class 3 x'=(1,1,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-5 = 4.58504155393e-1
+class 3 x'=(1,1,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-6 = 4.58505209193e-1
+class 3 x'=(1,1,0,0) ratio sum_(VG-VF)/sum_VG extrapolated = 4.58505326282e-1
+class 3 x'=(1,1,0,0) ratio sum_(VG-VF)/sum_VG indicator = -1.36635971695e-10
+class 4 x'=(1,1,1,0) |T| = 7
+class 4 x'=(1,1,1,0) |R| = 24
+class 4 x'=(1,1,1,0) sum_VG eps=1e-4 = 1.97175014053e1
+class 4 x'=(1,1,1,0) sum_VG eps=1e-5 = 1.97186555474e1
+class 4 x'=(1,1,1,0) sum_VG eps=1e-6 = 1.97187709831e1
+class 4 x'=(1,1,1,0) sum_VG extrapolated = 1.97187838093e1
+class 4 x'=(1,1,1,0) sum_VG indicator = -2.38880865075e-8
+class 4 x'=(1,1,1,0) sum_VF eps=1e-4 = 9.94797649273e0
+class 4 x'=(1,1,1,0) sum_VF eps=1e-5 = 9.94831913587e0
+class 4 x'=(1,1,1,0) sum_VF eps=1e-6 = 9.94835340245e0
+class 4 x'=(1,1,1,0) sum_VF extrapolated = 9.94835720985e0
+class 4 x'=(1,1,1,0) sum_VF indicator = -2.52631426092e-9
+class 4 x'=(1,1,1,0) sum_(VG-VF) eps=1e-4 = 9.76952491261e0
+class 4 x'=(1,1,1,0) sum_(VG-VF) eps=1e-5 = 9.77033641152e0
+class 4 x'=(1,1,1,0) sum_(VG-VF) eps=1e-6 = 9.77041758064e0
+class 4 x'=(1,1,1,0) sum_(VG-VF) extrapolated = 9.77042659943e0
+class 4 x'=(1,1,1,0) sum_(VG-VF) indicator = -2.13617722466e-8
+class 4 x'=(1,1,1,0) ratio sum_(VG-VF)/sum_VG eps=1e-4 = 4.95474792255e-1
+class 4 x'=(1,1,1,0) ratio sum_(VG-VF)/sum_VG eps=1e-5 = 4.95486945752e-1
+class 4 x'=(1,1,1,0) ratio sum_(VG-VF)/sum_VG eps=1e-6 = 4.95488161459e-1
+class 4 x'=(1,1,1,0) ratio sum_(VG-VF)/sum_VG extrapolated = 4.95488296537e-1
+class 4 x'=(1,1,1,0) ratio sum_(VG-VF)/sum_VG indicator = -3.96125801719e-10
+class 5 x'=(1,1,1,1) |T| = 8
+class 5 x'=(1,1,1,1) |R| = 24
+class 5 x'=(1,1,1,1) sum_VG eps=1e-4 = 1.97181791443e1
+class 5 x'=(1,1,1,1) sum_VG eps=1e-5 = 1.97187233405e1
+class 5 x'=(1,1,1,1) sum_VG eps=1e-6 = 1.97187777626e1
+class 5 x'=(1,1,1,1) sum_VG extrapolated = 1.97187838095e1
+class 5 x'=(1,1,1,1) sum_VG indicator = -2.79768774635e-9
+class 5 x'=(1,1,1,1) sum_VF eps=1e-4 = 1.16874573684e1
+class 5 x'=(1,1,1,1) sum_VF eps=1e-5 = 1.16881258890e1
+class 5 x'=(1,1,1,1) sum_VF eps=1e-6 = 1.16881927479e1
+class 5 x'=(1,1,1,1) sum_VF extrapolated = 1.16882001767e1
+class 5 x'=(1,1,1,1) sum_VF indicator = -7.65919977025e-9
+class 5 x'=(1,1,1,1) sum_(VG-VF) eps=1e-4 = 8.03072177586e0
+class 5 x'=(1,1,1,1) sum_(VG-VF) eps=1e-5 = 8.03059745146e0
+class 5 x'=(1,1,1,1) sum_(VG-VF) eps=1e-6 = 8.03058501465e0
+class 5 x'=(1,1,1,1) sum_(VG-VF) extrapolated = 8.03058363278e0
+class 5 x'=(1,1,1,1) sum_(VG-VF) indicator = 4.86151202390e-9
+class 5 x'=(1,1,1,1) ratio sum_(VG-VF)/sum_VG eps=1e-4 = 4.07275018504e-1
+class 5 x'=(1,1,1,1) ratio sum_(VG-VF)/sum_VG eps=1e-5 = 4.07257473661e-1
+class 5 x'=(1,1,1,1) ratio sum_(VG-VF)/sum_VG eps=1e-6 = 4.07255718957e-1
+class 5 x'=(1,1,1,1) ratio sum_(VG-VF)/sum_VG extrapolated = 4.07255523989e-1
+class 5 x'=(1,1,1,1) ratio sum_(VG-VF)/sum_VG indicator = 2.45143421517e-10
+
+== weighted total (multiplicities 1, 4, 6, 4, 1) ==
+total numerator sum_k m_k sum_P (VG-VF) eps=1e-4 = 1.17096757013e2
+total numerator sum_k m_k sum_P (VG-VF) eps=1e-5 = 1.17104641680e2
+total numerator sum_k m_k sum_P (VG-VF) eps=1e-6 = 1.17105430271e2
+total numerator sum_k m_k sum_P (VG-VF) extrapolated = 1.17105517893e2
+total numerator sum_k m_k sum_P (VG-VF) indicator = -1.38399996022e-7
+total denominator sum_k m_k sum_P VG eps=1e-4 = 2.67548394110e2
+total denominator sum_k m_k sum_P VG eps=1e-5 = 2.67560518933e2
+total denominator sum_k m_k sum_P VG eps=1e-6 = 2.67561731563e2
+total denominator sum_k m_k sum_P VG extrapolated = 2.67561866300e2
+total denominator sum_k m_k sum_P VG indicator = -1.64269637945e-7
+ratio_total eps=1e-4 = 4.37665706806e-1
+ratio_total eps=1e-5 = 4.37675342188e-1
+ratio_total eps=1e-6 = 4.37676305902e-1
+ratio_total extrapolated = 4.37676412982e-1
+ratio_total indicator = -1.95185517084e-10
+ratio_total from the extrapolated numerator and denominator = 4.37676412981e-1
+
+== individual plaquettes ==
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_F eps=1e-4 = 3.90345752729e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_F eps=1e-5 = 3.90353988547e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_F eps=1e-6 = 3.90354812151e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_F extrapolated = 3.90354903663e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_F indicator = -2.53412579473e-11
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_G eps=1e-4 = 5.32462306391e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_G eps=1e-5 = 5.32485380119e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_G eps=1e-6 = 5.32487687657e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_G extrapolated = 5.32487944050e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_G indicator = -1.83143360687e-10
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G eps=1e-4 = 2.66904439912e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G eps=1e-5 = 2.66920739759e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G eps=1e-6 = 2.66922369850e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G extrapolated = 2.66922550971e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G indicator = -1.18217722266e-10
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G from the extrapolated V_F and V_G = 2.66922550970e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_F eps=1e-4 = 6.72679908595e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_F eps=1e-5 = 6.72691188200e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_F eps=1e-6 = 6.72692316183e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_F extrapolated = 6.72692441515e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_F indicator = -2.57988371549e-11
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_G eps=1e-4 = 8.11503108340e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_G eps=1e-5 = 8.11524665642e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_G eps=1e-6 = 8.11526821465e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_G extrapolated = 8.11527061001e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_G indicator = -1.03321311184e-10
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G eps=1e-4 = 1.71069215039e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G eps=1e-5 = 1.71077335441e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G eps=1e-6 = 1.71078147524e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G extrapolated = 1.71078237755e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G indicator = -4.73810245583e-11
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G from the extrapolated V_F and V_G = 1.71078237755e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_F eps=1e-4 = 3.14308881737e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_F eps=1e-5 = 3.14313870183e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_F eps=1e-6 = 3.14314369038e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_F extrapolated = 3.14314424466e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_F indicator = -1.12191947309e-11
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_G eps=1e-4 = 8.21590797679e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_G eps=1e-5 = 8.21613472519e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_G eps=1e-6 = 8.21615740108e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_G extrapolated = 8.21615992062e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_G indicator = -1.16570322765e-10
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G eps=1e-4 = 6.17438653615e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G eps=1e-5 = 6.17443139997e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G eps=1e-6 = 6.17443588658e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G extrapolated = 6.17443638509e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G indicator = -2.54889353737e-11
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G from the extrapolated V_F and V_G = 6.17443638509e-1
+
+== unconditional variance a^T Sigma a of one coarse plaquette flux ==
+unconditional variance plane (0,1) y=(0,0,0,0) eps=1e-4 = 1.36708110335e0
+unconditional variance plane (0,1) y=(0,0,0,0) eps=1e-5 = 1.36711021041e0
+unconditional variance plane (0,1) y=(0,0,0,0) eps=1e-6 = 1.36711312124e0
+unconditional variance plane (0,1) y=(0,0,0,0) extrapolated = 1.36711344466e0
+unconditional variance plane (0,1) y=(0,0,0,0) indicator = -1.35543521338e-10
+unconditional variance plane (2,3) y=(1,2,3,0) eps=1e-4 = 1.36708110335e0
+unconditional variance plane (2,3) y=(1,2,3,0) eps=1e-5 = 1.36711021041e0
+unconditional variance plane (2,3) y=(1,2,3,0) eps=1e-6 = 1.36711312124e0
+unconditional variance plane (2,3) y=(1,2,3,0) extrapolated = 1.36711344466e0
+unconditional variance plane (2,3) y=(1,2,3,0) indicator = -1.35543521338e-10
+
+== extra (not requested): direct evaluation at eps = 1e-14 in double-double arithmetic, and extrapolated minus direct ==
+class 1 x'=(0,0,0,0) sum_VG eps=1e-14 = 1.12590176946e1
+class 1 x'=(0,0,0,0) sum_VG extrapolated minus eps=1e-14 = -2.84189073337e-11
+class 1 x'=(0,0,0,0) sum_VF eps=1e-14 = 8.72041349305e0
+class 1 x'=(0,0,0,0) sum_VF extrapolated minus eps=1e-14 = -4.61686807439e-12
+class 1 x'=(0,0,0,0) sum_(VG-VF) eps=1e-14 = 2.53860420158e0
+class 1 x'=(0,0,0,0) sum_(VG-VF) extrapolated minus eps=1e-14 = -2.38020392593e-11
+class 1 x'=(0,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-14 = 2.25472973792e-1
+class 1 x'=(0,0,0,0) ratio sum_(VG-VF)/sum_VG extrapolated minus eps=1e-14 = -9.58794425787e-13
+class 2 x'=(1,0,0,0) sum_VG eps=1e-14 = 1.40789397329e1
+class 2 x'=(1,0,0,0) sum_VG extrapolated minus eps=1e-14 = -4.31722034959e-11
+class 2 x'=(1,0,0,0) sum_VF eps=1e-14 = 8.83761101302e0
+class 2 x'=(1,0,0,0) sum_VF extrapolated minus eps=1e-14 = -5.68837860837e-12
+class 2 x'=(1,0,0,0) sum_(VG-VF) eps=1e-14 = 5.24132871991e0
+class 2 x'=(1,0,0,0) sum_(VG-VF) extrapolated minus eps=1e-14 = -3.74838248875e-11
+class 2 x'=(1,0,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-14 = 3.72281494156e-1
+class 2 x'=(1,0,0,0) ratio sum_(VG-VF)/sum_VG extrapolated minus eps=1e-14 = -9.86441620192e-13
+class 3 x'=(1,1,0,0) sum_VG eps=1e-14 = 1.68988617712e1
+class 3 x'=(1,1,0,0) sum_VG extrapolated minus eps=1e-14 = -7.73435250080e-11
+class 3 x'=(1,1,0,0) sum_VF eps=1e-14 = 9.15064364099e0
+class 3 x'=(1,1,0,0) sum_VF extrapolated minus eps=1e-14 = -9.04318242874e-12
+class 3 x'=(1,1,0,0) sum_(VG-VF) eps=1e-14 = 7.74821813024e0
+class 3 x'=(1,1,0,0) sum_(VG-VF) extrapolated minus eps=1e-14 = -6.83003425793e-11
+class 3 x'=(1,1,0,0) ratio sum_(VG-VF)/sum_VG eps=1e-14 = 4.58505326283e-1
+class 3 x'=(1,1,0,0) ratio sum_(VG-VF)/sum_VG extrapolated minus eps=1e-14 = -1.37919688929e-12
+class 4 x'=(1,1,1,0) sum_VG eps=1e-14 = 1.97187838095e1
+class 4 x'=(1,1,1,0) sum_VG extrapolated minus eps=1e-14 = -2.41230148328e-10
+class 4 x'=(1,1,1,0) sum_VF eps=1e-14 = 9.94835720988e0
+class 4 x'=(1,1,1,0) sum_VF extrapolated minus eps=1e-14 = -2.54825251698e-11
+class 4 x'=(1,1,1,0) sum_(VG-VF) eps=1e-14 = 9.77042659964e0
+class 4 x'=(1,1,1,0) sum_(VG-VF) extrapolated minus eps=1e-14 = -2.15747623159e-10
+class 4 x'=(1,1,1,0) ratio sum_(VG-VF)/sum_VG eps=1e-14 = 4.95488296541e-1
+class 4 x'=(1,1,1,0) ratio sum_(VG-VF)/sum_VG extrapolated minus eps=1e-14 = -4.00103214541e-12
+class 5 x'=(1,1,1,1) sum_VG eps=1e-14 = 1.97187838095e1
+class 5 x'=(1,1,1,1) sum_VG extrapolated minus eps=1e-14 = -2.82019591344e-11
+class 5 x'=(1,1,1,1) sum_VF eps=1e-14 = 1.16882001768e1
+class 5 x'=(1,1,1,1) sum_VF extrapolated minus eps=1e-14 = -7.73003025419e-11
+class 5 x'=(1,1,1,1) sum_(VG-VF) eps=1e-14 = 8.03058363273e0
+class 5 x'=(1,1,1,1) sum_(VG-VF) extrapolated minus eps=1e-14 = 4.90983434075e-11
+class 5 x'=(1,1,1,1) ratio sum_(VG-VF)/sum_VG eps=1e-14 = 4.07255523987e-1
+class 5 x'=(1,1,1,1) ratio sum_(VG-VF)/sum_VG extrapolated minus eps=1e-14 = 2.47450695529e-12
+total numerator sum_k m_k sum_P (VG-VF) eps=1e-14 = 1.17105517894e2
+total numerator sum_k m_k sum_P (VG-VF) extrapolated minus eps=1e-14 = -1.39743154351e-9
+total denominator sum_k m_k sum_P VG eps=1e-14 = 2.67561866301e2
+total denominator sum_k m_k sum_P VG extrapolated minus eps=1e-14 = -1.65829142381e-9
+ratio_total eps=1e-14 = 4.37676412983e-1
+ratio_total extrapolated minus eps=1e-14 = -1.97098855250e-12
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_F eps=1e-14 = 3.90354903663e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_F extrapolated minus eps=1e-14 = -2.55065482543e-13
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_G eps=1e-14 = 5.32487944052e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) V_G extrapolated minus eps=1e-14 = -1.84755953141e-12
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G eps=1e-14 = 2.66922550972e-1
+plaquette (i) x'=(0,0,0,0) plane (0,1) y=(3,0,0,0) 1-V_F/V_G extrapolated minus eps=1e-14 = -1.19243350432e-12
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_F eps=1e-14 = 6.72692441515e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_F extrapolated minus eps=1e-14 = -2.59347047312e-13
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_G eps=1e-14 = 8.11527061002e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) V_G extrapolated minus eps=1e-14 = -1.04135661884e-12
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G eps=1e-14 = 1.71078237755e-1
+plaquette (ii) x'=(0,0,0,0) plane (0,1) y=(0,0,0,0) 1-V_F/V_G extrapolated minus eps=1e-14 = -4.77765278106e-13
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_F eps=1e-14 = 3.14314424466e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_F extrapolated minus eps=1e-14 = -1.12773880734e-13
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_G eps=1e-14 = 8.21615992063e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) V_G extrapolated minus eps=1e-14 = -1.17507423558e-12
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G eps=1e-14 = 6.17443638509e-1
+plaquette (iii) x'=(1,1,1,1) plane (0,1) y=(1,1,1,1) 1-V_F/V_G extrapolated minus eps=1e-14 = -2.57000740426e-13
+unconditional variance plane (0,1) y=(0,0,0,0) eps=1e-14 = 1.36711344467e0
+unconditional variance plane (0,1) y=(0,0,0,0) extrapolated minus eps=1e-14 = -1.36606855575e-12
+unconditional variance plane (2,3) y=(1,2,3,0) eps=1e-14 = 1.36711344467e0
+unconditional variance plane (2,3) y=(1,2,3,0) extrapolated minus eps=1e-14 = -1.36610390074e-12
+
+run time (seconds) = 33.2
