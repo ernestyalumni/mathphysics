@@ -1,0 +1,30 @@
+YM-AXP: windows of the two-dimensional control and the bound of the layer recursion
+
+## A. Shapes, q = n'/2 = 1, ..., 64
+  [pass] aligned class: R = box (q+1)^2 without one corner, I = box q^2; one shift: R = box (q+1)^2, I = box q^2; two shifts: R = box (q+1)^2, I = box q^2 without one corner
+  [pass] |R| = q^2 + 2q, (q+1)^2, (q+1)^2, (q+1)^2 and |C| = 2q, 2q+1, 2q+1, 2q+2 for the four classes
+  [pass] fraction of cut plaquettes 20/35, 0.36364, 0.05970 at n' = 4, 8, 64, as in YM-AX1
+
+## B. The bound delta = 1 - (product of kept fractions), by class
+  uniform in the coupling (rho_s <= 1/(s-1)); closed form 1 - K K, 1 - K K, 1 - K K K' with K = S2(q-1)/S2(q), K' = S2(q-2)/S2(q-1)
+    n' =    4: aligned 0.96000, one shift 0.96000, two shifts 1.00000; n' x largest = 4.000
+    n' =    8: aligned 0.78222, one shift 0.78222, two shifts 0.92222; n' x largest = 7.378
+    n' =   16: aligned 0.52903, one shift 0.52903, two shifts 0.69387; n' x largest = 11.102
+    n' =   32: aligned 0.31296, one shift 0.31296, two shifts 0.43763; n' x largest = 14.004
+    n' =   64: aligned 0.17101, one shift 0.17101, two shifts 0.24749; n' x largest = 15.840
+    n' =  128: aligned 0.08949, one shift 0.08949, two shifts 0.13184; n' x largest = 16.875
+    n' =  256: aligned 0.04579, one shift 0.04579, two shifts 0.06807; n' x largest = 17.426
+    n' = 1024: aligned 0.01165, one shift 0.01165, two shifts 0.01744; n' x largest = 17.854
+  [pass] the recursion with rho_s = 1/(s-1) reproduces the closed form
+  [pass] n' times the uniform bound is below 18 for n' = 4, ..., 1024
+  [pass] n' times the uniform bound is below 18 for every even n' from 4 to 8192
+
+  with the correlation of the coupling, largest class; columns n' = 4, 8, 16, 32, 64, 128; entries n' x delta
+    tau =        1/2:   4.000   5.000   5.500   5.750   5.875   5.938
+    tau =       9/10:   4.000   5.443   5.541   5.751   5.875   5.938
+    tau =     99/100:   4.000   7.314   9.058   6.636   6.020   5.953
+    tau =   999/1000:   4.000   7.377  11.071  13.266   9.754   6.648
+    tau = 9999/10000:   4.000   7.378  11.102  13.996  15.680  14.597
+  [pass] the bound at a given coupling never exceeds the uniform one
+
+Summary: 7 passed, 0 failed
