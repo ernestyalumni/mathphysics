@@ -1,0 +1,8 @@
+222c222
+< GATE G3 passes (upper end >= 0.0019)
+---
+> GATE G3 passes (upper end >= 0)
+276c276
+< GATE G3 passes (upper end >= 0.0019)
+---
+> GATE G3 passes (upper end >= 0.0015)

@@ -1,0 +1,7 @@
+desktop/n25-9250000001-disp.tsv: 187 complete bins of 100 measurements, 8 jackknife bins of 23
+desktop/n25-9250000002-disp.tsv: 188 complete bins of 100 measurements, 8 jackknife bins of 23
+desktop/n25-9250000003-disp.tsv: 187 complete bins of 100 measurements, 8 jackknife bins of 23
+desktop/n25-9250000004-disp.tsv: 188 complete bins of 100 measurements, 8 jackknife bins of 23
+laptop/n25-9250000011-disp.tsv: 324 complete bins of 100 measurements, 8 jackknife bins of 40
+laptop/n25-9250000012-disp.tsv: 321 complete bins of 100 measurements, 8 jackknife bins of 40
+w1iii default wall=44.07 s rss=46848 kB

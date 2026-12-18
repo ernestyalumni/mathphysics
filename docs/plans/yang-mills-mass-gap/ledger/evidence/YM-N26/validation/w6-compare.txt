@@ -1,0 +1,6 @@
+W6 comparison of kappa 4 8 w6-disp.tsv (default) and kappa 4 8 w6-disp.tsv 2,3,4 0
+VARIANT t*=2 and t*=3 lines with their parts: 48 lines in each
+identical
+class rows: 51 in each
+identical after removing the third t-used column
+1lvl marks: 0 and 0

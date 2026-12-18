@@ -1,0 +1,21 @@
+== n=6 L=12 m0=1.200000000000 ET=1.229640816961 mE=1.800000000000
+YM-N25 prediction: L=12 n=6; continuum dispersion from m0 = 1.2, E_T = 1.229640816961; mE = 1.8
+M0: kappa = 0.0383976854
+MA: kappa = 0.0513365889
+MB: kappa = 0.0892764652
+== n=7 L=14 m0=1.028571428571 ET=1.053977843110 mE=1.542857142857
+YM-N25 prediction: L=14 n=7; continuum dispersion from m0 = 1.028571428571, E_T = 1.05397784311; mE = 1.542857142857
+M0: kappa = 0.0383979038
+MA: kappa = 0.0513374934
+MB: kappa = 0.0767767599
+== n=8 L=16 m0=0.900000000000 ET=0.922230612721 mE=1.350000000000
+YM-N25 prediction: L=16 n=8; continuum dispersion from m0 = 0.9, E_T = 0.922230612721; mE = 1.35
+M0: kappa = 0.0383979164
+MA: kappa = 0.0513375686
+MB: kappa = 0.0694547381
+n=7 M0: 0.0383979038 against n=6 0.0383976854 relative 5.69e-06
+n=7 MA: 0.0513374934 against n=6 0.0513365889 relative 1.76e-05
+n=7 MB: 0.0767767599 against n=6 0.0892764652 relative -1.40e-01
+n=8 M0: 0.0383979164 against n=6 0.0383976854 relative 6.02e-06
+n=8 MA: 0.0513375686 against n=6 0.0513365889 relative 1.91e-05
+n=8 MB: 0.0694547381 against n=6 0.0892764652 relative -2.22e-01

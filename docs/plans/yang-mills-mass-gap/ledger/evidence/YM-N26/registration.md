@@ -303,3 +303,28 @@ Grok writes an independent generalization of its N25 reducer from `BRIEF-second-
 - **Models.** The model constants are not measured (N25 section 5.3, from memory, unverified).
 - **One regulator check, at one x.** The comparison at (c) tests the lattice spacing at x ≈ 2.05 only, not at the crossover.
 - **Not a certificate.** A certified seed needs an upper bound on κ, which this method cannot give.
+
+## Addendum A (December 18, 2026, after the CPU validation, before any production stream)
+
+**A1. No change of code or procedure.** The validation found nothing to fix. The sources are those of the registration commit `9c49a95e3`: `dispersion_fit.rs` SHA-256 `120e4dbc…16ed3da2`, `dispersion_scan.rs` `2fa25912…5fd66c`. Binary digests: `validation/BINARIES.sha256`; stream digests: `validation/STREAMS.sha256`.
+
+**A2. Seed band.** The content search of the program's private run folders (every text file under 5 MB, archives, videos and PDFs excluded) and of the coordination state folder finished at 23:38 UTC: no occurrence of 9260000000–9260000999. The band stands.
+
+**A3. Validation results.** Every expectation of section 11 was registered at `9c49a95e3` before the run (desktop CPU, one core at nice 19, 23:34–23:40 UTC). Outputs are in `validation/`.
+
+| # | result |
+|---|---|
+| W0 | pass: `selftest` output byte-identical to N25's `v0-selftest.txt` (0 failures); `ym_n23_free_kappa` output identical to N25's `v0b-n23-free-kappa.txt`, its N = 1 column equal to S2 at z = 2..10 in all seven printed digits (`w0-selftest.txt`, `w0b-n23-free-kappa.txt`) |
+| W1 | pass, all five parts (`w1-results.txt`): (i) streams `6cfe8bd8…` and `11d205e3…` from both builds; (ii) old-mode output identical; (iii) `kappa 6 8` on N25's six production streams byte-identical to N25's `production/reduction-kappa.txt`, also with the explicit defaults `2,3 0.0019`; (iv) N25's V3 and V4 streams reproduced (`f6c71114…`, `6a3e660a…`) and their `kappa` outputs byte-identical to N25's; (v) `predict` identical |
+| W2 | pass: 157 rows at L = 14 and 211 at L = 16; largest deviation of E_t (t = 0..4) from its set value 1.1·10⁻⁹, jackknife errors 0, t′ = t* everywhere. κ(M0) = 2.5786239568 (t* = 2) and 2.5786239595 (t* = 3) against 2.578623958259, relative 5.7·10⁻¹⁰ and 4.8·10⁻¹⁰; 1.7720915873 and 1.7720915898 against 1.772091588663, relative 7.7·10⁻¹⁰ and 6.4·10⁻¹⁰. ESTIMATE_ABOVE_1/45 (`w2-14-kappa.txt`, `w2-16-kappa.txt`) |
+| W3 | pass: at (a), (b) and (c) the stream path equals `predict` for M0, MA and MB at every t* (2, 3; and 4 at (c)); the largest relative deviation is 2.0·10⁻⁹, all others 0 at ten decimals (`w3-*-kappa.txt`, `w3-*-predict.txt`) |
+| W4 | pass: κ(M0) at n = 7 and 8 differs from n = 6 by 5.7·10⁻⁶ and 6.0·10⁻⁶ relative, κ(MA) by 1.8·10⁻⁵ and 1.9·10⁻⁵ (limit 10⁻⁴). n = 7 and 8 agree with each other to 2·10⁻⁶; the common offset from n = 6 is the zone edge, where min(k, L − k) = 6 has one value of k at L = 12 and two at L ≥ 14. MB differs by −14% and −22%, as expected from the lattice dispersion (`w4-scale-invariance.txt`) |
+| W5 | pass: all 42 parts (21 at (a), L = 14; 21 at (c), L = 16), MA and MB, equal the awk direct sums in all seven printed digits, including the two- and three-flux strings (`w5-compare.txt`, `w5-a-awk.txt`, `w5-c-awk.txt`) |
+| W6 | pass: 20 bins of 8³ × 16 at β = 2.3235 (3.4 min); both invocations parse; G2 passes at t* = 2, 3, 4 (anchors t′ = 1 for the 0⁺⁺, 2 or 3 for the torelon); the 48 lines of the t* = 2 and 3 variants with their parts are identical between the two invocations, and the 51 class rows are identical once the third t′ column is removed; `GATE G3 passes (upper end >= 0)` (`w6-*.txt`). Descriptive: κ(M0, 2) = 0.73 ± 0.04 at x = 1.37; the E⁺⁺ is not usable in so short a run |
+| W7 | pass: x* = 2.216804 ± 0.006820 (bracketed); NO_POINT_BELOW with extrapolation 2.744682 ± 0.086191; z = 0.7452 and 0.8162, CONSISTENT; z = −3.9868, DIFFERS; all equal to the registered values (`w7-crossover-regulator.txt`) |
+| W8 | pass: the outputs with and without the explicit G3 bound differ only in the G3 line (`w8-g3-diff.txt`) |
+| W9 | recorded: the CPU fixture `dispersion_scan 4 8 2.4108 50 20 1 9260000099 10 fixture-cpu cpu epp` has SHA-256 `4e669d09e896d0e2ba2657441c9ed56e32a34f016a26217389b05815e164a3a4` (`w9-fixture-cpu.sha256`). N25's GPU fixture on the desktop differed from its CPU reference (informational there too) |
+
+**A4. The registered predictions through the crossover mode** (a computation on the predicted κ at (a) and (b) with zero error and N25's measured values; no N26 data). For 1/45: x*_M0 = 2.204751, x*_MA = 2.240068; for 1/80: 2.362104 and 2.383394; all bracketed between n = 6 and n = 7. They agree with the hand values of section 10 (2.20, 2.24, 2.36, 2.38).
+
+**A5. Ready for production.** The second reducer is to be written from `BRIEF-second-reducer.md` and frozen before any N26 stream is read; then section 9.

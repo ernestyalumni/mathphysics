@@ -1,0 +1,1 @@
+w6-disp.tsv: 20 complete bins of 100 measurements, 8 jackknife bins of 2

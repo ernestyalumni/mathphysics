@@ -1,0 +1,28 @@
+YM-N25 prediction: L=14 n=7; continuum dispersion from m0 = 1.1315, E_T = 1.53472; mE = 1.8959
+M0: kappa = 0.0112192426
+    g(n) part: 0++ band, measured                                   5.137912e-3
+    g(n) part: torelon band, measured (x3 directions)               4.843273e-4
+    g(n) part: E++ at rest, measured (2 states)                     3.446495e-6
+MA: kappa = 0.0120916793
+    g(n) part: 0++ band, measured                                   5.137912e-3
+    g(n) part: torelon band, measured (x3 directions)               4.843273e-4
+    g(n) part: E++ at rest, measured (2 states)                     3.446495e-6
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 5.169742e-6
+    g(n) part: 2++ moving, model (5 states per momentum)            2.338324e-4
+    g(n) part: 0++* tower, model                                    2.670137e-5
+    g(n) part: 0-+ tower, model                                     1.466145e-5
+    g(n) part: excited strings, model (x3 directions)               1.359091e-4
+    g(n) part: two-flux strings, model (3 sectors)                  3.846434e-6
+    g(n) part: three-flux string, model                             3.304392e-8
+MB: kappa = 0.0153622956
+    g(n) part: 0++ band, measured                                   5.137912e-3
+    g(n) part: torelon band, measured (x3 directions)               4.843273e-4
+    g(n) part: E++ at rest, measured (2 states)                     3.446495e-6
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 5.169742e-6
+    g(n) part: 2++ moving, model (5 states per momentum)            9.026154e-4
+    g(n) part: 0++* tower, model                                    2.988531e-4
+    g(n) part: 0-+ tower, model                                     2.988531e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   1.174867e-4
+    g(n) part: excited strings, model (x3 directions)               4.216474e-4
+    g(n) part: two-flux strings, model (3 sectors)                  1.069251e-5
+    g(n) part: three-flux string, model                             1.436289e-7

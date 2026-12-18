@@ -12,4 +12,4 @@ With the N25 instrument (`dispersion_scan ... epp`, `dispersion_fit kappa`), gen
 
 ## State
 
-December 18, 23:35 UTC: registration written; validation next.
+December 18, 23:45 UTC: registration committed (9c49a95e3) before any N26 stream; validation W0-W9 passed (addendum A); brief for Grok written. Next: Grok's reducer, then production by the PI (7.0 GPU-hours, registration section 9).

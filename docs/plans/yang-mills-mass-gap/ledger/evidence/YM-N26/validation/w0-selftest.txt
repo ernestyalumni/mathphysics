@@ -1,0 +1,18 @@
+PASS S1 two-color partitions: [1.0, 2.0, 5.0, 10.0, 20.0, 36.0, 65.0, 110.0, 185.0, 300.0]
+PASS S2 free boson z = 2: N=1 3.746400e-1 closed form 3.746400e-1
+PASS S2 free boson z = 3: N=1 1.556010e-1 closed form 1.556010e-1
+PASS S2 free boson z = 4: N=1 6.384160e-2 closed form 6.384160e-2
+PASS S2 free boson z = 5: N=1 2.577978e-2 closed form 2.577978e-2
+PASS S2 free boson z = 6: N=1 1.027038e-2 closed form 1.027038e-2
+PASS S2 free boson z = 7: N=1 4.048394e-3 closed form 4.048394e-3
+PASS S2 free boson z = 8: N=1 1.582625e-3 closed form 1.582625e-3
+PASS S2 free boson z = 9: N=1 6.146402e-4 closed form 6.146402e-4
+PASS S2 free boson z = 10: N=1 2.374442e-4 closed form 2.374442e-4
+PASS S3 purity identity: 0.331666355487941 against 0.331666355487941
+PASS S4 sigma round trip E_T = 0.8: sigma = 0.07433434, E = 0.800000000000000
+PASS S4 sigma round trip E_T = 1.3115: sigma = 0.11680555, E = 1.311500000000000
+PASS S4 sigma round trip E_T = 2: sigma = 0.17409745, E = 2.000000000000000
+PASS S5 rest energy: 1 1
+PASS S5 momentum (0,0,1): continuum 1.128785044997, lattice 1.106366058467
+PASS S6 flux sectors: two-flux 432 three-flux 144
+selftest: 0 failures

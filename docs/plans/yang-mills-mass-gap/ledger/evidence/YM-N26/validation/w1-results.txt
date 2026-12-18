@@ -1,0 +1,17 @@
+YM-N26 validation W1 (old invocations), December 18, 2026, 23:34-23:36 UTC, desktop CPU, one core at nice 19.
+N25 build = binaries from the N25 tip 57903b511; new build = binaries from the N26 registration 9c49a95e3 (BINARIES.sha256).
+
+(i)   dispersion_scan 4 8 2.0 20 40 2 9250000901 10 <prefix> cpu [epp], N25 and new builds:
+      plain streams 6cfe8bd8... (both builds; N25 V1 digest), epp streams 11d205e3... (both builds; N25 V1 digest).
+      The dispersion_scan source is unchanged (2fa25912...5fd66c) and the two binaries are identical (c0fc7b62...).
+(ii)  dispersion_fit 2 4 <plain stream> and <epp stream>, N25 and new builds: identical standard output (07464d3a...),
+      equal to N25's v2-new-fit.txt and v2-new-fit-epp.txt without their first line (the stderr line those files captured).
+(iii) dispersion_fit kappa 6 8 <the six N25 production streams>, new build: standard output byte-identical to
+      ledger/evidence/YM-N25/production/reduction-kappa.txt (488e5912...); the same with the explicit defaults
+      `2,3 0.0019`: identical. 44 s on one core, 47 MB resident. Bin counts in w1iii-bins.txt (as in N25's reduction).
+(iv)  dispersion_fit synth template12-disp.tsv v3-disp.tsv flat 1.0 1.2 1.5 16 and ... v4-disp.tsv cont 1.17 1.32 1.80 16,
+      new build: digests f6c71114... and 6a3e660a... (N25's V3 and V4); kappa 6 8 on each: byte-identical to N25's
+      v3-kappa.txt (12ca96d6...) and v4-kappa.txt (abbf9b86...).
+(v)   dispersion_fit predict template12-disp.tsv 6 1.17 1.32 1.80, new build: identical to N25's v4-predict.txt (a333535a...).
+
+Digests of the new outputs: w1-outputs.sha256. All five parts pass.

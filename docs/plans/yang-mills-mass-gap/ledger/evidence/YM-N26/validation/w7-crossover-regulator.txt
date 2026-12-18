@@ -1,0 +1,14 @@
+YM-N26 crossover of kappa = 0.0222222222 (log-linear in x)
+point x = 2.050000  kappa = 0.0400000000 +- 0.0010000000  above
+point x = 2.391667  kappa = 0.0120000000 +- 0.0005000000  at or below
+point x = 2.733333  kappa = 0.0040000000 +- 0.0003000000  at or below
+CROSSOVER BRACKETED between x = 2.050000 and 2.391667: x* = 2.216804 +- 0.006820
+YM-N26 crossover of kappa = 0.0222222222 (log-linear in x)
+point x = 2.050000  kappa = 0.0400000000 +- 0.0010000000  above
+point x = 2.390000  kappa = 0.0300000000 +- 0.0010000000  above
+CROSSOVER NO_POINT_BELOW: x* > 2.390000; extrapolation through the last two points (descriptive): x* = 2.744682 +- 0.086191
+comparison 1: 0.0410000000 +- 0.0023000000 against 0.0391000000 +- 0.0011000000: difference 0.0019000000 +- 0.0025495098, z = 0.7452
+comparison 2: 0.0500000000 +- 0.0025000000 against 0.0477000000 +- 0.0013000000: difference 0.0023000000 +- 0.0028178006, z = 0.8162
+REGULATOR CONSISTENT
+comparison 1: 0.0300000000 +- 0.0020000000 against 0.0391000000 +- 0.0011000000: difference -0.0091000000 +- 0.0022825424, z = -3.9868  BEYOND 3
+REGULATOR DIFFERS
