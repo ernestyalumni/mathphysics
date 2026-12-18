@@ -230,10 +230,10 @@ fn run(args: &[String]) {
     let warm: u32 = args[4].parse().unwrap();
     let draws: u32 = args[5].parse().unwrap();
     let stride: u32 = args[6].parse().unwrap();
-    // N20/N20b/N21: n=6 at 2.3898; N22 G6: n=6 at 2.3235; n=8 at 2.4734; Haar uses 0.
+    // N20/N20b/N21: n=6 at 2.3898; N22 G6: n=6 at 2.3235; n=8 at 2.4734; N22c G8: n=8 at 2.4108; Haar uses 0.
     assert!(
         (n == 6 && [0., 2.3898, 2.3235].contains(&beta))
-            || (n == 8 && [0., 2.4734].contains(&beta))
+            || (n == 8 && [0., 2.4734, 2.4108].contains(&beta))
     );
     assert!(draws > 0 && stride > 0);
     let shape = [2 * n, 2 * n, 2 * n, n];
