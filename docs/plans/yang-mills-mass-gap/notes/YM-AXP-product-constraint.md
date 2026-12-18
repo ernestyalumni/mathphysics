@@ -57,7 +57,7 @@ $$\mathbb E z_L=\frac{\ell+zj\ell'}{1+zr},\quad\mathbb E z_{L'}=\frac{\ell'+zj\e
 $$\operatorname{Cov}=\frac{zj(1-\ell^2)(1-\ell'^2)}{(1+zr)^2},\qquad\operatorname{Var}z_L=\frac{(1-\ell^2)(1-j^2\ell'^2)}{(1+zr)^2},\qquad\operatorname{Var}z_{L'}=\frac{(1-\ell'^2)(1-j^2\ell^2)}{(1+zr)^2},$$
 so the correlation coefficient is $z\,j\,\big[(1-\ell^2)(1-\ell'^2)/((1-j^2\ell'^2)(1-j^2\ell^2))\big]^{1/2}$. Its absolute value does not depend on $z$, and with $m=e^{-t}$ it is $\varrho(L,J,L')$. The inequality is $\sinh(\alpha t)/\sinh(\beta t)\le\alpha/\beta$ for $0<\alpha\le\beta$, by convexity of $\sinh$. $\square$
 
-Readings. For $J=\emptyset$ the two parities determine each other and $\varrho=1$. For $t\to\infty$ (parities carry no information) $\varrho\to0$ exponentially. For $t\to0$ (flips are rare) $\varrho\to\lvert L\rvert/(\lvert J\rvert+\lvert L\rvert)$ when $\lvert L\rvert=\lvert L'\rvert$: a single flip in the window is in one end or in the other, and that exclusion is the whole correlation.
+Readings. For $J=\emptyset$ the two parities determine each other and $\varrho=1$. For $t\to\infty$ (parities carry no information) $\varrho\to0$ exponentially, if $J$ is not empty. For $t\to0$ (flips are rare) $\varrho\to\lvert L\rvert/(\lvert J\rvert+\lvert L\rvert)$ when $\lvert L\rvert=\lvert L'\rvert$: a single flip in the window is in one end or in the other, and that exclusion is the whole correlation.
 
 ### E4. The layer recursion and boxes
 
@@ -105,7 +105,7 @@ Values of $n'$ times the bound (section B of the program), with $\varrho_s\le1/(
 | $\tau=9999/10000$ | 4.000 | 7.378 | 11.102 | 13.996 | 15.680 | 14.597 |
 | linear class, largest of five couplings (computed, YM-AX1) | 2.041 | 2.740 | 3.254 | 3.536 | 3.496 | 2.626 |
 
-- The bound is nontrivial from $n'=8$ and is about three to six times the computed supremum on linear functions (2.7 at $n'=8$, 6.4 at $n'=128$). The loss has three sources: (1) discards the factor of the hidden variables (at $\tau=1/2$ the one-cell ratio is $0.06$); two directions are treated separately; and the corner is paid as a full layer.
+- The bound is below one from $n'=6$ ($191/196$ there; corrected after the Codex review), of useful size from $n'=8$, and is about three to six times the computed supremum on linear functions (2.7 at $n'=8$, 6.4 at $n'=128$). The loss has three sources: (1) discards the factor of the hidden variables (at $\tau=1/2$ the one-cell ratio is $0.06$); two directions are treated separately; and the corner is paid as a full layer.
 - For frequent flips ($\varrho_s\to0$) the bound tends to $6/n'$, the fraction of removed layers. Theorem A of YM-AX1, which keeps the one-cell factor, is a statement about independent cells and does not apply to the control: its Lemma 1 fails there for functions of high degree at every coupling (E6), although the effect found in one dimension is weak in two.
 - **In a tower** (YM-AX1, E1): $\bar\rho_j^{\,2}\le18/n'_j$ is the hypothesis used there, with $C b=18$.
 
@@ -168,6 +168,10 @@ Then ($\bar{\mathrm X}$) holds with $\bar\rho\le\varepsilon+\sqrt\delta$.
 
 *Proof.* $F-\Pi_{\mathcal G}F=g+h$ with $g=F-\Pi_{\mathcal G''}F$ and $h=(\Pi_{\mathcal G''}-\Pi_{\mathcal G})F$, orthogonal. So $\lVert\Pi_{\mathcal F}(F-\Pi_{\mathcal G}F)\rVert\le\lVert\Pi_{\mathcal F}g\rVert+\lVert h\rVert$, and by the triangle inequality in $\ell^2$ over $x'$, with $\sum\lVert g\rVert^2\le\sum\lVert F-\Pi_{\mathcal G}F\rVert^2$, the left side of ($\bar{\mathrm X}$) is at most $(\varepsilon+\sqrt\delta)^2\sum_{x'}\lVert F-\Pi_{\mathcal G}F\rVert^2$. $\square$
 
+**Sharper form** (from the Codex review of this note, whose pin is on the tracker; added afterwards and checked by me). In the direct sum over the cubes, $g\perp h$, and a unit vector $y$ in the range of $\bigoplus\Pi_{\mathcal F}$ has component at most $\varepsilon$ along $g$; so $\langle y,g+h\rangle\le a\lVert g\rVert+\sqrt{1-a^2}\,\lVert h\rVert$ with $a\le\varepsilon$, and
+$$\bar\rho\le\varepsilon\sqrt{1-\delta}+\sqrt{1-\varepsilon^2}\,\sqrt\delta=\sin\big(\arcsin\varepsilon+\arcsin\sqrt\delta\big)\quad\text{if }\varepsilon^2+\delta\le1,\qquad\bar\rho\le1\ \text{otherwise}.$$
+The bound is below one exactly when $\varepsilon^2+\delta<1$.
+
 - **(S), screening across a collar.** It is hypothesis (X) for a different pair: the fine exterior of the cube against the coarse links well inside it, given all other coarse links. The per-cube constant of (X) is of order one because of the cut plaquettes at the surface (YM-HEX7b, E3; YM-AX1, E4); in (S) those are part of the conditioning. In the control (S) holds with $\varepsilon=0$ for a collar of one block; that is (1). In a Gaussian block-spin model the fine field is a linear image of the coarse field plus an independent fluctuation, both with kernels that decay exponentially on the scale of a block, so $\varepsilon$ is expected to decrease exponentially with the collar (not computed).
 - **(D), a layer property of the coarse law.** It involves one law and coarse heat baths on two concentric cubes: the averaged conditional variance given the exterior of a cube may not grow faster than a power of its side. In the control it is Corollary 5, with the third power in each direction. For a massless Gaussian field the conditional variance of a slowly varying linear functional given the exterior of a cube of side $s$ scales like $s^{d+2}$, and like $s^d$ for a local one, so the expected statement is a loss $\delta$ of order $(d+2)\times$(collar)/(side) (not proved, not computed).
 - With a collar of $k$ blocks the two together would give $\bar\rho^{\,2}\lesssim(e^{-ck}+\sqrt{Ck/n'})^2$, which is summable over the scales of a tower for $k$ of order $\log n'$. The constant would be far from the computed free-field values of YM-AX1 ($0.44$, $0.28$, $0.16$ at $n'=2,4,8$), as it is in the control.
@@ -179,7 +183,7 @@ From `Rust/exact-transfer`: `cargo run --release --offline --example ym_axp_shap
 ## Not done / not checked
 
 - No reader of another family has checked E2 to E5.
-- The constant $18$ is not sharp in two dimensions. The factor of the hidden variables is not used, and no bound below one is proved for $n'=4$ and $n'=6$.
+- The constant $18$ is not sharp in two dimensions. The factor of the hidden variables is not used, and no bound below one is proved for $n'=4$; at $n'=6$ the bound is $191/196$ (corrected after the Codex review).
 - The supremum over all functions was computed only in the one-dimensional analog. For the two-dimensional control it is unknown whether nonlinear functions exceed the linear class.
 - The exact test has one implementation, written by a subagent; I read its core routines and reran it.
 - Odd $n'$ and block sides other than two were not treated; the shapes change, the argument does not.

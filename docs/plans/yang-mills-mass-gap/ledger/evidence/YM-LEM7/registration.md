@@ -54,7 +54,7 @@ Separately, **usable at the computed sizes** means $\varepsilon_c(j)+\sqrt{\delt
 
 ## Addendum, written after the runs at $n'=4$ and $8$ and before any run at $n'=12$
 
-December 18, 2026, 08:40 UTC. The registered runs are complete (outputs `collar-output.txt`, `collar-n8-output.txt`). By the rule above the verdict is **inconclusive**: (a) and (c) hold, (b) fails ($\varepsilon_c(1)=0.217$ at $n'=4$ and $0.359$ at $n'=8$), and neither condition for a refutation is met. That verdict stands and is not revised by what follows.
+December 18, 2026, 08:35 UTC. The registered runs are complete (outputs `collar-output.txt`, `collar-n8-output.txt`). By the rule above the verdict is **inconclusive**: (a) and (c) hold, (b) fails ($\varepsilon_c(1)=0.217$ at $n'=4$ and $0.359$ at $n'=8$), and neither condition for a refutation is met. That verdict stands and is not revised by what follows.
 
 **Why (b) failed.** At a fixed collar the constant grows with the inner cube: the supremum runs over more coarse functionals. At $n'=4$, $j=1$ the inner cube has side $2$ and eight coarse links. Two sizes do not show whether the constant at a fixed collar saturates.
 

@@ -1,0 +1,36 @@
+YM-LEM7 free-field collar test: screening constant eps_c by power iteration only
+mode: j0long (d = 4, n' = 4, N = 12, j = 0, five classes; power iteration only, with more steps and a sharper stopping test than the default mode; operators built: op_g2, op_m, op_s and the gauge forest; gauge validation VD only)
+model: free field, energy (1/2) a.Q a, Q = B^T B; block side 2; N = 2 n' + 4; inner cube of side n'' = n' - 2 j at x' + j (1,...,1); classes: x' = (1,..,1,0,..,0) with k odd coordinates, multiplicity binomial(d, k)
+solver: conjugate gradients from zero, matrix-free, stop at relative residual 1e-11 or 20000 iterations; the residual recorded is the true one, |b - M x|/|b|; a solve above 1e-8 is flagged
+power iteration: start as in the other modes (fluctuation direction of a seeded random combination of the fluxes of R''); stop when steps >= 40 and |rq - rq 20 steps earlier| <= 1e-7 rq, or rq < 1e-12, or after 1500 steps; a star on a step count in a summary line means not converged (the value is then a lower bound that was still increasing); the iterate is gauge fixed after every step, which removes the null component of Q that the steps accumulate and changes no energy
+tolerances: VD 1e-12 (Q on a gradient) and 1e-10 (functionals on a gradient); W_S fraction 1e-8; rq <= 1 + 1e-9
+seeds: gauge function 20261218; power-iteration starts 0x1e77202612180003; shifts of the final orthogonality check 0x1e77202612180004; each combined with (d, n', j, class)
+
+== VD: gauge invariance ==
+VD [pass] d=4 N=12 (82944 links, 124416 plaquettes): |Q d chi|/|d chi| = 0.000e0 (generic vector: 7.376867e0); max |F_P . d chi| over all 7776 coarse plaquettes = 2.220e-16; max |a_P - B^T tiling| = 0.0e0
+
+== d = 4, n' = 4, N = 12: 82944 links, 124416 plaquettes, 1296 coarse sites; op_s has 77760 columns and 124416 rows ==
+d=4 N=12 n'=4 j=0 class 0 (multiplicity 1): x'=(0,0,0,0) x''=(0,0,0,0) n''=4: |V'|=1024 links, |V''|=1024 links, |T|=64, |T''|=64, |R|=192, |R''|=192; columns op_g2=77824 op_m=1024 op_s=77760
+   power iteration: rq[100]=5.065243081e-1 rq[200]=5.073658166e-1 rq[300]=5.077300061e-1 rq[400]=5.078443613e-1 rq[500]=5.078764563e-1 rq[600]=5.078851735e-1 rq[700]=5.078875199e-1 rq[800]=5.078881500e-1 final rq[824]=5.078882125e-1; steps 824; converged; eps_c = 7.126627621e-1; final vector: energy fraction in W_S = 1.072e-22, |W_S^T Q phi|/|Q phi| = 7.267e-12; time 45.59 s
+   checks: VE power iteration: rq <= 1, W_S fraction below 1e-8 [pass]; case time 45.62 s
+d=4 N=12 n'=4 j=0 class 1 (multiplicity 4): x'=(1,0,0,0) x''=(1,0,0,0) n''=4: |V'|=1024 links, |V''|=1024 links, |T|=72, |T''|=72, |R|=204, |R''|=204; columns op_g2=77832 op_m=1024 op_s=77760
+   power iteration: rq[100]=6.635597148e-1 rq[200]=6.636259947e-1 final rq[204]=6.636260008e-1; steps 204; converged; eps_c = 8.146324329e-1; final vector: energy fraction in W_S = 1.052e-22, |W_S^T Q phi|/|Q phi| = 7.721e-12; time 11.48 s
+   checks: VE power iteration: rq <= 1, W_S fraction below 1e-8 [pass]; case time 11.50 s
+d=4 N=12 n'=4 j=0 class 2 (multiplicity 6): x'=(1,1,0,0) x''=(1,1,0,0) n''=4: |V'|=1024 links, |V''|=1024 links, |T|=80, |T''|=80, |R|=212, |R''|=212; columns op_g2=77840 op_m=1024 op_s=77760
+   power iteration: rq[100]=6.636072275e-1 rq[200]=6.673654147e-1 rq[300]=6.718561707e-1 rq[400]=6.724621504e-1 rq[500]=6.725018440e-1 rq[600]=6.725042752e-1 final rq[621]=6.725043454e-1; steps 621; converged; eps_c = 8.200636228e-1; final vector: energy fraction in W_S = 1.023e-22, |W_S^T Q phi|/|Q phi| = 7.657e-12; time 34.02 s
+   checks: VE power iteration: rq <= 1, W_S fraction below 1e-8 [pass]; case time 34.04 s
+d=4 N=12 n'=4 j=0 class 3 (multiplicity 4): x'=(1,1,1,0) x''=(1,1,1,0) n''=4: |V'|=1024 links, |V''|=1024 links, |T|=88, |T''|=88, |R|=216, |R''|=216; columns op_g2=77848 op_m=1024 op_s=77760
+   power iteration: rq[100]=6.652592691e-1 rq[200]=6.818053821e-1 rq[300]=6.822162533e-1 final rq[365]=6.822175376e-1; steps 365; converged; eps_c = 8.259646104e-1; final vector: energy fraction in W_S = 1.021e-22, |W_S^T Q phi|/|Q phi| = 7.390e-12; time 20.22 s
+   checks: VE power iteration: rq <= 1, W_S fraction below 1e-8 [pass]; case time 20.24 s
+d=4 N=12 n'=4 j=0 class 4 (multiplicity 1): x'=(1,1,1,1) x''=(1,1,1,1) n''=4: |V'|=1024 links, |V''|=1024 links, |T|=96, |T''|=96, |R|=216, |R''|=216; columns op_g2=77856 op_m=1024 op_s=77760
+   power iteration: rq[100]=6.624797655e-1 final rq[111]=6.624797770e-1; steps 111; converged; eps_c = 8.139286068e-1; final vector: energy fraction in W_S = 1.110e-22, |W_S^T Q phi|/|Q phi| = 7.527e-12; time 6.18 s
+   checks: VE power iteration: rq <= 1, W_S fraction below 1e-8 [pass]; case time 6.21 s
+SUMMARY d=4 n'=4 j=0 n''=4: eps_c^2 by class = [5.078882125e-1, 6.636260008e-1, 6.725043454e-1, 6.822175376e-1, 6.624797770e-1], largest eps_c^2 = 6.822175376e-1, eps_c_max = 8.259646104e-1, count fraction = 0.000000000e0, power steps by class = [824, 204, 621, 365, 111]
+
+== Summary ==
+d=4 n'=4 j=0 n''=4: eps_c^2 by class = [5.078882125e-1, 6.636260008e-1, 6.725043454e-1, 6.822175376e-1, 6.624797770e-1], largest eps_c^2 = 6.822175376e-1, eps_c_max = 8.259646104e-1, count fraction = 0.000000000e0, power steps by class = [824, 204, 621, 365, 111]
+VE [pass] no solve above 1e-8: 4255 solves, 0 flagged, largest true relative residual 9.994e-12
+solver totals: 217447 iterations, 13529650176 row applications, 110.4 s in the solver (8.16 ns per row application)
+peak resident memory 30 MB
+tagged checks: 7 pass, 0 FAIL
+wall time 117.7 s

@@ -1,0 +1,47 @@
+YM-LEM7 threshold: eps(j) = 0.4 * 0.36^(j-1), delta(j, n') = 1 - (1 - 2j/(n'+2))^6
+  n'      registered: collar, bound, bound^2          sharper: collar, bound, bound^2
+  4       1   1.35510   1.83629                     1   1.00000   1.00000
+  8       3   1.04979   1.10206                     1   0.99207   0.98421
+  16      7   1.00081   1.00162                     1   0.93335   0.87115
+  32      2   0.87070   0.75812                     2   0.81805   0.66920
+  64      2   0.70328   0.49460                     2   0.67282   0.45269
+  128     3   0.54870   0.30107                     2   0.54030   0.29193
+  256     3   0.41470   0.17198                     3   0.41068   0.16866
+  512     3   0.31266   0.09776                     3   0.31051   0.09642
+  1024    4   0.23286   0.05422                     4   0.23239   0.05401
+registered bound: smallest even n' with minimum below 1: 18
+registered bound: smallest even n' with minimum below 1/2: 162
+sharper bound: smallest even n' with minimum below 1: 6
+sharper bound: smallest even n' with minimum below 1/2: 158
+
+YM-LEM7 threshold: eps(j) = 0.4 * 0.36^(j-1), delta(j, n') = 1 - (1 - 2j/(n'+2))^5
+  n'      registered: collar, bound, bound^2          sharper: collar, bound, bound^2
+  4       1   1.33183   1.77378                     1   1.00000   1.00000
+  8       3   1.04671   1.09560                     1   0.98047   0.96132
+  16      3   0.98367   0.96761                     1   0.90941   0.82704
+  32      2   0.82604   0.68234                     2   0.78024   0.60877
+  64      2   0.66213   0.43842                     2   0.63589   0.40436
+  128     3   0.51056   0.26068                     3   0.50417   0.25419
+  256     3   0.38500   0.14822                     3   0.38159   0.14561
+  512     3   0.29063   0.08446                     3   0.28881   0.08341
+  1024    4   0.21458   0.04604                     4   0.21418   0.04587
+registered bound: smallest even n' with minimum below 1: 16
+registered bound: smallest even n' with minimum below 1/2: 136
+sharper bound: smallest even n' with minimum below 1: 6
+sharper bound: smallest even n' with minimum below 1/2: 132
+
+YM-LEM7 threshold: eps(j) = 0.42 * 0.45^(j-1), delta(j, n') = 1 - (1 - 2j/(n'+2))^6
+  n'      registered: collar, bound, bound^2          sharper: collar, bound, bound^2
+  4       1   1.37510   1.89089                     1   1.00000   1.00000
+  8       3   1.08300   1.17289                     1   0.99459   0.98921
+  16      7   1.00343   1.00687                     1   0.94100   0.88548
+  32      3   0.91454   0.83639                     2   0.84344   0.71139
+  64      3   0.74499   0.55502                     2   0.70588   0.49826
+  128     3   0.58191   0.33862                     3   0.56887   0.32361
+  256     3   0.44791   0.20063                     3   0.44080   0.19431
+  512     4   0.33798   0.11423                     4   0.33600   0.11290
+  1024    4   0.25247   0.06374                     4   0.25143   0.06322
+registered bound: smallest even n' with minimum below 1: 22
+registered bound: smallest even n' with minimum below 1/2: 192
+sharper bound: smallest even n' with minimum below 1: 6
+sharper bound: smallest even n' with minimum below 1/2: 184
