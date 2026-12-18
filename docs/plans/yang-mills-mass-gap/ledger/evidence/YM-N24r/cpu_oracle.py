@@ -8,8 +8,17 @@ requires Clebsch-Gordan coefficients or the CUDA Gram contraction.
 import itertools
 import json
 import math
+import os
 
 import numpy as np
+
+DIRECT = os.environ.get("YM_N24_DIRECT") == "1"
+
+
+def matmul(left, right):
+    if DIRECT:
+        return np.einsum("ij,jk->ik", left, right, optimize=False)
+    return left @ right
 
 
 def multiply(left, right):
@@ -79,7 +88,7 @@ def initial_tensor(beta, ell, polys):
     # Direct numerical integral of the Legendre multiplier, independent of
     # the spherical-Bessel series in the CUDA implementation.
     legendre = [np.ones_like(nodes), nodes, (3 * nodes**2 - 1) / 2]
-    multipliers = [float(weights @ (np.exp(beta * nodes) * p) / 2) for p in legendre[: ell + 1]]
+    multipliers = [float(np.sum(weights * np.exp(beta * nodes) * p) / 2) for p in legendre[: ell + 1]]
     leg_weights = np.sqrt(np.repeat(multipliers, [2 * j + 1 for j in range(ell + 1)]))
     pairs = [multiply(a, b) for a in polys for b in polys]
     pair_weights = np.outer(leg_weights, leg_weights).ravel()
@@ -93,12 +102,12 @@ def initial_tensor(beta, ell, polys):
 def merge_vertical(tensor):
     dx, _, dy, _ = tensor.shape
     # Direct six-index merge, not the rearranged K1/K2 Gram algorithm.
-    return np.einsum("abyi,cdiz->acbdyz", tensor, tensor, optimize=True).reshape(dx**2, dx**2, dy, dy)
+    return np.einsum("abyi,cdiz->acbdyz", tensor, tensor, optimize=not DIRECT).reshape(dx**2, dx**2, dy, dy)
 
 
 def row_transfer(tensor):
     dy = tensor.shape[2]
-    return np.einsum("ijac,jibd->abcd", tensor, tensor, optimize=True).reshape(dy**2, dy**2)
+    return np.einsum("ijac,jibd->abcd", tensor, tensor, optimize=not DIRECT).reshape(dy**2, dy**2)
 
 
 def relative_norm(error, reference):
@@ -111,7 +120,7 @@ def coupled_spectrum(gram, spins, matrices):
     joint_generators = [
         np.kron(g, identity) + np.kron(identity, g) for g in matrices
     ]
-    casimir = -sum(g @ g for g in joint_generators)
+    casimir = -sum(matmul(g, g) for g in joint_generators)
     parity = (-1) ** (np.repeat(spins, d) + np.tile(spins, d))
     spectrum = []
     maximum_magnetic_error = 0.0
@@ -135,16 +144,16 @@ def coupled_spectrum(gram, spins, matrices):
             if copies == 0:
                 continue
             basis = vectors[:, selection]
-            block = basis.T @ gram[np.ix_(indices, indices)] @ basis
+            block = matmul(matmul(basis.T, gram[np.ix_(indices, indices)]), basis)
             groups = np.linalg.eigvalsh(block).reshape(copies, size)
             means = groups.mean(axis=1)
             magnetic_error = np.max(np.abs(groups - means[:, None])) / scale
             maximum_magnetic_error = max(maximum_magnetic_error, float(magnetic_error))
             for k, value in enumerate(means):
                 spectrum.append((j, sign, k, float(value)))
-    commutator = max(relative_norm(g @ gram - gram @ g, gram) for g in joint_generators)
+    commutator = max(relative_norm(matmul(g, g)ram - gram @ g, gram) for g in joint_generators)
     wrong_generators = [np.kron(g, identity) - np.kron(identity, g) for g in matrices]
-    wrong_commutator = max(relative_norm(g @ gram - gram @ g, gram) for g in wrong_generators)
+    wrong_commutator = max(relative_norm(matmul(g, g)ram - gram @ g, gram) for g in wrong_generators)
     return spectrum, commutator, wrong_commutator, maximum_magnetic_error
 
 
@@ -177,7 +186,7 @@ def case(beta, ell):
     tensor = initial_tensor(beta, ell, polys)
     merged = merge_vertical(tensor)
     flat = merged.reshape(d**2, -1)
-    gram = flat @ flat.T
+    gram = matmul(flat, flat.T)
     exact_eigenvalues = np.linalg.eigvalsh(gram)
     multiplets, commutator, wrong_commutator, magnetic_error = coupled_spectrum(gram, spins, matrices)
     expanded = np.sort([value for j, sign, copy, value in multiplets for _ in range(2 * j + 1)])
@@ -191,12 +200,12 @@ def case(beta, ell):
     assert omitted_magnetic_fraction > 1e-10
     full_transfer = row_transfer(tensor)
     merged_transfer = row_transfer(merged)
-    transfer_error = relative_norm(merged_transfer - full_transfer @ full_transfer, full_transfer @ full_transfer)
+    transfer_error = relative_norm(merged_transfer - matmul(full_transfer, full_transfer), matmul(full_transfer, full_transfer))
     alternate = merge_vertical(tensor.transpose(2, 3, 0, 1))
     alternate_error = relative_norm(alternate - merged, merged)
     assert max(transfer_error, alternate_error) < 1e-10
-    half = float(np.trace(full_transfer @ full_transfer))
-    whole = float(np.trace(merged_transfer @ merged_transfer))
+    half = float(np.trace(matmul(full_transfer, full_transfer)))
+    whole = float(np.trace(matmul(merged_transfer, merged_transfer)))
     rank_rows = []
     trace_weight = sum((2 * j + 1) * max(0.0, value) for j, sign, copy, value in multiplets)
     for requested in [8, 16, 24]:
