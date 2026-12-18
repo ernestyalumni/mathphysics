@@ -38,7 +38,7 @@ normalization as \(K_w\). The left word is the conjugate reflection,
 including the token action. Use fixed positive physical margins, distinct
 points within each word, common mesh shifts and the full stencil widths.
 Start, for example, with the reflection-fixed lift of the unselected
-grade-four stress trace of R551-period `1, with both coefficient maps.
+grade-four stress trace of R551-period Section 1, with both coefficient maps.
 Do not replace it by a selected two-point table. Put
 \[
  v=H-s-w>0,\quad B=K_sA,\quad O=BK_v,\quad Y=A K_{H-w},\quad
@@ -120,7 +120,7 @@ The log curvature in (3) can be small even for many thermal states.
 For example, finitely many energies of order \(1/H\) and no others
 give \(\tau\to0\) with nonvanishing excited weight.
 
-**Reweighted replica.** Let \((m,z)\) be the shared pair in R552r `2
+**Reweighted replica.** Let \((m,z)\) be the shared pair in R552r Section 2
 and \(U_1,U_2\) its two conditionally independent draws. With
 \(W=T/S=c K_{H+s}/K_{H-s}\) on that shared pair,
 \[
@@ -162,21 +162,51 @@ of heat sums bounds
 There is no need to take a short-time trace to one. For instance
 one can put \(H^2\) excited levels at energy \(1/H\) with integer
 \(H\), and the input holds even though \(Z\) diverges.
-Equivalently one can test the actual one-sided trace ratio directly.
+Alternatively one can test the actual one-sided trace ratio directly.
 For a check using a stationary **classical** chain at \(c=1\),
 give \(x\) density \(\Omega^2\) and \(z\) independent Haar.
 The isometry \(k\mapsto Y_k(x,z)/(\sqrt Z\Omega(x))\) takes the
 weighted quadratic form to the ground transition of R215 (2) over
-time \(2s\) on \(x\), leaving \(z\) fixed. This follows by cancelling
+time \(2s\) on \(x\), leaving \(z\) fixed. This follows by canceling
 the two ground factors against the transition density. It changes
 the score and the law. It asserts no physical vacuum return, and
 bounding every function of this chain would include fixed spectators.
+
+**Probability normalization and an exact test using longer periods.**
+There is a useful third choice \(c_0=Z/Z_{P+t}\). Use \(c=c_0\)
+in (2) and (4), independently of (3). Then the weighted replica is
+a probability law. Its shared pair has density \(K_{H+s}^2/Z_{P+t}\).
+Each child given the pair still uses
+\(K_s(m,x)K_H(x,z)/K_{H+s}(m,z)\). Integrating out \(m\), the
+two children have common marginal
+\[
+ d\widetilde\pi=K_H K_{H+t}\,dx\,dz/Z_{P+t},\qquad
+ \int (d\widetilde\pi/d\pi-1)^2\,d\pi
+        =Z Z_{P+2t}/Z_{P+t}^2-1=\sigma^2 .
+\]
+The middle equality uses \(\int K_{H+t}^2=Z_{P+2t}\). The last
+uses \(\sum p_j y_j^2=1\). Thus the *same* one-sided trace curvature
+prices the change of the child law and the error of the form. In fact
+\[
+ |C-L|\le\sqrt{J-C^2}\,\sigma,\qquad
+ \left|\|h\|_{\widetilde\pi}^2-G\right|\le
+    \sigma\sqrt{\mathbb E_\pi|h|^4-G^2}.
+\]
+Subtract the means \(C,G\) in the two Cauchy–Schwarz arguments.
+The second estimate needs a slice moment absent from the first.
+Also \(L\) equals the normalized delayed reading on the auxiliary
+period \(P+t\), by gluing \(K_s A K_{H-w}\) to its reflection.
+Both the change of law and the positivity of this replica are exact.
+The weighted quadratic form can still be divided directly by the
+original \(G\), avoiding the fourth moment if a direct estimate for
+that quotient is available. This argument requires no native return
+on auxiliary rectangles.
 
 ### 3. Pricing the ordinary loss
 
 With (3) let \(a_*=(1-S/T)_+\in[0,1]\). It satisfies
 \(\|a_*\|_\pi\le 2\tau\), since pointwise
-\(K_H a_*\le |K_H-T|+|T-S|\). Equation (1) and (2) now give
+\(K_H a_*\le |K_H-T|+|T-S|\). Equations (1) and (2) now give
 \[
  0\le\chi\le \sqrt J\,\tau+
  \left[\sqrt{\mathbb E_\pi |g|^2 a_*}+J^{1/4}\sqrt\tau\right]^2 . \tag{5}
@@ -240,7 +270,7 @@ The matrix \(6I-\mathcal H_n\) is entrywise nonnegative and
 connected, hence each \(K_l\), \(l>0\), is strictly positive
 entrywise as well as positive definite. The ordinary cyclic product
 defines a reflection-positive transfer ring with the exact two arcs
-of `1. For every fixed real \(r\),
+of Section 1. For every fixed real \(r\),
 \(Z_{2H+r}-1\le n e^{-(2H+r)}\) eventually in both families.
 
 Use one real reflection-even mark centered at time \(u\), reading
@@ -323,7 +353,7 @@ Thus (6) gives for the two families, respectively,
 For a nonzero filtered singleton vector \(p\), use \(X=K_t\) on
 the limiting right half-line, \(P_p\) projection on \(p\), and
 \(f\) representing \((1-P_p)Xp\) by returned coefficients and the
-filter approximation in `7 below. This reached vector is nonzero
+filter approximation in Section 7 below. This reached vector is nonzero
 since there is no positive-energy eigenvector. The original right
 vector is a nonzero damped boundary vector and the filter is
 injective there. Formula (7) holds at each fixed approximation,
@@ -339,7 +369,7 @@ thermal weight as sufficient abstract inputs. The mark reads a very
 rare transition of the entire state and inverts its weight. It is
 not the native local Wilson insertion. The example supplies neither
 a Wilson spatial action nor the full four-dimensional hierarchy.
-A Wilson estimate of the marked exceptional mass in `3 would
+A Wilson estimate of the marked exceptional mass in Section 3 would
 exclude it. Merely citing locality without that estimate or an
 implication of comparable strength does not prove the required cost.
 
@@ -366,7 +396,7 @@ multiplier, by closing in the upper half-plane for positive frequency
 The integral on bounded operators may be taken weakly.
 
 Put \(b=P-2w>t\) and \(\widehat C=Z^{-1}\langle Y,\mathcal M_tY\rangle_{\rm HS}\).
-The double heat sum of R551-period `2 gives
+The double heat sum of R551-period Section 2 gives
 \[
  0\le C-\widehat C\le
         \min\{1,2t/[e(b-t)]\}\, C_{ff}(b).                      \tag{8}
@@ -397,7 +427,7 @@ positive at positive time. Multiplication or division by \(K_H\)
 does not repair the sign. Thus a classical conditional correlation
 lemma needs new justification here.
 
-**Finite cross-check.** Take R552r `8, binary period 8, \(s=1\),
+**Finite cross-check.** Take R552r Section 8, binary period 8, \(s=1\),
 \(w=2\), \(f=X_1\), heat eigenvalues per step \(1,1/2\).
 The sign mark interchanges the two heat vectors. In units of
 \(1/257\) the weights of \(Y=K_1 M K_3\) are 64 forward and
@@ -411,7 +441,7 @@ restores exactly \(3600/(257\cdot341)\) in (4).
 
 ### 7. Which quantifiers are needed
 
-Use R552r `4 literally. For a fixed returned filtered prefix form the
+Use R552r Section 4 literally. For a fixed returned filtered prefix form the
 projection \(P_0\) after quotient, \(Q=1-P_0\), \(X=e^{-tH_{\rm OS}}\),
 \(D_0=QXQ,\ F=QXP_0\). Fix a nonzero finite combination of
 \(D_0^jFu\) with returned coefficients, including all subtractions.
@@ -430,7 +460,7 @@ for that \(l\). At every fixed depth and \(l\) take
 For auxiliary costs use successive upper limits. The fixed-test
 \(G,C,J,C_{ff}(b)\) have ordinary separated returns. Eventually \(G\)
 has a strictly positive limiting value for each sufficiently good
-approximation. If (3) tends to zero and the exceptional mass of `3
+approximation. If (3) tends to zero and the exceptional mass of Section 3
 vanishes in the first two limits for each fixed approximation,
 then \(\chi/G\) vanishes in the indicated order. With just \(\sigma\to0\),
 \(L/G\) gives the translated ratio in that order. With neither,
@@ -448,13 +478,14 @@ this final estimate into a finite-cutoff spectral gap. In particular
 the whole commuting subspace is fixed by \(\mathcal M_t\).
 
 R546 (1) and R552r (15), conditional on their ordinary curvature and
-annular inputs, give a possible reduction of `3. If the local replacement
+annular inputs, give a possible reduction of Section 3. If the local replacement
 changes \(g\) by \(o(1)\) in \(L^2(\pi)\), the change of
 \(\|\mathbf1_E g\|_\pi\) for **any** exceptional pair event \(E\)
 is at most that error. The law and event still use the original
 slice kernels. For the tilted norm in (4), an
 \(L^2(\pi)\) replacement error of \(h\) costs at most \(\sqrt c\)
-times that error by `2. This is uniform at \(c=1\). AXP Lemma 7 concerns a different
+times that error by Section 2. This is uniform at \(c=1\).
+AXP Lemma 7 concerns a different
 conditional projection. The FFFO Gaussian probe calculation gives
 no estimate of this marked exceptional mass.
 
@@ -486,14 +517,14 @@ The algebra and hand controls are given in full above.
 weighted replica form has been proved. The alternative (8) still
 requires a contraction on the reached representatives. A general
 stationary operator contraction of norm one gives no strict margin.
-The rings in `5 test abstract implications only. No simulation,
+The rings in Section 5 test abstract implications only. No simulation,
 Lean check, independent review or continuum mass-gap claim.
 
 ## Resume here
 
 For the filtered grade-four first excursion compare
 \(\mathbb E[(W-1)_+|N_0h|^2]/G\) and
-\(\mathbb E[W|N_0h|^2]/G\) separately. In `5 with \(c=1\)
+\(\mathbb E[W|N_0h|^2]/G\) separately. In Section 5 with \(c=1\)
 the long path forces the former to approach the full translated
 ratio, since the negative part is bounded by the vanishing ordinary
 replica ratio. The short path makes it vanish by the uniform kernel
