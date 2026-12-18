@@ -1,0 +1,5 @@
+# Independent row-sum threshold check
+
+Reviewed YM-L1 Proposition 5 and stored output at 2da0e481. The printed root is 0.221090 whereas the conclusion states beta <= 0.2211. Check the side-two row sum rigorously from the lattice definition, without inspecting the original solver.
+
+Construct weighted partner graph on the period-two cell from plaquettes. Mark last links; first links frozen. For each off-path class compute a and A by incidence. Verify the marked-to-marked degree 3. Solve u=c(a+Au) by directed integer iteration on scale 10^12. Start lower at zero, upper at a constant 100; check this is a supersolution. At each step apply floor to the lower iterate and ceiling to the upper iterate. Use 2000 iterations and enclose t with integer arithmetic. All c values are positive rational and 18c<1, so convergence and enclosure hold. Report endpoints and comparisons to 1/2, at beta=0.22, 0.2210, 0.221089, 0.221090, 0.2211. Prediction: <=1/2 at 0.2210 and >1/2 at 0.2211; classify the two tighter endpoints by the enclosure, report any undecided comparisons. These are strict comparisons for the chain majorant, not lower bounds on the physical influence.
