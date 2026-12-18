@@ -1,0 +1,9 @@
+exact covers 8 C1 0
+K 14 conditioned 0 wider 0 feasible 0 nodes 1124835
+K 15 conditioned 0 wider 0 feasible 1 nodes 21 witness 0 1 2 3 28 30 31 33 36 45 47 52 55 56 57
+K 14 conditioned 0 wider 1 feasible 0 nodes 2472491
+K 15 conditioned 0 wider 1 feasible 1 nodes 12 witness 0 1 2 3 6 12 28 31 40 45 53 54 56 57 59
+K 14 conditioned 1 wider 0 feasible 0 nodes 7322489
+K 15 conditioned 1 wider 0 feasible 1 nodes 12 witness 0 1 2 3 7 12 22 24 31 40 46 51 53 56 57
+K 13 conditioned 1 wider 1 feasible 0 nodes 8772203
+K 14 conditioned 1 wider 1 feasible 1 nodes 191 witness 0 1 2 3 20 25 30 31 44 45 46 50 53 56 63
