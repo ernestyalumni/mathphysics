@@ -1,0 +1,30 @@
+YM-L1: the law of the block variables, two small computations
+
+## A. Two-dimensional Z2 law on the 4x4 torus: the law of the block variables
+  [pass] all 2^32 configurations enumerated (4294967296)
+  [pass] the weight of the block variables is proportional to prod_P (1 + tau^4 sigma_P) as a polynomial in tau, for 256 of the 256 coarse configurations
+  [pass] control: with tau^2 in place of tau^4 the identity fails (224 configurations)
+  [pass] control: with tau^3 in place of tau^4 the identity fails (224 configurations)
+
+## B. Four dimensions: a Kantorovich bound for the influence matrix of the level-one law
+  [pass] every link class has eighteen partners and the partner counts are symmetric
+  56 classes off the paths; partners of such a link inside that set: 14 to 18; spectral radius 16.5830; its marked partners: 0 to 3
+  [pass] a marked link has 3 marked partners, 3 fixed and 12 off the paths
+  beta      c = beta/4   t           t/c        t/(1-t)     18 c
+  0.001     0.000250     0.000752    3.0075     0.000752    0.0045
+  0.02      0.005000     0.015770    3.1539     0.016022    0.0900
+  0.05      0.012500     0.042542    3.4034     0.044433    0.2250
+  0.08      0.020000     0.073707    3.6854     0.079572    0.3600
+  0.1       0.025000     0.097517    3.9007     0.108054    0.4500
+  0.12      0.030000     0.124476    4.1492     0.142173    0.5400
+  0.15      0.037500     0.173528    4.6274     0.209963    0.6750
+  0.18      0.045000     0.242330    5.3851     0.319836    0.8100
+  0.2       0.050000     0.316666    6.3333     0.463412    0.9000
+  0.21      0.052500     0.377517    7.1908     0.606469    0.9450
+  0.22      0.055000     0.483005    8.7819     0.934255    0.9900
+  [pass] t/c tends to the number of marked partners of a marked link as beta tends to 0 (3.000008)
+  t = 1/2, where the bound t/(1-t) reaches 1: beta = 0.221090 (xi = 18 c = 0.9949)
+  t = 1/3, where the bound is 1/2: beta = 0.203187 (xi = 18 c = 0.9143)
+  convergence of the chain series: beta < 4 / (spectral radius) = 0.241211
+
+Summary: 7 passed, 0 failed; wall time 11 s
