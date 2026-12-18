@@ -75,3 +75,25 @@ Then the lemma holds for the measure conditioned on all block variables with $\x
 6. A2 at period two: $K'\le12$ is excluded and $K'=13$ is attained. (On paper a spanning tree would have to be a path from one arm of the star at the coarse site, which the two-coloring of the sixteen site classes forbids; not written out.)
 7. A2 at period four: the local search does not find $K'=12$.
 8. With no link fixed off the paths, $K'=18$.
+
+## Addendum 2 (December 18; committed before its program exists)
+
+**Known at this point** (`addendum-output.txt`, the run is still in its period-four part): at period two, under (C1) and (C4), $K\le14$ is excluded by a complete search, so the least $K$ is fifteen; $K'\le14$ is excluded as well and $K'=15$ is attained. Prediction 5 holds; prediction 6 fails ($K'=13$ is not attained).
+
+**A correction to the program.** The test "no cycle in $\mathbb Z^4$" used in Part A accepted a component of the period cell with two or more independent cycles when their windings were linearly independent. That is wrong: such a component lifts to a graph with cycles (a commutator of two loops has winding zero). The correct condition is at most one independent cycle per component, with non-zero winding. The eight exact covers consist of straight lines, so the counts of Part A should not change; Part A is rerun with the corrected test.
+
+**A wider class.** (C4) asks for finite trees because on a torus an infinite periodic tree closes up and its holonomy cannot be removed. The source's own line field consists of infinite straight lines and is used in boxes (`main.tex:2397`). In a box the requirement on $F$ is only:
+
+- (C4') $F$ is periodic without cycles in $\mathbb Z^4$, and each tree contains at most one coarse site.
+
+A tree may then be infinite if it contains no coarse site (a straight line through sites with an odd transverse coordinate, for instance). In the period cell: a component that contains a coarse site class is a tree; any other component has at most one independent cycle, with non-zero winding.
+
+**Search.** Period two only, exhaustive, with the propagating search extended to (C4'): the least $K$ and the least $K'$, from the values excluded on paper upward ($K\le13$, $K'\le12$) until a set is found, limit 15 minutes each. Verification of a set found: (C1) on the cell; (C4') by an independent pass over the components of the cell (links, sites, winding of the cycle, coarse class); partner counts on the torus of side four.
+
+**Decision rule.** Report the least counts in the wider class with their status (complete search, or limit reached). If they are smaller than fifteen, say that they apply to boxes only, where the block-variable statements of the source and of YM-W2 have not been written, and that the torus needs one free link on every closed line. $K\le12$ found would contradict Theorem 3' of the note; then the theorem is withdrawn.
+
+**Predictions.**
+
+9. Part A rerun: the same counts (eight covers, eight without cycles, none with (C1)).
+10. Wider class, period two: $K=14$ is attained and $K\le13$ is excluded.
+11. Wider class, period two: $K'\le12$ is excluded; $K'=14$ is attained.
