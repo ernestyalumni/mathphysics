@@ -1,0 +1,22 @@
+I'll read the brief and the files in this directory, then follow it exactly.
+
+The brief names six documents. I'll read those next and implement only from them.
+
+The registration overrides the design where they differ. I'll implement the reducer from those definitions, then check it on synthetic streams.
+
+The reducer compiled. Next I’ll generate synthetic streams and check the marginals, fit, pilot, and full decision against the registration rules.
+
+The independent reducer is in `reduce_independent.rs`. It compiles with the required `rustc` command, and the synthetic header, marginal, fit, pilot, and full-decision checks passed. Choices and ambiguities are in `NOTES.md`.
+
+The registration wins where it differs from the design note. Both marginal passes are stage `s = 1`. The equilibrium pair is the two slices of chain `2p` against the two slices of chain `2p+1`. The product null is the registered quadruple `(X_A, Y_B)`, `(X_C, Y_D)`.
+
+Interpretive choices that the documents do not pin down:
+
+- The update counter on draw `i` is `warm + (i+1)·stride`.
+- `m` and `v_s` use chains 0–3 only. `u` is the midpoint median of the cross-chain block covariances on pairs `(4,5)` and `(6,7)`, both orders, centered at that `m`. An even count averages the two central values. Zeros stay in `v_s`.
+- `sign(0) = 0`. `H` is strict: the block covariance must be greater than `u`. The fit keeps the first grid point within an absolute `1e-12` of the minimum affinity.
+- The integrated time is Sokal’s `τ = 1/2 + Σρ`, on lag pairs `(1,2), …, (127,128)`. The first nonpositive pair closes the window and is not summed. `B` is the least power of two at least `max(4, 8 max τ)`, and the pilot cap is `64`.
+- Pair-mean standard errors use the `n−1` variance. Batch standard errors pool within-series batch variances. Haar batches are length 8 and 16. Hot-cold uses plain pair-level standard errors only.
+- A joint fit with `a = b = 0` is `TRIVIAL` even if another gate fails. Otherwise any failed gate is `INCONCLUSIVE_GATES`. Endpoints on `exp(−1/45)` or `exp(−1/80)` are inconclusive. Long means use Kahan summation.
+
+The two choices most likely to disagree with the producer are the update-counter formula and the exact sum inside `τ`.
