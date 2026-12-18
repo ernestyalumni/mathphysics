@@ -287,6 +287,8 @@ struct LinkPat {
     frozen: u8,
     free: u8,
     has_k: bool,
+    /// bits of the weight of this block link in the metric (1.0 unweighted)
+    w_bits: u64,
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
@@ -353,7 +355,7 @@ fn pattern_sup(beta: f64, pat: &Pattern, st: &mut Stats) -> f64 {
         }
         choices.push(c);
     }
-    let cost = vec![1.0f64; m];
+    let cost: Vec<f64> = pat.links.iter().map(|lp| f64::from_bits(lp.w_bits)).collect();
     let mut idx = vec![0usize; m];
     let mut best = 0.0f64;
     let mut h = vec![0i64; m];
@@ -390,6 +392,16 @@ fn pattern_sup(beta: f64, pat: &Pattern, st: &mut Stats) -> f64 {
 /// whose free links are the block (None for a single-link block), relative to
 /// the flipped free link k.
 fn make_pattern(g: &Gauge, block: &[Link], internal: Option<&Plaq>, k: &Link) -> Pattern {
+    make_pattern_w(g, block, internal, k, &|_l: &Link| 1.0)
+}
+
+fn make_pattern_w(
+    g: &Gauge,
+    block: &[Link],
+    internal: Option<&Plaq>,
+    k: &Link,
+    wt: &dyn Fn(&Link) -> f64,
+) -> Pattern {
     let bset: BTreeSet<Link> = block.iter().cloned().collect();
     let mut links = Vec::new();
     for i in block {
@@ -413,7 +425,7 @@ fn make_pattern(g: &Gauge, block: &[Link], internal: Option<&Plaq>, k: &Link) ->
                 free += 1;
             }
         }
-        links.push(LinkPat { frozen, free, has_k });
+        links.push(LinkPat { frozen, free, has_k, w_bits: wt(i).to_bits() });
     }
     links.sort();
     Pattern { internal: internal.is_some(), links }
@@ -566,6 +578,59 @@ fn evaluate(md: &Model, beta: f64, st: &mut Stats, want_single: bool, want_ds: b
     Eval { col_max, row_max, perron, ds_max, ds_worst }
 }
 
+/// Addendum A: weighted plaquette family. Weights = left Perron vector of the
+/// single-link class matrix at the same beta (column form). Returns
+/// (max_k L^w_k / R_k, min w, max w, Perron root).
+fn weighted_ds(g: &Gauge, md: &Model, beta: f64, st: &mut Stats) -> (f64, f64, f64, f64) {
+    let nfree = md.free_reps.len();
+    let mut cls_idx = HashMap::new();
+    for (a, l) in md.free_reps.iter().enumerate() {
+        cls_idx.insert((class_of(&l.x), l.mu), a);
+    }
+    let mut cache1: HashMap<Pattern, f64> = HashMap::new();
+    let mut mat = vec![vec![0.0f64; nfree]; nfree];
+    for kb in 0..nfree {
+        for (e, pat) in &md.single[kb] {
+            let c = *cache1.entry(pat.clone()).or_insert_with(|| pattern_sup(beta, pat, st));
+            let a = cls_idx[&(class_of(&e.x), e.mu)];
+            mat[a][kb] += c;
+        }
+    }
+    // left Perron vector: sum_a mat[a][b] w_a = rho w_b
+    let mut w = vec![1.0f64; nfree];
+    let mut rho = 0.0;
+    for _ in 0..20000 {
+        let mut nw = w.clone();
+        for b in 0..nfree {
+            for a in 0..nfree {
+                nw[b] += mat[a][b] * w[a];
+            }
+        }
+        let nrm = nw.iter().cloned().fold(0.0f64, f64::max);
+        for b in 0..nfree {
+            nw[b] /= nrm;
+        }
+        rho = nrm - 1.0;
+        w = nw;
+    }
+    let wmin = w.iter().cloned().fold(f64::INFINITY, f64::min);
+    let wmax = w.iter().cloned().fold(0.0f64, f64::max);
+    let wt = |l: &Link| -> f64 { w[cls_idx[&(class_of(&l.x), l.mu)]] };
+    let mut cache: HashMap<Pattern, f64> = HashMap::new();
+    let mut ratio_max = 0.0f64;
+    for (kb, k) in md.free_reps.iter().enumerate() {
+        let mut lsum = 0.0;
+        for (p, _) in &md.plaq[kb] {
+            let b: Vec<Link> = plaq_links(p).iter().cloned().filter(|l| !g.is_fixed(l)).collect();
+            let pat = make_pattern_w(g, &b, Some(p), k, &wt);
+            let s = *cache.entry(pat.clone()).or_insert_with(|| pattern_sup(beta, &pat, st));
+            lsum += s / w[kb];
+        }
+        ratio_max = ratio_max.max(lsum / md.r_k[kb] as f64);
+    }
+    (ratio_max, wmin, wmax, rho)
+}
+
 fn bisect<F: FnMut(f64) -> f64>(mut f: F, lo0: f64, hi0: f64) -> f64 {
     let (mut lo, mut hi) = (lo0, hi0);
     assert!(f(lo) < 1.0 && f(hi) > 1.0, "bisection bracket");
@@ -653,6 +718,73 @@ fn check_w1() -> bool {
     ok
 }
 
+fn bisect_tol<F: FnMut(f64) -> f64>(mut f: F, lo0: f64, hi0: f64, tol: f64) -> f64 {
+    let (mut lo, mut hi) = (lo0, hi0);
+    assert!(f(lo) < 1.0 && f(hi) > 1.0, "bisection bracket");
+    while hi - lo > tol {
+        let mid = 0.5 * (lo + hi);
+        if f(mid) < 1.0 {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+fn run_weighted(gauges: &[Gauge], beta_cc: f64, mut all_ok: bool, t0: Instant) {
+    println!("\n==== addendum A: weighted plaquette family (prototype-addendum-weighted.md) ====");
+    let mut rows = Vec::new();
+    for g in gauges {
+        println!("\n-- gauge {} --", g.name);
+        let md = build(g);
+        let mut st = Stats { calls: 0, max_gap: 0.0, max_lip: 0.0 };
+        let brho = bisect(|b| evaluate(&md, b, &mut st, true, false).perron, 1e-4, 0.3);
+        let t1 = Instant::now();
+        let (r_cc, wmin, wmax, rho_cc) = weighted_ds(g, &md, beta_cc, &mut st);
+        let dt = t1.elapsed().as_secs_f64();
+        println!(
+            "at beta_cc = {:.7}: weighted plaquette L/R max = {:.6}; single-link Perron root {:.6}; weights min {:.6} max {:.6}; evaluation {:.1} s",
+            beta_cc, r_cc, rho_cc, wmin, wmax, dt
+        );
+        let bpw = if dt < 60.0 {
+            Some(bisect_tol(|b| weighted_ds(g, &md, b, &mut st).0, 1e-3, 0.1, 1e-6))
+        } else {
+            None
+        };
+        match bpw {
+            Some(b) => {
+                println!("beta_rho = {:.7}; beta_Pw (weighted plaquette family) = {:.7}; beta_Pw / beta_rho = {:.5}", brho, b, b / brho);
+                println!(
+                    "verdict against the class ceiling {:.7}: {}",
+                    beta_cc,
+                    if b > beta_cc { "PASSES_CEILING" } else { "BELOW_CEILING" }
+                );
+                println!("A-P3 (beta_Pw > beta_rho): {}", b > brho);
+                if g.name.starts_with("LF") {
+                    let a1 = (wmax - wmin) < 1e-12 && (b - 0.0929782).abs() < 1e-6;
+                    println!("A1 (LF weights constant, beta_Pw = beta_P of the registered run): {}", a1);
+                    all_ok &= a1;
+                }
+                rows.push((g.name, brho, b));
+            }
+            None => println!("evaluation slower than one minute: threshold not computed (registered fallback)"),
+        }
+        println!(
+            "W1 calls {}; max dual gap {:.2e}; max Lipschitz violation {:.2e}",
+            st.calls, st.max_gap, st.max_lip
+        );
+        all_ok &= st.max_gap < 1e-12 && st.max_lip < 1e-12;
+    }
+    println!("\n==== addendum A summary ====");
+    println!("gauge | beta_rho | beta_Pw | beta_Pw/beta_rho | ceiling");
+    for (n, br, b) in &rows {
+        println!("{} | {:.6} | {:.6} | {:.4} | {}", n, br, b, b / br, if *b > beta_cc { "PASSES" } else { "BELOW" });
+    }
+    println!("\nall checks pass: {}", all_ok);
+    println!("elapsed {:.1} s", t0.elapsed().as_secs_f64());
+}
+
 fn main() {
     let t0 = Instant::now();
     println!("YM-DS1 Z2 prototype (registration: prototype-registration.md)");
@@ -698,6 +830,10 @@ fn main() {
     let gauges = [lf_gauge, g116, w4f];
     let beta_cc = artanh(98.0 / 620.0) / 2.0;
     println!("\nZ2 class ceiling (620/49) tanh(2b)/2 = 1: beta_cc = {:.7}", beta_cc);
+    if std::env::args().any(|a| a == "weighted") {
+        run_weighted(&gauges, beta_cc, all_ok, t0);
+        return;
+    }
 
     let mut summary = Vec::new();
     for g in gauges.iter() {

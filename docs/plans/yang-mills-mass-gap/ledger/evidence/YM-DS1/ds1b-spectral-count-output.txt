@@ -1,0 +1,19 @@
+YM-DS1b heuristic spectral count (inputs are assumptions)
+a sqrt(sigma) = 0.3417; torelon energy sigma L - pi/(3L) = 1.3136
+
+dispersion: free lattice 4 sinh^2(E/2) = 4 sinh^2(m/2) + sum 4 sin^2(p/2)
+case | m0++/sqrt(s) | g(6) glueballs | g(6) torelons | g(6) | kappa
+0++ only | 3.7 | 0.01498 | 0.00000 | 0.01498 | 0.02996
+0++ only | 4.0 | 0.00982 | 0.00000 | 0.00982 | 0.01964
+glueballs | 3.7 | 0.02120 | 0.00000 | 0.02120 | 0.04239
+glueballs + torelons | 3.7 | 0.02120 | 0.03668 | 0.05788 | 0.11568
+glueballs + torelons | 4.0 | 0.01603 | 0.03668 | 0.05271 | 0.10537
+
+dispersion: continuum E^2 = m^2 + p^2
+case | m0++/sqrt(s) | g(6) glueballs | g(6) torelons | g(6) | kappa
+0++ only | 3.7 | 0.00680 | 0.00000 | 0.00680 | 0.01359
+0++ only | 4.0 | 0.00406 | 0.00000 | 0.00406 | 0.00813
+glueballs | 3.7 | 0.00834 | 0.00000 | 0.00834 | 0.01668
+glueballs + torelons | 3.7 | 0.00834 | 0.01593 | 0.02427 | 0.04853
+glueballs + torelons | 4.0 | 0.00561 | 0.01593 | 0.02154 | 0.04306
+reference lines: 1/45 = 0.02222, 1/80 = 0.01250

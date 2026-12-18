@@ -1,0 +1,42 @@
+YM-DS1 Z2 prototype (registration: prototype-registration.md)
+weight exp(beta sum_p sigma_p); Hamming metric; sup over a superset of boundary signs
+
+C3a one coordinate: W1 = 0.300000000000000 (expected 0.3)
+C3b product measures, 2000 pairs: max |W1 - sum TV| = 8.88e-16
+C3c random pairs, 20000: max dual gap 2.44e-15, max Lipschitz violation 0.00e0, max (marginal bound - W1) 2.11e-15
+C2 line field sigma (classes x0x1x2x3 = 0000..1111): [0, 1, 3, 3, 2, 1, 2, 0, 0, 2, 1, 2, 3, 3, 1, 0]; one fixed link per plaquette and straight lines: true
+
+Z2 class ceiling (620/49) tanh(2b)/2 = 1: beta_cc = 0.0797005
+
+==== addendum A: weighted plaquette family (prototype-addendum-weighted.md) ====
+
+-- gauge LF (line field of the source) --
+at beta_cc = 0.0797005: weighted plaquette L/R max = 0.848051; single-link Perron root 0.948387; weights min 1.000000 max 1.000000; evaluation 0.2 s
+beta_rho = 0.0841181; beta_Pw (weighted plaquette family) = 0.0929783; beta_Pw / beta_rho = 1.10533
+verdict against the class ceiling 0.0797005: PASSES_CEILING
+A-P3 (beta_Pw > beta_rho): true
+A1 (LF weights constant, beta_Pw = beta_P of the registered run): true
+W1 calls 441924; max dual gap 1.42e-15; max Lipschitz violation 7.55e-15
+
+-- gauge G116 (first link of every coarse path fixed) --
+at beta_cc = 0.0797005: weighted plaquette L/R max = 1.195278; single-link Perron root 1.353880; weights min 0.686967 max 1.000000; evaluation 8.1 s
+beta_rho = 0.0586421; beta_Pw (weighted plaquette family) = 0.0672456; beta_Pw / beta_rho = 1.14671
+verdict against the class ceiling 0.0797005: BELOW_CEILING
+A-P3 (beta_Pw > beta_rho): true
+W1 calls 16282524; max dual gap 2.28e-15; max Lipschitz violation 6.99e-15
+
+-- gauge W4F (forest of YM-W4, E4) --
+at beta_cc = 0.0797005: weighted plaquette L/R max = 0.957622; single-link Perron root 1.068431; weights min 0.553953 max 1.000000; evaluation 6.7 s
+beta_rho = 0.0745173; beta_Pw (weighted plaquette family) = 0.0829946; beta_Pw / beta_rho = 1.11376
+verdict against the class ceiling 0.0797005: PASSES_CEILING
+A-P3 (beta_Pw > beta_rho): true
+W1 calls 14118834; max dual gap 2.11e-15; max Lipschitz violation 6.66e-16
+
+==== addendum A summary ====
+gauge | beta_rho | beta_Pw | beta_Pw/beta_rho | ceiling
+LF (line field of the source) | 0.084118 | 0.092978 | 1.1053 | PASSES
+G116 (first link of every coarse path fixed) | 0.058642 | 0.067246 | 1.1467 | BELOW
+W4F (forest of YM-W4, E4) | 0.074517 | 0.082995 | 1.1138 | PASSES
+
+all checks pass: true
+elapsed 318.9 s
