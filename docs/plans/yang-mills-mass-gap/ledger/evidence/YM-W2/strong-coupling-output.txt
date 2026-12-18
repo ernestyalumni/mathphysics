@@ -1,0 +1,135 @@
+YM-W2: explicit constants at strong coupling, SU(2), xi = (9/2) beta
+
+## A. End-layer bound and the recursion
+  beta = 0.0200, xi = 0.0900: rho_s (s = 2..8) <= 0.0989, 0.0089, 0.0008, 0.0001, 0.0000, 0.0000, 0.0000; loss of one fine layer 1/Gamma_s at s = 4, 8, 16, 32, 64: 0.2649, 0.1286, 0.0634, 0.0315, 0.0157; s/Gamma_s at 64: 1.0035
+  beta = 0.0500, xi = 0.2250: rho_s (s = 2..8) <= 0.2903, 0.0653, 0.0147, 0.0033, 0.0007, 0.0002, 0.0000; loss of one fine layer 1/Gamma_s at s = 4, 8, 16, 32, 64: 0.3081, 0.1386, 0.0657, 0.0320, 0.0158; s/Gamma_s at 64: 1.0124
+  beta = 0.1111, xi = 0.5000: rho_s (s = 2..8) <= 1.0000, 0.5000, 0.2500, 0.1250, 0.0625, 0.0312, 0.0156; loss of one fine layer 1/Gamma_s at s = 4, 8, 16, 32, 64: 0.5872, 0.2119, 0.0797, 0.0350, 0.0165; s/Gamma_s at 64: 1.0571
+  beta = 0.1500, xi = 0.6750: rho_s (s = 2..8) <= 1.0000, 1.0000, 0.9463, 0.6388, 0.4312, 0.2910, 0.1964; loss of one fine layer 1/Gamma_s at s = 4, 8, 16, 32, 64: 0.9971, 0.4787, 0.1288, 0.0427, 0.0180; s/Gamma_s at 64: 1.1548
+  beta = 0.2000, xi = 0.9000: rho_s (s = 2..8) <= 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000; loss of one fine layer 1/Gamma_s at s = 4, 8, 16, 32, 64: 1.0000, 1.0000, 1.0000, 0.6432, 0.0743; s/Gamma_s at 64: 4.7568
+  [pass] for xi -> 0, Gamma_s = s (the loss of a layer is the plain fraction 1/s)
+
+## B. Averaged constant with a collar, and the condition of Theorem 114
+  columns: n'; best collar j (fine layers); eps_c(j); delta(j); bound on rho_bar^2; rho_bar^2 + eta_bar; the paper's q^2 + eta
+  beta = 0.0100, xi = 0.0450, q = 0.0471, q^2 = 0.0022
+    n' =      8: j =   0, eps_c = 0.04712, delta = 0.00000, rho_bar^2 <= 0.00222; ours 0.2733; paper 0.2733
+    n' =     16: j =   0, eps_c = 0.04712, delta = 0.00000, rho_bar^2 <= 0.00222; ours 0.2300; paper 0.2300
+    n' =     32: j =   0, eps_c = 0.04712, delta = 0.00000, rho_bar^2 <= 0.00222; ours 0.2098; paper 0.2098
+    n' =     64: j =   0, eps_c = 0.04712, delta = 0.00000, rho_bar^2 <= 0.00222; ours 0.2001; paper 0.2001
+    n' =    128: j =   0, eps_c = 0.04712, delta = 0.00000, rho_bar^2 <= 0.00222; ours 0.1954; paper 0.1954
+    n' =    256: j =   0, eps_c = 0.04712, delta = 0.00000, rho_bar^2 <= 0.00222; ours 0.1930; paper 0.1930
+    n' =   1024: j =   0, eps_c = 0.04712, delta = 0.00000, rho_bar^2 <= 0.00222; ours 0.1913; paper 0.1913
+    n' =   4096: j =   1, eps_c = 0.00212, delta = 0.00195, rho_bar^2 <= 0.00214; ours 0.1875; paper 0.1908
+    n' =  16384: j =   1, eps_c = 0.00212, delta = 0.00049, rho_bar^2 <= 0.00059; ours 0.0975; paper 0.1907
+  beta = 0.0200, xi = 0.0900, q = 0.0989, q^2 = 0.0098
+    n' =      8: j =   0, eps_c = 0.09890, delta = 0.00000, rho_bar^2 <= 0.00978; ours 0.5941; paper 0.5941
+    n' =     16: j =   0, eps_c = 0.09890, delta = 0.00000, rho_bar^2 <= 0.00978; ours 0.4945; paper 0.4945
+    n' =     32: j =   0, eps_c = 0.09890, delta = 0.00000, rho_bar^2 <= 0.00978; ours 0.4486; paper 0.4486
+    n' =     64: j =   0, eps_c = 0.09890, delta = 0.00000, rho_bar^2 <= 0.00978; ours 0.4267; paper 0.4267
+    n' =    128: j =   0, eps_c = 0.09890, delta = 0.00000, rho_bar^2 <= 0.00978; ours 0.4159; paper 0.4159
+    n' =    256: j =   0, eps_c = 0.09890, delta = 0.00000, rho_bar^2 <= 0.00978; ours 0.4106; paper 0.4106
+    n' =   1024: j =   1, eps_c = 0.00890, delta = 0.00779, rho_bar^2 <= 0.00943; ours 0.3992; paper 0.4067
+    n' =   4096: j =   1, eps_c = 0.00890, delta = 0.00195, rho_bar^2 <= 0.00282; ours 0.2153; paper 0.4057
+    n' =  16384: j =   1, eps_c = 0.00890, delta = 0.00049, rho_bar^2 <= 0.00096; ours 0.1250; paper 0.4055
+  beta = 0.0400, xi = 0.1800, q = 0.2195, q^2 = 0.0482
+    n' =      8: j =   0, eps_c = 0.21951, delta = 0.00000, rho_bar^2 <= 0.04819; ours 1.4622; paper 1.4622
+    n' =     16: j =   0, eps_c = 0.21951, delta = 0.00000, rho_bar^2 <= 0.04819; ours 1.1756; paper 1.1756
+    n' =     32: j =   0, eps_c = 0.21951, delta = 0.00000, rho_bar^2 <= 0.04819; ours 1.0463; paper 1.0463
+    n' =     64: j =   0, eps_c = 0.21951, delta = 0.00000, rho_bar^2 <= 0.04819; ours 0.9851; paper 0.9851
+    n' =    128: j =   0, eps_c = 0.21951, delta = 0.00000, rho_bar^2 <= 0.04819; ours 0.9554; paper 0.9554
+    n' =    256: j =   1, eps_c = 0.03951, delta = 0.03095, rho_bar^2 <= 0.04609; ours 0.9190; paper 0.9407
+    n' =   1024: j =   1, eps_c = 0.03951, delta = 0.00779, rho_bar^2 <= 0.01627; ours 0.5287; paper 0.9298
+    n' =   4096: j =   2, eps_c = 0.00711, delta = 0.00390, rho_bar^2 <= 0.00484; ours 0.2833; paper 0.9271
+    n' =  16384: j =   2, eps_c = 0.00711, delta = 0.00098, rho_bar^2 <= 0.00147; ours 0.1549; paper 0.9265
+  beta = 0.0500, xi = 0.2250, q = 0.2903, q^2 = 0.0843
+    n' =      8: j =   0, eps_c = 0.29032, delta = 0.00000, rho_bar^2 <= 0.08429; ours 2.0827; paper 2.0827
+    n' =     16: j =   0, eps_c = 0.29032, delta = 0.00000, rho_bar^2 <= 0.08429; ours 1.6334; paper 1.6334
+    n' =     32: j =   0, eps_c = 0.29032, delta = 0.00000, rho_bar^2 <= 0.08429; ours 1.4318; paper 1.4318
+    n' =     64: j =   0, eps_c = 0.29032, delta = 0.00000, rho_bar^2 <= 0.08429; ours 1.3368; paper 1.3368
+    n' =    128: j =   0, eps_c = 0.29032, delta = 0.00000, rho_bar^2 <= 0.08429; ours 1.2907; paper 1.2907
+    n' =    256: j =   1, eps_c = 0.06532, delta = 0.03098, rho_bar^2 <= 0.05757; ours 1.0359; paper 1.2680
+    n' =   1024: j =   2, eps_c = 0.01470, delta = 0.01555, rho_bar^2 <= 0.01939; ours 0.5791; paper 1.2512
+    n' =   4096: j =   2, eps_c = 0.01470, delta = 0.00390, rho_bar^2 <= 0.00595; ours 0.3148; paper 1.2470
+    n' =  16384: j =   3, eps_c = 0.00331, delta = 0.00146, rho_bar^2 <= 0.00173; ours 0.1680; paper 1.2459
+  beta = 0.0800, xi = 0.3600, q = 0.5625, q^2 = 0.3164
+    n' =      8: j =   0, eps_c = 0.56250, delta = 0.00000, rho_bar^2 <= 0.31641; ours 5.7357; paper 5.7357
+    n' =     16: j =   0, eps_c = 0.56250, delta = 0.00000, rho_bar^2 <= 0.31641; ours 4.0623; paper 4.0623
+    n' =     32: j =   0, eps_c = 0.56250, delta = 0.00000, rho_bar^2 <= 0.31641; ours 3.2978; paper 3.2978
+    n' =     64: j =   1, eps_c = 0.20250, delta = 0.12242, rho_bar^2 <= 0.28339; ours 2.7561; paper 2.9292
+    n' =    128: j =   2, eps_c = 0.07290, delta = 0.12082, rho_bar^2 <= 0.17224; ours 1.9658; paper 2.7473
+    n' =    256: j =   2, eps_c = 0.07290, delta = 0.06146, rho_bar^2 <= 0.10104; ours 1.4236; paper 2.6568
+    n' =   1024: j =   3, eps_c = 0.02624, delta = 0.02327, rho_bar^2 <= 0.03184; ours 0.7527; paper 2.5890
+    n' =   4096: j =   4, eps_c = 0.00945, delta = 0.00779, rho_bar^2 <= 0.00954; ours 0.4013; paper 2.5720
+    n' =  16384: j =   5, eps_c = 0.00340, delta = 0.00244, rho_bar^2 <= 0.00279; ours 0.2141; paper 2.5678
+  beta = 0.1000, xi = 0.4500, q = 0.8182, q^2 = 0.6694
+    n' =      8: j =   0, eps_c = 0.81818, delta = 0.00000, rho_bar^2 <= 0.66942; ours 12.0148; paper 12.0148
+    n' =     16: j =   0, eps_c = 0.81818, delta = 0.00000, rho_bar^2 <= 0.66942; ours 7.9108; paper 7.9108
+    n' =     32: j =   2, eps_c = 0.16568, delta = 0.44424, rho_bar^2 <= 0.60967; ours 5.6678; paper 5.9697
+    n' =     64: j =   2, eps_c = 0.16568, delta = 0.23660, rho_bar^2 <= 0.38995; ours 3.6836; paper 4.9849
+    n' =    128: j =   3, eps_c = 0.07456, delta = 0.17823, rho_bar^2 <= 0.23872; ours 2.5113; paper 4.4751
+    n' =    256: j =   3, eps_c = 0.07456, delta = 0.09144, rho_bar^2 <= 0.13884; ours 1.7524; paper 4.2123
+    n' =   1024: j =   4, eps_c = 0.03355, delta = 0.03097, rho_bar^2 <= 0.04364; ours 0.8967; paper 4.0105
+    n' =   4096: j =   5, eps_c = 0.01510, delta = 0.00974, rho_bar^2 <= 0.01292; ours 0.4701; paper 3.9593
+    n' =  16384: j =   6, eps_c = 0.00679, delta = 0.00293, rho_bar^2 <= 0.00371; ours 0.2476; paper 3.9464
+  beta = 0.1111, xi = 0.5000, q = 1.0000, q^2 = 1.0000
+    n' =      8: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 18.8888; paper 18.8888
+    n' =     16: j =   1, eps_c = 0.50000, delta = 0.50075, rho_bar^2 <= 0.93339; ours 11.5677; paper 12.0073
+    n' =     32: j =   2, eps_c = 0.25000, delta = 0.45334, rho_bar^2 <= 0.70018; ours 7.1435; paper 8.7002
+    n' =     64: j =   3, eps_c = 0.12500, delta = 0.34128, rho_bar^2 <= 0.46385; ours 4.5267; paper 6.9655
+    n' =    128: j =   3, eps_c = 0.12500, delta = 0.17922, rho_bar^2 <= 0.28438; ours 2.9672; paper 6.0308
+    n' =    256: j =   4, eps_c = 0.06250, delta = 0.12082, rho_bar^2 <= 0.16444; ours 2.0021; paper 5.5318
+    n' =   1024: j =   5, eps_c = 0.03125, delta = 0.03862, rho_bar^2 <= 0.05156; ours 0.9909; paper 5.1367
+    n' =   4096: j =   6, eps_c = 0.01562, delta = 0.01168, rho_bar^2 <= 0.01527; ours 0.5139; paper 5.0345
+    n' =  16384: j =   7, eps_c = 0.00781, delta = 0.00341, rho_bar^2 <= 0.00439; ours 0.2699; paper 5.0086
+  beta = 0.1500, xi = 0.6750, q = 2.0769, q^2 = 4.3136
+    n' =      8: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 62.5175; paper 132.0807
+    n' =     16: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 35.5449; paper 76.0607
+    n' =     32: j =   6, eps_c = 0.19645, delta = 0.94315, rho_bar^2 <= 0.99815; ours 22.8538; paper 49.7482
+    n' =     64: j =   6, eps_c = 0.19645, delta = 0.62320, rho_bar^2 <= 0.80037; ours 14.0868; paper 35.1586
+    n' =    128: j =   7, eps_c = 0.13260, delta = 0.39272, rho_bar^2 <= 0.52486; ours 8.1964; paper 26.3064
+    n' =    256: j =   8, eps_c = 0.08951, delta = 0.23464, rho_bar^2 <= 0.31445; ours 4.7508; paper 20.7449
+    n' =   1024: j =  10, eps_c = 0.04078, delta = 0.07649, rho_bar^2 <= 0.09956; ours 1.7505; paper 15.1808
+    n' =   4096: j =  12, eps_c = 0.01858, delta = 0.02328, rho_bar^2 <= 0.02921; ours 0.7708; paper 13.3256
+    n' =  16384: j =  14, eps_c = 0.00847, delta = 0.00682, rho_bar^2 <= 0.00829; ours 0.3803; paper 12.8026
+  beta = 0.2000, xi = 0.9000, q = 9.0000, q^2 = 81.0000
+    n' =      8: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours inf; paper inf
+    n' =     16: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 1043.0674; paper 9459.6062
+    n' =     32: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 531.6432; paper 4856.7886
+    n' =     64: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 329.4035; paper 3036.6318
+    n' =    128: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 219.2640; paper 2045.3756
+    n' =    256: j =  41, eps_c = 0.11973, delta = 0.87780, rho_bar^2 <= 0.94483; ours 146.5416; paper 1429.0856
+    n' =   1024: j =  47, eps_c = 0.06363, delta = 0.33525, rho_bar^2 <= 0.39653; ours 46.5737; paper 740.9812
+    n' =   4096: j =  55, eps_c = 0.02739, delta = 0.10453, rho_bar^2 <= 0.12187; ours 12.9092; paper 410.6610
+    n' =  16384: j =  62, eps_c = 0.01310, delta = 0.03003, rho_bar^2 <= 0.03466; ours 3.5004; paper 248.5333
+  beta = 0.2200, xi = 0.9900, q = 99.0000, q^2 = 9801.0000
+    n' =      8: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours inf; paper inf
+    n' =     16: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours inf; paper inf
+    n' =     32: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours inf; paper inf
+    n' =     64: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours inf; paper inf
+    n' =    128: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 146163.1301; paper 14479851.8806
+    n' =    256: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 62220.6462; paper 6169545.9702
+    n' =   1024: j =   0, eps_c = 1.00000, delta = 0.00000, rho_bar^2 <= 1.00000; ours 25416.1888; paper 2525904.6953
+    n' =   4096: j = 720, eps_c = 0.07128, delta = 0.92203, rho_bar^2 <= 0.95587; ours 11928.3950; paper 1217567.0360
+    n' =  16384: j = 779, eps_c = 0.03940, delta = 0.34842, rho_bar^2 <= 0.38640; ours 3755.3291; paper 607823.8662
+  smallest cube side at which the condition holds (grid of ratio 1.05):
+  beta = 0.0100: first n' with rho_bar^2 + eta_bar < 1: about 4; with the paper's q^2 + eta < 1: about 4
+  beta = 0.0200: first n' with rho_bar^2 + eta_bar < 1: about 4; with the paper's q^2 + eta < 1: about 4
+  beta = 0.0400: first n' with rho_bar^2 + eta_bar < 1: about 54; with the paper's q^2 + eta < 1: about 54
+  beta = 0.0500: first n' with rho_bar^2 + eta_bar < 1: about 280; with the paper's q^2 + eta < 1: none found
+  beta = 0.0800: first n' with rho_bar^2 + eta_bar < 1: about 574; with the paper's q^2 + eta < 1: none found
+  beta = 0.1000: first n' with rho_bar^2 + eta_bar < 1: about 816; with the paper's q^2 + eta < 1: none found
+  beta = 0.1111: first n' with rho_bar^2 + eta_bar < 1: about 1046; with the paper's q^2 + eta < 1: none found
+  beta = 0.1500: first n' with rho_bar^2 + eta_bar < 1: about 2668; with the paper's q^2 + eta < 1: none found
+  beta = 0.2000: first n' with rho_bar^2 + eta_bar < 1: about 67290; with the paper's q^2 + eta < 1: none found
+  beta = 0.2200: first n' with rho_bar^2 + eta_bar < 1: none found; with the paper's q^2 + eta < 1: none found
+  [pass] the bound on rho_bar does not increase with n' along the printed sizes
+  for n' -> infinity the paper's condition needs q^2 + 4 q < 1, that is q < 0.2361, xi < 0.1910, beta < 0.0424
+
+## C. Consistency in the two-dimensional Z2 control (aligned box of coarse sites (s; 4))
+  exact rho_s = sinh(5 theta)/sinh((5 s - 1) theta), theta = -4 log tanh(beta); bound min(1, xi^(2s-2)/(1-xi)), xi = 3 tanh(2 beta)
+  beta = 0.05, xi = 0.2990: s=2: exact 1.506e-21, bound 1.275e-1; s=3: exact 1.412e-47, bound 1.140e-2; s=4: exact 1.325e-73, bound 1.019e-3; s=5: exact 1.242e-99, bound 9.114e-5;
+  beta = 0.10, xi = 0.5921: s=2: exact 9.482e-17, bound 8.596e-1; s=3: exact 8.872e-37, bound 3.014e-1; s=4: exact 8.301e-57, bound 1.057e-1; s=5: exact 7.767e-77, bound 3.705e-2;
+  beta = 0.15, xi = 0.8739: s=2: exact 5.829e-14, bound 1.000e0; s=3: exact 1.670e-30, bound 1.000e0; s=4: exact 4.783e-47, bound 1.000e0; s=5: exact 1.370e-63, bound 1.000e0;
+  beta = 0.17, xi = 0.9824: s=2: exact 4.175e-13, bound 1.000e0; s=3: exact 1.401e-28, bound 1.000e0; s=4: exact 4.703e-44, bound 1.000e0; s=5: exact 1.579e-59, bound 1.000e0;
+  [pass] the exact value is below the bound in every case
+
+Summary: 3 passed, 0 failed
