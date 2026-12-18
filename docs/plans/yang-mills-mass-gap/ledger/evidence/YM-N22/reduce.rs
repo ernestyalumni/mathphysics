@@ -376,7 +376,8 @@ fn tau(x: &[f64]) -> Tau {
                 value,
                 lag: k + 1,
                 constant: false,
-                capped: k + 1 == 128,
+                // N20b registration rule 3: a first nonpositive Gamma at lags (127,128) closes the series.
+                capped: false,
             };
         }
         value += sum;
@@ -544,7 +545,8 @@ fn starts(name: &str, data: &[&Series], idx: usize, b: usize, floor: f64) -> boo
     let hot = summary(&a, idx, b);
     let cold = summary(&c, idx, b);
     let dif = (hot.value - cold.value).abs();
-    let limit = (3.8 * hot.se().hypot(cold.se())).max(floor);
+    // N20b registration rule 7: plain pair-level standard errors of the hot and cold groups.
+    let limit = (3.8 * hot.errs[0].hypot(cold.errs[0])).max(floor);
     let pass = dif <= limit;
     println!(
         "START {name} hot={:.12} cold={:.12} diff={dif:.12} limit={limit:.12} pass={pass}",
