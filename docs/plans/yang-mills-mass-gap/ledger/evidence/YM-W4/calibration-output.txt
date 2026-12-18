@@ -1,0 +1,17 @@
+YM-W4: calibration of the local search
+
+## I. Local search on values known to be attained, 120 s each
+  [pass] period 2, K <= 15: found after 0.0 s, verified, largest 15
+  [pass] period 2, K <= 16: found after 0.0 s, verified, largest 16
+  [pass] period 2, K <= 17: found after 0.0 s, verified, largest 17
+  [pass] period 2, K' <= 15: found after 0.0 s, verified, largest 15
+  [pass] period 2, K' <= 16: found after 0.0 s, verified, largest 16
+  [pass] period 2, K' <= 17: found after 0.0 s, verified, largest 17
+  [pass] period 4, K <= 15: found after 5.9 s, verified, largest 15
+  [pass] period 4, K <= 16: found after 0.4 s, verified, largest 16
+  [pass] period 4, K <= 17: found after 0.0 s, verified, largest 17
+  [pass] period 4, K' <= 15: found after 8.4 s, verified, largest 15
+  [pass] period 4, K' <= 16: found after 0.4 s, verified, largest 16
+  [pass] period 4, K' <= 17: found after 0.0 s, verified, largest 17
+
+Summary: 12 passed, 0 failed; wall time 15 s

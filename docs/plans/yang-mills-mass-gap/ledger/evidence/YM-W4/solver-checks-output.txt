@@ -1,0 +1,12 @@
+YM-W4: checks of the exhaustive search with propagation
+
+## G. A random part of a known set is imposed; the search must complete it
+  [pass] K <= 15, finite trees: 3000 trials, 3000 completed and verified, 0 wrongly refuted, 0 invalid, 0 stopped at 5 s
+  [pass] K' <= 15, finite trees: 3000 trials, 3000 completed and verified, 0 wrongly refuted, 0 invalid, 0 stopped at 5 s
+  [pass] K <= 15, wider class: 3000 trials, 3000 completed and verified, 0 wrongly refuted, 0 invalid, 0 stopped at 5 s
+  [pass] K' <= 14, wider class: 3000 trials, 3000 completed and verified, 0 wrongly refuted, 0 invalid, 0 stopped at 5 s
+
+## H. K <= 14 with finite trees, by the first backtracking program (no propagation)
+  [pass] no forest; the search over the sixteen markings is complete (3066142389 nodes), in agreement with the search with propagation
+
+Summary: 5 passed, 0 failed; wall time 1013 s

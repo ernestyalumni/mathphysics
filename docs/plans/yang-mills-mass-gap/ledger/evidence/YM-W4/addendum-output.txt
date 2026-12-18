@@ -1,0 +1,27 @@
+YM-W4 addendum: exhaustive search with propagation at period two; the conditioned count
+
+## D. Period two: the least K, exhaustive with propagation
+  [pass] the reflection of each direction is a bijection of the link classes that preserves the partner structure, exchanges the two links of its path and fixes the other paths: the sixteen markings are equivalent
+  K <= 13: no forest; the search over the sixteen markings is complete (102637 nodes)
+  [pass] control: K <= 13 is excluded, as in the first run
+  K <= 14: no forest; the search over the sixteen markings is complete (1660017 nodes)
+  K <= 15: a forest exists (334 nodes)
+  [pass] verified on the torus of side 4: forest, one fixed link on every coarse path, at most one coarse site per tree; largest number of free partners 15; free links by number of free partners: 10: 16, 11: 96, 12: 80, 13: 208, 14: 176, 15: 208
+  15 fixed link classes (x; direction): (0,0,0,0;0) (0,0,0,0;1) (0,0,0,0;2) (0,0,0,0;3) (1,1,0,0;0) (1,1,0,0;2) (1,0,1,0;2) (1,0,1,0;3) (0,1,1,0;1) (1,0,0,1;3) (0,1,0,1;1) (0,0,1,1;1) (1,0,1,1;1) (0,1,1,1;0) (1,1,1,1;2); K' of this forest 15; spectral radius of the free-partner graph 13.5189
+
+## E. The conditioned count K' (marked links frozen)
+  with no link fixed off the paths (first links fixed): K' = 18, K = 18
+  K' <= 11: no forest; the search over the sixteen markings is complete (17168 nodes)
+  [pass] K' <= 11 is excluded at period two (the claim on paper says so at every period)
+  K' <= 12: no forest; the search over the sixteen markings is complete (63152 nodes)
+  K' <= 13: no forest; the search over the sixteen markings is complete (275680 nodes)
+  K' <= 14: no forest; the search over the sixteen markings is complete (4901360 nodes)
+  K' <= 15: a forest exists (33 nodes)
+  [pass] verified on the torus of side 4: forest, one fixed link on every coarse path, at most one coarse site per tree; largest K' 15; links that are neither fixed nor marked, by number of such partners: 8: 32, 9: 16, 10: 112, 11: 112, 12: 80, 13: 144, 14: 80, 15: 144
+  15 fixed link classes (x; direction): (0,0,0,0;0) (0,0,0,0;1) (0,0,0,0;2) (0,0,0,0;3) (1,0,0,0;1) (1,1,0,0;2) (1,1,0,0;3) (1,0,1,0;3) (0,1,1,0;2) (1,1,1,0;1) (0,1,0,1;2) (1,1,0,1;1) (1,0,1,1;0) (0,1,1,1;0) (1,1,1,1;3); K of this forest 16; spectral radius of the conditioned partner graph 12.7117
+  period four, K' <= 14: no forest found by local search in 600 s (not exhaustive)
+  period four, K' <= 13: no forest found by local search in 600 s (not exhaustive)
+  period four, K' <= 12: no forest found by local search in 600 s (not exhaustive)
+  least K' found: period two 15, period four 15; ranges beta < 0.2667 and beta < 0.2667
+
+Summary: 5 passed, 0 failed; wall time 1824 s

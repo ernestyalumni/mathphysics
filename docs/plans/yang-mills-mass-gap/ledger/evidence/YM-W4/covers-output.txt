@@ -1,0 +1,10 @@
+YM-W4: forests of fixed links and the block variables
+
+## A. Exactly one fixed link in every plaquette
+  [pass] period 2: at every coarse site the four first links are pairwise partners, and so are the four second links ending there (1 coarse sites, 4 paths)
+  [pass] period 4: at every coarse site the four first links are pairwise partners, and so are the four second links ending there (16 coarse sites, 64 paths)
+  period 2: 8 sets with exactly one link in every plaquette; 8 without a cycle in Z^4; 8 with one outgoing link at every site, of which 8 without a cycle; 0 satisfy (C1); the largest number of the four paths served by one of them is 0
+  [pass] none of them satisfies (C1)
+  [pass] at most two of the four paths are served (claim 1)
+
+Summary: 4 passed, 0 failed; wall time 0 s
