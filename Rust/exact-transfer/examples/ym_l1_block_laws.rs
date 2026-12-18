@@ -11,7 +11,10 @@
 //!    the coarse paths) through the links off the paths, on the period-two cell. With
 //!    c = beta/4: u = c a + c A u on the 56 classes off the paths, and
 //!    t = c M_0 + c sum_k A_{l k} u_k at a marked class l; the row sums of the influence
-//!    matrix of the level-one law are at most t/(1 - t).
+//!    matrix of the level-one law are at most t (the registration stated t/(1 - t)).
+//!
+//! C. The same bound on the period-four cell, for the straight-path map with blocks of
+//!    side four and two choices of the marked link (addendum to the registration).
 
 use std::time::Instant;
 
@@ -320,6 +323,137 @@ fn part_b(checks: &mut Checks) {
     println!();
 }
 
+// ---------------------------------------------------------------------------------------
+// C. The same bound for the straight-path map with blocks of side b (addendum).
+// ---------------------------------------------------------------------------------------
+
+/// The period-b cell with one coarse site class: partner lists and the kind of every link
+/// class (0 off the paths, 1 set to the identity, 2 marked).
+struct PathCell {
+    partners: Vec<Vec<u32>>,
+    kind: Vec<u8>,
+}
+
+fn build_cell(b: usize, marked_step: usize) -> PathCell {
+    let sites = b.pow(4);
+    let coordinates = |site: usize| [site % b, (site / b) % b, (site / (b * b)) % b, site / (b * b * b)];
+    let shift = |site: usize, direction: usize| {
+        let mut c = coordinates(site);
+        c[direction] = (c[direction] + 1) % b;
+        c[0] + b * (c[1] + b * (c[2] + b * c[3]))
+    };
+    let mut partners: Vec<Vec<u32>> = vec![Vec::with_capacity(18); 4 * sites];
+    for site in 0..sites {
+        for &(p, q) in PLANES.iter() {
+            let links = [4 * site + p, 4 * shift(site, p) + q, 4 * shift(site, q) + p, 4 * site + q];
+            for &l in &links {
+                for &m in &links {
+                    if m != l {
+                        partners[l].push(m as u32);
+                    }
+                }
+            }
+        }
+    }
+    let mut kind = vec![0u8; 4 * sites];
+    for site in 0..sites {
+        let c = coordinates(site);
+        for nu in 0..4 {
+            if (0..4).all(|k| k == nu || c[k] == 0) {
+                kind[4 * site + nu] = if c[nu] == marked_step { 2 } else { 1 };
+            }
+        }
+    }
+    PathCell { partners, kind }
+}
+
+/// t(beta) for the cell, and whether the iteration converged.
+fn chain_bound(cell: &PathCell, beta: f64) -> (f64, bool) {
+    let c = beta / 4.0;
+    let n = cell.kind.len();
+    let marked_partners: Vec<f64> = (0..n)
+        .map(|k| cell.partners[k].iter().filter(|&&p| cell.kind[p as usize] == 2).count() as f64)
+        .collect();
+    let mut u = vec![0.0f64; n];
+    let mut converged = false;
+    for _ in 0..400000 {
+        let mut change = 0.0f64;
+        let mut next = vec![0.0f64; n];
+        for k in 0..n {
+            if cell.kind[k] == 0 {
+                let mut sum = marked_partners[k];
+                for &p in &cell.partners[k] {
+                    if cell.kind[p as usize] == 0 {
+                        sum += u[p as usize];
+                    }
+                }
+                next[k] = c * sum;
+                change = change.max((next[k] - u[k]).abs());
+            }
+        }
+        u = next;
+        if change < 1.0e-16 {
+            converged = true;
+            break;
+        }
+        if !change.is_finite() || change > 1.0e6 {
+            break;
+        }
+    }
+    let mut worst = 0.0f64;
+    for l in 0..n {
+        if cell.kind[l] == 2 {
+            let mut t = 0.0;
+            for &p in &cell.partners[l] {
+                t += match cell.kind[p as usize] {
+                    2 => c,
+                    0 => c * u[p as usize],
+                    _ => 0.0,
+                };
+            }
+            worst = worst.max(t);
+        }
+    }
+    (worst, converged)
+}
+
+fn part_c(checks: &mut Checks) {
+    println!("## C. The same bound for blocks of side four (addendum)");
+    let reference = build_cell(2, 1);
+    let (t_reference, ok_reference) = chain_bound(&reference, 0.1);
+    println!(
+        "  {} the general routine reproduces part B at blocks of side two: t(0.1) = {t_reference:.6}",
+        checks.tag(ok_reference && (t_reference - 0.097517).abs() < 1.0e-6)
+    );
+    for (label, marked_step) in [("last link of each path marked", 3usize), ("second link of each path marked", 1)] {
+        let cell = build_cell(4, marked_step);
+        let off = cell.kind.iter().filter(|&&k| k == 0).count();
+        let marked: Vec<usize> = (0..cell.kind.len()).filter(|&l| cell.kind[l] == 2).collect();
+        let m0 = marked.iter().map(|&l| cell.partners[l].iter().filter(|&&p| cell.kind[p as usize] == 2).count()).max().unwrap();
+        println!("  blocks of side 4, {label}: {off} classes off the paths, {} marked, {} fixed; a marked link has at most {m0} marked partners", marked.len(), cell.kind.iter().filter(|&&k| k == 1).count());
+        println!("    beta      t             t/c         t/(1-t)");
+        for beta in [0.02, 0.05, 0.08, 0.1, 0.12, 0.15, 0.18, 0.2, 0.21, 0.22] {
+            let (t, converged) = chain_bound(&cell, beta);
+            let bound = if t < 1.0 { format!("{:.3e}", t / (1.0 - t)) } else { "none".to_string() };
+            println!("    {beta:<8}  {t:<12.4e}  {:<10.4e}  {bound}{}", t / (beta / 4.0), if converged { "" } else { "  (not converged)" });
+        }
+        let (t_small, _) = chain_bound(&cell, 1.0e-4);
+        println!("    t/c at beta = 0.0001: {:.6}", t_small / 2.5e-5);
+        let (mut lo, mut hi) = (0.0f64, 0.26f64);
+        for _ in 0..40 {
+            let mid = 0.5 * (lo + hi);
+            let (t, converged) = chain_bound(&cell, mid);
+            if converged && t < 0.5 {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        println!("    largest beta with a converged series and t < 1/2: {lo:.4}");
+    }
+    println!();
+}
+
 fn main() {
     let start = Instant::now();
     let mut checks = Checks { passed: 0, failed: 0 };
@@ -327,6 +461,7 @@ fn main() {
     println!();
     part_a(&mut checks);
     part_b(&mut checks);
+    part_c(&mut checks);
     println!("Summary: {} passed, {} failed; wall time {:.0} s", checks.passed, checks.failed, start.elapsed().as_secs_f64());
     if checks.failed > 0 {
         std::process::exit(1);

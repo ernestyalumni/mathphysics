@@ -66,7 +66,7 @@ Couplings are the $\beta$ of the weight above, which is the paper's $\beta_W$ (`
 | (S), any collar | (X) for the inner cube (below) | the same | the same $q$; no gain from the collar |
 | (L) | counting lemma of YM-AX1, E2, for independent coarse links | $\beta=0$ | the fraction of removed links |
 | (L) | none | every $\beta>0$ | |
-| (F) | Theorem 118 (fibre inequality), `main.tex:9258–9261` | $\beta<\frac29$ and $\alpha_{n'}<1$ | $C_F=1/(1-\alpha_{n'})$ |
+| (F) | Theorem 118 (fiber inequality), `main.tex:9258–9261` | $\beta<\frac29$ and $\alpha_{n'}<1$ | $C_F=1/(1-\alpha_{n'})$ |
 | (D) | inside Theorem 120, `main.tex:9397–9405`; ranges in Corollary 121(i), `main.tex:9493–9499` | $\beta<\frac29$, used with $q^2+\eta<1$ | $R=R_{n'}$ as printed there |
 
 - **(S) and (S$_c$) from (X).** If $V'_{x''}\subset V'_{x'}$, the fine exterior of the larger cube is contained in that of the smaller one, and so is the coarse exterior of the inner cube: $\mathcal F_{x'}\vee\mathcal G''_{x'}\subset\mathcal F_{x''}$. For $g$ with $P_{T(x'')}g=0$: $\lVert\Pi_{\mathcal F_{x'}\vee\mathcal G''_{x'}}(g\circ c)\rVert\le\lVert\Pi_{\mathcal F_{x''}}(g\circ c)\rVert\le\rho\lVert g\rVert$. So $\varepsilon\le\varepsilon_c\le\rho$ of the inner cube, and Theorem 119(i) gives $\varepsilon_c\le q$. In the free field the collar gains a factor five in $\varepsilon^2$ already at one fine layer (YM-LEM7); the theorem cannot show such a gain, because its constant does not depend on the cube.

@@ -124,7 +124,7 @@ It feeds Theorem 66 only. It gives nothing toward the condition of Theorem 45, w
 | 1 | (S), screening across a collar | proved per cube without collar for $\beta<\frac19$ ($q<1$; source); with a collar, $\varepsilon_c\le q\xi^j$ for $\beta<\frac29$ (row 35, conjectured). Free field: computed (row 27). **Missing: any bound at $\beta\ge\frac29$** | yes |
 | 2 | (L), layer loss | $\beta<\frac29$ (row 34, conjectured); scalar free field for all functions (row 29); gauge free field computed (row 30); control (row 23). **Missing: any bound at $\beta\ge\frac29$** | yes |
 | 3 | Lemma 7, (S) and (L) give ($\bar{\mathrm X}$) | holds for every law (accepted) | no |
-| 4 | (F), the fibre inequality | source's Theorem 118, $\alpha_{n'}<1$, in the range $\xi<1$. **Missing beyond $\beta<\frac29$**; the forest of W4 would give $\frac4{15}$, unwritten | yes |
+| 4 | (F), the fiber inequality | source's Theorem 118, $\alpha_{n'}<1$, in the range $\xi<1$. **Missing beyond $\beta<\frac29$**; the forest of W4 would give $\frac4{15}$, unwritten | yes |
 | 5 | (D) of Theorem 114, constant $R$ | source's Theorem 120 and Corollary 121, same range. **Missing beyond it** | yes |
 | 6 | The numerical condition $\bar\rho^{\,2}+\bar\eta<1$ | at $\beta<\frac29$ only for large cubes (row 36); the source's per-cube condition fails above $0.0424$ | yes |
 | 7 | Theorem 114 with ($\bar{\mathrm X}$) | holds for every law (accepted) | no |
@@ -135,6 +135,8 @@ It feeds Theorem 66 only. It gives nothing toward the condition of Theorem 45, w
 | 12 | Torus limit, continuum limit in the sense of Definition 44 with dense range, nontriviality | **Missing**; the source's statement (E) (`:13166–13190`). Not addressed by this route | — |
 
 At strong coupling the conclusion BP is already proved directly for the Wilson measure (the source's Corollary 74), so the strong-coupling entries of links 1, 2, 4, 5, 6 demonstrate the mechanism and add no consequence. Along the tuning the strong-coupling range contains finitely many $k$ (`:9667`).
+
+**Added after YM-L1** (conjectured, no second reader). Link 8 is not an independent link for a straight-path tower. By [YM-L1](YM-L1-block-variable-laws.md), Proposition 2, the split inequality at a lower level follows from the split inequality for the Wilson measure at the finest level with the composite straight-path map, by the source's descent inequality (Theorem 94 (i)); at strong coupling it then follows from the source's Theorem 120. So "missing at every coupling" above should read: reduced to the Wilson measure with long paths, proved from the source at strong coupling, open at weak coupling. The same note argues, as a heuristic, that at weak coupling the straight-path tower degenerates beyond path lengths of order $\beta$.
 
 ### E4. What none of this touches: uniformity at fixed physical length
 
@@ -165,4 +167,4 @@ Even granted, it leaves links 4, 5, 8, 10 and 12.
 
 ## Resume here
 
-For a reader who starts here: E3 is the map, E1 the inventory. The next mathematical step inside the route is either a decay lemma for the fibre measure at $\beta\ge\frac29$ that is not a single-link Kantorovich argument (the finite-box condition queued by the PI is of this kind), or a first statement of any kind about the law of the block variables (link 8). The next step outside it is the seed.
+For a reader who starts here: E3 is the map, E1 the inventory. The next mathematical step inside the route is either a decay lemma for the fiber measure at $\beta\ge\frac29$ that is not a single-link Kantorovich argument (the finite-box condition queued by the PI is of this kind), or a first statement of any kind about the law of the block variables (link 8). The next step outside it is the seed.

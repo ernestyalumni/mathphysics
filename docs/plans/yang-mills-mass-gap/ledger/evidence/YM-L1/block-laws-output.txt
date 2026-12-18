@@ -27,4 +27,35 @@ YM-L1: the law of the block variables, two small computations
   t = 1/3, where the bound is 1/2: beta = 0.203187 (xi = 18 c = 0.9143)
   convergence of the chain series: beta < 4 / (spectral radius) = 0.241211
 
-Summary: 7 passed, 0 failed; wall time 11 s
+## C. The same bound for blocks of side four (addendum)
+  [pass] the general routine reproduces part B at blocks of side two: t(0.1) = 0.097517
+  blocks of side 4, last link of each path marked: 1008 classes off the paths, 4 marked, 12 fixed; a marked link has at most 3 marked partners
+    beta      t             t/c         t/(1-t)
+    0.02      1.5460e-2     3.0921e0    1.570e-2
+    0.05      4.0491e-2     3.2393e0    4.220e-2
+    0.08      6.8017e-2     3.4008e0    7.298e-2
+    0.1       8.7977e-2     3.5191e0    9.646e-2
+    0.12      1.0946e-1     3.6486e0    1.229e-1
+    0.15      1.4524e-1     3.8731e0    1.699e-1
+    0.18      1.8722e-1     4.1605e0    2.303e-1
+    0.2       2.2180e-1     4.4360e0    2.850e-1
+    0.21      2.4463e-1     4.6597e0    3.239e-1
+    0.22      2.9383e-1     5.3424e0    4.161e-1
+    t/c at beta = 0.0001: 3.000450
+    largest beta with a converged series and t < 1/2: 0.2237
+  blocks of side 4, second link of each path marked: 1008 classes off the paths, 4 marked, 12 fixed; a marked link has at most 0 marked partners
+    beta      t             t/c         t/(1-t)
+    0.02      4.6202e-4     9.2404e-2   4.622e-4
+    0.05      3.0216e-3     2.4173e-1   3.031e-3
+    0.08      8.1668e-3     4.0834e-1   8.234e-3
+    0.1       1.3319e-2     5.3274e-1   1.350e-2
+    0.12      2.0162e-2     6.7205e-1   2.058e-2
+    0.15      3.4655e-2     9.2413e-1   3.590e-2
+    0.18      5.7611e-2     1.2803e0    6.113e-2
+    0.2       8.4611e-2     1.6922e0    9.243e-2
+    0.21      1.1113e-1     2.1167e0    1.250e-1
+    0.22      2.1197e-1     3.8539e0    2.690e-1
+    t/c at beta = 0.0001: 0.000450
+    largest beta with a converged series and t < 1/2: 0.2231
+
+Summary: 8 passed, 0 failed; wall time 29 s

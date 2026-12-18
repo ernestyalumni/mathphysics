@@ -91,9 +91,9 @@ With no link fixed off the paths (the gauge of Lemma 116 alone) $K=K'=18$.
 
 ### E5. The count for the fully conditioned measure
 
-In the proof of the source's Lemma 117 (i) the matrix $\mathbf C$ has rows and columns in the set $V$ of links that are integrated, and the bound used is "Each column of $\mathbf C$ and the vector $\mathbf c$ have sums at most $18\mathfrak c=\xi$, since a link has eighteen partners" (`main.tex:9216–9218`). When all block variables are conditioned on, as in the fibre inequality (Theorem 118, where $V=E'_0\cap V'_{x'}$ and the path links are frozen, `main.tex:9264–9272`), the marked links are not in $V$. The column sums are then at most $K'(F)\,\mathfrak c$ and $\mathbf c$ still has sum at most $18\mathfrak c$.
+In the proof of the source's Lemma 117 (i) the matrix $\mathbf C$ has rows and columns in the set $V$ of links that are integrated, and the bound used is "Each column of $\mathbf C$ and the vector $\mathbf c$ have sums at most $18\mathfrak c=\xi$, since a link has eighteen partners" (`main.tex:9216–9218`). When all block variables are conditioned on, as in the fiber inequality (Theorem 118, where $V=E'_0\cap V'_{x'}$ and the path links are frozen, `main.tex:9264–9272`), the marked links are not in $V$. The column sums are then at most $K'(F)\,\mathfrak c$ and $\mathbf c$ still has sum at most $18\mathfrak c$.
 
-Where the block variables of a region are integrated, as in YM-W2 (there $V_0$ contains the marked links of the region $S$), the marked links are in $V$ and $K(F)$ is the count. So $K'$ serves the fibre inequality (F), and $K$ serves (L) and the screening across a collar.
+Where the block variables of a region are integrated, as in YM-W2 (there $V_0$ contains the marked links of the region $S$), the marked links are in $V$ and $K(F)$ is the count. So $K'$ serves the fiber inequality (F), and $K$ serves (L) and the screening across a collar.
 
 ### E6. The decay lemma in a forest gauge, and what is not written
 
