@@ -715,6 +715,10 @@ fn main() {
     let mut solver = Solver::new(Lattice::new(), tol);
     let mut checks = Checks::new();
     let mut summaries: Vec<WordSummary> = Vec::new();
+    let mut x1_count = 0usize;
+    let mut x1_fail = 0usize;
+    let mut x1_worst_abs: f64 = 0.0;
+    let mut x1_worst_rel: f64 = 0.0;
 
     println!("YM-FFFO probe overlap (free field)");
     println!(

@@ -14,7 +14,7 @@ No status changes. This is a statement about the Gaussian model.
 
 ## Labels
 
-**reproduced** for the Gaussian model: item 1 by two independent implementations; items 2 to 4 by one implementation with internal validations (an exact identity to $10^{-13}$, 156 checks). **conjectured**: the second-order formulas (elementary Gaussian algebra, no second reader) and any inference to the SU(2) Wilson law.
+**reproduced** for the Gaussian model: item 1 by two independent implementations; items 2 to 4 by one implementation with internal validations (an exact identity to $10^{-13}$, 175 checks). **conjectured**: the second-order formulas (elementary Gaussian algebra, no second reader) and any inference to the SU(2) Wilson law.
 
 ## Evidence
 
@@ -41,14 +41,16 @@ The values at $n'=4$ and $n'=8$ rest on the first program alone; its code path t
 
 ### E2. The probe test: set-up
 
-`Rust/exact-transfer/examples/ym_fffo_probe_overlap.rs`, output [probe-overlap-output.txt](../ledger/evidence/YM-FFFO/probe-overlap-output.txt), 58 solves, about 85 seconds. Geometry, words, collars, validations and decision rule are in the registration, which was committed before the program existed.
+`Rust/exact-transfer/examples/ym_fffo_probe_overlap.rs`, output [probe-overlap-output.txt](../ledger/evidence/YM-FFFO/probe-overlap-output.txt), 58 solves, 175 checks, about 85 seconds. The commit `d8ab8a6a6` of this branch holds a snapshot of the program taken while the subagent was still editing it; that snapshot does not compile. The next commit holds the final program and its output, whose summary table is identical. Geometry, words, collars, validations and decision rule are in the registration, which was committed before the program existed.
 
 - Lattice $12^3\times96$, free field. Base fluxes at time 1: $\phi_B$ (spatial plaquette) and $\phi_E$ (temporal plaquette). Words: $f_a=\phi$ and $f_a-f_b$ ($f_b$ later by $t$) at first order; $f_a^2$ and $f_a^2-f_b^2$ at second order.
 - Collars $\mathcal C_\varrho$ in the time band $[-2,0]$: $32$, $352$, $1512$ coarse links for $\varrho=0,1,2$; the last is every coarse link of the band.
 - For each word: $c=\lVert\Pi_{\mathcal C}f\rVert/\lVert h_f\rVert$; the correlations $\rho_j$ of the probe with its copies; $A_n$, $\Delta_n=c-A_n$, $b_n=1-2\Delta_n^2/(n-1)$.
 - For a Gaussian field the second-order quantities are polynomials in the first-order ones: with $\mu=\mathbb E[f\mid\mathcal C]$, $\Pi_{\mathcal C}(f^2)=\mu^2+\text{const}$, $\lVert\Pi_{\mathcal C}(f^2)\rVert^2=2(\operatorname{Var}\mu)^2$, and the correlation of two copies is the square of the first-order one. So for $f^2$ the overlap is $c^2$ and the copies are even less correlated.
 
-Validations, all passed: the identity $\operatorname{Var}f-\operatorname{Var}(f\mid X_0,X_H)=\operatorname{Cov}(\Theta f,f)$ of YM-R552r (1) to $1.9\times10^{-13}$ for both fluxes; the explained variance from the regression functional against the conditional variance, 72 comparisons to $3.5\times10^{-13}$; monotonicity of the reflected readings; gauge invariance; symmetry of the cross reading; every solve below $10^{-11}$.
+Validations, all passed: the identity $\operatorname{Var}f-\operatorname{Var}(f\mid X_0,X_H)=\operatorname{Cov}(\Theta f,f)$ of YM-R552r (1) to $1.9\times10^{-13}$ for both fluxes; the explained variance from the regression functional against the conditional variance, 72 comparisons to $3.5\times10^{-13}$; monotonicity of the reflected readings; gauge invariance; symmetry of the cross reading; every solve below $10^{-11}$. An extra check added by the subagent recomputes every probe covariance by a second route without the solves for the regression functionals and agrees to $9\times10^{-14}$ of the variance.
+
+**Numerical limits, found by the subagent.** With the registered tolerance $10^{-11}$ all 58 solves converge. At $10^{-12}$ eight solves for the regression functional of the later word diverge, those with the smallest right-hand sides; the likely cause is a rounding component of that functional outside the range of $Q$, which was not measured. Between tolerances $10^{-10}$ and $10^{-11}$ the overlaps, the certified bounds and the numbers of copies are identical in all printed digits on all 72 lines, and the first-lag correlations and true ratios change by at most $2.3\times10^{-6}$ relative. Covariances that involve the later word and are below about $10^{-12}$ in absolute value have few reliable digits; they enter the filtered words at a level that does not affect any printed bound.
 
 ### E3. Results
 

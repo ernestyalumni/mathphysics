@@ -56,6 +56,7 @@ v_a =    3.3596866e-3  v_b =    3.7267223e-7  c_ab =    2.9233323e-5  c_ab (from
       7   -1.1489984e-8   1.4088269e-10   1.4094824e-10  -1.7157096e-12
       8   -1.1503403e-8   1.4069489e-10   1.4070136e-10  -1.7189767e-12
       9   -1.1505101e-8   1.4067619e-10   1.4066646e-10  -1.7194603e-12
+[pass] X1: phiB t=4 rho=0: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 4.311e-14 ab 4.161e-14 ba 5.785e-16 bb 5.417e-16; max |difference / gamma|: aa 5.930e-6 ab 1.412e-4 ba 2.024e-6 bb 4.797e-4 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=4 rho=0: gamma_aa(0) = v_a (deviation 1.191e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=4 rho=0: gamma_bb(0) = v_b (deviation 9.858e-16, tolerance 1.0e-8)
 [pass] V2: phiB t=4 rho=0: gamma_ab(0) = c_ab (deviation 2.495e-13, tolerance 1.0e-8)
@@ -178,6 +179,7 @@ v_a =    3.6457847e-3  v_b =    2.4648544e-6  c_ab =    4.6440732e-5  c_ab (from
       7   -3.3842778e-8   7.0467844e-10   7.0527107e-10  -1.4039339e-11
       8   -3.3898433e-8   7.0048635e-10   7.0054226e-10  -1.4393464e-11
       9   -3.3905584e-8   6.9993440e-10   6.9991809e-10  -1.4440278e-11
+[pass] X1: phiB t=4 rho=1: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 6.602e-14 ab 6.251e-14 ba 3.419e-15 bb 3.316e-15; max |difference / gamma|: aa 1.272e-5 ab 4.435e-5 ba 2.330e-6 bb 1.181e-4 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=4 rho=1: gamma_aa(0) = v_a (deviation 3.994e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=4 rho=1: gamma_bb(0) = v_b (deviation 3.963e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=4 rho=1: gamma_ab(0) = c_ab (deviation 3.008e-13, tolerance 1.0e-8)
@@ -300,6 +302,7 @@ v_a =    3.6525141e-3  v_b =    3.2876646e-6  c_ab =    4.8157127e-5  c_ab (from
       7   -3.7328016e-8  -1.5460400e-11  -1.5169082e-11   1.2031999e-12
       8   -3.7398998e-8  -2.3815307e-11  -2.3758330e-11   1.4443421e-13
       9   -3.7408168e-8  -2.4918148e-11  -2.4888700e-11   6.5899790e-15
+[pass] X1: phiB t=4 rho=2: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 6.629e-14 ab 6.302e-14 ba 3.946e-15 bb 3.936e-15; max |difference / gamma|: aa 9.226e-6 ab 2.038e-3 ba 8.305e-5 bb 2.986e-1 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=4 rho=2: gamma_aa(0) = v_a (deviation 3.511e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=4 rho=2: gamma_bb(0) = v_b (deviation 1.648e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=4 rho=2: gamma_ab(0) = c_ab (deviation 3.517e-13, tolerance 1.0e-8)
@@ -439,6 +442,7 @@ v_a =    3.3596866e-3  v_b =    1.6070890e-9  c_ab =    1.7445698e-6  c_ab (from
       3   -1.1384810e-8   1.0165797e-11   1.0199129e-11  -8.6030052e-15
       4   -1.1503403e-8   1.0036160e-11   1.0019352e-11  -8.7606773e-15
       5   -1.1505343e-8   1.0060919e-11   1.0049344e-11  -8.7338706e-15
+[pass] X1: phiB t=8 rho=0: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 4.311e-14 ab 4.161e-14 ba 4.010e-17 bb 3.699e-17; max |difference / gamma|: aa 5.930e-6 ab 2.046e-3 ba 1.995e-6 bb 3.773e-3 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=8 rho=0: gamma_aa(0) = v_a (deviation 1.191e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=8 rho=0: gamma_bb(0) = v_b (deviation 6.292e-17, tolerance 1.0e-8)
 [pass] V2: phiB t=8 rho=0: gamma_ab(0) = c_ab (deviation 1.448e-13, tolerance 1.0e-8)
@@ -526,6 +530,7 @@ v_a =    3.6457847e-3  v_b =    2.1508612e-8  c_ab =    3.2402029e-6  c_ab (from
       3   -3.3408038e-8   9.1035612e-11   9.1738324e-11  -1.9191501e-13
       4   -3.3898433e-8   8.7347198e-11   8.7367339e-11  -2.2440298e-13
       5   -3.3906502e-8   8.7294350e-11   8.7290110e-11  -2.2489828e-13
+[pass] X1: phiB t=8 rho=1: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 7.988e-14 ab 6.247e-14 ba 6.369e-16 bb 3.043e-16; max |difference / gamma|: aa 1.272e-5 ab 3.576e-4 ba 3.648e-6 bb 6.764e-4 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=8 rho=1: gamma_aa(0) = v_a (deviation 3.994e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=8 rho=1: gamma_bb(0) = v_b (deviation 1.015e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=8 rho=1: gamma_ab(0) = c_ab (deviation 5.624e-15, tolerance 1.0e-8)
@@ -613,6 +618,7 @@ v_a =    3.6525141e-3  v_b =    4.1602835e-8  c_ab =    3.4879891e-6  c_ab (from
       3   -3.6773780e-8   9.5598715e-12   9.8866175e-12   1.5702757e-13
       4   -3.7398998e-8   1.3834552e-13   1.3287017e-13   2.6758915e-15
       5   -3.7409378e-8  -4.0582005e-15   5.2694876e-15   4.9749310e-17
+[pass] X1: phiB t=8 rho=2: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 8.973e-14 ab 6.301e-14 ba 1.517e-15 bb 3.819e-16; max |difference / gamma|: aa 9.226e-6 ab 6.620e0 ba 1.440e-1 bb 3.838e0 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=8 rho=2: gamma_aa(0) = v_a (deviation 3.511e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=8 rho=2: gamma_bb(0) = v_b (deviation 1.453e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=8 rho=2: gamma_ab(0) = c_ab (deviation 7.509e-14, tolerance 1.0e-8)
@@ -715,6 +721,7 @@ v_a =    3.3596866e-3  v_b =   1.5562762e-10  c_ab =    5.3282027e-7  c_ab (from
       2   -1.0547013e-8   3.3574052e-12   3.4916781e-12  -7.0392923e-16
       3   -1.1499866e-8   3.0632369e-12   3.0901649e-12  -8.1856984e-16
       4   -1.1505343e-8   3.0606193e-12   3.0639033e-12  -8.2628230e-16
+[pass] X1: phiB t=10 rho=0: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 4.080e-14 ab 1.998e-14 ba 1.253e-17 bb 6.139e-18; max |difference / gamma|: aa 1.773e-6 ab 2.800e-3 ba 2.044e-6 bb 3.020e-3 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=10 rho=0: gamma_aa(0) = v_a (deviation 1.191e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=10 rho=0: gamma_bb(0) = v_b (deviation 1.588e-16, tolerance 1.0e-8)
 [pass] V2: phiB t=10 rho=0: gamma_ab(0) = c_ab (deviation 1.306e-13, tolerance 1.0e-8)
@@ -793,6 +800,7 @@ v_a =    3.6457847e-3  v_b =    2.3683757e-9  c_ab =    1.0170383e-6  c_ab (from
       2   -2.9967705e-8   3.9492968e-11   4.1517499e-11   3.4094512e-15
       3   -3.3883734e-8   2.9691886e-11   2.9700818e-11  -2.5745654e-14
       4   -3.3906502e-8   2.9632157e-11   2.9643442e-11  -2.5928273e-14
+[pass] X1: phiB t=10 rho=1: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 7.988e-14 ab 3.306e-14 ba 2.132e-16 bb 7.058e-17; max |difference / gamma|: aa 1.178e-6 ab 5.579e-4 ba 3.596e-6 bb 2.586e-3 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=10 rho=1: gamma_aa(0) = v_a (deviation 3.994e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=10 rho=1: gamma_bb(0) = v_b (deviation 3.632e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=10 rho=1: gamma_ab(0) = c_ab (deviation 1.791e-13, tolerance 1.0e-8)
@@ -871,6 +879,7 @@ v_a =    3.6525141e-3  v_b =    5.1854444e-9  c_ab =    1.1070220e-6  c_ab (from
       2   -3.2407104e-8   2.6729247e-11   2.7571245e-11   1.5691179e-13
       3   -3.7380273e-8   1.5286869e-13   1.6431723e-13   8.1138539e-16
       4   -3.7409378e-8  -1.0331515e-14   2.4768342e-14   1.4518248e-16
+[pass] X1: phiB t=10 rho=2: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 8.973e-14 ab 3.421e-14 ba 5.471e-16 bb 6.998e-17; max |difference / gamma|: aa 1.199e-6 ab 1.656e0 ba 1.104e-2 bb 2.410e-1 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiB t=10 rho=2: gamma_aa(0) = v_a (deviation 3.511e-15, tolerance 1.0e-8)
 [pass] V2: phiB t=10 rho=2: gamma_bb(0) = v_b (deviation 4.157e-17, tolerance 1.0e-8)
 [pass] V2: phiB t=10 rho=2: gamma_ab(0) = c_ab (deviation 2.087e-13, tolerance 1.0e-8)
@@ -976,6 +985,7 @@ v_a =    9.0591182e-4  v_b =    1.1416598e-7  c_ab =    8.1342205e-6  c_ab (from
       7   -1.7851820e-8  -5.2414844e-10  -5.2413812e-10  -1.5496947e-11
       8   -1.7854610e-8  -5.2416427e-10  -5.2415914e-10  -1.5496686e-11
       9   -1.7854966e-8  -5.2416097e-10  -5.2416624e-10  -1.5496703e-11
+[pass] X1: phiE t=4 rho=0: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 6.815e-15 ab 6.822e-15 ba 1.789e-16 bb 1.736e-16; max |difference / gamma|: aa 5.407e-7 ab 6.595e-6 ba 1.756e-7 bb 5.597e-6 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=4 rho=0: gamma_aa(0) = v_a (deviation 5.922e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=4 rho=0: gamma_bb(0) = v_b (deviation 2.404e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=4 rho=0: gamma_ab(0) = c_ab (deviation 8.762e-15, tolerance 1.0e-8)
@@ -1098,6 +1108,7 @@ v_a =    1.5690476e-3  v_b =    8.7468665e-7  c_ab =    2.2398048e-5  c_ab (from
       7   -4.8307547e-8   -5.0989023e-9   -5.0990048e-9  -5.3824832e-10
       8   -4.8320321e-8   -5.0996664e-9   -5.0996790e-9  -5.3829132e-10
       9   -4.8321981e-8   -5.0997673e-9   -5.0997605e-9  -5.3829699e-10
+[pass] X1: phiE t=4 rho=1: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.312e-14 ab 1.293e-14 ba 8.977e-16 bb 9.065e-16; max |difference / gamma|: aa 2.945e-7 ab 3.376e-6 ba 2.639e-7 bb 1.022e-6 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=4 rho=1: gamma_aa(0) = v_a (deviation 8.834e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=4 rho=1: gamma_bb(0) = v_b (deviation 3.533e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=4 rho=1: gamma_ab(0) = c_ab (deviation 9.895e-14, tolerance 1.0e-8)
@@ -1220,6 +1231,7 @@ v_a =    1.6431648e-3  v_b =    1.9424386e-6  c_ab =    2.9972987e-5  c_ab (from
       7   -1.8407781e-8   -4.8877159e-9   -4.8867316e-9   -1.2961198e-9
       8   -1.8459971e-8   -4.8930583e-9   -4.8929225e-9   -1.2967539e-9
       9   -1.8466683e-8   -4.8937434e-9   -4.8937309e-9   -1.2968365e-9
+[pass] X1: phiE t=4 rho=2: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.782e-14 ab 1.831e-14 ba 1.724e-15 bb 1.711e-15; max |difference / gamma|: aa 6.020e-7 ab 3.277e-6 ba 1.149e-7 bb 8.969e-7 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=4 rho=2: gamma_aa(0) = v_a (deviation 7.099e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=4 rho=2: gamma_bb(0) = v_b (deviation 4.409e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=4 rho=2: gamma_ab(0) = c_ab (deviation 1.226e-13, tolerance 1.0e-8)
@@ -1359,6 +1371,7 @@ v_a =    9.0591182e-4  v_b =    3.4441145e-9  c_ab =    7.8763759e-7  c_ab (from
       3   -1.7829947e-8  -1.2216192e-10  -1.2214766e-10  -8.3814011e-13
       4   -1.7854610e-8  -1.2212666e-10  -1.2213003e-10  -8.3781023e-13
       5   -1.7855010e-8  -1.2212405e-10  -1.2213141e-10  -8.3781228e-13
+[pass] X1: phiE t=8 rho=0: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.007e-14 ab 6.817e-15 ba 4.065e-17 bb 4.004e-17; max |difference / gamma|: aa 2.820e-7 ab 2.791e-5 ba 1.649e-7 bb 2.389e-5 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=8 rho=0: gamma_aa(0) = v_a (deviation 5.922e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=8 rho=0: gamma_bb(0) = v_b (deviation 5.392e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=8 rho=0: gamma_ab(0) = c_ab (deviation 1.880e-13, tolerance 1.0e-8)
@@ -1446,6 +1459,7 @@ v_a =    1.5690476e-3  v_b =    3.5245921e-8  c_ab =    2.0404253e-6  c_ab (from
       3   -4.8207135e-8   -2.2376305e-9   -2.2390671e-9  -1.0370569e-10
       4   -4.8320321e-8   -2.2385049e-9   -2.2385287e-9  -1.0369931e-10
       5   -4.8322193e-8   -2.2385216e-9   -2.2385216e-9  -1.0369928e-10
+[pass] X1: phiE t=8 rho=1: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.652e-14 ab 1.073e-14 ba 2.682e-16 bb 2.642e-16; max |difference / gamma|: aa 1.709e-7 ab 2.398e-6 ba 5.899e-8 bb 1.274e-6 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=8 rho=1: gamma_aa(0) = v_a (deviation 8.834e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=8 rho=1: gamma_bb(0) = v_b (deviation 1.575e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=8 rho=1: gamma_ab(0) = c_ab (deviation 5.817e-14, tolerance 1.0e-8)
@@ -1533,6 +1547,7 @@ v_a =    1.6431648e-3  v_b =    1.1288474e-7  c_ab =    2.7094324e-6  c_ab (from
       3   -1.8000684e-8   -4.8776056e-9   -4.8766015e-9   -1.2913960e-9
       4   -1.8459971e-8   -4.8836312e-9   -4.8836082e-9   -1.2914888e-9
       5   -1.8467558e-8   -4.8837350e-9   -4.8837400e-9   -1.2914901e-9
+[pass] X1: phiE t=8 rho=2: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.552e-14 ab 1.356e-14 ba 8.410e-16 bb 8.627e-16; max |difference / gamma|: aa 4.203e-7 ab 1.388e-6 ba 6.535e-8 bb 3.355e-7 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=8 rho=2: gamma_aa(0) = v_a (deviation 7.099e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=8 rho=2: gamma_bb(0) = v_b (deviation 7.644e-17, tolerance 1.0e-8)
 [pass] V2: phiE t=8 rho=2: gamma_ab(0) = c_ab (deviation 2.125e-13, tolerance 1.0e-8)
@@ -1635,6 +1650,7 @@ v_a =    9.0591182e-4  v_b =    2.0500497e-9  c_ab =    4.6781211e-7  c_ab (from
       2   -1.7655838e-8  -9.6454591e-11  -9.6438731e-11  -5.2135805e-13
       3   -1.7853872e-8  -9.6226264e-11  -9.6228959e-11  -5.1990158e-13
       4   -1.7855010e-8  -9.6226954e-11  -9.6226236e-11  -5.1988431e-13
+[pass] X1: phiE t=10 rho=0: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.007e-14 ab 5.884e-15 ba 2.781e-17 bb 2.827e-17; max |difference / gamma|: aa 2.820e-7 ab 2.014e-5 ba 1.445e-7 bb 2.719e-5 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=10 rho=0: gamma_aa(0) = v_a (deviation 5.922e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=10 rho=0: gamma_bb(0) = v_b (deviation 2.143e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=10 rho=0: gamma_ab(0) = c_ab (deviation 5.779e-15, tolerance 1.0e-8)
@@ -1713,6 +1729,7 @@ v_a =    1.5690476e-3  v_b =    2.4402114e-8  c_ab =    1.0077368e-6  c_ab (from
       2   -4.7405552e-8   -1.9973883e-9   -2.0089461e-9  -8.2922953e-11
       3   -4.8316958e-8   -2.0010699e-9   -2.0011357e-9  -8.2868391e-11
       4   -4.8322193e-8   -2.0010993e-9   -2.0010940e-9  -8.2868089e-11
+[pass] X1: phiE t=10 rho=1: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.652e-14 ab 1.291e-14 ba 2.117e-16 bb 2.164e-16; max |difference / gamma|: aa 1.709e-7 ab 3.225e-6 ba 5.289e-8 bb 1.306e-6 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=10 rho=1: gamma_aa(0) = v_a (deviation 8.834e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=10 rho=1: gamma_bb(0) = v_b (deviation 8.867e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=10 rho=1: gamma_ab(0) = c_ab (deviation 1.181e-13, tolerance 1.0e-8)
@@ -1791,6 +1808,7 @@ v_a =    1.6431648e-3  v_b =    9.1326482e-8  c_ab =    1.1031074e-6  c_ab (from
       2   -1.4801593e-8   -4.8666513e-9   -4.8638888e-9   -1.2913916e-9
       3   -1.8446200e-8   -4.8836283e-9   -4.8836149e-9   -1.2914851e-9
       4   -1.8467558e-8   -4.8837162e-9   -4.8837200e-9   -1.2914859e-9
+[pass] X1: phiE t=10 rho=2: gamma_xy(j) = m_x . tau_(-jt) (z_y - x_y), all j; max |difference| / Var(a): aa 1.782e-14 ab 1.832e-14 ba 4.642e-16 bb 6.284e-16; max |difference / gamma|: aa 6.020e-7 ab 1.876e-6 ba 1.547e-7 bb 1.724e-7 (tolerance 1.0e-8 on the first four)
 [pass] V2: phiE t=10 rho=2: gamma_aa(0) = v_a (deviation 7.099e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=10 rho=2: gamma_bb(0) = v_b (deviation 2.169e-16, tolerance 1.0e-8)
 [pass] V2: phiE t=10 rho=2: gamma_ab(0) = c_ab (deviation 1.200e-13, tolerance 1.0e-8)
@@ -1941,70 +1959,71 @@ V2: 72 passed, 0 failed; largest deviation relative to Var(a) = 3.517e-13  => [p
 V3: 54 passed, 0 failed; smallest inequality margin relative to Var(a) = 1.534e-8  => [pass]
 V4: 9 passed, 0 failed; largest value relative to max |theta| = 2.803e-16  => [pass]
 V5: 12 passed, 0 failed; largest deviation relative to Var(a) = 9.866e-18  => [pass]
+X1 (extra, gamma without the zm solves): 18 passed, 0 failed; largest |difference| / Var(a) = 8.973e-14; largest |difference / gamma| = 6.620e0  => [pass]
 
 CG SOLVES
   #   kind   iters  recurrence_res       true_res  seconds  label
   1   full      88       9.503e-12      9.503e-12      0.7  phiB z_a
   2 record      85       8.257e-12      8.257e-12      0.6  phiB slice record a
-  3   full      88       9.503e-12      9.503e-12      0.6  phiB t=4 z_b (own solve)
+  3   full      88       9.503e-12      9.503e-12      0.7  phiB t=4 z_b (own solve)
   4 record     238       8.041e-12      8.041e-12      1.8  phiB rho=0 x_a
   5   full     166       9.516e-12      9.516e-12      1.3  phiB rho=0 zm_a
   6 record     235       8.361e-12      8.361e-12      1.8  phiB t=4 rho=0 x_b
   7   full     167       7.825e-12      7.825e-12      1.3  phiB t=4 rho=0 zm_b
-  8 record     245       9.683e-12      9.683e-12      1.9  phiB rho=1 x_a
-  9   full     167       8.492e-12      8.492e-12      1.3  phiB rho=1 zm_a
- 10 record     246       9.667e-12      9.667e-12      1.9  phiB t=4 rho=1 x_b
- 11   full     168       9.199e-12      9.199e-12      1.3  phiB t=4 rho=1 zm_b
+  8 record     245       9.683e-12      9.683e-12      1.8  phiB rho=1 x_a
+  9   full     167       8.492e-12      8.492e-12      1.2  phiB rho=1 zm_a
+ 10 record     246       9.667e-12      9.667e-12      1.8  phiB t=4 rho=1 x_b
+ 11   full     168       9.199e-12      9.199e-12      1.2  phiB t=4 rho=1 zm_b
  12 record     255       9.034e-12      9.034e-12      1.9  phiB rho=2 x_a
- 13   full     167       8.513e-12      8.513e-12      1.2  phiB rho=2 zm_a
- 14 record     254       8.174e-12      8.174e-12      1.8  phiB t=4 rho=2 x_b
+ 13   full     167       8.513e-12      8.513e-12      1.3  phiB rho=2 zm_a
+ 14 record     254       8.174e-12      8.174e-12      1.9  phiB t=4 rho=2 x_b
  15   full     168       7.430e-12      7.430e-12      1.3  phiB t=4 rho=2 zm_b
- 16   full      88       9.503e-12      9.503e-12      0.7  phiB t=8 z_b (own solve)
+ 16   full      88       9.503e-12      9.503e-12      0.6  phiB t=8 z_b (own solve)
  17 record     167       9.847e-12      9.847e-12      1.3  phiB t=8 rho=0 x_b
  18   full     167       7.831e-12      7.831e-12      1.3  phiB t=8 rho=0 zm_b
  19 record     245       9.896e-12      9.896e-12      1.9  phiB t=8 rho=1 x_b
  20   full     168       9.802e-12      9.802e-12      1.3  phiB t=8 rho=1 zm_b
  21 record     217       9.855e-12      9.855e-12      1.6  phiB t=8 rho=2 x_b
- 22   full     166       8.098e-12      8.098e-12      1.3  phiB t=8 rho=2 zm_b
- 23   full      88       9.503e-12      9.503e-12      0.7  phiB t=10 z_b (own solve)
- 24 record     165       8.076e-12      8.076e-12      1.3  phiB t=10 rho=0 x_b
- 25   full     167       9.358e-12      9.358e-12      1.3  phiB t=10 rho=0 zm_b
+ 22   full     166       8.098e-12      8.098e-12      1.2  phiB t=8 rho=2 zm_b
+ 23   full      88       9.503e-12      9.503e-12      0.6  phiB t=10 z_b (own solve)
+ 24 record     165       8.076e-12      8.076e-12      1.2  phiB t=10 rho=0 x_b
+ 25   full     167       9.358e-12      9.358e-12      1.2  phiB t=10 rho=0 zm_b
  26 record     244       9.049e-12      9.049e-12      1.8  phiB t=10 rho=1 x_b
- 27   full     168       9.852e-12      9.852e-12      1.2  phiB t=10 rho=1 zm_b
- 28 record      88       8.640e-12      8.640e-12      0.6  phiB t=10 rho=2 x_b
+ 27   full     168       9.852e-12      9.852e-12      1.3  phiB t=10 rho=1 zm_b
+ 28 record      88       8.640e-12      8.640e-12      0.7  phiB t=10 rho=2 x_b
  29   full     160       7.783e-12      7.783e-12      1.2  phiB t=10 rho=2 zm_b
  30   full     165       9.576e-12      9.576e-12      1.2  phiE z_a
- 31 record     165       8.597e-12      8.597e-12      1.2  phiE slice record a
+ 31 record     165       8.597e-12      8.597e-12      1.3  phiE slice record a
  32   full     165       9.576e-12      9.576e-12      1.3  phiE t=4 z_b (own solve)
  33 record     243       8.172e-12      8.172e-12      1.8  phiE rho=0 x_a
- 34   full     167       7.322e-12      7.322e-12      1.3  phiE rho=0 zm_a
+ 34   full     167       7.322e-12      7.322e-12      1.2  phiE rho=0 zm_a
  35 record     242       8.045e-12      8.045e-12      1.8  phiE t=4 rho=0 x_b
- 36   full     168       8.665e-12      8.665e-12      1.3  phiE t=4 rho=0 zm_b
- 37 record     249       8.271e-12      8.271e-12      1.9  phiE rho=1 x_a
- 38   full     167       8.976e-12      8.976e-12      1.3  phiE rho=1 zm_a
- 39 record     248       7.777e-12      7.777e-12      1.9  phiE t=4 rho=1 x_b
- 40   full     170       9.118e-12      9.118e-12      1.2  phiE t=4 rho=1 zm_b
+ 36   full     168       8.665e-12      8.665e-12      1.2  phiE t=4 rho=0 zm_b
+ 37 record     249       8.271e-12      8.271e-12      1.8  phiE rho=1 x_a
+ 38   full     167       8.976e-12      8.976e-12      1.2  phiE rho=1 zm_a
+ 39 record     248       7.777e-12      7.777e-12      1.8  phiE t=4 rho=1 x_b
+ 40   full     170       9.118e-12      9.118e-12      1.3  phiE t=4 rho=1 zm_b
  41 record     258       8.115e-12      8.115e-12      1.9  phiE rho=2 x_a
- 42   full     167       8.801e-12      8.801e-12      1.2  phiE rho=2 zm_a
+ 42   full     167       8.801e-12      8.801e-12      1.3  phiE rho=2 zm_a
  43 record     257       9.537e-12      9.537e-12      1.9  phiE t=4 rho=2 x_b
  44   full     170       8.489e-12      8.489e-12      1.3  phiE t=4 rho=2 zm_b
  45   full     165       9.576e-12      9.576e-12      1.2  phiE t=8 z_b (own solve)
  46 record     241       8.156e-12      8.156e-12      1.8  phiE t=8 rho=0 x_b
- 47   full     168       9.923e-12      9.923e-12      1.2  phiE t=8 rho=0 zm_b
- 48 record     248       7.877e-12      7.877e-12      1.9  phiE t=8 rho=1 x_b
+ 47   full     168       9.923e-12      9.923e-12      1.3  phiE t=8 rho=0 zm_b
+ 48 record     248       7.877e-12      7.877e-12      1.8  phiE t=8 rho=1 x_b
  49   full     171       7.834e-12      7.834e-12      1.3  phiE t=8 rho=1 zm_b
- 50 record     257       8.979e-12      8.979e-12      2.0  phiE t=8 rho=2 x_b
+ 50 record     257       8.979e-12      8.979e-12      1.9  phiE t=8 rho=2 x_b
  51   full     170       8.981e-12      8.981e-12      1.3  phiE t=8 rho=2 zm_b
  52   full     165       9.576e-12      9.576e-12      1.2  phiE t=10 z_b (own solve)
- 53 record     241       8.103e-12      8.103e-12      1.7  phiE t=10 rho=0 x_b
- 54   full     169       7.679e-12      7.679e-12      1.2  phiE t=10 rho=0 zm_b
- 55 record     248       7.946e-12      7.946e-12      1.8  phiE t=10 rho=1 x_b
+ 53 record     241       8.103e-12      8.103e-12      1.8  phiE t=10 rho=0 x_b
+ 54   full     169       7.679e-12      7.679e-12      1.3  phiE t=10 rho=0 zm_b
+ 55 record     248       7.946e-12      7.946e-12      1.9  phiE t=10 rho=1 x_b
  56   full     171       7.770e-12      7.770e-12      1.3  phiE t=10 rho=1 zm_b
- 57 record     257       9.891e-12      9.891e-12      2.0  phiE t=10 rho=2 x_b
+ 57 record     257       9.891e-12      9.891e-12      1.9  phiE t=10 rho=2 x_b
  58   full     167       9.744e-12      9.744e-12      1.3  phiE t=10 rho=2 zm_b
 solves: 58; iterations: min 85, max 258, total 10874
 largest true relative residual: 9.923e-12
 solves with true relative residual above 1.0e-10: none
 solves that reached the iteration cap: 0
 
-run time: 82.7 s
+run time: 84.3 s
