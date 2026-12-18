@@ -1,0 +1,162 @@
+YM-AXP: fixed-product conditional expectations on a ring, all functions
+ring of N = 10 cells; dimension 2^N = 1024
+couplings tau: 0.99   (m = tau^4, t = -ln m)
+tolerance of the pass criteria: 1e-9; identities that hold up to rounding: 1e-12
+generalized suprema: denominator eigenvalues below 1e-10 of the largest are dropped; the numerator on the dropped directions must be below 1e-8
+eigen-solver: Householder tridiagonalization and implicit QL; every decomposition with vectors is checked (relative residual and orthogonality at most 1e-11)
+a line with a criterion ends with a bracketed pass or FAIL tag; a FAIL names the criteria not satisfied
+
+Solver self-test (startup)
+relative residual max_j |A v_j - lambda_j v_j| / |A|_F and orthogonality defect max |v_i.v_j - delta_ij|, pass if both <= 1e-12;
+eigenvalue differences between solvers relative to |A|_F, pass if <= 1e-12.
+random symmetric, n = 40               Householder-QL  residual   7.9984629244e-16 orthogonality   2.2204460493e-15  [pass]
+random symmetric, n = 40               cyclic Jacobi   residual   5.5297792250e-15 orthogonality   1.0214051827e-14  [pass]
+random symmetric, n = 40               eigenvalues: QL against Jacobi   6.8990033176e-16 QL with against without vectors     0.0000000000e0  [pass]
+rank 5 positive semidefinite, n = 40   Householder-QL  residual   3.8247284928e-16 orthogonality   1.7763568394e-15  [pass]
+rank 5 positive semidefinite, n = 40   cyclic Jacobi   residual   3.2370106726e-15 orthogonality   5.7731597281e-15  [pass]
+rank 5 positive semidefinite, n = 40   eigenvalues: QL against Jacobi   2.7255669894e-16 QL with against without vectors     0.0000000000e0  [pass]
+
+Projection checks: S_W for W = W(y,s) is symmetric, idempotent, and its trace is the number of classes 2^(N-s+1)
+tau      y   s      max |S - S^T|      max |S^2 - S|              trace            classes
+0.99     0   2     0.0000000000e0   3.3306690739e-16     5.1200000000e2     5.1200000000e2  [pass]
+0.99     1   4     0.0000000000e0   4.4408920985e-16     1.2800000000e2     1.2800000000e2  [pass]
+0.99     2   9     0.0000000000e0   5.7731597281e-15     4.0000000000e0     4.0000000000e0  [pass]
+
+A1: smallest eigenvalue of (PHI_{s-1} - PHI_{s-2}) - (1 - rho_s)^2 (PHI_s - PHI_{s-1}); pass if lambda_min >= -1e-9
+(at s = 2 the matrix is zero: rho_2 = 1 and PHI_0 = PHI_1 = 0)
+tau      s              rho_s        (1-rho_s)^2         lambda_min         lambda_max
+0.99     2     1.0000000000e0     0.0000000000e0     0.0000000000e0     0.0000000000e0  [pass]
+0.99     3    4.9959623489e-1    2.5040392813e-1   1.1848161341e-14     1.0000000000e1  [pass]
+0.99     4    3.3261620444e-1    4.4540113058e-1  -2.7922185894e-14     5.0048339211e0  [pass]
+0.99     5    2.4899286514e-1    5.6401171661e-1  -4.3007375123e-15     3.2512966887e0  [pass]
+0.99     6    1.9871304637e-1    6.4206078206e-1  -6.2322809997e-15     2.6508430853e0  [pass]
+0.99     7    1.6510588609e-1    6.9704818145e-1  -5.8212007754e-15     1.7579631528e0  [pass]
+0.99     8    1.4102689227e-1    7.3783479981e-1  -6.4778014572e-15     1.4932730426e0  [pass]
+0.99     9    1.2290395754e-1    7.6929746770e-1  -9.7984077038e-15     1.3364219304e0  [pass]
+
+A2: smallest eigenvalue of (PHI_{s-2} - PHI_{s-4}) - (1 - rho2_s)^2 (PHI_s - PHI_{s-2}); pass if lambda_min >= -1e-9
+tau      s             rho2_s       (1-rho2_s)^2         lambda_min         lambda_max
+0.99     4     1.0000000000e0     0.0000000000e0  -1.2434499424e-14     1.0000000000e1  [pass]
+0.99     5    6.6577003830e-1    1.1170966730e-1     0.0000000000e0     1.0000000000e1  [pass]
+0.99     6    4.9838819380e-1    2.5161440412e-1  -1.1407632508e-14     7.2420807445e0  [pass]
+0.99     7    3.9774728568e-1    3.6270833191e-1  -5.5353011589e-15     5.6469705229e0  [pass]
+0.99     8    3.3047864366e-1    4.4825884659e-1  -6.3213274594e-15     4.2485064852e0  [pass]
+0.99     9    2.8228173556e-1    5.1511950711e-1  -1.2546146168e-14     3.4510214178e0  [pass]
+
+A3: kappa_s = sup_F <F,(PHI_s - PHI_{s-1})F> / <F,(PHI_{s-1} - PHI_{s-2})F> against (1 - rho_s)^-2
+(the tag is the criterion on the dropped directions only)
+tau      s            kappa_s       (1-rho_s)^-2              ratio  dropped    num. on dropped   min kept b/max b
+0.99     3     2.9307668789e0     3.9935475752e0    7.3387553891e-1        2   1.3957595745e-15    9.9422981147e-3  [pass]
+0.99     4     1.9967763876e0     2.2451671793e0    8.8936646054e-1        4   2.4297450645e-15    1.9189699900e-2  [pass]
+0.99     5     1.6630905449e0     1.7730128126e0    9.3800255311e-1      124   2.9780024381e-15    4.2540242297e-4  [pass]
+0.99     6     1.4959847292e0     1.5574849421e0    9.6051312520e-1      444   3.1144454798e-15    6.6445758269e-4  [pass]
+0.99     7     1.3955133551e0     1.4346210587e0    9.7274004638e-1      714   5.5077575600e-15    9.8292520581e-2  [pass]
+0.99     8     1.3283616006e0     1.3553169358e0    9.8011141566e-1      864   5.1208790828e-15    8.6636941883e-4  [pass]
+0.99     9     1.2802519943e0     1.2998872894e0    9.8489461722e-1      944   3.7507623826e-14    3.1257245950e-3  [pass]
+
+A4: r_s = sup_F <F,(PHI_s - PHI_{s-1})F> / <F,PHI_s F>; pass if r_s <= 1/Gamma_s + 1e-9
+(uniform = 6(s-1)/(s(2s-1)); r_s linear = the supremum over linear functions)
+tau      s                r_s          1/Gamma_s            uniform         r_s linear  dropped    num. on dropped   min kept b/max b
+0.99     2     1.0000000000e0     1.0000000000e0     1.0000000000e0     1.0000000000e0        2   2.1877006009e-15    9.9422981147e-3  [pass]
+0.99     3    7.4559671667e-1    7.9974156951e-1    8.0000000000e-1    7.0583849157e-1        2   1.3956319239e-15    3.9070451559e-2  [pass]
+0.99     4    5.8983268343e-1    6.4228908819e-1    6.4285714286e-1    5.3058081840e-1        2   2.1674188786e-15    9.5135065173e-2  [pass]
+0.99     5    4.8278711152e-1    5.3244521237e-1    5.3333333333e-1    4.0849679138e-1        2   4.0373761277e-15    1.8327098931e-1  [pass]
+0.99     6    4.0287894717e-1    4.5333545754e-1    4.5454545455e-1    3.2358747731e-1        2   4.3112790875e-15    3.0415246054e-1  [pass]
+0.99     7    3.3623978963e-1    3.9407328319e-1    3.9560439560e-1    2.7516103689e-1        2   7.1246464401e-15    4.5178371853e-1  [pass]
+0.99     8    2.8092400530e-1    3.4814954421e-1    3.5000000000e-1    2.3880642949e-1        2   2.4250660056e-14    6.1947530283e-1  [pass]
+0.99     9    2.3564050099e-1    3.1155798933e-1    3.1372549020e-1    2.1050172695e-1        2   3.6600858375e-14    8.0212257283e-1  [pass]
+
+A5: norm of (S_I - S_R)(S_I' - S_R), window at cell 0, against sqrt(sinh(|L|t) sinh(|L'|t) / (sinh((|J|+|L|)t) sinh((|J|+|L'|)t))); pass if they agree to 1e-9
+tau     (L,J,L')               norm            formula       |difference|           relative
+0.99     (1,1,1)    4.9959623489e-1    4.9959623489e-1   4.4408920985e-16   8.8889623026e-16  [pass]
+0.99     (1,2,1)    3.3261620444e-1    3.3261620444e-1   2.2204460493e-16   6.6757001602e-16  [pass]
+0.99     (1,3,1)    2.4899286514e-1    2.4899286514e-1   2.7755575616e-16   1.1147136927e-15  [pass]
+0.99     (1,4,1)    1.9871304637e-1    1.9871304637e-1   2.4980018054e-16   1.2570899853e-15  [pass]
+0.99     (1,5,1)    1.6510588609e-1    1.6510588609e-1   2.7755575616e-16   1.6810772937e-15  [pass]
+0.99     (2,2,2)    4.9838819380e-1    4.9838819380e-1   4.4408920985e-16   8.9105082218e-16  [pass]
+0.99     (1,3,2)    3.1470023238e-1    3.1470023238e-1   3.8857805862e-16   1.2347561858e-15  [pass]
+0.99     (2,1,3)    7.0596614210e-1    7.0596614210e-1   7.7715611724e-16   1.1008404949e-15  [pass]
+
+B1: hidden variables, cut set = both end cells of the window
+pass if B-all <= B-win, B-all <= B-crude, B-crude <= bound, B-lin <= B-all (each with 1e-9) and the numerators vanish on the dropped directions
+(bound = 1 - (1 - 1/Gamma_s)(1 - 1/Gamma_{s-1}); B-crude = sup (PHI_s - PHI_{s-2})/PHI_s)
+tau      s              B-win              B-all              B-lin        B-all/B-lin          s * B-all            B-crude              bound    num. on dropped
+0.99     3    4.9959623489e-1    4.9749638304e-1    4.7762530022e-1     1.0416039159e0     1.4924891491e0     1.0000000000e0     1.0000000000e0   4.9180688780e-15  [pass]
+0.99     4    4.9939475955e-1    4.4380458700e-1    4.0858459023e-1     1.0862000125e0     1.7752183480e0    8.9563542843e-1    9.2836537423e-1   5.3746722277e-15  [pass]
+0.99     5    4.9919377137e-1    3.8864790646e-1    3.3929469976e-1     1.1454582307e0     1.9432395323e0    7.8776902353e-1    8.3275055060e-1   1.3103936421e-14  [pass]
+0.99     6    4.9899343032e-1    3.3903392134e-1    2.7905369426e-1     1.2149415267e0     2.0342035281e0    6.9074931589e-1    7.4440437594e-1   1.1940035868e-14  [pass]
+0.99     7    4.9879389428e-1    2.9311284933e-1    2.4335858969e-1     1.2044483398e0     2.0517899453e0    6.0299392602e-1    6.6876134859e-1   3.1386760288e-14  [pass]
+0.99     8    4.9859531857e-1    2.5111529162e-1    2.1503720442e-1     1.1677760241e0     2.0089223329e0    5.2049600221e-1    6.0502639347e-1   3.7867864700e-14  [pass]
+0.99     9    4.9839785548e-1    2.1437303634e-1    1.9211315970e-1     1.1158685676e0     1.9293573270e0    4.4634034279e-1    5.5123876156e-1   7.0701982726e-14  [pass]
+
+B1 verification: SM_R symmetric (before symmetrization) and SM_R S_R = S_R for every window, to 1e-12; spectrum of SM_R in [0, 1] to 1e-12;
+B-win as the largest eigenvalue of SM_R - S_R against the generalized supremum, to 1e-9
+tau      s    max |SM - SM^T|     max |SM S - S|         min eig SM         max eig SM        B-win (eig)       |B-win diff|
+0.99     3   1.6653345369e-16   4.4408920985e-16    1.2484860847e-1     1.0000000000e0    4.9959623489e-1   2.7755575616e-15  [pass]
+0.99     4   2.2204460493e-16   3.3306690739e-16  -2.2204460493e-16     1.0000000000e0    4.9939475955e-1   2.1094237468e-15  [pass]
+0.99     5   1.6653345369e-16   5.5511151231e-16  -4.4103694459e-16     1.0000000000e0    4.9919377137e-1   1.4432899320e-15  [pass]
+0.99     6   1.6653345369e-16   5.5511151231e-16  -1.2412820751e-15     1.0000000000e0    4.9899343032e-1   1.1102230246e-16  [pass]
+0.99     7   1.3877787808e-16   8.8817841970e-16  -2.5916224921e-15     1.0000000000e0    4.9879389428e-1   1.2767564783e-15  [pass]
+0.99     8   8.3266726847e-17   1.6653345369e-15  -3.0769618435e-15     1.0000000000e0    4.9859531857e-1   1.0547118734e-15  [pass]
+0.99     9   5.5511151231e-17   3.9968028887e-15  -5.6804683505e-15     1.0000000000e0    4.9839785548e-1   1.9428902931e-15  [pass]
+
+B2: hidden variables, cut set = the left end cell of the window
+pass if B-all <= B-win, B-all <= B-crude, B-crude <= bound, B-lin <= B-all (each with 1e-9) and the numerators vanish on the dropped directions
+(bound = 1/Gamma_s; B-crude = sup (PHI_s - PHI_{s-1})/PHI_s)
+tau      s              B-win              B-all              B-lin        B-all/B-lin          s * B-all            B-crude              bound    num. on dropped
+0.99     2    3.3315383386e-1    3.3315383386e-1    3.3315383386e-1     1.0000000000e0    6.6630766772e-1     1.0000000000e0     1.0000000000e0   2.7745728078e-15  [pass]
+0.99     3    3.9967704004e-1    2.9799788878e-1    2.8210743906e-1     1.0563276523e0    8.9399366635e-1    7.4559671667e-1    7.9974156951e-1   2.0197454759e-15  [pass]
+0.99     4    4.2811035481e-1    2.5251347938e-1    2.2714714242e-1     1.1116735905e0     1.0100539175e0    5.8983268343e-1    6.4228908819e-1   4.8553566945e-15  [pass]
+0.99     5    4.4384726951e-1    2.1428374120e-1    1.8131018546e-1     1.1818626773e0     1.0714187060e0    4.8278711152e-1    5.3244521237e-1   6.0721705077e-15  [pass]
+0.99     6    4.5381334328e-1    1.8283184195e-1    1.4684831492e-1     1.2450387466e0     1.0969910517e0    4.0287894717e-1    4.5333545754e-1   6.1117022469e-15  [pass]
+0.99     7    4.6067230378e-1    1.5489635851e-1    1.2675906877e-1     1.2219745696e0     1.0842745096e0    3.3623978963e-1    3.9407328319e-1   7.1246464401e-15  [pass]
+0.99     8    4.6566726713e-1    1.3081711382e-1    1.1120433739e-1     1.1763670095e0     1.0465369105e0    2.8092400530e-1    3.4814954421e-1   5.4014131223e-14  [pass]
+0.99     9    4.6945639071e-1    1.1062293910e-1    9.8821380972e-2     1.1194231249e0    9.9560645189e-1    2.3564050099e-1    3.1155798933e-1   1.5075676464e-13  [pass]
+
+B2 verification: as for B1
+tau      s    max |SM - SM^T|     max |SM S - S|         min eig SM         max eig SM        B-win (eig)       |B-win diff|
+0.99     2   1.6653345369e-16   1.1102230246e-16    3.3315383386e-1     1.0000000000e0    3.3315383386e-1   5.5511151231e-17  [pass]
+0.99     3   2.2204460493e-16   2.2204460493e-16  -1.7937371490e-15     1.0000000000e0    3.9967704004e-1   2.3869795029e-15  [pass]
+0.99     4   1.1102230246e-16   1.1102230246e-16  -3.3344265997e-16     1.0000000000e0    4.2811035481e-1   2.0539125956e-15  [pass]
+0.99     5   1.3877787808e-16   1.3877787808e-16  -1.8873791419e-15     1.0000000000e0    4.4384726951e-1   8.3266726847e-16  [pass]
+0.99     6   1.6653345369e-16   2.2204460493e-16  -2.1703782278e-15     1.0000000000e0    4.5381334328e-1   1.1102230246e-16  [pass]
+0.99     7   8.3266726847e-17   2.4424906542e-15  -2.3869795029e-15     1.0000000000e0    4.6067230378e-1   4.4408920985e-16  [pass]
+0.99     8   8.3266726847e-17   4.3021142204e-16  -7.3274719625e-15     1.0000000000e0    4.6566726713e-1   3.8857805862e-16  [pass]
+0.99     9   8.3266726847e-17   8.0491169285e-16  -1.6653345369e-16     1.0000000000e0    4.6945639071e-1   2.6645352591e-15  [pass]
+
+V1: negligible constraint, tau = 0.5: B-all and B-lin against lambda |C| / s, lambda = tau^4/(1 + tau^4) (no criterion)
+tau    variant   s              B-all              B-lin     lambda |C| / s      B-all / value      B-lin / value
+0.5         B1   3    6.2042815960e-2    4.0926742396e-2    3.9215686275e-2     1.5820918070e0     1.0436319311e0
+0.5         B1   4    4.0768723876e-2    2.9428968567e-2    2.9411764706e-2     1.3861366118e0     1.0005849313e0
+0.5         B1   5    3.0135521599e-2    2.3529527281e-2    2.3529411765e-2     1.2807596680e0     1.0000049094e0
+0.5         B1   6    2.3622473706e-2    1.9607843791e-2    1.9607843137e-2     1.2047461590e0     1.0000000334e0
+0.5         B1   7    1.6806722717e-2    1.6806722692e-2    1.6806722689e-2     1.0000000017e0     1.0000000002e0
+0.5         B1   8    1.4705882377e-2    1.4705882353e-2    1.4705882353e-2     1.0000000016e0     1.0000000000e0
+0.5         B1   9    1.3071895449e-2    1.3071895425e-2    1.3071895425e-2     1.0000000018e0     1.0000000000e0
+0.5         B2   2    5.8608058608e-2    5.8608058608e-2    2.9411764706e-2     1.9926739927e0     1.9926739927e0
+0.5         B2   3    3.1128718045e-2    1.9910964437e-2    1.9607843137e-2     1.5875646203e0     1.0154591863e0
+0.5         B2   4    2.0387278901e-2    1.4707882711e-2    1.4705882353e-2     1.3863349652e0     1.0001360244e0
+0.5         B2   5    1.5067574270e-2    1.1764717001e-2    1.1764705882e-2     1.2807438129e0     1.0000009451e0
+0.5         B2   6    1.1810889877e-2    9.8039216252e-3    9.8039215686e-3     1.2047107675e0     1.0000000058e0
+0.5         B2   7    8.4033613572e-3    8.4033613448e-3    8.4033613445e-3     1.0000000015e0     1.0000000000e0
+0.5         B2   8    7.3529411884e-3    7.3529411765e-3    7.3529411765e-3     1.0000000016e0     1.0000000000e0
+0.5         B2   9    6.5359477245e-3    6.5359477124e-3    6.5359477124e-3     1.0000000019e0     1.0000000000e0
+
+V2: rare flips, tau = 0.999: the two-end norm for (1, j, 1) against 1/(j+1) (no criterion)
+tau     (L,J,L')               norm            formula            1/(j+1)         norm (j+1)
+0.999    (1,1,1)    4.9999599602e-1    4.9999599602e-1    5.0000000000e-1    9.9999199205e-1
+0.999    (1,2,1)    3.3332621522e-1    3.3332621522e-1    3.3333333333e-1    9.9997864566e-1
+0.999    (1,3,1)    2.4998999028e-1    2.4998999028e-1    2.5000000000e-1    9.9995996113e-1
+0.999    (1,4,1)    1.9998718778e-1    1.9998718778e-1    2.0000000000e-1    9.9993593888e-1
+0.999    (1,5,1)    1.6665109658e-1    1.6665109658e-1    1.6666666667e-1    9.9990657946e-1
+
+V3: window variance against brute force (startup self-test)
+N = 4, s = 3, tau = 0.9, W = {0,1,2}, F = x_0; pass if the differences are <= 1e-12.
+d_W(F): matrix    5.0421679442e-1 brute force    5.0421679442e-1 closed form    5.0421679442e-1 |matrix - brute|     0.0000000000e0 |matrix - closed|   2.2204460493e-16  [pass]
+
+Summary
+eigen-decompositions with vectors: 118; worst relative residual 1.8269671968e-15; worst orthogonality defect 1.9984014443e-14; without convergence: 0  [pass]
+eigenvalue computations without vectors (dimension above 512): 128
+pass lines: 78
+FAIL lines: 0
+total run time: 157.8 s
