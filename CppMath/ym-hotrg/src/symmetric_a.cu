@@ -705,6 +705,7 @@ bool compare_traces(const std::string& name,const Traces& observed,const Traces&
 
 } // namespace sym_a
 
+#ifndef YM_N24A_LIBRARY
 int main(int argc,char** argv) {
     using namespace sym_a;
     std::cout<<std::setprecision(17);
@@ -766,3 +767,5 @@ int main(int argc,char** argv) {
         return 1;
     }
 }
+
+#endif
