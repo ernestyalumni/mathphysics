@@ -130,6 +130,8 @@ This subsection is a heuristic.
 
 If this reading is right, the averaged route with the straight-path map is a device for a bounded number of levels near the lattice scale, and the question for the route is whether its estimates, ($\bar{\mathrm X}$) and (F), can be proved for an averaging map.
 
+**Added after YM-AM1.** The source states the deterministic form of item 1 itself, and I had missed it: its Proposition 350 (`main.tex:26331–26339`) gives SU(2) fields in the tree gauge whose fine action is $s\sin^2\frac\pi{2s}\le\frac{\pi^2}{4s}$ times the coarse action of the straight-path map at scale $s=2^k$, and concludes that this map "does not compose across scales". The coefficient quoted from memory in item 1 is confirmed by the exact free-field sums of YM-AM1 (the variance of the angle of the $b\times b$ loop is $I_{\rm s}(b)/\kappa$ with $I_{\rm s}(b)/b\to1.011$).
+
 ### E7. Registration, predictions, reproduction
 
 | # | prediction | outcome |
