@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "positive_completed": 102,
+  "positive_executed": 93,
+  "structural_zeros": 9,
+  "full_orbit_records": 18,
+  "responses": [
+    {
+      "nx": 2,
+      "cap": 0,
+      "period": 1,
+      "weight": "unit",
+      "prime": 1000000007,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 1,
+      "R": 750000008,
+      "complete_orbits": [
+        [
+          "plane1",
+          0
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 0,
+      "period": 2,
+      "weight": "unit",
+      "prime": 1000000007,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 1,
+      "R": 500000009,
+      "complete_orbits": [
+        [
+          "plane1",
+          0
+        ],
+        [
+          "plane1",
+          1
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 0,
+      "period": 1,
+      "weight": "unit",
+      "prime": 1000000009,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 1,
+      "R": 250000005,
+      "complete_orbits": [
+        [
+          "plane1",
+          0
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 0,
+      "period": 2,
+      "weight": "unit",
+      "prime": 1000000009,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 1,
+      "R": 500000010,
+      "complete_orbits": [
+        [
+          "plane1",
+          0
+        ],
+        [
+          "plane1",
+          1
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 0,
+      "period": 1,
+      "weight": "unit",
+      "prime": 0,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 1,
+      "R": 2.75,
+      "complete_orbits": [
+        [
+          "plane1",
+          0
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 0,
+      "period": 2,
+      "weight": "unit",
+      "prime": 0,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 1,
+      "R": 5.5,
+      "complete_orbits": [
+        [
+          "plane1",
+          0
+        ],
+        [
+          "plane1",
+          1
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 1,
+      "period": 2,
+      "weight": "unit",
+      "prime": 1000000007,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 868,
+      "R": 500000030,
+      "complete_orbits": [
+        [
+          "plane0",
+          0
+        ],
+        [
+          "plane1",
+          0
+        ],
+        [
+          "side0-0",
+          0
+        ],
+        [
+          "plane0",
+          1
+        ],
+        [
+          "plane1",
+          1
+        ],
+        [
+          "side0-0",
+          1
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 1,
+      "period": 2,
+      "weight": "unit",
+      "prime": 1000000009,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 868,
+      "R": 500000031,
+      "complete_orbits": [
+        [
+          "plane0",
+          0
+        ],
+        [
+          "plane1",
+          0
+        ],
+        [
+          "side0-0",
+          0
+        ],
+        [
+          "plane0",
+          1
+        ],
+        [
+          "plane1",
+          1
+        ],
+        [
+          "side0-0",
+          1
+        ]
+      ]
+    },
+    {
+      "nx": 2,
+      "cap": 1,
+      "period": 2,
+      "weight": "unit",
+      "prime": 0,
+      "status": "COMPLETE_MARKED_RESPONSE",
+      "Z": 868,
+      "R": 26.5,
+      "complete_orbits": [
+        [
+          "plane0",
+          0
+        ],
+        [
+          "plane1",
+          0
+        ],
+        [
+          "side0-0",
+          0
+        ],
+        [
+          "plane0",
+          1
+        ],
+        [
+          "plane1",
+          1
+        ],
+        [
+          "side0-0",
+          1
+        ]
+      ]
+    }
+  ],
+  "purity_derivative": [
+    {
+      "nx": 2,
+      "cap": 0,
+      "p": 1,
+      "weight": "unit",
+      "prime": 1000000007,
+      "value": 0
+    },
+    {
+      "nx": 2,
+      "cap": 0,
+      "p": 1,
+      "weight": "unit",
+      "prime": 1000000009,
+      "value": 0
+    },
+    {
+      "nx": 2,
+      "cap": 0,
+      "p": 1,
+      "weight": "unit",
+      "prime": 0,
+      "value": 0.0
+    }
+  ],
+  "negative": [
+    {
+      "case": "bad-orbit",
+      "status": "FAILED_COMBINED_GATE",
+      "completed_cases": 23,
+      "error": "face orbit mismatch at {'nx': 2, 'cap': 1, 'period': 2, 'weight': 'unit', 'prime': 0} lag 1: plane2"
+    },
+    {
+      "case": "missing-face",
+      "status": "FAILED_COMBINED_GATE",
+      "completed_cases": 22,
+      "error": "smallest nonzero-cutoff fixture misses full face-orbit control"
+    },
+    {
+      "case": "reference-mismatch",
+      "status": "FAILED_CASE",
+      "completed_cases": 0,
+      "error": "supplied reference contraction mismatch"
+    }
+  ]
+}
