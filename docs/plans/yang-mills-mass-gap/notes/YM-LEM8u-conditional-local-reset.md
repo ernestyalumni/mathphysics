@@ -8,7 +8,7 @@ This addresses a probability input of LEM8k by deriving a conditional estimate o
 
 ## 1. Global coercivity in the exact compact chart
 
-Use the source's projected factor-two SU(2) map (Hexagon v7 Definition 438 for the block tree, Definition projavg, Theorem 441, Proposition 444). Use the same variables and reference configuration R(c) as LEM8j. The 45 independent group links of a coarse cell i are its 17 active inside links and 28 non-root crossings. The four root crossings are reconstructed by the exact analytic inverse. For an inside chart variable use its quaternion angle from I. For a non-root crossing in pair (y,mu) use its bi-invariant angle distance from the fixed coarse link c_(y,mu). Define the cell energy coordinate
+Use the source's projected factor-two SU(2) map (Hexagon v7 Definition 328 for the block tree, Definition 438 for the projected average, Theorem 441, Proposition 444). Use the same variables and reference configuration R(c) as LEM8j. The 45 independent group links of a coarse cell i are its 17 active inside links and 28 non-root crossings. The four root crossings are reconstructed by the exact analytic inverse. For an inside chart variable use its quaternion angle from I. For a non-root crossing in pair (y,mu) use its bi-invariant angle distance from the fixed coarse link c_(y,mu). Define the cell energy coordinate
 
     w_i(z) = sum_{17 inside} theta(u)^2
              + sum_{28 nonroot} d(ell,c_(y,mu))^2.
@@ -23,7 +23,7 @@ where S_p=1-cos(theta_p), and N_i is a fixed finite neighborhood of fine plaquet
 
 To prove this, an active inside link in tree gauge is the group holonomy of the loop obtained by adding its edge to the inside spanning tree. Each such loop is a product of a fixed bounded number of conjugated elementary plaquettes of the hypercube, by adjacent interchange and cancellation of coordinate steps. Thus its angle is bounded by the sum of the involved type-zero angles, with finite multiplicity. For any two adjacent crossings of a pair, the corresponding type-one plaquette expresses their relative holonomy using that plaquette and the transverse inside links at the two ends. The bi-invariant angle triangle inequality bounds their relative distance by the plaquette angle plus the two inside angles. Each crossing can be connected to the root crossing by a transverse path of length at most three. This bounds all distances from the root.
 
-For the projected link c=g exp A, each term of A is the Lie-algebra projection of the product of a relative crossing and an inside link, in the ordering of source Definition projavg. In quaternion angle units its norm is at most that product's angle, since the projection is the anti-Hermitian part and |sin theta|<=theta. Thus d(c,g)<=|A| is bounded by a fixed linear combination of the same local inside and type-one angles. Each d(ell,c) is at most d(ell,g)+d(g,c). Square the finite sums using Cauchy-Schwarz and use theta^2<=(pi^2/2)(1-cos theta) for 0<=theta<=pi. This proves (1) globally. The proof also works for arbitrarily curved coarse links, because the distances are conjugation invariant and the reference type-zero and type-one plaquettes are always flat.
+For the projected link c=g exp A, each term of A is the Lie-algebra projection of the product of a relative crossing and an inside link, in the ordering of source Definition 438. In quaternion angle units its norm is at most that product's angle, since the projection is the anti-Hermitian part and |sin theta|<=theta. Thus d(c,g)<=|A| is bounded by a fixed linear combination of the same local inside and type-one angles. Each d(ell,c) is at most d(ell,g)+d(g,c). Square the finite sums using Cauchy-Schwarz and use theta^2<=(pi^2/2)(1-cos theta) for 0<=theta<=pi. This proves (1) globally. The proof also works for arbitrarily curved coarse links, because the distances are conjugation invariant and the reference type-zero and type-one plaquettes are always flat.
 
 After summing (1) over the torus one obtains global coercivity S(z)>=gamma sum_i w_i(z) for some gamma>0 independent of c. In the local proof below we need the stronger explicitly localized form (1).
 
@@ -42,7 +42,7 @@ Fix a cell i and a threshold b>0 with b^2<=45 pi^2. Consider configurations with
 
     b^2 (1+eta)^J >45 pi^2 (4 J R+1)^4.
 
-Such J exists since the left grows geometrically. Assume a fitting torus with side greater than 4(J+1)R+1. If every j=0,...,J-1 had M_(j+1)-M_j>eta M_j, growth from M_0>=b^2 would contradict the volume bound on M_J. Therefore some j has
+Such J exists since the left grows geometrically. Assume a fitting torus with side greater than twice the final reset radius R_*+1, in particular greater than 4(J+1)R+1. If every j=0,...,J-1 had M_(j+1)-M_j>eta M_j, growth from M_0>=b^2 would contradict the volume bound on M_J. Therefore some j has
 
     M_(j+1)-M_j <= eta M_j.                                     (3)
 
