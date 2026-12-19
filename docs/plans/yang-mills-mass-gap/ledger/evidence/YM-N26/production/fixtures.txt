@@ -1,0 +1,4 @@
+Registration 9c49a95e (addendum A through b19e03ff) on ym/YM-N26-opus-kappa-crossover. Crate tree a2124fda. Binaries: desktop dispersion_scan f9dc5e2d, dispersion_fit 981e53f0; laptop dispersion_scan 0916a06b. CPU fixture reference 4e669d09.
+2026-12-18 23:45:23 UTC START fixtures
+fixture-desktop exit 0 sha256 898e3bf6f19180b19a9bb1d38a9c31321c8ed6608aac868f299f3d6b1778fa29
+fixture-laptop exit 0 sha256 898e3bf6f19180b19a9bb1d38a9c31321c8ed6608aac868f299f3d6b1778fa29
