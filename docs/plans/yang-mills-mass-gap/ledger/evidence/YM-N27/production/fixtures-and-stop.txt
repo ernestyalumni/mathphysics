@@ -1,0 +1,5 @@
+Registration ca38e5b8 (addendum A through 76ce742b) on ym/YM-N27-opus-crossover-regulator. Crate tree 2202dc18. Binaries: desktop dispersion_scan b58417a1, dispersion_fit 9cb25008; laptop dispersion_scan 76fecc5a. CPU fixture reference 62a879dd. PI decision: X4 (one value 1.03e-8 against 1e-8) accepted as a pass, as addendum A3 reads it.
+2026-12-19 10:03:50 UTC START fixtures
+fixture-desktop exit 0 sha256 121e14217e6b3a13850c175549d3e41f0c0ac0ff4d57fa16be3aef4bbeaecfb2
+fixture-laptop exit 0 sha256 121e14217e6b3a13850c175549d3e41f0c0ac0ff4d57fa16be3aef4bbeaecfb2
+2026-12-19 11:44:17 UTC desktop streams d1-d4 STOPPED at about 11:41 UTC by the session's memory-pressure supervisor (launch.sh and d4.sh killed); laptop streams continue. Addendum B committed b8a3781d5.
