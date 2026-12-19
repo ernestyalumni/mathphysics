@@ -1,0 +1,9 @@
+quotient: 15 edges, 1 components, double edge false
+first links (0000;mu) fixed: true; last links (e_mu;mu) free: true
+side  4: sites    256, fixed links    240, components    16; each component 16 sites, one per residue, one coarse: true; edges = sites - components: true
+  gauge: h defined everywhere true; max |hU - I| on fixed links 1.01e-15; max |last - path product| 0.00e0
+side  6: sites   1296, fixed links   1215, components    81; each component 16 sites, one per residue, one coarse: true; edges = sites - components: true
+  gauge: h defined everywhere true; max |hU - I| on fixed links 1.45e-15; max |last - path product| 0.00e0
+side  8: sites   4096, fixed links   3840, components   256; each component 16 sites, one per residue, one coarse: true; edges = sites - components: true
+side 10: sites  10000, fixed links   9375, components   625; each component 16 sites, one per residue, one coarse: true; edges = sites - components: true
+checks 8 failures 0
