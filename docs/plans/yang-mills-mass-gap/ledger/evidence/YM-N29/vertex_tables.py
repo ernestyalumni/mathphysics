@@ -67,8 +67,6 @@ def invariant_basis(labels):
     total = sum(labels)
     if total % 2:
         return ()
-    if mult(labels) == 0:
-        return ()
     source = states_at_weight(labels, total//2)
     targets = states_at_weight(labels, total//2-1)
     target_index = {state: i for i, state in enumerate(targets)}
@@ -304,8 +302,7 @@ def build_case(case):
     payload = [f"MOD {prime} {nx}" if prime else f"REAL 0 {nx}"]
     for x in range(nx):
         slab = [("x", x, i) for i in range(4)]
-        payload.append(fmt([len(options[e]) for e in slab])
-                       if not prime else " ".join(str(len(options[e])) for e in slab))
+        payload.append(" ".join(str(len(options[e])) for e in slab))
         for edge in slab:
             payload.append(fmt([weight(edge, pair) for pair in options[edge]]))
     for x in range(nx+1):
