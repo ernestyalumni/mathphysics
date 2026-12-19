@@ -109,6 +109,8 @@ def parse_moments(raw):
         order = int(key)
         if order <= 0 or order in result or len(values) != 2:
             raise ValueError("bad moment order or interval")
+        if any(not isinstance(value,(str,int)) or isinstance(value,bool) for value in values):
+            raise ValueError("moment endpoints must be rational strings or integers")
         lo, hi = map(Fraction,values)
         if not 0 <= lo <= hi:
             raise ValueError("bad moment enclosure")

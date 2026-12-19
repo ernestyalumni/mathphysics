@@ -42,12 +42,20 @@ def fixture(a,fs,sectors,excitation,bits=96):
     result=certificate(doc)
     p=1<<len(steps)
     z=tr(power(orig,p)); z2=tr(power(orig,2*p))
-    expected_purity=log_bounds(z*z/z2,bits)
+    expected_purity=log_bounds(z*z/z2,2*bits)
     interval=result["thermal"]["purity"]
     if interval is not None:
         # Compare to a directed bracket of the exact reference expression.
-        assert interval[0]<=expected_purity[0] or interval[0]<=expected_purity[1]
-        assert interval[1]>=expected_purity[1] or interval[1]>=expected_purity[0]
+        assert interval[0]<=expected_purity[0]<=expected_purity[1]<=interval[1]
+    # In two dimensions a real symmetric traceless difference has
+    # eigenvalues +/- sqrt(delta00**2 + delta01**2), exactly.
+    distance=result["thermal"]["trace_distance"]
+    if distance is not None:
+        actual=power(orig,p); za=tr(actual); zb=tr(a)
+        delta=sub([[x/za for x in row] for row in actual],
+                  [[x/zb for x in row] for row in a])
+        assert delta[0][0]+delta[1][1]==0 and delta[0][1]==delta[1][0]
+        assert distance**2 >= 4*(delta[0][0]**2+delta[0][1]**2)
     return result
 
 def overlap(a,b):
@@ -60,7 +68,8 @@ def main():
         a=diag(1,F(1,gap))
         result=fixture(a,fs,{"full":[0,1],"odd":[1]},["full",1])
         assert result["gap"]["resolved"]
-        assert overlap(result["gap"]["total"],log_bounds(F(gap),96))
+        lo,hi=log_bounds(F(gap),192)
+        assert result["gap"]["total"][0]<=lo<=hi<=result["gap"]["total"][1]
         assert result["thermal"]["trace_distance"]==0
         cases.append((f"exact{gap}",result))
     result=fixture(diag(1,F(1,65536)),[lambda a:diag(1,0)],
@@ -77,9 +86,13 @@ def main():
         return b
     result=fixture(diag(1,F(1,2)),[perturb,perturb],{"full":[0,1]},["full",1])
     assert result["gap"]["resolved"]
-    assert overlap(result["gap"]["total"],log_bounds(F(2),96))
+    lo,hi=log_bounds(F(2),192)
+    assert result["gap"]["total"][0]<=lo<=hi<=result["gap"]["total"][1]
     assert result["thermal"]["purity"] is not None
     cases.append(("noncommuting_nonsymmetric",result))
+    b=perturb(diag(1,F(1,2)))
+    assert mul(b,b)!=square(b)
+    assert square(b)==transpose(square(b))
     # Dyadic root/log endpoint tests use only rational comparisons.
     for n in (1,2,3,8,17):
         for x in (F(0),F(1),F(3,7),F(1,2**150),F(1234567,11)):
