@@ -47,6 +47,14 @@
 //!       (default 0.0019); without them the output is unchanged.
 //!   dispersion_fit crossover <line> <x:kappa:error> ...      log-linear crossing of a line in x (formula at the mode)
 //!   dispersion_fit regulator <kappa:error> <kappa:error> ... the regulator comparisons, |z| <= 3 for each pair
+//!
+//! YM-N27 (registration `docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27/registration.md`). Added:
+//!   dispersion_fit kappa <n> <bins per replica> <files> <t* list> <G3 lower bound> <t0>
+//!       an optional sixth argument t0 (decimal or p/q): kappa at the effective-mass time t0 by interpolating ln kappa
+//!       linearly in t between the listed t* = floor(t0) and floor(t0) + 1, in the full sample and in every jackknife
+//!       sample; printed after all other lines, which are unchanged.
+//!   dispersion_fit trend <value:error> <value:error> ...      z for each pair (new, reference); DOWN if every z <= -3,
+//!       UP if every z >= 3, NOT_RESOLVED if every |z| < 3, MIXED otherwise
 use std::io::BufRead;
 
 const LEVELS: usize = 4;
@@ -422,6 +430,7 @@ fn main() {
         Some("selftest") => return n25::selftest_mode(),
         Some("crossover") => return n25::crossover_mode(&args),
         Some("regulator") => return n25::regulator_mode(&args),
+        Some("trend") => return n25::trend_mode(&args),
         _ => {}
     }
     if args.len() != 4 {
@@ -734,8 +743,8 @@ mod n25 {
     }
 
     pub fn kappa_mode(args: &[String]) {
-        if !(5..=7).contains(&args.len()) {
-            usage("dispersion_fit kappa <n> <bins per replica> <replica-disp.tsv>[:<replica-disp.tsv>...] [<t* list> [<G3 lower bound>]]");
+        if !(5..=8).contains(&args.len()) {
+            usage("dispersion_fit kappa <n> <bins per replica> <replica-disp.tsv>[:<replica-disp.tsv>...] [<t* list> [<G3 lower bound> [<t0>]]]");
         }
         let n: f64 = args[2].parse().unwrap();
         let bins_per: usize = args[3].parse().unwrap();
@@ -747,6 +756,22 @@ mod n25 {
         };
         assert!(t_stars.iter().all(|&t| t >= 1), "every t* must be at least 1");
         let g3_lower: f64 = args.get(6).map(|s| s.parse().unwrap()).unwrap_or(N22_LOWER);
+        // YM-N27: an optional time t0 at which ln kappa is interpolated linearly in t between floor(t0) and floor(t0) + 1,
+        // both in the t* list; its lines are printed after all others, so that every other line is unchanged.
+        let t0: Option<f64> = args.get(7).map(|s| number(s));
+        if let Some(t0) = t0 {
+            let lo = t0.floor() as usize;
+            assert!(t0 >= 1.0 && t_stars.contains(&lo) && (t0 == lo as f64 || t_stars.contains(&(lo + 1))),
+                "t0 needs floor(t0) and floor(t0) + 1 in the t* list");
+        }
+        let mut kept: Vec<(usize, Model, f64, Vec<f64>, f64)> = Vec::new();
+        let finish = |kept: &Vec<(usize, Model, f64, Vec<f64>, f64)>| {
+            if let Some(t0) = t0 {
+                for line in interpolated(kept, t0) {
+                    println!("{line}");
+                }
+            }
+        };
         let t_text = t_stars.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(", ");
         let pool = load(bins_per, &args[4]);
         let h = &pool.h;
@@ -850,15 +875,18 @@ mod n25 {
                 }
                 lo = lo.min(k_full - 2.0 * err);
                 hi = hi.max(k_full + 2.0 * err);
+                kept.push((ts, model, k_full, k_jk, err));
             }
         }
         if !anchors_ok {
             println!("LABEL INCONCLUSIVE_FIT (gate G2)");
+            finish(&kept);
             return;
         }
         println!("INTERVAL [{lo:.10}, {hi:.10}] (union over M0, MA, MB and t* = {t_text} of kappa +- 2 jackknife errors)");
         if hi < g3_lower {
             println!("LABEL INCONSISTENT_WITH_N22 (gate G3: upper end below {g3_lower})");
+            finish(&kept);
             return;
         }
         println!("GATE G3 passes (upper end >= {g3_lower})");
@@ -869,6 +897,34 @@ mod n25 {
         };
         println!("LABEL {registered}");
         println!("descriptive: {} 1/80", label(lo, hi, 1.0 / 80.0));
+        finish(&kept);
+    }
+
+    /// YM-N27: kappa at time t0 from the variants at t_lo = floor(t0) and t_hi = t_lo + 1 with weight w = t0 - t_lo:
+    /// ln kappa(t0) = (1 - w) ln kappa(t_lo) + w ln kappa(t_hi), in the full sample and in every jackknife sample; the
+    /// error is the jackknife error of the interpolated samples. Also printed: the bound
+    /// kappa(t0) ((1 - w) err_lo / kappa_lo + w err_hi / kappa_hi), valid to first order for any correlation.
+    fn interpolated(kept: &[(usize, Model, f64, Vec<f64>, f64)], t0: f64) -> Vec<String> {
+        let lo = t0.floor() as usize;
+        let w = t0 - lo as f64;
+        let hi = if w > 0.0 { lo + 1 } else { lo };
+        let mut out = vec![format!(
+            "INTERPOLATED t = {t0:.10} between t* = {lo} and {hi}, weight {w:.10} on t* = {hi} (ln kappa linear in t, in every jackknife sample)")];
+        for model in [Model::M0, Model::MA, Model::MB] {
+            let find = |ts: usize| kept.iter().find(|k| k.0 == ts && k.1 == model);
+            match (find(lo), find(hi)) {
+                (Some(a), Some(b)) => {
+                    let mix = |x: f64, y: f64| ((1.0 - w) * x.ln() + w * y.ln()).exp();
+                    let k = mix(a.2, b.2);
+                    let jk: Vec<f64> = a.3.iter().zip(&b.3).map(|(&x, &y)| mix(x, y)).collect();
+                    let bound = k * ((1.0 - w) * a.4 / a.2 + w * b.4 / b.2);
+                    out.push(format!("INTERPOLATED {}: kappa = {k:.10} +- {:.10}  (first-order bound for any correlation {bound:.10})",
+                        model.name(), jk_err(&jk)));
+                }
+                _ => out.push(format!("INTERPOLATED {}: not computed (a variant is missing)", model.name())),
+            }
+        }
+        out
     }
 
     pub fn predict_mode(args: &[String]) {
@@ -974,6 +1030,39 @@ mod n25 {
                 i + 1, k1 - k2, if z.abs() <= 3.0 { "" } else { "  BEYOND 3" });
         }
         println!("REGULATOR {}", if all { "CONSISTENT" } else { "DIFFERS" });
+    }
+
+    /// YM-N27: a shift between couplings. Each pair is value:error of the new (finer) point and of the reference;
+    /// z = (v1 - v2) / sqrt(e1^2 + e2^2); DOWN if every z <= -3, UP if every z >= 3, NOT_RESOLVED if every |z| < 3,
+    /// MIXED otherwise.
+    pub fn trend_mode(args: &[String]) {
+        if args.len() < 4 || args.len() % 2 != 0 {
+            usage("dispersion_fit trend <value:error new> <value:error reference> [<value:error new> <value:error reference> ...]");
+        }
+        let pair = |s: &str| -> (f64, f64) {
+            let v: Vec<f64> = s.split(':').map(|x| x.parse().unwrap()).collect();
+            assert!(v.len() == 2 && v[1] >= 0.0, "{s:?}: value:error");
+            (v[0], v[1])
+        };
+        let mut zs = Vec::new();
+        for (i, w) in args[2..].chunks(2).enumerate() {
+            let ((v1, e1), (v2, e2)) = (pair(&w[0]), pair(&w[1]));
+            let comb = (e1 * e1 + e2 * e2).sqrt();
+            let z = (v1 - v2) / comb;
+            zs.push(z);
+            println!("comparison {}: {v1:.10} +- {e1:.10} against {v2:.10} +- {e2:.10}: difference {:.10} +- {comb:.10}, z = {z:.4}",
+                i + 1, v1 - v2);
+        }
+        let verdict = if zs.iter().all(|&z| z <= -3.0) {
+            "DOWN"
+        } else if zs.iter().all(|&z| z >= 3.0) {
+            "UP"
+        } else if zs.iter().all(|&z| z.abs() < 3.0) {
+            "NOT_RESOLVED"
+        } else {
+            "MIXED"
+        };
+        println!("TREND {verdict}");
     }
 
     /// Amplitudes A[i][s] of state s in smearing level i for the synthetic streams; invertible.
