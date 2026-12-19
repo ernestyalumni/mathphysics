@@ -6,7 +6,7 @@ Fix a positive exponential weight exponent gamma. On a fitting periodic fine lat
 ```
 mu(dU) ∝ exp[-sum_A Φ_A(U)] lambda(dU)
 ```
-with bounded individually gauge-invariant potentials depending on links with both endpoints in finite vertex boxes A (allow a periodized exponentially summable family of such boxes). Assume the small interaction norm
+with bounded continuous individually gauge-invariant potentials depending on links with both endpoints in finite vertex boxes A (allow a periodized exponentially summable family of such boxes). Assume the small interaction norm
 ```
 p = sup_x sum_{A: x in A} exp(gamma diam(A)) osc Φ_A
 ```
@@ -56,7 +56,7 @@ Apply the weighted minimal-coupling sum argument of AM3 Section 4 with cell weig
 ```
 K exp[-eta dist(j,T)]
 ```
-with a constant K uniform in all partial coarse fields, added fully frozen cells, and torus size. This implies conditional all-function maximal correlation between separated cell sets A,C bounded by min(1,K exp(-eta d(A,C)), by the alternating conditional projection spectral proof of AM3. Both comparisons freeze entire chart-cell sets in addition to any initially fixed coordinates. Measurable couplings exist by finite compact positive conditional densities and lower semicontinuous Hamming cost, or by continuous-in-TV kernels with finite representative approximations. The proof also holds for measurable bounded potentials using regular conditional distributions and measurable approximate couplings for the finite product; one can restrict the theorem to continuous potentials if a particular measurability version is needed. No probabilistic small-field event is discarded.
+with a constant K uniform in all partial coarse fields, added fully frozen cells, and torus size. This implies conditional all-function maximal correlation between separated cell sets A,C bounded by min(1,K exp(-eta d(A,C))), by the alternating conditional projection spectral proof of AM3. Both comparisons freeze entire chart-cell sets in addition to any initially fixed coordinates. Measurable couplings exist by finite compact positive conditional densities and lower semicontinuous Hamming cost, or by continuous-in-TV kernels with finite representative approximations. Continuous potentials give continuous positive conditional kernels in the finite chart; this is the version asserted here. No probabilistic small-field event is discarded.
 
 ## 3. Uniform fiber inequality and collar/layer estimates
 
@@ -106,4 +106,40 @@ m^4 E_al(f) >= (1-rho_bar²) Sigma + m^4 Phi_al(f)
 ```
 By Section 4 and the averaged inequality, ||sum w||² <= C m^4 (rho_bar² + m^-2) Sigma. By (F), ||k||²<=C_F Phi_al(f). Use Young with fixed fiber charge one-half to bound the cross term by (1/2)m^4 Phi_al + 2C C_F(rho_bar²+m^-2) Sigma. Both rho_bar² and the extra coarse charge are O(log m/m). As in AM3, Sigma>=n^4 E^c_n(F) when n<=m, and an arbitrary fine cube of side N contains an aligned m=floor((N-1)/2) block cube with sixteen preimages. Therefore C_A bounded and C_B=(N/(2n))^4(1+O(log N/N)) uniformly for the small local input norm. This is the desired split.
 
-In particular a future theorem that the nonlinear averaged induced laws have a sufficiently small exponentially local interaction norm (or can be compared by an exponentially summable global density tilt) uniformly at all levels would supply H2 via this argument. The top-law BP would need its own proof. The existence of such a local neighborhood at a *fixed input* is the conclusion here; its preservation or contraction under the blocking map is deliberately left to AM5 and subsequent independent review. The theorem applies arbitrarily near Haar, not to the physical rising coupling. 
+In particular a future theorem that the nonlinear averaged induced laws have a sufficiently small exponentially local interaction norm (or can be compared by an exponentially summable global density tilt) uniformly at all levels would supply H2 via this argument. Section 6 also supplies top-law BP upon decreasing the interaction radius. The existence of such a local neighborhood at a *fixed input* is the conclusion here; its preservation or contraction under the blocking map is deliberately left to AM5 and subsequent independent review. The theorem applies arbitrarily near Haar, not to the physical rising coupling. 
+
+## 6. Top-law Poincare estimate in the same interaction neighborhood
+
+Reduce the allowed input norm further if necessary. Work directly on the original link coordinates, with positive continuous conditional densities relative to product Haar. For two different boundary configurations differing only at link j, the oscillation in the single-link conditional log-density difference at i is at most
+
+```
+2 sum_{A: i,j in E(A)} osc Φ_A ,
+```
+
+where E(A) consists of the links with both endpoints in A. Set C(i,j) to the supremum of their total variation distance, with C(j,j)=0. If p<=1/2, the normalized density ratio estimate used in Section 2 gives
+
+```
+C(i,j) <= 4 sum_{A: i,j in E(A)} osc Φ_A .
+```
+
+Let h>0 with h<gamma. A box of diameter d has at most 4(d+1)^4 positively oriented links even after projecting periodically, and if i,j are in E(A) their base distance is at most d. Consequently the weighted column ratio is bounded by
+
+```
+sup_j sum_i exp(h dist(i,j)) C(i,j)
+ <= 16 p sup_{d>=0} [(d+1)^4 exp(-(gamma-h)d)] = alpha .
+```
+
+The supremum is finite. Take p small enough that alpha<=1/2. These estimates continue to hold under any common pinning, since pinning changes neither the contributing supports nor the density-ratio upper bounds.
+
+Perform the weighted minimal-coupling comparison of Section 2 using single-link updates. Freeze the exterior of any link-base cube B, and change one exterior link j. In the weighted Hamming cost with weights exp(-h dist(i,B)), each refreshed free link removes its own cost, and the weighted column inequality absorbs at most alpha of the total free-link mismatch. The injection is bounded by alpha exp(-h dist(j,B)). Thus the conditional expected Hamming discrepancy in B is at most alpha/(1-alpha) exp(-h dist(j,B)). Here no cells are partly pinned: an unfrozen original link is a single coordinate. This result holds even when some additional links in B are frozen.
+
+On a fitting torus of side L let each translated cube of side n update all links whose bases are in the cube. The Hamming coupling between two single-link-discrepant configurations removes the discrepancy in exactly n^4 cube translates. Summing the exterior response estimate over other cube origins gives at most C_h n^3, uniformly in the fitting torus and n. Indeed the number of origins at distance d>=1 from that boundary link is at most (n+2d)^4-(n+2d-2)^4 on the infinite lattice, and the periodic count is bounded by the corresponding unwrapped count. The exponential summation gives the stated bound. The random-scan conditional expectation operator therefore contracts Hamming Lipschitz seminorms by at most 1-(n^4-C_h n^3)/L^4. Its positivity, self-adjointness and iteration on bounded centered functions, followed by L² density, give
+
+```
+E_n(f) >= (1-C_h/n) Var_mu(f).
+```
+
+In particular n>=2 C_h gives BP with constant at least one-half, on the full link law and hence also on invariant functions. All constants depend only on the fixed interaction neighborhood and gamma. If the fine-cube convention permits extra links to be resampled, nested conditioning only increases its Dirichlet form.
+
+Together with Section 5, this supplies both inputs of the upward tower estimate whenever the induced laws stay in the same sufficiently small interaction neighborhood, with the fine and coarse cube schedule of AM4. Taking n_j=2n_{j-1}+3 makes the product of C_B bounded, since the logarithmic errors are summable. The missing step is the nonlinear invariance of that neighborhood under repeated projected averaging.
+
