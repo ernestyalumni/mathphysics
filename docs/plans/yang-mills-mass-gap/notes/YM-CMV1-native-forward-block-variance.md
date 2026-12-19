@@ -1,4 +1,4 @@
-# YM-CM2. Weak cube Poincare transport through the native stochastic history
+# YM-CMV1. Weak cube Poincare transport through the native stochastic history
 
 ## Proposed result
 

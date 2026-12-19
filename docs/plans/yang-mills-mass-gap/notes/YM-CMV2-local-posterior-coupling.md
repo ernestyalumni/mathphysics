@@ -1,4 +1,4 @@
-# YM-CM3. Reverse cube variance bound via local posterior coupling
+# YM-CMV2. Reverse cube variance bound via local posterior coupling
 
 ## Proposed result
 
@@ -19,7 +19,7 @@ posterior inequalities can have a uniform positive constant while
 the unconditional fine constant tends to zero. The forward channel
 being local does not alone supply the coupling premise.
 
-This is a conditional paper argument for R552an/CM2. It does not
+This is a conditional paper argument for R552an/CMV1. It does not
 establish its posterior or coarse hypotheses at the issued
 couplings. Independent review is needed. No numerical measurement,
 Lean run or model calls.
@@ -33,7 +33,7 @@ translation and gauge invariant. In particular the top Wilson
 law has these symmetries; RG/History.lean 111–119 and the
 actual kernel push show they persist on the site's own grid at
 each selected intermediate marginal. Let \(F\) have this fine law.
-The aligned native channel from CM2 gives \(Y\) with the actual
+The aligned native channel from CMV1 gives \(Y\) with the actual
 coarse law \(\nu_c\).
 In the one-step native setting the complete likelihood against
 probability product Haar is
@@ -52,7 +52,7 @@ Each noise variable can be sampled as a separate relative group
 element independent of the input. The tag selection uses separate
 independent uniforms at each site and bond, with the bond tag
 mass conditional on its endpoint frames. This representation
-has the local dependence established in CM2.
+has the local dependence established in CMV1.
 
 For fixed \(y\), however, the full posterior fine law is
 \[
@@ -76,13 +76,13 @@ extend to fine gauge transformations on the embedded sites,
 joint equivariance and fine invariance imply that \(g\) is
 gauge invariant. The positive likelihood representation gives
 a pointwise version on the full finite coarse space. Measurability
-and boundedness suffice. CM2's product Haar smoothing and gauge
+and boundedness suffice. CMV1's product Haar smoothing and gauge
 averaging extend weak inequalities for continuous invariant
 tests to such \(g\), retaining each original pointwise
 cube oscillation as an upper bound.
 
 Write \(\mathcal E_f,\mathcal J_f,\mathcal E_c,\mathcal J_c\)
-for the exact expressions in CM2 Section 1, with physical
+for the exact expressions in CMV1 Section 1, with physical
 fine and coarse cube sides \(u,v\) in lattice units. The side
 \(u\) of a fine cube and \(v\) of a coarse cube can be different,
 and all cubes fit their tori.
@@ -378,7 +378,7 @@ The required augmented posterior coupling for the native noisy
 observation has not been constructed. R552an/CM1 sensitivity
 estimates for conditional coarse cubes are also distinct from
 (5), which concerns changes in the fine conditional law after
-varying a coarse cube. CM2 gives the forward variance transport
+varying a coarse cube. CMV1 gives the forward variance transport
 from a known fine inequality; (7) points to a possible sufficient
 reverse comparison using additional posterior control. It does
 not infer a physical mass gap from either local channel structure
