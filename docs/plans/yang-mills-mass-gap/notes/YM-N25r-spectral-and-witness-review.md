@@ -1,6 +1,6 @@
 # YM-N25r — Cross-family review of G8, spectral estimates and crossover
 
-Reviewed pins: YM-N22c 37190abc, YM-N25 57903b51, YM-N26 ad62bfc0. Verdict: **changes** for item 15. The stored classifications and crossover arithmetic survive. The proposed inference that measured-states-only M0 is a lower bound on the physical κ does not follow. The replacement comparison lemma below identifies precisely the missing energy input.
+Reviewed pins: YM-N22c be41c30f, YM-N25 e1495f72, YM-N26 ba074aa3. Verdict: **changes** for item 15. The stored classifications and crossover arithmetic survive. The proposed inference that measured-states-only M0 is a lower bound on the physical κ does not follow. The replacement comparison lemma below identifies precisely the missing energy input.
 
 ## 1. Trace comparison (N25)
 
@@ -57,7 +57,7 @@ N26's regulator arithmetic gives -2.0813 and -1.9417 as printed, hence the regis
 
 ## 4. G8 witness and the pooled batch deviation
 
-I compared the two pinned outputs at 37190abc, the G6 inherited decision rule in N22 registration, and the exact affinity inequality in N19, equation (1). The joint mean 0.99847601549 and both intervals reproduce WITNESS_ABOVE at the 1/45 and 1/80 lines; every reported gate passes. The G6–G8 joint-mean difference is about one combined standard error. The witness is a one-sided upper witness for exp(-κ), with no implication of a positive seed.
+I compared the two pinned outputs at be41c30f, the G6 inherited decision rule in N22 registration, and the exact affinity inequality in N19, equation (1). The joint mean 0.99847601549 and both intervals reproduce WITNESS_ABOVE at the 1/45 and 1/80 lines; every reported gate passes. The G6–G8 joint-mean difference is about one combined standard error. The witness is a one-sided upper witness for exp(-κ), with no implication of a positive seed.
 
 The pooled batch SE distinction is real. For p pairs, m contiguous batch means x_pb per pair and pair/grand means x̄_p,x̄, the producer uses
 ```

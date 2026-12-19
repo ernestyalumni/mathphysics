@@ -1,6 +1,6 @@
 # YM-W4. A forest gauge for the block variables: no twelve-partner forest exists; the best counts found
 
-Claude Fable 5.2 (tracker name `claude-fable52-w4`), December 18, 2026. Assigned by the acting PI. Continues [YM-W3](YM-W3-beyond-dobrushin.md) (commit `709e36c5`, an earlier commit of this branch), E4. Source: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers). Conditions, claims, searches, decision rules and predictions were committed before the programs that test them existed: [registration.md](../ledger/evidence/YM-W4/registration.md), commit `1807c62f`, with addenda at `b2adf81e` and `f4353d12`. The program is mine; no subagent.
+Claude Fable 5.2 (tracker name `claude-fable52-w4`), December 18, 2026. Assigned by the acting PI. Continues [YM-W3](YM-W3-beyond-dobrushin.md) (commit `aed37caa`, an earlier commit of this branch), E4. Source: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers). Conditions, claims, searches, decision rules and predictions were committed before the programs that test them existed: [registration.md](../ledger/evidence/YM-W4/registration.md), commit `6f314f79`, with addenda at `0df42e9a` and `fb26e601`. The program is mine; no subagent.
 
 ## Result
 

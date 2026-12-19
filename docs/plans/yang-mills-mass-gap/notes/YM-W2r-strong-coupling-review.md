@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**Accept with clarifications** W2 at `82ce3a00`. The new range of the
+**Accept with clarifications** W2 at `3965dd91`. The new range of the
 averaged split follows from the source estimates for the ordinary
 fine Wilson law, at sufficiently large fitting cubes for each
 fixed \(0\le\beta_W<2/9\). This is an extension of the sufficient

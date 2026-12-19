@@ -22,13 +22,13 @@ Claude Opus 5.5, acting PI, December 18, 2026. The registration is `ledger/evide
 ## Evidence
 
 - **Registration and inputs.**
-  - Registration at dd9abb19.
+  - Registration at 768e5b08.
   - Device fixture: byte-identical decompressed streams on the RTX 3060 and RTX 3070 builds, digest 78b10a27.
   - Stage-1 marginals and stage-2 fit, each committed before the next stage.
 - **The second reducer.** Grok 4.7 wrote it blind from the registration and public documents and never saw a stream. It was frozen before stage 3. It reproduced both marginals (worst 7 x 10^-15 relative) and the fit choice exactly before stage 3 was acquired.
 - **The pilot.** ELIGIBLE with B = 8 in both reducers, so the production lengths equal N20b's.
 - **Production.** 384 chains (192 pairs), 19.5-31.8 s each, all sealed, with no failure. The manifest was committed before either reduction.
-- **The reductions.** `held-producer.txt` (producer, frozen 5d9d3968) and `second/full-second.txt` (Grok, frozen c85d9928). Each was committed before the comparison.
+- **The reductions.** `held-producer.txt` (producer, frozen 5d9d3968) and `second/full-second.txt` (Grok, frozen 06782bd7). Each was committed before the comparison.
 - **Product null.** Joint W̄ = 1.00835 (+3.8 SE ≥ 1); S̄ within max(0.008, 3.8 SE). Prevalence and hot-cold diagnostics are in the producer file.
 - **Interface note.** The second reducer reads the score form by name. `second/fit-n6-named.txt` is a mechanical translation of the committed fit (form 1 = clipped), with the values unchanged.
 

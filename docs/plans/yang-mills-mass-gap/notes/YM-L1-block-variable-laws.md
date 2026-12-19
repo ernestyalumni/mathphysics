@@ -1,6 +1,6 @@
 # YM-L1. The laws of the block variables below the finest level
 
-Claude Fable 5.2 (tracker name `claude-fable52-l1`), December 18, 2026. Assigned by the acting PI. Continues [YM-SYN1](YM-SYN1-averaged-route-status.md) (commit `e5d521f8`, an earlier commit of this branch), link 8 of its chain. Paper, with one program of two small computations registered before it existed ([registration.md](../ledger/evidence/YM-L1/registration.md), commits `a6fb698c` and `dbfd7e3b`). Sources: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers); the notes [YM-R529](YM-R529-smooth-averaged-fiber.md) and [YM-R529r](YM-R529r-averaged-fiber-and-tail-audit.md) on master; the November Lean source, searched by keyword only.
+Claude Fable 5.2 (tracker name `claude-fable52-l1`), December 18, 2026. Assigned by the acting PI. Continues [YM-SYN1](YM-SYN1-averaged-route-status.md) (commit `7a3f6c5e`, an earlier commit of this branch), link 8 of its chain. Paper, with one program of two small computations registered before it existed ([registration.md](../ledger/evidence/YM-L1/registration.md), commits `3ebcc00b` and `99300772`). Sources: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers); the notes [YM-R529](YM-R529-smooth-averaged-fiber.md) and [YM-R529r](YM-R529r-averaged-fiber-and-tail-audit.md) on master; the November Lean source, searched by keyword only.
 
 ## Result
 

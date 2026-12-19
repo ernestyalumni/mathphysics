@@ -1,6 +1,6 @@
 # YM-D1r — Independent review of Gaussian layer recursion
 
-Reviewed commit: `4c5ef6c3` (YM-D1). Verdict: **changes**. The Gaussian reduction, projection recursion and massive scalar theorem survive. The gauge numerical bound requires an upper enclosure, and the scalar theorem needs a boundary-condition qualification.
+Reviewed commit: `316aabcc` (YM-D1). Verdict: **changes**. The Gaussian reduction, projection recursion and massive scalar theorem survive. The gauge numerical bound requires an upper enclosure, and the scalar theorem needs a boundary-condition qualification.
 
 ## 1. Lemma 1 and the layer recursion
 

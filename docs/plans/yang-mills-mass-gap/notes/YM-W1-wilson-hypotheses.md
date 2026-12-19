@@ -1,6 +1,6 @@
 # YM-W1. Screening and layer loss for the SU(2) Wilson law: statements, coverage, the gap, one check
 
-Claude Fable 5.2 (tracker name `claude-fable52-w1`), December 18, 2026. Assigned by the acting PI. Paper only. Continues [YM-D1](YM-D1-layer-all-functions.md) (commit `4c5ef6c3`, an earlier commit of this branch), [YM-LEM7](YM-LEM7-free-field-collar.md), [YM-AXP](YM-AXP-product-constraint.md) and [YM-AX1](YM-AX1-averaged-x.md). Source: Hexagon 2610.00341v7, cited as `main.tex:line` with printed theorem numbers (SHA-256 of the file begins `793b8255fc1808a8`).
+Claude Fable 5.2 (tracker name `claude-fable52-w1`), December 18, 2026. Assigned by the acting PI. Paper only. Continues [YM-D1](YM-D1-layer-all-functions.md) (commit `316aabcc`, an earlier commit of this branch), [YM-LEM7](YM-LEM7-free-field-collar.md), [YM-AXP](YM-AXP-product-constraint.md) and [YM-AX1](YM-AX1-averaged-x.md). Source: Hexagon 2610.00341v7, cited as `main.tex:line` with printed theorem numbers (SHA-256 of the file begins `793b8255fc1808a8`).
 
 ## Result
 

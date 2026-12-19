@@ -1,6 +1,6 @@
 # YM-W2. The layer loss (L) and screening across a collar at strong coupling, by the decay lemma of the Hexagon paper
 
-Claude Fable 5.2 (tracker name `claude-fable52-w2`), December 18, 2026. Assigned by the acting PI. Paper, with one program of arithmetic. Continues [YM-W1](YM-W1-wilson-hypotheses.md) (commit `d62f0c90`, an earlier commit of this branch), with its statements and names: (S), (S$_c$), (L). Source: Hexagon 2610.00341v7, cited as `main.tex:line` with printed numbers.
+Claude Fable 5.2 (tracker name `claude-fable52-w2`), December 18, 2026. Assigned by the acting PI. Paper, with one program of arithmetic. Continues [YM-W1](YM-W1-wilson-hypotheses.md) (commit `60f0b34e`, an earlier commit of this branch), with its statements and names: (S), (S$_c$), (L). Source: Hexagon 2610.00341v7, cited as `main.tex:line` with printed numbers.
 
 ## Result
 

@@ -1,6 +1,6 @@
 # YM-W34r — Independent review of the gauge-forest ceiling
 
-Reviewed commits: W3 `709e36c5`, W4 `cde94fe2`. Verdict: **accept with scope clarification**. The beta normalization, the counting obstruction, and all requested period-two exact decisions agree. The proposed forest-to-block-variable locality step remains open.
+Reviewed commits: W3 `aed37caa`, W4 `1d90fd13`. Verdict: **accept with scope clarification**. The beta normalization, the counting obstruction, and all requested period-two exact decisions agree. The proposed forest-to-block-variable locality step remains open.
 
 ## 1. Normalization and the one-link method
 
@@ -22,7 +22,7 @@ This is a ceiling for the fixed-link gauges with the specified coefficient matri
 
 ## 3. Independent period-two exact search
 
-I implemented the search from W4 E1 without opening the author's search program. Registration acf491078, frozen source 942dedcbb, code and output in ledger/evidence/YM-W34r. Link class is 4*x+axis for binary site x. The 96 plaquette classes each have four edges, every link class occurs in six plaquettes, and every weighted partner row sums to 18. The matrix is symmetric. Parallel partners can fold to the same class with multiplicity two.
+I implemented the search from W4 E1 without opening the author's search program. Registration e2f085078, frozen source 2d3dab847, code and output in ledger/evidence/YM-W34r. Link class is 4*x+axis for binary site x. The 96 plaquette classes each have four edges, every link class occurs in six plaquettes, and every weighted partner row sums to 18. The matrix is symmetric. Parallel partners can fold to the same class with multiplicity two.
 
 The search recursively fixes or excludes each undecided off-path link, rejecting branches only by forest monotonicity, the 15-link bound, or insufficient possible fixed-partner incidences for the degree constraints. When an already excluded link has exactly the requisite possible number of inert partner incidences, all available partners must be selected. All choices of the four path halves are equivalent under reflections of individual coordinates, so all searches fix the first link. The wider forest condition is checked using integer lifted coordinates on the quotient: a component with one nonzero-winding cycle lifts to a tree, while a component with two or more independent cycles has a nontrivial commutator with zero winding. A component containing the coarse vertex may have no winding cycle. These checks are complete for the periodic C4 and C4' conditions.
 

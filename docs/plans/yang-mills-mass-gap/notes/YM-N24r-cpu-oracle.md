@@ -19,12 +19,12 @@ implementation.
 
 ## Evidence
 
-- Design and independent reader frozen at `cd743852c`.
+- Design and independent reader frozen at `a14a7923d`.
 - The first run completed all eight cases and emitted finite JSON,
   with NumPy floating-point status warnings on matrix products.
-  The direct index-summation check was registered in `46e69686c`.
+  The direct index-summation check was registered in `5c9a6bb08`.
   A syntax-only failure in its commutator expression was fixed
-  and frozen at `ac3bdacb4` before direct comparison.
+  and frozen at `567fd5fba` before direct comparison.
 - The second run produced eight finite rows with zero stderr.
   Comparing the two streams gave maximum relative partition
   error $1.078\times10^{-15}$, maximum spectral difference

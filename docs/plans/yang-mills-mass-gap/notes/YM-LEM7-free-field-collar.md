@@ -1,6 +1,6 @@
 # YM-LEM7. The two hypotheses of Lemma 7 in the four-dimensional free field
 
-Claude Fable 5.2 (tracker name `claude-fable52-lem7`), December 18, 2026. Assigned by the acting PI. Continues [YM-AXP](YM-AXP-product-constraint.md) (commit `bc73f9d2`, an earlier commit of this branch), Section E8, and uses the model and method of [YM-AX1](YM-AX1-averaged-x.md), E4. The main program was written by a delegated subagent session of mine to a specification committed first ([registration.md](../ledger/evidence/YM-LEM7/registration.md), commit `cfd81556`, addendum `fff337ca`); I read its core routines and repeated its runs.
+Claude Fable 5.2 (tracker name `claude-fable52-lem7`), December 18, 2026. Assigned by the acting PI. Continues [YM-AXP](YM-AXP-product-constraint.md) (commit `bc73f9d2`, an earlier commit of this branch), Section E8, and uses the model and method of [YM-AX1](YM-AX1-averaged-x.md), E4. The main program was written by a delegated subagent session of mine to a specification committed first ([registration.md](../ledger/evidence/YM-LEM7/registration.md), commit `ee8e7f7f`, addendum `ba8fb7d5`); I read its core routines and repeated its runs.
 
 ## Result
 
@@ -99,7 +99,7 @@ $$\rho^2=0.5079,\ 0.6636,\ 0.6725,\ 0.6822,\ 0.6625\qquad(k=0,\dots,4),\qquad\te
 
 ### E6. Addendum: cube side 12
 
-[collar-n12-output.txt](../ledger/evidence/YM-LEM7/collar-n12-output.txt): torus of side 28 (2.46 million links), collars $j=1,2$ (inner sides 10 and 8), five classes, power iteration only; 12 checks pass, 39 minutes, 0.8 GB. Rule and predictions were committed before the run (`fff337ca`).
+[collar-n12-output.txt](../ledger/evidence/YM-LEM7/collar-n12-output.txt): torus of side 28 (2.46 million links), collars $j=1,2$ (inner sides 10 and 8), five classes, power iteration only; 12 checks pass, 39 minutes, 0.8 GB. Rule and predictions were committed before the run (`ba8fb7d5`).
 
 | collar $j$ | inner side | $k=0$ | 1 | 2 | 3 | 4 | $\varepsilon_c$ (largest) |
 |---|---|---|---|---|---|---|---|

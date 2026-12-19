@@ -1,6 +1,6 @@
 # YM-DS1r — Cross-family review of the truncated-block condition
 
-Reviewed pin: 8455382e (YM-DS1 and DS1b). Verdict: **changes**. Proposition 1 holds for the stated frozen-set hypothesis. Corollary 2 needs an explicit enlarged family of frozen patterns, and the fixed marking needs a distance adjustment before Corollary 3 is used. The feasibility analysis remains a useful resource assessment and the spectral count is a heuristic.
+Reviewed pin: ad3aa9d1 (YM-DS1 and DS1b). Verdict: **changes**. Proposition 1 holds for the stated frozen-set hypothesis. Corollary 2 needs an explicit enlarged family of frozen patterns, and the fixed marking needs a distance adjustment before Corollary 3 is used. The feasibility analysis remains a useful resource assessment and the spectral count is a heuristic.
 
 ## 1. Truncated-block comparison
 

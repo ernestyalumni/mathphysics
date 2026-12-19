@@ -1,6 +1,6 @@
 # YM-LEM7r — Independent canonical-correlation review
 
-Reviewed commit: `a1d99bc3`, including registration `fff337ca`. Verdict: **changes**. The Gaussian reduction is valid; the direction of the numerical bounds needs to remain explicit in the conclusions.
+Reviewed commit: `f5cc8549`, including registration `ba8fb7d5`. Verdict: **changes**. The Gaussian reduction is valid; the direction of the numerical bounds needs to remain explicit in the conclusions.
 
 ## 1. Canonical correlation and the nonlinear example
 

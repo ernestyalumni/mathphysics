@@ -22,7 +22,7 @@ density and phase interpretation when used. No measurements.
 
 ### 1. Keep both predictions
 
-Follow R552t Sections 1–2 at `31ff58946`. Work at a single ordinary,
+Follow R552t Sections 1–2 at `403771a6f`. Work at a single ordinary,
 unselected Wilson cutoff and issued period \(P=2H\), with fixed
 spatial section, mesh \(a\), coupling, transfer normalization and
 physical \(t=2s>0\). Use mesh-aligned shifts with common rounding
@@ -467,13 +467,13 @@ Local source readings, with `N=docs/plans/yang-mills-mass-gap/notes`,
 `V=c1bb5a5566b2bad9d593980d470439f815895317`, included
 
 ```sh
-git show 31ff58946:$N/YM-R552t-far-slice.md | sed -n '1,64p'
-git show 31ff58946:$N/YM-R552t-far-slice.md | sed -n '243,333p'
-git show 31ff58946:$N/YM-R552t-far-slice.md | sed -n '375,420p'
-git show 31ff58946:$N/YM-R552r-two-cut.md | sed -n '84,109p'
-git show 31ff58946:$N/YM-R552s-continuous-edge.md | sed -n '93,115p'
-git show 31ff58946:$N/YM-R24-same-period-vacuum.md | head -19
-git show 31ff58946:$N/YM-R105-bounded-local-gap-tests.md | head -54
+git show 403771a6f:$N/YM-R552t-far-slice.md | sed -n '1,64p'
+git show 403771a6f:$N/YM-R552t-far-slice.md | sed -n '243,333p'
+git show 403771a6f:$N/YM-R552t-far-slice.md | sed -n '375,420p'
+git show 403771a6f:$N/YM-R552r-two-cut.md | sed -n '84,109p'
+git show 403771a6f:$N/YM-R552s-continuous-edge.md | sed -n '93,115p'
+git show 403771a6f:$N/YM-R24-same-period-vacuum.md | head -19
+git show 403771a6f:$N/YM-R105-bounded-local-gap-tests.md | head -54
 git show 8b263c21:$N/YM-R106-undecorated-phase-spectrum.md | head -70
 git -C "$S" show "$V:lean/YangMills/WilsonLattice.lean" | cat -n | sed -n '13,73p'
 git -C "$S" show "$V:lean/YangMills/WilsonProof/WilsonBridge.lean" | cat -n | sed -n '20,43p'

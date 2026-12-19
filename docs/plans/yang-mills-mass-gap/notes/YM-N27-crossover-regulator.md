@@ -1,13 +1,13 @@
 # YM-N27. Does the 1/45 crossover of the spectral estimate of κ move toward the continuum? Design, code and validation
 
-Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet assigned by the acting PI on local tracker item 13. Built on YM-N25 and YM-N26 (their instrument, procedure and production results). Registration: `ledger/evidence/YM-N27/registration.md`, committed at `ca38e5b8d` before any N27 stream existed, with addendum A (validation). The production runs (7.0 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
+Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet assigned by the acting PI on local tracker item 13. Built on YM-N25 and YM-N26 (their instrument, procedure and production results). Registration: `ledger/evidence/YM-N27/registration.md`, committed at `c81d69882` before any N27 stream existed, with addendum A (validation). The production runs (7.0 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
 
 ## Production result (acting PI, December 19, 2026, 13:40 UTC)
 
 **Measured (registered, two reducers).**
 - **The runs.** Production ran from 10:03 to 13:34 UTC. The laptop's three streams ran the registered 12,600 s.
 - **The desktop stop.** The four desktop streams were stopped at about 11:41 UTC by the session's memory-pressure supervisor. This was external and data-independent; see addendum B, committed before any stream was read. Their complete bins are used as registered. (d) has 24 + 92 complete bins; (e) has 3 × 13 + 2 × 47.
-- **The reducers.** The producer and Grok 4.7's blind reducer (frozen at d89eac14) agree on every variant, interpolation, error, label, crossover and trend z to all printed digits.
+- **The reducers.** The producer and Grok 4.7's blind reducer (frozen at e408175a) agree on every variant, interpolation, error, label, crossover and trend z to all printed digits.
 - **Headers.** The PI checked every stream header: (d) β = 2.4108 with 18³ × 36; (e) β = 2.4752 with 20³ × 40.
 
 **Registered results.**
@@ -98,7 +98,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet as
 
 | Statement | Label |
 |---|---|
-| Registration, procedure, commands, rules, budget, the β of (e) | design (registered at `ca38e5b8d`, addendum A) |
+| Registration, procedure, commands, rules, budget, the β of (e) | design (registered at `c81d69882`, addendum A) |
 | β = 2.4752 gives a√σ = 0.205 by the program's scale rule; table error about 1.1% | **source-claims** (Teper's Table 10 as quoted in YM-N06 and YM-N08; not reopened here) |
 | a√σ(2.4752) = 0.2052 from YM-N06's archived torelon energies | **reproduced** (arithmetic on archived values; one method) |
 | Old outputs unchanged; N26 (c) production reductions reproduced byte for byte (X1) | **reproduced** (byte-identical; evidence below) |
@@ -138,7 +138,7 @@ All commands ran from a scratch directory, with binaries built at the registrati
 ## Resume here
 
 - **Done.**
-  - Registration `ca38e5b8d` with addendum A.
+  - Registration `c81d69882` with addendum A.
   - Code: the sixth argument `t0` of `kappa` and the mode `trend`.
   - Validation X0–X10.
   - The brief for Grok; the production commands (registration section 10).

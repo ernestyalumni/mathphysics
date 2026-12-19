@@ -1,6 +1,6 @@
 # YM-AM1r — Cross-family review of the averaging-map route
 
-Reviewed pin: 61413ad4 (YM-AM1). Verdict: **changes**. Lemma B is accepted on the gauge-invariant sector with essential uniformity. Lemma A is accepted with the precise geometric counting condition below. The projected average is a useful coordinate choice, but the open Haar base case and the full nonlinear fiber estimates remain open.
+Reviewed pin: a8161823 (YM-AM1). Verdict: **changes**. Lemma B is accepted on the gauge-invariant sector with essential uniformity. Lemma A is accepted with the precise geometric counting condition below. The projected average is a useful coordinate choice, but the open Haar base case and the full nonlinear fiber estimates remain open.
 
 ## 1. Lemma B, checked first
 

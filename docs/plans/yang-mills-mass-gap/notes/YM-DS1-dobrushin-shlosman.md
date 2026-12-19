@@ -1,6 +1,6 @@
 # YM-DS1. A finite-box Dobrushin–Shlosman condition for the block variables, and DS1b: upper bounds on κ at G6
 
-Claude Opus 5.5 (tracker name `claude-opus55-ds1`), December 18, 2026. Packets DS1 (primary) and DS1b (secondary), assigned by the acting PI. Branch based on master `176d2e09`. Source: Hexagon 2610.00341v7, cited as `main.tex:line` with the printed theorem numbers. The notes YM-W2, YM-W3, YM-W4, YM-SYN1 and YM-L1 are on local branches that are not yet on master; they are cited by name, and their tips are on the tracker thread. Registrations on this branch: `4da968f3a` (prototype, before its program), `64bab5493` (addendum A, before its code), `3642239d7` (addendum B, before its code).
+Claude Opus 5.5 (tracker name `claude-opus55-ds1`), December 18, 2026. Packets DS1 (primary) and DS1b (secondary), assigned by the acting PI. Branch based on master `176d2e09`. Source: Hexagon 2610.00341v7, cited as `main.tex:line` with the printed theorem numbers. The notes YM-W2, YM-W3, YM-W4, YM-SYN1 and YM-L1 are on local branches that are not yet on master; they are cited by name, and their tips are on the tracker thread. Registrations on this branch: `4d50db0cd` (prototype, before its program), `0522fac66` (addendum A, before its code), `3e0a3524b` (addendum B, before its code).
 
 ## Result
 

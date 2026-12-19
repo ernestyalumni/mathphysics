@@ -1,6 +1,6 @@
 # YM-AM1. Averaging block maps for the averaged route: the map, the substitute for the gauge device, the crossover step, a first lemma
 
-Claude Fable 5.2 (tracker name `claude-fable52-am1`), December 18, 2026. Assigned by the acting PI. Paper, with one exact computation registered before its program existed ([registration.md](../ledger/evidence/YM-AM1/registration.md), commit `559751f5`). It follows the notes YM-SYN1 and YM-L1 of this shift, which are on other branches and are named here without pins. Sources: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers), read at the cited lines; the notes [YM-R529](YM-R529-smooth-averaged-fiber.md) and [YM-R529r](YM-R529r-averaged-fiber-and-tail-audit.md) on master.
+Claude Fable 5.2 (tracker name `claude-fable52-am1`), December 18, 2026. Assigned by the acting PI. Paper, with one exact computation registered before its program existed ([registration.md](../ledger/evidence/YM-AM1/registration.md), commit `65075e11`). It follows the notes YM-SYN1 and YM-L1 of this shift, which are on other branches and are named here without pins. Sources: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers), read at the cited lines; the notes [YM-R529](YM-R529-smooth-averaged-fiber.md) and [YM-R529r](YM-R529r-averaged-fiber-and-tail-audit.md) on master.
 
 ## Result
 

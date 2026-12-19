@@ -1,6 +1,6 @@
 # YM-W3. Past $\beta=2/9$ for the decay lemma: what the technique of YM-R428c gives, and what it does not
 
-Claude Fable 5.2 (tracker name `claude-fable52-w3`), December 18, 2026. Assigned by the acting PI. Paper with one program of arithmetic. Continues [YM-W2](YM-W2-layer-strong-coupling.md) (commit `82ce3a00`, an earlier commit of this branch). Sources: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers); the notes [YM-R428c D](YM-R428c-wilson-conditional.md), [YM-R428c D2](YM-R428c-wilson-centered.md) and [YM-R129](YM-R129-spherical-seed.md) of this repository.
+Claude Fable 5.2 (tracker name `claude-fable52-w3`), December 18, 2026. Assigned by the acting PI. Paper with one program of arithmetic. Continues [YM-W2](YM-W2-layer-strong-coupling.md) (commit `3965dd91`, an earlier commit of this branch). Sources: Hexagon 2610.00341v7 (`main.tex:line`, printed numbers); the notes [YM-R428c D](YM-R428c-wilson-conditional.md), [YM-R428c D2](YM-R428c-wilson-centered.md) and [YM-R129](YM-R129-spherical-seed.md) of this repository.
 
 ## Result
 

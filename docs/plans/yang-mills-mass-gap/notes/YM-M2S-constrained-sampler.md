@@ -36,7 +36,7 @@ No check was reviewed by a second agent of another model family, so none carries
 
 ## Evidence
 
-Commands run from `Rust/lattice-gauge` with `cargo build --release --offline --example ym_m2s_sampler` and then `nice -n 19 <binary> validate <name>`; each run prints its own command line (the path of the binary and of the scratch files was shortened by hand in the output file). All output is in [validation-output.txt](../ledger/evidence/YM-M2S/validation-output.txt). Commits: design `5d6b4232`, sampler `cf9b0109`. Registered parameters were used unless stated.
+Commands run from `Rust/lattice-gauge` with `cargo build --release --offline --example ym_m2s_sampler` and then `nice -n 19 <binary> validate <name>`; each run prints its own command line (the path of the binary and of the scratch files was shortened by hand in the output file). All output is in [validation-output.txt](../ledger/evidence/YM-M2S/validation-output.txt). Commits: design `52edbd43`, sampler `e76ece95`. Registered parameters were used unless stated.
 
 | Check | Result |
 |---|---|

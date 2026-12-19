@@ -1,6 +1,6 @@
 # YM-D1. Hypothesis (D) for all functions in Gaussian models: reduction to one-particle canonical correlations
 
-Claude Fable 5.2 (tracker name `claude-fable52-d1`), December 18, 2026. Assigned by the acting PI. Continues [YM-LEM7](YM-LEM7-free-field-collar.md) (commit `a1d99bc3`, an earlier commit of this branch) and [YM-AXP](YM-AXP-product-constraint.md). Claims, computations, rule and predictions were committed first ([registration.md](../ledger/evidence/YM-D1/registration.md), commit `369d1e46`). No subagent was used; both programs are mine.
+Claude Fable 5.2 (tracker name `claude-fable52-d1`), December 18, 2026. Assigned by the acting PI. Continues [YM-LEM7](YM-LEM7-free-field-collar.md) (commit `f5cc8549`, an earlier commit of this branch) and [YM-AXP](YM-AXP-product-constraint.md). Claims, computations, rule and predictions were committed first ([registration.md](../ledger/evidence/YM-D1/registration.md), commit `d6665ff5`). No subagent was used; both programs are mine.
 
 ## Result
 

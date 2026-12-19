@@ -1,6 +1,6 @@
 # YM-L1r — Independent review of straight-path tower descent
 
-Reviewed commit: `2da0e481`. Verdict: **changes**. Proposition 2 and Corollary 3 are valid with the stated fitting conditions; the descent table and the decimal in Proposition 5 require correction. There is also a stronger conditional consequence of the reviewed W2 proof: the split constants are uniformly composable along an adjusted tower at each fixed coupling below 2/9.
+Reviewed commit: `a1882b96`. Verdict: **changes**. Proposition 2 and Corollary 3 are valid with the stated fitting conditions; the descent table and the decimal in Proposition 5 require correction. There is also a stronger conditional consequence of the reviewed W2 proof: the split constants are uniformly composable along an adjusted tower at each fixed coupling below 2/9.
 
 ## 1. Composition and the split inequality
 
@@ -16,7 +16,7 @@ The (S), (X), and averaged (X) row needs additional work. The compared fine and 
 
 ## 2. Uniform product at fixed strong coupling: additional derivation
 
-This part is a new consequence, conditional on the source lemmas, the averaged split review, and W2 as reviewed at 9ae3e7da1. It should receive its own independent check before use.
+This part is a new consequence, conditional on the source lemmas, the averaged split review, and W2 as reviewed at 22eed9020. It should receive its own independent check before use.
 
 The W2 proof extends to any integer straight-path factor b>=2 with unchanged constants. Lemma 116(ii) is stated for such b: reading main.tex:9131–9180, the gauge along disjoint paths uses partial products with a freely chosen marked link; the conditional joint law of any subset of marks and all off-path links is the Wilson specification with the remaining path links frozen. It depends on b only through the geometry of these paths. In the proof of W2 Proposition 1, mark each path lost on removing the first (respectively last) layer within that layer. The two sets are disjoint and their base points differ by s-1 in that coordinate. Even if one set is empty the inequality holds. The distance estimate of Lemma 117 is thus unchanged for fitting fine boxes. The four-projection recursion and fine translations sum over the same fine positions. For the collar, mark each path of the inner touched set inside the inner cube. Any original exterior path link is either unmarked, hence a function of the independent Haar gauge variable, or is marked and outside the inner touched set. All other exterior links are functions of that variable and exterior off-path links. The separation is j+1 fine steps, independently of path length. These are exactly the ingredients of W2 Propositions 1 and 3 and Theorem 2. Source Theorem 118 and the proof of (D) in Theorem 120 already hold for arbitrary b, with alpha_N and R_N depending on N and xi alone (main.tex:9254–9282, 9424–9479).
 

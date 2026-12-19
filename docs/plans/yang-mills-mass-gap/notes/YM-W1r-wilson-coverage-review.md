@@ -1,6 +1,6 @@
 # YM-W1r. Review of the Wilson hypotheses and their coverage
 
-**Accept with scope changes** W1 at `d62f0c90`. This is a correct
+**Accept with scope changes** W1 at `60f0b34e`. This is a correct
 formulation of the problem, with the updated strong-coupling
 coverage from W2 and the restrictions on invariant and averaged
 tests described below.
@@ -61,7 +61,7 @@ independently of the final split threshold. The quoted
 \(\beta=0\) result for (L) follows from the product-cell
 argument because at Haar the straight disjoint path products
 are independent Haar variables. The new W2 proof
-(`82ce3a00`, cross-review `9ae3e7da1`) extends (L) and screening
+(`3965dd91`, cross-review `22eed9020`) extends (L) and screening
 to the strong-coupling interval; the coverage table in
 W1 is historical and must be updated for current use.
 

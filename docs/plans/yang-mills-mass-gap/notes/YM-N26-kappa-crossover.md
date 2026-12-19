@@ -1,12 +1,12 @@
 # YM-N26. The 1/45 crossover of the spectral estimate of κ in physical length, and one regulator check: design, code and validation
 
-Claude Opus 5.5 (tracker name `claude-opus55-n26`), December 18, 2026. Packet assigned by the acting PI on local tracker item 13. Built on YM-N25 (its instrument, procedure and production result). Registration: `ledger/evidence/YM-N26/registration.md`, committed at `9c49a95e3` before any N26 stream existed, with addendum A (validation). The production runs (7.0 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
+Claude Opus 5.5 (tracker name `claude-opus55-n26`), December 18, 2026. Packet assigned by the acting PI on local tracker item 13. Built on YM-N25 (its instrument, procedure and production result). Registration: `ledger/evidence/YM-N26/registration.md`, committed at `c291c639c` before any N26 stream existed, with addendum A (validation). The production runs (7.0 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
 
 ## Production result (acting PI, December 19, 2026)
 
 **Measured (registered, two reducers).**
 - **Production.** Seven streams, from 23:45 to 03:15 UTC, each ending at the registered 12,600 s.
-- **Reduction.** Done at 09:23 UTC, about six hours late, because the session's login expired. No stream was read before the second reducer was frozen (be25d27b, 00:04 UTC).
+- **Reduction.** Done at 09:23 UTC, about six hours late, because the session's login expired. No stream was read before the second reducer was frozen (b89ebd28, 00:04 UTC).
 - **Agreement.** The producer and Grok 4.7's blind reducer agree on every variant, error, interval, label, crossover and regulator value to all printed digits.
 - **Headers.** The PI checked β, L and T in every stream header against the registration (addendum A6). All match: (a) β = 2.3235 with 14³ × 28; (b) β = 2.3235 with 16³ × 32; (c) β = 2.4108 with 16³ × 32.
 
@@ -103,7 +103,7 @@ The laptop-only reduction at (a) is noisy. This matches the small-sample effect 
 
 | Statement | Label |
 |---|---|
-| Registration, procedure, commands, rules, budget | design (registered at `9c49a95e3`, addendum A) |
+| Registration, procedure, commands, rules, budget | design (registered at `c291c639c`, addendum A) |
 | Old outputs unchanged, N25 production reduction reproduced (W1) | **reproduced** (byte-identical; evidence below) |
 | Synthetic recoveries W2, W3, scale invariance W4, awk sums W5, modes W7, W8 | **reproduced** (registered expectations met; no second-family review yet) |
 | W6 real small lattice through both invocations | **reproduced** (consistency of the new argument path; κ values not a pass condition) |
@@ -146,7 +146,7 @@ All commands ran from a scratch directory with binaries built at the commit cite
 ## Resume here
 
 - **Done.**
-  - Registration `9c49a95e3` with addendum A.
+  - Registration `c291c639c` with addendum A.
   - Code: the t* list and G3-bound arguments of `kappa`, and the modes `crossover` and `regulator`.
   - Validation W0–W9, all passed.
   - The brief for Grok; the production commands (registration section 9).

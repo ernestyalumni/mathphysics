@@ -1,6 +1,6 @@
 # YM-M2Sr — Independent review of the M2 conditional Wilson sampler
 
-Reviewed YM-M2S at 788693c0, including the registered validation design and stored validation output. **Verdict: changes.** The equilibrium equivalence of chart G and frozen paths H, local heat-bath algebra, two-dimensional character formulas, and registered geometry checks survive. The reported finite-sweep comparisons are empirical, and the claimed downward direction of the finite-sweep estimator is not guaranteed for the systematic scan in the sampler. The stronger copy-to-copy diagnostic below has a proved direction. M2 production remains outside this review.
+Reviewed YM-M2S at 2392f374, including the registered validation design and stored validation output. **Verdict: changes.** The equilibrium equivalence of chart G and frozen paths H, local heat-bath algebra, two-dimensional character formulas, and registered geometry checks survive. The reported finite-sweep comparisons are empirical, and the claimed downward direction of the finite-sweep estimator is not guaranteed for the systematic scan in the sampler. The stronger copy-to-copy diagnostic below has a proved direction. M2 production remains outside this review.
 
 ## Labels
 

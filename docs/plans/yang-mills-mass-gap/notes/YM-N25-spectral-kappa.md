@@ -1,12 +1,12 @@
 # YM-N25. A registered spectral estimate of the seed cost κ at G6: design, code and validation
 
-Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet assigned by the acting PI on local tracker item 13. Based on `master` `176d2e098`. Registration: `ledger/evidence/YM-N25/registration.md`, committed at `2b4e10683` before any N25 stream existed. The production runs (about 4 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
+Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet assigned by the acting PI on local tracker item 13. Based on `master` `176d2e098`. Registration: `ledger/evidence/YM-N25/registration.md`, committed at `55a86a85a` before any N25 stream existed. The production runs (about 4 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
 
 ## Production result (acting PI, December 18, 23:10 UTC)
 
 **Measured (registered, two reducers): ESTIMATE_ABOVE_1/45.**
 - **The data.** Six streams of 12³ × 24 at β = 2.3235, 137,600 measurements in all: four on the RTX 3060 and two on the RTX 3070, 7200 s each.
-- **The reducers.** Two were used: the producer (`dispersion_fit kappa`) and Grok 4.7's blind reducer, frozen at a9005291 before any stream existed. They agree on every variant, error, interval and label to all printed digits.
+- **The reducers.** Two were used: the producer (`dispersion_fit kappa`) and Grok 4.7's blind reducer, frozen at d46ca5fc before any stream existed. They agree on every variant, error, interval and label to all printed digits.
 
 | Variant | κ ± jackknife error |
 |---|---|
@@ -41,7 +41,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet as
 2. by reflection positivity the effective energies lie above the true ones;
 3. the multiplicities count distinct eigenstates.
 
-The cross-family review (branch `ym/YM-N25r-codex-spectral-audit`, 367c5e80) accepts step 1 in a strengthened form: any certified upper energies of distinct states give M0 ≤ κ when κ_M0 ≤ log 2, even with arbitrary omitted mass. It rejects the use of step 2. A positive trace correlator at finite T measures transition energies, which need not be upper bounds on the true vacuum excitation energies. The review gives an explicit three-level positive transfer matrix with M0 ≈ 0.095 and true κ < 1.3·10⁻⁵.
+The cross-family review (branch `ym/YM-N25r-codex-spectral-audit`, 4174e346) accepts step 1 in a strengthened form: any certified upper energies of distinct states give M0 ≤ κ when κ_M0 ≤ log 2, even with arbitrary omitted mass. It rejects the use of step 2. A positive trace correlator at finite T measures transition energies, which need not be upper bounds on the true vacuum excitation energies. The review gives an explicit three-level positive transfer matrix with M0 ≈ 0.095 and true κ < 1.3·10⁻⁵.
 
 The one-sided reading is therefore withdrawn. The N25 values are **estimates** (labels ESTIMATE_…) with a model error, in both directions, and no one-sided statement about κ follows from them.
 
@@ -80,7 +80,7 @@ The one-sided reading is therefore withdrawn. The N25 values are **estimates** (
 
 | Statement | Label |
 |---|---|
-| Registration, procedure, multiplicities, production commands | design (registered at `2b4e10683`, addendum A) |
+| Registration, procedure, multiplicities, production commands | design (registered at `55a86a85a`, addendum A) |
 | One single-flux sector per direction in SU(2) | standard (center Z₂; real traces), restated, not new |
 | Old program outputs unchanged (V1, V2) | **reproduced** (byte-identical, evidence below) |
 | Selftests S1–S6, synthetic recoveries V3, V4, β = 0 null V5 | **reproduced** (registered expectations met; no second-family review yet) |
@@ -137,7 +137,7 @@ All commands were run from a scratch directory with the binaries built at the co
 ## Resume here
 
 - **Done.**
-  - Registration `2b4e10683`, with addendum A.
+  - Registration `55a86a85a`, with addendum A.
   - Code: the `epp` channel; the `kappa`, `predict`, `synth` and `selftest` modes.
   - Validations V0–V6 passed, recorded in addendum A, with three additional awk checks of every model part.
   - The brief for Grok.

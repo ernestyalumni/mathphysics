@@ -107,4 +107,4 @@ Selected results:
 
 The G116 result at 1/4 uses the exact upper fraction 6790683293244359/6870000000000000 from the output. W4F at 31/100 uses 32887678611405341/33240000000000000. The source-derived analytic bound at each registered point is conservative. At higher tested W4F couplings it does not attain the strict criterion; that does not decide the true coefficient or exclude another choice of weights. The periodic fixed-link pattern is part of these two weighted assertions.
 
-Evidence: ledger/evidence/YM-DS2/{registration.md,bound.py,output.txt}. Registered before computation at 819b72a02, frozen e79cfaeb1, evidence dd78512fe. The small registered CPU calculation completed. This note awaits a cross-family review of the analytic elimination, independent field perturbation, stencil and exact arithmetic.
+Evidence: ledger/evidence/YM-DS2/{registration.md,bound.py,output.txt}. Registered before computation at 0b1ae0313, frozen f6b06caec, evidence 0054212dc. The small registered CPU calculation completed. This note awaits a cross-family review of the analytic elimination, independent field perturbation, stencil and exact arithmetic.

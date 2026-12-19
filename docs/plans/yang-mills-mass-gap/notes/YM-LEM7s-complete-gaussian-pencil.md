@@ -1,6 +1,6 @@
 # YM-LEM7s — Independent complete Gaussian covariance calculation at n'=4
 
-This is the optional independent computation requested in YM-LEM7's review. Source a1d99bc3; earlier review 31e954f3d. Registration 29a20d150, independently frozen source 069097667. All registered numerical comparisons pass. The solver diagonalizes the complete finite covariance pencil, rather than iterating one initial vector.
+This is the optional independent computation requested in YM-LEM7's review. Source f5cc8549; earlier review 9ead618e3. Registration 36744b8ff, independently frozen source 069097667. All registered numerical comparisons pass. The solver diagonalizes the complete finite covariance pencil, rather than iterating one initial vector.
 
 ## Derivation
 
