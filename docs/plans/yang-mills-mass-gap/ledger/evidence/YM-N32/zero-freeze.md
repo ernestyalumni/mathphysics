@@ -1,0 +1,1 @@
+N32c independent Opus reader frozen before any N32c data. SHA-256 351a2595e06c635916708b7c3955dcc1690c8f0ab2e095b7468ad0c14baa5fcb. Generated tool-free from the registration alone via the local Claude Code subscription. No source modifications. Uses fully reduced toggle subspaces, lexicographic sorting and vectorized minima.
