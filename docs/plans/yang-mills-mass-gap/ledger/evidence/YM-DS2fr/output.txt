@@ -1,0 +1,14 @@
+A. radial bounds of YM-DS2e (1)
+  phi'(0) = 0.125000000000 (1/8), phi''(0) = -0.005208333333 (-1/192 = -0.005208333333), phi'''(0) = 0.000651041667 (1/1536 = 0.000651041667)
+  s in [0,16]: phi'' <= 0, |phi''| <= 1/192 nonincreasing, 0 <= phi''' <= 1/1536 nonincreasing: true; at s = 16: phi'' = -1.423e-3, phi''' = 7.804e-5
+B. Hessian-difference inequalities with the exact vMF Hessian
+  beta 0.25: random 2e6: max ratio B1 0.965979, B2 (tangential) 0.969815, B3 (ambient) 0.880186
+  beta 0.25: hill climb (300 x 600): max ratio B1 0.999826, B2 0.990462, B3 0.965235
+  beta 0.3163: random 2e6: max ratio B1 0.964557, B2 (tangential) 0.945520, B3 (ambient) 0.844898
+  beta 0.3163: hill climb (300 x 600): max ratio B1 0.999800, B2 0.986718, B3 0.967088
+C. W4F worst rows with C_t (linear solve, side eight)
+  W4F free classes 49, incidences 2604
+  beta 0.3162: C_t 0.030586925167; worst row 0.999485582126 at 1000:1; reviewed 0.999485582126 at 1000:1; rel. gap 2.22e-16; pass true / reviewed true
+  beta 0.3163: C_t 0.030606221277; worst row 0.999855026454 at 1000:3; reviewed 0.999855026454 at 1000:3; rel. gap 2.22e-16; pass true / reviewed true
+  beta 0.3164: C_t 0.030625524166; worst row 1.000225689174 at 0010:2; reviewed 1.000225689174 at 0010:2; rel. gap 2.22e-16; pass false / reviewed false
+checks 9 failures 0
