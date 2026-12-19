@@ -1,0 +1,3 @@
+# N32c/e Mac architecture replay
+
+After the first independently matched desktop exact calculation, replay the frozen independent Opus zero-temperature reader on dimensions 2,3,4 and the exact trap-band reader on the user-owned ARM64 Mac mini if released and healthy. Prediction deliberately fixed from the existing registered controls: all JSON values must match the independent desktop outputs exactly, including the defect/component distribution, 288 defect-five states, six incidence sums of 18 and matrix 319/27 times identity. This replay tests cross-architecture portability. It is not a new independent model-family reduction or a new physics claim. One niced CPU only, no GPU, unchanged source and no installation.
