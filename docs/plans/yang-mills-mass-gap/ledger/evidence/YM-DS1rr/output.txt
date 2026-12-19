@@ -1,0 +1,58 @@
+fixed classes [0, 1, 2, 3, 12, 14, 22, 23, 25, 39, 41, 49, 53, 56, 62]
+free-partner histogram per class: 10:1 11:6 12:5 13:13 14:11 15:13
+tanh(2 beta) = 609/3809; ceiling ratio = 377580/373282
+row class blocks(free partner) blocks(any partner) upper_sum_1e-12 ratio
+row  4  47  66   5910813172175 0.985135528696  reviewed-x100 minus mine   2325 agree true
+row  5  47  66   5903475598378 0.983912599730  reviewed-x100 minus mine   2722 agree true
+row  6  42  66   5889442710747 0.981573785124  reviewed-x100 minus mine   2053 agree true
+row  7  43  66   5887530994937 0.981255165823  reviewed-x100 minus mine   2063 agree true
+row  8  54  66   5881751500307 0.980291916718  reviewed-x100 minus mine   2593 agree true
+row  9  39  66   5899113067211 0.983185511202  reviewed-x100 minus mine   1589 agree true
+row 10  42  66   5872789147436 0.978798191239  reviewed-x100 minus mine   2264 agree true
+row 11  52  66   5877440502428 0.979573417071  reviewed-x100 minus mine   2272 agree true
+row 13  57  66   5923256567364 0.987209427894  reviewed-x100 minus mine   3436 agree true
+row 15  62  66   5899623507971 0.983270584662  reviewed-x100 minus mine   2829 agree true
+row 16  50  66   5889299221991 0.981549870332  reviewed-x100 minus mine   2609 agree true
+row 17  45  66   5877263183008 0.979543863835  reviewed-x100 minus mine   2092 agree true
+row 18  49  66   5885683886499 0.980947314416  reviewed-x100 minus mine   2601 agree true
+row 19  42  66   5878314763449 0.979719127242  reviewed-x100 minus mine   2051 agree true
+row 20  60  66   5898315730474 0.983052621746  reviewed-x100 minus mine   3026 agree true
+row 21  52  66   5903464065607 0.983910677601  reviewed-x100 minus mine   2593 agree true
+row 24  54  66   5882918083926 0.980486347321  reviewed-x100 minus mine   2974 agree true
+row 26  62  66   5891009537231 0.981834922872  reviewed-x100 minus mine   3269 agree true
+row 27  62  66   5900014884064 0.983335814011  reviewed-x100 minus mine   3136 agree true
+row 28  54  66   5870101027413 0.978350171236  reviewed-x100 minus mine   2187 agree true
+row 29  52  66   5879302225479 0.979883704246  reviewed-x100 minus mine   2421 agree true
+row 30  45  66   5869987497479 0.978331249580  reviewed-x100 minus mine   2221 agree true
+row 31  49  66   5870343773813 0.978390628969  reviewed-x100 minus mine   2487 agree true
+row 32  52  66   5875841947890 0.979306991315  reviewed-x100 minus mine   2810 agree true
+row 33  45  66   5867762101582 0.977960350264  reviewed-x100 minus mine   2418 agree true
+row 34  52  66   5868248054418 0.978041342403  reviewed-x100 minus mine   2482 agree true
+row 35  49  66   5883601029262 0.980600171544  reviewed-x100 minus mine   2438 agree true
+row 36  62  66   5887140548942 0.981190091490  reviewed-x100 minus mine   3058 agree true
+row 37  54  66   5893574931478 0.982262488580  reviewed-x100 minus mine   2922 agree true
+row 38  62  66   5878836675324 0.979806112554  reviewed-x100 minus mine   3076 agree true
+row 40  54  66   5874803959112 0.979133993185  reviewed-x100 minus mine   2788 agree true
+row 42  62  66   5879084645805 0.979847440967  reviewed-x100 minus mine   2495 agree true
+row 43  62  66   5890351847194 0.981725307866  reviewed-x100 minus mine   3006 agree true
+row 44  54  66   5863064884017 0.977177480670  reviewed-x100 minus mine   2783 agree true
+row 45  54  66   5875186453137 0.979197742189  reviewed-x100 minus mine   2663 agree true
+row 46  53  66   5864114320174 0.977352386696  reviewed-x100 minus mine   2626 agree true
+row 47  52  66   5878371024419 0.979728504070  reviewed-x100 minus mine   2781 agree true
+row 48  52  66   5894181424160 0.982363570693  reviewed-x100 minus mine   2240 agree true
+row 50  62  66   5902712026459 0.983785337743  reviewed-x100 minus mine   3141 agree true
+row 51  62  66   5880577729523 0.980096288254  reviewed-x100 minus mine   2877 agree true
+row 52  62  66   5867881085840 0.977980180973  reviewed-x100 minus mine   3260 agree true
+row 54  42  66   5862524291745 0.977087381958  reviewed-x100 minus mine   2355 agree true
+row 55  54  66   5871049040422 0.978508173404  reviewed-x100 minus mine   2278 agree true
+row 57  45  66   5861541458718 0.976923576453  reviewed-x100 minus mine   2382 agree true
+row 58  52  66   5862960853012 0.977160142169  reviewed-x100 minus mine   2288 agree true
+row 59  62  66   5869157303798 0.978192883966  reviewed-x100 minus mine   2902 agree true
+row 60  62  66   5864832669848 0.977472111641  reviewed-x100 minus mine   2252 agree true
+row 61  62  66   5877119634195 0.979519939033  reviewed-x100 minus mine   2705 agree true
+row 63  59  66   5874638511642 0.979106418607  reviewed-x100 minus mine   2958 agree true
+rows agreeing with the reviewed output: 49 of 49
+pairs with a free partner 2604, with any partner 3234
+transport solves 1275718 (cached patterns 1275718), lookups 5910966, dual failures 0, max augmentations 15
+worst class 13 upper 5923256567364/6000000000000 = 0.987209427894; passes true
+checks 12 failures 0
