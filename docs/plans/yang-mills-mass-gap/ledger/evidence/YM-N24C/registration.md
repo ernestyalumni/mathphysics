@@ -1,0 +1,7 @@
+# YM-N24C moment certificate synthetic controls
+
+No physical matrix elements or earlier N24B outputs used. The helper takes already-enclosed scalar moments as rational intervals and implements the paper estimates without a floating-point logarithm or root. It returns an unresolved flag on missing or insufficient lower bounds and validates basic interval consistency. The helper does not itself certify that the supplied moments enclose the target.
+
+The exact synthetic controls are the two-dimensional diagonal transfer with gap log(2) for three squarings, the degenerate identity for two, an exponentially weak odd sector erased by the factor, and an asymmetric real perturbation repeated twice with noncommuting next-stage positive pairs. All use exact rational entries and direct matrix-power traces up to order 32. Predict exact controls overlap the known original gap and purity interval with zero normalized trace error; the erased odd certificate unresolved while the full vacuum and thermal norm estimates are small; the noncommuting control's gap and purity intervals contain the original diagonal values. Dyadic roots satisfy the exact powered endpoint inequalities and the log interval satisfies reciprocal and doubling overlap on registered rational inputs.
+
+Run one small non-GPU CPU process after registration and fresh resource sample. Record the output hash and control status. This is same-family formula validation, not an independent reader of physical tensor data.
