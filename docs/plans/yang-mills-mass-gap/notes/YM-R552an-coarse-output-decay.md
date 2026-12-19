@@ -2,18 +2,17 @@
 
 ## Proposed result
 
-Assume the bounded native replacements of R552ak and their issued-family and determining-grid conclusions in R552al. It suffices to prove a common physical rate of covariance decay for the particular bounded approximants in the ordinary native output law at each of a sequence of fixed levels (k	oinfty). One can work in that law, including its original effective interactions. A weak block Poincare inequality there, combined with a uniform exponential moment of conditional cube sensitivities, is a sufficient input. A finite-range action is one special case of the sensitivity estimate.
+Assume the bounded native replacements of R552ak and their issued-family and determining-grid conclusions in R552al. It suffices to prove a common physical rate of covariance decay for the particular bounded approximants in the ordinary native output law at each of a sequence of fixed levels `k -> infinity`. One can work in that law, including its original effective interactions. A weak block Poincare inequality there, combined with a uniform exponential moment of conditional cube sensitivities, is a sufficient input. A finite-range action is one special case of the sensitivity estimate.
 
 This is a conditional reduction. The actual native coarse marginals have yet to be shown to satisfy the required weak block inequality or the common physical rate. The resulting spectral implication also depends on the source replacement and ordered-return hypotheses. Paper candidate pending independent review.
 
 ## 1. Transfer the bounded approximant pairings to the output law
 
-Fix a strictly future word or a finite linear combination of separated native words as in R552ak, with placements on the common nested grid. Let (f) be the resulting fine observable. At each fixed sufficiently large (k), write the R552ak replacements as (h_{k,v}(Y_k)). The product over distinct sites in a word is (h_k(Y_k)). Form linear combinations of these products when the original word is a linear combination. The fine replacement is
+Fix a strictly future word or a finite linear combination of separated native words as in R552ak, with placements on the common nested grid. Let `f` be the resulting fine observable. At each fixed sufficiently large `k`, write the R552ak replacements as `h_{k,v}(Y_k)`. The product over distinct sites in a word is `h_k(Y_k)`. Form linear combinations of these products when the original word is a linear combination. The fine replacement is
 
     b_k(F)=E[h_k(Y_k)|F].
 
-This is the same replacement as the product of the separate conditional means, since all seed dependence cones of that product are contained in disjoint cells conditional on F. It has fine reflection seminorm error at most e_k->0 by R552ak (13), with bounded magnitude (B_k<infty) uniformly in the later cutoff and fitting periods. The bound can grow with k. The native output measure is denoted by (
-u_{k,N,p}=operatorname{law}(Y_k)) under the actual fine ordinary Wilson law.
+This is the same replacement as the product of the separate conditional means, since all seed dependence cones of that product are contained in disjoint cells conditional on F. It has fine reflection seminorm error at most e_k->0 by R552ak (13), with bounded magnitude `B_k < infinity` uniformly in the later cutoff and fitting periods. The bound can grow with k. The native output measure is denoted by `nu_{k,N,p} = law(Y_k)` under the actual fine ordinary Wilson law.
 
 Choose a physical time step t on the common grid. At any fixed integer delay j>=0 the two boxes containing h_k and its reflected, delayed partner have disjoint seed cones for fitting layouts. The full dependence cones, including their fine inputs and the random seeds, lie in the respective strictly separated cells, after choosing the fixed cell level as in R552ak. Reflection and translations commute with the kernels on the aligned grids. Therefore the centered readings agree exactly,
 
@@ -26,7 +25,7 @@ The left side has the finite positive reflection moment representation of R552ac
 
 ## 2. A coarse-only sufficient rate
 
-Suppose that for arbitrarily large fixed k, for each approximant above and every fixed j>=0, the ordered upper return (L) satisfies
+Suppose that for arbitrarily large fixed k, for each approximant above and every fixed j>=0, the ordered upper return `L` satisfies
 
     L C_{b_k}(j) <= A_{k,f} (1+j)^s q^j,       q<1,               (2)
 
@@ -68,7 +67,7 @@ For any bounded real f the following cube response is immediate from coupling th
 
 If the resampled values agree, the final configurations differ only on V_x outside V_y. Otherwise compare by first changing the common exterior difference, then changing the V_y assignment. This proves (6) also when the cubes overlap.
 
-Let (Z_f) be the set of base points whose cubes meet the link or cell support of f, and (s_f=|Z_f|/n^4). Equip the nonnegative oscillation vector with weights exp(eta D(x,Z_f)). They obey weight ratio <=exp(eta D(x,y)) by the triangle inequality. Applying (6) to the average update K=(number of cells)^(-1) sum_y P_y, and expanding the Poisson uniformization of T_s with total rate (number of cells)/n^4, gives
+Let `Z_f` be the set of base points whose cubes meet the link or cell support of f, and `s_f=|Z_f|/n^4`. Equip the nonnegative oscillation vector with weights exp(eta D(x,Z_f)). They obey weight ratio <=exp(eta D(x,y)) by the triangle inequality. Applying (6) to the average update K=(number of cells)^(-1) sum_y P_y, and expanding the Poisson uniformization of T_s with total rate (number of cells)/n^4, gives
 
     n^(-4) sum_x exp(eta D(x,Z_f)) osc_x(T_s f)
        <= s_f O_f exp(Qs).                                     (7)
@@ -102,7 +101,7 @@ This follows from the energy derivative and (8). For any continuous f,g, differe
 
 The estimates extend to complex functions by real/imaginary parts, and to bounded measurable invariant local functions by the compact-marginal approximation and gauge averaging of R552ac, taking the approximation at each regulator before any reading.
 
-Suppose the physical cube size (n a_k) lies between common positive constants ell_- and ell_+ and (10) has returned epsilon zero at each of the fixed levels being used. For physical support boxes fixed in size, s_f,s_g are uniformly bounded along the returned tori. If r is the physical distance between those actual supports then d_*>=r/ell_+-2 (for fitting layouts in max-distance, with an additional bounded margin for link endpoints if needed). Let Q_*=max(1,Q,omega). In (12) choose s=eta max(0,r/ell_+-3)/(2 Q_*), a fixed physical-separation-dependent time of the auxiliary dynamics. For each fixed r first take the returns so the defect in (11) vanishes. The resulting covariance bound is C_(f,g)(1+r) exp(-m r) with
+Suppose the physical cube size `n a_k` lies between common positive constants ell_- and ell_+ and (10) has returned epsilon zero at each of the fixed levels being used. For physical support boxes fixed in size, s_f,s_g are uniformly bounded along the returned tori. If r is the physical distance between those actual supports then d_*>=r/ell_+-2 (for fitting layouts in max-distance, with an additional bounded margin for link endpoints if needed). Let Q_*=max(1,Q,omega). In (12) choose s=eta max(0,r/ell_+-3)/(2 Q_*), a fixed physical-separation-dependent time of the auxiliary dynamics. For each fixed r first take the returns so the defect in (11) vanishes. The resulting covariance bound is C_(f,g)(1+r) exp(-m r) with
 
     m=eta omega /(2 Q_* ell_+)>0.
 
