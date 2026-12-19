@@ -27,3 +27,20 @@ Quaternion conjugation is an isometry of the sphere, so the same spherical gradi
 C_t = β s A + (5/3)β³ L_t exp(ω).
 ```
 No Lipschitz estimate in the ambient ball is needed for N. The other response estimates, truncations, and independent periodic geometry are unchanged. The entire-function derivative and tangential estimate are separate source-paper dependencies to review before relying on the refined bound.
+
+
+## Registered result
+
+Registration d903fed15, frozen code 3428a0826. All targets completed with exact rounded-integer weights and rational outward block bounds, using the previous independent periodic stencil and checker. The candidate weight generation is only floating-point optimization, not itself part of the certificate. Complete weights and exact row comparisons are in ledger/evidence/YM-DS2/output-tangential.txt.
+
+| β | Exact-check upper ratio | Sufficient condition |
+|---:|---:|---|
+| .3162 | 0.999485582126320 | passes |
+| .3163 | 0.999855026453546 | passes |
+| .3164 | 1.000225689174482 | no pass |
+| .3165 | 1.000591699594097 | no pass |
+| .317 | 1.002441500780401 | no pass |
+
+In particular β=3163/10000 exceeds 49/155 by the exact inequality 3163·155=490265 >490000=49·10000. Its row upper bound is 51601518060241001/51609000000000000<1. At .3162 the bound is 41236776147367681/41258000000000000<1. These exact fractions provide a sufficient hereditary weighted SU(2) plaquette point beyond the designated single-link coefficient-matrix ceiling. The conclusion is about the W4F fixed-link specification, with arbitrary additional freezing. The near-miss and failed stretch targets are preserved. This result makes no optimality claim.
+
+The monotonicity argument of DS2b Section 1 still applies with L_t increasing in β, or with all derivative constants held at the tested endpoint. Using the weights at .3163 and a conservative α=.9999, the paper deductions DS2b–d extend: (F),(D),(L), collar screening and averaged split at fixed 0≤β≤.3163 for all even straight-path factors and fitting sufficiently large cubes, and hence the adjusted fixed-coupling tower. This depends on a different-family audit of the coefficient derivation (including DS2e's entire-function argument), the exact finite arithmetic, and the forest gauge and conditional comparison proofs. It does not assert a continuum tuning result or a physical infrared estimate.
