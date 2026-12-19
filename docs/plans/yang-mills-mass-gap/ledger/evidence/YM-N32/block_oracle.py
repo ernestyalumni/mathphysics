@@ -107,7 +107,7 @@ def single_face_variance(histogram, negative, weights, degree):
     return numerator
 
 
-def run(dimension):
+def run(dimension, histogram_file=None):
     vertices, edges, faces = geometry(dimension)
     full_cycles, chord_edges = cycle_basis(vertices, edges, range(len(edges)))
     rank = len(chord_edges)
@@ -157,6 +157,8 @@ def run(dimension):
                          "class_size": int(class_counts[0])})
         addr = keys * degree + defect
         hist = np.bincount(addr, minlength=classes*degree).reshape(classes, degree).astype(np.int32)
+        if histogram_file is not None:
+            histogram_file.write(hist.astype('<u4').tobytes())
         for q in denominators:
             summed[q] += sum_face_variance(hist, weights[q], len(faces))
         for i, face in enumerate(faces):
@@ -164,6 +166,8 @@ def run(dimension):
                 continue
             neg = np.bincount(addr[signs[i] != 0], minlength=classes*degree)
             neg = neg.reshape(classes, degree).astype(np.int32)
+            if histogram_file is not None:
+                histogram_file.write(neg.astype('<u4').tobytes())
             for q in denominators:
                 single[i][q] += single_face_variance(hist, neg, weights[q], degree)
 
@@ -199,5 +203,11 @@ def run(dimension):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("dimension", type=int, choices=(2, 3, 4))
+    parser.add_argument('--hist-output')
     args = parser.parse_args()
-    print(json.dumps(run(args.dimension), sort_keys=True))
+    if args.hist_output:
+        with open(args.hist_output, 'wb') as file:
+            result = run(args.dimension, file)
+    else:
+        result = run(args.dimension)
+    print(json.dumps(result, sort_keys=True))
