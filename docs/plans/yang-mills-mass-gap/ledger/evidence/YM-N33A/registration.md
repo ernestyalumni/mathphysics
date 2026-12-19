@@ -20,3 +20,7 @@ Predictions registered before data:
 ## Resource plan
 
 Small CPU independent reader first after freeze, CUDA compile only on niced desktop CPU. GPU launch only after existing N27S/N24/N29/N31/N32 device claims have released, with fresh ym-mon and STATUS. Use a separate scratch directory. Replay both RTX devices if available within thermal limits and time. No device load solely for waiting. A more rigorous future version should use directed Gauss/Taylor or interval integration; no high-precision strength inferred from this floating pilot.
+
+## Pre-data stretch predictions from the independent same-family asymptotic derivation
+
+The additional predicted asymptotic corrections are -9/(256 beta^2) in the good relative scaled partition, and -21/(128 beta) in the bad one. Test at beta 64 and 256. Report beta^2*(beta^(9/2)A_good/C_good-1) and beta*(beta^(15/4)A_bad/C_bad-1), using the two highest CUDA orders and independent CPU values. Stretch targets are [-0.07,-0.01] and [-0.30,-0.04], respectively. If the inter-reader/order disagreement when scaled exceeds 0.01, report this stretch value unresolved even if the primary relative tolerance passes. No alteration to the primary gates. This is a numerical control of a distinct analytic prediction, not a directed proof of the expansion.
