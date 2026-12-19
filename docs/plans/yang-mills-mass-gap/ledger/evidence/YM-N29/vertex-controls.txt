@@ -1,0 +1,6 @@
+invariant dimensions 256 pass
+local marked symmetry 784 pass
+vacuum transition local HS 2 and reverse 1/2 pass
+fundamental rank 1 32 {0: 1, 4: 6, 6: 16, 8: 9} total 32
+fundamental rank 2 512 {0: 1, 4: 11, 6: 36, 8: 107, 10: 244, 12: 325, 14: 80, 16: 64} total 868
+J0 lag1 no admissible transition in all 11 faces

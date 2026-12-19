@@ -1,0 +1,5 @@
+# Local exact control result
+
+The registered source at 4172ccd81, strengthened before execution at 7d54c87b2, completed its rational controls on one niced desktop CPU. 256 invariant dimensions and 784 local forward/backward marked identities pass. The exact vacuum transition local squared norms are 2 and 1/2 in the two directions, confirming the dimension-ratio relation. The one-cube fundamental rank is 32 and the two-cube rank is 868 (512 even supports; see exact coefficient polynomial in vertex-controls.txt). All 11 J=0 lag-1 cases have no admissible marked transition by the label rule. These are primary arithmetic controls; cross-family validation of the invariant map and normalization is pending.
+
+The case generator places the global normalized-trace factor 1/4 into the first vertex factor of each marked tensor network, equivalent to multiplication after contraction. No magnetic or transfer contraction has been run on a GPU. The two-cube rank includes the full degree-four multiplicities.
