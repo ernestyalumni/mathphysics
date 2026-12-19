@@ -130,3 +130,25 @@ Finally, for 0<|u|<=1/1000, 1770 u²<1/140-1/200, so Delta(u)<=6-u²/200. This i
 ## 5. Follow-up tensor target
 
 The graph-local calculation determines exact low-band coefficients that a signed recoupling implementation must reproduce. N29 alone computes squared local marked factors, so it cannot determine signs needed for general powers of the magnetic Hamiltonian. A signed spin-network matrix on this geometry, with the full degree-four intertwiner basis, would allow sparse adaptive low-band calculations at finite anisotropy. The separate N30 task records the intended controls. A rigorous finite-coupling enclosure needs projection and return-tail estimates, rather than an inference from second order alone.
+
+
+## 6. Fundamental-only Hamiltonian truncation gives the opposite sign
+
+Let P_1 retain all physical label assignments with n_e<=1, including every degree-four intertwiner. Consider the Galerkin Hamiltonian P_1 H(u) P_1 on that subspace. This is a different operator from the full H(u) even though the entire unperturbed first band is retained.
+
+The same perturbation calculation now omits every intermediate twice-spin 2 contribution. The identical-face contribution to W_ff becomes 1/24 from the vacuum alone. Each adjacent other face contributes only -1/48 from the shared-link trivial channel, and each edge-disjoint other face still contributes -1/24. For f!=g the off-diagonal vacuum term cancels a disjoint pair and leaves +1/48 for an adjacent pair. The vacuum second coefficient remains -F/24, since M acting on the vacuum produces only the fundamental face loops. Thus the truncated vacuum-subtracted second-order matrix is exactly
+
+```
+G_(2,J=1) = (1/12) I + (D+A)/48.
+```
+
+The matrix D+A is positive semidefinite because x^T(D+A)x=sum_{edges (i,j) of the face graph}(x_i+x_j)². Hence the truncated lowest coefficient is at least 1/12, whereas the full coefficient is less than -1/140.
+
+Both the projected magnetic norm and the projected complement's unperturbed gap satisfy the bounds of Section 4, so its same Schur calculation gives absolute fourth-order error <=1770 u^4. For 0<|u|<=1/1000,
+
+```
+Delta_(J=1)(u) >= 6+u²/13,
+Delta_full(u) <= 6-u²/200.
+```
+
+The finite fundamental-only tensor space has the correct physical invariant dimension (868 here) and contains the exact unperturbed vacuum and first excitation band. Nonetheless its rectangular local spin truncation reverses the sign of the first interacting gap correction. The missing intermediate spin-one channels enter at order u² through excursions outside the retained space. This is an exact finite-geometry control for a spectral calculation that assigns errors to an adaptive tensor or spin restriction. It does not quantify the effect of higher cutoffs at physical isotropic coupling.
