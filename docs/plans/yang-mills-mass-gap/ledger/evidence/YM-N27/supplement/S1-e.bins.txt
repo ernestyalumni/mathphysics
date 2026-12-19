@@ -1,0 +1,8 @@
+n27e-9270000006-disp.tsv: 31 complete bins of 100 measurements, 8 jackknife bins of 3
+n27e-9270000007-disp.tsv: 31 complete bins of 100 measurements, 8 jackknife bins of 3
+n27e-9270000016-disp.tsv: 44 complete bins of 100 measurements, 8 jackknife bins of 5
+n27e-9270000017-disp.tsv: 44 complete bins of 100 measurements, 8 jackknife bins of 5
+n27e-9270000025-disp.tsv: 72 complete bins of 100 measurements, 8 jackknife bins of 9
+n27e-9270000026-disp.tsv: 69 complete bins of 100 measurements, 8 jackknife bins of 8
+n27e-9270000027-disp.tsv: 72 complete bins of 100 measurements, 8 jackknife bins of 9
+n27e-9270000028-disp.tsv: 72 complete bins of 100 measurements, 8 jackknife bins of 9

@@ -53,6 +53,51 @@ Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet as
   - *The (e) label straddles.* M0 at t* = 2 sits on the line.
   - *Scale.* The scale at (e) has about 1.1% uncertainty, which moves κ_e by about 9%.
 
+## Supplement S result (acting PI, December 19, 2026, 19:05 UTC; addendum C)
+
+**Measured (registered as addendum C before any supplement stream; two reducers).**
+- **Streams.** Fifteen new-seed streams of 12,600 s each, 15:30–19:00 UTC: 3 on the desktop RTX 3060, 4 on the laptop RTX 3070, and 8 CPU-only on the Mac mini.
+- **Size.** (d) has 59,200 measurements and (e) 40,800.
+- **Agreement.** The producer and the frozen second reducer agree to all printed digits.
+- **Timing.** The supplement was started after the N27 result was known, so it is analyzed alone first, as a replication.
+
+**S1, the supplement alone (its registered result):**
+
+| Quantity | S1 | Original N27 | Replication z |
+|---|---|---|---|
+| (d) label | ESTIMATE_BELOW_1/45 (κ_M0, t* = 2: 0.00943 ± 0.00020) | ESTIMATE_BELOW | — |
+| (e) label | STRADDLES (κ_M0, t* = 2: 0.02179 ± 0.00030) | STRADDLES | — |
+| x*_M0 (τ₀) | 2.1298 ± 0.0087 | 2.1384 ± 0.0140 | −0.52 |
+| x*_MA (τ₀) | 2.1715 ± 0.0073 | 2.1725 ± 0.0136 | −0.07 |
+| κ_e(M0, τ₀) | 0.0278 ± 0.0010 | 0.0284 ± 0.0022 | −0.23 |
+| κ_e(MA, τ₀) | 0.0367 ± 0.0026 | 0.0340 ± 0.0029 | +0.68 |
+| Shift of x* against β = 2.3235 | DOWN, z = −7.43 and −8.05 | DOWN, −4.6 and −5.0 | — |
+| κ at x ≈ 2.05, (e) against N25 | DOWN, z = −7.59 and −3.75 | DOWN, −4.4 and −4.2 | — |
+
+- **Replication passes:** all four |z| ≤ 0.7, against the registered limit of 3.
+- **Predictions:** all four of addendum C held.
+- **Descriptive:** x* at t* = 2 is 2.1157 ± 0.0044 (M0) and 2.1605 ± 0.0055 (MA).
+
+**S2, original and supplement pooled (descriptive only, because of optional stopping):**
+- (d): κ_M0(τ₀) = 0.00985 ± 0.00034.
+- (e): κ_M0(τ₀) = 0.02756 ± 0.00092 and κ_MA(τ₀) = 0.0365 ± 0.0024.
+- Labels as in S1.
+
+**S3, machine replicas (descriptive; M0 at t* = 2):**
+
+| Point | Desktop GPU | Laptop GPU | Mac mini CPU |
+|---|---|---|---|
+| (d) | 0.00883 ± 0.00058 | 0.00929 ± 0.00037 | 0.00967 ± 0.00026 |
+| (e) | 0.02268 ± 0.00108 | 0.02286 ± 0.00085 | 0.02144 ± 0.00031 |
+
+The CPU and GPU samplers agree within 1.6σ at both points, which is an independent check of the GPU update path. The CPU fixture on the Mac mini differs from the Linux CPU reference in its digest, which addendum C allows (different math libraries).
+
+**Run notes.**
+- The Mac mini's first launch failed before any stream ran, because zsh does not word-split, and it was relaunched under bash.
+- The desktop streams recorded exit 0 at exactly 12,600 s; the laptop recorded 124 (timeout) and the Mac mini 142 (alarm). The stop was the wall-time limit in all cases.
+
+**Reading.** The replication is clean. With the supplement, the downward shift of the crossover and the fall of κ at x ≈ 2.05 as the lattice is refined are each beyond 3.7σ in the supplement alone. As noted above, the continuum value itself remains model-dependent, and these are estimates, not bounds.
+
 ## Result (design, before production)
 
 1. **A registered measurement** with N25's instrument unchanged, at two new points:
