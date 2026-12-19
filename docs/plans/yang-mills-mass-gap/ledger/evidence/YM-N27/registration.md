@@ -376,3 +376,28 @@ Grok extends its N26 reducer (`ledger/evidence/YM-N26/second/reduce_independent.
 - *The reductions of section 7* use every complete bin of all seven streams, exactly as registered. The replica checks are reported with the desktop streams as stopped.
 - *No restart without Ernest.* The desktop streams are not restarted or extended without Ernest's word. If he restarts them later, the new streams take new seeds in the band 9270000005-09 and are reported as a separate supplement, not pooled after the fact.
 - *Forecasts.* The precision forecasts of section 5 assumed the full desktop time. At (d) the desktop contributes about 46% of the forecast bins; at (e) about 40%. Errors will be correspondingly larger, and the registered labels and rules are unchanged.
+
+## Addendum C (December 19, 2026, 15:30 UTC, before any supplement stream exists; acting PI)
+
+**C1. Supplement S, at Ernest's request** ("go ahead and rerun" the desktop streams).
+- *Timing.* The supplement is started after the N27 result is known. To guard against optional stopping, it is analyzed first on its own, as a replication; the pooled analysis is descriptive only.
+- *Streams.* All take new seeds from the N27 band, each running 12,600 s of wall time from its start, with the same arguments as section 10 except the seed.
+  - Desktop RTX 3060 (3 streams, chosen for its memory): (d) 9270000005; (e) 9270000006 and 9270000007.
+  - Laptop RTX 3070 (4 streams): (d) 9270000014 and 9270000015; (e) 9270000016 and 9270000017.
+  - Mac mini (Apple M4 Pro, CPU only, without the `gpu` argument; 8 streams at nice 19): (d) 9270000021-24; (e) 9270000025-28.
+- *Seeds.* 9270000008-09, 18-20 and 29 and above stay unused.
+
+**C2. Fixtures (informational).** The fixture command of section 10, with the seed 9270000099, runs on each machine; the Mac mini runs it without `gpu`, and its digest is compared with the CPU reference 62a879dd. A mismatch on the Mac mini is reported. It is not a gate: macOS and Linux math libraries may differ in the last bit.
+
+**C3. Reductions.**
+- *(S1) Supplement alone* (the supplement's primary result). The section 7 commands on the supplement streams only, with N26's (c) streams for the crossover as registered; then the crossover and the two trend verdicts of sections 8 and 9.
+  - *Replication check:* for x*_M0(tau0), x*_MA(tau0), kappa_e(M0, tau0) and kappa_e(MA, tau0), the supplement agrees with the original N27 value if |z| <= 3, with the errors combined in quadrature.
+- *(S2) Pooled, descriptive only:* the same commands on the original and supplement streams together.
+- *(S3) Machine replicas, descriptive:* desktop, laptop and Mac mini supplement streams reduced separately. The Mac mini against the GPUs is a CPU-against-GPU check of the sampler.
+- *Both reducers* (the producer and the frozen second reducer d89eac14) run every reduction.
+
+**C4. Predictions** (from the original N27 values; the supplement should replicate them):
+- (d) ESTIMATE_BELOW;
+- kappa_e(M0, t* = 2) within 3 sigma of 0.0223;
+- both trend verdicts DOWN in S1, if the supplement's statistics allow, otherwise NOT_RESOLVED, with no UP;
+- replication |z| <= 3 for all four quantities.
