@@ -28,7 +28,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet as
   - (c) against N25: z = −3.42 and −2.99, MIXED (MA misses DOWN by 0.01).
 - **D3, a line in a²** (weighted, three points): κ₀ = 0.0226 ± 0.0028 (M0) and 0.0279 ± 0.0036 (MA). The M0 value falls in the registered range [0.015, 0.030]. The slopes are 0.142 ± 0.028 and 0.170 ± 0.036.
 - **D4, equal physical time τ = 1.025:** z = −1.98 and −2.26, NOT_RESOLVED.
-- **D5, the conservative pairing** ((e) at t* = 4 against N25 at t* = 2): **DOWN**, z = −3.02 and −3.41. The time bias in this pairing works against a decrease, so the fall does not depend on the τ₀ interpolation.
+- **D5, the later-time pairing** ((e) at t* = 4 against N25 at t* = 2): **DOWN**, z = −3.02 and −3.41. The earlier version of this note called the pairing conservative, saying its time bias works against a decrease. That is withdrawn: all three costs at (e) drop from t* = 3 to 4, so no direction of the bias is proved (Codex review, `ym/YM-N27r-codex-regulator-audit`, 9f6f9e1a).
 - **D6, equal lattice time (t* = 2), M0:** N25 0.0391, (c) 0.0299, (e) 0.0223.
 - **D7, effective box size x_eff = n √σ_eff(t* = 2):**
   - N25 2.036, (c) 2.034, (d) 2.306, (e) 2.047.
@@ -41,11 +41,13 @@ Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet as
 
 **Not registered** (acting PI, descriptive only). The crossover at τ₀ on the two couplings, extrapolated linearly in a² = (a√σ)², gives x*₀ ≈ 2.05 ± 0.03 (M0) and 2.08 ± 0.03 (MA). The errors are statistical only.
 - **Caveats.** It is two points; it assumes linearity in a²; and the crossover at β = 2.3235 is at N25's t* = 2, which defines τ₀.
+- **Model dependence (Codex review, 9f6f9e1a).** A line linear in a instead of a² fits the three κ values with similarly small residuals, and gives intercepts of 0.0118 (M0) and 0.0147 (MA). The continuum intercept, and so any continuum crossover, depends on the extrapolation model. Three couplings do not decide it.
 
 **What it means for the program** (estimate-level).
 - **The crossover moves down as the lattice is refined.** Its shift is significant at 4.6–5.0σ.
-- **κ at fixed x ≈ 2.05 falls toward the continuum.** It drops by about 27% from a√σ = 0.34 to 0.20, a 4.2–4.4σ effect, and the conservative pairing confirms it.
-- **The continuum value.** The three-point line in a² puts the continuum κ at x ≈ 2.05 at 0.023 ± 0.003 (M0), at the 1/45 line within its error. The continuum crossover of the estimate is therefore near x ≈ 2.05–2.1, not 2.21–2.25.
+- **κ at fixed x ≈ 2.05 falls as the lattice is refined.** It drops by about 27% from a√σ = 0.34 to 0.20, a 4.2–4.4σ effect at equal physical time.
+- **The continuum value is model-dependent.** The registered line in a² gives 0.023 ± 0.003 (M0), at the 1/45 line. A line in a gives 0.012–0.015, below it. Both put the continuum crossover of the estimate at or below x ≈ 2.05–2.1, not at 2.21–2.25; neither is a continuum statement.
+- **Jackknife and G3 qualifications** (Codex review). The early-stopped desktop streams give jackknife bins of unequal size: 1 bin per group at (e) on the desktop, against 5 per group on the laptop. The jackknife errors assume groups of comparable variance. The G3 bound inherited from N22c is κ ≥ 0.00081 (the interval's upper end), not 0.0015.
 - **Limits.**
   - *An estimate, not a bound.* It rests on effective energies and the registered models; MA and MB add modeled states to M0.
   - *The (e) label straddles.* M0 at t* = 2 sits on the line.
