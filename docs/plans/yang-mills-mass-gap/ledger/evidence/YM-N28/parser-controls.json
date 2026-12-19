@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "streams": [
+    {
+      "seed": 9900000001,
+      "digest": "ae1fa07a0573f1331a9672c014ac5126d69981af3bdb0a6b0c824478ca7511f7",
+      "complete_bins": 10,
+      "retained_bins": 8,
+      "largest_B": 4,
+      "statistics_checked": 5654,
+      "max_mean_error": 1.1102230246251565e-16,
+      "max_variance_error": 1.0333801956502464e-19
+    },
+    {
+      "seed": 9900000002,
+      "digest": "7dcdd6f6a76dd5520433b0eb047d769f97e3cb2566af0968a7337706a8f2b7d8",
+      "complete_bins": 17,
+      "retained_bins": 16,
+      "largest_B": 8,
+      "statistics_checked": 5654,
+      "max_mean_error": 1.1102230246251565e-16,
+      "max_variance_error": 1.9312351197398048e-19
+    }
+  ],
+  "verified_statistics": 5654,
+  "pooled_mean_max_error": 1.1102230246251565e-16,
+  "within_max_error": 8.470329472543003e-20,
+  "between_max_error": 3.4558944247975454e-19,
+  "se_max_error": 2.7755575615628914e-17,
+  "full_reader_status": "COMPLETED_CONDITIONAL_REDUCTION",
+  "early_stop_complete_retained": 800,
+  "integrity_failures": {
+    "seal": "seal hash mismatch",
+    "duplicate": "unknown or duplicate class",
+    "missing": "missing class(s) in bin 0",
+    "orbit": "incorrect header orbit multiplicity",
+    "unequal": "unequal or nonregistered per-bin measurement count",
+    "nonfinite-unused-delay": "nonfinite correlator",
+    "wrong-index": "unexpected bin index at line 115",
+    "partial-bin": "partial bin in sealed input",
+    "truncated-row": "wrong correlator row width"
+  }
+}
