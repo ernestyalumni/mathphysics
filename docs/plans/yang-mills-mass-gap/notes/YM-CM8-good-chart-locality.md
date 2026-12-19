@@ -354,6 +354,15 @@ comparison to the ordinary native marginal must
 use an independently justified common chart,
 event reveal, or another method of controlling
 the removed mass and the change of conditionals.
+For example, a one-dimensional Gaussian with potential
+rho (X-y)^2/2 restricted to |X|<u, at y=u,
+has half its full-law mass removed as rho u^2 grows.
+Its fixed-chart score is of order sqrt(rho) in magnitude,
+while the corresponding full or recentered symmetric
+score is zero. Strict convexity alone cannot control this
+change of domain. The coarse-collar reveal uses one common
+observed c and one common product domain throughout a
+successful good-window comparison.
 
 ## Review targets
 

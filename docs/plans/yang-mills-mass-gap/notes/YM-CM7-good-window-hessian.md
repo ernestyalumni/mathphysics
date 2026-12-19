@@ -279,6 +279,17 @@ observation read boxes, since their bases are on the
 coarse lattice. Thus its total weighted Hessian row is
 \(O(\rho (S_1^2+S_2) N_{\rm ov}(1+h_1)^4 e^{2\chi h_1})\).
 The exponent is bounded and this is \(O(\beta(\log b)^{16})\).
+A sharper row count can remove the read-box volume here:
+for a fixed scalar row, test the other scalar inputs
+with their signs to estimate its unweighted absolute
+sum. These signs have Euclidean norm at most sqrt(3)
+in each link slot, so (7) and the polarized sup-norm
+second derivative directly bound the row sum of one
+factor by O(rho(S_1^2+S_2)). The same exponential
+weight is at most exp(2 chi h_1) on a factor's read.
+Summing the N_ov factors then gives O(beta(log b)^8).
+The more conservative stated power 16 suffices for
+all the comparisons below.
 
 The block-tree gauge fixing of product Haar, followed by
 relative translation of each free coordinate, preserves
@@ -288,7 +299,8 @@ tangential Hessian eigenvalues are positive and uniformly
 bounded for \(|B|\le1/2\), the radial expression being
 \(2(\csc^2|B|-|B|^{-2})\), and the tangential one
 \(2(|B|^{-2}-\cot|B|/|B|)\). This contributes a bounded
-nonnegative diagonal matrix. Combining all estimates
+nonnegative block-diagonal matrix, with a symmetric
+three-by-three block per link. Combining all estimates
 gives the weighted bound of (1). It also gives a second
 spatial moment bound
 \(\max_i\sum_j |H_{ij}|d(i,j)^2\le C\beta(\log b)^{20}\).
@@ -380,7 +392,17 @@ their full retained read sets must separately be good.
 The buffer requirement is thus all read sets of
 retained factors that can meet the free window,
 and these additional polylogarithmic reference
-gauge boxes. Since \(R_g=O((\log b)^{14})\),
+gauge boxes. In particular, for the R552ayr2 trial
+at 8202ce3e8 (separate branch), use its actual complete
+finite interaction/read radius d_ref, which can grow as
+exp(O(P^(1/3))) in native units, not merely polylogarithmically.
+Enlarge for the kept radius
+ceil(relaxation * log(2/threshold))+1, the Healthy
+inspection layer of every retained regular/atom support,
+the two endpoint observation reads, and the local axial
+reference boxes. This is a sufficient buffer requirement;
+conditional convexity does not require the trial's full
+read radius itself to be a localization-box radius. Since \(R_g=O((\log b)^{14})\),
 \[
  u+R_g\delta=b^{-1/2}P^{1/2}(\log b)^{O(1)}
             =o(P/b^{1/2}).
@@ -424,8 +446,20 @@ domain. In particular a repair threshold equal to
 \(P^{3/4}/\sqrt b\) leaves room for the actual
 \(z\)-witnesses after the polynomial logarithmic
 chart enlargement and is strictly below \(\theta\)
-eventually. The repair estimates with this threshold
-and the enlarged read buffer must be proved separately.
+eventually. Quantitatively the real product domain must
+satisfy delta+4u<z_R as well as (4). With z=sqrt(P/b),
+u=5200r^2 z and delta<=10300r^2 z from the subsequent
+CM9 geometry, a sufficient repair margin is
+P^(1/4)>31100r^2. Since r=O((log b)^2), the ratio tends
+to infinity, but this can require extremely late stages.
+The local gauge interpolation also needs the strict
+Min/Best inequalities (4) after its stated enlargement,
+and the comparison and localization errors in section 4
+must be at most lambda_0/2 in total. These are eventual
+conditions on the fixed actual schedule; no finite
+numerical onset is asserted. The repair estimates with
+this threshold and the enlarged read buffer must be
+proved separately.
 They cannot be replaced by an assertion of convexity
 for an arbitrary bad configuration.
 
@@ -450,4 +484,3 @@ required complete good read buffer; (v) the use in
 the repaired finite-range trial versus the signed
 gas. This packet does not modify any source or
 establish the requested Wilson continuum mass gap.
-
