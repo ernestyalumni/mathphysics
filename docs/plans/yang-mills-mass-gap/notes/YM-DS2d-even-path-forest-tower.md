@@ -2,7 +2,7 @@
 
 ## Result
 
-The W4F dictionary of DS2c (5ca76ee21) extends to the straight-path map of any **even** factor b≥2 by contracting intermediate two-link coarse variables to identity along each long path. Crucially the coefficient estimate of DS2 is hereditary under every additional frozen set: augmenting the forest only removes variables from the W4F specification. Thus the strict weighted estimate at fixed conventional β≤.31 remains uniform in b, marking, and fitting tori. With DS2b this gives all (F),(D),(L), collar screening and the averaged split uniformly for even b. Every composite map in the adjusted straight factor-two tower has even factor, so its split products are bounded at this fixed strong-coupling range. This is a new paper extension awaiting independent-family review.
+The W4F dictionary of DS2c (5ca76ee21) extends to the straight-path map of any **even** factor b≥2 by contracting intermediate two-link coarse variables to identity along each long path. Crucially the coefficient estimate of DS2 is hereditary under every additional frozen set: augmenting the forest only removes variables from the W4F specification. Thus the strict weighted estimate at fixed conventional β≤.31 remains uniform in b, marking, and fitting tori. With DS2b this gives all (F),(D),(L), collar screening and the averaged split uniformly for even b. Every composite map in the adjusted straight factor-two tower has even factor, so its split products are bounded at this fixed strong-coupling range. The augmented-forest and tower arguments received a cross-family review (YM-DS2dr, accept; review pin on the tracker). The refined coefficient in YM-DS2f extends the endpoint to .3163 with the corresponding larger constants.
 
 ## 1. Construct the augmented forest
 
