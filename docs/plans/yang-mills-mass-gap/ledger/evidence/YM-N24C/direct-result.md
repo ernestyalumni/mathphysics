@@ -1,0 +1,11 @@
+# YM-N24C2 exact direct-moment calibration
+
+Source and registration 875392cc3, cross-check source 5f482be39, both frozen before execution. Registered one bounded desktop CPU control returned status zero. The output hash appears in direct-controls.sha256. All operations use exact rational matrices or the already directed dyadic root helper. There is no physical O(3) or SU(2) data in this fixture.
+
+Both width-two and width-three marked auxiliary residuals match the direct dense (A-B) entry by entry (16 and 64 entries, respectively). The imperfect omitted-column mutation requires its explicit nonzero residual-mark correction, and the corrected decomposition recovers the exact original mark. All six Minkowski bounds, moment orders 1, 2 and 4 on both widths, enclose their exact residual moment. The ratio of the marked upper moment to the direct moment ranges from 1.11467 to 1.69265 in this small calibration. These differences quantify the cost of the triangle bound on these fixtures only.
+
+The local adjoint-paired MPO exactly yields the direct dense positive product at both widths. The two charge accumulators agree with the independent dense parity sums and the ordinary/twisted trace formula for both widths at moment orders 1 and 2. The two-copy MPO swap-odd contraction agrees with the difference of whole-system moments and the dense antisymmetric product basis at order 1 for both widths. Sixteen further dense exterior comparisons at orders 1, 2, 4 and 8, both charge sectors on each width, match exactly. The weak diagonal control's full exterior trace at order 8 is about 4.6816764e-97, strictly positive and equal in the direct and subtractive rational calculations. This is the type of extremely small scale at which floating-point scalar subtraction may be unusable. The weak fixture also checks eight restricted-charge comparisons.
+
+The scalar counterexamples give a marked term 1 where dropping its kept projector gives zero, and squared norm of the residual 9 against sum of squared marked norms 5. Both exclude the proposed shortcuts.
+
+Reproduce with `python3 -B direct_controls.py` in this evidence directory. All checks are same-family exact calibration. Cross-family review and the real tensor benchmark remain pending.

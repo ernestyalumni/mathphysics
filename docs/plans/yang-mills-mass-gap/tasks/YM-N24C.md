@@ -26,3 +26,7 @@ Freeze before reading producer outputs. From r, the initial degree-one moments a
 ## Later transfer to SU(2)
 
 Only after the O(3) finite checks succeed, choose the small SU(2) open cube with previous exact local intertwiner benchmark, or a tiny periodic patch with all center sectors. Physical gauge projection and exact flux projection must appear in every factor/residual contraction. Use the existing spin and magnetic-polynomial error estimates as separate input, not an assumption of the test. The hard question is accuracy of the residual sector moments after spatial growth and tuning, which this task does not resolve.
+
+## Optional cancellation-avoiding paths (N24C2)
+
+Read `YM-N24C2-direct-moments.md` and its exact synthetic controls before implementing. For small widths compare a direct MPO difference to the telescoping marked omitted-bond residuals and Minkowski moment upper bound. Compare the direct local inversion parity accumulator to the ordinary/twisted trace. Compare the exterior moment from global negative copy-swap, using local symmetric/antisymmetric pair matrices, to the ordinary two-scalar exterior formula. Limit the doubled-copy MPO to the small first moment if the paired auxiliary dimension grows too quickly. Enclose all intermediate signed contractions. Keep genuine missing-sector decisions unresolved if both methods fail numerical resolution.
