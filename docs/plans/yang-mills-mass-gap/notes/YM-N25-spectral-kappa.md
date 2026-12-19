@@ -36,14 +36,16 @@ Claude Opus 5.5 (tracker name `claude-opus55-n25`), December 18, 2026. Packet as
   6. The replicas agree within 3 errors.
   7. G3 passes.
 
-**Why the M0 value is a lower estimate.** This is the acting PI's argument; it needs review.
-1. **Adding a state raises κ.** A state with x = e^{−6E} changes κ = 2 log(1 + g(6)) − log(1 + g(12)) by 2 log(1 + x/(1 + g(6))) − log(1 + x²/(1 + g(12))). This is positive whenever 2(1 + g(12)) ≥ x(1 + g(6)), which holds here, since g(6) ≈ 0.02. So truncating the spectrum lowers κ.
-2. **The measured energies lie above the true ones.** By reflection positivity each correlator is a positive sum of exponentials, so the effective energy at finite t lies above the lowest energy in its channel, up to statistics and the finite-T terms the fit models. Each measured energy therefore errs high, and e^{−6E} errs low.
-3. **The multiplicities count distinct eigenstates.** Each counted state is one per momentum and channel.
+**Withdrawn (December 19, after the Codex review, comment on item 15).** An earlier version of this section argued that the M0 value is a lower estimate of κ. The argument had three steps:
+1. adding a state raises κ when g(6) is small;
+2. by reflection positivity the effective energies lie above the true ones;
+3. the multiplicities count distinct eigenstates.
 
-So M0 underestimates κ for two reasons, the truncated spectrum and the high energies. It still exceeds 1/45 = 0.0222 by more than 15 errors.
+The cross-family review (branch `ym/YM-N25r-codex-spectral-audit`, 367c5e80) accepts step 1 in a strengthened form: any certified upper energies of distinct states give M0 ≤ κ when κ_M0 ≤ log 2, even with arbitrary omitted mass. It rejects the use of step 2. A positive trace correlator at finite T measures transition energies, which need not be upper bounds on the true vacuum excitation energies. The review gives an explicit three-level positive transfer matrix with M0 ≈ 0.095 and true κ < 1.3·10⁻⁵.
 
-**What it means for the program.** The estimate puts the seed cost at G6 (x ≈ 2.05) near 0.04–0.05, about twice the 1/45 threshold. The 1/45 crossover in physical length therefore lies above x ≈ 2.05, larger than YM-R701's heuristic E4 value of 1.92. This is consistent with the witness results at G6 and G8: they give WITNESS_ABOVE, a lower bound on κ only.
+The one-sided reading is therefore withdrawn. The N25 values are **estimates** (labels ESTIMATE_…) with a model error, in both directions, and no one-sided statement about κ follows from them.
+
+**What it means for the program.** The estimate (not a bound in either direction) puts the seed cost at G6 (x ≈ 2.05) near 0.04–0.05, about twice the 1/45 threshold. The 1/45 crossover in physical length therefore lies above x ≈ 2.05, larger than YM-R701's heuristic E4 value of 1.92. This is consistent with the witness results at G6 and G8: they give WITNESS_ABOVE, a lower bound on κ only.
 - It is an estimate with a model error, not a bound.
 - It is one regulator.
 - The anchors are effective energies at t* = 2, not plateau fits.
