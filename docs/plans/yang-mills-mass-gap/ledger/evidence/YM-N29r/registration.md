@@ -1,0 +1,9 @@
+# N29r — Independent normalized Clebsch–Gordan oracle
+
+Review target N29 local marked factor, registration f33a1b6ab. This is a second algorithm in the Codex family, not the required different-model-family review. The primary polynomial method and its summary are known to the author. The oracle source is frozen before it is executed or compared to any individual polynomial table entries.
+
+Use standard spin-j orthonormal magnetic bases with integer twice-spin n and k=j-m in 0..n. Build the full invariant tensors by pairing (1,2) and (3,4) into all matching intermediate spins, then coupling those equal outputs to spin zero. Construct coefficients using SymPy's independently implemented normalized Condon–Shortley Clebsch–Gordan routine, evaluated to FP64 after exact symbolic values. For a changed marked pair use its two normalized spin-j times spin-1/2 Clebsch–Gordan maps with the antisymmetric fundamental contraction and identity on other incident spaces. Explicitly check projection of every marked image into the output invariant space and orthonormality of the original and output invariant bases; compare the squared HS traces to the rational polynomial values, but only after the oracle table is frozen.
+
+Cases: all n1,n2,n3,n4∈{0,1,2,3}, allowed plus/minus updates of first two labels (allow output 4). 784 records. Compare relative error to 1e-11 for nonzero values and absolute 1e-12 for zero values; orthonormality and component of image outside output invariants absolute or relative (as appropriate) <=1e-12. Explicit vacuum-to-fundamental local squared norm 2. Preserve all records, exact source hashes and comparison, report mismatches and don't alter tolerance.
+
+Use one low-priority desktop CPU, fresh monitor/STATUS, <200 MB estimated, 10-minute timeout. No GPU. This oracle is local arithmetic only. It addresses the marked representation table, not the full graph contraction or physical theorem.
