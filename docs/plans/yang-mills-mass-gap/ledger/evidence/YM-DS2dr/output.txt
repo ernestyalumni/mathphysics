@@ -1,0 +1,13 @@
+b 2 L 3 side  6: sites    1296, fixed    1215, components     81; forest true; at most one b-grid site per component true; path links fixed except mark true
+  gauge: h defined everywhere true; max |hU - I| on fixed links 1.00e-15; max |mark - long-path product| 0.00e0
+b 2 L 4 side  8: sites    4096, fixed    3840, components    256; forest true; at most one b-grid site per component true; path links fixed except mark true
+  gauge: h defined everywhere true; max |hU - I| on fixed links 1.23e-15; max |mark - long-path product| 0.00e0
+b 4 L 3 side 12: sites   20736, fixed   19764, components    972; forest true; at most one b-grid site per component true; path links fixed except mark true
+  gauge: h defined everywhere true; max |hU - I| on fixed links 1.44e-15; max |mark - long-path product| 3.76e-16
+b 4 L 4 side 16: sites   65536, fixed   62464, components   3072; forest true; at most one b-grid site per component true; path links fixed except mark true
+  gauge: h defined everywhere true; max |hU - I| on fixed links 1.56e-15; max |mark - long-path product| 3.69e-16
+b 6 L 3 side 18: sites  104976, fixed   99063, components   5913; forest true; at most one b-grid site per component true; path links fixed except mark true
+b 6 L 4 side 24: sites  331776, fixed  313088, components  18688; forest true; at most one b-grid site per component true; path links fixed except mark true
+b 8 L 3 side 24: sites  331776, fixed  312012, components  19764; forest true; at most one b-grid site per component true; path links fixed except mark true
+b 8 L 4 side 32: sites 1048576, fixed  986112, components  62464; forest true; at most one b-grid site per component true; path links fixed except mark true
+checks 28 failures 0
