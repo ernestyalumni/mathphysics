@@ -363,3 +363,16 @@ Grok extends its N26 reducer (`ledger/evidence/YM-N26/second/reduce_independent.
 **A8. Ready for production.** The second reducer is to be written from `BRIEF-second-reducer.md` and frozen before any N27 stream is read; then section 10.
 
 **A9. Corrections of wording** (no change of procedure). In the preamble, "(sections 8, 9 and 11)" should read "(sections 8 and 11)". In section 4, "section 11, X6" should read "section 12, X6". In sections 8 and 9, "by more than three combined errors" means z ≤ −3 (or z ≥ +3), as defined for `trend` in section 4.
+
+## Addendum B (December 19, 2026, 11:45 UTC, during production, before any N27 stream is read; acting PI)
+
+**B1. Production deviation.**
+- *What stopped:* the four desktop streams (seeds 9270000001-04). The session's process supervisor stopped them at about 11:41 UTC, because the desktop was short of memory; it was not the kernel's out-of-memory killer. That was about 5,800 s into the registered 12,600 s. The cause is external to the measurement: other programs on the desktop hold most of its memory.
+- *What continues:* the three laptop streams (seeds 9270000011-13) are unaffected and run to the registered limit.
+- *Fixtures:* byte-identical on both cards (121e1421).
+
+**B2. Decision, made before any stream is read.**
+- *The stop is data-independent.* The stopping rule is a wall-time rule, and the stop happened at a time fixed by events outside the measurement. It therefore changes the sample size, not the distribution of any bin.
+- *The reductions of section 7* use every complete bin of all seven streams, exactly as registered. The replica checks are reported with the desktop streams as stopped.
+- *No restart without Ernest.* The desktop streams are not restarted or extended without Ernest's word. If he restarts them later, the new streams take new seeds in the band 9270000005-09 and are reported as a separate supplement, not pooled after the fact.
+- *Forecasts.* The precision forecasts of section 5 assumed the full desktop time. At (d) the desktop contributes about 46% of the forecast bins; at (e) about 40%. Errors will be correspondingly larger, and the registered labels and rules are unchanged.
