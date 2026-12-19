@@ -1,0 +1,9 @@
+p=65537: 16 momentum patterns, 256 cochain checks, 147456 graph/direct entries, 256 constraint blocks, 16 trace checks; mutant failures 78, 80
+p=257: 16 momentum patterns, 256 cochain checks, 147456 graph/direct entries, 256 constraint blocks, 16 trace checks; mutant failures 78, 80
+L=2: indicator=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)], hat=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)]
+L=4: indicator=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)], hat=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)]
+L=8: indicator=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)], hat=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)]
+L=16: indicator=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)], hat=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)]
+L=32: indicator=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)], hat=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)]
+L=64: indicator=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)], hat=[Fraction(1, 8), Fraction(3, 4), Fraction(1, 8)]
+All exact registered positive checks passed; both mutants detected.

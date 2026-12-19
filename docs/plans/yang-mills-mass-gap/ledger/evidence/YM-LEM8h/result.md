@@ -1,0 +1,7 @@
+# LEM8h exact alias control results
+
+Design pin `52dc95a55`; code pin `5c39187fb`; reviewed proof pin `520477e31`. Executed one desktop CPU at nice 19, no GPU, with resource claim and release. Raw output in control-output.txt. This is an exact modular consistency check of the formulas, not a model-family-independent proof review.
+
+For both primes 65537 and 257, all 16 coarse momentum patterns in {0,pi}^4 passed the following: 256 link/flux cochain matrix identities, 256 exact-image identities, 147,456 graph/direct projection entries, 256 zero-coarse block columns, and 16 trace checks. The direct formula used an inverse of the coarse covariance with its coarse transverse complement added; the graph formula used the separate low-alias Woodbury inverse. The trace was 45 at zero momentum as well as nonzero momentum. No arithmetic inversion failed. The dropped longitudinal factor mutant failed 78 cochain checks and the sign-reversed graph mutant failed 80 zero-coarse block checks in each reduction. All twelve rational Whitney one-coordinate groups matched (1/8,3/4,1/8) exactly across L=2,4,8,16,32,64.
+
+Every registered prediction passed. These finite controls do not certify the uniform complex strip or the nonlinear covariance form and do not concern compact Wilson variables. Reproduction: python3 alias_control.py from this directory. An independent family still needs to review the mathematical proof.
