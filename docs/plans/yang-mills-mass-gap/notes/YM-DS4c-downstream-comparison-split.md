@@ -77,4 +77,11 @@ A sharper asymptotic use takes j proportional to log N instead, giving C_F=1+O(1
 
 Use the DS4b .32 universal certificate (alpha=.982890364738808, all survivor weights unit) with conservative alpha<.983, T<.082, zeta=1 and beta=.32. Use the W4F .37 certificate (alpha=.964402900196516) with alpha<.965, zeta=100000/74156<1.35, and T bounded by the exact coefficient at at most six eliminated neighbors. These constants are to be verified by the frozen exact parameter routine. One may take ell=.005 for the universal and ell=.012 for W4F: both satisfy the strict comparison denominator with these conservative alphas. The explicit formula (1) can be evaluated by outward rational exponent bounds and then the finite geometric sum in (2), obtaining certified but large cube thresholds if wanted.
 
-The identities above are purely symbolic. Any new constants run is supplementary and must retain the original exact endpoint outputs. All conclusions depend on the new coefficient proofs and their independent review, rather than merely on the observed small-row values.
+The supplementary registered exact rational size calculation (registration cb60f1d34, code 8875e177e, output ledger/evidence/YM-DS4/output-sizes.txt) verified both endpoints:
+
+| Endpoint | K_0 upper | K_ell upper | S_ell upper | j | Certified sufficient even N by (2) |
+|---|---:|---:|---:|---:|---:|
+| universal .32 | 128.834 | 312.663 | 2.546e7 | 2077 | 1954855585091146 |
+| W4F .37 | 104.811 | 333.313 | 4.829e6 | 875 | 64361055658930 |
+
+These are conservative sufficient algebraic thresholds, not simulation targets. All checks and predictions in the size registration passed. The actual F threshold from its denominator is much smaller, on order 18 K_0. At the displayed huge N the exact inequalities bound epsilon_c<=.01, eta<.13, C_F<=2 and R/N^4<=21; the direct exact evaluations give R/N^4 near 16.125 and much smaller delta than required. All conclusions depend on the new coefficient proofs and their independent review rather than merely on the observed small-row values.
