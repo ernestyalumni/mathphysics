@@ -49,3 +49,7 @@ With N=131072, B=15 and m=16, equations (1)--(2) give explicit, deliberately con
 ## 4. Relevance to tensor variance testing
 
 The positive finite-volume Gibbs weight and the exact non-Haar conditional projection have a slow rare-state mode in four dimensions even when the Haar spectrum is elementary. A finite trial built from face sums can miss the bottleneck, especially when the modes have very small Gibbs weight. The exact component verification demonstrates why an upper Ritz estimate cannot certify the physical weak variance estimate. For SU(2), physical-size blocks and continuum scaling, both the geometry and the low-energy landscape change. No conclusion about that gap follows from this discrete example.
+
+## Literature boundary
+
+The finite-state barrier principle is classical metastability theory. Bet, Jacquier and Nardi, *Effect of energy degeneracy on the transition time for a series of metastable states: application to Probabilistic Cellular Automata*, arXiv:2007.08342, Section 2.2, Theorem 2.3, gives a spectral gap estimate in terms of the maximal stability level for general reversible rare-transition dynamics. Its definitions and scale differ from the explicit finite heat-bath network here; the direct proof above supplies the needed normalization and constants. The specific unit four-cube trap classification and weak-defect scale are the program's finite calculation. Priority of this particular application has not been established.
