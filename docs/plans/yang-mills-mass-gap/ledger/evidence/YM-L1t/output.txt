@@ -1,0 +1,31 @@
+A. bookkeeping, exact integers (u128)
+  n0 =      4: K = 1..119,   7140 level checks, failures 0
+  n0 =     10: K = 1..119,   7140 level checks, failures 0
+  n0 =    100: K = 1..116,   6786 level checks, failures 0
+  n0 =   1000: K = 1..113,   6441 level checks, failures 0
+  n0 = 100000: K = 1..106,   5671 level checks, failures 0
+B. layer recursion: Gamma_s >= s - C_xi, C_xi = 2 xi/(1-xi)^3, s <= 1000000
+  xi = 0.09   C_xi =       0.2389  min(Gamma_s - s + C_xi) =  1.3662e-2 at s =   65537  deficit at s_max = 0.225200
+  xi = 0.225  C_xi =       0.9667  min(Gamma_s - s + C_xi) =  1.8274e-1 at s =  131073  deficit at s_max = 0.783993
+  xi = 0.45   C_xi =       5.4095  min(Gamma_s - s + C_xi) =   2.6963e0 at s =   32774  deficit at s_max = 2.713212
+  xi = 0.5    C_xi =       8.0000  min(Gamma_s - s + C_xi) =   4.5431e0 at s =   65540  deficit at s_max = 3.456875
+  xi = 0.675  C_xi =      39.3264  min(Gamma_s - s + C_xi) =   3.0748e1 at s =  262184  deficit at s_max = 8.578056
+  xi = 0.9    C_xi =    1800.0000  min(Gamma_s - s + C_xi) =   1.7446e3 at s =  262200  deficit at s_max = 55.391808
+  xi = 0.95   C_xi =   15200.0000  min(Gamma_s - s + C_xi) =   1.5059e4 at s =  277344  deficit at s_max = 141.200019
+D. control of YM-W2r: beta = 1/5, N = 100000, j = 60
+  C_xi = 1800.0; delta (recursion) = 4.794018e-3, bound 480/98081 = 4.893914e-3; eps = 1.617309e-2; triangle rho <= 0.086130; alpha = 9.000e-5; sqrt(R/((1-a)N^4)) = 8.373143; rho^2+eta <= 0.728594
+C. tower constants (f64), K <= 120; Gamma_1(K) = prod_j C_B,j, all C_B,j >= 1
+  beta = 0.0500 xi = 0.2250 (angle): least n0 =     141 | n0=    141: sup_K Gamma_1 = 3.7513e2 (K=1), max C_A = 18.4785 | n0=    282: sup_K Gamma_1 = 5.1680e0 (K=2), max C_A = 3.8545 | n0=   1410: sup_K Gamma_1 = 1.9684e0 (K=3), max C_A = 1.5699
+  beta = 0.0500 xi = 0.2250 (sharp): least n0 =      83 | n0=     83: sup_K Gamma_1 = 8.6109e1 (K=1), max C_A = 16.7915 | n0=    166: sup_K Gamma_1 = 5.3430e0 (K=3), max C_A = 3.2475 | n0=    830: sup_K Gamma_1 = 2.0346e0 (K=3), max C_A = 1.6297
+  beta = 0.1000 xi = 0.4500 (angle): least n0 =     413 | n0=    413: sup_K Gamma_1 = 1.0049e2 (K=1), max C_A = 16.2984 | n0=    826: sup_K Gamma_1 = 4.3493e0 (K=2), max C_A = 3.2354 | n0=   4130: sup_K Gamma_1 = 1.8109e0 (K=3), max C_A = 1.5007
+  beta = 0.1000 xi = 0.4500 (sharp): least n0 =     266 | n0=    266: sup_K Gamma_1 = 4.8970e1 (K=1), max C_A = 14.4729 | n0=    532: sup_K Gamma_1 = 4.5664e0 (K=2), max C_A = 3.1732 | n0=   2660: sup_K Gamma_1 = 1.8602e0 (K=3), max C_A = 1.5164
+  beta = 0.1111 xi = 0.5000 (angle): least n0 =     527 | n0=    527: sup_K Gamma_1 = 4.4622e1 (K=1), max C_A = 13.8724 | n0=   1054: sup_K Gamma_1 = 4.1493e0 (K=2), max C_A = 3.0893 | n0=   5270: sup_K Gamma_1 = 1.7740e0 (K=3), max C_A = 1.4802
+  beta = 0.1111 xi = 0.5000 (sharp): least n0 =     340 | n0=    340: sup_K Gamma_1 = 1.1441e2 (K=1), max C_A = 17.2817 | n0=    680: sup_K Gamma_1 = 4.4208e0 (K=2), max C_A = 3.1225 | n0=   3400: sup_K Gamma_1 = 1.8288e0 (K=3), max C_A = 1.5012
+  beta = 0.1500 xi = 0.6750 (angle): least n0 =    1330 | n0=   1330: sup_K Gamma_1 = 4.5379e1 (K=1), max C_A = 15.4494 | n0=   2660: sup_K Gamma_1 = 3.5782e0 (K=2), max C_A = 2.8427 | n0=  13300: sup_K Gamma_1 = 1.6609e0 (K=3), max C_A = 1.4196
+  beta = 0.1500 xi = 0.6750 (sharp): least n0 =     945 | n0=    945: sup_K Gamma_1 = 3.1150e2 (K=1), max C_A = 22.6569 | n0=   1890: sup_K Gamma_1 = 3.6388e0 (K=2), max C_A = 2.9133 | n0=   9450: sup_K Gamma_1 = 1.6821e0 (K=3), max C_A = 1.4289
+  beta = 0.2000 xi = 0.9000 (angle): least n0 =   33273 | n0=  33273: sup_K Gamma_1 = 3.1686e1 (K=1), max C_A = 24.3890 | n0=  66546: sup_K Gamma_1 = 2.1466e0 (K=1), max C_A = 2.1242 | n0= 332730: sup_K Gamma_1 = 1.2552e0 (K=3), max C_A = 1.1933
+  beta = 0.2000 xi = 0.9000 (sharp): least n0 =   28742 | n0=  28742: sup_K Gamma_1 = 3.2433e1 (K=1), max C_A = 25.5061 | n0=  57484: sup_K Gamma_1 = 2.1395e0 (K=1), max C_A = 2.1196 | n0= 287420: sup_K Gamma_1 = 1.2465e0 (K=3), max C_A = 1.1888
+  trend at beta = 0.1, angle form, n0 = 5000: Gamma_1(K) for K = 1, 2, 4, 8, 16, 32, 64, 120
+    K=1: 1.451963 K=2: 1.673784 K=4: 1.663148 K=8: 1.306046 K=16: 1.040936 K=32: 1.002765 K=64: 1.002402 K=120: 1.002402
+   limit (n0+3)^4/n0^4 = 1.002402
+checks 533162 failures 0
