@@ -397,3 +397,28 @@ the same conditional predictions after the redundant frames are
 integrated. The remaining simultaneous root conjugation is still
 averaged in the physical kernel. No new gauge condition on the
 original periodic time law has been imposed.
+
+
+## 7. Review clarifications
+
+All couplings in Sections 1–6 are nonnegative. In Section 3,
+let \(P_{\rm elem}\) be the elementary time period and \(h\)
+the positive integer number of elementary steps per selected stride.
+The symbols \(t\) and \(j=1,2\) number selected strides.
+In the kernel definitions read
+\[
+ F=T_{th}(b,\cdot),\quad R=T_{P_{\rm elem}-th}(\cdot,b),\quad
+ Z_b=T_{P_{\rm elem}}(b,b),\quad
+ a_j=T_{(t-j)h}(b,\cdot),\quad
+ h_j=T_{P_{\rm elem}-(t-j)h}(\cdot,b),\quad A_j=A_{jh}.
+\]
+Require positive times as in R552bp. There is no additional
+divisibility condition on the closing return arc.
+The whole-ring error uses \(P_{\rm elem}\) steps.
+For the exact coefficient contractions, "double-averaged"
+means the exact Haar integral at both endpoints (or an exact
+cubature for that polynomial). The finite positive-weight
+double average without an exactness proof establishes PSD
+only; its gauge invariance and pointwise relative error
+require separate estimates. The constant, conditional Gram
+and native gauge statements use exact averaging.
