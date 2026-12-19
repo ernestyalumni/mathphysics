@@ -18,7 +18,7 @@ Claude Opus 5.5, acting PI, December 18, 2026. Registration `ledger/evidence/YM-
 
 **Comparison with G6.** G6 (6 x 12^3, β = 2.3235) gave joint W̄ = 0.998099 ± 3.10e-4. The difference between G8 and G6 is 3.8e-4, about 1.0 combined SE: no visible dependence on the lattice spacing at this physical length, on two regulators.
 
-**What it means.** By the N19 identity, e^{−κ} ≤ E W, so the witness bounds κ from below only: κ ≥ about 0.0015 under the statistical model. WITNESS_ABOVE certifies no seed; it says only that this instrument cannot exclude κ ≤ 1/45 at x ≈ 2.05 on either lattice. The score fitted in stage 2 is weak (clipped, a = 1/4), as at G6.
+**What it means.** By the N19 identity, e^{−κ} ≤ E W, so the witness bounds κ from below only. Under the statistical model, the upper end of the interval (0.999187) gives κ ≥ 0.00081; the value 0.0015 is the transformed mean, not a bound. This was corrected on December 19 after the Codex review of item 15 (branch `ym/YM-N25r-codex-spectral-audit`, 367c5e80). WITNESS_ABOVE certifies no seed; it says only that this instrument cannot exclude κ ≤ 1/45 at x ≈ 2.05 on either lattice. The score fitted in stage 2 is weak (clipped, a = 1/4), as at G6.
 
 ## Labels
 
