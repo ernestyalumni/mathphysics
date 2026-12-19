@@ -1,0 +1,282 @@
+# command: ym_m2s_sampler validate geometry
+== G. geometry
+[PASS] G1 counts D=4 N=4: forest 240 prescribed 64 free 720 (expected 240 64 720; formula (240, 64, 720))
+[PASS] G1 paths D=4 N=4: each fine link on at most one path; first halves forest, second halves prescribed; parent in the same cell
+[PASS] G1 counts D=4 N=8: forest 3840 prescribed 1024 free 11520 (expected 3840 1024 11520; formula (3840, 1024, 11520))
+[PASS] G1 paths D=4 N=8: each fine link on at most one path; first halves forest, second halves prescribed; parent in the same cell
+[PASS] G1 counts D=4 N=12: forest 19440 prescribed 5184 free 58320 (expected 19440 5184 58320; formula (19440, 5184, 58320))
+[PASS] G1 paths D=4 N=12: each fine link on at most one path; first halves forest, second halves prescribed; parent in the same cell
+[PASS] G1 counts D=2 N=4: forest 12 prescribed 8 free 12 (expected 12 8 12; formula (12, 8, 12))
+[PASS] G1 paths D=2 N=4: each fine link on at most one path; first halves forest, second halves prescribed; parent in the same cell
+[PASS] G1 counts D=2 N=6: forest 27 prescribed 18 free 27 (expected 27 18 27; formula (27, 18, 27))
+[PASS] G1 paths D=2 N=6: each fine link on at most one path; first halves forest, second halves prescribed; parent in the same cell
+[PASS] G2 n'=2 k=0: |T|=4 |R|=18 u=[6, 0, 12, 0] |V'|=64 (expected 4 18 [6, 0, 12, 0] 64)
+[PASS] G2 n'=2 k=1: |T|=5 |R|=21 u=[6, 0, 9, 6] |V'|=64 (expected 5 21 [6, 0, 9, 6] 64)
+[PASS] G2 n'=2 k=2: |T|=6 |R|=23 u=[5, 1, 8, 9] |V'|=64 (expected 6 23 [5, 1, 8, 9] 64)
+[PASS] G2 n'=2 k=3: |T|=7 |R|=24 u=[3, 3, 9, 9] |V'|=64 (expected 7 24 [3, 3, 9, 9] 64)
+[PASS] G2 n'=2 k=4: |T|=8 |R|=24 u=[0, 6, 12, 6] |V'|=64 (expected 8 24 [0, 6, 12, 6] 64)
+[PASS] G2 n'=4 k=0: |T|=64 |R|=192 u=[96, 0, 96, 0] |V'|=1024 (expected 64 192 [96, 0, 96, 0] 1024)
+[PASS] G2 n'=4 k=1: |T|=72 |R|=204 u=[96, 0, 84, 24] |V'|=1024 (expected 72 204 [96, 0, 84, 24] 1024)
+[PASS] G2 n'=4 k=2: |T|=80 |R|=212 u=[92, 4, 80, 36] |V'|=1024 (expected 80 212 [92, 4, 80, 36] 1024)
+[PASS] G2 n'=4 k=3: |T|=88 |R|=216 u=[84, 12, 84, 36] |V'|=1024 (expected 88 216 [84, 12, 84, 36] 1024)
+[PASS] G2 n'=4 k=4: |T|=96 |R|=216 u=[72, 24, 96, 24] |V'|=1024 (expected 96 216 [72, 24, 96, 24] 1024)
+[PASS] G2 registered plaquette class 0 coarse base [3, 0, 0, 0]: u = 2 (expected 2)
+[PASS] G2 registered plaquette class 0 coarse base [0, 0, 0, 0]: u = 0 (expected 0)
+[PASS] G2 registered plaquette class 4 coarse base [1, 1, 1, 1]: u = 3 (expected 3)
+[PASS] G3 chart identities D=4 N=4: forest bitwise identity true; max |prescribed - direct| 0.00e0; fine traces 2.22e-15; coarse traces 0.00e0; norm 2.22e-15
+[PASS] G3 chart identities D=4 N=8: forest bitwise identity true; max |prescribed - direct| 0.00e0; fine traces 3.33e-15; coarse traces 0.00e0; norm 2.89e-15
+[PASS] G3 chart identities D=2 N=6: forest bitwise identity true; max |prescribed - direct| 0.00e0; fine traces 9.99e-16; coarse traces 0.00e0; norm 1.11e-15
+SUMMARY geometry: 26 passed, 0 failed, 0.3 s
+# command: ym_m2s_sampler validate a-plaquettes
+== A1. beta = 0, plaquettes with a free link (D=4, N=4, all coarse links fixed)
+[PASS] A1 plaquettes without a free link: program count 0, independent count from coordinates 0, free-link plaquettes 1536
+[PASS] A1 mean 0 and second moment 1/4 of every plaquette with a free link: 3072 comparisons, max |z| 3.41 at index 2419, 0 above 4.5
+[PASS] A1 plaquettes without a free link are unchanged: max |change| 0e0
+SUMMARY a-plaquettes: 3 passed, 0 failed, 2.6 s
+# command: ym_m2s_sampler validate a-links
+== A2. beta = 0, single-link marks (D=4, N=4, all coarse links fixed, two inner copies)
+[PASS] A2 E[tau1 tau2] = 0 and E[tau^2] = 1/4 on every free link: 1440 comparisons, max |z| 3.54 at index 911, 0 above 4.5
+   mutant link 356: E[tau1 tau2] = 0.25244 (expected 1/4 for a wrongly fixed link)
+[PASS] A2 mutation: one free link wrongly held fixed: negative control, max |z| 63.2 (the control must reach 10)
+SUMMARY a-links: 2 passed, 0 failed, 5.0 s
+# command: ym_m2s_sampler validate a-coarse
+== A3. beta = 0, coarse links in T built from free fine links (D=4, N=8, n'=2, k=2)
+[PASS] A3 kind F coarse links of T: mean 0, second moment 1/4 (6 links): 12 comparisons, max |z| 1.78 at index 2, 0 above 4.5
+[PASS] A3 kind F coarse links outside T unchanged: coarse products bitwise equal to the start values
+[PASS] A3 kind G coarse links of T: mean 0, second moment 1/4 (6 links): 12 comparisons, max |z| 2.22 at index 7, 0 above 4.5
+[PASS] A3 kind G coarse links outside T unchanged: coarse products bitwise equal to the start values
+[PASS] A3 kind H coarse links of T: mean 0, second moment 1/4 (6 links): 12 comparisons, max |z| 1.59 at index 10, 0 above 4.5
+[PASS] A3 kind H coarse links outside T unchanged: coarse products bitwise equal to the start values
+SUMMARY a-coarse: 6 passed, 0 failed, 32.8 s
+# command: ym_m2s_sampler validate a-null
+== A4. beta = 0 pipeline null test (D=4, N=8, n'=2, five classes)
+[PASS] A4 V_O = 1/4 for every class, conditioning and checkpoint: 30 comparisons, max |z| 2.85 at index 16, 0 above 4.5
+[PASS] A4 V_CC = 1/4 for every class, conditioning and checkpoint: 30 comparisons, max |z| 3.23 at index 0, 0 above 4.5
+[PASS] A4 mean of g_P over copies = 0: 30 comparisons, max |z| 2.26 at index 0, 0 above 4.5
+[PASS] A4 paired V_F - V_G and V_F - V_H = 0 (ratios 1 - V_F/V_G vanish): 20 comparisons, max |z| 1.97 at index 18, 0 above 4.5
+# quick-look, not the registered reducer: pooled over P and configurations; V_O = (1/2) mean (g_O - g_copy)^2, V_CC = (1/2) mean (g_c - g_c')^2
+# class kind s  configs  V_O (se)  V_CC (se)  mean g (se)
+0 F 1 600  0.251531 (0.002440)  0.260741 (0.003326)  -0.007455 (0.003295)
+0 F 2 600  0.252010 (0.002449)  0.252420 (0.003296)  -0.001029 (0.003368)
+0 G 1 600  0.255762 (0.002469)  0.248294 (0.003224)  -0.003474 (0.003354)
+0 G 2 600  0.251372 (0.002410)  0.250299 (0.003178)  0.007041 (0.003474)
+0 H 1 600  0.250579 (0.002502)  0.243115 (0.003287)  -0.001533 (0.003458)
+0 H 2 600  0.248725 (0.002537)  0.245131 (0.003246)  -0.001486 (0.003155)
+1 F 1 600  0.251196 (0.002175)  0.256396 (0.003028)  -0.001335 (0.003089)
+1 F 2 600  0.248554 (0.002213)  0.252654 (0.003031)  0.002486 (0.003179)
+1 G 1 600  0.248064 (0.002129)  0.249738 (0.002735)  0.005269 (0.003187)
+1 G 2 600  0.249662 (0.002181)  0.248105 (0.003082)  -0.000320 (0.003234)
+1 H 1 600  0.249904 (0.002142)  0.248895 (0.002837)  0.003696 (0.003022)
+1 H 2 600  0.250812 (0.002263)  0.248597 (0.002925)  0.001161 (0.003165)
+2 F 1 600  0.252527 (0.002090)  0.249364 (0.002647)  -0.003489 (0.003095)
+2 F 2 600  0.252740 (0.002053)  0.245875 (0.002782)  -0.001589 (0.002933)
+2 G 1 600  0.251225 (0.001998)  0.248581 (0.002650)  0.000378 (0.003005)
+2 G 2 600  0.253895 (0.001967)  0.252002 (0.002689)  0.003127 (0.003026)
+2 H 1 600  0.255744 (0.002015)  0.245523 (0.002551)  0.001900 (0.002925)
+2 H 2 600  0.251947 (0.002117)  0.249952 (0.002654)  -0.001252 (0.002970)
+3 F 1 600  0.253265 (0.002076)  0.249273 (0.002552)  0.002677 (0.002870)
+3 F 2 600  0.251164 (0.001981)  0.245814 (0.002594)  0.000306 (0.003022)
+3 G 1 600  0.253192 (0.002011)  0.246860 (0.002454)  0.000536 (0.003140)
+3 G 2 600  0.251177 (0.001993)  0.251055 (0.002562)  -0.000591 (0.002987)
+3 H 1 600  0.251281 (0.001980)  0.251706 (0.002590)  -0.000542 (0.002814)
+3 H 2 600  0.251861 (0.001997)  0.247712 (0.002458)  -0.000459 (0.003054)
+4 F 1 600  0.246581 (0.001928)  0.247734 (0.002441)  0.005549 (0.003004)
+4 F 2 600  0.246848 (0.002062)  0.247930 (0.002600)  -0.001653 (0.002956)
+4 G 1 600  0.250789 (0.002083)  0.242844 (0.002403)  -0.001224 (0.002869)
+4 G 2 600  0.251543 (0.001974)  0.252523 (0.002543)  -0.003475 (0.002887)
+4 H 1 600  0.249998 (0.001941)  0.249272 (0.002478)  0.001968 (0.002970)
+4 H 2 600  0.246349 (0.002022)  0.248602 (0.002507)  -0.002121 (0.002917)
+SUMMARY a-null: 4 passed, 0 failed, 121.7 s
+# command: ym_m2s_sampler validate b-integrity
+== B. constraint integrity (bitwise)
+[PASS] B chart all coarse fixed, N=4, beta=0: 45 sweeps checked, free links 720, violations 0
+[PASS] B chart all coarse fixed, N=4, beta=2.4: 45 sweeps checked, free links 720, violations 0
+[PASS] B chart G, N=8 n'=2 k=2, beta=2.4: 45 sweeps checked, free links 11526, violations 0
+[PASS] B mask F, N=8 n'=2 k=2, beta=2.4: 45 sweeps checked, free links 64, violations 0
+[PASS] B frozen paths H, N=8 n'=2 k=2, beta=2.4: 45 sweeps checked, free links 14348, violations 0
+SUMMARY b-integrity: 5 passed, 0 failed, 3.7 s
+# command: ym_m2s_sampler validate c-exact2d
+== C1. exact two-dimensional torus, D=2, N=4 (V = 16 plaquettes)
+[PASS] C1 derivative formulas b', b'' against central differences: max relative difference 2.11e-7
+[PASS] C1 exact <a0> agrees with character::torus_plaquette_2d, beta=0.5: 0.123717928278 vs 0.123717928278
+   beta=0.5 existing Lattice::update: <a0> 0.123832+-0.000298 (exact 0.123718), <a0^2> 0.257601+-0.000153 (exact 0.257692), <S1^2> 0.0304874+-0.0000867 (exact 0.0304553)
+[PASS] C1 beta=0.5 existing Lattice::update: 3 comparisons, max |z| 0.60 at index 1, 0 above 4.5
+   beta=0.5 constrained, nothing fixed: <a0> 0.123833+-0.000295 (exact 0.123718), <a0^2> 0.257534+-0.000119 (exact 0.257692), <S1^2> 0.0303899+-0.0000784 (exact 0.0304553)
+[PASS] C1 beta=0.5 constrained, nothing fixed: 3 comparisons, max |z| 1.33 at index 1, 0 above 4.5
+   beta=0.5 constrained, chart, no coarse link fixed: <a0> 0.123583+-0.000290 (exact 0.123718), <a0^2> 0.257688+-0.000124 (exact 0.257692), <S1^2> 0.0303824+-0.0000887 (exact 0.0304553)
+[PASS] C1 beta=0.5 constrained, chart, no coarse link fixed: 3 comparisons, max |z| 0.82 at index 2, 0 above 4.5
+[PASS] C1 exact <a0> agrees with character::torus_plaquette_2d, beta=1.5: 0.344144028810 vs 0.344144028810
+   beta=1.5 existing Lattice::update: <a0> 0.344265+-0.000255 (exact 0.344144), <a0^2> 0.311828+-0.000192 (exact 0.311712), <S1^2> 0.1305558+-0.0001771 (exact 0.1305149)
+[PASS] C1 beta=1.5 existing Lattice::update: 3 comparisons, max |z| 0.60 at index 1, 0 above 4.5
+   beta=1.5 constrained, nothing fixed: <a0> 0.344503+-0.000283 (exact 0.344144), <a0^2> 0.311928+-0.000137 (exact 0.311712), <S1^2> 0.1307318+-0.0001962 (exact 0.1305149)
+[PASS] C1 beta=1.5 constrained, nothing fixed: 3 comparisons, max |z| 1.57 at index 1, 0 above 4.5
+   beta=1.5 constrained, chart, no coarse link fixed: <a0> 0.344065+-0.000227 (exact 0.344144), <a0^2> 0.311606+-0.000130 (exact 0.311712), <S1^2> 0.1304089+-0.0001547 (exact 0.1305149)
+[PASS] C1 beta=1.5 constrained, chart, no coarse link fixed: 3 comparisons, max |z| 0.81 at index 1, 0 above 4.5
+   beta=1.5 broken heat bath: <a0> 0.224306 (exact 0.344144)
+[PASS] C1 negative control: heat bath without the accept step: negative control, max |z| 465.7 (the control must reach 10)
+[PASS] C1 exact <a0> agrees with character::torus_plaquette_2d, beta=3: 0.567946236838 vs 0.567946236838
+   beta=3 existing Lattice::update: <a0> 0.567891+-0.000188 (exact 0.567946), <a0^2> 0.432036+-0.000168 (exact 0.432093), <S1^2> 0.3293531+-0.0002124 (exact 0.3294126)
+[PASS] C1 beta=3 existing Lattice::update: 3 comparisons, max |z| 0.34 at index 1, 0 above 4.5
+   beta=3 constrained, nothing fixed: <a0> 0.567752+-0.000214 (exact 0.567946), <a0^2> 0.431927+-0.000188 (exact 0.432093), <S1^2> 0.3292071+-0.0002404 (exact 0.3294126)
+[PASS] C1 beta=3 constrained, nothing fixed: 3 comparisons, max |z| 0.90 at index 0, 0 above 4.5
+   beta=3 constrained, chart, no coarse link fixed: <a0> 0.568029+-0.000210 (exact 0.567946), <a0^2> 0.432190+-0.000191 (exact 0.432093), <S1^2> 0.3295057+-0.0002365 (exact 0.3294126)
+[PASS] C1 beta=3 constrained, chart, no coarse link fixed: 3 comparisons, max |z| 0.51 at index 1, 0 above 4.5
+SUMMARY c-exact2d: 14 passed, 0 failed, 25.8 s
+# command: ym_m2s_sampler validate c-conditional2d
+== C3. exact conditional law of the chart, D=2
+   case 1: N=4 beta=1, all coarse links fixed: plaquette 0 mean 0.233505 (exact 0.234193); 4 units, 56 comparisons
+[PASS] C3 case 1: N=4 beta=1, all coarse links fixed: 56 comparisons, max |z| 2.63 at index 14, 0 above 4.5
+   case 1: N=4 beta=3, all coarse links fixed: plaquette 0 mean 0.518445 (exact 0.518956); 4 units, 56 comparisons
+[PASS] C3 case 1: N=4 beta=3, all coarse links fixed: 56 comparisons, max |z| 2.36 at index 48, 0 above 4.5
+   case 2: N=6 beta=2, one coarse link free (two-cell strip): plaquette 0 mean 0.421843 (exact 0.421338); 8 units, 142 comparisons
+[PASS] C3 case 2: N=6 beta=2, one coarse link free (two-cell strip): 142 comparisons, max |z| 2.90 at index 34, 0 above 4.5
+   control: N=4 beta=3 with one free link wrongly fixed at the identity: plaquette 0 mean 0.518445 (exact 0.518956); 4 units, 56 comparisons
+[PASS] C3 control: N=4 beta=3 with one free link wrongly fixed at the identity: negative control, max |z| inf (the control must reach 10)
+SUMMARY c-conditional2d: 4 passed, 0 failed, 10.9 s
+# command: ym_m2s_sampler validate e-repro
+== E. reproducibility and format
+[PASS] E same seed, text output byte-identical: 48761 bytes
+[PASS] E same seed, binary output byte-identical: 19995 bytes
+[PASS] E different seed gives different output: outputs differ
+[PASS] E text and binary decode to the same records, bit for bit: 104 records
+[PASS] E a longer run starts with the shorter run: first records identical
+SUMMARY e-repro: 5 passed, 0 failed, 0.5 s
+# command: ym_m2s_sampler bench
+# timing of composite updates (heat bath, no overrelaxation), one core; no observable recorded
+# side cube class conditioning free_links ms_per_composite ns_per_link_update
+8 - - outer(Lattice::update, one core) 16384 4.81 293
+8 2 0 F 64 0.02 269
+8 2 2 F 64 0.02 272
+8 2 2 G 11526 3.17 275
+8 2 2 H 14348 4.12 287
+8 2 4 F 64 0.02 271
+12 - - outer(Lattice::update, one core) 82944 26.17 315
+12 4 0 F 1024 0.31 298
+12 4 2 F 1024 0.35 337
+12 4 2 G 58400 17.13 293
+12 4 2 H 72736 22.96 316
+12 4 4 F 1024 0.30 291
+12 - - outer(Lattice::update, one core) 82944 35.10 423
+12 2 0 F 64 0.03 490
+12 2 2 F 64 0.03 472
+12 2 2 G 58326 17.55 301
+12 2 2 H 72588 20.53 283
+12 2 4 F 64 0.02 322
+CHAIN1-DONE
+# command: ym_m2s_sampler validate c-tiny4d
+== C2. four-dimensional tiny tori: constrained sampler against the existing heat bath
+   N=2 beta=1 constrained, nothing fixed: <a0> 0.246965+-0.000121 vs existing 0.247223+-0.000120; <a0^2> 0.281167 vs 0.281145; <S1^2> 0.0635791 vs 0.0636983
+[PASS] C2 N=2 beta=1 constrained, nothing fixed against the existing sampler: 3 comparisons, max |z| 1.51 at index 0, 0 above 4.5
+   N=2 beta=2.4 constrained, nothing fixed: <a0> 0.656778+-0.000125 vs existing 0.656816+-0.000134; <a0^2> 0.501987 vs 0.501989; <S1^2> 0.4331975 vs 0.4332491
+[PASS] C2 N=2 beta=2.4 constrained, nothing fixed against the existing sampler: 3 comparisons, max |z| 0.22 at index 2, 0 above 4.5
+   N=4 beta=1 constrained, nothing fixed: <a0> 0.243213+-0.000062 vs existing 0.243189+-0.000067; <a0^2> 0.280163 vs 0.280140; <S1^2> 0.0593050 vs 0.0592943
+[PASS] C2 N=4 beta=1 constrained, nothing fixed against the existing sampler: 3 comparisons, max |z| 0.45 at index 1, 0 above 4.5
+   N=4 beta=1 constrained, chart, no coarse link fixed: <a0> 0.243222+-0.000084 vs existing 0.243189+-0.000067; <a0^2> 0.280148 vs 0.280140; <S1^2> 0.0593090 vs 0.0592943
+[PASS] C2 N=4 beta=1 constrained, chart, no coarse link fixed against the existing sampler: 3 comparisons, max |z| 0.30 at index 0, 0 above 4.5
+   N=4 beta=2.4 constrained, nothing fixed: <a0> 0.634632+-0.000093 vs existing 0.634650+-0.000082; <a0^2> 0.481723 vs 0.481725; <S1^2> 0.4029002 vs 0.4029240
+[PASS] C2 N=4 beta=2.4 constrained, nothing fixed against the existing sampler: 3 comparisons, max |z| 0.15 at index 2, 0 above 4.5
+   N=4 beta=2.4 constrained, chart, no coarse link fixed: <a0> 0.634637+-0.000118 vs existing 0.634650+-0.000082; <a0^2> 0.481702 vs 0.481725; <S1^2> 0.4029089 vs 0.4029240
+[PASS] C2 N=4 beta=2.4 constrained, chart, no coarse link fixed against the existing sampler: 3 comparisons, max |z| 0.19 at index 1, 0 above 4.5
+SUMMARY c-tiny4d: 6 passed, 0 failed, 141.8 s
+# command: ym_m2s_sampler validate d-strong
+== D. small coupling
+[PASS] D1 I_2/I_1 series at beta=0.05: I_2/I_1 = 0.012498698120083, series 0.012498698120117, difference -3.39e-14
+[PASS] D1 I_2/I_1 series at beta=0.1: I_2/I_1 = 0.024989589839413, series 0.024989589843750, difference -4.34e-12
+# command: ym_m2s_sampler validate f-equivalence
+== F. equivalence of the two coarse conditionings and ordering (D=4, N=4, n'=2)
+# quick-look, not the registered reducer: pooled over P and configurations; V_O = (1/2) mean (g_O - g_copy)^2, V_CC = (1/2) mean (g_c - g_c')^2
+# class kind s  configs  V_O (se)  V_CC (se)  mean g (se)
+0 F 30 600  0.244119 (0.002429)  0.249283 (0.003213)  0.007415 (0.003487)
+0 F 60 600  0.251294 (0.002421)  0.246414 (0.003169)  0.003550 (0.003466)
+0 G 30 600  0.251998 (0.002372)  0.248143 (0.003159)  -0.001384 (0.003468)
+0 G 60 600  0.252144 (0.002415)  0.250928 (0.003229)  0.003705 (0.003437)
+0 H 30 600  0.251166 (0.002435)  0.255990 (0.003471)  0.000762 (0.003546)
+0 H 60 600  0.253808 (0.002437)  0.253009 (0.003250)  0.005804 (0.003374)
+2 F 30 600  0.240209 (0.002014)  0.243783 (0.002621)  0.005298 (0.003227)
+2 F 60 600  0.236699 (0.001859)  0.240211 (0.002708)  0.009064 (0.003197)
+2 G 30 600  0.251964 (0.001995)  0.247705 (0.002636)  -0.003942 (0.002994)
+2 G 60 600  0.250653 (0.002046)  0.249397 (0.002671)  0.005290 (0.002904)
+2 H 30 600  0.251370 (0.001942)  0.246934 (0.002746)  0.002932 (0.002953)
+2 H 60 600  0.250642 (0.001997)  0.252186 (0.002737)  0.005902 (0.003019)
+[PASS] F beta=1 V_O(G chart) - V_O(H frozen paths) = 0: 4 comparisons, max |z| 0.55 at index 1, 0 above 4.5
+[PASS] F beta=1 V_CC(G chart) - V_CC(H frozen paths) = 0: 4 comparisons, max |z| 1.69 at index 0, 0 above 4.5
+[PASS] F beta=1 s=30 and s=60 agree for G and H: 4 comparisons, max |z| 0.85 at index 1, 0 above 4.5
+[PASS] F beta=1 ordering V_F <= V_G: largest z of V_F - V_G is -0.28 (a failure needs a large positive value)
+# quick-look, not the registered reducer: pooled over P and configurations; V_O = (1/2) mean (g_O - g_copy)^2, V_CC = (1/2) mean (g_c - g_c')^2
+# class kind s  configs  V_O (se)  V_CC (se)  mean g (se)
+0 F 30 600  0.141501 (0.001922)  0.144074 (0.002597)  0.249704 (0.003957)
+0 F 60 600  0.140664 (0.001957)  0.144833 (0.002541)  0.245897 (0.004055)
+0 G 30 600  0.167732 (0.002077)  0.174521 (0.002852)  0.248696 (0.003651)
+0 G 60 600  0.174334 (0.002102)  0.183117 (0.002862)  0.240323 (0.003532)
+0 H 30 600  0.181346 (0.002283)  0.184622 (0.002959)  0.242302 (0.003666)
+0 H 60 600  0.182240 (0.002327)  0.183887 (0.002801)  0.242387 (0.003851)
+2 F 30 600  0.128399 (0.001602)  0.130441 (0.002103)  0.236496 (0.003692)
+2 F 60 600  0.126184 (0.001505)  0.129114 (0.002039)  0.237114 (0.003787)
+2 G 30 600  0.185238 (0.001936)  0.189352 (0.002504)  0.241235 (0.003368)
+2 G 60 600  0.191401 (0.001949)  0.191116 (0.002470)  0.241274 (0.003200)
+2 H 30 600  0.191694 (0.001898)  0.191631 (0.002334)  0.239361 (0.003323)
+2 H 60 600  0.195310 (0.001937)  0.196854 (0.002432)  0.239319 (0.003548)
+[FAIL] F beta=2.4 V_O(G chart) - V_O(H frozen paths) = 0: 4 comparisons, max |z| 5.50 at index 0, 1 above 4.5
+[PASS] F beta=2.4 V_CC(G chart) - V_CC(H frozen paths) = 0: 4 comparisons, max |z| 2.44 at index 0, 0 above 4.5
+[PASS] F beta=2.4 s=30 and s=60 agree for G and H: 4 comparisons, max |z| 2.91 at index 2, 0 above 4.5
+[PASS] F beta=2.4 ordering V_F <= V_G: largest z of V_F - V_G is -10.94 (a failure needs a large positive value)
+SUMMARY f-equivalence: 7 passed, 1 failed, 157.9 s
+CHAIN2-DONE
+NOTE: the d-strong run at the registered size (300000 measured composites) was stopped by hand after 12 min without output beyond D1 (heat-bath acceptance is low at beta = 0.05); see amendment 1.
+== F2 (supplementary, unregistered): longer chains for G (chart) and H (frozen paths), D=4 N=4 n'=2 beta=2.4, run command and summary
+COMMAND: ym_m2s_sampler run --side 4 --beta 2.4 --cube 2 --classes 0,2 --copies 2 --checkpoints 30,60,120,240 --kinds G,H --configs 600 --burn 500 --separation 10 --seed 20261219 --out <scratch>
+# command: ym_m2s_sampler run --side 4 --beta 2.4 --cube 2 --classes 0,2 --copies 2 --checkpoints 30,60,120,240 --kinds G,H --configs 600 --burn 500 --separation 10 --seed 20261219 --out <scratch>/f2.txt
+COMMAND: ym_m2s_sampler summary <that file>
+# command: ym_m2s_sampler summary <scratch>/f2.txt
+# quick-look, not the registered reducer: pooled over P and configurations; V_O = (1/2) mean (g_O - g_copy)^2, V_CC = (1/2) mean (g_c - g_c')^2
+# class kind s  configs  V_O (se)  V_CC (se)  mean g (se)
+0 G 30 600  0.171407 (0.002139)  0.178763 (0.002845)  0.239423 (0.003754)
+0 G 60 600  0.180139 (0.002193)  0.187049 (0.002966)  0.238666 (0.003829)
+0 G 120 600  0.183438 (0.002258)  0.189353 (0.002990)  0.237589 (0.003752)
+0 G 240 600  0.186219 (0.002400)  0.184412 (0.002916)  0.242195 (0.003611)
+0 H 30 600  0.185582 (0.002370)  0.188843 (0.002986)  0.234644 (0.003788)
+0 H 60 600  0.184029 (0.002291)  0.189433 (0.002916)  0.238437 (0.003675)
+0 H 120 600  0.185011 (0.002273)  0.186825 (0.002876)  0.240333 (0.003536)
+0 H 240 600  0.183499 (0.002221)  0.186532 (0.002925)  0.240633 (0.003808)
+2 G 30 600  0.187281 (0.001999)  0.188414 (0.002510)  0.237121 (0.003540)
+2 G 60 600  0.190730 (0.002006)  0.196814 (0.002480)  0.240904 (0.003283)
+2 G 120 600  0.196482 (0.001886)  0.197299 (0.002520)  0.239673 (0.003180)
+2 G 240 600  0.199432 (0.001995)  0.202919 (0.002535)  0.245753 (0.003465)
+2 H 30 600  0.196478 (0.001954)  0.194875 (0.002596)  0.240212 (0.003383)
+2 H 60 600  0.196399 (0.001962)  0.194401 (0.002460)  0.246070 (0.003362)
+2 H 120 600  0.198537 (0.002104)  0.197848 (0.002608)  0.241123 (0.003381)
+2 H 240 600  0.199033 (0.001934)  0.196632 (0.002450)  0.239109 (0.003519)
+F2-DONE
+# command: ym_m2s_sampler validate d-strong --meas 60000 --configs 10000
+== D. small coupling
+[PASS] D1 I_2/I_1 series at beta=0.05: I_2/I_1 = 0.012498698120083, series 0.012498698120117, difference -3.39e-14
+[PASS] D1 I_2/I_1 series at beta=0.1: I_2/I_1 = 0.024989589839413, series 0.024989589843750, difference -4.34e-12
+   beta=0.05 existing Lattice::update: <a0> = 0.0125288 +- 0.0000496; beta/4 = 0.0125000; beta/4 - beta^3/96 = 0.0124987
+[PASS] D3 existing Lattice::update: estimate 0.012529 reference 0.012499 se 0.000050 z +0.61 (limit 4)
+   beta=0.05 constrained, chart, no coarse link fixed: <a0> = 0.0125102 +- 0.0000581; beta/4 = 0.0125000; beta/4 - beta^3/96 = 0.0124987
+[PASS] D3 constrained, chart, no coarse link fixed: estimate 0.012510 reference 0.012499 se 0.000058 z +0.20 (limit 4)
+   tower: inner after 3 composites 0.0122807 +- 0.0001274; outer 0.0125231 +- 0.0001292
+[PASS] D3 tower, inner chart sampler (all coarse links fixed) started from outer configurations: estimate 0.012281 reference 0.012499 se 0.000127 z -1.71 (limit 4)
+SUMMARY d-strong: 5 passed, 0 failed, 506.4 s
+CHAIN3-DONE
+== D (registered size, rerun after the reduced run above; amendment 1)
+# command: ym_m2s_sampler validate d-strong
+== D. small coupling
+[PASS] D1 I_2/I_1 series at beta=0.05: I_2/I_1 = 0.012498698120083, series 0.012498698120117, difference -3.39e-14
+[PASS] D1 I_2/I_1 series at beta=0.1: I_2/I_1 = 0.024989589839413, series 0.024989589843750, difference -4.34e-12
+   beta=0.05 existing Lattice::update: <a0> = 0.0125070 +- 0.0000217; beta/4 = 0.0125000; beta/4 - beta^3/96 = 0.0124987
+[PASS] D3 existing Lattice::update: estimate 0.012507 reference 0.012499 se 0.000022 z +0.38 (limit 4)
+   beta=0.05 constrained, chart, no coarse link fixed: <a0> = 0.0124869 +- 0.0000214; beta/4 = 0.0125000; beta/4 - beta^3/96 = 0.0124987
+[PASS] D3 constrained, chart, no coarse link fixed: estimate 0.012487 reference 0.012499 se 0.000021 z -0.55 (limit 4)
+   tower: inner after 3 composites 0.0125338 +- 0.0000636; outer 0.0125768 +- 0.0000641
+[PASS] D3 tower, inner chart sampler (all coarse links fixed) started from outer configurations: estimate 0.012534 reference 0.012499 se 0.000064 z +0.55 (limit 4)
+SUMMARY d-strong: 5 passed, 0 failed, 2656.1 s
+CHAIN4A-DONE
+== E (shell): same options and seed twice; text and binary
+COMMAND (each): ym_m2s_sampler run --side 4 --beta 2.4 --cube 2 --classes 0,2 --copies 2 --checkpoints 3,6 --kinds F,G,H --configs 4 --burn 20 --separation 3 --seed 7 --format {text,bin} (seed 8 for the control)
+6e1baefb453698678b13f741ded5c11c7594ffb7b743a88d05847bf62331081f  e_text_1.dat
+6e1baefb453698678b13f741ded5c11c7594ffb7b743a88d05847bf62331081f  e_text_2.dat
+3ecade827aa53e77ebb583a9632dbba55c3078027958fae93f8d6848f8e8adec  e_bin_1.dat
+3ecade827aa53e77ebb583a9632dbba55c3078027958fae93f8d6848f8e8adec  e_bin_2.dat
+ff6b6db13f30c875bc96f244712746d950ed2a64de16aeb18f54937f4d39b105  e_text_seed8.dat
+CHAIN4-DONE
