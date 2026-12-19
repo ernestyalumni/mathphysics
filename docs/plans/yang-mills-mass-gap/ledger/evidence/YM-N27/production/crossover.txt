@@ -1,0 +1,20 @@
+== crossover 1/45 M0-t2 producer
+CROSSOVER BRACKETED between x = 2.050000 and 2.306250: x* = 2.115223 +- 0.004805
+== crossover 1/45 M0-t2 second
+CROSSOVER x* 2.1152229974053762e0
+CROSSOVER sigma 4.8050114301215708e-3
+== crossover 1/45 MA-t2 producer
+CROSSOVER BRACKETED between x = 2.050000 and 2.306250: x* = 2.152578 +- 0.005450
+== crossover 1/45 MA-t2 second
+CROSSOVER x* 2.1525783279191297e0
+CROSSOVER sigma 5.4504192349106792e-3
+== crossover 1/45 M0-tau0 producer
+CROSSOVER BRACKETED between x = 2.050000 and 2.306250: x* = 2.138436 +- 0.014017
+== crossover 1/45 M0-tau0 second
+CROSSOVER x* 2.1384355462832434e0
+CROSSOVER sigma 1.4017119620474630e-2
+== crossover 1/45 MA-tau0 producer
+CROSSOVER BRACKETED between x = 2.050000 and 2.306250: x* = 2.172521 +- 0.013609
+== crossover 1/45 MA-tau0 second
+CROSSOVER x* 2.1725211895070902e0
+CROSSOVER sigma 1.3609475310937726e-2

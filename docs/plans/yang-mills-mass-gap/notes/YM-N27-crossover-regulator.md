@@ -2,6 +2,55 @@
 
 Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet assigned by the acting PI on local tracker item 13. Built on YM-N25 and YM-N26 (their instrument, procedure and production results). Registration: `ledger/evidence/YM-N27/registration.md`, committed at `ca38e5b8d` before any N27 stream existed, with addendum A (validation). The production runs (7.0 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
 
+## Production result (acting PI, December 19, 2026, 13:40 UTC)
+
+**Measured (registered, two reducers).**
+- **The runs.** Production ran from 10:03 to 13:34 UTC. The laptop's three streams ran the registered 12,600 s.
+- **The desktop stop.** The four desktop streams were stopped at about 11:41 UTC by the session's memory-pressure supervisor. This was external and data-independent; see addendum B, committed before any stream was read. Their complete bins are used as registered. (d) has 24 + 92 complete bins; (e) has 3 × 13 + 2 × 47.
+- **The reducers.** The producer and Grok 4.7's blind reducer (frozen at d89eac14) agree on every variant, interpolation, error, label, crossover and trend z to all printed digits.
+- **Headers.** The PI checked every stream header: (d) β = 2.4108 with 18³ × 36; (e) β = 2.4752 with 20³ × 40.
+
+**Registered results.**
+
+| Result | M0 | MA | Prediction |
+|---|---|---|---|
+| (d) label (x = 2.306, β = 2.4108) | ESTIMATE_BELOW_1/45: κ(t* = 2) 0.00935 ± 0.00038 | 0.01006 ± 0.00042 | BELOW (held) |
+| (e) label (x = 2.05, β = 2.4752) | **STRADDLES**: κ(t* = 2) 0.02228 ± 0.00046 | 0.02780 ± 0.00087 | ABOVE (**failed**) |
+| x* for 1/45 at β = 2.4108, t* = 2 | 2.1152 ± 0.0048 | 2.1526 ± 0.0055 | 2.115, 2.157 (held) |
+| x* for 1/45 at β = 2.4108, τ₀ | 2.1384 ± 0.0140 | 2.1725 ± 0.0136 | 2.133, 2.172 (held) |
+| Shift of x* (τ₀ against N26 at β = 2.3235) | **DOWN**, −0.071, z = −4.63 | −0.073, z = −4.98 | DOWN, about −0.075 (held) |
+| κ at x ≈ 2.05, (e) at τ₀ against N25 | **DOWN**: 0.0284 ± 0.0022 against 0.0391, z = −4.39 | 0.0340 ± 0.0029 against 0.0477, z = −4.23 | DOWN, z −3.0 to −4.7 (held) |
+
+**Registered descriptives.**
+- **D1, monotonicity:** holds in both models. M0 at τ₀ runs 0.0391 > 0.0320 > 0.0284, and MA runs 0.0477 > 0.0399 > 0.0340.
+- **D2, the steps:**
+  - (e) against (c): z = −1.28 and −1.60, NOT_RESOLVED, as predicted;
+  - (c) against N25: z = −3.42 and −2.99, MIXED (MA misses DOWN by 0.01).
+- **D3, a line in a²** (weighted, three points): κ₀ = 0.0226 ± 0.0028 (M0) and 0.0279 ± 0.0036 (MA). The M0 value falls in the registered range [0.015, 0.030]. The slopes are 0.142 ± 0.028 and 0.170 ± 0.036.
+- **D4, equal physical time τ = 1.025:** z = −1.98 and −2.26, NOT_RESOLVED.
+- **D5, the conservative pairing** ((e) at t* = 4 against N25 at t* = 2): **DOWN**, z = −3.02 and −3.41. The time bias in this pairing works against a decrease, so the fall does not depend on the τ₀ interpolation.
+- **D6, equal lattice time (t* = 2), M0:** N25 0.0391, (c) 0.0299, (e) 0.0223.
+- **D7, effective box size x_eff = n √σ_eff(t* = 2):**
+  - N25 2.036, (c) 2.034, (d) 2.306, (e) 2.047.
+  - Moving (e) to N25's x_eff would raise κ_e by about 5% (local slope about 4.5). That is small against the 27% fall.
+  - m₀/√σ_eff rises 3.34 → 3.61 → 3.78 over the three couplings.
+
+**Replicas** (reported, not a gate; M0 at t* = 2). Both reducers give the same replica values.
+- (d): desktop 0.01009 ± 0.00068 against laptop 0.00926 ± 0.00043, about 1.0σ.
+- (e): desktop 0.02264 ± 0.00119 against laptop 0.02225 ± 0.00048, about 0.3σ.
+
+**Not registered** (acting PI, descriptive only). The crossover at τ₀ on the two couplings, extrapolated linearly in a² = (a√σ)², gives x*₀ ≈ 2.05 ± 0.03 (M0) and 2.08 ± 0.03 (MA). The errors are statistical only.
+- **Caveats.** It is two points; it assumes linearity in a²; and the crossover at β = 2.3235 is at N25's t* = 2, which defines τ₀.
+
+**What it means for the program** (estimate-level).
+- **The crossover moves down as the lattice is refined.** Its shift is significant at 4.6–5.0σ.
+- **κ at fixed x ≈ 2.05 falls toward the continuum.** It drops by about 27% from a√σ = 0.34 to 0.20, a 4.2–4.4σ effect, and the conservative pairing confirms it.
+- **The continuum value.** The three-point line in a² puts the continuum κ at x ≈ 2.05 at 0.023 ± 0.003 (M0), at the 1/45 line within its error. The continuum crossover of the estimate is therefore near x ≈ 2.05–2.1, not 2.21–2.25.
+- **Limits.**
+  - *An estimate, not a bound.* It rests on effective energies and the registered models; MA and MB add modeled states to M0.
+  - *The (e) label straddles.* M0 at t* = 2 sits on the line.
+  - *Scale.* The scale at (e) has about 1.1% uncertainty, which moves κ_e by about 9%.
+
 ## Result (design, before production)
 
 1. **A registered measurement** with N25's instrument unchanged, at two new points:
