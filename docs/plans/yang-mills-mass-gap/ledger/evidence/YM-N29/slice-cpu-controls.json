@@ -1,0 +1,775 @@
+{
+  "status": "PASS",
+  "valid_cases": 12,
+  "rejected": [
+    {
+      "case": "wrong-prime",
+      "engine": "CPU_DIRECT",
+      "error": "N29 contraction error: modular channel must use a registered prime"
+    },
+    {
+      "case": "negative-residue",
+      "engine": "CPU_DIRECT",
+      "error": "N29 contraction error: invalid unsigned integer: modular entry"
+    },
+    {
+      "case": "excess-dimension",
+      "engine": "CPU_DIRECT",
+      "error": "N29 contraction error: edge dimension outside registered cutoffs"
+    },
+    {
+      "case": "wrong-count",
+      "engine": "CPU_DIRECT",
+      "error": "N29 contraction error: vertex tensor count does not match its four dimensions"
+    },
+    {
+      "case": "nan-real",
+      "engine": "CPU_DIRECT",
+      "error": "N29 contraction error: invalid input: real entry"
+    },
+    {
+      "case": "truncated",
+      "engine": "CPU_DIRECT",
+      "error": "N29 contraction error: invalid input: modular entry"
+    },
+    {
+      "case": "trailing",
+      "engine": "CPU_DIRECT",
+      "error": "N29 contraction error: trailing input after the last plane"
+    }
+  ],
+  "checks": [
+    {
+      "case": "scalar-one-cube",
+      "mode": "MOD",
+      "prime": 1000000007,
+      "expected_rational": "8467200",
+      "expected": 8467200,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000007,
+          "nx": 1,
+          "x_dims": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "yz_dims": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "array_bytes": 120,
+          "value": 8467200
+        }
+      ]
+    },
+    {
+      "case": "scalar-one-cube",
+      "mode": "MOD",
+      "prime": 1000000009,
+      "expected_rational": "8467200",
+      "expected": 8467200,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000009,
+          "nx": 1,
+          "x_dims": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "yz_dims": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "array_bytes": 120,
+          "value": 8467200
+        }
+      ]
+    },
+    {
+      "case": "scalar-one-cube",
+      "mode": "REAL",
+      "prime": 0,
+      "expected_rational": "8467200",
+      "expected": 8467200.0,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "REAL",
+          "prime": 0,
+          "nx": 1,
+          "x_dims": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "yz_dims": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "array_bytes": 120,
+          "value": 8467200
+        }
+      ]
+    },
+    {
+      "case": "separable-two-cubes",
+      "mode": "MOD",
+      "prime": 1000000007,
+      "expected_rational": "2859246614937679110144000000",
+      "expected": 683329385,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000007,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3,
+              2
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 1040,
+          "value": 683329385
+        }
+      ]
+    },
+    {
+      "case": "separable-two-cubes",
+      "mode": "MOD",
+      "prime": 1000000009,
+      "expected_rational": "2859246614937679110144000000",
+      "expected": 303861737,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000009,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3,
+              2
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 1040,
+          "value": 303861737
+        }
+      ]
+    },
+    {
+      "case": "separable-two-cubes",
+      "mode": "REAL",
+      "prime": 0,
+      "expected_rational": "2859246614937679110144000000",
+      "expected": 2.859246614937679e+27,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "REAL",
+          "prime": 0,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3,
+              2
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 1040,
+          "value": 2.859246614937679e+27
+        }
+      ]
+    },
+    {
+      "case": "coupled-two-cubes",
+      "mode": "MOD",
+      "prime": 1000000007,
+      "expected_rational": "53288711991/32768",
+      "expected": 772591824,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000007,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 696,
+          "value": 772591824
+        }
+      ]
+    },
+    {
+      "case": "coupled-two-cubes",
+      "mode": "MOD",
+      "prime": 1000000009,
+      "expected_rational": "53288711991/32768",
+      "expected": 445016139,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000009,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 696,
+          "value": 445016139
+        }
+      ]
+    },
+    {
+      "case": "coupled-two-cubes",
+      "mode": "REAL",
+      "prime": 0,
+      "expected_rational": "53288711991/32768",
+      "expected": 1626242.4313659668,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "REAL",
+          "prime": 0,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 696,
+          "value": 1626242.4313659668
+        }
+      ]
+    },
+    {
+      "case": "zero-two-cubes",
+      "mode": "MOD",
+      "prime": 1000000007,
+      "expected_rational": "0",
+      "expected": 0,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000007,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 696,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "case": "zero-two-cubes",
+      "mode": "MOD",
+      "prime": 1000000009,
+      "expected_rational": "0",
+      "expected": 0,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "MOD",
+          "prime": 1000000009,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 696,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "case": "zero-two-cubes",
+      "mode": "REAL",
+      "prime": 0,
+      "expected_rational": "0",
+      "expected": 0.0,
+      "receipts": [
+        {
+          "engine": "CPU_DIRECT",
+          "mode": "REAL",
+          "prime": 0,
+          "nx": 2,
+          "x_dims": [
+            [
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "yz_dims": [
+            [
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2,
+              1
+            ]
+          ],
+          "slice_shapes": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "array_bytes": 696,
+          "value": 0
+        }
+      ]
+    }
+  ]
+}
