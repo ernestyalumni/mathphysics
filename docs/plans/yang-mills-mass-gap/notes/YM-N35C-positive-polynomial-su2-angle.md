@@ -346,3 +346,54 @@ ingredients. The pointwise approximation error and operator
 test do not measure the physical mass; in particular they do
 not establish the uniform scale-dependent weak variance
 estimate or the returned native spectral exclusion.
+
+
+## 6. Degree budget and relation to earlier finite transfer work
+
+The shifted positive Taylor multiplier and its one-sided Poisson
+tail already appear in R428c L6f, YM-R428c-wilson-finite-transfer.md
+at cfa0858c, Section 1. L6f uses spatial multipliers after an electric
+mask to control thermal traces and ordered levels. Here the same
+multiplier is also applied to the temporal link kernel itself,
+retaining kernel positivity and finite rank, and is used in the
+original normalized ring law and its prediction-space calculation.
+
+A convenient explicit whole-ring degree rule follows from (2).
+Let \(K=P(E+2S)\) be the total number of local factors in the
+product of elementary transfer kernels, counting both endpoint
+half-weight factors. Set \(a=\max(2\beta_t,\beta_s)\) and choose
+\(m=d+1\) for both cutoffs with
+\[
+ m\ge\max\{1,\,6a,\,\lceil\log_2(2K/\varepsilon)\rceil\},
+                   \qquad 0<\varepsilon\le1/2.
+\]
+Indeed \(m!\ge(m/e)^m\) by the integral bound on the logarithm
+and \(e<3\). The geometric tail bound then gives
+\(\delta_d(a)\le2(3a/m)^m\le 2^{1-m}\).
+Consequently \(K\delta_d(a)\le\varepsilon\) and, by the elementary
+product bound, \(c^P\ge1-\varepsilon\). Equation (4) gives
+\(H\le(1-\varepsilon)^{-1/2}-1\le\varepsilon\), the last inequality
+following from \((1-\varepsilon)(1+\varepsilon)^2\ge1\)
+on \(0\le\varepsilon\le1/2\).
+
+Thus, when the couplings grow at most logarithmically in the total
+factor count, a local polynomial degree logarithmic in that count
+suffices for a vanishing full normalized path-law approximation error,
+for example by choosing \(\varepsilon=K^{-\xi}\) with fixed
+\(\xi>0\) and large \(K\). The dimension of a product quaternion
+basis and the reciprocal/pin certificate can still grow very
+rapidly. This controls a local continuous-group regulator at the
+level of the required joint law; it establishes no bound on the
+conditional spectrum of the polynomial law itself.
+
+In the tree-gauge construction the tree-frame variables are
+integrated with their product Haar law. Each ordinary transfer
+kernel before gauge fixing is invariant under independent spatial
+gauge transformations at its two endpoints, due to the integrated
+temporal links. This holds for the double-averaged polynomial
+kernel as well. Hence any gauge-invariant bounded slice test
+in R552bp can be evaluated on the chord representatives, with
+the same conditional predictions after the redundant frames are
+integrated. The remaining simultaneous root conjugation is still
+averaged in the physical kernel. No new gauge condition on the
+original periodic time law has been imposed.
