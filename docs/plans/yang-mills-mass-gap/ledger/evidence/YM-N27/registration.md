@@ -361,3 +361,5 @@ Grok extends its N26 reducer (`ledger/evidence/YM-N26/second/reduce_independent.
 **A7. CUDA build.** `cargo build --release --features cuda --example dispersion_scan --example dispersion_fit` compiles at `ca38e5b8d` (CUDA 13.0, desktop, separate target directory). It was **not run** on a GPU. The `cuda`-feature `dispersion_fit` gives output byte-identical to the CPU build on X0 (`selftest`), X2 (i) and X4 (e). `dispersion_scan` is unchanged since N25, whose CUDA build ran the N25 and N26 productions.
 
 **A8. Ready for production.** The second reducer is to be written from `BRIEF-second-reducer.md` and frozen before any N27 stream is read; then section 10.
+
+**A9. Corrections of wording** (no change of procedure). In the preamble, "(sections 8, 9 and 11)" should read "(sections 8 and 11)". In section 4, "section 11, X6" should read "section 12, X6". In sections 8 and 9, "by more than three combined errors" means z ≤ −3 (or z ≥ +3), as defined for `trend` in section 4.
