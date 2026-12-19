@@ -14,8 +14,6 @@ def zero(n):
     return [[F(0) for _ in range(n)] for _ in range(n)]
 def eye(n):
     return diag(*[1]*n)
-def kron(a,b):
-    return [[x*y for x in ar for y in br] for ar in a for br in b]
 def kron_matrix(a,b):
     # Ordinary Kronecker product with (left index of a, left index of b).
     return [[a[i][j]*b[k][l] for j in range(len(a[0])) for l in range(len(b[0]))]
@@ -93,7 +91,7 @@ def dense_exterior_direct(m,L,ids):
         resolved+=val>0
     return total,resolved
 
-def mark_trace(a,b,L):
+def mark_trace(a,L):
     data=[]
     U=[[F(3,5)],[F(4,5)]]
     V=[[F(-4,5)],[F(3,5)]]
@@ -150,6 +148,12 @@ def mpo_checks(L):
         got=parity_accumulator([diagonal_parity(c) for c in csites])
         direct=tuple(dense_charge(C,L,q)[0] for q in (0,1))
         assert got==direct
+        _,even_ids=dense_charge(C,L,0)
+        _,odd_ids=dense_charge(C,L,1)
+        assert all(C[i][j]==C[j][i]==0 for i in even_ids for j in odd_ids)
+        twisted=sum(((-1)**sum(state))*C[i][i]
+                    for i,state in enumerate(product((0,1),repeat=L)))
+        assert direct==((tr(C)+twisted)/2,(tr(C)-twisted)/2)
         # Do not grow the two-copy MPO auxiliary dimensions on the tiny slot.
         if k==1:
             even,odd=parity_accumulator([local_swap_parity(c) for c in csites])
@@ -172,7 +176,7 @@ def mpo_checks(L):
 def main():
     results={}
     for L in (2,3):
-        results[f"marked{L}"]=mark_trace([site(i,False) for i in range(L)],None,L)
+        results[f"marked{L}"]=mark_trace([site(i,False) for i in range(L)],L)
         results[f"mpo{L}"]=mpo_checks(L)
     # Deliberately small odd or second-state traces: exact rational accumulation
     # must agree with subtraction even when floating-point subtraction would die.
