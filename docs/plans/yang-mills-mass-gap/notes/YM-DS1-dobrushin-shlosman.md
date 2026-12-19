@@ -4,20 +4,22 @@ Claude Opus 5.5 (tracker name `claude-opus55-ds1`), December 18, 2026. Packets D
 
 ## Result
 
+*Corrected on December 19, 2026, after a cross-family review: items 2, 5, 6 and 8, the labels, E3, E4, E6 and the DS1b section were changed in place. The changes are listed in the section "Review corrections" before "Not done".*
+
 1. **The condition.** For the SU(2) block variables of the factor-two straight-path map, in the gauge of the source's Lemma 116 (or a period-two forest that contains it), the condition DS_h(𝔅, α, w) asks that, for every free link k and every frozen pattern used by the proofs of YM-W2, the weighted Kantorovich influence of k on the blocks of a periodic family 𝔅 that do not contain k sum to at most α times the number of blocks that do. The metric is chordal on S³ and the blocks are, for example, all translates of a cube of side n (E2).
-2. **The implication.** The source's Lemma 668 (`main.tex:49683–49743`), rerun with blocks truncated by the frozen links, turns the condition into the decay lemma (i) of its Lemma 117 with rate λ < log(1/α)/r. The proof of Lemma 117(ii) (`main.tex:9227–9245`) uses only (i), so the L² covariance bound follows, and YM-W2's Propositions 1 and 3 and Theorem 2 then give (L) and screening across a collar at that β (E3; **conjectured**, my adaptation, no second reader).
+2. **The implication.** The source's Lemma 668 (`main.tex:49683–49743`), rerun with blocks truncated by the frozen links, turns the condition into the decay lemma (i) of its Lemma 117 with rate λ < log(1/α)/r (Proposition 1; accepted by the review). The proof of Lemma 117(ii) (`main.tex:9227–9245`) uses only (i), applied with the frozen sets P ∪ A and P ∪ B for the two conditional expectations. The listed patterns 𝒫_W2 are not shown to be closed under these additions, so the corrected Corollary 2 assumes the condition for every frozen set (the hereditary form), or for an explicit list that contains both additions. With the last link of each path marked once and for all, the distances of YM-W2 shift by constants (Corollary 3). Under these hypotheses the L² covariance bound follows, and YM-W2's Propositions 1 and 3 and Theorem 2 then give (L) and screening across a collar at that β (E3; **conjectured**, my adaptation, corrected after the review).
 3. **Why there is no partner-count ceiling.** For cubes of side n the first-order part of the averaged coefficient is at most (β/4)(18/n − 3/n²) (the source's Lemma 71(i), `main.tex:6323`): 8.25·β/4 at n = 2, against 18·β/4 for single links. What remains is the amplification of the block's response, which no one has computed for SU(2) (E4).
 4. **Cost.** For blocks of one to four SU(2) links a certified bound is a paper computation of the size of the source's Theorem 3, with interval constants on one core and no GPU. For cubes (about 60 links in the Lemma 116 gauge, 180 real dimensions, boundary parameters in the hundreds) no known rigorous method encloses the supremum. A GPU proof of the kind in the source's `anc/` folder (rational certificates over a two-torus of phases) is not realistic for cubes (E5).
-5. **Z2 prototype** (4D Z2 gauge theory, same β normalization, exact enumeration in floating point, registered first). The plaquette family beats the single-link threshold by ×1.105 (line field), ×1.156 (Lemma 116 gauge) and ×1.128 (YM-W4 forest). With weights from the single-link Perron vector, the forest reaches **β = 0.0830, above the Z2 analog 0.0797 of the class ceiling**. The Lemma 116 gauge stays below (0.0672). In the hereditary form (blocks truncated by frozen links in every way, which the decay lemma needs) the forest still reaches **β = 0.0816 > 0.0797**. So a box condition with blocks as small as one plaquette passes the single-link class ceiling in this model (E6).
-6. **Expected SU(2) reach.** This is a heuristic ratio transfer from Z2, calibrated on the line field. The weighted plaquette family in the YM-W4 forest lands at about 0.31–0.33, straddling 0.316; in the hereditary form it lands at 0.31–0.32. In the Lemma 116 gauge it lands at about 0.25–0.27. Side-two cubes have first-order limit 0.485 and an unknown amplification; my guess is 0.33–0.45. Only a computation can say (E7).
+5. **Z2 prototype** (4D Z2 gauge theory, same β normalization, exact enumeration in floating point, registered first). The plaquette family beats the single-link threshold by ×1.105 (line field), ×1.156 (Lemma 116 gauge) and ×1.128 (YM-W4 forest). With weights from the single-link Perron vector, the forest reaches **β = 0.0830, above the Z2 analog 0.0797 of the class ceiling**. The Lemma 116 gauge stays below (0.0672). In the hereditary form (blocks truncated by frozen links in every way, which the decay lemma needs) the forest still reaches **β = 0.0816 > 0.0797**. So a box condition with blocks as small as one plaquette passes the single-link class ceiling in this model (E6). These thresholds are floating-point values; a rigorous claim needs an interval margin.
+6. **Expected SU(2) reach.** This is a heuristic ratio transfer from Z2, calibrated on the line field. The Z2 comparison with the class ceiling is a comparison of coefficient matrices; it is no evidence of a corresponding SU(2) threshold. The weighted plaquette family in the YM-W4 forest lands at about 0.31–0.33, straddling 0.316; in the hereditary form it lands at 0.31–0.32. In the Lemma 116 gauge it lands at about 0.25–0.27. Side-two cubes have first-order limit 0.485 and an unknown amplification; my guess is 0.33–0.45. Only a computation can say (E7).
 7. **Registration of the real computation, design only:** `ledger/evidence/YM-DS1/design.md`. Stage A is a certified plaquette family for SU(2) on CPU. Stage B is a GPU estimate for side-two cubes. Not run.
-8. **DS1b.** No method gives an upper bound on κ at G6 that is a certificate:
+8. **DS1b.** None of the methods examined gives an upper bound on κ at G6 that is a certificate, in the implementations and with the resources considered (feasibility estimates, not impossibility theorems):
    - reflection positivity and chessboard bounds point the wrong way;
    - the variational route needs Z(6×12³) to absolute precision 10⁻² in log Z;
    - the purity-tail route of YM-R411 needs a certified omitted Hilbert–Schmidt mass of about one percent at β = 2.32;
    - direct statistical estimators of κ need 10⁸ to 10¹⁰ configurations.
 
-   A spectral-model estimate (measured glueball and torelon energies with momenta) is feasible in a day on one GPU. It is an estimate, not a bound. A heuristic count (`ds1b-spectral-count-output.txt`) gives κ between 0.008 and 0.12 depending on assumptions, which straddles 1/45. Including the torelons gives 0.03–0.05 even after correcting their momentum count, against the 0.013 the N22 note quotes from YM-R701 (DS1b section).
+   A spectral-model estimate (measured glueball and torelon energies with momenta) is feasible in a day on one GPU. It is an estimate, not a bound. A heuristic count (`ds1b-spectral-count-output.txt`) gives κ between 0.008 and 0.12 depending on assumptions, which straddles 1/45. With the torelons counted correctly (the lowest winding state carries transverse momentum only) and the exact log formula, the single-particle model with continuum dispersion gives κ_model = 0.0293 for m₀₊₊/√σ = 3.7 and 0.0239 for 4.0 (the review's independent count, which I reproduced); the range 0.03–0.05 first given here included longitudinal torelon momenta. Against the 0.013 the N22 note quotes from YM-R701, this is a comparison of models, not a physical discrepancy (DS1b section).
 
 No status changes. Nothing here is a proof of (L), of collar screening or of a seed beyond the ranges already recorded.
 
@@ -27,11 +29,11 @@ No status changes. Nothing here is a proof of (L), of collar screening or of a s
 |---|---|
 | Lemmas 70, 71, 116, 117, 667, 668, Definition 42, Theorems 2, 3, 43, 45, Remark 18, Remark 695 of the source, at the cited lines | **source-claims** |
 | Dobrushin–Shlosman 1985/1987, Weitz 2005, Stroock–Zegarlinski as described in E4 | (from memory, unverified); the source's own description at `main.tex:1713` and `main.tex:30614–30617` is **source-claims** |
-| Proposition 1, Corollaries 2 and 3 (E3) | **conjectured** (adaptation of Lemma 668 and Lemma 117(ii); no second reader) |
-| First-order count 18/n − 3/n² for cube families (E4) | **conjectured** (arithmetic on Lemma 71(i); the bound by the ungauged count is immediate) |
-| Prototype thresholds and gains (E6) | **reproduced** in the narrow sense: one program of mine, all registered checks pass (the known value artanh(1/6)/2 of the line field and the partner histograms of YM-W4 are reproduced); the new numbers have no second reader |
-| SU(2) reach estimates (E7), DS1b spectral count | **heuristic** (not a truth label of the standard; nothing rests on them) |
-| DS1b verdicts | **conjectured** (feasibility arguments, DS1b section) |
+| Proposition 1, Corollaries 2 and 3 (E3) | **conjectured** (adaptation of Lemma 668 and Lemma 117(ii)). Read by a Codex reviewer: Proposition 1 accepted; Corollaries 2 and 3 corrected as the review asks (frozen-set closure, marking distances) |
+| First-order count 18/n − 3/n² for cube families (E4) | **conjectured** (arithmetic on Lemma 71(i); the bound by the ungauged count is immediate); the count was rederived by the reviewer |
+| Prototype thresholds and gains (E6) | **reproduced** in the narrow sense: one program of mine, all registered checks pass (the known value artanh(1/6)/2 of the line field and the partner histograms of YM-W4 are reproduced); floating point, so a rigorous threshold needs an interval margin; the new numbers have no full second implementation |
+| SU(2) reach estimates (E7), DS1b spectral count | **heuristic** (not a truth label of the standard; nothing rests on them); the corrected torelon count of the DS1b section was reproduced by me from the review's statement |
+| DS1b verdicts | **conjectured** (feasibility estimates for the listed implementations and resources, not impossibility theorems; DS1b section) |
 
 ## Evidence
 
@@ -65,8 +67,8 @@ No status changes. Nothing here is a proof of (L), of collar screening or of a s
 ### E3. The implication
 
 **Proposition 1 (conjectured).** Assume DS_h(𝔅, α, w) at β. Let r be the largest distance between the midpoint of a link of a block and the midpoint of a link sharing a plaquette with that block: r ≤ 2n for cubes (`main.tex:4426–4428`), r = 2 for plaquettes (`main.tex:2570–2572`). Fix λ > 0 with θ = α e^{λr} < 1. Let:
-- P ∈ 𝒫_W2 and V₀ = 𝒜 ∖ P, on a torus large enough that the blocks do not wrap;
-- U and U' be boundary configurations that differ only at a link j ∉ V₀;
+- P ∈ 𝒫_W2 (or any frozen set for which the condition is assumed) and V₀ = 𝒜 ∖ P, on a finite torus large enough that the blocks do not wrap, with all radii and distances in the same torus metric;
+- U and U' be boundary configurations that differ only at a link j ∉ V₀ (a frozen free link of P, not a gauge-fixed one);
 - T ⊂ V₀.
 
 Then the laws of σ_T under γ_{V₀}(·|U) and γ_{V₀}(·|U') are within Kantorovich distance (for d_T)
@@ -88,17 +90,21 @@ Then the laws of σ_T under γ_{V₀}(·|U) and γ_{V₀}(·|U') are within Kant
 
 The truncation by P is the only change from the source's proof. It enters through the hypothesis, which is required for every P ∈ 𝒫_W2 because the coefficients of truncated blocks are not bounded by those of whole blocks. (Conditioning a link to an atypical value can increase the response of the rest; I know no monotonicity.) ∎
 
-**Corollary 2 (conjectured).** Under the same hypothesis, and with 𝒫_W2 closed under adding the set on which the second function lives (true for the patterns listed), Lemma 117(ii) of the source holds for γ_{V₀}(·|U) with ξ^d/(1−ξ) replaced by
+**Corollary 2 (conjectured; corrected).** Assume the condition of Proposition 1 at β both for P ∪ A and for P ∪ B, where A and B carry the two functions. A sufficient hypothesis is DS_h for every frozen subset of the free links (the hereditary form, written DS_h^∀ below; the hereditary maximum of the prototype in E6 is of this form); a weaker one is an explicit list that contains the patterns of YM-W2 and both additional conditioning sets for each correlation test. Then Lemma 117(ii) of the source holds for γ_{V₀}(·|U) with ξ^d/(1−ξ) replaced by
 
   ε(d) = (w_max/w_min) κ_* e^{λr} e^{−λd} / (1−θ),
 
-with d the midpoint distance. *Proof.* The proof at `main.tex:9227–9245` uses (i) only to show that Π_B maps functions of σ_A that are Λ-Lipschitz for d_A to functions of σ_B that are Λ·ε-Lipschitz for d_B. It does so by changing one link of B at a time and applying (i) with V = V₀ ∖ B. Proposition 1 with P ∪ B in place of P supplies this. The rest of the proof (self-adjointness of Π_AΠ_BΠ_A, spectral measure, density of Lipschitz functions) uses no property of the specification. ∎
+with d the midpoint distance, and the trivial bound 1 when ε(d) ≥ 1. *Proof.* The proof at `main.tex:9227–9245` uses (i) only to show that Π_B maps functions of σ_A that are Λ-Lipschitz for d_A to functions of σ_B that are Λ·ε-Lipschitz for d_B, and that Π_A does the same from B to A. It does so by changing one link of B (respectively A) at a time and applying (i) with V = V₀ ∖ B (respectively V₀ ∖ A). Proposition 1 with P ∪ B, and with P ∪ A, in place of P supplies this; the alternating projection needs both. The rest of the proof (self-adjointness of Π_AΠ_BΠ_A, spectral measure, density of Lipschitz functions) uses no property of the specification. ∎
 
-**Corollary 3 (conjectured).** Under DS_h(𝔅, α, w) at β, YM-W2's Proposition 1, Theorem 2 and Proposition 3 hold at β with:
-- ϱ_s ≤ min(1, ε(s − 3/2)) for the end layers of a fine box of s layers; base points differ by s − 1 in one coordinate, and midpoints by at least s − 3/2;
-- ε_c(j) ≤ min(1, ε(j + 1/2)) for a collar of j fine layers.
+*What was corrected.* The hypothesis first read "with 𝒫_W2 closed under adding the set on which the second function lives (true for the patterns listed)", and the proof named only P ∪ B. Both additions are needed, and closure of the listed rectangular patterns is not established: adding a fine end-layer set or the coarse marks of an inner touched set to a pattern (M ∖ l(S)) ∪ X need not give a pattern of the list, the boxes of YM-W2 are all fine translates with touched sets that can contain path-dependent extra links, and the set B of Lemma 117(ii) is arbitrary. The finite polynomial enumeration of E2 does not by itself establish closure.
 
-Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 consequences for averaged (X) hold at large cubes. *GAP:* the constants of YM-W2 were not recomputed with ε in place of ξ^d/(1−ξ); since ε decays exponentially, the qualitative conclusions carry over, but the cube sides at which the averaged condition of Theorem 114 holds are not computed.
+**Corollary 3 (conjectured; corrected).** Under the hypothesis of Corollary 2 (for instance DS_h^∀(𝔅, α, w)) at β, in the gauge G116 with blocks of side b = 2 and the last link of every path marked once and for all, YM-W2's Proposition 1, Theorem 2 and Proposition 3 hold at β with:
+- ϱ_s ≤ min(1, ε(s − 7/2)) for the end layers of a fine box of s layers;
+- ε_c(j) ≤ min(1, ε(j − 1/2)) for a collar of j ≥ 1 fine layers;
+
+and the bound 1 at nonpositive distance. *Why the shift.* YM-W2 chooses the marked link of each path separately for each box and collar, which gives base points s − 1 apart and midpoints at least s − 3/2 apart, and ε(j + 1/2) for the collar; these were the distances first written here. With one fixed marking, a marked link of a path that meets a given fine layer has its base point within distance one of that layer, so the midpoint separation of the two end sets is at least s − 7/2 in the max metric, and that between the inner marks and the exterior off-path links is at least j − 1/2. For j ≥ 1 the last link of every path that touches the inner cube lies in the outer cube, so the reconstruction of the fine exterior in YM-W2 still holds. The shifts are constants; exponential decay and the layer recursion are unchanged. (Repair from the review, checked by me for b = 2.) For the forest W4F the gauge dictionary and its locality (YM-W4, E6) remain open.
+
+Hence (L) and screening across a collar hold at β under this hypothesis, and YM-W2's Lemma-7 consequences for averaged (X) hold at large cubes. No averaged split inequality beyond YM-W2 follows, because (F) and the summed (D) at the new β are not addressed (below). *GAP:* the constants of YM-W2 were not recomputed with ε in place of ξ^d/(1−ξ); since ε decays exponentially, the qualitative conclusions carry over, but the cube sides at which the averaged condition of Theorem 114 holds are not computed.
 
 **What is not implied.** The fibre inequality (F) of Theorem 114 uses the count K' with all marked links frozen and its own proof (Theorem 118). Hypothesis (D) uses Theorem 120. Neither is addressed here. *GAP:* (F) and (D) at the same β.
 
@@ -106,7 +112,7 @@ Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 conseque
 
 - **The ceiling is a statement about single-link coefficients.** The source's Theorem 2 (`main.tex:1755–1762`) and YM-W4's Proposition 5 (49/155 = 0.3161) give every free pair the coefficient β/4. The source itself says that blocks pass its ceiling: "Blocks of several links, where the influence of a boundary link on a whole block is bounded at once, in the spirit of the Dobrushin–Shlosman criterion, pass it … Larger blocks are the next step" (`main.tex:4168–4173`); its plaquette blocks reach 0.348 (Theorem 3, `main.tex:1772–1783`).
 - **The first-order count for cubes.** Take all Z⁴-translates of the cube of side n.
-  - The source's Lemma 71(i) (`main.tex:6320–6324`): over the translates that do not contain a link j, the number of partners of j they contain sums to 18n³ − 3n². That is the ungauged count; free partners can only be fewer.
+  - The source's Lemma 71(i) (`main.tex:6320–6324`): over the translates that do not contain a link j, the number of partners of j they contain sums to 18n³ − 3n². That is the ungauged count; free partners can only be fewer, for the unweighted metric. With nonconstant weights the count must be weighted by w_e/w_k. (The review rederived the count: per transverse axis six partner displacements, four one-axis shifts with n³ placements each, the zero shift with none, and the diagonal shift with 2n³ − n²; three axes give 18n³ − 3n².) Higher-order response of the block law is not bounded by this combinatorics.
   - The number of translates containing j is n⁴.
   - So the first-order part of the averaged coefficient (linear response at the worst single-link sensitivity β/4, no propagation inside the block) is at most (β/4)(18/n − 3/n²): 8.25·β/4 at n = 2, 4.31·β/4 at n = 4.
   - If the block's response were first order, the condition would hold for β < 0.485 (n = 2) or β < 0.928 (n = 4).
@@ -172,7 +178,7 @@ Hence (L) and screening across a collar hold at β, and YM-W2's Lemma-7 conseque
 - **Checks.** C1 (the partner histograms of YM-W4 E4, exactly), C2, C3 (product measures to 9·10⁻¹⁶, 20000 random pairs with dual gap below 3·10⁻¹⁵), C4, C5 and A1 (LF weights constant, β_Pw = β_P to 10⁻⁷) all pass. The registered mode reruns identically apart from the timing line.
 - **Predictions.** Registered: P1 held in its formula, artanh(1/6)/2; the decimal I wrote, 0.084083, was a slip for 0.084118. P2 to P8 held. Addendum A: A-P1 **failed** (I predicted the forest stays below the ceiling, β_Pw ∈ [0.076, 0.080]; it is 0.0830). A-P2 to A-P4 held. Addendum B: B-P1 held (0.9749 against my best guess 0.975), B-P3 held (1.0128), B-P4 held (0.08161 ∈ [0.0790, 0.0830]), B-P5 held. B-P2 ("the maximizers are pairs, not single links") is **not decided** by the output as written: it records the number of frozen links, not the size of the subset. In LF it held; in W4F the sizes were not separated.
 - **Departure.** The first registered run stopped in the W1 solver on a rounding residue (G116, a source excess just above the tolerance 10⁻¹⁵ with no sink left). Its output is kept as `prototype-output-run1-solver-stop.txt`. The tolerance was raised to 10⁻¹³ with a test that the residue is below 10⁻¹¹; the dual check guards every value. LF values are identical in both runs.
-- **Limits.** Z2 only. Floating point, not intervals. No cube blocks: a side-two cube has 49 to 60 free links, 2^49 states and more.
+- **Limits.** Z2 only. Floating point, not intervals: a rigorous threshold needs an interval margin. The superset of boundary data treats the outside signs of each plaquette independently, a conservative enlargement (the review checks that it reproduces the coefficient tanh(2β)/2 of the class ceiling). No cube blocks: a side-two cube has 49 to 60 free links, 2^49 states and more. A later exact rational check of one point is on the review branch (tip `ec8c7217`): at e^{2β} = 47/40, β ≈ 0.08063, where the single-link class-ceiling ratio exceeds one, it bounds the hereditary weighted plaquette ratio in W4F above by 59232565708/60000000000 < 1. It awaits its own independent review and is not used here.
 
 ### E7. Expected reach in SU(2) (heuristic)
 
@@ -202,7 +208,7 @@ All are standard library only and run on one core.
 
 So κ is the Rényi-2 entropy of the thermal state ρ₆ of the transfer matrix on the 12³ slice; the partition function includes every electric flux sector. With the ground state normalized to one and g(t) = Σ_{i≥1} e^{−tE_i}, κ ≈ 2g(6) to first order.
 - *An exact remark.* Rényi-2 ≤ von Neumann gives κ ≤ S(ρ₆) = ∫₆^∞ s Var_s(H) ds, because the ground state is unique on the finite box. This shows that κ is a thermal entropy; it does not give a practical bound.
-- The registered N22 measurement bounds κ only from below (κ ≥ 0.0019 under its statistical model).
+- The registered N22 measurement bounds κ only from below. The figure 0.0019 = −log 0.99809 first quoted here as "κ ≥ 0.0019 under its statistical model" is the transformed central value of the witness, not a lower endpoint; a lower bound from a registered upper confidence limit for E W is smaller (see the Codex review of N22c, N25 and N26).
 
 | method | what it would yield | cost | verdict |
 |---|---|---|---|
@@ -212,7 +218,9 @@ So κ is the Rényi-2 entropy of the thermal state ρ₆ of the transfer matrix 
 | Thermodynamic integration in β | κ = ∫₀^β N_p(D)(⟨p⟩_B − ⟨p⟩_D) dβ'. Estimate only. The per-configuration noise of the box actions is about 175, against a target error of 0.004: about 10¹⁰ configurations | about 10⁸ s per GPU at 1.8·10⁷ link updates per second | **infeasible**; estimate only in principle |
 | Interpolating the gluing (D cut against B⊗B cut) | Estimate only. The integrand runs from about −1.5·10⁴ to +1.5·10⁴ and integrates to −κ ≈ −10⁻² | relative precision 10⁻⁷ | **infeasible** |
 | Increments of the gluing, snake algorithm, Jarzynski switching | Estimate only. The intermediate gluings carry interfaces of area of order 12³ and cost O(10²) in log Z; with 1728 increments each must be known to about 10⁻⁴ | more than 10⁸ samples per increment | **infeasible in a day**; a research project |
-| Spectral-model estimate | κ̂ = 2 log(1 + ĝ(6)) − log(1 + ĝ(12)) from measured energies E(p) of the 0++, 2++, 0−+ glueballs and the three torelons with momenta, plus a model for unmeasured states. An estimate with a model error, **not an upper bound** | a few GPU-hours on one RTX device | **feasible in a day; estimate only** |
+| Spectral-model estimate | κ̂ = 2 log(1 + ĝ(6)) − log(1 + ĝ(12)) from measured energies E(p) of the 0++, 2++, 0−+ glueballs and the three torelons with momenta, plus a model for unmeasured states. An estimate with a model error, **not an upper bound**: a small κ cannot be certified from truncated or modeled states without an upper tail estimate | a few GPU-hours on one RTX device | **feasible in a day; estimate only** |
+
+The verdicts in this table are estimates for the listed implementations and resources, not impossibility theorems for every upper-bound method. For the purity-tail row, a known lower bound on individual excitation energies would also need multiplicities or a summable envelope to bound the omitted mass; the largest permitted relative mass at d = 1/45 is e^{1/90} − 1 ≈ 0.0112.
 
 **Heuristic count** (`ds1b-spectral-count-output.txt`; inputs are assumptions):
 - Inputs: a√σ = 2.05/6; m₀₊₊/√σ = 3.7 or 4.0, m₂₊₊/√σ = 5.5 (five states), m₀₋₊/√σ = 6.0 (glueball ratios from memory, unverified); torelon energy σL − π/(3L) = 1.314.
@@ -221,7 +229,8 @@ So κ is the Rényi-2 entropy of the thermal state ρ₆ of the transfer matrix 
   - With the free-lattice dispersion the momentum towers are cheaper and κ doubles.
   - With the three torelons (part of the periodic partition function) κ = 0.043–0.049 (continuum) or 0.105–0.116 (lattice).
 - My count gives torelons momentum along their own winding direction, which in the string picture needs excitation. Removing that factor (about 2.2) leaves about 0.03 with continuum dispersion.
-- So the heuristic range contains 1/45 = 0.0222. A measured spectrum would decide on which side G6 lies. This is why the spectral-model estimate is worth registering, even though it certifies nothing.
+- **Corrected count (review).** A straight winding torelon is invariant under translation along its loop, and for SU(2) the two orientations carry the same center charge, so the lowest winding band has three single-flux sectors and one state per transverse momentum, 3 × 12² states; the longitudinal tower is an excitation and is not part of that band. With E_T = 12(a√σ)² − π/36 = 1.31356687, continuum dispersion, the glueball masses above, 1728 momenta per scalar level and five states per momentum for the 2++, the exact log formula gives κ_model = 0.02928131 (m₀₊₊/√σ = 3.7; g(6) = 0.01474949) and 0.02388713 (4.0; g(6) = 0.01201594). Counting the lowest winding state with all three momentum axes gives 0.04795 and 0.04261, the source of the range 0.043–0.049 above. The numbers printed by `ds1b-spectral-count-output.txt` are the leading approximation 2g(6). I reproduced both corrected values from the review's statement of the model (an awk sum over the same states; arithmetic only).
+- So the heuristic range contains 1/45 = 0.0222; the corrected torelon count, 0.024–0.029, lies just above it, conditional on the assumed masses, dispersion and state content. No transfer-spectrum bound follows, and the comparison with the 0.013 of YM-R701 is a comparison of models, not a physical discrepancy. A measured spectrum would decide on which side G6 lies. This is why the spectral-model estimate is worth registering, even though it certifies nothing.
 
 **Sketch of its registration (design only, not run):**
 - **Box.** 12³ × 24 at β = 2.3235, with 12³ × 32 as a check of the time extent.
@@ -231,13 +240,24 @@ So κ is the Rényi-2 entropy of the thermal state ρ₆ of the transfer matrix 
 - **Fits.** Generalized eigenvalue problem; energies from plateaus with registered window rules.
 - **Estimate.** κ̂ from the measured states with E ≤ 2.5, plus two models for the rest (continuum and lattice dispersion above the measured momenta); the interval is the union of fit errors and both models.
 - **Classification.** ABOVE_1/45 if the interval lies above 1/45; BELOW_1/45 if it lies below; INCONCLUSIVE otherwise. BELOW_1/45 would not certify a seed.
-- **Consistency gate.** κ̂ ≥ 0.0019 (N22).
+- **Consistency gate.** κ̂ ≥ 0.0019 (N22). (As corrected above, 0.0019 is the transformed central value of the N22 witness, not a lower endpoint.)
 - **Prediction.** κ̂ in [0.02, 0.06], ABOVE_1/45.
 - **Second reducer.** Another model family refits the stored correlators blind.
 
+## Review corrections (December 19, 2026; Codex review `notes/YM-DS1r-hereditary-and-spectral-review.md`, branch `ym/YM-DS1r-codex-truncated-review`, review commit `edbb5727`, branch tip `ec8c7217` with a later supplement)
+
+Applied under packet R-COR (tracker name `claude-opus55-rcor`) after checking each point; none was rejected. The review accepts Proposition 1 (the weighted truncated minimizer argument, with a measurable kernel of optimal couplings or approximate minimizers), verifies the first-order count 18/n − 3/n², and checks the Z2 normalization of the class ceiling and of the line-field value artanh(1/6)/2.
+
+1. **Frozen-set closure** (Result 2, Corollary 2). Lemma 117(ii) needs the decay lemma for both P ∪ A and P ∪ B; the proof first named only P ∪ B. "𝒫_W2 closed under adding the set on which the second function lives (true for the patterns listed)" is withdrawn: closure of the rectangular patterns is not established for a general B or for the fine-offset touched sets of YM-W2. Corollary 2 now assumes the condition for every frozen set (DS_h^∀), or for an explicit list containing both additions. I checked that the alternating projection uses both maps.
+2. **Marking distances** (Corollary 3). With one fixed last-link marking in G116 (b = 2) the end-layer and collar distances become s − 7/2 and j − 1/2 (j ≥ 1) in place of s − 3/2 and j + 1/2; the review's repair, whose distance arithmetic I checked. The forest W4F still needs its gauge dictionary and locality. No averaged split improvement beyond YM-W2 follows without (F) and the summed (D).
+3. **Floating-point thresholds** (Result 5, Labels, E6). The Z2 thresholds need an interval margin for a rigorous claim, and the Z2 ceiling comparison is no evidence of an SU(2) threshold. The later exact one-point check on the review branch is mentioned in E6 and not used.
+4. **DS1b feasibility** (Result 8, Labels, DS1b table). The verdicts are feasibility estimates for the listed implementations and resources, not impossibility theorems; the spectral model is an estimate only.
+5. **Torelon count** (Result 8, DS1b heuristic count). The lowest winding torelon band has transverse momenta only (3 × 12² states). The review's exact-log single-particle model gives κ_model = 0.02928131 (m₀₊₊/√σ = 3.7) and 0.02388713 (4.0); I reproduced both. "Including the torelons gives 0.03–0.05 even after correcting their momentum count" is replaced, and the printed values are identified as the leading approximation 2g(6) with all three axes.
+6. **The N22 figure** (DS1b setting, registration sketch). κ ≥ 0.0019 was the transformed central value of the witness, not a lower endpoint.
+
 ## Not done / not checked
 
-- No reader of another model family for anything here. Proposition 1 and Corollaries 2 and 3 are sketches adapted from the source; measurability and existence are as in the source and were not rechecked.
+- Proposition 1 and Corollaries 2 and 3 were read by a Codex reviewer (above); they are sketches adapted from the source, and measurability and existence are as in the source (the review supplies the measurable selection). The full prototype transport solves have no independent reimplementation; the review's exact check covers one point.
 - The class 𝒫_W2 was not enumerated per cube, and the constants of YM-W2 were not recomputed with ε (E3 GAP).
 - Lemma 116 for a forest and the locality of the dictionary (YM-W4, E6 items 1 and 2) are needed before any W4F result is used for the block variables. Not addressed.
 - (F) and (D) of Theorem 114 at the same β: not addressed.
@@ -256,7 +276,7 @@ So κ is the Rényi-2 entropy of the thermal state ρ₆ of the transfer matrix 
 
 - **Done.** The condition, the implication with its gaps, the cost analysis, the Z2 prototype with addendum, the design registration (not run) and the DS1b feasibility table with a heuristic count.
 - **Next concrete steps, in order.**
-  1. A second reader for Proposition 1 and Corollary 2. The points to check are the truncation by frozen patterns and the closure of 𝒫_W2 under adding B.
+  1. Done by the Codex review (December 19): Proposition 1 accepted; the closure of 𝒫_W2 was not established, and Corollaries 2 and 3 now assume the hereditary condition DS_h^∀ and the shifted distances (see "Review corrections"). Remaining: an independent review of the exact one-point Z2 check on the review branch.
   2. The certified bound for SU(2) plaquette blocks of one, two and four free links in the W4F field domains (Stage A), starting from the source's Lemmas "tilt", "onesite" and "blockK" (`main.tex:2660–2788`).
   3. In parallel, the Z2 cube amplification by Monte Carlo, as a pilot of Stage B. It is cheap, and exact plaquette values exist to calibrate it.
 - **Why that order.** Step 2 is the only route to a certificate past 0.3161 that I can see. Step 3 says whether cubes are worth the much harder certification problem.
