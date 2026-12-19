@@ -1,0 +1,10 @@
+2026-12-19 15:30:02 UTC laptop fixture: exit 0 sha256 121e14217e6b3a13850c175549d3e41f0c0ac0ff4d57fa16be3aef4bbeaecfb2
+2026-12-19 15:30:02 UTC macmini CPU fixture: exit 0 sha256 1907dc9f6f1a5e4a22ec93c0037fba9bff622ac497c8ec1fe6a12f87af495aa9 (CPU reference 62a879dd)
+2026-12-19 15:30:29 UTC macmini: first launch failed (zsh did not word-split the stream specs; two junk files '-.log' and '-.exit', no stream ran); relaunched under bash: running: 8
+2026-12-19 15:30:36 UTC desktop fixture exit 0 sha256 121e14217e6b3a13850c175549d3e41f0c0ac0ff4d57fa16be3aef4bbeaecfb2
+2026-12-19 19:00:36 UTC desktop n27d-9270000005 exit 0
+2026-12-19 19:00:36 UTC desktop n27e-9270000006 exit 0
+2026-12-19 19:00:36 UTC desktop n27e-9270000007 exit 0
+macmini exit codes: 142 (SIGALRM from the 12600 s alarm) for all 8 streams
+laptop exit codes: 124 (timeout) for all 4 streams
+desktop: recorded exit 0 for all 3 streams, ending at 19:00:36 UTC, exactly 12600 s after the start; the stop was the timeout, the 0 is unexplained
