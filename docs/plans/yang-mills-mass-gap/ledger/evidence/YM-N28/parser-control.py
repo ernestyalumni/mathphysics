@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import math
 from pathlib import Path
 import sys
 
@@ -99,7 +98,7 @@ def main(scratch):
         base.require(seen == reference, "class schema mismatch")
         base.require(retained == N*BIN and report["retained_bins"] == N, "incorrect trailing trim")
         base.require(report["groups"][str(B)] == N//B, "incorrect largest group count")
-        analytic_mean = (intercept + offsets + FractionLikeHalf(N-1))/1000
+        analytic_mean = (intercept + offsets + (N-1)/2)/1000
         analytic_var = B*B*(N//B+1)/(12*10**6)
         close(mean, analytic_mean, "stream mean")
         close(var, analytic_var, "stream variance")
@@ -198,11 +197,6 @@ def main(scratch):
         "early_stop_complete_retained": retained,
         "integrity_failures": failures,
     }
-
-
-def FractionLikeHalf(integer):
-    # Dividing an integer by two is exact in binary for these small fixtures.
-    return integer/2
 
 
 if __name__ == "__main__":
