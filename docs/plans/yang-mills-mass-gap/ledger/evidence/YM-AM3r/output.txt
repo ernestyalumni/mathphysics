@@ -1,0 +1,11 @@
+A. Jacobian of g -> Vhat(g) (Theorem 441 (ii)): bounds 1/512 = 0.001953125, 3375/512 = 6.591796875
+  1e6 Haar-random configurations: min J = 0.121960003, max J = 3.338023115
+  all relative paths I: J = 0.001953125001 (1/512 = 0.001953125000); all -I: J = 6.591796873709 (3375/512 = 6.591796875000)
+  hill climb (1000 up, 1000 down, 400 steps): min J = 0.002380356, max J = 6.515580140
+B. contraction |A(g) - A(g')| <= (7/8) delta(g, g') (Theorem 441 (i))
+  1e6 random pairs: max ratio 0.573941509; nearby pairs: max ratio 0.591858746; at all-I paths: 0.874999999 (7/8 = 0.875)
+C. uniqueness of the fiber: fixed point of g -> c exp(-A(g))
+  1000 targets x 20 starts: max spread of limits 3.00e-16, max |Vhat(g*) - c| 4.17e-16
+D. exact arithmetic of Section 3
+  2C/ell = 6748/13500 = 0.499852; total bound 0.749852 < 0.75
+checks 11 failures 0
