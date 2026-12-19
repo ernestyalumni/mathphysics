@@ -61,19 +61,19 @@ $$
 $$
 All translated cube updates are included; prescribed coordinates are never resampled. The projections are the actual compact conditional kernels.
 
-For a local target support $T$, set $w_i=e^{-\eta d(i,T)}$ on the free cells and $V_w=\sum_iw_i$. Consider a pair of copies $(X_s,Y_s)$ started independently with law $\mu_c$, and thereafter use common Poisson cube update times. At a cube update, couple the two conditional kernels as follows. Call a cube **eligible** if the deterministic fixed coarse field is good throughout the fixed enlargement needed for Sections 1 and 2, including the reset neighborhoods for the relevant exterior collar cells at the smaller threshold $b_1$. For an eligible cube call its pair of exteriors good if all their free cells in this collar have $w_i$-energy at most $b_1^2$ (use the chart energy coordinate of LEM8u here, as distinct from the weights $w_i$ in the metric). All common prescribed values are already sufficiently small.
+For a local target support $T$, set $\omega_i=e^{-\eta d(i,T)}$ on the free cells and $V_\omega=\sum_i\omega_i$. Consider a pair of copies $(X_s,Y_s)$ started independently with law $\mu_c$, and thereafter use common Poisson cube update times. At a cube update, couple the two conditional kernels as follows. Call a cube **eligible** if the deterministic fixed coarse field is good throughout the fixed enlargement needed for Sections 1 and 2, including the reset neighborhoods for the relevant exterior collar cells at the smaller threshold $b_1$. For an eligible cube call its pair of exteriors good if all their free cells in this collar have $w_i$-energy at most $b_1^2$ (use the chart energy coordinate of LEM8u here, as distinct from the weights $w_i$ in the metric). All common prescribed values are already sufficiently small.
 
 On a good pair of exteriors telescope changes at their discrepant cells one at a time within the fixed influence range of $B$. Every intermediate exterior is assembled from the two good exteriors and common prescribed values. Thus the restricted response applies at every step. A weighted Hamming coupling of these cube laws has expected weighted inside discrepancy at most
 $$
  2 C_g \sum_{j\notin B:\ d(j,B)\le R}
-                w_j\mathbf1_{X_j\ne Y_j}.
+                \omega_j\mathbf1_{X_j\ne Y_j}.
 $$
-This follows by the transport triangle inequality and the weight ratio bound preceding (3). One may use measurable approximate couplings and send their errors to zero as in the hereditary comparison proofs. If the exteriors are exceptional, couple arbitrarily, with expected weighted inside cost at most $\sum_{i\in B}w_i$. In both cases each marginal update is exactly its own actual heat-bath kernel, so $X_s$ and $Y_s$ each retain the stationary law $\mu_c$ separately for all times. Their joint disagreement configuration need not be stationary or independent.
+This follows by the transport triangle inequality and the weight ratio bound preceding (3). One may use measurable approximate couplings and send their errors to zero as in the hereditary comparison proofs. If the exteriors are exceptional, couple arbitrarily, with expected weighted inside cost at most $\sum_{i\in B}\omega_i$. In both cases each marginal update is exactly its own actual heat-bath kernel, so $X_s$ and $Y_s$ each retain the stationary law $\mu_c$ separately for all times. Their joint disagreement configuration need not be stationary or independent.
 
-Put $D_s=\sum_iw_i\mathbf1_{X_s(i)\ne Y_s(i)}$. Every cube update removes the old inside part of this cost. Summing these losses over the $\ell^{-4}$-normalized translates removes precisely the total old $D_s$, since every free cell belongs to $\ell^4$ cubes. The good response bound summed over all cubes is at most $\alpha_g D_s$ by (3). The exceptional addition is at most
+Put $D_s=\sum_i\omega_i\mathbf1_{X_s(i)\ne Y_s(i)}$. Every cube update removes the old inside part of this cost. Summing these losses over the $\ell^{-4}$-normalized translates removes precisely the total old $D_s$, since every free cell belongs to $\ell^4$ cubes. The good response bound summed over all cubes is at most $\alpha_g D_s$ by (3). The exceptional addition is at most
 $$
  \ell^{-4}\sum_B\mathbf1_{\rm exceptional(B)}
-                                  \sum_{i\in B\text{ free}} w_i.       \tag{4}
+                                  \sum_{i\in B\text{ free}}\omega_i.       \tag{4}
 $$
 
 Now use stationarity of each marginal, rather than attempting an estimate uniform in these exceptional exteriors. At each eligible cube the probability that either exterior has a cell of its collar outside the smaller threshold $b_1$ is bounded by a union bound using the true conditional tail at that threshold. Additional fixed pins, if present, are within $b_2$. Thus for all times
@@ -83,22 +83,22 @@ $$
 $$
 There is no assumed independence between the two copies, the discrepancy process and the failure event. For an ineligible coarse cube pay probability one. Write its deterministic charge as
 $$
- E_c(T)=\ell^{-4}\sum_{B\ {\rm ineligible}}\sum_{i\in B\text{ free}} w_i .
+ E_c(T)=\ell^{-4}\sum_{B\ {\rm ineligible}}\sum_{i\in B\text{ free}}\omega_i .
 $$
 Taking expectations in (4) and using the exact translate count yields
 $$
  \frac d{ds}\mathbb E D_s\le
-   -(1-\alpha_g)\mathbb E D_s+\delta_\beta V_w+E_c(T).
+   -(1-\alpha_g)\mathbb E D_s+\delta_\beta V_\omega+E_c(T).
 $$
-The coupled jump process is a finite-rate Poisson-update process on each fitting finite torus, and the bounded Hamming cost admits this generator expectation inequality. Since $D_0\le V_w$ and (3) holds,
+The coupled jump process is a finite-rate Poisson-update process on each fitting finite torus, and the bounded Hamming cost admits this generator expectation inequality. Since $D_0\le V_\omega$ and (3) holds,
 $$
- \boxed{\mathbb E D_s\le e^{-s/2}V_w+2\delta_\beta V_w+2 E_c(T).}        \tag{5}
+ \boxed{\mathbb E D_s\le e^{-s/2}V_\omega+2\delta_\beta V_\omega+2 E_c(T).}        \tag{5}
 $$
 The exceptional charge is additive, rather than a claimed small supremum column ratio on bad exteriors.
 
 If the fixed coarse patch of radius $L_g$ around $T$ has all the necessary good reference faces, every cube intersecting the smaller region of radius $L_g-\ell-C_R'$ is eligible, for a fixed enlarged geometry radius $C_R'$. Thus for a target inside a box of side $m$, periodic shell summation gives
 $$
- V_w\le C(m+\eta^{-1})^4,\qquad
+ V_\omega\le C(m+\eta^{-1})^4,\qquad
  E_c(T)\le C(m+\eta^{-1})^4
                   e^{-\eta(L_g-\ell-C_R')/2}                  \tag{6}
 $$
@@ -118,7 +118,7 @@ $$
 The first inequality is conditional Jensen on the coupled process given its two initial states; each marginal has the correct semigroup even conditionally on that pair. Equation (5) proves the actual local variance bound
 $$
  \boxed{\operatorname{Var}_{\mu_c}(e^{-sA}f)
- \le \tfrac12 O_f^2[e^{-s/2}V_w+2\delta_\beta V_w+2E_c(T)].}        \tag{7}
+ \le \tfrac12 O_f^2[e^{-s/2}V_\omega+2\delta_\beta V_\omega+2E_c(T)].}        \tag{7}
 $$
 This statement requires bounded local $f$ rather than a Poincare inequality for all functions. It pays the random failure information through the stationary marginal tail and the locality of the weighted error. For the random coarse field, restrict to the stated local eligibility event and use the trivial variance bound $O_f^2/4$ on its complement, paying its actual probability explicitly.
 
@@ -133,11 +133,11 @@ $$
  \begin{aligned}
  |\operatorname{Cov}_{\mu_c}(f,g)|
  \le\;& O_f\sqrt{\operatorname{Var}(g)/2}
-            \sqrt{e^{-s/2}V_w+2\delta_\beta V_w+2E_c(T)}\\
+            \sqrt{e^{-s/2}V_\omega+2\delta_\beta V_\omega+2E_c(T)}\\
  &+s,s_f O_f O_g e^{-\eta_0 d_*+Qs}.
  \end{aligned}                                                   \tag{8}
 $$
-Choose $s=\eta_0 d_*/(2\max(1,Q))$. This gives a uniform exponential rate in cube-distance units plus the explicit local failure and ineligible-coarse-patch error. For support sizes polynomial in $\beta_W$, the factor $V_w$ and $\ell$ are polynomial in $\beta_W$, the stationary boundary charge decays exponentially, and the deterministic coarse tail in (6) can be made exponential by a patch radius of order $\beta_W/\eta$ beyond the support. These are actual bounded-local estimates on the compact fiber including its random failures.
+Choose $s=\eta_0 d_*/(2\max(1,Q))$. This gives a uniform exponential rate in cube-distance units plus the explicit local failure and ineligible-coarse-patch error. For support sizes polynomial in $\beta_W$, the factor $V_\omega$ and $\ell$ are polynomial in $\beta_W$, the stationary boundary charge decays exponentially, and the deterministic coarse tail in (6) can be made exponential by a patch radius of order $\beta_W/\eta$ beyond the support. These are actual bounded-local estimates on the compact fiber including its random failures.
 
 ### 4. Transferable criterion and remaining distinction
 
