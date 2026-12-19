@@ -9,3 +9,5 @@ Method:
 4. Report dimensions, null elimination counts, maximum fixed-point kernel width, SPD dominance margins (scaled rational), every pass/fail, and source digest. Controls check known 2D values and deliberately request tighter wrong upper r=0.67 at d4 offset3 j0 (should not pass). This last case may be excluded from the Cholesky proof when it fails. No Wilson or all-size limit claim.
 
 One CPU core, single-thread NumPy BLAS, peak <250 MB, no GPU. Queue for available Mac CPU or laptop/desktop after N27S releases; monitor before claim. Time limit 30 minutes. The method is exact but an independent model-family review of arithmetic and quotient remains required.
+
+Schedule amendment (before running any directed check): the desktop monitor at 16:05 UTC shows 5.7 GB available, negligible I/O pressure and 12 logical threads with about 59% average busy. The supplement retains its GPU and three CPU streams. Use one nice-19 desktop CPU with one BLAS thread and the registered 30-minute cap; release after completion. This is a scheduling amendment only; all mathematical targets and code remain frozen.
