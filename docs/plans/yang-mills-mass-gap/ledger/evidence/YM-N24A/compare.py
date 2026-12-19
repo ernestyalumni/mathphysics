@@ -61,6 +61,7 @@ class Producer:
         self.traces = {}
         self.ratios = {}
         self.allocations = {}
+        self.skips = {}
         for row in rows:
             kind = row["type"]
             if kind in {"header", "initial", "decision"}:
@@ -81,7 +82,9 @@ class Producer:
                 insert_unique(self.ratios, row["case"], row)
             elif kind == "allocation":
                 insert_unique(self.allocations, row["case"], row)
-            elif kind != "skip":
+            elif kind == "skip":
+                insert_unique(self.skips, row["case"], row)
+            else:
                 raise ValueError(f"unknown record type {kind}")
         if not self.singleton["decision"]["pass"]:
             raise ValueError("producer decision failed")
@@ -100,6 +103,9 @@ class Producer:
         expected = {"v", "h"}
         if not (self.full and self.ell == 2):
             expected |= {"vh", "hv"}
+        wanted_skips = {"v-alternate", "h-alternate"} if self.full and self.ell == 2 else set()
+        if set(self.skips) != wanted_skips:
+            raise ValueError("skipped cases differ from registration")
         if set(self.merges) != expected or set(self.ratios) != expected:
             raise ValueError("merge or ratio records do not cover expected cases")
         if set(self.allocations) != expected or set(self.multiplets) != expected:
@@ -142,11 +148,13 @@ class Checks:
 
     def result(self):
         bad = [dict(name=n, error=x, tolerance=t) for n, x, t, ok in self.records if not ok]
+        scaled = [abs(x)/t for _, x, t, _ in self.records if t > 0]
+        exact_failures = [name for name, x, t, ok in self.records if t == 0 and not ok]
         return {
             "checks": len(self.records),
             "failures": bad,
-            "max_scaled_error": max(abs(x)/t if t>0 else (0.0 if x==0 else math.inf)
-                                    for _, x, t, _ in self.records),
+            "exact_failures": exact_failures,
+            "max_scaled_error": max(scaled, default=0.0),
             "pass": not bad,
         }
 
