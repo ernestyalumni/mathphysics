@@ -1,0 +1,16 @@
+d=2 k=0 j=0 marks=8 rank=7 rho2=0.500000000000 min=-1.140e-15 Smin=1.464e-01 Qmin=2.903e-01 Snull=6.245e-17 Qnull=1.283e-15 residual=2.887e-15
+d=2 k=0 j=1 marks=4 rank=3 rho2=0.000000000000 min=-1.494e-15 Smin=5.000e-01 Qmin=5.075e-01 Snull=6.765e-17 Qnull=1.146e-15 residual=3.331e-15
+d=2 k=1 j=0 marks=10 rank=8 rho2=0.750000000000 min=-1.271e-16 Smin=1.170e-01 Qmin=2.903e-01 Snull=1.190e-16 Qnull=1.283e-15 residual=2.887e-15
+d=2 k=1 j=1 marks=3 rank=3 rho2=0.000000000000 min=-4.765e-15 Smin=1.464e-01 Qmin=2.026e-01 Snull=0.000e+00 Qnull=1.179e-15 residual=2.442e-15
+d=2 k=2 j=0 marks=12 rank=8 rho2=0.732460949195 min=-8.440e-16 Smin=2.500e-01 Qmin=2.903e-01 Snull=4.100e-16 Qnull=1.283e-15 residual=2.887e-15
+d=2 k=2 j=1 marks=2 rank=2 rho2=0.000000000000 min=1.115e-15 Smin=2.500e-01 Qmin=3.287e-01 Snull=0.000e+00 Qnull=3.593e-15 residual=1.902e-15
+d=4 k=0 j=0 marks=64 rank=63 rho2=0.507888381019 min=6.877e-03 Smin=2.992e-01 Qmin=5.820e-01 Snull=7.691e-16 Qnull=7.894e-15 residual=6.606e-15
+d=4 k=0 j=1 marks=8 rank=7 rho2=0.045920875790 min=1.073e-02 Smin=2.192e+00 Qmin=6.389e-01 Snull=3.135e-15 Qnull=7.624e-15 residual=6.342e-15
+d=4 k=1 j=0 marks=72 rank=70 rho2=0.663626016722 min=6.512e-03 Smin=2.881e-01 Qmin=5.820e-01 Snull=1.640e-15 Qnull=7.894e-15 residual=6.606e-15
+d=4 k=1 j=1 marks=7 rank=7 rho2=0.047126532165 min=1.077e-02 Smin=2.991e-01 Qmin=3.192e-01 Snull=0.000e+00 Qnull=7.193e-15 residual=5.884e-15
+d=4 k=2 j=0 marks=80 rank=76 rho2=0.672504433127 min=6.446e-03 Smin=2.755e-01 Qmin=5.820e-01 Snull=2.549e-15 Qnull=7.894e-15 residual=6.606e-15
+d=4 k=2 j=1 marks=6 rank=6 rho2=0.046276813912 min=1.064e-02 Smin=5.851e-01 Qmin=5.338e-01 Snull=0.000e+00 Qnull=7.168e-15 residual=5.107e-15
+d=4 k=3 j=0 marks=88 rank=80 rho2=0.682217568492 min=6.462e-03 Smin=2.646e-01 Qmin=5.820e-01 Snull=2.635e-15 Qnull=7.894e-15 residual=6.606e-15
+d=4 k=3 j=1 marks=5 rank=5 rho2=0.045929282778 min=1.066e-02 Smin=8.528e-01 Qmin=6.444e-01 Snull=0.000e+00 Qnull=6.598e-15 residual=5.329e-15
+d=4 k=4 j=0 marks=96 rank=80 rho2=0.662479779419 min=6.471e-03 Smin=1.484e+00 Qmin=5.820e-01 Snull=2.922e-15 Qnull=7.894e-15 residual=6.606e-15
+d=4 k=4 j=1 marks=4 rank=4 rho2=0.029085234138 min=1.061e-02 Smin=1.096e+00 Qmin=6.628e-01 Snull=0.000e+00 Qnull=6.307e-15 residual=4.663e-15
