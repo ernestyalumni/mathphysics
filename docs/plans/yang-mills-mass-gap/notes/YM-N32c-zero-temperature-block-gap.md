@@ -1,0 +1,17 @@
+# YM-N32c — Zero-temperature block-gap control on the physical gauge quotient
+
+## Candidate theorem
+
+On a finite Z2 gauge quotient with defect count d(x), let P_v(r) be the exact conditional resampling projection for a positive block and probability proportional to r^d(x). In the ordinary unweighted Euclidean basis after conjugating by the square root of probability, each coset block of P_v has rank one with unit vector whose coordinates are proportional to r^(d(x)/2). As r decreases to zero, this converges to the normalized constant vector on the minimal-defect states of that coset and zero elsewhere.
+
+Form a graph of physical states with an equality edge between two states whenever both minimize d on some common update coset. Mark a state downhill if it is not minimal in at least one update coset. Let components be taken in the equality graph, including isolated vertices. Call a component closed when it contains no downhill state. Then
+
+    dim ker lim_(r->0) sum_v (I-P_v(r)) = number of closed components. (1)
+
+Indeed each limit I-P_v is an orthogonal projection. A vector in the intersection of nullspaces must vanish at every nonminimal state and be constant over each coset's minimum set. Thus it is constant on equality components and zero on any component containing a marked state. Conversely a constant vector on a closed component is invariant under every minimal-coset projection. Finitely many coordinates give entrywise and operator-norm convergence. If there are multiple closed components, the strictly positive finite-temperature gap tends to zero as r->0 by ordered eigenvalue continuity. At r>0 the full chain is irreducible since the union of all blocks includes every original link; thus its only zero mode is constant.
+
+For a closed component C at defect d_C>0, every update coset meeting C has minimal members exactly in C; otherwise an equality edge would leave C. All possible resampling exits have defect at least d_C+1. For fixed finite geometry the flow out of C is at most const*r*Prob(C), so the indicator Rayleigh ratio is O(r). The probability Prob(C) is asymptotic to |C|r^d_C divided by the ground multiplicity. In a weak inequality with defect coefficient epsilon multiplying total block oscillation sum, a defect epsilon=o(r^d_C) cannot hide this witness while keeping a uniform positive weak constant. This argument concerns the registered discrete group and fixed finite open geometry. It does not imply a corresponding defect trap in continuous SU(2) or in physical-scale blocks.
+
+## Frozen test
+
+On the N32 open unit cubes in dimensions 2,3,4, enumerate minimum sets in every block coset using independent quotient algorithms. For each coset mark all downhill members; connect all minimal members by a star or union-find. Report the energy/count distribution of closed components, count of downhill states and components, and Haar checks from N32. Predictions: the vacuum state is a singleton closed component for each dimension; the two-dimensional cube has exactly one closed component (any nonvacuum can toggle one edge and reach the vacuum). No prediction about additional components in dimensions 3 and 4 is made before enumeration. For 3D/4D the existence and energies of additional closed components are the outcomes of interest. Freeze an independent cross-family enumeration before seeing these outputs, and compare exact results. This is a limiting matrix rank control, not an extrapolation from a near-zero computed eigensolver eigenvalue.
