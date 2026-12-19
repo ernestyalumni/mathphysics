@@ -48,3 +48,7 @@ At beta=0, D_2=1/2 and D_3=3/4, Z variance=6/4, yielding R=3. N34 gives the lead
 ## 4. Claim boundary
 
 The sole scalar quotient (1) is an upper variational bound on the full auxiliary block-generator gap of one open 3D cube. It is exact at any finite coupling, without a spin cutoff in its infinite series, but a truncated numerical evaluation needs explicit numerical control. It does not estimate a Wilson temporal transfer eigenvalue, a physical-size weak variance constant, or the continuum mass. This method is a disk character integration application familiar from two-dimensional lattice gauge theory, with the cube-specific block update and conditional variance ratio as the target calculation. Check source priority before a paper claim.
+
+## Literature
+
+For established antecedents on two-dimensional Haar character expansions and tensor contractions, see M. Fukuma, D. Kadoh and N. Matsumoto, *Tensor network approach to 2D Yang-Mills theories*, arXiv:2107.14149, Sections 2.2 and Appendix C (PTEP 2021, 123B03). Their group-theoretic tensor reduction concerns 2D partition functions. The present finite-cube formula uses the standard disk/sphere character construction and differentiates the actual conditional partition for a specified outgoing-link auxiliary update. No priority claim for character convolution or the general 2D exact solution is made.
