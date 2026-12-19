@@ -1,4 +1,4 @@
-# YM-LEM8m — Summed exterior information in the nonlinear convex curvature tower
+# YM-LEM8n — Summed exterior information in the nonlinear convex curvature tower
 
 ## Proposed result
 
