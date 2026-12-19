@@ -59,4 +59,11 @@ N>=S+2j-1+8j/(.19)^2 .
 
 They imply C_F<=1.1, rho_bar<=.01+.19=.20, and eta²<=.20²*1.1*18=.792<.9². Thus the exact split condition rho_bar²+eta<1 follows. The row ratio in (1) is decreasing in N, so these three requirements can be satisfied by taking a finite threshold and enlarging it as needed for the fitting geometry/source cube choices. Nothing is assumed about a running coupling.
 
-This exact size calculation is registered separately before execution. It should materially tighten the earlier conservative sizes for the .32 universal/.37 W4F proposed certificates. The new primary DS4 coefficient proofs and arithmetic still require independent-family audit.
+The exact size calculation (registration 562ebf3cf, code 864a28c89, output ledger/evidence/YM-DS4/output-sharp-sizes.txt) gives the following sufficient even cube sides at the same conservative endpoint constants of DS4c:
+
+| Endpoint | ell | Near radius r0 | Layer restart s_* | Deficit S | j | Certified sufficient N |
+|---|---:|---:|---:|---:|---:|---:|
+| universal .32 | .005 | 1153 | 2219 | 2620 | 2077 | 467052 |
+| W4F .37 | .012 | 488 | 862 | 1029.667 | 875 | 196686 |
+
+All checks and registered predictions passed. At these sizes the exact bounds give C_F<=1.005 and 1.010 respectively, R/N^4<16.195 and delta<.0361 at both. With epsilon_c<=.01 and eta<.9, the split criterion is satisfied conservatively. These are sufficient theoretical sizes conditional on the proposed DS4 coefficient proofs, not measured optimal thresholds or practical lattice simulation volumes. The near-radius and layer-constant reductions explain the difference from the very loose earlier billion-scale to quadrillion-scale bounds. The new primary DS4 coefficient proofs and arithmetic still require independent-family audit.

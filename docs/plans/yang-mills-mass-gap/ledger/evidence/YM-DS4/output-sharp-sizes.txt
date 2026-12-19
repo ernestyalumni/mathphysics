@@ -1,0 +1,4 @@
+universal-refined .32 ell 0.005 near radius 1153 layer restart 2219 deficit 2620.0 j 2077 certified even N 467052
+Cf upper 1.0049899829553939 R/N^4 upper 16.19334482177876 delta upper 0.03609984379039669 epsilon<=.01, eta<.9
+W4F-refined .37 ell 0.012 near radius 488 layer restart 862 deficit 1029.6666666666667 j 875 certified even N 196686
+Cf upper 1.0096847411341248 R/N^4 upper 16.194067115739905 delta upper 0.036099717734588 epsilon<=.01, eta<.9
