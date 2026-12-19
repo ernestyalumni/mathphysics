@@ -181,6 +181,40 @@ fn shift(y: [usize; 4], mu: usize) -> [usize; 4] {
     z
 }
 
+/// classes "x0x1x2x3:mu" related by a permutation of the four axes
+fn axis_related(a: &str, b: &str) -> bool {
+    let pa: Vec<usize> = a[..4].chars().map(|c| if c == '1' { 1 } else { 0 }).collect();
+    let pb: Vec<usize> = b[..4].chars().map(|c| if c == '1' { 1 } else { 0 }).collect();
+    let ma: usize = a[5..].parse().unwrap();
+    let mb: usize = b[5..].parse().unwrap();
+    let mut perm = [0usize, 1, 2, 3];
+    // all 24 permutations by Heap's algorithm on a small stack
+    fn heap(k: usize, perm: &mut [usize; 4], out: &mut Vec<[usize; 4]>) {
+        if k == 1 {
+            out.push(*perm);
+            return;
+        }
+        for i in 0..k {
+            heap(k - 1, perm, out);
+            if k % 2 == 0 {
+                perm.swap(i, k - 1);
+            } else {
+                perm.swap(0, k - 1);
+            }
+        }
+    }
+    let mut all = Vec::new();
+    heap(4, &mut perm, &mut all);
+    all.iter().any(|s| {
+        // new coordinate s[q] carries old coordinate q
+        let mut nb = [0usize; 4];
+        for q in 0..4 {
+            nb[s[q]] = pa[q];
+        }
+        nb.iter().zip(pb.iter()).all(|(x, y)| x == y) && s[ma] == mb
+    })
+}
+
 /// K_{i,j} by solving (I - C(J - I)) x = s e_i on the remaining sites
 fn k_solve(s: f64, c: f64, tt: f64, w: &[f64], i: usize, j: usize) -> f64 {
     let rem: Vec<usize> = (0..w.len()).filter(|&h| h != j).collect();
@@ -349,6 +383,7 @@ fn part_c(t: &mut Tally) {
             let (s, c) = params(beta);
             let tt = beta / 4.0;
             let mut best = (0.0f64, String::new());
+            let mut at_reviewed = f64::NAN;
             for row in &rows {
                 let wk = if weighted { row.wk } else { 1.0 };
                 let mut sum = 0.0;
@@ -381,6 +416,9 @@ fn part_c(t: &mut Tally) {
                     sum += top;
                 }
                 let ratio = sum / (6.0 * wk);
+                if row.cls == worst_cls {
+                    at_reviewed = ratio;
+                }
                 if ratio > best.0 {
                     best = (ratio, row.cls.clone());
                 }
@@ -400,6 +438,14 @@ fn part_c(t: &mut Tally) {
                 value < 1.0
             );
             t.check(rel < 1e-9 && best.1 == worst_cls && (best.0 < 1.0) == (value < 1.0), "row agreement");
+            // addendum A: tie at the reviewed class, and an axis permutation between the classes
+            let tie = ((at_reviewed - best.0) / best.0).abs();
+            let perm_related = axis_related(&best.1, worst_cls);
+            println!(
+                "    addendum A: my ratio at the reviewed class {:.15} (gap to my maximum {:.2e}); classes related by an axis permutation: {}",
+                at_reviewed, tie, perm_related
+            );
+            t.check(tie < 1e-12 && perm_related, "addendum A tie");
         }
     }
 }
