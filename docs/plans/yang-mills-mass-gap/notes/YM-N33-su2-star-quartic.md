@@ -36,7 +36,7 @@ At the root after quotienting by common multiplication there are six positive qu
 
 ## 3. Root normalized conditional partition
 
-Define A(beta) as the Haar integral of exp(-cost) in (1) at the root, divided by the value of the Boltzmann density at its maximum. Equation (1) already measures that relative cost. Invariance under simultaneous quaternion multiplication allows fixing q_3=1 and integrating the other three independent Haar quaternions. The unique relative minimum and the exact form (2) give a degenerate Laplace expansion. Write q_1=exp(y+x), q_2=exp(y-x), q_4=exp z. With x=beta^-1/4 X, y=beta^-1/2 Y, z=beta^-1/2 Z, the exponent tends to
+Define A(beta) as the root conditional partition divided by the maximum unnormalized conditional density. Equivalently, it is the Haar integral of exp(-cost) with the relative cost in (1). Invariance under simultaneous quaternion multiplication allows fixing q_3=1 and integrating the other three independent Haar quaternions. The unique relative minimum and the exact form (2) give a degenerate Laplace expansion. Write q_1=exp(y+x), q_2=exp(y-x), q_4=exp z. With x=beta^-1/4 X, y=beta^-1/2 Y, z=beta^-1/2 Z, the exponent tends to
 
     (|X|^4 + |2Y-Z|^2 + 2|Z|^2)/2.
 
