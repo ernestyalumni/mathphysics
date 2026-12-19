@@ -1,4 +1,4 @@
-# YM-LEM8h — A compact projected-fiber good chart with size-independent curvature bounds
+# YM-LEM8j — A compact projected-fiber good chart with size-independent curvature bounds
 
 ## Proposed result
 
