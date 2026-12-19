@@ -19,3 +19,7 @@ D. **The closed form.** For random positive weights, $m=2,3,4$ and every $i\ne j
 Agreement in C: my worst row equals the reviewed value to a relative $10^{-9}$ (the reviewed rows are rounded up per block at $10^{-12}$; mine are not rounded), the same worst class, and the same pass/fail at each point. D: agreement to $10^{-12}$ relative. A: every series value on the safe side of the bound used. B: $\alpha<1$.
 
 Predictions: all pass. A: true $\lambda_{\min}$ at $\kappa=1.44$ about $0.21$, true $\lVert D^3g\rVert$ about $0.06$–$0.09$, $A(1.2)$ about $0.27$. C: G116 0.24 unit 0.993961, weighted 0.943229; G116 0.25 weighted 0.988455; W4F 0.31 weighted 0.989401; W4F 0.315 weighted above one.
+
+## Addendum A (after the first run, before any change of the program)
+
+The first run (`output.txt`) failed the registered criterion "same worst class" three times, all in G116 (unit at 0.24 and 0.25, weighted at 0.24), with the values equal to $6\times10^{-16}$–$7\times10^{-12}$ relative. G116 is invariant under the permutations of the four axes, which permute the classes; I expect exact ties between classes in the same orbit, broken differently by the two programs' summation order. Added check, run once after this addendum is committed: for each of the ten points, my row ratio at the reviewed worst class equals my maximum to $10^{-12}$ relative, and the two classes are related by a permutation of the axes (applied to the site bits and the direction). Prediction: both hold at all three failures. Output in `output-addendum.txt`; `output.txt` is kept as it is.

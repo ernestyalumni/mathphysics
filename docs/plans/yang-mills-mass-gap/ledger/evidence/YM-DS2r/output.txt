@@ -1,0 +1,31 @@
+A. source vMF constants against Bessel series
+  Riccati A' vs difference: max gap 1.04e-10; A'' vs difference: max gap 8.27e-11
+  ball 1.44: min Hess eigenvalue 0.196905 (used >= 0.19), max D3 norm 0.060177 (used <= 0.1); A(1.2) = 0.283478 (used <= 0.285)
+  beta 0.240: series lambda_min 0.196905 >= bound 0.196075; A(5b) 0.283478 <= 0.283614; D3 0.060177 <= 0.094904
+  beta 0.250: series lambda_min 0.193277 >= bound 0.192312; A(5b) 0.293955 <= 0.294118; D3 0.060725 <= 0.096775
+  beta 0.300: series lambda_min 0.174881 >= bound 0.173020; A(5b) 0.344144 <= 0.344503; D3 0.061512 <= 0.103712
+  beta 0.310: series lambda_min 0.171206 >= bound 0.169119; A(5b) 0.353732 <= 0.354143; D3 0.061512 <= 0.104656
+  beta 0.315: series lambda_min 0.169375 >= bound 0.167168; A(5b) 0.358468 <= 0.358908; D3 0.061512 <= 0.105077
+B. universal point beta = 6/25
+  rounded constants: s = 0.2505011209 C = 0.0194422649 alpha = 0.994586297746
+  series constants: s = 0.2504424395 C = 0.0184274040 alpha = 0.992257820745
+D. closed form of K_(i,j) against the linear solve
+  max relative gap 6.43e-16
+C. period-two rows, linear solve, side eight
+  distinct partners 18, incidences (partner, plaquette without k) 90
+  G116: free classes 60, free-partner histogram {15: 16, 17: 12, 18: 32}, incidences 3792
+  G116 beta 0.2400 unit: worst row 0.993960649521 at 1110:3 ; reviewed 0.993960649526 at 0111:0 ; rel. gap 4.91e-12 ; pass true / reviewed true
+  FAIL row agreement
+  G116 beta 0.2400 weighted: worst row 0.943229324838 at 1000:0 ; reviewed 0.943229324838 at 0001:3 ; rel. gap 5.89e-16 ; pass true / reviewed true
+  FAIL row agreement
+  G116 beta 0.2500 unit: worst row 1.041820013498 at 1110:3 ; reviewed 1.041820013505 at 0111:0 ; rel. gap 6.52e-12 ; pass false / reviewed false
+  FAIL row agreement
+  G116 beta 0.2500 weighted: worst row 0.988454627838 at 0001:3 ; reviewed 0.988454627838 at 0001:3 ; rel. gap 1.24e-15 ; pass true / reviewed true
+  W4F: free classes 49, free-partner histogram {10: 1, 11: 6, 12: 5, 13: 13, 14: 11, 15: 13}, incidences 2604
+  W4F beta 0.3000 unit: worst row 1.054028022277 at 0111:3 ; reviewed 1.054028022285 at 0111:3 ; rel. gap 8.19e-12 ; pass false / reviewed false
+  W4F beta 0.3000 weighted: worst row 0.951792039453 at 0100:1 ; reviewed 0.951792039453 at 0100:1 ; rel. gap 7.00e-16 ; pass true / reviewed true
+  W4F beta 0.3100 unit: worst row 1.095489380208 at 0111:3 ; reviewed 1.095489380213 at 0111:3 ; rel. gap 3.92e-12 ; pass false / reviewed false
+  W4F beta 0.3100 weighted: worst row 0.989400680247 at 0100:1 ; reviewed 0.989400680247 at 0100:1 ; rel. gap 7.85e-16 ; pass true / reviewed true
+  W4F beta 0.3150 unit: worst row 1.116449396047 at 0111:3 ; reviewed 1.116449396049 at 0111:3 ; rel. gap 1.54e-12 ; pass false / reviewed false
+  W4F beta 0.3150 weighted: worst row 1.008418974182 at 0100:1 ; reviewed 1.008418974182 at 0100:1 ; rel. gap 2.20e-16 ; pass false / reviewed false
+checks 26 failures 3
