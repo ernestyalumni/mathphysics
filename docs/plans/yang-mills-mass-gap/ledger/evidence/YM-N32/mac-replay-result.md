@@ -1,0 +1,1 @@
+ARM64 Mac mini exact replay completed December 19, 2026. Source hashes matched both frozen desktop readers, and all four complete JSON reports matched the desktop values exactly. One niced CPU released. No GPU and no new independent model-family claim.
