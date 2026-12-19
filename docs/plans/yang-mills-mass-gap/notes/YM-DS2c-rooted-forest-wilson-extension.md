@@ -2,9 +2,9 @@
 
 ## Result
 
-Assume the coefficient proof of YM-DS2 (e55f7c0c2) and the truncated comparison and split proof of YM-DS2b (9b4ddc422). The W4F period-two forest of W4 E4 can be used for the actual fine Wilson law and its factor-two straight-path block variables. The (F), (D), (L) and screening estimates, and hence the averaged split at sufficiently large fitting cubes, hold for conventional coupling 0≤β_W≤31/100, using the positive periodic weights and exact sufficient coefficient bound of DS2 at .31. This is beyond W4F's partner-Perron single-link sufficient range but below the prescribed class ceiling 49/155. The new part here is the forest gauge dictionary for the required conditional algebras; it avoids assuming that tree-coordinate locality identifies two exterior records. The proof and source coefficient await independent review.
+Assume the coefficient proof of YM-DS2 (e55f7c0c2) and the truncated comparison and split proof of YM-DS2b (9b4ddc422). The W4F period-two forest of W4 E4 can be used for the actual fine Wilson law and its factor-two straight-path block variables. The (F), (D), (L) and screening estimates, and hence the averaged split at sufficiently large fitting cubes, hold for conventional coupling 0≤β_W≤31/100, using the positive periodic weights and exact sufficient coefficient bound of DS2 at .31. This is beyond W4F's partner-Perron single-link sufficient range but below the prescribed class ceiling 49/155. The new part here is the forest gauge dictionary for the required conditional algebras; it avoids assuming that tree-coordinate locality identifies two exterior records. The mathematical dictionary and its split implication received a cross-family review (YM-DS2cr, acceptance with citation changes; review pin on the tracker).
 
-Pins: W4 cde94fe2, independent W4r 179e6f4c1 (especially the open dictionary in Section 4); DS2 e55f7c0c2, DS2b 9b4ddc422; W2 82ce3a00 and W2r 9ae3e7da1. Source Hexagon v7 Lemma 116 (main.tex:9110–9183), Theorem 118 (9254–9282), Theorem 120 proof of (D) (9423–9489).
+Dependencies: notes YM-W4 and YM-W4r (especially the open dictionary in Section 4); YM-DS2 e55f7c0c2, YM-DS2b 9b4ddc422; notes YM-W2 and YM-W2r. Pins for the external note dependencies are recorded on the tracker. Source Hexagon v7 Lemma 116 (main.tex:9110–9183), Theorem 118 (9254–9282), Theorem 120 proof of (D) (9423–9489).
 
 ## 1. Finite rooted tree decomposition on every fitting torus
 
@@ -52,7 +52,7 @@ The decay comparison in DS2b Section 2 applies given c because F and all marks a
 
 ## 4. Layer loss and collar screening
 
-For an end-layer test conditioned on the common coarse exterior, the two residual functions depend only on the marked links of paths lost on removal of opposite end layers. The fixed last-link marking shifts their fine base coordinates from a touching path link by at most one, so the midpoint distance lower bound is s−7/2 as in DS2b. The conditional law is exactly the fine specification in Section 1 with the corresponding other marks frozen. Section 2 of DS2b gives the L² conditional correlation bound with this distance, both directions of added frozen sets allowed. The W2 layer recursion and all fine translations are unaffected.
+For an end-layer test conditioned on the common coarse exterior, the two residual functions depend only on the marked links of paths lost on removal of opposite end layers. The fixed last-link marking shifts their fine base coordinates from a touching path link by at most one, so s−7/2 is a safe midpoint-distance undercount as in DS2b (the sharper s−3/2 bound also holds for this fixed last-link marking). The conditional law is exactly the fine specification in Section 1 with the corresponding other marks frozen. Section 2 of DS2b gives the L² conditional correlation bound with this distance, both directions of added frozen sets allowed. The W2 layer recursion and all fine translations are unaffected.
 
 For a collar of j≥1 fine layers, every fixed last-link mark of a path touching the inner cube lies in the outer cube. The actual fine exterior and the inner coarse exterior are contained in
 ```
