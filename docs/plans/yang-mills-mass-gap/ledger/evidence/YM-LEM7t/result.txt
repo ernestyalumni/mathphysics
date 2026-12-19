@@ -1,0 +1,21 @@
+interval symbols 2 36
+kernel 2 maximum interval width 62 denominator 1208925819614629174706176
+certificate 2 0 0 coarse quotient 7 fine quotient 23 coarse null 1 fine null 9 kernel row error numerator 166 bound 751 pass True minimum dominance fraction >= 999999995/1e9
+certificate 2 0 1 coarse quotient 3 fine quotient 19 coarse null 1 fine null 9 kernel row error numerator 65 bound 1 pass True minimum dominance fraction >= 999999998/1e9
+certificate 2 1 0 coarse quotient 8 fine quotient 23 coarse null 2 fine null 9 kernel row error numerator 197 bound 751 pass True minimum dominance fraction >= 999999995/1e9
+certificate 2 1 1 coarse quotient 3 fine quotient 18 coarse null 0 fine null 7 kernel row error numerator 65 bound 1 pass True minimum dominance fraction >= 999999998/1e9
+certificate 2 2 0 coarse quotient 8 fine quotient 23 coarse null 4 fine null 9 kernel row error numerator 194 bound 751 pass True minimum dominance fraction >= 999999993/1e9
+certificate 2 2 1 coarse quotient 2 fine quotient 17 coarse null 0 fine null 5 kernel row error numerator 41 bound 1 pass True minimum dominance fraction >= 999999998/1e9
+interval symbols 4 1296
+kernel 4 maximum interval width 4415 denominator 1208925819614629174706176
+certificate 4 0 0 coarse quotient 63 fine quotient 943 coarse null 1 fine null 81 kernel row error numerator 84686 bound 683 pass True minimum dominance fraction >= 999999963/1e9
+certificate 4 0 1 coarse quotient 7 fine quotient 887 coarse null 1 fine null 81 kernel row error numerator 7524 bound 48 pass True minimum dominance fraction >= 999999995/1e9
+certificate 4 1 0 coarse quotient 70 fine quotient 943 coarse null 2 fine null 81 kernel row error numerator 103747 bound 683 pass True minimum dominance fraction >= 999999951/1e9
+certificate 4 1 1 coarse quotient 7 fine quotient 880 coarse null 0 fine null 79 kernel row error numerator 7524 bound 48 pass True minimum dominance fraction >= 999999994/1e9
+certificate 4 2 0 coarse quotient 76 fine quotient 943 coarse null 4 fine null 81 kernel row error numerator 114052 bound 683 pass True minimum dominance fraction >= 999999944/1e9
+certificate 4 2 1 coarse quotient 6 fine quotient 873 coarse null 0 fine null 77 kernel row error numerator 6017 bound 48 pass True minimum dominance fraction >= 999999994/1e9
+certificate 4 3 0 coarse quotient 80 fine quotient 943 coarse null 8 fine null 81 kernel row error numerator 120154 bound 683 pass True minimum dominance fraction >= 999999943/1e9
+wrong target 670/1000 pass False no numerical positive trial for congruence
+certificate 4 3 1 coarse quotient 5 fine quotient 868 coarse null 0 fine null 73 kernel row error numerator 4554 bound 48 pass True minimum dominance fraction >= 999999997/1e9
+certificate 4 4 0 coarse quotient 80 fine quotient 943 coarse null 16 fine null 81 kernel row error numerator 117135 bound 683 pass True minimum dominance fraction >= 999999940/1e9
+certificate 4 4 1 coarse quotient 4 fine quotient 867 coarse null 0 fine null 65 kernel row error numerator 3406 bound 48 pass True minimum dominance fraction >= 999999998/1e9
