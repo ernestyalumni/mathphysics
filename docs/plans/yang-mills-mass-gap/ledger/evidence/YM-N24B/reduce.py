@@ -76,7 +76,7 @@ def main(inp, prior, out):
                     result["first_low_beta_transfer_failures"]+=1
     rows=result.pop("transfers")
     with (out/"transfer.csv").open("w", newline="") as handle:
-        writer=csv.DictWriter(handle,fieldnames=list(rows[0]))
+        writer=csv.DictWriter(handle,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     result["positivity_resolved"]=sum(r["positive"] for r in rows)
