@@ -1,0 +1,114 @@
+{
+  "dimension": 2,
+  "vertices": 4,
+  "edges": 4,
+  "faces": 1,
+  "states": 2,
+  "chord_rank": 1,
+  "energy_histogram": [
+    1,
+    1
+  ],
+  "haar_spectrum": [
+    {
+      "eigenvalue": 0,
+      "multiplicity": 1
+    },
+    {
+      "eigenvalue": 3,
+      "multiplicity": 1
+    }
+  ],
+  "exterior": [
+    {
+      "vertex": 0,
+      "classes": 1,
+      "class_size": 2
+    },
+    {
+      "vertex": 1,
+      "classes": 1,
+      "class_size": 2
+    },
+    {
+      "vertex": 2,
+      "classes": 1,
+      "class_size": 2
+    },
+    {
+      "vertex": 3,
+      "classes": 2,
+      "class_size": 1
+    }
+  ],
+  "weights": [
+    {
+      "r": [
+        1,
+        1
+      ],
+      "Z_integer": 2,
+      "sum_face_ratio": [
+        3,
+        1
+      ],
+      "face_ratios": [
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "r": [
+        1,
+        2
+      ],
+      "Z_integer": 3,
+      "sum_face_ratio": [
+        3,
+        1
+      ],
+      "face_ratios": [
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "r": [
+        1,
+        4
+      ],
+      "Z_integer": 5,
+      "sum_face_ratio": [
+        3,
+        1
+      ],
+      "face_ratios": [
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "r": [
+        1,
+        10
+      ],
+      "Z_integer": 11,
+      "sum_face_ratio": [
+        3,
+        1
+      ],
+      "face_ratios": [
+        [
+          3,
+          1
+        ]
+      ]
+    }
+  ]
+}
