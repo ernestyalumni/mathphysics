@@ -18,6 +18,8 @@ The baseline at $\Phi=0$ is product Haar. The linear operator $\mathcal T$ is th
 
 This is a real-variable local interaction argument. Its estimates use hereditary weighted block comparison, conditional maximal correlation, and a mixed-difference decomposition of the effective action onto vertex boxes. The multiscale conclusion here concerns infinite-volume induced actions near Haar. A finite-period comparison is treated in the next part.
 
+The original comparison here uses $\ell=13500$ and $\gamma=\log(4/3)/(2(\ell+8))$, about $1.06\cdot10^{-5}$. AM5a gives $\|\mathcal T\|\le16$ and $s_0=24$ suffices for $\|\mathcal T^{s_0}\|\le1/4$ with this exponent. The initial radius has to absorb the intermediate growth $M_0^{s_0}$ from Section 7 as well as the nonlinear remainder bound. The argument in this note leaves that radius as an existential smallness constant. Subsequent AM5g and AM5l improve the line comparator and explicitly track the resulting invariant radius. The contraction is toward the infinite-temperature Haar fixed point in a neighborhood chosen independently of the lattice cutoff. A finite-coupling trajectory entering this neighborhood remains a separate input.
+
 ## Labels
 
 - **conjectured**: all new lemmas and conclusions of this note. It uses the source's exact projected inverse and the AM5a linear proof, which also requires independent checking.
@@ -255,7 +257,7 @@ Iterate these groups of $s_0$ projected steps, with the intermediate one-step bo
 
 ## Not done / not checked
 
-- These are real small-interaction estimates in the infinite periodic-limit regime, pending cross-family review. The radius is very conservative and does not approach weak Wilson coupling.
+- These are real small-interaction estimates in the infinite periodic-limit regime. The independent AM5r review followed the main estimates and requested the scope and radius clarifications above and further local-pressure limit details. AM5m supplies the explicit cocycle, continuity, derivative-limit and infinite relative-energy arguments. The radius is very conservative; entry from rising Wilson coupling remains open.
 - Periodized finite-volume comparison and composition of the resulting small global density errors is a separate packet section. The exact induced-action interpretation at large tori needs that comparison before using the contraction inside a finite-size tower.
 - Extending the one-step split estimate to the whole small interaction neighborhood requires the original-exterior information estimate for long-range fine interactions; this is a parallel packet. Neither the infinite induced-action contraction alone nor a local chart response gives the split directly.
 - There is no current formal verification, evidence for the physical rising coupling, or continuum mass-gap conclusion.
