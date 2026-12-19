@@ -1,0 +1,27 @@
+X1 (i) N26 (c) streams (digests checked against N26 production/streams.sha256):
+  fc9c04e6f2ea7a9e7fa49cbf4c3168651683937e645cb4d9d2261510d2b4dff4  n26c-9260000003-disp.tsv
+  7b3d95fc96fc1688d80feebac40bbe561898233f72615a7f007ef95a0aace442  n26c-9260000004-disp.tsv
+  74214013707d4b766d43e56f1e636476b2b0a24598d78b819e5f7bf57a2d22cc  n26c-9260000013-disp.tsv
+  kappa 8 8 <C> 2,3 0.0015   -> 099e5a743daf30469987167263993a1b5b9c61f84b71a1133f45b7ff9c403577; N26 production/reduction-c.txt 099e5a743daf30469987167263993a1b5b9c61f84b71a1133f45b7ff9c403577; byte-identical
+  kappa 8 8 <C> 2,3,4 0.0015 -> 3b8b90fd1becb3deb1836fb31dc57f708e35a013929707c4583732185da0a893; N26 production/reduction-c-t234.txt 3b8b90fd1becb3deb1836fb31dc57f708e35a013929707c4583732185da0a893; byte-identical
+  standard error of the first: the bins line of N26 production/reduction-c.bins.txt plus one /usr/bin/time line:
+    n26c-9260000003-disp.tsv: 97 complete bins of 100 measurements, 8 jackknife bins of 12
+    n26c-9260000004-disp.tsv: 97 complete bins of 100 measurements, 8 jackknife bins of 12
+    n26c-9260000013-disp.tsv: 148 complete bins of 100 measurements, 8 jackknife bins of 18
+    x1i-c wall 1.69 s rss 52856 KB
+X1 (ii) N26 W7 commands -> byte-identical to N26 validation/w7-crossover-regulator.txt
+X1 (iii) predict <L=16 template> 8 0.848625 0.968203 1.421925 -> byte-identical to N26 validation/w3-c-predict.txt
+X0 selftest -> byte-identical to N26 validation/w0-selftest.txt; failures: 0
+X0 ym_n23_free_kappa -> byte-identical to N26 validation/w0b-n23-free-kappa.txt
+X2 (i) diff of kappa ... 8/3 against X1 (i) first output:
+    278a279,282
+    > INTERPOLATED t = 2.6666666667 between t* = 2 and 3, weight 0.6666666667 on t* = 3 (ln kappa linear in t, in every jackknife sample)
+    > INTERPOLATED M0: kappa = 0.0320284531 +- 0.0017851153  (first-order bound for any correlation 0.0019877418)
+    > INTERPOLATED MA: kappa = 0.0399119474 +- 0.0022213528  (first-order bound for any correlation 0.0025260535)
+    > INTERPOLATED MB: kappa = 0.0549582431 +- 0.0036919782  (first-order bound for any correlation 0.0041299283)
+X2 (ii) diff of kappa ... 2 against X1 (i) first output:
+    278a279,282
+    > INTERPOLATED t = 2.0000000000 between t* = 2 and 2, weight 0.0000000000 on t* = 2 (ln kappa linear in t, in every jackknife sample)
+    > INTERPOLATED M0: kappa = 0.0298666416 +- 0.0007699431  (first-order bound for any correlation 0.0007699431)
+    > INTERPOLATED MA: kappa = 0.0377058724 +- 0.0014232082  (first-order bound for any correlation 0.0014232082)
+    > INTERPOLATED MB: kappa = 0.0509534184 +- 0.0034138313  (first-order bound for any correlation 0.0034138313)

@@ -1,0 +1,14 @@
+== t18u: # dispersion_scan L=18 T=36 beta=2.4108 therm=10 meas=0 every=1 seed=9270000950 bin=100 tmax=18 levels=0,4,8,16
+dispersion_scan L=18 T=36 beta=2.4108 therm=10 meas=0 every=1 seed=9270000950 bin=100 bins=0 gpu=false minutes=0.1 epp
+t18u wall 6.87 s rss 46712 KB
+== t18m: # dispersion_scan L=18 T=36 beta=2.4108 therm=0 meas=10 every=1 seed=9270000951 bin=100 tmax=18 levels=0,4,8,16
+dispersion_scan L=18 T=36 beta=2.4108 therm=0 meas=10 every=1 seed=9270000951 bin=100 bins=0 gpu=false minutes=0.5 epp
+t18m wall 28.27 s rss 110332 KB
+== t20u: # dispersion_scan L=20 T=40 beta=2.4752 therm=10 meas=0 every=1 seed=9270000952 bin=100 tmax=20 levels=0,4,8,16
+dispersion_scan L=20 T=40 beta=2.4752 therm=10 meas=0 every=1 seed=9270000952 bin=100 bins=0 gpu=false minutes=0.2 epp
+t20u wall 10.00 s rss 69672 KB
+== t20m: # dispersion_scan L=20 T=40 beta=2.4752 therm=0 meas=10 every=1 seed=9270000953 bin=100 tmax=20 levels=0,4,8,16
+dispersion_scan L=20 T=40 beta=2.4752 therm=0 meas=10 every=1 seed=9270000953 bin=100 bins=0 gpu=false minutes=0.8 epp
+t20m wall 46.59 s rss 172732 KB
+== t16h: # dispersion_scan L=16 T=32 beta=2.4108 therm=0 meas=0 every=1 seed=9270000954 bin=100 tmax=16 levels=0,4,8,16
+dispersion_scan L=16 T=32 beta=2.4108 therm=0 meas=0 every=1 seed=9270000954 bin=100 bins=0 gpu=false minutes=0.0 epp

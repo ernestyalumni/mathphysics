@@ -1,0 +1,203 @@
+== predict <template L from file> 8 0.9180285603 0.9666265789 1.4396403560  (template t16h-disp.tsv)
+YM-N25 prediction: L=16 n=8; continuum dispersion from m0 = 0.9180285603, E_T = 0.9666265789; mE = 1.439640356
+M0: kappa = 0.0310059853
+    g(n) part: 0++ band, measured                                   8.297752e-3
+    g(n) part: torelon band, measured (x3 directions)               7.307751e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+MA: kappa = 0.0391844081
+    g(n) part: 0++ band, measured                                   8.297752e-3
+    g(n) part: torelon band, measured (x3 directions)               7.307751e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            1.105586e-3
+    g(n) part: 0++* tower, model                                    1.387874e-4
+    g(n) part: 0-+ tower, model                                     8.312631e-5
+    g(n) part: excited strings, model (x3 directions)               2.404113e-3
+    g(n) part: two-flux strings, model (3 sectors)                  2.008234e-4
+    g(n) part: three-flux string, model                             4.474639e-6
+MB: kappa = 0.0509567259
+    g(n) part: 0++ band, measured                                   8.297752e-3
+    g(n) part: torelon band, measured (x3 directions)               7.307751e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            2.521925e-3
+    g(n) part: 0++* tower, model                                    8.006625e-4
+    g(n) part: 0-+ tower, model                                     8.006625e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   4.470786e-4
+    g(n) part: excited strings, model (x3 directions)               4.927689e-3
+    g(n) part: two-flux strings, model (3 sectors)                  3.165443e-4
+    g(n) part: three-flux string, model                             8.508302e-6
+== predict <template L from file> 8 0.9049569508 0.9799677190 1.4396403560  (template t16h-disp.tsv)
+YM-N25 prediction: L=16 n=8; continuum dispersion from m0 = 0.9049569508, E_T = 0.979967719; mE = 1.439640356
+M0: kappa = 0.0311798411
+    g(n) part: 0++ band, measured                                   9.045626e-3
+    g(n) part: torelon band, measured (x3 directions)               6.648207e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+MA: kappa = 0.0388380184
+    g(n) part: 0++ band, measured                                   9.045626e-3
+    g(n) part: torelon band, measured (x3 directions)               6.648207e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            1.105586e-3
+    g(n) part: 0++* tower, model                                    1.387874e-4
+    g(n) part: 0-+ tower, model                                     8.312631e-5
+    g(n) part: excited strings, model (x3 directions)               2.169277e-3
+    g(n) part: two-flux strings, model (3 sectors)                  1.748420e-4
+    g(n) part: three-flux string, model                             3.766485e-6
+MB: kappa = 0.0501408716
+    g(n) part: 0++ band, measured                                   9.045626e-3
+    g(n) part: torelon band, measured (x3 directions)               6.648207e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            2.521925e-3
+    g(n) part: 0++* tower, model                                    8.006625e-4
+    g(n) part: 0-+ tower, model                                     8.006625e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   4.470786e-4
+    g(n) part: excited strings, model (x3 directions)               4.470764e-3
+    g(n) part: two-flux strings, model (3 sectors)                  2.784496e-4
+    g(n) part: three-flux string, model                             7.270366e-6
+== predict <template L from file> 9 0.9180285603 1.1038662298 1.4396403560  (template t18u-disp.tsv)
+YM-N25 prediction: L=18 n=9; continuum dispersion from m0 = 0.9180285603, E_T = 1.1038662298; mE = 1.439640356
+M0: kappa = 0.0097209911
+    g(n) part: 0++ band, measured                                   3.855764e-3
+    g(n) part: torelon band, measured (x3 directions)               1.012014e-3
+    g(n) part: E++ at rest, measured (2 states)                     4.720405e-6
+MA: kappa = 0.0110991617
+    g(n) part: 0++ band, measured                                   3.855764e-3
+    g(n) part: torelon band, measured (x3 directions)               1.012014e-3
+    g(n) part: E++ at rest, measured (2 states)                     4.720405e-6
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 7.080607e-6
+    g(n) part: 2++ moving, model (5 states per momentum)            3.095508e-4
+    g(n) part: 0++* tower, model                                    3.594717e-5
+    g(n) part: 0-+ tower, model                                     2.004858e-5
+    g(n) part: excited strings, model (x3 directions)               2.931107e-4
+    g(n) part: two-flux strings, model (3 sectors)                  1.122002e-5
+    g(n) part: three-flux string, model                             1.245270e-7
+MB: kappa = 0.0133765723
+    g(n) part: 0++ band, measured                                   3.855764e-3
+    g(n) part: torelon band, measured (x3 directions)               1.012014e-3
+    g(n) part: E++ at rest, measured (2 states)                     4.720405e-6
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 7.080607e-6
+    g(n) part: 2++ moving, model (5 states per momentum)            6.684159e-4
+    g(n) part: 0++* tower, model                                    2.279385e-4
+    g(n) part: 0-+ tower, model                                     2.279385e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   8.212006e-5
+    g(n) part: excited strings, model (x3 directions)               5.828044e-4
+    g(n) part: two-flux strings, model (3 sectors)                  1.922197e-5
+    g(n) part: three-flux string, model                             2.677768e-7
+== predict <template L from file> 9 0.9049569508 1.1188616961 1.4396403560  (template t18u-disp.tsv)
+YM-N25 prediction: L=18 n=9; continuum dispersion from m0 = 0.9049569508, E_T = 1.1188616961; mE = 1.439640356
+M0: kappa = 0.0102872691
+    g(n) part: 0++ band, measured                                   4.257211e-3
+    g(n) part: torelon band, measured (x3 directions)               8.951618e-4
+    g(n) part: E++ at rest, measured (2 states)                     4.720405e-6
+MA: kappa = 0.0115940043
+    g(n) part: 0++ band, measured                                   4.257211e-3
+    g(n) part: torelon band, measured (x3 directions)               8.951618e-4
+    g(n) part: E++ at rest, measured (2 states)                     4.720405e-6
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 7.080607e-6
+    g(n) part: 2++ moving, model (5 states per momentum)            3.095508e-4
+    g(n) part: 0++* tower, model                                    3.594717e-5
+    g(n) part: 0-+ tower, model                                     2.004858e-5
+    g(n) part: excited strings, model (x3 directions)               2.577952e-4
+    g(n) part: two-flux strings, model (3 sectors)                  9.386876e-6
+    g(n) part: three-flux string, model                             9.982047e-8
+MB: kappa = 0.0138070618
+    g(n) part: 0++ band, measured                                   4.257211e-3
+    g(n) part: torelon band, measured (x3 directions)               8.951618e-4
+    g(n) part: E++ at rest, measured (2 states)                     4.720405e-6
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 7.080607e-6
+    g(n) part: 2++ moving, model (5 states per momentum)            6.684159e-4
+    g(n) part: 0++* tower, model                                    2.279385e-4
+    g(n) part: 0-+ tower, model                                     2.279385e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   8.212006e-5
+    g(n) part: excited strings, model (x3 directions)               5.164425e-4
+    g(n) part: two-flux strings, model (3 sectors)                  1.628313e-5
+    g(n) part: three-flux string, model                             2.186060e-7
+== predict <template L from file> 8 0.9093141540 0.9755206723 1.4396403560  (template t16h-disp.tsv)
+YM-N25 prediction: L=16 n=8; continuum dispersion from m0 = 0.909314154, E_T = 0.9755206723; mE = 1.439640356
+M0: kappa = 0.0310947873
+    g(n) part: 0++ band, measured                                   8.789346e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+MA: kappa = 0.0389197289
+    g(n) part: 0++ band, measured                                   8.789346e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            1.105586e-3
+    g(n) part: 0++* tower, model                                    1.387874e-4
+    g(n) part: 0-+ tower, model                                     8.312631e-5
+    g(n) part: excited strings, model (x3 directions)               2.244857e-3
+    g(n) part: two-flux strings, model (3 sectors)                  1.831088e-4
+    g(n) part: three-flux string, model                             3.989188e-6
+MB: kappa = 0.0503740684
+    g(n) part: 0++ band, measured                                   8.789346e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            2.521925e-3
+    g(n) part: 0++* tower, model                                    8.006625e-4
+    g(n) part: 0-+ tower, model                                     8.006625e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   4.470786e-4
+    g(n) part: excited strings, model (x3 directions)               4.618025e-3
+    g(n) part: two-flux strings, model (3 sectors)                  2.906104e-4
+    g(n) part: three-flux string, model                             7.661559e-6
+== predict <template L from file> 10 0.7274513232 0.7804165378 1.1517122848  (template t20u-disp.tsv)
+YM-N25 prediction: L=20 n=10; continuum dispersion from m0 = 0.7274513232, E_T = 0.7804165378; mE = 1.1517122848
+M0: kappa = 0.0310947880
+    g(n) part: 0++ band, measured                                   8.789346e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+MA: kappa = 0.0389197337
+    g(n) part: 0++ band, measured                                   8.789346e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            1.105586e-3
+    g(n) part: 0++* tower, model                                    1.387875e-4
+    g(n) part: 0-+ tower, model                                     8.312635e-5
+    g(n) part: excited strings, model (x3 directions)               2.244859e-3
+    g(n) part: two-flux strings, model (3 sectors)                  1.831088e-4
+    g(n) part: three-flux string, model                             3.989187e-6
+MB: kappa = 0.0458619052
+    g(n) part: 0++ band, measured                                   8.789346e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            1.835517e-3
+    g(n) part: 0++* tower, model                                    6.018280e-4
+    g(n) part: 0-+ tower, model                                     6.018280e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   2.869033e-4
+    g(n) part: excited strings, model (x3 directions)               3.653906e-3
+    g(n) part: two-flux strings, model (3 sectors)                  2.445576e-4
+    g(n) part: three-flux string, model                             6.002579e-6
+== predict <template L from file> 10 0.7502286640 0.7804165378 1.1517122848  (template t20u-disp.tsv)
+YM-N25 prediction: L=20 n=10; continuum dispersion from m0 = 0.750228664, E_T = 0.7804165378; mE = 1.1517122848
+M0: kappa = 0.0281212148
+    g(n) part: 0++ band, measured                                   7.280051e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+MA: kappa = 0.0359011441
+    g(n) part: 0++ band, measured                                   7.280051e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            1.105586e-3
+    g(n) part: 0++* tower, model                                    1.387875e-4
+    g(n) part: 0-+ tower, model                                     8.312635e-5
+    g(n) part: excited strings, model (x3 directions)               2.244859e-3
+    g(n) part: two-flux strings, model (3 sectors)                  1.831088e-4
+    g(n) part: three-flux string, model                             3.989187e-6
+MB: kappa = 0.0428433156
+    g(n) part: 0++ band, measured                                   7.280051e-3
+    g(n) part: torelon band, measured (x3 directions)               6.861273e-3
+    g(n) part: E++ at rest, measured (2 states)                     1.991623e-5
+    g(n) part: 2++ at rest, model (T2: 3 states; 5 if E++ unmeasured) 2.987434e-5
+    g(n) part: 2++ moving, model (5 states per momentum)            1.835517e-3
+    g(n) part: 0++* tower, model                                    6.018280e-4
+    g(n) part: 0-+ tower, model                                     6.018280e-4
+    g(n) part: 8 heavier C=+ states per momentum, model (MB only)   2.869033e-4
+    g(n) part: excited strings, model (x3 directions)               3.653906e-3
+    g(n) part: two-flux strings, model (3 sectors)                  2.445576e-4
+    g(n) part: three-flux string, model                             6.002579e-6

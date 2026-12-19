@@ -1,0 +1,17 @@
+L = 18, tau = 9, sigma = 0.0646431034
+0++ band 3.855763e-03
+torelon band 1.012014e-03
+E++ at rest 4.720403e-06
+2++ at rest (3) 7.080604e-06
+MA 2++ moving 3.095507e-04
+MA 0++* 3.594715e-05
+MA 0-+ 2.004857e-05
+MA excited strings 2.931108e-04
+MA two-flux 1.122002e-05
+MA three-flux 1.245271e-07
+MB 2++ moving 6.684157e-04
+MB 0++* (= 0-+) 2.279384e-04
+MB 8 heavier 8.212002e-05
+MB excited strings 5.828046e-04
+MB two-flux 1.922198e-05
+MB three-flux 2.677769e-07

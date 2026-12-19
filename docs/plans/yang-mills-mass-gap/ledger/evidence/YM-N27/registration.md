@@ -326,3 +326,38 @@ Grok extends its N26 reducer (`ledger/evidence/YM-N26/second/reduce_independent.
 - **Models.** The model constants are not measured (N25 section 5.3, from memory, unverified).
 - **Not a certificate.** A certified seed needs an upper bound on κ, which this method cannot give.
 - **Design after the data.** The time matching and the trend rule were designed after N26's result was known; that result motivated this packet.
+
+## Addendum A (December 19, 2026, after the CPU validation, before any production stream)
+
+**A1. No change of code or procedure.** The sources are those of the registration commit `ca38e5b8d`: `dispersion_fit.rs` SHA-256 `ebaaf196…0efdd17f`, `dispersion_scan.rs` `2fa25912…5fd66c`. Binary digests: `validation/BINARIES.sha256`; stream digests (templates, synthetic streams, X9, fixture): `validation/STREAMS.sha256`.
+
+**A2. Validation results.** Every expectation of section 12 was registered at `ca38e5b8d` before the run (desktop CPU, one core at nice 19, a second core for runs under a minute, 09:54–09:59 UTC). Outputs are in `validation/`.
+
+| # | result |
+|---|---|
+| X0 | pass: `selftest` byte-identical to N26's `w0-selftest.txt` (0 failures); `ym_n23_free_kappa` byte-identical to N26's `w0b-n23-free-kappa.txt` (`x0-x2-results.txt`) |
+| X1 | pass: (i) the three N26 (c) streams match N26's digests; `kappa 8 8 <C> 2,3 0.0015` and `… 2,3,4 0.0015` reproduce N26's `production/reduction-c.txt` and `reduction-c-t234.txt` byte for byte (standard error: the same bins lines plus a `/usr/bin/time` line); (ii) the W7 commands byte-identical; (iii) `predict` byte-identical (`x0-x2-results.txt`) |
+| X2 | pass: (i) the output with `8/3` is X1 (i)'s plus four appended lines; INTERPOLATED M0 0.0320284531 and MA 0.0399119474 equal the registered awk values in all ten printed decimals, MB 0.0549582431 against 0.0549582432 (1.8·10⁻⁹ relative); the jackknife errors 0.0017851153, 0.0022213528 and 0.0036919782 lie 10–12% below their first-order bounds 0.0019877418, 0.0025260535 and 0.0041299283. (ii) With t₀ = 2 every INTERPOLATED value and error equals the `VARIANT t*=2` line in all printed digits (`x2i-c-tau0.txt`, `x2ii-c-t2.txt`) |
+| X3 | pass: 276 rows at L = 18 and 353 at L = 20; largest deviation of E_t (t = 0..4) from its set value 1.1·10⁻⁹, jackknife errors 0, t′ = t* everywhere. κ(M0) against the closed form: at most 1.0·10⁻⁹ relative (L = 18; t* = 2, 3 and t₀ = 8/3) and 1.2·10⁻⁹ (L = 20; t* = 2–5 and t₀ = 10/3). ESTIMATE_ABOVE_1/45 (`x3-*-kappa.txt`, `x3-x4-deviations.txt`) |
+| X4 | pass on 23 of 24 values within 10⁻⁸; one value at the print resolution (A3). At (e), all 15 values (M0, MA, MB at t* = 2–5 and t₀) equal `predict` in all ten printed decimals except two at one unit (2.8·10⁻⁹); at (d), 8 of 9 equal in all printed decimals (`x4-*.txt`, `x3-x4-deviations.txt`) |
+| X5 | pass, through X0 and X3 |
+| X6 | pass: κ(M0) at n = 9 and 10 differs from n = 8 by 1.9·10⁻⁸ and 2.3·10⁻⁸ relative, κ(MA) by 1.2·10⁻⁷ and 1.3·10⁻⁷ (limit 10⁻⁴). MB differs by −5.7% and −9.1%, as expected from the lattice dispersion (`x6-scale-invariance.txt`) |
+| X7 | pass: all 42 parts (21 at (d), L = 18, τ = 9; 21 at (e), L = 20, τ = 10), MA and MB, equal N26's independent awk direct sums in all seven printed digits, including the two- and three-flux strings (`x7-compare.txt`, `x7-*-awk.txt`) |
+| X8 | pass: z = −3.5381 and −2.9726, MIXED; −5.4857, DOWN; −1.2831, NOT_RESOLVED; 7.0711, UP; x* = 2.115294 ± 0.004877, bracketed; all equal to the registered values (`x8-trend-crossover.txt`) |
+| X9 | pass as registered: 8 bins of 10 measurements of 18³ × 36 at β = 2.4108 (3.7 min, 110 MB); both invocations parse and print `L=18 T=36 n=9`. Gate G2 fails at every t* (the anchors are not usable at t ≥ 1 after 80 measurements from a hot start), so the label is INCONCLUSIVE_FIT and there are no variant lines to compare; the run exercised the G2 path of the sixth argument (`INTERPOLATED …: not computed`), not the κ path. The κ path with t₀ on real data is X2, at L = 16 (`x9-*.txt`) |
+| X10 | recorded: the CPU fixture `dispersion_scan 4 8 2.4752 50 20 1 9270000099 10 fixture-cpu cpu epp` has SHA-256 `62a879dd44829494cfacf4d3f41ee32f4106f10a590be8cc7b67f1428bb4aa2f` (`x10-fixture-cpu.sha256`). In N26 the two GPU fixtures agreed with each other and differed from the CPU reference (informational) |
+
+**A3. X4 at the print resolution.** At (d), κ(M0, t* = 2) from the stream is 0.0097209892 and `predict` gives 0.0097209893: one unit in the tenth printed decimal, 1.03·10⁻⁸ relative, 3% outside the registered 10⁻⁸.
+- *The cause is the registered tolerance, not the code.* A synthetic stream keeps 11 significant digits, which limits the recovered energies to about 10⁻⁹ (X3: 1.1·10⁻⁹). κ then carries about n·10⁻⁹ = 10⁻⁸ relative at n = 9, and at κ ≈ 0.01 the tenth decimal is itself 10⁻⁸ relative. The tolerance was registered at that limit.
+- *The other values agree.* The same stream gives 0.0097209893 at t* = 3 and at t₀, equal to `predict`. X3 at the same L agrees with the closed form to 1.0·10⁻⁹.
+- *Reading.* No code change. The check is read as passed at one unit of the last printed digit (10⁻¹⁰ absolute), which every X4 value meets. The PI may overrule this reading before production.
+
+**A4. The inputs from N26 (c) at τ₀** (X2, one reducer; the second reducer reproduces them in production): **κ_c(τ₀) = 0.0320284531 ± 0.0017851153 (M0), 0.0399119474 ± 0.0022213528 (MA), 0.0549582431 ± 0.0036919782 (MB)**. They enter sections 8 and 9 as registered.
+
+**A5. A descriptive number computable before any N27 data: the step from N25 to (c) at τ₀** (section 9, D2), `trend 0.0320284531:0.0017851153 0.0391320092:0.0010663375 0.0399119474:0.0022213528 0.0476600363:0.0013369901`: **z = −3.4162 (M0) and −2.9885 (MA), TREND MIXED** (`x2-step-c-vs-n25.txt`). At equal physical time the N26 regulator effect is about three errors, against −2.08 and −1.94 in N26's registered pairing (whose later time at (c) worked against it). Prediction 7 (z ≤ −2.7 in both) holds. It uses only N25 and N26 data and decides nothing registered for N27.
+
+**A6. Updated forecast.** With the measured 5.6% at (c), σ(x*(τ₀)) at β = 2.4108 is about 0.011–0.012, and the shift has σ ≈ 0.0125–0.013.
+
+**A7. CUDA build.** `cargo build --release --features cuda --example dispersion_scan --example dispersion_fit` compiles at `ca38e5b8d` (CUDA 13.0, desktop, separate target directory). It was **not run** on a GPU. The `cuda`-feature `dispersion_fit` gives output byte-identical to the CPU build on X0 (`selftest`), X2 (i) and X4 (e). `dispersion_scan` is unchanged since N25, whose CUDA build ran the N25 and N26 productions.
+
+**A8. Ready for production.** The second reducer is to be written from `BRIEF-second-reducer.md` and frozen before any N27 stream is read; then section 10.

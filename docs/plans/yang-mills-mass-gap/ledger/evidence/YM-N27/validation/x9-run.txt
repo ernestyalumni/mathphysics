@@ -1,0 +1,2 @@
+dispersion_scan L=18 T=36 beta=2.4108 therm=20 meas=80 every=1 seed=9270000901 bin=10 bins=8 gpu=false minutes=3.7 epp
+x9 scan wall 222.52 s rss 110336 KB

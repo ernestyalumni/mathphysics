@@ -1,0 +1,38 @@
+X3 flat synthetic: E_t against set energies (t = 0..4), t prime, closed form
+  x3-18-kappa.txt: 276 rows, max |E_t - set| = 1.1e-09, nonzero jackknife errors 0, rows with t prime != t* 0
+  x3-20-kappa.txt: 353 rows, max |E_t - set| = 1.1e-09, nonzero jackknife errors 0, rows with t prime != t* 0
+  x3-18-kappa.txt t*=2 M0 1.1071717855 closed form 1.107171786624 relative -1.0e-09
+  x3-18-kappa.txt t*=3 M0 1.1071717875 closed form 1.107171786624 relative 7.9e-10
+  x3-18-kappa.txt LABEL ESTIMATE_ABOVE_1/45
+  x3-18-kappa.txt t0 M0 1.1071717869 closed form 1.107171786624 relative 2.5e-10
+  x3-20-kappa.txt t*=2 M0 0.6304414188 closed form 0.630441419578 relative -1.2e-09
+  x3-20-kappa.txt t*=3 M0 0.6304414202 closed form 0.630441419578 relative 9.9e-10
+  x3-20-kappa.txt t*=4 M0 0.6304414192 closed form 0.630441419578 relative -6.0e-10
+  x3-20-kappa.txt t*=5 M0 0.6304414194 closed form 0.630441419578 relative -2.8e-10
+  x3-20-kappa.txt LABEL ESTIMATE_ABOVE_1/45
+  x3-20-kappa.txt t0 M0 0.6304414199 closed form 0.630441419578 relative 5.1e-10
+X4 continuum synthetic: stream path against predict (same inputs)
+  (d) t*=2 M0 0.0097209892 predict 0.0097209893 absolute -1.0e-10 relative -1.03e-08
+  (d) t*=2 MA 0.0110991598 predict 0.0110991598 absolute 0.0e+00 relative 0.00e+00
+  (d) t*=2 MB 0.0133765700 predict 0.0133765700 absolute 0.0e+00 relative 0.00e+00
+  (d) t*=3 M0 0.0097209893 predict 0.0097209893 absolute 0.0e+00 relative 0.00e+00
+  (d) t*=3 MA 0.0110991598 predict 0.0110991598 absolute 0.0e+00 relative 0.00e+00
+  (d) t*=3 MB 0.0133765700 predict 0.0133765700 absolute 0.0e+00 relative 0.00e+00
+  (d) t0 M0 0.0097209893 predict 0.0097209893 absolute 0.0e+00 relative 0.00e+00
+  (d) t0 MA 0.0110991598 predict 0.0110991598 absolute 0.0e+00 relative 0.00e+00
+  (d) t0 MB 0.0133765700 predict 0.0133765700 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=2 M0 0.0281212151 predict 0.0281212151 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=2 MA 0.0359011457 predict 0.0359011458 absolute -1.0e-10 relative -2.79e-09
+  (e) t*=2 MB 0.0428433178 predict 0.0428433178 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=3 M0 0.0281212151 predict 0.0281212151 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=3 MA 0.0359011458 predict 0.0359011458 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=3 MB 0.0428433178 predict 0.0428433178 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=4 M0 0.0281212151 predict 0.0281212151 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=4 MA 0.0359011457 predict 0.0359011458 absolute -1.0e-10 relative -2.79e-09
+  (e) t*=4 MB 0.0428433178 predict 0.0428433178 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=5 M0 0.0281212151 predict 0.0281212151 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=5 MA 0.0359011458 predict 0.0359011458 absolute 0.0e+00 relative 0.00e+00
+  (e) t*=5 MB 0.0428433178 predict 0.0428433178 absolute 0.0e+00 relative 0.00e+00
+  (e) t0 M0 0.0281212151 predict 0.0281212151 absolute 0.0e+00 relative 0.00e+00
+  (e) t0 MA 0.0359011458 predict 0.0359011458 absolute 0.0e+00 relative 0.00e+00
+  (e) t0 MB 0.0428433178 predict 0.0428433178 absolute 0.0e+00 relative 0.00e+00

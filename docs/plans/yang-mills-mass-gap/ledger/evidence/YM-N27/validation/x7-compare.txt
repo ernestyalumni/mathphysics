@@ -1,0 +1,46 @@
+== point d
+MA part  1 predict 3.855763e-3 awk 3.855763e-03 equal
+MA part  2 predict 1.012014e-3 awk 1.012014e-03 equal
+MA part  3 predict 4.720403e-6 awk 4.720403e-06 equal
+MA part  4 predict 7.080604e-6 awk 7.080604e-06 equal
+MA part  5 predict 3.095507e-4 awk 3.095507e-04 equal
+MA part  6 predict 3.594715e-5 awk 3.594715e-05 equal
+MA part  7 predict 2.004857e-5 awk 2.004857e-05 equal
+MA part  9 predict 2.931108e-4 awk 2.931108e-04 equal
+MA part 10 predict 1.122002e-5 awk 1.122002e-05 equal
+MA part 11 predict 1.245271e-7 awk 1.245271e-07 equal
+MB part  1 predict 3.855763e-3 awk 3.855763e-03 equal
+MB part  2 predict 1.012014e-3 awk 1.012014e-03 equal
+MB part  3 predict 4.720403e-6 awk 4.720403e-06 equal
+MB part  4 predict 7.080604e-6 awk 7.080604e-06 equal
+MB part  5 predict 6.684157e-4 awk 6.684157e-04 equal
+MB part  6 predict 2.279384e-4 awk 2.279384e-04 equal
+MB part  7 predict 2.279384e-4 awk 2.279384e-04 equal
+MB part  8 predict 8.212002e-5 awk 8.212002e-05 equal
+MB part  9 predict 5.828046e-4 awk 5.828046e-04 equal
+MB part 10 predict 1.922198e-5 awk 1.922198e-05 equal
+MB part 11 predict 2.677769e-7 awk 2.677769e-07 equal
+parts compared: 21, differing: 0
+== point e
+MA part  1 predict 7.280049e-3 awk 7.280049e-03 equal
+MA part  2 predict 6.861275e-3 awk 6.861275e-03 equal
+MA part  3 predict 1.991623e-5 awk 1.991623e-05 equal
+MA part  4 predict 2.987434e-5 awk 2.987434e-05 equal
+MA part  5 predict 1.105586e-3 awk 1.105586e-03 equal
+MA part  6 predict 1.387875e-4 awk 1.387875e-04 equal
+MA part  7 predict 8.312634e-5 awk 8.312634e-05 equal
+MA part  9 predict 2.244860e-3 awk 2.244860e-03 equal
+MA part 10 predict 1.831089e-4 awk 1.831089e-04 equal
+MA part 11 predict 3.989190e-6 awk 3.989190e-06 equal
+MB part  1 predict 7.280049e-3 awk 7.280049e-03 equal
+MB part  2 predict 6.861275e-3 awk 6.861275e-03 equal
+MB part  3 predict 1.991623e-5 awk 1.991623e-05 equal
+MB part  4 predict 2.987434e-5 awk 2.987434e-05 equal
+MB part  5 predict 1.835517e-3 awk 1.835517e-03 equal
+MB part  6 predict 6.018279e-4 awk 6.018279e-04 equal
+MB part  7 predict 6.018279e-4 awk 6.018279e-04 equal
+MB part  8 predict 2.869033e-4 awk 2.869033e-04 equal
+MB part  9 predict 3.653908e-3 awk 3.653908e-03 equal
+MB part 10 predict 2.445577e-4 awk 2.445577e-04 equal
+MB part 11 predict 6.002582e-6 awk 6.002582e-06 equal
+parts compared: 21, differing: 0
