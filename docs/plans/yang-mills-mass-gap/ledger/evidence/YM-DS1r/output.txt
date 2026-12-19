@@ -1,0 +1,100 @@
+weight 4 585557
+weight 5 608950
+weight 6 605110
+weight 7 679735
+weight 8 813541
+weight 9 553953
+weight 10 688892
+weight 11 806927
+weight 13 701456
+weight 15 872703
+weight 16 674227
+weight 17 761274
+weight 18 678079
+weight 19 663247
+weight 20 794735
+weight 21 722644
+weight 24 820579
+weight 26 888448
+weight 27 899428
+weight 28 865992
+weight 29 762428
+weight 30 769826
+weight 31 765274
+weight 32 773281
+weight 33 816916
+weight 34 817443
+weight 35 711771
+weight 36 893788
+weight 37 827137
+weight 38 903984
+weight 40 873429
+weight 42 954759
+weight 43 912719
+weight 44 918842
+weight 45 858689
+weight 46 922263
+weight 47 806311
+weight 48 767305
+weight 50 870850
+weight 51 903536
+weight 52 950902
+weight 54 685925
+weight 55 842738
+weight 57 852711
+weight 58 855742
+weight 59 969145
+weight 60 1000000
+weight 61 937685
+weight 63 890441
+class ceiling comparison 188790 > 186641
+row 4 blocks 47 upper 59108131745 denominator 60000000000 transport_calls 31250 patterns 214
+row 5 blocks 47 upper 59034756011 denominator 60000000000 transport_calls 66100 patterns 405
+row 6 blocks 42 upper 58894427128 denominator 60000000000 transport_calls 93930 patterns 514
+row 7 blocks 43 upper 58875309970 denominator 60000000000 transport_calls 123990 patterns 599
+row 8 blocks 54 upper 58817515029 denominator 60000000000 transport_calls 165700 patterns 786
+row 9 blocks 39 upper 58991130688 denominator 60000000000 transport_calls 180880 patterns 833
+row 10 blocks 42 upper 58727891497 denominator 60000000000 transport_calls 217890 patterns 987
+row 11 blocks 52 upper 58774405047 denominator 60000000000 transport_calls 244350 patterns 1085
+row 13 blocks 57 upper 59232565708 denominator 60000000000 transport_calls 254370 patterns 1130
+row 15 blocks 62 upper 58996235108 denominator 60000000000 transport_calls 279100 patterns 1221
+row 16 blocks 50 upper 58892992246 denominator 60000000000 transport_calls 300393 patterns 1336
+row 17 blocks 45 upper 58772631851 denominator 60000000000 transport_calls 326783 patterns 1399
+row 18 blocks 49 upper 58856838891 denominator 60000000000 transport_calls 344543 patterns 1460
+row 19 blocks 42 upper 58783147655 denominator 60000000000 transport_calls 368983 patterns 1536
+row 20 blocks 60 upper 58983157335 denominator 60000000000 transport_calls 385303 patterns 1589
+row 21 blocks 52 upper 59034640682 denominator 60000000000 transport_calls 404143 patterns 1645
+row 24 blocks 54 upper 58829180869 denominator 60000000000 transport_calls 415943 patterns 1679
+row 26 blocks 62 upper 58910095405 denominator 60000000000 transport_calls 424073 patterns 1707
+row 27 blocks 62 upper 59000148872 denominator 60000000000 transport_calls 436033 patterns 1751
+row 28 blocks 54 upper 58701010296 denominator 60000000000 transport_calls 442933 patterns 1780
+row 29 blocks 52 upper 58793022279 denominator 60000000000 transport_calls 451123 patterns 1822
+row 30 blocks 45 upper 58699874997 denominator 60000000000 transport_calls 458123 patterns 1834
+row 31 blocks 49 upper 58703437763 denominator 60000000000 transport_calls 468743 patterns 1856
+row 32 blocks 52 upper 58758419507 denominator 60000000000 transport_calls 486993 patterns 1908
+row 33 blocks 45 upper 58677621040 denominator 60000000000 transport_calls 520503 patterns 1972
+row 34 blocks 52 upper 58682480569 denominator 60000000000 transport_calls 539863 patterns 2019
+row 35 blocks 49 upper 58836010317 denominator 60000000000 transport_calls 541303 patterns 2022
+row 36 blocks 62 upper 58871405520 denominator 60000000000 transport_calls 548683 patterns 2041
+row 37 blocks 54 upper 58935749344 denominator 60000000000 transport_calls 559513 patterns 2073
+row 38 blocks 62 upper 58788366784 denominator 60000000000 transport_calls 573293 patterns 2096
+row 40 blocks 54 upper 58748039619 denominator 60000000000 transport_calls 583443 patterns 2117
+row 42 blocks 62 upper 58790846483 denominator 60000000000 transport_calls 592183 patterns 2136
+row 43 blocks 62 upper 58903518502 denominator 60000000000 transport_calls 593623 patterns 2139
+row 44 blocks 54 upper 58630648868 denominator 60000000000 transport_calls 593623 patterns 2139
+row 45 blocks 54 upper 58751864558 denominator 60000000000 transport_calls 593653 patterns 2140
+row 46 blocks 53 upper 58641143228 denominator 60000000000 transport_calls 603593 patterns 2157
+row 47 blocks 52 upper 58783710272 denominator 60000000000 transport_calls 603593 patterns 2157
+row 48 blocks 52 upper 58941814264 denominator 60000000000 transport_calls 613023 patterns 2180
+row 50 blocks 62 upper 59027120296 denominator 60000000000 transport_calls 613203 patterns 2181
+row 51 blocks 62 upper 58805777324 denominator 60000000000 transport_calls 613563 patterns 2183
+row 52 blocks 62 upper 58678810891 denominator 60000000000 transport_calls 613563 patterns 2183
+row 54 blocks 42 upper 58625242941 denominator 60000000000 transport_calls 613563 patterns 2183
+row 55 blocks 54 upper 58710490427 denominator 60000000000 transport_calls 624723 patterns 2199
+row 57 blocks 45 upper 58615414611 denominator 60000000000 transport_calls 637123 patterns 2215
+row 58 blocks 52 upper 58629608553 denominator 60000000000 transport_calls 637123 patterns 2215
+row 59 blocks 62 upper 58691573067 denominator 60000000000 transport_calls 637123 patterns 2215
+row 60 blocks 62 upper 58648326721 denominator 60000000000 transport_calls 637923 patterns 2219
+row 61 blocks 62 upper 58771196369 denominator 60000000000 transport_calls 637923 patterns 2219
+row 63 blocks 59 upper 58746385146 denominator 60000000000 transport_calls 637923 patterns 2219
+complete pairs 2604 worst 13 upper 59232565708/60000000000 passes 1 solves 637923 patterns 2219
