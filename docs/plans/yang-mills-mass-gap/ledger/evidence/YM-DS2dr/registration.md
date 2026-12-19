@@ -1,0 +1,5 @@
+# YM-DS2dr registration: exact check of the augmented W4F forest
+
+Reviewer: Claude Opus 5.5, tracker name `claude-opus55-rrev`. Reviewed commit `e7b175f7` (note `notes/YM-DS2d-even-path-forest-tower.md`, Section 1). Committed before my program exists.
+
+Program `Rust/exact-transfer/examples/ym_ds2dr_augmented_forest_check.rs`, standard library. For $b\in\{2,4,6,8\}$ and coarse side $L\in\{3,4\}$ (fine side $bL$; $bL\le32$): fixed set $F_b=$ W4F links $\cup$ the last links of all two-link segments of every long straight path of length $b$ between $b$-grid sites, except one segment per long path chosen at random (three random choices per torus). Checks: (i) edges $=$ sites $-$ components (a forest); (ii) every component contains at most one $b$-grid site; (iii) every link of every long path except its retained mark is in $F_b$; (iv) on tori with $bL\le16$, with random SU(2) fields and $h=I$ at the chosen roots (the $b$-grid site of a component, otherwise its smallest even site), every fixed link becomes $I$ and every retained mark becomes the long-path product. Prediction: all pass.
