@@ -1,0 +1,1 @@
+Independent Opus source frozen before any N32e output. SHA-256 59a2127a8fa5b85f0d4b0a0d5f8dc374ea44ef90656d39da9a93fee09cacbf0e. No modifications. Uses regauged toggle cosets with two independent basis/minimum representative checks and exact rational residual. Incidence and dimension are printed and compared to the registered predictions.
