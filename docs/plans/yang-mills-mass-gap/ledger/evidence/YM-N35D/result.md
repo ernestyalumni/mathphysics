@@ -19,3 +19,7 @@ transfer, with degree-one spatial endpoint factors. The next task is
 the complete reciprocal normalized prediction Gram and the explicit
 ordinary-Wilson approximation/error rule in N35C; no actual Wilson
 angle or gap value is inferred.
+
+Public CSV copies of the independent reader are normalized to LF only;
+they are then byte-identical to the primary files. Raw CRLF output
+is preserved in the private acquisition archive. No rational field changed.
