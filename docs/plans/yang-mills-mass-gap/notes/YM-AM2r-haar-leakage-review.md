@@ -12,7 +12,7 @@ Reviewed pin: a06fdea18 (YM-AM2, December 19, 2026). Verdict: **changes** with a
 
 ## Labels
 
-- **reviewed**: Theorem 1, the identified correction to Theorem 2(i), (A), and Proposition 4's conditional algebra.
+- **conjectured** (cross-family source review completed): Theorem 1, the identified correction to Theorem 2(i), (A), and Proposition 4's conditional algebra. The program requires further formal or named expert validation for natural-language theorems.
 - **conjectured** (new paper derivations awaiting independent review): the repair of Theorem 2, the explicit finite-torus averaged bound, the gauge-invariant lower-bound example and the aligned-window normalization argument. The counterexamples are exact, finite probability arguments.
 - **source-claims**: the block-tree definition and properties, the projected map and global inverse, and the upward-step and three-bound split theorems, at the checked source locations.
 
@@ -20,7 +20,7 @@ Reviewed pin: a06fdea18 (YM-AM2, December 19, 2026). Verdict: **changes** with a
 
 ### 1. The periodic line law
 
-I opened Hexagon v7, main.tex:25091–25124 (block tree), 26507–26530 (two-block paths), 32939–33090 (projected average and inverse), 8135–8255 (split and upward-step statements/proofs), and 8938–9019 (three-bound split). I also read YM-AM2 at the reviewed pin and YM-AX1 E2 at a2d2f577 (the finite-set counting proof). No numerical runs, external calls or edits to the source.
+I opened Hexagon v7, main.tex:25091–25124 (block tree), 26507–26530 (two-block paths), 32939–33090 (projected average and inverse), 8135–8255 (split and upward-step statements/proofs), and 8938–9019 (three-bound split). I also read YM-AM2 at the reviewed pin and YM-AX1 E2 (the finite-set counting proof, re-derived below). No numerical runs, external calls or edits to the source.
 
 Use Haar probability on every fine link of the side $2L$ torus. Root the tree of each block at its even corner. Let $h(x)$ be the gauge that transforms links on the tree to $I$, with $h$ equal to $I$ at the root, and write $a_e=h(x)U_eh(y)^{-1}$ for each active link $e=(x,y)$. The transformation from the original tree links to the fifteen nontrivial $h$ values is triangular and Haar-preserving. Conditional on those variables, the active $a_e$ are i.i.d. Haar by left and right translation. Thus all $h$ variables and active $a_e$ are jointly independent Haar in these coordinates.
 
