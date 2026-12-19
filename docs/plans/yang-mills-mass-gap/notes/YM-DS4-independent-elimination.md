@@ -43,6 +43,8 @@ E_h=exp(r_h omega),
 s_h=1/4+(E_h-1)E_h sqrt(tau/3).
 ```
 
+For numerical controls beyond the source's quoted radius 2.088, the already derived Bessel inequalities of its Lemma q-lem:moments hold at every positive radius. With r=6 beta and u=1+sqrt(r²+9), the Riccati identity and A(r)<=r/u give Hessian eigenvalues at least (8-u)/u² whenever u<8, decreasing in the radius; the gradient upper bound at 5 beta is the analogous explicit ratio. The entire-function bounds of DS2e give phi''<=0 with |phi''|<=1/192 and 0<=phi'''<=1/1536. In the source's exact third-derivative cubic formula P=12 r phi'', Gamma=8 r³ phi''', the two terms have opposite signs. Hence |P+Gamma|<=max(r/16,r³/192) and (2/3)|P|<=r/24. For r²<=12 this supplies M<=r/16 on the whole ball, independent of the source's smaller numerical-radius lemma. At radii <=2.088 the sharper source bound of DS2 may still be used. These extensions will be audited together with the coefficient if a larger-radius endpoint is attained.
+
 The source tilt/one-site argument used in DS2 applies to any such bounded total exponent remainder: response to a change of the combined linear field has W_1 coefficient s_h, and a remainder difference of spherical Lipschitz constant L contributes at most E_h L/3 to W_1 by the vMF Poincare comparison and Cauchy-Schwarz. Those bounds depend on the total remainder oscillation only; the linear field itself may be arbitrary. Replacing r_h by its original maximum rather than the number of still active eliminated partners is a conservative bound across all P.
 
 Now change one surviving boundary coordinate k by chordal displacement delta. There are three possible contributions to the conditional h response.
