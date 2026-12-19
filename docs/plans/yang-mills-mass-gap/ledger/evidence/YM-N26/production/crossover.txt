@@ -1,0 +1,40 @@
+== 1/45 M0 producer
+point x = 2.050000  kappa = 0.0391320092 +- 0.0010663375  above
+point x = 2.391667  kappa = 0.0116498587 +- 0.0004264126  at or below
+point x = 2.733333  kappa = 0.0035647515 +- 0.0002050152  at or below
+CROSSOVER BRACKETED between x = 2.050000 and 2.391667: x* = 2.209561 +- 0.006325
+== 1/45 M0 second
+CROSSOVER x* 2.2095610182238201e0
+CROSSOVER sigma 6.3251258787585174e-3
+CROSSOVER downward 1
+CROSSOVER crossings 1
+== 1/45 MA producer
+point x = 2.050000  kappa = 0.0476600363 +- 0.0013369901  above
+point x = 2.391667  kappa = 0.0125851811 +- 0.0004029818  at or below
+point x = 2.733333  kappa = 0.0037358763 +- 0.0002172601  at or below
+CROSSOVER BRACKETED between x = 2.050000 and 2.391667: x* = 2.245777 +- 0.005622
+== 1/45 MA second
+CROSSOVER x* 2.2457774982709156e0
+CROSSOVER sigma 5.6223078450261775e-3
+CROSSOVER downward 1
+CROSSOVER crossings 1
+== 1/80 M0 producer
+point x = 2.050000  kappa = 0.0391320092 +- 0.0010663375  above
+point x = 2.391667  kappa = 0.0116498587 +- 0.0004264126  at or below
+point x = 2.733333  kappa = 0.0035647515 +- 0.0002050152  at or below
+CROSSOVER BRACKETED between x = 2.050000 and 2.391667: x* = 2.371805 +- 0.009732
+== 1/80 M0 second
+CROSSOVER x* 2.3718054549445462e0
+CROSSOVER sigma 9.7316108320387312e-3
+CROSSOVER downward 1
+CROSSOVER crossings 1
+== 1/80 MA producer
+point x = 2.050000  kappa = 0.0476600363 +- 0.0013369901  above
+point x = 2.391667  kappa = 0.0125851811 +- 0.0004029818  above
+point x = 2.733333  kappa = 0.0037358763 +- 0.0002172601  at or below
+CROSSOVER BRACKETED between x = 2.391667 and 2.733333: x* = 2.393578 +- 0.008958
+== 1/80 MA second
+CROSSOVER x* 2.3935775062551370e0
+CROSSOVER sigma 8.9578571120592799e-3
+CROSSOVER downward 1
+CROSSOVER crossings 1

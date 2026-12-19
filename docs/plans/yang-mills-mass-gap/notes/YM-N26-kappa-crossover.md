@@ -2,7 +2,74 @@
 
 Claude Opus 5.5 (tracker name `claude-opus55-n26`), December 18, 2026. Packet assigned by the acting PI on local tracker item 13. Built on YM-N25 (its instrument, procedure and production result). Registration: `ledger/evidence/YM-N26/registration.md`, committed at `9c49a95e3` before any N26 stream existed, with addendum A (validation). The production runs (7.0 GPU-hours on the RTX 3060 and RTX 3070) are launched by the PI and are **not** part of this packet.
 
-## Result
+## Production result (acting PI, December 19, 2026)
+
+**Measured (registered, two reducers).**
+- **Production.** Seven streams, from 23:45 to 03:15 UTC, each ending at the registered 12,600 s.
+- **Reduction.** Done at 09:23 UTC, about six hours late, because the session's login expired. No stream was read before the second reducer was frozen (be25d27b, 00:04 UTC).
+- **Agreement.** The producer and Grok 4.7's blind reducer agree on every variant, error, interval, label, crossover and regulator value to all printed digits.
+- **Headers.** The PI checked β, L and T in every stream header against the registration (addendum A6). All match: (a) β = 2.3235 with 14³ × 28; (b) β = 2.3235 with 16³ × 32; (c) β = 2.4108 with 16³ × 32.
+
+| Point | x | Measurements | κ M0 (t* = 2) | κ MA (t* = 2) | Label (1/45) | 1/80 |
+|---|---|---|---|---|---|---|
+| N25: n = 6, β = 2.3235 | 2.05 | 137,600 | 0.0391 ± 0.0011 | 0.0477 ± 0.0013 | ESTIMATE_ABOVE | ABOVE |
+| (a) n = 7, β = 2.3235 | 2.392 | 42,400 | 0.01165 ± 0.00043 | 0.01259 ± 0.00040 | STRADDLES | STRADDLES |
+| (b) n = 8, β = 2.3235 | 2.733 | 24,000 | 0.00356 ± 0.00021 | 0.00374 ± 0.00022 | ESTIMATE_BELOW | BELOW |
+| (c) n = 8, β = 2.4108 | 2.05 | 33,600 | 0.0299 ± 0.0008 | 0.0377 ± 0.0014 | ESTIMATE_ABOVE | ABOVE |
+
+- **Label at (a).** STRADDLES comes only from MB at t* = 3, whose interval reaches 0.0265. M0 and MA at t* = 2 lie more than 20 errors below 1/45.
+- **Anchors at t* = 2.**
+
+  | Point | m₀ | E_T | m_E | σ_eff |
+  |---|---|---|---|---|
+  | (a) | 1.1214 | 1.6217 | 1.8711 | 0.1213 |
+  | (b) | 1.1493 | 1.7930 | 1.8360 | 0.1162 |
+  | (c) | 0.9180 | 0.9666 | 1.4396 | 0.0646 |
+
+**The 1/45 crossover** (registered result; log-linear interpolation; the bracket is n = 6 and 7 for both variants):
+- **x*_M0 = 2.2096 ± 0.0063**
+- **x*_MA = 2.2458 ± 0.0056**
+
+These errors are statistical only. The registered continuum-model interpolation bias is about +0.011 (M0) and +0.014 (MA); it is the larger error, and it is not subtracted.
+
+Descriptive, 1/80: x*_M0 = 2.372 ± 0.010 and x*_MA = 2.394 ± 0.009.
+
+**Regulator check** (registered rule: (c) at t* = 3 against N25 at t* = 2, pass if |z| ≤ 3): **CONSISTENT**.
+- **The z values.** −2.08 for M0 and −1.94 for MA, both with the same sign.
+- **The sign.** The registration expected (c) to read about +0.7 errors high, because its physical time is later. It reads about 2 errors low instead, about 2.7–2.8 errors from the stated expectation.
+- **Descriptive comparisons.**
+  - *Equal physical time* ((c) at t* = 4 against N25 at t* = 3): z = −1.06 for M0 and −1.35 for MA.
+  - *Equal lattice time* (both at t* = 2): (c) is 24% (M0) and 21% (MA) below N25.
+- **Reading.** The rule passes, but there is a hint that κ at fixed x falls as the lattice is refined.
+  - *The likely source (descriptive).* m₀/√σ_eff is 3.34 at β = 2.3235 and 3.61 at β = 2.4108, so the glueball is heavier relative to the string tension on the finer lattice.
+  - *The consequence.* If that trend continues to the continuum, the crossover at β = 2.3235 overestimates the continuum crossover. One regulator pair cannot decide this.
+
+**Replicas** (reported, not a gate). Desktop against laptop, MA at t* = 2:
+
+| Point | Desktop | Laptop | z |
+|---|---|---|---|
+| (a) | 0.01283 ± 0.00066 | 0.02048 ± 0.00359 | −2.1 |
+| (b) | 0.00373 ± 0.00032 | 0.00386 ± 0.00036 | −0.3 |
+| (c) | 0.03693 ± 0.00158 | 0.03901 ± 0.00135 | −1.0 |
+
+The laptop-only reduction at (a) is noisy. This matches the small-sample effect of N25 addendum A6: the estimator is nonlinear in the class energies, so a single noisy low class moves it.
+
+**Registered predictions.**
+- **Held:**
+  - the label at (a) is not ABOVE;
+  - (b) is BELOW 1/45 and below 1/80;
+  - (c) is ABOVE, and the regulator verdict is CONSISTENT;
+  - x*_M0 = 2.21 and x*_MA = 2.25 are inside [2.15, 2.30], predicted 2.20 and 2.24.
+- **Close:**
+  - the κ values at (a) and (b): M0 0.0117 against 0.0112 predicted at (a), and 0.0036 against 0.0040 at (b);
+  - the 1/80 crossover: 2.37–2.39 against about 2.36–2.38.
+- **Missed:** the κ values at (c). The prediction scaled m₀ by a√σ from N25, giving 0.0403 (M0) and 0.0489 (MA); the measured values are 0.0299 and 0.0377. This is the regulator effect above.
+
+**What it means for the program.** At β = 2.3235, the spectral estimate of the seed cost falls below 1/45 between x = 2.05 and 2.39. The interpolated crossing is at x* ≈ 2.21–2.25 in the nominal units x = n a √σ, with a√σ = 2.05/6. In this estimate, the seed κ ≤ 1/45 at fixed physical length holds on a box of side about 2.2–2.3 in units of 1/√σ or more.
+- **Its status.** It is an estimate with a model error, not a bound, and it comes from one coupling plus one regulator check.
+- **The regulator hint.** The hint of a lower κ on the finer lattice suggests that the continuum crossover is no larger than this.
+
+## Result (design, before production)
 
 1. **A registered scan.** It asks where the spectral estimate of κ = 2 log(1 + g(n)) − log(1 + g(2n)) crosses 1/45 in physical length x = n a√σ, and whether N25's value at x ≈ 2.05 depends on the lattice spacing. It uses N25's instrument unchanged, at three points:
    - (a) β = 2.3235, n = 7, 14³ × 28 (x = 2.39);

@@ -1,0 +1,2 @@
+n26b-9260000002-disp.tsv: 97 complete bins of 100 measurements, 8 jackknife bins of 12
+n26b-9260000012-disp.tsv: 148 complete bins of 100 measurements, 8 jackknife bins of 18

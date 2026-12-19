@@ -13,3 +13,5 @@ With the N25 instrument (`dispersion_scan ... epp`, `dispersion_fit kappa`), gen
 ## State
 
 December 18, 23:45 UTC: registration committed (9c49a95e3) before any N26 stream; validation W0-W9 passed (addendum A); brief for Grok written. Next: Grok's reducer, then production by the PI (7.0 GPU-hours, registration section 9).
+
+December 19, 09:30 UTC: done. 1/45 crossover x*_M0 = 2.2096 +- 0.0063, x*_MA = 2.2458 +- 0.0056 (both reducers); (a) STRADDLES (MB only), (b) ESTIMATE_BELOW, (c) ESTIMATE_ABOVE; regulator CONSISTENT (z = -2.08, -1.94, opposite in sign to the stated +0.7 bias). Reduction delayed about 6 h by an expired login; no stream was read before the second reducer was frozen.
