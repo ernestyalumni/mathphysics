@@ -1,0 +1,63 @@
+YM-N28r synthetic controls
+PASS sha256 empty :: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS sha256 abc :: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+PASS sha256 chunked equals one-shot :: 1000 bytes in chunks of 37
+PASS big pow and decimal :: 10000000000000000000000000000000000000000
+PASS big mul/add signs :: -123456789012345678901234567890
+PASS g* implication d=1/45 :: (1+g*)^2/(1+g*^2) > U_d exact: true; U_d=1.022470978 > exp(d)=1.022470975; kappa(g*)=2.234558e-2 > d=2.222222e-2; next smaller 1e-4 multiple fails the test: true
+PASS g* implication d=1/80 :: (1+g*)^2/(1+g*^2) > U_d exact: true; U_d=1.012578452 > exp(d)=1.012578452; kappa(g*)=1.252079e-2 > d=1.250000e-2; next smaller 1e-4 multiple fails the test: true
+PASS ratio r_t strictly increasing, r(0)=0, r(1)=1 (exact, sampled grid) :: e = T-2t in 16..40
+PASS block size and trimming :: 8->(4,8) 9->(4,8) 13->(4,12) 15->(4,12) 16->(8,16) 31->(8,24) 32->(16,32) 47->(16,32) 100->(16,96) 7->(2,6) 
+PASS stream statistics (alternating series, linear series, between-stream SE, trailing trim) :: alt var 6.666667e-2; linear var 1.600000e1; pooled 3.500 SE 1.500000; trimmed mean 1
+PASS stream with fewer than eight bins is rejected :: 7 bins
+PASS outward interval at 1e-14 with padding :: width 3.000e-14
+PASS parser accepts a valid synthetic stream :: bins 13 classes G 10 P 6
+PASS parser retains t=0..4 and trims 13 bins to 12 with B=4 :: nr 12 B 4
+PASS digest mismatch is rejected :: wrong SHA-256
+PASS malformed input rejected: partial final bin (last row missing) :: file ends inside bin 12 after 17 of 18 records; 12 complete bins precede it (partial final bin)
+PASS malformed input rejected: duplicated bin id :: line 73: unexpected record G bin 2 class 0; expected G bin 3 class 0 (missing, duplicated or reordered record)
+PASS malformed input rejected: skipped bin id :: line 73: unexpected record G bin 4 class 0; expected G bin 3 class 0 (missing, duplicated or reordered record)
+PASS malformed input rejected: unequal measurement count :: line 55: measurement count 4 differs from the header bin size 3
+PASS malformed input rejected: header L differs from manifest :: header mismatch with manifest: L=5 T=8 beta=2.3235 seed=7
+PASS malformed input rejected: multiplicity disagrees with independent enumeration :: line 3: G multiplicity 7 disagrees with the independent enumeration
+PASS malformed input rejected: NaN value :: line 53: non-finite value
+PASS malformed input rejected: extra field in a row :: line 52: 51 values, expected 50
+PASS malformed input rejected: file ends with a partial row :: line 252: file ends with a partial row (no newline)
+PASS malformed input rejected: class record missing inside a bin :: line 39: unexpected record G bin 1 class 3; expected G bin 1 class 2 (missing, duplicated or reordered record)
+PASS malformed input rejected: records out of order inside a bin :: line 52: unexpected record E bin 1 class 0; expected P bin 1 class 5 (missing, duplicated or reordered record)
+PASS malformed input rejected: comment line among data :: line 55: comment line inside the data
+PASS seven complete bins parse but fail the eight-bin gate :: 7 bins
+PASS seed mismatch with manifest rejected :: seed 8 vs 7
+PASS class counts, orbit sizes equal multiplicities, totals L^3 and L^2, self-conjugate f=1 :: L=12: 84 G classes, 28 P classes, max f 8; L=14: 120 G classes, 36 P classes, max f 8; L=16: 165 G classes, 45 P classes, max f 8; L=18: 220 G classes, 55 P classes, max f 8; L=20: 286 G classes, 66 P classes, max f 8; 
+PASS generic folded tuple (1,2,3) at L=12: 48 momenta, 4 representatives, f=8 :: 48 4 2 8
+PASS folded tuple (1,1,2): 24 momenta, 3 representatives, f=6 :: 24 3 2 6
+PASS folded tuple (0,0,L/2): 3 momenta, 1 representative, f=1 :: 3 1 1 1
+PASS P factors :: f=1 iff both coordinates in {0, L/2}
+PASS exact inertia: nonzero-diagonal Schur pivot [[2,1],[1,1]] :: (2, 0)
+PASS exact inertia: all-zero-diagonal off-diagonal pivot [[0,1],[1,0]] :: (1, 1)
+PASS exact inertia: zero-diagonal pivot plus a negative direction :: (1, 2)
+PASS exact inertia: zero diagonal appearing after a Schur step :: (2, 1)
+PASS exact inertia: zero matrix :: (0, 0)
+PASS exact inertia: negative definite 2x2 :: (0, 2)
+PASS exact inertia: two hyperbolic blocks :: (2, 2)
+PASS exact inertia agrees with floating eigenvalue counts on random integer matrices :: 400 of 400
+PASS row-radius Loewner enclosure L <= C <= U on random rational endpoint examples :: 200 random symmetric 3x3 interval matrices
+PASS N28 two-level control (true g=1/64) d=1/45: exclusion :: m=49999998 x=0.49999998 y=1.562500e-2 S>g*: true purity: true
+PASS N28 two-level control (true g=1/64) d=1/80: exclusion :: m=49999999 x=0.49999999 y=1.562500e-2 S>g*: true purity: true
+PASS N28 excited-only null control d=1/45: zero weights :: m=0
+PASS N28 excited-only null control d=1/80: zero weights :: m=0
+PASS N28 excited-only null control as rest class: zero weight :: m=0
+PASS N28 excited-only null control as E class: zero weight :: m=0
+PASS comparison at S = g*: strict false, weak true; below g*: both false :: Cmp { s_gt: false, s_ge: true, pur_gt: true } Cmp { s_gt: false, s_ge: false, pur_gt: true }
+PASS G0 thermal-mean subtraction: exact (mean point) and straddling-zero square :: true true
+PASS N28b legal-seed fixture (d=1/45): no exclusion, weights <= truth, q >= max true weight, monotone weights, q nonincreasing, probe adds nothing :: [stage 1 q=1.130000e-2 H=1.630e-8 S=8.920997e-3 ms=[39999998, 39999998, 29999998, 0]] [stage 2 q=6.475002e-3 H=3.068e-9 S=8.920999e-3 ms=[39999999, 39999999, 29999999, 0]] [stage 3 q=6.475001e-3 H=3.068e-9 S=8.920999e-3 ms=[39999999, 39999999, 29999999, 0]]  stop: stable q
+PASS N28b legal-seed fixture: first reduction tightens q and H :: stages 3
+PASS N28b same fixture at d=1/80 (true g=0.00892 > g*=0.0063): exclusion at the first stage, as for N28 :: S=8.920999e-3 g*=6.300000e-3
+PASS N28b first stage reproduces N28 :: class weights identical
+PASS N28c legal-seed fixture (n=6,T=24): ordered weights below the actual spectrum, no exclusion :: ranks [39999993, 34999973, 29999973, 24999973]; matrix S=6.907388e-3; scalar-only S=4.095996e-3; g*=1.130000e-2; matrix exclusion false; scalar-only exclusion false; incompat false
+PASS N28c above-seed fixture (n=6,T=24): matrix sum excludes d=1/45 while the single-state sum cannot :: ranks [39999993, 39999973, 39999973, 29999973]; matrix S=1.301696e-2; scalar-only S=4.095996e-3; g*=1.130000e-2; matrix exclusion true; scalar-only exclusion false; incompat false
+PASS N28c rank control f=2 (positive real matrix of rank 2 at one eigenvalue 2/5): at most one state per momentum :: ranks [39999998, 0]
+PASS N28c rank control f=4 (positive real matrix of rank 4 at one eigenvalue 2/5): at most one state per momentum :: ranks [39999998]
+PASS N28c excited-only null on a one-entry matrix: no weight :: [0, 0, 0, 0]
+PASS N28c two-level control: first rank at least the scalar value, exclusion :: ranks [49999993, 0, 0, 0] scalar 49999993
+SUMMARY: 61 of 61 checks passed
