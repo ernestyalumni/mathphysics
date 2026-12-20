@@ -1,0 +1,156 @@
+== 0. big-number self-tests
+self-tests passed (200 u128 divisions, big division identity, decimal round trip, isqrt, gcd, rational, sqrt enclosure)
+published rows parsed: 21 (fixed pattern entries 16)
+
+== 1. gates: independence, bit order, mutation
+universal L=4 bit-order string digit i = axis i: independent, 256 eliminated links, 1024 free links, classes with rows 48
+universal L=6 bit-order string digit i = axis i: independent, 1296 eliminated links, 5184 free links, classes with rows 48
+universal L=8 bit-order string digit i = axis i: independent, 4096 eliminated links, 16384 free links, classes with rows 48
+universal L=4 bit-order reversed: REJECTED (plaquette 1 contains 2 eliminated links (independence gate))
+universal L=6 bit-order reversed: REJECTED (plaquette 1 contains 2 eliminated links (independence gate))
+universal L=8 bit-order reversed: REJECTED (plaquette 1 contains 2 eliminated links (independence gate))
+G116: free classes 60 (expected 60), eliminated classes 15
+  L=4 bit-order direct: independent
+  L=4 bit-order reversed: REJECTED (plaquette 9 contains 2 eliminated links (independence gate))
+W4F: free classes 49 (expected 49), eliminated classes 13
+  L=4 bit-order direct: independent
+  L=4 bit-order reversed: REJECTED (plaquette 8 contains 2 eliminated links (independence gate))
+mutation control (add class 0000:0 to J): rejected as expected: plaquette 0 contains 2 eliminated links (independence gate)
+shifted universal pattern rejected: plaquette 2 contains 2 eliminated links (independence gate)
+bit order used: string digit i = axis i
+
+== 2. geometry rows on sides 4, 6, 8
+universal L=4: 48 survivor classes, 256 eliminated links, 1024 free links
+universal L=6: all 48 class rows identical to side 4 (exact integer counts)
+universal L=8: all 48 class rows identical to side 4 (exact integer counts)
+G116 L=4: 45 survivor classes, 240 eliminated links, 960 free links
+G116 L=6: all 45 class rows identical to side 4 (exact integer counts)
+G116 L=8: all 45 class rows identical to side 4 (exact integer counts)
+W4F L=4: 36 survivor classes, 208 eliminated links, 784 free links
+W4F L=6: all 36 class rows identical to side 4 (exact integer counts)
+W4F L=8: all 36 class rows identical to side 4 (exact integer counts)
+universal histogram over 48 classes: surviving partners 12, eliminated partners 6, same-plaquette survivors per j [2, 2, 2, 2, 2, 2], other survivors per j [15, 15, 15, 15, 15, 15]
+universal r_h values: min 6 max 6
+
+== 3. universal pattern, unit weights (published-roundings convention)
+universal .29: alpha 0.883813029122934 (published 0.883813029122934, diff +1.100e-16); formula==geometry true; pass true (published true); worst class 0000:0
+    t6 0.073651085760244 (pub 0.073651085760245, d -4.900e-16), C6 0.026063234530119 (pub 0.026063236899190, d -2.369e-9), D6 0.005406641510542 (pub 0.005406642035905, d -5.254e-10), 2(C-t)+15D = -0.014076079802 sign nonpositive
+    omega 0.002228671901 (rad 0.002228671901, om0 0.003073166792), A 0.334715174822, M 0.102628639713, D_orig6 0.006185346313, D_ref6 0.005406641510
+    original DS4 alpha 0.889241081280636 (published old 0.889241115019869, diff -3.374e-8); tight-roundings alpha 0.883705672300412 (diff to published -1.074e-4)
+universal .30: alpha 0.916428271238213 (published 0.916428271238213, diff +4.400e-16); formula==geometry true; pass true (published true); worst class 0000:0
+    t6 0.076369022603184 (pub 0.076369022603184, d +4.500e-16), C6 0.027931943160380 (pub 0.027931948998874, d -5.838e-9), D6 0.005804954509550 (pub 0.005804954880623, d -3.711e-10), 2(C-t)+15D = -0.009799841242 sign nonpositive
+    omega 0.002552343750 (rad 0.002552343750, om0 0.003464103320), A 0.344502726768, M 0.103712167956, D_orig6 0.006675599402, D_ref6 0.005804954509
+    original DS4 alpha 0.942117354077827 (published old 0.942117492589041, diff -1.385e-7); tight-roundings alpha 0.916284812254153 (diff to published -1.435e-4)
+universal .31: alpha 0.949438288533118 (published 0.949438288533118, diff +6.000e-17); formula==geometry true; pass true (published true); worst class 0000:0
+    t6 0.079119857377759 (pub 0.079119857377760, d -1.600e-16), C6 0.029877825190839 (pub 0.029877830318674, d -5.128e-9), D6 0.006220687679064 (pub 0.006220688994508, d -1.315e-9), 2(C-t)+15D = -0.005173749187 sign nonpositive
+    omega 0.002910053151 (rad 0.002910053151, om0 0.003886350334), A 0.354143344534, M 0.104655669533, D_orig6 0.007189517374, D_ref6 0.006220687679
+    original DS4 alpha 1.012680418345544 (published old 1.012680508657997, diff -9.031e-8); tight-roundings alpha 0.949247945726630 (diff to published -1.903e-4)
+universal .32: alpha 0.982890364738807 (published 0.982890364738808, diff -2.800e-16); formula==geometry true; pass true (published true); worst class 0000:0
+    t6 0.081907530394900 (pub 0.081907530394901, d -3.500e-16), C6 0.031904000183735 (pub 0.031904000183736, d -3.600e-16), D6 0.006654503798063 (pub 0.006654503919191, d -1.211e-10), 2(C-t)+15D = -0.000189503451 sign nonpositive
+    omega 0.003304106666 (rad 0.003304106666, om0 0.004340796541), A 0.363636363636, M 0.105465360267, D_orig6 0.007727855398, D_ref6 0.006654503798
+    original DS4 alpha 1.086475158530417 (published old 1.086475250468210, diff -9.194e-8); tight-roundings alpha 0.982639541147636 (diff to published -2.508e-4)
+    EXACT universal .32: alpha = 71514686332288526827641528/72759576141834259033203125
+    published exact fraction 71514686332288526827641528/72759576141834259033203125
+universal .33: alpha 1.047811234955684 (published 1.047811295891319, diff -6.094e-8); formula==geometry true; pass false (published false); worst class 0000:0
+    t6 0.084736383183242 (pub 0.084736383183242, d +3.300e-16), C6 0.034014007360523 (pub 0.034014012098301, d -4.738e-9), D6 0.007107146073659 (pub 0.007107146119019, d -4.536e-11), 2(C-t)+15D = 0.005162439459 sign positive
+    omega 0.003736886484 (rad 0.003736886484, om0 0.004828272213), A 0.372981351756, M 0.106147507804, D_orig6 0.008291441458, D_ref6 0.007107146073
+    original DS4 alpha 1.163606466884381 (published old 1.163606589736159, diff -1.229e-7); tight-roundings alpha 1.047476588889890 (diff to published -3.347e-4)
+universal .34: alpha 1.116703481618348 (published 1.116703695485391, diff -2.139e-7); formula==geometry true; pass false (published false); worst class 0000:0
+    t6 0.087611202065215 (pub 0.087611202065215, d +1.900e-16), C6 0.036211849580488 (pub 0.036211856580276, d -7.000e-9), D6 0.007579569851694 (pub 0.007579571294690, d -1.443e-9), 2(C-t)+15D = 0.010894842805 sign positive
+    omega 0.004210850416 (rad 0.004210850416, om0 0.005349549346), A 0.382178097415, M 0.106708386338, D_orig6 0.008881187880, D_ref6 0.007579569851
+    original DS4 alpha 1.244187068832512 (published old 1.244187185765848, diff -1.169e-7); tight-roundings alpha 1.116255068179446 (diff to published -4.486e-4)
+universal .35: alpha 1.188564114841681 (published 1.188564300153679, diff -1.853e-7); formula==geometry true; pass false (published false); worst class 0000:0
+    t6 0.090537267630648 (pub 0.090537267630649, d -2.600e-16), C6 0.038502042558258 (pub 0.038502050455932, d -7.898e-9), D6 0.008072662268250 (pub 0.008072663274250, d -1.006e-9), 2(C-t)+15D = 0.017019483878 sign positive
+    omega 0.004728531901 (rad 0.004728531901, om0 0.005905342211), A 0.391226598452, M 0.131250000000, D_orig6 0.009852520178, D_ref6 0.008072662268
+    original DS4 alpha 1.360468439783528 (published old 1.360468557193977, diff -1.174e-7); tight-roundings alpha 1.187967297071758 (diff to published -5.970e-4)
+universal .36: alpha 1.263560973303741 (published 1.263561149143227, diff -1.758e-7); formula==geometry true; pass false (published false); worst class 0000:0
+    t6 0.093520410954235 (pub 0.093520410954236, d -2.100e-16), C6 0.040889670108079 (pub 0.040889671246902, d -1.139e-9), D6 0.008587610355630 (pub 0.008587612157560, d -1.802e-9), 2(C-t)+15D = 0.023552673642 sign positive
+    omega 0.005292540000 (rad 0.005292540000, om0 0.006496308253), A 0.400127050394, M 0.135000000000, D_orig6 0.010585144893, D_ref6 0.008587610355
+    original DS4 alpha 1.456253093288994 (published old 1.456253166072643, diff -7.278e-8); tight-roundings alpha 1.262772017181103 (diff to published -7.891e-4)
+
+== 4. weighted patterns G116 and W4F with the published integer weights
+G116: classes by r_h {4: 3, 5: 9, 6: 33}
+G116 .30: alpha 0.888064102594495 (published 0.888064102594495, diff +2.500e-16); pass true (published true); worst 1011:1 (published 1011:1); tight-roundings alpha 0.887948105085002; min slack 1-B/w 0.111935897405
+G116 .31: alpha 0.922523586822425 (published 0.922523609215543, diff -2.239e-8); pass true (published true); worst 0011:2 (published 0011:2); tight-roundings alpha 0.922367763472212; min slack 1-B/w 0.077476413177
+G116 .32: alpha 0.961025355818531 (published 0.961025361119170, diff -5.301e-9); pass true (published true); worst 1001:0 (published 1001:0); tight-roundings alpha 0.960818503417335; min slack 1-B/w 0.038974644181
+    EXACT G116 .32: alpha = 272769264967358308275238971948033759668076355487009788456970408411/283831496553005455601856600484407217127736657857894897460937500000
+    weights min 81637 max 100000 zeta 1.224934
+G116 .33: alpha 1.007881319370936 (published 1.007881338970624, diff -1.960e-8); pass false (published false); worst 1011:3 (published 1011:3); tight-roundings alpha 1.007599715261230; min slack 1-B/w -0.007881319370
+G116 .34: alpha 1.062621729045732 (published 1.062621915414854, diff -1.864e-7); pass false (published false); worst 1000:1 (published 1000:1); tight-roundings alpha 1.062253984728026; min slack 1-B/w -0.062621729045
+G116 .35: alpha 1.123398299703252 (published 1.123398423127761, diff -1.234e-7); pass false (published false); worst 1001:3 (published 1001:3); tight-roundings alpha 1.122917469900499; min slack 1-B/w -0.123398299703
+G116 .36: alpha 1.187451339080565 (published 1.187451489777389, diff -1.507e-7); pass false (published false); worst 0001:2 (published 0001:2); tight-roundings alpha 1.186812066847998; min slack 1-B/w -0.187451339080
+W4F: classes by r_h {3: 4, 4: 6, 5: 18, 6: 8}
+W4F .35: alpha 0.882497473074881 (published 0.882497515201887, diff -4.213e-8); pass true (published true); worst 1000:1 (published 1000:1); tight-roundings alpha 0.882258498645834; min slack 1-B/w 0.117502526925
+W4F .36: alpha 0.922030733833752 (published 0.922030762987326, diff -2.915e-8); pass true (published true); worst 1011:2 (published 1011:2); tight-roundings alpha 0.921715898716562; min slack 1-B/w 0.077969266166
+W4F .37: alpha 0.964402852567494 (published 0.964402900196516, diff -4.763e-8); pass true (published true); worst 0010:0 (published 0010:0); tight-roundings alpha 0.963980162425517; min slack 1-B/w 0.035597147432
+    EXACT W4F .37: alpha = 242918343117797189761327618003932044336351698240157541411318142746844150922128677156684199034441405929536860861/251884720654946752168494935281087545870850473408294619822273730164209745920000000000000000000000000000000000000
+    weights min 74156 max 100000 zeta 1.348508
+    residual 1-B/w per class: 0001:1:0.035602 0001:2:0.035599 0001:3:0.035601 0010:0:0.035597 0010:1:0.035601 0010:2:0.035601 0011:0:0.035605 0011:2:0.035607 0100:0:0.035606 0100:2:0.035606 0100:3:0.035605 0101:0:0.035600 0101:3:0.035602 0110:2:0.035603 0110:3:0.035606 0111:1:0.035601 0111:3:0.035605 1000:0:0.035603 1000:1:0.035604 1000:3:0.035608 1001:1:0.035598 1001:2:0.035602 1010:0:0.035602 1010:1:0.035606 1011:0:0.035601 1011:2:0.035603 1011:3:0.035605 1100:1:0.035597 1101:0:0.035608 1101:1:0.035606 1101:2:0.035603 1110:1:0.035606 1110:2:0.035605 1110:3:0.035600 1111:0:0.035599 1111:3:0.035603
+    control: W4F .37 weights evaluated at .38: alpha 1.022183098836895 (pass false)
+W4F .38: alpha 1.010810320914098 (published 1.010810355607797, diff -3.469e-8); pass false (published false); worst 0110:2 (published 0110:2); tight-roundings alpha 1.010263565597666; min slack 1-B/w -0.010810320914
+W4F .39: alpha 1.061718890981042 (published 1.061718946838669, diff -5.586e-8); pass false (published false); worst 1000:3 (published 1000:3); tight-roundings alpha 1.061009843480949; min slack 1-B/w -0.061718890981
+W4F .40: alpha 1.117126754279213 (published 1.117126784749390, diff -3.047e-8); pass false (published false); worst 1000:3 (published 1000:3); tight-roundings alpha 1.116227558220467; min slack 1-B/w -0.117126754279
+
+== 5. direct exact linear solve (independent of the published integer weights)
+universal .32 direct solve iteration 0: 48 classes, solution positive; nonlinear alpha at solved weights 0.982890364738807 (worst 0000:0), selection changed false
+    solved weights relative to the first class (first six): 0000:0:1.00000 0000:1:1.00000 0000:3:1.00000 0001:0:1.00000 0001:2:1.00000 0001:3:1.00000
+    selection consistent: f(w) = M_sel w <= w - (unit vector)(rounded outward at 1e-20); exact alpha < 1: true; ratio spread = max (B/w) = 0.982890364738807
+    informative (floating point, no decision): spectral radius of the selected map 0.982890364739
+G116 .32 direct solve iteration 0: 45 classes, solution positive; nonlinear alpha at solved weights 0.963035839692246 (worst 1111:1), selection changed false
+    solved weights relative to the first class (first six): 0001:0:1.00000 0001:2:0.99099 0001:3:0.97815 0010:0:1.00000 0010:1:0.99099 0010:2:0.97815
+    selection consistent: f(w) = M_sel w <= w - (unit vector)(rounded outward at 1e-20); exact alpha < 1: true; ratio spread = max (B/w) = 0.963035839692246
+    informative (floating point, no decision): spectral radius of the selected map 0.961020407018
+W4F .37 direct solve iteration 0: 36 classes, solution positive; nonlinear alpha at solved weights 0.967952917116669 (worst 1101:2), selection changed true
+    solved weights relative to the first class (first six): 0001:1:1.00000 0001:2:0.96004 0001:3:0.92507 0010:0:0.81998 0010:1:0.92317 0010:2:0.87847
+W4F .37 direct solve iteration 1: 36 classes, solution positive; nonlinear alpha at solved weights 0.967960844254186 (worst 1101:2), selection changed false
+    solved weights relative to the first class (first six): 0001:1:1.00000 0001:2:0.96004 0001:3:0.92509 0010:0:0.81997 0010:1:0.92316 0010:2:0.87849
+    selection consistent: f(w) = M_sel w <= w - (unit vector)(rounded outward at 1e-20); exact alpha < 1: true; ratio spread = max (B/w) = 0.967960844254186
+    informative (floating point, no decision): spectral radius of the selected map 0.964390924268
+
+== 6. endpoint monotonicity on lower beta (weights of the endpoint row, constants evaluated at each beta)
+universal (endpoint .32): grid of 64 points (step .005), alpha nondecreasing and below one, t_r,C_r,D_r nondecreasing: true (last alpha 0.982890364738)
+G116 (endpoint .32): grid of 64 points (step .005), alpha nondecreasing and below one, t_r,C_r,D_r nondecreasing: true (last alpha 0.961025355818)
+W4F (endpoint .37): grid of 74 points (step .005), alpha nondecreasing and below one, t_r,C_r,D_r nondecreasing: true (last alpha 0.964402852567)
+
+== 7. capped split thresholds (DS4c and DS4d)
+endpoint checks: universal alpha 0.982890364738807 <= .983: true; W4F alpha 0.964402852567494 <= .965: true
+W4F weights max/min 100000/74156 <= 27/20: true
+T universal 0.08190753039490064 (published 0.08190753039490065), T W4F 0.0965670775249237 (published 0.0965670775249237)
+--- universal .32: alpha 0.983 zeta 1.000 ell 0.0050 T 0.081907530394
+DS4c: K0 128.8339182188 (rel diff to published +0.00e0), K_ell 312.6629331478 (+0.00e0), S_ell 25454689.839847 (+0.00e0), S3 9744761600.0000
+DS4c: R-tail threshold 1954855585091144.32 (rel +0.00e0), j 2077 (published 2077), thresholds 30 / 4638.021 / 1954855585091144.3 / 191618842.839
+DS4c: certified even N = 1954855585091146 (published 1954855585091146)
+DS4c at N=1954855585091146: C_F 1.000000000001 R/N^4 16.125000000 delta 8.4999e-12 eps 0.009961 rho 0.010002 eta 0.04016 -> all closing inequalities true
+DS4c at N=1954855585091144: C_F 1.000000000001 R/N^4 16.125000000 delta 8.4999e-12 eps 0.009961 rho 0.010002 eta 0.04016 -> all closing inequalities true
+DS4d: r0 1153 (published 1153), s* 2219 (2219), S 2620.000000 (2620), j 2077
+DS4d: thresholds 198 K0 = 25509.115, layer = 467050.008; certified even N = 467052 (published 467052)
+DS4d at N=467052: C_F 1.004989982 R/N^4 16.193344 delta 0.03610 eps 0.009961 rho 0.199999 eta^2 0.650963 -> all closing inequalities true
+DS4d at N=467050: C_F 1.004990004 R/N^4 16.193345 delta 0.03610 eps 0.009961 rho 0.200000 eta^2 0.650966 -> all closing inequalities false
+--- W4F .37: alpha 0.965 zeta 1.350 ell 0.0120 T 0.096567077524
+DS4c: K0 104.8101964255 (rel diff to published +0.00e0), K_ell 333.3124696304 (+0.00e0), S_ell 4827986.748781 (+0.00e0), S3 299901129.6296
+DS4c: R-tail threshold 64361055658928.03 (rel +0.00e0), j 875 (published 875), thresholds 30 / 3773.167 / 64361055658928.0 / 74829735.748
+DS4c: certified even N = 64361055658930 (published 64361055658930)
+DS4c at N=64361055658930: C_F 1.000000000029 R/N^4 16.125000000 delta 1.0876e-10 eps 0.009887 rho 0.010010 eta 0.04019 -> all closing inequalities true
+DS4c at N=64361055658928: C_F 1.000000000029 R/N^4 16.125000000 delta 1.0876e-10 eps 0.009887 rho 0.010010 eta 0.04019 -> all closing inequalities true
+DS4d: r0 488 (published 488), s* 862 (862), S 1029.666666 (1029.6666666666667), j 875
+DS4d: thresholds 198 K0 = 20752.418, layer = 196684.483; certified even N = 196686 (published 196686)
+DS4d at N=196686: C_F 1.009684741 R/N^4 16.194067 delta 0.03610 eps 0.009887 rho 0.199999 eta^2 0.654031 -> all closing inequalities true
+DS4d at N=196684: C_F 1.009684840 R/N^4 16.194069 delta 0.03610 eps 0.009887 rho 0.200000 eta^2 0.654037 -> all closing inequalities false
+
+== 8. summary of mismatches with the published values
+MISMATCH: universal .33 alpha differs by more than 1e-9: -6.094e-8
+MISMATCH: universal .34 alpha differs by more than 1e-9: -2.139e-7
+MISMATCH: universal .35 alpha differs by more than 1e-9: -1.853e-7
+MISMATCH: universal .36 alpha differs by more than 1e-9: -1.758e-7
+MISMATCH: G116 .31 alpha differs by more than 1e-9: -2.239e-8
+MISMATCH: G116 .32 alpha differs by more than 1e-9: -5.301e-9
+MISMATCH: G116 .33 alpha differs by more than 1e-9: -1.960e-8
+MISMATCH: G116 .34 alpha differs by more than 1e-9: -1.864e-7
+MISMATCH: G116 .35 alpha differs by more than 1e-9: -1.234e-7
+MISMATCH: G116 .36 alpha differs by more than 1e-9: -1.507e-7
+MISMATCH: W4F .35 alpha differs by more than 1e-9: -4.213e-8
+MISMATCH: W4F .36 alpha differs by more than 1e-9: -2.915e-8
+MISMATCH: W4F .37 alpha differs by more than 1e-9: -4.763e-8
+MISMATCH: W4F .38 alpha differs by more than 1e-9: -3.469e-8
+MISMATCH: W4F .39 alpha differs by more than 1e-9: -5.586e-8
+MISMATCH: W4F .40 alpha differs by more than 1e-9: -3.047e-8
