@@ -12,7 +12,7 @@ audit (YM-N35Cr-codex-polynomial-audit), and the N36b and N39b notes.
 **Verdict: ACCEPT WITH CHANGES.** I re-derived every step of N35C and found
 no mathematical error. The finite-rank normalized prediction pencil (6)–(7)
 and all of its identities were independently computed in exact modular
-arithmetic on a finite-group realization, with negative controls (Section 1).
+arithmetic on a finite-group realization, with negative controls (Section 8).
 The changes requested in Section 7 are about precision and reading; none
 alters a claim's truth. The decisive points are:
 
@@ -48,7 +48,7 @@ alters a claim's truth. The decisive points are:
   cross-family review, together with the same-family audit).
 - Identities of N35C (6)–(7) and Section 2 on the 2T² realization:
   **verified** by a named exact check (C1 below), cross-family to the author.
-- Lemmas A, B, C, D and the sharp Hellinger bound of Sections 3–4:
+- Lemmas A, B, C, D (Section 4) and the sharp Hellinger bound (C1):
   **conjectured** (natural-language proofs given here; registered numerical
   checks consistent; not yet reviewed by another family). Lemma C for the
   N35D corner also relies on the N35D spectral decomposition, which is
