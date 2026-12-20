@@ -22,7 +22,7 @@ application uses R552bj–bk.
 
 ### 1. One chain, with the predictors fixed
 
-Use R552bk `64f7c9c9a` Section 3. Condition on all inputs,
+Use R552bk `41a9b6b06` Section 3. Condition on all inputs,
 frames and choices before the independent final noise.
 For a chain of distinct underlying links, its ordered product
 has the predicted product times central convolution noise
@@ -186,9 +186,9 @@ use of reflection positivity.
 Local paper session, paths denote the corresponding notes.
 
 ```sh
-git show 64f7c9c9a:$FBK | sed -n '151,211p'
-git show 58851261e:$FBF | sed -n '225,256p'
-git show 638dc9521:$FBA | sed -n '69,85p'
+git show 41a9b6b06:$FBK | sed -n '151,211p'
+git show 41682e861:$FBF | sed -n '225,256p'
+git show 2de472b3f:$FBA | sed -n '69,85p'
 ```
 
 ## Not done / not checked

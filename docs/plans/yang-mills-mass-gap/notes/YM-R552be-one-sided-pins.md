@@ -22,7 +22,7 @@ diagonal estimate before increasing the opening.
 
 ### 1. A one-sided prediction estimate
 
-Use R552bb `e23ef2574` geometry \(D=D_k\), with central
+Use R552bb `2db75644a` geometry \(D=D_k\), with central
 side \(n\) cube, radius parameter \(R=\lceil s^2\rceil+11\),
 \(s=\log(1/a_k)\) and \(\ell_-\le n a_k\le\ell_+\).
 Write \(D_r\) for the concentric side \((2r+1)n\) box.
@@ -79,7 +79,7 @@ For this calculation take subsequences realizing the
 iterated upper limit of the dual norm with near maximizers.
 At fixed \(k\), all integer forward translates of the chosen
 \(A\) have bounded ordinary norm, with modulus at most one.
-Use R552am `1229b1c1c` Section 3 on this countable list,
+Use R552am `f0a7df83a` Section 3 on this countable list,
 centering coordinates at \(b\). Each fixed minor eventually
 fits. At fixed period keep only fitting entries and then
 pass on the same outer subsequence. This gives a self-adjoint
@@ -129,7 +129,7 @@ A pin on every side is not licensed by (1).
 
 Take a bounded real invariant \(0\le f\le1\) of \(Y_k\)
 with support in a fixed physical box near the center. Use
-the collar kernels \(K_z\) of R552aq `8017ae9af` with \(H=1\).
+the collar kernels \(K_z\) of R552aq `460c244b9` with \(H=1\).
 Let \(\mathcal A\) be all bases for which the cube with its
 collar lies within \(D_{R/3}\). Set
 \[
@@ -158,7 +158,7 @@ Here \(d_*\) measures max-distance divided by \(n\) and
  \mathbb E_\nu |w'_v+A_D w_v|
              \le s_0 e^{Q_0 v}(\delta_W+e^{-R/5}).               \tag{4}
 \]
-For each term use R552ar `2a5cb228d` Section 2. At active
+For each term use R552ar `45e11a1f0` Section 2. At active
 bases, the mean TV error in resampling inside \(D\) is
 bounded by \(\delta_W\) by conditional Jensen since \(D\)
 fits the larger window and includes the collar. At inactive
@@ -196,7 +196,7 @@ Only convergence to zero of the additive errors is used.
 
 ### 4. Positive-energy consequence
 
-Use R552bd `4933b5d37` Sections 3–4 for a fixed earlier
+Use R552bd `81a68f04f` Sections 3–4 for a fixed earlier
 normalized output template \(A(Y_l)\). At each \(k>l\),
 take \(f\) from the real and imaginary parts of the conditional
 pullback of \(\Theta A\) to \(Y_k\). Take \(g\) similarly
@@ -239,12 +239,12 @@ triviality for this route.
 Session inputs using repository-relative note variables.
 
 ```sh
-git show 4933b5d37:$FBD |sed -n '120,171p;209,248p'
-git show 638dc9521:$FAI |sed -n '38,60p'
-git show 638dc9521:$FAM |sed -n '187,216p'
-git show 8017ae9af:$FAQ |sed -n '23,59p'
-git show 2a5cb228d:$FAR |sed -n '45,103p'
-git show 0bac04101:$FAZ |sed -n '86,99p'
+git show 81a68f04f:$FBD |sed -n '120,171p;209,248p'
+git show 2de472b3f:$FAI |sed -n '38,60p'
+git show 2de472b3f:$FAM |sed -n '187,216p'
+git show 460c244b9:$FAQ |sed -n '23,59p'
+git show 45e11a1f0:$FAR |sed -n '45,103p'
+git show fb35168ba:$FAZ |sed -n '86,99p'
 ```
 
 ## Not done / not checked

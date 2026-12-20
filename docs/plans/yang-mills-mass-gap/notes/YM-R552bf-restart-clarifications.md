@@ -14,8 +14,8 @@ budgets are unchanged.
 
 **Source-claims** for the November contracts at the pin in
 Section 6. **Conjectured** for their paper application pending
-review of these clarifications. Read with R552ak `2333c7ce7`,
-R552al `cbecfaaa2` and R552am `1229b1c1c`. The suffixes
+review of these clarifications. Read with R552ak `b703bd182`,
+R552al `8a3ff0473` and R552am `f0a7df83a`. The suffixes
 AK, AL and AM below refer to these notes.
 
 ## Evidence
@@ -297,12 +297,12 @@ of the indicated suffixes. R552akr2 is the separate review
 record on the coordination thread.
 
 ```sh
-git show 2333c7ce7:$FAK |sed -n '178,335p'
-git show cbecfaaa2:$FAL |sed -n '52,73p;151,176p;199,225p'
-git show d6e54e553:$FAM |sed -n '159,179p'
-git show 638dc9521:$FAC |sed -n '27,75p'
-git show d6e54e553:$FAJ |sed -n '37,65p'
-git show d6e54e553:$FAJ |sed -n '61,76p'
+git show b703bd182:$FAK |sed -n '178,335p'
+git show 8a3ff0473:$FAL |sed -n '52,73p;151,176p;199,225p'
+git show 031b46619:$FAM |sed -n '159,179p'
+git show 2de472b3f:$FAC |sed -n '27,75p'
+git show 031b46619:$FAJ |sed -n '37,65p'
+git show 031b46619:$FAJ |sed -n '61,76p'
 S=$1
 V=c1bb5a5566b2bad9d593980d470439f815895317
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }

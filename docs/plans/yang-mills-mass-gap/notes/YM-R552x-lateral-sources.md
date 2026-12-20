@@ -292,8 +292,8 @@ root using the following commands, whose output is the source text.
 ```sh
 N=docs/plans/yang-mills-mass-gap/notes
 git show 8b263c21:$N/YM-R136-ball-transport.md | head -26
-git show 53bc61751:$N/YM-R552w-temporal-collar.md | sed -n '20,190p'
-git show 072d56d86:$N/YM-R552v-seam-response.md | sed -n '192,289p'
+git show 7c437c3ce:$N/YM-R552w-temporal-collar.md | sed -n '20,190p'
+git show c70543129:$N/YM-R552v-seam-response.md | sed -n '192,289p'
 ```
 
 The separate DS2e–g comparison pins are recorded on local item 13.

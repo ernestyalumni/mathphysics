@@ -1,6 +1,6 @@
 # YM-LEM8yr — Native tagged reset audit and observed bad-patch tail
 
-**Same-family paper verdict: accept with a local support clarification.** Reviewed YM-LEM8y at 66dcf37fb against the November source at c1bb5a5566b2bad9d593980d470439f815895317. Equations (1)–(6) survive the checks below with the fixed patch constants, fitting torus, positive kernel cutoffs, Branches, and BlockControl hypotheses of that note. This is a Codex check of Codex work and still needs different-family review. The extension in Section 5 is proposed and additionally depends on R473 (1).
+**Same-family paper verdict: accept with a local support clarification.** Reviewed YM-LEM8y at aeb64ca39 against the November source at c1bb5a5566b2bad9d593980d470439f815895317. Equations (1)–(6) survive the checks below with the fixed patch constants, fitting torus, positive kernel cutoffs, Branches, and BlockControl hypotheses of that note. This is a Codex check of Codex work and still needs different-family review. The extension in Section 5 is proposed and additionally depends on R473 (1).
 
 ## 1. Exact source and finite-route control
 

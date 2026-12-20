@@ -1,6 +1,6 @@
 # YM-DS4d — Reduced cube size thresholds using the actual correlation cutoff
 
-Analytic refinement of the downstream constants in DS4c (b96ee6128, 07e7bc90b). No change to the DS4/DS4b endpoint coefficient or proof. This reduction applies also to the earlier DS2 comparison constants. Supplementary exact arithmetic is separately registered.
+Analytic refinement of the downstream constants in DS4c (ee4a1f92c, 2290d1f0c). No change to the DS4/DS4b endpoint coefficient or proof. This reduction applies also to the earlier DS2 comparison constants. Supplementary exact arithmetic is separately registered.
 
 The previous sufficient cube threshold in DS4c used two very loose infinite sums: it discarded the cap at one in the cross-cube correlation and summed a bound proportional to s r_s starting from the smallest layer. Retaining the cap and restarting the layer recursion after its initial trivial regime sharply reduces the sufficient sizes.
 
@@ -59,7 +59,7 @@ N>=S+2j-1+8j/(.19)^2 .
 
 They imply C_F<=1.1, rho_bar<=.01+.19=.20, and eta²<=.20²*1.1*18=.792<.9². Thus the exact split condition rho_bar²+eta<1 follows. The row ratio in (1) is decreasing in N, so these three requirements can be satisfied by taking a finite threshold and enlarging it as needed for the fitting geometry/source cube choices. Nothing is assumed about a running coupling.
 
-The exact size calculation (registration 562ebf3cf, code 864a28c89, output ledger/evidence/YM-DS4/output-sharp-sizes.txt) gives the following sufficient even cube sides at the same conservative endpoint constants of DS4c:
+The exact size calculation (registration 3b931501c, code 64780e163, output ledger/evidence/YM-DS4/output-sharp-sizes.txt) gives the following sufficient even cube sides at the same conservative endpoint constants of DS4c:
 
 | Endpoint | ell | Near radius r0 | Layer restart s_* | Deficit S | j | Certified sufficient N |
 |---|---:|---:|---:|---:|---:|---:|

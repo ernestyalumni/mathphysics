@@ -21,7 +21,7 @@ in the optional stronger fixed-coupling calibration.
 
 ### 1. The slice calculation
 
-Take the literal kernels of R552bp `f970b8e86` Section 3.
+Take the literal kernels of R552bp `c151818d2` Section 3.
 At the earlier pins \(Y=(b,x)=(B,X_a)\) let \(u=X_{a+1}\),
 \(v=X_{a+2}\). Write \(A(u)=K_h(x,u)\),
 \(K(u,v)=K_h(u,v)\), \(R(v)=K_{P_{\rm per}-(a+2)h}(v,b)\).
@@ -276,8 +276,8 @@ Read in the local paper session using the following note
 paths. `N` denotes the program notes directory.
 
 ```sh
-git show f970b8e86:$FBP | sed -n '111,149p'
-git show f970b8e86:$FBP | sed -n '191,217p'
+git show c151818d2:$FBP | sed -n '111,149p'
+git show c151818d2:$FBP | sed -n '191,217p'
 git show master:$N/YM-R297-pinned-fisher.md | head -63
 git show master:$N/YM-R208-crossing-energy.md | sed -n '18,64p'
 git show master:$N/YM-R214-discrete-rate.md | head -30

@@ -1,6 +1,6 @@
 # YM-R552azr — Independent Opus review of actual signed-gas locality and finite-window entropy
 
-Reviewed R552aw 090d8caf3, R552ax 7172b7695, R552as f617820e3, R552ay 59f73d514, R552az 0bac04101 and R552ayr2 8202ce3e8. The independent Claude Opus reviewer used pinned November source c1bb5a5566b2bad9d593980d470439f815895317, read-only and without Lean or numerical execution. R552ba 638dc9521 and CAL2 d484db85c were conditional budget inputs.
+Reviewed R552aw 854927089, R552ax 920f4c2d9, R552as 4310c59b0, R552ay 0e861bb51, R552az fb35168ba and R552ayr2 7894e9aec. The independent Claude Opus reviewer used pinned November source c1bb5a5566b2bad9d593980d470439f815895317, read-only and without Lean or numerical execution. R552ba 2de472b3f and CAL2 97d969b3f were conditional budget inputs.
 
 ## Verdicts
 
@@ -9,7 +9,7 @@ Reviewed R552aw 090d8caf3, R552ax 7172b7695, R552as f617820e3, R552ay 59f73d514,
 - R552as: REVIEW accept for inventory induction and resource deletion, changes to mark the earlier Section 6 trial-pressure route superseded.
 - R552ay: REVIEW accept conditional on the source E budget and complete halo, with kept-radius source attribution.
 - R552az: REVIEW accept conditional, both finite-window entropy arguments and the separation of locality from variance checked.
-- R552ayr2: REVIEW changes on the original 8202ce3e8, requiring chart upper radius and explicit cross-branch proof dependencies. The local trial packing step accepted. Later author corrections 14e5f0c3a and 57f883515 plus the separate Opus CM7/8 review 2a8338087 address these precision requests; they need the stated hypotheses.
+- R552ayr2: REVIEW changes on the original 7894e9aec, requiring chart upper radius and explicit cross-branch proof dependencies. The local trial packing step accepted. Later author corrections e57255650 and aa6195df5 plus the separate Opus CM7/8 review 7b6d4e649 address these precision requests; they need the stated hypotheses.
 
 No fatal counterexample was found in the core chain. The physical weak variance estimate remains open.
 

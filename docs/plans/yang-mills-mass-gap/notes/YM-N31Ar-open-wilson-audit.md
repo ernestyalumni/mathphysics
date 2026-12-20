@@ -3,7 +3,7 @@
 ## Verdict
 
 **REVIEW accept** for the paper formulas and explicit small-\(s\)
-remainder of YM-N31 at 6f6d39e3b, conditional on the stated
+remainder of YM-N31 at 096f45d81, conditional on the stated
 rectangular open spatial graph and actual physical Wilson transfer.
 The two different fundamental-only transfers both have positive
 quadratic gap response, while the all-spin result need not.
@@ -57,7 +57,7 @@ remains compact.
 
 I checked the matrix entries independently, using the
 N30 Haar pairing argument and N30b graph bounds as earlier
-pins (072c61500, 46594aa8e). Let \(\phi_f=\chi_f\) and
+pins (22ddd4a3b, eef9ef662). Let \(\phi_f=\chi_f\) and
 \(M=\sum_f\chi_f/2\). On the same-face channel, the identity
 \(\chi_f^2=1+\chi_{f,2}\) gives squared amplitudes \(1/4\)
 for each of vacuum and spin-one face. On edge-disjoint pairs,

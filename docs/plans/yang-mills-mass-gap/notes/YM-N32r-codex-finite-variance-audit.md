@@ -3,8 +3,8 @@
 ## Verdict and scope
 
 REVIEW accept, scoped Codex paper audit of N32d at
-b3a224a5d93759e97e1e0793a39770939e39dec2 and N32b at
-083fa68b7. The component counts used by N32d are the
+20247bc1cdcddfc86ead9d5423e662e7be7d0b24 and N32b at
+be16f48b1. The component counts used by N32d are the
 pinned exact records of two independently written
 reducers in N32cr; I checked both records at the pin.
 This is an additional review in the same model family

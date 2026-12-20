@@ -22,7 +22,7 @@ Only the optional coarse channel uses R552az.
 
 ### 1. A bounded test through a single channel
 
-Adopt R552bj `88ff53fa5` Section 1 including integer translations,
+Adopt R552bj `a706437b4` Section 1 including integer translations,
 \(\mathcal L=\limsup_h\limsup_N\), fixed \(D,k\) at these
 returns, \(|U|\le1\), \(w=(1-\tau_{-2})U\).
 Write \(P,F\) for the two ends. Let \(Z\) denote additional
@@ -136,7 +136,7 @@ the entire fine input read by the past channel, with
 fresh seeds integrated out instead.
 
 An optional reduced \(Z\) is the output collar in R552az
-`0bac04101` (4). Put the past data inside its cube,
+`fb35168ba` (4). Put the past data inside its cube,
 the whole collar in the allowed past, and both \(w,F\)
 in the rest of its fitting window. Conditional on the
 collar, resample the cube from its actual conditional
@@ -191,7 +191,7 @@ Consequently the reduced channel to product Haar reference
 has density at most \(C_\rho^{r_*}\), also after mixing.
 Here the reference is on the **transported coordinates**.
 Use \(a\ge r_*\log C_\rho\) in (2) with zero tail.
-R552ba `638dc9521` Section 2 gives \(|\rho|=O(1+s)\),
+R552ba `2de472b3f` Section 2 gives \(|\rho|=O(1+s)\),
 \(s=\log(1/a_k)\), uniformly in later cutoffs and fitting
 periods of the issued construction. Thus
 \[
@@ -227,12 +227,12 @@ Local paper session, variables below denote the matching
 program note paths.
 
 ```sh
-git show 88ff53fa5:$FBJ | sed -n '98,167p'
-git show 1eca52d0a:$FAI | head -60
-git show 1eca52d0a:$FAI | sed -n '74,88p'
-git show 0bac04101:$FAZ | head -105
-git show 59f73d514:$FAY | head -55
-git show 638dc9521:$FBA | head -86
+git show a706437b4:$FBJ | sed -n '98,167p'
+git show f57d020e6:$FAI | head -60
+git show f57d020e6:$FAI | sed -n '74,88p'
+git show fb35168ba:$FAZ | head -105
+git show 0e861bb51:$FAY | head -55
+git show 2de472b3f:$FBA | head -86
 ```
 
 ## Not done / not checked

@@ -53,7 +53,7 @@ If \(d\) and the trial's conditional dependence decay
 superpolynomially in the mesh, so does the conditional
 TV defect in the exact finite-window posterior bisection.
 
-This elementary comparison supplements CMV6a at 3f165a626.
+This elementary comparison supplements CMV6a at 98ffbe21d.
 The trial-law existence, local native conditional mixing and
 quantitative joint-window approximation remain separate
 physical inputs. Same-family paper argument for review.

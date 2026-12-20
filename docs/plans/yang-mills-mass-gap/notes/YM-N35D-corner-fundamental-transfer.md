@@ -1,7 +1,7 @@
 # YM-N35D. Eight-dimensional fundamental polynomial transfer on the SU(2) corner
 
 **Status:** paper derivation and registered finite arithmetic control. Dependency
-N35C, corrected f209a1c36. This is the temporal degree-one polynomial,
+N35C, corrected 9b417d84c. This is the temporal degree-one polynomial,
 not the full Wilson temporal operator.
 
 On the three-face corner of N35B choose its stated rooted tree.

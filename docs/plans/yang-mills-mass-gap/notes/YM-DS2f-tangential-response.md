@@ -1,8 +1,8 @@
 # YM-DS2f — Tangential marginal response
 
-The DS2e equal-radius bound nearly crossed the W4F prescribed single-link class ceiling: at β=.3162, the independently rounded candidate weights give exact upper fraction 80172520747291987/80168000000000000, about 1.000056390921 (>1). Registration 651ec2804, frozen check 2b00f8a4a, output a5b07ea68. We improve its derivative estimate because the proof actually needs only the **tangential** derivative of the exponent remainder for the spherical Poincaré inequality.
+The DS2e equal-radius bound nearly crossed the W4F prescribed single-link class ceiling: at β=.3162, the independently rounded candidate weights give exact upper fraction 80172520747291987/80168000000000000, about 1.000056390921 (>1). Registration cfb2d463f, frozen check ba7660b6b, output a1c69dc02. We improve its derivative estimate because the proof actually needs only the **tangential** derivative of the exponent remainder for the spherical Poincaré inequality.
 
-Throughout retain the radial product derivative bounds (1) of DS2e at 248187d59. Let u∈S³ and Π=I−uuᵀ. For equal norm |c|=|c'|=ρ, δ=c'−c, take z=tβu, 0≤t≤1, x=c+z and x'=c'+z as in DS2e. The difference of scalar Hessian terms (f(|x'|²)−f(|x|²))I disappears after applying it to u and projecting Π. For the rank-one terms,
+Throughout retain the radial product derivative bounds (1) of DS2e at 4ebda2d01. Let u∈S³ and Π=I−uuᵀ. For equal norm |c|=|c'|=ρ, δ=c'−c, take z=tβu, 0≤t≤1, x=c+z and x'=c'+z as in DS2e. The difference of scalar Hessian terms (f(|x'|²)−f(|x|²))I disappears after applying it to u and projecting Π. For the rank-one terms,
 ```
 Π(x'x'ᵀ−xxᵀ)u = Π(c'c'ᵀ−ccᵀ)u+tβ Πδ.
 ```
@@ -31,7 +31,7 @@ No Lipschitz estimate in the ambient ball is needed for N. The other response es
 
 ## Registered result
 
-Registration d903fed15, frozen code 3428a0826. All targets completed with exact rounded-integer weights and rational outward block bounds, using the previous independent periodic stencil and checker. The candidate weight generation is only floating-point optimization, not itself part of the certificate. Complete weights and exact row comparisons are in ledger/evidence/YM-DS2/output-tangential.txt.
+Registration c152b9309, frozen code 5dfb16119. All targets completed with exact rounded-integer weights and rational outward block bounds, using the previous independent periodic stencil and checker. The candidate weight generation is only floating-point optimization, not itself part of the certificate. Complete weights and exact row comparisons are in ledger/evidence/YM-DS2/output-tangential.txt.
 
 | β | Exact-check upper ratio | Sufficient condition |
 |---:|---:|---|

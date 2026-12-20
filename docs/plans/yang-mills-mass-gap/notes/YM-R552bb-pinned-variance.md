@@ -20,8 +20,8 @@ inputs and the native spectral reduction where explicitly used.
 
 ### 1. What law is pinned
 
-Use R552az `0bac04101` (2)–(3), R552ba `638dc9521` and the
-geometry of R552ar `2a5cb228d`. Write \(s=\log(1/a_k)\),
+Use R552az `fb35168ba` (2)–(3), R552ba `2de472b3f` and the
+geometry of R552ar `45e11a1f0`. Write \(s=\log(1/a_k)\),
 \(\ell_-\le n a_k\le\ell_+\) with fixed positive endpoints.
 Take \(R=\lceil s^2\rceil+11\), a box \(D\) of side
 \((2R+1)n\), and its exterior collar \(C\) of thickness \(n\).
@@ -76,7 +76,7 @@ Then \(r\) is a function only of \(S\) by cancellation of
 interior terms and the range bound. The normalization ratio
 is constant in the interior variables. In contrast, use the
 **actual** law for the inequality \(p_y\le A p_x\).
-Indeed R552ay `59f73d514` (1) gives the factor \(e^{2|\rho|}\)
+Indeed R552ay `0e861bb51` (1) gives the factor \(e^{2|\rho|}\)
 on changing the bond before integrating the remote exterior,
 and conditional normalization costs the same factor again.
 R552ba gives \(\log A=O(1+s)\).
@@ -177,7 +177,7 @@ and \(s_f=|Z_f|/n^4\). Then
    \le e^{-\omega v}+\sqrt{\epsilon_x/\omega}
                        +v s_f e^{Q_0v-d},\qquad Q_0=7^4e^3 .      \tag{6}
 \]
-Indeed use the oscillation estimate R552aq `8017ae9af` (8)
+Indeed use the oscillation estimate R552aq `460c244b9` (8)
 with \(H=1\) and intersections with \(D\). A conditional
 update at \(z\) reads only a collar of thickness \(n\)
 outside the updated set and the fixed pins. A change on
@@ -263,12 +263,12 @@ note paths under `docs/plans/yang-mills-mass-gap/notes`
 with the indicated IDs.
 
 ```sh
-git show 638dc9521:$FBA |sed -n '72,96p'
-git show 0bac04101:$FAZ |sed -n '52,75p'
-git show 59f73d514:$FAY |sed -n '31,54p'
-git show 2a5cb228d:$FAR |sed -n '20,103p'
-git show 2a5cb228d:$FAR |sed -n '105,136p'
-git show 8017ae9af:$FAQ |sed -n '154,289p'
+git show 2de472b3f:$FBA |sed -n '72,96p'
+git show fb35168ba:$FAZ |sed -n '52,75p'
+git show 0e861bb51:$FAY |sed -n '31,54p'
+git show 45e11a1f0:$FAR |sed -n '20,103p'
+git show 45e11a1f0:$FAR |sed -n '105,136p'
+git show 460c244b9:$FAQ |sed -n '154,289p'
 ```
 
 ## Not done / not checked

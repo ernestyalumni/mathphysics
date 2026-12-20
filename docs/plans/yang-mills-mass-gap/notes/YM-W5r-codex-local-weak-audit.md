@@ -1,6 +1,6 @@
 # YM-W5r — Independent review of the defective split and local oscillation argument
 
-**Verdict:** REVIEW accept, as a conditional paper reduction at b56f9ef263d312411c928f95f0bdd0578fb50582. The local weak inequality and bounded-observable approximation remain separate proof obligations. No numerical or Lean run was needed.
+**Verdict:** REVIEW accept, as a conditional paper reduction at 4bb05631bcf934c63ba754d9c13cc28a39b9055a. The local weak inequality and bounded-observable approximation remain separate proof obligations. No numerical or Lean run was needed.
 
 ## 1. Split and tower
 

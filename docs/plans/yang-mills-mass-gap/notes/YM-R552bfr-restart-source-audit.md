@@ -1,6 +1,6 @@
 # YM-R552bfr — Exact level identification and interior singleton join audit
 
-**Same-family verdict: accept the clarifications of R552bf at 58851261e.** These checks address the source/functional gaps requested by the independent Opus review R552akr2 at a5c2e7293. They use the November source pin c1bb5a5566b2bad9d593980d470439f815895317. R552ak's interior replacement remains a paper deduction from the source contracts; no Lean replay of the modified induction was performed. The conditional physical conclusions still need their distinct variance premises.
+**Same-family verdict: accept the clarifications of R552bf at 41682e861.** These checks address the source/functional gaps requested by the independent Opus review R552akr2 at 519d3a52c. They use the November source pin c1bb5a5566b2bad9d593980d470439f815895317. R552ak's interior replacement remains a paper deduction from the source contracts; no Lean replay of the modified induction was performed. The conditional physical conclusions still need their distinct variance premises.
 
 ## 1. Same-run levels are definitionally equal
 

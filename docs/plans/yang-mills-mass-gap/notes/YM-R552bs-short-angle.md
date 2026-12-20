@@ -23,7 +23,7 @@ sampled slices, with no dynamics postulate.
 
 ### 1. Literal input and quantifiers
 
-Use R552br `0a27a2685` at each sufficiently late fixed
+Use R552br `56c18be0c` at each sufficiently late fixed
 issued period \(P\) on the same outer sequence. Fix
 \(h>0\) in schedule units. Sample a cycle of \(m=\lfloor
 P/h\rfloor\) slices, with successive spacings tending to
@@ -178,7 +178,7 @@ The distance is in stride indices along the opened path.
 ### 4. Connection to native marks
 
 Take the bounded fine conditional pullback \(f\) of each
-fixed copied template from R552bo `b24e693e4` Section 5.
+fixed copied template from R552bo `05221bb6d` Section 5.
 For large integer delay \(2D\) take
 \(v=\Theta(1-\tau_2)f\) and
 \(w=\tau_{2D}(1-\tau_2)f\), rescaling to unit bounds.
@@ -235,7 +235,7 @@ inner variables have precision proportional to the matrix
 with diagonal \(1+\zeta^2\) and off-diagonal \(-\zeta\).
 Their conditional correlation is therefore
 \(\zeta/(1+\zeta^2)=1/(2\cosh(mh_0))\).
-By the Hermite argument of R552bp `f970b8e86` Section 4
+By the Hermite argument of R552bp `c151818d2` Section 4
 this is the maximal correlation. The normalized thermal
 trace at positive time \(t\) is \((1-e^{-mt})^{-1}\)
 from the same Hermite eigenvalues. Thus the endpoint
@@ -250,10 +250,10 @@ to a two-ended bridge.
 The local session read the following program notes.
 
 ```sh
-git show 0a27a2685:$FBR | sed -n '44,85p'
-git show b24e693e4:$FBO | sed -n '174,195p'
-git show b24e693e4:$FBO | sed -n '219,260p'
-git show f970b8e86:$FBP | sed -n '194,203p'
+git show 56c18be0c:$FBR | sed -n '44,85p'
+git show 05221bb6d:$FBO | sed -n '174,195p'
+git show 05221bb6d:$FBO | sed -n '219,260p'
+git show c151818d2:$FBP | sed -n '194,203p'
 git show master:$N/YM-D1-layer-all-functions.md | grep -n 'sinh' | head -2
 ```
 

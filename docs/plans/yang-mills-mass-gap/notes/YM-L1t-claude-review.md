@@ -70,7 +70,7 @@ uniformly in $K$ and in $L_0\ge2n_0+4$ (the torus condition $L_K\ge2n'+4$ is in 
 
 ### E6. Independent arithmetic
 
-Registered at `aaee8662` before the program existed; program `Rust/exact-transfer/examples/ym_rtow_tower_check.rs` committed at `8f4f14dd` before its first run; output [output.txt](../ledger/evidence/YM-L1t/output.txt). Command, from `Rust/exact-transfer`: `cargo build --release --offline --example ym_rtow_tower_check`, then run the binary (3.6 s, 10 MB, one core at nice 19). Result: 533,162 checks, 0 failures.
+Registered at `f1b33d14` before the program existed; program `Rust/exact-transfer/examples/ym_rtow_tower_check.rs` committed at `9db8aebe` before its first run; output [output.txt](../ledger/evidence/YM-L1t/output.txt). Command, from `Rust/exact-transfer`: `cargo build --release --offline --example ym_rtow_tower_check`, then run the binary (3.6 s, 10 MB, one core at nice 19). Result: 533,162 checks, 0 failures.
 
 - A (exact `u128`): for $n_0\in\{4,10,100,1000,10^5\}$ and $K$ up to 106–119, every hypothesis of Theorems 94, 101, 114 listed in claim 7, the closed forms $n_j=2^j(n_0+3)-3$ and $N_j=2^K(n_0+3)-3\cdot2^{K-j+1}$, $\kappa_j\ge1$, $n_K<2^K(n_0+3)$, the range-zero variant, and the (H1) descent of E5.
 - B: $\Gamma_s-(s-C_\xi)\ge0$ for $s\le10^6$ and seven values of $\xi$ up to $0.95$; the minimum margin is positive in all seven.

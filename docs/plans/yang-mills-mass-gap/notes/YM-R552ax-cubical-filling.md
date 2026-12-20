@@ -210,7 +210,7 @@ each with at most \(4(2q+1)^4\) positive links with both
 endpoints in the box. All changes are within \(2q\) of a
 selected site in max-distance.
 
-For \(z=\sqrt{P/b_0}\) of R552aw `090d8caf3`, \(Cz<t\)
+For \(z=\sqrt{P/b_0}\) of R552aw `854927089`, \(Cz<t\)
 eventually since \(t/z=\sqrt P\to\infty\). The replacement
 may introduce new plaquettes above \(z\) but does not
 introduce any above the actual flag threshold \(t\).
@@ -227,8 +227,8 @@ pin `c1bb5a5566b2bad9d593980d470439f815895317`. These commands
 displayed the conventions and the earlier small-shell comparison.
 
 ```sh
-git show 5dc41b0b5:$FAV |sed -n '76,95p'
-git show 090d8caf3:$FAW |sed -n '22,37p;192,208p'
+git show 2d7424977:$FAV |sed -n '76,95p'
+git show 854927089:$FAW |sed -n '22,37p;192,208p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/Gauge/MatrixGroup '115,126p;169,177p'
 ```

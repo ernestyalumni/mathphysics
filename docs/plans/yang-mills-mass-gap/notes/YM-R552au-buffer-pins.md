@@ -20,7 +20,7 @@ of nonexistence for the full SU(2) law.
 
 ### 1. Short buffers fail for the actual group
 
-Use R552at `c33a989d0` (4). Write \(t\) for the threshold and
+Use R552at `d0e572879` (4). Write \(t\) for the threshold and
 \(s=\log(1/a_k)\). The normalized matrix chord for fundamental
 SU(2) is \(2|\sin(\theta/2)|\) at eigenangles \(\pm\theta\),
 by `chord_price`. For \(0<t<1\) set
@@ -209,8 +209,8 @@ notes directory. These commands displayed the conventions.
 `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show c33a989d0:$FAT |sed -n '23,31p;52,61p'
-git show c33a989d0:$FAT |sed -n '84,116p'
+git show d0e572879:$FAT |sed -n '23,31p;52,61p'
+git show d0e572879:$FAT |sed -n '84,116p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/Gauge/MatrixGroup '114,129p;169,179p'
 so YM/RG/Masks '33,42p'

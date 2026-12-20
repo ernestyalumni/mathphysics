@@ -1,6 +1,6 @@
 # YM-CAL2 — Independent source audit of scalar opening gates
 
-**Verdict:** REVIEW accept, source-contract and arithmetic scope. Reviewed R552ba b2b521f82. This is an independent Codex reading of the published producer and the two growth assumptions of R552az, at November source pin c1bb5a5566b2bad9d593980d470439f815895317. The conditional paper chain R552aw–az still requires its own reviews and weak variance input.
+**Verdict:** REVIEW accept, source-contract and arithmetic scope. Reviewed R552ba 0e7fc26ab. This is an independent Codex reading of the published producer and the two growth assumptions of R552az, at November source pin c1bb5a5566b2bad9d593980d470439f815895317. The conditional paper chain R552aw–az still requires its own reviews and weak variance input.
 
 ## Same selected history
 

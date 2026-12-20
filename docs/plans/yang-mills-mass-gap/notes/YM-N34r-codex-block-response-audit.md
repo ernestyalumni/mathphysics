@@ -3,8 +3,8 @@
 ## Verdict and scope
 
 REVIEW accept, scoped same-family paper review of
-N34 at 6f77cc67c90b5ce099eb9564e43126abcd68e496
-and N34b at 8191897d2d57714768be25139bfeae93bd9affa6.
+N34 at c7f72e909d094e431a135dc231c62cb37dbb700f
+and N34b at aca3f8b52915f809762752399053107e0b5a8760.
 An independent model-family review remains required
 before program reliance. I checked the Haar parity
 argument, conditional convolution, graph eigenvalues,

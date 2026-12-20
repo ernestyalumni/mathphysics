@@ -1,6 +1,6 @@
 # YM-DS2fr. Cross-family review of the equal-radius and tangential response bounds and the W4F point above the class ceiling (YM-DS2e, YM-DS2f)
 
-Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2e](YM-DS2e-equal-radius-response.md) (commit `248187d5`) and [YM-DS2f](YM-DS2f-tangential-response.md) with its registered exact check (registration `d903fed1`, code `3428a082`, output and note at `b69ec9b0`), all on the YM-DS2 branch, on top of YM-DS2 (`e55f7c0c`), which I reviewed earlier (accept; pin on the tracker). Source: Hexagon 2610.00341v7, `main.tex:line`.
+Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2e](YM-DS2e-equal-radius-response.md) (commit `4ebda2d0`) and [YM-DS2f](YM-DS2f-tangential-response.md) with its registered exact check (registration `c152b930`, code `5dfb1611`, output and note at `b82bc448`), all on the YM-DS2 branch, on top of YM-DS2 (`e55f7c0c`), which I reviewed earlier (accept; pin on the tracker). Source: Hexagon 2610.00341v7, `main.tex:line`.
 
 ## Result
 
@@ -21,7 +21,7 @@ Scope note (not a change to DS2e/DS2f): the last paragraph of DS2f extends the r
 
 ## Evidence
 
-Registration `f28df1eb` and program `Rust/exact-transfer/examples/ym_ds2fr_tangential_check.rs` at `28d79773`, both before the run; output [output.txt](../ledger/evidence/YM-DS2fr/output.txt) (5 s, one core). 9 checks, 0 failures.
+Registration `375518e1` and program `Rust/exact-transfer/examples/ym_ds2fr_tangential_check.rs` at `79dad3de`, both before the run; output [output.txt](../ledger/evidence/YM-DS2fr/output.txt) (5 s, one core). 9 checks, 0 failures.
 
 - A: $\varphi'(0)=\frac18$, $\varphi''(0)=-\frac1{192}$, $\varphi'''(0)=\frac1{1536}$ to $10^{-14}$; on $s\in[0,16]$ (step $10^{-3}$) $\varphi''\le0$ with $\lvert\varphi''\rvert$ nonincreasing and $0\le\varphi'''$ nonincreasing.
 - B, with the exact Hessian $H(x)=2\varphi'I+4\varphi''xx^{\mathsf T}$ and gradient $2\varphi'x$: largest ratios of left to right side over $2\times10^6$ random samples and 900 hill climbs, at $\beta=0.25$ and $0.3163$: pointwise tangential inequality (DS2f display) $0.99983$, $0.99980$; integrated tangential bound $\beta^2L_{\rm tan}\lvert\delta\rvert$ $0.9905$, $0.9867$; ambient bound $\beta^2L_{\rm eq}\lvert\delta\rvert$ (DS2e) $0.9652$, $0.9671$. None exceeds one. My registered prediction (ratios about $0.5$–$0.8$) **failed**: the pointwise bound is nearly attained, as expected in the limit of small $\lvert x\rvert$, where $h\to-\frac1{48}$ and the norm bound for $\Pi(c'c'^{\mathsf T}-cc^{\mathsf T})u+t\beta\Pi\delta$ can be saturated. So the bound has no slack there, and it holds.

@@ -6,7 +6,7 @@ Develop a reproducible small SU(2) tensor calculation of the auxiliary block hea
 
 ## Read first
 
-YM-N32b-positive-conditional-variance.md, YM-N32r finite audit (8550edc5a), YM-N32er-trap-band-result.md, YM-N33-su2-star-quartic.md, YM-N33s good/bad partition comparison, and YM-CMV7d finite-cell certificate e2124dca3. Read the source control output for N33A if integrated. Follow the agent protocol and measurement registration.
+YM-N32b-positive-conditional-variance.md, YM-N32r finite audit (fb6a7c79a), YM-N32er-trap-band-result.md, YM-N33-su2-star-quartic.md, YM-N33s good/bad partition comparison, and YM-CMV7d finite-cell certificate 9f7995122. Read the source control output for N33A if integrated. Follow the agent protocol and measurement registration.
 
 ## Work packets
 

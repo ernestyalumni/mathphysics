@@ -241,11 +241,11 @@ W5's defective route.
 
 ## 4. What the native conditional screening can pay
 
-CM7 at 89ea3367a gives a uniform conditional
+CM7 at a666f26d9 gives a uniform conditional
 Hessian on the good convex domain for the
 local retained regular action and actual
 native observation factors, with fixed good
-exterior shell values. CM8 at 93cc26d72
+exterior shell values. CM8 at 8bb98b631
 gives the resulting all-indicator TV change
 under remote good fine pins. With (1)--(2)
 there, the rate is at least
@@ -261,7 +261,7 @@ are admissible in this comparison, since
 they only fix coordinates or retain
 the original product domain.
 
-CM9 at 7eba39ddd gives augmented-law joint
+CM9 at da2708aae gives augmented-law joint
 bad-witness tails of exponent
 \(\zeta=P^{1-o(1)}\), including both the
 native fine curvature and the observed

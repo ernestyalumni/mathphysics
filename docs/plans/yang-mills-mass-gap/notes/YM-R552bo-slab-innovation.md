@@ -83,7 +83,7 @@ is a martingale with \(M_0=\mathbb E[w\mid B]\).
 For the equality, fixing both spatial slices separates
 the two open arcs. Assign temporal links by the intervals
 they span. Haar and every Wilson action term factor between
-the arcs after fixing the slices, as in R552bk `64f7c9c9a`
+the arcs after fixing the slices, as in R552bk `41a9b6b06`
 Section 2. The same statement with just \(X_i\) would
 ignore the thermal return path. Conditional means have
 gauge-invariant versions by Haar averaging. All increments
@@ -191,7 +191,7 @@ Reflection Cauchy–Schwarz costs at most one on their side.
 The future test is \(\tau_{mh}(1-\tau_2)(\tau_{-mh}U)\).
 Since \(U\) starts strictly after \((n+r-1)h\ge2\),
 its shifted base remains strictly on the future side.
-The Gram argument in R552be `d6e54e553` Section 1
+The Gram argument in R552be `031b46619` Section 1
 then costs \(\max_{0\le x\le1}x^{mh/2}(1-x)
 \le2/(mh+2)\). In detail the shifted base and each
 forward translate have ordinary norm at most one.
@@ -219,17 +219,17 @@ It is essential to this disposal of \(M_A\).
 ### 5. Native conclusion and a check of the critical number
 
 Take a fixed bounded copied output template at a sufficiently
-fine **fixed** opening as in R552bd `4933b5d37` Section 4.
+fine **fixed** opening as in R552bd `81a68f04f` Section 4.
 Use its fine conditional pullback \(f\) with the full
 positive-time margin. By the disjoint seed and translation
-identities of R552bf `58851261e` Section 4 the required
+identities of R552bf `41682e861` Section 4 the required
 reflected pairings may be evaluated with these fine tests
 at every fitting regulator. For a large integer \(d\) use
 \(U=\tau_{2d}f\) and \(v=\Theta(1-\tau_2)f\), with fixed
 rescalings to meet the bounds. Use
 \(n=\lfloor 2d/h\rfloor-r\), positive for large \(d\).
 All fixed supports then satisfy (7), which in the common
-Gram space of R552am `1229b1c1c` gives
+Gram space of R552am `f0a7df83a` gives
 \[
  0\le \langle(1-X)u,X^d(1-X)u\rangle
                        \le C_f z^{-d/h}.                         \tag{8}
@@ -275,12 +275,12 @@ Read in the local paper session with variables denoting
 the matching program note paths.
 
 ```sh
-git show 64f7c9c9a:$FBK | sed -n '99,137p'
-git show d6e54e553:$FBE | sed -n '65,94p'
-git show d6e54e553:$FBE | sed -n '165,254p'
-git show 1229b1c1c:$FAM | sed -n '214,264p'
-git show 4933b5d37:$FBD | sed -n '203,254p'
-git show 58851261e:$FBF | sed -n '225,256p'
+git show 41a9b6b06:$FBK | sed -n '99,137p'
+git show 031b46619:$FBE | sed -n '65,94p'
+git show 031b46619:$FBE | sed -n '165,254p'
+git show f0a7df83a:$FAM | sed -n '214,264p'
+git show 81a68f04f:$FBD | sed -n '203,254p'
+git show 41682e861:$FBF | sed -n '225,256p'
 ```
 
 ## Not done / not checked

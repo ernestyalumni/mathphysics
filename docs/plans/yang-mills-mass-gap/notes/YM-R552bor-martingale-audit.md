@@ -1,6 +1,6 @@
 # YM-R552bor — Independent audit of the slab martingale threshold
 
-**Verdict:** REVIEW accept (conditional) of R552bo b24e693e4 Sections 2–5, with the original whole-spatial-slice conditional weak variance input and complete bounded native support/Gram premises retained. The finite torus has a genuine second cut.
+**Verdict:** REVIEW accept (conditional) of R552bo 05221bb6d Sections 2–5, with the original whole-spatial-slice conditional weak variance input and complete bounded native support/Gram premises retained. The finite torus has a genuine second cut.
 
 1. With B=X_0 retained, conditioning on the whole past arc through X_i separates the future arc from its hidden past by B,X_i. Therefore M_i=E[w|B,X_i] is the same martingale as conditioning on the nested whole-past sigma-fields; using X_i alone would not be justified by the finite periodic Gibbs law.
 2. The weighted sum of increments in (3) is exact, and the midpoint predictor for an interior missing slice has error (d_j+d_(j+1))/4 by orthogonality of the two increments. The final predictor has one-sided cost d_r, consistent with a free rather than pinned last slice. This yields (4) with the stated weights. Complexification gives a harmless factor two in the defect.

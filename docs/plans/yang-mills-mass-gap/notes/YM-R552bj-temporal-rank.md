@@ -24,7 +24,7 @@ weak variance, the lower gas comparison or tail triviality.
 ### 1. Geometry, two norms and statement
 
 Use the ordinary output \(Y_k\) and
-\(\mathcal L=\limsup_h\limsup_N\) of R552be `d6e54e553`,
+\(\mathcal L=\limsup_h\limsup_N\) of R552be `031b46619`,
 with cutoff returned first at each issued period and then
 the same outer sequence. Use integer time in schedule
 units. Take a real invariant bounded central primitive
@@ -142,7 +142,7 @@ has the form, up to sign,
 \]
 in outward coordinates, writing \(A\) also for its pullback.
 This uses the full seed separation and aligned covariance
-of R552bf `58851261e` Section 4. Pull back the opposite product
+of R552bf `41682e861` Section 4. Pull back the opposite product
 as a whole. Its reflected norm is bounded by \(2^p\) by
 conditional Jensen and ordinary Cauchy–Schwarz. Disjoint
 seeds give the exact fine pairing. Reflection positivity
@@ -245,11 +245,11 @@ the program notes directory and the variables denoting
 the corresponding note paths under it.
 
 ```sh
-git show d6e54e553:$FBE | sed -n '23,123p'
-git show 638dc9521:$FAI | sed -n '61,78p'
-git show 638dc9521:$FAM | sed -n '187,216p'
-git show 58851261e:$FBF | sed -n '209,256p'
-git show 6427e0af8:$FBH | sed -n '132,166p'
+git show 031b46619:$FBE | sed -n '23,123p'
+git show 2de472b3f:$FAI | sed -n '61,78p'
+git show 2de472b3f:$FAM | sed -n '187,216p'
+git show 41682e861:$FBF | sed -n '209,256p'
+git show 59215fed2:$FBH | sed -n '132,166p'
 ```
 
 ## Not done / not checked

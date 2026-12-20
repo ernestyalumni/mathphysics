@@ -314,7 +314,7 @@ derivatives may be dependent. Compact physical support is used.
 ### 8. Source readings
 
 The section and positive-measure conventions are as in R552ae
-(`948df640c`). These additional readings from `OpenAI-YM-20261104`
+(`a2f2d99f6`). These additional readings from `OpenAI-YM-20261104`
 at the indicated pin supplied the definitions used above.
 
 ```sh

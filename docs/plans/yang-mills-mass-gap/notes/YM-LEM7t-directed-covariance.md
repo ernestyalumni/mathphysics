@@ -1,6 +1,6 @@
 # YM-LEM7t — Directed upper certificates for the finite Gaussian collar
 
-**Reproduced by directed arithmetic, pending independent mathematical and code review.** Dependency YM-LEM7s 47fd84a57. Registration 6c855cbdb, exact comparison code 57f0f797e, scheduling addendum 73e214274.
+**Reproduced by directed arithmetic, pending independent mathematical and code review.** Dependency YM-LEM7s 47fd84a57. Registration 78646db6a, exact comparison code e71cf23aa, scheduling addendum 6cfe69c77.
 
 One low-priority desktop CPU ran the frozen code with one BLAS thread. The registered 16 pencils all passed. For the four-dimensional, one-component Gaussian Maxwell model on side 12 (coarse side 6), the complete quotient comparison gives squared maximal correlations at fine cube side 4
 

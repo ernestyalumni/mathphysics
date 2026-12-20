@@ -1,6 +1,6 @@
 # YM-LEM8t — Negative physical Wilson Hessian at arbitrarily small stationary magnetic curvature
 
-Analytic obstruction, December 19, 2026. Complements the exactly flat holonomy result of LEM8m (`13f171b24)) and the conditional global convexity hypotheses of LEM8c/h. Paper only. Independent review required.
+Analytic obstruction, December 19, 2026. Complements the exactly flat holonomy result of LEM8m (`1f738d9fd)) and the conditional global convexity hypotheses of LEM8c/h. Paper only. Independent review required.
 
 There are periodic stationary SU(2) Wilson backgrounds with all plaquette angles arbitrarily small and with a strictly negative Hessian direction on the physical gauge quotient. A version of the variation is supported in a large fitting box with exterior held fixed. Thus small plaquette angles alone do not imply ordinary global physical curvature convexity, even at a stationary background. This does not concern a fiber with all coarse constraints held fixed (the variation need not lie in it), and does not refute any mass-gap claim. It is an explicit obstruction to importing the globally convex noncompact argument by small-curvature linearization alone.
 

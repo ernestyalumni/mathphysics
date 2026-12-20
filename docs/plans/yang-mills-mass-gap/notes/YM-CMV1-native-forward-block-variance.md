@@ -223,7 +223,7 @@ not a disjoint variance contribution for each intermediate level.
 
 Use November source pin
 c1bb5a5566b2bad9d593980d470439f815895317 under lean/YM,
-and R552ac (7), R552aj Sections 1, 3 at dde25a6a5.
+and R552ac (7), R552aj Sections 1, 3 at dc846ccfc.
 RG/Block.lean 27–46 defines the actual site and bond choices,
 frames, connectors and predicted links. The probability
 law of choices factors into site frame masses followed by

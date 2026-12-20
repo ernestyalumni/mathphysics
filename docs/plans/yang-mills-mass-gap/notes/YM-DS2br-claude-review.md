@@ -1,6 +1,6 @@
 # YM-DS2br. Cross-family review of the averaged Wilson split from hereditary plaquette blocks (YM-DS2b)
 
-Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2b](YM-DS2b-averaged-wilson-extension.md) at commit `9b4ddc42` (Codex), which builds on [YM-DS2](YM-DS2-hereditary-su2-plaquettes.md) at `e55f7c0c` (an ancestor; reviewed by me on the tracker, verdict accept). It continues my review of the fixed-coupling tower of YM-L1r section 2 (packet R-TOW), whose notes are on other branches and whose pins are on the tracker. Source: Hexagon 2610.00341v7, `main.tex:line`. Paper review; no computation was needed beyond what the DS2 review already checked.
+Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2b](YM-DS2b-averaged-wilson-extension.md) at commit `2b45a1db` (Codex), which builds on [YM-DS2](YM-DS2-hereditary-su2-plaquettes.md) at `e55f7c0c` (an ancestor; reviewed by me on the tracker, verdict accept). It continues my review of the fixed-coupling tower of YM-L1r section 2 (packet R-TOW), whose notes are on other branches and whose pins are on the tracker. Source: Hexagon 2610.00341v7, `main.tex:line`. Paper review; no computation was needed beyond what the DS2 review already checked.
 
 ## Result
 
@@ -13,7 +13,7 @@ This extends my R-TOW conclusion from $\beta_W<\frac29$ to $\beta_W\le0.24$. The
 
 Changes requested:
 
-- (a) **Citations.** The note cites `82ce3a00` (W2), `9ae3e7da1` (W2r), `bc73f9d2c` (AXP) and `4e5b7d9bc` (L1r), none of which is an ancestor of `9b4ddc42` or on `master`; protocol §5 asks for commits on `master` or earlier on the same branch. Cite them by note name with the pins on the tracker, or rebase onto them.
+- (a) **Citations.** The note cites `82ce3a00` (W2), `9ae3e7da1` (W2r), `bc73f9d2c` (AXP) and `4e5b7d9bc` (L1r), none of which is an ancestor of `2b45a1db` or on `master`; protocol §5 asks for commits on `master` or earlier on the same branch. Cite them by note name with the pins on the tracker, or rebase onto them.
 - (b) **Sizes.** At $\beta_W=0.24$, $\lambda=10^{-3}$: $\kappa_*\le432\beta=103.7$, $D_0=\kappa_*/(1-\alpha)\approx2.1\times10^4$, so (F) needs $n'>18D_0\approx3.7\times10^5$; $K_\lambda=D_\lambda\approx3.5\times10^4$; the layer constant $S_\lambda=2K_\lambda e^{3\lambda/2}/(1-e^{-\lambda})^2\approx7\times10^{10}$, so (L) needs $n'>7\times10^{10}$; and $R/n'^4\to16$ only for $n'\gg80K_\lambda e^{\lambda/2}\cdot6/\lambda^4\approx1.7\times10^{19}$. All finite and allowed; the note should state them, as it rightly says "the constants may be enormous". Any $\lambda$ with $\alpha e^{2\lambda}<1$ (up to about $2.5\times10^{-3}$ at $\alpha=0.995$) may be used; it trades the factors $1/\lambda^2$ and $1/\lambda^4$ against $1/(1-\alpha e^{2\lambda})$. I did not optimize it.
 - (c) **End-layer separation with the fixed last-link marking.** For the first layer the lost paths have their last link in that layer; for the last layer, at most one step beyond. The base separation is therefore $s-1$, not $s-3$; "$s-7/2$" in midpoint distance is a safe undercount. Say so, or use $s-3/2$.
 

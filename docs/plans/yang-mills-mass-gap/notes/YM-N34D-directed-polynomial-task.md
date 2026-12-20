@@ -5,9 +5,9 @@
 Obtain a directed finite-coupling enclosure of the open
 three-dimensional SU(2) unit-cube auxiliary conditional
 variance calculations. Reuse the N34B two-device and
-independent CPU scalar results at b2d60d5d3, the exact
+independent CPU scalar results at 72d4e82e4, the exact
 sphere/disk formulas of N34b and N34u, and the deterministic
-full-span transformation of N34C at de1acd3ae. Begin with
+full-span transformation of N34C at 040d28dda. Begin with
 rational couplings \(\beta=1/10,1/2,1\) and then
 \(11949/5000,3,4\). The target is a rigorous small finite
 trial-space enclosure including representation tail,

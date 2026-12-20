@@ -14,7 +14,7 @@ is sufficiently small depending only on gamma. Diameters are fine lattice max-no
 ```
 C_B=(N/(2n))^4 [1+O(log N/N)],    n<=floor((N-1)/2).
 ```
-Constants uniform in p in a sufficiently small interval, torus size and coarse field. The proof needs an exponential interaction norm, not a global density comparison on the whole lattice. It extends AM3 (faa5024b2), replacing its finite-range (D) by a direct bound on the summed cross term. This is a candidate paper theorem awaiting independent review. It is the split ingredient that could be combined with a genuine contraction of induced interaction norms, which is a separate task (AM5). It does not establish such contraction or physical weak-coupling tuning.
+Constants uniform in p in a sufficiently small interval, torus size and coarse field. The proof needs an exponential interaction norm, not a global density comparison on the whole lattice. It extends AM3 (e64926074), replacing its finite-range (D) by a direct bound on the summed cross term. This is a candidate paper theorem awaiting independent review. It is the split ingredient that could be combined with a genuine contraction of induced interaction norms, which is a separate task (AM5). It does not establish such contraction or physical weak-coupling tuning.
 
 ## 1. Chart perturbation norm
 

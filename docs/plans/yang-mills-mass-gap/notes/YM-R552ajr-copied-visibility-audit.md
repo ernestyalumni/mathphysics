@@ -3,7 +3,7 @@
 ## Verdict and scope
 
 **Accept with explicit hypotheses (same-family review)** of equations (2)–(5)
-of R552aj, pinned at `dde25a6a5`, as conditional paper deductions from
+of R552aj, pinned at `dc846ccfc`, as conditional paper deductions from
 the November source pin `c1bb5a5566b2bad9d593980d470439f815895317`.
 The additional integral-of-norm bound really occurs before the use of the
 unmarked partition identity. The copying step works for the complete

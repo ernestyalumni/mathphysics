@@ -20,7 +20,7 @@ inputs. The Gaussian controls below are paper calculations.
 
 ### 1. Use a common terminal test
 
-Adopt R552bo `b24e693e4` with stride \(h\), \(r=2\),
+Adopt R552bo `05221bb6d` with stride \(h\), \(r=2\),
 \(B=X_0,\ t=a+2,\ Y=(B,X_a)\), \(a\ge1\). For a bounded
 invariant complex function \(f\) of \(B,X_t\), put
 \[
@@ -257,8 +257,8 @@ Local paper session with `FBO` and `N` the R552bo note
 path and program notes directory.
 
 ```sh
-git show b24e693e4:$FBO | sed -n '38,97p;168,216p'
-git show b24e693e4:$FBO | sed -n '219,260p'
+git show 05221bb6d:$FBO | sed -n '38,97p;168,216p'
+git show 05221bb6d:$FBO | sed -n '219,260p'
 git show 66c232cfc:$N/YM-R552u-weighted-return.md | head -90
 git show master:$N/YM-R105-bounded-local-gap-tests.md | grep -inE "thermal|period|kernel" | head -14
 ```

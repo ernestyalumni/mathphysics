@@ -1,6 +1,6 @@
 # YM-N24B — Repeated alternating HOTRG with O(3) multiplets
 
-Status: completed development calibration, independent-family review pending. Source and registration 7e6286640; deterministic reducer 09079d145. This packet extends N24A's two-step symmetry and raw reconstruction controls to eight alternating merges. It also tests a failure of using local Gram diagnostics to certify a positive transfer. Earlier R428 uses different fixed-space and truncation controls; the new result here is the repeated explicit symmetry blocks on the factored, streamed implementation.
+Status: completed development calibration, independent-family review pending. Source and registration b9621d0be; deterministic reducer 25859df27. This packet extends N24A's two-step symmetry and raw reconstruction controls to eight alternating merges. It also tests a failure of using local Gram diagnostics to certify a positive transfer. Earlier R428 uses different fixed-space and truncation controls; the new result here is the repeated explicit symmetry blocks on the factored, streamed implementation.
 
 ## Execution
 

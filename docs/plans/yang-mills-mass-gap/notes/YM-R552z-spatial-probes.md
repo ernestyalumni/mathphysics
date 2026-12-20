@@ -331,10 +331,10 @@ telescope are R552y (2)–(8).
 
 ```sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show f80446c98:$N/YM-R552r-two-cut.md | sed -n '54,84p'
-git show f80446c98:$N/YM-R552s-continuous-edge.md | sed -n '166,210p'
-git show f80446c98:$N/YM-R552y-marked-cuts.md | sed -n '113,152p'
-git show f80446c98:$N/YM-R552y-marked-cuts.md | sed -n '149,230p'
+git show 256222d98:$N/YM-R552r-two-cut.md | sed -n '54,84p'
+git show 256222d98:$N/YM-R552s-continuous-edge.md | sed -n '166,210p'
+git show 256222d98:$N/YM-R552y-marked-cuts.md | sed -n '113,152p'
+git show 256222d98:$N/YM-R552y-marked-cuts.md | sed -n '149,230p'
 ```
 
 ## Not done / not checked

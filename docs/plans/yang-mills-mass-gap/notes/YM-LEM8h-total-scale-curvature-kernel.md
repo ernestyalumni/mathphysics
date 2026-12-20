@@ -1,6 +1,6 @@
 # YM-LEM8h — Uniform total-scale nonlinear curvature kernels through the constrained flux projection
 
-Proposed analytic result, December 19, 2026. Depends on LEM8f (`37657a7c4`), LEM8c–d (`2557665eb`, `0197b225e)), and the source's total-scale linear averaging and Whitney extension (Hexagon v7, main.tex around 25455–25630). Paper only. Independent review required.
+Proposed analytic result, December 19, 2026. Depends on LEM8f (`1468c2f70`), LEM8c–d (`db22c9d6f`, `3bfec845f)), and the source's total-scale linear averaging and Whitney extension (Hexagon v7, main.tex around 25455–25630). Paper only. Independent review required.
 
 For the globally uniformly curvature-convex **noncompact** model with an exponentially local fine curvature Hessian, the effective curvature Hessian after k factor-two linear block-average steps can be chosen with exponential kernel moments in coarse-block units, uniformly in k and volume. The new ingredient is a uniform analytic projection onto the entire exact fine flux subspace subject to zero coarse curvature, obtained by solving for its low Fourier alias instead of projecting that alias by the singular ordinary massless Maxwell projection. An ambient extension of the fiber vector covariance operator then permits a coarse-block weight without needing to preserve the exact curvature constraints. This addresses the uniform-k locality obstacle of LEM8f Section 6.
 

@@ -32,7 +32,7 @@ events by any axis reflection. Under inversion or change of
 starting vertex the chord is unchanged.
 
 Use \(b_0=\widehat\beta_k,\ P=\exp[(\log\log b_0)^2]\),
-\(t=P/\sqrt{b_0}\) and parameters of R552av `5dc41b0b5`.
+\(t=P/\sqrt{b_0}\) and parameters of R552av `2d7424977`.
 Let \(F_0\) be the number of plaquette axes per site, and \(S_0\)
 the number of signed channels. Write
 \[
@@ -240,10 +240,10 @@ corresponding notes. `S` is the November source repository
 and `V` the pin `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show 5dc41b0b5:$FAC |sed -n '224,257p'
-git show 5dc41b0b5:$FAJ |sed -n '140,179p'
-git show 5dc41b0b5:$FAV |sed -n '21,49p;182,201p'
-git show f617820e3:$FAS |sed -n '39,69p'
+git show 2d7424977:$FAC |sed -n '224,257p'
+git show 2d7424977:$FAJ |sed -n '140,179p'
+git show 2d7424977:$FAV |sed -n '21,49p;182,201p'
+git show 4310c59b0:$FAS |sed -n '39,69p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/Cells/Polar '35,78p'
 so YM/Cells/Cut '18,54p'

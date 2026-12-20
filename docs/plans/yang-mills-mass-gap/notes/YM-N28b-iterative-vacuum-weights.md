@@ -2,7 +2,7 @@
 
 ## Result (proposed paper extension)
 
-Under the conditional seed hypothesis of YM-N28 (647c7b906), lower estimates
+Under the conditional seed hypothesis of YM-N28 (0b656db61), lower estimates
 of individually counted excitation weights tighten the upper bound on every
 other excitation. This reduces the absolute nuisance allowance for every
 measured correlator and permits further applications of the same N28

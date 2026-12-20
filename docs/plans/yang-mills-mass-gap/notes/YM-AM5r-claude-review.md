@@ -1,6 +1,6 @@
 # YM-AM5r. Cross-family review of the local projected renormalization group near Haar (YM-AM5a, YM-AM5b, YM-AM5c)
 
-Claude Opus 5.5 (tracker name `claude-opus55-rrev2`), December 19, 2026. Reviewed (Codex): [YM-AM5a](YM-AM5a-linearized-projected-map.md) at `374294bc`, [YM-AM5b](YM-AM5b-local-interaction-map.md) at `d3b8dd67`, [YM-AM5c](YM-AM5c-periodic-projected-comparison.md) at `426bb087`, all ancestors of this branch, on top of YM-AM3 (`faa5024b`). AM5c composes with YM-AM6 and YM-AM4, which are **not** on this branch; their tips are on the tracker, and I reviewed AM6 separately (YM-AM6r). Source: Hexagon 2610.00341v7, `main.tex:line`, printed numbers.
+Claude Opus 5.5 (tracker name `claude-opus55-rrev2`), December 19, 2026. Reviewed (Codex): [YM-AM5a](YM-AM5a-linearized-projected-map.md) at `115126ea`, [YM-AM5b](YM-AM5b-local-interaction-map.md) at `d5395170`, [YM-AM5c](YM-AM5c-periodic-projected-comparison.md) at `451d9836`, all ancestors of this branch, on top of YM-AM3 (`e6492607`). AM5c composes with YM-AM6 and YM-AM4, which are **not** on this branch; their tips are on the tracker, and I reviewed AM6 separately (YM-AM6r). Source: Hexagon 2610.00341v7, `main.tex:line`, printed numbers.
 
 ## Result
 
@@ -16,7 +16,7 @@ Changes requested:
 
 - AM5b (a): state $\gamma=\log(4/3)/(2(\ell+8))=1.06\times10^{-5}$ in the Result, that $s_0=24$ suffices by AM5a (5) and that $\lVert\mathcal T\rVert\le16$ is the one-step bound, so the radius must absorb $M_0^{s_0}$ (with AM6's neighborhood, about $6\times10^{-66}$ in norm); say that $p_*$ is not computed.
 - AM5b (b): Section 7 says the norms "decay toward Haar"; say in the Result that this is the high-temperature fixed point and that the neighborhood is fixed independently of the cutoff.
-- AM5c (a) (protocol §5): the tower conclusion depends on YM-AM6 and YM-AM4, neither of which is an ancestor of `426bb087`; a reader of this branch cannot find them. Rebase onto (or gather with) those branches before the note is relied on.
+- AM5c (a) (protocol §5): the tower conclusion depends on YM-AM6 and YM-AM4, neither of which is an ancestor of `451d9836`; a reader of this branch cannot find them. Rebase onto (or gather with) those branches before the note is relied on.
 - AM5c (b): add the regime paragraph above (Wilson range, no growing coupling, consequence already in Corollary 74 for the Wilson law).
 
 ## Labels
@@ -67,7 +67,7 @@ Changes requested:
 
 ### E3. Independent computation: the one-cell annihilation from raw links
 
-Registration `57811342` and program `Rust/exact-transfer/examples/ym_am5r_annihilation_mc.rs` at `4ed1f4da`, both committed before the run; output [output.txt](../ledger/evidence/YM-AM5r/output.txt). One core at nice 19, RSS under 3 MB, 540 s ($1.5\times10^6$ samples per plane, six planes, seed 20261219). A 20000-sample smoke run with seed 7 preceded it, only to check that the program runs; its numbers are not used. The projected average is computed from iid Haar links that are **not** gauge fixed, with paths $P_x=T(2z\to x)U_{x,\rho}U_{x+e_\rho,\rho}T(2z+2e_\rho\to x+2e_\rho)^{-1}$ along the source's block tree; in the tree gauge this is Definition 438, and all tested quantities are gauge invariant. Each coarse link depends only on the links of its two blocks, so the finite region gives the infinite-lattice expectations exactly.
+Registration `57811342` and program `Rust/exact-transfer/examples/ym_am5r_annihilation_mc.rs` at `92c82e10`, both committed before the run; output [output.txt](../ledger/evidence/YM-AM5r/output.txt). One core at nice 19, RSS under 3 MB, 540 s ($1.5\times10^6$ samples per plane, six planes, seed 20261219). A 20000-sample smoke run with seed 7 preceded it, only to check that the program runs; its numbers are not used. The projected average is computed from iid Haar links that are **not** gauge fixed, with paths $P_x=T(2z\to x)U_{x,\rho}U_{x+e_\rho,\rho}T(2z+2e_\rho\to x+2e_\rho)^{-1}$ along the source's block tree; in the tree gauge this is Definition 438, and all tested quantities are gauge invariant. Each coarse link depends only on the links of its two blocks, so the finite region gives the infinite-lattice expectations exactly.
 
 - T0: gauge covariance $\widehat V(gU)=g_{2z}\widehat V(U)g^{-1}_{2z+2e_\rho}$ and invariance of all traces, 200 configurations per plane: max deviation $1.9\times10^{-14}$ (registered $<10^{-12}$). PASS.
 - T1 (primary): 6 planes $\times$ 4 corner plaquettes $\times$ 7 coarse functions ($\chi_{1/2},\chi_1,\chi_{3/2}$ of the coarse plaquette; traces of the four coarse $2\times1$ rectangles reaching the neighbors on the $\mu$- and $\nu$-lines): max $\lvert z\rvert=2.56$ over 168 estimates (registered $<4.5$). PASS.
@@ -86,7 +86,7 @@ AM5a: product Haar on the infinite lattice (exact for local observables), SU(2),
 - AM5b: the infinite-volume existence of the pressure-ratio cocycle, its continuity, and the identity $\sum_Q\Psi_Q(c')-\Psi_Q(c)=R(c')-R(c)$ for infinite configurations were followed only in the outline the note gives; the polynomial factors in (10), (11) were not all written out.
 - No explicit value of $p_*$ in AM5b or of the tower radius.
 - AM4 beyond the density-transfer lemma (its line-density bound (3) was not rechecked).
-- The newer commits on the AM5 branch after `426bb087` (AM5e and later) are not reviewed.
+- The newer commits on the AM5 branch after `451d9836` (AM5e and later) are not reviewed.
 - W5 was not reviewed in this session.
 
 ## Resume here

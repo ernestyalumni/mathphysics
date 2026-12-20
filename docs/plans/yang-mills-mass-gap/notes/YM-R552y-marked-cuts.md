@@ -363,12 +363,12 @@ at the repository root.
 
 ```sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show 56a87a9aa:$N/YM-R552r-two-cut.md | head -105
-git show 56a87a9aa:$N/YM-R552v-seam-response.md | sed -n '69,149p'
+git show 856694c65:$N/YM-R552r-two-cut.md | head -105
+git show 856694c65:$N/YM-R552v-seam-response.md | sed -n '69,149p'
 git show 66c232cfc:$N/YM-R552u-weighted-return.md | sed -n '65,83p'
-git show 56a87a9aa:$N/YM-R552s-continuous-edge.md | sed -n '140,166p'
-git show 56a87a9aa:$N/YM-R105-bounded-local-gap-tests.md | head -26
-git show 56a87a9aa:$N/YM-R106-undecorated-phase-spectrum.md | head -18
+git show 856694c65:$N/YM-R552s-continuous-edge.md | sed -n '140,166p'
+git show 856694c65:$N/YM-R105-bounded-local-gap-tests.md | head -26
+git show 856694c65:$N/YM-R106-undecorated-phase-spectrum.md | head -18
 ```
 
 ## Not done / not checked

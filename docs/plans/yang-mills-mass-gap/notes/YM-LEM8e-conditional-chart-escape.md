@@ -1,6 +1,6 @@
 # YM-LEM8e — Conditional chart removal, escape, and all-function reset criteria
 
-Proposed analytic reduction, December 19, 2026. Follows LEM8c–d (`2557665eb`, `0197b225e)); addresses the missing passage from real convex curvature charts to exact compact conditional operators. Uses the existing rare-event obstruction in YM-R538 and the actual conditional bridge inputs of R524/R533/R535, rather than claiming a new Wilson tail estimate. Paper only. Independent review required.
+Proposed analytic reduction, December 19, 2026. Follows LEM8c–d (`db22c9d6f`, `3bfec845f)); addresses the missing passage from real convex curvature charts to exact compact conditional operators. Uses the existing rare-event obstruction in YM-R538 and the actual conditional bridge inputs of R524/R533/R535, rather than claiming a new Wilson tail estimate. Paper only. Independent review required.
 
 The following three criteria distinguish what probability bounds suffice for an all-function maximal-correlation comparison. They yield a concrete local escape requirement and clarify a consequence of the exact conditional time-bridge mixing already established on controlled transverse sections, conditional on its source hypotheses.
 

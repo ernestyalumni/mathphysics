@@ -21,7 +21,7 @@ to native marks keep R552bs's other premises.
 
 ### 1. Operator convergence on a common space
 
-Use R552br `0a27a2685` Sections 1–2, except replace
+Use R552br `56c18be0c` Sections 1–2, except replace
 \(2\tau<h\) by
 \[
                           0<\tau<2h.                             \tag{1}
@@ -216,7 +216,7 @@ the same extraction.
 
 ### 4. Scope of the improvement
 
-The proof changes only input 1 of R552bs `300f718e4`
+The proof changes only input 1 of R552bs `25757c353`
 Section 1, replacing \(2\tau<h_P\) by \(\tau<2h_P\).
 Input 2 and the ordering of cutoff, heat time and period
 are unchanged. In particular the length of the cyclic
@@ -238,9 +238,9 @@ Read in the local paper session with variables denoting
 the matching program note paths.
 
 ```sh
-git show 0a27a2685:$FBR | sed -n '104,171p'
-git show 300f718e4:$FBS | sed -n '27,50p'
-git show e23ef2574:$FBB | sed -n '116,136p'
+git show 56c18be0c:$FBR | sed -n '104,171p'
+git show 25757c353:$FBS | sed -n '27,50p'
+git show 2db75644a:$FBB | sed -n '116,136p'
 ```
 
 ## Not done / not checked

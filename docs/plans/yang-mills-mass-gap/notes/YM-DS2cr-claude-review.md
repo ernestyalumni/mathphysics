@@ -1,6 +1,6 @@
 # YM-DS2cr. Cross-family review of the rooted-forest gauge dictionary for W4F (YM-DS2c)
 
-Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2c](YM-DS2c-rooted-forest-wilson-extension.md) at commit `5ca76ee2` (Codex), on top of YM-DS2 (`e55f7c0c`) and YM-DS2b (`9b4ddc42`), both ancestors and both reviewed by me (accept; accept with changes; pins on the tracker). Source: Hexagon 2610.00341v7, `main.tex:line`.
+Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2c](YM-DS2c-rooted-forest-wilson-extension.md) at commit `09bee095` (Codex), on top of YM-DS2 (`e55f7c0c`) and YM-DS2b (`2b45a1db`), both ancestors and both reviewed by me (accept; accept with changes; pins on the tracker). Source: Hexagon 2610.00341v7, `main.tex:line`.
 
 ## Result
 
@@ -14,7 +14,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed
 
 So, conditional on DS2 and DS2b: (F), (D), (L), the screening and the averaged split hold for the W4F gauge, $b=2$, $0\le\beta_W\le0.31$, at sufficiently large cubes. As the note says, this is one level, below the class ceiling $49/155$, and not a tower beyond the universal $0.24$ of DS2b.
 
-Change requested: (a) the pins `cde94fe2` (W4), `179e6f4c1` (W4r), `82ce3a00` (W2) and `9ae3e7da1` (W2r) are not ancestors of `5ca76ee2` and not on `master` (protocol §5); cite the notes by name with the pins on the tracker. Optional: (b) the covering argument of Section 1 is the cleanest proof that each lifted component is a copy of the quotient tree; saying "covering of a tree" in one line would replace the path-lifting paragraph.
+Change requested: (a) the pins `cde94fe2` (W4), `179e6f4c1` (W4r), `82ce3a00` (W2) and `9ae3e7da1` (W2r) are not ancestors of `09bee095` and not on `master` (protocol §5); cite the notes by name with the pins on the tracker. Optional: (b) the covering argument of Section 1 is the cleanest proof that each lifted component is a copy of the quotient tree; saying "covering of a tree" in one line would replace the path-lifting paragraph.
 
 ## Labels
 
@@ -25,7 +25,7 @@ Change requested: (a) the pins `cde94fe2` (W4), `179e6f4c1` (W4r), `82ce3a00` (W
 
 ### E1. Exact check of the forest and the gauge
 
-Registration `7083f32c` and program `Rust/exact-transfer/examples/ym_ds2cr_forest_check.rs` at `32c5cd7a`, both before the run; output [output.txt](../ledger/evidence/YM-DS2cr/output.txt). Quotient: 15 edges, one component, no double edge. Tori of side 4, 6, 8, 10: 16, 81, 256, 625 components, each with 16 sites, one per residue, one coarse site; edges $=$ sites $-$ components. Gauge on random SU(2) fields (sides 4 and 6): $\lvert hU-I\rvert\le1.5\times10^{-15}$ on the fixed links, and the transformed last link equals the path product exactly. 8 checks, 0 failures.
+Registration `4b755f68` and program `Rust/exact-transfer/examples/ym_ds2cr_forest_check.rs` at `dbd56cbe`, both before the run; output [output.txt](../ledger/evidence/YM-DS2cr/output.txt). Quotient: 15 edges, one component, no double edge. Tori of side 4, 6, 8, 10: 16, 81, 256, 625 components, each with 16 sites, one per residue, one coarse site; edges $=$ sites $-$ components. Gauge on random SU(2) fields (sides 4 and 6): $\lvert hU-I\rvert\le1.5\times10^{-15}$ on the fixed links, and the transformed last link equals the path product exactly. 8 checks, 0 failures.
 
 ## Not done / not checked
 

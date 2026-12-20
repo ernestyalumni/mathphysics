@@ -21,8 +21,8 @@ and the preceding pressure reduction. No unconditional gap.
 
 ### 1. Parameters and shell
 
-Use R552as `f617820e3` Sections 1 and 5 and R552at
-`c33a989d0`. We use the truncated \(E_*\) there without any
+Use R552as `4310c59b0` Sections 1 and 5 and R552at
+`d0e572879`. We use the truncated \(E_*\) there without any
 forced gas, with the original discontinuous masks and gates.
 Write
 \[
@@ -253,9 +253,9 @@ the local November source and `V` its pin
 a fixed-stage request uses the distinction in CAL1 Section 1.
 
 ```sh
-git show f617820e3:$FAS |sed -n '242,281p'
-git show c33a989d0:$FAT |sed -n '84,118p;135,162p'
-git show c33a989d0:$FAT |sed -n '119,143p'
+git show 4310c59b0:$FAS |sed -n '242,281p'
+git show d0e572879:$FAT |sed -n '84,118p;135,162p'
+git show d0e572879:$FAT |sed -n '119,143p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/RG/PathActions '32,49p;88,98p;159,167p'
 so YM/RG/PathActions '125,134p;197,211p;222,229p'

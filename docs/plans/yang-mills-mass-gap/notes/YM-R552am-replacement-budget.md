@@ -269,9 +269,9 @@ and plant translation.
 ```sh
 V=c1bb5a5566b2bad9d593980d470439f815895317
 so(){ git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
-git show cbecfaaa2:$FAK|sed -n '148,181p;277,298p'
-git show cbecfaaa2:$FAK|sed -n '354,357p;373,386p'
-git show cbecfaaa2:$FAL|sed -n '90,107p'
+git show 8a3ff0473:$FAK|sed -n '148,181p;277,298p'
+git show 8a3ff0473:$FAK|sed -n '354,357p;373,386p'
+git show 8a3ff0473:$FAL|sed -n '90,107p'
 so YM/Source/Insertion '90,114p'
 so YM/MergeProof/Temper '43,63p'
 so YM/MergeProof/Paddle '12,18p;47,63p'

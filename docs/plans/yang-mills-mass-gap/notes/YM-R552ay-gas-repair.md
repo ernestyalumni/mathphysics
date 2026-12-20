@@ -29,7 +29,7 @@ Write \(M\) for the number of sites, \(s=\log(1/a_k)\),
 constant included. \(G\) is the actual signed-cover sum,
 strictly positive. Use \(C_0,\sigma,b,\Lambda_0,\delta_0\)
 for the path bound, width, relaxation, loop and regular budgets,
-and \(h=2B+1,\kappa_0\) from R552as `f617820e3`. Let
+and \(h=2B+1,\kappa_0\) from R552as `4310c59b0`. Let
 \(c_{\rm dir},c_{\rm lin}\) be the clip coefficients.
 Set \(\rho=\beta(N,p,k+1)\,{\rm kernel.penalty}\).
 
@@ -127,7 +127,7 @@ We claim
 \]
 The absolute upper bound follows by the inventory induction
 of R552as with original weights. To prove the lower bound
-fix \(U,C\). Use R552ax `7172b7695` Section 5 to fill all
+fix \(U,C\). Use R552ax `920f4c2d9` Section 5 to fill all
 subdivision boxes containing sites of \(Y\setminus C\).
 This is allowed since \(4r>10q\). Call the result \(U_C\).
 Its actual flags are exactly \(F_C\), as all new plaquettes
@@ -255,13 +255,13 @@ The commands below displayed the inputs in the session.
 `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show 7172b7695:$FAX |sed -n '187,218p'
-git show 090d8caf3:$FAW |sed -n '181,208p'
-git show f617820e3:$FAS |sed -n '127,166p'
-git show f617820e3:$FAS |sed -n '165,201p'
-git show f617820e3:$FAS |sed -n '201,235p'
-git show f617820e3:$FAS |sed -n '233,275p'
-git show 5dc41b0b5:$FAI |sed -n '72,84p'
+git show 920f4c2d9:$FAX |sed -n '187,218p'
+git show 854927089:$FAW |sed -n '181,208p'
+git show 4310c59b0:$FAS |sed -n '127,166p'
+git show 4310c59b0:$FAS |sed -n '165,201p'
+git show 4310c59b0:$FAS |sed -n '201,235p'
+git show 4310c59b0:$FAS |sed -n '233,275p'
+git show 2d7424977:$FAI |sed -n '72,84p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/RG/History '204,218p'
 so YM/RG/History '225,232p'

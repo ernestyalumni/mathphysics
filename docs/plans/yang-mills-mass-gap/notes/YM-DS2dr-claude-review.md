@@ -1,6 +1,6 @@
 # YM-DS2dr. Cross-family review of the augmented W4F forest for even straight-path factors (YM-DS2d)
 
-Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2d](YM-DS2d-even-path-forest-tower.md) at commit `e7b175f7` (Codex), on top of YM-DS2c (`5ca76ee2`, an ancestor, reviewed by me: accept with changes), YM-DS2b and YM-DS2 (reviewed; pins on the tracker). Source: Hexagon 2610.00341v7, `main.tex:line`.
+Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Reviewed: [YM-DS2d](YM-DS2d-even-path-forest-tower.md) at commit `3f17380e` (Codex), on top of YM-DS2c (`09bee095`, an ancestor, reviewed by me: accept with changes), YM-DS2b and YM-DS2 (reviewed; pins on the tracker). Source: Hexagon 2610.00341v7, `main.tex:line`.
 
 ## Result
 
@@ -22,7 +22,7 @@ Together with DS2e and DS2f (reviewed: accept), the same argument runs at $\beta
 
 ### E1. Exact check of the augmented forest
 
-Registration `b06366b6` and program `Rust/exact-transfer/examples/ym_ds2dr_augmented_forest_check.rs` at `58fd9d43`, both before the run; output [output.txt](../ledger/evidence/YM-DS2dr/output.txt) (0.9 s). For $b=2,4,6,8$ and coarse sides $3,4$ (fine sides 6 to 32), three random choices of the retained segment on every long path: the fixed set is a forest (edges $=$ sites $-$ components), every component contains at most one $b$-grid site, and every long-path link except the mark is fixed. On the tori of side at most 16 ($b=2,4$), with random SU(2) fields and $h=I$ at the roots, every fixed link becomes $I$ to $1.6\times10^{-15}$ and every mark becomes its long-path product to $4\times10^{-16}$. 28 checks, 0 failures.
+Registration `df77e90d` and program `Rust/exact-transfer/examples/ym_ds2dr_augmented_forest_check.rs` at `dd397a52`, both before the run; output [output.txt](../ledger/evidence/YM-DS2dr/output.txt) (0.9 s). For $b=2,4,6,8$ and coarse sides $3,4$ (fine sides 6 to 32), three random choices of the retained segment on every long path: the fixed set is a forest (edges $=$ sites $-$ components), every component contains at most one $b$-grid site, and every long-path link except the mark is fixed. On the tori of side at most 16 ($b=2,4$), with random SU(2) fields and $h=I$ at the roots, every fixed link becomes $I$ to $1.6\times10^{-15}$ and every mark becomes its long-path product to $4\times10^{-16}$. 28 checks, 0 failures.
 
 ## Not done / not checked
 

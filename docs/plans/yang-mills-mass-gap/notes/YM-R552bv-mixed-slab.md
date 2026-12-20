@@ -24,8 +24,8 @@ and only its endpoint values are prescribed.
 ### 1. Law, gauges and tests
 
 Condition on the two endpoint spatial fields of any
-three-leg arc of R552bs `300f718e4` (1) or R552bu
-`6364ef893` Section 1, including the repeated endpoint
+three-leg arc of R552bs `25757c353` (1) or R552bu
+`8f0d86629` Section 1, including the repeated endpoint
 at the root. Use the full fine Wilson bridge with all
 internal fields. The two observed inner spatial slices
 are \(U,V\) at fine time indices \(l,r\), \(r-l=n\ge1\).
@@ -36,7 +36,7 @@ for an upper bound on the covariance of two separate tests
 one can first gauge average each, preserving means and the
 cross expectation while decreasing their separate variances.
 
-Use temporal gauge as in R552bq `6b43a7bb9` Section 3.
+Use temporal gauge as in R552bq `4cb95d424` Section 3.
 Fix temporal links to identity at every crossing except
 the last one, leaving both endpoint frames unchanged.
 This preserves all the readings of invariant tests used
@@ -247,10 +247,10 @@ Wilson class of Section 3.
 Local paper session with the matching program note paths.
 
 ```sh
-git show 6b43a7bb9:$FBQ | sed -n '159,191p'
+git show 4cb95d424:$FBQ | sed -n '159,191p'
 git show master:$N/YM-R214-discrete-rate.md | sed -n '37,46p'
-git show 6364ef893:$FBU | sed -n '24,49p'
-git show 300f718e4:$FBS | sed -n '49,70p'
+git show 8f0d86629:$FBU | sed -n '24,49p'
+git show 25757c353:$FBS | sed -n '49,70p'
 ```
 
 ## Not done / not checked

@@ -3,7 +3,7 @@
 ## Source identity and status
 
 Use the literal public issued Run of R552al, CAL2
-at d484db85c and R552ba at 638dc9521 for its paid
+at 97d969b3f and R552ba at 2de472b3f for its paid
 stage coefficients. The source pin is
 c1bb5a5566b2bad9d593980d470439f815895317.
 Assume the ordinary-law joint fine-curvature tail

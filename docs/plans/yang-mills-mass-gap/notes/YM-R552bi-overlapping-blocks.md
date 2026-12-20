@@ -24,7 +24,7 @@ argument is being assumed on the output.
 
 ### 1. Geometry
 
-Use R552bh `6427e0af8` with its unit physical stride,
+Use R552bh `59215fed2` with its unit physical stride,
 \(n=1/a_k\) and \(h=\lfloor n/2\rfloor\). Index by
 \(i\in\mathbb Z^4\) in a nonwrapping chart. Define
 \[
@@ -38,7 +38,7 @@ The big box is \(D=D_{I_J}\) for a centered odd \(J^4\)
 index cube. Interpret central subboxes likewise. A fixed
 translation of the whole grid changes no estimates.
 
-Use the symmetrized lower density of R552bb `e23ef2574`
+Use the symmetrized lower density of R552bb `2db75644a`
 with term diameter \(d_k=e^{o(s)}\) in sites. Eventually
 \(d_k< n-h\) and \(d_k<h\). Use exterior collars of
 thickness \(n\) throughout. At the free box and at every
@@ -78,7 +78,7 @@ at most the whole-box TV cost by projection.
 For a central test as in R552bh, truncated translates of the
 index patch at the outside boundary have all updated sites
 within \(r+1\) strides of a face. They miss the test for
-large \(J\). Use R552bg `2e48ace1c` (3)–(5), omitting their
+large \(J\). Use R552bg `640f6a7cd` (3)–(5), omitting their
 zero terms. With \(\theta=\pi/(r+1),\ c=\cos\theta\),
 the same full-patch gate is
 \[
@@ -264,11 +264,11 @@ coordination thread. Variables are repository-relative
 note paths.
 
 ```sh
-git show 6427e0af8:$FBH |sed -n '22,55p;91,130p'
-git show 6427e0af8:$FBH |sed -n '132,166p'
-git show 2e48ace1c:$FBG |sed -n '102,129p;144,174p'
-git show 2e48ace1c:$FBG |sed -n '174,218p'
-git show e23ef2574:$FBB |sed -n '42,64p;120,137p'
+git show 59215fed2:$FBH |sed -n '22,55p;91,130p'
+git show 59215fed2:$FBH |sed -n '132,166p'
+git show 640f6a7cd:$FBG |sed -n '102,129p;144,174p'
+git show 640f6a7cd:$FBG |sed -n '174,218p'
+git show 2db75644a:$FBB |sed -n '42,64p;120,137p'
 ```
 
 ## Not done / not checked

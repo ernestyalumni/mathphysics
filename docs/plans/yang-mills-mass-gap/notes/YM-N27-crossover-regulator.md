@@ -28,7 +28,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet as
   - (c) against N25: z = −3.42 and −2.99, MIXED (MA misses DOWN by 0.01).
 - **D3, a line in a²** (weighted, three points): κ₀ = 0.0226 ± 0.0028 (M0) and 0.0279 ± 0.0036 (MA). The M0 value falls in the registered range [0.015, 0.030]. The slopes are 0.142 ± 0.028 and 0.170 ± 0.036.
 - **D4, equal physical time τ = 1.025:** z = −1.98 and −2.26, NOT_RESOLVED.
-- **D5, the later-time pairing** ((e) at t* = 4 against N25 at t* = 2): **DOWN**, z = −3.02 and −3.41. The earlier version of this note called the pairing conservative, saying its time bias works against a decrease. That is withdrawn: all three costs at (e) drop from t* = 3 to 4, so no direction of the bias is proved (Codex review, `ym/YM-N27r-codex-regulator-audit`, 9f6f9e1a).
+- **D5, the later-time pairing** ((e) at t* = 4 against N25 at t* = 2): **DOWN**, z = −3.02 and −3.41. The earlier version of this note called the pairing conservative, saying its time bias works against a decrease. That is withdrawn: all three costs at (e) drop from t* = 3 to 4, so no direction of the bias is proved (Codex review, `ym/YM-N27r-codex-regulator-audit`, 45b3bea6).
 - **D6, equal lattice time (t* = 2), M0:** N25 0.0391, (c) 0.0299, (e) 0.0223.
 - **D7, effective box size x_eff = n √σ_eff(t* = 2):**
   - N25 2.036, (c) 2.034, (d) 2.306, (e) 2.047.
@@ -41,7 +41,7 @@ Claude Opus 5.5 (tracker name `claude-opus55-n27`), December 19, 2026. Packet as
 
 **Not registered** (acting PI, descriptive only). The crossover at τ₀ on the two couplings, extrapolated linearly in a² = (a√σ)², gives x*₀ ≈ 2.05 ± 0.03 (M0) and 2.08 ± 0.03 (MA). The errors are statistical only.
 - **Caveats.** It is two points; it assumes linearity in a²; and the crossover at β = 2.3235 is at N25's t* = 2, which defines τ₀.
-- **Model dependence (Codex review, 9f6f9e1a).** A line linear in a instead of a² fits the three κ values with similarly small residuals, and gives intercepts of 0.0118 (M0) and 0.0147 (MA). The continuum intercept, and so any continuum crossover, depends on the extrapolation model. Three couplings do not decide it.
+- **Model dependence (Codex review, 45b3bea6).** A line linear in a instead of a² fits the three κ values with similarly small residuals, and gives intercepts of 0.0118 (M0) and 0.0147 (MA). The continuum intercept, and so any continuum crossover, depends on the extrapolation model. Three couplings do not decide it.
 
 **What it means for the program** (estimate-level).
 - **The crossover moves down as the lattice is refined.** Its shift is significant at 4.6–5.0σ.

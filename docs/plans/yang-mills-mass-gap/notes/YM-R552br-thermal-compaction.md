@@ -22,7 +22,7 @@ The thermal bound is an additional hypothesis.
 
 ### 1. Fixed-period statement
 
-Use the actual Wilson transfer of R552bp `f970b8e86`
+Use the actual Wilson transfer of R552bp `c151818d2`
 Section 3. Divide each one-step transfer by its top
 eigenvalue, with coupling, spatial geometry and cutoff
 unchanged on taking powers. This multiplies the cyclic
@@ -77,7 +77,7 @@ there is a finite \(C_b\) giving the eventual bound
             \le b+C_b\sum_{i\notin I}\|(1-P_i)u\|_2^2 .
 \]
 Indeed otherwise use diverging trial constants and the
-variance bound one, as in R552bg `2e48ace1c` (7).
+variance bound one, as in R552bg `640f6a7cd` (7).
 These are bounded-test estimates. They need no positive
 lower bound for a finite-regulator spectral gap.
 
@@ -258,8 +258,8 @@ Local paper session with `F...` the matching program
 note paths and `N` the notes directory.
 
 ```sh
-git show f970b8e86:$FBP | sed -n '111,126p'
-git show 2e48ace1c:$FBG | sed -n '209,229p'
+git show c151818d2:$FBP | sed -n '111,126p'
+git show 640f6a7cd:$FBG | sed -n '209,229p'
 git show master:$N/YM-R193-transfer-decay.md | sed -n '91,94p'
 git show master:$N/YM-R235-ring-correlation.md | head -23
 ```

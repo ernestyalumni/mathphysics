@@ -266,7 +266,7 @@ with no claim of perturbative closeness.
 ### 6. Source readings
 
 Use `OpenAI-YM-20261104` in `S` at the following pin, R552ag
-(`afa5c3cf5`) Sections 1–5 and R552af Section 3. These source
+(`fa229a045`) Sections 1–5 and R552af Section 3. These source
 checks supply the finite definitions in Section 1.
 
 ```sh

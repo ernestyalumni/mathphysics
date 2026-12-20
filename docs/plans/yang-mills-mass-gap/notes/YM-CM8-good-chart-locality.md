@@ -2,7 +2,7 @@
 
 ## Result and dependencies
 
-Assume CM7 at 89ea3367a on a fixed product of balls of
+Assume CM7 at a666f26d9 on a fixed product of balls of
 SU(2) relative log coordinates, with the whole relevant
 read buffer good. This note proves a quantitative
 conditional locality consequence of its Hessian estimate.

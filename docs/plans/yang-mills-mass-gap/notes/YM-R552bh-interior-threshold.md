@@ -21,7 +21,7 @@ earlier-output Gram argument R552am, R552bd–be.
 
 ### 1. Two inputs at different sizes
 
-Use R552bg `2e48ace1c` Sections 1–3 with **only** the
+Use R552bg `640f6a7cd` Sections 1–3 with **only** the
 full \(r^4\) shape in its local estimate (1), for a single
 fixed \(r\ge3\). Assume \(g\kappa>B_r\) there and write
 \(\lambda=(g\kappa-B_r)/\cos^3(\pi/(r+1))>0\). For convenience
@@ -65,7 +65,7 @@ any one prescribed value of \(C_{J,b}\).
 
 ### 2. Local evolution inside the free box
 
-Use the positive comparison law of R552bb `e23ef2574` and
+Use the positive comparison law of R552bb `2db75644a` and
 write \(\eta(dx,dU)=\lambda_D(dx)q_x^D(dU)\), where the
 pins have their actual distribution. By R552bg (2) its box
 marginal is within \(\bar\tau_D\) in TV of \(\nu_D\), with
@@ -180,11 +180,11 @@ pin variation. The initial pairing changes by at most a fixed
 multiple of \(\bar\tau_D\) under the actual law.
 
 Take the previously fixed output templates of R552bd
-`4933b5d37` Sections 3–4. Use the two real parts and
+`81a68f04f` Sections 3–4. Use the two real parts and
 imaginary parts after rescaling, taking the reflected
 first probe and its translated partner separated by
 \(2m\). For the second version of (1), apply the filter
-as in R552be `d6e54e553` Section 4. The disjoint full
+as in R552be `031b46619` Section 4. The disjoint full
 seed cones give the actual earlier-output covariance
 exactly at all sufficiently large fixed \(m\). Here
 \(s_0\) is uniformly bounded and \(d\ge 2m-O(1)\).
@@ -285,13 +285,13 @@ repository-relative paths and the local November source
 checkout at `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show 2e48ace1c:$FBG |sed -n '174,218p'
-git show 2e48ace1c:$FBG |sed -n '259,294p'
-git show d6e54e553:$FBE |sed -n '128,158p'
-git show d6e54e553:$FBE |sed -n '197,228p'
-git show e23ef2574:$FBB |sed -n '42,64p;120,137p'
-git show 4933b5d37:$FBD |sed -n '155,201p'
-git show 638dc9521:$FAM |sed -n '223,248p'
+git show 640f6a7cd:$FBG |sed -n '174,218p'
+git show 640f6a7cd:$FBG |sed -n '259,294p'
+git show 031b46619:$FBE |sed -n '128,158p'
+git show 031b46619:$FBE |sed -n '197,228p'
+git show 2db75644a:$FBB |sed -n '42,64p;120,137p'
+git show 81a68f04f:$FBD |sed -n '155,201p'
+git show 2de472b3f:$FAM |sed -n '223,248p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/Lattice/Scale '32,45p;94,99p'
 ```

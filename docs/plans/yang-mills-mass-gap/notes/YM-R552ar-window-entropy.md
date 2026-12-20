@@ -13,7 +13,7 @@ It leaves the variance input on the actual windows separate.
 ## Labels
 
 **Conjectured** for this conditional reduction using R552aq
-at `8017ae9af` and its source assumptions. **Source-claims**
+at `460c244b9` and its source assumptions. **Source-claims**
 for the native push and OS setup. No physical estimate of
 either input.
 
@@ -243,10 +243,10 @@ directory, `S` the local source repository and `V` its pin
 `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show 8017ae9af:$FAQ |sed -n '21,41p;191,215p;248,282p'
-git show 8017ae9af:$FAQ |sed -n '155,191p;222,247p'
-git show 8017ae9af:$FAQ |sed -n '98,146p'
-git show 8017ae9af:$FAQ |sed -n '52,62p;282,297p'
+git show 460c244b9:$FAQ |sed -n '21,41p;191,215p;248,282p'
+git show 460c244b9:$FAQ |sed -n '155,191p;222,247p'
+git show 460c244b9:$FAQ |sed -n '98,146p'
+git show 460c244b9:$FAQ |sed -n '52,62p;282,297p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/RG/History '203,218p'
 so YM/RG/History '219,242p'

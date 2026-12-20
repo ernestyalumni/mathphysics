@@ -4,7 +4,7 @@
 
 Source audit and conditional paper deductions for the same November native
 output law used in R552ak/al/an. The dependence is R552an at
-`b5fe7a878`, with R552ak at `2333c7ce7`. November source statements
+`63cb0df73`, with R552ak at `b703bd182`. November source statements
 refer to `c1bb5a5566b2bad9d593980d470439f815895317` under `lean/YM`.
 
 The actual native density is positive and includes the clipped path action,

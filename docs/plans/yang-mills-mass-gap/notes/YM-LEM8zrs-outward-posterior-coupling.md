@@ -12,7 +12,7 @@ No posterior independence of the actual tag variables is assumed.
 
 The resulting averaged agreement probabilities pay the localized
 coupling premise of the reverse fine variance comparison CMV2
-(at the dependent packet tip 78c28a1c3), for an ordinary Wilson
+(at the dependent packet tip 17628c2d4), for an ordinary Wilson
 one-step native kernel at fixed \(L,J\).
 It can replace the separate hereditary score or tail conditional
 information premises CMV3/CMV4 in this one-step setting.
@@ -28,7 +28,7 @@ and the actual native kernel with odd integer
 and fixed positive noise penalty. Use the same ordinary
 tree-gauge coordinates and tag representation as LEM8y and
 the exact partially observed posterior audit in LEM8zr
-(ba7276c67). Here the two fine posteriors are fully observed:
+(d4593d1ce). Here the two fine posteriors are fully observed:
 sample \(Y,Y'\) conditionally independently under the ordinary
 coarse output law \(\nu_c\), agreeing off a coarse cube
 \(W\) of side \(v\). Then \(Y,Y'\) each have marginal law

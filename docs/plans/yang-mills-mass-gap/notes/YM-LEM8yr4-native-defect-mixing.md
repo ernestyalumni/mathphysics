@@ -2,7 +2,7 @@
 
 ## Proposed theorem
 
-Assume LEM8yr3 (at 55cf5aaff) and the massive convex comparison of LEM8k Section 1 for the good chart provided by LEM8y. Work on a fitting torus with every observed coarse plaquette in the required fixed good-angle range. All blocking parameters, tag-kernel parameters and chart constants are fixed. For sufficiently large beta choose a block side
+Assume LEM8yr3 (at 0e6f049d7) and the massive convex comparison of LEM8k Section 1 for the good chart provided by LEM8y. Work on a fitting torus with every observed coarse plaquette in the required fixed good-angle range. All blocking parameters, tag-kernel parameters and chart constants are fixed. For sufficiently large beta choose a block side
 
     ell = ceil[C_0 (1+log(1+beta))^6],
 

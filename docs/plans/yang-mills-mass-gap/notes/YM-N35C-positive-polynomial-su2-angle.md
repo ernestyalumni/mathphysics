@@ -1,7 +1,7 @@
 # YM-N35C. Positive polynomial SU(2) transfer and a complete finite conditional-angle calculation
 
 **Status:** paper derivation and implementation proposal, awaiting independent
-review. N35 e182cd11d supplies the finite-regulator comparison and bounded-test
+review. N35 ea6ba8fc7 supplies the finite-regulator comparison and bounded-test
 Hellinger stability. N35A and N35B validated the binary ring and interacting
 three-face Z2 corner exactly. This packet supplies a continuous-group method
 with an explicit finite-kernel approximation charge. No new SU(2) angle data

@@ -239,8 +239,8 @@ and `N` the mathphysics notes directory relative to its repository root.
 
 ```sh
 V=c1bb5a5566b2bad9d593980d470439f815895317
-git show f331680ec:$N/YM-R83d-uniform-plaquette-curvature.md |sed -n '1,12p;41,48p'
-git show f331680ec:$N/YM-R106-undecorated-phase-spectrum.md|sed -n '19,55p'
+git show fac24ac5a:$N/YM-R83d-uniform-plaquette-curvature.md |sed -n '1,12p;41,48p'
+git show fac24ac5a:$N/YM-R106-undecorated-phase-spectrum.md|sed -n '19,55p'
 git -C "$S" show "$V:lean/YM/Lattice/Scale.lean"|cat -n|sed -n '21,31p;65,71p'
 git -C "$S" show "$V:lean/YangMills/WilsonLattice.lean"|cat -n|sed -n '14,29p;54,65p'
 git -C "$S" show "$V:lean/YangMills/WilsonLattice.lean"|cat -n|sed -n '28,54p'

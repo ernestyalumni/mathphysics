@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-Use the N30A signed prototype and raw CSR/Gram receipts, the analytic N30 first-band note, and the local spin-elimination correction of N30c at d983a4895. The case is the finite open $3\times2\times2$ vertex SU(2) rotor, with a one-cube control. The existing matrix code is at `ledger/evidence/YM-N30A/signed_rotor.py`, and its lossless CSR exporter is in the same directory. Keep all further work on a separate branch and follow the measurement registration, independent-reader and resource-claim protocol. No physical continuum inference.
+Use the N30A signed prototype and raw CSR/Gram receipts, the analytic N30 first-band note, and the local spin-elimination correction of N30c at 35f758349. The case is the finite open $3\times2\times2$ vertex SU(2) rotor, with a one-cube control. The existing matrix code is at `ledger/evidence/YM-N30A/signed_rotor.py`, and its lossless CSR exporter is in the same directory. Keep all further work on a separate branch and follow the measurement registration, independent-reader and resource-claim protocol. No physical continuum inference.
 
 The following lanes can be assigned independently.
 

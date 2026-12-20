@@ -14,7 +14,7 @@ All registered per-channel Gram matrix entries, including the off-diagonal signs
 
 ## Evidence
 
-Registration `ledger/evidence/YM-N30A/registration.md` at a89b8308c preceded the implementation `ledger/evidence/YM-N30A/signed_rotor.py` at ee938c525. The N29r normalized CG and invariant basis oracle is used unchanged. The separate analytic predictions are the YM-N30 note at its reviewed input pin.
+Registration `ledger/evidence/YM-N30A/registration.md` at edd6622d3 preceded the implementation `ledger/evidence/YM-N30A/signed_rotor.py` at 34b749dc5. The N29r normalized CG and invariant basis oracle is used unchanged. The separate analytic predictions are the YM-N30 note at its reviewed input pin.
 
 Reproduce the exact run from this worktree with the repository-relative command below, choosing the output directory under the registered data area for the machine:
 

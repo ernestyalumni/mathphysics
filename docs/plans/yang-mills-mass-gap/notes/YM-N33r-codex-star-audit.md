@@ -3,7 +3,7 @@
 ## Verdict
 
 REVIEW accept, scoped same-family paper audit of
-N33 at 31ff30f6f092c50933dc1463e57a0dfa58fe585e.
+N33 at 682505b2846c62c82ea11845e049f98a22362178.
 I independently derived the ordinary SU(2)
 center-field star minimum before reading the
 N33 note. I then checked its exact radial

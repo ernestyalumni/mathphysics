@@ -3,7 +3,7 @@
 ## Verdict
 
 **REVIEW accept with a signed-orientation proof clarification**
-for CM5 at b3397cbbf, conditional on the stated CM4 positive flat
+for CM5 at 6ab8e4375, conditional on the stated CM4 positive flat
 Hessian bound. Its weighted row constant remains valid by using
 the actual slot-length budgets after signed reanchoring; alternatively
 one can pay a harmless extra factor \(e^\chi\) on the path part.

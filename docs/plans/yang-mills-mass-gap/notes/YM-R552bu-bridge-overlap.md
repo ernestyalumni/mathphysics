@@ -23,7 +23,7 @@ two individual internal slices.
 
 ### 1. An exact hierarchy on the sampled circle
 
-Use the grid and transfer of R552bs `300f718e4` at each
+Use the grid and transfer of R552bs `25757c353` at each
 sufficiently large fixed issued period, keeping its input 2
 for every consecutive triple of spacings. Retain slice zero.
 Cut the cycle at that pin into an interval of \(m\) steps
@@ -208,8 +208,8 @@ The finite-window comparison is cited by its note ID CMV6a
 on the separate review path.
 
 ```sh
-git show fcfc36dee:$FBI | sed -n '128,154p'
-git show 300f718e4:$FBS | sed -n '49,78p;142,158p'
+git show 034738b62:$FBI | sed -n '128,154p'
+git show 25757c353:$FBS | sed -n '49,78p;142,158p'
 ```
 
 ## Not done / not checked

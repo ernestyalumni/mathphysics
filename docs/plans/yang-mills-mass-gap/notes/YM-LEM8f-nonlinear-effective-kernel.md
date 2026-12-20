@@ -1,6 +1,6 @@
 # YM-LEM8f — Effective nonlinear curvature Hessian and one-step locality
 
-Proposed analytic result, December 19, 2026. Depends on LEM8 (linear lift and fiber gap, `5d7fcb713`), LEM8c (variance-dual identity, `2557665eb`) and LEM8d (`0197b225e`). Paper only. Separate proof review required.
+Proposed analytic result, December 19, 2026. Depends on LEM8 (linear lift and fiber gap, `8a7c64920`), LEM8c (variance-dual identity, `db22c9d6f`) and LEM8d (`3bfec845f`). Paper only. Separate proof review required.
 
 For a globally uniformly curvature-convex noncompact fine field with a configuration-dependent curvature Hessian of exponential range, the nonlinear induced coarse density after a factor-two linear block step again has a curvature Hessian of exponential range, with a positive curvature-energy floor. The proof gives the exact force-covariance formula, including the contribution from fluctuations in the constrained fiber. Uniform curvature comparison across the full linear-average tower follows separately from the source's Gaussian effective-energy comparison. The one-step kernel range estimate does not establish uniform exponential moments across a growing tower.
 

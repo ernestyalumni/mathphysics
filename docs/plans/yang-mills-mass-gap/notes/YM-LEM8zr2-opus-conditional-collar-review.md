@@ -1,6 +1,6 @@
 # YM-LEM8zr2 — Independent Opus source and adaptive-coupling review
 
-**Verdict:** REVIEW accept with precision changes, conditional on the ordinary one-step posterior and joint-tail hypotheses. Reviewed b12db6e29 (YM-LEM8z). This is an independent Claude Opus paper review conducted through the local Claude Code subscription. The reviewer read the pinned predecessor and source, did no Lean or numerical run, and produced an independent read-only report. The present note records its findings and verdict in repository-relative form.
+**Verdict:** REVIEW accept with precision changes, conditional on the ordinary one-step posterior and joint-tail hypotheses. Reviewed 3bba62047 (YM-LEM8z). This is an independent Claude Opus paper review conducted through the local Claude Code subscription. The reviewer read the pinned predecessor and source, did no Lean or numerical run, and produced an independent read-only report. The present note records its findings and verdict in repository-relative form.
 
 The reviewer reconstructed the inference V,C,D -> mean collar TV in the regime of fixed odd L>=3, fixed J>=4, fixed H>0, sufficiently large beta and n>=C beta. It accepted the hereditary small-pin reset and local TV step conditional on the original reset and convex product-domain covariance premises. It checked the following source contracts at OpenAI-YM-20261104 pin c1bb5a5566b2bad9d593980d470439f815895317:
 
@@ -22,7 +22,7 @@ Precision changes requested:
 - F2. Specify max-distance (diagonal-inclusive) block adjacency throughout; other adjacency choices could invalidate the one-layer separation.
 - F3. Require a fitting outer lift and sufficient additional margin for all test windows. D empty is trivial.
 - F4. A q-band of width five is sufficient, with layers two through four common-good for the middle tag layer.
-- F5. The all-function convex covariance estimate must include product log balls, arbitrary common pinned cells and bounded measurable local tests. The separate product-Neumann vector-form proof and same-family review at 39a682961 are relevant.
+- F5. The all-function convex covariance estimate must include product log balls, arbitrary common pinned cells and bounded measurable local tests. The separate product-Neumann vector-form proof and same-family review at 5a7a5ebcf are relevant.
 - F6. The joint observed-face tail only needs to hold for deterministic witness sets from separated windows; the stronger R473/LEM8yr input is sufficient.
 - F7. Cite the individual noise normalization identity at Block.lean 143--146 for partial observation, rather than only the whole-product noise mass statement.
 

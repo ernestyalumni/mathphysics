@@ -3,7 +3,7 @@
 ## Result and scope
 
 For the exact SU(2) open 3D unit-cube disk formula of
-N34b (8191897d2) and its audit N34r, the all-face
+N34b (aca3f8b52) and its audit N34r, the all-face
 Rayleigh quotient of the outgoing-link vertex
 generator has limit
 \[

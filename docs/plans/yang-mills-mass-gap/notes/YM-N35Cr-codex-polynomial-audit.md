@@ -4,8 +4,8 @@
 
 REVIEW changes (two narrow specification clarifications),
 same-family paper audit of N35C at
-e8dc7c5b7dcc82e7c01e16287ef855acfea95981 and its supplement
-420bd757d240ac8bc49f08b35b83da28e0995bcb.
+cda7e18fc836c454c5cf931b4a0b3cec4eeb1d41 and its supplement
+541683accbcd59e58d777a2dd432e09b6924d6c4.
 The analytic polynomial transfer, normalized prediction
 pencil and whole-ring degree estimate are correct with
 the intended nonnegative Wilson couplings and consistent

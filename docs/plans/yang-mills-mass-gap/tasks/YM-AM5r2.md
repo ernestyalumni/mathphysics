@@ -4,7 +4,7 @@
 
 These are paper-proof candidates and exact arithmetic designs, not accepted theorems. The reviewer's job is to try to disprove their central claims. Follow the program's agent protocol and work on a separate review branch without changing the author branches. Read the pinned contents with `git show`; if integration has rewritten commit identities, verify the corresponding contents using the recorded integration map. Record the reviewed pin and new review tip in the tracker and review note, with concrete checkable reasons for accept, changes, or reject.
 
-The relevant candidate branch is `ym/YM-AM5-codex-local-projected-rg`. Its connected earlier dependencies are AM5a `374294bca`, AM5b `d3b8dd67a`, AM5c `426bb0878`, AM3 `faa5024b2`, AM4 `7e486bd10`, AM6 `dba655de2`, and the AM2r review `43b5a8e4d`. Review of AM5a–c is already a separate packet. Each following subtask is individually assignable; the final tower review depends on the relevant accepted preceding arguments.
+The relevant candidate branch is `ym/YM-AM5-codex-local-projected-rg`. Its connected earlier dependencies are AM5a `115126ea0`, AM5b `d53951700`, AM5c `451d9836f`, AM3 `e64926074`, AM4 `4f9a75fa7`, AM6 `f2a1f385f`, and the AM2r review `90fb1022e`. Review of AM5a–c is already a separate packet. Each following subtask is individually assignable; the final tower review depends on the relevant accepted preceding arguments.
 
 Use the registered Hexagon v7 source supplied by the PI. Open the original block tree, Definition 438, Theorem 441, and Proposition 444 directly. The particular source locations in the notes refer to the registered source version. Use no private paths or identifying material in public files.
 
@@ -12,9 +12,9 @@ Use the registered Hexagon v7 source supplied by the PI. Open the original block
 
 Assigned reading:
 
-- AM5d `116f022ef`, `notes/YM-AM5d-quadratic-wilson-response.md`.
-- AM5e `27d8df8f2`, `notes/YM-AM5e-uniform-wilson-quadratic-response.md`.
-- AM5f `54deb7f66` plus clarification `b8da0c081`, `notes/YM-AM5f-nonlocal-quadratic-wilson.md`.
+- AM5d `500aa47d3`, `notes/YM-AM5d-quadratic-wilson-response.md`.
+- AM5e `39d08cc25`, `notes/YM-AM5e-uniform-wilson-quadratic-response.md`.
+- AM5f `26c9149f5` plus clarification `7227e47ec`, `notes/YM-AM5f-nonlocal-quadratic-wilson.md`.
 
 Blind proof reader tasks:
 
@@ -33,9 +33,9 @@ Independent exact-reader lane, suitable for separate shorter sessions:
 
 Assigned reading:
 
-- AM5g `48439b24c`, `notes/YM-AM5g-improved-haar-line-comparison.md`.
-- AM5h `4d75ae6fc`, `notes/YM-AM5h-line-update-wilson-split.md`.
-- AM5i `f5899f7a4`, `notes/YM-AM5i-wilson-residual-neighborhood.md`.
+- AM5g `ab911d656`, `notes/YM-AM5g-improved-haar-line-comparison.md`.
+- AM5h `3f2b86b5e`, `notes/YM-AM5h-line-update-wilson-split.md`.
+- AM5i `52f397baa`, `notes/YM-AM5i-wilson-residual-neighborhood.md`.
 
 Independent proof checks:
 
@@ -49,8 +49,8 @@ Independent proof checks:
 
 Assigned reading:
 
-- AM5j `64287e908` plus clarification `b8da0c081`, `notes/YM-AM5j-projected-wilson-cluster-expansion.md`.
-- AM5k `20f13b0d8`, `notes/YM-AM5k-centered-wilson-polymer-bounds.md`.
+- AM5j `db0095178` plus clarification `7227e47ec`, `notes/YM-AM5j-projected-wilson-cluster-expansion.md`.
+- AM5k `b016917e6`, `notes/YM-AM5k-centered-wilson-polymer-bounds.md`.
 
 The review should attempt the following counterchecks.
 
@@ -69,7 +69,7 @@ Suggested exact combinatorial control, to be registered by its assigned executor
 
 ## Priority 4. Quantitative complete small-coupling tower
 
-Assigned reading: AM5l `a7faa12d6`, `notes/YM-AM5l-quantitative-tower-basin.md`.
+Assigned reading: AM5l `f836601ee`, `notes/YM-AM5l-quantitative-tower-basin.md`.
 
 - Independently track the constants of AM5b with the smaller Haar line comparator. Check all support-volume estimates and the three-/four-function derivative expressions (the latter as a derivative of a covariance with its perturbation argument), the radius decomposition of the single-edge insertion, the mixed log-ratio bounds, and the two-opposite-face finite difference. Recompute the coarse envelope $10^{500}$ rather than assuming it.
 - Produce a second arithmetic reader for the constants, with finite rational or directed exponential estimates of the elementary series bounds and strict inequalities. Check the one-step norm and the 17-step nonlinear telescoping, including that every intermediate interaction stays within the radius needed by the generalized split and top-law comparison. Mutate at least one exponent and one intermediate-iterate charge in arithmetic controls.

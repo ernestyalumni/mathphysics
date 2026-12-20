@@ -2,7 +2,7 @@
 
 ## Result and status
 
-This paper/source deduction uses CM5 at `b3397cbbf`, the exact
+This paper/source deduction uses CM5 at `6ab8e4375`, the exact
 R552al public issued Run identity, and the November source pin
 `c1bb5a5566b2bad9d593980d470439f815895317`. It strengthens CM4–CM5
 for that Run. The public producer includes an attached native

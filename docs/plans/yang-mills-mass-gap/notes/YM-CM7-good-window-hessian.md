@@ -3,8 +3,8 @@
 ## Statement and status
 
 This deduction uses CM3--CM6, in particular the paid principal
-inverse for the literal issued Run in CM6 at 2db6e049b, and the
-finite-range regular exponent from R552as at f617820e3. The
+inverse for the literal issued Run in CM6 at d1451d3e0, and the
+finite-range regular exponent from R552as at 4310c59b0. The
 source pin is c1bb5a5566b2bad9d593980d470439f815895317.
 
 At a sufficiently fine native step, take the source canonical
@@ -393,7 +393,7 @@ The buffer requirement is thus all read sets of
 retained factors that can meet the free window,
 and these additional polylogarithmic reference
 gauge boxes. In particular, for the R552ayr2 trial
-at 8202ce3e8 (separate branch), use its actual complete
+at 7894e9aec (separate branch), use its actual complete
 finite interaction/read radius d_ref, which can grow as
 exp(O(P^(1/3))) in native units, not merely polylogarithmically.
 Enlarge for the kept radius

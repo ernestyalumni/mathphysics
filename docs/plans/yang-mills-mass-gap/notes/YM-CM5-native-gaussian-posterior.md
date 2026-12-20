@@ -2,7 +2,7 @@
 
 ## Result and scope
 
-Follow CM4 at `4a44b352a`, with the same November source pin
+Follow CM4 at `1a770db21`, with the same November source pin
 `c1bb5a5566b2bad9d593980d470439f815895317`.
 On the residual root-tree coordinates, suppose the explicit
 aligned flat Hessian lower bound \(\lambda_{\rm flat}>0\)

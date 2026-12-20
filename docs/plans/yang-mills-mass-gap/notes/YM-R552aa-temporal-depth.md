@@ -367,9 +367,9 @@ is the output of the following commands.
 
 ```sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show fee709671:$N/YM-R552z-spatial-probes.md | sed -n '31,82p;128,145p'
+git show 3cb18385d:$N/YM-R552z-spatial-probes.md | sed -n '31,82p;128,145p'
 git show 31ff58946:$N/YM-R552t-far-slice.md | sed -n '253,278p'
-git show fee709671:$N/YM-R254-spectral-filter.md | grep -n -i Chebyshev
+git show 3cb18385d:$N/YM-R254-spectral-filter.md | grep -n -i Chebyshev
 ```
 
 ## Not done / not checked

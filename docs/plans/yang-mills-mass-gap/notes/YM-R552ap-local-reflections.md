@@ -3,7 +3,7 @@
 ## Result
 
 **Withdrawn by R552apr.** The unresolved volume bound (2)
-at `2f297663d` is false. Interior symbols retain all their
+at `d87834aa1` is false. Interior symbols retain all their
 weighted mass on unresolved leaves under the proposed linear
 folds. Use R552ao with the full copied root. No local replacement
 for arbitrary layouts follows from the withdrawn argument.
@@ -19,7 +19,7 @@ for fine reflection positivity and the schedule formulas.
 
 ### 1. Fine reflection rule
 
-Use the notation and assumptions of R552ao at `ce3f0918f`.
+Use the notation and assumptions of R552ao at `d3891790f`.
 Fix a layout, common cell level \(m\), stop \(l\) and
 \(0<\sigma<1/8\). Keep its original condition (2)
 and budget (5). Work with a single future word
@@ -123,13 +123,13 @@ no direct partial reflection input.
 ### 5. Source checks
 
 In addition to the prior inputs below the following commands
-checked the failed step and its downstream uses at `2a5cb228d`.
+checked the failed step and its downstream uses at `45e11a1f0`.
 
 ```sh
-git show 2a5cb228d:$FAP |sed -n '1,21p;82,119p;187,197p;247,265p'
-git show 2a5cb228d:$FAQ |sed -n '234,243p'
-git show 2a5cb228d:$FAR |grep -in "552ap"
-git show 2a5cb228d:$FAQ |grep -in "552ap"
+git show 45e11a1f0:$FAP |sed -n '1,21p;82,119p;187,197p;247,265p'
+git show 45e11a1f0:$FAQ |sed -n '234,243p'
+git show 45e11a1f0:$FAR |grep -in "552ap"
+git show 45e11a1f0:$FAQ |grep -in "552ap"
 ```
 
 Here `FAO` and `FAK` are the corresponding repository-relative
@@ -137,10 +137,10 @@ note paths. `so` displays numbered Lean lines of the pinned
 November source at `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show ce3f0918f:$FAO |sed -n '1,146p;191,222p'
-git show ce3f0918f:$FAO |sed -n '147,190p'
-git show ce3f0918f:$FAK |sed -n '92,102p'
-git show ce3f0918f:$FAK |sed -n '63,94p;360,378p'
+git show d3891790f:$FAO |sed -n '1,146p;191,222p'
+git show d3891790f:$FAO |sed -n '147,190p'
+git show d3891790f:$FAK |sed -n '92,102p'
+git show d3891790f:$FAK |sed -n '63,94p;360,378p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/Cells/Tiling '80,96p;156,160p;220,226p'
 so YM/Cells/Copies '120,136p'

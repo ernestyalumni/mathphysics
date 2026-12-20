@@ -23,7 +23,7 @@ until the final scope statement.
 
 ### 1. Direct witness
 
-Use R552bv `5dda909af` Section 1 including the temporal
+Use R552bv `36d6ac300` Section 1 including the temporal
 gauge with the last crossing retained, and real centered
 gauge-invariant tests \(f(U),g(V)\). Set \(F=f+g\).
 For arbitrary smooth vector fields \(J_i\) along group
@@ -153,7 +153,7 @@ Poisson solution.
 Return to the gauge-invariant joint law **before** temporal
 gauge fixing. Write its unnormalized endpoint density as
 \(A(u)K(u,v)B(v)\), where \(K\) is the actual middle
-kernel. As in R552bp `f970b8e86` Section 3 retain the
+kernel. As in R552bp `c151818d2` Section 3 retain the
 spatial half weights \(a(u),a(v)\) of \(K\).
 Let \(M_s\) count spatial links on a slice. At the first
 and last elementary crossings of the middle leg, counted
@@ -233,10 +233,10 @@ multipliers is not justified by (5).
 Local paper session with program note path variables.
 
 ```sh
-git show 5dda909af:$FBV | sed -n '24,74p'
-git show 5dda909af:$FBV | sed -n '75,136p'
-git show f970b8e86:$FBP | sed -n '111,137p'
-git show 300f718e4:$FBS | sed -n '49,70p'
+git show 36d6ac300:$FBV | sed -n '24,74p'
+git show 36d6ac300:$FBV | sed -n '75,136p'
+git show c151818d2:$FBP | sed -n '111,137p'
+git show 25757c353:$FBS | sed -n '49,70p'
 ```
 
 ## Not done / not checked

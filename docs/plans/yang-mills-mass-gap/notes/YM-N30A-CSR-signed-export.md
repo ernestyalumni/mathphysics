@@ -18,7 +18,7 @@ This agreed both with its exact rational expression and with the difference of t
 
 ## Evidence
 
-The conversion and reduction were registered at c477ee018 and frozen at c48110cb3. They consumed the raw graph files whose hashes were recorded in YM-N30A-signed-rotor-control. The independent binary decoder under the same script reconstructed the signed values, indices and electric diagonals exactly. No entries were dropped or symmetrized. The run used a registered CPU only, exited zero in 0.12 s wall time with maximum RSS 22568 KiB, and used no GPU.
+The conversion and reduction were registered at 4ae139809 and frozen at 5184699c0. They consumed the raw graph files whose hashes were recorded in YM-N30A-signed-rotor-control. The independent binary decoder under the same script reconstructed the signed values, indices and electric diagonals exactly. No entries were dropped or symmetrized. The run used a registered CPU only, exited zero in 0.12 s wall time with maximum RSS 22568 KiB, and used no GPU.
 
 | Control | One cube | Two cubes |
 |---|---:|---:|

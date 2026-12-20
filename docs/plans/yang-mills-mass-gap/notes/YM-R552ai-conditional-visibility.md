@@ -311,7 +311,7 @@ following commands `S` is `OpenAI-YM-20261104`.
 
 ```sh
 V=c1bb5a5566b2bad9d593980d470439f815895317
-git show d33986234:$FAC|sed -n '121,154p;232,252p'
+git show f7223974e:$FAC|sed -n '121,154p;232,252p'
 git -C "$S" show "$V:lean/YM/RG/History.lean"|cat -n|sed -n '111,119p'
 git -C "$S" show "$V:lean/YM/RG/History.lean"|cat -n|sed -n '204,210p'
 git -C "$S" show "$V:lean/YM/RG/Block.lean"|cat -n|sed -n '42,49p;63,68p'

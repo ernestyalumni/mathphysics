@@ -432,8 +432,8 @@ for the radius bound. The W5 pins are on local item 13.
 
 ```sh
 V=c1bb5a5566b2bad9d593980d470439f815895317
-git show dde25a6a5:$FAC|sed -n '105,145p'
-git show dde25a6a5:$FAJ|sed -n '120,141p'
+git show dc846ccfc:$FAC|sed -n '105,145p'
+git show dc846ccfc:$FAJ|sed -n '120,141p'
 git -C "$S" show "$V:lean/YM/Source/Insertion.lean"|cat -n|sed -n '31,58p'
 git -C "$S" show "$V:lean/YM/Labels/Reference.lean"|cat -n|sed -n '124,129p'
 git -C "$S" show "$V:lean/YM/Extra/SOURCE_HISTORIES/Counter.lean"|cat -n|sed -n '39,46p'

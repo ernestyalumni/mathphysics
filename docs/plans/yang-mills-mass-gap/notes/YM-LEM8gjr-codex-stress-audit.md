@@ -1,8 +1,8 @@
 # YM-LEM8gjr — Stress review of convex heat-bath and compact chart estimates
 
 **Verdict:** REVIEW accept for LEM8g at
-621f180acbe0b93fd118fd1913a8ee91c01bfc52 and LEM8j at
-42f35180cb52bcd431fdd97bfc7291f0a223e0a5, as finite-dimensional
+4b697772c4bece500af740a909801151d2d94c0b and LEM8j at
+31c0f076d7a92a96be014312b6d3304de7470e42, as finite-dimensional
 conditional estimates. The all-origin normalization and local freezing
 qualification are made explicit below. The good-chart probability
 at physical volume and the full compact-Wilson (F) remain open.

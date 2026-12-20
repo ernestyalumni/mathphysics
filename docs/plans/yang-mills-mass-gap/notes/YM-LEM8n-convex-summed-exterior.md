@@ -6,7 +6,7 @@ For the noncompact real gauge-quotient curvature law of YM-LEM8c/d/f/h, suppose 
 
 The resulting model still cannot satisfy uniform top-law block Poincare at a fixed cube size on growing tori: a transverse long-wave observable gives an explicit obstruction. The split hypotheses alone are consistent with a massless theory. This isolates the top-law input from the technical split and offers a control for attempts to cross the physical compact-Wilson regime.
 
-All new claims are paper arguments pending independent review. Dependencies: LEM8b 27d73e9c2, LEM8c 2557665eb, LEM8d 0197b225e, LEM8f 37657a7c4, LEM8g 621f180ac, LEM8h 520477e31. The Hessian locality at every induced scale is the proposed total-scale result in LEM8h. No statement here assumes that the ordinary compact Wilson law has that locality and global convexity.
+All new claims are paper arguments pending independent review. Dependencies: LEM8b 330888915, LEM8c db22c9d6f, LEM8d 3bfec845f, LEM8f 1468c2f70, LEM8g 4b697772c, LEM8h a70342e2e. The Hessian locality at every induced scale is the proposed total-scale result in LEM8h. No statement here assumes that the ordinary compact Wilson law has that locality and global convexity.
 
 ## 1. Conditional two-region comparison
 

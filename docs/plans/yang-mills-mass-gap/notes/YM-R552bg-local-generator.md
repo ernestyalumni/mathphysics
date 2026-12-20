@@ -22,7 +22,7 @@ The argument below derives the constants directly.
 
 ### 1. Physical blocks and local hypothesis
 
-Use R552bb `e23ef2574` Section 1 and R552ba `638dc9521`.
+Use R552bb `2db75644a` Section 1 and R552ba `2de472b3f`.
 At an opening \(k\) tile a box \(D\) with \(J^4\) disjoint
 cells of side \(n\) in sites, \(0<\ell_-\le n a_k\le\ell_+\)
 fixed in physical units. A site includes four positive bonds.
@@ -258,7 +258,7 @@ pin-dependent choices if (7) is uniform.
 
 ### 5. Conditional spectral use and limits of the test
 
-For fixed earlier probes of R552bd `4933b5d37` Section 3,
+For fixed earlier probes of R552bd `81a68f04f` Section 3,
 use the disjoint-cell evolution here. Its propagation
 constant can be taken as \(Q_0=81e\) per unit update time.
 Indeed the conditional update of a cell reads at most its
@@ -314,10 +314,10 @@ The following commands displayed the inputs in the session,
 using the indicated repository-relative note variables.
 
 ```sh
-git show e23ef2574:$FBB |sed -n '42,64p;120,137p'
-git show e23ef2574:$FBB |sed -n '174,195p'
-git show 4933b5d37:$FBD |sed -n '155,201p'
-git show d6e54e553:$FBE |sed -n '197,228p'
+git show 2db75644a:$FBB |sed -n '42,64p;120,137p'
+git show 2db75644a:$FBB |sed -n '174,195p'
+git show 81a68f04f:$FBD |sed -n '155,201p'
+git show 031b46619:$FBE |sed -n '197,228p'
 ```
 
 ## Not done / not checked

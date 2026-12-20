@@ -1,6 +1,6 @@
 # YM-CM7r — Independent Claude Opus review of native good posterior windows
 
-Reviewed CM7 89ea3367a, CM8 93cc26d72, LEM8za b8fd46d09, R552ayr2 8202ce3e8, at November source pin c1bb5a5566b2bad9d593980d470439f815895317. The independent Opus paper/source reviewer used read-only tools and no Lean or numerical run.
+Reviewed CM7 a666f26d9, CM8 8bb98b631, LEM8za 22ce60340, R552ayr2 7894e9aec, at November source pin c1bb5a5566b2bad9d593980d470439f815895317. The independent Opus paper/source reviewer used read-only tools and no Lean or numerical run.
 
 ## Verdicts
 

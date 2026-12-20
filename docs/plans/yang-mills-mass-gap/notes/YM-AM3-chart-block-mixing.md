@@ -165,4 +165,4 @@ The theorem is a one-step small-coupling result for the genuine projected map. I
 
 ## Cross-family review corrections
 
-Claude Opus 5.5 reviewed the original pin faa5024b2 at c927c774d, accepted the proof with wording changes, and sampled the chart inputs. The support at fixed c, size thresholds, safe layer-separation undercount, direction-3 factorization and measurable coupling detail have been clarified here. The proposed improved constants of AM5g/AM7 are separate work.
+Claude Opus 5.5 reviewed the original pin e64926074 at abdf6241c, accepted the proof with wording changes, and sampled the chart inputs. The support at fixed c, size thresholds, safe layer-separation undercount, direction-3 factorization and measurable coupling detail have been clarified here. The proposed improved constants of AM5g/AM7 are separate work.

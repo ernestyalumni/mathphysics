@@ -293,13 +293,13 @@ R552ab error convention. This argument adds the transfer error
 between the auxiliary and native subspaces.
 
 ```sh
-git show 1229b1c1c:$FAJ |sed -n '140,172p'
-git show 1229b1c1c:$FAK |sed -n '54,66p;92,100p'
-git show 1229b1c1c:$FAK |sed -n '310,325p;363,389p'
-git show 1229b1c1c:$FAL |sed -n '145,163p'
-git show 1229b1c1c:$FAM |sed -n '100,125p;206,234p'
-git show 1229b1c1c:$FAM |sed -n '166,212p'
-git show 1229b1c1c:$FAB |sed -n '20,39p'
+git show f0a7df83a:$FAJ |sed -n '140,172p'
+git show f0a7df83a:$FAK |sed -n '54,66p;92,100p'
+git show f0a7df83a:$FAK |sed -n '310,325p;363,389p'
+git show f0a7df83a:$FAL |sed -n '145,163p'
+git show f0a7df83a:$FAM |sed -n '100,125p;206,234p'
+git show f0a7df83a:$FAM |sed -n '166,212p'
+git show f0a7df83a:$FAB |sed -n '20,39p'
 git show master:$N/YM-R551-coarse-three-delay-test.md|sed -n '39,74p'
 git show master:$N/YM-R106-undecorated-phase-spectrum.md|sed -n '23,29p'
 ```

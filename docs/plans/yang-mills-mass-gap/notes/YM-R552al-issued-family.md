@@ -238,8 +238,8 @@ which preserves a possibly degenerate unselected ground space.
 ```sh
 V=c1bb5a5566b2bad9d593980d470439f815895317
 so(){ git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
-git show 2333c7ce7:$FAC|sed -n '57,92p'
-git show 2333c7ce7:$FAK|sed -n '371,390p'
+git show b703bd182:$FAC|sed -n '57,92p'
+git show b703bd182:$FAK|sed -n '371,390p'
 so YangMills/WilsonProof/PublishedLattice '11,26p'
 so YM/Integration/WilsonGraphPaperCorrelations '57,59p;75,76p;120,127p'
 so YM/SignedWilsonExpansion/Public/World '43,47p'

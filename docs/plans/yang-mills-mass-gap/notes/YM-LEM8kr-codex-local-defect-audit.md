@@ -1,7 +1,7 @@
 # YM-LEM8kr — Stress review of the random frozen-coordinate repair
 
 **Verdict:** REVIEW accept, as the conditional one-step compact
-Wilson estimate at 6ae7807d75b15fcdbadfbaf30b3cf0001cbc73e0.
+Wilson estimate at 2ee9fceec917932828f03ba7d9e5309113f0e939.
 The proof needs the global compact coordinate interpretation
 of the oscillations, the stated support-diameter buffer, and a
 fitting comparison cube or the small-torus argument below.
@@ -13,7 +13,7 @@ defective tower estimate remain open.
 ## 1. Vector covariance form with product Neumann boundaries
 
 The product-cell Neumann and scalar graph-domain argument in
-LEM8g has been reviewed separately (2401ebff2). It supplies
+LEM8g has been reviewed separately (3654ef3b8). It supplies
 a direct justification of the differentiated vector identity
 in LEM8k. On a compact product of smooth convex log balls let
 the vector form domain consist of \(H^1\) vector fields with
@@ -276,7 +276,7 @@ cube to fit.
 
 The exact chart support to an aligned fine cube and its
 conversion to all fine origins are as checked in
-YM-LEM8gjr (2401ebff2). For a fine cube of side N, choosing
+YM-LEM8gjr (3654ef3b8). For a fine cube of side N, choosing
 \(m=\lfloor(N-1)/2\rfloor\), the normalization factor is
 \((N/(2m))^4(m/(m-1))^4\); this preserves the approaching-one
 large-cube fiber constant. The oscillations can be charged

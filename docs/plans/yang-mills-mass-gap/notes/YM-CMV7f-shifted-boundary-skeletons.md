@@ -58,7 +58,7 @@ A weak bounded-test version requires less. If the average over C of the conditio
     D_{J minus {j},s}(f) <= D_{J,s}(f)+D_{J,s+t e_j}(f)
                               + 2 eta_s osc(f)^2.               (5)
 
-This is the exact two-projection argument of CMV6 (2), applied with common pins C. Its hypotheses can be phrased as the total variation of the augmented joint law with the conditionally product law retaining those pins. In particular CMV6b (a237b6e79) transfers such an averaged TV estimate from a sufficiently close trial law. A small averaged TV is not a uniform L2 angle estimate. Alternatively, if (3) holds on a set of common pins of probability at least 1-delta, integrate it there and add the bounded-function range defect (1-theta)delta osc(f)^2 to its right-hand side.
+This is the exact two-projection argument of CMV6 (2), applied with common pins C. Its hypotheses can be phrased as the total variation of the augmented joint law with the conditionally product law retaining those pins. In particular CMV6b (d8ccdda07) transfers such an averaged TV estimate from a sufficiently close trial law. A small averaged TV is not a uniform L2 angle estimate. Alternatively, if (3) holds on a set of common pins of probability at least 1-delta, integrate it there and add the bounded-function range defect (1-theta)delta osc(f)^2 to its right-hand side.
 
 ## 3. First axis removal reduces to finite-width column transfers
 

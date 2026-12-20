@@ -20,7 +20,7 @@ the clearing estimate for the physical action.
 
 ### 1. A stronger flag charge
 
-Use R552as `f617820e3`, including \(M,s,h,B,\kappa_0,w_0,L,r,D,a\)
+Use R552as `4310c59b0`, including \(M,s,h,B,\kappa_0,w_0,L,r,D,a\)
 and the truncated regular exponent \(E_*\) there. In particular
 \(s=\log(1/a_k)\), \(L=\lceil(1+s)^3\rceil,\ r=hL,\ D=rL\)
 and \(a=\exp(-\kappa_0 L/16)\). Use large \(k\) and fitting
@@ -214,10 +214,10 @@ the inputs in the session. `S` is the November source repository
 and `V` its pin `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show f617820e3:$FAS |sed -n '33,67p;128,161p'
-git show f617820e3:$FAS |sed -n '71,98p;282,302p'
-git show f617820e3:$FAS |sed -n '98,107p;242,251p'
-git show f617820e3:$FAS |sed -n '147,167p'
+git show 4310c59b0:$FAS |sed -n '33,67p;128,161p'
+git show 4310c59b0:$FAS |sed -n '71,98p;282,302p'
+git show 4310c59b0:$FAS |sed -n '98,107p;242,251p'
+git show 4310c59b0:$FAS |sed -n '147,167p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/Gauge/Casimir '172,180p'
 so YM/RG/History '70,77p'

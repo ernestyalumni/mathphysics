@@ -288,7 +288,7 @@ one-bond score squares omits the interference between different
 output bonds. Estimating only the response at a typical unpinned
 coarse field also changes the posterior in (6).
 
-Use R552af (`1744dd925`) for the quadratic coordinate, trace
+Use R552af (`d96bb3d21`) for the quadratic coordinate, trace
 representative and absolute-moment test. The following additional
 readings are from `OpenAI-YM-20261104` in `S`. The formulas above
 record the relevant output.

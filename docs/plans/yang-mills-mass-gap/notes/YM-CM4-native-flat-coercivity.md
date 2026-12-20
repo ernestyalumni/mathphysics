@@ -2,7 +2,7 @@
 
 ## Result and scope
 
-This is a paper deduction following CM3 at `64381efab\), using
+This is a paper deduction following CM3 at `2ce3c9dfd\), using
 the same November source pin
 `c1bb5a5566b2bad9d593980d470439f815895317`. It derives the
 actual flat Min/Best prediction derivative directly from the

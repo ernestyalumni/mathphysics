@@ -21,7 +21,7 @@ comparisons in Sections 1–2 are at finite regulators.
 
 ### 1. A common predictor
 
-Use R552bb `e23ef2574` Sections 1, 3–4, including (1) and
+Use R552bb `2db75644a` Sections 1, 3–4, including (1) and
 (3), omitting its (4). In particular \(q_x\) is the local
 positive Gibbs law on the box \(D\) of radius parameter
 \(R=\lceil s^2\rceil+11\) given exterior collar \(x\).
@@ -216,10 +216,10 @@ The session displayed these paper inputs with variables
 standing for their repository-relative note paths.
 
 ```sh
-git show e23ef2574:$FBB |sed -n '21,63p;158,200p'
-git show e23ef2574:$FBB |sed -n '214,258p'
-git show 0bac04101:$FAZ |sed -n '72,94p'
-git show 8017ae9af:$FAQ |sed -n '266,296p'
+git show 2db75644a:$FBB |sed -n '21,63p;158,200p'
+git show 2db75644a:$FBB |sed -n '214,258p'
+git show fb35168ba:$FAZ |sed -n '72,94p'
+git show 460c244b9:$FAQ |sed -n '266,296p'
 ```
 
 ## Not done / not checked

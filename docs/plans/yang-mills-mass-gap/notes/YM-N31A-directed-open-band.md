@@ -1,6 +1,6 @@
 # YM-N31A — Directed finite-time open-band coefficient results
 
-Primary exact rational reader committed at 0042cfb8b following registration 6f6d39e3b. The nine temporal points, Bessel positive series tail, graph-radius bisection and decisions all completed on one niced CPU. All preregistered sign and rotor-approach predictions passed. This is candidate primary arithmetic awaiting independent family review of the paper and reducer.
+Primary exact rational reader committed at 24f941084 following registration 096f45d81. The nine temporal points, Bessel positive series tail, graph-radius bisection and decisions all completed on one niced CPU. All preregistered sign and rotor-approach predictions passed. This is candidate primary arithmetic awaiting independent family review of the paper and reducer.
 
 | temporal t | one-cube full coefficient | two-cube full coefficient | both fundamental-only transfers |
 |---:|---:|---:|:---|

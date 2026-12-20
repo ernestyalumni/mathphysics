@@ -257,9 +257,9 @@ from the repository root with the following commands.
 
 ```sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show 6822032bb:$N/YM-R552aa-temporal-depth.md | sed -n '41,100p;153,168p;285,314p'
-git show fee709671:$N/YM-R552z-spatial-probes.md | sed -n '31,82p;128,145p'
-git show f80446c98:$N/YM-R552y-marked-cuts.md | sed -n '113,152p'
+git show 6ce4ac792:$N/YM-R552aa-temporal-depth.md | sed -n '41,100p;153,168p;285,314p'
+git show 3cb18385d:$N/YM-R552z-spatial-probes.md | sed -n '31,82p;128,145p'
+git show 256222d98:$N/YM-R552y-marked-cuts.md | sed -n '113,152p'
 ```
 
 ## Not done / not checked

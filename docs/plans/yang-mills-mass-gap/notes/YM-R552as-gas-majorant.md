@@ -21,7 +21,7 @@ conclusion are open.
 
 ### 1. Normalize the flag cost
 
-Use the actual output density of R552ar at `2a5cb228d` with
+Use the actual output density of R552ar at `45e11a1f0` with
 the corrected ancestry R552apr. Write \(M\) for the torus site
 count, \(s=\log(1/a_k)\), and \(q=\exp(E)G\) for the unnormalized
 `Rep.eval` with exponent \(E\) and forced gas \(G\). Work at
@@ -332,8 +332,8 @@ notes directory. These commands displayed the relevant lines.
 `c1bb5a5566b2bad9d593980d470439f815895317`.
 
 ```sh
-git show 2a5cb228d:$FAR |sed -n '136,152p'
-git show 2a5cb228d:$FAR |sed -n '202,219p'
+git show 45e11a1f0:$FAR |sed -n '136,152p'
+git show 45e11a1f0:$FAR |sed -n '202,219p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/Lattice/Support '46,76p'
 so YM/Lattice/Scale '115,119p'

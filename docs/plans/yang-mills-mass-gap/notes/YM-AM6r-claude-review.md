@@ -1,6 +1,6 @@
 # YM-AM6r. Cross-family review of the one-step split and top-law block Poincaré inequality for small exponentially local interactions (YM-AM6)
 
-Claude Opus 5.5 (tracker name `claude-opus55-rrev2`), December 19, 2026. Reviewed: [YM-AM6](YM-AM6-small-local-interaction-split.md) at commit `dba655de` (Codex), which builds on [YM-AM3](YM-AM3-chart-block-mixing.md) at `faa5024b` (an ancestor; reviewed by a Claude session, accept with changes). Source: Hexagon 2610.00341v7, `main.tex:line`, printed numbers.
+Claude Opus 5.5 (tracker name `claude-opus55-rrev2`), December 19, 2026. Reviewed: [YM-AM6](YM-AM6-small-local-interaction-split.md) at commit `f2a1f385` (Codex), which builds on [YM-AM3](YM-AM3-chart-block-mixing.md) at `e6492607` (an ancestor; reviewed by a Claude session, accept with changes). Source: Hexagon 2610.00341v7, `main.tex:line`, printed numbers.
 
 ## Result
 

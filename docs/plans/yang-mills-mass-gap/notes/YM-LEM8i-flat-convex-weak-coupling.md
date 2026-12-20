@@ -1,6 +1,6 @@
 # YM-LEM8i — Uniform weak-coupling curvature-Hessian stability on the flat noncompact fiber
 
-Proposed analytic result, December 19, 2026. Depends on the total-scale constrained flux projection and uniformly weighted vector inverse of LEM8h (`520477e31`). Paper only. Independent review required.
+Proposed analytic result, December 19, 2026. Depends on the total-scale constrained flux projection and uniformly weighted vector inverse of LEM8h (`a70342e2e`). Paper only. Independent review required.
 
 An example of the strength and the limits of the uniform kernel result is a noncompact, even, uniformly convex single-plaquette model. At flat total coarse data its normalized effective curvature Hessian differs from the Gaussian effective kernel by O(beta^(-1)) in an exponential coarse-block row and column norm uniformly in the blocking level. This is a local weak-coupling error bound for globally convex noncompact potentials. It makes no assertion that the compact SU(2) Hessian admits this representation.
 

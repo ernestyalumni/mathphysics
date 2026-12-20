@@ -285,8 +285,8 @@ N=docs/plans/yang-mills-mass-gap/notes
 git show 8b263c21:$N/YM-R133-periodic-transport.md | head -78
 git show 8b263c21:$N/YM-R136-ball-transport.md | head -35
 git show 8b263c21:$N/YM-R98b-necessary-column-response.md | head -17
-git show 072d56d86:$N/YM-R552v-seam-response.md | head -136
-git show 072d56d86:$N/YM-R552v-seam-response.md | sed -n '135,304p'
+git show c70543129:$N/YM-R552v-seam-response.md | head -136
+git show c70543129:$N/YM-R552v-seam-response.md | sed -n '135,304p'
 ```
 
 Compared the separate DS2 conditional law and its DS2b/c applications

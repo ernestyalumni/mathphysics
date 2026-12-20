@@ -1,7 +1,7 @@
 # YM-N35. A tensor certificate for the two-slice weak variance comparison
 
 **Status:** paper derivation, awaiting independent review. Dependency: R552bp
-at f970b8e86, including its returned run-of-offset criterion. Every statement
+at c151818d2, including its returned run-of-offset criterion. Every statement
 below is at a finite regulator or is conditional on a specified uniform error
 estimate. The numerical task at the end has no acquired data.
 

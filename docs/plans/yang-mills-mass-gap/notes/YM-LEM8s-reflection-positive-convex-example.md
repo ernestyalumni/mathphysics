@@ -1,6 +1,6 @@
 # YM-LEM8s — A concrete reflection-positive nonlinear noncompact massless control
 
-Proposed analytic control, December 19, 2026. Supplies the reflection-positivity and transfer-slice premises in LEM8q/r (`a10d096b6`, `74fe88eec)) for an explicit family of globally uniformly convex noncompact Abelian plaquette models. Paper only. Independent review required.
+Proposed analytic control, December 19, 2026. Supplies the reflection-positivity and transfer-slice premises in LEM8q/r (`f9677f0ca`, `89819200f)) for an explicit family of globally uniformly convex noncompact Abelian plaquette models. Paper only. Independent review required.
 
 For a real additive link field modulo all curvature-null directions and potential
 

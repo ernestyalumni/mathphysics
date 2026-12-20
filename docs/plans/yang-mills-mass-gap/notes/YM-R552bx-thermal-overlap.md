@@ -14,9 +14,9 @@ thermal estimate nor the Wilson angle is proved here.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** as in
-R552bs `300f718e4`. Use the operator and class arguments
-of R552bt `314ecc902` Sections 1–2 and the conditional
-overlap implication of R552bu `6364ef893` Sections 1–3.
+R552bs `25757c353`. Use the operator and class arguments
+of R552bt `687988a55` Sections 1–2 and the conditional
+overlap implication of R552bu `8f0d86629` Sections 1–3.
 The endpoint obstruction in the separate R552btr review
 concerns total variation of the full sampled cycle.
 
@@ -30,7 +30,7 @@ duration and suppress the cutoff index except in limits.
 Suppose \(S_N(\tau_N)\le C\) eventually at this period,
 \(\tau_N\to\tau>0\), for ground-normalized powers at the
 same cutoff and spatial geometry. Use the diagonal
-reference \(d\mu_N=D_N\,dx\) of R552br `0a27a2685`
+reference \(d\mu_N=D_N\,dx\) of R552br `56c18be0c`
 Section 2 and write
 \[
  k_t(x,y)=K_{N,t}(x,y)/\sqrt{D_N(x)D_N(y)} .
@@ -193,10 +193,10 @@ The local paper session read the feature reference,
 operator positivity, likelihood and grid definitions.
 
 ```sh
-git show 0a27a2685:$FBR | head -100
-git show 314ecc902:$FBT | sed -n '104,127p'
-git show 6364ef893:$FBU | sed -n '129,155p'
-git show 300f718e4:$FBS | sed -n '25,41p'
+git show 56c18be0c:$FBR | head -100
+git show 687988a55:$FBT | sed -n '104,127p'
+git show 8f0d86629:$FBU | sed -n '129,155p'
+git show 25757c353:$FBS | sed -n '25,41p'
 ```
 
 ## Not done / not checked

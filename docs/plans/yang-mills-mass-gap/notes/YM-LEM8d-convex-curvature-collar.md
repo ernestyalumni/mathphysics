@@ -1,6 +1,6 @@
 # YM-LEM8d — Nonlinear collar screening under uniform curvature convexity
 
-Proposed analytic result, December 19, 2026. Depends on LEM8 at `5d7fcb713` (linear block-map lift, fiber gap and collar geometry) and LEM8c at `2557665eb` (variance-dual covariance identity). Paper only. Independent review required.
+Proposed analytic result, December 19, 2026. Depends on LEM8 at `8a7c64920` (linear block-map lift, fiber gap and collar geometry) and LEM8c at `db22c9d6f` (variance-dual covariance identity). Paper only. Independent review required.
 
 For a single factor-two straight-path or block-average step in a real, uniformly curvature-convex model, there is an exponential upper bound on the conditional maximal correlation relevant to hypothesis (S), uniform in the size of a fitting cube and the values of its coarse exterior. This generalizes the Gaussian collar argument to nonlinear noncompact potentials satisfying the stated global curvature-Hessian bounds. It does not require the next-scale coarse measure to be Gaussian or to have a known curvature kernel. Combining the layer and screening results at an iteration step does, however, require the coarse marginal to satisfy LEM8c.
 

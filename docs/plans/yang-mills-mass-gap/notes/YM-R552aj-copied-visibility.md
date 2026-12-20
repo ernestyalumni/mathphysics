@@ -264,8 +264,8 @@ paths. The off-branch W5 dependency is as recorded on item 13.
 
 ```sh
 V=c1bb5a5566b2bad9d593980d470439f815895317
-git show 1eca52d0a:$FAC|sed -n '50,105p;227,250p'
-git show 1eca52d0a:$FAI|sed -n '180,234p'
+git show f57d020e6:$FAC|sed -n '50,105p;227,250p'
+git show f57d020e6:$FAI|sed -n '180,234p'
 git -C "$S" show "$V:lean/YM/FullVolume/Dusk/Tackle.lean"|cat -n|sed -n '19,46p'
 git -C "$S" show "$V:lean/YM/FullVolume/Dusk/Placed.lean"|cat -n|sed -n '17,36p'
 git -C "$S" show "$V:lean/YM/MergeProof/Arbol.lean"|cat -n|sed -n '13,66p'

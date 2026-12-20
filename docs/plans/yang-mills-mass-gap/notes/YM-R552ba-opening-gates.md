@@ -20,7 +20,7 @@ The downstream use assumes the paper arguments R552aw–az.
 ### 1. The exact receipt
 
 Use the same \(E=\) `construction.{0} g hg` as R552al
-`cbecfaaa2` Section 1, \(R=E.\mathrm{paths}\) and
+`8a3ff0473` Section 1, \(R=E.\mathrm{paths}\) and
 \(K=R.\mathrm{family}.\mathrm{path}.\mathrm{levels}\).
 The following is a source projection, with paths relative
 to `lean/YM` at the pin in Section 3.
@@ -93,7 +93,7 @@ For \(P=\exp((\log u)^2)\) we have
 Indeed \(\log u/(\log u)^2\to0\). The assertions are uniform
 over all later cutoffs and periods since the bounding quantities
 depend only on the issued calendar. This proves both gates of
-R552az `0bac04101` without taking a subsequence.
+R552az `fb35168ba` without taking a subsequence.
 
 In particular, subject to R552aw–az and their other hypotheses,
 R552az (4) is available at fixed opening on fitting tori for
@@ -109,8 +109,8 @@ The first two commands use the mathphysics repository and
 the remaining commands use the local November source.
 
 ```sh
-git show cbecfaaa2:docs/plans/yang-mills-mass-gap/notes/YM-R552al-issued-family.md |sed -n '23,55p'
-git show 0bac04101:docs/plans/yang-mills-mass-gap/notes/YM-R552az-native-window.md |sed -n '22,59p;142,176p'
+git show 8a3ff0473:docs/plans/yang-mills-mass-gap/notes/YM-R552al-issued-family.md |sed -n '23,55p'
+git show fb35168ba:docs/plans/yang-mills-mass-gap/notes/YM-R552az-native-window.md |sed -n '22,59p;142,176p'
 S=${1:?supply the local November source checkout}
 V=c1bb5a5566b2bad9d593980d470439f815895317
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }

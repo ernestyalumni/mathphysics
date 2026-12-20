@@ -1,6 +1,6 @@
 # YM-W5r — Stress test of the defective split and local oscillation decay
 
-Reviewed commit `b56f9ef26` (YM-W5). Same-family independent-session paper audit. Verdict: accept the mathematical reductions with the explicit scope qualification below. No numerical run or model-family-independent review. Checked the source's exact split, tower, finite-speed and continuum arguments at Hexagon v7 main.tex around 8955–9020, 8202–8232, 5918–6060 and 6080–6125.
+Reviewed commit `4bb05631b` (YM-W5). Same-family independent-session paper audit. Verdict: accept the mathematical reductions with the explicit scope qualification below. No numerical run or model-family-independent review. Checked the source's exact split, tower, finite-speed and continuum arguments at Hexagon v7 main.tex around 8955–9020, 8202–8232, 5918–6060 and 6080–6125.
 
 ## 1. Split and conditional bad-event accounting
 

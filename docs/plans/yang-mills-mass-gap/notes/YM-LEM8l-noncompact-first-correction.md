@@ -1,6 +1,6 @@
 # YM-LEM8l — First weak-coupling curvature correction across total noncompact blocking
 
-Proposed analytic result, December 19, 2026. Depends on LEM8h (`520477e31`) and LEM8i (`a6428948f`). Paper only. Separate proof review required.
+Proposed analytic result, December 19, 2026. Depends on LEM8h (`a70342e2e`) and LEM8i (`f74a7f80b`). Paper only. Separate proof review required.
 
 For the even globally curvature-convex single-plaquette model of LEM8i, the normalized flat coarse Hessian has a uniform expansion through first order in beta^(-1), with exponentially local O(beta^(-2)) remainder. The first correction at large total blocking length approaches a constant stiffness shift. This is an Abelian noncompact control of the nonlinear scale behavior and gives no compact non-Abelian running-coupling inference.
 

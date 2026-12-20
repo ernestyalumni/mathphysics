@@ -2,7 +2,7 @@
 
 ## Result
 
-Reviewed the paper candidate YM-LEM8u at 92312dc16. **Same-family paper verdict: accept the conditional reset and eligible-cluster statements**, with only the scope clarifications below. The global localized coercivity, finite reset, density comparison and sequential cluster bounds survive the audit. The conditional tail is for fixed coarse data and reset neighborhoods free of any externally prescribed independent chart cells. It neither conditions on an arbitrary fine-link pin inside those neighborhoods nor establishes all-function covariance control of the random failure pattern.
+Reviewed the paper candidate YM-LEM8u at e5de50c6f. **Same-family paper verdict: accept the conditional reset and eligible-cluster statements**, with only the scope clarifications below. The global localized coercivity, finite reset, density comparison and sequential cluster bounds survive the audit. The conditional tail is for fixed coarse data and reset neighborhoods free of any externally prescribed independent chart cells. It neither conditions on an arbitrary fine-link pin inside those neighborhoods nor establishes all-function covariance control of the random failure pattern.
 
 I derived explicit, conservative constants for the two local energy estimates directly from the source chart. The global witness bound can use $C_0=6000\pi^2$ with type-zero witness incidence at most five, and witness supports within one coarse cell of their bases. For the upper local reset cost, a constant $C_1=528$ with range enlarged to four works in the stated angle normalization. These constants are not optimized.
 

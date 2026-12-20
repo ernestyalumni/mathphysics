@@ -1,6 +1,6 @@
 # YM-LEM8r — A quantitative low-energy band for noncompact convex magnetic flux
 
-Proposed analytic control, December 19, 2026. Complements LEM8q (`a10d096b6`). Paper only. Independent review required.
+Proposed analytic control, December 19, 2026. Complements LEM8q (`f9677f0ca`). Paper only. Independent review required.
 
 On a finite periodic transverse spatial section and infinite time, assume the globally uniformly curvature-convex noncompact model of LEM8q and a reflection-positive transfer representation for spatial plaquettes on a time slice. At every sufficiently small nonzero axial spatial momentum, the magnetic-plaquette spectral measure has a fixed fraction of its weight at energies of order that momentum. This is a quantitative massless-control dispersion estimate without Gaussianity or an assumed approximate spectral pole. It does not concern the compact Wilson spectrum.
 

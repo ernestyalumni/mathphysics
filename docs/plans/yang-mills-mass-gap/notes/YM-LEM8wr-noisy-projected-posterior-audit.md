@@ -2,7 +2,7 @@
 
 ## Result
 
-Reviewed YM-LEM8w at 6084c82fd. Same-family paper verdict: **accept the stated conditional posterior estimates**, conditional on the earlier compact projected chart and convex comparison inputs. No result-changing flaw was found in the triangular Haar coordinates, the joint reference Hessian, the local reset extension or the buffered score covariance. The precise small-observed-field and noise-precision assumptions are essential. The derivative bound has a fixed rare-failure floor at each fixed coupling and hence does not supply summable remote influence as presently stated.
+Reviewed YM-LEM8w at 48b248dec. Same-family paper verdict: **accept the stated conditional posterior estimates**, conditional on the earlier compact projected chart and convex comparison inputs. No result-changing flaw was found in the triangular Haar coordinates, the joint reference Hessian, the local reset extension or the buffered score covariance. The precise small-observed-field and noise-precision assumptions are essential. The derivative bound has a fixed rare-failure floor at each fixed coupling and hence does not supply summable remote influence as presently stated.
 
 The audit below rederives the joint coercivity and gives an explicit upper reset constant for the soft posterior, verifies the vanishing mixed Hessian block using the full latent reference submanifold (not a single reference point), and checks the shell conditioning without a conditional good-event normalization assumption. This is a same-model-family paper review, not the required independent-family acceptance.
 

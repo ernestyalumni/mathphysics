@@ -1,6 +1,6 @@
 # YM-R552akr2 — Independent Claude Opus review of native bounded replacements
 
-Reviewed pins: R552ak 2333c7ce7, R552al cbecfaaa2, R552am 1229b1c1c. The independent reviewer used the local Claude Code subscription to examine the three pinned notes and November source at c1bb5a5566b2bad9d593980d470439f815895317. It did not run Lean, simulations or edit source, and formed the verdict without the same-family reviews.
+Reviewed pins: R552ak b703bd182, R552al 8a3ff0473, R552am f0a7df83a. The independent reviewer used the local Claude Code subscription to examine the three pinned notes and November source at c1bb5a5566b2bad9d593980d470439f815895317. It did not run Lean, simulations or edit source, and formed the verdict without the same-family reviews.
 
 ## Verdicts
 

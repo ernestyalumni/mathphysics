@@ -3,9 +3,9 @@
 ## Verdict and dependence
 
 REVIEW accept, same-family paper audit of
-N35 at e182cd11dbe8398dad121887150f9aac452760fb.
+N35 at ea6ba8fc79dec058d7c933583991dc3bbd275101.
 I checked the dependence on R552bp at
-f970b8e860c2c13c7b8968d6884aaaa3cfdfc7d4,
+c151818d2223b193dcd244f518a3b748d9fd45d7,
 in particular its bounded common-terminal
 test, original Wilson return arc, two-slice
 normalization and positive-duration kernels.

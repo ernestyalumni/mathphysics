@@ -2,7 +2,7 @@
 
 ## Result
 
-For the projected average of Hexagon v7, Definition 438, start a factor-two tower with product Haar on its finest lattice. Conditional on the one-step Haar split of YM-AM3 at faa5024b2, all induced laws in the tower satisfy a uniform multiscale split estimate.
+For the projected average of Hexagon v7, Definition 438, start a factor-two tower with product Haar on its finest lattice. Conditional on the one-step Haar split of YM-AM3 at e64926074, all induced laws in the tower satisfy a uniform multiscale split estimate.
 
 Take even coarse spatial side $L_0$ sufficiently large, $L_j=2^jL_0$, cube sides $n_j=2^j(n_0+1)-1$, and depth $K$. Here $n_0$ is any sufficiently large fixed integer. There are constants $\varpi_*>0$, $A_*<\infty$ and $\Gamma_*<\infty$ independent of $K$ and of all such $L_0$ such that
 

@@ -4,7 +4,7 @@
 
 **REVIEW accept, restricted to R552ak Sections 2–6**, pending the separate
 geometry and visibility review. Reviewed R552ak at
-2333c7ce762eab7d44821d41f62bddb14e223dac against November source
+b703bd182fc65e79a63b06206f1a852a1653abab against November source
 c1bb5a5566b2bad9d593980d470439f815895317 under lean/YM.
 The paper reconstruction of the interior polynomial restart is supported
 by the stated full producer hypotheses. I found no need for a

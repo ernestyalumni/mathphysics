@@ -1,6 +1,6 @@
 # YM-LEM8m — Flat covariant holonomies and twisted exact-flux localization
 
-Proposed analytic result, December 19, 2026. Depends on LEM8h (`520477e31`), with finite alias checks recorded at `4870407fd`, and the Gaussian layer/collar estimates LEM8/LEM8b. Paper only. Independent review required.
+Proposed analytic result, December 19, 2026. Depends on LEM8h (`a70342e2e`), with finite alias checks recorded at `14b461a0c`, and the Gaussian layer/collar estimates LEM8/LEM8b. Paper only. Independent review required.
 
 The total-scale linear exact-flux projection and the uniform noncompact curvature kernel construction extend to the Gaussian fluctuation geometry about any flat SU(2) torus background, uniformly in its commuting holonomies, including their approach to central values. The extension uses twisted boundary Fourier modes, not an artificial lower bound on the charged mode's smallest momentum. The result applies to a quadratic Wilson Hessian at a flat background and to an additional globally curvature-convex noncompact model in that fixed covariant linear geometry. It does not extend a compact Wilson law with nonflat fields.
 

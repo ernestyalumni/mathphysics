@@ -4,7 +4,7 @@
 
 **REVIEW accept with local conditioning and support clarifications**,
 restricted to the ordinary Wilson one-step input and the conditional
-fixed-stage hypotheses of LEM8z at b12db6e29. The hereditary small-pin
+fixed-stage hypotheses of LEM8z at 3bba62047. The hereditary small-pin
 reset, local TV comparison, adaptive marginal construction, complete
 dummy-tag separator and path-probability argument survive this
 same-family review. I found no counterexample to the coupling under
@@ -12,8 +12,8 @@ its stated and clarified local estimates. Cross-family proof review
 remains necessary, especially for the local reset and good-chart
 comparisons in its dependencies.
 
-I used LEM8y at 66dcf37fb, the joint observed-tail proof LEM8yr at
-162d2ca0d, LEM8k at 6ae7807d7, and R473 (1) as the expressly stated
+I used LEM8y at aeb64ca39, the joint observed-tail proof LEM8yr at
+825303307, LEM8k at 2ee9fceec, and R473 (1) as the expressly stated
 prior inputs. November source locations refer to
 c1bb5a5566b2bad9d593980d470439f815895317 under lean/YM.
 No measurement, Lean execution or hosted model call.

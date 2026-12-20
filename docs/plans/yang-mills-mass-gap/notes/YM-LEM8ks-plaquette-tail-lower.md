@@ -92,7 +92,7 @@ in the angle.
 
 LEM8j uses good log balls of radius \(r_0\) and good
 coarse-plaquette angle \(\delta_0\). The independent local
-geometry check in LEM8gjr (2401ebff2) gives sufficient
+geometry check in LEM8gjr (3654ef3b8) gives sufficient
 small-fine-angle thresholds via the explicit upper
 bounds \(3\alpha\) on inside link angle, \(42\alpha\)
 on each nonroot coordinate relative to its projected link,

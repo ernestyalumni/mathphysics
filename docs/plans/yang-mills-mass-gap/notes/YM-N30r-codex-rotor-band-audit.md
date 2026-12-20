@@ -1,7 +1,7 @@
 # YM-N30r — Independent analytic audit of the two-cube rotor first band
 
 **Verdict:** REVIEW accept the paper calculation at
-072c61500d70a83e87b423e322c1352d34657874, including its
+22ddd4a3b41fb3da37dee92197dd4a8823dd1db7, including its
 explicit full-spin small-coupling bound on this finite open graph.
 No numerical or finite-label approximation was used. Independent
 model-family review remains required before program reliance.

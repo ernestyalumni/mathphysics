@@ -1,6 +1,6 @@
 # YM-DS4b — Tangential distinct-staple response and a radial tilt bound
 
-Proposed improvement of DS4 (fe2bb4305), the first certificate results at e28e444a2, and the reviewed radial bounds DS2e–f. Paper derivation. Independent review required before relying on any refined endpoint.
+Proposed improvement of DS4 (4163ea45d), the first certificate results at efc83c87b, and the reviewed radial bounds DS2e–f. Paper derivation. Independent review required before relying on any refined endpoint.
 
 The different-plaquette mediated coefficient of DS4 uses only a spherical gradient, not the full Hessian difference in the ambient ball. A radius-sensitive bound saves part of its contribution, and the oscillation of every integrated plaquette tilt has a direct radial estimate. The same independent-set exact column maximum and all downstream conditional arguments remain valid with these smaller constants.
 

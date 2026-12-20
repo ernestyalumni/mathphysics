@@ -1,6 +1,6 @@
 # YM-DS4c — Explicit full comparison constants and fixed-coupling split consequences
 
-Proposed deduction from DS4/DS4b exact-row candidates and the independently reviewed geometric/split arguments of DS2b–d. Result pins e28e444a2 and a97554ede. Paper only, with supplementary registered constants arithmetic if desired. The new response proofs and arithmetic still need independent-family review.
+Proposed deduction from DS4/DS4b exact-row candidates and the independently reviewed geometric/split arguments of DS2b–d. Result pins efc83c87b and 86b17a2e5. Paper only, with supplementary registered constants arithmetic if desired. The new response proofs and arithmetic still need independent-family review.
 
 This note makes the connection to the fixed-coupling full Wilson comparison and size requirements explicit. The universal .32 certificate and weighted W4F .37 certificate, if accepted, yield the complete hereditary conditional decay used in the prior split proofs; they do not concern couplings growing with cutoff.
 
@@ -77,7 +77,7 @@ A sharper asymptotic use takes j proportional to log N instead, giving C_F=1+O(1
 
 Use the DS4b .32 universal certificate (alpha=.982890364738808, all survivor weights unit) with conservative alpha<.983, T<.082, zeta=1 and beta=.32. Use the W4F .37 certificate (alpha=.964402900196516) with alpha<.965, zeta=100000/74156<1.35, and T bounded by the exact coefficient at at most six eliminated neighbors. These constants are to be verified by the frozen exact parameter routine. One may take ell=.005 for the universal and ell=.012 for W4F: both satisfy the strict comparison denominator with these conservative alphas. The explicit formula (1) can be evaluated by outward rational exponent bounds and then the finite geometric sum in (2), obtaining certified but large cube thresholds if wanted.
 
-The supplementary registered exact rational size calculation (registration cb60f1d34, code 8875e177e, output ledger/evidence/YM-DS4/output-sizes.txt) verified both endpoints:
+The supplementary registered exact rational size calculation (registration 9dced95a4, code 2464adfda, output ledger/evidence/YM-DS4/output-sizes.txt) verified both endpoints:
 
 | Endpoint | K_0 upper | K_ell upper | S_ell upper | j | Certified sufficient even N by (2) |
 |---|---:|---:|---:|---:|---:|

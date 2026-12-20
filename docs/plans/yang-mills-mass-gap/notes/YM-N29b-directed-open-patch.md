@@ -1,6 +1,6 @@
 # YM-N29b — Directed all-spin anisotropic trace on two adjacent open cubes
 
-**Primary exact-arithmetic candidate, pending independent model-family review.** Registration 3fa906829, frozen reader 8d4754db9; N29 local intertwiner controls 50d4a1f4e. The directed integer control and primary completed as registered. All retained contractions use positive integer endpoints with denominator 2^80 per factor. The all-spin extension pays the electric label tail at zero coupling, the omitted quadratic magnetic response, and the parity-constrained higher-order tail.
+**Primary exact-arithmetic candidate, pending independent model-family review.** Registration 2b7a8611d, frozen reader f2fbe8f11; N29 local intertwiner controls 980ffe990. The directed integer control and primary completed as registered. All retained contractions use positive integer endpoints with denominator 2^80 per factor. The all-spin extension pays the electric label tail at zero coupling, the omitted quadratic magnetic response, and the parity-constrained higher-order tail.
 
 The spatial graph is 3x2x2 vertices with 20 links, 11 elementary faces, two open cubes sharing a face and four degree-four vertices. The purity compares p=6 versus 2p=12. Temporal coupling t=2.3898, electric contraction cap J=2 with directed spin-tail allowance; spatial coupling s is independent. The comparison concerns W=Z_12/Z_6² of the full physical transfer on this graph.
 

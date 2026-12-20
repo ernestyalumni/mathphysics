@@ -1,6 +1,6 @@
 # YM-LEM8b — Polynomial Gaussian end-layer correlation for local curvature energies
 
-Proposed analytic result, December 19, 2026. Declared dependency: YM-LEM8 at `5d7fcb713`. Uses the conditional energy-quotient conventions of YM-LEM7 at `a1d99bc3`, the all-function recursion of YM-D1 at `4c5ef6c3` (review `9b50644aa`), and YM-AXP Lemma 7. A separate proof review is required. Paper only.
+Proposed analytic result, December 19, 2026. Declared dependency: YM-LEM8 at `8a7c64920`. Uses the conditional energy-quotient conventions of YM-LEM7 at `a1d99bc3`, the all-function recursion of YM-D1 at `4c5ef6c3` (review `9b50644aa`), and YM-AXP Lemma 7. A separate proof review is required. Paper only.
 
 For the Gaussian coarse law with ordinary Maxwell energy Q, opposite lost layers have conditional maximal correlation bounded by a transverse-size-independent constant divided by their separation. For the effective energies S_k of the linear-averaging tower in LEM8, there are constants A<infinity and alpha>0 independent of k, torus size, box size, and offset, with end-layer correlation at most A s^(-alpha) at fine thickness s. Together with LEM8, this gives a summable averaged Gaussian (X) bound for the tower and hypothesis (D) for all square-integrable physical coarse functions. The exponent in the effective-kernel argument is conservative. The estimate is compatible with the masslessness of the Gaussian law and gives no Wilson mass-gap result by itself.
 

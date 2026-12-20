@@ -2,7 +2,7 @@
 
 ## Result
 
-The W4F dictionary of DS2c (5ca76ee21) extends to the straight-path map of any **even** factor b≥2 by contracting intermediate two-link coarse variables to identity along each long path. Crucially the coefficient estimate of DS2 is hereditary under every additional frozen set: augmenting the forest only removes variables from the W4F specification. Thus the strict weighted estimate at fixed conventional β≤.31 remains uniform in b, marking, and fitting tori. With DS2b this gives all (F),(D),(L), collar screening and the averaged split uniformly for even b. Every composite map in the adjusted straight factor-two tower has even factor, so its split products are bounded at this fixed strong-coupling range. The augmented-forest and tower arguments received a cross-family review (YM-DS2dr, accept; review pin on the tracker). The refined coefficient in YM-DS2f extends the endpoint to .3163 with the corresponding larger constants.
+The W4F dictionary of DS2c (09bee095d) extends to the straight-path map of any **even** factor b≥2 by contracting intermediate two-link coarse variables to identity along each long path. Crucially the coefficient estimate of DS2 is hereditary under every additional frozen set: augmenting the forest only removes variables from the W4F specification. Thus the strict weighted estimate at fixed conventional β≤.31 remains uniform in b, marking, and fitting tori. With DS2b this gives all (F),(D),(L), collar screening and the averaged split uniformly for even b. Every composite map in the adjusted straight factor-two tower has even factor, so its split products are bounded at this fixed strong-coupling range. The augmented-forest and tower arguments received a cross-family review (YM-DS2dr, accept; review pin on the tracker). The refined coefficient in YM-DS2f extends the endpoint to .3163 with the corresponding larger constants.
 
 ## 1. Construct the augmented forest
 
@@ -55,7 +55,7 @@ In the supplementary registered W4F weight-generation control, .3162 was not att
 | .32 | 1.018695285730 |
 | .325 | 1.037644894559 |
 
-The optimization lowers the prior .3162 upper ratio 1.013005050333 to 1.004393085358, but that is still insufficient. No obstruction for alternative analytic estimates or weights is claimed from failed upper bounds. The candidate generation is floating point, while the displayed row upper values are integer-rational enclosures for the frozen actual integer weights. All weights and exact fractions are recorded in ledger/evidence/YM-DS2/output-weights.txt. Registration 4f05411aa, frozen 71a6eb267. This separate control does not affect the .31 theorem.
+The optimization lowers the prior .3162 upper ratio 1.013005050333 to 1.004393085358, but that is still insufficient. No obstruction for alternative analytic estimates or weights is claimed from failed upper bounds. The candidate generation is floating point, while the displayed row upper values are integer-rational enclosures for the frozen actual integer weights. All weights and exact fractions are recorded in ledger/evidence/YM-DS2/output-weights.txt. Registration d1fdd3d2f, frozen f5a5edf25. This separate control does not affect the .31 theorem.
 
 ## Scope
 

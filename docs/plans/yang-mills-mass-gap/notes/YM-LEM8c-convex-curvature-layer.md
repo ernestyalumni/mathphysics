@@ -1,6 +1,6 @@
 # YM-LEM8c — All-function layer correlation beyond the Gaussian law under uniform curvature convexity
 
-Proposed analytic result, December 19, 2026. Depends on YM-LEM8b, commit `27d73e9c2`, particularly Sections 1, 2, and 4. Paper only. Independent review required.
+Proposed analytic result, December 19, 2026. Depends on YM-LEM8b, commit `330888915`, particularly Sections 1, 2, and 4. Paper only. Independent review required.
 
 The polynomial end-layer correlation estimate of LEM8b extends from a Gaussian curvature energy to a globally uniformly convex potential on the same finite real physical energy quotient, with a uniformly local curvature Hessian. The method uses the covariance representation of Helffer and Sjöstrand directly in an energy norm. It provides an all-function estimate without bounding the derivatives of the two tests by their variances. This covers, for example, noncompact Abelian models with uniformly convex single-plaquette potentials. The compact Wilson law requires further input.
 

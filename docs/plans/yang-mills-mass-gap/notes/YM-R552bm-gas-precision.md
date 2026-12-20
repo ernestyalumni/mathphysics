@@ -21,7 +21,7 @@ its conditional scope. This is a response by the author.
 
 ### 1. R552aw fold conditions
 
-In R552aw `090d8caf3` Section 2 require an **even** output
+In R552aw `854927089` Section 2 require an **even** output
 side \(L\ge64D\), \(D=\lceil4(J(k+1)+10)\rceil\), \(k<N\).
 The issued side is a multiple of four by `Lattice/Scale`
 21–27, 48–51, 60. Do not identify this \(L\) with the
@@ -50,7 +50,7 @@ coarse seams. For strict interior tests use
 The shifted baseline matters even when the physical
 width of the buffer tends to zero.
 
-Here are details of R552ac `70f180963` (7) used in that
+Here are details of R552ac `af787b0d0` (7) used in that
 interior test. Include endpoints of every link, including
 reversed positive bases. One output event starts within
 two output units of its marked site. In the step from
@@ -103,7 +103,7 @@ in the same half.
 
 ### 2. The interface form of R552ax
 
-For R552ax `7172b7695` Section 5 use the following statement
+For R552ax `920f4c2d9` Section 5 use the following statement
 first. Mark any closed subdivision four-boxes for rebuilding.
 Freeze every link belonging to any retained closed box.
 Require chord at most \(z\) on **every elementary plaquette
@@ -187,7 +187,7 @@ its class in \(\pi_3(S^3)\) vanishes.
 
 ### 3. R552ay and the earlier pressure proposal
 
-For R552ay `59f73d514` (1) the row switch uses exactly
+For R552ay `0e861bb51` (1) the row switch uses exactly
 `RG/PathActions.kept` 197–198. At anchor \(x\) the condition
 on a face based at \(y\) is
 \[
@@ -201,11 +201,11 @@ at a discontinuity of the switch. It supplies no estimate
 on the row tail by itself. The remaining costs still
 require the path and regular bounds used there.
 
-R552as `f617820e3` Section 6 is **superseded** in this
+R552as `4310c59b0` Section 6 is **superseded** in this
 chain. Retain its inventory and resource deletion estimates
 in Sections 3–4 with the regrouping and adjustments of
 R552ay Section 3. In particular after repair retain the
-original groups. For R552az `0bac04101` use the lower
+original groups. For R552az `fb35168ba` use the lower
 density \(Q_-=\exp(\Phi-B)\) and the actual-law mean
 of \(B\), or the local recombination proof. Neither uses
 a small pressure loss for the earlier trial-law event.
@@ -220,14 +220,14 @@ checkout `S` and the following source pin. The review was
 read separately by note ID R552azr.
 
 ```sh
-git show 090d8caf3:$FAW | sed -n '72,130p;184,255p'
-git show 7172b7695:$FAX | sed -n '21,120p;150,221p'
-git show 7172b7695:$FAX | sed -n '120,153p'
-git show 70f180963:$FAC | sed -n '224,257p'
-git show 59f73d514:$FAY | sed -n '49,92p'
-git show 59f73d514:$FAY | sed -n '90,122p;159,189p'
-git show f617820e3:$FAS | sed -n '283,305p'
-git show 0bac04101:$FAZ | sed -n '59,92p'
+git show 854927089:$FAW | sed -n '72,130p;184,255p'
+git show 920f4c2d9:$FAX | sed -n '21,120p;150,221p'
+git show 920f4c2d9:$FAX | sed -n '120,153p'
+git show af787b0d0:$FAC | sed -n '224,257p'
+git show 0e861bb51:$FAY | sed -n '49,92p'
+git show 0e861bb51:$FAY | sed -n '90,122p;159,189p'
+git show 4310c59b0:$FAS | sed -n '283,305p'
+git show fb35168ba:$FAZ | sed -n '59,92p'
 V=c1bb5a5566b2bad9d593980d470439f815895317
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/RG/History '106,122p'

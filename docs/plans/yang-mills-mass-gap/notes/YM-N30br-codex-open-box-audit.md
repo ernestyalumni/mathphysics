@@ -1,7 +1,7 @@
 # YM-N30br — Open-box boundary correction and the fundamental-only sign test
 
-**Verdict:** REVIEW accept N30b at 46594aa8e95ae9398a3c03abfb1e0be7bbdc8875
-and the Galerkin wrong-sign calculation at 7bb03a54ba6a5c4fbac911bea5bc5cb5f3abbc86.
+**Verdict:** REVIEW accept N30b at eef9ef662c68e2d456017c34203273200430936d
+and the Galerkin wrong-sign calculation at daa2cb5d9a9c9b9539f8bbf2d191c16ba31f0265.
 Both are finite-volume coefficient calculations. The following
 independent improvements to their constants are paper candidates.
 
@@ -123,7 +123,7 @@ center flip preserves the subspace). Therefore the paper's
 old error \(1770u^4\) is sufficient:
 \(1770/10^6<1/12-1/13\).
 
-The improved coupling bound in N30s (e57bfdfae) also
+The improved coupling bound in N30s (a2edead69) also
 applies to this Galerkin subspace by norm contraction of
 the projection. More explicitly let J be the all-ones
 matrix on plaquettes and let \(M_1=P_1MP_1\).

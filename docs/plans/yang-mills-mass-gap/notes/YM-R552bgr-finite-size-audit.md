@@ -1,6 +1,6 @@
 # YM-R552bgr — Independent same-family finite-size algebra audit
 
-**Verdict:** REVIEW accept of R552bg 2e48ace1c Sections 2–3 and R552bh 6427e0af8 Sections 2–3, conditional on the stated actual-law trial approximation, local patch variance, finite-range locality and remaining central variance premise. The overlapping extension R552bi fcfc36dee requires the corresponding widened complete factor supports.
+**Verdict:** REVIEW accept of R552bg 640f6a7cd Sections 2–3 and R552bh 59215fed2 Sections 2–3, conditional on the stated actual-law trial approximation, local patch variance, finite-range locality and remaining central variance premise. The overlapping extension R552bi 034738b62 requires the corresponding widened complete factor supports.
 
 ## Weighted patch algebra
 

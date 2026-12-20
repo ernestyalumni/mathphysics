@@ -305,12 +305,12 @@ tracker. The proof above derives the modified evolution directly.
 displayed the inputs in the session.
 
 ```sh
-git show 2f297663d:$FAJ |sed -n '148,165p'
-git show 2f297663d:$FAK |sed -n '346,359p'
-git show 2f297663d:$FAL |sed -n '99,119p'
-git show 2f297663d:$FAM |sed -n '141,161p'
-git show 2f297663d:$FAM |sed -n '161,225p'
-git show 2f297663d:$FAP |sed -n '184,194p'
+git show d87834aa1:$FAJ |sed -n '148,165p'
+git show d87834aa1:$FAK |sed -n '346,359p'
+git show d87834aa1:$FAL |sed -n '99,119p'
+git show d87834aa1:$FAM |sed -n '141,161p'
+git show d87834aa1:$FAM |sed -n '161,225p'
+git show d87834aa1:$FAP |sed -n '184,194p'
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/RG/History '92,123p'
 so YM/RG/History '203,218p'

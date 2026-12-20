@@ -1,6 +1,6 @@
 # YM-LEM8zr — Adversarial paper check of the adaptive native collar comparison
 
-**Same-family verdict: accept, subject to the stated fitting geometry and pending different-family review.** Reviewed LEM8z at b12db6e29. The pinned native source is c1bb5a5566b2bad9d593980d470439f815895317. The adaptive coupling avoids both a globally good collar requirement and a repeated hierarchy of smaller common-pin thresholds. I checked the partial-observation law, hereditary reset, conditional block comparison, preservation of adaptive marginal laws, separator factorization and all three seed estimates. Equation (5) follows at the stated one-step scope if its paper dependencies hold. The geometric clarification in Section 6 below is needed when the periodic coordinate lift is not available.
+**Same-family verdict: accept, subject to the stated fitting geometry and pending different-family review.** Reviewed LEM8z at 3bba62047. The pinned native source is c1bb5a5566b2bad9d593980d470439f815895317. The adaptive coupling avoids both a globally good collar requirement and a repeated hierarchy of smaller common-pin thresholds. I checked the partial-observation law, hereditary reset, conditional block comparison, preservation of adaptive marginal laws, separator factorization and all three seed estimates. Equation (5) follows at the stated one-step scope if its paper dependencies hold. The geometric clarification in Section 6 below is needed when the periodic coordinate lift is not available.
 
 ## 1. Partial observations and local all-tag reset
 

@@ -77,7 +77,7 @@ Write \(b_0=\widehat\beta_k\asymp s\),
 \(P=\exp[(\log\log b_0)^2]=s^{o(1)}\) and
 \(z=\sqrt{P/b_0}\). The final penalty parameter satisfies
 \(cs\le\rho\le Cs\) by `RG/History.Conv.band` 204–209,
-`Transfer` 214–216 and R552ba `638dc9521` Section 2.
+`Transfer` 214–216 and R552ba `2de472b3f` Section 2.
 Here and below \(C,c\) may change at each occurrence.
 Given the entire pre-noise data including the chosen
 predictors \(A_e\), the output links are independent
@@ -99,9 +99,9 @@ link at chord above \(z\) from its predictor. This follows
 by telescoping a square with the bi-invariant metric.
 For any \(m\) prescribed boxes the first type simultaneously
 costs at most \((C(l+1)W^3 e^{-\xi})^m\) by a union bound
-and distinct incident sites in R552aw `090d8caf3` (6)–(7),
+and distinct incident sites in R552aw `854927089` (6)–(7),
 where \(\xi\ge P^{1-o(1)}\). Use the full margins of
-R552bm `f4fd9de34`. For the second type, conditioned on
+R552bm `057917357`. For the second type, conditioned on
 the predictors the one-link probability is at most
 \(C(1+\rho)^{3/2}e^{-\rho z^2/2}\) by R552bk (4) and
 the quadratic chord formula. Independence on the disjoint
@@ -209,9 +209,9 @@ Local paper checks with `F...` the matching note paths and
 `S` the November source checkout.
 
 ```sh
-git show 090d8caf3:$FAW | sed -n '22,59p;168,211p'
-git show f4fd9de34:$FBM | sed -n '23,39p'
-git show 64f7c9c9a:$FBK | sed -n '170,194p'
+git show 854927089:$FAW | sed -n '22,59p;168,211p'
+git show 057917357:$FBM | sed -n '23,39p'
+git show 41a9b6b06:$FBK | sed -n '170,194p'
 V=c1bb5a5566b2bad9d593980d470439f815895317
 so() { git -C "$S" show "$V:lean/$1.lean" |cat -n|sed -n "$2"|cut -c1-245; }
 so YM/RG/History '198,218p'

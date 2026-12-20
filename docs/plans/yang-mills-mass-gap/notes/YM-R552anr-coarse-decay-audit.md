@@ -3,7 +3,7 @@
 ## Verdict
 
 **REVIEW accept, conditional**, for Sections 1–4 of R552an at
-bcca69490. Its moment, semigroup and influence estimates are valid under
+a84fa1b54. Its moment, semigroup and influence estimates are valid under
 the explicit R552ak/al construction and common sensitivity and weak
 Poincare hypotheses. Its coarse covariances are those of the actual
 native output law. Neither an influence estimate nor a weak

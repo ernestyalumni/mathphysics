@@ -23,7 +23,7 @@ and weak variance need separate verification.
 ### 1. What must be checked on the schedule
 
 Use the actual selected history, ordinary unselected law \(\nu\)
-of \(Y_k\) and fitting tori of R552ay `59f73d514`. Use the
+of \(Y_k\) and fitting tori of R552ay `0e861bb51`. Use the
 same family at every step. Set \(s=\log(1/a_k)\),
 \(b_0=\widehat\beta_k\), \(P=\exp[(\log\log b_0)^2]\).
 Along openings \(k\to\infty\) assume both
@@ -82,7 +82,7 @@ Take cubes \(V\), side \(n\), at any fixed physical scale
 of thickness \(Hn\) outside \(V\) for a fixed integer
 \(H\ge1\), and \(D\) the rest of the window \(W\) of side
 \(w=(4R+1)n,\ R=\lceil s^2\rceil+H+10\), centered as in
-R552ar `2a5cb228d`. All refer to sites with four outgoing
+R552ar `45e11a1f0`. All refer to sites with four outgoing
 positive links. For a torus side at least \(2w\), write
 \[
  \delta_W=\mathbb E_\nu {\rm TV}
@@ -194,11 +194,11 @@ The `F` variables are the corresponding repository-relative
 note paths.
 
 ```sh
-git show 59f73d514:$FAY |sed -n '89,109p;209,249p'
-git show 090d8caf3:$FAW |sed -n '181,208p'
-git show 2a5cb228d:$FAR |sed -n '22,43p'
-git show 2a5cb228d:$FAR |sed -n '43,75p;117,141p;151,190p'
-git show 8017ae9af:$FAQ |sed -n '154,182p'
+git show 0e861bb51:$FAY |sed -n '89,109p;209,249p'
+git show 854927089:$FAW |sed -n '181,208p'
+git show 45e11a1f0:$FAR |sed -n '22,43p'
+git show 45e11a1f0:$FAR |sed -n '43,75p;117,141p;151,190p'
+git show 460c244b9:$FAQ |sed -n '154,182p'
 ```
 
 ## Not done / not checked

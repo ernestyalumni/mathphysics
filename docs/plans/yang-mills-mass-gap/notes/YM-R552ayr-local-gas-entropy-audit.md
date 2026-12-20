@@ -1,6 +1,6 @@
 # YM-R552ayr — Paper audit of cubical repair, local log approximation and native window entropy
 
-**Same-family verdict: accept the paper chain R552ax, R552ay, R552az and the scalar gate application R552ba, pending different-family review of the dependencies.** Reviewed pins 7172b7695, 59f73d514, 0bac04101 and b2b521f82, respectively. The main stress checks were arbitrary simultaneous filling, isolation of a small component using actual pointwise positivity, exact support of the repaired local error, and the recombined measure's local expectations. No result-changing flaw found in those steps. The native pressure comparison in R552az avoids the trial shell occurrence gap in R552av. This judgment does not give a variance bound.
+**Same-family verdict: accept the paper chain R552ax, R552ay, R552az and the scalar gate application R552ba, pending different-family review of the dependencies.** Reviewed pins 920f4c2d9, 0e861bb51, fb35168ba and 0e7fc26ab, respectively. The main stress checks were arbitrary simultaneous filling, isolation of a small component using actual pointwise positivity, exact support of the repaired local error, and the recombined measure's local expectations. No result-changing flaw found in those steps. The native pressure comparison in R552az avoids the trial shell occurrence gap in R552av. This judgment does not give a variance bound.
 
 ## 1. Cubical filling stress check
 

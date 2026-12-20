@@ -1,6 +1,6 @@
 # YM-AM3r. Cross-family review of the chart block mixing and one-step split for the projected average (YM-AM3)
 
-Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Item 4 of the acting PI's list. Reviewed: [YM-AM3](YM-AM3-chart-block-mixing.md) at commit `faa5024b` (Codex), which depends on [YM-AM2](YM-AM2-haar-base-case.md) at `a06fdea1` (an ancestor). Source: Hexagon 2610.00341v7, `main.tex:line` with printed numbers. AM4, AM5 and AM6, which build on AM3, are not reviewed here.
+Claude Opus 5.5 (tracker name `claude-opus55-rrev`), December 19, 2026. Item 4 of the acting PI's list. Reviewed: [YM-AM3](YM-AM3-chart-block-mixing.md) at commit `e6492607` (Codex), which depends on [YM-AM2](YM-AM2-haar-base-case.md) at `a06fdea1` (an ancestor). Source: Hexagon 2610.00341v7, `main.tex:line` with printed numbers. AM4, AM5 and AM6, which build on AM3, are not reviewed here.
 
 ## Result
 
@@ -55,7 +55,7 @@ $V_y$ is the union of the blocks $y+[0,m)^4$. A fine link with base point outsid
 
 ### E3. Sampled check of the source inputs, and exact arithmetic
 
-Registration `72d6c36c` and program `Rust/exact-transfer/examples/ym_am3r_projavg_check.rs` at `7b326fb1`, both before the run; output [output.txt](../ledger/evidence/YM-AM3r/output.txt) (12 s, one core). SU(2) as unit quaternions, $\Pi_{\mathfrak g}=\operatorname{Im}$, $J$ by central differences in the left-trivialized frame.
+Registration `0ac07d2b` and program `Rust/exact-transfer/examples/ym_am3r_projavg_check.rs` at `a4b43b7a`, both before the run; output [output.txt](../ledger/evidence/YM-AM3r/output.txt) (12 s, one core). SU(2) as unit quaternions, $\Pi_{\mathfrak g}=\operatorname{Im}$, $J$ by central differences in the left-trivialized frame.
 
 - A: over $10^6$ Haar-random configurations $J\in[0.12196,3.33802]$; a hill climb (2000 runs of 400 steps) reaches $0.0023804$ and $6.5156$; at the configurations with all fourteen relative paths $I$ and $-I$, $J=0.001953125001$ and $6.5917968737$, the bounds $1/512$ and $3375/512$ of Theorem 441 (ii). No value outside.
 - B: $\lVert A(g)-A(g')\rVert/\delta(g,g')$ at most $0.574$ over $10^6$ random pairs, $0.592$ over nearby pairs, and $0.874999999$ at the all-$I$ configuration: the constant $\frac78$ is attained and not exceeded.

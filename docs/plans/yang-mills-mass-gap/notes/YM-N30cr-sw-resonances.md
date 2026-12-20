@@ -20,7 +20,7 @@ refer only to the isolated low energy.
 The general label classification and physical example
 below use no numerical data. The standard local
 Schrieffer--Wolff method and its \(J=1\) denominator
-calculation are those in N30c (d983a4895).
+calculation are those in N30c (35f758349).
 
 ## 1. Classification of zero single-face denominators
 

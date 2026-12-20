@@ -3,7 +3,7 @@
 ## Result
 
 Following the checked radial formula of N33 at
-31ff30f6f (normalization clarified in f70dabeb5)
+682505b28 (normalization clarified in 3360c103f)
 and N33r, compare the root outgoing SU(2) star
 on the open unit four-cube with good center pins
 (all plaquettes positive) and with a single negative

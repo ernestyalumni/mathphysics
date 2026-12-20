@@ -2,7 +2,7 @@
 
 ## Status and dependence
 
-Conditional paper reduction following CM1, `4890c3755\), and R552an.
+Conditional paper reduction following CM1, `3a60f413b\), and R552an.
 It treats the actual stochastic frame and predictor branches of the
 November density, including the fallback tags. No new run or numerical
 test. The required posterior probability and mixing bounds are new

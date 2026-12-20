@@ -25,7 +25,7 @@ For proposed weights w, testing a target α in real positive p variables is a fi
 | .34 | 1.088777781 | 1.081253660 |
 | .345 | 1.107924215 | 1.100003743 |
 
-All four miss the strict sufficient criterion; every registered target completed. One registered attempt seeks .999 then uses six bisection steps over [.8,1.4]; it is a coarse feasibility search with finite number of rounds, so these bounds do not delimit the optimal value. The rate and link weights and exact fractions are recorded in output-rates.txt. Registration d18d89333, frozen source b9098c69d. No new physics estimate is based on a failed sufficient condition. A finer interval adjacent to .3163 may be worth checking, but the present larger targets do not pass.
+All four miss the strict sufficient criterion; every registered target completed. One registered attempt seeks .999 then uses six bisection steps over [.8,1.4]; it is a coarse feasibility search with finite number of rounds, so these bounds do not delimit the optimal value. The rate and link weights and exact fractions are recorded in output-rates.txt. Registration 6c868a719, frozen source 2312313cd. No new physics estimate is based on a failed sufficient condition. A finer interval adjacent to .3163 may be worth checking, but the present larger targets do not pass.
 
 ## 3. Implications should a nonuniform row test pass
 
