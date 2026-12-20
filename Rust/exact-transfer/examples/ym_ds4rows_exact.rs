@@ -10,6 +10,7 @@
 
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering as AtomicOrdering};
 
 // ---------------------------------------------------------------- Nat
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -504,12 +505,16 @@ impl Q {
 }
 
 // outward square-root enclosure at denominator 10^30 (x >= 0)
+static SQRT_DIGITS: AtomicU32 = AtomicU32::new(30);
+static MIMIC_G: AtomicBool = AtomicBool::new(false);
+
 fn sqrt_bounds(x: &Q) -> (Q, Q) {
     assert!(!x.neg);
-    let scale = Nat::pow10(60);
+    let dg = SQRT_DIGITS.load(AtomicOrdering::Relaxed);
+    let scale = Nat::pow10(2 * dg);
     let y = x.floor_scaled(&scale);
     let s = y.isqrt();
-    let den = Nat::pow10(30);
+    let den = Nat::pow10(dg);
     let lo = Q::norm(false, s.clone(), den.clone());
     let hi = Q::norm(false, s.add(&Nat::one()), den);
     (lo, hi)
@@ -604,8 +609,15 @@ fn coefs(beta: &Q, cv: &Conv) -> Coef {
     let k6 = six_b.clone();
     let m16 = k6.div(&qi(16));
     let m = if k6.le(&qf(2088, 1000)) {
-        let v = qf(3, 2).add(&sqrt_lo(&k6.sq().add(&qf(25, 4))));
-        let g = k6.mul(&v.mul_i(5).add(&qi(8))).div(&v.add(&qi(1)).mul(&v.pow(3)));
+        let (vlo_s, vhi_s) = sqrt_bounds(&k6.sq().add(&qf(25, 4)));
+        let v = qf(3, 2).add(&vlo_s);
+        let g = if MIMIC_G.load(AtomicOrdering::Relaxed) {
+            // post-hoc mimic of the author's form: v_hi in the numerator, v_lo in the denominator
+            let vh = qf(3, 2).add(&vhi_s);
+            k6.mul(&vh.mul_i(5).add(&qi(8))).div(&v.add(&qi(1)).mul(&v.pow(3)))
+        } else {
+            k6.mul(&v.mul_i(5).add(&qi(8))).div(&v.add(&qi(1)).mul(&v.pow(3)))
+        };
         m16.qmin(&k6.div(&qi(24)).qmax(&g))
     } else {
         m16
@@ -908,6 +920,7 @@ struct PubRow {
     weights: Vec<(String, u64)>,
     old: Option<Q>,
     tcd: Option<(Q, Q, Q)>,
+    exact: Option<Q>,
 }
 
 fn parse_published(text: &str) -> (Vec<String>, Vec<PubRow>) {
@@ -945,6 +958,7 @@ fn parse_published(text: &str) -> (Vec<String>, Vec<PubRow>) {
             let passes = toks[find("passes").unwrap() + 1] == "True";
             let worst = find("worst").map(|i| toks[i + 1].to_string()).unwrap_or_default();
             let old = find("old").map(|i| Q::from_dec(toks[i + 1]));
+            let exact = if toks[dec_i - 1].contains('/') { Some(Q::from_frac_str(toks[dec_i - 1])) } else { None };
             let tcd = find("t,C,D").map(|i| {
                 (Q::from_dec(toks[i + 1]), Q::from_dec(toks[i + 2]), Q::from_dec(toks[i + 3]))
             });
@@ -958,6 +972,7 @@ fn parse_published(text: &str) -> (Vec<String>, Vec<PubRow>) {
                 weights: Vec::new(),
                 old,
                 tcd,
+                exact,
             });
         }
     }
@@ -1029,6 +1044,14 @@ fn main() {
     let path = args.get(1).expect("usage: ym_ds4rows_exact <output-refined.txt>");
     let text = std::fs::read_to_string(path).expect("read published file");
     let mut out = Out { mismatches: Vec::new() };
+    // post-hoc mode (only after the primary result was committed): the author's
+    // coarser square-root enclosure (10^-6) and form of the third-derivative bound
+    let mimic = args.get(2).map(|s| s == "mimic-sqrt6").unwrap_or(false);
+    if mimic {
+        SQRT_DIGITS.store(6, AtomicOrdering::Relaxed);
+        MIMIC_G.store(true, AtomicOrdering::Relaxed);
+        println!("POST-HOC MODE: sqrt enclosure at 10^-6 and the author's form of the third-derivative bound; compared with the published exact fractions");
+    }
 
     println!("== 0. big-number self-tests");
     selftest();
@@ -1234,6 +1257,13 @@ fn main() {
         if tol.lt(&diff) || tol.lt(&diff.negate()) {
             out.mismatches.push(format!("universal {} alpha differs by more than 1e-9: {}", r.beta_str, sci_diff(&alpha, &r.decimal)));
         }
+        if let Some(ex) = &r.exact {
+            let eq = alpha.cmp_q(ex) == Ordering::Equal;
+            println!("    exact fraction equal to the published one: {}", eq);
+            if mimic && !eq {
+                out.mismatches.push(format!("universal {} exact fraction differs even with the author's roundings", r.beta_str));
+            }
+        }
         if r.beta_str == ".32" {
             println!("    EXACT universal .32: alpha = {}/{}", alpha.n.to_dec(), alpha.d.to_dec());
             println!("    published exact fraction 71514686332288526827641528/72759576141834259033203125");
@@ -1294,6 +1324,17 @@ fn main() {
             if tol.lt(&diff) || tol.lt(&diff.negate()) {
                 out.mismatches.push(format!("{} {} alpha differs by more than 1e-9: {}", pname, r.beta_str, sci_diff(&alpha, &r.decimal)));
             }
+            if let Some(ex) = &r.exact {
+                let eq = alpha.cmp_q(ex) == Ordering::Equal;
+                println!("    exact fraction equal to the published one: {}", eq);
+                if mimic && !eq {
+                    out.mismatches.push(format!("{} {} exact fraction differs even with the author's roundings", pname, r.beta_str));
+                }
+            }
+            println!(
+                "    informative (floating point, no decision): spectral radius of the map frozen at these weights {:.9}; every weight choice with this selection has alpha >= this",
+                float_perron(geo, &pat, &w, &cf)
+            );
             let wmax = r.weights.iter().map(|x| x.1).max().unwrap();
             let wmin = r.weights.iter().map(|x| x.1).min().unwrap();
             if (pname == "G116" && r.beta_str == ".32") || (pname == "W4F" && r.beta_str == ".37") {
@@ -1317,6 +1358,17 @@ fn main() {
     }
 
     // ---------------------------------------------------------- direct solve
+    if mimic {
+        println!("\n== post-hoc mode ends here; mismatches under the author's roundings:");
+        if out.mismatches.is_empty() {
+            println!("none: every universal and weighted exact fraction equals the published one");
+        } else {
+            for m in &out.mismatches {
+                println!("MISMATCH: {}", m);
+            }
+        }
+        return;
+    }
     println!("\n== 5. direct exact linear solve (independent of the published integer weights)");
     let mut solve_targets: Vec<(String, String)> = vec![("universal".to_string(), ".32".to_string())];
     solve_targets.extend(endpoint_solves.clone());
@@ -1435,6 +1487,35 @@ fn main() {
             println!("MISMATCH: {}", m);
         }
     }
+}
+
+// informative only (floating point, no decision): spectral radius of the linear map
+// M_S obtained by freezing, at the weights w, which eliminated partners contribute.
+// Since f >= M_S for every such selection, rho(M_S) <= the optimal alpha over all weights.
+fn float_perron(geo: &GeomResult, pat: &Pattern, w: &[Q], cf: &Coef) -> f64 {
+    let surv: Vec<usize> = (0..64).filter(|&c| pat.free[c] && !pat.elim[c]).collect();
+    let n = surv.len();
+    let rv: Vec<Vec<f64>> = surv
+        .iter()
+        .map(|&c| {
+            let r = row_vec(&geo.aggs[&c], w, &geo.r_of, cf);
+            surv.iter().map(|&c2| r[c2].to_f64()).collect()
+        })
+        .collect();
+    let mut v = vec![1.0f64; n];
+    let mut lam = 0.0;
+    for _ in 0..4000 {
+        let mut nv = vec![0.0; n];
+        for i in 0..n {
+            for j in 0..n {
+                nv[i] += rv[i][j] * v[j];
+            }
+        }
+        let s: f64 = nv.iter().cloned().fold(0.0, f64::max);
+        lam = s;
+        v = nv.iter().map(|x| x / s).collect();
+    }
+    lam
 }
 
 fn r_is_ok<T>(r: &Result<T, String>) -> bool {
