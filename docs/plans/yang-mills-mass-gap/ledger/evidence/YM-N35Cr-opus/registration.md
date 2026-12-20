@@ -103,3 +103,32 @@ on the centered span; on the orthogonal complement the ratio is 1).
 
 No ordinary Wilson, physical-volume or continuum statement follows from
 any of these checks.
+
+## Addendum (registered after 376e7c032, before its code): stress test of Lemmas A-C
+
+Purpose: the 2T^2 fixture has weak pin dependence, so S2 did not stress
+Lemma B. New example `ym_n35cr_lemmas.rs` (standard library, f64, fixed
+seeds, deterministic 64-bit LCG). Fixtures: state count n in {3,4,5,6};
+random positive reference probability m (entries 0.2 + uniform);
+symmetric kernel T_1(x,y) = exp(s g_xy), g symmetric with entries uniform
+on [-1,1], s in {0.5, 1, 2, 4}; ring (P_elem, t) in {(6,3), (9,3), (9,4)},
+stride 1; 50 seeds per (n, s). Composition with weights m. At each pin b,
+build directly from the conditional law of (U_2, U_1, V) the forms
+N_j = diag(nu) - sum_x mu_j(x) pi_x pi_x^T (so D_j(f) = f^T N_j f), and
+compute q*(b) (generalized top eigenvalue of N_2 against N_1 on nu-centered
+f, minus one), the centered top of K_1, and lambda_c(b; q0), q0 in {1/2, 1/15}.
+
+Predictions (no violation beyond 1e-9 relative):
+
+- B (sharp form): log(1+q*(b')) - log(1+q*(b)) <= kappa(b,b') for all
+  ordered pin pairs, kappa = 2 osc_z[log T_1(b,z) - log T_1(b',z)].
+  Report the largest ratio of the two sides (expected to exceed 0.05 on
+  some fixture, so that the test is not vacuous).
+- C: centered top of K_1 at every pin <= (e^Delta - 1)^2 and
+  lambda_c(b; q0) <= (1+q0)(e^Delta - 1)^2, Delta the largest log cross-ratio
+  of T_1.
+- A: with a second kernel T~_1 = T_1 w, w symmetric, entries in [c0, 1],
+  c0 in {0.5, 0.9, 0.99}, L = P_elem log(max w / min w):
+  max_b q*_P(b) <= e^L (1 + max_b q*_Q(b)) - 1 and the same with P and Q
+  exchanged. Report the largest ratio
+  log((1+max q*_P)/(1+max q*_Q)) / L.
