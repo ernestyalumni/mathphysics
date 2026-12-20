@@ -1145,6 +1145,33 @@ fn main() {
             let rmax = if args.len() > 2 { args[2].parse().unwrap() } else { 4 };
             run_grid(rmax);
         }
+        "--dense" => {
+            // Addendum 1 of the registration (check C8): dense reference against lb and ub.
+            let d: usize = args[2].parse().unwrap();
+            let n: usize = args[3].parse().unwrap();
+            let r: usize = args[4].parse().unwrap();
+            let m: f64 = args[5].parse().unwrap();
+            let geo = Geo::new(d, n, r, m);
+            let out = run_case(&geo, true, false);
+            let t0 = Instant::now();
+            let dn = dense_g(&geo);
+            eprintln!("  dense reference time {:.1}s", t0.elapsed().as_secs_f64());
+            let ok = out.lb <= dn * (1.0 + 1e-9)
+                && dn <= out.ub * (1.0 + 1e-9)
+                && out.lb > 0.0
+                && out.ub / out.lb - 1.0 <= 5e-3;
+            println!(
+                "C8 {} d={} n={} r={} ml={} dense={:.9e} lb={:.9e} ub={:.9e}",
+                if ok { "PASS" } else { "FAIL" },
+                d,
+                n,
+                r,
+                mass_label(m),
+                dn,
+                out.lb,
+                out.ub
+            );
+        }
         "--case" => {
             let d: usize = args[2].parse().unwrap();
             let n: usize = args[3].parse().unwrap();

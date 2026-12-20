@@ -86,4 +86,10 @@ The output goes to `ledger/evidence/YM-R552ir-d1/`. Hardware: desktop CPU, one c
 
 ## 7. Addenda
 
-(none yet)
+**Addendum 1 (2026-12-20, committed before the run it concerns; written after the grid and checks C1-C6 had been run).**
+
+State at the time of writing: the checks `--checks` (30 of 30 passed) and the grid `--grid` were run on the program of commit 583c0a154, with the registration above unchanged. The addendum adds one check and one rerun, and changes no decision rule, no grid and no tolerance.
+
+- **C8 (dense reference at r = 3, d = 4).** The design asks for the d = 4, r = 3 values to be checked independently. Beyond the second reader's recomputation, run the dense Jacobi reference of the program (independent construction of Q, of every block inverse by Cholesky, and eigenvalue by Jacobi rotations, no Lanczos and no banded Cholesky) for d = 4, n = 2, r = 3, m l in {0, 2}, new option `--dense d n r ml` (N = 2401, about 250 MB). Tolerance: lb <= dense <= ub with relative slack 1e-9, and ub / lb - 1 <= 5e-3. The cases are chosen because r = 3, m l = 2 carries the smallest margin over 1.5 in the grid (W = 1.523). Time limit 1800 s per case; a case that does not finish is recorded as not run. A failure is recorded as a discrepancy and the decision of the grid is then reported as unreliable until it is understood.
+- **Rerun.** The program differs from commit 583c0a154 only by the `--dense` branch of `main`. The grid is rerun with the new binary and its output compared byte for byte with `grid-output.txt` (the cmp result is recorded in the note). Any difference is reported.
+- **Predictions.** C8 passes; the dense values equal the grid values `theta` to about 1e-9 (the Ritz value `theta` is the Lanczos estimate, at most 1e-8 above the dense minimum).

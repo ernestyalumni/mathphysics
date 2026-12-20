@@ -1,0 +1,36 @@
+# D1 grid: d=4, n=2, h=1; r = 2..4; ml in {0,1,2,4,8}
+# columns: r ml N bw lanczos_iters theta ub lb ub/lb-1 tests
+GRID r=2 ml=0 N=625 bw=462 iters=46 theta=7.105050020862e-1 ub=7.105050028108e-1 lb=7.097944978080e-1 ub/lb-1=1.001e-3 tests=1 eps_w=5.521e-14 c'=5.389e-9
+GRID r=2 ml=1 N=625 bw=462 iters=48 theta=7.634881744369e-1 ub=7.634881752130e-1 lb=7.627246870378e-1 ub/lb-1=1.001e-3 tests=1 eps_w=4.865e-14 c'=5.163e-9
+GRID r=2 ml=2 N=625 bw=462 iters=53 theta=8.542969942671e-1 ub=8.542969951309e-1 lb=8.534426981358e-1 ub/lb-1=1.001e-3 tests=1 eps_w=3.511e-14 c'=4.725e-9
+GRID r=2 ml=4 N=625 bw=462 iters=61 theta=9.524575743301e-1 ub=9.524575752877e-1 lb=9.515051177124e-1 ub/lb-1=1.001e-3 tests=1 eps_w=1.605e-14 c'=4.293e-9
+GRID r=2 ml=8 N=625 bw=462 iters=67 theta=9.921075635826e-1 ub=9.921075645772e-1 lb=9.911154570126e-1 ub/lb-1=1.001e-3 tests=1 eps_w=4.898e-15 c'=5.587e-9
+GRID r=3 ml=0 N=2401 bw=1486 iters=59 theta=5.174065971244e-1 ub=5.174065976559e-1 lb=5.168891910583e-1 ub/lb-1=1.001e-3 tests=1 eps_w=5.521e-14 c'=2.798e-8
+GRID r=3 ml=1 N=2401 bw=1486 iters=62 theta=6.233340715208e-1 ub=6.233340721568e-1 lb=6.227107380846e-1 ub/lb-1=1.001e-3 tests=1 eps_w=4.865e-14 c'=2.732e-8
+GRID r=3 ml=2 N=2401 bw=1486 iters=72 theta=7.887502934411e-1 ub=7.887502942394e-1 lb=7.879615439452e-1 ub/lb-1=1.001e-3 tests=1 eps_w=3.511e-14 c'=2.691e-8
+GRID r=3 ml=4 N=2401 bw=1486 iters=93 theta=9.359435987144e-1 ub=9.359435996555e-1 lb=9.350076560559e-1 ub/lb-1=1.001e-3 tests=1 eps_w=1.605e-14 c'=3.127e-8
+GRID r=3 ml=8 N=2401 bw=1486 iters=102 theta=9.890874590438e-1 ub=9.890874600354e-1 lb=9.880983725754e-1 ub/lb-1=1.001e-3 tests=1 eps_w=4.898e-15 c'=5.720e-8
+GRID r=4 ml=0 N=6561 bw=3098 iters=60 theta=3.774664106502e-1 ub=3.774664110418e-1 lb=3.770889446308e-1 ub/lb-1=1.001e-3 tests=1 eps_w=5.521e-14 c'=2.256e-7
+GRID r=4 ml=1 N=6561 bw=3098 iters=65 theta=5.252630226182e-1 ub=5.252630231561e-1 lb=5.247377601329e-1 ub/lb-1=1.001e-3 tests=1 eps_w=4.865e-14 c'=2.201e-7
+GRID r=4 ml=2 N=6561 bw=3098 iters=84 theta=7.501056323347e-1 ub=7.501056330944e-1 lb=7.493555274613e-1 ub/lb-1=1.001e-3 tests=1 eps_w=3.511e-14 c'=2.184e-7
+GRID r=4 ml=4 N=6561 bw=3098 iters=120 theta=9.283626715929e-1 ub=9.283626725264e-1 lb=9.274343098539e-1 ub/lb-1=1.001e-3 tests=1 eps_w=1.605e-14 c'=2.645e-7
+GRID r=4 ml=8 N=6561 bw=3098 iters=128 theta=9.876454209247e-1 ub=9.876454219149e-1 lb=9.866577764930e-1 ub/lb-1=1.001e-3 tests=1 eps_w=4.898e-15 c'=5.046e-7
+# separation window W(r, ml) = lb(r, ml) / ub(r, 0), and g(r,0) r^2 (ub)
+G0 r=2 ub(g(r,0))=7.105050028e-1 g r^2 <= 2.8420
+W r=2 ml=1 lb=7.627246870e-1 ub0=7.105050028e-1 W=1.073497
+W r=2 ml=2 lb=8.534426981e-1 ub0=7.105050028e-1 W=1.201178
+W r=2 ml=4 lb=9.515051177e-1 ub0=7.105050028e-1 W=1.339196
+W r=2 ml=8 lb=9.911154570e-1 ub0=7.105050028e-1 W=1.394945
+G0 r=3 ub(g(r,0))=5.174065977e-1 g r^2 <= 4.6567
+W r=3 ml=1 lb=6.227107381e-1 ub0=5.174065977e-1 W=1.203523
+W r=3 ml=2 lb=7.879615439e-1 ub0=5.174065977e-1 W=1.522906
+W r=3 ml=4 lb=9.350076561e-1 ub0=5.174065977e-1 W=1.807104
+W r=3 ml=8 lb=9.880983726e-1 ub0=5.174065977e-1 W=1.909714
+G0 r=4 ub(g(r,0))=3.774664110e-1 g r^2 <= 6.0395
+W r=4 ml=1 lb=5.247377601e-1 ub0=3.774664110e-1 W=1.390157
+W r=4 ml=2 lb=7.493555275e-1 ub0=3.774664110e-1 W=1.985224
+W r=4 ml=4 lb=9.274343099e-1 ub0=3.774664110e-1 W=2.456998
+W r=4 ml=8 lb=9.866577765e-1 ub0=3.774664110e-1 W=2.613896
+# max W over ml <= 4: 2.456998 at r=4 ml=4
+# max W over ml <= 8: 2.613896 at r=4 ml=8
+DECISION registered rule (ml <= 4): W >= 1.5 reached; an optimized finite-size criterion at that r is not excluded by calibration; proceed to the paper task.
