@@ -1,0 +1,2 @@
+trials 200000; violations 0
+max nuisance / allowance: plain N28 0.7579, rest N28 0.3771, plain N28b 0.7579, rest N28b 0.3771; max H/g*^4 1.0000
