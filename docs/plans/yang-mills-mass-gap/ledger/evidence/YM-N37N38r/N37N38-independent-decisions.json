@@ -1,0 +1,8 @@
+{
+  "N37_rows": 108,
+  "N37_byteidentical": true,
+  "N38_cases": 7,
+  "N38_nonconstant_labels": 7093,
+  "N38_upper_tail_tv_stride_exact": true,
+  "N38_final_floor_dominates_bernstein": true
+}
