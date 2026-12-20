@@ -251,7 +251,7 @@ The five interface conditions:
 
 ## 8. Evidence
 
-- **Registration:** `ledger/evidence/YM-R552an-opus/registration.md`, committed at e0ec81783 before any code; addendum 1 at 0ef6631c3 before run 2.
+- **Registration:** `ledger/evidence/YM-R552an-opus/registration.md`, committed at a0be8a721 before any code; addendum 1 at 5b8e53f39 before run 2.
 - **Program:** `Rust/exact-transfer/examples/ym_r552an_opus_checks.rs`, standard library only, built with `rustc -O`. Run with `nice -n 19` under `ulimit -v 524288`.
 - **Run 1:** `output-run1.txt`, 18 s wall, 11 MB resident, exit 0.
 - **Run 2:** `output-run2-t4diag.txt`, argument `t4diag`; T1-T3 replay identical to run 1.

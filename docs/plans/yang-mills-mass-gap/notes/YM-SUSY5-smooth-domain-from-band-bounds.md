@@ -1,6 +1,6 @@
 # YM-SUSY5. Conditional energy-domain promotion for November's stress Ward identity
 
-Paper supplement to SUSY4 and the same-sector source reading YM-SUSY2r-november-ward at 1d0604965. The point is to isolate an additional sufficient field estimate that would transfer the original compact-word Ward identity to the smooth energy domain used in the stress bootstrap. It does not derive that estimate from the November vacuum tube bounds.
+Paper supplement to SUSY4 and the same-sector source reading YM-SUSY2r-november-ward at bacf6a1b6. The point is to isolate an additional sufficient field estimate that would transfer the original compact-word Ward identity to the smooth energy domain used in the stress bootstrap. It does not derive that estimate from the November vacuum tube bounds.
 
 ## 1. Assumptions on the field forms
 

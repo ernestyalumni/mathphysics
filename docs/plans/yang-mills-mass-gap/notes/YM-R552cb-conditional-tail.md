@@ -15,8 +15,8 @@ retained sign or proves the thermal cap.
 
 **Conjectured** for the proofs pending review.
 **Source-claims** for the original transfer, native return
-and R552ca `f27c8784b` (CA), R552by `09a7513f0` (BY)
-and R552bz `52516334d` (BZ). The subscript \(P\) denotes
+and R552ca `080dd09db` (CA), R552by `bc592a2e2` (BY)
+and R552bz `6b488a9c7` (BZ). The subscript \(P\) denotes
 dependence on the fixed physical period and its hypotheses.
 
 ## Evidence

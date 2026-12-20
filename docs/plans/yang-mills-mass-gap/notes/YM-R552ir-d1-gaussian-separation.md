@@ -1,6 +1,6 @@
 # YM-R552ir D1. Exact separation window for the R552bi block gate on four-dimensional lattice Gaussians
 
-Implementer: `claude-sonnet55-d1` (Sonnet). Design: section 6 of `notes/YM-R552ir-root-variance.md`, written by another worker. This note reports the registered run; it adds no mathematics beyond the quoted decision rule. Registration: `ledger/evidence/YM-R552ir-d1/registration.md`, committed in f1938d523 before any compilation or run.
+Implementer: `claude-sonnet55-d1` (Sonnet). Design: section 6 of `notes/YM-R552ir-root-variance.md`, written by another worker. This note reports the registered run; it adds no mathematics beyond the quoted decision rule. Registration: `ledger/evidence/YM-R552ir-d1/registration.md`, committed in bb4af2e36 before any compilation or run.
 
 ## Result
 
@@ -104,7 +104,7 @@ E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552ir-d1
 (ulimit -v 524288; timeout 1800 nice -n 19 ./ym_r552ir_d1 --dense 4 2 3 0)   # C8: timed out, see c8-output.txt
 ```
 
-Commits on this branch: registration f1938d523, program and checks 583c0a154 (the grid output was first produced from this program), addendum 1 and grid output 95cf05731. Binary SHA-256 of the first build: f2548e6f44e13bd9af4fb51bad754dca9673658053231281c06cfa990b5f7645; of the final build: bf3b7568ec32282fbf6dff1354abf6ccd155603ff633f36d35c9f86c2018b9ca. Run on the desktop, one core, `nice -n 19`, no GPU, coordination claim recorded and released.
+Commits on this branch: registration bb4af2e36, program and checks cb90aca2a (the grid output was first produced from this program), addendum 1 and grid output 375e08caf. Binary SHA-256 of the first build: f2548e6f44e13bd9af4fb51bad754dca9673658053231281c06cfa990b5f7645; of the final build: bf3b7568ec32282fbf6dff1354abf6ccd155603ff633f36d35c9f86c2018b9ca. Run on the desktop, one core, `nice -n 19`, no GPU, coordination claim recorded and released.
 
 ## Not done / not checked
 

@@ -1,6 +1,6 @@
 # Independent paper review of R552by and R552bx
 
-**Verdict. Accept both conditional reductions.** I found no change required in BY at `09a7513f08d2e5a302f223489449cc6d11a7ebb2` or BX at `365c97ce9c6e6027838d497ec62437a055df2c6a`. Line numbers below refer to those pins. This is a separate Codex reading of Codex work. The paper implications retain the program's **conjectured** label. The original Wilson heat cap and vanishing angle are **inconclusive**. There is no cross-family signoff here.
+**Verdict. Accept both conditional reductions.** I found no change required in BY at `bc592a2e2f3129ec031353c5cce06e3443aca57a` or BX at `365c97ce9c6e6027838d497ec62437a055df2c6a`. Line numbers below refer to those pins. This is a separate Codex reading of Codex work. The paper implications retain the program's **conjectured** label. The original Wilson heat cap and vanishing angle are **inconclusive**. There is no cross-family signoff here.
 
 ## BY
 

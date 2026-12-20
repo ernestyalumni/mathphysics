@@ -14,7 +14,7 @@ vanishing actual weak-angle defect.
 ## Labels
 
 **Conjectured** pending review of the estimates and controls.
-**Source-claims** as in R552by `09a7513f0`. The product
+**Source-claims** as in R552by `bc592a2e2`. The product
 families are paper controls for the method. They provide
 no violation for the Wilson action.
 

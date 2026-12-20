@@ -2,9 +2,9 @@
 
 ## Verdict and scope
 
-N37 (cb4cb17e2): all 108 directed finite polynomial prediction-pencil decisions independently reproduced byte-for-byte by Grok 4.7 via Cursor. The earlier Opus independent Mac reader and both RTX devices already matched all 990 exact feature moments; 1980 GPU residues agree. No actual Wilson angle follows at nonzero beta from its coarse degree-one path-law Hellinger budget. The all-pin degree-one polynomial estimate also has an independent core cross-ratio check as below.
+N37 (9d63dcb63): all 108 directed finite polynomial prediction-pencil decisions independently reproduced byte-for-byte by Grok 4.7 via Cursor. The earlier Opus independent Mac reader and both RTX devices already matched all 990 exact feature moments; 1980 GPU residues agree. No actual Wilson angle follows at nonzero beta from its coarse degree-one path-law Hellinger budget. The all-pin degree-one polynomial estimate also has an independent core cross-ratio check as below.
 
-N38d (777d42fbb): all seven directed numerical decisions for the actual Wilson kernel on the fixed three-face open spatial corner independently reproduced by Claude Opus. Nonconstant admissible labels through cap seven 7093; upper bounds, omitted tails, outward TV values and all stride decisions coincide. The final lower floor in the independent reader is the maximum of the three lower estimates and dominates the printed Bernstein-only floor, as intended. In particular beta 2 passes stride one, and temporal beta 11949/5000 passes stride two for q=1/2 under arbitrary positive spatial endpoint weights and the actual ring law. Stride one at 11949/5000 remains unresolved by this estimate. There is no spatial-size-uniform or continuum conclusion.
+N38d (8ce364f6d): all seven directed numerical decisions for the actual Wilson kernel on the fixed three-face open spatial corner independently reproduced by Claude Opus. Nonconstant admissible labels through cap seven 7093; upper bounds, omitted tails, outward TV values and all stride decisions coincide. The final lower floor in the independent reader is the maximum of the three lower estimates and dominates the printed Bernstein-only floor, as intended. In particular beta 2 passes stride one, and temporal beta 11949/5000 passes stride two for q=1/2 under arbitrary positive spatial endpoint weights and the actual ring law. Stride one at 11949/5000 remains unresolved by this estimate. There is no spatial-size-uniform or continuum conclusion.
 
 ## Cross-family proof and source review
 
@@ -16,7 +16,7 @@ Same-family independent source recheck of N38d's additional radial floor: with t
 
 ## Evidence
 
-Independent code frozen 5d05691c8 before re-reduction; both model-generated scripts were given generic mathematical specifications, no numerical data or primary code. The Mac CPU ran sequentially, both exits zero. Both claims released. Evidence under ledger/evidence/YM-N37N38r.
+Independent code frozen 7487ee6a6 before re-reduction; both model-generated scripts were given generic mathematical specifications, no numerical data or primary code. The Mac CPU ran sequentially, both exits zero. Both claims released. Evidence under ledger/evidence/YM-N37N38r.
 
 - Grok raw response SHA256 610b30c1bee2c094f1a3bd56574eb17ea3648413fd2b58832810f466e739bb5f, extracted source bdde99928bb7f02eb1b09160e610664960b008b082f474dccbfd52274b83a014.
 - Opus raw response SHA256 1dd4445694a11ab37563e7f18652e94abbb87577a2c6f68e8fd2621e9472815e, extracted source ec67ebc7f86bbde1a27319a3bfdd8972574d50c49b6d409346d333615d1589d6.

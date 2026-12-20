@@ -2,7 +2,7 @@
 
 ## Result
 
-The temporal degree-one SU(2) polynomial transfer on the N35D corner satisfies the N35 conditional comparison at q=1/15 at every pin, every nonnegative temporal coupling, every strictly positive continuous gauge-invariant spatial half-weight, and every period with positive arcs. This follows directly from its eight-dimensional electric kernel, without integration of a reciprocal. The constant direction attains equality in the comparison. The same estimate holds with an arbitrary positive integral stride. The finite directed normalized Gram calculation is preregistered at 6fe628093 and its implementation frozen at 9c022e66e.
+The temporal degree-one SU(2) polynomial transfer on the N35D corner satisfies the N35 conditional comparison at q=1/15 at every pin, every nonnegative temporal coupling, every strictly positive continuous gauge-invariant spatial half-weight, and every period with positive arcs. This follows directly from its eight-dimensional electric kernel, without integration of a reciprocal. The constant direction attains equality in the comparison. The same estimate holds with an arbitrary positive integral stride. The finite directed normalized Gram calculation is preregistered at 4f5e977eb and its implementation frozen at a74b313e6.
 
 ## Labels
 

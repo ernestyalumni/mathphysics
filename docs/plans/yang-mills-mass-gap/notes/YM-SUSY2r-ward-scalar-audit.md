@@ -2,7 +2,7 @@
 
 ## Result
 
-**REVIEW accept, conditional** for YM-SUSY2 at `b46fa6f0b` with the smooth-domain interpretation below. The projected Ward test, the high-energy tail and the iteration for every fixed \(\alpha>1\) work. Explicitly require that the Ward identities hold on finite-energy test vectors for compact smear products and that their adjoints act there. A merely dense common domain does not by itself justify inserting an energy projection.
+**REVIEW accept, conditional** for YM-SUSY2 at `e29f61d1e` with the smooth-domain interpretation below. The projected Ward test, the high-energy tail and the iteration for every fixed \(\alpha>1\) work. Explicitly require that the Ward identities hold on finite-energy test vectors for compact smear products and that their adjoints act there. A merely dense common domain does not by itself justify inserting an energy projection.
 
 The soft estimate supplies \(B(E)=O(E^5)\) directly. The strict entry condition can therefore be weakened to \(\liminf_{E\downarrow0} B(E)/E^5=0\). Conversely a gapless theory with the remaining hypotheses must keep \(B(E)\) at least a constant times \(E^5\) at every sufficiently small energy. The canonical free massless scalar realizes this latter behavior even with the **full operator** soft estimate of sharp exponent four. No pure Yang–Mills premise has been established here.
 
@@ -15,7 +15,7 @@ The soft estimate supplies \(B(E)=O(E^5)\) directly. The strict entry condition 
 The checked source is `SYM_mass_gap_reviewed.tex` from the v2 source archive, SHA-256 `8fc6803b050660df6e5c27e270f16cbc398f0145cf8c6dd6f942a8a4dfdb3b66`. In the following inspection commands, X names that file, and the working directory is the repository root.
 
 ```sh
-git show b46fa6f0b:docs/plans/yang-mills-mass-gap/notes/YM-SUSY2-stress-ward-bootstrap.md | nl -ba
+git show e29f61d1e:docs/plans/yang-mills-mass-gap/notes/YM-SUSY2-stress-ward-bootstrap.md | nl -ba
 sha256sum "$X"
 sed -n '1048,1192p;1706,1741p;1895,1944p;2127,2233p' "$X"
 ```

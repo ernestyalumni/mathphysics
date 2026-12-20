@@ -13,7 +13,7 @@ All 15 new supplement digests matched and the three paths chose the same delays.
 
 ## Evidence
 
-The paper audit is at `fcccb12a5`. Design `36332e9ff` and reader `3ff412d25` were committed before computation. The frozen files are in `ledger/evidence/YM-N27Sr/`. The public reference is `365c97ce9`, with these source checks.
+The paper audit is at `5fc5e3e4a`. Design `ad3fe8079` and reader `2cecc7760` were committed before computation. The frozen files are in `ledger/evidence/YM-N27Sr/`. The public reference is `365c97ce9`, with these source checks.
 
 - `Rust/lattice-gauge/examples/dispersion_scan.rs:184–186,221–232,310–337` writes class sums to ten places after the leading digit in scientific notation, with GB as the final record of each block.
 - `Rust/lattice-gauge/examples/dispersion_fit.rs:171–187,341–365,371–418,546–556,781–800` sums into groups, divides totals, centers the scalar matrix and selects the latest usable time. The printed energy columns stop at time 4. Its source blob is `1c91c12b8724e5dc658b804eef614ffbcb8bc2ba`.

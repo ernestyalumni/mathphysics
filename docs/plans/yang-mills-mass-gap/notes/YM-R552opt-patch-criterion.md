@@ -334,9 +334,9 @@ Theorem B uses no property of h beyond far commutation. Its identity is combinat
 **Program and registration.**
 - Program: `Rust/exact-transfer/examples/ym_r552opt_knabe_sdp.rs`, standard library only, compiled with `rustc -O --edition 2021 -C codegen-units=1` outside the crate build.
 - Every run used one core at nice 19 under a 524288 KiB address-space cap, with no GPU. The machine claim was recorded in the coordination file before the runs and released after.
-- Registration: `ledger/evidence/YM-R552opt/registration.md`, committed in 67fad9d47 before any code.
-- Addendum 1 (`addendum-1.md`), committed in b64e06acc together with the registered program and the first outputs, after the first main run and before A1-A5. Author date 18:34:45 UTC; the A1 run started at 18:37 UTC.
-- b64e06acc replaces an earlier unpushed local commit. The only difference is the redaction of a local filesystem path that a Rust panic message had printed into `main-run1-registered.txt`; the same redaction was applied to `a5-output.txt`.
+- Registration: `ledger/evidence/YM-R552opt/registration.md`, committed in 07b9569bc before any code.
+- Addendum 1 (`addendum-1.md`), committed in b1f5266f2 together with the registered program and the first outputs, after the first main run and before A1-A5. Author date 18:34:45 UTC; the A1 run started at 18:37 UTC.
+- b1f5266f2 replaces an earlier unpushed local commit. The only difference is the redaction of a local filesystem path that a Rust panic message had printed into `main-run1-registered.txt`; the same redaction was applied to `a5-output.txt`.
 
 **Method.** A cutting-plane LP over hyperoctahedrally symmetrized G, which is exact by convexity and invariance:
 - gate cuts from eigenvectors of T_r(G) - (g/r^4) 1 1^T, computed sector by sector in the reflection-parity basis;
@@ -350,7 +350,7 @@ Theorem B uses no property of h beyond far commutation. Its identity is combinat
 - `checks-output-rerun.txt`: the checks rerun with the addendum build; byte-identical.
 - `main-run1-registered.txt`: M1 with the registered build. No pass at g = 1 for r = 2, 3, 4; at r = 3 the LP adversary is exactly G^ax. A reporting sort then panicked on a NaN after an LP refactorization, so the registered M2 table did not run. It is superseded by Theorem A for the cube-only rows; M3 (d = 2) was not run.
 - `a12-output.txt` (A1-A2), `a34-output.txt` (A3-A4) and `a6-output.txt` (A6, a post-registration diagnostic of the closed form, written after A4; labeled in the source).
-- `a7-output.txt` (A7): registered in `addendum-2.md` (0c8cd66b6) before its code; build bfd0a3dba1e0b5d7; about 4 min, under 200 MB.
+- `a7-output.txt` (A7): registered in `addendum-2.md` (1b42bdfce) before its code; build bfd0a3dba1e0b5d7; about 4 min, under 200 MB.
 - `a5-output.txt` (A5): **not completed.** The first attempt stopped at its first LP with a spurious "primal infeasible". The second, after the fixes listed under Builds, stopped at the LP iteration limit (200000 pivots): degenerate cycling of this simple revised simplex at 126 rows. No A5 number exists. The r = 5, 6 thresholds of K are open beyond the floors 1.0176 and 0.8357.
 
 **Builds.**

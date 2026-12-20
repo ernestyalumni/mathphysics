@@ -10,7 +10,7 @@ On the N38e temporal degree-two, spatial degree-one SU(2) open corner, the compl
 
 ## Evidence
 
-Registration 05cef8424, frozen desktop source 4b099fbb2. Full raw 47-state spatial Gram from N39 93fe015d9, and input raw features/norms from N38e. The raw physical electric coefficient C_i is the eigenvalue product divided by raw Haar norm squared. Every reduced temporal power is computed by A_l=C(SC)^(l−1), on the original time ring. The reduced kernel T_l(b,x)=h(x)c_l·F(x), with c_l=h(b) A_l F(b), cancels the positive spatial half-weight h in each normalized bridge ratio.
+Registration e617afd66, frozen desktop source 5b3959331. Full raw 47-state spatial Gram from N39 258c57fb6, and input raw features/norms from N38e. The raw physical electric coefficient C_i is the eigenvalue product divided by raw Haar norm squared. Every reduced temporal power is computed by A_l=C(SC)^(l−1), on the original time ring. The reduced kernel T_l(b,x)=h(x)c_l·F(x), with c_l=h(b) A_l F(b), cancels the positive spatial half-weight h in each normalized bridge ratio.
 
 Let r be the ratio of the constant coefficients of the numerator and denominator. If their relative ranges are 1±epsilon_num and 1±epsilon_den, then the relative error of this approximant compared to the true ratio is at most
 

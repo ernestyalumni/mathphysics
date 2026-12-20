@@ -409,7 +409,7 @@ blocks reliance on N35C as a finite-regulator tool, within its stated scope.
 
 ## 8. Evidence
 
-- Registration before any code: 20af3e804, file
+- Registration before any code: ca695ea33, file
   `ledger/evidence/YM-N35Cr-opus/registration.md`. Results, hashes and the
   run-1 disclosure: `ledger/evidence/YM-N35Cr-opus/result.md`.
 - Programs (standard library, one core, nice 19, under 30 MB, no GPU):
@@ -442,7 +442,7 @@ blocks reliance on N35C as a finite-regulator tool, within its stated scope.
   the weaker factor e^{2κ}; the fixture has weak pin dependence, so this
   does not stress the lemma). S3 matched its predictions in 144/144
   decisions. S4 found no violation of Lemma C.
-- **Stress test of Lemmas A–C**, registered as an addendum (06631e776)
+- **Stress test of Lemmas A–C**, registered as an addendum (cbac1823c)
   before its code: 2400 random positive finite rings with strong pin
   dependence (log span of 1+q* across pins up to 2.98). Zero violations of
   the sharp Lemma B, Lemma C or Lemma A. The largest ratios of the two

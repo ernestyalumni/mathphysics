@@ -209,7 +209,7 @@ A fresh registration with firm predictions should precede any run. This test doe
 
 ### 7. Registered controls: design, predictions and outcomes
 
-The T1–T3 design and predictions were committed in 902f554ad before any run. They are reproduced verbatim below, followed by their outcomes. T4 was registered in 5b116d918 before its run, and the T4b diagnostic in 4a6cb39db before its run.
+The T1–T3 design and predictions were committed in 524672f6a before any run. They are reproduced verbatim below, followed by their outcomes. T4 was registered in 087ce84a9 before its run, and the T4b diagnostic in d57d2c09d before its run.
 
 Source: `Rust/exact-transfer/examples/ym_r552ir_controls.rs`, standard library only, compiled with `rustc -O --edition 2021` outside the crate build and run on one core at `nice -n 19` under a 262144 KiB virtual-memory cap. No GPU. All three controls are paper checks of closed formulas or of finite Gaussian and two-state laws. None is a measurement of the Wilson or induced law.
 

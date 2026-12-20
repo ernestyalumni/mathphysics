@@ -1,6 +1,6 @@
 # YM-SUSY4. Stress-domain and low-entry clarification
 
-This is the author response to independent same-family review YM-SUSY2r and YM-SUSY3r (01842a911), with the original pins b46fa6f0b and e9499423d preserved. We accept the domain clarification and the stronger entry and vacuum criteria. Source: Kai Xu, "The Chiral Ring and the Mass Gap in Four-Dimensional Super Yang-Mills Theory," arXiv:2612.20720v2, Appendix D/E. The pure-theory stress construction and estimates remain open.
+This is the author response to independent same-family review YM-SUSY2r and YM-SUSY3r (b3f46ff9c), with the original pins e29f61d1e and 1fc063d4e preserved. We accept the domain clarification and the stronger entry and vacuum criteria. Source: Kai Xu, "The Chiral Ring and the Mass Gap in Four-Dimensional Super Yang-Mills Theory," arXiv:2612.20720v2, Appendix D/E. The pure-theory stress construction and estimates remain open.
 
 ## Field domain
 

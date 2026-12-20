@@ -1,6 +1,6 @@
 # Independent correspondence check of N40 and N38f
 
-## N38f at c2d757dfea3a806a616b2c7db394443a1f4a5a0a
+## N38f at 520b25a17a4c3d48db77b11561035e5e3b148cc1
 
 **Accept with one correction.** Line 27 uses the upper endpoint s=1.429 to justify J<0.938. At that endpoint even the first five terms give 0.938000547… . Use 1.427<s<1.428 since the exact value is 1.42778601. At 1.428 the first five terms give less than 0.937720 and the proposed geometric remainder is less than 0.000013. The bounds on A and B and the final ratio survive.
 
@@ -8,7 +8,7 @@ Lines 13–25 and 29–34. Reversing the three rim chords changes the sign of ev
 
 Lines 36–42. Concentrating the earlier ancestor at the positive central point and dividing the two later weights by their limiting entrance and return factors leaves a balanced binary pair of correlation (M−m)/(M+m). Positivity on the compact graph gives a uniform lower bound for the conditional denominators after normalizing the other weights. The predictor is equicontinuous in the early ancestor, so its variance vanishes under concentration. The time-dependent weights therefore violate the comparison in the expanded model. The homogeneous ordinary spatial sign remains open.
 
-## N40 at 903c05e24a6255879a41c8f625f7781aa2f6e8e6
+## N40 at 0631289f7b0ee4df659c7d9c986d94f302aa89cb
 
 **Accept the anisotropic finite-regulator bounds.** At lines 19–29, independent conjugation of the second corner in common-edge tree gauge preserves each corner algebra and changes the six-link character. “Invisible” in line 7 refers to a residual component. For independent Haar detours A,B, averaging the second conjugation in χ(AB⁻¹) gives χ(A)χ(B)/2, so the original character also has a visible component. The blocked specification uses one common frame per vertex and one shared seed per slab-edge. The Dirichlet version fixes the temporal transports incident to the fixed exterior edges.
 

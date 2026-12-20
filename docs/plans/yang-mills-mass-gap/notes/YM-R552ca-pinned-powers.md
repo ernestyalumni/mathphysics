@@ -15,8 +15,8 @@ sign and the persistence input remain open.
 
 **Conjectured** for the reductions and controls pending review.
 **Source-claims** for the original Wilson history and the
-R552bs and R552bx implications as in R552by `09a7513f0`
-and R552bz `52516334d`. This is a direct alternative to
+R552bs and R552bx implications as in R552by `bc592a2e2`
+and R552bz `6b488a9c7`. This is a direct alternative to
 bounding the middle approximation error. The two pins
 are held fixed through the signed contraction.
 

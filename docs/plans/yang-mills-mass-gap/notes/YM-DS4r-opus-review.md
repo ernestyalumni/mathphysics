@@ -110,10 +110,10 @@ Formulas checked: the near count $(2N+2r_0+3)^4$, the far sum $80\sum_t(M+t)^3q^
 
 ## Evidence
 
-- Registration (committed before the program existed): `ledger/evidence/YM-DS4r-opus/registration.md` at `608f32f42`; amendment for the quadrature at `0777884c1`, before the rerun.
+- Registration (committed before the program existed): `ledger/evidence/YM-DS4r-opus/registration.md` at `e4e72bc94`; amendment for the quadrature at `83ff4517c`, before the rerun.
 - Program: `Rust/exact-transfer/examples/ym_ds4r_opus_checks.rs` (standard library only). Build: `cargo build --release --offline -j 1 --example ym_ds4r_opus_checks` in `Rust/exact-transfer`. Run on one core at `nice -n 19`, address cap 524288 KiB: 28 s, peak resident 28 MB, no GPU.
-- First run `ledger/evidence/YM-DS4r-opus/output.txt` (`0777884c1`): every registered rule A–G passed. Its final flag is false because of an unregistered in-code self-test, which exposed my error: the midpoint rule in $\theta$ with weight $\sin\theta$ is second order, giving a uniform covariance of $0.250089$ instead of $0.25$.
-- Rerun `ledger/evidence/YM-DS4r-opus/output-gl.txt` (`d708b0339`) with Gauss–Legendre nodes in $\cos\theta$: self-test error $5\times10^{-14}$; all checks pass; F ratios changed by less than $4\times10^{-4}$.
+- First run `ledger/evidence/YM-DS4r-opus/output.txt` (`83ff4517c`): every registered rule A–G passed. Its final flag is false because of an unregistered in-code self-test, which exposed my error: the midpoint rule in $\theta$ with weight $\sin\theta$ is second order, giving a uniform covariance of $0.250089$ instead of $0.25$.
+- Rerun `ledger/evidence/YM-DS4r-opus/output-gl.txt` (`fbcd56ee3`) with Gauss–Legendre nodes in $\cos\theta$: self-test error $5\times10^{-14}$; all checks pass; F ratios changed by less than $4\times10^{-4}$.
 - Source locations opened (Hexagon v7, arXiv 2610.00341v7, TeX source `main.tex`): Lemma tilt 2660–2681; Lemma onesite 2683–2735; Lemma blockK 2737–2788; Lemma vmfconst 2792–2870; vMF field convention 50317–50351; Lemma q-lem:vmf 50353–50372; Lemma q-lem:moments 50378–50413; Lemma q-lem:rate 50433–50466; Theorem q-thm:quarter 50473–50480.
 - Author code read: `ledger/evidence/YM-DS4/refined_search.py` (parameters, enclosure), `search.py` (`sqrt_bounds`, geometry rows, `exact_rows`), `split_sizes.py` and `sharp_sizes.py` (outputs only compared).
 

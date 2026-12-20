@@ -1,6 +1,6 @@
 # YM-DS4rows: independent exact recomputation of the DS4/DS4b final rows
 
-Author: Claude (session claude-sonnet55-ds4rows), a different model family from the author of the DS4 certificate. Date: December 20, 2026. Registration 166313c9e, solver 0c0eda985 (extended later, see Evidence), first output 1d9f1508f. This note covers priority 5 of the cross-family review of DS4/DS4b: it recomputes the arithmetic of the sufficient certificates from the published formulas. It does not audit the analytic derivations of the coefficients (DS4 Sections 1 to 3, DS4b Sections 1 and 2); that is the task of the separate proof reviewer.
+Author: Claude (session claude-sonnet55-ds4rows), a different model family from the author of the DS4 certificate. Date: December 20, 2026. Registration 05b10789d, solver 00f78e354 (extended later, see Evidence), first output 5bb3b1ed7. This note covers priority 5 of the cross-family review of DS4/DS4b: it recomputes the arithmetic of the sufficient certificates from the published formulas. It does not audit the analytic derivations of the coefficients (DS4 Sections 1 to 3, DS4b Sections 1 and 2); that is the task of the separate proof reviewer.
 
 ## Result
 
@@ -25,7 +25,7 @@ Author: Claude (session claude-sonnet55-ds4rows), a different model family from 
 
 Paths below are relative to this plan directory.
 
-- Registration, written and committed before any code was compiled: `ledger/evidence/YM-DS4rows/registration.md` (166313c9e).
+- Registration, written and committed before any code was compiled: `ledger/evidence/YM-DS4rows/registration.md` (05b10789d).
 - Solver: `Rust/exact-transfer/examples/ym_ds4rows_exact.rs` in the repository root (standard library only; own Nat, Z and Q types with Knuth division and gcd; self-tests against u128 arithmetic at the start of every run). Build: `rustc --edition 2021 -O Rust/exact-transfer/examples/ym_ds4rows_exact.rs -o <binary>`. Run: `nice -n 19 <binary> ledger/evidence/YM-DS4/output-refined.txt` (about 3 minutes, one core, under 100 MB) and, post hoc, `... mimic-sqrt6`.
 - Outputs: `ledger/evidence/YM-DS4rows/output.txt` (full run, the 16 decimal differences are listed at its end) and `ledger/evidence/YM-DS4rows/output-posthoc-author-roundings.txt`.
 - Input from the author: only the survivor sets, the eliminated sets and the integer weights printed in `ledger/evidence/YM-DS4/output-refined.txt`, and the published values for comparison. The sufficient formulas come from `notes/YM-DS4-independent-elimination.md`, `notes/YM-DS4b-tangential-mediated-response.md`, `notes/YM-DS4c-downstream-comparison-split.md`, `notes/YM-DS4d-sharper-split-sizes.md`, and the roundings (1 + x + x^2, 289/1000) from `notes/YM-DS2-hereditary-su2-plaquettes.md`.

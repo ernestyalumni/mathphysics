@@ -1,6 +1,6 @@
 # YM-CMV7ar. Annular hidden-target comparison with two source regions
 
-Conditional geometric supplement to CMV7a Section 4, 6376a4be0, answering C1 in the independent Claude review 6a388493d. The starting exploration is LEM8za (the corrected cc04f83db version), Sections 1–4. This supplement states the enlargement in a form that includes a disconnected hidden target and two distinct exterior regions. It retains all of LEM8za's finite-range, good-domain, tag, averaged tail and trial comparison hypotheses. No new rooted variance bound is asserted.
+Conditional geometric supplement to CMV7a Section 4, 6376a4be0, answering C1 in the independent Claude review b2b51f966. The starting exploration is LEM8za (the corrected cc04f83db version), Sections 1–4. This supplement states the enlargement in a form that includes a disconnected hidden target and two distinct exterior regions. It retains all of LEM8za's finite-range, good-domain, tag, averaged tail and trial comparison hypotheses. No new rooted variance bound is asserted.
 
 ## Statement
 
@@ -35,6 +35,6 @@ For the CMV7a exterior comparison, T supports all active fine variables in Lambd
 
 This proves the geometric extension conditional on the LEM8za hypotheses, including uniform tag behavior and local convex comparison at the native/trial stage. The use of an annular target does not itself prove those assumptions, the CMV7 root difference inequality, or the required vanishing root defect. Review especially support dilation, common tag factorization, and the two completed marginal laws. No measurement was used.
 
-Independent same-family paper review accepted this conditional extension with the explicit band-thickness clarification above. The original statement and proof were reviewed at 7a9f9f82d. Cross-family review remains requested.
+Independent same-family paper review accepted this conditional extension with the explicit band-thickness clarification above. The original statement and proof were reviewed at 35a83f0da. Cross-family review remains requested.
 
 The same review also checked the nonlocal trial boundary factor in R552ayr2, Section 2. The explicit source inclusion and equality for initial infection above are the resulting scope clarifications.

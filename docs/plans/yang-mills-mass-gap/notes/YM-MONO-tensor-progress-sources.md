@@ -81,11 +81,11 @@ packet numbers as its primary narrative.
   LEAN2 at c1bb5a5566b2bad9d593980d470439f815895317, and
   SUBM at 923ac56. The jointExistence and perturbativeMatching
   statements and the limitations of the perturbative reference are
-  source claims. YM-SUSY2r-november-ward at 1d0604965 traces
+  source claims. YM-SUSY2r-november-ward at bacf6a1b6 traces
   ContinuedStress.implements, producer completion, compact-word
   operator Ward law, and the conditional smooth graph core.
 - Short-side conditional witnesses: independent sealed-point reader
-  3446e33fb and mathematical audit 492abbcb9. The empirical interval
+  8a956bff2 and mathematical audit 6c7bd2f47. The empirical interval
   event has no asserted coverage; G6 uses beta 2.3235 and n=6.
   The independent reader's note explicitly requires comparison with
   the producer. This is a conditional finite result only.
@@ -93,51 +93,51 @@ packet numbers as its primary narrative.
   on master, e182cd11d, and audit d88235653; N35C independent Opus review
   is a separate branch. Use actual terminal and predecessor marginals,
   same periodic return, and the constant eigenvalue.
-- N38/N38e: 777d42fbb and 6fec89fc6, all spins on one fixed open
+- N38/N38e: 8ce364f6d and 595e539cb, all spins on one fixed open
   spatial corner, 47 primitive basis functions, 1838 polynomial
   terms. The independent 188 raw probes and 3384 Gram entries are
-  95fb32566; initial Grok interface correction 1668176d4.
-- N39b ea494071d and independent f0035bd88: 108 complete normalized
+  b2afa63f9; initial Grok interface correction fcea5bead.
+- N39b 31f888462 and independent 18320ef11: 108 complete normalized
   polynomial pencils, 36 Haar Hellinger passes and 72 positive-coupling
-  failures. The actual Wilson sign is separate. N39d final c928b4978
-  and independent c73a1dedd: the full exponential magnetic Gram,
+  failures. The actual Wilson sign is separate. N39d final a20d0260f
+  and independent e5dde4489: the full exponential magnetic Gram,
   350 directed local moments and 5640 directed Gram intervals, two RTX
   replays of 50760 residues; max rounded-up width 1.688e-22.
-- N38g fa0c7454a and same-family review dfb406906:
+- N38g d4ad4cabd and same-family review a85f25ec6:
   normalized full-electric row variance, actual return mixture,
-  convex-mixture diameter bound and cap tail. N38h final 3529bed56
-  and cross-family evidence ee3fb4f24: five global upper bounds and
+  convex-mixture diameter bound and cap tail. N38h final d44690af8
+  and cross-family evidence 32373e06c: five global upper bounds and
   55 fixed-row passes. All 420 numeric endpoints pass only after a
   documented repeat restoring the registered union tail; original
   failed 410/420 endpoint comparison retained. The analytic N38g
   setup remains independently reviewed within a single family.
-- N40 final 2a208e9e9, same-family review 7d4e52ebf and dfb406906.
+- N40 final d52c039a5, same-family review 1c62bfd6c and a85f25ec6.
   Full-slice weighted Dobrushin in narrow anisotropic regime.
   The six-link residual outside separate corner invariant algebras
   is the relevant gluing counterexample. The paper's separate
   analytic cross-family review remains outstanding.
-- Physical block estimates: R552bi fcfc36dee, R552ir f8eb35c88,
-  R552opt 2a2c4db50; the last two await another-family proof
+- Physical block estimates: R552bi fcfc36dee, R552ir 56610ff73,
+  R552opt 7a52c28b9; the last two await another-family proof
   review. The seam variance claim is retained only for each fixed
   mass (the original uniform-in-mass lower claim is false).
   R552opt Theorem B and the Gaussian refinement are candidate
   finite-size calibrations; the original induced-law root
   inequality and defect control are missing.
-- True conditional signed powers: Astra CA f27c8784b reviewed
-  e8ba77ac3; CB 16110a56b newly delivered and awaiting review.
+- True conditional signed powers: Astra CA 080dd09db reviewed
+  fee9753cb; CB aebd9cac7 newly delivered and awaiting review.
   Its uniform mean approximation error requires an eventual
   normalized short-time heat trace cap strictly below three strides.
   No actual running-coupling sign or cap proved.
 - Stress route: Xu arXiv:2612.20720v2, Section 7 and Appendix E,
-  plus SUSY2 b46fa6f0b and SUSY3 e9499423d, clarification 73fdbd7bf,
-  and November source audit 1d0604965. The poly-band domain
-  promotion b8a5146b3 is a conditional paper result pending review.
+  plus SUSY2 e29f61d1e and SUSY3 1fc063d4e, clarification 51a9345e7,
+  and November source audit bacf6a1b6. The poly-band domain
+  promotion 4211138ae is a conditional paper result pending review.
   The strict vacuum spectral scale uses Karateev arXiv:2012.08538,
   equations (3.49)--(3.53), (4.13), (5.15).
 - Dobrushin comparison is established literature; cite Rebeschini
   and van Handel, J. Stat. Phys. 157 (2014), 234--281,
   arXiv:1308.4117. The specific lifted Wilson argument is separate.
-- N39c cb2c51878: known classical 600-cell cubature rule,
+- N39c 013cb8def: known classical 600-cell cubature rule,
   independent exact checks on all 1365 monomials through degree eleven.
   Cohn and Kumar, arXiv:math/0607446v2, Table 1 and Section 7,
   establish the relevant spherical design property. The proposed

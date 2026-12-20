@@ -14,7 +14,7 @@ The strict vacuum criterion is also equivalent to \(\rho_2((0,u])=o(u)\), includ
 
 ## Evidence
 
-Dependency to gather alongside this review — `notes/YM-SUSY3-stress-spin-two-vacuum.md`, identified by blob `e5f589ffec2be2cfdbd6ac011599db66e5424c2b`, SHA-256 `0f834afa4e626a1bf1b634a55508a9a01609fdd9675bc4a7ddc7244c0aa240c7`. The charge convention is the one in SUSY2r at `946fb3938`. Inspect the source from the repository root by
+Dependency to gather alongside this review — `notes/YM-SUSY3-stress-spin-two-vacuum.md`, identified by blob `e5f589ffec2be2cfdbd6ac011599db66e5424c2b`, SHA-256 `0f834afa4e626a1bf1b634a55508a9a01609fdd9675bc4a7ddc7244c0aa240c7`. The charge convention is the one in SUSY2r at `c07914a22`. Inspect the source from the repository root by
 
 ```sh
 git cat-file blob e5f589ffec2be2cfdbd6ac011599db66e5424c2b | nl -ba

@@ -10,7 +10,7 @@ For all 47 raw N38e physical features on the actual three-face SU(2) corner, thi
 
 ## Evidence
 
-Registration af88963d3, source freeze d4bf852db, based on N39 verified raw feature input 93fe015d9 and the separate N38g weighted-row design. Full command receipt and output hashes in `ledger/evidence/YM-N39d/result.md`. The complete Gram is `gram.csv` in that directory and uses normalized spatial probability rather than a Taylor-polynomial magnetic weight.
+Registration e1bc46bd9, source freeze b41528010, based on N39 verified raw feature input 258c57fb6 and the separate N38g weighted-row design. Full command receipt and output hashes in `ledger/evidence/YM-N39d/result.md`. The complete Gram is `gram.csv` in that directory and uses normalized spatial probability rather than a Taylor-polynomial magnetic weight.
 
 The normalized one-chord spatial law has nonnegative monomial moments at s≥0 whenever all spatial-coordinate exponents are even. Expand exp(s q0) into positive Haar moment terms of matching parity. The unnormalized numerator and partition are bounded by the exact first 64 terms and the common exponential tail s^65/65!/(1−s/66). This bound includes the parity-forbidden term when necessary, so no remainder is missed. Directed division by the partition interval, and rounding to integer dyadic bounds at scale 2^80, enclose the exact normalized local moment. Odd spatial moments vanish identically. At s=0 use exact Haar before rounding. The zero monomial is exactly one.
 

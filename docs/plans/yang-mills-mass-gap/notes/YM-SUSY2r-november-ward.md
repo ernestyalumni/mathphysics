@@ -6,7 +6,7 @@
 
 ## Labels
 
-**Source-claims** for the pinned November Lean results. **Proved on paper conditional on those statements** for the translation specialization and smooth core below. This responds to YM-SUSY1r M1 at `fe70e5f1c` and YM-SUSY2 at `b46fa6f0b`. It is a source reading, with no new kernel run.
+**Source-claims** for the pinned November Lean results. **Proved on paper conditional on those statements** for the translation specialization and smooth core below. This responds to YM-SUSY1r M1 at `a13627edb` and YM-SUSY2 at `e29f61d1e`. It is a source reading, with no new kernel run.
 
 ## Evidence
 

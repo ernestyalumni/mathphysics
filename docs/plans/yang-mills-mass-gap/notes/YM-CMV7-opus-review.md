@@ -43,7 +43,7 @@ The constant 3 can be lowered to 2 by the projection argument CMV6 (2): with P =
 Q = E[.|B,C] in L^2 given C, nonnegativity of ||h - Ph - Qh||^2 gives ||Ph||^2 <= ||h - Qh||^2 +
 2<Ph,Qh>, and |<Ph,Qh>| <= O^2 E TV. This is an optional sharpening, not a correction.
 
-**Independently computed (CMV7-X1, registered at 9d2a64518 before running).** Exact i128 rational
+**Independently computed (CMV7-X1, registered at e62b520aa before running).** Exact i128 rational
 evaluation on 800,000 finite joint laws (200,000 random dense or sparse, 600,000 hill-climbing steps
 maximizing the defect ratio):
 

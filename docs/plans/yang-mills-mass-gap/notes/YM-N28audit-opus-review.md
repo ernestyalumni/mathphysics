@@ -1,6 +1,6 @@
 # YM-N28audit — Audit of the decision logic of N28, N28b and N28c
 
-Independent mathematical audit (Claude family; the producer is Codex). Reviewed: the N28 paper and registration (79d51aec1, registration 647c7b906), the N28b paper and registration (7b293d4bf), the N28c paper and registration (59ada786d), the operator source `Rust/lattice-gauge/examples/dispersion_scan.rs` and `Rust/lattice-gauge/src/glueball.rs` at master 55a86a85a (byte-identical to the N25 pin 57903b51 named in the registrations), the YM-N25r audit at master 4174e346e, and the note and result files of the YM-N28r blind reader (3446e33fb). The result files were read only to see which steps carry the decisions; no verdict below depends on a measured value. The producer and blind-reader commits are on their own branches and are not yet on master; their hashes will change when those branches are gathered and must then be replaced here.
+Independent mathematical audit (Claude family; the producer is Codex). Reviewed: the N28 paper and registration (79d51aec1, registration 647c7b906), the N28b paper and registration (7b293d4bf), the N28c paper and registration (59ada786d), the operator source `Rust/lattice-gauge/examples/dispersion_scan.rs` and `Rust/lattice-gauge/src/glueball.rs` at master 55a86a85a (byte-identical to the N25 pin 57903b51 named in the registrations), the YM-N25r audit at master 4174e346e, and the note and result files of the YM-N28r blind reader (8a956bff2). The result files were read only to see which steps carry the decisions; no verdict below depends on a measured value. The producer and blind-reader commits are on their own branches and are not yet on master; their hashes will change when those branches are gathered and must then be replaced here.
 
 ## Result
 
@@ -83,7 +83,7 @@ Degeneracy enters the scalar witness only through positive weights, and the coun
 
 The YM-N25r counterexample fails for N28 at the admission gate. It has energies 0, 2, 2.5 and an odd observable coupling only the excited pair. Its exact periodic correlator is about 8.6×10⁻²² at t = 1, far below Δ = g_*⁴ ≈ 1.63×10⁻⁸, so every test is ineligible and the weight is zero. This is not an accident of that example. Under H no positive transfer can carry more than Δ in non-vacuum-coupled terms, so a signal above Δ certifies a genuine vacuum-to-excited component.
 
-Check A (registered at 97c8c3163 before running) tested the stated logic at its strongest failure points. It used 10⁶ legal transfers at each of d = 1/45 and 1/80 (n = 6, T = 24), with excited weights summing to near g_*, dominant and degenerate states, and degenerate pairs in different sectors coupled by the observable. Vacuum couplings ranged over seven decades, so the vacuum signal ran from far below to far above Δ. The nontrivial observables were normalized only by their largest row norm, a hypothesis weaker than operator norm 1. Intervals were exact or randomly widened. The search applied the full registered N28 reduction and N28b iteration.
+Check A (registered at e2514c605 before running) tested the stated logic at its strongest failure points. It used 10⁶ legal transfers at each of d = 1/45 and 1/80 (n = 6, T = 24), with excited weights summing to near g_*, dominant and degenerate states, and degenerate pairs in different sectors coupled by the observable. Vacuum couplings ranged over seven decades, so the vacuum signal ran from far below to far above Δ. The nontrivial observables were normalized only by their largest row norm, a hypothesis weaker than operator norm 1. Intervals were exact or randomly widened. The search applied the full registered N28 reduction and N28b iteration.
 
 | quantity | d = 1/45 | d = 1/80 |
 |---|---|---|
@@ -109,7 +109,7 @@ These are covered in sections 2 (§3) and 4. In summary, the G counts use only t
 
 **Thermal subtraction.** The G0 interval [A] − [m]² uses interval arithmetic, and it encloses the exact A − m_T² whenever both intervals cover. No independence between A and the GB means is assumed. At G6 the G0 class receives zero weight at k = 3, 6 and 10, so the subtraction carries no archived decision.
 
-**Small groups (points d and e).** Point d has one stream of 24 bins with B_j = 8 (three groups) and one of 80 bins with B_j = 16 (five groups). Point e has three streams of 12 bins with B_j = 4 (three groups) and two of 32 with B_j = 16 (two groups). The largest-block variance estimates there have one or two degrees of freedom, and there are only K = 2 (d) and K = 5 (e) between-stream terms. Check B (registered at 97c8c3163) measured the two-sided noncoverage of the registered interval for one statistic whose bin means are a stationary AR(1) process with lag-one coefficient ρ (10⁶ replications per entry):
+**Small groups (points d and e).** Point d has one stream of 24 bins with B_j = 8 (three groups) and one of 80 bins with B_j = 16 (five groups). Point e has three streams of 12 bins with B_j = 4 (three groups) and two of 32 with B_j = 16 (two groups). The largest-block variance estimates there have one or two degrees of freedom, and there are only K = 2 (d) and K = 5 (e) between-stream terms. Check B (registered at e2514c605) measured the two-sided noncoverage of the registered interval for one statistic whose bin means are a stationary AR(1) process with lag-one coefficient ρ (10⁶ replications per entry):
 
 | layout | ρ = 0 | 0.5 | 0.8 | 0.9 | 0.95 | 0.98 | t₃ innovations, ρ = 0.9 |
 |---|---|---|---|---|---|---|---|
@@ -164,11 +164,11 @@ The N28 mechanism correctly answers the YM-N25r objection; the remaining risk is
 
 ## Evidence
 
-- Registration of both checks before running: commit 97c8c3163, `ledger/evidence/YM-N28audit/registration.md`.
+- Registration of both checks before running: commit e2514c605, `ledger/evidence/YM-N28audit/registration.md`.
 - Check A source: `Rust/exact-transfer/examples/ym_n28audit_witness_search.rs`. Run: `rustc -O --edition 2021 ym_n28audit_witness_search.rs` then `nice -n 19 ./ym_n28audit_witness_search 1000000 20261220` (1 min 50 s, one core). Output: `ledger/evidence/YM-N28audit/checkA-output.txt`.
 - Check B source: `Rust/exact-transfer/examples/ym_n28audit_se_coverage.rs`. Run: `rustc -O --edition 2021 ym_n28audit_se_coverage.rs` then `nice -n 19 ./ym_n28audit_se_coverage 1000000 20261220` (9 min 21 s, one core). Output: `ledger/evidence/YM-N28audit/checkB-output.txt`.
 - Sources opened at the cited places: N28 paper at 79d51aec1 (§1 lines 7–20, Δ at line 39, ratio at lines 46–54, states at line 58, monotonicity at lines 60–65); N28 registration at 647c7b906 (lines 11, 17, 19); N28b paper at 7b293d4bf (lines 14–45, 47–79, 81–107) and its registration; N28c paper at 59ada786d (lines 16–63, 65–175, 177–222, 224–247) and its registration; `dispersion_scan.rs` and `glueball.rs` at master 55a86a85a at the lines given above; the YM-N25r example at master 4174e346e (`notes/YM-N25r-spectral-and-witness-review.md:39`); the seed definition at `notes/YM-R56-original-wilson-seed-to-band.md:4`; claim C23 at `ledger/claims.md:29`.
-- Decision-carrying values (k, S, stages, classes) quoted from the blind reader's G6 and c result files at 3446e33fb, read after the logic was audited.
+- Decision-carrying values (k, S, stages, classes) quoted from the blind reader's G6 and c result files at 8a956bff2, read after the logic was audited.
 
 ## Not done / not checked
 

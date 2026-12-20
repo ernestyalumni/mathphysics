@@ -173,7 +173,7 @@ outer legs. Section 3 is therefore an existence statement at one regulator, not 
 certificate. **W1:** state this in Section 4. Sections 1–2 (trial currents with a certified residual)
 remain the realistic candidate; their cost on the Wilson slab is the open question.
 
-## 7. Independent computation (BX-X1, registered at 75f874c72 before running)
+## 7. Independent computation (BX-X1, registered at 85305c3bf before running)
 
 Command: `nice -n 19 taskset -c 0 ./target/release/examples/ym_r552bxr_chain_check` with
 `ulimit -v 500000`, under 2 s. Output:
