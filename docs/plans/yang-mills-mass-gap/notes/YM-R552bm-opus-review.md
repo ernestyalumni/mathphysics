@@ -195,6 +195,11 @@ git -C "$S" grep -n "def chord\|chord_le_two" "$V" -- lean/YM/Gauge/MatrixGroup.
 git -C "$S" grep -n "abbrev CoverConfig\|def expandAt" "$V" -- lean/YM
 ```
 
+A second pass by the same reviewer session reopened four of these locations at the pin
+(`Lattice/Scale.lean`:23–26 and 69; `Cells/Cut.lean`:58–63, where the link kind reflects
+x -> 2b - 1 - x; `RG/PathActions.lean`:197–198, the definition of `kept`;
+`Extra/SOURCE_HISTORIES/Issue.lean`:96, `abbrev trail`). Each reads as quoted above.
+
 Repository notes read at their pins: R552aw `090d8caf3` Section 2, R552ax `7172b7695` Sections 1–5, R552ay `59f73d514` Sections 1–2, R552az `0bac04101` Sections 1–2, R552ak `2333c7ce7` Sections 2–6, and the diff `b2b521f82..638dc9521`.
 
 ## Not done / not checked
