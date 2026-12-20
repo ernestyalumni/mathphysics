@@ -1,0 +1,51 @@
+== T1: R552an Section 3 on an explicit nonlocal ring (L=10, n=2)
+  [P1] C13 violations 0 min slack 1.990e-2; max c = 0.2348
+  [P1] C6 violations 0 min slack 1.749e0
+  [P1] eta=0.25 Q=0.7828 s_f=1.5 d*=1.5: C7 viol 0 (min slack 1.505e0), C8 viol 0 (5.003e0), C9 viol 0 (7.354e0), C12 viol 0 (2.443e0); N7 control failures 0 of 20
+  [P1] eta=0.5 Q=1.0618 s_f=1.5 d*=1.5: C7 viol 0 (min slack 9.912e-1), C8 viol 0 (1.829e0), C9 viol 0 (1.695e0), C12 viol 0 (6.462e-1); N7 control failures 0 of 20
+  [P2] C13 violations 0 min slack 1.868e-2; max c = 0.9813
+  [P2] C6 violations 0 min slack 2.839e0
+  [P2] eta=0.25 Q=5.5130 s_f=1.5 d*=1.5: C7 viol 0 (min slack 4.864e0), C8 viol 0 (7.701e0), C9 viol 0 (1.325e1), C12 viol 0 (3.312e0); N7 control failures 13 of 20
+  [P2] eta=0.5 Q=7.9806 s_f=1.5 d*=1.5: C7 viol 0 (min slack 9.439e0), C8 viol 0 (1.088e1), C9 viol 0 (5.019e0), C12 viol 0 (1.255e0); N7 control failures 19 of 20
+== T2: R552aq (3) stopped Hellinger chain rule, constant 10
+  family (a) random max ratio 1.4810
+  family (b) rare jump max ratio 1.5811
+  C3 violations 0; maximal h^2 / sum E_P h^2 found 1.6939
+== T3: R552aq (5) delta^2 <= 200 J on hidden-variable models (12 observed sites)
+  H1 J=0.4 p=0.1   H=0 delta=5.1879e-2 J=2.6943e-3 delta^2/J=0.999
+  H1 J=0.4 p=0.1   H=1 delta=7.9273e-3 J=1.0906e-4 delta^2/J=0.576
+  H1 J=0.4 p=0.1   H=2 delta=9.5972e-4 J=2.4149e-6 delta^2/J=0.381
+  H3 J=0.4 p=0.1   H=0 delta=3.0879e-1 J=7.3406e-2 delta^2/J=1.299
+  H3 J=0.4 p=0.1   H=1 delta=1.1521e-1 J=2.3959e-2 delta^2/J=0.554
+  H3 J=0.4 p=0.1   H=2 delta=6.2877e-2 J=1.1680e-2 delta^2/J=0.338
+  H1 J=0.4 p=0.3   H=0 delta=1.0625e-2 J=9.4612e-5 delta^2/J=1.193
+  H1 J=0.4 p=0.3   H=1 delta=2.6291e-3 J=6.4830e-6 delta^2/J=1.066
+  H1 J=0.4 p=0.3   H=2 delta=6.2224e-4 J=4.2632e-7 delta^2/J=0.908
+  H3 J=0.4 p=0.3   H=0 delta=1.0609e-1 J=1.2101e-2 delta^2/J=0.930
+  H3 J=0.4 p=0.3   H=1 delta=7.5271e-2 J=7.6990e-3 delta^2/J=0.736
+  H3 J=0.4 p=0.3   H=2 delta=5.5737e-2 J=5.0312e-3 delta^2/J=0.617
+  H1 J=1 p=0.1     H=0 delta=1.2016e-2 J=6.2170e-4 delta^2/J=0.232
+  H1 J=1 p=0.1     H=1 delta=4.2192e-3 J=1.9159e-4 delta^2/J=0.093
+  H1 J=1 p=0.1     H=2 delta=1.1569e-3 J=3.2427e-5 delta^2/J=0.041
+  H3 J=1 p=0.1     H=0 delta=3.8940e-1 J=1.2231e-1 delta^2/J=1.240
+  H3 J=1 p=0.1     H=1 delta=9.2822e-2 J=2.9557e-2 delta^2/J=0.291
+  H3 J=1 p=0.1     H=2 delta=3.0921e-2 J=9.2095e-3 delta^2/J=0.104
+  H1 J=1 p=0.3     H=0 delta=2.4120e-3 J=6.8207e-6 delta^2/J=0.853
+  H1 J=1 p=0.3     H=1 delta=9.4790e-4 J=1.4247e-6 delta^2/J=0.631
+  H1 J=1 p=0.3     H=2 delta=3.5545e-4 J=2.9656e-7 delta^2/J=0.426
+  H3 J=1 p=0.3     H=0 delta=1.5333e-1 J=2.4958e-2 delta^2/J=0.942
+  H3 J=1 p=0.3     H=1 delta=1.0427e-1 J=1.5868e-2 delta^2/J=0.685
+  H3 J=1 p=0.3     H=2 delta=7.2296e-2 J=9.9693e-3 delta^2/J=0.524
+  H2 p=0.1         H=0 delta=3.9929e-1 J=1.3220e-1 delta^2/J=1.206
+  H2 p=0.1         H=1 delta=8.7326e-2 J=3.1485e-2 delta^2/J=0.242
+  H2 p=0.1         H=2 delta=2.4857e-2 J=9.0732e-3 delta^2/J=0.068
+  H2 p=0.3         H=0 delta=1.6048e-1 J=2.7403e-2 delta^2/J=0.940
+  H2 p=0.3         H=1 delta=1.0832e-1 J=1.7475e-2 delta^2/J=0.671
+  H2 p=0.3         H=2 delta=7.4314e-2 J=1.0945e-2 delta^2/J=0.505
+  C5 maximal delta^2/J = 1.299
+== T4 diagnostic (addendum 1)
+  mu(sigma_*) = mu_*       max rel 2.044e-13; at worst: err/scale 2.310e-16, ref/scale 1.130e-3 -> within tolerance
+  balance at sigma_*       max rel 2.958e-13; at worst: err/scale 1.863e-16, ref/scale 6.299e-4 -> within tolerance
+  gamma_* = Q sigma_*/4    max rel 4.253e-16; at worst: err/scale 4.253e-16, ref/scale 1.000e0 -> within tolerance
+  two rates equal          max rel 3.186e-12; at worst: err/scale 7.972e-17, ref/scale 2.502e-5 -> rounding (cancellation)
+  (8)/(-t) = (9)           max rel 8.989e-13; at worst: err/scale 1.904e-16, ref/scale 2.118e-4 -> within tolerance

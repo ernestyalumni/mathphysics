@@ -764,6 +764,54 @@ fn t4(rng: &mut Rng) -> bool {
     ok
 }
 
+/// Addendum 1 diagnostic: same parameter draws as t4, per-identity errors.
+fn t4_diag(rng: &mut Rng) {
+    println!("== T4 diagnostic (addendum 1)");
+    let names = ["mu(sigma_*) = mu_*", "balance at sigma_*", "gamma_* = Q sigma_*/4", "two rates equal", "(8)/(-t) = (9)"];
+    // (max rel err, err/scale at worst, ref/scale at worst)
+    let mut worst = [(0.0f64, 0.0f64, 0.0f64); 5];
+    let mut upd = |k: usize, diff: f64, reference: f64, scale: f64, w: &mut [(f64, f64, f64); 5]| {
+        let rel = (diff / reference.abs().max(1e-12)).abs();
+        if rel > w[k].0 {
+            w[k] = (rel, (diff / scale).abs(), (reference / scale).abs());
+        }
+    };
+    for _ in 0..10000 {
+        let eta = 0.05 + 2.0 * rng.unif();
+        let t = 0.1 + 3.0 * rng.unif();
+        let ell = 0.2 + 5.0 * rng.unif();
+        let om = 0.01 + 2.0 * rng.unif();
+        let q = 20.0 * rng.unif();
+        let d = 0.5 + 10.0 * rng.unif();
+        let a = 0.5 + 200.0 * rng.unif();
+        let ss = 2.0 * eta * t / (ell * (om + q));
+        let mus = eta * om * t / (ell * (om + q));
+        let gas = eta * q * t / (2.0 * ell * (om + q));
+        let e1 = om * ss / 2.0;
+        let e2 = eta * t / ell - q * ss / 2.0;
+        upd(0, e1.min(e2) - mus, mus, mus.max(e1).max(eta * t / ell), &mut worst);
+        upd(1, e1 - e2, mus, e1.max(eta * t / ell).max(q * ss / 2.0), &mut worst);
+        if q > 0.0 {
+            upd(2, q * ss / 4.0 - gas, gas, gas, &mut worst);
+        }
+        let lam = a / (4.0 * (mus + gas));
+        let r1 = -mus + d / lam;
+        let r2 = gas + (d - a / 4.0) / lam;
+        upd(3, r1 - r2, r1.abs().max(1e-12), mus.max(d / lam).max(gas).max((a / 4.0) / lam), &mut worst);
+        let exp8 = -mus + 4.0 * d / a * (mus + gas);
+        let rate9 = eta * om / (ell * (om + q)) * (1.0 - 4.0 * d / a * (1.0 + q / (2.0 * om)));
+        let scale9 = (eta * om / (ell * (om + q))) * (1.0f64).max(4.0 * d / a * (1.0 + q / (2.0 * om)));
+        upd(4, -exp8 / t - rate9, rate9.abs().max(1e-12), scale9, &mut worst);
+        // the draws of t4 are consumed identically: t4 draws 7 numbers per set
+    }
+    for k in 0..5 {
+        let (rel, es, rs) = worst[k];
+        let cancel = rs < 1e-3;
+        let verdict = if rel <= 1e-12 { "within tolerance" } else if cancel && es < 1e-14 { "rounding (cancellation)" } else { "FINDING" };
+        println!("  {:<24} max rel {:.3e}; at worst: err/scale {:.3e}, ref/scale {:.3e} -> {}", names[k], rel, es, rs, verdict);
+    }
+}
+
 // ---------------------------------------------------------------- T5
 fn kl_cond_stats(law: &[f64], vset: &[usize], cset: &[usize], dset: &[usize]) -> (f64, f64) {
     // returns (delta = E TV(nu(V|C,D), nu(V|C)), I(V;D|C))
@@ -874,6 +922,14 @@ fn t5() -> bool {
 
 fn main() {
     let mut rng = Rng(0x5EED_5520_u64);
+    if std::env::args().nth(1).as_deref() == Some("t4diag") {
+        // replay T1-T3 so that the generator state equals that of run 1 at T4
+        let _ = t1(&mut rng);
+        let _ = t2(&mut rng);
+        let _ = t3();
+        t4_diag(&mut rng);
+        return;
+    }
     let r1 = t1(&mut rng);
     let r2 = t2(&mut rng);
     let r3 = t3();
