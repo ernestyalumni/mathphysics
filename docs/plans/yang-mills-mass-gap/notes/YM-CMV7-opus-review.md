@@ -123,9 +123,21 @@ a_i >= 1, and eta_n <= eta_{c,k_0} + sum_i (eta_{p,i} + 3 Delta_i).
   observation and every noncommon constraint lies in the infected set; the protected hidden values are
   then coupled identically, which is simpler than an output target; a failure is a seed path of length
   at least c b/ell from one of exp(O(s)) start tiles on either boundary. I find no gap, but this is a
-  new lemma, not the statement of LEM8za (1). CMV7 says the use is "sufficient"; CMV7b says the proof
-  is "identical". It should be stated once as a lemma with the start-tile count exp(O(s)) and the two
-  boundary components, and reviewed as such.
+  new lemma, not the statement of LEM8za (1). CMV7 Section 4 calls the use "sufficient". (CMV7b
+  Section 1, by contrast, protects an *inner* fine support with infection from outside Omega_0; that
+  is the original LEM8za geometry with a hidden instead of an output target, and is covered.) The
+  annular version should be stated once as a lemma and reviewed as such. A statement that I believe
+  holds under the LEM8za hypotheses:
+
+  *Lemma (two-source reveal).* Let I contain Omega with a collar of the full read radius, let W be
+  the changed coarse region inside Omega, and let B be a set of hidden coordinates with tile distance
+  at least m = ceil(c b/ell) from W and from the complement of Omega. Draw A, A' conditionally
+  independent given the common observations C. Then the mean TV between the laws of B given (A, C)
+  and given (A', C) is at most C epsilon_a + C N_0 (2 D_0)^m exp[-c min(r_beta, log(1/epsilon_c)) m],
+  where N_0 counts the tiles adjacent to the boundary of W or of Omega. Proof: LEM8za Sections 3–4
+  with initial infected set (neighborhood of W) union (complement of Omega), protected set the
+  neighborhood of B, success a common-good band around each infected component, and the failure
+  path count started from N_0 tiles.
 
 ### 3.3 Posterior bisection (CMV6a, checked)
 
