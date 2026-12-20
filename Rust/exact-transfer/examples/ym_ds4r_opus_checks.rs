@@ -492,22 +492,51 @@ struct Quad {
     w: Vec<f64>,
 }
 
+/// Gauss-Legendre nodes and weights on [-1,1] (Newton iteration on P_n).
+fn gauss_legendre(n: usize) -> Vec<(f64, f64)> {
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        let mut x = (PI * (i as f64 + 0.75) / (n as f64 + 0.5)).cos();
+        let mut dp = 1.0;
+        for _ in 0..100 {
+            let mut p0 = 1.0f64;
+            let mut p1 = x;
+            for k in 2..=n {
+                let kf = k as f64;
+                let p2 = ((2.0 * kf - 1.0) * x * p1 - (kf - 1.0) * p0) / kf;
+                p0 = p1;
+                p1 = p2;
+            }
+            dp = n as f64 * (x * p1 - p0) / (x * x - 1.0);
+            let dx = p1 / dp;
+            x -= dx;
+            if dx.abs() < 1e-16 {
+                break;
+            }
+        }
+        out.push((x, 2.0 / ((1.0 - x * x) * dp * dp)));
+    }
+    out
+}
+
+/// Midpoint in psi (weight sin^2 psi) and phi; Gauss-Legendre in w = cos(theta).
 fn build_quad(np: usize, nt: usize, nf: usize) -> Quad {
     let mut pts = Vec::with_capacity(np * nt * nf);
     let mut w = Vec::with_capacity(np * nt * nf);
+    let gl = gauss_legendre(nt);
     for i in 0..np {
         let psi = (i as f64 + 0.5) * PI / np as f64;
-        for j in 0..nt {
-            let th = (j as f64 + 0.5) * PI / nt as f64;
+        for &(ct, wt) in &gl {
+            let st = (1.0 - ct * ct).sqrt();
             for k in 0..nf {
                 let ph = (k as f64 + 0.5) * 2.0 * PI / nf as f64;
                 pts.push([
                     psi.cos(),
-                    psi.sin() * th.cos(),
-                    psi.sin() * th.sin() * ph.cos(),
-                    psi.sin() * th.sin() * ph.sin(),
+                    psi.sin() * ct,
+                    psi.sin() * st * ph.cos(),
+                    psi.sin() * st * ph.sin(),
                 ]);
-                w.push(psi.sin().powi(2) * th.sin());
+                w.push(psi.sin().powi(2) * wt);
             }
         }
     }
@@ -592,7 +621,7 @@ fn check_f(c32: &Coeffs, c37: &Coeffs, rng: &mut Rng) -> bool {
     // Self-test: uniform law has covariance I/4.
     let uni = one_site(&q, 0.0, &[0.0; 4], &[[0.0; 4]]);
     println!("F self-test uniform max eigenvalue of Cov(x) = {:.15} (exact 0.25)", uni.f1);
-    let mut ok = (uni.f1 - 0.25).abs() < 1e-10;
+    let mut ok = (uni.f1 - 0.25).abs() < 1e-12;
     let e = [
         [1.0, 0.0, 0.0, 0.0],
         [0.0, 1.0, 0.0, 0.0],
