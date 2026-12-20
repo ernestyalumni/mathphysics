@@ -8,7 +8,7 @@ The original finite bounds and numerical results are program
 research records, not newly attributed literature theorems.
 
 - Half-period identity: R24 on master, R428b e1eb28cf
-  (YM-R428b-fixed-basis.md), and N23 at 1e75f050a.
+  (YM-R428b-fixed-basis.md), and N23 at 2e2a2ba4b.
   In the Grok draft an incorrect qualification on the small-cost
   implication was removed: the exact inequality
   log(1+s_n) <= kappa directly bounds the excited sum.
@@ -16,7 +16,7 @@ research records, not newly attributed literature theorems.
   the signed finite degree-one extension e1eb28cf. The collapse
   argument in the latter remains a candidate general claim;
   the manuscript uses only its elementary conditional rank inequality.
-- N23 final note and reviewed reductions at 1e75f050a. The
+- N23 final note and reviewed reductions at 2e2a2ba4b. The
   Ising scale thresholds, finite O(2) results and defective
   fixed-chi O(3) convergence verdict are distinct results.
   Clarify that exact double degeneracy is a sufficient
@@ -90,7 +90,7 @@ packet numbers as its primary narrative.
   The independent reader's note explicitly requires comparison with
   the producer. This is a conditional finite result only.
 - Two-ancestor variance identity: YM-N35-conditional-angle-tensor-certificate.md
-  on master, e182cd11d, and audit d88235653; N35C independent Opus review
+  on master, ea6ba8fc7, and audit 08303529d; N35C independent Opus review
   is a separate branch. Use actual terminal and predecessor marginals,
   same periodic return, and the constant eigenvalue.
 - N38/N38e: 8ce364f6d and 595e539cb, all spins on one fixed open
@@ -116,7 +116,7 @@ packet numbers as its primary narrative.
   The six-link residual outside separate corner invariant algebras
   is the relevant gluing counterexample. The paper's separate
   analytic cross-family review remains outstanding.
-- Physical block estimates: R552bi fcfc36dee, R552ir 56610ff73,
+- Physical block estimates: R552bi 034738b62, R552ir 56610ff73,
   R552opt 7a52c28b9; the last two await another-family proof
   review. The seam variance claim is retained only for each fixed
   mass (the original uniform-in-mass lower claim is false).
