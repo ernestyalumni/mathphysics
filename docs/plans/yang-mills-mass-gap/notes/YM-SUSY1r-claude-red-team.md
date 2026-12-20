@@ -11,7 +11,7 @@ measurement, no Lean run, no device.
 
 ## Result
 
-1. The super-Yang–Mills claim (1.3) is correctly stated as conditional. Its reduction from (6.5), (7.3), (7.4) to (1.3) holds; its supersymmetric hypotheses are S1–S9 of Evidence §2 (decisive: \(c_X\ne0\), the same-\(q\) identities (4.3)–(4.4) and (4.6) with \(\xi\ne0\), simple root (5.8), the charge bound (3.2)).
+1. The super-Yang–Mills claim (1.3) is correctly stated as conditional. Its reduction from (6.5), (7.3), (7.4) to (1.3) holds; its supersymmetric hypotheses are S1–S9 of Evidence §2 (decisive: \(c_X\ne0\), the same-\(q\) identities (4.3)–(4.4) and (4.6) with \(\xi\ne0\), simple root (5.8), the charge bound (3.2)). A gapless product of SYM with free \(U(1)\) SYM satisfies S1–S4, S6, S7 but violates S8, hence (4.4). The curl identity, justified by an operator count in A.4, is where massless sectors are excluded.
 2. **E.1** (\(J=0\), \(T\) symmetric, conserved, not traceless) gives \(i[L_R(a),A]=a^\mu\partial_\mu A\) under (T1)–(T3). \(\Pi\) is pairing-symmetric with \(\Pi C=C\), and \(D=\Pi\partial T\) is blind to the trace and to improvement terms. **SOUND AS CONDITIONAL.**
 3. **E.2**: every exponent is reproduced (minimal \(N=50\) for the paper's ansatz; its \(N>55\) suffices). Under (T1)–(T3), (P) and (7.4), gap \(\Leftrightarrow B(E)=o(E^5)\). **SOUND AS CONDITIONAL.**
 4. **Section 7**: **SOUND AS CONDITIONAL**, given (6.5) and Appendix D (Sections 5–6 and Appendices A–C not audited).
@@ -21,7 +21,7 @@ measurement, no Lean run, no device.
 
 ## Labels
 
-- Item 1, the claim is conditional and the reduction from (6.5), (7.3), (7.4) to (1.3) holds: **conjectured** (paper argument followed step by step; natural-language). The list S1–S9: **source-claims** with locations read.
+- Item 1, the claim is conditional and the reduction from (6.5), (7.3), (7.4) to (1.3) holds: **conjectured** (paper argument followed step by step; natural-language). The list S1–S9: **source-claims** with locations read. The decoupled-product comparator and the role of S5/S8: **conjectured** (the vanishing of \(\mathcal X\) for the free factor is from memory, unverified).
 - Item 2, the algebraic identities (\(\Pi^2=\Pi\), rank 16, pairing symmetry, \(\Pi C=C\), (E.2), supports, homogeneity, future limit, blindness to trace and improvement): **reproduced** (exact rational and polynomial arithmetic, `susy1r_checks.rs` Parts A–B). The operator statement (7.2) for a pure theory under (T1)–(T3): **conjectured**.
 - Item 3, exponent arithmetic: **reproduced** (Part E). The equivalence gap \(\Leftrightarrow\) (N1 and N2): **conjectured**.
 - Item 4: **conjectured** (dependence on Sections 5–6 and Appendices A–C is **source-claims**, not checked).
@@ -69,6 +69,32 @@ Supersymmetric hypotheses:
 - S7. Simple root: \(f'(v)=hv^{h-1}\ne0\), giving the invertible coefficient \(L_w(k)\) near \(k=0\) in (5.7)–(5.8), p. 13 ("a multiple root would defeat this argument").
 - S8. The rotation Ward identity on local \(q\)-cohomology (B.1, p. 22).
 - S9. Locality of supervariations of smoothed bounded operators (D.2, p. 28, "domain point").
+
+Which hypotheses carry the infrared content: a decoupled-product
+comparator. Take simple-\(G\) SYM tensored with a decoupled free
+\(U(1)\) vector multiplet (free photon and photino). The free factor
+is superconformal, so its \(\mathcal X\) vanishes (from memory,
+unverified). Then \(\mathcal X=c_XS\) with the same \(c_X\ne0\), the
+descent \(qq'J=-2c_X\partial S\) holds for the total current, and the
+operator identity (4.6) of the SYM factor holds unchanged in the
+product, with a simple root. Thus S1–S4, S6 and S7 hold. Yet the
+product is gapless, with a massless photon and photino. It violates
+S8: the photino \(\lambda_\alpha\) is gauge invariant, \(q\)-closed
+(\(\mathcal W_\alpha\) is chiral) and not \(q\)-exact among gauge-invariant
+operators, since there is no gauge-invariant local operator of
+dimension one. Left rotations move it inside its doublet, so they
+do not act trivially on \(q\)-cohomology. B.1 derives S8 from the
+\(q\)-exactness of a curl \(\widetilde C=p^\alpha\widetilde a_\alpha\) of the same
+type as (4.4) (p. 22, "Since \(\widetilde C\) is \(q\)-exact"). A curl
+identity of the type (4.4) must therefore fail for the total supercurrent,
+and it does on the argument of A.4 (pp. 20–21). That argument counts
+the closed left scalars of weight \(3/2\) and dimension at most
+\(9/2\) as "just the line of \(C\)", a count specific to the field
+content of simple-\(G\) SYM. In the product there is a second line
+from the free summand. Conclusion: besides \(\xi\ne0\), the curl
+identity S5, with its consequence S8, is where the paper excludes
+decoupled massless sectors. Its justification is an operator count,
+not a general principle (**conjectured**).
 
 Where they enter Section 7 and Appendices D–E: (6.5) uses S1–S8; (7.4) follows from (6.5) by dyadic summation; (7.3) uses (6.5), the strict timelike estimate of C.2, the null-cone argument of D.1, the identification S3 and the lift of D.3, whose input (D.4) uses S2 and S9. E.1 uses only G1–G4 (with \(J\ne0\) it also needs S3 for the definition of \(D\), but no conservation of \(J\)). E.2 uses only (7.2)–(7.5), G2 and the bound \(B(E)=O(E^5)\) of (D.3).
 
@@ -284,6 +310,7 @@ resident memory a few megabytes. rustc 1.97.1.
 
 - Section 2 was not read beyond 2.5. Sections 4–6 and Appendices A–C were read but not audited. The derivation of (6.5) from S1–S9, including the boost estimates (6.1)–(6.2), the finite-part argument for (5.4), the key identity (5.7) and the gradient removal of C.3, is **not audited**. The conditional claim is confirmed only as far as the reduction (6.5), (7.3), (7.4) \(\Rightarrow\) (1.3).
 - The supersymmetric component identities (D.1)–(D.2), including the value of \(c\) and the reality of \(\kappa\), were not recomputed.
+- The operator count of A.4 for simple-\(G\) SYM (the closed left scalars of weight \(3/2\) up to dimension \(9/2\)) and the free-symbol computation that follows it were not re-derived. The decoupled-product comparator shows only that this count is load-bearing.
 - The domain argument of D.2 (unitary group generated by \(T_0=i\Gamma Y\)) and the density argument of D.3 were followed, not checked in detail.
 - The free-field bound \(\lVert(D)_{\le\tau}\rVert_E\le CE\tau^4\) is a paper derivation without explicit constants. The free \(U(1)\) super-Yang–Mills facts are from memory.
 - The November stress tensor (M1) was not opened in the source; only the YM-O10 record was read.
