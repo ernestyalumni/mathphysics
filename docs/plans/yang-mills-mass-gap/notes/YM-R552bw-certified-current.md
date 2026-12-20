@@ -220,6 +220,24 @@ may be large compared to a feasible tensor dimension.
 
 ### 4. Scope and checks
 
+Section 3 is an existence result for a finite dictionary
+at one regulator. Its explicit error is the Poisson tail
+above degree \(d\) at mean \(\lambda=2\beta M_s\).
+For fixed \(d\) this tail tends to one as
+\(\lambda\to\infty\). More generally even
+\(d\le(1-\epsilon)\lambda\) with fixed \(\epsilon>0\)
+gives lower bound \(1-1/(\epsilon^2\lambda)\) by
+Chebyshev's inequality. On a fixed physical cubic slice
+the link count grows as the inverse mesh cubed.
+For example side four gives \(M_s=3\cdot4^3=192\),
+hence \(\lambda=960\) at \(\beta=2.5\).
+The degree cost is already on the order of a thousand
+before counting basis functions. Both marginal multipliers
+also require the full outer legs. This estimate supplies
+no feasible contraction or fixed-degree cutoff certificate.
+The direct current tests in Sections 1–2 are independent
+of this dictionary choice and still need a cost bound.
+
 This is a sufficient finite test. It would pay R552bs (2)
 if (5) were below a common \(\rho<1/2\) except on sets
 of actual pins of vanishing mass at each fixed period,

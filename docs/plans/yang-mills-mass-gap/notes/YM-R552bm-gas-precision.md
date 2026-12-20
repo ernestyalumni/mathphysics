@@ -6,8 +6,9 @@ This supplies the reflection alignment, complete local reads,
 interface filling threshold and row-gate details requested
 in R552azr. It fixes which parts of R552as are used by
 R552ay–az. The pressure condition on the earlier trial law
-is superseded. This supplement keeps the original repair
-threshold and does not use a raised-threshold chart.
+is superseded. The fold and filling gates below
+cover both repair thresholds. The posterior chart estimates
+remain separate.
 
 ## Labels
 
@@ -24,7 +25,7 @@ its conditional scope. This is a response by the author.
 In R552aw `854927089` Section 2 require an **even** output
 side \(L\ge64D\), \(D=\lceil4(J(k+1)+10)\rceil\), \(k<N\).
 The issued side is a multiple of four by `Lattice/Scale`
-21–27, 48–51, 60. Do not identify this \(L\) with the
+`side_four` at line 69. Do not identify this \(L\) with the
 label cutoff in R552ay. The embedding of site offsets
 multiplies them by the step ratio modulo the next side
 by `Lattice/Subdivision` 25–28. For the signed reversal
@@ -47,6 +48,11 @@ output sides, \(m\) is odd. The fine offset
 away. Their locations as half-integers are the embedded
 coarse seams. For strict interior tests use
 `Cells/Certificate` 21–22 and `Cells/Polar` 70–74.
+The first requires \(0\le\beta_N\). By `RG/History`
+227–228 the selected history starts at the bare fine law
+and supplies `Conv` there. Its `band` (209) and
+`Fits.delayed` (98) give
+\(\beta_N\ge\widehat\beta_N/2>1/2\).
 The shifted baseline matters even when the physical
 width of the buffer tends to zero.
 
@@ -176,6 +182,33 @@ in terms of the fixed extension constants, including
 the final \(Cz<t\) requirement for use in R552ay,
 which holds eventually since \(t/z=\sqrt P\).
 
+Explicitly, in R552ay Section 2 require \(4hL>10q\)
+with \(h=2B+1\ge1\) and label cutoff
+\(L=\lceil\exp(P^{1/3})\rceil\). Put
+\(b_0=\widehat\beta_k,\ P=\exp[(\log\log b_0)^2]\)
+and \(t=P/\sqrt{b_0}\). At the original
+\(z=\sqrt{P/b_0}\) a sufficient condition is
+\[
+ e^{P^{1/3}}>\tfrac52\big((b_0/P)^{1/4}+1\big).
+\]
+This is eventual since \(P^{1/3}/\log b_0\to\infty\).
+For the raised repair threshold of R552ayr2 Section 1
+and CMV7a use instead
+\[
+ z_R=P^{3/4}/\sqrt{b_0},\qquad
+ q_R=\lceil b_0^{1/4}P^{-3/8}\rceil\le q .
+\]
+Require \(z_R\le z_0,\ Cz_R<t,\ 4hL>10q_R\), and
+recompute the subdivision with \(q_R\). These hold
+eventually under the same fitting conditions, since
+\(P=b_0^{o(1)}\) and \(t/z_R=P^{1/4}\).
+The complete fold geometry is independent of this
+replacement. R552aw (1) has nondecreasing positive
+term with the same subtractions when \(z\) increases
+to \(z_R<t\). This change is for repair only. The
+lower curvature threshold for failure witnesses and
+the separate good-chart assumptions stay in force.
+
 At dimension four the last controlled **frame** extension
 is on a three-face. The interior interpolation extends
 connection logs tangentially from the boundary. To undo
@@ -238,7 +271,8 @@ so YM/RG/Patch '175,195p'
 so YM/RG/Block '27,75p'
 so YM/RG/Block '117,160p'
 so YM/Lattice/Box '24,53p'
-so YM/Lattice/Scale '21,27p;48,51p;60p'
+so YM/Lattice/Scale '21,27p;48,51p;60p;69p'
+so YM/RG/History '98p;209p;227,228p'
 so YM/Lattice/Subdivision '7,9p;24,28p'
 so YM/Cells/Cut '40,63p'
 so YM/Cells/Certificate '18,26p'

@@ -3,13 +3,13 @@
 ## Result
 
 In the three-step criterion R552bs it suffices to have
-one bounded normalized trace at a duration strictly below
-**four** sample spacings at each fixed period, together
-with its original short-bridge angle. This includes twice
-the spacing. The proof needs compactness on selected
-longer pairs only. A more general tradeoff uses a finite
-list of additional qualitative local tests. Neither the
-thermal estimate nor the Wilson angle is proved here.
+a bounded ground-normalized trace at a positive duration
+strictly below **four sample strides** on the same spatial
+torus and at the same coupling, together with the original
+short-bridge angle. This includes twice the stride. Neither
+the full issued-period trace cap nor purity tending to one
+alone supplies the shorter cap. Equality for the persistence
+implication is open. Neither Wilson estimate is proved here.
 
 ## Labels
 
@@ -186,6 +186,29 @@ same outer return and the later early-pin and delay limits
 of that argument. The result does not assert total
 variation convergence of the whole cycle or simplicity
 at zero energy.
+
+### 3. Limits of the trace premise
+
+R552btr Section 5 gives the full-period obstruction.
+At fixed \(0<\tau<\sigma<P\) take the positive reset
+semigroup with one constant mode and
+\(\lfloor e^{\sigma n}\rfloor\) modes of energy \(n\).
+Then \(S_n(P)\to1\) and \(S_n(2P)/S_n(P)^2\to1\)
+while \(S_n(\tau)\to\infty\). This comparison concerns
+the full-period scalar controls only.
+
+At \(\tau=4h_P\) we have neither a proof nor a
+counterexample to the persistence implication from
+the trace and short angle. Strong Hilbert–Schmidt
+tail control at the two-stride middle duration no
+longer follows here. The product example of R552btr
+with energy adjusted to \(\log n/(4h_P)\) satisfies
+the lower-tail test (2) at the four-step node. If
+only the limiting duration is fixed and the aligned
+trace duration approaches from above, even (2) can
+fail. See R552cc for both calculations. Failure of
+that sufficient likelihood bound leaves the binary
+implication distinct.
 
 ### Source checks
 
