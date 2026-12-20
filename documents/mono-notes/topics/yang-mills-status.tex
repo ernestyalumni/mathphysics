@@ -3,7 +3,7 @@
 \section*{Yang--Mills: state of the problem}
 \addcontentsline{toc}{section}{Yang--Mills: state of the problem}
 \label{ym:sec:status}
-\textit{Construction assessment as of 23 November 2026; finite-torus results updated 28 November 2026 (UTC).}
+\textit{Construction and mass-gap research checkpoint, 20 December 2026 (UTC). Earlier lattice measurements retain their original dates.}
 
 \paragraph{The mathematical target.}
 For every compact simple gauge group, the Jaffe--Witten problem asks for a
@@ -21,9 +21,19 @@ nor independence of the extracted infinite-volume limit. Uniqueness of the
 vacuum within a selected reconstructed phase does not establish uniqueness
 of the theory obtained by extraction. The October checks also do not
 establish agreement with perturbation theory to all orders
-\cite{YMCheckScope2026}. The group's current listing marks the submissions
-of 4 November and 15 November as work in progress; listing a submission is
-not an assessment of its claims \cite{YMGroupCurrent2026}.
+\cite{YMCheckScope2026}. The listing consulted on 16 November marked the submissions
+of 4 November and 15 November as work in progress \cite{YMGroupCurrent2026}.
+
+\paragraph{The November construction.}
+The second release, received on 4 November and published on
+25 November, states \texttt{jointExistence} and
+\texttt{perturbativeMatching} \cite{OpenAIYMNovember2026}.
+Its source provides a conserved stress tensor and operator
+Ward identities in each reconstructed phase, as well as matching to a
+prescribed perturbative reference. The assessment distinguishes that
+reference from complete human verification against conventional
+Yang--Mills perturbation theory. A positive mass gap and uniqueness
+across infinite-volume limits remain open.
 
 \paragraph{The conditional route developed here.}
 Section~\ref{ym:sec:lattice} develops the finite-torus defect and center-twist
@@ -94,6 +104,158 @@ These are finite numerical checks, not estimates in the proof.
  (Section~\ref{ym:num-topology}). This is an association, not an order
  parameter.
 \end{itemize}
+
+\paragraph{Progress through 20 December.}
+There are now three complementary infrared approaches.
+\begin{enumerate}
+\item The short-side trace cost \(\kappa\) remains an explicit
+finite-size route. Finite measurements and conditional lower-bound
+witnesses exclude particular proposed seeds. The independent reduction
+of the six sealed spectral-witness points reports, conditional on its
+simultaneous empirical interval event and the stated transfer assumptions,
+an exclusion of \(\kappa_6\le 1/80\) at \(\beta=2.3235\) on
+the \(6\times 12^3\) comparison; the secondary adaptive witness also
+excludes \(\kappa_6\le 1/45\). The blind-reducer comparison and
+statistical scope are separate obligations. The empirical event has
+no asserted coverage probability. A cutoff-uniform upper seed bound
+at an appropriate physical scale is still needed.
+\item The conditional variance comparison in
+Section~\ref{ym:tn-progress-conditional-angle} translates a proposed
+spectral bound into finite positive transfer kernels with actual
+conditional marginals. The complete 47-state degree-two physical
+basis has an exact directed weighted Gram calculation. On the
+three-face open spatial \(SU(2)\) corner, the proposed ordinary-Wilson
+one-step comparison has passed an all-configuration arithmetic
+certificate at temporal coupling \(2.3898\) and spatial coupling \(1\).
+The proof uses the entire electric spectrum with a bounded omitted
+tail. Its analytic premises still require independent review. The
+same all-configuration test is unresolved at equal couplings
+\(2.3898\). A separate candidate bound for growing spatial tori
+works at very weak magnetic coupling. The physical-scale,
+cutoff-uniform comparison at tuned isotropic couplings is open.
+\item The reconstructed stress tensor offers a second type of
+spectral test. Its necessary energy-domain and low-energy
+estimates are described below. This route is conditional, and is
+independent of the finite tensor calculations.
+\end{enumerate}
+
+\paragraph{A physical-size conditional variance criterion.}
+The induced-law approach uses the conditional expectation \(P_i\)
+given all variables outside an overlapping physical block \(V_i\).
+In a finite region set \(Q_i=1-P_i\) and \(A=\sum_i Q_i\).
+A local-to-global argument seeks a bound
+\[
+ \|Au\|^2\ge \lambda\langle u,Au\rangle
+             -\epsilon\operatorname{osc}(u)^2,
+ \qquad \lambda>0 ,
+\]
+where \(\operatorname{osc}(u)\) is the range of a bounded test.
+The errors must vanish in the ordered returns of the actual
+induced measure. The resulting rate argument also needs control
+of residual variance on growing free boxes with subexponential
+constants. In the original Wilson slice approach a different
+conditional-angle test and a qualitative persistence or thermal
+compactness estimate serve the corresponding purposes. A recent
+candidate reduction replaces the conditional sign by signed power
+traces of the true pinned conditional operator. It keeps both
+outer pins and pays the possible deletion of rare inner
+configurations. Under an eventual normalized thermal trace bound
+at a time strictly below three sample strides, a new paper
+estimate at each fixed physical period gives a mean
+power-approximation error of order
+\(\log r/r\) for power \(r\). The actual signed inequality and
+the persistence or thermal trace bound remain the open inputs;
+the latest approximation argument awaits independent review.
+
+There is a useful obstruction to using full conditional updates of
+\emph{disjoint} physical blocks. In the fixed-mass Gaussian control,
+a smeared field on a seam between the blocks has a conditional
+fluctuation energy of order \(a\), where \(a\) is the mesh, and
+a positive limiting variance. This suggests a vanishing disjoint
+block constant even for a massive field. Gaussian numerical
+controls support the phenomenon. The lower variance constant can
+depend on the fixed mass. The analogous estimate for the induced
+Yang--Mills law remains a research question. Overlapping or
+shift-averaged physical updates are intended to remove this
+geometric obstruction.
+
+A proposed improved overlapping-block criterion uses the full
+four-by-four-by-four-by-four block-index patch gate \(g_4\)
+and two-block gates \(g^{(3)},g^{(4)}\) for diagonal offsets
+in three or four coordinates. A gate is a lower bound on the
+corresponding conditional variance form in its specified region.
+Writing \(\delta_j=1-g^{(j)}\), the proposed sufficient margin is
+\[
+ \Lambda=\frac{32}{21}g_4-\frac23
+              -16\delta_3-6\delta_4>0 .
+\]
+The coefficient identity has an exact arithmetic check and the
+paper implication awaits independent review. A massive Gaussian
+control passed at a coarse resolution and failed after refinement
+at the same mass times physical block length \(m\ell=4\).
+This shows why a coarse finite test alone is insufficient for
+the needed continuum bound. The next tests track this margin as
+the mesh decreases at fixed physical block size.
+
+\paragraph{The stress-tensor alternative.}
+The conditional argument of Xu concerns \(\mathcal N=1\)
+super Yang--Mills, including a chiral-ring relation and
+supersymmetric operator identities \cite{Xu2026StressGap}.
+For the pure theory, the relevant part of the translation test
+can be studied using the trace-free hook projection
+\[
+ \mathcal D_{\alpha\beta\gamma}=
+ \Pi_{\rm hook}\,\partial_{[\alpha}T_{\beta]\gamma}.
+\]
+A source reading of the November construction identifies
+\texttt{ContinuedStress.implements}, which provides the
+operator commutator implementing translations on compact
+smeared field words in each issued phase. If \(Q\) is the
+local stress charge for an infinitesimal translation \(t\),
+its action on a single test function \(f\) is
+\[
+ i[Q,\Phi(f)]=\Phi(-t^\mu\partial_\mu f).
+\]
+The cyclic word domain is a smooth energy graph core by a
+paper argument. Promotion to the full smooth energy domain
+requires compatible polynomial energy-compressed field bounds.
+
+Let \(P_E\) be the spectral projection of \(H\) onto \([0,E]\).
+The proposed pure-theory Ward bootstrap requires all-state
+estimates, with a compatible field domain and polynomial
+large-energy bounds. For
+\(B(E)=\max_I\|P_E\mathcal D_I P_E\|\) the proposed
+entry and soft-transfer conditions are
+\begin{align*}
+ \liminf_{E\downarrow0} B(E)/E^5&=0,\\
+ \|P_E(\mathcal D_I)_{\le\tau}P_E\|
+ &\le C E^{5-\alpha}\tau^\alpha,
+ \qquad 0<\tau\le E,\quad\alpha>1 .
+\end{align*}
+The subscript denotes smooth localization of momentum transfer.
+The conditional bootstrap uses the genuine translation charge.
+In the positive Lorentz-covariant spin-two vacuum spectral
+representation of \(T\), an analogous vacuum strictness
+condition is \(\rho_2((0,u])=o(u)\), with the timelike
+projector convention of \cite{Karateev2022Stress}.
+This equivalence concerns vacuum-to-state matrix elements;
+the bootstrap requires arbitrary low-energy vectors.
+The free massless scalar fails the strict entry condition.
+The pure Yang--Mills infrared estimates and the full field-domain
+extension remain unproved.
+
+\paragraph{Assessment.}
+The most concrete new finite-regulator progress is the
+all-configuration corner calculation together with a full-spin
+tail and independent arithmetic, and the explicit conditions for
+the original conditional and induced-law routes. The major
+remaining step is a strict infrared estimate at a fixed physical
+scale that survives both spatial-volume growth and decreasing
+lattice spacing. This is where the non-Abelian dynamics must
+supply information beyond positivity, gauge constraints, and
+short-distance control. The current results identify tests of
+that step and expose several failed shortcuts. They do not
+yet quantify a positive continuum mass gap.
 
 \paragraph{The prize status.}
 Clay continues to list the problem as unsolved \cite{ClayYMStatus2026}.

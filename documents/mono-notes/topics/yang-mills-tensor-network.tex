@@ -833,6 +833,245 @@ The first excitation is a threefold one-bit winding state. The
 vacuum-sector gap has a different value. The enclosed transfer
 ratio is tied to the fixed anisotropic geometry.
 
+\subsection{Conditional transfer comparisons and the physical corner}
+\label{ym:tn-progress-conditional-angle}
+
+A different transfer-operator test controls the conditional variance
+of bounded observables. Take the ordinary periodic Wilson law,
+pin a slice \(B=X_0=b\), and let the terminal slice be \(V=X_t\)
+with predecessors \(U_j=X_{t-j}\), \(j=1,2\), measured in units
+of the specified temporal stride. Assume that the positions fit
+in the period. Use the actual conditional marginal probability
+spaces of \(V\) and \(U_j\) given \(b\). Define
+\[
+ L_{j,b}f(u)=\mathbb E[f(V)\mid B=b,U_j=u],
+ \qquad K_{j,b}=L_{j,b}^*L_{j,b}.
+\]
+Both conditional operators preserve the constant direction.
+The two arcs of the ordinary ring give the conditional Markov
+factorization and hence \(0\le K_{2,b}\le K_{1,b}\le I\).
+By the total variance identity,
+\begin{align*}
+ D_{j,b}(f)&=\mathbb E[\operatorname{Var}(f\mid b,U_j)\mid b]\\
+ &=\langle f,(I-K_{j,b})f\rangle.
+\end{align*}
+Thus the operator inequality
+\begin{equation}\label{ym:tn-conditional-M}
+ (1+q)K_{1,b}-K_{2,b}\le qI,\qquad 0<q<1
+\end{equation}
+gives \(D_{2,b}(f)\le(1+q)D_{1,b}(f)\).
+A sufficient condition is
+\[
+ \|L_{1,b}\|_{L^2_0\to L^2_0}^2\le \frac{q}{1+q},
+\]
+where the subscript zero denotes centered functions in each
+actual marginal. The constant eigenvalue of the left-hand
+operator in \eqref{ym:tn-conditional-M} is exactly \(q\).
+For compact finite lattices, conditional kernels and their
+Gram operators can be expressed by positive tensor traces.
+Reciprocals of actual marginal densities appear in their
+normalization. They must remain controlled when taking the
+period and cutoff returns.
+
+\paragraph{The finite spin-network basis.}
+On the open three-face spatial \(SU(2)\) corner, fixing a
+spanning tree leaves three independent chord quaternions.
+The reduced graph is trivalent with six paths of lengths
+\(1,1,1,2,2,2\). Assign twice-spin labels \(n_i\in\{0,1,2\}\).
+At each vertex the three incident labels obey the triangle
+inequalities and their sum is even. Each admissible labeling
+has a one-dimensional invariant intertwiner at every vertex.
+There are 47 such labelings. Contracting the symmetrized spinor
+indices with the invariant antisymmetric tensor produces
+real primitive integer quaternion polynomials \(F_i\),
+with \(F_0=1\); 1,838 terms suffice for this basis.
+Let \(N_i=\int |F_i|^2\,dm\), with \(m\) the product Haar
+probability measure on the three chords.
+For temporal coupling \(b\), the cap-two part of the
+undressed electric kernel is
+\[
+ D_c(x,y)=\sum_{i=0}^{46}
+ \frac{C_i(b)}{N_i}F_i(x)F_i(y),\qquad
+ C_i(b)=\prod_{e=1}^{6} a_{n_e}(b)^{\ell_e},
+\]
+where \(\ell_e\) is the path length and \(a_n\) is the
+Bessel ratio in Section~\ref{ym:tn-progress-su2}.
+The cap restricts the represented transfer basis;
+the error from every omitted representation is bounded
+separately.
+
+For the actual magnetic coupling \(s\), use the probability
+measure
+\[
+ d\lambda_s=w_s\,dm,\qquad
+ w_s(x)=\prod_{j=1}^3 \frac{e^{s x_j^0}}{c(s)} .
+\]
+Here \(x_j^0\) is the scalar component of the \(j\)-th
+chord quaternion and \(c(s)=2I_1(s)/s\) has continuous
+value one at zero. Set
+\[
+ m_i=\int F_i\,d\lambda_s,\qquad
+ G_{ij}=\int F_i F_j\,d\lambda_s,\qquad
+ \Sigma=G-\mathbf m\mathbf m^{\mathsf T}.
+\]
+In these expressions \(\mathbf m=(m_i)\) denotes the vector of weighted means.
+If \(v_i(x)=C_i(b)F_i(x)/N_i\), the row mean
+and centered second moment of \(D_c(x,\cdot)\) are
+\[
+ \mu_c(x)=v(x)^{\mathsf T}\mathbf m,
+ \qquad
+ \sigma_c^2(x)=v(x)^{\mathsf T}\Sigma v(x).
+\]
+All entries of \(G\) are products of weighted single-chord
+moments. For an unweighted quaternion the monomial moment is
+zero if an exponent is odd; for even exponents \(2k_j\) it is
+\[
+ \int\prod_{j=0}^3 (x^j)^{2k_j}\,dm_1(x)
+ =\frac{\prod_{j=0}^3(\tfrac12)_{k_j}}
+ {(2)_{\sum_j k_j}},
+\]
+where \(m_1\) is one Haar probability factor and
+\((z)_k=z(z+1)\cdots(z+k-1)\). Expanding the exponential
+magnetic weight gives positive factorial series for each
+nonzero moment. A geometric bound on the remainder and
+outward rounding enclose the normalized moments. Signed
+polynomial coefficients must be propagated through the
+interval endpoints.
+
+\paragraph{Exact GPU contractions.}
+For five spatial couplings \(0,0.3,1,2,2.3898\), CUDA
+integer arithmetic independently on two devices contracted
+the complete basis using modular products and Chinese
+remainder reconstruction. A separate exact radial and
+angular integration on an ARM64 CPU verifies all 350
+single-chord moment intervals and 5,640 upper-triangular
+Gram intervals (five matrices of order 47).
+Both devices agree on the 50,760 modular residues.
+The largest directed interval width is
+\(1.688\times 10^{-22}\). These are reproducible
+finite tensor inputs. The degree-two positive temporal
+polynomial pilot also passes 108 normalized matrix tests at
+\(q_0=1/2,1/15\) with an added margin \(1/50\).
+The subsequent full-ring Hellinger approximation budget
+fails at each tested positive coupling, so that pilot alone
+cannot certify the comparison for the original Wilson ring.
+
+\paragraph{A full-spin row-variance bound.}
+Let \(D(x,y)\) be the full symmetric normalized electric
+Markov kernel on these chord variables, and let
+\[
+ \begin{split}
+ \mu(x)&=\int D(x,y)\,d\lambda_s(y),\\
+ p_x(y)&=D(x,y)/\mu(x),\\
+ e&=\sup_x\int |p_x(y)-1|^2\,d\lambda_s(y).
+ \end{split}
+\]
+The actual return arc, after stripping its magnetic
+endpoint half-weight and normalizing against \(\lambda_s\),
+is a convex mixture \(F\) of electric rows \(p_z\).
+A forward or reverse one-step conditional row is
+proportional to \(F(y)p_x(y)\,d\lambda_s(y)\).
+The convex mixture and Cauchy--Schwarz give
+\[
+ \|F-1\|_{L^2(\lambda_s)}\le\sqrt e,\qquad
+ \left|\int Fp_x\,d\lambda_s-1\right|\le e .
+\]
+When \(e<1\), the total variation distance of this row
+from \(F\,d\lambda_s\) is at most
+\[
+ \frac{\sqrt{e(1+e)}+e}{2(1-e)} .
+\]
+For instance, writing \(z_x=\int Fp_x\,d\lambda_s\),
+the TV integral is bounded using
+\(\int F|p_x-1|\,d\lambda_s\le\sqrt{e(1+e)}\)
+and \(|z_x-1|\le e\).
+Consequently both forward and reverse conditional row
+diameters are bounded by
+\[
+ v=\frac{\sqrt{e(1+e)}+e}{1-e}.
+\]
+The oscillation contraction applied to the compact
+centered Gram operator gives \(\|K_{1,b}^0\|\le v^2\).
+For \(e\le 1/8\), \(v\le 4/7\) and
+\(3v^2\le48/49<1\); this suffices for
+\eqref{ym:tn-conditional-M} at \(q=1/2\).
+
+The numerical certificate includes every omitted spin.
+Orthogonality in Haar gives a uniform squared tail
+\[
+ \sup_x\|D(x,\cdot)-D_c(x,\cdot)\|_{L^2(\lambda_s)}^2
+ \le \|w_s\|_\infty
+          \sum_{i\ \mathrm{omitted}} C_i^2 U_i ,
+\]
+where \(U_i\) bounds the squared normalized spin-network
+feature. The trivalent and spanning-tree bounds cover the
+labels through seven, and a factorial Bessel union tail
+covers every higher label. The square root \(\delta\) of the
+upper bound controls both the mean and standard-deviation
+errors, the latter by contraction of orthogonal projection
+off constants. If \(\mu_{c,-}\) and \(\sigma_{c,+}\)
+are all-configuration bounds on the truncated profile,
+then
+\[
+ e\le
+ \left(\frac{\sigma_{c,+}+\delta}{\mu_{c,-}-\delta}\right)^2
+\]
+when the denominator is positive. A separate positive
+kernel floor may strengthen the mean lower bound.
+
+At temporal coupling \(b=2.3898\), the following directed
+all-configuration upper bounds are obtained using the
+signed weighted Gram and an absolute covariance estimate.
+Each tested spatial coupling has eleven fixed-quaternion
+row controls in addition.
+\[
+\begin{array}{c|c|c}
+ s & e\text{ upper} & \text{all-configuration test}\\ \hline
+ 0 &0.045107729&\text{passes}\\
+ 0.3 &0.056728309&\text{passes}\\
+ 1 &0.092258650&\text{passes}\\
+ 2 &0.162241976&\text{unresolved}\\
+ 2.3898 &0.195354775&\text{unresolved}
+\end{array}
+\]
+All 55 fixed-row upper bounds pass \(1/8\);
+the largest of the eleven at equal couplings is
+\(0.029621213\). This motivates a verified configuration
+cover or a sharper analytic covariance bound at that point.
+The original independent reader used a different union tail
+and failed the prescribed numerical comparison on 410 of
+420 fields; restoring the registered expression and preserving
+the original record gave agreement on all 420 fields within
+\(9.90\times10^{-19}\) and on all 60 decisions.
+The arithmetic supports the proposed all-pin one-step
+ordinary-Wilson sign at the additional fixed spatial coupling
+\(s=1\), conditional on the full-spin and true-return proofs.
+It interpolates no coupling interval. The existing
+analytic \(|s|\le0.3\) result is separate.
+
+\paragraph{Gluing and a growing spatial torus.}
+A candidate full-slice comparison uses an exact time-blocked
+Wilson law with site frames and independent conditional electric
+path seeds; the spatial interaction factors share their actual
+edge and frame variables. It applies a weighted Dobrushin
+influence estimate \cite{RebeschiniVanHandel2014}.
+On fitting cubic spatial tori of side at least three the
+proposed \(q=1/2\) comparison holds at stride
+\(d=\lceil6(1+\beta_t)\rceil\) when
+\(d|\beta_s|\le1/267\), independently of spatial volume;
+for \(\beta_t\le2.4\) a second estimate uses stride ten
+and \(|\beta_s|\le1/2000\). The proof has an independent
+same-family paper check and awaits another model family's
+analytic review. This regime is strongly anisotropic.
+The two corners sharing an edge support a six-link
+gauge-invariant character with a nonzero part orthogonal
+to the products of their separate corner invariants.
+This is an obstruction to tensor gluing after independent
+gauge projection at each patch. A proof at running isotropic
+couplings must treat the shared boundary variables and
+establish a fixed physical-scale conditional bound as the
+cutoff is removed.
+
 \subsection{Adaptive bases and continuum return}
 \label{ym:tn-progress-return}
 
