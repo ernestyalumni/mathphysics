@@ -262,7 +262,10 @@ def a_n_bounds(beta: Fraction) -> List[Ival]:
     for n in range(1, N_MAX_ENUM + 1):
         sn = bessel_ratio_series(n, x, BESSEL_MIN_INCREMENTS)
         # a_n = S_n / S_0
-        out.append(Ival(sn.lo / s0.hi, sn.hi / s0.lo))
+        lo, hi = sn.lo / s0.hi, sn.hi / s0.lo
+        scale = 1 << 160
+        out.append(Ival(Fraction((lo * scale).__floor__(), scale),
+                        Fraction((hi * scale).__ceil__(), scale)))
     return out
 
 
@@ -535,69 +538,20 @@ def parse_interval_cell(s: str) -> Ival:
     return Ival(v, v)
 
 
-def load_gram(path: str) -> List[List[Ival]]:
-    header, body = read_csv_rows(path)
-    hlow = [h.lower() for h in header]
-
-    def col(*names):
-        for n in names:
-            if n in hlow:
-                return hlow.index(n)
-        return None
-
-    i_col = col("i", "row", "r")
-    j_col = col("j", "col", "c")
-    lo_col = col("lo", "g_lo", "lower", "low", "left")
-    hi_col = col("hi", "g_hi", "upper", "high", "right")
-    g_col = col("g", "value", "interval", "gij", "g_ij")
-
-    if i_col is not None and j_col is not None and (lo_col is not None or g_col is not None):
-        entries: Dict[Tuple[int, int], Ival] = {}
-        nmax = 0
-        for row in body:
-            i = int(parse_number(row[i_col]))
-            j = int(parse_number(row[j_col]))
-            if lo_col is not None and hi_col is not None:
-                iv = Ival(parse_number(row[lo_col]), parse_number(row[hi_col]))
-            else:
-                iv = parse_interval_cell(row[g_col])
-            entries[(i, j)] = iv
-            nmax = max(nmax, i, j)
-        n = nmax + 1
-        G = [[Ival(0) for _ in range(n)] for _ in range(n)]
-        for i in range(n):
-            for j in range(n):
-                if (i, j) in entries:
-                    G[i][j] = entries[(i, j)]
-                elif (j, i) in entries:
-                    G[i][j] = entries[(j, i)]
-                else:
-                    raise ValueError(f"gram missing entry {(i, j)}")
-        return G
-
-    # matrix layout: n rows of n interval cells, or n rows of 2n (lo then hi)
-    mat_rows = [header] + body if all(_looks_numberish(c) or _looks_interval(c) for c in header) else body
-    # if first read treated header as names, body is the matrix
-    if not mat_rows:
-        raise ValueError("unrecognised gram.csv")
-    width = len(mat_rows[0])
-    n = len(mat_rows)
-    if width == n:
-        G = []
-        for r in mat_rows:
-            G.append([parse_interval_cell(c) for c in r])
-        return G
-    if width == 2 * n:
-        G = []
-        for r in mat_rows:
-            row = []
-            for j in range(n):
-                row.append(Ival(parse_number(r[j]), parse_number(r[n + j])))
-            G.append(row)
-        return G
-    # named columns G00_lo, G00_hi or g_0_0
-    # fallback: try to interpret every numeric header
-    raise ValueError("unrecognised gram.csv layout")
+def load_gram(path: str) -> Dict[Fraction, List[List[Ival]]]:
+    matrices = {s: [[None for _ in range(47)] for _ in range(47)] for s in S_VALUES}
+    keys = set()
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            s = Fraction(row["s"])
+            i, j = int(row["i"]), int(row["j"])
+            key = (s, i, j)
+            assert s in matrices and 0 <= i <= j < 47 and key not in keys
+            keys.add(key)
+            v = Ival(Fraction(row["lo"]), Fraction(row["hi"]))
+            matrices[s][i][j] = matrices[s][j][i] = v
+    assert len(keys) == 5640
+    return matrices
 
 
 def _norm_header(h: str) -> str:
@@ -605,97 +559,25 @@ def _norm_header(h: str) -> str:
 
 
 def load_features(directory: str) -> List[dict]:
-    path = os.path.join(directory, "features.csv")
-    header, body = read_csv_rows(path)
-    h = [_norm_header(x) for x in header]
-
-    def idx(*names):
-        for n in names:
-            if n in h:
-                return h.index(n)
-        return None
-
-    id_col = idx("i", "id", "feature", "feature_id", "index", "row")
-    n_col = idx("n", "norm", "n_i", "haar", "norm2", "nsq", "n_sq")
-    nlo_col = idx("n_lo", "norm_lo")
-    nhi_col = idx("n_hi", "norm_hi")
-    lab_cols = []
-    for key in ("n01", "n02", "n03", "n12", "n13", "n23"):
-        c = idx(key, "l" + key[1:], "lab_" + key, key.replace("n", "e"))
-        lab_cols.append(c)
-    labels_col = idx("labels", "label", "six", "six_label", "tuple")
-    poly_col = idx("polynomial", "poly", "f", "expr", "formula")
-    coeff_col = idx("coeff", "coefficient", "c", "value")
-    pow_cols = []
-    for k in range(12):
-        c = idx(f"p{k}", f"e{k}", f"x{k}", f"pow{k}", f"a{k}")
-        pow_cols.append(c)
-
-    features: Dict[int, dict] = {}
-
-    def ensure(i: int) -> dict:
-        if i not in features:
-            features[i] = {
-                "i": i,
-                "N": None,
-                "labels": None,
-                "terms": [],  # list of (coeff, exps[12])
-            }
-        return features[i]
-
-    long_monomial = coeff_col is not None and all(c is not None for c in pow_cols)
-
-    if long_monomial or (coeff_col is not None and poly_col is None):
-        if not all(c is not None for c in pow_cols):
-            # maybe powers packed in one column
-            packed = idx("powers", "exponents", "monomial", "mono")
-            if packed is None:
-                raise ValueError("features.csv monomial powers not found")
-        for ridx, row in enumerate(body):
-            i = int(parse_number(row[id_col])) if id_col is not None else ridx
-            feat = ensure(i)
-            if n_col is not None and row[n_col].strip():
-                feat["N"] = Ival(parse_number(row[n_col]))
-            elif nlo_col is not None:
-                feat["N"] = Ival(parse_number(row[nlo_col]), parse_number(row[nhi_col]))
-            if all(c is not None for c in lab_cols) and row[lab_cols[0]].strip():
-                feat["labels"] = tuple(int(parse_number(row[c])) for c in lab_cols)
-            elif labels_col is not None and row[labels_col].strip():
-                feat["labels"] = parse_labels(row[labels_col])
-            coeff = parse_number(row[coeff_col]) if coeff_col is not None else Fraction(1)
-            if all(c is not None for c in pow_cols):
-                exps = tuple(int(parse_number(row[c])) for c in pow_cols)
-            else:
-                packed = idx("powers", "exponents", "monomial", "mono")
-                exps = parse_exps(row[packed])
-            feat["terms"].append((coeff, exps))
-    else:
-        for ridx, row in enumerate(body):
-            i = int(parse_number(row[id_col])) if id_col is not None else ridx
-            feat = ensure(i)
-            if n_col is not None and row[n_col].strip():
-                feat["N"] = parse_interval_cell(row[n_col])
-            elif nlo_col is not None:
-                feat["N"] = Ival(parse_number(row[nlo_col]), parse_number(row[nhi_col]))
-            if all(c is not None for c in lab_cols):
-                feat["labels"] = tuple(int(parse_number(row[c])) for c in lab_cols)
-            elif labels_col is not None:
-                feat["labels"] = parse_labels(row[labels_col])
-            if poly_col is None:
-                raise ValueError("features.csv has neither monomial columns nor a polynomial column")
-            feat["terms"] = parse_polynomial(row[poly_col])
-
-    out = [features[i] for i in sorted(features)]
-    for feat in out:
-        if feat["N"] is None:
-            raise ValueError(f"feature {feat['i']} missing Haar norm squared")
-        if feat["N"].lo <= 0:
-            raise ValueError(f"feature {feat['i']} Haar norm squared is not positive")
-        if feat["labels"] is None:
-            raise ValueError(f"feature {feat['i']} missing six-edge labels")
-        if not feat["terms"]:
-            raise ValueError(f"feature {feat['i']} has empty polynomial")
-    return out
+    features = {}
+    with open(os.path.join(directory, "states.csv"), newline="") as f:
+        for row in csv.DictReader(f):
+            i = int(row["state"])
+            labels = row["labels"]
+            assert len(labels) == 6 and i not in features
+            features[i] = {"i": i, "N": Ival(Fraction(row["norm2"])),
+                           "labels": tuple(map(int, labels)), "terms": []}
+    assert set(features) == set(range(47))
+    seen = set()
+    with open(os.path.join(directory, "features.csv"), newline="") as f:
+        for row in csv.DictReader(f):
+            i = int(row["state"])
+            e = row["exponent"]
+            assert len(e) == 12 and (i, e) not in seen and Fraction(row["coef_imag"]) == 0
+            seen.add((i, e))
+            features[i]["terms"].append((Fraction(row["coef_real"]), tuple(map(int, e))))
+    assert len(seen) == 1838 and all(f["N"].lo > 0 and f["terms"] for f in features.values())
+    return [features[i] for i in range(47)]
 
 
 def parse_labels(text: str) -> Tuple[int, ...]:
@@ -794,50 +676,7 @@ def generated_cases() -> Dict[str, Tuple[Fraction, ...]]:
 
 
 def load_states(directory: str) -> Dict[str, Tuple[Fraction, ...]]:
-    path = os.path.join(directory, "states.csv")
-    generated = generated_cases()
-    if not os.path.isfile(path):
-        return generated
-    header, body = read_csv_rows(path)
-    h = [_norm_header(x) for x in header]
-    case_col = None
-    for name in ("case", "name", "label", "id", "state"):
-        if name in h:
-            case_col = h.index(name)
-            break
-    coord_cols = []
-    for k in range(12):
-        for cand in (f"x{k}", f"c{k}", f"q{k}", f"coord{k}", str(k)):
-            if cand in h:
-                coord_cols.append(h.index(cand))
-                break
-    if len(coord_cols) != 12:
-        # numeric columns excluding case
-        coord_cols = [i for i, name in enumerate(h) if i != case_col and (_looks_numberish(body[0][i]) if body else False)]
-        if len(coord_cols) > 12:
-            coord_cols = coord_cols[:12]
-    if len(coord_cols) != 12:
-        raise ValueError("states.csv: need 12 coordinate columns")
-
-    found: Dict[str, Tuple[Fraction, ...]] = {}
-    default_order = [f"mask{m}" for m in range(8)] + ["B", "C", "D"]
-    for ridx, row in enumerate(body):
-        coords = tuple(parse_number(row[c]) for c in coord_cols)
-        if case_col is not None and row[case_col].strip():
-            name = row[case_col].strip()
-            key = name.lower().replace(" ", "")
-            if key.startswith("mask"):
-                name = "mask" + key[4:]
-            elif key in ("b", "c", "d"):
-                name = key.upper()
-            found[name] = coords
-        else:
-            if ridx < len(default_order):
-                found[default_order[ridx]] = coords
-    # prefer file coordinates when present; fill missing from generators
-    out = dict(generated)
-    out.update(found)
-    return out
+    return generated_cases()
 
 
 # ---------------------------------------------------------------------------
@@ -1099,11 +938,9 @@ def main(argv: Sequence[str]) -> int:
 
     G = load_gram(gram_path)
     feats = load_features(feature_directory)
-    if len(G) != len(feats):
-        raise RuntimeError(f"gram order {len(G)} != feature count {len(feats)}")
+    if any(len(mat) != len(feats) for mat in G.values()):
+        raise RuntimeError("Gram order mismatch")
     states = load_states(feature_directory)
-    m, Sigma = covariance(G)
-
     a = a_n_bounds(BETA_T)
     Cvals = [C_of(feat["labels"], a) for feat in feats]
     Uvals = [U_of(feat["labels"]) for feat in feats]
@@ -1115,6 +952,7 @@ def main(argv: Sequence[str]) -> int:
     case_order = ["global"] + [f"mask{k}" for k in range(8)] + ["B", "C", "D"]
     rows = []
     for s in S_VALUES:
+        m, Sigma = covariance(G[s])
         delta = delta_of_s(s, tail_core)
         rows.append(global_row(s, delta, feats, Cvals, Uvals, m, Sigma))
         for case in case_order[1:]:
