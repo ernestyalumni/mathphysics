@@ -3,7 +3,7 @@
 ## Result
 
 1. **Minimal open inequality (Section 1).** The R552bg–bi / CMV7c route needs two inputs on the actual ordinary output marginal of the native step (not the Wilson law): (Q) a weighted full-patch block gate g kappa_r > B_r on one fixed r^4 patch of overlapping physical blocks, with defects vanishing in the ordered returns, and (P) a one-sided, difference-class residual variance bound on growing free boxes with log C_{J,b} = o(J). Input (P) is the closer one. It is soft: it holds for every four-dimensional Gaussian control, massless included, with C_J = O(J^2). Input (Q) carries the entire mass.
-2. **Finding: the disjoint-cell forms are false for gapped controls (Section 2).** For every lattice Gaussian field, massive or massless, disjoint physical cells admit bounded seam tests with block energy O(a) and variance bounded below as the mesh a tends to zero. Hence the disjoint gate (R552bg (1) as used in R552bh), the free-box input of R552bh in disjoint form, CMV7c (5) as written ("disjoint-physical-cell form"), and the CMV7d–e disjoint-cell certificates fail or certify a vanishing constant in the continuum limit, even with a mass gap. The overlapping form of R552bi and the shift-averaged form of CMV7f are not affected. A one-dimensional exact control confirms the O(a) scaling.
+2. **Finding: the disjoint-cell forms are false for gapped controls (Section 2).** For every lattice Gaussian field, massive or massless, disjoint physical cells admit bounded seam tests with block energy O(a) and variance bounded below as the mesh a tends to zero. Hence the disjoint gate (R552bg (1) as used in R552bh), the free-box input of R552bh in disjoint form, CMV7c (5) as written ("disjoint-physical-cell form"), and the CMV7d–e disjoint-cell certificates fail or certify a vanishing constant in the continuum limit, even with a mass gap. The overlapping form of R552bi and the shift-averaged form of CMV7f are not affected. Exact controls in one and four dimensions confirm the O(a) scaling and the mesh-independence of the overlapping form.
 3. **Law-independent floor for the gate (Section 3).** For every law whose block cores are nondegenerate, g <= 1, so the gate requires B_r < kappa_r. This fails for every r <= 22. At r = 23 it requires g > 0.980; at r = 30, g > 0.613. Composing the CMV7f angle bound with this gate certifies at most g = 1/16 even when every angle vanishes, so that route needs r >= 101.
 4. **Zero mode (Sections 4–5).** For the massless Gaussian, the overlapping gate fails for every r and every mesh (for r >= 23 the threshold exceeds the massless bound by a factor of at least 4). The last-skeleton angle of CMV7g, the one-step angle of R552bp and the two-ended angle of R552bs all reach their critical values exactly through the transverse zero mode. The gapless compact U(1) Coulomb phase shows that no argument using only the structural hypotheses can supply any of them.
 5. **The tau = 2h endpoint (Section 5).** In the product family that blocks the TV compaction argument of R552bt at tau = 2h, the bridge log likelihood of R552bx is asymptotically N(-sigma^2/2, sigma^2) with sigma^2 = n^(1-2b/tau). R552bx applies its lemma only with middle duration b >= 2h, so tau = 2h passes, and every R552bx/R552bs hypothesis holds there. The lemma's condition b > tau/2 is sharp for the lemma in this family: it fails for b < tau/2. No counterexample to R552bx was found.
@@ -12,7 +12,7 @@
 ## Labels
 
 - 1 (statement of the inequality, ordering of limits): **conjectured** as a reduction. It inherits R552bg–bi and CMV7c, none of which is independently reviewed. The claim that (P) holds for Gaussian controls: **conjectured** (paper proof in Section 4.2; the discrete Sobolev constant is cited from memory, unverified).
-- 2 (seam finding): **conjectured** (paper proof, Section 2). The one-dimensional scaling is **reproduced** by control T3 (Section 7). Whether the actual induced law shows the same seam behavior is **conjectured**, by asymptotic freedom; it is not proved here.
+- 2 (seam finding): **conjectured** (paper proof, Section 2). The scaling is **reproduced** numerically in one dimension (T3) and in four dimensions (T4, with the T4b diagnostic), Section 7. Whether the actual induced law shows the same seam behavior is **conjectured**, by asymptotic freedom; it is not proved here.
 - 3 (floor r >= 23; required g values; 1/16 cap and r >= 101): **conjectured** for the lemma (a short paper proof). The numbers are **reproduced** by control T1, two independent evaluations of kappa_r and c.
 - 4 (massless gate failure; zero-mode unification): **conjectured** (paper proof; the angle formulas are those of CMV7g, R552bp and R552bs). U(1) statement: **source-claims**, from memory, unverified (Guth 1980; Fröhlich–Spencer 1982). The program's own U(1) filter is YM-G02-filters.
 - 5 (endpoint family): **reproduced** by control T2 (exact one-coordinate enumeration, two formulas). The asymptotic normal law is a central limit statement for bounded independent summands (paper).
@@ -104,6 +104,8 @@ For every other cell j, u_0 is measurable with respect to the outside of j, so i
 - *Actual law.* Asymptotic freedom makes the short-distance fluctuations of the induced field nearly Gaussian, so the same seam scaling is expected. This is **conjectured**, not proved here.
 
 T3 (Section 7) confirms the scaling in one dimension. For disjoint cells g halves when n doubles, for m = 0 and for m = 5 (ratios 0.509–0.582). For R552bi blocks g converges (g(32)/g(16) = 0.957, 0.990, 0.951).
+
+T4 and T4b (Section 7) check the four-dimensional statement with exact Dirichlet sine transforms. The seam ratio for disjoint cells falls from 0.70 (n = 4) to 0.070 (n = 128) for m = 0, and n R_disj converges to about 9. The same face observable relative to the R552bi block is flat at 0.872 (m = 0) and 0.984 (m = 5). The registered small-n ratio band failed (pre-asymptotic corrections); the asymptotic rate a is confirmed.
 
 ### 3. A law-independent floor for the weighted gate
 
@@ -207,7 +209,7 @@ A fresh registration with firm predictions should precede any run. This test doe
 
 ### 7. Registered controls: design, predictions and outcomes
 
-The design and predictions below were committed in 902f554ad before any run. They are reproduced verbatim, followed by the outcomes.
+The T1–T3 design and predictions were committed in 902f554ad before any run. They are reproduced verbatim below, followed by their outcomes. T4 was registered in 5b116d918 before its run, and the T4b diagnostic in 4a6cb39db before its run.
 
 Source: `Rust/exact-transfer/examples/ym_r552ir_controls.rs`, standard library only, compiled with `rustc -O --edition 2021` outside the crate build and run on one core at `nice -n 19` under a 262144 KiB virtual-memory cap. No GPU. All three controls are paper checks of closed formulas or of finite Gaussian and two-state laws. None is a measurement of the Wilson or induced law.
 
@@ -239,6 +241,14 @@ Here Var_B is the variance in a Dirichlet box B of side 3n containing the cell i
 
 **T4b (post-registration diagnostic, written after the T4 run and before its own run).** T4's ratio band failed at small n (outcomes below). To separate R_disj ~ c/n from (log n)/n, compute the single additional point m = 0, n = 128 (flag `--t4b`). A two-term fit c - d/n through n = 32, 64 predicts n R_disj(128) = 8.97; log growth at the last increment predicts 9.38. Prediction: n R_disj(128) lies in [8.80, 9.15]. This diagnostic does not change any decision rule.
 
+**T4 and T4b outcomes** (`controls-output-with-T4.txt`, binary SHA-256 prefix 399871c25ab9b0ea, exit 0 in 14 s; `controls-output-with-T4b.txt`, exit 0 in 101 s; in both files the earlier lines are byte-identical to the previous outputs).
+
+- **R_ov: confirmed.** R_ov is flat in n: 0.862, 0.870, 0.872, 0.872, 0.872 for m = 0, and 0.984–0.985 for m = 5. R_ov(64)/R_ov(32) is 0.9996 and 0.9995.
+- **R_disj: the registered band failed at small n.** R_disj decreases monotonically: 0.704, 0.578, 0.400, 0.241, 0.134 for m = 0, and 0.924, 0.798, 0.582, 0.364, 0.205 for m = 5. The ratios R_disj(n)/R_disj(n/2) are 0.82, 0.69, 0.60, 0.55 (m = 0) and 0.86, 0.73, 0.63, 0.56 (m = 5). Only the last ratio for each mass lies in [0.4, 0.6]; the n = 8 and n = 16 ratios, and the n = 32 ratio for m = 0 (0.6038), lie outside.
+- **Decision rule applied.** The discrepancy is recorded and the paper proof was re-examined. The proof gives an upper bound O(a), approached from below with pre-asymptotic corrections. n R_disj = 2.8, 4.6, 6.4, 7.7, 8.6 (m = 0) has shrinking increments.
+- **T4b settles the rate.** n R_disj(128) = 9.02 lies in the predicted [8.80, 9.15], matching the c/n fit (8.97) and not log growth (9.38).
+- **Conclusion.** In four dimensions the disjoint seam ratio tends to zero at rate a (constant about 9.5 for m = 0), while the overlapping ratio is mesh-independent. This is the content of Proposition 2.1 and its contrast with R552bi.
+
 ### 8. Commands
 
 Run from the repository root of this branch, on a machine with rustc:
@@ -246,8 +256,10 @@ Run from the repository root of this branch, on a machine with rustc:
 ```sh
 rustc -O --edition 2021 -C codegen-units=1 \
   Rust/exact-transfer/examples/ym_r552ir_controls.rs -o ym_r552ir_controls
-nice -n 19 ./ym_r552ir_controls | head -n 95 \
-  | cmp - docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552ir/controls-output.txt
+E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552ir
+nice -n 19 ./ym_r552ir_controls | cmp - $E/controls-output-with-T4.txt   # T1-T3, T2b, T4 (about 15 s)
+nice -n 19 ./ym_r552ir_controls --t4b | tail -n 2                      # T4b (about 100 s more)
+head -n 95 $E/controls-output-with-T4.txt | cmp - $E/controls-output.txt
 ```
 
 The CMV7 inputs are read at the base of this branch: CMV7c 8b47277d1, CMV7d e2124dca3, CMV7e 181cff3f4, CMV7f 34b26776e, CMV7g 4a0af0cf6, CMV7h 11f149b9a and final CMV7a 6376a4be0. The R552bg, bh, bi, bo–bx notes and the same-family audits R552bgr and R552btr were read at the pins given in the tracker submission for this packet. They are not ancestors of this branch and are therefore cited here by note name only.
