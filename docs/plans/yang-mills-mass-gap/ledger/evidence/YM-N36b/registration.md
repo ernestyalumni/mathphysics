@@ -16,9 +16,13 @@ a = beta/(4(1+beta)), l = (0,4,4,6,4,6,6,6). Then S = int h^2 f f^T, C = diag(a^
 A_l = C (S C)^{l-1} and T_l(x,y) = v(x)^T A_l v(y), v = h f.
 
 Reduction used (exact, h > 0): with phi = f(b), c_l = A_l phi, g_l(y) = c_l . f(y), z = phi^T A_P phi,
-  G' = int (g_{P-t}/g_t) h^2 f f^T,   J'_j = int (g_{t-j}/g_{P-t+j}) h^2 f f^T,   B'_j = z A_j J'_j A_j,
-and G = G'/(h(b)^2 z), B_j = h(b)^2 z B'_j. Hence (7) and (1) are invariant: the scalar factors
-cancel and all matrices below are the primed ones. Time data: (P,t) = (9,3) and (18,6),
+  G' = int (g_{P-t}/g_t) h^2 f f^T,   J'_j = int (g_{t-j}/g_{P-t+j}) h^2 f f^T,   B'_j = A_j J'_j A_j,
+and G = G'/(h(b)^2 z), B_j = Z_b B'_j = h(b)^2 z B'_j. Then G B G = G' B' G'/(h(b)^2 z) and
+q0 G = q0 G'/(h(b)^2 z), so (7) and (1) hold for the primed matrices (G', B') with no further
+factor. Erratum (found by the first non-Haar evaluation, before any result was recorded): the
+first draft of this section and of the code carried a spurious factor z in B'_j (z = 1 at Haar,
+so the Haar fixture could not detect it). The first non-Haar run was discarded; the
+`null_defect` column (B'_j G' c_F = c_F) was added to detect this class of error. Time data: (P,t) = (9,3) and (18,6),
 stride one, j = 1,2 (denominators g_t, g_{P-t+1}, g_{P-t+2}).
 
 ## 2. Reciprocals, ranges, orders (registered)

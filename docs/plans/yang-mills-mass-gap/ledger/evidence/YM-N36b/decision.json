@@ -1,0 +1,10 @@
+{
+  "registration_commit": "ca2be6afb",
+  "moment_table": {"multisets": 1716, "couplings": 3, "primes": 3, "residue_rows": 15444, "mismatches": 0, "crt_failures": 0, "max_abs_J_over_half_modulus": 6.146e-10},
+  "nodal": {"jobs": 240, "entries": 25920, "outside_enclosure_plus_1e-11_abs": 0, "worst_relative_to_abs": 6.17e-14},
+  "gpu_byte_identity": {"moments_csv_sha256": "fdac5478c19160a6a6c79d9a42a9285ac28d130381c873b91dc34e945588a1e7", "nodal_csv_sha256": "926b480a508db17ac1bb34d5cd3b18d70f6e06e8bd2bd82cca9ee7eb526cf078", "desktop_rtx3060_cuda13_0": "identical", "laptop_rtx3070_cuda12_6": "identical"},
+  "haar": {"delta": 0, "gram_is_identity": true, "rho_full_max": 1.6e-8, "rho_centered_max": 0},
+  "selected_pins": {"pins": 10, "couplings_nonzero": 2, "periods": [9, 18], "orders": [1, 2, 3, 4], "q0_ladder": 8, "rho_centered_nonzero": 0, "rho_centered_unresolved": 0, "rho_full_unresolved": 20, "rho_full_unresolved_cases": "beta=1/2, n=1, q0=1e-8 (delta_1 floor above 1e4 q0)"},
+  "cover": {"centered_eta_over_q0": 0.1, "beta_1_10": "all q0 certified over the whole feature box", "beta_1_2": "certified for q0 >= 1e-4; unresolved at 1e-6 and 1e-8 within the 6000-box cap"},
+  "pass": true
+}

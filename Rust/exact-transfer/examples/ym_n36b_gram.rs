@@ -256,7 +256,9 @@ fn eval(su: &Setup, p: usize, t: usize, phi: &[Iv; NF], n: usize) -> Eval {
         let mut o = mat_zero();
         for i in 0..8 {
             for k in 0..8 {
-                o[i][k] = inner[i][k].mul(z);
+                // B_j = Z_b A_j J_j A_j = h(b)^2 z A_j J'_j A_j and G = G'/(h(b)^2 z), so in the
+                // primed matrices (G', A_j J'_j A_j) the pencil (7) is q0 G' - G' B'' G' with no z.
+                o[i][k] = inner[i][k];
             }
         }
         o
@@ -627,7 +629,7 @@ fn selected(mom_path: &str, out: &str) {
     let pin_list = pins();
     let mut evals = fs::File::create(format!("{out}/evals.csv")).unwrap();
     let mut costs = fs::File::create(format!("{out}/cost.csv")).unwrap();
-    writeln!(evals, "beta,P,t,pin,n,dG,d1,d2,rangeG_lo,rangeG_hi,range1_lo,range1_hi,range2_lo,range2_hi,z_mid,Gtrace_mid,B1trace_mid,B2trace_mid,max_rel_width,identity_defect").unwrap();
+    writeln!(evals, "beta,P,t,pin,n,dG,d1,d2,rangeG_lo,rangeG_hi,range1_lo,range1_hi,range2_lo,range2_hi,z_mid,Gtrace_mid,B1trace_mid,B2trace_mid,max_rel_width,identity_defect,null_defect").unwrap();
     writeln!(costs, "beta,P,t,pin,n,q0,rho_full,rho_centered,pencil_max_over_q0").unwrap();
     for (n_b, d_b, s) in &su {
         let _ = (n_b, d_b);
@@ -655,12 +657,26 @@ fn selected(mom_path: &str, out: &str) {
                         defect = defect.max((gc[i].mid() - sc[i].mid()).abs());
                         nrm = nrm.max(sc[i].mid().abs());
                     }
+                    // null-vector identity: (1+q0) B1 G' c_F - B2 G' c_F = q0... checked as B_j G' c_F = c_F
+                    // (relative infinity-norm defect, midpoints), for j = 1, 2.
+                    let gcf = mat_vec(&ev.g, cf);
+                    let mut nd = 0.0f64;
+                    for bm in [&ev.b1, &ev.b2] {
+                        let r = mat_vec(bm, &gcf);
+                        let mut num = 0.0f64;
+                        let mut den = 0.0f64;
+                        for i in 0..8 {
+                            num = num.max((r[i].mid() - cf[i].mid()).abs());
+                            den = den.max(cf[i].mid().abs());
+                        }
+                        nd = nd.max(num / den);
+                    }
                     writeln!(
                         evals,
-                        "{},{},{},{},{},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e}",
+                        "{},{},{},{},{},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e},{:e}",
                         s.label, p, t, name, n, ev.rc[0].delta, ev.rc[1].delta, ev.rc[2].delta,
                         ev.rc[0].lo, ev.rc[0].hi, ev.rc[1].lo, ev.rc[1].hi, ev.rc[2].lo, ev.rc[2].hi,
-                        ev.z.mid(), tr(&ev.g), tr(&ev.b1), tr(&ev.b2), maxw, defect / nrm
+                        ev.z.mid(), tr(&ev.g), tr(&ev.b1), tr(&ev.b2), maxw, defect / nrm, nd
                     )
                     .unwrap();
                     for &q0 in &Q0S {
