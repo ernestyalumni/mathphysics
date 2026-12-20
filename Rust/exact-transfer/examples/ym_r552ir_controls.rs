@@ -23,8 +23,8 @@
 //!     B = sum_i R_i^T (Q_ii)^(-1) R_i (attained on linear tests).
 //!
 //! Build and run (one core, small memory):
-//!   rustc -O --edition 2021 ym_r552ir_controls.rs -o /tmp/ym_r552ir_controls
-//!   nice -n 19 /tmp/ym_r552ir_controls
+//!   rustc -O --edition 2021 ym_r552ir_controls.rs -o ym_r552ir_controls
+//!   nice -n 19 ./ym_r552ir_controls
 
 use std::f64::consts::PI;
 
@@ -89,6 +89,13 @@ fn run_t1() {
 
 fn kern(rho: f64, s: i32, t: i32) -> f64 {
     1.0 + rho * (s * t) as f64
+}
+
+/// Post-registration diagnostic (added after the first run): log of the
+/// kernel by ln_1p, to test whether the case (ii) mean at n = 1e8 is a
+/// rounding artifact of ln(1 + x). Not part of the registered decision rules.
+fn log_kern(rho: f64, s: i32, t: i32) -> f64 {
+    (rho * (s * t) as f64).ln_1p()
 }
 
 struct BridgeStats {
@@ -423,8 +430,63 @@ fn run_t3() {
     }
 }
 
+/// Post-registration diagnostic T2b: case (ii) mean with ln_1p logs.
+fn run_t2b() {
+    println!("# T2b post-registration diagnostic: case ii mean with ln_1p, n, n*E_R(l), -n*Var_R(l)/2");
+    let (a, b, c, tau) = (1.0f64, 2.0f64, 1.0f64, 2.0f64);
+    for &n in [1e6f64, 1e8].iter() {
+        let rho = |t: f64| n.powf(-t / tau);
+        let (ra, rb, rc, re) = (rho(a), rho(b), rho(c), rho(24.0 - a - b - c));
+        let (rd, rbc, rab) = (rho(a + b + c), rho(b + c), rho(a + b));
+        let sv = [-1i32, 1];
+        let mut w = [[[[0.0f64; 2]; 2]; 2]; 2];
+        let mut z = 0.0;
+        for (ix, &x) in sv.iter().enumerate() {
+            for (iu, &u) in sv.iter().enumerate() {
+                for (iv, &v) in sv.iter().enumerate() {
+                    for (iy, &y) in sv.iter().enumerate() {
+                        let val = kern(re, y, x) * kern(ra, x, u) * kern(rb, u, v) * kern(rc, v, y);
+                        w[ix][iu][iv][iy] = val;
+                        z += val;
+                    }
+                }
+            }
+        }
+        let (mut mean, mut second) = (0.0, 0.0);
+        for ix in 0..2 {
+            for iy in 0..2 {
+                let pxy: f64 = (0..2)
+                    .flat_map(|iu| (0..2).map(move |iv| (iu, iv)))
+                    .map(|(iu, iv)| w[ix][iu][iv][iy])
+                    .sum::<f64>()
+                    / z;
+                for iu in 0..2 {
+                    for iv in 0..2 {
+                        let (x, u, v, y) = (sv[ix], sv[iu], sv[iv], sv[iy]);
+                        let pu = (w[ix][iu][0][iy] + w[ix][iu][1][iy]) / (z * pxy);
+                        let pv = (w[ix][0][iv][iy] + w[ix][1][iv][iy]) / (z * pxy);
+                        let l = log_kern(rb, u, v) + log_kern(rd, x, y)
+                            - log_kern(rbc, u, y)
+                            - log_kern(rab, x, v);
+                        let rw = pxy * pu * pv;
+                        mean += rw * l;
+                        second += rw * l * l;
+                    }
+                }
+            }
+        }
+        println!(
+            "T2b n={:.0e} mean={:.6e} -var/2={:.6e}",
+            n,
+            n * mean,
+            -n * (second - mean * mean) / 2.0
+        );
+    }
+}
+
 fn main() {
     run_t1();
     run_t2();
     run_t3();
+    run_t2b();
 }
