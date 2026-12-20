@@ -411,9 +411,11 @@ blocks reliance on N35C as a finite-regulator tool, within its stated scope.
   `ledger/evidence/YM-N35Cr-opus/registration.md`. Results, hashes and the
   run-1 disclosure: `ledger/evidence/YM-N35Cr-opus/result.md`.
 - Programs (standard library, one core, nice 19, under 30 MB, no GPU):
-  `Rust/exact-transfer/examples/ym_n35cr_pencil.rs` and
-  `Rust/exact-transfer/examples/ym_n35cr_budget.rs`. Commands are in
-  `result.md`; outputs are `pencil-output.txt` and `budget-output.txt`.
+  `Rust/exact-transfer/examples/ym_n35cr_pencil.rs`,
+  `Rust/exact-transfer/examples/ym_n35cr_budget.rs` and
+  `Rust/exact-transfer/examples/ym_n35cr_lemmas.rs`. Commands are in
+  `result.md`; outputs are `pencil-output.txt`, `budget-output.txt` and
+  `lemmas-output.txt`.
 - **C1 (exact, modulo 2⁶¹−1).** Setup:
   - reference space (2T)², 576 points, uniform probability;
   - degree-one temporal factor on two self-links, with the exact 2T
@@ -438,6 +440,12 @@ blocks reliance on N35C as a finite-regulator tool, within its stated scope.
   the weaker factor e^{2κ}; the fixture has weak pin dependence, so this
   does not stress the lemma). S3 matched its predictions in 144/144
   decisions. S4 found no violation of Lemma C.
+- **Stress test of Lemmas A–C**, registered as an addendum (06631e776)
+  before its code: 2400 random positive finite rings with strong pin
+  dependence (log span of 1+q* across pins up to 2.98). Zero violations of
+  the sharp Lemma B, Lemma C or Lemma A. The largest ratios of the two
+  sides are 0.200 (B), 0.031 (C) and 0.194 (A), so the tests are not
+  vacuous (`lemmas-output.txt`).
 - **H1–H4.** Zero failures; tables in `budget-output.txt`.
 - **Source locations opened.** N35 §§1–4 at e182cd11d (equations (1), (2),
   (6), (7), (9)); R552bp §§1–3 at f970b8e86 (equations (1), (3), (5));
@@ -448,7 +456,9 @@ blocks reliance on N35C as a finite-regulator tool, within its stated scope.
 
 - No review of the N36b, N37 or N39 code or data. The criterion of Section 6
   is stated for them, not applied to them.
-- Lemma B was not stress-tested on a fixture with strong pin dependence.
+- Lemmas A–C were stress-tested only on small random rings (n ≤ 6 states,
+  stride 1); they were not tested on a continuous-group fixture with strong
+  pin dependence.
 - Lemma C for the corner uses N35D's decomposition as stated. I did not
   re-derive the eight loop functions; that rests on the independent exact
   Gram match recorded there.

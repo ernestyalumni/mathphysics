@@ -20,6 +20,7 @@ program takes under one second. No GPU.
 | `budget-output.txt` | `ba276fe40a15f4d2` |
 | `pencil-output.txt` | `b26f314867979bcd` |
 | `pencil-output-run1-gram-schmidt-bug.txt` | `a1527c3e2d9c8f8c` |
+| `lemmas-output.txt` | `7fc443d953ec2989` |
 
 ## Outcome against the registered gates
 
@@ -43,6 +44,18 @@ program takes under one second. No GPU.
   and (2,1) for every nonzero coupling, and the (2,2) case at beta = 1/10,
   P = 9 that passes with the sharp bound (0.0307) and fails with N35C (4)
   (0.0634).
+
+## Addendum: stress test of Lemmas A-C (registered in 06631e776)
+
+`Rust/exact-transfer/examples/ym_n35cr_lemmas.rs`, output
+`lemmas-output.txt`. Build and run as above; under one second.
+2400 random positive rings (n = 3..6 states, kernel scale s up to 4,
+rings (6,3), (9,3), (9,4)): **zero violations** of Lemma B (sharp form
+e^kappa), Lemma C and Lemma A. Pin dependence is strong: the log span of
+1+q* over pins reaches 2.98. The largest observed ratios of the two sides
+are 0.200 (B), 0.031 (C) and 0.194 (A), so the tests are not vacuous, and
+a version of B or A weakened by a factor of 5 would already have been
+violated.
 
 ## Run 1 (reviewer's own code error, retained)
 

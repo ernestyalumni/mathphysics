@@ -1,0 +1,17 @@
+n 3 s 0.5: max ratio B 0.0052, C 0.0314, A 0.0285; max log((1+q*max)/(1+q*min)) over pins 0.0153
+n 3 s   1: max ratio B 0.0224, C 0.0242, A 0.0432; max log((1+q*max)/(1+q*min)) over pins 0.1298
+n 3 s   2: max ratio B 0.1195, C 0.0095, A 0.0674; max log((1+q*max)/(1+q*min)) over pins 1.4613
+n 3 s   4: max ratio B 0.1735, C 0.0108, A 0.1187; max log((1+q*max)/(1+q*min)) over pins 2.3525
+n 4 s 0.5: max ratio B 0.0039, C 0.0189, A 0.0169; max log((1+q*max)/(1+q*min)) over pins 0.0132
+n 4 s   1: max ratio B 0.0211, C 0.0090, A 0.0342; max log((1+q*max)/(1+q*min)) over pins 0.1330
+n 4 s   2: max ratio B 0.0681, C 0.0007, A 0.0652; max log((1+q*max)/(1+q*min)) over pins 0.7538
+n 4 s   4: max ratio B 0.1998, C 0.0001, A 0.1602; max log((1+q*max)/(1+q*min)) over pins 2.2319
+n 5 s 0.5: max ratio B 0.0024, C 0.0090, A 0.0143; max log((1+q*max)/(1+q*min)) over pins 0.0072
+n 5 s   1: max ratio B 0.0196, C 0.0038, A 0.0260; max log((1+q*max)/(1+q*min)) over pins 0.1202
+n 5 s   2: max ratio B 0.0736, C 0.0008, A 0.0564; max log((1+q*max)/(1+q*min)) over pins 0.7670
+n 5 s   4: max ratio B 0.1408, C 0.0000, A 0.1935; max log((1+q*max)/(1+q*min)) over pins 2.9803
+n 6 s 0.5: max ratio B 0.0020, C 0.0055, A 0.0102; max log((1+q*max)/(1+q*min)) over pins 0.0058
+n 6 s   1: max ratio B 0.0122, C 0.0014, A 0.0205; max log((1+q*max)/(1+q*min)) over pins 0.0752
+n 6 s   2: max ratio B 0.0517, C 0.0001, A 0.0410; max log((1+q*max)/(1+q*min)) over pins 0.4400
+n 6 s   4: max ratio B 0.1543, C 0.0000, A 0.1255; max log((1+q*max)/(1+q*min)) over pins 2.0034
+fixtures 2400; violations B 0, C 0, A 0; largest ratios B 0.1998, C 0.0314, A 0.1935
