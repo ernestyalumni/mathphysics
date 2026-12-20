@@ -1,0 +1,33 @@
+YM-N28audit check B: replications 1000000 per layout and model, seed 20261220; two-sided noncoverage of pooled +- k SE
+layout G6  rho    0 innovations gaussian: k=3 32 (3.200e-5), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout G6  rho  0.5 innovations gaussian: k=3 143 (1.430e-4), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout G6  rho  0.8 innovations gaussian: k=3 634 (6.340e-4), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout G6  rho  0.9 innovations gaussian: k=3 2659 (2.659e-3), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout G6  rho 0.95 innovations gaussian: k=3 9723 (9.723e-3), k=6 5 (5.000e-6), k=10 0 (0.000e0)
+layout G6  rho 0.98 innovations gaussian: k=3 24413 (2.441e-2), k=6 328 (3.280e-4), k=10 1 (1.000e-6)
+layout G6  rho  0.9 innovations t3      : k=3 2252 (2.252e-3), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout c   rho    0 innovations gaussian: k=3 174 (1.740e-4), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout c   rho  0.5 innovations gaussian: k=3 811 (8.110e-4), k=6 1 (1.000e-6), k=10 0 (0.000e0)
+layout c   rho  0.8 innovations gaussian: k=3 3036 (3.036e-3), k=6 1 (1.000e-6), k=10 0 (0.000e0)
+layout c   rho  0.9 innovations gaussian: k=3 9410 (9.410e-3), k=6 30 (3.000e-5), k=10 0 (0.000e0)
+layout c   rho 0.95 innovations gaussian: k=3 25475 (2.548e-2), k=6 401 (4.010e-4), k=10 1 (1.000e-6)
+layout c   rho 0.98 innovations gaussian: k=3 60006 (6.001e-2), k=6 4074 (4.074e-3), k=10 142 (1.420e-4)
+layout c   rho  0.9 innovations t3      : k=3 8183 (8.183e-3), k=6 33 (3.300e-5), k=10 0 (0.000e0)
+layout d   rho    0 innovations gaussian: k=3 11 (1.100e-5), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout d   rho  0.5 innovations gaussian: k=3 953 (9.530e-4), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout d   rho  0.8 innovations gaussian: k=3 8781 (8.781e-3), k=6 54 (5.400e-5), k=10 0 (0.000e0)
+layout d   rho  0.9 innovations gaussian: k=3 29300 (2.930e-2), k=6 782 (7.820e-4), k=10 17 (1.700e-5)
+layout d   rho 0.95 innovations gaussian: k=3 73636 (7.364e-2), k=6 5139 (5.139e-3), k=10 229 (2.290e-4)
+layout d   rho 0.98 innovations gaussian: k=3 154763 (1.548e-1), k=6 25666 (2.567e-2), k=10 3220 (3.220e-3)
+layout d   rho  0.9 innovations t3      : k=3 27636 (2.764e-2), k=6 577 (5.770e-4), k=10 5 (5.000e-6)
+layout e   rho    0 innovations gaussian: k=3 6 (6.000e-6), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout e   rho  0.5 innovations gaussian: k=3 294 (2.940e-4), k=6 0 (0.000e0), k=10 0 (0.000e0)
+layout e   rho  0.8 innovations gaussian: k=3 4378 (4.378e-3), k=6 9 (9.000e-6), k=10 0 (0.000e0)
+layout e   rho  0.9 innovations gaussian: k=3 14069 (1.407e-2), k=6 146 (1.460e-4), k=10 1 (1.000e-6)
+layout e   rho 0.95 innovations gaussian: k=3 28778 (2.878e-2), k=6 678 (6.780e-4), k=10 21 (2.100e-5)
+layout e   rho 0.98 innovations gaussian: k=3 46264 (4.626e-2), k=6 2469 (2.469e-3), k=10 98 (9.800e-5)
+layout e   rho  0.9 innovations t3      : k=3 11032 (1.103e-2), k=6 60 (6.000e-5), k=10 0 (0.000e0)
+
+real	9m20.854s
+user	9m17.393s
+sys	0m2.509s

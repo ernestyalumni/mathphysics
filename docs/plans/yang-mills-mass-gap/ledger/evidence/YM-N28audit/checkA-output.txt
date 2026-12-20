@@ -1,0 +1,21 @@
+YM-N28audit check A: n=6 T=24 grid=100000000 stages<=10 trials per seed value=1000000 seed=20261220
+--- d=1/45 g*=0.0113 U_d=1.022470978441
+N25r control eps=0e0: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.64420148349162e-22 C(2)=5.243123690004339e-22; zero allowance: grid x=0.60653065 y=4.97870635842951e-2 incompat=0 exclusion(S>=g*)=true
+N25r control eps=0e0: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.64420148349162e-22 C(2)=5.243123690004339e-22; registered allowance g*^4: grid x=0.00000000 y=0e0 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-6: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499948831895e-14 C(2)=6.737947523397836e-15; zero allowance: grid x=0.08208530 y=3.059090593089009e-7 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-6: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499948831895e-14 C(2)=6.737947523397836e-15; registered allowance g*^4: grid x=0.00000000 y=0e0 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-3: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499862389966e-8 C(2)=6.737946999085992e-9; zero allowance: grid x=0.08208499 y=3.0590212767219756e-7 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-3: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499862389966e-8 C(2)=6.737946999085992e-9; registered allowance g*^4: grid x=0.06578026 y=8.101650691523211e-8 incompat=0 exclusion(S>=g*)=false
+legal trials 1000000 (rejected draws 155495); max certified/true sector weight 0.999999989; max S/g* 0.994409538; min (q - max x)/g* 0.005588429; max nuisance/allowance 0.977463401; incompatibilities 0; false exclusions 0; candidate counterexamples 0
+--- d=1/80 g*=0.0063 U_d=1.012578451883
+N25r control eps=0e0: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.64420148349162e-22 C(2)=5.243123690004339e-22; zero allowance: grid x=0.60653065 y=4.97870635842951e-2 incompat=0 exclusion(S>=g*)=true
+N25r control eps=0e0: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.64420148349162e-22 C(2)=5.243123690004339e-22; registered allowance g*^4: grid x=0.00000000 y=0e0 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-6: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499948831895e-14 C(2)=6.737947523397836e-15; zero allowance: grid x=0.08208530 y=3.059090593089009e-7 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-6: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499948831895e-14 C(2)=6.737947523397836e-15; registered allowance g*^4: grid x=0.00000000 y=0e0 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-3: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499862389966e-8 C(2)=6.737946999085992e-9; zero allowance: grid x=0.08208499 y=3.0590212767219756e-7 incompat=0 exclusion(S>=g*)=false
+N25r control eps=1e-3: true kappa=1.2900149899217615e-5 true odd weight=3.059023205018259e-7 C(1)=8.208499862389966e-8 C(2)=6.737946999085992e-9; registered allowance g*^4: grid x=0.08050970 y=2.723260896953194e-7 incompat=0 exclusion(S>=g*)=false
+legal trials 1000000 (rejected draws 28920); max certified/true sector weight 0.999999999; max S/g* 0.996826309; min (q - max x)/g* 0.001708831; max nuisance/allowance 0.987331978; incompatibilities 0; false exclusions 0; candidate counterexamples 0
+
+real	1m50.285s
+user	1m49.586s
+sys	0m0.490s
