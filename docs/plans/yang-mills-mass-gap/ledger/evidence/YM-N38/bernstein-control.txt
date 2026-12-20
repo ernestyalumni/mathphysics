@@ -1,0 +1,8 @@
+nonconstant_through_cap 7093
+0 floor_lower 1 hi_upper 1.000000000 tail_upper 0.000000000 tv_upper 0.000000000 passing_strides 1 2 4 8 16 32 64 128 256
+1/10 floor_lower 199998557/200000000 hi_upper 1.000004684 tail_upper 0.000000001 tv_upper 0.000004684 passing_strides 1 2 4 8 16 32 64 128 256
+1/2 floor_lower 199135173/200000000 hi_upper 1.002870833 tail_upper 0.000000003 tv_upper 0.002870833 passing_strides 1 2 4 8 16 32 64 128 256
+1 floor_lower 940074471/1000000000 hi_upper 1.043493181 tail_upper 0.000001136 tv_upper 0.043493181 passing_strides 1 2 4 8 16 32 64 128 256
+3/2 floor_lower 614127/800000 hi_upper 1.204996946 tail_upper 0.000065255 tv_upper 0.204996946 passing_strides 1 2 4 8 16 32 64 128 256
+2 floor_lower 504455907/1000000000 hi_upper 1.607491232 tail_upper 0.001458621 tv_upper 0.522283586 passing_strides 1 2 4 8 16 32 64 128 256
+11949/5000 floor_lower 307147677/1000000000 hi_upper 2.203220927 tail_upper 0.011058080 tv_upper 0.755296751 passing_strides 2 4 8 16 32 64 128 256

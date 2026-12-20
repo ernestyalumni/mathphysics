@@ -46,3 +46,5 @@ For the polynomial choose m=1-e,M=1+e when e<1. For the original shifted tempora
 ## Scope and verification
 
 Exact reader and registration in ledger/evidence/YM-N38/. Run python3 corner.py in that directory. The comparison pertains to an open finite corner. It supplies no spatial-volume limit, full-graph Wilson conclusion or continuum estimate.
+
+Independent Grok 4.7 derived the same 47=15+20+12 count and the tilted conditional-row and compact self-adjoint oscillation argument. Receipt SHA-256: 6b33cf4895a7c628eb01458a289b5109c8dddc8cfde626502bf6117e87c9e24b. The reviewer did not audit the interacting Gram arithmetic. The frozen reader returned all five polynomial signs at q=1/2 positive, and ordinary-law signs at beta=0,.1,.5. The direct shifted-polynomial comparison remained inconclusive at 1 and 2.3898. See the separately registered all-spin extension.
