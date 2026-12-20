@@ -1,0 +1,34 @@
+# classes d=4 rmax=4: 34
+    no pass at g=1.0000: threshold not below it (lambda_lp=-1.15e-13)
+M1 d=4 single r=2 threshold t* in [1.00000,1.00000] (adversary at lo: lambda_lp=-1.15e-13 maxviol=1.2e-13 rounds=3)
+    adversary G (class: value) [0, 0, 0, 1]:0.097222 [0, 0, 1, 1]:-0.050926 [0, 1, 1, 1]:-0.024306 [1, 1, 1, 1]:0.013889 Y=0.000e0
+    certificate: 1 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+    with Y forced to 0 at g=1.00000: lambda_lp=-2.696e-13 maxviol=3.0e-10
+    at g=1.00000: lambda_lp=9.237056e-14 lambda_cert=-4.263256e-14
+    adversary G (class: value) [0, 0, 0, 1]:-0.067308 [0, 0, 1, 1]:0.105769 [0, 1, 1, 1]:-0.088942 [1, 1, 1, 1]:-0.009615 Y=0.000e0
+    certificate: 1 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+    at g=1: lambda_lp=9.237056e-14 lambda_cert=-4.263256e-14
+    no pass at g=1.0000: threshold not below it (lambda_lp=-2.13e-14)
+M1 d=4 single r=3 threshold t* in [1.00000,1.00000] (adversary at lo: lambda_lp=-2.13e-14 maxviol=2.1e-14 rounds=2)
+    adversary G (class: value) [0, 0, 0, 1]:0.250000 [0, 1, 1, 1]:-0.062500 [1, 1, 1, 1]:-0.062500 Y=0.000e0
+    certificate: 1 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+    with Y forced to 0 at g=1.00000: lambda_lp=1.519e-10 maxviol=6.5e-10
+    at g=1.00000: lambda_lp=-4.229284e-12 lambda_cert=-8.526513e-14
+    adversary G (class: value) [0, 0, 0, 1]:0.250000 [0, 1, 1, 1]:-0.062500 [1, 1, 1, 1]:-0.062500 Y=0.000e0
+    certificate: 1 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+    at g=1: lambda_lp=-4.229284e-12 lambda_cert=-8.526513e-14
+    no pass at g=1.0000: threshold not below it (lambda_lp=6.11e-10)
+M1 d=4 single r=4 threshold t* in [1.00000,1.00000] (adversary at lo: lambda_lp=6.11e-10 maxviol=7.4e-10 rounds=28)
+    adversary G (class: value) [0, 0, 0, 1]:0.121714 [0, 0, 0, 2]:0.120112 [0, 0, 1, 1]:0.003764 [0, 0, 2, 2]:0.003792 [0, 1, 1, 1]:-0.034192 [1, 1, 1, 1]:-0.126362 Y=0.000e0
+    certificate: 3 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+      mu=1.159956e-9 gate r=4
+      mu=1.646390e-10 pos k/pi=[0.5848, 0.5848, 0.5848, 0.5848]
+
+thread 'main' (2745731) panicked at [local path redacted]/Rust/exact-transfer/examples/ym_r552opt_knabe_sdp.rs:709:55:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
