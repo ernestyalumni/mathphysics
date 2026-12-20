@@ -54,6 +54,12 @@ Checks: C5a `2 delta_W^2 <= I(V; D | C)`; C5b `I(V; D | C) <= (2w)^1 d` with `d 
 Parity control: `L = 12` fair binary cells, density `1 + b prod_i X_i`, `b in {0.3, 0.9}`. Check that `d` equals `((1+b) log(1+b) + (1-b) log(1-b))/(2L)`, that the window `delta_W` is zero, and that the full-exterior mean TV of a single cell equals `b/2`.
 Prediction: C5a, C5b, C5c hold; parity identities hold to `1e-12`.
 
+## Addendum 1 (after run 1, before run 2)
+
+Run 1 (output `output-run1.txt`, kept unchanged) printed `SUMMARY T1 FAIL ... T4 FAIL`.
+- T1: every inequality check passed. The summary flag came from the program requiring the N7 control to fail for **each** parameter set and `eta`; the registration requires failure for at least one `(f, s)`. N7 failed 13 and 19 times of 20 on P2 and never on P1 (where `max c = 0.23`). No rerun of T1; the report states both facts.
+- T4: maximal relative identity error `3.19e-12`, above the registered `1e-12`. Run 2 is a diagnostic only: the same 10000 parameter sets (same seed sequence, T1-T3 replayed first so the generator state is identical), printing for each identity separately the maximal relative error and, at the worst instance, the error relative to the largest absolute term entering it. Rule: if the worst instance is a cancellation (the compared quantity is below `1e-3` of its largest term) and the error relative to that term is below `1e-14`, the excess is attributed to rounding and reported as such; otherwise it is a FINDING. The registered T4 outcome of run 1 remains FAIL at the registered tolerance.
+
 ## Decision rule
 
 A violation of C3, C5, C5a-c, C6-C13 is a FINDING against the corresponding step, to be investigated before any verdict depends on it (it may be an error in my program; the program and output are kept either way). Passing checks support the algebra of the step only.
