@@ -230,6 +230,13 @@ Source: `Rust/exact-transfer/examples/ym_r552ir_controls.rs`, standard library o
   - **The registered absolute band n g in [0.1, 2] failed in two of three cases**: 0.071–0.075 for (m = 0, r = 8) and 2.75–4.58 for m = 5. The seam variance scale depends more on r and m than estimated. The ratio, which is the decision quantity, is unaffected.
   - Overlapping blocks: g(32)/g(16) = 0.957, 0.990, 0.951, all in the band. r^2 g (m = 0, n = 32) = 1.93 (r = 4) and 2.26 (r = 8). g (m = 5, r = 4, n = 32) = 0.925.
 
+**T4 (registered after T1–T3 and before its own run). Seam test in four dimensions.** The test is a massless (and m = 5) four-dimensional lattice Laplacian in continuum normalization, with cells of physical side 1 and n sites per side, for n = 4, 8, 16, 32, 64. The seam observable u_0 is the face-layer field of Proposition 2.1 with product smearing phi(y) = prod_{d=2..4} sin^2(pi y_d/(n+1)) on the cell face. All variances are exact Dirichlet sine-transform sums (separable numerators, full 4D sum over modes). The quantities are:
+
+- R_disj(n) = Var(u_0 | outside the disjoint cell) / Var_B(u_0);
+- R_ov(n) = Var(u_0 | outside the R552bi block V_i that contains the face layer at depth n/2 from its far end) / Var_B(u_0).
+
+Here Var_B is the variance in a Dirichlet box B of side 3n containing the cell in its middle. By domain monotonicity Var_B is a lower bound for the free and pinned-patch variances, so R_disj(n) is a rigorous upper bound on the disjoint g of every patch containing B. Predictions: R_disj(2n)/R_disj(n) lies in [0.4, 0.6] for n >= 8, for both masses; R_ov(n) stays in [0.2, 1] and R_ov(64)/R_ov(32) lies in [0.9, 1.1]. Decision rule: if both hold, Section 2 reports the seam finding as checked numerically in four dimensions; otherwise Section 2 records the discrepancy, and the paper proof is re-examined before submission.
+
 ### 8. Commands
 
 Run from the repository root of this branch, on a machine with rustc:

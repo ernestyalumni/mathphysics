@@ -484,9 +484,102 @@ fn run_t2b() {
     }
 }
 
+// ---------------------------------------------------------------- T4
+// Registered after T1-T3 and before its own run. Four-dimensional seam test.
+
+/// 1D Dirichlet data on a box of side `len`: for each mode k, the squared
+/// coefficient of the observable profile and the eigenvalue 4 sin^2(pi k/(2(len+1))).
+/// `profile[x-1]` is the weight at site x (1-based); zero outside its support.
+fn dirichlet_1d(len: usize, profile: &[f64]) -> (Vec<f64>, Vec<f64>) {
+    let l1 = (len + 1) as f64;
+    let norm = (2.0 / l1).sqrt();
+    let mut coef2 = Vec::with_capacity(len);
+    let mut eig = Vec::with_capacity(len);
+    for k in 1..=len {
+        let mut s = 0.0;
+        for (i, &w) in profile.iter().enumerate() {
+            if w != 0.0 {
+                let x = (i + 1) as f64;
+                s += w * norm * (PI * k as f64 * x / l1).sin();
+            }
+        }
+        coef2.push(s * s);
+        let e = (PI * k as f64 / (2.0 * l1)).sin();
+        eig.push(4.0 * e * e);
+    }
+    (coef2, eig)
+}
+
+/// Variance (up to the common factor a^4) of sum_x c(x) X_x for a Dirichlet
+/// box with separable coefficients: direction 1 a point mass at `s`,
+/// directions 2..4 the smearing profile. Precision L + mass2 (lattice units).
+fn box_variance(len1: usize, s: usize, len_t: usize, profile_t: &[f64], mass2: f64) -> f64 {
+    let mut point = vec![0.0; len1];
+    point[s - 1] = 1.0;
+    let (a1, e1) = dirichlet_1d(len1, &point);
+    let (at, et) = dirichlet_1d(len_t, profile_t);
+    let mut total = 0.0;
+    for k1 in 0..len1 {
+        if a1[k1] == 0.0 {
+            continue;
+        }
+        for k2 in 0..len_t {
+            let p12 = a1[k1] * at[k2];
+            let d12 = e1[k1] + et[k2] + mass2;
+            for k3 in 0..len_t {
+                let p123 = p12 * at[k3];
+                let d123 = d12 + et[k3];
+                let mut inner = 0.0;
+                for k4 in 0..len_t {
+                    inner += at[k4] / (d123 + et[k4]);
+                }
+                total += p123 * inner;
+            }
+        }
+    }
+    total
+}
+
+fn run_t4() {
+    println!("# T4 4D seam test: mass m (cell side 1), n, R_disj, R_ov, ratios to previous n");
+    for &m in [0.0f64, 5.0].iter() {
+        let mut prev: Option<(f64, f64)> = None;
+        for &n in [4usize, 8, 16, 32, 64].iter() {
+            let mass2 = (m / n as f64).powi(2);
+            let beta: Vec<f64> = (1..=n)
+                .map(|j| (PI * j as f64 / (n as f64 + 1.0)).sin().powi(2))
+                .collect();
+            // disjoint cell: box side n, face layer s = n, smearing on 1..n
+            let v_cell = box_variance(n, n, n, &beta, mass2);
+            // R552bi block: side n + n/2, face layer s = n, smearing on 1..n
+            let side_ov = n + n / 2;
+            let mut prof_ov = vec![0.0; side_ov];
+            prof_ov[..n].copy_from_slice(&beta);
+            let v_ov = box_variance(side_ov, n, side_ov, &prof_ov, mass2);
+            // reference box B: side 3n, cell at n+1..2n, face layer s = 2n
+            let side_b = 3 * n;
+            let mut prof_b = vec![0.0; side_b];
+            prof_b[n..2 * n].copy_from_slice(&beta);
+            let v_b = box_variance(side_b, 2 * n, side_b, &prof_b, mass2);
+            let rd = v_cell / v_b;
+            let ro = v_ov / v_b;
+            let (qd, qo) = match prev {
+                Some((pd, po)) => (rd / pd, ro / po),
+                None => (f64::NAN, f64::NAN),
+            };
+            println!(
+                "T4 m={} n={} R_disj={:.6e} R_ov={:.6e} R_disj(n)/R_disj(n/2)={:.4} R_ov(n)/R_ov(n/2)={:.4} n*R_disj={:.4}",
+                m, n, rd, ro, qd, qo, n as f64 * rd
+            );
+            prev = Some((rd, ro));
+        }
+    }
+}
+
 fn main() {
     run_t1();
     run_t2();
     run_t3();
     run_t2b();
+    run_t4();
 }
