@@ -1492,6 +1492,258 @@ fn run_a6() {
     }
 }
 
+// A7 (addendum 2): corner-pair gates under mesh refinement, general n, Lanczos and Jacobi.
+fn tri_solve_lower(l: &[f64], n: usize, b: &mut [f64]) {
+    for i in 0..n {
+        let mut s = b[i];
+        for k in 0..i {
+            s -= l[i * n + k] * b[k];
+        }
+        b[i] = s / l[i * n + i];
+    }
+}
+
+fn tri_solve_upper_t(l: &[f64], n: usize, b: &mut [f64]) {
+    for i in (0..n).rev() {
+        let mut s = b[i];
+        for k in (i + 1)..n {
+            s -= l[k * n + i] * b[k];
+        }
+        b[i] = s / l[i * n + i];
+    }
+}
+
+// smallest eigenvalue of the symmetric tridiagonal (alpha, beta) by Sturm bisection
+fn tridiag_min(alpha: &[f64], beta: &[f64]) -> f64 {
+    let k = alpha.len();
+    let mut lo = f64::INFINITY;
+    let mut hi = f64::NEG_INFINITY;
+    for i in 0..k {
+        let r = (if i > 0 { beta[i - 1].abs() } else { 0.0 }) + (if i + 1 < k { beta[i].abs() } else { 0.0 });
+        lo = lo.min(alpha[i] - r);
+        hi = hi.max(alpha[i] + r);
+    }
+    let count = |x: f64| -> usize {
+        let mut c = 0;
+        let mut d = 1.0;
+        for i in 0..k {
+            let b2 = if i > 0 { beta[i - 1] * beta[i - 1] } else { 0.0 };
+            d = alpha[i] - x - if i > 0 { b2 / d } else { 0.0 };
+            if d == 0.0 {
+                d = -1e-300;
+            }
+            if d < 0.0 {
+                c += 1;
+            }
+        }
+        c
+    };
+    for _ in 0..200 {
+        let mid = 0.5 * (lo + hi);
+        if count(mid) >= 1 {
+            hi = mid;
+        } else {
+            lo = mid;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+fn pair_gate_general(n: usize, e: [i64; 4], ml: f64, dense: bool) -> (usize, f64, Option<f64>, f64) {
+    let h = n / 2;
+    let side = (n + h) as i64;
+    let blocks = [[0i64; 4], e];
+    let mut idx: HashMap<[i64; 4], usize> = HashMap::new();
+    let mut sites: Vec<[i64; 4]> = Vec::new();
+    let mut members: Vec<Vec<usize>> = Vec::new();
+    for b in &blocks {
+        let mut mem = Vec::new();
+        let tot = (side * side * side * side) as usize;
+        for t in 0..tot {
+            let tt = t as i64;
+            let off = [tt % side, tt / side % side, tt / (side * side) % side, tt / (side * side * side)];
+            let x = [n as i64 * b[0] + off[0], n as i64 * b[1] + off[1], n as i64 * b[2] + off[2], n as i64 * b[3] + off[3]];
+            let id = *idx.entry(x).or_insert_with(|| {
+                sites.push(x);
+                sites.len() - 1
+            });
+            mem.push(id);
+        }
+        members.push(mem);
+    }
+    let nn = sites.len();
+    let m2 = (ml / n as f64) * (ml / n as f64);
+    let mut q = vec![0.0; nn * nn];
+    for (i, x) in sites.iter().enumerate() {
+        q[i * nn + i] = 8.0 + m2;
+        for mu in 0..4 {
+            for sg in [-1i64, 1] {
+                let mut y = *x;
+                y[mu] += sg;
+                if let Some(&j) = idx.get(&y) {
+                    q[i * nn + j] = -1.0;
+                }
+            }
+        }
+    }
+    let mut b = vec![0.0; nn * nn];
+    for mem in &members {
+        let k = mem.len();
+        let mut qb = vec![0.0; k * k];
+        for (a, &ia) in mem.iter().enumerate() {
+            for (c, &ic) in mem.iter().enumerate() {
+                qb[a * k + c] = q[ia * nn + ic];
+            }
+        }
+        let lb = chol_lower(&qb, k);
+        for c in 0..k {
+            let mut col = vec![0.0; k];
+            col[c] = 1.0;
+            tri_solve_lower(&lb, k, &mut col);
+            tri_solve_upper_t(&lb, k, &mut col);
+            for a in 0..k {
+                b[mem[a] * nn + mem[c]] += col[a];
+            }
+        }
+    }
+    let l = chol_lower(&q, nn);
+    drop(q);
+    // matvec y = L^T B L x
+    let matvec = |x: &[f64]| -> Vec<f64> {
+        let mut lx = vec![0.0; nn];
+        for i in 0..nn {
+            let mut s = 0.0;
+            for k in 0..=i {
+                s += l[i * nn + k] * x[k];
+            }
+            lx[i] = s;
+        }
+        let mut blx = vec![0.0; nn];
+        for i in 0..nn {
+            let mut s = 0.0;
+            let row = &b[i * nn..(i + 1) * nn];
+            for k in 0..nn {
+                s += row[k] * lx[k];
+            }
+            blx[i] = s;
+        }
+        let mut y = vec![0.0; nn];
+        for k in 0..nn {
+            let v = blx[k];
+            if v != 0.0 {
+                for i in 0..=k {
+                    y[i] += l[k * nn + i] * v;
+                }
+            }
+        }
+        y
+    };
+    // Lanczos with full reorthogonalization
+    let steps = 600.min(nn);
+    let mut seed: u64 = 0x9E3779B97F4A7C15;
+    let mut v: Vec<f64> = (0..nn)
+        .map(|_| {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ((seed >> 11) as f64 / (1u64 << 53) as f64) - 0.5
+        })
+        .collect();
+    let nv = v.iter().map(|x| x * x).sum::<f64>().sqrt();
+    v.iter_mut().for_each(|x| *x /= nv);
+    let mut basis: Vec<Vec<f64>> = vec![v];
+    let mut alpha = Vec::new();
+    let mut beta = Vec::new();
+    let mut checkpoint = f64::NAN;
+    let mut last = f64::NAN;
+    for j in 0..steps {
+        let mut w = matvec(&basis[j]);
+        let a: f64 = w.iter().zip(&basis[j]).map(|(p, q)| p * q).sum();
+        alpha.push(a);
+        for _pass in 0..2 {
+            for vb in &basis {
+                let c: f64 = w.iter().zip(vb).map(|(p, q)| p * q).sum();
+                for i in 0..nn {
+                    w[i] -= c * vb[i];
+                }
+            }
+        }
+        let bt = w.iter().map(|x| x * x).sum::<f64>().sqrt();
+        if j == steps * 2 / 3 {
+            checkpoint = tridiag_min(&alpha, &beta);
+        }
+        if bt < 1e-12 || j + 1 == steps {
+            last = tridiag_min(&alpha, &beta);
+            break;
+        }
+        beta.push(bt);
+        basis.push(w.iter().map(|x| x / bt).collect());
+    }
+    let dense_val = if dense {
+        let mut bl = vec![0.0; nn * nn];
+        for i in 0..nn {
+            for k in 0..nn {
+                let bik = b[i * nn + k];
+                if bik == 0.0 {
+                    continue;
+                }
+                for j in 0..=k {
+                    bl[i * nn + j] += bik * l[k * nn + j];
+                }
+            }
+        }
+        let mut mm = vec![0.0; nn * nn];
+        for i in 0..nn {
+            for k in i..nn {
+                let lki = l[k * nn + i];
+                if lki == 0.0 {
+                    continue;
+                }
+                for j in 0..nn {
+                    mm[i * nn + j] += lki * bl[k * nn + j];
+                }
+            }
+        }
+        for i in 0..nn {
+            for j in 0..i {
+                let v = 0.5 * (mm[i * nn + j] + mm[j * nn + i]);
+                mm[i * nn + j] = v;
+                mm[j * nn + i] = v;
+            }
+        }
+        Some(jacobi_min(&mut mm, nn))
+    } else {
+        None
+    };
+    (nn, last, dense_val, checkpoint)
+}
+
+fn run_a7() {
+    let es: [[i64; 4]; 4] = [[1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]];
+    for &ml in &[0.0, 4.0, 8.0] {
+        for n in [2usize, 3, 4] {
+            let mut deltas = [0.0; 4];
+            for (si, e) in es.iter().enumerate() {
+                let (nn, lan, den, chk) = pair_gate_general(n, *e, ml, n <= 3);
+                deltas[si] = 1.0 - lan;
+                println!(
+                    "A7 ml={} n={} s={} N={} g_lanczos={:.10} (checkpoint {:.10}) g_dense={} diff={}",
+                    ml,
+                    n,
+                    si + 1,
+                    nn,
+                    lan,
+                    chk,
+                    den.map(|v| format!("{:.10}", v)).unwrap_or("-".into()),
+                    den.map(|v| format!("{:.1e}", (v - lan).abs())).unwrap_or("-".into())
+                );
+            }
+            println!(
+                "A7 ml={} n={} delta_s = {:.6e} {:.6e} {:.6e} {:.6e}",
+                ml, n, deltas[0], deltas[1], deltas[2], deltas[3]
+            );
+        }
+    }
+}
+
 fn main() {
     let arg = std::env::args().nth(1).unwrap_or_else(|| "--all".to_string());
     match arg.as_str() {
@@ -1504,6 +1756,7 @@ fn main() {
         "--a34" => run_a3_a4(),
         "--a5" => run_a5(),
         "--a6" => run_a6(),
+        "--a7" => run_a7(),
         _ => {
             if run_checks() {
                 run_main();

@@ -1,4 +1,4 @@
-# YM-R552opt. Optimal squared-generator patch criteria: a floor for full cubes and a passing criterion with diagonal two-block gates
+# YM-R552opt. Optimal squared-generator patch criteria: a floor for full cubes and a criterion with corner-pair gates
 
 ## Result
 
@@ -9,7 +9,7 @@
    - it satisfies (F3) at every gate value up to gamma_r: 27/16, 567/376, 625/501, 1.0176 and 0.8357 at r = 2, ..., 6.
 
    Every law with nondegenerate cores has g_r <= 1 (R552ir Lemma 3.1). Hence no criterion of this class that uses only full-cube gates of size r <= 5 certifies the estimate for any law: not D1's massive Gaussians, and not product measure. The obstruction belongs to the method, not to R552bg's constants. Among adversaries supported on adjacent offsets, G^ax is the best at every r <= 40 (computed). (r+1)^2 gamma_r rises to 68 at r = 40; the corresponding value for R552bg is 674.
-3. **Passing criterion (Theorem B, Section 4).** Add the two-block gates g^(3) and g^(4) of the three- and four-coordinate diagonal pairs of R552bi blocks, and write delta_s = 1 - g^(s). Then
+3. **Criterion with corner-pair gates (Theorem B, Section 4).** Add the two-block gates g^(3) and g^(4) of the three- and four-coordinate diagonal pairs of R552bi blocks, and write delta_s = 1 - g^(s). Then
    - Lambda := (32/21) g_4 - 2/3 - 16 delta_3 - 6 delta_4 > 0 implies ||A u||^2 >= Lambda D_u - defect on interior tests;
    - equivalently, g_4 > 7/16 + (21/2) delta_3 + (63/16) delta_4.
 
@@ -20,13 +20,14 @@
    - The best certificate with cubes {2, 3, 4} and all four pair classes gives 0.183 at m l = 4.
    - Cube gates alone fail at every m l (Theorem A).
    - Pair gates alone (Dobrushin form 1 - sum_s N_s delta_s) fail at m l = 4 (-1.15) and pass at m l = 8 (0.567).
+   - **The m l = 4 pass is an n = 2 artifact.** Registered check A7 refines the corner-pair gates. delta_3 and delta_4 grow by factors of 2.35-2.43 (m l = 4) and 3.75-3.89 (m l = 8) from n = 2 to n = 4, at the same overlap ratio h/n = 1/2. At n = 4, m l = 4, Theorem B fails for every g_4 <= 1. At n = 4, m l = 8, it needs g_4 > 0.786 (g_4 at n = 4 is not computed). Whether the corner gates converge or degenerate as n grows is undecided.
 5. **Failure cases (Section 6).**
    - The massless field fails (Lambda = -1.95). Validity forces every gapless law to fail.
    - The 4D U(1) Coulomb phase cannot be certified at any block size. The non-abelian input needed is a quantitative decorrelation of the native law across one fixed physical block size.
    - Only R552bi overlapping blocks are used, never a disjoint-cell form.
 6. **What remains.**
    - The open estimate (Section 7): the three gates g_4, g^(3), g^(4) for the actual induced law, with Lambda > 0 and vanishing mean defects in the ordered limit. (P) is unchanged.
-   - The next test (Section 8): mesh refinement of these three gates for the massive Gaussian at n = 2, 3, 4, with new code.
+   - The next test (Section 8): the continuum limit (n up to 8 or more, n >> m l) of these three gates for the massive Gaussian, with new matrix-free code by another model family. The test also compares the corner pairs with a wider-overlap diagonal shape.
 
 ## Labels
 
@@ -46,6 +47,7 @@
   - Two-block gates: **computed** (A3) by new dense code in double precision, by this author. They are point values, not certified intervals, and not verified.
   - D1's r = 2 values were **reproduced** by this independent code: all five lie inside D1's brackets. This is an independent-code check of D1 at r = 2 only. It is by the same model family, so it is not verification.
   - The Lambda values are arithmetic on these inputs. The LP value 0.183 is a certificate verified a posteriori in double precision.
+  - A7 refinement values: **computed**, one author, not verified. At n <= 3, dense Jacobi and Lanczos agree to 2.1e-13. At n = 4 only Lanczos (full reorthogonalization) was run. In nine of twelve cases it ended on an invariant Krylov subspace, since the spectrum has few distinct eigenvalues. In the other three (the axis pairs) the 400-step and final values agree to the ten printed digits.
 - **Item 5.**
   - Massless: arithmetic on computed values.
   - "Every gapless law fails": a consequence of the theorems together with the unreviewed R552bh chain and (P), so **conjectured**.
@@ -172,7 +174,7 @@ For T positive definite, T - alpha 1 1^T >= 0 if and only if alpha 1^T T^{-1} 1 
 - *The r >= 23 floor.* It locates R552ir Corollary 3.2's floor: the method itself needs r >= 6, and R552bg's particular certificate raises this to 23. Whether some certificate of K beats g = 1 for some r between 6 and 22 is open; A5, which was meant to bracket r = 5 and 6, did not complete (Section 9).
 - *Simple certificates do not suffice.* A paper computation (Krawtchouk inversion) shows that no certificate built from uniform cube weights and positivity at the 16 corners k in {0, pi}^4 alone certifies anything at any r. A cube-only certificate needs non-uniform weights or non-corner positivity points.
 - *Why the gates cannot tell.* Product measure has G_delta >= 0 for every delta and gap one, yet the gate data cannot distinguish it from G^ax.
-- *Mechanism.* G^ax has positive axis cross terms (the sign that overlapping blocks produce) and puts its frustration on corner-touching diagonal neighbors. A cube gate tested by any weight sees the positive axis terms with weight at least that of the diagonal terms, for example 3/4 against (3/4)^4 at r = 4. In one dimension there are no diagonal neighbors, which is why the one-dimensional program is close to R552bg there.
+- *Mechanism.* G^ax has positive axis cross terms (the sign that overlapping blocks produce) and puts its frustration on corner-touching diagonal neighbors. A cube gate tested with uniform or sine weights sees the positive axis terms with a larger weight than the diagonal ones (3/4 against (3/4)^4 at r = 4 for uniform weights). Theorem A shows that no signed weight does better at r <= 5. In one dimension there are no diagonal neighbors, which is why the one-dimensional program is close to R552bg there.
 - *Optimality (A2).* Every adversary supported on adjacent offsets alone is a mixture of the four corner-orbit functions E_j / C(4, j), where E_j = sum over |S| = j of prod_S (1 - cos k) prod_{S^c} (1 + cos k). The best gate value over all mixtures equals gamma_r for r = 2, ..., 40, attained at the pure axis function. Adversaries with far offsets could do better. The true threshold of K at r = 6 is therefore at least 0.8357, and no upper bound below one is known for 6 <= r <= 22.
 
 ### 4. Theorem B: the diagonal two-block criterion
@@ -237,7 +239,19 @@ The g_4 brackets are D1's `grid-output.txt`. The delta_s are A3 point values at 
 
 - *Cubes only.* Theorem A decides the single cubes r = 2, 3, 4 and the joint set exactly, for every m l. The registered LP (M1) agrees: values at most 6e-10 at g = 1 after convergence.
 - *Margin at m l = 4.* Lambda = 0.103, against a threshold on g_4 of 0.860 (lb g_4 = 0.927), a margin of 7.8 percent.
-- *n = 2 only.* All values are for the n = 2 lattice; mesh dependence is the next test (Section 8).
+- *n = 2 only.* All values in this table are for the n = 2 lattice.
+
+**Refinement of the pair gates (A7, registered in addendum 2).** Values of delta_s; n = 2 and n = 4 share the overlap ratio h/n = 1/2, while n = 3 has h/n = 1/3.
+
+| m l | n | delta_1 | delta_2 | delta_3 | delta_4 |
+|---|---|---|---|---|---|
+| 0 | 2 / 3 / 4 | 0.0825 / 0.1285 / 0.1042 | 0.0938 / 0.1174 / 0.1409 | 0.0872 / 0.0952 / 0.1343 | 0.0776 / 0.0778 / 0.1207 |
+| 4 | 2 / 3 / 4 | 0.0172 / 0.0450 / 0.0281 | 0.0253 / 0.0533 / 0.0618 | 0.0289 / 0.0517 / 0.0702 | 0.0302 / 0.0478 / 0.0710 |
+| 8 | 2 / 3 / 4 | 0.0026 / 0.0097 / 0.0037 | 0.0045 / 0.0147 / 0.0177 | 0.0060 / 0.0173 / 0.0232 | 0.0071 / 0.0184 / 0.0266 |
+
+- *Effect on Theorem B at n = 4.* The required g_4 > (21/32)(2/3 + 16 delta_3 + 6 delta_4) is 1.455 at m l = 4, so the criterion fails for every g_4 <= 1. It is 0.786 at m l = 8. The n = 4 value of g_4 is not computed (N = 104976).
+- *The axis pairs grow less.* At m l = 4, delta_1 goes from 0.017 to 0.028 between n = 2 and n = 4. The two- to four-coordinate diagonals grow by factors of 2.35 to 2.44. The degradation is concentrated where blocks meet along edges and corners.
+- *Lattice spacing against correlation length.* For m l = 4 and 8 the lattice spacing 1/n at n <= 4 is not small compared with the correlation length 1/(m l). Part of the change is the approach to the continuum, not necessarily a divergence. Two points with the same h/n cannot separate the two.
 
 ### 6. Failure cases
 
@@ -253,15 +267,16 @@ What the criterion demands of a law is quantitative, at one fixed physical block
 - (a) g_4 >= 7/16 + 10.5 delta_3 + 3.94 delta_4;
 - (b) corner-touching blocks are close to conditionally independent given their surroundings: delta_3 and delta_4 about 0.03 or less when g_4 is about 0.93.
 
-In the Gaussian calibration this needs m l of about 4 or more. A Coulomb law has no such scale: its correlations at every block size are the massless ones, so (b) fails at every block size.
+In the Gaussian calibration at n = 2 this needs m l of about 4 or more; at n = 4 more than 4 (A7); the continuum value is open. A Coulomb law has no such scale: its correlations at every block size are the massless ones, so (b) fails at every block size.
 
 *The non-abelian input* is therefore a dynamically generated length. One needs an estimate showing that the native SU(2) law, at some fixed physical cell size, has diagonal two-block gates within about 0.03 of one and an r = 4 cube gate above about 0.86. Nothing in the present chain provides it. It is the mass gap at one finite scale, in variance form.
 
 **Seam.**
 - All shapes are R552bi overlapping blocks; no disjoint-cell form is used.
 - For disjoint cells, the face-neighbor two-block gate would tend to delta = 1 as a -> 0 (the seam test of R552ir Proposition 2.1). The criterion therefore fails there; it does not certify falsely.
-- *A residual mesh question.* In the diagonal pairs of R552bi blocks, the two exclusive parts come within lattice distance two along two-dimensional edges, for example near {x_1 = n, x_2 = 3n/2}. Near those edges both parts also border the pinned exterior. Locally the four quadrants around such an edge are V_0 only, overlap, V_e only and exterior.
-- A continuum splitting argument suggests the gate stays bounded below as n -> infinity. It uses an angular partition of unity around the edge, together with a Hardy inequality for fields vanishing on the exterior quadrant. This is **conjectured**, not proved, and it is the point of the next test.
+- *A measured mesh problem for the diagonal pairs.* In the diagonal pairs of R552bi blocks, the two exclusive parts come within lattice distance two along two-dimensional edges, for example near {x_1 = n, x_2 = 3n/2}. Near those edges both parts also border the pinned exterior. Locally the four quadrants around such an edge are V_0 only, overlap, V_e only and exterior.
+- *What A7 found.* The diagonal gates degrade under refinement (Section 5). By the registered rule of addendum 2, R3 failed by growth, at every m l including the massless control (ratios 1.54-1.55 there). The note therefore records a **seam signature for the corner pairs up to n = 4**: Theorem B needs either the continuum values of delta_3 and delta_4 or a different diagonal shape before any continuum use.
+- *Heuristic against a true divergence.* A continuum splitting argument suggests the gates stay bounded below as n -> infinity. It uses an angular partition of unity around each edge and a Hardy inequality for fields that vanish on the exterior quadrant. If so, the growth is an approach to a finite continuum value, possibly well above the n = 2 values. This is **conjectured**. Two lattices with the same h/n cannot decide it.
 
 ### 7. Transfer to the actual measure: the remaining open estimate
 
@@ -277,33 +292,42 @@ The following estimate, together with (P) of R552ir (1.3)/(1.4) (unchanged), clo
 Notes on (Q_B):
 - *Not a Gaussian statement.* The tests are all bounded invariant functions, not linear ones. For Gaussian laws linear tests suffice (R552ir Section 4.1); for the native law they do not.
 - *Isotropy.* The native step treats time specially, so the gates of different diagonal offsets may differ. The sum form above allows that.
-- *Gaussian calibration at n = 2.* (Q_B) holds at m l = 4 (Lambda = 0.10) and comfortably at m l = 8 (0.70).
+- *Gaussian calibration.* At n = 2, (Q_B) holds at m l = 4 (Lambda = 0.10) and comfortably at m l = 8 (0.70). At n = 4 it already fails at m l = 4, and at m l = 8 it needs g_4 > 0.786 (A7). The continuum calibration is unknown and is the D2 question. It may require a cell side of well over eight correlation lengths, or a better diagonal shape.
 - *Core nondegeneracy.* (N) of R552ir is not needed: Theorem B uses no upper bound on g.
 
-(Q_B) replaces R552ir (1.1)-(1.2). It is a finite list of 25 patch inequalities at one fixed physical scale, with a margin that a cell of a few correlation lengths would satisfy. It is still a nonperturbative statement about the induced law, and it is the remaining open estimate of route R552 / CMV7, together with (P).
+(Q_B) replaces R552ir (1.1)-(1.2). It is a finite list of 25 patch inequalities at one fixed physical scale. Unlike R552ir (1.2), it is attainable in principle at r = 4 (Theorem A shows that no full-cube version is attainable at r <= 5). Its continuum Gaussian calibration is open after A7. It is still a nonperturbative statement about the induced law, and it is the remaining open estimate of route R552 / CMV7, together with (P).
+
+Theorem B uses no property of h beyond far commutation. Its identity is combinatorial on the index lattice, so it holds for every overlap h with n - h > d_k. A wider overlap, for example h = 3n/4, enlarges the corner overlaps and is the obvious remedy if the corner gates degrade.
 
 ### 8. Next decisive finite test (design only, not run)
 
 **D2: mesh refinement of Lambda for the four-dimensional lattice Gaussian.**
 
-- **Question.** Does Lambda at a fixed m l stay positive as the lattice is refined? In particular, do the corner-pair gates delta_3 and delta_4 stay bounded (no seam signature)? The answer decides whether Theorem B is a usable continuum target and fixes the calibration m l.
-- **Fixture.** As D1: continuum-normalized precision Q = L + (m l / n)^2 in lattice units, Dirichlet pins, R552bi blocks. n in {2, 3, 4} (h = 1, 1, 2); m l in {4, 6, 8}, plus the massless control.
-- **Quantities.**
-  - g^(3) and g^(4): the two-block gates, where N = |V_0 ∪ V_e| is at most 2 (n+h)^4, that is 2592 at n = 4.
-  - g_4: the r = 4 cube, side 4n + h, so N = 6561, 28561 and 104976 for n = 2, 3, 4.
-  - Lambda_lb = (32/21) g_4^lb - 2/3 - 16 delta_3^ub - 6 delta_4^ub.
-- **Method.** Certified brackets:
-  - upper bounds on g from Rayleigh quotients of Lanczos vectors;
-  - lower bounds from an inertia test of Q B Q - t Q. This is banded LDL for the pairs and for the cube at n <= 3. The n = 4 cube needs a matrix-free lower bound (for example Temple's inequality with a certified gap to the second Ritz value), or a memory budget above 0.5 GB, which needs PI approval.
+- **Question.** A7 showed that the corner-pair gates degrade from n = 2 to n = 4. D2 asks whether, in the continuum limit n >> m l:
+  - delta_3 and delta_4 converge, and to what;
+  - g_4 converges, and to what;
+  - Lambda is positive at some m l, for the overlap h = n/2 and for a wider overlap h = 3n/4.
+
+  The answer decides whether Theorem B is a usable continuum target, and it fixes the calibration m l.
+- **Fixture.** As D1: continuum-normalized precision Q = L + (m l / n)^2 in lattice units, Dirichlet pins, R552bi-type blocks of side n + h.
+  - n in {4, 6, 8} for the pairs (N up to about 2 (n+h)^4, that is 2 x 12^4 = 41472 at n = 8);
+  - n in {2, 4} for the cube g_4 (N = 104976 at n = 4);
+  - h/n in {1/2, 3/4};
+  - m l in {4, 8, 16}, plus the massless control.
+- **Quantities.** The gates g^(3) and g^(4), the cube gate g_4, and Lambda_lb = (32/21) g_4^lb - 2/3 - 16 delta_3^ub - 6 delta_4^ub.
+- **Method.** Matrix-free throughout: B and Q enter only through block solves and sparse products.
+  - Upper bounds on g from Lanczos Ritz vectors.
+  - Lower bounds from Temple's inequality with a certified lower bound on the second eigenvalue, or from a preconditioned inertia test.
+  - A7's dense values at n = 2, 3 and Lanczos values at n = 4 serve as reference points. They may be read only after D2's own n = 4 values are committed.
+  - A memory budget above 0.5 GB needs PI approval.
 - **Independence.**
   - Written by another model family (Codex) from the definitions in Sections 4 and 7 only.
   - It must not reuse `ym_r552ir_d1.rs` (D1) or this note's program, and must not read their outputs before its own are committed.
   - Registered before running; one core, nice 19, no GPU.
 - **Decision rule.**
-  - If Lambda_lb > 0 at m l = 4 for n = 2, 3, 4 and Lambda(n = 4) / Lambda(n = 2) >= 0.5: record Theorem B as mesh-stable at m l = 4.
-  - If Lambda turns negative at m l = 4 but stays positive at m l = 8, with ratio >= 0.5: record m l about 8 as the calibration target.
-  - If delta_3 or delta_4 grows by a factor of at least 1.5 per refinement step at every m l (a seam signature): record that the corner pairs need a larger overlap (h > n/2) or a different shape, and redo Theorem B for it.
-- **Soft predictions, to be firmed at registration.** At m l = 4, delta_3 and delta_4 change by less than 30 percent from n = 2 to n = 4. g_4 decreases with n, as C7 of D1 shows in d = 2. Lambda(n = 4) lies in [0, 0.1].
+  - *Convergence.* If delta_3(n = 8) / delta_3(n = 6) and delta_3(n = 6) / delta_3(n = 4) both lie in [0.9, 1.15] for some h/n: record the extrapolated continuum gates. Then record the smallest m l with Lambda_lb > 0 as the calibration target.
+  - *Degeneration.* If delta_3 or delta_4 keeps growing by at least 1.3 per step at both h/n and every m l: record that corner pairs of overlapping cubes degenerate. Theorem B then needs a different input (for example a three-block gate around each corner, or a higher-order relation), and full-cube criteria remain closed at r <= 5 by Theorem A.
+- **Soft predictions, to be firmed at registration.** At m l = 8 and h/n = 1/2, delta_3 converges to a value in [0.03, 0.15]. The wider overlap h/n = 3/4 lowers delta_3 and delta_4 at fixed n and m l. g_4 at m l = 8 stays above 0.9 at n = 4.
 
 ### 9. Computations, registration and outcomes
 
@@ -326,6 +350,7 @@ Notes on (Q_B):
 - `checks-output-rerun.txt`: the checks rerun with the addendum build; byte-identical.
 - `main-run1-registered.txt`: M1 with the registered build. No pass at g = 1 for r = 2, 3, 4; at r = 3 the LP adversary is exactly G^ax. A reporting sort then panicked on a NaN after an LP refactorization, so the registered M2 table did not run. It is superseded by Theorem A for the cube-only rows; M3 (d = 2) was not run.
 - `a12-output.txt` (A1-A2), `a34-output.txt` (A3-A4) and `a6-output.txt` (A6, a post-registration diagnostic of the closed form, written after A4; labeled in the source).
+- `a7-output.txt` (A7): registered in `addendum-2.md` (0c8cd66b6) before its code; build bfd0a3dba1e0b5d7; about 4 min, under 200 MB.
 - `a5-output.txt` (A5): **not completed.** The first attempt stopped at its first LP with a spurious "primal infeasible". The second, after the fixes listed under Builds, stopped at the LP iteration limit (200000 pivots): degenerate cycling of this simple revised simplex at 126 rows. No A5 number exists. The r = 5, 6 thresholds of K are open beyond the floors 1.0176 and 0.8357.
 
 **Builds.**
@@ -350,6 +375,10 @@ Notes on (Q_B):
 | Q3 (ii) delta_s decreasing in m l; delta_1(m l = 4) in [0.005, 0.05] | held (0.0172) |
 | Q4 prior: closed pair form fails at m l = 4, full program closer | held (closed -1.15; full program 0.183) |
 | Q5 t*_5, t*_6 >= f_5, f_6 | untested: A5 did not complete (LP iteration limit) |
+| R1 dense and Lanczos agree to 1e-8 | held (at most 2.1e-13) |
+| R2 n = 2 reproduces A3 to 1e-9 | held (identical printed digits) |
+| R3 no seam signature: delta_s(n = 4) / delta_s(n = 2) in [0.5, 1.5] for s = 3, 4, m l = 4, 8 | **failed by growth**: 2.43, 2.35 (m l = 4); 3.89, 3.75 (m l = 8) |
+| R4 massless delta_s < 0.2 at n = 4 | held (at most 0.141) |
 
 **Commands** (from the repository root of this branch).
 
@@ -360,6 +389,7 @@ E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552opt
 (ulimit -v 524288; nice -n 19 ./knabe --a12) | cmp - $E/a12-output.txt          # seconds
 (ulimit -v 524288; nice -n 19 ./knabe --a34) | cmp - $E/a34-output-finalbuild.txt   # about 1 min
 (ulimit -v 524288; nice -n 19 ./knabe --a6)  | cmp - $E/a6-output.txt
+(ulimit -v 524288; nice -n 19 ./knabe --a7)  | diff - $E/a7-output.txt   # about 4 min; the file ends with an exit line
 ```
 
 `a34-output.txt` was produced by build ceaf6c5a, before A6 and the LP fixes. The final build gives `a34-output-finalbuild.txt`. In it the A3 gate values, every verdict and both pass values (0.1828181 and 0.8106105) are identical. The failing rows differ only at roundoff level (|lambda| below 4e-12) and in which of several optimal adversaries is printed. `a12-output.txt` and `a6-output.txt` are reproduced byte for byte by the final build.
@@ -369,7 +399,8 @@ E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552opt
 - **GAP:** no gate of (Q_B), and not (P), is proved for the induced law. This note moves the patch input; it does not supply it.
 - Theorem A covers Gram-level arguments only. A criterion that uses higher-order relations of the projections is not excluded: for example products Q_i Q_j Q_k, or the Markov property beyond pairwise commutation. Neither is a non-variance method (couplings, Dobrushin-Shlosman).
 - For 6 <= r <= 22 it is open whether any full-cube certificate of K certifies anything at g <= 1. The floor is gamma_r; the only known upper bound below one is R552bg's, from r = 23 on. A5 (r = 5, 6) did not complete because of an LP cycling failure. A robust SDP solver, or a better LP pivot rule, would settle it.
-- Two-block gates: computed at n = 2 only, as point values, by one author, without certified brackets. Mesh dependence is unknown (Section 6 seam remark). D1's r = 4 value g_4, on which Theorem B's pass rests, is not independently reproduced. This note reproduced only D1's r = 2 values, and with code by the same model family.
+- Two-block gates: point values at n = 2, 3, 4, by one author, without certified brackets. They degrade from n = 2 to n = 4 (A7). Their continuum limit is unknown, and with it the continuum validity of the m l = 4 pass, which fails already at n = 4.
+- g_4 is known only at n = 2 (D1); its n = 4 value, needed to decide m l = 8 at n = 4, is not computed. D1's r = 4 value is not independently reproduced. This note reproduced only D1's r = 2 values, and with code by the same model family.
 - The non-isotropic form of Theorem B (time direction special) is stated; its defect bookkeeping is not written separately from R552bg's.
 - The claim that every gapless law fails uses R552bh, (P) and R552ir Section 4.3, all unreviewed. The U(1) masslessness theorem was not opened.
 - The registered M2 LP table did not run (superseded by Theorem A for cube-only rows); M3 (d = 2) did not run.
@@ -377,7 +408,7 @@ E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552opt
 
 ## Questions for the strategist
 
-1. Adopt (Q_B) of Section 7 (one r = 4 cube gate and the 24 corner-pair gates, margin Lambda > 0) as the patch input (Q) of route R552 / CMV7, in place of R552ir (1.1)-(1.2)? Should work aimed at full-cube gates at r <= 5 (and the CMV7d-h finite-patch certificates in that form) stop, given Theorem A?
+1. Record (Q_B) of Section 7 (one r = 4 cube gate and the 24 corner-pair gates, margin Lambda > 0) as the candidate patch input (Q) of route R552 / CMV7, in place of R552ir (1.1)-(1.2), pending D2's continuum calibration? Should work aimed at full-cube gates at r <= 5 (and the CMV7d-h finite-patch certificates in that form) stop, given Theorem A?
 2. Assign D2 (Section 8) to Codex with fresh code? It also serves as the independent check of D1's g_4 at n = 2 that the D1 note requested.
 
 ## Resume here
@@ -386,9 +417,13 @@ E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552opt
 - The optimal program K and its validity argument.
 - Theorem A, with exact adversary values and the floor curve to r = 40.
 - Theorem B, with an exact coefficient check.
-- The D1 table with independent n = 2 two-block gates.
+- The D1 table with independent n = 2 two-block gates, and the A7 refinement to n = 4, which removes the m l = 4 pass.
 - Failure cases, the open estimate (Q_B) and the D2 design.
 
-**Next concrete step.** Register and run D2 with a second model family. In parallel, try to remove the corner pairs by a larger diagonal overlap, or by a higher-order (non-Gram) relation. Theorem A says some extra input beyond full-cube gates is unavoidable at r <= 5; the question is whether an input that is easier to estimate for the native law than corner-pair gates exists.
+**Next concrete step.** Register and run D2 with a second model family: the continuum limit of the corner gates and of g_4, at h/n = 1/2 and 3/4. On paper:
+- Rerun Theorem B's identity for other certificates that weight the corner pairs less. The LP of A4 is the tool; add the T_4 >= 0 cuts and a weight on delta_3 and delta_4.
+- Try a three-block corner gate, which may be better behaved than the pairs.
+
+Theorem A says some input beyond full-cube gates is unavoidable at r <= 5. The question is which input is both mesh-stable and closest to an estimate for the native law.
 
 **Lower priority.** Fix the LP (lexicographic or perturbed pivoting) and run A5 to find the smallest cube size at which full cubes alone can certify anything (it is at least 6). This matters only if corner-pair gates turn out to be hard to estimate.

@@ -1,0 +1,46 @@
+A7 ml=0 n=2 s=1 N=135 g_lanczos=0.9174764224 (checkpoint 0.9174764224) g_dense=0.9174764224 diff=2.9e-14
+A7 ml=0 n=2 s=2 N=153 g_lanczos=0.9062409797 (checkpoint NaN) g_dense=0.9062409797 diff=2.7e-14
+A7 ml=0 n=2 s=3 N=159 g_lanczos=0.9127647424 (checkpoint NaN) g_dense=0.9127647424 diff=3.1e-14
+A7 ml=0 n=2 s=4 N=161 g_lanczos=0.9223680750 (checkpoint NaN) g_dense=0.9223680750 diff=4.4e-16
+A7 ml=0 n=2 delta_s = 8.252358e-2 9.375902e-2 8.723526e-2 7.763192e-2
+A7 ml=0 n=3 s=1 N=448 g_lanczos=0.8715358500 (checkpoint NaN) g_dense=0.8715358500 diff=1.1e-13
+A7 ml=0 n=3 s=2 N=496 g_lanczos=0.8826457210 (checkpoint NaN) g_dense=0.8826457210 diff=1.4e-13
+A7 ml=0 n=3 s=3 N=508 g_lanczos=0.9048339322 (checkpoint NaN) g_dense=0.9048339322 diff=1.6e-13
+A7 ml=0 n=3 s=4 N=511 g_lanczos=0.9222315806 (checkpoint NaN) g_dense=0.9222315806 diff=6.7e-16
+A7 ml=0 n=3 delta_s = 1.284642e-1 1.173543e-1 9.516607e-2 7.776842e-2
+A7 ml=0 n=4 s=1 N=2160 g_lanczos=0.8957715732 (checkpoint 0.8957715732) g_dense=- diff=-
+A7 ml=0 n=4 s=2 N=2448 g_lanczos=0.8591264993 (checkpoint NaN) g_dense=- diff=-
+A7 ml=0 n=4 s=3 N=2544 g_lanczos=0.8656833962 (checkpoint NaN) g_dense=- diff=-
+A7 ml=0 n=4 s=4 N=2576 g_lanczos=0.8793420773 (checkpoint NaN) g_dense=- diff=-
+A7 ml=0 n=4 delta_s = 1.042284e-1 1.408735e-1 1.343166e-1 1.206579e-1
+A7 ml=4 n=2 s=1 N=135 g_lanczos=0.9828109653 (checkpoint NaN) g_dense=0.9828109653 diff=2.4e-14
+A7 ml=4 n=2 s=2 N=153 g_lanczos=0.9746848243 (checkpoint NaN) g_dense=0.9746848243 diff=4.5e-14
+A7 ml=4 n=2 s=3 N=159 g_lanczos=0.9710866183 (checkpoint NaN) g_dense=0.9710866183 diff=3.4e-14
+A7 ml=4 n=2 s=4 N=161 g_lanczos=0.9698096668 (checkpoint NaN) g_dense=0.9698096668 diff=3.1e-15
+A7 ml=4 n=2 delta_s = 1.718903e-2 2.531518e-2 2.891338e-2 3.019033e-2
+A7 ml=4 n=3 s=1 N=448 g_lanczos=0.9549540602 (checkpoint NaN) g_dense=0.9549540602 diff=1.0e-13
+A7 ml=4 n=3 s=2 N=496 g_lanczos=0.9466866488 (checkpoint NaN) g_dense=0.9466866488 diff=1.7e-13
+A7 ml=4 n=3 s=3 N=508 g_lanczos=0.9482684498 (checkpoint NaN) g_dense=0.9482684498 diff=1.8e-13
+A7 ml=4 n=3 s=4 N=511 g_lanczos=0.9522338148 (checkpoint NaN) g_dense=0.9522338148 diff=8.2e-15
+A7 ml=4 n=3 delta_s = 4.504594e-2 5.331335e-2 5.173155e-2 4.776619e-2
+A7 ml=4 n=4 s=1 N=2160 g_lanczos=0.9719277001 (checkpoint 0.9719277001) g_dense=- diff=-
+A7 ml=4 n=4 s=2 N=2448 g_lanczos=0.9381514896 (checkpoint NaN) g_dense=- diff=-
+A7 ml=4 n=4 s=3 N=2544 g_lanczos=0.9297674181 (checkpoint NaN) g_dense=- diff=-
+A7 ml=4 n=4 s=4 N=2576 g_lanczos=0.9289622862 (checkpoint NaN) g_dense=- diff=-
+A7 ml=4 n=4 delta_s = 2.807230e-2 6.184851e-2 7.023258e-2 7.103771e-2
+A7 ml=8 n=2 s=1 N=135 g_lanczos=0.9974250247 (checkpoint NaN) g_dense=0.9974250247 diff=3.2e-14
+A7 ml=8 n=2 s=2 N=153 g_lanczos=0.9954875193 (checkpoint NaN) g_dense=0.9954875193 diff=6.3e-14
+A7 ml=8 n=2 s=3 N=159 g_lanczos=0.9940245890 (checkpoint NaN) g_dense=0.9940245890 diff=3.9e-14
+A7 ml=8 n=2 s=4 N=161 g_lanczos=0.9929189360 (checkpoint NaN) g_dense=0.9929189360 diff=6.8e-15
+A7 ml=8 n=2 delta_s = 2.574975e-3 4.512481e-3 5.975411e-3 7.081064e-3
+A7 ml=8 n=3 s=1 N=448 g_lanczos=0.9903097620 (checkpoint NaN) g_dense=0.9903097620 diff=1.2e-13
+A7 ml=8 n=3 s=2 N=496 g_lanczos=0.9852878543 (checkpoint NaN) g_dense=0.9852878543 diff=2.1e-13
+A7 ml=8 n=3 s=3 N=508 g_lanczos=0.9827466602 (checkpoint NaN) g_dense=0.9827466602 diff=2.0e-13
+A7 ml=8 n=3 s=4 N=511 g_lanczos=0.9815700458 (checkpoint NaN) g_dense=0.9815700458 diff=1.5e-14
+A7 ml=8 n=3 delta_s = 9.690238e-3 1.471215e-2 1.725334e-2 1.842995e-2
+A7 ml=8 n=4 s=1 N=2160 g_lanczos=0.9962539911 (checkpoint 0.9962539911) g_dense=- diff=-
+A7 ml=8 n=4 s=2 N=2448 g_lanczos=0.9822801881 (checkpoint NaN) g_dense=- diff=-
+A7 ml=8 n=4 s=3 N=2544 g_lanczos=0.9767737681 (checkpoint NaN) g_dense=- diff=-
+A7 ml=8 n=4 s=4 N=2576 g_lanczos=0.9734137697 (checkpoint NaN) g_dense=- diff=-
+A7 ml=8 n=4 delta_s = 3.746009e-3 1.771981e-2 2.322623e-2 2.658623e-2
+exit=0
