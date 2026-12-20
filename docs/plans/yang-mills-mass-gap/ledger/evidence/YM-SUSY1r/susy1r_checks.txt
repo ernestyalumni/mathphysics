@@ -1,0 +1,55 @@
+== Part A: the projection Pi of (7.1)
+[PASS] A1 Pi^2 = Pi
+     rank Pi = 16
+[PASS] A2 rank Pi = 16 (the (1/2,3/2)+(3/2,1/2) hook)
+[PASS] A3 Pi is symmetric for the Minkowski pairing: <X,Pi Y> = <Pi X,Y>
+[PASS] A4 Pi(v_a g_bc) = 0: D = Pi dT does not see the trace of T
+[PASS] A5 Pi(k_a k_b k_c) = 0
+[PASS] A6 Pi(k_a (k_b k_c - g_bc k^2)) = 0: D is blind to improvement terms
+== Part B: the test tensor (E.1)-(E.2), R = 1, a = basis covectors
+[PASS] B1 C_abc = -C_bac
+[PASS] B2 g^{ac} C_abc = 0
+[PASS] B3 Pi C = C
+[PASS] B4 d^a C_abc = d_c w_b   (first identity of (E.2))
+[PASS] B5 d^c C_abc = box B_ab = d_a w_b - d_b w_a   (second identity of (E.2))
+[PASS] B6 C involves only theta', theta'', ... (compact time support |t| <= R)
+[PASS] B7 w - a theta involves only theta', theta'', ... (compact time support)
+[PASS] B8 C and w are functions of x/R (degree = theta order in every term)
+[PASS] B9 future of the step: C = 0, w = a
+[PASS] B10 <C, Pi X> = <C, X> at sample points (so trace of T irrelevant)
+[PASS] B11 C is not identically zero
+[PASS] B12 control: coefficient 2 instead of 3 in (E.1) is detected (trace != 0)
+== Part C: free massless comparators (vacuum-to-two-particle amplitudes of D)
+[PASS] C1 scalar: two-particle amplitude of T is conserved (canonical and improved)
+[PASS] C2 scalar: trace = 2 p1.p2 (canonical), 0 (improved, xi = 1/6)
+[PASS] C3 scalar: D amplitude identical for canonical and improved T
+[PASS] C4 scalar: Pi dT amplitude = -(1/2) Pi((p1^p2)(p1-p2))
+[PASS] C5 scalar: D amplitude nonzero for every non-collinear pair
+[PASS] C9 control: T without its metric term is detected as not conserved
+[PASS] C10 control: collinear pair (null total momentum) gives D amplitude 0
+     witness: Euclidean sum of squares of D components, pair (0,1) = 21866
+[PASS] C6 Maxwell: two-photon amplitude of T is conserved
+[PASS] C7 Maxwell: two-photon amplitude of T is traceless
+[PASS] C8 Maxwell: D amplitude nonzero for all four polarization pairs
+     witness: Euclidean sum of squares of D components, first pair = 5304702
+== Part D: invariants of the null rotations fixing p = (1,0,0,1)
+[PASS] D1 stabilizer of p in so(1,3) has dimension 3
+[PASS] D2 null rotations [stab,stab] span dimension 2
+[PASS] D3 null rotations are nilpotent on vectors (N^3 = 0)
+[PASS] D4 null-rotation invariant vectors = span{p}
+     invariant symmetric two-tensors: dimension 2
+[PASS] D5 invariant symmetric two-tensors = span{p p, g^-1} (dimension 2)
+[PASS] D6 conservation removes g^-1 (p_m g^{mn} = p^n != 0)
+     invariant antisymmetric two-tensors: dimension 2
+[PASS] D7 invariant two-forms have dimension 2 (p^e1, p^e2: Maxwell-type)
+== Part E: exponent arithmetic of (E.4)-(E.5) and (7.5)
+[PASS] E1 h_n = e 2^{-n-2} and R_n h_n = L 2^{n-2}
+[PASS] E2 powers of e in R_n^4 B(E_n)^2 / e^6 cancel
+[PASS] E3 at s = g^{2/5}: s^{3/2} and g/s are both g^{3/5}
+[PASS] E4 composite exponent 2 * 3/5 = 6/5 > 1 (superlinear)
+     first term: L exponent -12, 2^n exponent -126/5
+[PASS] E5 first term = C c0^{6/5} L^-12 2^{-126 n/5} (paper's display)
+[PASS] E6 -126/5 < -25: the first term closes the induction for small c0
+     smallest integer N for the second term: 50
+[PASS] E7 second term closes for N >= 50; the paper's N > max(55, 2m) suffices
+== failures: 0
