@@ -1,0 +1,81 @@
+H1: sech bound <= note bound and two-point attainment: failures 0, max rel diff 6.37e-16
+H2: N35D corner E=9 S=3; columns: beta P (dt,ds) | L_note H_note H_sech | L_poisson H_note H_sech
+  beta       1/10 P  9 (1,1) |   2.0346e0   1.7657e0 4.8321e-1 |   1.6852e0   1.3224e0 4.0651e-1
+  beta       1/10 P  9 (2,1) |  3.9380e-1  2.1762e-1 9.8252e-2 |  3.4633e-1  1.8906e-1 8.6448e-2
+  beta       1/10 P  9 (2,2) |  1.2300e-1  6.3428e-2 3.0743e-2 |  1.0143e-1  5.2024e-2 2.5355e-2
+  beta       1/10 P  9 (3,3) |  5.8548e-3  2.9317e-3 1.4637e-3 |  4.8119e-3  2.4089e-3 1.2030e-3
+  beta       1/10 P  9 (4,4) |  2.2802e-4  1.1402e-4 5.7006e-5 |  1.8705e-4  9.3532e-5 4.6764e-5
+  beta       1/10 P  9 budget 0.05: least common degree note/H_note Some(3), note/H_sech Some(2), poisson/H_note Some(3), poisson/H_sech Some(2); Section 6 rule d = 12
+  beta       1/10 P  9 budget 0.005: least common degree note/H_note Some(3), note/H_sech Some(3), poisson/H_note Some(3), poisson/H_sech Some(3); Section 6 rule d = 15
+  beta       1/10 P 18 (1,1) |   4.0692e0   6.6493e0 8.4908e-1 |   3.3704e0   4.3936e0 7.3962e-1
+  beta       1/10 P 18 (2,1) |  7.8760e-1  4.8260e-1 1.9533e-1 |  6.9266e-1  4.1387e-1 1.7209e-1
+  beta       1/10 P 18 (2,2) |  2.4599e-1  1.3088e-1 6.1449e-2 |  2.0286e-1  1.0676e-1 5.0689e-2
+  beta       1/10 P 18 (3,3) |  1.1710e-2  5.8720e-3 2.9274e-3 |  9.6238e-3  4.8235e-3 2.4060e-3
+  beta       1/10 P 18 (4,4) |  4.5605e-4  2.2805e-4 1.1401e-4 |  3.7411e-4  1.8707e-4 9.3527e-5
+  beta       1/10 P 18 budget 0.05: least common degree note/H_note Some(3), note/H_sech Some(3), poisson/H_note Some(3), poisson/H_sech Some(3); Section 6 rule d = 13
+  beta       1/10 P 18 budget 0.005: least common degree note/H_note Some(4), note/H_sech Some(3), poisson/H_note Some(3), poisson/H_sech Some(3); Section 6 rule d = 16
+  beta        1/2 P  9 (1,1) |   1.2107e2  1.9459e26 1.4142e0 |   2.9960e1   3.2042e6 1.4134e0
+  beta        1/2 P  9 (2,1) |   2.9132e1   2.1186e6 1.4132e0 |   1.1885e1   3.7995e2 1.3400e0
+  beta        1/2 P  9 (2,2) |   2.1658e1   5.0456e4 1.4079e0 |   7.5630e0   4.2882e1 1.1873e0
+  beta        1/2 P  9 (3,3) |   4.4891e0   8.4360e0 9.0698e-1 |   1.6475e0   1.2790e0 3.9803e-1
+  beta        1/2 P  9 (4,4) |  8.2942e-1  5.1393e-1 2.0552e-1 |  3.0629e-1  1.6549e-1 7.6478e-2
+  beta        1/2 P  9 budget 0.05: least common degree note/H_note Some(6), note/H_sech Some(5), poisson/H_note Some(5), poisson/H_sech Some(5); Section 6 rule d = 12
+  beta        1/2 P  9 budget 0.005: least common degree note/H_note Some(7), note/H_sech Some(6), poisson/H_note Some(6), poisson/H_sech Some(6); Section 6 rule d = 15
+  beta        1/2 P 18 (1,1) |   2.4213e2  3.7865e52 1.4142e0 |   5.9920e1  1.0267e13 1.4142e0
+  beta        1/2 P 18 (2,1) |   5.8265e1  4.4883e12 1.4142e0 |   2.3771e1   1.4512e5 1.4105e0
+  beta        1/2 P 18 (2,2) |   4.3315e1   2.5459e9 1.4142e0 |   1.5126e1   1.9247e3 1.3816e0
+  beta        1/2 P 18 (3,3) |   8.9781e0   8.8038e1 1.2573e0 |   3.2950e0   4.1940e0 7.2679e-1
+  beta        1/2 P 18 (4,4) |   1.6588e0   1.2920e0 4.0058e-1 |  6.1257e-1  3.5837e-1 1.5240e-1
+  beta        1/2 P 18 budget 0.05: least common degree note/H_note Some(6), note/H_sech Some(6), poisson/H_note Some(6), poisson/H_sech Some(5); Section 6 rule d = 13
+  beta        1/2 P 18 budget 0.005: least common degree note/H_note Some(7), note/H_sech Some(7), poisson/H_note Some(7), poisson/H_sech Some(6); Section 6 rule d = 16
+  beta          1 P  9 (1,1) |        inf        inf 1.4142e0 |   8.9582e1  2.8352e19 1.4142e0
+  beta          1 P  9 (2,1) |        inf        inf 1.4142e0 |   4.8206e1  2.9357e10 1.4142e0
+  beta          1 P  9 (2,2) |        inf        inf 1.4142e0 |   3.6156e1   7.0980e7 1.4140e0
+  beta          1 P  9 (3,3) |        inf        inf 1.4142e0 |   1.3523e1   8.6305e2 1.3653e0
+  beta          1 P  9 (4,4) |   4.1920e1   1.2668e9 1.4142e0 |   4.5793e0   8.8713e0 9.1868e-1
+  beta          1 P  9 budget 0.05: least common degree note/H_note Some(9), note/H_sech Some(8), poisson/H_note Some(7), poisson/H_sech Some(7); Section 6 rule d = 12
+  beta          1 P  9 budget 0.005: least common degree note/H_note Some(10), note/H_sech Some(10), poisson/H_note Some(9), poisson/H_sech Some(8); Section 6 rule d = 15
+  beta          1 P 18 (1,1) |        inf        inf 1.4142e0 |   1.7916e2  8.0383e38 1.4142e0
+  beta          1 P 18 (2,1) |        inf        inf 1.4142e0 |   9.6411e1  8.6182e20 1.4142e0
+  beta          1 P 18 (2,2) |        inf        inf 1.4142e0 |   7.2312e1  5.0382e15 1.4142e0
+  beta          1 P 18 (3,3) |        inf        inf 1.4142e0 |   2.7047e1   7.4658e5 1.4126e0
+  beta          1 P 18 (4,4) |   8.3839e1  1.6049e18 1.4142e0 |   9.1585e0   9.6443e1 1.2645e0
+  beta          1 P 18 budget 0.05: least common degree note/H_note Some(9), note/H_sech Some(9), poisson/H_note Some(8), poisson/H_sech Some(7); Section 6 rule d = 13
+  beta          1 P 18 budget 0.005: least common degree note/H_note Some(11), note/H_sech Some(10), poisson/H_note Some(9), poisson/H_sech Some(9); Section 6 rule d = 16
+  beta 11949/5000 P  9 (1,1) |        inf        inf 1.4142e0 |   3.0817e2  8.3014e66 1.4142e0
+  beta 11949/5000 P  9 (2,1) |        inf        inf 1.4142e0 |   2.1983e2  5.4347e47 1.4142e0
+  beta 11949/5000 P  9 (2,2) |        inf        inf 1.4142e0 |   1.8683e2  3.7137e40 1.4142e0
+  beta 11949/5000 P  9 (3,3) |        inf        inf 1.4142e0 |   1.1160e2  1.7144e24 1.4142e0
+  beta 11949/5000 P  9 (4,4) |        inf        inf 1.4142e0 |   6.4821e1  1.1905e14 1.4142e0
+  beta 11949/5000 P  9 budget 0.05: least common degree note/H_note Some(17), note/H_sech Some(16), poisson/H_note Some(13), poisson/H_sech Some(12); Section 6 rule d = 28
+  beta 11949/5000 P  9 budget 0.005: least common degree note/H_note Some(18), note/H_sech Some(18), poisson/H_note Some(15), poisson/H_sech Some(14); Section 6 rule d = 28
+  beta 11949/5000 P 18 (1,1) |        inf        inf 1.4142e0 |   6.1635e2 6.8913e133 1.4142e0
+  beta 11949/5000 P 18 (2,1) |        inf        inf 1.4142e0 |   4.3966e2  2.9536e95 1.4142e0
+  beta 11949/5000 P 18 (2,2) |        inf        inf 1.4142e0 |   3.7366e2  1.3791e81 1.4142e0
+  beta 11949/5000 P 18 (3,3) |        inf        inf 1.4142e0 |   2.2320e2  2.9391e48 1.4142e0
+  beta 11949/5000 P 18 (4,4) |        inf        inf 1.4142e0 |   1.2964e2  1.4174e28 1.4142e0
+  beta 11949/5000 P 18 budget 0.05: least common degree note/H_note Some(17), note/H_sech Some(17), poisson/H_note Some(13), poisson/H_sech Some(13); Section 6 rule d = 28
+  beta 11949/5000 P 18 budget 0.005: least common degree note/H_note Some(19), note/H_sech Some(18), poisson/H_note Some(15), poisson/H_sech Some(15); Section 6 rule d = 28
+H2 prediction check beta 1/10 P 9 (2,2): H_note 6.3428e-2 (fail 1/20 predicted), H_sech 3.0743e-2 (pass predicted)
+N35 (9) with q0=1/2, q=3/4, delta0=0: H = 0.05 gives Wilson defect 3.4646e-1
+N35 (9) with q0=1/2, q=3/4, delta0=0: H = 0.0085 gives Wilson defect 1.0013e-2
+N35 (9) with q0=1/2, q=3/4, delta0=0: H = 0.005 gives Wilson defect 3.4646e-3
+H3 d  1: cap d/(d+3) = 0.250000, max(lambda_d - cap) on grid -2.498e-4, lambda_d(1e3) 0.249750
+H3 d  2: cap d/(d+3) = 0.400000, max(lambda_d - cap) on grid -2.403e-4, lambda_d(1e3) 0.399760
+H3 d  3: cap d/(d+3) = 0.500000, max(lambda_d - cap) on grid -2.147e-4, lambda_d(1e3) 0.499785
+H3 d  4: cap d/(d+3) = 0.571429, max(lambda_d - cap) on grid -1.909e-4, lambda_d(1e3) 0.571238
+H3 d  8: cap d/(d+3) = 0.727273, max(lambda_d - cap) on grid -1.289e-4, lambda_d(1e3) 0.727144
+H3 d 16: cap d/(d+3) = 0.842105, max(lambda_d - cap) on grid -7.723e-5, lambda_d(1e3) 0.842028
+H3 failures 0
+H3 gamma   0.1000: Wilson I2/I1 0.024990, degree-1 0.022727, degree-2 0.024859, degree-4 0.024989, degree-8 0.024990
+H3 gamma   0.5000: Wilson I2/I1 0.123718, degree-1 0.083333, degree-2 0.113208, degree-4 0.123348, degree-8 0.123718
+H3 gamma   1.0000: Wilson I2/I1 0.240194, degree-1 0.125000, degree-2 0.190476, degree-4 0.234079, degree-8 0.240175
+H3 gamma   2.3898: Wilson I2/I1 0.492086, degree-1 0.176249, degree-2 0.291013, degree-4 0.417314, degree-8 0.487048
+H3 gamma   5.0000: Wilson I2/I1 0.719341, degree-1 0.208333, degree-2 0.346821, degree-4 0.512419, degree-8 0.657087
+H3 gamma  10.0000: Wilson I2/I1 0.854185, degree-1 0.227273, degree-2 0.374150, degree-4 0.547210, degree-8 0.705913
+H4 degree-one corner: sup over beta_t of the lambda_c bound: q0=1/2 7.623472e-2, q0=1/15 5.421135e-2; failures 0
+H4 beta_t   0.1000: a 2.272727e-2, e0 3.203831e-6, sigma 1.281532e-5, rho <= 1.281540e-5, lambda_c <= 2.463519e-10 (q0=1/2), pin kappa <= 2 sigma = 2.563064e-5
+H4 beta_t   0.5000: a 8.333333e-2, e0 5.840621e-4, sigma 2.336249e-3, rho <= 2.338980e-3, lambda_c <= 8.206239e-6 (q0=1/2), pin kappa <= 2 sigma = 4.672497e-3
+H4 beta_t   1.0000: a 1.250000e-1, e0 2.990723e-3, sigma 1.196293e-2, rho <= 1.203477e-2, lambda_c <= 2.172535e-4 (q0=1/2), pin kappa <= 2 sigma = 2.392585e-2
+H4 beta_t   2.3898: a 1.762493e-1, e0 1.205914e-2, sigma 4.823891e-2, rho <= 4.942135e-2, lambda_c <= 3.663704e-3 (q0=1/2), pin kappa <= 2 sigma = 9.647783e-2
+H4 beta_t      inf: a 2.500000e-1, e0 5.078125e-2, sigma 2.032999e-1, rho <= 2.254399e-1, lambda_c <= 7.623472e-2 (q0=1/2), pin kappa <= 2 sigma = 4.065997e-1

@@ -1,0 +1,203 @@
+=== coupling gamma = beta_s = 1/10 ===
+E0 coefficient form / symmetry / invariance mismatches: 0
+E1 transfer-power coefficient mismatches: 0
+ring (9, 1, 3) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+S4 Birkhoff log cross-ratio diameter sigma_1 = 7.292862e-1, sigma_2 = 1.691916e-2
+ring (9, 1, 3): max lambda_c(q0=1/2) 8.115142e-4, (q0=1/15) 5.769921e-4; S4 violations 0 (max lambda_c - bound -1.229e0); q* in [5.412047e-4, 5.412047e-4]; S2 violations 0, max tightness 0.0000
+S3 ring (9, 1, 3) pin (1,1) q0 1/2 delta 1e-3: lambda_c 8.115139e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/2 delta 1e-2: lambda_c 8.115139e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/2 delta 1e-3: lambda_c 8.115142e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/2 delta 1e-2: lambda_c 8.115142e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/2 delta 1e-3: lambda_c 8.115142e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/2 delta 1e-2: lambda_c 8.115142e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/2 delta 1e-3: lambda_c 8.115141e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/2 delta 1e-2: lambda_c 8.115141e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+ring (12, 1, 4): max lambda_c(q0=1/2) 8.115142e-4, (q0=1/15) 5.769921e-4; S4 violations 0 (max lambda_c - bound -1.229e0); q* in [5.412047e-4, 5.412047e-4]; S2 violations 0, max tightness 0.0000
+S3 ring (12, 1, 4) pin (1,1) q0 1/2 delta 1e-3: lambda_c 8.115142e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/2 delta 1e-2: lambda_c 8.115142e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/2 delta 1e-3: lambda_c 8.115142e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/2 delta 1e-2: lambda_c 8.115142e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/2 delta 1e-3: lambda_c 8.115142e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/2 delta 1e-2: lambda_c 8.115142e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/2 delta 1e-3: lambda_c 8.115142e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/2 delta 1e-2: lambda_c 8.115142e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/15 delta 1e-3: lambda_c 5.769921e-4, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/15 delta 1e-2: lambda_c 5.769921e-4, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+ring (13, 2, 3): max lambda_c(q0=1/2) 4.393538e-7, (q0=1/15) 3.124293e-7; S4 violations 0 (max lambda_c - bound -3.102e-4); q* in [2.929026e-7, 2.929026e-7]; S2 violations 0, max tightness 0.0000
+S3 ring (13, 2, 3) pin (1,1) q0 1/2 delta 1e-3: lambda_c 4.393538e-7, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/2 delta 1e-2: lambda_c 4.393538e-7, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/15 delta 1e-3: lambda_c 3.124293e-7, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/15 delta 1e-2: lambda_c 3.124293e-7, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/2 delta 1e-3: lambda_c 4.393538e-7, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/2 delta 1e-2: lambda_c 4.393538e-7, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/15 delta 1e-3: lambda_c 3.124293e-7, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/15 delta 1e-2: lambda_c 3.124293e-7, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/2 delta 1e-3: lambda_c 4.393538e-7, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/2 delta 1e-2: lambda_c 4.393538e-7, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/15 delta 1e-3: lambda_c 3.124293e-7, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/15 delta 1e-2: lambda_c 3.124293e-7, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/2 delta 1e-3: lambda_c 4.393538e-7, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/2 delta 1e-2: lambda_c 4.393538e-7, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/15 delta 1e-3: lambda_c 3.124293e-7, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/15 delta 1e-2: lambda_c 3.124293e-7, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+=== coupling gamma = beta_s = 1/2 ===
+E0 coefficient form / symmetry / invariance mismatches: 0
+E1 transfer-power coefficient mismatches: 0
+ring (9, 1, 3) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+S4 Birkhoff log cross-ratio diameter sigma_1 = 2.772589e0, sigma_2 = 2.435956e-1
+ring (9, 1, 3): max lambda_c(q0=1/2) 1.243876e-2, (q0=1/15) 8.825249e-3; S4 violations 0 (max lambda_c - bound -2.400e2); q* in [8.338861e-3, 8.338946e-3]; S2 violations 0, max tightness 0.0000
+S3 ring (9, 1, 3) pin (1,1) q0 1/2 delta 1e-3: lambda_c 1.243788e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/2 delta 1e-2: lambda_c 1.243788e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/15 delta 1e-3: lambda_c 8.825219e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/15 delta 1e-2: lambda_c 8.825219e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/2 delta 1e-3: lambda_c 1.243876e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/2 delta 1e-2: lambda_c 1.243876e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/15 delta 1e-3: lambda_c 8.825249e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/15 delta 1e-2: lambda_c 8.825249e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/2 delta 1e-3: lambda_c 1.243876e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/2 delta 1e-2: lambda_c 1.243876e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/15 delta 1e-3: lambda_c 8.825249e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/15 delta 1e-2: lambda_c 8.825249e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/2 delta 1e-3: lambda_c 1.243854e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/2 delta 1e-2: lambda_c 1.243854e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/15 delta 1e-3: lambda_c 8.825241e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/15 delta 1e-2: lambda_c 8.825241e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+ring (12, 1, 4): max lambda_c(q0=1/2) 1.243876e-2, (q0=1/15) 8.825249e-3; S4 violations 0 (max lambda_c - bound -2.400e2); q* in [8.338861e-3, 8.338862e-3]; S2 violations 0, max tightness 0.0000
+S3 ring (12, 1, 4) pin (1,1) q0 1/2 delta 1e-3: lambda_c 1.243875e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/2 delta 1e-2: lambda_c 1.243875e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/15 delta 1e-3: lambda_c 8.825248e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/15 delta 1e-2: lambda_c 8.825248e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/2 delta 1e-3: lambda_c 1.243876e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/2 delta 1e-2: lambda_c 1.243876e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/15 delta 1e-3: lambda_c 8.825249e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/15 delta 1e-2: lambda_c 8.825249e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/2 delta 1e-3: lambda_c 1.243876e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/2 delta 1e-2: lambda_c 1.243876e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/15 delta 1e-3: lambda_c 8.825249e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/15 delta 1e-2: lambda_c 8.825249e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/2 delta 1e-3: lambda_c 1.243875e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/2 delta 1e-2: lambda_c 1.243875e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/15 delta 1e-3: lambda_c 8.825249e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/15 delta 1e-2: lambda_c 8.825249e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+ring (13, 2, 3): max lambda_c(q0=1/2) 1.043001e-4, (q0=1/15) 7.416754e-5; S4 violations 0 (max lambda_c - bound -8.108e-2); q* in [6.953661e-5, 6.953661e-5]; S2 violations 0, max tightness 0.0000
+S3 ring (13, 2, 3) pin (1,1) q0 1/2 delta 1e-3: lambda_c 1.043001e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/2 delta 1e-2: lambda_c 1.043001e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/15 delta 1e-3: lambda_c 7.416754e-5, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/15 delta 1e-2: lambda_c 7.416754e-5, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/2 delta 1e-3: lambda_c 1.043001e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/2 delta 1e-2: lambda_c 1.043001e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/15 delta 1e-3: lambda_c 7.416754e-5, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/15 delta 1e-2: lambda_c 7.416754e-5, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/2 delta 1e-3: lambda_c 1.043001e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/2 delta 1e-2: lambda_c 1.043001e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/15 delta 1e-3: lambda_c 7.416754e-5, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/15 delta 1e-2: lambda_c 7.416754e-5, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/2 delta 1e-3: lambda_c 1.043001e-4, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/2 delta 1e-2: lambda_c 1.043001e-4, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/15 delta 1e-3: lambda_c 7.416754e-5, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/15 delta 1e-2: lambda_c 7.416754e-5, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+=== coupling gamma = beta_s = 2 ===
+E0 coefficient form / symmetry / invariance mismatches: 0
+E1 transfer-power coefficient mismatches: 0
+ring (9, 1, 3) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (9, 1, 3) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (12, 1, 4) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (1,1): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (i,j): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (w,i): E2/E3/E4 checked, E3 mismatches 0
+ring (13, 2, 3) pin (w,w'): E2/E3/E4 checked, E3 mismatches 0
+S4 Birkhoff log cross-ratio diameter sigma_1 = 6.437752e0, sigma_2 = 1.091563e0
+ring (9, 1, 3): max lambda_c(q0=1/2) 6.018733e-2, (q0=1/15) 4.232837e-2; S4 violations 0 (max lambda_c - bound -4.153e5); q* in [4.125977e-2, 4.128574e-2]; S2 violations 0, max tightness 0.0000
+S3 ring (9, 1, 3) pin (1,1) q0 1/2 delta 1e-3: lambda_c 6.012941e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/2 delta 1e-2: lambda_c 6.012941e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/15 delta 1e-3: lambda_c 4.232837e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (1,1) q0 1/15 delta 1e-2: lambda_c 4.232837e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/2 delta 1e-3: lambda_c 6.018728e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/2 delta 1e-2: lambda_c 6.018728e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/15 delta 1e-3: lambda_c 4.230805e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (i,j) q0 1/15 delta 1e-2: lambda_c 4.230805e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/2 delta 1e-3: lambda_c 6.018729e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/2 delta 1e-2: lambda_c 6.018729e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/15 delta 1e-3: lambda_c 4.230894e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,i) q0 1/15 delta 1e-2: lambda_c 4.230894e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/2 delta 1e-3: lambda_c 6.017282e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/2 delta 1e-2: lambda_c 6.017282e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/15 delta 1e-3: lambda_c 4.231313e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (9, 1, 3) pin (w,w') q0 1/15 delta 1e-2: lambda_c 4.231313e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+ring (12, 1, 4): max lambda_c(q0=1/2) 6.018728e-2, (q0=1/15) 4.230886e-2; S4 violations 0 (max lambda_c - bound -4.153e5); q* in [4.125977e-2, 4.126079e-2]; S2 violations 0, max tightness 0.0000
+S3 ring (12, 1, 4) pin (1,1) q0 1/2 delta 1e-3: lambda_c 6.018512e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/2 delta 1e-2: lambda_c 6.018512e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/15 delta 1e-3: lambda_c 4.230886e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (1,1) q0 1/15 delta 1e-2: lambda_c 4.230886e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/2 delta 1e-3: lambda_c 6.018728e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/2 delta 1e-2: lambda_c 6.018728e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/15 delta 1e-3: lambda_c 4.230805e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (i,j) q0 1/15 delta 1e-2: lambda_c 4.230805e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/2 delta 1e-3: lambda_c 6.018728e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/2 delta 1e-2: lambda_c 6.018728e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/15 delta 1e-3: lambda_c 4.230809e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,i) q0 1/15 delta 1e-2: lambda_c 4.230809e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/2 delta 1e-3: lambda_c 6.018674e-2, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/2 delta 1e-2: lambda_c 6.018674e-2, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/15 delta 1e-3: lambda_c 4.230825e-2, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (12, 1, 4) pin (w,w') q0 1/15 delta 1e-2: lambda_c 4.230825e-2, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero false -> ok
+ring (13, 2, 3): max lambda_c(q0=1/2) 2.550654e-3, (q0=1/15) 1.812963e-3; S4 violations 0 (max lambda_c - bound -4.175e0); q* in [1.702368e-3, 1.702370e-3]; S2 violations 0, max tightness 0.0000
+S3 ring (13, 2, 3) pin (1,1) q0 1/2 delta 1e-3: lambda_c 2.550650e-3, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/2 delta 1e-2: lambda_c 2.550650e-3, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/15 delta 1e-3: lambda_c 1.812963e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (1,1) q0 1/15 delta 1e-2: lambda_c 1.812963e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/2 delta 1e-3: lambda_c 2.550654e-3, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/2 delta 1e-2: lambda_c 2.550654e-3, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/15 delta 1e-3: lambda_c 1.812961e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (i,j) q0 1/15 delta 1e-2: lambda_c 1.812961e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/2 delta 1e-3: lambda_c 2.550654e-3, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/2 delta 1e-2: lambda_c 2.550654e-3, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/15 delta 1e-3: lambda_c 1.812961e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,i) q0 1/15 delta 1e-2: lambda_c 1.812961e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/2 delta 1e-3: lambda_c 2.550653e-3, eta_full 3.003506e-3 (floor 3.003506e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/2 delta 1e-2: lambda_c 2.550653e-3, eta_full 3.035607e-2 (floor 3.035607e-2), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/15 delta 1e-3: lambda_c 1.812962e-3, eta_full 2.135538e-3 (floor 2.135538e-3), eta_cent 0.000000e0, predicted zero true -> ok
+S3 ring (13, 2, 3) pin (w,w') q0 1/15 delta 1e-2: lambda_c 1.812962e-3, eta_full 2.155764e-2 (floor 2.155764e-2), eta_cent 0.000000e0, predicted zero true -> ok
+negative controls detected: N1 72/72, N2 72/72, N3 24/24
+TOTAL gate failures: 0
