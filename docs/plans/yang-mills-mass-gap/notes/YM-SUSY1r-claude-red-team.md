@@ -25,7 +25,7 @@ measurement, no Lean run, no device.
 - Item 2, the algebraic identities (\(\Pi^2=\Pi\), rank 16, pairing symmetry, \(\Pi C=C\), (E.2), supports, homogeneity, future limit, blindness to trace and improvement): **reproduced** (exact rational and polynomial arithmetic, `susy1r_checks.rs` Parts A–B). The operator statement (7.2) for a pure theory under (T1)–(T3): **conjectured**.
 - Item 3, exponent arithmetic: **reproduced** (Part E). The equivalence gap \(\Leftrightarrow\) (N1 and N2): **conjectured**.
 - Item 4: **conjectured** (dependence on Sections 5–6 and Appendices A–C is **source-claims**, not checked).
-- Item 5: nonvanishing and conservation of the free \(D\) amplitudes, improvement independence, null-rotation invariants: **reproduced** (Parts C–D). Dilation scaling, the \(CE\tau^4\) bound and the threshold consistency: **conjectured** (paper derivations below).
+- Item 5: nonvanishing and conservation of the free \(D\) amplitudes, improvement independence, null-rotation invariants: **reproduced** (Parts C–D). Dilation scaling, the \(CE\tau^4\) bound, the threshold consistency and the saturation of (6.1)–(6.2) by free fields: **conjectured** (paper derivations below).
 - Item 6: **conjectured** (analysis of implications; no estimate proved or disproved).
 - Item 7: **conjectured** for the structural statement; the \(\Pi\)-blindness to the trace is **reproduced** (A4, A6).
 - No statement here is **verified** in the sense of README: this note awaits review by another model family.
@@ -204,6 +204,21 @@ and \(\int\omega\lVert a(p)\Psi\rVert^2=\langle H\rangle\le E\) give
 \]
 The same holds for Maxwell. So the free theories satisfy (7.2), (P) and (7.4). E.2
 then gives only \(b(1)\ge b_*\), which is consistent with exact scale invariance.
+
+Boost bounds (6.1)–(6.2) against free fields. In a free massless
+chiral multiplet, which is supersymmetric so that (6.2) applies, the scalar \(\phi\) (\(j=0\))
+attains the even bound \(E^{j+1}s^{1/2}\). On an \(n\)-particle
+state of one soft mode of momentum \(\sim\tau\) with \(n\tau\le E\),
+\(\lVert a(f)|n\rangle\rVert=\sqrt n\,|\langle f,\psi\rangle|\sim\sqrt{E/\tau}\,\tau=E\,s^{1/2}\).
+The Weyl fermion (\(j=\tfrac12\)) attains the odd bound \(E^{j+1}s^{3/2}=\tau^{3/2}\),
+since \(\lVert b(f)\rVert=\lVert f\rVert_2\sim\tau^{3/2}\). Both bounds are
+therefore sharp. Their vacuum vectors are one-particle, with null
+support, so the strict improvement claimed in C.2 for *timelike*
+vacuum support does not apply to them. For composites with timelike
+vacuum support (e.g. \(:\!\phi^2\!:\), vacuum norm \(\sim\tau^2=E^2s^2\)),
+the strict improvement holds trivially. This is consistent with
+the unitarity bound \(\Delta\ge j_1+j_2+2>j+1\) for \(j_1j_2\ne0\). No
+counterexample to the stated scalings was found (paper derivation).
 
 Supersymmetric free comparator (from memory, unverified):
 free \(U(1)\) \(\mathcal N=1\) super Yang–Mills (Maxwell plus a Weyl
