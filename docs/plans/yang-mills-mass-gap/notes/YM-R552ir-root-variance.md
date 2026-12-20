@@ -59,6 +59,18 @@ where U_t is the overlapping-block heat evolution of f restricted to D[J/4] and 
 
 **1.7 A trade-off, not an improvement.** The growth condition in (P) comes from running the Knabe estimate only in the interior for time O(J). If (1.1) is also assumed for patches truncated at the boundary of the active box D[J/4], with pins given by the actual configuration of D \ D[J/4], the energy estimate D_t <= e^{-2 lambda t} D_0 + delta/lambda holds for all t. Integrating the variance derivative then gives W_t <= lim sup_T R W_T + (D_0/lambda) e^{-2 lambda t}, uniformly in J. The active dynamics preserves conditional expectations given the shell D \ D[J/4]. Therefore lim sup_T R W_T is bounded by b plus R Var(E[w | D \ D[J/4]]), provided a qualitative per-J persistence bound holds for the active pinned dynamics. The growth condition is thus traded for (i) the truncated-shape gate, (ii) qualitative per-J persistence, and (iii) **shell triviality**, R ||E[w | D \ D[J/4]]||^2 -> 0 as J grows, for central differences. Item (iii) is not controlled by the one-sided reflection bound CMV7c (6), which covers only a future slab. This is the tail input of R552bg Section 5. Neither variant avoids a uniform-in-J infrared input. Both variants are satisfied by the massless Gaussian: for (iii), the prediction of a fixed smeared field by a shell at distance J has variance G - G_D = O(J^-2) in four dimensions.
 
+**1.8 What remains qualitative (conjectured remark).** Fix J. Suppose there is a limit object on which:
+
+- (1.1) holds with zero defect for every full patch and for the truncated shapes of 1.7 (i);
+- the block projections are the limits of the P_i.
+
+This is a compactness input of the kind R552br constructs for slices. If Q_i u = 0 for every active i, then (1.1) gives Var(u | D \ D_I) = 0 for every such patch I, so u is measurable with respect to sigma(D \ D_I) for each I. If the limiting law also has the sigma-field intersection property, sigma(A^c) ∩ sigma(B^c) = sigma((A ∪ B)^c), the intersection of these sigma-fields is the sigma-field of the shell. The intersection property holds automatically for positive densities at a finite regulator, but not automatically in the limit. The kernel of the limiting active dynamics is then shell-measurable, and (P) reduces to shell triviality (1.7 (iii)). Beyond tail triviality, the qualitative content of (P) given (Q) is therefore:
+
+(a) compactness, and
+(b) the intersection property of the limiting box marginal.
+
+Neither is proved here. A failure of (b) is a continuum Markov-field pathology, not a slow physical mode.
+
 ### 2. Seam obstruction for disjoint physical cells
 
 **Proposition 2.1.** Let x be a real scalar field on a four-dimensional lattice of spacing a with continuum-normalized precision Q = a^2 L + a^4 m^2 (L the nearest-neighbor graph Laplacian, m >= 0). Take its infinite-volume law restricted to a free box D, or its law on a pinned patch. Partition into **disjoint** cells of physical side one. Then there are bounded tests U, and differences w = (1 - tau_{-2})U, with the following properties, where E^disj is the disjoint-cell block energy sum_i E Var(. | outside cell i):
