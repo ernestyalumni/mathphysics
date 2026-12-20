@@ -266,7 +266,7 @@ def edge_endpoint_slot(vertex, edge_id):
 
 def evaluate_state(labels, edge_M, vertex_cache):
     vertex_sparse = []
-    for v, eids in VERTEX_EDGES:
+    for eids in VERTEX_EDGES:
         key = tuple(labels[e] for e in eids)
         if key not in vertex_cache:
             vertex_cache[key] = vertex_sparse_symmetrized(*key)
