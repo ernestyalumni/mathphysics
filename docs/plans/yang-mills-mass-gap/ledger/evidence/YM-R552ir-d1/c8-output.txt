@@ -1,0 +1,1 @@
+C8 NOT RUN: d=4 n=2 r=3 ml=0: the dense Jacobi reference (N = 2401) did not finish within the registered limit of 1800 s (timeout, exit 124; resident about 228 MB). The case ml=2 was started and stopped by hand after 46 s, because it has the same dense cost and the same limit would have applied. No dense value at r = 3 in d = 4 exists.
