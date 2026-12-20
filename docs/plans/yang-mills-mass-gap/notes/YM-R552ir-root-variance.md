@@ -237,6 +237,8 @@ Source: `Rust/exact-transfer/examples/ym_r552ir_controls.rs`, standard library o
 
 Here Var_B is the variance in a Dirichlet box B of side 3n containing the cell in its middle. By domain monotonicity Var_B is a lower bound for the free and pinned-patch variances, so R_disj(n) is a rigorous upper bound on the disjoint g of every patch containing B. Predictions: R_disj(2n)/R_disj(n) lies in [0.4, 0.6] for n >= 8, for both masses; R_ov(n) stays in [0.2, 1] and R_ov(64)/R_ov(32) lies in [0.9, 1.1]. Decision rule: if both hold, Section 2 reports the seam finding as checked numerically in four dimensions; otherwise Section 2 records the discrepancy, and the paper proof is re-examined before submission.
 
+**T4b (post-registration diagnostic, written after the T4 run and before its own run).** T4's ratio band failed at small n (outcomes below). To separate R_disj ~ c/n from (log n)/n, compute the single additional point m = 0, n = 128 (flag `--t4b`). A two-term fit c - d/n through n = 32, 64 predicts n R_disj(128) = 8.97; log growth at the last increment predicts 9.38. Prediction: n R_disj(128) lies in [8.80, 9.15]. This diagnostic does not change any decision rule.
+
 ### 8. Commands
 
 Run from the repository root of this branch, on a machine with rustc:

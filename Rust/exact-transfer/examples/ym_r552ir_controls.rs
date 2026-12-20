@@ -576,10 +576,30 @@ fn run_t4() {
     }
 }
 
+/// Post-registration diagnostic T4b (added after the T4 run): one more mesh
+/// point n = 128, massless, to separate R_disj ~ c/n from (log n)/n.
+fn run_t4b() {
+    println!("# T4b post-registration diagnostic: m=0, n=128, n*R_disj");
+    let n = 128usize;
+    let beta: Vec<f64> = (1..=n)
+        .map(|j| (PI * j as f64 / (n as f64 + 1.0)).sin().powi(2))
+        .collect();
+    let v_cell = box_variance(n, n, n, &beta, 0.0);
+    let side_b = 3 * n;
+    let mut prof_b = vec![0.0; side_b];
+    prof_b[n..2 * n].copy_from_slice(&beta);
+    let v_b = box_variance(side_b, 2 * n, side_b, &prof_b, 0.0);
+    let rd = v_cell / v_b;
+    println!("T4b m=0 n={} R_disj={:.6e} n*R_disj={:.4}", n, rd, n as f64 * rd);
+}
+
 fn main() {
     run_t1();
     run_t2();
     run_t3();
     run_t2b();
     run_t4();
+    if std::env::args().any(|a| a == "--t4b") {
+        run_t4b();
+    }
 }
