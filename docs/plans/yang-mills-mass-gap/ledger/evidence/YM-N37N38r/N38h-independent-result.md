@@ -1,0 +1,9 @@
+# N38h independent row variance comparison
+
+Primary row data 6756fdd16, primary source freeze 2e5a4063d. Grok generated the independently derived outward rational Bessel, spin-tail, covariance and row-variance reader at 5203bfe29. Schema and Bessel-denominator efficiency correction 23a34fb3b preceded all acquisitions. Its first 60-row result agreed on every discrete decision, but 410 of 420 numeric endpoints missed the original tolerance 1e-7 because the alternative union bound was tighter than the preregistered common union bound. The complete original record remains archived. The registered union expression was restored at 938bdf092 before a new execution, with all decision rules unchanged. Both independent acquisitions were niced ARM64 CPU runs.
+
+The replay has 60/60 matching unique keys and sign decisions and all 420 numerical fields within the original 1e-7 tolerance. Maximum exact absolute difference approximately 9.890822828171132e-19. This is a successful corrected comparison, not a claim that the initial endpoint gate passed.
+
+The primary all-row squared coefficient-of-variation upper is 0.045107729 (s=0), 0.056728309 (s=.3), 0.092258650 (s=1), all below 1/8. Thus N38g's sufficient sign passes at the additional *fixed* spatial coupling s=1 and temporal 11949/5000, conditional on the analytic all-spin kernel and true-return lemmas. At s=2 and the isotropic point the global bounds 0.162241976 and 0.195354775 fail to resolve the criterion, while all 55 registered fixed rows across the five couplings pass. No finite row proves the global sign in those unresolved cases. There is no claim of an entire spatial coupling interval to 1, no growing spatial graph implication, and no physical continuum gap. Both machines released.
+
+Raw replay SHA-256 6ab055b78ce4b5ad74d41db7788d622735ce881d87f944f36699a0ea7b25ecc3. CSV archived with CRLF line endings normalized only.
