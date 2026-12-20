@@ -1,0 +1,3 @@
+# YM-N38c. Three-chord radial average
+
+On the identical seven Wilson couplings and stride grid of N38b, retain the cap-five upper. Lower-bound the kernel by z(beta)^(-6) z(2beta)^[3(1-a_1²)/2] via radial gauge expectations and concavity of log z(2 beta sqrt(t)) in t. The endpoint values are z(0)=1 and z(2beta). Round the exponent downward on a 1/256 grid and the resulting power downward to 1e-12 by exact integer bisection. Reuse the directed character sum and original Poisson/Cauchy–Schwarz inputs. Predict the new floor improves the registered stride at beta 11949/5000 to at most 16, possibly 8 or 4. Report any failed short stride. Evaluate no additional geometry. One short capped single-core test, and independent audit before program reliance.
