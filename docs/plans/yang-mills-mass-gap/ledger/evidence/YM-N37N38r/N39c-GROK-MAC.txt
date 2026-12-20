@@ -1,0 +1,6 @@
+nodes 120
+distinct 120
+norm_ok 120
+monomials 1365
+matches 1365
+exact match
