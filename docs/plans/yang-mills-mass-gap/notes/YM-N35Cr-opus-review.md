@@ -47,8 +47,10 @@ alters a claim's truth. The decisive points are:
 - N35C Sections 1–7 as finite-regulator statements: **verified** (this
   cross-family review, together with the same-family audit).
 - Identities of N35C (6)–(7) and Section 2 on the 2T² realization:
-  **verified** by a named exact check (C1 below), cross-family to the author.
-- Lemmas A, B, C, D (Section 4) and the sharp Hellinger bound (C1):
+  **verified** by the named exact check "C1 (exact)" of Section 8,
+  cross-family to the author.
+- Lemmas A, B, C, D (Section 4) and the sharp Hellinger bound (item C1 of
+  Section 2):
   **conjectured** (natural-language proofs given here; registered numerical
   checks consistent; not yet reviewed by another family). Lemma C for the
   N35D corner also relies on the N35D spectral decomposition, which is
