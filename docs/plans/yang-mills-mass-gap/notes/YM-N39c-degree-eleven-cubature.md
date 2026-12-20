@@ -2,13 +2,15 @@
 
 ## Result
 
-A candidate 120-node positive degree-eleven cubature has a direct invariant-moment proof and a frozen-checker design. It covers both orders of positive geometric reciprocal for the 47-state N38e normalized Gram. A tiled directed interval implementation is specified for future registration.
+The known spherical degree-eleven 600-cell cubature is used here for the positive reciprocal Gram, with a direct coordinate-moment rederivation and a frozen-checker design. It covers both orders of positive geometric reciprocal for the 47-state N38e normalized Gram. A tiled directed interval implementation is specified for future registration.
 
 ## Labels
 
-**Conjectured** paper derivation and implementation design, awaiting independent review and the registered exact check. No numerical Gram result is asserted.
+**Source-claims** for the established degree-eleven spherical design of the 600-cell, with the source identified below. **Conjectured** for the coordinate-level rederivation and implementation design, awaiting independent review and the registered exact check. No numerical Gram result is asserted.
 
 ## Evidence: polynomial cubature
+
+This cubature rule is classical. Henry Cohn and Abhinav Kumar, *Universally optimal distribution of points on spheres*, J. Amer. Math. Soc. 20 (2007), 99–148, Table 1 (p. 102) identifies the 120 vertices of the 600-cell as an 11-design in dimension four. Section 7 (p. 126) gives the invariant generator degrees for H4 as 2, 12, 20, 30, which explains the vanishing of the nonconstant spherical harmonics through degree eleven. See [arXiv:math/0607446v2](https://arxiv.org/pdf/math/0607446v2). The present calculation uses that standard quadrature for the normalized SU(2) reciprocal Gram and independently rederives the needed low-degree moment identities.
 
 Use equal weight 1/120 on the following 120 nodes of S³: 8 signed axes, 16 all-sign half-coordinate points, and 96 even permutations of (0, ±1, ±φ, ±φ^−1)/2, with φ=(1+sqrt(5))/2 and independent signs. These have unit norm since φ²+φ^−2=3. All coordinate sign flips preserve the set. Permutation symmetry is at first only even; for even monomials of total degree at most 10, four distinct half-exponents would require sum at least 6 and so never occur. There are two equal half-exponents, whose swap has odd parity but leaves the monomial unchanged. Thus the node average of every such monomial equals the node average of its full symmetric permutation mean.
 
