@@ -1,0 +1,11 @@
+sha256 6ab055b78ce4b5ad74d41db7788d622735ce881d87f944f36699a0ea7b25ecc3
+matching_keys 60 matching_decisions 60
+delta_up mismatches 0 max_abs 8.13817629335e-19 key 2 mask7
+mean_lo mismatches 0 max_abs 9.43664644633e-19 key 11949/5000 D
+mean_hi mismatches 0 max_abs 9.89082282817e-19 key 2 mask4
+std_lo mismatches 0 max_abs 9.31607626657e-19 key 11949/5000 mask7
+std_hi mismatches 0 max_abs 9.7498405399e-19 key 2 mask4
+ratio2_lo mismatches 0 max_abs 9.04239520832e-19 key 11949/5000 C
+ratio2_hi mismatches 0 max_abs 9.3791421566e-19 key 1 mask7
+total_numeric 420 failed_numeric 0
+worst_exact 4561336934741924873/4611686018427387904000000000000000000 key 2 mask4 mean_hi
