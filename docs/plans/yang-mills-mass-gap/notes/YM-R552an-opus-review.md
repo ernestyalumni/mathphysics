@@ -22,7 +22,7 @@ Reviewer: Claude Opus (`claude-opus55-r552anrev`), a model family different from
    R552ar needs it only on window marginals of physical side O(log^2(1/a_k)), with free boundary. This premise carries the entire mass.
 4. **The second premise is coarse mixing** (M-coarse): the influence bound (5), or a mean collar TV, or a specific relative entropy. It is ultraviolet in character, and other notes propose to supply it conditionally (R552az, R552ayr2; not reviewed here).
 5. **The fine W5 is not used by this chain, and it is equally open.**
-6. **Relation to the earlier first unproved premise.** (P-coarse) is the cutoff-uniform infrared estimate identified by R552-REV, written as a functional inequality on the native marginal. It is the conclusion that the root route's (Q_B) and (P) are designed to produce through R552bg/bi. That composition needs five interface conditions (I1-I5, Section 7.3), and the defect size (I3) is the binding one. The bridge-route angle rho < 1/2 is a different estimate; neither is known to imply the other.
+6. **Relation to the earlier first unproved premise.** (P-coarse) is the cutoff-uniform infrared estimate identified by R552-REV, written as a functional inequality on the native marginal. It is the conclusion that the root route's (Q_B) and (P) are designed to produce through R552bg/bi. That composition needs five interface conditions (I1-I5, Section 7.3). The binding one is I3: the infrared defect must be smaller than every power of a_k, because the replacements grow like a_k^-D in sup norm. The UV-stage defects of CMV7a already meet that size; the infrared one has no stated size. The bridge-route angle rho < 1/2 is a different estimate; neither is known to imply the other.
 
 ## Labels
 
@@ -37,7 +37,7 @@ In the claim tables below, "verified" means that I rederived the step on paper a
 
 - **Pins reviewed:** bcca69490, b5fe7a878 (both on the R552an line), 2b62065cb and b016d228d (R552anr line), 8017ae9af and 2a5cb228d (R552aq/ar line, after R552ap 2f297663d).
 - **Ancestry:** none of these six has b2b521f82 as an ancestor (`git merge-base --is-ancestor b2b521f82 <pin>` fails for each).
-- **Base:** this review branch starts at b016d228d. The other pins are on sibling lines and are cited by hash, as are R552ak 2333c7ce7, R552am 1229b1c1c, corrected R552ap 29e78644f, R552bg 2e48ace1c, R552bi fcfc36dee and R552ayr2 8202ce3e8.
+- **Base:** this review branch starts at b016d228d. The other pins are on sibling lines and are cited by hash, as are R552ak 2333c7ce7, R552am 1229b1c1c, corrected R552ap 29e78644f, R552bg 2e48ace1c, R552bi fcfc36dee, R552ayr2 8202ce3e8 and CMV7a 6376a4be0.
 
 **Source locations opened** (November repository at c1bb5a5566b2bad9d593980d470439f815895317):
 
@@ -243,8 +243,9 @@ The five interface conditions:
 - **I1 (law).** R552bg/bi work with a pinned symmetrized lower density of finite range d_k and pay a mean TV to the actual law (R552bg (2)). The rate chain uses the actual nu. The TV cost must be smaller than every power of a_k after multiplication by the window volume; R552bg (2) and R552az's b_k claim that.
 - **I2 (defect form).** R552bg (5) gives a global-oscillation defect delta_D O_u^2 proportional to (J + r - 1)^4. By C8, the rate argument accepts this form on R552ar windows, where J is of order s_k^2. It cannot be used torus-wide.
 - **I3 (defect size; binding).** R552bg (1) asks only lim_k L eps_I = 0. The rate chain needs a defect smaller than every power of a_k, or a_k^A with A > 4D(1 + Q/(2 omega)) (at least 36D under C5). The reason is the sup-norm growth B_k ~ a_k^-D of the bounded native replacements (R552ak (12), R552am (3)): it multiplies every oscillation defect through O_f^2 <= 4 B_k^2. No note I read states a variance defect of this size.
-  - **A caution, not a finding.** Suppose the variance defect is charged per bad site at the site-tail scale of the native repair: threshold z_R = P^{3/4}/sqrt(hatBeta), so that hatBeta z_R^2 = P^{3/2} with P = exp((log log hatBeta)^2) (R552ayr2 Section 1). Then P^{3/2} = o(log(1/a_k)), because (log log hatBeta)^2 = o(log hatBeta) and hatBeta is affine in s_k. So exp(-c P^{3/2}) eventually exceeds every fixed power of a_k, and I3 fails.
-  - The mixing input escapes this because it needs a bad crossing of the whole collar or a large component; R552ayr2 (1) claims a superpolynomial b_k for it. Whether the variance defect is per site or per crossing is not settled by the notes I read.
+  - **Where the size is already met.** The UV-stage comparison defects of the CMV7 line are crossing-type: CMV7a 6376a4be0 (3) gives delta_i <= exp[-c P_i^{2/3} (1+s_i)^2], with polynomial window factors. They meet I3. The mixing input of R552ayr2 (1) is likewise claimed smaller than every power of the mesh.
+  - **Where it is not stated.** The defect of the infrared input itself (eps_I in R552bg (1), equivalently the coarse initial variance inequality CMV7 (5)) has no stated size. CMV7a Section 5 records that a fixed positive defect from an earlier stage is a separate matter.
+  - **A caution, not a finding.** A defect charged per bad site at the site-tail scale of the native repair would fail I3. That scale is a threshold z_R = P^{3/4}/sqrt(hatBeta), so that hatBeta z_R^2 = P^{3/2} with P = exp((log log hatBeta)^2) (R552ayr2 Section 1; History.lean:72). Then P^{3/2} = o(log(1/a_k)), because (log log hatBeta)^2 = o(log hatBeta) and hatBeta is affine in s_k. So exp(-c P^{3/2}) eventually exceeds every fixed power of a_k. The infrared defect must therefore come from crossings (or a mechanism of comparable strength), not from isolated bad sites.
 - **I4 (gap against Poincare).** R552bg (5) is a generator-gap inequality ||Au||^2 >= lambda D_u - delta O^2. (P-coarse) needs a variance bound, so the persistent-variance input (P) is required as well.
 - **I5 (blocks).** R552bi uses blocks of side n + h at stride n; R552an/aq/ar use all translates of one cube size. A Poincare inequality for a periodic overlapping family implies one for all translates of the same block, with omega multiplied by (stride/side)^4, by averaging over offsets with the level-k translation invariance. Disjoint cells fail by the seam obstruction of R552ir (a FINDING still awaiting Codex review).
 
@@ -271,14 +272,14 @@ Predictions against outcomes: every registered inequality prediction held. The T
 - The cell geometry of R552aj (that its cells contain the endpoint frame tags and the full cones).
 - The source location for translation covariance at level k, and whether `scale k` and s_k differ by a bounded amount.
 - R552ayr2/R552az as suppliers of (M-coarse) (C10).
-- R552bg/bi beyond reading their statements for Section 7.3.
+- R552bg/bi and CMV7a beyond reading their statements and defect rates for Section 7.3.
 - The Hexagon v7 source: not opened, since no reviewed step cites it directly.
 - No Lean statement, no GPU, no measurement of the native law.
 - T1-T5 are double-precision validations by one author, not reproduced by another family.
 
 ## 10. Questions for the PI and for Codex
 
-1. Is there a native weak-variance estimate whose defect is smaller than every power of a_k (interface I3)? If the available defects are only powers of hatBeta^(-1/2), the rate chain cannot close through them. Then either the sup-norm growth B_k ~ a_k^-D must be avoided (bounded native marks, or an L^2-type defect), or the defect must be improved.
+1. The UV-stage defects of CMV7a already meet interface I3. Can the infrared variance input (R552bg (1), CMV7 (5)) be stated with a defect smaller than every power of a_k, charged to crossings rather than to isolated bad sites? If not, the rate chain cannot close through it. Then either the sup-norm growth B_k ~ a_k^-D must be avoided (bounded native marks, or an L^2-type defect), or the defect must be improved.
 2. Should R552aq Section 4 move its citation to 29e78644f (C7)?
 3. Does R552ayr2 (1) hold for law(Y_k) with level-k range at most H n (C10)?
 
