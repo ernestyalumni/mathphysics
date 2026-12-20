@@ -1,0 +1,31 @@
+A3 ml=0 r=2 cube dense=0.7105050021 D1 [lb,ub]=[0.7097944978,0.7105050028] IN
+A3 ml=0 two-block delta_s (s=1..4) = 8.252358e-2 9.375902e-2 8.723526e-2 7.763192e-2; closed form 1 - sum N_s delta_s = -5.944044
+A4 ml=0 cubes{2,3,4}+pairs: lb lambda_lp=-1.092459e-13 lambda_cert=-4.440892e-15 | ub lambda_lp=-1.070e-13 maxviol=1.1e-13 | pairs only lambda_lp=-2.867484e-12 cert=0.000000e0 | FAIL
+    adversary G (class: value) [0, 0, 0, 1]:-0.028377 [0, 0, 0, 2]:0.124615 [0, 0, 1, 1]:0.094322 [0, 1, 1, 1]:-0.087235 [1, 1, 1, 1]:-0.077632 Y=0.000e0
+    certificate: 1 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+A3 ml=1 r=2 cube dense=0.7634881744 D1 [lb,ub]=[0.7627246870,0.7634881752] IN
+A3 ml=1 two-block delta_s (s=1..4) = 7.112918e-2 8.324835e-2 7.927194e-2 7.178567e-2; closed form 1 - sum N_s delta_s = -5.252267
+A4 ml=1 cubes{2,3,4}+pairs: lb lambda_lp=-4.884981e-15 lambda_cert=0.000000e0 | ub lambda_lp=-4.885e-15 maxviol=5.7e-15 | pairs only lambda_lp=2.479350e-12 cert=0.000000e0 | FAIL
+    adversary G (class: value) [0, 0, 0, 1]:-0.071129 [0, 0, 0, 2]:0.115626 [0, 0, 1, 1]:0.097054 [0, 1, 1, 1]:-0.079272 [1, 1, 1, 1]:-0.071786 Y=0.000e0
+    certificate: 1 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+A3 ml=2 r=2 cube dense=0.8542969943 D1 [lb,ub]=[0.8534426981,0.8542969951] IN
+A3 ml=2 two-block delta_s (s=1..4) = 4.846730e-2 6.094530e-2 6.137909e-2 5.800774e-2; closed form 1 - sum N_s delta_s = -3.742680
+A4 ml=2 cubes{2,3,4}+pairs: lb lambda_lp=-1.776357e-15 lambda_cert=-4.743509e-15 | ub lambda_lp=7.150e-14 maxviol=8.4e-10 | pairs only lambda_lp=-4.440892e-16 cert=4.440892e-16 | FAIL
+    adversary G (class: value) [0, 0, 0, 1]:0.205556 [0, 0, 0, 3]:0.004753 [0, 0, 1, 1]:0.008741 [0, 1, 1, 1]:-0.061379 [1, 1, 1, 1]:-0.058008 Y=0.000e0
+    certificate: 1 active cuts
+      mu=1.920000e2 pos k/pi=[0.0, 0.0, 0.0, 0.0]
+A3 ml=4 r=2 cube dense=0.9524575743 D1 [lb,ub]=[0.9515051177,0.9524575753] IN
+A3 ml=4 two-block delta_s (s=1..4) = 1.718903e-2 2.531518e-2 2.891338e-2 3.019033e-2; closed form 1 - sum N_s delta_s = -1.153350
+A4 ml=4 cubes{2,3,4}+pairs: lb lambda_lp=1.828181e-1 lambda_cert=1.828181e-1 | ub lambda_lp=1.841e-1 maxviol=3.5e-15 | pairs only lambda_lp=0.000000e0 cert=0.000000e0 | PASS
+    adversary G (class: value) [0, 0, 0, 1]:0.127080 [0, 0, 1, 1]:-0.017731 [0, 1, 1, 1]:-0.028913 [1, 1, 1, 1]:-0.030190 Y=0.000e0
+    certificate: 2 active cuts
+      mu=4.143555e1 gate r=4
+      mu=2.265734e1 pos k/pi=[1.0, 1.0, 1.0, 1.0]
+A3 ml=8 r=2 cube dense=0.9921075636 D1 [lb,ub]=[0.9911154570,0.9921075646] IN
+A3 ml=8 two-block delta_s (s=1..4) = 2.574975e-3 4.512481e-3 5.975411e-3 7.081064e-3; closed form 1 - sum N_s delta_s = 0.566590
+A4 ml=8 cubes{2,3,4}+pairs: lb lambda_lp=8.106105e-1 lambda_cert=8.106105e-1 | ub lambda_lp=8.119e-1 maxviol=0.0e0 | pairs only lambda_lp=5.665904e-1 cert=5.665904e-1 | PASS
+    adversary G (class: value) [0, 0, 0, 1]:0.027928 [0, 0, 1, 1]:-0.004512 [0, 1, 1, 1]:-0.005975 [1, 1, 1, 1]:-0.007081 Y=0.000e0
+    certificate: 1 active cuts
+      mu=3.657918e1 gate r=4

@@ -185,14 +185,17 @@ fn jacobi(a: &mut [f64], m: usize) -> (Vec<f64>, Vec<f64>) {
     }
     for _sweep in 0..100 {
         let mut off = 0.0;
+        let mut dg = 0.0;
         for i in 0..m {
             for j in 0..m {
                 if i != j {
                     off += a[i * m + j] * a[i * m + j];
+                } else {
+                    dg += a[i * m + j] * a[i * m + j];
                 }
             }
         }
-        if off < 1e-30 {
+        if off < 1e-30 || off < 1e-28 * dg {
             break;
         }
         for p in 0..m {
@@ -285,19 +288,10 @@ fn gate_eigs(p: &Patch, x: &[f64], g: f64) -> Vec<(f64, Vec<f64>)> {
     for v in m.iter_mut() {
         *v -= g / n as f64;
     }
-    // S = B^T M B restricted to sectors
-    let mut mb = vec![0.0; n * n];
-    for i in 0..n {
-        for k in 0..n {
-            let mik = m[i * n + k];
-            if mik == 0.0 {
-                continue;
-            }
-            for c in 0..n {
-                mb[i * n + c] += mik * p.basis[k * n + c];
-            }
-        }
-    }
+    // S = B^T M B restricted to sectors, using the sparsity of the tensor reflection basis
+    let nz: Vec<Vec<(usize, f64)>> = (0..n)
+        .map(|c| (0..n).filter(|&z| p.basis[z * n + c] != 0.0).map(|z| (z, p.basis[z * n + c])).collect())
+        .collect();
     let mut out = Vec::new();
     for sec in &p.sectors {
         let s = sec.len();
@@ -305,8 +299,10 @@ fn gate_eigs(p: &Patch, x: &[f64], g: f64) -> Vec<(f64, Vec<f64>)> {
         for (ai, &ca) in sec.iter().enumerate() {
             for (bi, &cb) in sec.iter().enumerate() {
                 let mut v = 0.0;
-                for i in 0..n {
-                    v += p.basis[i * n + ca] * mb[i * n + cb];
+                for &(z, va) in &nz[ca] {
+                    for &(z2, vb) in &nz[cb] {
+                        v += va * m[z * n + z2] * vb;
+                    }
                 }
                 a[ai * s + bi] = v;
             }
@@ -323,8 +319,8 @@ fn gate_eigs(p: &Patch, x: &[f64], g: f64) -> Vec<(f64, Vec<f64>)> {
             let mut w = vec![0.0; n];
             for (ai, &ca) in sec.iter().enumerate() {
                 let coef = vec[ai * s + e];
-                for i in 0..n {
-                    w[i] += coef * p.basis[i * n + ca];
+                for &(z, va) in &nz[ca] {
+                    w[z] += coef * va;
                 }
             }
             out.push((ev[e], w));
@@ -343,6 +339,7 @@ struct Cut {
     s1sq: f64, // gate: (sum w)^2 with |w| = 1
     rhs0: f64, // positivity: -1 ; gate: -sum w^2 = -1
     label: String,
+    fixed_g: Option<f64>, // Some(0) for a positive-semidefinite Toeplitz cut, always active
 }
 
 fn gate_cut(s: &Setup, r: usize, w: &[f64]) -> Cut {
@@ -359,7 +356,14 @@ fn gate_cut(s: &Setup, r: usize, w: &[f64]) -> Cut {
         }
     }
     let s1: f64 = w.iter().sum();
-    Cut { gate: Some(r), coef, ycoef: 0.0, s1sq: s1 * s1, rhs0: -1.0, label: format!("gate r={}", r) }
+    Cut { gate: Some(r), coef, ycoef: 0.0, s1sq: s1 * s1, rhs0: -1.0, label: format!("gate r={}", r), fixed_g: None }
+}
+
+fn psd_cut(s: &Setup, r: usize, w: &[f64]) -> Cut {
+    let mut c = gate_cut(s, r, w);
+    c.fixed_g = Some(0.0);
+    c.label = format!("psd T_{}", r);
+    c
 }
 
 fn pos_cut(s: &Setup, k: &[f64]) -> Cut {
@@ -370,16 +374,22 @@ fn pos_cut(s: &Setup, k: &[f64]) -> Cut {
         s1sq: 0.0,
         rhs0: -1.0,
         label: format!("pos k/pi={:?}", k.iter().map(|v| (v / PI * 1e4).round() / 1e4).collect::<Vec<_>>()),
+        fixed_g: None,
     }
 }
 
 // row in x-space: coef . x + ycoef * Y >= rhs; None if the cut's gate is not in use
 fn gate_rhs(s: &Setup, c: &Cut, gates: &[(usize, f64)]) -> Option<f64> {
+    if let (Some(g0), Some(r)) = (c.fixed_g, c.gate) {
+        let n = s.patches[r].as_ref().unwrap().n as f64;
+        return Some(g0 / n * c.s1sq + c.rhs0);
+    }
     match c.gate {
         Some(r) => {
             let g = gates.iter().find(|(rr, _)| *rr == r)?.1;
             let n = s.patches[r].as_ref().unwrap().n as f64;
-            Some(g / n * c.s1sq + c.rhs0)
+            // weakened by 1e-12 (valid, conservative) so that rounding never makes x = 0 infeasible
+            Some(g / n * c.s1sq + c.rhs0 - 1e-12)
         }
         None => Some(c.rhs0),
     }
@@ -411,6 +421,8 @@ fn lp_solve(rows: &[(Vec<f64>, f64)], c: &[f64]) -> (Vec<f64>, Vec<f64>, f64) {
     let mut last_obj = f64::NEG_INFINITY;
     let mut stall = 0usize;
     let mut since_refactor = 0usize;
+    // columns with a tiny reduced cost and no positive pivot are skipped (numerical edge, not unboundedness)
+    let mut skip: Vec<usize> = Vec::new();
     for _it in 0..200000 {
         // pi = c_B^T B^{-1}
         let mut pi = vec![0.0; n];
@@ -426,7 +438,7 @@ fn lp_solve(rows: &[(Vec<f64>, f64)], c: &[f64]) -> (Vec<f64>, Vec<f64>, f64) {
         let mut enter = usize::MAX;
         let mut best = 1e-11;
         for q in 0..(m + n) {
-            if basis.contains(&q) {
+            if basis.contains(&q) || skip.contains(&q) {
                 continue;
             }
             let mut rc = cost(q);
@@ -474,7 +486,16 @@ fn lp_solve(rows: &[(Vec<f64>, f64)], c: &[f64]) -> (Vec<f64>, Vec<f64>, f64) {
                 }
             }
         }
-        assert!(leave != usize::MAX, "dual LP unbounded: primal infeasible");
+        if leave == usize::MAX {
+            let mut rc = cost(enter);
+            for j in 0..n {
+                rc -= pi[j] * col(enter, j);
+            }
+            assert!(rc < 1e-7, "dual LP unbounded: primal infeasible (rc={:e})", rc);
+            skip.push(enter);
+            continue;
+        }
+        skip.clear();
         let piv = dvec[leave];
         for j in 0..n {
             binv[leave * n + j] /= piv;
@@ -492,10 +513,14 @@ fn lp_solve(rows: &[(Vec<f64>, f64)], c: &[f64]) -> (Vec<f64>, Vec<f64>, f64) {
         xb[leave] = xl;
         basis[leave] = enter;
         since_refactor += 1;
+        if xb.iter().any(|v| !v.is_finite()) {
+            panic!("LP: non-finite basic value");
+        }
         if since_refactor >= 40 {
             since_refactor = 0;
-            // refactor B^{-1} by Gauss-Jordan
+            // refactor B^{-1} by Gauss-Jordan; keep the old inverse if a pivot is tiny
             let mut a = vec![0.0; n * 2 * n];
+            let mut ok = true;
             for j in 0..n {
                 for i in 0..n {
                     a[j * 2 * n + i] = col(basis[i], j);
@@ -513,6 +538,10 @@ fn lp_solve(rows: &[(Vec<f64>, f64)], c: &[f64]) -> (Vec<f64>, Vec<f64>, f64) {
                     a.swap(k * 2 * n + t, pr * 2 * n + t);
                 }
                 let pv = a[k * 2 * n + k];
+                if pv.abs() < 1e-14 {
+                    ok = false;
+                    break;
+                }
                 for t in 0..2 * n {
                     a[k * 2 * n + t] /= pv;
                 }
@@ -527,9 +556,11 @@ fn lp_solve(rows: &[(Vec<f64>, f64)], c: &[f64]) -> (Vec<f64>, Vec<f64>, f64) {
                     }
                 }
             }
-            for i in 0..n {
-                for j in 0..n {
-                    binv[i * n + j] = a[i * 2 * n + n + j];
+            if ok {
+                for i in 0..n {
+                    for j in 0..n {
+                        binv[i * n + j] = a[i * 2 * n + n + j];
+                    }
                 }
             }
             for i in 0..n {
@@ -563,11 +594,29 @@ struct Outcome {
     mu: Vec<f64>,
 }
 
+struct Opts {
+    force_y0: bool,
+    pair: Option<[f64; 4]>, // delta_s: G_e >= -delta_s for adjacent offsets with s nonzero coordinates
+    psd_r: Option<usize>,   // add T_R(G) >= 0 cuts for this R (offsets within range)
+    max_rounds: usize,
+}
+
 fn bounds(s: &Setup, force_y0: bool) -> (Vec<f64>, Vec<f64>) {
+    bounds2(s, force_y0, None)
+}
+
+fn bounds2(s: &Setup, force_y0: bool, pair: Option<[f64; 4]>) -> (Vec<f64>, Vec<f64>) {
     let mut lo = Vec::new();
     let mut hi = Vec::new();
     for c in 0..s.nc {
-        lo.push(if s.far[c] { 0.0 } else { -1.0 });
+        let mut l: f64 = if s.far[c] { 0.0 } else { -1.0 };
+        if let Some(p) = pair {
+            if !s.far[c] {
+                let ones = s.keys[c].iter().filter(|&&v| v == 1).count();
+                l = l.max(-p[ones - 1]);
+            }
+        }
+        lo.push(l);
         hi.push(1.0);
     }
     lo.push(0.0);
@@ -689,7 +738,13 @@ fn initial_pool(s: &Setup, rs: &[usize]) -> Vec<Cut> {
 }
 
 fn solve_k(s: &Setup, gates: &[(usize, f64)], pool: &mut Vec<Cut>, force_y0: bool, max_rounds: usize) -> Outcome {
-    let (lo, hi) = bounds(s, force_y0);
+    solve_k2(s, gates, pool, &Opts { force_y0, pair: None, psd_r: None, max_rounds })
+}
+
+fn solve_k2(s: &Setup, gates: &[(usize, f64)], pool: &mut Vec<Cut>, opts: &Opts) -> Outcome {
+    let force_y0 = opts.force_y0;
+    let max_rounds = opts.max_rounds;
+    let (lo, hi) = bounds2(s, force_y0, opts.pair);
     let c = costs(s);
     let nv = s.nc + 1;
     let mut rounds = 0;
@@ -700,9 +755,23 @@ fn solve_k(s: &Setup, gates: &[(usize, f64)], pool: &mut Vec<Cut>, force_y0: boo
         let x: Vec<f64> = (0..s.nc).map(|j| lo[j] + yv[j]).collect();
         let yy = lo[s.nc] + yv[s.nc];
         let lam_lp = 1.0 + (0..s.nc).map(|j| s.size[j] * x[j]).sum::<f64>() + yy;
+        if x.iter().any(|v| !v.is_finite()) || !yy.is_finite() {
+            panic!("non-finite LP solution");
+        }
         // separation
         let mut maxviol: f64 = 0.0;
         let mut newcuts = Vec::new();
+        if let Some(rp) = opts.psd_r {
+            let p = s.patches[rp].as_ref().unwrap();
+            let mut eigs = gate_eigs(p, &x, 0.0);
+            eigs.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+            for (e, w) in eigs.iter().take(6) {
+                if *e < -1e-10 {
+                    newcuts.push(psd_cut(s, rp, w));
+                }
+                maxviol = maxviol.max(-*e);
+            }
+        }
         for &(r, g) in gates {
             let p = s.patches[r].as_ref().unwrap();
             let mut eigs = gate_eigs(p, &x, g);
@@ -957,6 +1026,472 @@ fn run_d2() {
     }
 }
 
+// ---------------------------------------------------------------- addendum 1
+
+// sine-basis gate value for a multilinear G-hat (adjacent offsets only), d = 4:
+// T_r is diagonal in the tensor sine basis with eigenvalues G-hat(pi j/(r+1)).
+fn sine_modes(r: usize) -> Vec<([f64; 4], f64)> {
+    let rp = r as f64 + 1.0;
+    let a: Vec<f64> = (1..=r)
+        .map(|j| (2.0 / rp).sqrt() * (1..=r).map(|z| (PI * (j * z) as f64 / rp).sin()).sum::<f64>())
+        .collect();
+    let odd: Vec<usize> = (1..=r).filter(|j| j % 2 == 1).collect();
+    let mut out = Vec::new();
+    // multisets of odd j's with multiplicity
+    let m = odd.len();
+    for i0 in 0..m {
+        for i1 in i0..m {
+            for i2 in i1..m {
+                for i3 in i2..m {
+                    let idx = [i0, i1, i2, i3];
+                    let mut perm = 24.0;
+                    let mut cnt = HashMap::new();
+                    for &i in &idx {
+                        *cnt.entry(i).or_insert(0usize) += 1;
+                    }
+                    for (_, &c) in &cnt {
+                        perm /= (1..=c).product::<usize>() as f64;
+                    }
+                    let mut w = perm;
+                    let mut cs = [0.0; 4];
+                    for (t, &i) in idx.iter().enumerate() {
+                        let j = odd[i];
+                        w *= a[j - 1] * a[j - 1];
+                        cs[t] = (PI * j as f64 / rp).cos();
+                    }
+                    out.push((cs, w));
+                }
+            }
+        }
+    }
+    out
+}
+
+fn corner_orbits(c: &[f64; 4]) -> [f64; 4] {
+    // E_j / C(4, j), j = 1..4, with E_j = sum_{|S| = j} prod_S (1 - c) prod_{S^c} (1 + c)
+    let mut poly = [1.0, 0.0, 0.0, 0.0, 0.0];
+    for &cm in c.iter() {
+        let mut nw = [0.0; 5];
+        for t in 0..5 {
+            nw[t] += poly[t] * (1.0 + cm);
+            if t + 1 < 5 {
+                nw[t + 1] += poly[t] * (1.0 - cm);
+            }
+        }
+        poly = nw;
+    }
+    let binom = [4.0, 6.0, 4.0, 1.0];
+    [poly[1] / binom[0], poly[2] / binom[1], poly[3] / binom[2], poly[4] / binom[3]]
+}
+
+fn sine_gate(r: usize, modes: &[([f64; 4], f64)], f: &dyn Fn(&[f64; 4]) -> f64) -> f64 {
+    let mut s = 0.0;
+    for (c, w) in modes {
+        s += w / f(c);
+    }
+    (r as f64).powi(4) / s
+}
+
+fn ghat_axis(c: &[f64; 4]) -> f64 {
+    corner_orbits(c)[0]
+}
+
+fn ghat_diag(c: &[f64; 4]) -> f64 {
+    1.0 - c[0] * c[1] * c[2] * c[3]
+}
+
+fn multilinear_floor(r: usize) -> (f64, [f64; 4]) {
+    let modes = sine_modes(r);
+    let pre: Vec<([f64; 4], f64)> = modes.iter().map(|(c, w)| (corner_orbits(c), *w)).collect();
+    let rr = (r as f64).powi(4);
+    let val = |p: &[f64; 4]| -> f64 {
+        let mut s = 0.0;
+        for (e, w) in &pre {
+            let gh = p[0] * e[0] + p[1] * e[1] + p[2] * e[2] + p[3] * e[3];
+            s += w / gh;
+        }
+        rr / s
+    };
+    let steps = 40;
+    let mut best = (f64::NEG_INFINITY, [0.25; 4]);
+    for a in 0..=steps {
+        for b in 0..=(steps - a) {
+            for c in 0..=(steps - a - b) {
+                let dd = steps - a - b - c;
+                let p = [a as f64 / steps as f64, b as f64 / steps as f64, c as f64 / steps as f64, dd as f64 / steps as f64];
+                if p[0] + p[1] + p[2] == 0.0 && p[3] == 0.0 {
+                    continue;
+                }
+                let v = val(&p);
+                if v > best.0 {
+                    best = (v, p);
+                }
+            }
+        }
+    }
+    let mut h = 1.0 / steps as f64;
+    while h > 1e-12 {
+        let mut improved = false;
+        for i in 0..4 {
+            for j in 0..4 {
+                if i == j {
+                    continue;
+                }
+                let mut p = best.1;
+                let t = h.min(p[j]);
+                if t <= 0.0 {
+                    continue;
+                }
+                p[i] += t;
+                p[j] -= t;
+                let v = val(&p);
+                if v > best.0 + 1e-15 {
+                    best = (v, p);
+                    improved = true;
+                }
+            }
+        }
+        if !improved {
+            h *= 0.5;
+        }
+    }
+    best
+}
+
+fn run_a1_a2() {
+    let s = Setup::new(4, 4, &[2, 3, 4]);
+    let mut xa = vec![0.0; s.nc];
+    xa[s.class_of(&[0, 0, 0, 1])] = 0.25;
+    xa[s.class_of(&[0, 1, 1, 1])] = -1.0 / 16.0;
+    xa[s.class_of(&[1, 1, 1, 1])] = -1.0 / 16.0;
+    // positivity: multilinear in cos k, so the 16 corners decide; also a grid
+    let mut cmin = f64::INFINITY;
+    for v in 0..16u32 {
+        let k: Vec<f64> = (0..4).map(|m| if v >> m & 1 == 1 { PI } else { 0.0 }).collect();
+        cmin = cmin.min(s.ghat(&xa, &k));
+    }
+    let gm = ghat_minima(&s, &xa, 28, 1);
+    println!(
+        "A1 axis adversary: Ghat(0)={:.1e} corner min={:.3e} grid+refine min={:.3e} total offset sum={:.1e}",
+        s.ghat(&xa, &[0.0; 4]),
+        cmin,
+        gm[0].0,
+        1.0 + (0..s.nc).map(|j| s.size[j] * xa[j]).sum::<f64>()
+    );
+    for r in [2usize, 3, 4] {
+        let dense = g_adv(&s, r, &xa);
+        let sine = sine_gate(r, &sine_modes(r), &ghat_axis);
+        println!("A1 axis r={} gate value dense={:.12} sine={:.12} diff={:.1e}", r, dense, sine, (dense - sine).abs());
+    }
+    let mut first_axis = 0;
+    let mut first_diag = 0;
+    let mut first_floor = 0;
+    for r in 2..=40usize {
+        let modes = sine_modes(r);
+        let ga = sine_gate(r, &modes, &ghat_axis);
+        let gd = sine_gate(r, &modes, &ghat_diag);
+        let (fl, p) = multilinear_floor(r);
+        if ga < 1.0 && first_axis == 0 {
+            first_axis = r;
+        }
+        if gd < 1.0 && first_diag == 0 {
+            first_diag = r;
+        }
+        if fl < 1.0 && first_floor == 0 {
+            first_floor = r;
+        }
+        let th = PI / (r as f64 + 1.0);
+        let c = th.cos();
+        let ct = 1.0 / (th / 2.0).tan();
+        let kap = (2.0 * ct * ct / (r as f64 * (r as f64 + 1.0))).powi(4);
+        let b = 1.0 - c.powi(3) + 8.0 * (c - c.powi(3)) + 24.0 * (c * c - c.powi(3)) + 16.0 * (c.powi(3) - c.powi(4));
+        println!(
+            "A2 r={:2} axis={:.6} diag={:.6} floor f_r={:.6} at p=({:.4},{:.4},{:.4},{:.4}) R552bg B/kappa={:.6} r^2 f_r={:.4}",
+            r, ga, gd, fl, p[0], p[1], p[2], p[3], b / kap, (r * r) as f64 * fl
+        );
+    }
+    println!("A2 first r with value < 1: axis {} diag {} floor {}", first_axis, first_diag, first_floor);
+}
+
+// independent dense Gaussian gate (A3): blocks V_i = 2 i + [0,3)^4, Q = L + (ml/2)^2, Dirichlet
+fn jacobi_min(a: &mut [f64], m: usize) -> f64 {
+    for _sweep in 0..80 {
+        let mut off = 0.0;
+        let mut dg = 0.0;
+        for i in 0..m {
+            for j in 0..m {
+                if i != j {
+                    off += a[i * m + j] * a[i * m + j];
+                } else {
+                    dg += a[i * m + j] * a[i * m + j];
+                }
+            }
+        }
+        if off < 1e-26 * dg {
+            break;
+        }
+        for p in 0..m {
+            for q in (p + 1)..m {
+                let apq = a[p * m + q];
+                if apq.abs() < 1e-300 {
+                    continue;
+                }
+                let theta = (a[q * m + q] - a[p * m + p]) / (2.0 * apq);
+                let t = if theta == 0.0 { 1.0 } else { theta.signum() / (theta.abs() + (theta * theta + 1.0).sqrt()) };
+                let c = 1.0 / (t * t + 1.0).sqrt();
+                let s = t * c;
+                for k in 0..m {
+                    let akp = a[k * m + p];
+                    let akq = a[k * m + q];
+                    a[k * m + p] = c * akp - s * akq;
+                    a[k * m + q] = s * akp + c * akq;
+                }
+                for k in 0..m {
+                    let apk = a[p * m + k];
+                    let aqk = a[q * m + k];
+                    a[p * m + k] = c * apk - s * aqk;
+                    a[q * m + k] = s * apk + c * aqk;
+                }
+            }
+        }
+    }
+    (0..m).map(|i| a[i * m + i]).fold(f64::INFINITY, f64::min)
+}
+
+fn chol_lower(a: &[f64], n: usize) -> Vec<f64> {
+    let mut l = vec![0.0; n * n];
+    for i in 0..n {
+        for j in 0..=i {
+            let mut s = a[i * n + j];
+            for k in 0..j {
+                s -= l[i * n + k] * l[j * n + k];
+            }
+            if i == j {
+                assert!(s > 0.0, "Cholesky failed");
+                l[i * n + i] = s.sqrt();
+            } else {
+                l[i * n + j] = s / l[j * n + j];
+            }
+        }
+    }
+    l
+}
+
+fn gauss_gate(blocks: &[[i64; 4]], ml: f64) -> f64 {
+    let mut idx: HashMap<[i64; 4], usize> = HashMap::new();
+    let mut sites: Vec<[i64; 4]> = Vec::new();
+    let mut members: Vec<Vec<usize>> = Vec::new();
+    for b in blocks {
+        let mut mem = Vec::new();
+        for t in 0..81usize {
+            let off = [(t % 3) as i64, (t / 3 % 3) as i64, (t / 9 % 3) as i64, (t / 27) as i64];
+            let x = [2 * b[0] + off[0], 2 * b[1] + off[1], 2 * b[2] + off[2], 2 * b[3] + off[3]];
+            let id = *idx.entry(x).or_insert_with(|| {
+                sites.push(x);
+                sites.len() - 1
+            });
+            mem.push(id);
+        }
+        members.push(mem);
+    }
+    let n = sites.len();
+    let mut q = vec![0.0; n * n];
+    let m2 = (ml / 2.0) * (ml / 2.0);
+    for (i, x) in sites.iter().enumerate() {
+        q[i * n + i] = 8.0 + m2;
+        for mu in 0..4 {
+            for sg in [-1i64, 1] {
+                let mut y = *x;
+                y[mu] += sg;
+                if let Some(&j) = idx.get(&y) {
+                    q[i * n + j] = -1.0;
+                }
+            }
+        }
+    }
+    let mut b = vec![0.0; n * n];
+    for mem in &members {
+        let k = mem.len();
+        let mut qb = vec![0.0; k * k];
+        for (a, &ia) in mem.iter().enumerate() {
+            for (c, &ic) in mem.iter().enumerate() {
+                qb[a * k + c] = q[ia * n + ic];
+            }
+        }
+        // inverse by solving for unit vectors
+        for c in 0..k {
+            let mut e = vec![0.0; k];
+            e[c] = 1.0;
+            let col = cholesky_solve(&qb, k, &e).expect("block Cholesky");
+            for a in 0..k {
+                b[mem[a] * n + mem[c]] += col[a];
+            }
+        }
+    }
+    let l = chol_lower(&q, n);
+    // M = L^T B L
+    let mut bl = vec![0.0; n * n];
+    for i in 0..n {
+        for k in 0..n {
+            let bik = b[i * n + k];
+            if bik == 0.0 {
+                continue;
+            }
+            for j in 0..=k {
+                bl[i * n + j] += bik * l[k * n + j];
+            }
+        }
+    }
+    let mut mm = vec![0.0; n * n];
+    for i in 0..n {
+        for k in i..n {
+            let lki = l[k * n + i];
+            if lki == 0.0 {
+                continue;
+            }
+            for j in 0..n {
+                mm[i * n + j] += lki * bl[k * n + j];
+            }
+        }
+    }
+    for i in 0..n {
+        for j in 0..i {
+            let v = 0.5 * (mm[i * n + j] + mm[j * n + i]);
+            mm[i * n + j] = v;
+            mm[j * n + i] = v;
+        }
+    }
+    jacobi_min(&mut mm, n)
+}
+
+fn run_a3_a4() {
+    let mls = [0.0, 1.0, 2.0, 4.0, 8.0];
+    let lb: [[f64; 5]; 3] = [
+        [7.097944978080e-1, 7.627246870378e-1, 8.534426981358e-1, 9.515051177124e-1, 9.911154570126e-1],
+        [5.168891910583e-1, 6.227107380846e-1, 7.879615439452e-1, 9.350076560559e-1, 9.880983725754e-1],
+        [3.770889446308e-1, 5.247377601329e-1, 7.493555274613e-1, 9.274343098539e-1, 9.866577764930e-1],
+    ];
+    let ub: [[f64; 5]; 3] = [
+        [7.105050028108e-1, 7.634881752130e-1, 8.542969951309e-1, 9.524575752877e-1, 9.921075645772e-1],
+        [5.174065976559e-1, 6.233340721568e-1, 7.887502942394e-1, 9.359435996555e-1, 9.890874600354e-1],
+        [3.774664110418e-1, 5.252630231561e-1, 7.501056330944e-1, 9.283626725264e-1, 9.876454219149e-1],
+    ];
+    let cube2: Vec<[i64; 4]> = (0..16).map(|v| [v & 1, v >> 1 & 1, v >> 2 & 1, v >> 3 & 1]).collect();
+    let es: [[i64; 4]; 4] = [[1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]];
+    let s = Setup::new(4, 4, &[2, 3, 4]);
+    let mut pool = initial_pool(&s, &[2, 3, 4]);
+    for (mi, &ml) in mls.iter().enumerate() {
+        let g2 = gauss_gate(&cube2, ml);
+        let inb = g2 >= lb[0][mi] && g2 <= ub[0][mi];
+        println!("A3 ml={} r=2 cube dense={:.10} D1 [lb,ub]=[{:.10},{:.10}] {}", ml, g2, lb[0][mi], ub[0][mi], if inb { "IN" } else { "OUT" });
+        let mut delta = [0.0; 4];
+        for (si, e) in es.iter().enumerate() {
+            let gp = gauss_gate(&[[0, 0, 0, 0], *e], ml);
+            delta[si] = 1.0 - gp;
+        }
+        let closed = 1.0 - (8.0 * delta[0] + 24.0 * delta[1] + 32.0 * delta[2] + 16.0 * delta[3]);
+        println!(
+            "A3 ml={} two-block delta_s (s=1..4) = {:.6e} {:.6e} {:.6e} {:.6e}; closed form 1 - sum N_s delta_s = {:.6}",
+            ml, delta[0], delta[1], delta[2], delta[3], closed
+        );
+        let pl = [delta[0] + 1e-9, delta[1] + 1e-9, delta[2] + 1e-9, delta[3] + 1e-9];
+        let pu = [delta[0] - 1e-9, delta[1] - 1e-9, delta[2] - 1e-9, delta[3] - 1e-9];
+        let gl: Vec<(usize, f64)> = (2..=4).map(|r| (r, lb[r - 2][mi])).collect();
+        let gu: Vec<(usize, f64)> = (2..=4).map(|r| (r, ub[r - 2][mi])).collect();
+        let ol = solve_k2(&s, &gl, &mut pool, &Opts { force_y0: false, pair: Some(pl), psd_r: Some(4), max_rounds: 400 });
+        let ou = solve_k2(&s, &gu, &mut pool, &Opts { force_y0: false, pair: Some(pu), psd_r: Some(4), max_rounds: 400 });
+        let op = solve_k2(&s, &[], &mut pool, &Opts { force_y0: false, pair: Some(pl), psd_r: Some(4), max_rounds: 400 });
+        let verdict = if ol.lam_cert > 1e-6 { "PASS" } else if ou.lam_lp <= 1e-9 { "FAIL" } else { "UNDECIDED" };
+        println!(
+            "A4 ml={} cubes{{2,3,4}}+pairs: lb lambda_lp={:.6e} lambda_cert={:.6e} | ub lambda_lp={:.3e} maxviol={:.1e} | pairs only lambda_lp={:.6e} cert={:.6e} | {}",
+            ml, ol.lam_lp, ol.lam_cert, ou.lam_lp, ou.maxviol, op.lam_lp, op.lam_cert, verdict
+        );
+        if ol.lam_cert > 1e-6 {
+            describe(&s, &ol, &pool);
+        } else {
+            describe(&s, &ou, &pool);
+        }
+    }
+}
+
+fn threshold2(s: &Setup, r: usize, pool: &mut Vec<Cut>, psd: usize) -> (f64, f64, f64) {
+    let opts = Opts { force_y0: false, pair: None, psd_r: Some(psd), max_rounds: 300 };
+    let top = solve_k2(s, &[(r, 1.0)], pool, &opts);
+    if top.lam_lp <= 1e-8 {
+        return (1.0, 1.0, top.lam_lp);
+    }
+    let (mut lo, mut hi) = (0.0, 1.0);
+    while hi - lo > 1e-4 {
+        let g = 0.5 * (lo + hi);
+        let o = solve_k2(s, &[(r, g)], pool, &opts);
+        if o.lam_lp > 1e-8 {
+            hi = g;
+        } else {
+            lo = g;
+        }
+    }
+    (lo, hi, top.lam_lp)
+}
+
+fn run_a5() {
+    let s = Setup::new(4, 6, &[4, 5, 6]);
+    println!("# classes d=4 rmax=6: {}", s.nc);
+    for r in [4usize, 5, 6] {
+        let mut pool = initial_pool(&s, &[r]);
+        let (lo, hi, l1) = threshold2(&s, r, &mut pool, 6);
+        let (fl, _) = multilinear_floor(r);
+        println!("A5 d=4 rmax=6 single r={} threshold in [{:.5},{:.5}] lambda_lp(g=1)={:.6e} floor f_r={:.6}", r, lo, hi, l1, fl);
+    }
+}
+
+// A6 (post-registration diagnostic, written after the A4 output): the closed-form certificate
+// ||Au||^2 = (32/21) S_unif + (1/7) S_stag - (2/3) D + sum_{delta != 0} rho_delta G_delta with
+// S_unif = sum_delta C_delta G_delta (uniform weights on [4]^4), S_stag = sum_delta (-1)^{|delta|_1} G_delta,
+// rho_delta = 1 - (32/21) C_delta - (1/7) (-1)^{|delta|_1}. Checks rho >= 0 on every offset class with
+// entries up to 7 in rational arithmetic (C_delta = prod (4 - |delta_mu|)_+ / 4), lists the adjacent
+// coefficients, and evaluates Lambda = (32/21) g_4 - 2/3 - 16 delta_3 - 6 delta_4.
+fn run_a6() {
+    // rational arithmetic with denominator 21 * 7 * 256 = 37632
+    let den: i64 = 21 * 256 * 7;
+    let mut minrho = (i64::MAX, vec![]);
+    for a in tuples(4, 8) {
+        if a.iter().all(|&v| v == 0) {
+            continue;
+        }
+        let mut key = a.clone();
+        key.sort();
+        if key != a {
+            continue;
+        }
+        let cnum: i64 = a.iter().map(|&v| (4i64 - v as i64).max(0)).product(); // C = cnum / 256
+        let sign: i64 = if a.iter().sum::<usize>() % 2 == 0 { 1 } else { -1 };
+        // rho * den = den - 32 * cnum * 7 - sign * 21 * 256
+        let rho = den - 32 * 7 * cnum - sign * 21 * 256;
+        if rho < minrho.0 {
+            minrho = (rho, a.clone());
+        }
+        if *a.iter().max().unwrap() == 1 {
+            println!("A6 adjacent class {:?}: rho = {}/{}", a, rho, den);
+        }
+    }
+    println!("A6 min rho over all offset classes (entries <= 7) = {}/{} at {:?} (nonnegative: {})", minrho.0, den, minrho.1, minrho.0 >= 0);
+    let mls = [0.0, 1.0, 2.0, 4.0, 8.0];
+    let g4lb = [3.770889446308e-1, 5.247377601329e-1, 7.493555274613e-1, 9.274343098539e-1, 9.866577764930e-1];
+    let g4ub = [3.774664110418e-1, 5.252630231561e-1, 7.501056330944e-1, 9.283626725264e-1, 9.876454219149e-1];
+    // delta_3, delta_4 from the A3 output (a34-output.txt)
+    let d3 = [8.723526e-2, 7.927194e-2, 6.137909e-2, 2.891338e-2, 5.975411e-3];
+    let d4 = [7.763192e-2, 7.178567e-2, 5.800774e-2, 3.019033e-2, 7.081064e-3];
+    for i in 0..5 {
+        let lam_lb = 32.0 / 21.0 * g4lb[i] - 2.0 / 3.0 - 16.0 * d3[i] - 6.0 * d4[i];
+        let lam_ub = 32.0 / 21.0 * g4ub[i] - 2.0 / 3.0 - 16.0 * d3[i] - 6.0 * d4[i];
+        let thr = 7.0 / 16.0 + 10.5 * d3[i] + 63.0 / 16.0 * d4[i];
+        println!(
+            "A6 ml={} Lambda(lb g4)={:.6} Lambda(ub g4)={:.6} threshold on g4 = {:.6} (g4 lb {:.6}) {}",
+            mls[i], lam_lb, lam_ub, thr, g4lb[i], if lam_lb > 0.0 { "PASS" } else if lam_ub <= 0.0 { "FAIL" } else { "UNDECIDED" }
+        );
+    }
+}
+
 fn main() {
     let arg = std::env::args().nth(1).unwrap_or_else(|| "--all".to_string());
     match arg.as_str() {
@@ -965,6 +1500,10 @@ fn main() {
         }
         "--main" => run_main(),
         "--d2" => run_d2(),
+        "--a12" => run_a1_a2(),
+        "--a34" => run_a3_a4(),
+        "--a5" => run_a5(),
+        "--a6" => run_a6(),
         _ => {
             if run_checks() {
                 run_main();

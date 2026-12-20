@@ -1,0 +1,10 @@
+A6 adjacent class [0, 0, 0, 1]: rho = 0/37632
+A6 adjacent class [0, 0, 1, 1]: rho = 0/37632
+A6 adjacent class [0, 1, 1, 1]: rho = 18816/37632
+A6 adjacent class [1, 1, 1, 1]: rho = 14112/37632
+A6 min rho over all offset classes (entries <= 7) = 0/37632 at [0, 0, 0, 1] (nonnegative: true)
+A6 ml=0 Lambda(lb g4)=-1.953611 Lambda(ub g4)=-1.953035 threshold on g4 = 1.659146 (g4 lb 0.377089) FAIL
+A6 ml=1 Lambda(lb g4)=-1.566131 Lambda(ub g4)=-1.565331 threshold on g4 = 1.552511 (g4 lb 0.524738) FAIL
+A6 ml=2 Lambda(lb g4)=-0.854903 Lambda(ub g4)=-0.853760 threshold on g4 = 1.310386 (g4 lb 0.749356) FAIL
+A6 ml=4 Lambda(lb g4)=0.102811 Lambda(ub g4)=0.104225 threshold on g4 = 0.859965 (g4 lb 0.927434) PASS
+A6 ml=8 Lambda(lb g4)=0.698719 Lambda(ub g4)=0.700224 threshold on g4 = 0.528124 (g4 lb 0.986658) PASS

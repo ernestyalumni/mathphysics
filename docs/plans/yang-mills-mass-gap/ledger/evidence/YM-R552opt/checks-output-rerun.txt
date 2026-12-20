@@ -1,0 +1,12 @@
+CK1 LP known optimum: value=1.400000000000000 y=(0.800000000000000,0.600000000000000) PASS
+CK2 d=1 r=2 threshold in [0.50000,0.50006] bracket [0.50000,0.50000] maxviol=0.0e0 PASS
+CK2 d=1 r=3 threshold in [0.29999,0.30005] bracket [0.30000,0.30152] maxviol=-0.0e0 PASS
+CK2 d=1 r=4 threshold in [0.19995,0.20001] bracket [0.20000,0.20163] maxviol=-0.0e0 PASS
+CK2 d=1 r=5 threshold in [0.14282,0.14288] bracket [0.14286,0.14428] maxviol=-0.0e0 PASS
+CK2 d=1 r=6 threshold in [0.10712,0.10718] bracket [0.10714,0.10834] maxviol=-0.0e0 PASS
+CK3 d=1 r=4 g=0.30 lambda_lp=0.119605950 lambda_cert=0.119605950 sine=0.115178140 PASS
+CK3 d=1 r=4 g=0.50 lambda_lp=0.362541391 lambda_cert=0.362541391 sine=0.349342219 PASS
+CK3 d=1 r=4 g=0.80 lambda_lp=0.738675227 lambda_cert=0.738675227 sine=0.700588337 PASS
+CK3 d=1 r=4 g=1.00 lambda_lp=1.000000000 lambda_cert=1.000000000 sine=0.934752416 PASS
+CK4 d=4 diagonal adversary: Ghat(0)=0.0e0 min Ghat=0.000e0 g_adv(2)=0.937500000000000 g_adv(3)=0.782861 g_adv(4)=0.633300 PASS
+CHECKS ALL PASS

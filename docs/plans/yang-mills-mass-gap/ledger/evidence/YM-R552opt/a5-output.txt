@@ -1,0 +1,6 @@
+# classes d=4 rmax=6: 125
+
+thread 'main' (2753781) panicked at [local path redacted]/Rust/exact-transfer/examples/ym_r552opt_knabe_sdp.rs:582:5:
+LP iteration limit
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit=101
