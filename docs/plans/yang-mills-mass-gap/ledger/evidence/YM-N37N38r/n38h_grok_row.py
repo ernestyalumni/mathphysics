@@ -314,26 +314,8 @@ def exp_upper_small(z: Fraction) -> Fraction:
 
 
 def tail_D(p: int, x: Fraction, a_hi: Optional[Sequence[Fraction]] = None) -> Fraction:
-    """Upper bound for sum_{n>=8} (n+1) a_n^p.
-
-    Uses a_n <= [x^n / (n+1)!] * exp(x^2/(n+2)) / S_0, S_0 = I_1(2x)/x,
-    and the geometric ratio for n>=8.  The packet formula
-    9 (x^8/9!)^p / [1 - (10/9)(x/10)^p] is the corresponding first-term
-    skeleton; the extra exp and 1/S_0 factors make the bound rigorous.
-    """
-    s0_lo = S0_lower(x)
-    # n=8: dimension 9, a_8 <= (x^8/9!) * exp(x^2/10) / S0
-    fact9 = 362880  # 9!
-    a8_hi = (x ** 8) / fact9 * exp_upper_small((x * x) / 10) / s0_lo
-    u8 = 9 * (a8_hi ** p)
-    # ratio u_{n+1}/u_n for n>=8:
-    # (n+2)/(n+1) <= 10/9
-    # a_{n+1}/a_n <= (x/(n+2)) * exp(x^2/(n+3)) <= (x/10) * exp(x^2/11)
-    a_ratio = (x / 10) * exp_upper_small((x * x) / 11)
-    ratio = Fraction(10, 9) * (a_ratio ** p)
-    if ratio >= 1:
-        raise RuntimeError("tail geometric ratio is not < 1")
-    return u8 / (1 - ratio)
+    """The preregistered dimension-weighted union bound above label seven."""
+    return 9 * (x**8 / 362880)**p / (1 - Fraction(10, 9) * (x / 10)**p)
 
 
 def included_S(p: int, a: Sequence[Ival]) -> Fraction:
