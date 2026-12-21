@@ -53,7 +53,7 @@ fn main() {
         let text = std::fs::read_to_string(p).expect("read");
         for line in text.lines() {
             let tag = line.split('\t').next().unwrap_or("");
-            if tag == "MAIN" || tag == "ZERO" || tag == "EXT1" || tag == "EXT2" {
+            if tag == "MAIN" || tag == "ZERO" || tag == "EXT1" || tag == "EXT2" || tag == "EXT3" || tag == "ZERO3" || tag == "EXT4" {
                 if line.contains("MEMORY-LIMIT") {
                     memlim.push(line.to_string());
                     continue;
@@ -89,11 +89,11 @@ fn main() {
     for &r in &[6usize, 7, 8] {
         let thr = threshold(r);
         println!("r = {} threshold {:.6}", r, thr);
-        let mut ns: Vec<usize> = recs.iter().filter(|x| x.r == r && (x.tag == "MAIN" || x.tag == "EXT1")).map(|x| x.n).collect();
+        let mut ns: Vec<usize> = recs.iter().filter(|x| x.r == r && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).map(|x| x.n).collect();
         ns.sort();
         ns.dedup();
         for &n in &ns {
-            let mut row: Vec<&Rec> = recs.iter().filter(|x| x.r == r && x.n == n && (x.tag == "MAIN" || x.tag == "EXT1")).collect();
+            let mut row: Vec<&Rec> = recs.iter().filter(|x| x.r == r && x.n == n && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).collect();
             row.sort_by(|a, b| a.ml.partial_cmp(&b.ml).unwrap());
             let mut s = format!("  n={}:", n);
             for x in &row {
@@ -123,11 +123,16 @@ fn main() {
         let mut overall = 0.0f64;
         let mut all_defined = true;
         let main_ns: Vec<usize> = if r == 6 { vec![2, 4, 8] } else { vec![2, 4] };
-        for &n in main_ns.iter().chain([6usize].iter()) {
+        let mut all_ns: Vec<usize> = recs.iter().filter(|x| x.r == r && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).map(|x| x.n).collect();
+        all_ns.sort();
+        all_ns.dedup();
+        let mut overall_all = 0.0f64;
+        let mut all_defined_all = true;
+        for &n in all_ns.iter() {
             let mut best: Option<f64> = None;
             let mut ok_from = vec![];
             for &ml in &table {
-                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && x.tag != "ZERO") {
+                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")) {
                     ok_from.push((ml, x.lb > thr));
                 }
             }
@@ -140,21 +145,28 @@ fn main() {
                     break;
                 }
             }
-            let tag = if n == 6 { " (extension E1)" } else { "" };
+            let tag = if main_ns.contains(&n) { "" } else { " (extension)" };
             match best {
                 Some(b) => {
                     println!("  r={} n={}: ml_min = {}{}", r, n, b, tag);
-                    if n != 6 {
+                    if main_ns.contains(&n) {
                         overall = overall.max(b);
                     }
+                    overall_all = overall_all.max(b);
                 }
                 None => {
                     println!("  r={} n={}: no table value passes for all larger values{}", r, n, tag);
-                    if n != 6 {
+                    if main_ns.contains(&n) {
                         all_defined = false;
                     }
+                    all_defined_all = false;
                 }
             }
+        }
+        if all_defined_all {
+            println!("  r={}: ml_min(r) over all computed n = {}", r, overall_all);
+        } else {
+            println!("  r={}: ml_min(r) over all computed n undefined", r);
         }
         if all_defined {
             println!("  r={}: ml_min(r) over the registered n = {}", r, overall);
@@ -182,7 +194,7 @@ fn main() {
         for &ml in &mls {
             let mut s = format!("  r={} ml={}:", r, ml);
             for &n in &[2usize, 4, 6, 8] {
-                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && x.tag != "ZERO") {
+                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")) {
                     s.push_str(&format!(" n={}: {:.6}", n, 0.5 * (x.lb + x.ub)));
                 }
             }
@@ -203,6 +215,41 @@ fn main() {
             let a = d1 - b * (x[0] + x[1]);
             let c = y[0] - a * x[0] - b * x[0] * x[0];
             println!("  ml={}: g_inf = {:.5} (threshold {:.5}), a = {:.4}, b = {:.4}", ml, c, threshold(6), a, b);
+        }
+    }
+    println!("MESH STABILITY (estimate: fit g_inf + a/n + b/n^2 through the three largest computed n; pass at every n and fit above threshold)");
+    for &r in &[6usize, 7, 8] {
+        let thr = threshold(r);
+        let mut mls: Vec<f64> = recs.iter().filter(|x| x.r == r && x.ml > 0.0 && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).map(|x| x.ml).collect();
+        mls.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        mls.dedup();
+        for &ml in &mls {
+            let mut pts: Vec<(usize, f64, f64)> = recs
+                .iter()
+                .filter(|x| x.r == r && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3"))
+                .map(|x| (x.n, x.lb, x.ub))
+                .collect();
+            pts.sort_by_key(|p| p.0);
+            if pts.len() < 3 {
+                continue;
+            }
+            let all_pass = pts.iter().all(|p| p.1 > thr);
+            let mono = pts.windows(2).skip(1).all(|w| 0.5 * (w[1].1 + w[1].2) <= 0.5 * (w[0].1 + w[0].2) + 1e-12);
+            let l = pts.len();
+            let (a3, a2, a1) = (pts[l - 3], pts[l - 2], pts[l - 1]);
+            let x = [1.0 / a3.0 as f64, 1.0 / a2.0 as f64, 1.0 / a1.0 as f64];
+            let y = [0.5 * (a3.1 + a3.2), 0.5 * (a2.1 + a2.2), 0.5 * (a1.1 + a1.2)];
+            let d1 = (y[1] - y[0]) / (x[1] - x[0]);
+            let d2 = (y[2] - y[1]) / (x[2] - x[1]);
+            let b = (d2 - d1) / (x[2] - x[0]);
+            let a = d1 - b * (x[0] + x[1]);
+            let c = y[0] - a * x[0] - b * x[0] * x[0];
+            // linear-in-1/n fit through the two largest n
+            let c1 = y[2] - (y[2] - y[1]) / (x[2] - x[1]) * x[2];
+            println!(
+                "  r={} ml={}: n={},{},{}: g={:.5},{:.5},{:.5}; all PASS={}; decreasing={}; g_inf(quadratic)={:.5}; g_inf(linear, two largest n)={:.5}; threshold {:.5}; mesh-stable (quadratic)={}",
+                r, ml, a3.0, a2.0, a1.0, y[0], y[1], y[2], all_pass, mono, c, c1, thr, all_pass && c > thr
+            );
         }
     }
     // split-tree consistency

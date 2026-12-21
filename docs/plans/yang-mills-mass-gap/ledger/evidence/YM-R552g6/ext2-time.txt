@@ -1,0 +1,2 @@
+Command terminated by signal 15
+ext2: 1571.60 s, maxrss 204540 KB
