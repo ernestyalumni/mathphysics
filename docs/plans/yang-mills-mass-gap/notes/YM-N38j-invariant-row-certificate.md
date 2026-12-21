@@ -136,17 +136,15 @@ of all physical configurations in that box.
 After substituting g_ii, a monomial from the signed invariant
 polynomial is
 
-    prod_i a_i^p_i * prod_{i<j} g_ij^b_ij * T^k.
+    prod_i a_i^p_i * prod_{i<j} g_ij^h_ij * T^k.
 
-Set q_i = sum_{j≠i} b_ij + k. Substitution in Section 2 gives
+Set q_i = sum_{j≠i} h_ij + k. Substitution in Section 2 gives
 
     s^k * prod_i [a_i^p_i (1-a_i²)^(q_i/2)]
-        * prod_{i<j} b_ij^b_ij * D^(k/2),                  (1)
+        * prod_{i<j} b_ij^h_ij * D^(k/2),                  (1)
 
-where the notation in the product means the normalized-dot
-variable raised to its corresponding integer exponent.
-An implementation should give the exponents and dot variables
-distinct names.
+where h_ij are the nonnegative integer exponents of the
+normalized-dot variables b_ij.
 
 Each scalar factor in square brackets has a sharp one-variable
 interval range. On the positive half-axis its square is
