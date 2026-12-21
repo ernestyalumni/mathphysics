@@ -85,6 +85,8 @@ def quaternion_multiply(p, q):
 
 
 def central_coefficient(law, spin):
+    if isinstance(law, tuple):
+        return law[spin]
     if not spin:
         return F(1)
     if law == "haar":
