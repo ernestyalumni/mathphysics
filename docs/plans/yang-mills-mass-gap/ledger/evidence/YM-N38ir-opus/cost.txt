@@ -1,0 +1,19 @@
+V6b walks 20000: estimated boxes processed by a complete run 13638 +- 237; deepest walk 16
+   depth 0: boxes 8, closed 0
+   depth 1: boxes 16, closed 0
+   depth 2: boxes 32, closed 0
+   depth 3: boxes 64, closed 0
+   depth 4: boxes 128, closed 0
+   depth 5: boxes 256, closed 0
+   depth 6: boxes 512, closed 48
+   depth 7: boxes 928, closed 308
+   depth 8: boxes 1241, closed 355
+   depth 9: boxes 1771, closed 544
+   depth 10: boxes 2455, closed 1508
+   depth 11: boxes 1895, closed 1007
+   depth 12: boxes 1776, closed 1026
+   depth 13: boxes 1501, closed 1176
+   depth 14: boxes 649, closed 498
+   depth 15: boxes 301, closed 249
+   depth 16: boxes 105, closed 105
+exit 0
