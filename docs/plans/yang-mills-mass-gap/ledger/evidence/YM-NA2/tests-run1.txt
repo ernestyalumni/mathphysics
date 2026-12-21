@@ -1,0 +1,26 @@
+TOY rho_0 = 0.408248290464 (by hand: a|o,c ... see note)
+TOY parts: quartic -0.22680461 haar -0.35154714 bubble +0.10206207 level2 +0.20412415
+T1 beta    100 exact rho 0.405495332214 scaled shift -0.27529583
+T1 beta    200 exact rho 0.406879694756 scaled shift -0.27371914
+T1 beta    400 exact rho 0.407565941747 scaled shift -0.27293949
+T1 beta    800 exact rho 0.407907600715 scaled shift -0.27255180
+T1 beta   1600 exact rho 0.408078066410 scaled shift -0.27235849
+T1 SU(2) extrapolated -0.27216553, one-loop -0.27216553: PASS
+T2 beta    100 exact rho 0.408248290464 scaled shift -0.00000000
+T2 beta    200 exact rho 0.408248290464 scaled shift +0.00000000
+T2 beta    400 exact rho 0.408248290464 scaled shift -0.00000000
+T2 beta    800 exact rho 0.408248290464 scaled shift -0.00000000
+T2 beta   1600 exact rho 0.408248290464 scaled shift -0.00000000
+T2 U(1) extrapolated +0.00000000, one-loop +0.00000000: FAIL
+T4 uniform coupling shift +1.665e-16: PASS
+T3 beta    200 scaled shifts -0.258935 -0.258935 -0.273745
+T3 beta    400 scaled shifts -0.258240 -0.258240 -0.272952
+T3 beta    800 scaled shifts -0.257895 -0.257895 -0.272558
+T3 beta   1600 scaled shifts -0.257723 -0.257723 -0.272362
+T3 extrapolated -0.257551 -0.257551 -0.272166; predicted -0.269243 -0.748664 -0.751587: FAIL
+T3b averaged code -0.1294506886, explicit trace -0.1294506886: PASS
+tests: FAIL
+
+real	0m13.844s
+user	0m13.732s
+sys	0m0.109s
