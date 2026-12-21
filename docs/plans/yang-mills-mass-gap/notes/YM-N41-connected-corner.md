@@ -713,9 +713,9 @@ and .49^3=.117649. It holds at any ancestor with
 s=0. Therefore the separate t<=1/25 condition of
 section 6a cannot be universal over magnetic coupling
 at this fixed temporal coupling. At the isotropic
-s=11949/5000 the orthogonal Haar projection used here
-does not have the necessary magnetic normalization
-and no lower for isotropic t is obtained. The exact
+s=11949/5000 this particular output-side Haar projection
+is unavailable. Section 6d obtains the isotropic lower
+by averaging the input instead. The exact
 joined moment (11) or the signed residual norm of
 section 6a may be better targets if the t test fails.
 
@@ -827,11 +827,25 @@ The first two squared terms of (16) are each at most
 (.2+.02)^2=.0484. With e_C^perp<=.05 and w_C^perp<=.12,
 B<.05 and J<=.08. The denominator is at least .99^2.
 The entire ratio is below .1137/.9801<.1162.
-Thus these five bounds imply the original true-return
-comparison even at q=.42 by section 3. They allow
-interface variation above .1 while paying the relative
-frame and preserving its invariant component. They
-are unproved at the isotropic benchmark.
+Thus these five bounds algebraically imply the original
+true-return comparison at q=.42. However the numerical
+u_C<=.01 premise is impossible at the isotropic benchmark
+by the later section 6d. Retain the formula (16), not this
+first example of its thresholds.
+
+For revised targets, one possible set is
+
+    e_C^0<=.03, e_C<=.04, w_C^0<=.04, w_C<=.12, u_C<=.04.
+
+In (16), sqrt(.03)<.174, sqrt(u_C w_C^0)<=.04,
+B<.038, J<=.08, and the denominator is at least .96^2.
+The ratio is below .105516/.9216<.1162, giving q=.42.
+A second set allows e_C^0<=.035, e_C<=.05, w_C^0<=.04,
+w_C<=.12, u_C<=.03. Then sqrt(.035)<.188,
+sqrt(.03*.04)<.035, B<.046, J<=.08, so the ratio is
+below .115334/.9409<1/8, sufficient for q=1/2.
+Neither revised set has been verified. The attainable
+size of the five actual magnetic moment suprema is open.
 
 All five quantities can be extracted from just
 three-rim moments. Let M=mbar_C, m(g)=E_Y H_C(g;Y).
@@ -862,6 +876,66 @@ can remove most of the variation from the component
 that caused the obstruction in section 6b. At nonzero
 s the m(g) fluctuation and magnetic normalization
 remain part of the calculation.
+
+### 6d. Isotropic lower controls by averaging the input
+
+The electric-only negative control extends to the actual
+isotropic magnetic measure, by projecting in the *input*
+rather than the output coordinates. Fix g and Y in
+H_C(g;x,Y), and consider the function of x under product
+Haar. Integrating two of its three input chords eliminates
+their p factors exactly, since every p is a normalized
+Haar convolution density. The projection onto the
+fundamental single-rim modes for rims 12 and 13 of
+H_C(g)-Hbar_C therefore has the same translated-character
+coefficients as in section 6b. For any Y, the squared
+Haar norm in x of its translated fundamental character
+is one. Distinct centered input rim functions are
+orthogonal under product Haar. Averaging the resulting
+norm lower over g and over the actual magnetic law of Y
+gives
+
+    E_(x~Haar) [ M(x)^2 t_C(x) ]
+       >= 8 alpha_1^6 (1-alpha_1^2) > 6 (.49)^6.
+
+For the denominator, M(x)>0 and E_(x~Haar) M(x)=1,
+because for fixed frames and Y each p is normalized in
+x, and the same statement persists after integrating all
+variables. The actual M equals the closed-corner magnetic
+mean as noted in section 7. Its established N38h mean
+upper (row-control.csv line 50) is less than 36/25=1.44.
+Consequently E_x M^2 <= (sup M) E_x M < 1.44.
+The necessary supremum of the separate interface ratio
+therefore satisfies
+
+    sup_x t_C(x) > 6 (.49)^6/1.44
+                 = .083047723206/1.44 > .0576.
+
+In particular the C1 target t_C<=.04 is false at the
+actual isotropic beta_t=beta_s=11949/5000. This is a
+failure of that sufficient test, with no negative
+conclusion about the full two-corner comparison.
+
+For a distinct bound on u_C, repeat the argument for
+the magnetic mean m(g;x)=E_lambda H_C(g;x,Y). Its
+projected fundamental input coefficient acquires one
+additional alpha_1 by central integration in Y. Thus
+
+    E_(x~Haar) [M(x)^2 u_C(x)]
+       >= 8 alpha_1^8 (1-alpha_1^2) > 6 (.49)^8,
+
+and
+
+    sup_x u_C(x) > 6 (.49)^8/1.44 > .0138.
+
+This rules out the original example u_C<=.01 in
+section 6c, and also any target u_C<=.005 there, even
+without bounds on the other moments. The revised numerical
+targets of (16) allow larger u_C. The lower controls use
+only two orthogonal input modes; they cannot determine
+the actual supremum or which revised targets are feasible.
+Equations (11), (15) and (16) remain valid sufficient
+contractions.
 
 ### 7. Rim cutoff and one-link tensor inputs for (11)
 

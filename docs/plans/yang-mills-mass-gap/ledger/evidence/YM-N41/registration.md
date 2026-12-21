@@ -325,3 +325,25 @@ scalar inequalities passed. No retry. Independent local
 Qwen-assisted reader 15e6488d7 returned 58/58 exact passes
 at 171d5b9e0 (`../YM-N41r/verdict.json`), with pre-data
 repairs documented. No further acquisition was made.
+
+### C1/C2 analytic obstruction and revised moment targets
+
+Section 6d establishes at the actual isotropic benchmark
+sup_x t_C>.0576 and sup_x u_C>.0138 by input-Haar projections
+and the N38h magnetic mean upper. These are exact negative
+controls on the earlier C1 t<=.04 and C2 u<=.01 thresholds,
+so neither corresponding sufficient package can pass.
+No acquisition was used. Treat those earlier thresholds
+as failed analytic design targets, not as a negative Wilson
+sign.
+
+Revised sufficient sets using the same formula (16):
+- e_closed<=.03, e_open<=.04, w_invariant<=.04,
+  w_total<=.12, u<=.04 implies e<.1162 and q=.42.
+- e_closed<=.035, e_open<=.05, w_invariant<=.04,
+  w_total<=.12, u<=.03 implies e<1/8 and q=.5.
+
+Both revised packages require new uniform directed bounds.
+No empirical or analytic pass of either package is claimed.
+The true joined moments without these separate inequalities
+remain an alternative.
