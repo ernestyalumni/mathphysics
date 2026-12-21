@@ -113,6 +113,7 @@ def main(bundle,coefficient_table):
     assert [F(x) for x in manifest["coefficients"]]==[grid[n] for n in range(17)]
     names=("H","PH","Wy","G","W0","my","mg")
     assert set(manifest["sha256"])=={name+".csv" for name in names}
+    assert set(manifest["sha256"])==set(manifest["nonzero_rows"])=={name+".csv" for name in names}
     for name in names:
         filename=name+".csv"
         assert digest(bundle/filename)==manifest["sha256"][filename]
@@ -120,12 +121,13 @@ def main(bundle,coefficient_table):
     with (bundle/"block-stats.csv").open() as f:
         r=csv.DictReader(f)
         assert r.fieldnames==["a","b","c","partial_nonzeros","H_nonzeros","PH_nonzeros"]
-        for row,abc in zip(r,itertools.product(range(3),range(3),range(3))):
+        rows=list(r)
+        assert len(rows)==27
+        for row,abc in zip(rows,itertools.product(range(3),range(3),range(3))):
             a,c,b=abc
             assert (int(row["a"]),int(row["b"]),int(row["c"]))==(a,b,c)
             assert all(int(row[k])>=0 for k in ("partial_nonzeros","H_nonzeros","PH_nonzeros"))
             block[(a,b,c)]=(int(row["H_nonzeros"]),int(row["PH_nonzeros"]))
-        assert not list(r)
     assert len(block)==27
     chunks=bundle/"chunks"
     expect={f"{name}-{a}{b}{c}.csv" for name in ("H","PH") for a,b,c in block}
