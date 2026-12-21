@@ -1155,7 +1155,7 @@ including the fusion mutation and theta controls. Both SHA-256
 digests matched. See independent receipt f22a95856. Both CPU
 slots released.
 
-## Stage C0 primary rim-tail arithmetic
+## Stage C0 rim-tail arithmetic and independent verification
 
 After the primary source froze at 60a900dea and the independent
 positive-character checker at b26975863, one registered C0
@@ -1186,7 +1186,10 @@ ratio errors of order 2.4e-4 before signed differences and
 denominator errors, while cap two is too loose for the
 planned score targets. This is the regulator-error
 arithmetic, with no computed interacting row moments or
-uniform row sign. Independent C0 replay is pending.
+uniform row sign. Independent Mac replay (5cd6c5c5e) used a separate
+Qwen-assisted Bessel recurrence and unordered-pair sum driver,
+and matched all 28 exact rational result fields. Both CPUs
+were released.
 
 ## Not done / not checked
 
@@ -1198,8 +1201,8 @@ independent same-family reviewer 4034e03d0. Cross-family
 paper review and review of the newer (15)--(16) and
 u_C obstruction remain outstanding. The full six-face rank at path caps 0,1,2 has been
 enumerated and independently reproduced exactly. Its magnetic
-Gram and connected sign have not been evaluated. Primary
-C0 rim-tail arithmetic passed and awaits independent replay. In particular the full two-corner graph,
+Gram and connected sign have not been evaluated. C0 rim-tail arithmetic passed with independently
+matching exact fields. In particular the full two-corner graph,
 arbitrary spatial pins, and the row-sum gluing bound of
 the N38ja Opus audit are open. The fixed-link temporal
 stride here is not the fixed physical stride required
@@ -1216,15 +1219,18 @@ Keeping only a single invariant at the interface would reduce
 the rank almost by half, but the mutation control proves this
 loses genuine states. Instead:
 
-1. Execute the independently frozen C0 rim-tail preflight
-   when its independent source is available. Select a viable
-   rim-spin cap prospectively from the certified single-corner
+1. The C0 rim-tail preflight is complete and independently
+   matched. Cap five gives the smallest registered loss;
+   select the moment-test cap prospectively from the certified single-corner
    error 3 Delta_K L^2 and six-rim error 6 Delta_K L^5.
 2. Contract one corner's five unnormalized moments from
    section 6c, through its two nonshared frame integrals and
    the common frame replicas. Before an expensive global
    row enclosure, compare exact Haar and magnetic fixture
    rows against an independently implemented tensor contraction.
+   The staged K=1,2 engine design and CUDA C++ contraction plan
+   are specified in
+   `ledger/evidence/YM-N41/common-frame-moment-registration.md`.
    In a two-replica contraction the input degree in each
    of the three quaternions is at most 2K for rim cap K.
    Within each single replica and each corner the shared

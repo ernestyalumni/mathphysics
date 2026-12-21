@@ -388,3 +388,15 @@ e0ba967128d95f5f3b03c427563b331eb9327189fea3df6d044d3d0e5b390c5a.
 The three consecutive monotonic loss comparisons passed.
 There was no retry, cap change, Gram run or GPU. Independent
 replay pending at this checkpoint.
+
+### C0 independent result
+
+The independently frozen reader b26975863 used a separate
+Qwen-assisted positive Bessel recurrence and unordered
+pair-sum driver. Its Mac replay at 5cd6c5c5e matched all
+28 exact rational result fields across the four caps.
+The Bessel and all omitted-tail enclosures were separately
+regenerated. Both CPU slots are released. The directed K=5
+six-rim error is below .000072745, and its three-rim row
+error below .000008969. No numerical magnetic row moment
+was acquired.
