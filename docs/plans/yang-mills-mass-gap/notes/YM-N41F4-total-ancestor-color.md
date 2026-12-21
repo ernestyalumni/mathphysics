@@ -115,3 +115,25 @@ Before any physical higher-cap use, independently derive the exact total-color t
 
 Then at the already solved K=1 physical grid, compare the complete reduced coefficient matrix reconstruction to the old full-coefficient pair calculation, and compare all 594 final Fourier/converted polynomial fields and prior orientation and highest-pair controls against the sealed F2 result. At K=2, first test the new row support/transform on frozen capacity fixtures before acquiring the six full uniform raw moment polynomials. These prospective tests are separate from the registered current open-H block capacity study; they require new source/decision freezes and an independent reader. The exact all-ancestor moment sign, omission of higher spins and the native physical-scale gap remain separate goals.
 
+
+## 6. Exact rational torus projection control for the restricted export
+
+To independently check an exported sum of only zero-total-weight original ancestor rows, let \(f(\theta)\) denote the complete fixed-ancestor H (or PH) coefficient array at ancestors conjugated by a diagonal SU(2) element, while leaving g and output coefficient indices fixed. Use \(\theta\) as the corresponding ordinary conjugation angle. Since every K-truncated original ancestor coefficient has ordinary weight of modulus at most K, each component is a Laurent polynomial in \(e^{i\theta}\) with exponents from \(-3K\) to \(3K\). The desired evaluation of the restricted open-row array is exactly its weight-zero component. The full fixed-ancestor exporter can supply the values even though it does not expose the open rows.
+
+Put \(D=3K\). Choose \(D+1\) distinct rational unit-quaternion diagonal rotations with distinct rational ordinary cosines \(c_j=\cos\theta_j\); for example choose distinct nonnegative rational tangent-half-angle parameters in a sufficiently short interval for the original SU(2) phase, including identity. Their cosines and sines, and those of the ordinary doubled angles, are rational. Form the symmetric value \(g(c_j)=(f(\theta_j)+f(-\theta_j))/2\). It is the evaluation of a degree-at-most-D polynomial \(g(c)\), since the symmetric Fourier modes are \(\cos(k\theta)=T_k(c)\), the Chebyshev polynomials.
+
+Let \(\ell_j(c)\) be the rational Lagrange basis at the \(c_j\), and define
+
+\[
+ \omega_j=\sum_{a=0}^{\lfloor D/2\rfloor}
+       [c^{2a}]\ell_j(c)\,\binom{2a}{a}/4^a .
+\]
+
+These exact rational weights integrate every polynomial of degree at most D against the arcsine law of \(\cos\theta\) for uniform \(\theta\). Therefore the weight-zero coefficient array is exactly
+
+\[
+ \sum_{j=0}^{D}\omega_j\,\frac{f(\theta_j)+f(-\theta_j)}2 .
+\]
+
+The node at identity needs only one evaluation. The weights need not be positive; this is an exact coefficient-selection identity, not a substitute probability distribution. At cap two this requires thirteen ordinary fixed-ancestor evaluations from a complete independent block exporter. Every included quaternion and weight can be frozen exactly before data. Check the identity first on monomial Fourier fixtures and the already independently verified open-block tables. The arithmetic combination can then validate additional selected cap-two zero-row blocks without asking the independent exporter to retain the full ancestor row labels. This alone does not certify every individual open coefficient or a uniform signed inequality.
+
