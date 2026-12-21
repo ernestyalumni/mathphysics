@@ -205,3 +205,28 @@ same temporal coupling, the shared-frame variance t(x) is
 strictly above .08 (N41 section 6b). A computation suggesting
 that t<=.04 uniformly at s=0 fails this control. This is not a
 prediction of failure at s=beta_t.
+
+### C2. Orthogonal moment alternative
+
+If C1 fails, section 6c supplies a sharper target. Directed
+uniform bounds on five open-corner moments suffice:
+
+    e_closed<=.04, e_open<=.05,
+    w_invariant<=.04, w_total<=.12, u<=.01.
+
+At every row compute the actual same-frame and independent-frame
+T, T0, and m(g)^2 integrals. T0 contains one common conjugation
+of the second three-chord word. Their signed differences
+determine the five moments as in section 6c. Prediction only
+conditional: if all five pass, full two-corner e<.1162 and
+q=.42 follows. No prediction that they pass at isotope is made.
+
+Use single-corner rim error delta=3 Delta_K L^2 from C0,
+uniform even before averaging the common shared frame.
+The signed two-replica unnormalized moment error is at most
+2 delta L^3 per moment; add these before taking any quotient.
+The existing N38h mean lower >14/25 applies equally to open
+and closed row mean under the central magnetic probability.
+The arithmetic implementation must freeze its exact
+contraction and row-cover specification and independent reader
+before any acquisition.

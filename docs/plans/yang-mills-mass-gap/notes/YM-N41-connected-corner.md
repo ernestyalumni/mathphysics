@@ -715,6 +715,150 @@ and no lower for isotropic t is obtained. The exact
 joined moment (11) or the signed residual norm of
 section 6a may be better targets if the t test fails.
 
+### 6c. Orthogonal magnetic decomposition and the physical color projection
+
+The obstruction in section 6b motivates a sharper sufficient
+condition that separates the fluctuations of the common-frame
+mean from the remaining centered interface dependence. For a
+fixed open-corner row define
+
+    F_C(g,Y)=H_C(g;Y)/mbar_C,
+    eta_C(g)=E_lambda F_C(g,Y)-1,
+    a_C(Y)=E_g F_C(g,Y)-1,
+    zeta_C(g,Y)=F_C(g,Y)-1-eta_C(g)-a_C(Y).
+
+Here E_g eta_C=0, E_lambda a_C=0, and both separate means of
+zeta_C vanish. Set u_C=E_g eta_C^2,
+e_C=||a_C||^2, w_C=E_g||zeta_C||^2, all norms under the
+magnetic law unless indicated otherwise. Then t_C=u_C+w_C.
+Expanding (10) gives the exact ANOVA decomposition
+
+    D_open/(mbar_A mbar_B)
+      = (1+E_g eta_A eta_B)
+        + (a_A+E_g eta_B zeta_A)
+        + (a_B+E_g eta_A zeta_B)
+        + (a_A tensor a_B+E_g zeta_A tensor zeta_B).
+
+The last three terms lie in mutually orthogonal subspaces of
+L2(lambda_A tensor lambda_B), since they depend centeredly on
+A alone, B alone, or both respectively. In the terms involving
+eta, its scalar argument is the same shared g. The mean of
+D_open/(mbar_A mbar_B) is at least 1-sqrt(u_Au_B).
+Cauchy--Schwarz over g in the three centered terms gives
+
+    e_joint <= [ (sqrt(e_A)+sqrt(u_B w_A))^2
+                +(sqrt(e_B)+sqrt(u_A w_B))^2
+                +(sqrt(e_A e_B)+sqrt(w_A w_B))^2 ]
+                    /(1-sqrt(u_A u_B))^2.               (15)
+
+Here we used the contraction by the common conjugation
+average at (10), and assumed sqrt(u_Au_B)<1. For example,
+uniform bounds e_C<=1/25, u_C<=1/200 and w_C<=1/10
+suffice for e_joint<1/8. In (15) each first or second
+square is below (.2+.023)^2 (since sqrt(1/2000)<.023),
+the third is at most .14^2, and the denominator is at
+least .995^2. This gives .119058/.990025<1/8. This admits
+total interface variation t<=.105, exceeding the failed
+electric-only threshold of section 6b. The separate mean
+variance u is essential; it is zero at s=0.
+
+One can use the common gauge projection explicitly to
+sharpen (15). Let P_C denote conjugation averaging of all
+three chord variables of corner C, and write
+e_C^0=||P_C a_C||^2, e_C^perp=e_C-e_C^0,
+w_C^0=E_g||P_C zeta_C||^2, w_C^perp=w_C-w_C^0.
+The axis terms in the actual D of (10) are projected by
+P_A or P_B, respectively. The mixed term uses the diagonal
+conjugation action on both corners. All these projections
+are orthogonal in the magnetic Hilbert space because its
+measure is central.
+
+Under conjugation the group center acts trivially, hence
+all nontrivial irreducible spaces have dimension at least
+three (integer spin). Decompose each corner's L2 space
+into irreducible color representations with multiplicities,
+including dimension one for the invariant subspace.
+The singlet projection of a product of two vectors in
+irreducibles of dimension d is zero unless the
+representations are dual. In the matched case its norm is
+at most the product of their norms divided by sqrt(d).
+To see this, choose a unit maximally entangled singlet
+d^(-1/2) sum_i e_i tensor J e_i, where J identifies
+the conjugate representation. Expand each vector with
+coefficients in the respective multiplicity spaces.
+Contraction with the singlet is a sum of d products
+of these coefficients divided by sqrt(d); Cauchy--Schwarz
+gives the claimed bound. Distinct spin sectors of the
+projected mixed term remain mutually orthogonal in the
+tensor product of the two corner spaces.
+
+Apply this first to a_A tensor a_B:
+its projected norm is at most
+
+    B = sqrt(e_A^0 e_B^0 + e_A^perp e_B^perp/3).
+
+Apply it also at each g to zeta_A(g) tensor zeta_B(g)
+and integrate the projected vector. Within each
+irreducible spin sector, the squared bound after g
+integration is the product of the two g-averaged squared
+norms in that sector divided by its dimension.
+Sum the orthogonal sectors and bound the nontrivial
+ones by the product of sums. The resulting upper for
+the projected mixed covariance norm is
+
+    J = sqrt(w_A^0 w_B^0 + w_A^perp w_B^perp/3).
+
+Thus the physically projected e_joint has the upper
+
+    [ (sqrt(e_A^0)+sqrt(u_B w_A^0))^2
+     +(sqrt(e_B^0)+sqrt(u_A w_B^0))^2 +(B+J)^2 ]
+                    /(1-sqrt(u_A u_B))^2.               (16)
+
+For a concrete alternative to the earlier t test, the
+following five uniform open-corner moment bounds suffice:
+
+    e_C^0<=.04, e_C<=.05, w_C^0<=.04, w_C<=.12, u_C<=.01.
+
+The first two squared terms of (16) are each at most
+(.2+.02)^2=.0484. With e_C^perp<=.05 and w_C^perp<=.12,
+B<.05 and J<=.08. The denominator is at least .99^2.
+The entire ratio is below .1137/.9801<.1162.
+Thus these five bounds imply the original true-return
+comparison even at q=.42 by section 3. They allow
+interface variation above .1 while paying the relative
+frame and preserving its invariant component. They
+are unproved at the isotropic benchmark.
+
+All five quantities can be extracted from just
+three-rim moments. Let M=mbar_C, m(g)=E_Y H_C(g;Y).
+Define T(g,g') as above and
+
+    T0(g,g')=E_(r Haar,Y~lambda_C)
+                  H_C(g;Y) H_C(g';rYr^(-1)).
+
+The exact identities are
+
+    e_C+1 = E_(g,g') T(g,g')/M^2,
+    e_C^0+1 = E_(g,g') T0(g,g')/M^2,
+    u_C+1 = E_g m(g)^2/M^2,
+    w_C+u_C = E_g T(g,g)/M^2 - (1+e_C),
+    w_C^0+u_C = E_g T0(g,g)/M^2 - (1+e_C^0).
+
+At s=0 the two fundamental single-rim contributions
+from section 6b at the flat ancestor give a useful
+projected control: class-averaging the translated
+character over Y conjugation gives
+chi_1(g)chi_1(Y)/2. Together these modes contribute
+2 alpha_1^6 Var_k chi_1(g) to w_C^0, whereas their
+unprojected contribution to w_C is
+8 alpha_1^6(1-alpha_1^2). These are contributions of
+specified orthogonal single-rim modes, not complete
+bounds on the full w_C or w_C^0. Thus the projection
+can remove most of the variation from the component
+that caused the obstruction in section 6b. At nonzero
+s the m(g) fluctuation and magnetic normalization
+remain part of the calculation.
+
 ### 7. Rim cutoff and one-link tensor inputs for (11)
 
 Expand the rim kernel in characters as p(u)=sum_(n>=0)
@@ -776,6 +920,33 @@ The remaining tail is the square or the marked-index
 union bound of the factorial summable weights
 d_n^2 alpha_n^2. Formula (13) requires no large
 spin-network contraction.
+
+For a single open corner at fixed shared frame g the same
+three-factor proof gives
+
+    sup_(x,g) ||H_C(g)-H_(C,K)(g)|| <= delta = 3 Delta_K L^2,
+
+and both norms are at most L^3. Rotation of the second
+Y argument is unitary in the magnetic reference. Thus
+each of the unnormalized T(g,g'), T0(g,g') and
+m(g)m(g') moment approximations errs by at most
+2 delta L^3, uniformly, by Cauchy--Schwarz on the
+difference of products. This also bounds every averaged
+same-g or independent-g term above. A difference of two
+such moments incurs at most 4 delta L^3 before using
+their signed coefficient representation. The mean M
+itself incurs at most delta. The full M equals the
+ordinary closed-corner row mean, since the magnetic
+measure is invariant under common conjugation. For the
+isotropic coupling the existing N38h directed table
+`ledger/evidence/YM-N38h/row-control.csv`, line 50,
+column mean_lo supplies the coarse independent lower
+M>14/25: its recorded value is
+85059860288071565772419/151115727451828646838272.
+This bound can be used when forming the ratios in
+section 6c. These estimates account for all unretained
+rim channels in a proposed directed validation of the
+five moments.
 
 For (11), each one-link mean is a central convolution:
 
