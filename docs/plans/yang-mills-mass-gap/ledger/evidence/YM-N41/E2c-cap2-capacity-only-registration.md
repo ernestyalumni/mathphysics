@@ -154,3 +154,21 @@ pending at this checkpoint. No scalar physical
 moment was computed, no GPU, no retry. The
 distinct full mathematical reference is still
 required for reliance on the H-generated moments.
+
+## Independent structural result
+
+Independent receipt 1aa7d15b1 from frozen verifier
+67250dcae passed the complete capacity/integrity
+check. Both independent complete chunk merges (54
+files) matched every exact final H43038 and PH1905
+entry. All 27 block count records, index ranges,
+local/shared representation labels, complete projected
+label inventory, exact coefficient grid and fixture,
+file hashes, reduced rational key order, means,
+Gram symmetry and magnetic/color support passed.
+Both CPU claims released. This verifies the exact
+export structure and measured capacity for the fixed
+rational row. It does not independently regenerate
+the H/PH coefficients mathematically or establish
+physical cap-two moments/sign; the distinct full
+reference remains outstanding.

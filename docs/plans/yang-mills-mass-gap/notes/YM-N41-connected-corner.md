@@ -1540,11 +1540,15 @@ These capacity observations support feasibility
 of streamed coefficient assembly at this fixed
 cap and rational input. They do not certify the
 mathematical values of all H/PH coefficients.
-Independent structural integrity replay remains
-pending, and a distinct full cap-two mathematical
-reference and exact scalar consumer comparison
-are required before relying on its physical
-moments. No cap-two moment or uniform row sign
+Independent structural receipt 1aa7d15b1 passed
+all exact 54 chunk merges, 27 block counts, index
+bounds, allowed local and shared spin labels,
+projected inventory, coefficient grid, fixture,
+file hashes, reduced rational keys, mean columns,
+Gram symmetry, weight and compact color support.
+A distinct full cap-two mathematical reference
+and exact scalar consumer comparison are still
+required before relying on its physical moments. No cap-two moment or uniform row sign
 was calculated in this capacity stage, and no
 GPU acquisition occurred. CPU released.
 
