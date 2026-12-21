@@ -1,0 +1,15 @@
+# Independent N41E2d cap-two preflight registration
+
+This is the independent exact host arithmetic check for packer c07d370b4 and capacity addendum d1f8d8ef1. It inherits the independent cap-one formula check at 5e8cde33. It does not read the six physical moment oracle, primary prime list, or primary preflight receipt. It performs no moment contraction and uses no CUDA library.
+
+Lock the supplied manifest SHA-256 eeb877b1b84c086f0a327867d2577d8e0d27bbd5920328189e97d879ed8e93f4 and higher-grid reference SHA-256 e6945ff9884915f324c0b9ad0ad3be97510bf51c1d02398c28462f9a74672897. Require exact physical cap-two dimensions 14,285,99 and the full 99 ordered projected labels. Validate the ordinary isotropic fixed rational three-ancestor fixture, complete 20-digit coefficient list through n=16 by the two directed overlapping Bessel intervals and both lower-floor rules, exact support counts 43038,1905,56,7809,1313,6,45, and all seven file hashes. Require canonical sparse keys and rational values, real symmetric bilinear Grams, and original column mean maps. Each mean is consumed as a row exactly once.
+
+Independently stream all supplied sparse arrays. Compute per-array denominator lcms, entrywise sum of complex component magnitudes for H and PH, maximum column sums for the three Grams, and maximum component magnitude for the two transposed means. The component sum norm is submultiplicative on Gaussian rationals. The six scalar denominator clearings count each occurrence of each array in its bilinear contraction. The same monomials in the component sum/column norms bound absolute real and imaginary scalar outputs. Take their lcm D and the upper integer B=ceil(D max scalar bound). Generate small trial divisors by the sieve of Eratosthenes. Select the first descending admissible odd primes from 2^31−1 above 2^30, excluding factors of the input lcm and D, until their product exceeds 2B strictly. Recompute actual explicit allocation of two input and two work tensor buffers, saved means, dot partials and all CSR maps from the registered shape and exact nonzero counts. Require the registered cap.
+
+The independently emitted JSON must match the primary receipt field by field, including all exact component bounds, denominator strings, strict CRT margin, complete ordered prime inventory and memory bound. With sorted keys, identical serialization also allows bytewise comparison. Predictions: both parsers accept and all exact receipt fields match, all selected primes are admissible, the product is strictly sufficient, and explicit device memory is below 20,119,652 bytes. No guess of the prime count or scalar bounds is registered.
+
+One niced desktop CPU, 180 s wall, 512 MiB virtual memory cap, fresh monitoring and claim. No run before both sources freeze and coordinator dispatch. Invoke once from this evidence directory:
+
+    python3 -B audit_cap2_preflight.py BUNDLE HIGHER_GRID NEW_RECEIPT_JSON
+
+Retain all errors and partial receipts. No retry or new prime extension without prospective amendment. Arithmetic on the sealed arrays is distinct from their mathematical generation and the six eventual physical moment reconstructions.
