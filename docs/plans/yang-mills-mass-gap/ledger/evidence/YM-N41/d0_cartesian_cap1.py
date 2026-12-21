@@ -294,8 +294,13 @@ def run_controls(rows):
                                          + F(4, 3) * alpha1 ** 12 * alpha2 ** 2)
     mutated_collinear = separate_rotation_mutation((I, I), "temporal", "haar")
     mutated_crossed = separate_rotation_mutation((I, J), "temporal", "haar")
-    assert mutated_collinear == mutated_crossed, "mutation did not hide relative frame"
-    assert (mutated_collinear, mutated_crossed) != (collinear_u0, crossed_u0)
+    # Independent output rotations remove the vector-vector terms separately,
+    # but the common g still correlates the two scalar parts. Their surviving
+    # contrast is alpha_1^12 (1-alpha_2)^2, not the registered theta contrast.
+    mutated_difference = mutated_collinear - mutated_crossed
+    assert mutated_crossed == 1
+    assert mutated_difference == alpha1 ** 12 * (1 - alpha2) ** 2
+    assert mutated_difference != collinear_u0 - crossed_u0
     return ("all exact empty/Haar/one-rim/shared-theta and fixture symmetry controls pass; "
             "both J=2 deletion and separate output rotation mutations detected")
 
