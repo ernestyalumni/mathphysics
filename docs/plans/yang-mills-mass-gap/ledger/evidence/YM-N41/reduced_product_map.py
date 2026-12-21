@@ -103,25 +103,25 @@ def local_table(cap):
 
 
 @cache
-def center_dual(colors,ell,R):
+def center_weights(colors,ell,R,dual=True):
     r1,r2,r3=colors
     result={}
-    for P,A3 in embedding(ell,r3,R)[R//2]:
-        last=dual_entry(ell,r3,R,R//2,P,A3)
-        for A1,A2 in embedding(r1,r2,ell)[P]:
-            first=dual_entry(r1,r2,ell,P,A1,A2)
+    for (P,A3),last_embedding in embedding(ell,r3,R)[R//2].items():
+        last=(dual_entry(ell,r3,R,R//2,P,A3) if dual else last_embedding)
+        for (A1,A2),first_embedding in embedding(r1,r2,ell)[P].items():
+            first=(dual_entry(r1,r2,ell,P,A1,A2) if dual else first_embedding)
             add_fraction(result,(A1,A2,A3),first*last)
     return tuple(sorted(result.items()))
 
 
 @cache
-def color_network(r,ell,s,ell_prime,R,c):
+def color_network(r,ell,s,ell_prime,R,c,dual=True):
     singlet,_=singlet_vector(*c)
     if not singlet:
         return F(0)
     result=F(0)
-    for A,wa in center_dual(r,ell,R):
-        for B,wb in center_dual(s,ell_prime,R):
+    for A,wa in center_weights(r,ell,R,dual):
+        for B,wb in center_weights(s,ell_prime,R,dual):
             C=tuple(a+b-(d+e-f)//2 for a,b,d,e,f in zip(A,B,r,s,c))
             if any(not 0 <= index <= color for index,color in zip(C,c)):
                 continue
@@ -170,6 +170,14 @@ def pair_keys(centers,cap):
 def build_map(cap,output):
     output.mkdir(parents=False,exist_ok=False)
     local_rows,controls=local_table(cap)
+    odd_left=(1,1,0,2,2,0,2,2,1)
+    odd_right=(0,0,1,0,0,2,0,2,1)
+    odd_target=(1,1,1,2,2,2)
+    if not product_map(odd_left,odd_right).get(odd_target):
+        raise ValueError("specified nontrivial orientation-odd target vanished")
+    mutation_arguments=((2,2,0),0,(2,2,0),0,0,(0,0,0))
+    if color_network(*mutation_arguments)==color_network(*mutation_arguments,dual=False):
+        raise ValueError("embedding instead of center value dual was undetected")
     with (output/"local-reduced.csv").open("x",newline="") as stream:
         writer=csv.writer(stream,lineterminator="\n")
         writer.writerow(LOCAL_HEADER)
@@ -205,6 +213,7 @@ def build_map(cap,output):
               "nonempty_pairs":nonempty_pairs,"map_nonzeros":map_nonzeros,
               "local_nonzeros":len(local_rows),"local_pair_controls":controls,
               "linear_controls":linear_controls,
+              "orientation_odd_control":True,"center_value_dual_mutation_detected":True,
               "color_network_cache":color_network.cache_info()._asdict(),
               "sha256":{name:digest(output/name) for name in
                          ("local-reduced.csv","pair-to-fourier.csv")}}
