@@ -13,3 +13,5 @@ Source schema extension prior to data access: one CSV directory from F4r, four h
 
 
 First execution stopped before input reads or any candidate arithmetic on a library import failure. The default user-site NumPy 2.2.6 is incompatible with the installed SciPy 1.8.0. Retain the failed run and retry exactly once under the installed system Python with PYTHONNOUSERSITE=1 (NumPy 1.21.5/SciPy 1.8.0 imports verified without data), identical source, frozen inputs, numerical search, CPU and memory/time limits. Write to a separate output directory. No package installation or environment mutation is needed.
+
+Independent verifier b3401e48f was executed locally. The first invocation on system Python 3.10 stopped at the initial seal check because hashlib.file_digest requires Python 3.11. The function call failed before reading any coefficient data or candidate values. Preserve the failed run. A single unchanged-source retry is registered under the installed Python 3.11.12 interpreter, whose standard-library digest capability was checked without input access; same seals, independent source, exact arithmetic, 300 s/512 MiB CPU cap and a new output directory.
