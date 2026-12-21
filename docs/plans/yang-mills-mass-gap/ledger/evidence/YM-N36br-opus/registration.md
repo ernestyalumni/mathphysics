@@ -75,6 +75,19 @@ committed job coefficients (doubles, taken as exact), beta = 1/2, P = 9, pins id
 n = 1 and 4, all three matrices. Decision: each committed GPU value lies within 8e-13 times the
 absolute sum of the enclosure (the a priori bound of the note). Prediction: observed below 1e-13.
 
+## Addendum A1 (written before any code was compiled or run)
+
+R3. While writing the check I found a sharper argument, which contradicts the R3 prediction above. Put
+w = G c_F, let u0 satisfy u0 . c_F = 0, and u = u0 - s w with s fixed by w . G-hat^{-1} u = 0. Then
+u = G-hat c-hat with c-hat orthogonal to G c_F, and s minimizes (u0 - s w)^T G-hat^{-1} (u0 - s w). So
+u^T G-hat^{-1} u <= u0^T G-hat^{-1} u0 <= u0^T G^{-1} u0 / (1-d), and B w = q0 c_F gives
+u0^T B u0 = u^T B u - s^2 q0 (c_F . w) <= (q0+eta) u0^T G^{-1} u0. The factor 1+s^2 is not needed for the author's
+hyperplane. R3 now tests both statements. New prediction: zero violations of lambda_c <= q0 + eta. The
+old prediction (some instances exceed q0 + eta) is expected to fail and stays on the record.
+
+R5 also reports q0 in {2e-9, 3e-9, 5e-9} at beta = 1/2, for information, and repeats the test with the
+author's hyperplane.
+
 ## Decision rule for the verdicts
 
 Accept: derivation and check agree. Accept with changes: the result stands and a stated argument,
