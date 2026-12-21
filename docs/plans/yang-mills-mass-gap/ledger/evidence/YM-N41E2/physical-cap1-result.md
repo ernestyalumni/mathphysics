@@ -2,7 +2,7 @@
 
 The complete physical cap-one rational common-frame corner passed the registered exact modular GPU regression. The source (9b0d185b), host export (4cc980ced), independent exact CPU consumer (b79df20e5), actual prime inventory (5b135c42), and independently checked preflight (5e8cde33) were frozen before acquisition. The fixed coefficient-grid20 and all seven array hashes matched the previously sealed cap-one bundle; the binary library hash matched the earlier E2 synthetic run.
 
-All 51 selected primes completed with status zero, giving 306 raw unscaled complex residue rows. The separate local exact modular audit compared every prime and moment with the independently evaluated rational CPU values, and all agreed exactly. The six reconstructed signed CRT rational results agreed exactly with the D0c full-corner physical-rational raw moment oracle and all imaginary components vanished. These are the same six exact scalars M, Z, U, V, U0, V0, including both common-color compact moments. No prime changes, retries or fixture changes occurred.
+All 51 selected primes completed with status zero, giving 306 raw unscaled complex residue rows. The separate local exact modular audit (source 5e8cde33, receipt 9d620656c) compared every prime and moment with the independently evaluated rational CPU values, and all agreed exactly. The six reconstructed signed CRT rational results agreed exactly with the D0c full-corner physical-rational raw moment oracle and all imaginary components vanished. These are the same six exact scalars M, Z, U, V, U0, V0, including both common-color compact moments. No prime changes, retries or fixture changes occurred.
 
 The outputs are physical-residues.csv and physical-moments.csv, whose respective SHA-256 hashes are
 
