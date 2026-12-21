@@ -1,0 +1,5 @@
+R3 instances 20000, with eta > 0: 11061; draws without a positive eigenvalue 484, of these lambda_c > q0 246
+   author's hyperplane: violations of q0+eta(1+s^2) 0; violations of q0+eta 0; least margin q0+eta-lambda_c 5.942e-9
+   N35Cr hyperplane G-hat c_F: violations of q0+eta 0
+elapsed 4.0 s
+exit 0

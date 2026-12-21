@@ -1,0 +1,4 @@
+R7 matrices 12 entries 432: GPU value to farthest endpoint / abs 4.73e-14; outside the enclosure by 0.00e0; enclosure width / abs 8.63e-14; beyond 8e-13: 0
+   largest (sum w|f_i| + sum w|f_j|)/sum w|f_i f_j| = 2.457
+elapsed 23.1 s
+exit 0

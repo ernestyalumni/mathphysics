@@ -511,6 +511,12 @@ fn r3() {
     let mut r = Rng(20261221);
     let (mut weak, mut sharp, mut positive, mut wrong_plane) = (0, 0, 0, 0);
     let mut closest = f64::INFINITY;
+    let (mut negative, mut last_negative, mut negative_above) = (0u32, 0u32, 0u32);
+    let flipped = |now: u32, last: &mut u32| {
+        let f = now > *last;
+        *last = now;
+        f
+    };
     let total = 20000;
     for it in 0..total {
         let n = 3 + (it % 6) as usize;
@@ -533,8 +539,18 @@ fn r3() {
         let x = rs(&mut r);
         let proj: Vec<Vec<f64>> = (0..n).map(|i| (0..n).map(|j| if i == j { 1.0 } else { 0.0 } - e[i] * e[j]).collect()).collect();
         let pxp = matmul(&matmul(&proj, &x), &proj);
-        let big = eig(&pxp).into_iter().fold(0.0, f64::max);
+        // Correction after the first run: when the block of P X P orthogonal to e has no positive
+        // eigenvalue, its maximum is the rounding noise of the eigenvalue at e and `top` is not
+        // lambda_c. Such draws are counted and replaced by -X (first output kept as r3-first.txt).
+        let mut pxp = pxp;
+        let mut big = eig(&pxp).into_iter().fold(0.0, f64::max);
+        if big < 1e-6 {
+            negative += 1;
+            pxp.iter_mut().for_each(|row| row.iter_mut().for_each(|v| *v = -*v));
+            big = eig(&pxp).into_iter().fold(0.0, f64::max);
+        }
         let top = 2.0 * q0 * r.unit();
+        negative_above += (flipped(negative, &mut last_negative) && top > q0) as u32;
         let m: Vec<Vec<f64>> = (0..n).map(|i| (0..n).map(|j| q0 * e[i] * e[j] + top * pxp[i][j] / big).collect()).collect();
         // G-hat = I + E, spectral norm of E equal to d
         let y = rs(&mut r);
@@ -568,7 +584,7 @@ fn r3() {
             wrong_plane += 1;
         }
     }
-    println!("R3 instances {total}, with eta > 0: {positive}");
+    println!("R3 instances {total}, with eta > 0: {positive}; draws without a positive eigenvalue {negative}, of these lambda_c > q0 {negative_above}");
     println!("   author's hyperplane: violations of q0+eta(1+s^2) {weak}; violations of q0+eta {sharp}; least margin q0+eta-lambda_c {closest:.3e}");
     println!("   N35Cr hyperplane G-hat c_F: violations of q0+eta {wrong_plane}");
 }
@@ -595,7 +611,8 @@ fn cmp(x: (i128, i32), y: (i128, i32)) -> std::cmp::Ordering {
         return x.0.signum().cmp(&y.0.signum());
     }
     let e = x.1.min(y.1);
-    assert!(x.1 - e < 74 && y.1 - e < 74, "exact comparison out of range");
+    // Correction after the first run (limit was 74): checked_mul already guards the shifted value.
+    assert!(x.1 - e < 126 && y.1 - e < 126, "exact comparison out of range");
     let s = |v: (i128, i32)| v.0.checked_mul(1i128 << (v.1 - e)).expect("exact comparison overflow");
     s(x).cmp(&s(y))
 }

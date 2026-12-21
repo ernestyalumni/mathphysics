@@ -1,0 +1,5 @@
+R3 instances 20000, with eta > 0: 10794
+   author's hyperplane: violations of q0+eta(1+s^2) 246; violations of q0+eta 246; least margin q0+eta-lambda_c 1.017e-8
+   N35Cr hyperplane G-hat c_F: violations of q0+eta 246
+elapsed 4.6 s
+exit 0

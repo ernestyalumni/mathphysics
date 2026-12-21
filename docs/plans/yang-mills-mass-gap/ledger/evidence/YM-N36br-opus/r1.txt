@@ -1,0 +1,3 @@
+R1 prime 2147483399: residues 5148 mismatches 0
+elapsed 24.4 s
+exit 0

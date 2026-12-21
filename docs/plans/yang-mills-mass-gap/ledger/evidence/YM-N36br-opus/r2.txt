@@ -1,0 +1,16 @@
+R2 beta=1/10 closed one-chord S against moment table: max difference 6.66e-16
+R2 beta=1/10 pin=center000 z=1.054371e1 h(b)=1.3310 (a) G 2.7e-16 B_j 2.3e-24 pencil 9.6e-16
+   guard: base 3.0e-15 m1(z) 9.5437e0 m2 1.4e-1 m3 2.0e-15 m4 8.6e-16 m5(swap) 3.0e-15 m6 3.0e-15 m7 3.4e-1  |z-1| 9.5437e0
+R2 beta=1/10 pin=generic z=1.054371e1 h(b)=1.1971 (a) G 2.7e-16 B_j 1.9e-16 pencil 6.5e-16
+   guard: base 9.9e-16 m1(z) 9.5437e0 m2 1.4e-1 m3 3.3e-16 m4 7.4e-16 m5(swap) 9.9e-16 m6 9.9e-16 m7 3.4e-1  |z-1| 9.5437e0
+R2 beta=1/10 pin=ijk z=1.054371e1 h(b)=1.1576 (a) G 2.7e-16 B_j 9.1e-24 pencil 4.8e-16
+   guard: base 9.9e-16 m1(z) 9.5437e0 m2 1.4e-1 m3 8.3e-16 m4 1.5e-15 m5(swap) 9.9e-16 m6 1.5e-15 m7 3.4e-1  |z-1| 9.5437e0
+R2 beta=1/2 closed one-chord S against moment table: max difference 1.33e-15
+R2 beta=1/2 pin=center000 z=5.694566e4 h(b)=3.3750 (a) G 2.4e-16 B_j 2.6e-21 pencil 1.8e-16
+   guard: base 1.5e-15 m1(z) 5.6945e4 m2 5.0e-1 m3 3.0e-15 m4 1.1e-16 m5(swap) 1.5e-15 m6 2.0e-15 m7 2.9e0  |z-1| 5.6945e4
+R2 beta=1/2 pin=generic z=5.694067e4 h(b)=2.2428 (a) G 1.2e-16 B_j 4.3e-21 pencil 2.6e-16
+   guard: base 9.2e-16 m1(z) 5.6940e4 m2 5.0e-1 m3 3.5e-16 m4 1.3e-15 m5(swap) 9.2e-16 m6 1.3e-15 m7 2.9e0  |z-1| 5.6940e4
+R2 beta=1/2 pin=ijk z=5.693913e4 h(b)=1.9531 (a) G 2.4e-16 B_j 1.0e-24 pencil 3.9e-16
+   guard: base 1.8e-15 m1(z) 5.6938e4 m2 5.0e-1 m3 1.5e-15 m4 2.1e-15 m5(swap) 1.8e-15 m6 3.8e-15 m7 2.9e0  |z-1| 5.6938e4
+elapsed 5.4 s
+exit 0

@@ -1,0 +1,5 @@
+R4 pairs 10000000: enclosure failures add/sub/mul/div [0, 0, 0, 0]; wider than one ulp [0, 0, 0, 0]
+   underflow: 1e-200*1e-200 -> [0e0,0e0]; 1e-200*[1e-200,2e-200] -> [0e0,0e0] (exact values are positive)
+R4 certify_pd: matrices 1000000, positive definite 735408, zero leading minor 1169, certified 735408, wrongly certified 0
+elapsed 23.5 s
+exit 0

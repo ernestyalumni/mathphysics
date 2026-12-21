@@ -88,6 +88,22 @@ old prediction (some instances exceed q0 + eta) is expected to fail and stays on
 R5 also reports q0 in {2e-9, 3e-9, 5e-9} at beta = 1/2, for information, and repeats the test with the
 author's hyperplane.
 
+## Addendum A2 (written after R1-R5 and R7, before the runs described here)
+
+R3 and R4 were corrected after their first run (causes in `result.md`; first outputs kept). R8 uses
+scratch copies of the author's two source files, patched as listed in `result.md`; the committed files
+are not touched.
+
+**R8, the author's program under stress.**
+- (a) Record the smallest nonzero |product| and |dividend| in the selected run, and any product of nonzero factors
+  below 2^-960, where the fused multiply-add error term may be inexact. Prediction: none below 1e-120.
+- (b) Add q0 = 1e-9 and 3e-9 to the ladder. Prediction at beta = 1/2: at 3e-9 rho_centered = 0; at 1e-9 it is
+  1.19 to 1.21 at n >= 2, since the cost should equal (lambda_c - q0)/q0 with lambda_c = 2.1925e-9, up
+  to the search factor 1.01.
+- (c) As (b), with B'_1 and B'_2 exchanged. Prediction: rho_centered = 0 at q0 = 1e-9, a false pass, with
+  null_defect unchanged. This would show that the guard column does not protect the pencil against an
+  exchange of the two ancestors.
+
 ## Decision rule for the verdicts
 
 Accept: derivation and check agree. Accept with changes: the result stands and a stated argument,
