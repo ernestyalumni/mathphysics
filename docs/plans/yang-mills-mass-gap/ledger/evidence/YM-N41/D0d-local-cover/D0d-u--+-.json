@@ -1,0 +1,12 @@
+{
+  "budget": "D0d",
+  "target": "u",
+  "chart": "-+-",
+  "tape": "10354PP4PP54PP4PP354PP4PP54PP4PP0543PP3PP34PP4PP534PP4PP34PP4PP",
+  "status": "PASS",
+  "witness": null,
+  "nodes": 63,
+  "certified_leaves": 32,
+  "unresolved_leaves": 0,
+  "max_depth": 5
+}

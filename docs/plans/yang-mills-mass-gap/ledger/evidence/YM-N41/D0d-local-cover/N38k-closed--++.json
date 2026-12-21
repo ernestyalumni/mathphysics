@@ -1,0 +1,12 @@
+{
+  "budget": "N38k",
+  "target": "closed",
+  "chart": "-++",
+  "tape": "1035PP4PP34PP4PP045PP5PP45PP5PP",
+  "status": "PASS",
+  "witness": null,
+  "nodes": 31,
+  "certified_leaves": 16,
+  "unresolved_leaves": 0,
+  "max_depth": 4
+}

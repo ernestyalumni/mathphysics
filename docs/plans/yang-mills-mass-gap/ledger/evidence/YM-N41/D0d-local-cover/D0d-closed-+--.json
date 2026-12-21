@@ -1,0 +1,12 @@
+{
+  "budget": "D0d",
+  "target": "closed",
+  "chart": "+--",
+  "tape": "1543PP3PP43PP3PP453PP3PP53PP3PP",
+  "status": "PASS",
+  "witness": null,
+  "nodes": 31,
+  "certified_leaves": 16,
+  "unresolved_leaves": 0,
+  "max_depth": 4
+}
