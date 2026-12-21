@@ -1,0 +1,23 @@
+# N41F7b prospective cap-two pure sparse invariant product-map capacity
+
+The F7 cap-one complete algebra map and known-target application passed independently (ca96048bf). The same factorized source aaed148e3 supports cap two and may now be tested at the larger pure representation scope. There is no use of F6 physical center H/PH rows, no physical coefficient table, no reduced physical pair values, no physical moment acquisition and no GPU in this stage. It prepares the immutable exact sparse linear map for eventual application to the 96,068 reduced same-color cap-two pair keys.
+
+## Fixed scope and complete expected representation keys
+
+Use K=2, all 630 center keys, fixed original ancestor spins n_i<=2, local twice-color labels r_i even in [0,2n_i], exact allowed intermediate ell and total color R, A=R/2. Total multiplicities in twice-color R=0,2,...,12 are 99,204,183,99,36,8,1, and all 96,068 logical same-color ordered input pairs must be represented (possibly zero map columns). The full target Fourier space has 1359 invariant keys with j_i<=4 and their allowed color triangles. No rank or sparse coefficient deletion outside the exact group selection rules.
+
+Use precisely the same primary source and output schema of F7-reduced-product-map-registration.md. First compare every local direct color product to its complete reduced-component reconstruction, now all 196 input magnetic function pairs (the square of the local dimension14). Check all 99 invariant linear center identity controls. The explicit cap-one orientation-odd and wrong center-value-dual mutation fixtures remain present in the larger allowed map. Then compute each ordered reduced pair column via exact cached local Lambda and pure color network, directly streaming nonzero target coefficients. The actual number of nonzero map columns, sparse entries, local reduced scalars, network cache size, elapsed time, RSS and output size are deliberately unpredicted. Write the complete manifest and file hashes only after all 96,068 logical columns have been visited. This is a sparse capacity pilot, not a dense 96,068-by-1359 matrix.
+
+## Independent map verification approach
+
+The direct cap-one independent old-product expansion already compared all731×99 logical fields and normalization controls. At cap two, a prospective independently authored verifier may separately construct the complete reduced local product table from exact spin polynomial/binomial coefficients and derive its color-network contractions from independent exact two-stage metric duals, then reconstruct all 96,068 sparse pair columns and compare every exact output key and weight to the primary (including all absent zero entries). This uses the mathematical factorization as a reviewed identity but independently calculates its factors and exact sparse outputs. It does not read the primary map or its computed caches before the independent source/output freeze. Add direct old raw-spin expansion checks on fixed representative pair columns spanning the total-color groups, nontrivial intermediate paths, mixed original spins, odd orientation and the highest-color singleton; the independent source registration must lock the selected keys before data. This checks the reduction and basis normalization at higher spin rather than only repeating the same caching scheme.
+
+If independent full-map capacity is too large for a first reader, a frozen reader may still verify all independent local factors and unique color-network signatures, then compare the assembled sparse stream using those factors. A partial capacity run or a few selected columns cannot be recorded as complete exact-map agreement. Preserve the evidence and seek a prospectively amended complete verifier if needed. No physical pair use before complete required independent representation checks.
+
+## Limits and dispatch
+
+One niced desktop CPU, 300 s wall cap and 512 MiB virtual-memory cap. No GPU. The independent reader has separately frozen bounded resources. Fresh ym-mon and claim/release per run. Execute only after both sources freeze and PI dispatch:
+
+    python3 -B reduced_product_map.py map 2 NEW_MAP_DIRECTORY
+
+Keep exact map/local table hashes, source pin, manifest, actual cache statistics and resource metrics. Preserve failure and partial output; no retries or dropped columns without new prospective design. This pure algebra map is separate from the exact denominator/CRT preflight of the physical F6 center arrays and the full reduced pair implementation. The future physical CRT range must include this map's exact rational denominators, but no physical coefficient acquisition is authorized here.
