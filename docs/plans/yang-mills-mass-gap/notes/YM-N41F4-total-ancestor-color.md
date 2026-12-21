@@ -79,6 +79,14 @@ Equation (2) gives the following exact combinatorial sizes, before further zero 
 
 For K=1, m_R=(15,21,8,1). For K=2, m_R=(99,204,183,99,36,8,1). For K=3, m_R=(421,1008,1164,960,603,303,120,36,8,1). These counts can be checked by the independent identity \(\sum_R (2R+1)m_R=N_K\). The cap-two full square would have 7,529,536 entries per raw pair matrix; the reduced same-color full square has 96,068, a factor above 78. This compares representation-index counts only. No proportional runtime improvement has yet been measured. The recoupling transforms and support sizes retain their own costs.
 
+The center-weight subspace can be selected before generating open H. In one rim the matrix coefficient with row p and column q has ordinary conjugation weight q-p (up to the common convention sign). Its weight multiplicity at k is \(\sum_{n=|k|}^K(n+1-|k|)\), so the number of original three-rim ancestor rows with total weight zero is the constant Laurent coefficient
+\[
+ [z^0]\left(\sum_{k=-K}^K
+       \frac{(K-|k|+1)(K-|k|+2)}{2}\,z^k\right)^3
+     =\sum_Rm_R .
+\]
+Equality follows because every integer total color contributes exactly one zero-weight basis vector per multiplicity. This is a second way to verify 45,630,4624. The color change of basis restricts to an invertible map on this subspace. Consequently the 630 original weight-zero rows at cap two suffice for the proposed invariant reconstruction, if the exact map and (1) are retained. For the original open-H generator these are simply a deterministic row-selection rule; do not discard terms solely on the grounds of an evaluated scalar polynomial identity.
+
 For a CUDA implementation, first transform open-H ancestor rows by the complete coefficient-dual map for the three local colors and the total-color coupling. Process only the terms feeding m=0, using magnetic-weight addition to reject the others. Keep output-chord and shared-frame functions of each surviving row unchanged. The ordinary pair contraction then needs only the multiplicity square for each common total R. PH's independent output projection commutes with this linear ancestor transformation. The five raw matrices can be contracted by the already validated modular axis operations restricted to these rows, with independently certified denominators/numerator bounds and admissible primes. Apply the invariant metric reconstruction (3) before or within the product of ancestor matrix coefficients and final singlet map. The resulting invariant Fourier coefficient list remains the same length as in F2; no intermediate full N_K-by-N_K matrix is necessary.
 
 ## 4. Prospective regression gates
