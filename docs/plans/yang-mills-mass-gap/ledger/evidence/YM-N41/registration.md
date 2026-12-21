@@ -364,3 +364,15 @@ The small public aggregate rank-summary-primary.csv is
 a016a5c12f5ce34f7e0742bcaf742ede9dcdd14d8e17c197cf7a39e02e63b7b0.
 The machine slot is released. Independent exact rank and
 channel-list replay is pending at this checkpoint.
+
+### B0 independent result
+
+Final independent reader receipt f22a95856: the separate
+character-weight singlet recurrence and graph-incidence driver
+with Qwen-generated core reconstructed every tuple and rank
+on the Mac. The 179196-row label output agreed byte-for-byte
+with the primary (6277032 bytes and matching SHA-256), as did
+the aggregate CSV, including both negative mutation controls.
+This completes the rank-only B0 acquisition. Both CPUs were
+released. C0 and the magnetic Gram/common-frame contractions
+remain unexecuted.

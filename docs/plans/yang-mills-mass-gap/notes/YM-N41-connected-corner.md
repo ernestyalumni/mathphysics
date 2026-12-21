@@ -1114,7 +1114,7 @@ to the documented endpoint interpretation. It does not
 execute B0, C0 or any double-corner row test. Both Stage A
 machine slots were released.
 
-## Stage B0 primary rank enumeration
+## Stage B0 rank enumeration and independent verification
 
 Primary rank-only source 71cc3b44a and independently
 generated character-convolution source a2f9a5191 were
@@ -1147,8 +1147,13 @@ Gram would already have 52,014,900 entries. This favors
 investigating the common-frame three-rim contraction of
 sections 6--7 before committing to a dense Gram
 coefficient table. No magnetic Gram has been computed.
-The full arithmetic rank result awaits the independent
-reader on the sealed label table. CPU released.
+An independently generated Qwen character-weight singlet routine
+and separate incidence driver (frozen at a2f9a5191) reconstructed
+all 179196 label rows on the Mac. The complete 6,277,032-byte
+table and the aggregate CSV were byte-identical to the primary,
+including the fusion mutation and theta controls. Both SHA-256
+digests matched. See independent receipt f22a95856. Both CPU
+slots released.
 
 ## Not done / not checked
 
@@ -1159,12 +1164,69 @@ shared-frame formulas (11)--(14) were accepted by the
 independent same-family reviewer 4034e03d0. Cross-family
 paper review and review of the newer (15)--(16) and
 u_C obstruction remain outstanding. The full six-face rank at path caps 0,1,2 has been
-enumerated by the primary reader and awaits independent
-replay. Its Gram, tail and sign have not been evaluated. In particular the full two-corner graph,
+enumerated and independently reproduced exactly. Its magnetic
+Gram, rim tail and connected sign have not been evaluated. In particular the full two-corner graph,
 arbitrary spatial pins, and the row-sum gluing bound of
 the N38ja Opus audit are open. The fixed-link temporal
 stride here is not the fixed physical stride required
 along a continuum sequence.
+
+## Recommended next contraction sequence
+
+The verified rank counts distinguish the dense physical Gram
+from a smaller calculation through the actual common frame.
+With 10,199 states at physical path cap two, even an
+upper-triangular dense table has 52,014,900 entries, before
+expanding any signed coefficient of the magnetic Bessel series.
+Keeping only a single invariant at the interface would reduce
+the rank almost by half, but the mutation control proves this
+loses genuine states. Instead:
+
+1. Execute the independently frozen C0 rim-tail preflight
+   when its independent source is available. Select a viable
+   rim-spin cap prospectively from the certified single-corner
+   error 3 Delta_K L^2 and six-rim error 6 Delta_K L^5.
+2. Contract one corner's five unnormalized moments from
+   section 6c, through its two nonshared frame integrals and
+   the common frame replicas. Before an expensive global
+   row enclosure, compare exact Haar and magnetic fixture
+   rows against an independently implemented tensor contraction.
+   In a two-replica contraction the input degree in each
+   of the three quaternions is at most 2K for rim cap K.
+   Within each single replica and each corner the shared
+   frame degree is at most 4K: p on rim 12 or 13 contains
+   that frame once, and p on rim 23 twice. Joining the two
+   corners permits shared channels up to 8K per replica.
+   Thus one can enumerate local frame fusion indices
+   without storing a full physical basis Gram.
+3. Evaluate the signed differences before normalization.
+   For the independent-frame T moment U, its common-rotation
+   version U0, same-frame versions V,V0 and mean-square
+   moment Z=E_g m(g)^2, the five scalar tests of (16) are
+
+       U0 <= (1+e_closed) M^2, U <= (1+e_open) M^2,
+       Z <= (1+u) M^2,
+       V0-U0-Z <= (w_invariant-1) M^2,
+       V-U-Z <= (w_total-1) M^2.
+
+   Here bounds on the right refer to the proposed constants,
+   not measured values. Apply the directed full-rim error
+   before deciding the inequalities. These are polynomial
+   tests without denominators. Simultaneous conjugation of
+   the input and centrality of the frame and magnetic
+   measures leave every single-corner moment invariant,
+   so the three-input invariant charts of N38ja can be
+   adapted. A successful single-corner proof with either
+   revised threshold package in section 6d would establish
+   the complete connected two-corner sign.
+4. If these separable bounds fail, the same local tensor
+   outputs feed the exact joined moment (11), with the
+   common rotation in both corners. Check the directly
+   signed criterion E_lambda D(x,Y)^2 <= (1+E) mu(x)^2
+   uniformly in all six input chords. This is a stronger
+   calculation and still retains the relative rotation.
+   A failed sufficient one-corner target does not imply
+   failure of this actual row comparison.
 
 ## Resume here
 
