@@ -194,3 +194,44 @@ runs, at fixed pins only, with no pin cover (N35Cr Lemma B not implemented).
 runs (selected by UUID, CUDA 13.0), laptop RTX 3070 (CUDA 12.6) only for the byte replay after a
 temperature check. Another model family must reduce the stored GPU output independently before the program
 relies on these numbers; the raw output hashes are recorded for that purpose.
+
+## 13. Addendum A1 (requested by the acting PI after the N36b review; registered before any reduction)
+
+Order disclosure. The commit before this addendum froze the CUDA program, the oracle and the host reducer.
+The Haar GPU run (stage 1) and the GPU moment check had already been executed when this addendum was
+written; their raw outputs were not opened and nothing was reduced. The addendum changes the host reducer
+only (the CUDA program and the oracle are unchanged); the reducer is re-frozen by the next commit, before
+the first reduction of any stage.
+
+A1.1 Guard against exchanged ancestors (G7). The null identity B_j (G c_t) = c_t of G4 holds for j=1 and
+j=2 separately, so it does not see an exchange of B_1 and B_2. G7 therefore tests the very matrices used in
+the assembly of Q: with u=Ghat c_t, def_1=|Z (C J_{1,U} C) u - c_t|_inf/|c_t|_inf and def_2 likewise for
+Z (A_2 J_{2,L} A_2) u, both at most 20(eps_G^2+eps_j^2)+1e-9; and the two exchanged products
+Z (C J_{2,L} C) u and Z (A_2 J_{1,U} A_2) u must differ from c_t by more than 100 times that tolerance at
+every nonzero coupling (the shifts c_{P-t+j} versus c_{P-t+j'} and the growth rate of the transfer make this
+asymmetric: the exchanged defect is of order 1/lambda^2-1 with lambda the per-step growth of c_l, about 1.3
+at beta=1/10). A failure of either requirement stops the packet. At Haar the exchange is invisible (c_l is
+constant in l) and G7 is reported there only as def_1, def_2.
+A1.2 Failing controls (uncertified double precision, then certified). For every job the centered test at
+eta=0 is evaluated in uncertified binary64 (generalized to the hyperplane basis, symmetric Jacobi
+eigenvalues) as a function of q0. Its crossing q_c = inf{q0 in [1e-12,1/2]: lambda_min >= 0} is found by
+geometric bisection. Registered expectations: the certified centered test at q_hi=2 q_c passes, and at
+q_lo=q_c/2 fails (the sufficient test cannot certify an indefinite form). If lambda_min>=0 already at 1e-12
+(this is the case at Haar), q_c is recorded as 0 and no pair is tested; instead the certified centered test
+with q0=1/2 and eta=-1 must fail (Q is then negative definite on the hyperplane). Further, at every row
+the certified centered test with eta=-2 q0 must fail. A certified pass where the uncertified eigenvalue is
+negative, or a certified pass for a registered must-fail case, stops the packet; a certified failure at q_hi
+with margin larger than 1e-6 of the matrix scale is recorded as an unresolved control. If q_c<1e-7 the
+control pair is declared unavailable for that job (below the certifier floor of the penalty method, 1e-9).
+A1.3 Preconditions enforced in code (abort, exit status 4): any eps_n>=1 (delta>=1) or numerator not
+certified positive; any non-finite GPU or intermediate interval endpoint; any nonzero interval entry of
+the chain, of c, of G, J or of the assembly matrices with magnitude below 1e-250 (a possible underflow of a
+directed operation, which the layer of N36b does not cover); NaN in either triangle of a matrix handed to
+the integer floor (hull is taken with explicit NaN checks).
+A1.4 Direction of the centered test. Primary (used for every decision): x orthogonal to nu = G_U c_t, with
+G_U the upper Loewner bound used in the test and c_t interval-enclosed. This follows directly from the
+inverse-order chain, without the lemma below: centered functions are u with u.c_t=0 for the exact c_t, and the
+chain bounds u^T B u by (q0+eta)(1-delta_G) u^T G_U^{-1} u for every u, so with u=G_U x the condition is
+x^T Q x >= 0 on {x: x.(G_U c_t)=0}. Secondary, reported separately and labeled conjectured: x orthogonal to
+m = S c_{P-t}/Z = G c_t, the plain Gram direction of Lemma H of the N36b review (not yet checked by another
+model family). Both are reported; no decision uses the secondary one.
