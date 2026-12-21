@@ -176,3 +176,15 @@ and key against the archived D0a-primary.csv passed
 54/54 two-rim fields. No primary parameter change or
 retry and no GPU. CPU released. The independent
 full-three-rim replay is pending.
+
+## 5. Independent result
+
+The separately frozen complete three-rim Cartesian source
+fb23e133a reproduced every one of the 180 exact raw fields
+byte-for-byte (receipt 25e3ad436). The independent full
+288-key D0a replay also matched, as did the 54 regression
+fields. Its runtime was 4.24 seconds with maximum resident
+19188 KiB. No failure or repair. Both CPU slots released.
+The arithmetic readers are independent implementations of
+the same Codex family. This concludes the formal algebraic
+fixture stage, without physical coefficient specialization.

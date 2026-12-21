@@ -1230,7 +1230,7 @@ not a run at the physical isotropic coupling and not a
 uniform enclosure. No rim 23 or cap two data were
 acquired in D0a.
 
-## Stage D0b cap-one full three-rim primary exact moments
+## Stage D0b cap-one full three-rim exact moments
 
 The complete open corner includes rim 23, which prevents
 the factorization over n2,n3 used in D0a. The new staged
@@ -1258,11 +1258,38 @@ The sealed 180 exact fields in
 `ledger/evidence/YM-N41/D0b-primary.csv` include 54
 two-rim regression fields, all of which independently
 match the sealed D0a table, and 126 full-three-rim fields.
-The independent full-three-rim reader comparison is
-pending. All coefficients in this table are Haar or
+The independent full-three-rim Cartesian reader matched
+all 180 raw fields byte-for-byte, receipt 25e3ad436.
+It also reproduced the 54 regression fields and a
+complete independent 288-field D0a replay. Independent
+runtime 4.24 seconds, maximum resident 19188 KiB.
+Both independently written implementations are of the
+Codex family. All coefficients in this table are Haar or
 formal central spin coefficients, not physical isotropic
 Bessel values. No cap two or CUDA C++ calculation was
 run.
+
+## Stage D0c proposed physical-coefficient diagnostic
+
+The D0b spin engine is unchanged. The new wrapper and
+registration frozen at 088015385 specialize its ten
+cap-one fixture rows to the actual isotropic Wilson
+coupling by rational lower-grid Bessel coefficients.
+For each n<=8 the coefficient error is at most
+2e-20. The central density correction is a finite
+character sum of L1 norm at most 285 times this
+coefficient error. Telescoping the six rim factors
+and eleven probability factors gives a common
+absolute error below 1e-12 for each unnormalized
+cap-one moment. The registered ratio error bound
+uses the positive mean interval and signed
+differences of moments. See
+`ledger/evidence/YM-N41/D0c-physical-cap1-registration.md`.
+The physical coefficient table, 60 exact rational
+moments and directed normalized intervals are still
+uncomputed. An independent reader must freeze before
+running this diagnostic. Cap-one values do not
+supply the K=5 truncation or a uniform row enclosure.
 
 ## Not done / not checked
 
