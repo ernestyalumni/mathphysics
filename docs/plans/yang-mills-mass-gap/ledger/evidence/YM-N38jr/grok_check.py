@@ -209,7 +209,8 @@ def main(argv):
         try:
             st = parse_int(row["state"], "state")
             lab = str(row["labels"]).strip()
-            parse_int(row["norm2"], "norm2")
+            if parse_fraction(row["norm2"]) <= 0:
+                raise ValueError("nonpositive norm")
         except Exception as exc:
             errors.append("states.csv line %d: %s" % (i, exc))
             continue
@@ -228,14 +229,30 @@ def main(argv):
         errors.append("states.csv does not cover states 0..46")
     if set(source) != set(range(NSTATE)):
         errors.append("features.csv does not cover states 0..46")
-    if len(unique_exps) != NTERM:
-        errors.append("expected %d unique Cartesian terms, found %d" % (NTERM, len(unique_exps)))
+    if len(source_keys) != NTERM or len(feat_rows) != NTERM:
+        errors.append("expected %d unique Cartesian terms, found %d" % (NTERM, len(source_keys)))
     if coefs_for_gcd:
         g = 0
         for c in coefs_for_gcd:
             g = gcd(g, c)
         if g != 1:
             errors.append("source coefficients are not primitive (gcd=%d)" % g)
+
+    for st, dictionary in source.items():
+        if st not in labels or not dictionary:
+            errors.append("missing feature %d" % st)
+            continue
+        for exp in dictionary:
+            degree = tuple(sum(exp[4*j:4*j+4]) for j in range(3))
+            if degree != labels[st]:
+                errors.append("source multidegree mismatch in state %d" % st)
+    expected = {
+        "features.csv": "213c0bffcc16d64634324f3ea9b9c10df45814afd8ce8f829f115d4819138684",
+        "states.csv": "eabd3fbfe65bfcadfc9ee0724e3856971bdbe808c30c19565a607894ada637d7",
+    }
+    for key, digest in expected.items():
+        if hashes[key] != digest:
+            errors.append("wrong pinned input: " + key)
 
     gens = generators()
     expanded = {s: {} for s in range(NSTATE)}
@@ -282,7 +299,7 @@ def main(argv):
     counts = {
         "states": NSTATE,
         "feature_rows": len(feat_rows),
-        "unique_cartesian_terms": len(unique_exps),
+        "unique_cartesian_terms": len(source_keys),
         "state_rows": len(state_rows),
         "output_rows": len(out_rows),
         "output_keys": len(out_keys),
