@@ -29,7 +29,7 @@ I found no false step. Three points matter for the program.
    violates it for every rho < 1/2 by a fixed, cutoff-independent amount. One product semigroup with a
    uniform gap violates it at every stride. The premise is a bound for almost every pin pair of the
    limiting finite-period theory, and it is not a consequence of a mass gap. The averaged comparison
-   R552bp (1) does not have this defect.
+   R552bp (1) does follow from a gap when the traces of the two long arcs tend to one (9.4).
 
 ## 2. Labels
 
@@ -247,9 +247,11 @@ pins in state 1 has correlation
     c = (1 + z^2 - z^3) / ((1 + z)(1 + z - z^3)),
 
 which is 6/11 at z = 1/2, 268/395 at z = 1/4, and tends to one as z -> 0. The two paths "stay" and "leave
-and return" have comparable weights, z^3 and p. With kappa = P(u = 1 | pins 1,1) the weak defect there is
-4 kappa (1 - kappa)(c - rho) > 0 for every rho < 1/2. On a ring of any length m >= 6 the pin pair has probability
-at least p^2. The kernels do not depend on the mesh, so the mean defect in R552bs (2) is bounded below by
+and return" have comparable weights, z^3 and p. For general p the correlation is
+z (z + (1-z) p) / ((1+z)(z^2 + (1-z^2) p)), which decreases in p and tends to 1/(1+z) > 1/2 as p -> 0, so every z < 1
+is covered by a small enough p. Take z <= 1/2 with p = z^3, or such a p. With kappa = P(u = 1 | pins 1,1) the weak
+defect there is 4 kappa (1 - kappa)(c - rho) > 0 for every rho < 1/2. On a ring of any length m >= 6 the pin pair
+has probability at least p^2. The kernels do not depend on the mesh, so the mean defect in R552bs (2) is bounded below by
 a positive constant at every period through the cutoff. **Hence a gap of any size, a trace bounded by two at all
 times and strict positivity do not imply R552bs input 2.** Since e <= 6 Psi_infinity <= 6 Psi_r, the tests in
 BY Section 6, CA (6)–(7) and CB (14) fail as well. Deletion of inner sets does not help, because the exceptional
@@ -258,9 +260,8 @@ set consists of pins.
 **9.2. Every stride.** Take J independent such bits with common z = 1/2 and p_j = z^{3j}. The product has the same
 gap and trace (1 + z^{t/h})^J, finite at each period. At stride k h the k-th bit is the example above with Z = z^k in
 place of z. Its correlation is at least 6/11, because c decreases in Z on (0, 1/2]. With J at least k at late
-periods, the weak angle fails at stride k h for every rho < 1/2, for each k. The same holds at any real stride with
-Z <= 1/2 by using a bit with p_j <= Z^3, since at fixed Z the correlation decreases in p. Enlarging the stride does
-not repair the premise in general.
+periods, the weak angle fails at stride k h for every rho < 1/2, for each k. The same holds at every real stride by
+using a bit with small enough p_j. Enlarging the stride does not repair the premise in general.
 
 **9.3. Consequence.** R552bs input 2 requires the defect to vanish through the cutoff at each fixed period. It is
 therefore a bound for almost every pin pair of the limiting finite-period theory. R552bs already states that
@@ -270,12 +271,27 @@ since all claim sufficiency. It means that a failure of (7) for the Wilson law w
 gap, and that a proof of the gap by other means would not give (7). I have no evidence for or against such
 pins in the Wilson law.
 
-**9.4. An averaged target without this defect.** R552bp (1), D_2(f) <= (1+q) D_1(f) + error, averages over the
-earlier slice. In the reversible stationary control of R552bp Section 4 it is equivalent to absence of
-spectrum in (q^{1/2}, 1). For the bits above it holds with q = z^2 and error tending to zero on late long
-runs, because a finite chain conditioned on a distant return converges to its stationary law, and it then
-returns the exact gap log(1/z)/h. It also needs no separate persistence input. I recommend that the
-approximation methods of BY–CB be redirected to this averaged form. That transfer is not done here:
+**9.4. An averaged target that does follow from a gap.** R552bp (1), D_2(f) <= (1+q) D_1(f) + error, averages over
+the earlier slice. R552bp Section 4 shows, without the return, that it is equivalent to absence of spectrum in
+(q^{1/2}, 1). The return arc can be included.
+
+*Claim.* Let the ground state psi_0 be simple, pi = psi_0^2 dx, and let the one-stride transfer, as a self-adjoint
+operator K on L^2(pi), satisfy 0 <= K <= q^{1/2} on centered functions. Let the arcs from the cut B to X_{t-2} and from X_t
+back to B have durations t_1, t_2, and put eta_i = S(2 t_i) - 1. Then for |f(B, X_t)| <= 1
+
+    D_2(f) <= (1+q) D_1(f) + 16 (2+q) (eta_1^{1/2} + eta_2^{1/2} + (eta_1 eta_2)^{1/2}).
+
+*Proof.* Relative to pi x pi the arc kernels are 1 + r_i with r_i of squared L^2 norm eta_i. The ring law of
+(B, X_{t-2}, X_{t-1}, X_t) has density (1 + r_1)(1 + r_2)/S(P) relative to pi(db) times the stationary chain. By
+Cauchy–Schwarz the L^1 size of (1 + r_1)(1 + r_2) - 1 is at most the bracket, call it beta_0, and so is S(P) - 1. The
+two laws therefore differ by at most 2 beta_0 in L^1. Each D_j is an infimum of expected squared losses at most
+four (real f; use components otherwise), so it changes by at most 8 beta_0. For the product law D_2 - (1+q) D_1 is the average over b of
+<f_b, (1 - K^2)(K^2 - q) f_b> <= 0. Adding (1 + (1+q)) 8 beta_0 gives the claim with room.
+
+So a gap together with S -> 1 on the two long arcs implies R552bp (1) with q = e^{-2 E_1 h} and vanishing error, and
+R552bp (4) returns the interval (0, E_1). The averaged premise is thus necessary as well as sufficient in this
+sense, and it needs no separate persistence input. CC-X2 below shows both quantities on the law of 9.1. I recommend
+that the approximation methods of BY–CB be redirected to this averaged form. That transfer is not done here:
 **GAP:** the finite-table and power reductions have not been proved for D_1 and D_2.
 
 ## 10. What CA and CB leave unproved
@@ -295,15 +311,15 @@ sense, but it is not the program's root premise (the coarse physical weak Poinca
 output law). No implication between the two is known, and by Section 9 the sign does not follow from the
 conclusion either premise is meant to give. The heat cap is not infrared. It is
 equivalent to a bound on Z(tau)^2/Z(2 tau) for tori of extent tau and 2 tau in time and the period in space, at one
-coupling, where the bulk free energy cancels (S(tau) <= S(tau)^2/S(2 tau) <= S(tau)^2). The issued laws are on hypercubic tori (`Lattice/Site.lean` 18–19, `Wilson/Law.lean` 24,
-`Lattice/Scale.lean` 60), so the cap is not an observable of the issued family; it needs an ultraviolet stability
-bound on a short-time torus. So CA and CB leave **two** independent open estimates, of which only the first is
-infrared.
+coupling, where the bulk free energy cancels (S(tau) <= S(tau)^2/S(2 tau) <= S(tau)^2). The issued laws are on
+hypercubic tori (`Lattice/Site.lean` 18–19, `Wilson/Law.lean` 24, `Lattice/Scale.lean` 60), so the cap is not an
+observable of the issued family; it needs an ultraviolet stability bound on a short-time torus. So CA and CB leave
+**two** separate open estimates, of which only the first is infrared.
 
 **Does the chain move the problem forward?** In formulation, yes: at fixed period and tolerance the premise is
 now a statement about bounded-size tables, or about one power chosen before the cutoff, with all errors paid
 under the actual pin law and with sharp controls on the methods that fail. On the estimate itself, no: these are
-equivalences, so the difficulty of the sign is unchanged, and Section 9 shows that the target is harder than the gap.
+equivalences, so the difficulty of the sign is unchanged, and Section 9 shows that the target asks for more than a gap.
 
 ## 11. Independent computation (CC-X1, registered at 71cfbdc67 before running)
 
@@ -335,7 +351,7 @@ The output above is abridged to selected rows. The random trials test validity o
 the constants in R552cb (12)–(13) are far from attained there. The R552cb (2) covering bound was checked on
 paper only.
 
-### CC-X2 (registered in this commit, before running)
+### CC-X2 (registered at 82fabb855 and ae6006812 before running)
 
 File `Rust/exact-transfer/examples/ym_r552ccr_averaged_check.rs`, standard library, f64, one core. For the two-state
 semigroup of 9.1 at (z, p) = (1/2, 1/8) and (1/4, 1/64):
@@ -350,13 +366,40 @@ resampling eigenvalue is positive and changes by less than 5 percent between 8 a
 the second would show that a uniform single-slice Poincaré inequality on this law coexists with failure of the weak
 angle (numerical evidence at these lengths, not a proof for all lengths).
 
-## 12. Not checked
+**Outcome (0.6 s).** The first prediction held. The second was missed: the eigenvalue is positive at every length but
+rises by 9.5 and 16 percent between 8 and 12 slices, so the program printed `verdict=false`.
+
+    z=0.5 p=0.125 gap*h=0.693147
+      t=back=3: max_b D2/D1-(1+z^2)=1.768e-1   mean weak defect(rho=0.49) at m=2t: 1.732e-3
+      t=back=8: max_b D2/D1-(1+z^2)=7.257e-3   mean weak defect(rho=0.49) at m=2t: 9.390e-4
+      t=back=18: max_b D2/D1-(1+z^2)=7.152e-6   mean weak defect(rho=0.49) at m=2t: 9.382e-4
+      resampling gap for m=6,8,10,12: [0.150455, 0.166681, 0.177101, 0.182496]
+    z=0.25 p=0.015625 gap*h=1.386294
+      t=back=3: max_b D2/D1-(1+z^2)=1.811e-1   mean weak defect(rho=0.49) at m=2t: 1.646e-4
+      t=back=8: max_b D2/D1-(1+z^2)=1.885e-4   mean weak defect(rho=0.49) at m=2t: 8.296e-5
+      t=back=18: max_b D2/D1-(1+z^2)=1.797e-10   mean weak defect(rho=0.49) at m=2t: 8.296e-5
+      resampling gap for m=6,8,10,12: [0.325978, 0.421244, 0.479627, 0.488435]
+
+The averaged comparison recovers the exact gap of the law whose mean weak defect stays fixed and positive. The
+resampling eigenvalue shows no sign of closing at these lengths (its last increments are 3 and 2 percent), but the
+registered stability criterion failed, so uniformity in the length is **inconclusive** here and no conclusion of this
+review uses it. No rerun with a changed criterion was made.
+
+## 12. Comparison with the same-family reviews
+
+Read after the verdicts of Section 1 were committed at 82fabb855: 9ef298187 (R552by and R552bx), 328f77517 (R552bz)
+and e8ba77ac3 (R552ca). They accept the three notes, and their derivations agree with mine step by step, including
+the constants 16, 6 ell, 4(1 + rho) Delta_M and the exponent n^2 z^7. Two items here are not in them: the missing word
+"limiting" in the R552bx Result (C1), whose earlier wording was accepted in 9ef298187, and the observation that the
+weak angle is not necessary for a gap (A1, Section 9). I found no same-family review of R552cb or R552cc.
+
+## 13. Not checked
 
 The native inputs of R552bs (R552ak–am, bd, bf); measurability arguments beyond their outline; the
 R552cb (2) bound numerically; any Wilson estimate; the source facts on the transfer beyond those cited.
 No Lean run, no hosted model, no GPU, no lattice measurement.
 
-## 13. Resume here
+## 14. Resume here
 
 Authors: A1 (R552ca scope sentence) and C1 (R552bx "limiting"). Another family should check Section 9, in
 particular 9.1 against R552bs input 2 and 9.4 against R552bp Section 4. If it stands, decide whether the
