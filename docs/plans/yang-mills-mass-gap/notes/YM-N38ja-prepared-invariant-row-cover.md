@@ -2,25 +2,31 @@
 
 ## Result
 
-Stage A of N38j reduced the 1838 original Cartesian feature
-terms to 349 rational invariant terms and independently
-reconstructed all 47 primitive physical feature polynomials.
-A fully specified Stage B signed interval cover now uses this
-verified dictionary and the original N38i full-spin tail.
-Both the factor-preserving and symbolically reduced polynomial
-representations are retained, with exact scalar-factor ranges
-on the normalized-dot Gram domain. The source is frozen.
-No Stage B data have been acquired.
+A complete independently verified invariant-domain cover proves the
+full-spin N38g row criterion on the fixed open three-face SU(2)
+Wilson corner at beta_t=beta_s=11949/5000. Its row-variance coefficient
+is less than .124799. The N35 comparison follows at q=.483
+(and hence q=.5), at one elementary time step, for every early
+slice pin and terminal time 2<=t<=P-1 in a P-step ring.
+At t=2 the second ancestor is the pin and K2 is the projection
+on constants.
+
+Stage A reduced the 1838 Cartesian feature terms to 349 rational
+invariant terms and reconstructed all 47 primitive features.
+Stage B certifies both orientation charts, using the full-spin
+tail and both equivalent signed polynomial expressions. It has
+470 accepted leaves, no uncovered boxes, and a cross-family
+proof audit at 2e53dfddd accepting revision 972eb64e1.
 
 ## Labels
 
-- **Design and source freeze**, motivated by the verified partial
-  primary cover N38i and the exact Stage A dictionary.
-- **Derived conditional test**: if the complete invariant domain
-  is certified nonnegative, the N38g true normalized Wilson
-  row criterion passes at the fixed isotropic three-face corner.
-- **Unresolved** at the whole-corner level. No sign, continuum
-  estimate or new measurement is asserted at this checkpoint.
+- **Completed directed arithmetic**, with independently generated
+  Grok-family certificate replay at 8575f826e.
+- **Cross-family reviewed natural-language proof**, accepted by
+  Claude Opus at 2e53dfddd. The plan's status for such proofs
+  remains conjectured until formal verification.
+- **Open extensions**: connected spatial gluing, pinned lateral
+  boundary estimates, and a continuum bound at a fixed physical stride.
 
 ## Evidence
 
@@ -56,23 +62,21 @@ without importing or executing the numerical module.
 
 ## Not done / not checked
 
-No independent Stage B verifier is frozen yet, no arithmetic
-or coverage result, and no hardware claim. No code or
-parameter should be silently corrected after acquisition.
-The parent Stage A dictionary and the 891 checked primary
-Cartesian leaves are valid separate results; neither
-certifies the invariant-cover conclusion.
+The complete arithmetic cover is independently verified and the
+paper argument has passed cross-family review. No formal proof
+has been produced. The separate N38i Cartesian cover has 891
+verified accepted leaves and other pending trees, and remains
+partial. No gluing theorem for corners sharing an edge follows
+from the verified whole-corner result.
 
 ## Resume here
 
-Send the generic mathematical registration and input schemas
-to another model family for a fresh independent evaluator and
-prefix checker. Freeze it before executing the primary under
-the registered resource discipline. Check coefficient
-identities, determinant domain and scalar stationary ranges.
-Keep every partial or failed disposition, verify all accepted
-leaves, and require complete verified coverage before
-reporting the finite-corner sign.
+The connected two-corner shared-edge graph requires control of the
+relative frames, including its six-link loop that is absent from the
+product of separate corner invariant algebras (N40). A tighter
+single-corner row bound would increase the available margin, but
+cannot replace this connected-graph calculation. Future cover runs
+need separate preregistration and independent source freeze.
 
 ## Stage B primary acquisition
 
@@ -107,14 +111,8 @@ depth is 14. The original N38i Cartesian cover's pending trees
 are separate, and are not silently reclassified. This new
 cover is the prospectively distinct invariant-polynomial test.
 
-The independent verifier must check every reached leaf and
-both complete prefix trees before program reliance on the
-global sign. If that succeeds, the signed polynomial criterion,
-together with the previously stated finite N38g/h analytic
-premises and full-spin tail, gives the actual ordinary-Wilson
-isotropic one-stride N35 comparison at q=1/2 on this fixed
-open three-face corner. The finite analytic premises and the
-spatial-volume and continuum gaps remain separate obligations.
+The independent verifier subsequently checked every accepted leaf
+and both complete prefix trees. The finite proof is recorded below.
 The primary CPU slot has been released.
 
 ## Independent verification and strict conditional bound
@@ -136,10 +134,13 @@ verified complete invariant-domain conclusion is P>0.
 Here is an explicit strict margin in the physical row
 criterion. Use the notation of N38g, equation (1), and let
 u and V be the truncated row mean and variance. The
-registered outward tail is d=7116/10^6. The full electric
-kernel's positive floor 307147677/10^9 from N38d, used in
-N38h, exceeds 5d. Thus u-4d>0 and P>0 implies
-sqrt(8V)<u-4d. If mu and sigma are the full row mean and
+registered outward tail is d=7116/10^6. The cross-family
+proof audit (2e53dfddd) observes that the earlier N38d kernel
+floor is unnecessary. Since P>0 and V>=0, u-4d never vanishes.
+The sign is constant on the connected configuration space
+SU(2)^3, and its Haar mean is 1-4d>0 by orthogonality of
+nonconstant Haar features to the constant. Thus u-4d>0
+and sqrt(8V)<u-4d. If mu and sigma are the full row mean and
 standard deviation under the true magnetic one-slice
 probability, N38g (3) gives mu>=u-d and sigma<=sqrt(V)+d,
 so
@@ -161,6 +162,10 @@ tail added). The global unresolved flag of that older
 row refers to its ratio test, for which the signed cover
 is now supplied. It does not invalidate its outward
 mean bound.
+
+This strict margin alone proves e<=1/8, hence v<=4/7 and
+the N35 comparison for q>=16/33. The directed global mean
+upper permits the additional improvement below.
 
 Dividing the strict margin by mu and squaring now gives
 a uniform upper for the N38g row coefficient e,
