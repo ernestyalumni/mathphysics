@@ -605,7 +605,7 @@ def main():
     parser.add_argument("--root-kernel", choices=("flint","reference"), default="flint")
     parser.add_argument("--flint-helper", type=Path)
     parser.add_argument("--flint-helper-sha256")
-    parser.add_argument("--split-kernel",choices=("native","reference"),default="native")
+    parser.add_argument("--split-kernel",choices=("native","reference"),default="reference")
     parser.add_argument("--split-helper",type=Path)
     parser.add_argument("--split-helper-sha256")
     parser.add_argument("--witness-policy",choices=("leaves","all"),default="leaves")
