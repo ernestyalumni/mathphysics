@@ -241,15 +241,15 @@ def main():
 
     # (iv) mutations
     # constant f=1/2; G1 fair bit, G2=1-G1 => U=-1/4
-    rows.append(row("mut-upper-neg", Fraction(0), None, None, Fraction(-1, 4)))
+    rows.append(row("mutation-antithetic", Fraction(0), None, None, Fraction(-1, 4)))
 
     # G1=G2=X fair, f=X => U=0, V=1/4
-    rows.append(row("mut-upper-zero", Fraction(1, 4), None, None, Fraction(0)))
+    rows.append(row("mutation-shared", Fraction(1, 4), None, None, Fraction(0)))
 
     # noninvariant uniform reset, pi(1)=1/10, f=X => L=1/4 > V=9/100
     pi, k, f = mutation_reset()
     v, d, ell, u = compute(pi, k, f, 1, start=0, check_stationary=False)
-    rows.append(row("mut-lower", v, d, ell, u))
+    rows.append(row("mutation-noninvariant", v, None, ell, None))
 
     rows.sort(key=lambda r: r["id"])
     print(json.dumps(rows, indent=2))
