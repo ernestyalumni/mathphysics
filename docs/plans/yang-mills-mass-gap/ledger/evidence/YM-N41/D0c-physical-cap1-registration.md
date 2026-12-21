@@ -212,3 +212,18 @@ the exact table differences to this bound). No full
 spin accuracy or row sign is inferred from these
 cap-one physical coefficient diagnostics. Independent
 coefficient and moment comparisons pending.
+
+## 6. Independent result
+
+Independent directed Cartesian result 3eb908fdc (frozen
+source 5f9df76be) matched all nine coefficient rows,
+60 raw moment rows and 80 normalized interval rows
+byte-for-byte, with the same three seals reported above.
+Its complete exact coefficient and moment controls passed.
+The third local-family-assisted coefficient-only replay
+351e64968 independently matched all nine rounded values
+and its enclosures intersected the primary intervals.
+Two moment implementations are of the same Codex family;
+the local third reader is a separate coefficient check
+only. Both CPU slots released. No physical full-spin or
+uniform row sign is inferred.

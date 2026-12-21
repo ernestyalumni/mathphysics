@@ -1293,8 +1293,16 @@ max RSS 20256 KiB. Its nine exact coefficient records,
 are preserved in D0c-coefficients-primary.csv,
 D0c-primary.csv and D0c-ratios-primary.csv, respectively,
 under the N41 evidence directory (seals in the registration).
-Independent comparison pending. The common raw absolute
-error is below 9.827e-13; the normalized ratio interval
+Independent Cartesian receipt 3eb908fdc records
+byte-identical nine coefficient rows, sixty raw
+moment rows, and eighty interval rows. A third
+local-Qwen-assisted coefficient-only recurrence
+independently matched all nine rounded ratios
+with intersecting enclosures (351e64968). That
+third reader did not compute moments. The
+two moment engines are independently written
+implementations of the Codex family. The common
+raw absolute error is below 9.827e-13; the normalized ratio interval
 widths are all below 9.78e-12.
 
 For the full-three-rim fixtures the following are
