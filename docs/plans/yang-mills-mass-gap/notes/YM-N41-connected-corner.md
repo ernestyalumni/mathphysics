@@ -1196,8 +1196,11 @@ loses genuine states. Instead:
    Within each single replica and each corner the shared
    frame degree is at most 4K: p on rim 12 or 13 contains
    that frame once, and p on rim 23 twice. Joining the two
-   corners permits shared channels up to 8K per replica.
-   Thus one can enumerate local frame fusion indices
+   corners permits shared channels up to 8K per replica. In
+   a same-frame two-replica moment, combine their degrees
+   before projecting (up to 8K for one corner). Never
+   truncate a coupled frame to the degree of a single
+   factor. Thus one can enumerate local frame fusion indices
    without storing a full physical basis Gram.
 3. Evaluate the signed differences before normalization.
    For the independent-frame T moment U, its common-rotation
