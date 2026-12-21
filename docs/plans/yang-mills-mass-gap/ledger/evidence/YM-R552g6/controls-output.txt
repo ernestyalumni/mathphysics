@@ -1,0 +1,52 @@
+CTRL-D1	r=2	n=2	h=1	ml=0	mode=sym	N=5	orbits=15	ritz=0.710505002086	res=3.45e-36	steps=15	g_lb=0.710505002075	g_ub_cw=0.710505002093	g_ub_ray=0.710505002088	width=1.24e-11	yerr=2.4e-15	minc=7.9e-3	nonpos=41	time=0.0s
+CHECK	FAIL	D1 r=2 ml=0 bracket [0.7097945,0.710505] contains [0.710505002,0.710505002]
+CTRL-D1	r=2	n=2	h=1	ml=1	mode=sym	N=5	orbits=15	ritz=0.763488174437	res=2.09e-36	steps=15	g_lb=0.763488174424	g_ub_cw=0.763488174445	g_ub_ray=0.763488174438	width=1.45e-11	yerr=2.3e-15	minc=5.7e-3	nonpos=33	time=0.0s
+CHECK	PASS	D1 r=2 ml=1 bracket [0.7627247,0.7634882] contains [0.763488174,0.763488174]
+CTRL-D1	r=2	n=2	h=1	ml=2	mode=sym	N=5	orbits=15	ritz=0.854296994267	res=1.99e-35	steps=15	g_lb=0.854296994244	g_ub_cw=0.854296994289	g_ub_ray=0.854296994269	width=2.50e-11	yerr=2.6e-15	minc=2.4e-3	nonpos=56	time=0.0s
+CHECK	PASS	D1 r=2 ml=2 bracket [0.8534427,0.854297] contains [0.854296994,0.854296994]
+CTRL-D1	r=2	n=2	h=1	ml=4	mode=sym	N=5	orbits=15	ritz=0.952457574330	res=3.44e-34	steps=15	g_lb=0.952457574193	g_ub_cw=0.952457574469	g_ub_ray=0.952457574332	width=1.39e-10	yerr=2.5e-15	minc=2.6e-4	nonpos=8	time=0.0s
+CHECK	PASS	D1 r=2 ml=4 bracket [0.9515051,0.9524576] contains [0.952457574,0.952457574]
+CTRL-D1	r=2	n=2	h=1	ml=8	mode=sym	N=5	orbits=15	ritz=0.992107563583	res=3.26e-33	steps=15	g_lb=0.992107555887	g_ub_cw=0.992107570164	g_ub_ray=0.992107563585	width=7.70e-9	yerr=4.0e-15	minc=4.3e-6	nonpos=57	time=0.0s
+CHECK	PASS	D1 r=2 ml=8 bracket [0.9911155,0.9921076] contains [0.992107556,0.992107564]
+CTRL-D1	r=3	n=2	h=1	ml=0	mode=sym	N=7	orbits=35	ritz=0.517406597124	res=7.96e-13	steps=30	g_lb=0.517406597116	g_ub_cw=0.517406597144	g_ub_ray=0.517406597125	width=9.74e-12	yerr=1.9e-15	minc=5.5e-3	nonpos=184	time=0.0s
+CHECK	PASS	D1 r=3 ml=0 bracket [0.5168892,0.5174066] contains [0.517406597,0.517406597]
+CTRL-D1	r=3	n=2	h=1	ml=1	mode=sym	N=7	orbits=35	ritz=0.623334071521	res=5.73e-13	steps=31	g_lb=0.623334071509	g_ub_cw=0.623334071542	g_ub_ray=0.623334071522	width=1.32e-11	yerr=1.9e-15	minc=3.8e-3	nonpos=192	time=0.0s
+CHECK	PASS	D1 r=3 ml=1 bracket [0.6227107,0.6233341] contains [0.623334072,0.623334072]
+CTRL-D1	r=3	n=2	h=1	ml=2	mode=sym	N=7	orbits=35	ritz=0.788750293441	res=3.60e-14	steps=33	g_lb=0.788750293416	g_ub_cw=0.788750293452	g_ub_ray=0.788750293443	width=2.63e-11	yerr=2.1e-15	minc=1.5e-3	nonpos=32	time=0.0s
+CHECK	PASS	D1 r=3 ml=2 bracket [0.7879615,0.7887503] contains [0.788750293,0.788750293]
+CTRL-D1	r=3	n=2	h=1	ml=4	mode=sym	N=7	orbits=35	ritz=0.935943598714	res=4.49e-14	steps=34	g_lb=0.935943598550	g_ub_cw=0.935943598881	g_ub_ray=0.935943598716	width=1.66e-10	yerr=2.9e-15	minc=1.6e-4	nonpos=176	time=0.0s
+CHECK	PASS	D1 r=3 ml=4 bracket [0.9350077,0.9359436] contains [0.935943599,0.935943599]
+CTRL-D1	r=3	n=2	h=1	ml=8	mode=sym	N=7	orbits=35	ritz=0.989087459044	res=2.63e-13	steps=34	g_lb=0.989087451326	g_ub_cw=0.989087466993	g_ub_ray=0.989087459046	width=7.72e-9	yerr=3.8e-15	minc=2.6e-6	nonpos=176	time=0.0s
+CHECK	PASS	D1 r=3 ml=8 bracket [0.9880984,0.9890875] contains [0.989087451,0.989087459]
+CTRL-D1	r=4	n=2	h=1	ml=0	mode=sym	N=9	orbits=70	ritz=0.377466410650	res=5.57e-13	steps=42	g_lb=0.377466410603	g_ub_cw=0.377466410717	g_ub_ray=0.377466410651	width=4.84e-11	yerr=8.7e-16	minc=4.5e-3	nonpos=321	time=0.0s
+CHECK	FAIL	D1 r=4 ml=0 bracket [0.3770889,0.3774664] contains [0.377466411,0.377466411]
+CTRL-D1	r=4	n=2	h=1	ml=1	mode=sym	N=9	orbits=70	ritz=0.525263022618	res=2.84e-13	steps=47	g_lb=0.525263022575	g_ub_cw=0.525263022643	g_ub_ray=0.525263022619	width=4.41e-11	yerr=1.0e-15	minc=3.6e-3	nonpos=285	time=0.0s
+CHECK	FAIL	D1 r=4 ml=1 bracket [0.5247378,0.525263] contains [0.525263023,0.525263023]
+CTRL-D1	r=4	n=2	h=1	ml=2	mode=sym	N=9	orbits=70	ritz=0.750105632335	res=5.13e-14	steps=54	g_lb=0.750105632312	g_ub_cw=0.750105632355	g_ub_ray=0.750105632336	width=2.40e-11	yerr=1.3e-15	minc=1.5e-3	nonpos=126	time=0.0s
+CHECK	FAIL	D1 r=4 ml=2 bracket [0.7493555,0.7501056] contains [0.750105632,0.750105632]
+CTRL-D1	r=4	n=2	h=1	ml=4	mode=sym	N=9	orbits=70	ritz=0.928362671593	res=6.21e-14	steps=62	g_lb=0.928362671391	g_ub_cw=0.928362671751	g_ub_ray=0.928362671595	width=2.04e-10	yerr=1.4e-15	minc=1.4e-4	nonpos=200	time=0.0s
+CHECK	PASS	D1 r=4 ml=4 bracket [0.9274343,0.9283627] contains [0.928362671,0.928362672]
+CTRL-D1	r=4	n=2	h=1	ml=8	mode=sym	N=9	orbits=70	ritz=0.987645420925	res=4.77e-14	steps=64	g_lb=0.987645411183	g_ub_cw=0.987645430758	g_ub_ray=0.987645420927	width=9.74e-9	yerr=2.7e-15	minc=2.2e-6	nonpos=233	time=0.0s
+CHECK	FAIL	D1 r=4 ml=8 bracket [0.9866578,0.9876454] contains [0.987645411,0.987645421]
+CTRL-D2	r=4	n=2	h=1	ml=0	mode=sym	N=9	orbits=70	ritz=0.377466410650	res=5.57e-13	steps=42	g_lb=0.377466410603	g_ub_cw=0.377466410717	g_ub_ray=0.377466410651	width=4.84e-11	yerr=8.7e-16	minc=4.5e-3	nonpos=321	time=0.0s
+CHECK	PASS	D2 g_4 n=2 ml=0 published 0.377466411 computed 0.377466411 tol 0.00000001
+CTRL-D2	r=4	n=2	h=1	ml=4	mode=sym	N=9	orbits=70	ritz=0.928362671593	res=6.21e-14	steps=62	g_lb=0.928362671391	g_ub_cw=0.928362671751	g_ub_ray=0.928362671595	width=2.04e-10	yerr=1.4e-15	minc=1.4e-4	nonpos=200	time=0.0s
+CHECK	PASS	D2 g_4 n=2 ml=4 published 0.928362672 computed 0.928362672 tol 0.00000001
+CTRL-D2	r=4	n=2	h=1	ml=8	mode=sym	N=9	orbits=70	ritz=0.987645420925	res=4.77e-14	steps=64	g_lb=0.987645411183	g_ub_cw=0.987645430758	g_ub_ray=0.987645420927	width=9.74e-9	yerr=2.7e-15	minc=2.2e-6	nonpos=233	time=0.0s
+CHECK	PASS	D2 g_4 n=2 ml=8 published 0.98764542 computed 0.987645421 tol 0.0000001
+CTRL-D2	r=4	n=2	h=1	ml=16	mode=sym	N=9	orbits=70	ritz=0.998738937749	res=1.91e-13	steps=64	g_lb=0.998736569881	g_ub_cw=0.998741137023	g_ub_ray=0.998738937751	width=2.37e-6	yerr=4.3e-15	minc=7.7e-9	nonpos=320	time=0.0s
+CHECK	PASS	D2 g_4 n=2 ml=16 published 0.9987 computed 0.998738938 tol 0.0001
+CTRL-D2	r=4	n=4	h=2	ml=0	mode=sym	N=18	orbits=495	ritz=0.304109017845	res=7.11e-13	steps=49	g_lb=0.304109017310	g_ub_cw=0.304109018124	g_ub_ray=0.304109017845	width=5.35e-10	yerr=1.3e-15	minc=7.3e-4	nonpos=9584	time=0.1s
+CHECK	PASS	D2 g_4 n=4 ml=0 published 0.304109018 computed 0.304109018 tol 0.00000001
+CTRL-D2	r=4	n=4	h=2	ml=4	mode=sym	N=18	orbits=495	ritz=0.920888796443	res=2.82e-13	steps=94	g_lb=0.920888796026	g_ub_cw=0.920888796898	g_ub_ray=0.920888796445	width=4.19e-10	yerr=1.9e-15	minc=3.9e-4	nonpos=8113	time=0.2s
+CHECK	PASS	D2 g_4 n=4 ml=4 published 0.9208888 computed 0.920888796 tol 0.0000001
+CTRL-D2	r=4	n=4	h=2	ml=8	mode=sym	N=18	orbits=495	ritz=0.991346690360	res=1.70e-13	steps=128	g_lb=0.991346680783	g_ub_cw=0.991346698390	g_ub_ray=0.991346690362	width=9.58e-9	yerr=2.0e-15	minc=1.1e-5	nonpos=11340	time=0.3s
+CHECK	PASS	D2 g_4 n=4 ml=8 published 0.99134669 computed 0.991346690 tol 0.0000001
+CTRL-D2	r=4	n=4	h=2	ml=16	mode=sym	N=18	orbits=495	ritz=0.999551866081	res=5.25e-13	steps=146	g_lb=0.999549329829	g_ub_cw=0.999554353412	g_ub_ray=0.999551866083	width=2.54e-6	yerr=3.7e-15	minc=1.2e-8	nonpos=7168	time=0.3s
+CHECK	PASS	D2 g_4 n=4 ml=16 published 0.9995 computed 0.999551866 tol 0.0001
+CTRL-D2	r=4	n=6	h=3	ml=4	mode=sym	N=27	orbits=2380	ritz=0.906954492778	res=9.56e-13	steps=101	g_lb=0.906954491245	g_ub_cw=0.906954494837	g_ub_ray=0.906954492780	width=1.54e-9	yerr=2.4e-15	minc=2.0e-4	nonpos=80426	time=1.3s
+CHECK	PASS	D2 g_4 n=6 ml=4 published 0.9069545 computed 0.906954493 tol 0.0000001
+CTRL-D2	r=4	n=6	h=3	ml=8	mode=sym	N=27	orbits=2380	ritz=0.991715642732	res=7.86e-13	steps=160	g_lb=0.991715613520	g_ub_cw=0.991715677970	g_ub_ray=0.991715642734	width=2.92e-8	yerr=1.8e-15	minc=2.0e-5	nonpos=84889	time=1.9s
+CHECK	PASS	D2 g_4 n=6 ml=8 published 0.99171561 computed 0.991715643 tol 0.0000001
+CTRL-D2	r=4	n=6	h=3	ml=16	mode=sym	N=27	orbits=2380	ritz=0.999751692871	res=4.64e-13	steps=222	g_lb=0.999744438664	g_ub_cw=0.999758990377	g_ub_ray=0.999751692873	width=7.25e-6	yerr=2.9e-15	minc=1.9e-8	nonpos=177812	time=2.5s
+CHECK	PASS	D2 g_4 n=6 ml=16 published 0.99974 computed 0.999751693 tol 0.0001

@@ -1294,6 +1294,516 @@ fn selftest() -> bool {
 
 
 // ---------------------------------------------------------------------------------------------
+// Engine 2 (addendum 1): orbit-only storage. No array of the size of the cube is ever allocated: vectors live on the
+// orbits of sites under the hyperoctahedral group (about N^4 / 384 entries); the value at any site is read through the orbit
+// of its sorted fold coordinates. Block solves are done on one representative per orbit of blocks.
+// ---------------------------------------------------------------------------------------------
+struct Orb {
+    n: usize,
+    r: usize,
+    s: usize,
+    nn: usize,
+    d0: f64,
+    c2: Vec<usize>,
+    c3: Vec<usize>,
+    c4: Vec<usize>,
+    reps: Vec<[usize; 4]>,
+    size: Vec<f64>,
+    cnt: Vec<f64>,
+    blocks: Vec<BlockO>,
+    brep_keys: Vec<[usize; 4]>,
+    mult: Vec<usize>,
+}
+
+struct BlockO {
+    rep: usize,
+    idx: [usize; 4],
+    tab: [[u32; 40]; 4],
+}
+
+fn sort4(mut a: [usize; 4]) -> [usize; 4] {
+    for i in 1..4 {
+        let mut j = i;
+        while j > 0 && a[j - 1] > a[j] {
+            a.swap(j - 1, j);
+            j -= 1;
+        }
+    }
+    a
+}
+
+impl Orb {
+    fn new(n: usize, h: usize, r: usize, d0: f64) -> Orb {
+        let s = n + h;
+        assert!(s <= 40);
+        let nn = r * n + h;
+        let f = (nn + 1) / 2;
+        let mut c2 = vec![0usize; f + 4];
+        let mut c3 = vec![0usize; f + 4];
+        let mut c4 = vec![0usize; f + 4];
+        for x in 0..f + 4 {
+            c2[x] = x * (x + 1) / 2;
+            c3[x] = x * (x + 1) * (x + 2) / 6;
+            c4[x] = x * (x + 1) * (x + 2) * (x + 3) / 24;
+        }
+        let mut reps = Vec::new();
+        let mut size = Vec::new();
+        for d in 0..f {
+            for c in 0..=d {
+                for b in 0..=c {
+                    for a in 0..=b {
+                        reps.push([a, b, c, d]);
+                        // size: orderings of the multiset times the sign choices
+                        let v = [a, b, c, d];
+                        let mut perms = 24.0;
+                        let mut run = 1.0;
+                        for k in 1..4 {
+                            if v[k] == v[k - 1] {
+                                run += 1.0;
+                            } else {
+                                perms /= (1..=(run as usize)).product::<usize>() as f64;
+                                run = 1.0;
+                            }
+                        }
+                        perms /= (1..=(run as usize)).product::<usize>() as f64;
+                        let mut sg = 1.0;
+                        for k in 0..4 {
+                            if v[k] != nn - 1 - v[k] {
+                                sg *= 2.0;
+                            }
+                        }
+                        size.push(perms * sg);
+                    }
+                }
+            }
+        }
+        let mut cnt = vec![0.0; nn];
+        for x in 0..nn {
+            for i in 0..r {
+                if n * i <= x && x <= n * i + s - 1 {
+                    cnt[x] += 1.0;
+                }
+            }
+        }
+        // blocks
+        let fb = (r + 1) / 2;
+        let mut brep_keys = Vec::new();
+        for d in 0..fb {
+            for c in 0..=d {
+                for b in 0..=c {
+                    for a in 0..=b {
+                        brep_keys.push([a, b, c, d]);
+                    }
+                }
+            }
+        }
+        let mut mult = vec![0usize; brep_keys.len()];
+        let mut blocks = Vec::new();
+        for i0 in 0..r {
+            for i1 in 0..r {
+                for i2 in 0..r {
+                    for i3 in 0..r {
+                        let idx = [i0, i1, i2, i3];
+                        let mut fold = [0usize; 4];
+                        let mut flip = [false; 4];
+                        for k in 0..4 {
+                            fold[k] = idx[k].min(r - 1 - idx[k]);
+                            flip[k] = idx[k] > r - 1 - idx[k];
+                        }
+                        let mut order = [0usize, 1, 2, 3];
+                        order.sort_by_key(|&k| fold[k]);
+                        let mut pi = [0usize; 4];
+                        for (p, &k) in order.iter().enumerate() {
+                            pi[k] = p;
+                        }
+                        let key = sort4(fold);
+                        let rk = key[0] + c2[key[1]] + c3[key[2]] + c4[key[3]];
+                        // rank equals position in brep_keys (same enumeration order)
+                        let rep = rk;
+                        mult[rep] += 1;
+                        let mut tab = [[0u32; 40]; 4];
+                        for k in 0..4 {
+                            let stride = s.pow((3 - pi[k]) as u32);
+                            for a in 0..s {
+                                let c = if flip[k] { s - 1 - a } else { a };
+                                tab[k][a] = (c * stride) as u32;
+                            }
+                        }
+                        blocks.push(BlockO { rep, idx, tab });
+                    }
+                }
+            }
+        }
+        Orb { n, r, s, nn, d0, c2, c3, c4, reps, size, cnt, blocks, brep_keys, mult }
+    }
+
+    #[inline]
+    fn oid(&self, x: [usize; 4]) -> usize {
+        let nn1 = self.nn - 1;
+        let k = sort4([x[0].min(nn1 - x[0]), x[1].min(nn1 - x[1]), x[2].min(nn1 - x[2]), x[3].min(nn1 - x[3])]);
+        k[0] + self.c2[k[1]] + self.c3[k[2]] + self.c4[k[3]]
+    }
+
+    // blocks that contain the site x, as linear indices into self.blocks
+    fn blocks_containing(&self, x: [usize; 4], out: &mut Vec<usize>) {
+        out.clear();
+        let (n, s, r) = (self.n, self.s, self.r);
+        let mut lo = [0usize; 4];
+        let mut hi = [0usize; 4];
+        for k in 0..4 {
+            // n i <= x <= n i + s - 1  <=>  ceil((x - s + 1)/n) <= i <= floor(x/n)
+            let l = if x[k] + 1 > s { (x[k] + 1 - s + n - 1) / n } else { 0 };
+            lo[k] = l;
+            hi[k] = (x[k] / n).min(r - 1);
+        }
+        for i0 in lo[0]..=hi[0] {
+            for i1 in lo[1]..=hi[1] {
+                for i2 in lo[2]..=hi[2] {
+                    for i3 in lo[3]..=hi[3] {
+                        out.push(((i0 * r + i1) * r + i2) * r + i3);
+                    }
+                }
+            }
+        }
+    }
+
+    fn local_index(&self, bi: usize, x: [usize; 4]) -> usize {
+        let b = &self.blocks[bi];
+        let n = self.n;
+        (b.tab[0][x[0] - n * b.idx[0]] + b.tab[1][x[1] - n * b.idx[1]] + b.tab[2][x[2] - n * b.idx[2]] + b.tab[3][x[3] - n * b.idx[3]]) as usize
+    }
+
+    fn block_contains(&self, bi: usize, x: [usize; 4]) -> bool {
+        let b = &self.blocks[bi];
+        for k in 0..4 {
+            let lo = self.n * b.idx[k];
+            if x[k] < lo || x[k] > lo + self.s - 1 {
+                return false;
+            }
+        }
+        true
+    }
+}
+
+struct Ctx2 {
+    o: Orb,
+    sol: Solver,
+    ys: Vec<Vec<f64>>,
+    z: Vec<f64>,
+}
+
+fn new_ctx2(n: usize, h: usize, r: usize, ml: f64) -> Ctx2 {
+    let cfg = make_cfg_nofull(n, h, r, ml);
+    let o = Orb::new(n, h, r, cfg.0);
+    let sol = Solver::new(n + h, cfg.0, cfg.1);
+    let ys = vec![vec![0.0; sol.n]; o.brep_keys.len()];
+    Ctx2 { o, z: vec![0.0; sol.n], sol, ys }
+}
+
+fn make_cfg_nofull(n: usize, _h: usize, _r: usize, ml: f64) -> (f64, f64) {
+    let d0 = 8.0 + (ml / n as f64) * (ml / n as f64);
+    (d0, d0 - 8.0)
+}
+
+fn op_q2(c: &Ctx2, v: &[f64], out: &mut [f64]) {
+    let o = &c.o;
+    for (id, x) in o.reps.iter().enumerate() {
+        let mut acc = o.d0 * v[id];
+        for k in 0..4 {
+            if x[k] > 0 {
+                let mut y = *x;
+                y[k] -= 1;
+                acc -= v[o.oid(y)];
+            }
+            if x[k] + 1 < o.nn {
+                let mut y = *x;
+                y[k] += 1;
+                acc -= v[o.oid(y)];
+            }
+        }
+        out[id] = acc;
+    }
+}
+
+fn gather2(o: &Orb, v: &[f64], key: [usize; 4], z: &mut [f64]) {
+    let s = o.s;
+    let base = [o.n * key[0], o.n * key[1], o.n * key[2], o.n * key[3]];
+    let mut l = 0usize;
+    for a0 in 0..s {
+        for a1 in 0..s {
+            for a2 in 0..s {
+                for a3 in 0..s {
+                    z[l] = v[o.oid([base[0] + a0, base[1] + a1, base[2] + a2, base[3] + a3])];
+                    l += 1;
+                }
+            }
+        }
+    }
+}
+
+fn op_b2(c: &mut Ctx2, q: &[f64], out: &mut [f64]) {
+    for b in 0..c.o.brep_keys.len() {
+        gather2(&c.o, q, c.o.brep_keys[b], &mut c.z);
+        c.sol.solve(&c.z, &mut c.ys[b]);
+    }
+    let mut bl = Vec::new();
+    for (id, x) in c.o.reps.iter().enumerate() {
+        c.o.blocks_containing(*x, &mut bl);
+        let mut acc = 0.0;
+        for &bi in &bl {
+            acc += c.ys[c.o.blocks[bi].rep][c.o.local_index(bi, *x)];
+        }
+        out[id] = acc;
+    }
+}
+
+fn wsum2(o: &Orb, a: &[f64], b: &[f64]) -> f64 {
+    let mut s = 0.0;
+    for i in 0..a.len() {
+        s += o.size[i] * a[i] * b[i];
+    }
+    s
+}
+
+fn lanczos2(c: &mut Ctx2, start: Vec<f64>, m: usize, tol: f64, max_cycles: usize, verbose: bool) -> LanczosOut {
+    let no = c.o.size.len();
+    let mut cur = start;
+    let mut total = 0usize;
+    let mut last: Option<LanczosOut> = None;
+    let mut qt = vec![0.0; no];
+    let mut qk = vec![0.0; no];
+    for cycle in 0..max_cycles {
+        op_q2(c, &cur, &mut qt);
+        let nrm = wsum2(&c.o, &cur, &qt).sqrt();
+        for v in cur.iter_mut() {
+            *v /= nrm;
+        }
+        let mut ws: Vec<Vec<f64>> = vec![cur.clone()];
+        let mut diag: Vec<f64> = Vec::new();
+        let mut off: Vec<f64> = Vec::new();
+        let mut res = f64::INFINITY;
+        let mut theta = f64::INFINITY;
+        let mut x_best: Vec<f64> = Vec::new();
+        for k in 0..m {
+            op_q2(c, &ws[k], &mut qk);
+            let mut t = vec![0.0; no];
+            op_b2(c, &qk, &mut t);
+            let mut alpha = 0.0;
+            for _pass in 0..2 {
+                op_q2(c, &t, &mut qt);
+                let mut cfs = vec![0.0; k + 1];
+                for j in 0..=k {
+                    cfs[j] = wsum2(&c.o, &ws[j], &qt);
+                }
+                alpha += cfs[k];
+                for j in 0..=k {
+                    for o in 0..no {
+                        t[o] -= cfs[j] * ws[j][o];
+                    }
+                }
+            }
+            diag.push(alpha);
+            op_q2(c, &t, &mut qt);
+            let beta = wsum2(&c.o, &t, &qt).max(0.0).sqrt();
+            let (th, x) = tridiag_smallest(&diag, &off);
+            theta = th;
+            res = beta * x[k].abs();
+            x_best = x;
+            total += 1;
+            if verbose && (k % 20 == 19) {
+                eprintln!("   cycle {} step {} theta {:.15} res {:.3e}", cycle, k + 1, th, res);
+            }
+            if res < tol || beta < 1e-14 || k + 1 == m {
+                break;
+            }
+            off.push(beta);
+            for o in 0..no {
+                t[o] /= beta;
+            }
+            ws.push(t);
+        }
+        let mut rv = vec![0.0; no];
+        for (j, xj) in x_best.iter().enumerate() {
+            for o in 0..no {
+                rv[o] += xj * ws[j][o];
+            }
+        }
+        if verbose {
+            eprintln!(" cycle {} done: theta {:.15} res {:.3e} total steps {}", cycle, theta, res, total);
+        }
+        cur = rv.clone();
+        last = Some(LanczosOut { theta, w: rv, res, steps: total });
+        if res < tol {
+            break;
+        }
+    }
+    last.unwrap()
+}
+
+fn certify2(c: &mut Ctx2, wred: &[f64], floor_rel: f64) -> Cert {
+    let no = c.o.size.len();
+    let s = c.o.s;
+    let n = c.o.n;
+    let mut q = vec![0.0; no];
+    op_q2(c, wred, &mut q);
+    let mut sgn = 0.0;
+    for o in 0..no {
+        sgn += c.o.size[o] * q[o];
+    }
+    let sg = if sgn < 0.0 { -1.0 } else { 1.0 };
+    let mut w = wred.to_vec();
+    let mut cmax = 0.0f64;
+    for o in 0..no {
+        q[o] *= sg;
+        w[o] *= sg;
+        cmax = cmax.max(q[o]);
+    }
+    // Rayleigh quotient with exact residual correction
+    let mut num = 0.0;
+    let mut y = vec![0.0; c.sol.n];
+    let mut qy = vec![0.0; c.sol.n];
+    for b in 0..c.o.brep_keys.len() {
+        gather2(&c.o, &q, c.o.brep_keys[b], &mut c.z);
+        c.sol.solve(&c.z, &mut y);
+        let qy_max = c.sol.apply_q_local(&y, &mut qy);
+        let zy = dot_c(&c.z, &y);
+        let yqy = dot_c(&y, &qy);
+        let mut r2 = 0.0;
+        for l in 0..c.sol.n {
+            let r = c.z[l] - qy[l];
+            r2 += r * r;
+        }
+        let rt = r2.sqrt() + (c.sol.n as f64).sqrt() * 12.0 * U * qy_max;
+        num += c.o.mult[b] as f64 * (2.0 * zy - yqy + 2.0 * rt * rt / c.sol.lam_min);
+    }
+    let mut den = 0.0;
+    for o in 0..no {
+        den += c.o.size[o] * w[o] * q[o];
+    }
+    let ub_ray = (num * (1.0 + 1e-12)) / (den * (1.0 - 1e-12));
+    // positive vector
+    let floor = floor_rel * cmax;
+    let mut nonpos = 0usize;
+    for o in 0..no {
+        if q[o] <= 0.0 {
+            nonpos += 1;
+            q[o] = floor;
+        }
+    }
+    // block solves of c with margins
+    let invn = ((s + 1) * (s + 1)) as f64 / 8.0;
+    let nb = c.o.brep_keys.len();
+    let mut ylo: Vec<Vec<f64>> = Vec::with_capacity(nb);
+    let mut yhi: Vec<Vec<f64>> = Vec::with_capacity(nb);
+    let mut yerr_max = 0.0f64;
+    for b in 0..nb {
+        gather2(&c.o, &q, c.o.brep_keys[b], &mut c.z);
+        c.sol.solve(&c.z, &mut y);
+        let qy_max = c.sol.apply_q_local(&y, &mut qy);
+        let mut rmax = 0.0f64;
+        for l in 0..c.sol.n {
+            rmax = rmax.max((c.z[l] - qy[l]).abs());
+        }
+        let yerr = invn * (rmax + 12.0 * U * qy_max);
+        yerr_max = yerr_max.max(yerr);
+        ylo.push(y.iter().map(|v| (v - yerr).max(0.0)).collect());
+        yhi.push(y.iter().map(|v| v + yerr).collect());
+    }
+    let nn = c.o.nn;
+    let mut lb = f64::INFINITY;
+    let mut ub = f64::NEG_INFINITY;
+    let mut minc_rel = f64::INFINITY;
+    let mut argmin = 0usize;
+    let mut bl = Vec::new();
+    for (id, x) in c.o.reps.iter().enumerate() {
+        let mut slo = 0.0;
+        let mut shi = 0.0;
+        let mut touched = false;
+        for k in 0..4 {
+            for &dir in &[-1i64, 1i64] {
+                let xa = x[k] as i64 + dir;
+                if xa < 0 || xa >= nn as i64 {
+                    continue;
+                }
+                let mut a = *x;
+                a[k] = xa as usize;
+                c.o.blocks_containing(a, &mut bl);
+                for &bi in &bl {
+                    if !c.o.block_contains(bi, *x) {
+                        let li = c.o.local_index(bi, a);
+                        let rp = c.o.blocks[bi].rep;
+                        slo += ylo[rp][li];
+                        shi += yhi[rp][li];
+                        touched = true;
+                    }
+                }
+            }
+        }
+        let m = c.o.cnt[x[0]] * c.o.cnt[x[1]] * c.o.cnt[x[2]] * c.o.cnt[x[3]];
+        let cj = q[id];
+        let rho_lo = m - (shi * (1.0 + 24.0 * U)) / cj * (1.0 + 4.0 * U);
+        let rho_hi = m - (slo * (1.0 - 24.0 * U)) / cj * (1.0 - 4.0 * U);
+        if rho_lo < lb {
+            lb = rho_lo;
+            argmin = id;
+        }
+        if touched {
+            minc_rel = minc_rel.min(cj / cmax);
+            if rho_hi > ub {
+                ub = rho_hi;
+            }
+        }
+    }
+    let _ = n;
+    lb -= 1e-13;
+    ub += 1e-13;
+    Cert { lb, ub_cw: ub, ub_ray, yerr: yerr_max, nonpos, argmin, minc_rel }
+}
+
+fn run_case2(n: usize, h: usize, r: usize, ml: f64, m: usize, tol: f64, cycles: usize, verbose: bool) -> CaseRes {
+    let t0 = Instant::now();
+    let mut c = new_ctx2(n, h, r, ml);
+    let no = c.o.size.len();
+    let start = vec![1.0; no];
+    let lo = lanczos2(&mut c, start, m, tol, cycles, verbose);
+    let cert = certify2(&mut c, &lo.w, 1e-14);
+    CaseRes { ritz: lo.theta, res: lo.res, steps: lo.steps, cert, secs: t0.elapsed().as_secs_f64(), norb: no }
+}
+
+fn plan_bytes2(n: usize, h: usize, r: usize, m: usize) -> f64 {
+    let nn = r * n + h;
+    let f = ((nn + 1) / 2) as f64;
+    let norb = f * (f + 1.0) * (f + 2.0) * (f + 3.0) / 24.0;
+    let s = (n + h) as f64;
+    let fb = ((r + 1) / 2) as f64;
+    let nbrep = fb * (fb + 1.0) * (fb + 2.0) * (fb + 3.0) / 24.0;
+    // basis (m vectors) + ~12 orbit-sized work vectors + block arrays (reps x 3 s^4 x 8) + solver
+    (m as f64 + 12.0) * norb * 8.0 + nbrep * 3.0 * s.powi(4) * 8.0 + 4.0 * s.powi(4) * 8.0 + (r as f64).powi(4) * 400.0 + 2.0e7
+}
+
+fn run_tagged2(tag: &str, r: usize, n: usize, ml: f64, m: usize) {
+    let h = n / 2;
+    let mut m = m;
+    let mut plan = plan_bytes2(n, h, r, m);
+    if plan > 420e6 {
+        m = 40;
+        plan = plan_bytes2(n, h, r, m);
+    }
+    if plan > 420e6 {
+        println!("{}\tr={}\tn={}\th={}\tml={}\tMEMORY-LIMIT\tplanned {:.0} MB", tag, r, n, h, ml, plan / 1e6);
+        return;
+    }
+    let cr = run_case2(n, h, r, ml, m, 1e-12, 14, false);
+    print_case(tag, n, h, r, ml, true, &cr);
+    let thr = threshold(r);
+    if !thr.is_nan() {
+        let ub = cr.cert.ub_cw.min(cr.cert.ub_ray);
+        let v = if cr.cert.lb > thr { "PASS" } else if ub < thr { "FAIL" } else { "INDETERMINATE" };
+        println!("VERDICT\t{}\tr={}\tn={}\tml={}\tthreshold={:.9}\tg_lb={:.9}\tg_ub={:.9}", v, r, n, ml, thr, cr.cert.lb, ub);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
 // Registered modes
 // ---------------------------------------------------------------------------------------------
 // Thresholds of Theorem 4.1 of YM-R552star (exact rationals).
@@ -1483,6 +1993,98 @@ fn crit(r: usize, n: usize) {
     );
 }
 
+
+fn grid2() {
+    println!("# engine 2 repeat of the main grid (cross-check of engine 1)");
+    for &n in &[2usize, 4, 8] {
+        for &ml in &[3.0, 4.0, 5.0, 6.0, 8.0, 9.0] {
+            run_tagged2("MAIN2", 6, n, ml, 150);
+        }
+    }
+    for &r in &[7usize, 8] {
+        for &n in &[2usize, 4] {
+            for &ml in &[2.0, 3.0, 4.0, 5.0, 6.0] {
+                run_tagged2("MAIN2", r, n, ml, 150);
+            }
+        }
+    }
+    for &r in &[6usize, 7, 8] {
+        for &n in &[2usize, 4] {
+            run_tagged2("ZERO2", r, n, 0.0, 150);
+        }
+    }
+    run_tagged2("ZERO2", 6, 8, 0.0, 150);
+}
+
+fn ext2() {
+    println!("# E4: r = 6, n = 12 and 16; r = 7, 8, n = 8 and 12 (engine 2)");
+    for &ml in &[4.0, 5.0, 3.0, 6.0, 8.0, 9.0] {
+        run_tagged2("EXT3", 6, 12, ml, 100);
+    }
+    for &r in &[7usize, 8] {
+        for &ml in &[3.0, 2.0, 4.0, 5.0, 6.0] {
+            run_tagged2("EXT3", r, 8, ml, 100);
+        }
+    }
+    for &r in &[7usize, 8] {
+        for &ml in &[3.0, 2.0, 4.0, 5.0, 6.0] {
+            run_tagged2("EXT3", r, 12, ml, 100);
+        }
+    }
+    for &ml in &[4.0, 5.0, 3.0, 6.0, 8.0, 9.0] {
+        run_tagged2("EXT3", 6, 16, ml, 100);
+    }
+    for &r in &[6usize, 7, 8] {
+        for &n in &[6usize, 8, 12] {
+            if !(r == 6 && n == 8) && !(r == 6 && n == 6) {
+                run_tagged2("ZERO3", r, n, 0.0, 100);
+            }
+        }
+    }
+    run_tagged2("ZERO3", 6, 12, 0.0, 100);
+    run_tagged2("ZERO3", 6, 16, 0.0, 100);
+    println!("# E5: mesh study at small r (m l = 0 and 4), n up to 24");
+    for &r in &[2usize, 3, 4] {
+        for &n in &[12usize, 16, 24] {
+            for &ml in &[4.0, 0.0] {
+                run_tagged2("EXT4", r, n, ml, 100);
+            }
+        }
+    }
+}
+
+// smallest ml (to 0.005) with certified g_lb > threshold, engine 2
+fn crit2(r: usize, n: usize) {
+    let h = n / 2;
+    let thr = threshold(r);
+    let f = |ml: f64| -> (f64, f64) {
+        let cr = run_case2(n, h, r, ml, 100, 1e-12, 14, false);
+        (cr.cert.lb, cr.cert.ub_cw.min(cr.cert.ub_ray))
+    };
+    let (mut lo, mut hi) = (0.0f64, 16.0f64);
+    let (lb_lo, _) = f(lo);
+    let (lb_hi, _) = f(hi);
+    if !(lb_lo <= thr && lb_hi > thr) {
+        println!("CRIT\tr={}\tn={}\tendpoints do not bracket: g_lb(0)={:.6} g_lb(16)={:.6}", r, n, lb_lo, lb_hi);
+        return;
+    }
+    while hi - lo > 0.005 {
+        let mid = 0.5 * (lo + hi);
+        let (lb, _) = f(mid);
+        if lb > thr {
+            hi = mid;
+        } else {
+            lo = mid;
+        }
+    }
+    let (lbh, ubh) = f(hi);
+    let (lbl, ubl) = f(lo);
+    println!(
+        "CRIT\tr={}\tn={}\tthreshold={:.9}\tml_pass_lb={:.4} (g_lb {:.9}, g_ub {:.9})\tml_below={:.4} (g_lb {:.9}, g_ub {:.9})",
+        r, n, thr, hi, lbh, ubh, lo, lbl, ubl
+    );
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let cmd = if args.len() > 1 { args[1].as_str() } else { "" };
@@ -1492,8 +2094,31 @@ fn main() {
             println!("{}", if ok { "SELFTEST PASS" } else { "SELFTEST FAIL" });
         }
         "--controls" => controls(),
+        "--case2" => {
+            let r: usize = args[2].parse().unwrap();
+            let n: usize = args[3].parse().unwrap();
+            let ml: f64 = args[4].parse().unwrap();
+            let m: usize = if args.len() > 5 { args[5].parse().unwrap() } else { 150 };
+            let cr = run_case2(n, n / 2, r, ml, m, 1e-12, 10, std::env::var("G6_VERBOSE").is_ok());
+            print_case("CASE2", n, n / 2, r, ml, true, &cr);
+        }
+        "--tag2" => {
+            // --tag2 TAG r n ml [m]
+            let r: usize = args[3].parse().unwrap();
+            let n: usize = args[4].parse().unwrap();
+            let ml: f64 = args[5].parse().unwrap();
+            let m: usize = if args.len() > 6 { args[6].parse().unwrap() } else { 150 };
+            run_tagged2(&args[2], r, n, ml, m);
+        }
         "--sector" => sector(),
         "--grid" => grid(),
+        "--grid2" => grid2(),
+        "--ext2" => ext2(),
+        "--crit2" => {
+            let r: usize = args[2].parse().unwrap();
+            let n: usize = args[3].parse().unwrap();
+            crit2(r, n);
+        }
         "--ext" => ext(),
         "--crit" => {
             let r: usize = args[2].parse().unwrap();

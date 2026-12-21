@@ -1,0 +1,6 @@
+
+thread 'main' (1060724) panicked at Rust/exact-transfer/examples/ym_r552g6_cubes.rs:34:5:
+assertion failed: s <= 16
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Command exited with non-zero status 101
+ext: 256.97 s, maxrss 355440 KB

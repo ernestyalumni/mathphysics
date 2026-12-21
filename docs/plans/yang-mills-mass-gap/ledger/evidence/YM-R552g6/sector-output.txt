@@ -1,0 +1,21 @@
+SECTOR	r=2	n=2	h=1	ml=0	mode=sym	N=5	orbits=15	ritz=0.710505002086	res=3.45e-36	steps=15	g_lb=0.710505002075	g_ub_cw=0.710505002093	g_ub_ray=0.710505002088	width=1.24e-11	yerr=2.4e-15	minc=7.9e-3	nonpos=41	time=0.0s
+SECTOR	r=2	n=2	h=1	ml=0	mode=full	N=5	orbits=625	ritz=0.710505002086	res=7.32e-13	steps=51	g_lb=0.710505002031	g_ub_cw=0.710505002163	g_ub_ray=0.710505002088	width=5.68e-11	yerr=2.3e-15	minc=7.9e-3	nonpos=39	time=0.0s
+CHECK	PASS	sector r=2 n=2 ml=0: sym ritz 0.710505002086 full ritz 0.710505002086 diff 0.00e0; full ritz >= sym CW lower bound 0.710505002075
+SECTOR	r=2	n=2	h=1	ml=4	mode=sym	N=5	orbits=15	ritz=0.952457574330	res=3.44e-34	steps=15	g_lb=0.952457574193	g_ub_cw=0.952457574469	g_ub_ray=0.952457574332	width=1.39e-10	yerr=2.5e-15	minc=2.6e-4	nonpos=8	time=0.0s
+SECTOR	r=2	n=2	h=1	ml=4	mode=full	N=5	orbits=625	ritz=0.952457574330	res=9.83e-13	steps=75	g_lb=0.952457573975	g_ub_cw=0.952457574666	g_ub_ray=0.952457574332	width=3.57e-10	yerr=3.3e-15	minc=2.6e-4	nonpos=33	time=0.0s
+CHECK	PASS	sector r=2 n=2 ml=4: sym ritz 0.952457574330 full ritz 0.952457574330 diff 2.22e-16; full ritz >= sym CW lower bound 0.952457574193
+SECTOR	r=3	n=2	h=1	ml=0	mode=sym	N=7	orbits=35	ritz=0.517406597124	res=7.96e-13	steps=30	g_lb=0.517406597116	g_ub_cw=0.517406597144	g_ub_ray=0.517406597125	width=9.74e-12	yerr=1.9e-15	minc=5.5e-3	nonpos=184	time=0.0s
+SECTOR	r=3	n=2	h=1	ml=0	mode=full	N=7	orbits=2401	ritz=0.517406597124	res=9.96e-13	steps=73	g_lb=0.517406596875	g_ub_cw=0.517406597369	g_ub_ray=0.517406597125	width=2.50e-10	yerr=1.8e-15	minc=5.5e-3	nonpos=135	time=0.1s
+CHECK	PASS	sector r=3 n=2 ml=0: sym ritz 0.517406597124 full ritz 0.517406597124 diff -2.22e-16; full ritz >= sym CW lower bound 0.517406597116
+SECTOR	r=3	n=2	h=1	ml=4	mode=sym	N=7	orbits=35	ritz=0.935943598714	res=4.49e-14	steps=34	g_lb=0.935943598550	g_ub_cw=0.935943598881	g_ub_ray=0.935943598716	width=1.66e-10	yerr=2.9e-15	minc=1.6e-4	nonpos=176	time=0.0s
+SECTOR	r=3	n=2	h=1	ml=4	mode=full	N=7	orbits=2401	ritz=0.935943598714	res=6.52e-13	steps=132	g_lb=0.935943597399	g_ub_cw=0.935943599818	g_ub_ray=0.935943598716	width=1.32e-9	yerr=2.2e-15	minc=1.6e-4	nonpos=129	time=0.2s
+CHECK	PASS	sector r=3 n=2 ml=4: sym ritz 0.935943598714 full ritz 0.935943598714 diff -6.66e-16; full ritz >= sym CW lower bound 0.935943598550
+SECTOR	r=4	n=2	h=1	ml=4	mode=sym	N=9	orbits=70	ritz=0.928362671593	res=6.21e-14	steps=62	g_lb=0.928362671391	g_ub_cw=0.928362671751	g_ub_ray=0.928362671595	width=2.04e-10	yerr=1.4e-15	minc=1.4e-4	nonpos=200	time=0.0s
+SECTOR	r=4	n=2	h=1	ml=4	mode=full	N=9	orbits=6561	ritz=0.928362671593	res=5.80e-13	steps=172	g_lb=0.928362669321	g_ub_cw=0.928362673722	g_ub_ray=0.928362671595	width=2.27e-9	yerr=1.6e-15	minc=1.4e-4	nonpos=252	time=0.6s
+CHECK	PASS	sector r=4 n=2 ml=4: sym ritz 0.928362671593 full ritz 0.928362671593 diff -4.44e-16; full ritz >= sym CW lower bound 0.928362671391
+SECTOR	r=3	n=4	h=2	ml=4	mode=sym	N=14	orbits=210	ritz=0.927312106929	res=7.39e-13	steps=68	g_lb=0.927312106475	g_ub_cw=0.927312107818	g_ub_ray=0.927312106931	width=4.56e-10	yerr=3.2e-15	minc=6.2e-4	nonpos=6024	time=0.1s
+SECTOR	r=3	n=4	h=2	ml=4	mode=full	N=14	orbits=38416	ritz=0.927312106929	res=9.88e-13	steps=160	g_lb=0.927312106162	g_ub_cw=0.927312108083	g_ub_ray=0.927312106931	width=7.69e-10	yerr=3.5e-15	minc=6.2e-4	nonpos=5139	time=3.9s
+CHECK	PASS	sector r=3 n=4 ml=4: sym ritz 0.927312106929 full ritz 0.927312106929 diff -2.22e-16; full ritz >= sym CW lower bound 0.927312106475
+SECTOR	r=3	n=4	h=2	ml=0	mode=sym	N=14	orbits=210	ritz=0.440484879339	res=2.11e-13	steps=44	g_lb=0.440484879285	g_ub_cw=0.440484879386	g_ub_ray=0.440484879340	width=5.46e-11	yerr=2.9e-15	minc=1.9e-3	nonpos=5512	time=0.1s
+SECTOR	r=3	n=4	h=2	ml=0	mode=full	N=14	orbits=38416	ritz=0.440484879339	res=8.49e-13	steps=79	g_lb=0.440484879046	g_ub_cw=0.440484879659	g_ub_ray=0.440484879340	width=2.94e-10	yerr=3.0e-15	minc=1.9e-3	nonpos=5035	time=1.6s
+CHECK	PASS	sector r=3 n=4 ml=0: sym ritz 0.440484879339 full ritz 0.440484879339 diff -3.33e-15; full ritz >= sym CW lower bound 0.440484879285

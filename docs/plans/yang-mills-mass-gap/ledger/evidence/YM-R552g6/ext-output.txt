@@ -1,0 +1,48 @@
+# E1: n = 6 for the main grid
+EXT1	r=6	n=6	h=3	ml=3	mode=sym	N=39	orbits=8855	ritz=0.785672250223	res=9.32e-13	steps=102	g_lb=0.785672248382	g_ub_cw=0.785672251226	g_ub_ray=0.785672250225	width=1.84e-9	yerr=1.5e-15	minc=8.2e-5	nonpos=287956	time=4.9s
+VERDICT	FAIL	r=6	n=6	ml=3	threshold=0.866020083	g_lb=0.785672248	g_ub=0.785672250
+EXT1	r=6	n=6	h=3	ml=4	mode=sym	N=39	orbits=8855	ritz=0.899666779450	res=3.46e-13	steps=135	g_lb=0.899666777934	g_ub_cw=0.899666780703	g_ub_ray=0.899666779451	width=1.52e-9	yerr=1.4e-15	minc=7.6e-5	nonpos=287271	time=6.3s
+VERDICT	PASS	r=6	n=6	ml=4	threshold=0.866020083	g_lb=0.899666778	g_ub=0.899666779
+EXT1	r=6	n=6	h=3	ml=5	mode=sym	N=39	orbits=8855	ritz=0.950079541462	res=8.40e-13	steps=166	g_lb=0.950079533519	g_ub_cw=0.950079549557	g_ub_ray=0.950079541464	width=7.94e-9	yerr=1.2e-15	minc=6.0e-5	nonpos=621441	time=7.6s
+VERDICT	PASS	r=6	n=6	ml=5	threshold=0.866020083	g_lb=0.950079534	g_ub=0.950079541
+EXT1	r=6	n=6	h=3	ml=6	mode=sym	N=39	orbits=8855	ritz=0.973528149521	res=7.50e-13	steps=193	g_lb=0.973528139150	g_ub_cw=0.973528157232	g_ub_ray=0.973528149523	width=1.04e-8	yerr=1.0e-15	minc=4.1e-5	nonpos=252585	time=8.9s
+VERDICT	PASS	r=6	n=6	ml=6	threshold=0.866020083	g_lb=0.973528139	g_ub=0.973528150
+EXT1	r=6	n=6	h=3	ml=8	mode=sym	N=39	orbits=8855	ritz=0.991482932592	res=7.21e-13	steps=244	g_lb=0.991482880768	g_ub_cw=0.991483032559	g_ub_ray=0.991482932594	width=5.18e-8	yerr=9.1e-16	minc=1.1e-5	nonpos=334128	time=11.2s
+VERDICT	PASS	r=6	n=6	ml=8	threshold=0.866020083	g_lb=0.991482881	g_ub=0.991482933
+EXT1	r=6	n=6	h=3	ml=9	mode=sym	N=39	orbits=8855	ritz=0.994921077804	res=9.51e-13	steps=250	g_lb=0.994920931272	g_ub_cw=0.994921176945	g_ub_ray=0.994921077806	width=1.47e-7	yerr=8.9e-16	minc=4.3e-6	nonpos=471774	time=11.6s
+VERDICT	PASS	r=6	n=6	ml=9	threshold=0.866020083	g_lb=0.994920931	g_ub=0.994921078
+EXT1	r=7	n=6	h=3	ml=2	mode=sym	N=45	orbits=14950	ritz=0.543925070288	res=6.90e-13	steps=81	g_lb=0.543925067590	g_ub_cw=0.543925073436	g_ub_ray=0.543925070289	width=2.70e-9	yerr=1.1e-15	minc=3.2e-5	nonpos=137446	time=7.5s
+VERDICT	FAIL	r=7	n=6	ml=2	threshold=0.719473558	g_lb=0.543925068	g_ub=0.543925070
+EXT1	r=7	n=6	h=3	ml=3	mode=sym	N=45	orbits=14950	ritz=0.779389791976	res=7.65e-13	steps=109	g_lb=0.779389790503	g_ub_cw=0.779389793686	g_ub_ray=0.779389791978	width=1.47e-9	yerr=1.3e-15	minc=4.9e-5	nonpos=597970	time=9.8s
+VERDICT	PASS	r=7	n=6	ml=3	threshold=0.719473558	g_lb=0.779389791	g_ub=0.779389792
+EXT1	r=7	n=6	h=3	ml=4	mode=sym	N=45	orbits=14950	ritz=0.897741084364	res=7.91e-13	steps=152	g_lb=0.897741080913	g_ub_cw=0.897741090170	g_ub_ray=0.897741084366	width=3.45e-9	yerr=1.1e-15	minc=5.0e-5	nonpos=723082	time=14.4s
+VERDICT	PASS	r=7	n=6	ml=4	threshold=0.719473558	g_lb=0.897741081	g_ub=0.897741084
+EXT1	r=7	n=6	h=3	ml=5	mode=sym	N=45	orbits=14950	ritz=0.949465843771	res=5.39e-13	steps=196	g_lb=0.949465840287	g_ub_cw=0.949465846672	g_ub_ray=0.949465843772	width=3.49e-9	yerr=9.3e-16	minc=4.2e-5	nonpos=505140	time=17.8s
+VERDICT	PASS	r=7	n=6	ml=5	threshold=0.719473558	g_lb=0.949465840	g_ub=0.949465844
+EXT1	r=7	n=6	h=3	ml=6	mode=sym	N=45	orbits=14950	ritz=0.973298185315	res=7.28e-13	steps=239	g_lb=0.973298159549	g_ub_cw=0.973298202083	g_ub_ray=0.973298185317	width=2.58e-8	yerr=7.7e-16	minc=3.0e-5	nonpos=786274	time=21.9s
+VERDICT	PASS	r=7	n=6	ml=6	threshold=0.719473558	g_lb=0.973298160	g_ub=0.973298185
+EXT1	r=8	n=6	h=3	ml=2	mode=sym	N=51	orbits=23751	ritz=0.532558436903	res=8.92e-13	steps=86	g_lb=0.532558430254	g_ub_cw=0.532558440848	g_ub_ray=0.532558436904	width=6.65e-9	yerr=7.7e-16	minc=1.9e-5	nonpos=1489044	time=12.0s
+VERDICT	FAIL	r=8	n=6	ml=2	threshold=0.605145935	g_lb=0.532558430	g_ub=0.532558437
+EXT1	r=8	n=6	h=3	ml=3	mode=sym	N=51	orbits=23751	ritz=0.774937418791	res=8.77e-13	steps=119	g_lb=0.774937414393	g_ub_cw=0.774937422073	g_ub_ray=0.774937418792	width=4.40e-9	yerr=9.8e-16	minc=3.0e-5	nonpos=432905	time=16.4s
+VERDICT	PASS	r=8	n=6	ml=3	threshold=0.605145935	g_lb=0.774937414	g_ub=0.774937419
+EXT1	r=8	n=6	h=3	ml=4	mode=sym	N=51	orbits=23751	ritz=0.896371901377	res=4.80e-13	steps=167	g_lb=0.896371898967	g_ub_cw=0.896371903424	g_ub_ray=0.896371901379	width=2.41e-9	yerr=8.9e-16	minc=3.3e-5	nonpos=1035815	time=22.9s
+VERDICT	PASS	r=8	n=6	ml=4	threshold=0.605145935	g_lb=0.896371899	g_ub=0.896371901
+EXT1	r=8	n=6	h=3	ml=5	mode=sym	N=51	orbits=23751	ritz=0.949032612519	res=5.00e-13	steps=217	g_lb=0.949032607864	g_ub_cw=0.949032617094	g_ub_ray=0.949032612521	width=4.66e-9	yerr=7.5e-16	minc=3.0e-5	nonpos=996827	time=29.2s
+VERDICT	PASS	r=8	n=6	ml=5	threshold=0.605145935	g_lb=0.949032608	g_ub=0.949032613
+EXT1	r=8	n=6	h=3	ml=6	mode=sym	N=51	orbits=23751	ritz=0.973138159000	res=9.76e-13	steps=266	g_lb=0.973138145518	g_ub_cw=0.973138184955	g_ub_ray=0.973138159002	width=1.35e-8	yerr=6.6e-16	minc=2.2e-5	nonpos=1511045	time=36.3s
+VERDICT	PASS	r=8	n=6	ml=6	threshold=0.605145935	g_lb=0.973138146	g_ub=0.973138159
+EXT1	r=6	n=6	h=3	ml=0	mode=sym	N=39	orbits=8855	ritz=0.143462792493	res=7.61e-13	steps=56	g_lb=0.143462790263	g_ub_cw=0.143462795689	g_ub_ray=0.143462792494	width=2.23e-9	yerr=6.8e-16	minc=4.8e-5	nonpos=401994	time=2.8s
+VERDICT	FAIL	r=6	n=6	ml=0	threshold=0.866020083	g_lb=0.143462790	g_ub=0.143462792
+EXT1	r=7	n=6	h=3	ml=0	mode=sym	N=45	orbits=14950	ritz=0.110284086667	res=8.70e-13	steps=60	g_lb=0.110284068915	g_ub_cw=0.110284090172	g_ub_ray=0.110284086667	width=1.78e-8	yerr=4.8e-16	minc=2.8e-5	nonpos=514871	time=5.6s
+VERDICT	FAIL	r=7	n=6	ml=0	threshold=0.719473558	g_lb=0.110284069	g_ub=0.110284087
+EXT1	r=8	n=6	h=3	ml=0	mode=sym	N=51	orbits=23751	ritz=0.087256662726	res=4.17e-13	steps=65	g_lb=0.087256649905	g_ub_cw=0.087256669256	g_ub_ray=0.087256662727	width=1.28e-8	yerr=3.2e-16	minc=1.7e-5	nonpos=942136	time=9.0s
+VERDICT	FAIL	r=8	n=6	ml=0	threshold=0.605145935	g_lb=0.087256650	g_ub=0.087256663
+# E2: mesh study of the cube gate at ml = 4 and ml = 0, small r
+EXT2	r=2	n=2	h=1	ml=0	mode=sym	N=5	orbits=15	ritz=0.710505002086	res=3.45e-36	steps=15	g_lb=0.710505002075	g_ub_cw=0.710505002093	g_ub_ray=0.710505002088	width=1.24e-11	yerr=2.4e-15	minc=7.9e-3	nonpos=41	time=0.0s
+EXT2	r=2	n=2	h=1	ml=4	mode=sym	N=5	orbits=15	ritz=0.952457574330	res=3.44e-34	steps=15	g_lb=0.952457574193	g_ub_cw=0.952457574469	g_ub_ray=0.952457574332	width=1.39e-10	yerr=2.5e-15	minc=2.6e-4	nonpos=8	time=0.0s
+EXT2	r=2	n=4	h=2	ml=0	mode=sym	N=10	orbits=70	ritz=0.652386275601	res=1.48e-13	steps=27	g_lb=0.652386275565	g_ub_cw=0.652386275634	g_ub_ray=0.652386275602	width=3.67e-11	yerr=4.3e-15	minc=5.2e-3	nonpos=2210	time=0.0s
+EXT2	r=2	n=4	h=2	ml=4	mode=sym	N=10	orbits=70	ritz=0.941147530420	res=4.96e-14	steps=32	g_lb=0.941147530137	g_ub_cw=0.941147530660	g_ub_ray=0.941147530422	width=2.85e-10	yerr=4.7e-15	minc=8.2e-4	nonpos=2798	time=0.0s
+EXT2	r=2	n=6	h=3	ml=0	mode=sym	N=15	orbits=330	ritz=0.618487299127	res=7.85e-13	steps=35	g_lb=0.618487298793	g_ub_cw=0.618487299316	g_ub_ray=0.618487299128	width=3.36e-10	yerr=6.2e-15	minc=1.7e-3	nonpos=14100	time=0.1s
+EXT2	r=2	n=6	h=3	ml=4	mode=sym	N=15	orbits=330	ritz=0.930341479312	res=4.57e-13	steps=48	g_lb=0.930341478717	g_ub_cw=0.930341480010	g_ub_ray=0.930341479314	width=5.98e-10	yerr=6.5e-15	minc=5.6e-4	nonpos=17428	time=0.1s
+EXT2	r=2	n=8	h=4	ml=0	mode=sym	N=20	orbits=715	ritz=0.597379605575	res=5.30e-13	steps=35	g_lb=0.597379604952	g_ub_cw=0.597379606107	g_ub_ray=0.597379605576	width=6.25e-10	yerr=8.9e-15	minc=6.4e-4	nonpos=48378	time=0.2s
+EXT2	r=2	n=8	h=4	ml=4	mode=sym	N=20	orbits=715	ritz=0.921671067817	res=6.28e-13	steps=47	g_lb=0.921671066272	g_ub_cw=0.921671069131	g_ub_ray=0.921671067819	width=1.55e-9	yerr=1.1e-14	minc=3.5e-4	nonpos=15552	time=0.2s

@@ -1,0 +1,14 @@
+PASS	rho n=2 h=1 mu2=0 a=[2, 1, 1, 1] c=0 a1=1	closed 0.082523577564 dense 0.082523577564 diff -2.78e-17
+PASS	rho n=2 h=1 mu2=1 a=[2, 1, 1, 1] c=0 a1=1	closed 0.048467300075 dense 0.048467300075 diff -1.73e-16
+PASS	rho n=2 h=1 mu2=4 a=[3, 1, 1, 1] c=0 a1=1	closed 0.017191574620 dense 0.017191574620 diff 3.47e-18
+PASS	rho n=2 h=1 mu2=4 a=[3, 1, 1, 1] c=0 a1=2	closed 0.017191574620 dense 0.017191574620 diff -3.47e-17
+PASS	rho n=2 h=1 mu2=0.25 a=[1, 2, 1, 1] c=1 a1=1	closed 0.071129175203 dense 0.071129175203 diff -2.22e-16
+PASS	rho n=4 h=2 mu2=0.25 a=[2, 1, 1, 1] c=0 a1=1	closed 0.069360338951 dense 0.069360338951 diff -1.69e-15
+PASS	rho n=3 h=1 mu2=0.5 a=[2, 1, 1, 1] c=0 a1=1	closed 0.089196338478 dense 0.089196338478 diff -4.30e-16
+PASS	rho n=2 h=1 mu2=2.25 a=[1, 1, 3, 1] c=2 a1=2	closed 0.029348152588 dense 0.029348152588 diff -9.02e-17
+PASS	block solve residual (s=3)	max residual 5.33e-15
+PASS	dense g r=2 n=2 ml=0 mode=sym	dense 0.710505002086 bracket [0.710505002075, 0.710505002088] ritz 0.710505002086
+PASS	dense g r=2 n=2 ml=0 mode=full	dense 0.710505002086 bracket [0.710505002075, 0.710505002088] ritz 0.710505002086
+PASS	dense g r=2 n=2 ml=4 mode=sym	dense 0.952457574330 bracket [0.952457574193, 0.952457574332] ritz 0.952457574330
+PASS	dense g r=2 n=2 ml=4 mode=full	dense 0.952457574330 bracket [0.952457574160, 0.952457574332] ritz 0.952457574330
+SELFTEST PASS

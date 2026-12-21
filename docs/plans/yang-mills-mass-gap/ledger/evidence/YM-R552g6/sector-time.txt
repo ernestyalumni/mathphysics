@@ -1,0 +1,1 @@
+sector: 6.52 s, maxrss 98396 KB
