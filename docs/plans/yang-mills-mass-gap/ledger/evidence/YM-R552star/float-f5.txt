@@ -1,0 +1,15 @@
+F5: maximal correlation across a split, pinned vector fields (links at base sites)
+  Maxwell         T 4 M [2, 2, 2] overlap [1, 1] links 125: bound 0.266667  actual 0.153921  below the bound
+  Proca mu^2 = 1  T 4 M [2, 2, 2] overlap [1, 1] links 128: bound 0.208333  actual 0.074575  below the bound
+  Maxwell         T 4 M [2, 2, 2] overlap [1, 2] links 125: bound 0.069007  actual 0.034235  below the bound
+  Proca mu^2 = 1  T 4 M [2, 2, 2] overlap [1, 2] links 128: bound 0.042563  actual 0.013250  below the bound
+  Maxwell         T 5 M [2, 2, 2] overlap [2, 2] links 156: bound 0.267261  actual 0.155680  below the bound
+  Proca mu^2 = 1  T 5 M [2, 2, 2] overlap [2, 2] links 160: bound 0.208514  actual 0.075370  below the bound
+  Maxwell         T 5 M [2, 2, 1] overlap [2, 2] links 80: bound 0.267261  actual 0.121962  below the bound
+  Proca mu^2 = 1  T 5 M [2, 2, 1] overlap [2, 2] links 80: bound 0.208514  actual 0.068457  below the bound
+  Maxwell         T 5 M [3, 3, 1] overlap [2, 2] links 180: bound 0.352260  actual 0.189232  below the bound
+  Proca mu^2 = 1  T 5 M [3, 3, 1] overlap [2, 2] links 180: bound 0.254807  actual 0.088918  below the bound
+  Maxwell         T 5 M [3, 3, 2] overlap [2, 2] links 344: bound 0.352260  actual 0.211026  below the bound
+  Proca mu^2 = 1  T 5 M [3, 3, 2] overlap [2, 2] links 360: bound 0.254807  actual 0.092388  below the bound
+  Maxwell         T 5 M [3, 3, 3] overlap [2, 2] links 508: bound 0.352260  actual 0.263596  below the bound
+  Proca mu^2 = 1  T 5 M [3, 3, 3] overlap [2, 2] links 540: bound 0.254807  actual 0.102493  below the bound

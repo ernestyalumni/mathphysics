@@ -1,0 +1,11 @@
+E5: maximal correlation across a split, pinned vector fields (links at base sites)
+  Maxwell         T 4 M [2, 2, 1] overlap [1, 1] links 64: bound 0.266667  rho <= 267/1000: VALID
+  Proca mu^2 = 1  T 4 M [2, 2, 1] overlap [1, 1] links 64: bound 0.208333  rho <= 209/1000: VALID
+  Maxwell         T 4 M [2, 2, 1] overlap [1, 2] links 64: bound 0.069007  rho <= 70/1000: VALID
+  Proca mu^2 = 1  T 4 M [2, 2, 1] overlap [1, 2] links 64: bound 0.042563  rho <= 43/1000: VALID
+  Maxwell         T 5 M [2, 2, 1] overlap [2, 2] links 80: bound 0.267261  rho <= 268/1000: VALID
+  Proca mu^2 = 1  T 5 M [2, 2, 1] overlap [2, 2] links 80: bound 0.208514  rho <= 209/1000: VALID
+  Maxwell         T 4 M [2, 2, 2] overlap [1, 1] links 125: bound 0.266667  rho <= 267/1000: VALID
+  Proca mu^2 = 1  T 4 M [2, 2, 2] overlap [1, 1] links 128: bound 0.208333  rho <= 209/1000: VALID
+  Maxwell         T 4 M [2, 2, 2] overlap [1, 2] links 125: bound 0.069007  rho <= 70/1000: VALID
+  Proca mu^2 = 1  T 4 M [2, 2, 2] overlap [1, 2] links 128: bound 0.042563  rho <= 43/1000: VALID
