@@ -11,6 +11,7 @@
 //!   --identity      cross-check of the certificates on test vectors by direct sums (double precision, no verdict)
 //!   --e3              the polynomial inequality for boxes with smallest side 2
 //!   --e4              gamma of the axis adversary for every subset of {0,1}^4
+//!   --e5, --f5       split angles of pinned Maxwell and Proca fields against the bound of addendum 4 (exact, float)
 
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap};
@@ -1024,6 +1025,191 @@ fn gamma_points(points: &[[i32; 4]]) -> Option<Rat> {
     Some(Rat::int(m as i64).div(&quadratic.mul(&Rat::int(16))))
 }
 
+// ---------------------------------------------------------------------------------------------
+// E5: split angles of the pinned lattice Maxwell and Proca fields
+// ---------------------------------------------------------------------------------------------
+
+/// Links (base site, direction) of [0, T) x M that are kept after fixing the gauge in each time slice, and the
+/// integer matrix d^T d + mass on them. Links with base site outside the box are pinned to zero.
+fn vector_field(t: i64, l: [i64; 3], mass: i64) -> (Vec<([i64; 4], usize)>, Vec<Vec<i64>>) {
+    let side = [t, l[0], l[1], l[2]];
+    let inside = |x: &[i64; 4]| (0..4).all(|m| x[m] >= 0 && x[m] < side[m]);
+    let mut links = Vec::new();
+    for a in 0..side[0] {
+        for b in 0..side[1] {
+            for c in 0..side[2] {
+                for d in 0..side[3] {
+                    for mu in 0..4 {
+                        // a vertex is free if all its coordinates are at least one; its link from below in
+                        // direction 1 is set to zero (Maxwell only)
+                        let fixed = mass == 0 && mu == 1 && a >= 1 && b + 1 < side[1] && c >= 1 && d >= 1;
+                        if !fixed {
+                            links.push(([a, b, c, d], mu));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let index: HashMap<([i64; 4], usize), usize> = links.iter().cloned().enumerate().map(|(i, k)| (k, i)).collect();
+    let mut k = vec![vec![0i64; links.len()]; links.len()];
+    for (i, row) in k.iter_mut().enumerate() {
+        row[i] = mass;
+    }
+    for a in -1..side[0] {
+        for b in -1..side[1] {
+            for c in -1..side[2] {
+                for d in -1..side[3] {
+                    let x = [a, b, c, d];
+                    for mu in 0..4 {
+                        for nu in mu + 1..4 {
+                            let mut plus_mu = x;
+                            plus_mu[mu] += 1;
+                            let mut plus_nu = x;
+                            plus_nu[nu] += 1;
+                            let edges = [(x, mu, 1), (plus_mu, nu, 1), (plus_nu, mu, -1), (x, nu, -1)];
+                            let present: Vec<(usize, i64)> = edges
+                                .iter()
+                                .filter(|(y, _, _)| inside(y))
+                                .filter_map(|(y, m, s)| index.get(&(*y, *m)).map(|i| (*i, *s)))
+                                .collect();
+                            for (i, s) in &present {
+                                for (j, r) in &present {
+                                    k[*i][*j] += s * r;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    (links, k)
+}
+
+/// q E(y, w, x) - (q - p) (E(y, w1, 0) + E(0, w2, x)) in the order w, w1, w2, y, x, where Y, W, X are the links
+/// with t < a, a <= t <= b, t > b. The maximal correlation of Y and X is at most p/q exactly when the last
+/// |Y| + |X| pivots are nonnegative (the first |W| are positive and the next 2|W| negative).
+fn split_matrix(links: &[([i64; 4], usize)], k: &[Vec<i64>], a: i64, b: i64, p: i64, q: i64) -> (usize, Vec<Vec<i64>>) {
+    let pick = |f: &dyn Fn(i64) -> bool| -> Vec<usize> { (0..links.len()).filter(|i| f(links[*i].0[0])).collect() };
+    let y = pick(&|t| t < a);
+    let w = pick(&|t| t >= a && t <= b);
+    let x = pick(&|t| t > b);
+    // (link, copy): copy 0 for w, 1 for w1, 2 for w2; y belongs to copies 0 and 1, x to copies 0 and 2
+    let mut order: Vec<(usize, Vec<usize>)> = Vec::new();
+    for c in 0..3 {
+        order.extend(w.iter().map(|i| (*i, vec![c])));
+    }
+    order.extend(y.iter().map(|i| (*i, vec![0, 1])));
+    order.extend(x.iter().map(|i| (*i, vec![0, 2])));
+    let factor = [q, p - q, p - q];
+    let matrix = order
+        .iter()
+        .map(|(i, u)| {
+            order
+                .iter()
+                .map(|(j, v)| (0..3).filter(|c| u.contains(c) && v.contains(c)).map(|c| factor[c] * k[*i][*j]).sum())
+                .collect()
+        })
+        .collect();
+    (w.len(), matrix)
+}
+
+fn expected_sign(row: usize, w: usize) -> i32 {
+    if row >= w && row < 3 * w {
+        -1
+    } else {
+        1
+    }
+}
+
+fn split_holds_exactly(w: usize, matrix: &[Vec<i64>]) -> bool {
+    let n = matrix.len();
+    let mut b: Vec<Vec<Int>> = matrix.iter().map(|r| r.iter().map(|x| Int::new(*x)).collect()).collect();
+    let mut previous = Int::new(1);
+    for k in 0..n {
+        if b[k][k].signum() * previous.signum() != expected_sign(k, w) {
+            return false;
+        }
+        let pivot = b[k][k].clone();
+        for i in k + 1..n {
+            for j in i..n {
+                let t = b[i][j].mul(&pivot).sub(&b[k][i].mul(&b[k][j]));
+                b[i][j] = t.exact_div(&previous);
+            }
+        }
+        previous = pivot;
+    }
+    true
+}
+
+fn split_holds_float(w: usize, matrix: &[Vec<i64>]) -> bool {
+    let n = matrix.len();
+    let mut b: Vec<Vec<f64>> = matrix.iter().map(|r| r.iter().map(|x| *x as f64).collect()).collect();
+    for k in 0..n {
+        if b[k][k] * expected_sign(k, w) as f64 <= 1e-9 {
+            return false;
+        }
+        for i in k + 1..n {
+            let f = b[k][i] / b[k][k];
+            if f != 0.0 {
+                for j in i..n {
+                    let s = b[k][j];
+                    b[i][j] -= f * s;
+                }
+            }
+        }
+    }
+    true
+}
+
+/// The bound of addendum 4 on rho, from lambda, S = a + 1, S' = T - b - 1 and h.
+fn split_bound(lambda: f64, t: i64, a: i64, b: i64) -> f64 {
+    let c = 1.0 + lambda / 2.0;
+    let kappa = (c + (c * c - 1.0).sqrt()).ln();
+    let h = b - a + 1;
+    let (s, u) = (a + 1, t - b - 1);
+    let sh = |j: i64| (kappa * j as f64).sinh();
+    (sh(s) * sh(u) / (sh(s + h) * sh(u + h))).sqrt()
+}
+
+fn run_e5(floating: bool) {
+    println!("{}: maximal correlation across a split, pinned vector fields (links at base sites)", if floating { "F5" } else { "E5" });
+    let cases: Vec<(i64, [i64; 3], i64, i64)> = if floating {
+        vec![(4, [2, 2, 2], 1, 1), (4, [2, 2, 2], 1, 2), (5, [2, 2, 2], 2, 2), (5, [2, 2, 1], 2, 2), (5, [3, 3, 1], 2, 2), (5, [3, 3, 2], 2, 2), (5, [3, 3, 3], 2, 2)]
+    } else {
+        vec![(4, [2, 2, 1], 1, 1), (4, [2, 2, 1], 1, 2), (5, [2, 2, 1], 2, 2), (4, [2, 2, 2], 1, 1), (4, [2, 2, 2], 1, 2)]
+    };
+    for (t, l, a, b) in cases {
+        for mass in [0i64, 1] {
+            let mut e: Vec<f64> = l.iter().map(|x| 2.0 - 2.0 * (std::f64::consts::PI / (*x as f64 + 1.0)).cos()).collect();
+            e.sort_by(|x, y| x.partial_cmp(y).unwrap());
+            let bound = split_bound(mass as f64 + e[0] + e[1], t, a, b);
+            let (links, k) = vector_field(t, l, mass);
+            let q = 1000;
+            let name = if mass == 0 { "Maxwell" } else { "Proca mu^2 = 1" };
+            print!("  {:15} T {} M {:?} overlap [{}, {}] links {}: bound {:.6}", name, t, l, a, b, links.len(), bound);
+            if floating {
+                let (mut low, mut high) = (0i64, 1_000_000i64);
+                while high - low > 1 {
+                    let mid = (low + high) / 2;
+                    let (w, m) = split_matrix(&links, &k, a, b, mid, 1_000_000);
+                    if split_holds_float(w, &m) {
+                        high = mid;
+                    } else {
+                        low = mid;
+                    }
+                }
+                println!("  actual {:.6}  {}", high as f64 / 1e6, if (high as f64 / 1e6) <= bound + 2e-6 { "below the bound" } else { "ABOVE THE BOUND" });
+            } else {
+                let p = (bound * q as f64 - 1e-9).ceil() as i64;
+                let (w, m) = split_matrix(&links, &k, a, b, p, q);
+                println!("  rho <= {}/{}: {}", p, q, if split_holds_exactly(w, &m) { "VALID" } else { "NOT SHOWN" });
+            }
+        }
+    }
+}
+
 fn selftest() {
     // (a b + r) divided by b returns a and r; decimal output against i128
     let mut x: u64 = 0x9e37_79b9_7f4a_7c15;
@@ -1077,6 +1263,8 @@ fn main() {
         Some("--identity") => certificates().iter().for_each(identity_check),
         Some("--e3") => run_e3(),
         Some("--e4") => run_e4(),
-        _ => eprintln!("modes: --selftest | --e1 | --e2 | --identity | --e3 | --e4"),
+        Some("--e5") => run_e5(false),
+        Some("--f5") => run_e5(true),
+        _ => eprintln!("modes: --selftest | --e1 | --e2 | --identity | --e3 | --e4 | --e5 | --f5"),
     }
 }
