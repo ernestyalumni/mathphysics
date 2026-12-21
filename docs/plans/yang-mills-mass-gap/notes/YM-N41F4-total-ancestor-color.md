@@ -89,7 +89,27 @@ Equality follows because every integer total color contributes exactly one zero-
 
 For a CUDA implementation, first transform open-H ancestor rows by the complete coefficient-dual map for the three local colors and the total-color coupling. Process only the terms feeding m=0, using magnetic-weight addition to reject the others. Keep output-chord and shared-frame functions of each surviving row unchanged. The ordinary pair contraction then needs only the multiplicity square for each common total R. PH's independent output projection commutes with this linear ancestor transformation. The five raw matrices can be contracted by the already validated modular axis operations restricted to these rows, with independently certified denominators/numerator bounds and admissible primes. Apply the invariant metric reconstruction (3) before or within the product of ancestor matrix coefficients and final singlet map. The resulting invariant Fourier coefficient list remains the same length as in F2; no intermediate full N_K-by-N_K matrix is necessary.
 
-## 4. Prospective regression gates
+## 4. Direct projection of the central-weight products
+
+One can avoid even the explicit reconstruction (3) in the product-to-singlet map. Let \(\mathscr P\) Haar-average the common conjugation action on the coefficient tensor. In an orthonormal magnetic basis the projector onto the singlet in \(V_R\otimes V_R\) is the rank-one projector with normalized vector \((2R+1)^{-1/2}\sum_m(-1)^{R-m}e_m\otimes e_{-m}\). Hence its matrix entry at the pair \((0,0)\) of ordinary magnetic weights is exactly \(1/(2R+1)\). This entry is unchanged by the diagonal rescalings to rational magnetic bases (each weight space of one irreducible is one-dimensional); it is also independent of the choice of singlet normalization. The projection acts as identity on the multiplicity tensor. Thus the invariant coefficient tensor is precisely
+
+\[
+ C=\mathscr P\left[\sum_{R,\mu,\nu}
+   (2R+1) C_{R,0,\mu;R,0,\nu}\,
+      e_{R,0,\mu}\otimes e_{R,0,\nu}\right].             \tag{5}
+\]
+
+The multiplication of the corresponding ancestor functions into a quadratic polynomial is equivariant under common conjugation. It commutes with their respective Haar-invariant projections. If \(X_{R,0,\mu}\) are the exact center-weight ancestor functions, therefore the desired invariant row moment polynomial is obtained by taking its existing product-and-singlet extraction on
+
+\[
+ \sum_{R,\mu,\nu}(2R+1) C_{R,0,\mu;R,0,\nu}
+             X_{R,0,\mu}(x) X_{R,0,\nu}(x),
+\]
+with no reconstruction of the other magnetic pairs. The factor \(2R+1\) is essential. For example, in a spin-one Cartesian basis the conjugation average of a single component square is one third of the invariant sum of squares. This is an exact consequence of the full Haar projection, which must still be implemented with the correct coefficient-side dual. It does not justify using a Euclidean metric in the nonorthonormal rational basis.
+
+A useful regression is to compute the same polynomial independently by (3) and (5) at cap one, then compare with the old F2 coefficients. This also checks the diagonal entry of the coefficient-side Haar projector directly. The same formula can be used to build a sparse linear map from the reduced same-color pair entries to the complete list of invariant Fourier coefficients.
+
+## 5. Prospective regression gates
 
 Before any physical higher-cap use, independently derive the exact total-color transformation and its dual from the previously checked E0 binomial maps. Verify complete representation dimensions by (2) and direct enumeration of irreducible tensor dimensions, the nonzero central singlet component, and the finite invariant coefficients after conjugating a noncentral test rotation. Use both an invariant pair fixture and a noninvariant coefficient with a vanishing evaluated polynomial (for example an antisymmetric tensor), to distinguish the stronger statement (1) from mere evaluated polynomial invariance. Mutating the coefficient metric or treating position A=0 as magnetic zero must change a chosen control.
 
