@@ -133,7 +133,7 @@ def signed_Q(target,threshold,raw,mean,pairs,partners,signs):
     for i,a in mu.items():
         for j,b in mu.items(): B[i,j]+=mean_factor*a*b
     B[0,0]+=margin
-    return [[(signs[i]*B.get((partners[i],j),0)+signs[j]*B.get((i,partners[j]),0))/2
+    return [[(signs[i]*B.get((partners[i],j),F(0))+signs[j]*B.get((i,partners[j]),F(0)))/2
              for j in range(len(raw))] for i in range(len(raw))]
 
 
