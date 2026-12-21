@@ -138,3 +138,20 @@ subgraph and electric Haar law are mandatory controls.
 Freeze the fixture rows, spin cap, arithmetic representation,
 schema, machine and independent reader before any execution.
 There is no GPU reservation from this design alone.
+
+### C1. Single-corner interface sufficient targets
+
+As an alternative to the complete two-corner row test, first
+enclose e0(x) and t(x) of N41 section 6a on a single open
+three-face corner. For each fixed input x, compute the
+mean mbar, independent-g second moment, and same-g
+second moment by the two-replica contraction. The target
+is **both** uniform e0<=1/25 and t<=1/25, with signs
+and omitted rim tail charged before forming ratios.
+By (14) this implies the connected two-corner e<1/8.
+A direct enclosure of the cross-corner residual norm
+from its signed covariance product can replace t if
+both separately uniform bounds are too strong. No
+claim that these targets pass is made. The fixed
+e0 value .035 seen in earlier numerical rows cannot
+supply either certified supremum.

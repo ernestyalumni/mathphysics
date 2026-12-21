@@ -600,6 +600,77 @@ over g before squaring. They do not give this stronger
 uniform conditional b. The exact two-replica formula (11)
 avoids requiring that uniform b.
 
+### 6a. A sufficient single-corner interface test
+
+The full two-corner sign can also be reduced to two uniform
+quantities for one open corner, maintaining the shared-frame
+correlation as a controlled error. For C=A or B let
+
+    Hbar_C = E_g H_C(g), mbar_C = E_lambda Hbar_C,
+    pbar_C = Hbar_C/mbar_C,
+    f_C(g) = (H_C(g)-Hbar_C)/mbar_C,
+
+where the row x_C is fixed and each function is in
+L2(lambda_C). Then E_lambda pbar_C=1, and E_g f_C(g)=0
+as a vector in that Hilbert space. Define
+
+    e0_C = ||pbar_C-1||^2,
+    t_C  = E_g ||f_C(g)||^2.
+
+The former is the open-frame row ratio averaged over the
+shared radial frame. The latter measures the residual
+dependence on that actual common frame. From (10),
+
+    D_open/(mbar_A mbar_B)
+         = pbar_A tensor pbar_B + R,
+    R = E_g f_A(g) tensor f_B(g).
+
+Thus ||R|| <= sqrt(t_A t_B) by Minkowski and Cauchy--Schwarz
+over the common frame. The same upper bounds its mean
+and the norm after centering. The product of the two
+normalized marginal functions has centered squared norm
+(1+e0_A)(1+e0_B)-1 under the product magnetic measure.
+The subsequent common conjugation in (10) preserves the
+mean and contracts the centered L2 norm. Consequently,
+if T=sqrt(t_A t_B)<1, the actual full row coefficient
+is bounded by
+
+    e <= [ (sqrt((1+e0_A)(1+e0_B)-1)+T)/(1-T) ]^2.       (14)
+
+In particular the two simultaneous **uniform** bounds
+
+    e0_C <= 1/25,  t_C <= 1/25
+
+suffice for e<1/8. Indeed the product's centered norm
+is sqrt(51/625)<2/7, since 51*49<4*625. The quotient
+in (14) is then less than ((2/7)+(1/25))/(24/25)=19/56,
+whose square 361/3136 is less than 1/8.
+Equation (14) controls the genuinely connected graph,
+including the missing rectangle and relative rotation.
+Its premises are presently unproved. The open-frame
+samples in the N38ja Opus audit suggest that the e0_C
+target may be reasonable, but a sampled lower bound on a
+supremum supplies no uniform upper on e0_C or on t_C.
+
+The interface quantity has a convenient exact variance
+identity,
+
+    t_C = [E_g T_C(g,g)-E_(g,g') T_C(g,g')]/mbar_C^2.
+
+Both terms use the three-rim corner contraction. They
+differ only in whether the same shared frame or two
+independent shared frames are used. Keeping their signed
+difference before interval evaluation is important. If
+the separate t_C test proves too costly, the full
+cross-corner residual satisfies the exact norm identity
+
+    ||R||^2 =
+       E_(g,g') <f_A(g),f_A(g')> <f_B(g),f_B(g')>,
+
+so the actual shared-frame coupling can be bounded
+without the Cauchy--Schwarz product in (14). Neither
+criterion involves the unknown infinite-volume spectrum.
+
 ### 7. Rim cutoff and one-link tensor inputs for (11)
 
 Expand the rim kernel in characters as p(u)=sum_(n>=0)
