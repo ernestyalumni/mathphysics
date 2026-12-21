@@ -199,3 +199,35 @@ boxes warrants it, each independent leaf evaluation can be
 batched on a GPU with a proved fixed-point endpoint and integer
 overflow bound; GPU arithmetic replay does not replace the
 independent-family check.
+
+## Stage A primary conversion
+
+The exact source at 91340c3e4 and stage-A registration at
+597171271 preceded acquisition; the other-family reconstruction
+checker was separately frozen by the coordinating PI before output.
+The registered command
+
+    python3 -B convert.py N38E_DIRECTORY OUTPUT_CSV
+
+completed in less than one second on a single bounded niced desktop
+CPU, exit status zero. The exact summary is:
+
+    states 47 Cartesian terms 1838 invariant terms 349
+    all exact Cartesian reconstruction checks passed
+
+All weighted degrees, state and Cartesian keys, input digests,
+candidate-span solves and final unrestricted Cartesian polynomial
+equalities passed the primary checker. The complete output is
+`ledger/evidence/YM-N38j/invariant-features.csv`, SHA-256
+`777ab980542e324ef884b38153ac63fd4d8943e75642f0e74d461281f5ae936b`.
+The 349 entries are exact rational coefficients. This is a
+5.27-fold reduction in the number of raw feature terms, prior
+to constructing the degree-four signed row polynomial and making
+any norm or triple-square substitutions. The independent family
+checker must verify all dictionary reconstructions; it need not
+choose the same representation. All CPU resources were released.
+
+Stage B has no source or data at this point. A much shorter
+feature dictionary is useful preparation for that signed interval
+contraction, while positivity on the full isotropic invariant
+domain remains unresolved.

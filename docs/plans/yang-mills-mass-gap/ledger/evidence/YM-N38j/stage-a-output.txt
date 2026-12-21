@@ -1,0 +1,3 @@
+states 47 Cartesian terms 1838 invariant terms 349
+all exact Cartesian reconstruction checks passed
+exit=0
