@@ -153,3 +153,16 @@ integer dot products on values including 2^513 and -2^449.
 All four entries must agree before the other controls. The affine
 formula, signed polynomial inputs and resource caps are unchanged.
 This is an environment dependency fix before any execution.
+
+Shared pre-execution fixture for the separately implemented homogeneous
+FLINT root converter: exact sparse polynomial coefficients
+(0,0,0,0,0,0)=5/7; (8,0,0,0,0,0)=-3/5;
+(1,3,5,2,1,5)=2/11; (4,2,1,4,2,2)=13/17;
+(0,0,8,0,8,0)=-2; (2,0,0,1,1,2)=3; (7,0,4,0,0,7)=-19/23.
+Roots 0 and 7, all 66,825 exact controls in lex product order.
+Emit SHA-256 of canonical rational strings, one per line, with no
+raw scale factor; expect byte-identical normalized hashes from the
+independent affine and primary homogeneous paths. Also test combined
+u=.074 using M=1,Z=2 and other moments zero, expecting a negative
+companion upper at the lower root vertex, and M=Z=1 expecting strict
+positive lower Bernstein coefficients on root 0. No physical data.

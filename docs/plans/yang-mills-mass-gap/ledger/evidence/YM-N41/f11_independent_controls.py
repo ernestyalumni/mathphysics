@@ -1,12 +1,14 @@
 """Prospective nonphysical F11 controls, run only after source freeze."""
 from fractions import Fraction as F
+from hashlib import sha256
 from math import factorial, lcm, prod
 
 from f11_native_flint import fmpz_mat
 
 from f11_independent_certificate import (
     DEGREE, GROUPS, ZERO, barycentric_indices, chart_atomic, evaluate, integer_tensor,
-    mapped_controls, root_layouts, split, verify_controls,
+    mapped_controls, root_layouts, split, verify_controls, scaled_integer,
+    BUDGETS, I_ZERO, MOMENTS, signed_upper, cleared_power_polynomials, signed_lower, in_root,
 )
 
 
@@ -71,7 +73,37 @@ def main():
         expected=-1 if i in (0,2) else 1
         if evaluate(plus[i],point)*expected !=evaluate(minus[i],point):
             raise ValueError("wrong stereographic scalar orientation")
-    print("PASS 4 FLINT scalar products, 3 affine evaluations, constant signs, and 7 orientation checks")
+    shared = {(0,0,0,0,0,0):F(5,7), (8,0,0,0,0,0):F(-3,5),
+              (1,3,5,2,1,5):F(2,11), (4,2,1,4,2,2):F(13,17),
+              (0,0,8,0,8,0):F(-2), (2,0,0,1,1,2):F(3),
+              (7,0,4,0,0,7):F(-19,23)}
+    scale, coefficients = scaled_integer(shared)
+    n1,n2,n3=map(lambda d:len(barycentric_indices(d)), GROUPS)
+    for root in (0,7):
+        values, factor = mapped_controls(root_layouts()[root],integer_tensor(coefficients))
+        digest = sha256()
+        for i in range(n1):
+            for j in range(n2):
+                for k in range(n3):
+                    value = F(values[k,i*n2+j],scale*factor)
+                    digest.update((str(value)+"\n").encode("ascii"))
+        print(f"shared {root} {n1*n2*n3} {digest.hexdigest()}")
+    raw = {name: {} for name in MOMENTS}
+    raw["M"] = {I_ZERO:F(1)}
+    raw["Z"] = {I_ZERO:F(2)}
+    # A known point of root 0, namely its lower vertex.
+    witness = tuple(x for group in root_layouts()[0] for x in group[0])
+    target = BUDGETS["combined"]["u"]
+    if not in_root(root_layouts()[0], witness):
+        raise ValueError("synthetic root vertex rejected")
+    upper = signed_upper(raw,"+++","u",target,witness)
+    if upper >= 0:
+        raise ValueError("known-negative directed upper witness not detected")
+    raw["Z"] = {I_ZERO:F(1)}
+    scale,poly = signed_lower(cleared_power_polynomials(raw,"+++"),"u",target)
+    if verify_controls(root_layouts()[0],integer_tensor(poly),scale) <= 0:
+        raise ValueError("known-positive directed lower control failed")
+    print("PASS 4 FLINT scalar products, 3 affine evaluations, 2 shared control arrays, constant signs, 7 orientation checks, combined lower/upper signs")
 
 
 if __name__=="__main__":
