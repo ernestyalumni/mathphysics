@@ -232,8 +232,10 @@ def controls():
     assert col-crossed == 4*alpha1**12 + F(4, 3)*alpha1**12*alpha2**2
     col_mutant = row(1, (I, I), "temporal", "haar", True)[4]
     crossed_mutant = row(1, (I, J), "temporal", "haar", True)[4]
-    assert col_mutant == crossed_mutant
-    assert (col_mutant, crossed_mutant) != (col, crossed)
+    # Separate rotations retain the common scalar-frame correlation.
+    assert crossed_mutant == 1
+    assert col_mutant - crossed_mutant == alpha1**12 * (1-alpha2)**2
+    assert col_mutant - crossed_mutant != col - crossed
     for _, temporal, magnetic in REGIMES:
         for fixture, active in FIXTURES:
             assert all(dot(x, x) == 1 for x in active)
