@@ -1,0 +1,1 @@
+Synthetic endpoint, chart, Bernstein, subdivision, and malformed replay controls passed.
