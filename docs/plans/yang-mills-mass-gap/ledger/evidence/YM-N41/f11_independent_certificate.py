@@ -512,7 +512,7 @@ def integer(x, name):
 
 
 def root_record(path, raw, chart, budget, target, root_id, vertices, polynomial,
-                node_limit, depth_limit):
+                node_limit, depth_limit, blossom=None):
     record = read_json(path)
     t = BUDGETS[budget][target]
     require((record["budget"],record["target"],record["chart"],record["root"])
@@ -524,6 +524,8 @@ def root_record(path, raw, chart, budget, target, root_id, vertices, polynomial,
     counts = {"P":0, "U":0, "split":0, "depth":0}
     minimum = None
     coefficient_scale, power_tensor = polynomial
+    check_leaf = (blossom.checker(vertices, power_tensor, coefficient_scale) if blossom
+                  else lambda cell: verify_controls(cell, power_tensor, coefficient_scale))
 
     def walk(index, cell, depth):
         nonlocal minimum
@@ -532,7 +534,7 @@ def root_record(path, raw, chart, budget, target, root_id, vertices, polynomial,
         token = tokens[index]
         if token == "P":
             counts["P"] += 1
-            result = verify_controls(cell,power_tensor,coefficient_scale)
+            result = check_leaf(cell)
             minimum = result if minimum is None else min(result,minimum)
             return index+1
         if token == "U":
@@ -571,7 +573,7 @@ def root_record(path, raw, chart, budget, target, root_id, vertices, polynomial,
             "upper_witness":None if witness_value is None else str(witness_value)}
 
 
-def check_directory(directory, raw, invariant_keys_, fourier_sha):
+def check_directory(directory, raw, invariant_keys_, fourier_sha, blossom=None):
     manifest=read_json(directory/"manifest.json")
     chart=manifest["chart"]
     require(chart in CHARTS,"invalid chart")
@@ -608,7 +610,7 @@ def check_directory(directory, raw, invariant_keys_, fourier_sha):
             for i,vertices in enumerate(layout):
                 name=f"root-{budget}-{target}-{chart}-{i:02}.json"
                 roots.append(root_record(directory/name,raw,chart,budget,target,
-                            i,vertices,(scale,tensor),64,10))
+                            i,vertices,(scale,tensor),64,10,blossom))
             states={r["status"] for r in roots}
             status="FAIL" if "FAIL" in states else ("PASS" if states=={"PASS"} else "UNRESOLVED")
             chart_statuses[budget][target]=status
@@ -617,13 +619,13 @@ def check_directory(directory, raw, invariant_keys_, fourier_sha):
     return chart, results
 
 
-def run(fourier,conversion,heldout,certificate_dirs):
+def run(fourier,conversion,heldout,certificate_dirs,blossom=None):
     raw, invariant=load_fourier(fourier,conversion)
     check_heldout(raw,heldout)
     sha=digest(fourier)
     result={}
     for directory in certificate_dirs:
-        chart, outcomes=check_directory(directory,raw,invariant,sha)
+        chart, outcomes=check_directory(directory,raw,invariant,sha,blossom)
         previous=result.setdefault(chart,{})
         require(not set(previous).intersection(outcomes),"duplicate chart/budget/target")
         previous.update(outcomes)
@@ -649,8 +651,13 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     parser.add_argument("--heldout-moments",type=Path,required=True)
     parser.add_argument("certificate_dirs",type=Path,nargs="+")
+    parser.add_argument("--blossom-library", type=Path)
     args=parser.parse_args()
-    result=run(args.fourier,args.conversion,args.heldout_moments,args.certificate_dirs)
+    blossom = None
+    if args.blossom_library:
+        from f11_blossom import Blossom
+        blossom = Blossom(args.blossom_library)
+    result=run(args.fourier,args.conversion,args.heldout_moments,args.certificate_dirs,blossom)
     with args.output.open("x") as stream:
         json.dump(result,stream,indent=2,sort_keys=True)
         stream.write("\n")
