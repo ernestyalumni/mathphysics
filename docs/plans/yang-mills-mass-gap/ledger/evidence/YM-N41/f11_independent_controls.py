@@ -1,14 +1,15 @@
 """Prospective nonphysical F11 controls, run only after source freeze."""
 from fractions import Fraction as F
 from hashlib import sha256
-from math import factorial, lcm, prod
+from math import comb, factorial, lcm, prod
+from itertools import product
 
 from f11_native_flint import fmpz_mat
 
 from f11_independent_certificate import (
     DEGREE, GROUPS, ZERO, barycentric_indices, chart_atomic, evaluate, integer_tensor,
     mapped_controls, root_layouts, split, verify_controls, scaled_integer,
-    BUDGETS, I_ZERO, MOMENTS, signed_upper, cleared_power_polynomials, signed_lower, in_root,
+    BUDGETS, EPSILON, I_ZERO, MOMENTS, signed_upper, cleared_power_polynomials, signed_lower, in_root,
 )
 
 
@@ -99,9 +100,15 @@ def main():
     upper = signed_upper(raw,"+++","u",target,witness)
     if upper >= 0:
         raise ValueError("known-negative directed upper witness not detected")
-    raw["Z"] = {I_ZERO:F(1)}
+    # On chart +++, (1+a_i)/2=1/D_i. Choose Z so the cleared
+    # directed lower polynomial is exactly 1, not merely pointwise positive.
+    raw["Z"] = {(a,b,c,0,0,0,0):-F(comb(4,a)*comb(4,b)*comb(4,c),2**12)
+                for a,b,c in product(range(5),repeat=3)}
+    raw["Z"][I_ZERO] += (1+target)*(1-EPSILON)**2-EPSILON
     scale,poly = signed_lower(cleared_power_polynomials(raw,"+++"),"u",target)
-    if verify_controls(root_layouts()[0],integer_tensor(poly),scale) <= 0:
+    if poly != {ZERO:scale}:
+        raise ValueError("known-constant cleared numerator identity failed")
+    if verify_controls(root_layouts()[0],integer_tensor(poly),scale) != 1:
         raise ValueError("known-positive directed lower control failed")
     print("PASS 4 FLINT scalar products, 3 affine evaluations, 2 shared control arrays, constant signs, 7 orientation checks, combined lower/upper signs")
 

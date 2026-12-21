@@ -166,3 +166,22 @@ independent affine and primary homogeneous paths. Also test combined
 u=.074 using M=1,Z=2 and other moments zero, expecting a negative
 companion upper at the lower root vertex, and M=Z=1 expecting strict
 positive lower Bernstein coefficients on root 0. No physical data.
+
+First control run at 5ddf6ebef exited 1, after both shared hashes and
+all preceding controls succeeded (6.26 s, peak RSS 44,676 KiB).
+The final test incorrectly predicted that a positive rational
+constant M=Z=1 would have strictly positive degree-eight
+controls after multiplication by the three positive fourth-power
+denominators on a coarse simplex. A Bernstein certificate is
+sufficient, and a positive polynomial can have a negative
+coefficient before subdivision. The exact validator correctly
+refused that fixture. Preserve its original failure. For a
+separate corrected test use M=1 and
+Z=(1+.074)(1-epsilon)^2-epsilon-product_i((1+a_i)/2)^4.
+On chart +++, (1+a_i)/2=1/D_i. Therefore the cleared lower signed
+polynomial is the constant 1 identically, with every degree-eight
+control exactly 1. Predict the explicit power identity and controls
+both pass. The independent verifier and all other fixtures are
+unchanged. Re-run only under a new resource sample/claim with the
+same 120 s/512 MiB limit. This correction is to the synthetic test
+prediction, not the proof algorithm or the physical targets.
