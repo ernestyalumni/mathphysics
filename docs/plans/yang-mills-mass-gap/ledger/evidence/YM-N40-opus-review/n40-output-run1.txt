@@ -1,0 +1,22 @@
+incidence L 3 row X [temporal,coarse,interior] from X [2, 12, 56] from G [4, 0, 32] from S [0, 0, 32]
+incidence L 3 row G [temporal,coarse,interior] from X [12, 0, 96] from G [6, 0, 36] from S [0, 0, 48]
+incidence L 3 row S [temporal,coarse,interior] from X [0, 0, 32] from G [0, 0, 16] from S [0, 0, 12]
+incidence L 4 row X [temporal,coarse,interior] from X [2, 12, 56] from G [4, 0, 32] from S [0, 0, 32]
+incidence L 4 row G [temporal,coarse,interior] from X [12, 0, 96] from G [6, 0, 36] from S [0, 0, 48]
+incidence L 4 row S [temporal,coarse,interior] from X [0, 0, 32] from G [0, 0, 16] from S [0, 0, 12]
+incidence L 5 row X [temporal,coarse,interior] from X [2, 12, 56] from G [4, 0, 32] from S [0, 0, 32]
+incidence L 5 row G [temporal,coarse,interior] from X [12, 0, 96] from G [6, 0, 36] from S [0, 0, 48]
+incidence L 5 row S [temporal,coarse,interior] from X [0, 0, 32] from G [0, 0, 16] from S [0, 0, 12]
+exp6_partial_sum_exceeds_400 true
+eps_general 0.010056501
+window_267 rows 0.529890 0.575248 0.464419 pass true
+smallest_integer_equal_blocks 266 smallest_integer_blocks_up_to_2d 532
+stride_ten eps 0.003914848 rows 0.577318784 0.576807872 0.558000000 pass true
+smallest_integer_stride_ten 2000
+bessel_ratio_minus_half_numerator -0.012424
+sup_beta_product 1/1602 minimal_g0_squared 160.10
+z2_lift_identity_pairs 48 exact true
+influence rho 0.5 a 0.3333333333333333 violations 0 largest_ratio_to_charge 1.000000 at (11, 13)
+influence rho 0.2 a 0.05 violations 0 largest_ratio_to_charge 1.000000 at (10, 8)
+pinned_ring cases 57600 violations 180 tightest_fixed_frames 0.999994 tightest_free_frames 0.000183 largest_top_over_alpha2 3259.745948
+six_link average_identity true norm_full 64/64 norm_projection 64/256 norm_residual 192/256

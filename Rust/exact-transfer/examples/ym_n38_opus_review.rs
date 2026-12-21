@@ -494,6 +494,66 @@ fn z2_corner() {
     );
 }
 
+/// Added after run 1. The conditional row of the pinned ring equals D(u,.) F lambda / norm with
+/// F = integral D(.,z) pi(dz) and lambda proportional to h^2; the same with lambda replaced by h.
+fn row_identity() {
+    let (mut rows, mut right, mut wrong) = (0, 0.0f64, 0.0f64);
+    let mut profile_excess = f64::NEG_INFINITY;
+    for r in [3, 7, 12, 16, 19] {
+        let rho = r as f64 / 20.0;
+        for a in [-0.9f64, -0.4, 0.3, 0.8] {
+            let mut d = [[0.0; 8]; 8];
+            let mut t = [[0.0; 8]; 8];
+            let h: Vec<f64> =
+                (0..8).map(|y| (0..3).map(|i| 1.0 + a * sign(y, 1 << i)).product::<f64>().sqrt()).collect();
+            for x in 0..8 {
+                for y in 0..8 {
+                    d[x][y] = (0..8usize)
+                        .map(|m| rho.powi([0, 4, 6, 6][m.count_ones() as usize]) * sign(x ^ y, m))
+                        .sum();
+                    t[x][y] = h[x] * d[x][y] * h[y];
+                }
+            }
+            let mass: f64 = h.iter().map(|v| v * v).sum();
+            let lambda: Vec<f64> = h.iter().map(|v| v * v / mass).collect();
+            let mu: Vec<f64> = (0..8).map(|x| (0..8).map(|y| d[x][y] * lambda[y]).sum()).collect();
+            let e = (0..8)
+                .map(|x| (0..8).map(|y| d[x][y] * d[x][y] * lambda[y]).sum::<f64>() / (mu[x] * mu[x]) - 1.0)
+                .fold(0.0, f64::max);
+            let mut arc = t; // return arc of `back` steps, by direct multiplication
+            for back in 1..=4 {
+                if back > 1 {
+                    arc = matmul(&arc, &t);
+                }
+                for b in 0..8 {
+                    // F(y) = return / h(y), a positive mixture of D(.,z)
+                    let f: Vec<f64> = (0..8).map(|y| arc[y][b] / h[y]).collect();
+                    let norm: f64 = (0..8).map(|y| f[y] * lambda[y]).sum();
+                    let distance: f64 =
+                        (0..8).map(|y| (f[y] / norm - 1.0).powi(2) * lambda[y]).sum::<f64>();
+                    profile_excess = profile_excess.max(distance - e);
+                    for u in 0..8 {
+                        let actual: Vec<f64> = (0..8).map(|y| t[u][y] * arc[y][b]).collect();
+                        let two: Vec<f64> = (0..8).map(|y| d[u][y] * f[y] * h[y] * h[y]).collect();
+                        let one: Vec<f64> = (0..8).map(|y| d[u][y] * f[y] * h[y]).collect();
+                        let distance = |p: &[f64], q: &[f64]| {
+                            let (sp, sq): (f64, f64) = (p.iter().sum(), q.iter().sum());
+                            p.iter().zip(q).map(|(x, y)| (x / sp - y / sq).abs()).sum::<f64>() / 2.0
+                        };
+                        right = right.max(distance(&actual, &two));
+                        wrong = wrong.max(distance(&actual, &one));
+                        rows += 1;
+                    }
+                }
+            }
+        }
+    }
+    println!(
+        "row_identity rows {} two_half_weights_defect {:.2e} one_half_weight_defect {:.6} max_profile_distance2_minus_e {:.3e}",
+        rows, right, wrong, profile_excess
+    );
+}
+
 fn main() {
     println!("spanning_trees {}", spanning_trees().len());
     let (z_lo, z_hi) = series(0);
@@ -548,6 +608,7 @@ fn main() {
         println!("central_row_means s {:.4} mu(+) {:.9} mu(-) {:.9}", s, even + odd, even - odd);
     }
     z2_corner();
+    row_identity();
     let mut previous: Option<(f64, f64)> = None;
     for b in [1.0f64, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0] {
         let (same, opposite) = position_space(b, 20);

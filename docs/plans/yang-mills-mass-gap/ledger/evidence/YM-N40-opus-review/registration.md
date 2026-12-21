@@ -28,6 +28,24 @@ They are not measurements of the four-dimensional theory.
 | V | The e to v criterion on the exact Z2 three-face corner ring, all pins, several arcs, 19 temporal and 39 spatial couplings | floating point, 10^-12 | No violation when v < 1. Replacing the double half-weight by a single one gives violations, so the test can detect that error. |
 | VI | -log(D(+,-)/D(+,+)) for temporal couplings 1 to 7 | quadrature | Local slope tends to 3, up to a logarithmic correction. |
 
+## Correction and supplement after run 1, registered before run 2
+
+Run 1 is kept in `n40-output-run1.txt` and `n38-output-run1.txt`.
+
+- Program 1, part V reported 180 violations. All of them came from the eigenvalue test with free
+  frames; none came from the oscillation inequality. The true eigenvalue there is of order
+  rho^16 <= 10^-16, below round-off, and the power iteration returned to the constant mode with
+  eigenvalue one. This is a defect of the program. Run 2 subtracts the constant mode in the kernel.
+  Prediction: no violation.
+- Program 2, part V: the single-half-weight control gave no violation, against the prediction. The
+  slack of the criterion hides that error, so the control has no detecting power. Run 2 adds a direct
+  identity test: the pinned conditional row equals D(u,.) F lambda / norm with lambda proportional to
+  the square of the half-weight, and F lies within sqrt(e) of one. Prediction: defect below 10^-12 with
+  two half-weights, a visible defect with one.
+- Program 2, part I: the envelopes differ from the YM-N38b and N38d printouts by exactly the difference
+  of the two omitted-tail bounds (this program sums the tail with the Bessel ratios themselves rather
+  than their factorial majorant). The retained sums agree. No change.
+
 ## Decision rule
 
 A violation in I to V of program 1, or in I to III and V of program 2, is reported as an error of the

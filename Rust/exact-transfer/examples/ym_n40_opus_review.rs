@@ -508,23 +508,22 @@ fn centered_top(joint: &[Vec<f64>]) -> f64 {
     let total: f64 = joint.iter().flatten().sum();
     let pu: Vec<f64> = joint.iter().map(|r| r.iter().sum::<f64>() / total).collect();
     let py: Vec<f64> = (0..n).map(|y| joint.iter().map(|r| r[y]).sum::<f64>() / total).collect();
+    // Correction after run 1: subtract the constant mode in the kernel, not in the iterate.
+    // For eigenvalues near round-off the iterate returned to the constant function.
+    let kernel: Vec<Vec<f64>> =
+        (0..n).map(|u| (0..n).map(|y| joint[u][y] / (total * pu[u] * py[y]) - 1.0).collect()).collect();
     let mut f: Vec<f64> = (0..n).map(|y| ((y * 7 + 3) % 11) as f64 + 0.1 * y as f64).collect();
     let mut value = 0.0;
     for _ in 0..3000 {
-        let mean: f64 = f.iter().zip(&py).map(|(a, b)| a * b).sum();
-        f.iter_mut().for_each(|a| *a -= mean);
         let norm = f.iter().zip(&py).map(|(a, b)| a * a * b).sum::<f64>().sqrt();
         if norm < 1e-300 {
             return 0.0;
         }
         f.iter_mut().for_each(|a| *a /= norm);
-        let lf: Vec<f64> = (0..n)
-            .map(|u| (0..n).map(|y| joint[u][y] * f[y]).sum::<f64>() / (total * pu[u]))
-            .collect();
+        let lf: Vec<f64> =
+            (0..n).map(|u| (0..n).map(|y| kernel[u][y] * f[y] * py[y]).sum::<f64>()).collect();
         value = lf.iter().zip(&pu).map(|(a, b)| a * a * b).sum();
-        f = (0..n)
-            .map(|y| (0..n).map(|u| joint[u][y] * lf[u]).sum::<f64>() / (total * py[y]))
-            .collect();
+        f = (0..n).map(|y| (0..n).map(|u| kernel[u][y] * lf[u] * pu[u]).sum::<f64>()).collect();
     }
     value
 }
