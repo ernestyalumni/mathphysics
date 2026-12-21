@@ -83,3 +83,28 @@ The normalized successive oscillator eigenvalues have ratio \(\exp(-\omega(k))\)
 
 The output-frame prior maintains its entropy constant in this very same regime. This explains precisely why the actual conditional spatial exposure alone, even with a local Gaussian posterior coefficient bounded away from zero, cannot establish the demanded physical energy decay. A scale-dependent lower amount of cumulative score dissipation per unit physical time, with the correct long-wavelength normalization and return order, remains necessary. The compact Wilson proof must control its own integrated-past covariance and chart removal, as well as that subsequent time accumulation.
 
+
+## 4. Strict violation of the single-slice three-lag sign in the same massless model
+
+The conditional-memory route CJ is deliberately paired with a separate sign requirement from R552ci d191c48d4, namely the returned supremum over bounded real slice tests of
+
+\[
+ B_q(f)=-q C_f(0)+(1+q)C_f(2h)-C_f(4h)\le0 ,
+ \qquad 0<q<1 .
+\]
+
+The Maxwell control above admits a strict violation in the physical return order, even though its output-frame conditional entropy constant is uniform and its nonzero transverse-slice memory can tend to zero (see the independent mode calculation 152a23a7f).
+
+Fix the physical delay h and target q, and choose \(x=(1+q)/2\in(q,1)\). Set \(E=-\log(x)/(2h)>0\). As the spatial torus grows, choose real nonzero transverse spatial cosine modes with physical momentum tending to \(E\) in a fixed coordinate direction (take a nearest nonzero integer momentum on each large torus). At each fixed physical box take the mesh limit first, so the oscillator energy for that mode tends to the magnitude of its physical momentum. Along the subsequent large-period, large-box return the normalized scalar mode \(Z\) is standard normal and its stationary same-mode correlation at lag \(\tau\) tends to \(e^{-E\tau}\). One can see the return directly from the finite periodic oscillator covariance factor
+\(\cosh(E(P/2-\tau))/\cosh(EP/2)\); the chosen E stays bounded away from zero. The mode is gauge invariant because its vector is orthogonal to the spatial gradient subspace. Harmonic modes need not be used.
+
+Use the real bounded test \(f(Z)=\sin(\sqrt{s}\,Z)\) with fixed \(s>0\). Its centered correlation for two standard normal variables with correlation r is exactly \(e^{-s}\sinh(sr)\): use the cosine-difference formula and the Gaussian characteristic function. Thus its limiting three-lag reading is
+
+\[
+ e^{-s}\{-q\sinh s+(1+q)\sinh(sx)-\sinh(sx^2)\}.
+\]
+
+The leading term of the braces is \(s(1-x)(x-q)>0\). For \(s\le1\) the absolute higher-order error is at most \((2/3)s^3\cosh(1)\), because all three positive lags have \(r\in[0,1]\) and the absolute coefficient sum is \(2(1+q)\le4\). Choose \(s^2<3(1-x)(x-q)/(4\cosh(1))\). Then the limiting reading is strictly positive. This is a fixed positive violation for each proposed q, rather than just a slow vanishing spectral discrepancy. The bounded tests may vary with the spatial size in the supremum in CI; no assertion about a fixed point field is needed.
+
+This direct massless control joins the two distinct Wilson proof obligations. Vanishing returned memory and a uniform conditional spatial entropy/variance estimate cannot imply CI's signed inequality. The latter must exclude a nonempty interval of low physical energies, which the massless oscillator modes explicitly violate.
+
