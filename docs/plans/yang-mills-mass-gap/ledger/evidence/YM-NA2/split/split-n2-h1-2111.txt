@@ -1,0 +1,29 @@
+
+=== split of the box [2, 1, 1, 1] after 1 cells, n = 2, h = 1 ===
+forest 0: links X 200 slab 108 Y 200, free vertices 32, collar links 1278, plaquettes 1296
+canonical correlations: 0.17483784 0.17060759 0.17060759 0.11725528 0.11451199 0.11451199 0.10601701 0.10601701
+  level 0: rho_0 0.1748378389 c_flat Wilson -0.04990990 Manton -0.03924948 U(1) -0.00639625
+  level 1: rho_0 0.1706075881 c_flat Wilson -0.05324272 Manton -0.04382469 U(1) -0.00565082
+  level 2: rho_0 0.1706075881 c_flat Wilson -0.05324272 Manton -0.04382469 U(1) -0.00565082
+TRIPLET rho_0 0.1720176717; flat pins: Wilson -0.05213178 (relative -0.30306) Manton -0.04229962 U(1) -0.00589930
+  level 0: pin sum +0.23081183, typical pins +0.18090193; T6 pure gauge -1.8e-14 PASS
+  level 1: pin sum -0.00878687, typical pins -0.06202959; T6 pure gauge +6.4e-15 PASS
+  level 2: pin sum -0.00878687, typical pins -0.06202959; T6 pure gauge -1.4e-14 PASS
+TRIPLET typical pins: SU(2) +0.01894759 (relative +0.11015); check C4: SU(2) artifact -3.4e-15, U(1) Wilson -2.0e-15 PASS
+TRIPLET first order: mean top eigenvalue of lambda_1 over pins +0.035252 (sampling error 6.3e-5)
+forest 1: links X 200 slab 108 Y 200, free vertices 32, collar links 1278, plaquettes 1296
+canonical correlations: 0.17483784 0.17060759 0.17060759 0.11725528 0.11451199 0.11451199 0.10601701 0.10601701
+  level 0: rho_0 0.1748378389 c_flat Wilson -0.04990990 Manton -0.03924948 U(1) -0.00639625
+  level 1: rho_0 0.1706075881 c_flat Wilson -0.05324272 Manton -0.04382469 U(1) -0.00565082
+  level 2: rho_0 0.1706075881 c_flat Wilson -0.05324272 Manton -0.04382469 U(1) -0.00565082
+TRIPLET rho_0 0.1720176717; flat pins: Wilson -0.05213178 (relative -0.30306) Manton -0.04229962 U(1) -0.00589930
+  level 0: pin sum +0.23081183, typical pins +0.18090193; T6 pure gauge -3.3e-14 PASS
+  level 1: pin sum -0.00875417, typical pins -0.06199689; T6 pure gauge -5.6e-14 PASS
+  level 2: pin sum -0.00881957, typical pins -0.06206229; T6 pure gauge -8.5e-14 PASS
+TRIPLET typical pins: SU(2) +0.01894759 (relative +0.11015); check C4: SU(2) artifact -4.4e-15, U(1) Wilson -2.7e-15 PASS
+TRIPLET first order: mean top eigenvalue of lambda_1 over pins +0.035162 (sampling error 6.3e-5)
+T5 forests agree to 2.5e-13 relative: PASS
+
+real	0m13.612s
+user	0m13.606s
+sys	0m0.005s

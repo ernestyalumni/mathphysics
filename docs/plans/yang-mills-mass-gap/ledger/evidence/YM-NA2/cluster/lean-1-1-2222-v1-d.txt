@@ -1,0 +1,9 @@
+
+=== typical pins, lean engine, cluster [2, 2, 2, 2], n = 1, h = 1, seed 1, vector 1, part diagonal ===
+blocks 16, links 324, slice links 308, free vertices 16, collar links 864, plaquettes 810
+lowest eigenvalues on linear functions: 0.78270823 0.78270823 0.78270823 0.81020572 0.87451218 0.87451829   multiplicity 3
+typical pins, without the quadratic sector: diagonal +0.51899141 linear mixing -0.48417701 norm +0.00015541 subtotal +0.03496981 (g_0 = 0.7827082290); first-order weight 3.933937e-5
+
+real	0m0.343s
+user	0m0.336s
+sys	0m0.007s

@@ -1,0 +1,14 @@
+
+=== typical pins, lean engine, cluster [3, 3, 2, 2], n = 2, h = 1, seed 1, vector 0, part quadratic ===
+blocks 36, links 4900, slice links 4324, free vertices 576, collar links 6308, plaquettes 9870
+lowest eigenvalues on linear functions: 0.51409719 0.52713349 0.57353717 0.58469641 0.60463753 0.64283461   multiplicity 1
+iteration 5: mixing 0.14897185 residual 3.0e-1
+iteration 10: mixing 0.15443143 residual 6.1e-2
+iteration 15: mixing 0.15463179 residual 1.5e-2
+iteration 20: mixing 0.15464095 residual 4.0e-3
+iteration stopped at the rounding floor, relative residual 1.2e-2
+quadratic sector: mixing -0.15464435 (23 iterations, residual 1.2e-2, |F|^2 0.208497; g_0 = 0.5140971906)
+
+real	4m46.568s
+user	4m45.150s
+sys	0m1.332s

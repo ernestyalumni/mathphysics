@@ -1,0 +1,14 @@
+
+=== cluster [2, 2, 2, 2], n = 1, h = 2, forest seed 1, pins 1, vector 0 ===
+blocks 16, links 1024, slice links 943, free vertices 81, collar links 1984, plaquettes 2304
+lowest eigenvalues on linear functions: 0.95872764 0.95872764 0.95872764 0.96360000 0.97595222 0.97595408   multiplicity 3
+pins from the exterior: diagonal +0.01379243 mixing -0.04197280 norm +0.00003781 sum -0.02814256; first-order weight per color 5.327303e-6
+iteration stopped at the rounding floor, relative residual 2.7e-5, curvature -1.7e-1
+flat pins: diagonal +0.03342193 mixing -0.00519685 (49 iterations, residual 2.7e-5, |F|^2 0.001625)
+g_0 = 0.9587276422   c_flat Wilson +0.02822507  Manton +0.02306552  U(1) Wilson +0.00309573  (5/3)U(1) - artifact -5.5e-16
+  relative c_flat/g_0: Wilson +0.029440 Manton +0.024058 U(1) +0.003229
+  c_pins Wilson +0.00008251  relative +0.000086   Manton-flat plus pins -0.00507704
+
+real	0m49.867s
+user	0m49.783s
+sys	0m0.080s

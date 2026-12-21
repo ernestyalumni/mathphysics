@@ -1,0 +1,31 @@
+
+=== n = 2, h = 1, e = [1, 1, 1, 0] ===
+forest 0: links A 296 O 12 B 296, free vertices 32, collar links 1598, plaquettes 1572
+canonical correlations: 0.23861153 0.23861153 0.16443573 0.16443573 0.13155256 0.13155256 0.11686339 0.11121056
+rho_0 = 0.2386115275  multiplicity 2
+  parts: quartic -0.77644710 haar -0.13056756 bubble +0.71931745 level2 +0.14376215
+  c_flat Wilson -0.04393506  Manton -0.03006323  U(1) Wilson -0.00832310  (5/3)U(1) -0.01387183 artifact -0.01387183 uniform +4.0e-16
+  relative: c_flat/rho_0 Wilson -0.184128 Manton -0.125992 U(1) -0.034881
+T6 pure gauge: quartic -1.483105 second +0.715032 mixing +0.768073 total +5.23e-14: PASS
+lattice propagator at 0: 0.1549333902, (-Laplace G)(0) - 1 = -1.0e-15
+pins from the exterior: quartic -0.50098709 second +0.39888525 mixing +0.18577304 norm -0.00284819 sum +0.08082301
+  c_pins Wilson = c_flat + sum = +0.03688795
+  first-order term: covariance eigenvalues of tau [0.0006828002644826375]
+  mean top eigenvalue of lambda_1 over pins +0.041883 (sampling error 1.3e-4, spread 0.0177)
+forest 1: links A 296 O 12 B 296, free vertices 32, collar links 1598, plaquettes 1572
+canonical correlations: 0.23861153 0.23861153 0.16443573 0.16443573 0.13155256 0.13155256 0.11686339 0.11121056
+rho_0 = 0.2386115275  multiplicity 2
+  parts: quartic -0.74923621 haar -0.12577537 bubble +0.67747365 level2 +0.15360287
+  c_flat Wilson -0.04393506  Manton -0.03006323  U(1) Wilson -0.00832310  (5/3)U(1) -0.01387183 artifact -0.01387183 uniform +2.8e-17
+  relative: c_flat/rho_0 Wilson -0.184128 Manton -0.125992 U(1) -0.034881
+T5 forests agree to 4.61e-14 relative: PASS
+T6 pure gauge: quartic -4.907726 second +4.077164 mixing +0.830562 total -1.47e-16: PASS
+lattice propagator at 0: 0.1549333902, (-Laplace G)(0) - 1 = -1.0e-15
+pins from the exterior: quartic -0.48207333 second +0.37186765 mixing +0.19387688 norm -0.00284819 sum +0.08082301
+  c_pins Wilson = c_flat + sum = +0.03688795
+  first-order term: covariance eigenvalues of tau [0.0006828002644826368]
+  mean top eigenvalue of lambda_1 over pins +0.041883 (sampling error 1.3e-4, spread 0.0177)
+
+real	0m7.625s
+user	0m7.615s
+sys	0m0.009s

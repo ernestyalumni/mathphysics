@@ -1,0 +1,18 @@
+
+=== n = 3, h = 1, e = [1, 1, 1, 1] ===
+forest 0: links A 939 O 4 B 939, free vertices 162, collar links 3904, plaquettes 4590
+canonical correlations: 0.18347423 0.18347423 0.18347423 0.00000000
+rho_0 = 0.1834742261  multiplicity 3
+  parts: quartic -0.48130996 haar -0.06051023 bubble +0.27214368 level2 +0.23803083
+  c_flat Wilson -0.03164568  Manton -0.01740412  U(1) Wilson -0.00854493  (5/3)U(1) -0.01424156 artifact -0.01424156 uniform +1.4e-16
+  relative: c_flat/rho_0 Wilson -0.172480 Manton -0.094859 U(1) -0.046573
+T6 pure gauge: quartic -1.009382 second +0.482981 mixing +0.526401 total -4.84e-15: PASS
+lattice propagator at 0: 0.1549333902, (-Laplace G)(0) - 1 = -1.1e-15
+pins from the exterior: quartic -0.23139053 second +0.07601579 mixing +0.22063350 norm -0.00354482 sum +0.06171393
+  c_pins Wilson = c_flat + sum = +0.03006825
+  first-order term: covariance eigenvalues of tau [0.00038505467465802467, 0.00038505467465801046, 0.00038505467465800363]
+  mean top eigenvalue of lambda_1 over pins +0.056858 (sampling error 1.0e-4, spread 0.0143)
+
+real	1m7.562s
+user	1m7.439s
+sys	0m0.094s

@@ -798,7 +798,7 @@ fn lin(a: &[f64], f: f64, b: &[f64]) -> Vec<f64> {
 
 fn flat_coefficients(m: &Model, q: &Csr, d: &Packed, c: &Canon, top: usize) -> Flat {
     let nu = m.nu();
-    let rho0 = c.rho[0];
+    let rho0 = c.rho[top];
     let (u, v) = (&c.ut[top], &c.vt[top]);
     // normalization checks
     let qu = q.mul(u);
@@ -906,10 +906,13 @@ fn pin_average(
     d: &Packed,
     c: &Canon,
     top: usize,
+    group: usize, // levels of the first-order matrix
     ys: &mut dyn Iterator<Item = Vec<f64>>,
 ) -> PinSum {
     let nu = m.nu();
-    let rho0 = c.rho[0];
+    let rho0 = c.rho[top];
+    // the exactly degenerate levels of the target
+    let same = |i: usize| (c.rho[i] - rho0).abs() < 1e-7 * rho0;
     let (u, v) = (&c.ut[top], &c.vt[top]);
     let wa = lin(v, -rho0, u);
     let wb = lin(u, -rho0, v);
@@ -969,7 +972,7 @@ fn pin_average(
             let a = dot(&za, &c.ut[i]);
             let bb = dot(&zb, &c.vt[i]);
             s -= (a * a + bb * bb) / rho0;
-            if i >= c.mult {
+            if !same(i) {
                 let r = c.rho[i];
                 s += (rho0 * (a * a + bb * bb) + 2.0 * r * a * bb) / (rho0 * rho0 - r * r);
             } else {
@@ -978,17 +981,17 @@ fn pin_average(
             }
         }
         mix += 2.0 * s;
-        for j in (0..c.mult).filter(|&j| j != top) {
+        for j in (0..c.ut.len()).filter(|&j| j != top && same(j)) {
             let tuj = t.mul(&c.ut[j]);
             let tvj = t.mul(&c.vt[j]);
             let nu1 = -(dot(u, &tuj) + dot(v, &tvj));
             let first = -0.5 * (dot(u, &tvj) + dot(v, &tuj)) - 0.5 * rho0 * nu1;
             norm -= first * nu1;
         }
-        if c.mult > 1 {
+        if group > 1 {
             let mut row = Vec::new();
-            for i in 0..c.mult {
-                for j in i + 1..c.mult {
+            for i in 0..group {
+                for j in i + 1..group {
                     let tuj = t.mul(&c.ut[j]);
                     let tvj = t.mul(&c.vt[j]);
                     row.push(
@@ -1158,19 +1161,27 @@ struct Geometry {
 /// Block pair with the spanning forest `variant` (0 or 1).
 fn block_pair(n: i32, h: i32, e: [i32; 4], variant: usize) -> Geometry {
     let l = n + h;
-    let in0 = |x: &[i32; 4]| x.iter().all(|&c| c >= 0 && c < l);
-    let ine = |x: &[i32; 4]| (0..4).all(|k| x[k] >= n * e[k] && x[k] < n * e[k] + l);
+    let lower = [n * e[0], n * e[1], n * e[2], n * e[3]];
+    box_pair([l; 4], lower, [lower[0] + l, lower[1] + l, lower[2] + l, lower[3] + l], variant)
+}
+
+/// Two overlapping boxes [0, top0) and [lower, top1). If they differ in one
+/// coordinate only, variant 1 is a forest along the cross-section.
+fn box_pair(top0: [i32; 4], lower: [i32; 4], top1: [i32; 4], variant: usize) -> Geometry {
+    let in0 = |x: &[i32; 4]| (0..4).all(|k| x[k] >= 0 && x[k] < top0[k]);
+    let ine = |x: &[i32; 4]| (0..4).all(|k| x[k] >= lower[k] && x[k] < top1[k]);
     let ind = |x: &[i32; 4]| in0(x) || ine(x);
     let step = |x: &[i32; 4], mu: usize, s: i32| {
         let mut y = *x;
         y[mu] += s;
         y
     };
-    let supp: Vec<usize> = (0..4).filter(|&k| e[k] == 1).collect();
+    let supp: Vec<usize> = (0..4).filter(|&k| lower[k] > 0).collect();
+    let split = supp.len() == 1;
     let pick: Vec<usize> = if variant == 0 { supp.clone() } else { supp.iter().rev().cloned().collect() };
     let up = if variant == 0 { supp[0] } else { supp[supp.len() - 1] };
     let lo = -1;
-    let hi = 2 * n + h + 1;
+    let hi = *top1.iter().max().unwrap() + 1;
     let mut sites = Vec::new();
     for a in lo..hi {
         for b in lo..hi {
@@ -1189,8 +1200,16 @@ fn block_pair(n: i32, h: i32, e: [i32; 4], variant: usize) -> Geometry {
             continue;
         }
         free += 1;
-        let link = if in0(x) {
-            let j = pick.iter().cloned().find(|&j| if ine(x) { x[j] == n } else { x[j] < n });
+        let link = if split && variant == 1 && in0(x) {
+            // A and O are boxes: go down along a cross-section coordinate, except
+            // for the vertices of O on the interface, which hang on A
+            let s = supp[0];
+            let j = if ine(x) && x[s] == lower[s] { s } else { (s + 1) % 4 };
+            (step(x, j, -1), j)
+        } else if split && variant == 1 {
+            (*x, (supp[0] + 2) % 4)
+        } else if in0(x) {
+            let j = pick.iter().cloned().find(|&j| if ine(x) { x[j] == lower[j] } else { x[j] < lower[j] });
             let j = j.unwrap_or(pick[0]);
             (step(x, j, -1), j)
         } else {
@@ -1749,7 +1768,7 @@ fn tests_for(w5: &[f64; 5]) -> bool {
         let l = pin_matrix(&m, &qc, &d, &c, &y);
         tr += (l.at(0, 0) + l.at(1, 1) + l.at(2, 2)) / 3.0;
     }
-    let av = pin_average(&m, &qc, &d, &c, 0, &mut vec![ycol[0].clone()].into_iter()).total();
+    let av = pin_average(&m, &qc, &d, &c, 0, 1, &mut vec![ycol[0].clone()].into_iter()).total();
     let p = (tr - av).abs() < 1e-10 * (1.0 + tr.abs());
     println!("T3b averaged code {:+.10}, explicit trace {:+.10}: {}", av, tr, verdict(p));
     ok &= p;
@@ -1816,7 +1835,7 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
                 let b = *lam.entry(z).or_insert_with(|| rng.gauss());
                 y[k] = b - a;
             }
-            let w = pin_average(m, &qc, &d, &c, 0, &mut vec![y].into_iter());
+            let w = pin_average(m, &qc, &d, &c, 0, c.mult, &mut vec![y].into_iter());
             let scale = w.quartic.abs() + w.second.abs() + w.mixing.abs();
             println!(
                 "T6 pure gauge: quartic {:+.6} second {:+.6} mixing {:+.6} total {:+.2e}: {}",
@@ -1858,7 +1877,7 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
                     }
                     y
                 });
-                let s = pin_average(m, &qc, &d, &c, 0, &mut cols);
+                let s = pin_average(m, &qc, &d, &c, 0, c.mult, &mut cols);
                 tot.quartic += s.quartic;
                 tot.second += s.second;
                 tot.mixing += s.mixing;
@@ -1935,6 +1954,163 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
     }
 }
 
+/// The covariance columns of the pins from the massless exterior, one direction
+/// at a time.
+fn exterior_columns(collar: &[([i32; 4], usize)], mut f: impl FnMut(&mut dyn Iterator<Item = Vec<f64>>)) {
+    let far = collar.iter().flat_map(|l| l.0.iter()).fold(0, |a, &x| a.max(x)) + 2;
+    let green = LatticeGreen::new(far as usize);
+    let mut table: HashMap<[i32; 4], f64> = HashMap::new();
+    let nc = collar.len();
+    for mu in 0..4 {
+        let ids: Vec<usize> = (0..nc).filter(|&k| collar[k].1 == mu).collect();
+        let mut p = Packed::zeros(ids.len());
+        for (a, &i) in ids.iter().enumerate() {
+            for (b, &j) in ids[..=a].iter().enumerate() {
+                let mut x = [0; 4];
+                for k in 0..4 {
+                    x[k] = (collar[i].0[k] - collar[j].0[k]).abs();
+                }
+                x.sort();
+                p.add(a, b, *table.entry(x).or_insert_with(|| green.at(x)));
+            }
+        }
+        p.cholesky();
+        let mut cols = (0..ids.len()).map(|k| {
+            let mut y = vec![0.0; nc];
+            for a in k..ids.len() {
+                y[ids[a]] = p.get(a, k);
+            }
+            y
+        });
+        f(&mut cols);
+    }
+}
+
+/// Split of an index box with sides r across coordinate 1 after `cut` cells.
+fn run_split(n: i32, h: i32, r: [i32; 4], cut: i32, both: bool, pins: bool) {
+    println!("\n=== split of the box {:?} after {} cells, n = {}, h = {} ===", r, cut, n, h);
+    let top1 = [r[0] * n + h, r[1] * n + h, r[2] * n + h, r[3] * n + h];
+    let top0 = [cut * n + h, top1[1], top1[2], top1[3]];
+    let mut first: Option<Vec<f64>> = None;
+    for variant in 0..(if both { 2 } else { 1 }) {
+        let g = box_pair(top0, [cut * n, 0, 0, 0], top1, variant);
+        let m = &g.model;
+        let (q, qc) = quadratic_form(m);
+        println!(
+            "forest {}: links X {} slab {} Y {}, free vertices {}, collar links {}, plaquettes {}",
+            variant, m.na, m.no, m.nb, g.free_vertices, m.nc, m.plaq.len()
+        );
+        let d = propagator(m, &q);
+        let c = canonical(m, &q, &d);
+        let show: Vec<String> = c.rho.iter().take(8).map(|x| format!("{:.8}", x)).collect();
+        println!("canonical correlations: {}", show.join(" "));
+        let fl: Vec<Flat> = (0..3).map(|t| flat_coefficients(m, &q, &d, &c, t)).collect();
+        for (t, f) in fl.iter().enumerate() {
+            println!(
+                "  level {}: rho_0 {:.10} c_flat Wilson {:+.8} Manton {:+.8} U(1) {:+.8}",
+                t, f.rho0, f.wilson(), f.manton(), f.c_u1
+            );
+        }
+        let mean = |g: &dyn Fn(&Flat) -> f64| fl.iter().map(|f| g(f)).sum::<f64>() / 3.0;
+        let (r0, cw) = (mean(&|f| f.rho0), mean(&|f| f.wilson()));
+        println!(
+            "TRIPLET rho_0 {:.10}; flat pins: Wilson {:+.8} (relative {:+.5}) Manton {:+.8} U(1) {:+.8}",
+            r0, cw, cw / r0, mean(&|f| f.manton()), mean(&|f| f.c_u1)
+        );
+        let mut now = vec![r0, cw, mean(&|f| f.c_u1)];
+        if pins {
+            let mut rng = Rng(77);
+            let mut lam: HashMap<[i32; 4], f64> = HashMap::new();
+            let mut y = vec![0.0; m.nc];
+            for (k, (x, mu)) in g.collar.iter().enumerate() {
+                let mut z = *x;
+                z[*mu] += 1;
+                let a = *lam.entry(*x).or_insert_with(|| rng.gauss());
+                let b = *lam.entry(z).or_insert_with(|| rng.gauss());
+                y[k] = b - a;
+            }
+            let (mut sum, mut art, mut u1) = (0.0, 0.0, 0.0);
+            let mut cov = Mat::zeros(3, 3);
+            for t in 0..3 {
+                let w = pin_average(m, &qc, &d, &c, t, 1, &mut vec![y.clone()].into_iter());
+                let scale = w.quartic.abs() + w.second.abs() + w.mixing.abs();
+                let (mut s, mut a, mut u) = (0.0, 0.0, 0.0);
+                exterior_columns(&g.collar, |cols| {
+                    let p = pin_average(m, &qc, &d, &c, t, if t == 0 { 3 } else { 1 }, cols);
+                    s += p.total();
+                    a += p.art;
+                    u += p.u1;
+                    for r in &p.tau {
+                        for i in 0..3 {
+                            for j in 0..3 {
+                                cov.a[3 * i + j] += r[i] * r[j];
+                            }
+                        }
+                    }
+                });
+                println!(
+                    "  level {}: pin sum {:+.8}, typical pins {:+.8}; T6 pure gauge {:+.1e} {}",
+                    t,
+                    s,
+                    fl[t].wilson() + s,
+                    w.total(),
+                    verdict(w.total().abs() < 1e-8 * scale)
+                );
+                sum += s / 3.0;
+                art += (fl[t].art_su2 + a) / 3.0;
+                u1 += (fl[t].c_u1 + u) / 3.0;
+            }
+            println!(
+                "TRIPLET typical pins: SU(2) {:+.8} (relative {:+.5}); check C4: SU(2) artifact {:+.1e}, U(1) Wilson {:+.1e} {}",
+                cw + sum,
+                (cw + sum) / r0,
+                art,
+                u1,
+                verdict(art.abs() < 1e-10 && u1.abs() < 1e-10)
+            );
+            now.push(cw + sum);
+            // first-order matrix eps^{abc} tau^a_{ij} on the triplet
+            let (ev, vv) = jacobi(&cov);
+            let samples = 20000;
+            let (mut s1, mut s2) = (0.0, 0.0);
+            for _ in 0..samples {
+                let mut big = Mat::zeros(9, 9);
+                for a in 0..3 {
+                    let z: Vec<f64> = (0..3).map(|t| ev[t].max(0.0).sqrt() * rng.gauss()).collect();
+                    let t: Vec<f64> = (0..3).map(|i| (0..3).map(|k| vv.at(i, k) * z[k]).sum()).collect();
+                    let (b, cc) = ((a + 1) % 3, (a + 2) % 3);
+                    for (p, (i, j)) in [(0, 1), (0, 2), (1, 2)].iter().enumerate() {
+                        for (x, y, s) in [
+                            (3 * i + b, 3 * j + cc, 1.0),
+                            (3 * i + cc, 3 * j + b, -1.0),
+                            (3 * j + b, 3 * i + cc, -1.0),
+                            (3 * j + cc, 3 * i + b, 1.0),
+                        ] {
+                            big.a[x * 9 + y] += s * t[p];
+                        }
+                    }
+                }
+                let top = jacobi(&big).0[0];
+                s1 += top;
+                s2 += top * top;
+            }
+            let mean = s1 / samples as f64;
+            println!(
+                "TRIPLET first order: mean top eigenvalue of lambda_1 over pins {:+.6} (sampling error {:.1e})",
+                mean,
+                ((s2 / samples as f64 - mean * mean) / samples as f64).sqrt()
+            );
+        }
+        match &first {
+            None => first = Some(now),
+            Some(x) => {
+                let w = x.iter().zip(&now).map(|(a, b)| (a - b).abs() / a.abs()).fold(0.0, f64::max);
+                println!("T5 forests agree to {:.1e} relative: {}", w, verdict(w < 1e-8));
+            }
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mode = args.first().map(|s| s.as_str()).unwrap_or("tests");
@@ -1958,6 +2134,11 @@ fn main() {
             println!("\n=== cluster {:?}, n = {}, h = {}, forest seed {}, pins {}, vector {} ===", r, v[0], v[1], v[6], v[7], v[8]);
             cluster::run(v[0], v[1], &cluster::box_offsets(r), v[6] as u64, v[7] as u8, v[8] as usize, tol);
         }
+        "split" => {
+            // n h r1 r2 r3 r4 cut both pins
+            let v: Vec<i32> = args[1..].iter().map(|s| s.parse().unwrap()).collect();
+            run_split(v[0], v[1], [v[2], v[3], v[4], v[5]], v[6], v[7] != 0, v[8] != 0);
+        }
         "typical" => {
             // typical pins, lean engine: n h r1 r2 r3 r4 seed vector quadratic(0/1)
             let v: Vec<i32> = args[1..].iter().map(|s| s.parse().unwrap()).collect();
@@ -1979,6 +2160,6 @@ fn main() {
             println!("\n=== pair {:?} through the cluster engine, n = {}, h = {}, seed {}, pins {}, vector {} ===", e, v[0], v[1], v[3], v[4], v[5]);
             cluster::run(v[0], v[1], &[[0; 4], e], v[3] as u64, v[4] as u8, v[5] as usize, 1e-7);
         }
-        _ => panic!("usage: tests | geometry n h s both pins | cluster n h r1 r2 r3 r4 seed pins vector [noflat] | typical n h r1 r2 r3 r4 seed vector quadratic | gauss n h r1 r2 r3 r4 | cpair n h s seed pins vector"),
+        _ => panic!("usage: tests | split n h r1 r2 r3 r4 cut both pins | geometry n h s both pins | cluster n h r1 r2 r3 r4 seed pins vector [noflat] | typical n h r1 r2 r3 r4 seed vector quadratic | gauss n h r1 r2 r3 r4 | cpair n h s seed pins vector"),
     }
 }

@@ -1,0 +1,18 @@
+
+=== Maxwell gate of [4, 4, 4, 4], n = 3, h = 1 ===
+  step   20: Ritz 0.3630992764 Rayleigh 0.3630992764 residual 2.3e-1 highest 16.000000
+  step   40: Ritz 0.2415160421 Rayleigh 0.2415160421 residual 5.9e-2 highest 16.000000
+  step   60: Ritz 0.2351219992 Rayleigh 0.2351219992 residual 1.2e-2 highest 16.000000
+  step   80: Ritz 0.2348701370 Rayleigh 0.2348701370 residual 1.8e-4 highest 16.000000
+  step  100: Ritz 0.2348701120 Rayleigh 0.2348701120 residual 1.3e-6 highest 16.000000
+  step  120: Ritz 0.2348701120 Rayleigh 0.2348701120 residual 6.6e-9 highest 16.000000
+  step  140: Ritz 0.2348701120 Rayleigh 0.2348701120 residual 2.4e-9 highest 16.000000
+  step  160: Ritz 0.2348701120 Rayleigh 0.2348701120 residual 6.4e-9 highest 16.000000
+  step  180: Ritz 0.2348701120 Rayleigh 0.2348701120 residual 6.5e-9 highest 16.000000
+memory allocation of 913952 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+/bin/bash: line 103: 1033719 Aborted                 (core dumped) nice -n 19 ./na2j gauss $1 $2 $3 $3 $3 $3
+
+real	0m24.895s
+user	0m24.505s
+sys	0m0.270s

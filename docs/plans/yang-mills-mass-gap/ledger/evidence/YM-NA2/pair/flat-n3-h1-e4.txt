@@ -1,0 +1,19 @@
+
+=== n = 3, h = 1, e = [1, 1, 1, 1] ===
+forest 0: links A 939 O 4 B 939, free vertices 162, collar links 3904, plaquettes 4590
+canonical correlations: 0.18347423 0.18347423 0.18347423 0.00000000
+rho_0 = 0.1834742261  multiplicity 3
+  parts: quartic -0.48130996 haar -0.06051023 bubble +0.27214368 level2 +0.23803083
+  c_flat Wilson -0.03164568  Manton -0.01740412  U(1) Wilson -0.00854493  (5/3)U(1) -0.01424156 artifact -0.01424156 uniform +1.4e-16
+  relative: c_flat/rho_0 Wilson -0.172480 Manton -0.094859 U(1) -0.046573
+forest 1: links A 939 O 4 B 939, free vertices 162, collar links 3904, plaquettes 4590
+canonical correlations: 0.18347423 0.18347423 0.18347423 0.00000000
+rho_0 = 0.1834742261  multiplicity 3
+  parts: quartic -0.46261430 haar -0.05812191 bubble +0.24019524 level2 +0.24889530
+  c_flat Wilson -0.03164568  Manton -0.01740412  U(1) Wilson -0.00854493  (5/3)U(1) -0.01424156 artifact -0.01424156 uniform +5.1e-15
+  relative: c_flat/rho_0 Wilson -0.172480 Manton -0.094859 U(1) -0.046573
+T5 forests agree to 3.65e-13 relative: PASS
+
+real	0m3.390s
+user	0m3.355s
+sys	0m0.035s

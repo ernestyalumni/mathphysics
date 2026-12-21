@@ -1,0 +1,12 @@
+
+=== Maxwell gate of [4, 4, 4, 4], n = 2, h = 1 ===
+  step   20: Ritz 0.4327525450 Rayleigh 0.4327525450 residual 1.7e-1 highest 16.000000
+  step   40: Ritz 0.3579640334 Rayleigh 0.3579640334 residual 2.6e-2 highest 16.000000
+  step   60: Ritz 0.3570266744 Rayleigh 0.3570266744 residual 2.8e-3 highest 16.000000
+  step   80: Ritz 0.3570207508 Rayleigh 0.3570207508 residual 2.3e-5 highest 16.000000
+  step  100: Ritz 0.3570207504 Rayleigh 0.3570207504 residual 1.4e-7 highest 16.000000
+  step  120: Ritz 0.3570207504 Rayleigh 0.3570207504 residual 0.0e0 highest 16.000000
+
+real	0m2.208s
+user	0m2.160s
+sys	0m0.047s

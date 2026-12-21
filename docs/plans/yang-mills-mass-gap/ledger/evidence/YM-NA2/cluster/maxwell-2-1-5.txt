@@ -1,0 +1,13 @@
+
+=== Maxwell gate of [5, 5, 5, 5], n = 2, h = 1 ===
+  step   20: Ritz 0.3962639893 Rayleigh 0.3962639893 residual 2.4e-1 highest 16.000000
+  step   40: Ritz 0.2876311626 Rayleigh 0.2876311626 residual 5.8e-2 highest 16.000000
+  step   60: Ritz 0.2815947202 Rayleigh 0.2815947202 residual 8.2e-3 highest 16.000000
+  step   80: Ritz 0.2815273980 Rayleigh 0.2815273980 residual 9.9e-5 highest 16.000000
+  step  100: Ritz 0.2815273908 Rayleigh 0.2815273908 residual 7.0e-7 highest 16.000000
+  step  120: Ritz 0.2815273908 Rayleigh 0.2815273908 residual 6.6e-9 highest 16.000000
+  step  140: Ritz 0.2815273908 Rayleigh 0.2815273908 residual 0.0e0 highest 16.000000
+
+real	0m6.495s
+user	0m6.382s
+sys	0m0.111s

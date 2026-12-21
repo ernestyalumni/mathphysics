@@ -1,0 +1,45 @@
+multiplicities [1.0, 1.0, 1.0, 1.0, 1.0]
+TOY rho_0 = 0.408248290464
+TOY parts: quartic -0.22680461 haar -0.35154714 bubble +0.10206207 level2 +0.20412415
+T1 beta    100 exact rho 0.405495332214 scaled shift -0.27529583
+T1 beta    200 exact rho 0.406879694756 scaled shift -0.27371914
+T1 beta    400 exact rho 0.407565941747 scaled shift -0.27293949
+T1 beta    800 exact rho 0.407907600715 scaled shift -0.27255180
+T1 beta   1600 exact rho 0.408078066410 scaled shift -0.27235849
+T1 SU(2) extrapolated -0.27216553, one-loop -0.27216553: PASS
+T2 beta    100 exact rho 0.408248290464 scaled shift -0.00000000
+T2 beta    200 exact rho 0.408248290464 scaled shift +0.00000000
+T2 beta    400 exact rho 0.408248290464 scaled shift -0.00000000
+T2 beta    800 exact rho 0.408248290464 scaled shift -0.00000000
+T2 beta   1600 exact rho 0.408248290464 scaled shift -0.00000000
+T2 U(1) extrapolated +0.00000000, one-loop +0.00000000: PASS
+T4 uniform coupling shift +1.665e-16: PASS
+T3 beta    200 scaled shifts -0.258935 -0.258935 -0.273745
+T3 beta    400 scaled shifts -0.258240 -0.258240 -0.272952
+T3 beta    800 scaled shifts -0.257895 -0.257895 -0.272558
+T3 beta   1600 scaled shifts -0.257723 -0.257723 -0.272362
+T3 extrapolated -0.257551 -0.257551 -0.272166; predicted -0.257551 -0.257551 -0.272166: PASS
+T3b averaged code +0.0002060586, explicit trace +0.0002060586: PASS
+multiplicities [2.0, 1.0, 3.0, 1.0, 2.0]
+TOY rho_0 = 0.379980297829
+TOY parts: quartic -0.28865408 haar -0.21222904 bubble +0.20116604 level2 +0.12666010
+T1 beta    100 exact rho 0.378237902233 scaled shift -0.17423956
+T1 beta    200 exact rho 0.379112069072 scaled shift -0.17364575
+T1 beta    400 exact rho 0.379546920977 scaled shift -0.17335074
+T1 beta    800 exact rho 0.379763793198 scaled shift -0.17320370
+T1 beta   1600 exact rho 0.379872091389 scaled shift -0.17313030
+T1 SU(2) extrapolated -0.17305698, one-loop -0.17305698: PASS
+T2 beta    100 exact rho 0.379862147360 scaled shift -0.01181505
+T2 beta    200 exact rho 0.379921467132 scaled shift -0.01176614
+T2 beta    400 exact rho 0.379950943125 scaled shift -0.01174188
+T2 beta    800 exact rho 0.379965635578 scaled shift -0.01172980
+T2 beta   1600 exact rho 0.379972970471 scaled shift -0.01172377
+T2 U(1) extrapolated -0.01171775, one-loop -0.01171775: PASS
+T4 uniform coupling shift -1.943e-16: PASS
+T3 beta    200 scaled shifts -0.160498 -0.160498 -0.175508
+T3 beta    400 scaled shifts -0.160279 -0.160279 -0.175193
+T3 beta    800 scaled shifts -0.160170 -0.160170 -0.175036
+T3 beta   1600 scaled shifts -0.160116 -0.160116 -0.174957
+T3 extrapolated -0.160062 -0.160062 -0.174879; predicted -0.160062 -0.160062 -0.174879: PASS
+T3b averaged code +0.0001703809, explicit trace +0.0001703809: PASS
+tests: PASS

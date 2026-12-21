@@ -1,0 +1,12 @@
+
+=== n = 3, h = 2, e = [1, 1, 1, 1] ===
+forest 0: links A 2181 O 63 B 2181, free vertices 511, collar links 7232, plaquettes 10308
+canonical correlations: 0.22906297 0.22906297 0.22906297 0.17102991 0.17102991 0.16600922 0.16600922 0.16600922
+rho_0 = 0.2290629663  multiplicity 3
+  parts: quartic -1.79591265 haar -0.15546997 bubble +1.66872966 level2 +0.23571674
+  c_flat Wilson -0.04693622  Manton -0.03235039  U(1) Wilson -0.00875150  (5/3)U(1) -0.01458583 artifact -0.01458583 uniform -1.2e-15
+  relative: c_flat/rho_0 Wilson -0.204905 Manton -0.141229 U(1) -0.038206
+
+real	0m26.389s
+user	0m26.259s
+sys	0m0.128s
