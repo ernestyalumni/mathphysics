@@ -42,8 +42,13 @@ def run():
     rejected(r.select_record,json.dumps([rec,rec]),key)
     rejected(r.select_record,json.dumps(rec),("D0d","-++","closed"))
     rejected(r.select_record,'{"status":"PASS","status":"FAIL"}',key)
+    rejected(r.verify,table,rec)  # Positive raw slack does not certify this coarse tape.
+    tape = "P"
+    for axis in reversed((1,3,4,5)):
+        tape = str(axis)+tape+tape
+    rec = dict(rec,tape=tape)
     assert r.verify(table,rec)["status"]=="PASS"
-    open_rec = dict(rec,tape="0?P",status="UNRESOLVED")
+    open_rec = dict(rec,tape=tape.replace("P","?",1),status="UNRESOLVED")
     assert r.verify(table,open_rec)["status"]=="UNRESOLVED"
     rejected(r.verify,table,dict(open_rec,status="PASS"))
     rejected(r.verify,table,dict(rec,tape="0P"))
