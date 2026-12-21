@@ -1313,6 +1313,55 @@ fn decide(path: &str) {
     }
 }
 
+// Addendum 2 diagnostics: log-slopes and three model fits for delta at h/n = 1/2.
+fn slopes(files: &[String]) {
+    let mut m: std::collections::HashMap<Key, Rec> = std::collections::HashMap::new();
+    for f in files {
+        for (k, v) in parse_cases(f) {
+            m.insert(k, v);
+        }
+    }
+    for kind in &["P3", "P4"] {
+        for &ml in &[0i64, 4, 8, 16] {
+            let mut pts: Vec<(f64, f64)> = Vec::new();
+            for &n in &[4usize, 6, 8, 10, 12, 14, 16] {
+                if let Some(r) = m.get(&(kind.to_string(), n, n / 2, ml)) {
+                    if r.ok {
+                        pts.push((n as f64, 0.5 * (r.dlo + r.dhi)));
+                    }
+                }
+            }
+            if pts.len() < 3 {
+                continue;
+            }
+            println!("SERIES {} ml={}: n = {:?}", kind, ml, pts.iter().map(|p| p.0 as usize).collect::<Vec<_>>());
+            println!("  delta  {}", pts.iter().map(|p| format!("{:.5}", p.1)).collect::<Vec<_>>().join(" "));
+            let ratios: Vec<String> = (1..pts.len()).map(|i| format!("{:.3}", pts[i].1 / pts[i - 1].1)).collect();
+            println!("  ratio  {}", ratios.join(" "));
+            let sl: Vec<String> = (1..pts.len()).map(|i| format!("{:.4}", (pts[i].1 - pts[i - 1].1) / (pts[i].0 / pts[i - 1].0).ln())).collect();
+            println!("  slope  {}   (d delta / d ln n between consecutive meshes)", sl.join(" "));
+            // fits to the three finest meshes
+            let k = pts.len();
+            let fit_pts = &pts[k - 3..];
+            for (name, f) in &[
+                ("M_log", (|n: f64| n.ln()) as fn(f64) -> f64),
+                ("M_1  ", (|n: f64| -1.0 / n) as fn(f64) -> f64),
+                ("M_2  ", (|n: f64| -1.0 / (n * n)) as fn(f64) -> f64),
+            ] {
+                let xs: Vec<f64> = fit_pts.iter().map(|p| f(p.0)).collect();
+                let ys: Vec<f64> = fit_pts.iter().map(|p| p.1).collect();
+                let xm = xs.iter().sum::<f64>() / 3.0;
+                let ym = ys.iter().sum::<f64>() / 3.0;
+                let beta = xs.iter().zip(ys.iter()).map(|(x, y)| (x - xm) * (y - ym)).sum::<f64>() / xs.iter().map(|x| (x - xm) * (x - xm)).sum::<f64>();
+                let alpha = ym - beta * xm;
+                let res_fit = xs.iter().zip(ys.iter()).map(|(x, y)| (alpha + beta * x - y).abs()).fold(0.0, f64::max);
+                let others: Vec<String> = pts[..k - 3].iter().map(|p| format!("n={}: {:+.4}", p.0 as usize, alpha + beta * f(p.0) - p.1)).collect();
+                println!("  {} fit to n={:?}: alpha {:.5} beta {:.5} max fit residual {:.1e}; prediction minus data at coarser meshes: {}", name, fit_pts.iter().map(|p| p.0 as usize).collect::<Vec<_>>(), alpha, beta, res_fit, others.join(", "));
+            }
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     let mode = if args.len() > 1 { args[1].as_str() } else { "--validate" };
@@ -1381,6 +1430,19 @@ fn main() {
         }
         "--decide" => {
             decide(&args[2]);
+        }
+        "--e2" => {
+            // addendum 2: finer meshes for the pair gates at h/n = 1/2
+            for &n in &[10usize, 12, 14, 16] {
+                for &cls in &[3usize, 4] {
+                    for &ml in &[0.0f64, 4.0, 8.0, 16.0] {
+                        run_pair(n, n / 2, cls, ml, &opts);
+                    }
+                }
+            }
+        }
+        "--slopes" => {
+            slopes(&args[2..]);
         }
         _ => {
             eprintln!("unknown mode {}", mode);
