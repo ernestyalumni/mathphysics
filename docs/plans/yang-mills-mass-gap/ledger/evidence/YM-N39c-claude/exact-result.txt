@@ -1,0 +1,3 @@
+big integer selftest passed
+negative control: 84 of 84 even degree-12 monomials are not integrated exactly
+N39c exact check: 120 distinct nodes, doubled norm exactly 4 (norm 1), sign closure, 1365 monomials of total degree <= 11 all equal their Haar values exactly (max |coef| < 2^13)
