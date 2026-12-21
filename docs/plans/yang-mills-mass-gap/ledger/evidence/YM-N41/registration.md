@@ -155,3 +155,47 @@ both separately uniform bounds are too strong. No
 claim that these targets pass is made. The fixed
 e0 value .035 seen in earlier numerical rows cannot
 supply either certified supremum.
+
+### C0. Bounded exact rim-tail arithmetic (ready for source freeze)
+
+This narrows the earlier Stage C preflight. Coupling beta_t=beta_s
+=11949/5000; rim caps 2,3,4,5; outer retained pair indices
+0<=n,m<=10. All central coefficients through r=20 use the
+positive Bessel series with k=0,...,48 and a geometric upper
+for the first omitted term. Round each normalized coefficient
+outwards to the fixed 2^-80 grid, then form all products and
+sums in exact rational arithmetic.
+
+For a retained range n,m in [a,b] define the positive
+double sum in (13), using the admissible intermediate r.
+For L^2 the retained range is [0,10], for Delta_K^2 it is
+[K+1,10], and for L_K^2 it is [0,K] (no further tail).
+Let S be the retained upper of sum_(n=a)^10 d_n^2 alpha_n^2.
+The omitted single-index sum U is bounded by the factorial
+majorant starting at n=11, whose consecutive ratio equals
+(x/(n+1))^2 and decreases, x=beta/2. Add 2SU+U^2 to
+the retained pair upper. The retained pair lower is itself
+a lower for the complete pair sum. This is a rigorous bound
+because the total dimension of the admissible coupled spins
+is d_n d_m and 0<=c_r<=1.
+
+Take each square-root upper on the 2^-80 grid by outward
+integer square root. Report 6 Delta_K L^5 as the proposed
+uniform L2 row loss allowance; all sixth-order multiplication
+is rational with no extra rounding. The CSV columns are
+cap,L2_lo,L2_hi,LK2_lo,LK2_hi,delta2_lo,delta2_hi,loss_hi.
+The prediction is that loss_hi strictly decreases with K.
+No sign on the full connected graph is predicted from these
+four rows. No cap is changed if the first result is too
+large. A second registration can raise the caps.
+
+This is an exact bounded arithmetic preflight. It requires its
+own independent reader freeze and separate fresh machine claim.
+One niced CPU, at most 60 seconds and 128 MiB address space.
+Independent implementation should regenerate each normalized
+Bessel enclosure (or a strictly tighter one), all four pair
+sums and the omitted majorants, checking the published
+intervals contain the independently derived intervals or
+returning the explicit rational discrepancy and its cause.
+Require no issues and all four monotonic decisions before
+using the certified cutoff allowances. No GPU involved.
