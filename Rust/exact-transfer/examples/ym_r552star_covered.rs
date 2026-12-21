@@ -742,9 +742,9 @@ fn local_minimum(orbits: &Orbits, perms: &[[usize; 4]], g: &[f64], start: [f64; 
 }
 
 /// Single cube with angles added at the minima of G-hat until G-hat >= -tolerance.
-fn run_refine(sides: [i32; 4], slack: f64) {
-    println!("N1 refinement, box {:?}, far slack {}", sides, slack);
-    let mut p = Program::with_range(4, sides[0] - 1, 12, slack);
+fn run_refine(sides: [i32; 4], slack: f64, range: i32) {
+    println!("N1 refinement, box {:?}, far slack {}, offsets of max-norm at most {}", sides, slack, range);
+    let mut p = Program::with_range(4, range, 12, slack);
     p.add_box(sides);
     let perms = permutations(4);
     for round in 0..14 {
@@ -952,7 +952,12 @@ fn main() {
             // --refine slack r        (cube) or --refine slack r1 r2 r3 r4 (sides in descending order)
             let v: Vec<i32> = arguments[2..].iter().map(|s| s.parse().unwrap()).collect();
             let sides = if v.len() == 1 { [v[0]; 4] } else { [v[0], v[1], v[2], v[3]] };
-            run_refine(sides, arguments[1].parse().unwrap());
+            run_refine(sides, arguments[1].parse().unwrap(), sides[0] - 1);
+        }
+        Some("--refine2") => {
+            // as --refine for a cube, with offsets of max-norm at most 2 (the dual is then checked exactly elsewhere)
+            let r: i32 = arguments[2].parse().unwrap();
+            run_refine([r; 4], arguments[1].parse().unwrap(), 2);
         }
         Some("--shapes") => run_shapes(arguments[1].parse().unwrap(), arguments[2].parse().unwrap()),
         Some("--class") => {
@@ -979,6 +984,6 @@ fn main() {
             }
             run_atoms(arguments[1].parse().unwrap(), arguments[2].parse().unwrap(), &atoms);
         }
-        _ => eprintln!("modes: --n1 [r ...] | --n2 R | --refine slack r | --refine slack r1 r2 r3 r4 | --shapes V R | --atoms r slack p:c ... q:a ..."),
+        _ => eprintln!("modes: --n1 [r ...] | --n2 R | --refine slack r | --refine slack r1 r2 r3 r4 | --refine2 slack r | --shapes V R | --atoms r slack p:c ... q:a ..."),
     }
 }

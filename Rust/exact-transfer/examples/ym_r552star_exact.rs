@@ -578,14 +578,6 @@ fn verify(certificate: &Certificate) -> (bool, Vec<f64>) {
         .map(|z| *weights.get(&fold_point(&sides, z)).unwrap_or_else(|| panic!("no weight for {:?}", fold_point(&sides, z))))
         .collect();
     let total: i64 = value.iter().sum();
-    // autocorrelation, summed over all offsets of each orbit under the hyperoctahedral group
-    let mut correlation: BTreeMap<[i32; 4], i64> = BTreeMap::new();
-    for (x, p) in points.iter().zip(&value) {
-        for (y, q) in points.iter().zip(&value) {
-            let o = canonical([x[0] - y[0], x[1] - y[1], x[2] - y[2], x[3] - y[3]]);
-            *correlation.entry(o).or_insert(0) += p * q;
-        }
-    }
     // orbit sizes
     let range = sides[0] - 1;
     let mut multiplicity: BTreeMap<[i32; 4], i64> = BTreeMap::new();
@@ -598,7 +590,37 @@ fn verify(certificate: &Certificate) -> (bool, Vec<f64>) {
             }
         }
     }
+    // autocorrelation, summed over all offsets of each orbit under the hyperoctahedral group. The weight is
+    // reflection invariant, so it is enough to sum over the coordinate permutations of one offset.
     let perms = permutations4();
+    let strides = [(sides[1] * sides[2] * sides[3]) as usize, (sides[2] * sides[3]) as usize, sides[3] as usize, 1];
+    let lag = |o: [i32; 4]| -> i64 {
+        let mut s = 0;
+        for a in 0..sides[0] - o[0] {
+            for b in 0..sides[1] - o[1] {
+                for c in 0..sides[2] - o[2] {
+                    for d in 0..sides[3] - o[3] {
+                        let x = a as usize * strides[0] + b as usize * strides[1] + c as usize * strides[2] + d as usize;
+                        let y = (a + o[0]) as usize * strides[0] + (b + o[1]) as usize * strides[1] + (c + o[2]) as usize * strides[2] + (d + o[3]) as usize;
+                        s += value[x] * value[y];
+                    }
+                }
+            }
+        }
+        s
+    };
+    let cubic = sides[0] == sides[3];
+    let correlation: BTreeMap<[i32; 4], i64> = multiplicity
+        .iter()
+        .map(|(o, m)| {
+            if cubic {
+                return (*o, m * lag(*o));
+            }
+            let s: i64 = perms.iter().map(|p| lag([o[p[0]], o[p[1]], o[p[2]], o[p[3]]])).sum();
+            assert_eq!(s * m % 24, 0);
+            (*o, s * m / 24)
+        })
+        .collect();
     let atom_values: Vec<BTreeMap<[i32; 4], Rat>> = certificate
         .atoms
         .iter()

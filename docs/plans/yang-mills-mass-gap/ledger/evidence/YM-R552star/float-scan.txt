@@ -1,0 +1,64 @@
+## arguments: --class 749 750 840 864 875 900 960 1296
+  at most 749 blocks: t = 1.042618  active shapes [([6, 6, 5, 4], 1.1082)]
+  at most 750 blocks: t = 1.009723  active shapes [([6, 5, 5, 5], 1.1185)]
+  at most 840 blocks: t = 1.009723  active shapes [([6, 5, 5, 5], 1.1185)]
+  at most 864 blocks: t = 0.999842  < 1  active shapes [([6, 6, 6, 4], 1.1160)]
+  at most 875 blocks: t = 0.981286  < 1  active shapes [([7, 5, 5, 5], 1.1224)]
+  at most 900 blocks: t = 0.964621  < 1  active shapes [([6, 6, 5, 5], 1.1276)]
+  at most 960 blocks: t = 0.964621  < 1  active shapes [([6, 6, 5, 5], 1.1276)]
+  at most 1296 blocks: t = 0.864823  < 1  active shapes [([6, 6, 6, 6], 1.1516)]
+## arguments: --shapes 1296 44
+shapes with at most 1296 blocks and sides at most 44
+  [6, 5, 5, 5] blocks   750  gamma(axis) 0.975936  best adversary of range 2: 1.009723
+  [7, 6, 5, 4] blocks   840  gamma(axis) 0.978453  best adversary of range 2: 1.015562
+  [6, 6, 6, 4] blocks   864  gamma(axis) 0.963450  best adversary of range 2: 0.999842  < 1
+  [7, 5, 5, 5] blocks   875  gamma(axis) 0.947541  best adversary of range 2: 0.981286  < 1
+  [6, 6, 5, 5] blocks   900  gamma(axis) 0.931845  best adversary of range 2: 0.964621  < 1
+  [9, 5, 5, 4] blocks   900  gamma(axis) 0.987050  best adversary of range 2: 1.025094
+  [8, 6, 5, 4] blocks   960  gamma(axis) 0.958806  best adversary of range 2: 0.996140  < 1
+  [7, 7, 5, 4] blocks   980  gamma(axis) 0.950274  best adversary of range 2: 0.987481  < 1
+  [8, 5, 5, 5] blocks  1000  gamma(axis) 0.927136  best adversary of range 2: 0.960929  < 1
+  [10, 5, 5, 4] blocks  1000  gamma(axis) 0.976039  best adversary of range 2: 1.014291
+  [7, 6, 6, 4] blocks  1008  gamma(axis) 0.934704  best adversary of range 2: 0.971076  < 1
+  [9, 7, 4, 4] blocks  1008  gamma(axis) 0.989368  best adversary of range 2: 1.030512
+  [8, 8, 4, 4] blocks  1024  gamma(axis) 0.984425  best adversary of range 2: 1.025635
+  [7, 6, 5, 5] blocks  1050  gamma(axis) 0.901894  best adversary of range 2: 0.934355  < 1
+  [11, 6, 4, 4] blocks  1056  gamma(axis) 0.996867  best adversary of range 2: 1.038076
+  [6, 6, 6, 5] blocks  1080  gamma(axis) 0.885178  best adversary of range 2: 0.916421  < 1
+  [9, 6, 5, 4] blocks  1080  gamma(axis) 0.944014  best adversary of range 2: 0.981530  < 1
+  [11, 5, 5, 4] blocks  1100  gamma(axis) 0.967207  best adversary of range 2: 1.005620
+  [8, 7, 5, 4] blocks  1120  gamma(axis) 0.930011  best adversary of range 2: 0.967365  < 1
+  [10, 7, 4, 4] blocks  1120  gamma(axis) 0.978421  best adversary of range 2: 1.019818
+  [9, 5, 5, 5] blocks  1125  gamma(axis) 0.911796  best adversary of range 2: 0.945654  < 1
+  [8, 6, 6, 4] blocks  1152  gamma(axis) 0.914045  best adversary of range 2: 0.950491  < 1
+  [9, 8, 4, 4] blocks  1152  gamma(axis) 0.970126  best adversary of range 2: 1.011643
+  [12, 6, 4, 4] blocks  1152  gamma(axis) 0.989855  best adversary of range 2: 1.031240
+  [7, 7, 6, 4] blocks  1176  gamma(axis) 0.904995  best adversary of range 2: 0.941206  < 1
+  [8, 6, 5, 5] blocks  1200  gamma(axis) 0.880417  best adversary of range 2: 0.912761  < 1
+  [10, 6, 5, 4] blocks  1200  gamma(axis) 0.932493  best adversary of range 2: 0.970147  < 1
+  [12, 5, 5, 4] blocks  1200  gamma(axis) 0.959968  best adversary of range 2: 0.998506  < 1
+  [7, 7, 5, 5] blocks  1225  gamma(axis) 0.870922  best adversary of range 2: 0.902909  < 1
+  [11, 7, 4, 4] blocks  1232  gamma(axis) 0.969640  best adversary of range 2: 1.011231
+  [13, 6, 4, 4] blocks  1248  gamma(axis) 0.983998  best adversary of range 2: 1.025526
+  [10, 5, 5, 5] blocks  1250  gamma(axis) 0.899870  best adversary of range 2: 0.933776  < 1
+  [7, 6, 6, 5] blocks  1260  gamma(axis) 0.853543  best adversary of range 2: 0.884160  < 1
+  [9, 7, 5, 4] blocks  1260  gamma(axis) 0.914777  best adversary of range 2: 0.952261  < 1
+  [8, 8, 5, 4] blocks  1280  gamma(axis) 0.909325  best adversary of range 2: 0.946779  < 1
+  [10, 8, 4, 4] blocks  1280  gamma(axis) 0.958973  best adversary of range 2: 1.000720
+  [6, 6, 6, 6] blocks  1296  gamma(axis) 0.835711  best adversary of range 2: 0.864823  < 1
+  [9, 6, 6, 4] blocks  1296  gamma(axis) 0.898531  best adversary of range 2: 0.935056  < 1
+  [9, 8, 6, 3] blocks  1296  gamma(axis) 0.999727  best adversary of range 2: 1.054123
+  [9, 9, 4, 4] blocks  1296  gamma(axis) 0.955630  best adversary of range 2: 0.997433  < 1
+  4043 shapes, 40 with gamma(axis) < 1
+## arguments: --curve 4 5 6 7 8 9 10 11 12 13 14
+  cube  4: 1.284227  (r+1)^2 t = 32.106
+  cube  5: 1.051828  (r+1)^2 t = 37.866
+  cube  6: 0.864339  (r+1)^2 t = 42.353
+  cube  7: 0.717459  (r+1)^2 t = 45.917
+  cube  8: 0.602546  (r+1)^2 t = 48.806
+  cube  9: 0.511877  (r+1)^2 t = 51.188
+  cube 10: 0.439512  (r+1)^2 t = 53.181
+  cube 11: 0.381053  (r+1)^2 t = 54.872
+  cube 12: 0.333280  (r+1)^2 t = 56.324
+  cube 13: 0.293820  (r+1)^2 t = 57.589
+  cube 14: 0.260867  (r+1)^2 t = 58.695

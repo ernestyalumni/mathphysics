@@ -1,0 +1,6 @@
+E3: (-2 e1 + e2 + e3)/(1 + 3 e1) <= alpha sum x_i + kappa sum u_i x_j, x = u(u-1)/(1+u)
+  alpha 1/2 kappa 1/27: VALID, all 3185 coefficients of (1 + e1)^19 times the difference are positive
+  alpha 1/2 kappa 1/16: VALID, all 4857 coefficients of (1 + e1)^23 times the difference are positive
+  alpha 1/2 kappa 1/8: VALID, all 17145 coefficients of (1 + e1)^39 times the difference are positive
+  alpha 1/4 kappa 1/16: VALID, all 1467 coefficients of (1 + e1)^13 times the difference are positive
+  alpha 1/4 kappa 1/8: VALID, all 2515 coefficients of (1 + e1)^17 times the difference are positive

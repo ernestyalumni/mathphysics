@@ -1,0 +1,22 @@
+E1: exact gamma_I of the axis adversary
+  cube 1: 1/1
+  cube 2: 27/16
+  cube 3: 567/376
+  cube 4: 625/501
+  cube 5: 229376875/225402111
+  cube 6: 8146593/9748096
+  (a) sides at most 5: 70 shapes, 0 with gamma < 1; least over shapes with more than one block 229376875/225402111 = 1.017634103 at [5, 5, 5, 5]
+  (b) at most 750 blocks, smallest side >= 3, second smallest >= 4: 59 shapes, largest side 15
+      least gamma among those >= 1: 13931413065964419320471524065326709/13852030303882478056261087756421056 = 1.005730767 at [6, 6, 5, 4]
+      shapes with gamma < 1: [(750, [6, 5, 5, 5], "1907120195806621642052375/1954145522262975222360408", 0.9759356066779017)]
+  (c) spot checks
+      [2, 1, 1, 1]: 1.250000000  at least one: true
+      [2, 2, 1, 1]: 1.500000000  at least one: true
+      [2, 2, 2, 1]: 1.687500000  at least one: true
+      [2, 2, 2, 2]: 1.687500000  at least one: true
+      [11, 10, 9, 1]: 1.983754113  at least one: true
+      [12, 12, 12, 1]: 1.988783773  at least one: true
+      [11, 10, 9, 2]: 1.223544271  at least one: true
+      [12, 12, 12, 2]: 1.185270513  at least one: true
+      [12, 11, 3, 3]: 1.165451919  at least one: true
+      [16, 16, 3, 3]: 1.128913017  at least one: true

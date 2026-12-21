@@ -1,0 +1,73 @@
+E2 certificate cube 6: box [6, 6, 6, 6], 1296 blocks
+  patch multiplier A = 0.0000000044  positive
+  mass of atom [(-1, 1), (-1, 1), (1, 2), (1, 2)] = 0.4034920758  positive
+  mass of atom [(-1, 1), (-1, 1), (3, 5), (3, 5)] = 0.1444940787  positive
+  mass of atom [(-4, 9), (-4, 9), (-4, 9), (-4, 9)] = 0.1111155157  positive
+  total mass b_0 = 0.6591016702, at most one: true
+  121 far orbits, least slack 2.985540e-3 at [2, 0, 0, 0]
+  kappa = 1.1315809034, loss = 0.9799717882, rate at g = 1: 0.1516091152
+  threshold = 0.866020083284, below one: true
+  threshold < 867/1000  threshold < 870/1000  threshold < 88/100  threshold < 9/10  threshold < 97/100  threshold < 98/100
+  weight sum W = 579696, C_0 = 302670512
+  exact A = 4329/991967816189
+  exact kappa = 1122491837584/991967816189, exact loss = 972100474670/991967816189
+  exact mass = 400251153328/991967816189
+  exact mass = 143333475675/991967816189
+  exact mass = 110223015408/991967816189
+  exact threshold = 37388479795/43172762984
+  verdict: VALID
+E2 certificate cube 7: box [7, 7, 7, 7], 2401 blocks
+  patch multiplier A = 0.0000000025  positive
+  mass of atom [(-1, 1), (-1, 1), (1, 2), (1, 2)] = 0.2775036778  positive
+  mass of atom [(-1, 1), (-1, 1), (3, 5), (3, 5)] = 0.1416579136  positive
+  mass of atom [(-3, 7), (-3, 7), (-3, 7), (-3, 7)] = 0.0924646485  positive
+  total mass b_0 = 0.5116262399, at most one: true
+  205 far orbits, least slack 4.866883e-3 at [2, 0, 0, 0]
+  kappa = 1.0471378396, loss = 0.7533879873, rate at g = 1: 0.2937498523
+  threshold = 0.719473558099, below one: true
+  threshold < 867/1000  threshold < 870/1000  threshold < 88/100  threshold < 9/10  threshold < 72/100  threshold < 73/100  threshold < 97/100  threshold < 98/100
+  weight sum W = 999832, C_0 = 493737744
+  exact A = 148/58846381979
+  exact kappa = 147950276177152/141290163131579, exact loss = 133002471832/176539145937
+  exact mass = 2332869632/8406625997
+  exact mass = 33344222775/235385527916
+  exact mass = 1332541231/14411358852
+  exact threshold = 39917366858579/55481353566432
+  verdict: VALID
+E2 certificate cube 8: box [8, 8, 8, 8], 4096 blocks
+  patch multiplier A = 0.0000000014  positive
+  mass of atom [(-1, 1), (-1, 1), (1, 2), (1, 2)] = 0.2045774967  positive
+  mass of atom [(-1, 1), (-1, 1), (3, 5), (3, 5)] = 0.1246854826  positive
+  mass of atom [(-3, 7), (-3, 7), (-3, 7), (-3, 7)] = 0.0731922028  positive
+  total mass b_0 = 0.4024551822, at most one: true
+  325 far orbits, least slack 5.394414e-3 at [2, 0, 0, 0]
+  kappa = 0.9737519222, loss = 0.5892620177, rate at g = 1: 0.3844899045
+  threshold = 0.605145935268, below one: true
+  threshold < 867/1000  threshold < 870/1000  threshold < 88/100  threshold < 9/10  threshold < 72/100  threshold < 73/100  threshold < 61/100  threshold < 62/100  threshold < 97/100  threshold < 98/100
+  weight sum W = 1709392, C_0 = 869470992
+  exact A = 740/542134166081
+  exact kappa = 2111616745265/2168536664324, exact loss = 319459072560/542134166081
+  exact mass = 110908450560/542134166081
+  exact mass = 270385040625/2168536664324
+  exact mass = 158719975379/2168536664324
+  exact threshold = 255567258048/422323349053
+  verdict: VALID
+E2 certificate box 6 x 6 x 5 x 5: box [6, 6, 5, 5], 900 blocks
+  patch multiplier A = 0.0000000065  positive
+  mass of atom [(-1, 1), (-1, 1), (1, 2), (1, 2)] = 0.5936964290  positive
+  mass of atom [(-1, 1), (-1, 1), (5, 7), (5, 7)] = 0.0640939311  positive
+  mass of atom [(-3, 7), (-3, 7), (-3, 7), (-3, 7)] = 0.1378472107  positive
+  total mass b_0 = 0.7956375707, at most one: true
+  121 far orbits, least slack 3.767100e-3 at [2, 0, 0, 0]
+  kappa = 1.2319020651, loss = 1.1893402588, rate at g = 1: 0.0425618063
+  threshold = 0.965450332895, below one: true
+  threshold < 97/100  threshold < 98/100
+  weight sum W = 412768, C_0 = 214172392
+  exact A = 9480/1456805883667
+  exact kappa = 26919632648192/21852088255005, exact loss = 5197913660320/4370417651001
+  exact mass = 2594701352480/4370417651001
+  exact mass = 7570736425/118119395973
+  exact mass = 602449882636/4370417651001
+  exact threshold = 812174009425/841238520256
+  verdict: VALID
+E2: 4 of 4 certificates valid
