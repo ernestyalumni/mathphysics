@@ -399,7 +399,10 @@ whole inner side on the exceptional pins for each chosen
 tolerance and then sending the tolerance to zero.
 Conversely (6) gives such choices on its schedule via
 near minimizers. Thus (7) with deletion identifies the
-missing weak-angle input exactly. A finite failed trial
+missing weak-angle input exactly. With the other premises
+this angle suffices for the exclusion. A gap alone need
+not imply it, even after changing stride, as the reversible
+product in R552ce Section 2 shows. A finite failed trial
 does not disprove a returned rate.
 
 For the rest of the implication retain the separate

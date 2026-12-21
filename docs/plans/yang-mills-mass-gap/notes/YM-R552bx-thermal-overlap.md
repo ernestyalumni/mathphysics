@@ -3,8 +3,8 @@
 ## Result
 
 In the three-step criterion R552bs it suffices to have
-a bounded ground-normalized trace at a positive duration
-strictly below **four sample strides** on the same spatial
+a bounded ground-normalized trace at a positive limiting duration
+strictly below **four limiting sample strides** on the same spatial
 torus and at the same coupling, together with the original
 short-bridge angle. This includes twice the stride. Neither
 the full issued-period trace cap nor purity tending to one

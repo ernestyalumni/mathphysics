@@ -430,5 +430,7 @@ of (7). No numerical run or continuum gap claim.
 
 Check the rectangle sum in (5) and the exact unmarked
 control. For a Wilson estimate, bound the signed quadratic
-forms before taking absolute errors. Pin sets can be
-chosen independently but must be retained at both ends.
+forms before taking absolute errors.
+At 9/20 one pin already detects the bit. At 49/100
+either pin alone passes and both together detect it.
+See R552ce Section 1 for the exact one-pin comparison.
