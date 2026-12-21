@@ -336,8 +336,13 @@ def load_gram(path, state_ids):
     idset = set(state_ids)
     gram = {}
     s_seen = set()
+    selected_count = 0
+    seen = set()
     for row in rows:
         s = parse_fraction(row[headers["s"]])
+        if s != S_EXPECTED:
+            continue
+        selected_count += 1
         s_seen.add(s)
         i = int(str(row[headers["i"]]).strip())
         j = int(str(row[headers["j"]]).strip())
@@ -348,13 +353,13 @@ def load_gram(path, state_ids):
         if i not in idset or j not in idset:
             raise ValueError("gram index outside state set")
         a, b = (i, j) if i <= j else (j, i)
-        prev = gram.get((a, b))
-        if prev is not None and prev != (lo, hi):
-            raise ValueError("inconsistent duplicate gram entry")
+        if i > j or (a, b) in seen:
+            raise ValueError("invalid or duplicate upper-triangular gram entry")
+        seen.add((a, b))
         gram[(a, b)] = (lo, hi)
         if a != b:
             gram[(b, a)] = (lo, hi)
-    return gram, s_seen, len(rows)
+    return gram, s_seen, selected_count
 
 
 def gram_iv(gram, i, j):
@@ -631,8 +636,8 @@ def enclose_chart_coords(box, signs):
             s_lo += sq[0]
             s_hi += sq[1]
         denom = (SCALE + s_lo, SCALE + s_hi)
-        numer0 = (SCALE - s_hi, SCALE - s_lo)
-        q0 = iv_div_pos(numer0, denom)
+        q0 = ((SCALE - s_hi) * SCALE // (SCALE + s_hi),
+              ceil_div((SCALE - s_lo) * SCALE, SCALE + s_lo))
         if signs[gi] < 0:
             q0 = iv_neg(q0)
         coords[q_index] = iv_clip_unit(q0)
@@ -875,6 +880,13 @@ def main(argv):
             if not os.path.isfile(p):
                 raise ValueError("missing input " + label)
             digests[label] = sha256_file(p)
+        expected = {
+            "gram.csv": "8d0b5a13d9b213cce2da7e6bfc958ede56ca4b5c885e7117315bf802a10cf90f",
+            "features.csv": "213c0bffcc16d64634324f3ea9b9c10df45814afd8ce8f829f115d4819138684",
+            "states.csv": "eabd3fbfe65bfcadfc9ee0724e3856971bdbe808c30c19565a607894ada637d7",
+        }
+        if any(digests[k] != value for k,value in expected.items()):
+            raise ValueError("pinned input digest mismatch")
         states = load_states(states_csv)
         if len(states) != N_STATES_EXPECTED:
             issues.append("state count is %d, expected %d" % (len(states), N_STATES_EXPECTED))
@@ -1039,26 +1051,10 @@ def main(argv):
     del u2
     del V_poly
 
-    # mask convention
-    conventions = [
-        (True, True, "bit_set_negative_lsb_q1"),
-        (True, False, "bit_set_negative_msb_q1"),
-        (False, True, "bit_set_positive_lsb_q1"),
-        (False, False, "bit_set_positive_msb_q1"),
-    ]
-    chosen = conventions[0]
-    sample = passed[: min(4, len(passed))]
-    if sample:
-        scored = []
-        for bit_neg, lsb, name in conventions:
-            sc = convention_score(sample, trie_raw, trie_red, md_raw, md_red, bit_neg, lsb)
-            if sc is not None:
-                scored.append((sc, bit_neg, lsb, name))
-        if scored:
-            scored.sort()
-            chosen = (scored[0][1], scored[0][2], scored[0][3])
-
-    bit_negative, lsb_first, conv_name = chosen
+    # The registered primary orientation: set bit means negative
+    # scalar coordinate, least-significant bit for the first chord.
+    # This convention is fixed before loading any cover results.
+    bit_negative, lsb_first, conv_name = True, True, "bit_set_negative_lsb_q1"
 
     # path bookkeeping
     leaves_by_mask = {m: [] for m in range(8)}
@@ -1155,21 +1151,26 @@ def main(argv):
                 {"kind": "INVALID_EXTERIOR", "mask": mask, "path": path, "error": str(exc)}
             )
 
+    # Include pending and stopped subtrees in partition integrity.
+    # They carry no positive certificate, so any such subtree leaves
+    # the global sign unresolved even if its prefix partition is valid.
+    all_paths = {m:list(leaves_by_mask[m]) for m in range(8)}
+    for record in list(pending or []) + list(depth_stop or []):
+        try:
+            mask, path = int(record[0]), normalize_path(record[1])
+            if mask not in all_paths:
+                raise ValueError("mask outside chart range")
+            all_paths[mask].append(path)
+        except Exception as exc:
+            overlap_issues.append("pending/stopped schema: " + str(exc))
     coverage = {}
     missing = []
-    if not incomplete:
-        for mask in range(8):
-            ok, why = prefix_complete(leaves_by_mask[mask])
-            coverage[str(mask)] = {"complete": ok, "reason": why, "leaves": len(leaves_by_mask[mask])}
-            if not ok:
-                missing.append("mask %d: %s" % (mask, why))
-    else:
-        for mask in range(8):
-            coverage[str(mask)] = {
-                "complete": False,
-                "reason": "incomplete cover; known leaves only",
-                "leaves": len(leaves_by_mask[mask]),
-            }
+    for mask in range(8):
+        ok, why = prefix_complete(all_paths[mask])
+        coverage[str(mask)] = {"partition_complete": ok, "reason": why,
+                               "leaves": len(all_paths[mask])}
+        if not ok:
+            missing.append("mask %d: %s" % (mask, why))
 
     cover_raw_terms = cover.get("raw_terms")
     cover_red_terms = cover.get("reduced_terms")
@@ -1201,7 +1202,7 @@ def main(argv):
         issues.extend(missing)
 
     complete_cover = (not incomplete) and (not missing) and (not overlap_issues)
-    known_ok = (n_pass_bad == 0 and n_ext_bad == 0 and not overlap_issues)
+    known_ok = (n_pass_bad == 0 and n_ext_bad == 0 and not issues)
 
     if incomplete and known_ok:
         verdict = "PARTIAL"
