@@ -113,3 +113,16 @@ The conditional claim is solely the Gram rate implication. The smallest size all
 Indeed their intersection is A=c[(1+cx)/(1+x)]^3; the j=0 expression decreases in A, while the j=1 expression increases. This lower bound concerns this single-absolute-cosine construction and is not an obstruction for the whole Gram class. It illustrates the need to enforce positivity of every atom.
 
 The actual induced-law weak patch gate at a fixed physical scale, vanishing defects, and the growing-box residual condition (P) are still separate prerequisites. This proof gives no estimate of the continuum Yang--Mills mass gap.
+
+## 5. Exact arithmetic comparison
+
+The primary exact checker was frozen at d2ade0b3dd82f1082f832201620ed0cc442c47b0. A separate Kimi-derived arithmetic reader was adapted by Codex to the declared side-nine parameters, signed target and new threshold before data (freeze 624c98f05, result a2aff3dad). Both bounded replays completed. All 16 sign masses, Walsh moments, four adjacent orbits and 490 far orbits passed. Every reported exact quantity agrees between the two reducers:
+
+| Quantity | Exact result |
+|---|---|
+| Minimum sign mass | 168883593585916267/155490840970756099200 |
+| Minimum finite far slack | 2131537/404000000 |
+| Minimizing absolute offset | (0,0,0,2) |
+| Threshold g | 1104184915011/1143828125000 |
+
+Primary evidence is `ledger/evidence/YM-R552optca/primary-output.tsv`. The arithmetic comparison is independent of the paper proof of the identity and defect passage, for which a cross-family source review is still pending. Nothing was measured on a Wilson or comparison law.
