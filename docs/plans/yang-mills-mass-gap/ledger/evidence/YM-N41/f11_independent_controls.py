@@ -2,6 +2,8 @@
 from fractions import Fraction as F
 from math import factorial, lcm, prod
 
+from f11_native_flint import fmpz_mat
+
 from f11_independent_certificate import (
     DEGREE, GROUPS, ZERO, barycentric_indices, chart_atomic, evaluate, integer_tensor,
     mapped_controls, root_layouts, split, verify_controls,
@@ -36,6 +38,13 @@ def direct_check(poly, vertices, bary):
 
 
 def main():
+    a = [[1<<513, -(1<<70), 0], [7, -31, 2**63]]
+    b = [[-(1<<449), 1], [0, -17], [23, -(1<<64)]]
+    c = fmpz_mat(a) * fmpz_mat(b)
+    for i in range(2):
+        for j in range(2):
+            if c[i,j] != sum(a[i][k]*b[k][j] for k in range(3)):
+                raise ValueError("native FLINT exact signed integer adapter mismatch")
     poly={ZERO:3,(2,0,0,0,0,0):1,(0,1,2,0,0,0):-2,
           (0,0,0,1,1,3):5,(8,2,6,4,3,1):2}
     bary=((F(2,3),F(1,3)),(F(1,7),F(2,7),F(4,7)),
@@ -62,7 +71,7 @@ def main():
         expected=-1 if i in (0,2) else 1
         if evaluate(plus[i],point)*expected !=evaluate(minus[i],point):
             raise ValueError("wrong stereographic scalar orientation")
-    print("PASS 3 affine evaluations, constant signs, and 7 orientation checks")
+    print("PASS 4 FLINT scalar products, 3 affine evaluations, constant signs, and 7 orientation checks")
 
 
 if __name__=="__main__":

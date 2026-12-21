@@ -141,3 +141,15 @@ is still checked in full and duplicate chart/budget/target triples
 are rejected. The aggregate uses the distinct eight chart identities.
 The same rational monomial image is reused across base polynomials
 to reduce repeated expansions; no formula or threshold changes.
+
+Pre-execution environment amendment: the default Python installation
+does not provide python-flint. The existing native FLINT 2.8.4 library
+and its C headers do provide the necessary exact fmpz matrix API.
+The separate minimal ctypes adapter f11_native_flint.py adopts
+that ABI and the same integer matrix multiplication, with one thread.
+No installation is requested. In the prospective control script,
+compare a 2-by-3 times 3-by-2 product with direct signed Python
+integer dot products on values including 2^513 and -2^449.
+All four entries must agree before the other controls. The affine
+formula, signed polynomial inputs and resource caps are unchanged.
+This is an environment dependency fix before any execution.

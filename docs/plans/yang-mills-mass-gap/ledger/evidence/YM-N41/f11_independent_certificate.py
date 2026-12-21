@@ -13,7 +13,7 @@ import json
 from math import factorial, lcm, prod
 from pathlib import Path
 
-from flint import fmpz_mat
+from f11_native_flint import fmpz_mat
 
 
 CAP = 4
