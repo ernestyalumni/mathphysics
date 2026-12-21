@@ -1,4 +1,4 @@
-DECISION RULE (registration Section 4) applied to the grid output file
+DECISION RULE (registration Section 4) applied to 1 output file(s)
 CELL h/n=1/2 ml=4: mixed
   P3 h/n=1/2 (h=2,3,4) ml=4: delta 0.07023/0.10639/0.13493  r46 [1.515,1.515] G  r68 [1.268,1.268] U
   P4 h/n=1/2 (h=2,3,4) ml=4: delta 0.07104/0.10671/0.13531  r46 [1.502,1.502] G  r68 [1.268,1.268] U
@@ -34,37 +34,37 @@ EXTRAPOLATIONS (estimated, models delta = d_inf - c/n and d_inf - c/n^2 fitted t
   P4 ml=8: delta(6)=0.05107 delta(8)=0.07457 -> inf estimates 0.14508 (1/n) 0.10479 (1/n^2)
   P4 ml=16: delta(6)=0.01220 delta(8)=0.02277 -> inf estimates 0.05449 (1/n) 0.03637 (1/n^2)
 LAMBDA TABLE: Lambda_lb = (32/21) g4_lb - 2/3 - 16 d3_hi - 6 d4_hi (needs g_4 at the same n,h); Lambda_cap with g_4 = 1 and d_lo; required g_4 = 7/16 + 10.5 d3_hi + 63/16 d4_hi
-  n=2 h=1 ml=0: d3 [0.08724,0.08724] d4 [0.07763,0.07763] required g4 > 1.6591 (certified), Lambda_cap -1.0044; g4 [0.377466,0.377466] Lambda_lb -1.9530 Lambda_ub -1.9530 -> FAIL (certified)
-  n=2 h=1 ml=4: d3 [0.02891,0.02891] d4 [0.03019,0.03019] required g4 > 0.8600 (certified), Lambda_cap 0.2134; g4 [0.928363,0.928363] Lambda_lb 0.1042 Lambda_ub 0.1042 -> PASS (certified)
-  n=2 h=1 ml=8: d3 [0.00598,0.00598] d4 [0.00708,0.00708] required g4 > 0.5281 (certified), Lambda_cap 0.7190; g4 [0.987645,0.987645] Lambda_lb 0.7002 Lambda_ub 0.7002 -> PASS (certified)
-  n=3 h=1 ml=0: d3 [0.09517,0.09517] d4 [0.07777,0.07777] required g4 > 1.7430 (certified), Lambda_cap -1.1321 -> FAIL for every g_4 <= 1 (certified)
-  n=3 h=1 ml=4: d3 [0.05173,0.05173] d4 [0.04777,0.04777] required g4 > 1.1688 (certified), Lambda_cap -0.2572 -> FAIL for every g_4 <= 1 (certified)
-  n=3 h=1 ml=8: d3 [0.01725,0.01725] d4 [0.01843,0.01843] required g4 > 0.6912 (certified), Lambda_cap 0.4705
-  n=4 h=2 ml=0: d3 [0.13432,0.13432] d4 [0.12066,0.12066] required g4 > 2.3229 (certified), Lambda_cap -2.0159; g4 [0.304109,0.304109] Lambda_lb -3.0763 Lambda_ub -3.0763 -> FAIL (certified)
-  n=4 h=2 ml=4: d3 [0.07023,0.07023] d4 [0.07104,0.07104] required g4 > 1.4547 (certified), Lambda_cap -0.6928; g4 [0.920889,0.920889] Lambda_lb -0.8134 Lambda_ub -0.8134 -> FAIL (certified)
-  n=4 h=2 ml=8: d3 [0.02323,0.02323] d4 [0.02659,0.02659] required g4 > 0.7861 (certified), Lambda_cap 0.3260; g4 [0.991347,0.991347] Lambda_lb 0.3128 Lambda_ub 0.3128 -> PASS (certified)
-  n=4 h=2 ml=16: d3 [0.00348,0.00348] d4 [0.00440,0.00440] required g4 > 0.4914 (certified), Lambda_cap 0.7750; g4 [0.999547,0.999552] Lambda_lb 0.7743 Lambda_ub 0.7743 -> PASS (certified)
-  n=4 h=3 ml=0: d3 [0.15835,0.15835] d4 [0.15572,0.15572] required g4 > 2.7134 (certified), Lambda_cap -2.6109; g4 [0.500761,0.500761] Lambda_lb -3.3716 Lambda_ub -3.3716 -> FAIL (certified)
-  n=4 h=3 ml=4: d3 [0.06846,0.06846] d4 [0.07485,0.07485] required g4 > 1.4510 (certified), Lambda_cap -0.6872; g4 [0.981727,0.981727] Lambda_lb -0.7151 Lambda_ub -0.7151 -> FAIL (certified)
-  n=4 h=3 ml=8: d3 [0.02076,0.02076] d4 [0.02412,0.02412] required g4 > 0.7505 (certified), Lambda_cap 0.3803; g4 [0.998807,0.998807] Lambda_lb 0.3784 Lambda_ub 0.3784 -> PASS (certified)
-  n=4 h=3 ml=16: d3 [0.00317,0.00317] d4 [0.00390,0.00390] required g4 > 0.4861 (certified), Lambda_cap 0.7831; g4 [0.999113,0.999975] Lambda_lb 0.7817 Lambda_ub 0.7830 -> PASS (certified)
-  n=6 h=3 ml=0: d3 [0.17009,0.17009] d4 [0.15590,0.15590] required g4 > 2.8373 (certified), Lambda_cap -2.7997 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=3 ml=4: d3 [0.10639,0.10639] d4 [0.10671,0.10671] required g4 > 1.9747 (certified), Lambda_cap -1.4853 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=3 ml=8: d3 [0.04657,0.04657] d4 [0.05107,0.05107] required g4 > 1.1276 (certified), Lambda_cap -0.1944 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=3 ml=16: d3 [0.01040,0.01040] d4 [0.01220,0.01220] required g4 > 0.5947 (certified), Lambda_cap 0.6176
-  n=6 h=4 ml=0: d3 [0.18840,0.18840] d4 [0.18305,0.18305] required g4 > 3.1365 (certified), Lambda_cap -3.2556 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=4 ml=4: d3 [0.10635,0.10635] d4 [0.11232,0.11232] required g4 > 1.9965 (certified), Lambda_cap -1.5184 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=4 ml=8: d3 [0.04450,0.04450] d4 [0.04929,0.04929] required g4 > 1.0988 (certified), Lambda_cap -0.1506 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=4 ml=16: d3 [0.01001,0.01001] d4 [0.01155,0.01155] required g4 > 0.5881 (certified), Lambda_cap 0.6277
-  n=6 h=5 ml=0: d3 [0.20181,0.20181] d4 [0.20417,0.20417] required g4 > 3.3604 (certified), Lambda_cap -3.5968 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=5 ml=4: d3 [0.10527,0.10527] d4 [0.11381,0.11381] required g4 > 1.9909 (certified), Lambda_cap -1.5100 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=5 ml=8: d3 [0.04348,0.04348] d4 [0.04784,0.04784] required g4 > 1.0824 (certified), Lambda_cap -0.1255 -> FAIL for every g_4 <= 1 (certified)
-  n=6 h=5 ml=16: d3 [0.00986,0.00986] d4 [0.01131,0.01131] required g4 > 0.5855 (certified), Lambda_cap 0.6316
-  n=8 h=4 ml=0: d3 [0.19663,0.19663] d4 [0.18311,0.18311] required g4 > 3.2231 (certified), Lambda_cap -3.3876 -> FAIL for every g_4 <= 1 (certified)
-  n=8 h=4 ml=4: d3 [0.13493,0.13493] d4 [0.13531,0.13531] required g4 > 2.3871 (certified), Lambda_cap -2.1136 -> FAIL for every g_4 <= 1 (certified)
-  n=8 h=4 ml=8: d3 [0.06947,0.06947] d4 [0.07457,0.07457] required g4 > 1.4606 (certified), Lambda_cap -0.7018 -> FAIL for every g_4 <= 1 (certified)
-  n=8 h=4 ml=16: d3 [0.02029,0.02029] d4 [0.02277,0.02277] required g4 > 0.7402 (certified), Lambda_cap 0.3959
-  n=8 h=6 ml=0: d3 [0.22137,0.22137] d4 [0.22128,0.22128] required g4 > 3.6332 (certified), Lambda_cap -4.0124 -> FAIL for every g_4 <= 1 (certified)
-  n=8 h=6 ml=4: d3 [0.13460,0.13460] d4 [0.14285,0.14285] required g4 > 2.4133 (certified), Lambda_cap -2.1536 -> FAIL for every g_4 <= 1 (certified)
-  n=8 h=6 ml=8: d3 [0.06666,0.06666] d4 [0.07194,0.07194] required g4 > 1.4207 (certified), Lambda_cap -0.6411 -> FAIL for every g_4 <= 1 (certified)
-  n=8 h=6 ml=16: d3 [0.01965,0.01965] d4 [0.02167,0.02167] required g4 > 0.7291 (certified), Lambda_cap 0.4128
+  n=2 h=1 ml=0 (mu=ml/n=0.00): d3 [0.08724,0.08724] d4 [0.07763,0.07763] required g4 > 1.6591 (certified), Lambda_cap -1.0044; g4 [0.377466,0.377466] Lambda_lb -1.9530 Lambda_ub -1.9530 -> FAIL (certified)
+  n=2 h=1 ml=4 (mu=ml/n=2.00): d3 [0.02891,0.02891] d4 [0.03019,0.03019] required g4 > 0.8600 (certified), Lambda_cap 0.2134; g4 [0.928363,0.928363] Lambda_lb 0.1042 Lambda_ub 0.1042 -> PASS (certified)
+  n=2 h=1 ml=8 (mu=ml/n=4.00): d3 [0.00598,0.00598] d4 [0.00708,0.00708] required g4 > 0.5281 (certified), Lambda_cap 0.7190; g4 [0.987645,0.987645] Lambda_lb 0.7002 Lambda_ub 0.7002 -> PASS (certified)
+  n=3 h=1 ml=0 (mu=ml/n=0.00): d3 [0.09517,0.09517] d4 [0.07777,0.07777] required g4 > 1.7430 (certified), Lambda_cap -1.1321 -> FAIL for every g_4 <= 1 (certified)
+  n=3 h=1 ml=4 (mu=ml/n=1.33): d3 [0.05173,0.05173] d4 [0.04777,0.04777] required g4 > 1.1688 (certified), Lambda_cap -0.2572 -> FAIL for every g_4 <= 1 (certified)
+  n=3 h=1 ml=8 (mu=ml/n=2.67): d3 [0.01725,0.01725] d4 [0.01843,0.01843] required g4 > 0.6912 (certified), Lambda_cap 0.4705
+  n=4 h=2 ml=0 (mu=ml/n=0.00): d3 [0.13432,0.13432] d4 [0.12066,0.12066] required g4 > 2.3229 (certified), Lambda_cap -2.0159; g4 [0.304109,0.304109] Lambda_lb -3.0763 Lambda_ub -3.0763 -> FAIL (certified)
+  n=4 h=2 ml=4 (mu=ml/n=1.00): d3 [0.07023,0.07023] d4 [0.07104,0.07104] required g4 > 1.4547 (certified), Lambda_cap -0.6928; g4 [0.920889,0.920889] Lambda_lb -0.8134 Lambda_ub -0.8134 -> FAIL (certified)
+  n=4 h=2 ml=8 (mu=ml/n=2.00): d3 [0.02323,0.02323] d4 [0.02659,0.02659] required g4 > 0.7861 (certified), Lambda_cap 0.3260; g4 [0.991347,0.991347] Lambda_lb 0.3128 Lambda_ub 0.3128 -> PASS (certified)
+  n=4 h=2 ml=16 (mu=ml/n=4.00): d3 [0.00348,0.00348] d4 [0.00440,0.00440] required g4 > 0.4914 (certified), Lambda_cap 0.7750; g4 [0.999547,0.999552] Lambda_lb 0.7743 Lambda_ub 0.7743 -> PASS (certified)
+  n=4 h=3 ml=0 (mu=ml/n=0.00): d3 [0.15835,0.15835] d4 [0.15572,0.15572] required g4 > 2.7134 (certified), Lambda_cap -2.6109; g4 [0.500761,0.500761] Lambda_lb -3.3716 Lambda_ub -3.3716 -> FAIL (certified)
+  n=4 h=3 ml=4 (mu=ml/n=1.00): d3 [0.06846,0.06846] d4 [0.07485,0.07485] required g4 > 1.4510 (certified), Lambda_cap -0.6872; g4 [0.981727,0.981727] Lambda_lb -0.7151 Lambda_ub -0.7151 -> FAIL (certified)
+  n=4 h=3 ml=8 (mu=ml/n=2.00): d3 [0.02076,0.02076] d4 [0.02412,0.02412] required g4 > 0.7505 (certified), Lambda_cap 0.3803; g4 [0.998807,0.998807] Lambda_lb 0.3784 Lambda_ub 0.3784 -> PASS (certified)
+  n=4 h=3 ml=16 (mu=ml/n=4.00): d3 [0.00317,0.00317] d4 [0.00390,0.00390] required g4 > 0.4861 (certified), Lambda_cap 0.7831; g4 [0.999113,0.999975] Lambda_lb 0.7817 Lambda_ub 0.7830 -> PASS (certified)
+  n=6 h=3 ml=0 (mu=ml/n=0.00): d3 [0.17009,0.17009] d4 [0.15590,0.15590] required g4 > 2.8373 (certified), Lambda_cap -2.7997 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=3 ml=4 (mu=ml/n=0.67): d3 [0.10639,0.10639] d4 [0.10671,0.10671] required g4 > 1.9747 (certified), Lambda_cap -1.4853 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=3 ml=8 (mu=ml/n=1.33): d3 [0.04657,0.04657] d4 [0.05107,0.05107] required g4 > 1.1276 (certified), Lambda_cap -0.1944 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=3 ml=16 (mu=ml/n=2.67): d3 [0.01040,0.01040] d4 [0.01220,0.01220] required g4 > 0.5947 (certified), Lambda_cap 0.6176
+  n=6 h=4 ml=0 (mu=ml/n=0.00): d3 [0.18840,0.18840] d4 [0.18305,0.18305] required g4 > 3.1365 (certified), Lambda_cap -3.2556 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=4 ml=4 (mu=ml/n=0.67): d3 [0.10635,0.10635] d4 [0.11232,0.11232] required g4 > 1.9965 (certified), Lambda_cap -1.5184 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=4 ml=8 (mu=ml/n=1.33): d3 [0.04450,0.04450] d4 [0.04929,0.04929] required g4 > 1.0988 (certified), Lambda_cap -0.1506 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=4 ml=16 (mu=ml/n=2.67): d3 [0.01001,0.01001] d4 [0.01155,0.01155] required g4 > 0.5881 (certified), Lambda_cap 0.6277
+  n=6 h=5 ml=0 (mu=ml/n=0.00): d3 [0.20181,0.20181] d4 [0.20417,0.20417] required g4 > 3.3604 (certified), Lambda_cap -3.5968 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=5 ml=4 (mu=ml/n=0.67): d3 [0.10527,0.10527] d4 [0.11381,0.11381] required g4 > 1.9909 (certified), Lambda_cap -1.5100 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=5 ml=8 (mu=ml/n=1.33): d3 [0.04348,0.04348] d4 [0.04784,0.04784] required g4 > 1.0824 (certified), Lambda_cap -0.1255 -> FAIL for every g_4 <= 1 (certified)
+  n=6 h=5 ml=16 (mu=ml/n=2.67): d3 [0.00986,0.00986] d4 [0.01131,0.01131] required g4 > 0.5855 (certified), Lambda_cap 0.6316
+  n=8 h=4 ml=0 (mu=ml/n=0.00): d3 [0.19663,0.19663] d4 [0.18311,0.18311] required g4 > 3.2231 (certified), Lambda_cap -3.3876 -> FAIL for every g_4 <= 1 (certified)
+  n=8 h=4 ml=4 (mu=ml/n=0.50): d3 [0.13493,0.13493] d4 [0.13531,0.13531] required g4 > 2.3871 (certified), Lambda_cap -2.1136 -> FAIL for every g_4 <= 1 (certified)
+  n=8 h=4 ml=8 (mu=ml/n=1.00): d3 [0.06947,0.06947] d4 [0.07457,0.07457] required g4 > 1.4606 (certified), Lambda_cap -0.7018 -> FAIL for every g_4 <= 1 (certified)
+  n=8 h=4 ml=16 (mu=ml/n=2.00): d3 [0.02029,0.02029] d4 [0.02277,0.02277] required g4 > 0.7402 (certified), Lambda_cap 0.3959
+  n=8 h=6 ml=0 (mu=ml/n=0.00): d3 [0.22137,0.22137] d4 [0.22128,0.22128] required g4 > 3.6332 (certified), Lambda_cap -4.0124 -> FAIL for every g_4 <= 1 (certified)
+  n=8 h=6 ml=4 (mu=ml/n=0.50): d3 [0.13460,0.13460] d4 [0.14285,0.14285] required g4 > 2.4133 (certified), Lambda_cap -2.1536 -> FAIL for every g_4 <= 1 (certified)
+  n=8 h=6 ml=8 (mu=ml/n=1.00): d3 [0.06666,0.06666] d4 [0.07194,0.07194] required g4 > 1.4207 (certified), Lambda_cap -0.6411 -> FAIL for every g_4 <= 1 (certified)
+  n=8 h=6 ml=16 (mu=ml/n=2.00): d3 [0.01965,0.01965] d4 [0.02167,0.02167] required g4 > 0.7291 (certified), Lambda_cap 0.4128
