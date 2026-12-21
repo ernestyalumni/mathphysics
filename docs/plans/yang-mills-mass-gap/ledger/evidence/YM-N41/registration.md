@@ -230,3 +230,81 @@ and closed row mean under the central magnetic probability.
 The arithmetic implementation must freeze its exact
 contraction and row-cover specification and independent reader
 before any acquisition.
+
+### B0. Frozen rank-only first pilot
+
+This fixes the first Stage B command and decision rule, without
+magnetic Gram acquisition. The three physical path-label caps
+are K=0,1,2. Enumerate every lexicographic tuple of the eleven
+twice-spins n in [0,K]^11, in the path order stated above. For
+each tuple compute the two endpoint fusion-pair lists by the
+trivalent rule, and the four remaining vertex triangle/parity
+indicators. Keep even the zero-rank label rows. An admissible
+fusion pair has each channel in its full Clebsch--Gordan
+interval up to 2K, and the two channels together with n_01
+must be able to fuse to zero. The two endpoint lists are
+independent choices, so the multiplicity is their product
+when all four trivalent rules hold.
+
+The primary writes a new per-label CSV with columns
+
+    cap,labels,trivalent_mask,M0,M1,rank,channels0,channels1,mutation_rank
+
+where labels is the fixed eleven-character twice-spin string
+including leading zeros. Bit i of trivalent_mask records
+admissibility at vertex i+2, in order 2,3,4,5. The channel
+fields are ordered pairs serialized as a comma-separated
+pair of nonnegative integers, with semicolon between pairs
+(an empty list is the empty field). The explicit mutation
+deliberately discards internal fusion labels>K at both
+endpoints, preserving all other choices, and is a negative
+control only. Write a second, three-row aggregate CSV with
+
+    cap,label_rows,admissible_labels,rank,mutation_rank,
+        theta_labels,theta_rank,max_fusion0,max_fusion1,
+        control_rank,control_mutation
+
+The theta restriction keeps the two faces (01,12,02)
+and (01,14,04), setting 03,05,13,23,15,45 to zero.
+The scaled fusion control sets 01,23,45 to zero,
+all other path spins to K. At cap K its allowed
+equal pair channels are 0,2,...,2K at each endpoint.
+
+Preregistered predictions, all required:
+
+- Cap zero has rank one and one accepted labeling.
+- Number of label rows equals (K+1)^11.
+- At cap K the scaled control has rank (K+1)^2
+  and mutation rank (floor(K/2)+1)^2, in particular
+  four vs one at K=1 and nine vs four at K=2.
+- For each cap the largest fusion label among admissible
+  labelings is 2K at both endpoints.
+- Both rank and admissible-label count grow strictly from
+  K=0 to 1 to 2. Mutation rank is strictly smaller than
+  rank at both nonzero caps.
+- The physical theta ranks and admissible-label counts
+  coincide, with values 1,4,11 at K=0,1,2, respectively.
+  These are the admissible triples a,b,J each <=K
+  by direct SU(2) triangle/parity counting.
+- No positive label multiplicity exceeds (K+1)^4,
+  since there are at most K+1 choices in each pair
+  tensor product.
+
+Independent source should compute the invariant multiplicity
+at all six vertices by repeated SU(2) character polynomial
+multiplication (the coefficient of spin zero), avoiding
+the primary endpoint-fusion enumeration for its rank check.
+Require agreement on every label multiplicity and on all
+aggregate ranks. A separate check of the explicit fusion
+lists and mutation counts from the defining triangle rule
+can be performed against the primary table. The independent
+source must be frozen first.
+
+Command: python3 -B rank_only.py LABEL_CSV SUMMARY_CSV
+Use new output files and one niced CPU, 300 seconds wall
+limit, 512 MiB address limit. Register and take fresh
+machine sample and claim before any execution. No GPU.
+Preserve a wall-time failure and partial data if necessary.
+No restart, cap extension, or silent source correction.
+No assumption about runtime for a subsequent magnetic
+Gram or uniform row-domain cover is inferred from ranking.
