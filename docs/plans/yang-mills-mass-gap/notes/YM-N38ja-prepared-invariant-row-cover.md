@@ -73,3 +73,46 @@ identities, determinant domain and scalar stationary ranges.
 Keep every partial or failed disposition, verify all accepted
 leaves, and require complete verified coverage before
 reporting the finite-corner sign.
+
+## Stage B primary acquisition
+
+Registration 389ea202b and source cd76a6bcb preceded all
+acquisition. Another model-family verifier was independently
+frozen by the PI before output. The registered command ran once
+with one niced monitored CPU, wall cap 240 s and 512 MiB address
+cap. It completed within the cap with exit status zero. No
+threshold, coefficient representation, parameter grid, source,
+or resource limit was changed and no retry was performed.
+
+The complete primary JSON is
+`ledger/evidence/YM-N38ja/cover-primary.json`, SHA-256
+`95941f133e2ee97db663b3c73b981f04049757832972f48f432bb761744a2b94`.
+
+| Factor-preserving terms | Symbolically reduced terms |
+|---:|---:|
+| 4075 | 1359 |
+
+| Processed nodes | Pass leaves | Exterior | Depth stops | Pending |
+|---:|---:|---:|---:|---:|
+| 938 | 470 | 0 | 0 | 0 |
+
+The primary result is a complete positive cover of both
+orientation-root rectangles, subject to its directed arithmetic
+and chart proof. The minimum pass lower is the strictly positive
+integer 264754015809073596163 divided by 2^80 (about 0.000219).
+All 470 leaves pass using the symbolically reduced polynomial;
+455 also pass using the factor-preserving representation.
+There are 224 leaves in mask zero and 246 in mask one; maximum
+depth is 14. The original N38i Cartesian cover's pending trees
+are separate, and are not silently reclassified. This new
+cover is the prospectively distinct invariant-polynomial test.
+
+The independent verifier must check every reached leaf and
+both complete prefix trees before program reliance on the
+global sign. If that succeeds, the signed polynomial criterion,
+together with the previously stated finite N38g/h analytic
+premises and full-spin tail, gives the actual ordinary-Wilson
+isotropic one-stride N35 comparison at q=1/2 on this fixed
+open three-face corner. The finite analytic premises and the
+spatial-volume and continuum gaps remain separate obligations.
+The primary CPU slot has been released.

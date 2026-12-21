@@ -1,0 +1,3 @@
+factor-preserving terms 4075 symbolically reduced terms 1359
+processed 938 passed 470 exterior 0 depth_stop 0 pending 0 status PASS
+exit=0
