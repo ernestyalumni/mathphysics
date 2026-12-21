@@ -1,0 +1,111 @@
+# N41 proposed independent verification and connected-corner controls
+
+This registration precedes any numerical acquisition. N41 sections
+1--3 give a paper proof; their exact rational inequalities can
+be checked in a single bounded CPU run. The two-square spin basis
+and the actual-return argument use the earlier R72, R80a and N38g
+notes. The double-corner rank and contraction in sections 4--5
+are additional finite regulator tests. No result is supplied for
+the full double corner.
+
+## A. Exact scalar proof verification
+
+Input beta=11949/5000. Use rational arithmetic only. Recompute the
+normalized Bessel coefficient bounds for n=1,2,3 from the positive
+series, summing k=0,...,48 with a first-omitted-term bound by the
+decreasing consecutive-term ratios. Alternatively derive tighter
+intervals by another rigorously bounded series. Separately check
+the hand proof inequalities using w bound [1427/1000,357/250],
+k=0,...,4, including each term and geometric remainder. The
+following exact comparisons are preregistered.
+
+1. 19/10 < H_0 < 1907/1000, 1567/1000 < H_1 < 1575/1000,
+   H_2 < 71/50, H_3 < 133/100.
+2. 49/100 < alpha_1 < 1/2, alpha_2 < 9/50,
+   alpha_3 < 1/20, and the factorial ceiling formula.
+3. Using the stated n=2,3 ceilings and factorial geometric
+   series from n=4, A2<1/100, B2<19/1000, G<143/50.
+4. Axis variance fundamental bound below (77/100)^2,
+   two-axis standard-deviation upper below 151/1000.
+   Mixed rectangle variance upper at most one, higher channel
+   pair contribution at most 65/1000, all additional mixed
+   standard-deviation sum below 29/1000.
+5. Mean departure of axis pairs below 2536/10000,
+   mixed a=b=1 below 241/10000, and other mixed below 25/10000.
+6. Final bound (245/719)^2 < 581/5000, the vstar=27/50
+   squared radical comparison, and 729/1771 < 21/50.
+
+Prediction: All comparisons pass, including the individually
+rounded term and tail bounds. If the latter fail, retain and
+report the failed comparison as well as the successful broader
+sum. No floating-point approximation decides any pass.
+
+Independent author receives the mathematical definitions,
+bound targets, and formulae, without any primary checker code.
+Freeze both sources before the single primary execution. One
+niced CPU for at most 60 seconds and 128 MiB address space on
+each primary or independent machine is sufficient. Claim and
+release before and after acquisition. Save every exact rational
+margin and a decision column.
+
+## B. Connected graph fusion-rank and local contraction pilot
+
+This is a prospective second stage. Freeze primary and
+independent sources in a separate commit after Stage A.
+No GPU run is authorized by this document.
+
+Input reduced graph path order (01,02,03,04,05,12,13,23,14,15,45),
+lengths (1,1,1,1,1,2,2,2,2,2,2).
+Physical label caps K=0,1,2. Produce rows for each admissible
+labeling with all allowed pairs (k_A,k_B) at vertex 0 and
+(ell_A,ell_B) at vertex 1, including fusion labels up to 2K.
+The second implementation should obtain the dimension of
+each invariant space directly via SU(2) character-polynomial
+multiplication or binary-spinor singlet multiplicity, independent
+of the primary pair enumeration. Require equality on every
+labeling's product multiplicity and aggregate rank.
+
+Controls and predictions:
+- K=0 has rank one.
+- At K=1, n=(0,1,1,1,1,1,1,0,1,1,0) has multiplicity four.
+  A deliberate cutoff of its fusion channels at K would
+  return one and must be detected.
+- The subspace with n_02 and n_04 or the corresponding
+  other-corner face edges active can be restricted to two
+  square faces sharing edge 01. Construct the actual
+  face fixture by choosing faces (01,12,02) and (01,14,04)
+  in the reduced graph, setting n_03,n_05,n_13,n_23,n_15,n_45=0.
+  The surviving label count must coincide with
+  a,b,J admissible by the triangle rule and parity for
+  detour lengths 3,1,3 at each K.
+- With s=0, the normalized magnetic Gram is the identity
+  in the full retained physical space. In the two-face
+  restriction the fundamental J=0 rectangle coefficient is
+  alpha_1^6 and its conditional Haar conjugation projection is
+  chi_1(A)chi_1(B)/2. It has a nonzero component outside the
+  separate trace algebra.
+- A single fixed path-label state has the same electric
+  coefficient for every distinct endpoint fusion choice.
+- For all K use the same untruncated beta=11949/5000
+  electric coefficients. No spin between 0 and K is dropped.
+  Compute the bounded tail (7) with rigorous union remainder
+  at N>=K, with N frozen before the run. A large tail or
+  unresolved sign is a valid outcome.
+
+First stage B rank-only execution on a niced CPU may be
+registered under a five-minute wall and 512 MiB cap.
+For exact magnetic Gram coefficients, primary CUDA C++
+can use rational binary-spinor tensors, common denominators,
+and modular primes, with a reconstruction bound from sums
+of absolute numerator products. No CRT result is uniquely
+signed unless the product of moduli exceeds twice that
+bound. Independent CPU implementation should either use
+rational tensors or exact Cartesian Haar moments after
+expanding one feature pair, and separately recover
+all selected contraction coefficients and Gram entries.
+Stage B execution registration must fix the selected
+input pairs, output schema, cap, prime list, reconstruction
+bound and predictors before any acquisition. A CPU pilot is
+enough to determine whether a GPU calculation is needed.
+No double-corner isotropic sign will be credited from rank,
+coefficient or subset controls alone.

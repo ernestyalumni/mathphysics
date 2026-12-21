@@ -1,0 +1,535 @@
+# YM-N41. Connected shared-edge Wilson comparison and the two-corner tensor design
+
+## Result
+
+On the ordinary SU(2) graph of two square faces sharing one edge,
+at beta_t=beta_s=11949/5000, the full-spin row test of N38g
+gives e<.1162 and the one-elementary-step N35 comparison
+at q=21/50=.42 for every early pin and terminal time 2<=t<=P-1.
+The graph has the six-link rectangle mode from N40, with its
+common edge and site projections included. The proof uses
+positive Bessel series and Haar spin-network orthogonality.
+For two full three-face corners sharing that edge, a complete
+fusion basis, a factorial tail, and an actual-return Gram contraction
+are specified. The full two-corner sign remains open.
+
+## Labels
+
+- **Conjectured**, a new natural-language all-spin finite-geometry
+  proof awaiting cross-family review. All bounds below are
+  deterministic rational inequalities.
+- **Derived algebra and design**, unexecuted full two-corner
+  contraction. Independent source freeze is required before
+  numerical validation or measurement.
+- No statement about spatial-volume-uniform estimates on the
+  isotropic lattice or physical continuum mass gaps is inferred.
+
+## Evidence
+
+R72, section on the coupled two-square model, and R80a, section
+on physical transfer, establish the theta graph's complete spin
+basis. N38g derives a true-return row test on three faces.
+N38b derives the one-link factorial ceiling and a spanning-tree
+feature bound. N40 section 1 identifies the shared-edge loop
+obstruction. N35C section 3 defines the conditional operators.
+All these source notes were opened in mathphysics@087cfdb1a.
+The present contribution combines the existing exact electric
+basis with a new direct bound for the full ordinary return at the
+isotropic coupling. The two-square geometry is an earlier
+benchmark (R72/R80a); the claim here concerns its all-pin
+conditional comparison.
+
+### 1. Exact two-face representation and actual return
+
+Let A and B be the two oriented length-three detours between
+the endpoints of the shared link, oriented the same way and
+closed against that link. Gauge-fix a spanning tree containing
+the common link. The two loop holonomies A,B are independent
+Haar variables on a single slice prior to the magnetic weight.
+The remaining gauge action is *one* simultaneous conjugation
+on A,B. The single-slice reference probability in the ordinary
+Wilson ring is
+
+    lambda(dA,dB) = exp(s tau(A)+s tau(B))/z(s)^2 dA dB,
+    z(s) = integral exp(s tau(U)) dU.
+
+It contains both magnetic half-weights, one from each incident
+temporal transfer. It is a product on the chord coordinates
+but the full electric kernel is not a product. The seven-link
+electric kernel is projected over all site gauges. At each
+degree-two vertex the two adjacent path spins must coincide.
+The three reduced path lengths are 3,1,3. Write a,b,J for
+twice-spins on the two detours and the shared link, d_n=n+1
+for dimensions, and alpha_n=c_n(beta_t)=I_(n+1)(beta_t)/I_1(beta_t).
+The admissible labels are
+
+    a,b>=0, J=|a-b|,|a-b|+2,...,a+b.
+
+At both trivalent endpoints the invariant has multiplicity
+one for these labels. In the common-link tree gauge the R72
+Wigner-matrix representative is
+
+    phi_(a,J,b)(A,B) = sqrt(d_a d_b/d_J)
+                      Tr[P_J(D^a(A) tensor D^b(B))],
+
+where P_J is the orthogonal projector onto spin J/2 in
+V_a tensor V_b. The projector is shared by the two detours.
+By Schur orthogonality the squared Haar norm of the unscaled
+trace is Tr(P_J^2)/(d_a d_b)=d_J/(d_a d_b).
+For different a,b use orthogonality of inequivalent
+irreducible matrix coefficients, and for different J use
+P_J P_J'=0. Completeness follows from the decomposition of
+V_a tensor V_b, with multiplicity one at both endpoints.
+The functions are real, since the antiunitary intertwiners
+identifying each SU(2) representation with its conjugate
+commute with the matrices and preserve every unique total-spin
+subspace. Equivalently the same proof below can use complex
+conjugates and L2 norms.
+
+For d_n=n+1 we have, uniformly,
+
+    |phi_(a,J,b)| <= sqrt(d_a d_b d_J),
+    E_lambda phi_(a,J,b) = sqrt(d_a d_b d_J) c_a(s)c_b(s).
+
+The first follows by summing the diagonal of a unitary over a
+rank-d_J projector. The second follows from centrality and
+the Weyl-character expansion, which gives E D^n(A)=c_n(s)I.
+The ordinary normalized electric kernel D is the Markov kernel
+
+    D(x,y)=sum_(a,J,b) alpha_a^3 alpha_J alpha_b^3
+                         phi_(a,J,b)(x) conjugate(phi_(a,J,b)(y)).
+
+Each power three is the convolution over a length-three
+detour. The shared elementary link contributes alpha_J
+once. The constant comes from a=b=J=0. The series
+converges absolutely uniformly: the preceding supremum
+and factorial upper on alpha give a convergent separable
+majorant after dropping the triangle restriction. Thus
+all manipulations of means and L2 norms below admit the
+ordinary sum without a regulator.
+
+For a=b=1,J=0, the projector onto the fundamental singlet
+is the antisymmetric two-dimensional-slot pairing. The
+identity Tr[P_0(A tensor B)]=Tr(AB^(-1))/2 gives
+phi_(1,0,1)=chi_1(AB^(-1)), Haar norm one and electric
+coefficient alpha_1^6. This is N40's six-link rectangle.
+It is the shared-link-spin-zero mode, which would be lost
+if the two nontrivial open detour representations were
+separately closed. Integrating its second loop over
+conjugation gives chi_1(A)chi_1(B)/2, and the nonzero
+residual is detected by the common spin basis. The J=2
+channel at a=b=1 has the same two outer spins, with shared
+spin one and electric coefficient alpha_1^6 alpha_2.
+Both are kept.
+
+At terminal time t, condition on the actual pin at time
+zero and the one-step ancestor x. Before integrating the
+ordinary return arc, each step is h D h with
+h=exp(s(tau(A)+tau(B))/2). Factoring the remaining arc
+at its first step gives the terminal row proportional to
+
+    D(x,y) F(y) lambda(dy),       F(y)=integral D(y,z) pi(dz)
+
+for a positive finite measure pi determined by the rest of
+that arc. A one-step return ending at the pin corresponds
+to a point measure. The same representation holds in the
+reverse direction with its own pi. In particular no
+endpoint tilt saturating an arbitrary external field is
+substituted for the ordinary return. Let
+
+    mu(x)=E_lambda D(x,Y),  sigma(x)^2=Var_lambda D(x,Y),
+    e=sup_x sigma(x)^2/mu(x)^2.
+
+This is N38g's sufficient criterion, now on the connected
+graph. Write p_x=D(x,.)/mu(x). Normalize F to integral
+one under lambda. By symmetry F is a convex mixture of
+the p_z. Both F and p_x have distance at most sqrt(e) from
+one in L2(lambda). Thus a_x=E_lambda(F p_x) >= 1-e,
+and the total variation distance of the normalized row
+F p_x lambda/a_x from F lambda is at most
+
+    [sqrt(e(1+e))+e]/[2(1-e)].
+
+The two-row diameter in both directions is at most
+v(e)=(sqrt(e(1+e))+e)/(1-e). For the conditional
+expectation between the two slices this bounds
+oscillation in both directions by v(e). Apply the two
+operators consecutively. Their composition K1 is a
+positive Markov operator preserving constants with
+oscillation contraction v(e)^2. Since the finite compact
+group's pinned densities are continuous and strictly
+positive, K1 has a continuous bounded kernel and every
+nonzero eigenvalue of its restriction to centered
+functions has a continuous eigenfunction. Applying the
+oscillation inequality to that eigenfunction gives
+K1<=v(e)^2 I on the centered subspace. K2 is likewise
+positive and fixes constants, including the zero-centered
+case when its ancestor is the pin at t=2. Hence
+
+    (1+q) K1-K2 <= q I    if    q>=v(e)^2/(1-v(e)^2).       (1)
+
+The argument applies every allowed pin and time, and uses
+the original temporal period.
+
+### 2. Full-spin coefficient bounds from a positive series
+
+All decimals in this proof denote exact terminating
+rationals. Put beta=11949/5000, x=beta/2=1.1949,
+w=x^2. Then 1.427<w<1.428 and
+
+    S_n = x^n/(n+1)! H_n,
+    H_n = sum_(k>=0) w^k (n+1)!/[k!(n+k+1)!],
+    alpha_n=S_n/S_0.
+
+This is the same normalized Bessel series as N38b/h.
+Term ratios in H_n are w/[(k+1)(n+k+2)], decreasing
+as k grows. The first omitted term divided by one minus
+its successor ratio gives an upper for the whole omitted
+tail. The following useful coarse inequalities can be
+obtained with four retained powers (k=0,...,4).
+
+    1.9 < H_0 < 1.907,
+    1.567 < H_1 < 1.575,
+    H_2 < 1.42, H_3 < 1.33.
+
+For example the first four H_0 terms exceed
+1+.7135+.1696+.0201, while H_0 is at most
+1+.714+.170+.02023+.001445+.000073 < 1.907
+by the geometric remainder at k=5. For H_1 the first
+four terms exceed 1+.4756+.0848+.0080. The upper
+sums through k=4 and the geometric remainders give
+H_1<1+.476+.085+.0081+.000485+.000021,
+H_2<1+.357+.051+.00405+.000207+.000009, and
+H_3<1+.2856+.034+.00232+.000104+.000004.
+Each displayed upper term is strictly greater than the
+corresponding term or tail with w=1.428. In particular
+H_3's k>=5 term sum is below .000004 because its k=5
+denominator is 120*5*6*7*8*9 and its consecutive ratios
+are below .024.
+
+Use .597<x/2<.598, x^2/6<.238 and x^3/24<.0712.
+The ratios satisfy
+
+    .49 < alpha_1 < .50,
+    alpha_2 < .18, alpha_3 < .05,
+    alpha_n <= x^n/(n+1)! < (6/5)^n/(n+1)!  (n>=4).       (2)
+
+Indeed .597*1.567>.49*1.907,
+.598*1.575<.50*1.9, .238*1.42<.18*1.9,
+and .0712*1.33<.05*1.9.
+The factorial inequality follows by replacing the
+(n+1)!/(n+k+1)! factor in H_n by 1/(k+1)!,
+term by term. Since the coupling is isotropic,
+c_n(s)=alpha_n.
+
+Define three nonnegative series
+
+    A2 = sum_(n>=2) d_n^2 alpha_n^4,
+    B2 = sum_(n>=2) d_n alpha_n^3,
+    G  = sum_(n>=0) d_n alpha_n.
+
+They obey
+
+    A2 < .01, B2 < .019, G < 2.86.                        (3)
+
+To bound A2, the n=2 and n=3 terms are at most
+9*.18^4=.00944784 and 16*.05^4=.0001. For the
+factorial majorant from n=4 the initial term is below
+25*.018^4 and the consecutive ratio at most
+(6/5)^2*(1/5)^4=.002304. Its entire tail is less
+than .000003. Similarly B2's first two terms are
+3*.18^3=.017496 and 4*.05^3=.0005, and the remaining
+tail begins below 5*.018^3, ratio at most
+(6/5)*(1/5)^3=.0096, hence below .00003.
+For G use the n=0,1,2,3 sum at most 1+1+.54+.2,
+and the tail from n=4 is bounded by the first term
+(6/5)^4/4!=.0864 divided by 1-.24, below .114.
+These also give alpha_n<.18 for every n>=2; the
+factorial majorant at n=4 is .01728 and decreases.
+No numerical quadrature and no rounded empirical
+coefficient values enter (2)--(3).
+
+### 3. Row standard deviation and mean
+
+Split D-1 into two axis sums and a genuinely mixed sum.
+When b=0 admissibility forces J=a and the normalized
+feature is chi_a(A). Likewise when a=0 it is chi_b(B).
+For each row the two centered axis sums are orthogonal
+in L2(lambda), since the two reference coordinates are
+independent. The fundamental character's variance is
+
+    Var_lambda chi_1(A)=1+3 alpha_2-4 alpha_1^2
+                       < .77^2,
+
+using chi_1^2=chi_0+chi_2 and (2). The higher character
+terms are charged by their supremum norm d_a for both
+the pointwise coefficient and the centered L2 norm
+(the latter is at most the uncentered L2 norm).
+Consequently each axis standard deviation is at most
+2*.5^4*.77+A2<.10625. Orthogonality of the two sums
+then bounds their combined standard deviation by
+sqrt(2)*.10625<.151.
+
+For the mixed terms a=b=1, J=0 or J=2. The J=0
+rectangle has variance
+1+3 alpha_2^2-4 alpha_1^4 <= 1 under lambda.
+Indeed the product AB^(-1) has central convolution
+coefficients alpha_n^2. Its standard deviation is at
+most one, and its supremum is two. Its contribution
+is at most 2*.5^6=.03125. For J=2 the squared
+supremum bound is d_1^2 d_2=12. Its standard-deviation
+contribution is at most 12*.5^6*.18=.03375. Together
+these are at most .065.
+
+For all other a,b>0, drop the triangle restriction in
+the sum over J, and charge each feature by its squared
+supremum d_a d_b d_J. The contribution is strictly below
+
+    G [2*(2*.5^3)*B2 + B2^2] < .029.
+
+This is a bound on the sum of standard deviations,
+using the triangle inequality after centering. No
+independence between the mixed modes and axis terms
+is assumed. Altogether, uniformly in the complete
+configuration x, including relative angles of A,B,
+
+    sigma(x) < .151+.065+.029 = .245.                     (4)
+
+For the mean, on either axis use
+|phi(x) E_lambda phi(Y)| <= d_a^2 alpha_a, so the
+mean departure of the two axes is at most
+
+    2[4*.5^5+.18*A2] < .2536.
+
+For mixed terms the exact mean formula from section 1
+gives the bound d_a d_b d_J alpha_a^4 alpha_b^4 alpha_J
+after multiplication by the electric coefficient.
+The a=b=1 contribution to the mean departure is at most
+(2*.5^4)^2*(1+3*.18)=.0240625<.0241.
+For the remaining mixed terms define
+C2=sum_(n>=2) d_n alpha_n^4 <= A2/3 < 1/300.
+Their contribution is less than
+
+    2.86 [2*(1/8)*(1/300)+(1/300)^2] < .0025.
+
+It follows uniformly that
+
+    mu(x) > 1-.2536-.0241-.0025 = .7198 > .719.            (5)
+
+Equations (4)--(5) give
+
+    e < (245/719)^2 = 60025/516961 < E = 581/5000.
+
+For vstar=27/50,
+vstar*(1-E)-E=90263/250000>0 and its square is
+8147409169/62500000000, while
+E*(1+E)=8106402500/62500000000.
+Thus v(e)<=vstar and the threshold in (1) is at most
+729/1771<21/50. This proves the claimed q=.42 for
+the full untruncated connected two-face graph with
+both ordinary temporal frame integrations.
+
+### 4. Extend the physical basis to two full shared-edge corners
+
+Fix the reduced path diagram with six vertices
+0,1,2,3,4,5 and edges
+
+    radial (length 1): 01,02,03,04,05
+    rim    (length 2): 12,13,23,14,15,45.
+
+The first corner consists of K4 on 0,1,2,3 and the
+second of K4 on 0,1,4,5. They share the physical
+radial edge 01. This is the graph of two opposite
+open corners sharing an edge, with twelve spatial vertices
+and seventeen spatial links before suppressing the six
+degree-two vertices. After gauge-fixing the radial tree,
+the six rim paths give six independent Haar chord variables.
+Each of the six face holonomies is its associated chord,
+up to orientation. The magnetic one-slice reference
+probability is the product of six exp(s tau)/z(s) weights
+on those coordinates, with one common residual conjugation.
+The electric kernel must retain one common edge and one
+gauge at each shared endpoint.
+
+Representations n_e on the eleven reduced paths satisfy
+the electric factor
+
+    C(n)=prod_e alpha_(n_e)^(length(e)).
+
+At vertices 2,3,4,5 there is a unique invariant if the
+three incident labels obey the SU(2) triangle and parity
+conditions, and no invariant otherwise. At vertex 0 fuse
+the pair (n_02,n_03) to k_A, the pair (n_04,n_05) to
+k_B, then k_A,k_B,n_01 to the singlet. At vertex 1 fuse
+(n_12,n_13) to ell_A, (n_14,n_15) to ell_B, then
+ell_A,ell_B,n_01 to the singlet. These two separate lists
+of fusion choices give orthogonal intertwiner bases
+at the two five-valent vertices. Their allowed pair
+channels are precisely the corresponding tensor product
+intervals with step two, with the final triple admissible.
+By Peter--Weyl each distinct choice at the shared endpoints
+is a separate physical spin-network function, with
+electric eigenvalue C(n).
+
+Let M0(n), M1(n) count the two lists of admissible
+channel pairs. At cap n_e<=K on actual link twice-spins
+the rank is
+
+    R(K)=sum_(n in {0,...,K}^11) M0(n) M1(n)
+                    product_(v=2,3,4,5) indicator(trivalent v).
+
+Intermediate fused channels can be as large as 2K.
+For example at K=1 take n_01=n_23=n_45=0 and all
+other n_e=1. At vertex 0 the two pairs fuse either
+both to zero or both to two; independently the same
+holds at vertex 1. At each of 2,3,4,5 the triple
+(1,1,0) is admissible. This single physical labeling
+has multiplicity four. Limiting all intermediate
+fused channels to K would incorrectly leave multiplicity
+one. This example also provides an exact integer control
+for a state-enumeration implementation. Independent
+corner projections would erase the relative frames.
+
+### 5. Full-spin tail and a magnetic tensor contraction
+
+For each label and each intertwiner choose the normalized
+spin-network basis phi_s with probability Haar reference.
+There is an all-spin bound
+
+    |phi_s(x)| <= prod_(e not in T) d_(n_e)                 (6)
+
+for any spanning tree T of the reduced graph. To prove it,
+contract two unit invariant tensors across a tree edge
+with matching dual irreducible legs. The reduced density
+on that leg from either normalized tensor is I/d by
+Schur's lemma, so the squared norm after contraction is
+1/d. Renormalizing yields a unit invariant tensor on all
+remaining legs. Iterate to one tensor with the two
+exposed legs of each chord. Cauchy--Schwarz for that
+tensor against the tensor product of chord unitary
+matrices gives a factor product sqrt(d) for chords.
+Including the original Peter--Weyl normalization factor
+product sqrt(d) over all edges proves (6).
+This argument applies at high-valence invariant tensors
+and retains their multiplicities.
+
+Let D_K keep every network with physical path spins
+n_e<=K and all allowed intertwiner labels. Haar
+orthogonality in the second coordinate, followed by the
+density comparison to the magnetic law, gives
+
+    sup_x ||D(x,.)-D_K(x,.)||_lambda^2 <= W(s)
+         sum_(max n_e>K) M(n) C(n)^2
+                min_T prod_(e not in T) d_(n_e)^2,       (7)
+    W(s)=exp(6|s|)/z(s)^6.
+
+Here M(n)=M0(n)M1(n) times the four trivalence indicators.
+For a finite tail enumeration use the actual M(n) and
+minimum tree bound. To bound the remaining infinite tail
+one can drop all vertex restrictions, use
+M(n)<=prod_e d_(n_e)^2 (the dimension bound on the
+tensor product at each vertex), and bound the squared
+feature norm by prod_e d_(n_e)^2. This gives a separable
+upper using eleven weights d_n^4 alpha_n^(2 length(e)).
+For max n_e>N, union bound by a sum over the marked
+edge with n>N, times the full sums on all others.
+The ratio of consecutive factorial majorant terms is
+
+    ((n+2)/(n+1))^4 (|beta_t|/(2(n+2)))^(2 length(e)),
+
+monotonically decreasing in n. Use the first omitted
+term divided by one minus the successor ratio when
+that ratio is strictly below one. The resulting tail
+is valid for all coupling, and decreases to zero at
+fixed coupling as K tends to infinity. The mean and
+standard deviation each incur at most the square root
+of (7). It is permissible to tighten the multiplicity
+or spanning-tree estimates, but not to omit interface
+channels.
+
+For the truncated exact magnetic Gram, do not expand
+six independent chord monomial grids. Let V_n be the
+spin n/2 space and D^n its representation. For chord
+twice-spins n,m in a pair of features define
+
+    W_nm(s) = integral D^n(U) tensor conjugate(D^m(U))
+                         exp(s tau(U))/z(s) dU
+            = sum_(r=|n-m| step 2}^{n+m} c_r(s) P_r^(n,m).
+
+The identity follows by the multiplicity-one
+decomposition of V_n tensor conjugate(V_m), with
+normalized central integral c_r(s) on each summand.
+Thus the Gram of two spin-network functions is a
+contraction of their paired vertex tensors, identity
+radial propagators in the fixed tree gauge, and six
+exact chord matrices W_nm(s). Its entries are signed
+coefficients linear in products of the six Bessel
+ratios. With unnormalized symmetric-power bases of
+binary spinors the SU(2) projectors and intertwiners
+can be represented over the rationals using the
+invariant alternating tensor and binomial factors.
+Equivalently, obtain each projector as the Lagrange
+polynomial of total-spin Casimir at the distinct
+eigenvalues r(r+2). Keep the rational norm multipliers
+explicit, as in N38e. For bounded K a modular CUDA
+C++ contraction can produce exact rational coefficient
+tables by CRT, keeping sign information. The mean
+vector is the constant-feature Gram row. Haar
+orthogonality at s=0, the two-face subgraph controls
+(kill all unused link spins), and the spin-one mixed
+rectangle coefficients test both normalization and
+interface retention. The registration in
+`ledger/evidence/YM-N41/registration.md` specifies the
+initial bounded validation stages.
+
+To apply the actual-return estimate of section 1, set
+u_K(x)=sum_s C_s phi_s(x) m_s,
+V_K(x)=sum_(s,t) C_s C_t phi_s(x) phi_t(x)
+                         (G_st-m_s m_t)
+in a normalized real basis, where G is the above
+Gram. The fixed path-spin spaces are invariant under
+complex conjugation, so a real orthonormal basis can be
+chosen within each electric eigenspace. If a complex
+basis is used, insert the corresponding conjugates in
+these two expressions. With tail upper d_K from (7), a sufficient global
+test at e<=1/8 is
+
+    (u_K-4d_K)^2-8 V_K > 0,    4d_K<1.                  (8)
+
+As in the N38ja audit, positivity everywhere and Haar
+mean 1-4d_K fix the sign u_K-4d_K>0 on the connected
+configuration space SU(2)^6. Then
+mu-sqrt(8) sigma > (3-sqrt(8))d_K, where mu and sigma
+refer to the full kernel. One may instead certify a
+direct bound as in sections 2--3. These are valid
+criteria on this complete graph. A six-chord global
+sign interval cover has not been built. The tensor
+contraction computes exact Gram data and does not itself
+establish (8).
+
+## Not done / not checked
+
+No numerical run or GPU acquisition was made for this
+packet. The two-face analytic proof and its elementary
+rational comparisons require an independent paper
+review and the registered exact checker. The full
+six-face rank, Gram, tail and sign have not been
+evaluated. In particular the full two-corner graph,
+arbitrary spatial pins, and the row-sum gluing bound of
+the N38ja Opus audit are open. The fixed-link temporal
+stride here is not the fixed physical stride required
+along a continuum sequence.
+
+## Resume here
+
+Ask an independent model family to inspect the all-spin
+orthogonality, the estimates for the J=0 and J=2
+channels and the true-return half-weights, and to write
+a fresh rational-bounds reader from the registration.
+Independently construct the small fusion-rank and
+Gram controls before committing to a CUDA calculation.
+A rigorous tail for K=2,3 is an inexpensive discriminator
+for the full two-corner route. If the tail is too large
+for (8), raise the cap or improve the tail estimate in
+a new registration; do not drop the open-channel
+multiplicities.
