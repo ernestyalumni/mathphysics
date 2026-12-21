@@ -1,4 +1,4 @@
-"""Exact cap-one physical E1 interchange and frozen-prime GPU consumer.
+"""Exact cap-one/two physical E1 interchange and frozen-prime GPU consumer.
 
 Preflight uses host integers/rationals only. The run stage checks the sealed
 preflight again before loading CUDA. No D0c scalar outputs are read here.
@@ -9,28 +9,59 @@ import itertools
 import json
 import math
 from collections import defaultdict
+from dataclasses import dataclass
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
-from validate_axis_moments import (C, DEVICE_CAP, MOMENTS, HostMap, Residue,
+from validate_axis_moments import (C, DEVICE_CAP, MOMENTS, Residue,
                                   SparseMap, load_function, prime)
 
 
 BASIS = "N41-E0-averaged-sym-forward"
 NAMES = ("H", "PH", "Wy", "G", "W0", "my", "mg")
 FILES = tuple(name + ".csv" for name in NAMES)
-CAP = 1
-Y, G, PROJECTED = 5, 55, 15
 H_HEADER = ["flat", "re_num", "re_den", "im_num", "im_den"]
 MAP_HEADER = ["row", "col", "re_num", "re_den", "im_num", "im_den"]
 INPUT_KEY = ((1, 2, 2, 4), (2, 1, -4, 2), (2, -4, 2, 1))
-SHAPES = {"Wy": (Y, Y), "G": (G, G), "W0": (PROJECTED, PROJECTED),
-          "my": (Y, 1), "mg": (G, 1)}
+
+
+@dataclass(frozen=True)
+class Fixture:
+    cap: int
+    y: int
+    g: int
+    projected: int
+
+    @property
+    def source_shapes(self):
+        # The exact exporter stores the means as columns.
+        return {"Wy": (self.y, self.y), "G": (self.g, self.g),
+                "W0": (self.projected, self.projected),
+                "my": (self.y, 1), "mg": (self.g, 1)}
+
+    @property
+    def full_size(self):
+        return self.y**3 * self.g
+
+    @property
+    def projected_size(self):
+        return self.projected * self.g
+
+    @property
+    def version(self):
+        return f"E2{'b' if self.cap == 1 else 'd'}-cap{self.cap}-physical-grid20"
+
+
+FIXTURES = {1: Fixture(1, 5, 55, 15), 2: Fixture(2, 14, 285, 99)}
 
 
 def digest(path):
-    return sha256(path.read_bytes()).hexdigest()
+    result = sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            result.update(block)
+    return result.hexdigest()
 
 
 def unique_object(pairs):
@@ -60,7 +91,7 @@ def reduced_rational(numerator, denominator):
     return Fraction(n, d)
 
 
-def coefficients_from_reference(path):
+def cap1_coefficients(path):
     expected_header = ["n", "lower_num", "lower_den", "upper_num", "upper_den",
                        "rounded_num", "rounded_den"]
     coefficients = []
@@ -84,9 +115,59 @@ def coefficients_from_reference(path):
     return coefficients
 
 
-def projected_labels():
+def canonical_fraction_text(value):
+    result = Fraction(value)
+    if str(result) != value:
+        raise ValueError("noncanonical exact rational reference string")
+    return result
+
+
+def cap2_coefficients(path):
+    # A sealed higher-grid source includes four precision levels through n=80.
+    # Select only the locked 20-digit n=0..16 values for this fixture.
+    expected_header = ["n", "digits", "direct_lo", "direct_hi",
+                       "factored_lo", "factored_hi", "rounded"]
+    coefficients = []
+    delta = Fraction(2, 10**20)
+    width = Fraction(1, 10**20)
+    with path.open(newline="") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != expected_header:
+            raise ValueError("unrecognized sealed higher-grid reference")
+        for row in reader:
+            n = canonical_int(row["n"])
+            digits = canonical_int(row["digits"])
+            if digits != 20 or n > 16:
+                continue
+            if n != len(coefficients):
+                raise ValueError("missing, repeated or unordered degree in higher grid")
+            lo, hi, flo, fhi, a = (
+                canonical_fraction_text(row[key])
+                for key in expected_header[2:]
+            )
+            if not (0 <= a <= lo <= hi <= a + delta and
+                    a <= flo <= fhi <= a + delta and lo <= fhi and flo <= hi):
+                raise ValueError("higher-grid independent interval mismatch")
+            if hi - lo >= width or fhi - flo >= width or 10**20 % a.denominator:
+                raise ValueError("incorrect physical twenty-digit higher grid")
+            for lower in (lo, flo):
+                scaled = lower * 10**20
+                if Fraction(scaled.numerator // scaled.denominator, 10**20) != a:
+                    raise ValueError("higher-grid lower rounding mismatch")
+            coefficients.append(a)
+    if len(coefficients) != 17 or coefficients[0] != 1:
+        raise ValueError("wrong physical higher-grid degree extent")
+    return coefficients
+
+
+def coefficients_from_reference(path, fixture):
+    reader = cap1_coefficients if fixture.cap == 1 else cap2_coefficients
+    return reader(path)
+
+
+def projected_labels(fixture):
     labels = []
-    for ns in itertools.product(range(CAP + 1), repeat=3):
+    for ns in itertools.product(range(fixture.cap + 1), repeat=3):
         for rs in itertools.product(*(range(0, 2*n + 1, 2) for n in ns)):
             r1, r2, r3 = rs
             if abs(r1 - r2) <= r3 <= r1 + r2:
@@ -94,20 +175,21 @@ def projected_labels():
     return labels
 
 
-def check_manifest(directory, coefficient_reference):
+def check_manifest(directory, coefficient_reference, fixture):
     manifest = read_json(directory / "manifest.json")
-    expected = {"basis": BASIS, "pairing": "bilinear", "cap": CAP,
-                "shared_cap": 4 * CAP, "y": Y, "g": G,
-                "projected": PROJECTED, "projected_labels": projected_labels(),
+    expected = {"basis": BASIS, "pairing": "bilinear", "cap": fixture.cap,
+                "shared_cap": 4 * fixture.cap, "y": fixture.y, "g": fixture.g,
+                "projected": fixture.projected,
+                "projected_labels": projected_labels(fixture),
                 "fixture": "rational", "subset": "12-13-23",
                 "regime": "physical-grid20",
                 "input_key": [[str(Fraction(i, 5)) for i in q] for q in INPUT_KEY]}
     for key, value in expected.items():
         if manifest.get(key) != value:
             raise ValueError(f"unexpected physical fixture field: {key}")
-    coefficients = coefficients_from_reference(coefficient_reference)
+    coefficients = coefficients_from_reference(coefficient_reference, fixture)
     if manifest.get("coefficients") != [str(a) for a in coefficients]:
-        raise ValueError("exported coefficients disagree with frozen D0c reference")
+        raise ValueError("exported coefficients disagree with frozen exact coefficient reference")
     if set(manifest.get("sha256", {})) != set(FILES):
         raise ValueError("unexpected file seal inventory")
     if set(manifest.get("nonzero_rows", {})) != set(FILES):
@@ -118,10 +200,10 @@ def check_manifest(directory, coefficient_reference):
     return manifest
 
 
-def read_array(directory, name, manifest):
+def read_array(directory, name, manifest, fixture):
     tensor = name in ("H", "PH")
     expected_header = H_HEADER if tensor else MAP_HEADER
-    max_flat = Y**3 * G if name == "H" else PROJECTED * G
+    max_flat = fixture.full_size if name == "H" else fixture.projected_size
     values = {}
     previous = None
     filename = name + ".csv"
@@ -138,7 +220,7 @@ def read_array(directory, name, manifest):
                     raise ValueError(f"flat tensor index out of bounds: {name}")
             else:
                 i, j = canonical_int(row[0]), canonical_int(row[1])
-                height, width = SHAPES[name]
+                height, width = fixture.source_shapes[name]
                 if not 0 <= i < height or not 0 <= j < width:
                     raise ValueError(f"map index out of bounds: {name}")
                 key = (i, j)
@@ -204,9 +286,9 @@ def choose_primes(input_lcm, clearing, bound):
     return selected, modulus
 
 
-def preflight(directory, coefficient_reference):
-    manifest = check_manifest(directory, coefficient_reference)
-    arrays = {name: read_array(directory, name, manifest) for name in NAMES}
+def preflight(directory, coefficient_reference, fixture):
+    manifest = check_manifest(directory, coefficient_reference, fixture)
+    arrays = {name: read_array(directory, name, manifest, fixture) for name in NAMES}
     d = {name: denominator(values) for name, values in arrays.items()}
     input_lcm = math.lcm(*d.values())
     dh, dph, dw, dg, d0, dm, df = (d[name] for name in NAMES)
@@ -222,17 +304,18 @@ def preflight(directory, coefficient_reference):
                   (ph * mg)**2 * w0, ph**2 * w0 * g]
     bound = math.ceil(clearing * max(raw_bounds))
     selected, modulus = choose_primes(input_lcm, clearing, bound)
-    full, proj = Y**3 * G, PROJECTED * G
+    full, proj = fixture.full_size, fixture.projected_size
     work = max(full, proj)
-    saved = max(Y**3, G, PROJECTED)
+    saved = max(fixture.y**3, fixture.g, fixture.projected)
     partials = (work + 4095) // 4096
     map_bytes = sum(8 * (target + 1) + 12 * len(arrays[name])
-                    for name, target in (("Wy", Y), ("G", G), ("W0", PROJECTED),
+                    for name, target in (("Wy", fixture.y), ("G", fixture.g),
+                                         ("W0", fixture.projected),
                                          ("my", 1), ("mg", 1)))
     explicit_bytes = 8 * (full + proj + 2 * work + saved + partials) + map_bytes
-    if explicit_bytes > DEVICE_CAP:
+    if explicit_bytes > min(DEVICE_CAP, 20_119_652):
         raise ValueError("device allocation exceeds registered cap")
-    receipt = {"version": "E2b-cap1-physical-grid20",
+    receipt = {"version": fixture.version,
                "manifest_sha256": digest(directory / "manifest.json"),
                "coefficient_reference_sha256": digest(coefficient_reference),
                "source_hashes": manifest["sha256"],
@@ -276,15 +359,16 @@ def packed_map(values, source, target, p, cache):
     return SparseMap(source, rows)
 
 
-def consume(function, arrays, p):
+def consume(function, arrays, p, fixture):
     inverse_cache = {}
-    h = packed_tensor(arrays["H"], Y**3 * G, p, inverse_cache)
-    ph = packed_tensor(arrays["PH"], PROJECTED * G, p, inverse_cache)
-    sizes = ((Y, Y), (G, G), (PROJECTED, PROJECTED), (Y, 1), (G, 1))
+    h = packed_tensor(arrays["H"], fixture.full_size, p, inverse_cache)
+    ph = packed_tensor(arrays["PH"], fixture.projected_size, p, inverse_cache)
+    y, g, projected = fixture.y, fixture.g, fixture.projected
+    sizes = ((y, y), (g, g), (projected, projected), (y, 1), (g, 1))
     maps = [packed_map(arrays[name], source, target, p, inverse_cache)
             for name, (source, target) in zip(NAMES[2:], sizes)]
     out = (Residue * 6)()
-    status = function(p, Y, G, PROJECTED, h, ph,
+    status = function(p, y, g, projected, h, ph,
                       *(C.byref(m.descriptor) for m in maps), out, DEVICE_CAP)
     return status, [(entry.re, entry.im) for entry in out]
 
@@ -302,9 +386,9 @@ def crt_scaled(values, primes, clearing, bound):
     return Fraction(x, clearing)
 
 
-def run(directory, coefficient_reference, receipt_path, library, output):
+def run(directory, coefficient_reference, receipt_path, library, output, fixture):
     frozen = read_json(receipt_path)
-    fresh, arrays = preflight(directory, coefficient_reference)
+    fresh, arrays = preflight(directory, coefficient_reference, fixture)
     if fresh != frozen:
         raise ValueError("input or frozen CRT inventory changed before acquisition")
     primes = frozen["primes"]
@@ -317,7 +401,7 @@ def run(directory, coefficient_reference, receipt_path, library, output):
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("p", "status", "moment", "re", "im"))
         for p in primes:
-            status, rows = consume(function, arrays, p)
+            status, rows = consume(function, arrays, p, fixture)
             for moment, value in zip(MOMENTS, rows):
                 writer.writerow((p, status, moment, *value))
             stream.flush()
@@ -342,20 +426,22 @@ def main():
     pre = subparsers.add_parser("preflight")
     acquire = subparsers.add_parser("run")
     for p in (pre, acquire):
+        p.add_argument("--cap", type=int, choices=sorted(FIXTURES), default=1)
         p.add_argument("directory", type=Path)
         p.add_argument("coefficient_reference", type=Path)
         p.add_argument("receipt", type=Path)
     acquire.add_argument("library", type=Path)
     acquire.add_argument("output", type=Path)
     args = parser.parse_args()
+    fixture = FIXTURES[args.cap]
     if args.stage == "preflight":
-        receipt, _ = preflight(args.directory, args.coefficient_reference)
+        receipt, _ = preflight(args.directory, args.coefficient_reference, fixture)
         with args.receipt.open("x") as stream:
             json.dump(receipt, stream, indent=2, sort_keys=True)
             stream.write("\n")
     else:
         run(args.directory, args.coefficient_reference, args.receipt,
-            args.library, args.output)
+            args.library, args.output, fixture)
 
 
 if __name__ == "__main__":
