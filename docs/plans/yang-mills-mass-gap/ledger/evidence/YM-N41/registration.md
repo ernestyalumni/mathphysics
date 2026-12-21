@@ -308,3 +308,20 @@ Preserve a wall-time failure and partial data if necessary.
 No restart, cap extension, or silent source correction.
 No assumption about runtime for a subsequent magnetic
 Gram or uniform row-domain cover is inferred from ranking.
+
+### A result
+
+Primary Stage A source 5a179c56b executed once after independent
+source freeze 15e6488d7, under the registered CPU limits.
+The original unmodified CSV is scalar-primary.csv,
+SHA-256 9fa25d4cbf565a69f54dff3e3edddf80d573db1473dbbd41b4ceef999f3af975.
+Exit one; 71/76 passes, five zero-gap failures in strict checks
+at the artificial interval endpoints (H0 lower k=1 and H0--H3
+upper k=1). This predicted all-pass criterion fails; preserve
+it as recorded. Since w lies strictly inside those endpoints,
+the corresponding terms at w satisfy the intended strict
+paper bounds. The 48-term coefficient checks and all later
+scalar inequalities passed. No retry. Independent local
+Qwen-assisted reader 15e6488d7 returned 58/58 exact passes
+at 171d5b9e0 (`../YM-N41r/verdict.json`), with pre-data
+repairs documented. No further acquisition was made.

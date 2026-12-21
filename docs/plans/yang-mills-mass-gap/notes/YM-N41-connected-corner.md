@@ -201,8 +201,12 @@ sums through k=4 and the geometric remainders give
 H_1<1+.476+.085+.0081+.000485+.000021,
 H_2<1+.357+.051+.00405+.000207+.000009, and
 H_3<1+.2856+.034+.00232+.000104+.000004.
-Each displayed upper term is strictly greater than the
-corresponding term or tail with w=1.428. In particular
+Each displayed upper term is at least the corresponding
+term or tail with w=1.428. Four first-degree upper terms
+are equalities at this endpoint. Since the actual w is
+strictly smaller, its first-degree terms satisfy the
+strict bounds. The H_0 first-degree lower bound is
+likewise an equality at the lower artificial endpoint. In particular
 H_3's k>=5 term sum is below .000004 because its k=5
 denominator is 120*5*6*7*8*9 and its consecutive ratios
 are below .024.
@@ -979,12 +983,60 @@ target for the actual-return criterion, with error
 (12) paying omitted rim channels. Pass of the sign
 still requires a uniform directed row enclosure.
 
+## Stage A exact arithmetic acquisition and independent check
+
+The primary source froze at 5a179c56b, before acquisition.
+The independently generated Qwen-assisted exact reader was
+frozen at 15e6488d7 (with raw/model and pre-data Codex
+repairs distinguished). The separate Mac replay at
+171d5b9e0 passed all 58 comparisons; its verdict is in
+`ledger/evidence/YM-N41r/verdict.json`.
+The primary ran once within the registered 60-second and
+128 MiB memory cap on a single niced desktop CPU. Its
+sealed output `ledger/evidence/YM-N41/scalar-primary.csv`
+has SHA-256
+9fa25d4cbf565a69f54dff3e3edddf80d573db1473dbbd41b4ceef999f3af975.
+There were 76 comparisons: 71 passed and five returned
+zero-gap failures. The frozen primary therefore exited
+one. No source correction or retry was made.
+
+The five failures are entirely due to requiring strict
+comparison against a *closed artificial endpoint*:
+
+| Primary check | Exact endpoint equality |
+|---|---:|
+| H0 term1 lower | 1427/2000 |
+| H0 term1 upper | 357/500 |
+| H1 term1 upper | 119/250 |
+| H2 term1 upper | 357/1000 |
+| H3 term1 upper | 357/1250 |
+
+All these are positive multiples of w. The actual exact
+w=142778601/100000000 lies strictly between 1427/1000
+and 357/250, as the primary independently checks with
+positive rational margins. Thus each endpoint equality
+implies the strict bound at the physical coupling.
+The paper proof only needs the latter. Section 2 has
+been clarified accordingly. The predicted all-primary
+pass outcome nevertheless failed, and no failed row
+has been suppressed or rewritten.
+
+All direct coefficient comparisons from the distinct
+48-term positive Bessel series passed, as did the
+factorial envelope arithmetic, standard deviation and
+mean inequalities, and final E, v and q tests. The
+independent checker also passed all its inequalities.
+This completes the Stage A rational verification subject
+to the documented endpoint interpretation. It does not
+execute B0, C0 or any double-corner row test. Both Stage A
+machine slots were released.
+
 ## Not done / not checked
 
-No numerical run or GPU acquisition was made for this
-packet. The two-face analytic proof and its elementary
-rational comparisons require an independent paper
-review and the registered exact checker. The full
+Stage A rational checks are complete with the recorded
+endpoint-comparison exception. No GPU acquisition was
+made. The full paper argument still requires the
+independent review verdict. The full
 six-face rank, Gram, tail and sign have not been
 evaluated. In particular the full two-corner graph,
 arbitrary spatial pins, and the row-sum gluing bound of
