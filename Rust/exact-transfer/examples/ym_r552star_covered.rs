@@ -742,10 +742,10 @@ fn local_minimum(orbits: &Orbits, perms: &[[usize; 4]], g: &[f64], start: [f64; 
 }
 
 /// Single cube with angles added at the minima of G-hat until G-hat >= -tolerance.
-fn run_refine(side: i32) {
-    println!("N1 refinement, cube r = {}", side);
-    let mut p = Program::new(4, side, 12);
-    p.add_box([side; 4]);
+fn run_refine(sides: [i32; 4], slack: f64) {
+    println!("N1 refinement, box {:?}, far slack {}", sides, slack);
+    let mut p = Program::with_range(4, sides[0] - 1, 12, slack);
+    p.add_box(sides);
     let perms = permutations(4);
     for round in 0..14 {
         let s = solve(&p, 1e-6, None, false);
@@ -893,6 +893,53 @@ fn run_shapes(max_volume: i32, max_side: i32) {
     println!("  {} shapes, {} with gamma(axis) < 1", shapes.len(), excluded);
 }
 
+/// N3: threshold of the class of all shapes with at most N blocks (offsets of max-norm at most `range`).
+fn run_class(max_blocks: i32, range: i32) {
+    let shapes: Vec<[i32; 4]> = all_boxes(44)
+        .into_iter()
+        .filter(|b| b.iter().product::<i32>() <= max_blocks && b.iter().product::<i32>() > 1)
+        .collect();
+    let mut p = Program::with_range(4, range, 12, 0.0);
+    let near = Orbits::new(4, 1);
+    let axis = axis_values(&near);
+    // start from the shape that is worst for the axis adversary
+    let mut worst = shapes[0];
+    let mut low = f64::INFINITY;
+    for b in &shapes {
+        let g = gamma_box(&sector(&near, *b), &axis);
+        if g < low {
+            low = g;
+            worst = *b;
+        }
+    }
+    p.add_box(worst);
+    for _ in 0..20 {
+        let s = solve(&p, 1e-5, None, false);
+        let mut violated: Vec<(f64, [i32; 4])> = shapes
+            .iter()
+            .filter(|b| b[3] >= 3 && b[2] >= 3)
+            .map(|b| (gamma_box(&sector(&p.orbits, *b), &s.g), *b))
+            .filter(|(g, _)| *g < s.t - 1e-4)
+            .collect();
+        violated.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+        if violated.is_empty() {
+            let used: Vec<([i32; 4], f64)> = p
+                .sectors
+                .iter()
+                .zip(&s.box_multipliers)
+                .map(|(sec, m)| (sec.sides, (0..sec.sizes.len()).map(|i| m[i * sec.sizes.len() + i]).sum::<f64>()))
+                .filter(|(_, t)| *t > 1e-3)
+                .collect();
+            println!("  at most {} blocks: t = {:.6}{}  active shapes {:.4?}", max_blocks, s.t, if s.t < 1.0 { "  < 1" } else { "" }, used);
+            return;
+        }
+        for (_, b) in violated.iter().take(2) {
+            p.add_box(*b);
+        }
+    }
+    println!("  at most {} blocks: not converged", max_blocks);
+}
+
 fn main() {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     match arguments.first().map(|s| s.as_str()) {
@@ -901,8 +948,28 @@ fn main() {
             run_n1(&sides);
         }
         Some("--n2") => run_n2(arguments[1].parse().unwrap()),
-        Some("--refine") => run_refine(arguments[1].parse().unwrap()),
+        Some("--refine") => {
+            // --refine slack r        (cube) or --refine slack r1 r2 r3 r4 (sides in descending order)
+            let v: Vec<i32> = arguments[2..].iter().map(|s| s.parse().unwrap()).collect();
+            let sides = if v.len() == 1 { [v[0]; 4] } else { [v[0], v[1], v[2], v[3]] };
+            run_refine(sides, arguments[1].parse().unwrap());
+        }
         Some("--shapes") => run_shapes(arguments[1].parse().unwrap(), arguments[2].parse().unwrap()),
+        Some("--class") => {
+            for n in &arguments[1..] {
+                run_class(n.parse().unwrap(), 2);
+            }
+        }
+        Some("--curve") => {
+            // best adversary with offsets of max-norm at most 2 for each cube (a lower bound for t*, up to the grid)
+            for s in &arguments[1..] {
+                let r: i32 = s.parse().unwrap();
+                let mut p = Program::with_range(4, 2, 16, 0.0);
+                p.add_box([r; 4]);
+                let t = solve(&p, 1e-6, None, false).t;
+                println!("  cube {:2}: {:.6}  (r+1)^2 t = {:.3}", r, t, ((r + 1) * (r + 1)) as f64 * t);
+            }
+        }
         Some("--atoms") => {
             // --atoms r slack p:c ... q:a ...   (p: cosines (-1,-1,c,c); q: cosines (-a,-a,-a,-a))
             let mut atoms = Vec::new();
@@ -912,6 +979,6 @@ fn main() {
             }
             run_atoms(arguments[1].parse().unwrap(), arguments[2].parse().unwrap(), &atoms);
         }
-        _ => eprintln!("modes: --n1 [r ...] | --n2 R | --refine r | --shapes V R | --atoms r slack p:c ... q:a ..."),
+        _ => eprintln!("modes: --n1 [r ...] | --n2 R | --refine slack r | --refine slack r1 r2 r3 r4 | --shapes V R | --atoms r slack p:c ... q:a ..."),
     }
 }
