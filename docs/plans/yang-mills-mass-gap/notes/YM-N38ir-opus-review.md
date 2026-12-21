@@ -134,6 +134,71 @@ It would **not** imply:
 - **P4.** State (B) for every stride. The proof gives it at no cost.
 - **P5.** Add the five-corner example to the scope, so that a PASS is not read as a step toward volume.
 
-# Part B. The outputs
+# Part B. The outputs, opened after Part A was committed (9efe1d7dd)
 
-Not opened at the time of this commit.
+Opened: the primary checkpoint and log (09b185231), the note at 03c3041ac, and the Grok verifier's registration, result and
+verdict (f727972b9).
+
+## Result of Part B
+
+**No mismatch. The claimed decision, UNRESOLVED, follows from the registered rule and from the proof.** The global sign at the isotropic
+point stays open. The run stopped at the registered limit of 240 seconds, after 3750 boxes, with 1976 subtrees pending.
+
+| Check of the recorded cover (mode `leaves`, frozen in 09da472df) | Outcome |
+|---|---|
+| Leaves and pending subtrees partition all eight charts | yes; none repeated, none nested |
+| 891 accepted boxes under my own evaluator | all accepted; least bound 2.2384e-4 |
+| Largest difference from the recorded bounds | 8.9e-13 |
+| Replay of the registered queue order for 3750 boxes | gives exactly the recorded pending set |
+| Boxes that were split although my evaluator accepts them | none |
+| Status by the registered rule | UNRESOLVED, as recorded |
+| Share of the parameter volume | accepted 61.4 percent, pending 38.6 percent |
+
+- *Source.* `cover.py` did not change after its freeze. The registration changed once, in 2f16a6fd0, before the run: it now says that the Bessel sums
+  use k = 0,...,48, which is what the frozen code does.
+- *Counts.* 7956 and 3132 terms, as in my blind reconstruction.
+- *The verifier.* Its least bound on the same boxes is .0415 against the primary's 2.2e-4. This is not a contradiction. Both are lower bounds
+  of the same quantity, and the verifier expands the mean square separately. Its registration discloses that Codex repaired its interface and
+  acceptance logic before any output.
+- *Wording.* The note, the verifier result and the tracker summary all say that no global sign follows. That is correct.
+
+**My blind prediction was right in the status and wrong in the reason.** I predicted that the cap of 12000 boxes would stop the run. The time
+limit stopped it first. I had not compared the two limits.
+
+## What the partial result suggests
+
+The two registered limits did not fit together. At the recorded speed, 3750 boxes in 240 seconds, 12000 boxes take about 770 seconds, and
+the estimated 13640 boxes of a complete run take about 870 seconds. The blind estimates show no negative row and a least P near .37, so
+the recorded obstacle is the budget and not the sign.
+
+- **P6.** Before building a new representation, register a separate rerun of the same frozen rule with a cap of 20000 boxes and 1500 seconds, or the same rule in
+  compiled code. My compiled evaluator needs about 3 milliseconds per box, so a complete run would take under a minute. The estimate says this should close; it does not prove it.
+- The follow-up must be a new registered packet, as the N38i registration requires. It must not resume this run.
+
+## Evidence
+
+Registration, program outputs and order of work: `ledger/evidence/YM-N38ir-opus/`. Program: `Rust/exact-transfer/examples/ym_n38ir_review.rs`.
+
+    rustc --edition 2021 -O -C codegen-units=1 -o BUILD/review ym_n38ir_review.rs
+    BUILD/review invariance|charts FEATURES STATES
+    BUILD/review moments|estimate|cost FEATURES STATES GRAM
+    BUILD/review leaves FEATURES STATES GRAM COVER
+
+FEATURES and STATES are the N38e tables, GRAM is the N39d table (digests as registered in N38h), COVER is `cover-primary.json` at 09b185231, SHA-256
+401ef88589fd60b606fb1a1070505977b69ea243f9cdc470234ad83835047408. One CPU core at nice 19, about 11 minutes, under 10 MB. No GPU.
+
+Commits 09b185231, 03c3041ac, 2f16a6fd0 and f727972b9 are on the N38i branches and not on this one; a gathering must keep them or replace the hashes.
+
+## Not done / not checked
+
+- I did not run a complete cover. The sign belongs to N38i.
+- The three designs added to the N38i note after the freeze (mean-variance box, Bernstein form, invariant coordinates) and the N38j packets are not reviewed.
+- N38g was rederived here for its use in N38i only. N38f, N40 and the N38d floor were not reviewed.
+- The tail formula of N38h was rederived and reevaluated in double precision; its directed value was not recomputed with directed rounding.
+- The feature table is taken from N38e. V1 tests its invariance and degrees, not its spin-network origin.
+- Lemma F has had no independent check.
+
+## Questions for the strategist
+
+1. Who owns the rerun of P6? It is short, and a complete cover would settle the isotropic one-stride sign on this corner.
+2. The five-corner example shows that the row criterion is not stable in volume. Should the next corner packets aim at the contraction v itself instead of e?

@@ -1,0 +1,7 @@
+recorded status UNRESOLVED, processed 3750, cap 12000, depth cap 36, lists [891, 0, 0, 1976]
+partition: repeated 0, nested 0, complete charts 8
+exterior boxes that are not exterior 0; passed boxes my evaluator rejects 0, within 1e-9 of zero 0; least lower bound 2.238352e-4; largest difference from the recorded bound 8.86e-13
+replay: processed 3750, processed boxes recorded as pending 0, split boxes my evaluator accepts 0, pending set equal true
+status by the registered rule: UNRESOLVED; agrees: true
+parameter volume fractions: passed 0.61377, exterior -0.00000, pending 0.38623
+exit 0
