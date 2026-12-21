@@ -14,6 +14,7 @@ from math import factorial, lcm, prod
 from pathlib import Path
 
 from f11_native_flint import fmpz_mat
+from f11_native_repack import repack_second, repack_third, minimum
 
 
 CAP = 4
@@ -420,23 +421,16 @@ def mapped_controls(vertices, tensor):
     n1, n2, n3 = map(lambda d: len(exponents(d)), GROUPS)
     first = mats[0] * tensor
     # Rotate the tensor axes for exact integral matrix multiplication.
-    second_input = fmpz_mat([
-        [first[i, j*n3+k] for i in range(n1) for k in range(n3)]
-        for j in range(n2)
-    ])
+    second_input = repack_second(first,n1,n2,n3)
     second = mats[1] * second_input
-    third_input = fmpz_mat([
-        [second[j, i*n3+k] for i in range(n1) for j in range(n2)]
-        for k in range(n3)
-    ])
+    third_input = repack_third(second,n1,n2,n3)
     third = mats[2] * third_input
     return third, prod(factors)
 
 
 def verify_controls(vertices, tensor, coefficient_scale):
     third, factor = mapped_controls(vertices, tensor)
-    smallest = min(third[k, j] for k in range(third.nrows())
-                   for j in range(third.ncols()))
+    smallest = minimum(third)
     require(smallest >= 0, "claimed P leaf has negative exact Bernstein control")
     return F(int(smallest), coefficient_scale*factor)
 

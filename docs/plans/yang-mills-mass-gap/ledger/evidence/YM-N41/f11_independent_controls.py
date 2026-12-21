@@ -5,6 +5,7 @@ from math import comb, factorial, lcm, prod
 from itertools import product
 
 from f11_native_flint import fmpz_mat
+from f11_native_repack import repack_second,repack_third,minimum
 
 from f11_independent_certificate import (
     DEGREE, GROUPS, ZERO, barycentric_indices, chart_atomic, evaluate, integer_tensor,
@@ -41,6 +42,20 @@ def direct_check(poly, vertices, bary):
 
 
 def main():
+    n1,n2,n3=2,3,4
+    source=[[(-1)**(i+j+k)*((1<<450)+100*i+10*j+k)
+             for j in range(n2) for k in range(n3)] for i in range(n1)]
+    rotated=repack_second(fmpz_mat(source),n1,n2,n3)
+    for i,j,k in product(range(n1),range(n2),range(n3)):
+        if rotated[j,i*n3+k]!=source[i][j*n3+k]:
+            raise ValueError("native second permutation mismatch")
+    final=repack_third(rotated,n1,n2,n3)
+    for i,j,k in product(range(n1),range(n2),range(n3)):
+        if final[k,i*n2+j]!=source[i][j*n3+k]:
+            raise ValueError("native third permutation mismatch")
+    if minimum(final)!=min(value for row in source for value in row):
+        raise ValueError("native exact minimum mismatch")
+    print("PASS 48 signed tensor permutation entries and exact native minimum")
     a = [[1<<513, -(1<<70), 0], [7, -31, 2**63]]
     b = [[-(1<<449), 1], [0, -17], [23, -(1<<64)]]
     c = fmpz_mat(a) * fmpz_mat(b)
