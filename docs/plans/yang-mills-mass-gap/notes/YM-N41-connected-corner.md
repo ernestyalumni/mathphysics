@@ -1486,7 +1486,18 @@ separate higher-spin character reference c47e21bb8.
 The two-rim flat exact theta sum includes the shared
 J=4 channel beyond rim cap two, and its deliberate
 omission fails the positive coefficient control.
-Independent 54-field two-rim comparison pending.
+The independently written Cartesian reader receipt
+785e78eda reproduced all 54 new two-rim rational values.
+Its first run wrote the complete correct table but
+failed an extra inherited cap-one separate-rotation
+assertion whose expected zero contrast was already
+incorrect in D0a. The original failed run remains
+archived. An auxiliary-assertion-only correction at
+86f04868d reproduced the raw cap-two table
+byte-for-byte, with no moment formula changes.
+The joint one-rim and two-rim comparisons therefore
+match all 108 primary fields exactly. These are
+different same-family algebraic implementations.
 
 The maximum observed counts were H1105, compact
 projected H232 and expanded projected H1105 on
