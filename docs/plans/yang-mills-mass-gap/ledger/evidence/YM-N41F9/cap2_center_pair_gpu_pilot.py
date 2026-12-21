@@ -338,7 +338,7 @@ def main():
               "all_pairs_transpose_check": True, "all_imaginary_residues_zero": True,
               "charge_sector_calls": calls, "max_explicit_device_bytes": max_bytes,
               "axis_complex_products": plan["axis_complex_products_upper"],
-              "gemm_complex_products": plan["gemm_complex_products_upper"],
+              "gemm_complex_products": plan["gemm_complex_products"],
               "padded_gemm_complex_products": plan["padded_gemm_complex_products"],
               "input_and_packing_seconds": packing_seconds, "sector_seconds": sector_seconds,
               "elapsed_seconds_before_manifest": time.perf_counter() - started,
