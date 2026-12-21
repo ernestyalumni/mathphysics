@@ -208,6 +208,26 @@ certifier floor 1e-9"); the control pair is attempted whenever q_c >= 1e-8, ten 
 2, all three stages are reduced again with the final reducer; the earlier stage-1 and stage-2 reductions are
 discarded and only the final ones are reported.
 
+A3 (same stage, before any further reduction). With the penalty 2^30 the control pair of stage 3 could not
+be resolved: job 0 gave q_c = 2.5444e-8 (uncertified), the uncertified eigenvalue at 2 q_c is +5e-9 of G_00,
+and the certified centered test failed there, as expected for a margin of the size of the penalty-method
+error (about G_00/2^30 = 1e-9 G_00). The penalty exponent is raised from 30 to 40 (error about 1e-12 G_00)
+and the guard on the integer matrix entries to 1e38 (the i128 range). Nothing else changes. All three stages
+are reduced again with this reducer; only those reductions are reported. At stage 3 the centered test had
+passed at eta = 0 for the first twelve rows under the weaker penalty; that is recorded here for completeness.
+
+A4 (same stage, before any further reduction; supersedes the penalty of section 5, A2(i) and A3). The debug
+print of the integer floor showed that with the penalty mu nu nu^T the interval radius of the penalty term
+itself was 7e-4 of G_00 (entries of size 1e12 times 2^-53 times 47), so the penalty method cannot resolve
+margins below about 1e-8 whatever mu is, and the failing-control pair of stage 3 (q_c = 2.5e-8) cannot be
+certified with it. The centered test is therefore done as in N36b: restrict to the hyperplane x . nu = 0 by the
+basis b_i = e_i - (nu_i/nu_k) e_k (k = argmax |mid nu|), with nu_i/nu_k an outward interval quotient, so that
+the interval matrix P^T Q P (46 x 46, no large numbers, directed arithmetic) contains the restriction of the
+exact Q to the exact hyperplane for every exact nu in the interval box nu. The integer floor and Bareiss
+pivots are then applied to this 46 x 46 matrix exactly as for the full test (floor 2^80, allowance 47 plus the
+row-radius bound). A pivot component nu_k containing zero aborts. Both directions (G_U c_t and m) use the
+same routine. All three stages are reduced again with this reducer; only those reductions are reported.
+
 ## 13. Addendum A1 (requested by the acting PI after the N36b review; registered before any reduction)
 
 Order disclosure. The commit before this addendum froze the CUDA program, the oracle and the host reducer.

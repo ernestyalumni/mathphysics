@@ -123,30 +123,34 @@ fn point_mat(m: &[f64]) -> Vec<Iv> {
     m.iter().map(|&x| Iv::pt(x)).collect()
 }
 
-/// midpoint matrix and the upward row-sum bound e of the radii; symmetric input (upper triangle used).
-fn mid_rad_sym(m: &[Iv]) -> (Vec<f64>, f64) {
-    let mut mid = vec![0.0; NS * NS];
-    let mut rad = vec![0.0; NS * NS];
-    for i in 0..NS {
-        for j in i..NS {
-            let x = m[i * NS + j];
+/// midpoint matrix and the upward row-sum bound e of the radii; symmetric n x n input (upper triangle used).
+fn mid_rad_n(m: &[Iv], n: usize) -> (Vec<f64>, f64) {
+    let mut mid = vec![0.0; n * n];
+    let mut rad = vec![0.0; n * n];
+    for i in 0..n {
+        for j in i..n {
+            let x = m[i * n + j];
             let c = x.mid();
             let r = up(Iv::pt(x.hi).sub(Iv::pt(c)).hi.max(Iv::pt(c).sub(Iv::pt(x.lo)).hi));
             for (a, b) in [(i, j), (j, i)] {
-                mid[a * NS + b] = c;
-                rad[a * NS + b] = r;
+                mid[a * n + b] = c;
+                rad[a * n + b] = r;
             }
         }
     }
     let mut e = 0.0f64;
-    for i in 0..NS {
+    for i in 0..n {
         let mut s = Iv::zero();
-        for j in 0..NS {
-            s = s.add(Iv::pt(rad[i * NS + j]));
+        for j in 0..n {
+            s = s.add(Iv::pt(rad[i * n + j]));
         }
         e = e.max(s.hi);
     }
     (mid, e)
+}
+
+fn mid_rad_sym(m: &[Iv]) -> (Vec<f64>, f64) {
+    mid_rad_n(m, NS)
 }
 
 /// Loewner outer enclosures of a symmetric interval matrix: (X_c + e I) >= X and (X_c - e I) <= X.
@@ -160,30 +164,33 @@ fn shifted(m: &[Iv], sign_up: bool) -> Vec<f64> {
     out
 }
 
-/// Exact integer test: the symmetric interval matrix (hull of ij and ji) minus shift_up*I is positive
-/// definite for every exact matrix it contains.
-fn pd_certify(q: &[Iv], shift_up: f64) -> bool {
+/// Exact integer test: the symmetric n x n interval matrix (hull of ij and ji) minus shift_up*I is
+/// positive definite for every exact matrix it contains.
+fn pd_certify_n(q: &[Iv], n: usize, shift_up: f64) -> bool {
     check_range(q, "matrix handed to the integer floor");
     assert!(shift_up.is_finite());
-    let mut sym = vec![Iv::zero(); NS * NS];
-    for i in 0..NS {
-        for j in i..NS {
-            let h = q[i * NS + j].hull(q[j * NS + i]);
-            sym[i * NS + j] = h;
-            sym[j * NS + i] = h;
+    let mut sym = vec![Iv::zero(); n * n];
+    for i in 0..n {
+        for j in i..n {
+            let h = q[i * n + j].hull(q[j * n + i]);
+            sym[i * n + j] = h;
+            sym[j * n + i] = h;
         }
     }
-    let (mid, e) = mid_rad_sym(&sym);
+    let (mid, e) = mid_rad_n(&sym, n);
     let r = Iv::pt(e).add(Iv::pt(shift_up)).hi;
     let scale = 2f64.powi(80);
+    if std::env::var("N39C_DEBUG").is_ok() {
+        eprintln!("          pd_certify: radius bound {:.3e} (of which shift {:.3e}), max |entry| {:.3e}", r, shift_up, mid.iter().fold(0.0f64, |a, b| a.max(b.abs())));
+    }
     let rr = (r * scale).ceil();
     assert!(rr < 1e36, "radius too large for the integer floor");
-    let rbig = rr as i128 + NS as i128;
-    let mut a = vec![vec![0i128; NS]; NS];
-    for i in 0..NS {
-        for j in 0..NS {
-            let v = (mid[i * NS + j] * scale).floor();
-            assert!(v.abs() < 1e36, "matrix entry too large for the integer floor");
+    let rbig = rr as i128 + n as i128;
+    let mut a = vec![vec![0i128; n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            let v = (mid[i * n + j] * scale).floor();
+            assert!(v.abs() < 1e38, "matrix entry too large for the integer floor");
             a[i][j] = v as i128;
         }
         a[i][i] -= rbig;
@@ -191,27 +198,35 @@ fn pd_certify(q: &[Iv], shift_up: f64) -> bool {
     bareiss_positive_definite(&a)
 }
 
-/// Penalty data for the centered test with normal vector nu (interval vector): returns
-/// (mu nu_c nu_c^T as interval matrix, upper bound of mu rho^2).
-fn nu_data(nu: &[Iv], gscale: f64) -> (Vec<Iv>, f64) {
-    let nu_c: Vec<f64> = nu.iter().map(|x| x.mid()).collect();
-    let mut rho2 = Iv::zero();
-    for i in 0..NS {
-        let r = Iv::pt(nu[i].hi).sub(Iv::pt(nu_c[i])).hi.max(Iv::pt(nu_c[i]).sub(Iv::pt(nu[i].lo)).hi);
-        rho2 = rho2.add(Iv::pt(r).mul(Iv::pt(r)));
+fn pd_certify(q: &[Iv], shift_up: f64) -> bool {
+    pd_certify_n(q, NS, shift_up)
+}
+
+/// Restriction of the symmetric interval matrix Q to the hyperplane x . nu = 0 (nu an interval vector,
+/// nu_k not containing zero for k = argmax |mid|): the basis b_i = e_i - (nu_i/nu_k) e_k, i != k, with
+/// interval coefficients encloses the basis of the exact hyperplane for every exact nu in the box.
+/// Returns the (NS-1) x (NS-1) interval matrix  P^T Q P  (no penalty, no large intermediate numbers).
+fn centered_reduce(q: &[Iv], nu: &[Iv]) -> Vec<Iv> {
+    let k = (0..NS).max_by(|&a, &b| nu[a].mid().abs().partial_cmp(&nu[b].mid().abs()).unwrap()).unwrap();
+    if !(nu[k].lo > 0.0 || nu[k].hi < 0.0) {
+        abort_pre("centered test: the pivot component of the hyperplane normal contains zero");
     }
-    let nn: f64 = nu_c.iter().map(|x| x * x).sum();
-    // mu = 2^30 G_00 / |nu|^2: the penalty is 2^30 times the scale G_00 of the form (a scale-free
-    // choice; the first reduction of beta = 1/2 aborted with the unscaled 2^30 / |nu|^2, because
-    // G_00 = r_G/Z is about 1e-5 there and the penalty overflowed the integer floor range).
-    let mu = if nn > 0.0 { 2f64.powi(30) * gscale / nn } else { 0.0 };
-    let mut nnt = vec![Iv::zero(); NS * NS];
-    for i in 0..NS {
-        for j in 0..NS {
-            nnt[i * NS + j] = Iv::pt(mu).mul(Iv::pt(nu_c[i])).mul(Iv::pt(nu_c[j]));
+    let idx: Vec<usize> = (0..NS).filter(|&i| i != k).collect();
+    let r: Vec<Iv> = idx.iter().map(|&i| nu[i].div(nu[k])).collect();
+    let m = NS - 1;
+    let mut out = vec![Iv::zero(); m * m];
+    for a in 0..m {
+        for b in 0..m {
+            let (i, j) = (idx[a], idx[b]);
+            // Q_ij - r_j Q_ik - r_i Q_kj + r_i r_j Q_kk
+            let t = q[i * NS + j]
+                .sub(r[b].mul(q[i * NS + k]))
+                .sub(r[a].mul(q[k * NS + j]))
+                .add(r[a].mul(r[b]).mul(q[k * NS + k]));
+            out[a * m + b] = t;
         }
     }
-    (nnt, Iv::pt(mu).mul(rho2).hi)
+    out
 }
 
 // ---- uncertified double-precision linear algebra, used only for the failing controls (A1.2)
@@ -579,8 +594,8 @@ fn reduce(args: &[String]) {
         let inv = Iv::pt(1.0).div(Iv::pt(gu[0]));
         // directions of the centered test (registration A1.4): primary nu = G_U c_t, secondary m = G c_t
         let nu_vec = mv(&guv, ct, NS);
-        let dir_gu = nu_data(&nu_vec, gu[0]);
-        let dir_m = nu_data(&m_vec, gu[0]);
+        let dir_gu = nu_vec.clone();
+        let dir_m = m_vec.clone();
         // matrices C J C and A2 J A2 with the exact S and C as intervals; exchanged variants for G7
         let cd = &ch.c_diag;
         let a2 = &ch.a[2];
@@ -632,17 +647,15 @@ fn reduce(args: &[String]) {
             check_range(&gbg, "G B G");
             gbg.iter().map(|x| x.neg()).collect()
         };
-        let cert = |neg_gbg: &Vec<Iv>, q0: Iv, eta: Iv, dir: Option<&(Vec<Iv>, f64)>| -> bool {
+        let cert = |neg_gbg: &Vec<Iv>, q0: Iv, eta: Iv, dir: Option<&Vec<Iv>>| -> bool {
             let qcoef = q0.add(eta).mul(Iv::pt(1.0).sub(dg));
-            let mut q = add_m(neg_gbg, &scaled(&guv, qcoef));
-            let mut shift = 0.0;
-            if let Some((nnt, sp)) = dir {
-                q = add_m(&q, nnt);
-                shift = Iv::pt(*sp).mul(inv).hi;
+            let q = add_m(neg_gbg, &scaled(&guv, qcoef));
+            match dir {
+                None => pd_certify(&scaled(&q, inv), 0.0),
+                Some(nu) => pd_certify_n(&scaled(&centered_reduce(&q, nu), inv), NS - 1, 0.0),
             }
-            pd_certify(&scaled(&q, inv), shift)
         };
-        let ladder = |neg_gbg: &Vec<Iv>, q0: Iv, dir: Option<&(Vec<Iv>, f64)>| -> &'static str {
+        let ladder = |neg_gbg: &Vec<Iv>, q0: Iv, dir: Option<&Vec<Iv>>| -> &'static str {
             let mut best = "UNRES";
             for (en, ed, elab) in ETAS {
                 if cert(neg_gbg, q0, Iv::ratio(en, ed), dir) {
