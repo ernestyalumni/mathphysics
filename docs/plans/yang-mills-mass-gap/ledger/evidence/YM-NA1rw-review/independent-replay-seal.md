@@ -1,0 +1,3 @@
+# Independent NA1rw local replay seal
+
+**Computed, exploratory statistics.** One offline invocation of the independent reducer at `56158faa6216f1053259291be1f4b6a49eb38d42` completed on the registered sealed NA1rv confirmation. The full input digest matched `02048a9ead49ee0228db8e9f9a28c654bc9de45c17084c77157ede39b869ac8d` before invocation and during streamed parsing. Both synthetic suites were frozen and passed before this replay. The independent JSON digest, sealed before primary output comparison, is `664625cfe7da95b1a432f13280c5c227956b968570f3bcf7a85fb250055b879c`. Exit status 0, one CPU, 4.27 seconds, 40,264 KiB peak resident memory. No further field acquisition. Scalar-axis and complete two-reader comparison are separate checks.
