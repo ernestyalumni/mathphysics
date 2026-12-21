@@ -387,5 +387,31 @@ fn main() {
     t.check("P agrees in the Cartesian and the invariant variables on both charts", gap < 1e-7 && mask[0] > 1000 && mask[1] > 1000);
     t.check("spin-network supremum bounds hold on the sample", supfail == 0);
     t.check("P is positive on the sample", least > 0.0);
+    println!("== E. the recorded cover: partition only, and P at the box centers");
+    let cover = read("YM-N38ja/cover-primary.json");
+    let list = |key: &str| -> Vec<String> { let i = cover.find(&format!("\"{key}\":[")).unwrap() + key.len() + 4; let mut depth = 1; let mut j = i; let b = cover.as_bytes(); while depth > 0 { if b[j] == b'[' { depth += 1 } if b[j] == b']' { depth -= 1 } j += 1; } let body = &cover[i..j - 1]; if body.is_empty() { Vec::new() } else { body.trim_matches(|c| c == '[' || c == ']').split("],[").map(|x| x.to_string()).collect() } };
+    let leaves = list("passed");
+    t.check("470 leaves; no exterior, stopped or pending entry", leaves.len() == 470 && list("exterior").is_empty() && list("depth_stop").is_empty() && list("pending").is_empty());
+    let mut paths: [Vec<String>; 2] = [Vec::new(), Vec::new()]; let mut least_leaf = f64::MAX; let mut centers = 0; let mut below = 0; let q80 = 2f64.powi(80);
+    for l in &leaves {
+        let f: Vec<&str> = l.split(',').collect(); let m: usize = f[0].trim().parse().unwrap(); let path = f[1].trim().trim_matches('"').to_string();
+        let best = Big::parse(f[2].trim()); let value = Rat { n: best.clone(), d: Big::new(1) }.f() / q80;
+        if best.sign() <= 0 { below += 1000; } least_leaf = least_leaf.min(value);
+        let mut b = [(-1.0f64, 1.0f64); 6];
+        for bit in path.chars() { let mut i = 0; for j in 1..6 { if b[j].1 - b[j].0 > b[i].1 - b[i].0 { i = j; } } let mid = (b[i].0 + b[i].1) / 2.0; if bit == '0' { b[i].1 = mid } else { b[i].0 = mid } }
+        let c: Vec<f64> = b.iter().map(|x| (x.0 + x.1) / 2.0).collect();
+        let dd = 1.0 + 2.0 * c[3] * c[4] * c[5] - c[3] * c[3] - c[4] * c[4] - c[5] * c[5];
+        if dd >= 0.0 {
+            centers += 1; let r: Vec<f64> = (0..3).map(|i| (1.0 - c[i] * c[i]).sqrt()).collect(); let s = if m == 1 { -1.0 } else { 1.0 };
+            let gen = [c[0], c[1], c[2], r[0] * r[0], r[0] * r[1] * c[3], r[0] * r[2] * c[4], r[1] * r[1], r[1] * r[2] * c[5], r[2] * r[2], s * r[0] * r[1] * r[2] * dd.sqrt()];
+            let g: Vec<f64> = dictionary.iter().map(|w| w.iter().map(|(e, n, k)| { let mut v = *n as f64 / *k as f64; for i in 0..10 { v *= gen[i].powi(e[i] as i32); } v }).sum()).collect();
+            let (u, v) = row(&g); if (u - 4.0 * dval).powi(2) - 8.0 * v < value { below += 1; }
+        }
+        paths[m].push(path);
+    }
+    let complete = paths.iter().all(|v| { let depth = v.iter().map(|p| p.len()).max().unwrap(); let kraft: u64 = v.iter().map(|p| 1u64 << (depth - p.len())).sum(); let mut w = v.clone(); w.sort(); kraft == 1u64 << depth && w.windows(2).all(|x| !x[1].starts_with(x[0].as_str())) });
+    println!("     leaves per chart {} and {}, least recorded lower bound {least_leaf:.9}, centers in the domain {centers}", paths[0].len(), paths[1].len());
+    t.check("both charts: the leaves are prefix-free with Kraft sum one, a complete partition of the root box", complete);
+    t.check("every recorded lower bound is positive and at most P at the box center", below == 0);
     println!("checks passed {}, failed {}", t.pass, t.fail);
 }

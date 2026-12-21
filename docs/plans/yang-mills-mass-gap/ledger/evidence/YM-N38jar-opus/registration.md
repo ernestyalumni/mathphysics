@@ -58,3 +58,16 @@ Command, from `Rust/exact-transfer`:
 
     rustc --edition 2021 -O -C overflow-checks=on -o <binary> examples/ym_n38jar_opus_gluing.rs
     <binary> ../../docs/plans/yang-mills-mass-gap/ledger/evidence
+
+**Run 1 of program 2** (`gluing-output-run1.txt`): all predictions held. One result was not anticipated: the open-frame
+value at the row (i,i,1) is .0345(6), above the numerical supremum .0276 of the closed quantity. The supremum that a
+second corner on the edge requires is therefore larger than the one N38ja certifies.
+
+**Run 2 of program 2** (argument `rows`, output `gluing-output-run2.txt`), registered before it is run: the same Monte
+Carlo at sixteen structured rows with 10^6 samples each, to see how much larger. It gives a numerical lower bound for the
+open supremum. Prediction: between .03 and .06, at a row with q1 = q2. Section 4 of the program now prints the failing
+period for both values of q. No other change.
+
+**Audit run 3** (`audit-output-run3.txt`): the audit program with an added part E, which checks that the 470 recorded
+leaves form a complete prefix-free partition of both charts and that no recorded lower bound exceeds P at the center
+of its box. It does not repeat the interval arithmetic. Prediction: all pass.

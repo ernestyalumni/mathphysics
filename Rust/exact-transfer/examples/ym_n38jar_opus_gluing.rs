@@ -106,10 +106,19 @@ fn main() {
     let k2 = |g: f64| zeta(0, BETA * (2.0 + 2.0 * g).max(0.0).sqrt()) / (zb * zb);
     let grid: Vec<f64> = (0..=4000).map(|i| k2(-1.0 + i as f64 / 2000.0)).collect();
     let k2t = |g: f64| { let t = ((g + 1.0) * 2000.0).clamp(0.0, 3999.999); let i = t as usize; grid[i] + (t - i as f64) * (grid[i + 1] - grid[i]) };
-    let samples = 3_000_000usize; let batches = 30;
+    let rows_only = std::env::args().nth(2).as_deref() == Some("rows"); // registered run 2: more rows, fewer samples
+    let samples = if rows_only { 1_000_000usize } else { 3_000_000 }; let batches = 30;
     let fixture_d: [Quat; 3] = [[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
     let fixture_c: [Quat; 3] = [[0.0, 1.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]];
-    for (name, x) in [("mask 0", mask(0)), ("mask 7", mask(7)), ("maximizer", best.1), ("i,j,k", fixture_d), ("i,i,1", fixture_c)] {
+    let mut rows = vec![("mask 0", mask(0)), ("mask 7", mask(7)), ("maximizer", best.1), ("i,j,k", fixture_d), ("i,i,1", fixture_c)];
+    if rows_only {
+        let angle = |t: f64| -> Quat { [t.cos(), t.sin(), 0.0, 0.0] };
+        let (o, i, m, j) = (angle(0.0), angle(PI / 2.0), angle(PI), [0.0, 0.0, 1.0, 0.0]);
+        let (c, d, ic) = (angle(PI / 4.0), angle(3.0 * PI / 4.0), angle(-PI / 2.0));
+        rows = vec![("1,1,1", [o, o, o]), ("i,1,1", [i, o, o]), ("1,1,i", [o, o, i]), ("i,1,i", [i, o, i]), ("i,1,-i", [i, o, ic]), ("i,i,1", [i, i, o]), ("i,i,i", [i, i, i]), ("i,i,-1", [i, i, m]),
+            ("i,-i,1", [i, ic, o]), ("i,j,1", [i, j, o]), ("-1,-1,1", [m, m, o]), ("45,45,0", [c, c, o]), ("67,67,0", [angle(3.0 * PI / 8.0), angle(3.0 * PI / 8.0), o]), ("112,112,0", [angle(5.0 * PI / 8.0), angle(5.0 * PI / 8.0), o]), ("135,135,0", [d, d, o]), ("i,-1,1", [i, m, o])];
+    }
+    for (name, x) in rows {
         let mut acc = vec![[0.0f64; 3]; batches];
         for s in 0..samples {
             let y = [rng.tilted(BETA), rng.tilted(BETA), rng.tilted(BETA)];
@@ -136,6 +145,7 @@ fn main() {
         println!("   x = {name}: mean {mu:.5}({dmu:.5}) vs 47 states {u:.5}; closed e {ec:.5}({dec:.5}) vs {:.5}; open-frame e {eo:.5}({deo:.5})", v / (u * u));
     }
 
+    if rows_only { return; }
     println!("== 2. response of a corner to its neighbors (reference profile F = 1 unless stated)");
     let nodes = 4000; let theta: Vec<f64> = (0..nodes).map(|i| PI * (i as f64 + 0.5) / nodes as f64).collect();
     let chi = |n: usize, t: f64| ((n + 1) as f64 * t).sin() / t.sin();
@@ -222,11 +232,12 @@ fn main() {
     } }
     println!("   box with 26 sites: Rayleigh quotient {:.7} vs 4(1-cos(pi/26)) = {:.7}, largest divergence {div:.1e}", num / den, 4.0 * (1.0 - k.cos()));
     let w = (1.0 + num / den / 2.0).acosh();
-    'outer: for half in 2..400 { // pin at 0 and P = 2 half; terminal at t = half
+    for q in [0.5, 0.483] { for half in 2..400 { // pin at 0 and P = 2 half; terminal at t = half
         let (p, t) = (2.0 * half as f64, half as f64);
         let c2 = |s: f64| (w * s).sinh() * (w * (p - t)).sinh() / ((w * t).sinh() * (w * (p - s)).sinh());
-        for q in [0.5, 0.483] { if (1.0 + q) * c2(t - 1.0).powi(2) - c2(t - 2.0).powi(2) > q { println!("   singlet pair, q = {q}: the comparison first fails at period {p}, terminal {t}: left side {:.6}", (1.0 + q) * c2(t - 1.0).powi(2) - c2(t - 2.0).powi(2)); break 'outer; } }
-    }
+        let left = (1.0 + q) * c2(t - 1.0).powi(2) - c2(t - 2.0).powi(2);
+        if left > q { println!("   singlet pair, q = {q}: the comparison first fails at period {p}, terminal {t}: left side {left:.6}"); break; }
+    } }
 
     println!("== 5. YM-R552bi thresholds");
     println!("   common angle < {:.6}; with temporal angle .57069 the spatial angle must be < {:.6}", 1.0 - 0.5f64.sqrt(), 1.0 - (1.0 / (4.0 * (1.0 - 0.57069f64))).cbrt());
