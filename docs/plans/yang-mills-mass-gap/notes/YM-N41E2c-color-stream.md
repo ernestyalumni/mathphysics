@@ -2,7 +2,7 @@
 
 ## Claim and scope
 
-For the E0 averaged symmetric-power basis and E1's actual common-color projection, every central bilinear color Gram reduces to a single real-rational multiplicity matrix per color (real when the central coefficients are real rational in these conventions), times a fixed binomial tensor. In particular the compact projected Gram W0 factors into three multiplicity Grams divided by the **same exact singlet norm** used by E1. This removes all magnetic-index loops from the compact Gram itself and enables a streamed six-moment consumer whose local multiplicity buffers have at most \((K+1)^3(4K+1)\) coefficients. The exact coefficient generation and wall time at large cap are separate. This is a paper derivation following E0 (56280ab03), E1a, E2's interface, and the fixed basis verified on the cap-one regression. No measurement is registered here.
+For the E0 averaged symmetric-power basis and E1's actual common-color projection, every central bilinear color Gram reduces to a single multiplicity matrix per color (real rational when the central coefficients are real rational in these conventions), times a fixed binomial tensor. In particular the compact projected Gram W0 factors into three multiplicity Grams divided by the **same exact singlet norm** used by E1. This removes all magnetic-index loops from the compact Gram itself and enables a streamed six-moment consumer whose local multiplicity buffers have at most \((K+1)^3(4K+1)\) coefficients. The exact coefficient generation and wall time at large cap are separate. This is a paper derivation following E0 (56280ab03), E1a, E2's interface, and the fixed basis verified on the cap-one regression. No measurement is registered here.
 
 ## 1. Central pair in the E0 convention
 
@@ -66,7 +66,7 @@ The last sum is \(\sum_A I_A^2/(\|I\|^4\prod_j\binom{R_j}{A_j})\). Thus the norm
 For each ordinary Y variable, apply the exact forward-to-color coefficient map (the transpose of the forward-entry inverse formula above) on its coefficient index. Apply the same change to the shared g variable. Let \(h_{\mathbf R,A}(\mathbf n)\) denote the resulting tensor coefficient block at four colors \(\mathbf R=(R_1,R_2,R_3,R_g)\) and four magnetic indices \(A\). Its indices \(\mathbf n=(n_1,n_2,n_3,r)\) range over \(R_i/2\le n_i\le K\) and \(R_g/2\le r\le4K\). The full V is exactly
 \[
  V=\sum_{\mathbf R,A}
-     (-1)^{\sum_i A_i}\prod_i\binom{R_i}{A_i}\ 
+     (-1)^{\sum_i A_i}\prod_i\binom{R_i}{A_i}\quad
  h_{\mathbf R,A}^{\mathsf T}
  \left(\Gamma_{R_1}\otimes\Gamma_{R_2}\otimes\Gamma_{R_3}
              \otimes\Gamma^{g}_{R_g}\right)
