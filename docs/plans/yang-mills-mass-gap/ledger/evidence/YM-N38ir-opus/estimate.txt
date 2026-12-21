@@ -1,0 +1,13 @@
+V5 random rows 300000: P < 0 at 0; largest V/(u-4d)^2 0.026235; least u 0.721269; mean of u 1.00004
+V5 after climbing: largest V/(u-4d)^2 0.02877954 (threshold .125), P there 1.502650, u 1.425637, at q = [[1.0000, 0.0000, 0.0000, 0.0000], [1.0000, 0.0000, 0.0000, 0.0000], [1.0000, 0.0000, 0.0000, 0.0000]]
+   from the eight central rows: ["0.02878", "0.02819", "0.02819", "0.02526", "0.02819", "0.02526", "0.02526", "0.02497"]; 40th value 0.028189
+V5 least P found 0.37309061 at q = [[-1.0000, 0.0000, 0.0000, 0.0000], [-1.0000, 0.0000, 0.0000, 0.0000], [-1.0000, 0.0000, 0.0000, 0.0000]]
+V6 sum of absolute coefficients: raw 3.343, reduced 3.433
+V6 width 2^-0: cells 1.280e2, exterior 0.000, pass fraction of the rest 0.0000
+V6 width 2^-1: cells 8.192e3, exterior 0.000, pass fraction of the rest 0.8875
+V6 width 2^-2: cells 5.243e5, exterior 0.244, pass fraction of the rest 1.0000
+V6 width 2^-3: cells 3.355e7, exterior 0.399, pass fraction of the rest 1.0000
+V6 width 2^-4: cells 2.147e9, exterior 0.509, pass fraction of the rest 1.0000
+V6 width 2^-5: cells 1.374e11, exterior 0.556, pass fraction of the rest 1.0000
+V6 width 2^-6: cells 8.796e12, exterior 0.574, pass fraction of the rest 1.0000
+exit 0

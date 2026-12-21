@@ -35,6 +35,14 @@ GPU. It shares no code with the reviewed source. It reads `features.csv`, `state
 - **leaves (step 2 only).** From a recorded cover: prefix-tree partition, exact exterior test, my outward re-evaluation of each passed box,
   and a replay of the registered priority order against the recorded pending set.
 
+## Addendum A1 (written and committed after V1-V6, before opening any output)
+
+**V6b, size of the registered tree.** V6 samples cubes only, but the registered rule splits one coordinate at a time, so
+intermediate boxes matter. Knuth's estimator: walk from a random root down the registered splitting rule, choosing a random child after each
+failed test, and add 8 * 2^depth for every box met. The mean is an unbiased estimate of the number of boxes a complete
+run processes. 20000 walks. This estimates a cost. It is not a cover and decides no sign, which belongs to N38i.
+Prediction: between 8000 and 20000; no prediction on which side of the cap of 12000.
+
 ## What would count against N38i
 
 A row with P < 0 found in V5 would exclude the polynomial test, and would contradict a PASS. A failure of V1 or V2 would break the reduction. A

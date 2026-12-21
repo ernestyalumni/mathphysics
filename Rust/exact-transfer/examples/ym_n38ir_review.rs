@@ -5,6 +5,7 @@
 //!   charts FEATURES STATES               V2 rotation reduction and rational charts
 //!   moments FEATURES STATES GRAM         V3 magnetic Gram and expanded polynomial, V4 tail
 //!   estimate FEATURES STATES GRAM        V5 largest ratio found, V6 cost of the interval test
+//!   cost FEATURES STATES GRAM            V6b estimated number of boxes of a complete run
 //!   leaves FEATURES STATES GRAM COVER    step 2: recorded cover
 use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::fs;
@@ -715,6 +716,41 @@ fn v56(inp: &Input, gram: &str) {
     }
 }
 
+/// Addendum A1: Knuth estimate of the number of boxes processed by a complete run of the registered rule.
+fn v6b(inp: &Input, gram: &str) {
+    let (raw, red) = expand(inp, &load_gram(gram));
+    let mut r = Rng(1975);
+    let walks = 20000;
+    let (mut sum, mut sq, mut deepest) = (0.0, 0.0, 0);
+    let (mut level, mut done) = (vec![0.0; 80], vec![0.0; 80]);
+    for _ in 0..walks {
+        let mask = (r.next() % 8) as usize;
+        let (mut b, mut depth, mut x) = (ROOT, 0usize, 0.0);
+        loop {
+            let w = 8.0 * 2f64.powi(depth as i32);
+            x += w;
+            level[depth] += w / walks as f64;
+            let ok = image(mask, &b).is_none_or(|c| lower(&raw, &c).max(lower(&red, &c)) >= 0.0);
+            if ok || depth == 79 {
+                done[depth] += w / walks as f64;
+                break;
+            }
+            let (p, q) = split(&b);
+            b = if r.next() & 1 == 0 { p } else { q };
+            depth += 1;
+            deepest = deepest.max(depth);
+        }
+        sum += x;
+        sq += x * x;
+    }
+    let mean = sum / walks as f64;
+    let err = ((sq / walks as f64 - mean * mean) / walks as f64).sqrt();
+    println!("V6b walks {walks}: estimated boxes processed by a complete run {mean:.0} +- {err:.0}; deepest walk {deepest}");
+    for d in 0..=deepest {
+        println!("   depth {d}: boxes {:.0}, closed {:.0}", level[d], done[d]);
+    }
+}
+
 // ------------------------------------------------------------------ step 2
 
 /// Reads [[mask,"path",...],...] after "key": in compact JSON.
@@ -830,6 +866,7 @@ fn main() {
         "charts" => v2(&inp),
         "moments" => v34(&inp, &a[4]),
         "estimate" => v56(&inp, &a[4]),
+        "cost" => v6b(&inp, &a[4]),
         "leaves" => leaves(&inp, &a[4], &a[5]),
         _ => eprintln!("unknown mode"),
     }

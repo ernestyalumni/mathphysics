@@ -1,0 +1,2 @@
+V2 triples 60000, charts used [7484, 9262, 9093, 5750, 6719, 8286, 8352, 5054], parameters outside the root 0, largest feature difference 1.87e-14
+exit 0

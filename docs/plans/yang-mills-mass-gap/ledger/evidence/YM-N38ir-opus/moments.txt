@@ -1,0 +1,4 @@
+V3 own Gram against gram.csv: largest difference / absolute sum 1.15e-15
+V3 expanded polynomial: raw 7956 terms, reduced 3132 terms; largest difference from (u-4d)^2-8V: 1.87e-14, 1.15e-14
+V4 trees 16, labelings through 7: 7094, through 5: 1479, through 2: 47; ||w|| = 187.760119; tail delta = 0.007115272779 against d = 0.007116; below: true
+exit 0

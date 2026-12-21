@@ -1,0 +1,2 @@
+V1 monomials with chord degree different from the rim label 0; invariance failures 0 of 940000 (zero values 26262)
+exit 0
