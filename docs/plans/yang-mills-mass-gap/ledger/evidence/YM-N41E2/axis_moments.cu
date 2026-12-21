@@ -28,9 +28,14 @@ Size map_bytes(const HostMap &map, Size source, Size target, U32 p) {
         if (map.row_ptr[row] > map.row_ptr[row + 1] ||
             map.row_ptr[row + 1] > map.nnz)
             throw InvalidInput("invalid moment axis map offsets");
-    for (Size i = 0; i < map.nnz; ++i)
-        if (map.column[i] >= source)
-            throw InvalidInput("invalid moment axis map column");
+    for (Size row = 0; row < target; ++row) {
+        U64 begin = map.row_ptr[row], end = map.row_ptr[row + 1];
+        for (U64 i = begin; i < end; ++i) {
+            if (map.column[i] >= source ||
+                (i > begin && map.column[i] <= map.column[i - 1]))
+                throw InvalidInput("invalid moment axis map column order");
+        }
+    }
     validate_residues(map.value, map.nnz, p);
     return added(multiplied(added(target, 1), sizeof(U64)),
         multiplied(map.nnz, sizeof(U32) + sizeof(Residue)));
