@@ -1,0 +1,4 @@
+# F2 independent exact regression comparison
+
+Frozen before any direct open-ancestor output. Primary registration 2b46bb346. This reader does not import or inspect the open-H generator. It independently enumerates the 99 degree/color triples and 99 invariant monomials, multiplies the exact F1 sparse Gaussian-rational conversion, and compares all 594 complete output coefficients including imaginary zeros against the sealed cap-one interpolation oracle. It constructs the seven physical D0c full-rim quaternion fixtures by direct arithmetic, checks their 42 moments, verifies the nine exact central coefficient inputs and the fixed signed orientation/highest-pair-spin deletion controls. Four deterministic reference hashes are locked in source. No old H evaluation or newly acquired physical data used. One niced CPU, 120 seconds/512 MiB, fresh claim and release; run only after primary seal. Keep all failures.
+
