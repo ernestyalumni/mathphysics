@@ -43,3 +43,13 @@ coefficients checked. Independent receipt SHA-256
 Exit 0, elapsed 140.25 s, peak RSS 575,560 KiB, CPU released.
 Two complete charts are now independently certified. The remaining
 six are required before a whole-domain result.
+
+The merged chart +-+ also passed the exact independent blossom
+replay 54b231749 using the same native library. Primary merged
+manifest SHA-256
+545d3c9fdbe5631e92c03ae983ead84a357bfced6e1bb40162e28729e35bdc12.
+All 36 roots passed, with 136 accepted leaves for u and 132 for
+both ell and S (400 total), zero unresolved leaves and 26,730,000
+exact Bernstein controls. Independent receipt SHA-256
+3c06fe7812f7ee3c05801b2cf1a52892943fb9e6749449930f9a74b9443f460a.
+Exit 0, elapsed 205.13 s, peak RSS 595,552 KiB, CPU released.
