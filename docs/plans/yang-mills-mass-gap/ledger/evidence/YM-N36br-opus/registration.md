@@ -104,6 +104,14 @@ are not touched.
   null_defect unchanged. This would show that the guard column does not protect the pencil against an
   exchange of the two ancestors.
 
+## Addendum A3 (written after R1-R8 except the replay of the author's cover, before the runs below)
+
+- **R6b.** The R6 cover at beta = 1/2, q0 = 1e-6 and 1e-8, eta = 0, same reader, same cap of 6000 boxes.
+  These are the values the author left unresolved. No prediction. An open queue is recorded as unresolved.
+- **R4b.** certify_pd on the identity of order 8 with one symmetric pair of entries set to NaN, and with
+  one infinite diagonal entry. The author's interval product folds with f64::min and f64::max, which drop
+  NaN. Decision: any certificate returned for such input is a latent fault. No prediction.
+
 ## Decision rule for the verdicts
 
 Accept: derivation and check agree. Accept with changes: the result stands and a stated argument,

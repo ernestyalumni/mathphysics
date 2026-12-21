@@ -1,0 +1,3 @@
+R4b certify_pd: NaN in a symmetric pair, 0 of 36 certified; infinite diagonal, 0 of 8; NaN in one triangle only, 8 of 8
+elapsed 0.0 s
+exit 0

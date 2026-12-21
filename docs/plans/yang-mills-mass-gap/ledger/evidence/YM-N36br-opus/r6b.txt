@@ -1,0 +1,6 @@
+R6 beta=1/2 P=9 q0=1e-8 eta=0 boxes 6000 certified 0 open 6001 complete false
+R6 beta=1/2 P=9 q0=1e-6 eta=0 boxes 6000 certified 0 open 6001 complete false
+R6 beta=1/2 P=18 q0=1e-8 eta=0 boxes 6000 certified 0 open 6001 complete false
+R6 beta=1/2 P=18 q0=1e-6 eta=0 boxes 6000 certified 0 open 6001 complete false
+elapsed 12.5 s
+exit 0

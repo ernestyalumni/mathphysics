@@ -1,0 +1,30 @@
+R6 beta=1/10 P=9 q0=1e-8 eta=0 boxes 3 certified 2 open 0 complete true
+R6 beta=1/10 P=9 q0=1e-6 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=9 q0=1e-4 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=9 q0=1e-3 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=9 q0=1e-2 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=9 q0=1e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=9 q0=5e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=9 q0=9e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=18 q0=1e-8 eta=0 boxes 3 certified 2 open 0 complete true
+R6 beta=1/10 P=18 q0=1e-6 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=18 q0=1e-4 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=18 q0=1e-3 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=18 q0=1e-2 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=18 q0=1e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=18 q0=5e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/10 P=18 q0=9e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=9 q0=1e-4 eta=0 boxes 31 certified 16 open 0 complete true
+R6 beta=1/2 P=9 q0=1e-3 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=9 q0=1e-2 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=9 q0=1e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=9 q0=5e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=9 q0=9e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=18 q0=1e-4 eta=0 boxes 31 certified 16 open 0 complete true
+R6 beta=1/2 P=18 q0=1e-3 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=18 q0=1e-2 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=18 q0=1e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=18 q0=5e-1 eta=0 boxes 1 certified 1 open 0 complete true
+R6 beta=1/2 P=18 q0=9e-1 eta=0 boxes 1 certified 1 open 0 complete true
+elapsed 0.1 s
+exit 0

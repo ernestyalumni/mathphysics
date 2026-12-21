@@ -7,9 +7,11 @@
 //!   ops                 R4  the author's directed operations and certify_pd against exact integers
 //!   reader ORACLE       R5  independent interval reader at the selected pins
 //!   cover ORACLE        R6  breadth-first cover at eta = 0
+//!   cover-small ORACLE  R6b the same at beta = 1/2, q0 = 1e-6 and 1e-8
 //!   nodal JOBS GPU_CSV  R7  kernel B enclosed with an interval for sqrt 5
+//!   nonfinite           R4b certify_pd on NaN and infinite entries
 //!
-//! Only R4 uses the author's arithmetic. R1-R3 and R5-R7 share no code with it.
+//! Only R4 and R4b use the author's arithmetic. R1-R3 and R5-R7 share no code with it.
 #[path = "support/ym_n36b_common.rs"]
 mod author;
 
@@ -996,13 +998,47 @@ fn r5(oracle: &str) {
     }
 }
 
-fn r6(oracle: &str) {
+/// Addendum A3: certify_pd on non-finite input.
+fn r4b() {
+    use author::{certify_pd, mat_zero, Iv};
+    let nan = Iv { lo: f64::NAN, hi: f64::NAN };
+    let (mut pairs, mut taken) = (0, 0);
+    for i in 0..NF {
+        for j in 0..=i {
+            let mut m = mat_zero();
+            for k in 0..NF {
+                m[k][k] = Iv::pt(1.0);
+            }
+            m[i][j] = nan;
+            m[j][i] = nan;
+            pairs += 1;
+            taken += certify_pd(&m) as u32;
+        }
+    }
+    let mut one_sided = 0;
+    let mut infinite = 0;
+    for i in 0..NF {
+        let mut m = mat_zero();
+        for k in 0..NF {
+            m[k][k] = Iv::pt(1.0);
+        }
+        let mut inf = m;
+        inf[i][i] = Iv { lo: f64::INFINITY, hi: f64::INFINITY };
+        infinite += certify_pd(&inf) as u32;
+        // one triangle NaN, the other a valid enclosure of 0
+        m[i][(i + 1) % NF] = nan;
+        one_sided += certify_pd(&m) as u32;
+    }
+    println!("R4b certify_pd: NaN in a symmetric pair, {taken} of {pairs} certified; infinite diagonal, {infinite} of 8; NaN in one triangle only, {one_sided} of 8");
+}
+
+fn r6(oracle: &str, unresolved_by_author: bool) {
     let mom = load(oracle);
     for (label, n, d) in [("1/10", 1i128, 10i128), ("1/2", 1, 2)] {
         let m = model(label, n, d, &mom[label]);
         for (p, t) in PT {
             for q0 in LADDER {
-                if label == "1/2" && q0 < 1e-4 {
+                if (label == "1/2" && q0 < 1e-4) != unresolved_by_author {
                     continue;
                 }
                 let mut queue: VecDeque<[I; 7]> = VecDeque::from([[I(-2.0, 2.0); 7]]);
@@ -1150,7 +1186,9 @@ fn main() {
         Some("hyper") => r3(),
         Some("ops") => r4(),
         Some("reader") => r5(&a[2]),
-        Some("cover") => r6(&a[2]),
+        Some("cover") => r6(&a[2], false),
+        Some("cover-small") => r6(&a[2], true),
+        Some("nonfinite") => r4b(),
         Some("nodal") => r7(&a[2], &a[3]),
         _ => eprintln!("usage: ym_n36br_review moments|guard|reader|cover ORACLE | hyper | ops | nodal JOBS GPU_CSV"),
     }
