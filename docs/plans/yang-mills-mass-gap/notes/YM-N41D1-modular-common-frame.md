@@ -252,3 +252,7 @@ Use independently generated data from the frozen D0 registration, not the primar
 The host preflight separately verifies orbit-sum matrix representation multiplication and inverse, \(S_J T_{J'}\) and complete fusion resolution, Schur scaling (2) for magnetic Gram blocks, and all allowed shared intermediate channels. The exact denominator and CRT-bound inventory is computed before execution. Both actual kernel source and independent fixtures must be frozen. All decisions use exact equality, not a floating tolerance.
 
 Only after the cap-two controls and throughput measurements have been reviewed is a new capped cap-five moment run appropriate. The full-rim signed error allowance, uniform input-domain enclosure, and actual five-moment target remain independent mathematical obligations. No finite-fixture pass would establish a connected Wilson comparison, let alone a continuum gap.
+
+## 6. Bounded V0 primitive result
+
+The prospective V0 fixture validation was separately registered, independently frozen, and executed once on the desktop RTX 3060. The complete independent reference and GPU output match byte for byte on all 14,959 data rows, including 14,942 modular pairs, four signed CRT pairs, and thirteen rejection/status rows. A local-model-assisted dot adapter separately matches every valid residue/CRT key. See `ledger/evidence/YM-N41D1/validation-result.md` and the sealed raw synthetic CSV there. The cap-two coefficient generator and streamed six-moment tensor harness have not been exercised by this validation.
