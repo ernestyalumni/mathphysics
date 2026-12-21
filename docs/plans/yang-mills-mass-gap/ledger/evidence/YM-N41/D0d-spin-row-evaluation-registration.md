@@ -72,3 +72,35 @@ without a separate registration. The independent
 reader may use another machine under its registered
 limits. No acquisition until the PI confirms
 all required freezes and the rank table replay.
+
+## Spin evaluation result
+
+Complete rank replay 40713386c and Cartesian adapter
+f788d90cd were confirmed before the three spin batch
+executions. Every registered batch exited zero with all
+unit quaternion and positive mean controls. No retry,
+cap extension, parameter alteration, or source change.
+
+| row interval | data fields | bytes | elapsed s | peak RSS KiB |
+|---|---:|---:|---:|---:|
+| [0,33) | 198 | 154445 | 74.87 | 22608 |
+| [33,66) | 198 | 155236 | 79.31 | 22652 |
+| [66,99) | 198 | 155007 | 79.21 | 22740 |
+
+The three sealed CSV SHA-256 values in batch order:
+
+    3d8cf1f579848cbc388cd20f77cde0092f2abdc528b4f5870c7fc72b68cfba38
+    9f683cd7c766dd550696eaf659e9d09b8eade84cd4a1c426993ffcca11f08d88
+    32a68aba25e30ce9e61eceed5c7ed44453097a8eedba2bd6f4a494ef027dbd05
+
+Combine the original tables by keeping one identical
+header and all data rows in order. The exact combined
+table has 594 unique keys and 464616 bytes, SHA-256
+
+    c795a885238ae02ad47e913808ecec318ea1ea1d46da1e0311150739027da154
+
+All four sealed files remain in the private evidence
+archive. Every expected key is present in order,
+and no data value is changed by concatenation. All
+machine claims released. Independent Cartesian raw
+comparison and separate rational solve pending.

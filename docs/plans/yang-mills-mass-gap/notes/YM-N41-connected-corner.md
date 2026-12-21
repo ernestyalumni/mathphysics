@@ -1379,12 +1379,20 @@ is frozen at f01dc3d85 with the selected table's
 locked SHA-256 and three fixed 33-row batches.
 It reuses the verified D0c physical coefficient grid
 and full three-rim spin engine, independently of the
-Cartesian evaluator. All six exact rational raw
-moments for each selected row will be compared after
-both extraction tables seal. No acquisition before
-the complete rank replay and both evaluation freezes.
-Interpolation and a uniform signed chart enclosure
-are separate subsequent steps.
+Cartesian evaluator. The complete independent rank replay 40713386c and
+Cartesian adapter f788d90cd preceded all three registered
+spin batches. Every batch passed within its own limits,
+for all 594 raw moment fields and positive mean controls.
+The sealed combined table hash is
+c795a885238ae02ad47e913808ecec318ea1ea1d46da1e0311150739027da154.
+The original per-batch hash, runtime and receipt are in
+the evaluation registration. All resources released.
+The separately frozen rational row-pivot solver
+3cbf83f85 awaits exact Cartesian raw agreement before
+acquisition. It will verify all 594 interpolation
+residuals, mean degree, prior D0c held-out fixture
+values and signed orientation control. A uniform chart
+enclosure remains a separate subsequent stage.
 
 ## Stage E1a sparse irreducible H and compact color projection
 
