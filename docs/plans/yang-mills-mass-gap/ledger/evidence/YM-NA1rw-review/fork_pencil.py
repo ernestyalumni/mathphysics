@@ -1,5 +1,5 @@
-"""Small real symmetric pencils via cyclic Jacobi plane rotations."""
-from math import copysign, hypot, sqrt
+"""Small real symmetric pencils via Householder tridiagonalization and shifted QR."""
+from math import copysign, hypot
 
 import numpy as np
 
@@ -13,34 +13,43 @@ def sym(m):
 def eig(m):
     a = sym(np.array(m,dtype=float,copy=True))
     n = len(a)
-    v = np.eye(n)
-    norm = np.max(np.abs(a))
-    for _ in range(80):
-        rotated = False
-        for p in range(n):
-            for q in range(p+1,n):
-                off = a[p,q]
-                if abs(off)<=3e-17*norm or off==0:
-                    continue
-                gap = (a[q,q]-a[p,p])/(2*off)
-                t = copysign(1,gap)/(abs(gap)+hypot(1,gap))
-                c = 1/sqrt(1+t*t)
-                s = c*t
-                oldp, oldq = a[p,p], a[q,q]
-                for k in range(n):
-                    if k not in (p,q):
-                        x,y = a[k,p],a[k,q]
-                        a[k,p]=a[p,k]=c*x-s*y
-                        a[k,q]=a[q,k]=s*x+c*y
-                a[p,p],a[q,q]=oldp-t*off,oldq+t*off
-                a[p,q]=a[q,p]=0
-                x,y = v[:,p].copy(),v[:,q].copy()
-                v[:,p],v[:,q] = c*x-s*y,s*x+c*y
-                rotated = True
-        if not rotated:
-            order=np.argsort(a.diagonal())
-            return a.diagonal()[order],v[:,order]
-    raise ArithmeticError("cyclic Jacobi iteration failed to converge")
+    vectors = np.eye(n)
+    scale = np.max(np.abs(a))
+    if scale == 0:
+        return np.zeros(n),vectors
+    a /= scale
+    for k in range(n-2):
+        x = a[k+1:,k].copy()
+        length = np.linalg.norm(x)
+        if not length:
+            continue
+        x[0] += copysign(length,x[0])
+        x /= np.linalg.norm(x)
+        reflect = np.eye(len(x))-2*np.outer(x,x)
+        a[k+1:,:] = reflect@a[k+1:,:]
+        a[:,k+1:] = a[:,k+1:]@reflect
+        vectors[:,k+1:] = vectors[:,k+1:]@reflect
+        a = sym(a)
+        a[k+2:,k] = a[k,k+2:] = 0.
+    for size in range(n,1,-1):
+        for _ in range(120):
+            active = a[:size,:size]
+            border = np.max(np.abs(active[:-1,-1]))
+            if border <= 2e-16:
+                active[:-1,-1] = active[-1,:-1] = 0.
+                break
+            # Wilkinson shift followed by an orthogonal similarity on the active block.
+            delta = (active[-2,-2]-active[-1,-1])/2
+            b = active[-2,-1]
+            denom = abs(delta)+hypot(delta,b)
+            shift = active[-1,-1] - (copysign(b*b/denom,delta) if denom else 0.)
+            q,_ = np.linalg.qr(active-shift*np.eye(size))
+            a[:size,:size] = sym(q.T@active@q)
+            vectors[:,:size] = vectors[:,:size]@q
+        else:
+            raise ArithmeticError("shifted QR iteration failed to converge")
+    order = np.argsort(a.diagonal())
+    return scale*a.diagonal()[order],vectors[:,order]
 
 
 def metric(g):
