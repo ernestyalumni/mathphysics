@@ -1,0 +1,7 @@
+PASS A exact four-state law
+PASS B signed indefinite
+PASS C covariance rank
+PASS D weighted polarization
+PASS E block error
+PASS F fork writer schema
+PASS G full synthetic report
