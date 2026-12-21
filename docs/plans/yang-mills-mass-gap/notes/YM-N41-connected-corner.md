@@ -1441,6 +1441,36 @@ These results validate a future modular exporter
 interface; no cap-two output or physical higher-cap
 moment has yet been computed by this engine.
 
+## Stage E2a exact physical cap-one host bundle
+
+The cap-one recoupled H and compact common-singlet PH
+are now exported with local rational Gram maps and
+means in the coordinated E2 modular axis ABI. The
+registered exporter 4cc980ced ran once, exit zero,
+in .54 seconds with peak RSS 19192 KiB. The exact
+physical rational three-rim fixture uses forward
+basis sizes y=5, g=55 and compact projected basis
+15. Its sparse nonzero counts are H771, PH96,
+Wy11, G517, W0 77, my3 and mg15. The exact seven
+array files and their seals are recorded in the
+original public manifest
+`ledger/evidence/YM-N41/E2a-host-manifest.json`;
+the large arrays remain in the private evidence
+archive.
+
+A separately frozen exact CPU consumer b79df20e5
+passed all manifest, grid, shape, Gram and hash
+checks and recovered the six raw D0c physical
+reference moments exactly from the arrays, including
+the compact PH/W0 contraction. This validates the
+mathematical host representation and its compact
+common-singlet Gram for the cap-one fixture. The
+independent modular GPU packer can now be verified
+against those exact data after its own preflight.
+No GPU computation, cap-two physical bundle,
+uniform row sign or full-spin bound was acquired
+by this export. The CPU slot was released.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded

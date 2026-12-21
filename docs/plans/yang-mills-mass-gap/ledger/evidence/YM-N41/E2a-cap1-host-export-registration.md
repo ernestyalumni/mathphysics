@@ -133,3 +133,33 @@ prove its resource feasibility or authorize running it.
 GPU consumption and signed CRT acquisition remain
 separately registered stages with a priori CRT bound,
 frozen prime list and independent validation.
+
+## 4. Exact host bundle result
+
+The exporter 4cc980ced, independent exact CPU consumer
+b79df20e5, and independent modular packer 9b0d185b8
+froze before the single registered export. It exited
+zero in .54 seconds, max RSS 19192 KiB, with the
+registered basis dimensions y=5, g=55, projected=15.
+The nonzero row counts are H=771, PH=96, Wy=11,
+G=517, W0=77, my=3, mg=15. The seven exact CSVs are
+retained in the private archive, totaling 511033 bytes.
+The public receipt E2a-host-manifest.json is the
+original byte-identical manifest with SHA-256
+
+    10fe05e1dd5a9957a92141aa41f47b027b688d0c0b00a7c2834900086735c86f
+
+and every file seal, exact coefficient string,
+projected basis label and shape. No source or parameter
+changes. The independent exact CPU reader, executed
+locally by the PI, passed the full manifest, shape,
+grid, Gram and file hash checks and recovered all
+six D0c physical rational reference moments exactly
+from these sparse arrays. The other modular consumer
+author also reported a deterministic duplicate export
+with identical manifest. CPU released. This validates
+the exact cap-one sparse PH/W0 compact Gram ABI, not
+the actual modular GPU computation. The E2b packer
+preflight is separately registered, with no GPU
+production authorization here. Cap two remains a
+separate execution scope.
