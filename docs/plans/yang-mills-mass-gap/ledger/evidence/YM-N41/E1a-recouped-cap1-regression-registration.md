@@ -138,3 +138,26 @@ claim/release before and after. One run, no GPU,
 no cap extension, no rerun without a registered
 repair. Subsequent physical-grid regression or
 cap-two exporter requires separate registration.
+
+## 3. Result
+
+The frozen recoupled engine ef7a2696d executed once
+within the registered CPU caps, exit zero, 126/126
+internal controls. Elapsed 5.56 s and peak RSS
+18688 KiB. Its exact 180 raw fields in E1a-primary.csv
+compare byte-for-byte with the already independently
+validated D0b-primary.csv, SHA-256
+e1f06008958533b9a5600ab71370b386215353562aeea6ed3cb9e09e004a5513.
+The 30 occupancy rows in E1a-stats.csv have SHA-256
+d9f0664734024ad308d2b2de87e56030f783d0713a85d74f817c3065270d5459.
+Maximum observed H support was 771 coefficients,
+compact PH 96, expanded PH 309. These counts describe
+the cap-one algebraic fixture table and are not
+asymptotic bounds at cap two or above. CPU released.
+No cap extension, physical coefficient run, GPU,
+retry or source change. Known D0b outcomes were the
+registered regression reference, not a new blind
+test of this implementation. Agreement confirms
+the sparse irreducible H construction and common
+color projection against that external algebraic
+reference on the full three-rim fixture set.

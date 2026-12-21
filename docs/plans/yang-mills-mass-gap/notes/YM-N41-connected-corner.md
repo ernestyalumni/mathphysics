@@ -1386,6 +1386,38 @@ the complete rank replay and both evaluation freezes.
 Interpolation and a uniform signed chart enclosure
 are separate subsequent steps.
 
+## Stage E1a sparse irreducible H and compact color projection
+
+The E0 recoupling primitive is used in a complete
+cap-one sparse H coefficient engine at frozen ef7a2696d,
+`ledger/evidence/YM-N41/common_frame_recoupled.py`.
+The two nonshared frames are eliminated by central
+representation pair tensors, with magnetic weight
+selection. All g matrix products are recoupled into
+irreducible labels. The output Gram applies its three
+one-chord axis factors successively. The common
+conjugation basis converts each retained rim matrix
+entry to local color channels, projects through their
+unique trivalent singlet when admissible, and stores
+the scalar shared-frame coefficient of that singlet.
+This first regression expands the compact projected
+function back before its factored Gram contraction.
+
+One registered CPU run passed all 126 internal controls
+and reproduced all 180 exact D0b raw fields byte-for-byte,
+including the complete three-rim moments. D0b's already
+known independent result was the explicitly registered
+regression reference. Exit zero, 5.56 seconds, max RSS
+18688 KiB. The exact output and occupancy table are
+E1a-primary.csv and E1a-stats.csv in the evidence
+directory. Across the thirty algebraic rows the maximum
+nonzero counts were 771 for H, 96 for compact PH and
+309 for expanded PH. The cap-one occupancy is much
+smaller than the corresponding naive dense dimensions.
+These results validate a future modular exporter
+interface; no cap-two output or physical higher-cap
+moment has yet been computed by this engine.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded
