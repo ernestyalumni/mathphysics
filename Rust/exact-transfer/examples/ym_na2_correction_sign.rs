@@ -886,6 +886,8 @@ struct PinSum {
     second: f64,
     mixing: f64,
     norm: f64, // - lambda_1 B_1 of degenerate perturbation theory
+    art: f64,  // part of `quartic` from the lattice term -|s|^4/24
+    u1: f64,   // the same for U(1), which has no other term
     tau: Vec<Vec<f64>>, // one row per background: tau_12, tau_13, tau_23 on the top space
 }
 
@@ -999,11 +1001,16 @@ fn pin_average(
         }
     }
     let mut full = [0.0; 3];
+    let mut art = [0.0; 3];
+    let mut u1 = [0.0; 3];
     for (p, g) in m.plaq.iter().zip(&gp) {
         let pu = leg_vec(p, u);
         let pv = leg_vec(p, v);
         for (n, (x, y)) in [(&pu, &pv), (&pu, &pu), (&pv, &pv)].iter().enumerate() {
-            full[n] -= quartic_bilinear(p.legs.len(), g, x, y).0;
+            let r = quartic_bilinear(p.legs.len(), g, x, y);
+            full[n] -= r.0;
+            art[n] -= r.1;
+            u1[n] -= r.2;
         }
     }
     PinSum {
@@ -1011,6 +1018,8 @@ fn pin_average(
         second: combine(rho0, second[0], second[1], second[2]),
         mixing: 0.5 * mix,
         norm,
+        art: combine(rho0, art[0], art[1], art[2]),
+        u1: combine(rho0, u1[0], u1[1], u1[2]),
         tau,
     }
 }
@@ -1825,7 +1834,7 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
                 8.0 * green.at([0; 4]) - 8.0 * green.at([1, 0, 0, 0]) - 1.0
             );
             let mut table: HashMap<[i32; 4], f64> = HashMap::new();
-            let mut tot = PinSum { quartic: 0.0, second: 0.0, mixing: 0.0, norm: 0.0, tau: Vec::new() };
+            let mut tot = PinSum { quartic: 0.0, second: 0.0, mixing: 0.0, norm: 0.0, art: 0.0, u1: 0.0, tau: Vec::new() };
             for mu in 0..4 {
                 let ids: Vec<usize> = (0..m.nc).filter(|&k| g.collar[k].1 == mu).collect();
                 let mut p = Packed::zeros(ids.len());
@@ -1854,6 +1863,8 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
                 tot.second += s.second;
                 tot.mixing += s.mixing;
                 tot.norm += s.norm;
+                tot.art += s.art;
+                tot.u1 += s.u1;
                 tot.tau.extend(s.tau);
             }
             println!(
@@ -1864,7 +1875,12 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
                 tot.norm,
                 tot.total()
             );
-            println!("  c_pins Wilson = c_flat + sum = {:+.8}", f.wilson() + tot.total());
+            println!(
+                "  c_pins = c_flat + sum = {:+.8}   check C4, typical pins: SU(2) artifact {:+.1e}, U(1) Wilson {:+.1e}",
+                f.wilson() + tot.total(),
+                f.art_su2 + tot.art,
+                f.c_u1 + tot.u1
+            );
             if c.mult > 1 {
                 let dim = c.mult * (c.mult - 1) / 2;
                 let mut cov = Mat::zeros(dim, dim);
@@ -1942,6 +1958,13 @@ fn main() {
             println!("\n=== cluster {:?}, n = {}, h = {}, forest seed {}, pins {}, vector {} ===", r, v[0], v[1], v[6], v[7], v[8]);
             cluster::run(v[0], v[1], &cluster::box_offsets(r), v[6] as u64, v[7] as u8, v[8] as usize, tol);
         }
+        "typical" => {
+            // typical pins, lean engine: n h r1 r2 r3 r4 seed vector quadratic(0/1)
+            let v: Vec<i32> = args[1..].iter().map(|s| s.parse().unwrap()).collect();
+            let r = [v[2], v[3], v[4], v[5]];
+            println!("\n=== typical pins, lean engine, cluster {:?}, n = {}, h = {}, seed {}, vector {}, part {} ===", r, v[0], v[1], v[6], v[7], if v[8] == 0 { "diagonal" } else { "quadratic" });
+            cluster::lean::run(v[0], v[1], &cluster::box_offsets(r), v[6] as u64, v[7] as usize, v[8] != 0, 1e-4);
+        }
         "gauss" => {
             // Gaussian gate only: n h r1 r2 r3 r4
             let v: Vec<i32> = args[1..].iter().map(|s| s.parse().unwrap()).collect();
@@ -1956,6 +1979,6 @@ fn main() {
             println!("\n=== pair {:?} through the cluster engine, n = {}, h = {}, seed {}, pins {}, vector {} ===", e, v[0], v[1], v[3], v[4], v[5]);
             cluster::run(v[0], v[1], &[[0; 4], e], v[3] as u64, v[4] as u8, v[5] as usize, 1e-7);
         }
-        _ => panic!("usage: tests | geometry n h s both pins | cluster n h r1 r2 r3 r4 seed pins vector [noflat] | gauss n h r1 r2 r3 r4 | cpair n h s seed pins vector"),
+        _ => panic!("usage: tests | geometry n h s both pins | cluster n h r1 r2 r3 r4 seed pins vector [noflat] | typical n h r1 r2 r3 r4 seed vector quadratic | gauss n h r1 r2 r3 r4 | cpair n h s seed pins vector"),
     }
 }

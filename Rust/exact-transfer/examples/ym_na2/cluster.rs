@@ -9,6 +9,9 @@
 
 use super::*;
 
+#[path = "lean.rs"]
+pub mod lean;
+
 type Site = [i32; 4];
 type Link = (Site, usize);
 type Word = Vec<(usize, f64)>;
@@ -497,8 +500,19 @@ pub struct Outcome {
     pub pins: Option<f64>,
 }
 
-/// Gate and its 1/beta coefficient for the cluster with the given offsets.
-pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize, tol: f64) -> Outcome {
+/// Geometry, gauge forests, Gaussian law and lowest eigenspace of a cluster.
+struct Prepared {
+    c: Cluster,
+    t: Forest,
+    en: Engine,
+    forests: Vec<Forest>,
+    qf: SparseRows,
+    d: Packed,
+    g0: f64,
+    basis: Vec<Vec<f64>>,
+}
+
+fn prepare(n: i32, h: i32, offsets: &[Site], seed: u64) -> Prepared {
     let c = Cluster::new(n, h, offsets);
     let mut rng = Rng(seed);
     let t = c.forest(None, &mut rng);
@@ -671,7 +685,18 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         let s = 1.0 / dot(&qmul_vec(&p), &p).sqrt();
         basis.push(p.iter().map(|v| v * s).collect());
     }
+    Prepared { c, t, en, forests, qf, d, g0, basis }
+}
+
+/// Gate and its 1/beta coefficient for the cluster with the given offsets.
+pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize, tol: f64) -> Outcome {
+    let Prepared { c, t, en, forests, qf, d, g0, basis } = prepare(n, h, offsets, seed);
+    let nn = en.n;
+    let mult = basis.len();
     let phi = basis[vector % mult].clone();
+    let qmul_vec = |x: &[f64]| -> Vec<f64> {
+        en.q.iter().map(|r| r.iter().map(|&(k, v)| v * x[k]).sum()).collect()
+    };
     let alpha_c = qmul_vec(&phi);
     let mut phi_l = vec![0.0; c.nl];
     let mut alpha = vec![0.0; c.nl];
@@ -679,7 +704,6 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         phi_l[l] = phi[x];
         alpha[l] = alpha_c[x];
     }
-    drop(sd);
     let dmat = {
         let mut m = Mat::zeros(nn, nn);
         for i in 0..nn {
@@ -748,6 +772,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
     let mut num_art = 0.0;
     let mut num_u1 = 0.0;
     let mut num_pin = 0.0;
+    let (mut pin_art, mut pin_u1) = (0.0, 0.0);
     // P = (sum_i out_i K_i M~_i Pi_i) R, slice x collar, R the background map
     let mut pmat = if pins > 0 { Mat::zeros(nn, c.nc) } else { Mat::zeros(0, 0) };
     let mut fmat = Mat::zeros(nn, nn);
@@ -917,6 +942,8 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
             let kjr = b.k.mul(&jr);
             let bg = dot(&g.right(&jr).a, &kjr.a);
             num_pin += -qs[0] + 2.0 * th + 2.0 * bg;
+            pin_art -= qs[1];
+            pin_u1 -= qs[2];
             for &x in &b.rows_out {
                 for &(k, v) in &b.out[x] {
                     let (s, t1) = (x * c.nc, k * c.nc);
@@ -962,6 +989,8 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         let dmr = dmat.mul(&mr);
         let bg = g.trace(&mr, &dmr);
         let diag_pin = num_pin - g0 * (-qp[0] + 2.0 * bg);
+        pin_art += g0 * qp[1];
+        pin_u1 += g0 * qp[2];
         axpy(-g0, &dmr.a, &mut pmat.a);
         drop(dmr);
         // source covariance P G P^T
@@ -975,7 +1004,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
             }
         }
         // first-order term on the lowest eigenspace, and its complement
-        let qx: Vec<Vec<f64>> = xs.iter().take(mult).map(|x| qmul_vec(x)).collect();
+        let qx: Vec<Vec<f64>> = basis.iter().map(|x| qmul_vec(x)).collect();
         let first: f64 = qx
             .iter()
             .map(|y| {
@@ -986,7 +1015,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         // norm term of degenerate perturbation theory, - lambda_1 V_1:
         // -2 sum_x (Q x)^T L G M_phi^T x over the lowest eigenspace
         let mut norm = 0.0;
-        for (x, y) in xs.iter().take(mult).zip(&qx) {
+        for (x, y) in basis.iter().zip(&qx) {
             let mut a = vec![0.0; c.nc];
             for i in 0..nn {
                 axpy(y[i], &pg.a[i * c.nc..(i + 1) * c.nc], &mut a);
@@ -998,7 +1027,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         drop(pg);
         drop(mr);
         // project the source off the lowest eigenspace: f -> f - x (x^T Q f)
-        for (x, y) in xs.iter().take(mult).zip(&qx) {
+        for (x, y) in basis.iter().zip(&qx) {
             let s: Vec<f64> = (0..nn).map(|i| dot(&src.a[i * nn..(i + 1) * nn], y)).collect();
             let t1 = dot(&s, y);
             for i in 0..nn {
@@ -1123,10 +1152,11 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
     println!("  relative c_flat/g_0: Wilson {:+.6} Manton {:+.6} U(1) {:+.6}", wilson / g0, (wilson - art) / g0, u1 / g0);
     if let Some(p) = pin_total {
         println!(
-            "  c_pins Wilson {:+.8}  relative {:+.6}   Manton-flat plus pins {:+.8}",
+            "  c_pins {:+.8}  relative {:+.6}   check C4, typical pins: SU(2) artifact {:+.1e}, U(1) Wilson {:+.1e}",
             wilson + p,
             (wilson + p) / g0,
-            wilson - art + p
+            art + pin_art,
+            u1 + pin_u1
         );
     }
     Outcome { g0, mult, wilson, art, u1, pins: pin_total }
