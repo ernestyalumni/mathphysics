@@ -1,0 +1,36 @@
+spanning_trees 16
+Z in [1.905500947436,1.905500947436]
+a1_up 0.492086460156 a2_up 0.176355410233 a3_up 0.049316160802
+envelope cap 5 stride 1 labels 1478 e_up 1.473955142148 tail_up 0.281792315139
+envelope cap 5 stride 2 labels 1478 e_up 0.044850946667 tail_up 0.000009980363
+envelope cap 7 stride 1 labels 7093 e_up 1.198823318891 tail_up 0.006660471581
+envelope cap 7 stride 2 labels 7093 e_up 0.044840971012 tail_up 0.000000004663
+six_j_orthogonality_defect 4.32e-15
+central cap 6 D(+,+) 2.117293920298 D(+,-) 0.497939025918 odd 0.809677447190 ratio 0.235177091449 threshold 0.267949192431
+central cap 8 D(+,+) 2.117293920319 D(+,-) 0.497939025913 odd 0.809677447203 ratio 0.235177091444 threshold 0.267949192431
+central cap 9 D(+,+) 2.117293920319 D(+,-) 0.497939025913 odd 0.809677447203 ratio 0.235177091444 threshold 0.267949192431
+omitted_tail_up cap 9 1.006e-4
+central two-step D2(+,+)-1 0.044757083063
+quadrature n 10 D(+,+) 2.117293920319 D(+,-) 0.497939025913 ratio 0.235177091444
+quadrature n 14 D(+,+) 2.117293920319 D(+,-) 0.497939025913 ratio 0.235177091444
+quadrature n 18 D(+,+) 2.117293920319 D(+,-) 0.497939025913 ratio 0.235177091444
+chain s 0.00 mu_low 1.000000000 e_up 0.044840971 v 0.273560172 three_v2 0.224505504
+chain s 0.10 mu_low 0.981640306 e_up 0.062579246 v 0.341838261 three_v2 0.350560190
+chain s 0.20 mu_low 0.963154585 e_up 0.086766226 v 0.431259226 three_v2 0.557953560
+chain s 0.30 mu_low 0.944417021 e_up 0.119559027 v 0.551336017 three_v2 0.911914212
+chain s 0.32 mu_low 0.940628244 e_up 0.127385559 v 0.580265602 three_v2 1.010124507
+chain s 0.35 mu_low 0.934914597 e_up 0.140036287 v 0.627461480 three_v2 1.181123726
+chain s 0.40 mu_low 0.925302249 e_up 0.163790899 v 0.717989701 three_v2 1.546527632
+largest_grid_s_passing 0.318
+central_row_means s 0.3000 mu(+) 1.054167033 mu(-) 0.948937705
+central_row_means s 1.0000 mu(+) 1.186406237 mu(-) 0.845793828
+central_row_means s 2.3898 mu(+) 1.426155016 mu(-) 0.710936231
+z2_corner tested 71136 informative 52800 violations 0 largest_diameter_over_v 0.893578 single_half_weight_violations 0 couplings_where_two_point_tilt_exceeds_v 502
+row_identity rows 5120 two_half_weights_defect 4.06e-16 one_half_weight_defect 0.534941 max_profile_distance2_minus_e 7.105e-15
+growth beta 1 ratio 9.219153e-1 cost 0.081302 local_slope NaN
+growth beta 2 ratio 4.186023e-1 cost 0.870834 local_slope 0.789532
+growth beta 3 ratio 7.668360e-2 cost 2.568067 local_slope 1.697233
+growth beta 4 ratio 8.585172e-3 cost 4.757719 local_slope 2.189651
+growth beta 5 ratio 7.548645e-4 cost 7.188972 local_slope 2.431254
+growth beta 6 ratio 5.791670e-5 cost 9.756505 local_slope 2.567532
+growth beta 7 ratio 4.076209e-6 cost 12.410343 local_slope 2.653839
