@@ -26,7 +26,7 @@ I found no false step. Three points matter for the program.
    contains no such induction.
 3. **The retained sign is strictly stronger than the spectral exclusion it yields** (Section 9). A single
    two-state semigroup with an arbitrarily large gap, trace at most two and strictly positive kernels
-   violates it for every rho < 1/2 at a fixed cutoff-independent amount. One product semigroup with a
+   violates it for every rho < 1/2 by a fixed, cutoff-independent amount. One product semigroup with a
    uniform gap violates it at every stride. The premise is a bound for almost every pin pair of the
    limiting finite-period theory, and it is not a consequence of a mass gap. The averaged comparison
    R552bp (1) does not have this defect.
@@ -337,7 +337,7 @@ paper only.
 
 ### CC-X2 (registered in this commit, before running)
 
-File , standard library, f64, one core. For the two-state
+File `Rust/exact-transfer/examples/ym_r552ccr_averaged_check.rs`, standard library, f64, one core. For the two-state
 semigroup of 9.1 at (z, p) = (1/2, 1/8) and (1/4, 1/64):
 
 - the largest value over the early cut b of D_2/D_1 - (1 + z^2) in R552bp (1), for the only nontrivial test
