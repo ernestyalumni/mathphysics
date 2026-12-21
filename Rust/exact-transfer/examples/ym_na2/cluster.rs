@@ -677,7 +677,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
     let mphi = cubic_rows(&c, &phi_l, &slice_rows, nn);
 
     // background covariance from outside D (Feynman gauge on the collar)
-    let g_out: Option<Mat> = if pins > 0 { Some(outside_covariance(&c, &en, &qf, &d, pins == 2)) } else { None };
+    let g_out: Option<Outside> = if pins > 0 { Some(outside_covariance(&c, &en, &qf, &d, pins == 2)) } else { None };
     let dmat = {
         let mut m = Mat::zeros(nn, nn);
         for i in 0..nn {
@@ -737,8 +737,8 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
     let mut num_art = 0.0;
     let mut num_u1 = 0.0;
     let mut num_pin = 0.0;
-    // L = sum_i out_i K_i M~_i Pi_i, slice x ext
-    let mut lmat = Mat::zeros(nn, ne);
+    // P = (sum_i out_i K_i M~_i Pi_i) R, slice x collar, R the background map
+    let mut pmat = if pins > 0 { Mat::zeros(nn, c.nc) } else { Mat::zeros(0, 0) };
     let mut fmat = Mat::zeros(nn, nn);
     let mut check_energy = 0.0;
     for (ib, b) in en.blocks.iter().enumerate() {
@@ -897,36 +897,21 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
             }
         }
         if let Some(g) = &g_out {
-            let gx = |i: usize, j: usize| g.a[i * ne + j];
+            let gx = |i: usize, j: usize| g.at(&c, &en, i, j);
             let (qs, th) = one(&gx);
-            let jg = bub(&mp, g);
-            let mut bg = 0.0;
-            for r in 0..m {
-                let row = &jg.a[r * ne..(r + 1) * ne];
-                for (s, h) in mp.iter().enumerate() {
-                    let t1: f64 = h.iter().map(|(&k, &v)| v * row[k]).sum();
-                    bg += t1 * b.k.a[r * m + s];
-                }
-            }
+            let jr = g.background(&c, &en, &mp);
+            let kjr = b.k.mul(&jr);
+            let bg = dot(&g.right(&jr).a, &kjr.a);
             num_pin += -qs[0] + 2.0 * th + 2.0 * bg;
-            // rows of L
-            let mut dense = Mat::zeros(m, ne);
-            for (r, h) in mp.iter().enumerate() {
-                for (&k, &v) in h {
-                    dense.a[r * ne + k] = v;
-                }
-            }
-            let kd = b.k.mul(&dense);
             for &x in &b.rows_out {
                 for &(k, v) in &b.out[x] {
-                    let (s, t1) = (x * ne, k * ne);
-                    axpy(v, &kd.a[t1..t1 + ne], &mut lmat.a[s..s + ne]);
+                    let (s, t1) = (x * c.nc, k * c.nc);
+                    axpy(v, &kjr.a[t1..t1 + c.nc], &mut pmat.a[s..s + c.nc]);
                 }
             }
             for (x, row) in &trans {
-                for (&k, &v) in row {
-                    lmat.a[x * ne + k] -= v;
-                }
+                let out = &mut pmat.a[x * c.nc..(x + 1) * c.nc];
+                g.add_row(&c, &en, row, -1.0, out);
             }
         }
     }
@@ -954,33 +939,20 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
     // pins
     let mut pin_total = None;
     if let Some(g) = &g_out {
-        let gx = |i: usize, j: usize| g.a[i * ne + j];
+        let gx = |i: usize, j: usize| g.at(&c, &en, i, j);
         let qp = quartic_sum(&c, &phi_l, &gx);
-        let mg = bub(&mphi, g); // slice x ext
-        let mut bg = 0.0;
-        for r in 0..nn {
-            let row = &mg.a[r * ne..(r + 1) * ne];
-            for (s, h) in mphi.iter().enumerate() {
-                let t1: f64 = h.iter().map(|(&k, &v)| v * row[k]).sum();
-                bg += t1 * dmat.a[r * nn + s];
-            }
-        }
+        let mr = g.background(&c, &en, &mphi); // slice x collar
+        let dmr = dmat.mul(&mr);
+        let bg = dot(&g.right(&mr).a, &dmr.a);
         let diag_pin = num_pin - g0 * (-qp[0] + 2.0 * bg);
-        // L - g0 D M
-        for i in 0..nn {
-            for (s, h) in mphi.iter().enumerate() {
-                let f = g0 * dmat.a[i * nn + s];
-                for (&k, &v) in h {
-                    lmat.a[i * ne + k] -= f * v;
-                }
-            }
-        }
-        // source covariance L G L^T
-        let lg = lmat.mul(g);
+        axpy(-g0, &dmr.a, &mut pmat.a);
+        drop(dmr);
+        // source covariance P G P^T
+        let pg = g.right(&pmat);
         let mut src = Mat::zeros(nn, nn);
         for i in 0..nn {
             for j in 0..=i {
-                let v = dot(&lg.a[i * ne..(i + 1) * ne], &lmat.a[j * ne..(j + 1) * ne]);
+                let v = dot(&pg.a[i * c.nc..(i + 1) * c.nc], &pmat.a[j * c.nc..(j + 1) * c.nc]);
                 src.set(i, j, v);
                 src.set(j, i, v);
             }
@@ -998,16 +970,16 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         // -2 sum_x (Q x)^T L G M_phi^T x over the lowest eigenspace
         let mut norm = 0.0;
         for (x, y) in xs.iter().take(mult).zip(&qx) {
-            let mut a = vec![0.0; ne];
+            let mut a = vec![0.0; c.nc];
             for i in 0..nn {
-                axpy(y[i], &lg.a[i * ne..(i + 1) * ne], &mut a);
+                axpy(y[i], &pg.a[i * c.nc..(i + 1) * c.nc], &mut a);
             }
-            for (s, h) in mphi.iter().enumerate() {
-                for (&k, &v) in h {
-                    norm -= 2.0 * a[k] * v * x[s];
-                }
+            for i in 0..nn {
+                norm -= 2.0 * x[i] * dot(&a, &mr.a[i * c.nc..(i + 1) * c.nc]);
             }
         }
+        drop(pg);
+        drop(mr);
         // project the source off the lowest eigenspace: f -> f - x (x^T Q f)
         for (x, y) in xs.iter().take(mult).zip(&qx) {
             let s: Vec<f64> = (0..nn).map(|i| dot(&src.a[i * nn..(i + 1) * nn], y)).collect();
@@ -1081,7 +1053,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         );
         pin_total = Some(diag_pin + mix + norm);
     }
-    drop(lmat);
+    drop(pmat);
     drop(g_out);
     drop(dmat);
     drop(d);
@@ -1147,52 +1119,128 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
     Outcome { g0, mult, wilson, art, u1, pins: pin_total }
 }
 
-/// Covariance of the classical background from outside D in the slice of T,
-/// indexed by links then collar links.
-fn outside_covariance(c: &Cluster, en: &Engine, qf: &SparseRows, d: &Packed, pure_gauge: bool) -> Mat {
-    let ne = c.nl + c.nc;
+/// Classical background from outside D: B = R y on the slice of T, B = y on the
+/// collar, y Gaussian with covariance G (Feynman gauge, block diagonal in the
+/// direction), or a single pure-gauge vector for check C3.
+struct Outside {
+    r: Mat,  // slice x collar
+    rg: Mat, // R G
+    dd: Mat, // R G R^T
+    dir: Vec<Vec<usize>>,
+    pos: Vec<(usize, usize)>,
+    gb: Vec<Mat>,
+    y: Option<Vec<f64>>,
+}
+
+impl Outside {
+    fn right(&self, a: &Mat) -> Mat {
+        let mut m = Mat::zeros(a.r, a.c);
+        if let Some(y) = &self.y {
+            for i in 0..a.r {
+                let t = dot(&a.a[i * a.c..(i + 1) * a.c], y);
+                axpy(t, y, &mut m.a[i * a.c..(i + 1) * a.c]);
+            }
+            return m;
+        }
+        for (ids, g) in self.dir.iter().zip(&self.gb) {
+            for i in 0..a.r {
+                let row: Vec<f64> = ids.iter().map(|&k| a.a[i * a.c + k]).collect();
+                if row.iter().all(|&v| v == 0.0) {
+                    continue;
+                }
+                for (j, &k) in ids.iter().enumerate() {
+                    m.a[i * a.c + k] = dot(&row, &g.a[j * g.c..(j + 1) * g.c]);
+                }
+            }
+        }
+        m
+    }
+    fn collar_cov(&self, i: usize, j: usize) -> f64 {
+        if let Some(y) = &self.y {
+            return y[i] * y[j];
+        }
+        let (a, b) = (self.pos[i], self.pos[j]);
+        if a.0 == b.0 {
+            self.gb[a.0].at(a.1, b.1)
+        } else {
+            0.0
+        }
+    }
+    /// Covariance of the background at two links or collar links.
+    fn at(&self, c: &Cluster, en: &Engine, i: usize, j: usize) -> f64 {
+        match (i < c.nl, j < c.nl) {
+            (true, true) => match (en.slot[i], en.slot[j]) {
+                (Some(a), Some(b)) => self.dd.at(a, b),
+                _ => 0.0,
+            },
+            (true, false) => en.slot[i].map_or(0.0, |a| self.rg.at(a, j - c.nl)),
+            (false, true) => en.slot[j].map_or(0.0, |a| self.rg.at(a, i - c.nl)),
+            (false, false) => self.collar_cov(i - c.nl, j - c.nl),
+        }
+    }
+    fn add_row(&self, c: &Cluster, en: &Engine, row: &HashMap<usize, f64>, f: f64, out: &mut [f64]) {
+        for (&k, &v) in row {
+            if k < c.nl {
+                if let Some(x) = en.slot[k] {
+                    axpy(f * v, &self.r.a[x * c.nc..(x + 1) * c.nc], out);
+                }
+            } else {
+                out[k - c.nl] += f * v;
+            }
+        }
+    }
+    fn background(&self, c: &Cluster, en: &Engine, rows: &[HashMap<usize, f64>]) -> Mat {
+        let mut m = Mat::zeros(rows.len(), c.nc);
+        for (i, h) in rows.iter().enumerate() {
+            self.add_row(c, en, h, 1.0, &mut m.a[i * c.nc..(i + 1) * c.nc]);
+        }
+        m
+    }
+}
+
+fn outside_covariance(c: &Cluster, en: &Engine, qf: &SparseRows, d: &Packed, pure_gauge: bool) -> Outside {
     let nn = en.n;
+    let mut dir = vec![Vec::new(); 4];
+    let mut pos = Vec::new();
+    for (k, l) in c.collar.iter().enumerate() {
+        pos.push((l.1, dir[l.1].len()));
+        dir[l.1].push(k);
+    }
+    let mut gb = Vec::new();
+    let mut y = None;
     if pure_gauge {
         // y = d(lambda) for a random function lambda: must give zero (check C3)
         let mut rng = Rng(77);
         let mut lam: HashMap<Site, f64> = HashMap::new();
-        let mut y = vec![0.0; c.nc];
+        let mut v = vec![0.0; c.nc];
         for (k, (x, mu)) in c.collar.iter().enumerate() {
             let a = *lam.entry(*x).or_insert_with(|| rng.gauss());
             let b = *lam.entry(step(x, *mu, 1)).or_insert_with(|| rng.gauss());
-            y[k] = b - a;
+            v[k] = b - a;
         }
-        let mut gcc = Mat::zeros(c.nc, c.nc);
-        for i in 0..c.nc {
-            for j in 0..c.nc {
-                gcc.set(i, j, y[i] * y[j]);
-            }
-        }
-        return fill_background(c, en, qf, d, &gcc, ne, nn);
-    }
-    let far = c.collar.iter().flat_map(|l| l.0.iter()).fold(0, |a, &x| a.max(x)) + 2;
-    let green = LatticeGreen::new(far as usize);
-    let mut table: HashMap<Site, f64> = HashMap::new();
-    let mut gcc = Mat::zeros(c.nc, c.nc);
-    for i in 0..c.nc {
-        for j in 0..=i {
-            if c.collar[i].1 == c.collar[j].1 {
-                let mut x = [0; 4];
-                for k in 0..4 {
-                    x[k] = (c.collar[i].0[k] - c.collar[j].0[k]).abs();
+        y = Some(v);
+    } else {
+        let far = c.collar.iter().flat_map(|l| l.0.iter()).fold(0, |a, &x| a.max(x)) + 2;
+        let green = LatticeGreen::new(far as usize);
+        let mut table: HashMap<Site, f64> = HashMap::new();
+        for ids in &dir {
+            let mut g = Mat::zeros(ids.len(), ids.len());
+            for (a, &i) in ids.iter().enumerate() {
+                for (b, &j) in ids[..=a].iter().enumerate() {
+                    let mut x = [0; 4];
+                    for k in 0..4 {
+                        x[k] = (c.collar[i].0[k] - c.collar[j].0[k]).abs();
+                    }
+                    x.sort();
+                    let v = *table.entry(x).or_insert_with(|| green.at(x));
+                    g.set(a, b, v);
+                    g.set(b, a, v);
                 }
-                x.sort();
-                let v = *table.entry(x).or_insert_with(|| green.at(x));
-                gcc.set(i, j, v);
-                gcc.set(j, i, v);
             }
+            gb.push(g);
         }
     }
-    fill_background(c, en, qf, d, &gcc, ne, nn)
-}
-
-fn fill_background(c: &Cluster, en: &Engine, qf: &SparseRows, d: &Packed, gcc: &Mat, ne: usize, nn: usize) -> Mat {
-    // R = -D Q_DC, slice x collar
+    // R = -D Q_DC
     let mut qdc = Mat::zeros(nn, c.nc);
     for (x, &l) in en.list.iter().enumerate() {
         for &(j, v) in &qf[l] {
@@ -1209,25 +1257,16 @@ fn fill_background(c: &Cluster, en: &Engine, qf: &SparseRows, d: &Packed, gcc: &
         }
     }
     drop(qdc);
-    let rg = r.mul(gcc);
-    let mut g = Mat::zeros(ne, ne);
-    for i in 0..c.nc {
-        for j in 0..c.nc {
-            g.a[(c.nl + i) * ne + c.nl + j] = gcc.at(i, j);
+    let mut o = Outside { r, rg: Mat::zeros(0, 0), dd: Mat::zeros(nn, nn), dir, pos, gb, y };
+    o.rg = o.right(&o.r);
+    for i in 0..nn {
+        for j in 0..=i {
+            let v = dot(&o.rg.a[i * c.nc..(i + 1) * c.nc], &o.r.a[j * c.nc..(j + 1) * c.nc]);
+            o.dd.set(i, j, v);
+            o.dd.set(j, i, v);
         }
     }
-    for (x, &l) in en.list.iter().enumerate() {
-        for j in 0..c.nc {
-            let v = rg.at(x, j);
-            g.a[l * ne + c.nl + j] = v;
-            g.a[(c.nl + j) * ne + l] = v;
-        }
-        for (y, &k) in en.list.iter().enumerate() {
-            let v = dot(&rg.a[x * c.nc..(x + 1) * c.nc], &r.a[y * c.nc..(y + 1) * c.nc]);
-            g.a[l * ne + k] = v;
-        }
-    }
-    g
+    o
 }
 
 pub fn box_offsets(r: [i32; 4]) -> Vec<Site> {
