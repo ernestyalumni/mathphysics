@@ -51,6 +51,15 @@ c*(theta) denotes the inverse function of Theta on (0, 1).
   - (c) m = 0.5: e(p) is at least 0.9 e(0) for every L, and e(0) > 0.05.
 - Decision rule: if (b) fails, the claim that the massless field violates the root inequality for every defect below the trivial one is re-examined. The claim itself has a paper proof; this is a check of the constants.
 
+## Addendum 1 (after run 1, before run 2)
+
+- **Run 1 outcome.** T1 and T2 passed. **T3 (b) failed as registered.** At n = 3, m = 0, L = 256, omega = 0.1, Theta = 0.938, below the registered 0.95. At n = 2 it is 0.951. The registered number was set from the n = 2 slope 1/4; the n = 3 slope is 0.401. The failure stays recorded in `output-run1.txt`.
+- **Diagnostic T3d.** Extend the massless cases to L = 512, 1024, 2048, 4096 (program argument `extended`). The small-kappa law of T1 gives 1 - Theta(e/omega) = sqrt(pi/2) |p| sqrt(slope/omega), to leading order.
+- **Predictions for T3d.**
+  - The ratio of 1 - Theta at successive L lies in [0.49, 0.51], for n = 2 and 3 and both omega, wherever 1 - Theta < 0.1.
+  - Theta > 0.99 at L = 4096 for n = 3, omega = 0.1.
+- **Decision rule.** If both hold, the miss is attributed to the registered threshold and the massless claim stands on its paper proof. Otherwise the claim is withdrawn until it is explained.
+
 ## What the checks do not test
 
 They do not test the native hypotheses, the event-reveal lemma, the transfer CMV7a, or any statement about SU(2).
