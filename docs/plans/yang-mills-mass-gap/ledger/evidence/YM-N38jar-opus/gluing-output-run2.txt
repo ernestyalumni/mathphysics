@@ -1,0 +1,29 @@
+== 1. the row quantity on one corner
+   mask 0: V/u^2 = 0.027642
+   mask 1: V/u^2 = 0.026737
+   mask 2: V/u^2 = 0.026737
+   mask 3: V/u^2 = 0.023647
+   mask 4: V/u^2 = 0.026737
+   mask 5: V/u^2 = 0.023647
+   mask 6: V/u^2 = 0.023647
+   mask 7: V/u^2 = 0.023011
+   numerical supremum of V/u^2: 0.027642 at [[1.0000, 0.0000, 0.0000, 0.0000], [1.0000, 0.0000, 0.0000, 0.0000], [1.0000, 0.0000, 0.0000, 0.0000]]
+   v(e) there 0.201759; with the tail 0.007116 charged to mean and deviation e <= 0.029621, v = 0.210496
+   corners allowed by (1+e)^n - 1 <= 1/8 at that value: n <= 4.320
+   at beta_s = 0 with e >= .044757: n <= 2.690; (1.044757)^3 - 1 = 0.140370
+   x = 1,1,1: mean 1.42546(0.00061) vs 47 states 1.42564; closed e 0.02758(0.00114) vs 0.02764; open-frame e 0.02699(0.00107)
+   x = i,1,1: mean 1.25470(0.00062) vs 47 states 1.25478; closed e 0.01369(0.00105) vs 0.01487; open-frame e 0.03314(0.00115)
+   x = 1,1,i: mean 1.25457(0.00068) vs 47 states 1.25478; closed e 0.01488(0.00115) vs 0.01487; open-frame e 0.01994(0.00141)
+   x = i,1,i: mean 1.09719(0.00054) vs 47 states 1.09726; closed e 0.00777(0.00103) vs 0.00783; open-frame e 0.02158(0.00121)
+   x = i,1,-i: mean 1.13322(0.00073) vs 47 states 1.13417; closed e 0.00909(0.00114) vs 0.00882; open-frame e 0.02238(0.00109)
+   x = i,i,1: mean 1.13491(0.00066) vs 47 states 1.13417; closed e 0.00957(0.00112) vs 0.00882; open-frame e 0.03279(0.00121)
+   x = i,i,i: mean 1.00881(0.00054) vs 47 states 1.00971; closed e 0.00181(0.00147) vs 0.00175; open-frame e 0.02450(0.00111)
+   x = i,i,-1: mean 0.89031(0.00045) vs 47 states 0.88995; closed e 0.01271(0.00131) vs 0.01103; open-frame e 0.03076(0.00159)
+   x = i,-i,1: mean 1.09718(0.00059) vs 47 states 1.09726; closed e 0.00727(0.00120) vs 0.00783; open-frame e 0.03533(0.00130)
+   x = i,j,1: mean 1.11489(0.00075) vs 47 states 1.11569; closed e 0.00549(0.00117) vs 0.00654; open-frame e 0.03335(0.00129)
+   x = -1,-1,1: mean 0.87575(0.00060) vs 47 states 0.87616; closed e 0.02380(0.00108) vs 0.02365; open-frame e 0.02267(0.00145)
+   x = 45,45,0: mean 1.33691(0.00066) vs 47 states 1.33680; closed e 0.01960(0.00129) vs 0.01986; open-frame e 0.02975(0.00113)
+   x = 67,67,0: mean 1.24123(0.00063) vs 47 states 1.24175; closed e 0.01332(0.00123) vs 0.01324; open-frame e 0.03409(0.00121)
+   x = 112,112,0: mean 1.03100(0.00062) vs 47 states 1.03148; closed e 0.00825(0.00147) vs 0.00913; open-frame e 0.03446(0.00111)
+   x = 135,135,0: mean 0.94682(0.00069) vs 47 states 0.94826; closed e 0.01457(0.00144) vs 0.01421; open-frame e 0.02780(0.00134)
+   x = i,-1,1: mean 0.98155(0.00054) vs 47 states 0.98161; closed e 0.01696(0.00139) vs 0.01668; open-frame e 0.02912(0.00117)

@@ -71,3 +71,10 @@ period for both values of q. No other change.
 **Audit run 3** (`audit-output-run3.txt`): the audit program with an added part E, which checks that the 470 recorded
 leaves form a complete prefix-free partition of both charts and that no recorded lower bound exceeds P at the center
 of its box. It does not repeat the interval arithmetic. Prediction: all pass.
+
+**Outcomes.** Run 2 of program 2: the largest open-frame value is .0353(13), at (i,-i,1). The prediction of the range held, and the
+prediction q1 = q2 for the row did not. All closed values agree with the 47-state values. Audit run 2: 31 of 31 lines pass. Audit run 3: 34
+of 34 lines pass.
+
+**Run 3 of program 2** (`gluing-output-run3.txt`) was not planned above. The mode `rows` returns before section 4, so the full program was
+run once more to print the failing period at q = 1/2. All other lines are identical to run 1.

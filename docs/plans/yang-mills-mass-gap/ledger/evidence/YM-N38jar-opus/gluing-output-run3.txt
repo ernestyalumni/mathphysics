@@ -1,0 +1,46 @@
+== 1. the row quantity on one corner
+   mask 0: V/u^2 = 0.027642
+   mask 1: V/u^2 = 0.026737
+   mask 2: V/u^2 = 0.026737
+   mask 3: V/u^2 = 0.023647
+   mask 4: V/u^2 = 0.026737
+   mask 5: V/u^2 = 0.023647
+   mask 6: V/u^2 = 0.023647
+   mask 7: V/u^2 = 0.023011
+   numerical supremum of V/u^2: 0.027642 at [[1.0000, 0.0000, 0.0000, 0.0000], [1.0000, 0.0000, 0.0000, 0.0000], [1.0000, 0.0000, 0.0000, 0.0000]]
+   v(e) there 0.201759; with the tail 0.007116 charged to mean and deviation e <= 0.029621, v = 0.210496
+   corners allowed by (1+e)^n - 1 <= 1/8 at that value: n <= 4.320
+   at beta_s = 0 with e >= .044757: n <= 2.690; (1.044757)^3 - 1 = 0.140370
+   x = mask 0: mean 1.42606(0.00032) vs 47 states 1.42564; closed e 0.02739(0.00053) vs 0.02764; open-frame e 0.02725(0.00058)
+   x = mask 7: mean 0.71117(0.00021) vs 47 states 0.71127; closed e 0.02327(0.00089) vs 0.02301; open-frame e 0.02412(0.00080)
+   x = maximizer: mean 1.42572(0.00038) vs 47 states 1.42564; closed e 0.02703(0.00061) vs 0.02764; open-frame e 0.02798(0.00057)
+   x = i,j,k: mean 1.00388(0.00034) vs 47 states 1.00467; closed e 0.00152(0.00079) vs 0.00072; open-frame e 0.02486(0.00076)
+   x = i,i,1: mean 1.13344(0.00042) vs 47 states 1.13417; closed e 0.00867(0.00052) vs 0.00882; open-frame e 0.03447(0.00057)
+== 2. response of a corner to its neighbors (reference profile F = 1 unless stated)
+   response of the second corner, ancestor mask 0: 1.138350 0.279156 0.023720
+   response of the second corner, ancestor mask 7: 0.892699 -0.192713 0.015558
+   largest row distance found on the isolated corner (20 ancestors, 5 profiles): 0.13013; certified ceiling .57069
+   bare link eigenvalues 0.49208646 0.17635541 (series 0.49208646 0.17635541)
+   shared link with ancestor mask 0: 0.552456 0.226723
+   shared link with ancestor mask 7: 0.423385 0.126199
+   two corners sharing one radial edge: off-diagonal influence >= 0.02015; row distance under a change of both >= 0.13991
+   attached plaquettes: radial link 0.54984/0.41689, rim link 0.57476/0.37448 for ancestors +/-
+   lattice corner with 24 exterior plaquettes: all flipped 0.09124; one radial 0.01496, one rim 0.01043, sum 0.27745
+   row distance of that corner under a change of everything >= 0.22014
+   budgets with the certified .57069: q = 1/2 leaves 0.00666, q = .483 leaves 0.0000036, q -> 1 leaves 0.13642
+== 3. site frames between two flat slices at stride one
+   lattice Green constant 0.252731; order for beta_t > 1.01092; at 2.3898 squared magnetization >= 0.57698
+   side-four torus: sum 0.1975260 (1517/7680 = 0.1975260); squared magnetization >= 0.66938
+== 4. Gaussian limit
+   q = 0.5: gap needed 0.34657; curl eigenvalue needed 0.121320 (one mode), 0.030104 (color singlet pair); first open box that fails: 13 and 26 sites per side
+   q = 0.483: gap needed 0.36387; curl eigenvalue needed 0.133868 (one mode), 0.033192 (color singlet pair); first open box that fails: 13 and 25 sites per side
+   corner: least curl eigenvalue 2, cosh w = 2, exp(-2w) = 0.071797, exp(-4w) = 0.005155
+   box with 26 sites: Rayleigh quotient 0.0291645 vs 4(1-cos(pi/26)) = 0.0291645, largest divergence 5.8e-16
+   singlet pair, q = 0.5: the comparison first fails at period 28, terminal 14: left side 0.500116
+   singlet pair, q = 0.483: the comparison first fails at period 20, terminal 10: left side 0.483919
+== 5. YM-R552bi thresholds
+   common angle < 0.292893; with temporal angle .57069 the spatial angle must be < 0.164930
+   temporal angle .57069, spatial angle 0: first dyadic patch side 2^m that passes the gate, m = Some(13)
+   temporal angle .57069, spatial angle .1: first dyadic patch side 2^m that passes the gate, m = Some(29)
+   temporal angle .57069, spatial angle .15: first dyadic patch side 2^m that passes the gate, m = Some(123)
+   patch constant needed for side 2..8: [7.875, 9.71, 9.099, 7.918, 6.752, 5.745, 4.91]

@@ -1,0 +1,49 @@
+== A. constants
+ok   registered tail upper < d
+ok   global mean upper < 3/2
+ok   kernel floor 307147677/10^9 > 5d
+ok   8 < (283/100)^2, so 3 - sqrt 8 > 17/100
+ok   E = 155998076626561/1250000000000000
+ok   E < 124799/10^6 < 1/8
+ok   v(E) <= 57069/100000
+ok   v(E) >  57068/100000 (the stated decimal is the least at this resolution)
+ok   v^2/(1-v^2) = 3256870761/6743129239 < 483/1000
+ok   the same quotient exceeds 482/1000
+ok   e = 1/8 alone gives v = 4/7 and q = 16/33
+     E = 0.1247984613, v* = 0.57069, q* = 0.4829910, 16/33 = 0.4848485
+     1/sqrt 3 - v* = 0.006660; 1/sqrt 2 - v* = 0.136417
+== B. features
+ok   the admissible labelings with twice-spins at most two are exactly the 47 states
+ok   1838 Cartesian terms
+ok   homogeneous in each chord with degree equal to the rim label
+ok   harmonic in each chord, hence pure spin n/2 on each rim path
+ok   invariant under common conjugation
+ok   radial Casimir at vertex 1 equals -n(n+2) with the stated label
+ok   radial Casimir at vertex 2 equals -n(n+2) with the stated label
+ok   radial Casimir at vertex 3 equals -n(n+2) with the stated label
+ok   Haar norms equal the norm2 column
+ok   all 1081 pairs of distinct states are orthogonal
+== C. invariant dictionary
+ok   349 invariant terms
+ok   every dictionary expands to its feature, coefficient by coefficient
+== D. quantities read as data (f64 with positive series)
+     a_1..a_4 = 0.492086460156 0.176355410233 0.049316160802 0.011266580031
+     Gram rows 1128, largest width 0.00e0, largest distance outside the interval 1.33e-15
+ok   the Gram at density prod exp(beta tau)/Z agrees with N39d within 1e-13
+ok   sixteen spanning trees
+     sup density 187.760119, omitted-spin L2 tail 0.007007698588, registered 0.007115272779
+ok   omitted-spin tail <= registered upper < d
+     row mean upper 1.437013487114, registered 1.437121061306
+ok   row mean upper without its tail reproduced to 1e-12
+ok   row mean upper <= registered upper
+     20000 configurations: chart counts [10556, 9444], largest difference of P between the two forms 4.26e-10
+     least sampled P 0.415149, largest sampled truncated ratio V/u^2 0.027109
+ok   P agrees in the Cartesian and the invariant variables on both charts
+ok   spin-network supremum bounds hold on the sample
+ok   P is positive on the sample
+== E. the recorded cover: partition only, and P at the box centers
+ok   470 leaves; no exterior, stopped or pending entry
+     leaves per chart 224 and 246, least recorded lower bound 0.000218999, centers in the domain 406
+ok   both charts: the leaves are prefix-free with Kraft sum one, a complete partition of the root box
+ok   every recorded lower bound is positive and at most P at the box center
+checks passed 34, failed 0
