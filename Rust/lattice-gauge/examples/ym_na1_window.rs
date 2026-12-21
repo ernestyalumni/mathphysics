@@ -14,7 +14,7 @@
 //!     E_J(u) = n^-4 sum_z E Var(u | outside V_z) = n^-4 E [ (u - u_z)^2 / (2 q(z)) ].
 //! All reductions are done from the recorded X, by ledger/evidence/YM-NA1/reduce.rs.
 //!
-//! Subcommands: run, bench, validate.
+//! Subcommands: run, bench, validate; research prototype: forks, validate-forks.
 use lattice_gauge::philox::Stream;
 use lattice_gauge::su2::{self, Quaternion};
 use lattice_gauge::u1::{U1Lattice, U1Update};
@@ -24,6 +24,8 @@ use std::ffi::c_void;
 use std::f64::consts::PI;
 use std::io::Write;
 use std::time::Instant;
+
+mod na1_forks;
 
 #[repr(C)]
 struct Setup {
@@ -603,6 +605,8 @@ fn main() {
         Some("run") => cmd_run(&a),
         Some("bench") => cmd_bench(&a),
         Some("validate") => cmd_validate(&a),
-        _ => eprintln!("usage: ym_na1_window run|bench|validate --key value ..."),
+        Some("forks") => na1_forks::cmd_forks(&a),
+        Some("validate-forks") => na1_forks::cmd_validate_forks(&a),
+        _ => eprintln!("usage: ym_na1_window run|bench|validate|forks|validate-forks --key value ..."),
     }
 }

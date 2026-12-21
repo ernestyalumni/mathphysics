@@ -232,6 +232,18 @@ template <class R> struct CubeBody {
     }
 };
 
+// Reset every link based in each cube, including sites outside the flow window.
+// Copy zero and all exterior links are untouched.
+template <class R> struct ResetCubeBody {
+    Q<R> *links; const int *corner; const int *rel; int cube_sites, box_sites;
+    HD void operator()(long i) const {
+        long c = i / cube_sites;
+        int site = corner[c] + rel[i % cube_sites];
+        Q<R> *u = links + ((c + 1) * box_sites + site) * 4;
+        for (int mu = 0; mu < 4; ++mu) u[mu] = Q<R>{(R)1, (R)0, (R)0, (R)0};
+    }
+};
+
 // Every copy starts from the same translate of the box in the periodic lattice.
 template <class R> struct ExtractBody {
     const Q<R> *torus; Q<R> *links; int shift[4]; int side, box, n_sites;
@@ -343,6 +355,7 @@ struct Base {
     virtual void set_box(const double *) = 0;
     virtual void get_box(double *) = 0;
     virtual void set_cubes(const int *corner, const int *parity) = 0;
+    virtual void reset_cubes() = 0;
     virtual void sweep_cubes(int kind, double beta, uint64_t seed, uint32_t sweep, uint32_t replica0) = 0;
     virtual void measure(double eps, const int *steps, int levels, double *out) = 0;
 };
@@ -411,6 +424,10 @@ template <class R> struct Sim : Base {
     void set_cubes(const int *c, const int *p) override {
         to_dev(corner, c, sizeof(int) * s.cubes);
         to_dev(corner_parity, p, sizeof(int) * s.cubes);
+    }
+    void reset_cubes() override {
+        ResetCubeBody<R> b{links, corner, rel, 2 * s.half, s.box_sites};
+        launch((long)s.cubes * 2 * s.half, b, 128);
     }
     void sweep_cubes(int kind, double beta, uint64_t seed, uint32_t sw, uint32_t replica0) override {
         for (int mu = 0; mu < 4; ++mu)
@@ -487,6 +504,7 @@ void na1_extract(void *h, const int *shift) { ((Base *)h)->extract(shift); }
 void na1_set_box(void *h, const double *u) { ((Base *)h)->set_box(u); }
 void na1_get_box(void *h, double *u) { ((Base *)h)->get_box(u); }
 void na1_set_cubes(void *h, const int *corner, const int *parity) { ((Base *)h)->set_cubes(corner, parity); }
+void na1_reset_cubes(void *h) { ((Base *)h)->reset_cubes(); }
 void na1_sweep_cubes(void *h, int kind, double beta, uint64_t seed, uint32_t sweep, uint32_t replica0) {
     ((Base *)h)->sweep_cubes(kind, beta, seed, sweep, replica0);
 }
