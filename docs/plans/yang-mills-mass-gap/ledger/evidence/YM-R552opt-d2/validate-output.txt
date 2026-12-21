@@ -1,0 +1,32 @@
+V1	PASS	exact 0.666666666666667 bracket [0.666666666666556, 0.666666666668000] width 1.44e-12
+V2	PASS	exact 0.875000000000000 bracket [0.874999999999894, 0.875000000001750] width 1.86e-12
+V3	PASS	d=4 mu2=0 bracket [0.999999999999900, 1.000000000000100]
+V3	PASS	d=4 mu2=0.5 bracket [0.999999999999900, 1.000000000000100]
+V3	PASS	d=2 mu2=0 bracket [0.999999999999900, 1.000000000000100]
+V4	PASS	d1 s=3 shift=1 mu2=0 N=4 dense 0.7500000000000 bracket [0.7499999999999, 0.7500000000015] width 1.62e-12 steps 1 sweeps 0 ok
+V4	PASS	d1 s=4 shift=2 mu2=0.3 N=6 dense 0.8246162527356 bracket [0.8246162527355, 0.8246162527373] width 1.77e-12 steps 3 sweeps 0 ok
+V4	PASS	d1 s=5 shift=2 mu2=1 N=7 dense 0.9791666666667 bracket [0.9791666666665, 0.9791666666686] width 2.08e-12 steps 3 sweeps 0 ok
+V4	PASS	d2 diag s=3 shift=2 mu2=0 N=17 dense 0.8035714285714 bracket [0.8035714285713, 0.8035714285730] width 1.72e-12 steps 2 sweeps 0 ok
+V4	PASS	d2 diag s=4 shift=3 mu2=0.7 N=31 dense 0.8781201132539 bracket [0.8781201132538, 0.8781201132556] width 1.87e-12 steps 3 sweeps 0 ok
+V4	PASS	d4 pair e4 n=2 h=1 mu2=0 N=161 dense 0.9223680750351 bracket [0.9223680750350, 0.9223680750369] width 1.95e-12 steps 2 sweeps 0 ok
+V4	PASS	d4 pair e4 n=2 h=1 ml=4 N=161 dense 0.9698096668245 bracket [0.9698096668244, 0.9698096668264] width 2.05e-12 steps 3 sweeps 0 ok
+V4	PASS	d4 pair e3 n=2 h=1 ml=2 N=159 dense 0.9386209086293 bracket [0.9386209086292, 0.9386209086312] width 1.99e-12 steps 4 sweeps 0 ok
+V4	PASS	d4 pair e1 n=2 h=1 ml=0 N=135 dense 0.9174764224365 bracket [0.9174764224363, 0.9174764224383] width 1.98e-12 steps 40 sweeps 0 ok
+V4	PASS	d4 pair e2 n=3 h=1 ml=6 N=496 dense 0.9720917400857 bracket [0.9720917400855, 0.9720917400876] width 2.08e-12 steps 40 sweeps 0 ok
+V4	PASS	d4 cube r=2 n=2 h=1 ml=4 N=625 dense 0.9524575743303 bracket [0.9524575741762, 0.9524575743320] width 1.56e-10 steps 40 sweeps 0 ok
+V5	PASS	d=3 s=3 max error 2.78e-16
+V5	PASS	d=3 s=5 max error 5.00e-16
+V5	PASS	d=4 s=3 max error 3.61e-16
+V6	PASS	d1 s=3 shift=1 mu2=0 max offdiag 4.44e-16 max |diag - m_j| 8.88e-16
+V6	PASS	d1 s=4 shift=2 mu2=0.3 max offdiag 4.44e-16 max |diag - m_j| 4.44e-16
+V6	PASS	d1 s=5 shift=2 mu2=1 max offdiag 2.50e-16 max |diag - m_j| 4.44e-16
+V6	PASS	d2 diag s=3 shift=2 mu2=0 max offdiag 1.67e-16 max |diag - m_j| 4.44e-16
+V6	PASS	d2 diag s=4 shift=3 mu2=0.7 max offdiag 1.67e-16 max |diag - m_j| 6.66e-16
+V6	PASS	d4 pair e4 n=2 h=1 mu2=0 max offdiag 1.70e-16 max |diag - m_j| 8.88e-16
+V6	PASS	d4 pair e4 n=2 h=1 ml=4 max offdiag 1.37e-16 max |diag - m_j| 1.33e-15
+V6	PASS	d4 pair e3 n=2 h=1 ml=2 max offdiag 1.58e-16 max |diag - m_j| 8.88e-16
+V6	PASS	d4 pair e1 n=2 h=1 ml=0 max offdiag 2.02e-16 max |diag - m_j| 1.11e-15
+V7	PASS	g 0.969806901699 vs 0.969806901721 diff 2.20e-11 widths 2.05e-12 2.05e-12
+V8a	PASS	random positive vector: bracket [0.536259, 2.000000] contains dense 0.922368075
+V8b	PASS	vector with a negative component: lower bound refused
+VALIDATION	ALL PASS
