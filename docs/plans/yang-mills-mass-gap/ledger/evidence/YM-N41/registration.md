@@ -199,3 +199,9 @@ intervals contain the independently derived intervals or
 returning the explicit rational discrepancy and its cause.
 Require no issues and all four monotonic decisions before
 using the certified cutoff allowances. No GPU involved.
+
+Additional analytic negative control for C1: at s=0 and the
+same temporal coupling, the shared-frame variance t(x) is
+strictly above .08 (N41 section 6b). A computation suggesting
+that t<=.04 uniformly at s=0 fails this control. This is not a
+prediction of failure at s=beta_t.

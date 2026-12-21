@@ -671,6 +671,50 @@ so the actual shared-frame coupling can be bounded
 without the Cauchy--Schwarz product in (14). Neither
 criterion involves the unknown infinite-volume spectrum.
 
+### 6b. Electric-only obstruction to the interface variance target
+
+There is a simple exact control against the separate t_C
+certificate in section 6a. Keep the temporal coupling
+beta_t=11949/5000, but take s=0, so the single-chord
+reference is Haar and mbar_C=1. For each of the two
+rims 12 and 13 meeting the endpoint with fixed frame,
+integrate H_A(g;x,Y) over the other two Y coordinates.
+The corresponding p factors become one. Then integrate
+the nonshared radial frame n_i against k. The remaining
+single-rim function is
+
+    sum_(n>=0) d_n alpha_n^3 chi_n(x_1i Y_1i^(-1) g^(-1)).
+
+This follows directly by the character expansion of p
+and the Fourier coefficient alpha_n of k. Averaging in
+g multiplies the nth coefficient by alpha_n. The component
+of H_A(g)-Hbar_A depending only on that rim is its
+conditional Haar projection, and is centered. Project
+further onto its fundamental spin subspace. The two
+resulting single-rim functions are orthogonal because
+different chord variables are independent Haar and both
+functions have Haar mean zero. The normalized Haar
+squared norm of a translated fundamental character is
+one. Since its g-average is alpha_1 times the unshifted
+function, the mean squared norm of the translated
+character minus its g-average is 1-alpha_1^2.
+Consequently
+
+    t_A >= 2 d_1^2 alpha_1^6(1-alpha_1^2)
+        = 8 alpha_1^6(1-alpha_1^2)
+        > 6 (.49)^6 > .08.
+
+The last strict inequality is elementary from (2),
+and .49^3=.117649. It holds at any ancestor with
+s=0. Therefore the separate t<=1/25 condition of
+section 6a cannot be universal over magnetic coupling
+at this fixed temporal coupling. At the isotropic
+s=11949/5000 the orthogonal Haar projection used here
+does not have the necessary magnetic normalization
+and no lower for isotropic t is obtained. The exact
+joined moment (11) or the signed residual norm of
+section 6a may be better targets if the t test fails.
+
 ### 7. Rim cutoff and one-link tensor inputs for (11)
 
 Expand the rim kernel in characters as p(u)=sum_(n>=0)
