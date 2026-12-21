@@ -1,0 +1,4 @@
+cap,label_rows,admissible_labels,rank,mutation_rank,theta_labels,theta_rank,max_fusion0,max_fusion1,control_rank,control_mutation
+0,1,1,1,1,1,1,0,0,1,1
+1,2048,64,113,64,4,4,2,2,4,1
+2,177147,2429,10199,5161,11,11,4,4,9,4

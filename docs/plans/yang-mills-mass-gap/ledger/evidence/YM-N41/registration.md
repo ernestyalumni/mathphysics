@@ -347,3 +347,20 @@ Both revised packages require new uniform directed bounds.
 No empirical or analytic pass of either package is claimed.
 The true joined moments without these separate inequalities
 remain an alternative.
+
+### B0 primary result
+
+Primary 71cc3b44a executed once, after the independent
+local Qwen-assisted character-convolution source and independent
+incidence driver froze at a2f9a5191. Exit zero under the
+registered 300 s wall, 512 MiB address cap, one niced CPU.
+All registered predictions passed. No cap change, retry,
+GPU or Gram contraction. The complete per-label table is
+retained in the private evidence archive. Its 179196 data
+rows (excluding header) comprise 6277032 bytes with SHA-256
+99a58ed42185a098683bf8fd5b782887b5d154c83f461a63f9b3128db6b30af7.
+The small public aggregate rank-summary-primary.csv is
+224 bytes, SHA-256
+a016a5c12f5ce34f7e0742bcaf742ede9dcdd14d8e17c197cf7a39e02e63b7b0.
+The machine slot is released. Independent exact rank and
+channel-list replay is pending at this checkpoint.

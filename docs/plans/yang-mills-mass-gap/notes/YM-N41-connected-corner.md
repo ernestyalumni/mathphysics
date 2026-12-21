@@ -1114,6 +1114,42 @@ to the documented endpoint interpretation. It does not
 execute B0, C0 or any double-corner row test. Both Stage A
 machine slots were released.
 
+## Stage B0 primary rank enumeration
+
+Primary rank-only source 71cc3b44a and independently
+generated character-convolution source a2f9a5191 were
+frozen ahead of the first and only primary execution.
+The registered CPU run exited zero and every prediction
+passed. The complete label table includes all 179196
+path-label tuples across caps 0,1,2, including zero-rank
+ones, with all endpoint fusion lists. Its SHA-256 is
+99a58ed42185a098683bf8fd5b782887b5d154c83f461a63f9b3128db6b30af7.
+The small aggregate table
+`ledger/evidence/YM-N41/rank-summary-primary.csv` retains
+the exact numerical results (hash in the registration).
+
+| Physical path cap | Admissible labels | Full rank | Mutated rank | Theta rank |
+|---:|---:|---:|---:|---:|
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 64 | 113 | 64 | 4 |
+| 2 | 2429 | 10199 | 5161 | 11 |
+
+The deliberate mutation sets all intermediate fusion
+channels larger than the physical cap to zero. It
+drops 49 physical states at K=1 and 5038 at K=2,
+despite keeping every physical path-label tuple.
+The full endpoint fusion maxima are 2K at both vertices.
+The scaled control label with shared spin zero has full
+multiplicity 1,4,9 and mutated multiplicity 1,1,4.
+The two-face theta subgraph has precisely the registered
+ranks 1,4,11. At K=2 the full physical upper-triangular
+Gram would already have 52,014,900 entries. This favors
+investigating the common-frame three-rim contraction of
+sections 6--7 before committing to a dense Gram
+coefficient table. No magnetic Gram has been computed.
+The full arithmetic rank result awaits the independent
+reader on the sealed label table. CPU released.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded
@@ -1122,9 +1158,9 @@ made. The initial two-face paper argument and
 shared-frame formulas (11)--(14) were accepted by the
 independent same-family reviewer 4034e03d0. Cross-family
 paper review and review of the newer (15)--(16) and
-u_C obstruction remain outstanding. The full
-six-face rank, Gram, tail and sign have not been
-evaluated. In particular the full two-corner graph,
+u_C obstruction remain outstanding. The full six-face rank at path caps 0,1,2 has been
+enumerated by the primary reader and awaits independent
+replay. Its Gram, tail and sign have not been evaluated. In particular the full two-corner graph,
 arbitrary spatial pins, and the row-sum gluing bound of
 the N38ja Opus audit are open. The fixed-link temporal
 stride here is not the fixed physical stride required
