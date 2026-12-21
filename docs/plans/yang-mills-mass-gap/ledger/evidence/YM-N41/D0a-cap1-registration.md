@@ -177,3 +177,17 @@ timeout. Primary and independent source hashes,
 predictions and input keys must be fixed in advance.
 No cap extension or rim-23 test follows automatically
 from passing this pilot.
+
+## 4. Primary result
+
+The primary db0d46083 and independent Cartesian reader
+556b32336 froze before acquisition. The single registered
+CPU execution completed with exit zero and 111/111 internal
+analytic controls passed. The primary output D0a-primary.csv
+contains all 288 exact rational fields (11579 bytes),
+SHA-256 76eb5b39c811e3bb48e03cca63386a1ad22d6c79184cc0bb5cc4dc373e23c2d2.
+No retry or parameter change. One CPU released; no GPU.
+Independent comparison of the sealed exact tables is
+pending at this checkpoint. The data are cap-one
+algebraic/formal moment fixtures on one- and two-rim
+subsets, not physical isotropic moment values.

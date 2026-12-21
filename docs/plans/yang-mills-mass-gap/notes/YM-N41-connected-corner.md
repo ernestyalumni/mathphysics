@@ -1191,6 +1191,33 @@ Qwen-assisted Bessel recurrence and unordered-pair sum driver,
 and matched all 28 exact rational result fields. Both CPUs
 were released.
 
+## Stage D0a cap-one primary exact common-frame moments
+
+The first direct shared-frame engine is implemented in
+`ledger/evidence/YM-N41/common_frame_cap1.py`. It uses
+symmetric-power isotypic Casimir projectors for central
+frame integrals, and exact sparse matrix-entry polynomials
+after integrating the two independent nonshared frames
+for active rims 12,13. Both replicas use the appropriate
+same or independent g and the same r for all rotated
+output chords. Details and the immutable table are in
+`ledger/evidence/YM-N41/D0a-cap1-registration.md`.
+
+With primary db0d46083 and independent Cartesian reader
+556b32336 frozen, one primary CPU run passed 111/111
+analytic controls, exit zero. Its sealed 288 rational
+moment fields are in
+`ledger/evidence/YM-N41/D0a-primary.csv`.
+Controls include the one-rim Haar formulae, the complete
+two-face theta shared spin J=2 contribution beyond the
+cap K=1, the difference between collinear and crossed
+input rectangle modes, and exact conjugation and
+detour-interchange identities. The independent comparison
+is pending. These are exact algebraic fixtures (Haar or
+formal central moment coefficients), not a run at the
+physical isotropic coupling and not a uniform enclosure.
+No rim 23 or cap two data were acquired.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded
