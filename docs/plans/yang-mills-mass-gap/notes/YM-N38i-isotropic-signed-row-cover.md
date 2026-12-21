@@ -218,3 +218,66 @@ contraction, with the directed arithmetic and exact coefficient
 scale specified and registered before any runs. The coefficient
 array may be tiled by chart and variable, without constructing a
 full transfer matrix.
+
+**Invariant-polynomial cover.** A promising alternative compresses
+the signed polynomial before bounding it. Write q_i=(a_i,w_i)
+with w_i in R³. Simultaneous conjugation preserves a_i,
+g_ij=w_i·w_j (i<=j), and T=det(w_1,w_2,w_3). To produce a
+certified coefficient conversion, for a feature of chord degrees
+(n_1,n_2,n_3), enumerate invariant monomials with those weighted
+degrees: a_i contributes one to degree i, g_ij contributes one
+to each of i,j (two if i=j), and T contributes one to each.
+Expand these candidates in the twelve Cartesian quaternion
+variables, solve an exact rational linear system, and verify
+the entire resulting Cartesian coefficient dictionary against
+the frozen F_i. A failure to match leaves the conversion
+unresolved. This certificate requires no assumption about the
+completeness of the enumerated invariant monomials. T²=det(g)
+allows higher even powers to be replaced, and g_ii=1-a_i²
+holds on the chord spheres. Expand (1) with these substitutions
+before taking interval bounds.
+
+There is a useful compact six-variable parametrization of these
+invariants. Let r_i=sqrt(1-a_i²), take u_12,u_13,u_23 in [-1,1],
+and define
+
+    J = 1 + 2 u_12 u_13 u_23 - u_12² - u_13² - u_23².
+    g_ij = r_i r_j u_ij (i≠j),   g_ii = r_i²,
+    T = sign r_1 r_2 r_3 sqrt(J), sign in {+1,-1}.
+
+The domain is a_i in [-1,1], u_ij in [-1,1], J>=0.
+Each real physical triple admits this representation. If some
+r_i vanish, extend the nonzero normalized imaginary vectors by
+any unit vectors; the resulting normalized Gram is still
+positive semidefinite. Conversely the real symmetric three
+by three matrix with diagonal one and off-diagonal u_ij is
+positive semidefinite by the one-, two- and three-index principal
+minors. It is a Gram matrix of three unit vectors in R³; a
+reflection changes the determinant sign without changing dots.
+Then the above invariants arise from a physical triple. At J=0
+the sign is immaterial. The formula requires no division by
+r_i or sqrt(J), including at their zero sets.
+
+A monomial in a_i, g_ij (i<j) and T takes the form
+
+    (prod_i a_i^p_i r_i^q_i) (prod_{i<j} u_ij^b_ij)
+           sign^k J^(k/2),
+
+where q_i=sum_{j≠i} b_ij+k. The univariate factor
+a^p (1-a²)^(q/2) admits an exact directed range on any interval:
+use endpoints, zero if included, and the stationary points
+a=±sqrt(p/(p+q)) for p,q>0, obtained by differentiating its
+absolute square. Square-root endpoints and integer powers are
+enclosed outward. The p=0, q=0 and constant cases are monotone
+on each sign interval. This preserves the quaternion sphere
+dependence directly instead of paying independent ranges for
+a and r. Hadamard gives 0<=J<=1 on the physical domain. A
+six-variable box with upper J<0 is exterior, while a box with
+J lower negative and upper nonnegative retains the physical
+part, clipping the evaluated J range to [0,1].
+
+An invariant-coefficient proof followed by this box cover has
+the same threshold and spin-tail budget, but may yield many
+fewer signed terms than Cartesian interval arithmetic. No
+invariant dictionaries, sign, or cover data are acquired here.
+This is a separate future registration.
