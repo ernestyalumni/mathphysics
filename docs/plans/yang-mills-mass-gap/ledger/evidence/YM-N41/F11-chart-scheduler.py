@@ -70,6 +70,8 @@ def command(args, chart, chart_dir):
         "--budget", "combined", "--target", "u", "--target", "ell", "--target", "S",
         "--flint-helper", str(args.flint_helper),
         "--flint-helper-sha256", args.flint_helper_sha256,
+        "--split-helper",str(args.split_helper),"--split-helper-sha256",args.split_helper_sha256,
+        "--witness-policy","leaves",
         "--output-dir", str(chart_dir/"cover"),
     ]
 
@@ -83,7 +85,7 @@ def run(args):
     require(subprocess.run(["mountpoint", "-q", str(args.mountpoint)],
                            check=False).returncode == 0, "required data mount unavailable")
     require(args.status_file.is_file(), "missing coordination status file")
-    for name in ("python", "driver", "fourier", "conversion", "heldout_moments", "flint_helper", "monitor"):
+    for name in ("python", "driver", "fourier", "conversion", "heldout_moments", "flint_helper", "split_helper", "monitor"):
         require(getattr(args, name).is_absolute() and getattr(args, name).is_file(),
                 f"{name} must be an existing absolute file")
     require(args.output_root.is_absolute(), "output root must be absolute")
@@ -174,10 +176,11 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     for name in ("python", "driver", "fourier", "conversion", "heldout-moments", "flint-helper",
-                 "monitor", "status-file", "mountpoint", "output-root"):
+                 "monitor", "split-helper", "status-file", "mountpoint", "output-root"):
         parser.add_argument("--"+name, dest=name.replace("-", "_"), type=Path, required=True)
     parser.add_argument("--fourier-sha256", required=True)
     parser.add_argument("--flint-helper-sha256", required=True)
+    parser.add_argument("--split-helper-sha256",required=True)
     parser.add_argument("--session", required=True)
     parser.add_argument("--charts", default=",".join(CHARTS))
     parser.add_argument("--workers", type=int, default=2)

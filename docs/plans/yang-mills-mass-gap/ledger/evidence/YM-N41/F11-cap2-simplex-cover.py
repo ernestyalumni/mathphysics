@@ -420,7 +420,8 @@ def root_record(budget, target, chart, root):
             "certified_leaves": 0, "unresolved_leaves": 1, "max_depth": 0}
 
 
-def cover(record, controls, vertices, evaluator, path, max_nodes, max_depth):
+def cover(record, controls, vertices, evaluator, path, max_nodes, max_depth,
+          splitter=psb.bisect, witness_policy="all"):
     target, bound = record["target"], F(record["bound"])
     tokens = record["tokens"]
 
@@ -452,18 +453,20 @@ def cover(record, controls, vertices, evaluator, path, max_nodes, max_depth):
             tokens[index] = "P"
             checkpoint()
             return index+1
-        witness = witness_at(leaf_vertices, current, min_index)
-        if witness:
-            record["witness"] = witness
-            checkpoint()
-            return index+1
-        if depth >= max_depth or record["nodes"] >= max_nodes:
+        terminal = depth >= max_depth or record["nodes"] >= max_nodes
+        if witness_policy == "all" or terminal:
+            witness = witness_at(leaf_vertices, current, min_index)
+            if witness:
+                record["witness"] = witness
+                checkpoint()
+                return index+1
+        if terminal:
             checkpoint()
             return index+1
         group, i, j = choose_edge(leaf_vertices)
         tokens[index:index+1] = [[group, i, j], "U", "U"]
         checkpoint()
-        left, right = psb.bisect(current, group, i, j)
+        left, right = splitter(current, group, i, j)
         next_index = visit(index+1, left, psb.move_vertices(leaf_vertices,group,i,j,0),depth+1)
         del left
         return visit(next_index, right, psb.move_vertices(leaf_vertices,group,i,j,1),depth+1)
@@ -497,6 +500,21 @@ def run(args):
         def root_convert(poly, vertices):
             return psb.convert(poly, vertices, DEGREE)
         print("Using exact F3 reference root kernel", flush=True)
+    if args.split_kernel == "native":
+        require(args.split_helper is not None and args.split_helper_sha256 is not None,
+                "synthetically verified native split helper required")
+        split_helper = args.split_helper.resolve()
+        require(file_sha(split_helper) == args.split_helper_sha256, "split helper seal")
+        source = Path(__file__).with_name("F11-native-split.py")
+        spec = importlib.util.spec_from_file_location("f11_native_split",source)
+        native = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(native)
+        def splitter(controls,g,i,j):
+            return native.bisect(controls,g,i,j,split_helper)
+        print("Using exact native split helper",args.split_helper_sha256,flush=True)
+    else:
+        splitter = psb.bisect
+    print("Witness policy",args.witness_policy,flush=True)
     require(0 < args.max_nodes <= MAX_NODES and 0 <= args.max_depth <= MAX_DEPTH,
             "registered root limits")
     budgets = tuple(b for b in BUDGETS if b in (args.budget or ("hybrid","N38k","relaxed")))
@@ -560,7 +578,7 @@ def run(args):
                                          BUDGETS[budget][target])
                 check_root(current, vertices, evaluator, target, BUDGETS[budget][target], root)
                 cover(records[key], current, vertices, evaluator, paths[key],
-                      args.max_nodes, args.max_depth)
+                      args.max_nodes, args.max_depth, splitter, args.witness_policy)
                 status = records[key]["status"]
                 if status == "FAIL":
                     manifest["statuses"][budget][target] = "FAIL"
@@ -587,6 +605,10 @@ def main():
     parser.add_argument("--root-kernel", choices=("flint","reference"), default="flint")
     parser.add_argument("--flint-helper", type=Path)
     parser.add_argument("--flint-helper-sha256")
+    parser.add_argument("--split-kernel",choices=("native","reference"),default="native")
+    parser.add_argument("--split-helper",type=Path)
+    parser.add_argument("--split-helper-sha256")
+    parser.add_argument("--witness-policy",choices=("leaves","all"),default="leaves")
     parser.add_argument("--max-nodes", type=int, default=MAX_NODES)
     parser.add_argument("--max-depth", type=int, default=MAX_DEPTH)
     parser.add_argument("--output-dir", required=True, type=Path)
