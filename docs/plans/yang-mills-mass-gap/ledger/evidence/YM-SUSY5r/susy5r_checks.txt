@@ -1,0 +1,23 @@
+PASS A1 summed curl weight (3K+s+K^2/s)/2
+PASS A2 projection removes nothing on spin two
+PASS A3 W/(s w^4)=2+y-y^2/2 in [2,5/2]
+PASS A4 scalar amplitude is killed
+PASS A5 tensor weight 7/3 s^2+2sK+2/3 K^2 >= 2/3 w^4
+PASS A6 control: raw curl of the scalar amplitude nonzero
+PASS B1 scalar pair density 8/15 times the spin-two projector
+PASS B2 Maxwell pair density 32/5, ratio 12
+PASS B3 control: axis points alone are not isotropic
+     alpha 5/4: kappa 20/1, lambda threshold 40/1, N 82
+     alpha 3/2: kappa 12/1, lambda threshold 24/1, N 50
+     alpha 2/1: kappa 8/1, lambda threshold 16/1, N 34
+     alpha 3/1: kappa 6/1, lambda threshold 12/1, N 26
+     alpha 4/1: kappa 16/3, lambda threshold 32/3, N 23
+PASS C1 thresholds 4a/(a-1) and 8a/(a-1)
+PASS C2 induction exponents close with finite N
+PASS C3 alpha=3/2 gives 12 and 24
+PASS C4 control: alpha=1 leaves exponent 4 for every lambda
+PASS D1 block weight inequality
+PASS D2 control: weaker source weight fails
+PASS E1 moment bound gives mass <= 4 eps u
+PASS E2 moment <= u times mass
+total: 17 pass, 0 fail

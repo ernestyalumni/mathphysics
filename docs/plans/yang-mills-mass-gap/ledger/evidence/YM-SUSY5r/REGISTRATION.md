@@ -50,3 +50,8 @@ rerun with a changed statement without a dated note here.
     \(\rho_2((0,2^{-j}])\le4\varepsilon2^{-j}\), tested on the extremal
     choice of atoms.
   - E2: \(M(u)\le u\,\rho_2((0,u])\).
+
+**Note, December 21, 05:53 UTC.** The first run (source at 1c7a8999b)
+aborted on its own guard \(s>0\) before any check was evaluated: the sample
+momentum \((7,2,3,6)/5\) is null, an input error of the reviewer. It was
+replaced by \((8,2,3,6)/5\). No statement or pass rule changed.
