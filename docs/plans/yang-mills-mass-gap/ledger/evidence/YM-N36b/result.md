@@ -1,6 +1,6 @@
 # YM-N36b result
 
-Registration: `registration.md` (commit ca2be6afb) with addendum A1 (centered hyperplane test).
+Registration: `registration.md` (commit 8a5599036 on master) with addendum A1 (centered hyperplane test).
 Files here: `gram36b.cu` (CUDA), `oracle-moments.csv` (exact integers J), `gpu-moments.csv`
 (residues, both GPUs identical), `gpu-nodal.csv.gz` (nodal double Gram sums), `jobs.txt`,
 `evals.csv` (ranges, deltas, identity and null-vector defects), `cost.csv` (full and centered
@@ -46,7 +46,7 @@ Directed cost (eta/q0), over all 10 pins, both periods, orders 1 to 4, q0 in
   (q0 = 1e-8), which is the width of the interval enclosure divided by q0, not the delta floor
   (delta is 1e-18 there). It fails (no pass up to 1e4) only for beta = 1/2, n = 1, q0 = 1e-8, where
   the delta floor 1e-4 exceeds 1e4 q0. Haar: at most 1.6e-8 (arithmetic floor 1.6e-16/q0).
-- The largest generalized eigenvalue of (G B G, G) divided by q0 is 1 within 7e-8 at n = 4: it is
+- The largest generalized eigenvalue of (G B G, G) divided by q0 is 1 within 1.46e-7 at n = 4 (corrected from 7e-8, review C3): it is
   the constant mode; every other mode lies below q0 = 1e-8 on these pins.
 
 Pin cover (interval bisection of the box phi_S in [-2,2]^7, which contains every realizable pin;
@@ -55,4 +55,15 @@ every q0 on the ladder (at most 31 boxes), and for beta = 1/2 at every q0 >= 1e-
 at beta = 1/2, q0 = 1e-6 and 1e-8 the 6000-box cap was reached with unresolved boxes.
 
 An earlier non-Haar run carried a spurious factor z in B' (corrected in registration.md, erratum);
-its output was discarded unrecorded and the null-vector column was added.
+its output was discarded from the evidence (the private working copy still exists). What it showed:
+at beta = 1/10 the full-space cost was 9.56 to 2436 (independent of n and nearly of q0), at beta = 1/2
+the full-space test failed to certify up to 1e4 in all 640 rows, and the centered cost was nonzero (up
+to about 2.8e3) at beta = 1/2. The null-vector column was added after it.
+
+Review corrections (review tip 68d973934): see the note, section "Review corrections". The
+q0 values are binary doubles, the nearest doubles to the decimal labels. The test is monotone in
+q0 (K_1 <= 1 makes (1+q) K_1 - K_2 - q nonincreasing), so a pass at the smallest q0 implies all larger
+ones: the eight ladder rows of a case carry one statement (review C10). Added after the review, CPU only:
+`guards.csv` (order guard K_2 <= K_1, with the value an exchange of B'_1 and B'_2 would give) and
+`controls.csv` (centered test at beta = 1/2, n = 4, q0 = 1e-9 fails with cost 1.197 and q0 = 3e-9
+passes at every pin and both periods).

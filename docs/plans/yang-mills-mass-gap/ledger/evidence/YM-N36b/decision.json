@@ -1,5 +1,5 @@
 {
-  "registration_commit": "ca2be6afb",
+  "registration_commit": "8a5599036",
   "moment_table": {"multisets": 1716, "couplings": 3, "primes": 3, "residue_rows": 15444, "mismatches": 0, "crt_failures": 0, "max_abs_J_over_half_modulus": 6.146e-10},
   "nodal": {"jobs": 240, "entries": 25920, "outside_enclosure_plus_1e-11_abs": 0, "worst_relative_to_abs": 6.17e-14},
   "gpu_byte_identity": {"moments_csv_sha256": "fdac5478c19160a6a6c79d9a42a9285ac28d130381c873b91dc34e945588a1e7", "nodal_csv_sha256": "926b480a508db17ac1bb34d5cd3b18d70f6e06e8bd2bd82cca9ee7eb526cf078", "desktop_rtx3060_cuda13_0": "identical", "laptop_rtx3070_cuda12_6": "identical"},

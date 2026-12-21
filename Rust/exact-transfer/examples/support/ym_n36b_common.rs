@@ -289,6 +289,9 @@ pub fn is_prime(n: u64) -> bool {
 
 // ---------------------------------------------------------------- outward-rounded intervals
 
+/// 2^-960: smallest nonzero product magnitude accepted by `Iv::mul`.
+pub const MIN_SAFE_PRODUCT: f64 = f64::from_bits(((1023 - 960) as u64) << 52);
+
 // Exactly directed IEEE operations: the error term of each operation is recovered with
 // TwoSum or a fused multiply-add, so a result is moved only when the rounded value is inexact.
 fn add_lo(a: f64, b: f64) -> f64 {
@@ -371,6 +374,12 @@ impl Iv {
             return Iv::zero();
         }
         let a = [(self.lo, o.lo), (self.lo, o.hi), (self.hi, o.lo), (self.hi, o.hi)];
+        // Review C6: the fused-multiply-add error term is exact only without underflow, so a
+        // nonzero product below 2^-960 (or a non-finite one) aborts instead of being enclosed.
+        for &(x, y) in &a {
+            let p = x * y;
+            assert!(p.is_finite() && ((p == 0.0 && (x == 0.0 || y == 0.0)) || p.abs() > MIN_SAFE_PRODUCT), "interval product {x:e} * {y:e} outside the safe range");
+        }
         let lo = a.iter().map(|&(x, y)| mul_lo(x, y)).fold(f64::INFINITY, f64::min);
         let hi = a.iter().map(|&(x, y)| mul_hi(x, y)).fold(f64::NEG_INFINITY, f64::max);
         Iv { lo, hi }
@@ -453,6 +462,10 @@ pub fn certify_pd(m: &Mat) -> bool {
     let mut a = mat_zero();
     for i in 0..NF {
         for j in 0..NF {
+            // Review C6: f64::min/max drop NaN, so reject any non-finite endpoint explicitly.
+            if !(m[i][j].lo.is_finite() && m[i][j].hi.is_finite() && m[j][i].lo.is_finite() && m[j][i].hi.is_finite()) {
+                return false;
+            }
             let x = m[i][j].intersect(m[j][i]);
             if x.lo > x.hi {
                 return false;

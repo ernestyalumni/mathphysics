@@ -3,8 +3,10 @@
 //!
 //! Reduction (registration.md, section 2): the spatial polynomial h cancels in every ratio, so
 //!   G'   = int (g_{P-t}/g_t) h^2 f f^T,        J'_j = int (g_{t-j}/g_{P-t+j}) h^2 f f^T,
-//!   B'_j = z A_j J'_j A_j,                      g_l(y) = (A_l phi)^T f(y),
-//! with phi = f(b) the feature vector of the pin and z = phi^T A_P phi. Each reciprocal is the
+//!   B'_j = A_j J'_j A_j,                        g_l(y) = (A_l phi)^T f(y),
+//! with phi = f(b) the feature vector of the pin and z = phi^T A_P phi (z enters only through
+//! G = G'/(h(b)^2 z) and B_j = h(b)^2 z B'_j and cancels in the pencil; an earlier draft had a
+//! spurious factor z in B'_j, see the registration erratum). Each reciprocal is the
 //! Chebyshev residual polynomial of N35C (8) on a coefficient-sum range. All integrals are
 //! contractions of the exact Haar moment table. All arithmetic after the moments is outward
 //! rounded f64 interval arithmetic.
@@ -14,6 +16,8 @@
 //!   ym_n36b_gram jobs MOM JOBS           job file for the CUDA nodal kernel
 //!   ym_n36b_gram nodal MOM GPU_CSV       compare CUDA nodal Gram matrices with the contraction
 //!   ym_n36b_gram cover MOM OUT           interval cover of the pin feature box
+//!   ym_n36b_gram guards MOM OUT          K_2 <= K_1 order guard (detects a B'_1/B'_2 exchange)
+//!                                        and the failing/passing controls q0 = 1e-9, 3e-9
 #[path = "support/ym_n36b_common.rs"]
 mod common;
 use common::*;
@@ -136,7 +140,7 @@ fn recip_poly(den0: Iv, tail: Iv, n: usize) -> Recip {
     let twice = tail.mul(Iv::pt(2.0));
     let lo = den0.sub(twice).lo;
     let hi = den0.add(twice).hi;
-    assert!(lo > 0.0, "denominator range not positive: {lo}");
+    assert!(lo > 0.0 && hi.is_finite(), "denominator range not positive and finite: [{lo}, {hi}]");
     if tail.hi == 0.0 && den0.lo == den0.hi {
         return Recip { q: vec![den0.recip()], x0: den0, delta: 0.0, lo, hi };
     }
@@ -168,6 +172,8 @@ fn recip_poly(den0: Iv, tail: Iv, n: usize) -> Recip {
         q[k - 1] = v;
         carry = v;
     }
+    // Review C6: 1/(1-delta_1) must be positive, so delta < 1 is a precondition of the test.
+    assert!(tn_inv.hi.is_finite() && tn_inv.hi < 1.0, "Chebyshev residual bound delta = {} is not below 1", tn_inv.hi);
     Recip { q, x0, delta: tn_inv.hi, lo, hi }
 }
 
@@ -307,7 +313,11 @@ fn pass(ev: &Eval, q0: f64, eta: f64) -> bool {
 }
 
 /// Addendum A1 (centered hyperplane test). The same matrix M(eta) of (1), restricted to the
-/// hyperplane c . n = 0 with n = S c_{P-t} proportional to G c_F (exact, no reciprocal).
+/// hyperplane c . n = 0 with n = S c_{P-t}, which is proportional to the exact null vector G c_F
+/// (no reciprocal). N35Cr C2 states the test on c-hat orthogonal to G-hat c_F, which differs from
+/// this hyperplane at order delta_G. The review of N36b (Lemma H, conjectured, one more family
+/// needed) shows that the exact hyperplane is sufficient, at eta = 0 and at eta > 0, using
+/// B G c_F = q0 c_F (the null-vector identity of the `null_defect` column).
 /// The restriction uses the basis e_i - (n_i/n_k) e_k, i != k, padded with a unit entry.
 fn pass_centered(su: &Setup, ev: &Eval, q0: f64, eta: f64) -> bool {
     let bar = bbar(ev, q0);
@@ -774,6 +784,126 @@ struct BoxCell {
     depth: u32,
 }
 
+/// Extremes of the generalized eigenvalues of (W, G) on the centered hyperplane c . n = 0, in
+/// midpoint f64 (a guard, not a certificate). The hyperplane basis is e_i - (n_i/n_k) e_k.
+fn hyperplane_extremes(su: &Setup, ev: &Eval, w_full: &[[f64; 8]; 8]) -> (f64, f64) {
+    let g = mid_mat(&ev.g);
+    let nv = mat_vec(&su.s, &ev.c_num[0]);
+    let k = (0..NF).max_by(|&a, &b| nv[a].mid().abs().partial_cmp(&nv[b].mid().abs()).unwrap()).unwrap();
+    let idx: Vec<usize> = (0..NF).filter(|&i| i != k).collect();
+    let rho: Vec<f64> = idx.iter().map(|&i| nv[i].mid() / nv[k].mid()).collect();
+    let restrict = |m: &[[f64; 8]; 8], pad: f64| {
+        let mut h = [[0.0f64; 8]; 8];
+        for (a, &i) in idx.iter().enumerate() {
+            for (b, &j) in idx.iter().enumerate() {
+                h[a][b] = m[i][j] - rho[b] * m[i][k] - rho[a] * m[k][j] + rho[a] * rho[b] * m[k][k];
+            }
+        }
+        h[7][7] = pad;
+        h
+    };
+    let gh = restrict(&g, 1.0);
+    let extreme = |pad: f64, negate: bool| {
+        let mut wh = restrict(w_full, pad);
+        if negate {
+            for r in wh.iter_mut() {
+                for x in r.iter_mut() {
+                    *x = -*x;
+                }
+            }
+        }
+        // Cholesky gh = L L^T, N = L^-1 wh L^-T
+        let mut l = [[0.0f64; 8]; 8];
+        for i in 0..8 {
+            for j in 0..=i {
+                let mut s = gh[i][j];
+                for q in 0..j {
+                    s -= l[i][q] * l[j][q];
+                }
+                l[i][j] = if i == j { s.sqrt() } else { s / l[j][j] };
+            }
+        }
+        let mut y = [[0.0f64; 8]; 8];
+        for c in 0..8 {
+            for i in 0..8 {
+                let mut s = wh[i][c];
+                for q in 0..i {
+                    s -= l[i][q] * y[q][c];
+                }
+                y[i][c] = s / l[i][i];
+            }
+        }
+        let mut nm = [[0.0f64; 8]; 8];
+        for r in 0..8 {
+            for i in 0..8 {
+                let mut s = y[r][i];
+                for q in 0..i {
+                    s -= l[i][q] * nm[r][q];
+                }
+                nm[r][i] = s / l[i][i];
+            }
+        }
+        for i in 0..8 {
+            for j in 0..i {
+                let m = 0.5 * (nm[i][j] + nm[j][i]);
+                nm[i][j] = m;
+                nm[j][i] = m;
+            }
+        }
+        jacobi_max(&nm)
+    };
+    // max uses pad -1e30 (never the largest), min = -max of the negated matrix with pad +1e30 -> -1e30.
+    let max = extreme(-1e30, false);
+    let min = -extreme(1e30, true);
+    (min, max)
+}
+
+/// Review C2 and the guard against an exchange of B'_1 and B'_2. Markov property: K_2 <= K_1 on
+/// centered functions, so the pencil (G (B'_1 - B'_2) G, G) on the centered hyperplane has
+/// smallest eigenvalue >= 0 (up to rounding). An exchange of B'_1 and B'_2 turns it into -max.
+/// `null_defect` is blind to this exchange because B'_j G' c_F = c_F holds for each j separately.
+/// The controls are the centered test at beta = 1/2 for q0 = 1e-9 (fails) and 3e-9 (passes).
+fn guards(mom_path: &str, out: &str) {
+    let mom = load_moments(mom_path);
+    let su = setups(&mom, false);
+    let pin_list = pins();
+    let mut gf = fs::File::create(format!("{out}/guards.csv")).unwrap();
+    let mut cf = fs::File::create(format!("{out}/controls.csv")).unwrap();
+    writeln!(gf, "beta,P,pin,n,order_min_correct,order_max_correct,order_min_if_exchanged").unwrap();
+    writeln!(cf, "beta,P,pin,n,q0,rho_centered,rho_full").unwrap();
+    for (n_b, _, s) in &su {
+        if *n_b == 0 {
+            continue;
+        }
+        for &(p, t) in &PT {
+            for (name, phi) in &pin_list {
+                for n in ORDERS {
+                    let ev = eval(s, p, t, phi, n);
+                    let g = mid_mat(&ev.g);
+                    let b1 = mid_mat(&ev.b1);
+                    let b2 = mid_mat(&ev.b2);
+                    let mut d = [[0.0f64; 8]; 8];
+                    for i in 0..8 {
+                        for j in 0..8 {
+                            d[i][j] = b1[i][j] - b2[i][j];
+                        }
+                    }
+                    let w = fmul(&fmul(&g, &d), &g);
+                    let (mn, mx) = hyperplane_extremes(s, &ev, &w);
+                    writeln!(gf, "{},{},{},{},{:e},{:e},{:e}", s.label, p, name, n, mn, mx, -mx).unwrap();
+                    if n == 4 && s.label == "1/2" {
+                        for q0 in [1e-9f64, 3e-9] {
+                            let rc = rho_cert_centered(s, &ev, q0).map(|x| x as f64).unwrap_or(-1.0);
+                            let rf = rho_cert(&ev, q0).map(|x| x as f64).unwrap_or(-1.0);
+                            writeln!(cf, "{},{},{},{},{:e},{:e},{:e}", s.label, p, name, n, q0, rc, rf).unwrap();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 fn cover(mom_path: &str, out: &str) {
     std::panic::set_hook(Box::new(|_| {}));
     let mom = load_moments(mom_path);
@@ -834,6 +964,7 @@ fn main() {
         Some("jobs") => jobs(&a[2], &a[3]),
         Some("nodal") => nodal(&a[2], &a[3]),
         Some("cover") => cover(&a[2], &a[3]),
+        Some("guards") => guards(&a[2], &a[3]),
         _ => eprintln!("usage: ym_n36b_gram selftest|selected|jobs|nodal|cover ..."),
     }
 }

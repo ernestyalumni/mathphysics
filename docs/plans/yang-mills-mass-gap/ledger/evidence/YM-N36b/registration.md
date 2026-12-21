@@ -21,7 +21,8 @@ and G = G'/(h(b)^2 z), B_j = Z_b B'_j = h(b)^2 z B'_j. Then G B G = G' B' G'/(h(
 q0 G = q0 G'/(h(b)^2 z), so (7) and (1) hold for the primed matrices (G', B') with no further
 factor. Erratum (found by the first non-Haar evaluation, before any result was recorded): the
 first draft of this section and of the code carried a spurious factor z in B'_j (z = 1 at Haar,
-so the Haar fixture could not detect it). The first non-Haar run was discarded; the
+so the Haar fixture could not detect it). The first non-Haar run was discarded (it gave full-space costs 9.56 to 2436 at beta = 1/10 and no
+certificate up to 1e4 at beta = 1/2; its private copy was kept); the
 `null_defect` column (B'_j G' c_F = c_F) was added to detect this class of error. Time data: (P,t) = (9,3) and (18,6),
 stride one, j = 1,2 (denominators g_t, g_{P-t+1}, g_{P-t+2}).
 
