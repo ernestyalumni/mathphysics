@@ -1,0 +1,12 @@
+PASS V1 SU(2) torus update equals crate Lattice: five sweeps, max link difference 0.0e0, plaquette difference 1.6e-15
+PASS V2 U(1) torus update equals crate U1Lattice: one sweep of each kind, max link difference 3.4e-11
+PASS V3a exactly the links based in the cube move: group 2: 0 violations in 4 copies
+PASS V3b gauge invariance: group 2: change 2.8e-14
+PASS V3c support inside the window: group 2: change 0.0e0 (one window link: 7.7e-1)
+PASS V3a exactly the links based in the cube move: group 1: 0 violations in 4 copies
+PASS V3b gauge invariance: group 1: change 2.8e-14
+PASS V3c support inside the window: group 1: change 0.0e0 (one window link: 2.9e0)
+PASS V4a reproducibility: two runs with one seed are identical, another seed differs
+PASS V4b single precision of the flow: largest relative change of the center and broad energies 8.1e-8
+PASS V5 proposal: sum of q = 1 +2.0e-14; count of central corners 625.10 +- 0.39, exact 625
+0 failures
