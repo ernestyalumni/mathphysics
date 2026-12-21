@@ -2098,6 +2098,53 @@ fn splits_limit() {
     }
 }
 
+
+// consistency check (ii): rho <= exp(-kappa_0 (h + 1)), kappa_0 = 2 arcsinh(mu / 2), for every angle on the paths of sides 6, 7, 8
+fn check_ii() {
+    let mut total = 0usize;
+    let mut viol = 0usize;
+    let mut maxratio = 0.0f64;
+    let mut worst = String::new();
+    for &n in &[2usize, 4, 8, 16, 32, 64, 128, 256, 1024] {
+        for &ml in &[2.0f64, 3.0, 4.0, 5.0, 6.0, 8.0, 9.0] {
+            let h = n / 2;
+            let mu = ml / n as f64;
+            let mu2 = mu * mu;
+            let kappa0 = 2.0 * (mu / 2.0).asinh();
+            let bound = (-kappa0 * (h as f64 + 1.0)).exp();
+            for &side in &[6usize, 7, 8] {
+                let mut memo = HashMap::new();
+                let _ = split_value(n, h, mu2, [side; 4], &mut memo);
+                // every angle in the tree: all boxes in the memo that are not leaves
+                for (a, _) in memo.iter() {
+                    let mut c = 4;
+                    for k in 0..4 {
+                        if a[k] > 1 {
+                            c = k;
+                            break;
+                        }
+                    }
+                    if c == 4 {
+                        continue;
+                    }
+                    let a1 = (a[c] + 1) / 2;
+                    let rho = rho_closed(n, h, mu2, a, c, a1);
+                    total += 1;
+                    let ratio = rho / bound;
+                    if ratio > maxratio {
+                        maxratio = ratio;
+                        worst = format!("side={} n={} ml={} box={:?} cut coordinate {} rho={:.6e} bound={:.6e}", side, n, ml, a, c, rho, bound);
+                    }
+                    if rho > bound * (1.0 + 1e-12) {
+                        viol += 1;
+                    }
+                }
+            }
+        }
+    }
+    println!("CHECK-II\t{}\t{} angles checked, {} violations of rho <= exp(-kappa_0 (h+1)); largest ratio rho/bound = {:.4} at {}", if viol == 0 { "PASS" } else { "FAIL" }, total, viol, maxratio, worst);
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let cmd = if args.len() > 1 { args[1].as_str() } else { "" };
@@ -2126,6 +2173,7 @@ fn main() {
         "--sector" => sector(),
         "--grid" => grid(),
         "--grid2" => grid2(),
+        "--check-ii" => check_ii(),
         "--splits-limit" => splits_limit(),
         "--ext2" => ext2(),
         "--crit2" => {

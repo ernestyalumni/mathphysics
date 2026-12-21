@@ -1,0 +1,1 @@
+CHECK-II	PASS	2520 angles checked, 0 violations of rho <= exp(-kappa_0 (h+1)); largest ratio rho/bound = 0.9918 at side=8 n=2 ml=9 box=[8, 8, 8, 8] cut coordinate 0 rho=2.011566e-3 bound=2.028149e-3

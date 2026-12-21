@@ -1,0 +1,6 @@
+EXT5	r=6	n=8	h=4	ml=4.5	mode=sym	N=52	orbits=23751	ritz=0.920853497067	res=9.98e-13	steps=162	g_lb=0.920853492842	g_ub_cw=0.920853502367	g_ub_ray=0.920853497069	width=4.23e-9	yerr=1.9e-15	minc=3.6e-5	nonpos=5852	time=10.8s
+VERDICT	PASS	r=6	n=8	ml=4.5	threshold=0.866020083	g_lb=0.920853493	g_ub=0.920853497
+# EXT5 6 8 4.5 100: 10.76 s, maxrss 27520 KB
+EXT5	r=6	n=12	h=6	ml=4.5	mode=sym	N=78	orbits=111930	ritz=0.907562250163	res=9.10e-13	steps=167	g_lb=0.907562234880	g_ub_cw=0.907562267095	g_ub_ray=0.907562250165	width=1.53e-8	yerr=2.8e-15	minc=1.4e-5	nonpos=36348	time=73.4s
+VERDICT	PASS	r=6	n=12	ml=4.5	threshold=0.866020083	g_lb=0.907562235	g_ub=0.907562250
+# EXT5 6 12 4.5 100: 73.42 s, maxrss 115440 KB

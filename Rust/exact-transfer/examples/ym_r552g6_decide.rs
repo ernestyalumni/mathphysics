@@ -53,7 +53,7 @@ fn main() {
         let text = std::fs::read_to_string(p).expect("read");
         for line in text.lines() {
             let tag = line.split('\t').next().unwrap_or("");
-            if tag == "MAIN" || tag == "ZERO" || tag == "EXT1" || tag == "EXT2" || tag == "EXT3" || tag == "ZERO3" || tag == "EXT4" {
+            if tag == "MAIN" || tag == "ZERO" || tag == "EXT1" || tag == "EXT2" || tag == "EXT3" || tag == "ZERO3" || tag == "EXT4" || tag == "EXT5" {
                 if line.contains("MEMORY-LIMIT") {
                     memlim.push(line.to_string());
                     continue;
@@ -89,11 +89,11 @@ fn main() {
     for &r in &[6usize, 7, 8] {
         let thr = threshold(r);
         println!("r = {} threshold {:.6}", r, thr);
-        let mut ns: Vec<usize> = recs.iter().filter(|x| x.r == r && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).map(|x| x.n).collect();
+        let mut ns: Vec<usize> = recs.iter().filter(|x| x.r == r && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5")).map(|x| x.n).collect();
         ns.sort();
         ns.dedup();
         for &n in &ns {
-            let mut row: Vec<&Rec> = recs.iter().filter(|x| x.r == r && x.n == n && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).collect();
+            let mut row: Vec<&Rec> = recs.iter().filter(|x| x.r == r && x.n == n && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5")).collect();
             row.sort_by(|a, b| a.ml.partial_cmp(&b.ml).unwrap());
             let mut s = format!("  n={}:", n);
             for x in &row {
@@ -123,7 +123,7 @@ fn main() {
         let mut overall = 0.0f64;
         let mut all_defined = true;
         let main_ns: Vec<usize> = if r == 6 { vec![2, 4, 8] } else { vec![2, 4] };
-        let mut all_ns: Vec<usize> = recs.iter().filter(|x| x.r == r && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).map(|x| x.n).collect();
+        let mut all_ns: Vec<usize> = recs.iter().filter(|x| x.r == r && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5")).map(|x| x.n).collect();
         all_ns.sort();
         all_ns.dedup();
         let mut overall_all = 0.0f64;
@@ -132,7 +132,7 @@ fn main() {
             let mut best: Option<f64> = None;
             let mut ok_from = vec![];
             for &ml in &table {
-                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")) {
+                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5")) {
                     ok_from.push((ml, x.lb > thr));
                 }
             }
@@ -194,7 +194,7 @@ fn main() {
         for &ml in &mls {
             let mut s = format!("  r={} ml={}:", r, ml);
             for &n in &[2usize, 4, 6, 8] {
-                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")) {
+                if let Some(x) = recs.iter().find(|x| x.r == r && x.n == n && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5")) {
                     s.push_str(&format!(" n={}: {:.6}", n, 0.5 * (x.lb + x.ub)));
                 }
             }
@@ -220,13 +220,13 @@ fn main() {
     println!("MESH STABILITY (estimate: fit g_inf + a/n + b/n^2 through the three largest computed n; pass at every n and fit above threshold)");
     for &r in &[6usize, 7, 8] {
         let thr = threshold(r);
-        let mut mls: Vec<f64> = recs.iter().filter(|x| x.r == r && x.ml > 0.0 && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3")).map(|x| x.ml).collect();
+        let mut mls: Vec<f64> = recs.iter().filter(|x| x.r == r && x.ml > 0.0 && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5")).map(|x| x.ml).collect();
         mls.sort_by(|a, b| a.partial_cmp(b).unwrap());
         mls.dedup();
         for &ml in &mls {
             let mut pts: Vec<(usize, f64, f64)> = recs
                 .iter()
-                .filter(|x| x.r == r && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3"))
+                .filter(|x| x.r == r && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5"))
                 .map(|x| (x.n, x.lb, x.ub))
                 .collect();
             pts.sort_by_key(|p| p.0);
@@ -250,6 +250,49 @@ fn main() {
                 "  r={} ml={}: n={},{},{}: g={:.5},{:.5},{:.5}; all PASS={}; decreasing={}; g_inf(quadratic)={:.5}; g_inf(linear, two largest n)={:.5}; threshold {:.5}; mesh-stable (quadratic)={}",
                 r, ml, a3.0, a2.0, a1.0, y[0], y[1], y[2], all_pass, mono, c, c1, thr, all_pass && c > thr
             );
+        }
+    }
+    println!("MESH STUDY at small r (midpoints; engine 1 for n <= 8, engine 2 beyond) and per-ln n slopes");
+    for &r in &[2usize, 3, 4] {
+        for &ml in &[0.0f64, 4.0] {
+            let mut pts: Vec<(usize, f64)> = recs
+                .iter()
+                .filter(|x| x.r == r && x.ml == ml && (x.tag == "EXT2" || x.tag == "EXT4"))
+                .map(|x| (x.n, 0.5 * (x.lb + x.ub)))
+                .collect();
+            pts.sort_by_key(|p| p.0);
+            pts.dedup_by_key(|p| p.0);
+            if pts.is_empty() {
+                continue;
+            }
+            let mut s = format!("  r={} ml={}:", r, ml);
+            for p in &pts {
+                s.push_str(&format!(" n={}: {:.6}", p.0, p.1));
+            }
+            s.push_str("  | slope per ln n between consecutive n:");
+            for w in pts.windows(2) {
+                s.push_str(&format!(" {:.4}", (w[0].1 - w[1].1) / ((w[1].0 as f64).ln() - (w[0].0 as f64).ln())));
+            }
+            println!("{}", s);
+        }
+    }
+    println!("SLOPES per ln n of the cube gates at r = 6, 7, 8 (g(n_a) - g(n_b)) / ln(n_b / n_a)");
+    for &r in &[6usize, 7, 8] {
+        let mut mls: Vec<f64> = recs.iter().filter(|x| x.r == r && x.ml > 0.0 && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5")).map(|x| x.ml).collect();
+        mls.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        mls.dedup();
+        for &ml in &mls {
+            let mut pts: Vec<(usize, f64)> = recs
+                .iter()
+                .filter(|x| x.r == r && x.ml == ml && (x.tag == "MAIN" || x.tag == "EXT1" || x.tag == "EXT3" || x.tag == "EXT5"))
+                .map(|x| (x.n, 0.5 * (x.lb + x.ub)))
+                .collect();
+            pts.sort_by_key(|p| p.0);
+            let mut s = format!("  r={} ml={}:", r, ml);
+            for w in pts.windows(2) {
+                s.push_str(&format!(" {}-{}: {:.4}", w[0].0, w[1].0, (w[0].1 - w[1].1) / ((w[1].0 as f64).ln() - (w[0].0 as f64).ln())));
+            }
+            println!("{}", s);
         }
     }
     // split-tree consistency
