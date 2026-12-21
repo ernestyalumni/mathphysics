@@ -219,7 +219,7 @@ T, T0, and m(g)^2 integrals. T0 contains one common conjugation
 of the second three-chord word. Their signed differences
 determine the five moments as in section 6c. Prediction only
 conditional: if all five pass, full two-corner e<.1162 and
-q=.42 follows. No prediction that they pass at isotope is made.
+q=.42 follows. No prediction that they pass at the isotropic coupling was made.
 
 Use single-corner rim error delta=3 Delta_K L^2 from C0,
 uniform even before averaging the common shared frame.

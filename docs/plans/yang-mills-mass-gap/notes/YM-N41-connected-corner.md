@@ -651,7 +651,8 @@ in (14) is then less than ((2/7)+(1/25))/(24/25)=19/56,
 whose square 361/3136 is less than 1/8.
 Equation (14) controls the genuinely connected graph,
 including the missing rectangle and relative rotation.
-Its premises are presently unproved. The open-frame
+Its separate t premise is false at the isotropic coupling
+(see section 6d). The open-frame
 samples in the N38ja Opus audit suggest that the e0_C
 target may be reasonable, but a sampled lower bound on a
 supremum supplies no uniform upper on e0_C or on t_C.
