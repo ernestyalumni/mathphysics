@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "feature_rows": 1838,
+    "mismatch_states": 0,
+    "output_keys": 349,
+    "output_rows": 349,
+    "state_rows": 47,
+    "states": 47,
+    "unique_cartesian_terms": 1838
+  },
+  "errors": [],
+  "sha256": {
+    "features.csv": "213c0bffcc16d64634324f3ea9b9c10df45814afd8ce8f829f115d4819138684",
+    "output_csv": "777ab980542e324ef884b38153ac63fd4d8943e75642f0e74d461281f5ae936b",
+    "states.csv": "eabd3fbfe65bfcadfc9ee0724e3856971bdbe808c30c19565a607894ada637d7"
+  },
+  "success": true
+}
