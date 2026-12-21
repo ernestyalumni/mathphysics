@@ -16,7 +16,7 @@ For each component independently multiply by the corresponding F7c common cleari
 
 ## CLI and decisions
 
-Python 3.11+ and NumPy. First dispatch the controls separately. They cover mixed denominators and signs against a direct exact Fourier oracle, an empty target, exact cancellation, a near-2³¹ prime group-sum overflow mutation, insufficient or repeated primes, noninvertible clearing, out-of-range signed lift, a missing residue, binary symmetry, wrong sample, imaginary component, field range, and a truncated block.
+The amended decoder targets Python 3.10.12 with NumPy 2.2.6. First dispatch the controls separately. They cover mixed denominators and signs against a direct exact Fourier oracle, an empty target, exact cancellation, a near-2³¹ prime group-sum overflow mutation, insufficient or repeated primes, noninvertible clearing, out-of-range signed lift, a missing residue, binary symmetry, wrong sample, imaginary component, field range, and a truncated block.
 
     python3 -B reconstruct_modular_fourier.py controls
     python3 -B reconstruct_modular_fourier.py decode --index ROOT/inventory.json --index-sha256 INVENTORY_SHA --batches-sha256 BATCHES_SHA --budget F7C_JSON --map PAIR_TO_FOURIER_CSV --samples EXACT_SAMPLE_DIR --output NEW_DIR
@@ -24,3 +24,7 @@ Python 3.11+ and NumPy. First dispatch the controls separately. They cover mixed
 Proposed one CPU, one thread, 1,800 seconds and 1 GiB RSS, at least 1 GiB free output space. Set BLAS, OpenMP and NumExpr threads to one before launch. Source-only assignment ends at freeze. The local execution coordinator runs the controls, takes a fresh monitor sample and records the machine claim for a dispatched decode. Preserve partial output on any failure. A new empty output directory and a prospective decision are required for a retry.
 
 The two F4r-format CSVs reduced-mean.csv and reduced-pairs.csv contain all 99 means and all 480,340 quadratic rows. Fourier output fourier.csv is F11's full F1b-keyed schema (`c6ac2d92c`), header j1,j2,j3,R1,R2,R3,moment,re_num,re_den,im_num,im_den. It contains 8,154 ordered rows with rational zeros and positive reduced denominators, including zero imaginary components. Files use UTF-8-compatible ASCII fields and LF endings. Only receipt.json marks successful completion. Freeze all file hashes before comparison. Require full logical equality with the separately produced reduced-then-map reconstruction. Agreement with the 344 sampled slots alone does not certify all coefficients.
+
+## Prospective Python 3.10 compatibility amendment
+
+Base source `964ee1173`. Replace the Python 3.11 file-digest convenience call in `digest(path)` with a SHA-256 object updated from successive 1 MiB binary reads through EOF. Return its lowercase hexadecimal digest, including the SHA-256 of the empty byte string for an empty file. Before dispatch, compile the source with Python 3.10 without importing the module and compare the syntax tree outside this helper to the base source. The coordinator runs the registered synthetic controls after the amended source freezes.
