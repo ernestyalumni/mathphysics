@@ -205,3 +205,15 @@ physical evaluation, not the whole all-ancestor Fourier table.
 The independent checker adds a mandatory --heldout-moments OLD.csv
 CLI option and includes the gate digest in its sealed replay receipt.
 The gate source is frozen before opening any physical Fourier table.
+
+The standalone precheck f11_independent_precheck.py invokes the same
+frozen independent Fourier and E2d comparison functions before any
+primary chart directory is needed. It verifies the complete new exact
+coefficient table and predicts all six exact fixed-ancestor matches.
+The only output is a digest/coverage receipt. A separate 180 s/512 MiB
+one-CPU claim is sufficient for this stage, with failure retaining
+logs and blocking reliance on physical sign results. CLI:
+
+    python3 f11_independent_precheck.py FOURIER.csv J4.csv OLD.csv NEW_PRECHECK.json
+
+No execution or physical input opened before this source freeze.
