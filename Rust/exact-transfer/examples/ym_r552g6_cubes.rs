@@ -2085,6 +2085,19 @@ fn crit2(r: usize, n: usize) {
     );
 }
 
+
+fn splits_limit() {
+    // closed-form split products for fine meshes (no lattice computation): the mesh limit of the split form
+    for &n in &[16usize, 32, 64, 128, 256, 1024] {
+        for &ml in &[3.0, 4.0, 5.0, 6.0, 8.0, 9.0] {
+            let h = n / 2;
+            print_splits(n, h, ml, 6, threshold(6));
+            print_splits(n, h, ml, 7, threshold(7));
+            print_splits(n, h, ml, 8, threshold(8));
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let cmd = if args.len() > 1 { args[1].as_str() } else { "" };
@@ -2113,6 +2126,7 @@ fn main() {
         "--sector" => sector(),
         "--grid" => grid(),
         "--grid2" => grid2(),
+        "--splits-limit" => splits_limit(),
         "--ext2" => ext2(),
         "--crit2" => {
             let r: usize = args[2].parse().unwrap();
