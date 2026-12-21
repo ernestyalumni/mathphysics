@@ -140,6 +140,77 @@ The exact label/color contraction, including
 its invariant pairing normalization, must be
 separately validated before use.
 
+### Explicit rational conjugation basis
+
+Let t_i=(-1)^i binom(n,i). In the E0 normalization
+the orientation identity is
+D^n(r^-1)_bj=(t_b/t_j)D^n(r)_(n-j,n-b).
+For the CG embeddings/duals C_R,B_R of V_n tensor V_n,
+define the local color functions
+
+    f^n_(R,B)(Y)=sum_(a,b) B_R[B,(a,n-b)] t_b D^n_ab(Y).
+
+Then the conjugation action and exact inverse basis
+transform are
+
+    f^n_(R,A)(r Y r^-1)
+                      = sum_B D^R_AB(r) f^n_(R,B)(Y);
+    D^n_ij(Y) = t_j^-1 sum_(R,A)
+                      C_R[(i,n-j),A] f^n_(R,A)(Y).
+
+To establish these, expand
+D^n(rYr^-1)_ij and substitute the orientation formula
+for the last spin matrix. Recouple the two forward r
+matrices by E0. The factor t_b/t_j separates between
+the dual and forward channel. The two basis maps
+are inverse because the mixed product resolution is
+sum C_R B_R=I. The first line also follows by
+contracting B_R with C_S, which vanishes unless R=S.
+Every color spin R is even, since n tensor n gives
+0,2,...,2n. This transform validates explicitly which
+basis metric enters the modular ABI.
+
+For the three color spaces V_(R1),V_(R2),V_(R3),
+if their triples are admissible, one nonzero singlet
+vector is
+
+    I_(A1,A2,A3) =
+       sum_p C^(R1,R2)_(R3)[(A1,A2),p]
+                        C^(R3,R3)_0[(p,A3),0].
+
+It spans the singlet since both coupling spaces
+are multiplicity one. Its dual J is the transpose
+times the product basis metric, divided by
+<I,I> in that metric. The Haar projector acting
+on the triple D^Ri is I J. Thus for any H color
+coefficient array h_A(g) at fixed rim-label and
+color triple, the common projected H has the
+form
+
+    projected function =
+         [sum_A h_A(g) I_A] sum_B J_B product_i f^ni_(Ri,Bi).
+
+Only the scalar in brackets, with its shared
+g matrix labels, is needed in the compact
+projected tensor. The (P\)-projected magnetic Gram
+is determined by the same E0 central pair
+coefficients and these local basis transforms.
+Because the actual magnetic law is invariant
+under common conjugation, the projection is
+self-adjoint with respect to its bilinear form;
+U0,V0 can equivalently contract two projected
+H tensors. This retains the one shared rotation
+and all mixed color-singlet contributions.
+
+A first cap-one regression can expand the projected
+color tensor back to the unprojected Y basis and
+compare to the existing D0b Haar rotation.
+For larger caps the compressed invariant coefficient
+and projected Gram constitute a smaller host/device
+ABI. All local CG and dual factors remain rational;
+a dedicated exact comparison of the basis maps and
+common projector must precede production use.
+
 ## 3. Bounded implementation packets
 
 E0 (separate frozen source): rational product
