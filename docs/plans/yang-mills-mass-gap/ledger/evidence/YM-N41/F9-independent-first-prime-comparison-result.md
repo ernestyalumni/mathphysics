@@ -1,0 +1,9 @@
+# F9 independent complete first-prime CPU/GPU comparison
+
+The independent frozen C++ source e6da284cc and warning-free executable e475a29c8 ran at the preregistered first common prime 2147483647 after the exact common arithmetic preflight and sample seals. It completed exit zero, 4.44 s wall and 34,196 KiB peak RSS. All same-color pair groups were complete and symmetric, all531 nontrivial-color means were zero, all stored residues real and canonical. The full 480,439-row canonical CSV has SHA-256 26a7409e4923953e8609d09ad64afc51b3868d433a353f5ec0ddb88c2c6a146d.
+
+The separate metadata-only source 90ad559b1 verified every row, all35 full symmetry groups, and all344 independently exact rational sample slots including reversed offdiagonals. It completed exit zero in 2.20 s with peak RSS 18,104 KiB. The canonical little-endian binary has exactly 3,843,512 bytes and SHA-256 395ee2b921bac0a8798272a5c8ff55f2b1c4265a1120799ce7c960913da38e9d. Its metadata receipt SHA is 6f68a7d76bdb51b999346cfe6922ec5c05e7ace3bc8cb6473a25684d65fcd63e.
+
+After the separately recorded primary manifest-only retry produced a valid successful sealed GPU first-prime output, the frozen comparator daca985ab checked all 480,439 real/imaginary residue slots against that binary and the exact 344 sample slots. Exit zero in 2.25 s, peak RSS 17,400 KiB. Both direct CSV and binary byte comparisons passed. The complete comparison receipt F9-independent-first-prime-comparison.json has SHA-256 822ab25ad8c186502f56374206f33c24629d131cac78f06ee8e3703d4536116c.
+
+This is a complete same-family independent first-prime matrix verification, with independent exact rational sparse samples. All resources were released. Unique exact reduced or invariant Fourier coefficient reconstruction still requires the full selected combined inventory. This first-prime result does not establish physical signed targets or a continuum gap.
