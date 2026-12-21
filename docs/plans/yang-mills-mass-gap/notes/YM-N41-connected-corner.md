@@ -1333,6 +1333,37 @@ full-spin version of the allocation has been enclosed.
 Cap-one values do not supply the K=5 truncation or a
 uniform row enclosure.
 
+## Stage E0 rational spin recoupling for larger rim caps
+
+A degree-eight total Casimir tensor was feasible for cap one,
+but its size grows exponentially with larger K. The replacement
+primitive in `ledger/evidence/YM-N41/su2_rational_recoupling.py`
+uses exact unnormalized symmetric powers (Gram diagonal
+1/binom(n,i)), highest-vector Clebsch--Gordan intertwiners,
+lowering, and rational dual maps. At most one output
+matrix entry per product spin channel survives the magnetic
+weight constraints. This avoids constructing a giant
+reducible Casimir tensor. The inverse orientation normalization
+is explicit and tested. The E0 registration also includes
+matrix-element products through spin labels n,m=12 and
+all fundamental-entry monomial regressions through degree eight.
+
+Primary 56280ab03 and independent Cartesian ae83f1840
+were frozen before acquisition. The primary passed all
+5569 internal exact controls in 3.58 seconds (max RSS
+16628 KiB), exit zero. Its complete 1800 matrix-entry
+pair integrals, at Haar and formal central coefficients,
+are in `ledger/evidence/YM-N41/E0-pairs-primary.csv`,
+with SHA-256 in the registration. Independent exact
+replay is reported separately. This validates a small
+algebraic primitive and does not acquire cap-two physical
+row moments. The next label-block streamed architecture
+and rational common-singlet color basis are in
+`ledger/evidence/YM-N41/E1-cap2-cap3-streamed-moment-design.md`.
+The independent modular CUDA axis primitive can eventually
+consume its coefficient tables after their own validation;
+no GPU production or large dense Gram is authorized here.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded

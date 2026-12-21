@@ -151,3 +151,16 @@ Command: python3 -B su2_rational_recoupling.py PAIR_CSV
 One niced CPU, 300-second wall limit, 512 MiB virtual
 address limit. Same caps for independent reader.
 Fresh resource sample and claim/release. No GPU.
+
+## 3. Primary result
+
+The E0 primary 56280ab03 and independent Cartesian matrix
+entry reader ae83f1840 froze first. The single registered
+primary run exited zero, 5569/5569 exact internal controls.
+Elapsed 3.58 s, maximum resident 16628 KiB. CPU released.
+The exact primary output E0-pairs-primary.csv contains all
+1800 fields (44598 bytes), SHA-256
+b757dc2baed0ebafdaddcc1ea50cb80f194737db80cf8b3c39594d32e39f57fa.
+All large-spin, inverse-orientation and small-Casimir regression
+controls passed. No physical moment, GPU, retry or source
+change was made.
