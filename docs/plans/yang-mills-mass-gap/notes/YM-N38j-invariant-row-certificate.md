@@ -231,3 +231,14 @@ Stage B has no source or data at this point. A much shorter
 feature dictionary is useful preparation for that signed interval
 contraction, while positivity on the full isotropic invariant
 domain remains unresolved.
+
+The separately frozen Grok-family exact reconstruction checker
+completed on ARM64. Every invariant dictionary reconstructs
+its corresponding frozen Cartesian polynomial; all 47 states,
+all 1838 original terms, and all 349 invariant terms passed.
+The complete CSV SHA-256 matches. The separate YM-N38jr
+independent evidence contains the checker, source freeze,
+input-interface corrections before data and result (gather
+alongside this branch). Stage A's exact dictionary is
+cross-family verified. The downstream signed polynomial and its
+cover are a separate numerical task.
