@@ -4,7 +4,7 @@ Target primary one-rim character registration 9576499fc. Independent initial fre
 
 ## Result
 
-The PI's comparison of the sealed primary character CSV and independent retry CSV was byte-identical on all 90 exact fraction rows. The 54 cap-two rows were obtained using direct Cartesian polynomial contraction. The 36 cap-five rows are the separately registered analytical Haar-magnetic supplemental control, not a direct Cartesian cap-five contraction.
+The sealed primary character CSV archived at c47e21bb8 and the independent retry CSV compared byte-identically on all 90 exact fraction rows, confirmed by the PI and independently by streaming the archived CSV into cmp (exit 0). The 54 cap-two rows were obtained using direct Cartesian polynomial contraction. The 36 cap-five rows are the separately registered analytical Haar-magnetic supplemental control, not a direct Cartesian cap-five contraction.
 
 All successful-run scalar controls, direct nonshared-frame H identities on the product of unit spheres, K2 Haar character formula comparisons, and simultaneous conjugation checks passed. The deliberate upper-channel omission changed flat formal-Haar V0 by 1/2657205 at K2 (r=4) and 1/23944605696 at K5 (r=10), exactly the required positive contributions.
 
