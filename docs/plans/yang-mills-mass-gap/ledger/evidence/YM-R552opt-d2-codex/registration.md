@@ -1,0 +1,31 @@
+# Independent D2 review registration (Codex)
+
+Target: 4ea11f9e3. I have read the D2 registration and its three addenda, including their explicitly disclosed reproduction information and their summaries of previous runs. I have not opened the grid, extension, decision, validation output files, final D2 note, or author source. This audit is independent in implementation and informed in predictions. The assignment is from the PI. The primary referenced values will be opened only after freezing the checker and running its independent fixtures.
+
+## Method and predictions
+
+For two blocks let A = V0 minus V1, C = V1 minus V0 and O = V0 intersect V1. The two conditional expectations project onto functions of C and A. For linear observables the largest canonical correlation rho between X_A and X_C is the norm of their covariance-whitened cross-covariance, and the smallest eigenvalue of the sum of their two complementary projections is 1 - rho (constants removed). Thus delta = rho. The conditional mean E[X_V0 | X_C] solves Q_V0,V0 y = -Q_V0,C x_C. Reflecting the lattice in the center of the pair interchanges A and C. On first-chaos spaces this reflection is an isometry and the single reflected conditional mean operator has absolute spectral radius rho: its square is the product of the two mutually adjoint regressions. Its coordinate representation is nonnegative (Dirichlet inverse of a positive definite M-matrix). Only C sites directly adjacent to V0 enter the right-hand side. Reflect these to a set F in A and restrict the reflected regression to F, preserving all nonzero eigenvalues. Starting with positive values on F, use positive iteration and bound its Perron root from the minimum and maximum of component ratios. Solve the cube Dirichlet problems with SciPy's orthonormal DST-I; independent geometry and no Lanczos/BQ for pairs. To guard the ratio calculation, compute the stencil residual and apply the inverse infinity-norm bound (s+1)^2/8 from the one-axis quadratic barrier, with a conservative floating-point additive margin. Report numerical intervals with no claim of directed rounding.
+
+Direct dense controls: build the full union graph at d=1 and d=4,n=2, independently invert Q, and compute rho by Cholesky whitening of covariance submatrices and SVD. The d=1 n=h=1 cases at mu^2=0 and 1 have rho=1/3 and 1/8 exactly. Require each dense value to agree with the regressed F midpoint to 1e-10 absolute and both exact controls to agree to 1e-10. Dense d=4 controls: n=2,h=1, classes 3 and 4 at ml=0,4. Also require the primary comparison for these controls after unblinding.
+
+For a [4]^4 cube fixture use an independent symmetric matrix-free eigenproblem K=Q^(1/2) B Q^(1/2), with full-cube spectral square root by orthonormal DST-I and batched block inverses by DST-I. This follows the conditional variance identity; SciPy ARPACK calculates the smallest algebraic Ritz value and residual. It is a numerical point and residual, not an enclosure of the bottom eigenvalue. One-block control: g=1, require absolute error <1e-10. Cube fixtures n=2,h=1,ml=4 and n=4,h=2,ml=8. Require convergence and residual norm <1e-7; time/memory failures are recorded. Independent cube fixtures are deliberately sparse.
+
+For any finite nondegenerate Gaussian, all-chaos conditional expectation is the symmetric tensor power of the corresponding first-chaos orthogonal projection. On chaos k>=1, p_a^(tensor k) <= p_a tensor I^(tensor k-1) on the ambient tensor product. Summing yields the first-chaos upper bound for the sum of expectations on every chaos, hence the linear gap equals the L^2 gap. Bounded truncations of the first-chaos minimizing observable converge in L^2. This also identifies the optimal bounded-test gap as the linear gap. This argument will be checked at write-up against the exact setting in D2.
+
+## Representative fixtures and decision
+
+Pair classes 3 and 4 throughout.
+- Half overlap: n=4,6,8, ml=0,4,8,16 (24 cases).
+- Wider overlap: (n,h)=(4,3),(6,4),(6,5),(8,6), ml=4 (8 cases).
+- Extension: (n,h)=(10,5),(12,6),(14,7), ml=16; (14,7), ml=0,32,64 (12 cases).
+- Four dense d=4 comparison cases above.
+
+The prediction is agreement with every author interval tested to absolute tolerance 5e-8 (distance from reported interval to independent estimate), and independent pair intervals of width <=1e-7. The primary mass convention d0=fl(2d+(ml/n)^2) is used. Compare each available cube point to its author interval with the same tolerance. Incomplete or inconsistent fixtures stay explicit; there is no retuning to make the primary match.
+
+Recalculate the registered ratios using the primary brackets and independently on available complete cells. Half-overlap mass 4 is predicted to fail the growth and convergence bands in combination; wider overlap ml=4 predicted not convergent. This suffices to test whether the sampled cells contradict the global rule's required universality for either outcome if both predictions hold; full grid decision is recomputed from the author's brackets, explicitly distinguishing partial independent tests. Recompute Lambda_cap from independently obtained pair values for E2 ml=16 at n=10,12,14; expected sign change from positive at 10 to negative at 12 and 14 (informed by addendum 3). Predict positive caps for E3 ml=32,64 at n=14. Recompute Lambda for the cube+pair shared fixture n=4,h=2,ml=8, expecting positive by D2 Q8. A positive cap only allows a criterion pass; it does not establish one. All computed conclusions are finite-regulator statements.
+
+Check author source, all primary case rows/decision arithmetic, and theorem scope after source freeze and independent acquisition. Audit does not duplicate the full grid, prove asymptotic extrapolations, or establish any interacting gauge-law property.
+
+## Resource and stopping rule
+
+Existing SciPy/NumPy only, single CPU, nice 19, all numerical libraries one thread, no GPU or network. Before running sample ym-mon and claim/release in the local coordination file. Address cap 524288 KiB and a 60-second slot per group (controls, half grid, wider grid, extension, each cube fixture individually). Preserve failures and report any interrupted groups as incomplete. No changes to source to fit primary outputs. No new dependency or master changes.
