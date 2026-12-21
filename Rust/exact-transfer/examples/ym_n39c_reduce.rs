@@ -163,6 +163,8 @@ fn shifted(m: &[Iv], sign_up: bool) -> Vec<f64> {
 /// Exact integer test: the symmetric interval matrix (hull of ij and ji) minus shift_up*I is positive
 /// definite for every exact matrix it contains.
 fn pd_certify(q: &[Iv], shift_up: f64) -> bool {
+    check_range(q, "matrix handed to the integer floor");
+    assert!(shift_up.is_finite());
     let mut sym = vec![Iv::zero(); NS * NS];
     for i in 0..NS {
         for j in i..NS {
@@ -187,6 +189,173 @@ fn pd_certify(q: &[Iv], shift_up: f64) -> bool {
         a[i][i] -= rbig;
     }
     bareiss_positive_definite(&a)
+}
+
+/// Penalty data for the centered test with normal vector nu (interval vector): returns
+/// (mu nu_c nu_c^T as interval matrix, upper bound of mu rho^2).
+fn nu_data(nu: &[Iv]) -> (Vec<Iv>, f64) {
+    let nu_c: Vec<f64> = nu.iter().map(|x| x.mid()).collect();
+    let mut rho2 = Iv::zero();
+    for i in 0..NS {
+        let r = Iv::pt(nu[i].hi).sub(Iv::pt(nu_c[i])).hi.max(Iv::pt(nu_c[i]).sub(Iv::pt(nu[i].lo)).hi);
+        rho2 = rho2.add(Iv::pt(r).mul(Iv::pt(r)));
+    }
+    let nn: f64 = nu_c.iter().map(|x| x * x).sum();
+    let mu = if nn > 0.0 { 2f64.powi(30) / nn } else { 0.0 };
+    let mut nnt = vec![Iv::zero(); NS * NS];
+    for i in 0..NS {
+        for j in 0..NS {
+            nnt[i * NS + j] = Iv::pt(mu).mul(Iv::pt(nu_c[i])).mul(Iv::pt(nu_c[j]));
+        }
+    }
+    (nnt, Iv::pt(mu).mul(rho2).hi)
+}
+
+// ---- uncertified double-precision linear algebra, used only for the failing controls (A1.2)
+
+fn fmm(a: &[f64], b: &[f64]) -> Vec<f64> {
+    let mut o = vec![0.0; NS * NS];
+    for i in 0..NS {
+        for k in 0..NS {
+            let x = a[i * NS + k];
+            if x != 0.0 {
+                for j in 0..NS {
+                    o[i * NS + j] += x * b[k * NS + j];
+                }
+            }
+        }
+    }
+    o
+}
+
+/// Smallest eigenvalue of a symmetric n x n matrix by cyclic Jacobi sweeps.
+fn jacobi_min(mut a: Vec<f64>, n: usize) -> f64 {
+    for _ in 0..60 {
+        let mut off = 0.0;
+        for i in 0..n {
+            for j in (i + 1)..n {
+                off += a[i * n + j] * a[i * n + j];
+            }
+        }
+        let mut diag = 0.0;
+        for i in 0..n {
+            diag += a[i * n + i] * a[i * n + i];
+        }
+        if off <= 1e-30 * diag.max(1e-300) {
+            break;
+        }
+        for p in 0..n {
+            for q in (p + 1)..n {
+                let apq = a[p * n + q];
+                if apq == 0.0 {
+                    continue;
+                }
+                let theta = (a[q * n + q] - a[p * n + p]) / (2.0 * apq);
+                let t = theta.signum() / (theta.abs() + (theta * theta + 1.0).sqrt());
+                let t = if theta == 0.0 { 1.0 } else { t };
+                let c = 1.0 / (t * t + 1.0).sqrt();
+                let s = t * c;
+                for k in 0..n {
+                    let akp = a[k * n + p];
+                    let akq = a[k * n + q];
+                    a[k * n + p] = c * akp - s * akq;
+                    a[k * n + q] = s * akp + c * akq;
+                }
+                for k in 0..n {
+                    let apk = a[p * n + k];
+                    let aqk = a[q * n + k];
+                    a[p * n + k] = c * apk - s * aqk;
+                    a[q * n + k] = s * apk + c * aqk;
+                }
+            }
+        }
+    }
+    (0..n).map(|i| a[i * n + i]).fold(f64::INFINITY, f64::min)
+}
+
+/// NS-1 orthonormal vectors orthogonal to nu (Gram-Schmidt, twice).
+fn null_basis(nu: &[f64]) -> Vec<Vec<f64>> {
+    let nrm = nu.iter().map(|x| x * x).sum::<f64>().sqrt();
+    let u: Vec<f64> = nu.iter().map(|x| x / nrm).collect();
+    let k = (0..NS).max_by(|&a, &b| u[a].abs().partial_cmp(&u[b].abs()).unwrap()).unwrap();
+    let mut basis: Vec<Vec<f64>> = vec![];
+    for i in 0..NS {
+        if i == k {
+            continue;
+        }
+        let mut v = vec![0.0; NS];
+        v[i] = 1.0;
+        for _ in 0..2 {
+            let d: f64 = v.iter().zip(&u).map(|(a, b)| a * b).sum();
+            for t in 0..NS {
+                v[t] -= d * u[t];
+            }
+            for b in &basis {
+                let d: f64 = v.iter().zip(b).map(|(a, c)| a * c).sum();
+                for t in 0..NS {
+                    v[t] -= d * b[t];
+                }
+            }
+        }
+        let n2 = v.iter().map(|x| x * x).sum::<f64>().sqrt();
+        for t in 0..NS {
+            v[t] /= n2;
+        }
+        basis.push(v);
+    }
+    basis
+}
+
+/// Smallest eigenvalue of the centered form M(q0) = q0 (1-dG) G - G B G (eta = 0), restricted to the
+/// hyperplane spanned by `basis`, scaled by G_00. Uncertified binary64 (midpoints).
+#[allow(clippy::too_many_arguments)]
+fn float_lambda(q0: f64, g: &[f64], j1: &[f64], j2: &[f64], cd: &[f64], a2: &[f64], z: f64, dg: f64, d1: f64, d2: f64, basis: &[Vec<f64>]) -> f64 {
+    let mut cj1c = vec![0.0; NS * NS];
+    for i in 0..NS {
+        for j in 0..NS {
+            cj1c[i * NS + j] = cd[i] * j1[i * NS + j] * cd[j];
+        }
+    }
+    let a2j2a2 = fmm(&fmm(a2, j2), a2);
+    let mut b = vec![0.0; NS * NS];
+    for k in 0..NS * NS {
+        b[k] = z * ((1.0 + q0) / (1.0 - d1) * cj1c[k] - a2j2a2[k] / (1.0 + d2));
+    }
+    let gbg = fmm(&fmm(g, &b), g);
+    let mut m = vec![0.0; NS * NS];
+    for k in 0..NS * NS {
+        m[k] = (q0 * (1.0 - dg) * g[k] - gbg[k]) / g[0];
+    }
+    let nb = basis.len();
+    // T = M * Bmat (NS x nb), R = Bmat^T T
+    let mut t = vec![0.0; NS * nb];
+    for i in 0..NS {
+        for (c, bv) in basis.iter().enumerate() {
+            let mut s = 0.0;
+            for j in 0..NS {
+                s += m[i * NS + j] * bv[j];
+            }
+            t[i * nb + c] = s;
+        }
+    }
+    let mut r = vec![0.0; nb * nb];
+    for (a, av) in basis.iter().enumerate() {
+        for c in 0..nb {
+            let mut s = 0.0;
+            for i in 0..NS {
+                s += av[i] * t[i * nb + c];
+            }
+            r[a * nb + c] = s;
+        }
+    }
+    for a in 0..nb {
+        for c in (a + 1)..nb {
+            let s = 0.5 * (r[a * nb + c] + r[c * nb + a]);
+            r[a * nb + c] = s;
+            r[c * nb + a] = s;
+        }
+    }
+    jacobi_min(r, nb)
 }
 
 fn ceil12(x: f64) -> String {
@@ -281,7 +450,7 @@ fn reduce(args: &[String]) {
     let norm = Iv::pt(1_728_000.0);
     let blabel = beta_label(beta);
     let mut rows = String::new();
-    writeln!(rows, "beta,P,pin,q0,epsG_sq,eps1_sq,eps2_sq,N39b_deltaG,N39b_delta1,N39b_delta2,full_eta,centered_eta,eta_floor_formula,S_guard_width,G2_violation,G2_max_abs,G3,G4_defect,G4_tol,H_budget,N39b_H,positivity").unwrap();
+    writeln!(rows, "beta,P,pin,q0,epsG_sq,eps1_sq,eps2_sq,N39b_deltaG,N39b_delta1,N39b_delta2,full_eta,centered_eta,centered_eta_m_direction,eta_floor_formula,S_guard_width,G2_violation,G2_max_abs,G3,G4_defect,G4_tol,H_budget,N39b_H,positivity,G7_def1,G7_def2,G7_exchanged1,G7_exchanged2,control").unwrap();
     let mut all_guards_ok = true;
     let exact_s: Vec<Iv> = ch.s.clone();
     for jb in &jobs {
@@ -305,6 +474,12 @@ fn reduce(args: &[String]) {
         let g1_ok = s_bad == 0 && s_width <= 1e-11;
         let eps_sq: Vec<f64> = (0..3).map(|m| up(Iv::pt(jb.eps[m]).mul(Iv::pt(jb.eps[m])).hi)).collect();
         let pos_ok = (0..3).all(|m| jb.eps[m] < 1.0 && jb.num_ok[m]);
+        if !pos_ok {
+            abort_pre(&format!("job {}: eps >= 1 (delta >= 1) or numerator not certified positive", jb.id));
+        }
+        check_range(&gh, "Ghat");
+        check_range(&j1, "Jhat1");
+        check_range(&j2, "Jhat2");
         // c vectors
         let (cgn, cgd) = (&jb.vecs[0], &jb.vecs[1]);
         let ct = cgd; // c_t
@@ -384,7 +559,7 @@ fn reduce(args: &[String]) {
             "job {:2} P={:2} pin={:7} G1 {} (bad {} width {:.2e})  G2 viol {:.2e} (max {:.2e})  G3 {}  G4 {:.2e} (tol {:.2e})  eps^2 {:.3e} {:.3e} {:.3e}",
             jb.id, jb.p, jb.pin_name, if g1_ok { "ok" } else { "FAIL" }, s_bad, s_width, g2_viol, g2_abs, if g3_ok { "ok" } else { "FAIL" }, g4, g4_tol, eps_sq[0], eps_sq[1], eps_sq[2]
         );
-        // ---- tests (only when the guards allow; otherwise rows are still written for the record)
+        // ---- tests (rows are written even when a guard failed; the process then exits with status 3)
         let dg = Iv::pt(eps_sq[0]);
         let d1 = Iv::pt(eps_sq[1]);
         let d2 = Iv::pt(eps_sq[2]);
@@ -392,67 +567,155 @@ fn reduce(args: &[String]) {
         let j1u = shifted(&j1, true);
         let j2l = shifted(&j2, false);
         let guv = point_mat(&gu);
-        // hyperplane normal nu = G_U c_t
-        let nu = mv(&guv, ct, NS);
-        let nu_c: Vec<f64> = nu.iter().map(|x| x.mid()).collect();
-        let mut rho2 = Iv::zero();
-        for i in 0..NS {
-            let r = Iv::pt(nu[i].hi).sub(Iv::pt(nu_c[i])).hi.max(Iv::pt(nu_c[i]).sub(Iv::pt(nu[i].lo)).hi);
-            rho2 = rho2.add(Iv::pt(r).mul(Iv::pt(r)));
-        }
-        let rho2 = rho2.hi;
-        let nn: f64 = nu_c.iter().map(|x| x * x).sum();
-        let mu = if nn > 0.0 { 2f64.powi(30) / nn } else { 0.0 };
-        let mut nnt = vec![Iv::zero(); NS * NS];
-        for i in 0..NS {
-            for j in 0..NS {
-                nnt[i * NS + j] = Iv::pt(mu).mul(Iv::pt(nu_c[i])).mul(Iv::pt(nu_c[j]));
-            }
-        }
-        let shift_pen = Iv::pt(mu).mul(Iv::pt(rho2)).hi;
+        check_range(&guv, "G_U");
+        check_range(&point_mat(&j1u), "J_1U");
+        check_range(&point_mat(&j2l), "J_2L");
         // every test below is a positive-definiteness question, invariant under a positive scalar:
         // divide by the (0,0) entry of G_U (positive) to keep the integer floor well scaled.
         assert!(gu[0] > 0.0);
         let inv = Iv::pt(1.0).div(Iv::pt(gu[0]));
-        // matrices C J C and A2 J2L A2 with the exact S and C as intervals
+        // directions of the centered test (registration A1.4): primary nu = G_U c_t, secondary m = G c_t
+        let nu_vec = mv(&guv, ct, NS);
+        let dir_gu = nu_data(&nu_vec);
+        let dir_m = nu_data(&m_vec);
+        // matrices C J C and A2 J A2 with the exact S and C as intervals; exchanged variants for G7
         let cd = &ch.c_diag;
-        let mut cj1c = zeros(NS);
-        for i in 0..NS {
-            for j in 0..NS {
-                cj1c[i * NS + j] = cd[i].mul(Iv::pt(j1u[i * NS + j])).mul(cd[j]);
-            }
-        }
         let a2 = &ch.a[2];
-        let a2j2a2 = mm(&mm(a2, &point_mat(&j2l), NS), a2, NS);
-        let mut rowtxt = vec![];
-        for (qn, qd, qlab) in Q0S {
-            let q0 = Iv::ratio(qn, qd);
+        let cjc = |jm: &[f64]| -> Vec<Iv> {
+            let mut o = zeros(NS);
+            for i in 0..NS {
+                for j in 0..NS {
+                    o[i * NS + j] = cd[i].mul(Iv::pt(jm[i * NS + j])).mul(cd[j]);
+                }
+            }
+            o
+        };
+        let ajaj = |jm: &[f64]| -> Vec<Iv> { mm(&mm(a2, &point_mat(jm), NS), a2, NS) };
+        let cj1c = cjc(&j1u);
+        let a2j2a2 = ajaj(&j2l);
+        let cj2c = cjc(&j2l);
+        let a2j1a2 = ajaj(&j1u);
+        check_range(&cj1c, "C J1 C");
+        check_range(&a2j2a2, "A2 J2 A2");
+        // G7: null identity on the matrices actually used in the assembly, and the exchanged products
+        let ghc7 = mv(&gh, ct, NS);
+        let defect = |mat: &Vec<Iv>| -> f64 {
+            let v = mv(mat, &ghc7, NS);
+            let mut d: f64 = 0.0;
+            for i in 0..NS {
+                d = d.max(v[i].mul(jb.z).sub(ct[i]).mag());
+            }
+            d / max_mag(ct)
+        };
+        let def1 = defect(&cj1c);
+        let def2 = defect(&a2j2a2);
+        let defx1 = defect(&cj2c);
+        let defx2 = defect(&a2j1a2);
+        let tol7_1 = 20.0 * (eps_sq[0] + eps_sq[1]) + 1e-9;
+        let tol7_2 = 20.0 * (eps_sq[0] + eps_sq[2]) + 1e-9;
+        let mut g7_ok = def1 <= tol7_1 && def2 <= tol7_2;
+        if beta.0 != 0 {
+            g7_ok &= defx1 >= 100.0 * tol7_1 && defx2 >= 100.0 * tol7_2;
+        }
+        eprintln!("        G7 {} def1 {:.2e} def2 {:.2e} exchanged {:.2e} {:.2e}", if g7_ok { "ok" } else { "FAIL" }, def1, def2, defx1, defx2);
+        if !g7_ok {
+            all_guards_ok = false;
+        }
+        let build_neg_gbg = |q0: Iv| -> Vec<Iv> {
             let coef_a = Iv::pt(1.0).add(q0).div(Iv::pt(1.0).sub(d1));
             let coef_b = Iv::pt(1.0).div(Iv::pt(1.0).add(d2));
             let bu = scaled(&add_m(&scaled(&cj1c, coef_a), &scaled(&a2j2a2, coef_b.neg())), jb.z);
             let gbg = mm(&mm(&guv, &bu, NS), &guv, NS);
-            let neg_gbg: Vec<Iv> = gbg.iter().map(|x| x.neg()).collect();
-            let mut full_eta = "UNRES";
-            let mut cen_eta = "UNRES";
-            if pos_ok {
-                for (en, ed, elab) in ETAS {
-                    let qcoef = q0.add(Iv::ratio(en, ed)).mul(Iv::pt(1.0).sub(dg));
-                    let q = add_m(&neg_gbg, &scaled(&guv, qcoef));
-                    if pd_certify(&scaled(&q, inv), 0.0) {
-                        full_eta = elab;
-                    } else {
-                        break;
-                    }
+            check_range(&gbg, "G B G");
+            gbg.iter().map(|x| x.neg()).collect()
+        };
+        let cert = |neg_gbg: &Vec<Iv>, q0: Iv, eta: Iv, dir: Option<&(Vec<Iv>, f64)>| -> bool {
+            let qcoef = q0.add(eta).mul(Iv::pt(1.0).sub(dg));
+            let mut q = add_m(neg_gbg, &scaled(&guv, qcoef));
+            let mut shift = 0.0;
+            if let Some((nnt, sp)) = dir {
+                q = add_m(&q, nnt);
+                shift = Iv::pt(*sp).mul(inv).hi;
+            }
+            pd_certify(&scaled(&q, inv), shift)
+        };
+        let ladder = |neg_gbg: &Vec<Iv>, q0: Iv, dir: Option<&(Vec<Iv>, f64)>| -> &'static str {
+            let mut best = "UNRES";
+            for (en, ed, elab) in ETAS {
+                if cert(neg_gbg, q0, Iv::ratio(en, ed), dir) {
+                    best = elab;
+                } else {
+                    break;
                 }
-                for (en, ed, elab) in ETAS {
-                    let qcoef = q0.add(Iv::ratio(en, ed)).mul(Iv::pt(1.0).sub(dg));
-                    let q = add_m(&add_m(&neg_gbg, &scaled(&guv, qcoef)), &nnt);
-                    if pd_certify(&scaled(&q, inv), Iv::pt(shift_pen).mul(inv).hi) {
-                        cen_eta = elab;
-                    } else {
-                        break;
-                    }
+            }
+            best
+        };
+        // ---- failing controls (registration A1.2): uncertified double-precision centered threshold q_c
+        let gc = mid_rad_sym(&gh).0;
+        let j1c = mid_rad_sym(&j1).0;
+        let j2c = mid_rad_sym(&j2).0;
+        let cdf: Vec<f64> = cd.iter().map(|x| x.mid()).collect();
+        let a2f: Vec<f64> = a2.iter().map(|x| x.mid()).collect();
+        let basis = null_basis(&nu_vec.iter().map(|x| x.mid()).collect::<Vec<f64>>());
+        let lam = |q0: f64| float_lambda(q0, &gc, &j1c, &j2c, &cdf, &a2f, jb.z.mid(), eps_sq[0], eps_sq[1], eps_sq[2], &basis);
+        let mut ctl = String::new();
+        let qc: f64;
+        if lam(1e-12) >= 0.0 {
+            qc = 0.0;
+            ctl.push_str("qc=0 (centered form nonnegative down to 1e-12)");
+        } else if lam(0.5) < 0.0 {
+            qc = f64::NAN;
+            ctl.push_str("qc>1/2");
+        } else {
+            let (mut lo, mut hi) = (1e-12f64, 0.5f64);
+            for _ in 0..70 {
+                let mid = (lo * hi).sqrt();
+                if lam(mid) >= 0.0 {
+                    hi = mid;
+                } else {
+                    lo = mid;
                 }
+            }
+            qc = hi;
+            ctl.push_str(&format!("qc={:.4e}", qc));
+        }
+        if qc.is_finite() && qc >= 1e-7 {
+            let (qh, ql) = (2.0 * qc, 0.5 * qc);
+            let hi_ok = cert(&build_neg_gbg(Iv::pt(qh)), Iv::pt(qh), Iv::zero(), Some(&dir_gu));
+            let lo_ok = cert(&build_neg_gbg(Iv::pt(ql)), Iv::pt(ql), Iv::zero(), Some(&dir_gu));
+            let (lh, ll) = (lam(qh), lam(ql));
+            ctl.push_str(&format!(" cert@2qc={} (float lam {:.2e}) cert@qc/2={} (float lam {:.2e})", if hi_ok { "PASS" } else { "FAIL" }, lh, if lo_ok { "PASS" } else { "FAIL" }, ll));
+            if lo_ok && ll < 0.0 {
+                eprintln!("CONTROL FAILURE: certified pass below the float threshold, job {}", jb.id);
+                std::process::exit(5);
+            }
+            if !hi_ok && lh > 1e-6 * qh {
+                ctl.push_str(" [control above threshold unresolved]");
+            }
+        } else if qc == 0.0 {
+            // Haar-like: the must-fail case is eta = -1 at q0 = 1/2
+            let q0 = Iv::ratio(1, 2);
+            let r = cert(&build_neg_gbg(q0), q0, Iv::pt(-1.0), Some(&dir_gu));
+            ctl.push_str(&format!(" cert(q0=1/2,eta=-1)={}", if r { "PASS" } else { "FAIL" }));
+            if r {
+                eprintln!("CONTROL FAILURE: certified pass of a must-fail case, job {}", jb.id);
+                std::process::exit(5);
+            }
+        } else {
+            ctl.push_str(" control pair unavailable");
+        }
+        eprintln!("        control: {}", ctl);
+        let mut rowtxt = vec![];
+        for (qn, qd, qlab) in Q0S {
+            let q0 = Iv::ratio(qn, qd);
+            let neg_gbg = build_neg_gbg(q0);
+            let full_eta = ladder(&neg_gbg, q0, None);
+            let cen_eta = ladder(&neg_gbg, q0, Some(&dir_gu));
+            let cen_m_eta = ladder(&neg_gbg, q0, Some(&dir_m));
+            // must-fail control at every row
+            if cert(&neg_gbg, q0, q0.mul(Iv::pt(-2.0)), Some(&dir_gu)) {
+                eprintln!("CONTROL FAILURE: certified centered pass at eta = -2 q0, job {} q0 {}", jb.id, qlab);
+                std::process::exit(5);
             }
             // formula floor of N35Cr C2 for information
             let floor = (Iv::pt(1.0).add(q0).div(Iv::pt(1.0).sub(d1)).sub(Iv::pt(1.0).div(Iv::pt(1.0).add(d2)))).div(Iv::pt(1.0).sub(dg)).sub(q0);
@@ -461,10 +724,10 @@ fn reduce(args: &[String]) {
             let hb = h_budget(beta, jb.p);
             let hmatch = hb == nb.h;
             rowtxt.push(format!(
-                "{},{},{},{},{},{},{},{},{},{},{},{},{:.3e},{:.2e},{:.2e},{:.2e},{},{:.2e},{:.2e},{},{},{}{}",
+                "{},{},{},{},{},{},{},{},{},{},{},{},{},{:.3e},{:.2e},{:.2e},{:.2e},{},{:.2e},{:.2e},{},{},{}{},{:.2e},{:.2e},{:.2e},{:.2e},\"{}\"",
                 blabel, jb.p, jb.pin_name, qlab, ceil12(eps_sq[0]), ceil12(eps_sq[1]), ceil12(eps_sq[2]), nb.dg, nb.d1, nb.d2,
-                full_eta, cen_eta, floor.hi, s_width, g2_viol, g2_abs, if g3_ok { "ok" } else { "FAIL" }, g4, g4_tol, hb, nb.h,
-                if pos_ok { "ok" } else { "UNRESOLVED" }, if hmatch { "" } else { " H-MISMATCH" }
+                full_eta, cen_eta, cen_m_eta, floor.hi, s_width, g2_viol, g2_abs, if g3_ok { "ok" } else { "FAIL" }, g4, g4_tol, hb, nb.h,
+                "ok", if hmatch { "" } else { " H-MISMATCH" }, def1, def2, defx1, defx2, ctl
             ));
         }
         for r in rowtxt {

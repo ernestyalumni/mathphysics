@@ -15,6 +15,27 @@ pub fn beta_label(b: (i128, i128)) -> String {
     if b.0 == 0 { "0".to_string() } else if b.1 == 1 { format!("{}", b.0) } else { format!("{}/{}", b.0, b.1) }
 }
 
+/// Precondition failure of the interval layer (registration A1.3): abort with exit status 4.
+pub fn abort_pre(msg: &str) -> ! {
+    eprintln!("PRECONDITION VIOLATED: {}", msg);
+    std::process::exit(4);
+}
+
+/// Every endpoint finite, lo <= hi, and no nonzero entry so small that a directed product could
+/// underflow (the layer of N36b is exact only without underflow): magnitude at least 1e-250.
+pub fn check_range(v: &[Iv], what: &str) {
+    for (k, x) in v.iter().enumerate() {
+        if !(x.lo.is_finite() && x.hi.is_finite()) || x.lo > x.hi {
+            abort_pre(&format!("{}: entry {} is not a finite interval ({:e}, {:e})", what, k, x.lo, x.hi));
+        }
+        for e in [x.lo, x.hi] {
+            if e != 0.0 && e.abs() < 1e-250 {
+                abort_pre(&format!("{}: entry {} has magnitude {:e} below 1e-250 (underflow risk)", what, k, e));
+            }
+        }
+    }
+}
+
 pub fn parse_rat(s: &str) -> Rat {
     let s = s.trim();
     let (n, d) = match s.split_once('/') {
@@ -266,8 +287,11 @@ pub fn build_chain(bs: &Basis, gram: &HashMap<String, Vec<Rat>>, beta: (i128, i1
         a1m[i * NS + i] = c[i];
     }
     a.push(a1m);
+    check_range(&s, "S");
+    check_range(&c, "C");
     for l in 2..=18 {
         let next = mm(&a[l - 1], &sc, NS);
+        check_range(&next, &format!("A_{}", l));
         a.push(next);
     }
     Chain { beta, s, c_diag: c, a }
@@ -297,7 +321,9 @@ pub fn make_job(id: usize, bs: &Basis, ch: &Chain, p: usize, t: usize, name: &st
     let mut c: Vec<Vec<Iv>> = vec![vec![]];
     for l in 1..=p {
         let v = mv(&ch.a[l], &fb, NS);
-        c.push(v.iter().map(|y| hb.mul(*y)).collect());
+        let cl: Vec<Iv> = v.iter().map(|y| hb.mul(*y)).collect();
+        check_range(&cl, &format!("c_{}", l));
+        c.push(cl);
     }
     let z = hb.mul(dot(&fb, &c[p]));
     assert!(z.lo > 0.0);
