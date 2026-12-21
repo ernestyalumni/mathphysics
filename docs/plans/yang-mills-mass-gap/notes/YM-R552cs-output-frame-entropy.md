@@ -147,7 +147,10 @@ by the same gauge invariance, since this transformation itself fixes
 all earlier probe coordinates and both fixed slices. The likelihood
 score in the current slice is invariant under these rotations, also
 by the conditional-law identity. The coordinatewise change of
-variables preserves the conditional informations in (6)–(7).
+variables preserves the full loss in (6) and the conditioned
+local forms \(W_i^T(S)\). The unconditioned local term \(W_i^Y(S)\)
+in (7) is in the original raw variables and need not be invariant
+when the outgoing frame is subsequently forgotten.
 This argument is specific to one free endpoint of the connectors.
 It does not assert independence for a product of connectors between
 two fixed endpoints of a longer slab. It does not extend (6) to
@@ -372,8 +375,8 @@ There is a deterministic calibration of (10) when the past integrated
 out is itself restricted to a short common chart. Consider temporal
 connectors fixed to identities in a common transport frame on a slab
 of \(h\) fine steps ending at a known fixed output. At each spatial link use
-the same hemisphere reference for all time layers, with chart
-coordinates \(z,w\). The temporal Wilson chord is exactly
+the fixed output link itself as the hemisphere reference for all time
+layers, with chart coordinates \(z,w\). The temporal Wilson chord is exactly
 \[
  F(z,w)=1-s_zs_w-z\cdot w.
 \]
