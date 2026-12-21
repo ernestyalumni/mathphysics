@@ -1191,9 +1191,14 @@ fn rclass(iv: (f64, f64)) -> char {
     }
 }
 
-fn decide(path: &str) {
-    let m = parse_cases(path);
-    println!("DECISION RULE (registration Section 4) applied to {}", "the grid output file");
+fn decide(paths: &[String]) {
+    let mut m: std::collections::HashMap<Key, Rec> = std::collections::HashMap::new();
+    for p in paths {
+        for (k, v) in parse_cases(p) {
+            m.insert(k, v);
+        }
+    }
+    println!("DECISION RULE (registration Section 4) applied to {} output file(s)", paths.len());
     // sequences: h/n label -> list of variants, each (h4, h6, h8)
     let seqs: Vec<(&str, Vec<(usize, usize, usize)>)> = vec![("1/2", vec![(2, 3, 4)]), ("3/4", vec![(3, 4, 6), (3, 5, 6)])];
     let mut cell_status: Vec<(String, i64, String)> = Vec::new();
@@ -1298,13 +1303,12 @@ fn decide(path: &str) {
             }
             let cap = 32.0 / 21.0 - 2.0 / 3.0 - 16.0 * p3.dlo - 6.0 * p4.dlo;
             let req = 7.0 / 16.0 + 10.5 * p3.dhi + 63.0 / 16.0 * p4.dhi;
-            let mut line = format!("  n={} h={} ml={}: d3 [{:.5},{:.5}] d4 [{:.5},{:.5}] required g4 > {:.4} (certified), Lambda_cap {:.4}", n, h, ml, p3.dlo, p3.dhi, p4.dlo, p4.dhi, req, cap);
-            if let Some(c4) = m.get(&("C4".to_string(), n, h, ml)) {
-                if c4.ok {
-                    let lam_lb = 32.0 / 21.0 * c4.glb - 2.0 / 3.0 - 16.0 * p3.dhi - 6.0 * p4.dhi;
-                    let lam_ub = 32.0 / 21.0 * c4.gub - 2.0 / 3.0 - 16.0 * p3.dlo - 6.0 * p4.dlo;
-                    line.push_str(&format!("; g4 [{:.6},{:.6}] Lambda_lb {:.4} Lambda_ub {:.4} -> {}", c4.glb, c4.gub, lam_lb, lam_ub, if lam_lb > 0.0 { "PASS (certified)" } else if lam_ub <= 0.0 { "FAIL (certified)" } else { "undetermined" }));
-                }
+            let mut line = format!("  n={} h={} ml={} (mu=ml/n={:.2}): d3 [{:.5},{:.5}] d4 [{:.5},{:.5}] required g4 > {:.4} (certified), Lambda_cap {:.4}", n, h, ml, ml as f64 / n as f64, p3.dlo, p3.dhi, p4.dlo, p4.dhi, req, cap);
+            // a g_4 record that is MEMORY-LIMIT counts as absent (fix made after the E1 run: the first version printed nothing for it)
+            if let Some(c4) = m.get(&("C4".to_string(), n, h, ml)).filter(|c| c.ok) {
+                let lam_lb = 32.0 / 21.0 * c4.glb - 2.0 / 3.0 - 16.0 * p3.dhi - 6.0 * p4.dhi;
+                let lam_ub = 32.0 / 21.0 * c4.gub - 2.0 / 3.0 - 16.0 * p3.dlo - 6.0 * p4.dlo;
+                line.push_str(&format!("; g4 [{:.6},{:.6}] Lambda_lb {:.4} Lambda_ub {:.4} -> {}", c4.glb, c4.gub, lam_lb, lam_ub, if lam_lb > 0.0 { "PASS (certified)" } else if lam_ub <= 0.0 { "FAIL (certified)" } else { "undetermined" }));
             } else if cap <= 0.0 {
                 line.push_str(" -> FAIL for every g_4 <= 1 (certified)");
             }
@@ -1429,13 +1433,23 @@ fn main() {
             }
         }
         "--decide" => {
-            decide(&args[2]);
+            decide(&args[2..]);
         }
         "--e2" => {
             // addendum 2: finer meshes for the pair gates at h/n = 1/2
             for &n in &[10usize, 12, 14, 16] {
                 for &cls in &[3usize, 4] {
                     for &ml in &[0.0f64, 4.0, 8.0, 16.0] {
+                        run_pair(n, n / 2, cls, ml, &opts);
+                    }
+                }
+            }
+        }
+        "--e3" => {
+            // addendum 3: larger m l
+            for &n in &[4usize, 6, 8, 10, 12, 14] {
+                for &cls in &[3usize, 4] {
+                    for &ml in &[32.0f64, 64.0] {
                         run_pair(n, n / 2, cls, ml, &opts);
                     }
                 }
