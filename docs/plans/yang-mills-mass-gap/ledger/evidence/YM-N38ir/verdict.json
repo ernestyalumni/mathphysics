@@ -1,0 +1,82 @@
+{
+  "complete_cover": false,
+  "counts": {
+    "cover_processed": 3750,
+    "cover_raw_terms": 7956,
+    "cover_reduced_terms": 3132,
+    "depth_stop_nonempty": false,
+    "exterior_failed": 0,
+    "exterior_listed": 0,
+    "exterior_verified": 0,
+    "feature_terms": 1838,
+    "gram_rows": 1128,
+    "passed_failed": 0,
+    "passed_listed": 891,
+    "passed_verified": 891,
+    "pending_nonempty": true,
+    "raw_terms": 7956,
+    "reduced_terms": 3132,
+    "states": 47
+  },
+  "cover_status_field": "UNRESOLVED",
+  "coverage": {
+    "0": {
+      "leaves": 136,
+      "partition_complete": true,
+      "reason": ""
+    },
+    "1": {
+      "leaves": 505,
+      "partition_complete": true,
+      "reason": ""
+    },
+    "2": {
+      "leaves": 316,
+      "partition_complete": true,
+      "reason": ""
+    },
+    "3": {
+      "leaves": 522,
+      "partition_complete": true,
+      "reason": ""
+    },
+    "4": {
+      "leaves": 233,
+      "partition_complete": true,
+      "reason": ""
+    },
+    "5": {
+      "leaves": 385,
+      "partition_complete": true,
+      "reason": ""
+    },
+    "6": {
+      "leaves": 326,
+      "partition_complete": true,
+      "reason": ""
+    },
+    "7": {
+      "leaves": 444,
+      "partition_complete": true,
+      "reason": ""
+    }
+  },
+  "depth_stop_schema": "list",
+  "digests": {
+    "cover.json": "401ef88589fd60b606fb1a1070505977b69ea243f9cdc470234ad83835047408",
+    "features.csv": "213c0bffcc16d64634324f3ea9b9c10df45814afd8ce8f829f115d4819138684",
+    "gram.csv": "8d0b5a13d9b213cce2da7e6bfc958ede56ca4b5c885e7117315bf802a10cf90f",
+    "states.csv": "eabd3fbfe65bfcadfc9ee0724e3856971bdbe808c30c19565a607894ada637d7"
+  },
+  "global_claim": false,
+  "issues": [],
+  "leaf_failures": [],
+  "mask_convention": "bit_set_negative_lsb_q1",
+  "min_u_minus_4d_scaled": 830116882094928097167659,
+  "min_verified_bound_decimal_floor": "0.041526937046668155086677",
+  "min_verified_bound_dyadic": "50202986405228407654450/2^80",
+  "min_verified_bound_scaled": 50202986405228407654450,
+  "note": "incomplete cover; known leaves checked; no global claim",
+  "pending_schema": "list",
+  "verdict": "PARTIAL"
+}

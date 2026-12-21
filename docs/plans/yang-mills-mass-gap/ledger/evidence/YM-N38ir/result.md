@@ -1,0 +1,5 @@
+# Independent verification of the partial isotropic corner cover
+
+The independent arithmetic evaluates the signed polynomial using a separate expansion, sphere reduction and directed dyadic enclosure. The implementation was frozen before the primary run. The fixed checkpoint contains 891 accepted leaves and 1,976 pending subtrees after its registered time limit. All 891 accepted leaves passed independently. The trie partitions all eight charts without overlap or omissions when pending subtrees are included. The minimum directed lower bound on the verified leaves is 50202986405228407654450/2^80. Input digests and the exact counts are in verdict.json.
+
+The result is partial. In particular it establishes no uniform sign for the complete corner, no isotropic conditional angle bound, no spatial gluing estimate and no continuum mass gap. The independent model wrote the mathematical evaluator. Codex corrected interface and acceptance logic before seeing any primary output, as recorded in registration.md.
