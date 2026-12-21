@@ -1,0 +1,18 @@
+V1 n=4 layers=0.248543757766 full=0.248543757766 |A|=32 |B|=32 PASS
+V2 e=(1,0) n=4 sigma=0.258730364999 exact=0.258730364999 limit=0.346244834098 PASS
+V2 e=(1,0) n=8 sigma=0.294612218376 exact=0.294612218376 limit=0.346244834098 PASS
+V2 e=(1,0) n=16 sigma=0.317971531405 exact=0.317971531405 limit=0.346244834098 PASS
+V2 e=(1,0) n=32 sigma=0.331418459124 exact=0.331418459124 limit=0.346244834098 PASS
+V2 e=(1,0) n=64 sigma=0.338648706449 exact=0.338648706449 limit=0.346244834098 PASS
+MAIN e=(1,1) ml=0 n=4 sigma=0.248543757766 half_minus_sigma=0.251456242234 b=3.534198 seconds=0.0
+MAIN e=(1,1) ml=0 n=8 sigma=0.298724837595 half_minus_sigma=0.201275162405 b=3.420330 seconds=0.0
+MAIN e=(1,1) ml=0 n=16 sigma=0.340128610811 half_minus_sigma=0.159871389189 b=3.398395 seconds=0.0
+MAIN e=(1,1) ml=0 n=32 sigma=0.371743375613 half_minus_sigma=0.128256624387 b=3.423957 seconds=0.1
+MAIN e=(1,1) ml=0 n=64 sigma=0.395349063900 half_minus_sigma=0.104650936100 b=3.468371 seconds=1.3
+MAIN e=(1,1) ml=0 n=128 sigma=0.413078365036 half_minus_sigma=0.086921634964 b=3.517013 seconds=18.3
+MAIN e=(1,1) ml=4 n=4 sigma=0.081211919905 half_minus_sigma=0.418788080095 b=2.426493 seconds=0.0
+MAIN e=(1,1) ml=4 n=8 sigma=0.147677927370 half_minus_sigma=0.352322072630 b=2.077461 seconds=0.0
+MAIN e=(1,1) ml=4 n=16 sigma=0.212674928612 half_minus_sigma=0.287325071388 b=1.830539 seconds=0.0
+MAIN e=(1,1) ml=4 n=32 sigma=0.266922275497 half_minus_sigma=0.233077724503 b=1.645070 seconds=0.1
+MAIN e=(1,1) ml=4 n=64 sigma=0.309846169624 half_minus_sigma=0.190153830376 b=1.499433 seconds=1.3
+MAIN e=(1,1) ml=4 n=128 sigma=0.343359744997 half_minus_sigma=0.156640255003 b=1.382275 seconds=18.5
