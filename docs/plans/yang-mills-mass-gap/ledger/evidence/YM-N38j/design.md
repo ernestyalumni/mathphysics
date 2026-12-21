@@ -57,3 +57,30 @@ traversal separately before launching):
   in the same registration.
 
 No code generated and no data measured in this paper-only stage.
+
+## Stage A source freeze
+
+Primary exact symbolic conversion source `convert.py` was frozen
+at 91340c3e4. Command:
+
+    python3 -B convert.py N38E_DIRECTORY OUTPUT_CSV
+
+Output header (preserve leading-zero Cartesian source labels by
+reading them as strings):
+
+    state,a1,a2,a3,g11,g12,g13,g22,g23,g33,T,coefficient
+
+The ten invariant exponent fields are nonnegative integers in
+that order; T's exponent is at most one. The coefficient field
+is a canonical exact rational string. Keys are sorted by state
+and then exponent tuple, with no duplicates. The determinant
+orientation is the ordinary determinant with rows equal to
+w1,w2,w3 in the three retained spatial quaternion coordinates.
+Every dictionary is exactly re-expanded before any output is
+written. The independent checker may verify these dictionaries
+directly using different polynomial arithmetic and need not
+reproduce the pivot solver or its choice of generators.
+One niced CPU, address-space cap 256 MiB, wall cap 60 seconds.
+Use a fresh resource sample and record the claim/release.
+The original input digests remain pinned. No Stage A run
+or Stage B code was performed at this freeze.
