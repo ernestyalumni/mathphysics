@@ -16,11 +16,13 @@ import product_simplex_bernstein as psb
 CONVERSION_SHA = "e90b64c570e147c21da1aa6a1bceec5dd0b9d2498dc75b22b0fde9df179f549c"
 KERNEL_SHA = "defa70aa4118b933eae93d4f948f9b52128abfdbba09692aac4c07d42642b9d2"
 MOMENTS = ("M", "Z", "U", "V", "U0", "V0")
-TARGETS = ("e0", "e", "u", "w0", "w")
+BASE_TARGETS = ("e0", "e", "u", "w0", "w")
+TARGETS = (*BASE_TARGETS, "ell", "S")
 BUDGETS = {
-    "hybrid": dict(zip(TARGETS, map(F, (".03", ".04", ".06", ".025", ".22")))),
-    "N38k": dict(zip(TARGETS, map(F, (".045", ".09", ".05", ".07", ".22")))),
-    "relaxed": dict(zip(TARGETS, map(F, (".04", ".06", ".07", ".04", ".24")))),
+    "combined": dict(zip(("u", "ell", "S"), map(F, (".074", ".245", ".171")))),
+    "hybrid": dict(zip(BASE_TARGETS, map(F, (".03", ".04", ".06", ".025", ".22")))),
+    "N38k": dict(zip(BASE_TARGETS, map(F, (".045", ".09", ".05", ".07", ".22")))),
+    "relaxed": dict(zip(BASE_TARGETS, map(F, (".04", ".06", ".07", ".04", ".24")))),
 }
 FOURIER_HEADER = ("j1", "j2", "j3", "R1", "R2", "R3", "moment",
                   "re_num", "re_den", "im_num", "im_den")
@@ -264,12 +266,33 @@ class ChartEvaluator:
     def signed(self, target, bound, point, upper=False):
         values, _ = self.moments(tuple(point))
         sign = EPS if upper else -EPS
-        M = values["M"]
-        if target in ("e0", "e", "u"):
-            raw = {"e0": "U0", "e": "U", "u": "Z"}[target]
-            return (1+bound)*(M+sign)**2 - values[raw]+sign
-        U, V = ("U0", "V0") if target == "w0" else ("U", "V")
-        return values[U]+values["Z"]-values[V]+3*sign-(1-bound)*(M-sign)**2
+        coefficient = mean_coefficient(target, bound)
+        raw_weights, charge = raw_spec(target)
+        shifted_mean = values["M"] + (sign if coefficient > 0 else -sign)
+        return (coefficient*shifted_mean**2
+                + sum(weight*values[m] for m, weight in raw_weights.items())
+                + charge*sign)
+
+
+def mean_coefficient(target, bound):
+    if target in ("w0", "w"):
+        return -(1-bound)
+    if target == "ell":
+        return bound
+    if target == "S":
+        return F(7,4)+bound
+    return 1+bound
+
+
+def raw_spec(target):
+    if target in ("e0", "e", "u"):
+        return {{"e0":"U0", "e":"U", "u":"Z"}[target]:F(-1)}, F(1)
+    if target == "ell":
+        return {"Z":F(1), "V":F(-3,5), "V0":F(-2,5)}, F(2)
+    if target == "S":
+        return {"Z":F(1), "U0":F(-7,4), "V0":F(-17,20), "V":F(-3,20)}, F(15,4)
+    U, V = ("U0", "V0") if target == "w0" else ("U", "V")
+    return {U:F(1), "Z":F(1), V:F(-1)}, F(3)
 
 
 def validate_chart(numerators, evaluator):
@@ -282,22 +305,21 @@ def validate_chart(numerators, evaluator):
 
 
 def target_b(numerators, scale, d4, eps_integer, target):
-    if target in ("e0", "e", "u"):
-        raw = {"e0": "U0", "e": "U", "u": "Z"}[target]
-        return combine((scale, numerators[raw]), (scale*eps_integer, d4))
-    U, V = ("U0", "V0") if target == "w0" else ("U", "V")
-    return combine((scale, numerators[U]), (scale, numerators["Z"]), (-scale, numerators[V]),
-                   (-3*scale*eps_integer, d4))
+    raw_weights, charge = raw_spec(target)
+    local_scale = math.lcm(charge.denominator, *(x.denominator for x in raw_weights.values()))
+    terms = [(int(scale*local_scale*weight), numerators[m]) for m,weight in raw_weights.items()]
+    terms.append((-int(scale*eps_integer*local_scale*charge), d4))
+    return combine(*terms), local_scale
 
 
-def lower_controls(a, b, scale, target, bound):
+def lower_controls(a, b, scale, linear_scale, target, bound):
     require(a.degree == b.degree == DEGREE and a.scale == b.scale, "integer control scale")
-    n, d = bound.numerator, bound.denominator
-    if target in ("e0", "e", "u"):
-        values = tuple((d+n)*x-d*y for x, y in zip(a.values, b.values, strict=True))
-    else:
-        values = tuple(d*y-(d-n)*x for x, y in zip(a.values, b.values, strict=True))
-    return psb.Controls(DEGREE, values, a.scale*scale**2*d)
+    coefficient = mean_coefficient(target, bound)
+    den = math.lcm(linear_scale, coefficient.denominator)
+    a_factor = int(coefficient*den)
+    b_factor = den//linear_scale
+    values = tuple(a_factor*x+b_factor*y for x,y in zip(a.values,b.values,strict=True))
+    return psb.Controls(DEGREE,values,a.scale*scale**2*den)
 
 
 def root_index(indices):
@@ -419,10 +441,7 @@ def cover(record, controls, vertices, evaluator, path, max_nodes, max_depth):
 def required_moments(targets):
     names = {"M"}
     for target in targets:
-        if target in ("e0", "e", "u"):
-            names.add({"e0": "U0", "e": "U", "u": "Z"}[target])
-        else:
-            names.update(("Z", "U0", "V0") if target == "w0" else ("Z", "U", "V"))
+        names.update(raw_spec(target)[0])
     return tuple(m for m in MOMENTS if m in names)
 
 
@@ -430,9 +449,10 @@ def run(args):
     require(file_sha(Path(psb.__file__)) == KERNEL_SHA, "independent F3 kernel source seal")
     require(0 < args.max_nodes <= MAX_NODES and 0 <= args.max_depth <= MAX_DEPTH,
             "registered root limits")
-    budgets = tuple(b for b in BUDGETS if b in (args.budget or BUDGETS))
+    budgets = tuple(b for b in BUDGETS if b in (args.budget or ("hybrid","N38k","relaxed")))
     targets = tuple(t for t in TARGETS if t in args.target)
-    require(budgets and targets, "empty selection")
+    require(budgets and targets and all(t in BUDGETS[b] for b in budgets for t in targets),
+            "empty or incompatible allocation/target selection")
     chart = args.chart
     roots = tuple(psb.root_vertices())
     require(len(roots) == len(set(roots)) == 12, "product-simplex root count")
@@ -464,7 +484,7 @@ def run(args):
     eps_integer = int(EPS*scale)
     require(F(eps_integer, scale) == EPS, "rounding allowance integer")
     d2, d4 = denominator(2), denominator(4)
-    need_e = any(t in ("e0", "e", "u") for t in targets)
+    need_e = any(t not in ("w0","w") for t in targets)
     need_w = any(t in ("w0", "w") for t in targets)
     a_polys = {}
     if need_e:
@@ -480,11 +500,12 @@ def run(args):
             active = [b for b in budgets if manifest["statuses"][b][target] != "FAIL"]
             if not active:
                 continue
-            kind = "e" if target in ("e0", "e", "u") else "w"
-            b_control = psb.convert(b_polys[target], vertices, DEGREE)
+            kind = "w" if target in ("w0","w") else "e"
+            b_poly, linear_scale = b_polys[target]
+            b_control = psb.convert(b_poly, vertices, DEGREE)
             for budget in active:
                 key = budget, target, root
-                current = lower_controls(a_controls[kind], b_control, scale, target,
+                current = lower_controls(a_controls[kind], b_control, scale, linear_scale, target,
                                          BUDGETS[budget][target])
                 check_root(current, vertices, evaluator, target, BUDGETS[budget][target], root)
                 cover(records[key], current, vertices, evaluator, paths[key],
