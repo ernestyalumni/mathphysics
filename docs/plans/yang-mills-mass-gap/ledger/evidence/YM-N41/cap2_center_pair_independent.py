@@ -131,9 +131,9 @@ def add_entry(table,key,value):
         table.pop(key,None)
 
 
-def scan_arrays(root,mf,labels,pairs,tables):
+def scan_arrays(root,mf,labels,pairs,tables,compute_means=True):
     selected={k for pair in pairs for k in pair}
-    mean_values={key:F(0) for key in labels}
+    mean_values={key:F(0) for key in labels} if compute_means else {}
     data={kind:{key:{} for key in selected} for kind in ("H","PH")}
     den={kind:1 for kind in data}
     max_norm={kind:F(0) for kind in data}
@@ -170,7 +170,7 @@ def scan_arrays(root,mf,labels,pairs,tables):
                     n+=1
                     den[kind]=lcm(den[kind],value.denominator)
                     norm+=abs(value)
-                    if kind=="H":
+                    if kind=="H" and compute_means:
                         factor=prod(my.get(i,F(0)) for i in coords[:3])*mg.get(coords[3],F(0))
                         if factor:
                             mean_values[key]+=value*factor
@@ -319,6 +319,29 @@ def fraction_parts(x):
     return x.numerator,x.denominator,0,1
 
 
+def host_preflight(root,bundle,output):
+    """Pair-only exact arithmetic, deliberately no mean or pair evaluation."""
+    mf,labels,groups=center_layout(root)
+    tables=read_maps(bundle)
+    pairs=sample_keys(groups)
+    _,_,den,norm,counts=scan_arrays(root,mf,labels,(),tables,compute_means=False)
+    map_den,map_norm=map_norms(tables)
+    den.update(map_den)
+    norm.update(map_norm)
+    pre=preflight(den,norm)
+    pre.update({"F6_manifest_sha256":F6_SEAL,"E2c_manifest_sha256":E2C_SEAL,
+                "charge_support_counts":counts,
+                "sample_pairs_per_R":{str(R):sum(l[-2]==R for l,_ in pairs)
+                                      for R in range(0,13,2)},
+                "mean_rows":99,"sample_pair_rows":5*len(pairs)})
+    output.mkdir(exist_ok=False)
+    with (output/"preflight.json").open("x") as fp:
+        json.dump(pre,fp,indent=2,sort_keys=True)
+        fp.write("\n")
+    print(f"all raw/center charge checks, exact denominator and norm bounds; "
+          f"{len(pre['primes'])} pair-only primes; no mean/pair evaluations")
+
+
 def main(root,bundle,output):
     mf,labels,groups=center_layout(root)
     tables=read_maps(bundle)
@@ -359,6 +382,9 @@ def main(root,bundle,output):
 
 
 if __name__=="__main__":
-    if len(sys.argv)!=4:
-        sys.exit("usage: cap2_center_pair_independent.py F6_BUNDLE E2C_BUNDLE NEW_DIR")
-    main(*map(Path,sys.argv[1:]))
+    if len(sys.argv)==5 and sys.argv[1]=="preflight":
+        host_preflight(*map(Path,sys.argv[2:]))
+    elif len(sys.argv)==4:
+        main(*map(Path,sys.argv[1:]))
+    else:
+        sys.exit("usage: cap2_center_pair_independent.py [preflight] F6_BUNDLE E2C_BUNDLE NEW_DIR")
