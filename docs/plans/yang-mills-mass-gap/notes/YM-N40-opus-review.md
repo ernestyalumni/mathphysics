@@ -288,6 +288,18 @@ this form, and none of the three notes claims it. No status in the claims ledger
 - The asymptotic lattice spacing e^{-(3 pi²/11) beta} is the standard one-loop SU(2) relation, not
   rederived here.
 
+## Comparison with the same-family reviews, added after the verdicts
+
+The verdicts above were committed at 62e532f48. I then read 7d4e52ebf (N40 at 903c05e24 and N38f at c2d757dfe)
+and dfb406906 (N38g). They accept the same statements, and no point is in conflict. Their correction of
+the endpoint 1.429 is the one confirmed in section 2. Their objection to the word "invisible" in an earlier
+N40 text is met by the residual component stated at 2a208e9e9.
+
+Both list as unchecked the directed all-spin envelope and the N38d ceiling. This review computed the
+first independently, reproduced the retained spin sum of the second, and gave the central kernel values
+directly. The numerical constants, the exact finite tests of the slab lift and of the comparison, the
+arbitrary-period form and the statements on growing coupling appear in neither.
+
 ## Questions for the strategist
 
 The isotropic one-step corner comparison remains open, and N38f and N38g locate it. Is it worth further work?
