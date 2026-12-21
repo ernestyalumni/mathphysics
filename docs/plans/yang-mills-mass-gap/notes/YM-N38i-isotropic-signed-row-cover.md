@@ -281,3 +281,43 @@ the same threshold and spin-tail budget, but may yield many
 fewer signed terms than Cartesian interval arithmetic. No
 invariant dictionaries, sign, or cover data are acquired here.
 This is a separate future registration.
+
+## Primary acquisition, after the preregistration
+
+The design at 8b337baec and primary source at 46f7f1a87 preceded
+the only primary run. Another model-family verifier was frozen on
+its separate branch before acquisition, with its schema changes
+recorded by the coordinator. No primary source, polynomial threshold,
+fixture, chart or numerical tolerance changed. The command was
+
+    timeout 240 nice -n 19 python3 -B cover.py GRAM_CSV N38E_DIRECTORY COVER_JSON
+
+with a 512 MiB process address-space cap and one monitored desktop
+CPU. No GPU was used. The program reached the registered time cap,
+returned 124, and its last atomic checkpoint is archived as
+`ledger/evidence/YM-N38i/cover-primary.json` with log alongside.
+Its SHA-256 is
+`401ef88589fd60b606fb1a1070505977b69ea243f9cdc470234ad83835047408`.
+
+The exact directed Cartesian signed polynomial has 7956 terms;
+the sphere-reduced representation has 3132. The saved checkpoint
+records the following counts.
+
+| Processed nodes | Pass leaves | Exterior leaves | Depth stops | Pending subtrees |
+|---:|---:|---:|---:|---:|
+| 3750 | 891 | 0 | 0 | 1976 |
+
+The minimum recorded pass lower endpoint is the positive dyadic
+270600197495264555726 / 2^80. The checkpoint partitions all eight
+charts into the terminal leaves and pending subtrees according to
+the primary algorithm. The independent verifier must check that
+partition and each pass. The outcome is **UNRESOLVED** because 1976
+subtrees remain pending. The periodic checkpoint may precede the
+final attempted node, so the reported counts are those of the
+durable checkpoint only. No cap extension, resumed traversal or
+second grid was performed. All hardware was released.
+
+This partial certificate cannot establish the isotropic one-stride
+sign, regardless of the number of pass leaves. The signed polynomial
+form and the invariant-coordinate follow-up provide a more precise
+route to the missing uniform bound.
