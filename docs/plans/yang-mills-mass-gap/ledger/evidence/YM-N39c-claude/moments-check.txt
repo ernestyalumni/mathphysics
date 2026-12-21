@@ -1,0 +1,2 @@
+GPU moment table: 1365 exponent vectors, 0 failures, max interval width 1.2212453270876722e-15
+MOMENT CHECK PASSED

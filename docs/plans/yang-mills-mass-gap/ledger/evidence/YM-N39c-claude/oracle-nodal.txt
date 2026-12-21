@@ -1,0 +1,8 @@
+oracle job 0: 4512 of 4512 entries inside the GPU interval, 4512 inside widened by 1e-10 x abs sum, worst |oracle-mid|/abs 2.250e-14 (34 s)
+NODAL ORACLE AGREEMENT PASSED
+oracle job 0: 4512 of 4512 entries inside the GPU interval, 4512 inside widened by 1e-10 x abs sum, worst |oracle-mid|/abs 4.815e-15 (32 s)
+oracle job 17: 4512 of 4512 entries inside the GPU interval, 4512 inside widened by 1e-10 x abs sum, worst |oracle-mid|/abs 5.599e-15 (32 s)
+NODAL ORACLE AGREEMENT PASSED
+oracle job 12: 4512 of 4512 entries inside the GPU interval, 4512 inside widened by 1e-10 x abs sum, worst |oracle-mid|/abs 4.967e-15 (33 s)
+oracle job 17: 4512 of 4512 entries inside the GPU interval, 4512 inside widened by 1e-10 x abs sum, worst |oracle-mid|/abs 4.967e-15 (32 s)
+NODAL ORACLE AGREEMENT PASSED
