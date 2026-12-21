@@ -67,7 +67,7 @@ def tables(args):
         assert digest(getattr(args,name))==LOCKS[name],name
     fourier=tuple((*j,*colors)
         for j in product(range(3),repeat=3)
-        for colors in product(*(range(n+1) for n in j))
+        for colors in product(*(range(0,2*n+1,2) for n in j))
         if max(colors)<=sum(colors)-max(colors))
     monomials=tuple((*prefix,odd) for prefix in product(range(3),repeat=6)
                    for odd in (0,1) if allowable_monomial((*prefix,odd))<=2)
