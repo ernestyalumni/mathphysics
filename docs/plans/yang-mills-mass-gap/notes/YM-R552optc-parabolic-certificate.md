@@ -161,3 +161,17 @@ The proof only uses a single full-cube shape and its signed-weight variance form
 3. A finite-support adversary that passes g=1 at sides 6 through 12 would further raise the lower obstruction. Failure of a fixed-support search does not exclude a gapless adversary with larger support. The exact infimum may have no attained finite-support minimizer.
 
 The next mathematical target on the induced law is still a cutoff-uniform weak patch inequality and (P), with explicitly controlled defects. A Gaussian or product-law pass is a calibration, not evidence that the running Wilson law satisfies the gate.
+
+## 7. Exact arithmetic replay
+
+The primary checker was frozen at e6ff3a19354b6b632c9fea044e547db476d8deea before execution. An independent Kimi-family reducer was frozen at 345fafcf5 from generic definitions before data. Both exact rational replays returned success. The independent result is at 3d9f132e1 (YM-R552optcr). The primary output is `ledger/evidence/YM-R552optc/primary-output.tsv`.
+
+All 48 masses passed the nonnegativity check, and all distinct-sign Walsh identities, four adjacent orbits per R and 7,245 distinct far orbits passed. The independent and primary counts, minimum masses, minimum far slacks and thresholds agree exactly at every R. The primary minimum far slack occurs at absolute offset (0,0,0,2) in all three cases.
+
+| R | Far orbits | Minimum finite far slack | Threshold g |
+|---|---:|---|---|
+| 14 | 1815 | 60933/344750000 | 1689627433/1875781250 |
+| 15 | 2375 | 4097/56500000 | 321766031/400000000 |
+| 16 | 3055 | 7593/32125000 | 9624594231/13363360000 |
+
+The finite replay excludes the all-zero vector from its far checks. Beyond the autocorrelation support, |b_d|<=B<1 follows by positivity of the angular measure. The coefficient identity and passage from the weak variance inequality are paper arguments, separate from the arithmetic replay. No actual-law patch gate was computed. This replay checks the constants, not the physical infrared premise.
