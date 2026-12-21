@@ -102,5 +102,6 @@ table has 594 unique keys and 464616 bytes, SHA-256
 All four sealed files remain in the private evidence
 archive. Every expected key is present in order,
 and no data value is changed by concatenation. All
-machine claims released. Independent Cartesian raw
-comparison and separate rational solve pending.
+machine claims released. The PI subsequently verified exact byte-identical
+raw Cartesian agreement on all 594 fields before
+the separately registered coefficient solve.

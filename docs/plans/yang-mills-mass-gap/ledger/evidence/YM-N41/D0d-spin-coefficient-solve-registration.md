@@ -92,3 +92,23 @@ One niced CPU, 300 s wall, 512 MiB virtual memory
 cap, fresh sample and claim/release. Preserve any
 partial coefficient file, failing residual, or runtime
 stop. No retry without separate registration. No GPU.
+
+## Primary independent spin solve result
+
+All 594 raw spin and Cartesian fields were compared
+exactly and agreed byte-for-byte by the PI before
+authorizing this solve. The frozen source 3cbf83f85
+ran once, exit zero, 2.57 seconds, maximum RSS 18592 KiB,
+with 63 row-pivot exchanges. All 594 original matrix
+residuals, the 84 required mean-degree zeros,
+42 held-out D0c fields, and the exact symbolic
+orientation contrast passed. The sealed coefficient
+table contains the complete 594 fields, 372239 bytes,
+SHA-256
+
+    22fb865898ed7ff048330f9d6e633f2164d839ace9f491a9885dc09f9ebeaa53
+
+Its exact original remains in the private evidence
+archive. CPU released. Independent Cartesian coefficient
+comparison pending. No signed uniform chart enclosure
+or newly evaluated physical row is part of this solve.

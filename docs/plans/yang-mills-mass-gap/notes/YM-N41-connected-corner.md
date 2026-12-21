@@ -1387,12 +1387,18 @@ The sealed combined table hash is
 c795a885238ae02ad47e913808ecec318ea1ea1d46da1e0311150739027da154.
 The original per-batch hash, runtime and receipt are in
 the evaluation registration. All resources released.
-The separately frozen rational row-pivot solver
-3cbf83f85 awaits exact Cartesian raw agreement before
-acquisition. It will verify all 594 interpolation
-residuals, mean degree, prior D0c held-out fixture
-values and signed orientation control. A uniform chart
-enclosure remains a separate subsequent stage.
+The PI compared all 594 exact spin and Cartesian raw
+fields byte-for-byte before authorizing the independent
+rational row-pivot coefficient solver 3cbf83f85.
+That solve passed 594/594 matrix residuals, all 84 mean
+degree zeros, all 42 prior D0c full-rim fixture values,
+and the signed orientation contrast. Exit zero in
+2.57 seconds, peak RSS 18592 KiB. Its complete sealed
+594-coefficient table hash is
+22fb865898ed7ff048330f9d6e633f2164d839ace9f491a9885dc09f9ebeaa53.
+The independent Cartesian coefficient comparison is
+pending. A uniform chart enclosure remains a separate
+subsequent stage.
 
 ## Stage E1a sparse irreducible H and compact color projection
 
