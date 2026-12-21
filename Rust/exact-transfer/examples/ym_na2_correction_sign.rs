@@ -14,6 +14,9 @@
 use std::collections::HashMap;
 use std::f64::consts::PI;
 
+#[path = "ym_na2/cluster.rs"]
+mod cluster;
+
 // ---------------------------------------------------------------- packed symmetric matrices
 
 struct Packed {
@@ -882,12 +885,13 @@ struct PinSum {
     quartic: f64,
     second: f64,
     mixing: f64,
+    norm: f64, // - lambda_1 B_1 of degenerate perturbation theory
     tau: Vec<Vec<f64>>, // one row per background: tau_12, tau_13, tau_23 on the top space
 }
 
 impl PinSum {
     fn total(&self) -> f64 {
-        self.quartic + self.second + self.mixing
+        self.quartic + self.second + self.mixing + self.norm
     }
 }
 
@@ -911,6 +915,7 @@ fn pin_average(
     let mut gp = vec![[[0.0; 4]; 4]; np];
     let mut second = [0.0; 3];
     let mut mix = 0.0;
+    let mut norm = 0.0;
     let mut tau = Vec::new();
     let quad_side = |z: &[f64], lab: u8| -> f64 {
         // z^T P_S z
@@ -971,6 +976,13 @@ fn pin_average(
             }
         }
         mix += 2.0 * s;
+        for j in (0..c.mult).filter(|&j| j != top) {
+            let tuj = t.mul(&c.ut[j]);
+            let tvj = t.mul(&c.vt[j]);
+            let nu1 = -(dot(u, &tuj) + dot(v, &tvj));
+            let first = -0.5 * (dot(u, &tvj) + dot(v, &tuj)) - 0.5 * rho0 * nu1;
+            norm -= first * nu1;
+        }
         if c.mult > 1 {
             let mut row = Vec::new();
             for i in 0..c.mult {
@@ -998,6 +1010,7 @@ fn pin_average(
         quartic: combine(rho0, full[0], full[1], full[2]),
         second: combine(rho0, second[0], second[1], second[2]),
         mixing: 0.5 * mix,
+        norm,
         tau,
     }
 }
@@ -1812,7 +1825,7 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
                 8.0 * green.at([0; 4]) - 8.0 * green.at([1, 0, 0, 0]) - 1.0
             );
             let mut table: HashMap<[i32; 4], f64> = HashMap::new();
-            let mut tot = PinSum { quartic: 0.0, second: 0.0, mixing: 0.0, tau: Vec::new() };
+            let mut tot = PinSum { quartic: 0.0, second: 0.0, mixing: 0.0, norm: 0.0, tau: Vec::new() };
             for mu in 0..4 {
                 let ids: Vec<usize> = (0..m.nc).filter(|&k| g.collar[k].1 == mu).collect();
                 let mut p = Packed::zeros(ids.len());
@@ -1840,13 +1853,15 @@ fn run_geometry(n: i32, h: i32, e: [i32; 4], both: bool, pins: bool) {
                 tot.quartic += s.quartic;
                 tot.second += s.second;
                 tot.mixing += s.mixing;
+                tot.norm += s.norm;
                 tot.tau.extend(s.tau);
             }
             println!(
-                "pins from the exterior: quartic {:+.8} second {:+.8} mixing {:+.8} sum {:+.8}",
+                "pins from the exterior: quartic {:+.8} second {:+.8} mixing {:+.8} norm {:+.8} sum {:+.8}",
                 tot.quartic,
                 tot.second,
                 tot.mixing,
+                tot.norm,
                 tot.total()
             );
             println!("  c_pins Wilson = c_flat + sum = {:+.8}", f.wilson() + tot.total());
@@ -1918,6 +1933,22 @@ fn main() {
             let e = if v[2] == 4 { [1, 1, 1, 1] } else { [1, 1, 1, 0] };
             run_geometry(v[0], v[1], e, v[3] != 0, v[4] != 0);
         }
-        _ => panic!("usage: tests | geometry n h s both pins"),
+        "cluster" => {
+            // n h r1 r2 r3 r4 seed pins(0 none, 1 exterior, 2 pure gauge) vector [noflat]
+            // "noflat" skips the quadratic sector; the flat value is then only the diagonal part.
+            let v: Vec<i32> = args[1..10].iter().map(|s| s.parse().unwrap()).collect();
+            let tol = if args.len() > 10 { 1.0 } else { 1e-5 };
+            let r = [v[2], v[3], v[4], v[5]];
+            println!("\n=== cluster {:?}, n = {}, h = {}, forest seed {}, pins {}, vector {} ===", r, v[0], v[1], v[6], v[7], v[8]);
+            cluster::run(v[0], v[1], &cluster::box_offsets(r), v[6] as u64, v[7] as u8, v[8] as usize, tol);
+        }
+        "cpair" => {
+            // check C1: the pair through the cluster engine. n h s seed pins vector
+            let v: Vec<i32> = args[1..].iter().map(|s| s.parse().unwrap()).collect();
+            let e = if v[2] == 4 { [1, 1, 1, 1] } else { [1, 1, 1, 0] };
+            println!("\n=== pair {:?} through the cluster engine, n = {}, h = {}, seed {}, pins {}, vector {} ===", e, v[0], v[1], v[3], v[4], v[5]);
+            cluster::run(v[0], v[1], &[[0; 4], e], v[3] as u64, v[4] as u8, v[5] as usize, 1e-7);
+        }
+        _ => panic!("usage: tests | geometry n h s both pins | cluster n h r1 r2 r3 r4 seed pins vector [noflat] | cpair n h s seed pins vector"),
     }
 }

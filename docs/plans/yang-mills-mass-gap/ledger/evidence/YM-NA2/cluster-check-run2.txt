@@ -1,0 +1,45 @@
+
+=== pair [1, 1, 1, 1] through the cluster engine, n = 2, h = 1, seed 1, pins 1 ===
+blocks 2, links 644, slice links 612, free vertices 32, collar links 1664, plaquettes 1602
+lowest eigenvalues on linear functions: 0.81702033 0.81702033 0.81702033 1.00000000 1.00000000 1.00000000   multiplicity 3
+pins from the exterior: diagonal +0.00843043 mixing -0.07501413 sum -0.06658370; first-order weight per color 7.628628e-4
+flat pins: diagonal +0.16525445 mixing -0.13329973 (4 iterations, residual 3.2e-11, |F|^2 0.116653)
+g_0 = 0.8170203262   c_flat Wilson +0.03195472  Manton +0.01762315  U(1) Wilson +0.00859894  (5/3)U(1) - artifact -4.5e-17
+  relative c_flat/g_0: Wilson +0.039111 Manton +0.021570 U(1) +0.010525
+  c_pins Wilson -0.03462898  relative -0.042384   Manton-flat plus pins -0.04896055
+
+=== pair [1, 1, 1, 1] through the cluster engine, n = 2, h = 1, seed 2, pins 1 ===
+blocks 2, links 644, slice links 612, free vertices 32, collar links 1664, plaquettes 1602
+lowest eigenvalues on linear functions: 0.81702033 0.81702033 0.81702033 1.00000000 1.00000000 1.00000000   multiplicity 3
+pins from the exterior: diagonal +0.00704882 mixing -0.07375847 sum -0.06670965; first-order weight per color 7.628628e-4
+flat pins: diagonal +0.16447165 mixing -0.13251693 (4 iterations, residual 2.8e-11, |F|^2 0.112724)
+g_0 = 0.8170203262   c_flat Wilson +0.03195472  Manton +0.01762315  U(1) Wilson +0.00859894  (5/3)U(1) - artifact -4.4e-16
+  relative c_flat/g_0: Wilson +0.039111 Manton +0.021570 U(1) +0.010525
+  c_pins Wilson -0.03475493  relative -0.042539   Manton-flat plus pins -0.04908649
+
+=== pair [1, 1, 1, 0] through the cluster engine, n = 2, h = 1, seed 1, pins 1 ===
+blocks 2, links 636, slice links 604, free vertices 32, collar links 1598, plaquettes 1572
+lowest eigenvalues on linear functions: 0.76138847 0.76138847 0.83556427 0.83556427 0.86844744 0.86844744   multiplicity 2
+pins from the exterior: diagonal +0.03733400 mixing -0.12220430 sum -0.08487030; first-order weight per color 6.828003e-4
+flat pins: diagonal +0.22803892 mixing -0.18410386 (7 iterations, residual 7.9e-8, |F|^2 0.174770)
+g_0 = 0.7613884725   c_flat Wilson +0.04393506  Manton +0.03006323  U(1) Wilson +0.00832310  (5/3)U(1) - artifact -6.1e-16
+  relative c_flat/g_0: Wilson +0.057704 Manton +0.039485 U(1) +0.010931
+  c_pins Wilson -0.04093524  relative -0.053764   Manton-flat plus pins -0.05480707
+
+=== pair [1, 1, 1, 0] through the cluster engine, n = 2, h = 1, seed 2, pins 2 ===
+blocks 2, links 636, slice links 604, free vertices 32, collar links 1598, plaquettes 1572
+lowest eigenvalues on linear functions: 0.76138847 0.76138847 0.83556427 0.83556427 0.86844744 0.86844744   multiplicity 2
+pins from the exterior: diagonal +0.75776286 mixing -0.75776286 sum +0.00000000; first-order weight per color 3.380266e-16
+
+thread 'main' (3723163) panicked at Rust/exact-transfer/examples/ym_na2/cluster.rs:1084:9:
+quadratic sector not above g0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+=== pair [1, 1, 1, 1] through the cluster engine, n = 2, h = 1, seed 3, pins 2 ===
+blocks 2, links 644, slice links 612, free vertices 32, collar links 1664, plaquettes 1602
+lowest eigenvalues on linear functions: 0.81702033 0.81702033 0.81702033 1.00000000 1.00000000 1.00000000   multiplicity 3
+pins from the exterior: diagonal +0.46446450 mixing -0.46446450 sum +0.00000000; first-order weight per color 7.938337e-16
+flat pins: diagonal +0.16622482 mixing -0.13427011 (4 iterations, residual 3.3e-11, |F|^2 0.114782)
+g_0 = 0.8170203262   c_flat Wilson +0.03195472  Manton +0.01762315  U(1) Wilson +0.00859894  (5/3)U(1) - artifact +5.7e-16
+  relative c_flat/g_0: Wilson +0.039111 Manton +0.021570 U(1) +0.010525
+  c_pins Wilson +0.03195472  relative +0.039111   Manton-flat plus pins +0.01762315

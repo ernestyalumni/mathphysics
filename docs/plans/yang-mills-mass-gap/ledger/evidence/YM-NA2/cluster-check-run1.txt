@@ -1,0 +1,11 @@
+
+=== pair [1, 1, 1, 1] through the cluster engine, n = 2, h = 1, seed 1, pins 0 ===
+blocks 2, links 644, slice links 612, free vertices 32, collar links 1664, plaquettes 1602
+lowest eigenvalues on linear functions: 0.81702033 0.81702033 0.81702033 1.00000000 1.00000000 1.00000000   multiplicity 3
+flat pins: diagonal +0.16525445 mixing -6.93053797 (4 iterations, residual 8.3e-12, |F|^2 1.913640)
+g_0 = 0.8170203262   c_flat Wilson -6.76528352  Manton -6.77961509  U(1) Wilson +0.00859894  (5/3)U(1) - artifact -4.5e-17
+  relative c_flat/g_0: Wilson -8.280435 Manton -8.297976 U(1) +0.010525
+
+real	0m1.017s
+user	0m0.996s
+sys	0m0.021s
