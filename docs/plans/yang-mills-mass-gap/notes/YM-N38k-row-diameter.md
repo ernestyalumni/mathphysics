@@ -199,3 +199,24 @@ By (6) these revised targets suffice for the true-return one-stride N35 comparis
 ## 5. Review priorities and scope
 
 Request independent review of the quadratic diameter (1), the sharp residual optimization (2)--(3), and the actual ordinary-return two-direction implication (5). Audit the rational coupling interval and connected target inequalities separately. All are paper computations; no arithmetic program or measurement was run. In particular a smaller sufficient \(q\) at a fixed open finite corner does not establish a fixed-physical-stride cutoff-uniform sign, arbitrary lateral pins, spatial gluing, or any continuum spectral gap.
+
+## 6. Asymmetric profile and row budgets
+
+The event argument also distinguishes the profile variance \(s=\|F-1\|^2<1\) from a row budget \(b\) with \(\|p_x-1\|^2\le b\) and \(bs<1\). Replace \(e\) by \(s\) throughout the residual-norm lemma, and by \(b\) in the event quadratic. In (1) the denominator is then \(1-bs\). Consequently
+\[
+             v\le\frac{\sqrt b(1+s)}{1-bs}.
+\]
+If only \(s\le a<1\) is available, the right side increases in \(s\) and \(a\) can be substituted. The two budgets need not coincide when return profiles admit a stronger estimate than arbitrary electric rows.
+
+A separate same-family reviewer found a short Hilbert-space proof of this asymmetric inequality. Let \(f=F-1\), \(s=\|f\|^2\), \(H=p_x/\langle F,p_x\rangle\), and \(u=H-\int H\). Then \(c=\int H=1-\langle f,u\rangle\) and \(\|u\|^2\le b c^2\). Set \(A=I-b f\otimes f\) on the centered space. Completing the square shows
+\[
+ \left\|u+\frac{b f}{1-bs}\right\|_A^2\le\frac{b}{1-bs}.
+\]
+For another row \(H'\) and its centered part \(u'\), let \(d=u-u'\). The difference \(H-H'=d-\langle f,d\rangle\) has squared L2 norm \(\|d\|^2+\langle f,d\rangle^2\). In the direction of \(f\), the ratio of this quadratic form to the \(A\)-form is \((1+s)/(1-bs)\); on the orthogonal complement it is one. Thus
+\[
+ \|H-H'\|
+ \le\sqrt{\frac{1+s}{1-bs}}\|d\|_A
+ \le\frac{2\sqrt{b(1+s)}}{1-bs}.
+\]
+The row densities are \(FH,FH'\), so the TV diameter is at most
+\(\|F\|_2\|H-H'\|_2/2\), exactly the asymmetric bound above. The case \(s=0\) follows directly from the centered norm bound. The symmetric substitution \(s,b\le e\) again gives (4). This second proof is algebraically independent of the eventwise extremal argument and does not change any regulated-row or physical hypotheses.
