@@ -321,3 +321,19 @@ This partial certificate cannot establish the isotropic one-stride
 sign, regardless of the number of pass leaves. The signed polynomial
 form and the invariant-coordinate follow-up provide a more precise
 route to the missing uniform bound.
+
+## Independent arithmetic and partition check
+
+The independent model-family replay on ARM64 verified all 891
+listed pass leaves. Its separate directed polynomial expansion,
+sphere reduction and leaf evaluation found strictly positive
+lower enclosures on all these leaves, with minimum
+50202986405228407654450 / 2^80. The prefix-trie check confirms
+that the 891 accepted leaves and 1976 pending subtrees form
+complete, nonoverlapping partitions of the eight charts. The
+exact term counts 7956 and 3132 agree as well. Source freeze,
+interface corrections before acquisition, input digests and
+receipt are in the separate YM-N38ir evidence (gather alongside
+this packet). The replay result is partial, as it must be:
+the 1976 pending subtrees remain without a positivity proof.
+No isotropic whole-corner sign follows.
