@@ -1,0 +1,1 @@
+Synthetic direct leaf polarization, primary object/array, tree, witness, and verdict checks passed.
