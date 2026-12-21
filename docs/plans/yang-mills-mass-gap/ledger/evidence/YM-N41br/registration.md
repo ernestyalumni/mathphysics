@@ -1,0 +1,3 @@
+# Independent connected two-corner rank reader
+
+Local Qwen 9B generated the exact character-weight convolution routine from the general representation-theoretic definition only. It is retained unchanged. Codex implements the independent graph incidence and output driver from the registered B0 label schema. The invariant multiplicity at every vertex is computed by the weight-0 minus weight-2 rule, not by the primary endpoint fusion pairing. Separately compare the channel lists and deliberately truncated mutation using the trivalent pair rules. Verify all label multiplicities, aggregate ranks and stated fixtures without tolerance. No primary code or output read before source freeze. One bounded CPU, <=300s and <=512 MiB. Rank controls only, no Gram contraction or sign.
