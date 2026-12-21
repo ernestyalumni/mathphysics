@@ -354,7 +354,9 @@ fn main() {
     let ci: Vec<f64> = (0..47).map(|i| c_label(&labels[i]) / norms[i].f()).collect();
     let mean_up = 1.0 + (1..47).map(|i| ci[i] * gram[0][i].abs() * (norms[i].f() * sup_square(&labels[i], &chords)).sqrt()).sum::<f64>() + delta;
     println!("     row mean upper {mean_up:.12}, registered {:.12}", mean_hi.f());
-    t.check("row mean upper reproduced to 1e-9", (mean_up - mean_hi.f()).abs() < 1e-9);
+    // The registered union tail uses factorial majorants of the Bessel ratios; compare the parts without the tail.
+    t.check("row mean upper without its tail reproduced to 1e-12", ((mean_up - delta) - (mean_hi.f() - tail_up.f())).abs() < 1e-12);
+    t.check("row mean upper <= registered upper", mean_up <= mean_hi.f());
 
     // P in Cartesian variables and in the variables (a1,a2,a3,b12,b13,b23,sign) of the cover.
     let eval = |p: &Poly, x: &[f64; 12]| p.iter().map(|(e, c)| { let mut v = *c as f64; for i in 0..12 { for _ in 0..e[i] { v *= x[i]; } } v }).sum::<f64>();

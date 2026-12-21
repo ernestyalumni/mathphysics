@@ -25,4 +25,36 @@ Command, from `Rust/exact-transfer`:
     rustc --edition 2021 -O -C overflow-checks=on -o <binary> examples/ym_n38jar_opus_audit.rs
     <binary> ../../docs/plans/yang-mills-mass-gap/ledger/evidence
 
-Program 2, on the gluing question, will be registered separately below before it is run.
+**Run 1** (`audit-output-run1.txt`): 29 lines `ok`, one `FAIL`. The failing line compared my row-mean upper
+bound with the registered one at 1e-9. My tail sums the Bessel ratios, and the registered tail uses their
+factorial majorants. The two mean bounds differ by .000107574192, which is the difference of the two tails to
+all printed digits. The check was wrong, not N38h. Run 2 compares the parts without the tail, and requires my
+bound to be at most the registered one. No other line of the program changes.
+
+## Program 2: numbers for the gluing question
+
+Source `Rust/exact-transfer/examples/ym_n38jar_opus_gluing.rs`, committed with this section and not run
+before it. Double precision; nothing in it is a directed enclosure. Fixed seed.
+
+1. The supremum over rows of the truncated ratio V/u^2 by local search, and a Monte Carlo evaluation of e at
+   five rows from the definition of the Wilson kernel (three replicas of the site frames, 3 x 10^6 samples, 30
+   batches). Closed: the residual frame is averaged, as in N38g. Open: the frame at one end of a radial edge
+   is kept, as a second corner on that edge requires.
+   Decision: the closed value must agree with the 47-state value within four standard errors plus .002 for the
+   omitted spins; otherwise it is a finding against the expansion.
+2. The total variation response of a corner to a second corner on one radial edge, and to 24 independent exterior
+   plaquettes with the incidence of the cubic lattice, over 20 ancestors and 5 return profiles. These are
+   numerical lower bounds for suprema. They are compared with the budget sqrt(q/(1+q)) - .57069.
+   Decision: if one neighbor alone exceeds the budget, the certified row constant is insufficient for a
+   row-sum argument at that q.
+3. The infrared bound for the frames between two flat slices.
+4. The Gaussian limit on an open box: the first side at which the stride-one comparison fails.
+5. The split angles needed in YM-R552bi, with .57069 used for the temporal splits.
+
+Predictions: supremum of V/u^2 between .027 and .06; pair influence between .01 and .04; the 24 plaquettes flipped
+together between .04 and .10; the certified constant insufficient at q = 1/2 and at q = .483.
+
+Command, from `Rust/exact-transfer`:
+
+    rustc --edition 2021 -O -C overflow-checks=on -o <binary> examples/ym_n38jar_opus_gluing.rs
+    <binary> ../../docs/plans/yang-mills-mass-gap/ledger/evidence
