@@ -115,3 +115,42 @@ reader, independently audited coefficient consumer,
 CRT/prime plan and explicit GPU registration must
 be completed before relying on physical scalar
 moments or any GPU acquisition.
+
+## Primary capacity result
+
+The exporter eda77cf60 and independently frozen
+structural verifier dd8b029e9 with pre-data
+refinement 67250dcae preceded the single registered
+capacity-only run. It exited zero in 63.48 seconds,
+max RSS 98168 KiB, within its 300 s / 512 MiB limits.
+All 27 blocks, both merged coefficient files,
+all local Gram/mean maps and manifest were written.
+The CPU slot was released.
+
+The original public manifest E2c-cap2-host-manifest.json
+has SHA-256
+
+    eeb877b1b84c086f0a327867d2577d8e0d27bbd5920328189e97d879ed8e93f4
+
+and the exact E2c-cap2-block-stats.csv (27 rows) has SHA-256
+
+    29c27d021da2d7d63bf04ed7550e65518c87c20875826024bd1154097d8e696e
+
+All seven final exact ABI CSVs and the 54 original
+label chunks remain in the private evidence archive.
+The seven final CSVs total 27599359 bytes.
+The manifest dimensions are y=14,g=285,projected=99;
+exact nonzero counts are H43038, PH1905, Wy56,
+G7809, W0 1313, my6, mg45. The maximum one
+n2-integrated partial has 8028 entries, and the
+largest completed block has H16191 and PH525,
+at (a,b,c)=(2,2,2). These are observed support
+and capacity values for this fixed rational fixture,
+not general uniform memory guarantees.
+
+Independent structural replay of complete chunks,
+indices, hashes, grids, maps and merge remains
+pending at this checkpoint. No scalar physical
+moment was computed, no GPU, no retry. The
+distinct full mathematical reference is still
+required for reliance on the H-generated moments.

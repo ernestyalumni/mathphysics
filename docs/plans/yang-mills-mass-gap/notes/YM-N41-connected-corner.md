@@ -1510,6 +1510,44 @@ actual assembly and memory costs still need
 validation. No full-three-rim cap-two, physical
 higher-cap coupling or GPU run occurred here.
 
+## Stage E2c-host complete cap-two capacity export
+
+The full cap-two physical rational-input host array
+assembly is now implemented by streaming disjoint
+rim-spin label blocks. The frozen source eda77cf60
+and separate capacity-only scope 1311e0512 avoid
+any dense CPU moment contraction. Before executing,
+the independent structural audit source dd8b029e9
+and refinement 67250dcae were frozen. The single
+primary run completed all 27 labels and 54 original
+chunks, then exact ordered merges and local
+Gram/mean maps, exit zero in 63.48 seconds at
+peak RSS 98168 KiB. Registered limits were
+300 seconds and 512 MiB, no GPU. The exact public
+manifest and block-stats receipt are
+E2c-cap2-host-manifest.json and E2c-cap2-block-stats.csv
+in the N41 evidence directory; the complete arrays
+and chunks remain in the private evidence archive.
+
+The full cap-two bundle has dimensions y14, g285,
+projected99, with 43038 sparse H entries and 1905
+compact PH entries. The corresponding dense
+dimensions would have been 782040 and 28215.
+The largest label block is (2,2,2) with H16191
+and PH525; largest nonshared partial 8028.
+All seven final ABI arrays total about 27.6 MB.
+These capacity observations support feasibility
+of streamed coefficient assembly at this fixed
+cap and rational input. They do not certify the
+mathematical values of all H/PH coefficients.
+Independent structural integrity replay remains
+pending, and a distinct full cap-two mathematical
+reference and exact scalar consumer comparison
+are required before relying on its physical
+moments. No cap-two moment or uniform row sign
+was calculated in this capacity stage, and no
+GPU acquisition occurred. CPU released.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded
