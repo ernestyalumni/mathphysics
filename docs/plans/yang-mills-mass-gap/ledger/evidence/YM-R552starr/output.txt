@@ -1,0 +1,9 @@
+near [1, 0, 0, 0]: C = 270197576, M C + b - 1 = 0 (over N*141717600)
+near [1, 1, 0, 0]: C = 241411696, M C + b - 1 = 0 (over N*141717600)
+near [1, 1, 1, 0]: C = 215849630, M C + b - 1 = 0 (over N*141717600)
+near [1, 1, 1, 1]: C = 193117174, M C + b - 1 = 0 (over N*141717600)
+far offsets in range: 1280, least margin 0.002985540 at [0, 0, 0, 2]
+b_0 = 653807644411/N, at most one: true
+W = 579696, C_0 = 302670512, kappa = 1.131581, loss = 0.979972
+threshold = 37388479795/43172762984 = 0.866020083
+ALL CHECKS PASS
