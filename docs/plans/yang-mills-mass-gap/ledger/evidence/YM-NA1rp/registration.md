@@ -170,10 +170,10 @@ exclusion from the prototype.
    predictions G1=G2=5, U=18. Verify by normal moments through degree
    four, retaining the linear term 4 b^2 Var(eta).
 4. **Signed reduction arithmetic:** O=2, F1=1, F2=3, G1=1, G2=4,
-   w=2 gives lower=4, upper=-4, gap=-8, old=2. Second cube
+   w=2 gives lower=4, upper=-4, gap=-8, old=1. Second cube
    O=2, F1=1, F2=2, G1=0, G2=1, w=1 gives lower=1/2,
    upper=2, gap=3/2, old=1/4. Per-config averages are 9/4, -1,
-   -13/4, 9/8 respectively. This fixture is arithmetic, with arbitrary
+   -13/4, 5/8 respectively. This fixture is arithmetic, with arbitrary
    weights, and need not obey the NA1 geometric proposal.
 5. **Instrument fixture:** deterministic random torus, n=2 W=6 L=10,
    both SU(2) and U(1), both precisions, corners [-1,-1,-1,-1],
