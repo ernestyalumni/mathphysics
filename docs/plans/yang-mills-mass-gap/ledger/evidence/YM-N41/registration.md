@@ -109,3 +109,32 @@ bound and predictors before any acquisition. A CPU pilot is
 enough to determine whether a GPU calculation is needed.
 No double-corner isotropic sign will be credited from rank,
 coefficient or subset controls alone.
+
+## C. Shared-frame conditional tensor route (prospective)
+
+N41 sections 6--7 derive the common-frame representation.
+Before any application, independently check identity (9),
+including the common-link radial density once, each of six
+bivalent integrations, and the simultaneous final conjugation.
+Check (11), including use of the same relative rotation in
+both corner factors for the exact second moment.
+
+A small CPU arithmetic preflight should evaluate (13) and the
+associated rational outward tail (12) for rim caps K=2,3,4,5
+at beta_t=beta_s=11949/5000. Use positive series for c_n,
+and freeze the outer summation cap and tail bounds before
+execution. Record L_K, L, Delta_K, and the resulting cutoff
+allowance for every tested K. Prediction: the error decreases
+monotonically under this bound, and the positive series tail
+is much smaller at K=5 than at K=2. No row sign prediction
+is inferred before this tail test.
+
+For a future finite tensor pilot, compare explicit rational
+spin-matrix frame integration to a Cartesian Haar-moment
+implementation at a small fixed rim cap, with covariances
+computed before conditioning, for all-zero chord spins and
+central and noncentral fixture rows. The physical two-face
+subgraph and electric Haar law are mandatory controls.
+Freeze the fixture rows, spin cap, arithmetic representation,
+schema, machine and independent reader before any execution.
+There is no GPU reservation from this design alone.

@@ -507,6 +507,192 @@ sign interval cover has not been built. The tensor
 contraction computes exact Gram data and does not itself
 establish (8).
 
+### 6. A smaller actual-return reduction: contract through the shared frame
+
+The separate corner magnetic laws are products on the six
+chords, but the shared temporal frames must be common in the
+ordinary electric kernel. This gives a way to compute its first
+two row moments without enumerating the full six-chord Gram.
+
+Use the tree gauge of section 4. Write k for the normalized
+one-link temporal Wilson density and p=k*k for its two-step
+convolution. Choose the orientation of each rim chord so that
+its outer path variable is the inverse chord. The electric
+kernel in this gauge is the normalized frame integral
+
+    D(x,y) = integral prod_(i=1,...,5) k(g_0 g_i^(-1))
+          prod_(rim ij) p(x_ij g_i y_ij^(-1) g_j^(-1))
+          prod_(v=0,...,5) dg_v.                         (9)
+
+Indeed each radial path has length one, while integrating
+the bivalent gauge on a rim path of length two yields p.
+The product Haar measures of the radial tree and all frame
+variables preserve the normalization. Fix g_1=r, and change
+variables to g_i=hat_g_i r with hat_g_1=I. In the radial
+tree law, hat_g_0 is one k-distributed frame g, and
+hat_g_i=n_i g for i=2,3,4,5 with four independent k-distributed
+frames n_i. This follows by translating Haar at each vertex
+and centrality and inversion symmetry of k. The only common
+variable in the two corners after fixing r is g.
+
+Define the open-frame kernel in corner A by
+
+    H_A(g;x_A,y_A) =
+      E_(n_2,n_3) prod_(ij=12,13,23)
+           p(x_ij hat_g_i y_ij^(-1) hat_g_j^(-1)),
+
+and similarly H_B from n_4,n_5 and rims 14,15,45. These
+conditional positive kernels are each normalized in y
+against product Haar, since for any fixed frames the three
+rim arguments are affine left-right group translations of the
+three independent y variables. Then (9) becomes exactly
+
+    D_open(x,y) = E_(g~k) H_A(g;x_A,y_A) H_B(g;x_B,y_B),
+    D(x,y)      = integral D_open(x,r y r^(-1)) dr.       (10)
+
+The last simultaneous conjugation acts on all six chords,
+once. The open density is only a representation used to
+evaluate the projected kernel; it is not a replacement
+physical transfer. The actual mean under the product
+magnetic reference lambda is unchanged by the last
+averaging, and its variance is no larger than that of
+D_open by Jensen's inequality, since lambda is invariant
+under simultaneous conjugation.
+
+For each corner C introduce its conditional mean and
+two-replica uncentered inner product
+
+    m_C(g) = E_(lambda_C) H_C(g;x_C,Y_C),
+    T_C(g,g') = E_(lambda_C) H_C(g;x_C,Y_C)
+                              H_C(g';x_C,Y_C).
+
+The exact mean and an upper on the exact second moment
+of the full projected kernel are
+
+    mu(x) = E_g m_A(g)m_B(g),
+    E_lambda D(x,Y)^2 <= E_(g,g') T_A(g,g') T_B(g,g'),   (11)
+
+where g,g' are independent k-distributed shared frames.
+The products are before integration of that shared frame.
+If a sharper direct second moment is needed, include
+one additional independent Haar rotation r in the second
+factor inside both T_C integrals, replacing its second
+argument Y_C by rY_C r^(-1). The same r must be used in
+both corners. Integrating r makes the second line an
+equality, by the Haar change of variables reducing the
+two root-frame averages to one relative rotation.
+Equations (10)--(11) hold at every row, including the
+relative rotation of x_A and x_B. They do not follow
+by multiplying isolated, independently projected
+corner kernels.
+
+For an alternative sufficient condition, write the positive
+normalized H_C(g;x_C,.)/m_C(g)=p_C(g,.) and suppose
+their squared L2 distances from one under lambda_C are
+uniformly bounded by b for all x_C,g. Equation (10), after
+division by its mean, is a convex mixture of p_A(g) p_B(g)
+on the product space, with probability proportional to
+k(g)m_A(g)m_B(g)dg. By orthogonality for product
+probabilities, Jensen gives e <= (1+b)^2-1, so b<=sqrt(9/8)-1
+is sufficient for the original N38g e<=1/8 target. The
+numerical open-frame ratios of the N38ja Opus audit average
+over g before squaring. They do not give this stronger
+uniform conditional b. The exact two-replica formula (11)
+avoids requiring that uniform b.
+
+### 7. Rim cutoff and one-link tensor inputs for (11)
+
+Expand the rim kernel in characters as p(u)=sum_(n>=0)
+d_n alpha_n^2 chi_n(u), and let p_K keep n<=K. In (9)
+replace all six p by p_K and keep the radial k and all
+frame integrations exact. The finite kernel is precisely
+the physical electric restriction to rim twice-spins
+<=K, with radial spins forced by the frame integrations.
+At vertex 0 and 1 all allowed fused channels are included;
+the four nonshared radial labels at each other site are
+bounded by 2K and the shared radial label is bounded by
+4K by the pair fusion rule at vertex 1. Keeping only
+physical path labels <=K is a different regulator.
+Neither regulator discards multiplicity of admissible
+intertwiners. The truncated character density p_K can
+have negative values. It is used for a linear operator
+approximation, and no conditional law is normalized
+using its pointwise values.
+
+Fix the six input chords and all frames in (9).
+The six Y variables have independent magnetic law.
+Write
+
+    L  = sup_h ||p(hY^(-1))||_(L2(lambda_one)),
+    L_K = sup_h ||p_K(hY^(-1))||_(L2(lambda_one)),
+    Delta_K = sup_h ||(p-p_K)(hY^(-1))||_(L2(lambda_one)).
+
+A telescoping difference of the six factors and the
+product-measure L2 norm bound the error for those frames by
+6 Delta_K max(L,L_K)^5. Integrating every frame, using
+Minkowski, proves the uniform full electric row error
+
+    sup_x ||D(x,.)-D_K(x,.)||_lambda
+                         <= 6 Delta_K max(L,L_K)^5.       (12)
+
+This also holds for D_open. Here D_K denotes the rim
+restriction of this section. For a quick upper use the
+single-chord density ceiling exp(|s|)/z(s) times the
+Haar squared norms sum_n d_n^2 alpha_n^4, with the
+sum restricted to n>K for Delta_K.
+
+A sharper directed upper is available at nonnegative s.
+The square of either p or p_K, or of p-p_K, has a character
+expansion with nonnegative coefficients by the elementary
+SU(2) product rule. Convolving with the central
+probability lambda_one multiplies its nth normalized
+matrix coefficient by c_n(s)>=0. Every character
+chi_r(h) is at most d_r, attained simultaneously at
+h=I. Thus L^2 is exactly
+
+    sum_(n,m>=0) d_n d_m alpha_n^2 alpha_m^2
+        sum_(r triangle n,m) d_r c_r(s).                (13)
+
+The same positive sum with n,m<=K gives L_K^2 and
+with n,m>K gives Delta_K^2. In particular L_K<=L.
+The remainder of (13) is bounded by replacing c_r(s)
+by one and using sum_(r triangle n,m) d_r=d_n d_m.
+The remaining tail is the square or the marked-index
+union bound of the factorial summable weights
+d_n^2 alpha_n^2. Formula (13) requires no large
+spin-network contraction.
+
+For (11), each one-link mean is a central convolution:
+
+    m(h) = integral p_K(hY^(-1)) lambda_one(dY)
+         = sum_(n<=K) d_n alpha_n^2 c_n(s) chi_n(h).
+
+For the two-replica product use h,h' determined by x
+and its two sets of frames. Its exact input matrix is
+
+    T(h,h') = sum_(n,m<=K) d_n d_m alpha_n^2 alpha_m^2
+       sum_(r triangle n,m) c_r(s)
+         Tr[(D^n(h) tensor D^m(h')) P_r^(n,m)].
+
+These follow by inserting the central one- and
+two-representation Haar integrals and cyclically
+permuting the trace of each rim argument. All coefficients
+are nonnegative before the potentially signed matrix
+traces. Contract three m or T terms through the two
+nonshared frame integrals of a corner. Join the two
+corners only at their shared g or (g,g') indices. With
+the relative r for the second moment, conjugate its
+second y argument before evaluating T. Each frame
+integral is again a product of spin matrices integrated
+against k, so a rational Casimir-projector or binary-spinor
+recoupling implementation suffices. A GPU implementation
+can independently contract the two corners and then
+join their shared frame indices, with no storage of a
+full six-chord Gram. This gives a direct computational
+target for the actual-return criterion, with error
+(12) paying omitted rim channels. Pass of the sign
+still requires a uniform directed row enclosure.
+
 ## Not done / not checked
 
 No numerical run or GPU acquisition was made for this
