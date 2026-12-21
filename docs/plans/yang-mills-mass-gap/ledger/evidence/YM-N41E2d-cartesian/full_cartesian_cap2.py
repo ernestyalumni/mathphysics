@@ -409,9 +409,9 @@ def generate(directory):
 # Stage 2: exact integer denominator-cleared Gram contractions.
 def basis(degree):
     return tuple(sorted(
-        (sum(n<<(4*i) for i,n in enumerate((a,b,c,d))) for
-         a,b,c,d in product(range(2),range(degree+1),range(degree+1),range(degree+1))
-         if a+b+c+d <= degree))
+        sum(n<<(4*i) for i,n in enumerate((a,b,c,d)))
+        for a,b,c,d in product(range(2),range(degree+1),range(degree+1),range(degree+1))
+        if a+b+c+d <= degree))
 
 
 def cleared(values):
