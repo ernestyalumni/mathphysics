@@ -161,3 +161,18 @@ before and after each execution. Preserve partial output
 and logs on timeout. No GPU, no cap extension, no
 physical coefficient run. This does not authorize
 any cap-five production acquisition.
+
+## 4. Primary result
+
+The registered primary 26da06300 executed once after the
+independent full-three-rim Cartesian source froze at
+fb23e133a. Exit zero under the CPU resource limits:
+elapsed 5.83 seconds, maximum resident set 21404 KiB.
+All 36 internal controls passed. The sealed
+D0b-primary.csv has all 180 exact fields, 8725 bytes,
+SHA-256 e1f06008958533b9a5600ab71370b386215353562aeea6ed3cb9e09e004a5513.
+Post-acquisition comparison by exact reduced fractions
+and key against the archived D0a-primary.csv passed
+54/54 two-rim fields. No primary parameter change or
+retry and no GPU. CPU released. The independent
+full-three-rim replay is pending.

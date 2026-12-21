@@ -1230,6 +1230,40 @@ not a run at the physical isotropic coupling and not a
 uniform enclosure. No rim 23 or cap two data were
 acquired in D0a.
 
+## Stage D0b cap-one full three-rim primary exact moments
+
+The complete open corner includes rim 23, which prevents
+the factorization over n2,n3 used in D0a. The new staged
+spin-tensor engine
+`ledger/evidence/YM-N41/common_frame_three_rim_cap1.py`
+integrates n2 on P12 P23 first, then n3 after multiplying
+P13. It represents the resulting H_g in the product of
+the constant and four fundamental spin matrix entries
+on each Y chord, and polynomials of degree at most
+four in the four shared g matrix entries. Same-frame
+two-replica moments require degree up to eight in g.
+Central integration is via sparse shifted Casimir
+projector columns in fixed magnetic-weight blocks.
+The common output rotation is projected across all
+three Y feature factors before taking the two-replica
+bilinear form. The exact fixture table and execution
+limits are fixed in
+`ledger/evidence/YM-N41/D0b-three-rim-cap1-registration.md`.
+
+The registered primary 26da06300 and independent Cartesian
+source fb23e133a froze before acquisition. The primary
+completed in 5.83 seconds, at maximum resident 21404 KiB,
+exit zero, with 36/36 internal analytic controls passed.
+The sealed 180 exact fields in
+`ledger/evidence/YM-N41/D0b-primary.csv` include 54
+two-rim regression fields, all of which independently
+match the sealed D0a table, and 126 full-three-rim fields.
+The independent full-three-rim reader comparison is
+pending. All coefficients in this table are Haar or
+formal central spin coefficients, not physical isotropic
+Bessel values. No cap two or CUDA C++ calculation was
+run.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded
