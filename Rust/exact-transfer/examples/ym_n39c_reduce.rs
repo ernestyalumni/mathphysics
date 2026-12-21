@@ -193,7 +193,7 @@ fn pd_certify(q: &[Iv], shift_up: f64) -> bool {
 
 /// Penalty data for the centered test with normal vector nu (interval vector): returns
 /// (mu nu_c nu_c^T as interval matrix, upper bound of mu rho^2).
-fn nu_data(nu: &[Iv]) -> (Vec<Iv>, f64) {
+fn nu_data(nu: &[Iv], gscale: f64) -> (Vec<Iv>, f64) {
     let nu_c: Vec<f64> = nu.iter().map(|x| x.mid()).collect();
     let mut rho2 = Iv::zero();
     for i in 0..NS {
@@ -201,7 +201,10 @@ fn nu_data(nu: &[Iv]) -> (Vec<Iv>, f64) {
         rho2 = rho2.add(Iv::pt(r).mul(Iv::pt(r)));
     }
     let nn: f64 = nu_c.iter().map(|x| x * x).sum();
-    let mu = if nn > 0.0 { 2f64.powi(30) / nn } else { 0.0 };
+    // mu = 2^30 G_00 / |nu|^2: the penalty is 2^30 times the scale G_00 of the form (a scale-free
+    // choice; the first reduction of beta = 1/2 aborted with the unscaled 2^30 / |nu|^2, because
+    // G_00 = r_G/Z is about 1e-5 there and the penalty overflowed the integer floor range).
+    let mu = if nn > 0.0 { 2f64.powi(30) * gscale / nn } else { 0.0 };
     let mut nnt = vec![Iv::zero(); NS * NS];
     for i in 0..NS {
         for j in 0..NS {
@@ -576,8 +579,8 @@ fn reduce(args: &[String]) {
         let inv = Iv::pt(1.0).div(Iv::pt(gu[0]));
         // directions of the centered test (registration A1.4): primary nu = G_U c_t, secondary m = G c_t
         let nu_vec = mv(&guv, ct, NS);
-        let dir_gu = nu_data(&nu_vec);
-        let dir_m = nu_data(&m_vec);
+        let dir_gu = nu_data(&nu_vec, gu[0]);
+        let dir_m = nu_data(&m_vec, gu[0]);
         // matrices C J C and A2 J A2 with the exact S and C as intervals; exchanged variants for G7
         let cd = &ch.c_diag;
         let a2 = &ch.a[2];
@@ -679,7 +682,7 @@ fn reduce(args: &[String]) {
             qc = hi;
             ctl.push_str(&format!("qc={:.4e}", qc));
         }
-        if qc.is_finite() && qc >= 1e-7 {
+        if qc.is_finite() && qc >= 1e-8 {
             let (qh, ql) = (2.0 * qc, 0.5 * qc);
             let hi_ok = cert(&build_neg_gbg(Iv::pt(qh)), Iv::pt(qh), Iv::zero(), Some(&dir_gu));
             let lo_ok = cert(&build_neg_gbg(Iv::pt(ql)), Iv::pt(ql), Iv::zero(), Some(&dir_gu));

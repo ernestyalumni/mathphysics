@@ -195,6 +195,19 @@ runs (selected by UUID, CUDA 13.0), laptop RTX 3070 (CUDA 12.6) only for the byt
 temperature check. Another model family must reduce the stored GPU output independently before the program
 relies on these numbers; the raw output hashes are recorded for that purpose.
 
+## 14. Addendum A2 (two corrections found while running stage 3; disclosed, no result used)
+
+Stages 1 and 2 had been reduced under the A1 reducer (9629f6cc7). The first reduction of stage 3 (beta = 1/2)
+stopped with "matrix entry too large for the integer floor" and printed, for job 0, qc = 2.5e-8 with the
+control pair marked unavailable. Two corrections, both written before any stage-3 row was produced:
+(i) the penalty of the centered test is mu = 2^30 G_{U,00}/|nu_c|^2 (it was 2^30/|nu_c|^2, which for
+G_00 = r_G/Z of order 1e-5 exceeded the integer range; the registered value was meant relative to the scale
+of the form); the test is unchanged in kind. (ii) A1.2 contained two inconsistent thresholds (1e-7 and "the
+certifier floor 1e-9"); the control pair is attempted whenever q_c >= 1e-8, ten times the penalty floor
+(error of the penalty method is about 1e-9 of G_00). Because (i) changes the centered tests of stages 1 and
+2, all three stages are reduced again with the final reducer; the earlier stage-1 and stage-2 reductions are
+discarded and only the final ones are reported.
+
 ## 13. Addendum A1 (requested by the acting PI after the N36b review; registered before any reduction)
 
 Order disclosure. The commit before this addendum froze the CUDA program, the oracle and the host reducer.
