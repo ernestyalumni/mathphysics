@@ -482,6 +482,19 @@ def required_moments(targets):
     return tuple(m for m in MOMENTS if m in names)
 
 
+def parse_roots(text):
+    result = []
+    for field in text.split(","):
+        parts = field.split("-")
+        require(len(parts) in (1,2), "invalid root selection")
+        start = int(parts[0])
+        end = int(parts[-1])
+        require(0 <= start <= end < 12, "root index outside 0..11")
+        result.extend(range(start,end+1))
+    require(result and len(set(result)) == len(result), "duplicate/empty root selection")
+    return tuple(sorted(result))
+
+
 def run(args):
     require(file_sha(Path(psb.__file__)) == KERNEL_SHA, "independent F3 kernel source seal")
     if args.root_kernel == "flint":
@@ -523,6 +536,7 @@ def run(args):
             "empty or incompatible allocation/target selection")
     chart = args.chart
     roots = tuple(psb.root_vertices())
+    selected_roots = parse_roots(args.roots)
     require(len(roots) == len(set(roots)) == 12, "product-simplex root count")
     args.output_dir.mkdir(exist_ok=False)
     manifest = {"fourier_sha256": args.fourier_sha256, "conversion_sha256": CONVERSION_SHA,
@@ -530,7 +544,7 @@ def run(args):
                 "targets": list(targets), "chart": chart, "max_nodes": args.max_nodes,
                 "max_depth": args.max_depth,
                 "statuses": {b: {t: "UNRESOLVED" for t in targets} for b in budgets},
-                "complete": False}
+                "complete": False, "selected_roots":list(selected_roots)}
     records = {}
     paths = {}
     for budget, target, root in itertools.product(budgets, targets, range(len(roots))):
@@ -563,7 +577,8 @@ def run(args):
     b_polys = {target: target_b(numerators, scale, d4, eps_integer, target) for target in targets}
     del numerators, d2, d4
     print("PASS sealed inputs, all 1359 invariant keys, exact chart and positive mean controls", flush=True)
-    for root, vertices in enumerate(roots):
+    for root in selected_roots:
+        vertices = roots[root]
         a_controls = {kind: root_convert(poly, vertices) for kind, poly in a_polys.items()}
         for target in targets:
             active = [b for b in budgets if manifest["statuses"][b][target] != "FAIL"]
@@ -609,6 +624,7 @@ def main():
     parser.add_argument("--split-helper",type=Path)
     parser.add_argument("--split-helper-sha256")
     parser.add_argument("--witness-policy",choices=("leaves","all"),default="leaves")
+    parser.add_argument("--roots",default="0-11")
     parser.add_argument("--max-nodes", type=int, default=MAX_NODES)
     parser.add_argument("--max-depth", type=int, default=MAX_DEPTH)
     parser.add_argument("--output-dir", required=True, type=Path)

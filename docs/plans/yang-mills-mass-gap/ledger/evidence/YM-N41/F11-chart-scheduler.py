@@ -70,7 +70,7 @@ def command(args, chart, chart_dir):
         "--budget", "combined", "--target", "u", "--target", "ell", "--target", "S",
         "--flint-helper", str(args.flint_helper),
         "--flint-helper-sha256", args.flint_helper_sha256,
-        "--split-kernel","reference","--witness-policy","leaves",
+        "--split-kernel","reference","--witness-policy","leaves","--roots",args.roots,
         "--output-dir", str(chart_dir/"cover"),
     ]
 
@@ -91,7 +91,7 @@ def run(args):
     args.output_root.mkdir(exist_ok=False)
     progress = args.output_root/"schedule-progress.json"
     state = {"budget": "combined", "targets": ["u", "ell", "S"], "charts": list(charts),
-             "workers": args.workers, "stagger_seconds": args.stagger_seconds,
+             "workers": args.workers, "stagger_seconds": args.stagger_seconds,"roots":args.roots,
              "runs": {chart: {"status": "PENDING", "exit_code": None,
                                "manifest_sha256": None} for chart in charts},
              "complete": False}
@@ -181,6 +181,7 @@ def main():
     parser.add_argument("--flint-helper-sha256", required=True)
     parser.add_argument("--session", required=True)
     parser.add_argument("--charts", default=",".join(CHARTS))
+    parser.add_argument("--roots",default="0-11")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--stagger-seconds", type=float, default=8.0)
     run(parser.parse_args())
