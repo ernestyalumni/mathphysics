@@ -960,7 +960,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         g.rg = Mat::zeros(0, 0);
         g.dd = Mat::zeros(0, 0);
         let dmr = dmat.mul(&mr);
-        let bg = dot(&g.right(&mr).a, &dmr.a);
+        let bg = g.trace(&mr, &dmr);
         let diag_pin = num_pin - g0 * (-qp[0] + 2.0 * bg);
         axpy(-g0, &dmr.a, &mut pmat.a);
         drop(dmr);
@@ -1168,6 +1168,18 @@ impl Outside {
         }
         m
     }
+    /// tr(A G B^T), in slabs of rows to limit memory.
+    fn trace(&self, a: &Mat, b: &Mat) -> f64 {
+        let mut s = 0.0;
+        let mut i = 0;
+        while i < a.r {
+            let j = (i + 128).min(a.r);
+            let slab = Mat { r: j - i, c: a.c, a: a.a[i * a.c..j * a.c].to_vec() };
+            s += dot(&self.right(&slab).a, &b.a[i * a.c..j * a.c]);
+            i = j;
+        }
+        s
+    }
     fn collar_cov(&self, i: usize, j: usize) -> f64 {
         if let Some(y) = &self.y {
             return y[i] * y[j];
@@ -1342,12 +1354,24 @@ pub fn gaussian_gate(n: i32, h: i32, offsets: &[Site], steps: usize) {
         }
         out
     };
+    // Q has the gauge directions as null space; every iterate is brought back
+    // to the slice of one forest, otherwise rounding grows along them.
+    let slice = c.forest(None, &mut rng);
+    let project = |x: &mut Vec<f64>| {
+        let lam: Vec<f64> = slice.paths.iter().map(|p| p.iter().map(|&(l, s)| s * x[l]).sum()).collect();
+        for (l, e) in c.ends.iter().enumerate() {
+            x[l] += e[0].map_or(0.0, |v| lam[v]) - e[1].map_or(0.0, |v| lam[v]);
+            if slice.tree[l] {
+                x[l] = 0.0;
+            }
+        }
+    };
     let mut vs: Vec<Vec<f64>> = Vec::new();
     let mut qs: Vec<Vec<f64>> = Vec::new();
     let mut v: Vec<f64> = (0..c.nl).map(|_| rng.gauss()).collect();
     let (mut al, mut be): (Vec<f64>, Vec<f64>) = (Vec::new(), Vec::new());
-    let mut last = 0.0;
     for it in 0..steps {
+        project(&mut v);
         let mut q = qx(&v);
         for _ in 0..2 {
             for (a, b) in vs.iter().zip(&qs) {
@@ -1356,7 +1380,35 @@ pub fn gaussian_gate(n: i32, h: i32, offsets: &[Site], steps: usize) {
                 axpy(-s, b, &mut q);
             }
         }
-        let nrm = dot(&q, &v).sqrt();
+        q = qx(&v);
+        let nrm = dot(&q, &v).max(0.0).sqrt();
+        let exhausted = it > 0 && nrm < 1e-9;
+        if exhausted || it + 1 == steps || (it > 0 && it % 20 == 0) {
+            // Ritz vector and its Rayleigh quotient, evaluated afresh
+            let k = al.len();
+            let mut t = Mat::zeros(k, k);
+            for i in 0..k {
+                t.set(i, i, al[i]);
+                if i > 0 {
+                    t.set(i, i - 1, be[i - 1]);
+                    t.set(i - 1, i, be[i - 1]);
+                }
+            }
+            let (e, y) = jacobi(&t);
+            let mut x = vec![0.0; c.nl];
+            for i in 0..k {
+                axpy(y.at(i, k - 1), &vs[i], &mut x);
+            }
+            let q1 = qx(&x);
+            let ax = apply(&q1);
+            let ray = dot(&ax, &q1) / dot(&x, &q1);
+            let res: Vec<f64> = ax.iter().zip(&x).map(|(a, b)| a - ray * b).collect();
+            let rn = (dot(&qx(&res), &res).max(0.0) / dot(&x, &q1)).sqrt();
+            println!("  step {:4}: Ritz {:.10} Rayleigh {:.10} residual {:.1e} highest {:.6}", k, e[k - 1], ray, rn, e[0]);
+            if exhausted || rn < 1e-9 {
+                break;
+            }
+        }
         if it > 0 {
             be.push(nrm);
         }
@@ -1368,23 +1420,5 @@ pub fn gaussian_gate(n: i32, h: i32, offsets: &[Site], steps: usize) {
         vs.push(v);
         qs.push(q);
         v = w;
-        if (it + 1) % 20 == 0 || it + 1 == steps {
-            let k = al.len();
-            let mut t = Mat::zeros(k, k);
-            for i in 0..k {
-                t.set(i, i, al[i]);
-                if i > 0 {
-                    t.set(i, i - 1, be[i - 1]);
-                    t.set(i - 1, i, be[i - 1]);
-                }
-            }
-            let (e, _) = jacobi(&t);
-            let low = e[k - 1];
-            println!("  step {:4}: lowest {:.10} next {:.10} highest {:.6}", it + 1, low, e[k - 2], e[0]);
-            if (low - last).abs() < 1e-10 {
-                break;
-            }
-            last = low;
-        }
     }
 }
