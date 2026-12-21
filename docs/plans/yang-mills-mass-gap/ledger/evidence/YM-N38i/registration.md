@@ -9,7 +9,7 @@ and use the signed polynomial P=(u-4d)^2-8V from the accompanying
 paper. No new pin fixtures or data sources.
 
 Construct exact directed coefficients at dyadic scale 2^80 using
-48 positive Bessel terms with the prior geometric remainder.
+the positive Bessel terms k=0,...,48 with the prior geometric remainder (the unchanged N38h reader).
 Read Gram intervals unchanged, subtract products of the means,
 and center out the exact constant row. Construct the upper-triangle
 signed pair coefficient interval, twice the off-diagonal one.
