@@ -16,8 +16,12 @@ are specified. The full two-corner sign remains open.
 ## Labels
 
 - **Conjectured**, a new natural-language all-spin finite-geometry
-  proof awaiting cross-family review. All bounds below are
-  deterministic rational inequalities.
+  proof accepted in an independent Codex-family paper review
+  (4034e03d0), with the precision clarification in
+  section 2. Cross-family paper review remains outstanding.
+  The local Qwen-assisted independent exact scalar check
+  passed all 58 comparisons; the primary exception is
+  recorded below.
 - **Derived algebra and design**, unexecuted full two-corner
   contraction. Independent source freeze is required before
   numerical validation or measurement.
@@ -881,7 +885,11 @@ remain part of the calculation.
 ### 6d. Isotropic lower controls by averaging the input
 
 The electric-only negative control extends to the actual
-isotropic magnetic measure, by projecting in the *input*
+isotropic magnetic measure. Independent paper reviewer
+4034e03d0 found the input-Haar projection giving the
+isotropic t_C lower; the following derivation uses it with
+the tighter N38h mean upper, and extends it to u_C.
+Project in the *input*
 rather than the output coordinates. Fix g and Y in
 H_C(g;x,Y), and consider the function of x under product
 Haar. Integrating two of its three input chords eliminates
@@ -1110,8 +1118,11 @@ machine slots were released.
 
 Stage A rational checks are complete with the recorded
 endpoint-comparison exception. No GPU acquisition was
-made. The full paper argument still requires the
-independent review verdict. The full
+made. The initial two-face paper argument and
+shared-frame formulas (11)--(14) were accepted by the
+independent same-family reviewer 4034e03d0. Cross-family
+paper review and review of the newer (15)--(16) and
+u_C obstruction remain outstanding. The full
 six-face rank, Gram, tail and sign have not been
 evaluated. In particular the full two-corner graph,
 arbitrary spatial pins, and the row-sum gluing bound of
