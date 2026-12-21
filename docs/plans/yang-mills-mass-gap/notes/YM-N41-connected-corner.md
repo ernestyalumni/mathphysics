@@ -1396,9 +1396,18 @@ and the signed orientation contrast. Exit zero in
 2.57 seconds, peak RSS 18592 KiB. Its complete sealed
 594-coefficient table hash is
 22fb865898ed7ff048330f9d6e633f2164d839ace9f491a9885dc09f9ebeaa53.
-The independent Cartesian coefficient comparison is
-pending. A uniform chart enclosure remains a separate
-subsequent stage.
+The independently frozen Cartesian Bareiss solve was
+executed locally by the PI and passed all residual,
+mean-degree, prior fixture, 18 direct held-out and
+orientation controls. Its 594 coefficient rows match
+the spin/Gaussian result byte-for-byte with the same
+hash above. This is exact algebra reproduced by
+independent implementations of the same Codex family.
+Under the invariant basis/rank premise, all six
+cap-one moment polynomials are thus available for
+the separately registered signed-range cover.
+No uniform sign or untruncated result is inferred
+from the coefficient extraction.
 
 ## Stage E1a sparse irreducible H and compact color projection
 

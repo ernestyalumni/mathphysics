@@ -112,3 +112,22 @@ Its exact original remains in the private evidence
 archive. CPU released. Independent Cartesian coefficient
 comparison pending. No signed uniform chart enclosure
 or newly evaluated physical row is part of this solve.
+
+## Joint exact result
+
+The executing PI ran the independently frozen Cartesian
+Bareiss solver locally, after both raw tables sealed and
+all 594 input fields agreed. It reports all 594 residuals,
+84 mean zeros, 42 prior fixture fields, 18 direct held-out
+fields and orientation control passed. The full Cartesian
+and spin coefficient files compare byte-for-byte, with
+the same exact SHA-256
+22fb865898ed7ff048330f9d6e633f2164d839ace9f491a9885dc09f9ebeaa53.
+The two contraction implementations and two exact solve
+algorithms are independent implementations of the same
+Codex family. The reconstructed uniform invariant
+polynomials now have matching algebraic coefficients
+under the reviewed basis/rank premise. A separately
+registered signed-range cover remains necessary for any
+uniform cap-one comparison. No all-spin or continuum
+conclusion follows from extraction.
