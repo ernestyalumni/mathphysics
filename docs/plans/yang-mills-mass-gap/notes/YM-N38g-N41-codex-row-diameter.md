@@ -175,3 +175,11 @@ No new spin sum, tail cutoff, numerical acquisition, arbitrary-tilt estimate, jo
 ## Resume here
 
 The sharper common-profile row estimate and its exact conditional thresholds are available for the original N38g/N41 finite-ring procedure. Any later graph may use them only after establishing the uniform electric-row variance budget on its actual magnetic reference and verifying both complementary arc profiles. The full double-corner problem still requires the joined row moment and a valid uniform e bound.
+
+## Literature provenance addendum
+
+The Dobrushin coefficient (the total variation diameter of conditional rows), its oscillation contraction property, contraction under composition, and the associated strong data-processing and maximal-correlation framework are classical. Background includes Y. Polyanskiy and Y. Wu, *Strong data-processing inequalities for channels and Bayesian networks*, arXiv:1508.06025. Del Moral's 2018 notes, Section 4.4.1, are an additional pointer to the coefficient and oscillation argument. See also the earlier bibliography in YM-R173-moving-cuts.md. [Polyanskiy and Wu](https://arxiv.org/abs/1508.06025)
+
+The normalized common reweighting in Section 1 lies within the broader subject of posterior stability. B. Sprungk, *Inverse Problems* 36 (2020), 055015, studies local stability of Bayesian posteriors, including stability estimates using bounded likelihoods and Lp norms. [Sprungk](https://doi.org/10.1088/1361-6420/ab6f43)
+
+The PI inspected the literature pointers supplied for this addendum. This reviewer checked the existing program bibliography and did not independently inspect the external papers. Whether those works or earlier sources contain the exact asymmetric common-profile bound (1), or its sharp symmetric specialization, remains unresolved. The contribution of this note is a self-contained derivation of that explicit bound and its use with both actual Wilson return profiles in the specified finite graphs. The broader contraction framework is established machinery. No novelty or priority claim is made for the bound, its proof or its finite Wilson application.
