@@ -1,7 +1,8 @@
 # YM-N36br-opus result
 
 Registration: `registration.md` (b7597dd78; addendum A1 in 2d7635992 before any run; A2 in d289ed7c3 before R8;
-A3 before R4b and R6b). Program: `Rust/exact-transfer/examples/ym_n36br_review.rs`. One CPU core, nice 19,
+A3 was written before R4b and R6b ran, but was committed only together with their results in cc2f7be85, so git does
+not show that order). Program: `Rust/exact-transfer/examples/ym_n36br_review.rs`. One CPU core, nice 19,
 address cap 512 MiB, about five minutes in total. No GPU.
 
 Commands, from the example directory, with a build directory outside the repository:
