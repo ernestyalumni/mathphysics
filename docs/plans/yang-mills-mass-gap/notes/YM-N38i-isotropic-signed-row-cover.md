@@ -146,3 +146,75 @@ specified node or time cap stops the traversal. If unresolved,
 inspect the genuine unresolved boxes as guidance for a later
 preregistered algorithm, or seek a stronger common covariance
 upper bound.
+
+### Two possible stronger, separate follow-ups
+
+These are paper designs only and are outside the frozen primary cover.
+
+**Joint mean-variance box certificate.** The preceding N38h
+bound pays the largest variance and smallest row mean separately,
+even when they cannot occur together. For each nonconstant feature
+take an upper amplitude a_i >= sup_x |c_i F_i(x)| from N38h's
+spin-network bound. Write v_i(x)=a_i z_i(x) with |z_i|<=1, and
+omit coordinates whose amplitude is zero. Then (1) has the form
+
+    P(z) = (u0 + nu·z)^2 - 8 z^T B z,
+    u0=1-4d,  nu_i=a_i m_i,  B_ij=a_i a_j Sigma_ij.
+
+For any choice of nonnegative coefficients lambda_i, the sufficient
+condition
+
+    [ u0² - sum lambda_i    u0 nu^T                  ]
+    [ u0 nu                nu nu^T - 8B + diag(lambda) ] >= 0
+
+is immediate from its quadratic form on (1,z).
+Indeed that form is P(z)-sum lambda_i (1-z_i²), so the stated
+matrix positivity implies P>=0 on the full independent feature
+box. The matrix is affine in the lambda_i. A candidate from
+an SDP solver is just a proposal: rational directed bounds for
+u0, nu and B and exact interval LDL or a rational PSD witness
+are required. Failure of this sufficient test may merely reflect
+an unrealizable feature tuple or the restrictions of the diagonal
+certificate. In particular it does not establish a bad physical
+row. This gives a distinct possible global bound without any pin
+search. A cruder grouping alternative uses Minkowski for the
+Sigma norm, then the convex maximum of
+sqrt(8)||v_G||_{Sigma_GG}-sum_{i in G}m_i v_i over the corners
+of each small group box. Summing those maxima and comparing with
+u0 yields another sufficient test, with no assumptions on the
+sign of cross-group covariances. Keep these designs separate from
+the preregistered interval run.
+
+**Rational chart polynomial in Bernstein form.** For any of the
+eight sign charts, let r_g=1+|z_g|². Multiply P(q(z)) by
+prod_g r_g^4. This multiplier is strictly positive everywhere
+on the chart rectangle, including outside the product of unit
+balls. Each chord's polynomial numerator then has total degree
+at most eight in its parameter group, because each coordinate
+numerator and each unused denominator factor have degree at
+most two. The exact resulting six-variable polynomial has
+a valid rectangular degree bound eight in every variable.
+There are at most 9^6 tensor-product Bernstein coefficients
+per chart under that bound. A box with all coefficients
+nonnegative is a sufficient positive box since the Bernstein
+basis is positive and sums to one. Convert from the power basis
+by the rational triangular identity
+
+    t^k = sum_{j=k}^n [binom(j,k)/binom(n,k)] B_j^n(t),
+    B_j^n(t)=binom(n,j)t^j(1-t)^(n-j),
+
+on each coordinate rescaled affinely to [0,1]. Repeated midpoint
+subdivision is the de Casteljau convex combination with weights
+1/2, directed exactly. It preserves coefficient intervals and tends
+to the value of the polynomial on shrinking boxes; a strict
+uniformly positive polynomial on a compact domain is therefore
+certified after finite subdivision given sufficiently narrow
+coefficient interval bounds. Replace a coefficient interval by
+its lower bound only after this transform. This respects the
+actual rational chart dependency rather than interval-enclosing
+each quaternion coordinate independently. For a future GPU
+implementation, each depth-step is a batched positive tensor
+contraction, with the directed arithmetic and exact coefficient
+scale specified and registered before any runs. The coefficient
+array may be tiled by chart and variable, without constructing a
+full transfer matrix.
