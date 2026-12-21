@@ -4,7 +4,7 @@ import argparse
 import csv
 from fractions import Fraction
 from itertools import product
-from math import isqrt, prod
+from math import isqrt, lcm, prod
 from pathlib import Path
 
 import numpy as np
@@ -130,7 +130,7 @@ def check_csv(path, expected):
             raise ValueError(f"{path.name}: field mismatch at CSV row {i}")
 
 
-def verify(row_path, basis_path):
+def verify(row_path, basis_path, matrix_path):
     columns = monomials(2)
     if len(columns) != 99 or len(monomials(1)) != 15 or len(GRID) != 15625:
         raise ValueError("basis or grid size mismatch")
@@ -145,19 +145,25 @@ def verify(row_path, basis_path):
     header = ("row_id", "grid_index", *AXES, *(f"x{rim}_{j}" for rim in (12, 13, 23) for j in range(4)))
     records = [header]
     minor = []
+    matrix_records = [("row_id", *(f"c{j:03d}" for j in range(len(columns))))]
+    row_scales = 1
     for row_id, grid_index in enumerate(indices):
         params, points = exact_row(grid_index)
         invariants = rational_invariants(points)
-        residues = [a.numerator * pow(a.denominator, -1, prime) % prime for a in invariants]
-        minor.append([prod(pow(a, e, prime) for a, e in zip(residues, exps)) % prime for exps in columns])
+        entries = [prod(a**e for a, e in zip(invariants, exps) if e) for exps in columns]
+        matrix_records.append((row_id, *entries))
+        row_scales = row_scales * lcm(*(a.denominator for a in entries)) % prime
+        minor.append([a.numerator * pow(a.denominator, -1, prime) % prime for a in entries])
         records.append((row_id, grid_index, *params, *(x for point in points for x in point)))
     det = determinant(minor, prime)
     if det == 0:
         raise ValueError("singular rational-chart witness modulo the prime")
     if row_path:
         check_csv(row_path, records)
+        check_csv(matrix_path, matrix_records)
         check_csv(basis_path, [("column", *LABELS), *((i, *col) for i, col in enumerate(columns))])
     print(f"rank={len(indices)} prime={prime} unscaled_det_mod_prime={det} selected_csv_checked={bool(row_path)}")
+    print(f"row_cleared_det_mod_prime={det * row_scales % prime}")
     print("selected_grid_indices=" + ",".join(map(str, indices)))
 
 
@@ -165,7 +171,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rows", type=Path)
     parser.add_argument("--basis", type=Path)
+    parser.add_argument("--matrix", type=Path)
     args = parser.parse_args()
-    if bool(args.rows) != bool(args.basis):
-        parser.error("--rows and --basis must be supplied together")
-    verify(args.rows, args.basis)
+    if sum(map(bool, (args.rows, args.basis, args.matrix))) not in (0, 3):
+        parser.error("--rows, --basis, and --matrix must be supplied together")
+    verify(args.rows, args.basis, args.matrix)
