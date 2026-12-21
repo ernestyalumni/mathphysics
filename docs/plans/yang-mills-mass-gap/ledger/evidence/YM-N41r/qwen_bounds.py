@@ -1,4 +1,5 @@
 from fractions import Fraction
+from math import factorial
 
 def bounds(n, w, K):
     term = Fraction(1, 1)
@@ -15,8 +16,8 @@ def alpha(n, x, K):
     h_n_lo, h_n_hi = bounds(n, w, K)
     h_0_lo, h_0_hi = bounds(0, w, K)
     num = x ** n
-    lo = num / (n + 1) / h_n_hi / h_0_lo
-    hi = num / (n + 1) / h_n_lo / h_0_hi
+    lo = num * h_n_lo / (factorial(n + 1) * h_0_hi)
+    hi = num * h_n_hi / (factorial(n + 1) * h_0_lo)
     return (lo, hi)
 
 def upper_sums():
@@ -33,10 +34,10 @@ def upper_sums():
         B += d * a * a * a
         G += d * a
     G += 1
-    G += Fraction(1, 2)
+    G += 1
     n = 4
     d = n + 1
-    a = Fraction(6, 5) ** n / (n + 1)
+    a = Fraction(6, 5) ** n / factorial(n + 1)
     A += d * d * a * a * a * a / (1 - Fraction(2304, 1000000))
     B += d * a * a * a / (1 - Fraction(96, 10000))
     G += d * a / (1 - Fraction(24, 100))
