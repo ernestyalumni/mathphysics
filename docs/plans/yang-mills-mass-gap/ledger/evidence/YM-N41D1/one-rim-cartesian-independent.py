@@ -216,6 +216,30 @@ def reduced_scalar(x: FixedQuaternion) -> Polynomial:
     return quaternion_product(quaternion_product(xq, y), g)[0]
 
 
+def reduce_unit_sphere(poly: Polynomial, offset: int) -> Polynomial:
+    """Reduce q0^2 to 1 - q1^2 - q2^2 - q3^2 at a specified quaternion."""
+    answer: Polynomial = {}
+    for exponent, coefficient in poly.items():
+        pairs, remainder = divmod(exponent[offset], 2)
+        base = exponent[:offset] + (remainder,) + exponent[offset+1:]
+        terms: Polynomial = {base: coefficient}
+        for _ in range(pairs):
+            next_terms: Polynomial = {}
+            for power, value in terms.items():
+                accumulate(next_terms, power, value)
+                for axis in range(offset+1, offset+4):
+                    incremented = power[:axis] + (power[axis]+2,) + power[axis+1:]
+                    accumulate(next_terms, incremented, -value)
+            terms = next_terms
+        for power, value in terms.items():
+            accumulate(answer, power, value)
+    return answer
+
+
+def sphere_normal_form(poly: Polynomial) -> Polynomial:
+    return reduce_unit_sphere(reduce_unit_sphere(poly, 0), 4)
+
+
 def direct_one_rim(regime: str, x: FixedQuaternion) -> tuple[tuple[Fraction, ...], int, int]:
     cutoff = 2
     temporal = scalar_moments(tuple(alpha(regime, n) for n in range(2*cutoff+1)))
@@ -223,7 +247,8 @@ def direct_one_rim(regime: str, x: FixedQuaternion) -> tuple[tuple[Fraction, ...
     original = weighted_character_sum(original_scalar(x), cutoff, 12, regime, 2)
     H = integrate_group(original, 8, temporal)
     # This is a check of the direct nonshared-frame integral, not its implementation.
-    assert H == weighted_character_sum(reduced_scalar(x), cutoff, 8, regime, 3)
+    reduced = weighted_character_sum(reduced_scalar(x), cutoff, 8, regime, 3)
+    assert sphere_normal_form(H) == sphere_normal_form(reduced)
 
     mean_g = integrate_group(H, 4, magnetic)
     mean_y = integrate_group(H, 0, temporal)
