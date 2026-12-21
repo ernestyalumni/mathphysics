@@ -1,0 +1,40 @@
+# Independent mathematical design review of N41D1
+
+**Verdict: accept the full conjugation-sector Gram, denominator (4), numerator envelope (5), and signed CRT criterion at `85f0db9d042bd42de507bc34ecc2f0af00097c1f`.** Clarify the independent-validation prescription at line 250 before reporting a D0 validation. This is a paper design verdict. No moment, GPU primitive, error enclosure, run, or Wilson sign was verified computationally.
+
+## Representation and common-frame Gram, lines 9–116
+
+In the orbit-sum basis the coefficient of a fixed output string with $i$ ones in $g v_j$ is the sum over overlaps $r$ of its ones with the $j$ input ones. Counting placements gives exactly (1), with no binomial normalization denominator. Pairing every string with its binary complement gives the signed anti-diagonal form $C_n$ and the dual conversion in line 22. The displayed ratio $z_{i+1}/z_i=-(m-r+i+1)/(n-i)$ kills the raising derivative. Divided lowering powers have integer binomial entries. Distinct summands are orthogonal in the binomial metric. On a single summand, invariance fixes the induced metric up to its highest-weight norm $c_J$, giving $c_J N_J$ and the stated left inverse. These identities also explain the transpose on the two sides of the bilinear open coefficient in line 88.
+
+I expanded the three original traces from D0. In the third, the index chain is $(X_3)_{ab}(N_2)_{bc}(G_3)_{cd}(A_3)_{de}(G_3^{-1})_{ef}(N_3^{-1})_{fa}$. In the first and second the inverse shared entries are $(G_1^{-1})_{jk}$ and $(G_2^{-1})_{mn}$. Converting inverse entries to transposed dual legs gives exactly the shared row order $(k,n,c,f)$ and column order $(j,m,d,e)$. Summing the paired fusion paths preserves the repeated copies of the same final $D^r$. The shared field can reach $4K$ in one replica.
+
+Under conjugation the value vector at label $r$ transforms as $V_r\otimes V_r^*$. It contains a single copy of each $V_j$ for even $0\le j\le2r$. Schur's lemma forces the **uncentered** matrix $E[ff^*]$ to vanish between inequivalent $j$, and each block between equal $j$ has the form $\gamma_j[r,r']N_j^{-1}$. This follows by multiplying an invariant value Gram by the invariant metric $N_j$ to obtain an intertwiner. The multiplicity indices $r,r'$ are in general coupled: for example the constant and $\chi_2$ both have scalar conjugation type and their cross entry is $3\beta_2$ in the indicated magnetic convention. Subtracting the means in the scalar sector would change the six raw moments. The argument is linear in the real central functional, and requires positivity only to interpret a quadratic form as a probabilistic squared norm.
+
+There is **one** diagonal conjugation on the three magnetic variables in $U_0,V_0$. Its fixed space at a triangle-admissible triple of conjugation types is a single singlet. In the value space its projector is $T_0S_0$; in the coefficient space of $a^{\mathsf T}f$ it is $(T_0S_0)^{\mathsf T}$. Contracting with the inverse metric gives $S_0 N^{-1}S_0^*=1/c_0$. Take the singlet dot product across the entire magnetic triple before the quadratic expression, retaining all multiplicity axes and their Gram blocks. As a paper check, the reading $\operatorname{Im}(Y_1)\cdot\operatorname{Im}(Y_2)$ for two independent Haar unit quaternions survives a common rotation, has squared norm $3/16$ (each vector coordinate has variance $1/4$), and is killed by separate rotation averages. This detects the difference even with the third magnetic factor constant. The choice of mean versus full Gram for the shared $g$ and each $Y$ in lines 110–116 agrees with D0's six replica definitions.
+
+## Clearing integer, range and CRT, lines 145–201
+
+The integer total Casimir in the raw direct or dual generators has distinct eigenvalues $j(j+2)$ on the possible irreducible labels. Lagrange interpolation gives their projectors over the rationals, with denominator dividing $L_{\le D}$ for every product of total degree at most $D$. Including an absent same-parity label contributes a zero projector. For example for two fundamentals the possible eigenvalues are 0 and 8, with singlet projector $(8I-\mathcal C)/8$. Central averaging adds at most one common central-coefficient denominator per independent group integration.
+
+| Source in the original two-replica scalar | Maximum charge |
+|---|---|
+| Three fixed input quaternions | Degree $2K$ per quaternion, including inverse orientation |
+| Six rim weights | Twelve factors of $A_\alpha$ from the squares |
+| Four independent nonshared frames | Four factors of $A_\alpha L_{\le2K}$ |
+| At most two shared frames | Two factors of $A_\alpha L_{\le8K}$ |
+| At most six magnetic variables | Six factors of $A_\beta L_{\le2K}$ |
+| Common Haar rotation in the second replica | One factor of $L_{\le6K}$ |
+
+Multiplying gives (4). This inventory is deliberately loose when shared variables coincide. Real characters and real central coefficients make the final Gaussian-rational scalar real. Intermediate fusion and dual conversions can introduce additional denominators. Every actual modular inverse must be admissible at each chosen prime even when its denominator cancels from the final scalar.
+
+For the range bound use orthonormal spin coordinates. Each central tensor integral has operator norm at most one when all central coefficients have modulus at most one, by orthogonal spectral resolution. Fixed group entries are bounded by one in modulus. One replica uses trace lengths $4,4,6$. Two replicas and one common rotation inserted twice per rim give at most 34 summed magnetic indices, each of range at most $K+1$. The sum of absolute rim weights costs at most $[\sum_{n=0}^K(n+1)]^6$. This proves (5) even for formal coefficient choices. Telescoping with norm-one factors gives the specialization charge $B_K(18\delta_\alpha+6\delta_\beta)$ at the finite rim cutoff.
+
+For each moment form the residues of the **cleared** scalar $\mathcal Q M_j$. Distinct admissible primes with product strictly greater than $2\mathcal Q B_K$ make its signed integer representative unique. Real and imaginary components can be handled separately in the Gaussian-integer representation. A prime split in the Gaussian integers causes no issue for these operations when every inverted scalar denominator is a unit. Neither factor inventories nor a certified product for an actual fixture were supplied at this pin, so no completed reconstruction can be inferred.
+
+An independent cross-check of clearing is available from D0's Cartesian formulas. For total degree at most $D$, the denominator of the angular average of a vector monomial divides $(2\lfloor D/2\rfloor+1)!!$. The remaining scalar polynomial has degree at most $D$ and integer coefficients up to that denominator. The central integral of its $k$th power coordinate $q_0^k$ is an integer-coefficient sum of central moments divided by $2^k$. Thus $2^D(2\lfloor D/2\rfloor+1)!!$ in place of each $L_{\le D}$ gives a second valid clearing construction with the same coefficient and input charges. The gcd of two valid full clearing integers also clears the full scalar. This optional paper observation was not used to approve (4), and would require its own frozen preflight before changing a run.
+
+## Independent validation and scope
+
+**Qualification at line 250.** A full linked spin-network Gram is a useful supplemental comparison for D1. The original `ledger/evidence/YM-N41/common-frame-moment-registration.md`, lines 74–79, prescribes an independently generated Cartesian quaternion reader and forbids reuse of the primary projector or contraction. A Gram-only comparison does not complete that particular registered Cartesian control. Record which comparison actually passed and its fixture coverage. No algebraic correction to (2)–(5) is needed.
+
+I reviewed the mathematical note and its registered moment definitions. I did not inspect or validate the CUDA source, generate maps or primes, reproduce any fixture output, verify device-memory or throughput claims, or certify the separate rim-tail and uniform input-domain obligations.
