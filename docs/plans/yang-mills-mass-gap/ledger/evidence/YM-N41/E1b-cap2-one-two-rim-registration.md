@@ -104,3 +104,31 @@ and partial data. No retry without separately
 registered correction. The next physical cap-two
 host export or full-three-rim contraction needs
 its own registration after this exact control passes.
+
+## Primary result
+
+The restricted K2 primary 8a8115300 and independent
+two-rim Cartesian reader 20a62b83a froze before the
+single registered run. Exit zero and 22/22 internal
+controls, wall 57.02 s, peak RSS 166832 KiB. The
+complete exact output E1b-primary.csv has 108 rows,
+5199 bytes, SHA-256
+
+    f1e28056843191fbc1348188f4dc68bb27f97f517a8c42993ef9e567e17f4cd5
+
+and the 18 occupancy rows E1b-stats.csv have 675
+bytes, SHA-256
+
+    461fd0926427f0a3ac25febcacd4b720319a32476856ab0f2a2a43ee9715e46d
+
+All 54 K2 one-rim keys match the sealed c47e21bb8
+character-only reference exactly. The complete theta
+flat mixed-channel and deletion controls pass. Max
+sparse counts on the restricted fixture set were
+H1105, PHcompact232, PHexpanded1105. These are
+observed counts at the two-rim cap-two algebraic
+regulator, not a full-three-rim size prediction.
+The primary CPU resource was released. The separate
+54-key two-rim reference comparison remains pending
+at this checkpoint. No physical coupling, third-rim
+cap-two contraction or GPU acquisition.

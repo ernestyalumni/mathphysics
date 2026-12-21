@@ -1471,6 +1471,34 @@ No GPU computation, cap-two physical bundle,
 uniform row sign or full-spin bound was acquired
 by this export. The CPU slot was released.
 
+## Stage E1b restricted cap-two exact moments
+
+The irreducible recoupled H and compact color projection
+have now run at cap two on one- and two-rim subsets,
+with all six raw moments at Haar and formal central
+coefficients. Primary 8a8115300 and separate Cartesian
+reader 20a62b83a froze before the only primary run.
+The exact registered 108 fields and eighteen sparse
+occupancy rows are E1b-primary.csv and E1b-stats.csv.
+Exit zero, 22/22 internal checks, 57.02 seconds, max
+RSS 166832 KiB. All 54 one-rim fields reproduce the
+separate higher-spin character reference c47e21bb8.
+The two-rim flat exact theta sum includes the shared
+J=4 channel beyond rim cap two, and its deliberate
+omission fails the positive coefficient control.
+Independent 54-field two-rim comparison pending.
+
+The maximum observed counts were H1105, compact
+projected H232 and expanded projected H1105 on
+these restricted fixtures. The larger CPU memory
+cost reflects exact rational pair and Gram caching.
+A full cap-two host bundle plus the separately
+validated modular axis consumer is preferable to
+forming a dense three-rim CPU Gram, but its
+actual assembly and memory costs still need
+validation. No full-three-rim cap-two, physical
+higher-cap coupling or GPU run occurred here.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded
