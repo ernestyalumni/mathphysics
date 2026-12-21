@@ -1354,8 +1354,13 @@ were frozen before acquisition. The primary passed all
 16628 KiB), exit zero. Its complete 1800 matrix-entry
 pair integrals, at Haar and formal central coefficients,
 are in `ledger/evidence/YM-N41/E0-pairs-primary.csv`,
-with SHA-256 in the registration. Independent exact
-replay is reported separately. This validates a small
+with SHA-256 in the registration. Independent Cartesian
+receipt 92684b287 matches all 1800 forward pair entries
+byte-for-byte (1578 zero entries). That reader validates
+the registered low-label pair table and its own scalar,
+trace and support tests. The larger-label, inverse
+orientation and cap-one Casimir controls were internal
+to the primary. This validates a small
 algebraic primitive and does not acquire cap-two physical
 row moments. The next label-block streamed architecture
 and rational common-singlet color basis are in
@@ -1363,6 +1368,23 @@ and rational common-singlet color basis are in
 The independent modular CUDA axis primitive can eventually
 consume its coefficient tables after their own validation;
 no GPU production or large dense Gram is authorized here.
+
+## Stage D0d independent spin extraction adapter
+
+The D0d uniform cap-one chart author has a separate
+invariant interpolation packet selecting 99 exact
+quaternion triples. The spin extraction adapter
+`ledger/evidence/YM-N41/d0d_spin_rows.py`
+is frozen at f01dc3d85 with the selected table's
+locked SHA-256 and three fixed 33-row batches.
+It reuses the verified D0c physical coefficient grid
+and full three-rim spin engine, independently of the
+Cartesian evaluator. All six exact rational raw
+moments for each selected row will be compared after
+both extraction tables seal. No acquisition before
+the complete rank replay and both evaluation freezes.
+Interpolation and a uniform signed chart enclosure
+are separate subsequent steps.
 
 ## Not done / not checked
 

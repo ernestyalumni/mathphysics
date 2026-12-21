@@ -164,3 +164,15 @@ b757dc2baed0ebafdaddcc1ea50cb80f194737db80cf8b3c39594d32e39f57fa.
 All large-spin, inverse-orientation and small-Casimir regression
 controls passed. No physical moment, GPU, retry or source
 change was made.
+
+## 4. Independent result
+
+Receipt 92684b287 reproduces all 1800 forward pair entries
+byte-for-byte, with the same SHA-256. Its own scalar, trace,
+magnetic-support and monomial controls passed. Of the 1800
+entries 1578 are zero. The independent Cartesian reader
+does not verify the primary's larger-label or inverse
+checks, which remain explicitly internal controls. Both
+CPU slots released. This is exact algebraic primitive
+verification by independently implemented readers of the
+same Codex family, not a cap-two physical moment result.
