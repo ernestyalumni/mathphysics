@@ -15,3 +15,6 @@ Known-target inputs and seven lower polynomials as in F5r, unchanged sealed F4r 
 
 Predict at least one of the seven matrices admits a rational dual witness; the five known-positive Bernstein tests may also fail this restricted Gram class. Exact negative witness verifies only diagonal-shift impossibility. Preserve all outputs and failed attempts. Independently verify every accepted sparse vector/weight witness on a separately reconstructed exact Q, including the original normalization d_n and exact rational negative trace. One niced CPU, 300 s/512 MiB each, already installed compatible system Python NumPy/SciPy for heuristic only, no GPU, new data or physical claim.
 
+
+Executable output schema JSON tests list, same seven target/bound strings, decision OBSTRUCTED or UNRESOLVED, witness null or {trace: exact fraction string, vectors:[{alpha: exact fraction string, entries:[[zero-based original-basis index, exact fraction string],...]}]}, reason and iterations. Use exactly the independently checked F5r raw reconstruction. The primary checks its own rational witness before sealing. Independent reader must not use this module or search results beyond the sealed candidate vectors/weights; reconstruct Q separately. Source freeze only.
+
