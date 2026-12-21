@@ -1,0 +1,12 @@
+##### group U
+error: header line is not name/value pairs: # YM-NA1 window v1
+exit 1
+##### group A
+error: header line is not name/value pairs: # YM-NA1 window v1
+exit 1
+##### group S
+error: header line is not name/value pairs: # YM-NA1 window v1
+exit 1
+##### group B
+error: header line is not name/value pairs: # YM-NA1 window v1
+exit 1

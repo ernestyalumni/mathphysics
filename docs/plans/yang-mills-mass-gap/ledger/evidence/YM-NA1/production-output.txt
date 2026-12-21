@@ -1,0 +1,276 @@
+##### group U
+
+RUN u1 beta 2 n 2 W 8 L 24 J 4 configs 2000 cubes 16 steps 2,5,9,14 seed 7310000100
+  stationarity: largest |z| of the weighted mean change over 24 observables 1.67
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 1.24248 (log error 0.0423) tau 0.48 growth -0.0350 +- 0.0194
+    level 0 broad   : R = 1.07004 (log error 0.0333) tau 0.53 growth -0.0024 +- 0.0118
+    level 0 momentum: R = 1.13132 (log error 0.0169) tau 0.49 growth -0.0017 +- 0.0093
+    level 1 center  : R = 0.81871 (log error 0.0400) tau 0.56 growth -0.0269 +- 0.0163
+    level 1 broad   : R = 0.70786 (log error 0.0376) tau 0.55 growth +0.0124 +- 0.0122
+    level 1 momentum: R = 0.80844 (log error 0.0208) tau 0.47 growth +0.0153 +- 0.0104
+    level 2 center  : R = 0.55517 (log error 0.0359) tau 0.56 growth -0.0024 +- 0.0141
+    level 2 broad   : R = 0.50499 (log error 0.0444) tau 0.54 growth +0.0167 +- 0.0131
+    level 2 momentum: R = 0.63115 (log error 0.0245) tau 0.45 growth +0.0203 +- 0.0120
+    level 3 center  : R = 0.42507 (log error 0.0412) tau 0.53 growth -0.0052 +- 0.0133
+    level 3 broad   : R = 0.41602 (log error 0.0463) tau 0.51 growth +0.0090 +- 0.0150
+    level 3 momentum: R = 0.54949 (log error 0.0252) tau 0.44 growth +0.0211 +- 0.0146
+  fold 0: selected level 3 center width 0.5; 4 Var = 0.7309, 4 E = 0.6119, Omega(1/2) = 2.6500 (log error 0.079)
+          selected linear test level 3 broad; R = 0.4063 (log error 0.075)
+  fold 1: selected level 3 broad width 0.5; 4 Var = 0.7074, 4 E = 0.5758, Omega(1/2) = 2.7766 (log error 0.094)
+          selected linear test level 3 broad; R = 0.4262 (log error 0.056)
+  RESULT J 4 Omega(1/2) 2.7125 upper limit (3 sigma) 3.5169 | R 0.4161 upper limit (3 sigma) 0.5065
+
+RUN u1 beta 2 n 2 W 12 L 24 J 6 configs 2000 cubes 16 steps 5,11,20,31 seed 7310000110
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.12
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.92783 (log error 0.0455) tau 0.53 growth +0.0327 +- 0.0275
+    level 0 broad   : R = 0.68076 (log error 0.0283) tau 0.43 growth +0.0005 +- 0.0124
+    level 0 momentum: R = 0.71163 (log error 0.0142) tau 0.50 growth +0.0009 +- 0.0103
+    level 1 center  : R = 0.54379 (log error 0.0386) tau 0.50 growth +0.0267 +- 0.0196
+    level 1 broad   : R = 0.40668 (log error 0.0272) tau 0.48 growth +0.0095 +- 0.0121
+    level 1 momentum: R = 0.44304 (log error 0.0149) tau 0.46 growth +0.0064 +- 0.0105
+    level 2 center  : R = 0.32330 (log error 0.0458) tau 0.53 growth +0.0117 +- 0.0149
+    level 2 broad   : R = 0.27461 (log error 0.0332) tau 0.53 growth +0.0088 +- 0.0127
+    level 2 momentum: R = 0.31901 (log error 0.0194) tau 0.45 growth +0.0024 +- 0.0121
+    level 3 center  : R = 0.23266 (log error 0.0468) tau 0.56 growth +0.0076 +- 0.0135
+    level 3 broad   : R = 0.22093 (log error 0.0410) tau 0.54 growth +0.0024 +- 0.0152
+    level 3 momentum: R = 0.26798 (log error 0.0202) tau 0.46 growth -0.0017 +- 0.0149
+  fold 0: selected level 3 broad width 0.5; 4 Var = 0.7204, 4 E = 0.3268, Omega(1/2) = 1.4823 (log error 0.089)
+          selected linear test level 3 broad; R = 0.2285 (log error 0.069)
+  fold 1: selected level 3 broad width 0.5; 4 Var = 0.7250, 4 E = 0.3359, Omega(1/2) = 1.4928 (log error 0.089)
+          selected linear test level 3 broad; R = 0.2142 (log error 0.050)
+  RESULT J 6 Omega(1/2) 1.4875 upper limit (3 sigma) 1.9422 | R 0.2212 upper limit (3 sigma) 0.2648
+
+RUN u1 beta 2 n 2 W 16 L 24 J 8 configs 2000 cubes 16 steps 9,20,36,56 seed 7310000120
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.19
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.58059 (log error 0.0475) tau 0.57 growth not recorded
+    level 0 broad   : R = 0.41700 (log error 0.0315) tau 0.53 growth not recorded
+    level 0 momentum: R = 0.44973 (log error 0.0246) tau 0.49 growth not recorded
+    level 1 center  : R = 0.33595 (log error 0.0367) tau 0.61 growth not recorded
+    level 1 broad   : R = 0.23206 (log error 0.0348) tau 0.55 growth not recorded
+    level 1 momentum: R = 0.25803 (log error 0.0179) tau 0.55 growth not recorded
+    level 2 center  : R = 0.19902 (log error 0.0440) tau 0.57 growth not recorded
+    level 2 broad   : R = 0.15796 (log error 0.0413) tau 0.52 growth not recorded
+    level 2 momentum: R = 0.18536 (log error 0.0207) tau 0.55 growth not recorded
+    level 3 center  : R = 0.13735 (log error 0.0443) tau 0.52 growth not recorded
+    level 3 broad   : R = 0.12694 (log error 0.0408) tau 0.48 growth not recorded
+    level 3 momentum: R = 0.15920 (log error 0.0271) tau 0.54 growth not recorded
+  fold 0: selected level 3 center width 0.5; 4 Var = 0.6965, 4 E = 0.2002, Omega(1/2) = 1.0189 (log error 0.099)
+          selected linear test level 3 broad; R = 0.1314 (log error 0.070)
+  fold 1: selected level 3 broad width 0.5; 4 Var = 0.7343, 4 E = 0.2012, Omega(1/2) = 0.8589 (log error 0.095)
+          selected linear test level 3 broad; R = 0.1228 (log error 0.058)
+  RESULT J 8 Omega(1/2) 0.9355 upper limit (3 sigma) 1.2527 | R 0.1270 upper limit (3 sigma) 0.1539
+
+TREND u1 beta 2 n 2: local exponents alpha = -d ln / d ln J between consecutive windows
+  J 4 to 6: alpha_Omega 1.48 +- 0.31, alpha_R 1.56 +- 0.22
+  J 6 to 8: alpha_Omega 1.61 +- 0.46, alpha_R 1.93 +- 0.30
+  REGISTERED PAIR J 4 and 8: alpha 1.712 +- 0.132: FALLING
+##### group A
+
+RUN su2 beta 2.3235 n 2 W 8 L 24 J 4 configs 2000 cubes 16 steps 2,5,9,14 seed 7310000200
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.95
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.78655 (log error 0.0435) tau 0.47 growth +0.0456 +- 0.0308
+    level 0 broad   : R = 0.47156 (log error 0.0356) tau 0.53 growth +0.0215 +- 0.0141
+    level 0 momentum: R = 0.54915 (log error 0.0183) tau 0.51 growth +0.0064 +- 0.0112
+    level 1 center  : R = 0.58734 (log error 0.0888) tau 0.45 growth -0.0064 +- 0.0596
+    level 1 broad   : R = 0.38651 (log error 0.0448) tau 0.54 growth +0.0443 +- 0.0231
+    level 1 momentum: R = 0.46753 (log error 0.0246) tau 0.48 growth +0.0371 +- 0.0186
+    level 2 center  : R = 0.77931 (log error 0.1115) tau 0.45 growth +0.1092 +- 0.1024
+    level 2 broad   : R = 0.46988 (log error 0.0466) tau 0.52 growth +0.0500 +- 0.0329
+    level 2 momentum: R = 0.56943 (log error 0.0359) tau 0.46 growth +0.0343 +- 0.0294
+    level 3 center  : R = 1.24305 (log error 0.2030) tau 0.45 growth -0.0609 +- 0.0990
+    level 3 broad   : R = 0.68784 (log error 0.0593) tau 0.50 growth +0.0245 +- 0.0400
+    level 3 momentum: R = 0.84800 (log error 0.0473) tau 0.49 growth +0.0144 +- 0.0414
+  fold 0: selected level 2 broad width 0.5; 4 Var = 0.7523, 4 E = 0.5501, Omega(1/2) = 2.1807 (log error 0.114)
+          selected linear test level 1 broad; R = 0.3823 (log error 0.059)
+  fold 1: selected level 2 center width 0.25; 4 Var = 0.7636, 4 E = 0.6808, Omega(1/2) = 2.5823 (log error 0.089)
+          selected linear test level 1 broad; R = 0.3909 (log error 0.053)
+  RESULT J 4 Omega(1/2) 2.3730 upper limit (3 sigma) 3.2199 | R 0.3865 upper limit (3 sigma) 0.4573
+
+RUN su2 beta 2.3235 n 2 W 12 L 24 J 6 configs 2000 cubes 16 steps 5,11,20,31 seed 7310000210
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.15
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.69935 (log error 0.1032) tau 0.48 growth -0.1799 +- 0.1303
+    level 0 broad   : R = 0.31312 (log error 0.0510) tau 0.58 growth -0.0316 +- 0.0248
+    level 0 momentum: R = 0.38259 (log error 0.0290) tau 0.45 growth -0.0239 +- 0.0214
+    level 1 center  : R = 1.20248 (log error 0.1684) tau 0.46 growth +0.0314 +- 0.1051
+    level 1 broad   : R = 0.40789 (log error 0.0490) tau 0.54 growth +0.0057 +- 0.0357
+    level 1 momentum: R = 0.48670 (log error 0.0371) tau 0.51 growth -0.0326 +- 0.0314
+    level 2 center  : R = 1.57560 (log error 0.2178) tau 0.46 growth -0.3145 +- 0.2351
+    level 2 broad   : R = 0.69870 (log error 0.0442) tau 0.51 growth -0.0039 +- 0.0406
+    level 2 momentum: R = 0.90245 (log error 0.0360) tau 0.56 growth +0.0041 +- 0.0353
+    level 3 center  : R = 2.39125 (log error 0.2566) tau 0.47 growth -0.4345 +- 0.3087
+    level 3 broad   : R = 1.33694 (log error 0.0551) tau 0.49 growth -0.0094 +- 0.0493
+    level 3 momentum: R = 1.63736 (log error 0.0544) tau 0.57 growth -0.0036 +- 0.0460
+  fold 0: selected level 1 broad width 0.5; 4 Var = 0.7573, 4 E = 0.5440, Omega(1/2) = 2.1145 (log error 0.121)
+          selected linear test level 0 broad; R = 0.3146 (log error 0.060)
+  fold 1: selected level 0 broad width 0.5; 4 Var = 0.7195, 4 E = 0.4350, Omega(1/2) = 1.9821 (log error 0.129)
+          selected linear test level 0 broad; R = 0.3115 (log error 0.062)
+  RESULT J 6 Omega(1/2) 2.0472 upper limit (3 sigma) 2.9789 | R 0.3130 upper limit (3 sigma) 0.3757
+
+RUN su2 beta 2.3235 n 2 W 16 L 24 J 8 configs 2000 cubes 16 steps 9,20,36,56 seed 7310000220
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.39
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.89198 (log error 0.2390) tau 0.50 growth not recorded
+    level 0 broad   : R = 0.32783 (log error 0.0439) tau 0.49 growth not recorded
+    level 0 momentum: R = 0.36271 (log error 0.0318) tau 0.46 growth not recorded
+    level 1 center  : R = 1.99730 (log error 0.3552) tau 0.49 growth not recorded
+    level 1 broad   : R = 0.70009 (log error 0.0376) tau 0.49 growth not recorded
+    level 1 momentum: R = 0.76672 (log error 0.0414) tau 0.46 growth not recorded
+    level 2 center  : R = 4.52177 (log error 0.4021) tau 0.49 growth not recorded
+    level 2 broad   : R = 1.59631 (log error 0.0435) tau 0.52 growth not recorded
+    level 2 momentum: R = 1.69736 (log error 0.0400) tau 0.45 growth not recorded
+    level 3 center  : R = 4.24332 (log error 0.5664) tau 0.50 growth not recorded
+    level 3 broad   : R = 2.76544 (log error 0.0641) tau 0.54 growth not recorded
+    level 3 momentum: R = 2.95329 (log error 0.0433) tau 0.44 growth not recorded
+  fold 0: selected level 0 broad width 0.5; 4 Var = 0.7426, 4 E = 0.4822, Omega(1/2) = 1.9876 (log error 0.126)
+          selected linear test level 0 broad; R = 0.3327 (log error 0.056)
+  fold 1: selected level 1 center width 0.25; 4 Var = 0.7339, 4 E = 0.3937, Omega(1/2) = 1.6833 (log error 0.148)
+          selected linear test level 0 broad; R = 0.3240 (log error 0.067)
+  RESULT J 8 Omega(1/2) 1.8291 upper limit (3 sigma) 2.7571 | R 0.3284 upper limit (3 sigma) 0.3949
+
+TREND su2 beta 2.3235 n 2: local exponents alpha = -d ln / d ln J between consecutive windows
+  J 4 to 6: alpha_Omega 0.36 +- 0.40, alpha_R 0.52 +- 0.20
+  J 6 to 8: alpha_Omega 0.39 +- 0.64, alpha_R -0.17 +- 0.30
+  REGISTERED PAIR J 4 and 8: alpha 0.235 +- 0.120: LEVEL
+##### group S
+
+RUN su2 beta 1 n 2 W 8 L 24 J 4 configs 1000 cubes 16 steps 2,5,9,14 seed 7310000400
+  stationarity: largest |z| of the weighted mean change over 24 observables 1.33
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 2.51918 (log error 0.0477) tau 0.45 growth -0.0095 +- 0.0256
+    level 0 broad   : R = 2.57132 (log error 0.0503) tau 0.59 growth -0.0116 +- 0.0160
+    level 0 momentum: R = 2.49845 (log error 0.0261) tau 0.50 growth -0.0043 +- 0.0115
+    level 1 center  : R = 3.98817 (log error 0.0442) tau 0.49 growth +0.0119 +- 0.0221
+    level 1 broad   : R = 3.95585 (log error 0.0534) tau 0.55 growth +0.0102 +- 0.0148
+    level 1 momentum: R = 3.99243 (log error 0.0222) tau 0.57 growth +0.0106 +- 0.0109
+    level 2 center  : R = 6.34928 (log error 0.0405) tau 0.53 growth +0.0146 +- 0.0212
+    level 2 broad   : R = 6.79198 (log error 0.0578) tau 0.52 growth +0.0056 +- 0.0151
+    level 2 momentum: R = 6.40951 (log error 0.0238) tau 0.59 growth +0.0083 +- 0.0111
+    level 3 center  : R = 11.14793 (log error 0.0398) tau 0.51 growth +0.0517 +- 0.0214
+    level 3 broad   : R = 10.70429 (log error 0.0512) tau 0.50 growth -0.0149 +- 0.0157
+    level 3 momentum: R = 10.52903 (log error 0.0284) tau 0.57 growth -0.0149 +- 0.0117
+  fold 0: selected level 0 center width 0.25; 4 Var = 0.8885, 4 E = 3.5675, Omega(1/2) = 9.1823 (log error 0.068)
+          selected linear test level 0 momentum; R = 2.5977 (log error 0.035)
+  fold 1: selected level 0 center width 0.25; 4 Var = 0.8496, 4 E = 3.7073, Omega(1/2) = 10.6041 (log error 0.065)
+          selected linear test level 0 center; R = 2.6325 (log error 0.068)
+  RESULT J 4 Omega(1/2) 9.8677 upper limit (3 sigma) 12.0497 | R 2.6151 upper limit (3 sigma) 3.0520
+
+RUN su2 beta 1 n 2 W 12 L 24 J 6 configs 1000 cubes 16 steps 5,11,20,31 seed 7310000410
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.36
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 4.15256 (log error 0.0583) tau 0.51 growth -0.0455 +- 0.0392
+    level 0 broad   : R = 3.82280 (log error 0.0535) tau 0.45 growth +0.0050 +- 0.0160
+    level 0 momentum: R = 3.75365 (log error 0.0298) tau 0.41 growth +0.0090 +- 0.0125
+    level 1 center  : R = 7.80888 (log error 0.0388) tau 0.48 growth -0.0736 +- 0.0395
+    level 1 broad   : R = 7.77815 (log error 0.0554) tau 0.52 growth -0.0042 +- 0.0167
+    level 1 momentum: R = 7.60425 (log error 0.0246) tau 0.46 growth +0.0045 +- 0.0121
+    level 2 center  : R = 18.71310 (log error 0.0480) tau 0.60 growth -0.0465 +- 0.0447
+    level 2 broad   : R = 16.42916 (log error 0.0525) tau 0.52 growth -0.0159 +- 0.0163
+    level 2 momentum: R = 16.64229 (log error 0.0235) tau 0.51 growth -0.0006 +- 0.0119
+    level 3 center  : R = 40.34824 (log error 0.0897) tau 0.57 growth +0.1304 +- 0.0505
+    level 3 broad   : R = 30.90779 (log error 0.0444) tau 0.47 growth +0.0118 +- 0.0157
+    level 3 momentum: R = 31.12478 (log error 0.0268) tau 0.53 growth -0.0141 +- 0.0121
+  fold 0: selected level 0 center width 0.25; 4 Var = 0.8746, 4 E = 5.9512, Omega(1/2) = 15.8876 (log error 0.102)
+          selected linear test level 0 broad; R = 3.9648 (log error 0.057)
+  fold 1: selected level 0 center width 0.25; 4 Var = 0.8655, 4 E = 5.9212, Omega(1/2) = 16.2001 (log error 0.073)
+          selected linear test level 0 momentum; R = 3.7221 (log error 0.032)
+  RESULT J 6 Omega(1/2) 16.0431 upper limit (3 sigma) 20.8344 | R 3.8415 upper limit (3 sigma) 4.3882
+
+RUN su2 beta 1 n 2 W 16 L 24 J 8 configs 1000 cubes 16 steps 9,20,36,56 seed 7310000420
+  stationarity: largest |z| of the weighted mean change over 24 observables 1.62
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 6.20621 (log error 0.0709) tau 0.48 growth not recorded
+    level 0 broad   : R = 6.79778 (log error 0.0437) tau 0.56 growth not recorded
+    level 0 momentum: R = 6.45667 (log error 0.0240) tau 0.55 growth not recorded
+    level 1 center  : R = 19.10260 (log error 0.0714) tau 0.58 growth not recorded
+    level 1 broad   : R = 16.07104 (log error 0.0340) tau 0.49 growth not recorded
+    level 1 momentum: R = 16.80020 (log error 0.0205) tau 0.60 growth not recorded
+    level 2 center  : R = 49.52075 (log error 0.0887) tau 0.51 growth not recorded
+    level 2 broad   : R = 39.43704 (log error 0.0460) tau 0.40 growth not recorded
+    level 2 momentum: R = 39.94132 (log error 0.0318) tau 0.66 growth not recorded
+    level 3 center  : R = 90.11533 (log error 0.1102) tau 0.58 growth not recorded
+    level 3 broad   : R = 83.91086 (log error 0.0492) tau 0.41 growth not recorded
+    level 3 momentum: R = 75.88470 (log error 0.0287) tau 0.53 growth not recorded
+  fold 0: selected level 0 center width 0.25; 4 Var = 0.8576, 4 E = 7.9018, Omega(1/2) = 22.0963 (log error 0.078)
+          selected linear test level 0 center; R = 6.2765 (log error 0.076)
+  fold 1: selected level 0 center width 0.25; 4 Var = 0.8938, 4 E = 9.5496, Omega(1/2) = 24.2491 (log error 0.096)
+          selected linear test level 0 center; R = 6.1349 (log error 0.114)
+  RESULT J 8 Omega(1/2) 23.1477 upper limit (3 sigma) 30.0403 | R 6.2053 upper limit (3 sigma) 8.2441
+
+TREND su2 beta 1 n 2: local exponents alpha = -d ln / d ln J between consecutive windows
+  J 4 to 6: alpha_Omega -1.20 +- 0.27, alpha_R -0.95 +- 0.17
+  J 6 to 8: alpha_Omega -1.27 +- 0.43, alpha_R -1.67 +- 0.36
+  REGISTERED PAIR J 4 and 8: alpha -1.247 +- 0.156: LEVEL
+##### group B
+
+RUN su2 beta 2.5275 n 4 W 12 L 32 J 3 configs 1000 cubes 16 steps 5,11,20,31 seed 7310000300
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.23
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.97287 (log error 0.0718) tau 0.40 growth -0.0400 +- 0.0697
+    level 0 broad   : R = 0.59530 (log error 0.0407) tau 0.53 growth -0.0263 +- 0.0198
+    level 0 momentum: R = 0.64961 (log error 0.0231) tau 0.43 growth -0.0236 +- 0.0179
+    level 1 center  : R = 0.81355 (log error 0.1652) tau 0.46 growth -0.1463 +- 0.1976
+    level 1 broad   : R = 0.40212 (log error 0.0676) tau 0.52 growth -0.0587 +- 0.0455
+    level 1 momentum: R = 0.48677 (log error 0.0483) tau 0.46 growth -0.0609 +- 0.0435
+    level 2 center  : R = 0.56832 (log error 0.1604) tau 0.51 growth -0.1016 +- 0.1803
+    level 2 broad   : R = 0.35377 (log error 0.1022) tau 0.54 growth -0.0735 +- 0.0691
+    level 2 momentum: R = 0.49366 (log error 0.0863) tau 0.48 growth -0.0432 +- 0.0724
+    level 3 center  : R = 0.69773 (log error 0.4000) tau 0.55 growth -0.0233 +- 0.3102
+    level 3 broad   : R = 0.44457 (log error 0.1187) tau 0.55 growth -0.0013 +- 0.0842
+    level 3 momentum: R = 0.63859 (log error 0.1006) tau 0.47 growth +0.0260 +- 0.0896
+  fold 0: selected level 3 broad width 0.25; 4 Var = 0.7739, 4 E = 0.4214, Omega(1/2) = 1.5384 (log error 0.133)
+          selected linear test level 2 broad; R = 0.3321 (log error 0.187)
+  fold 1: selected level 3 broad width 0.25; 4 Var = 0.8374, 4 E = 0.4554, Omega(1/2) = 1.3495 (log error 0.205)
+          selected linear test level 2 broad; R = 0.3753 (log error 0.131)
+  RESULT J 3 Omega(1/2) 1.4408 upper limit (3 sigma) 2.3927 | R 0.3530 upper limit (3 sigma) 0.5688
+
+RUN su2 beta 2.5275 n 4 W 16 L 32 J 4 configs 1000 cubes 16 steps 9,20,36,56 seed 7310000310
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.14
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.81212 (log error 0.1111) tau 0.43 growth not recorded
+    level 0 broad   : R = 0.39911 (log error 0.0503) tau 0.46 growth not recorded
+    level 0 momentum: R = 0.46551 (log error 0.0403) tau 0.52 growth not recorded
+    level 1 center  : R = 0.72318 (log error 0.1966) tau 0.40 growth not recorded
+    level 1 broad   : R = 0.33860 (log error 0.0913) tau 0.53 growth not recorded
+    level 1 momentum: R = 0.41413 (log error 0.0713) tau 0.53 growth not recorded
+    level 2 center  : R = 0.86196 (log error 0.2940) tau 0.40 growth not recorded
+    level 2 broad   : R = 0.41336 (log error 0.1313) tau 0.51 growth not recorded
+    level 2 momentum: R = 0.51583 (log error 0.1057) tau 0.51 growth not recorded
+    level 3 center  : R = 1.07713 (log error 0.2998) tau 0.41 growth not recorded
+    level 3 broad   : R = 0.62312 (log error 0.1479) tau 0.48 growth not recorded
+    level 3 momentum: R = 0.79447 (log error 0.1164) tau 0.52 growth not recorded
+  fold 0: selected level 3 center width 0.25; 4 Var = 0.6436, 4 E = 0.2164, Omega(1/2) = 1.5070 (log error 0.150)
+          selected linear test level 1 broad; R = 0.3714 (log error 0.109)
+  fold 1: selected level 3 broad width 0.25; 4 Var = 0.8381, 4 E = 0.5317, Omega(1/2) = 1.5727 (log error 0.295)
+          selected linear test level 1 broad; R = 0.3036 (log error 0.126)
+  RESULT J 4 Omega(1/2) 1.5395 upper limit (3 sigma) 3.0021 | R 0.3358 upper limit (3 sigma) 0.4776
+
+RUN su2 beta 2.5275 n 4 W 24 L 32 J 6 configs 400 cubes 16 steps 20,45,80,125 seed 7310000320
+  stationarity: largest |z| of the weighted mean change over 24 observables 2.84
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 0.25000 (log error 0.5513) tau 0.33 growth not recorded
+    level 0 broad   : R = 0.43343 (log error 0.0906) tau 0.51 growth not recorded
+    level 0 momentum: R = 0.36817 (log error 0.0973) tau 0.42 growth not recorded
+    level 1 center  : R = 0.12300 (log error 0.4782) tau 0.37 growth not recorded
+    level 1 broad   : R = 0.57905 (log error 0.1275) tau 0.42 growth not recorded
+    level 1 momentum: R = 0.53453 (log error 0.1289) tau 0.44 growth not recorded
+    level 2 center  : R = 0.10146 (log error 0.4210) tau 0.43 growth not recorded
+    level 2 broad   : R = 0.77658 (log error 0.1663) tau 0.42 growth not recorded
+    level 2 momentum: R = 0.84640 (log error 0.1990) tau 0.44 growth not recorded
+    level 3 center  : R = 0.96145 (log error 1.4192) tau 0.45 growth not recorded
+    level 3 broad   : R = 0.99150 (log error 0.1967) tau 0.48 growth not recorded
+    level 3 momentum: R = 1.13152 (log error 0.2598) tau 0.49 growth not recorded
+  fold 0: selected level 0 center width 0.25; 4 Var = 0.7371, 4 E = 0.5420, Omega(1/2) = 2.2855 (log error 0.235)
+          selected linear test level 2 center; R = 0.0954 (log error 0.482)
+  fold 1: selected level 2 broad width 0.5; 4 Var = 0.7958, 4 E = 1.4275, Omega(1/2) = 4.8254 (log error 0.334)
+          selected linear test level 1 center; R = 0.1809 (log error 1.230)
+  RESULT J 6 Omega(1/2) 3.3209 upper limit (3 sigma) 7.7961 | R 0.1314 upper limit (3 sigma) 1.7132
+
+TREND su2 beta 2.5275 n 4: local exponents alpha = -d ln / d ln J between consecutive windows
+  J 3 to 4: alpha_Omega -0.23 +- 0.97, alpha_R 0.17 +- 0.69
+  J 4 to 6: alpha_Omega -1.90 +- 0.89, alpha_R 2.31 +- 2.13
+  REGISTERED PAIR J 3 and 6: alpha 1.426 +- 1.256: UNDECIDED

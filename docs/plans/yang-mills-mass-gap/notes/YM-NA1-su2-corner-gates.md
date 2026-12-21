@@ -1,6 +1,6 @@
 # YM-NA1. From corner gates to window tests: a registered one-sided test of (N) on the SU(2) Wilson law
 
-Claude Opus 5.5 (`claude-opus55-na1`), December 21, 2026. Base: master 087cfdb1a. Design, code and CPU validation. **No production run was made.**
+Claude Opus 5.5 (`claude-opus55-na1`), December 21, 2026. Base: master 087cfdb1a. Design, code and CPU validation. Production and both reductions were added by the acting PI on the same day (Section 4). **Registered verdict: UNDECIDED.**
 
 ## Result
 
@@ -11,7 +11,7 @@ Claude Opus 5.5 (`claude-opus55-na1`), December 21, 2026. Base: master 087cfdb1a
 3. **What the test can do.** Each measured R is an upper limit on the constant omega of (N) for this law and block side. Falling of R with J at all accessible sizes counts against (N) for the tested class. Leveling off proves nothing. The rule is registered (b9121cb9d).
 4. **The estimates are feasible.** In CPU pilots at couplings outside the production set, R falls with exponent 1.86 +- 0.42 between J = 3 and 6 for U(1) and with -0.65 +- 0.40 for SU(2). The planned statistics should reduce these errors by a factor of about three.
 5. **The sampler passes its registered checks,** including an exact value: with Haar links and no flow R must equal 1 + 2/n. A run of 25,000 configurations gives 2.0004, 2.0010 and 1.9952 at n = 2, with errors of 0.9, 0.8 and 0.4 percent.
-6. **Production is ready for the PI:** twelve runs, estimated at 3 GPU-hours for 4 x 10^8 link updates per second and 6 for 2 x 10^8. The rate on the GPUs was not measured.
+6. **Production: the registered verdict on SU(2) is UNDECIDED** (Section 4). The instrument is valid: U(1) falls (alpha = 1.712 +- 0.132) and SU(2) at strong coupling is level. SU(2) at beta = 2.3235 is LEVEL (alpha = 0.235 +- 0.120). SU(2) at beta = 2.5275 is UNDECIDED (alpha = 1.426 +- 1.256), because its largest window is dominated by noise. Two reducers from different model families agree in every value.
 
 No mass-gap claim is made and no status changes.
 
@@ -89,18 +89,37 @@ Pilot values, chosen settings and all exposures are in Section 9 of the registra
 
 ### 4. Production
 
-`production.sh` in the evidence directory holds the registered runs, and `addendum-1.md` the fixture that each card must pass first. The second reducer works from `BRIEF-second-reducer.md` only.
+All twelve registered runs were made on December 21, 2026. The outputs are `production-output.txt` (producer) and `second-reducer/output.txt` (blind reducer, Grok 4.7, program frozen at 274eff1c6 before any data were read).
+
+| Group | R at the three windows | alpha (registered pair) | Class | Required or predicted |
+|---|---|---|---|---|
+| U: U(1), beta = 2.0 | 0.416, 0.221, 0.127 (J = 4, 6, 8) | 1.712 +- 0.132 | FALLING | FALLING |
+| S: SU(2), beta = 1.0 | 2.62, 3.84, 6.21 (J = 4, 6, 8) | -1.247 +- 0.156 | LEVEL | LEVEL |
+| A: SU(2), beta = 2.3235 | 0.386, 0.313, 0.328 (J = 4, 6, 8) | 0.235 +- 0.120 | LEVEL | LEVEL |
+| B: SU(2), beta = 2.5275 | 0.353, 0.336, 0.131 (J = 3, 4, 6) | 1.426 +- 1.256 | UNDECIDED | LEVEL |
+
+- **Verdict by the registered rule: UNDECIDED.** The instrument is valid. A and B are neither both FALLING nor both LEVEL.
+- **Why B failed.** The J = 6 run has 400 configurations. On both training halves the smallest ratio came from a *center* test, whose logarithm has an error of 0.48 and 1.23 on the evaluation half.
+- **Upper limits** (three standard errors): R <= 0.376 in A at J = 6 and R <= 0.395 at J = 8. By (F2), which uses Theorem 4.2 of YM-CMV7root (accepted with changes by Codex, single phase only), omega <= 0.38 at theta = 0 for this law and block side.
+- **Void checks.** None applies: all files are complete, the largest stationarity |z| in group B is 2.84 against 4.5, and no energy grows by more than 5 percent and 3 standard errors from half to full inner chain.
+- **Exploratory, chosen after the result:** without the center tests, the smallest whole-run ratios in B are 0.354, 0.339 and 0.368 at J = 3, 4, 6. That is flat, but it has no weight as evidence. The follow-up YM-NA1b is registered to test it on new data.
+
+**Predictions.** P2, P3, P4 and P7 held. P5 failed (R = 0.131 at J = 6, class UNDECIDED). P6 held at J = 4 and failed at J = 6. P8, the verdict, failed. P1 is covered in Section 3.
+
+**Departures from the plan.**
+
+- *Card.* The second card reached its shutdown temperature during B-w24, so group B was repeated on the first card (addendum 2). The second card's B-w12 and B-w16 are byte-identical to the repeated files, and its 366 finished configurations of B-w24 are an exact prefix of the new file.
+- *Second reducer.* The brief did not mention the title line of the data files. The frozen program rejected all files (`second-reducer/output-attempt1.txt`; commit a24239154 holds only these errors, although its message calls them output). The producer's reduction was read before this was noticed. The unchanged program was then run on copies without that one line.
 
 ## Not done / not checked
 
-- **No measurement of (N) exists yet.** Production, the producer reduction and the blind reduction remain.
-- The GPU kernels were compiled but never run. Speed, memory and agreement with the CPU are open until the fixture.
+- **The finer lattice spacing is undecided.** YM-NA1b repeats it with more configurations.
 - The proxy: the Wilson law on a finite torus is not the native output law, and a finite window is not a limit.
 - The class of tests is small. The topological charge of the window is a natural slow candidate and is **not** included: block redraws change it only through rare events, and the length of the inner chain would need its own study.
 - With blocks of side 0.68/sqrt(sigma), longer than the expected correlation length, leveling off is the expected outcome for SU(2). Smaller physical blocks would test a harder regime at larger J and cost.
 - The Neumann mode of Section 1 and the monotonic trend of the Maxwell values beyond n = 8 were not checked.
 - The scale rule was not reopened; its values are the program's (YM-N08 design line 5).
-- No part was reviewed by another model family.
+- Only the reduction was repeated by another model family. The design, the sampler and the note have no second reader.
 
 ## Questions for the strategist
 
@@ -109,4 +128,4 @@ Pilot values, chosen settings and all exposures are in Section 9 of the registra
 
 ## Resume here
 
-Done: registration b9121cb9d, sampler, CPU validation, producer reducer, brief, fixture and production script. Next: the PI runs `production.sh fixture` and `bench` on each card, applies the budget rule, and then runs queues 1 and 2. Then the producer reduction, and independently the blind one.
+Done: registration, sampler, validation, twelve production runs, both reductions. Next: YM-NA1b (`ledger/evidence/YM-NA1b/registration.md`), group B with more configurations and new seeds.
