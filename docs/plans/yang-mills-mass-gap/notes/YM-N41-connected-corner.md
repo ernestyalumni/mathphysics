@@ -1269,7 +1269,7 @@ formal central spin coefficients, not physical isotropic
 Bessel values. No cap two or CUDA C++ calculation was
 run.
 
-## Stage D0c proposed physical-coefficient diagnostic
+## Stage D0c physical-coefficient diagnostic
 
 The D0b spin engine is unchanged. The new wrapper and
 registration frozen at 088015385 specialize its ten
@@ -1285,11 +1285,45 @@ cap-one moment. The registered ratio error bound
 uses the positive mean interval and signed
 differences of moments. See
 `ledger/evidence/YM-N41/D0c-physical-cap1-registration.md`.
-The physical coefficient table, 60 exact rational
-moments and directed normalized intervals are still
-uncomputed. An independent reader must freeze before
-running this diagnostic. Cap-one values do not
-supply the K=5 truncation or a uniform row enclosure.
+Both independent sources 5f9df76be and f7ff83566 froze
+before running the primary. The single primary run
+passed 74/74 controls (exit zero) within 12.53 seconds,
+max RSS 20256 KiB. Its nine exact coefficient records,
+60 exact raw moments, and 80 directed interval records
+are preserved in D0c-coefficients-primary.csv,
+D0c-primary.csv and D0c-ratios-primary.csv, respectively,
+under the N41 evidence directory (seals in the registration).
+Independent comparison pending. The common raw absolute
+error is below 9.827e-13; the normalized ratio interval
+widths are all below 9.78e-12.
+
+For the full-three-rim fixtures the following are
+directed upper endpoints rounded outward to six decimals.
+The conjugate and swapped rational rows have the same
+raw moments as the base rational row.
+
+| Input | e_closed | e_open | u | w_invariant | w_total | t |
+|---|---:|---:|---:|---:|---:|---:|
+| flat | .025576 | .025576 | .024619 | .008898 | .058709 | .083328 |
+| center-flip | .026834 | .026834 | .000304 | .011545 | .085503 | .085807 |
+| collinear | .008386 | .033802 | .049446 | .015806 | .075787 | .125232 |
+| orthogonal | .000743 | .025715 | .027078 | .014218 | .081958 | .109035 |
+| rational | .002288 | .027148 | .021457 | .013381 | .079300 | .100757 |
+
+The exact collinear cap-one u interval lies above
+.04944. These data explain why allocating only .04
+for u may be costly, although a cap-one lower does
+not rule out a full-spin ratio bound. An alternative
+prospective allocation of (16) is
+e_closed<=.03, e_open<=.04, w_invariant<=.025,
+w_total<=.10, u<=.06: the right side is bounded by
+[2(.174+.039)^2+(.038+.063)^2]/.94^2
+=.100939/.8836<.1162, sufficient for q=.42.
+All cap-one fixture upper values pass these revised
+targets. Neither the uniform input suprema nor the
+full-spin version of the allocation has been enclosed.
+Cap-one values do not supply the K=5 truncation or a
+uniform row enclosure.
 
 ## Not done / not checked
 

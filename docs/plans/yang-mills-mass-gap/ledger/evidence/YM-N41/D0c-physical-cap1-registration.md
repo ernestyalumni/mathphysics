@@ -186,3 +186,29 @@ before and after. Preserve partial table or failure on
 timeout; do not retry without separate registration.
 No GPU or cap extension. Only one physical-rational
 cap-one acquisition.
+
+## 5. Primary result
+
+Primary 088015385, independent Cartesian reader 5f9df76be,
+and third local-family-assisted coefficient checker
+f7ff83566 were frozen first. One registered primary run
+exited zero with 74/74 internal controls. Elapsed 12.53 s,
+maximum resident 20256 KiB. CPU released, no GPU.
+No retry or source change.
+
+Exact primary tables (preserved byte-for-byte):
+- D0c-coefficients-primary.csv, nine rows, 16772 bytes,
+  SHA-256 004bf076ca7a9ee851ae30eae41a0337df189a04eaf5626270df25c9e987220a.
+- D0c-primary.csv, 60 raw rows, 43878 bytes,
+  SHA-256 4fb87f758c7643d817e7524409d33a5882e9d3e1913bed38870df4e6270dddc7.
+- D0c-ratios-primary.csv, 80 exact interval rows, 139415 bytes,
+  SHA-256 aad085958d3255be2d73c249522b0235a3f2c90762a8c6179ba480c8104f22ef.
+
+The coefficient error proof and all denominator and
+width checks passed. The common raw error allowance
+from section 2 is less than 9.827e-13. The normalized
+interval widths are all less than 9.78e-12 (compare
+the exact table differences to this bound). No full
+spin accuracy or row sign is inferred from these
+cap-one physical coefficient diagnostics. Independent
+coefficient and moment comparisons pending.
