@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import itertools
+import importlib.util
 import json
 import math
 import os
@@ -447,6 +448,22 @@ def required_moments(targets):
 
 def run(args):
     require(file_sha(Path(psb.__file__)) == KERNEL_SHA, "independent F3 kernel source seal")
+    if args.root_kernel == "flint":
+        require(args.flint_helper is not None and args.flint_helper_sha256 is not None,
+                "compiled and synthetically checked FLINT helper required")
+        helper = args.flint_helper.resolve()
+        require(file_sha(helper) == args.flint_helper_sha256, "FLINT helper seal")
+        source = Path(__file__).with_name("F11-flint-root.py")
+        spec = importlib.util.spec_from_file_location("f11_flint_root", source)
+        optimized = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(optimized)
+        def root_convert(poly, vertices):
+            return optimized.convert(poly, vertices, DEGREE, helper)
+        print("Using exact native FLINT root kernel", args.flint_helper_sha256, flush=True)
+    else:
+        def root_convert(poly, vertices):
+            return psb.convert(poly, vertices, DEGREE)
+        print("Using exact F3 reference root kernel", flush=True)
     require(0 < args.max_nodes <= MAX_NODES and 0 <= args.max_depth <= MAX_DEPTH,
             "registered root limits")
     budgets = tuple(b for b in BUDGETS if b in (args.budget or ("hybrid","N38k","relaxed")))
@@ -495,14 +512,14 @@ def run(args):
     del numerators, d2, d4
     print("PASS sealed inputs, all 1359 invariant keys, exact chart and positive mean controls", flush=True)
     for root, vertices in enumerate(roots):
-        a_controls = {kind: psb.convert(poly, vertices, DEGREE) for kind, poly in a_polys.items()}
+        a_controls = {kind: root_convert(poly, vertices) for kind, poly in a_polys.items()}
         for target in targets:
             active = [b for b in budgets if manifest["statuses"][b][target] != "FAIL"]
             if not active:
                 continue
             kind = "w" if target in ("w0","w") else "e"
             b_poly, linear_scale = b_polys[target]
-            b_control = psb.convert(b_poly, vertices, DEGREE)
+            b_control = root_convert(b_poly, vertices)
             for budget in active:
                 key = budget, target, root
                 current = lower_controls(a_controls[kind], b_control, scale, linear_scale, target,
@@ -532,6 +549,9 @@ def main():
     parser.add_argument("--chart", required=True, choices=["".join(s) for s in itertools.product("+-", repeat=3)])
     parser.add_argument("--budget", choices=BUDGETS, action="append")
     parser.add_argument("--target", required=True, choices=TARGETS, action="append")
+    parser.add_argument("--root-kernel", choices=("flint","reference"), default="flint")
+    parser.add_argument("--flint-helper", type=Path)
+    parser.add_argument("--flint-helper-sha256")
     parser.add_argument("--max-nodes", type=int, default=MAX_NODES)
     parser.add_argument("--max-depth", type=int, default=MAX_DEPTH)
     parser.add_argument("--output-dir", required=True, type=Path)
