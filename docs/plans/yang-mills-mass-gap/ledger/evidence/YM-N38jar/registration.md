@@ -1,0 +1,3 @@
+# Independent invariant-coordinate primary cover replay
+
+Grok 4.7 generated this independent checker from the registered generic formulas, CSV schema, and interval-cover interface with no primary source or output. The raw generated source is preserved. The two signed representations, exact scalar stationary ranges and full prefix coverage are required. Partial status can verify reached leaves but cannot claim a uniform sign. Before data, validate the generated program against the registered schema and all directed endpoint conditions; freeze any source repairs separately. One bounded CPU replay, 240s, is the target.
