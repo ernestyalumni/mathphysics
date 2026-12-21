@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "cap": 12000,
+    "cover_raw_terms": 4075,
+    "cover_reduced_terms": 1359,
+    "cover_status": "PASS",
+    "depth_cap": 36,
+    "depth_stop": 0,
+    "exterior": 0,
+    "exterior_verified": 0,
+    "gram_rows": 1128,
+    "invariant_states": 47,
+    "invariant_terms": 349,
+    "min_pass_lower": 264754015809073596163,
+    "passed": 470,
+    "passed_verified": 470,
+    "pending": 0,
+    "processed_cover": 938,
+    "raw_terms": 63360,
+    "reduced_terms_A": 4075,
+    "reduced_terms_B": 1359,
+    "states": 47
+  },
+  "digests": {
+    "cover": "95941f133e2ee97db663b3c73b981f04049757832972f48f432bb761744a2b94",
+    "gram": "8d0b5a13d9b213cce2da7e6bfc958ede56ca4b5c885e7117315bf802a10cf90f",
+    "invariant": "777ab980542e324ef884b38153ac63fd4d8943e75642f0e74d461281f5ae936b",
+    "states": "eabd3fbfe65bfcadfc9ee0724e3856971bdbe808c30c19565a607894ada637d7"
+  },
+  "global_claim": true,
+  "issues": [],
+  "min_independent": "264754015809075499243/1208925819614629174706176",
+  "verdict": "complete"
+}
