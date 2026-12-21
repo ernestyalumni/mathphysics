@@ -1191,7 +1191,7 @@ Qwen-assisted Bessel recurrence and unordered-pair sum driver,
 and matched all 28 exact rational result fields. Both CPUs
 were released.
 
-## Stage D0a cap-one primary exact common-frame moments
+## Stage D0a cap-one exact common-frame moments
 
 The first direct shared-frame engine is implemented in
 `ledger/evidence/YM-N41/common_frame_cap1.py`. It uses
@@ -1212,11 +1212,23 @@ Controls include the one-rim Haar formulae, the complete
 two-face theta shared spin J=2 contribution beyond the
 cap K=1, the difference between collinear and crossed
 input rectangle modes, and exact conjugation and
-detour-interchange identities. The independent comparison
-is pending. These are exact algebraic fixtures (Haar or
-formal central moment coefficients), not a run at the
-physical isotropic coupling and not a uniform enclosure.
-No rim 23 or cap two data were acquired.
+detour-interchange identities. The independent Cartesian reader's 288 raw fields
+matched byte-for-byte, with the same SHA-256, at
+88a6da436. The independent run first exited one after
+computing all fields because an extra mutation assertion
+incorrectly predicted zero contrast after separate output
+rotations. That output and failure were preserved. An
+assertion-only correction frozen at 0f77aecd7 gave a
+passing independent rerun with identical raw CSV. The
+mutated contrast is alpha_1^12 (1-alpha_2)^2, distinct
+from the true alpha_1^12 (4+4 alpha_2^2/3); the
+independent rotations retain some common-frame covariance.
+This is independent exact algebra by separate readers
+of the same Codex family. These are exact algebraic
+fixtures (Haar or formal central moment coefficients),
+not a run at the physical isotropic coupling and not a
+uniform enclosure. No rim 23 or cap two data were
+acquired in D0a.
 
 ## Not done / not checked
 

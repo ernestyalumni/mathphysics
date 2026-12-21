@@ -191,3 +191,15 @@ Independent comparison of the sealed exact tables is
 pending at this checkpoint. The data are cap-one
 algebraic/formal moment fixtures on one- and two-rim
 subsets, not physical isotropic moment values.
+
+## 5. Independent result
+
+Independent Cartesian result 88a6da436 reproduced all
+288 fields byte-for-byte. Its additional separate-rotation
+mutation assertion first predicted the incorrect zero
+contrast; that failure was preserved. A correction-only
+freeze 0f77aecd7 and independent rerun passed with
+identical CSV. The actual mutated contrast is nonzero
+and differs from the unmutated shared-rotation contrast.
+Both CPU slots released. No physical isotropic input or
+full three-rim contraction was tested in D0a.
