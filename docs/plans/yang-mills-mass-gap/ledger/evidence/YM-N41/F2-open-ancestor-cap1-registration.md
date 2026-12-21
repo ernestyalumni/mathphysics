@@ -1,0 +1,31 @@
+# N41F2 prospective direct cap-one open-ancestor Fourier coefficients
+
+The independent F1 degree-two basis conversion has passed: the symbolic primary and independent direct reader give the same 237 sparse coefficients in the complete 99×99 complex conversion matrix (08b33e64d, independent source dc14b5734). The next control directly computes the six physical cap-one moment polynomials **without evaluating H at any physical ancestor point**. The open-ancestor exact formula and streamed larger-cutoff design are in YM-N41F-open-ancestor.md (265baa791). This CPU cap-one prototype uses the already validated E0 irreducible spin and E1 common-frame contractions, with the ancestor basis entries retained instead of evaluated.
+
+## 1. Locked source and degree
+
+Physical full three-rim corner (12-13-23), cap K=1, shared single-replica degree through four, beta_t=beta_s=11949/5000. Use exactly the previously verified grid20 central coefficient table through n=8 of the D0c and E2b physical checks. The primary computes the same directed lower grid using the unchanged E1 coefficient routine; record all nine exact rational grid values in the stats receipt and require exact agreement with the independently sealed D0c-coefficients-primary.csv. No changes to the nonshared-frame law, Y law, common output projection, spin cap or included intermediate channels.
+
+In each rim trace, replace the single fixed ancestor matrix lookup by its labeled \((n,p,q)\) coefficient entry and retain these three labels through both nonshared frame integrations. All other oriented matrix entries, electric coefficients and complete shared recoupling follow the E1 convention. Group the open H tensors by ancestor row I. There are at most 125 original ancestor rows (the full allowed tensor product of the cap-one forward matrix-entry labels), with exact zeros allowed. The code checks each retained rim's ancestor and output degrees agree, no nonshared frame remains and the shared degree stays within four. Raw open-H coefficients are real rational before evaluating the generally complex matrix entries, and the prototype verifies this.
+
+The six moments follow the exact E2 finite bilinear formulas after supplying every ancestor row. In Z and U mean out the corresponding variables first; V retains both. For U0,V0 the source uses the existing E1 compact common-color projection for each ancestor row, then expands it back into the existing exact forward coefficient basis for pairing. The common projection remains one rotation, not independently closed rims. No conjugation of the moment coefficient is inserted. Multiplication of two ancestor entries fuses their original rim spins via E0 (all j through n+m), then applies the E1 color-forward and unique common singlet extraction. M uses the single-ancestor color map. The result is the 99-key invariant Fourier expansion in the normalization already verified by F1. Every allowed key is emitted even if its coefficient vanishes.
+
+## 2. Output and exact reference comparison
+
+Primary source open_ancestor_cap1.py takes only a new Fourier output filename and a stats filename; it does not read any D0d moment values, points, interpolation matrix, D0d chart coefficients, or F1 conversion coefficients. Immutable output CSV header is
+
+    j1,j2,j3,R1,R2,R3,moment,re_num,re_den,im_num,im_den
+
+Fourier keys lexicographic in ancestor degree and color, then moment M,Z,U,V,U0,V0. Exactly 594 rows; both complex components reduced exact rational fractions (positive denominators). Stats includes grid20 list, ancestor/H/compact PH/expanded PH support counts, each raw pair-entry count, and nonzero Fourier counts. These occupancies are not predicted in advance. M may have no Fourier degree j_i>1. Require the included highest ancestor pair spin j=2 to be nonzero in at least one of the five second-moment polynomials. Any unexpected degree, zero highest-pair control, nonreal raw open-H coefficient, invalid family key, or resource failure is unresolved.
+
+The separately frozen exact comparison source consumes the sealed primary Fourier table and the already independently verified F1 conversion table (SHA ab5ad7999a0a92f4a09b68df0574aeb396f31d5684b85229bc46be86596dd270). It multiplies these exact Gaussian-rational coefficient tables without evaluating any physical H. Compare all 594 chart coefficient fields against the earlier two independently solved D0d physical cap-one chart polynomials. Require every converted imaginary coefficient zero. All 84 forbidden M monomial columns must be exact zero, and all 42 held-out physical D0c raw moment fields and the exact predeclared orientation contrast must be reproduced via the converted chart. The comparison reader freezes before primary execution and only sees its output after seal. Its degree and key checks must be independent of the generator's internal asserts.
+
+Also verify that deleting all j=2 Fourier entries changes at least one second-moment chart coefficient, and deleting the odd-orientation sector violates the predeclared M orientation contrast. These are explicit higher-pair and signed-orientation controls. The F1 metric/normalization controls and earlier E1/D0b common-output projection controls remain separately required. This is a known-target all-coefficient regression against the pre-existing fully independent physical moment polynomials, not a new independent physical claim.
+
+## 3. Resource and scope
+
+One niced desktop CPU, wall cap 300 s, 512 MiB virtual-memory cap, fresh ym-mon sample and recorded claim/release. The prototype uses exact sparse output-key matching to form the raw pair matrix of original ancestor rows; no GPU, no physical fixture evaluations, no interpolation, no cap increase. After source and independent comparison freeze and PI dispatch:
+
+    python3 -B open_ancestor_cap1.py NEW_FOURIER_CSV NEW_STATS_JSON
+
+Record elapsed time, peak RSS, source and exact output hashes. The independent comparison is separately bounded and frozen. Retain partial outputs and failures; do not retry without a prospective correction. A successful F2 control proves the direct cap-one coefficient extraction reproduces the complete existing moment polynomials, and prepares the streamed higher-cap design. It gives no new uniform signed inequality, full higher-cap capacity result, or continuum conclusion.
