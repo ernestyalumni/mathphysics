@@ -14,7 +14,8 @@ C = 8
 N_SIDE = 2
 W = 8
 L_SIDE = 24
-COMPONENTS = ("center", "broad", "halfwave0", "halfwave1", "halfwave2", "halfwave3")
+COMPONENTS = ("center", "broad", "half_wave_0", "half_wave_1", "half_wave_2", "half_wave_3")
+RAW_SHA256 = "911b2377876ffaac0119feea2c8cbde1e22f72ca520cc2e72cc5656affce39b3"
 LABELS = ("equilibrium_1", "equilibrium_2", "exterior_1", "exterior_2")
 TOLERANCE = 1e-9
 CANDIDATES = (8, 16, 32, 64)
@@ -212,16 +213,17 @@ def summarize(cube_rows, component, quantity):
     main = allocation_terms(config_means, within_b, 25)
     sensitivity = allocation_terms(config_means, within_b, 12)
     return {
-        "component": component,
-        "component_name": COMPONENTS[component],
-        "H": quantity,
         "mean": mean(config_means),
         "B": within_b,
-        "B_over_C": within_b / C,
-        "primary_25": main,
-        "sensitivity_12": sensitivity,
+        "se_12": sensitivity["se"],
+        "se_25": main["se"],
+        "effective_total": main["N_s2"],
+        "within_component": within_b / C,
+        "A_raw": main["A_raw"],
+        "A_planning": main["A_plan"],
+        "raw_share": main["raw_share"],
+        "planning_share": main["share"],
         "se12_over_se25": sensitivity["se"] / main["se"] if main["se"] > 0 else None,
-        "outer_sensitivity_flag": sensitivity["se"] > 1.5 * main["se"],
     }
 
 
@@ -236,35 +238,39 @@ def cost_proxy(cubes):
 
 
 def calculate(data):
-    batches, backend_field = read_cube_contributions(data)
-    rows = [summarize(batches[(k, h)], k, h)
-            for k in range(len(COMPONENTS)) for h in ("L", "G")]
-    broad_gap = next(r for r in rows if r["component"] == 1 and r["H"] == "G")
-    broad_lower = next(r for r in rows if r["component"] == 1 and r["H"] == "L")
-    costs = [cost_proxy(cubes) for cubes in CANDIDATES]
-    base = costs[0]["total"]
-    for cost in costs:
-        cost["relative_to_C8"] = cost["total"] / base
-    c32_cost = next(p for p in costs if p["C"] == 32)
-    share = broad_gap["primary_25"]["share"]
-    cost_ok = 5 * c32_cost["total"] <= 8 * base
+    input_hash = hashlib.sha256(data).hexdigest()
+    require(input_hash == RAW_SHA256, "Raw SHA-256 does not match the registered seal")
+    batches, _backend_field = read_cube_contributions(data)
+    components = [
+        {
+            "component": COMPONENTS[k],
+            "L": summarize(batches[(k, "L")], k, "L"),
+            "G": summarize(batches[(k, "G")], k, "G"),
+        }
+        for k in range(len(COMPONENTS))
+    ]
+    broad = components[1]
+    costs = {cubes: cost_proxy(cubes) for cubes in CANDIDATES}
+    base = costs[8]["total"]
+    c32_cost = costs[32]["total"]
+    share = broad["G"]["planning_share"]
+    cost_ok = 5 * c32_cost <= 8 * base
     choose_c32 = share is not None and share >= 0.5 and cost_ok
     return {
-        "schema": "NA1rs-independent-cube-noise-v1",
-        "input_sha256": hashlib.sha256(data).hexdigest(),
-        "input_backend_field": backend_field,
-        "N": N,
-        "C": C,
-        "rows": rows,
-        "t40_cost_proxy": costs,
-        "choice": {
-            "broad_G_share_25": share,
-            "C32_cost_ratio": c32_cost["relative_to_C8"],
-            "C32_cost_within_1p6": cost_ok,
-            "screen_C": 32 if choose_c32 else 8,
-            "primary_outer_sensitivity_flag": (
-                broad_gap["outer_sensitivity_flag"] or broad_lower["outer_sensitivity_flag"]
+        "raw_sha256": input_hash,
+        "configs": N,
+        "cubes": C,
+        "steps": [5],
+        "components": components,
+        "screen": {
+            "G_planning_share": share,
+            "t40_cost_C8": base,
+            "t40_cost_C32": c32_cost,
+            "cost_ratio": c32_cost / base,
+            "diagnostic_flag": any(
+                broad[h]["se_12"] > 1.5 * broad[h]["se_25"] for h in ("L", "G")
             ),
+            "selected_C": 32 if choose_c32 else 8,
         },
     }
 

@@ -32,3 +32,13 @@ complete file supplied by the PI. The run is an offline deterministic
 reduction, not a new lattice measurement. Keep its JSON output and any
 failure log before comparison. No retries or adjustments based on the
 sealed numbers without a documented review.
+
+Schema addendum (before any execution or sealed-data access): the initial
+source was frozen at 892f1cec5. After receiving primary registration
+c6874cb7, read only its decompose-registration.md. The JSON serializer
+now emits exactly its specified six component entries, two H objects
+per component, 25-block variance decomposition, 12-block error and
+ratio, and single primary screen decision. The input SHA-256 check
+requires the registered raw seal before parsing. The independent
+arithmetic itself is unchanged. The steps field is the list [5], as
+the producer's flow-level list has one entry.
