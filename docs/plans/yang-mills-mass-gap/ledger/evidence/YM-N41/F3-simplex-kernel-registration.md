@@ -6,3 +6,6 @@ Frozen fixtures: degree m=4, six indicated rational and integer terms, all 12 ro
 
 Run on one niced desktop CPU, within 180 seconds and 512 MiB. Record exit, elapsed, peak RSS; preserve any failure. No physical coefficients, signed tests, measured values, or GPU used. The tests are internal regressions only. A second independently written conversion using the falling-factorial formula (1) on affine simplices, together with independent direct reconstruction of subdivided vertices, is required before this kernel is used to certify a new physical sign.
 
+
+Independent comparison schema, frozen before both runs: CSV case,root,group,i,j,child,degree,count,sha256. Twelve root rows in existing order, then all 20 edge-child rows for zero-based root 7, group then i<j then child, then constant root0 degree8. Nonapplicable indices -1. Canonical array digest is SHA256 of str(Fraction(c,scale)) followed by LF per coefficient, group0-major/group2-fast lex composition order. The second reader reconstructs each child from actual midpoint vertices and converts with an independent direct affine falling-factorial method. No physics data. The primary CLI takes selftest --hash-output PATH.
+

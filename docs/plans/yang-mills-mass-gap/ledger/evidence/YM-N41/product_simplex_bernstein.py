@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Exact product-simplex Bernstein conversion and edge bisection."""
 
+import csv
+import hashlib
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
@@ -210,7 +212,14 @@ def evaluate_controls(controls, barycentric):
     return sum((value*prod(w) for value,w in zip(controls.values,weight)), Fraction(0))/controls.scale
 
 
-def selftest():
+def normalized_digest(controls):
+    digest = hashlib.sha256()
+    for value in controls.values:
+        digest.update((str(Fraction(value,controls.scale))+"\n").encode("ascii"))
+    return digest.hexdigest()
+
+
+def selftest(hash_output):
     m = 4
     poly = {
         (0,0,0,0,0,0): Fraction(5,7),
@@ -231,8 +240,10 @@ def selftest():
     roots = tuple(root_vertices())
     assert len(roots) == 12 and len(set(roots)) == 12
     checks = 0
-    for vertices in roots:
+    root_rows, child_rows = [], []
+    for root,vertices in enumerate(roots):
         controls = convert(poly,vertices,m)
+        root_rows.append(("root",root,-1,-1,-1,-1,m,len(controls.values),normalized_digest(controls)))
         for probe in probes:
             assert evaluate_controls(controls,probe) == evaluate_power(poly,chart_point(vertices,probe))
             checks += 1
@@ -241,6 +252,8 @@ def selftest():
                 for j in range(i+1,dim+1):
                     children = bisect(controls,group,i,j)
                     for child,child_controls in enumerate(children):
+                        if root == 7:
+                            child_rows.append(("child",root,group,i,j,child,m,len(child_controls.values),normalized_digest(child_controls)))
                         child_vertices = move_vertices(vertices,group,i,j,child)
                         assert evaluate_controls(child_controls,probes[0]) == evaluate_power(poly,chart_point(child_vertices,probes[0]))
                         checks += 1
@@ -256,6 +269,13 @@ def selftest():
     probe = (((Fraction(0),Fraction(1))),*probes[1][1:])
     assert evaluate_controls(left,probe)==Fraction(1,2)
     assert evaluate_controls(right,probe)==1
+    rows = root_rows + child_rows + [("constant",0,-1,-1,-1,-1,8,len(const.values),normalized_digest(const))]
+    assert len(rows)==33
+    if hash_output:
+        with open(hash_output,"x",newline="") as output:
+            writer=csv.writer(output,lineterminator="\n")
+            writer.writerow(("case","root","group","i","j","child","degree","count","sha256"))
+            writer.writerows(rows)
     print(f"PASS: {checks} exact chart/edge evaluations, constant m=8, all three capacity dimensions and orientation control")
 
 
@@ -263,6 +283,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command",choices=["selftest"])
+    parser.add_argument("--hash-output")
     args = parser.parse_args()
-    selftest()
+    selftest(args.hash_output)
 
