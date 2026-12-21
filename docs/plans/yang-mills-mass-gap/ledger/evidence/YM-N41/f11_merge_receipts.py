@@ -18,6 +18,7 @@ BUDGETS = {b:TARGETS for b in ("hybrid","N38k","relaxed")}
 BUDGETS["combined"] = ("u","ell","S")
 KEYS = tuple(f"{b}/{t}" for b,ts in BUDGETS.items() for t in ts)
 MAP_SHA = "e90b64c570e147c21da1aa6a1bceec5dd0b9d2498dc75b22b0fde9df179f549c"
+HELDOUT_SHA = "6120ac80092a7462a62ba0ac5529d01f305d3bac53b07d0a8510fd82a9ae05c4"
 
 
 def require(condition, message):
@@ -125,12 +126,13 @@ def merge(items):
                 "duplicate or invalid receipt digest")
         hashes.append(digest)
         require(type(receipt) is dict and set(receipt) == {
-            "fourier_sha256","conversion_sha256","chart_results",
+            "fourier_sha256","conversion_sha256","heldout_moments_sha256","chart_results",
             "whole_domain_targets","allocation_status"},"invalid exact verifier receipt schema")
         f = receipt["fourier_sha256"]
         require(type(f) is str and re.fullmatch(r"[0-9a-f]{64}",f) is not None,
                 "invalid Fourier digest")
         require(receipt["conversion_sha256"] == MAP_SHA,"incorrect F1b map digest")
+        require(receipt["heldout_moments_sha256"] == HELDOUT_SHA,"incorrect E2d held-out gate digest")
         if fourier is None:
             fourier = f
         require(f == fourier,"incompatible Fourier digests")
@@ -152,6 +154,7 @@ def merge(items):
     targets,allocations,counts = outcomes(charts)
     return {
         "fourier_sha256":fourier,"conversion_sha256":MAP_SHA,
+        "heldout_moments_sha256":HELDOUT_SHA,
         "receipt_sha256":hashes,"chart_results":charts,
         "whole_domain_targets":targets,"allocation_status":allocations,
         "coverage_counts":counts,

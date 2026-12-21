@@ -185,3 +185,23 @@ both pass. The independent verifier and all other fixtures are
 unchanged. Re-run only under a new resource sample/claim with the
 same 120 s/512 MiB limit. This correction is to the synthetic test
 prediction, not the proof algorithm or the physical targets.
+
+## Mandatory physical held-out gate
+
+Before any chart root or physical certificate can be read, compare
+all six new invariant polynomials evaluated at the old E2d independent
+physical cap-two grid20 fixture. The fixture is the three unit
+quaternions (1,2,2,4)/5, (2,1,-4,2)/5, (2,-4,2,1)/5.
+Independent dot products and oriented determinant yield
+(a1,a2,a3,p,q,r,omega)=(1/5,2/5,2/5,2/25,0,-2/5,-18/25).
+The sealed old six-moment CSV has SHA-256
+6120ac80092a7462a62ba0ac5529d01f305d3bac53b07d0a8510fd82a9ae05c4
+and strict Gaussian-rational rows M,Z,U,V,U0,V0. It was generated
+and independently checked through E2d 3283e9b17 and 2bd6ee7fc.
+Require exact equality in all six moments and zero imaginary parts.
+No error tolerance is used since both inputs use precisely the same
+rational central coefficients. This gate checks a complete held-out
+physical evaluation, not the whole all-ancestor Fourier table.
+The independent checker adds a mandatory --heldout-moments OLD.csv
+CLI option and includes the gate digest in its sealed replay receipt.
+The gate source is frozen before opening any physical Fourier table.

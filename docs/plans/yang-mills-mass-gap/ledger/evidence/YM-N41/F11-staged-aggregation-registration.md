@@ -36,3 +36,11 @@ merger requires only Python standard library and accepts
 
 No physical input or synthetic execution occurred before this
 source freeze.
+
+Pre-data amendment: every exact verifier receipt must also identify
+the mandatory E2d held-out gate digest
+6120ac80092a7462a62ba0ac5529d01f305d3bac53b07d0a8510fd82a9ae05c4.
+Reject old receipts without this field and any mismatching digest.
+The pure synthetic repeat includes a fifth invalid mutation of the
+held-out digest. Same 30 s/128 MiB resource limit and unchanged
+coverage logic. No physical input accessed.

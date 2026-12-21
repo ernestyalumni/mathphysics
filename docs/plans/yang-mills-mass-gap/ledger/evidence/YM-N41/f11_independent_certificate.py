@@ -33,6 +33,7 @@ BUDGETS = {
 BUDGETS["combined"] = dict(zip(COMBINED_TARGETS, map(F, (".074", ".245", ".171"))))
 EPSILON = F(1, 50_000_000_000_000)
 MAP_SHA = "e90b64c570e147c21da1aa6a1bceec5dd0b9d2498dc75b22b0fde9df179f549c"
+HELDOUT_SHA = "6120ac80092a7462a62ba0ac5529d01f305d3bac53b07d0a8510fd82a9ae05c4"
 FOURIER_HEADER = ("j1", "j2", "j3", "R1", "R2", "R3")
 MONOMIAL_HEADER = ("a1", "a2", "a3", "p", "q", "r", "omega")
 GAUSSIAN_HEADER = ("re_num", "re_den", "im_num", "im_den")
@@ -79,6 +80,28 @@ def csv_rows(path, header):
         for row in reader:
             require(len(row) == len(header), f"wrong row width in {path.name}")
             yield row
+
+
+
+def check_heldout(raw, path):
+    # E2d directly evaluated the fixed cap-two ancestor at the same grid20.
+    # Derive the invariant arguments independently from the three quaternions.
+    require(digest(path) == HELDOUT_SHA, "E2d exact held-out SHA mismatch")
+    quats = tuple(tuple(F(v,5) for v in row) for row in
+                  ((1,2,2,4),(2,1,-4,2),(2,-4,2,1)))
+    require(all(sum(x*x for x in q)==1 for q in quats), "nonunit held-out quaternion")
+    a,b,c = (q[1:] for q in quats)
+    dot = lambda x,y: sum(s*t for s,t in zip(x,y))
+    cross = (b[1]*c[2]-b[2]*c[1], b[2]*c[0]-b[0]*c[2],
+             b[0]*c[1]-b[1]*c[0])
+    argument = tuple(q[0] for q in quats)+(dot(a,b),dot(a,c),dot(b,c),dot(a,cross))
+    require(argument == tuple(map(F,("1/5","2/5","2/5","2/25","0","-2/5","-18/25"))),
+            "held-out invariant orientation mismatch")
+    for row,name in zip(csv_rows(path,("moment",)+GAUSSIAN_HEADER),MOMENTS,strict=True):
+        require(row[0] == name, "E2d exact held-out moment order mismatch")
+        expected = gaussian_fields(row[1:])
+        require(expected == (evaluate(raw[name],argument),F(0)),
+                f"exact E2d full Fourier held-out moment mismatch: {name}")
 
 
 def add_term(poly, key, value):
@@ -594,8 +617,9 @@ def check_directory(directory, raw, invariant_keys_, fourier_sha):
     return chart, results
 
 
-def run(fourier,conversion,certificate_dirs):
+def run(fourier,conversion,heldout,certificate_dirs):
     raw, invariant=load_fourier(fourier,conversion)
+    check_heldout(raw,heldout)
     sha=digest(fourier)
     result={}
     for directory in certificate_dirs:
@@ -611,6 +635,7 @@ def run(fourier,conversion,certificate_dirs):
             aggregate[key]="FAIL" if "FAIL" in states else (
                 "PASS" if len(states)==8 and all(s=="PASS" for s in states) else "UNRESOLVED")
     return {"fourier_sha256":sha,"conversion_sha256":MAP_SHA,
+            "heldout_moments_sha256":HELDOUT_SHA,
             "chart_results":result,"whole_domain_targets":aggregate,
             "allocation_status":{b:("FAIL" if any(aggregate[f"{b}/{t}"]=="FAIL" for t in BUDGETS[b])
                  else ("PASS" if all(aggregate[f"{b}/{t}"]=="PASS" for t in BUDGETS[b])
@@ -622,9 +647,10 @@ if __name__=="__main__":
     parser.add_argument("fourier",type=Path)
     parser.add_argument("conversion",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--heldout-moments",type=Path,required=True)
     parser.add_argument("certificate_dirs",type=Path,nargs="+")
     args=parser.parse_args()
-    result=run(args.fourier,args.conversion,args.certificate_dirs)
+    result=run(args.fourier,args.conversion,args.heldout_moments,args.certificate_dirs)
     with args.output.open("x") as stream:
         json.dump(result,stream,indent=2,sort_keys=True)
         stream.write("\n")

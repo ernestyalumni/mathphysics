@@ -1,7 +1,7 @@
 """Prospective pure bookkeeping checks for staged F11 replay merging."""
 from copy import deepcopy
 from hashlib import sha256
-from f11_merge_receipts import CHARTS, MAP_SHA, merge, outcomes
+from f11_merge_receipts import CHARTS, MAP_SHA, HELDOUT_SHA, merge, outcomes
 
 
 def receipt(chart,key,tag,root=None):
@@ -10,6 +10,7 @@ def receipt(chart,key,tag,root=None):
     group={chart:{key:{"status":root["status"],"roots":[dict(root) for _ in range(12)]}}}
     targets,allocations,_=outcomes(group)
     data={"fourier_sha256":"a"*64,"conversion_sha256":MAP_SHA,
+          "heldout_moments_sha256":HELDOUT_SHA,
           "chart_results":group,"whole_domain_targets":targets,
           "allocation_status":allocations}
     return sha256(tag.encode("ascii")).hexdigest(),data
@@ -49,7 +50,10 @@ def main():
     wrong=deepcopy(stages)
     wrong[0][1]["chart_results"][CHARTS[0]]["combined/u"]["roots"].pop()
     must_reject(wrong,"partial root")
-    print("PASS 96 roots per combined target; partial and witness outcomes; four invalid stages rejected")
+    wrong=deepcopy(stages)
+    wrong[0][1]["heldout_moments_sha256"]="c"*64
+    must_reject(wrong,"held-out gate mismatch")
+    print("PASS 96 roots per combined target; partial and witness outcomes; five invalid stages rejected")
 
 
 if __name__ == "__main__":
