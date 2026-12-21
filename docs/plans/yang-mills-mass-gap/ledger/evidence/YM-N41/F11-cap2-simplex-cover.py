@@ -16,6 +16,9 @@ import product_simplex_bernstein as psb
 
 CONVERSION_SHA = "e90b64c570e147c21da1aa6a1bceec5dd0b9d2498dc75b22b0fde9df179f549c"
 KERNEL_SHA = "defa70aa4118b933eae93d4f948f9b52128abfdbba09692aac4c07d42642b9d2"
+HELDOUT_SHA = "6120ac80092a7462a62ba0ac5529d01f305d3bac53b07d0a8510fd82a9ae05c4"
+HELDOUT_NUMERATORS = ((1,2,2,4),(2,1,-4,2),(2,-4,2,1))
+HELDOUT_DENOMINATOR = 5
 MOMENTS = ("M", "Z", "U", "V", "U0", "V0")
 BASE_TARGETS = ("e0", "e", "u", "w0", "w")
 TARGETS = (*BASE_TARGETS, "ell", "S")
@@ -138,6 +141,36 @@ def read_invariant(fourier, conversion, sha, destination):
     require(all(F(integer[m][k], scale) == v for m, table in real.items() for k, v in table.items()),
             "integer coefficient scaling")
     return integer, scale
+
+
+def heldout_check(coefficients, scale, moments_file, destination):
+    require(file_sha(moments_file) == HELDOUT_SHA, "sealed E2d held-out moment hash")
+    quaternions = tuple(tuple(F(x,HELDOUT_DENOMINATOR) for x in q) for q in HELDOUT_NUMERATORS)
+    require(all(sum(x*x for x in q) == 1 for q in quaternions), "held-out quaternion norm")
+    v1,v2,v3 = (q[1:] for q in quaternions)
+    def dot(x,y):
+        return sum(a*b for a,b in zip(x,y))
+    cross = (v2[1]*v3[2]-v2[2]*v3[1],v2[2]*v3[0]-v2[0]*v3[2],
+             v2[0]*v3[1]-v2[1]*v3[0])
+    invariants = (*[q[0] for q in quaternions],dot(v1,v2),dot(v1,v3),dot(v2,v3),dot(v1,cross))
+    require(invariants == (F(1,5),F(2,5),F(2,5),F(2,25),F(0),F(-2,5),F(-18,25)),
+            "held-out invariant orientation")
+    powers = [tuple(x**i for i in range(5)) for x in invariants]
+    values = {}
+    source = csv_rows(moments_file,("moment","re_num","re_den","im_num","im_den"))
+    for moment,row in zip(MOMENTS,source,strict=True):
+        require(row[0] == moment and rat(*row[3:5]) == 0, "held-out moment schema")
+        expected = rat(*row[1:3])
+        actual = sum((value*math.prod(powers[i][e] for i,e in enumerate(key))
+                      for key,value in coefficients[moment].items()),F(0))/scale
+        require(actual == expected, f"held-out exact mismatch {moment}")
+        values[moment] = str(actual)
+    report = {"sha256":HELDOUT_SHA, "equal_fields":len(values),
+              "invariants":list(map(str,invariants)), "moments":values}
+    with destination.open("x",encoding="ascii") as stream:
+        json.dump(report,stream,sort_keys=True,indent=2)
+        stream.write("\n")
+    print("PASS E2d exact fixed rational ancestor, six raw moments",flush=True)
 
 
 def add_scaled(destination, source, scale):
@@ -494,6 +527,7 @@ def run(args):
                                          args.fourier_sha256, invariant_file)
     manifest["invariant_sha256"] = file_sha(invariant_file)
     atomic_json(manifest_path, manifest)
+    heldout_check(coefficients,scale,args.heldout_moments,args.output_dir/"heldout.json")
     evaluator = ChartEvaluator(coefficients, scale, chart)
     numerators = {m: chart_numerator(coefficients[m], chart, 2 if m == "M" else 4)
                   for m in required_moments(targets)}
@@ -546,6 +580,7 @@ def main():
     parser.add_argument("--fourier", required=True, type=Path)
     parser.add_argument("--fourier-sha256", required=True)
     parser.add_argument("--conversion", required=True, type=Path)
+    parser.add_argument("--heldout-moments", required=True, type=Path)
     parser.add_argument("--chart", required=True, choices=["".join(s) for s in itertools.product("+-", repeat=3)])
     parser.add_argument("--budget", choices=BUDGETS, action="append")
     parser.add_argument("--target", required=True, choices=TARGETS, action="append")

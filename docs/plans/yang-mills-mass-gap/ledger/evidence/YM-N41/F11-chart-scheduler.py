@@ -66,7 +66,7 @@ def command(args, chart, chart_dir):
         'ulimit -v 524288; exec nice -n 19 "$@"', "f11-chart",
         str(args.python), "-B", str(args.driver),
         "--fourier", str(args.fourier), "--fourier-sha256", args.fourier_sha256,
-        "--conversion", str(args.conversion), f"--chart={chart}",
+        "--conversion", str(args.conversion), "--heldout-moments", str(args.heldout_moments), f"--chart={chart}",
         "--budget", "combined", "--target", "u", "--target", "ell", "--target", "S",
         "--flint-helper", str(args.flint_helper),
         "--flint-helper-sha256", args.flint_helper_sha256,
@@ -83,7 +83,7 @@ def run(args):
     require(subprocess.run(["mountpoint", "-q", str(args.mountpoint)],
                            check=False).returncode == 0, "required data mount unavailable")
     require(args.status_file.is_file(), "missing coordination status file")
-    for name in ("python", "driver", "fourier", "conversion", "flint_helper", "monitor"):
+    for name in ("python", "driver", "fourier", "conversion", "heldout_moments", "flint_helper", "monitor"):
         require(getattr(args, name).is_absolute() and getattr(args, name).is_file(),
                 f"{name} must be an existing absolute file")
     require(args.output_root.is_absolute(), "output root must be absolute")
@@ -173,7 +173,7 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    for name in ("python", "driver", "fourier", "conversion", "flint-helper",
+    for name in ("python", "driver", "fourier", "conversion", "heldout-moments", "flint-helper",
                  "monitor", "status-file", "mountpoint", "output-root"):
         parser.add_argument("--"+name, dest=name.replace("-", "_"), type=Path, required=True)
     parser.add_argument("--fourier-sha256", required=True)
