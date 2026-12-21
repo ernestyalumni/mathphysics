@@ -248,16 +248,24 @@ def cleared_power_polynomials(raw, chart):
                 out = multiply(out, base_power(index, power))
         return out
 
-    answers = {}
-    for name, poly in polys.items():
-        scale, integral = scaled_integer(poly)
-        array = {}
-        for e, c in integral.items():
-            for k, b in term(e).items():
+    # Open a monomial once and accumulate it into every base polynomial.
+    # This is exact and avoids repeating common chart expansions for six
+    # moments and the two independent directed squares.
+    integral = {name: scaled_integer(poly) for name, poly in polys.items()}
+    answers = {name: (scale, {}) for name, (scale, _) in integral.items()}
+    exps = set().union(*(set(poly) for _, poly in integral.values()))
+    for e in sorted(exps):
+        image = term(e)
+        for name, (_, poly) in integral.items():
+            c = poly.get(e, 0)
+            if not c:
+                continue
+            array = answers[name][1]
+            for k, b in image.items():
                 add_term(array, k, c*b)
+    for _, array in answers.values():
         require(all(max(sum(e[:1]), sum(e[1:3]), sum(e[3:])) <= DEGREE
                     for e in array), "stereographic group degree exceeded")
-        answers[name] = scale, array
     return answers
 
 
@@ -592,8 +600,9 @@ def run(fourier,conversion,certificate_dirs):
     result={}
     for directory in certificate_dirs:
         chart, outcomes=check_directory(directory,raw,invariant,sha)
-        require(chart not in result,"duplicate chart")
-        result[chart]=outcomes
+        previous=result.setdefault(chart,{})
+        require(not set(previous).intersection(outcomes),"duplicate chart/budget/target")
+        previous.update(outcomes)
     aggregate={}
     for b in BUDGETS:
         for t in BUDGETS[b]:
@@ -619,4 +628,3 @@ if __name__=="__main__":
     with args.output.open("x") as stream:
         json.dump(result,stream,indent=2,sort_keys=True)
         stream.write("\n")
-

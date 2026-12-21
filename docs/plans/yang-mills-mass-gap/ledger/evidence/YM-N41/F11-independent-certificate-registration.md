@@ -134,3 +134,10 @@ ceilings propagate strictly below its specified full upper bounds.
 The resulting true-row comparison is conditional on completing all
 three finite signs and verifying the separately supplied cutoff and
 rounding premises. No broader spatial or continuum statement follows.
+
+Pre-data interface amendment: separate directories may cover disjoint
+(budget,target) selections in the same chart. Every supplied directory
+is still checked in full and duplicate chart/budget/target triples
+are rejected. The aggregate uses the distinct eight chart identities.
+The same rational monomial image is reused across base polynomials
+to reduce repeated expansions; no formula or threshold changes.
