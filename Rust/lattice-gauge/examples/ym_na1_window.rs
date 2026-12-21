@@ -448,6 +448,8 @@ fn max_diff(a: &[f64], b: &[f64]) -> f64 {
 }
 
 fn cmd_validate(_a: &Args) {
+    let gpu = unsafe { na1_is_gpu() } != 0;
+    println!("build: {}", if gpu { "GPU" } else { "CPU" });
     let mut fails = 0;
     let mut verdict = |ok: bool, name: &str, detail: String| {
         println!("{} {name}: {detail}", if ok { "PASS" } else { "FAIL" });
@@ -464,13 +466,18 @@ fn cmd_validate(_a: &Args) {
             l.sweep_with(up);
             unsafe { na1_sweep_torus(e.h, (k != 0 && k != 3) as i32, 2.3, 77, k as u32) };
         }
-        let d = max_diff(&flat(&l), &e.torus());
+        let u = e.torus();
+        let d = max_diff(&flat(&l), &u);
         let dp = (l.plaquette() - unsafe { na1_plaquette(e.h) }).abs();
-        verdict(d < 1e-12 && dp < 1e-12, "V1 SU(2) torus update equals crate Lattice", format!("five sweeps, max link difference {d:.1e}, plaquette difference {dp:.1e}"));
+        // On a GPU log and cos may differ from the host in the last bit, which can flip a rare accept decision: count
+        // the links that differ instead (addendum 1).
+        let far = flat(&l).chunks(4).zip(u.chunks(4)).filter(|(a, b)| max_diff(a, b) > 1e-6).count() as f64 / e.torus_links as f64;
+        let ok = if gpu { far < 0.01 && dp < 1e-3 } else { d < 1e-12 && dp < 1e-12 };
+        verdict(ok, "V1 SU(2) torus update equals crate Lattice", format!("five sweeps, max link difference {d:.1e}, fraction above 1e-6 {far:.1e}, plaquette difference {dp:.1e}"));
     }
     {
         // the two codes form the staple differently (angles or quaternions), so one sweep of each kind is compared
-        let mut worst: f64 = 0.0;
+        let (mut worst, mut far) = (0.0f64, 0.0f64);
         for or in [false, true] {
             let e = Engine::new(&g, 1, 8, 1, 0);
             let mut l = U1Lattice::hot(&[8; 4], 1.1, 78, 0).unwrap();
@@ -478,9 +485,11 @@ fn cmd_validate(_a: &Args) {
             unsafe { na1_set_torus(e.h, flat(&l).as_ptr()) };
             l.sweep_with(if or { U1Update::OverRelax } else { U1Update::HeatBath });
             unsafe { na1_sweep_torus(e.h, or as i32, 1.1, 78, 0) };
-            worst = worst.max(max_diff(&flat(&l), &e.torus()));
+            let u = e.torus();
+            worst = worst.max(max_diff(&flat(&l), &u));
+            far = far.max(flat(&l).chunks(4).zip(u.chunks(4)).filter(|(a, b)| max_diff(a, b) > 1e-6).count() as f64 / e.torus_links as f64);
         }
-        verdict(worst < 1e-9, "V2 U(1) torus update equals crate U1Lattice", format!("one sweep of each kind, max link difference {worst:.1e}"));
+        verdict(if gpu { far < 0.01 } else { worst < 1e-9 }, "V2 U(1) torus update equals crate U1Lattice", format!("one sweep of each kind, max link difference {worst:.1e}, fraction above 1e-6 {far:.1e}"));
     }
     // V3: which links move, what the observables read, and gauge invariance
     for group in [2, 1] {

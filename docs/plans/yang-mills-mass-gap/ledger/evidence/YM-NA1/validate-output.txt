@@ -1,5 +1,6 @@
-PASS V1 SU(2) torus update equals crate Lattice: five sweeps, max link difference 0.0e0, plaquette difference 1.6e-15
-PASS V2 U(1) torus update equals crate U1Lattice: one sweep of each kind, max link difference 3.4e-11
+build: CPU
+PASS V1 SU(2) torus update equals crate Lattice: five sweeps, max link difference 0.0e0, fraction above 1e-6 0.0e0, plaquette difference 1.6e-15
+PASS V2 U(1) torus update equals crate U1Lattice: one sweep of each kind, max link difference 3.4e-11, fraction above 1e-6 0.0e0
 PASS V3a exactly the links based in the cube move: group 2: 0 violations in 4 copies
 PASS V3b gauge invariance: group 2: change 2.8e-14
 PASS V3c support inside the window: group 2: change 0.0e0 (one window link: 7.7e-1)

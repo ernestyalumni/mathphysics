@@ -1,0 +1,18 @@
+MODES maxwell s=3 n=6 h=3 m=8 rho 0.329620 0.329620 0.279269 0.279265 0.273603 0.263239 0.263234 0.243691
+MODES maxwell s=4 n=6 h=3 m=8 rho 0.269361 0.269361 0.269361 0.232818 0.232818 0.227989 0.227989 0.227985
+MODES maxwell s=3 n=8 h=4 m=8 rho 0.355203 0.355203 0.320626 0.320625 0.319455 0.299312 0.299309 0.290522
+MODES maxwell s=4 n=8 h=4 m=8 rho 0.299268 0.299268 0.299268 0.277892 0.277892 0.273677 0.273676 0.273674
+MODES maxwell s=3 n=10 h=5 m=8 rho 0.374000 0.374000 0.350714 0.348505 0.348505 0.326484 0.326465 0.323163
+EDGE ml=0 n=4 rho=0.186039 p=1.0474 pi/p - ln n = 1.6131
+EDGE ml=0 n=8 rho=0.243824 p=0.8567 pi/p - ln n = 1.5876
+EDGE ml=0 n=16 rho=0.291912 p=0.7210 pi/p - ln n = 1.5848
+EDGE ml=0 n=32 rho=0.330065 p=0.6211 pi/p - ln n = 1.5925
+EDGE ml=0 n=64 rho=0.359816 p=0.5451 pi/p - ln n = 1.6039
+crossing-free [0]: g_I = 1/1 = 1.000000
+crossing-free [0, 1]: g_I = 5/4 = 1.250000
+crossing-free [0, 1, 2, 3]: g_I = 3/2 = 1.500000
+crossing-free [0, 1, 2, 3, 4, 5, 6, 7]: g_I = 27/16 = 1.687500
+crossing-free [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: g_I = 27/16 = 1.687500
+classes 401, crossing-free 5, singular 0
+crossing-free clusters with g_I < 1: 0; smallest g_I 1.000000 at [0]
+clusters with a crossing and g_I < 1: 18; smallest g_I 0.875000 at [4, 7, 9, 10]

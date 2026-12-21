@@ -1,0 +1,14 @@
+
+RUN su2 beta 0 n 2 W 4 L 8 J 2 configs 25000 cubes 16 steps 0 seed 7310000930
+  stationarity: largest |z| of the weighted mean change over 6 observables 1.85
+  linear tests: ratio R = E_J / Var, integrated autocorrelation of X, change of E_J from half to full inner chain
+    level 0 center  : R = 2.00036 (log error 0.0090) tau 0.50 growth not recorded
+    level 0 broad   : R = 2.00104 (log error 0.0082) tau 0.50 growth not recorded
+    level 0 momentum: R = 1.99519 (log error 0.0043) tau 0.49 growth not recorded
+  fold 0: selected level 0 center width 0.25; 4 Var = 0.8609, 4 E = 2.8394, Omega(1/2) = 7.8683 (log error 0.014)
+          selected linear test level 0 center; R = 2.0262 (log error 0.013)
+  fold 1: selected level 0 center width 0.25; 4 Var = 0.8707, 4 E = 2.8219, Omega(1/2) = 7.6128 (log error 0.015)
+          selected linear test level 0 momentum; R = 1.9969 (log error 0.007)
+  RESULT J 2 Omega(1/2) 7.7395 upper limit (3 sigma) 8.0818 | R 2.0115 upper limit (3 sigma) 2.0729
+
+TREND su2 beta 0 n 2: local exponents alpha = -d ln / d ln J between consecutive windows

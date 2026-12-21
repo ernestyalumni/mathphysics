@@ -16,6 +16,7 @@ struct Cube {
     full: Vec<f64>,
 }
 struct Config {
+    plaquette: f64,
     x0: Vec<f64>,
     cubes: Vec<Cube>,
 }
@@ -45,7 +46,7 @@ fn read(path: &str) -> Run {
             }
             "O" => {
                 assert_eq!(w[1].parse::<usize>().unwrap(), configs.len(), "configurations out of order");
-                configs.push(Config { x0: nums(3), cubes: vec![] });
+                configs.push(Config { plaquette: w[2].parse().unwrap(), x0: nums(3), cubes: vec![] });
             }
             "Z" => {
                 let c = configs.last_mut().unwrap();
@@ -245,8 +246,42 @@ fn autocorrelation(x: &[f64]) -> f64 {
     tau
 }
 
+/// Fixture of addendum 1: two runs with equal parameters and different seeds, compared in the average plaquette and in
+/// ln R of every linear family.
+fn compare(a: &str, b: &str) {
+    let runs = [read(a), read(b)];
+    for k in ["group", "beta", "n", "window", "side", "configs", "cubes", "steps", "inner", "inner_or", "outer_or", "separation", "eps"] {
+        assert_eq!(runs[0].key[k], runs[1].key[k], "the runs differ in {k}");
+    }
+    assert_ne!(runs[0].key["seed"], runs[1].key["seed"], "equal seeds");
+    let mut worst = 0.0f64;
+    let mut line = |name: String, x: [(f64, f64); 2]| {
+        let z = (x[0].0 - x[1].0) / (x[0].1.powi(2) + x[1].1.powi(2)).sqrt();
+        worst = worst.max(z.abs());
+        println!("{name}: {:.6} +- {:.6} against {:.6} +- {:.6}, z = {z:.2}", x[0].0, x[0].1, x[1].0, x[1].1);
+    };
+    line("plaquette".into(), [0, 1].map(|r| {
+        let p: Vec<f64> = runs[r].configs.iter().map(|c| c.plaquette).collect();
+        let size = p.len() / BLOCKS;
+        mean_error(&p.chunks_exact(size).map(|b| b.iter().sum::<f64>() / size as f64).collect::<Vec<_>>())
+    }));
+    for level in 0..runs[0].levels {
+        for kind in 0..3 {
+            line(format!("ln R level {level} {}", KINDS[kind]), [0, 1].map(|r| {
+                let all: Vec<usize> = (0..runs[r].configs.len()).collect();
+                values(&runs[r], Test { level, kind, width: None }, &frame(&runs[r], &all), &all).jackknife(&|(a, e)| (e / a).ln())
+            }));
+        }
+    }
+    println!("largest |z| {worst:.2}: {}", if worst < 4.0 { "PASS" } else { "FAIL" });
+}
+
 fn main() {
-    let points: Vec<Point> = std::env::args().skip(1).map(|p| reduce(&p)).collect();
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(|s| s.as_str()) == Some("--compare") {
+        return compare(&args[1], &args[2]);
+    }
+    let points: Vec<Point> = args.iter().map(|p| reduce(p)).collect();
     let mut groups: BTreeMap<String, Vec<&Point>> = BTreeMap::new();
     for p in &points { groups.entry(p.label.clone()).or_default().push(p); }
     for (label, mut g) in groups {
