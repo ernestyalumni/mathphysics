@@ -69,8 +69,8 @@ def tables(args):
         for j in product(range(3),repeat=3)
         for colors in product(*(range(n+1) for n in j))
         if max(colors)<=sum(colors)-max(colors))
-    monomials=tuple(q for q in product(range(3),repeat=6)
-                     for q in ((*q,0),(*q,1)) if allowable_monomial(q)<=2)
+    monomials=tuple((*prefix,odd) for prefix in product(range(3),repeat=6)
+                   for odd in (0,1) if allowable_monomial((*prefix,odd))<=2)
     assert len(fourier)==len(monomials)==99
     coefficients={}
     expected=[(f,m) for f in fourier for m in MOMENTS]
@@ -172,12 +172,9 @@ def main(args):
     assert [int(row["n"]) for row in grid]==list(range(9))
     values=[rat(row,"rounded") for row in grid]
     stat=json.loads(Path(args.stats).read_text())
-    grid_actual=stat["grid20"]
-    assert len(grid_actual)==9
-    # The primary declares each coefficient as a canonical exact fraction.
-    # Accept its recorded string or [numerator,denominator] representation.
-    parse=lambda x:F(x) if isinstance(x,str) else F(int(x[0]),int(x[1]))
-    assert [parse(x) for x in grid_actual]==values
+    grid_actual=stat["grid20_coefficients"]
+    assert len(grid_actual)==9 and all(isinstance(x,str) for x in grid_actual)
+    assert grid_actual==[str(v) for v in values]
     a,b=values[1:3]
     eta=(1-b)/4
     expected=2*(4*a**2)**3*a**3*eta**2*(1+2*b)
