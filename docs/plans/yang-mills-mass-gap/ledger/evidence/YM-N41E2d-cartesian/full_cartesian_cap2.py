@@ -279,7 +279,8 @@ def qmul(x, y):
 
 
 def qdot(x,y):
-    return ip_add(*((ip_mul(a,b),1) for a,b in zip(x,y,strict=True)))
+    assert len(x)==len(y)
+    return ip_add(*((ip_mul(a,b),1) for a,b in zip(x,y)))
 
 
 def scalar_invariants():
@@ -464,7 +465,8 @@ def mean_transform(data,shape,axis,weights):
 
 
 def dot(x,y):
-    return sum(a*b for a,b in zip(x,y,strict=True))
+    assert len(x)==len(y)
+    return sum(a*b for a,b in zip(x,y))
 
 
 def quadratic(data,shape,grams):
