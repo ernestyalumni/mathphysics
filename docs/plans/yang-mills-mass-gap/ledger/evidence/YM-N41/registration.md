@@ -376,3 +376,15 @@ the aggregate CSV, including both negative mutation controls.
 This completes the rank-only B0 acquisition. Both CPUs were
 released. C0 and the magnetic Gram/common-frame contractions
 remain unexecuted.
+
+### C0 primary result
+
+Primary source 60a900dea and the independent positive-character
+checker b26975863 were frozen before the single C0 execution.
+It exited zero within the registered one-CPU 60-second /
+128 MiB limit. The four cap rows are in rim-tail-primary.csv
+(9152 bytes), SHA-256
+e0ba967128d95f5f3b03c427563b331eb9327189fea3df6d044d3d0e5b390c5a.
+The three consecutive monotonic loss comparisons passed.
+There was no retry, cap change, Gram run or GPU. Independent
+replay pending at this checkpoint.

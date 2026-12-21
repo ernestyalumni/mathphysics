@@ -1155,6 +1155,39 @@ including the fusion mutation and theta controls. Both SHA-256
 digests matched. See independent receipt f22a95856. Both CPU
 slots released.
 
+## Stage C0 primary rim-tail arithmetic
+
+After the primary source froze at 60a900dea and the independent
+positive-character checker at b26975863, one registered C0
+execution passed all three consecutive monotonicity tests,
+exit zero. The four exact rational result rows are in
+`ledger/evidence/YM-N41/rim-tail-primary.csv`, with hash in
+the registration. These are rigorous truncation allowances
+from the positive pair sums in (13).
+
+| Rim cap | Full two-corner row L2 loss upper | Single open-corner row L2 loss upper |
+|---:|---:|---:|
+| 2 | .797456 | .098314 |
+| 3 | .051205 | .006313 |
+| 4 | .002262 | .000278836 |
+| 5 | .000072745 | .000008969 |
+
+These decimal uppers are rounded outward from the exact
+primary fractions: compare the full loss rational directly
+with the displayed value and compare 9 Delta_K^2 L^4
+with the square of the single-corner displayed value.
+Every comparison is strict. The latter column controls
+the uniform pre-averaging one-corner row error
+3 Delta_K L^2. It also gives an unnormalized two-replica
+single-corner moment error at most 6 Delta_K L^5, equal
+to the displayed full two-corner allowance. Since M>.56
+at the isotropic coupling, cap five can give per-moment
+ratio errors of order 2.4e-4 before signed differences and
+denominator errors, while cap two is too loose for the
+planned score targets. This is the regulator-error
+arithmetic, with no computed interacting row moments or
+uniform row sign. Independent C0 replay is pending.
+
 ## Not done / not checked
 
 Stage A rational checks are complete with the recorded
@@ -1165,7 +1198,8 @@ independent same-family reviewer 4034e03d0. Cross-family
 paper review and review of the newer (15)--(16) and
 u_C obstruction remain outstanding. The full six-face rank at path caps 0,1,2 has been
 enumerated and independently reproduced exactly. Its magnetic
-Gram, rim tail and connected sign have not been evaluated. In particular the full two-corner graph,
+Gram and connected sign have not been evaluated. Primary
+C0 rim-tail arithmetic passed and awaits independent replay. In particular the full two-corner graph,
 arbitrary spatial pins, and the row-sum gluing bound of
 the N38ja Opus audit are open. The fixed-link temporal
 stride here is not the fixed physical stride required
