@@ -1942,6 +1942,13 @@ fn main() {
             println!("\n=== cluster {:?}, n = {}, h = {}, forest seed {}, pins {}, vector {} ===", r, v[0], v[1], v[6], v[7], v[8]);
             cluster::run(v[0], v[1], &cluster::box_offsets(r), v[6] as u64, v[7] as u8, v[8] as usize, tol);
         }
+        "gauss" => {
+            // Gaussian gate only: n h r1 r2 r3 r4
+            let v: Vec<i32> = args[1..].iter().map(|s| s.parse().unwrap()).collect();
+            let r = [v[2], v[3], v[4], v[5]];
+            println!("\n=== Maxwell gate of {:?}, n = {}, h = {} ===", r, v[0], v[1]);
+            cluster::gaussian_gate(v[0], v[1], &cluster::box_offsets(r), 300);
+        }
         "cpair" => {
             // check C1: the pair through the cluster engine. n h s seed pins vector
             let v: Vec<i32> = args[1..].iter().map(|s| s.parse().unwrap()).collect();
@@ -1949,6 +1956,6 @@ fn main() {
             println!("\n=== pair {:?} through the cluster engine, n = {}, h = {}, seed {}, pins {}, vector {} ===", e, v[0], v[1], v[3], v[4], v[5]);
             cluster::run(v[0], v[1], &[[0; 4], e], v[3] as u64, v[4] as u8, v[5] as usize, 1e-7);
         }
-        _ => panic!("usage: tests | geometry n h s both pins | cluster n h r1 r2 r3 r4 seed pins vector [noflat] | cpair n h s seed pins vector"),
+        _ => panic!("usage: tests | geometry n h s both pins | cluster n h r1 r2 r3 r4 seed pins vector [noflat] | gauss n h r1 r2 r3 r4 | cpair n h s seed pins vector"),
     }
 }

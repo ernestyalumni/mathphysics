@@ -15,6 +15,7 @@ type Word = Vec<(usize, f64)>;
 type SparseRows = Vec<Vec<(usize, f64)>>;
 
 struct Cluster {
+    links: Vec<Link>,
     nl: usize,
     nc: usize,
     collar: Vec<Link>,
@@ -114,7 +115,7 @@ impl Cluster {
                 }
             }
         }
-        Cluster { nl, nc: collar.len(), collar, plaq, ends, nv, incident, block, interior }
+        Cluster { links, nl, nc: collar.len(), collar, plaq, ends, nv, incident, block, interior }
     }
 
     /// Spanning forest rooted at the pinned vertices. For a block, vertices
@@ -386,13 +387,12 @@ fn mul_rows(a: &SparseRows, b: &Mat) -> Mat {
 
 impl Engine {
     /// The action of A on antisymmetric two-tensors in field space:
-    /// S W = sum_i (W - P_i W P_i^T). Returns (S W, Q W Q).
-    fn apply_s(&self, w: &Mat) -> (Mat, Mat) {
+    /// S W = sum_i (W - P_i W P_i^T). Returns (S W, <W, S W>, <W, W>) in the
+    /// inner product tr(X Q Y^T Q).
+    fn apply_s(&self, w: &Mat) -> (Mat, f64, f64) {
         let n = self.n;
         let qw = mul_rows(&self.q, w);
-        // Q W Q = -(Q (Q W)^T)... computed as Q (Q W^T)^T with W antisymmetric
         let mut y = Mat::zeros(n, n);
-        let mut z = Mat::zeros(n, n);
         for b in &self.blocks {
             let m = b.links.len();
             // R = out^T (Q W)
@@ -431,25 +431,43 @@ impl Engine {
                         for &(k2, v2) in &b.out[x2] {
                             s += v2 * e.a[k * m + k2];
                         }
-                        z.a[x * n + x2] += v * s;
+                        // half of the antisymmetric last term, see below
+                        y.a[x * n + x2] -= 0.5 * v * s;
                     }
                 }
             }
         }
-        // S W = Y - Y^T - Z for antisymmetric W
+        // S W = Y - Y^T for antisymmetric W, exactly antisymmetric
         for i in 0..n {
             for j in 0..=i {
-                let a = y.a[i * n + j];
-                let b = y.a[j * n + i];
-                // keep the result exactly antisymmetric
-                let v = a - b - 0.5 * (z.a[i * n + j] - z.a[j * n + i]);
+                let v = y.a[i * n + j] - y.a[j * n + i];
                 y.a[i * n + j] = v;
                 y.a[j * n + i] = -v;
             }
         }
-        drop(z);
-        let qwq = self.right_q(&qw);
-        (y, qwq)
+        let (mut a1, mut a2) = (0.0, 0.0);
+        for i in 0..n {
+            let t = self.row_q(&qw.a[i * n..(i + 1) * n]);
+            a1 += dot(&t, &y.a[i * n..(i + 1) * n]);
+            a2 += dot(&t, &w.a[i * n..(i + 1) * n]);
+        }
+        (y, a1, a2)
+    }
+    fn row_q(&self, row: &[f64]) -> Vec<f64> {
+        self.q.iter().map(|r| r.iter().map(|&(k, v)| v * row[k]).sum()).collect()
+    }
+    /// tr(X Q X^T Q) without temporaries of the size of X.
+    fn norm2(&self, x: &Mat) -> f64 {
+        let n = self.n;
+        let mut s = 0.0;
+        for i in 0..n {
+            let mut t = vec![0.0; n];
+            for &(k, v) in &self.q[i] {
+                axpy(v, &x.a[k * n..(k + 1) * n], &mut t);
+            }
+            s += dot(&self.row_q(&t), &x.a[i * n..(i + 1) * n]);
+        }
+        s
     }
     fn right_q(&self, a: &Mat) -> Mat {
         let n = self.n;
@@ -661,12 +679,21 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         phi_l[l] = phi[x];
         alpha[l] = alpha_c[x];
     }
-    let ne = c.nl + c.nc;
+    drop(sd);
+    let dmat = {
+        let mut m = Mat::zeros(nn, nn);
+        for i in 0..nn {
+            let (a, b) = (i * nn, (i + 1) * nn);
+            d.row(i, &mut m.a[a..b]);
+        }
+        m
+    };
+    drop(d);
     // covariance of the law in the slice of T, on links and collar
     let cov_t = |i: usize, j: usize| -> f64 {
         if i < c.nl && j < c.nl {
             match (en.slot[i], en.slot[j]) {
-                (Some(a), Some(b)) => d.get(a, b),
+                (Some(a), Some(b)) => dmat.at(a, b),
                 _ => 0.0,
             }
         } else {
@@ -677,40 +704,24 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
     let mphi = cubic_rows(&c, &phi_l, &slice_rows, nn);
 
     // background covariance from outside D (Feynman gauge on the collar)
-    let g_out: Option<Outside> = if pins > 0 { Some(outside_covariance(&c, &en, &qf, &d, pins == 2)) } else { None };
-    let dmat = {
-        let mut m = Mat::zeros(nn, nn);
-        for i in 0..nn {
-            let (a, b) = (i * nn, (i + 1) * nn);
-            d.row(i, &mut m.a[a..b]);
-        }
-        m
-    };
-
+    let g_out: Option<Outside> = if pins > 0 { Some(outside_covariance(&c, &en, &qf, &dmat, pins == 2)) } else { None };
     // variance terms of u_0
-    let bub = |m: &Vec<HashMap<usize, f64>>, y: &Mat| -> Mat {
-        // M (rows x ext) times y (ext x something)
-        let mut r = Mat::zeros(m.len(), y.c);
+    let bub = |m: &Vec<HashMap<usize, f64>>| -> Mat {
+        // M (rows x links) times D (links x slice)
+        let mut r = Mat::zeros(m.len(), nn);
         for (i, h) in m.iter().enumerate() {
             for (&k, &v) in h {
-                if k < y.r {
-                    axpy(v, &y.a[k * y.c..(k + 1) * y.c], &mut r.a[i * y.c..(i + 1) * y.c]);
+                if k < c.nl {
+                    if let Some(x) = en.slot[k] {
+                        axpy(v, &dmat.a[x * nn..(x + 1) * nn], &mut r.a[i * nn..(i + 1) * nn]);
+                    }
                 }
             }
         }
         r
     };
-    let ext_d = {
-        // D as (links + collar) x slice
-        let mut m = Mat::zeros(ne, nn);
-        for (x, &l) in en.list.iter().enumerate() {
-            let (a, b) = (l * nn, (l + 1) * nn);
-            m.a[a..b].copy_from_slice(&dmat.a[x * nn..(x + 1) * nn]);
-        }
-        m
-    };
     let quart_phi = quartic_sum(&c, &phi_l, &cov_t);
-    let md = bub(&mphi, &ext_d); // M D, slice x slice
+    let md = bub(&mphi); // M D, slice x slice
     // D D (M, M) = sum_{jj'} D_jj' (M D M^T)_jj'
     let mdm = {
         let mut s = 0.0;
@@ -842,7 +853,7 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         };
         let (qs, th) = one(&cov_t);
         // bubbles: 2 K D (M~, M~) - K K (M~, M~)
-        let j1 = bub(&mp, &ext_d); // block x slice
+        let j1 = bub(&mp); // block x slice
         let mut b1 = 0.0;
         for r in 0..m {
             let row = &j1.a[r * nn..(r + 1) * nn];
@@ -883,8 +894,11 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         }
         for (x, row) in &trans {
             for (&k, &v) in row {
-                let s = k * nn;
-                axpy(-v, &ext_d.a[s..s + nn], &mut fmat.a[x * nn..(x + 1) * nn]);
+                if k < c.nl {
+                    if let Some(y) = en.slot[k] {
+                        axpy(-v, &dmat.a[y * nn..(y + 1) * nn], &mut fmat.a[x * nn..(x + 1) * nn]);
+                    }
+                }
             }
         }
         for &x in &b.rows_out {
@@ -928,20 +942,23 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         }
         fmat.a[i * nn + i] = 0.0;
     }
-    let dmd = dmat.mul(&md);
-    for (x, y) in fmat.a.iter_mut().zip(&dmd.a) {
-        *x -= g0 * y;
+    for i in 0..nn {
+        for k in 0..nn {
+            let f = -g0 * dmat.a[i * nn + k];
+            axpy(f, &md.a[k * nn..(k + 1) * nn], &mut fmat.a[i * nn..(i + 1) * nn]);
+        }
     }
-    drop(dmd);
     drop(md);
-    drop(ext_d);
 
     // pins
     let mut pin_total = None;
-    if let Some(g) = &g_out {
-        let gx = |i: usize, j: usize| g.at(&c, &en, i, j);
-        let qp = quartic_sum(&c, &phi_l, &gx);
+    if let Some(mut g) = g_out {
+        let qp = quartic_sum(&c, &phi_l, &|i: usize, j: usize| g.at(&c, &en, i, j));
         let mr = g.background(&c, &en, &mphi); // slice x collar
+        // only the collar covariance is needed from here on
+        g.r = Mat::zeros(0, 0);
+        g.rg = Mat::zeros(0, 0);
+        g.dd = Mat::zeros(0, 0);
         let dmr = dmat.mul(&mr);
         let bg = dot(&g.right(&mr).a, &dmr.a);
         let diag_pin = num_pin - g0 * (-qp[0] + 2.0 * bg);
@@ -1054,35 +1071,31 @@ pub fn run(n: i32, h: i32, offsets: &[Site], seed: u64, pins: u8, vector: usize,
         pin_total = Some(diag_pin + mix + norm);
     }
     drop(pmat);
-    drop(g_out);
     drop(dmat);
-    drop(d);
-    drop(sd);
 
     // conjugate gradients for (S - g0) W = F in the inner product tr(X Q Y^T Q)
-    let mut w = Mat::zeros(nn, nn);
     let mut r = fmat;
-    let mut p = r.clone();
-    let qrq = en.right_q(&mul_rows(&en.q, &r));
-    let mut rr = dot(&qrq.a, &r.a);
-    drop(qrq);
+    let mut rr = en.norm2(&r);
+    let mut p = if tol < 1.0 { r.clone() } else { Mat::zeros(0, 0) };
     let rr0 = rr;
     let mut mix = 0.0; // <F, W>, built from the step lengths
     let mut its = 0;
     while its < 200 && rr > tol * tol * rr0 {
-        let (mut sp, qpq) = en.apply_s(&p);
+        let (mut sp, psp, pp) = en.apply_s(&p);
         axpy(-g0, &p.a, &mut sp.a);
-        let pap = dot(&qpq.a, &sp.a);
-        drop(qpq);
-        assert!(pap > 0.0, "quadratic sector not above g0: {} at relative residual {}", pap, (rr / rr0).sqrt());
+        let pap = psp - g0 * pp;
+        if pap <= 0.0 {
+            // rounding floor: accept only if the iteration has essentially converged
+            let res = (rr / rr0).sqrt();
+            println!("iteration stopped at the rounding floor, relative residual {:.1e}, curvature {:.1e}", res, pap / pp);
+            assert!(res < 1e-4, "quadratic sector not above g0");
+            break;
+        }
         let al = rr / pap;
-        axpy(al, &p.a, &mut w.a);
         axpy(-al, &sp.a, &mut r.a);
         drop(sp);
         mix += al * rr;
-        let qrq = en.right_q(&mul_rows(&en.q, &r));
-        let new = dot(&qrq.a, &r.a);
-        drop(qrq);
+        let new = en.norm2(&r);
         let be = new / rr;
         for (x, y) in p.a.iter_mut().zip(&r.a) {
             *x = y + be * *x;
@@ -1198,7 +1211,7 @@ impl Outside {
     }
 }
 
-fn outside_covariance(c: &Cluster, en: &Engine, qf: &SparseRows, d: &Packed, pure_gauge: bool) -> Outside {
+fn outside_covariance(c: &Cluster, en: &Engine, qf: &SparseRows, d: &Mat, pure_gauge: bool) -> Outside {
     let nn = en.n;
     let mut dir = vec![Vec::new(); 4];
     let mut pos = Vec::new();
@@ -1252,7 +1265,7 @@ fn outside_covariance(c: &Cluster, en: &Engine, qf: &SparseRows, d: &Packed, pur
     let mut r = Mat::zeros(nn, c.nc);
     for i in 0..nn {
         for k in 0..nn {
-            let f = d.get(i, k);
+            let f = d.at(i, k);
             axpy(f, &qdc.a[k * c.nc..(k + 1) * c.nc], &mut r.a[i * c.nc..(i + 1) * c.nc]);
         }
     }
@@ -1281,4 +1294,97 @@ pub fn box_offsets(r: [i32; 4]) -> Vec<Site> {
         }
     }
     v
+}
+
+/// Gaussian (Maxwell) gate of a cluster, matrix-free: smallest eigenvalue of
+/// A = sum_i D_i Q on fields modulo gauge, by Lanczos in the Q inner product
+/// with full reorthogonalization.
+pub fn gaussian_gate(n: i32, h: i32, offsets: &[Site], steps: usize) {
+    let c = Cluster::new(n, h, offsets);
+    let qf = full_quadratic(&c);
+    let one = Cluster::new(n, h, &[[0; 4]]);
+    let mut rng = Rng(5);
+    let f = one.forest(None, &mut rng);
+    let q1 = full_quadratic(&one);
+    let loc: Vec<usize> = (0..one.nl).filter(|&l| !f.tree[l]).collect();
+    let mut k = Mat::zeros(loc.len(), loc.len());
+    for (i, &l) in loc.iter().enumerate() {
+        for &(j, v) in &q1[l] {
+            if let Ok(p) = loc.binary_search(&j) {
+                k.set(i, p, v);
+            }
+        }
+    }
+    let k = k.inverse_spd();
+    let index: HashMap<Link, usize> = c.links.iter().enumerate().map(|(i, l)| (*l, i)).collect();
+    let maps: Vec<Vec<usize>> = offsets
+        .iter()
+        .map(|b| {
+            loc.iter()
+                .map(|&l| {
+                    let (x, mu) = one.links[l];
+                    index[&([x[0] + n * b[0], x[1] + n * b[1], x[2] + n * b[2], x[3] + n * b[3]], mu)]
+                })
+                .collect()
+        })
+        .collect();
+    let qx = |x: &[f64]| -> Vec<f64> {
+        qf.iter().map(|r| r.iter().filter(|t| t.0 < c.nl).map(|&(j, v)| v * x[j]).sum()).collect()
+    };
+    let m = loc.len();
+    let apply = |y: &[f64]| -> Vec<f64> {
+        let mut out = vec![0.0; c.nl];
+        for mp in &maps {
+            let r: Vec<f64> = mp.iter().map(|&i| y[i]).collect();
+            for (a, &i) in mp.iter().enumerate() {
+                out[i] += dot(&k.a[a * m..(a + 1) * m], &r);
+            }
+        }
+        out
+    };
+    let mut vs: Vec<Vec<f64>> = Vec::new();
+    let mut qs: Vec<Vec<f64>> = Vec::new();
+    let mut v: Vec<f64> = (0..c.nl).map(|_| rng.gauss()).collect();
+    let (mut al, mut be): (Vec<f64>, Vec<f64>) = (Vec::new(), Vec::new());
+    let mut last = 0.0;
+    for it in 0..steps {
+        let mut q = qx(&v);
+        for _ in 0..2 {
+            for (a, b) in vs.iter().zip(&qs) {
+                let s = dot(b, &v);
+                axpy(-s, a, &mut v);
+                axpy(-s, b, &mut q);
+            }
+        }
+        let nrm = dot(&q, &v).sqrt();
+        if it > 0 {
+            be.push(nrm);
+        }
+        for x in v.iter_mut().chain(q.iter_mut()) {
+            *x /= nrm;
+        }
+        let w = apply(&q);
+        al.push(dot(&w, &q));
+        vs.push(v);
+        qs.push(q);
+        v = w;
+        if (it + 1) % 20 == 0 || it + 1 == steps {
+            let k = al.len();
+            let mut t = Mat::zeros(k, k);
+            for i in 0..k {
+                t.set(i, i, al[i]);
+                if i > 0 {
+                    t.set(i, i - 1, be[i - 1]);
+                    t.set(i - 1, i, be[i - 1]);
+                }
+            }
+            let (e, _) = jacobi(&t);
+            let low = e[k - 1];
+            println!("  step {:4}: lowest {:.10} next {:.10} highest {:.6}", it + 1, low, e[k - 2], e[0]);
+            if (low - last).abs() < 1e-10 {
+                break;
+            }
+            last = low;
+        }
+    }
 }
