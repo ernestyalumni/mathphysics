@@ -1,0 +1,9 @@
+beta 2.3898, theta0 = (1/2) log 3: left/right of (1) at a point, brute-force quadrature
+  u [0.55, 0.55] l [0.375, 0.4, 0.125]: left 0.133453 B 0.131970 ratio 1.01124
+  u [0.0, 0.0] l [1.0, 0.0, 0.0]: left 0.250000 B 0.149114 ratio 1.67656
+  u [0.8, 0.3] l [0.5, 0.5, 0.1]: left 0.207250 B 0.170169 ratio 1.21790
+  u [0.65, 0.65] l [0.3, 0.4, 0.3]: left 0.148938 B 0.137127 ratio 1.08613
+control beta 1.2: largest (l1 m + ls n + lt n)/B over a weight grid with m, n, u as measured in YM-GLUE1 (.250292, .021464, .289889); must be <= 1
+  largest ratio 0.3437 at [1.0, 0.0, 0.0]
+measured moments at beta 2.3898, L = 8 (.475561, .409791, u .652573): largest ratio over the same weights; > 1 means gap < theta0
+  largest ratio 4.1203 at [0.0, 0.7, 0.3]

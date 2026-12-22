@@ -1,0 +1,224 @@
+mc 2 x 4 x 4 x 4 beta 2.3898 therm 200 meas 1000 every 2 seed 11
+  m                                  +0.475547 +- 0.001722
+  m - 1/4                            +0.225547 +- 0.001722
+  space: u                           +0.653448 +- 0.000741
+  space: n                           +0.409956 +- 0.002233
+  space: n - u^2/4                   +0.303207 +- 0.002091
+  space: phi' chi - u/4              +0.218530 +- 0.001685
+  space: phi chi' - u/4              +0.218562 +- 0.001741
+  space: phi chi - u/4               +0.218495 +- 0.001769
+  space: phi' chi' - u/4             +0.218048 +- 0.001680
+  space: C1 phi' chi                 +0.276903 +- 0.001362
+  space: C1 phi chi'                 +0.276774 +- 0.001406
+  space: C2 phi chi                  +0.277153 +- 0.001521
+  space: C2 phi' chi'                +0.276744 +- 0.001390
+  space: m - |chi chi'|              +0.158498 +- 0.000684
+  space: c - Psi, zeta 0             -0.000000 +- 0.000000
+  space: c - Psi, zeta .075          +0.072841 +- 0.000410
+  time: u                            +0.653753 +- 0.000777
+  time: n                            +0.409140 +- 0.002320
+  time: n - u^2/4                    +0.302291 +- 0.002221
+  time: phi' chi - u/4               +0.217812 +- 0.001559
+  time: phi chi' - u/4               +0.219300 +- 0.001789
+  time: phi chi - u/4                +0.218470 +- 0.001601
+  time: phi' chi' - u/4              +0.219305 +- 0.001879
+  time: C1 phi' chi                  +0.276877 +- 0.001383
+  time: C1 phi chi'                  +0.277775 +- 0.001442
+  time: C2 phi chi                   +0.276801 +- 0.001376
+  time: C2 phi' chi'                 +0.277297 +- 0.001420
+  time: m - |chi chi'|               +0.157840 +- 0.001274
+  time: c - Psi, zeta 0              +0.000000 +- 0.000000
+  time: c - Psi, zeta .075           +0.072939 +- 0.000394
+  largest g(p) sum_i E_i/c_i over p != 0: 0.4716 +- 0.0237 at p index 42 (must be <= 1)
+mc 2 x 6 x 6 x 6 beta 2.3898 therm 300 meas 600 every 2 seed 12
+  m                                  +0.474918 +- 0.001060
+  m - 1/4                            +0.224918 +- 0.001060
+  space: u                           +0.652374 +- 0.000524
+  space: n                           +0.409295 +- 0.001344
+  space: n - u^2/4                   +0.302897 +- 0.001301
+  space: phi' chi - u/4              +0.217563 +- 0.000856
+  space: phi chi' - u/4              +0.217999 +- 0.001111
+  space: phi chi - u/4               +0.217471 +- 0.000767
+  space: phi' chi' - u/4             +0.218254 +- 0.001012
+  space: C1 phi' chi                 +0.275850 +- 0.000724
+  space: C1 phi chi'                 +0.276028 +- 0.000880
+  space: C2 phi chi                  +0.276055 +- 0.000654
+  space: C2 phi' chi'                +0.276351 +- 0.000761
+  space: m - |chi chi'|              +0.158813 +- 0.000500
+  space: c - Psi, zeta 0             +0.000000 +- 0.000000
+  space: c - Psi, zeta .075          +0.072715 +- 0.000227
+  time: u                            +0.653237 +- 0.000654
+  time: n                            +0.409512 +- 0.001339
+  time: n - u^2/4                    +0.302833 +- 0.001259
+  time: phi' chi - u/4               +0.217828 +- 0.001082
+  time: phi chi' - u/4               +0.218801 +- 0.001082
+  time: phi chi - u/4                +0.217859 +- 0.001050
+  time: phi' chi' - u/4              +0.218636 +- 0.001055
+  time: C1 phi' chi                  +0.276319 +- 0.000847
+  time: C1 phi chi'                  +0.276906 +- 0.000986
+  time: C2 phi chi                   +0.276547 +- 0.000848
+  time: C2 phi' chi'                 +0.276945 +- 0.000894
+  time: m - |chi chi'|               +0.157560 +- 0.000569
+  time: c - Psi, zeta 0              +0.000000 +- 0.000000
+  time: c - Psi, zeta .075           +0.072786 +- 0.000247
+  largest g(p) sum_i E_i/c_i over p != 0: 0.4915 +- 0.0274 at p index 129 (must be <= 1)
+mc 2 x 8 x 8 x 8 beta 2.3898 therm 300 meas 400 every 2 seed 13
+  m                                  +0.475085 +- 0.000681
+  m - 1/4                            +0.225085 +- 0.000681
+  space: u                           +0.651260 +- 0.000345
+  space: n                           +0.409022 +- 0.000881
+  space: n - u^2/4                   +0.302987 +- 0.000860
+  space: phi' chi - u/4              +0.217861 +- 0.000668
+  space: phi chi' - u/4              +0.217821 +- 0.000723
+  space: phi chi - u/4               +0.218121 +- 0.000658
+  space: phi' chi' - u/4             +0.217776 +- 0.000634
+  space: C1 phi' chi                 +0.275497 +- 0.000513
+  space: C1 phi chi'                 +0.275283 +- 0.000542
+  space: C2 phi chi                  +0.275945 +- 0.000511
+  space: C2 phi' chi'                +0.275703 +- 0.000532
+  space: m - |chi chi'|              +0.159172 +- 0.000406
+  space: c - Psi, zeta 0             -0.000000 +- 0.000000
+  space: c - Psi, zeta .075          +0.072789 +- 0.000159
+  time: u                            +0.652429 +- 0.000286
+  time: n                            +0.409255 +- 0.000861
+  time: n - u^2/4                    +0.302839 +- 0.000856
+  time: phi' chi - u/4               +0.217683 +- 0.000687
+  time: phi chi' - u/4               +0.217232 +- 0.000665
+  time: phi chi - u/4                +0.217839 +- 0.000645
+  time: phi' chi' - u/4              +0.217146 +- 0.000621
+  time: C1 phi' chi                  +0.276150 +- 0.000485
+  time: C1 phi chi'                  +0.275643 +- 0.000533
+  time: C2 phi chi                   +0.276260 +- 0.000414
+  time: C2 phi' chi'                 +0.275746 +- 0.000487
+  time: m - |chi chi'|               +0.159537 +- 0.000545
+  time: c - Psi, zeta 0              -0.000000 +- 0.000000
+  time: c - Psi, zeta .075           +0.072646 +- 0.000147
+  largest g(p) sum_i E_i/c_i over p != 0: 0.4971 +- 0.0349 at p index 292 (must be <= 1)
+mc 2 x 5 x 5 x 5 beta 2.3898 therm 300 meas 600 every 2 seed 14
+  m                                  +0.474850 +- 0.002068
+  m - 1/4                            +0.224850 +- 0.002068
+  space: u                           +0.652534 +- 0.000674
+  space: n                           +0.409892 +- 0.002599
+  space: n - u^2/4                   +0.303442 +- 0.002459
+  space: phi' chi - u/4              +0.218934 +- 0.002093
+  space: phi chi' - u/4              +0.218487 +- 0.001776
+  space: phi chi - u/4               +0.219026 +- 0.002032
+  space: phi' chi' - u/4             +0.218552 +- 0.001787
+  space: C1 phi' chi                 +0.276740 +- 0.001605
+  space: C1 phi chi'                 +0.276190 +- 0.001444
+  space: C2 phi chi                  +0.276509 +- 0.001588
+  space: C2 phi' chi'                +0.276134 +- 0.001492
+  space: m - |chi chi'|              +0.157613 +- 0.000690
+  space: c - Psi, zeta 0             -0.000000 +- 0.000000
+  space: c - Psi, zeta .075          +0.072907 +- 0.000470
+  time: u                            +0.650593 +- 0.000690
+  time: n                            +0.410309 +- 0.002599
+  time: n - u^2/4                    +0.304492 +- 0.002550
+  time: phi' chi - u/4               +0.218214 +- 0.001757
+  time: phi chi' - u/4               +0.218039 +- 0.001620
+  time: phi chi - u/4                +0.218823 +- 0.001868
+  time: phi' chi' - u/4              +0.218689 +- 0.001713
+  time: C1 phi' chi                  +0.275375 +- 0.001232
+  time: C1 phi chi'                  +0.274975 +- 0.001254
+  time: C2 phi chi                   +0.275855 +- 0.001480
+  time: C2 phi' chi'                 +0.276058 +- 0.001542
+  time: m - |chi chi'|               +0.158134 +- 0.001260
+  time: c - Psi, zeta 0              -0.000000 +- 0.000000
+  time: c - Psi, zeta .075           +0.072867 +- 0.000436
+  largest g(p) sum_i E_i/c_i over p != 0: 0.4717 +- 0.0208 at p index 67 (must be <= 1)
+mc 2 x 3 x 3 x 4 beta 2.3898 therm 200 meas 1000 every 2 seed 15
+  m                                  +0.460281 +- 0.003141
+  m - 1/4                            +0.210281 +- 0.003141
+  space: u                           +0.653023 +- 0.001025
+  space: n                           +0.391020 +- 0.003996
+  space: n - u^2/4                   +0.284410 +- 0.003807
+  space: phi' chi - u/4              +0.203600 +- 0.003146
+  space: phi chi' - u/4              +0.202687 +- 0.002943
+  space: phi chi - u/4               +0.204002 +- 0.003001
+  space: phi' chi' - u/4             +0.203493 +- 0.002731
+  space: C1 phi' chi                 +0.266338 +- 0.002618
+  space: C1 phi chi'                 +0.265865 +- 0.002466
+  space: C2 phi chi                  +0.267459 +- 0.002331
+  space: C2 phi' chi'                +0.266904 +- 0.002152
+  space: m - |chi chi'|              +0.157967 +- 0.001164
+  space: c - Psi, zeta 0             +0.000000 +- 0.000000
+  space: c - Psi, zeta .075          +0.069022 +- 0.000724
+  time: u                            +0.652334 +- 0.001280
+  time: n                            +0.390164 +- 0.004116
+  time: n - u^2/4                    +0.283779 +- 0.003952
+  time: phi' chi - u/4               +0.203344 +- 0.003008
+  time: phi chi' - u/4               +0.203233 +- 0.002870
+  time: phi chi - u/4                +0.202843 +- 0.002868
+  time: phi' chi' - u/4              +0.203354 +- 0.002645
+  time: C1 phi' chi                  +0.265987 +- 0.002342
+  time: C1 phi chi'                  +0.265704 +- 0.002252
+  time: C2 phi chi                   +0.265970 +- 0.002113
+  time: C2 phi' chi'                 +0.265731 +- 0.001990
+  time: m - |chi chi'|               +0.159491 +- 0.001467
+  time: c - Psi, zeta 0              +0.000000 +- 0.000000
+  time: c - Psi, zeta .075           +0.069034 +- 0.000693
+  largest g(p) sum_i E_i/c_i over p != 0: 0.4628 +- 0.0141 at p index 26 (must be <= 1)
+mc 2 x 6 x 6 x 6 beta 1.2 therm 200 meas 600 every 2 seed 16
+  m                                  +0.250957 +- 0.000631
+  m - 1/4                            +0.000957 +- 0.000631
+  space: u                           +0.289808 +- 0.000799
+  space: n                           +0.022724 +- 0.000603
+  space: n - u^2/4                   +0.001726 +- 0.000600
+  space: phi' chi - u/4              +0.000673 +- 0.000424
+  space: phi chi' - u/4              +0.000665 +- 0.000349
+  space: phi chi - u/4               +0.000748 +- 0.000483
+  space: phi' chi' - u/4             +0.000385 +- 0.000562
+  space: C1 phi' chi                 +0.073582 +- 0.000333
+  space: C1 phi chi'                 +0.073400 +- 0.000264
+  space: C2 phi chi                  +0.073719 +- 0.000306
+  space: C2 phi' chi'                +0.073623 +- 0.000291
+  space: m - |chi chi'|              +0.229141 +- 0.000803
+  space: c - Psi, zeta 0             -0.000000 +- 0.000000
+  space: c - Psi, zeta .075          +0.102875 +- 0.000256
+  time: u                            +0.289843 +- 0.000818
+  time: n                            +0.022036 +- 0.000749
+  time: n - u^2/4                    +0.001034 +- 0.000717
+  time: phi' chi - u/4               +0.000456 +- 0.000572
+  time: phi chi' - u/4               +0.000538 +- 0.000556
+  time: phi chi - u/4                +0.000098 +- 0.000582
+  time: phi' chi' - u/4              +0.000594 +- 0.000640
+  time: C1 phi' chi                  +0.073582 +- 0.000317
+  time: C1 phi chi'                  +0.073771 +- 0.000387
+  time: C2 phi chi                   +0.073426 +- 0.000390
+  time: C2 phi' chi'                 +0.073726 +- 0.000379
+  time: m - |chi chi'|               +0.229862 +- 0.001005
+  time: c - Psi, zeta 0              +0.000000 +- 0.000000
+  time: c - Psi, zeta .075           +0.102902 +- 0.000262
+  largest g(p) sum_i E_i/c_i over p != 0: 0.5969 +- 0.0299 at p index 166 (must be <= 1)
+mc 2 x 6 x 6 x 6 beta 6 therm 300 meas 600 every 2 seed 17
+  m                                  +0.774130 +- 0.000958
+  m - 1/4                            +0.524130 +- 0.000958
+  space: u                           +0.876199 +- 0.000167
+  space: n                           +0.765199 +- 0.001030
+  space: n - u^2/4                   +0.573268 +- 0.000993
+  space: phi' chi - u/4              +0.519780 +- 0.000944
+  space: phi chi' - u/4              +0.519202 +- 0.000928
+  space: phi chi - u/4               +0.519768 +- 0.000942
+  space: phi' chi' - u/4             +0.519149 +- 0.000939
+  space: C1 phi' chi                 +0.652209 +- 0.000872
+  space: C1 phi chi'                 +0.651739 +- 0.000853
+  space: C2 phi chi                  +0.651894 +- 0.000952
+  space: C2 phi' chi'                +0.651434 +- 0.000960
+  space: m - |chi chi'|              +0.068060 +- 0.000193
+  space: c - Psi, zeta 0             +0.000000 +- 0.000000
+  space: c - Psi, zeta .075          +0.053887 +- 0.000093
+  time: u                            +0.876421 +- 0.000227
+  time: n                            +0.765220 +- 0.001028
+  time: n - u^2/4                    +0.573192 +- 0.001010
+  time: phi' chi - u/4               +0.519671 +- 0.000969
+  time: phi chi' - u/4               +0.519591 +- 0.001011
+  time: phi chi - u/4                +0.519638 +- 0.000961
+  time: phi' chi' - u/4              +0.519574 +- 0.000995
+  time: C1 phi' chi                  +0.652328 +- 0.000899
+  time: C1 phi chi'                  +0.652232 +- 0.000908
+  time: C2 phi chi                   +0.652068 +- 0.000984
+  time: C2 phi' chi'                 +0.652104 +- 0.000986
+  time: m - |chi chi'|               +0.067657 +- 0.000349
+  time: c - Psi, zeta 0              +0.000000 +- 0.000000
+  time: c - Psi, zeta .075           +0.053898 +- 0.000097
+  largest g(p) sum_i E_i/c_i over p != 0: 0.2116 +- 0.0082 at p index 128 (must be <= 1)

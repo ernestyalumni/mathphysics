@@ -1,0 +1,27 @@
+2T ring of 3 sites beta 0.3: u in [0.0747, 0.0747], least conditional tr(N M'_0) -2.22e-16; least values: phi'chi-u/4 4.37e-7, C1 phi'chi 6.32e-2, n-u^2/4 7.77e-6, c-Psi -0.000 3.161 93.117; violated: none
+Q8 square with its plaquette beta 0.3: u in [0.0753, 0.0753], least conditional tr(N M'_0) -2.78e-17; least values: phi'chi-u/4 2.60e-9, C1 phi'chi 6.46e-2, n-u^2/4 4.54e-8, c-Psi 0.000 3.156 92.987; violated: none
+2T ring of 2 sites with a plaquette beta 0.3: u in [0.0752, 0.0752], least conditional tr(N M'_0) -6.94e-17; least values: phi'chi-u/4 7.77e-5, C1 phi'chi 6.32e-2, n-u^2/4 1.39e-3, c-Psi -0.000 3.156 92.994; violated: none
+Q8 2 sites, 3 bonds beta 0.3: u in [0.0755, 0.0759], least conditional tr(N M'_0) -2.78e-17; least values: phi'chi-u/4 1.66e-4, C1 phi'chi 6.47e-2, n-u^2/4 2.83e-3, c-Psi 0.000 3.147 92.740; violated: none
+frozen random V on K4, beta 0.3: conditional tr(N M'_0) negative for 1 of 200, least value -0.0000
+2T ring of 3 sites beta 1: u in [0.2405, 0.2405], least conditional tr(N M'_0) -1.95e-15; least values: phi'chi-u/4 1.52e-4, C1 phi'chi 7.01e-2, n-u^2/4 8.11e-4, c-Psi 0.000 0.153 1.712; violated: none
+Q8 square with its plaquette beta 1: u in [0.2600, 0.2600], least conditional tr(N M'_0) -2.37e-15; least values: phi'chi-u/4 1.53e-5, C1 phi'chi 8.51e-2, n-u^2/4 7.35e-5, c-Psi 0.000 0.149 1.672; violated: none
+2T ring of 2 sites with a plaquette beta 1: u in [0.2562, 0.2562], least conditional tr(N M'_0) -4.16e-17; least values: phi'chi-u/4 2.38e-3, C1 phi'chi 7.17e-2, n-u^2/4 1.37e-2, c-Psi -0.000 0.151 1.681; violated: none
+Q8 2 sites, 3 bonds beta 1: u in [0.2728, 0.2969], least conditional tr(N M'_0) -5.55e-17; least values: phi'chi-u/4 9.72e-3, C1 phi'chi 9.64e-2, n-u^2/4 3.62e-2, c-Psi 0.000 0.146 1.597; violated: none
+frozen random V on K4, beta 1: conditional tr(N M'_0) negative for 1 of 200, least value -0.0000
+2T ring of 3 sites beta 2.3898: u in [0.5023, 0.5023], least conditional tr(N M'_0) -2.51e-15; least values: phi'chi-u/4 6.05e-3, C1 phi'chi 1.03e-1, n-u^2/4 1.37e-2, c-Psi 0.000 0.024 0.183; violated: none
+Q8 square with its plaquette beta 2.3898: u in [0.7778, 0.7778], least conditional tr(N M'_0) -1.76e-14; least values: phi'chi-u/4 2.27e-3, C1 phi'chi 1.98e-1, n-u^2/4 6.10e-3, c-Psi 0.000 0.012 0.094; violated: none
+2T ring of 2 sites with a plaquette beta 2.3898: u in [0.5918, 0.5918], least conditional tr(N M'_0) -8.33e-17; least values: phi'chi-u/4 1.18e-2, C1 phi'chi 1.25e-1, n-u^2/4 3.68e-2, c-Psi 0.000 0.022 0.161; violated: none
+Q8 2 sites, 3 bonds beta 2.3898: u in [0.8956, 0.9650], least conditional tr(N M'_0) -2.78e-17; least values: phi'chi-u/4 1.35e-1, C1 phi'chi 3.62e-1, n-u^2/4 1.43e-1, c-Psi -0.000 0.037 0.132; violated: none
+frozen random V on K4, beta 2.3898: conditional tr(N M'_0) negative for 1 of 200, least value -0.0003
+2T ring of 3 sites beta 5: u in [0.8134, 0.8134], least conditional tr(N M'_0) -4.83e-15; least values: phi'chi-u/4 6.93e-2, C1 phi'chi 2.44e-1, n-u^2/4 8.40e-2, c-Psi -0.000 0.011 0.044; violated: none
+Q8 square with its plaquette beta 5: u in [0.9991, 0.9991], least conditional tr(N M'_0) -9.26e-15; least values: phi'chi-u/4 3.39e-5, C1 phi'chi 2.50e-1, n-u^2/4 3.59e-5, c-Psi -0.000 0.000 0.003; violated: none
+2T ring of 2 sites with a plaquette beta 5: u in [0.9620, 0.9620], least conditional tr(N M'_0) -2.08e-16; least values: phi'chi-u/4 3.23e-3, C1 phi'chi 2.39e-1, n-u^2/4 5.91e-3, c-Psi 0.000 0.001 0.008; violated: none
+Q8 2 sites, 3 bonds beta 5: u in [0.9995, 1.0000], least conditional tr(N M'_0) -8.33e-17; least values: phi'chi-u/4 1.50e-1, C1 phi'chi 4.00e-1, n-u^2/4 1.50e-1, c-Psi 0.000 0.018 0.054; violated: none
+frozen random V on K4, beta 5: conditional tr(N M'_0) negative for 0 of 200, least value 0.0073
+2T ring of 3 sites beta 12: u in [0.9997, 0.9997], least conditional tr(N M'_0) -9.83e-15; least values: phi'chi-u/4 1.78e-1, C1 phi'chi 4.28e-1, n-u^2/4 1.78e-1, c-Psi -0.000 0.009 0.025; violated: none
+Q8 square with its plaquette beta 12: u in [1.0000, 1.0000], least conditional tr(N M'_0) -5.02e-15; least values: phi'chi-u/4 2.83e-11, C1 phi'chi 2.50e-1, n-u^2/4 2.83e-11, c-Psi -0.000 0.000 0.000; violated: none
+2T ring of 2 sites with a plaquette beta 12: u in [1.0000, 1.0000], least conditional tr(N M'_0) -3.05e-16; least values: phi'chi-u/4 3.07e-6, C1 phi'chi 2.50e-1, n-u^2/4 3.13e-6, c-Psi 0.000 0.000 0.000; violated: none
+Q8 2 sites, 3 bonds beta 12: u in [1.0000, 1.0000], least conditional tr(N M'_0) -1.67e-16; least values: phi'chi-u/4 1.50e-1, C1 phi'chi 4.00e-1, n-u^2/4 1.50e-1, c-Psi -0.000 0.008 0.021; violated: none
+frozen random V on K4, beta 12: conditional tr(N M'_0) negative for 0 of 200, least value 0.0243
+negative control, beta = -1: the bond kernel is not positive definite, so the sign statements must fail
+Q8 square with its plaquette beta -1: u in [-0.2600, 0.0000], least conditional tr(N M'_0) -1.05e-4; least values: phi'chi-u/4 -1.53e-5, C1 phi'chi 8.51e-2, n-u^2/4 7.35e-5, c-Psi 0.000 0.122 1.282; violated: phi' chi - u/4: -1.527e-5, phi chi' - u/4: -1.527e-5, phi chi - u/4: -1.527e-5, phi' chi' - u/4: -1.527e-5
