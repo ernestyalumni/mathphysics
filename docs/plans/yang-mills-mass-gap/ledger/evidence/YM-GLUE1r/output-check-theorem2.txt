@@ -1,0 +1,4 @@
+J(2.2865) = 0.249988 0.249988 0.249988
+J(2.3898) = 0.236399 0.236400 0.236400
+J = 1/4 at beta = 2.28641
+one factor, least eigenvalue of the normalized form -1.943e-16, constant with k replaced by .9 k -4.184e-2
