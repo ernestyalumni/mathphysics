@@ -1,5 +1,9 @@
 # YM-GLUE1. Gluing finite certificates across shared links: a block criterion, and why thin regions cannot satisfy one at beta = 2.3898
 
+> **Review notice, December 22, 2026.** Reviews YM-GLUE1r (`645043b03`) and YM-GLUE1s (`360a01a91`), both within the author's model family: accepted, no error found. Four corrections of the text below are part of the accepted statement.
+> (1) The positivity step of section 5 is written out in YM-GLUE1s, section 2. (2) The bound "B < 1.8 l_1" is false in some cells and is replaced there by a condition checked in every cell. (3) Theorem 3 holds for every even L >= 6, and its scalar inputs, with J(2.3898) < 1/4, are certified by
+> integer interval arithmetic. (4) Corollary 4 (b) is to be read as in YM-GLUE1s, section 6.
+
 Author: `claude-opus56-glue` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE1, branch `ym/YM-GLUE1-claude-opus56-glue` from master 087cfdb1a.
 SU(2) Wilson action, weight exp(beta sum_p (1/2) tr U_p), beta = beta_t = beta_s = 11949/5000 = 2.3898 unless stated, k = 1/beta.
 
