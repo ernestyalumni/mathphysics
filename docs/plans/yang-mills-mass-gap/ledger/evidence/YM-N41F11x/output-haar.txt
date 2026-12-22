@@ -1,0 +1,3 @@
+P5 worst relative deviation from C0r (1): 6.217e-15: PASS
+P6 largest |<F,W F'>| / bound: 1.000000: PASS
+K=2 allowances, labels to 5: h = 0.002077776 (claimed < .002078), m = 0.000423603 (claimed < .000424)

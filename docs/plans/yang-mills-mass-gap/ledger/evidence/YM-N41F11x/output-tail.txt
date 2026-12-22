@@ -1,0 +1,17 @@
+ancestor  0 max_g ||H3-H2|| 1.118128e-3 max_g |mean| 1.164659e-4 M3 1.112722416
+ancestor  1 max_g ||H3-H2|| 1.596408e-3 max_g |mean| 2.342933e-4 M3 1.426154981
+ancestor  2 max_g ||H3-H2|| 1.278309e-3 max_g |mean| 4.264092e-5 M3 1.090699661
+ancestor  3 max_g ||H3-H2|| 1.504358e-3 max_g |mean| 1.496054e-4 M3 0.875997425
+ancestor  4 max_g ||H3-H2|| 7.657439e-4 max_g |mean| 7.390529e-5 M3 0.710936223
+ancestor  5 max_g ||H3-H2|| 1.686689e-3 max_g |mean| 3.227317e-4 M3 1.014170911
+ancestor  6 max_g ||H3-H2|| 1.504358e-3 max_g |mean| 1.496054e-4 M3 0.875997425
+ancestor  7 max_g ||H3-H2|| 1.278309e-3 max_g |mean| 4.264092e-5 M3 1.090699661
+ancestor  8 max_g ||H3-H2|| 1.342643e-3 max_g |mean| 2.277961e-4 M3 1.050712453
+ancestor  9 max_g ||H3-H2|| 8.290901e-4 max_g |mean| 9.584300e-5 M3 0.939690883
+ancestor 10 max_g ||H3-H2|| 1.047003e-3 max_g |mean| 1.153254e-4 M3 0.988584733
+ancestor 11 max_g ||H3-H2|| 1.208812e-3 max_g |mean| 9.565371e-5 M3 0.845981075
+P3 1.686689e-3 <= .002078 and 3.227317e-4 <= .000424: PASS
+
+real	1m12.987s
+user	2m24.146s
+sys	0m0.078s

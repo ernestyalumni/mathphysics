@@ -8,7 +8,7 @@
 //! exact degree for exp(beta cos) sin^2 and product rules on S^2.
 //!
 //! Usage: ym_n41f11x_audit MODE [invariant.csv [moments.csv]]
-//!   MODE = moments | search | tail | joined | haar
+//!   MODE = moments | search | tail | joined | haar | identity | cover | cover-tight
 
 use std::collections::HashMap;
 use std::env;
@@ -994,6 +994,273 @@ fn mode_haar() {
     println!("K=2 allowances, labels to 5: h = {:.9} (claimed < .002078), m = {:.9} (claimed < .000424)", f64::sqrt(btt), mt);
 }
 
+// ---------- P7: identity of the whole table ----------
+
+fn mode_identity(table: &Table, threads: usize) {
+    let dimension = 1359;
+    let corner = Corner::physical(2, 16, true);
+    let mut generator = Generator(1359);
+    let points: Vec<[Quaternion; 3]> = (0..dimension).map(|_| [generator.unit(), generator.unit(), generator.unit()]).collect();
+    let differences: Vec<[f64; 6]> = in_parallel(dimension, threads, |i| {
+        let (a, b) = (corner.moments(&points[i]), table.evaluate(&points[i]));
+        [0, 1, 2, 3, 4, 5].map(|k| a[k] - b[k])
+    });
+    let largest = differences.iter().flatten().fold(0.0f64, |s, v| s.max(v.abs()));
+    println!("largest pointwise difference over {dimension} ancestors {largest:.3e}");
+    // Conjugations r and -r agree, so only half of the angular nodes are needed.
+    let rule: Vec<(Quaternion, f64)> = sphere_rule(0.0, 24)
+        .into_iter()
+        .filter(|(q, _)| q[0] > -1e-12)
+        .map(|(q, w)| (q, if q[0] > 1e-12 { 2.0 * w } else { w }))
+        .collect();
+    let total: f64 = rule.iter().map(|r| r.1).sum();
+    assert!((total - 1.0).abs() < 1e-12);
+    let c = character_polynomial(&[1.0, 2.0, 3.0, 4.0, 5.0]);
+    let kernel = |t: f64| (((c[4] * t + c[3]) * t + c[2]) * t + c[1]) * t + c[0];
+    let rows: Vec<Vec<f64>> = in_parallel(dimension, threads, |i| {
+        let mut row = vec![0.0; dimension];
+        for (r, w) in &rule {
+            let back = inverse(r);
+            let x = points[i].map(|q| multiply(&multiply(&back, &q), r));
+            for j in 0..=i {
+                let mut value = *w;
+                for k in 0..3 {
+                    let y = &points[j][k];
+                    value *= kernel(x[k][0] * y[0] + x[k][1] * y[1] + x[k][2] * y[2] + x[k][3] * y[3]);
+                }
+                row[j] += value;
+            }
+        }
+        row
+    });
+    let lower = cholesky(&rows.concat(), dimension);
+    let smallest = (0..dimension).map(|i| lower[i * dimension + i]).fold(f64::MAX, f64::min);
+    println!("kernel matrix factored, smallest pivot {smallest:.3e}");
+    let mut worst = 0.0f64;
+    for k in 0..6 {
+        let mut y = vec![0.0; dimension];
+        for i in 0..dimension {
+            let mut s = differences[i][k];
+            for j in 0..i {
+                s -= lower[i * dimension + j] * y[j];
+            }
+            y[i] = s / lower[i * dimension + i];
+        }
+        let norm = y.iter().map(|v| v * v).sum::<f64>().sqrt();
+        let bound = 55f64.powf(1.5) * norm;
+        worst = worst.max(bound);
+        println!("moment {} L2 norm of the difference {norm:.3e} uniform bound {bound:.3e}", ["M", "Z", "U", "V", "U0", "V0"][k]);
+    }
+    println!("P7 uniform bound {worst:.3e}: {}", if worst < 1e-6 { "PASS" } else { "FAIL" });
+}
+
+// ---------- P8: sign cover on orthant boxes ----------
+
+const SIDE: usize = 9;
+const CELLS: usize = 531441;
+
+/// Dense power coefficients in (s,u,v,w,z,h), last variable fastest.
+fn chart_polynomial(terms: &HashMap<[i32; 7], f64>, chart: usize) -> Vec<f64> {
+    let binomial = |n: usize, k: usize| -> f64 { (0..k).map(|i| (n - i) as f64 / (i + 1) as f64).product() };
+    // (1-r)^a (1+r)^b in powers of r = sum of squares of the group.
+    let radial = |a: usize, b: usize| -> Vec<f64> {
+        let mut out = vec![0.0; a + b + 1];
+        for i in 0..=a {
+            for j in 0..=b {
+                out[i + j] += binomial(a, i) * binomial(b, j) * if i % 2 == 0 { 1.0 } else { -1.0 };
+            }
+        }
+        out
+    };
+    let mut out = vec![0.0; CELLS];
+    for (e, coefficient) in terms {
+        let e = e.map(|v| v as usize);
+        let weight = [e[0] + e[3] + e[4] + e[6], e[1] + e[3] + e[5] + e[6], e[2] + e[4] + e[5] + e[6]];
+        assert!(weight.iter().all(|&w| w <= 4));
+        let sign: f64 = (0..3).map(|i| if chart >> i & 1 == 1 && e[i] % 2 == 1 { -1.0 } else { 1.0 }).product();
+        let scale = coefficient * sign * 4f64.powi((e[3] + e[4] + e[5]) as i32) * 8f64.powi(e[6] as i32);
+        let first = radial(e[0], 4 - weight[0]);
+        let second = radial(e[1], 4 - weight[1]);
+        let third = radial(e[2], 4 - weight[2]);
+        for j in 0..=e[5] {
+            let c = scale * binomial(e[5], j);
+            for (i1, a) in first.iter().enumerate() {
+                let s = 2 * i1 + e[3] + e[4] + e[6];
+                for (i2, b) in second.iter().enumerate() {
+                    for k in 0..=i2 {
+                        let u = 2 * k + e[3] + e[5] - j;
+                        let v = 2 * (i2 - k) + j + e[6];
+                        let cb = c * a * b * binomial(i2, k);
+                        let head = ((s * SIDE + u) * SIDE + v) * SIDE;
+                        for (i3, d) in third.iter().enumerate() {
+                            for l in 0..=i3 {
+                                for m in 0..=i3 - l {
+                                    let w = 2 * l + e[4] + e[5] - j;
+                                    let z = 2 * m + j;
+                                    let h = 2 * (i3 - l - m) + e[6];
+                                    out[((head + w) * SIDE + z) * SIDE + h] += cb * d * binomial(i3, l) * binomial(i3 - l, m);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+const STRIDES: [usize; 6] = [59049, 6561, 729, 81, 9, 1];
+
+fn power_to_bernstein(p: &mut [f64]) {
+    let binomial = |n: usize, k: usize| -> f64 { (0..k).map(|i| (n - i) as f64 / (i + 1) as f64).product() };
+    let mut matrix = [[0.0; SIDE]; SIDE];
+    for k in 0..SIDE {
+        for j in 0..=k {
+            matrix[k][j] = binomial(k, j) / binomial(8, j);
+        }
+    }
+    for &stride in &STRIDES {
+        for base in 0..CELLS {
+            if base / stride % SIDE == 0 {
+                let line: [f64; SIDE] = std::array::from_fn(|j| p[base + j * stride]);
+                for k in 0..SIDE {
+                    p[base + k * stride] = (0..=k).map(|j| matrix[k][j] * line[j]).sum();
+                }
+            }
+        }
+    }
+}
+
+fn bisect(p: &[f64], stride: usize) -> (Vec<f64>, Vec<f64>) {
+    let (mut left, mut right) = (vec![0.0; CELLS], vec![0.0; CELLS]);
+    for base in 0..CELLS {
+        if base / stride % SIDE == 0 {
+            let mut line: [f64; SIDE] = std::array::from_fn(|j| p[base + j * stride]);
+            left[base] = line[0];
+            right[base + 8 * stride] = line[8];
+            for level in 1..SIDE {
+                for j in 0..SIDE - level {
+                    line[j] = 0.5 * (line[j] + line[j + 1]);
+                }
+                left[base + level * stride] = line[0];
+                right[base + (8 - level) * stride] = line[8 - level];
+            }
+        }
+    }
+    (left, right)
+}
+
+/// Accepted leaves, deepest level and smallest accepted coefficient; None if the depth limit is reached.
+fn cover(p: Vec<f64>, tolerance: f64, depth: usize, limit: usize) -> Option<(usize, usize, f64)> {
+    let least = p.iter().cloned().fold(f64::MAX, f64::min);
+    if least > tolerance {
+        return Some((1, depth, least));
+    }
+    // A corner coefficient is a value: a nonpositive one is a genuine failure.
+    let corner = (0..64usize).map(|m| p[(0..6).map(|i| if m >> i & 1 == 1 { 8 * STRIDES[i] } else { 0 }).sum::<usize>()]).fold(f64::MAX, f64::min);
+    if depth == limit || corner <= 0.0 {
+        return None;
+    }
+    // Split the variable with the largest total second difference.
+    let best = (0..6)
+        .max_by(|&a, &b| {
+            let bend = |i: usize| -> f64 {
+                let stride = STRIDES[i];
+                (0..CELLS).filter(|c| c / stride % SIDE < 7).map(|c| (p[c] - 2.0 * p[c + stride] + p[c + 2 * stride]).abs()).fold(0.0, f64::max)
+            };
+            bend(a).total_cmp(&bend(b))
+        })
+        .unwrap();
+    let (left, right) = bisect(&p, STRIDES[best]);
+    drop(p);
+    let a = cover(left, tolerance, depth + 1, limit)?;
+    let b = cover(right, tolerance, depth + 1, limit)?;
+    Some((a.0 + b.0, a.1.max(b.1), a.2.min(b.2)))
+}
+
+fn mode_cover(table: &Table, tight: bool, threads: usize) {
+    let epsilon = 2e-14;
+    let mut square: HashMap<[i32; 7], f64> = HashMap::new();
+    let mean: Vec<([i32; 7], f64)> = table.0.iter().filter(|(_, c)| c[0] != 0.0).map(|(e, c)| (*e, if *e == [0; 7] { c[0] - epsilon } else { c[0] })).collect();
+    for (e, a) in &mean {
+        for (f, b) in &mean {
+            *square.entry(std::array::from_fn(|i| e[i] + f[i])).or_insert(0.0) += a * b;
+        }
+    }
+    // Each test: threshold on M^2, coefficients of (Z,U,V,U0,V0).
+    let list: Vec<(&str, f64, [f64; 5])> = if tight {
+        // S' = 2.4165 (U0-1) + .93025 (V0-U0-Z+1) + .0579 (V-V0), in units of M^2.
+        vec![
+            ("u", 1.057, [-1.0, 0.0, 0.0, 0.0, 0.0]),
+            ("ell", 0.094, [1.0, 0.0, -0.6, 0.0, -0.4]),
+            ("S'", 0.084 + 2.4165 - 0.93025, [0.93025, 0.0, -0.0579, -(2.4165 - 0.93025), -(0.93025 - 0.0579)]),
+        ]
+    } else {
+        vec![
+            ("u", 1.074, [-1.0, 0.0, 0.0, 0.0, 0.0]),
+            ("ell", 0.245, [1.0, 0.0, -0.6, 0.0, -0.4]),
+            ("S", 1.921, [1.0, 0.0, -0.15, -1.75, -0.85]),
+        ]
+    };
+    for (name, threshold, weights) in &list {
+        let mut terms: HashMap<[i32; 7], f64> = square.iter().map(|(e, c)| (*e, threshold * c)).collect();
+        for (e, c) in &table.0 {
+            let v: f64 = (0..5).map(|k| weights[k] * c[k + 1]).sum();
+            if v != 0.0 {
+                *terms.entry(*e).or_insert(0.0) += v;
+            }
+        }
+        *terms.entry([0; 7]).or_insert(0.0) -= epsilon * weights.iter().map(|w| w.abs()).sum::<f64>();
+        let charts: Vec<Vec<f64>> = in_parallel(8, threads, |chart| chart_polynomial(&terms, chart));
+        let sizes: Vec<f64> = charts.iter().map(|p| p.iter().map(|v| v.abs()).sum()).collect();
+        // Direct comparison of the chart polynomial with the invariant form at random points.
+        let mut generator = Generator(8);
+        let mut mismatch = 0.0f64;
+        for (chart, p) in charts.iter().enumerate() {
+            for _ in 0..3 {
+                let y: [f64; 6] = std::array::from_fn(|i| if i == 0 || i == 2 { 0.7 * generator.next() } else { 1.4 * generator.next() - 0.7 });
+                let value: f64 = (0..CELLS).filter(|&c| p[c] != 0.0).map(|c| p[c] * (0..6).map(|i| y[i].powi((c / STRIDES[i] % SIDE) as i32)).product::<f64>()).sum();
+                let vectors = [[y[0], 0.0, 0.0], [y[1], y[2], 0.0], [y[3], y[4], y[5]]];
+                let mut clear = 1.0;
+                let x: [Quaternion; 3] = std::array::from_fn(|i| {
+                    let r: f64 = vectors[i].iter().map(|v| v * v).sum();
+                    clear *= (1.0 + r).powi(4);
+                    let sign = if chart >> i & 1 == 1 { -1.0 } else { 1.0 };
+                    [sign * (1.0 - r) / (1.0 + r), 2.0 * vectors[i][0] / (1.0 + r), 2.0 * vectors[i][1] / (1.0 + r), 2.0 * vectors[i][2] / (1.0 + r)]
+                });
+                let m = table.evaluate(&x);
+                let direct = threshold * (m[0] - epsilon).powi(2) + (0..5).map(|k| weights[k] * m[k + 1]).sum::<f64>() - epsilon * weights.iter().map(|w| w.abs()).sum::<f64>();
+                mismatch = mismatch.max((value - clear * direct).abs() / clear);
+            }
+        }
+        let result = in_parallel(128, threads, |index| {
+            let (chart, orthant) = (index / 16, index % 16);
+            let mut p = charts[chart].clone();
+            for (bit, axis) in [1usize, 3, 4, 5].iter().enumerate() {
+                if orthant >> bit & 1 == 1 {
+                    for c in 0..CELLS {
+                        if c / STRIDES[*axis] % SIDE % 2 == 1 {
+                            p[c] = -p[c];
+                        }
+                    }
+                }
+            }
+            power_to_bernstein(&mut p);
+            cover(p, 1e-9 * sizes[chart], 0, 24)
+        });
+        let accepted = result.iter().flatten().count();
+        let leaves: usize = result.iter().flatten().map(|r| r.0).sum();
+        let depth = result.iter().flatten().map(|r| r.1).max().unwrap_or(0);
+        let least = result.iter().flatten().map(|r| r.2).fold(f64::MAX, f64::min);
+        println!(
+            "{name}: roots accepted {accepted}/128 leaves {leaves} depth {depth} least coefficient {least:.3e} tolerance {:.1e} chart mismatch {mismatch:.1e}: {}",
+            1e-9 * sizes.iter().cloned().fold(0.0, f64::max),
+            if accepted == 128 { "PASS" } else { "FAIL" }
+        );
+    }
+}
+
 fn main() {
     let arguments: Vec<String> = env::args().collect();
     match arguments.get(1).map(String::as_str) {
@@ -1001,7 +1268,10 @@ fn main() {
         Some("search") => mode_search(&Table::read(&arguments[2])),
         Some("tail") => mode_tail(&Table::read(&arguments[2])),
         Some("joined") => mode_joined(),
+        Some("identity") => mode_identity(&Table::read(&arguments[2]), 6),
+        Some("cover") => mode_cover(&Table::read(&arguments[2]), false, 4),
+        Some("cover-tight") => mode_cover(&Table::read(&arguments[2]), true, 4),
         Some("haar") => mode_haar(),
-        _ => eprintln!("usage: ym_n41f11x_audit moments|search|tail|joined|haar [invariant.csv [moments.csv]]"),
+        _ => eprintln!("usage: ym_n41f11x_audit moments|search|tail|joined|haar|identity|cover|cover-tight [invariant.csv [moments.csv]]"),
     }
 }

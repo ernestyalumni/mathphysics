@@ -50,3 +50,25 @@ YM-N41 packets is used in the evaluation. Double precision.
 - P4 fails: N41 (16) is wrong. Verdict REJECT for the joined statement.
 - All hold: this supports the chain numerically. It is not a proof of any
   uniform statement; the proof status rests on the paper audit and on the exact certificate.
+
+## Addendum 1 (after P1-P6, before the runs it describes)
+
+P1-P6 passed (outputs in this folder). They compare values at 73 ancestors. Two additions make
+the comparison uniform and replace the sign cover by a different one.
+
+- P7, identity of the whole table. The difference D of the two evaluations of a moment is an invariant
+  polynomial of degree at most 4 in each quaternion, a space of dimension 1359 with
+  Haar reproducing kernel k(x,x') = int dr prod_i k4(x_i . r x'_i r^-1),
+  k4 = sum_(n<=4) (n+1) chi_n. At 1359 random ancestors with nonsingular kernel matrix G,
+  ||D||^2 = D^T G^-1 D and sup |D| <= 55^(3/2) ||D||. Prediction: the bound is below 1e-6 for all
+  six moments. (The margins of the certificate are above 1e-2.) Fail: the table is not identified.
+- P8, sign cover. In the eight stereographic charts, split each into the 16 coordinate orthants of
+  (u,w,z,h); on each unit box use the tensor Bernstein basis of degree 8 in each variable
+  (531441 coefficients), with midpoint bisection. In double precision, a box is accepted when all coefficients exceed
+  1e-9 times the sum of the absolute power coefficients. Prediction: the three
+  registered inequalities u <= .074, ell <= .245, S <= .171, with the 2e-14 rounding charge, are accepted on all 128 root boxes.
+- E1, exploratory. The suprema found are far below the registered bounds. Test the tighter allocation
+  U = .0575, L = .0965, lambda = .16, for which
+  S' = 2.4165 e0 + .93025 w0 + .0579 (e_perp + w_perp),
+  with finite targets u_K <= .057, ell_K <= .094, S'_K <= .084. By C0s they would give
+  e_joint < .0987 and q = .14. A double-precision cover is evidence for an exact certificate, not one.

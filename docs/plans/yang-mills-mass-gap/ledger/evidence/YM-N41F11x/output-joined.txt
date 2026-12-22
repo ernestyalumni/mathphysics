@@ -1,0 +1,14 @@
+features 5 invariants 15
+pair  0 projected 0.059054 open 0.059054 bound (16) 0.067436
+pair  1 projected 0.053913 open 0.053913 bound (16) 0.069500
+pair  2 projected 0.059548 open 0.059548 bound (16) 0.063017
+pair  3 projected 0.048589 open 0.048589 bound (16) 0.064349
+pair  4 projected 0.055112 open 0.055112 bound (16) 0.072547
+pair  5 projected 0.040607 open 0.040607 bound (16) 0.076041
+pair  6 projected 0.053913 open 0.053913 bound (16) 0.069500
+pair  7 projected 0.042264 open 0.042264 bound (16) 0.072236
+P4 largest projected ratio 0.059548, largest ratio direct/bound 0.9449: PASS
+
+real	0m26.064s
+user	0m49.996s
+sys	0m1.706s
