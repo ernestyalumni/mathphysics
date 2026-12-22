@@ -10,6 +10,10 @@ use std::f64::consts::PI;
 use std::ops::{Add, AddAssign, Mul};
 use std::sync::Mutex;
 
+#[path = "support/ym_n41f11y_common.rs"]
+mod common;
+use common::{jacobi_eigen, Rng};
+
 const BETA: f64 = 11949.0 / 5000.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -52,6 +56,9 @@ impl Cx {
 }
 
 type Quat = [f64; 4];
+fn random_quat(r: &mut Rng) -> Quat {
+    normalize([r.normal(), r.normal(), r.normal(), r.normal()])
+}
 fn qmul(p: Quat, q: Quat) -> Quat {
     [
         p[0] * q[0] - p[1] * q[1] - p[2] * q[2] - p[3] * q[3],
@@ -64,22 +71,6 @@ fn qinv(p: Quat) -> Quat {
     [p[0], -p[1], -p[2], -p[3]]
 }
 
-struct Rng(u64);
-impl Rng {
-    fn next(&mut self) -> f64 {
-        self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
-        let mut z = self.0;
-        z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
-        z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
-        ((z ^ (z >> 31)) >> 11) as f64 / (1u64 << 53) as f64
-    }
-    fn normal(&mut self) -> f64 {
-        (-2.0 * (1.0 - self.next()).ln()).sqrt() * (2.0 * PI * self.next()).cos()
-    }
-    fn quat(&mut self) -> Quat {
-        normalize([self.normal(), self.normal(), self.normal(), self.normal()])
-    }
-}
 fn normalize(q: Quat) -> Quat {
     let r = q.iter().map(|x| x * x).sum::<f64>().sqrt();
     q.map(|x| x / r)
@@ -145,45 +136,6 @@ fn character(n: usize, c: f64) -> f64 {
     p
 }
 
-fn jacobi_eigen(mut a: Vec<Vec<f64>>) -> (Vec<f64>, Vec<Vec<f64>>) {
-    let n = a.len();
-    let mut v: Vec<Vec<f64>> = (0..n).map(|i| (0..n).map(|j| (i == j) as u8 as f64).collect()).collect();
-    for _ in 0..100 {
-        let off: f64 = (0..n).flat_map(|i| (0..i).map(move |j| (i, j))).map(|(i, j)| a[i][j] * a[i][j]).sum();
-        if off < 1e-32 {
-            break;
-        }
-        for p in 0..n {
-            for q in p + 1..n {
-                if a[p][q].abs() < 1e-300 {
-                    continue;
-                }
-                let theta = (a[q][q] - a[p][p]) / (2.0 * a[p][q]);
-                let t = theta.signum() / (theta.abs() + (theta * theta + 1.0).sqrt());
-                let t = if theta == 0.0 { 1.0 } else { t };
-                let c = 1.0 / (t * t + 1.0).sqrt();
-                let s = t * c;
-                for k in 0..n {
-                    let (x, y) = (a[k][p], a[k][q]);
-                    a[k][p] = c * x - s * y;
-                    a[k][q] = s * x + c * y;
-                }
-                for k in 0..n {
-                    let (x, y) = (a[p][k], a[q][k]);
-                    a[p][k] = c * x - s * y;
-                    a[q][k] = s * x + c * y;
-                }
-                for row in v.iter_mut() {
-                    let (x, y) = (row[p], row[q]);
-                    row[p] = c * x - s * y;
-                    row[q] = s * x + c * y;
-                }
-            }
-        }
-    }
-    ((0..n).map(|i| a[i][i]).collect(), v)
-}
-
 /// Gauss rule with m nodes for a discrete positive measure of total mass one.
 fn gauss_from_discrete(points: &[(f64, f64)], m: usize) -> Vec<(f64, f64)> {
     let mut diag = vec![0.0; m];
@@ -216,10 +168,6 @@ fn gauss_from_discrete(points: &[(f64, f64)], m: usize) -> Vec<(f64, f64)> {
 }
 
 fn legendre_rule(m: usize) -> Vec<(f64, f64)> {
-    let grid = 4 * m + 40;
-    // Clenshaw-Curtis type discretization through Gauss-Chebyshev of the
-    // second kind is not exact for dz; use Newton iteration instead.
-    let _ = grid;
     (0..m)
         .map(|i| {
             let mut x = (PI * (i as f64 + 0.75) / (m as f64 + 0.5)).cos();
@@ -776,8 +724,8 @@ fn run_norms() {
     let mut worst: f64 = 0.0;
     let n = e.dim;
     for _ in 0..2 {
-        let x = [rng.quat(), rng.quat(), rng.quat()];
-        let base = e.full_row(&e.base(&x), rng.quat());
+        let x = [random_quat(&mut rng), random_quat(&mut rng), random_quat(&mut rng)];
+        let base = e.full_row(&e.base(&x), random_quat(&mut rng));
         for a in 0..=k {
             for b in 0..=k {
                 for c in 0..=k {
@@ -829,7 +777,7 @@ fn run_direct() {
     let gs = central_rule(BETA, 4);
     let rs = haar_even_rule(6);
     let mut rng = Rng(23);
-    let x = [rng.quat(), rng.quat(), rng.quat()];
+    let x = [random_quat(&mut rng), random_quat(&mut rng), random_quat(&mut rng)];
     let mut direct = [0.0; 6];
     let mut mg = vec![0.0; gs.len()];
     for &(y1, w1) in &ys {
@@ -967,7 +915,7 @@ fn run_search() {
     let keys = monomials(4);
     let (fit, held) = (1700, 40);
     let mut rng = Rng(5);
-    let xs: Vec<[Quat; 3]> = (0..fit + held).map(|_| [rng.quat(), rng.quat(), rng.quat()]).collect();
+    let xs: Vec<[Quat; 3]> = (0..fit + held).map(|_| [random_quat(&mut rng), random_quat(&mut rng), random_quat(&mut rng)]).collect();
     let values = parallel(xs.len(), |i| e.moments(&xs[i]).array());
     let rows: Vec<Vec<f64>> = xs[..fit].iter().map(|x| design_row(&keys, x)).collect();
     let mut a: Vec<Vec<f64>> = (0..keys.len()).map(|j| rows.iter().map(|r| r[j]).collect()).collect();
@@ -991,7 +939,7 @@ fn run_search() {
     for t in 0..8 {
         let mut starts: Vec<(f64, [Quat; 3])> = (0..20000)
             .map(|_| {
-                let x = [rng.quat(), rng.quat(), rng.quat()];
+                let x = [random_quat(&mut rng), random_quat(&mut rng), random_quat(&mut rng)];
                 (score(&x, t), x)
             })
             .collect();
@@ -1057,7 +1005,7 @@ fn run_high(args: &[String]) {
     let mut rng = Rng(77);
     let (mut worst, mut mean): (f64, f64) = (0.0, 0.0);
     let mut cases: Vec<([Quat; 3], Quat)> = fixed_points().iter().map(|p| (p.1, [1.0, 0.0, 0.0, 0.0])).collect();
-    cases.extend((0..12).map(|_| ([rng.quat(), rng.quat(), rng.quat()], rng.quat())));
+    cases.extend((0..12).map(|_| ([random_quat(&mut rng), random_quat(&mut rng), random_quat(&mut rng)], random_quat(&mut rng))));
     for (x, g) in cases {
         let mut h = hi.full_row(&hi.base(&x), g);
         let l = lo.full_row(&lo.base(&x), g);
@@ -1194,7 +1142,7 @@ fn run_joint(args: &[String]) {
         let e = Engine::new(k, bt, bs);
         let mut rng = Rng(909);
         let mut xs: Vec<(String, [Quat; 3])> = fixed_points().into_iter().map(|p| (p.0.into(), p.1)).collect();
-        (0..6).for_each(|i| xs.push((format!("random {i}"), [rng.quat(), rng.quat(), rng.quat()])));
+        (0..6).for_each(|i| xs.push((format!("random {i}"), [random_quat(&mut rng), random_quat(&mut rng), random_quat(&mut rng)])));
         if k > 1 {
             xs.truncate(3);
         }

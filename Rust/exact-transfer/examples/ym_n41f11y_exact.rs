@@ -136,7 +136,7 @@ fn tail(al: &[(Q, Q)], cap: usize, top: usize) -> (Q, Q) {
     (h, m)
 }
 
-fn section_constants(al: &[(Q, Q)]) {
+fn section_constants(al: &[(Q, Q)]) -> Q {
     println!("A. C0r, C0s, C0u, D1, F11, N38k");
     let (h, m) = tail(al, 2, 7);
     println!("     h = sqrt(B_TT) <= {:.9}   m_T <= {:.9}", f(&h), f(&m));
@@ -203,6 +203,7 @@ fn section_constants(al: &[(Q, Q)]) {
     check("epsilon_1 < 2e-14", eps < q(2, 1) / Q::from(BigInt::from(10).pow(14)));
     check("M_K - 2 epsilon >= .559576 - 4e-14 > 0", (&l - &m0).is_positive());
     check("leaf count 2590 x 66825 = 173076750", 2590 * 66825 == 173076750 && 9 * 45 * 165 == 66825 && 910 + 840 + 840 == 2590);
+    m
 }
 fn neg_dec(s: &str) -> Q {
     s.strip_prefix('-').map_or_else(|| dec(s), |t| -dec(t))
@@ -224,7 +225,7 @@ fn six_j_squared(a: i64, b: i64, c: i64, e: i64, g: i64, h: i64) -> Q {
     }
     &sum * &sum * tri(a, b, c) * tri(a, g, h) * tri(e, b, h) * tri(e, g, c)
 }
-fn section_floor(al: &[(Q, Q)]) {
+fn section_floor(al: &[(Q, Q)], m_t: &Q) {
     println!("F. Closed-corner mean from K4 spin networks, no Gram table");
     // Edges 01 02 03 (length 1), 12 13 23 (length 2).
     let edges = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)];
@@ -264,18 +265,16 @@ fn section_floor(al: &[(Q, Q)]) {
         if n.iter().max().unwrap() <= &2 {
             inner += c;
             count += 1;
-        } else {
+        } else if n[3..].iter().max().unwrap() <= &2 {
             outer += c;
         }
     }
-    // Labels above 5: separable majorant with prod d_e^2 and every constraint dropped.
-    let ratio = |p: u32| -> Q {
-        let s: Q = (0..al.len()).map(|n| pow(&d(n), 2) * pow(&al[n].1, p)).sum();
-        s
-    };
-    let mark = |p: u32| -> Q { (6..al.len()).map(|n| pow(&d(n), 2) * pow(&al[n].1, p)).sum() };
-    let far = q(3, 1) * mark(1) * pow(&ratio(1), 2) * pow(&ratio(3), 3) + q(3, 1) * mark(3) * pow(&ratio(1), 3) * pow(&ratio(3), 2);
-    println!("     {count} nonconstant labels to 2: departure {:.9}; labels 3..5: {:.9}; beyond 5: {:.3e}", f(&inner), f(&outer), f(&far));
+    // Rim labels above 2 cost at most m_T of C0r. With rim labels at most 2
+    // the radial labels are at most 4, so the enumeration above is complete.
+    // (The first version used a separable majorant for labels above 5, which
+    // is 7.6 and useless.)
+    let far = m_t.clone();
+    println!("     {count} nonconstant labels to 2: departure {:.9}; radial 3..5, rims to 2: {:.9}; rims above 2: {:.9}", f(&inner), f(&outer), f(&far));
     let floor = Q::one() - &inner - &outer - &far;
     println!("     mean floor of this program {:.9}", f(&floor));
     let table = Q::new("85059860288071565772419".parse().unwrap(), "151115727451828646838272".parse().unwrap());
@@ -431,8 +430,8 @@ fn section_charts() {
 fn main() {
     let al = alphas(&q(11949, 10000), 24);
     println!("alpha_1..4 = {:?}", (1..5).map(|n| f(&al[n].1)).collect::<Vec<_>>());
-    section_constants(&al);
-    section_floor(&al);
+    let m_t = section_constants(&al);
+    section_floor(&al, &m_t);
     section_trace();
     section_charts();
 }
