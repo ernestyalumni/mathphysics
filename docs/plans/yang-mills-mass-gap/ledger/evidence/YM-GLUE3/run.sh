@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: run.sh BINARY OUTDIR [group ...]   groups: controls linear main low deconfined slab depth (default: all, in this order)
+# usage: run.sh BINARY OUTDIR [group ...]   groups: controls linear main low deconfined slab depth window (default: all but window)
 # One process at a time on the device chosen by CUDA_VISIBLE_DEVICES, nice 19. Parameters fixed before the run.
 # Resume after an interruption: remove the incomplete cell from table.tsv (column 2 to 4), or restart it with first=<exteriors done>.
 B=$1; O=$2; shift 2; [ $# = 0 ] && set -- controls linear main low deconfined slab depth
@@ -35,5 +35,12 @@ slab)
   avg tag=slab16 beta=2.3898 n=6 inner=300 exteriors=8 tangential=16 crossing=16 seed=604 ;;
 depth)
   avg tag=depth beta=2.5115 n=8 exteriors=4 tangential=16 crossing=16 depth=40 windows=16,40 seed=701 ;;
+window) # addendum A
+  for n in 4 6 8 12; do nice -n 19 "$B" run tag=gauss400 beta=1e8 n=$n pins=flat exteriors=4 tangential=32 crossing=32 sweeps=400 every=100 finish=400 inner=5 means=0 seed=$((800+n)) out=/dev/null; done 2>&1 | grep -E '^#|summary|against' > "$O/gauss400.txt"
+  avg tag=window beta=10 n=4 exteriors=8 tangential=16 crossing=16 depth=96 windows=16,48,96 histories=2 endpoints=16 seed=811
+  avg tag=window beta=10 n=8 exteriors=6 tangential=16 crossing=16 depth=96 windows=16,48,96 histories=2 endpoints=16 seed=812
+  avg tag=window beta=10 n=12 exteriors=3 tangential=8 crossing=8 depth=96 windows=16,48,96 histories=2 endpoints=16 seed=813
+  avg tag=window beta=2.5115 n=12 exteriors=2 tangential=8 crossing=8 depth=48 windows=16,48 histories=4 endpoints=32 seed=814
+  avg tag=window beta=2.3898 n=12 exteriors=2 tangential=8 crossing=8 depth=48 windows=16,48 histories=4 endpoints=32 seed=815 ;;
 esac; done
 nice -n 19 "$B" reduce "$O/table.tsv" > "$O/reduction.txt"

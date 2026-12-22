@@ -86,3 +86,17 @@ of histories would have been ignored. The order is reversed; nothing else is cha
 
 The cell beta = .02 was stopped after six minutes without a reading: the rejection step of the heat bath accepts about one proposal in a hundred at such a small coupling. It is run with 8 histories and 16 end points instead of 32 and 64.
 The groups are now `controls` (self-tests, gauss, zero; finished) and `linear` (strong, flat).
+
+## Addendum A (after the main cells and the deconfined control were seen; before the runs below)
+
+**The deconfined control failed.** At beta = 10 the window 16 gives L = 5.08, 4.17, 3.44, 2.36 and D_4 = 6.42, 6.09, 5.57, 4.17 at n = 4, 6, 8, 12. L > 1 holds, but L(12)/L(4) = .46 < .7. The failure stands. It stops the use of the n-dependence at window 16 for any
+statement about scaling or about a crossing at larger n. Suspected cause: a window of t sweeps lets the perturbation spread only over a distance of order t^(1/2). For n larger than this, R at fixed t falls like 1/n in every phase, also without a gap. The statement L > 1 at n <= 16 is not weakened if L grows with t; this is tested here.
+
+Runs (group `window` in run.sh), windows 16, 48, 96 at beta = 10 and 16, 48 at 2.5115 and 2.3898:
+
+1. Gaussian limit (beta = 1e8, flat): chain estimate at n = 4, 6, 8, 12 after 400 sweeps. Prediction: between 5 and 6.5 at every n (a free massless field must have R >= 1 at every n).
+2. beta = 10, n = 4, 8, 12, depth 96. Prediction: D and L grow with the window at n = 12 by more than 25 percent from 16 to 96, and by less than 5 percent at n = 4.
+3. beta = 2.5115 and 2.3898, n = 12, depth 48. Prediction: L grows by 5 to 25 percent from window 16 to 48.
+
+Rules. (a) The suspected cause is confirmed if at beta = 10 and window 96 both D(12)/D(4) > .7 and D(12) > 3. Otherwise the failure stays unexplained. (b) L at window 16 is accepted as a lower estimate of the stationary influence for rule 1 of the registration if in all these cells L does not decrease with the window by more than
+three combined errors. (c) Rule 3 (scaling) is reported with its outcome at window 16, but its verdict is **not relied on** whatever the outcome of the runs here, because the control for it failed.
