@@ -1,0 +1,11 @@
+coefficients per moment [1359, 1359, 1359, 1359, 1359, 1359]
+charge per moment 2.537e-6
+mean M >= 7/10: boxes 128/128, 68024448 integer controls, least coefficient 9.745819e-3, chart mismatch 3.3e-15: CERTIFIED
+
+thread 'main' (2026280) panicked at examples/ym_n41f12_orthant_cover.rs:73:9:
+degree above four
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+real	0m5.991s
+user	0m21.163s
+sys	0m0.085s

@@ -258,7 +258,8 @@ fn main() {
     };
     let mut expected = run("mean M >= 7/10", &floor(7, 10), 10.0 * one as f64, true);
 
-    let mut lower = table[0].clone();
+    // The table lists explicit zeros up to degree four; only the nonzero part of M may be squared.
+    let mut lower: Polynomial = table[0].iter().filter(|(_, c)| **c != 0).map(|(e, c)| (*e, *c)).collect();
     *lower.entry([0; 7]).or_insert(0) -= charge;
     let mut square: Polynomial = BTreeMap::new();
     for (e, a) in &lower {
