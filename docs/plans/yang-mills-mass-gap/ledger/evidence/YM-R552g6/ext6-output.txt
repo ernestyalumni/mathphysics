@@ -1,0 +1,15 @@
+EXT6	r=2	n=12	h=6	ml=5	mode=sym	N=30	orbits=3060	ritz=0.949718859733	res=4.66e-13	steps=59	g_lb=0.949718851985	g_ub_cw=0.949718869415	g_ub_ray=0.949718859735	width=7.75e-9	yerr=1.4e-14	minc=9.6e-5	nonpos=1899	time=1.6s
+# EXT6 2 12 5 100: 1.58 s, maxrss 11776 KB
+EXT6	r=2	n=16	h=8	ml=5	mode=sym	N=40	orbits=8855	ritz=0.945016130202	res=2.41e-13	steps=66	g_lb=0.945016099915	g_ub_cw=0.945016160197	g_ub_ray=0.945016130204	width=3.03e-8	yerr=1.7e-14	minc=5.2e-5	nonpos=4816	time=7.0s
+# EXT6 2 16 5 100: 6.99 s, maxrss 31232 KB
+EXT6	r=2	n=24	h=12	ml=5	mode=sym	N=60	orbits=40920	ritz=0.939311285877	res=7.25e-13	steps=71	g_lb=0.939311054124	g_ub_cw=0.939311514869	g_ub_ray=0.939311285879	width=2.32e-7	yerr=3.0e-14	minc=2.0e-5	nonpos=19483	time=57.9s
+# EXT6 2 24 5 100: 57.94 s, maxrss 123228 KB
+EXT6	r=2	n=12	h=6	ml=6	mode=sym	N=30	orbits=3060	ritz=0.971822636954	res=5.00e-13	steps=61	g_lb=0.971822622715	g_ub_cw=0.971822650651	g_ub_ray=0.971822636956	width=1.42e-8	yerr=1.2e-14	minc=6.0e-5	nonpos=1429	time=1.6s
+# EXT6 2 12 6 100: 1.63 s, maxrss 11776 KB
+EXT6	r=2	n=16	h=8	ml=6	mode=sym	N=40	orbits=8855	ritz=0.968980400254	res=8.33e-13	steps=68	g_lb=0.968980354648	g_ub_cw=0.968980446017	g_ub_ray=0.968980400256	width=4.56e-8	yerr=1.6e-14	minc=3.3e-5	nonpos=4386	time=7.4s
+# EXT6 2 16 6 100: 7.35 s, maxrss 31488 KB
+EXT6	r=2	n=24	h=12	ml=6	mode=sym	N=60	orbits=40920	ritz=0.965433408702	res=8.63e-13	steps=75	g_lb=0.965433087864	g_ub_cw=0.965433730161	g_ub_ray=0.965433408704	width=3.21e-7	yerr=2.6e-14	minc=1.3e-5	nonpos=21002	time=61.0s
+# EXT6 2 24 6 100: 61.03 s, maxrss 123064 KB
+EXT6	r=6	n=16	h=8	ml=6	mode=sym	N=104	orbits=341055	ritz=0.962607816348	res=7.28e-13	steps=387	g_lb=0.962607742953	g_ub_cw=0.962607887530	g_ub_ray=0.962607816350	width=7.34e-8	yerr=3.0e-15	minc=5.8e-6	nonpos=74787	time=644.6s
+VERDICT	PASS	r=6	n=16	ml=6	threshold=0.866020083	g_lb=0.962607743	g_ub=0.962607816
+# EXT6 6 16 6 60: 644.63 s, maxrss 244300 KB

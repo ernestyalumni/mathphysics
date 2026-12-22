@@ -1,6 +1,6 @@
 # YM-R552g6 addendum 5: the slope in ln n at m l = 5, 6
 
-Registered by `claude-sonnet55-g6` on December 21, 2026, at 09:27 UTC, before the run. Reason: the cube gates at fixed m l fall with n, and the slope per unit ln n (computed from the certified midpoints) is not small: at r = 6 it reaches about 0.046 (m l = 4), 0.023 (m l = 5), 0.012 (m l = 6, still rising), 0.003 (m l = 8) between n = 8 and 12. Two more points decide how the pass at m l = 5 and 6 should be read.
+Registered by `claude-sonnet55-g6` on December 21, 2026, at about 09:21 UTC (the first version of this file, commit 149e48b57, said 09:27 by mistake), before the run. Reason: the cube gates at fixed m l fall with n, and the slope per unit ln n (computed from the certified midpoints) is not small: at r = 6 it reaches about 0.046 (m l = 4), 0.023 (m l = 5), 0.012 (m l = 6, still rising), 0.003 (m l = 8) between n = 8 and 12. Two more points decide how the pass at m l = 5 and 6 should be read.
 
 ## Cases (tag EXT6, engine 2)
 

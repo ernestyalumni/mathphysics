@@ -1,6 +1,6 @@
 # YM-R552g6 addendum 4: the half-integer mass m l = 4.5 at r = 6
 
-Registered by `claude-sonnet55-g6` on December 21, 2026, at 09:12 UTC, before the run. Reason: at r = 6 the gate at m l = 4 passes up to n = 12 and certifiably fails at n = 16 (0.8562 against 0.8660), and the gate at m l = 5 passes at every computed n (0.9282 at n = 16); the table has no value between them. The case m l = 4.5 locates the critical mass between 4 and 5 at the finest mesh.
+Registered by `claude-sonnet55-g6` on December 21, 2026, at about 09:11 UTC, before the run. Reason: at r = 6 the gate at m l = 4 passes up to n = 12 and certifiably fails at n = 16 (0.8562 against 0.8660), and the gate at m l = 5 passes at every computed n (0.9282 at n = 16); the table has no value between them. The case m l = 4.5 locates the critical mass between 4 and 5 at the finest mesh.
 
 ## Cases
 

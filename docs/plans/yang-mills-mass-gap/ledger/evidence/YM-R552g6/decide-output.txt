@@ -1,0 +1,144 @@
+TABLE (certified brackets of g_r; verdict against the threshold of Theorem 4.1)
+r = 6 threshold 0.866020
+  n=2: ml=3: 0.857817 [0.857817,0.857817] F | ml=4: 0.921584 [0.921584,0.921584] P | ml=5: 0.952795 [0.952795,0.952795] P | ml=6: 0.969942 [0.969942,0.969942] P | ml=8: 0.986351 [0.986351,0.986351] P | ml=9: 0.990396 [0.990396,0.990396] P |
+  n=4: ml=3: 0.821284 [0.821284,0.821284] F | ml=4: 0.914996 [0.914996,0.914996] P | ml=5: 0.955713 [0.955713,0.955713] P | ml=6: 0.975180 [0.975180,0.975180] P | ml=8: 0.990944 [0.990944,0.990944] P | ml=9: 0.994220 [0.994220,0.994220] P |
+  n=6: ml=0: 0.143463 [0.143463,0.143463] F | ml=3: 0.785672 [0.785672,0.785672] F | ml=4: 0.899667 [0.899667,0.899667] P | ml=5: 0.950080 [0.950080,0.950080] P | ml=6: 0.973528 [0.973528,0.973528] P | ml=8: 0.991483 [0.991483,0.991483] P | ml=9: 0.994921 [0.994921,0.994921] P |
+  n=8: ml=3: 0.760325 [0.760325,0.760325] F | ml=4: 0.886457 [0.886457,0.886457] P | ml=4.5: 0.920853 [0.920853,0.920853] P | ml=5: 0.944013 [0.944013,0.944013] P | ml=6: 0.970811 [0.970811,0.970811] P | ml=8: 0.991055 [0.991055,0.991055] P | ml=9: 0.994833 [0.994833,0.994833] P |
+  n=12: ml=3: 0.728887 [0.728887,0.728887] F | ml=4: 0.867941 [0.867941,0.867941] P | ml=4.5: 0.907562 [0.907562,0.907562] P | ml=5: 0.934577 [0.934577,0.934577] P | ml=6: 0.966052 [0.966052,0.966052] P | ml=8: 0.989835 [0.989835,0.989836] P | ml=9: 0.994238 [0.994238,0.994238] P |
+  n=16: ml=4: 0.856161 [0.856161,0.856161] F | ml=4.5: 0.898796 [0.898796,0.898796] P | ml=5: 0.928153 [0.928153,0.928153] P | ml=6: 0.962608 [0.962608,0.962608] P |
+r = 7 threshold 0.719474
+  n=2: ml=2: 0.695239 [0.695239,0.695239] F | ml=3: 0.854002 [0.854002,0.854002] P | ml=4: 0.919852 [0.919852,0.919852] P | ml=5: 0.951769 [0.951769,0.951769] P | ml=6: 0.969268 [0.969268,0.969268] P |
+  n=4: ml=2: 0.598323 [0.598323,0.598323] F | ml=3: 0.816138 [0.816138,0.816138] P | ml=4: 0.913456 [0.913456,0.913456] P | ml=5: 0.955142 [0.955142,0.955142] P | ml=6: 0.974906 [0.974906,0.974906] P |
+  n=6: ml=0: 0.110284 [0.110284,0.110284] F | ml=2: 0.543925 [0.543925,0.543925] F | ml=3: 0.779390 [0.779390,0.779390] P | ml=4: 0.897741 [0.897741,0.897741] P | ml=5: 0.949466 [0.949466,0.949466] P | ml=6: 0.973298 [0.973298,0.973298] P |
+  n=8: ml=2: 0.512187 [0.512187,0.512187] F | ml=3: 0.753397 [0.753397,0.753397] P | ml=4: 0.884197 [0.884197,0.884197] P | ml=5: 0.943302 [0.943302,0.943302] P | ml=6: 0.970567 [0.970567,0.970567] P |
+  n=12: ml=2: 0.477483 [0.477483,0.477483] F | ml=3: 0.721323 [0.721323,0.721323] P | ml=4: 0.865242 [0.865242,0.865242] P |
+r = 8 threshold 0.605146
+  n=2: ml=2: 0.686238 [0.686238,0.686238] P | ml=3: 0.851266 [0.851266,0.851266] P | ml=4: 0.918631 [0.918631,0.918631] P | ml=5: 0.951051 [0.951051,0.951051] P | ml=6: 0.968798 [0.968798,0.968798] P |
+  n=4: ml=2: 0.587245 [0.587245,0.587245] F | ml=3: 0.812453 [0.812453,0.812453] P | ml=4: 0.912362 [0.912362,0.912362] P | ml=5: 0.954742 [0.954742,0.954742] P | ml=6: 0.974715 [0.974715,0.974715] P |
+  n=6: ml=0: 0.087257 [0.087257,0.087257] F | ml=2: 0.532558 [0.532558,0.532558] F | ml=3: 0.774937 [0.774937,0.774937] P | ml=4: 0.896372 [0.896372,0.896372] P | ml=5: 0.949033 [0.949033,0.949033] P | ml=6: 0.973138 [0.973138,0.973138] P |
+  n=8: ml=2: 0.500852 [0.500852,0.500852] F | ml=3: 0.748522 [0.748522,0.748522] P | ml=4: 0.882596 [0.882596,0.882596] P | ml=5: 0.942799 [0.942799,0.942799] P | ml=6: 0.970397 [0.970397,0.970397] P |
+  n=12: ml=3: 0.716042 [0.716042,0.716042] P | ml=4: 0.863343 [0.863343,0.863343] P |
+MASSLESS controls (must fail)
+  r=6 n=2 g in [0.215254,0.215254] threshold 0.866020 bound 0.74 fail_certified=true within_bound=true
+  r=6 n=4 g in [0.163579,0.163579] threshold 0.866020 bound 0.74 fail_certified=true within_bound=true
+  r=7 n=2 g in [0.169123,0.169123] threshold 0.719474 bound 0.616 fail_certified=true within_bound=true
+  r=7 n=4 g in [0.126456,0.126456] threshold 0.719474 bound 0.616 fail_certified=true within_bound=true
+  r=8 n=2 g in [0.135958,0.135958] threshold 0.605146 bound 0.519 fail_certified=true within_bound=true
+  r=8 n=4 g in [0.100461,0.100461] threshold 0.605146 bound 0.519 fail_certified=true within_bound=true
+  r=6 n=8 g in [0.132920,0.132920] threshold 0.866020 bound 0.74 fail_certified=true within_bound=true
+  r=6 n=6 g in [0.143463,0.143463] threshold 0.866020 bound 0.74 fail_certified=true within_bound=true
+  r=7 n=6 g in [0.110284,0.110284] threshold 0.719474 bound 0.616 fail_certified=true within_bound=true
+  r=8 n=6 g in [0.087257,0.087257] threshold 0.605146 bound 0.519 fail_certified=true within_bound=true
+  r=7 n=8 g in [0.101890,0.101890] threshold 0.719474 bound 0.616 fail_certified=true within_bound=true
+  r=8 n=8 g in [0.080450,0.080450] threshold 0.605146 bound 0.519 fail_certified=true within_bound=true
+  r=6 n=12 g in [0.122079,0.122079] threshold 0.866020 bound 0.74 fail_certified=true within_bound=true
+ML_MIN (smallest table ml with PASS, all larger table values also PASS)
+  r=6 n=2: ml_min = 4
+  r=6 n=4: ml_min = 4
+  r=6 n=6: ml_min = 4 (extension)
+  r=6 n=8: ml_min = 4
+  r=6 n=12: ml_min = 4 (extension)
+  r=6 n=16: ml_min = 5 (extension)
+  r=6: ml_min(r) over all computed n = 5
+  r=6: ml_min(r) over the registered n = 4
+  r=7 n=2: ml_min = 3
+  r=7 n=4: ml_min = 3
+  r=7 n=6: ml_min = 3 (extension)
+  r=7 n=8: ml_min = 3 (extension)
+  r=7 n=12: ml_min = 3 (extension)
+  r=7: ml_min(r) over all computed n = 3
+  r=7: ml_min(r) over the registered n = 3
+  r=8 n=2: ml_min = 2
+  r=8 n=4: ml_min = 3
+  r=8 n=6: ml_min = 3 (extension)
+  r=8 n=8: ml_min = 3 (extension)
+  r=8 n=12: ml_min = 3 (extension)
+  r=8: ml_min(r) over all computed n = 3
+  r=8: ml_min(r) over the registered n = 3
+CONVERGENCE in n at r = 6: d1 = g(2) - g(4), d2 = g(4) - g(8), midpoints
+  ml=3: g = 0.857817, 0.821284, 0.760325  d1 = 0.036532  d2 = 0.060960  ratio 1.669  not converging
+  ml=4: g = 0.921584, 0.914996, 0.886457  d1 = 0.006588  d2 = 0.028538  ratio 4.332  not converging
+  ml=5: g = 0.952795, 0.955713, 0.944013  d1 = -0.002918  d2 = 0.011700  ratio -4.009  not converging
+  ml=6: g = 0.969942, 0.975180, 0.970811  d1 = -0.005237  d2 = 0.004368  ratio -0.834  not converging
+  ml=8: g = 0.986351, 0.990944, 0.991055  d1 = -0.004593  d2 = -0.000111  ratio 0.024  not converging
+  ml=9: g = 0.990396, 0.994220, 0.994833  d1 = -0.003824  d2 = -0.000613  ratio 0.160  not converging
+MESH SEQUENCES (midpoints) for the main and extension cases
+  r=6 ml=3: n=2: 0.857817 n=4: 0.821284 n=6: 0.785672 n=8: 0.760325 n=12: 0.728887
+  r=6 ml=4: n=2: 0.921584 n=4: 0.914996 n=6: 0.899667 n=8: 0.886457 n=12: 0.867941 n=16: 0.856161
+  r=6 ml=4.5: n=8: 0.920853 n=12: 0.907562 n=16: 0.898796
+  r=6 ml=5: n=2: 0.952795 n=4: 0.955713 n=6: 0.950080 n=8: 0.944013 n=12: 0.934577 n=16: 0.928153
+  r=6 ml=6: n=2: 0.969942 n=4: 0.975180 n=6: 0.973528 n=8: 0.970811 n=12: 0.966052 n=16: 0.962608
+  r=6 ml=8: n=2: 0.986351 n=4: 0.990944 n=6: 0.991483 n=8: 0.991055 n=12: 0.989835
+  r=6 ml=9: n=2: 0.990396 n=4: 0.994220 n=6: 0.994921 n=8: 0.994833 n=12: 0.994238
+  r=7 ml=2: n=2: 0.695239 n=4: 0.598323 n=6: 0.543925 n=8: 0.512187 n=12: 0.477483
+  r=7 ml=3: n=2: 0.854002 n=4: 0.816138 n=6: 0.779390 n=8: 0.753397 n=12: 0.721323
+  r=7 ml=4: n=2: 0.919852 n=4: 0.913456 n=6: 0.897741 n=8: 0.884197 n=12: 0.865242
+  r=7 ml=5: n=2: 0.951769 n=4: 0.955142 n=6: 0.949466 n=8: 0.943302
+  r=7 ml=6: n=2: 0.969268 n=4: 0.974906 n=6: 0.973298 n=8: 0.970567
+  r=8 ml=2: n=2: 0.686238 n=4: 0.587245 n=6: 0.532558 n=8: 0.500852
+  r=8 ml=3: n=2: 0.851266 n=4: 0.812453 n=6: 0.774937 n=8: 0.748522 n=12: 0.716042
+  r=8 ml=4: n=2: 0.918631 n=4: 0.912362 n=6: 0.896372 n=8: 0.882596 n=12: 0.863343
+  r=8 ml=5: n=2: 0.951051 n=4: 0.954742 n=6: 0.949033 n=8: 0.942799
+  r=8 ml=6: n=2: 0.968798 n=4: 0.974715 n=6: 0.973138 n=8: 0.970397
+EXTRAPOLATION (estimate, g_inf + a/n + b/n^2 through n = 4, 6, 8; r = 6 only)
+  ml=3: g_inf = 0.65412 (threshold 0.86602), a = 1.0307, b = -1.4480
+  ml=4: g_inf = 0.82465 (threshold 0.86602), a = 0.6276, b = -1.0647
+  ml=5: g_inf = 0.91282 (threshold 0.86602), a = 0.3276, b = -0.6239
+  ml=6: g_inf = 0.95509 (threshold 0.86602), a = 0.1711, b = -0.3631
+  ml=8: g_inf = 0.98698 (threshold 0.86602), a = 0.0493, b = -0.1339
+  ml=9: g_inf = 0.99281 (threshold 0.86602), a = 0.0267, b = -0.0843
+MESH STABILITY (estimate: fit g_inf + a/n + b/n^2 through the three largest computed n; pass at every n and fit above threshold)
+  r=6 ml=3: n=6,8,12: g=0.78567,0.76032,0.72889; all PASS=false; decreasing=true; g_inf(quadratic)=0.64774; g_inf(linear, two largest n)=0.66601; threshold 0.86602; mesh-stable (quadratic)=false
+  r=6 ml=4: n=8,12,16: g=0.88646,0.86794,0.85616; all PASS=false; decreasing=true; g_inf(quadratic)=0.81073; g_inf(linear, two largest n)=0.82082; threshold 0.86602; mesh-stable (quadratic)=false
+  r=6 ml=4.5: n=8,12,16: g=0.92085,0.90756,0.89880; all PASS=true; decreasing=true; g_inf(quadratic)=0.86402; g_inf(linear, two largest n)=0.87250; threshold 0.86602; mesh-stable (quadratic)=false
+  r=6 ml=5: n=8,12,16: g=0.94401,0.93458,0.92815; all PASS=true; decreasing=true; g_inf(quadratic)=0.90205; g_inf(linear, two largest n)=0.90888; threshold 0.86602; mesh-stable (quadratic)=true
+  r=6 ml=6: n=8,12,16: g=0.97081,0.96605,0.96261; all PASS=true; decreasing=true; g_inf(quadratic)=0.94802; g_inf(linear, two largest n)=0.95228; threshold 0.86602; mesh-stable (quadratic)=true
+  r=6 ml=8: n=6,8,12: g=0.99148,0.99105,0.98984; all PASS=true; decreasing=false; g_inf(quadratic)=0.98502; g_inf(linear, two largest n)=0.98740; threshold 0.86602; mesh-stable (quadratic)=true
+  r=6 ml=9: n=6,8,12: g=0.99492,0.99483,0.99424; all PASS=true; decreasing=false; g_inf(quadratic)=0.99153; g_inf(linear, two largest n)=0.99305; threshold 0.86602; mesh-stable (quadratic)=true
+  r=7 ml=2: n=6,8,12: g=0.54393,0.51219,0.47748; all PASS=false; decreasing=true; g_inf(quadratic)=0.39918; g_inf(linear, two largest n)=0.40808; threshold 0.71947; mesh-stable (quadratic)=false
+  r=7 ml=3: n=6,8,12: g=0.77939,0.75340,0.72132; all PASS=true; decreasing=true; g_inf(quadratic)=0.63893; g_inf(linear, two largest n)=0.65718; threshold 0.71947; mesh-stable (quadratic)=false
+  r=7 ml=4: n=6,8,12: g=0.89774,0.88420,0.86524; all PASS=true; decreasing=true; g_inf(quadratic)=0.81110; g_inf(linear, two largest n)=0.82733; threshold 0.71947; mesh-stable (quadratic)=true
+  r=7 ml=5: n=4,6,8: g=0.95514,0.94947,0.94330; all PASS=true; decreasing=true; g_inf(quadratic)=0.91151; g_inf(linear, two largest n)=0.92481; threshold 0.71947; mesh-stable (quadratic)=true
+  r=7 ml=6: n=4,6,8: g=0.97491,0.97330,0.97057; all PASS=true; decreasing=true; g_inf(quadratic)=0.95467; g_inf(linear, two largest n)=0.96238; threshold 0.71947; mesh-stable (quadratic)=true
+  r=8 ml=2: n=4,6,8: g=0.58724,0.53256,0.50085; all PASS=false; decreasing=true; g_inf(quadratic)=0.38828; g_inf(linear, two largest n)=0.40573; threshold 0.60515; mesh-stable (quadratic)=false
+  r=8 ml=3: n=6,8,12: g=0.77494,0.74852,0.71604; all PASS=true; decreasing=true; g_inf(quadratic)=0.63289; g_inf(linear, two largest n)=0.65108; threshold 0.60515; mesh-stable (quadratic)=true
+  r=8 ml=4: n=6,8,12: g=0.89637,0.88260,0.86334; all PASS=true; decreasing=true; g_inf(quadratic)=0.80840; g_inf(linear, two largest n)=0.82483; threshold 0.60515; mesh-stable (quadratic)=true
+  r=8 ml=5: n=4,6,8: g=0.95474,0.94903,0.94280; all PASS=true; decreasing=true; g_inf(quadratic)=0.91058; g_inf(linear, two largest n)=0.92410; threshold 0.60515; mesh-stable (quadratic)=true
+  r=8 ml=6: n=4,6,8: g=0.97471,0.97314,0.97040; all PASS=true; decreasing=true; g_inf(quadratic)=0.95436; g_inf(linear, two largest n)=0.96217; threshold 0.60515; mesh-stable (quadratic)=true
+MESH STUDY at small r (midpoints; engine 1 for n <= 8, engine 2 beyond) and per-ln n slopes
+  r=2 ml=0: n=2: 0.710505 n=4: 0.652386 n=6: 0.618487 n=8: 0.597380 n=12: 0.572928 n=16: 0.559273 n=24: 0.544538  | slope per ln n between consecutive n: 0.0838 0.0836 0.0734 0.0603 0.0475 0.0363
+  r=2 ml=4: n=2: 0.952458 n=4: 0.941148 n=6: 0.930341 n=8: 0.921671 n=12: 0.909737 n=16: 0.902170 n=24: 0.893243  | slope per ln n between consecutive n: 0.0163 0.0267 0.0301 0.0294 0.0263 0.0220
+  r=3 ml=0: n=12: 0.358192  | slope per ln n between consecutive n:
+  r=3 ml=4: n=12: 0.888975 n=16: 0.879395 n=24: 0.868057  | slope per ln n between consecutive n: 0.0333 0.0280
+  r=4 ml=0: n=12: 0.236709  | slope per ln n between consecutive n:
+  r=4 ml=4: n=12: 0.878248 n=16: 0.867530  | slope per ln n between consecutive n: 0.0373
+SLOPES per ln n of the cube gates at r = 6, 7, 8 (g(n_a) - g(n_b)) / ln(n_b / n_a)
+  r=6 ml=3: 2-4: 0.0527 4-6: 0.0878 6-8: 0.0881 8-12: 0.0775
+  r=6 ml=4: 2-4: 0.0095 4-6: 0.0378 6-8: 0.0459 8-12: 0.0457 12-16: 0.0409
+  r=6 ml=4.5: 8-12: 0.0328 12-16: 0.0305
+  r=6 ml=5: 2-4: -0.0042 4-6: 0.0139 6-8: 0.0211 8-12: 0.0233 12-16: 0.0223
+  r=6 ml=6: 2-4: -0.0076 4-6: 0.0041 6-8: 0.0094 8-12: 0.0117 12-16: 0.0120
+  r=6 ml=8: 2-4: -0.0066 4-6: -0.0013 6-8: 0.0015 8-12: 0.0030
+  r=6 ml=9: 2-4: -0.0055 4-6: -0.0017 6-8: 0.0003 8-12: 0.0015
+  r=7 ml=2: 2-4: 0.1398 4-6: 0.1342 6-8: 0.1103 8-12: 0.0856
+  r=7 ml=3: 2-4: 0.0546 4-6: 0.0906 6-8: 0.0904 8-12: 0.0791
+  r=7 ml=4: 2-4: 0.0092 4-6: 0.0388 6-8: 0.0471 8-12: 0.0467
+  r=7 ml=5: 2-4: -0.0049 4-6: 0.0140 6-8: 0.0214
+  r=7 ml=6: 2-4: -0.0081 4-6: 0.0040 6-8: 0.0095
+  r=8 ml=2: 2-4: 0.1428 4-6: 0.1349 6-8: 0.1102
+  r=8 ml=3: 2-4: 0.0560 4-6: 0.0925 6-8: 0.0918 8-12: 0.0801
+  r=8 ml=4: 2-4: 0.0090 4-6: 0.0394 6-8: 0.0479 8-12: 0.0475
+  r=8 ml=5: 2-4: -0.0053 4-6: 0.0141 6-8: 0.0217
+  r=8 ml=6: 2-4: -0.0085 4-6: 0.0039 6-8: 0.0095
+CHECK (i): g_lb >= split-tree value for the same r, n, ml
+  compared 45 cases, 0 violations
+SPLIT products (side, n, ml: tree value, longest-path product; pass if tree > threshold)
+  side=6 n=2: ml=0: 0.05385 ml=2: 0.35862 ml=3: 0.59786 ml=4: 0.76451 ml=5: 0.86244 ml=6: 0.91746* ml=8: 0.96682* ml=9: 0.97781*
+  side=6 n=4: ml=0: 0.02354 ml=2: 0.20124 ml=3: 0.41496 ml=4: 0.61838 ml=5: 0.76641 ml=6: 0.86036 ml=8: 0.94937* ml=9: 0.96870*
+  side=6 n=8: ml=0: 0.01220 ml=2: 0.12031 ml=3: 0.28715 ml=4: 0.48548 ml=5: 0.65961 ml=6: 0.78684 ml=8: 0.92228* ml=9: 0.95348*
+  side=7 n=2: ml=0: 0.04056 ml=2: 0.35144 ml=3: 0.59458 ml=4: 0.76312* ml=5: 0.86185* ml=6: 0.91719* ml=8: 0.96676* ml=9: 0.97778*
+  side=7 n=4: ml=0: 0.01709 ml=2: 0.19526 ml=3: 0.41098 ml=4: 0.61617 ml=5: 0.76529* ml=6: 0.85982* ml=8: 0.94924* ml=9: 0.96863*
+  side=7 n=8: ml=0: 0.00867 ml=2: 0.11594 ml=3: 0.28344 ml=4: 0.48293 ml=5: 0.65808 ml=6: 0.78600* ml=8: 0.92205* ml=9: 0.95336*
+  side=8 n=2: ml=0: 0.03357 ml=2: 0.34685 ml=3: 0.59236 ml=4: 0.76217* ml=5: 0.86144* ml=6: 0.91700* ml=8: 0.96671* ml=9: 0.97775*
+  side=8 n=4: ml=0: 0.01387 ml=2: 0.19146 ml=3: 0.40831 ml=4: 0.61466* ml=5: 0.76453* ml=6: 0.85945* ml=8: 0.94915* ml=9: 0.96858*
+  side=8 n=8: ml=0: 0.00696 ml=2: 0.11320 ml=3: 0.28098 ml=4: 0.48120 ml=5: 0.65705* ml=6: 0.78543* ml=8: 0.92189* ml=9: 0.95328*
