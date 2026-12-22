@@ -1,0 +1,9 @@
+corner, S at e1 |S|=3 lateral alt pin i: E sgn t 0.8135(0.0101), -0.7883(0.0143); diameter >= 0.8009(0.0088) above .70711
+corner, S at e2 |S|=3 lateral alt pin i: E sgn t 0.8047(0.0118), -0.8043(0.0136); diameter >= 0.8045(0.0090) above .70711
+corner, S all |S|=9 lateral alt pin i: E sgn t 0.9528(0.0044), -0.9492(0.0056); diameter >= 0.9510(0.0035) above .70711
+two-corner, S at e1 |S|=5 lateral alt pin i: E sgn t 0.5517(0.0241), -0.5112(0.0241); diameter >= 0.5315(0.0170) 
+two-corner, S at e2 |S|=3 lateral alt pin i: E sgn t 0.9737(0.0028), 0.0588(0.0228); diameter >= 0.4575(0.0115) 
+
+thread 'main' (1982516) panicked at examples/ym_glue2_obstruct.rs:564:95:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

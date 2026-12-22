@@ -561,8 +561,9 @@ fn row(second: bool) {
                     run += 1;
                     let minus = (lateral == "alt" && run % 2 == 0) || lateral == "-" || (lateral == "+-" && (if singles.len() == 1 { j } else { n }) % 2 == 1);
                     if minus {
-                        let k = links_of(f).iter().find(|e| ext.get(*e) == Some(&1)).cloned().unwrap();
-                        pinned.insert(k, neg(ONE));
+                        if let Some(k) = links_of(f).iter().find(|e| ext.get(*e) == Some(&1)) {
+                            pinned.insert(*k, neg(ONE));
+                        }
                     }
                 }
             }

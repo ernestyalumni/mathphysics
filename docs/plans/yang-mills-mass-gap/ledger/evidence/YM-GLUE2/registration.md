@@ -58,3 +58,6 @@ A value of run 7 is a lower bound for one pair of ancestors, so a small value do
 8. `row2`: numerical, same estimator, pin i on S, lateral signs alternating along the list of lateral single faces at S. Blocks: corner, two-corner.
    Flip sets S: the links at e1, the links at e2, all links of the block. All variants are reported. Same reading as run 7; six variants, no further search after this run.
    Prediction: for the two-corner block the set of all links exceeds .70711.
+
+**Repair of run 8.** The first execution stopped at its last variant (two-corner, all links): a single face without a private exterior link has no place for its sign.
+The output is kept as `row2-output-crashed.txt`. Repair: such a face keeps the sign +1. No other change; the run is repeated in full.
