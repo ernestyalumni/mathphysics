@@ -19,12 +19,13 @@ The proof needs less than it states. The kernel floor of N38d is not needed, and
 - When two corners share an edge, no inference from the corner constant alone is possible (Proposition 2).
 - The smallest sufficient addition I can state is the row-sum inequality (3) below. The certified constant .57069
   leaves .0000036 for all neighbors at q = .483, .00666 at q = 1/2, and .13642 for q -> 1. One neighbor on one edge
-  already contributes at least .0202, and the 24 exterior faces of a cubic-lattice corner contribute .277 in the
-  model computed here. So q = .483 is not sufficient. A row constant of .300 (e <= .0515) would be, in that model.
+  already contributes at least .0202 (numerical), and the 24 exterior incidences of a cubic-lattice corner contribute .277 in
+  the model computed here. So q = .483 is not sufficient. A row constant of .300 (e <= .0515) would be, in that model.
 - With all temporal frames kept as variables, as in N40, no weights give an admissible influence bound at stride one.
   On the periodic lattice of side four the weighted row sum is at least .97666, against the required .57735
   (Proposition 5).
-- A constant q < 1 at stride one cannot hold for all large beta on a fixed large box (Proposition 4). At the single
+- No fixed q < 1 at stride one holds for all large beta on all boxes. For q = 1/2 a box with 26 sites per side is a
+  counterexample at all sufficiently large beta (Proposition 4). At the single
   coupling 2.3898 I found no counterexample to the volume-uniform comparison. It would imply a lattice gap of
   at least .3639 uniformly in the volume (Proposition 3), which is an open statement.
 
@@ -33,15 +34,17 @@ The proof needs less than it states. The kernel floor of N38d is not needed, and
 - The theorem of N38ja: **conjectured** in the sense of the plan's README, since it is a new natural-language proof.
   This note supplies the cross-family review of the proof. The cover arithmetic was replayed by another family before.
 - "Exact" below: recomputed in integer or rational arithmetic by the program of this review.
-- "Numerical": double precision or Monte Carlo, without directed rounding. No statement of the audit rests on it.
+- "Numerical": double precision or Monte Carlo, without directed rounding. In the audit this applies to the Gram matrix, the
+  spin tail and the mean bound, where I reproduced directed values of N38h and N39d and did not replace them.
 - Propositions 1 to 5 and inequality (3): **conjectured**, not reviewed.
 
 ## Evidence
 
 Registration, outputs and commands are in `ledger/evidence/YM-N38jar-opus/`. The programs are
 `Rust/exact-transfer/examples/ym_n38jar_opus_audit.rs` and `ym_n38jar_opus_gluing.rs`. Each run was registered first
-(a25799a5c, 9bec677e7, 695873dd2), except gluing run 3, which repeats run 1 with one more printed line. Audit run 1 reported one failure. It came from my check, which compared two
-different valid tail bounds, and the corrected runs 2 and 3 pass all lines.
+(a25799a5c, 9bec677e7, 695873dd2), except gluing run 3, which repeats run 1 with one more printed line. Audit run 1
+reported one failure. It came from my check, which compared two different valid tail bounds. The corrected runs 2 and 3
+pass all lines.
 
 ### 1. The proof, step by step
 
@@ -146,7 +149,7 @@ temporal twist that the pin absorbs. By Laplace's method the scaled path law con
 eigenvalue l of the curl operator, with 2 cosh w - 2 = l. Constant rotations are integrated at each slab, so the lowest physical
 functions are color singlets of degree two. Their stationary K_1 eigenvalue is exp(-4w). The comparison requires
 l >= q^(1/4) + q^(-1/4) - 2 = .030104 at q = 1/2 and .033192 at q = .483. The least eigenvalue on a box with n sites per side is
-4(1 - cos(pi/n)), which is .029165 at n = 26. Truncating the test function to a bounded one preserves the strict violation. In
+4(1 - cos(pi/n)), which is .029165 at n = 26. For another q < 1 the same proof applies once n is large enough. Truncating the test function to a bounded one preserves the strict violation. In
 the Gaussian limit at n = 26 the first violations with the terminal in the middle of the period occur at period 28 for q = 1/2 and period 20 for q = .483.
 
 The corner has least curl eigenvalue 2 and exp(-4w) = .0052 in the same limit. The corner value therefore carries no information about the
@@ -172,14 +175,15 @@ blocks with k <= 18. For L -> infinity the bound tends to one for every k when b
 of N40 therefore needs a larger stride, or frames that are averaged over the slices and not fixed uniformly. This excludes a method. The order of
 the frames is not a physical long-range order, since constant rotations that fix a flat slice act trivially on its observables.
 
-**The row-sum inequality.** Represent the slice by its corner chords, modulo the residual gauge group, and let H_cc' bound the change in total variation
-of the terminal chords of corner c when the ancestor is changed in corner c' only. As in N40, section 4, the oscillation argument gives (1) if, in both
-time directions and for every corner c,
+**The row-sum inequality.** Represent the slice by its corner chords, modulo the residual gauge group. Change the ancestor in corner c' only, couple the two
+terminal laws, and let H_cc' bound the probability that the chords of corner c differ, for the same coupling at all c. As in N40, section 4, the oscillation
+argument gives (1) if, in both time directions and for every corner c,
 
     R_c + sum_{c' != c} H_cc' <= (q/(1+q))^(1/2),                                                (3)
 
-where R_c is the row diameter of corner c in the presence of its neighbors. This is the additional inequality. It is sufficient and not
-necessary. Any admissible H has H_cc' at least equal to the largest change it bounds, so computed influences test (3) from below. Two points separate R_c from the constant that N38ja certifies.
+where R_c = H_cc is the row diameter of corner c in the presence of its neighbors. This is the additional inequality. It is sufficient and not
+necessary. The total variation between the two laws of the chords of c alone is a lower bound for H_cc', so computed marginal influences test (3) from
+below. They do not prove it. Two points separate R_c from the constant that N38ja certifies.
 
 1. The neighbors change the weight of the shared links. In the two-corner graph of N40, with the common link fixed to one and r the product of the frames
    across it, the second corner enters only through a response W(r). For central ancestors W is a class function, and the link
@@ -194,21 +198,22 @@ Numerical values (total variation, lower bounds over 20 ancestors and five retur
 | Row distance on the isolated corner | .130 |
 | H for one neighbor on one radial edge | .0202 |
 | Row distance when both corners change | .140 |
-| Lattice corner with 24 exterior faces: influence of one face at a radial link, at a rim link | .0150, .0104 |
-| The same, sum over the 24 faces | .277 |
-| The same, all 24 faces changed together | .091 |
+| Lattice corner with 24 exterior plaquettes: influence of one at a radial link, at a rim link | .0150, .0104 |
+| The same, sum over the 24 plaquettes | .277 |
+| The same, all 24 plaquettes changed together | .091 |
 | The same, row distance when everything changes | .220 |
 
-The exterior faces are modeled as independent attached plaquettes with the incidences of the cubic lattice, two on each radial link and three on each rim
-link. In the lattice they share edges with each other.
+The exterior is modeled by independent attached plaquettes, two on each radial link and three on each rim link, as in the cubic lattice. This counts
+incidences. The lattice has 21 distinct exterior faces, because the three other faces of the cube each contain two rim links, and exterior faces share edges with
+each other.
 
-| Target q | Right side of (3) | Left for neighbors after .57069 | One neighbor / budget | 24 faces / budget |
+| Target q | Right side of (3) | Left for neighbors after .57069 | One neighbor / budget | 24 plaquettes / budget |
 |---|---:|---:|---:|---:|
 | .483 | .5706936 | .0000036 | 5600 | 77000 |
 | 1/2 | .57735 | .00666 | 3.0 | 42 |
 | q -> 1 | .70711 | .13642 | .15 | 2.0 |
 
-The value q = .483 is exactly what one isolated corner needs, so nothing remains for a second one. At q = 1/2 the 24-face sum would fit if R_c <= .300,
+The value q = .483 is exactly what one isolated corner needs, so nothing remains for a second one. At q = 1/2 the sum over 24 plaquettes would fit if R_c <= .300,
 which corresponds to e <= .0515. The numerical row values (.21 closed, .235 open from e = .035) meet this. **At this coupling the obstacle is the loose certificate and
 the missing treatment of the frames, not the size of the true influences.**
 
@@ -233,7 +238,7 @@ Suggested:
 
 - The interval arithmetic of the cover was not repeated. I read the source of the evaluator and checked the partition.
 - The numerical part of section 2 gives lower bounds for suprema in double precision. None is a certificate. The response of the second corner is truncated at
-  twice-spin two. The total influence on a lattice corner is computed in a model with independent exterior faces.
+  twice-spin two. The total influence on a lattice corner is computed in a model with independent exterior plaquettes.
 - (3) was not proved for any graph with a shared edge. The return arc introduces a second set of interface frames that has to be charged as well.
 - Proposition 5 does not exclude blocks that contain both frames and slice links, nor a comparison that averages over the slices.
 - No value of beta is given in Proposition 4. No statement is made about the volume-uniform comparison at beta = 2.3898 itself.
