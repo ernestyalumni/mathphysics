@@ -1110,6 +1110,19 @@ fn chart_polynomial(terms: &HashMap<[i32; 7], f64>, chart: usize) -> Vec<f64> {
     out
 }
 
+/// Sum of all absolute contributions to the chart coefficients: each group factor at (1,...,1)
+/// with all signs positive, so 1+r = 1+d for a group of d variables.
+fn absolute_sum(terms: &HashMap<[i32; 7], f64>) -> f64 {
+    terms
+        .iter()
+        .map(|(e, c)| {
+            let w = [e[0] + e[3] + e[4] + e[6], e[1] + e[3] + e[5] + e[6], e[2] + e[4] + e[5] + e[6]];
+            let radial: f64 = (0..3).map(|i| ((i + 2) as f64).powi(e[i] + 4 - w[i])).product();
+            c.abs() * radial * 4f64.powi(e[3] + e[4]) * 8f64.powi(e[5] + e[6])
+        })
+        .sum()
+}
+
 const STRIDES: [usize; 6] = [59049, 6561, 729, 81, 9, 1];
 
 fn power_to_bernstein(p: &mut [f64]) {
@@ -1249,14 +1262,26 @@ fn mode_cover(table: &Table, tight: bool, threads: usize) {
             power_to_bernstein(&mut p);
             cover(p, 1e-9 * sizes[chart], 0, 24)
         });
+        // A priori rounding bound: at most 2e5 rounded operations enter a coefficient, each relative
+        // 2^-53, and every intermediate is bounded by the same expression with absolute values.
+        let mut absolute: HashMap<[i32; 7], f64> = HashMap::new();
+        for (e, a) in &mean {
+            for (f, b) in &mean {
+                *absolute.entry(std::array::from_fn(|i| e[i] + f[i])).or_insert(0.0) += threshold * (a * b).abs();
+            }
+        }
+        for (e, c) in &table.0 {
+            *absolute.entry(*e).or_insert(0.0) += (0..5).map(|k| (weights[k] * c[k + 1]).abs()).sum::<f64>();
+        }
+        let rounding = 2e5 * 2f64.powi(-53) * absolute_sum(&absolute);
         let accepted = result.iter().flatten().count();
         let leaves: usize = result.iter().flatten().map(|r| r.0).sum();
         let depth = result.iter().flatten().map(|r| r.1).max().unwrap_or(0);
         let least = result.iter().flatten().map(|r| r.2).fold(f64::MAX, f64::min);
         println!(
-            "{name}: roots accepted {accepted}/128 leaves {leaves} depth {depth} least coefficient {least:.3e} tolerance {:.1e} chart mismatch {mismatch:.1e}: {}",
+            "{name}: roots accepted {accepted}/128 leaves {leaves} depth {depth} least coefficient {least:.3e} rounding bound {rounding:.1e} tolerance {:.1e} chart mismatch {mismatch:.1e}: {}",
             1e-9 * sizes.iter().cloned().fold(0.0, f64::max),
-            if accepted == 128 { "PASS" } else { "FAIL" }
+            if accepted == 128 && least > rounding { "PASS" } else { "FAIL" }
         );
     }
 }

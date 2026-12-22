@@ -1,0 +1,3 @@
+u: roots accepted 128/128 leaves 128 depth 0 least coefficient 1.912e-2 rounding bound 3.3e-5 tolerance 2.7e-5 chart mismatch 6.6e-15: PASS
+ell: roots accepted 128/128 leaves 128 depth 0 least coefficient 8.649e-2 rounding bound 3.8e-5 tolerance 7.2e-5 chart mismatch 7.1e-15: PASS
+S: roots accepted 128/128 leaves 128 depth 0 least coefficient 4.384e-2 rounding bound 9.3e-5 tolerance 5.7e-5 chart mismatch 1.1e-14: PASS
