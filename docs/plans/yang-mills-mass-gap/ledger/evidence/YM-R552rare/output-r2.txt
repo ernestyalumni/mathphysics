@@ -1,0 +1,10 @@
+R2: chain with states 0,+,-,*; blocks {j,j+1}; patch {0,1,2}; pins -1 and 3
+z=0.01 p=1e-9 c=60 c'=0.5 e=0.001: g(good pins)=0.550116 g_worst=g(*,*)=0.086693 tau=1.705e-8
+   largest V_b/RHS over the 16 outer pairs: 0.686807  (must be <= 1)
+   largest V_b/(interior energies alone): 11.5349; 1/g_worst = 11.5349
+z=0.01 p=1e-11 c=60 c'=0.5 e=0.001: g(good pins)=0.550116 g_worst=g(*,*)=0.086693 tau=1.705e-10
+   largest V_b/RHS over the 16 outer pairs: 0.686979  (must be <= 1)
+   largest V_b/(interior energies alone): 11.5349; 1/g_worst = 11.5349
+z=0.003 p=1e-12 c=200 c'=0.2 e=0.0001: g(good pins)=0.509550 g_worst=g(*,*)=0.020715 tau=7.393e-11
+   largest V_b/RHS over the 16 outer pairs: 0.707530  (must be <= 1)
+   largest V_b/(interior energies alone): 48.2734; 1/g_worst = 48.2734

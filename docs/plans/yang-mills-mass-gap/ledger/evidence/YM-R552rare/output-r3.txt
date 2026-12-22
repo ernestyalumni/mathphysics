@@ -1,0 +1,18 @@
+R3: constants
+side 16: threshold 0.212832, N = 39440, N/|C| = 0.601807
+least good gate at zero bad probability: 0.244097
+g=0.3: admissible N tau < 0.0327 (tau < 8.29e-7); at N tau = 0.01 effective gate 0.2325, rate 0.0150
+g=0.4: admissible N tau < 0.1060 (tau < 2.69e-6); at N tau = 0.01 effective gate 0.2921, rate 0.0602
+g=0.5: admissible N tau < 0.1594 (tau < 4.04e-6); at N tau = 0.01 effective gate 0.3454, rate 0.1008
+g=0.6: admissible N tau < 0.1977 (tau < 5.01e-6); at N tau = 0.01 effective gate 0.3934, rate 0.1373
+g=0.8: admissible N tau < 0.2479 (tau < 6.29e-6); at N tau = 0.01 effective gate 0.4766, rate 0.2005
+g=0.9: admissible N tau < 0.2652 (tau < 6.72e-6); at N tau = 0.01 effective gate 0.5129, rate 0.2281
+g=1: admissible N tau < 0.2792 (tau < 7.08e-6); at N tau = 0.01 effective gate 0.5462, rate 0.2535
+half instanton of radius R = (r+1/2)/2: charge in the centered cube of side 3/2
+r=2: 0.32379; weak-coupling exponent (8 pi^2/g^2)(1 - 2 charge) = 27.83/g^2
+r=3: 0.14735; weak-coupling exponent (8 pi^2/g^2)(1 - 2 charge) = 55.69/g^2
+r=4: 0.07139; weak-coupling exponent (8 pi^2/g^2)(1 - 2 charge) = 67.68/g^2
+r=5: 0.03746; weak-coupling exponent (8 pi^2/g^2)(1 - 2 charge) = 73.04/g^2
+r=6: 0.02115; weak-coupling exponent (8 pi^2/g^2)(1 - 2 charge) = 75.62/g^2
+r=7: 0.01271; weak-coupling exponent (8 pi^2/g^2)(1 - 2 charge) = 76.95/g^2
+r=8: 0.00804; weak-coupling exponent (8 pi^2/g^2)(1 - 2 charge) = 77.69/g^2
