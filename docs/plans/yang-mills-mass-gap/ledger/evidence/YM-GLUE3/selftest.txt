@@ -1,0 +1,14 @@
+one-link transport: alpha, cost parallel, cost perpendicular (optimized), cost perpendicular (rotation), lower bounds Var(u.V), Var(u.e); largest defect of the identities
+  0.0 0.28294 0.28295 666.66610 | 0.25000 0.25000 | 5.2e-7
+  0.5 0.27501 0.27982 1.34153 | 0.24239 0.24744 | 4.7e-7
+  2.0 0.19160 0.24226 0.35979 | 0.16271 0.21656 | 2.9e-7
+  5.0 0.07078 0.15569 0.16570 | 0.05094 0.14387 | 1.1e-6
+  9.0 0.02978 0.09802 0.09958 | 0.01727 0.09317 | 6.3e-7
+ 15.0 0.01382 0.06207 0.06238 | 0.00642 0.06012 | 1.4e-6
+ 40.0 0.00316 0.02437 0.02438 | 0.00093 0.02407 | 5.4e-6
+alpha = 0: exact optimum 8/(9 pi) = 0.28294
+response: n=4, largest link difference 1.4e-15, largest tangent difference 1.3e-6 (rms length 3.086)
+gauge: mode 2 +200 sweeps: pure gauge 185.7734 -> 0.00001; field 1991.8358 -> 1959.4911; same field after a random gauge change 2272.6666 -> 1959.4911
+gauge: mode 1 +50 sweeps: pure gauge 185.7734 -> 0.00001; field 1991.8358 -> 1944.5474; same field after a random gauge change 2272.6666 -> 1944.5473
+gauge: mode 1 +200 sweeps: pure gauge 185.7734 -> 0.00001; field 1991.8358 -> 1944.5302; same field after a random gauge change 2272.6666 -> 1944.5302
+gauge: mode 1 +1000 sweeps: pure gauge 185.7734 -> 0.00001; field 1991.8358 -> 1944.5056; same field after a random gauge change 2272.6666 -> 1944.5056

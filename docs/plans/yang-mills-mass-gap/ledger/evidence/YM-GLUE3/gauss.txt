@@ -1,0 +1,8 @@
+# run gauss beta=100000000 n=2 pins=flat sides=[16, 16, 16, 16] beta_ext=100000000 |V|=32 T=64x96 C=64x64 sweeps=80 every=20 relax=2x mode 1 finish=300 seed=202 rotation=false
+summary gauss beta=100000000 n=2 exteriors=30 R_up 4.4286 +- 0.0000 median 4.4286 min 4.4286 max 4.4286 | R_lo 4.4286 +- 0.0000
+# run gauss beta=100000000 n=3 pins=flat sides=[16, 16, 16, 16] beta_ext=100000000 |V|=216 T=64x432 C=64x216 sweeps=80 every=20 relax=2x mode 1 finish=300 seed=203 rotation=false
+summary gauss beta=100000000 n=3 exteriors=30 R_up 5.4852 +- 0.0333 median 5.4961 min 5.1064 max 5.7876 | R_lo 5.2730 +- 0.0292
+# run gauss beta=100000000 n=4 pins=flat sides=[16, 16, 16, 16] beta_ext=100000000 |V|=768 T=64x1152 C=64x512 sweeps=80 every=20 relax=2x mode 1 finish=300 seed=204 rotation=false
+summary gauss beta=100000000 n=4 exteriors=30 R_up 5.7674 +- 0.0337 median 5.7660 min 5.4680 max 6.1072 | R_lo 5.1749 +- 0.0270
+# run gauss beta=100000000 n=6 pins=flat sides=[16, 16, 16, 16] beta_ext=100000000 |V|=4320 T=64x4320 C=64x1728 sweeps=80 every=20 relax=2x mode 1 finish=300 seed=206 rotation=false
+summary gauss beta=100000000 n=6 exteriors=30 R_up 5.4473 +- 0.0338 median 5.4703 min 5.0726 max 5.7161 | R_lo 4.3616 +- 0.0224
