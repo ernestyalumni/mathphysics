@@ -76,3 +76,8 @@ Two exteriors each: L = 3.67 and 2.36 (n = 4, 6; 2.2991), 4.39 and 2.80 (2.5115)
 Rows `L`: tag, beta, n, exterior, window, stratum, site of the link (box = [1,n]^4), direction 0 to 3, number of partners, mean half-trace of the plaquettes that contain l and a link of V, least |S_e|/6 over the partners e, U of this link alone (noisy), D_4,
 L, partner part of L; the last four are means over the three directions. Rows `S`: tag, beta, n, exterior, window, stratum, then `shell:N_s:Q_s` per link and direction. The seeds in `run.sh` with the exterior number reproduce every configuration.
 R of an exterior is (24 n^2 (n-1) mean_T + 8 n^3 mean_C)/|V|. Files: `log.txt` (one line per exterior), `gauss.txt`, `selftest.txt`, `reduction.txt`.
+
+## Correction 1 (before any data run)
+
+The first start of the group `controls` was stopped after the cells gauss and zero: in `run.sh` the defaults preceded the arguments of the cell, and the program takes the first occurrence of a key, so the cell-specific windows, depths and numbers
+of histories would have been ignored. The order is reversed; nothing else is changed. The table and the log of the stopped start were deleted; it contained only the cell beta = 0 (all zeros).

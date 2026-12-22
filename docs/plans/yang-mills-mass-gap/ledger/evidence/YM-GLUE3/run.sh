@@ -3,7 +3,8 @@
 # One process at a time on the device chosen by CUDA_VISIBLE_DEVICES, nice 19. Parameters fixed before the run.
 # Resume after an interruption: remove the incomplete cell from table.tsv (column 2 to 4), or restart it with first=<exteriors done>.
 B=$1; O=$2; shift 2; [ $# = 0 ] && set -- controls main low deconfined slab depth
-avg() { nice -n 19 "$B" avg out="$O/table.tsv" histories=4 endpoints=64 depth=16 windows=8,16 "$@" 2>&1 | tee -a "$O/log.txt" | grep summary; }
+# the first occurrence of a key counts, so the arguments of a cell precede the defaults
+avg() { nice -n 19 "$B" avg out="$O/table.tsv" "$@" histories=4 endpoints=64 depth=16 windows=8,16 2>&1 | tee -a "$O/log.txt" | grep summary; }
 for g in "$@"; do case $g in
 controls)
   { nice -n 19 "$B" transport; nice -n 19 "$B" response; } > "$O/selftest.txt" 2>&1
