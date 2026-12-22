@@ -1,0 +1,8 @@
+L=4 start flat sweeps 12000 m2 = 0.50141(0.00096)  L^3 m2 = 32.09
+L=4 start random sweeps 12000 m2 = 0.50280(0.00107)  L^3 m2 = 32.18
+L=6 start flat sweeps 12000 m2 = 0.46289(0.00049)  L^3 m2 = 99.98
+L=6 start random sweeps 12000 m2 = 0.46059(0.00076)  L^3 m2 = 99.49
+L=8 start flat sweeps 11718 m2 = 0.44092(0.00063)  L^3 m2 = 225.75
+L=8 start random sweeps 11718 m2 = 0.44110(0.00074)  L^3 m2 = 225.84
+L=12 start flat sweeps 3472 m2 = 0.42137(0.00122)  L^3 m2 = 728.13
+L=12 start random sweeps 3472 m2 = 0.42157(0.00096)  L^3 m2 = 728.47

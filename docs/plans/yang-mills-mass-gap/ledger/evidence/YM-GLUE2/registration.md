@@ -38,3 +38,14 @@ are not single (contain a second link of B), plus one if exactly one other singl
    thresholds .1310308, .36659 and the numbers (6)-(8) of Minier, for comparison.
 
 Runs 1, 2 support proofs. Runs 3 to 6 are checks or numerical evidence and support no exclusion. Each run is meant to take less than about one minute on one thread at nice 19.
+
+## Addendum A, written after runs 1 to 6 and before run 7
+
+7. `row`: numerical. Row diameter of the terminal slice with the links outside the block fixed and all frames integrated (periodic slice of side 4, one-step return).
+   Blocks: single link, corner, two-corner. S = {the link}, the three links of the corner at e1, the five links of the two-corner at 0.
+   Exterior links +1 or -1, ancestor and pin equal to the exterior there. Two ancestors: +1 and -1 on S (+1 on the other block links).
+   Variants: pin +1 on S or the quaternion i on S; lateral single staples at S all +1, all -1, or of alternating sign.
+   t = sum over S of the real parts. The lower bound of the diameter is (E sgn t at the first ancestor - E sgn t at the second)/2.
+   Reading: the bound .57735 (q = 1/2) or .70711 (any q < 1) fails numerically for a block if some variant exceeds it by five standard errors.
+   Prediction: single link between .5 and .75; corner and two-corner above .70711.
+   With fixed frames the statement is proved (rho_0 > .77) and does not use this run.

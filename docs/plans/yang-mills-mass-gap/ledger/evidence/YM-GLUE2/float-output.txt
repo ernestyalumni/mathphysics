@@ -1,0 +1,24 @@
+rho_0..rho_5: [0.771191, 0.72534, 0.646019, 0.578723, 0.526495, 0.485466]
+A(beta) = 0.492086, beta/4 = 0.597450
+thresholds in beta: 18 rho_0 = 1 at 0.13103077 (published .1310308); 12 rho_0 = 1 at 0.196793; 12 rho_2 = 1 at 0.197556
+  rho_1 = 1/2 at 1.3442; rho_5 = 4/7 at 3.4099; rho_0 = 1/sqrt 2 at 2.0627
+  published zero-field threshold of 2.5 k (1 + A(k)) = 1: 0.366590; value at beta: 8.914
+Minier (6) 4.32628550 (7) 1.07496461 (8) 0.084086
+one face, mean of tau: no field 0.4921; fields 5 beta on each link, sign + 0.7373, - -0.2993; 3 beta: 0.6615, 0.0608
+  one staple flipped on link 1 (its other four cancel, the other links at 5 beta): 0.6363 to 0.1961
+Prop 5: sum 0.197526042 (1517/7680 = 0.197526042), m2 0.6693848, alpha 0.9766577, largest k 18.107
+q 0.5000 stride 1: gap >= 0.34657 per lattice unit, curl eigenvalue >= 0.030104, first failing side 26
+q 0.5000 stride 2: gap >= 0.17329 per lattice unit, curl eigenvalue >= 0.007512, first failing side 52
+q 0.5000 stride 4: gap >= 0.08664 per lattice unit, curl eigenvalue >= 0.001877, first failing side 103
+  abelian first side 13; n = 26 Gaussian bridge: first failing period Some(28), with central terminal Some(28)
+q 0.4830 stride 1: gap >= 0.36388 per lattice unit, curl eigenvalue >= 0.033193, first failing side 25
+q 0.4830 stride 2: gap >= 0.18194 per lattice unit, curl eigenvalue >= 0.008281, first failing side 49
+q 0.4830 stride 4: gap >= 0.09097 per lattice unit, curl eigenvalue >= 0.002069, first failing side 98
+  abelian first side 13; n = 26 Gaussian bridge: first failing period Some(20), with central terminal Some(20)
+q 0.4900 stride 1: gap >= 0.35667 per lattice unit, curl eigenvalue >= 0.031889, first failing side 25
+q 0.4900 stride 2: gap >= 0.17834 per lattice unit, curl eigenvalue >= 0.007956, first failing side 50
+q 0.4900 stride 4: gap >= 0.08917 per lattice unit, curl eigenvalue >= 0.001988, first failing side 100
+  abelian first side 13; n = 26 Gaussian bridge: first failing period Some(22), with central terminal Some(22)
+bridged corners: (1.025749)^n - 1 > 0.1250 first at n = 5
+bridged corners: (1.025749)^n - 1 > 0.2083 first at n = 8
+one face: row distance 0.0703, affinity 0.99609; bridged faces with 1 - affinity^n > 3^(-1/2): n = 220, > 2^(-1/2): n = 314

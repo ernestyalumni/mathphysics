@@ -1,0 +1,8 @@
+[pass] rho_0 lower end 0.771191104 > 77/100
+[pass] rho_0^2 lower end 0.594735719 > 1/2
+[pass] rho_1 lower end 0.725339976 > 18/25
+[pass] rho_2 lower end 0.646018779 > 16/25
+[pass] rho_3 lower end 0.578722686 > 57/100
+[pass] rho_4 lower end 0.526494741 > 13/25
+[pass] rho_5 lower end 0.485466194 > 12/25
+[pass] sigma(2,2) lower end 0.923050344 > 23/25

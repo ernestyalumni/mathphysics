@@ -1,0 +1,28 @@
+block | d | links | exterior faces | single | good (single faces) | sum/links | good (any face) | sum/links
+single link | 3 | 1 | 4 | 4 | 12 | 7.7522 excluded | 12 | 7.7522 excluded
+single link | 4 | 1 | 6 | 6 | 18 | 13.8814 excluded | 18 | 13.8814 excluded
+corner | 3 | 9 | 21 | 18 | 39 | 2.1037 excluded | 39 | 2.1037 excluded
+corner | 4 | 9 | 39 | 36 | 71 | 5.0964 excluded | 71 | 5.0964 excluded
+two-corner | 3 | 17 | 34 | 24 | 44 | 1.2565 excluded | 44 | 1.2565 excluded
+two-corner | 4 | 17 | 68 | 58 | 102 | 3.6276 excluded | 102 | 3.6276 excluded
+cube 2^3 in a slice | 3 | 12 | 24 | 24 | 48 | 1.9419 excluded | 48 | 1.9419 excluded
+cube 2^3 in a slice | 4 | 12 | 48 | 48 | 88 | 4.7375 excluded | 88 | 4.7375 excluded
+cube 3^3 in a slice | 3 | 54 | 72 | 72 | 126 | 1.1328 excluded | 126 | 1.1328 excluded
+cube 3^3 in a slice | 4 | 54 | 180 | 180 | 288 | 3.2916 excluded | 288 | 3.2916 excluded
+cube 4^3 in a slice | 3 | 144 | 144 | 144 | 240 | 0.8091 | 240 | 0.8091
+cube 4^3 in a slice | 4 | 144 | 432 | 432 | 656 | 2.7103 excluded | 656 | 2.7103 excluded
+cube 5^3 in a slice | 3 | 300 | 240 | 240 | 390 | 0.6311 | 390 | 0.6311
+cube 5^3 in a slice | 4 | 300 | 840 | 840 | 1240 | 2.3925 excluded | 1240 | 2.3925 excluded
+cube 6^3 in a slice | 3 | 540 | 360 | 360 | 576 | 0.5178 | 576 | 0.5178
+cube 6^3 in a slice | 4 | 540 | 1440 | 1440 | 2088 | 2.1915 excluded | 2088 | 2.1915 excluded
+cube 2^4 | 4 | 32 | 96 | 96 | 160 | 2.8936 excluded | 160 | 2.8936 excluded
+cube 3^4 | 4 | 216 | 432 | 432 | 648 | 1.6084 excluded | 648 | 1.6084 excluded
+cube 4^4 | 4 | 768 | 1152 | 1152 | 1664 | 1.1179 excluded | 1664 | 1.1179 excluded
+cube 5^4 | 4 | 2000 | 2400 | 2400 | 3400 | 0.8596 | 3400 | 0.8596
+layer 2^3: slice links and frames | 4 | 20 | 72 | 60 | 116 | 3.3566 excluded | 128 | 3.7442 excluded
+layer 3^3: slice links and frames | 4 | 81 | 234 | 180 | 315 | 2.1044 excluded | 369 | 2.5032 excluded
+layer 4^3: slice links and frames | 4 | 208 | 528 | 384 | 640 | 1.6103 excluded | 784 | 2.0065 excluded
+layer 5^3: slice links and frames | 4 | 425 | 990 | 690 | 1115 | 1.3465 excluded | 1415 | 1.7389 excluded
+layer 6^3: slice links and frames | 4 | 756 | 1656 | 1116 | 1764 | 1.1826 excluded | 2304 | 1.5717 excluded
+whole slice, frames fixed: 2 rho_1 > 1.4507
+infinite layer (slice links and frames of one slab): 7 rho_5 / 4 > 0.8496

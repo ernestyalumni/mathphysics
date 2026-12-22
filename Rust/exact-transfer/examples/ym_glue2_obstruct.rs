@@ -6,6 +6,7 @@
 //!   pin     Monte Carlo test of the conjugation lemma on the corner (fixed exterior; frames integrated)
 //!   layer   relative-frame order between two flat slices (numerical)
 //!   bulk    8^4 averages of single-link quantities (numerical)
+//!   row     row diameter with fixed lateral links and integrated frames (numerical, addendum A)
 //!   float   double-precision recomputation of quoted numbers
 use num_bigint::BigInt;
 use num_rational::BigRational;
@@ -477,6 +478,109 @@ fn pin() {
     }
 }
 
+/// Mean of sgn(sum over `star` of the real parts) for the terminal slice with fixed exterior, ancestor `x`, pin `bb`, frames integrated.
+fn slice_sign(b: &BTreeSet<Link>, star: &[Link], pinned: &BTreeMap<Link, H>, x: &[[H; 3]], bb: &[[H; 3]], rng: &mut Rng, sweeps: usize) -> (f64, f64) {
+    let id = |s: [i32; 4]| (s[0].rem_euclid(4) + 4 * s[1].rem_euclid(4) + 16 * s[2].rem_euclid(4)) as usize;
+    let mut y = vec![[ONE; 3]; 64];
+    for (l, v) in pinned {
+        y[id(l.0)][l.1] = *v;
+    }
+    let mut fr = vec![[ONE; 2]; 64];
+    let anc = [x, bb];
+    let bins = 40;
+    let mut acc = vec![0.0; bins];
+    let scale = |f: H| [f[0] * BETA, f[1] * BETA, f[2] * BETA, f[3] * BETA];
+    for sw in 0..sweeps + sweeps / 10 {
+        for s in 0..64usize {
+            let p = [(s % 4) as i32, ((s / 4) % 4) as i32, (s / 16) as i32, 0];
+            for c in 0..2 {
+                let mut f = [0.0; 4];
+                for m in 0..3 {
+                    let (up, dn) = (id(shift(p, m, 1)), id(shift(p, m, -1)));
+                    f = add(f, mul(anc[c][s][m], mul(fr[up][c], inv(y[s][m]))));
+                    f = add(f, mul(inv(anc[c][dn][m]), mul(fr[dn][c], y[dn][m])));
+                }
+                fr[s][c] = rng.vmf(scale(f));
+            }
+        }
+        for l in b {
+            let mut f = [0.0; 4];
+            {
+                let g = |m: &Link| y[id(m.0)][m.1];
+                for p in faces_at(l, 3) {
+                    f = add(f, staple(&p, l, &g));
+                }
+            }
+            let (s, w) = (id(l.0), id(shift(l.0, l.1, 1)));
+            for c in 0..2 {
+                f = add(f, mul(inv(fr[s][c]), mul(anc[c][s][l.1], fr[w][c])));
+            }
+            y[s][l.1] = rng.vmf(scale(f));
+        }
+        if sw >= sweeps / 10 {
+            acc[(sw - sweeps / 10) * bins / sweeps] += star.iter().map(|l| y[id(l.0)][l.1][0]).sum::<f64>().signum();
+        }
+    }
+    let m: Vec<f64> = acc.iter().map(|a| a * bins as f64 / sweeps as f64).collect();
+    let e = m.iter().sum::<f64>() / bins as f64;
+    (e, (m.iter().map(|a| (a - e).powi(2)).sum::<f64>() / (bins * (bins - 1)) as f64).sqrt())
+}
+fn row() {
+    let id = |s: [i32; 4]| (s[0].rem_euclid(4) + 4 * s[1].rem_euclid(4) + 16 * s[2].rem_euclid(4)) as usize;
+    let one: BTreeSet<Link> = [([0; 4], 0)].into_iter().collect();
+    let c1 = corner([1, 1, 1]);
+    let c2: BTreeSet<Link> = c1.union(&corner([1, -1, -1])).cloned().collect();
+    let at = |b: &BTreeSet<Link>, v: [i32; 4]| b.iter().filter(|l| l.0 == v || shift(l.0, l.1, 1) == v).cloned().collect::<Vec<_>>();
+    let cases = [("single link", one.clone(), at(&one, [0; 4])), ("corner", c1.clone(), at(&c1, [1, 0, 0, 0])), ("two-corner", c2.clone(), at(&c2, [0; 4]))];
+    for (name, b, star) in &cases {
+        for lateral in ["+", "-", "+-"] {
+            // lateral single faces at the links of S, sign carried by a private link
+            let mut touch: BTreeSet<Face> = BTreeSet::new();
+            for l in b {
+                touch.extend(faces_at(l, 3));
+            }
+            let mut ext: BTreeMap<Link, usize> = BTreeMap::new();
+            for f in &touch {
+                for l in links_of(f) {
+                    if !b.contains(&l) {
+                        *ext.entry(l).or_default() += 1;
+                    }
+                }
+            }
+            let mut pinned: BTreeMap<Link, H> = ext.keys().map(|l| (*l, ONE)).collect();
+            for (j, l) in star.iter().enumerate() {
+                let singles: Vec<Face> = faces_at(l, 3).into_iter().filter(|f| links_of(f).iter().filter(|e| b.contains(*e)).count() == 1).collect();
+                for (n, f) in singles.iter().enumerate() {
+                    let minus = lateral == "-" || (lateral == "+-" && (if singles.len() == 1 { j } else { n }) % 2 == 1);
+                    if minus {
+                        let k = links_of(f).iter().find(|e| ext.get(*e) == Some(&1)).cloned().unwrap();
+                        pinned.insert(k, neg(ONE));
+                    }
+                }
+            }
+            for pin_i in [false, true] {
+                let mut base = vec![[ONE; 3]; 64];
+                for (l, v) in &pinned {
+                    base[id(l.0)][l.1] = *v;
+                }
+                let (mut x2, mut bb) = (base.clone(), base.clone());
+                for l in star {
+                    x2[id(l.0)][l.1] = neg(ONE);
+                    if pin_i {
+                        bb[id(l.0)][l.1] = [0.0, 1.0, 0.0, 0.0];
+                    }
+                }
+                let mut rng = Rng(4242);
+                let p = slice_sign(b, star, &pinned, &base, &bb, &mut rng, 8000);
+                let m = slice_sign(b, star, &pinned, &x2, &bb, &mut rng, 8000);
+                let (v, e) = ((p.0 - m.0) / 2.0, (p.1 * p.1 + m.1 * m.1).sqrt() / 2.0);
+                let tag = if v - 5.0 * e > 0.5f64.sqrt() { "above .70711" } else if v - 5.0 * e > 3f64.powf(-0.5) { "above .57735" } else { "" };
+                println!("{} |S|={} lateral {} pin {}: E sgn t {:.4}({:.4}), {:.4}({:.4}); diameter >= {:.4}({:.4}) {}", name, star.len(), lateral, if pin_i { "i" } else { "1" }, p.0, p.1, m.0, m.1, v, e, tag);
+            }
+        }
+    }
+}
+
 // ---------- numerical runs ----------
 fn layer() {
     for l in [4usize, 6, 8, 12] {
@@ -747,6 +851,7 @@ fn main() {
         Some("layer") => layer(),
         Some("bulk") => bulk(),
         Some("float") => float(),
-        _ => eprintln!("subcommand: exact | geom | pin | layer | bulk | float"),
+        Some("row") => row(),
+        _ => eprintln!("subcommand: exact | geom | pin | layer | bulk | float | row"),
     }
 }

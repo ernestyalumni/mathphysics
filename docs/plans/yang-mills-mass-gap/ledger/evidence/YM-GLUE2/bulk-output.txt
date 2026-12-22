@@ -1,0 +1,1 @@
+8^4 periodic, 500 sweeps: mean plaquette 0.6276, mean A(beta|c|)^2 0.7360, averaged row sum over 18 partners 3.139(0.010)
