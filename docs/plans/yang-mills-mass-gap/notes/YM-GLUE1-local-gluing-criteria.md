@@ -5,7 +5,7 @@ SU(2) Wilson action, weight exp(beta sum_p (1/2) tr U_p), beta = beta_t = beta_s
 
 ## Result
 
-**Negative at this coupling for every finite graph used so far.** A certificate on a finite region D says the same thing about every quotient of Z^4 into which
+**Negative at this coupling for every finite graph used so far** (in part a paper proof, in part with computed order as input; items 2 to 4). A certificate on a finite region D says the same thing about every quotient of Z^4 into which
 D embeds. At weak coupling, quotients with one short period have a broken center symmetry and no gap uniform in the volume. Hence no true
 finite inequality on such a D can imply a volume-uniform gap.
 
