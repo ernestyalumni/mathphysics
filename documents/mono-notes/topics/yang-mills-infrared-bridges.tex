@@ -2062,13 +2062,124 @@ The identical result in conditional variance
 notation is \(D_2\le(1+q)D_1\).
 The proof applies at \(\beta_t=\beta_s=11949/5000\),
 with all site gauge integrations and a single
-common output conjugation. The complete exact
-certificate and its paper implication have received
-independent same-family checks. Integrated
-cross-family mathematical review remains pending.
-Uniform comparison with arbitrary spatial lateral
-pins, spatial-block gluing on growing lattices,
-and the running physical stride remain open.
+common output conjugation. Two independent readings by
+another model family, notes YM-N41F11x and YM-N41F11y,
+found no error in the implication.
+
+\paragraph{What the comparison contains.}
+The proof bounds \(K_1\) and uses only \(K_2\succeq0\).
+At \(t=2\) the ancestor is the pin itself, so
+\(K_2=0\) on centered functions and the comparison
+is exactly \(K_1\preceq q/(1+q)\). The statement for
+every pin and time is thus a one-step contraction,
+\[
+ K_1\preceq\frac{e_{AB}}{(1-e_{AB})^2}\,I
+ \qquad\hbox{on centered functions.}
+\]
+
+\paragraph{A smaller constant.}
+Choose \(U_*=.0575\), \(L_*=.0965\) and
+\(\lambda=.16\) in the combined criterion. Its weights are
+\begin{align*}
+ 2(1+\lambda)+L_*&=2.4165,\\
+ 2(1+1/\lambda)U_*+L_*&=.93025,\\
+ \tfrac35L_*&=.0579 .
+\end{align*}
+The finite moments satisfy, for every ancestor,
+\[
+ M_K\ge.70,\qquad u_K\le.057,\qquad
+ \ell_K\le.094,\qquad S'_K\le.084,
+\]
+where \(S'\) uses the weights above. For the exact proof,
+split each chart into the sixteen coordinate orthants of
+its four signed variables. On a unit box a polynomial of
+degree eight with power coefficients \(p_j\) has
+Bernstein coefficients \(b_k\) with
+\[
+ \binom8k b_k=\sum_{j\le k}\binom{8-j}{k-j}p_j
+\]
+in each variable. These are integer sums. All of them
+are nonnegative on all 128 boxes, without subdivision
+(note YM-N41F12). The mean of the full row is therefore at least
+\(.70-m>.6995\), and the tail estimate with
+\(L=.6995\) gives
+\[
+ e_{AB}<\frac{.08681}{(1-.0575)^2}<.0978,
+ \qquad K_1\preceq .1201\,I,
+ \qquad q\ge.137 .
+\]
+The total variation between two rows is at most
+\(\sqrt{e_{AB}}/(1-e_{AB})<.347\).
+
+\paragraph{Why lateral pins need another argument.}
+A row criterion on a larger lattice cannot fix the
+neighboring links and take the worst case. If five of the
+six staples at a link cancel, the sixth, \(V\), acts alone,
+and the laws for \(V\) and \(-V\) are proportional to
+\(e^{\pm\beta\langle V,U\rangle}\). Their total variation is
+\[
+ \frac{\int_0^1\sqrt{1-t^2}\,\sinh(\beta t)\,dt}
+      {\int_0^1\sqrt{1-t^2}\,\cosh(\beta t)\,dt}
+ =.7712 \qquad(\beta=2.3898).
+\]
+Each of the eighteen neighboring links can produce this
+change, so the worst-case row sum exceeds \(13.8\). The same
+mechanism excludes worst-case sums for the corner and the
+two-corner block (note YM-GLUE2).
+
+\paragraph{Why a certificate on a thin graph cannot glue.}
+There is a second reason, which holds in every metric and
+for every constant. Let \(D\) be a finite set of links and
+let \(\Lambda=\mathbb Z^4/\Gamma\) be a quotient in which
+\(D\) and its exterior links embed. Each plaquette
+that meets \(D\) is the same in \(\Lambda\) and in
+\(\mathbb Z^4\). The conditional law of \(D\) is therefore
+the same, and every true inequality for this law holds
+in \(\Lambda\) as well. A theorem that derives a
+volume-uniform gap from the inequality alone would
+give that gap on \(\Lambda\).
+
+Take \(\Lambda=\mathbb Z_P\times\mathbb Z_L^2\times\mathbb Z_T\)
+with \(P\) fixed and \(L,T\) large. Let \(\phi(x)\) be half the trace
+of the straight loop through \(x\) around the side \(P\).
+It is gauge invariant. Multiplying by \(-1\) all links in the short direction
+that start in one layer preserves the Wilson weight and maps
+\(\phi\) to \(-\phi\), so \(\langle\phi\rangle=0\). If the
+transfer matrix along \(\mathbb Z_T\) had a gap \(m\)
+independent of \(L\), correlations of \(\phi\) would decay
+exponentially, and
+\[
+ \Big\langle\Big(\frac1{L^2T}\sum_x\phi(x)\Big)^2\Big\rangle
+ \longrightarrow0 .
+\]
+Above the critical coupling \(\beta_c(P)\) of the short side the
+limit is positive. The published values are approximately
+\[
+ \beta_c(2)=1.873,\quad \beta_c(3)=2.177,\quad
+ \beta_c(4)=2.299,\quad \beta_c(5)=2.373,\quad
+ \beta_c(6)=2.427 .
+\]
+At \(\beta=2.3898\) the sides \(P\le5\) are ordered; a Monte
+Carlo test in note YM-GLUE1 agrees. So no inequality on a region that
+fits into five sites, the six-face graph included, can
+imply a volume-uniform gap at this coupling. For
+single links the same note gives a proof on the quotient by
+\(e_1+e_2\), where the loop has two links and an infrared bound applies.
+
+A sufficient criterion exists for thick blocks. For a block
+\(V\) of links let \(R_V\) be the average influence of one exterior link on \(V\),
+measured by a Kantorovich distance modulo gauge transformations inside \(V\)
+and maximized over the other exterior links. If
+\(R_V<1\), the transfer gap is at least \(h^{-1}\log(1/R_V)\)
+in every volume, where \(h\) is the largest time
+separation between \(V\) and its exterior links. The block must have at
+least six sites in every direction here, and more as
+the lattice spacing decreases: its size is a physical length
+above the inverse deconfinement temperature. Whether \(R_V<1\) holds for any
+block at this coupling is open. Rare exterior values may
+prevent it, and then their probability has to enter.
+Volume-uniform comparison and the running physical
+stride remain open.
 
 \subsection{From a local conserved stress tensor to an infrared estimate}
 \label{ym:bridge-stress}
