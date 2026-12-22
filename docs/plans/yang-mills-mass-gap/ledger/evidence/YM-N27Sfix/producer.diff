@@ -1,0 +1,113 @@
+diff --git a/Rust/lattice-gauge/examples/dispersion_fit.rs b/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27Sfix/dispersion_fit_exact.rs
+index 1c91c12b8..3e2a1bb98 100644
+--- a/Rust/lattice-gauge/examples/dispersion_fit.rs
++++ b/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27Sfix/dispersion_fit_exact.rs
+@@ -57,6 +57,12 @@
+ //!       UP if every z >= 3, NOT_RESOLVED if every |z| < 3, MIXED otherwise
+ use std::io::BufRead;
+ 
++// YM-N27Sfix replay copy of `dispersion_fit.rs` (blob 1c91c12b8724e5dc658b804eef614ffbcb8bc2ba). The only changes: the
++// sums of the stream are exact integers (units 10^-28, `exact_centering.rs`) instead of binary64, and `matrices` and
++// `class_matrices` form each correlator element once, exactly, from those sums (the G0 centered numerator
++// n D a - b_i b_j before any division). Every other line is the original. See `producer.diff`.
++mod exact_centering;
++
+ const LEVELS: usize = 4;
+ /// Largest jackknife error of E_1 for which a class enters the E_1 sums with E_1.
+ const E1_MAX_ERROR: f64 = 0.1;
+@@ -76,10 +82,10 @@ struct Header {
+ #[derive(Clone)]
+ struct Bin {
+     n: usize,
+-    g: Vec<Vec<f64>>,
+-    p: Vec<Vec<f64>>,
+-    b: Vec<f64>,
+-    e: Vec<f64>,
++    g: Vec<Vec<i128>>,
++    p: Vec<Vec<i128>>,
++    b: Vec<i128>,
++    e: Vec<i128>,
+ }
+ 
+ fn read_file(path: &str) -> (Header, Vec<Bin>) {
+@@ -120,7 +126,7 @@ fn read_file(path: &str) -> (Header, Vec<Bin>) {
+             continue;
+         }
+         let (Ok(bin), Ok(class), Ok(n)) = (w[1].parse::<usize>(), w[2].parse::<usize>(), w[3].parse::<usize>()) else { continue };
+-        let vals: Vec<f64> = match w[4..].iter().map(|x| x.parse::<f64>()).collect() {
++        let vals: Vec<i128> = match w[4..].iter().map(|x| exact_centering::parse_checked(x)).collect() {
+             Ok(v) => v,
+             Err(_) => continue,
+         };
+@@ -168,14 +174,18 @@ fn add(into: &mut Bin, x: &Bin) {
+     }
+ }
+ 
+-/// Correlator matrices C[t][i][j] from mean A (and mean B when the vacuum is subtracted).
+-fn matrices(a: &[f64], b: Option<&[f64]>, tmax: usize) -> Vec<M4> {
++/// Correlator matrices C[t][i][j] from the exact sums A of n measurements (and the exact sums B when the vacuum is
++/// subtracted): each element is formed once, exactly, and rounded once to binary64 (YM-N27Sfix).
++fn matrices(a: &[i128], b: Option<&[i128]>, n: usize, tmax: usize) -> Vec<M4> {
+     let mut c = vec![[[0.0; LEVELS]; LEVELS]; tmax + 1];
+     let mut k = 0;
+     for i in 0..LEVELS {
+         for j in i..LEVELS {
+             for t in 0..=tmax {
+-                let x = a[k] - b.map(|b| b[i] * b[j]).unwrap_or(0.0);
++                let x = match b {
++                    Some(b) => exact_centering::centered_f64(a[k], n as u64, b[i], b[j]),
++                    None => exact_centering::mean_f64(a[k], n as u64),
++                };
+                 c[t][i][j] = x;
+                 c[t][j][i] = x;
+                 k += 1;
+@@ -367,32 +377,23 @@ fn load(bins_per: usize, list: &str) -> Pool {
+     Pool { h, bins, all, total }
+ }
+ 
+-/// Mean of a sum vector over all measurements, or with one jackknife bin (its sums, its count) left out.
+-fn pool_mean(total: usize, sum: &[f64], part: Option<(&[f64], usize)>) -> Vec<f64> {
+-    match part {
+-        None => sum.iter().map(|x| x / total as f64).collect(),
+-        Some((p, np)) => sum.iter().zip(p).map(|(x, y)| (x - y) / (total - np) as f64).collect(),
+-    }
+-}
+-
+-/// Correlator matrices of one class in the full sample (None) or with jackknife bin b left out.
+-fn class_matrices(pool: &Pool, sum: &dyn Fn(&Bin) -> &Vec<f64>, vacuum: bool, skip: Option<usize>) -> Vec<M4> {
++/// Correlator matrices of one class in the full sample (None) or with jackknife bin b left out. The sums are exact
++/// integers; the jackknife sample subtracts the bin's sums exactly (YM-N27Sfix).
++fn class_matrices(pool: &Pool, sum: &dyn Fn(&Bin) -> &Vec<i128>, vacuum: bool, skip: Option<usize>) -> Vec<M4> {
+     let (all, total) = (&pool.all, pool.total);
+     match skip {
+-        None => {
+-            let b_full = pool_mean(total, &all.b, None);
+-            matrices(&pool_mean(total, sum(all), None), if vacuum { Some(&b_full) } else { None }, pool.h.tmax)
+-        }
++        None => matrices(sum(all), if vacuum { Some(&all.b) } else { None }, total, pool.h.tmax),
+         Some(k) => {
+             let b = &pool.bins[k];
+-            let bj = pool_mean(total, &all.b, Some((&b.b, b.n)));
+-            matrices(&pool_mean(total, sum(all), Some((sum(b), b.n))), if vacuum { Some(&bj) } else { None }, pool.h.tmax)
++            let a: Vec<i128> = sum(all).iter().zip(sum(b)).map(|(x, y)| x - y).collect();
++            let bj: Vec<i128> = all.b.iter().zip(&b.b).map(|(x, y)| x - y).collect();
++            matrices(&a, if vacuum { Some(&bj) } else { None }, total - b.n, pool.h.tmax)
+         }
+     }
+ }
+ 
+ /// Variational analysis of one class (the rule stated at the top of the file).
+-fn analyse(pool: &Pool, sum: &dyn Fn(&Bin) -> &Vec<f64>, vacuum: bool) -> Class {
++fn analyse(pool: &Pool, sum: &dyn Fn(&Bin) -> &Vec<i128>, vacuum: bool) -> Class {
+     let full = class_matrices(pool, sum, vacuum, None);
+     let (v, one_level) = match variational_vector(&full[0], &full[1]) {
+         Some(v) => (v, false),
+@@ -729,7 +730,7 @@ mod n25 {
+     }
+ 
+     /// The sums of class c of channel G, P or E in a bin.
+-    fn channel<'a>(b: &'a Bin, name: &str, c: usize) -> &'a Vec<f64> {
++    fn channel<'a>(b: &'a Bin, name: &str, c: usize) -> &'a Vec<i128> {
+         match name {
+             "G" => &b.g[c],
+             "P" => &b.p[c],

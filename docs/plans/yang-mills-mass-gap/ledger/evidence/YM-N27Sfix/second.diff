@@ -1,0 +1,172 @@
+diff --git a/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27/second/reduce_independent.rs b/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27Sfix/reduce_independent_exact.rs
+index 1896e0698..6561bebe6 100644
+--- a/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27/second/reduce_independent.rs
++++ b/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27Sfix/reduce_independent_exact.rs
+@@ -14,6 +14,12 @@
+ //! YM-N25 behavior. Five or fewer arguments print the YM-N26 reduction and nothing more.
+ //! `selfcheck` and `synth` are local checks. They are not part of the production CLI.
+ 
++// YM-N27Sfix replay copy of `reduce_independent.rs` (blob 1896e06984aec30d018dd64038cb55d9f423fbb0). The only changes:
++// the sums of the stream are exact integers (units 10^-28, `exact_centering.rs`) instead of binary64, and
++// `sample_correlators` forms each correlator element once, exactly, from those sums (the G0 centered numerator
++// n D a - b_i b_j before any division). Every other line is the original. See `second.diff`.
++mod exact_centering;
++
+ use std::collections::{BTreeMap, HashMap};
+ use std::f64::consts::PI;
+ use std::fs::File;
+@@ -618,17 +624,17 @@ struct Schema {
+ 
+ struct Block {
+     count: f64,
+-    g: Vec<Vec<f64>>,
+-    p: Vec<Vec<f64>>,
+-    e: Vec<f64>,
+-    gb: [f64; 4],
++    g: Vec<Vec<i128>>,
++    p: Vec<Vec<i128>>,
++    e: Vec<i128>,
++    gb: [i128; 4],
+ }
+ 
+ struct PartialBin {
+-    g: Vec<Option<(f64, Vec<f64>)>>,
+-    p: Vec<Option<(f64, Vec<f64>)>>,
+-    e: Option<(f64, Vec<f64>)>,
+-    gb: Option<(f64, [f64; 4])>,
++    g: Vec<Option<(f64, Vec<i128>)>>,
++    p: Vec<Option<(f64, Vec<i128>)>>,
++    e: Option<(f64, Vec<i128>)>,
++    gb: Option<(f64, [i128; 4])>,
+     done: bool,
+     dead: bool,
+ }
+@@ -820,7 +826,7 @@ fn lock_classes(
+     Ok((keys, mult))
+ }
+ 
+-fn parse_data_line(line: &str) -> Option<(&'static str, usize, usize, f64, Vec<f64>)> {
++fn parse_data_line(line: &str) -> Option<(&'static str, usize, usize, f64, Vec<i128>)> {
+     let mut parts = line.split_whitespace();
+     let kind = match parts.next()? {
+         "G" => "G",
+@@ -837,10 +843,8 @@ fn parse_data_line(line: &str) -> Option<(&'static str, usize, usize, f64, Vec<f
+     }
+     let mut vals = Vec::new();
+     for tok in parts {
+-        let v: f64 = tok.parse().ok()?;
+-        if !v.is_finite() {
+-            return None;
+-        }
++        // exact integer of the token (units 10^-28); None where the original also ignored the line (not finite)
++        let v = exact_centering::parse_checked(tok).ok()?;
+         vals.push(v);
+     }
+     Some((kind, bin, class, count, vals))
+@@ -855,7 +859,7 @@ fn ingest_data(
+     bin: usize,
+     class: usize,
+     count: f64,
+-    vals: Vec<f64>,
++    vals: Vec<i128>,
+ ) {
+     let n_g = schema.g_mult.len();
+     let n_p = schema.p_mult.len();
+@@ -888,7 +892,7 @@ fn ingest_data(
+         }
+         "GB" => {
+             if class == 0 && vals.len() == 4 && entry.gb.is_none() {
+-                let mut gb = [0.0; 4];
++                let mut gb = [0i128; 4];
+                 for i in 0..4 {
+                     gb[i] = vals[i];
+                 }
+@@ -942,10 +946,10 @@ fn zero_block(schema: &Schema) -> Block {
+     let width = N_PAIRS * (schema.tmax + 1);
+     Block {
+         count: 0.0,
+-        g: vec![vec![0.0; width]; schema.g_mult.len()],
+-        p: vec![vec![0.0; width]; schema.p_mult.len()],
+-        e: vec![0.0; width],
+-        gb: [0.0; 4],
++        g: vec![vec![0i128; width]; schema.g_mult.len()],
++        p: vec![vec![0i128; width]; schema.p_mult.len()],
++        e: vec![0i128; width],
++        gb: [0i128; 4],
+     }
+ }
+ 
+@@ -983,11 +987,11 @@ fn schemas_match(a: &Schema, b: &Schema) -> bool {
+ 
+ /// Sample 0 is the full sample. Sample b+1 leaves out group b.
+ /// `None` means the sample has no counts (only possible for a single group).
+-fn sample_correlators(groups: &[Block], pick: impl Fn(&Block) -> &[f64], vac: bool, tmax: usize) -> Vec<Option<Vec<[[f64; 4]; 4]>>> {
++fn sample_correlators(groups: &[Block], pick: impl Fn(&Block) -> &[i128], vac: bool, tmax: usize) -> Vec<Option<Vec<[[f64; 4]; 4]>>> {
+     let width = N_PAIRS * (tmax + 1);
+-    let mut total_v = vec![0.0; width];
++    let mut total_v = vec![0i128; width];
+     let mut total_c = 0.0;
+-    let mut total_b = [0.0; 4];
++    let mut total_b = [0i128; 4];
+     for g in groups {
+         let v = pick(g);
+         for i in 0..width {
+@@ -1007,18 +1011,18 @@ fn sample_correlators(groups: &[Block], pick: impl Fn(&Block) -> &[f64], vac: bo
+         } else {
+             let b = s - 1;
+             let gv = pick(&groups[b]);
+-            let mut sv = vec![0.0; width];
++            let mut sv = vec![0i128; width];
+             for i in 0..width {
+                 sv[i] = total_v[i] - gv[i];
+             }
+             let sb = if vac {
+-                let mut bb = [0.0; 4];
++                let mut bb = [0i128; 4];
+                 for i in 0..4 {
+                     bb[i] = total_b[i] - groups[b].gb[i];
+                 }
+                 bb
+             } else {
+-                [0.0; 4]
++                [0i128; 4]
+             };
+             (sv, total_c - groups[b].count, sb)
+         };
+@@ -1026,8 +1030,9 @@ fn sample_correlators(groups: &[Block], pick: impl Fn(&Block) -> &[f64], vac: bo
+             out.push(None);
+             continue;
+         }
+-        let inv = 1.0 / sum_c;
+-        let bmean = [sum_b[0] * inv, sum_b[1] * inv, sum_b[2] * inv, sum_b[3] * inv];
++        // YM-N27Sfix: the count is an integer; each element is formed once, exactly, and rounded once
++        let count = sum_c as u64;
++        assert!(count as f64 == sum_c, "count is not an integer");
+         let nt = tmax + 1;
+         let mut cs = Vec::with_capacity(nt);
+         for t in 0..nt {
+@@ -1035,10 +1040,11 @@ fn sample_correlators(groups: &[Block], pick: impl Fn(&Block) -> &[f64], vac: bo
+             let mut p = 0;
+             for i in 0..4 {
+                 for j in i..4 {
+-                    let mut val = sum_v[p * nt + t] * inv;
+-                    if vac {
+-                        val -= bmean[i] * bmean[j];
+-                    }
++                    let val = if vac {
++                        exact_centering::centered_f64(sum_v[p * nt + t], count, sum_b[i], sum_b[j])
++                    } else {
++                        exact_centering::mean_f64(sum_v[p * nt + t], count)
++                    };
+                     c[i][j] = val;
+                     c[j][i] = val;
+                     p += 1;
+@@ -1053,7 +1059,7 @@ fn sample_correlators(groups: &[Block], pick: impl Fn(&Block) -> &[f64], vac: bo
+ 
+ fn fit_channel(
+     groups: &[Block],
+-    pick: impl Fn(&Block) -> &[f64],
++    pick: impl Fn(&Block) -> &[i128],
+     vac: bool,
+     tmax: usize,
+     kind: &'static str,
