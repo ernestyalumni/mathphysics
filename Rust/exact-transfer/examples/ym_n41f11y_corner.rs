@@ -106,9 +106,12 @@ fn bessel_ratios(beta: f64, count: usize) -> Vec<f64> {
 }
 
 /// D^n(q) in the orthonormal weight basis; index 0 is the highest weight.
+/// The fundamental matrix is q0 - i q.sigma, a homomorphism for `qmul`.
+/// (The first version used q0 + i q.sigma, which reverses products; the
+/// check `direct` found it.)
 fn wigner(n: usize, q: Quat) -> Vec<Cx> {
     let d = n + 1;
-    let (a, b) = (Cx(q[0], q[3]), Cx(q[2], q[1]));
+    let (a, b) = (Cx(q[0], -q[3]), Cx(-q[2], -q[1]));
     // Columns are images of z1^{n-k} z2^k / sqrt((n-k)! k!).
     let (u11, u12, u21, u22) = (a, b, Cx(-b.0, b.1), a.conj());
     let mut out = vec![ZERO; d * d];
