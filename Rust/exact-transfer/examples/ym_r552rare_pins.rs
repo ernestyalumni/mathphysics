@@ -1,11 +1,13 @@
 //! YM-R552rare: pinned block gates at rare pins in solvable one-dimensional chains.
 //! Registration: docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552rare/registration.md
-//! Standard library only. Usage: ym_r552rare_pins r1 | r2 | r3
+//! Standard library only. Usage: ym_r552rare_pins r1 | r1b | r2 | r2b | r3
 //! The runs test formulas on explicit models. They say nothing about a gauge theory.
 
 use std::f64::consts::PI;
 
 type Matrix = Vec<f64>; // square, row major
+
+const LOGARITHMIC_STEPS: usize = 12;
 
 fn multiply(left: &[f64], right: &[f64], size: usize) -> Matrix {
     let mut out = vec![0.0; size * size];
@@ -201,8 +203,28 @@ impl Chain {
             })
             .collect();
         let largest = log.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
-        let mut vector: Vec<f64> = log.drain(..).map(|l| (l - largest).exp()).collect();
-        for _ in 1..count {
+        log.iter_mut().for_each(|l| *l -= largest);
+        // The first steps from a high pin span hundreds of decades, so they use logarithms.
+        let start = LOGARITHMIC_STEPS.min(count);
+        let grid = &self.grid;
+        let site: Vec<f64> = grid.iter().map(|x| 0.5 * self.mesh * ((self.potential)(*x) - self.shift)).collect();
+        for _ in 1..start {
+            let mut next = vec![f64::NEG_INFINITY; size];
+            for i in 0..size {
+                let exponent = |j: usize| {
+                    let d = grid[i] - grid[j];
+                    log[j] - site[j] - d * d / (2.0 * self.mesh)
+                };
+                let top = (0..size).map(exponent).fold(f64::NEG_INFINITY, f64::max);
+                let sum: f64 = (0..size).map(|j| (exponent(j) - top).exp()).sum();
+                next[i] = top + sum.ln() - site[i];
+            }
+            let top = next.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+            next.iter_mut().for_each(|l| *l -= top);
+            log = next;
+        }
+        let mut vector: Vec<f64> = log.iter().map(|l| l.exp()).collect();
+        for _ in start..count {
             let mut next = vec![0.0; size];
             for i in 0..size {
                 next[i] = self.step[i * size..(i + 1) * size].iter().zip(&vector).map(|(a, b)| a * b).sum();
@@ -337,6 +359,80 @@ fn run_angles() {
                     best.0, 1.0 - best.0, best.1 - k, flat
                 );
             }
+        }
+    }
+}
+
+
+/// Addendum 1: descent from high pins (A, A2) and the two-state test at balanced pins (C).
+fn run_extra() {
+    println!("R1b (a): descent from high pins");
+    let quartic: fn(f64) -> f64 = |x| x.powi(4);
+    let double_well: fn(f64) -> f64 = |x| (x * x - 2.0).powi(2);
+    let wells: fn(f64) -> f64 = |x| x.abs() * (2.0 - (2.0 * PI * x).cos());
+    for (name, potential) in [("A", quartic), ("A2", double_well)] {
+        for (inverse_mesh, spacing) in [(64usize, 0.05), (128, 0.035)] {
+            let mesh = 1.0 / inverse_mesh as f64;
+            let chain = Chain::new(-4.0, 32.0, spacing, mesh, potential);
+            for l in [1usize, 2, 3] {
+                let (count, gap) = (l * inverse_mesh, l * inverse_mesh / 2);
+                let middle = power(&chain.step, gap, chain.grid.len());
+                let values: Vec<f64> = [0.0, 5.0, 10.0, 20.0, 40.0]
+                    .iter()
+                    .map(|y| chain.angle(&middle, (*y, *y), count))
+                    .collect();
+                println!(
+                    "{name} 1/a={inverse_mesh} l={l}: y=0:{:.6} 5:{:.6} 10:{:.6} 20:{:.6} 40:{:.6}; decrement ratio (10->20)/(5->10) = {:.3}",
+                    values[0], values[1], values[2], values[3], values[4],
+                    (values[2] - values[3]) / (values[1] - values[2])
+                );
+            }
+        }
+    }
+    println!("R1b (b): model C, indicator w of phi(5l/4) > k+1/2 at the balanced pin");
+    let inverse_mesh = 128usize;
+    let mesh = 1.0 / inverse_mesh as f64;
+    for k in [16.0f64, 36.0, 64.0, 100.0] {
+        let chain = Chain::new(k - 5.0, k + 4.0, 0.03, mesh, wells);
+        let size = chain.grid.len();
+        for l in [1usize, 2, 3] {
+            let count = l * inverse_mesh;
+            let quarter = power(&chain.step, count / 4, size);
+            let above = |i: usize| chain.grid[i] > k + 0.5;
+            // returns P(w), and the summed conditional variances of w in the two blocks
+            let evaluate = |y: f64| -> (f64, f64) {
+                let end = chain.from_pin(y, count);
+                let to_center = |v: &[f64]| -> Vec<f64> {
+                    (0..size).map(|i| quarter[i * size..(i + 1) * size].iter().zip(v).map(|(a, b)| a * b).sum()).collect()
+                };
+                let side = to_center(&end); // weight of one side, seen from the center
+                let total: f64 = side.iter().map(|x| x * x).sum();
+                let up: f64 = (0..size).filter(|i| above(*i)).map(|i| side[i] * side[i]).sum::<f64>() / total;
+                // block 0 is redrawn given phi(3l/2): P(w | phi(3l/2) = x) from the other side
+                let mut energy = 0.0;
+                for x in 0..size {
+                    let row = &quarter[x * size..(x + 1) * size];
+                    let all: f64 = row.iter().zip(&side).map(|(a, b)| a * b).sum();
+                    if all <= 0.0 {
+                        continue;
+                    }
+                    let high: f64 = (0..size).filter(|i| above(*i)).map(|i| row[i] * side[i]).sum::<f64>() / all;
+                    energy += end[x] * all / total * high * (1.0 - high);
+                }
+                (up, 2.0 * energy)
+            };
+            let (mut low, mut high) = (k + 0.3, k + 0.9);
+            for _ in 0..40 {
+                let mid = 0.5 * (low + high);
+                if evaluate(mid).0 < 0.5 {
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+            }
+            let pin = 0.5 * (low + high);
+            let (up, energy) = evaluate(pin);
+            println!("k={k} l={l}: pin k+{:.4}, P(w)={up:.4}, energy/variance = {:.3e}", pin - k, energy / (up * (1.0 - up)));
         }
     }
 }
@@ -479,9 +575,9 @@ fn largest_quotient(upper: &[f64], lower: &[f64], size: usize) -> f64 {
     quotient
 }
 
-fn run_finite() {
+fn run_finite(cases: &[(f64, f64, f64, f64, f64)]) {
     println!("R2: chain with states 0,+,-,*; blocks {{j,j+1}}; patch {{0,1,2}}; pins -1 and 3");
-    for (z, p, c, c_flip, e) in [(0.01, 1e-9, 60.0, 0.5, 1e-3), (0.01, 1e-11, 60.0, 0.5, 1e-3), (0.003, 1e-12, 200.0, 0.2, 1e-4)] {
+    for &(z, p, c, c_flip, e) in cases {
         let chain = Finite::new(z, p, 1.0, c, c_flip, 1.0, e);
         let mut good: f64 = 1.0;
         for left in 0..STATES {
@@ -637,8 +733,10 @@ fn run_constants() {
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("r1") => run_angles(),
-        Some("r2") => run_finite(),
+        Some("r1b") => run_extra(),
+        Some("r2") => run_finite(&[(0.01, 1e-9, 60.0, 0.5, 1e-3), (0.01, 1e-11, 60.0, 0.5, 1e-3), (0.003, 1e-12, 200.0, 0.2, 1e-4)]),
+        Some("r2b") => run_finite(&[(0.01, 3e-4, 60.0, 0.5, 1e-3), (0.01, 1e-3, 60.0, 0.5, 1e-3), (0.01, 4e-3, 60.0, 0.5, 1e-3), (0.003, 1e-3, 200.0, 0.2, 1e-4)]),
         Some("r3") => run_constants(),
-        _ => eprintln!("usage: ym_r552rare_pins r1 | r2 | r3"),
+        _ => eprintln!("usage: ym_r552rare_pins r1 | r1b | r2 | r2b | r3"),
     }
 }

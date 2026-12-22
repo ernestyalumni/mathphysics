@@ -43,3 +43,20 @@ A failure of 1 or 5 means an error in the program or in the proof, and stops the
 ## Resources
 
 Rust, standard library, one core, nice 19, address space at most 500000 KiB, no GPU, estimated under 20 minutes in total.
+
+## Addendum 1 (written after the first runs of R1, R2 and R3, before the runs it describes)
+
+Outcomes of the first runs (`output-r1.txt`, `output-r2.txt`, `output-r3.txt`):
+
+- Predictions 1, 3, 4, 5 and 6 held.
+- **Prediction 2 failed in its first half.** The change of rho(y,y) from y = 10 to y = 20 is 0.015 (A, l = 1) and 0.016 (A2, l = 2) at 1/a = 32, above the registered 0.01. The second half (supremum decreasing with l) held.
+- **Numerical failure.** At 1/a = 64 the entries with y = 20 are printed as 0.00000000. The first steps from a pin at V = 160000 underflow. These entries are void.
+- In model C at k = 100, rho is also large for pins at a well (y = k), where the second state has very small probability. There rho is carried by rare tests, which do not contribute to a weak defect, so rho alone is not the quantity that decides the defect.
+
+Process notes. R1 and R2 overlapped for one minute (two cores). R3 ran for a few seconds before the CPU claim was recorded. The session was then suspended for about 18 hours; the R2 and R3 outputs were re-recorded with the same binary afterwards. Before this addendum I read Codex's notes YM-R552rareq (605779ce3), YM-R552rareqb (6b3a15e5d) and YM-R552rareqc (dbcb8bf18), written during the pause.
+
+Changes: the vector from the pin is propagated with logarithms for its first twelve steps, so that no underflow occurs. New runs:
+
+- `r1b` (a): A and A2 at 1/a = 64 and 128 for y = 0, 5, 10, 20, 40. The classical descent time from y is about 1/(2^(1/2) y) for V = phi^4, so the approach should be of order 1/y. **Prediction 7:** at 1/a = 128, [rho(10) - rho(20)] / [rho(5) - rho(10)] lies in [0.4, 0.7] for A at every l, and all values for y >= 5 lie below the value at y = 0.
+- `r1b` (b): model C at the balanced pin, where the indicator w of {phi(5l/4) > k + 1/2} has probability 1/2: the sum of its two block energies divided by its variance. **Prediction 8:** this ratio is below 0.02 at k = 100 for l = 1, 2, 3, and decreases in k.
+- `r2b`: R2 with larger bad probability (p from 3e-4 to 4e-3, so tau up to about 0.1 if allowed by 1 - (1 + 1/s) 2 tau > 0). **Prediction 9:** the largest ratio stays at most 1 whenever the constants are defined.
