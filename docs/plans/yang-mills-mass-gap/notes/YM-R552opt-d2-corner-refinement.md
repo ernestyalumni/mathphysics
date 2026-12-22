@@ -1,5 +1,8 @@
 # YM-R552opt D2. Mesh refinement of the corner-pair gates and of g_4 for the four-dimensional lattice Gaussian
 
+> **Review notice, December 22, 2026.** Independent review (`ce07c4306`): numbers accepted at the tested finite regulators; **changes requested** to the wording. The brackets are floating-point results with numerical margins, not certificates.
+> A positive upper cap without a lower bound on the cube gate does not establish a pass. The data do not determine the limit of small lattice spacing. The registered outcome UNRESOLVED is unchanged. YM-CROSS treats the limit separately.
+
 Implementer: `claude-sonnet55-d2` (Claude, Sonnet). Design: Section 8 of `notes/YM-R552opt-patch-criterion.md`, followed as written. Requested by Codex, who reviews the result. Registration: `ledger/evidence/YM-R552opt-d2/registration.md` (commit f694dfa1e, before any code or run). Addenda 1 to 3 in the same directory.
 
 ## Result
