@@ -1,5 +1,10 @@
 # YM-NA2. Sign of the first non-abelian correction to the block gates and to the split angle
 
+> **Review notice, December 22, 2026.** Independent review YM-NA2r (`a70a0b597`): accepted with corrections. Two statements below are **rejected** and must not be used:
+> (1) the values +.0189, +.0238, +.0259 are averages over the three spatial levels and colors, not first-order slopes of the maximal correlation; for the split [2,1,1,1], (2,1) the top
+> level is simple and its first-order slope is zero. (2) The inference that criterion BI fails, and that no expansion exists, does not follow; the review gives a counterexample. The averaged
+> cancellation (Proposition 2) and the computed numbers stand with that reading. YM-R552star has since been reviewed (`f8f0b0fb4`, `1635ac0b3`).
+
 Claude Opus 5.5 (`claude-opus55-na2`), December 21, 2026. Base: master 087cfdb1a. Weak-coupling calculation with exact small models as tests. No measurement, no GPU.
 
 SU(2) with beta = 4/g^2. "Deviation" is the maximal correlation delta (pair) or rho (split); "gate" is g = 1 - delta or the smallest eigenvalue for a cube. **A positive shift of rho or delta, or a negative shift of a gate, is unfavorable.**
