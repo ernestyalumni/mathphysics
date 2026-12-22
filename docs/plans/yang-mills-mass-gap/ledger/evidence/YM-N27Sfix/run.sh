@@ -32,14 +32,25 @@ list() {
   printf '%s' "$out"
 }
 ofy() { local r=""; for s in $1; do r="$r o$s"; done; printf '%s' "$r"; }
+# order of the files of the pooled S2 reductions (the archived invocation is not recorded; floating-point sums depend on
+# it, the exact replay does not): orig-first, new-first (default: it reproduces the archive byte for byte), or ascending seed
+s2_files() {
+  local old new
+  old=$(ofy "$1"); new=$2
+  case "${S2_ORDER:-new-first}" in
+    orig-first) printf '%s %s' "$old" "$new" ;;
+    new-first) printf '%s %s' "$new" "$old" ;;
+    seed) local k s; for k in $(seq 1 28); do for s in $old $new; do [ "${s#o}" = "$k" ] && printf ' %s' "$s"; done; done ;;
+  esac
+}
 
 # pool name | point letter | n | t* list, G3 bound and t0 | seeds (o<N> original)
 pools() {
   echo "S1-d d 9 2,3|0|8/3 $new_d"
   echo "S1-e e 10 2,3|0| $new_e"
   echo "S1-e-t2345 e 10 2,3,4,5|0|10/3 $new_e"
-  echo "S2-d d 9 2,3|0|8/3 $(ofy "$old_d") $new_d"
-  echo "S2-e-t2345 e 10 2,3,4,5|0|10/3 $(ofy "$old_e") $new_e"
+  echo "S2-d d 9 2,3|0|8/3 $(s2_files "$old_d" "$new_d")"
+  echo "S2-e-t2345 e 10 2,3,4,5|0|10/3 $(s2_files "$old_e" "$new_e")"
   echo "S3-d-desktop d 9 2,3|0|8/3 5"
   echo "S3-d-laptop d 9 2,3|0|8/3 14 15"
   echo "S3-d-macmini d 9 2,3|0|8/3 21 22 23 24"

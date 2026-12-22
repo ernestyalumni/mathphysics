@@ -58,7 +58,7 @@
 use std::io::BufRead;
 
 // YM-N27Sfix replay copy of `dispersion_fit.rs` (blob 1c91c12b8724e5dc658b804eef614ffbcb8bc2ba). The only changes: the
-// sums of the stream are exact integers (units 10^-28, `exact_centering.rs`) instead of binary64, and `matrices` and
+// sums of the stream are exact integers (units 10^-31, `exact_centering.rs`) instead of binary64, and `matrices` and
 // `class_matrices` form each correlator element once, exactly, from those sums (the G0 centered numerator
 // n D a - b_i b_j before any division). Every other line is the original. See `producer.diff`.
 mod exact_centering;

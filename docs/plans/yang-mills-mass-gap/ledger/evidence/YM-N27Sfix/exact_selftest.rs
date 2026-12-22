@@ -55,22 +55,24 @@ fn big_arithmetic_matches_i128() {
 
 #[test]
 fn parse_examples_and_consistency() {
-    assert_eq!(parse_scaled("1.0000000000e0"), Some(10i128.pow(28)));
-    assert_eq!(parse_scaled("-6.3261404873e1"), Some(-632_614_048_730_000_000_000_000_000_000i128));
-    assert_eq!(parse_scaled("3.0000000000e-18"), Some(3 * 10i128.pow(10)));
-    assert_eq!(parse_scaled("1.2345678901e-18"), Some(12_345_678_901));
-    assert_eq!(parse_scaled("1.2345678901e-19"), None, "would need a 29th decimal");
+    assert_eq!(D_DIGITS, 31);
+    assert_eq!(parse_scaled("1.0000000000e0"), Some(10i128.pow(31)));
+    assert_eq!(parse_scaled("-6.3261404873e1"), Some(-63_261_404_873 * 10i128.pow(22)));
+    assert_eq!(parse_scaled("3.0000000000e-18"), Some(3 * 10i128.pow(13)));
+    assert_eq!(parse_scaled("1.2345678901e-21"), Some(12_345_678_901));
+    assert_eq!(parse_scaled("-4.6234678913e-19"), Some(-46_234_678_913 * 100));
+    assert_eq!(parse_scaled("1.2345678901e-22"), None, "would need a 32nd decimal");
     assert_eq!(parse_scaled("0.0000000000e0"), Some(0));
     assert_eq!(parse_scaled("abc"), None);
     assert_eq!(parse_scaled("1.2.3e0"), None);
     let mut rng = Rng(12345);
     for _ in 0..50000 {
         let digits: Vec<u8> = (0..11).map(|_| (rng.next() % 10) as u8).collect();
-        let exp = (rng.next() % 20) as i64 - 18;
+        let exp = (rng.next() % 23) as i64 - 21;
         let sign = if rng.next() & 1 == 0 { "" } else { "-" };
         let tok = format!("{sign}{}.{}e{exp}", digits[0], digits[1..].iter().map(|d| d.to_string()).collect::<String>());
         let mant: i128 = digits.iter().fold(0i128, |s, &d| s * 10 + d as i128);
-        let expected = (if sign == "-" { -mant } else { mant }) * 10i128.pow((exp - 10 + 28) as u32);
+        let expected = (if sign == "-" { -mant } else { mant }) * 10i128.pow((exp - 10 + D_DIGITS as i64) as u32);
         assert_eq!(parse_scaled(&tok), Some(expected), "{tok}");
         assert_eq!(parse_checked(&tok), Ok(expected));
     }
@@ -98,15 +100,15 @@ fn large_ratios_are_nearest() {
         let b1 = ((rng.next() as u128) << 36) as i128 * if rng.next() & 1 == 0 { 1 } else { -1 };
         let b2 = ((rng.next() as u128) << 36) as i128;
         let n = rng.next() % 200_000 + 1;
-        let num = Big::from_i128(a).mul(&Big::from_u128(n as u128).times_pow10(28)).sub(&Big::from_i128(b1).mul(&Big::from_i128(b2)));
+        let num = Big::from_i128(a).mul(&Big::from_u128(n as u128).times_pow10(D_DIGITS)).sub(&Big::from_i128(b1).mul(&Big::from_i128(b2)));
         if num.is_zero() {
             continue;
         }
-        let r = ratio_to_f64(&num, n * n, 56);
-        assert!(within_half_ulp(&num, n * n, 56, r), "centered {a} {b1} {b2} {n} -> {r:e}");
-        let r1 = ratio_to_f64(&Big::from_i128(a), n, 28);
+        let r = ratio_to_f64(&num, n * n, 2 * D_DIGITS);
+        assert!(within_half_ulp(&num, n * n, 2 * D_DIGITS, r), "centered {a} {b1} {b2} {n} -> {r:e}");
+        let r1 = ratio_to_f64(&Big::from_i128(a), n, D_DIGITS);
         if a != 0 {
-            assert!(within_half_ulp(&Big::from_i128(a), n, 28, r1), "mean {a} {n} -> {r1:e}");
+            assert!(within_half_ulp(&Big::from_i128(a), n, D_DIGITS, r1), "mean {a} {n} -> {r1:e}");
         }
         assert_eq!(centered_f64(a, n, b1, b2), r);
         assert_eq!(mean_f64(a, n), r1);
@@ -115,7 +117,7 @@ fn large_ratios_are_nearest() {
 
 #[test]
 fn exact_dyadic_cases() {
-    let d = 10i128.pow(28);
+    let d = 10i128.pow(D_DIGITS);
     assert_eq!(mean_f64(3 * d, 4), 0.75);
     assert_eq!(mean_f64(-3 * d, 4), -0.75);
     // every measurement x = 0.5 with vacuum y = 0.25: C = x - y^2 = 0.4375, exactly representable
@@ -130,9 +132,9 @@ fn exact_dyadic_cases() {
 }
 
 #[test]
-fn cancellation_example_differs_from_binary64_by_far_more_than_1e_8() {
+fn cancellation_example_is_exact() {
     // a near-cancelling pair: x = 1 + 3e-9 on average, vacuum y = 1 + 1e-9. The exact C is x - y^2 = 1 + 3e-9 - 1 - 2e-9 - 1e-18.
-    let d = 10i128.pow(28);
+    let d = 10i128.pow(D_DIGITS);
     let n = 600u64;
     let a = (n as i128) * (d + 3 * d / 1_000_000_000);
     let b = (n as i128) * (d + d / 1_000_000_000);

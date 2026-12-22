@@ -15,7 +15,7 @@
 //! `selfcheck` and `synth` are local checks. They are not part of the production CLI.
 
 // YM-N27Sfix replay copy of `reduce_independent.rs` (blob 1896e06984aec30d018dd64038cb55d9f423fbb0). The only changes:
-// the sums of the stream are exact integers (units 10^-28, `exact_centering.rs`) instead of binary64, and
+// the sums of the stream are exact integers (units 10^-31, `exact_centering.rs`) instead of binary64, and
 // `sample_correlators` forms each correlator element once, exactly, from those sums (the G0 centered numerator
 // n D a - b_i b_j before any division). Every other line is the original. See `second.diff`.
 mod exact_centering;

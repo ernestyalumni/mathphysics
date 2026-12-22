@@ -1,5 +1,5 @@
 diff --git a/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27/second/reduce_independent.rs b/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27Sfix/reduce_independent_exact.rs
-index 1896e0698..6561bebe6 100644
+index 1896e0698..4ba8d9302 100644
 --- a/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27/second/reduce_independent.rs
 +++ b/docs/plans/yang-mills-mass-gap/ledger/evidence/YM-N27Sfix/reduce_independent_exact.rs
 @@ -14,6 +14,12 @@
@@ -7,7 +7,7 @@ index 1896e0698..6561bebe6 100644
  //! `selfcheck` and `synth` are local checks. They are not part of the production CLI.
  
 +// YM-N27Sfix replay copy of `reduce_independent.rs` (blob 1896e06984aec30d018dd64038cb55d9f423fbb0). The only changes:
-+// the sums of the stream are exact integers (units 10^-28, `exact_centering.rs`) instead of binary64, and
++// the sums of the stream are exact integers (units 10^-31, `exact_centering.rs`) instead of binary64, and
 +// `sample_correlators` forms each correlator element once, exactly, from those sums (the G0 centered numerator
 +// n D a - b_i b_j before any division). Every other line is the original. See `second.diff`.
 +mod exact_centering;

@@ -1,10 +1,11 @@
 //! YM-N27Sfix: exact decimal sums and the exactly centered correlator, standard library only.
 //!
-//! The stream files print every sum with 11 significant digits and a decimal exponent of at least -18, so every
-//! printed number is an integer multiple of 10^-28. `parse_scaled` returns that integer. Sums of such integers are
-//! exact in `i128` (the largest sum is about 10^33). A mean is `a / (n D)` and the G0 centered matrix element is
+//! The stream files print every sum with 11 significant digits and a decimal exponent of at least -21 (addendum A1 of
+//! the registration; the first version assumed -18), so every printed number is an integer multiple of 10^-31.
+//! `parse_scaled` returns that integer. Sums of such integers are exact in `i128` (the largest sum is below 10^36).
+//! A mean is `a / (n D)` and the G0 centered matrix element is
 //!
-//!     C = (n D a - b_i b_j) / (n D)^2,    D = 10^28,
+//!     C = (n D a - b_i b_j) / (n D)^2,    D = 10^31,
 //!
 //! the exact numerator `n D a - b_i b_j` formed in big-integer arithmetic before any division. `ratio_to_f64` turns a
 //! big integer over `den * 10^pow10` into the nearest binary64 value through a decimal expansion with a sticky digit
@@ -17,7 +18,7 @@
 
 use std::cmp::Ordering;
 
-pub const D_DIGITS: u32 = 28;
+pub const D_DIGITS: u32 = 31;
 
 /// Signed big integer: sign and magnitude in 32-bit limbs, least significant first, no leading zero limbs.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -254,8 +255,8 @@ pub fn centered_f64(a: i128, n: u64, bi: i128, bj: i128) -> f64 {
     ratio_to_f64(&numerator, n * n, 2 * D_DIGITS)
 }
 
-/// A stream token such as `-6.3261404873e1` as the integer `value * 10^28`; `None` if it is malformed, has more than
-/// 28 decimals after the shift, or does not fit.
+/// A stream token such as `-6.3261404873e1` as the integer `value * 10^31`; `None` if it is malformed, needs more than
+/// 31 decimals, or does not fit.
 pub fn parse_scaled(tok: &str) -> Option<i128> {
     let b = tok.as_bytes();
     let mut i = 0;
@@ -328,7 +329,7 @@ pub fn parse_checked(tok: &str) -> Result<i128, ()> {
         return Err(());
     }
     let x = parse_scaled(tok).unwrap_or_else(|| panic!("exact parse fails for a token that parses as binary64: {tok:?}"));
-    let back = x as f64 / 1e28;
+    let back = x as f64 / 10f64.powi(D_DIGITS as i32);
     assert!((back - f).abs() <= 1e-13 * f.abs() + 1e-45, "exact parse disagrees with binary64 for {tok:?}");
     Ok(x)
 }
