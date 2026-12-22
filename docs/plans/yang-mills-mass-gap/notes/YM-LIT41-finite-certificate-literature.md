@@ -5,7 +5,7 @@ attributed to a source below is **source-claims**: no proof was checked, no cert
 and no downloaded code was run. Verdicts on overlap are **conjectured** (one reader, one model family,
 a limited search). Nothing here changes the label of any program claim, and no priority is claimed.
 
-The comparison object is the N41/F11 row coefficient (`467b630dc`): SU(2) Wilson transfer, open graph
+The comparison object is the N41/F11 row coefficient (`a0e300fbf`): SU(2) Wilson transfer, open graph
 of two complete corners (12 sites, 17 links, 6 faces), beta_W = 11949/5000 = 2.3898, one elementary
 step, every early pin.
 

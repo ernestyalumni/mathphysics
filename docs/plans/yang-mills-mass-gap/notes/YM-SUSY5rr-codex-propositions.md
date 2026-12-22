@@ -1,6 +1,6 @@
 # YM-SUSY5rr. Independent review of the one-sided domain, vacuum lift, and phase average
 
-Pin reviewed: `452d01ef421b54b80e08a626408b01ae1a0ac7bb` (YM-SUSY5r). This review concerns the three new propositions, not a second review of the entire SUSY packet chain. Paper audit only. Source locations and mathematical checks below are independently read, with no numerical experiment, Lean execution, or new external inference.
+Pin reviewed: `8facd1e646abd8df076a473a6256ab79fcb37216` (YM-SUSY5r). This review concerns the three new propositions, not a second review of the entire SUSY packet chain. Paper audit only. Source locations and mathematical checks below are independently read, with no numerical experiment, Lean execution, or new external inference.
 
 ## Verdict
 

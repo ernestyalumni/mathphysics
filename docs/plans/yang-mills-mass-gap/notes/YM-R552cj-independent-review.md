@@ -1,6 +1,6 @@
 # Independent paper review of the conditional-memory test
 
-**Verdict: accept Sections 2–4** of `YM-R552cj-conditional-memory.md` at `12e37dc637a09e405ae771d401f9b9250d614f39`. The entropy identity and the staple transport bound hold on the actual finite Wilson ring. Their use in the returns is conditional. A small conditional mutual information pays for replacing the two reflected band readings. The single-slice sign, CI (2), remains a separate **conjectured** Wilson input. This is a same-family paper review. CI's native passage and the existing R136 sphere bound are **source-claims** here.
+**Verdict: accept Sections 2–4** of `YM-R552cj-conditional-memory.md` at `4439c0b6d23c4820a2c58e1156881c9c14647400`. The entropy identity and the staple transport bound hold on the actual finite Wilson ring. Their use in the returns is conditional. A small conditional mutual information pays for replacing the two reflected band readings. The single-slice sign, CI (2), remains a separate **conjectured** Wilson input. This is a same-family paper review. CI's native passage and the existing R136 sphere bound are **source-claims** here.
 
 ## Section 2, lines 99–172. Accept (3)–(5).
 

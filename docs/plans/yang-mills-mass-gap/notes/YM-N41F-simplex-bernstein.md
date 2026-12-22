@@ -3,7 +3,7 @@
 **Paper design only.** This addresses the memory needed to verify
 higher-cap invariant coefficients from the proposed direct
 open-ancestor extraction. It follows the independently replayed
-cap-one tensor-product cover d2f68497f. It is not a new sign
+cap-one tensor-product cover 94a89b22c. It is not a new sign
 calculation, a substitution for the higher-spin tail, or a
 continuum result.
 

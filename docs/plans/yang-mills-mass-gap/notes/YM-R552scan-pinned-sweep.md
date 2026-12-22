@@ -1,6 +1,6 @@
 # R552scan. A systematic block sweep certificate for a pinned Wilson patch
 
-**Status.** Paper reduction and finite-dimensional certificate design, not run. Dependent on the physical block criterion of R552star at 69b22ff65 (in particular Section 4). No Wilson contraction factor is measured or proved below. The target gate is for the unnormalized sum of the physical block conditional variance energies. This reduction uses actual heat-bath projections on that same pinned law.
+**Status.** Paper reduction and finite-dimensional certificate design, not run. Dependent on the physical block criterion of R552star at 994556d0e (in particular Section 4). No Wilson contraction factor is measured or proved below. The target gate is for the unnormalized sum of the physical block conditional variance energies. This reduction uses actual heat-bath projections on that same pinned law.
 
 ## 1. Projection sweep implies a gate
 

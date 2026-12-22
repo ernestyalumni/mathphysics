@@ -1,6 +1,6 @@
 # YM-N41 D0b. Exact cap-one common-frame moment formulas
 
-Independent paper derivation from the D0 registration at 1ef9173a8, `ledger/evidence/YM-N41/common-frame-moment-registration.md`, and the corresponding N41 geometry. Cap one on the three **rim** factors, no cap on the radial frame law. The formula retains the one shared frame and the actual product magnetic measure. No code run, measurement, or comparison with another D0 reader.
+Independent paper derivation from the D0 registration at f9c73bada, `ledger/evidence/YM-N41/common-frame-moment-registration.md`, and the corresponding N41 geometry. Cap one on the three **rim** factors, no cap on the radial frame law. The formula retains the one shared frame and the actual product magnetic measure. No code run, measurement, or comparison with another D0 reader.
 
 ## Result
 

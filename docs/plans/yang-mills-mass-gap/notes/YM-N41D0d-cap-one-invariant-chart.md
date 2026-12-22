@@ -11,7 +11,7 @@ For each of the six cap-one raw single-corner moment functions, its ancestor dep
 
 ## Evidence and setting
 
-Read the D0 registration at `1ef9173a8`, the paper `ab3b2aed` on the multilinear Cartesian Y tensor, and the D0c cap-one diagnostic at sealed primary `a48baa485` (including its displayed target allocation for (16)). The independent source and exact results are in `ledger/evidence/YM-N41/d0_cartesian_full_cap1.py`, `d0_cartesian_physical_cap1.py`, and `d0-cartesian-physical-cap1-result.md` on the present branch. All 60 rounded physical raw values and 80 directed intervals matched the independently written spin-tensor reader. Coefficient rounding introduces a uniform raw absolute error epsilon<10^-12 for the true cap-one coupling, and the magnetic mean is bounded below by `(1-4 upper(c_1)^3)^3>1/8`. The full-spin tail allowance is outside the present design.
+Read the D0 registration at `f9c73bada`, the paper `48a8eddd` on the multilinear Cartesian Y tensor, and the D0c cap-one diagnostic at sealed primary `d0a0037d0` (including its displayed target allocation for (16)). The independent source and exact results are in `ledger/evidence/YM-N41/d0_cartesian_full_cap1.py`, `d0_cartesian_physical_cap1.py`, and `d0-cartesian-physical-cap1-result.md` on the present branch. All 60 rounded physical raw values and 80 directed intervals matched the independently written spin-tensor reader. Coefficient rounding introduces a uniform raw absolute error epsilon<10^-12 for the true cap-one coupling, and the magnetic mean is bounded below by `(1-4 upper(c_1)^3)^3>1/8`. The full-spin tail allowance is outside the present design.
 
 ### 1. Exact invariant basis by multidegree
 

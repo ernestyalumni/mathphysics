@@ -1,6 +1,6 @@
 # Independent paper review of the all-pin Wilson pair loss
 
-**Verdict: accept (2)–(9) at `66889ec30764f55aa0c178f4b64f3752167ed33c` with the status assigned to each statement.** Equations (2)–(8) hold at the finite regulator in their stated settings. Equation (9) is a sufficient physical hypothesis and remains **conjectured** for the running Wilson family. The all-pin loss has sharp large-$\beta$ order. The reverse comparison carries explicit cutoff costs. This is a same-family paper review. CL's score construction, CM's Wilson conditional specification, and the downstream native implication are **source-claims** here.
+**Verdict: accept (2)–(9) at `ac60cac672efae394098ff514e549a0434432c36` with the status assigned to each statement.** Equations (2)–(8) hold at the finite regulator in their stated settings. Equation (9) is a sufficient physical hypothesis and remains **conjectured** for the running Wilson family. The all-pin loss has sharp large-$\beta$ order. The reverse comparison carries explicit cutoff costs. This is a same-family paper review. CL's score construction, CM's Wilson conditional specification, and the downstream native implication are **source-claims** here.
 
 ## Reduction and disk estimate, lines 24–140
 

@@ -14,7 +14,7 @@ has a separate long-arc estimate.
 **Conjectured** pending review of the checks.
 **Source-claims** for the R552bs and R552bp native
 implications. This follows the independent Codex CD
-review `7669d5fb` and Opus CC review `2910ff7d` Section 9.
+review `dc208233` and Opus CC review `be24b097` Section 9.
 The examples are reversible transfer controls outside Wilson.
 
 ## Evidence
@@ -117,8 +117,8 @@ Source checks from the worktree with `N` the notes directory
 and `FCD` the path to R552cd:
 
 ```sh
-git show 7669d5fb
-git show 2910ff7d:"$N/YM-R552cc-opus-review.md" | sed -n '223,278p'
+git show dc208233
+git show be24b097:"$N/YM-R552cc-opus-review.md" | sed -n '223,278p'
 sed -n '370,417p' "$FCD"
 ```
 

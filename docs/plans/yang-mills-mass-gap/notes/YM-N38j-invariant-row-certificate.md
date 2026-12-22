@@ -202,7 +202,7 @@ independent-family check.
 
 ## Stage A primary conversion
 
-The exact source at 91340c3e4 and stage-A registration at
+The exact source at e42b31bb0 and stage-A registration at
 597171271 preceded acquisition; the other-family reconstruction
 checker was separately frozen by the coordinating PI before output.
 The registered command

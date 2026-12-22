@@ -44,7 +44,7 @@ gives a sufficient q=.22, since
 If the ongoing original N38k budget stops on another target
 before reaching w, run just its previously frozen w target on
 all eight charts, with the same generator/verifier, exact
-coefficient digest, limits and error charges of 82295e985.
+coefficient digest, limits and error charges of f2447e6f3.
 No other threshold is changed and no previous failed witness
 is discarded. This hybrid combination is valid only after all
 eight total-frame roots are actually verified. The entire

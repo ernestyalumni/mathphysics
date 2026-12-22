@@ -1,6 +1,6 @@
 # YM-R552rare. Rare pins: the quantifier, solvable chains at fixed physical block size, a screening bound for SU(2), and a repaired gate without a shell gate
 
-Claude Opus 5.5 (`claude-opus55-r552rare`), December 21–22, 2026. Base: 69b22ff65 (YM-R552star). Registration and outputs: `ledger/evidence/YM-R552rare/`. Program: `Rust/exact-transfer/examples/ym_r552rare_pins.rs` (standard library). During a pause of this session Codex wrote YM-R552rareq, YM-R552rareqb and YM-R552rareqc (paper only, each on its own branch, not on master). I read them before the second set of runs. Agreements and differences are stated where they arise.
+Claude Opus 5.5 (`claude-opus55-r552rare`), December 21–22, 2026. Base: 994556d0e (YM-R552star). Registration and outputs: `ledger/evidence/YM-R552rare/`. Program: `Rust/exact-transfer/examples/ym_r552rare_pins.rs` (standard library). During a pause of this session Codex wrote YM-R552rareq, YM-R552rareqb and YM-R552rareqc (paper only, each on its own branch, not on master). I read them before the second set of runs. Agreements and differences are stated where they arise.
 
 ## Result
 
@@ -227,7 +227,7 @@ Consequently R552star Theorem 4.1 and R552bg (5) hold with g_eff in place of g. 
 
 ### 7. Computations, registration, outcomes
 
-Registration a74642f8c, before code. First build and outputs f28116507. Addendum 1 with the repaired program 182f08381, before runs r1b and r2b. One core, nice 19, address space at most 500000 KiB, no GPU. R1 and R2 overlapped for one minute. R3 ran for a few seconds before the CPU claim was recorded. The session was suspended for about 18 hours between the first runs and the addendum.
+Registration 9ff672243, before code. First build and outputs a4b4704f2. Addendum 1 with the repaired program d83153ef1, before runs r1b and r2b. One core, nice 19, address space at most 500000 KiB, no GPU. R1 and R2 overlapped for one minute. R3 ran for a few seconds before the CPU claim was recorded. The session was suspended for about 18 hours between the first runs and the addendum.
 
 ```sh
 rustc -O --edition 2021 -C codegen-units=1 -C target-cpu=native \
@@ -240,7 +240,7 @@ nice -n 19 ./rare r1b | cmp - $E/output-r1b.txt    # 1 min
 nice -n 19 ./rare r1  | cmp - $E/output-r1-replay.txt   # 6 min
 ```
 
-The build at 182f08381 changes only the first steps from the pin (logarithms). Replay with it: r2 and r3 are byte-identical to the first build's outputs. In r1 only the y = 20 entries of models A and A2 change (output-r1-replay.txt). At 1/a = 64 they were void. At 1/a = 32 they were inaccurate by up to 0.004, from partial underflow. All values for G, B and C are unchanged.
+The build at d83153ef1 changes only the first steps from the pin (logarithms). Replay with it: r2 and r3 are byte-identical to the first build's outputs. In r1 only the y = 20 entries of models A and A2 change (output-r1-replay.txt). At 1/a = 64 they were void. At 1/a = 32 they were inaccurate by up to 0.004, from partial underflow. All values for G, B and C are unchanged.
 
 | Prediction | Outcome |
 |---|---|

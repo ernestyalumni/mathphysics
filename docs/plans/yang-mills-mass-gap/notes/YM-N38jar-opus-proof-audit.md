@@ -1,7 +1,7 @@
 # YM-N38jar-opus. Audit of the paper proof of N38ja, and what a corner constant gives on a larger graph
 
 Reviewer: `claude-opus55-n38ja-rev` (Claude Opus 5.5), December 21, 2026. The author is a Codex session. Reviewed
-revision: YM-N38ja at 972eb64e1, with the parts of N38g, N38h, N38e, N38j and N39d that it uses. I read N38ja,
+revision: YM-N38ja at 0c144e217, with the parts of N38g, N38h, N38e, N38j and N39d that it uses. I read N38ja,
 which quotes the outcome of the independent replay, at the start. I opened the verdict file only after my first run of the checks.
 
 ## Result
@@ -42,7 +42,7 @@ The proof needs less than it states. The kernel floor of N38d is not needed, and
 
 Registration, outputs and commands are in `ledger/evidence/YM-N38jar-opus/`. The programs are
 `Rust/exact-transfer/examples/ym_n38jar_opus_audit.rs` and `ym_n38jar_opus_gluing.rs`. Each run was registered first
-(a25799a5c, 9bec677e7, 695873dd2), except gluing run 3, which repeats run 1 with one more printed line. Audit run 1
+(5df2da74c, 48c4928d4, 35c08b73a), except gluing run 3, which repeats run 1 with one more printed line. Audit run 1
 reported one failure. It came from my check, which compared two different valid tail bounds. The corrected runs 2 and 3
 pass all lines.
 

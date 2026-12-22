@@ -284,7 +284,7 @@ This is a separate future registration.
 
 ## Primary acquisition, after the preregistration
 
-The design at 8b337baec and primary source at 46f7f1a87 preceded
+The design at e9af16078 and primary source at b6d2ef744 preceded
 the only primary run. Another model-family verifier was frozen on
 its separate branch before acquisition, with its schema changes
 recorded by the coordinator. No primary source, polynomial threshold,

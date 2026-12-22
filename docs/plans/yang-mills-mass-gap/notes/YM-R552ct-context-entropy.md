@@ -18,7 +18,7 @@ output. No comparable Wilson bound at physical scaling is proved.
 ## Labels
 
 **Conjectured** pending independent paper review. **Source-claims**
-for CL, CH, R552cr and CS at 749bcbde4, including the corrected
+for CL, CH, R552cr and CS at 70f3a6ad9, including the corrected
 one-step output frame and the restricted-chart comparison in its
 Sections 6–8. The entropy chain rule and Gaussian semigroup
 inequalities are standard.
@@ -443,5 +443,5 @@ the actual probe.
 
 Paper checks: CL Sections 1–3 and CN's final scope paragraph
 were displayed with git show at the CS ancestor, and CS
-(1)–(12) read at amended pin 749bcbde4. No new data or model
+(1)–(12) read at amended pin 70f3a6ad9. No new data or model
 calls were made.

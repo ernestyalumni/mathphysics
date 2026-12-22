@@ -1,7 +1,7 @@
 # Independent review of R552cp and R552cq
 
 **Verdict: accept both as scoped conditional paper reductions.** Reviewed CP
-at 836b195f1 and CQ at 59b1a6679. Same-family independent review.
+at 689d01703 and CQ at b981140cb. Same-family independent review.
 For CQ the normalized face deletion input CH (1) is a dependency.
 The CM and CL score identities enter the weighted consequences, as
 specified in the notes. I checked the relevant source formulas
@@ -67,7 +67,7 @@ below. No numerical calculation, simulation, or hardware run.
    gauge frame.
 
 4. **CO sign histories and weighted exception.** I checked CO
-   at 906d60411 Sections 1--2, including the sorted unordered
+   at c56f84217 Sections 1--2, including the sorted unordered
    pairs \(B\), the even sign law, and the involutive prefix flip
    in CO (3). The exact Radon--Nikodym ratio for the physical
    swap on two copies is the ratio for the induced conditional

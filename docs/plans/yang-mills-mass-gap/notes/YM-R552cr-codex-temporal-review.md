@@ -1,6 +1,6 @@
 # YM-R552cr. Independent paper review of the transported temporal slab
 
-Targets: 5cf53d946 (YM-R552cr-temporal-slab.md), on its base 59b1a6679 (YM-R552cq-buffer-repair.md). Reviewer: Codex, independent same-family paper check.
+Targets: ab8293f50 (YM-R552cr-temporal-slab.md), on its base b981140cb (YM-R552cq-buffer-repair.md). Reviewer: Codex, independent same-family paper check.
 
 ## Result
 

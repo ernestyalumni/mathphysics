@@ -1,6 +1,6 @@
 # Independent review of D0e's joint corner budgets
 
-**Verdict.** Accept both sufficient tests at `0222103eea71e7671c8edba63a2d3085da0b6ba9` as conditional paper derivations (**conjectured**). Neither test establishes its uniform hypotheses. This is a same-family review.
+**Verdict.** Accept both sufficient tests at `d429ad6eb378cd53c4d4bef433a8a161f68f9ac2` as conditional paper derivations (**conjectured**). Neither test establishes its uniform hypotheses. This is a same-family review.
 
 **Quadratic test, lines 16–56.** Put x=(a,(e−a)/√3) and y=(b,(w−b)/√3). N41 (16) uses B²=x_A·x_B and J²=y_A·y_B. Subtracting each dot product from the average of the two squared norms leaves half the squared difference. Young's inequality for the two axis terms gives (1+t)(a_A+a_B)+(1+1/t)(u_B b_A+u_A b_B). Apply 2uv≤zu²+v²/z to each crossed product, and apply the h-weighted inequality to (B+J)². The result is exactly half the sum of the two copies of (1). The factor two on its first term is required; no extra factor two belongs on either squared norm. The argument allows different corner ancestors. The input bound (16) already takes the common color projection on both corners, so using two single-corner upper bounds does not impose alignment or independence of their shared frame.
 

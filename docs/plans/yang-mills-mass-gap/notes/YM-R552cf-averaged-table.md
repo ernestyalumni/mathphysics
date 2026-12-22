@@ -15,8 +15,8 @@ cutoff. The needed Wilson sign and heat control are open.
 **Conjectured** for this reduction pending review.
 **Source-claims** for the ordinary transfer and R552bo–bp
 native implication. This takes up the suggestion in the
-Opus CC review `2910ff7d` Section 9, checked in R552ce
-`81ed7525a`. It tests the bounded comparison directly.
+Opus CC review `be24b097` Section 9, checked in R552ce
+`7331a3339`. It tests the bounded comparison directly.
 N35 Section 3 instead bounds a conditional operator norm
 using terminal tags and a Hilbert–Schmidt residual.
 

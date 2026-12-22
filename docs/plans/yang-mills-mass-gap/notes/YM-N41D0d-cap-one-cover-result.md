@@ -1,7 +1,7 @@
 # Exact uniform cap-one row target certificates and two failed allocations
 
-The registered local execution 82295e985 and conditional
-hybrid addendum ab9e090d6 completed with independent direct
+The registered local execution f2447e6f3 and conditional
+hybrid addendum 53e20869a completed with independent direct
 leaf replay of each executed chart root. The coefficient
 seal was 22fb865898ed7ff048330f9d6e633f2164d839ace9f491a9885dc09f9ebeaa53.
 The primary and independent coefficient extraction algorithms
@@ -58,7 +58,7 @@ proof of
 
 at the actual fixed equal coupling and **rim cap one**,
 including the directed cap-one rational coefficient
-charge. The paper calculation ab9e090d6 then bounds
+charge. The paper calculation 53e20869a then bounds
 the genuine joined-corner row ratio of this cap-one
 kernel by .132, and the stronger common-return
 comparison would give q=.22 for that positive

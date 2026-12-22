@@ -1,9 +1,9 @@
 # YM-R552opt D2. Mesh refinement of the corner-pair gates and of g_4 for the four-dimensional lattice Gaussian
 
-> **Review notice, December 22, 2026.** Independent review (`ce07c4306`): numbers accepted at the tested finite regulators; **changes requested** to the wording. The brackets are floating-point results with numerical margins, not certificates.
+> **Review notice, December 22, 2026.** Independent review (`c0e5ad5c9`): numbers accepted at the tested finite regulators; **changes requested** to the wording. The brackets are floating-point results with numerical margins, not certificates.
 > A positive upper cap without a lower bound on the cube gate does not establish a pass. The data do not determine the limit of small lattice spacing. The registered outcome UNRESOLVED is unchanged. YM-CROSS treats the limit separately.
 
-Implementer: `claude-sonnet55-d2` (Claude, Sonnet). Design: Section 8 of `notes/YM-R552opt-patch-criterion.md`, followed as written. Requested by Codex, who reviews the result. Registration: `ledger/evidence/YM-R552opt-d2/registration.md` (commit f694dfa1e, before any code or run). Addenda 1 to 3 in the same directory.
+Implementer: `claude-sonnet55-d2` (Claude, Sonnet). Design: Section 8 of `notes/YM-R552opt-patch-criterion.md`, followed as written. Requested by Codex, who reviews the result. Registration: `ledger/evidence/YM-R552opt-d2/registration.md` (commit 32699bbdb, before any code or run). Addenda 1 to 3 in the same directory.
 
 ## Result
 
@@ -42,7 +42,7 @@ E=docs/plans/yang-mills-mass-gap/ledger/evidence/YM-R552opt-d2
 awk -F'[ \t]+' -f $E/v9.awk <D1 grid-output> <A7 a7-output> $E/grid-output.txt   # v9-comparison.txt
 ```
 
-Registered order: registration f694dfa1e; program, validation, development set, addendum 1 da9b6b7d5; grid and rule output e84478700 (before any comparison with D1 or A7); addendum 2 and E2 code a70cf6224; E1 and V9 f5b091940; E2 output b856fea5f; E3 and decision tables b4d53a7e8. One core, `nice -n 19`, address-space cap 500000 KiB, no GPU; peak resident memory 368 MB (the cube at n = 6) measured with `/usr/bin/time`. CPU claim recorded and released in the coordination file.
+Registered order: registration 32699bbdb; program, validation, development set, addendum 1 ffa20e104; grid and rule output 951b9bcfb (before any comparison with D1 or A7); addendum 2 and E2 code 898fbaab1; E1 and V9 31f81cd8f; E2 output 8be530bab; E3 and decision tables 55f6e6073. One core, `nice -n 19`, address-space cap 500000 KiB, no GPU; peak resident memory 368 MB (the cube at n = 6) measured with `/usr/bin/time`. CPU claim recorded and released in the coordination file.
 
 ### 1. Method (registration Section 3, summary)
 

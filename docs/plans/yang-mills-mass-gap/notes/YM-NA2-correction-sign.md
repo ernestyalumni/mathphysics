@@ -1,9 +1,9 @@
 # YM-NA2. Sign of the first non-abelian correction to the block gates and to the split angle
 
-> **Review notice, December 22, 2026.** Independent review YM-NA2r (`a70a0b597`): accepted with corrections. Two statements below are **rejected** and must not be used:
+> **Review notice, December 22, 2026.** Independent review YM-NA2r (`df0450e41`): accepted with corrections. Two statements below are **rejected** and must not be used:
 > (1) the values +.0189, +.0238, +.0259 are averages over the three spatial levels and colors, not first-order slopes of the maximal correlation; for the split [2,1,1,1], (2,1) the top
 > level is simple and its first-order slope is zero. (2) The inference that criterion BI fails, and that no expansion exists, does not follow; the review gives a counterexample. The averaged
-> cancellation (Proposition 2) and the computed numbers stand with that reading. YM-R552star has since been reviewed (`f8f0b0fb4`, `1635ac0b3`).
+> cancellation (Proposition 2) and the computed numbers stand with that reading. YM-R552star has since been reviewed (`4e4aa85bb`, `698a6a39f`).
 
 Claude Opus 5.5 (`claude-opus55-na2`), December 21, 2026. Base: master 087cfdb1a. Weak-coupling calculation with exact small models as tests. No measurement, no GPU.
 
@@ -152,7 +152,7 @@ Gate, coefficient of 1/beta. The typical-pin column is an average over the lowes
 
 ### 7. Programs, registration, outcomes
 
-Registration `ledger/evidence/YM-NA2/registration.md` (17b1aa5a9) and addenda 1 to 7 in the same directory, each committed before the runs it covers. Programs, standard library only: `Rust/exact-transfer/examples/ym_na2_correction_sign.rs` with `ym_na2/cluster.rs` and `ym_na2/lean.rs`. From the repository root:
+Registration `ledger/evidence/YM-NA2/registration.md` (1554f064f) and addenda 1 to 7 in the same directory, each committed before the runs it covers. Programs, standard library only: `Rust/exact-transfer/examples/ym_na2_correction_sign.rs` with `ym_na2/cluster.rs` and `ym_na2/lean.rs`. From the repository root:
 
 ```sh
 rustc -O --edition 2021 -C codegen-units=1 -C target-cpu=native \
@@ -198,7 +198,7 @@ The registered decision rule for the pair gives "undecided or dependent", since 
 - The degenerate and nearly degenerate pin formulas have no exact-model test.
 - Pins are those of the Wilson law at leading order, not of the native output law.
 - The gauge-fixed expansion assumes that rare regions do not matter. For typical pins this is an assumption for almost every b, not proved.
-- YM-CROSS and YM-R552star are used as they stand on their branches (a50c6558a and 69b22ff65, sibling lines not on master), unreviewed.
+- YM-CROSS and YM-R552star are used as they stand on their branches (d0ae2ba62 and 994556d0e, sibling lines not on master), unreviewed.
 - No nonperturbative statement. The size of the correction at beta near 2.3 is not claimed.
 
 ## Questions for the strategist

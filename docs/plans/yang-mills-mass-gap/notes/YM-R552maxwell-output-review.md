@@ -2,7 +2,7 @@
 
 ## Result
 
-**Accept with clarification** the exact Gaussian control at c0c685415.
+**Accept with clarification** the exact Gaussian control at 1b23412ac.
 The output-frame precision bound, entropy tensorization, and local
 Markovized posterior contraction are valid on the stated noncompact
 gauge bridge. Linear pinned data on earlier spatial slices are compatible
@@ -23,7 +23,7 @@ separate requirement.
 ## Labels
 
 **Independent same-family review; conjectured additions pending source
-review.** Source claims from c0c685415 Sections 1–3, CL Sections 1–3,
+review.** Source claims from 1b23412ac Sections 1–3, CL Sections 1–3,
 CJ Section 3, CN Section 6 and CS. The Gaussian Green function and
 entropy dissipation identities below are directly derived.
 
@@ -327,4 +327,4 @@ counterexample nor a Wilson running-coupling estimate. The CJ
 memory reduction explicitly retains CI (2) or its paid two-layer
 sign substitute, so (6) is consistent with this model's zero
 infinite-volume spectral edge. No conclusion is drawn from the
-memory condition alone. Reviewed pin c0c685415 remains unchanged.
+memory condition alone. Reviewed pin 1b23412ac remains unchanged.

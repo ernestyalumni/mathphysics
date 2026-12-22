@@ -52,13 +52,13 @@ N39c design and cubature check (cb2c51878), N36b with its review items, N35Cr se
 
 ## Evidence
 
-Registration first (7d6288bd1), then the oracle and the exact check (all 1365 monomials, before any GPU use), the CUDA
-program and the host reducer frozen at 9b602ce0c before any GPU run. Addendum A1 (requested by the acting PI after the
+Registration first (1e7c713ce), then the oracle and the exact check (all 1365 monomials, before any GPU use), the CUDA
+program and the host reducer frozen at 32cda63e1 before any GPU run. Addendum A1 (requested by the acting PI after the
 N36b review: exchanged ancestors, failing controls, enforced preconditions, direction of the centered test) was committed
 after the Haar GPU run but before any reduction; A2 to A4 are corrections found while reducing stage 3 and are disclosed in
 the registration: the first centered test used a rank-one penalty whose own interval radius (7e-4 of the form scale)
 could not resolve the failing-control margin 5e-9 at beta = 1/2, so it was replaced by the exact hyperplane basis with
-interval quotients (as in N36b), and all three stages were reduced again with the final reducer (e6e0a2456). Only those
+interval quotients (as in N36b), and all three stages were reduced again with the final reducer (107f82e42). Only those
 final reductions are reported. Commands, hashes and the table of guards are in `result.md`; rows are in `rows-beta*.csv`.
 
 What was computed. Per job the vectors c_l are carried in directed intervals from the outward-rounded N39 S; eps_n =

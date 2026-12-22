@@ -1,6 +1,6 @@
 # Independent review of the parallel Wilson pair loss
 
-**Verdict: accept (1)–(11)** at `00187bb1dc9f6da19bb5219bbb4ed9c2fdf77b5f` under the stated hypotheses. The good-pair bound and the joint exception estimate apply to the finite Wilson law. The transfer from ordinary probability to score weight costs an explicit fine-volume factor. The lower bound on physically exposed score variance (9) remains **conjectured**. This is a same-family paper review. The native implication and the previously reviewed R136 sphere inequality used for the optional improvement below are **source-claims** here.
+**Verdict: accept (1)–(11)** at `c8dd92dc177d823df139f8503e3a222d01658e75` under the stated hypotheses. The good-pair bound and the joint exception estimate apply to the finite Wilson law. The transfer from ordinary probability to score weight costs an explicit fine-volume factor. The lower bound on physically exposed score variance (9) remains **conjectured**. This is a same-family paper review. The native implication and the previously reviewed R136 sphere inequality used for the optional improvement below are **source-claims** here.
 
 ## Conditional Wilson pairs and the staple threshold, lines 26–165
 

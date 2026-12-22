@@ -1,6 +1,6 @@
 # R552 Maxwell output frame — exact gauge Gaussian information calibration
 
-**Status.** A finite-dimensional noncompact Maxwell control for the output-frame and entropy localization argument in R552cs 421bfa597, including its correction 749bcbde4. The proof identifies what local conditional entropy and posterior comparison can already accomplish in a massless gauge model. Nothing here establishes the analogous ordinary compact non-Abelian Wilson conditions.
+**Status.** A finite-dimensional noncompact Maxwell control for the output-frame and entropy localization argument in R552cs c6e436a22, including its correction 70f3a6ad9. The proof identifies what local conditional entropy and posterior comparison can already accomplish in a massless gauge model. Nothing here establishes the analogous ordinary compact non-Abelian Wilson conditions.
 
 ## 1. Exact one-step conditional precision after integrating gauge directions
 
@@ -86,14 +86,14 @@ The output-frame prior maintains its entropy constant in this very same regime. 
 
 ## 4. Strict violation of the single-slice three-lag sign in the same massless model
 
-The conditional-memory route CJ is deliberately paired with a separate sign requirement from R552ci d191c48d4, namely the returned supremum over bounded real slice tests of
+The conditional-memory route CJ is deliberately paired with a separate sign requirement from R552ci 5a734f75e, namely the returned supremum over bounded real slice tests of
 
 \[
  B_q(f)=-q C_f(0)+(1+q)C_f(2h)-C_f(4h)\le0 ,
  \qquad 0<q<1 .
 \]
 
-The Maxwell control above admits a strict violation in the physical return order, even though its output-frame conditional entropy constant is uniform and its nonzero transverse-slice memory can tend to zero (see the independent mode calculation 152a23a7f).
+The Maxwell control above admits a strict violation in the physical return order, even though its output-frame conditional entropy constant is uniform and its nonzero transverse-slice memory can tend to zero (see the independent mode calculation 3e7affef3).
 
 Fix the physical delay h and target q, and choose \(x=(1+q)/2\in(q,1)\). Set \(E=-\log(x)/(2h)>0\). As the spatial torus grows, choose real nonzero transverse spatial cosine modes with physical momentum tending to \(E\) in a fixed coordinate direction (take a nearest nonzero integer momentum on each large torus). At each fixed physical box take the mesh limit first, so the oscillator energy for that mode tends to the magnitude of its physical momentum. Along the subsequent large-period, large-box return the normalized scalar mode \(Z\) is standard normal and its stationary same-mode correlation at lag \(\tau\) tends to \(e^{-E\tau}\). One can see the return directly from the finite periodic oscillator covariance factor
 \(\cosh(E(P/2-\tau))/\cosh(EP/2)\); the chosen E stays bounded away from zero. The mode is gauge invariant because its vector is orthogonal to the spatial gradient subspace. Harmonic modes need not be used.

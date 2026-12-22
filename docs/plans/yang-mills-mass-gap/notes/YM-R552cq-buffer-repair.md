@@ -16,7 +16,7 @@ further comparison to individual links remain open.
 
 **Conjectured** pending independent review. **Source-claims**
 for the normalized face deletion CH (1), the CL–CN score
-setup and the scope of CP `836b195f1`. The proof adapts the
+setup and the scope of CP `689d01703`. The proof adapts the
 outside-in exploration of LEM8z Sections 2–4 and convex
 comparison of LEM8k Section 1 to the *original spatial
 slice*, with no native tags or induced law. The variance
@@ -625,7 +625,7 @@ using the notes directory `N` and the indicated
 note paths.
 
 ```sh
-git merge-base --is-ancestor 836b195f1 HEAD
+git merge-base --is-ancestor 689d01703 HEAD
 sed -n '27,51p' "$FCH"
 sed -n '32,58p' "$N/YM-LEM8z-native-observed-collar.md"
 sed -n '55,86p' "$N/YM-LEM8z-native-observed-collar.md" | cut -c1-200

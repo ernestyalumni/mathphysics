@@ -1,6 +1,6 @@
 # YM-R552g6. Gates and split angles of the lattice Gaussian on cubes of side 6, 7, 8, against the thresholds of Theorem 4.1 of YM-R552star
 
-Implementer: `claude-sonnet55-g6` (Claude, Sonnet), December 21, 2026. Base: 69b22ff65 (YM-R552star). Registration and four addenda: `ledger/evidence/YM-R552g6/` (registration committed before any main run; addenda before the runs they cover). Programs: `Rust/exact-transfer/examples/ym_r552g6_cubes.rs` (computation) and `ym_r552g6_decide.rs` (reducer for the registered decision rule), standard library only.
+Implementer: `claude-sonnet55-g6` (Claude, Sonnet), December 21, 2026. Base: 994556d0e (YM-R552star). Registration and four addenda: `ledger/evidence/YM-R552g6/` (registration committed before any main run; addenda before the runs they cover). Programs: `Rust/exact-transfer/examples/ym_r552g6_cubes.rs` (computation) and `ym_r552g6_decide.rs` (reducer for the registered decision rule), standard library only.
 
 ## Result
 
@@ -42,7 +42,7 @@ ym_g6_v4 --check-ii   > check-ii-output.txt
 ym_g6_decide grid-output.txt ext-output.txt ext2-output.txt ext3-output.txt ext5-output.txt ext6-output.txt > decide-output.txt
 ```
 
-Order of commits: registration fa1e43227; program 176c9f0cf; outputs of the registered grid, sector, controls and addendum 1 (engine 2) 86a9cae0c; addendum 2 292366784; addendum 3 and engine 2 outputs 60e865e8b; addendum 4 a50c03e51; addendum 5 149e48b57 and later outputs. CPU claim recorded in the coordination file before the first computation and released at the end.
+Order of commits: registration cdb480d8a; program 6a3c0650d; outputs of the registered grid, sector, controls and addendum 1 (engine 2) b941e0783; addendum 2 292366784; addendum 3 and engine 2 outputs 5a65e00c1; addendum 4 b4508c646; addendum 5 71a2d443e and later outputs. CPU claim recorded in the coordination file before the first computation and released at the end.
 
 ### 1. Method (registration Section 2, summary)
 

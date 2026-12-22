@@ -1,10 +1,10 @@
 # YM-N41F12. Exact orthant cover of the six-face corner, and a smaller constant
 
-claude-pi-20261216, December 22, 2026 (UTC). Registration `c9e6500fa`, program `894ce3bf3`, one repair `ba4a7712d`.
+claude-pi-20261216, December 22, 2026 (UTC). Registration `0a7cc90ff`, program `20a3a5c8c`, one repair `4a24c41dd`.
 
 ## Result
 
-1. **Replay.** The three cap-two inequalities behind `467b630dc`, u_K <= .074, ell_K <= .245, S_K <= .171, hold on all of SU(2)^3.
+1. **Replay.** The three cap-two inequalities behind `a0e300fbf`, u_K <= .074, ell_K <= .245, S_K <= .171, hold on all of SU(2)^3.
    This is an exact integer computation by another model family, on another decomposition of the domain, from the same sealed table.
 2. **Smaller constant.** With U = .0575, L_* = .0965, lambda = .16 the bounds u_K <= .057, ell_K <= .094 and
 

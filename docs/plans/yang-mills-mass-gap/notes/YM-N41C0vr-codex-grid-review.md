@@ -1,9 +1,9 @@
 # Independent paper audit of the N41C0v grid criterion
 
 **Verdict: accept as a conditional finite-corner reduction.** Reviewed
-4a6d1b0ededf3e334e76cfb10b290c62349a98fa against the N41 connected
+12127317de42f0219a5466a9e065165bb733d1e3 against the N41 connected
 corner formula (16), C0s orthogonal norm comparison (1), C0u combined
-weights, and N38k's actual-return diameter at 63c0805e5. No physical
+weights, and N38k's actual-return diameter at e8fd6adad. No physical
 coefficient, numerical sign or output was accessed in this review.
 
 ## Pointwise weights and the fixed return target

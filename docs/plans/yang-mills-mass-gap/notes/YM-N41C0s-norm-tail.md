@@ -1,6 +1,6 @@
 # YM-N41C0s — Norm-level cutoff allowances for the connected row
 
-**Status.** Conditional paper consequence of the full-spin post-radial bounds in N41C0r (7fd72fd94), their independent exact arithmetic (c2e71d692), N41's common-frame ANOVA, the verified finite cap-one budget (d2f68497f), and the proposed color-covariance refinement N41Q (e6eaf38c3). This sharpens the sufficient cap-two uniform tests. The cap-two tests and its physical fourth moments have yet to be established.
+**Status.** Conditional paper consequence of the full-spin post-radial bounds in N41C0r (653b4491b), their independent exact arithmetic (8248a4b79), N41's common-frame ANOVA, the verified finite cap-one budget (94a89b22c), and the proposed color-covariance refinement N41Q (5630aabf8). This sharpens the sufficient cap-two uniform tests. The cap-two tests and its physical fourth moments have yet to be established.
 
 ## 1. Orthogonal components
 
@@ -32,7 +32,7 @@ Directed rational choices of the right side can be made before the finite moment
 
 ## 2. Explicit cap-two sufficient tests
 
-The C0r independent arithmetic table at c2e71d692 has, for K=2,
+The C0r independent arithmetic table at 8248a4b79 has, for K=2,
 
 \[
  h<.002078,\qquad m<.000424.

@@ -2,9 +2,9 @@
 
 **Paper verdict: accept conditional on the complete directed ancestor
 certificates and their fixed-coupling physical inputs.** Reviewed C0u
-7fd19b2cd, N41 (9), (10), (16), C0r 7fd72fd94, C0s e25827f52,
-D1 6bd6d5b32, the global magnetic mean in N38h row-control.csv
-line 50, N38k 63c0805e5, and N35 (1). The registered primary comparison
+23208920b, N41 (9), (10), (16), C0r 653b4491b, C0s 21be69458,
+D1 c9f52e756, the global magnetic mean in N38h row-control.csv
+line 50, N38k e8fd6adad, and N35 (1). The registered primary comparison
 remains q=1/2. The stronger rational comparison below is a consequence
 of the same fixed tests without any new physical sign evaluation.
 

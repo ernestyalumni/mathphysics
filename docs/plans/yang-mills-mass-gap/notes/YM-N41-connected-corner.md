@@ -17,7 +17,7 @@ are specified. The full two-corner sign remains open.
 
 - **Conjectured**, a new natural-language all-spin finite-geometry
   proof accepted in an independent Codex-family paper review
-  (4034e03d0), with the precision clarification in
+  (03817c2a5), with the precision clarification in
   section 2. Cross-family paper review remains outstanding.
   The local Qwen-assisted independent exact scalar check
   passed all 58 comparisons; the primary exception is
@@ -886,7 +886,7 @@ remain part of the calculation.
 
 The electric-only negative control extends to the actual
 isotropic magnetic measure. Independent paper reviewer
-4034e03d0 found the input-Haar projection giving the
+03817c2a5 found the input-Haar projection giving the
 isotropic t_C lower; the following derivation uses it with
 the tighter N38h mean upper, and extends it to u_C.
 Project in the *input*
@@ -1068,11 +1068,11 @@ still requires a uniform directed row enclosure.
 
 ## Stage A exact arithmetic acquisition and independent check
 
-The primary source froze at 5a179c56b, before acquisition.
+The primary source froze at 817403b08, before acquisition.
 The independently generated Qwen-assisted exact reader was
-frozen at 15e6488d7 (with raw/model and pre-data Codex
+frozen at bb41598c8 (with raw/model and pre-data Codex
 repairs distinguished). The separate Mac replay at
-171d5b9e0 passed all 58 comparisons; its verdict is in
+2bb55fb88 passed all 58 comparisons; its verdict is in
 `ledger/evidence/YM-N41r/verdict.json`.
 The primary ran once within the registered 60-second and
 128 MiB memory cap on a single niced desktop CPU. Its
@@ -1116,8 +1116,8 @@ machine slots were released.
 
 ## Stage B0 rank enumeration and independent verification
 
-Primary rank-only source 71cc3b44a and independently
-generated character-convolution source a2f9a5191 were
+Primary rank-only source 9e09ee3f7 and independently
+generated character-convolution source 5c62a6701 were
 frozen ahead of the first and only primary execution.
 The registered CPU run exited zero and every prediction
 passed. The complete label table includes all 179196
@@ -1148,17 +1148,17 @@ investigating the common-frame three-rim contraction of
 sections 6--7 before committing to a dense Gram
 coefficient table. No magnetic Gram has been computed.
 An independently generated Qwen character-weight singlet routine
-and separate incidence driver (frozen at a2f9a5191) reconstructed
+and separate incidence driver (frozen at 5c62a6701) reconstructed
 all 179196 label rows on the Mac. The complete 6,277,032-byte
 table and the aggregate CSV were byte-identical to the primary,
 including the fusion mutation and theta controls. Both SHA-256
-digests matched. See independent receipt f22a95856. Both CPU
+digests matched. See independent receipt 9420704a5. Both CPU
 slots released.
 
 ## Stage C0 rim-tail arithmetic and independent verification
 
-After the primary source froze at 60a900dea and the independent
-positive-character checker at b26975863, one registered C0
+After the primary source froze at 5ff708e14 and the independent
+positive-character checker at 09a2c3528, one registered C0
 execution passed all three consecutive monotonicity tests,
 exit zero. The four exact rational result rows are in
 `ledger/evidence/YM-N41/rim-tail-primary.csv`, with hash in
@@ -1186,7 +1186,7 @@ ratio errors of order 2.4e-4 before signed differences and
 denominator errors, while cap two is too loose for the
 planned score targets. This is the regulator-error
 arithmetic, with no computed interacting row moments or
-uniform row sign. Independent Mac replay (5cd6c5c5e) used a separate
+uniform row sign. Independent Mac replay (ac8df6ae0) used a separate
 Qwen-assisted Bessel recurrence and unordered-pair sum driver,
 and matched all 28 exact rational result fields. Both CPUs
 were released.
@@ -1203,8 +1203,8 @@ same or independent g and the same r for all rotated
 output chords. Details and the immutable table are in
 `ledger/evidence/YM-N41/D0a-cap1-registration.md`.
 
-With primary db0d46083 and independent Cartesian reader
-556b32336 frozen, one primary CPU run passed 111/111
+With primary b2f650e8b and independent Cartesian reader
+7a34bd8e7 frozen, one primary CPU run passed 111/111
 analytic controls, exit zero. Its sealed 288 rational
 moment fields are in
 `ledger/evidence/YM-N41/D0a-primary.csv`.
@@ -1214,11 +1214,11 @@ cap K=1, the difference between collinear and crossed
 input rectangle modes, and exact conjugation and
 detour-interchange identities. The independent Cartesian reader's 288 raw fields
 matched byte-for-byte, with the same SHA-256, at
-88a6da436. The independent run first exited one after
+28c8d7fe3. The independent run first exited one after
 computing all fields because an extra mutation assertion
 incorrectly predicted zero contrast after separate output
 rotations. That output and failure were preserved. An
-assertion-only correction frozen at 0f77aecd7 gave a
+assertion-only correction frozen at cbd4786ce gave a
 passing independent rerun with identical raw CSV. The
 mutated contrast is alpha_1^12 (1-alpha_2)^2, distinct
 from the true alpha_1^12 (4+4 alpha_2^2/3); the
@@ -1250,8 +1250,8 @@ bilinear form. The exact fixture table and execution
 limits are fixed in
 `ledger/evidence/YM-N41/D0b-three-rim-cap1-registration.md`.
 
-The registered primary 26da06300 and independent Cartesian
-source fb23e133a froze before acquisition. The primary
+The registered primary 0f496826b and independent Cartesian
+source 7763e0b17 froze before acquisition. The primary
 completed in 5.83 seconds, at maximum resident 21404 KiB,
 exit zero, with 36/36 internal analytic controls passed.
 The sealed 180 exact fields in
@@ -1259,7 +1259,7 @@ The sealed 180 exact fields in
 two-rim regression fields, all of which independently
 match the sealed D0a table, and 126 full-three-rim fields.
 The independent full-three-rim Cartesian reader matched
-all 180 raw fields byte-for-byte, receipt 25e3ad436.
+all 180 raw fields byte-for-byte, receipt 5807d08fd.
 It also reproduced the 54 regression fields and a
 complete independent 288-field D0a replay. Independent
 runtime 4.24 seconds, maximum resident 19188 KiB.
@@ -1285,7 +1285,7 @@ cap-one moment. The registered ratio error bound
 uses the positive mean interval and signed
 differences of moments. See
 `ledger/evidence/YM-N41/D0c-physical-cap1-registration.md`.
-Both independent sources 5f9df76be and f7ff83566 froze
+Both independent sources 55d1d753e and f04c51cdf froze
 before running the primary. The single primary run
 passed 74/74 controls (exit zero) within 12.53 seconds,
 max RSS 20256 KiB. Its nine exact coefficient records,
@@ -1293,12 +1293,12 @@ max RSS 20256 KiB. Its nine exact coefficient records,
 are preserved in D0c-coefficients-primary.csv,
 D0c-primary.csv and D0c-ratios-primary.csv, respectively,
 under the N41 evidence directory (seals in the registration).
-Independent Cartesian receipt 3eb908fdc records
+Independent Cartesian receipt a7d193c32 records
 byte-identical nine coefficient rows, sixty raw
 moment rows, and eighty interval rows. A third
 local-Qwen-assisted coefficient-only recurrence
 independently matched all nine rounded ratios
-with intersecting enclosures (351e64968). That
+with intersecting enclosures (f24df2bd0). That
 third reader did not compute moments. The
 two moment engines are independently written
 implementations of the Codex family. The common
@@ -1348,14 +1348,14 @@ is explicit and tested. The E0 registration also includes
 matrix-element products through spin labels n,m=12 and
 all fundamental-entry monomial regressions through degree eight.
 
-Primary 56280ab03 and independent Cartesian ae83f1840
+Primary 0f11ee7e9 and independent Cartesian 4ec0d0557
 were frozen before acquisition. The primary passed all
 5569 internal exact controls in 3.58 seconds (max RSS
 16628 KiB), exit zero. Its complete 1800 matrix-entry
 pair integrals, at Haar and formal central coefficients,
 are in `ledger/evidence/YM-N41/E0-pairs-primary.csv`,
 with SHA-256 in the registration. Independent Cartesian
-receipt 92684b287 matches all 1800 forward pair entries
+receipt c31a3a151 matches all 1800 forward pair entries
 byte-for-byte (1578 zero entries). That reader validates
 the registered low-label pair table and its own scalar,
 trace and support tests. The larger-label, inverse
@@ -1375,12 +1375,12 @@ The D0d uniform cap-one chart author has a separate
 invariant interpolation packet selecting 99 exact
 quaternion triples. The spin extraction adapter
 `ledger/evidence/YM-N41/d0d_spin_rows.py`
-is frozen at f01dc3d85 with the selected table's
+is frozen at 6c5c4f7e5 with the selected table's
 locked SHA-256 and three fixed 33-row batches.
 It reuses the verified D0c physical coefficient grid
 and full three-rim spin engine, independently of the
-Cartesian evaluator. The complete independent rank replay 40713386c and
-Cartesian adapter f788d90cd preceded all three registered
+Cartesian evaluator. The complete independent rank replay 660aa20c5 and
+Cartesian adapter 6bf5e398b preceded all three registered
 spin batches. Every batch passed within its own limits,
 for all 594 raw moment fields and positive mean controls.
 The sealed combined table hash is
@@ -1389,7 +1389,7 @@ The original per-batch hash, runtime and receipt are in
 the evaluation registration. All resources released.
 The PI compared all 594 exact spin and Cartesian raw
 fields byte-for-byte before authorizing the independent
-rational row-pivot coefficient solver 3cbf83f85.
+rational row-pivot coefficient solver fb6c2b304.
 That solve passed 594/594 matrix residuals, all 84 mean
 degree zeros, all 42 prior D0c full-rim fixture values,
 and the signed orientation contrast. Exit zero in
@@ -1412,7 +1412,7 @@ from the coefficient extraction.
 ## Stage E1a sparse irreducible H and compact color projection
 
 The E0 recoupling primitive is used in a complete
-cap-one sparse H coefficient engine at frozen ef7a2696d,
+cap-one sparse H coefficient engine at frozen 61388df52,
 `ledger/evidence/YM-N41/common_frame_recoupled.py`.
 The two nonshared frames are eliminated by central
 representation pair tensors, with magnetic weight
@@ -1446,7 +1446,7 @@ moment has yet been computed by this engine.
 The cap-one recoupled H and compact common-singlet PH
 are now exported with local rational Gram maps and
 means in the coordinated E2 modular axis ABI. The
-registered exporter 4cc980ced ran once, exit zero,
+registered exporter 0a2b5f009 ran once, exit zero,
 in .54 seconds with peak RSS 19192 KiB. The exact
 physical rational three-rim fixture uses forward
 basis sizes y=5, g=55 and compact projected basis
@@ -1458,7 +1458,7 @@ original public manifest
 the large arrays remain in the private evidence
 archive.
 
-A separately frozen exact CPU consumer b79df20e5
+A separately frozen exact CPU consumer b7002049c
 passed all manifest, grid, shape, Gram and hash
 checks and recovered the six raw D0c physical
 reference moments exactly from the arrays, including
@@ -1476,24 +1476,24 @@ by this export. The CPU slot was released.
 The irreducible recoupled H and compact color projection
 have now run at cap two on one- and two-rim subsets,
 with all six raw moments at Haar and formal central
-coefficients. Primary 8a8115300 and separate Cartesian
-reader 20a62b83a froze before the only primary run.
+coefficients. Primary c4da66fc4 and separate Cartesian
+reader 94bd27174 froze before the only primary run.
 The exact registered 108 fields and eighteen sparse
 occupancy rows are E1b-primary.csv and E1b-stats.csv.
 Exit zero, 22/22 internal checks, 57.02 seconds, max
 RSS 166832 KiB. All 54 one-rim fields reproduce the
-separate higher-spin character reference c47e21bb8.
+separate higher-spin character reference 0e2f35c2d.
 The two-rim flat exact theta sum includes the shared
 J=4 channel beyond rim cap two, and its deliberate
 omission fails the positive coefficient control.
 The independently written Cartesian reader receipt
-785e78eda reproduced all 54 new two-rim rational values.
+143dd7a12 reproduced all 54 new two-rim rational values.
 Its first run wrote the complete correct table but
 failed an extra inherited cap-one separate-rotation
 assertion whose expected zero contrast was already
 incorrect in D0a. The original failed run remains
 archived. An auxiliary-assertion-only correction at
-86f04868d reproduced the raw cap-two table
+e54d21cee reproduced the raw cap-two table
 byte-for-byte, with no moment formula changes.
 The joint one-rim and two-rim comparisons therefore
 match all 108 primary fields exactly. These are
@@ -1514,11 +1514,11 @@ higher-cap coupling or GPU run occurred here.
 
 The full cap-two physical rational-input host array
 assembly is now implemented by streaming disjoint
-rim-spin label blocks. The frozen source eda77cf60
-and separate capacity-only scope 1311e0512 avoid
+rim-spin label blocks. The frozen source 8a004d195
+and separate capacity-only scope 57ad7fb58 avoid
 any dense CPU moment contraction. Before executing,
-the independent structural audit source dd8b029e9
-and refinement 67250dcae were frozen. The single
+the independent structural audit source a86270ac2
+and refinement 3ce014116 were frozen. The single
 primary run completed all 27 labels and 54 original
 chunks, then exact ordered merges and local
 Gram/mean maps, exit zero in 63.48 seconds at
@@ -1540,7 +1540,7 @@ These capacity observations support feasibility
 of streamed coefficient assembly at this fixed
 cap and rational input. They do not certify the
 mathematical values of all H/PH coefficients.
-Independent structural receipt 1aa7d15b1 passed
+Independent structural receipt e41305211 passed
 all exact 54 chunk merges, 27 block counts, index
 bounds, allowed local and shared spin labels,
 projected inventory, coefficient grid, fixture,
@@ -1558,7 +1558,7 @@ Stage A rational checks are complete with the recorded
 endpoint-comparison exception. No GPU acquisition was
 made. The initial two-face paper argument and
 shared-frame formulas (11)--(14) were accepted by the
-independent same-family reviewer 4034e03d0. Cross-family
+independent same-family reviewer 03817c2a5. Cross-family
 paper review and review of the newer (15)--(16) and
 u_C obstruction remain outstanding. The full six-face rank at path caps 0,1,2 has been
 enumerated and independently reproduced exactly. Its magnetic

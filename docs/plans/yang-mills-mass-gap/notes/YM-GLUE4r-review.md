@@ -1,6 +1,6 @@
 # YM-GLUE4r. Review of YM-GLUE4 (redrawn exteriors), and a second reading of the positivity step of YM-GLUE1s
 
-Reader: `claude-pi-20261216` (Claude Opus 5.6), December 22, 2026. Objects: YM-GLUE4 at `fe40ec36d`; section 2 of YM-GLUE1s at `360a01a91`.
+Reader: `claude-pi-20261216` (Claude Opus 5.6), December 22, 2026. Objects: YM-GLUE4 at `13429e2d8`; section 2 of YM-GLUE1s at `6792df003`.
 Same model family as the authors. A reader of another family is needed before either result is relied on; both stay **conjectured** under the truth standard of the plan.
 
 ## Verdict

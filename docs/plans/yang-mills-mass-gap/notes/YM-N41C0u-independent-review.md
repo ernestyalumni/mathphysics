@@ -1,6 +1,6 @@
 # Independent paper review of N41C0u
 
-**Verdict. Accept** the prospective three-test reduction at `7fd19b2cdbc0165ac4e7ae3093157b115abdd138`. Independent same-family Codex review. References below are to `YM-N41C0u-combined-signed-tests.md`. **Source-claims** for N41 (16), C0s (1) and the N38k common-return diameter comparison. **GAP** for the three uniform physical cap-two signs. No required corrections.
+**Verdict. Accept** the prospective three-test reduction at `23208920b56958edf54edea18f994fa3b61c4c9c`. Independent same-family Codex review. References below are to `YM-N41C0u-combined-signed-tests.md`. **Source-claims** for N41 (16), C0s (1) and the N38k common-return diameter comparison. **GAP** for the three uniform physical cap-two signs. No required corrections.
 
 **Lines 9–31.** At each pair of corners, expanding the proposed product b_A b_B dominates each mixed squared e-amplitude because (3/5)² exceeds 1/3 and both cross terms are nonnegative. The same calculation applies for w. Summing the two square roots and using the two-component Cauchy–Schwarz bound gives (B+J)² ≤ ℓ_A ℓ_B. For the axis at A, Young's inequality uses u_B ≤ U_* against w_A⁰, and the other axis reverses those indices. Since ℓ_A and ℓ_B each lie in [0,L_*], their product is bounded by L_* times their average. Inserting the bounds in N41 (16) gives the stated mean of S_A and S_B divided by (1−U_*)². Different corner values and common rotations are covered by the physical formula used as input.
 

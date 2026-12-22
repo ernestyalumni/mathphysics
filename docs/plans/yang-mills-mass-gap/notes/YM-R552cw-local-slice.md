@@ -14,7 +14,7 @@ bare path observations. Visibility of dense patches remains open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for the native
-application of CV `172d16689`, CU Section 1 for slice positivity
+application of CV `a4c3f7e25`, CU Section 1 for slice positivity
 and CK Section 1 for the Wilson link multipliers. R78a's shortest
 cycle argument motivates the support count below. Here it acts
 on a conditional density with possible exposed endpoints.
@@ -315,7 +315,7 @@ Paper worktree and November source checkout `S`, read only.
 The relevant passages can be displayed with
 
 ```sh
-git merge-base --is-ancestor 172d16689 HEAD
+git merge-base --is-ancestor a4c3f7e25 HEAD
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '35,93p;99,144p;157,193p' "$N/YM-R552cv-opposite-cut.md"
 sed -n '42,60p' "$N/YM-R552cu-midpoint-sign.md"

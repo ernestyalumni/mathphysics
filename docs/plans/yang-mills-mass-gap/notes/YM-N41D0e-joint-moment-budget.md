@@ -52,7 +52,7 @@ If 0<=u<=u_*<1 everywhere, the N41 denominator is at least
 
 imply the genuine connected two-corner row variance ratio
 e_joint<=e_*. In particular the sharper common-return diameter
-bound of N38k, independently derived at f7ceea4d, gives the
+bound of N38k, independently derived at 28fa130d, gives the
 finite actual-return comparison q=1/2 for e_*=5/24.
 
 The ratios in (1) have common denominator M^2. Multiplying (1)

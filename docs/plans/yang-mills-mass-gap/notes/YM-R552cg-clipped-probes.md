@@ -15,7 +15,7 @@ including equality. The returned sign remains open.
 **Conjectured** pending independent review. **Source-claims**
 for the ordinary transfer and R552bo–bp native implication.
 Use the positive prediction operator of N35 Section 1 and
-the bounded complex objective of R552cf `8bc4fd211` (CF).
+the bounded complex objective of R552cf `c947bc485` (CF).
 This estimates the optimal defect itself. It avoids both
 pointwise control of pin pairs and a conditional trace tail.
 

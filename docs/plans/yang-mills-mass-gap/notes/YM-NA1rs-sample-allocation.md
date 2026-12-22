@@ -2,7 +2,7 @@
 
 ## Result and objective
 
-The sealed pilot at 7c4ab7cb05f643807eca8e45ee73fbe0538c5a66
+The sealed pilot at 51033c88185a6aef7002bcade3747410abd45916
 provides a conditional-energy gap estimate and paired error for the
 fixed broad observable. Its point gap is 18.4% of the lower endpoint,
 above the registered 10% narrowness criterion. The sample size alone

@@ -16,7 +16,7 @@ The physical Wilson estimates remain open.
 
 **Conjectured** pending independent review. **Source-claims**
 for R551-period's ordinary transfer, the native preparation
-in CI, BF and AM, and CU `0c6c7513b` for notation. The proofs
+in CI, BF and AM, and CU `3f6f37b8c` for notation. The proofs
 below keep both thermal orientations and the issued spatial
 volume. No assumption of independent temporal halves is made.
 
@@ -311,7 +311,7 @@ density of states.
 The following passages were read in the paper worktree.
 
 ```sh
-git merge-base --is-ancestor 0c6c7513b HEAD
+git merge-base --is-ancestor 3f6f37b8c HEAD
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '97,202p' "$N/YM-R551-period-correction.md"
 sed -n '174,234p' "$N/YM-R552am-replacement-budget.md"

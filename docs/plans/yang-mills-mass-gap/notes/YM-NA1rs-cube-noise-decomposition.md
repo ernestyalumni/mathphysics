@@ -25,7 +25,7 @@ zero outer variance or a guaranteed SE improvement.
 ## Evidence
 
 Primary schema, formula and source were frozen in
-c6874cb7de9a2d5a4d9fc02178e8c8d1279b09fe before calculation. The
+aad770ad67ccbf3c8bd1f2d2ed0a802d206353b3 before calculation. The
 separate independent reader was frozen twice, first for arithmetic,
 then for conformity with the primary schema (before either
 reader's execution). Its source SHA-256 is

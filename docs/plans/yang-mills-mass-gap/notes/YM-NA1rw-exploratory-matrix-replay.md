@@ -27,15 +27,15 @@ confirmation remains EMPIRICALLY NARROW under its own criterion.
 ## Evidence
 
 The paper design and replay contract were frozen at
-936afdeda33307a9e17d8d281b3ed2fe43d885f2 and
-5d984e1551ecbc574edf67b65cebdccb0116ae3f. Primary source
-50b3bafc5dc9b421af61043f595d8fea0ecfdfb3 passed its five
+860c7a842e9c507baface86e34925ade0be018fb and
+f7d0cc1842b8c3ad652c5069ce34fab4e521103c. Primary source
+be78992ca666a766bd9746282f1833442f03f976 passed its five
 synthetic control groups before replay, documented at
-2a2ce8305dd286d215cfaafb7a022c49f99b8790. The independent
+6a808dabda03e7298d1118862d1587016d39326b. The independent
 reader's synthetic controls A–G passed before any vector
 cross-moment access. The PI then authorized exactly one
 exploratory replay using the sealed NA1rv scalar confirmation
-recorded at 248f1046601c1cfed0add0d27007c8731ba4a2ed.
+recorded at 74f6e1b8a4abdd68606d81a7fcf811a0931f70e9.
 
 Input SHA-256
 02048a9ead49ee0228db8e9f9a28c654bc9de45c17084c77157ede39b869ac8d,

@@ -2,7 +2,7 @@
 
 ## Result
 
-**Accept and sharpen** the invariant Gram lift at 0e4fd4eae. In the
+**Accept and sharpen** the invariant Gram lift at a87adfc4d. In the
 specific rational E0/F4 value basis, the conjugate map is exactly
 \((-1)^R I\) on the multiplicity space at ordinary total color \(R\).
 It is unnecessary to admit imaginary off-diagonal Gram coefficients:
@@ -175,7 +175,7 @@ cone.
 
 ### 4. Exact cap-one map result
 
-At freeze cd43da9a0 the independent reader and its registration
+At freeze fd39f9bee the independent reader and its registration
 specified the predicted full-table conjugations and identity
 mutation counts before execution. The reader imports neither
 F4 source nor any physical reduced moment table. It enumerated

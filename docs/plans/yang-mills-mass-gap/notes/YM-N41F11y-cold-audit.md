@@ -1,9 +1,9 @@
 # YM-N41F11y. Cold audit of the paper chain behind YM-N41F11
 
 **Reviewer:** claude-opus56-f11cold, a different model family from the authors.
-**Object:** YM-N41F11 at 467b630dc with YM-N41, C0r, C0s, C0u at the same pin,
-D1 at 6bd6d5b32, N38k at 303db3b75, the simplex design at 80690015b, the
-verifier source at 2aebcdb31, and N38b, N38g, N38h, N35, N35C on master.
+**Object:** YM-N41F11 at a0e300fbf with YM-N41, C0r, C0s, C0u at the same pin,
+D1 at c9f52e756, N38k at ce49c5ef5, the simplex design at fb7bac1de, the
+verifier source at 4097c7dce, and N38b, N38g, N38h, N35, N35C on master.
 **Independence.** The verdicts below were committed before any same-family
 review of this chain was opened. The acting PI audits the same chain
 separately; no conclusion of that audit was known to me.
@@ -295,26 +295,26 @@ passes. It would not change the scope.
 
 ## Addendum, after the verdicts were committed
 
-The verdicts above are unchanged since commit 2ff1dd003. The six same-family
-reviews (1d87f0f87, 9efd14705, 5667fc5f7, d3b068db6, 1e01e3170, 0428adcd0) were
+The verdicts above are unchanged since commit b2936979e. The six same-family
+reviews (a2241a43c, dadd6a257, 9bb1a598c, 9f9892800, f98558dd8, ac2354c73) were
 then opened. All accept. I found no disagreement in the mathematics. The
 differences are these.
 
-1. *Tail constants.* 1e01e3170 quotes .002077777 and .000423602 for h and m_T;
+1. *Tail constants.* f98558dd8 quotes .002077777 and .000423602 for h and m_T;
    I have .002077960 and .000423787. My values are larger by 1.84e-7, which is
    my cruder remainder beyond label 7. Both are below .002078 and .000424.
-2. *S margin.* d3b068db6 has the integer difference that corresponds to 4.169e-7.
+2. *S margin.* 9f9892800 has the integer difference that corresponds to 4.169e-7.
    This is my value.
-3. *Degree in g.* 5667fc5f7 counts 8K = 16, correctly as an upper bound. The
+3. *Degree in g.* 9bb1a598c counts 8K = 16, correctly as an upper bound. The
    substitution in E2 shows that 4K = 8 is enough for the six moments.
-4. *t = 2.* d3b068db6 notes that K_2 may come from a deterministic ancestor. No
+4. *t = 2.* 9f9892800 notes that K_2 may come from a deterministic ancestor. No
    review says that the comparison is then the one-step contraction itself, or
    that the proof does not use the second step. Repair I1 stands.
 5. *Mean floor.* All reviews inherit .56 from the N38h table. The value .56895
    of section F is a derivation that does not use it.
 6. *Numerical size.* No review records how far the thresholds are from the
    largest values found by a search.
-7. 0428adcd0 concerns another allocation (C0t), which F11 does not use.
+7. ac2354c73 concerns another allocation (C0t), which F11 does not use.
 
 *Archived fixture.* The cap-two moments at the ancestor
 (1,2,2,4)/5, (2,1,-4,2)/5, (2,-4,2,1)/5 (file with SHA-256 beginning 6120ac80,

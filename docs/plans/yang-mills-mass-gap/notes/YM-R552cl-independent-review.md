@@ -1,6 +1,6 @@
 # Independent paper review of Wilson bridge score loss
 
-**Verdict: accept (1)–(11) with the source's hypotheses** at `9087c4696d63d79dc097bfd8cf1987947d1f93bc`. The score identity, local loss inequality, and stopped-likelihood comparison hold at a finite regulator. Their application to the running Wilson family is conditional. The polynomial initial entropy, cumulative dissipation or small clipped cost, and the separate CI sign remain **conjectured**. CK's pivot representation and the CJ/CI native passage are **source-claims** here. This is independent reading within the Codex family.
+**Verdict: accept (1)–(11) with the source's hypotheses** at `acce3bc715b9106e8f885caf5bd79163ba1ccff0`. The score identity, local loss inequality, and stopped-likelihood comparison hold at a finite regulator. Their application to the running Wilson family is conditional. The polynomial initial entropy, cumulative dissipation or small clipped cost, and the separate CI sign remain **conjectured**. CK's pivot representation and the CJ/CI native passage are **source-claims** here. This is independent reading within the Codex family.
 
 ## Score normalization and propagation, lines 25–139
 

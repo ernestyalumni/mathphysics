@@ -1,6 +1,6 @@
 # Independent paper review of R552cv
 
-**Verdict. Accept** the conditional statements (1)–(9) and the independent-bit control at `172d16689cf96d4da53d4ee093b3a53c94c9242a`. All line numbers below refer to `YM-R552cv-opposite-cut.md` at this pin. This is an independent same-family Codex review. **Source-claims** for the R551 transfer construction and AM's native preparation. **GAP** for the Wilson sign and relative visibility. I found no required correction.
+**Verdict. Accept** the conditional statements (1)–(9) and the independent-bit control at `a4c3f7e25c05f610c7b5863d2f71a6fa64d69fb9`. All line numbers below refer to `YM-R552cv-opposite-cut.md` at this pin. This is an independent same-family Codex review. **Source-claims** for the R551 transfer construction and AM's native preparation. **GAP** for the Wilson sign and relative visibility. I found no required correction.
 
 ## Thermal weights and returns
 

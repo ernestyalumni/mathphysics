@@ -1,6 +1,6 @@
 # YM-CMV7root independent review: relative mixing, amplification, and the phase boundary
 
-Reviewed commit `bf95d8525` (YM-CMV7root). Paper only. No measurements or Lean execution.
+Reviewed commit `bd212885e` (YM-CMV7root). Paper only. No measurements or Lean execution.
 
 ## Verdict
 

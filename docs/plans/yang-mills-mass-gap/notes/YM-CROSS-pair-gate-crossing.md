@@ -58,7 +58,7 @@ So for r_0 small and then n large, the correlation of these traces is at least 1
 
 ## Evidence
 
-Registered at 023fe02f, committed before the program (f3926cb7) existed. Output `ledger/evidence/YM-CROSS/output.txt`; one core, nice 19, under 0.5 GB; about 40 s in all.
+Registered at c01c1f78, committed before the program (7e35c45d) existed. Output `ledger/evidence/YM-CROSS/output.txt`; one core, nice 19, under 0.5 GB; about 40 s in all.
 
 - **V1 PASS.** At n = 4 the layer reduction agrees with the full complements, 0.248543757766.
 - **V2 PASS.** The parallel control, offset (1,0), equals the exact discrete strip formula to 12 digits at n = 4 to 64, converging toward 0.34624.

@@ -1,6 +1,6 @@
 # YM-CMV7root. The root variance inequality at arbitrarily fine openings: source inputs, admissible defect, and the missing statement
 
-> **Review notice, December 22, 2026.** Independent review (`6a53a4f16`): Theorem 4.2 is **accepted with changes** as a conditional reduction. The five precisions in its verdict (joint reflected process and weak
+> **Review notice, December 22, 2026.** Independent review (`58752c81a`): Theorem 4.2 is **accepted with changes** as a conditional reduction. The five precisions in its verdict (joint reflected process and weak
 > approximation; the upper energy bound; the order of limits for the native rate; the dominant atom of the auxiliary invariant field and its missing identification with a source character; the late root opening in Corollary 4.5)
 > are part of the statement and are not yet written into the text below.
 
@@ -325,7 +325,7 @@ Only the last two rows exclude the comparators, and both are short-distance stat
 
 ### 7. Checks
 
-Registration: `ledger/evidence/YM-CMV7root/registration.md`, committed at 4878ef23a before any code. Addendum 1 was committed at 2d03b0dcb before run 2. Program: `Rust/exact-transfer/examples/ym_cmv7root_checks.rs` (standard library only, one core, under 1 s per run, 0.5 GB address-space cap).
+Registration: `ledger/evidence/YM-CMV7root/registration.md`, committed at f3a36d0b0 before any code. Addendum 1 was committed at 12453a354 before run 2. Program: `Rust/exact-transfer/examples/ym_cmv7root_checks.rs` (standard library only, one core, under 1 s per run, 0.5 GB address-space cap).
 
 | Check | Tests | Outcome |
 |---|---|---|

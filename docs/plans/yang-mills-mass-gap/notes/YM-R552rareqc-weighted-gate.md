@@ -1,6 +1,6 @@
 # YM-R552rareqc. Weighted inner gates, collar absorption and Gaussian taper controls
 
-Paper follow-up to YM-R552rareqb at 6b3a15e5d. The binary good-pin indicator may be replaced by the actual lower coefficient of the pinned interior gate, varying with the collar. The weighted joint bound has the same sharp two-projection form, conditional on a positive return coefficient on the true X marginal. A Gaussian control shows why a bounded good-pin region or taper tending to zero at infinity does not by itself yield a positive exact return gap, even in a gapped theory.
+Paper follow-up to YM-R552rareqb at d29361cd2. The binary good-pin indicator may be replaced by the actual lower coefficient of the pinned interior gate, varying with the collar. The weighted joint bound has the same sharp two-projection form, conditional on a positive return coefficient on the true X marginal. A Gaussian control shows why a bounded good-pin region or taper tending to zero at infinity does not by itself yield a positive exact return gap, even in a gapped theory.
 
 The proof below is self-contained. For the classical two-projection framework see P. R. Halmos, *Two subspaces*, Trans. Amer. Math. Soc. 144 (1969), DOI 10.1090/S0002-9947-1969-0251519-5, and Q. Qin, arXiv:2201.12500 (two-component Gibbs samplers and the theory of two projections). These references are bibliographic context, not new source audits. No novelty is claimed for the two-projection algebra or conventional dilation.
 
@@ -201,7 +201,7 @@ Let M>=1 be the maximal total energy multiplicity of one intended physical updat
 
 This follows from (2) by solving the quadratic at Mt, with the specified lower-eigenvalue branch. A strict margin can pay the weak slack s. If c is normalized to g_max, divide the right-hand side by g_max. Both the shell rate and update multiplicity enter the numerical feasibility.
 
-For the covered full-cube certificates R552star at 69b22ff65, the exact thresholds are t_6=37388479795/43172762984 (about 0.866020) and t_16=434927078912/2043524571361 (about 0.212832). For illustration with g_max=1, (10) gives the following required lower bounds on c; numbers are rounded approximations of the stated exact formula, not new numerical certificates.
+For the covered full-cube certificates R552star at 994556d0e, the exact thresholds are t_6=37388479795/43172762984 (about 0.866020) and t_16=434927078912/2043524571361 (about 0.212832). For illustration with g_max=1, (10) gives the following required lower bounds on c; numbers are rounded approximations of the stated exact formula, not new numerical certificates.
 
 | Shell gamma | Multiplicity M | Side 6 | Side 16 |
 | --- | ---: | ---: | ---: |

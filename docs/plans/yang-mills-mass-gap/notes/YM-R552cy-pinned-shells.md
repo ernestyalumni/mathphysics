@@ -15,7 +15,7 @@ at running coupling is open.
 ## Labels
 
 **Conjectured** pending independent review. **Source-claims**
-for CX `f4f09b4f3` and for the optional DS2 strong-coupling
+for CX `3a41b3cff` and for the optional DS2 strong-coupling
 extension in Section 6. The projection method uses the
 detectability lemma idea for products of local projections
 and Chebyshev acceleration. The estimates below are derived
@@ -386,7 +386,7 @@ It does not decide which witnesses occur under Wilson.
 Read in the paper worktree
 
 ```sh
-git merge-base --is-ancestor f4f09b4f3 HEAD
+git merge-base --is-ancestor 3a41b3cff HEAD
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '69,192p' "$N/YM-R552cx-patch-loss.md"
 sed -n '54,138p' "$N"/YM-R552bh-*.md

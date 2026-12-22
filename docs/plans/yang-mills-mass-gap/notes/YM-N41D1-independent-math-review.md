@@ -1,6 +1,6 @@
 # Independent mathematical design review of N41D1
 
-**Verdict: accept the full conjugation-sector Gram, denominator (4), numerator envelope (5), and signed CRT criterion at `85f0db9d042bd42de507bc34ecc2f0af00097c1f`.** Clarify the independent-validation prescription at line 250 before reporting a D0 validation. This is a paper design verdict. No moment, GPU primitive, error enclosure, run, or Wilson sign was verified computationally.
+**Verdict: accept the full conjugation-sector Gram, denominator (4), numerator envelope (5), and signed CRT criterion at `1d824ccb3ebd92e0b8798b5df912a6ebb7c87030`.** Clarify the independent-validation prescription at line 250 before reporting a D0 validation. This is a paper design verdict. No moment, GPU primitive, error enclosure, run, or Wilson sign was verified computationally.
 
 ## Representation and common-frame Gram, lines 9–116
 

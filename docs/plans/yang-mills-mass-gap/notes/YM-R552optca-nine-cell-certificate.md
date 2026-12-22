@@ -116,7 +116,7 @@ The actual induced-law weak patch gate at a fixed physical scale, vanishing defe
 
 ## 5. Exact arithmetic comparison
 
-The primary exact checker was frozen at d2ade0b3dd82f1082f832201620ed0cc442c47b0. A separate Kimi-derived arithmetic reader was adapted by Codex to the declared side-nine parameters, signed target and new threshold before data (freeze 624c98f05, result a2aff3dad). Both bounded replays completed. All 16 sign masses, Walsh moments, four adjacent orbits and 490 far orbits passed. Every reported exact quantity agrees between the two reducers:
+The primary exact checker was frozen at 2168096d799235a483b2d8d0e9936ae251973590. A separate Kimi-derived arithmetic reader was adapted by Codex to the declared side-nine parameters, signed target and new threshold before data (freeze 36b3c35de, result 2b3089dad). Both bounded replays completed. All 16 sign masses, Walsh moments, four adjacent orbits and 490 far orbits passed. Every reported exact quantity agrees between the two reducers:
 
 | Quantity | Exact result |
 |---|---|

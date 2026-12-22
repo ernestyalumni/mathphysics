@@ -14,7 +14,7 @@ leave the single-slice sign open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for
-CI `d191c48d4` Sections 4–5 and its native dependencies.
+CI `5a734f75e` Sections 4–5 and its native dependencies.
 The entropy accounting builds on R296 (4), (5), (10)
 and the lag entropies of R400. The new application
 compares bounded reflected readings with the same

@@ -14,7 +14,7 @@ angular truncation. The physical loss estimate is open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for CK
-`c882a8bea` Sections 1–3, CJ Section 3 and the CI return
+`a1dbe901c` Sections 1–3, CJ Section 3 and the CI return
 argument. The binary experiment specializes the idea of
 R181 Section 1. Section 4 extends the stopped likelihood
 calculation of R552aq (3). There is no assertion of
@@ -455,7 +455,7 @@ Displayed in the terminal using the notes directory
 `N` and the indicated CK, CJ and CI paths.
 
 ```sh
-git merge-base --is-ancestor c882a8bea HEAD
+git merge-base --is-ancestor a1dbe901c HEAD
 sed -n '157,193p;259,274p' "$FCK"
 sed -n '171,218p' "$FCJ"
 sed -n '203,222p' "$FCI"

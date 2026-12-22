@@ -321,7 +321,7 @@ now a statement about bounded-size tables, or about one power chosen before the 
 under the actual pin law and with sharp controls on the methods that fail. On the estimate itself, no: these are
 equivalences, so the difficulty of the sign is unchanged, and Section 9 shows that the target asks for more than a gap.
 
-## 11. Independent computation (CC-X1, registered at 71cfbdc67 before running)
+## 11. Independent computation (CC-X1, registered at 136786195 before running)
 
 File `Rust/exact-transfer/examples/ym_r552ccr_angle_check.rs`, standard library only, unchanged since registration. Command:
 `nice -n 19 taskset -c 0 ./target/release/examples/ym_r552ccr_angle_check` under `ulimit -v 500000`, 1.4 s.
@@ -351,7 +351,7 @@ The output above is abridged to selected rows. The random trials test validity o
 the constants in R552cb (12)–(13) are far from attained there. The R552cb (2) covering bound was checked on
 paper only.
 
-### CC-X2 (registered at 82fabb855 and ae6006812 before running)
+### CC-X2 (registered at 65a14c948 and 1a584e691 before running)
 
 File `Rust/exact-transfer/examples/ym_r552ccr_averaged_check.rs`, standard library, f64, one core. For the two-state
 semigroup of 9.1 at (z, p) = (1/2, 1/8) and (1/4, 1/64):
@@ -387,7 +387,7 @@ review uses it. No rerun with a changed criterion was made.
 
 ## 12. Comparison with the same-family reviews
 
-Read after the verdicts of Section 1 were committed at 82fabb855: 9ef298187 (R552by and R552bx), 328f77517 (R552bz)
+Read after the verdicts of Section 1 were committed at 65a14c948: 9ef298187 (R552by and R552bx), 328f77517 (R552bz)
 and e8ba77ac3 (R552ca). They accept the three notes, and their derivations agree with mine step by step, including
 the constants 16, 6 ell, 4(1 + rho) Delta_M and the exponent n^2 z^7. Two items here are not in them: the missing word
 "limiting" in the R552bx Result (C1), whose earlier wording was accepted in 9ef298187, and the observation that the

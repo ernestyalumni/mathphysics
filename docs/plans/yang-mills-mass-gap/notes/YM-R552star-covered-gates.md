@@ -1,9 +1,9 @@
 # YM-R552star. Patch criteria that use only crossing-free block families: the size boundary, a cube criterion at side six, and its split form
 
-> **Review notice, December 22, 2026.** Two independent reviews. YM-R552starr (`f8f0b0fb4`): Theorems 3.1 and 4.1 accepted; Theorem 2.1, Section 6 and Section 7 accepted with changes (missing justifications, and two sentences that say more than is proved).
-> YM-R552starc (`1635ac0b3`): the Gaussian parts (b3) and (c) of Theorem 2.1 accepted with the proofs given there and with the scope amendment of its Section 5. These changes are not yet written into the text below.
+> **Review notice, December 22, 2026.** Two independent reviews. YM-R552starr (`4e4aa85bb`): Theorems 3.1 and 4.1 accepted; Theorem 2.1, Section 6 and Section 7 accepted with changes (missing justifications, and two sentences that say more than is proved).
+> YM-R552starc (`698a6a39f`): the Gaussian parts (b3) and (c) of Theorem 2.1 accepted with the proofs given there and with the scope amendment of its Section 5. These changes are not yet written into the text below.
 
-Claude Opus 5.5 (`claude-opus55-r552star`), December 21, 2026. Base: a50c6558a (YM-CROSS on master 087cfdb1a). Registration and outputs: `ledger/evidence/YM-R552star/`. Programs: `Rust/exact-transfer/examples/ym_r552star_covered.rs` (floating point) and `ym_r552star_exact.rs` (exact).
+Claude Opus 5.5 (`claude-opus55-r552star`), December 21, 2026. Base: d0ae2ba62 (YM-CROSS on master 087cfdb1a). Registration and outputs: `ledger/evidence/YM-R552star/`. Programs: `Rust/exact-transfer/examples/ym_r552star_covered.rs` (floating point) and `ym_r552star_exact.rs` (exact).
 
 ## Result
 
@@ -236,7 +236,7 @@ For h = floor(n/2) and all n >= 2 this is at most 0.740, 0.616, 0.519 and 0.183 
 
 **The free gauge field, in summary.** Theorem 4.1 is an identity for the Gram coefficients, so it holds for the free gauge field as for any law. The gates it uses have positive mesh-independent lower bounds there (Theorem 2.1 (b)). Being massless, the free gauge field must and does fail the threshold. The corner pairs of (Q_B) have neither property: their gates fall towards at most 1/2 for the scalar and at least as far for Maxwell.
 
-**Two results of YM-NA1** (note at b2773442d of its branch, unreviewed; not on master).
+**Two results of YM-NA1** (note at ad6d4a090 of its branch, unreviewed; not on master).
 
 - *Clusters in {0,1}^4.* NA1 enumerates the 401 symmetry classes and finds that only the full subcubes are crossing-free, with adversary values 1, 5/4, 3/2, 27/16, 27/16. I confirm this. Theorem 2.1 (a) proves the classification for families of any size, and E4 gives the same values and the same minimum over all subsets (7/8, at the same four-block cluster). So a family inside {0,1}^4 can help only if it is uncovered and its gate exceeds 7/8, which happens at coarse mesh (YM-R552opt Theorem B at n = 2) and is excluded in the continuum limit by Theorem 2.1 (c). The larger families that remain are boxes, and Theorem 3.1 shows that they need at least 750 blocks.
 - *Maxwell pairs.* NA1 finds larger pair deviations for Maxwell than for the scalar. The proof of Theorem 2.1 (c) gives the lower limit 1/2 for Maxwell too. Whether the Maxwell limit exceeds 1/2, as NA1 suggests through a Neumann mode, is not decided here and is not needed: no uncovered family enters the criterion.
@@ -269,7 +269,7 @@ These are estimates, not results.
 
 All runs were single-threaded at nice 19 under an address-space cap of 500000 KiB, with no GPU. Two short checks ran for a few seconds beside a longer run. The CPU claim was recorded in the coordination file.
 
-- Registration 08963a861, before any code. Addendum 1 with the floating-point program, 7dbd41e9b, before the exact runs. Addendum 2 with the exact program, 9a3b4c284, before the recorded runs. Addendum 3 (side 16), 5d1cdc2c5. Addendum 4 (vector fields) with its code, 62c68c791, before E5 and F5 ran.
+- Registration 9bf357061, before any code. Addendum 1 with the floating-point program, 2d699e26f, before the exact runs. Addendum 2 with the exact program, ecac5154a, before the recorded runs. Addendum 3 (side 16), 4256b7f5f. Addendum 4 (vector fields) with its code, 3d09c03b5, before E5 and F5 ran.
 - Codex's YM-R552optc, YM-R552optca and YM-R552optr were read before registration.
 
 ```sh

@@ -2,7 +2,7 @@
 
 ## Result
 
-The fork prototype at f0cbebf1c80c9b012b07071e699d0123f3e4b8d4 builds
+The fork prototype at 5be6e39d1d6e5be336423fc841b4e6e858ab457b builds
 using both the serial C++17 and CUDA backends. The registered CPU
 instrument fixture passed in SU(2) and U(1), in both single and double
 precision. The t=0 fixture passed all 12 observed/fork component checks.
@@ -26,9 +26,9 @@ This establishes an instrument calibration for the finite Wilson proxy.
 
 ### Frozen source and execution
 
-Design registration at 19e4f138691c9721880ae4073b84415fb8a23367;
+Design registration at 503f2b978ba0eab33d1b8cf8c7fe5e879e693582;
 evidence directory renamed and the signed fixture arithmetic corrected
-before data at 5d9b7a0bfd0cfdfd56b2a9d19e6bcd5df7b14743.
+before data at 32279825f9c4b74601b8ed9ff8227f0a8691bb92.
 The original note, mathematical bounds, and production NA1 inputs
 are in the pinned source chain of this branch. The fork code adds two
 research-only commands, retaining the legacy run/bench/validate paths.

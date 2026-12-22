@@ -27,7 +27,7 @@ precision.
 
 ### Acquisition and reduction
 
-Registration e255ab8002554e16966408dc4e73b2080d5ca7f5 was accepted by the
+Registration f36a2aacb81ff8991cb431c8e5df82f96ef32526 was accepted by the
 PI before the run. It fixes the source and calibrated binary from
 NA1rp, the seed pair, geometry, single flow level, decision rule, and
 600-second cap. The exact one-shot acquisition was:
@@ -50,7 +50,7 @@ with 15 MiB memory use. The primary and independent reducers ran in
 coordination log. No repeat or partial run occurred.
 
 Reader provenance is the same as NA1rp (see the receipt
-1239368409f9747be232a6d4215c0bbfd32b72ea). For the local Qwen-assisted
+f3650a99361ec45864c29c65dce07faf37a0e587). For the local Qwen-assisted
 reader, its six per-cube signed formulas were generated offline,
 and aggregation and jackknife were corrected by Codex before data
 with independently authored file parsing. The PI held the frozen

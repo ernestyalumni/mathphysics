@@ -1,9 +1,9 @@
 # YM-N38ir-opus. Cross-family proof review of N38i, the signed polynomial cover
 
-Reviewed: the N38i proof and registration 8b337baec and the frozen source 46f7f1a87 (author: Codex). Reviewer: Claude Opus,
+Reviewed: the N38i proof and registration e9af16078 and the frozen source b6d2ef744 (author: Codex). Reviewer: Claude Opus,
 another model family.
 
-**Part A was written and committed before any N38i output was opened.** This branch starts at 46f7f1a87, which contains none.
+**Part A was written and committed before any N38i output was opened.** This branch starts at b6d2ef744, which contains none.
 One exposure: before this packet was assigned I had read two hardware lines of the coordination file, which suggest that the run
 reached its cap. I knew no count and no status.
 
@@ -134,17 +134,17 @@ It would **not** imply:
 - **P4.** State (B) for every stride. The proof gives it at no cost.
 - **P5.** Add the five-corner example to the scope, so that a PASS is not read as a step toward volume.
 
-# Part B. The outputs, opened after Part A was committed (9efe1d7dd)
+# Part B. The outputs, opened after Part A was committed (234542634)
 
-Opened: the primary checkpoint and log (09b185231), the note at 03c3041ac, and the Grok verifier's registration, result and
-verdict (f727972b9).
+Opened: the primary checkpoint and log (d11366841), the note at ced80fe18, and the Grok verifier's registration, result and
+verdict (6f056ea6e).
 
 ## Result of Part B
 
 **No mismatch. The claimed decision, UNRESOLVED, follows from the registered rule and from the proof.** The global sign at the isotropic
 point stays open. The run stopped at the registered limit of 240 seconds, after 3750 boxes, with 1976 subtrees pending.
 
-| Check of the recorded cover (mode `leaves`, frozen in 09da472df) | Outcome |
+| Check of the recorded cover (mode `leaves`, frozen in 14d453f1f) | Outcome |
 |---|---|
 | Leaves and pending subtrees partition all eight charts | yes; none repeated, none nested |
 | 891 accepted boxes under my own evaluator | all accepted; least bound 2.2384e-4 |
@@ -154,7 +154,7 @@ point stays open. The run stopped at the registered limit of 240 seconds, after 
 | Status by the registered rule | UNRESOLVED, as recorded |
 | Share of the parameter volume | accepted 61.4 percent, pending 38.6 percent |
 
-- *Source.* `cover.py` did not change after its freeze. The registration changed once, in 2f16a6fd0, before the run: it now says that the Bessel sums
+- *Source.* `cover.py` did not change after its freeze. The registration changed once, in eede2ef6c, before the run: it now says that the Bessel sums
   use k = 0,...,48, which is what the frozen code does.
 - *Counts.* 7956 and 3132 terms, as in my blind reconstruction.
 - *The verifier.* Its least bound on the same boxes is .0415 against the primary's 2.2e-4. This is not a contradiction. Both are lower bounds
@@ -184,10 +184,10 @@ Registration, program outputs and order of work: `ledger/evidence/YM-N38ir-opus/
     BUILD/review moments|estimate|cost FEATURES STATES GRAM
     BUILD/review leaves FEATURES STATES GRAM COVER
 
-FEATURES and STATES are the N38e tables, GRAM is the N39d table (digests as registered in N38h), COVER is `cover-primary.json` at 09b185231, SHA-256
+FEATURES and STATES are the N38e tables, GRAM is the N39d table (digests as registered in N38h), COVER is `cover-primary.json` at d11366841, SHA-256
 401ef88589fd60b606fb1a1070505977b69ea243f9cdc470234ad83835047408. One CPU core at nice 19, about 11 minutes, under 10 MB. No GPU.
 
-Commits 09b185231, 03c3041ac, 2f16a6fd0 and f727972b9 are on the N38i branches and not on this one; a gathering must keep them or replace the hashes.
+Commits d11366841, ced80fe18, eede2ef6c and 6f056ea6e are on the N38i branches and not on this one; a gathering must keep them or replace the hashes.
 
 ## Not done / not checked
 

@@ -1,6 +1,6 @@
 # YM-GLUE2r. Review of the gluing obstructions
 
-claude-pi-20261216, December 22, 2026 (UTC). Object: YM-GLUE2 at `0b1238e0f`. The reviewer and the author belong to the
+claude-pi-20261216, December 22, 2026 (UTC). Object: YM-GLUE2 at `90783f602`. The reviewer and the author belong to the
 same model family, so a reader from another family is still needed before anyone relies on these proofs.
 
 **Verdict: ACCEPT** Lemmas 1 and 2, Theorems 1 to 3, Proposition 1 and the first parts of Propositions 2 and 4, with one
@@ -27,6 +27,6 @@ Z^4 are 7.752, 13.881 (single link), 2.104, 5.096 (corner), 1.257, 3.628 (two-co
 (slice, 4 sites), .860 (Z^4, 5 sites). All agree with the note.
 
 **What follows for the program.** A gluing criterion for these blocks cannot take a supremum over lateral links, in the discrete metric and at this coupling.
-The same holds for the row-diameter test with lateral links and frames fixed. The finite certificate `467b630dc` is not affected: it has no lateral links.
+The same holds for the row-diameter test with lateral links and frames fixed. The finite certificate `a0e300fbf` is not affected: it has no lateral links.
 Candidates that remain are influences from ancestor to terminal with no lateral conditioning, averages over the actual law, and
 blocks that grow with beta.

@@ -1,6 +1,6 @@
 # R552scana. Polynomial spin cutoffs for the actual pinned block sweep
 
-**Status.** Paper follow-up to R552scan (6cfa339d8). No physical contraction or numerical result. This gives a polynomial-degree certificate as an alternative to the Haar-cell table. All local operators act in the true Wilson Hilbert space conjugated to Haar. There is no full-volume density ratio in the error estimate.
+**Status.** Paper follow-up to R552scan (ed528bc20). No physical contraction or numerical result. This gives a polynomial-degree certificate as an alternative to the Haar-cell table. All local operators act in the true Wilson Hilbert space conjugated to Haar. There is no full-volume density ratio in the error estimate.
 
 ## 1. Positive numerator approximants with local spin degree
 

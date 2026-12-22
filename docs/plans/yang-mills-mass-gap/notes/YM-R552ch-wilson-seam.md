@@ -18,7 +18,7 @@ for the Wilson transfer convention and the R552bo–bp
 implication. This extends the single-face calculation
 of R428c H–I and R431 using the directional repetition
 idea of R473 Section 1. It applies the tangent argument
-of R552cg `aee03fd01` (CG). All bounds concern the full
+of R552cg `5ba8db74c` (CG). All bounds concern the full
 untwisted periodic trace. There is no sector restriction.
 
 ## Evidence

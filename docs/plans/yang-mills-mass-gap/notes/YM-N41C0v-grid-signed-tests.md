@@ -1,6 +1,6 @@
 # YM-N41C0v — Finite union of coupled signed corner certificates
 
-**Status.** Prospective paper fallback extending C0u (7fd19b2cd).
+**Status.** Prospective paper fallback extending C0u (23208920b).
 It retains the same six raw finite-cap moments and common physical
 rotation. No new moment, ratio sign, full-graph estimate, or
 continuum estimate has been obtained. The option set below is fixed

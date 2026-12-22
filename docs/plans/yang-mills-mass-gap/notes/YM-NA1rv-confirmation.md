@@ -27,12 +27,12 @@ the specified jackknife decision rule. Acquisition is complete.
 
 ### Registration and acquisition
 
-Registration 4297d6bdfee3d9f7edbd28c39b4bdea3788c7d0f was
+Registration b5ae7da1922c38d1bfecae5f2223b76c7a6f9f59 was
 PI-approved before acquisition. The independent seed pair
 7311001300/7311001301 was used once. The earlier t20, t40 and t80
 pilot/screen data informed only the allocation, never the
 confirmation sample. The calibrated GPU binary of source
-f0cbebf1c80c9b012b07071e699d0123f3e4b8d4 with SHA-256
+5be6e39d1d6e5be336423fc841b4e6e858ab457b with SHA-256
 ed9454ee59fb532e029d1315b30cfcd4d0dddaf3d33f74c019a74cea95170b04
 was selected by exact hash. Logical device zero was mapped to
 the desktop RTX 3060 UUID.

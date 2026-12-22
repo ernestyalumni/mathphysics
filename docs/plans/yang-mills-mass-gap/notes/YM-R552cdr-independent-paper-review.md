@@ -1,6 +1,6 @@
 # Independent review of the two-arc signed trace
 
-**Accept the conditional equivalence (2), finite error bound (7), and unmarked control** at CD pin 2bcfd1663633832812796142ae5a69db28a0468c. Clarify the scope of the final sentence at line 434 as detailed below. The pinned paper has six numbered sections. This review covers §§4–6, equation (7), and the actual-law comparisons in §§1–3 on which §4 depends. The signed Wilson estimate remains **inconclusive**. This is a same-family paper audit and supplies no cross-family signoff.
+**Accept the conditional equivalence (2), finite error bound (7), and unmarked control** at CD pin 0d469c503b0328a3bfab82e6abbf8a3c3b75349c. Clarify the scope of the final sentence at line 434 as detailed below. The pinned paper has six numbered sections. This review covers §§4–6, equation (7), and the actual-law comparisons in §§1–3 on which §4 depends. The signed Wilson estimate remains **inconclusive**. This is a same-family paper audit and supplies no cross-family signoff.
 
 ## Which law is being tested
 

@@ -1,6 +1,6 @@
 # Independent review of the physical cap-five rounding allowance
 
-**Verdict.** Accept the uniform absolute errors for the six unnormalized raw moments at the stated equal coupling and K≤5, conditional on the specified lower rational coefficient enclosures. Reviewed `YM-N41D1-physical-rounding.md` at `6bd6d5b324451c1678d76605427e4031f82203eb`. This is a same-family paper review of a natural-language derivation (**conjectured** under the program labels).
+**Verdict.** Accept the uniform absolute errors for the six unnormalized raw moments at the stated equal coupling and K≤5, conditional on the specified lower rational coefficient enclosures. Reviewed `YM-N41D1-physical-rounding.md` at `c9f52e7565b31b147accabfa0426b3d92450f654`. This is a same-family paper review of a natural-language derivation (**conjectured** under the program labels).
 
 **Rim bound, lines 19–40.** The coefficient bounds agree with N41 (2). Using the stated factorial bound on n≥4, the first omitted majorant term is (6/5)⁸/(4!)² and successive ratios are at most 36/625. Their geometric sum is below .008. Positivity of the lower-grid coefficients and their ordering below the true coefficients give the same absolute rim supremum P=5/2 for both kernels. Since α_n≤1, the square coefficient changes by at most 2δ. The sum of (n+1)² from n=1 to 5 is 90, giving 180δ. The n=0 coefficient is fixed exactly.
 

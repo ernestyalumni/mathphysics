@@ -28,9 +28,9 @@ separately registered t80 screen the prospective next step.
 
 ### Acquisition, source and agreement
 
-Registration b850e624f0168bd1712afcf78acb34d2cb96a579 was PI-reviewed
+Registration 95d26f26bb90dc73df8659e70901686cff1d860b was PI-reviewed
 before acquisition. Used the calibrated GPU binary of source
-f0cbebf1c80c9b012b07071e699d0123f3e4b8d4, by exact hash,
+5be6e39d1d6e5be336423fc841b4e6e858ab457b, by exact hash,
 with the desktop RTX 3060 as logical device zero. The one-shot run was
 
 ```sh
@@ -118,7 +118,7 @@ Weighted equilibrium-start mean changes E[w(F_i-O)]:
 
 ### Offline decomposition and post-screen gate
 
-The primary adapter at de934acb20c8496ead27b279ceef5494cf6bfb77
+The primary adapter at 8e67cc61c76c061cb0e96b68b94fd06153fd9c2a
 changes the sealed hash, run metadata, and docstring only from
 the previously frozen t20 reader. The independent adapter was
 separately frozen before execution. The primary decomposition

@@ -2,7 +2,7 @@
 
 ## Claim and scope
 
-For the E0 averaged symmetric-power basis and E1's actual common-color projection, every central bilinear color Gram reduces to a single multiplicity matrix per color (real rational when the central coefficients are real rational in these conventions), times a fixed binomial tensor. In particular the compact projected Gram W0 factors into three multiplicity Grams divided by the **same exact singlet norm** used by E1. This removes all magnetic-index loops from the compact Gram itself and enables a streamed six-moment consumer whose local multiplicity buffers have at most \((K+1)^3(4K+1)\) coefficients. The exact coefficient generation and wall time at large cap are separate. This is a paper derivation following E0 (56280ab03), E1a, E2's interface, and the fixed basis verified on the cap-one regression. No measurement is registered here.
+For the E0 averaged symmetric-power basis and E1's actual common-color projection, every central bilinear color Gram reduces to a single multiplicity matrix per color (real rational when the central coefficients are real rational in these conventions), times a fixed binomial tensor. In particular the compact projected Gram W0 factors into three multiplicity Grams divided by the **same exact singlet norm** used by E1. This removes all magnetic-index loops from the compact Gram itself and enables a streamed six-moment consumer whose local multiplicity buffers have at most \((K+1)^3(4K+1)\) coefficients. The exact coefficient generation and wall time at large cap are separate. This is a paper derivation following E0 (0f11ee7e9), E1a, E2's interface, and the fixed basis verified on the cap-one regression. No measurement is registered here.
 
 ## 1. Central pair in the E0 convention
 

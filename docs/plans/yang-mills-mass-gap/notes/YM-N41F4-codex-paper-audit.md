@@ -1,6 +1,6 @@
 # N41F4 total ancestor color — independent paper review
 
-**REVIEW accept**, for the conditional representation-theoretic reductions at `ecda6a58b` and the direct central-product Haar projection at `d03a3626c`. Same-model-family independent paper calculation. No physical coefficient contraction ran for this review.
+**REVIEW accept**, for the conditional representation-theoretic reductions at `8f6e5f794` and the direct central-product Haar projection at `3ac27a2f1`. Same-model-family independent paper calculation. No physical coefficient contraction ran for this review.
 
 ## 1. Coefficient covariance and the central magnetic position
 

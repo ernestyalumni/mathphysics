@@ -31,7 +31,7 @@ registered future acquisition can evaluate fixed test directions.
 
 The scalar starting point is the NA1r note
 `YM-NA1r-forked-energy-bounds.md` at
-a7d2b946419f39d0274003f02f9ed3e309d693d8. For a fixed
+9e5af5a1fc2f6f0a207e603f9679d88c640ff762. For a fixed
 cube and window geometry, let b be the exterior and
 X have the conditional equilibrium law pi_b. Fix an
 observable vector f(X,b) in real d-dimensional space
@@ -293,7 +293,7 @@ matrix pencil of linear features.
 
 A prospective offline replay may use the sealed
 NA1rv confirmation at
-248f1046601c1cfed0add0d27007c8731ba4a2ed, raw SHA-256
+74f6e1b8a4abdd68606d81a7fcf811a0931f70e9, raw SHA-256
 02048a9ead49ee0228db8e9f9a28c654bc9de45c17084c77157ede39b869ac8d.
 It contains one flow level at step 5 and six raw components.
 No new acquisition is needed to explore their cross moments.

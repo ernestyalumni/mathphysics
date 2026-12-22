@@ -1,6 +1,6 @@
 # YM-N36bcr. Independent paper review of the corrected centered pencil
 
-**Reviewed:** N36bc at 42f744cc9 and N36br Opus at 68d973934. **Verdict: accept the conditional paper argument in the actual N36b setting, with the stated precision amendments below.** The numerical output and interval realization have not been rerun or independently reduced here. Cross-family review of the mathematical implication is separate from cross-family reproduction of the arithmetic.
+**Reviewed:** N36bc at 1b2f5bdb9 and N36br Opus at c1a3dfc0b. **Verdict: accept the conditional paper argument in the actual N36b setting, with the stated precision amendments below.** The numerical output and interval realization have not been rerun or independently reduced here. Cross-family review of the mathematical implication is separate from cross-family reproduction of the arithmetic.
 
 ## 1. The true and reciprocal pencils
 
@@ -60,7 +60,7 @@ e0,q_0ge0) (and specify (0le d<1)). The last sign above does require (q_0ge0); (
 
 ## 3. The separate C8 cover at eta = 0
 
-The Opus R6 reader at 68d973934, functions `pencil`, `certify` and `r6` in `ym_n36br_review.rs`, uses the other exact valid hyperplane, (c^{mathsf T}widehat Gc_F=0). In that case set (u=widehat Gc). Then (u^{mathsf T}c_F=0) already, and
+The Opus R6 reader at c1a3dfc0b, functions `pencil`, `certify` and `r6` in `ym_n36br_review.rs`, uses the other exact valid hyperplane, (c^{mathsf T}widehat Gc_F=0). In that case set (u=widehat Gc). Then (u^{mathsf T}c_F=0) already, and
 [
  u^{mathsf T}Bule q'(1-d)u^{mathsf T}widehat G^{-1}u
                     le q' u^{mathsf T}G^{-1}u

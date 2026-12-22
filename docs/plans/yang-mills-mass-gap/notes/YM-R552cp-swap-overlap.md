@@ -14,7 +14,7 @@ It leaves genuinely interacting repairs and temporal decay open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for CO
-`906d60411` Sections 1–3, CM Sections 1 and 4 and the
+`c56f84217` Sections 1–3, CM Sections 1 and 4 and the
 sphere identities in CK. The swap affinity convention also
 appears in R188 around (9) for different variables. Here
 the cut is spatial and the estimates are conditional on
@@ -395,7 +395,7 @@ Displayed in the terminal from the worktree, using
 the notes directory `N` and paths for CO, CM, CK, CN.
 
 ```sh
-git merge-base --is-ancestor 906d60411 HEAD
+git merge-base --is-ancestor c56f84217 HEAD
 sed -n '26,105p;126,156p' "$FCO"
 sed -n '102,128p' "$FCO"
 sed -n '35,60p;94,121p' "$FCM"

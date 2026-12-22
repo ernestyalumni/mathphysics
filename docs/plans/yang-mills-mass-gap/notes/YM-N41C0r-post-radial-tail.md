@@ -1,6 +1,6 @@
 # N41 C0r. Post-radial shared-rim cutoff bounds
 
-**Status.** Paper bound and prospective arithmetic design. This improves the pre-radial C0 allowance in the connected-corner note at b8f661b6b, Section 7. It retains every allowed electric spin and the common shared-frame conjugation. No new physical row calculation or cutoff-independent row sign is claimed.
+**Status.** Paper bound and prospective arithmetic design. This improves the pre-radial C0 allowance in the connected-corner note at e8f669ea7, Section 7. It retains every allowed electric spin and the common shared-frame conjugation. No new physical row calculation or cutoff-independent row sign is claimed.
 
 ## 1. Exact Haar sector norm after the two nonshared radial averages
 

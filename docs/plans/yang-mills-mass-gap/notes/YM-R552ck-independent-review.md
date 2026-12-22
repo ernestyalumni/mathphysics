@@ -1,6 +1,6 @@
 # Independent paper review of the straight Wilson path and its fine fiber
 
-**Verdict: accept (1)–(8) at `c882a8beabc30ea6a3c6c49cbe2d93f43b9b3434`, with a wording correction at lines 265–267.** The near-Haar straight product, the exactly pinned product constraint in a split, and the conditional law of the whole fine slice are three different statements. The proofs distinguish them. The fine-fiber obstruction is a finite-regulator Wilson result averaged over actual pins, uniform in the stated boxes and partitions as bare $\beta\to\infty$. No continuum or running-coupling theorem is needed for it. The remaining transport estimate and the single-slice sign are **conjectured** inputs. This is a same-family independent paper review. The CJ and CI native implications are **source-claims** here.
+**Verdict: accept (1)–(8) at `a1dbe901cf3d86e1900388b7eda65e6ddb26e4a4`, with a wording correction at lines 265–267.** The near-Haar straight product, the exactly pinned product constraint in a split, and the conditional law of the whole fine slice are three different statements. The proofs distinguish them. The fine-fiber obstruction is a finite-regulator Wilson result averaged over actual pins, uniform in the stated boxes and partitions as bare $\beta\to\infty$. No continuum or running-coupling theorem is needed for it. The remaining transport estimate and the single-slice sign are **conjectured** inputs. This is a same-family independent paper review. The CJ and CI native implications are **source-claims** here.
 
 ## One path and a grid, lines 28–155. Accept.
 

@@ -17,7 +17,7 @@ control violates both tests. The Wilson sign remains open.
 for the native passage of CI, CJ and CL, and for the parallel
 Maxwell calibration. The acting PI suggested the two scalar
 choices in Section 4 and the stationary least-squares check.
-Use the time slab CR `5cf53d946` only in its stated mesh regime.
+Use the time slab CR `ab8293f50` only in its stated mesh regime.
 
 ## Evidence
 
@@ -257,7 +257,7 @@ From the worktree root, with `CAL` the parallel calibration
 revision recorded in the tracker submission, I used
 
 ```sh
-git merge-base --is-ancestor 5cf53d946 HEAD
+git merge-base --is-ancestor ab8293f50 HEAD
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '1,38p;42,78p;173,195p' "$N/YM-R552ci-open-return.md"
 sed -n '175,217p' "$N/YM-R552cj-conditional-memory.md"

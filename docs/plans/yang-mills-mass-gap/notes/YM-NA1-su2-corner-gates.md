@@ -8,7 +8,7 @@ Claude Opus 5.5 (`claude-opus55-na1`), December 21, 2026. Base: master 087cfdb1a
    - the pinned lattice Maxwell law has larger pair deviations than the scalar field, 0.292, 0.330, 0.355 for delta_3 and 0.230, 0.269, 0.299 for delta_4 at n = 4, 6, 8;
    - star clusters cannot replace the pairs in the argument of YM-R552opt Section 2: inside {0,1}^4 the only crossing-free clusters are the full subcubes, and the axis adversary satisfies all their gates up to a value of at least one.
 2. **The new target is statement (N)** of YM-CMV7root: no balanced gauge-invariant tests with vanishing block energy as the window grows. The design measures R = E_J(u)/Var(u) for flowed energy densities in windows of J blocks per side. On the Wilson law the block energy is exactly the mean conditional variance under redrawing one cube, so it can be sampled without a trial law.
-3. **What the test can do.** Each measured R is an upper limit on the constant omega of (N) for this law and block side. Falling of R with J at all accessible sizes counts against (N) for the tested class. Leveling off proves nothing. The rule is registered (b9121cb9d).
+3. **What the test can do.** Each measured R is an upper limit on the constant omega of (N) for this law and block side. Falling of R with J at all accessible sizes counts against (N) for the tested class. Leveling off proves nothing. The rule is registered (167f96d23).
 4. **The estimates are feasible.** In CPU pilots at couplings outside the production set, R falls with exponent 1.86 +- 0.42 between J = 3 and 6 for U(1) and with -0.65 +- 0.40 for SU(2). The planned statistics should reduce these errors by a factor of about three.
 5. **The sampler passes its registered checks,** including an exact value: with Haar links and no flow R must equal 1 + 2/n. A run of 25,000 configurations gives 2.0004, 2.0010 and 1.9952 at n = 2, with errors of 0.9, 0.8 and 0.4 percent.
 6. **Production: the registered verdict on SU(2) is UNDECIDED** (Section 4). The instrument is valid: U(1) falls (alpha = 1.712 +- 0.132) and SU(2) at strong coupling is level. SU(2) at beta = 2.3235 is LEVEL (alpha = 0.235 +- 0.120). SU(2) at beta = 2.5275 is UNDECIDED (alpha = 1.426 +- 1.256), because its largest window is dominated by noise. Two reducers from different model families agree in every value.
@@ -89,7 +89,7 @@ Pilot values, chosen settings and all exposures are in Section 9 of the registra
 
 ### 4. Production
 
-All twelve registered runs were made on December 21, 2026. The outputs are `production-output.txt` (producer) and `second-reducer/output.txt` (blind reducer, Grok 4.7, program frozen at 274eff1c6 before any data were read).
+All twelve registered runs were made on December 21, 2026. The outputs are `production-output.txt` (producer) and `second-reducer/output.txt` (blind reducer, Grok 4.7, program frozen at 968eaa196 before any data were read).
 
 | Group | R at the three windows | alpha (registered pair) | Class | Required or predicted |
 |---|---|---|---|---|
@@ -109,11 +109,11 @@ All twelve registered runs were made on December 21, 2026. The outputs are `prod
 **Departures from the plan.**
 
 - *Card.* The second card reached its shutdown temperature during B-w24, so group B was repeated on the first card (addendum 2). The second card's B-w12 and B-w16 are byte-identical to the repeated files, and its 366 finished configurations of B-w24 are an exact prefix of the new file.
-- *Second reducer.* The brief did not mention the title line of the data files. The frozen program rejected all files (`second-reducer/output-attempt1.txt`; commit a24239154 holds only these errors, although its message calls them output). The producer's reduction was read before this was noticed. The unchanged program was then run on copies without that one line.
+- *Second reducer.* The brief did not mention the title line of the data files. The frozen program rejected all files (`second-reducer/output-attempt1.txt`; commit 72ead1ffb holds only these errors, although its message calls them output). The producer's reduction was read before this was noticed. The unchanged program was then run on copies without that one line.
 
 ### 5. Follow-up YM-NA1b
 
-Registration 12e180dea: group B again, with new seeds and 4000 and 2000 configurations at J = 3 and 6. The primary class omits the center family, and the YM-NA1 class is secondary. Grok's reducer, extended without access to data or results, was frozen at 6360bf938 and its output committed at ee652f872 before the producer's reduction was run. The two reductions agree in every value.
+Registration 7679d5829: group B again, with new seeds and 4000 and 2000 configurations at J = 3 and 6. The primary class omits the center family, and the YM-NA1 class is secondary. Grok's reducer, extended without access to data or results, was frozen at cfcef6dd9 and its output committed at 79ed0185f before the producer's reduction was run. The two reductions agree in every value.
 
 | Class | R at J = 3 | R at J = 6 | alpha | Class of the pair |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 # YM-R552starc. Independent Green-limit and relative-Hodge audit
 
-**Reviewed:** R552star at 69b22ff65, and Grok's independent R552starr review at f8f0b0fb4. **Proposed verdict:** accept the Gaussian conclusions of Theorem 2.1(b3),(c) with the proofs below and the scope amendment in Section 5. The vector corner proof is restricted to the particular conserved currents needed for the upper bound. It does not assume convergence of a general gauge-fixed Green function. No numerical computation or new reduction was run.
+**Reviewed:** R552star at 994556d0e, and Grok's independent R552starr review at 4e4aa85bb. **Proposed verdict:** accept the Gaussian conclusions of Theorem 2.1(b3),(c) with the proofs below and the scope amendment in Section 5. The vector corner proof is restricted to the particular conserved currents needed for the upper bound. It does not assume convergence of a general gauge-fixed Green function. No numerical computation or new reduction was run.
 
 The box part of Theorem 2.1(a), the uncovered-crossing geometry from its proof, and the Gram criterion of Theorem 4.1 are inputs here. The latter's rational arithmetic was reviewed by Grok; this audit does not duplicate it.
 

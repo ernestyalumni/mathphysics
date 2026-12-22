@@ -2,7 +2,7 @@
 
 ## Result
 
-**ACCEPT** the paper estimates (1)--(7) at 7fd72fd94,
+**ACCEPT** the paper estimates (1)--(7) at 653b4491b,
 including both actual nonshared-frame averages, the
 cross-label magnetic operator norm, and the mean and
 two-replica moment tail bounds. The translated-character
@@ -26,8 +26,8 @@ GPU, or master edit.
 
 ## Evidence
 
-Reviewed pinned note 7fd72fd94, C0r sections 1--4.
-Opened N41-connected-corner.md at b8f661b6b lines
+Reviewed pinned note 653b4491b, C0r sections 1--4.
+Opened N41-connected-corner.md at e8f669ea7 lines
 518--558 (common-frame representation), 949--1014
 (pre-radial cutoff) and YM-N38b-all-spin-corner.md at
 087cfdb1a lines 21--25 (positive factorial spin tail

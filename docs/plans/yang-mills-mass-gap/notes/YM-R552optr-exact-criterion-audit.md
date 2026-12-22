@@ -4,7 +4,7 @@
 
 ## Exact arithmetic
 
-Registration and primary source ae14593c9; independent Kimi K3.1 Pro through TokenRouter frozen at 68f7b774e, from only mathematical definitions. The long initial request timed out; the short code-only request returned a different exact checker. Desktop primary sums directed offset neighbors into reflection/permutation orbits; Kimi computes full rows for all orbit members and checks every lifted full-system residual. Both use exact fractions. Mac and desktop completed and released their claims. All six values and coefficient checks agree exactly.
+Registration and primary source 4f80a58fe; independent Kimi K3.1 Pro through TokenRouter frozen at 6039a0485, from only mathematical definitions. The long initial request timed out; the short code-only request returned a different exact checker. Desktop primary sums directed offset neighbors into reflection/permutation orbits; Kimi computes full rows for all orbit members and checks every lifted full-system residual. Both use exact fractions. Mac and desktop completed and released their claims. All six values and coefficient checks agree exactly.
 
 | Patch side r | gamma_r | gamma_r >= 1 |
 |---:|---:|---|

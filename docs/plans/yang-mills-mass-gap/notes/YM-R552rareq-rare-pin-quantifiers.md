@@ -13,7 +13,7 @@ The pinned gates for the native law remain unproved. This note does not duplicat
 
 ## 1. The needed quantifiers
 
-Sources: R552bg, equation (1) and the passage to (3), (5); R552bi, equations (2)--(4) and the pin conditioning in its tree; R552star at 69b22ff65, Theorem 4.1; rare-pin registration at a74642f8c; CMV7root at bf95d8525, equation (3.1) and Theorem 4.2.
+Sources: R552bg, equation (1) and the passage to (3), (5); R552bi, equations (2)--(4) and the pin conditioning in its tree; R552star at 994556d0e, Theorem 4.1; rare-pin registration at 9ff672243; CMV7root at bd212885e, equation (3.1) and Theorem 4.2.
 
 Write y for the actual collar draw. The needed split input on the pinned law q_y is the existence of a measurable nonnegative bounded eta(y) with vanishing returned mean, and, for every pair of [0,1]-valued tests a(X), b(Y),
 

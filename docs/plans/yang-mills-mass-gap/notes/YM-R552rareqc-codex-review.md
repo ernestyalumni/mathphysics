@@ -1,6 +1,6 @@
 # YM-R552rareqc: independent paper review of the weighted gate and weak dilation
 
-Target: `YM-R552rareqc-weighted-gate.md` at dbcb8bf18, following the binary good-pin result at 6b3a15e5d. Reviewer: Codex (same model family, independent paper derivation).
+Target: `YM-R552rareqc-weighted-gate.md` at 0f2660240, following the binary good-pin result at d29361cd2. Reviewer: Codex (same model family, independent paper derivation).
 
 ## Result
 

@@ -14,7 +14,7 @@ still precludes the required continuum estimate.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for
-CM `00187bb1d` Sections 1–3, the tilt identities in CK
+CM `c8dd92dc1` Sections 1–3, the tilt identities in CK
 and the CL score experiment. We give the paper proof
 including the weighted disk estimate. No priority
 claim is made for the inequalities used in isolation.
@@ -360,7 +360,7 @@ Displayed in the terminal from the worktree using the
 indicated CM, CK and CL note paths.
 
 ```sh
-git merge-base --is-ancestor 00187bb1d HEAD
+git merge-base --is-ancestor c8dd92dc1 HEAD
 sed -n '37,75p;134,164p;189,211p' "$FCM"
 sed -n '91,119p;302,355p' "$FCM"
 sed -n '60,75p;209,224p' "$FCK"

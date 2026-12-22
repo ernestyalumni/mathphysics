@@ -1,6 +1,6 @@
 # N41F5 — A directed invariant Gram certificate for signed row moments
 
-**Status.** Alternative prospective certificate. It complements the verified cap-one Bernstein cover and F4 total-color reduction d03a3626c. This is a standard Gram/sum-of-squares approach specialized to the finite ancestor matrix functions and the actual signed moment inequalities. It provides no new numerical sign or full-spin proof. For exact coefficient rounding and tail transfer see C0r/C0s separately.
+**Status.** Alternative prospective certificate. It complements the verified cap-one Bernstein cover and F4 total-color reduction 3ac27a2f1. This is a standard Gram/sum-of-squares approach specialized to the finite ancestor matrix functions and the actual signed moment inequalities. It provides no new numerical sign or full-spin proof. For exact coefficient rounding and tail transfer see C0r/C0s separately.
 
 ## 1. Hermitian Gram form on the group
 

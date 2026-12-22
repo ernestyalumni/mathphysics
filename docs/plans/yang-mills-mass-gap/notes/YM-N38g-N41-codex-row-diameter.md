@@ -1,6 +1,6 @@
 # YM-N38g/N41. Independent normalized-row diameter bound
 
-Paper-only derivation on the reviewed N41 line at 4034e03d0. The abstract claim was supplied by the PI before the independent derivation. No concurrent proposed derivation or numerical acquisition was used.
+Paper-only derivation on the reviewed N41 line at 03817c2a5. The abstract claim was supplied by the PI before the independent derivation. No concurrent proposed derivation or numerical acquisition was used.
 
 ## Result
 
@@ -89,7 +89,7 @@ The symmetric bound cannot be universally improved over this range, which includ
 
 ### 3. Actual finite pinned Wilson return
 
-N38g (YM-N38g-true-return-row-variance.md lines 13--25) and N41 (YM-N41-connected-corner.md lines 125--172 at 31f73df21) provide the right common-profile hypothesis. Recheck it directly on the original ring.
+N38g (YM-N38g-true-return-row-variance.md lines 13--25) and N41 (YM-N41-connected-corner.md lines 125--172 at 623c9d87b) provide the right common-profile hypothesis. Recheck it directly on the original ring.
 
 Let m be the probability chord Haar reference, D the symmetric positive ordinary electric density, h the magnetic half-weight and \(T(x,y)=h(x)D(x,y)h(y)\) the one-step transfer. For early pin b at time zero, queried \(x=X_{t-1},y=X_t\), and \(2\le t\le P-1\), the actual joint conditional density relative to m(dx)m(dy) is proportional to
 \[
@@ -151,7 +151,7 @@ The respective strict comparisons are \(240<241\), \(40<41\), and \(50\cdot29050
 
 ### 5. Consequences for the existing finite-graph bounds
 
-The N38g input at \(\beta_t=11949/5000\) gives e<1/8 uniformly at \(|\beta_s|\le0.3\), conditional on the earlier directed electric envelope (N38g lines 27--32). Thus the actual-ring comparison on that finite graph at stride one now has q=1/5 instead of q=1/2. The N41 two-square shared-edge note and its independent review at 4034e03d0 give e<581/5000 at \(\beta_t=\beta_s=11949/5000\). The last row of the table supplies q=9/50 instead of q=21/50, with the same stride, every early pin and permitted terminal time on the ordinary finite two-face graph. This leaves the N41 full double-corner joined-moment and variance budget open.
+The N38g input at \(\beta_t=11949/5000\) gives e<1/8 uniformly at \(|\beta_s|\le0.3\), conditional on the earlier directed electric envelope (N38g lines 27--32). Thus the actual-ring comparison on that finite graph at stride one now has q=1/5 instead of q=1/2. The N41 two-square shared-edge note and its independent review at 03817c2a5 give e<581/5000 at \(\beta_t=\beta_s=11949/5000\). The last row of the table supplies q=9/50 instead of q=21/50, with the same stride, every early pin and permitted terminal time on the ordinary finite two-face graph. This leaves the N41 full double-corner joined-moment and variance budget open.
 
 **Additional three-face magnetic interval.** From N38g (2), on that graph at the same temporal coupling, \(e_2<0.045\) is inherited from the earlier electric envelope. With magnetic s=beta_s,
 \[

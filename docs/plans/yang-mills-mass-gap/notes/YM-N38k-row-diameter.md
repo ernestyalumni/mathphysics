@@ -1,6 +1,6 @@
 # YM-N38k. Sharper signed row-diameter bound
 
-**Status:** paper derivation, awaiting independent cross-family review. No solver or numerical run. Inputs: N38g's true-return mixture and earlier N38b electric ceiling, independently checked N38ja finite-corner cover at 3c97b81c9, and the N41 connected-graph sufficient formulas at 224130978. The new step uses only two normalized nonnegative densities' common L2 bound. It gives no connected-graph moment measurement or continuum estimate.
+**Status:** paper derivation, awaiting independent cross-family review. No solver or numerical run. Inputs: N38g's true-return mixture and earlier N38b electric ceiling, independently checked N38ja finite-corner cover at db5cdda6c, and the N41 connected-graph sufficient formulas at 224130978. The new step uses only two normalized nonnegative densities' common L2 bound. It gives no connected-graph moment measurement or continuum estimate.
 
 ## 1. The eventwise quadratic
 

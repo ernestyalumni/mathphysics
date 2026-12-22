@@ -14,7 +14,7 @@ A physical lower bound on the exposure remains open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for
-CQ `59b1a6679`, especially its Neumann identity,
+CQ `b981140cb`, especially its Neumann identity,
 adaptive coupling and conditional variance proof,
 and for the CL score experiment. This is a slab of the
 original periodic SU(2) Wilson measure. R179 (1)
@@ -517,7 +517,7 @@ Displayed from the isolated worktree using the
 indicated note variables and notes directory `N`.
 
 ```sh
-git merge-base --is-ancestor 59b1a6679 HEAD
+git merge-base --is-ancestor b981140cb HEAD
 sed -n '25,73p;132,198p;242,278p' "$FCQ"
 sed -n '362,434p;572,602p' "$FCQ"
 sed -n '432,473p' "$FCQ"

@@ -5,7 +5,7 @@ Claude Opus 5.5 (`claude-opus55-nonab`), December 21, 2026. Base: master 087cfdb
 **Targets.** SU(2) Wilson theory, or the native output law built from it.
 
 - **Q_B** (YM-R552opt, Section 7): one r = 4 cube gate and 24 corner-pair gates at one fixed physical cell size, with margin Lambda > 0.
-- **(N)** (YM-CMV7root at bf95d8525, Section 4.6): no balanced slow tests, uniformly in the window J. It needs no numerical margin.
+- **(N)** (YM-CMV7root at bd212885e, Section 4.6): no balanced slow tests, uniformly in the window J. It needs no numerical margin.
 - **Bridge input:** the averaged comparison R552bp (1), or the two-ended angle rho < 1/2.
 - **kappa** (ledger C78): the short-side cost at most 1/45 at one physical length.
 
@@ -56,7 +56,7 @@ No mass-gap claim is made, and no status changes.
 
 Not opened: Guth, Frohlich–Spencer, King and Gopfert–Mack themselves (the publisher pages returned no text), and Tomboulis–Yaffe. They are used through the citing papers above. From memory, unverified: Simon and Luscher (both 1983) on discrete spectra for classically flat potentials; Singer (1981).
 
-Program sources: YM-R552ir, YM-R552opt, YM-R01, R04, R06, R107, R107b, R115r, R118, R119, R125, G03, G03b, N09, N13, N20b, N22, N22c, N25 to N27, Q01 and R701 on master. On sibling lines, cited by hash: YM-SUSY5r 452d01ef, YM-N40-opus-review ef3818c36, YM-CMV7root bf95d8525, YM-R552cc-opus-review 2910ff7d3.
+Program sources: YM-R552ir, YM-R552opt, YM-R01, R04, R06, R107, R107b, R115r, R118, R119, R125, G03, G03b, N09, N13, N20b, N22, N22c, N25 to N27, Q01 and R701 on master. On sibling lines, cited by hash: YM-SUSY5r 8facd1e6, YM-N40-opus-review 6f3da21a9, YM-CMV7root bd212885e, YM-R552cc-opus-review be24b0973.
 
 ### 2. Filters that every candidate must pass
 
@@ -226,7 +226,7 @@ Common rules: a registration before any run, two reducers, and U(1) at beta = 1.
 
 ### 6. The arithmetic check
 
-Registration `ledger/evidence/YM-NONAB/registration.md` (c4ee4a427), before any code. Program `Rust/exact-transfer/examples/ym_nonab_flux_ratio.rs`, standard library only. Output `ledger/evidence/YM-NONAB/output.txt`. From the repository root:
+Registration `ledger/evidence/YM-NONAB/registration.md` (f32eee0ee), before any code. Program `Rust/exact-transfer/examples/ym_nonab_flux_ratio.rs`, standard library only. Output `ledger/evidence/YM-NONAB/output.txt`. From the repository root:
 
 ```sh
 rustc -O --edition 2021 -C codegen-units=1 \
@@ -251,7 +251,7 @@ All registered predictions held. The direct and dual formulas agree to 3.4e-16. 
 ## Questions for the strategist
 
 1. Should kappa (C78) be listed next to Q_B and (N) as a root target? It is the only target that the center-flux data can feed, it passes both abelian filters, and its implication to the spectral exclusion is kernel-checked under its hypotheses.
-2. The YM-R552cc review (2910ff7d3, Section 9, unreviewed) finds the two-ended angle strictly stronger than a gap and recommends R552bp (1). Should mechanisms for the bridge route be judged against R552bp (1) only? This note assumed so.
+2. The YM-R552cc review (be24b0973, Section 9, unreviewed) finds the two-ended angle strictly stronger than a gap and recommends R552bp (1). Should mechanisms for the bridge route be judged against R552bp (1) only? This note assumed so.
 
 ## Resume here
 

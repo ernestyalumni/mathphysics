@@ -1,6 +1,6 @@
 # YM-R552rareqb: independent paper review of the good-pin return and rare-pin obstruction
 
-Target: `YM-R552rareqb-good-pin-return.md` at 6b3a15e5d and its base `YM-R552rareq-rare-pin-quantifiers.md` at 605779ce3. Reviewer: Codex (same model family, independent derivation).
+Target: `YM-R552rareqb-good-pin-return.md` at d29361cd2 and its base `YM-R552rareq-rare-pin-quantifiers.md` at efadffe8f. Reviewer: Codex (same model family, independent derivation).
 
 ## Result
 

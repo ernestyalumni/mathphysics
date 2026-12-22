@@ -1,6 +1,6 @@
 # Independent paper review of the averaged four-slice comparison
 
-**Accept CF at 8bc4fd211873e359f15fecc84371ead249d55f97 and the CE calculations at 81ed7525a11baefe53afabe8609f3285c6a43bce.** The finite table estimates the smallest bounded-test defect of BP (1) under the original ring law. Sufficiency uses any certified small errors. The converse for this certificate additionally uses heat caps with the specified limiting durations. This same-family audit leaves the paper implications **conjectured** under the program's truth standard. The running Wilson sign is **inconclusive**.
+**Accept CF at c947bc485e5067e7108b3e4ed09ddee165f5c9d3 and the CE calculations at 7331a3339179989d6a35f25abab68f7f58db6bbe.** The finite table estimates the smallest bounded-test defect of BP (1) under the original ring law. Sufficiency uses any certified small errors. The converse for this certificate additionally uses heat caps with the specified limiting durations. This same-family audit leaves the paper implications **conjectured** under the program's truth standard. The running Wilson sign is **inconclusive**.
 
 ## CF
 

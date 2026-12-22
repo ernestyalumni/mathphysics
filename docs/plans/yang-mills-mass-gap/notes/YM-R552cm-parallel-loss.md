@@ -14,7 +14,7 @@ of the required variance on physical scales remains open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for
-CL `9087c4696` Sections 1–3, CK Sections 1 and 3 and
+CL `acce3bc71` Sections 1–3, CK Sections 1 and 3 and
 the normalized face comparison CH (1). All statements
 use the full periodic four-dimensional SU(2) Wilson law
 at isotropic \(\beta\ge0\). The argument below concerns
@@ -447,7 +447,7 @@ Displayed in the terminal from the worktree, with
 the CH, CK and CL note paths in the variables below.
 
 ```sh
-git merge-base --is-ancestor 9087c4696 HEAD
+git merge-base --is-ancestor acce3bc71 HEAD
 sed -n '27,53p' "$FCH"
 sed -n '61,75p' "$FCK"
 sed -n '42,58p;210,223p' "$FCK"

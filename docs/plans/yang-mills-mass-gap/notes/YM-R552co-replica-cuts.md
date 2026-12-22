@@ -14,7 +14,7 @@ small components. That weight remains open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for
-CN `66889ec30` Sections 4–6 and the score experiments
+CN `ac60cac67` Sections 4–6 and the score experiments
 of CL and CM. Here we only improve the comparison
 of \(W_i(A)\) to \(U_i\) in CN (7). We make no
 change to the temporal exterior comparison.
@@ -417,7 +417,7 @@ Displayed from the isolated worktree in the terminal
 with the CN and CM paths in the variables below.
 
 ```sh
-git merge-base --is-ancestor 66889ec30 HEAD
+git merge-base --is-ancestor ac60cac67 HEAD
 sed -n '180,252p;285,325p' "$FCN"
 sed -n '193,241p;326,346p' "$FCN"
 sed -n '49,85p;164,202p' "$FCM"

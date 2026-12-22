@@ -18,7 +18,7 @@ A physical-size running-coupling estimate is open.
 
 **Conjectured** pending independent paper review. **Source-claims** for
 CL Sections 1–2, CM Section 1, CN Section 4, CQ, CH's normalized face
-deletion consequence, and R552cr `1ba15e96e` Sections 2–4. This R552cr
+deletion consequence, and R552cr `13441d43e` Sections 2–4. This R552cr
 citation denotes the earlier local score-overlap note. An independent
 packet also named R552cr concerns conditioning on both ends of a
 longer temporal slab. The two constructions have different pins.

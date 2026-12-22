@@ -1,6 +1,6 @@
 # YM-GLUE1. Gluing finite certificates across shared links: a block criterion, and why thin regions cannot satisfy one at beta = 2.3898
 
-> **Review notice, December 22, 2026.** Reviews YM-GLUE1r (`645043b03`) and YM-GLUE1s (`360a01a91`), both within the author's model family: accepted, no error found. Four corrections of the text below are part of the accepted statement.
+> **Review notice, December 22, 2026.** Reviews YM-GLUE1r (`486c43423`) and YM-GLUE1s (`6792df003`), both within the author's model family: accepted, no error found. Four corrections of the text below are part of the accepted statement.
 > (1) The positivity step of section 5 is written out in YM-GLUE1s, section 2. (2) The bound "B < 1.8 l_1" is false in some cells and is replaced there by a condition checked in every cell. (3) Theorem 3 holds for every even L >= 6, and its scalar inputs, with J(2.3898) < 1/4, are certified by
 > integer interval arithmetic. (4) Corollary 4 (b) is to be read as in YM-GLUE1s, section 6.
 
@@ -41,7 +41,7 @@ A tighter one-corner or two-corner certificate does not change items 2 to 4. The
 | Theorem 3 | **conjectured**; paper proof that ends in a two-parameter scalar inequality, computed in double precision, not interval arithmetic. The margin is 1.07 percent |
 | Order at P = 2, 3, 4, 5 | computed (Monte Carlo); public critical couplings are **source-claims** |
 | R_V at n = 2, 3, 4, 6 | computed lower estimates; the extrapolation in n is a guess |
-| e_join < .0978 (YM-N41F12, 9f96da196) | computed exactly there, one program, unreviewed; used only in the budget of section 7 |
+| e_join < .0978 (YM-N41F12, 30ec8bb95) | computed exactly there, one program, unreviewed; used only in the budget of section 7 |
 | Statements on the two public sources (section 9) | source-claims, with my reading |
 
 **Earlier work.** Clustering uniform in the spatial field excludes a deconfined phase: Borgs and Seiler 1983, (II.54), and the remark in YM-R109. Their Corollary III.5 and Theorem III.7
@@ -113,7 +113,7 @@ the kernel of L_s is gauge invariant in each unpinned slice. Hence L_s multiplie
 reverse direction, for L_s*. The operator K_s = L_s* L_s is compact with a smooth kernel, so its eigenfunctions are Lipschitz, and an eigenvalue on a nonconstant
 eigenfunction is at most (B exp(-as))^2. QED
 
-**Lateral links.** The influence W_V conditions on every exterior link, lateral ones included, and takes the supremum over them. YM-GLUE2 (0b1238e0f) proves that such a supremum fails in the discrete
+**Lateral links.** The influence W_V conditions on every exterior link, lateral ones included, and takes the supremum over them. YM-GLUE2 (90783f602) proves that such a supremum fails in the discrete
 metric for the single link, the corner, the two-corner block and small cubes (up to four sites per side on Z^4). Theorem 1 does **not** escape this for small blocks. The metric here is different (distance per unit change of the pin), so the counts of YM-GLUE2 do not transfer literally,
 but Theorem 2 excludes single links, and the computed order excludes plaquettes, corners, the two-corner block and boxes up to four sites, in every metric. The only blocks left are boxes of at least five sites, where the
 boundary count falls like 1/n; the count of YM-GLUE2 also stops deciding there (.860 at n = 5). The other way out is to pay for bad pins by their probability (R552rare, Theorem 4.1), which Theorem 1 does not do.
@@ -309,8 +309,8 @@ The registered decision records order at P = 2, 3, 4, 5. Period 5 is close to cr
 
 | Input | row diameter v(e) = sqrt(e)/(1-e) | room at q = 1/2 | neighbor sum forced by Theorem 3 (data one cell thick) | forced by computed order (data that embed in period 5) |
 |---|---:|---:|---:|---:|
-| F11, e < .20616 (certified; audited in 427f44096) | .57197 | .00539 | > .00539 | >= .428 |
-| F12, e < .0978 (computed exactly in 9f96da196, unreviewed) | .34663 | .23072 | > .23072 | >= .653 |
+| F11, e < .20616 (certified; audited in e8b83b4e8) | .57197 | .00539 | > .00539 | >= .428 |
+| F12, e < .0978 (computed exactly in 30ec8bb95, unreviewed) | .34663 | .23072 | > .23072 | >= .653 |
 
 The last two columns concern valid upper bounds for H_cc'. The influence of a row on its neighbor one cell away uses data two cells thick, so for the actual neighbor sum the last column is the relevant one. F12 improves the room by a factor of 43 and also gives K_1 <= .1201 on its own graph, but the forced neighbor sum grows with the room. The sampled values of N38jar (row .130, first-shell sum .277, together .407) are below .577. There is no contradiction: they are lower bounds at selected ancestors
 and one shell, and (3) needs the supremum over all ancestors and the indirect propagation. Theorem 1 has no separate row term: the total influence of the boundary on a block, R_V, must be below 1 for some gap, and below 3^(-h/2) for the rate (1/2) log 3.
@@ -356,7 +356,7 @@ Both are unrefereed **source-claims**; I read them for their bearing on this pac
 
 Evidence: `ledger/evidence/YM-GLUE1/` (registration, `run.sh`, outputs); programs `Rust/lattice-gauge/examples/ym_glue1.rs` and `ym_glue1_scalar.rs`. Checks S, B and D were registered before their runs. Check G and the first cells of `rate` were seen in trial runs before
 the parameters were fixed. The search that led to Theorem 3 and the `moments` runs were exploratory. The last line of `rate` in `output-scalar.txt` does not show the weight ratio 7.25, which a rerun of the final program prints. YM-GLUE2 and YM-N41F12 were read, at the coordinator's request, after all results here had been derived and
-the outputs committed (25f9cd67f); they changed only section 6 (relation), section 7 (second row) and the paragraph on lateral links.
+the outputs committed (69e3f845e); they changed only section 6 (relation), section 7 (second row) and the paragraph on lateral links.
 
 ## Not done
 

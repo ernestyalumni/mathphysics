@@ -1,6 +1,6 @@
 # Independent paper review of R552cg
 
-**Verdict — accept the conditional reduction.** Source pin `aee03fd019a93f4e3b28ea7cc38476aabf8db534`, `YM-R552cg-clipped-probes.md`. This is a same-family Codex paper review. The original Wilson signed estimate (6), its heat input, and the native physical conclusion retain their prior status. Sections 2–3 below give an independent sufficient bound and a reversible counterexample. Both are **conjectured** under the program labels pending a second reader.
+**Verdict — accept the conditional reduction.** Source pin `5ba8db74cb0085d7b34d14215624987f3b3d914f`, `YM-R552cg-clipped-probes.md`. This is a same-family Codex paper review. The original Wilson signed estimate (6), its heat input, and the native physical conclusion retain their prior status. Sections 2–3 below give an independent sufficient bound and a reversible counterexample. Both are **conjectured** under the program labels pending a second reader.
 
 ## 1. Review of the reduction
 

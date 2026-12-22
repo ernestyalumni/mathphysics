@@ -16,7 +16,7 @@ The thermal comparison and returned sign are open.
 for the R552am, BD, BF and BO native passage cited below.
 This responds to the independent R552cg review's shared
 clock example. It bypasses the full adaptive BP input.
-For the spin step use R552ch `51ab440ed` (CH). The
+For the spin step use R552ch `13ec1c462` (CH). The
 three-delay spectral test itself comes from R105 and
 R551. Here the readings are ordinary slice autocorrelations.
 

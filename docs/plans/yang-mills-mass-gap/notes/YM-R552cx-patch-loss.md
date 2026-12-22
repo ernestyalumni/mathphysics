@@ -14,7 +14,7 @@ Decay of the boundary cost at physical scales remains open.
 ## Labels
 
 **Conjectured** pending independent review. **Source-claims**
-for CW `41c06b0d5` and CV's native implication. The shell
+for CW `579395d4a` and CV's native implication. The shell
 argument is related to R552bc Sections 1–2. Here the dense
 part of the central slice is pinned throughout the shell
 comparison. All transfers and all exterior distributions
@@ -351,7 +351,7 @@ finite box only.
 Read from the paper worktree
 
 ```sh
-git merge-base --is-ancestor 41c06b0d5 HEAD
+git merge-base --is-ancestor 579395d4a HEAD
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '25,112p' "$N/YM-R552cw-local-slice.md"
 sed -n '95,146p' "$N/YM-R552cv-opposite-cut.md"

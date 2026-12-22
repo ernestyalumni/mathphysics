@@ -27,9 +27,9 @@ confirmation requires its own reviewed registration.
 ### Acquisition and reader agreement
 
 The PI approved registration
-18aabcf7f989a2fc985b5775c55c40259ec152db before the run.
+7125b6ac86a4dff33645b09f1462994503b3d418 before the run.
 Used the calibrated CUDA binary from source
-f0cbebf1c80c9b012b07071e699d0123f3e4b8d4, its SHA-256
+5be6e39d1d6e5be336423fc841b4e6e858ab457b, its SHA-256
 ed9454ee59fb532e029d1315b30cfcd4d0dddaf3d33f74c019a74cea95170b04
 verified before launch. Logical device zero was the desktop
 RTX 3060 selected by UUID. Exact one-shot command:
@@ -121,7 +121,7 @@ Weighted mean changes E[w(F_i-O)]:
 ### Offline variance decomposition
 
 The primary adapter freeze
-524d4d7021e7d4b2be648d623e932d6c3296b8ec changed only the t40
+d772f7033ba3afa6ef680a3c29211cc36eea0d87 changed only the t40
 metadata/docstring for the newly sealed input. The independent
 adapter was frozen before execution. The primary replay ran
 in 4.35 s, peak RSS 34,840 KiB. Its 24 historical means/SE

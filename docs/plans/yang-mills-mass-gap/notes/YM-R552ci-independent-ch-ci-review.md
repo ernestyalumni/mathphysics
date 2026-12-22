@@ -2,8 +2,8 @@
 
 | Source | Pin | Paper verdict |
 |---|---|---|
-| CH, `YM-R552ch-wilson-seam.md` | `51ab440edc9fd9327ece00492cacc0202b9063c8` | **Accept** (1)–(8) with the stated weight, geometry and observation hypotheses. |
-| CI, `YM-R552ci-open-return.md` | `d191c48d485796c8a765fcfda0835315d3619363` | **Accept** (3)–(10) and the conditional passage from (1) and (2) under the cited native assumptions. |
+| CH, `YM-R552ch-wilson-seam.md` | `13ec1c462f6e7eaf50c6360ba43f072acb9c33e7` | **Accept** (1)–(8) with the stated weight, geometry and observation hypotheses. |
+| CI, `YM-R552ci-open-return.md` | `5a734f75eab2e2c7ccf8f88d4c7bc39433b7d5dd` | **Accept** (3)–(10) and the conditional passage from (1) and (2) under the cited native assumptions. |
 
 Same-family Codex review, independent of the author. I found no correction required for the reviewed claims. The algebra below is a paper check. The ordinary Wilson heat and signed estimates remain **conjectured**. The native reconstruction dependencies remain **source-claims** here.
 
@@ -35,7 +35,7 @@ For (7), conditioning on the separating slices under the open law factorizes the
 
 ## The shared-clock check
 
-**CI bypasses the obstruction for the required future marks. The full adaptive BP obstruction persists.** Here is a check independent of the trace-index argument at CI lines 332–350. In the shared-clock example of CG review `8316b317d`, $J=\lfloor\sqrt P\rfloor$ fair bits evolve by a rate-one Poisson clock. A nonconstant Walsh character of degree $k$ has energy $1-2^{-k}\ge1/2$. For every fixed $D$, $S(P-D)-1\le 2^J e^{-(P-D)/2}\to0$. Transitivity makes the diagonal return density constant in the stationary probability measure. Thus $W_D=S(P-D)$, and CI's tilted path is exactly the stationary open path. Its TV distance from the actual ring vanishes by (3).
+**CI bypasses the obstruction for the required future marks. The full adaptive BP obstruction persists.** Here is a check independent of the trace-index argument at CI lines 332–350. In the shared-clock example of CG review `c3d4c51fd`, $J=\lfloor\sqrt P\rfloor$ fair bits evolve by a rate-one Poisson clock. A nonconstant Walsh character of degree $k$ has energy $1-2^{-k}\ge1/2$. For every fixed $D$, $S(P-D)-1\le 2^J e^{-(P-D)/2}\to0$. Transitivity makes the diagonal return density constant in the stationary probability measure. Thus $W_D=S(P-D)$, and CI's tilted path is exactly the stationary open path. Its TV distance from the actual ring vanishes by (3).
 
 Apply this once at $D=4h$. It controls all three readings uniformly over disk-valued single-slice tests by TV duality. On the stationary open path the stencil is the quadratic form of $(I-T_{2h})(T_{2h}-qI)$. Constants cancel. Every other eigenvalue of $T_{2h}$ is at most $e^{-h}$, so the form is nonpositive for $q\ge e^{-h}$, including equality. The zero test gives the opposite bound for the supremum. This proves the ordered vanishing of CI (2) in the example. In contrast, an adaptive test in the CG review recovers the number of clock ticks by comparing initial and terminal bits. It still violates full BP at every fixed offset. Equation (6) of CI explains why the smaller class of predictions of fixed-window future marks suffices for the native argument.
 

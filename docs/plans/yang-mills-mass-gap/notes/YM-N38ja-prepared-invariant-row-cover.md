@@ -16,14 +16,14 @@ invariant terms and reconstructed all 47 primitive features.
 Stage B certifies both orientation charts, using the full-spin
 tail and both equivalent signed polynomial expressions. It has
 470 accepted leaves, no uncovered boxes, and a cross-family
-proof audit at 2e53dfddd accepting revision 972eb64e1.
+proof audit at c4b3ced29 accepting revision 0c144e217.
 
 ## Labels
 
 - **Completed directed arithmetic**, with independently generated
-  Grok-family certificate replay at 8575f826e.
+  Grok-family certificate replay at bc9ec48c7.
 - **Cross-family reviewed natural-language proof**, accepted by
-  Claude Opus at 2e53dfddd. The plan's status for such proofs
+  Claude Opus at c4b3ced29. The plan's status for such proofs
   remains conjectured until formal verification.
 - **Open extensions**: connected spatial gluing, pinned lateral
   boundary estimates, and a continuum bound at a fixed physical stride.
@@ -38,7 +38,7 @@ has SHA-256
 Use that exact file; the independent checker may verify each
 invariant-to-Cartesian expansion as an additional guard.
 
-Registration at 389ea202b, primary source at cd76a6bcb.
+Registration at 17703e626, primary source at d447c0713.
 Command (from the evidence directory):
 
     python3 -B invariant_cover.py GRAM_CSV N38E_DIRECTORY INVARIANT_DICTIONARY OUTPUT_JSON
@@ -80,7 +80,7 @@ need separate preregistration and independent source freeze.
 
 ## Stage B primary acquisition
 
-Registration 389ea202b and source cd76a6bcb preceded all
+Registration 17703e626 and source d447c0713 preceded all
 acquisition. Another model-family verifier was independently
 frozen by the PI before output. The registered command ran once
 with one niced monitored CPU, wall cap 240 s and 512 MiB address
@@ -117,9 +117,9 @@ The primary CPU slot has been released.
 
 ## Independent verification and strict conditional bound
 
-The Grok-family reader was frozen at 5b625ff97 before the
+The Grok-family reader was frozen at 19837eb13 before the
 primary acquisition. Its independent reconstruction and
-ARM64 replay completed at 8575f826e, with the verdict in
+ARM64 replay completed at bc9ec48c7, with the verdict in
 `ledger/evidence/YM-N38jar/verdict.json`. The sealed primary
 hash above matched, as did the N39d Gram, invariant feature,
 and state hashes. The independent evaluator regenerated
@@ -135,7 +135,7 @@ Here is an explicit strict margin in the physical row
 criterion. Use the notation of N38g, equation (1), and let
 u and V be the truncated row mean and variance. The
 registered outward tail is d=7116/10^6. The cross-family
-proof audit (2e53dfddd) observes that the earlier N38d kernel
+proof audit (c4b3ced29) observes that the earlier N38d kernel
 floor is unnecessary. Since P>0 and V>=0, u-4d never vanishes.
 The sign is constant on the connected configuration space
 SU(2)^3, and its Haar mean is 1-4d>0 by orthogonality of

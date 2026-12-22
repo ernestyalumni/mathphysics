@@ -14,7 +14,7 @@ from Haar on its fiber. The transport sum remains open.
 ## Labels
 
 **Conjectured** pending review. **Source-claims** for the
-return implication in CJ `12e37dc63` Sections 2–3 and
+return implication in CJ `4439c0b6d` Sections 2–3 and
 the character convention in CH Section 1. This addresses
 the conditional-law issue raised in YM-L1 E6, item 2,
 for straight paths, with size restrictions for joint
@@ -354,7 +354,7 @@ Displayed in the terminal from this worktree, using
 the CJ and CH notes.
 
 ```sh
-git merge-base --is-ancestor 12e37dc63 HEAD
+git merge-base --is-ancestor 4439c0b6d HEAD
 sed -n '27,43p' "$FCH"
 sed -n '126,130p' "$N/YM-L1-block-variable-laws.md"
 sed -n '106,117p;206,216p;236,247p' "$FCJ"

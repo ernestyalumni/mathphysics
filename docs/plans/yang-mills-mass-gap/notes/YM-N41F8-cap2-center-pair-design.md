@@ -21,15 +21,15 @@ proof, and any continuum result are distinct.
 
 ## 1. Pinned dependencies and exact input conventions
 
-F4 theory d03a3626c, F4r independent cap-one reconstruction
-225b9d7e5, F6 registration e44fdb1469 and verified complete
-export 4ed0dd8c5 are the ancestor dependencies. The E2d
+F4 theory 3ac27a2f1, F4r independent cap-one reconstruction
+2dd00fdff, F6 registration 4ca63c57fd and verified complete
+export 0935027e0 are the ancestor dependencies. The E2d
 verified modular axis/packing source is on the separate
-cap-two fixed-ancestor branch at 3283e9b17. This design
+cap-two fixed-ancestor branch at 2ae8cac99. This design
 does not import that physical H fixture. Its local-map and
 CUDA implementation pins are cross-lane dependencies to
 be gathered or pinned explicitly by PI before implementation.
-The independent pair-reader registration 4b18bb63d fixes
+The independent pair-reader registration 4de2b8c1b fixes
 the sample, global CRT budget and exact output convention.
 
 Use both complete input seals:
@@ -404,7 +404,7 @@ the root workspace or git.
 
 ## 7. Independent sample and staged testing
 
-Use exactly the independent 4b18bb63d upper key selection
+Use exactly the independent 4de2b8c1b upper key selection
 before any moment value is seen: for each lex C_R take
 first and last diagonals, first-last upper offdiagonal
 if distinct, lex first upper pair with unequal original
@@ -454,7 +454,7 @@ sources and PI dispatch before execution:
    Freeze source, oracle and all budgets before
    these prospective tests.
 2. **Host-only physical preflight and exact sparse
-   sample.** Under the independently frozen 4b18bb63d
+   sample.** Under the independently frozen 4de2b8c1b
    source, separate primary preflight, and dispatch,
    verify F6/E2c seals/charge controls and compare the
    exact denominator, norm, bounds and prime inventory.

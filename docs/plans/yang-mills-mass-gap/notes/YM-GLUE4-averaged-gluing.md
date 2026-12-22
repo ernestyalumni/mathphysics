@@ -1,6 +1,6 @@
 # YM-GLUE4. Averaged gluing: a one-box criterion in which bad exteriors are redrawn
 
-Author: `claude-opus56-g4` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE4, branch `ym/YM-GLUE4-claude-opus56-g4` from 52c918bbc.
+Author: `claude-opus56-g4` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE4, branch `ym/YM-GLUE4-claude-opus56-g4` from ffe1b2f7d.
 SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range action and, for the spectral step, a positive transfer matrix.
 
 ## Result
@@ -26,7 +26,7 @@ SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range
 | Theorems 1, 2; Propositions 3, 4, 5 | **conjectured** (complete paper proofs, no independent review) |
 | Chain B, weighted form (section 6) | **conjectured** (paper proof at fixed mesh) |
 | Chain C fails | sketch, for blocks of fixed physical length in the continuum chain |
-| Model D at D = 1, L <= 6 | computed, double precision, one program, registered at eda9f78c8; all four predictions held |
+| Model D at D = 1, L <= 6 | computed, double precision, one program, registered at 1cf7ac794; all four predictions held |
 | Masslessness of U(1) at weak coupling | source-claims (Guth 1980; Frohlich and Spencer 1982; search extracts only) |
 | Order of slabs | as in YM-GLUE1, Theorem 2 and section 7 |
 | Section 7 | assessment, no proof |
@@ -235,7 +235,7 @@ by a bound on one constant. This would be the averaged criterion in its stronges
 
 ## 9. Computation
 
-Registration eda9f78c8, before the program. Output `ledger/evidence/YM-GLUE4/output-model-d.txt`, 49 s, one thread.
+Registration 1cf7ac794, before the program. Output `ledger/evidence/YM-GLUE4/output-model-d.txt`, 49 s, one thread.
 
 ```sh
 rustc -O --edition 2021 -C target-cpu=native Rust/exact-transfer/examples/ym_glue4_model_d.rs -o model_d

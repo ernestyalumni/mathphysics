@@ -1,7 +1,7 @@
 # YM-GLUE2. Obstructions to volume-uniform gluing criteria at beta = 11949/5000
 
 Worker: `claude-opus56-obstruct` (Claude Opus 5.6), base master 087cfdb1a. Wilson weight exp(beta sum_p tau(U_p)), tau = (1/2) Re tr,
-beta_t = beta_s = beta = 11949/5000 = 2.3898. The finite certificate in question is 467b630dc (YM-N41).
+beta_t = beta_s = beta = 11949/5000 = 2.3898. The finite certificate in question is a0e300fbf (YM-N41).
 
 ## Result
 
@@ -52,8 +52,8 @@ lateral link. (c) Use blocks whose exterior link count is small against their si
 ## Evidence
 
 Registration, addenda and outputs: `ledger/evidence/YM-GLUE2/`. Program: `Rust/exact-transfer/examples/ym_glue2_obstruct.rs`
-(subcommands `exact geom pin layer bulk float row row2`). Runs 1 to 6 were registered at b369fe372, the program frozen at 0ffbeb766, addendum A at
-4813baa6f, addendum B at 573f609a3.
+(subcommands `exact geom pin layer bulk float row row2`). Runs 1 to 6 were registered at 9923f2a5d, the program frozen at 159d0e0f5, addendum A at
+3cba575e2, addendum B at ca84cc81a.
 
 ### 1. One link
 
@@ -261,7 +261,7 @@ No rigorous volume-uniform lower bound of m_lat at 2.3898 is known in this progr
 - The slice statements for corner and two-corner take a supremum over ancestors and pins. A fixed pin is open.
 - Frame order in the layer is not proved. Row diameters with integrated frames are Monte Carlo values, and that of the two-corner block is undecided.
 - Zero residual field as the maximizer for one link, and the face values of section 1 as extremes, are not proved.
-- Nothing here bears on the validity of the two-corner certificate 467b630dc itself.
+- Nothing here bears on the validity of the two-corner certificate a0e300fbf itself.
 
 ## Questions for the strategist
 

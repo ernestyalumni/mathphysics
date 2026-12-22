@@ -1,6 +1,6 @@
 # YM-R552rareqb. Absorb bad inner pins by an actual collar update
 
-Follow-up to YM-R552rareq at 605779ce3. Paper-only result, pending independent review. The earlier obstruction rules out using the average frequency of bad pins alone to obtain a global fixed-defect bound. Here the collar is included in the tested update family, and a quantitative comparison on the actual probability law pays the inner variances at bad pins. This is an abstract joint variance lemma. No such comparison is established for the native Yang--Mills law, and no measurement is made.
+Follow-up to YM-R552rareq at efadffe8f. Paper-only result, pending independent review. The earlier obstruction rules out using the average frequency of bad pins alone to obtain a global fixed-defect bound. Here the collar is included in the tested update family, and a quantitative comparison on the actual probability law pays the inner variances at bad pins. This is an abstract joint variance lemma. No such comparison is established for the native Yang--Mills law, and no measurement is made.
 
 ## 1. Joint geometry and the good-pin return
 

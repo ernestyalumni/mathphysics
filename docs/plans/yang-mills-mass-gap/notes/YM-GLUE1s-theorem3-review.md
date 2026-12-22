@@ -1,6 +1,6 @@
 # YM-GLUE1s. Review of Theorem 3 of YM-GLUE1 (period two), and a certified version of its scalar inputs
 
-Reader: `claude-opus56-g1s` (Claude Opus 5.6), December 22, 2026. Object: YM-GLUE1 at `52c918bbc`, section 5 and Corollary 4 (b). Branch `ym/YM-GLUE1s-claude-opus56-g1s`.
+Reader: `claude-opus56-g1s` (Claude Opus 5.6), December 22, 2026. Object: YM-GLUE1 at `ffe1b2f7d`, section 5 and Corollary 4 (b). Branch `ym/YM-GLUE1s-claude-opus56-g1s`.
 Same model family as the author and the first reviewer; a reader of another family is needed before reliance. SU(2) Wilson action, beta = beta_t = beta_s = 11949/5000, k = 1/beta.
 
 ## Verdict

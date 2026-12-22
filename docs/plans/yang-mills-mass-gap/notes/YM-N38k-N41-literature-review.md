@@ -1,6 +1,6 @@
 # N38k and N41: literature review of normalized row stability
 
-**Status.** Independent same-family paper and literature review of pins f7ceea4d and 303db3b75. The finite-dimensional optimization and the use of Dobrushin coefficients have substantial classical antecedents. The exact two-budget probability bound in Section 2 below was not located as a stated theorem in the sources inspected. This limited search supports attribution of the methods. It does not establish originality or priority of the bound. All finite-corner and connected-graph conclusions retain their existing hypotheses and review status.
+**Status.** Independent same-family paper and literature review of pins 28fa130d and ce49c5ef5. The finite-dimensional optimization and the use of Dobrushin coefficients have substantial classical antecedents. The exact two-budget probability bound in Section 2 below was not located as a stated theorem in the sources inspected. This limited search supports attribution of the methods. It does not establish originality or priority of the bound. All finite-corner and connected-graph conclusions retain their existing hypotheses and review status.
 
 ## 1. Bayesian posterior stability and classical ratio optimization
 
@@ -36,7 +36,7 @@ The asymmetric form of N38k reads
   d_{\rm TV}(\nu_p,\nu_{p'})
        \le \min\left(1,\frac{\sqrt b(1+a)}{1-ab}\right). \tag{1}
 \]
-Its same-family Hilbert-space proof at 303db3b75, Section 6, actually applies to every \(a\ge0\) and \(b\ge0\) with \(ab<1\). The positive definiteness of \(I-b f\otimes f\), used in that proof, needs precisely \(ab<1\), including when \(a\ge1\). For the use at hand the variance bounds are small. Equation (1) is symmetric in the two prior rows but the likelihood and prior budget play different mathematical roles.
+Its same-family Hilbert-space proof at ce49c5ef5, Section 6, actually applies to every \(a\ge0\) and \(b\ge0\) with \(ab<1\). The positive definiteness of \(I-b f\otimes f\), used in that proof, needs precisely \(ab<1\), including when \(a\ge1\). For the use at hand the variance bounds are small. Equation (1) is symmetric in the two prior rows but the likelihood and prior budget play different mathematical roles.
 
 Here is an exact two-atom equality calibration on a region of the asymmetric budget plane. For \(0<a<1\), write \(r=\sqrt a\). On a two-atom space choose the centered \(f\) to have values
 \[
@@ -71,7 +71,7 @@ For clarity one can obtain the product contraction directly. If the two directio
 
 ## 4. What to attribute in the Yang--Mills application
 
-For the actual ordinary Wilson return, f7ceea4d and 303db3b75 establish the common-likelihood input by the complementary arc. Symmetry of the electric crossing and positivity of the remaining measure express its normalized profile as a convex mixture of electric rows normalized in the *same* magnetic reference probability. Variance is convex under this mixture. The reverse crossing has its own corresponding positive profile. These facts supply the two directional centered variance bounds in the true conditional marginal spaces. This identification is specific to the ordinary-period Wilson application and is the main point to emphasize in a research manuscript.
+For the actual ordinary Wilson return, 28fa130d and ce49c5ef5 establish the common-likelihood input by the complementary arc. Symmetry of the electric crossing and positivity of the remaining measure express its normalized profile as a convex mixture of electric rows normalized in the *same* magnetic reference probability. Variance is convex under this mixture. The reverse crossing has its own corresponding positive profile. These facts supply the two directional centered variance bounds in the true conditional marginal spaces. This identification is specific to the ordinary-period Wilson application and is the main point to emphasize in a research manuscript.
 
 With a common row and profile budget \(e\) the general bound (1) gives \(v^2\le e/(1-e)^2\). Combining it with positivity of the second return operator, the N35 one-stride comparison has the sufficient coefficient
 \[

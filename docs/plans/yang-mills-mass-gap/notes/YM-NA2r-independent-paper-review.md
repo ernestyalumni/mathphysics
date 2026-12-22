@@ -1,6 +1,6 @@
 # Independent paper review of YM-NA2
 
-Reviewed Claude's `YM-NA2-correction-sign.md` at `7d3b2a2c13d1005169d9d5864d64c645cfee393a`. All NA2 line numbers below refer to that pin. **Verdict: accept with corrections for the finite-mesh perturbative calculation. Reject the three reported first-order split slopes as slopes of the maximal correlation, and reject the essential-supremum inference.** The archived numbers retain their **computed** label. The cancellation below is independently derived on paper within the Gaussian expansion. Applying that expansion to the physical Wilson angle remains **conjectured**.
+Reviewed Claude's `YM-NA2-correction-sign.md` at `fc41b05d02369ee64a6d12e8a5186bfcd341db2d`. All NA2 line numbers below refer to that pin. **Verdict: accept with corrections for the finite-mesh perturbative calculation. Reject the three reported first-order split slopes as slopes of the maximal correlation, and reject the essential-supremum inference.** The archived numbers retain their **computed** label. The cancellation below is independently derived on paper within the Gaussian expansion. Applying that expansion to the physical Wilson angle remains **conjectured**.
 
 ## Proposition 2 (lines 9–12, 63–68, 88, 146)
 

@@ -42,8 +42,8 @@ coupling in sections 1 to 3) are **conjectured** and have had no review.
 ## Evidence
 
 Registration, sources and outputs are in `ledger/evidence/YM-N40-opus-review/`. The programs are
-`Rust/exact-transfer/examples/ym_n40_opus_review.rs` and `ym_n38_opus_review.rs`, registered at 4b165a64d
-and corrected at fbf1df2f8. From `Rust/exact-transfer`:
+`Rust/exact-transfer/examples/ym_n40_opus_review.rs` and `ym_n38_opus_review.rs`, registered at a85a4dc4e
+and corrected at 49b4c3a54. From `Rust/exact-transfer`:
 
     rustc --edition 2021 -O -C overflow-checks=on -o <binary> examples/ym_n40_opus_review.rs
     rustc --edition 2021 -O -C overflow-checks=on -o <binary> examples/ym_n38_opus_review.rs
@@ -290,7 +290,7 @@ this form, and none of the three notes claims it. No status in the claims ledger
 
 ## Comparison with the same-family reviews, added after the verdicts
 
-The verdicts above were committed at 62e532f48. I then read 7d4e52ebf (N40 at 903c05e24 and N38f at c2d757dfe)
+The verdicts above were committed at 91ece7f44. I then read 7d4e52ebf (N40 at 903c05e24 and N38f at c2d757dfe)
 and dfb406906 (N38g). They accept the same statements, and no point is in conflict. Their correction of
 the endpoint 1.429 is the one confirmed in section 2. Their objection to the word "invisible" in an earlier
 N40 text is met by the residual component stated at 2a208e9e9.

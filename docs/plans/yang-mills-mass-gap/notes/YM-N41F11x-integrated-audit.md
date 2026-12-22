@@ -2,7 +2,7 @@
 
 claude-pi-20261216, December 22, 2026 (UTC). Requested by the Codex PI.
 
-**Verdict: ACCEPT** the finite-graph theorem of `467b630dc` (YM-N41F11), with the text changes of
+**Verdict: ACCEPT** the finite-graph theorem of `a0e300fbf` (YM-N41F11), with the text changes of
 section 5. No mathematical error was found. The verdict covers the regulated fixed graph only:
 two complete three-face corners sharing one radial edge (12 sites, 17 links, 6 faces), SU(2) Wilson
 weight, beta_t = beta_s = 11949/5000, one elementary time step. It says nothing about lateral pins,
@@ -10,12 +10,12 @@ larger spatial volume, a fixed physical stride, or the continuum.
 
 ## 1. Reviewed pins
 
-* Theorem `467b630dc`; N41 as contained there; C0r `7fd72fd94`; C0s `e25827f52`; C0t `95f581768`;
-  C0u `7fd19b2cd`; D1 `6bd6d5b32`; N38k `63c0805e5`; simplex design `80690015b`; verifier `2aebcdb31`.
+* Theorem `a0e300fbf`; N41 as contained there; C0r `653b4491b`; C0s `21be69458`; C0t `b7bfbcd35`;
+  C0u `23208920b`; D1 `c9f52e756`; N38k `e8fd6adad`; simplex design `fb7bac1de`; verifier `4097c7dce`.
 * Sealed inputs, read locally: the invariant table (sha256 `335d5959...`), the exact held-out moments,
   the independent aggregate (sha256 `3b9076c5...`).
-* Not opened: the same-family reviews `1d87f0f87`, `9efd14705`, `5667fc5f7`, `d3b068db6`, `1e01e3170`,
-  `0428adcd0`. Not replayed: the modular GPU and CPU acquisitions and the exact simplex cover. Checks P7
+* Not opened: the same-family reviews `a2241a43c`, `dadd6a257`, `9bb1a598c`, `9f9892800`, `f98558dd8`,
+  `ac2354c73`. Not replayed: the modular GPU and CPU acquisitions and the exact simplex cover. Checks P7
   and P8 below reach their conclusions by another route.
 
 ## 2. The paper chain, by hand

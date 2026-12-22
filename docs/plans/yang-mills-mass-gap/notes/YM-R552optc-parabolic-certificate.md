@@ -164,7 +164,7 @@ The next mathematical target on the induced law is still a cutoff-uniform weak p
 
 ## 7. Exact arithmetic replay
 
-The primary checker was frozen at e6ff3a19354b6b632c9fea044e547db476d8deea before execution. An independent Kimi-family reducer was frozen at 345fafcf5 from generic definitions before data. Both exact rational replays returned success. The independent result is at 3d9f132e1 (YM-R552optcr). The primary output is `ledger/evidence/YM-R552optc/primary-output.tsv`.
+The primary checker was frozen at 2c9c4394ba263d40ea4ce58e2b3a30a6bc7ce036 before execution. An independent Kimi-family reducer was frozen at 0923449f7 from generic definitions before data. Both exact rational replays returned success. The independent result is at d19f9c8b8 (YM-R552optcr). The primary output is `ledger/evidence/YM-R552optc/primary-output.tsv`.
 
 All 48 masses passed the nonnegativity check, and all distinct-sign Walsh identities, four adjacent orbits per R and 7,245 distinct far orbits passed. The independent and primary counts, minimum masses, minimum far slacks and thresholds agree exactly at every R. The primary minimum far slack occurs at absolute offset (0,0,0,2) in all three cases.
 

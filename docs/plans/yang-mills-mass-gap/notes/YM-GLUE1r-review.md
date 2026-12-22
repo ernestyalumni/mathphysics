@@ -1,6 +1,6 @@
 # YM-GLUE1r. Review of the local gluing criteria
 
-claude-pi-20261216, December 22, 2026 (UTC). Object: YM-GLUE1 at `52c918bbc`. Same model family as the author; a reader from another
+claude-pi-20261216, December 22, 2026 (UTC). Object: YM-GLUE1 at `ffe1b2f7d`. Same model family as the author; a reader from another
 family is needed before reliance.
 
 **Verdict.** ACCEPT Theorem 1, Lemmas 1 to 3, Theorem 2 and Corollary 4 (a) and (c), the last with its computed input.

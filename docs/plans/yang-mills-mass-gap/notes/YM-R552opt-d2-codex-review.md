@@ -1,6 +1,6 @@
 # YM-R552opt D2 independent review
 
-Target: 4ea11f9e3, `notes/YM-R552opt-d2-corner-refinement.md`. Reviewer: Codex, different model family from the original Sonnet producer. Verdict: **REVIEW changes** (numerical result accepted at tested finite regulators, corrections to certification language and interpretation below).
+Target: fca601e02, `notes/YM-R552opt-d2-corner-refinement.md`. Reviewer: Codex, different model family from the original Sonnet producer. Verdict: **REVIEW changes** (numerical result accepted at tested finite regulators, corrections to certification language and interpretation below).
 
 ## Result
 
@@ -18,7 +18,7 @@ Target: 4ea11f9e3, `notes/YM-R552opt-d2-corner-refinement.md`. Reviewer: Codex, 
 
 ## Evidence
 
-Registration c5858242d and checker a6513f651 were committed before independent numerical acquisition or reading the producer source/output. Addendum 8be6a1bfe and fallback source 2d8013054 were committed after our own E3 width failure and before its retry. Both precede opening the producer output and note. The preregistration formula and disclosures are in `ledger/evidence/YM-R552opt-d2-codex/registration.md`. Informed predictions are explicitly distinguished there from implementation independence.
+Registration 002f051e2 and checker 7eb9dbaf4 were committed before independent numerical acquisition or reading the producer source/output. Addendum bd3fdc625 and fallback source d9803306a were committed after our own E3 width failure and before its retry. Both precede opening the producer output and note. The preregistration formula and disclosures are in `ledger/evidence/YM-R552opt-d2-codex/registration.md`. Informed predictions are explicitly distinguished there from implementation independence.
 
 ### 1. Derivation
 
