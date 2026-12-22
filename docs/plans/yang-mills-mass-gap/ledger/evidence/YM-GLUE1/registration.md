@@ -48,3 +48,9 @@ Cholesky solve. For n = 1 (single link), 2, 3, 4 and mu^2 = 0.5, 1, 2, 4, 8, 16,
 largest time separation between a link of V and one of its boundary links. True gap: 2 cosh m - 2 = mu^2.
 Prediction: log(1/R_V)/h <= m always. For mu = 0 (Maxwell, gapless) the influence is the l1 norm modulo gauge transformations at interior
 sites: R_V >= 1 for n = 1, 2, 3, 4. One violation refutes (BLOCK).
+
+## Before the registered runs
+
+The program was built and tried once on `gauss`, on `slab 2 8` (400 readings) and on `box 2 flat` (5000 readings) to test it and to
+time it. Check G is deterministic and that trial is its result. The parameters of the registered runs are in `run.sh`, with other seeds
+for the slabs. No parameter is changed after this commit.
