@@ -97,6 +97,10 @@ corner directly. The import is correct and can be dropped.
    diameter bound sqrt(e)/(1-e) falls from .572 to .349, while the q = 1/2 comparison
    allows a total row sum sqrt(1/3) = .577. The room left for neighbors rises from .005 to .228.
 
+   **Withdrawn (December 22, later the same day):** the remark that this matters for gluing. YM-GLUE1 shows that a certificate on a graph that fits into a
+   torus with a short side of at most five sites cannot imply a volume-uniform gap at this coupling, whatever its constant. The certified version of the
+   smaller constant is YM-N41F12.
+
 ## 5. Text changes requested
 
 1. State item 1 of section 4 in the theorem note.
