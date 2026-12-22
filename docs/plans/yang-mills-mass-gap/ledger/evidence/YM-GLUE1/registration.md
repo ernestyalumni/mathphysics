@@ -70,3 +70,10 @@ Exploratory hand-check scripts (not kept as evidence) suggested two paper theore
   kernels must be positive semidefinite for every zeta. Negative control: the same with the sign of one term reversed must fail.
 - `moments P=2`: Monte Carlo test (exploratory) of the moment inequalities used: n >= u^2/4, s >= u/4, m >= 1/4, |E chi chi'| <= n,
   E chi^2 <= m, and E(p) g(p) <= c(zeta; u, m).
+
+## Check D (diagonal quotient), added before its first run
+
+Model on Z^4/<e_1 + e_2>, mode `diag`. The paper theorem states: E_s g(p) <= 1/b and E_3 g(p) <= 2/b + 4/b^2 for every nonzero momentum, <phi^2> >= 1/4 at every
+coupling, and <mean^2> >= 1/4 - J = .0136 in the limit at b = 2.3898. Runs: N = L = 8, 12 at b = 2.3898 and N = L = 8 at b = .5, seeds 31 (Haar start) and 32
+(unit start), 400 thermalization updates, 1000 readings every 2 updates. Prediction: all inequalities hold within three standard errors; Q < 1.1 at
+b = 2.3898; Q near 3 at b = .5. A violation of an inequality refutes the theorem or the program.

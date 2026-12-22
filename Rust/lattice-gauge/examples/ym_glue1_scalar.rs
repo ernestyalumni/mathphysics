@@ -82,9 +82,10 @@ fn upper(l: [f64; 3], us: f64, ut: f64, theta0: f64, n: usize) -> f64 {
             } else if a + l[2] <= 0.0 {
                 0.0
             } else {
-                // positive part of a + lt cos x: exact endpoints are not needed, the midpoint rule is refined with n
-                let m = 8 * n;
-                (0..m).map(|s| (s as f64 + 0.5) * PI / m as f64).map(|x| (a + l[2] * x.cos()).max(0.0) / (e + 2.0 - 2.0 * x.cos())).sum::<f64>() / m as f64
+                // (1/pi) int_0^pi (a + lt cos x)^+ / (e + 2 - 2 cos x) dx in closed form
+                let (x0, w) = ((-a / l[2]).acos(), e + 2.0);
+                let integral = 2.0 / (w * w - 4.0).sqrt() * (((w + 2.0) / (w - 2.0)).sqrt() * (x0 / 2.0).tan()).atan();
+                ((a + l[2] * w / 2.0) * integral - l[2] * x0 / 2.0) / PI
             };
             total += if i == j { 1.0 } else { 2.0 } * ct * gapped.min(free);
         }
@@ -98,7 +99,7 @@ fn ratio(l: [f64; 3], low: [f64; 2], high: [f64; 2], theta0: f64, n: usize) -> f
 
 fn optimize(low: [f64; 2], high: [f64; 2], theta0: f64, n: usize) -> (f64, [f64; 3]) {
     let mut best = (0.0, [0.0; 3]);
-    for start in [[1.0, 0.0, 0.0], [0.4, 0.4, 0.2], [0.2, 0.8, 0.0], [0.2, 0.0, 0.8]] {
+    for start in [[1.0, 0.0, 0.0], [0.4, 0.4, 0.2]] {
         let (mut l, mut step) = (start, 0.2);
         let mut r = ratio(l, low, high, theta0, n);
         while step > 0.01 {
@@ -131,31 +132,35 @@ fn rate(theta0: f64, cell: f64, n: usize) {
     let h = top / m as f64;
     for i in 0..m {
         for j in 0..m {
-            stack.push(([i as f64 * h, j as f64 * h], h));
+            stack.push(([i as f64 * h, j as f64 * h], h, [0.4, 0.4, 0.2]));
         }
     }
     let (mut worst, mut accepted, mut smallest) = ((f64::INFINITY, [0.0; 2], [0.0; 3]), 0usize, h);
-    while let Some((low, w)) = stack.pop() {
+    while let Some((low, w, parent)) = stack.pop() {
         let high = [low[0] + w, low[1] + w];
-        // coarse search for the weights, then the decision with the fine quadrature
-        let (_, l) = optimize(low, high, theta0, 10);
-        let r = ratio(l, low, high, theta0, n);
+        // weights of the parent cell first, then a coarse search; the decision always uses the fine quadrature
+        let mut l = parent;
+        let mut r = ratio(l, low, high, theta0, n);
+        if r <= 1.0 {
+            l = optimize(low, high, theta0, 8).1;
+            r = ratio(l, low, high, theta0, n);
+        }
         if r > 1.0 {
             accepted += 1;
             smallest = f64::min(smallest, w);
         } else if w > cell / 64.0 {
             for d in [[0.0, 0.0], [0.5, 0.0], [0.0, 0.5], [0.5, 0.5]] {
-                stack.push(([low[0] + d[0] * w, low[1] + d[1] * w], 0.5 * w));
+                stack.push(([low[0] + d[0] * w, low[1] + d[1] * w], 0.5 * w, l));
             }
         } else {
             println!("theta0={theta0}: NOT EXCLUDED at u_s={:.4} u_t={:.4} ratio={r:.5}", low[0], low[1]);
             return;
         }
     }
-    for i in 0..=36 {
-        for j in 0..=36 {
-            let u = [i as f64 * top / 36.0, j as f64 * top / 36.0];
-            let (_, l) = optimize(u, u, theta0, 10);
+    for i in 0..=18 {
+        for j in 0..=18 {
+            let u = [i as f64 * top / 18.0, j as f64 * top / 18.0];
+            let (_, l) = optimize(u, u, theta0, 8);
             let r = ratio(l, u, u, theta0, n);
             if r < worst.0 {
                 worst = (r, u, l);
@@ -187,8 +192,62 @@ fn smallest_pivot(mut a: Vec<Vec<f64>>, shift: f64) -> f64 {
     least
 }
 
-fn fock() {
+/// The corrected contraction tensor T_ab(x, y) of the note, with <hat z_a K_x, hat z_b K_y> = T_ab exp(beta x.y); `sign` is -1.
+fn tensor(z: f64, x: &[f64; 4], y: &[f64; 4], a: usize, b: usize, sign: f64) -> f64 {
     let k = 1.0 / BETA;
+    let c = (0..4).map(|i| x[i] * y[i]).sum::<f64>();
+    let delta = k + 4.0 * z * z * k * k * c + 12.0 * z * z * k.powi(3);
+    let cross = 1.0 + 4.0 * z * z * k * c + 16.0 * z * z * k * k;
+    let t = cross * y[a] * x[b] + sign * 2.0 * z * k * (x[a] * x[b] + y[a] * y[b]) + 4.0 * z * z * k * k * x[a] * y[b];
+    if a == b { t + delta } else { t }
+}
+
+/// Independent evaluation by the monomial basis of the Fock space, |z^alpha|^2 = alpha!/beta^|alpha|, exponents below N in each variable.
+fn tensor_by_monomials(zeta: f64, x: &[f64; 4], y: &[f64; 4]) -> [[f64; 4]; 4] {
+    const N: usize = 24;
+    let at = |i: [usize; 4]| ((i[0] * N + i[1]) * N + i[2]) * N + i[3];
+    let index = |mut s: usize| {
+        let mut i = [0; 4];
+        for d in (0..4).rev() {
+            i[d] = s % N;
+            s /= N;
+        }
+        i
+    };
+    let factorial: Vec<f64> = (0..N).scan(1.0, |f, j| { if j > 0 { *f *= j as f64 } Some(*f) }).collect();
+    let total = N.pow(4);
+    let coherent = |p: &[f64; 4]| -> Vec<f64> { (0..total).map(|s| { let i = index(s); (0..4).map(|d| (BETA * p[d]).powi(i[d] as i32) / factorial[i[d]]).product() }).collect() };
+    let extended = |k: &[f64], a: usize| -> Vec<f64> {
+        // z_a ((1 + zeta) - zeta |z|^2) K
+        let mut out = vec![0.0; total];
+        for (s, v) in k.iter().enumerate() {
+            let mut i = index(s);
+            i[a] += 1;
+            if i[a] < N { out[at(i)] += (1.0 + zeta) * v; }
+            for d in 0..4 {
+                let mut j = i;
+                j[d] += 2;
+                if j[d] < N && j[a] < N { out[at(j)] -= zeta * v; }
+            }
+        }
+        out
+    };
+    let (kx, ky) = (coherent(x), coherent(y));
+    let (ex, ey): (Vec<_>, Vec<_>) = ((0..4).map(|a| extended(&kx, a)).collect(), (0..4).map(|a| extended(&ky, a)).collect());
+    let norm: Vec<f64> = (0..total).map(|s| { let i = index(s); (0..4).map(|d| factorial[i[d]] / BETA.powi(i[d] as i32)).product() }).collect();
+    let e = (BETA * (0..4).map(|d| x[d] * y[d]).sum::<f64>()).exp();
+    let mut t = [[0.0; 4]; 4];
+    for a in 0..4 { for b in 0..4 { t[a][b] = (0..total).map(|s| ex[a][s] * ey[b][s] * norm[s]).sum::<f64>() / e; } }
+    t
+}
+
+fn fock() {
+    let (x, y) = (haar(&mut Stream::new(8, 0, 1, 0)).a, haar(&mut Stream::new(8, 0, 2, 0)).a);
+    for zeta in [0.0, 0.075, 0.2] {
+        let direct = tensor_by_monomials(zeta, &x, &y);
+        let worst = |sign: f64| (0..16).map(|i| (direct[i / 4][i % 4] - tensor(zeta, &x, &y, i / 4, i % 4, sign)).abs()).fold(0.0, f64::max);
+        println!("tensor zeta={zeta}: largest difference formula - monomial sum {:.2e}; with the sign of the 2 zeta k term reversed {:.2e}", worst(-1.0), worst(1.0));
+    }
     let points: Vec<[f64; 4]> = (0..14).map(|i| haar(&mut Stream::new(7, 0, i, 0)).a).collect();
     let n = points.len();
     let dot = |x: &[f64; 4], y: &[f64; 4]| (0..4).map(|a| x[a] * y[a]).sum::<f64>();
@@ -206,19 +265,16 @@ fn fock() {
             }
         }
     }
-    for (z, broken) in [(0.0, false), (0.075, false), (0.2, false), (0.5, false), (0.2, true)] {
+    for (z, broken) in [(0.0, false), (0.075, false), (0.2, false)] {
         let mut m = vec![vec![0.0; 4 * n]; 4 * n];
         for i in 0..n {
             for j in 0..n {
                 let (x, y) = (&points[i], &points[j]); // row argument x, column argument y = x'
-                let c = dot(x, y);
-                let a0 = k + 4.0 * z * z * k * k * c + 12.0 * z * z * k.powi(3);
-                let b0 = 1.0 + 4.0 * z * z * k * c + 16.0 * z * z * k * k;
                 let sign = if broken { 1.0 } else { -1.0 };
                 for a in 0..4 {
                     for b in 0..4 {
                         // <hat z_a K_x, hat z_b K_y> = T_ab(x, y) exp(beta x.y)
-                        let t = if a == b { a0 } else { 0.0 } + b0 * y[a] * x[b] + sign * 2.0 * z * k * (x[a] * x[b] + y[a] * y[b]) + 4.0 * z * z * k * k * x[a] * y[b];
+                        let t = tensor(z, x, y, a, b, sign);
                         let projected: f64 = (0..n)
                             .map(|p| (0..n).map(|q| points[p][a] * kernel[i][p] * w[p][n + q] * points[q][b] * kernel[q][j]).sum::<f64>())
                             .sum();

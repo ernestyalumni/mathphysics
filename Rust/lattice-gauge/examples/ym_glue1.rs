@@ -3,6 +3,8 @@
 //!   ym_glue1 slab <P> <L> <beta> <therm> <meas> <every> <seed>
 //!   ym_glue1 box <n> <flat|haar> <beta> <therm> <meas> <seed>
 //!   ym_glue1 gauss
+//!   ym_glue1 diag <N> <L> <beta> <therm> <meas> <every> <seed>
+//!   ym_glue1 moments <L> <beta> <therm> <meas> <every> <seed>
 //! Definitions, predictions and decision rules: ledger/evidence/YM-GLUE1/registration.md. Monte Carlo output is computed, not certified.
 use lattice_gauge::philox::Stream;
 use lattice_gauge::su2::{haar, heat_bath, overrelax, Quaternion};
@@ -209,6 +211,115 @@ fn slab(p: usize, l: usize, beta: f64, therm: usize, meas: usize, every: usize, 
     for r in 0..=l / 2 {
         show(&format!("C({r})"), &|c| c[5 + r]);
     }
+}
+
+/// Wilson model on Z^4/<e_1 + e_2>: sites (s, x_3, x_4) with s = x_1 - x_2 of period n; direction 1 raises s and direction 2 lowers it.
+/// phi(x) = (1/2) tr U_1(x) U_2(x + e_1).
+fn diagonal(n: usize, l: usize, beta: f64, therm: usize, meas: usize, every: usize, seed: u64) {
+    let mut g = Grid::new([n, 1, l, l], true);
+    for s in 0..n * l * l {
+        g.fwd[s][1] = g.bwd[s][0];
+        g.bwd[s][1] = g.fwd[s][0];
+    }
+    let sites = n * l * l;
+    let free: Vec<usize> = (0..sites * D).collect();
+    let mut u = vec![Quaternion::IDENTITY; sites * D];
+    if seed % 2 == 1 {
+        for (i, q) in u.iter_mut().enumerate() {
+            *q = haar(&mut Stream::new(seed, u32::MAX, i as u32, 1));
+        }
+    }
+    let (mut rows, mut sweep) = (Vec::new(), 0u32);
+    for step in 0..therm + meas * every {
+        update(&g, &mut u, &free, beta, seed, sweep);
+        sweep += 1;
+        if step < therm || (step - therm) % every != 0 {
+            continue;
+        }
+        let phi: Vec<f64> = (0..sites).map(|s| u[s * D].mul(u[g.fwd[s][0] * D + 1]).half_trace()).collect();
+        let m = phi.iter().sum::<f64>() / sites as f64;
+        let mut row = vec![m * m, m.powi(4), phi.iter().map(|x| x * x).sum::<f64>() / sites as f64];
+        for mu in [0, 2, 3] {
+            let side = g.sides[mu] as f64;
+            let (mut re, mut im) = (0.0, 0.0);
+            for (s, f) in phi.iter().enumerate() {
+                let a = 2.0 * std::f64::consts::PI * g.coordinates(s)[mu] as f64 / side;
+                re += f * a.cos();
+                im += f * a.sin();
+            }
+            row.push(2.0 * (1.0 - (2.0 * std::f64::consts::PI / side).cos()) * (re * re + im * im) / sites as f64);
+        }
+        rows.push(row);
+    }
+    println!("diagonal quotient N={n} L={l} beta={beta} therm={therm} meas={meas} every={every} seed={seed}; bounds: E_s g <= {:.6}, E_3 g <= {:.6}", 1.0 / beta, 2.0 / beta + 4.0 / (beta * beta));
+    let show = |name: &str, f: &dyn Fn(&[f64]) -> f64| {
+        let (v, e) = jackknife(&rows, f);
+        println!("  {name:<12} {v:.6} +- {e:.6}");
+    };
+    show("mean^2", &|c| c[0]);
+    show("Q", &|c| c[1] / (c[0] * c[0]));
+    show("phi2", &|c| c[2]);
+    show("E_s g(p)", &|c| c[3]);
+    show("E_3 g(p)", &|c| 0.5 * (c[4] + c[5]));
+}
+
+/// Moments of the period-two slab that enter the infrared constant c(zeta; u, m) of the note (exploratory test of the inequalities).
+fn moments(l: usize, beta: f64, therm: usize, meas: usize, every: usize, seed: u64) {
+    let g = Grid::new([2, l, l, l], true);
+    let sites = 2 * l * l * l;
+    let free: Vec<usize> = (0..sites * D).collect();
+    let mut u = vec![Quaternion::IDENTITY; sites * D];
+    let dot = |p: Quaternion, q: Quaternion| (0..4).map(|i| p.a[i] * q.a[i]).sum::<f64>();
+    let (z, k) = (0.075, 1.0 / beta);
+    let (mut rows, mut sweep) = (Vec::new(), 0u32);
+    for step in 0..therm + meas * every {
+        update(&g, &mut u, &free, beta, seed, sweep);
+        sweep += 1;
+        if step < therm || (step - therm) % every != 0 {
+            continue;
+        }
+        let mut row = vec![0.0; 8];
+        for s in (0..sites).step_by(2) {
+            let (x, y) = (u[s * D], u[(s + 1) * D].conj());
+            for i in 1..D {
+                let q = g.fwd[s][i];
+                let (v0, v1) = (u[s * D + i], u[(s + 1) * D + i].conj());
+                let (xq, yq) = (v0.mul(u[q * D]).mul(v1), v0.mul(u[(q + 1) * D].conj()).mul(v1));
+                let (c1, c2) = (dot(x, xq), dot(y, yq));
+                let (f, fq, h, hq) = (dot(x, y), dot(xq, yq), dot(x, yq), dot(xq, y));
+                let ab = |c: f64| (k + 4.0 * z * z * k * k * c + 12.0 * z * z * k.powi(3), 1.0 + 4.0 * z * z * k * c + 16.0 * z * z * k * k);
+                let ((a1, b1), (a2, b2)) = (ab(c1), ab(c2));
+                let e = 4.0 * (z * k).powi(2);
+                let psi = 4.0 * a1 * a2 + a1 * ((b2 + e) * c2 - 4.0 * z * k) + a2 * ((b1 + e) * c1 - 4.0 * z * k)
+                    + (b1 * b2 - 1.0 + 16.0 * (z * k).powi(4)) * f * fq
+                    - 2.0 * z * k * (b1 * (hq * f + fq * h) + b2 * (h * f + fq * hq))
+                    + e * (b1 + b2) * h * hq
+                    + e * (f * f + fq * fq + h * h + hq * hq)
+                    - 8.0 * (z * k).powi(3) * (f * h + hq * fq + f * hq + h * fq);
+                for (r, v) in row.iter_mut().zip([
+                    0.5 * (c1 + c2),
+                    f * f,
+                    f * fq,
+                    0.25 * (fq * h + f * hq + f * h + fq * hq),
+                    h * hq,
+                    0.5 * (h * h + hq * hq),
+                    psi,
+                    4.0 * k * k + k * (c1 + c2),
+                ]) {
+                    *r += v / (3 * sites / 2) as f64;
+                }
+            }
+        }
+        rows.push(row);
+    }
+    println!("moments P=2 L={l} beta={beta} therm={therm} meas={meas} every={every} seed={seed} zeta={z}");
+    for (j, name) in ["u", "m = E phi^2", "n = E phi phi'", "s = E phi chi", "t = E chi chi'", "E chi^2", "E Psi_zeta-phiphi'", "E Psi_0-phiphi'"].iter().enumerate() {
+        let (v, e) = jackknife(&rows, &|c| c[j]);
+        println!("  {name:<20} {v:.6} +- {e:.6}");
+    }
+    let (n, _) = jackknife(&rows, &|c| c[2] - 0.25 * c[0] * c[0]);
+    let (s, _) = jackknife(&rows, &|c| c[3] - 0.25 * c[0]);
+    println!("  n - u^2/4 = {n:.6}, s - u/4 = {s:.6} (both predicted nonnegative)");
 }
 
 fn pinned_box(n: usize, pins: &str, beta: f64, therm: usize, meas: usize, seed: u64) {
@@ -420,6 +531,8 @@ fn main() {
         Some("slab") => slab(int(1), int(2), a[3].parse().unwrap(), int(4), int(5), int(6), int(7) as u64),
         Some("box") => pinned_box(int(1), &a[2], a[3].parse().unwrap(), int(4), int(5), int(6) as u64),
         Some("gauss") => gauss(),
+        Some("diag") => diagonal(int(1), int(2), a[3].parse().unwrap(), int(4), int(5), int(6), int(7) as u64),
+        Some("moments") => moments(int(1), a[2].parse().unwrap(), int(3), int(4), int(5), int(6) as u64),
         _ => eprintln!("usage: ym_glue1 slab P L beta therm meas every seed | box n flat|haar beta therm meas seed | gauss"),
     }
 }
