@@ -525,15 +525,22 @@ fn slice_sign(b: &BTreeSet<Link>, star: &[Link], pinned: &BTreeMap<Link, H>, x: 
     let e = m.iter().sum::<f64>() / bins as f64;
     (e, (m.iter().map(|a| (a - e).powi(2)).sum::<f64>() / (bins * (bins - 1)) as f64).sqrt())
 }
-fn row() {
+fn row(second: bool) {
     let id = |s: [i32; 4]| (s[0].rem_euclid(4) + 4 * s[1].rem_euclid(4) + 16 * s[2].rem_euclid(4)) as usize;
     let one: BTreeSet<Link> = [([0; 4], 0)].into_iter().collect();
     let c1 = corner([1, 1, 1]);
     let c2: BTreeSet<Link> = c1.union(&corner([1, -1, -1])).cloned().collect();
     let at = |b: &BTreeSet<Link>, v: [i32; 4]| b.iter().filter(|l| l.0 == v || shift(l.0, l.1, 1) == v).cloned().collect::<Vec<_>>();
     let cases = [("single link", one.clone(), at(&one, [0; 4])), ("corner", c1.clone(), at(&c1, [1, 0, 0, 0])), ("two-corner", c2.clone(), at(&c2, [0; 4]))];
-    for (name, b, star) in &cases {
-        for lateral in ["+", "-", "+-"] {
+    let all = |b: &BTreeSet<Link>| b.iter().cloned().collect::<Vec<_>>();
+    let extra = vec![
+        ("corner, S at e1", c1.clone(), at(&c1, [1, 0, 0, 0])), ("corner, S at e2", c1.clone(), at(&c1, [0, 1, 0, 0])), ("corner, S all", c1.clone(), all(&c1)),
+        ("two-corner, S at e1", c2.clone(), at(&c2, [1, 0, 0, 0])), ("two-corner, S at e2", c2.clone(), at(&c2, [0, 1, 0, 0])), ("two-corner, S all", c2.clone(), all(&c2)),
+    ];
+    for (name, b, star) in if second { &extra[..] } else { &cases[..] } {
+        for lateral in if second { &["alt"][..] } else { &["+", "-", "+-"][..] } {
+            let lateral = *lateral;
+            let mut run = 0usize;
             // lateral single faces at the links of S, sign carried by a private link
             let mut touch: BTreeSet<Face> = BTreeSet::new();
             for l in b {
@@ -551,14 +558,15 @@ fn row() {
             for (j, l) in star.iter().enumerate() {
                 let singles: Vec<Face> = faces_at(l, 3).into_iter().filter(|f| links_of(f).iter().filter(|e| b.contains(*e)).count() == 1).collect();
                 for (n, f) in singles.iter().enumerate() {
-                    let minus = lateral == "-" || (lateral == "+-" && (if singles.len() == 1 { j } else { n }) % 2 == 1);
+                    run += 1;
+                    let minus = (lateral == "alt" && run % 2 == 0) || lateral == "-" || (lateral == "+-" && (if singles.len() == 1 { j } else { n }) % 2 == 1);
                     if minus {
                         let k = links_of(f).iter().find(|e| ext.get(*e) == Some(&1)).cloned().unwrap();
                         pinned.insert(k, neg(ONE));
                     }
                 }
             }
-            for pin_i in [false, true] {
+            for pin_i in if second { vec![true] } else { vec![false, true] } {
                 let mut base = vec![[ONE; 3]; 64];
                 for (l, v) in &pinned {
                     base[id(l.0)][l.1] = *v;
@@ -851,7 +859,8 @@ fn main() {
         Some("layer") => layer(),
         Some("bulk") => bulk(),
         Some("float") => float(),
-        Some("row") => row(),
+        Some("row") => row(false),
+        Some("row2") => row(true),
         _ => eprintln!("subcommand: exact | geom | pin | layer | bulk | float | row"),
     }
 }

@@ -49,3 +49,12 @@ Runs 1, 2 support proofs. Runs 3 to 6 are checks or numerical evidence and suppo
    Reading: the bound .57735 (q = 1/2) or .70711 (any q < 1) fails numerically for a block if some variant exceeds it by five standard errors.
    Prediction: single link between .5 and .75; corner and two-corner above .70711.
    With fixed frames the statement is proved (rho_0 > .77) and does not use this run.
+
+## Addendum B, written after run 7 and before run 8
+
+Run 7: the corner exceeds .70711 (.801(9)); the prediction for the two-corner block failed (largest value .431(17)); the single link reaches .543(7).
+A value of run 7 is a lower bound for one pair of ancestors, so a small value does not bound the diameter.
+
+8. `row2`: numerical, same estimator, pin i on S, lateral signs alternating along the list of lateral single faces at S. Blocks: corner, two-corner.
+   Flip sets S: the links at e1, the links at e2, all links of the block. All variants are reported. Same reading as run 7; six variants, no further search after this run.
+   Prediction: for the two-corner block the set of all links exceeds .70711.
