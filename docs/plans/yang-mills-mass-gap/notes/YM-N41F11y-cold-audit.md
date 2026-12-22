@@ -292,3 +292,34 @@ rule was changed.
 If a smaller q is useful, the present weights with a certified S_K <= .10 would
 give S < .1041, e_join < .1217 and q = .19. The search suggests that this cover
 passes. It would not change the scope.
+
+## Addendum, after the verdicts were committed
+
+The verdicts above are unchanged since commit 2ff1dd003. The six same-family
+reviews (1d87f0f87, 9efd14705, 5667fc5f7, d3b068db6, 1e01e3170, 0428adcd0) were
+then opened. All accept. I found no disagreement in the mathematics. The
+differences are these.
+
+1. *Tail constants.* 1e01e3170 quotes .002077777 and .000423602 for h and m_T;
+   I have .002077960 and .000423787. My values are larger by 1.84e-7, which is
+   my cruder remainder beyond label 7. Both are below .002078 and .000424.
+2. *S margin.* d3b068db6 has the integer difference that corresponds to 4.169e-7.
+   This is my value.
+3. *Degree in g.* 5667fc5f7 counts 8K = 16, correctly as an upper bound. The
+   substitution in E2 shows that 4K = 8 is enough for the six moments.
+4. *t = 2.* d3b068db6 notes that K_2 may come from a deterministic ancestor. No
+   review says that the comparison is then the one-step contraction itself, or
+   that the proof does not use the second step. Repair I1 stands.
+5. *Mean floor.* All reviews inherit .56 from the N38h table. The value .56895
+   of section F is a derivation that does not use it.
+6. *Numerical size.* No review records how far the thresholds are from the
+   largest values found by a search.
+7. 0428adcd0 concerns another allocation (C0t), which F11 does not use.
+
+*Archived fixture.* The cap-two moments at the ancestor
+(1,2,2,4)/5, (2,1,-4,2)/5, (2,-4,2,1)/5 (file with SHA-256 beginning 6120ac80,
+the digest required by the verifier) were compared with `corner-high.txt`,
+which was computed and committed before. The mean 1.112726395 and the seven
+ratios .0216413, .0022331, .0276934, .0139100, .0818380, .0721761, .0340592
+agree to all printed digits. The triple product is -18/25 there, so the
+orientation is tested as well.
