@@ -54,3 +54,19 @@ sites: R_V >= 1 for n = 1, 2, 3, 4. One violation refutes (BLOCK).
 The program was built and tried once on `gauss`, on `slab 2 8` (400 readings) and on `box 2 flat` (5000 readings) to test it and to
 time it. Check G is deterministic and that trial is its result. The parameters of the registered runs are in `run.sh`, with other seeds
 for the slabs. No parameter is changed after this commit.
+
+## Addition while checks S and B were running: scalar inequalities of the period-two and diagonal quotients
+
+Exploratory hand-check scripts (not kept as evidence) suggested two paper theorems at b = 2.3898. The program
+`Rust/lattice-gauge/examples/ym_glue1_scalar.rs` evaluates the scalar inputs of their proofs. k = 1/b.
+
+- `green`: J(b) = integral over the Brillouin zone of 1/(b E_1 + (E_2 + E_3)/c), c = 2k + 4k^2, by the Bessel integral. Statement used:
+  J(2.3898) < 1/4. Prediction .2364. Also the root of J = 1/4 and the thresholds of the period-P bound.
+- `rate`: for theta_0 = (1/2) log 3 and every (u_s, u_t) in [0, .8975]^2 there are weights l >= 0, l_1 >= 1/10, with
+  l_1/4 + l_s u_s^2/4 + l_t u_t^2/4 > B(l; u_s, u_t), B the upper bound of the note. Checked cell by cell: the left side at the lower corner of a
+  cell against the right side at its upper corner (both sides are increasing). Prediction: passes, with least ratio near 1.01 at
+  u_s = u_t = .55; fails for theta_0 = (1/2) log 2. Double precision, no interval arithmetic: **computed**.
+- `fock`: random points on S^3; the Gram matrix of the corrected extension vectors minus its projection on the span of the reproducing
+  kernels must be positive semidefinite for every zeta. Negative control: the same with the sign of one term reversed must fail.
+- `moments P=2`: Monte Carlo test (exploratory) of the moment inequalities used: n >= u^2/4, s >= u/4, m >= 1/4, |E chi chi'| <= n,
+  E chi^2 <= m, and E(p) g(p) <= c(zeta; u, m).
