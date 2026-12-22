@@ -49,3 +49,22 @@ Double precision, **computed**; no proof uses them.
   satisfy the upper bound B for all weights (ratio <= 1).
 
 A violation of an inequality at even L by more than three standard errors in two runs refutes section 5 or the program and stops the packet until it is explained.
+
+## Addition after the registered runs: finite L
+
+The registered runs passed and are committed. Two changes of the certified program follow.
+
+1. Scaling by 2^50 now uses a multiplication, which the overflow check covers, in place of a shift, which it does not. `run.sh` is repeated; the output must be identical to the committed one.
+2. New mode `volumes`. All steps of section 5 hold at a fixed even L >= 4 in the limit of infinite time, with the mean over the momenta (a,b) of (2 pi/L) Z_L^2 in place of the zone integral. For a given L
+   the distribution F(s) is replaced by the fraction F_L(s) of momenta with cos a + cos b <= s, counted with upper bounds of the cosines. For all large L,
+
+       F_L(s) >= F(s) - 2/L     (L even).
+
+   Proof. For fixed b the set {a : cos a <= s - cos b} is empty, an arc, or the circle, and an arc of length l contains at least lL/(2 pi) - 1 momenta: loss 1/L. The arc length as a function of b in [0,pi] does not decrease, is
+   even in b, and is at most 2 pi: the mean over the nodes 2 pi k/L is at least the integral mean minus 1/L.
+
+   Hence the mean of f over the momenta is at most the certified bound of the integral plus (2/L) h_M, h_M >= max f. This settles all L above an explicit L_1; each even L < L_1 is checked directly.
+
+**Decision rule.** The statement "gap below (1/2) log 3 for every even L >= L_0" is certified with the L_0 that the program prints, for the list `cells-eps2-1-3-fine.txt` (search with ratio at least 1.004, 171 cells),
+N = 16384, M = 4096. **Prediction** (from a trial run with the same parameters): L_0 = 14, with failures at L = 4 and 12 only. Second evaluation: mode `finite` of the other program, a direct sum with a
+numerical q integral in double precision; it must give a least ratio above 1 for L = 6, 8, 10, 14, 16, 24.

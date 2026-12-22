@@ -3,6 +3,7 @@
 //!   ym_glue1s_moments exact                         finite subgroups of SU(2) on small layer graphs, complete summation
 //!   ym_glue1s_moments mc <L> <T> <beta> <therm> <meas> <every> <seed>    SU(2) on 2 x L x L x T, all moments by direction
 //!   ym_glue1s_moments dual                          brute-force quadrature of the bound B, and the control at beta = 1.2
+//!   ym_glue1s_moments finite <cells>                least left/right over a cell list with the mean over the momenta of the L x L torus
 //! Notation of the note: x, y the two links of the short direction, x^ = V0 x' V1^-1, phi = x.y, phi' = x^.y^, chi = x.y^, chi' = x^.y,
 //! C1 = x.x^, C2 = y.y^.
 use lattice_gauge::philox::Stream;
@@ -405,6 +406,40 @@ fn dual() {
     println!("  largest ratio {:.4} at {:?}", top.0, top.1);
 }
 
+/// Direct sum over the momenta (2 pi/L) Z_L^2 with a numerical q integral; second evaluation of the mode `volumes` of ym_glue1s_certify.
+fn finite(path: &str) {
+    let k = 5000.0 / 11949.0;
+    let eps = (1.0f64 / 3.0).sqrt();
+    let tanh = (1.0 - eps) / (1.0 + eps);
+    let text = std::fs::read_to_string(path).unwrap();
+    let rows: Vec<Vec<f64>> = text.lines().filter(|l| !l.starts_with('#')).map(|l| l.split_whitespace().map(|x| x.parse().unwrap()).collect()).collect();
+    let roots = rows[0][0];
+    let cosines: Vec<f64> = (0..4000).map(|j| (PI * (j as f64 + 0.5) / 4000.0).cos()).collect();
+    for size in [4usize, 6, 8, 10, 12, 14, 16, 24] {
+        let mut least = (f64::INFINITY, [0.0; 2]);
+        for r in &rows[1..] {
+            let h = 0.8975 / (roots * 2f64.powf(r[0]));
+            let (low, l) = ([r[1] * h, r[2] * h], [r[3], r[4], r[5]]);
+            let c = [constant(r[6] / 1000.0, low[0] + h, 0.25, k), constant(r[7] / 1000.0, low[1] + h, 0.25, k)];
+            let mut b = 0.0;
+            for i in 0..size {
+                for j in 0..=i {
+                    let s = (2.0 * PI * i as f64 / size as f64).cos() + (2.0 * PI * j as f64 / size as f64).cos();
+                    let (space, w) = ((4.0 - 2.0 * s) / c[0], l[0] + l[1] * s / 2.0);
+                    let b1 = (w + l[2] * eps).max(0.0) / (tanh * (space + 4.0 / c[1]));
+                    let b2 = if i + j == 0 { f64::INFINITY } else { cosines.iter().map(|q| (w + l[2] * q).max(0.0) / (space + (2.0 - 2.0 * q) / c[1])).sum::<f64>() / 4000.0 };
+                    b += if i == j { 1.0 } else { 2.0 } * b1.min(b2) / (size * size) as f64;
+                }
+            }
+            let ratio = (l[0] + l[1] * low[0] * low[0] + l[2] * low[1] * low[1]) / 4.0 / b;
+            if ratio < least.0 {
+                least = (ratio, low);
+            }
+        }
+        println!("  L = {size}: least left/right {:.5} at u >= {:?}", least.0, least.1);
+    }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let n = |i: usize| a[i].parse::<usize>().unwrap();
@@ -412,6 +447,7 @@ fn main() {
         Some("exact") => run_exact(),
         Some("mc") => monte_carlo(n(1), n(2), a[3].parse().unwrap(), n(4), n(5), n(6), n(7) as u64),
         Some("dual") => dual(),
+        Some("finite") => finite(&a[1]),
         _ => eprintln!("usage: ym_glue1s_moments exact | mc <L> <T> <beta> <therm> <meas> <every> <seed> | dual"),
     }
 }

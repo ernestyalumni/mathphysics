@@ -3,13 +3,14 @@
 //!   ym_glue1s_certify selftest
 //!   ym_glue1s_certify point <u_s> <u_t> <l_1> <l_s> <l_t> <N> <M>           (all in units 1/1000; rate (1/2) log 3)
 //!   ym_glue1s_certify green <beta_num> <beta_den> <N> <M>
-//!   ym_glue1s_certify search <eps2_num> <eps2_den> <roots> <N> <M>          (double precision, exploratory; writes a cell list)
+//!   ym_glue1s_certify search <eps2_num> <eps2_den> <roots> <N> <M> [<ratio>]  (double precision, exploratory; writes a cell list)
 //!   ym_glue1s_certify check <cells> <eps2_num> <eps2_den> <N> <M>           (certified)
+//!   ym_glue1s_certify volumes <cells> <eps2_num> <eps2_den> <N> <M>         (certified: every even L >= the printed L_0)
 //! exp(-theta0) = sqrt(eps2). The rate (1/2) log 3 is eps2 = 1/3.
 //!
 //! All certified numbers are intervals [lo, hi]/2^50 with i128 endpoints. Sums are exact, products, quotients and square roots are
 //! rounded outward by integer floor and ceiling. The certified path contains no floating-point operation; `as f64` occurs only in printing.
-//! The release profile has overflow-checks on, so an overflow stops the program.
+//! The release profile has overflow-checks on, so an overflow stops the program (scaling uses `* ONE`, not a shift, for this reason).
 //!
 //! The zone integral of a function f of s = cos a + cos b that increases in s is bounded with the distribution function
 //! F(s) = |{(a, b) in [0, pi]^2 : cos a + cos b <= s}| / pi^2, itself bounded below by a count of N x N cells.
@@ -31,10 +32,10 @@ fn ceil_shift(x: i128) -> i128 {
 }
 /// floor(a 2^50 / b) and ceil(a 2^50 / b) for b > 0.
 fn floor_div(a: i128, b: i128) -> i128 {
-    (a << BITS).div_euclid(b)
+    (a * ONE).div_euclid(b)
 }
 fn ceil_div(a: i128, b: i128) -> i128 {
-    -((-a) << BITS).div_euclid(b)
+    -(-a * ONE).div_euclid(b)
 }
 
 impl Iv {
@@ -80,7 +81,7 @@ impl Iv {
             assert!(r * r <= x && x < (r + 1) * (r + 1));
             r
         };
-        let (l, h) = (self.lo << BITS, self.hi << BITS);
+        let (l, h) = (self.lo * ONE, self.hi * ONE);
         let (a, b) = (root(l), root(h));
         Iv { lo: a, hi: if b * b == h { b } else { b + 1 } }
     }
@@ -298,8 +299,8 @@ struct Cell {
 
 const TOP: (i128, i128) = (359, 400); // .8975
 
-/// (lower bound of the left side, upper bound of B, upper bound of max (dc/dm)/c) for one cell.
-fn evaluate(cell: &Cell, roots: i128, eps: Iv, k: Iv, zone: &Zone, pi: Iv) -> (i128, i128, i128) {
+/// Data of one cell that do not depend on the volume: the weights, a lower bound of the left side, upper bounds of c_s, c_t and of max (dc/dm)/c.
+fn prepare(cell: &Cell, roots: i128, k: Iv) -> ([Iv; 3], i128, [Iv; 2], i128) {
     let parts = TOP.1 * (roots << cell.level);
     let corner = |i: i128| Iv::ratio(TOP.0 * i, parts);
     let l = cell.l.map(|x| Iv::ratio(x, 1000));
@@ -315,8 +316,90 @@ fn evaluate(cell: &Cell, roots: i128, eps: Iv, k: Iv, zone: &Zone, pi: Iv) -> (i
         c[d] = Iv::raw(v.hi);
         slope = slope.max(constant.cm.div(v).hi);
     }
-    let right = zone.upper_sum(zone.m, Iv::int(1), |s| channel(s, &l, c[0], c[1], eps, pi));
-    (left.lo, right, slope)
+    (l, left.lo, c, slope)
+}
+
+/// (lower bound of the left side, upper bound of B, upper bound of max (dc/dm)/c) for one cell.
+fn evaluate(cell: &Cell, roots: i128, eps: Iv, k: Iv, zone: &Zone, pi: Iv) -> (i128, i128, i128) {
+    let (l, left, c, slope) = prepare(cell, roots, k);
+    (left, zone.upper_sum(zone.m, Iv::int(1), |s| channel(s, &l, c[0], c[1], eps, pi)), slope)
+}
+
+/// Number of momenta (a, b) in ((2 pi/L) Z_L)^2 with cos a + cos b <= s_j, bounded below, for even L and j = 0 .. m.
+fn momentum_counts(l: usize, m: usize, pi: Iv) -> Vec<i128> {
+    let half = l / 2;
+    let mut c = vec![0i128; half + 1];
+    for i in 0..=half / 2 {
+        let v = cosine(pi.times(i as i128).over(half as i128));
+        c[i] = v.hi;
+        c[half - i] = -v.lo;
+    }
+    if half % 2 == 0 {
+        c[half / 2] = 0; // cos(pi/2)
+    }
+    assert!(c.windows(2).all(|w| w[0] > w[1]));
+    let step = 4 * ONE / m as i128;
+    (0..=m)
+        .map(|j| {
+            let s = -2 * ONE + step * j as i128;
+            let (mut k, mut total) = (half + 1, 0i128); // k = least index with c_i + c_k <= s
+            for i in 0..=half {
+                while k > 0 && c[i] + c[k - 1] <= s {
+                    k -= 1;
+                }
+                let columns = if k == 0 { l } else if k > half { 0 } else { l - 2 * k + 1 };
+                total += (columns * if i == 0 || i == half { 1 } else { 2 }) as i128;
+            }
+            total
+        })
+        .collect()
+}
+
+/// Inequality (1) with the mean over the momenta of the L x L torus in place of the zone integral, for all even L >= L_0.
+/// Large L: the counting fraction satisfies F_L(s) >= F(s) - 2/L, so the mean exceeds the bound of the integral by at most (2/L) h_M.
+fn volumes(path: &str, eps2: Iv, n: usize, m: usize) {
+    let (roots, cells) = read_cells(path);
+    let (k, eps, pi, zone) = (Iv::ratio(5000, 11949), eps2.sqrt(), pi(), Zone::new(n, m));
+    let range = bessel_ratio(Iv::ratio(6 * 11949, 5000)).hi < Iv::ratio(TOP.0, TOP.1).lo;
+    let cover = tiles(roots, &cells);
+    let (mut data, mut slope_ok, mut from) = (Vec::new(), true, 4i128);
+    for cell in &cells {
+        let (l, left, c, rho) = prepare(cell, roots, k);
+        slope_ok &= l[0].lo >= Iv::raw(rho).mul(Iv::raw(left + 1)).hi; // B < left is what is proved, so l_1 >= rho left suffices
+        let mut h: Vec<i128> = (1..=m).map(|j| channel(zone.s(j), &l, c[0], c[1], eps, pi)).collect();
+        for j in 1..m {
+            h[j] = h[j].max(h[j - 1]);
+        }
+        let lost: i128 = (1..m).map(|j| zone.count[j] * (h[j] - h[j - 1])).sum();
+        let margin = left - (h[m - 1] - lost.div_euclid(zone.n * zone.n));
+        assert!(margin > 0, "the cell fails already in the limit");
+        // every L with (2/L) h_M < margin
+        from = from.max(2 * h[m - 1] / margin + 1);
+        data.push((left, h));
+    }
+    let top = from + from % 2;
+    println!("volumes {path}: exp(-theta0) in {}, N = {n}, M = {m}, cells {}, tiling {cover}, r < .8975 {range}, l_1 >= rho left {slope_ok}", eps.show(), cells.len());
+    println!("  all even L >= {top}: by F_L >= F - 2/L");
+    let passes = |size: usize| -> bool {
+        let count = momentum_counts(size, m, pi);
+        let sites = (size * size) as i128;
+        assert!(count[m] == sites);
+        data.iter().all(|(left, h)| {
+            let lost: i128 = (1..m).map(|j| count[j] * (h[j] - h[j - 1])).sum();
+            *left > h[m - 1] - lost.div_euclid(sites)
+        })
+    };
+    let sizes: Vec<usize> = (4..top as usize).step_by(2).collect();
+    let results: Vec<bool> = std::thread::scope(|scope| {
+        let (sizes, passes) = (&sizes, &passes);
+        let work: Vec<_> = (0..2).map(|t| scope.spawn(move || sizes.iter().skip(t).step_by(2).map(|&s| passes(s)).collect::<Vec<_>>())).collect();
+        let parts: Vec<Vec<bool>> = work.into_iter().map(|w| w.join().unwrap()).collect();
+        (0..sizes.len()).map(|i| parts[i % 2][i / 2]).collect()
+    });
+    let failed: Vec<usize> = sizes.iter().zip(&results).filter(|(_, ok)| !**ok).map(|(s, _)| *s).collect();
+    let least = failed.last().map_or(4, |s| s + 2);
+    println!("  direct check of even L from 4 to {}: failed for {failed:?}", top - 2);
+    println!("  VERDICT: {}", if cover && range && slope_ok { format!("CERTIFIED for every even L >= {least}") } else { "NOT CERTIFIED".into() });
 }
 
 fn read_cells(path: &str) -> (i128, Vec<Cell>) {
@@ -494,7 +577,7 @@ fn selftest() {
     println!("  largest |middle - std| + width: atan {:.1e}, cos {:.1e}, sqrt {:.1e}, 1/x {:.1e}", worst[0], worst[1], worst[2], worst[3]);
 }
 
-fn search(eps2: (i128, i128), roots: i128, n: usize, m: usize) {
+fn search(eps2: (i128, i128), roots: i128, n: usize, m: usize, accept: f64) {
     let zone = Zone::new(n, m);
     let work = Search { f: zone.count.iter().map(|&c| c as f64 / (zone.n * zone.n) as f64).collect(), eps: (eps2.0 as f64 / eps2.1 as f64).sqrt(), k: 5000.0 / 11949.0 };
     println!("# YM-GLUE1s cell list, exp(-2 theta0) = {}/{}. First number: roots per side.", eps2.0, eps2.1);
@@ -507,7 +590,7 @@ fn search(eps2: (i128, i128), roots: i128, n: usize, m: usize) {
         let (cs, ct) = (work.constant(low[0] + h), work.constant(low[1] + h));
         let l = work.optimize(low, [cs.0, ct.0]);
         let r = work.ratio(&l, low, [cs.0, ct.0], 1);
-        if r > 1.0002 {
+        if r > accept {
             let w = l.map(|x| (x * 1000.0).round() as i128);
             println!("{level} {i} {j} {} {} {} {} {}", w[0], w[1], w[2], cs.1, ct.1);
         } else if level < 7 {
@@ -534,7 +617,8 @@ fn main() {
             let j = green(Iv::ratio(int(1), int(2)), &Zone::new(int(3) as usize, int(4) as usize));
             println!("J({}/{}) <= {:.9} (N = {}, M = {}); J < 1/4: {}", int(1), int(2), j.hi as f64 / ONE as f64, int(3), int(4), if j.hi < ONE / 4 { "CERTIFIED" } else { "NOT CERTIFIED" });
         }
-        Some("search") => search((int(1), int(2)), int(3), int(4) as usize, int(5) as usize),
+        Some("search") => search((int(1), int(2)), int(3), int(4) as usize, int(5) as usize, a.get(6).map_or(1.0002, |x| x.parse().unwrap())),
+        Some("volumes") => volumes(&a[1], Iv::ratio(int(2), int(3)), int(4) as usize, int(5) as usize),
         Some("check") => check(&a[1], Iv::ratio(int(2), int(3)), int(4) as usize, int(5) as usize),
         _ => eprintln!("usage: ym_glue1s_certify bessel | green | search | check"),
     }
