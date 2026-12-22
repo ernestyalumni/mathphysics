@@ -1,0 +1,25 @@
+coefficients per moment [1359, 1359, 1359, 1359, 1359, 1359]
+charge per moment 2.537e-6
+mean M >= 7/10: boxes 128/128, 68024448 integer controls, least coefficient 9.745819e-3, chart mismatch 3.3e-15: CERTIFIED
+published u <= .074: boxes 128/128, 68024448 integer controls, least coefficient 1.911832e-2, chart mismatch 6.3e-16: CERTIFIED
+published ell <= .245: boxes 128/128, 68024448 integer controls, least coefficient 8.648622e-2, chart mismatch 2.6e-15: CERTIFIED
+published S <= .171: boxes 128/128, 68024448 integer controls, least coefficient 4.382166e-2, chart mismatch 1.4e-15: CERTIFIED
+tight u <= .057: boxes 128/128, 68024448 integer controls, least coefficient 3.206186e-3, chart mismatch 4.3e-16: CERTIFIED
+tight ell <= .094: boxes 128/128, 68024448 integer controls, least coefficient 3.033175e-3, chart mismatch 1.8e-16: CERTIFIED
+tight S' <= .084: boxes 128/128, 68024448 integer controls, least coefficient 3.266718e-3, chart mismatch 7.4e-16: CERTIFIED
+control u <= .0536: boxes 118/128, 68024448 integer controls, least coefficient -5.856453e-1, chart mismatch 3.4e-16: UNRESOLVED (control: must be UNRESOLVED)
+control ell <= .0899: boxes 112/128, 68024448 integer controls, least coefficient -9.849904e-5, chart mismatch 2.0e-16: UNRESOLVED (control: must be UNRESOLVED)
+published, mean floor .56: weights ["2.750000000", "1.000000000", "0.150000000"]
+  u < 0.074524915 (needs 0.075)  ell < 0.249061111 (needs 0.25)  S < 0.176389988  e_join < 0.206153383  q >= 0.486166011  K_1 <= 0.327127661
+  hypotheses hold  e_join below 0.20616: true
+tight, mean floor .56: weights ["2.416500000", "0.930250000", "0.057900000"]
+  u < 0.057448725 (needs 0.0575)  ell < 0.096433256 (needs 0.0965)  S < 0.087506702  e_join < 0.098509609  q >= 0.137934772  K_1 <= 0.121215007
+  hypotheses hold  e_join below 0.0986: true
+tight, mean floor .699576: weights ["2.416500000", "0.930250000", "0.057900000"]
+  u < 0.057359057 (needs 0.0575)  ell < 0.095945302 (needs 0.0965)  S < 0.086801335  e_join < 0.097715552  q >= 0.136397716  K_1 <= 0.120026390
+  hypotheses hold  e_join below 0.0978: true
+registered outcome: as predicted
+
+real	0m36.653s
+user	2m11.618s
+sys	0m0.311s
