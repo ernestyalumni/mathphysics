@@ -1,0 +1,14 @@
+rho_0..5 ["0.771191", "0.725340", "0.646019", "0.578723", "0.526495", "0.485466"]
+sigma(2,2) 0.923050  three times 2.769151  2 rho_1 1.450680  1/sqrt2 0.707107
+single link            d=3 links   1 exterior faces   4 good  12 of  12 sum/links 7.7522
+single link            d=4 links   1 exterior faces   6 good  18 of  18 sum/links 13.8814
+corner                 d=3 links   9 exterior faces  21 good  39 of  42 sum/links 2.1037
+corner                 d=4 links   9 exterior faces  39 good  71 of  74 sum/links 5.0964
+two-corner             d=3 links  17 exterior faces  34 good  44 of  60 sum/links 1.2565
+two-corner             d=4 links  17 exterior faces  68 good 102 of 118 sum/links 3.6276
+slice cube 3           d=3 links  54 exterior faces  72 good 126 of 126 sum/links 1.1328
+slice cube 3           d=4 links  54 exterior faces 180 good 288 of 288 sum/links 3.2916
+slice cube 4           d=3 links 144 exterior faces 144 good 240 of 240 sum/links 0.8091
+slice cube 4           d=4 links 144 exterior faces 432 good 656 of 656 sum/links 2.7103
+4-cube 4               d=4 links 768 exterior faces 1152 good 1664 of 1664 sum/links 1.1179
+4-cube 5               d=4 links 2000 exterior faces 2400 good 3400 of 3400 sum/links 0.8596
