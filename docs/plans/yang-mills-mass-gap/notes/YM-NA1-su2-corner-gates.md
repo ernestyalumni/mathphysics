@@ -111,9 +111,24 @@ All twelve registered runs were made on December 21, 2026. The outputs are `prod
 - *Card.* The second card reached its shutdown temperature during B-w24, so group B was repeated on the first card (addendum 2). The second card's B-w12 and B-w16 are byte-identical to the repeated files, and its 366 finished configurations of B-w24 are an exact prefix of the new file.
 - *Second reducer.* The brief did not mention the title line of the data files. The frozen program rejected all files (`second-reducer/output-attempt1.txt`; commit a24239154 holds only these errors, although its message calls them output). The producer's reduction was read before this was noticed. The unchanged program was then run on copies without that one line.
 
+### 5. Follow-up YM-NA1b
+
+Registration 12e180dea: group B again, with new seeds and 4000 and 2000 configurations at J = 3 and 6. The primary class omits the center family, and the YM-NA1 class is secondary. Grok's reducer, extended without access to data or results, was frozen at 6360bf938 and its output committed at ee652f872 before the producer's reduction was run. The two reductions agree in every value.
+
+| Class | R at J = 3 | R at J = 6 | alpha | Class of the pair |
+|---|---|---|---|---|
+| primary (broad, momentum) | 0.453 | 0.264 | 0.780 +- 0.138 | UNDECIDED |
+| secondary (all twelve families) | 0.453 | 0.377 | 0.266 +- 0.248 | UNDECIDED |
+
+- **Verdict: UNDECIDED.** The primary exponent is neither below 1 nor above 1 by three standard errors. By the registration, no further extension follows without a new design.
+- **Void checks:** none applies. The largest stationarity |z| is 3.84, against 4.5. No inner-chain growth is flagged at J = 3.
+- **Predictions:** Q2 held (s = 0.138). Q1 failed narrowly at J = 3 (0.453 against 0.45) and clearly at J = 6 (0.264). Q3 and Q4 failed: both classes are UNDECIDED, not LEVEL.
+- **Reading, exploratory and chosen after the result:** in physical units the windows of group B are 2.05 and 4.10/sqrt(sigma), those of group A 2.73 to 5.47/sqrt(sigma). Group A also falls between its two smallest windows (local exponent 0.52 +- 0.20) and is level after that (-0.17 +- 0.30). The B pair may lie in the same transient range of small windows, where a flow radius of W/6 is only two lattice spacings at J = 3. This was not tested. A design that separates the windows from the flow radius would be needed.
+- **Upper limit:** R <= 0.328 in B at J = 6 (three standard errors). By (F2), omega <= 0.33 at theta = 0, single phase.
+
 ## Not done / not checked
 
-- **The finer lattice spacing is undecided.** YM-NA1b repeats it with more configurations.
+- **The finer lattice spacing stays undecided** after YM-NA1b (alpha = 0.780 +- 0.138). A test of the small-window transient needs a new design.
 - The proxy: the Wilson law on a finite torus is not the native output law, and a finite window is not a limit.
 - The class of tests is small. The topological charge of the window is a natural slow candidate and is **not** included: block redraws change it only through rare events, and the length of the inner chain would need its own study.
 - With blocks of side 0.68/sqrt(sigma), longer than the expected correlation length, leveling off is the expected outcome for SU(2). Smaller physical blocks would test a harder regime at larger J and cost.
@@ -128,4 +143,4 @@ All twelve registered runs were made on December 21, 2026. The outputs are `prod
 
 ## Resume here
 
-Done: registration, sampler, validation, twelve production runs, both reductions. Next: YM-NA1b (`ledger/evidence/YM-NA1b/registration.md`), group B with more configurations and new seeds.
+Done: registration, sampler, validation, twelve production runs, both reductions. YM-NA1b done (Section 5), also UNDECIDED. Next, if the test is continued: a design with larger windows at fixed flow radius, or the topological charge as a separate packet.
