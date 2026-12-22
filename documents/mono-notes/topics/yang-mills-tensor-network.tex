@@ -7,122 +7,257 @@ Phys.\ Rev.\ D \textbf{88}, 056005 (2013) \cite{LiuMeuriceEtAl2013},
 the paper cited for the asymmetric recombination in Meurice,
 arXiv:2612.06189 \cite{Meurice2026TRG}.}
 
-A tensor here is a finite or countably indexed array of complex numbers. A
-contraction is a sum over one shared index. The partition function becomes a
-full contraction of these arrays. No field remains in the sum. The transfer
-matrix of Eq.~\eqref{ym:transfer-gap} is one way of grouping the same
-contraction.
+Let $I$ be a finite or countable set. A tensor of rank $r$ on $I$ is a
+function
+\begin{equation}\label{ym:tensor-def}
+ T\colon I^r\to\mathbb C,\qquad
+ (i_1,\ldots,i_r)\mapsto T_{i_1\cdots i_r}.
+\end{equation}
+If $T$ has an index $a\in I$ and $S$ has an index $b\in I$, their contraction
+on that pair of indices is the sum
+\begin{equation}\label{ym:contraction-def}
+ (T\cdot_{a=b} S)_{(\text{remaining indices})}
+ =\sum_{k\in I} T_{\ldots k\ldots}\,S_{\ldots k\ldots}.
+\end{equation}
+A partition function written as a tensor network is a sum of a product in
+which every index appears in exactly two factors and is summed. No spin or
+group element remains as a variable of integration.
+
+The same grouping appears for the Wilson theory. One time slice of spatial
+link variables is denoted $U$, the next slice $U'$, and the kernel
+\begin{equation}\label{ym:transfer-kernel-recall}
+ \mathsf T(U,U')
+ =e^{-\frac\beta2 E_{\mathrm s}(U)}\,
+  \mathsf K(U,U')\,
+  e^{-\frac\beta2 E_{\mathrm s}(U')}
+\end{equation}
+is Eq.~\eqref{ym:transfer-kernel}. The integral $\mathsf K$ is over the
+temporal links between the two slices. On a time circle of length $n$,
+\begin{equation}\label{ym:transfer-trace-recall}
+ Z=\int\prod_{t=0}^{n-1}dU_t\;
+  \mathsf T(U_0,U_1)\cdots\mathsf T(U_{n-1},U_0)
+ =\operatorname{Tr}\mathsf T^{\,n}.
+\end{equation}
+If $\lambda_1\ge\lambda_2\ge\cdots\ge0$ are the eigenvalues of this
+trace-class operator, the transfer gap is
+$\mathsf m=\log(\lambda_1/\lambda_2)$ when $\lambda_2>0$, as in
+Eq.~\eqref{ym:transfer-gap}. The tensors below are a discrete-index form of
+a partition function of this type. They are not a new definition of
+$\mathsf T$.
 
 \subsection{One tensor at each site, for a spin model}
-Consider the two-dimensional Ising model. A spin
-$\sigma_x\in\{+1,-1\}$ sits at each site $x$ of a square lattice. The energy
-of a nearest-neighbor pair is $-\beta\sigma_x\sigma_y$, so the Boltzmann
-weight of that link is $e^{\beta\sigma_x\sigma_y}$. The partition function is
-the sum of the product of these weights over every spin.
-
-The elementary identity
+Let $\Lambda\subset\mathbb Z^2$ be finite, and let $\sigma_x\in\{+1,-1\}$ for
+each $x\in\Lambda$. Write $E$ for the set of nearest-neighbor pairs. The
+Ising partition function is
+\begin{equation}\label{ym:ising-Z}
+ Z=\sum_{\sigma\in\{+1,-1\}^\Lambda}
+  \prod_{\{x,y\}\in E} e^{\beta\sigma_x\sigma_y}.
+\end{equation}
+The product $\sigma_1\sigma_2$ equals $+1$ or $-1$. In the first case the
+link weight equals $e^{\beta}$. In the second it equals $e^{-\beta}$. Since
+$\cosh\beta+\sinh\beta=e^{\beta}$ and $\cosh\beta-\sinh\beta=e^{-\beta}$,
+\begin{equation}\label{ym:ising-two-cases}
+ e^{\beta\sigma_1\sigma_2}
+ =\cosh\beta+\sinh\beta\cdot\sigma_1\sigma_2
+ =\cosh\beta\bigl(1+\tanh\beta\cdot\sigma_1\sigma_2\bigr).
+\end{equation}
+The sum over the two values $n\in\{0,1\}$ reproduces the parenthesis:
+the $n=0$ term is $1$, and the $n=1$ term is
+\begin{equation}\label{ym:ising-n1}
+ \bigl(\sqrt{\tanh\beta}\,\sigma_1\bigr)
+ \bigl(\sqrt{\tanh\beta}\,\sigma_2\bigr)
+ =\tanh\beta\cdot\sigma_1\sigma_2.
+\end{equation}
+Therefore
 \begin{equation}\label{ym:ising-link-split}
  e^{\beta\sigma_1\sigma_2}
  =\cosh\beta\sum_{n=0}^{1}
   \bigl(\sqrt{\tanh\beta}\,\sigma_1\bigr)^{n}
-  \bigl(\sqrt{\tanh\beta}\,\sigma_2\bigr)^{n}
+  \bigl(\sqrt{\tanh\beta}\,\sigma_2\bigr)^{n}.
 \end{equation}
-writes the link weight as a sum over a discrete label $n\in\{0,1\}$. Each
-factor depends on only one endpoint. Assign the left factor to the left site
-and the right factor to the right site. At a site $i$ four such factors meet,
-one from each direction. Summing over the two values of $\sigma_i$ produces
-the array
+The factor carrying $\sigma_1$ does not contain $\sigma_2$, and conversely.
+
+Number the four directions out of a site $i$ by
+$d\in\{E,W,N,S\}$, and let $n_d\in\{0,1\}$ be the summation index on the
+half-link in direction $d$. Set $f_0=1$ and $f_1=\sqrt{\tanh\beta}$. The
+factor on the half-link $d$ is $f_{n_d}\sigma_i^{n_d}$. The product of the
+four factors that meet at $i$ is
+\begin{equation}\label{ym:four-factors}
+ \prod_{d} f_{n_d}\,\sigma_i^{n_d}
+ =\Bigl(\prod_{d} f_{n_d}\Bigr)
+  \sigma_i^{n_E+n_W+n_N+n_S}.
+\end{equation}
+Sum the site spin:
+\begin{equation}\label{ym:site-sum}
+ \sum_{\sigma_i=\pm1}\sigma_i^{n_E+n_W+n_N+n_S}
+ =
+ \begin{cases}
+  2 & \text{if }n_E+n_W+n_N+n_S\text{ is even},\\
+  0 & \text{if that sum is odd}.
+ \end{cases}
+\end{equation}
+Define
 \begin{equation}\label{ym:ising-tensor}
- T^{(i)}_{x x' y y'}
-  =f_x f_{x'} f_y f_{y'}\,
-   \delta\bigl(x+x'+y+y'\bmod 2\bigr),
+ T^{(i)}_{n_E n_W n_N n_S}
+ =f_{n_E}f_{n_W}f_{n_N}f_{n_S}\,
+  \delta\bigl(n_E+n_W+n_N+n_S\bmod 2\bigr).
 \end{equation}
-with $f_0=1$ and $f_1=\sqrt{\tanh\beta}$. The four indices are the labels on
-the four half-links leaving the site. The Kronecker condition says that the
-site sum vanishes unless an even number of those labels equal $1$.
-
-Here the spin sum at a site uses probability measure. To recover the
-partition function with counting measure, restore a factor of two per
-site and \(\cosh\beta\) per bond. If two sites share a link, their tensors
-share one index. Writing \(V\) for the number of sites and \(N_b\) for the
-number of bonds, the complete sum gives
+The factor $2$ from Eq.~\eqref{ym:site-sum} is not included in $T^{(i)}$.
+There is one such factor for each site, and one factor $\cosh\beta$ for each
+bond, from Eq.~\eqref{ym:ising-link-split}. If $\{i,j\}$ is a bond, the
+index $n$ on that bond is an index of $T^{(i)}$ and the same index of
+$T^{(j)}$. Writing $V=|\Lambda|$ and $N_b=|E|$,
 \begin{equation}\label{ym:ising-contraction}
- Z=2^V(\cosh\beta)^{N_b}\sum_{\text{all shared indices}}
-    \prod_{i} T^{(i)}_{x_i x_i' y_i y_i'}.
+ Z=2^{V}(\cosh\beta)^{N_b}
+ \sum_{\{n_b\}_{b\in E}}
+ \prod_{i\in\Lambda}
+ T^{(i)}_{n_{E(i)} n_{W(i)} n_{N(i)} n_{S(i)}}.
 \end{equation}
-The symbol $\operatorname{Tr}$ in this literature means exactly this complete
-sum. The four legs of $T^{(i)}$ are of one kind. A square block of four sites
-is contracted on its four internal legs and leaves a new array of the same
-rank, with each new index a pair of old indices. That is a symmetric
-construction: every direction is treated by the same formula.
+The sum is over one index for each bond. Figure~\ref{ym:fig:ising-site}
+shows the four indices at one site.
 
-The $O(2)$ model is the same pattern with a larger index set. The link weight
-$e^{\beta\cos(\theta_i-\theta_j)}$ has the Fourier expansion
-$\sum_{n\in\mathbb Z} e^{in(\theta_i-\theta_j)} I_n(\beta)$. Collecting the
-characters at one site and integrating $\theta_i$ gives
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+ \draw[thick] (0,0)--(1.6,0);
+ \draw[thick] (0,0)--(-1.6,0);
+ \draw[thick] (0,0)--(0,1.6);
+ \draw[thick] (0,0)--(0,-1.6);
+ \fill (0,0) circle (1.6pt);
+ \node at (0.95,0.28) {$n_E$};
+ \node at (-0.95,0.28) {$n_W$};
+ \node at (0.28,0.95) {$n_N$};
+ \node at (0.32,-0.95) {$n_S$};
+ \node at (0,-0.32) {$\sigma_i$};
+\end{tikzpicture}
+\caption{The four bond indices that enter $T^{(i)}$ after the sum over
+$\sigma_i$ in Eq.~\eqref{ym:site-sum}.}
+\label{ym:fig:ising-site}
+\end{figure}
+
+A square of four sites has four bonds in its interior. Summing those four
+indices and leaving the eight exterior indices free produces one tensor of
+rank eight. Grouping each pair of exterior indices that lie on the same side
+of the square into a single index
+$N=(n,n')\in\{0,1\}^2$ produces a tensor of rank four, of the same shape as
+$T^{(i)}$, with a larger index set. Every direction is grouped by the same
+rule.
+
+The same construction applies to the $O(2)$ model, with a larger index set.
+The angle at site $i$ is $\theta_i\in[0,2\pi)$, and the link weight has the
+Fourier series
+\begin{equation}\label{ym:o2-fourier}
+ e^{\beta\cos(\theta_i-\theta_j)}
+ =\sum_{n\in\mathbb Z} I_n(\beta)\,e^{in(\theta_i-\theta_j)}.
+\end{equation}
+The factor $e^{in\theta_i}$ is attached to site $i$ and the factor
+$e^{-in\theta_j}$ to site $j$. At site $i$ the four integers
+$n_E,n_W,n_N,n_S$ contribute the phase
+$e^{i(n_E-n_W+n_N-n_S)\theta_i}$ once the orientation of each bond is fixed.
+The site integral is
+\begin{equation}\label{ym:o2-site-integral}
+ \int_0^{2\pi}\frac{d\theta_i}{2\pi}\,
+ e^{i(n_E-n_W+n_N-n_S)\theta_i}
+ =\delta_{n_E+n_N,\,n_W+n_S}.
+\end{equation}
+Placing one square root of $I_n(\beta)$ at each endpoint of the bond gives
 \begin{equation}\label{ym:o2-tensor}
- T^{i}_{n_x n_{x'} n_y n_{y'}}
- =\sqrt{I_{n_x}(\beta)I_{n_{x'}}(\beta)
-        I_{n_y}(\beta)I_{n_{y'}}(\beta)}\,
-  \delta_{n_x+n_y,\,n_{x'}+n_{y'}}.
+ T^{i}_{n_E n_W n_N n_S}
+ =\sqrt{I_{n_E}(\beta)I_{n_W}(\beta)
+        I_{n_N}(\beta)I_{n_S}(\beta)}\,
+  \delta_{n_E+n_N,\,n_W+n_S}.
 \end{equation}
-Again one array sits at each site, and every leg carries an integer.
+The partition function is again a sum of the product of these tensors over
+every bond integer, multiplied by one factor of the $2\pi$-normalization for
+each site.
 
-\subsection{Why a gauge theory needs two arrays}
-A gauge field does not live at a site. On the lattice it is a group element
-$U_{x,\mu}$ on the oriented link from $x$ to $x+\hat\mu$. The Wilson weight
-depends on the plaquette product
+\subsection{Two tensors for a gauge theory}
+On the lattice a gauge variable is a group element \(U_{x,\mu}\) on the
+oriented link from \(x\) to \(x+\hat\mu\). The Wilson weight of one face
+depends on the ordered product
 \begin{equation}\label{ym:tn-plaquette}
  U_{x,\mu\nu}
  =U_{x,\mu}U_{x+\hat\mu,\nu}
-  U_{x+\hat\nu,\mu}^{\dagger}U_{x,\nu}^{\dagger}.
+  U_{x+\hat\nu,\mu}^{\dagger}U_{x,\nu}^{\dagger},
 \end{equation}
-The character expansion is therefore an expansion of a function of that
-product, not of a function of two neighboring spins.
+so the character expansion is an expansion of a function of four link
+variables, not of two neighboring spins.
 
-Take three-dimensional $\mathbb Z_2$ gauge theory, the smallest case in which
-both arrays appear. A variable $\sigma_\ell=\pm1$ sits on each link. The
-plaquette weight is $e^{\beta\sigma_1\sigma_2\sigma_3\sigma_4}$. The same
-splitting used for the Ising link, now with a fourth root because four links
-share the plaquette, produces a label $n\in\{0,1\}$ on that plaquette. After
-the four factors belonging to one link are collected and the link variable is
-summed, the link carries
+The smallest case with both tensors is three-dimensional \(\mathbb Z_2\)
+gauge theory. Let \(V\) be the number of sites. There are \(3V\) links and
+\(3V\) plaquettes. A variable \(\sigma_\ell=\pm1\) is attached to each link.
+For a plaquette \(p\) with links \(\ell_1,\ldots,\ell_4\), write
+\(\pi_p=\sigma_{\ell_1}\sigma_{\ell_2}\sigma_{\ell_3}\sigma_{\ell_4}\). The
+partition function is
+\begin{equation}\label{ym:z2-Z-spins}
+ Z=\sum_{\sigma\in\{+1,-1\}^{3V}}
+  \prod_{p} e^{\beta\pi_p}.
+\end{equation}
+The product \(\pi_p\) equals \(\pm1\). The same two-case calculation as
+Eq.~\eqref{ym:ising-two-cases} gives
+\begin{equation}\label{ym:z2-plaquette-split}
+ e^{\beta\pi_p}
+ =\cosh\beta\sum_{n_p=0}^{1}(\tanh\beta)^{n_p}\,\pi_p^{n_p}.
+\end{equation}
+Since \(\pi_p=\prod_{a=1}^{4}\sigma_{\ell_a}\) and each \(\sigma=\pm1\),
+\begin{equation}\label{ym:z2-fourth-root}
+ (\tanh\beta)^{n_p}\,\pi_p^{n_p}
+ =\prod_{a=1}^{4}
+  \bigl((\tanh\beta)^{1/4}\sigma_{\ell_a}\bigr)^{n_p}.
+\end{equation}
+Each of the four factors depends on one link. In three dimensions each link
+\(\ell\) lies in four plaquettes. Collecting the factors that contain
+\(\sigma_\ell\) gives
+\[
+ \sigma_\ell^{n_1+n_2+n_3+n_4}
+ \prod_{a=1}^{4}(\tanh\beta)^{n_a/4}.
+\]
+The sum over that link is
+\begin{equation}\label{ym:z2-link-sum}
+ \sum_{\sigma_\ell=\pm1}\sigma_\ell^{n_1+n_2+n_3+n_4}
+ =
+ \begin{cases}
+  2 & \text{if }n_1+n_2+n_3+n_4\text{ is even},\\
+  0 & \text{if that sum is odd}.
+ \end{cases}
+\end{equation}
+There are \(3V\) links, so these factors of \(2\), together with one
+\(\cosh\beta\) from each of the \(3V\) plaquettes, produce
+\((2\cosh\beta)^{3V}\). The remaining array on the link is
 \begin{equation}\label{ym:z2-A}
  A^{(l)}_{n_1 n_2 n_3 n_4}
  =\bigl(\tanh\beta\bigr)^{(n_1+n_2+n_3+n_4)/4}
   \,\delta\bigl(n_1+n_2+n_3+n_4\bmod 2\bigr).
 \end{equation}
-The four indices of $A^{(l)}$ are the plaquette labels of the four plaquettes
-that contain the link $l$. This is the electric array: it records how the
-link variable couples those plaquettes.
+Its four indices are the labels \(n_p\) of the four plaquettes that contain
+\(\ell\).
 
-The four links around one plaquette must be given the same expansion label.
-That constraint is a second array, attached to the plaquette rather than to
-the link:
+The four links of one plaquette must carry the same integer \(n_p\), because
+that integer was introduced once in Eq.~\eqref{ym:z2-plaquette-split}. That
+constraint is the array
 \begin{equation}\label{ym:z2-B}
  B^{(p)}_{m_1 m_2 m_3 m_4}
- =\begin{cases}
-    1 & \text{if }m_1=m_2=m_3=m_4,\\
-    0 & \text{otherwise.}
-  \end{cases}
+ =\delta_{m_1 m_2}\delta_{m_2 m_3}\delta_{m_3 m_4}.
 \end{equation}
-This is the magnetic array. The partition function is the contraction of
-every $A$ with every $B$ along the indices they share,
+If a link index of \(A^{(l)}\) is identified with the corresponding index of
+\(B^{(p)}\), then
 \begin{equation}\label{ym:z2-Z}
  Z=(2\cosh\beta)^{3V}
-  \sum \prod_{l} A^{(l)}\prod_{p} B^{(p)},
+ \sum_{\{n\}}
+ \prod_{\ell} A^{(\ell)}_{n(\ell)}
+ \prod_{p} B^{(p)}_{n(p)}.
 \end{equation}
-where $V$ is the number of sites. No $\sigma$ remains. For $U(1)$ the same
-geometry holds with integers instead of bits, and
+The sum runs over one label for each plaquette. For \(U(1)\) the same count
+of \(2(D-1)\) plaquettes around a link, and the Fourier series
+\(e^{\beta\cos\theta}=\sum_n I_n(\beta)e^{in\theta}\), gives
 \begin{equation}\label{ym:u1-A}
  A_{n_1\cdots n_{2(D-1)}}
  =\prod_{i=1}^{2(D-1)} I_{n_i}(\beta)^{1/4}
-  \;\delta\!\left(\sum_{i=1}^{2(D-1)}(-1)^{i+1} n_i\right)
+  \;\delta\!\left(\sum_{i=1}^{2(D-1)}(-1)^{i+1} n_i\right).
 \end{equation}
-in $D$ dimensions. The fourth root replaces the square root of the spin
-models because four links, not two sites, share one Boltzmann weight. The
-magnetic array $B$ is again the diagonal tensor that forces the four
-plaquette indices to be equal.
+The exponent \(1/4\) is the same bookkeeping as
+Eq.~\eqref{ym:z2-fourth-root}: one Boltzmann weight is shared by four links.
+The magnetic tensor is again Eq.~\eqref{ym:z2-B}, now with integer indices.
 
 \subsection{The asymmetric recombination}
 A spin blocking formula consumes one species of array. A gauge lattice has
@@ -938,22 +1073,18 @@ outward rounding enclose the normalized moments. Signed
 polynomial coefficients must be propagated through the
 interval endpoints.
 
-\paragraph{Exact GPU contractions.}
-For five spatial couplings \(0,0.3,1,2,2.3898\), CUDA
-integer arithmetic independently on two devices contracted
-the complete basis using modular products and Chinese
-remainder reconstruction. A separate exact radial and
-angular integration on an ARM64 CPU verifies all 350
-single-chord moment intervals and 5,640 upper-triangular
-Gram intervals (five matrices of order 47).
-Both devices agree on the 50,760 modular residues.
-The largest directed interval width is
-\(1.688\times 10^{-22}\). These are reproducible
-finite tensor inputs. The degree-two positive temporal
-polynomial pilot also passes 108 normalized matrix tests at
-\(q_0=1/2,1/15\) with an added margin \(1/50\).
-The subsequent full-ring Hellinger approximation budget
-fails at each tested positive coupling, so that pilot alone
+\paragraph{Certified finite contractions.}
+For the five spatial couplings \(s\in\{0,0.3,1,2,2.3898\}\),
+the \(47\times47\) Gram matrices and the \(350\) single-chord
+moments were enclosed by interval arithmetic. Two independent
+residue systems, reconstructed by the Chinese remainder
+theorem, agree on all \(50{,}760\) residues. The largest
+directed interval width is \(1.688\times10^{-22}\). The
+degree-two positive temporal polynomial passes \(108\)
+normalized matrix tests at \(q_0=1/2\) and \(q_0=1/15\), with
+an added margin \(1/50\). The full-ring Hellinger budget
+fails at each tested positive coupling, so that polynomial
+alone
 cannot certify the comparison for the original Wilson ring.
 
 \paragraph{A full-spin row-variance bound.}
