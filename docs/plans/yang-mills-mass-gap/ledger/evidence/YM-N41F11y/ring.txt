@@ -1,0 +1,9 @@
+e = 0.0200: largest diameter / (4) = 1.000000; largest residual norm / (2) = 1.000000
+e = 0.1000: largest diameter / (4) = 1.000000; largest residual norm / (2) = 1.000000
+e = 0.2083: largest diameter / (4) = 0.989939; largest residual norm / (2) = 1.000000
+e = 0.3500: largest diameter / (4) = 0.845117; largest residual norm / (2) = 1.000000
+rim length 4, bt 2.3898, bs 2.3898: e 0.00913, v(e)^2 0.00930, q 0.00938; 260 cases: largest row diameter^2 0.00544, centered K_1 0.00121 (q/(1+q) = 0.00930), centered (1+q)K_1-K_2 0.00122
+rim length 2, bt 2.3898, bs 2.3898: e 0.25610, v(e)^2 0.46278, q 0.86145; 260 cases: largest row diameter^2 0.12948, centered K_1 0.03508 (q/(1+q) = 0.46278), centered (1+q)K_1-K_2 0.06530
+rim length 1, bt 1.2, bs 2.3898: e 0.34500, v(e)^2 0.80414, q 4.10579; 260 cases: largest row diameter^2 0.18379, centered K_1 0.05634 (q/(1+q) = 0.80414), centered (1+q)K_1-K_2 0.28767
+rim length 2, bt 2.3898, bs -1: e 0.28910, v(e)^2 0.57204, q 1.33666; 260 cases: largest row diameter^2 0.15917, centered K_1 0.05507 (q/(1+q) = 0.57204), centered (1+q)K_1-K_2 0.12868
+rim length 1, bt 1, bs 0: e 0.24137, v(e)^2 0.41940, q 0.72236; 260 cases: largest row diameter^2 0.15947, centered K_1 0.05760 (q/(1+q) = 0.41940), centered (1+q)K_1-K_2 0.09602

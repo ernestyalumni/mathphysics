@@ -1,0 +1,54 @@
+alpha_1..4 = [0.49208646015641344, 0.17635541023280024, 0.04931616080215724, 0.011266580030583331]
+A. C0r, C0s, C0u, D1, F11, N38k
+     B_TT tail beyond label 7: at most 1.840e-7
+     h = sqrt(B_TT) <= 0.002077960   m_T <= 0.000423787
+ok   h < .002078
+ok   m_T < .000424
+ok   (5/24)(1-.075)^2 = 1369/7680
+ok   1.659^2 > 2.75
+ok   .6^2 > 1/3
+ok   u: .272030^2 >= .074
+     u: propagated 0.074525237249 against .075; margin 4.748e-4
+ok   u: propagated < .075
+     u: with the constants of this program 0.074524650226
+ok   u: sharper value < .075
+ok   ell: .494975^2 >= .245
+     ell: propagated 0.249061363767 against .25; margin 9.386e-4
+ok   ell: propagated < .25
+     ell: with the constants of this program 0.249060851884
+ok   ell: sharper value < .25
+ok   S: .413522^2 >= .171
+     S: propagated 0.176392583070 against .176393; margin 4.169e-7
+ok   S: propagated < .176393
+     S: with the constants of this program 0.176389757047
+ok   S: sharper value < .176393
+ok   .176393 < 1369/7680
+ok   e_join = 176393/855625 < 5/24
+     e_join bound 0.206156903
+ok   threshold = 150926260625/310429849199 < 49/100
+ok   threshold at 5/24 = 120/241 < 1/2
+ok   5/24 <= (5-sqrt 21)/2
+ok   ell = .6V + .4V0 - Z
+ok   S = 1.75U0 + .85V0 + .15V - Z - 1.75
+ok   S weights from 2((1+1/4)e0 + 5(.075)w0) + .25 ell
+     sup |p| <= 2.290771
+ok   sup |p| < 5/2 (labels below 24; the rest is below 1e-20)
+ok   sum_{1..40} d_n^2 < 155^2
+     epsilon_1 = 1.0435e-14
+ok   epsilon_1 < 2e-14
+ok   M_K - 2 epsilon >= .559576 - 4e-14 > 0
+ok   leaf count 2590 x 66825 = 173076750
+F. Closed-corner mean from K4 spin networks, no Gram table
+ok   16 spanning trees
+     46 nonconstant labels to 2: departure 0.430005789; radial 3..5, rims to 2: 0.000615885; rims above 2: 0.000423787
+     mean floor of this program 0.568954540
+     row-control.csv line 50: mean_lo 0.562878939, mean_lo + delta 0.569994211; 1 - departure 0.569994211
+ok   row-control mean_lo > 14/25
+ok   table and this program agree on the retained labels to 1e-9
+ok   mean floor of this program > 14/25
+A(9)-(10). Trace of D on the joined graph, rim twice-spins at most 1
+     spin networks 1.6781965232990   frame formula (10) 1.6781965232990
+ok   trace identity to 1e-11
+H. Stereographic charts on regular and degenerate ancestors
+     240000 ancestors in 12 classes; largest invariant error 1.88e-13; simplex products met [78471, 19003, 19171, 28365, 19451, 18886, 16363, 9620, 7491, 9748, 7402, 6029]
+ok   chart map reproduces the seven invariants to 1e-12

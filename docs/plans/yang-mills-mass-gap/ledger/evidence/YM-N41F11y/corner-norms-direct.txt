@@ -1,0 +1,8 @@
+T1 (1): largest relative error over 2 x 125 label sectors 4.439e-13
+T1 (2): largest relative error of the 25 operator norms 1.013e-13; color blocks off-diagonal 4.372e-16
+T2  M: direct 0.80221602567893  engine 0.80221602567893  difference -9.99e-16
+T2  Z: direct 0.65823430722267  engine 0.65823430722267  difference -2.00e-15
+T2  U: direct 0.66099933501706  engine 0.66099933501706  difference -9.99e-16
+T2  V: direct 0.72511568624977  engine 0.72511568624976  difference 6.88e-15
+T2 U0: direct 0.65098233959455  engine 0.65098233959455  difference 1.89e-15
+T2 V0: direct 0.67438234044927  engine 0.67438234044925  difference 1.62e-14

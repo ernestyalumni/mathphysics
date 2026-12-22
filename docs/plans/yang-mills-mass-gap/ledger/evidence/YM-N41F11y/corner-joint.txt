@@ -1,0 +1,44 @@
+T5 K=1 bs=2.3898 [flat] x [flat]: e_join 0.0590544 without projection 0.0590544 bound (16) 0.0674359 linear 0.0738631
+T5 K=1 bs=2.3898 [flat] x [rim12 = -1]: e_join 0.0595482 without projection 0.0595482 bound (16) 0.0630173 linear 0.0779027
+T5 K=1 bs=2.3898 [flat] x [rim23 = -1]: e_join 0.0595607 without projection 0.0595607 bound (16) 0.0674165 linear 0.0752049
+T5 K=1 bs=2.3898 [flat] x [rims 12,13 = -1]: e_join 0.0551120 without projection 0.0551120 bound (16) 0.0725469 linear 0.0836344
+T5 K=1 bs=2.3898 [flat] x [all -1]: e_join 0.0539127 without projection 0.0539127 bound (16) 0.0695003 linear 0.0774320
+T5 K=1 bs=2.3898 [flat] x [i,j,k]: e_join 0.0263210 without projection 0.0710597 bound (16) 0.0363222 linear 0.0430911
+T5 K=1 bs=2.3898 [rim12 = -1] x [rim12 = -1]: e_join 0.0558605 without projection 0.0558605 bound (16) 0.0599878 linear 0.0740115
+T5 K=1 bs=2.3898 [rim23 = -1] x [rim23 = -1]: e_join 0.0601538 without projection 0.0601538 bound (16) 0.0675163 linear 0.0751515
+T5 K=1 bs=2.3898 [rims 12,13 = -1] x [rims 12,13 = -1]: e_join 0.0387605 without projection 0.0387605 bound (16) 0.0807054 linear 0.0849701
+T5 K=1 bs=2.3898 [all -1] x [all -1]: e_join 0.0422644 without projection 0.0422644 bound (16) 0.0722358 linear 0.0772021
+T5 K=1 bs=2.3898 [i,j,k] x [i,j,k]: e_join 0.0036089 without projection 0.0772221 bound (16) 0.0079595 linear 0.0112909
+T5 K=1 bs=2.3898 [i,j,-k] x [i,j,-k]: e_join 0.0028867 without projection 0.0791503 bound (16) 0.0074720 linear 0.0102528
+T5 K=1 bs=2.3898 [rational] x [rational]: e_join 0.0073413 without projection 0.0775904 bound (16) 0.0119072 linear 0.0141073
+T5 K=1 bs=2.3898 [random 0] x [random 0]: e_join 0.0098466 without projection 0.0645250 bound (16) 0.0226635 linear 0.0256761
+T5 K=1 bs=2.3898 [random 1] x [random 1]: e_join 0.0175765 without projection 0.0726726 bound (16) 0.0225231 linear 0.0246213
+T5 K=1 bs=2.3898 [random 2] x [random 2]: e_join 0.0100827 without projection 0.0755269 bound (16) 0.0140230 linear 0.0165508
+T5 K=1 bs=2.3898 [random 3] x [random 3]: e_join 0.0148104 without projection 0.0728988 bound (16) 0.0218807 linear 0.0240523
+T5 K=1 bs=2.3898 [random 4] x [random 4]: e_join 0.0051490 without projection 0.0740935 bound (16) 0.0112991 linear 0.0139999
+T5 K=1 bs=2.3898 [random 5] x [random 5]: e_join 0.0131191 without projection 0.0726664 bound (16) 0.0186109 linear 0.0216087
+T5 K=1 bs=2.3898: 105 pairs, largest of e_join/(16) and (16)/linear 0.949810; largest e_join 0.0601538 at rim23 = -1 x rim23 = -1
+T5 K=1 bs=0.0000 [flat] x [flat]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [flat] x [rim12 = -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [flat] x [rim23 = -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [flat] x [rims 12,13 = -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [flat] x [all -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [flat] x [i,j,k]: e_join 0.0455604 without projection 0.0946175 bound (16) 0.0487131 linear 0.0678058
+T5 K=1 bs=0.0000 [rim12 = -1] x [rim12 = -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [rim23 = -1] x [rim23 = -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [rims 12,13 = -1] x [rims 12,13 = -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [all -1] x [all -1]: e_join 0.0946175 without projection 0.0946175 bound (16) 0.0979550 linear 0.1234778
+T5 K=1 bs=0.0000 [i,j,k] x [i,j,k]: e_join 0.0035150 without projection 0.0946175 bound (16) 0.0067160 linear 0.0107752
+T5 K=1 bs=0.0000 [i,j,-k] x [i,j,-k]: e_join 0.0035150 without projection 0.0946175 bound (16) 0.0067160 linear 0.0107752
+T5 K=1 bs=0.0000 [rational] x [rational]: e_join 0.0128460 without projection 0.0939217 bound (16) 0.0158069 linear 0.0227236
+T5 K=1 bs=0.0000 [random 0] x [random 0]: e_join 0.0206235 without projection 0.0936877 bound (16) 0.0235541 linear 0.0326670
+T5 K=1 bs=0.0000 [random 1] x [random 1]: e_join 0.0261428 without projection 0.0932243 bound (16) 0.0290066 linear 0.0396751
+T5 K=1 bs=0.0000 [random 2] x [random 2]: e_join 0.0106941 without projection 0.0933310 bound (16) 0.0125451 linear 0.0184558
+T5 K=1 bs=0.0000 [random 3] x [random 3]: e_join 0.0261444 without projection 0.0931007 bound (16) 0.0292353 linear 0.0398045
+T5 K=1 bs=0.0000 [random 4] x [random 4]: e_join 0.0093625 without projection 0.0933920 bound (16) 0.0123661 linear 0.0182449
+T5 K=1 bs=0.0000 [random 5] x [random 5]: e_join 0.0222342 without projection 0.0931881 bound (16) 0.0246041 linear 0.0339244
+T5 K=1 bs=0.0000: 105 pairs, largest of e_join/(16) and (16)/linear 0.965928; largest e_join 0.0946175 at flat x flat
+T5 K=2 bs=2.3898 [flat] x [flat]: e_join 0.0649812 without projection 0.0649812 bound (16) 0.0748822 linear 0.0815639
+T5 K=2 bs=2.3898 [flat] x [rim12 = -1]: e_join 0.0618997 without projection 0.0618997 bound (16) 0.0651979 linear 0.0814393
+T5 K=2 bs=2.3898 [flat] x [rim23 = -1]: e_join 0.0627415 without projection 0.0627415 bound (16) 0.0715436 linear 0.0795724
+T5 K=2 bs=2.3898: 3 pairs, largest of e_join/(16) and (16)/linear 0.949412; largest e_join 0.0649812 at flat x flat
