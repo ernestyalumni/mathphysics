@@ -9,19 +9,20 @@ SU(2) Wilson action, weight exp(beta sum_p (1/2) tr U_p), beta = beta_t = beta_s
 D embeds. At weak coupling, quotients with one short period have a broken center symmetry and no gap uniform in the volume. Hence no true
 finite inequality on such a D can imply a volume-uniform gap.
 
-1. **Theorem 1 (sufficient criterion).** For a block V of links let R_V be the averaged Kantorovich influence, modulo gauge transformations, of one exterior link on V.
+1. **Theorem 1 (sufficient criterion).** For a block V of links, or a finite family of blocks that contains links of every direction, let R_V be the averaged Kantorovich influence, modulo gauge transformations, of one exterior link.
    If R_V < 1, the transfer matrix has a gap at least log(1/R_V)/h on every torus into which V embeds, uniformly in the volume. Theorem 1' gives the bound on
    the pinned K_s, for every pin, at a fixed stride s. Temporal frames are integrated inside the block; lateral pins take every value.
 2. **Theorem 2 (diagonal quotient).** On Z^4/<e_i +- e_j> the half-trace of the shortest closed loop has long-range order for every beta >= 2.2865. So at
-   beta = 2.3898 no certificate on a region that embeds there implies a uniform gap, in any metric, and R_V >= 1 for every such V: one link, a plaquette, every block
-   of links in one lattice plane.
-3. **Theorem 3 (period two).** At beta = 2.3898, for all large even L, the transfer matrix on the spatial torus 2 x L x L has a gap below (1/2) log 3 = .5493. The open two-corner
-   graph of F11 embeds in period two. So no local estimate on it, or on another graph one cell thick, implies K_1 <= 1/3 in every volume. This is the bound that the
+   beta = 2.3898 no certificate on regions that embed there implies a uniform gap, in any metric. This covers the single links of all directions, also together with arbitrary blocks in planes of one
+   fixed orientation. It does not cover plaquettes in all six orientations.
+3. **Theorem 3 (period two).** At beta = 2.3898, for all large even L, the transfer matrix on the spatial torus 2 x L x L has a gap below (1/2) log 3 = .5493. The open corner and the open cube, in every orientation, and the open two-corner
+   graph of F11, in one orientation, embed in period two. So no estimate on these graphs alone implies K_1 <= 1/3 in every volume. This is the bound that the
    row-sum route needs at q = 1/2.
 4. **Computed, not proved:** the slabs of period P = 2, 3, 4, 5 are ordered at beta = 2.3898, and P = 6 is not. With this input no certificate on a region
    that embeds in period 5 implies any uniform gap. A usable region, with the exterior links it conditions on, needs at least six sites in every direction.
 5. **Neighbor budget.** In R_c + sum H_cc' <= (1/3)^(1/2) = .57735 the neighbors have the room .57735 - R_c. It is .00539 with F11 and .23072 with the exact constant of
-   F12 (e_join < .0978, R_c < .34663). By Theorem 3 any valid local bounds on a graph of item 3 exceed the room in both cases. By item 4 their neighbor sum is at least 1 - R_c: .428 and .653.
+   F12 (e_join < .0978, R_c < .34663). By item 4 any valid neighbor
+   bounds that use data on regions embedding in period 5 have a sum of at least 1 - R_c: .428 and .653. The paper proof (Theorem 3) shows only that they exceed the room, and only for data on regions one cell thick.
 6. **Finite inequality left:** R_V < 1 for a box of n >= 6 sites per side. A Monte Carlo lower estimate of R_V is 1.33 (flat pins) and 1.39 (Haar pins) at n = 6. If the inequality holds
    for some n, that n is probably 9 or more (23,328 links, 21,384 pinned links). Exact contraction and Bernstein covers do not reach this size. **So part (b) of the goal is not met.**
 
@@ -66,13 +67,15 @@ Let N_mu be the number of links of V in direction mu, and
 
     R_V = max_mu  N_mu^(-1) sum_(l in dV, direction mu) W_V(l).
 
-Let h be the largest time separation between the midpoints of a link of V and a link of dV.
+If some N_mu is zero, V stands for a finite family of blocks in which every direction occurs, for instance the images of one block under the lattice symmetries. Then N_mu and the sum over dV are summed over the
+family, and "V embeds" means that every member does. The boxes of section 8 need no family. Let h be the largest time separation between the midpoints of a link of V and a link of dV.
 
 **Theorem 1.** Let R_V < 1. On every torus into which V embeds, with periods along the time axis and any spatial period lattice, the transfer matrix on gauge-invariant
 functions has a gap at least log(1/R_V)/h.
 
 *Proof.* Fix 0 < a < log(1/R_V)/h and the weights w_e = exp(a |t(e)|), with |t| the distance to slice 0 on the time circle. Put d(U,U') = inf_g sum_e w_e rho(U_e,(gU')_e) over all gauge
-transformations. This is a pseudometric. Let P be the average over all translates tau V of the conditional resamplings P_tau of tau V.
+transformations. This is a pseudometric. Let P be the average over all translates tau V, and over the members of the family, of the conditional resamplings P_tau of tau V; the number of members
+only changes the normalization below.
 
 *Contraction.* Given U, U', choose the best g and replace U' by gU'; this changes P_tau(U',.) by the transformation g only. Pass from U to gU' one link at a time. If one link l
 changes by r, the distance after P_tau is at most 0 if l is in tau V; w_l r (1 + exp(ah) W(l)) if l is in d(tau V); and w_l r otherwise. The group G_V acts trivially outside V, so the coupling
@@ -93,7 +96,7 @@ dense, so the spectral theorem places the spectrum of T/lambda_0 outside the vac
 The constant D depends on the volume; the rate does not. No eigenvalue ratio is inferred from bounds on matrix entries.
 
 **Theorem 1' (pinned operators).** Let S be a set of whole time slices whose links are frozen, and use blocks tau V minus S. Suppose that for every S made of one or two slices
-and every free or frozen link l the influences of l on the truncated blocks add to at most R N_mu(l), with R < 1 and h as above. Let 0 < a < log(1/R)/h. Then for the law pinned at b = X_0,
+and every free or frozen link l of direction mu the influences of l on the truncated blocks add to at most R N_mu, with R < 1 and h as above. Let 0 < a < log(1/R)/h. Then for the law pinned at b = X_0,
 every b and every position of the slices,
 
     ||K_s|| <= (B exp(-as))^2 on centered functions,   B = max_mu N_mu R exp(ah) / kappa,
@@ -108,7 +111,7 @@ eigenfunction is at most (B exp(-as))^2. QED
 
 **Lateral links.** The influence W_V conditions on every exterior link, lateral ones included, and takes the supremum over them. YM-GLUE2 (0b1238e0f) proves that such a supremum fails in the discrete
 metric for the single link, the corner, the two-corner block and small cubes (up to four sites per side on Z^4). Theorem 1 does **not** escape this for small blocks. The metric here is different (distance per unit change of the pin), so the counts of YM-GLUE2 do not transfer literally,
-but Theorem 2 excludes planar blocks and the computed order excludes the corners and boxes up to four sites, in every metric. The only blocks left are boxes of at least five sites, where the
+but Theorem 2 excludes single links, and the computed order excludes plaquettes, corners, the two-corner block and boxes up to four sites, in every metric. The only blocks left are boxes of at least five sites, where the
 boundary count falls like 1/n; the count of YM-GLUE2 also stops deciding there (.860 at n = 5). The other way out is to pay for bad pins by their probability (R552rare, Theorem 4.1), which Theorem 1 does not do.
 
 ## 3. Infrared bounds
@@ -183,8 +186,9 @@ g(p_4,p) is the integral over the spectral measure rho_p of sinh(theta)/(cosh(th
 
 The vacuum does not contribute, because phi is odd under the center and the vacuum is even. The sum rule at equal times gives rho_0(total) >= A(1/4 - J_A). QED
 
-**Which blocks embed.** (E) for v = e_3 + e_4 holds for every V contained in the plane x_3 = x_4 = 0. The links of V + kv sit at (k,k), and the links of dV at (0,0), (+-1,0), (0,+-1) or on the bonds between them. So one link,
-the plaquette and every finite block of links in one lattice plane have R_V >= 1 at beta >= 2.2865. The labeling of the axes is free, since R_V < 1 does not depend on which axis is time.
+**Which blocks embed.** Take v = e_3 + e_4. (E) holds for every V contained in the plane x_3 = x_4 = 0: the links of V + kv sit at (k,k), and the links of dV at (0,0), (+-1,0), (0,+-1) or on the bonds between them. (E) also holds for a single link of any direction: a link of
+direction 3 at the origin moves to e_3+e_4, and the direction-3 links of dV are displaced by one unit vector orthogonal to e_3. So a family made of the four single links, or of blocks in planes of orientation (1,2) with single links for the directions 3 and 4, has R_V >= 1 at beta >= 2.2865.
+A plaquette of orientation (1,3) does not satisfy (E): its link at e_3 in direction 1 has a neighbor at e_3+e_4 in dV, the image of its link at the origin. No diagonal quotient admits plaquettes of all orientations. They embed in period three.
 
 ## 5. Theorem 3: period two
 
@@ -239,7 +243,7 @@ minimum is bounded and continuous in p, also at p = 0, so the sum tends to the i
     l_1/4 + l_s u_s^2/4 + l_t u_t^2/4  >  B(l;u_s,u_t).                                                              (1)
 
 The square is divided into 123 cells. In each, the left side at the lower corner exceeds the right side at the upper corner; both sides increase in u_s, u_t. This is a contradiction for large L, uniformly in (u_s,u_t).
-For m > 1/4 the left side gains l_1(m - 1/4). The right side is homogeneous of degree one and increasing in (c_s,c_t), so it grows by at most B (dc/dm)/c (m-1/4). Here (dc/dm)/c < .2 at the values of zeta used, and B < 1.8 l_1,
+For m > 1/4 the left side gains l_1(m - 1/4). The right side is homogeneous of degree one and increasing in (c_s,c_t), so it grows by at most B (dc/dm)/c (m-1/4). Here (dc/dm)/c < .13 at the values of zeta used (.0725 to .0775), and B < 1.8 l_1,
 since (l_s+l_t)/l_1 <= 7.25 in all accepted cells. So (1) persists. QED
 
 The least pointwise ratio of the two sides of (1) is 1.0107, at u_s = u_t = .55 (quadratures of 24 and 48 points agree to 3e-5). The method does not exclude the rates .52 and .3466 in this form. With the computed value u = .652
@@ -247,7 +251,8 @@ in place of the free parameter, an exploratory evaluation also excludes .3466.
 
 ## 6. Locality, and the class of criteria that must fail
 
-**The class.** A *local certificate* is a finite region D of Z^4 (sites, links, plaquettes, with or without pinned exterior links) and a property Q of the Wilson laws on D at the given beta. A *local-to-global criterion* is a theorem "Q implies
+**The class.** A *local certificate* is a finite family D of regions of Z^4 (sites, links, plaquettes, with or without pinned exterior links) and a property Q of the Wilson laws on them at the given beta. D contains every region whose data the criterion uses,
+up to translation: the rotated copies, and the unions of two rows if an influence between two rows is bounded on their union. A region with pins embeds if (E) holds; an open region embeds if its sites and links have distinct images. D embeds if every member does. A *local-to-global criterion* is a theorem "Q implies
 conclusion C on every quotient of Z^4 into which D embeds", where C is a decay rate or a gap that does not depend on the volume. This contains:
 
 - Dobrushin and Dobrushin-Shlosman conditions, in any metric, also modulo gauge;
@@ -268,15 +273,16 @@ the period and both arcs tend to infinity. The gap is then at least (1/2) log 3 
 
 | Region D | Embeds in | Consequence at 2.3898 |
 |---|---|---|
-| one link, plaquette, block in one plane, with all exterior pins | diagonal quotient | no gap criterion (paper) |
-| open corner, theta graph, the F11 graph (12 sites, 17 links, 6 faces), any graph one cell thick in a spatial direction, times any number of time steps | period 2 | no criterion for K_1 <= 1/3 (paper); no gap criterion (computed order) |
-| one spatial cell or a corner with its lateral pins; box of 2 sites per side with pins | period 3 | no gap criterion (computed order) |
+| single links of all directions with all exterior pins, also with blocks in planes of one orientation | diagonal quotient | no gap criterion (paper) |
+| open corner, open cube, two faces at a right angle, in every orientation; the F11 graph (12 sites, 17 links, 6 faces) in one orientation; times any number of time steps | period 2 | no criterion for K_1 <= 1/3 (paper); no gap criterion (computed order) |
+| the F11 graph in all orientations; unions of two corners that extend over two cells; plaquette, corner or cell with its lateral pins; box of 2 sites per side with pins | period 3 | no gap criterion (computed order) |
 | boxes of 3 and 4 sites per side with pins | periods 4 and 5 | no gap criterion (computed order) |
 
-The F11 graph has the sites 0, e_1, +-e_2, +-e_3, e_1 +- e_2, e_1 +- e_3, e_2+e_3, -e_2-e_3. Its extent in direction 1 is {0,1}, so it embeds in period two in direction 1. It does not embed in a spatial diagonal quotient, since it contains 0 and e_1+e_2, and e_1 and e_2.
+The F11 graph has the sites 0, e_1, +-e_2, +-e_3, e_1 +- e_2, e_1 +- e_3, e_2+e_3, -e_2-e_3. Its extent in direction 1 is {0,1}, so it embeds in period two in direction 1. Its translates cover all links and all face orientations of Z^3, so one orientation suffices for a covering. A copy whose shared edge has direction 2 has the extent
+{-1,0,1} in direction 1 and needs period three. The graph does not embed in a spatial diagonal quotient, since it contains 0 and e_1+e_2, and e_1 and e_2.
 
 **Relation to YM-GLUE2.** The two results were obtained independently (section 10) and exclude different things. YM-GLUE2 uses rare exterior values and the discrete metric; its exclusions concern suprema over lateral links and leave open the row sum (3) of N38jar, which
-conditions on no lateral link. Corollary 4 uses the global phase. It holds in every metric, also for averages over pins and also for (3), if R_c and H_cc' are bounded from data on a thin region. If H_cc' is taken from the law of the whole
+conditions on no lateral link. Corollary 4 uses the global phase. It holds in every metric, also for averages over pins and also for (3), if R_c and H_cc' are bounded from data on regions that embed. For the natural neighbor influences, two rows shifted by one cell, this is period three and rests on computed order. If H_cc' is taken from the law of the whole
 volume, (3) is not a finite certificate and Corollary 4 does not apply. Both results point to blocks thicker than five sites.
 
 **What escapes.** A proof outside the class must use winding, for instance a separate estimate of the Polyakov-loop sector, or a region of at least six sites in every direction. A certificate for one open graph remains true; it cannot be the hypothesis of a volume-uniform theorem.
@@ -297,12 +303,12 @@ The registered decision records order at P = 2, 3, 4, 5. Period 5 is close to cr
 
 **Budget.** N38jar (3) asks R_c + sum_(c') H_cc' <= (q/(1+q))^(1/2) in both time directions. The right side is .57735 at q = 1/2.
 
-| Input | row diameter v(e) = sqrt(e)/(1-e) | room at q = 1/2 | neighbor sum forced by Theorem 3 | forced by computed order |
+| Input | row diameter v(e) = sqrt(e)/(1-e) | room at q = 1/2 | neighbor sum forced by Theorem 3 (data one cell thick) | forced by computed order (data that embed in period 5) |
 |---|---:|---:|---:|---:|
 | F11, e < .20616 (certified; audited in 427f44096) | .57197 | .00539 | > .00539 | >= .428 |
 | F12, e < .0978 (computed exactly in 9f96da196, unreviewed) | .34663 | .23072 | > .23072 | >= .653 |
 
-The last two columns concern valid upper bounds for H_cc' that use only data on a region of the table in section 6. F12 improves the room by a factor of 43 and also gives K_1 <= .1201 on its own graph, but the forced neighbor sum grows with the room. The sampled values of N38jar (row .130, first-shell sum .277, together .407) are below .577. There is no contradiction: they are lower bounds at selected ancestors
+The last two columns concern valid upper bounds for H_cc'. The influence of a row on its neighbor one cell away uses data two cells thick, so for the actual neighbor sum the last column is the relevant one. F12 improves the room by a factor of 43 and also gives K_1 <= .1201 on its own graph, but the forced neighbor sum grows with the room. The sampled values of N38jar (row .130, first-shell sum .277, together .407) are below .577. There is no contradiction: they are lower bounds at selected ancestors
 and one shell, and (3) needs the supremum over all ancestors and the indirect propagation. Theorem 1 has no separate row term: the total influence of the boundary on a block, R_V, must be below 1 for some gap, and below 3^(-h/2) for the rate (1/2) log 3.
 
 ## 8. The finite inequality that remains
@@ -330,8 +336,8 @@ Both are unrefereed **source-claims**; I read them for their bearing on this pac
 
 - **Minier, Zenodo 10.5281/zenodo.24372848, section III.** He withdraws a gluing estimate for two reasons: a missing dimension factor (n^2 for n in the Hilbert-Schmidt sum), and an eigenvalue ratio inferred from upper bounds on matrix entries. Theorem 1 uses neither: the
   gap comes from decay of correlations at fixed volume and the spectral theorem. In section 3 the dimension enters through the trace of T T'; the term 4k^2 is the full trace over R^4, and the tensor was checked against an independent sum over monomials.
-- **Mihajlovic, arXiv:2611.11534v1, Theorem 20.4.** His three-link route is one chain of inequalities, which fails from beta = .3559. My blocks do not use that chain. His Theorem 20.6, which concerns the exact sensitivity of the plaquette block, covers the plaquette member of my class. By Theorem 2
-  the plaquette block fails at beta >= 2.2865 for a different reason, which applies to all planar blocks and all metrics. The two ranges are consistent. Neither statement covers boxes of six or more sites.
+- **Mihajlovic, arXiv:2611.11534v1, Theorem 20.4.** His three-link route is one chain of inequalities, which fails from beta = .3559. My blocks do not use that chain. His Theorem 20.6, which concerns the exact sensitivity of the plaquette block, covers the plaquette blocks of Theorem 1, in his gauge and counting. Here
+  the plaquette block in all orientations is excluded at 2.3898 only through the computed order at period three, for a different reason and in every metric. The two ranges are consistent. Neither statement covers boxes of six or more sites.
 
 ## 10. Attempts to refute the statements
 
@@ -342,7 +348,7 @@ Both are unrefereed **source-claims**; I read them for their bearing on this pac
 - **Period two (Theorem 3).** At beta = 2.3898, 1.2 and .4 all moment inequalities hold. At .4 and 1.2 the bounds n >= u^2/4 and s >= u/4 are nearly equalities, a sharp test of their constants. At 2.3898: u = .6526(4), m = .476, n = .410, E(Psi_zeta - phi phi') = 1.119 against 1.247 at zeta = 0. The tensor formula agrees with a sum
   over monomials to 1e-14, and a reversed sign is detected at .1. The Cholesky test of positivity of the Gram matrix passes, but it did not detect the reversed sign and is not a discriminating control.
 - **Slabs.** g(p) is below the bound of Lemma 1, and E phi^2 >= 1/4 within errors, in all 17 runs.
-- **A gap in my first argument.** For a loop of several links the usual insertion exp(h(phi - phi')) has no finite constant for two or more factors. The orthogonal insertion of Lemma 1 repairs it.
+- **Two errors found while checking.** A first version claimed that Theorem 2 excludes plaquettes and all planar blocks. It overlooked that a block criterion needs links of all directions, and that the rotated planar blocks do not embed (section 4). For a loop of several links the usual insertion exp(h(phi - phi')) has no finite constant for two or more factors. The orthogonal insertion of Lemma 1 repairs it.
 
 Evidence: `ledger/evidence/YM-GLUE1/` (registration, `run.sh`, outputs); programs `Rust/lattice-gauge/examples/ym_glue1.rs` and `ym_glue1_scalar.rs`. Checks S, B and D were registered before their runs. Check G and the first cells of `rate` were seen in trial runs before
 the parameters were fixed. The search that led to Theorem 3 and the `moments` runs were exploratory. The last line of `rate` in `output-scalar.txt` does not show the weight ratio 7.25, which a rerun of the final program prints. YM-GLUE2 and YM-N41F12 were read, at the coordinator's request, after all results here had been derived and
@@ -357,7 +363,8 @@ the outputs committed (25f9cd67f); they changed only section 6 (relation), secti
 
 ## Resume here
 
-1. **Review first:** Lemma 1 (orthogonal insertion, finite-reflection argument), Lemma 3 (the reflection that fixes every site), and the positivity of E phi' chi in section 5. Theorem 2 depends on the first two only and is the most robust statement.
+1. **Review first:** Lemma 1 (orthogonal insertion, finite-reflection argument), Lemma 3 (the reflection that fixes every site), and the positivity of E phi' chi in section 5. Theorem 2 depends on the first two only and is the most robust statement, but it covers few regions; the
+   exclusion of thicker regions rests on Theorem 3 and on computed order.
 2. **Make Theorem 3 rigorous:** replace the double-precision check of (1) by rational or interval arithmetic: 123 cells, a two-dimensional integral with closed-form integrand, margin 1 percent. A better extension phi^ in Lemma 2 would widen the margin; by a hand evaluation the exact level-zero value for two factors is about 13 percent below zeta = 0, against 6 percent reached here.
 3. **Do not** spend certificate effort on tighter corner, cube or two-corner constants for the purpose of gluing at this coupling.
 4. **Routes left open:** (i) an averaged criterion on a region of six or more sites, with bad pins paid by R552rare Theorem 4.1; it needs statistical, not exact, input at this size. (ii) A criterion with a separate hypothesis on the winding sector, which is outside the class of section 6. (iii) Smaller beta, where the thin slabs are disordered: beta < 1.873 for period two. Theorem 1 with boxes of two or three sites could be tested there.
