@@ -68,3 +68,8 @@ The registered runs passed and are committed. Two changes of the certified progr
 **Decision rule.** The statement "gap below (1/2) log 3 for every even L >= L_0" is certified with the L_0 that the program prints, for the list `cells-eps2-1-3-fine.txt` (search with ratio at least 1.004, 171 cells),
 N = 16384, M = 4096. **Prediction** (from a trial run with the same parameters): L_0 = 14, with failures at L = 4 and 12 only. Second evaluation: mode `finite` of the other program, a direct sum with a
 numerical q integral in double precision; it must give a least ratio above 1 for L = 6, 8, 10, 14, 16, 24.
+
+## Second list for finite L
+
+`run-finite.sh` with the 171-cell list gave L_0 = 14, as predicted; at L = 12 one cell fails by .05 percent. A list from the same search with ratio at least 1.005 (222 cells, `cells-eps2-1-3-finer.txt`) was found
+afterwards and passed a trial run. The decision rule is unchanged, and a certificate does not depend on how its list was found. `run-finer.sh` repeats the check with this list. **Prediction:** certified for every even L >= 6, failure at L = 4.

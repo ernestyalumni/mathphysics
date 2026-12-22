@@ -1,0 +1,12 @@
+volumes cells-eps2-1-3-fine.txt: exp(-theta0) in [0.577350269190, 0.577350269190], N = 16384, M = 4096, cells 171, tiling true, r < .8975 true, l_1 >= rho left true
+  all even L >= 3392: by F_L >= F - 2/L
+  direct check of even L from 4 to 3390: failed for [4, 12]
+  VERDICT: CERTIFIED for every even L >= 14
+  L = 4: least left/right 0.95830 at u >= [0.5983333333333333, 0.5983333333333333]
+  L = 6: least left/right 1.02009 at u >= [0.5235416666666666, 0.5297743055555555]
+  L = 8: least left/right 1.01448 at u >= [0.5235416666666666, 0.5297743055555555]
+  L = 10: least left/right 1.00149 at u >= [0.5484722222222221, 0.44875]
+  L = 12: least left/right 0.99952 at u >= [0.5734027777777777, 0.5734027777777777]
+  L = 14: least left/right 1.00387 at u >= [0.5235416666666666, 0.5297743055555555]
+  L = 16: least left/right 1.00269 at u >= [0.5484722222222221, 0.5734027777777777]
+  L = 24: least left/right 1.00327 at u >= [0.5484722222222221, 0.44875]
