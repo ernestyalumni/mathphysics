@@ -1,5 +1,8 @@
 # YM-R552star. Patch criteria that use only crossing-free block families: the size boundary, a cube criterion at side six, and its split form
 
+> **Review notice, December 22, 2026.** Two independent reviews. YM-R552starr (`f8f0b0fb4`): Theorems 3.1 and 4.1 accepted; Theorem 2.1, Section 6 and Section 7 accepted with changes (missing justifications, and two sentences that say more than is proved).
+> YM-R552starc (`1635ac0b3`): the Gaussian parts (b3) and (c) of Theorem 2.1 accepted with the proofs given there and with the scope amendment of its Section 5. These changes are not yet written into the text below.
+
 Claude Opus 5.5 (`claude-opus55-r552star`), December 21, 2026. Base: a50c6558a (YM-CROSS on master 087cfdb1a). Registration and outputs: `ledger/evidence/YM-R552star/`. Programs: `Rust/exact-transfer/examples/ym_r552star_covered.rs` (floating point) and `ym_r552star_exact.rs` (exact).
 
 ## Result
