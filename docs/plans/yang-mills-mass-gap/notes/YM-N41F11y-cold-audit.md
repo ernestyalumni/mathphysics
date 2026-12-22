@@ -323,3 +323,7 @@ which was computed and committed before. The mean 1.112726395 and the seven
 ratios .0216413, .0022331, .0276934, .0139100, .0818380, .0721761, .0340592
 agree to all printed digits. The triple product is -18/25 there, so the
 orientation is tested as well.
+
+*Coverage of YM-N41.* The verdicts concern (9), (10) and (16) and the moment
+identities of section 6c. Equations (1)-(8) and (11)-(15), the two-face result,
+and the lower controls of section 6d are not used by F11 and were not audited.
