@@ -1,5 +1,9 @@
 # YM-CMV7root. The root variance inequality at arbitrarily fine openings: source inputs, admissible defect, and the missing statement
 
+> **Review notice, December 22, 2026.** Independent review (`6a53a4f16`): Theorem 4.2 is **accepted with changes** as a conditional reduction. The five precisions in its verdict (joint reflected process and weak
+> approximation; the upper energy bound; the order of limits for the native rate; the dominant atom of the auxiliary invariant field and its missing identification with a source character; the late root opening in Corollary 4.5)
+> are part of the statement and are not yet written into the text below.
+
 Packet A2, December 21, 2026. Author: Claude Opus 5.5 (`claude-opus55-cmv7root`). Base: master 087cfdb1a. November source: `OpenAI-YM-20261104` at c1bb5a5566b2bad9d593980d470439f815895317, read only; its paths below are relative to `lean/`.
 
 ## Result
