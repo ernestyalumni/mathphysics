@@ -49,7 +49,7 @@ evidence that would expose an error, not a replacement for the exact certificate
 | P1 six moments against the sealed table, 73 ancestors | 1e-11 | 1.8e-14, pass |
 | P2 violation of a cap-two bound by multistart ascent | none | none found; sup u = .05369, ell = .08997, S = .09551 |
 | P3 cutoff three minus cutoff two, norm and mean | .002078, .000424 | .001687, .000323, pass |
-| P4 direct joined ratio against (16), 48 pairs at cap one | 1 | largest ratio .945, pass |
+| P4 direct joined ratio against (16), 40 random and 8 central pairs at cap one | 1 | largest ratio .945, pass |
 | P5 exact norm in C0r (1) | 1e-10 relative | 6.2e-15, pass |
 | P6 cross terms in C0r (2)-(3) | 1 | attained by the trivial label only, pass |
 | P7 whole table, uniform over all ancestors | 1e-6 | 1.5e-10, pass |
@@ -68,6 +68,9 @@ margins above 1e-2, so no error of the table that matters to the three signs is 
 of (u,w,z,h) in each of the eight charts and the tensor Bernstein basis of degree eight in six variables. The least
 coefficients are .0191 (u), .0865 (ell), .0438 (S), against an a priori rounding bound below 1e-4.
 The simplex products of the exact certificate needed 2590 leaves; the orthant boxes need none beyond the roots.
+
+**P4, deviation.** The registration named the pairs of central ancestors without a count. The program took 8 of the 64
+ordered pairs, not all of them.
 
 **P9.** The theorem imports its mean floor .56 from N38h (`mean_lo` = .56288, a uniform bound for one
 closed corner, with its tail already subtracted). With |M - M_2| <= .000424 from C0r, P9 gives M > .6995 for the connected
