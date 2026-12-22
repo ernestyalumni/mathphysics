@@ -1,0 +1,142 @@
+\clearpage
+\phantomsection
+\section*{A reading path to the four-dimensional Yang--Mills mass gap}
+\addcontentsline{toc}{section}{A reading path to the four-dimensional Yang--Mills mass gap}
+\label{ym:sec:reading-path}
+
+\textit{Advanced QFT and differential geometry to current research,
+updated 21 December 2026 (UTC).}
+
+This path is intended for a reader comfortable with graduate
+quantum field theory such as Srednicki, differential geometry,
+Lie groups, topology, and general relativity. You do not need to
+read the collected algebra, mechanics, or thermodynamics chapters
+in order. Follow the sequence below, using earlier material as a
+reference. The full research status is
+given on p.~\pageref{ym:sec:status}.
+
+\begin{enumerate}
+\item \textbf{Gauge fields as quantum observables.}
+Section~\ref{ym:sec:continuum-bridge}
+(p.~\pageref{ym:sec:continuum-bridge}) derives the connection,
+curvature, Yang--Mills action, Gauss law, constrained Hamiltonian,
+gauge projection, Euclidean description and running coupling.
+Relate the perturbative fields you know to the gauge-invariant
+physical states. Revisit compact-group integration
+(Section~\ref{haar:sec:haar}, p.~\pageref{haar:sec:haar}) as
+needed for representation expansions. The physical mass comes
+from the spectrum of time translations, not a gauge-dependent
+elementary field.
+
+\item \textbf{Axiomatic and Euclidean field theory.}
+Read Section~\ref{qft:sec:wightman-axioms}
+(p.~\pageref{qft:sec:wightman-axioms}) and
+Section~\ref{qft:sec:euclidean-reconstruction}
+(p.~\pageref{qft:sec:euclidean-reconstruction}).
+This extends the usual free-field quantization of
+Section~\ref{qft:sec:quantization}
+to operator-valued distributions, the spectrum condition,
+reflection positivity, the cyclic domain and the spectral
+meaning of exponential decay. Work through the positive
+spectral integral and show why a bound for a dense family of
+centered observables proves an energy threshold. Return to
+Section~\ref{qft:sec:yang-mills-extensions} for confinement
+and the distinction between a gap and a particle pole.
+
+\item \textbf{What the Wilson lattice actually computes.}
+Use the finite torus worked examples in
+Section~\ref{ym:sec:finite-guide}
+(p.~\pageref{ym:sec:finite-guide}). Derive a plaquette from
+parallel transport, gauge invariance on links, and the
+center-twist/cohomology example. Then read
+Section~\ref{ym:sec:lattice}
+(p.~\pageref{ym:sec:lattice}) for the continuum normalization,
+the running bare coupling, transfer positivity, the finite-volume
+defect recurrence, measured-state trace estimates and numerical
+checks. Derive the relation between one lattice-step ratio
+and the physical gap. Keep physical length fixed while changing
+the number of sites.
+
+\item \textbf{How the constructive theory is obtained.}
+Section~\ref{ym:sec:construction-bridge}
+(p.~\pageref{ym:sec:construction-bridge}) follows local marked
+observables through a multiscale Wilson construction, the
+ultraviolet and volume limits, the October and November
+formal statements, and the precise relation of a named-family
+infrared estimate to continuum spectral exclusion.
+The source map in Section~\ref{ym:sec:source-map}
+(p.~\pageref{ym:sec:source-map}) locates the formal statements.
+Read the two-dimensional \(O(n)\) comparison and one-cube conditional-variance analysis in
+Sections~\ref{ym:construction-on-analogy}
+and~\ref{ym:construction-one-cube}. These explain where new
+non-Abelian control is needed.
+
+\item \textbf{Tensor networks as exact and approximate
+transfer calculations.}
+Section~\ref{ym:sec:tensor-network}
+(p.~\pageref{ym:sec:tensor-network}) builds local tensors
+from character expansions, derives their matrix-product
+transfer representation, and gives spectral and truncation
+identities, Ising controls, and the SU(2) calculations.
+Particular attention should go to
+Section~\ref{ym:tn-progress-conditional-angle}
+(p.~\pageref{ym:tn-progress-conditional-angle}).
+It derives the normalized conditional Gram, complete
+spin-network basis, directed Haar integration, and the
+full-spin row-variance certificate. The new signed
+polynomial target in Section~\ref{ym:bridge-signed-row}
+preserves the joint mean/variance dependence and explains
+the complete independently checked isotropic finite-corner certificate.
+The separate growing-graph problem remains.
+
+\item \textbf{The current infrared problems, in equations.}
+Section~\ref{ym:sec:infrared-bridges}
+(p.~\pageref{ym:sec:infrared-bridges}) develops the
+short-side seed, exact periodic conditional replica forms,
+martingale innovations, two-ended bridge, heat-bath
+Poincar\'e inequality, overlapping-block Gram criterion,
+and stress-tensor Ward bootstrap. The explicit proof
+obligations are collected in
+Section~\ref{ym:bridge-frontier}
+(p.~\pageref{ym:bridge-frontier}).
+These are the mathematical estimates being investigated in
+the ongoing research.
+\end{enumerate}
+
+A useful first pass is to read items 1--4 before the
+tensor chapter and the infrared derivations. The brief
+paper digest
+(p.~\pageref{ym:sec:december-2026-papers}) and the literature
+discussion in Section~\ref{ym:construction-literature}
+put the research in context.
+
+\paragraph{Checkpoints for working through the derivations.}
+Be able to recover the following independently, with
+the conditions under which each statement is true.
+\begin{itemize}
+\item Covariance of the curvature and the Gauss constraint.
+\item The Wilson-to-continuum normalization and the
+physical interpretation of the running coupling.
+\item From reflection positivity to a Hilbert space,
+and from a positive spectral integral to a common gap
+for a dense family of centered fields.
+\item Gauge projection by Haar integration and the
+finite transfer trace, including all allowed sectors.
+\item The short-side cost and why an excited-state
+lower witness can exclude a small seed.
+\item Normalization of the true pinned conditional operator,
+its two-predecessor variance bound, and what a uniform
+row estimate proves.
+\item The positive generator of conditional resampling,
+its weak variance defect, and why overlap and the
+physical length of a block matter.
+\item The operator Ward identity, the trace-free stress curl,
+and the precise additional all-state low-energy estimates
+required to use it for a gap.
+\end{itemize}
+The decisive step for the Millennium Problem remains a
+positive continuum spectral threshold in a nontrivial
+theory. The derived results, conditional implications,
+and finite controls in the later sections have separate
+evidential roles.
+\clearpage

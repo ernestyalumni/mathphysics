@@ -1,0 +1,1026 @@
+\section{From ultraviolet construction to the infrared problem}
+\label{ym:sec:construction-bridge}
+
+The preceding sections give the Wilson action, its scaling, and the
+relation between reflection positivity, a transfer operator, and
+relativistic quantum fields. We now follow the construction of a
+continuum theory in the opposite direction from an ordinary perturbative
+calculation. The purpose is to understand how an estimate for an
+explicit lattice probability law can imply a statement about the
+Hamiltonian of the reconstructed theory. The source description below
+uses the October construction and the November continuation
+\cite{OpenAIYM2026,Armstrong2026,OpenAIYMNovember2026}. The recent
+research on the infrared estimates is still provisional in the places
+indicated.
+
+\subsection{The two scales in a continuum construction}
+\label{ym:construction-two-scales}
+
+Keep a physical period $R$ fixed initially, use mesh $a$, and write
+$Q_{R,a}$ for the four-dimensional periodic lattice. Its number of
+vertices is $(R/a)^4$. A link takes its values in $G$, and all
+measurements are taken with the gauge-invariant Wilson probability
+law. The conventions for the action and its running coupling are in
+Eqs.~\eqref{ym:wilson-energy}, \eqref{ym:wilson-measure}, and
+\eqref{ym:reg1}. A spatial mass measured in lattice units is a
+dimensionless inverse correlation length $m_{\rm lat}$. If the physical
+separation of two observables is $r=na$, an exponential estimate in the
+number of links becomes
+\[
+   \exp(-m_{\rm lat}(a)n)
+      =\exp\left(-\frac{m_{\rm lat}(a)}{a}r\right).
+\]
+Consequently the relevant uniform lower bound is
+$m_{\rm lat}(a)/a\ge m_*>0$. A rate strictly positive at each
+individual cutoff can become arbitrarily small in physical units.
+A finite-volume transfer gap can also arise from the finite size of the
+box. One must control its dependence on $R$ when the box grows.
+
+In four dimensions asymptotic freedom places the bare coupling on
+a trajectory of the form
+\[
+   \beta_{N,p}=b_*\log(1/a_N)
+        +o(\log(1/a_N)),
+\]
+uniformly in the indicated volume parameter $p$. The value of $b_*$
+depends on the choice of invariant inner product and the Wilson
+normalization. Section~\ref{ym:sec:lattice} fixes those conventions.
+The asymptotic formula leaves the subleading tuning undetermined.
+The coupling and the normalization of local fields have to be chosen
+consistently. In particular, an expansion at small $g_0$ supplies
+no estimate of a correlation length of order $\exp(c/g_0^2)$
+in lattice units. For $c>0$ fixed, every derivative at zero of
+the smooth extension of $\exp(-c/g_0^2)$ vanishes. This follows
+by differentiating and bounding powers of $1/g_0$ by the exponential.
+Formal perturbative coefficients alone cannot determine such a scale.
+
+There are several distinct limits.
+\begin{enumerate}
+\item The ultraviolet limit removes the mesh at a fixed physical
+volume and fixed physical insertion points.
+\item The thermodynamic limit sends the physical volume to infinity
+after that limit.
+\item The infrared spectral limit studies arbitrarily large
+separations in physical units in the resulting theory.
+\end{enumerate}
+Uniform estimates can subsequently justify joint limits, convergence
+over all volumes, or replacement of the order of operations. These
+are additional mathematical statements. A fixed-volume limit along
+the entire mesh sequence and a subsequential infinite-volume limit
+require different arguments.
+
+\subsection{Renormalized fields as marked Wilson observables}
+\label{ym:construction-marks}
+
+A field insertion starts from a gauge-invariant function of a finite
+neighborhood of links around a site. Consider a local gauge-invariant
+polynomial $B_a(x)$ of the links. Even if its classical expansion is
+proportional to $a^d\mathcal O_d(x)$ for a smooth connection and a
+continuum composite field $\mathcal O_d$ of dimension $d$, the quantum
+observable typically requires a normalization depending on $a$.
+A schematic definition is
+\[
+ I_a(x)=a^{-d}\left(Z(a)B_a(x)
+       -\sum_j c_j(a)\,B_{a,j}(x)\right).
+\]
+The subtractions account for mixing with operators allowed by the
+symmetries, including constants. The actual construction uses a
+finite-dimensional space of field labels at each degree. A token indexes
+a specified local stencil and its normalization. Distinct tokens may
+represent the same continuum field. The role of the quotient of
+tokens is to identify their common correlation functions.
+
+For a compactly supported smooth function $f$ on the configuration
+space of $k$ distinct points, the regulated reading is
+\[
+ C_{a,R}(v;f)
+   =a^{4k}\sum_{y_1,\ldots,y_k}
+    f(ay_1,\ldots,ay_k)
+    \mathbb E_{a,R}\prod_{i=1}^k I_{a,R}(v_i,y_i),
+\]
+the expression in Eq.~\eqref{ym:smeared-moment}. The powers of $a$
+are the Riemann-sum weights. Separating the insertion points isolates
+the renormalization of the individual fields from contact singularities
+when several fields coincide. The extension to quantum fields smeared
+over arbitrary spacetime test functions, with their domains and analytic
+continuation, involves more than convergence of these separated
+functions.
+
+The operator product expansion describes the behavior as two of
+the separated points approach each other. In schematic notation,
+\[
+ \mathcal O_i(x)\mathcal O_j(y)
+  \sim\sum_k C_{ij}^{\phantom{ij}k}(x-y)\mathcal O_k(y).
+\]
+Such a formula is interpreted inside correlation functions with
+other points a positive distance away, with a specified class of
+remainder estimates. Each coefficient records the contribution of an
+allowed field label. With canonical dimensions $d_i,d_j,d_k$ its
+dimensional power is $|x-y|^{d_k-d_i-d_j}$, potentially multiplied
+by logarithmic running factors. The construction provides
+coefficient and remainder bounds for an actual hierarchy of
+renormalized correlations. This establishes ultraviolet information;
+the question of exponential decay at large separation remains open.
+
+A nontriviality test uses the dimension-four trace field $\Theta$
+associated with the trace anomaly. The continuum short-distance law
+in the existence statement is
+\[
+ \lim_{r\downarrow0}
+ r^8\bigl(\log(1/r)\bigr)^2 G_\Theta(r)
+   =\frac{3\dim_{\mathbb R}\mathfrak g}{\pi^4}.
+\]
+This is Eq.~\eqref{ym:trace-law}, in the normalization of the theorem.
+The positive constant and the incompatibility with a finite sum of
+products of the free mass-shell kernels are part of the
+short-distance characterization. This tests a particular field
+in the constructed hierarchy. A mass-gap proof requires a spectral
+lower bound on every nonvacuum vector.
+
+\subsection{Integrating out fine variables and retaining their marks}
+\label{ym:construction-rg-kernel}
+
+A useful mathematical description of a renormalization step
+uses probability kernels. Write $U$ for the fine links and $V$
+for the coarse links, and let $\rho(U)$ denote an unnormalized
+fine density relative to probability Haar. A stochastic blocking
+kernel $k(V,U)$ has
+\[
+ k(V,U)\ge0,\qquad \int k(V,U)\,dV=1 .
+\]
+The normalized joint law and the new density are therefore
+\[
+ d\pi(U,V)=\frac{\rho(U)k(V,U)}{Z}\,dU\,dV,
+ \qquad
+ \rho'(V)=\int\rho(U)k(V,U)\,dU.
+\]
+Here $Z=\int\rho(U)\,dU$. Integration in the other order
+gives $\int\rho'(V)\,dV=Z$, so the normalization is preserved
+for that same box. This is the exact identity behind
+Eqs.~\eqref{ym:block-step} and \eqref{ym:partition-preserved}.
+It is possible to incorporate further group variables as random seeds
+in the blocking kernel. A path product of fine links transforms
+like one coarse link under gauge transformations at its endpoints.
+A group-valued auxiliary variable can be coupled to that product
+through a normalized class-function weight. The particular
+constructions impose the gauge covariance and locality requirements
+for their own blocking maps.
+
+The posterior kernel, where $\rho'(V)>0$, is
+\[
+ \pi(dU\mid V)=\frac{\rho(U)k(V,U)}{\rho'(V)}\,dU.
+\]
+A marked density $\rho(U)M(U)$ has new reading
+\[
+ \int\rho(U)M(U)k(V,U)\,dU
+   =\rho'(V)\,\mathbb E[M(U)\mid V].
+\]
+Products of readings require some care. Introduce formal source
+variables $J_i$ and differentiate the exact expression for real marks
+\[
+ \rho'_J(V)=\int \rho(U)k(V,U)
+       \exp\left(\sum_i J_i M_i(U)\right)dU.
+\]
+At a finite lattice with bounded $M_i$, the required derivatives
+exist. A single derivative of $\log\rho'_J$ gives the posterior
+mean. Two derivatives give
+\begin{align}
+ \left.\frac{\partial \log\rho'_J}
+              {\partial J_i}\right|_{J=0}
+   &=\mathbb E[M_i\mid V],\\
+ \left.\frac{\partial^2\log\rho'_J}
+              {\partial J_i\partial J_j}\right|_{J=0}
+   &=\mathbb E[M_i M_j\mid V]
+      -\mathbb E[M_i\mid V]\mathbb E[M_j\mid V].
+ \label{ym:construction-conditioned-cumulant}
+\end{align}
+Higher derivatives produce conditional cumulants. Even if every
+single mark is successfully replaced by its coarse mean, the
+multi-insertion calculation has these additional terms. Their control
+at separated positions, with errors compatible with the prescribed
+field normalizations, is a purpose of the multiscale insertion
+estimates. In a continuum limit these insertions need not remain
+uniformly bounded. For example, a Cauchy--Schwarz estimate for the
+contribution from an exceptional set $B$ gives
+\[
+ \bigl|\mathbb E[M\boldsymbol1_B]\bigr|
+       \le\|M\|_2\,\mathbb P(B)^{1/2}.
+\]
+If the norm grows like $a^{-d}$, a bad-event probability tending
+to zero without a rate gives no useful upper bound. The required
+moment estimates must apply to the actual renormalized marks.
+
+Conditional expectation onto the coarse variables is a contraction
+in $L^2$. If $PM=\mathbb E[M\mid V]$, its orthogonal projection
+identity gives
+\[
+  \|M\|_2^2=\|PM\|_2^2+\|(1-P)M\|_2^2 .
+\]
+This contraction leaves open whether the coarse variables retain the
+same determining field space or the same positive reflection form.
+Consider an output law on two signs with density
+$(1-\varepsilon y_-y_+)/4$, where $0<\varepsilon<1$,
+independently of any input. It is reflection invariant under
+exchange of $y_-$ and $y_+$ and is positive. Its reflected form on
+the observable $y_+$ is $\mathbb E[y_-y_+]=-\varepsilon$.
+A normalized, reflection-invariant pushforward can therefore lose
+reflection positivity unless it has additional structure.
+In the construction the reflection-positive limits are justified
+by the source estimates and the original law, with the marked
+observables and their limiting pairings retained.
+
+\subsection{Effective actions and the unit-scale problem}
+\label{ym:construction-unit-scale}
+
+The exact coarse marginal is generally an action with many
+interaction terms. This follows directly from the logarithm of
+the conditional integral in the preceding subsection. Writing
+$U=e^X$ near the identity describes a Lie-algebra chart.
+For a multiscale small-field calculation, the expansion of
+the plaquette action begins with a quadratic curvature expression.
+Infinitesimal gauge transformations give zero directions of the
+Hessian. A gauge choice on the patch, or a comparison on the
+quotient by these gauge transformations, is needed before treating
+the remaining quadratic expression as a nondegenerate Gaussian
+model. Expanding individual charts addresses the near-flat
+part of the law. Configurations outside the charts need estimates
+using the compact group measure, the action, and the corresponding
+large-field factors.
+
+The schematic density at level $j$ can be written
+\[
+ \rho_j(U)=\exp\bigl\{v_j|\Lambda_j|
+             -\beta_j\mathcal K_j(U)-\mathcal L_j(U)
+             -\mathcal E_j(U)\bigr\}\,\mathcal G_j(U),
+\]
+as in Eq.~\eqref{ym:effective-density}. The mathematical
+representation in the formal source uses local path actions, regular
+activities and large-field terms with their own locality and norm
+budgets. A regular activity is a contribution indexed by a local
+support. Bounding sums of their sizes indexed by a given anchor,
+and separately sums over supports containing a given site, allows
+one to track the accumulation of local errors. The quadratic part
+is used to identify the effective coupling. In the source a selected
+history records the exact equalities of densities from one step to
+the next and the coupling drift of that history. The drift is
+controlled while iterating to the unit-scale coupling $\bar\beta$
+in Eq.~\eqref{ym:running}.
+
+It is necessary to retain this density normalization for an
+absolute partition-function comparison. Multiplying $\rho_j$
+in a volume $V$ by $\exp(c_V V)$ leaves every normalized
+correlation function in that volume unchanged. If $Z_V$ and
+$Z_{2V}$ are the partition functions before this change, the
+short-side log cost transforms as
+\[
+ \begin{split}
+  \kappa&=2\log Z_V-\log Z_{2V},\\
+  \kappa'&=2\log Z_V+2V c_V
+          -\log Z_{2V}-2V c_{2V},\\
+  \kappa'-\kappa&=2V(c_V-c_{2V}).
+ \end{split}
+\]
+An estimate formulated only in terms of normalized local correlations
+cannot determine this difference. A common volume-proportional term
+cancels when its coefficient is the same in the two boxes. Separate
+tunings or density representations require a proof of that
+cancellation, or a comparison controlling the remaining term.
+The exact pushforward identity preserves one box's partition integral.
+A comparison of two boxes also requires control of shape and actual
+bare couplings.
+
+The ultraviolet estimates reach a fixed large finite $\bar\beta$
+at unit physical mesh. They give control of renormalized insertions
+as the ultraviolet cutoff is removed. To pass to the infrared, one
+needs quantitative information about the physical-size boxes of
+this effective or original theory, including any change of measure
+between them. Large finite coupling at the unit scale permits a
+useful local expansion. Even a summable expansion in weak fields,
+with no positive mass in the Gaussian reference, need not give
+exponential decay at arbitrarily large physical separations.
+This is the remaining problem of the unit-scale description.
+
+
+\subsection{What is in the October and November statements?}
+\label{ym:construction-theorems}
+
+The October assessment supports the construction summarized in
+Theorem~\ref{ym:thm:existence}
+\cite{OpenAIYM2026,YMGroup2026,Armstrong2026}. In particular
+the hierarchy has nontrivial local correlations and the
+appropriate reconstructed field data. The quantifier order is
+important enough to write again in compact form. For a fixed
+admissible simple gauge group, it has the structure
+\[
+ \exists\ \mathcal W\quad
+ \forall\ p\ \text{increasing}\quad
+ \exists\ q\ \text{increasing}\quad
+ \exists\ \text{continuum data on }p\circ q .
+\]
+Here the Wilson family $\mathcal W$ includes its bare couplings
+and the regulated local fields. Both $p$ and $q$ are strictly
+increasing. For each fitting volume the ultraviolet convergence
+is along the prescribed whole mesh sequence of this family. The
+outer selection may depend on the requested volume sequence $p$.
+
+A standard reason for a volume subsequence is compactness of the
+correlation hierarchy. Uniform bounds and local equicontinuity
+permit application of Arzela--Ascoli on compact sets of
+separated configurations for any fixed order and finite list of
+labels. By using a countable family of compact subsets, labels
+from bases at each finite degree, and correlation orders, one
+can extract successive subsequences, then use their diagonal.
+One thereby obtains a simultaneous hierarchy. Different original
+requests could extract different hierarchies despite the same
+local compactness bounds. To replace the diagonal selection
+by a unique limit, a typical sufficient estimate is a Cauchy
+comparison of the fixed-volume continuum readings,
+\[
+ |C_R(v;f)-C_{R'}(v;f)|\le\varepsilon_{R,R'}(v;f),
+ \qquad
+ \lim_{R,R'\to\infty}\varepsilon_{R,R'}(v;f)=0 .
+\]
+If the lattice parameters depend on the volume, the comparison
+must include that dependence. A sequence can have consecutive
+differences tending to zero while retaining several accumulation
+points, as $s_k=\sin(\log k)$ illustrates. A telescoping proof
+needs summable differences or a direct all-pairs bound.
+
+In the November submission, received on 4 November and
+published on 25 November, the two public theorems are
+\texttt{YangMills.jointExistence} and
+\texttt{YangMills.perturbativeMatching}
+\cite{OpenAIYMNovember2026,YMGroupNovemberAssessment2026}.
+The construction is presented as a Wilson family with a refinement
+map. The map sends each increasing sequence of periods to
+the indices of one of its subsequences and a limiting hierarchy.
+This map and the retained construction data enable a later
+formal theorem to assert an additional property of the same
+continuum limit.
+
+The November additions include pointwise separated-field
+convergence, the vacuum sectors and their stress-tensor Ward
+identities, and all-orders perturbative matching to a prescribed
+reference scheme. Matching to the specified reference is the
+formal statement. The assessment distinguishes this from a
+completed human audit of the reference against every conventional
+Yang--Mills perturbative coefficient. The review reported checks
+with the standard Lean axioms for both public targets.
+The interpretation of the statements, their relevance to the
+full Jaffe--Witten problem, and the proposed additional infrared
+arguments remain separate tasks \cite{JaffeWitten2006}. In
+particular all-order matching is consistent with different
+infrared scales of the type discussed in
+Section~\ref{ym:construction-two-scales}.
+
+Here are several declarations useful for reading the November
+source at its pinned revision \cite{OpenAIYMNovember2026}.
+
+\begin{itemize}
+\item \texttt{Wilson.Construction} contains the Wilson family
+and the map selecting a refinement of a requested sequence.
+\texttt{Construction.Realizes} ties this choice to the specified
+continuum hierarchy and the short-distance reference.
+\item \texttt{Wilson.ContinuumLimit} records the convergence of
+the same local fields, their field-space identifications, the
+vacuum-sector reconstruction and the other properties of the
+limit. The source location is \path{YangMills/Existence.lean}.
+\item \texttt{Reconstruction.Phases} and
+\texttt{PhaseSource} tie the correlation hierarchy of a phase
+to its Wightman theory and the selected character to the
+public theory. This is in
+\path{YangMills/VacuumReconstruction.lean}.
+\item \texttt{ContinuedStress.implements} expresses the
+implemented local symmetry on the field domain, including
+translations. Its producer is traced through
+\path{YangMills/WilsonProof/PhaseAwards.lean}.
+\end{itemize}
+The detailed source map for the October theorem is
+Section~\ref{ym:sec:source-map}. These identifiers allow one
+to follow the precise conditional statements without assuming
+that a declaration about a correlation function is already a
+bounded operator inequality on the reconstructed Hilbert space.
+
+\subsection{From reflection positivity to a test on every physical state}
+\label{ym:construction-gap-passage}
+
+The sections on Wightman theory and Euclidean reconstruction
+explain the Hilbert-space structure and the positive generator.
+We emphasize its use for the interacting theory. Suppose
+$F$ is a finite combination of positive-time smeared Euclidean
+words and $\theta$ reflects across a time plane, including the
+adjoint action on the labels and the ordering of a word. Then
+reflection positivity reads
+\[
+   \langle F,F\rangle_{\rm OS}
+       = S((\theta F)F)\ge0 .
+\]
+The quotient by the null space and completion of this form
+gives the physical Hilbert space in Euclidean reconstruction.
+For a Wightman phase, the smeared words applied to the vacuum
+span a dense subspace. Its nonnegative Hamiltonian $H$ admits
+a spectral representation. In a centered word vector $v$,
+\[
+ C_v(t)=\langle v,e^{-tH}v\rangle
+       =\int_{[0,\infty)}e^{-tE}\,d\nu_v(E).
+\]
+The support of $\nu_v$ is the set of energies accessible to that
+vector. Diagonal reflected pairings have positive spectral
+weights. Centering at the vacuum removes the vacuum atom in
+a unique-vacuum phase.
+
+To pass from a reflected-correlator estimate to a gap on the
+whole phase, consider a common $m>0$ and suppose that each centered
+vector from this dense domain satisfies
+\[
+ C_v(t)\le A_v e^{-mt}
+ \qquad(t\ge t_v)
+\]
+with finite constants allowed to depend on the vector.
+If the spectral measure had a positive mass $c$ in $[0,m-\epsilon]$,
+then $C_v(t)\ge c e^{-(m-\epsilon)t}$ for every $t$, which
+contradicts the upper bound as $t\to\infty$. It follows that all
+of these vectors have zero spectral mass in $[0,m)$.
+The spectral projections are bounded operators. If $E_H([0,m))v=0$
+on a dense centered domain, continuity gives the same equality on
+the full vacuum complement. The exponent $m$ must be common to
+all the determining vectors. The constants $A_v$ and the admissible
+starting times need no common upper bound for this particular
+spectral implication.
+
+This is why the actual notion of convergence of the marks matters
+for a gap proof. A finite spectral estimate has to pass to
+the limiting diagonal reflected forms of the determining
+words, with the physical rate independent of the cutoff.
+Measurements of a single scalar field, glueball channel, or
+finite list of excited states cannot by themselves establish the
+all-vector lower support bound. For positive energy and joint
+spacetime translation spectral projections, the forward cone
+condition also ensures that zero energy means zero four-momentum.
+In a phase having only the vacuum as an invariant vector, this
+identifies the zero-energy projection with the vacuum projection.
+
+The reconstructed correlations of the unselected limit are a
+mixture over phases of the form Eq.~\eqref{ym:mixture}.
+Each selected phase has a unique translation-invariant vacuum
+by its stated Wightman properties. A separate question is whether
+that mixture consists of one phase. An elementary test illustrates
+the extra information needed. For a word $F$, write $s(\xi)=S^\xi(F)$
+for its phase expectation and $\bar s=\int s(\xi)d\nu(\xi)$
+for the mixed expectation. If the long-distance limit of the mixed
+two-copy word gives $\int |s(\xi)|^2d\nu(\xi)$,
+mixed clustering centered at the scalar vacuum value implies
+\[
+ \int |s(\xi)-\bar s|^2d\nu(\xi)
+   =\int |s(\xi)|^2d\nu(\xi)-|\bar s|^2
+   =0 .
+\]
+This identity compares phase data using the actual
+phase-law long-time limit. With continuity and full support
+of the phase measure, a zero integral of the nonnegative
+continuous integrand forces it to vanish at every phase.
+If this holds on the full determining family separating the
+characters, the character space is a singleton. A gap in
+individual selected phases without such a comparison can coexist
+with multiple phases in the mixture. Even a singleton for every
+extracted limit leaves open equality between limits extracted
+from different volume requests.
+
+\subsection{An explicit conditional theorem on the issued family}
+\label{ym:construction-named-seed}
+
+One of the main routes of the research is to import a positive
+finite-volume transfer estimate into this reconstruction. The
+finite-torus derivations in Section~\ref{ym:sec:finite-guide}
+and the recurrence in Theorem~\ref{ym:thm:recurrence}
+provide part of the analysis. For the formal continuation
+with the November source, a companion selection argument
+exhibits a particular Wilson family $\mathcal W$ with a period
+formula
+\[
+   P_i=4(M+i+1),
+\]
+for a fixed nonnegative integer $M$. This allows a request
+for periods of the requisite dyadic forms at any fixed
+positive integer physical length $L$. The assertion is about this
+companion choice, called \texttt{periodRunOf} in the proof.
+The family is chosen before asking for the infrared hypothesis
+on its couplings. The asserted properties of that witness
+follow from the same construction argument with the additional
+period information retained.
+
+For a volume row $i$ the mesh denominator is $D_N$ and
+$t=LD_N$ is the number of links across the physical short
+side. At that row and cutoff consider the original Wilson
+short box $(t,2t,2t,2t)$ and the doubled box $(2t)^4$,
+using the same bare coupling $\beta_{Ni}$. The normalized
+purity is
+\[
+ W_{Ni}(L)=\frac{Z_{(2t)^4,\beta_{Ni}}}
+                  {Z_{(t,2t,2t,2t),\beta_{Ni}}^2},
+ \qquad
+ \kappa_{Ni}(L)=-\log W_{Ni}(L).
+\]
+The partition functions used in the companion are constructed
+from the original Wilson slice laws. Their matching to particular
+public normalization conventions must retain this source
+identification. All four axis choices have equal cost by
+permuting the links and using the same coupling on both boxes.
+
+An eventual hypothesis at $L$ says that the cost is at most
+$1/45$ for sufficiently late fitting volume rows and then
+sufficiently fine cutoffs in each such row. The cutoff threshold
+can depend on the row. A later formal statement allows a weaker
+frequent hypothesis. Select infinitely many compatible dyadic
+volume indices $i$ for which, in that same row, infinitely many
+cutoffs $N$ satisfy
+\[
+ \beta_{Ni}\ge0,\qquad W_{Ni}(L)\ge e^{-1/45}.
+\]
+This is an estimate on a named family, with the order of the
+two quantifiers preserved. Rotations give the seed on the four
+axes. Subject to this premise, the formal theorem
+\path{jointExistence_from_periodicPurity_named} retains the
+selected subsequence, its continuum hierarchy, a single-phase
+conclusion and a spectral lower bound above its vacuum.
+
+The spectral implication can be understood from the scalar-centered
+bound already obtained in the rectangle-to-band chain. Write
+$q=44/45<1$. At physical time $2L$, for a vector $v$ in
+the reconstructed space the bound takes the form
+\[
+ \langle v,e^{-2LH}v\rangle-|\langle\Omega,v\rangle|^2
+   \le q^2\left(\|v\|^2-|\langle\Omega,v\rangle|^2\right).
+\]
+For $v$ orthogonal to $\Omega$, a spectral vector with energies
+in $[0,b]$ would have left-hand side at least
+$e^{-2Lb}\|v\|^2$. Whenever $q<e^{-Lb}$ this contradicts
+the upper bound unless $v=0$. Thus every strictly positive
+$b<\log(45/44)/L$ gives a positive lower energy gap in the
+asserted sector. The same inequality at $H=0$ removes
+any heat-fixed vector beyond the vacuum line. The vacuum
+compression algebra then acts on that line by scalars and
+the phase characters coincide. The two-copy clustering
+property follows for the returned hierarchy.
+
+The conditional spectral theorems and the named-family
+extension have been kernel-checked in the pinned November
+toolchain. The chain incorporates the locality and
+renormalized moment comparisons needed for its asserted
+conclusion. The source and independent review records are
+in the program's evidence ledger
+(\path{notes/YM-O10-november-submission.md} and
+\path{notes/YM-G05b-codex-review.md}).
+The input estimate at one fixed physical $L$ on the named
+trajectory remains open. The conditional conclusion pertains
+to a selected compatible request. Extending it to equality
+of all volume limits and all possible bare trajectories
+requires further comparison arguments. These precise quantifiers
+make the finite-size numerical program meaningful.
+
+\subsection{A two-dimensional non-Abelian comparison}
+\label{ym:construction-on-analogy}
+
+The two-dimensional classical $O(n)$ model is a useful
+mathematical comparison for the infrared part of the problem.
+For a finite nearest-neighbor subgraph with vertex spins
+$\sigma_x\in S^{n-1}$, the law is
+\[
+ d\mu(\sigma)=\frac1Z
+    \exp\left(\sum_{\{x,y\}\in E}b_{xy}\sigma_x\cdot\sigma_y\right)
+    \prod_x d\omega_{n-1}(\sigma_x),
+ \quad 0\le b_{xy}\le\beta .
+\]
+The September 2026 exponential-decay paper
+\cite{OpenAIOn2026} proves, for $n\ge3$ and fixed finite
+$\beta$, a two-point estimate of the form
+\[
+ 0\le \mathbb E[\sigma_x\cdot\sigma_y]
+         \le A(n,\beta)e^{-m(n,\beta)|x-y|},
+ \qquad m(n,\beta)>0 ,
+\]
+uniformly over the finite subgraphs and indicated strengths.
+Obtaining a full continuum gap involves further estimates,
+particularly when $\beta$ increases along a scaling trajectory.
+
+A key ingredient in that spin proof is a fourth-order rotation
+identity involving noncommuting rotation generators. Take small
+skew generators $F_x$ vanishing at pinned sites and introduce
+a twist $\exp(F_y-F_x)$ on the bond $xy$. A measure-preserving
+site rotation replaces this by the residual product
+\[
+ M_{xy}=\exp(F_x)\exp(F_y-F_x)\exp(-F_y).
+\]
+The Baker--Campbell--Hausdorff formula through second order gives
+\[
+ \begin{split}
+ \log\bigl(\exp(F_x)\exp(F_y-F_x)\bigr)
+     &=F_y+\tfrac12[F_x,F_y]+O(F^3),\\
+ \log M_{xy}&=\tfrac12[F_x,F_y]+O(F^3).
+ \end{split}
+\]
+Here $O(F^3)$ denotes terms of total degree at least three
+in the generators. The linear response cancels. If the generators
+belong to one rotation axis the residual vanishes exactly. Writing
+a rotated density as $e^{H(t)}$ and differentiating an exactly
+invariant partition integral twice yields
+\[
+ 0=\mathbb E\left[H''(0)+(H'(0))^2\right].
+\]
+The spin proof relates a fourth variation of the twisted
+partition function to the quadratic response in the
+commutator direction using additional cancellations.
+An annular estimate and a sign-cluster representation
+then give a small crossing probability at a sufficiently large
+finite scale. The uniformity over the strength arrays is
+important when conditioning on extra degrees of freedom.
+
+For gauge fields the plaquette uses an ordered product of
+four links. The analogous nonlinear change of link variables
+has an acceleration term in its second variation. The linearized
+covariant curl alone loses this term. If a change of variables
+produces a path of effective twists $A(t)$ and the
+log-partition functional is $W(A(t))$, differentiation gives
+\[
+   \frac{d^2 W(A(t))}{dt^2}\bigg|_{0}
+   =D^2W(0)[A'(0),A'(0)]+DW(0)[A''(0)] .
+\]
+Setting $A''(0)$ to zero in the Ward identity requires separate
+justification. Exact $SU(2)$ one-cell controls in the research
+program show the failure of the direct linearized gauge
+analogue at positive coupling, and the plaquette logarithm can
+have a nonzero mixed fourth coefficient. A more suitable
+external source on the gauge quotient or a different physical
+response inequality remains a research possibility.
+
+The October canonical massive continuum result for the
+two-dimensional $O(3)$ model \cite{OpenAIO3Canonical2026}
+illustrates the further question of uniqueness. It establishes
+a canonical normalization within the stated nearest-neighbor
+action using susceptibility and second-moment correlation
+length. Its physical-gap argument uses suitably uniform
+finite-size inequalities at a chosen physical scale, and its
+volume and trajectory comparisons remove the corresponding
+subsequences within that action. A two-dimensional spin
+field permits normalization choices whose direct analogs can
+diverge for dimension-four gauge composite fields. For
+example, the short-distance trace law
+$G(r)\asymp r^{-8}/\log^2(1/r)$ in four dimensions gives a
+radial contribution to susceptibility of order
+\[
+  \int_0^{r_0}\frac{dr}{r^5\log^2(1/r)}=\infty .
+\]
+Multiplication by $r^2$ for its second moment still leaves
+a divergent ultraviolet integral. This field cannot use the
+literal two-dimensional susceptibility normalization without a
+change of prescription. The two-dimensional argument gives
+a model of the proof architecture and a concrete guide to
+required estimates, with its hypotheses checked separately
+in four dimensions.
+
+
+\subsection{Conditional variance and the one-cube route}
+\label{ym:construction-one-cube}
+
+A complementary proposal for the mass gap is given by
+Bhattacharjee, Bhattacharya, Lockwood and Romanov
+\cite{BhattacharjeeEtAl2026OneCube}. The paper states that
+particular local conditional inequalities along the scaling
+trajectory would imply the gap. It seeks a full-function
+Poincar\'e inequality for a family of finite-size block updates.
+The research has also developed an averaged form of one of
+the necessary inequalities. The following identities explain
+what information the bound must control.
+
+Consider a fine Wilson law $\mu'$ on a four-dimensional
+periodic lattice and a coarse map $c$ multiplying fine
+links along specified coarse paths. Let $\mathcal S=\sigma(c)$
+be the record of all coarse variables. Choose a fine cube
+and let $\mathcal F$ be the record of all the fine links
+outside it. Denote by $T$ the set of coarse paths meeting
+the cube. The record of all coarse paths avoiding the cube
+is $\mathcal G=\sigma(c_{E\setminus T})$, where $E$ is the
+coarse link set. Since each of these paths is exterior,
+$\mathcal G\subset\mathcal F\cap\mathcal S$.
+Write $\Pi_{\mathcal A}$ for conditional expectation onto
+the record $\mathcal A$ in $L^2(\mu')$. For a coarse
+observable $F(c)$ define the residual
+\[
+ g=F(c)-\Pi_{\mathcal G}F(c).
+\]
+Because the two projections are nested,
+\begin{align}
+ F(c)-\Pi_{\mathcal G}F(c)
+   &=\bigl(F(c)-\Pi_{\mathcal F}F(c)\bigr)
+      +\Pi_{\mathcal F}g,\\
+ \mathbb E\operatorname{Var}(F(c)\mid\mathcal F)
+   &=\|g\|_2^2-\|\Pi_{\mathcal F}g\|_2^2 .
+ \label{ym:construction-cube-loss}
+\end{align}
+The two summands on the first line are orthogonal,
+giving the second line. The first term on the right of
+the variance formula is the uncertainty in the touched
+coarse variables given the coarse exterior. The second
+term is the loss caused by the extra information in
+the fine exterior. It can reduce the local update energy
+even when the coarse conditional distribution has a
+well-behaved variance. This is the split identity underlying
+Proposition 109 of the paper.
+
+Hypothesis (X) in the paper bounds this leakage by a
+constant $\rho<1$ on the centered coarse function space,
+that is, $\|\Pi_{\mathcal F}g\|_2\le\rho\|g\|_2$.
+The research uses the observation that the finite-size split
+proof only needs the sum of the corresponding squared
+estimates over cube positions. For translations indexed by
+$y$, its averaged form is
+\[
+ \sum_y \|\Pi_{\mathcal F_y}g_y\|_2^2
+     \le\bar\rho^2\sum_y \|g_y\|_2^2,
+ \qquad
+ g_y=F(c)-\Pi_{\mathcal G_y}F(c).
+ \label{ym:construction-averaged-x}
+\]
+The same coarse function is used at every cube. Independent
+checks found that this averaged replacement is sufficient
+for the stated split argument. It allows a boundary-layer
+loss to be amortized over translations. Per-cube control
+over an arbitrary family of residual functions is a stronger
+requirement.
+
+For an arbitrary real fine test $f$ write $F(c)=\mathbb E[f\mid c]$.
+There is also a centered fine residual $f-F(c)$ in the
+fiber at fixed coarse record. Let $\mathcal H_y=
+\mathcal F_y\vee\mathcal S$. Define the fine update form
+$\mathcal E$ and the conditional fiber form $\mathcal E_{\rm fib}$
+using the cube side $n'$ in fine lattice units,
+\[
+ \begin{split}
+ \mathcal E(f)&=n'^{-4}\sum_y
+          \mathbb E\operatorname{Var}(f\mid\mathcal F_y),\\
+ \mathcal E_{\rm fib}(f)&=n'^{-4}\sum_y
+          \mathbb E\operatorname{Var}(f\mid\mathcal H_y).
+ \end{split}
+\]
+The projection identity for $\mathcal F_y\subset\mathcal H_y$
+gives $\mathcal E(f)\ge\mathcal E_{\rm fib}(f)$.
+To see the cost of the coupling between the fine and coarse
+residuals, put
+\[
+ \begin{split}
+  S_0&=n'^{-4}\sum_y\|g_y\|^2, \qquad
+  U_0=n'^{-4}\sum_y\|\Pi_{\mathcal F_y}g_y\|^2,\\
+  a_0&=\mathbb E\operatorname{Var}(f\mid c), \\
+  W_0&=\sum_y(1-\Pi_{\mathcal S})\Pi_{\mathcal F_y}g_y.
+ \end{split}
+\]
+One has the lower bound
+\[
+ \mathcal E(f)\ge S_0-U_0+\mathcal E_{\rm fib}(f)
+       -2n'^{-4}|\langle W_0,f-F(c)\rangle|.
+\]
+For completeness, total variance gives the additional
+nonnegative term
+$\|(\Pi_{\mathcal H_y}-\Pi_{\mathcal F_y})f\|^2$
+beyond the fiber variance. The difference of the two projections
+is again an orthogonal projection. Its action on $F(c)$ is
+$g_y-\Pi_{\mathcal F_y}g_y$, whose squared norm is the
+quantity in Eq.~\eqref{ym:construction-cube-loss}. Since
+the centered fine residual is orthogonal to all coarse functions,
+the cross term of the two projected pieces equals minus its
+pairing with $(1-\Pi_{\mathcal S})\Pi_{\mathcal F_y}g_y$,
+with the factor two. Dropping the remaining nonnegative
+squared term gives the stated inequality.
+
+Suppose the fiber inequality supplies
+$a_0\le C_F\mathcal E_{\rm fib}(f)$, and that in addition
+to Eq.~\eqref{ym:construction-averaged-x} one has
+$n'^{-8}\|W_0\|^2\le d S_0$. The latter is an almost-orthogonality
+condition on leakage from different cubes, related to (D) in
+the one-cube paper. Young's inequality now gives
+\[
+ 2n'^{-4}|\langle W_0,f-F(c)\rangle|
+   \le\frac{a_0}{2C_F}+2C_FdS_0 .
+\]
+Consequently
+\[
+ \mathcal E(f)\ge
+       (1-\bar\rho^2-2C_Fd)S_0+\frac{a_0}{2C_F}.
+ \label{ym:construction-cube-sufficient}
+\]
+This is a simple sufficient split criterion. The geometric
+counting of touched sets converts $S_0$ to the corresponding
+coarse Dirichlet form. Sharper unequal-charge inequalities
+use the geometry and a different allocation of the Young
+coefficients. Defective variants for bounded observables replace
+some premises by estimates with errors proportional to
+$\operatorname{osc}(f)^2$. The errors must be controlled after
+summing over cubes and through the scale iterations. Small
+probability of a bad event at an individual cube need not
+give a small error over a growing volume.
+
+For a block heat-bath generator $A$ with reversible law
+$\mu$, write $P_i$ for the local conditional expectations and
+$A=\sum_i w_i(1-P_i)$ with positive weights. Its quadratic
+form is
+\[
+ \langle f,Af\rangle
+   =\sum_i w_i\,\mathbb E\operatorname{Var}(f\mid\text{exterior }i).
+\]
+A uniform lower bound by a positive multiple of
+$\operatorname{Var}(f)$ is a spectral comparison for this
+update generator. To relate it to spacetime decay one combines
+decay of the auxiliary reversible evolution with finite
+propagation estimates for its local updates and then controls
+the regulated field insertions. The auxiliary generator
+acts on the Euclidean probability law, whereas the Minkowski
+Hamiltonian acts on the reconstructed physical states.
+The sufficient implication requires the intermediate estimates
+on the actual chosen law and the proper continuum and volume
+returns.
+
+The paper establishes (F), (X), and (D) in specified
+strong-coupling settings. The reviewed averaged collar and
+layer-loss calculation extends the averaged split estimate
+for the ordinary fine $SU(2)$ Wilson law at each fixed
+$0\le\beta_W<2/9$, with sufficiently large fitting cubes.
+Here $\beta_W$ is conventional Wilson coupling in
+$\exp(\frac12\beta_W\sum_p\operatorname{Re}\operatorname{tr}U_p)$.
+The small parameter used for the conditional influence estimate is
+$9\beta_W/2$. This convention matters since the paper also
+uses a rescaled coupling internally. The quantitative
+extension relies on the strong-coupling influence estimate
+and its collar improvement. It addresses the ordinary fine
+Wilson measure. Pushed-forward actions, weak-coupling
+trajectories, and uniformity at one fixed physical scale
+as $a\downarrow0$ remain separate. The construction in
+\cite{OpenAIYMNovember2026} uses its own ordered returns.
+A proof that imports the one-cube estimate into that
+construction must make the volume, lattice tuning, blocking
+map, and determining observables compatible.
+
+\subsection{The stress tensor as another infrared entrance}
+\label{ym:construction-stress-entrance}
+
+The November hierarchy provides a stress tensor acting on
+the same field domain used to reconstruct the phase. For an
+infinitesimal translation $t^\mu$, take a compactly supported
+real normalized time smear and a compact spatial cutoff equal
+to one on a ball containing the causal reach of the compact
+observables during the smear. With the corresponding
+local stress charge $Q$, the source's translation Ward law
+on compact smeared words is
+\[
+ i[Q,\Phi(f)]=\Phi(-t^\mu\partial_\mu f).
+\]
+The Leibniz rule extends this identity to words.
+The source review identifies the formal statement
+\texttt{ContinuedStress.implements} and its producer
+\texttt{EveryPhase.Stress.force}. This charge identity concerns
+the same local field algebra, with the sign of the derivative
+fixed by the test-function pullback.
+
+For the stress-tensor bootstrap of Xu \cite{Xu2026StressGap},
+the decisive field estimate in the supersymmetric theory uses
+operator identities and the chiral-ring relation. A pure-theory
+analogue uses the projection of the tensor
+$\partial_{[\alpha}T_{\beta]\gamma}$ to its trace-free hook
+component $\mathcal D$. This projection retains the component
+tested by a translation charge constructed by integration by
+parts. The proposed pure-theory bootstrap requires the all-state
+estimates on $\mathcal D$ stated in the research status (p.~\pageref{ym:sec:status}).
+Their meaning involves the norm of the compressed operator
+$P_E\mathcal D P_E$ on arbitrary vectors of energy at most $E$.
+A two-point vacuum spectral estimate is a different quantity,
+$\|P_E\mathcal D\Omega\|^2$.
+
+The following domain issue explains the additional estimate
+needed to use the source's charge identity. Compactly smeared
+field words applied to the vacuum lie on a smooth energy graph
+core by a paper argument. For a vector $v$ in the domain of
+$(1+H)^j$, spectral cutoff approximations converge in the graph
+norm $\|v\|+\|(1+H)^jv\|$. This convergence does not imply
+convergence of $Fv$ for an arbitrary unbounded local field
+or charge $F$.
+
+One sufficient approach to extending the Ward forms assumes
+compatible polynomial energy-band bounds for the needed fields,
+including the adjoints. For projections $P_j$ onto unit energy
+bands, a compact smooth spacetime smear $f$ suppresses large
+temporal momentum transfers. Under the stated field-form
+assumptions, estimates of the schematic type
+\[
+  \|P_i F(f)P_j\|
+    \le C_{f,N}
+       (1+\max(i,j))^d(1+|i-j|)^{-N}
+\]
+follow by smooth transfer localization, with arbitrary $N$
+and some fixed $d$. To see the resulting domain control,
+multiply the blocks by energy weights $(1+i)^k$ on the
+left and $(1+j)^{-k-d}$ on the right. The polynomial
+growth is absorbed into a power of $1+|i-j|$, using
+$1+i\le(1+j)(1+|i-j|)$. For large enough $N$,
+both sums of resulting block bounds over an index are finite.
+The Schur test then gives weighted operator bounds between
+graph norms. This is a conditional domain-promotion argument
+currently under review, with the actual compatible band
+estimates still open. Graph density and individual vacuum
+correlation bounds alone leave those estimates undetermined.
+
+The source's translation identity is therefore a genuine
+starting point for an alternative proof route. The new
+infrared all-state suppression estimates and the required
+energy domains are its principal missing inputs. The
+supersymmetric relations in Xu's paper are specific to the
+theory with gluinos.
+
+\subsection{Other recent results and their meaning for four dimensions}
+\label{ym:construction-literature}
+
+The detailed readings of November and December 2026
+papers in the digest (p.~\pageref{ym:sec:december-2026-papers})
+provide useful complementary tests. We record their
+relationship to the preceding mathematical requirements.
+
+\begin{description}
+\item[Shen \cite{Shen2026Anisotropic}.]
+Anisotropic lattice Yang--Mills allows large plaquette couplings
+on paired planes, with the remaining orientations sufficiently
+weak. Exponential decay in that regime gives a consistency
+check on block comparison methods. The isotropic continuum
+scaling trajectory requires every orientation to run to large
+coupling.
+
+\item[Misumi \cite{Misumi2026TwistedTube}.]
+The magnetic 't~Hooft twist on $\mathbb R^2\times T^2$
+removes compact adjoint zero modes. The free gap at fixed
+compact lattice side $N$ is
+$2a^{-1}\operatorname{arcsinh}(\sin(\pi/(2N)))$.
+The tube gives a controlled weak-coupling model with massive
+excitations and binding. Keeping the physical compact side
+$L=aN$ fixed while taking $a\to0$ requires $N\to\infty$.
+At the weak-coupling end the anticipated scale is $1/L$, so
+decompactification is an additional limit. A twisted-tube
+theorem at fixed $N$ supplies no common lower bound in
+the isotropic infinite four-dimensional theory.
+
+\item[Dybalski, Stottmeister and Tanimoto
+\cite{DybalskiStottmeisterTanimoto2026}.]
+Infrared renormalization conditions for composite glueball fields
+may offer a way to formulate the missing infrared information.
+The proposal emphasizes the need for fields that see bound-state
+channels. The infrared condition is a proposal whose validity
+on the Wilson spectrum remains open.
+
+\item[Chen, Duan, Jia and Lee \cite{ChenDuanJiaLee2026}.]
+The analysis of the gauged-center $SU(4)$ theory deduces
+infrared topological information, given confinement and a gap.
+It clarifies constraints on the phase structure under those
+hypotheses. Its assumptions include the property we still need
+to prove in pure four-dimensional Yang--Mills.
+
+\item[Mihajlovic \cite{Mihajlovic2026Wilson}.]
+Sections 17--18 bound a finite three-link conditioning
+functional on \(SU(2)^3\) with arbitrary allowed external
+fields, using harmonic fiber estimates and directed
+interval bounds through Wilson coupling .354. The
+physical corollary uses separate assumptions on
+single-link transport and forest-gauge block comparison,
+attributed to the latter framework. The paper also treats
+the complete discarded electric representation sector
+through Schur bounds (Sections 26 and 44), and extracts
+infinite-spatial-volume history dynamics at a fixed
+spatial cutoff (Section 34). Its local-curvature example
+in Proposition 60.1 shows why even a central two-step
+convolution requires more interaction data than one
+Wilson coupling. These are related finite-conditioning
+and spectral tools. The six-face shared-frame sign
+calculation of the present notes has a different geometry
+and keeps the actual magnetic return. Its application
+to growing spatial volumes remains an additional step.
+
+\item[Meurice \cite{Meurice2026TRG}.]
+The tensor-network approach reorganizes gauge-invariant
+integrals in representation bases, then seeks accurate
+renormalization of their transfer data. The explicit
+conditional-transfer calculations in
+Section~\ref{ym:tn-progress-conditional-angle} give one
+concrete finite application of this approach. A rigorous
+cutoff tail, preserved positivity, and errors uniform in
+volume are crucial when using transfer spectra for a lower
+gap bound. Tensor contraction supplies computational and
+analytical infrastructure for the finite-size estimates
+described above.
+\end{description}
+
+These results bring the reader to the current point of the
+program. The ultraviolet construction provides actual
+continuum field data and reconstruction. The central
+mathematical tasks are to establish one of the explicit
+infrared premises at a fixed physical scale, carry its
+uniform errors through the geometric and ultraviolet
+comparisons, and ensure that the resulting spectral statement
+applies to the full determining set of physical fields.
+The finite numerical certificates furnish exact controls
+and expose obstacles to specific shortcuts. The required
+isotropic and cutoff-uniform bounds are still open.

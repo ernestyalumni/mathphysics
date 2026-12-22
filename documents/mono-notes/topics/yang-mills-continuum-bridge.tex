@@ -1,0 +1,713 @@
+\section{From classical gauge fields to the physical quantum theory}
+\label{ym:sec:continuum-bridge}
+
+The mass-gap problem begins with a familiar local field theory and ends
+with a statement about the entire spectrum of a continuum Hamiltonian.
+These are different levels of mathematical description. The bridge between
+them involves gauge constraints, the definition of the quantum theory, and
+estimates with an infrared scale that survives removal of the regulator.
+The classical and perturbative analysis below uses the metric
+\eqref{qft:metric} and the normalization of the gauge-field action in
+Section~\ref{ym:sec:lattice}. It connects the treatment of non-Abelian gauge
+theories in Srednicki \cite{MSrednicki2007} and the lattice formulation in
+Gattringer and Lang \cite{GattringerLang2010} with the spectral formulation
+of Jaffe and Witten \cite{JaffeWitten2006}. The local connection
+calculations use the differential geometry of vector bundles developed
+earlier in these notes \cite{TFrankel2012}.
+
+\subsection{The connection, curvature, and local changes of frame}
+
+For a compact matrix gauge group $G\subset U(m)$, consider a vector bundle
+whose fiber carries the defining representation of $G$. In a local frame a
+section is a column vector $\psi(x)$. An associated principal bundle
+describes the gauge frames themselves. Write the connection and covariant
+derivative in this frame as
+\begin{equation}
+ A=A_\mu\,dx^\mu,\qquad A_\mu\in\mathfrak g,
+ \qquad D_\mu\psi=\frac{\partial\psi}{\partial x^\mu}+A_\mu\psi .
+ \label{ym:cb-cov-der}
+\end{equation}
+The connection matrix is skew-Hermitian. The coupling is absorbed into
+$A_\mu$, and will multiply the action as an overall coefficient.
+Our Lie-algebra inner product is \eqref{ym:inner}.
+
+A gauge transformation $u(x)\in G$ acts by
+$\psi^u=u\psi$. Covariance requires
+$D_\mu^u\psi^u=uD_\mu\psi$. Expanding the left side gives
+\[
+ \frac{\partial u}{\partial x^\mu}\psi+
+ u\frac{\partial\psi}{\partial x^\mu}+A_\mu^u u\psi
+ =u\frac{\partial\psi}{\partial x^\mu}+uA_\mu\psi.
+\]
+This holds for arbitrary $\psi$, and consequently
+\begin{equation}
+ A_\mu^u=uA_\mu u^{-1}-
+       \frac{\partial u}{\partial x^\mu}u^{-1}.
+ \label{ym:cb-A-gauge}
+\end{equation}
+The inhomogeneous derivative is the familiar term in a connection's
+transformation under a local frame change. More generally, on intersections
+of bundle trivializations this equation relates the local matrices by their
+transition functions. The field equations can therefore be expressed
+independently of any one trivialization. On the adjoint bundle the induced
+derivative is
+$D_\mu X=\partial X/\partial x^\mu+[A_\mu,X]$.
+
+The commutator acting on a vector-bundle section is
+\begin{align}
+ [D_\mu,D_\nu]\psi
+ &=\left(\frac{\partial A_\nu}{\partial x^\mu}
+          -\frac{\partial A_\mu}{\partial x^\nu}
+          +[A_\mu,A_\nu]\right)\psi,\notag\\
+ F_{\mu\nu}
+ &=\frac{\partial A_\nu}{\partial x^\mu}
+   -\frac{\partial A_\mu}{\partial x^\nu}
+   +[A_\mu,A_\nu],
+ \qquad F=dA+A\wedge A .
+ \label{ym:cb-curvature}
+\end{align}
+Here $F=\frac12F_{\mu\nu}\,dx^\mu\wedge dx^\nu$ and the products in
+$A\wedge A$ are matrix products. In the commutator the derivatives of
+$\psi$ cancel pairwise. Since $D_\mu^u=uD_\mu u^{-1}$ as differential
+operators, the curvature transforms by
+$F_{\mu\nu}^u=uF_{\mu\nu}u^{-1}$. Its contractions using an
+invariant inner product are gauge invariant.
+The Jacobi identity for the covariant derivatives yields the Bianchi
+identity,
+\begin{equation}
+ D_\lambda F_{\mu\nu}+D_\mu F_{\nu\lambda}
+                       +D_\nu F_{\lambda\mu}=0 .
+ \label{ym:cb-Bianchi}
+\end{equation}
+Indeed the nested commutator
+$[D_\lambda,[D_\mu,D_\nu]]$ is multiplication by
+$D_\lambda F_{\mu\nu}$.
+This is a geometric identity, valid independently of the equations of
+motion.
+
+\paragraph{Parallel transport and the lattice convention.}
+Along a path $x(s)$ a section is parallel if
+$d\psi/ds+A_\mu(x(s))\dot x^\mu(s)\psi=0$.
+Let $V(s)$ be the transporter from the initial to the current fiber,
+with $V(0)=I$, and $U(s)=V(s)^{-1}$. Then
+\[
+ \frac{dV}{ds}=-A_\mu\dot x^\mu V,
+ \qquad \frac{dU}{ds}=U A_\mu\dot x^\mu.
+\]
+In the lattice convention of \eqref{ym:link-gauge}, the ordered link
+matrix $U_{xy}$ transports a vector from $y$ back to $x$.
+Under a change of frames $U_{xy}^u=u(x)U_{xy}u(y)^{-1}$.
+Multiplying $U$'s along an oriented path telescopes the intermediate
+frame changes. The trace of the resulting matrix for a closed path is
+a gauge-invariant function of the connection.
+The short-link approximation $U_{x,x+ae_\mu}=I+aA_\mu(x)+O(a^2)$
+is consistent with the plaquette expansion
+\eqref{ym:plaquette-expansion}.
+The Wilson loop as a quantum observable will be defined at a regulator
+by this holonomy. Its continuum definition can require its own
+renormalization, in particular for loops with corners.
+
+\subsection{Action, field equations, and a classical stress tensor}
+
+In the mostly-plus metric of Eq.~\eqref{qft:metric} take
+\begin{equation}
+ S_M[A]=-\frac{1}{4g_0^2}
+    \int d^4x\,
+       \langle F_{\mu\nu},F^{\mu\nu}\rangle_{\mathfrak g},
+ \qquad
+ F^{\mu\nu}=\eta^{\mu\alpha}\eta^{\nu\gamma}F_{\alpha\gamma}.
+ \label{ym:cb-action}
+\end{equation}
+This agrees with the convention $\beta=1/g_0^2$ of the lattice
+Wilson action. For the more usual orthonormal generator convention
+in $SU(N)$, the coupling $g$ satisfies $g^2=2N g_0^2$ as derived
+in Eq.~\eqref{ym:coupling-dictionary}. In natural units, $A_\mu$
+has engineering dimension one in powers of energy, $F_{\mu\nu}$
+has dimension two, and $g_0$ is dimensionless.
+
+Under a compactly supported infinitesimal variation $\delta A$,
+the curvature variation is
+\[
+ \delta F_{\mu\nu}=D_\mu\delta A_\nu-D_\nu\delta A_\mu .
+\]
+To integrate this expression by parts, use invariance of the
+Lie-algebra inner product,
+$\langle[A_\mu,X],Y\rangle
+  =-\langle X,[A_\mu,Y]\rangle$.
+In particular
+\[
+ \frac{\partial}{\partial x^\mu}\langle X,Y\rangle
+ =\langle D_\mu X,Y\rangle+\langle X,D_\mu Y\rangle .
+\]
+Antisymmetry of $F$ and these identities give the variation
+\begin{align}
+ \delta S_M
+ &=-\frac1{2g_0^2}\int
+      \langle F^{\mu\nu},\delta F_{\mu\nu}\rangle\,d^4x
+   \notag\\
+ &=-\frac1{g_0^2}\int
+      \langle F^{\mu\nu},D_\mu\delta A_\nu\rangle\,d^4x
+   \notag\\
+ &=\frac1{g_0^2}\int
+      \langle D_\mu F^{\mu\nu},\delta A_\nu\rangle\,d^4x .
+ \label{ym:cb-variation}
+\end{align}
+Thus the source-free classical Yang--Mills equation is
+\begin{equation}
+ D_\mu F^{\mu\nu}=0 .
+ \label{ym:cb-eom}
+\end{equation}
+The same local calculation gives this equation when the action is
+written as an invariant form on a bundle.
+
+Variation with respect to the space-time metric gives the
+gauge-invariant symmetric stress tensor
+\begin{equation}
+ T_{\mu\nu}^{\rm cl}
+ =\frac1{g_0^2}\left(\langle F_{\mu\lambda},
+                                      F_\nu{}^\lambda\rangle
+ -\frac14\eta_{\mu\nu}
+               \langle F_{\rho\sigma},F^{\rho\sigma}\rangle\right).
+ \label{ym:cb-classical-stress}
+\end{equation}
+For example, by the Bianchi identity,
+\begin{align*}
+ \langle F^{\mu\lambda},D_\mu F_{\nu\lambda}\rangle
+ &=-\langle F^{\mu\lambda},D_\nu F_{\lambda\mu}\rangle
+   -\langle F^{\mu\lambda},D_\lambda F_{\mu\nu}\rangle\\
+ &=\tfrac12\frac{\partial}{\partial x^\nu}
+   \langle F_{\rho\sigma},F^{\rho\sigma}\rangle
+   -\langle F^{\mu\lambda},D_\mu F_{\nu\lambda}\rangle.
+\end{align*}
+Hence differentiating the stress tensor and applying
+Eq.~\eqref{ym:cb-eom} yields $\partial^\mu T_{\mu\nu}^{\rm cl}=0$.
+Its trace vanishes in four dimensions because the two contractions
+in Eq.~\eqref{ym:cb-classical-stress} cancel algebraically.
+In the quantum theory the stress tensor must be defined as a renormalized
+operator-valued distribution. Its trace may acquire the scale anomaly
+associated with the beta function. The later stress-tensor route
+to the mass gap uses a genuine translation charge and an energy-compressed
+field estimate. Classical conservation and the perturbative trace anomaly
+by themselves provide no such estimate.
+
+\subsection{Canonical fields and the Gauss constraint}
+
+Define the electric and magnetic fields in this convention by
+\[
+ \mathcal E_i=F_{0i},\qquad
+ \mathcal B_i=\tfrac12\epsilon_{ijk}F_{jk}.
+\]
+In the mostly-plus metric,
+$\langle F_{\mu\nu},F^{\mu\nu}\rangle
+  =2\sum_i(\|\mathcal B_i\|^2-\|\mathcal E_i\|^2)$.
+By Eq.~\eqref{ym:cb-curvature},
+$\mathcal E_i=\frac{\partial A_i}{\partial t}-D_i A_0$.
+The Lagrangian density and canonical momentum are
+\[
+ \mathcal L_M=\frac1{2g_0^2}
+        \sum_i(\|\mathcal E_i\|^2-\|\mathcal B_i\|^2),
+ \qquad \Pi_i=\mathcal E_i/g_0^2 ,
+\]
+where $\Pi_i$ is defined using the inner product to identify momentum
+with a Lie-algebra-valued field. There is no $\partial A_0/\partial t$
+in $\mathcal L_M$. The equation for $A_0$ therefore imposes a constraint
+on initial data. Using the $\nu=0$ component of
+Eq.~\eqref{ym:cb-eom} gives
+\begin{equation}
+ \mathcal G(x):=\sum_{i=1}^3D_i\Pi_i(x)=0 .
+ \label{ym:cb-gauss}
+\end{equation}
+The Legendre transformation makes the role of $A_0$ explicit:
+\begin{align}
+ H[A,\Pi,A_0]
+ &=\int d^3x\left(\sum_i\left\langle\Pi_i,
+                    \frac{\partial A_i}{\partial t}\right\rangle
+                  -\mathcal L_M\right)\notag\\
+ &=\int d^3x\left(
+     \frac{g_0^2}{2}\sum_i\|\Pi_i\|^2
+    +\frac1{2g_0^2}\sum_i\|\mathcal B_i\|^2
+    -\langle A_0,\mathcal G\rangle\right).
+ \label{ym:cb-H}
+\end{align}
+The integration by parts assumes vanishing boundary terms, as on a
+periodic spatial torus. On the Gauss constraint surface the Hamiltonian
+is the sum of two nonnegative terms, and equals the space integral of
+$T_{00}^{\rm cl}$. The component $A_0$ is a Lagrange multiplier.
+
+To see why this constraint is related to local gauge invariance,
+let $\xi(x)\in\mathfrak g$ have compact support. The infinitesimal form
+of \eqref{ym:cb-A-gauge} for $u=e^{s\xi}$ is
+$\delta_\xi A_i=-D_i\xi$. The adjoint transformation of $\Pi_i$ is
+$\delta_\xi\Pi_i=[\xi,\Pi_i]$.
+With the canonical Poisson bracket, smear the constraint as
+\[
+ G[\xi]=\int d^3x\,\langle\xi,\mathcal G\rangle
+       =-\int d^3x\sum_i\langle D_i\xi,\Pi_i\rangle .
+\]
+The derivative with respect to momentum gives
+$\{A_i,G[\xi]\}=-D_i\xi$.
+Varying $A_i$ in the first expression gives
+$\delta G[\xi]/\delta A_i=[\Pi_i,\xi]$, hence
+$\{\Pi_i,G[\xi]\}=[\xi,\Pi_i]$.
+Also $\delta_\eta\mathcal G=[\eta,\mathcal G]$ under a gauge
+transformation, so the constraints close,
+$\{G[\xi],G[\eta]\}=G[[\xi,\eta]]$.
+They generate the transformations under which the physical
+configuration is represented by an orbit of the gauge group.
+
+A formal canonical quantization would promote the canonical bracket
+to a commutator and require quantum Gauss constraints on physical states.
+This description immediately raises questions of unbounded operator
+domains, the gauge-invariant inner product, and the very existence
+of a Hamiltonian on such states. These issues can be treated directly
+at a finite lattice regulator.
+
+\paragraph{An exact physical Hilbert space at fixed spatial mesh.}
+Let $E_s$ be the set of positively oriented spatial links of a
+finite lattice and $V_s$ its vertex set. On
+$\mathcal H_s=L^2(G^{E_s},d\mu_H^{\otimes E_s})$,
+where $d\mu_H$ is probability Haar measure, define the operator
+\[
+ (\mathsf P\Psi)(U)
+ =\int_{G^{V_s}}\Psi(U^u)
+                 \prod_{x\in V_s}d\mu_H(u_x).
+\]
+Here $U^u_{xy}=u_xU_{xy}u_y^{-1}$.
+Integration over $u$ produces a gauge-invariant function.
+Haar invariance implies $\mathsf P^2=\mathsf P$. Changing variables
+$U\mapsto U^u$ in the Hilbert space inner product and then replacing
+$u$ by $u^{-1}$ proves $\mathsf P^*=\mathsf P$.
+Thus $\mathcal H_{s,\mathrm{phys}}=\operatorname{Ran}\mathsf P$
+is a closed physical Hilbert space.
+
+For $X\in\mathfrak g$ define the infinitesimal left and right
+multiplications on a link $e$ by
+\begin{align*}
+ (L_e^X\Psi)(U)&=\left.\frac{d}{ds}
+              \Psi(\ldots,e^{sX}U_e,\ldots)\right|_{s=0},\\
+ (R_e^X\Psi)(U)&=\left.\frac{d}{ds}
+              \Psi(\ldots,U_e e^{sX},\ldots)\right|_{s=0}.
+\end{align*}
+Differentiating the action of a gauge transformation at a single
+vertex $x$ gives the lattice Gauss relation
+\begin{equation}
+ \left(\sum_{e\,\mathrm{out\ of}\,x}L_e^X-
+       \sum_{e\,\mathrm{into}\,x}R_e^X\right)\Psi=0
+ \label{ym:cb-lattice-gauss}
+\end{equation}
+for smooth gauge-invariant $\Psi$. Conversely, vanishing of these
+derivatives at all vertices and all $X$ implies invariance under the
+identity component of the local gauge group. The group average gives
+the full constraint also for disconnected groups.
+
+Equation~\eqref{ym:cb-lattice-gauss} explains the intertwiner tensors
+in Section~\ref{ym:tn-progress-conditional-angle}.
+Each edge belongs to representations at its two endpoints.
+Projecting the tensor product of these representations to its invariant
+part is the group integral at the vertex. In the trivalent $SU(2)$
+case one couples the first two spins to the third, and then to total
+spin zero. The invariant subspace has dimension one when their
+three twice-spin labels satisfy the triangle and parity conditions,
+and dimension zero otherwise. In a larger graph, every shared edge
+must satisfy both vertex constraints with a common representation
+index. A local invariant subspace of one patch need not supply a
+complete invariant basis of a union of patches.
+
+\paragraph{The continuous-time spatial-lattice Hamiltonian.}
+Choose an orthonormal basis $X_A$ of $\mathfrak g$ for the inner product
+\eqref{ym:inner}. Write $-\Delta_{G,e}=-\sum_A(L_e^{X_A})^2$
+for the positive electric Casimir acting on link $e$. A Hamiltonian
+regularization of the classical expression \eqref{ym:cb-H}
+at spatial lattice spacing $a$ is
+\begin{equation}
+ H_a=\frac{g_0^2}{2a}\sum_{e\in E_s}(-\Delta_{G,e})
+ +\frac{1}{a g_0^2}\sum_{p\,\mathrm{spatial}}
+   \left(1-\frac1m\operatorname{Re}\operatorname{tr}U_p\right).
+ \label{ym:cb-rotor-H}
+\end{equation}
+The normalization follows by approximating the canonical coordinate
+on a link by $aA_i(x)$. The conjugate link momentum has size $a^2\Pi_i(x)$
+since the canonical pairing on a spatial cell is
+$a^3\langle\Pi_i,\delta A_i\rangle$.
+For the second term, Eq.~\eqref{ym:plaquette-energy} and the spatial
+Riemann sum give $\frac{1}{2g_0^2}\int\sum_i\|\mathcal B_i\|^2d^3x$.
+At fixed lattice geometry, $-\Delta_{G,e}$ is self-adjoint with compact
+resolvent on Haar space. Its finite-edge sum has that property too.
+The magnetic multiplication is bounded and real at fixed geometry
+and commutes with the gauge projector, so \eqref{ym:cb-rotor-H}
+defines a self-adjoint gauge-invariant Hamiltonian on the kinetic domain.
+
+One way to relate this rotor description to a Euclidean path integral is
+to put $H_a=H_E+H_B$, where $H_E$ and $H_B$ are the two terms of
+Eq.~\eqref{ym:cb-rotor-H}. Define the symmetric short-time transfer
+\[
+ T_{\delta}=\mathsf P e^{-\delta H_B/2}
+             e^{-\delta H_E}e^{-\delta H_B/2}\mathsf P .
+\]
+It is nonnegative as an operator. The kernel of the electric factor
+is a product of heat kernels on $G$ for the link rotations. On the physical
+subspace, the product limit
+$T_{t/n}^{\,n}\to e^{-tH_a}$ is strong by the Trotter product formula.
+This is a fixed-spatial-mesh limit and provides a regulator version
+of the canonical Hamiltonian using continuous Euclidean time.
+The ordinary Wilson kernel has instead a temporal link weight proportional
+to $e^{\beta_t\operatorname{Re}\operatorname{tr}U/m}$. Its electric
+eigenvalues and their Bessel ratios for $SU(2)$ are given in
+Section~\ref{ym:tn-progress-su2}. With large $\beta_t$ at fixed spin
+$n/2$, the Bessel ratio satisfies
+\[
+ -\log\frac{I_{n+1}(\beta_t)}{I_1(\beta_t)}
+ =\frac{n(n+2)}{2\beta_t}+O(\beta_t^{-2}).
+\]
+This is the heat-kernel scaling on the unit $S^3$.
+The asymptotic follows by expanding the two modified Bessel functions
+to first order,
+$I_\nu(b)=\frac{e^b}{\sqrt{2\pi b}}
+[1-(4\nu^2-1)/(8b)+O(b^{-2})]$.
+For a spatial mesh $a$ and a time spacing $a_t$, the temporal
+plaquette area is $aa_t$ and the spatial plaquette area is $a^2$.
+The four-dimensional cell volume is $a^3a_t$. Matching the classical
+coefficients of $F_{0i}^2$ and $F_{ij}^2$ as in
+Eq.~\eqref{ym:plaquette-energy} therefore gives
+\[
+ \beta_t\frac{a_t}{a}=\frac1{g_0^2},
+ \qquad
+ \beta_s\frac{a}{a_t}=\frac1{g_0^2}.
+\]
+At fixed $a$, taking $a_t\downarrow0$ along these relations,
+the electric energies for each fixed spin on a link have limit
+\[
+ -\frac1{a_t}\log\frac{I_{n+1}(\beta_t)}{I_1(\beta_t)}
+       \longrightarrow\frac{g_0^2}{2a}n(n+2).
+\]
+This agrees with Eq.~\eqref{ym:cb-rotor-H}, whose unit-sphere
+electric Laplacian has eigenvalue $n(n+2)$. In an isotropic
+Euclidean lattice with $a_t=a$ both couplings reduce to
+$1/g_0^2$. These are distinct paths in the anisotropic coupling
+plane. A limit involving growing spatial size and all energies
+requires uniform estimates on the full operator.
+
+\subsection{The Euclidean and gauge-fixed quantum descriptions}
+\label{ym:sec:cb-quantization}
+
+Wick rotation of the action \eqref{ym:cb-action} formally substitutes
+$t=-i\tau$. The one-form $A_0^Mdt$ continues to $A_\tau^E d\tau$,
+so $A_0^M=iA_\tau^E$ and $F_{0i}^M=iF_{\tau i}^E$ after
+continuation. The resulting equality of the two exponentials is
+\[
+ e^{iS_M}\longrightarrow e^{-S_E},\qquad
+ S_E=\frac1{4g_0^2}\int d^4x\sum_{\mu,\nu}
+                             \|F_{\mu\nu}\|^2.
+\]
+Indeed, using $dt=-i\,d\tau$, the analytically continued
+Minkowski Lagrangian is $-\mathcal L_E$.
+The action $S_E$ is nonnegative for real Euclidean connections.
+It suggests a probability measure weighted by $e^{-S_E}$
+and gauge-invariant Euclidean correlation functions. The corresponding
+construction is literal at a finite Wilson lattice
+(Section~\ref{ym:sec:wilson-measure}), where one integrates over
+a finite product of compact groups.
+A continuum version must be constructed by justified limits of
+regularized fields and their correlations.
+
+\paragraph{Perturbation theory.}
+The covariant gauge-fixed approach in textbook QFT is a way to organize
+expansions about the trivial connection. Let
+$\Gamma(A)=\partial^\mu A_\mu$ be a gauge condition. Under an
+infinitesimal gauge transformation Eq.~\eqref{ym:cb-A-gauge} gives
+$\delta_\xi\Gamma(A)=-\partial^\mu D_\mu\xi$. This is the linear
+operator in the Faddeev--Popov determinant. In a region where the
+gauge condition intersects each relevant orbit once with nondegenerate
+Jacobian, integrating over the gauge orbit formally produces this
+determinant. In the perturbative construction Grassmann-valued
+ghost fields give an integral representation of the determinant.
+The condition of a single intersection is a separate geometric
+hypothesis on a gauge-fixing chart. The formal determinant expansion
+around the trivial connection supplies a perturbative prescription.
+
+The free transverse and longitudinal Euclidean gauge propagators
+illustrate its scope. At quadratic order in the field add the covariant
+gauge-fixing density
+$\|\partial^\mu A_\mu\|^2/(2g_0^2\xi_g)$ for $\xi_g>0$.
+For $p\ne0$ define
+\[
+ (P_L)_{\mu\nu}=p_\mu p_\nu/p^2,qquad P_T=I-P_L .
+\]
+The quadratic action from $F=dA$ has Fourier kernel
+$p^2P_T/g_0^2$, while the gauge-fixing term has kernel
+$p^2P_L/(g_0^2\xi_g)$. Using $P_TP_L=0$ and
+$P_T^2=P_T$, $P_L^2=P_L$, the free covariance on each orthonormal
+Lie-algebra component is
+\begin{equation}
+ \mathcal G_{\mu\nu}(p)
+ =\frac{g_0^2}{p^2}\big(P_T+\xi_g P_L\big)_{\mu\nu}
+ =\frac{g_0^2}{p^2}\left(\delta_{\mu\nu}
+                -(1-\xi_g)\frac{p_\mu p_\nu}{p^2}\right).
+ \label{ym:cb-gluon-prop}
+\end{equation}
+The $1/p^2$ transverse factor is associated with the massless
+free-field expansion. It is a covariance of gauge-dependent
+components. A positive spectral measure governing the reconstructed
+physical gauge-invariant Hamiltonian must instead be obtained from
+physical observables and the physical inner product. Even a
+nonperturbative fit to a gauge-fixed gluon propagator would require
+a theorem relating that observable to the physical spectrum before
+it could settle the gap.
+
+\paragraph{The gauge-invariant reconstruction.}
+The Wilson formulation gives probability expectations of
+gauge-invariant functions such as traces of closed holonomies.
+Their positive-time algebra is closed under sums and products.
+The corresponding reflection form, with complex conjugation and
+geometric time reflection, must be positive on this algebra.
+For fields carrying time indices the reflection includes the
+appropriate index signs. The ordinary positivity of the Euclidean
+probability measure and the positivity of the reflection form are
+two independent properties. At the finite Wilson lattice,
+reflection positivity and the positive transfer operator have the
+known connection described by L\"uscher and by Osterwalder and
+Seiler \cite{Luscher1977,OsterwalderSeiler1978}.
+The associated Hilbert space and Euclidean-time semigroup in a
+continuum limit require the Osterwalder--Schrader hypotheses
+explained in Section~\ref{qft:sec:euclidean-reconstruction}.
+
+Thus the actual objects of the existence problem are properly
+normalized gauge-invariant correlators with a positive physical
+reconstruction. A suitably large algebra of observables must
+generate the vacuum-sector Hilbert space. The continuum existence
+and spectral estimates must refer to this same reconstruction.
+The discussion of OpenAI's construction in the later
+source map follows that route.
+
+\subsection{Asymptotic freedom and the origin of a physical scale}
+\label{ym:sec:cb-dimensional-transmutation}
+
+At the classical level, scaling all four coordinates and scaling
+$A_\mu$ with dimension one preserves $S_E$ in four dimensions.
+Indeed $F_{\mu\nu}$ has dimension two and $d^4x$ has
+dimension minus four. No mass parameter appears in the pure
+action \eqref{ym:cb-action}.
+The quantum beta function for the usual orthonormal $SU(N)$
+generator normalization supplies the scale dependence of $g$.
+In the convention derived in Eq.~\eqref{ym:beta-function},
+\[
+ \mathfrak b(g):=\mu\frac{dg}{d\mu}
+    =-b_0'g^3+O(g^5),\qquad
+ b_0'=\frac{11N}{48\pi^2}.
+\]
+The negative sign of the leading term means that $g$ becomes
+small toward high momentum scales. The detailed relation between
+this beta function and Wilson's $\beta=2N/g^2$ is
+Eq.~\eqref{ym:scaling-law}; the two-loop refinement follows that
+discussion in Section~\ref{ym:sec:lattice}.
+
+Suppose there is a physical mass scale $M$ in the theory with
+no other dimensionful parameter. At fixed renormalization scale
+$\mu$, dimensional analysis gives $M(\mu,g)=\mu f(g)$.
+Renormalization-scale invariance of this physical quantity
+requires
+\[
+ \left(\mu\frac{\partial}{\partial\mu}
+       +\mathfrak b(g)\frac{\partial}{\partial g}\right)M=0 .
+\]
+Substitution gives
+$f(g)+\mathfrak b(g)f'(g)=0$. On a domain where $M>0$ its
+nonzero solutions satisfy
+\begin{equation}
+ \frac{d\log f}{dg}=-\frac1{\mathfrak b(g)},\qquad
+ M=C\mu\exp\left(-\int^g\frac{du}{\mathfrak b(u)}\right).
+ \label{ym:cb-RG-scale}
+\end{equation}
+The additive constant in the antiderivative is absorbed in
+the dimensionless constant $C$.
+Using just the leading term produces
+\[
+ \Lambda_{\rm 1-loop}=\mu\exp\left(-\frac1{2b'_0g^2(\mu)}\right).
+\]
+This function is invariant under the one-loop running exactly:
+differentiating its logarithm gives
+$1+\frac1{b'_0g^3}\mathfrak b(g)=0$ at that order.
+The generation of this invariant scale from a running
+dimensionless coupling is dimensional transmutation.
+A nonzero mass of order $\Lambda$ is natural from the point of
+view of the renormalization group. The beta function determines
+neither its existence nor the coefficient $C$. The identically
+zero solution of the scale-invariance equation is always
+available. The function $\exp(-1/(2b'_0g^2))$ is smaller than
+every positive power of $g$ as $g\downarrow0$. Thus its
+ordinary perturbative power series about the free theory
+cannot by itself recover a nonzero spectral mass of this form.
+Control at the strong infrared scale, where the expansion in
+small running $g$ ceases to be uniform, is a separate
+nonperturbative problem.
+
+\paragraph{What the tuning means for a lattice gap.}
+At spacing $a$ and temporal extent $n$ in lattice units,
+physical Euclidean time is $an$. If $T_a$ is the transfer
+operator normalized by its largest eigenvalue, the physical
+time-return operator is $T_a^{\lfloor t/a\rfloor}$ for an
+appropriate choice of slice observables. A fixed lattice
+energy gap $m_{\rm lat}(a)=-\log(\lambda_1/\lambda_0)$
+corresponds to $m_{\rm lat}(a)/a$ in physical units.
+A lower bound $m_{\rm lat}(a)\ge a m_*$ with a uniform
+$m_*>0$ is the kind of scale-dependent estimate sought along
+the tuned continuum sequence. It must also be compatible with
+the spatial-volume limit and the normalization of the
+observables. Section~\ref{ym:sec:lattice} gives the precise
+form of the short-side doubling criterion that would address
+these questions. A strong-coupling estimate at fixed small
+Wilson $\beta$ and a weak-coupling expansion at large
+$\beta$ pertain to different portions of this running
+sequence.
+
+\subsection{Which correlation functions can establish a mass gap?}
+\label{ym:sec:cb-correlation-gap}
+
+For the remainder of this chapter suppose that a positive
+vacuum-sector continuum theory has been constructed.
+Let $H\ge0$ be its Hamiltonian with normalized vacuum $\Omega$,
+and let $P_0=E_H(\{0\})$ be the spectral projection onto
+zero energy. In a sector with a unique vacuum,
+$P_0=|\Omega\rangle\langle\Omega|$.
+More generally, positive-energy exclusion and uniqueness of
+the invariant vacuum must be considered separately.
+
+The relation between the Lorentz spectrum and the rest mass is
+particularly transparent here. If a nonzero joint spectral
+point is timelike with momentum $p$ in the forward cone,
+the boost to its rest frame has energy $\sqrt{-p^2}$ in the
+metric \eqref{qft:metric}. Lorentz covariance of the joint
+energy-momentum spectral measure then implies that a Hamiltonian
+gap $\Delta>0$ rules out timelike invariant masses below $\Delta$.
+A nonzero null spectral point can be boosted to arbitrarily small
+positive energy, so it is excluded as well.
+An isolated one-particle mass and a continuum spectral threshold
+are both covered by this spectral statement.
+
+\paragraph{A useful observable can miss the lowest states.}
+For an observable $O$ whose vacuum vector is defined, put
+$\psi=(1-P_0)O\Omega$. The reflected Euclidean autocorrelation
+in this vector is
+\begin{equation}
+ C_\psi(t)=\langle\psi,e^{-tH}\psi\rangle
+  =\int_{(0,\infty)}e^{-tE}\,d\nu_\psi(E),\qquad
+ \nu_\psi(B)=\|E_H(B)\psi\|^2 .
+ \label{ym:cb-positive-return}
+\end{equation}
+The measure is positive. If $\psi\ne0$, setting
+$E_\psi=\inf\operatorname{supp}\nu_\psi$ gives
+\begin{equation}
+ -\lim_{t\to\infty}\frac1t\log C_\psi(t)=E_\psi .
+ \label{ym:cb-observable-edge}
+\end{equation}
+For each $\epsilon>0$ the mass
+$\nu_\psi([E_\psi,E_\psi+\epsilon])$ is positive.
+The lower bound obtained by integrating over this interval and
+the upper bound obtained using $E\ge E_\psi$ give
+\[
+ \nu_\psi([E_\psi,E_\psi+\epsilon])e^{-t(E_\psi+\epsilon)}
+ \le C_\psi(t)\le \|\psi\|^2e^{-tE_\psi}.
+\]
+Taking logarithms and then $t\to\infty$, followed by
+$\epsilon\downarrow0$, proves Eq.~\eqref{ym:cb-observable-edge}.
+This includes a continuous spectral edge without assuming any
+isolated particle pole.
+
+One way to estimate this decay in computations is an effective
+mass. For $t>0$ define a probability measure
+$d\nu_t=e^{-tE}d\nu_\psi/C_\psi(t)$ and
+$m_{\mathrm{eff}}(t)=-\frac{d}{dt}\log C_\psi(t)$.
+Differentiation under the integral is valid for $t>0$ because
+$E^k e^{-tE}$ is bounded for every fixed $k$ and positive $t$.
+It gives
+\begin{align}
+ m_{\mathrm{eff}}(t)&=\int E\,d\nu_t(E),\notag\\
+ \frac{dm_{\mathrm{eff}}}{dt}
+ &=-\left[\int E^2\,d\nu_t(E)
+               -\left(\int E\,d\nu_t(E)\right)^2\right]\le0 .
+ \label{ym:cb-effective-mass}
+\end{align}
+The effective mass is at least $E_\psi$, decreases monotonically,
+and tends to $E_\psi$. For the last assertion, the limit exists
+by monotonicity and the lower bound, and the logarithmic
+asymptotic \eqref{ym:cb-observable-edge} identifies it by
+integrating the derivative of $\log C_\psi(t)$.
+At a temporal step $\delta>0$, the discrete version
+$-\delta^{-1}\log[C_\psi(t+\delta)/C_\psi(t)]$ is the average
+of $m_{\mathrm{eff}}(s)$ over $[t,t+\delta]$ and has the same
+lower bound. Finite periodic-time measurements have additional
+thermal terms, and require the appropriate analysis of the
+same period before using these vacuum identities.
+
+The actual spectral threshold in the nonvacuum sector satisfies
+\[
+ \inf\operatorname{spec}(H|_{(1-P_0)\mathcal H})
+      \le E_\psi\le m_{\mathrm{eff}}(t).
+\]
+This direction of the inequality matters. A positive glueball
+effective mass can certify decay for a specific observable
+under the relevant assumptions, but it gives no lower bound
+on the entire excitation spectrum. For a simple spectral
+example, consider the orthogonal direct sum of a vacuum,
+an eigenvector of energy $1$, and $L^2((0,1/2))$ with
+Hamiltonian multiplication by $E$. An observable creating
+only the eigenvector has exactly exponential return $e^{-t}$,
+while the Hamiltonian has spectrum accumulating at zero.
+The example concerns the logic of spectral tests, with no
+Yang--Mills dynamics assumed.
+
+The useful converse requires a determining family of vectors.
+Suppose every member of a dense span of nonvacuum vectors
+has a bound $C_\psi(t)\le C(\psi)e^{-\Delta t}$ for a common
+$\Delta>0$ and all sufficiently large $t$.
+For $0<d<\Delta$, positivity in \eqref{ym:cb-positive-return}
+then implies
+\[
+ \|E_H((0,d])\psi\|^2
+ \le C(\psi)e^{-t(\Delta-d)}\xrightarrow[t\to\infty]{}0 .
+\]
+A bounded spectral projection that vanishes on a dense subspace
+vanishes identically. Taking $d\uparrow\Delta$ proves the exclusion
+of $(0,\Delta)$. This recovers the gap equivalence of
+Proposition~\ref{ym:prop:gap-decay} and shows the importance of the
+common exponent even when the prefactors depend on the observables.
+
+\paragraph{Confinement and static-source energies.}
+A rectangular Wilson loop of spatial length $R$ and Euclidean
+time length $T$ probes the energy of static external charges.
+In a transfer representation of this probe where reflection positivity
+holds, a straight spatial transporter prepares a vector in a
+Hilbert space with a prescribed pair of external sources.
+The Gauss constraint in that space carries those source charges.
+Time propagation of the vector has a positive spectral expansion
+of the schematic form
+\[
+ \langle W(R,T)\rangle
+ =\int e^{-T E}\,d\nu_R^{\rm source}(E),
+\]
+with energies measured after the vacuum normalization.
+Under the stated spectral assumptions, the large-$T$ decay
+determines the bottom of the source-energy support, by the
+argument for Eq.~\eqref{ym:cb-observable-edge}.
+After the appropriate static-source self-energy subtraction,
+an area law proportional to $e^{-\sigma RT}$ is related to
+linear growth with $R$ of this potential. The interpretation
+requires specified loop representations, normalizations, and
+orders of limits. To use it for a mass-gap proof one would
+need a theorem connecting those source-sector energies to
+the spectral exclusion for all gauge-invariant vacuum-sector
+states, including sectors that a chosen Wilson loop never probes.
+The finite-torus treatment of flux and twists in
+Section~\ref{ym:sec:finite-guide} develops the corresponding
+global-sector diagnostics. Their spectral roles differ from
+the full thermal trace or a dense family of positive vacuum
+autocorrelations.
+
+The subsequent lattice and tensor-network sections target
+estimates on the complete spectrum. They exploit compact-group
+integration, gauge projection, reflection positivity,
+conditional expectation and exact finite transfer identities.
+These estimates must ultimately yield a common positive
+physical decay rate for determining observables under the
+continuum and infinite-volume returns, rather than merely
+a spectrum measured in a few accessible channels.

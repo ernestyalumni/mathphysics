@@ -1,0 +1,2436 @@
+\section{From the regulated transfer to a continuum infrared theorem}
+\label{ym:sec:infrared-bridges}
+
+The construction of a quantum field and the lower edge of its
+translation spectrum are different mathematical problems. This section
+develops the infrared inequalities used in the current research, with
+their hypotheses stated at the lattice regulator and at the intended
+limit. It assumes the gauge and reconstruction background in
+Sections~\ref{qft:sec:wightman-axioms},
+\ref{qft:sec:euclidean-reconstruction} and~\ref{ym:sec:lattice}.
+The examples use \(SU(2)\), the simplest non-Abelian compact simple
+group with simple Lie algebra. A result for this group alone would leave the general group
+requirement in \cite{JaffeWitten2006} to be addressed.
+
+\subsection{Which limit has to retain a spectral gap?}
+\label{ym:bridge-limits}
+
+Write \(a\) for lattice spacing, \(L_s\) for the number of sites
+in a spatial direction, and \(P\) for the physical time period.
+A spatial length is \(\ell=aL_s\). If \(T_a\) is the one-step
+positive transfer at the chosen bare coupling, with leading
+eigenvalue \(\lambda_0\), set
+\[
+ K_a=T_a/\lambda_0,\qquad
+ H_{a,\ell}=-a^{-1}\log K_a.
+\]
+The logarithm is taken on the positive spectral subspace; a zero
+transfer eigenvalue corresponds to infinite energy for this purpose.
+If the leading eigenvalue is simple, the finite spatial gap is
+\[
+ m_{a,\ell}=-a^{-1}\log(\lambda_1/\lambda_0).
+\]
+An estimate with \(\lambda_1/\lambda_0\le r<1\) at one fixed bare
+coupling establishes a lattice energy scale. On a running sequence
+of couplings the accumulated transfer ratio at a fixed physical
+duration \(h\) is the relevant quantity:
+\[
+ \left(\frac{\lambda_1}{\lambda_0}\right)^{\lfloor h/a\rfloor}
+ \le e^{-\Delta h+o(1)}
+ \quad\Longrightarrow\quad
+ \liminf_{a\to0}m_{a,\ell}\ge\Delta.
+\]
+A bound that only survives at fixed \(L_s\) tests a shrinking
+physical box. A bound at fixed \(a\) tests a theory with a fixed
+ultraviolet regulator. Both are useful calibrations.
+
+The Hamiltonian in the continuum is reconstructed on a Hilbert
+space from the limiting Schwinger functions. To transfer a gap
+estimate one needs control for a determining set of smeared local
+words, including possible limiting vacuum components. Let \(\Omega\)
+be the selected phase vacuum, \(A\) a local word and
+\(v=(A-\langle A\rangle)\Omega\). If \(H\) generates positive
+time evolution, then
+\begin{equation}\label{ym:bridge-laplace}
+ C_v(t)=\langle v,e^{-tH}v\rangle
+       =\int_{[0,\infty)}e^{-tE}\,d\mu_v(E).
+\end{equation}
+Suppose \(C_v(t)\le C_v(0)e^{-\Delta t}\) for every element of
+a dense centered test domain and all \(t\ge0\). For any
+\(0<E_0<\Delta\),
+\[
+ e^{-tE_0}\mu_v([0,E_0])
+ \le C_v(t)\le C_v(0)e^{-t\Delta}.
+\]
+Letting \(t\to\infty\) gives \(\mu_v([0,E_0])=0\).
+The spectral projection onto \([0,E_0]\) is a bounded operator, so
+vanishing on a dense centered set makes it vanish on the orthogonal
+complement of the vacuum. This proves the claimed gap on that sector.
+Conversely, spectral exclusion, including uniqueness of the
+zero-energy vacuum on the sector, gives the exponential bound directly
+from \eqref{ym:bridge-laplace}. A time difference
+\((1-e^{-hH})v\) kills the entire zero-energy subspace. Controlling
+only such differences can exclude small positive energy while leaving
+vacuum multiplicity to be proved.
+
+The order of the limiting operations matters. One first removes a
+microscopic cutoff at the prescribed physical geometry and coupling
+trajectory, then takes the indicated large-volume or period return,
+and only then makes a separated-time or physical-scale conclusion on
+the reconstructed determining domain. The November construction has a
+specified family of such returns. Remapping the physical geometry or
+using independently tuned couplings in the middle of a comparison
+requires an additional comparison theorem. The lattice proof route
+must supply bounds in the same family.
+
+\subsection{The short-side trace route and its numerical witnesses}
+\label{ym:bridge-seed-review}
+
+For positive eigenvalues normalize by the vacuum and define
+\[
+ s_p=\sum_{j>0}(\lambda_j/\lambda_0)^p.
+\]
+Use one spatial geometry, one coupling and periods \(p,2p\).
+For \(Z_p=\operatorname{Tr}T^p\) the doubling cost is exactly
+\begin{align}
+ \kappa_p
+ &=2\log Z_p-\log Z_{2p}\notag\\
+ &=2\log(1+s_p)-\log(1+s_{2p}).
+ \label{ym:bridge-seed-cost}
+\end{align}
+Since \(0\le s_{2p}\le s_p\) and \(s_{2p}\le s_p^2\),
+\[
+ \kappa_p\ge\log(1+s_p),\qquad
+ e^{-\kappa_p}=\frac{1+s_{2p}}{(1+s_p)^2}.
+\]
+The proof in Section~\ref{ym:sec:lattice} develops the doubling
+recurrence with transverse geometry changed on a sequence of boxes.
+It requires a sufficiently small seed at a fixed physical scale,
+then uniform control of the coupling, limit and observables. A
+finite lower bound on \(\kappa_p\) can rule out a proposed seed;
+a finite upper bound at an untuned coupling addresses a different
+part of the chain.
+
+Here is the direction of a spectral witness. If \(x_j\) label distinct verified excited states, counted with their
+multiplicities, and one has lower bounds on their normalized transfer eigenvalues
+\(x_j\ge\underline x_j\ge0\) for verified levels, then
+\[
+ s_p\ge\sum_{j\ \mathrm{verified}}\underline x_j^p.
+\]
+By contrast, an upper bound on all \(s_p\) needs every remaining
+state, or a tail bound. For a seed assumption \(\kappa_p\le d\)
+one can first deduce an upper bound on \(s_p\) from
+\eqref{ym:bridge-seed-cost}; a verified lower witness exceeding it
+is a contradiction. This is why counting distinct states, accounting
+for degeneracies and retaining the actual thermal images are
+mathematically important. A single exponential fit has to be
+interpreted as a statement about its visible spectral support.
+An empirical correlator interval is an additional assumption of
+a conditional numerical witness. Its simultaneous coverage cannot
+be deduced from the same measurement alone.
+
+For example, for a self-adjoint bounded mark \(O\), a periodic
+correlator has the spectral expression
+\[
+ \frac{\operatorname{Tr}(T^{P-t} O T^t O)}{\operatorname{Tr}T^P}
+ =\frac{\sum_{i,j}r_i^{P-t}r_j^t |O_{ij}|^2}
+        {\sum_i r_i^P},\quad r_i=\lambda_i/\lambda_0,
+\]
+when the period and times here are measured in lattice steps.
+Terms with \(i=0\) or \(j=0\) are the forward and backward
+vacuum transitions. Terms with both energies excited are thermal
+nuisance terms, and \(O_{00}\) can produce a constant term. Positivity
+allows conservative comparisons, provided these terms are paid
+for. The seed-witness calculations use bounds on those nuisances
+derived from the assumed small seed. The newer adaptive witness
+also feeds certified energy information back into this bound.
+The status of the six sealed-point controls and their conditional
+empirical event is recorded in the research status (p.~\pageref{ym:sec:status}).
+A finite exclusion tells us where a proposed seed cannot work
+under its hypotheses.
+
+\subsection{Conditional prediction on the original Wilson ring}
+\label{ym:bridge-prediction}
+
+A second route uses the laws of full spatial slices. It retains
+the actual periodic return, even when the period is finite.
+Let \(T_t(x,y)\) denote the positive kernel over \(t\) aligned
+steps on one spatial geometry, with half of the spatial weight
+attached to each end. Integration over a common slice produces
+\[
+ T_{t+s}(x,z)=\int T_t(x,y)T_s(y,z)\,dy
+\]
+in probability product Haar measure. Fix a pin \(B=b\) at
+time zero, a terminal at time \(t\), and an ancestor at
+\(t-j\), where \(0<t-2<t-1<t<p\). These indices and
+period \(p\) are measured in sampled stride units; each
+stride has physical duration \(h\). The conditional
+terminal marginal and joint law of ancestor \(x\) and terminal
+\(y\) have densities
+\begin{align*}
+ \nu_b(y)&=\frac{T_t(b,y)T_{p-t}(y,b)}{T_p(b,b)},\\
+ J_{j,b}(x,y)&=
+ \frac{T_{t-j}(b,x)T_j(x,y)T_{p-t}(y,b)}{T_p(b,b)}.
+\end{align*}
+In particular, putting \(R(y)=T_{p-t}(y,b)\) and
+\(H_j(x)=T_{p-t+j}(x,b)\), the conditional row is
+\[
+ L_{j,b}f(x)=\int f(y)\frac{T_j(x,y)R(y)}{H_j(x)}\,dy .
+\]
+The denominator is positive at every finite regulator. Given
+\(b\), the ancestors satisfy the Markov relation
+\(L_{2,b}=C_bL_{1,b}\), where \(C_b\) is conditional
+expectation from the first ancestor to the earlier one.
+Since conditional expectation is an \(L^2\) contraction,
+\(0\le L_{2,b}^*L_{2,b}\le L_{1,b}^*L_{1,b}\le I\).
+
+Integrate the conditional variance of \(f(b,V)\) over the
+true predecessor distribution. The identity
+\[
+ \operatorname{Var}(f\mid\mathcal G)
+ =\mathbb E[|f|^2\mid\mathcal G]
+       -|\mathbb E[f\mid\mathcal G]|^2
+\]
+gives the operator formulation
+\eqref{ym:tn-conditional-M}. There is also a literal integral
+of two independent terminal copies,
+\begin{align}
+ D_j(f)
+ &=\frac1{2Z_p}\int |f(b,y)-f(b,y')|^2
+ R(y)R(y') \notag\\[-2pt]
+ &\quad\times
+ \frac{T_{t-j}(b,x)T_j(x,y)T_j(x,y')}{H_j(x)}
+ \,db\,dx\,dy\,dy'.\label{ym:bridge-replica}
+\end{align}
+Here \(Z_p=\int T_p(b,b)\,db\). The factor one half
+follows by expanding the squared difference of independent
+copies. One inverse predecessor factor remains, since the
+joint pin density cancels the other. These are two different
+conditional predictions on the same full ring and terminal
+marginal.
+
+The proposed criterion is \(D_2(f)\le(1+q)D_1(f)+
+\epsilon\|f\|_\infty^2\), with a fixed \(0<q<1\) and
+defects that vanish on the required returned runs of times.
+An exact stationary reversible-chain control illustrates the
+threshold. If \(K\) is a positive self-adjoint Markov
+contraction in its stationary measure, without extra periodic
+conditioning, then
+\begin{align*}
+ D_j(f)&=\|f\|^2-\|K^jf\|^2,\\
+ D_2-(1+q)D_1
+ &=\langle f,(1-K^2)(K^2-q)f\rangle .
+\end{align*}
+The sign for all functions excludes spectral values
+\(\sqrt q<K<1\). With \(K=e^{-hH}\), this corresponds to
+positive energies below \(-\log q/(2h)\).
+The actual periodic problem requires the pinned kernels
+in \eqref{ym:bridge-replica}; the stationary calculation is
+a calibration of the proposed rate.
+
+\paragraph{A martingale version.}
+Let \(F\) be a future bounded mark and set
+\(M_i=\mathbb E[F\mid B,X_i]\) along the directed arc.
+The Markov property says that these are the conditional means
+with respect to the increasing history, and
+\(d_i=\|M_i-M_{i-1}\|^2\) are orthogonal innovation energies.
+For example, applying the two-step inequality to the common
+terminal test \(M_{i+2}\) gives
+\[
+ D_1=d_{i+2},\qquad D_2=d_{i+1}+d_{i+2},
+ \qquad d_{i+1}\le qd_{i+2}+\epsilon_i .
+\]
+On a run of \(m+n\) inequalities, iterate \(n\) times,
+then sum the first \(m\) inequalities. For \(|F|\le1\),
+\begin{equation}\label{ym:bridge-martingale}
+ \|M_{A+m}-M_A\|^2
+ \le q^n+\frac{m}{1-q}
+                 \max_{0\le i<m+n}\epsilon_{A+i}.
+\end{equation}
+We used \(\sum_i d_i\le1\).
+The native reduction must return these estimates at fixed
+\(m,n\), control the early-pin contribution for time
+differences, and pass to the full determining field domain.
+The square root in the final norm estimate accounts for
+the factor two in the energy threshold above.
+This is a conditional route to exclusion of positive energies;
+it leaves the separate zero-energy multiplicity question.
+
+The latest finite-table reduction keeps both prediction
+errors on one original-period four-slice law, using the
+same terminal observable and the same early pin. Each
+conditional mean squared error is the infimum of an
+ordinary squared loss over bounded predictors.
+Consequently one can compare the signed optimized
+difference before dividing by a conditional density.
+A proposed positive finite-dimensional compression,
+at a long segment of physical length \(L\ge h\) for
+stride \(h\), has error controlled by the omitted
+Hilbert--Schmidt mass and a fractional-power
+short-segment bound. The needed heat cap is at a limiting
+duration strictly below \(2L\), which can be later than a
+single stride. The actual returned signed comparison and
+the heat cap are still unproved. This reduction preserves
+the common endpoint variables in the two costs.
+
+\subsection{Two-ended bridges and the spectral meaning of a conditional angle}
+\label{ym:bridge-two-ended}
+
+There is a related, stronger local conditional test. Pin both outer
+slices of a three-step bridge. With fixed spacings \(a_1,a_2,a_3\)
+in physical units and outer values \(x,y\), the joint law of
+inner variables \(u,v\) is
+\[
+ \lambda_{x,y}(du\,dv)=
+ \frac{T_{a_1}(x,u)T_{a_2}(u,v)T_{a_3}(v,y)}
+ {T_{a_1+a_2+a_3}(x,y)}\,du\,dv,
+\]
+where the kernel time arguments denote the corresponding aligned
+transfer powers. For centered square-integrable functions of the
+two inner variables, define their maximal correlation by
+\[
+ \rho(x,y)=\sup_{f,g}
+ \frac{|\operatorname{Cov}(f(u),g(v))|}
+ {\sqrt{\operatorname{Var}(f)\operatorname{Var}(g)}}.
+\]
+The supremum is over nonconstant square-integrable tests.
+For the weak bounded-test form use a predetermined \(\rho<1/2\)
+and
+\[
+ e(x,y)=\sup_{|f|,|g|\le1}
+ \left(|\operatorname{Cov}_{\lambda_{x,y}}(f,g)|
+   -\rho\sqrt{\operatorname{Var}_{\lambda_{x,y}} f\,
+                    \operatorname{Var}_{\lambda_{x,y}} g}\right)_+ .
+\]
+If the full period is \(P\) and the total bridge duration
+is \(b\), the true outer law is proportional to
+\(T_b(x,y)T_{P-b}(y,x)\).
+The required mean defect is \(\mathbb E_{\rm pins}e(x,y)\to0\)
+as the cutoff is removed at each sufficiently late fixed \(P\).
+Since the supremum precedes the outer average, bounded tests
+may depend on the pins and vary with the regulator. This is
+stronger than checking a fixed predetermined collection.
+The law includes the genuine return arc.
+
+To see the relation with conditional variances for a centered joint test, let \(P_u,P_v\)
+be projections onto centered functions of the two variables
+in the joint \(L^2\) space. Put
+\(L=\|P_u F\|^2+\|P_v F\|^2\). If their angle is bounded by
+\(\rho\), then
+\begin{align*}
+ \|P_u F+P_v F\|^2
+ &\le (1+\rho)L,\\
+ L^2&=|\langle F,P_u F+P_v F\rangle|^2
+ \le (1+\rho)\|F\|^2L,\\
+ \|(I-P_u)F\|^2+\|(I-P_v)F\|^2
+ &\ge(1-\rho)\|F\|^2.
+\end{align*}
+This calculation also explains the sharp centered two-projection
+constant. In the full time-slice heat-bath generator, adjacent
+projection residuals have a possible negative overlap and
+nonadjacent residuals commute. A sufficient short-bridge
+condition uses one common \(0<\rho<1/2\), at a fixed physical
+stride \(h\), with actual sampled spacings tending to
+\(h_P=P/\lfloor P/h\rfloor\) as the cutoff is removed and
+\(h_P\to h\) as \(P\to\infty\). The mean weak defect
+must vanish at every sufficiently late fixed issued period. A weighted heat-flow argument uses the one-dimensional
+comparison recursion, whose characteristic equation is
+\(2\rho\cosh(mh)=1\); the proposed native rate is
+\(m=\operatorname{arcosh}(1/(2\rho))/h\). The full proof also
+requires qualitative persistence control when the cutoff is
+removed. At each fixed late period, a bounded cutoff limsup of the
+normalized trace \(S_a(\tau_N)=\operatorname{Tr}K_a^{\tau_N/a}\) at aligned times
+\(\tau_N\to\tau<4h_P\),
+with \(\tau>0\), is one sufficient proposed input after the
+subsequent refinements. This cap need not be uniform in \(P\); the endpoint requires its own quantifier analysis.
+
+The distinction between mean bounded defect and full maximal
+correlation is important. Discarding exceptional pin or inner
+configurations with vanishing mass can allow bounded tests to
+converge while unbounded likelihood ratios retain large
+Hilbert--Schmidt tails. Recent candidate reductions use products
+of singular values or signed powers of the exact, trimmed
+conditional kernels, with the original marginal normalizers.
+A later result bounds the mean finite-power approximation error
+by \(O_P(\log r/r)\) for integer power \(r\), under a
+fixed-period short heat trace cap at a time below three strides.
+Its claimed power estimate and its required persistence input
+are separate. A further candidate removes the conditional reciprocal
+in a different way. Take two independent short bridges with the
+same outer pins and join the two paths along those pins.
+The expected product of the two bounded-test differences
+minus a multiple of their squared differences is then an
+ordinary six-leg Wilson trace with separate nonnegative pin
+factors. This retains the original spatial slice and
+coupling. Under the specified short heat trace and truncation
+hypotheses, the signed trace is proposed as another finite
+certificate for the conditional angle. The common strict
+angle and the required thermal or persistence input are
+still the open premises; the new six-leg reduction is
+awaiting independent mathematical review. The four-stride endpoint has a
+control in which a trace sampled at times approaching the
+endpoint from above stays bounded while the likelihood comparison
+loses its lower control. Exact endpoint sampling has different
+behavior in that example. This is a reason to keep the strict
+time ranges in the proposed theorems.
+
+A finite gapped two-state transfer family provides an
+important control. Rare outer pins can give an inner
+conditional correlation greater than (1/2) even when
+the unrestricted transfer is gapped. Products of such
+controls can retain this obstruction at arbitrarily
+large strides. The strict two-ended angle is therefore
+a sufficient hypothesis stronger than a gap in general.
+The averaged one-ended variance comparison above is a
+separate target and is now being pursued on its own.
+
+\subsection{Physical block updates and their variance gap}
+\label{ym:bridge-block-variance}
+
+For a measure on lattice configurations, conditional expectation
+given the variables outside a region \(V_i\) is an orthogonal
+projection \(P_i\) in \(L^2\) of that measure. It is self-adjoint,
+idempotent and preserves constants. The operator
+\(Q_i=I-P_i\) is the complementary projection. With an independent
+rate-one heat-bath update in each region, the positive generator is
+\[
+ A=\sum_i Q_i,qquad
+ \mathcal E(u)=\langle u,Au\rangle
+   =\sum_i\|Q_i u\|^2
+   =\sum_i\mathbb E\operatorname{Var}(u\mid V_i^c).
+\]
+Here the last equality is the total variance identity used
+to derive \eqref{ym:bridge-replica}. This generator describes
+conditional resampling, a proof device distinct from the
+Yang--Mills Hamiltonian.
+
+A Poincar\'e inequality is a lower bound
+\[
+ \mathcal E(u)\ge g\operatorname{Var}(u),\qquad g>0.
+\]
+A weak version permits a defect \(\eta\operatorname{osc}(u)^2\)
+on the right of the equivalent upper bound for the variance.
+For a finite positive Gibbs law, ordinary conditional
+expectations provide exact local Dirichlet forms. One can
+derive the consequence for the resampling semigroup: if
+\(u_t=e^{-tA}u\), then
+\[
+ \frac{d}{dt}\operatorname{Var}(u_t)
+ =-2\mathcal E(u_t).
+\]
+When \(\mathcal E(u_t)\ge
+\omega\operatorname{Var}(u_t)-\eta\operatorname{osc}(u)^2\),
+integration yields
+\[
+ \operatorname{Var}(u_t)
+ \le e^{-2\omega t}\operatorname{Var}(u)
+       +\frac{\eta}{\omega}\operatorname{osc}(u)^2.
+\]
+Conditional updates and their Markov semigroup contract
+oscillation. The defect term explains the importance of the
+cutoff dependence: if a renormalized native observable has
+supremum of order \(a^{-D}\), an error multiplying its squared
+oscillation must compensate the divergent factor. The current
+native reductions demand explicit, sufficiently small returned
+defects and a physical propagation estimate to turn this
+auxiliary decay into a time-translation spectral statement.
+
+The block measure used in the multiscale construction is an
+\emph{induced} output law after integrating fine variables and
+auxiliary tags. This law is different from the original
+Wilson ring used in Sections~\ref{ym:bridge-prediction}
+and~\ref{ym:bridge-two-ended}. Local posterior comparison,
+buffered windows and control of observation dependence are
+needed to transfer conditional inequalities between them.
+The recent conditional ultraviolet reduction supplies
+candidate bounds for such comparisons, with their specified
+good-domain and finite-range hypotheses. The residual
+cutoff-uniform physical-scale Poincar\'e coefficient still
+requires a nonperturbative estimate of the induced law.
+
+\paragraph{Why overlapping blocks enter.}
+The fixed-mass Gaussian control makes clear that the
+geometry of a conditional update matters. Consider a scalar
+field on a four-dimensional lattice of spacing \(a\) with
+precision
+\[
+ Q=a^2 L+a^4m^2 I
+\]
+where \(L\) is the nearest-neighbor discrete graph Laplacian
+and \(m\) is fixed. Let \(F\) be an interior three-dimensional
+face of a cell and let \(s\) label its last layer. For a compact
+smooth real test \(\phi\) on this face, set
+\(u_a=\sum_{y\in F}a^3\phi(y)x_{s,y}\).
+The continuum covariance of the smeared face is finite and
+positive for suitable \(\phi\); the short-distance
+\(|y-y'|^{-2}\) singularity is integrable on a three-dimensional
+face. Conditioning on the exterior of the cell changes the
+covariance to the inverse of its Dirichlet precision.
+For a half-space whose exterior is one lattice step from the
+last layer, the massless lattice Dirichlet Green function is
+the whole-space Green function minus its reflected image.
+For points on that layer the difference decays as
+\(O((1+|y-y'|)^{-4})\) in lattice units, by the two-step
+difference of the four-dimensional Green function.
+This is summable over three transverse dimensions. For a
+finite fixed-mass Dirichlet cell, the same upper estimate is
+available by domination of the conditional covariance by the
+massless half-space Green function. Consequently
+\[
+ \mathbb E\operatorname{Var}(u_a\mid\text{exterior})
+ \le C a^4\sum_{y,y'}|\phi(y)\phi(y')|
+                    (1+|y-y'|)^{-4}
+ \le C_\phi a.
+\]
+Clipping and rescaling to a bounded test retains a positive
+limiting variance for fixed \(m\) while preserving the order
+of the small conditional energy. If the block partition is
+disjoint, every other update has zero energy on this test.
+Thus the disjoint-block Poincar\'e constant can tend to zero
+even in a gapped theory. This proposed argument and its
+Gaussian calibrations explain the move to overlapping blocks;
+constants may depend on the fixed mass. The corresponding
+non-Abelian induced-law statement is an open question.
+
+\paragraph{Certifying the norm of a sweep of physical blocks.}
+Let \(P_i\) be the conditional expectation over block \(V_i\)
+given its exterior in one fixed pinned law. Set \(S=P_M\cdots P_1\).
+For \(f_0=f\), \(f_i=P_i f_{i-1}\), and \(e_i=f_{i-1}-f_i\),
+projection orthogonality gives
+\[
+ D=\|f\|^2-\|Sf\|^2=\sum_i\|e_i\|^2.
+\]
+Since \(e_i\) lies in the range of \(1-P_i\), expanding
+the square of \(f-Sf=\sum_i e_i\) gives
+\[
+ D+\|f-Sf\|^2
+ =2\operatorname{Re}\sum_i\langle(1-P_i)f,e_i\rangle
+ \le 2\sqrt{D}\left(\sum_i\|(1-P_i)f\|^2\right)^{1/2}.
+\]
+If \(S\) contracts the centered subspace by \(q_s\), one gets
+\[
+ \sum_i\|(1-P_i)f\|^2\ge
+ \frac{1-q_s^2}{4}\operatorname{Var}(f).
+\]
+This holds with overlaps, and the norm required is on the
+whole centered subspace. In one proposed four-dimensional
+side-16 block-index criterion, \(q_s\le .385\) gives a lower
+variance constant above the required \(0.2129\).
+A directed finite calculation can act on the common
+\(\sqrt{\rho}\)-conjugated Haar space, where \(\rho\) is the
+actual pinned density. Approximating each block vector
+and its exterior normalizer separately gives a norm error for
+the sweep by telescoping the factors. A product-cell
+discretization of the same law preserves the constant direction
+exactly. A polynomial approximation can instead lose a small
+amount of its norm, which must be charged before subtracting
+the leading singular contribution from a trace power.
+
+For transport to the native reference action, let \(\nu\) be
+the induced law and \(\gamma\) the proposed finite-range
+reference law. Suppose \(D(\nu\Vert\gamma)\le M_{\rm sites}b\).
+Pack separated interiors \(V_i\) into windows of side \(w\)
+in mesh sites, with a common complement \(U\) and reference
+collars \(C_i\subset U\). Given \(U\), the reference
+specification factorizes, so the entropy chain rule gives
+\[
+ \sum_i \mathbb E_{\nu}
+ D\bigl(\nu(V_i\mid U)\Vert\gamma_i(V_i\mid C_i)\bigr)
+ \le D(\nu\Vert\gamma).
+\]
+A finite set of window pins \(y_i\), containing \(C_i\) and
+contained in \(U\), is obtained by conditioning on fewer
+variables. Convexity of relative entropy and Pinsker's
+inequality bound the averaged conditional total variation
+by \(\sqrt{(2w)^4 b}\) for a packing with at least
+\(M_{\rm sites}/(2w)^4\) interiors.
+This common-complement argument does not estimate
+the separate full-exterior conditional law of each interior.
+
+If a reference conditional law \(p\) has a variance bound
+\(g\operatorname{Var}_p(f)\le\sum_{i=1}^{M}E_{i,p}(f)
++\epsilon\operatorname{osc}(f)^2\), its transfer to the
+actual conditional law \(\tilde p\) costs at most
+\[
+ \bigl[\epsilon+(M+g)\operatorname{TV}(p,\tilde p)\bigr]
+ \operatorname{osc}(f)^2
+\]
+on the right. Indeed, both variance and conditional variance
+are infima of squared prediction losses, and predictors can
+be clipped to the bounded range of \(f\). This avoids a
+global density lower bound. The actual finite-window
+entropy estimate, uniform physical sweep norm, and free-box
+persistence input must all hold in the appropriate ordered
+limits. The finite ordinary-Wilson corner calculations provide
+tests of the conditional table and shared-interface arithmetic
+needed here, while those native reference-law bounds are
+still open.
+
+\paragraph{Conditioning on the outgoing temporal gauge frame.}
+On an actual Wilson lattice bridge write \(C\) for its
+starting pin, \(U\) for an earlier probe, \(X\) for the
+current spatial slice, and \(Y\) for the adjacent outgoing
+slice. Conditional mutual information measures the
+one-step loss in the earlier probe's prediction:
+\[
+ \mathcal L=I(U;X\mid C,Y).
+\]
+For a subset \(S\) of the spatial links define
+\(W(S)=I(U;X_S\mid C,Y,X_{S^c})\).
+The spatial chain rule expresses the full information
+as a sum of prefix-conditioned local informations.
+Changing the prefix conditioning to the entire exterior
+pays the difference of two actual spatial conditional
+informations. More directly, approximate tensorization
+of entropy for the prior \(\pi=\mathcal L(X\mid C,Y)\),
+\[
+ \operatorname{Ent}_{\pi}(f)\le K\sum_S
+ \mathbb E_\pi\operatorname{Ent}_{\pi(\cdot\mid X_{S^c})}(f),
+\]
+would imply \(\mathcal L\le K\sum_S W(S)\)
+by applying the inequality to the probe's conditional
+density relative to the prior.
+
+Let \(T_v\) be the forward temporal connector at each
+vertex. An independent gauge rotation at the vertices
+of \(X\) multiplies \(T_v\) on the left and leaves
+the two other pinned slices and the earlier probe
+unchanged. By gauge invariance the conditional law of
+\(T\) given \((C,Y,U)\) is product Haar. The Markov
+property given the current slice also separates the
+earlier probe from the outgoing links, so
+\[
+ I(U;T\mid C,Y)=I(U;T\mid C,Y,X)=0,\qquad
+ I(U;X\mid C,Y,T)=\mathcal L.
+\]
+This is a useful exact one-step output-frame choice.
+In the gauge frame with all outgoing temporal
+connectors set to identity, the forward temporal staple
+is a known field on every spatial link.
+The additional conditioning on \(T\) can decrease a
+local information \(W(S)\) even though it preserves the
+full loss \(\mathcal L\). Thus the relevant multiplicative
+entropy estimate is for the actual prior in this frame,
+with the remaining earlier arc integrated out.
+
+The distinction is visible in noncompact lattice Maxwell
+theory. Let \(d_0,d_1\) be the spatial coboundaries on
+scalar and link cochains, and let \(P\) project orthogonally
+onto \(\ker d_0^*\), including harmonic cochains.
+Integrating an earlier real temporal connector gives,
+up to a constant independent of the endpoints,
+the quadratic cost
+\(\|P(A_{t+1}-A_t)\|^2/2\).
+Fix the pure-gradient gauge volumes on unobserved earlier
+slices. The effective quadratic term of a finite pinned
+earlier arc in its terminal field is a Schur complement
+\(B\) on \(\ker d_0^*\), satisfying \(0\preceq B\preceq I\)
+because the last earlier temporal term has endpoint
+coefficient \(I\). With the outgoing connector fixed,
+the raw current-link conditional precision is exactly
+\[
+  \beta A=\beta(I+d_1^*d_1+PBP).
+\]
+Every spatial link touches four spatial plaquettes, so
+\(A\succeq I\) and \(A_{ee}\le6\).
+For this Gaussian prior, whitening the links identifies
+the conditional resampling of one link with Gaussian
+integration on the subspace
+\(\operatorname{ran}(A^{1/2}e)\).
+The one-link projectors sum to a matrix bounded below
+by \(A/\max_e A_{ee}\succeq I/6\).
+The Gaussian entropy dissipation formula, which
+commutes with orthogonal conditional expectation,
+therefore gives conditional entropy tensorization
+with constant at most six. It applies to arbitrary
+posterior probe densities with this Gaussian prior.
+
+Nevertheless the nonzero transverse Maxwell modes
+have positive-transfer oscillator exponents
+\[
+  \omega(k)=2\operatorname{asinh}
+      \left(\sqrt{4\sum_j\sin^2(k_j/2)}/2\right).
+\]
+At the lowest physical spatial momentum \(2\pi/L\),
+\(\omega/a\) approaches a quantity of order \(1/L\).
+Thus the exact local Gaussian entropy estimate survives
+even when the physical spectral edge tends to zero.
+The compact Wilson problem requires both its own
+conditional entropy control and a lower bound on
+cumulative temporal dissipation in physical units.
+
+\subsection{A finite-size criterion with overlapping corner pairs}
+\label{ym:bridge-patch-gate}
+
+The present physical-block route uses cells of side one in
+physical units, with \(n\) sites per cell. Define overlapping
+update blocks \(V_i=n i+[0,n+h)^4\), where \(h\) is of order
+\(n/2\). Take interior bounded tests so that patches meeting
+their support fit in the active window. Write for each
+displacement \(d\in\mathbb Z^4\)
+\[
+ D_u=\mathcal E(u),\qquad
+ G_d=\sum_i\langle Q_i u,Q_{i+d}u\rangle .
+\]
+At the finite regulator the sum for a fixed test is finite.
+One has \(G_0=D_u\), \(G_{-d}=G_d\) for real tests,
+and
+\begin{align}
+ \sum_d G_d&=\|Au\|^2,\notag\\
+ \widehat G(k)&=\sum_d G_d\cos(k\cdot d)
+            =\left\|\sum_i e^{ik\cdot i}Q_i u\right\|^2
+            \ge0 .\label{ym:bridge-gram-symbol}
+\end{align}
+For distant blocks at index distance \(\|d\|_\infty\ge2\)
+the intended finite-range conditional law makes the two
+conditional projections commute, because there is no
+interaction factor touching both updated sets. Hence
+\(G_d\ge0\). This property requires the actual factor
+support and boundary condition hypotheses of the
+finite-range comparison.
+
+A patch inequality is a Poincar\'e inequality on a union of
+overlapping blocks with the exterior fixed. For a finite
+index shape \(I\), let \(u_b^\circ\) be centered conditional
+on the exterior of its translate \(b+I\), and suppose
+\[
+ g_I\|u_b^\circ\|^2
+ \le\left\langle u,\sum_{z\in I}Q_{b+z}u\right\rangle
+                 +\eta_b\operatorname{osc}(u)^2 .
+\]
+For a real weight vector \(w\) on \(I\) put
+\(A_b=\sum_{z\in I} w_z Q_{b+z}\).
+Since \(A_b u\) is centered on the union,
+\(\langle A_bu,u\rangle=\langle A_bu,u_b^\circ\rangle\).
+For any real \(c\),
+\[
+ \|A_bu\|^2\ge
+       2c\langle A_bu,u\rangle-c^2\|u_b^\circ\|^2.
+\]
+Summing over \(b\), applying the patch inequality and
+optimizing \(c=g_I(\sum_z w_z)/|I|\) yields
+\begin{equation}\label{ym:bridge-patch-gram}
+ \sum_{z,z'\in I} w_z w_{z'}G_{z'-z}
+ \ge \frac{g_I}{|I|}\left(\sum_{z\in I} w_z\right)^2D_u
+       -\mathrm{defect}.
+\end{equation}
+Specifically the defect is bounded by
+\(g_I(\sum w_z)^2|I|^{-2}\sum_b\eta_b
+\operatorname{osc}(u)^2\).
+This calculation allows negative weights and starts from the
+weak variance form; it does not assume a spectral gap in the
+patch in the presence of a nonzero defect.
+
+The purpose of a Knabe-type finite-size criterion is to combine
+\eqref{ym:bridge-gram-symbol} and \eqref{ym:bridge-patch-gram}
+so that \(\|Au\|^2\ge\Lambda D_u-\mathrm{defect}\) with
+\(\Lambda>0\) independent of the larger region. It is useful to
+test what the available information can prove before attempting
+to establish the local patch constants for Yang--Mills.
+
+\paragraph{An explicit obstruction to using only small full cubes.}
+The following proposed obstruction is at the level of possible
+translation-averaged Gram arrays. Define \(G_0=1\),
+\(G_d=1/4\) for an adjacent offset with one nonzero coordinate,
+\(G_d=-1/16\) for adjacent offsets with three or four nonzero
+coordinates, and zero otherwise. If \(c_\mu=\cos k_\mu\),
+its symbol is
+\begin{equation}\label{ym:bridge-axis-symbol}
+ \widehat G(k)=\frac14\sum_{\mu=1}^4
+       (1-c_\mu)\prod_{\nu\ne\mu}(1+c_\nu).
+\end{equation}
+Expanding the products verifies the stated coefficients:
+the terms in elementary symmetric polynomials of the four
+\(c_\mu\) are \(1+e_1/2-e_3/2-e_4\).
+This is nonnegative for all \(k\), while
+\(\widehat G(0)=0\). It also has vanishing far coefficients.
+For the product patch \([r]^4\), let \(T_r(G)\) be the matrix
+with entries \(G_{z'-z}\). The normalized patch requirement
+from \eqref{ym:bridge-patch-gram}, with zero defect, is
+\[
+ T_r(G)-\frac{g_r}{r^4}\mathbf1\mathbf1^{\mathsf T}\succeq0 .
+\]
+When \(T_r\) is positive definite this holds precisely up to
+\[
+ \gamma_r=\frac{r^4}{\mathbf1^{\mathsf T}T_r^{-1}\mathbf1},
+\]
+by conjugating the rank-one subtraction with \(T_r^{-1/2}\).
+The finite section is a multilinear polynomial in four
+commuting half-path-adjacency matrices, so its positivity
+follows from the sine-basis eigenvalues of
+\eqref{ym:bridge-axis-symbol} at \(k_\mu=\pi j_\mu/(r+1)\)
+with \(1\le j_\mu\le r\). At these values every term in
+the sum is strictly positive.
+Two independently generated exact rational calculations
+give
+\[
+ \begin{array}{c|ccc}
+ r&1&2&3\\ \hline
+ \gamma_r&1&27/16&567/376\\[3pt]
+ r&4&5&6\\ \hline
+ \gamma_r&625/501&229376875/225402111&8146593/9748096
+ \end{array}
+\]
+by solving \(T_r x=\mathbf1\) on the orbits of lattice
+points under coordinate reflection and permutation. The
+reduced matrix entry sums the original stencil into a
+whole orbit; the total \(\mathbf1^\mathsf T x\) is
+the orbit-size-weighted sum. An independent computation
+checks every lifted full-system residual. Thus
+\(\gamma_r\ge1\) through \(r=5\) and \(\gamma_6<1\).
+Thus the three abstract Gram facts alone permit zero rate even
+when all these small-cube constants equal one. This argument
+tests a restricted proof method. It does not require a lattice
+law that realizes the adversarial array, and does not imply
+that other estimates using the original conditional
+projections are impossible.
+
+\paragraph{Adding pairs that touch in several coordinates.}
+For adjacent offsets with three or four coordinates equal to
+\(\pm1\), consider the two-block union. Its patch gate
+\(g^{(d)}\) gives, by the preceding argument or the
+two-projection Cauchy inequality,
+\[
+ G_d\ge -(1-g^{(d)})D_u-\mathrm{defect}.
+\]
+For the uniform four-cube weights define
+\[
+ C_d=\prod_{\mu=1}^4\max(0,1-|d_\mu|/4),\qquad
+ \sigma_d=(-1)^{\sum_\mu d_\mu}.
+\]
+Then \(S=\sum C_dG_d\) is the averaged full-cube squared
+generator and \(S_{\rm alt}=\sum\sigma_dG_d\ge0\) by
+\eqref{ym:bridge-gram-symbol}. Exact coefficient matching gives
+\begin{align}
+ \|Au\|^2
+ &=\frac{32}{21}S+\frac17 S_{\rm alt}-\frac23 D_u
+      +\sum_{d\ne0}\zeta_dG_d,\label{ym:bridge-exact-pairs}\\
+ \zeta_d&=1-\frac{32}{21}C_d-\frac17\sigma_d.\notag
+\end{align}
+For adjacent offsets classified by the number of nonzero
+coordinates \(s=1,2,3,4\), one substitutes
+\(C_d=(3/4)^s\) and \(\sigma_d=(-1)^s\).
+The four values are \(0,0,1/2,3/8\).
+For far offsets the coefficients are nonnegative, with
+minimum \(2/21\). There are 32 directed offsets of class
+three and 16 of class four, and no remaining potentially negative
+coefficients. Thus with symmetric gate constants and
+\(\delta_s=1-g^{(s)}\) the weak local inequalities give
+\begin{equation}\label{ym:bridge-opt-margin}
+ \|Au\|^2\ge\Lambda D_u-\mathrm{defect},\qquad
+ \Lambda=\frac{32}{21}g_4-\frac23-16\delta_3-6\delta_4.
+\end{equation}
+This candidate criterion is especially sensitive to the corner
+pairs. It is meaningful if all the gate hypotheses hold for
+the actual induced law with sufficiently small defects in
+the required returns. No claim of a non-Abelian value of
+\(\Lambda>0\) follows from the coefficient identity.
+
+For a Gaussian control at resolution \(n=2\), the reported
+coarse-grid margin of \eqref{ym:bridge-opt-margin} was
+approximately \(0.103\) at \(m\ell=4\). At \(n=4\) the
+same physical mass and same overlap ratio yield corner
+losses large enough that this margin cannot be positive
+even with \(g_4=1\). The open numerical task is to
+understand these losses under refinement, with certified
+bounds. The mathematical task is the genuine fixed
+physical-scale decorrelation of the induced non-Abelian
+law, rather than the local Gaussian calibration.
+
+\paragraph{Controlling the weak defect in the optimization.}
+Suppose the available patch inequalities only imply
+\(T_r(G)-g_rD_u\mathbf1\mathbf1^{\mathsf T}/r^4
+\succeq-a_r\operatorname{osc}(u)^2 I\).
+One can restore the exact Gram relaxation by adding
+an explicitly positive array:
+\[
+ H_0=1,\quad H_{\pm e_j}=\frac1{64},\quad
+ H_d=0\text{ otherwise}.
+\]
+The Fourier symbol is at least \(7/8\),
+and \(\widehat H(0)=9/8\). For the patch of side
+\(r\ge2\), let \(B_r\) be its nearest-neighbor adjacency
+matrix and \(\phi=r^{-2}\mathbf1\). Then
+\[
+ T_r(H)=I+B_r/64,quad
+ \|B_r\|\le8,\quad
+ \langle\phi,B_r\phi\rangle=8(r-1)/r\ge4 .
+\]
+For \(v=t\phi+z\), \(z\perp\phi\), and \(0\le g_r\le1\),
+\begin{align*}
+ \langle v,(T_r(H)-g_r\phi\phi^{\mathsf T})v\rangle
+ &\ge t^2/16+(7/8)\|z\|^2-|t|\|z\|/4\\
+ &\ge t^2/32+(3/8)\|z\|^2\ge\|v\|^2/32.
+\end{align*}
+For any fixed collection of patch gates, therefore, the
+addition \(cH\) with
+\(c=32\max_r a_r\operatorname{osc}(u)^2\) repairs the
+weak Gram inequalities without changing Fourier
+nonnegativity or far positivity. If an exact relaxation
+has positive uniform objective lower bound \(\lambda_*\)
+when \(G_0=1\), applying it to the repaired and normalized
+array yields
+\[
+ \sum_d G_d\ge\lambda_*D_u-(9/8)c.
+\]
+This is a newly proposed conditional repair of the weak
+defects; the uniform positive optimum remains open.
+The explicit earlier adversary already excludes a
+positive infimum for the stated small-cube class.
+An infimum over all finitely supported arrays need not
+be attained; a dual certificate on a fixed finite support
+does not automatically give dual completeness over the
+whole class.
+
+\paragraph{A smaller full-cube sufficient criterion.}
+A new conditional candidate avoids the separate corner-pair
+gates by allowing a positive Fourier measure in the Gram
+comparison. For \(r=9\), set \(R=r+1\), \(p_z=z(R-z)\) for
+\(1\le z\le r\) and zero otherwise. Define
+\[
+ a_j=\frac{\sum_z p_zp_{z+j}}{\sum_z p_z^2},\qquad
+ C_d=\prod_{\mu=1}^4 a_{d_\mu},\qquad c=a_1=96/101.
+\]
+The product parabolic weight has coefficient
+\[
+ \kappa=\left(\frac{(\sum p_z)^2}{r\sum p_z^2}\right)^4
+       =\left(\frac{275}{303}\right)^4.
+\]
+The same weighted patch inequality gives
+\(\sum_d C_dG_d\ge\kappa gD_u-\text{defect}\).
+Choose \(A_*=22/25\), \(B=107/200\), and \(d_*=147/200\).
+A positive measure \(\sigma\) on the angular torus can
+be constructed from the sixteen sign patterns \(e_i=\pm1\)
+with masses
+\[
+ p_e=2^{-4}\sum_{S\subseteq\{1,2,3,4\}}
+       B_{|S|}\prod_{i\in S}e_i,qquad
+ B_0=B,\quad B_j=(A_*-c^j)/d_*^j\quad(j>0),
+\]
+and independent angle signs with \(\cos k_i=e_i d_*\).
+Its Fourier coefficients \(b_d\) satisfy \(b_0=B\) and
+\(b_d=A_*-C_d\) for nonzero adjacent offsets.
+For far offsets \(b_d\le A_*-C_d\).
+Indeed, these finite checks reduce to 490 sorted
+absolute-index tuples with \(|d_i|\le8\); outside the
+support \(C_d=0\) and \(|b_d|\le B<A_*\) by positivity.
+Both independent exact arithmetic readers verified these
+tests, the sign masses, and the threshold below.
+The identity
+\begin{align*}
+ A_*\sum_d G_d={}&\sum_d C_d G_d
+       +\int\widehat G\,d\sigma -(B+1-A_*)D_u\\
+ &+\sum_{\|d\|_\infty\ge2}(A_*-C_d-b_d)G_d
+\end{align*}
+would then supply a positive generator rate if the actual
+full-patch gate satisfies
+\[
+ g>\frac{B+1-A_*}{\kappa}
+   =\frac{1104184915011}{1143828125000}<0.97.
+\]
+The abstract coefficient calculation has independent exact
+arithmetic agreement. The paper implication awaits a separate
+source review, and the physical law must still satisfy this
+strong patch gate, the vanishing weak defects, and the
+distinct free-box input. Smaller size alone does not establish
+the gate; its threshold is close to one.
+
+\paragraph{Full cubes and crossed boundaries.}
+The later rational coefficient certificates give thresholds
+\[
+\begin{array}{c|cccc}
+  r&6&7&8&16\\ \hline
+  g_r\text{ required (strictly above)}&
+  .866020\ldots&.719474\ldots&.605146\ldots&.212832\ldots
+\end{array}
+\]
+for the conditional full-cube implication. These use the
+same Gram-positivity and far-commutation setting, with a
+different positive Fourier measure and weight profile.
+The side-six threshold is
+\(37388479795/43172762984\).
+Independent exact arithmetic and paper audits check
+these coefficient certificates. The native-law gate still
+has to be established with a vanishing mean weak defect.
+
+An ultraviolet obstruction explains why the corner-pair
+gates in \eqref{ym:bridge-opt-margin} are particularly
+difficult to use in four dimensions. At the crossing of
+two diagonal block boundaries, the local scalar Gaussian
+problem transverse to the intersection is a wedge of
+angle \(3\pi/2\). Put \(a=\pi/2\) and use logarithmic
+radial coordinate \(u=\log r\). In two dimensions the
+Dirichlet energy is invariant under this transformation.
+Fourier transform in \(u\) with momentum \(p\).
+The inverse of \(-\partial_\theta^2+p^2\) on the strip
+\(0<\theta<3a\) with Dirichlet endpoints is
+\[
+ G_p(\theta,\theta')=
+ \frac{\sinh(|p|\theta_<)\sinh(|p|(3a-\theta_>))}
+ {|p|\sinh(3|p|a)}.
+\]
+This follows by solving the homogeneous equation on
+either side of the source, joining continuously and
+imposing the derivative jump. On the two rays
+\(\theta=a,2a\) the normalized covariance is
+\[
+ \frac{G_p(a,2a)}{\sqrt{G_p(a,a)G_p(2a,2a)}}
+ =\frac{1}{2\cosh(|p|a)}.
+\]
+The limit as \(p\to0\) is \(1/2\). By choosing smooth
+sources supported just inside the two exclusive regions
+and taking a scale separation from the mesh, one obtains
+this lower bound on the limiting maximal correlation.
+The local physical mass is negligible at the shrinking
+crossing scale. A paper audit establishes the scalar
+variational Green-function limit and a conserved-source
+Maxwell/Proca analogue. Thus a crossing can obstruct the
+near-one variance gates even for a massive Gaussian
+control. A nonbox family whose limiting gate is at most
+\(1/2\) could still have a positive gate bounded away
+from zero. The full-cube construction avoids this
+particular crossing boundary. Extending Gaussian
+ultraviolet controls to the interacting native law
+requires further estimates.
+
+\paragraph{A collar update can pay for rare pin conditions.}
+The weak patch inequality must be uniform over
+bounded tests before averaging over outer pins.
+Vanishing mean defect permits individual exceptional
+pins. A fixed positive defect per translate can accumulate
+on growing windows. A mixing product of independent
+spatial columns with rare progressively slower temporal
+modes gives a control: every fixed patch can have a
+small absolute error, while sums of far-separated rare
+mode tests approach balanced slow observables in large
+windows. Consequently the weak patch hypothesis needs
+a quantitative treatment of these errors.
+
+There is a conditional way to absorb pin-dependent
+inner rates by including a collar update. Fix the
+exterior \(Z\), denote the inner variables by \(X\) and
+the collar variables by \(Y\). Work in their joint
+conditional \(L^2\) space with constants removed, and
+write \(P_X=\mathbb E[\,\cdot\mid X,Z]\),
+\(P_Y=\mathbb E[\,\cdot\mid Y,Z]\).
+Suppose that the inner block energy bounds
+\[
+ \langle f,Q_w f\rangle,qquad
+ Q_w=w(Y,Z)(I-P_Y),\qquad 0\le w\le g.
+\]
+For a hard good-pin event \(G\), one may use
+\(w=g\mathbf1_G\). A collar energy must also bound
+\(\gamma\langle f,(I-P_X)f\rangle\).
+The weighted return assumption is
+\[
+ P_X Q_w P_X\succeq cP_X
+\]
+on centered functions of the inner variables.
+The operator \(Q_w/g\) is a positive contraction.
+For any self-adjoint positive contraction \(Q\), the
+matrix
+\[
+ \mathcal Q=
+ \begin{pmatrix}
+ Q&\sqrt{Q(I-Q)}\\
+ \sqrt{Q(I-Q)}&I-Q
+ \end{pmatrix}
+\]
+is an orthogonal projection, by direct multiplication.
+Apply the two-projection representation
+\cite{HalmosTwoSubspaces1969,QinTwoProjectionGibbs}
+to \(\mathcal Q\) and \(P_X\oplus0\).
+The bound on the compression of \(\mathcal Q\) to
+the range of the second projection is \(c/g\).
+On the generic two-dimensional invariant part of these
+projections the matrix for the weighted energy has trace
+\(g+\gamma\) and determinant at least \(\gamma c\).
+Compressing the lower quadratic-form inequality back
+to the first Hilbert space gives the sufficient rate
+\begin{equation}\label{ym:bridge-weighted-collar}
+ \lambda_-=
+ \frac{g+\gamma-\sqrt{(g+\gamma)^2-4\gamma c}}2 .
+\end{equation}
+A small mean weak defect can be accommodated with a
+strict margin in the rate. The collar energy accounting
+requires actual overlapping physical updates, including
+any multiplicity of a repeated update. For equal unit
+inner and collar rates, a side-six target \(t=.866020\ldots\)
+requires \(c>t(2-t)\simeq .98205\). The side-sixteen
+target \(t=.212832\ldots\) requires only \(c>.3803\).
+This identifies a tradeoff between the desired gate and
+the size of the enlarged patch. The actual weighted
+return and collar rates remain open.
+
+\paragraph{A computable upper and lower block-energy bracket.}
+At each exterior \(B\), let \(f(X,B)\) be the test
+on an equilibrium inner configuration, \(m=\mathbb E[f\mid B]\)
+and \(V=\operatorname{Var}(f\mid B)\). A finite inner
+Markov transition \(K\) that preserves the conditional
+probability gives
+\[
+ \tfrac12\mathbb E[(f(X)-f(Y))^2\mid B]
+       =V-\langle f-m,K(f-m)\rangle_{\pi_B}.
+\]
+The last term need not be small merely because two chain
+lengths give nearly equal estimates. In a two-bit control
+with one refreshed bit and one bit retained with
+probability .999, the change between lengths ten and
+twenty is below one percent even though the estimate is
+about half the true conditional variance.
+
+For a lower bound use two independent conditional
+transitions from the same equilibrium \(X\), giving
+\(F_1,F_2\). For an upper bound use two independently
+randomized predictors \(G_1,G_2\), generated from the
+exterior alone and independent of the original interior
+conditional on \(B\). Put \(a=\mathbb E[G_1\mid B]
+=\mathbb E[G_2\mid B]\). Then
+\begin{align*}
+ L &=\tfrac12\mathbb E[(F_1-F_2)^2\mid B]
+    =V-\operatorname{Var}_{\pi_B}(Kf)\le V,\\
+ U &=\mathbb E[(f-G_1)(f-G_2)\mid B]
+    =V+(m-a)^2\ge V.
+\end{align*}
+The first identity uses total variance and conditional
+invariance, while the second follows by multiplying the
+two independent predictors and expanding the square.
+The signed product removes the predictor-variance cost.
+These are related to established nested simulation and
+replicate methods \cite{SunApleyStaum2011,Goda2017}.
+Summing with the sampled-cube importance weights
+gives upper and lower estimators of the finite-window
+block energy. Their difference pays both the retained
+dependence on the initial inner state and the error of
+the exterior-only predictor for the selected observable.
+Outer equilibration, selection of observables, and
+statistical errors remain separate questions.
+
+The new four-replica implementation passes exact finite
+controls and the zero-coupling Haar calibration, on
+which both bounds have the same expected value.
+The measured ratio of block energy to variance is near
+the exact value two at the registered cell side.
+Three reductions, including separate independent
+implementations, agree within the specified arithmetic tolerance. The Haar calibration tests the
+implementation of the identities.
+
+A separate preregistered pilot at \(\beta=2.3235\)
+used 300 outer configurations and eight sampled cubes per
+configuration at the existing coarse-window geometry.
+For the primary broad test the estimates, in units of
+the estimated outer variance, were
+\[
+ (L,U,D_{\rm old})/V_{\rm outer}
+      =(0.40528,0.47994,0.45172).
+\]
+The estimated paired difference was
+\((U-L)/V_{\rm outer}=0.07466\pm0.05523\), with contiguous
+delete-block jackknife standard errors.
+The registered three-standard-error narrowness test
+was unresolved. All 132 reported mean and standard-error
+fields agree across three implementations, one assisted
+by a second local model family. The observed ordering is
+consistent with the bracket identities.
+The theoretical inequalities require the specified
+equilibrium and independence assumptions. The pilot
+supplies neither a coverage guarantee nor a uniform
+bound over arbitrary block observables.
+
+Two further preregistered independent-seed screens
+used 600 configurations, 32 sampled cubes and
+40 or 80 inner sweeps. Their broad-test raw
+\(L,G=U-L\) estimates were
+\[
+\begin{array}{c|rr}
+ \text{inner length}&L&G\\\hline
+ 40&9.66863\pm.29909&.81417\pm.60620\\
+ 80&10.04714\pm.26757&-.24244\pm.44977
+\end{array}
+\]
+with empirical delete-block standard errors.
+The 80-sweep signed difference is consistent
+with sampling fluctuation around a nonnegative
+expectation. Both screens remain unresolved by
+the registered three-standard-error decision rule.
+They were not pooled. The negative point estimate
+does not alter the mathematical bracket identities.
+
+The final screen qualified for a single new
+independent-seed confirmation under a frozen
+cost and variance allocation rule. It used
+1775 outer configurations, 64 sampled cubes
+and 80 inner composites. The raw broad-test
+estimates were
+\[
+ L=9.42638\pm.13897,\qquad U-L=.17302\pm.16586.
+\]
+All three frozen reductions agree. In particular,
+\[
+ \widehat G+3s_G=.67061
+       <.90095=.1(\widehat L-3s_L).
+\]
+This is an empirical pass of the registered narrowness
+test at one fixed observable. The independently sampled
+confirmation is the sole input to its decision.
+There is no claimed confidence coverage for the
+empirical errors, and the theoretical bracket assumes
+the required exact equilibrium and conditional
+invariance. The native root inequality still requires
+separate evidence.
+
+For a fixed real vector of observables, the same
+argument gives an ordering of covariance matrices.
+Let \(\Sigma_B\) be the exact conditional covariance
+and \(h=Kf\). The matrix lower expression is
+\(\mathbb E[(F_1-F_2)(F_1-F_2)^{\mathsf T}/2\mid B]\),
+and the matrix upper expression is the symmetrized
+conditional expectation of
+\((f-G_1)(f-G_2)^{\mathsf T}\). Taking total covariance
+and expanding the independent mixed product gives
+\[
+ L_B=\Sigma_B-\operatorname{Cov}(h\mid B),\qquad
+ U_B=\Sigma_B+(m-a)(m-a)^{\mathsf T}.
+\]
+Thus \(L_B\preceq\Sigma_B\preceq U_B\) in the
+positive semidefinite ordering. Averaging with positive
+cube weights preserves these inequalities. If
+\(\Gamma\) is the outer covariance on the feature
+span, generalized eigenvalues of \((L,\Gamma)\)
+and \((U,\Gamma)\) then bound the corresponding
+finite-span energy in the exact equilibrium law.
+For example, a uniform ten-percent relative width
+criterion \(U-L\preceq 0.1L\) is equivalent to
+nonnegativity of the matrix \(0.1L-(U-L)\).
+This can be tested on a fixed finite-dimensional
+feature span by a joint matrix reduction, which must
+account for rank and the simultaneous fluctuations
+of the estimated entries.
+
+\subsection{The next finite tensor certificate at equal couplings}
+\label{ym:bridge-signed-row}
+
+The finite-spin calculation in
+Section~\ref{ym:tn-progress-conditional-angle}
+has independent exact data for the full 47-state
+weighted Gram, including equal spatial and temporal
+couplings \(2.3898\). The current global
+bound estimates the minimum mean and maximum
+standard deviation separately. This can discard useful
+dependence on the same row configuration.
+The next proposed certificate keeps this dependence
+before taking a supremum.
+
+Write \(u(x)=\mu_c(x)\) and \(V(x)=\sigma_c^2(x)\) for
+the truncated row mean and variance calculated from
+the full weighted Gram. At the isotropic benchmark
+the previously verified squared-spin tail gives the
+uniform allowance \(d=0.007116\) on both the full mean
+and the full standard deviation. The known positive
+full-kernel floor is larger than \(5d\), so
+\(u-4d>0\). Consider the signed polynomial
+\begin{equation}\label{ym:bridge-signed-P}
+ \mathcal P(x)=(u(x)-4d)^2-8V(x).
+\end{equation}
+If this is nonnegative for every chord configuration,
+then
+\[
+ \sqrt8\,\operatorname{std}_{\lambda_s}D
+ \le\sqrt8(\sqrt V+d)
+ \le u-4d+\sqrt8\,d\le u-d
+ \le\mathbb E_{\lambda_s}D .
+\]
+The actual normalized row variance is at most \(1/8\)
+and the sufficient one-step sign follows as in
+Section~\ref{ym:tn-progress-conditional-angle}.
+All omitted electric spins are included through the
+previously charged tail. A proof of
+\eqref{ym:bridge-signed-P} requires a bound over all
+configurations, not just the tested central and generic
+pins.
+
+The spin-network polynomials are invariant under
+simultaneous conjugation, which acts as a common
+rotation of the three imaginary quaternion vectors.
+One can rotate the first vector to the nonnegative
+first axis and the second to the first two axes
+with nonnegative second component. Central or
+collinear cases are included by allowing zero components.
+The three quaternions therefore lie on
+\(S^1\times S^2\times S^3\) in the remaining
+coordinate representation. For each group a rational
+hemisphere coordinate map is
+\[
+ q^0=\pm\frac{1-|z|^2}{1+|z|^2},\qquad
+ \mathbf q=\frac{2z}{1+|z|^2},\qquad |z|\le1 .
+\]
+The eight choices of signs cover the domain,
+including chart boundaries. The polynomial has degree
+at most four in each chord, and substitution of
+the sphere identities can reduce powers exactly.
+Multiplying by positive powers of the chart denominators
+gives a polynomial inequality on closed parameter balls.
+Directed interval subdivision, or Bernstein polynomial
+bounds on a covering collection of boxes, can certify
+it uniformly. A rigorous cover must include every
+configuration not excluded by the unit-ball constraint
+and account for every interval error. Partial cover
+success is progress on the certificate but leaves
+the global sign unresolved. In the first bounded
+subdivision run, independent directed arithmetic
+verified all 891 accepted leaves, with 1976 pending
+subtrees. The improved invariant representation closes the
+certificate. Write the unit quaternions as
+\(q_i=(a_i,w_i)\), \(r_i=\sqrt{1-a_i^2}\), and introduce
+\[
+ g_{ij}=r_ir_jb_{ij},\quad
+ \Delta=1+2b_{12}b_{13}b_{23}-b_{12}^2-b_{13}^2-b_{23}^2,
+ \quad T=\pm r_1r_2r_3\sqrt{\Delta}.
+\]
+Here \(g_{ij}=w_i\cdot w_j\), \(T=\det(w_1,w_2,w_3)\),
+and \(g_{ii}=r_i^2\).
+The normalized imaginary directions have a Gram matrix
+with diagonal one and off-diagonal entries \(b_{ij}\).
+The conditions \(|b_{ij}|\le1\) and \(\Delta\ge0\)
+are precisely its positive-semidefinite conditions.
+Every such matrix represents three unit vectors in
+\(\mathbb R^3\); the two orientations give both signs
+of their triple product. If some \(r_i=0\), arbitrary
+unit vectors can be chosen for the corresponding zero
+imaginary vectors without changing the invariants.
+This proves coverage, including all degenerate cases.
+The 47 Cartesian features are exactly represented by
+349 invariant terms, down from 1838 Cartesian terms,
+as verified by independent exact expansion. Distinct
+signed polynomial representations preserve the factors
+or use \(T^2=\det(g)\) and \(g_{ii}=1-a_i^2\)
+before combining terms. Each factor
+\(a^p(1-a^2)^{q/2}\) is enclosed by its endpoints,
+the possible critical point \(a^2=p/(p+q)\),
+and the sign at zero. This retains the dependence
+imposed by the unit spheres.
+
+At \(b=s=2.3898\), the two orientation charts required
+470 accepted leaves, with no unresolved subtrees.
+Independent directed arithmetic checked every leaf and
+both complete prefix partitions. Its lowest certified
+value of \(\mathcal P\) is greater than \(0.00021899\).
+This supplants the earlier absolute-covariance bound
+of \(0.195354775\) on the row variance ratio.
+In fact, with \(\mu=\mathbb E_{\lambda_s}D\) and
+\(\sigma=\operatorname{std}_{\lambda_s}D\), the above
+analytic tail bound gives
+\[
+ \mu-\sqrt8\,\sigma\ge (3-\sqrt8)d>17d/100.
+\]
+The earlier all-configuration mean upper bound
+\(\mu<3/2\) then gives
+\[
+ e\le\frac{(1-17d/150)^2}{8}<0.124799<1/8.
+\]
+Under the directed full-spin tail and true-return analytic
+premises, the all-pin one-stride comparison \(q=1/2\)
+therefore holds on this fixed open three-face corner at
+equal couplings. The spin-network calculation retains
+both normalization and the complete electric tail.
+A connected larger spatial graph, its shared-boundary
+gauge constraints, and the running physical-scale estimate
+remain separate problems.
+
+\paragraph{Two square faces joined along an edge.}
+The next connected geometry has one common elementary
+edge and two length-three detours around it. Fix a
+spanning tree containing that common edge. The two
+loop holonomies \(A,B\) are Haar coordinates with one
+simultaneous conjugation. The magnetic reference is the
+product of their two single-face weights.
+For detour twice-spins \(a,b\), and common-edge spin
+\(J\) in the Clebsch--Gordan range \(|a-b|,\ldots,a+b\)
+of the appropriate parity, let \(P_J\) project the
+tensor product onto its spin-\(J/2\) subspace. With
+\(d_i=i+1\), the normalized physical features are
+\[
+ \phi_{a,J,b}(A,B)=\sqrt{d_a d_b/d_J}\,
+    \operatorname{tr}\{P_J(D^a(A)\otimes D^b(B))\}.
+\]
+Haar Schur orthogonality gives the squared norm
+\(d_J/(d_a d_b)\) of the unnormalized trace, and
+orthogonality for distinct coupled representations.
+The full electric kernel has each corresponding
+eigenvalue
+\[
+ \alpha_a^3\alpha_J\alpha_b^3,\qquad
+ \alpha_n=I_{n+1}(\beta_t)/I_1(\beta_t).
+\]
+The fundamental rectangle is the \(a=b=1,J=0\)
+channel, with character \(\operatorname{tr}(AB^{-1})\)
+and coefficient \(\alpha_1^6\). Its representation
+retains the common projector.
+
+At equal couplings \(11949/5000\), positive
+Bessel-series bounds give
+\(.49<\alpha_1<.5\), \(\alpha_2<.18\), and
+\(\alpha_3<.05\), together with a factorial upper
+tail. Decompose a row into the two separate-face
+sums and the mixed terms. The separate centered
+sums are orthogonal under the product magnetic
+reference. Charge the rectangle and \(J=2\)
+channel explicitly, and all higher mixed terms by
+their representation-dimension suprema.
+The resulting uniform bounds on the full row are
+\(\sigma<.245,\ \mu>.719\).
+With the actual ordinary Wilson return written as in
+Section~\ref{ym:tn-progress-conditional-angle},
+\[
+ e=(\sigma/\mu)^2<.1162,qquad
+ v(e)=\frac{\sqrt{e(1+e)}+e}{1-e}\le .54,qquad
+ q\ge\frac{.54^2}{1-.54^2}=\frac{729}{1771}.
+\]
+Here \(q=.42\) suffices at one elementary time step for
+this connected two-square graph under the audited
+finite analytic premises. The primary exact arithmetic
+passed 71 of the 76 registered comparisons, with
+five strict comparisons failing at equality at artificial endpoints
+of the Bessel-series interval. The exact coupling is
+strictly interior to those endpoints and the terms
+are strictly increasing there. The independent
+directed recurrence checked all 58 of its registered
+comparisons. An independent same-family paper audit
+accepts the finite proof; a distinct-family paper review
+remains pending. Full connected-corner and continuum
+estimates remain separate.
+
+\paragraph{A stronger row comparison using the common return.}
+The triangle inequality through the common return
+density loses part of the correlation between the two
+row normalizers. Here is the improved estimate, derived
+independently in two paper calculations.
+On a probability reference \(\lambda\), let \(F,p\) have
+mean one, be nonnegative, and have centered squared
+norm at most \(e<1\). Fix \(F\) as the return density
+for the entire family of directed rows. Set
+\[
+ f=F-1,\quad s=\|f\|^2,\quad
+ h=\frac{p}{\langle F,p\rangle},\quad
+ u=h-\mathbb E_\lambda h .
+\]
+The denominator is at least \(1-e\). Since
+\(\langle F,h\rangle=1\), one has
+\(\mathbb E h=1-\langle f,u\rangle\) and
+\(\|u\|^2\le e(1-\langle f,u\rangle)^2\).
+Completing the square with the positive operator
+\(\mathsf A=I-e f\otimes f\) gives
+\[
+ \left\|u+\frac{e f}{1-es}\right\|_{\mathsf A}^2
+       \le \frac{e}{1-es}.
+\]
+Here \(\|z\|_{\mathsf A}^2=\langle z,\mathsf A z\rangle\).
+For two rows and \(d=u-u'\), this implies
+\[
+ \|d\|_{\mathsf A}\le 2\sqrt{e/(1-es)}.
+\]
+Their difference before multiplication by \(F\) is
+\(h-h'=d-\langle f,d\rangle\). Resolving \(d\) parallel
+and perpendicular to \(f\) yields
+\[
+ \|h-h'\|^2\le
+       \frac{1+s}{1-es}\|d\|_{\mathsf A}^2.
+\]
+Cauchy--Schwarz thus bounds the total-variation
+diameter of normalized rows \(Fh\) by
+\[
+ v_{\rm new}\le\frac{\sqrt e(1+s)}{1-es}
+               \le\frac{\sqrt e}{1-e}.
+\]
+This normalized-likelihood optimization has classical
+linear-fractional and Bayesian-stability antecedents
+\cite{BoydElGhaoui1993,Sprungk2020}. The directional
+oscillation contraction is the Dobrushin coefficient,
+with standard strong data-processing and Gibbs-sampler
+interpretations \cite{PolyanskiyWu2017,QinWang2024}.
+The actual reversed rows have their own common return
+and satisfy the same estimate. The positive composition
+of the forward and reverse conditional expectations
+therefore contracts oscillations by at most
+\(v_{\rm new}^2\). Its centered \(L^2\) operator norm
+is bounded by the same number: apply the oscillation
+estimate to all powers on bounded centered functions
+and use their spectral measures, then use density.
+The earlier two-predecessor comparison now follows for
+\[
+ q\ge\frac{e}{1-3e+e^2},
+ \qquad\frac{e}{(1-e)^2}<1.
+\]
+In particular \(e\le5/24\) suffices for \(q=1/2\).
+The existing three-face isotropic row bound
+\(e<1/8\) consequently suffices for \(q=1/5\), and
+the connected two-square bound above suffices for
+\(q=9/50\). Both are finite graphs at the stated bare
+coupling. This stronger analytic comparison has
+independent same-family derivations and still awaits
+a complete cross-family source review.
+
+For two full three-face corners sharing an edge, the
+endpoint tensors are five-valent. Even a cutoff
+twice-spin two on every physical path permits
+intermediate coupled spins through four. The exact
+rank count, independently reproduced on all 179196
+label tuples through cap two, is
+\[
+ \begin{array}{c|rrr}
+ \text{path cap}&0&1&2\\\hline
+ \text{physical rank}&1&113&10199\\
+ \text{discard higher internal channels}&1&64&5161
+ \end{array}
+\]
+The cap-two Gram would have over 52 million
+upper-triangular entries. A more economical
+contraction retains the common gauge-frame integral
+and contracts each corner separately at fixed frames,
+then joins their shared frame indices. The cap-one
+one-rim and two-rim prototypes now agree on all 288
+exact rational moments, comparing a symmetric-power
+spin contraction to an independent Cartesian
+quaternion calculation. The common conjugation
+retains the relative rectangle modes.
+An extra mutation check initially predicted that
+independent conjugations erased the entire relative
+contrast. The correct mutated contrast is nonzero
+and differs from the common-frame result. The
+assertion was corrected with a separate registered
+replay, with identical raw outputs. The exact control
+is an implementation milestone for the full three-rim
+and joined-corner contraction.
+
+The full three-rim cap-one test has subsequently
+matched another 180 rational fields, followed by 60
+raw moments and 80 directed intervals at equal
+couplings \(11949/5000\).
+The nine central coefficients through twice-spin eight
+were rounded to a rational grid of spacing \(10^{-20}\);
+a positive Bessel-series tail proves an error at most
+\(2\times10^{-20}\) per coefficient.
+For a central integration variable of polynomial
+degree at most eight, replace the corresponding
+finite Fourier coefficients of the true density
+while keeping its higher coefficients. The resulting
+signed density perturbation has \(L^1\) norm bounded
+by \(\delta\sum_{n=0}^8(n+1)^2=285\delta\).
+A rim polynomial at cap one has absolute value at
+most five, with error at most \(8\delta\).
+The six raw moments require at most eleven
+independent central variables and six rim factors.
+A telescoping bound, with the original positive
+probabilities used for the rim perturbation, is
+\[
+ 48\delta\,5^5+5^6\{(1+285\delta)^{11}-1\}
+       <10^{-12}.
+\]
+All physical coefficient and directed moment
+fixtures passed between the spin and Cartesian
+engines. The single-corner cap-one mean and
+open-frame residual fluctuate considerably with
+the ancestor configuration. For example, the
+collinear test gives a relative common-frame
+mean variance near .04945, while the orthogonal
+test gives .02708. These pointwise enclosures
+guide the subsequent uniform invariant-domain
+cover and the full-spin tail calculation.
+
+\paragraph{A uniform cap-one certificate via common-frame moments.}
+For two corners \(A,B\), the joined open kernel contains
+\(\mathbb E_g H_A(g,Y_A)H_B(g,Y_B)\), where \(g\) is the
+same radial frame in both corners. Its physical projection
+is one simultaneous conjugation average of both output
+chord configurations. At fixed ancestor put
+\(M_C=\mathbb E_{g,Y_C}H_C\), and decompose
+\[
+ H_C/M_C=1+a_C(Y_C)+\eta_C(g)+\zeta_C(g,Y_C).
+\]
+Here \(a_C=\mathbb E_g(H_C/M_C)-1\),
+\(\eta_C=\mathbb E_{Y_C}(H_C/M_C)-1\), and the
+remainder is centered in both variables separately.
+With \(P_0\) denoting single-corner conjugation averaging,
+define
+\begin{align*}
+ e_C&=\|a_C\|^2,& e_C^0&=\|P_0a_C\|^2,\\
+ u_C&=\mathbb E_g\eta_C^2,&
+ w_C&=\mathbb E_g\|\zeta_C\|^2,&
+ w_C^0&=\mathbb E_g\|P_0\zeta_C\|^2.
+\end{align*}
+The normalized joined kernel has constant component
+\(1+\mathbb E_g\eta_A\eta_B\), two centered single-corner
+components, and one mixed centered component.
+These last three are orthogonal in the product
+magnetic probability. Common conjugation projects
+matched color irreducibles onto their singlet, with
+a norm factor at most \(1/\sqrt d\) for a nontrivial
+color space of dimension \(d\ge3\). In particular define
+\[
+\begin{split}
+ B^2&=e_A^0e_B^0+(e_A-e_A^0)(e_B-e_B^0)/3,\\
+ J^2&=w_A^0w_B^0+(w_A-w_A^0)(w_B-w_B^0)/3 .
+\end{split}
+\]
+Cauchy--Schwarz on each centered component gives the
+sufficient joined row bound
+\begin{equation}\label{ym:bridge-connected-moment-budget}
+ e_{AB}\le
+ \frac{
+ (\sqrt{e_A^0}+\sqrt{u_B w_A^0})^2+
+ (\sqrt{e_B^0}+\sqrt{u_A w_B^0})^2+(B+J)^2}
+ {(1-\sqrt{u_Au_B})^2}.
+\end{equation}
+Thus the common-frame dependence is explicitly charged
+before the row-contraction argument.
+
+For rim cap one the raw moments are invariant
+polynomials of degree at most two in each ancestor
+quaternion \(x_i=(a_i,v_i)\). Use the three scalar
+coordinates, the pair products
+\(p=v_1\cdot v_2,\ q=v_1\cdot v_3,\ r=v_2\cdot v_3\),
+and the signed volume \(\omega=v_1\cdot(v_2\times v_3)\).
+The unit-length identities and Gram determinant reduce
+the basis to 99 independent monomials, including the
+odd-in-\(\omega\) ones. Eight rational stereographic
+charts cover all ancestor orbits. Two readers reproduced
+the exact rank-99 interpolation matrix, all 594 raw
+moment fields at its selected ancestors, and all 594
+invariant coefficients using distinct elimination
+methods. Direct held-out rational and orientation
+checks also passed.
+
+After clearing positive chart denominators, each
+signed moment-ratio test is a polynomial. The minimum
+of its tensor-product Bernstein coefficients bounds
+its range below on the cell. Exact midpoint splitting
+gives smaller cells. An independently reconstructed
+Bernstein polynomial at every dyadic leaf verifies
+each asserted positive range; a failure is established
+only by a directed strictly negative companion upper
+at an actual rational configuration.
+
+Both original uniform sufficient allocations have
+verified concrete failures, respectively \(w\le.10\)
+and \(u\le.05\). Combining the four separately passed
+bounds from one allocation with the independently
+certified total-frame bound from the other gives
+\[
+ e^0\le .03,\quad e\le .04,\quad u\le .06,\quad
+ w^0\le .025,\quad w\le .22 .
+\]
+All 40 chart roots of this hybrid allocation are
+certified, with 965 independently replayed accepted
+leaves. The complete record retains both negative
+witnesses. Equation~\eqref{ym:bridge-connected-moment-budget}
+now gives \(e_{AB}<.132\), and the improved
+common-return estimate permits \(q=.22\) for the
+positive rim-cap-one approximation at the fixed
+isotropic coupling. Coefficient rounding has been
+charged throughout. The omitted higher rim spins
+are still required for the ordinary full-spin
+Wilson comparison.
+
+A CUDA C++ primitive now implements tiled
+Gaussian-integer modular matrix multiplication
+and sparse-axis fusion on the GPU. The integer
+stream is reduced at a fixed sequence of exact
+primes, with each output written by one thread.
+Use denominator clearing and signed Chinese
+remainder reconstruction with a product of primes
+larger than twice the numerator bound.
+The first bounded validation includes 14942
+modular residue records, four signed reconstruction
+records and thirteen invalid-input rejection
+records. The desktop GPU and an independently
+written CPU reference agree bytewise on all
+14959 fields. A third local-model-assisted
+arithmetic calculation matches the numerical fields.
+A separate shape-scale control uses matrices of
+size \(1296\times36\) and \(36\times1296\),
+representative of the cap-five local intermediate.
+The 1679616 Gaussian-integer residue pairs
+match an independent factorized exact calculation
+byte for byte. The complete bounded GPU harness
+takes 1.32 seconds in that fixture. This measures
+one local operation including its host handling,
+with no total higher-spin contraction time inferred.
+
+Higher-spin representation maps are now tested
+separately. The exact symmetric-power recoupling
+of two representations agrees with independent
+Cartesian integration on all 1800 entry fields
+for twice-spins through three. The one-rim
+cap-two and cap-five moment controls agree on
+90 rational fields, with 54 cap-two fields computed
+independently by direct Cartesian integrals and
+the 36 cap-five fields checked by Haar-magnetic
+closed character sums. Keeping the highest
+intermediate label changes the rotated same-frame
+moment at both caps, as predicted by fusion.
+
+The physical coefficient error can be kept small
+even at rim cap five. For the exact positive
+coefficients at this coupling the earlier
+factorial tail implies \(\|p_K\|_\infty<5/2\).
+Lower-grid rational approximants with error
+\(\delta=2\times10^{-20}\) give
+\(\|p_K-\widetilde p_K\|_\infty\le180\delta\)
+when \(K\le5\). By Haar character orthogonality,
+perturbing the central coefficients through degree
+\(D\) changes the central law in \(L^1\) by at most
+\(\delta[\sum_{n=1}^D(n+1)^2]^{1/2}\).
+For the single-corner raw moments one may take
+\(D=40\) and eleven probability factors.
+For joined corners take \(D=80\) and twenty-one
+probability factors. Telescoping the rim products
+and then the signed densities gives uniform raw
+errors below \(2\times10^{-14}\) and
+\(2\times10^{-11}\), respectively.
+The exact coefficient grids through degree 80 have now
+passed four independent cross-method decimal-precision
+checks. The actual matrix reconstruction denominators
+and prime inventory remain specific to each tensor.
+
+The complete physical cap-one rational fixture has
+subsequently passed an end-to-end sparse export,
+independent exact CPU contraction and modular GPU
+calculation. The preflight checked every denominator,
+numerator bound and admissible prime. All 306 modular
+residues across 51 primes and all six reconstructed
+rational moments match the exact CPU result. A separate
+bounded full cap-two export produced 43,038 nonzero
+open-frame and 1,905 projected coefficients. Its
+independent structural audit matched all 54 chunks,
+exact merged arrays, support and mean identities.
+At one fixed rational ancestor the independent
+Cartesian calculation on an ARM CPU and the spin
+contraction on a CUDA GPU now agree on all six
+full cap-two rational moments. Direct reduction of
+the independently computed fractions reproduces
+all 312 residue rows across 52 admissible primes.
+The bounded GPU calculation took 12.41 seconds,
+including host handling, and the two CPU reference
+stages took 11.087 and 11.514 seconds, respectively.
+This verifies higher-spin integration at that
+input and prepares the all-ancestor calculation.
+
+In the next representation of the raw moments,
+retain the three ancestor matrix labels throughout
+each local tensor contraction. Fuse the two
+ancestor labels in a quadratic moment and select
+the common-conjugation singlet in each triple of
+colors. The resulting finite expansion in
+invariant Fourier functions is converted to
+the quaternion invariant polynomial. At cap one
+two independent conversion implementations agree
+on all \(99^2=9801\) complex entries. Computing
+all 594 Fourier coefficients directly without
+evaluation at physical ancestor points and then
+converting them reproduces the earlier independently
+interpolated cap-one polynomial, including the
+odd orientation terms and 42 separate fixture
+values. This opens a route beyond interpolation
+with one expensive physical contraction per point.
+
+The groupwise degree also simplifies the
+higher-cap sign cover. After rational chart
+denominators are cleared, the three parameter
+groups have dimensions 1, 2, and 3, with polynomial
+degree at most \(m=4K\) in each total group.
+Partition each normalized cube into its ordered
+simplices. The degree-\(m\) barycentric Bernstein
+coefficients for a monomial \(x^\mu\) on a
+\(d\)-simplex are
+\[
+ b_k=\frac{\prod_{i=1}^{d}(k_i)_{\mu_i}}{(m)_{|\mu|}},
+ \qquad \sum_{i=0}^d k_i=m ,
+\]
+by the multinomial factorial moment formula,
+where \( (k)_j=k(k-1)\cdots(k-j+1)\).
+Products of the three simplex bases have
+\((m+1)\binom{m+2}{2}\binom{m+3}{3}\) coefficients
+per cell. At cap two this is 66,825 per polynomial,
+compared with 531,441 in the six-coordinate
+tensor-product box basis. Two independent exact
+arithmetic implementations agree on every coefficient
+in 12 synthetic root arrays, 20 subdivided
+arrays and a degree-eight constant control.
+The cap-two calculation below implements this construction for the
+complete ancestor domain.
+
+A further exact reduction occurs before multiplication of
+the ancestor functions. For one rim the coefficient space
+\(\bigoplus_{n=0}^K\operatorname{End}(V_{n/2})\)
+contains each integer conjugation color \(r\) with
+multiplicity \(K+1-r\). The triple product decomposes as
+\(\bigoplus_R V_R\otimes\mathbb C^{m_R}\), coupling the
+first two colors through \(\ell\), then the third to \(R\):
+\[
+ m_R=\sum_{\substack{r_1,r_2,r_3,\ell\\
+ |r_1-r_2|\le\ell\le r_1+r_2\\
+ |\ell-r_3|\le R\le\ell+r_3}}
+ \prod_{i=1}^3(K+1-r_i).
+\]
+The \(r_i\) lie between zero and \(K\). The fixed-frame
+kernel is invariant under simultaneous conjugation of
+ancestors, shared frame and output chords. Independence
+of the ancestor matrix functions implies equivariance
+of its coefficient vectors. The central laws and common
+Haar rotation then make the pair-moment coefficient
+tensor invariant before multiplication. Each equal
+total-color pairing is the unique singlet times a
+multiplicity matrix. Every total color is integer,
+so its zero magnetic weight exists and has a nonzero
+singlet coefficient there. At cap two the multiplicities
+are \((99,204,183,99,36,8,1)\). Hence only 630
+zero-total-weight ancestor rows and 96068 multiplicity
+pair entries are needed in place of \(2744^2\) unrestricted
+pair entries. Moreover, the pair of zero magnetic weights
+has singlet-projector diagonal entry \(1/(2R+1)\).
+Multiplying its raw coefficient by \(2R+1\) and
+projecting the corresponding product of ancestor functions
+onto the invariant component recovers the full contribution.
+The coefficient-side dual metric is needed in the exact
+rational basis. This reduces the prospective index count
+by more than a factor 78 at cap two. The cap-one reduction has now been checked in two exact
+implementations, including all complete invariant
+Fourier coefficients from the earlier direct calculation.
+The complete cap-two zero-weight open-row export and
+its independent center-color accumulation pass their
+registered exact checks. The full reduced pair calculation
+now has complete finite-cap results. In the rational
+cap-two surrogate, a 54-prime CUDA contraction and an
+independently implemented CPU contraction agree on all
+25,943,706 ordered modular entries, including the
+transpose and zero checks. Applying the invariant product
+map after signed rational reconstruction and, independently,
+in each prime field before reconstruction gives identical
+480,439 reduced fields and 8,154 invariant Fourier fields.
+The two exact coefficient computations agree with the
+previous fixed rational ancestor on each of the six raw
+moments. This establishes the finite numerical input
+needed for a sign certificate across the entire ancestor
+domain. The signed certificate for the fixed-coupling
+connected graph is developed below.
+
+The next step uses these primitives to contract
+higher-spin shared-frame channels, paying the
+remaining uniform and tail errors. For first
+and second row moments one requires one or two common
+frame replicas, respectively. With rim-only character
+cutoff \(K\), let \(\Delta_K\) bound the single-rim
+omitted \(L^2\) norm and \(L\) bound the full rim
+norm against the magnetic reference. Telescoping the
+six-rim product gives the uniform row error
+\(6\Delta_K L^5\). Both factors are computable from
+positive coupled-character series. Exact arithmetic
+bounds at caps 2,3,4,5 reduce this allowance from
+approximately .79746 to .051205, .002262, and
+\(7.275\times10^{-5}\). This supports a targeted
+CUDA tensor contraction at higher rim cap.
+
+\paragraph{A sharper omitted-spin bound after radial integration.}
+For a fixed rim label triple \((a,b,c)\), let
+\(W_n=d_n\alpha_n^2\) and
+\[
+ R(n,m)=\sum_{\substack{|n-m|\le J\le n+m\\
+                        J=|n-m|\ {\rm mod}\ 2}}
+       \frac{d_J\alpha_J^2}{d_n d_m}.
+\]
+The two nonshared radial averages act on opposite
+indices of the common rim. The translated character
+coefficients have uniform reduced density on either
+irreducible leg in the normalized Haar matrix basis.
+Taking a partial trace of each fusion projector gives
+its rank divided by the remaining leg dimension.
+Consequently the exact Haar squared norm of this
+label component after the nonshared radial integrals
+is
+\[
+ (W_aW_bW_c)^2R(a,c)R(b,c).
+\]
+Distinct Haar rim labels are orthogonal. Under the
+central magnetic weight, the operator norm of a
+cross between labels \(n,m\) is bounded by
+\[
+ G_{nm}=\sum_{\substack{|n-m|\le J\le n+m\\
+                         J=|n-m|\ {\rm mod}\ 2}}d_J c_J .
+\]
+Set \(\gamma_{abc}=W_aW_bW_c\sqrt{R(a,c)R(b,c)}\).
+The positive tensor contraction
+\(\gamma_I^{\mathsf T}(G\otimes G\otimes G)\gamma_J\)
+bounds the corresponding cross-label inner products.
+For a raw pair moment, a split into retained labels
+\(L\) and tail labels \(T\) charges twice the mixed
+term and once the tail-tail term. A separate central
+character mean bound controls the mean and its square.
+Positive Bessel series and rigorous factorial
+remainders enclose the infinite sums.
+
+At rim cap two, the maximum raw pair-moment allowance
+is about .002565 and the largest normalized signed
+charge about .02490. At cap three they fall below
+\(1.387\times10^{-5}\) and \(1.276\times10^{-4}\),
+respectively. All directed arithmetic fields agree
+in two exact calculations, and an independent
+same-family paper audit supports the radial
+partial-trace and magnetic cross-label arguments.
+The earlier pre-radial cap-three allowance .051205
+was much larger. There is a further gain from
+preserving the exact cancellations between the
+ANOVA components. Write \(h=\sqrt{B_{TT}}\)
+for the post-radial kernel norm error, \(m\) for
+the uniform mean error, and \(M\ge L=14/25\)
+for the physical mean. Each squared ratio
+\(v\in\{e^0,e,u,w^0,w\}\) is the squared norm of an
+orthogonal component divided by \(M^2\).
+Since partial expectation and simultaneous
+conjugation averaging are orthogonal projections,
+\[
+ \sqrt v\le(1+m/L)\sqrt{v_K}+t/L,\quad
+ t=\begin{cases}m&v=u,\\h&\text{otherwise}.\end{cases}
+\]
+At cap two, the exact rational bounds give
+\(h<.002078\) and \(m<.000424\). If the five
+hybrid cap-one thresholds also hold for the exact
+cap-two moments, this argument and
+Equation~\eqref{ym:bridge-connected-moment-budget}
+would give a full-spin joined relative variance
+below .14 and a sufficient \(q=.24\).
+This gives a directed cutoff budget for the five individual
+ratio tests. Some overly strong uniform common-frame fluctuation
+targets have been excluded analytically even at the same
+isotropic coupling. The combined criterion in the next
+paragraph gives an alternative certified allocation.
+
+\paragraph{Combining the moment tests before taking suprema.}
+There is an additional way to retain the correlation
+between the five component energies. Write
+\(e^\perp=e-e^0\) and \(w^\perp=w-w^0\).
+For any corner let
+\[
+ \ell=e^0+w^0+\gamma(e^\perp+w^\perp),
+ \qquad \gamma=3/5 .
+\]
+Because \(\gamma^2>1/3\), the two color amplitudes
+in Eq.~\eqref{ym:bridge-connected-moment-budget}
+satisfy
+\begin{align*}
+ B^2&\le(e_A^0+\gamma e_A^\perp)
+           (e_B^0+\gamma e_B^\perp),\\
+ J^2&\le(w_A^0+\gamma w_A^\perp)
+           (w_B^0+\gamma w_B^\perp).
+\end{align*}
+Apply Cauchy--Schwarz to the sum of the two square
+roots. This gives \((B+J)^2\le\ell_A\ell_B\).
+If \(u_C\le U_*\), Young's inequality bounds the
+single-corner axis contribution by
+\[
+ (\sqrt{e_A^0}+\sqrt{u_Bw_A^0})^2
+ \le a_A=(1+\lambda)e_A^0+
+                 (1+1/\lambda)U_*w_A^0
+\]
+for any \(\lambda>0\), and analogously for \(B\).
+If \(\ell_C\le L_*\), then
+\(\ell_A\ell_B\le L_*(\ell_A+\ell_B)/2\).
+Defining \(S_C=2a_C+L_*\ell_C\) yields the
+joined bound for unequal corners
+\[
+ e_{AB}\le \frac{S_A+S_B}{2(1-U_*)^2}.
+\]
+Choose \(U_*=.075\), \(L_*=.25\), and
+\(\lambda=1/4\). A uniform \(S_C<1369/7680\)
+then implies \(e_{AB}<5/24\), sufficient for
+the ordinary row comparison with \(q=1/2\).
+
+The full-spin cutoff estimates act on these
+combined ratios as well. For \(\ell\) the
+weights of the four orthogonal component norms
+are \(1,\gamma,1,\gamma\). For \(S\) they are
+\(2.75,.15,1,.15\), in the same order
+\(e^0,e^\perp,w^0,w^\perp\).
+The unnormalized cutoff errors are at most \(h\)
+and \(\sqrt{2.75}\,h\), respectively, by the
+operator norms of the weighted projections.
+With the bounds on \(h,m,L\) above, finite
+cap-two inequalities
+\[
+ u_K\le .074,\qquad
+ \ell_K\le .245,\qquad S_K\le .171
+\]
+suffice for the three full-spin inequalities.
+
+The algebra leading to the three sufficient tests
+requires six raw moments. Let
+\(\overline H=\mathbb E_gH\), \(m(g)=\mathbb E_YH(g,Y)\),
+and let all norms in the following definition be in
+the magnetic output probability.
+\begin{align*}
+ M&=\mathbb E_g m(g), & Z&=\mathbb E_g m(g)^2,\\
+ U&=\|\overline H\|^2, &
+ V&=\mathbb E_g\|H(g,\cdot)\|^2,\\
+ U_0&=\|P_0\overline H\|^2, &
+ V_0&=\mathbb E_g\|P_0H(g,\cdot)\|^2.
+\end{align*}
+The constant and three centered components are
+orthogonal. Therefore the identities
+\[
+ u=\frac{Z}{M^2}-1,\quad
+ e^0=\frac{U_0}{M^2}-1,\quad
+ w^0=\frac{V_0-U_0-Z}{M^2}+1
+\]
+follow by subtracting their respective squared norms.
+The same identities without the subscript zero give
+\(e+w=(V-Z)/M^2\) and
+\(e^0+w^0=(V_0-Z)/M^2\). Thus
+\begin{align*}
+ \ell_K&=(.6V+.4V_0-Z)/M^2,\\
+ S_K&=(1.75U_0+.85V_0+.15V-Z)/M^2-1.75 .
+\end{align*}
+For the rounded moments use the positive lower
+mean \(M-\varepsilon\) with
+\(\varepsilon=2\times10^{-14}\). The sufficient
+directed polynomial inequalities are
+\begin{align*}
+ 1.074(M-\varepsilon)^2-Z-\varepsilon &\ge 0,\\
+ .245(M-\varepsilon)^2+Z-.6V-.4V_0
+     -2\varepsilon &\ge 0,\\
+ 1.921(M-\varepsilon)^2+Z-1.75U_0
+  -.85V_0-.15V-3.75\varepsilon &\ge 0 .
+\end{align*}
+All coefficients are exact rational decimals.
+The new tests have the same polynomial degree
+and input domain as the five separate tests.
+
+\paragraph{Complete connected six-face certificate.}
+The exact cap-two moment polynomial has now passed
+all three directed inequalities on every ancestor.
+Each of eight rational charts is covered by twelve
+initial product simplices, with exact subdivision.
+The complete certificate contains 288 chart-target
+roots and 2590 accepted leaves. An independently
+reconstructed affine Bernstein tensor, or a direct
+root-to-leaf polar form in the same independent
+basis, checks all 173076750 exact controls. Every
+root minimum is strictly positive and every leaf is
+accepted. The finite coefficient rounding charge
+is included in each directed inequality. As a separate
+control, the complete reconstructed moment
+polynomials reproduce the six independently
+computed exact moments at a fixed rational ancestor.
+
+Using the full-spin tail bounds in the preceding
+derivation, the certified inequalities imply
+\(u<.075\), \(\ell<.25\) and \(S<.176393\).
+The latter follows by squaring the rational upper
+bound
+\[
+ (1+m/L)\,.413522+1.659\,h/L .
+\]
+The joined row variance for unequal ancestors
+therefore satisfies
+\[
+ e_{AB}<\frac{.176393}{.925^2}
+ =\frac{176393}{855625}<\frac{5}{24}.
+\]
+The actual-return row-diameter comparison of
+Section~\ref{ym:bridge-signed-row} gives
+\[
+ q\ge \frac{e_{AB}}{1-3e_{AB}+e_{AB}^2}.
+\]
+The right side at the above upper bound is
+\(150926260625/310429849199<.49\). Thus both the
+registered \(q=1/2\) and the slightly stronger
+\(q=.49\) comparison follow from the uniform
+finite certificate and the full-spin tail estimate.
+
+The graph consists of two complete spatial corners
+sharing the radial edge. Restoring the bivalent rim
+vertices gives twelve sites, seventeen spatial links,
+and six faces. The ordinary periodic time ring has
+\(P\ge3\) elementary steps. For any early pin
+\(b=X_0\), terminal time \(2\le t\le P-1\), and
+square-integrable terminal test, write
+\(K_j=L_j^*L_j\) for the conditional prediction
+operators using \(b,X_{t-j}\) and their actual
+marginals. The finite full-spin comparison is
+\[
+ (1+q)K_1-K_2\preceq qI .
+\]
+The identical result in conditional variance
+notation is \(D_2\le(1+q)D_1\).
+The proof applies at \(\beta_t=\beta_s=11949/5000\),
+with all site gauge integrations and a single
+common output conjugation. The complete exact
+certificate and its paper implication have received
+independent same-family checks. Integrated
+cross-family mathematical review remains pending.
+Uniform comparison with arbitrary spatial lateral
+pins, spatial-block gluing on growing lattices,
+and the running physical stride remain open.
+
+\subsection{From a local conserved stress tensor to an infrared estimate}
+\label{ym:bridge-stress}
+
+There is a possible operator route that starts with the
+stress tensor rather than a transfer probability. The
+November source reading summarized in
+the research status (p.~\pageref{ym:sec:status}) identifies a conserved stress
+tensor and the operator translation Ward identity on
+compact smeared words of each issued vacuum phase.
+An independent proof by this route would still need
+new all-state infrared bounds.
+
+The recent conditional supersymmetric result of
+\cite{Xu2026StressGap} motivates the form of the test.
+Its chiral-ring and supercharge identities belong to
+\(\mathcal N=1\) supersymmetric Yang--Mills. For ordinary
+pure Yang--Mills we isolate the piece of the argument
+using the translation charge. For this local stress calculation use Minkowski metric
+signature \(+---\), opposite to the convention of
+Eq.~\eqref{qft:metric}, a symmetric conserved tensor
+\(T_{\mu\nu}\), and the normalized antisymmetric
+derivative
+\[
+ U_{\alpha\beta\gamma}
+ =\frac12(\partial_\alpha T_{\beta\gamma}
+          -\partial_\beta T_{\alpha\gamma}),\qquad
+ u_\beta=g^{\alpha\gamma}U_{\alpha\beta\gamma}.
+\]
+Conservation implies
+\(u_\beta=-\tfrac12\partial_\beta\operatorname{tr}T\),
+where the first term of the trace vanishes. Symmetry
+of \(T\) makes the cyclic sum of \(U\) vanish.
+In four dimensions the trace-free hook is
+\begin{equation}\label{ym:bridge-hook}
+ D_{\alpha\beta\gamma}
+ =U_{\alpha\beta\gamma}
+  -\frac13(g_{\alpha\gamma}u_\beta
+               -g_{\beta\gamma}u_\alpha).
+\end{equation}
+Contracting its first and third indices gives zero.
+This projection allows a nonzero trace anomaly.
+A scalar stress improvement
+\((\partial_\mu\partial_\nu-g_{\mu\nu}\Box)\phi\)
+contributes only metric-trace terms to the antisymmetric
+derivative and thus gives zero in \eqref{ym:bridge-hook}.
+
+\paragraph{Recover the translation charge.}
+Choose a constant vector \(a^\mu\), a smooth step
+\(\theta(x^0/R)\) equal to zero in the sufficiently early
+past and one in the sufficiently late future, and define
+\begin{align*}
+ V_\mu&=\tfrac16 x^2 a_\mu\theta(x^0/R),\\
+ B_{\alpha\beta}&=\partial_\alpha V_\beta
+                         -\partial_\beta V_\alpha,\qquad
+ w_\beta=\partial^\alpha B_{\alpha\beta},\\
+ C_{\alpha\beta\gamma}
+ &=\tfrac12(3\partial_\gamma B_{\alpha\beta}
+            -g_{\alpha\gamma}w_\beta
+            +g_{\beta\gamma}w_\alpha).
+\end{align*}
+Antisymmetry gives \(\partial^\beta w_\beta=0\).
+The trace of \(C\) is \((3-4+1)w/2=0\) and its cyclic sum
+vanishes by the equation \(dB=0\).
+Direct differentiation gives
+\[
+ \partial^\alpha C_{\alpha\beta\gamma}
+  =\tfrac12(3\partial_\gamma w_\beta
+                   -\partial_\gamma w_\beta)
+  =\partial_\gamma w_\beta.
+\]
+In the future \(B=(x_\alpha a_\beta-x_\beta
+a_\alpha)/3\), \(w=a\) and \(C=0\); the past values are
+also zero. Let \(\chi(x/R)\) be a smooth cutoff equal
+to one for Euclidean radius at most \(2R\) and zero beyond
+\(3R\). Define the compactly smeared charge
+\[
+ L_R=-\int \chi(x/R) C^{\alpha\beta\gamma}(x)
+                         D_{\alpha\beta\gamma}(x)\,d^4x.
+\]
+Because the test tensor has the same hook symmetry and zero
+trace, it pairs with \(D\) exactly as with
+\(\partial_\alpha T_{\beta\gamma}\). Integrating by parts
+leaves the main term \(\int\chi\,\partial^\gamma w^\beta
+T_{\beta\gamma}\) and a derivative-of-cutoff term.
+On the time strip \(|x^0|\le R\) the cutoff derivative
+has spatial radius at least \(\sqrt3 R\). It is therefore
+spacelike from the support of any fixed compact local test
+for large \(R\). Locality kills its commutator with that test.
+Replacing \(w\) by \(a\theta\) in the main term gives
+another such spacelike term after integration by parts
+using \(\partial^\gamma T_{\beta\gamma}=0\).
+The remaining term is the ordinary translation charge with
+unit-integral time smear \(\theta'(x^0/R)/R\).
+Thus on the common compact-word domain, with consistent
+translation sign, \(i[L_R,A]=\partial_a A\) for every fixed
+local test \(A\) once \(R\) is large. This derivation uses
+the actual conserved tensor and charge identity supplied
+by a local theory.
+
+\paragraph{The quantitative hypothesis.}
+Let \(P_E\) be the spectral projection of \(H\) to
+\([0,E]\), and put
+\[
+ B(E)=\max_I\|P_E D_I P_E\|,qquad
+ G(E)=\max_{I,\nu}\|P_E\partial_\nu D_I P_E\|,
+\]
+with \(I\) running over the finite tensor components.
+Assume compatible energy-compressed field forms for
+these norms and their polynomial large-energy growth.
+The scaling dimension of \(D\) is five. The proposed
+strict entry condition and soft-transfer estimate are
+\begin{equation}\label{ym:bridge-stress-premise}
+ \begin{split}
+ \liminf_{E\downarrow0}\frac{B(E)}{E^5}&=0,\\
+ \|P_E(D_I)_{\le\tau}P_E\|
+ &\le C E^{5-\alpha}\tau^\alpha,
+ \qquad 0<\tau\le E\ll1,\quad\alpha>1 .
+ \end{split}
+\end{equation}
+The transfer subscript denotes a smooth localization of
+the four-momentum difference between the two states.
+This includes matrix elements between arbitrary normalized
+vectors of energy below \(E\). On each transfer shell away
+from the origin one can divide by a derivative in a component
+of the momentum difference. A smooth angular partition and
+dyadic shells give a summable bound \(C G(E)/\tau\) on
+the high-transfer contribution. Putting
+\(b=B(E)/E^5\), \(g=G(E)/E^6\), and \(s=\tau/E\) yields
+\[
+ b\le C(s^\alpha+g/s).
+\]
+Optimize in \(0<s\le1\); for small \(g\) take
+\(s\) proportional to \(g^{1/(\alpha+1)}\), producing
+\[
+ b\le C' g^p,\qquad p=\frac{\alpha}{\alpha+1}.
+\]
+For the bounded regime, choose a fixed \(K\) sufficiently
+large that the transfer filter at \(KE\) equals one on all
+momentum differences of states in the band \(P_E\), using
+the forward-cone spectrum. Apply the soft estimate at
+\(E'=\tau'=KE\) and compress down to \(P_E\), giving
+\(B(E)\le C_0 E^5\). This also controls \(g\ge1\).
+Combining the low-energy envelope with the polynomial
+large-energy assumption gives, uniformly for small \(e\),
+\(B(Ke)\le C e^5 K^m\) for \(K\ge1\), choosing \(m\)
+sufficiently large. This supplies the energy factor in the
+intermediate-band tail below.
+The superlinear exponent \(2p>1\) is the critical gain.
+
+For clarity, the main scale choice in the conditional
+iteration can be made explicit. Take
+\[
+ E_n=e(1+2^{-n})/2,\qquad
+ h_n=E_n-E_{n+1}=e2^{-n-2},\qquad
+ R_n=L2^{2n}/e .
+\]
+The translation Ward identity for \(D\) bounds its
+derivative on the smaller band by the commutator with
+\(L_{R_n}\). The contribution with intermediate energy
+at most \(E_n\) is at most \(C R_n^4B(E_n)^2\),
+since the smooth test of the charge has an \(L^1\)
+scale of order \(R_n^4\). For higher intermediate
+energy, the transfer in the charge is at least \(h_n\).
+Its smooth Fourier tails and the polynomial field
+bounds give an additional term
+\(C_N R_n^4(R_nh_n)^{-N}e^{10}\) for large
+enough \(N\), after summing energy bands. One first
+mollifies the local fields and inserts the intermediate
+spectral cuts, then removes the mollification using
+the assumed norm bounds. With \(b_n=B(E_n)/e^5\) the
+normalized recursion has the form
+\[
+ b_{n+1}\le
+ C L^{4p}2^{8pn}b_n^{2p}
+ +C_N L^{(4-N)p}2^{(8-N)pn}.
+\]
+Choose positive \(\lambda,\kappa\) with
+\(\lambda(2p-1)>8p\),
+\(\kappa(2p-1)\ge4p\). Choose \(N\) large enough
+that the tail exponents are strictly smaller than those
+of \(L^{-\kappa}2^{-\lambda n}\). An induction bound
+\(b_n\le c L^{-\kappa}2^{-\lambda n}\) then closes:
+take \(c\) small to pay the nonlinear constant, \(L\)
+large for the tail, and choose one sufficiently small
+entry energy \(e\) using \eqref{ym:bridge-stress-premise}.
+Monotonicity of \(B\) gives
+\(P_{e/2}D_I P_{e/2}=0\).
+The same separated-transfer charge estimate makes
+\(L_R P_{e'}\) and \(L_R^* P_{e'}\) tend to zero for
+each fixed \(e'<e/2\).
+Pairing the translation Ward identity against finite-energy
+vectors and cyclic local words forces \(H P_{e'}=0\).
+With a unique invariant vacuum in the selected phase
+this yields a positive gap. This bootstrap is a conditional
+paper result, and the domain of the Ward pairing below is
+part of its hypotheses.
+
+\paragraph{The energy domain is an additional mathematical step.}
+The reconstructed compactly smeared word domain is dense.
+Its smooth energy graph-core property, discussed in
+the research status (p.~\pageref{ym:sec:status}), by itself gives no continuity
+for all unbounded field actions. A sufficient extra
+input is polynomial bounds for compatible filtered point-field
+forms of the fields and their adjoints. Here compatibility
+means that filtering both external time variables in the
+original word correlation agrees with the corresponding
+bounded forms on the energy bands. This is stronger than
+bounds on vacuum tube correlators.
+
+Under this hypothesis, consider projections \(P_n\) onto
+unit energy intervals \([n,n+1)\). If a common-band norm
+of a field grows as \(C(1+E)^m\), the transfer support of
+\(P_n A(f)P_k\) is within a fixed energy-width interval
+about \(n-k\). For compact smooth spacetime smear \(f\)
+the transfer-filtered Fourier tails imply, for each \(N\),
+\[
+ \|P_n A(f)P_k\|
+ \le C_{N,f}\,(1+\max(n,k))^m(1+|n-k|)^{-N}.
+\]
+Multiply this bound by \((1+n)^l/(1+k)^{l+m}\).
+Using \(1+n\le(1+k)(1+|n-k|)\), the resulting block norm
+is bounded by \(C(1+|n-k|)^{l+m-N}\). Its row and column
+sums are finite for \(N>l+m+2\). The Hilbert-space
+Schur test gives continuity from energy graph order
+\(l+m\) to order \(l\).
+Thus the fields preserve the full smooth energy domain
+\(\bigcap_l\operatorname{Dom}(1+H)^l\) and compact-word
+identities extend by graph-core density, provided the
+compatible band-form bounds hold for the required cyclic
+fields. This is a sufficient, conditional domain promotion.
+In particular the final Ward pairing with an arbitrary
+low-energy vector \(\psi\) needs
+\(A^*\psi\) to be defined (or a separately justified weak
+pairing). A small curl does not automatically control
+all the other unbounded field domains.
+
+\paragraph{A vacuum spin-two test and two limitations.}
+For timelike momentum \(k=(\omega,\mathbf p)\),
+\(s=k^2>0\), use the positive spin-two spectral convention
+of \cite{Karateev2022Stress}, in which the transverse
+traceless polarization projector is multiplied by \(s^2\)
+and integrated against \(d\rho_2(s)\)
+and \(d^3p/(2\omega(2\pi)^3)\).
+A conserved spin-zero tensor amplitude is proportional to
+\(k_\mu k_\nu-sg_{\mu\nu}\); its hook projection is zero.
+For spin two the hook equals
+\(i(k_\alpha T_{\beta\gamma}-k_\beta T_{\alpha\gamma})/2\).
+Sum the Euclidean squared norm of all ordered components
+over the five polarizations, taking spatial momentum along
+the third axis. Put \(K=2\omega^2-s\). The transverse
+basis has squared Euclidean lengths \(1,1,K/s\);
+the corresponding bivectors with \(k\) have ordered
+squared lengths \(2K,2K,2s\).
+The symmetric traceless polarization sum then yields
+the weight
+\[
+ W(s,\omega)=\tfrac12sK^2+\tfrac32s^2K+\tfrac12s^3,
+ \qquad 2\le\frac{W}{s\omega^4}\le\frac52.
+\]
+Hence the squared vacuum band norm
+\(V(E)=\sum_I\|P_E D_I\Omega\|^2\) obeys, for constants
+\(c,C>0\),
+\[
+ c E^6\int_{(0,E^2/4]}s\,d\rho_2(s)
+ \le V(E)\le C E^6\int_{(0,E^2]}s\,d\rho_2(s).
+\]
+The upper bound uses \(\omega\le E\) and integrated
+mass-shell measure \(O(E^2)\). The lower restricts
+\(|\mathbf p|\in[E/4,E/2]\) and \(s\le E^2/4\).
+In the positive Lorentz-covariant representation, if
+the nonzero null-cone component is annihilated by the hook
+as in the specified source assumptions and the derivative
+kills the zero-momentum atom, these bounds identify the
+strict vacuum condition
+\[
+ V(E)=o(E^{10})
+ \quad\Longleftrightarrow\quad
+ \rho_2((0,u])=o(u).
+\]
+Indeed \(\int_{(0,u]}s\,d\rho_2=o(u^2)\) is sufficient
+and necessary by the two bounds, and positive-measure
+dyadic summation gives the equivalent unweighted form.
+For the positive reflected point return, the Laplace
+transform then has decay \(o(t^{-10})\) under polynomial
+large-energy growth. This condition is a useful vacuum
+spectral target; the operator criterion
+\eqref{ym:bridge-stress-premise} requires more.
+
+Two controls isolate the missing information. For the
+four-dimensional free massless scalar, the vacuum stress
+tensor creates two particles with an amplitude homogeneous
+of degree two. The hook derivative contributes one further
+degree. Each massless one-particle integration measure
+has scaling degree two, so the squared low-energy
+vacuum amplitude scales as \(E^{6+4}=E^{10}\), with a
+strictly positive coefficient. The free massless theory
+therefore fails the strict entry scale. In a different
+control, a conserved generalized free spin-two tensor
+with positive spectral density proportional to \(s\)
+has a stronger low-energy vacuum scale even with gapless
+spectrum; its linear charge fails to generate translations
+on its local fields. The existence of the true
+translation Ward identity and the spectral hypotheses
+must both enter the proof.
+
+A further free-field calculation targets a different
+hypothesis in the operator route. For the massless scalar
+on Fock space let \(P_E\) project onto total energy at
+most \(E\). In a spatial ball of radius \(r\), the proposed
+uniform compression bounds on the separate abelian
+equal-time configuration and momentum algebras are
+\[
+ \sup_{\|F\|\le1}\|P_E(F-\langle F\rangle_0)P_E\|
+ \le C(Er)^j,\qquad j=1\ \text{or}\ 2,\quad Er\ll1 ,
+\]
+respectively; the powers double for parity-even
+observables. The mechanism is to split one-particle modes
+at \(|k|=E\), use the high-mode vacuum Gaussian
+convolution on the joint commuting coordinate algebra,
+and control the low-mode shift by the energy and the
+spatial support via a Sobolev frame estimate. The
+paper proof and sharpness controls await independent
+review. This is a calibration of uniform all-state
+local projection estimates for commuting observables;
+the true noncommuting stress-curl projection and
+pure Yang--Mills analogue remain open.
+
+\subsection{The research frontier in one mathematical map}
+\label{ym:bridge-frontier}
+
+The approaches above share the same requirement of an infrared
+scale that survives the physical limit. They can be summarized
+by their remaining inputs.
+\begin{itemize}
+\item \emph{Doubling the physical box.} A controlled small
+short-side upper cost \eqref{ym:bridge-seed-cost}, on the
+actual running family at a fixed physical scale, and the
+uniform observable/return hypotheses of the recurrence.
+\item \emph{Original Wilson slice route.} A returned weak
+conditional defect for all bounded tests, as in
+\eqref{ym:bridge-replica} or the two-ended bridge,
+and the requisite persistence condition for the chosen
+version. Tensor networks give positive Gram data with
+controlled spin tails. Current strong finite results use
+one small open geometry or a strongly anisotropic regime.
+\item \emph{Induced-law route.} A physical overlap-block
+coefficient, for example a positive margin
+\eqref{ym:bridge-opt-margin}, and a growing-box residual
+variance bound with compatible defect scale. The UV
+comparison addresses the law and errors, while the
+non-Abelian infrared coefficient remains unknown.
+\item \emph{Stress-tensor route.} The genuine local charge in
+the constructed phase, domain extension and compatible
+energy norm bound, and both estimates in
+\eqref{ym:bridge-stress-premise}. The vacuum spin-two
+calibration is one test of an ingredient.
+\end{itemize}
+The rigorous target remains a spectral threshold above the
+vacuum of a nontrivial four-dimensional continuum gauge
+theory. A sequence of exact finite calculations can close
+particular intermediate inequalities, provided their
+geometric and scale assumptions are tracked. This is the
+criterion by which the numerical research should be
+evaluated.
