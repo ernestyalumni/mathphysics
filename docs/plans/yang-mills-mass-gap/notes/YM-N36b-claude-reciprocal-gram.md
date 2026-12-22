@@ -1,5 +1,8 @@
 # YM-N36b. Reciprocal-normalized 8x8 prediction Gram on the SU(2) corner (implementation)
 
+> **Review notice, December 22, 2026.** Independent paper review YM-N36bcr (`3ec59021c`): the corrected centered pencil and Lemma H are accepted in the setting of this note, with the precision amendments listed there, which are not yet written into the text
+> below. That review did not rerun the arithmetic.
+
 Dependencies: N35C (6)-(7), N35D, N36, N35Cr (addenda), and the N36b packet note. Evidence in
 `ledger/evidence/YM-N36b/`, registration `registration.md` committed first (8a5599036).
 
