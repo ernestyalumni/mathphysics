@@ -8,7 +8,9 @@
 //! exact degree for exp(beta cos) sin^2 and product rules on S^2.
 //!
 //! Usage: ym_n41f11x_audit MODE [invariant.csv [moments.csv]]
-//!   MODE = moments | search | tail | joined | haar | identity | cover | cover-tight
+//!   MODE = moments | search | tail | joined | haar | cover | cover-tight | cover-mean
+//! and for the whole-table identity
+//!   ym_n41f11x_audit differences invariant.csv FIRST LAST > part.txt ; ym_n41f11x_audit identity part.txt ...
 
 use std::collections::HashMap;
 use std::env;
@@ -996,15 +998,35 @@ fn mode_haar() {
 
 // ---------- P7: identity of the whole table ----------
 
-fn mode_identity(table: &Table, threads: usize) {
-    let dimension = 1359;
-    let corner = Corner::physical(2, 16, true);
+fn identity_ancestors() -> Vec<[Quaternion; 3]> {
     let mut generator = Generator(1359);
-    let points: Vec<[Quaternion; 3]> = (0..dimension).map(|_| [generator.unit(), generator.unit(), generator.unit()]).collect();
-    let differences: Vec<[f64; 6]> = in_parallel(dimension, threads, |i| {
-        let (a, b) = (corner.moments(&points[i]), table.evaluate(&points[i]));
+    (0..1359).map(|_| [generator.unit(), generator.unit(), generator.unit()]).collect()
+}
+
+/// Differences of the two evaluations at ancestors first..last, one line each.
+fn mode_differences(table: &Table, first: usize, last: usize, threads: usize) {
+    let corner = Corner::physical(2, 16, true);
+    let points = identity_ancestors();
+    let rows = in_parallel(last - first, threads, |i| {
+        let (a, b) = (corner.moments(&points[first + i]), table.evaluate(&points[first + i]));
         [0, 1, 2, 3, 4, 5].map(|k| a[k] - b[k])
     });
+    for (i, r) in rows.iter().enumerate() {
+        println!("{} {}", first + i, r.map(|v| format!("{v:e}")).join(" "));
+    }
+}
+
+fn mode_identity(paths: &[String], threads: usize) {
+    let dimension = 1359;
+    let points = identity_ancestors();
+    let mut differences = vec![[f64::NAN; 6]; dimension];
+    for path in paths {
+        for line in fs::read_to_string(path).expect("differences").lines() {
+            let f: Vec<&str> = line.split(' ').collect();
+            differences[f[0].parse::<usize>().unwrap()] = std::array::from_fn(|k| f[k + 1].parse().unwrap());
+        }
+    }
+    assert!(differences.iter().flatten().all(|v| v.is_finite()), "missing ancestors");
     let largest = differences.iter().flatten().fold(0.0f64, |s, v| s.max(v.abs()));
     println!("largest pointwise difference over {dimension} ancestors {largest:.3e}");
     // Conjugations r and -r agree, so only half of the angular nodes are needed.
@@ -1192,6 +1214,40 @@ fn cover(p: Vec<f64>, tolerance: f64, depth: usize, limit: usize) -> Option<(usi
     Some((a.0 + b.0, a.1.max(b.1), a.2.min(b.2)))
 }
 
+/// Uniform lower bounds for the mean M itself, which has degree 4 and needs no square.
+fn mode_cover_mean(table: &Table, threads: usize) {
+    let epsilon = 2e-14;
+    for floor in [0.5605, 0.70] {
+        let mut terms: HashMap<[i32; 7], f64> = table.0.iter().filter(|(_, c)| c[0] != 0.0).map(|(e, c)| (*e, c[0])).collect();
+        let mut absolute: HashMap<[i32; 7], f64> = terms.iter().map(|(e, c)| (*e, c.abs())).collect();
+        *terms.entry([0; 7]).or_insert(0.0) -= floor + epsilon;
+        *absolute.entry([0; 7]).or_insert(0.0) += floor + epsilon;
+        let rounding = 2e5 * 2f64.powi(-53) * absolute_sum(&absolute);
+        let charts: Vec<Vec<f64>> = in_parallel(8, threads, |chart| chart_polynomial(&terms, chart));
+        let result = in_parallel(128, threads, |index| {
+            let mut p = charts[index / 16].clone();
+            for (bit, axis) in [1usize, 3, 4, 5].iter().enumerate() {
+                if (index % 16) >> bit & 1 == 1 {
+                    for c in 0..CELLS {
+                        if c / STRIDES[*axis] % SIDE % 2 == 1 {
+                            p[c] = -p[c];
+                        }
+                    }
+                }
+            }
+            power_to_bernstein(&mut p);
+            cover(p, 2.0 * rounding, 0, 12)
+        });
+        let accepted = result.iter().flatten().count();
+        let leaves: usize = result.iter().flatten().map(|r| r.0).sum();
+        let least = result.iter().flatten().map(|r| r.2).fold(f64::MAX, f64::min);
+        println!(
+            "M >= {floor}: roots accepted {accepted}/128 leaves {leaves} least coefficient {least:.3e} rounding bound {rounding:.1e}: {}",
+            if accepted == 128 { "PASS" } else { "FAIL" }
+        );
+    }
+}
+
 fn mode_cover(table: &Table, tight: bool, threads: usize) {
     let epsilon = 2e-14;
     let mut square: HashMap<[i32; 7], f64> = HashMap::new();
@@ -1293,7 +1349,9 @@ fn main() {
         Some("search") => mode_search(&Table::read(&arguments[2])),
         Some("tail") => mode_tail(&Table::read(&arguments[2])),
         Some("joined") => mode_joined(),
-        Some("identity") => mode_identity(&Table::read(&arguments[2]), 6),
+        Some("differences") => mode_differences(&Table::read(&arguments[2]), arguments[3].parse().unwrap(), arguments[4].parse().unwrap(), 4),
+        Some("identity") => mode_identity(&arguments[2..], 6),
+        Some("cover-mean") => mode_cover_mean(&Table::read(&arguments[2]), 4),
         Some("cover") => mode_cover(&Table::read(&arguments[2]), false, 4),
         Some("cover-tight") => mode_cover(&Table::read(&arguments[2]), true, 4),
         Some("haar") => mode_haar(),

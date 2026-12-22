@@ -72,3 +72,13 @@ the comparison uniform and replace the sign cover by a different one.
   S' = 2.4165 e0 + .93025 w0 + .0579 (e_perp + w_perp),
   with finite targets u_K <= .057, ell_K <= .094, S'_K <= .084. By C0s they would give
   e_joint < .0987 and q = .14. A double-precision cover is evidence for an exact certificate, not one.
+
+## Addendum 2 (after P8 and E1, before the run it describes)
+
+The theorem takes its mean floor .56 from an earlier packet on one closed corner. P9 replaces that import by the
+same table: M_2 >= .5605 on all 128 root boxes of the orthant cover, with the 2e-14 rounding charge. With the
+C0r bound |M - M_2| <= .000424 this gives M > .56 for the full-spin mean of the connected corner itself.
+Fail: a box is not accepted. E2, exploratory: the same with .70 in place of .5605.
+
+P7 was started as one run and reached its time limit after 280 s without output. It is rerun unchanged
+in nine resumable parts of 151 ancestors.
