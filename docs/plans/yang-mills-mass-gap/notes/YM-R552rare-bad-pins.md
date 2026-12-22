@@ -237,15 +237,15 @@ nice -n 19 ./rare r3  | cmp - $E/output-r3.txt     # seconds
 nice -n 19 ./rare r2  | cmp - $E/output-r2.txt     # 1 min
 nice -n 19 ./rare r2b | cmp - $E/output-r2b.txt    # 1 min
 nice -n 19 ./rare r1b | cmp - $E/output-r1b.txt    # 1 min
-nice -n 19 ./rare r1                               # 2 min; output-r1.txt is from the first build
+nice -n 19 ./rare r1  | cmp - $E/output-r1-replay.txt   # 6 min
 ```
 
-The build at 182f08381 changes only the first steps from the pin (logarithms). It is expected to reproduce output-r1.txt except for the entries that underflowed there; this was not rerun.
+The build at 182f08381 changes only the first steps from the pin (logarithms). Replay with it: r2 and r3 are byte-identical to the first build's outputs. In r1 only the y = 20 entries of models A and A2 change (output-r1-replay.txt). At 1/a = 64 they were void. At 1/a = 32 they were inaccurate by up to 0.004, from partial underflow. All values for G, B and C are unchanged.
 
 | Prediction | Outcome |
 |---|---|
 | 1. G independent of pins, matches formula | held (8 digits) |
-| 2. A, A2 saturate (change < 0.01 from y = 10 to 20); sup decreases with l | **first half failed** (0.015, 0.016: approach ~1/y); second held |
+| 2. A, A2 saturate (change < 0.01 from y = 10 to 20); sup decreases with l | **first half failed**: 0.015, 0.016 as first printed, 0.011, 0.013 with the repaired build (approach ~1/y); second held |
 | 3. B within 0.005 of 2/3 beyond L^2/8 + 3 L^(1/2) | held |
 | 4. C: max rho > 0.99 at k = 100 | held (0.9983 to 0.9995) |
 | 5. R2: ratio ≤ 1; interior-only ratio = 1/g_worst | held (0.69 to 0.71; equality to 4 digits) |
@@ -254,7 +254,7 @@ The build at 182f08381 changes only the first steps from the pin (logarithms). I
 | 8. C energy/variance < 0.02 at k = 100, decreasing in k | held (1.0e-3 to 3.3e-3) |
 | 9. R2b ratio ≤ 1 | held (0.29 to 0.58) |
 
-Recorded failure: entries y = 20 at 1/a = 64 in output-r1.txt are void (underflow), repaired in r1b.
+Recorded failure: the y = 20 entries of A and A2 in output-r1.txt are void at 1/a = 64 and inaccurate at 1/a = 32 (underflow). They are repaired in r1b and in output-r1-replay.txt.
 
 ## Not done / not checked
 
@@ -265,7 +265,7 @@ Recorded failure: entries y = 20 at 1/a = 64 in output-r1.txt are void (underflo
 - Whether the block dynamics of model B has a gap is not proved.
 - No two-dimensional phi^4 computation. The results are one-dimensional except Remark 2.5 and Section 3.
 - Nothing about the quantum SU(2) pinned law: (E2), (H1), the probability of half-instanton-like pins, and the screening at finite coupling are all open.
-- The program was not reviewed by another model family. Output r1 was not regenerated with the repaired build.
+- The program was not reviewed by another model family, and no independent program reproduces its numbers.
 
 ## Questions for the strategist
 
