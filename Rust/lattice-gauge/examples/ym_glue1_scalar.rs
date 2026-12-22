@@ -136,6 +136,7 @@ fn rate(theta0: f64, cell: f64, n: usize) {
         }
     }
     let (mut worst, mut accepted, mut smallest) = ((f64::INFINITY, [0.0; 2], [0.0; 3]), 0usize, h);
+    let mut largest = 0.0f64; // (l_s + l_t)/l_1 over the accepted weights
     while let Some((low, w, parent)) = stack.pop() {
         let high = [low[0] + w, low[1] + w];
         // weights of the parent cell first, then a coarse search; the decision always uses the fine quadrature
@@ -148,6 +149,7 @@ fn rate(theta0: f64, cell: f64, n: usize) {
         if r > 1.0 {
             accepted += 1;
             smallest = f64::min(smallest, w);
+            largest = largest.max((l[1] + l[2]) / l[0]);
         } else if w > cell / 64.0 {
             for d in [[0.0, 0.0], [0.5, 0.0], [0.0, 0.5], [0.5, 0.5]] {
                 stack.push(([low[0] + d[0] * w, low[1] + d[1] * w], 0.5 * w, l));
@@ -167,7 +169,7 @@ fn rate(theta0: f64, cell: f64, n: usize) {
             }
         }
     }
-    println!("theta0={theta0}: excluded on all cells ({accepted} accepted, smallest width {smallest:.5}); least pointwise ratio {:.5} at u={:?} weights={:?}", worst.0, worst.1, worst.2);
+    println!("theta0={theta0}: excluded on all cells ({accepted} accepted, smallest width {smallest:.5}, largest (l_s + l_t)/l_1 {largest:.3}); least pointwise ratio {:.5} at u={:?} weights={:?}", worst.0, worst.1, worst.2);
 }
 
 /// Smallest pivot of a Cholesky factorization of a + shift, or None if a pivot is negative.

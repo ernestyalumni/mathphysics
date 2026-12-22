@@ -1,0 +1,17 @@
+G = 0.252730817 (published 3D value 0.252731...)
+diagonal quotient: J(2.3898) = 0.236399; J = 1/4 at beta = 2.28641
+period 1: (1 + 4/b)^P = 1 + 1/G at beta = 1.0109
+period 2: (1 + 4/b)^P = 1 + 1/G at beta = 3.2616
+period 3: (1 + 4/b)^P = 1 + 1/G at beta = 5.6735
+period 4: (1 + 4/b)^P = 1 + 1/G at beta = 8.1283
+period 5: (1 + 4/b)^P = 1 + 1/G at beta = 10.6006
+r(6 beta) = I_2/I_1 = 0.897353
+tensor zeta=0: largest difference formula - monomial sum 2.78e-15; with the sign of the 2 zeta k term reversed 2.78e-15
+tensor zeta=0.075: largest difference formula - monomial sum 6.33e-15; with the sign of the 2 zeta k term reversed 1.25e-1
+tensor zeta=0.2: largest difference formula - monomial sum 2.94e-15; with the sign of the 2 zeta k term reversed 3.33e-1
+fock zeta=0  smallest Cholesky pivot of Gram - projection + 1e-9: 3.285e-2
+fock zeta=0.075  smallest Cholesky pivot of Gram - projection + 1e-9: 1.085e-1
+fock zeta=0.2  smallest Cholesky pivot of Gram - projection + 1e-9: 3.689e-1
+theta0=0.549306: excluded on all cells (123 accepted, smallest width 0.00623); least pointwise ratio 1.01065 at u=[0.5484722222222221, 0.5484722222222221] weights=[0.375, 0.4000000000000001, 0.125]
+theta0=0.52: NOT EXCLUDED at u_s=0.5438 u_t=0.5454 ratio=0.99996
+theta0=0.346574: NOT EXCLUDED at u_s=0.6233 u_t=0.6295 ratio=0.99983

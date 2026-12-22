@@ -1,0 +1,30 @@
+moments P=2 L=8 beta=2.3898 therm=200 meas=400 every=3 seed=3 zeta=0.075
+  u                    0.652573 +- 0.000356
+  m = E phi^2          0.475561 +- 0.000909
+  n = E phi phi'       0.409791 +- 0.001234
+  s = E phi chi        0.381225 +- 0.000870
+  t = E chi chi'       0.316342 +- 0.000865
+  E chi^2              0.409557 +- 0.000604
+  E Psi_zeta-phiphi'   1.119440 +- 0.000240
+  E Psi_0-phiphi'      1.246517 +- 0.000298
+  n - u^2/4 = 0.303328, s - u/4 = 0.218081 (both predicted nonnegative)
+moments P=2 L=8 beta=1.2 therm=200 meas=400 every=3 seed=3 zeta=0.075
+  u                    0.289889 +- 0.000459
+  m = E phi^2          0.250292 +- 0.000751
+  n = E phi phi'       0.021464 +- 0.000299
+  s = E phi chi        0.072568 +- 0.000266
+  t = E chi chi'       0.021409 +- 0.000314
+  E chi^2              0.250019 +- 0.000291
+  E Psi_zeta-phiphi'   3.175467 +- 0.000911
+  E Psi_0-phiphi'      3.260925 +- 0.000765
+  n - u^2/4 = 0.000456, s - u/4 = 0.000096 (both predicted nonnegative)
+moments P=2 L=8 beta=0.4 therm=200 meas=400 every=3 seed=3 zeta=0.075
+  u                    0.099048 +- 0.000417
+  m = E phi^2          0.250921 +- 0.000596
+  n = E phi phi'       0.002622 +- 0.000370
+  s = E phi chi        0.024887 +- 0.000208
+  t = E chi chi'       0.002795 +- 0.000434
+  E chi^2              0.250228 +- 0.000253
+  E Psi_zeta-phiphi'   46.972205 +- 0.006584
+  E Psi_0-phiphi'      25.495240 +- 0.002083
+  n - u^2/4 = 0.000169, s - u/4 = 0.000125 (both predicted nonnegative)
