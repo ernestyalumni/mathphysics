@@ -10,6 +10,12 @@
 \ifdefined\screenedition
   \geometry{paperwidth=1200pt,paperheight=700pt,margin=35pt,columnsep=18pt}
   \newenvironment{notesbody}{\begin{multicols}{2}\raggedcolumns}{\end{multicols}}
+  % multicols discards floats, so figures are set in place in this edition.
+  \makeatletter
+  \renewenvironment{figure}[1][]
+    {\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{figure}}
+    {\end{minipage}\par\medskip}
+  \makeatother
 \else
   \geometry{letterpaper,margin=0.85in}
   \newenvironment{notesbody}{}{}
