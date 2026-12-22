@@ -1,0 +1,10 @@
+largest pointwise difference over 1359 ancestors 1.998e-14
+kernel matrix factored, smallest pivot 2.755e-1
+moment M L2 norm of the difference 1.026e-13 uniform bound 4.183e-11
+moment Z L2 norm of the difference 2.539e-13 uniform bound 1.036e-10
+moment U L2 norm of the difference 2.646e-13 uniform bound 1.079e-10
+moment V L2 norm of the difference 3.484e-13 uniform bound 1.421e-10
+moment U0 L2 norm of the difference 3.211e-13 uniform bound 1.310e-10
+moment V0 L2 norm of the difference 2.399e-13 uniform bound 9.786e-11
+P7 uniform bound 1.421e-10: PASS
+exit 0

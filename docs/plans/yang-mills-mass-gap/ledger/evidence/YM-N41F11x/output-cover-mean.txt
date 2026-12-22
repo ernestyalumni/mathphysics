@@ -1,0 +1,2 @@
+M >= 0.5605: roots accepted 128/128 leaves 128 least coefficient 1.492e-1 rounding bound 1.5e-5: PASS
+M >= 0.7: roots accepted 128/128 leaves 128 least coefficient 9.748e-3 rounding bound 1.6e-5: PASS
