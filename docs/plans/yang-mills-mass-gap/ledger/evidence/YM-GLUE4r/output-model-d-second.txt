@@ -1,0 +1,10 @@
+p 0.0001  L 1  second/first 0.37992  pinned K_1 0.1443
+p 0.0001  L 2  second/first 0.37992  pinned K_1 0.2523
+p 0.0001  L 3  second/first 0.37992  pinned K_1 0.3416
+p 0.0001  L 4  second/first 0.37992  pinned K_1 0.4162
+p 0.0001  L 5  second/first 0.37992  pinned K_1 0.4803
+p 0.05    L 1  second/first 0.36352  pinned K_1 0.1317
+p 0.05    L 2  second/first 0.36403  pinned K_1 0.2290
+p 0.05    L 3  second/first 0.36451  pinned K_1 0.3111
+p 0.05    L 4  second/first 0.36450  pinned K_1 0.3807
+p 0.05    L 5  second/first 0.36450  pinned K_1 0.4411
