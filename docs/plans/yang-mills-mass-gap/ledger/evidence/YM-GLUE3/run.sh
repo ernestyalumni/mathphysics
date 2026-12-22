@@ -1,16 +1,17 @@
 #!/bin/sh
-# usage: run.sh BINARY OUTDIR [group ...]   groups: controls main low deconfined slab depth (default: all, in this order)
+# usage: run.sh BINARY OUTDIR [group ...]   groups: controls linear main low deconfined slab depth (default: all, in this order)
 # One process at a time on the device chosen by CUDA_VISIBLE_DEVICES, nice 19. Parameters fixed before the run.
 # Resume after an interruption: remove the incomplete cell from table.tsv (column 2 to 4), or restart it with first=<exteriors done>.
-B=$1; O=$2; shift 2; [ $# = 0 ] && set -- controls main low deconfined slab depth
+B=$1; O=$2; shift 2; [ $# = 0 ] && set -- controls linear main low deconfined slab depth
 # the first occurrence of a key counts, so the arguments of a cell precede the defaults
 avg() { nice -n 19 "$B" avg out="$O/table.tsv" "$@" histories=4 endpoints=64 depth=16 windows=8,16 2>&1 | tee -a "$O/log.txt" | grep summary; }
 for g in "$@"; do case $g in
 controls)
   { nice -n 19 "$B" transport; nice -n 19 "$B" response; } > "$O/selftest.txt" 2>&1
   for n in 2 3 4 6; do nice -n 19 "$B" run tag=gauss beta=1e8 n=$n pins=flat exteriors=30 tangential=64 crossing=64 sweeps=80 every=20 finish=300 inner=5 seed=$((200+n)) out=/dev/null; done 2>&1 | grep -E '^#|summary' > "$O/gauss.txt"
-  avg tag=zero beta=0 n=4 sides=8,8,8,8 therm=10 between=2 exteriors=2 tangential=16 crossing=16 depth=8 windows=4,8 seed=210
-  avg tag=strong beta=0.02 n=4 sides=8,8,8,8 therm=20 between=5 exteriors=4 tangential=32 crossing=32 depth=8 windows=4,8 histories=32 seed=211
+  avg tag=zero beta=0 n=4 sides=8,8,8,8 therm=10 between=2 exteriors=2 tangential=16 crossing=16 depth=8 windows=4,8 seed=210 ;;
+linear)
+  avg tag=strong beta=0.02 n=4 sides=8,8,8,8 therm=20 between=5 exteriors=4 tangential=32 crossing=32 depth=8 windows=4,8 histories=8 endpoints=16 seed=211
   avg tag=flat beta=2.3898 n=2 pins=flat inner=100 exteriors=2 tangential=32 crossing=32 depth=12 windows=6,12 histories=2 endpoints=600 seed=212
   avg tag=flat beta=2.3898 n=3 pins=flat inner=100 exteriors=10 tangential=32 crossing=32 histories=2 endpoints=200 seed=213 ;;
 main)

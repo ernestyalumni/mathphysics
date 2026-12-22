@@ -81,3 +81,8 @@ R of an exterior is (24 n^2 (n-1) mean_T + 8 n^3 mean_C)/|V|. Files: `log.txt` (
 
 The first start of the group `controls` was stopped after the cells gauss and zero: in `run.sh` the defaults preceded the arguments of the cell, and the program takes the first occurrence of a key, so the cell-specific windows, depths and numbers
 of histories would have been ignored. The order is reversed; nothing else is changed. The table and the log of the stopped start were deleted; it contained only the cell beta = 0 (all zeros).
+
+## Correction 2 (before any data run at nonzero beta)
+
+The cell beta = .02 was stopped after six minutes without a reading: the rejection step of the heat bath accepts about one proposal in a hundred at such a small coupling. It is run with 8 histories and 16 end points instead of 32 and 64.
+The groups are now `controls` (self-tests, gauss, zero; finished) and `linear` (strong, flat).
