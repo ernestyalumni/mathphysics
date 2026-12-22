@@ -1,4 +1,4 @@
-// Builds cuda/su2_update.cu and cuda/z2_enum.cu with nvcc only when the `cuda` feature is enabled. The default build
+// Builds cuda/su2_update.cu, cuda/z2_enum.cu and cuda/block_influence.cu with nvcc only when the `cuda` feature is enabled. The default build
 // stays std-only and needs no CUDA toolkit. The feature `na1` adds cuda/na1_window.cu: with nvcc if `cuda` is enabled
 // too, otherwise with the host C++ compiler as serial code (used for CPU validation).
 
@@ -37,6 +37,8 @@ fn build_na1() {
 fn main() {
     println!("cargo:rerun-if-changed=cuda/su2_update.cu");
     println!("cargo:rerun-if-changed=cuda/z2_enum.cu");
+    println!("cargo:rerun-if-changed=cuda/block_influence.cu");
+    println!("cargo:rerun-if-changed=cuda/su2_device.cuh");
     println!("cargo:rerun-if-changed=build.rs");
     if std::env::var_os("CARGO_FEATURE_NA1").is_some() {
         build_na1();
@@ -48,7 +50,7 @@ fn main() {
     let cuda = std::env::var("CUDA_HOME").unwrap_or_else(|_| "/usr/local/cuda".into());
     let arch = std::env::var("LG_CUDA_ARCH").unwrap_or_else(|_| "sm_86".into()); // RTX 3060
     let mut objs = Vec::new();
-    for name in ["su2_update", "z2_enum"] {
+    for name in ["su2_update", "z2_enum", "block_influence"] {
         let obj = format!("{out}/{name}.o");
         let status = std::process::Command::new(format!("{cuda}/bin/nvcc"))
             .args(["-O3", "-fmad=false", "-Xcompiler", "-fPIC", &format!("-arch={arch}"), "-c", &format!("cuda/{name}.cu"), "-o", &obj])

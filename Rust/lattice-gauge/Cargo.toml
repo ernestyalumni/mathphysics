@@ -31,3 +31,7 @@ required-features = ["cuda"]
 [[example]]
 name = "plaquette_scan_gpu"
 required-features = ["cuda"]
+
+[[example]]
+name = "ym_glue3"
+required-features = ["cuda"]
