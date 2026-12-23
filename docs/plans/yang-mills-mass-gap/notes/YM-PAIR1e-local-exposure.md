@@ -8,7 +8,9 @@
 
 ## Labels
 
-**Conjectured** pending independent paper review. These are conditional comparisons. The spatial exterior and the issued-law exposure budget remain essential. No measurement or priority claim.
+**Independent paper reviews accepted the conditional results** at `93378e89e`. The spatial exterior and the issued-law exposure budget remain essential. No measurement or priority claim.
+
+The same-family geometry review `09f786479` checked §§1–3, including the boundary conventions below. The separate source review `26c59b062` verified the Leake–Li specialization in §3 and includes the standalone proof `c0c681840` on continuous row spaces. The earlier column and temporal integration arguments were reviewed at `54a33838e` and `90164ab23`, respectively.
 
 ## Evidence and provenance
 
@@ -59,7 +61,7 @@ Take cuts at \(i-l\) and \(i+r\), with \(l,r\ge1\) and both cuts in T. Let \(B'\
  \ \le\ E_B\operatorname{Var}(F\mid B')
  \ \le\ \operatorname{Var}_B F .\quad}                            \tag{3}
 \]
-The exterior of the cut rows supplies no additional information on the interior given the two rows and B. This follows before integration from the slab decomposition, since each temporal variable belongs to just one slab. Thus for the left side it suffices to condition on the two rows. Observing the right cut alone leaves at least \(1-R_r^2\) of the variance on average. At each value of that observation, the left part remains a product of paths with changed right endpoint weights. Observing the left cut then leaves at least \(1-R_l^2\) of the remaining variance on average. The upper estimate follows by conditioning. If a cut would extend past T, retain the original end and omit its factor.
+The exterior of the cut rows supplies no additional information on the interior given the two rows and B. This follows before integration from the slab decomposition, since each temporal variable belongs to just one slab. Thus for the left side it suffices to condition on the two rows. Observing the right cut alone leaves at least \(1-R_r^2\) of the variance on average. At each value of that observation, the left part remains a product of paths with changed right endpoint weights. Observing the left cut then leaves at least \(1-R_l^2\) of the remaining variance on average. The upper estimate follows by conditioning. If a cut would extend past T, retain the original end, including any free temporal variables in its boundary slab, and omit that cut’s factor.
 
 In particular \(R_8\le(4/5)^4\) at \(\beta\le12/5\) by PAIR1b §4, so the retained fraction with both cuts is at least \([1-(4/5)^8]^2>69/100\). The resulting free spatial interval has fifteen rows. This is a relative comparison, including for arbitrarily small conditional variance. It does not make the variance of F given B comparable to its variance without B.
 
@@ -86,7 +88,7 @@ At stride eight in the benchmark range this is at least \(113/1250\).
 
 Lift this update to the complete conditional system by keeping only one of the two groups at random and resampling everything else given B and that group. The same bound holds, including for functions of the free temporal variables. Indeed on centered functions the two conditional expectation projections have range angle controlled by the same maximal correlation. The addition map from the direct sum of their ranges has squared norm at most \(1+2R_n\) by expanding the squared norm and using the correlation bound. Its product with its adjoint is the sum of the projections. This proves (5) for their average on the full space. Equivalently, functions orthogonal to the retained marginal contribute zero to both projections.
 
-Between consecutive kept rows lie \(2n-1\) free spatial rows. At the ends there are at most \(2n-1\), by the grid construction. Given the kept rows and B, these intervals can be resampled independently with the temporal layers of their incident slabs. This is a statement about an exact conditional update. A temporal layer can itself contain a large interacting component. There is no claim of low computational cost for producing that exact sample.
+Between consecutive kept rows lie \(2n-1\) free spatial rows. At the ends there are at most \(2n-1\), by the grid construction. Given the kept rows and B, these intervals can be resampled independently with the temporal layers of their incident slabs. If the first or last row is kept, the corresponding end interval has zero free spatial rows. Still draw any free temporal variables in that boundary slab. Draw free temporal layers wholly outside T as separate factors with both spatial neighbors fixed. This is a statement about an exact conditional update. A temporal layer can itself contain a large interacting component. There is no claim of low computational cost for producing that exact sample.
 
 For comparison, on a full four-dimensional Wilson torus of sides at least four, each link meets six squares with three distinct other links per square. The raw comparison matrix obtained by using \(\beta/4\) on all these neighbors has row sum \(18\beta/4\), which exceeds one at the benchmark. The conditional path application does not establish a block gap on that full graph.
 
