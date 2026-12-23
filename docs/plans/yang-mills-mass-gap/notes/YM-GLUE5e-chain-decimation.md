@@ -79,8 +79,8 @@ conditioning on histories.
 
 ## 3. Arbitrary good influence below one on chains
 
-Let the original graph be the line, or a compatible even
-periodic chain in a transfer representation. Retain every Lth
+Let the original graph be the line, or a periodic chain of period a multiple of 2L
+in a transfer representation. Retain every Lth
 site. Integrating the removed intervals preserves a strictly
 positive nearest-neighbor Gibbs specification on the retained
 chain: each eliminated connected interval has only its two
@@ -127,8 +127,8 @@ incident-open estimate and replica covariance identity imply
        <= osc(f) osc(g) b_c^ceil(n/4) / 2.               (3)
 
 For an infinite stationary line use a finite marginal segment
-of the retained chain containing these centers and a buffer
-of at least three sites on each end. Their witness regions,
+of the retained chain containing both test sites and these
+centers, with a buffer of at least three sites on each end. Their witness regions,
 conditional rows and static assumptions are interior; no
 hypothesis is imposed on the finite segment's endpoint rows.
 For a ring with period p>=2n (and p large enough for the
@@ -144,7 +144,8 @@ give the transfer gap above constants at least
     log(5)/(4L).                                       (4)
 
 The same applies to a fixed-system positive transfer matrix
-through its stationary ring return along compatible periods.
+with a simple vacuum through its standard stationary ring
+return along compatible periods.
 General cylinder readings on the stationary Markov line follow
 by conditional expectations at their separated boundary
 states and taking multiples of L. In particular there is no
