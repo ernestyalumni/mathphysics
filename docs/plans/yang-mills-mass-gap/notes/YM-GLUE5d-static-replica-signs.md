@@ -4,6 +4,10 @@ Author: Codex PI (December 23, 2026). Paper result, no measurement.
 Objects: GLUE4 Question S at fe40ec36d, GLUE5 (theta=0 in a chain) at
 ab02cabe1, GLUE8 at e80ad3508, and GLUE5c at 3d15fd80a.
 
+The strongest sufficient budget is the threshold-free (14) together
+with the connected-animal condition (12). Sections 1–7 retain the
+proof development and intermediate criteria.
+
 ## 1. Statement
 
 Let G be a finite interaction graph of maximum degree at most D >= 2.
@@ -405,10 +409,10 @@ This gives a better small-delta bound for general clique potentials.
 It also simplifies the interpretation of the result. The following
 derivation was checked by a separate Codex paper reader.
 
-Put epsilon=min(1,2 delta), c_1=(1-exp(-1))^(-1), and
+Put epsilon=2 delta-delta^2 (0<=delta<=1), and
 
     b_linear = 2^(D-1) [4z + epsilon
-                         + 2 c_1 epsilon/(1+epsilon)].  (14)
+                         + 2 epsilon/(1+epsilon)].      (14)
 
 Then (12) holds with b_linear in place of b_new, whenever
 e D_7 b_linear < 1. This remains a small-influence theorem,
@@ -417,7 +421,9 @@ but its cost is now linear in delta,z as they tend to zero.
 ### 8.1. One weighted witness instead of an odds threshold
 
 Use phi(t)=1-exp(-t) for t>=0. For the two good pin rows p,q
-and P=p tensor q, Q=q tensor p, write
+and P=p tensor q, Q=q tensor p, both pair laws contain the
+common submeasure min(p,q) tensor min(p,q) of mass at least
+(1-delta)^2. Thus TV(P,Q)<=epsilon. Write
 
     m=(P+Q)/2, h=|P-Q|/(P+Q), t=TV(P,Q)=E_m h.
 
@@ -432,16 +438,17 @@ In particular there is no inverse odds cutoff.
 
 For fixed unordered pair data let
 
-    w_x = min(1, sum_{A containing x} p_A)
+    w_x = 1-exp(-2 sum_{A containing x} |J_A|)
 
 be an upper bound for the conditional probability that x is
 incident to an open interaction, uniformly in its sign orientation.
-Let d_x be its graph degree; x of degree zero has w_x=0.
+It follows from conditional independence of the openings and
+omitting constraints which are ineligible to open. Let d_x
+be its graph degree; x of degree zero has w_x=0.
 Writing N=2^d_x, Fourier orthogonality and the even-set count
 give
 
-    sum_{A containing x} p_A
-       <= sum_A 2|J_A|
+    2 sum_{A containing x} |J_A|
        <= (1/2) sum_{s in {-1,+1}^N(x)} |l_x(s)|.
 
 The log odds are odd under simultaneous reversal of the
@@ -450,12 +457,11 @@ over the remaining N'=2^(d_x-1) assignments. The last
 half-sum over all orientations is exactly that restricted
 sum H. Therefore
 
-    w_x <= min(1,H)
-        <= c_1 sum_{s in the fixed half} phi(|l_x(s)|).   (16)
+    w_x <= phi(H)
+        <= sum_{s in the fixed half} phi(|l_x(s)|).       (16)
 
-Indeed phi is concave and subadditive on nonnegative
-arguments, sum phi(t_i)>=phi(sum t_i), and
-min(1,H)<=phi(H)/(1-exp(-1)). Ties cause no problem;
+The last inequality is subadditivity of phi on nonnegative
+arguments. Ties cause no problem;
 keeping a dummy orientation fixed loses no distinct value
 of the absolute odds.
 
@@ -468,7 +474,7 @@ position. For EVERY realized path of the auxiliary attempts,
 
     w_x <= sum of bad-site/copy indicators
            + sum of both-good rejection indicators
-           + c_1 sum_positions 1{both pins good at x}
+           + sum_positions 1{both pins good at x}
                                       phi(|actual l_x|). (17)
 
 If a bad or rejected attempt occurs, its indicator pays for
@@ -486,7 +492,7 @@ measurable in the common conditioned exterior. Thus
 E product w_x is bounded by the product over centers of
 
     (4N'-2) z + (N'-1) epsilon
-                     + N' c_1 2 epsilon/(1+epsilon).
+                     + N' 2 epsilon/(1+epsilon).
 
 This is bounded by b_linear^m. The conditional open
 indicators at separated centers use disjoint hyperedges,
