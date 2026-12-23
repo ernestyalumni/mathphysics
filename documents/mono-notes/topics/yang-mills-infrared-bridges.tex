@@ -2012,9 +2012,10 @@ The complete certificate contains 288 chart-target
 roots and 2590 accepted leaves. An independently
 reconstructed affine Bernstein tensor, or a direct
 root-to-leaf polar form in the same independent
-basis, checks all 173076750 exact controls. Every
-root minimum is strictly positive and every leaf is
-accepted. The finite coefficient rounding charge
+basis, checks all 173076750 exact controls. For each
+initial simplex the least control over its accepted leaves,
+after subdivision, is strictly positive, and no leaf is left
+undecided. The finite coefficient rounding charge
 is included in each directed inequality. As a separate
 control, the complete reconstructed moment
 polynomials reproduce the six independently
@@ -2105,9 +2106,11 @@ are nonnegative on all 128 boxes, without subdivision
 \(L=.6995\) gives
 \[
  e_{AB}<\frac{.08681}{(1-.0575)^2}<.0978,
- \qquad K_1\preceq .1201\,I,
+ \qquad K_1\preceq .1201\,I\ \hbox{ on centered functions},
  \qquad q\ge.137 .
 \]
+A second model family ran the program again from its source, with
+identical output.
 The total variation between two rows is at most
 \(\sqrt{e_{AB}}/(1-e_{AB})<.347\).
 
@@ -2135,38 +2138,64 @@ let \(\Lambda=\mathbb Z^4/\Gamma\) be a quotient in which
 that meets \(D\) is the same in \(\Lambda\) and in
 \(\mathbb Z^4\). The conditional law of \(D\) is therefore
 the same, and every true inequality for this law holds
-in \(\Lambda\) as well. A theorem that derives a
-volume-uniform gap from the inequality alone would
-give that gap on \(\Lambda\).
+in \(\Lambda\) as well. A theorem that derives uniform
+decay from the inequality alone would give that decay
+on \(\Lambda\). A theorem with a further hypothesis that
+fails on \(\Lambda\) is not excluded by this argument.
 
 Take \(\Lambda=\mathbb Z_P\times\mathbb Z_L^2\times\mathbb Z_T\)
 with \(P\) fixed and \(L,T\) large, with \(T/L\) bounded above and below. Let \(\phi(x)\) be half the trace
 of the straight loop through \(x\) around the side \(P\).
 It is gauge invariant. Multiplying by \(-1\) all links in the short direction
 that start in one layer preserves the Wilson weight and maps
-\(\phi\) to \(-\phi\), so \(\langle\phi\rangle=0\). If the
-transfer matrix along \(\mathbb Z_T\) had a gap \(m\)
-independent of \(L\), correlations of \(\phi\) would decay
-exponentially, and
+\(\phi\) to \(-\phi\), so \(\langle\phi\rangle=0\). Let
+\(f_t=L^{-2}\sum\phi\) be the average over the sites of slice \(t\).
+
+A criterion that contracts a transport distance between
+configurations, such as the block criterion below, bounds the
+covariances on the finite ring. Its constant is
+proportional to the number of links of a slice, hence to
+\(L^2\), and \(f_t\) has a Lipschitz constant of order \(L^{-2}\).
+The two factors cancel:
 \[
- \Big\langle\Big(\frac1{L^2T}\sum_x\phi(x)\Big)^2\Big\rangle
- \longrightarrow0 .
+ |\langle f_0f_t\rangle|\le C\,e^{-a\min(t,T-t)},
+ \qquad
+ \Big\langle\Big(\frac1T\sum_tf_t\Big)^2\Big\rangle\le\frac{C'}{T},
 \]
-Above the critical coupling \(\beta_c(P)\) of the short side the
-limit is positive. The bound on \(T/L\) matters here: at fixed \(L\) the
-transfer matrix has a gap, and the average tends to zero as
-\(T\to\infty\). The published values are approximately
+with \(C,C'\) independent of \(L\) and \(T\).
+Above the critical coupling \(\beta_c(P)\) of the short side
+the mean square on the right does not tend to zero. The bound on \(T/L\) matters here: at
+fixed \(L\) the transfer matrix has a gap, and the average tends to zero as
+\(T\to\infty\). The published numerical values are approximately
 \[
  \beta_c(2)=1.873,\quad \beta_c(3)=2.177,\quad
  \beta_c(4)=2.299,\quad \beta_c(5)=2.373,\quad
  \beta_c(6)=2.427 .
 \]
-At \(\beta=2.3898\) the sides \(P\le5\) are ordered; a Monte
-Carlo test in note YM-GLUE1 agrees. So no inequality on a region that
-fits into five sites, the six-face graph included, can
-imply a volume-uniform gap at this coupling. For
-single links the same note gives a proof on the quotient by
+They place the sides \(P\le5\) on the ordered side at
+\(\beta=2.3898\), and a Monte Carlo test in note YM-GLUE1 agrees. This is
+numerical evidence, not a proof. Given this order, no criterion of this
+kind can hold on a region that fits into five sites, the six-face
+graph included. For single links the same note gives a proof on the quotient by
 \(e_1+e_2\), where the loop has two links and an infrared bound applies.
+
+\paragraph{A uniform gap does not exclude order on a finite ring.}
+The bound on covariances is needed; a gap of the transfer matrix
+is not enough. On \(d=2^{2n+1}\) states let
+\[
+ K_n=\tfrac12\Big(I+\frac{J}{d}\Big),
+\]
+where all entries of \(J\) are one. The eigenvalues are \(1\), which is
+simple, and \(\tfrac12\), so the gap is \(\log2\) for every \(n\). On a ring
+of length \(n\) the partition function is
+\(\operatorname{Tr}K_n^n=1+(d-1)2^{-n}\). The paths that never change their
+state have the total weight \(d\,2^{-n}(1+1/d)^n\). The ratio of the two
+tends to one, because \(d\,2^{-n}=2^{n+1}\to\infty\). Let \(F=+1\) on half of the states
+and \(F=-1\) on the others. Its mean is zero, and on the constant paths the
+square of its average over the ring is one. So this mean square tends to one
+in spite of the gap. The number of excited states grows
+faster than their weight decays. To exclude a uniform gap one
+has to show order after \(T\to\infty\) at fixed \(L\).
 
 A sufficient criterion exists for thick blocks. For a block
 \(V\) of links let \(R_V\) be the average influence of one exterior link on \(V\),
@@ -2191,7 +2220,9 @@ at least
 \[
  \frac{\log(1/R_T)}{rT+1}
 \]
-in every volume. An exterior value that nearly cancels the field is allowed at
+on every torus whose periods are multiples of the period of the block pattern
+and at least \(4rT+8\). The couplings allowed here must agree on every update
+that the changed link cannot influence. An exterior value that nearly cancels the field is allowed at
 the start and counts only with the probability that it survives. A small
 probability under the stationary law is not enough. Independent two-state
 chains in time with transition \(e^{-m}\,1+(1-e^{-m})\pi\) and small
@@ -2200,7 +2231,7 @@ influence between them, and their gap \(m\) is arbitrary. The probability has
 to be uniform in the starting configuration. Massless Gaussian and Maxwell
 fields give \(R_T\ge1\) for every \(T\), as they must. No bound
 \(R_T<1\) is known for \(SU(2)\) outside strong coupling (note YM-GLUE4).
-The proof of this criterion is not settled. A reader of a second model family
+Both statements are conditional, and the proof of the criterion is not settled. A reader of a second model family
 found gaps in the written argument and proposed repairs; they are being
 checked.
 
