@@ -26,12 +26,12 @@ GLUE6o's anchor and separator membership checks carry through for every mask con
 The six replacements are only in their six marked action terms. Left and right multiplication and inversion preserve quaternion chord, so the scalar-part changes are bounded by the six individual radii. Their sum times beta bounds the exponent difference before normalization, pointwise on source, hidden and separator values in the experiment. Keeping the other action terms with their actual pins is important. In particular all three positive spatial squares through D remain, and no additional unaccounted square can read D. With the six marked corrections the remaining negative-square contributions and four W,J Haar integrations are exactly the conditions needed for GLUE6o (3); conjugation of the three positive spatial squares through X,R removes X. Integrating X,T,V with Haar in the base experiment leaves the full F, with the only D dependence through those three remaining staples. Its conditional field has length at most 3 beta, giving the required mean bound even with the arbitrary unmarked factors. Opposite V reference values are then implemented as in GLUE6o (7), using the true integrated source weight on normalization. No conditioning of a free source on fixed D was used in the application to odds.
 
 For any real observable f, applying the unnormalized density bounds to the integral of (f-a)^2 for all constant centers a proves (4) by minimizing. Applying the two directions to the sum and difference of the reference unit-variance observables gives the displayed ratio. If it is below one, the covariance in the true law is positive and
-[
+\[
 \operatorname{Corr}_P(f,g) \ge
 \frac{2\operatorname{Cov}_P(f,g)}{\operatorname{Var}_P(f)+\operatorname{Var}_P(g)}
 =\frac{1-\operatorname{Var}_P(f-g)/\operatorname{Var}_P(f+g)}
        {1+\operatorname{Var}_P(f-g)/\operatorname{Var}_P(f+g)}.
-]
+\]
 The hyperbolic subtraction and the zero-cost case yield (6).
 
 For precision in the paragraph following (5), use the supremum of **signed** correlations in GLUE6o (8), since that equation upper bounds a signed integrated covariance and its lower bound is positive. The pointwise covariance is bounded above by the signed supremum times its positive standard-deviation factors, and the same Cauchy bound holds once the supremum is known positive. This yields a positive-correlation witness r > 97/521. Alternatively the absolute supremum suffices by changing the observable sign. Thus there is no sign-selection gap or adverse change to the odds.
