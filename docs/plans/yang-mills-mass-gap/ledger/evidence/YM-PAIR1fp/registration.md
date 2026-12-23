@@ -216,3 +216,87 @@ Commands from the evidence directory after source freezes:
     ./BIN benchmark NEW_RAW_CSV
 
 This paper/source registration itself dispatches none of these.
+
+## Source interface completion, before execution
+
+The primary source is pair1fp.cu with directed interval helper
+pair1fp_interval.cuh; it includes the two unchanged pinned
+dependencies. From repository root the prospective compile is
+
+    nvcc -O3 -std=c++17 -arch=sm_86 -fmad=false -I Rust/lattice-gauge/cuda docs/plans/yang-mills-mass-gap/ledger/evidence/YM-PAIR1fp/pair1fp.cu -o NEW_BINARY
+
+No compile, GPU or arithmetic run was made at source freeze.
+All numerical text endpoints use %.17g roundtrip binary64,
+so enclosure verification interprets the exact binary value
+rather than its decimal spelling. Geometry staple order per
+transverse direction increasing is forward three links
+(U_nu(x),U_mu(x+nu),U_nu(x+mu)), then backward
+(U_nu(x-nu),U_mu(x-nu),U_nu(x-nu+mu)); path multiplication
+uses the pinned native daggers. IDs are unsigned positive-link
+indices. Synthetic trial indices 0..4095 per fixture and method.
+
+The H sidecar RAW_CSV.hcolumns.csv has header
+
+    cell,chain,root,column,middle_attempts,left_attempts,right_attempts,vmf_max,ambiguous,failed,field_error,logZ_width
+
+root-major, then column0..31. Complete END marker as primary
+raw schema. It records every column's attempt counts, including
+failure rows before abort. Independently aggregate into raw
+root counters: middle sum and max, endpoint combined left+right
+sum and max over either side, vmf max, OR failure/ambiguity,
+max field error and log width. The raw row summaries must agree
+with the separately sealed sidecar at both checkpoints.
+
+The timing stderr keys are outer_seconds=, H_seconds=,
+inner_seconds= (each %.9f). Existing failure and tilt maximum
+logs are independent diagnostics.
+
+Primary reducer commands:
+
+    python3 -B pair1fp_reduce.py controls NEW_JSON
+    python3 -B pair1fp_reduce.py synthetic RAW_CSV SHA NEW_JSON
+    python3 -B pair1fp_reduce.py cell RAW_CSV SHA NEW_JSON --hcolumns SIDECAR --hcolumns-sha SHA
+    python3 -B pair1fp_reduce.py cell TIMING_CSV SHA NEW_JSON --hcolumns SIDECAR --hcolumns-sha SHA --timing-log TIMING_STDERR
+
+The controls JSON is an object with passed (Boolean) and
+values (exact fraction strings). Common mathematical keys A,
+B,D,E,V,ratio,leaked_B,leaked_V,same_slice_V,
+shared_observed_A,lazy_V_a,lazy_delta,lazy_E_L,lazy_E_U,
+complete_E,complete_V and lazy_S_W,L,U,bias (names prefixed
+lazy_S_), with corresponding lazy_C_ keys. In general,
+because u is H-measurable, the erroneous cross product has
+expectation E[u P_H g]=E[ug]=E[g^2]=A. Thus the observed-u
+leak always forces the erroneous apparent V to zero.
+
+The synthetic report has raw_sha256,rows,groups (ordered
+fixture,method,means and se arrays in five-observable order),
+zero_target,zero_radius,zero_pass,tilted_delta (signed
+chord minus direct),tilted_radius,tilted_pass,passed.
+
+The cell JSON has cell,raw_sha256,rows,hcolumns_sha256,
+checkpoints (in checkpoint order),decision. Each checkpoint
+has checkpoint,means,se,covariance (5-by-5 component order),
+chain_means (four dictionaries),plugin,plugin_se,
+display_3se,decision. The plugin/SE/display dictionaries
+all use E_L,E_U,delta,V_L,V_U,ratio_lower,ratio_upper.
+Plugin delta keeps its signed unmodified point estimate;
+negative delta or Va invalidates the square-root bounds.
+Display delta is the largest plausible delta. Inconsistent
+E interval gives E_L/E_U null; inconsistent V interval
+gives V_L/V_U null. A full-sample or any undefined
+delete-block field gives null derivative SE. Haar decision
+HAAR_PASS/HAAR_FAIL. Benchmark checkpoint16 UNRESOLVED,
+checkpoint64 PROMISING_AUXILIARY or UNRESOLVED by the
+registered screen. Timing replaces checkpoints with timing
+(outer_seconds,H_seconds,inner_seconds,estimate_seconds,passed)
+and decision TIMING_PASS/TIMING_FAIL. All complete reduction
+outputs must preserve input hashes and exact decision flags.
+Independent reader can use mapped keys for its independent
+geometry or arithmetic gate report, with exact logical fields
+and directed interval comparisons.
+
+The sidecar gate, source build, exact algebra enumeration,
+arithmetic fixtures, synthetic tests, Haar calibration,
+independent schema/reducer comparison and timing remain
+required before any benchmark dispatch. No source-only
+commit is performance or physical evidence.
