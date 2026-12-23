@@ -15,7 +15,7 @@ The squared maximal correlation for each finite-interface smoothed prior is an e
 
 ## 1. The exterior normalizer is part of the approximation
 
-Fix the common pins \(z\). Let \(D\) denote the four-link source statistic of GLUE6lq, and \(A=A_z\) its normalized source-only distribution. The conditional source-only law of the remaining source links given \(D\) is fixed and independent of the separator. It is therefore enough to use \(D\) throughout conditional expectation and maximal correlation.
+Fix the common pins \(z\). Let \(D\) denote the four-link source statistic of GLUE6lq, and \(A=A_z\) its normalized source-only distribution. The conditional source-only law of the remaining source links given \(D\) is fixed and independent of the separator. It is therefore enough to use \(D\) throughout conditional expectation and maximal correlation. Namely, replacing a full-source test by its conditional expectation given \(D\) preserves its shell prediction and can only decrease its variance. Conversely every test of \(D\) is already a full-source test.
 
 Use the normalized interface factor \(K_\beta=e^{\beta s}/Z_\mathrm{tilt}(\beta)\), where \(Z_\mathrm{tilt}(\beta)=\int e^{\beta\operatorname{Re} U}\,dU\). Define
 \[
