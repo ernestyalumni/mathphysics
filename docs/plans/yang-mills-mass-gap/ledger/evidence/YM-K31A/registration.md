@@ -24,6 +24,13 @@ These are exact algebraic identities, not sampled outputs.
 ## Reduction status
 
 The coordinator checked the normalization, densities, eigenvalue, gap, and overlap algebra. No
-computational artifacts were generated. Independent adversarial and cross-family review remain
-required before the program relies on the packet. No native Wilson estimate was measured or
-claimed.
+computational artifacts were generated. No native Wilson estimate was measured or claimed.
+
+## Adversarial review of frozen commit `2e6c5b5b0`
+
+Lane D returned **ACCEPT WITH CORRECTIONS**. It independently reproduced every `K_G` entry from
+`p_G(0)=epsilon`, `p_G(1)=1`, and the good-refresh/bad-hold rule. The corrections applied in the
+successor commit specify the pinwise (rather than essential) infimum, state the uniform lower
+bound `q>=1/2`, and label the final `R_T` conditions as sufficient rather than necessary. The
+coupling formulas, countermodel, and negative conclusion were accepted. Cross-family review
+remains pending.

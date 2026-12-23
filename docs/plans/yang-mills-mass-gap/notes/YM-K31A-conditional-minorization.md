@@ -67,14 +67,16 @@ For the **unconditional fresh-pin mixture**, taking `c=0` where no bound is avai
 
 If `c(b)>=c_G>0` on `G`, then `alpha_z>=q_z c_G`. Consequently `inf_z q_z>0` and `c_G>0`
 suffice for an equilibrium-averaged fresh-pin minorant. They do **not** give worst-pin escape.
-That requires, for example,
+That requires, for example, a pinwise uniform bound
 
 \[
-  c_{\rm bad}:=\operatorname*{ess\,inf}_{z,\;b\in G^c}c(b)>0,
+  c_{\rm bad}:=\inf_z\inf_{b\in G^c}c(b)>0,
 \]
 
-or a separate integrated/collar/path estimate. Averaging over a reference pin law rather than
-the actual `mu_z` also does not prove a uniform conditional-kernel bound.
+or a separate integrated/collar/path estimate. If an essential infimum is intended instead, the
+measure on `(z,b)` and the treatment of null sets must be specified; an almost-everywhere bound
+alone is not a worst-pin bound. Averaging over a reference pin law rather than the actual `mu_z`
+also does not prove a uniform conditional-kernel bound.
 
 For a joint return, marginal good-pin probability must further be distinguished from coverage
 `p_G(x)=pi_z(G\mid x)`. The countermodel below makes this distinction quantitative.
@@ -136,7 +138,8 @@ Hence the bad pin has zero Haar minorant and the best uniform good-pin minorant 
 refresh is independent of the old `X`: conditional screening in this rank-one sense persists
 for every `epsilon>0`.
 
-Coverage also degenerates despite fixed nonzero marginal good-pin probability:
+Coverage also degenerates despite the uniform positive lower bound `q>=1/2` on marginal
+good-pin probability:
 
 \[
  p_G(0)=\epsilon,\qquad p_G(1)=1.
@@ -163,9 +166,9 @@ It is reversible with respect to uniform `pi_X`; on the centered subspace,
 Its best common-Haar minorant and its two-row overlap are also exactly
 `2 epsilon/(1+epsilon)`. At `epsilon=0`, `K_G=I`.
 
-Therefore fixed nonzero `q` and good-pin conditional refresh are compatible with arbitrarily
-small return gap and arbitrarily small uniform escape. Marginal `pi(G)` alone controls neither
-`p_G(x)` nor worst-row overlap.
+Therefore a uniform positive lower bound on `q`, together with good-pin conditional refresh,
+is compatible with arbitrarily small return gap and arbitrarily small uniform escape. Marginal
+`pi(G)` alone controls neither `p_G(x)` nor worst-row overlap.
 
 ## 5. Strongest honest route for lane A
 
@@ -183,15 +186,16 @@ Every collar energy multiplicity, additive defect, and bounded-test quantifier m
 in the final comparison. A separate theorem must then compare the resulting coupling/TV estimate
 with the actual terminal modulo-gauge cost defining `R_T`.
 
-For example, a separately proved comparison of the form
+For example, suppose `kappa>0` and a separate proof gives
 
 \[
- R_T\le 1-\kappa A_T+\eta_T
+ R_T\le 1-\kappa A_T+\eta_T .
 \]
 
-would yield `limsup_T R_T<1` only if the appropriate agreement probability satisfies
-`inf_T A_T>0` and `limsup_T eta_T<kappa inf_T A_T`. Neither the comparison nor these uniform
-bounds follows from Proposition 1.1.
+Then sufficient conditions for this bound alone to imply `limsup_T R_T<1` are
+`inf_T A_T>0` and `limsup_T eta_T<kappa inf_T A_T`. More generally, the displayed upper bound
+tends uniformly below one whenever `limsup_T(eta_T-kappa A_T)<0`. Neither the comparison nor
+these uniform bounds follows from Proposition 1.1.
 
 ## Verdict
 
