@@ -14,7 +14,7 @@ A separate signed transport test works at arbitrary coupling. Its required inequ
 
 ## Evidence
 
-From the repository root I read the schedule in YM-GLUE4 `1, the two product costs in YM-GLUE5 `2, and the global metric, extension and transfer steps in YM-GLUE6 ``1–6. The source commands print the text to the terminal. This note contains the calculation.
+From the repository root I read the schedule in YM-GLUE4 §1, the two product costs in YM-GLUE5 §2, and the global metric, extension and transfer steps in YM-GLUE6 §§1–6. The source commands print the text to the terminal. This note contains the calculation.
 
 ```sh
 H=docs/plans/yang-mills-mass-gap
@@ -96,7 +96,7 @@ Integrate along a shortest input geodesic. Couple the averaged output densities 
  \rho_1\le C\beta^3,\qquad C=\pi N M(N)/4,\qquad
  \rho_T\le (C\beta^3)^T .                                  \tag{4}
 \]
-The last step applies the one-round Lipschitz contraction on the full quotient \(T\) times as in GLUE6 `2. On the compact metric quotient, transport with the pseudometric equals transport of the pushforwards by disintegration, and Lipschitz duality applies. The one-round bound needs only its own period threshold for this iteration.
+The last step applies the one-round Lipschitz contraction on the full quotient \(T\) times as in GLUE6 §2. On the compact metric quotient, transport with the pseudometric equals transport of the pushforwards by disintegration, and Lipschitz duality applies. The one-round bound needs only its own period threshold for this iteration.
 
 For scale, a simpler estimate without gauge cancellation gives a useful larger elementary window. A single pin variation at unit speed has conditional score of variance at most \(\beta^2\). Thus geodesic transport per partner is at most \(k=\pi\beta/2\) times its input distance by total variation. Couple each update conditionally and charge each child to all current parents at rate \(k\). During a writer's lifetime each of its eighteen partners redraws at most once. Any live terminal dependence has at least \(T\) steps, since each edge of the genealogy advances at most eight stages, and a surviving last writer must occur after stage \(8(T-1)\). The initial writer survives at most to stage eight. Counting all path lengths gives
 \[

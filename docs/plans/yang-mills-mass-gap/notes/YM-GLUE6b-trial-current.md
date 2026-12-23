@@ -15,7 +15,7 @@ These reject particular upper estimates. The global quotient coefficient and the
 
 ## Evidence
 
-I used the sweep, conditional history, geodesic cost and signed test of YM-GLUE6a ``1, 5 at 64008b0fc. In that worktree I inspected the following text. Output was to the terminal.
+I used the sweep, conditional history, geodesic cost and signed test of YM-GLUE6a §§1, 5 at 64008b0fc. In that worktree I inspected the following text. Output was to the terminal.
 
 ```sh
 N=docs/plans/yang-mills-mass-gap/notes
@@ -23,7 +23,7 @@ git show HEAD:"$N/YM-GLUE6a-local-transport.md" | tail -40
 git merge-base --is-ancestor 64008b0fc HEAD
 ```
 
-The companion clarification to `5 distinguishes measurable integrable gauge subtraction in the inequality from uniformly enclosable choices in the grid argument. The calculations here are analytic.
+The companion clarification to §5 distinguishes measurable integrable gauge subtraction in the inequality from uniformly enclosable choices in the grid argument. The calculations here are analytic.
 
 ### 1. Trial I, a smooth triangular current
 
@@ -136,7 +136,7 @@ Distinct cross products have zero covariance by centering and each has second mo
 \]
 All time-zero and time-two neighbors here fit within the initial selection radius three. No averaging over favorable external starts was used.
 
-For unrestricted gauge subtraction, choose a remote **first-stage** time on each \(J\) line, for example \(t=5\) since its transverse parity is odd. In the early marginal that link is independent Haar, also independent of the segment and its velocity which use only times zero through two. No other times move on the line. The winding-angle argument in `3 now gives half of (9), still greater than one. In fact these winding observables have constant marginal distribution as the input varies, because the remote Haar link remains untouched. The expected **absolute** tangent speed can be large even when the derivative of every mean of that observable is zero. This is precisely why these estimates cannot lower bound optimal quotient transport.
+For unrestricted gauge subtraction, choose a remote **first-stage** time on each \(J\) line, for example \(t=5\) since its transverse parity is odd. In the early marginal that link is independent Haar, also independent of the segment and its velocity which use only times zero through two. No other times move on the line. The winding-angle argument in §3 now gives half of (9), still greater than one. In fact these winding observables have constant marginal distribution as the input varies, because the remote Haar link remains untouched. The expected **absolute** tangent speed can be large even when the derivative of every mean of that observable is zero. This is precisely why these estimates cannot lower bound optimal quotient transport.
 
 ## Not done / not checked
 
