@@ -1,0 +1,91 @@
+{
+  "schema": "glue7-finite-transport-controls-v1",
+  "cases": [
+    {
+      "name": "tiny-positive",
+      "expected_status": "optimal",
+      "expected_cost": "1/1000003",
+      "left": [{"common": "c", "terminal": ["0", "0"], "mass": "1"}],
+      "right": [
+        {"common": "c", "terminal": ["0", "0"], "mass": "1000002/1000003"},
+        {"common": "c", "terminal": ["1", "0"], "mass": "1/1000003"}
+      ]
+    },
+    {
+      "name": "zero-duplicate-rows",
+      "expected_status": "optimal",
+      "expected_cost": "0",
+      "left": [
+        {"common": "c", "terminal": ["0"], "mass": "1/6"},
+        {"common": "c", "terminal": ["0"], "mass": "1/6"},
+        {"common": "c", "terminal": ["1"], "mass": "2/3"},
+        {"common": "c", "terminal": ["unused"], "mass": "0"}
+      ],
+      "right": [
+        {"common": "c", "terminal": ["1"], "mass": "2/3"},
+        {"common": "c", "terminal": ["0"], "mass": "1/3"}
+      ]
+    },
+    {
+      "name": "impossible-common-marginal",
+      "expected_status": "impossible-common",
+      "expected_mismatch": {"common": "a", "left_mass": "1/2", "right_mass": "1/3"},
+      "left": [
+        {"common": "a", "terminal": ["0"], "mass": "1/2"},
+        {"common": "b", "terminal": ["0"], "mass": "1/2"}
+      ],
+      "right": [
+        {"common": "a", "terminal": ["0"], "mass": "1/3"},
+        {"common": "b", "terminal": ["0"], "mass": "2/3"}
+      ]
+    },
+    {
+      "name": "shared-common-locked",
+      "expected_status": "optimal",
+      "expected_cost": "2",
+      "left": [
+        {"common": "a", "terminal": ["0", "0"], "mass": "1/2"},
+        {"common": "b", "terminal": ["1", "1"], "mass": "1/2"}
+      ],
+      "right": [
+        {"common": "a", "terminal": ["1", "1"], "mass": "1/2"},
+        {"common": "b", "terminal": ["0", "0"], "mass": "1/2"}
+      ]
+    },
+    {
+      "name": "rerouting",
+      "expected_status": "optimal",
+      "expected_cost": "1",
+      "left": [
+        {"common": "c", "terminal": ["0", "1", "0"], "mass": "1/2"},
+        {"common": "c", "terminal": ["1", "0", "0"], "mass": "1/2"}
+      ],
+      "right": [
+        {"common": "c", "terminal": ["0", "0", "0"], "mass": "1/2"},
+        {"common": "c", "terminal": ["0", "1", "1"], "mass": "1/2"}
+      ]
+    },
+    {
+      "name": "unequal-slice-mass",
+      "expected_status": "optimal",
+      "expected_cost": "1/2",
+      "left": [
+        {"common": "a", "terminal": ["0"], "mass": "1/6"},
+        {"common": "a", "terminal": ["1"], "mass": "1/6"},
+        {"common": "b", "terminal": ["0"], "mass": "2/3"}
+      ],
+      "right": [
+        {"common": "a", "terminal": ["0"], "mass": "1/3"},
+        {"common": "b", "terminal": ["0"], "mass": "1/3"},
+        {"common": "b", "terminal": ["1"], "mass": "1/3"}
+      ]
+    },
+    {
+      "name": "empty-terminal",
+      "expected_status": "optimal",
+      "expected_cost": "0",
+      "left": [{"common": "c", "terminal": [], "mass": "1"}],
+      "right": [{"common": "c", "terminal": [], "mass": "1"}]
+    }
+  ]
+}
