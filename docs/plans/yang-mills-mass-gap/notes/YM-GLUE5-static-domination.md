@@ -6,7 +6,7 @@ Notation of YM-GLUE4: schedule W_1, ..., W_q, round, cone, common part, R_T, (G)
 
 ## Result
 
-*This section is rewritten as the work proceeds. State of this commit: Job 1 complete, Job 2 not started.*
+*This section is rewritten as the work proceeds. State of this commit: Job 1 complete; Job 2: first pass on the test models and four attempts, no theorem yet (section 3).*
 
 1. **The repair of Theorems 1 and 2 is correct** (section 1). I found no error in any of its steps. Three statements must be changed in the text of YM-GLUE4, all on the side of the definition: the cost of R_T counts the links of the collar, the box is B_{2R+2}(l), and the cone is the structural one.
 2. **The product remark R_{T+T'} <= R_T R_{T'}** is unproved for the printed cost and I have no counterexample. It is **true for two changed costs** (section 2): the cost R*_T whose terminal gauge is supported at vertices whose whole star lies in the reachable set, and the global Kantorovich cost rho_T. Since rho_T <= R_T <= R*_T, the consequence used in YM-GLUE4, rho_{nT} <= R_T^n, holds.
@@ -57,7 +57,30 @@ The terminal gauge g_0 ... g_{N-1} k has support at vertices with star in D_{q(T
 
 **Consequence.** rho_{nT} <= rho_T^n <= R_T^n. This is what remark (i) of YM-GLUE4 is used for. It gives no better rate than Theorem 1: the weights of the composed coupling are bounded by exp(a n (R+1)). For the printed R_T I have neither a proof nor a counterexample; the statement should be made for R*_T or rho_T.
 
+## 3. Question S: state of the work (working section, to be replaced by statements)
+
+Hypotheses: (G) with theta < 1 between good pins, and (D): P(all boxes of A are bad) <= z^|A| under the static law m, for every finite set A of boxes of Z^(d+1). Both are statements about the static law and its specification. The auxiliary dynamics is a tool only.
+
+**Outcomes on the test models, first pass (each to be written out).**
+
+- *Independent slow columns* (YM-GLUE4, Proposition 3): P(n consecutive bad) = p e^(-a(n-1)), so (D) forces z >= e^(-a). The gap a is at least log(1/z). No counterexample; it shows that no theorem can give a rate above log(1/z).
+- *Chain C*: contrary to the expectation in YM-GLUE4, section 8, **(D) fails for every block length**. A well k whose lifetime exceeds the block length is bad (the block copies its pins: c_W >= |W|/2), a run of n blocks in well k has probability about pi_k exp(-n s e^(-c sqrt k)), and the supremum over k of exp(-s e^(-c sqrt k)) is 1. This is the slow chain again, made possible by the unbounded field. Chain C is outside Question S, as it is outside Theorem 2.
+- *Z_2 gauge theory at weak coupling, torus*: flux is dominated, so (D) holds for "bad = flux in the pins". (G) fails: for z' = gz with g = -1 on one side of a hyperplane, the two flat extensions differ, modulo interior gauge, on at least n^d links (a hypersurface in the block spanning a fixed curve on its boundary), and the pins differ on about n^(d-1) links. So theta >= c n. Consistent with Question S; to be written as a proposition.
+- *Deconfined slab*: a block wider than the period does not embed; no test of Question S beyond Theorem 1.
+- *U(1), d = 4, weak coupling*: a good set of positive probability contains pins of small field strength, and there the influence sum is at least 1 by the sum rule of YM-GLUE4, Proposition 4. (G) fails.
+- *Model D*: colored sites are dominated by Bernoulli(tau_0) (the conditional bound of the Lemma), so (D) holds with z about (2 tau_0)^(1/2), and (G) holds. The gap exists. A positive instance.
+
+**Attempts at a proof, and where each stops.**
+
+1. *Theorem 2 with both copies stationary.* In the comparison step both laws, Gm and m, are invariant and have densities in [1/2, 3/2] with respect to m, so at every auxiliary step each copy satisfies (D) up to the factor 3/2. The count needs P(W has bad pins **and** a differing pin). Stationarity gives only min(3z, P(differing pin)), and the sum over W is of order z |V|. Differences survive where pins are bad, so the two events are positively correlated. Stops here.
+2. *Genealogies in auxiliary time.* The bad events along a genealogy lie at different auxiliary times. (D) is an equal-time statement and bounds only one of them. Stops here.
+3. *Static exploration (disagreement percolation), revealing for each explored block whether its pins are good.* With the indicator revealed, a path of n blocks with bad set B has probability at most min(eps^(n-|B|), 2^|B| z^(|B|/2)), which would give decay if K (eps^(1/2) + 2 z^(1/4)) < 1 (K the number of neighbor blocks, eps the coupling failure at good pins). **It fails at one point:** the indicator "the pins of y are good" is a function of a neighbor x not yet drawn, so the law of x given the revealed data is tilted by P(pins of y good | x), and (G) says nothing about tilted laws.
+4. *One-dimensional chains, single-site blocks, theta = 0.* Here a proof exists (next section): after lumping states with equal rows, good pairs form the graph of a partial bijection, a run of three good sites is deterministic, and the chain regenerates there. One good site alone does not cut: the right pin may determine the left one.
+
+**Common obstruction.** (G) is a statement conditional on the whole pin configuration. (D) is a statement about the unconditioned law. Every argument needs the law of a block given that neighboring blocks have good pins, or the probability of bad pins given a partial configuration. Neither follows.
+
 ## Resume here
 
-1. Job 2 (Question S) is not started in this commit. Test models to take one at a time: independent slow columns; Z_2 gauge theory with center sheets; a deconfined slab; U(1) in d = 4; model D; chain C.
-2. Job 3 (static depth estimate at strong coupling) only after Job 2.
+1. Write out the chain theorem (theta = 0, then theta > 0) and decide whether a closed good shell decouples in dimension two and higher: prove it under a stated healing hypothesis, or build a model in which goodness of neighbors transmits information.
+2. Write the Z_2 and U(1) outcomes as propositions.
+3. Job 3 only after this.
