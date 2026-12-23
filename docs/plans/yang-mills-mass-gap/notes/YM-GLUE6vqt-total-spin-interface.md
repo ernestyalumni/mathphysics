@@ -99,7 +99,7 @@ The generating function \(\sum_{j\ge0}(j+1)t^j/j!=(1+t)e^t\) gives
 \]
 using each falling factorial \((m)_k\le m^k\) in the binomial expansion. For \(N\ge23\), (4) is therefore bounded by the elementary one-dimensional tail
 \[
-       T_N=\sum_{m>N} C_6^4(.733)^{m-24}
+       \mathcal E_N=\sum_{m>N} C_6^4(.733)^{m-24}
                          \frac{(4b)^m}{m!}(1+m/4)^4.             \tag{6}
 \]
 
@@ -126,10 +126,10 @@ using \(2^{50}<1.13\cdot10^{15}\), \(25!>1.55\cdot10^{25}\). The ratio of succes
 \[
      \frac{4b(.733)}{m+1}\left(\frac{m+5}{m+4}\right)^4<.16.
 \]
-Thus \(T_{24}<1.2(.224)(2.018\cdot10^{-7})<5.425\cdot10^{-8}\). Equation (7) and \(65536<66000\) give the relative bound (1). At cutoff 23 one has \(b^{24}<73\) since \(b>1.194\) and \(b^{25}<87\). The first attenuation is now \(.0035(73)<.256\). Its coefficient with \(b=1\) is at most \((4^{24}/24!)7^4<1.093\cdot10^{-6}\), using \(2^{48}<2.82\cdot10^{14}\), \(24!>6.2\cdot10^{23}\). The successive ratios for \(m\ge24\) are below .17. Consequently
+Thus \(\mathcal E_{24}<1.2(.224)(2.018\cdot10^{-7})<5.425\cdot10^{-8}\). Equation (7) and \(65536<66000\) give the relative bound (1). At cutoff 23 one has \(b^{24}<73\) since \(b>1.194\) and \(b^{25}<87\). The first attenuation is now \(.0035(73)<.256\). Its coefficient with \(b=1\) is at most \((4^{24}/24!)7^4<1.093\cdot10^{-6}\), using \(2^{48}<2.82\cdot10^{14}\), \(24!>6.2\cdot10^{23}\). The successive ratios for \(m\ge24\) are below .17. Consequently
 \[
-            T_{23}<1.21(.256)(1.093\cdot10^{-6}),
-                \qquad 16^4 T_{23}<.023.                       \tag{8}
+            \mathcal E_{23}<1.21(.256)(1.093\cdot10^{-6}),
+                \qquad 16^4 \mathcal E_{23}<.023.                       \tag{8}
 \]
 
 These bounds establish positivity of the retained **hidden-integrated** row kernels \(F_y^{[N]}\). They do not assume positivity of a total-cut character polynomial at each raw pair \((D,\Xi)\). The true hidden distribution, including its partition normalizer, was essential to (3)–(8).
