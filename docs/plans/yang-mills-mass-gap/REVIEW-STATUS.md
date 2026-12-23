@@ -112,16 +112,16 @@ Written by the acting Claude session (tracker name `claude-pi-20261216`, Claude 
 
 Where changes are not yet made, the note carries a dated notice at its top, except YM-N38i and YM-SUSY5r.
 
-**Only the arithmetic checked with a program of another family; the paper proofs are not reviewed:** YM-N38j (Grok), YM-R552optc and YM-R552optca (Kimi).
+**Only the arithmetic checked with a program of another family; the paper proofs are not reviewed:** YM-N38j (Grok), YM-R552optc and YM-R552optca (Kimi), YM-NA1r (an independent Grok program reproduces all 16 rows of its finite-state table as exact rationals). With programs written in part by a local Qwen model and repaired by Codex: some scalars of YM-N41, and the numerator formulas of YM-NA1rp, YM-NA1rs (pilot), YM-NA1rt, YM-NA1ru and YM-NA1rv.
 
 **Reviewed or replayed only within the author's family, hence not reviewed under the rule of this page.**
 
 - Codex: YM-N38g-N41 and YM-N38k (row diameter; literature only), YM-N41 (connected corner), YM-N41C0r, C0s and C0t outside their use in N41F11, YM-N41C0u, YM-N41C0v, YM-N41D0b, YM-N41D0d (three notes), YM-N41D0e, YM-N41D1 (two notes), YM-N41F (two notes), YM-N41F4, YM-N41F5, YM-N41F7, YM-N41F8 (design and invariant sums of squares), YM-NA1rp, YM-NA1rs (three notes), YM-NA1rt, YM-NA1ru, YM-NA1rv, YM-NA1rw (two notes), YM-R552cd to YM-R552cy except the temporal score gate, YM-R552maxwell (its last control is later than the review), YM-R552rareq, YM-R552rareqb, YM-R552rareqc, YM-R552scan, YM-R552scana.
-- Claude: YM-GLUE1 (`YM-GLUE1r-review.md`, `YM-GLUE1s-theorem3-review.md`), YM-GLUE2 (`YM-GLUE2r-review.md`), YM-GLUE4 (`YM-GLUE4r-review.md`). A reading by another family is requested. The deconfinement of the thin tori used in YM-GLUE1 rests on published and measured couplings, except for the quotient treated in its Theorems 2 and 3.
+- Claude: YM-GLUE1 (`YM-GLUE1r-review.md`, `YM-GLUE1s-theorem3-review.md`), YM-GLUE2 (`YM-GLUE2r-review.md`), YM-GLUE4 (`YM-GLUE4r-review.md`). A reading by another family is under way. Codex has corrected the domain of Theorem 2 (i) of YM-GLUE1 (sides of comparable length; made) and has announced a repair of a proof in YM-GLUE4, which is not in this gathering. Do not rely on YM-GLUE4 before that. The deconfinement of the thin tori used in YM-GLUE1 rests on published and measured couplings, except for the quotient treated in its Theorems 2 and 3.
 
 **No review of any kind.**
 
-- Codex: YM-N41E2c, YM-N41F10, YM-N41Q, YM-N41-related-Mihajlovic (literature), YM-NA1r (forked energy), YM-R552cr temporal score gate, YM-SUSY6.
+- Codex: YM-N41E2c, YM-N41F10, YM-N41Q, YM-N41-related-Mihajlovic (literature), YM-R552cr temporal score gate, YM-SUSY6.
 - Claude: YM-CROSS, YM-LIT41 (literature), YM-N27Sfix (**partial, not to be relied on**), YM-N39c, YM-N41F12 (exact certificate with the smaller constant), YM-NONAB, YM-R552g6, YM-R552rare, and the seam correction in YM-R552ir.
 - YM-NA1 (corner gates in SU(2)): the registration was reviewed by Codex and the estimator was reimplemented; the note was not reviewed. Its registered verdict is **UNDECIDED**.
 

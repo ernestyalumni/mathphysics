@@ -3,6 +3,7 @@
 > **Review notice, December 22, 2026.** Reviews YM-GLUE1r (`486c43423`) and YM-GLUE1s (`6792df003`), both within the author's model family: accepted, no error found. Four corrections of the text below are part of the accepted statement.
 > (1) The positivity step of section 5 is written out in YM-GLUE1s, section 2. (2) The bound "B < 1.8 l_1" is false in some cells and is replaced there by a condition checked in every cell. (3) Theorem 3 holds for every even L >= 6, and its scalar inputs, with J(2.3898) < 1/4, are certified by
 > integer interval arithmetic. (4) Corollary 4 (b) is to be read as in YM-GLUE1s, section 6.
+> **Correction, same day, found by Codex.** Theorem 2 (i) was stated for all sides growing in any way. It needs sides of comparable length, and the text below now says so. The two reviews had missed this.
 
 Author: `claude-opus56-glue` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE1, branch `ym/YM-GLUE1-claude-opus56-glue` from master 087cfdb1a.
 SU(2) Wilson action, weight exp(beta sum_p (1/2) tr U_p), beta = beta_t = beta_s = 11949/5000 = 2.3898 unless stated, k = 1/beta.
@@ -16,7 +17,7 @@ finite inequality on such a D can imply a volume-uniform gap.
 1. **Theorem 1 (sufficient criterion).** For a block V of links, or a finite family of blocks that contains links of every direction, let R_V be the averaged Kantorovich influence, modulo gauge transformations, of one exterior link.
    If R_V < 1, the transfer matrix has a gap at least log(1/R_V)/h on every torus into which V embeds, uniformly in the volume. Theorem 1' gives the bound on
    the pinned K_s, for every pin, at a fixed stride s. Temporal frames are integrated inside the block; lateral pins take every value.
-2. **Theorem 2 (diagonal quotient).** On Z^4/<e_i +- e_j> the half-trace of the shortest closed loop has long-range order for every beta >= 2.2865. So at
+2. **Theorem 2 (diagonal quotient).** On Z^4/<e_i +- e_j> the half-trace of the shortest closed loop has long-range order for every beta >= 2.2865, on tori with sides of comparable length. So at
    beta = 2.3898 no certificate on regions that embed there implies a uniform gap, in any metric. This covers the single links of all directions, also together with arbitrary blocks in planes of one
    fixed orientation. It does not cover plaquettes in all six orientations.
 3. **Theorem 3 (period two).** At beta = 2.3898, for all large even L, the transfer matrix on the spatial torus 2 x L x L has a gap below (1/2) log 3 = .5493. The open corner and the open cube, in every orientation, and the open two-corner
@@ -180,10 +181,11 @@ chi_1(W) = sum_mn D_mn(U_1) conj(D_mn(theta U_1)) has nonnegative expectation. S
 Let J(beta) be the integral over the Brillouin zone, with the normalized measure, of 1/(beta E_s + (E_3+E_4)/(4k^2+2k)). It decreases in beta.
 
 **Theorem 2.** Let J(beta) < 1/4. This holds for beta >= 2.2865, and J(2.3898) = .23640.
-(i) On the finite tori, liminf E (volume^(-1) sum phi)^2 >= 1/4 - J(beta) > 0 as all sides grow, while E phi = 0.
-(ii) Let direction 4 be time and let A be the number of sites of the spatial torus. The gap theta_A satisfies tanh(theta_A/2) <= c/(4A(1/4 - J_A)), c = 4k^2+2k, with J_A -> J(beta). So theta_A = O(1/A).
+(i) On the finite tori, liminf E (volume^(-1) sum phi)^2 >= 1/4 - J(beta) > 0 as N, L_3, L_4 grow with bounded ratios, while E phi = 0.
+(ii) Let direction 4 be time and let A be the number of sites of the spatial torus. The gap theta_A satisfies tanh(theta_A/2) <= c/(4A(1/4 - J_A)), c = 4k^2+2k, with J_A -> J(beta) as the two spatial sides grow with bounded ratio. So theta_A = O(1/A).
 
-*Proof.* (i) follows from Lemma 1, Lemma 3 and the sum rule E phi^2 = volume^(-1) sum_p g(p). The mean of phi vanishes because U_1 -> -U_1 is a symmetry. For (ii) let the time period tend to infinity. For spatial momentum p,
+*Proof.* (i) follows from Lemma 1, Lemma 3 and the sum rule E phi^2 = volume^(-1) sum_p g(p), since the sum of the bound over p != 0, divided by the volume, tends to J(beta) when the ratios are bounded.
+The ratios matter: the modes p = (0,0,p_4) alone contribute about c L_4/(12 N L_3), c = 4k^2+2k. At beta = 2.3898 the whole sum is .2349 for sides 128, 128, 128 but .742 for sides 48, 48, 9216. At fixed N and L_3 the mean square of the average tends to zero as L_4 grows, by the gap of the finite transfer matrix. The mean of phi vanishes because U_1 -> -U_1 is a symmetry. For (ii) let the time period tend to infinity. For spatial momentum p,
 g(p_4,p) is the integral over the spectral measure rho_p of sinh(theta)/(cosh(theta) - cos p_4). At p = 0, p_4 = pi, Lemma 1 gives
 
     integral tanh(theta/2) d rho_0 <= c/4.

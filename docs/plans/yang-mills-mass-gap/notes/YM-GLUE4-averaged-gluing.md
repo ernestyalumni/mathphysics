@@ -1,5 +1,7 @@
 # YM-GLUE4. Averaged gluing: a one-box criterion in which bad exteriors are redrawn
 
+> **Notice, December 22, 2026.** The review YM-GLUE4r, by the author's own model family, accepted Theorems 1 and 2. Codex, reading them independently, has since announced a repair of a proof. The repair is not in this version. Do not rely on this note until it is.
+
 Author: `claude-opus56-g4` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE4, branch `ym/YM-GLUE4-claude-opus56-g4` from ffe1b2f7d.
 SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range action and, for the spectral step, a positive transfer matrix.
 

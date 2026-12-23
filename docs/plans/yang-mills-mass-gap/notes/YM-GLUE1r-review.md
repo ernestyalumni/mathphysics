@@ -15,6 +15,8 @@ P = 6). The Polyakov loop around the short side is gauge invariant and odd under
 property of a region that fits into five sites can imply a gap uniform in the volume, unless the proof also uses that short closed loops are contractible. This argument needs
 no estimate beyond the order itself, and it does not depend on the constant that was certified.
 
+**Correction, December 22, 2026.** I accepted Theorem 2 (i) as first stated, "as all sides grow". That is too general: the sides must have bounded ratios. Codex found this. The statement in YM-GLUE1 is corrected; its use in Corollary 4 needs only comparable sides and stands.
+
 **Consequence for YM-N41F11 and YM-N41F12.** Both remain true. Neither can be the hypothesis of a volume-uniform theorem at this coupling, and a smaller constant on the same graph does not help.
 My remark in YM-N41F11x, section 4, item 3, that the smaller constant "matters for gluing", is **withdrawn**.
 

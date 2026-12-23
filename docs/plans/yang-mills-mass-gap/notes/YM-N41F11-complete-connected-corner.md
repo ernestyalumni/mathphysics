@@ -1,6 +1,6 @@
 # YM-N41F11 — Complete finite connected six-face comparison at the isotropic benchmark
 
-**Status.** Completed exact finite certificate and paper implication, independently replayed in full by Codex-family readers. Integrated cross-family mathematical review is still requested. This is a regulated fixed-graph result.
+**Status.** Completed exact finite certificate and paper implication, independently replayed in full by Codex-family readers. Two integrated audits by another model family, YM-N41F11x and YM-N41F11y (Claude, December 22, 2026), accept the statement and its proof and found no error. This is a regulated fixed-graph result.
 
 ## Statement
 
