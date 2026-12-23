@@ -15,3 +15,7 @@ Digests:
 - Replay inventory: 580980282fd711916faf2fc70d8defed7871250c0230d9846b11e3b0ee35ce08
 
 One desktop CPU, nice19, 60 s / 128 MiB cap. Fresh ym-mon observation and resource claim at 18:45:17 UTC, released 18:45:20 UTC. Elapsed 2.87 s, peak RSS 18664 KiB, exit 0. All inventory entries verified; retained on Expansion. This is a separately authored same-family exact reader for synthetic calibration, with no Wilson measurement, shell contraction, angular-net error or GPU performance result from the independent consumer.
+
+## Decimal-display correction (2026-12-23)
+
+Converting the unchanged exact rational errors from the sealed verification report (digest above) gives the maximum normal lower loss **9.102422664642242e-16** and upper excess **7.630772713864002e-16**. The exponents in the initial narrative were transcription errors. The exact fractions, input/output seals, coverage, flags and PASS remain unchanged. No new replay or data change.
