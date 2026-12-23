@@ -471,7 +471,9 @@ int main(int argc,char **argv) try {
         require(target=="zero" || target=="benchmark","synthetic target");
         bool benchmark=target=="benchmark";
         PinMap p=synthetic_pins(benchmark);
-        File pin_file(argv[4]); write_pin_rows(pin_file.p,0,p); pin_file.flush();
+        File pin_file(argv[4]);
+        fprintf(pin_file.p,"case,kind,t,x,u,v,dir,q0,q1,q2,q3\n");
+        write_pin_rows(pin_file.p,0,p); pin_file.flush();
         File endpoints(argv[5]);
         fprintf(endpoints.p,"case,start,pair,sweep,d000,d001,d002,d003,d100,d101,d102,d103\n");
         sample_case(g,p,0,benchmark?PhysicalBeta:0.0,benchmark?7326061001ull:7326061000ull,
