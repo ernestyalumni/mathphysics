@@ -15,3 +15,15 @@ All three private control files verify against manifest SHA-256
 2d29aaedb372bb7ef2df0f367d084d6cd149f6944de1cc8c90e47ee998e5b0d2.
 No physical input was read. CPU claim and release were recorded.
 Independent source review and Stage A decision remain pending.
+
+Independent Codex source audit accepts the numerical reduction (native frame,
+signed differences, SEs, all mixing and decision rules), subject to the
+external producer provenance and Stage A artifact check. The reader does not
+authenticate the nested provenance/Stage A fields by itself.
+
+A separately claimed Mac mini CPU cross-platform repeat of the same synthetic
+controls passed unchanged, exit 0, .36 s wall, 36438016 bytes peak RSS.
+The three-file receipt manifest SHA-256 is
+c16ca862770631f49d82f53c92d567ffbb2d412102689225e9d0d58e9e67593e.
+The generic reader source was the only input sent over the authenticated LAN.
+No physical raw data were transmitted or read. All claims released.
