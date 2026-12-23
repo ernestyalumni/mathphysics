@@ -1,0 +1,15 @@
+# PAIR1e independent cross-family spectral diagnostic receipt
+
+Registration `38e13a31d`, primary source `c361774f1`, independent Kimi source `fbf1948a5` (SHA256 `9f2075f0904bc72201ca61f011e647d3e025d320c0624e8a7792c58b99081fc5`). The independent reader used the abstract registration only. Static review after a third independent source freeze checked basis normalization, Gram factor orientation, weights, block multiplicities, schema, and controls. The rank comparison script was frozen at `f53eb00d6` before examining the two sealed Tier 1 tables. The third independent source is `8f9f80a98`, using analytic marginal normalizers and a symmetric Gram eigenvalue factorization instead of the quadrature-normalized Cholesky path.
+
+Each of the three Kimi runs exited 0 with independently recorded desktop CPU claims and releases. The one-process cap was 300 seconds and 1 GiB virtual memory per tier, no GPU. Measured wall/RSS were 4.29 s / 41784 KiB, .31 s / 54624 KiB, and .66 s / 88976 KiB. The primary and third readers conducted separate registered runs. No unregistered points were evaluated.
+
+| Tier | Rows | Primary SHA256 | Kimi SHA256 | Max absolute difference |
+|---|---:|---|---|---:|
+| 1 | 100320 | `91614f4af8eb09f5edd35cd8e1b27e37e1a74fd9d9d26bd3cdeb16c417a8d90e` | `f4a184bd184b9e3a0ca3aaa8ce97115f0e3a2ec3debdfe4bca3467d7f688e65a` | 5.486e-13 |
+| 2 | 2288 | `afe86bbffa7290bb40615dd7a7cc16094f239067dc1199e721f7031b97e3d7f4` | `a5cbdc57cdb2e36892fe4bbb334f25eef9d4c7620f43be11433b82782dcdc6b2` | 1.888e-15 |
+| 3 | 3640 | `19c990bee44d730f71e225c5fdcea249e10d782304d75e419fc18c17439e0a4b` | `d6c457ce1426570c1567fff34ec343e177355b123907ed98f82dbee1c875bf2d` | 1.111e-15 |
+
+Exact key and multiplicity comparison passed all 106248 singular records. The common selection SHA256 `6799d8677191811760c13672dc426df5dffc1ef5304016e0d4b811165b65985c` binds both Tier 1 seals and the eight selected keys in grid order. All three readers independently passed their manufactured checks. The separately authored Jacobi reader's maximum absolute differences versus primary are 4.121e-13, 9.993e-16, and 1.555e-15 respectively, as reported by its author through the independent comparison. Its own seals are `f1b3c4f9e5a3f606c6f3e35c7792ebec53211a58c64781ba0051fa0d52280daa`, `fea839c572e91edbda5fd604ba16ea2b8cde792fdd56b4b20e623509cd655deb`, and `d10d45b829c56d77d6a97c2082c721810ea056df58a708b6b61cfdb488b86bca`.
+
+The highest Tier 3 primary centered singular value is 0.49208646015641383 at zero field, as predicted. The second-ranked point has equal opposed field lengths beta/4 and value 0.49035170086338886. All eight selected points remain below 0.5, ordering unchanged, and maximal primary Tier 2 to Tier 3 variation is 6.662e-16. No candidate threshold crossing or unstable repeat is triggered. See primary receipt `cf53998b3`. The grid is an exploratory finite-cap floating diagnostic. A uniform all-field upper bound and an implication for the actual Wilson score or the running physical scale still require separate proofs.
