@@ -353,3 +353,17 @@ physical stride and return conditions, and the native CI
 sign remain separate open requirements. No dyadic
 composition of the refined three-link estimate or
 large-block shell claim is used in this audit.
+
+## Literature provenance (tracker 2857)
+
+The single-spin round-gradient Poincare inequality, spherical tilt
+moment/covariance identities and Riccati bounds used by PAIR1
+are established ingredients in Bhattacharjee, Bhattacharya and
+Lockwood, [*Mass Gap of Four-Dimensional Lattice Yang–Mills Theory
+for Every Compact Simple Group*, v4](https://hexagonmath.org/pdf/2610.00341v4),
+Lemmas 122–123 and Appendix J. These inputs were independently
+rederived in the PAIR1 research notes before this literature
+provenance was recorded. The pair and column prediction estimates
+and the CM/CN exposure implications are the separate mathematical
+deductions considered in this research lane. No priority claim
+is made for the single-spin inputs.
