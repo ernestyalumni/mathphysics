@@ -53,3 +53,13 @@ Independent exact sidecar aggregation passed all 2,048 prescribed column rows fo
 The signed root means in registered order are approximately [.304996434, .237059136, .228765085, .331413155, .030937913]. All five descriptive Haar calibration checks passed. Plugin E and V brackets are both [0,.008294051] and the three-SE display gives both [0,.271742770]; no positive ratio is displayed. Undefined delete-block nonlinear values are retained as null SE fields as registered, not silently removed. Independent report SHA-256 c38a06b63bf97d8a2ed6f8e4b78746ac4cc88391e3ef6c0f0cdf14b1a13aad82, full diagnostic JSON SHA-256 4c1ac785afd9f64db7a62c9e280942658063b809767cfe7ab390272b9340c607, manifest SHA-256 04eb252f22269cab29b6d5ba0b64f0f559ee1f18e00f5ac086ec68cccb3bfe97. Exit 0, .10 s, 19,404 KiB.
 
 Primary report SHA-256 5ad4f0ae8c71d431529d62f30991810c03f0c1437517be785fc0cfbdf3fae0d5 was opened after both reports sealed. Every key, null and flag including HAAR_PASS and sidecar hash agrees; all 68 numeric fields meet the registered tolerance with maximum scaled difference 2.7755575615628914e-17. No mismatches. Comparison receipt SHA-256 2e85d3723283811ab0ac6fea9a592d6e5fb2183973e4ca83c5ea6f9e0b679a6b, manifest SHA-256 3a32cb7792def46ab62e91c480eed5592ff3425a532590a4d0485c762a38309a. Exit 0, .05 s, 15,264 KiB. Both CPU claims released. This is a finite calibration result, not a proof of outer equilibrium at the benchmark.
+
+## Timing-only gate
+
+The timing cell has all eight checkpoint rows (four roots) and 128 column sidecar rows. Both checkpoint summaries match the exact column aggregates. Independent input digests:
+
+- timing.csv 8aa3f3439b4be4825a7778ff2752fc14b7f84a702295c59f64188edd1699fe7e
+- timing.csv.hcolumns.csv d7ff3e64eda3f9eb832f70dd07bd80a81c0679c36216fe9f6c24fee2fe816de2
+- timing-stderr.txt 95394a7abdb9b73b9f1792f1f2acae562c2fbbc9c21a2b084c5654147c0ba922
+
+The unique elapsed fields are outer 0.107121216 s, H 0.012931066 s and inner 0.047567561 s. The registered projection 3 outer +16(H+inner)+30 is 31.28934168 s, below 600 s. The independent TIMING_PASS report is byte-identical to the sealed primary report, both SHA-256 f1b3e17107ed5b0675ddd2c659329e796cb881a43a4849194767ca865baa43f0. All five numeric fields agree exactly and every key and flag matches, comparator max scaled difference zero. Comparison receipt SHA-256 b7804317c47f6ebeb28dabb44ac547c0e478606e82a7fc983a8d47eb2ec2a6a3, private manifest SHA-256 4a780fca5391ce28f7b8623d79ab8b56829ce95a5c59659ef30c0931f6a4e06d. Both steps exit 0, reduction .06 s/19,072 KiB, comparison .04 s/15,000 KiB. CPU claim released. No timing exposure estimate was formed.
