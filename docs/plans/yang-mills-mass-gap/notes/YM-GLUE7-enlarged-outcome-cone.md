@@ -212,19 +212,54 @@ gives, after integration,
       \leq\mathrm{TV}(P_i,Q_i)+d .
 \]
 
-Together these estimates give
+Together these estimates give the valid bound
 
 \[
  |c(P)-c(Q)|
  \leq M_A\left[\mathrm{TV}(P_1,Q_1)
                  +\mathrm{TV}(P_2,Q_2)+3d\right]
- \leq 5 M_A \max_i\mathrm{TV}(P_i,Q_i).                  \tag{6}
+ \leq 5 M_A \max_i\mathrm{TV}(P_i,Q_i).
 \]
 
 The last inequality uses \(d\leq\min_i\mathrm{TV}(P_i,Q_i)\).
-No inverse common-history density or cost of a rare conditional
-event occurs. All statements of this section also hold for the
-identity gauge, with raw Hamming cost.
+A separate reader of the first pin 5b1fe452c supplied the following
+stronger argument, which is the bound used in the certificate.
+
+Let \(\varepsilon_i=\mathrm{TV}(P_i,Q_i)\), and let
+\(r_i=d(P_i\wedge Q_i)/dP_i\), a Radon–Nikodym factor between zero
+and one on the \(i\)-th marginal history space. Begin with a nearly
+optimal coupling \(\pi_P(db,dh_1,dh_2)\) sharing the common value \(b\).
+Retain the submeasure
+
+\[
+          d\bar\pi =\min(r_1(b,h_1),r_2(b,h_2))\,d\pi_P .
+\]
+
+Its two marginals \(\bar P_i\) satisfy
+\(\bar P_i\leq P_i\wedge Q_i\leq Q_i\). The mass discarded is at most
+\(\int[(1-r_1)+(1-r_2)]\,d\pi_P=\varepsilon_1+\varepsilon_2\).
+Moreover the \(B\) projections of both \(\bar P_i\) agree, since
+\(\bar\pi\) still shares \(b\). The residuals \(Q_i-\bar P_i\) are
+nonnegative subprobabilities of equal mass with identical \(B\)
+projections. Couple them by disintegrating over this common
+projection. Appending this residual coupling to \(\bar\pi\) gives
+an admissible coupling for the two \(Q_i\). Deleting mass cannot
+increase the cost because it is nonnegative, and replacing the
+residual mass costs at most \(M_A(\varepsilon_1+\varepsilon_2)\).
+Take the original near-optimal cost to its infimum and reverse the
+roles of \(P\) and \(Q\) to obtain
+
+\[
+ |c(P)-c(Q)|\leq M_A\left[\mathrm{TV}(P_1,Q_1)
+                               +\mathrm{TV}(P_2,Q_2)\right]
+              \leq 2M_A\max_i\mathrm{TV}(P_i,Q_i).       \tag{6}
+\]
+
+This overlap argument only needs the same nonnegative bounded
+measurable cost function on both experiments. No inverse
+common-history density or cost of a rare conditional event occurs.
+All statements of this section also hold for the identity gauge,
+with raw Hamming cost.
 
 ### Uniform start grid
 
@@ -268,7 +303,7 @@ For a chord grid of radius \(\eta\) on the initial coordinates,
 round the common off-\(l\) initial roots identically and round
 the two values at \(l\) independently. The rounded pair still
 differs at most at \(l\). Its value differs from the exact cost
-by at most \(5 M_A\,6|\beta|\eta\sum_e k_e\). This is a uniform
+by at most \(2 M_A\,6|\beta|\eta\sum_e k_e\). This is a uniform
 finite-grid error bound for (4), even though the link mismatch
 cost itself is discontinuous.
 
@@ -447,14 +482,17 @@ constraint and gauge objective, imply
 
 \[
                R_{T,A}\leq B_A^{\mathrm{fin}}+
-                                     5M_A\epsilon_A .    \tag{11}
+                                     2M_A\epsilon_A .    \tag{11}
 \]
 
-All initial configurations, including replacements falling in
-the same cell, are covered. A strict right side below one meets
+All initial configurations are covered. If the two initial values
+at the changed link fall in the same cell, their finite history
+laws are identical, so the diagonal coupling has zero symbol
+cost. The approximation error in (11) covers the original
+continuous pair as well. A strict right side below one meets
 the hypothesis of GLUE6 by (5), with minimum torus periods (3).
 It gives an elementary lattice gap at least
-\(\log[1/(B_A^{\mathrm{fin}}+5M_A\epsilon_A)]/(rT)\)
+\(\log[1/(B_A^{\mathrm{fin}}+2M_A\epsilon_A)]/(rT)\)
 at the chosen coupling for a positive right side. The zero case
 has the finite-range correlation consequence in GLUE6.
 
@@ -470,7 +508,7 @@ directions of the raw cost comparison. For fixed block schedule,
 
 \[
  \left|R_{T,A}^{\mathrm{raw}}-B_A^{\mathrm{fin,raw}}\right|
-                         \leq5M_A\epsilon_A\longrightarrow0 .
+                         \leq2M_A\epsilon_A\longrightarrow0 .
 \]
 
 Consequently a strict raw contraction at a finite schedule and
