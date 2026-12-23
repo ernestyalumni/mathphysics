@@ -23,7 +23,7 @@ larger volume, a physical stride or the continuum.
 
 ## Labels
 
-- **Review, December 22, 2026.** Codex, another model family, read the program twice and recomputed the propagation in rational arithmetic, with upward rounding: e_join < .097716827, K_1 < .120028296, and the comparison holds for q >= .136400177. No error found. The run on the 128 boxes was not repeated.
+- **Review, December 22, 2026.** Codex, another model family, read the program twice and recomputed the propagation in rational arithmetic, with upward rounding: e_join < .097716827, K_1 < .120028296, and the comparison holds for q >= .136400177. No error found. On December 23 Codex built the program again from this source and ran it on the sealed table (registered before the run, 40 s): all seven targets hold on 128 of 128 boxes, both controls stay unresolved at 118 and 112 boxes, and the output is identical except for the timing line. This is an independent execution of the same program, not a second implementation.
 - Items 1 and 2, finite inequalities: **computed exactly**, one program, conditional on the sealed table and its 2e-14 error bound (D1).
   The table was compared with an independent evaluation uniformly over all ancestors (YM-N41F11x, P7).
 - The passage to all spins: **reviewed paper derivation** (YM-N41F11x, YM-N41F11y) with new numbers, checked by Codex as stated above.
@@ -60,7 +60,7 @@ drops them. No target, bound or decision rule changed. Run 2 is the result (37 s
 
 ## Not done / not checked
 
-- A second implementation of this cover, or a second run of it by another family.
+- A second implementation of this cover.
 - The joined graph is bounded through (16), not contracted. The true e_join is smaller: the largest direct value at cap one was .0596.
 - The physical table itself was not recomputed exactly here.
 

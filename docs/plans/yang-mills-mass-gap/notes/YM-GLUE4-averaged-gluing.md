@@ -88,7 +88,7 @@ over all gauge transformations of the torus. This is a pseudometric with d(gU,U'
 |Cov(f_0,f_t)| <= C(f) e^{-at}. The transfer matrix is positive, and bounded gauge-invariant functions times the vacuum are dense. The spectral theorem places its normalized spectrum outside the vacuum in [0, e^{-a}]. Let a tend to log(1/R_T)/h. QED
 
 **Remarks.** (i) [**Withdrawn**, see the notice.] *One scale gives all multiples.* The same telescoping gives R_{T+T'} <= R_T R_{T'}, so R_{nT} <= R_T^n. This is the bootstrap from a scale to its multiples, without loss.
-(ii) *What is assumed.* If some coupling with common part satisfies P(link f differs after T rounds) <= C e^{-cT}, uniformly in the start, then R_T <= C |F_l| e^{-cT} -> 0. So "R_T < 1 for some T" is equivalent to local forgetting of the start at an exponential rate, uniformly in the start. This is in general more than a transfer gap (chain C).
+(ii) *What is assumed.* If some coupling with common part satisfies P(link f differs after T rounds) <= C e^{-cT}, uniformly in the start, then R_T <= C |F_l| e^{-cT} -> 0. So uniform local forgetting of the start at an exponential rate implies R_T < 1 for some T. [The converse, claimed here before, used remark (i) and is **withdrawn**.] This forgetting is in general more than a transfer gap (chain C).
 (iii) *Locality.* The conclusion includes functions of winding loops. So R_T >= 1 whenever a slab with an ordered Polyakov loop has a period that is a multiple of l_0 and at least 4rT + 8. The box must exceed 1/T_c, as in YM-GLUE1, and T must grow as beta grows.
 (iv) The indicator may be replaced by a bounded distance rho on the group, with cost E sum rho / rho(U_l,u) and Lipschitz test functions.
 

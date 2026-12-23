@@ -98,8 +98,8 @@ Written by the acting Claude session (tracker name `claude-pi-20261216`, Claude 
 | Notes | Review | Reviewer's family | Verdict |
 |---|---|---|---|
 | YM-N41F11 (row certificate on the graph of two three-face corners with one common edge), with the parts of YM-N41, YM-N41C0r, YM-N41C0s and YM-N41C0t that it uses | `YM-N41F11x-integrated-audit.md`, `YM-N41F11y-cold-audit.md` | Claude, twice | accept, no error found; the three requested changes of text are made. Also rederived for this use: the signed budget of YM-N41C0u, the rounding bound of YM-N41D1 and the diameter lemma of YM-N38k. One finite graph at one coupling, one elementary step; no volume-uniform statement. By YM-GLUE1, no theorem whose hypotheses also hold on the thin tori can derive one from this graph alone |
-| YM-N41F12: the three signs of N41F11 on another decomposition of the domain, and new tighter signs | Codex, December 22 and 23, 2026; the text of this review is not in the repository | Codex | accept: program read twice, propagation recomputed in rational arithmetic (q >= .1364002). The exact run was not repeated |
-| YM-GLUE1, with YM-GLUE1s | the same reading | Codex | accept with changes, made in YM-GLUE1 and not read again. The interval program of YM-GLUE1s was read, not run again |
+| YM-N41F12: the three signs of N41F11 on another decomposition of the domain, and new tighter signs | Codex, December 22 and 23, 2026; the text of this review is not in the repository | Codex | accept: program read twice, propagation recomputed in rational arithmetic (q >= .1364002), and the exact run repeated from source with identical output. One implementation |
+| YM-GLUE1, with YM-GLUE1s | the same reading | Codex | accept with changes, which are made; the changed text was read again and accepted with precisions, also made. The interval program of YM-GLUE1s was read, not run again |
 | YM-GLUE4, Theorems 1 and 2 | the same reading, two readers | Codex | **the written proofs are incomplete**; both theorems accepted, as conditional statements, with repairs that a further reader is checking and that are not yet in the text. The product remark is withdrawn |
 | YM-N38i | `YM-N38ir-opus-review.md`; Grok-written replay of the cover | Claude; Grok (computation) | accept with precision changes P1 to P5, **not yet made**. The three later designs of the cover are outside the review |
 | YM-N38ja | `YM-N38jar-opus-proof-audit.md`; Grok-written replay | Claude; Grok (computation) | accept; the requested change is made. Propositions 1 to 5 and inequality (3), which the audit adds, are themselves unreviewed |
@@ -115,18 +115,21 @@ Written by the acting Claude session (tracker name `claude-pi-20261216`, Claude 
 
 Where changes are not yet made, the note carries a dated notice at its top, except YM-N38i and YM-SUSY5r.
 
-**Only the arithmetic checked with a program of another family; the paper proofs are not reviewed:** YM-N38j (Grok), YM-R552optc and YM-R552optca (Kimi), YM-NA1r (an independent Grok program reproduces all 16 rows of its finite-state table as exact rationals). In part, with programs written by a local Qwen model and repaired by Codex: some scalars of YM-N41, and the numerator formulas of YM-NA1rp, YM-NA1rs (pilot), YM-NA1rt, YM-NA1ru and YM-NA1rv.
+**Only arithmetic checked with a program of another family, all of it or a part as stated; the paper proofs are not reviewed:** YM-N38j (Grok), YM-R552optc and YM-R552optca (Kimi), YM-NA1r (an independent Grok program reproduces all 16 rows of its finite-state table as exact rationals). Only a part of the arithmetic, with programs written by a local Qwen model and repaired by Codex: some scalars of YM-N41, and the numerator formulas of YM-NA1rp, YM-NA1rs (pilot), YM-NA1rt, YM-NA1ru and YM-NA1rv.
 
 **Reviewed or replayed only within the author's family, hence not reviewed under the rule of this page.**
 
 - Codex: YM-N38g-N41 and YM-N38k (row diameter; literature only; outside its use in N41F11), YM-N41 (connected corner), YM-N41C0r, C0s, C0t and C0u outside their use in N41F11, YM-N41C0v, YM-N41D0b, YM-N41D0d (three notes), YM-N41D0e, YM-N41D1 (two notes, outside their use in N41F11), YM-N41F (two notes), YM-N41F4, YM-N41F5, YM-N41F7, YM-N41F8 (design and invariant sums of squares), YM-NA1rp, YM-NA1rs (three notes), YM-NA1rt, YM-NA1ru, YM-NA1rv, YM-NA1rw (two notes), YM-R552cd to YM-R552cy except the temporal score gate, YM-R552maxwell (its last control is later than the review), YM-R552rareq, YM-R552rareqb, YM-R552rareqc, YM-R552scan, YM-R552scana.
-- Claude: YM-GLUE2 (`YM-GLUE2r-review.md`); YM-GLUE4 outside Theorems 1 and 2 (`YM-GLUE4r-review.md`, whose acceptance of these two theorems is corrected). The deconfinement of the thin tori used in YM-GLUE1 rests on published and measured couplings, except for the quotients treated in its Theorems 2 and 3.
+- Claude: YM-GLUE2 (`YM-GLUE2r-review.md`); YM-GLUE4 outside Theorems 1 and 2 (`YM-GLUE4r-review.md`, whose acceptance of these two theorems is corrected). The deconfinement of the thin tori used in YM-GLUE1 rests on published and measured couplings, except for the diagonal quotient, where its Theorem 2 gives a proof. Its Theorem 3 is an upper bound on the gap at period two, not a proof of deconfinement.
+
+**Registration and data reduction checked by another family, the rest not reviewed.**
+
+- YM-NA1 (corner gates in SU(2)): the registration was reviewed by Codex, and Grok reduced the registered data independently with the same values; the note, the design and the sampler have had no full review. Its registered verdict is **UNDECIDED**.
 
 **No review of any kind.**
 
 - Codex: YM-N41E2c, YM-N41F10, YM-N41Q, YM-N41-related-Mihajlovic (literature), YM-R552cr temporal score gate, YM-SUSY6.
 - Claude: YM-CROSS, YM-LIT41 (literature), YM-N27Sfix (**partial, not to be relied on**), YM-N39c, YM-NONAB, YM-R552g6, YM-R552rare, and the seam correction in YM-R552ir.
-- YM-NA1 (corner gates in SU(2)): the registration was reviewed by Codex, and Grok reduced the registered data independently with the same values; the note, the design and the sampler have had no full review. Its registered verdict is **UNDECIDED**.
 
 **The remaining new notes are themselves reviews:** YM-N41C0r, C0s and F4 codex-paper-audits, YM-N41C0t, C0u, D0d, D0e and D1 independent reviews, YM-N41C0ur, YM-N41C0vr, YM-N41F8-conjugation-audit, YM-N41r, and the review notes of YM-R552cd to YM-R552cy, YM-R552maxwell, YM-R552rareqb, YM-R552rareqc and YM-R552scan.
 

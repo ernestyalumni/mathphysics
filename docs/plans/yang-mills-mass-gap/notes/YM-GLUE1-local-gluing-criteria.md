@@ -4,7 +4,7 @@
 > (1) The positivity step of section 5 is written out in YM-GLUE1s, section 2. (2) The bound "B < 1.8 l_1" is false in some cells and is replaced there by a condition checked in every cell. (3) Theorem 3 holds for every even L >= 6, and its scalar inputs, with J(2.3898) < 1/4, are certified by
 > integer interval arithmetic. (4) Corollary 4 (b) is to be read as in YM-GLUE1s, section 6.
 > **Correction, same day, found by Codex.** Theorem 2 (i) was stated for all sides growing in any way. It needs sides of comparable length, and the text below now says so. The two reviews had missed this.
-> **Reading by another model family (Codex), December 22, 2026:** accepted with changes. They are made below: the domain of Theorem 2, the transport cost and the distance in Theorem 1', the cutoff limit in Lemma 1, the meaning of the order in Lemma 2, and the scope of Corollary 4. The interval program of YM-GLUE1s was read, not run again. The changed text has not been read a second time.
+> **Reading by another model family (Codex), December 22, 2026:** accepted with changes. They are made below: the domain of Theorem 2, the transport cost and the distance in Theorem 1', the cutoff limit in Lemma 1, the meaning of the order in Lemma 2, and the scope of Corollary 4. The interval program of YM-GLUE1s was read, not run again. A second reading by the same family (December 23) accepts the changed text, with further precisions that are made below. The main one: a transfer gap that is uniform in the volume does not by itself exclude order on finite rings. Corollary 4 (c) now says what is excluded.
 
 Author: `claude-opus56-glue` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE1, branch `ym/YM-GLUE1-claude-opus56-glue` from master 087cfdb1a.
 SU(2) Wilson action, weight exp(beta sum_p (1/2) tr U_p), beta = beta_t = beta_s = 11949/5000 = 2.3898 unless stated, k = 1/beta.
@@ -12,20 +12,20 @@ SU(2) Wilson action, weight exp(beta sum_p (1/2) tr U_p), beta = beta_t = beta_s
 ## Result
 
 **Negative at this coupling for every finite graph used so far** (in part a paper proof, in part with computed order as input; items 2 to 4). A certificate on a finite region D says the same thing about every quotient of Z^4 into which
-D embeds. At weak coupling, quotients with one short period have a broken center symmetry and no gap uniform in the volume. Hence no true
-finite inequality on such a D can imply a volume-uniform gap.
+D embeds. At weak coupling, quotients with one short period have a broken center symmetry and no gap uniform in the volume. Hence no theorem
+whose hypotheses hold on these quotients too can derive a bound uniform in the volume from a true finite inequality on such a D. The precise statements are in section 6.
 
 1. **Theorem 1 (sufficient criterion).** For a block V of links, or a finite family of blocks that contains links of every direction, let R_V be the averaged Kantorovich influence, modulo gauge transformations, of one exterior link.
    If R_V < 1, the transfer matrix has a gap at least log(1/R_V)/h on every torus into which V embeds, uniformly in the volume. Theorem 1' gives the bound on
    the pinned K_s, for every pin, at a fixed stride s. Temporal frames are integrated inside the block; lateral pins take every value.
 2. **Theorem 2 (diagonal quotient).** On Z^4/<e_i +- e_j> the half-trace of the shortest closed loop has long-range order for every beta >= 2.29 (certified; the numerical threshold is 2.2864), on tori with sides of comparable length. So at
-   beta = 2.3898 no certificate on regions that embed there implies a uniform gap, in any metric. This covers the single links of all directions, also together with arbitrary blocks in planes of one
+   beta = 2.3898 no certificate on regions that embed there can give a uniform gap through a criterion of the class of section 6, in any metric. This covers the single links of all directions, also together with arbitrary blocks in planes of one
    fixed orientation. It does not cover plaquettes in all six orientations.
 3. **Theorem 3 (period two).** At beta = 2.3898, for all large even L, the transfer matrix on the spatial torus 2 x L x L has a gap below (1/2) log 3 = .5493. The open corner and the open cube, in every orientation, and the open two-corner
    graph of F11, in one orientation, embed in period two. So no estimate on these graphs alone implies K_1 <= 1/3 in every volume. This is the bound that the
    row-sum route needs at q = 1/2.
-4. **Computed, not proved:** the slabs of period P = 2, 3, 4, 5 are ordered at beta = 2.3898, and P = 6 is not. With this input no certificate on a region
-   that embeds in period 5 implies any uniform gap. A usable region, with the exterior links it conditions on, needs at least six sites in every direction.
+4. **Computed, not proved:** the slabs of period P = 2, 3, 4, 5 are ordered at beta = 2.3898, and P = 6 is not. With this input no criterion of the class of section 6 on a region
+   that embeds in period 5 can give clustering that is uniform on finite rings, which is what Theorem 1 gives. A usable region, with the exterior links it conditions on, needs at least six sites in every direction.
 5. **Neighbor budget.** In R_c + sum H_cc' <= (1/3)^(1/2) = .57735 the neighbors have the room .57735 - R_c. It is .00539 with F11 and .23072 with the exact constant of
    F12 (e_join < .0978, R_c < .34663). By item 4 any valid neighbor
    bounds that use data on regions embedding in period 5 have a sum of at least 1 - R_c: .428 and .653. The paper proof (Theorem 3) shows only that they exceed the room, and only for data on regions one cell thick.
@@ -40,7 +40,7 @@ A tighter one-corner or two-corner certificate does not change items 2 to 4. The
 |---|---|
 | Theorems 1, 1', 2; Lemmas 1 to 3; Corollary 4 | paper derivation, **accepted with changes** by a reader of another model family; the changes are made and not read again |
 | J < 1/4 in Theorem 2 | certified at 2.29 and 2.3898 by integer interval arithmetic, one program (YM-GLUE1s); the value .23640 is double precision |
-| Theorem 3 | **conjectured**; paper proof that ends in a two-parameter scalar inequality, computed in double precision, not interval arithmetic. The margin is 1.07 percent |
+| Theorem 3 | paper derivation, **accepted** by a reader of another model family, for every even L >= 6; its scalar inequality is certified by one integer interval program (YM-GLUE1s), which was read but not run by that family. It bounds the gap on period two from above and does not prove deconfinement there |
 | Order at P = 2, 3, 4, 5 | computed (Monte Carlo); public critical couplings are **source-claims** |
 | R_V at n = 2, 3, 4, 6 | computed lower estimates; the extrapolation in n is a guess |
 | e_join < .0978 (YM-N41F12, 30ec8bb95) | computed exactly there, one program, unreviewed; used only in the budget of section 7 |
@@ -101,15 +101,15 @@ dense, so the spectral theorem places the spectrum of T/lambda_0 outside the vac
 
 The constant D depends on the volume; the rate does not. No eigenvalue ratio is inferred from bounds on matrix entries.
 
-**Theorem 1' (pinned operators).** Let S be a set of whole time slices whose links are frozen, and use blocks tau V minus S. Suppose that for every S made of one or two slices
+**Theorem 1' (pinned operators).** Let 0 < t-s < t < P. Let S be a set of whole time slices whose links are frozen, and use blocks tau V minus S. Suppose that for every S made of one or two slices
 and every free or frozen link l of direction mu the influences of l on the truncated blocks add to at most R N_mu, with R < 1 and h as above. Let 0 < a < log(1/R)/h. Then for the law pinned at b = X_0,
 every b and every position of the slices,
 
-    ||K_s|| <= (B exp(-as))^2 on centered functions,   B = max_mu N_mu R exp(ah) / kappa,
+    ||K_s|| <= (B exp(-as))^2 on centered functions,   B = max_mu N_mu R exp(ah) / kappa,   kappa = min_mu N_mu (1 - exp(ah) R),
 
 so K_s contracts uniformly in the volume for every fixed s > log(B)/a.
 
-Conventions for this theorem. The transport cost counts free links only, and gauge transformations are the identity at the sites of the frozen slices. A block that a frozen slice cuts into parts counts as separate blocks, since the parts are conditionally independent; R and h refer to the parts.
+Conventions for this theorem. The transport cost counts free links only, and gauge transformations are the identity at the sites of the frozen slices. A block that a frozen slice cuts into parts counts as separate blocks, since the parts are conditionally independent; R and h refer to the parts, with distances measured in the open interval of the proof. Each part is updated whenever its translate is, so every free link in direction mu is still updated by N_mu of the |Lambda| translates.
 
 *Proof.* Freeze slices 0 and t-s and change one link l of slice t-s by r. Cut the time circle at slice 0, and let dist be the distance in the open interval that remains. (The distance on the circle would give the bound only for s <= P/2.) No influence crosses slice 0, because its links are frozen at the same values in both laws. Use weights exp(a dist(.,t-s)). Only the resamplings with l in the boundary of the block see the change, and
 together they cost at most N_mu R exp(ah) r/|Lambda|. The contraction step gives W_d <= B r between the two laws, so the laws of slice t differ by at most B exp(-as) r modulo gauge. The temporal links are integrated, so
@@ -135,7 +135,7 @@ F(x,s) F(x',s) times positive definite crossing kernels that contain K_b, and th
 *Proof.* Let X = K^(-1/2) phi K^(1/2) and let A = P_N (X - X^T) P_N, with P_N the projection on finitely many eigenspaces of K. A is a real skew matrix. Replace each K_b by K_b^(1/2) exp(h_b A) K_b^(1/2) and call
 the partition function Z(h). Since exp(hA) is orthogonal, the Cauchy-Schwarz inequality across a reflection gives |Z(h)| <= Z(h+)^(1/2) Z(h-)^(1/2), with h+ and h- the two reflected fields, zero on the crossing bonds. All
 fields obtained from h by repeated reflections form a finite set. A maximizer of |Z| in it with the most zero bonds is h = 0: a nonzero bond could be reflected away, and h+ and h- together have more
-zero bonds than two copies of h. So Z(h) <= Z(0). The limit N to infinity exists in absolutely and uniformly convergent expansions, although K^(-1) is unbounded: phi changes the degree of a harmonic by at most one in each factor, the ratio of neighboring eigenvalues grows only linearly in the degree, and the eigenvalues, proportional to I_(n+1)(beta), decay faster than any exponential. The first-order term of K_b^(1/2) exp(hA) K_b^(1/2) has the kernel (phi - phi')K in this limit. The second-order term is -(1/2) K^(1/2) A^T A K^(1/2) with
+zero bonds than two copies of h. So Z(h) <= Z(0). Only the first two Taylor coefficients at h = 0 are needed in the limit N to infinity, and their kernels converge absolutely and uniformly, although K^(-1) is unbounded: phi changes the degree of a harmonic by at most one in each factor, the ratio of neighboring eigenvalues grows only linearly in the degree, and the eigenvalues, proportional to I_(n+1)(beta), decay faster than any exponential. The first-order term of K_b^(1/2) exp(hA) K_b^(1/2) has the kernel (phi - phi')K in this limit. The second-order term is -(1/2) K^(1/2) A^T A K^(1/2) with
 
     K^(1/2) (X - X^T)^T (X - X^T) K^(1/2) = K phi K^(-1) phi K + phi K phi - phi^2 K - K phi^2.
 
@@ -156,7 +156,7 @@ kernel exp(beta z.z'),
 
 since the bracket is, by the polar decomposition of J, the orthogonal projection on the closure of the range of J. QED
 
-The order here is that of positive kernels. The bounds on Psi below are meant in this order, and hence for expectations, not pointwise.
+The order here is that of positive kernels. The bounds on Psi below are meant after multiplication by K_b, in this order, and then for expectations, not pointwise.
 
 By reflection positivity the expectation of O/K_b is nonnegative for every positive O, so Lemma 2 may be used inside E(Psi_b).
 
@@ -187,7 +187,7 @@ Let J(beta) be the integral over the Brillouin zone, with the normalized measure
 
 **Theorem 2.** Let J(beta) < 1/4. This is certified for beta >= 2.29 (YM-GLUE1s; the root of J = 1/4 is near 2.2864 in double precision), and J(2.3898) = .23640.
 (i) On the finite tori, liminf E (volume^(-1) sum phi)^2 >= 1/4 - J(beta) > 0 as N, L_3, L_4 grow with bounded ratios, while E phi = 0.
-(ii) Let direction 4 be time and let A be the number of sites of the spatial torus. The gap theta_A satisfies tanh(theta_A/2) <= c/(4A(1/4 - J_A)), c = 4k^2+2k, with J_A -> J(beta) as the two spatial sides grow with bounded ratio. So theta_A = O(1/A).
+(ii) Let direction 4 be time and let A be the number of sites of the spatial torus. Let J_A be J with the integral over the spatial momenta replaced by the normalized sum over those of the finite torus, without p = 0. Once J_A < 1/4, the gap theta_A satisfies tanh(theta_A/2) <= c/(4A(1/4 - J_A)), c = 4k^2+2k. This holds for large sides, since J_A -> J(beta) as the two spatial sides grow with bounded ratio. So theta_A = O(1/A).
 
 *Proof.* (i) follows from Lemma 1, Lemma 3 and the sum rule E phi^2 = volume^(-1) sum_p g(p), since the sum of the bound over p != 0, divided by the volume, tends to J(beta) when the ratios are bounded.
 The ratios matter: the modes p = (0,0,p_4) alone contribute about c L_4/(12 N L_3), c = 4k^2+2k. At beta = 2.3898 the whole sum is .2349 for sides 128, 128, 128 but .742 for sides 48, 48, 9216. At fixed N and L_3 the mean square of the average tends to zero as L_4 grows, by the gap of the finite transfer matrix. The mean of phi vanishes because U_1 -> -U_1 is a symmetry. For (ii) let the time period tend to infinity. For spatial momentum p,
@@ -254,8 +254,7 @@ minimum is bounded and continuous in p, also at p = 0, so the sum tends to the i
     l_1/4 + l_s u_s^2/4 + l_t u_t^2/4  >  B(l;u_s,u_t).                                                              (1)
 
 The square is divided into 123 cells. In each, the left side at the lower corner exceeds the right side at the upper corner; both sides increase in u_s, u_t. This is a contradiction for large L, uniformly in (u_s,u_t).
-For m > 1/4 the left side gains l_1(m - 1/4). The right side is homogeneous of degree one and increasing in (c_s,c_t), so it grows by at most B (dc/dm)/c (m-1/4). Here (dc/dm)/c < .13 at the values of zeta used (.0725 to .0775), and B < 1.8 l_1,
-since (l_s+l_t)/l_1 <= 7.25 in all accepted cells. So (1) persists. QED
+For m > 1/4 the left side gains l_1(m - 1/4). The right side is homogeneous of degree one and increasing in (c_s,c_t), so it grows by at most B (dc/dm)/c (m-1/4). Here (dc/dm)/c < .13 at the values of zeta used (.0725 to .0775), and l_1 >= B max_i (dc_i/dm)/c_i is certified in every cell (YM-GLUE1s, section 4). So (1) persists. QED
 
 The least pointwise ratio of the two sides of (1) is 1.0107, at u_s = u_t = .55 (quadratures of 24 and 48 points agree to 3e-5). The method does not exclude the rates .52 and .3466 in this form. With the computed value u = .652
 in place of the free parameter, an exploratory evaluation also excludes .3466.
@@ -278,10 +277,14 @@ A criterion with a further hypothesis that fails on the thin tori, for instance 
 **Corollary 4.** At beta = 2.3898:
 (a) if D embeds in Z^4/<e_i +- e_j>, no such Q is true, for any rate;
 (b) if D embeds in period two, no such Q is true for a criterion with K_1 <= 1/3 for all pins, or any gap at least (1/2) log 3, as its conclusion;
-(c) if D embeds in period P and the slab of period P is ordered, no such Q is true, for any rate.
+(c) if D embeds in period P and the slab of period P is ordered on tori with comparable long sides, no such Q is true for a criterion whose conclusion is clustering of slice functions on finite rings, uniform in the volume in the sense of the proof below. Theorem 1 is of this kind.
 
 *Proof.* A true Q would give the conclusion on the quotients of Theorem 2 or 3. For (b): the pinned law is a Markov chain in t given b. If each one-step operator has norm at most 3^(-1/2) on centered functions, correlations at distance j are at most 3^(-j/2). Let
-the period and both arcs tend to infinity. The gap is then at least (1/2) log 3 = .5493. For (c), U_1 -> -U_1 on one layer of links gives E phi = 0, and order contradicts uniform decay. QED
+the period and both arcs tend to infinity. The gap is then at least (1/2) log 3 = .5493. For (c), U_1 -> -U_1 on one layer of links gives E phi = 0. Let f_t be the average of phi over the L^2 transverse sites of slice t. The distance bound D in the proof of Theorem 1 is proportional to the number of links of a slice, hence to L^2, and f_t has a Lipschitz constant of order L^(-2). So Theorem 1 gives
+|Cov(f_0,f_t)| <= C exp(-a min(t,T-t)) with C independent of L and T, and the mean square of the average of f_t over the ring is at most C'/T. This contradicts order on tori with T comparable to L. QED
+
+**A gap alone is not enough in (c).** Let K = (1 + J/d)/2 on d = 2^(2n+1) states, J the matrix of ones. Its eigenvalues are 1, simple, and 1/2, so the gap is log 2 for every n. On a ring of length n the trace is 1 + (d-1) 2^(-n), and the constant paths have the weight d 2^(-n) (1+1/d)^n, a fraction that tends to one.
+A sign function that is +1 on half of the states and -1 on the others has mean zero, and the mean square of its average over the ring tends to one. (Found by Codex, in this form by Kimi.) So order that is seen on finite rings excludes uniform clustering on these rings. To exclude a uniform transfer gap one needs order after T has gone to infinity at fixed L, as in Theorem 2 (ii).
 
 | Region D | Embeds in | Consequence at 2.3898 |
 |---|---|---|
@@ -289,6 +292,8 @@ the period and both arcs tend to infinity. The gap is then at least (1/2) log 3 
 | open corner, open cube, two faces at a right angle, in every orientation; the F11 graph (12 sites, 17 links, 6 faces) in one orientation; times any number of time steps | period 2 | no criterion for K_1 <= 1/3 (paper); no gap criterion (computed order) |
 | the F11 graph in all orientations; unions of two corners that extend over two cells; plaquette, corner or cell with its lateral pins; box of 2 sites per side with pins | period 3 | no gap criterion (computed order) |
 | boxes of 3 and 4 sites per side with pins | periods 4 and 5 | no gap criterion (computed order) |
+
+In the rows marked "computed order" the order is numerical, and the conclusion excluded is that of (c).
 
 The F11 graph has the sites 0, e_1, +-e_2, +-e_3, e_1 +- e_2, e_1 +- e_3, e_2+e_3, -e_2-e_3. Its extent in direction 1 is {0,1}, so it embeds in period two in direction 1. Its translates cover all links and all face orientations of Z^3, so one orientation suffices for a covering. A copy whose shared edge has direction 2 has the extent
 {-1,0,1} in direction 1 and needs period three. The graph does not embed in a spatial diagonal quotient, since it contains 0 and e_1+e_2, and e_1 and e_2.
@@ -368,7 +373,7 @@ the outputs committed (69e3f845e); they changed only section 6 (relation), secti
 
 ## Not done
 
-- No independent review of any proof; no interval arithmetic for J, for G or for (1).
+- A second implementation of the interval arithmetic for J and for (1), and of the Gaussian test values G.
 - Order at P = 2 without a rate condition, and at P = 3, 4, 5, is not proved at 2.3898. The bound of section 3 gives order for P = 2 only from beta = 3.26.
 - R_V itself was not computed for SU(2), only a lower estimate; no search over bad pins.
 - Theorem 1' was not tested on a model.
@@ -377,6 +382,6 @@ the outputs committed (69e3f845e); they changed only section 6 (relation), secti
 
 1. **Review first:** Lemma 1 (orthogonal insertion, finite-reflection argument), Lemma 3 (the reflection that fixes every site), and the positivity of E phi' chi in section 5. Theorem 2 depends on the first two only and is the most robust statement, but it covers few regions; the
    exclusion of thicker regions rests on Theorem 3 and on computed order.
-2. **Make Theorem 3 rigorous:** replace the double-precision check of (1) by rational or interval arithmetic: 123 cells, a two-dimensional integral with closed-form integrand, margin 1 percent. A better extension phi^ in Lemma 2 would widen the margin; by a hand evaluation the exact level-zero value for two factors is about 13 percent below zeta = 0, against 6 percent reached here.
+2. **Done in YM-GLUE1s** for Theorem 3 (integer intervals). The original task was: replace the double-precision check of (1) by rational or interval arithmetic: 123 cells, a two-dimensional integral with closed-form integrand, margin 1 percent. A better extension phi^ in Lemma 2 would widen the margin; by a hand evaluation the exact level-zero value for two factors is about 13 percent below zeta = 0, against 6 percent reached here.
 3. **Do not** spend certificate effort on tighter corner, cube or two-corner constants for the purpose of gluing at this coupling.
 4. **Routes left open:** (i) an averaged criterion on a region of six or more sites, with bad pins paid by R552rare Theorem 4.1; it needs statistical, not exact, input at this size. (ii) A criterion with a separate hypothesis on the winding sector, which is outside the class of section 6. (iii) Smaller beta, where the thin slabs are disordered: beta < 1.873 for period two. Theorem 1 with boxes of two or three sites could be tested there.
