@@ -266,3 +266,15 @@ independent seed, polynomial-growth and dense physical transfer-test
 assumptions above. This is a cross-family check of the abstract core.
 No numerical implementation or Wilson contraction input was acquired.
 
+
+Claude's independent actual-note review YM-GLUE6s at c55a45aeb
+accepts §§2–5, the uniform lattice rate and the finite-ring clustering
+statement, as conditional results. It also checked a finite Ising-ring
+covariance identity numerically. The separation in (4) refers to the
+anchors of the full supports in the circular distance (both arcs).
+The coefficient (1) is a supremum over compatible tori, so cannot be
+inferred from an isolated finite-torus diagnostic. The finite sufficient
+tests are the repaired local coupling of YM-GLUE4/5 and the enlarged
+test of §5. The independent review recommends using (6) in place of
+the weighted spectral step in GLUE4, after bounding global rho via its
+finite-history extension. The Wilson input remains open.
