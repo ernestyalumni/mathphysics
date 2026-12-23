@@ -397,3 +397,175 @@ and derived (10)-(12); the improved constants and pairwise variant
 remain subject to ordinary final proofreading. No numerical test
 or claim of physical Wilson inputs is made.
 
+
+## 8. Threshold-free interaction budget (linear in the raw TV diameter)
+
+The odds cutoff in sections 3 and 7 can be eliminated altogether.
+This gives a better small-delta bound for general clique potentials.
+It also simplifies the interpretation of the result. The following
+derivation was checked by a separate Codex paper reader.
+
+Put epsilon=min(1,2 delta), c_1=(1-exp(-1))^(-1), and
+
+    b_linear = 2^(D-1) [4z + epsilon
+                         + 2 c_1 epsilon/(1+epsilon)].  (14)
+
+Then (12) holds with b_linear in place of b_new, whenever
+e D_7 b_linear < 1. This remains a small-influence theorem,
+but its cost is now linear in delta,z as they tend to zero.
+
+### 8.1. One weighted witness instead of an odds threshold
+
+Use phi(t)=1-exp(-t) for t>=0. For the two good pin rows p,q
+and P=p tensor q, Q=q tensor p, write
+
+    m=(P+Q)/2, h=|P-Q|/(P+Q), t=TV(P,Q)=E_m h.
+
+The function phi(|log(P/Q)|)=2h/(1+h) is invariant under
+exchanging the two site variables under P,Q. Its expectations
+under P,Q are therefore equal. Concavity of 2h/(1+h) gives
+
+    E_P phi(|log(P/Q)|) <= 2t/(1+t)
+                         <= 2 epsilon/(1+epsilon).     (15)
+
+In particular there is no inverse odds cutoff.
+
+For fixed unordered pair data let
+
+    w_x = min(1, sum_{A containing x} p_A)
+
+be an upper bound for the conditional probability that x is
+incident to an open interaction, uniformly in its sign orientation.
+Let d_x be its graph degree; x of degree zero has w_x=0.
+Writing N=2^d_x, Fourier orthogonality and the even-set count
+give
+
+    sum_{A containing x} p_A
+       <= sum_A 2|J_A|
+       <= (1/2) sum_{s in {-1,+1}^N(x)} |l_x(s)|.
+
+The log odds are odd under simultaneous reversal of the
+neighbor signs by (3). Fix one neighbor orientation and sum
+over the remaining N'=2^(d_x-1) assignments. The last
+half-sum over all orientations is exactly that restricted
+sum H. Therefore
+
+    w_x <= min(1,H)
+        <= c_1 sum_{s in the fixed half} phi(|l_x(s)|).   (16)
+
+Indeed phi is concave and subadditive on nonnegative
+arguments, sum phi(t_i)>=phi(sum t_i), and
+min(1,H)<=phi(H)/(1-exp(-1)). Ties cause no problem;
+keeping a dummy orientation fixed loses no distinct value
+of the absolute odds.
+
+Run the Gray-code exchange exploration at the N' half
+assignments. Examine x's pins in both copies at every
+position. At each transition examine the next swap vertex's
+pins in both copies just before attempting the exchange.
+There is no need to examine the other neighbors at that
+position. For EVERY realized path of the auxiliary attempts,
+
+    w_x <= sum of bad-site/copy indicators
+           + sum of both-good rejection indicators
+           + c_1 sum_positions 1{both pins good at x}
+                                      phi(|actual l_x|). (17)
+
+If a bad or rejected attempt occurs, its indicator pays for
+w_x<=1. If none occurs, all half assignments are realized
+and (16) applies. There are at most 4N'-2 bad indicators,
+N'-1 rejection indicators, and N' weighted odds tests.
+
+For separated centers, multiply the deterministic (17) and
+expand over one designated term per center. The prefix and
+conditional-independence construction of section 4 applies
+unchanged with nonnegative weighted odds tests; their
+conditional mean is bounded by (15), all fresh uniforms
+are outside the selected prefixes, and bad tests remain
+measurable in the common conditioned exterior. Thus
+E product w_x is bounded by the product over centers of
+
+    (4N'-2) z + (N'-1) epsilon
+                     + N' c_1 2 epsilon/(1+epsilon).
+
+This is bounded by b_linear^m. The conditional open
+indicators at separated centers use disjoint hyperedges,
+so the same bound holds for their joint incident-open
+event. Apply the connected-animal proof of (12). This
+proves (14).
+
+### 8.2. A direct per-edge estimate for pair potentials
+
+A separate Codex derivation for pair-potential specifications
+also removes the cutoff, retaining individual one-neighbor
+TV influences c_{x,y}. Suppose the good rows at x have
+diameter delta<1 and rows differing only in the y pin have
+TV distance <=c_{x,y} when both rows are good.
+
+Fix the two exteriors of x and consider swapping the y pin
+between them. Suppose x has both-good pins before and after
+this hypothetical swap. Write p,q for its current rows
+and p',q' for the rows after the swap. In a pair-potential
+model all other factors in each row cancel in this comparison,
+so the density ratios a(u)=p'(u)/p(u), b(u)=q'(u)/q(u)
+satisfy a(u)b(u)=C, independent of the site value u.
+The positive pair potential psi_{xy} gives the cross ratio
+
+    R(u,v)=psi(u,y)psi(v,y')/[psi(u,y')psi(v,y)].
+
+For the currently displayed orientation the edge activation
+has probability (1-1/R)_+; and with P=p tensor q,
+P'=p' tensor q', one has P'/P=C/R. Thus its conditional
+expected opening is integral (P-P'/C)_+ over the two site
+values. If C<=1 this is at most TV(P,P')<=2c_{x,y}.
+If C>1, put m=integral min(p,q)>=1-delta. Pointwise
+
+    (a-1)_+ + (b-1)_+ >= 2(sqrt(C)-1).
+
+Integration against min(p,q) bounds
+2m(sqrt(C)-1) <= 2c_{x,y}. It follows that
+1-1/C <= 2c_{x,y}/m, and hence
+
+    E(open xy | exteriors, all four rows good)
+      <= [2 + 2/(1-delta)] c_{x,y}.                    (18)
+
+Here the good condition is a function of the fixed exteriors.
+To cover failure of that condition, either x already has
+a bad pin (two copy choices), or a hypothetical y swap
+would make it bad. In the latter case perform the stationary
+pair exchange at y. A bad y before the attempt, a rejected
+both-good swap at y, or a bad x after the attempt supplies
+a witness (two copy choices for each bad test). Thus the
+event that xy is open is dominated by a disjunction of
+the good-row open test (18), six bad tests, and one rejection.
+This is a pointwise implication for arbitrary auxiliary
+attempt coin, even though only some designated prefixes
+actually need to be executed.
+
+At separated centers designate an incident edge first.
+For each choice apply the selected stationary prefix, then
+test at x for a good-row opening using the unchanged open
+coin, or at y for a rejection using a fresh attempt coin,
+or test the designated bad pin. The same nonadjacent
+conditional site test factorization and static domination
+used in section 4 multiply the associated bounds. Union
+over incident edges yields the joint incident-open bound
+b_direct^m, where
+
+    b_direct = max_x { [2 + 2/(1-delta)] sum_y c_{x,y}
+                         + d_x (6z+epsilon) }.         (19)
+
+Use b_direct in (12), with no odds threshold. For raw
+pair-potential models this is O(theta+z) when the incoming
+good coefficient sum (and hence delta) is small. For general
+multi-site potentials a single neighbor swap can mix several
+Walsh interactions with cancellation; (18) does not
+separately bound the activation of those interactions.
+Equation (14) is applicable to general clique potentials.
+
+These linear-influence improvements address the same
+strictly positive raw conditional setting as the earlier
+results. They do not settle Question S at arbitrary
+theta<1. In particular none verifies the Wilson
+good-pin assumptions or a continuum mass gap.
+
