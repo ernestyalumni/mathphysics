@@ -210,3 +210,68 @@ The general higher-dimensional Question S at arbitrary
 theta<1, modulo-gauge block comparisons, actual Wilson
 hypotheses, and physical scaling remain open.
 
+
+## 5. Conditional layered-lattice scaling criterion
+
+Let a fixed spatial torus have M original variables anchored in each
+integer time slice, and suppose the local interaction has temporal
+range at most one. For a Wilson link field use all anchored variables,
+including outgoing temporal links, for the coarse-row comparison.
+Later transfer tests may depend only on the spatial slice links.
+Assume the same outgoing theta<1 and simultaneous static z bounds
+uniformly through arbitrarily large compatible temporal periods at
+this fixed spatial torus and cutoff.
+
+Decimation of every Lth retained slice now treats a FULL slice as
+one supervariable. The conditional interior has (2L-1) M original
+variables, the exterior neighboring set at most 2M, and the
+central slice distance at least L. The argument of Sections 1-3
+therefore gives
+
+    delta_c <= (2M theta^L+2eta)/(1-theta),
+    z_c <= sqrt((2L-1)M z/eta).                         (5)
+
+The retained law remains a strictly positive nearest-neighbor
+chain of slice supervariables. For example the bounds
+
+    2M theta^L/(1-theta) <= .005,
+    eta <= .01(1-theta)/4,
+    z <= eta * 10^-4/[(2L-1)M]                         (6)
+
+suffice for delta_c,z_c<=.01, hence
+
+    m_lat >= log(5)/(4L).                               (7)
+
+Take compatible original periods of the form 2Lk with k growing.
+For each fixed spatial torus take the standard positive-transfer
+thermal return with its simple vacuum. Correlation tests supported
+on spatial slice links are included among the coarse readings;
+multiplication by the vacuum gives the usual dense slice test
+sector. The subsequence nL in the spectral argument suffices.
+
+For an issued cutoff family with lattice spacing a, if (6) holds
+and one can take aL bounded above by C uniformly along the family,
+then its physical transfer gaps are bounded below by log(5)/(4C).
+A corresponding continuum exclusion requires the convergence of
+physical correlations or transfers into the constructed vacuum
+sector. To claim uniformity across spatial volumes, all these
+inputs and aL must be uniform over the specified volumes. The
+M-dependence in (6) is substantial; the independent-column
+control in Section 4 demonstrates that a fixed-L raw whole-slice
+row diameter is generally unavailable as M grows. No Wilson
+input to (6) has been established. This is a conditional
+scale criterion, not a volume-uniform statement at fixed cutoff.
+
+## Literature context
+
+The linear mismatch comparison in Section 1 is of the classical
+Dobrushin type. For a general comparison framework including
+block influences see Patrick Rebeschini and Ramon van Handel,
+[Comparison Theorems for Gibbs Measures](https://arxiv.org/abs/1308.4117),
+J. Stat. Phys. 157 (2014), 234–281. The purpose of the present
+conditional-count argument is to combine a comparison restricted
+to good rows with the assumed simultaneous static domination
+and the chain-specific decimation. The related replica connection
+antecedent is Gandolfi's 2018 paper cited in GLUE5d 684d24389.
+No research priority assertion is made.
+
