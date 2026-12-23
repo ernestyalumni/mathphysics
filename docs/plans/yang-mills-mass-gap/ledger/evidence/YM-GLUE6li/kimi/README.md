@@ -27,3 +27,45 @@ The three-file receipt manifest SHA-256 is
 c16ca862770631f49d82f53c92d567ffbb2d412102689225e9d0d58e9e67593e.
 The generic reader source was the only input sent over the authenticated LAN.
 No physical raw data were transmitted or read. All claims released.
+
+## Independent physical pilot reduction
+
+After the repaired Stage A independent PASS (gate receipt SHA
+fc7936d40bf9d3f24bbc256ffbac8e19dcfdcbba07eae8439fdde4a2e490621b),
+the separately dispatched four-case Stage B group completed.
+The input manifest SHA is e77d9e2f901013d6febb95ea10b4b3e2fa24f2b14745a77378e47a16cc6b9cf5.
+The external local checker verified immutable source, executable, two
+dependency hashes, geometry files, Stage A and reader bindings, raw
+and trajectory seals, exact twelve trajectory keys and wall cap.
+Frozen Kimi source 7f76e3962 ran once locally, exit 0, .35 s,
+26604 KiB peak RSS. Independent JSON SHA:
+d5fff06c38d886ceced9981ec602f273586aceb8185aeac628a6d5eba073f07e.
+Primary separately sealed JSON:
+c18f891bc4ccf97ac70764803a8adeca41216535dbba7e6b3db232ad570c8a0c.
+
+After both seals, 586 numeric fields agree within maximum scaled
+difference 1.1102230246251565e-16, all structure, flags and nulls
+agree. Only the schema identifier and scope qualification prose differ.
+The raw independent replay inventory SHA is
+8f82a9264ba75572f1febdeec6e450b2088d8ff0b233b4ed7c6583c04eb534d2.
+Combined comparison JSON SHA
+95023d13ea61279162d7ce0a7ccbe8de36a2d757f8cb25167104d28ed3ed666f;
+comparison evidence inventory
+8016a9b96c8a27b4c0e5a310cf714db127c965bff37573152171fb8978003b74.
+All local files verified.
+
+| Case | Mixing screen | Difference norm | Paired aggregate SE | Empirical lower proxy | Pair planning |
+|---:|---|---:|---:|---:|---|
+| 0 | pass | .08461269 | .05822996 | 0 | unavailable |
+| 1 | pass | .06676253 | .05944785 | 0 | unavailable |
+| 2 | pass | .03383604 | .05922395 | 0 | unavailable |
+| 3 | pass | .13401996 | .06489210 | 0 | unavailable |
+
+All four point norms fall below 2/sqrt(79). The 81st-moment empirical
+proxy is zero, the positive exploratory screen is false and the
+registered planning eligibility is false on both chains. The registered
+result is unresolved and does not select a continuation. It describes
+four finite-warm-up pins and finite-time endpoints. The true q supremum,
+stationary moment and physical mass gap remain open. There is no new
+acquisition beyond the preregistered pilot, no pooling, no retry and no
+raw data transfer to the model. The CPU and GPU claims have been released.
