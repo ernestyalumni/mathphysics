@@ -1,0 +1,34 @@
+# YM-GLUE6m. Independent paper review
+
+Reviewed source b6f4e77d3, YM-GLUE6m-shell-pressure.md, and reflected-product source e16bce369, YM-GLUE6ja-static-chessboard-odds.md. Verdict **ACCEPT** for the conditional finite comparison (2)-(10), with the original interface, fixed-template, and fitting-volume hypotheses. Same-family independent paper review, December 23, 2026. No computations or physical measurements.
+
+## 1. Reflected slab and shared boundary
+
+Fix the transverse sizes when growing one axis. On either end site plane of a width-\(w_i\) slab, retain all tangential positive links with their product probability Haar measure. Normal links up to the last plane, and interior tangential links, are integrated inside the slab. Every square belongs to one slab or lies in an end plane. The latter contributes half its Wilson action to each adjacent slab, giving the original full action after multiplying kernels.
+
+The embedding (5) of GLUE6ja changes only the chosen coordinate parity under reflection at an end plane. The transverse template coordinates remain exactly those of the original even slab. Reflecting directed links inverts the normal link orientation as needed and preserves all tangential boundary orientations, Haar and the real plaquette scalar. Consequently the odd slab has kernel \(K(\tau,\sigma)\) with respect to the same boundary measure, the real adjoint of \(K(\sigma,\tau)\). This permits an asymmetric template. In the product of kernels the shared tangential boundary link is integrated once, and all template factors referring to it stay present. The half-weights concern only Wilson plaquette terms. The same convention justifies the closed-half \(L=81\) geometry of GLUE6ja.
+
+A bounded nonnegative template gives a bounded real Hilbert-Schmidt \(K\) on the full finite-product boundary Haar space. Write \(A=KK^*\), positive trace class. One pair of slabs gives the squared Hilbert-Schmidt norm \(\operatorname{Tr} A\). For \(n\ge2\), integrate the odd intermediate boundaries, obtaining the bounded kernel of \(A\), then take the trace of \(A^n\). The trace formula for products of Hilbert-Schmidt kernels verifies this cyclic integral (factor \(A^n\) into \(A\) and \(A^{n-1}\)). It retains the original normalization and all boundary variables. Thus (3) is exact including \(n=1\), without symmetry of the single slab kernel or any identification of its spectrum with the gauge-projected physical transfer.
+
+## 2. Pressure and finite ratios
+
+For each axis, with \(B_\perp\) transverse blocks, \(P_F(n)=\log(\operatorname{Tr} A^n)^{1/n}/(2B_\perp)\). The sequence norms of the nonnegative summable eigenvalues of \(A\) decrease, so shrinking that axis increases pressure. This conclusion for any transverse sizes gives coordinatewise monotonicity of \(P_F\), and no commuting-axis assumption is needed. Zero templates or zero product integrals are covered by positive regularization at each finite volume.
+
+For the pure positive trace-class operator, \(\operatorname{Tr} A_1^{2m}\le\|A_1\|^m\operatorname{Tr} A_1^m\). This establishes the lower, rather than upper, comparison needed in the denominator. Dividing the logarithmic estimate by \(2B_\perp\) gives \(P_1(n)\ge2P_1(2m)-P_1(m)\). The penalty in (5) is exactly \(\log[Z_1(m)^2/Z_1(2m)]/(2mB_\perp L)\).
+
+For (6), each positive branch has its already treated axes doubled. Its next lower bound splits into twice a branch with the new axis doubled and a negative branch with that axis at the base count. The latter pressure must be upper bounded to obtain a lower bound for the total. Shrinking its still-untreated axes to base counts by coordinatewise monotonicity gives precisely \(-2^{j-1}P_1(m^{(j-1)})\) on the \(j\)-th branch. Subtract (6) from the numerator upper bound \(P_F(m)\). The identity
+
+\[
+ P_1(m)+\sum_{j=1}^d 2^{j-1}P_1(m^{(j-1)})-2^dP_1(m^{(d)})
+ =\sum_{j=1}^d2^j[P_1(m^{(j-1)})-P_1(m^{(j)})]
+\]
+
+gives (7). Each subtraction in the negative branch uses the intended direction of the pure pressure inequality. Bound each \(P_1(m^{(j-1)})\) by \(P_1(m)\) to obtain (8). The block counts of the two pure sizes are \(B(m)\) and \(2^d B(m)\), so taking the common product-root denominator \(L B(m)\) leaves one power of the doubled partition function. This checks the exact strict test (9), the coefficient \(2^d-1\) on the base pure integral, and the stated logarithmic error charge. A constant normalization per site cancels since the number of sites per block \(W\) is fixed.
+
+## 3. Seam count and controlled scope
+
+Represent the doubled periodic torus and the \(2^d\) separate periodic base copies on the same positive-anchor link list. For each grown axis \(i\), a fraction \(1/(2m_i w_i)\) of anchors lies on the last site layer of one base copy along that axis. A square affected by reconnecting a seam is of one of the three orientations involving that axis at such an anchor. Sum these incidence bounds over grown axes, allowing repeated counting of a square with two affected axes. Each changed real plaquette scalar is in \([-1,1]\), so the change of exponent is at most \(2\beta\) per counted square. Divide by the total number of doubled blocks to get \(3\beta W\sum_i1/(m_i w_i)\), while the nonnegative sign of (10) follows from pressure monotonicity. This proves the asserted fixed-mesh bound.
+
+The strong-coupling check assumes the GLUE6j calibration \(q\le1/16383\) for \(s=32,\ \beta\le1/18\). Its \(w_i=96,\ L=81\) is the regular closed-block convention, with spatial cell widths also \(32\). The arithmetic \(96^3/32768=27\) gives \(16(3/18)4(27)/81=32/9\), and \(79e^{32/9}<79\cdot3^4=6399<16383\). This is an analytic check of the sufficient comparison, with no evaluation of a large partition function.
+
+For precision, the \(\operatorname{Re}U_p\) in GLUE6m is the SU(2) scalar \(\operatorname{ReTr}(U_p)/2\). All size comparisons fix \(\beta\), the block widths, and the reference template \(F\) with its exact directed-link support, including the shared boundary convention. The local mask function of GLUE6j meets this template requirement on regular fitting grids. A size-dependent approximation to \(F\) needs its own uniform comparison. The actual normalized dissemination root is \(b_F=\mathfrak z(F)^{1/L}\) from GLUE6ja, with \(F=q_{\mathcal M}^L\). This is the full reflected periodic product, including asymmetric masks and boundary links. Only the \(d=1\) comparison with time growing at fixed transverse sizes is needed for the time return on a particular fitting spatial torus. The \(d=4\) statement adds the spatial sizes above the base thresholds. At growing cutoff a uniform root slack, the fitting physical sizes, and the original transfer inputs are still required. Neither the target tilted integral bound nor the running pure pressure ratios have been proved.
