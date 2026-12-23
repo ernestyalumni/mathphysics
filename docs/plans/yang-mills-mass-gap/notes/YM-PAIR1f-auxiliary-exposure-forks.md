@@ -2,7 +2,9 @@
 
 **Status:** derived probability identities and prospective experiment
 design only. No acquisition, source implementation, GPU or numerical
-test. Baseline PAIR1b 179b550f1, PAIR1d and PAIR1e 93378e89e;
+test. The folded middle-row rejection amendment below selects
+the H redraw before any source or sample. Baseline PAIR1b
+179b550f1, PAIR1d and PAIR1e 93378e89e;
 NA1r conditional fork bracket; GLUE6r single-link sampler.
 This is an ordinary finite-volume Wilson auxiliary probe in place of
 the density-ratio score. No quantitative comparison to the CL score,
@@ -260,34 +262,219 @@ independent. For one column the joint density is
 Here \(b_j\) includes all fixed spatial plaquette staples
 and the appropriate fixed temporal boundary staple at
 each endpoint; \(O_j\) is determined by the pinned temporal
-links. Sample three independent single-site biased Haar
-quaternions with fields \(b_j\), i.e. their normalized
-spherical exponential densities. Accept the whole column with
+links. In the first design c27758dd6, three independent
+single-site biased Haar proposals with fields \(b_j\) were
+accepted jointly with probability
 \[
  \exp\{\beta(x_3\cdot O_3 x_4+x_4\cdot O_4x_5-2)\}.           \tag{10}
 \]
-The proposal is independent of the discarded original
-interior; its normalization constants depend only on \(H\).
-Multiplication by the acceptance probability leaves precisely
-(9). Every column can be sampled independently and their
-product is an exact \(H\) conditional redraw in ideal arithmetic.
-No extra conditioning on \(C,Z_0\) is used for the redraw.
-The returned full \(Z_1\) retains the nonselected spatial links
-at time 3 and replaces the selected ones.
+This ideal sampler has minimum acceptance \(e^{-4\beta}\),
+about \(7.1\,10^{-5}\) at the benchmark. The following
+prospective amendment selects a more efficient rejection
+sampler for the same exact conditional law.
 
-For \(\beta\ge0\) every proposal has acceptance at least
-\(e^{-4\beta}\); at \(11949/5000\) this is about \(7.1\,10^{-5}\).
-This bound can be pessimistic and is not a prediction of
-actual acceptance. At \(\beta=0\) all proposals accept.
-A sequential tilted proposal could use fields
-\(b_4+\beta O_3^Tx_3\) and \(b_5+\beta O_4^Tx_4\);
-it would require an additional acceptance factor composed of
-their actual tilt normalizing constants divided by field-norm
-envelopes. Simply using one forward sequence of those
-conditionals is not a joint column sampler. The registered
-first proposal is the independent-site rejection (10), which
-does not require evaluating Bessel normalization constants.
+### 4a. Integrate the endpoints and absorb the affine chords
 
+Put \(y=x_4\). Given \(y\), the two endpoint spins are
+independent biased Haar with fields
+\[
+ f_3(y)=b_3+\beta O_3 y,\qquad
+ f_5(y)=b_5+\beta O_4^\mathsf T y.
+\]
+Integration gives the middle marginal
+\[
+ p(y)\ \propto\ e^{b_4\cdot y}\,
+                  Z(|f_3(y)|)\,Z(|f_5(y)|) .                    \tag{10a}
+\]
+The endpoint fields retain their actual fixed temporal
+rotations. For \(j=3,5\) put \(D_j=|b_j|\) and, when
+\(D_j>0\), let
+\[
+ a_3=O_3^\mathsf T b_3/D_3,\qquad
+ a_5=O_4 b_5/D_5,\qquad t_j=a_j\cdot y .
+\]
+Define
+\[
+ h_j(t)=\log Z\!\left(\sqrt{D_j^2+\beta^2+2D_j\beta t}\right),
+ \quad c_j=\frac{h_j(1)+h_j(-1)}2,\quad
+ s_j=\frac{h_j(1)-h_j(-1)}2 .
+\]
+For \(D_j=0\), take \(c_j=\log Z(\beta)\) and the vector
+\(s_j a_j=0\); the axis need not be chosen.
+
+By the verified PAIR1b 179b550f1 §1 affine-chord defect,
+at \(119/50\le\beta\le12/5\) each residual obeys
+\[
+ r_j(y)=h_j(t_j)-c_j-s_j t_j\ \in[0,21/50] .
+\]
+This is uniform in the two endpoint fields and their
+possibly distinct rotated axes. Consequently the exact
+middle marginal is a biased Haar tilt with effective field
+\[
+        B_*=b_4+s_3 a_3+s_5 a_5
+\]
+multiplied by the residual factor \(e^{r_3+r_5}\).
+Draw \(y\) with tilt field \(B_*\) and accept with probability
+\[
+        \exp(r_3(y)+r_5(y)-21/25).                       \tag{10b}
+\]
+An accepted \(y\) has exactly the density (10a). Independently
+draw the two endpoints with the fields \(f_3(y),f_5(y)\)
+above. Their normalized conditional densities then recover
+the joint law (9), including all correlations within that
+column. In fact the two endpoint normalizers generated in
+(10a) cancel those in the sampled endpoint conditionals.
+Different columns may be processed independently; none of
+these steps uses a discarded original free spin. The returned
+full \(Z_1\) keeps the nonselected spatial links at time 3,
+and its selected links come from these exact joint draws.
+
+The exact acceptance probability of every middle proposal
+is at least \(e^{-21/25}>0.43\); \(\exp(21/25)<58/25\)
+follows by summing its positive exponential series through
+degree five and bounding the remaining terms by the first
+omitted term times \(1/(1-3/25)\). At \(\beta=0\) the
+middle and both endpoints are Haar and the zero-envelope
+proposal accepts immediately. No use of the benchmark
+chord bound is necessary there.
+
+### 4b. Numerical envelope, stable normalizers and acceptance
+
+The ideal algorithm uses exact exponential tilts and an
+exact comparison against an independent uniform variate.
+The effective tilt generally has irrational components.
+For an implementation with a representable field \(\widetilde
+B\), require an outward error certificate
+\[
+          \|\widetilde B-B_*\|\le\epsilon,\qquad
+                      \epsilon=2^{-30}.
+\]
+This may be proved using the sum of componentwise maximum
+absolute errors, which bounds the Euclidean error. With
+the exact tilt at \(\widetilde B\), use the corrected log
+acceptance
+\[
+ \begin{split}
+ \log p_{\rm mid}(y)
+ &= b_4\cdot y+\log Z(|f_3(y)|)+\log Z(|f_5(y)|)
+       -\widetilde B\cdot y-c_3-c_5-(21/25+\epsilon)\\
+ &= r_3(y)+r_5(y)+(B_*-\widetilde B)\cdot y
+       -(21/25+\epsilon).
+ \end{split}                                                     \tag{10c}
+\]
+This is at most zero and at least \(-21/25-2\epsilon\).
+The accepted density remains (10a), independent of the
+choice of certified proposal field. Its uniform acceptance
+bound still exceeds \(43/100\), since
+\[
+ \exp(21/25+2\epsilon)
+ <\frac{58/25}{1-2\epsilon}<100/43 .
+\]
+If fields are evaluated exactly, use \(\epsilon=0\) in
+(10b). A finite precision implementation uses (10c), with
+a certified envelope and the represented proposal field
+it actually samples. It must not silently approximate the
+effective field and retain the uncorrected envelope.
+
+The slope is well behaved at small \(D_j\). Since
+\(|(\log Z)'|\le1\), \(0\le s_j\le \min(D_j,\beta)\).
+If \(D_j\) is too small for reliable division by it, the
+entire slope vector can be bounded by \(D_j\) and omitted
+from the proposal field provided its full error is charged
+to the \(\epsilon\) certificate. Use a fixed accounting
+of all contributions to that certificate, including the
+fixed-field extraction, rotations, slope evaluations and
+representation of the summed field. The acceptance formula
+(10c) evaluates actual endpoint squared radii directly
+and needs no division by a small \(D_j\).
+
+The same method corrects a represented endpoint proposal
+field \(\widetilde f_j\) certified within \(\epsilon\) of
+the exact conditional field \(f_j(y)\). Draw using
+\(\widetilde f_j\) and accept with probability
+\[
+             \exp((f_j(y)-\widetilde f_j)\cdot x_j-\epsilon).
+                                                                    \tag{10d}
+\]
+This yields exactly the endpoint tilt in the ideal
+rejection law, with acceptance at least \(e^{-2\epsilon}\).
+The two endpoint corrections use independent streams.
+They require no evaluation of endpoint normalizers beyond
+those already needed to draw the middle.
+
+For a rigorous normalizer enclosure, probability Haar on
+\(S^3\) gives
+\[
+ Z(r)=\frac{2I_1(r)}{r}
+ =\sum_{k=0}^\infty\frac{(r^2/4)^k}{k!(k+1)!},\qquad Z(0)=1.
+\]
+The identity also follows by expanding the exponential and
+using the even axial Haar moments
+\((2k)!/[4^k k!(k+1)!]\). In the fixed three-column window,
+endpoint fields \(b_3,b_5\) have at most five fixed
+staples and the middle field has at most four. Thus
+\(D_j\le5\beta\), and all arguments of \(Z\) are at most
+\(6\beta\le72/5\). The exact effective field also has norm
+at most \(6\beta\) by the slope bound. Use the positive
+series in \(w=r^2/4\in[0,1296/25]\); this avoids a
+division by \(r\) and is stable at \(r=0\).
+
+If \(a_k=w^k/[k!(k+1)!]\) and the sum is retained through
+\(K\), the exact omitted sum is between zero and
+\[
+       \frac{a_{K+1}}{1-\rho},\qquad
+          \rho=\frac{w}{(K+2)(K+3)}<1 .
+\]
+With outward argument intervals use the lower sum at the
+lower endpoint and the upper tail bound at the upper
+endpoint. In particular \(K=64\) gives \(\rho<1/80\) over
+the entire stated field range. An adaptive precision
+evaluation can increase the truncation if required. For
+\(\log Z\), reduce a positive argument by a power of two
+to \([1,2]\). On this interval use
+\(\log x=2\sum_{m\ge0} z^{2m+1}/(2m+1)\),
+\(z=(x-1)/(x+1)\), and bound the tail after degree
+\(2M+1\) by \(2|z|^{2M+3}/[(2M+3)(1-z^2)]\).
+The same series at \(z=1/3\) encloses \(\log 2\).
+Monotone outward operations on rational endpoints give
+a stable \(\log Z\) enclosure including zero field,
+nearly equal chord endpoints and cancellations. These
+are prescribed arithmetic bounds, not a measured
+implementation error.
+
+For ideal rejection, use independent uniform bits and
+refine both the variate interval and the directed log
+acceptance enclosure until the comparison is separated.
+This terminates almost surely with an ideal continuous
+uniform, since equality has probability zero. A finite
+precision or refinement cap in code must abort on an
+unresolved comparison or carry a separately proved error
+allowance; it cannot pick a side of an ambiguous interval,
+clip a computed residual, or silently replace the acceptance
+probability by its rounded midpoint. Verify the envelope for
+the actual represented proposal, the input-quaternion and
+rotation arithmetic, and both endpoint field corrections.
+An exact rejection comparison alone does not make a
+finite-precision Kennedy-Pendleton draw or a finite
+pseudorandom stream an exact continuous tilted-Haar oracle.
+The probability identity is exact for the ideal oracle;
+the numerical implementation still requires its own
+sampler, quaternion-normalization and random-bit audit.
+
+Prospective arithmetic controls include \(D=0\),
+\(D=\beta\) with a canceled field, very small nonzero
+\(D\), the largest field range \(D=5\beta\), two distinct
+and opposed axes, and noncommuting temporal rotations.
+Independently enclose all chord endpoint normalizers and
+the corrected acceptance logarithm by positive series
+with exact tail bounds. Reconstruct the three-spin
+joint weight on fixed exact quaternion inputs and check
+the endpoint normalizer cancellation. Check zero-coupling
+acceptance one, residual/envelope inequalities, field
+certificate rejection on deliberately understated error,
+and unresolved-comparison behavior. Source, rounding
+procedure and test fixtures will freeze before any
+calibration or terminal data.
 ## 5. Fixed prospective pilot contract
 
 This is a design freeze only, requiring an independently reviewed
@@ -334,21 +521,32 @@ native quaternion convention and exact pinned endpoint frames
 for all backward calls. Audit counter range and collision
 freedom before dispatch.
 
-Per H column cap the rejection search at \(2^{20}\) attempts.
-Under the ideal law the probability of an exhausted column
-is at most \(\exp(-2^{20}e^{-4\beta})\). At 64 roots and 32
-columns the union bound is \(2048\exp(-2^{20}e^{-4\beta})\).
-Record every attempt count. A cap hit, failed pin/invariance
-control, or resource failure stops the entire cell, retaining
-partial data. Do not discard that trajectory, substitute a
-conditional chain draw, or add a retry. For a capped
-successful experiment any conditioning on completion must
-be accounted for using the failure probability if claiming a
-rigorous expectation enclosure. The ideal arithmetic rejection
-identity itself assumes the full untruncated draw. Floating
-heat-bath/rejection error is a separate issue; finite
-pseudorandom simulation is exploratory.
-
+Per H column cap the selected middle proposal search at 128
+attempts. Under the ideal law the uniform acceptance is greater
+than \(43/100\) even with the certified proposal-field correction.
+For 64 roots and 32 columns, the union failure bound for exhausted
+middle proposals is
+\[
+             2048(57/100)^{128}.
+\]
+If the represented endpoint correction is used, cap its
+rejection search separately at eight attempts per endpoint.
+The corresponding union failure bound is at most
+\[
+             4096(1-e^{-2\epsilon})^8\le4096(2\epsilon)^8 .
+\]
+These are bounds for the outer rejection loops, using ideal
+tilt proposals and exact acceptance comparisons. A cap inside
+the underlying tilt sampler or on directed comparison refinement
+requires its own accounting. Record middle and endpoint
+attempt counts and every inner sampler/comparison cap status.
+A cap hit, failed pin/invariance control, or resource failure
+stops the entire cell, retaining partial data. Do not discard
+that trajectory, substitute a conditional chain draw or add
+a retry. Any conditioning on completion must be accounted for
+using the total failure probability if claiming a rigorous
+expectation enclosure. Floating heat-bath, field and random-bit
+implementation error remains separately audited.
 **Output and reduction.** Retain signed scalar observations
 per outer root, chain, checkpoint, test and role:
 
@@ -478,9 +676,10 @@ branch seeds; do not reuse its paired common-output coupling.
 For H rejection derive the external staple fields by explicit
 plaquette geometry, omitting the two internal temporal
 couplings and retaining boundary staples. Add exact small
-rational noncommuting field/rotation controls, beta-zero
-Haar acceptance, fixed-frame pin tests, and complete finite
-enumeration (section 6) before any benchmark data. Independently
+rational noncommuting field/rotation controls, the directed
+normalizer and corrected-envelope audit of section 4b,
+beta-zero Haar acceptance, fixed-frame pin tests, and complete
+finite enumeration (section 6) before any benchmark data. Independently
 verify the fork layout, both bridge mask cardinalities, source
 hashes and the complete signed reducer, including the wrong
 observed-u B and shared-seed mutations.
@@ -494,12 +693,33 @@ variable H rejection search, is
  \end{split}
 \]
 Thus 50,855,936 single-link heat-bath updates. The beta-zero
-one-sweep control uses 696,320 inner updates. The H proposal
-search needs three site tilt draws per attempt; the worst-case
-expected count is at most \(3\cdot64\cdot32 e^{4\beta}\),
-around 87 million at the benchmark, before a finite cap.
-The per-column cap, fresh streams and whole-cell failure
-rule are required to handle the tail. Device copies of 64
+one-sweep control uses 696,320 inner updates. The selected H
+redraw processes \(64\cdot32=2048\) independent columns,
+conditionally on the 64 root exteriors. Its expected number
+of middle tilt proposals is at most \(2048e^{21/25}\)
+(under 4752) with exact fields, or less than \(204800/43\)
+(under 4763) with the certified proposal correction.
+There are 4096 accepted endpoint draws, with total expected
+endpoint proposals at most \(4096e^{2\epsilon}\) if correction
+(10d) is used. Thus fewer than 8859 expected tilt proposals
+in total under the corrected ideal algorithm, compared with
+the original worst-case expected count \(6144e^{4\beta}\)
+(about 87 million). At zero coupling exactly 6144 tilt
+proposals suffice. The bounds count calls to the tilt oracle,
+not its own internal rejection attempts.
+
+There are four static chord endpoint arguments per column
+(8192 normalizer evaluations) and two dynamic endpoint
+arguments per middle proposal (fewer than 9526 expected with
+correction), totaling under 17718 expected normalizer arguments.
+Precision refinement may repeat evaluations. The stationary
+field certificate and acceptance comparisons need independent
+arithmetic calibration before authoritative runtime estimates.
+The new 128-attempt middle cap and optional eight-attempt
+endpoint cap correspond to at most \(2048(128+16)=294912\)
+outer tilt calls before a cap failure. The per-column caps,
+fresh streams and whole-cell failure rule handle the tail.
+Device copies of 64
 roots and 10 full 2048-link binary64 quaternion replicas per
 root would occupy about 44 MiB together, before geometry and
 scratch. The geometry is small and no dense transfer matrix
@@ -545,7 +765,7 @@ number of touching plaquettes; there is no established
 efficient exact whole-bridge sampler in NA1 or GLUE6r.
 The directional bracket (4)-(8) addresses finite conditional
 mixing bias in expectation with exact outer equilibrium,
-while the small H color admits (10). It cannot certify a
+while the small H color admits (10a)-(10d). It cannot certify a
 finite outer Markov chain's equilibrium or the original CL
 mixture score. A wide bracket can therefore remain unresolved
 even after successful arithmetic and sampler controls.
