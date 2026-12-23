@@ -8,7 +8,7 @@ For the replacement used by R552ci §4 there is also a smaller target. For each 
 
 ## Labels
 
-**Conjectured** pending independent paper review. Finite identities and conditional implications. **Source-claims** for the native preparation and the positive physical transfer of CI. No measurement, general fixed-fraction exposure, single-slice sign or continuum result.
+**Conjectured** pending full review. Independent same-family paper review 37ea594ac accepts §§1–4 at 1a10661e8 under the common pin assumption made explicit in §3 below. Finite identities and conditional implications. **Source-claims** for the native preparation and the positive physical transfer of CI. No measurement, general fixed-fraction exposure, single-slice sign or continuum result.
 
 ## Evidence and sources
 
@@ -88,7 +88,7 @@ Write \(k_s(t)=t/(1+st)\). For each coordinate j take the following direct sum o
    \left( k_s(p_Z(u))-k_s(q(u)),\
            k_s(p_Z(U))-k_s(q(U))\right).                         \tag{5}
 \]
-Use \(L^2(du\,ds)\) and \(L^2(s\,ds)\) on the two summands. The second subtraction matters for square integrability at infinity. Let \(\|\cdot\|\) include integration over the ordinary field. All coordinate histories must be in H for a simultaneous bank. One can alternatively apply these identities separately to each j with its own H. Write \(P_H\) for conditional expectation on this vector space. Equations (1)–(4) give
+Use \(L^2(du\,ds)\) and \(L^2(s\,ds)\) on the two summands. The second subtraction matters for square integrability at infinity. Let \(\|\cdot\|\) include integration over the ordinary field. For a simultaneous bank H must contain both the history R_j and the actual U_j for every included coordinate, including the last one. For separate banks at j require the same two readings in each corresponding H. Write \(P_H\) for conditional expectation on this vector space. Equations (1)–(4) give
 \[
     E_i=\|F_Z\|^2,\quad L_i=\|F_Z-F_W\|^2,\quad
                   V_i(H)=\|(I-P_H)F_Z\|^2 .                     \tag{6}
