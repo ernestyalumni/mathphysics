@@ -1,4 +1,5 @@
 #pragma once
+#include <math_constants.h>
 // Directed binary64 arithmetic for the normalized serialized H field/proposal.
 // Include after the frozen GLUE6r quaternion and bounded tilt primitives.
 namespace pf {
