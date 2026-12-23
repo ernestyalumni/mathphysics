@@ -23,5 +23,13 @@ acquisition of `e_join` or any operator input.
 
 The coordinator checked the Haar first-order expansion, the two-state eigenvalue and row TV, and
 all displayed rational identities. No modular acquisition, chart cover, tail estimate, or joined
-row was independently regenerated. No numerical artifacts were produced. Independent
-cross-family reduction remains mandatory before reliance on N41F11 or a future certificate.
+row was independently regenerated. No numerical artifacts were produced.
+
+## Adversarial review of frozen commit `e6eb29482`
+
+Lane D returned **ACCEPT**. It independently checked the Haar/character selection rules, both
+response controls, the reversible-chain constants, and every rational inequality. The successor
+commit makes explicit that `h(e)=e/(1-3e+e^2)` is increasing on the admitted interval, so the
+endpoint diameter calculation applies for every `e_join<5/24`. This remains an analytic-control
+note, not an N41F11 audit receipt. Independent cross-family reduction remains mandatory before
+reliance on N41F11 or a future certificate.

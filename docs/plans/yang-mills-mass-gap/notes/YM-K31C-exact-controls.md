@@ -130,6 +130,10 @@ Conditional on those inputs, rational arithmetic gives
  \frac{5/24}{1-3(5/24)+(5/24)^2}=\frac{120}{241}<\frac12.
 \]
 
+Moreover, for `h(e)=e/(1-3e+e^2)`, the denominator is positive on `[0,5/24]` and
+`h'(e)=(1-e^2)/(1-3e+e^2)^2>0`, so the endpoint bound applies to every admitted
+`0<=e_join<5/24`.
+
 Since `e/(1-e)^2` is increasing on `0<e<1`,
 
 \[
