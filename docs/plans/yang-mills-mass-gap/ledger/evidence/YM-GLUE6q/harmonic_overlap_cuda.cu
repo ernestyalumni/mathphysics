@@ -22,6 +22,7 @@ struct OverlapResult {
 
 enum : std::uint32_t {
     InvalidInput = 1u,
+    // A lower endpoint, per-row rounded term, or the final lower sum is zero.
     NonpositiveLower = 2u,
     UnusableUpperDenominator = 4u,
     InconsistentBounds = 8u
@@ -96,10 +97,14 @@ extern "C" __global__ void harmonic_overlap_intervals(
             const double numerator = __dmul_rd(a_lo, b_lo);
             if (denominator > 0.0 && isfinite(numerator)) {
                 const double term = __ddiv_rd(numerator, denominator);
-                if (isfinite(term) && term >= 0.0)
+                if (isfinite(term) && term >= 0.0) {
+                    // Positive exact products can round down to zero, even
+                    // when the other rows keep the total lower bound positive.
+                    if (term == 0.0) flags |= NonpositiveLower;
                     lower = __dadd_rd(lower, term);
-                else
+                } else {
                     flags |= NonpositiveLower;
+                }
             } else {
                 flags |= NonpositiveLower;
             }
