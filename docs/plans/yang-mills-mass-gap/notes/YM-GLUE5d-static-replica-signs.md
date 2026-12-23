@@ -575,3 +575,21 @@ results. They do not settle Question S at arbitrary
 theta<1. In particular none verifies the Wilson
 good-pin assumptions or a continuum mass gap.
 
+
+## Literature context (added after independent derivation)
+
+The covariance-versus-connection mechanism in Section 2 is a
+replica non-overlap random-cluster argument. An antecedent is
+Alberto Gandolfi, [Random-cluster correlation inequalities for Gibbs fields](https://arxiv.org/abs/1804.04247)
+(2018), especially Lemma 2.1 and Theorem 3.1, which use the
+non-overlap conditional field of two independent copies and a
+hyperbond representation to bound local correlations. The
+present derivation conditions on unordered pairs (including
+continuous standard Borel variables), uses their binary
+exchange signs, and specializes the open constraints to even
+Walsh interactions. The particular target of Sections 3–8
+is bounding the separated incident-open events from the
+static all-A bad-pin hypothesis and raw good-row comparison.
+We do not claim novelty for the replica covariance mechanism,
+or establish priority for the resulting sufficient estimates.
+
