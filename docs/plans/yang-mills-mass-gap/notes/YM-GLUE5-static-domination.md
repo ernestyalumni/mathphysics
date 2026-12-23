@@ -95,7 +95,7 @@ If J is a cut set of pairwise non-adjacent sites (in Z^(d+1): a diagonal hyperpl
 *Proof.* The first statement is Lemma 4.1. For the second, P(x_<, x_J, x_>) = prod gamma^0(x_J) P(x_<, x_>) on E_J, and the Markov property gives P(x_<, x_J, x_>) = P(x_J) P(x_< | x_J) P(x_> | x_J). Fix any x_J. QED
 
 *Reading.* With theta = 0 the static law is a product law weighted by a class function, and by 4.3 the product law itself has rare bad sites. Two sides of a good cut are independent except through the event E_J itself, which couples them, and through kappa. Two examples show both channels. (a) The hard-core lattice gas is the case gamma^0 = Bernoulli(lambda/(1+lambda)), good = all neighbors empty, kappa = indicator of the hard-core class. It has theta = 0 and long-range order at large lambda. There half of the sites are bad, so (D) fails; by 4.3 it must.
-(b) A stationary chain with states {1,2,3,4} can have the good set {(1,3), (2,4)} with theta = 0: one good site transmits, since the right pin determines the left one.
+(b) The strictly positive matrix with rows (1,2,4,2)/9, (2,1,2,4)/9, (3,1,2,4)/10, (1,3,4,2)/10 on the states {1,2,3,4} has theta = 0 for the good set {(1,3), (2,4)}: P(1,x) P(x,3) = P(2,x') P(x',4) for x' the image of x under the exchange of 1 with 2 and of 3 with 4, and P(1,x) P(x,3) is proportional to (4,4,8,8) x (1/810), which is invariant under the exchange. One good site transmits: the right pin determines the left one. (This matrix is not reversible and (D) was not examined; it only shows that a single good site does not cut.)
 
 **Theorem 4.5 (chains).** Let X be a stationary reversible Markov chain on a finite set with a strictly positive transition matrix, single-site blocks, theta = 0, and (D) with z < 1/16 for all subsets of intervals. Then the second eigenvalue of the transition matrix is at most (16 z)^(1/3): the gap is at least (1/3) log(1/(16z)).
 
@@ -114,8 +114,29 @@ This is what attempt 1 of section 3 gives. It excludes an order parameter larger
 **Remark 4.7 (what a theorem must look like; heuristic).** Let a bad box turn A neighboring links into differences, and let each difference at a good pin produce theta children of which a fraction p are new bad boxes. The mean number of bad boxes in the next generation is R = A theta p/(1 - theta (1 - p)), with no reference to the density of bad boxes. If these descendants are spread over N_c boxes, (D) along a chain of descendants forces z >= R/N_c.
 So (D) excludes R >= 1 only if z N_c < 1, where N_c is of the order A (1 - theta)^(-(d+1)/2). A theorem must therefore have a threshold z_0 that tends to 0 as theta tends to 1 and as the block grows. It also shows what a proof has to bound: the probability that a difference creates a bad box, which (D) controls only through simultaneous bad boxes.
 
+## 5. The gauge test models
+
+**Proposition 5.1 (Z_2, weak coupling; sketch).** Z_2 Wilson action on Z^(d+1), d + 1 >= 3. Let W be the links with at least one end point strictly inside a box of n sites per side, and let pins be good if the plaquettes formed by pin links are unfrustrated. Then for beta large (depending on n) every admissible family c_W in (G) has theta >= max_l c_W(l) >= c n/d.
+*Sketch.* Take flat pins z and z' = gz with g = -1 on one side of a hyperplane through the box. For large beta both outcomes are flat extensions with probability near 1, and Y' = g~ Y for a site function g~ that equals g on the sites of the boundary of the box and is free inside. The number of links of W whose end points carry different signs is at least the number of edge-disjoint paths
+through the interior from the plus part of the boundary to the minus part, (n-2)^d. The pins that differ are the pin links across the hyperplane, at most C d n^(d-1). So the sum of c_W over them is at least (n-2)^d - o(1).
+
+So (G) fails for the weakly coupled Z_2 theory once n exceeds C d: the center sheet between two flux-free pins is not lost in the block. This is as it must be if Question S has a positive answer, because on tori the spatial winding loops are ordered and the splitting of the two center sectors vanishes with the volume. (D) for "bad = flux in the pins" is expected from the chessboard estimate and was not checked. The model does not decide Question S.
+
+**U(1), d + 1 = 4, weak coupling (sketch).** A good set of large probability contains the pins whose plaquette angles are of order beta^(-1/2). There the block law is Gaussian up to corrections exp(-c beta), its mean is linear in the pins, and the sum rule of YM-GLUE4, Proposition 4 (a constant field is a fixed point) gives theta >= 1 in the metric sum |A_e - A'_e - (d lambda)_e|. In the discrete metric every pin moves every link. (G) fails.
+
+**Deconfined slab.** A block that is wider than the period does not embed, and (G) for narrower blocks is the statement of YM-GLUE1, Corollary 4. Nothing new.
+
+## 6. Job 3: the instance at strong coupling
+
+Single-link blocks, q = 8 classes (direction, and the parity of the sum of the transverse coordinates; two parallel links in one plaquette differ by a transverse unit vector). A link has 18 pins and is a pin of 18 links. The one-link law has density proportional to exp(beta x.s) with s the sum of six staples. Changing one pin changes s by a vector of length at most 2, so the log densities differ by a function of oscillation at most 4 beta, and
+two laws exp(h_1), exp(h_2) differ by at most tanh(osc(h_1 - h_2)/4) in total variation. Hence every pin is good with c_W(l) <= tanh beta:
+
+    theta <= 18 tanh beta,   tau = 0,   gap >= (1/8) log( 1/(18 tanh beta) )   for beta < artanh(1/18) = .0556.
+
+(Theorem 2 with r = q = 8.) This is an instance of (G) and (E), and it is the classical Dobrushin regime: no pin is bad, so nothing is tested about escape. *Static depth estimate, stated:* for a box B around a block W with dist(W, outside B) >= rho, and every configuration zeta outside B, P_B(pins of W bad | zeta) <= tau'. Then (E) holds with S equal to the number of classes of a schedule in which the pins of each block lie at depth rho in earlier blocks, and tau = tau'.
+A non-trivial instance needs a good set that excludes some pins, for a beta above .0556 at which 18 tanh beta > 1. **Not done:** I did not find a good set for which a convergent expansion gives both theta < 1 and tau' small there. The natural candidate is "staple sum not small" for single links. YM-GLUE2 gives 3.139 for the typical row sum at 2.3898, so the candidate can work only at intermediate coupling, and no number is offered.
+
 ## Resume here
 
 1. Question S for d >= 1 and for theta > 0 is open. Next step for theta = 0: show that the classes of Proposition 4.4 are labeled by local frozen clusters when delta is small, so that the law is a polymer gas, and bound the activities by (D). Next step for theta > 0: a bound on P(difference creates a bad box) from (D), or a model with R >= 1 in Remark 4.7 and small z.
-2. Write the Z_2 and U(1) outcomes as propositions.
-3. Job 3 only after this.
+2. Job 3: choose a good set for single links or plaquette stars at intermediate beta and compute theta and tau' by a registered run; nothing was computed in this packet.
