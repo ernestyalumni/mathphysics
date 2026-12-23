@@ -145,4 +145,4 @@ GPU acceleration becomes useful for many column pairs, many source states or fre
 
 ## Not done / not checked
 
-No actual Wilson F table, source/slider net error, local q value, tensor-integral estimate, reflected template moment, or pure-pressure ratio was computed. No CUDA build or launch. The exact synthetic controls and independent reader review are separately tracked. Uniform physical certification would require actual directed F construction and a fully justified continuous net envelope as in (10).
+No actual Wilson F table, source/separator net error, local q value, tensor-integral estimate, reflected template moment, or pure-pressure ratio was computed. No CUDA build or launch. The exact synthetic controls and independent reader review are separately tracked. Uniform physical certification would require actual directed F construction and a fully justified continuous net envelope as in (10).
