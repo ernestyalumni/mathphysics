@@ -24,4 +24,12 @@ that fixed-`T` full-sweep bounds are volume-uniform.
 The coordinator checked the quaternionic staple reduction, Bessel normalization and expansion,
 monotonicity proof, exact rational values `K=35847/2500` and `2K=35847/1250`, and evaluated the
 exact exponential as `c_0=3.511369768976303e-13`. No simulation or statistical artifact was
-produced. Independent adversarial and cross-family checks remain pending.
+produced.
+
+## Adversarial review of frozen commit `d3752543b`
+
+Lane D returned **ACCEPT** with no replacements. It independently checked the six-staple
+quaternion reduction, Bessel normalization and expansion, monotonicity and aligned-staple
+sharpness, both minorants, all exact constants, both coupling schedules, the modulo-gauge
+obstruction, and the fixed-time volume loss. This closes the native single-link minorant
+question only; thick-block propagation remains open. Cross-family review remains pending.
