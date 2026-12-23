@@ -34,3 +34,34 @@ For (1.2) let f be a bounded gauge-invariant function of the links anchored in o
 As p -> infinity at fixed spatial torus the left side tends to <f Omega, T^t f Omega> - <Omega, f Omega>^2 and the variance to ||f Omega - <f> Omega||^2, with T the normalized positive transfer matrix and Omega > 0 its vacuum. The vectors f Omega are dense, so the spectral measure of T off the vacuum lies in [0, gamma^{1/(j_0 R)}]. QED
 
 *Differences from YM-GLUE6 (4)-(6).* No Lipschitz class, no volume factor |A_j(S)|, and no supremum over starting configurations: the start is distributed by m. Bound (1.1) holds for all square-integrable invariant tests. For slice averages f_t it gives Var((1/p) sum_t f_t) <= C Var(f_0)/p with C = C(gamma, j_0 R), so a uniform gamma < 1 is incompatible with order on thin tori, as rho < 1 is.
+
+### 1.2 What the hypothesis is, and its relatives
+
+Let E_W f = E_m(f | links outside W), and let A = sum_W (1 - E_W) over all blocks of one round; <f, A f> = sum_W m(Var_W f) is the Dirichlet form of the block heat-bath dynamics.
+
+**Proposition 1.2.** (i) If ||P|| <= gamma < 1 on H_0, then Var_m(f) <= q (1-gamma)^{-2} sum_W m(Var_W f) for f in H. (ii) If Var_m(f) <= eps^{-1} sum_W m(Var_W f) for f in H, then ||P||^2 <= 1/(1 + eps/g^2) on H_0, with g the largest number of blocks of a round that share a plaquette with, or meet, a given block.
+
+*Proof.* (i) f - P f = sum_k Pi_1 ... Pi_{k-1} (1 - Pi_k) f, so (1-gamma) ||f|| <= sum_k ||(1 - Pi_k) f|| for f in H_0, and ||(1-Pi_k) f||^2 = m(Var(f | complement of step k)) <= sum over the blocks W of step k of m(Var_W f), because the blocks of a step are conditionally independent (tensorization of the variance). (ii) is the detectability lemma for the frustration-free operator A, whose terms are projections and each fail to commute with at most g others; P is the product of all 1 - (1 - E_W) in the order of the schedule, and the lemma holds for every order. QED
+
+So **gamma < 1 uniformly in the volume is the same as a Poincare inequality for the block heat-bath dynamics on gauge-invariant functions, uniform in the volume.** Relatives:
+
+- *Glauber dynamics.* A spectral gap of a finite-range dynamics that is uniform in the volume gives exponential decay of covariances in the invariant law (Holley; Aizenman and Holley; Stroock and Zegarlinski; Martinelli's lecture notes). In continuous time the proof needs a bound on the speed of propagation. Here the schedule gives exact cones and the identity Cov(f,g) = Cov(Q^j f, Q^j g).
+- *Detectability lemma* (Aharonov, Arad, Landau, Vazirani; simple proof by Anshu, Arad and Vidick, Phys. Rev. B 93, 205142; converse by Gao). (ii) is that lemma, and (1.1) is its use for clustering in frustration-free ground states: m is the ground state of A.
+- *YM-R552star.* Its target (Q*), ||A u||^2 >= lambda <u, A u> - defect, for all u in H_0 and with zero defect, says A >= lambda on H_0, which is (ii) with eps = lambda for the block family used there. The gates of YM-R552opt and YM-R552star are finite-size criteria for this gap. Proposition 1.1 turns such a gap into a transfer gap with the rate (1.2) and no further input.
+- *YM-GLUE6.* For a palindromic round (steps 1, ..., q, ..., 1) the operator P is self-adjoint and nonnegative on L^2(m). If (1) of YM-GLUE6 holds for it with rho, then by (3) there ||Q^j f - m f|| <= C_f j^4 rho^j for a dense set of f in H, so ||Q|| <= rho on H_0. For the plain round P' = Pi_1 ... Pi_q one has ||P'||^2 = ||P' P'^*|| <= rho. **The L^2 hypothesis is implied by the transport hypothesis and is weaker.**
+
+### 1.3 Does it help? What is still missing
+
+*Two stationary copies.* For independent U, V with law m and any coupling (X, Y) of the dynamics started from them,
+
+    Var_m(Q^j f) = (1/2) E (Q^j f(U) - Q^j f(V))^2 <= (1/2) osc(f)^2 P( X_{jT} != Y_{jT} on the support of f, modulo gauge ).   (1.3)
+
+With (1.1), a gap follows from **local coalescence of two independent stationary copies** at a rate x^j, uniform in the volume: the rate of (1.2) becomes log(1/x)/(2R). At every auxiliary time each copy has the law m exactly, so (D) holds for each copy at each time, with no reweighting. This is attempt 1 of YM-GLUE5, section 3, now without the density G.
+
+*Missing.* In the count of YM-GLUE4, Theorem 2, the term to bound is P(W has bad pins in one copy and a differing pin). Stationarity gives min(2z, P(differing pin)). A proof needs
+
+    P(bad pins and a differing pin) <= eps P(differing pin) + (a term that decays in j),   eps small,
+
+that is, a difference must not make bad pins likely. (D) bounds bad boxes at one auxiliary time; the genealogy of a difference meets bad boxes at different auxiliary times. So the L^2 form removes the supremum over starts and the gauge-local restrictions, and it leaves the obstruction of YM-GLUE5, section 3, unchanged. It does give a clean target that is static: by Proposition 1.2, Question S is equivalent to asking whether (G) and (D) imply a block Poincare inequality for m.
+
+*Labels.* Propositions 1.1 and 1.2 (i): **conjectured** (paper proofs, unreviewed). 1.2 (ii) and the constants of the detectability lemma: cited from memory. (1.3): elementary.
