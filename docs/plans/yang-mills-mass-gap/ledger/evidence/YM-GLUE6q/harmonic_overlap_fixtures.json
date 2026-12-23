@@ -1,0 +1,53 @@
+{
+  "schema": "glue6q-harmonic-controls-v1",
+  "cases": [
+    {
+      "name": "proportional-columns", "expected_q": "0", "expected_status": "CERTIFIED",
+      "problem": {"table_kind": "F", "weights": ["1/3", "2/3"], "table": [[1, 7], [2, 14]], "tolerance": "0", "max_pairs": 4, "max_splits": 8}
+    },
+    {
+      "name": "symmetric", "expected_q": "1/3", "expected_status": "CERTIFIED", "exact_q": true,
+      "problem": {"table_kind": "F", "weights": ["1/2", "1/2"], "table": [[3, 1], [1, 3]], "tolerance": "0", "max_pairs": 4, "max_splits": 8}
+    },
+    {
+      "name": "asymmetric-weighted", "expected_q": "1/9", "expected_status": "CERTIFIED",
+      "problem": {"table_kind": "F", "weights": ["1/3", "2/3"], "table": [[1, 2], [2, 1]], "tolerance": "1/100000000", "max_pairs": 4, "max_splits": 80}
+    },
+    {
+      "name": "source-factor-retained", "expected_q": "3/25", "expected_status": "CERTIFIED",
+      "problem": {"table_kind": "K", "weights": ["1/2", "1/2"], "table": [[3, 1], [1, 3]], "source_factor": [1, 9], "tolerance": "1/100000000", "max_pairs": 4, "max_splits": 80}
+    },
+    {
+      "name": "column-rescaling", "expected_q": "1/3", "expected_status": "CERTIFIED", "exact_q": true,
+      "problem": {"table_kind": "F", "weights": ["1/2", "1/2"], "table": [["3/1000000000000", "1000000000000"], ["1/1000000000000", "3000000000000"]], "tolerance": "0", "max_pairs": 4, "max_splits": 8}
+    },
+    {
+      "name": "multi-column", "expected_q": "1/3", "expected_status": "CERTIFIED",
+      "problem": {"table_kind": "F", "weights": ["1/2", "1/2"], "table": [[3, 1, 1, 6], [1, 3, 1, 2]], "tolerance": "1/100000000", "max_pairs": 8, "max_splits": 300}
+    },
+    {
+      "name": "rare-event", "expected_q_upper": "1/999",
+      "problem": {"table_kind": "F", "weights": ["1/2", "1/2"], "table": [[1, 1], [999, 999999]], "tolerance": "0", "max_pairs": 4, "max_splits": 0}
+    },
+    {
+      "name": "interval-input", "expected_q": "1/3", "expected_status": "UNRESOLVED",
+      "problem": {"table_kind": "F", "weights": [["49/100", "51/100"], ["49/100", "51/100"]], "table": [[["299/100", "301/100"], ["99/100", "101/100"]], [["99/100", "101/100"], ["299/100", "301/100"]]], "tolerance": "0", "max_pairs": 4, "max_splits": 20}
+    },
+    {
+      "name": "zero-split-cap", "expected_q_interval": ["1/3", "1"], "expected_status": "UNRESOLVED",
+      "problem": {"table_kind": "F", "weights": ["1/2", "1/2"], "table": [[3, 1], [1, 3]], "tolerance": "0", "max_pairs": 4, "max_splits": 0}
+    },
+    {
+      "name": "pair-cap-floor", "expected_q_interval": ["0", "1"], "expected_status": "UNRESOLVED",
+      "problem": {"table_kind": "F", "weights": ["1/2", "1/2"], "table": [[3, 1, 1], [1, 3, 1]], "tolerance": "0", "max_pairs": 0, "max_splits": 10}
+    },
+    {
+      "name": "relative-error-transfer", "expected_q": "1/3", "exact_q": true, "expected_corrected": ["37/363", "46/75"], "expected_status": "CERTIFIED",
+      "problem": {"table_kind": "F", "weights": ["1/2", "1/2"], "table": [[3, 1], [1, 3]], "tolerance": "0", "relative_factor": "11/10", "max_pairs": 4, "max_splits": 8}
+    },
+    {
+      "name": "one-column-interval", "expected_q": "0", "exact_q": true, "expected_status": "CERTIFIED",
+      "problem": {"table_kind": "F", "weights": [["1/4", "3/4"], ["1/4", "3/4"]], "table": [[[1, 3]], [[2, 7]]], "tolerance": "0", "max_pairs": 4, "max_splits": 8}
+    }
+  ]
+}
