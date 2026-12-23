@@ -3,7 +3,7 @@
 Reviewed pin 179b550f1d34ff240d39e5adf8abe52804418767,
 YM-PAIR1b-time-columns.md, Sections 1–6. Verdict **ACCEPT**.
 Independent same-family paper review, December 23, 2026.
-The pair and triple improvements apply to the actual normalized
+The alternate pair estimate and the triple bound apply to the actual normalized
 laws with arbitrary linear fields in the stated coupling interval.
 The uniform two-step diameter, conditional open-column composition,
 and stride-loss implication are valid for arbitrary finite coupling
@@ -112,10 +112,11 @@ Consequently \(Q_2<(12/25)(61/40)^2=11163/10000<53/47\),
 where the last cross multiplication is \(524661<530000\).
 The endpoint norm is strictly below \(53/100\), hence
 the lost fraction exceeds \(7191/10000\).
-For one edge the same reasoning gives the improved
-actual pair odds below \((12/25)(61/40)=183/250\).
-These constants use the PAIR1 linear tilt theorem and the
-new chord defect, and hold on the full reported interval.
+For one edge the same reasoning gives the actual pair odds
+below \((12/25)(61/40)=183/250\), weaker than the
+established \(9/16\) bound discussed in the provenance
+addendum. These constants use the PAIR1 linear tilt inputs
+and chord defect, and hold on the full reported interval.
 
 ## 3. Failure of closure under integrated tail messages
 
@@ -363,7 +364,26 @@ Lockwood, [*Mass Gap of Four-Dimensional Lattice Yang–Mills Theory
 for Every Compact Simple Group*, v4](https://hexagonmath.org/pdf/2610.00341v4),
 Lemmas 122–123 and Appendix J. These inputs were independently
 rederived in the PAIR1 research notes before this literature
-provenance was recorded. The pair and column prediction estimates
-and the CM/CN exposure implications are the separate mathematical
-deductions considered in this research lane. No priority claim
-is made for the single-spin inputs.
+provenance was recorded. The triple and column prediction estimates
+and the CM/CN exposure
+implications are the separate deductions considered here. No priority
+claim is made for the single-spin inputs.
+
+### Earlier two-spin estimate
+
+R133 (two-spin consequence of R136 (2), master pin
+d7ffb3e736f53d4be4593df95d4b3ca953b64973) already proves
+\(\rho\le\min(1,\beta/4)\) for this normalized pair with
+arbitrary fields, as also reviewed in R133r.
+The same result is Lemma 23 of Leake and Li,
+[*Beyond the Bochner Method: Optimal Spectral Gaps for
+Block Dynamics of Spin Systems like the \(O(N)\) Model*,
+arXiv:2611.05228v1](https://arxiv.org/html/2611.05228v1).
+At \(\beta\le12/5\) its odds bound is \(9/16\) and its
+source-score variance loss is at least \(16/25\).
+PAIR1's \(123/125\) and PAIR1b's \(183/250\) are valid
+weaker bounds from an alternate route. This provenance
+corrects the description of the PAIR1b pair comparison.
+The independently audited free-triple bound (3),
+two-step diameter (4), and column score comparison
+retain their stated validity and separate scope.
