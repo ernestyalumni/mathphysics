@@ -22,5 +22,14 @@ partial-isometry hypotheses; lattice Wasserstein contraction alone is not an `L^
 
 The coordinator checked the local gauges, global holonomy obstruction, stabilizer criterion,
 two-state asymptotics, spectral-radius step, floor-loss constants, and final spectral-gap
-argument. No native Wilson quantity or continuum object was computed. Independent adversarial
-and cross-family review remain pending.
+argument. No native Wilson quantity or continuum object was computed.
+
+## Adversarial self-review of frozen commit `a93e6c5c3`
+
+A separate lane-D reviewer returned **ACCEPT WITH CORRECTIONS** and found no counterexample to
+the intended theorem. The successor commit fixes the per-step-gap constant notation, restricts
+the two-state logarithm to sufficiently large `n`, states `S_n>=1` and `0<rho_*<1`, disambiguates
+the semigroup/vacuum notation, and writes the partial-isometry strong-convergence estimate
+explicitly. It also replaces the ambiguous direct-case constant by
+`exp(m_0 sup_n a_n)`. The `Z_2` model, scaling asymptotics, and spectral conclusion were
+accepted. Cross-family review remains pending.

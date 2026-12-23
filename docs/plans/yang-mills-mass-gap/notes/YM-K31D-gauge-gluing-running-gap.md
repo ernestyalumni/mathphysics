@@ -76,7 +76,7 @@ If the additive eigenvalue gap satisfies `1-r>=c>0`, then `gamma>=-log(1-c)>=c`.
 exponential per-step gap is directly at least `c>0`, the same divergence conclusion follows:
 
 \[
- M_{a_n,L}\ge \frac{c'}{a_n}\longrightarrow+\infty\qquad(a_n\downarrow0).
+ M_{a_n,L}\ge \frac{c}{a_n}\longrightarrow+\infty\qquad(a_n\downarrow0).
 \]
 
 Likewise, a uniform contraction `||T^S(I-P_0)||<=rho<1` for one fixed `S` implies
@@ -105,7 +105,8 @@ duration diverges. For
  \qquad p_n=\frac{p}{n^2},\quad p>0,
 \]
 
-on the uniform stationary measure, the nonconstant eigenvalue is
+on the uniform stationary measure, with all logarithm and transfer-contraction statements for
+sufficiently large `n` (in particular `n^2>2p`), the nonconstant eigenvalue is
 `lambda_n=1-2p/n^2`. Choose
 
 \[
@@ -151,7 +152,8 @@ contraction with vacuum projection `P_{0,n,L}`. Assume all constants below are i
    \]
 
    Put `k_n(t)=floor(t/a_n)`.
-2. **Controlled physical block contraction:** there are `S_n`, `rho_*<1`, and `tau_*>0` such that
+2. **Controlled physical block contraction:** there are integers `S_n>=1` and constants
+   `0<rho_*<1` and `tau_*>0` such that
 
    \[
    \|T_{n,L}^{S_n}(I-P_{0,n,L})\|\le\rho_*,
@@ -162,14 +164,11 @@ contraction with vacuum projection `P_{0,n,L}`. Assume all constants below are i
    Put `m_0=(-log rho_*)/tau_*` and `k_n(t)=floor(t/tau_n)S_n`.
 
 First pass to infinite-volume operators using the same volume-uniform bounds. Suppose further
-that a desired continuum Hilbert space has a self-adjoint strongly continuous semigroup
-`P_t=e^{-tH}` with vacuum projection `P_0`, and that explicit partial isometries `E_n` identify
-the lattice and continuum spaces so that:
-
-* `E_n E_n^* -> I` strongly;
-* identified vacuum projections converge strongly to `P_0`;
-* for every fixed `t>=0`, `E_n T_n^{k_n(t)}E_n^* -> P_t` strongly, including on the
-  vacuum-orthogonal sector.
+that a desired continuum Hilbert space carries a self-adjoint strongly continuous semigroup
+`P(t)=e^{-tH}` with vacuum projection `P_vac`, so that `P(t)P_vac=P_vac`. Let
+`E_n:H_n->H` be partial isometries with `E_n E_n^* -> I` strongly. Put
+`Ptilde_{0,n}=E_nP_{0,n}E_n^*` and assume `Ptilde_{0,n}->P_vac` strongly. For every fixed
+`t>=0`, assume `A_n(t):=E_nT_n^{k_n(t)}E_n^*->P(t)` strongly.
 
 **Conclusion.** Either the continuum nonvacuum sector is trivial, or
 
@@ -190,10 +189,18 @@ The direct case already has this bound. Taking lattice powers at physical time `
  \|T_n^{k_n(t)}(I-P_{0,n})\|\le C e^{-m_0t},
 \]
 
-with `C=e^{a_0m_0}` in the direct case and `C=rho_*^{-1}` in the block case; these constants
-absorb the integer-floor loss. Strong convergence, vacuum convergence, and uniform boundedness
-give the same bound for `P_t(I-P_0)`. If `mu=inf sigma(H|vac^\perp)`, self-adjointness gives
-`e^{-t mu}=||P_t(I-P_0)||<=C e^{-m_0t}`. Taking logarithms and `t->infinity` proves
+with `C=exp(m_0 sup_n a_n)` in the direct case and `C=rho_*^{-1}` in the block case; these
+constants absorb the integer-floor loss. Since `T_n^kP_{0,n}=P_{0,n}`,
+
+\[
+ A_n(t)-\widetilde P_{0,n}
+ =E_nT_n^{k_n(t)}(I-P_{0,n})E_n^*.
+\]
+
+The left side converges strongly to `P(t)-P_vac=P(t)(I-P_vac)`, while the right side has norm at
+most `C e^{-m_0t}`. For every continuum vector `x`, taking limits of the vector norms therefore
+gives `||P(t)(I-P_vac)x||<=C e^{-m_0t}||x||`. If `mu=inf sigma(H|vac^\perp)`, self-adjointness
+gives `e^{-t mu}=||P(t)(I-P_vac)||<=C e^{-m_0t}`. Taking logarithms and `t->infinity` proves
 `mu>=m_0`. QED.
 
 If the input is only modulo-gauge Wasserstein contraction, an additional volume-uniform
