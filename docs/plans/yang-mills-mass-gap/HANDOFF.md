@@ -1,5 +1,14 @@
 # HANDOFF — Yang–Mills program
 
+## December 22. A reviewed six-face certificate, and why thin certificates do not glue
+
+**The four statuses are unchanged.** [REVIEW-STATUS.md](REVIEW-STATUS.md) labels every note of this gathering.
+
+- **Certificate.** [YM-N41F11](notes/YM-N41F11-complete-connected-corner.md) proves a one-step comparison for $SU(2)$ at $\beta=2.3898$ on the open graph of two three-face corners with one common edge, for every early pin. Two audits by another model family accept it. [YM-N41F12](notes/YM-N41F12-exact-orthant-cover.md) gives a smaller constant by a second exact cover and is not reviewed.
+- **Obstruction.** [YM-GLUE1](notes/YM-GLUE1-local-gluing-criteria.md): a true inequality on a region holds on every torus into which the region embeds. Tori with a side of at most five sites are deconfined at this coupling, so no certificate on a region that fits into five sites implies a volume-uniform gap. [YM-GLUE2](notes/YM-GLUE2-opus56-gluing-obstructions.md): a worst-case row sum over lateral pins exceeds one for the link, the corner and the two-corner block.
+- **What could replace it.** [YM-GLUE4](notes/YM-GLUE4-averaged-gluing.md): a one-box criterion in which the exterior is redrawn. It gives a volume-uniform transfer gap from one inequality, which is not known for $SU(2)$ outside strong coupling. The missing estimate is escape from bad exteriors, uniform in the start, together with a total influence below one between good exteriors on a block of fixed physical size.
+- **Next.** A reading of the three GLUE notes by another family; Question S of YM-GLUE4; the depth estimate of its section 7 at strong coupling.
+
 ## December 11–12. Finite Wilson seeds, crossover tests and independent audits
 
 **The full periodic SU(2) Wilson seed is established on the finite box of time extent two and spatial side four throughout explicit strong-coupling intervals.** YM-R131 bounds the cost by 1/80 through bare coupling 0.370, and by 1/45 through 0.395. A second family rederived the nonbacktracking determinant and reproduced all eight exact endpoint comparisons. YM-R129 gives a separate calculation through 0.326 and 0.348. Claude independently reproduced those two endpoints. The outstanding seed asks for a bound at fixed physical length frequently along the designated continuum trajectory. The rising bare couplings on that trajectory leave these intervals. Existence remains a claim of the November source. Uniqueness across continuum volumes and the physical mass gap remain open.
