@@ -103,3 +103,30 @@ The same Schur argument can be used at a general field reference with a separate
        + L^2/2+\frac{(\|P\mathcal B'_0Q\|+L^2/2)^2}{g-2L}.
 \]
 The derivative here is along the proposed displacement, linear in its field components. In a rectangular cell each compressed-eigenvalue term and cross-block norm is convex in the displacements, hence bounded above by its maximum over cell vertices. A directed implementation would need certified spectral projections, derivatives and spectral separation; this is an additional possible refinement, while (3) requires only a scalar singular-value upper bound at the reference. Neither comparison yet certifies the full remaining domain.
+
+## Directional sharpening of the field-cell bound
+
+The conditional input spin is on the sphere, so the sharper minimum \(\min_{|y|=1}|b+\beta y|=||b|-\beta|\) can replace the positive-part lower bound in (2). For (3), replace its one-field argument by the distance from beta to the closed interval \([\max(0,|b_0|-R_b),|b_0|+R_b]\). This uses the actual spherical conditional derivative; the coarser positive-part form remains valid.
+
+More generally keep the conditional covariance in the Cauchy step, giving
+\[
+ \left|\frac{d}{ds}\arcsin r\right|
+ \le\frac12\left(\sqrt{V_b(u)}+\sqrt{V_d(v)}\right),
+ \quad V_b(u)=\sup_{y\in S^3}
+             u^\top\operatorname{Cov}_{b+\beta y}(X)u.            \tag{8}
+\]
+For B=|b|>0, write u as its parallel and perpendicular components \(u_\parallel,u_\perp\) relative to b. For conditional field length \(s\in[|B-\beta|,B+\beta]\), the signed cosine of the field relative to b is
+\[
+                   c(s)=\frac{B^2+s^2-\beta^2}{2Bs}.
+\]
+This follows by expanding \(|(b+\beta y)-b|^2=\beta^2\). The azimuth can vary over the whole perpendicular sphere. The minimal squared projection of u onto the conditional field direction is therefore
+\[
+  k(s)^2=\left[\max\{0,|u_\parallel||c(s)|
+                     -|u_\perp|\sqrt{1-c(s)^2}\}\right]^2
+\]
+by the interval of its available scalar perpendicular projection. The conditional covariance equals \(a(s)I+(A'(s)-a(s))\widehat h\,\widehat h^\top\), with nonpositive second coefficient. Thus (8) has the exact scalar supremum representation
+\[
+   V_b(u)=\max_{|B-\beta|\le s\le B+\beta}
+           \big[a(s)|u|^2+(A'(s)-a(s))k(s)^2\big].
+\]
+At a zero-length conditional field include the limit \(|u|^2/4\), independent of its direction. If B=0 the supremum is exactly \(a(\beta)|u|^2\) by choosing a field direction perpendicular to u. In particular radial field displacements \(u\parallel b\) need only the scalar expression \(a(s)+(A'(s)-a(s))c(s)^2\) times \(|u|^2\); perpendicular displacements have supremum \(a(|B-\beta|)|u|^2\). These are potential certified one-dimensional derivative envelopes for adaptive parameter geometry. No numerical enclosure of these scalar suprema is asserted here.
