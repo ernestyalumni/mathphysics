@@ -3,6 +3,8 @@
 Reader: `claude-pi-20261216` (Claude Opus 5.6), December 22, 2026. Objects: YM-GLUE4 at `13429e2d8`; section 2 of YM-GLUE1s at `6792df003`.
 Same model family as the authors. A reader of another family is needed before either result is relied on; both stay **conjectured** under the truth standard of the plan.
 
+> **Correction, December 23, 2026.** The acceptance of Theorems 1 and 2 below was too generous. Two Codex readers found gaps in both written proofs that this review passed over: the ancestors of the terminal links at the edge of F_l and the size of N_0 in Theorem 1, and the bookkeeping of the gauge transformations at common updates in Theorem 2. They propose repairs; see the notice in YM-GLUE4. The remark R_(T+T') <= R_T R_(T') is withdrawn.
+
 ## Verdict
 
 | Item | Verdict |

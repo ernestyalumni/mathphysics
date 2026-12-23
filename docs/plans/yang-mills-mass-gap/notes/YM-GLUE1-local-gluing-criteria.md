@@ -4,6 +4,7 @@
 > (1) The positivity step of section 5 is written out in YM-GLUE1s, section 2. (2) The bound "B < 1.8 l_1" is false in some cells and is replaced there by a condition checked in every cell. (3) Theorem 3 holds for every even L >= 6, and its scalar inputs, with J(2.3898) < 1/4, are certified by
 > integer interval arithmetic. (4) Corollary 4 (b) is to be read as in YM-GLUE1s, section 6.
 > **Correction, same day, found by Codex.** Theorem 2 (i) was stated for all sides growing in any way. It needs sides of comparable length, and the text below now says so. The two reviews had missed this.
+> **Reading by another model family (Codex), December 22, 2026:** accepted with changes. They are made below: the domain of Theorem 2, the transport cost and the distance in Theorem 1', the cutoff limit in Lemma 1, the meaning of the order in Lemma 2, and the scope of Corollary 4. The interval program of YM-GLUE1s was read, not run again. The changed text has not been read a second time.
 
 Author: `claude-opus56-glue` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE1, branch `ym/YM-GLUE1-claude-opus56-glue` from master 087cfdb1a.
 SU(2) Wilson action, weight exp(beta sum_p (1/2) tr U_p), beta = beta_t = beta_s = 11949/5000 = 2.3898 unless stated, k = 1/beta.
@@ -17,7 +18,7 @@ finite inequality on such a D can imply a volume-uniform gap.
 1. **Theorem 1 (sufficient criterion).** For a block V of links, or a finite family of blocks that contains links of every direction, let R_V be the averaged Kantorovich influence, modulo gauge transformations, of one exterior link.
    If R_V < 1, the transfer matrix has a gap at least log(1/R_V)/h on every torus into which V embeds, uniformly in the volume. Theorem 1' gives the bound on
    the pinned K_s, for every pin, at a fixed stride s. Temporal frames are integrated inside the block; lateral pins take every value.
-2. **Theorem 2 (diagonal quotient).** On Z^4/<e_i +- e_j> the half-trace of the shortest closed loop has long-range order for every beta >= 2.2865, on tori with sides of comparable length. So at
+2. **Theorem 2 (diagonal quotient).** On Z^4/<e_i +- e_j> the half-trace of the shortest closed loop has long-range order for every beta >= 2.29 (certified; the numerical threshold is 2.2864), on tori with sides of comparable length. So at
    beta = 2.3898 no certificate on regions that embed there implies a uniform gap, in any metric. This covers the single links of all directions, also together with arbitrary blocks in planes of one
    fixed orientation. It does not cover plaquettes in all six orientations.
 3. **Theorem 3 (period two).** At beta = 2.3898, for all large even L, the transfer matrix on the spatial torus 2 x L x L has a gap below (1/2) log 3 = .5493. The open corner and the open cube, in every orientation, and the open two-corner
@@ -37,8 +38,8 @@ A tighter one-corner or two-corner certificate does not change items 2 to 4. The
 
 | Statement | Label |
 |---|---|
-| Theorems 1, 1', 2; Lemmas 1 to 3; Corollary 4 | **conjectured** (complete paper proofs, no independent review) |
-| J(2.3898) = .23640 < 1/4 in Theorem 2 | computed, double precision, margin 5 percent |
+| Theorems 1, 1', 2; Lemmas 1 to 3; Corollary 4 | paper derivation, **accepted with changes** by a reader of another model family; the changes are made and not read again |
+| J < 1/4 in Theorem 2 | certified at 2.29 and 2.3898 by integer interval arithmetic, one program (YM-GLUE1s); the value .23640 is double precision |
 | Theorem 3 | **conjectured**; paper proof that ends in a two-parameter scalar inequality, computed in double precision, not interval arithmetic. The margin is 1.07 percent |
 | Order at P = 2, 3, 4, 5 | computed (Monte Carlo); public critical couplings are **source-claims** |
 | R_V at n = 2, 3, 4, 6 | computed lower estimates; the extrapolation in n is a guess |
@@ -108,7 +109,9 @@ every b and every position of the slices,
 
 so K_s contracts uniformly in the volume for every fixed s > log(B)/a.
 
-*Proof.* Freeze slices 0 and t-s and change one link l of slice t-s by r. Use weights exp(a dist(.,t-s)). Only the resamplings with l in the boundary of the block see the change, and
+Conventions for this theorem. The transport cost counts free links only, and gauge transformations are the identity at the sites of the frozen slices. A block that a frozen slice cuts into parts counts as separate blocks, since the parts are conditionally independent; R and h refer to the parts.
+
+*Proof.* Freeze slices 0 and t-s and change one link l of slice t-s by r. Cut the time circle at slice 0, and let dist be the distance in the open interval that remains. (The distance on the circle would give the bound only for s <= P/2.) No influence crosses slice 0, because its links are frozen at the same values in both laws. Use weights exp(a dist(.,t-s)). Only the resamplings with l in the boundary of the block see the change, and
 together they cost at most N_mu R exp(ah) r/|Lambda|. The contraction step gives W_d <= B r between the two laws, so the laws of slice t differ by at most B exp(-as) r modulo gauge. The temporal links are integrated, so
 the kernel of L_s is gauge invariant in each unpinned slice. Hence L_s multiplies the Lipschitz constant modulo gauge by at most B exp(-as). The same holds in the
 reverse direction, for L_s*. The operator K_s = L_s* L_s is compact with a smooth kernel, so its eigenfunctions are Lipschitz, and an eigenvalue on a nonconstant
@@ -132,7 +135,7 @@ F(x,s) F(x',s) times positive definite crossing kernels that contain K_b, and th
 *Proof.* Let X = K^(-1/2) phi K^(1/2) and let A = P_N (X - X^T) P_N, with P_N the projection on finitely many eigenspaces of K. A is a real skew matrix. Replace each K_b by K_b^(1/2) exp(h_b A) K_b^(1/2) and call
 the partition function Z(h). Since exp(hA) is orthogonal, the Cauchy-Schwarz inequality across a reflection gives |Z(h)| <= Z(h+)^(1/2) Z(h-)^(1/2), with h+ and h- the two reflected fields, zero on the crossing bonds. All
 fields obtained from h by repeated reflections form a finite set. A maximizer of |Z| in it with the most zero bonds is h = 0: a nonzero bond could be reflected away, and h+ and h- together have more
-zero bonds than two copies of h. So Z(h) <= Z(0). The first-order term of K_b^(1/2) exp(hA) K_b^(1/2) has the kernel (phi - phi')K as N tends to infinity. The second-order term is -(1/2) K^(1/2) A^T A K^(1/2) with
+zero bonds than two copies of h. So Z(h) <= Z(0). The limit N to infinity exists in absolutely and uniformly convergent expansions, although K^(-1) is unbounded: phi changes the degree of a harmonic by at most one in each factor, the ratio of neighboring eigenvalues grows only linearly in the degree, and the eigenvalues, proportional to I_(n+1)(beta), decay faster than any exponential. The first-order term of K_b^(1/2) exp(hA) K_b^(1/2) has the kernel (phi - phi')K in this limit. The second-order term is -(1/2) K^(1/2) A^T A K^(1/2) with
 
     K^(1/2) (X - X^T)^T (X - X^T) K^(1/2) = K phi K^(-1) phi K + phi K phi - phi^2 K - K phi^2.
 
@@ -151,7 +154,9 @@ kernel exp(beta z.z'),
 
     K phi K^(-1) phi K = J* phi^* [ J (J*J)^(-1) J* ] phi^ J <= J* phi^* phi^ J,
 
-since the bracket is a projection. QED
+since the bracket is, by the polar decomposition of J, the orthogonal projection on the closure of the range of J. QED
+
+The order here is that of positive kernels. The bounds on Psi below are meant in this order, and hence for expectations, not pointwise.
 
 By reflection positivity the expectation of O/K_b is nonnegative for every positive O, so Lemma 2 may be used inside E(Psi_b).
 
@@ -180,7 +185,7 @@ chi_1(W) = sum_mn D_mn(U_1) conj(D_mn(theta U_1)) has nonnegative expectation. S
 
 Let J(beta) be the integral over the Brillouin zone, with the normalized measure, of 1/(beta E_s + (E_3+E_4)/(4k^2+2k)). It decreases in beta.
 
-**Theorem 2.** Let J(beta) < 1/4. This holds for beta >= 2.2865, and J(2.3898) = .23640.
+**Theorem 2.** Let J(beta) < 1/4. This is certified for beta >= 2.29 (YM-GLUE1s; the root of J = 1/4 is near 2.2864 in double precision), and J(2.3898) = .23640.
 (i) On the finite tori, liminf E (volume^(-1) sum phi)^2 >= 1/4 - J(beta) > 0 as N, L_3, L_4 grow with bounded ratios, while E phi = 0.
 (ii) Let direction 4 be time and let A be the number of sites of the spatial torus. The gap theta_A satisfies tanh(theta_A/2) <= c/(4A(1/4 - J_A)), c = 4k^2+2k, with J_A -> J(beta) as the two spatial sides grow with bounded ratio. So theta_A = O(1/A).
 
@@ -193,7 +198,7 @@ g(p_4,p) is the integral over the spectral measure rho_p of sinh(theta)/(cosh(th
 The vacuum does not contribute, because phi is odd under the center and the vacuum is even. The sum rule at equal times gives rho_0(total) >= A(1/4 - J_A). QED
 
 **Which blocks embed.** Take v = e_3 + e_4. (E) holds for every V contained in the plane x_3 = x_4 = 0: the links of V + kv sit at (k,k), and the links of dV at (0,0), (+-1,0), (0,+-1) or on the bonds between them. (E) also holds for a single link of any direction: a link of
-direction 3 at the origin moves to e_3+e_4, and the direction-3 links of dV are displaced by one unit vector orthogonal to e_3. So a family made of the four single links, or of blocks in planes of orientation (1,2) with single links for the directions 3 and 4, has R_V >= 1 at beta >= 2.2865.
+direction 3 at the origin moves to e_3+e_4, and the direction-3 links of dV are displaced by one unit vector orthogonal to e_3. So a family made of the four single links, or of blocks in planes of orientation (1,2) with single links for the directions 3 and 4, has R_V >= 1 at beta >= 2.29.
 A plaquette of orientation (1,3) does not satisfy (E): its link at e_3 in direction 1 has a neighbor at e_3+e_4 in dV, the image of its link at the origin. No diagonal quotient admits plaquettes of all orientations. They embed in period three.
 
 ## 5. Theorem 3: period two
@@ -268,6 +273,7 @@ conclusion C on every quotient of Z^4 into which D embeds", where C is a decay r
 - free-boundary finite-volume criteria.
 
 A proof belongs to the class if it never uses that closed loops of a given length are contractible.
+A criterion with a further hypothesis that fails on the thin tori, for instance a lower bound on every period, is outside the class and is not excluded.
 
 **Corollary 4.** At beta = 2.3898:
 (a) if D embeds in Z^4/<e_i +- e_j>, no such Q is true, for any rate;

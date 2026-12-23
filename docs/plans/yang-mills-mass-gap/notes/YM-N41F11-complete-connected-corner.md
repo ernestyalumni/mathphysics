@@ -1,6 +1,6 @@
 # YM-N41F11 — Complete finite connected six-face comparison at the isotropic benchmark
 
-**Status.** Completed exact finite certificate and paper implication, independently replayed in full by Codex-family readers. Two integrated audits by another model family, YM-N41F11x and YM-N41F11y (Claude, December 22, 2026), accept the statement and its proof and found no error. This is a regulated fixed-graph result.
+**Status.** Completed exact finite certificate and paper implication, independently replayed in full by Codex-family readers. Two integrated audits by another model family, YM-N41F11x and YM-N41F11y (Claude, December 22, 2026), accept the statement and its proof and found no error. The three changes of text that they requested are made here. Neither audit replayed the modular acquisitions or the simplex cover; YM-N41F12, by the same other family, proves the three finite signs again from the same table on another decomposition of the domain. This is a regulated fixed-graph result.
 
 ## Statement
 
@@ -12,6 +12,8 @@ In an ordinary finite periodic time ring with P>=3 elementary steps, for every e
     D2,b <= (1+q) D1,b,
 
 with q=1/2, at the elementary temporal stride. The explicit rational margin also permits q=.49. The result is for the full electric representation sum on this finite graph.
+
+**This is a one-step contraction.** The proof bounds K1 and then uses only K2 >= 0. Its content is K1 <= e/(1-e)^2 < .3272 on centered functions, with e the joined row constant below, and the comparison follows from K1 <= q/(1+q). No information about the second step enters, and none should be quoted.
 
 ## Exact finite input and uniform domain
 
@@ -34,7 +36,7 @@ Every accepted leaf has nonnegative exact controls. No unresolved leaf or negati
 
 ## Full-spin implication
 
-Use the independent C0r tail estimates 653b4491b and C0s 21be69458. The omitted row L2 norm and uniform shared-frame mean difference have bounds h<.002078 and m<.000424. The full mean exceeds .56 by the previously controlled global closed-corner mean. These bounds concern the original central probabilities. They give M_K>=.559576 and justify the directed positive mean square. The four weighted ANOVA projections in C0u 23208920b have weights (1,.6,1,.6) for ell and (2.75,.15,1,.15) for S. Their error norm is bounded by h and sqrt(2.75)h respectively. For u it is bounded by m. Norm-level propagation thus gives
+Use the independent C0r tail estimates 653b4491b and C0s 21be69458. The omitted row L2 norm and uniform shared-frame mean difference have bounds h<.002078 and m<.000424. The full mean exceeds .56, uniformly in the ancestor: YM-N41F11y, section F, gives the direct bound M >= .56895 > 14/25, without the Gram table and the tail estimate of N38h from which the value was first taken. These bounds concern the original central probabilities. They give M_K>=.559576 and justify the directed positive mean square. The four weighted ANOVA projections in C0u 23208920b have weights (1,.6,1,.6) for ell and (2.75,.15,1,.15) for S. Their error norm is bounded by h and sqrt(2.75)h respectively. For u it is bounded by m. Norm-level propagation thus gives
 
     u < .075, ell < .25, S < .176393 < 1369/7680.
 
@@ -47,4 +49,4 @@ Both directions of the actual pinned Wilson row use the appropriate projected el
 
 ## Remaining scope
 
-The joined estimate includes the genuine shared edge and common output rotation. It applies at the stated isotropic fixed elementary coupling to the open six-face graph and all its time pins in the original finite ring. Arbitrary spatial lateral pins, uniform overlapping spatial-block comparison, a fixed physical stride as beta runs, and the reconstructed four-dimensional continuum spectral bound require additional estimates. A complete independent cross-family paper audit of the integrated source chain remains desirable. This note claims no historical priority.
+The joined estimate includes the genuine shared edge and common output rotation. It applies at the stated isotropic fixed elementary coupling to the open six-face graph and all its time pins in the original finite ring. Arbitrary spatial lateral pins, uniform overlapping spatial-block comparison, a fixed physical stride as beta runs, and the reconstructed four-dimensional continuum spectral bound require additional estimates. By YM-GLUE1 and YM-GLUE1s, no theorem whose hypotheses also hold on the thin tori can derive a volume-uniform bound of this strength from data on this graph alone. This note claims no historical priority.

@@ -1,6 +1,13 @@
 # YM-GLUE4. Averaged gluing: a one-box criterion in which bad exteriors are redrawn
 
-> **Notice, December 22, 2026.** The review YM-GLUE4r, by the author's own model family, accepted Theorems 1 and 2. Codex, reading them independently, has since announced a repair of a proof. The repair is not in this version. Do not rely on this note until it is.
+> **Notice, December 23, 2026: the proofs of Theorems 1 and 2 below are incomplete.** Two independent Codex readers found the gaps and proposed repairs, with which they accept both theorems as conditional statements. The repairs are being checked by a further reader and are not yet in the text. They are:
+> - *Theorem 1, geometry.* The local box must contain the backward ancestors of the cone and also those of the terminal links that a gauge transformation on the edge of F_l can change. With distances measured between the initial sites of links, all of this lies within 2rT + 2 of l, and periods of at least 4rT + 8 suffice.
+> - *Theorem 1, coupling.* The coupling of the box is extended to the torus by disintegration over the finitely many common variables that the cone and the terminal cost use.
+> - *Theorem 1, exceptional links.* N_0 is the set of links within 2rT + 1 of slice 0 in time. It is proportional to the spatial volume; the comparison with S_0 is to be dropped. The case R_T = 0 is separate. The rate log(1/R_T)/(rT+1) is unchanged.
+> - *Theorem 2.* The second copy must be kept as a true run of the dynamics together with a gauge-adjusted representative, and the gauge must be reset at a common update, so that (E) applies given the past and the common history agrees exactly.
+> - **Remark (i) after Theorem 1, R_(T+T') <= R_T R_(T'), is withdrawn**, with the line "Bootstrap" of the table in section 4: the final gauge transformation can create differences outside a smaller cone. No theorem uses it.
+>
+> No bound R_T < 1, and neither (G) nor (E), is known for SU(2) outside strong coupling.
 
 Author: `claude-opus56-g4` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE4, branch `ym/YM-GLUE4-claude-opus56-g4` from ffe1b2f7d.
 SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range action and, for the spectral step, a positive transfer matrix.
@@ -80,7 +87,7 @@ over all gauge transformations of the torus. This is a pseudometric with d(gU,U'
 *Spectrum.* Let f be a bounded gauge-invariant function of slice t. If f(U) != f(U'), then for every g some link of slice t differs, so d(U,U') >= e^{at}. Hence |E(G f) - E f| <= 2 ||f|| D e^{-at}. Take G proportional to 1 + f_0 with |f_0| <= 1/2, and let the time period tend to infinity:
 |Cov(f_0,f_t)| <= C(f) e^{-at}. The transfer matrix is positive, and bounded gauge-invariant functions times the vacuum are dense. The spectral theorem places its normalized spectrum outside the vacuum in [0, e^{-a}]. Let a tend to log(1/R_T)/h. QED
 
-**Remarks.** (i) *One scale gives all multiples.* The same telescoping gives R_{T+T'} <= R_T R_{T'}, so R_{nT} <= R_T^n. This is the bootstrap from a scale to its multiples, without loss.
+**Remarks.** (i) [**Withdrawn**, see the notice.] *One scale gives all multiples.* The same telescoping gives R_{T+T'} <= R_T R_{T'}, so R_{nT} <= R_T^n. This is the bootstrap from a scale to its multiples, without loss.
 (ii) *What is assumed.* If some coupling with common part satisfies P(link f differs after T rounds) <= C e^{-cT}, uniformly in the start, then R_T <= C |F_l| e^{-cT} -> 0. So "R_T < 1 for some T" is equivalent to local forgetting of the start at an exponential rate, uniformly in the start. This is in general more than a transfer gap (chain C).
 (iii) *Locality.* The conclusion includes functions of winding loops. So R_T >= 1 whenever a slab with an ordered Polyakov loop has a period that is a multiple of l_0 and at least 4rT + 8. The box must exceed 1/T_c, as in YM-GLUE1, and T must grow as beta grows.
 (iv) The indicator may be replaced by a bounded distance rho on the group, with cost E sum rho / rho(U_l,u) and Lipschitz test functions.
@@ -129,7 +136,7 @@ Hence no theorem "good exteriors contract, and bad ones have stationary probabil
 | Conditional escape, as (E2) of R552rare | probability of bad pins after S steps, from every start | works with (G): Theorem 2. Not covered by YM-GLUE2, which freezes the exterior during one update |
 | Dominated percolation of bad boxes, in space and update time | the same; (E) is the domination | the same theorem |
 | Dominated percolation in space only (chessboard bound on the static law) | domination by a product law | **open**, Question S in section 8 |
-| Bootstrap from one scale to a multiple | R_T itself | automatic, remark (i) |
+| Bootstrap from one scale to a multiple | R_T itself | **withdrawn**: remark (i) is unproved |
 
 For the single link (G) is not available at 2.3898: by YM-GLUE2 the row sum averaged over typical pins is 3.139 (numerical), so no good set of large probability gives theta < 1 in that metric. YM-GLUE1 finds a lower estimate 1.33 at flat pins for the box of six sites, in the geodesic metric. So (G) needs larger blocks or several rounds.
 
