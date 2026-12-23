@@ -237,3 +237,32 @@ at \(\beta=11949/5000\) is established here. The global formulation
 does allow a broader choice of finite coupling test and supplies a
 direct physical consequence once a rigorous contraction is found.
 
+
+## 7. Independent review record
+
+Two Codex-family readers independently reconstructed the finite-seed
+covariance argument, the quotient Lipschitz estimate, the local
+support splice, the infinite-volume invariance under a parallel stage,
+and the enlarged collar. They accepted (1)–(6) and §§4–5, with the
+following precisions now explicit:
+
+- Every application of \(Q\) comprises \(T\) rounds, so \(j\) applications
+  are \(jT\) rounds. The schedule is deterministic, with fresh independent
+  seeds per block at every stage and across applications.
+- For the enlarged seed test, the terminal gauge support is exactly
+  restricted to endpoints of potentially differing terminal links;
+  include all links incident to those sites when computing cost.
+- The infinite-volume statement uses the polynomial support growth of
+  the lattice and the product configuration space to splice arbitrary
+  initial restrictions into a periodic torus.
+
+Kimi K3.1 Pro independently reviewed the abstract finite-range
+Markov version through a tool-free prompt, without any project files
+or data. It accepted the oscillation factor, disjoint-seed covariance,
+rate \(\log(1/\rho)/R\), and uniqueness of local expectations when
+all Gibbs laws are invariant under the infinite-volume update.
+Its qualifications are the same explicit product-space, invariance,
+independent seed, polynomial-growth and dense physical transfer-test
+assumptions above. This is a cross-family check of the abstract core.
+No numerical implementation or Wilson contraction input was acquired.
+
