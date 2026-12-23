@@ -28,3 +28,12 @@ Independently reviewed geometry and column inputs from the primary header-only c
 Every one of 4480 target rows (outer 2048, S 576, C 1856), all 26,880 oriented three-link paths using the registered native path order, and all 32 column records agrees with the independently generated coordinate geometry. No free target in a simultaneous stage appears among its own stage's staple partners. Every S-mask staple partner is free in S or one of its two endpoint spatial rows. Terminal status PASS, exit 0, 0.23 s, RSS 26,404 KiB. Independent geometry report SHA-256 e3f6150e3f75dabc1895e81f1c30f7500420ed780c8bb4acefa0af75ff164ff4, manifest SHA-256 e8d9d91df682942a75ee1cc0f18d281099e631b17e3577174603a38112a0134b.
 
 Both groups used one CPU under fresh resource samples and recorded claim/releases. No GPU in either group, no sampler execution, and no physical raw output opened. Directed arithmetic, synthetic sampler calibration, Haar, timing, and any benchmark gates remain separate.
+
+## Directed arithmetic
+
+Independent input verification and rational interval audit passed on the five deterministic normalizer and four field fixtures. Accepted sealed primary input SHA-256:
+
+- normalizer.csv f5a08807a7705b7a1d03f10123e30a06158cc389a4bc88d3d377a5db31b03718
+- field.csv 3eed723396356a40c4b7c1f8b7f21eaa261257e9c7a8385a7aacbfa119cfa293
+
+Each primary Z and logZ interval contains the independently enclosed exact value. The independently reconstructed effective proposal fields satisfy the reported represented-field certificates, endpoint-rotation acceptance logarithms are enclosed, deliberate field mutations fall outside the permitted error, and the reported mutation and ambiguity flags are all positive. The ambiguity flag is checked as a fixture output, not an independent test of producer control flow. The exact core/adapter remained unchanged. Exit 0, elapsed 12.05 s, peak RSS 19,072 KiB. Arithmetic report SHA-256 bd2b6a6a6c4282e331c2b4c56c9590fe7d0b7edb3349fb105c438308a67cfa34; private manifest SHA-256 14d3274b9e96b96d3abaaa609c6753faecea901942ba5aebe64e85b36d14573d. CPU claim/release recorded; no GPU or sampler data in this reader.
