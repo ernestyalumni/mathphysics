@@ -146,8 +146,6 @@ def build():
     cover_live = {v for v in raw_vertices if not analytic(v)}
     rectangle_keys = {gram(v) for v in rectangle_live}
     cover_keys = {gram(v) for v in cover_live}
-    need(not missing_rectangle, "unscreened vertex absent from folded rectangle")
-    need(cover_keys <= rectangle_keys, "key containment")
     return {
         "rectangle": rectangle,
         "rectangle_live": rectangle_live,
@@ -159,4 +157,6 @@ def build():
         "vertices": raw_vertices,
         "cover_live": cover_live,
         "cover_keys": cover_keys,
+        "missing_rectangle": missing_rectangle,
+        "missing_keys": cover_keys - rectangle_keys,
     }
