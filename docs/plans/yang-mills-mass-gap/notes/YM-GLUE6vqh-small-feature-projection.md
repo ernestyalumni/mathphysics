@@ -129,7 +129,7 @@ satisfies \(\langle\widetilde g_y,\widetilde g_{y'}\rangle_\mu
                    \frac{\widetilde K_M(y,y')^2}{J_y J_{y'}}\right]^{1/2}.
                                                                     \tag{6}
 \]
-Again exactly one reciprocal per shell draw remains. The squared scalar in (6) can be bounded by interval methods even when the overlap itself is signed. Higher cyclic trace powers exist, though for odd cycle products the signs must be retained or explicitly overbounded. Formula (6) avoids such signed products and any matrix inverse. It can be compared with the trace budget in (1) to use whichever upper is smaller.
+Again exactly one reciprocal per shell draw remains. In particular the positive diagonal trace also gives the budget in (1) as \(H-L_M=\int\lambda(dy)\widetilde K_M(y,y)/J_y\). It can be evaluated as the integral of the squared trial residual rather than as a subtraction of certified traces. The squared scalar in (6) can be bounded by interval methods even when the overlap itself is signed. Higher cyclic trace powers exist, though for odd cycle products the signs must be retained or explicitly overbounded. Formula (6) avoids such signed products and any matrix inverse. It can be compared with the trace budget in (1) to use whichever upper is smaller.
 
 ## 5. Alternative tail budget using actual color-conditioned harmonics
 
