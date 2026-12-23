@@ -10,7 +10,7 @@ Independently rotating the endpoints at different spatial positions is outside t
 
 ## Labels
 
-**Conjectured** pending independent paper review for the new argument. **Source-claims** for the indicated GLUE6e and GLUE6f inputs, rederived or specified below. No numerical acquisition.
+**Conjectured** with independent same-family paper acceptance of §§1–5 at f953f506f. Section 6 records the scope clarification. **Source-claims** for the indicated GLUE6e and GLUE6f inputs, rederived or specified below. No numerical acquisition.
 
 ## Evidence
 
@@ -121,10 +121,22 @@ For the ordinary structural forward cone of the changed link, through stages one
 
 Consequently an upper certificate with a terminal gauge restricted to that cone and halo and counting the **whole** adjusted sum cannot pass this one-sweep test, even if the history coupling is unrestricted. Any subgroup of \(K\) has pointwise cost at least \(d_K\). This is a restriction on allowable alignments. An assertion merely that differences outside a cone can be avoided is not by itself a restriction on the optimizing gauge.
 
+### 6. Why the geometric radius-eight box is different
+
+The reachability calculation in §5 uses the actual order of updates for this input class. A geometric envelope can permit more gauges than those needed to cover reachable endpoints. For instance, with eight unit-range stages, the GLUE4 §1 set \(F_l\) uses all link anchors within maximum distance eight. Allowing gauges on all endpoints of that link set reaches vertex times \([-8,9]\). The original GLUE7 radius prescription likewise permits at least that box even before enlarging the active history. Counting every incident link in a cost does not restrict these extra rotations.
+
+There is an explicit failure of invariance. In (3) take all terminal links equal to one and \(a=b=7\). Then \(f=25\). Apply just the site gauge \(-1\) at \((-7,o)\). This is inside the radius-eight box. It negates precisely one of the 25 products, leaves all reference products alone and gives \(f=23\). The two configurations have distance zero modulo that box of gauges. Hence the witness does not descend to this quotient. Changing the split of the fifteen links cannot by itself fix the issue. At least one of the times \(-a,b+1\) is in \([-8,9]\) since \(a+b=14\). A sign at that endpoint on the line through \(o\) gives the same example. The conclusion is a limitation of this witness. It does not establish contraction for the larger box.
+
+There is a separate metric limitation even with the endpoint restriction of §1. For raw unit-cost Hamming the input change costs one. The chord diameter is two, so \(f/2\) gives a one-Lipschitz test for the corresponding Hamming quotient. But the score bound from §4 gives
+\[
+ \tfrac12|G(\epsilon)-G(0)|\le (25/2)\sqrt6\,\beta\epsilon<10^{-4}.
+\]
+Thus this rescaled witness cannot rule out Hamming contraction. Neither GLUE4 nor GLUE7 is refuted by (5).
+
 ## Not done / not checked
 
-**GAP:** the witness is generally changed by independent spatially varying rotations at its endpoint sites. It gives no obstruction to the full GLUE6 or GLUE6e quotient, larger gauge collars reaching those sites, different schedules, multiple sweeps, or raw Hamming contraction. It does not bound the gap of the physical transfer. No measurement or independent review of this argument yet.
+**GAP:** the witness is generally changed by independent spatially varying rotations at its endpoint sites. It gives no obstruction to the full GLUE6 or GLUE6e quotient, larger gauge collars reaching those sites, different schedules, multiple sweeps, or raw Hamming contraction. It does not bound the gap of the physical transfer. No measurement or cross-family review is claimed.
 
 ## Resume here
 
-Audit the 5000-reference packing, the two temporal parity counts, and the second derivative estimate. An extension to fully free endpoint gauges must pay for spatial connectors or an equivariant replacement at both ends. A shared reference vector alone cannot align independent endpoint frames.
+The independent paper check covered the reference packing, temporal parity counts, derivative and remainder. For a further review, check the isolated endpoint flip in §6. An extension to fully free endpoint gauges must pay for spatial connectors or an equivariant replacement at both ends. A shared reference vector alone cannot align independent endpoint frames.
