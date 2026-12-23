@@ -111,3 +111,51 @@ fields is not established by it. It supplies an exact nontrivial
 test of Question S and the dependence on the good-pin and joint
 domination constants, for arbitrary binary \(\theta<1\).
 
+
+## 4. Extension to finite-state reset chains
+
+The same bound (2) holds for any finite alphabet of size \(k\ge2\)
+and the strictly positive reset transition
+\[
+ P_{ij}=\lambda\,1_{i=j}+(1-\lambda)\pi_j,\qquad
+ 0\le\lambda<1,\quad \pi_i>0,\quad\sum_i\pi_i=1.
+\]
+It has eigenvalue 1 on constants and eigenvalue \(\lambda\) on the
+centered subspace. Assume the same single-site good-pin influence and
+joint static domination as in §1, for this alphabet.
+
+If a constant pin pair \((i,i)\) is bad, constant runs imply
+\(z\ge P_{ii}\ge\lambda\), exactly as before. Otherwise every
+constant pin pair is good. The bridge law at pins \((i,i)\) equals
+\[
+ \gamma_i=\alpha_i\delta_i+(1-\alpha_i)\pi,\qquad
+ \alpha_i=
+ \frac{\lambda^2+2\lambda(1-\lambda)\pi_i}
+      {\lambda^2+(1-\lambda^2)\pi_i}.
+\]
+Indeed \(P^2_{ii}=\lambda^2+(1-\lambda^2)\pi_i\), and for \(j\ne i\)
+the probability of the middle state \(j\) is
+\((1-\lambda)^2\pi_i\pi_j/P^2_{ii}\).
+For \(0<\lambda<1\) the displayed \(\alpha_i\) is decreasing in
+\(\pi_i\), because the derivative with respect to that probability has
+numerator \(-\lambda^2(1-\lambda)^2\). For \(k\ge3\) choose two
+distinct states \(i,j\) of smallest stationary probabilities.
+Both \(\pi_i,\pi_j\le1/2\), so
+\[
+ \alpha_i,\alpha_j\ge
+ \frac{2\lambda}{1+\lambda^2}.
+\]
+Relabel these two states to have \(\alpha_i\ge\alpha_j\).
+The event consisting only of state \(i\) gives
+\[
+ \operatorname{TV}(\gamma_i,\gamma_j)
+ \ge \gamma_i(i)-\gamma_j(i)
+ = (1-\pi_i)\alpha_i+\pi_i\alpha_j
+ \ge \frac{2\lambda}{1+\lambda^2}.
+\]
+Since both pin pairs are good, the left side is at most \(\theta\).
+The same inversion proves (2). For \(k=2\) use §2, and \(\lambda=0\)
+is immediate. This extension covers the arbitrary stationary weights
+in the independent slow reset chains. It does not cover arbitrary
+finite-state transition matrices.
+
