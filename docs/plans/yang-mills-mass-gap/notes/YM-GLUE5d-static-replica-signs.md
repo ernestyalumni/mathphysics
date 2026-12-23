@@ -274,3 +274,126 @@ the target or running coupling is claimed here.
   and raw row closeness. Modulo-gauge closeness alone does
   not supply the raw conditional TV diameter.
 
+
+## 7. Improved thresholds from independent reviews
+
+A tool-free Kimi K3.1 mathematical review independently recovered
+the pre-test composition of section 4, including the tied-coordinate,
+conditional-independence and open-component arguments. It supplied
+the following two quantitative improvements. A separate Codex
+reader supplied the pairwise-potential improvement below.
+
+First, for the pair densities P and Q of section 3 let r=Q/P.
+The swap involution interchanges P,Q, so
+P(r>exp(a))=Q(r<exp(-a)) <= exp(-a) P(r<exp(-a)).
+Using TV(P,Q) >= (1-exp(-a)) P(r<exp(-a)) gives
+
+    P(|log r|>a) <= epsilon coth(a/2).                  (10)
+
+There are at most 2^(D-1) even Walsh subsets containing a
+given vertex, since the remaining subset must have odd cardinality.
+For a weak vertex use the exact bound p_A<=1-exp(-a).
+Consequently the proof of (9) works with
+
+    Z_new = 2^D [2(D+1)z + epsilon + epsilon coth(a/2)],
+    b_new = 2^(D-1)(1-exp(-a)) + Z_new.                 (11)
+
+When delta=0 use a=0 and set the epsilon terms to zero as before.
+
+Second, replace the simple-path count of section 5 by a connected
+animal count. Write B_3 for the maximum cardinality of a graph
+ball of radius 3, and D_7 for the maximum degree of the graph
+connecting any two distinct vertices of G at graph distance <=7
+(use D_7>=1 as an upper bound). Both constants can be bounded
+independently of volume by the original degree D.
+
+If an open component joins s in S to t in T, choose a maximal
+subset C of its vertices separated by graph distance >3. Their
+radius-3 balls cover the component. Associate each component
+vertex with a center within distance 3, associating each center
+with itself. Two adjacent component vertices belong to centers
+of mutual distance <=7. It follows that C is connected in the
+radius-7 graph. If m=|C|, there is a center within distance 3
+of s and one within distance 3 of t, so
+
+    n <= dist_G(s,t) <= 3 + 7(m-1) + 3 = 7m-1.
+
+Every center is incident to an open hyperedge, and all centers
+are separated as required by (9). Each candidate set C therefore
+costs at most b_new^m. The number of connected m-vertex sets
+containing a specified root in a degree-D_7 graph is at most
+(e D_7)^(m-1). For m>=2 label the root 1 and assign labels to
+the other vertices arbitrarily. Every connected set has a spanning
+tree. There are m^(m-2) labeled trees by the Prüfer encoding,
+and each rooted labeled tree has at most D_7^(m-1) embeddings
+with fixed root. Divide by (m-1)! for the labelings. The estimate
+m^(m-2)/(m-1)! <= e^(m-1) follows from
+(m-1)! >= ((m-1)/e)^(m-1) and
+(1+1/(m-1))^(m-1)<=e for m>=3. Cases m=1,2 are immediate.
+Alternatively a depth-first tree walk gives the elementary count
+(4 D_7)^(m-1).
+
+Union over a root within distance 3 of S and over
+m>=m_0=ceil((n+1)/7). Set k=e D_7 b_new. When k<1,
+
+    P(open connection) <= |S| B_3 b_new k^(m_0-1)/(1-k). (12)
+
+The covariance bound follows from (5), and gives graph-distance
+exponent log(1/k)/7. Because D_7 is at most a polynomial of
+degree 7 in D, the smallness requirement on b_new is polynomial
+rather than the initial D^(-B) requirement. For bounded-degree
+lattice graphs the actual ball size can be used throughout.
+This improves only the sufficient constants, not the scope of
+the conditional row or the unverified physical estimates.
+
+### Pairwise potentials
+
+If the original log density uses only one- and two-site
+potentials, (3) contains only pair interactions. Define strong
+x by the existence of y adjacent to x with |J_xy|>a/2. One
+successful exchange at y changes x's log odds by magnitude
+4|J_xy|>2a. Thus if x is strong, for the selected y there
+must be at least one of: bad pin at x or y in either copy
+before the attempt; bad pin at x in either copy afterwards;
+a failed both-good attempt at y; or both-good high odds at
+x before or after the swap. If none occurs, both odds are at
+most a despite their difference exceeding 2a. There are
+D choices of y, six bad-site/copy/time choices, one rejection
+and two odds examinations. The same separated-center proof
+now gives
+
+    Z_pair = D [6z + epsilon + 2 epsilon coth(a/2)],
+    b_pair = D(1-exp(-a)) + Z_pair.                    (13)
+
+In the zero-diameter case this costs only 6Dz at a=0. Use
+b_pair in (12). This avoids the exponential exploration
+factor for pair potentials, but the Wilson plaquette weight
+is not a pair-potential model on the link variables.
+
+### A limitation of directly using individual row influence
+
+The following exact two-site control, supplied by independent
+Codex, explains why replacing p_A in the sign expansion by
+a uniformly small original conditional TV coefficient would
+fail. Give binary x,y the strictly positive weights
+
+    w_00=1, w_01=w_10=t, w_11=t^k, 0<t<1, k>2.
+
+All pins may be called good. The difference between the two
+conditional Bernoulli rows is at most t, in each direction.
+Nevertheless on unordered-pair data {0,1} at both sites,
+same-orientation weights are t^k and opposite-orientation
+weights t^2. The exchange-sign interaction is
+J_xy=(k-2)log(t)/2. Its activation parameter is
+p=1-t^(k-2), which tends to one as k grows. The unordered
+data enabling this effect can be rare in the true law.
+Thus this is an obstruction to a pointwise coefficient
+replacement, not a counterexample to static clustering or
+to all-A domination.
+
+The current results are independently checked paper reductions.
+A generic-math cross-family review accepted the original mechanism
+and derived (10)-(12); the improved constants and pairwise variant
+remain subject to ordinary final proofreading. No numerical test
+or claim of physical Wilson inputs is made.
+
