@@ -67,10 +67,13 @@ representatives of the exterior orbit variables. In particular the
 pin tuple need not consist of whole exterior blocks.
 
 Let a good-pin set for W_i be a Borel set of tuples on dW_i that is
-invariant under exterior site gauges acting on those pins. This
-must include the action induced by K_j for each exterior block j.
+invariant under the action induced by K_j for each exterior block j.
+This is sufficient for descent to the quotient specification.
 Invariance merely under K_i, whose action on the pins is trivial,
-would not suffice. Although an adjacent K_j may change only some of
+would not suffice. The obstruction in section 4 assumes the stronger
+condition that the good set is invariant under the restrictions of
+every ambient site gauge to dW_i, including gauges at vertices outside
+all the I_j. Although an adjacent K_j may change only some of
 the pins, the restriction of its action is well-defined: multiplication
 at the endpoints of the pin links does not require the values of
 any other edges. The good indicator is therefore constant on the
@@ -146,6 +149,12 @@ the reconstructed vacuum theory would still be needed. No such
 orbit-row input or scaling estimate is supplied here.
 
 ## 4. Boundary-center test of a crossing plaquette
+
+For this section and the obstruction below, assume good-pin invariance
+under the restriction of every ambient site gauge to dW_i. In
+particular a gauge at a shared boundary vertex, which belongs to no
+I_j, must preserve goodness. Invariance under the local quotient
+groups alone does not imply this stronger hypothesis.
 
 Now return to the benchmark beta=11949/5000. A crossing plaquette
 p has a nonempty proper subset of its four links in some block W_i.
