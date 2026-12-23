@@ -10,13 +10,14 @@ observing its partner leaves at least \(1-r^2\) of its variance.
 Both statements extend to the parallel colors of R552cm under their
 common exterior conditioning.
 
-**Conditional application, pending independent review.** The numerical
-constants below use the all-field bound proposed in PAIR1
-(ebbbac6eb720515635fc76a3985647b3f8a406db, Section 4, independent
-review pending). The application proves the reductions for any such
-pair bound. In the notation of R552cn (66889ec30, Sections 4–6),
-it would give \(W_i(A)\ge(125/248)V_i(A)\) at every exterior and
-color for \(119/50\le\beta\le12/5\). The needed estimates of full
+**Analytic application, independent application review pending.**
+The numerical constants below use the all-field bound in PAIR1
+(ebbbac6eb720515635fc76a3985647b3f8a406db, Section 4), accepted
+in the independent paper review f0b0d6d5079e68652fc33e988d18f0f66737c61f.
+The application proves the reductions for any such pair bound.
+In the notation of R552cn (66889ec30, Sections 4–6), it
+gives \(W_i(A)\ge(125/248)V_i(A)\) at every exterior and color
+for \(119/50\le\beta\le12/5\). The needed estimates of full
 slice exposure and its ratio to the CL score energy are open.
 
 ## 1. The pair input and its exact Wilson geometry
@@ -40,7 +41,7 @@ for every pair of fields \(b,d\in\mathbb R^4\). Set
 The interval gives \(Q_\beta\le123/125\),
 \(r_\beta\le\sqrt{123/248}\), and
 \(\alpha_\beta\ge125/248>1/2\). At the fixed target
-\(\beta=11949/5000\) the exact value of the proposed bound
+\(\beta=11949/5000\) the exact value of the PAIR1 bound
 is \(Q_\beta=5853922641/6000000000\).
 
 On the periodic four-dimensional lattice with every period at least
@@ -296,7 +297,7 @@ variance vanishes. The CL scores have a particular dependence on
 the earlier reveal, and exposure of those scores is a distinct
 mathematical problem.
 
-The proposed PAIR1 bound applies only in the given bare
+The PAIR1 bound applies only in the given bare
 coupling interval, including the fixed target. A continuum
 return using couplings outside this interval would additionally
 need an appropriate loss estimate for those couplings.
@@ -310,9 +311,10 @@ remain open.
   geometry, conditional product, and exposure criterion).
 - R552cn, pin 66889ec30, Sections 4–6 (exterior variances
   and finite reverse comparisons).
-- PAIR1, pending review, draft pin
-  ebbbac6eb720515635fc76a3985647b3f8a406db, Sections 3–4
-  (the only new assumed local numerical input).
+- PAIR1, pin ebbbac6eb720515635fc76a3985647b3f8a406db,
+  Sections 3–4 (the only new local numerical input). Independent
+  same-family paper review ACCEPT,
+  f0b0d6d5079e68652fc33e988d18f0f66737c61f, tracker 2848.
 
 All reductions in this note are Hilbert-space and Wilson
 incidence calculations. Independent application review remains
