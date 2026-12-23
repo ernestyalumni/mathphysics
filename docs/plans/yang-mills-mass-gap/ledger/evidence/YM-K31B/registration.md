@@ -26,5 +26,13 @@ stationary `4/3`. These are exact matrix identities, not simulation results.
 
 The coordinator checked the product rule, stationarity equation, tail formulas, norm bounds, and
 the two-state stationary law. No new measurements or artifacts were produced. Source-reported
-GLUE3 numerical values were not independently reduced. Independent adversarial and cross-family
-review remain pending.
+GLUE3 numerical values were not independently reduced.
+
+## Adversarial review of frozen commit `4bb00b21c`
+
+Lane D returned **ACCEPT WITH CORRECTIONS**. It verified both response identities, every norm
+bound, and the reversible overshoot example. The successor commit removes an unnecessary Neumann
+series assertion when `ergodic` could include a periodic chain, and narrows two statements about
+GLUE3 so that stationary influence is **uncertified**, not disproved; a direct stationary
+calculation is also identified as an alternative to a finite-window remainder. The failed
+registered control remains failed. Cross-family review remains pending.

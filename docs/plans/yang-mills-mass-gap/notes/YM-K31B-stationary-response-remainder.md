@@ -67,12 +67,20 @@ and normalization give
  \boxed{b(I-P)=\mu Q=:a,\qquad b=a(I-P)^{-1}=aH}
 \]
 
-on `Z_0`. Since `b=a sum_{m>=0}P^m` there,
+on `Z_0`. Algebraically, `a,b` lie in `Z_0` and `b=a(I-P)^{-1}`, so
 
 \[
- \boxed{D_t=b(I-P^t),\qquad b-D_t=bP^t=aP^t(I-P)^{-1}.}
+ \boxed{D_t=a\sum_{m=0}^{t-1}P^m=b(I-P)\sum_{m=0}^{t-1}P^m=b(I-P^t),}
 \]
 
+and
+
+\[
+ \boxed{b-D_t=bP^t=aP^t(I-P)^{-1}.}
+\]
+
+If `sum_{m>=0}P^m` converges on `Z_0`, as it does for a finite irreducible aperiodic chain, then
+also `b=a sum_{m>=0}P^m`; this series representation is not needed for the identities above.
 These are derivative identities at `theta=0` and fixed `t`. The separate Taylor remainder in
 `theta`, and uniformity in time, volume, or lattice spacing, still require their own bounds.
 
@@ -182,7 +190,8 @@ its actual coupled process. Consequently:
 * finite-window lower-estimator outcomes above one are not standalone two-sided stationary
   bounds;
 * a finite-window `U` is not a stationary upper bound without a remainder estimate;
-* no old-data-only repair to stationary influence is justified.
+* the old GLUE3 note, as characterized here, contains no certified old-data-only repair to
+  stationary influence.
 
 The failed-control verdict also stands. The source reports that the preregistered deconfined
 control required `L(12)/L(4)>.7` but gave `.46`; at the longer window the reported ratio was
@@ -219,8 +228,10 @@ A valid design must be separately preregistered and must specify:
 
 ## Verdict and resume
 
-The exact obstruction is a missing zero-mean remainder certificate, not a shortage of additional
-observed windows. Record old GLUE3 stationary influence as **uncertified** and retain its failed
+For upgrading the reported finite-window responses to stationary responses, the obstruction
+identified here is the absence of a zero-mean remainder certificate or a direct
+stationary-response calculation; additional observed windows alone do not remove that
+obstruction. Record old GLUE3 stationary influence as **uncertified** and retain its failed
 control and invalid scaling verdict. Resume by either proving an explicit remainder certificate
-for a newly registered process and observable or restricting claims to finite windows; do not
-rerun the invalid inference.
+for a newly registered process and observable, making a direct stationary calculation, or
+restricting claims to finite windows; do not rerun the invalid inference.
