@@ -4,7 +4,7 @@ Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026 (UTC). Branch `ym/Y
 
 ## Result
 
-**I found no error in a statement or in a proof.** Every numerical constant of the text was recomputed by a script of my own and agrees with the author's table (`ledger/evidence/YM-R110x/text_constants.txt`). The steps that I had not checked before (Lemma 2 and Proposition 3, the criterion; the proof of Lemma 7 in the author's version; the description of the block step in Section 2 against `YM/RG/Patch.lean:93–173`) are correct. There are two wrong or garbled places and five places where an outside reader will stop; all are listed below.
+**I found no error in a statement or in a proof.** Every numerical constant of the text was recomputed by a script of my own and agrees with the author's table (`ledger/evidence/YM-R110x/text_constants.txt`). The steps that I had not checked before (Lemma 2 and Proposition 3, the criterion; the proof of Lemma 7 in the author's version; the description of the block step in Section 2 against `YM/RG/Patch.lean:93–173`) are correct. There are two wrong or garbled places and four places where an outside reader will stop; all are listed below. (A fifth point of mine, (f), was wrong and is withdrawn. The author's commit `73e9d5d1`, made after two hosted referees and before this note reached it, already repairs (b).)
 
 ## Labels
 
@@ -37,7 +37,7 @@ Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026 (UTC). Branch `ym/Y
 - (c) *Theorem 1 says "there are arbitrarily large numbers b with the following property", and b does not occur in the property.* As it stands, "arbitrarily large" claims nothing. Two facts that the proof has and that would give b a meaning in the statement: 100((log b)² + 1) <= P <= C_S (log b)^q, and beta_N >= b + (s_G - 1/16) log d_N, that is beta_W >= b/36 + (.3715 - 1/576) log d_N. With them the reader also sees why the torus is small.
 - (d) *"Read 1/d_N as the lattice spacing. Then the small torus has the fixed side P."* True in units of the last lattice. In units of the scale parameter of the lattice the side is P times d_N^(o(1)), because (S3) fixes the coupling only to leading order in log d_N. One clause would prevent a referee's question.
 - (e) *After (S4): "the bounds in (S4) follow by summing over the V sites."* For E yes. For g it needs one more sentence: every set in the sum for g is nonempty when there is a large plaquette, its members have disjoint supports, and each contains a flagged site of its own, so the sum is at most prod over the flagged sites of (1 + w) minus 1.
-- (f) *Lemma 5*: the hypothesis should read 2 e^(-k) > (1 + |r|)². Z_b is a trace with the center symmetry inserted and can be negative; only r² is determined by (4). The bound is then used for both signs of tau r.
+- (f) *Withdrawn.* I had written that Z_b, a trace with the center symmetry inserted, can be negative, so that Lemma 5 should use |r|. That is wrong: Z_b is by definition the integral of a positive function, so r > 0, and (4) determines it. The author's later version (`73e9d5d1`) says r > 0 in the lemma.
 - (g) *Notation*: ell_p (the row field of a plaquette, Section 2) and ell (the side of the torus) meet in Section 2 and again in Proposition 10.
 
 **Optional.**
