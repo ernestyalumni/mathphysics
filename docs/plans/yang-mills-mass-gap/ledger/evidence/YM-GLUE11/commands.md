@@ -16,5 +16,8 @@ Program: `Rust/lattice-gauge/examples/ym_glue11_walls.rs`, built with `cargo bui
 | `sim1_per_h2_source.txt`, `..._h3_...`, `..._h4_...` | `cross per <h> source 100000` for h = 2, 3, 4 | 06:29 |
 | `sim1_per_h5_source.txt`, `..._h6_...` | `cross per <h> source 60000` for h = 5, 6 | 06:39 |
 | `sim2_s2.txt`, `sim2_s3.txt`, `sim2_s4.txt` | `cost 2 200000 4`, `cost 3 50000 4`, `cost 4 20000 4` | 06:53 |
+| `sim3_F_b2.3898_L8.txt`, `..._L12.txt`, `..._L16.txt` | `wall F 2.3898 <L> 4 <iters> 4` with 20000, 12000, 8000 iterations for L = 8, 12, 16 | 07:02 |
+| `sim3_T_b2.3898_L8.txt`, `..._L16.txt` | `wall T 2.3898 <L> 4 <iters> 4` with 20000 and 8000 iterations | 07:05 |
+| `sim2_s5.txt` | `cost 5 10000 4` | 07:07 |
 
 The first validation run was made with the program before the optional argument of `validate` was added; nothing else in the program changed between that run and the commit of the program.
