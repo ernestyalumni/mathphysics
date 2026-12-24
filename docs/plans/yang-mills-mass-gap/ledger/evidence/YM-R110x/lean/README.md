@@ -119,10 +119,15 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 | `Laplace.lean` | **Proposition 10**: `core` (the integrals over the three sectors), `KK_low`, `coarse_all : CoarseAll` (for every selected history with a large bar, on its coarsest lattice: `B_le`, `b_le`, `error` of `Coarse`) |
 | `Final.lean` | `theorem1_of_histories : HypothesisS sheetGroup → Theorem1`, with `Main.lean` of YM-R110xh; the same for the statement on one page (`OnePage.lean`). The existence of the histories is the only hypothesis |
 | `HypothesisS.lean` | `sheet_history`: hypothesis (S) for `sheetGroup`, the group of the text; `tube_history`, `seed_history`: for the two groups of the working note; `sheet_clauses`, `tube_clauses`, `seed_clauses`: the same in the terms of the text |
+| `Theorem.lean` | `small_torus : Theorem1`, `small_torus_onepage : OnePage.Theorem1`: the two halves together, no hypothesis left. It prints the axioms |
 
 ## How to repeat the check
 
-`python3 -I patch_source.py SOURCE_LEAN_DIR OUT` writes the 18 files and stops if a place is not found exactly once. `sched.py` compiles the chain up to `YM.MergeProof.North.Bardo` (5,256 modules) with the changed files in place of the originals, `run-own.sh NAME` one of my files. Everything runs in an offline container with the Lean version and the Mathlib objects of the source (Lean 4.32.0). `norand.c` is preloaded in that container (`gcc -shared -fPIC -o norand.so norand.c -ldl`): it only gives the kernel the advice MADV_RANDOM for mapped object files, which keeps the memory in use under the limit of the container. The data that Lean reads and its checks are unchanged.
+**With Lake, by anybody.** `python3 -I make_project.py SOURCE EVIDENCE OUT` puts the source at the pin with the 18 changed files, and the 66 files of this repository that the theorem needs (this folder and `YM-R110xa`, `xb`, `xe`, `xf`, `xg`, `xh`), into one Lake project. Then `lake exe cache get` and `lake build TorusGap`. The last module, `Theorem.lean`, prints the axioms. With `--check` the script only looks at the imports. Lake itself has not been run on this project yet: our container has no network, so the check below calls `lean` directly.
+
+**What we did.** `sched.py` compiles the chain up to `YM.MergeProof.North.Bardo` (5,256 modules) with the changed files in place of the originals, and `run-own.sh NAME` one of our files. Everything runs in an offline container with the Lean version and the Mathlib objects of the source (Lean 4.32.0). `norand.c` is preloaded in that container (`gcc -shared -fPIC -o norand.so norand.c -ldl`): it only gives the kernel the advice MADV_RANDOM for mapped object files, which keeps the memory in use under the limit of the container. The data that Lean reads and its checks are unchanged.
+
+**What a reader has to look at.** `OnePage.lean` (YM-R110xh) for the statement; `source.diff` for what was changed in the source; the axioms that `Theorem.lean` prints. The other files are proofs, which Lean checks.
 
 ## Result
 
