@@ -27,7 +27,7 @@ SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range
 
 | Statement | Label |
 |---|---|
-| Theorems 1, 2 | **conjectured** (complete paper proofs). The repaired arguments were accepted by Codex and by Claude (YM-GLUE5, section 1; YM-GLUE6s); the present wording has had no second reader |
+| Theorems 1, 2 | **conjectured** (complete paper proofs). The repaired arguments were accepted by Codex and by Claude (YM-GLUE5, section 1; YM-GLUE6s). Kimi K3.1 Pro refereed the gauge reset of Theorem 2 as a separate lemma and found it correct. The rest of the present wording has had no second reader |
 | Propositions 3, 4, 5 | **conjectured** (complete paper proofs, no independent review) |
 | Chain B, weighted form (section 6) | **conjectured** (paper proof at fixed mesh) |
 | Chain C fails | sketch, for blocks of fixed physical length in the continuum chain |
@@ -118,7 +118,7 @@ Let v = S max_k(1 + diam W_k) + 1, and let w be the largest value over a link e 
 *Cone blocks.* At a cone block W draw a pair for the pins of Y and Y': as in (G) if both pins are good, equal if the pins agree, arbitrarily otherwise. In the case of (G) the second outcome carries a gauge transformation h supported at sites all of whose links lie in W; g becomes hg. Undoing the accumulated gauge gives the outcome of Y''.
 By covariance its law, given the whole past, is the heat-bath law at the pins of Y''. So Y'' is a true run of the dynamics, and since good sets are gauge invariant, (E) applies to it given the past.
 
-*Common blocks.* Let W be a block whose pins do not meet D_{j-1}, and let g differ from the identity at an end point x of a link of W. All links at x lie in D_{j-1}, and at least one of them is in W. If one were outside W, then, since any two links at x are connected through links at x that share plaquettes, some link at x outside W would share a plaquette with a link of W. It would be a pin of W in D_{j-1}, a contradiction.
+*Common blocks.* Let W be a block whose pins do not meet D_{j-1}. The pins of Y and Y'' agree: Y and Y' agree off D_{j-1}, and g is the identity at the end points of every pin, since a pin at a site with g not the identity would lie in D_{j-1}. Let g differ from the identity at an end point x of a link of W. All links at x lie in D_{j-1}, and at least one of them is in W. If one were outside W, then, since any two links at x are connected through links at x that share plaquettes, some link at x outside W would share a plaquette with a link of W. It would be a pin of W in D_{j-1}, a contradiction.
 So all links at x lie in W. Draw the outcome of W equal for Y and Y'' and reset g to the identity at these sites. No link outside W changes. The common part therefore agrees exactly in Y and Y'', and the rule for g persists.
 
 At the end Y and Y'' form an admissible coupling, and the number of links at which Y and Y' differ bounds delta. The links at which they differ always lie in D_j.
