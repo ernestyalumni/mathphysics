@@ -1,0 +1,4 @@
+walls_check cross per 3 source tau 6 20000 37
+cross per 3 source path tau nodes 6 iters 20000: Delta = 34.9027 +- 0.4149  per wall site 0.068169 +- 0.000810
+   difference of the means at the nodes: 0.034:1.273 0.169:1.562 0.381:13.501 0.619:11.170 0.831:4.774 0.966:3.252
+   40 s

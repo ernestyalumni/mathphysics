@@ -1,0 +1,4 @@
+walls_check cross per12 5 source tau 12 5000 36
+cross per12 5 source path tau nodes 12 iters 5000: Delta = 13.1737 +- 1.0942  per wall site 0.007624 +- 0.000633
+   difference of the means at the nodes: 0.009:-0.005 0.048:0.807 0.115:-0.417 0.206:-0.056 0.316:0.183 0.437:6.069 0.563:7.871 0.684:4.250 0.794:2.404 0.885:1.687 0.952:1.724 0.991:1.135
+   140 s
