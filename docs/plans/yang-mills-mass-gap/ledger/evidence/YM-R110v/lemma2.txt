@@ -1,0 +1,6 @@
+(1) largest max|U-Gam|/(Lam delta) = 0.204, bound 3;  (2) D/max|U-Gam| = 1.000, expected 1
+(3) both twists, after cooling: [2, 2, 2, 2]: Lam*delta = 7.92, action 7.84; [4, 4, 2, 2]: Lam*delta = 14.69, action 6.74; [3, 6, 3, 3]: Lam*delta = 25.84, action 9.28  (bound .5)
+(1) largest max|U-Gam|/(Lam delta) = 0.191, bound 3;  (2) D/max|U-Gam| = 1.000, expected 1
+(3) both twists, after cooling: [2, 2, 2, 2]: Lam*delta = 7.92, action 7.84; [4, 4, 2, 2]: Lam*delta = 14.69, action 6.74; [3, 6, 3, 3]: Lam*delta = 25.84, action 9.28  (bound .5)
+(1) largest max|U-Gam|/(Lam delta) = 0.201, bound 3;  (2) D/max|U-Gam| = 1.000, expected 1
+(3) both twists, after cooling: [2, 2, 2, 2]: Lam*delta = 7.92, action 7.84; [4, 4, 2, 2]: Lam*delta = 14.69, action 6.74; [3, 6, 3, 3]: Lam*delta = 25.84, action 9.28  (bound .5)

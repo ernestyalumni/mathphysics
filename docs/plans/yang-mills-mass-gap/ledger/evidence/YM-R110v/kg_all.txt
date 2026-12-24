@@ -1,0 +1,10 @@
+l 2 kappa_G(3l;6l,l,l) = 0.019422
+l 3 kappa_G(3l;6l,l,l) = 0.007994
+l 4 kappa_G(3l;6l,l,l) = 0.005594
+c0 = 0.4841, modes with max|x_j| >= 4 pi add at most 2.19e-06 (cut at |x_j| near 26 pi)
+n 2 one step, m = 1: 2 c_B - c_D = 2.700e-03
+n 4 one step, m = 1: 2 c_B - c_D = 2.096e-05
+n 6 one step, m = 1: 2 c_B - c_D = 1.539e-07
+n 8 one step, m = 1: 2 c_B - c_D = 8.702e-10
+n 10 one step, m = 1: 2 c_B - c_D = 4.179e-12
+n 12 one step, m = 1: 2 c_B - c_D = 1.814e-14
