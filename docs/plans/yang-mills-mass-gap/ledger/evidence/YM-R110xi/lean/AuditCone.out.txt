@@ -1,0 +1,133 @@
+names of the changed declarations in this environment: [(YM.Gauge.Simple, true),
+ (YM.RG.Supply.Wait, true),
+ (YM.Push.Corrected.Zone.Coverage.seats, false),
+ (YM.Push.PriceCompiler.joinWait, false),
+ (YM.Push.PriceCompiler.cushion, false),
+ (YM.Gauge.Simple.ideals, true),
+ (YM.Gauge.invariant_scalar, true),
+ (YM.StressFlux.bilinear_real, false),
+ (YM.Gauge.groupSimple_adjoint_ad, true),
+ (YM.Gauge.Simple.ideals_of_brackets, true),
+ (YM.Gauge.minusKilling_group, true),
+ (YM.Progress.Joint.Over.clear, false),
+ (YM.Progress.Joint.Package.receive, false),
+ (YM.Further.IterationRecipe.issue, false)]
+STATEMENT of HypothesisS sheetGroup
+  constants: 6780; from the source: 400, in 18 of its modules
+  axioms: [Classical.choice, Quot.sound]
+  opaque constants: 23; of the source: []; outside Mathlib and Lean: []
+  changed definitions that occur: []
+  changed or added theorems that occur: []
+  constants declared in a changed file: 8; those that are not theorems: [YM.Gauge.Alg,
+ YM.Gauge.Generates,
+ YM.Gauge.conjugate,
+ YM.Gauge.lie]
+  modules of the source in a statement cone: [YM.Gauge.Colors,
+ YM.Gauge.Lie,
+ YM.Gauge.MatrixGroup,
+ YM.Lattice.Box,
+ YM.Lattice.Faces,
+ YM.Lattice.Path,
+ YM.Lattice.Scale,
+ YM.Lattice.Site,
+ YM.Lattice.Subdivision,
+ YM.Lattice.Support,
+ YM.RG.Activities,
+ YM.RG.Block,
+ YM.RG.History,
+ YM.RG.Masks,
+ YM.RG.Patch,
+ YM.RG.PathActions,
+ YM.Space.Index,
+ YM.Wilson.Law]
+STATEMENT of Clauses
+  constants: 6205; from the source: 341, in 18 of its modules
+  axioms: [Classical.choice, Quot.sound]
+  opaque constants: 21; of the source: []; outside Mathlib and Lean: []
+  changed definitions that occur: []
+  changed or added theorems that occur: []
+  constants declared in a changed file: 8; those that are not theorems: [YM.Gauge.Alg,
+ YM.Gauge.Generates,
+ YM.Gauge.conjugate,
+ YM.Gauge.lie]
+  modules of the source in a statement cone: [YM.Gauge.Colors,
+ YM.Gauge.Lie,
+ YM.Gauge.MatrixGroup,
+ YM.Lattice.Box,
+ YM.Lattice.Faces,
+ YM.Lattice.Path,
+ YM.Lattice.Scale,
+ YM.Lattice.Site,
+ YM.Lattice.Subdivision,
+ YM.Lattice.Support,
+ YM.RG.Activities,
+ YM.RG.Block,
+ YM.RG.History,
+ YM.RG.Masks,
+ YM.RG.Patch,
+ YM.RG.PathActions,
+ YM.Space.Index,
+ YM.Wilson.Law]
+STATEMENT of CoarseAll
+  constants: 6922; from the source: 401, in 18 of its modules
+  axioms: [Classical.choice, Quot.sound]
+  opaque constants: 23; of the source: []; outside Mathlib and Lean: []
+  changed definitions that occur: []
+  changed or added theorems that occur: []
+  constants declared in a changed file: 8; those that are not theorems: [YM.Gauge.Alg,
+ YM.Gauge.Generates,
+ YM.Gauge.conjugate,
+ YM.Gauge.lie]
+  modules of the source in a statement cone: [YM.Gauge.Colors,
+ YM.Gauge.Lie,
+ YM.Gauge.MatrixGroup,
+ YM.Lattice.Box,
+ YM.Lattice.Faces,
+ YM.Lattice.Path,
+ YM.Lattice.Scale,
+ YM.Lattice.Site,
+ YM.Lattice.Subdivision,
+ YM.Lattice.Support,
+ YM.RG.Activities,
+ YM.RG.Block,
+ YM.RG.History,
+ YM.RG.Masks,
+ YM.RG.Patch,
+ YM.RG.PathActions,
+ YM.Space.Index,
+ YM.Wilson.Law]
+STATEMENT of YM.Sheets.Theorem1
+  constants: 4637; from the source: 0, in 0 of its modules
+  axioms: [Classical.choice, Quot.sound]
+  opaque constants: 18; of the source: []; outside Mathlib and Lean: []
+  changed definitions that occur: []
+  changed or added theorems that occur: []
+  constants declared in a changed file: 0; those that are not theorems: []
+  modules of the source in a statement cone: []
+STATEMENT of OnePage.Theorem1
+  constants: 4633; from the source: 0, in 0 of its modules
+  axioms: [Classical.choice, Quot.sound]
+  opaque constants: 18; of the source: []; outside Mathlib and Lean: []
+  changed definitions that occur: []
+  changed or added theorems that occur: []
+  constants declared in a changed file: 0; those that are not theorems: []
+  modules of the source in a statement cone: []
+PROOF of onepage_of_histories (everything after the existence of the histories)
+  constants: 64387; from the source: 1424, in 54 of its modules
+  axioms: [Classical.choice, Quot.sound, propext]
+  opaque constants: 53; of the source: []; outside Mathlib and Lean: []
+  changed definitions that occur: [YM.Gauge.Simple]
+  changed or added theorems that occur: [YM.Gauge.Simple.ideals,
+ YM.Gauge.groupSimple_adjoint_ad,
+ YM.Gauge.invariant_scalar,
+ YM.Gauge.minusKilling_group]
+  constants declared in a changed file: 48; those that are not theorems: [YM.Gauge.Alg,
+ YM.Gauge.Generates,
+ YM.Gauge.Simple,
+ YM.Gauge.conjugate,
+ YM.Gauge.lie,
+ YM.Gauge.minusKilling]
+  modules of the source in a statement cone: []
+'YM.Sheets.onepage_of_histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditCone
+138.25 s

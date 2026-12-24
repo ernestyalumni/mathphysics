@@ -1,0 +1,93 @@
+root YM.RG.Block exists: True
+root YM.RG.History exists: True
+root YM.Gauge.Casimir exists: True
+root YM.Next.RANK.Determinant exists: True
+root YM.RG.PathActions exists: True
+root YM.Vac.Caps exists: True
+root YM.RG.Push exists: True
+root YM.Trace2.BareEstimate exists: True
+root YM.Wilson.Symmetry exists: True
+root YM.MergeProof.North.Bardo exists: True
+root YM.PhysicalNext.RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP.Pane.Divisors exists: True
+modules of the source: 37657
+closure A (everything after the existence): 107
+closure B (existence): 5256
+A subset of B: False  A minus B: 1
+   only in A: YM.Trace2.BareEstimate
+closure of YM.RG.History alone: 26
+=== declarations `axiom` / `opaque` (whole source)
+  outside:  YM.RG04B.Envelope 8 | axiom of temperance. Physical instances 
+  outside:  YM.WilsonCoeffUV.Emit.PhysicalLease 8 | axiom on some already picked unrelated F
+=== words, counted over the whole source and inside the chain (A or B)
+  sorry           whole source:    2   in chain:    0
+  native_decide   whole source:    0   in chain:    0
+  bv_decide       whole source:    0   in chain:    0
+  implemented_by  whole source:    0   in chain:    0
+  extern          whole source:    1   in chain:    0
+  unsafe          whole source:    3   in chain:    1
+  partial         whole source:  175   in chain:   46
+  ofReduceBool    whole source:    0   in chain:    0
+  trustCompiler   whole source:    0   in chain:    0
+  reduceBool      whole source:    0   in chain:    0
+  lcProof         whole source:    0   in chain:    0
+  skipKernelTC    whole source:    0   in chain:    0
+  addDecl         whole source:    1   in chain:    0
+  unsafeCast      whole source:    0   in chain:    0
+  ofReduceNat     whole source:    0   in chain:    0
+  csimp           whole source:    0   in chain:    0
+    unsafe | YM.OS.Halves 10 | No unsafe L calculation. Enough to prove
+    partial | YM.Analysis.Nonnegative 8 | To feed trace/moment workers. Complex pa
+    partial | YM.AnalyticBridge.LOCAL_GAUSSIAN_LAWS.TotalCost 13 | cloud*, no partial recomputation. TV com
+    partial | YM.AnalyticBridge.LOCAL_GAUSSIAN_MULTIPLIER.Curtain 9 | Borel totalized chart lookup and exact p
+=== set_option: names and values, inside the chain
+  autoImplicit                             false x5210 
+  backward.defeqAttrib.useBackward         true x1 
+  backward.isDefEq.respectTransparency     false x1 
+  linter.unnecessarySeqFocus               false x130 
+  linter.unusedSectionVars                 false x314 
+  linter.unusedSimpArgs                    false x23 
+  linter.unusedVariables                   false x14 
+  maxHeartbeats                            400000 x36; 800000 x36; 500000 x29; 600000 x27; 1000000 x12; 300000 x8 ...
+  maxRecDepth                              4000 x17; 10000 x4; 4096 x2; 8000 x2; 4608 x2; 40000 x1 ...
+  quotPrecheck                             false x219 
+  synthInstance.maxHeartbeats              400000 x4; 50000 x3; 100000 x1; 40000 x1; 60000 x1 
+  synthInstance.maxSize                    1024 x15; 512 x7; 384 x4; 400 x2; 256 x1; 2048 x1 
+  warningAsError                           false x584 
+=== meta code (macro, elab, syntax, #eval, run_cmd, initialize, open Lean): inside the chain
+   outside:  YM.FVA2.Lambda.SelectBV 95 | macro "triples_core" : tactic => `(tacti
+   outside:  YM.Integration.WilsonOriginalOneArmAppointments 10 | local elab "booking% " payer:term " yiel
+   outside:  YM.OPE.Compatible.Niche.Mine 63 | elab "filedEngineType% " t:term : term =
+   outside:  YM.OPE.Compatible.Song.Amt 64 | elab "postedBillType% " t:term : term =>
+   outside:  YM.OPE.Compatible.Song.Div 58 | elab "originalOutputType% " t:term : ter
+   outside:  YM.OPE.Compatible.Song.Dollar 26 | elab "match_account_types " h:ident : ta
+   in chain: YM.Planned.ATOM_REGULAR_ESTIMATE.Translations 4 | initialize using actual `SolvesLink`, no
+   outside:  YM.Qlocal.Canopy.Port 6 | syntax matches Aura at compact auxiliary
+   outside:  YM.SignedWilsonExpansion.Radial 67 | macro "reduce_twist" : tactic => `(tacti
+   outside:  YM.TraceExtension.Checks.Colors 33 | local macro "entry" : tactic => `(tactic
+   outside:  YM.UVExtension.Orchard.Barrel 42 | initialize registerTraceClass `aging
+   outside:  YM.UVExtension.Orchard.Barrel 66 | elab "vintage" i:ident : command => do
+   outside:  Solution.PointReturns 189 | open LeanPointReturns.Nodes
+   outside:  Solution.PointReturns 287 | open LeanPointReturns.Nodes
+   outside:  YM.GapsR2RG.Anchor 15 | open Lean
+   outside:  YM.Integration.WilsonAddressedEquationOrbit 24 | let g ← Lean.Elab.Tactic.getMainGoal
+   outside:  YM.Integration.WilsonAddressedEquationOrbit 26 | g.assign (← Lean.Meta.mkEqRefl rhs)
+   outside:  YM.Integration.WilsonOriginalOneArmAppointments 7 | open Lean Meta Elab Term
+   outside:  YM.OPE.Compatible.Niche.Mine 62 | open Lean Elab Term in
+   outside:  YM.OPE.Compatible.Niche.Mine 65 | Lean.Meta.inferType value
+   outside:  YM.OPE.Compatible.Song.Amt 65 | let v ← Lean.Elab.Term.elabTerm t none
+   outside:  YM.OPE.Compatible.Song.Amt 66 | Lean.Meta.inferType v
+   outside:  YM.OPE.Compatible.Song.Div 59 | let v ← Lean.Elab.Term.elabTerm t none
+   outside:  YM.OPE.Compatible.Song.Div 60 | Lean.Meta.inferType v
+   outside:  YM.OPE.Compatible.Song.Dollar 25 | open Lean Meta Elab Tactic in
+   outside:  YM.UVExtension.Orchard.Barrel 34 | open Lean Elab Command
+  lines: 26
+=== second pass: declarations and tactics
+  partial/unsafe declaration   whole source:     2   in chain:     0
+  the word admit               whole source:   681   in chain:     6
+  sorryAx                      whole source:     0   in chain:     0
+  the word stop                whole source:  2828   in chain:   347
+  #exit                        whole source:     0   in chain:     0
+  debug.                       whole source:     0   in chain:     0
+  @[extern                     whole source:     0   in chain:     0
+  decreasing_by                whole source:    93   in chain:    14
+  lines where stop or admit stands as a tactic: whole source 0, in chain 0
