@@ -1,26 +1,28 @@
-# YM-GLUE16. One renormalization step: coarsening one direction at a time contracts at every coupling tested
+# YM-GLUE16. One renormalization step: for typical coarse fields, coarsening one direction at a time contracts at every coupling tested
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Packet YM-GLUE16, branch `ym/YM-GLUE16-claude-mac-one-step`, on top of YM-GLUE15. Registration `ledger/evidence/YM-GLUE16/registration.md`, committed before the program and extended twice, each time before the runs it describes (one change of a run is recorded there).
+Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Packet YM-GLUE16, branch `ym/YM-GLUE16-claude-mac-one-step`, on top of YM-GLUE15. Registration `ledger/evidence/YM-GLUE16/registration.md`, committed before the program and extended twice, each time before the runs it describes (one change of a run is recorded there). **Corrected after the review YM-GLUE16r** by `claude-mac-a` (Claude Fable 5.2): the measurements stand, the theorem of section 3 is correct, but its hypothesis cannot hold at these couplings.
 
 ## Result
 
 To get from weak to strong coupling, a renormalization group integrates out fine links while coarse links are held. One such step is under control only if the fine field, given the coarse links, forgets its start and distant values. Without held links, small differences of two coupled runs grow for beta between 1.45 and 2.5 (YM-GLUE14). Here the links on coarse lines are held at values taken from the theory itself, and the other links are updated as before.
 
-1. **If one direction is coarsened by a factor two, differences die out at all eight couplings from 1.4 to 3.0** (measured). The smallest rate is at 1.8: .147(3) per sweep for L = 8 and .138(3) for L = 12.
+1. **If one direction is coarsened by a factor two and the coarse field is typical, differences die out at all eight couplings from 1.4 to 3.0** over the times measured, 40 to 80 sweeps (measured). The smallest rate is at 1.8: .147(3) per sweep for L = 8 and .138(3) for L = 12; YM-GLUE16r finds .140(2) for L = 16.
 2. Two directions at once: they die out at the four couplings tested, but barely at 1.8 and 2.0. Three or four directions at once: they grow in a window from about 1.5 to 2.3. With four directions the benchmark 2.3898 is marginal.
-3. **What such an average implies** (theorem, section 3). If the mean difference decays exponentially for all times, uniformly in the volume, then, given the held links, covariances of distant observables decay exponentially in mean, and conditional expectations are local up to exponentially small errors in mean. *No supremum over starts or coarse fields is needed.*
-4. The worst coarse fields are bad. If the held links cancel each other in their effect on the free ones, differences grow. So a bound that is uniform in the coarse field is out for this coupling of the runs. The mean is what can be true.
+3. **Rough coarse fields are bad.** If the held links cancel each other in their effect on the free ones, differences grow. YM-GLUE16r shows that this survives random rotations of the held links and that a rough tube of lateral side 4 in a typical surrounding is enough.
+4. **A theorem whose hypothesis fails here** (section 3). If the mean difference decayed exponentially for all times, uniformly in the volume, then, given the held links, covariances of distant observables would decay exponentially in mean. The implication is correct. But held links never change during a run, so a rough region amplifies for ever, and at late times the mean is governed by the worst coarse field and not by the typical one. The first version of this note said that no supremum over coarse fields is needed. *That was wrong*, and items 3 and 4 of that version contradicted each other.
+5. **What to prove instead** (section 3.2, a proposal). With one direction coarsened the free links form separate three-dimensional layers in an external field. For typical coarse fields one needs a block criterion with *exact agreement*, uniform in the lateral boundary values. In that form a rough region cannot amplify; it is a static bad block whose probability has to be bounded.
 
-**What this means.** For typical coarse fields there is no bad range of couplings for a step in one direction. The middle range, where no small parameter exists, is crossed by a finite number of such steps: from 2.3898 to a^2 sigma near one it takes two factors of two, that is, eight steps.
-**What it does not mean.** It is a measurement, not a proof. Only the first two of the four directions of the first factor two are covered, because after a step the action is no longer Wilson's. And it does not separate SU(2) from U(1): at weak coupling every step contracts for U(1) as well (free-field rates below), but the flow never arrives at strong coupling. What has to be true for SU(2) only is the arrival.
+**What this means.** For typical coarse fields and the times measured there is no bad range of couplings for a step in one direction. If every later step behaved like the first, the middle range, where no small parameter exists, would be crossed by finitely many of them: from 2.3898 to a^2 sigma near one it takes two factors of two, that is, eight steps.
+**What it does not mean.** It is a measurement and not a proof, and no theorem turns it into one yet. Only the first two of the four directions of the first factor two are covered, because after a step the action is no longer Wilson's. And it does not separate SU(2) from U(1): at weak coupling every step contracts for U(1) as well (free-field rates below), but the flow never arrives at strong coupling. What has to be true for SU(2) only is the arrival.
 
 ## Labels
 
 | Statement | Label |
 |---|---|
-| Rate at 2.0 for one direction; rates at 1.8, 2.3898, 3.0 for four | **reproduced** by a second program (another model family, repaired and patched by me), within 1.6 combined standard errors |
+| Rates at 1.8, 2.0, 2.3898 for one direction; at 1.8, 2.3898, 3.0 for four | **reproduced** by a second program (another model family, repaired and patched by me), within 2.0 combined standard errors; one direction at 1.8 and 2.3898 in YM-GLUE16r |
 | All other rates | **measured**, one program |
-| Theorem of section 3 and its corollaries | **conjectured** (complete paper proof). Kimi K3.1 Pro and Gemini 4 Argon rederived every step from the text of 5fde9145 and confirm the theorem and Corollary 1; their repairs are made (section 3.1) |
+| Theorem of section 3 and its corollaries | **conjectured** (complete paper proof). Kimi K3.1 Pro and Gemini 4 Argon rederived every step from the text of 5fde9145 and confirm the theorem and Corollary 1; so does YM-GLUE16r. As an implication only: the hypothesis fails at 2.3898 (YM-GLUE16r, measured, with one continuity step that is not proved) |
+| Section 3.2, replacement | **proposal**, nothing proved or measured |
 | Number of steps needed | an assessment: it uses the string tension quoted in YM-O04 and assumes that a coarse theory behaves like a Wilson theory with the same string tension |
 
 ## Evidence
@@ -70,7 +72,7 @@ Rate k per sweep on the second half of the T range, positive if differences die 
 
 ### 3. What the decay of the mean implies
 
-*Setting.* A finite torus with an even number of sites in each direction, SU(2) on the links, m with the Wilson action (another smooth gauge-invariant action of finite range changes only the constants). H is the set of held links, F the set of the other links. K_l h is the conditional expectation of h under m given all links except l. One sweep is Q = K_{l_1} ... K_{l_N} over the free links; the first update is the leftmost factor, so E[h(U_1)|U_0] = (Q h)(U_0). A half-step moves the dependence by links that share a plaquette, so Q h depends only on links within distance r of those of h, with r at most 8.
+*Setting.* A finite torus with an even number of sites in each direction, SU(2) on the links, m with the Wilson action (another smooth gauge-invariant action of finite range changes only the constants). H is the set of held links, F the set of the other links. K_l h is the conditional expectation of h under m given all links except l. One sweep is Q = K_{l_1} ... K_{l_N} over the free links; the first update is the leftmost factor, so E[h(U_1)|U_0] = (Q h)(U_0). A half-step moves the dependence by links that share a plaquette, so Q h depends only on links within distance r of those of h, with r at most 8. This order, eight half-steps of links that share no plaquette, is a hypothesis of the theorem: for a sequential order the dependence can cross the lattice in one sweep.
 Let b be the transport velocity of YM-GLUE14. For smooth gauge-invariant h, a start U and a tangent vector v at one link
 
     D_v (Q^t h)(U) = E[ sum over l' of < grad_{l'} h(U_t), d_{l'}(t) > ],   d(0) = v.          (1)
@@ -95,7 +97,7 @@ where a_{l'}(t) is the sum over l in F of the mean of |d_{l'}(t)| for starts at 
 
     E_m |Q^{t+1} f - Q^t f| <= 128 c(beta) C N(f) e^{-kt}.
 
-**Step 3, limit.** Q is a product of orthogonal projections in L^2(m). By the theorem of von Neumann and Halperin Q^s f converges in L^2 to the projection of f on the intersection of their ranges. The density of m is positive, so the intersection consists of the functions of the held links, and the limit is E[f|H]. Summing Step 2 over all times from t on gives the bound in (a). For the second part, K_l h = h if h does not depend on l; otherwise K_l h depends on the links of h and on links that share a plaquette with l.
+**Step 3, limit** (the argument of YM-GLUE16r, which needs no quoted theorem). By Step 2 the sequence Q^s f converges in L^1(m). Its limit phi is bounded and Q phi = phi. In L^2(m) each K_l is an orthogonal projection, so the norm of Q phi equals that of phi only if K_l phi = phi for every free l. So phi agrees almost everywhere with a function that does not depend on l, for each free l; m has a positive density, so phi is a function of the held links. E[Q h|H] = E[h|H] for every h, hence phi = E[f|H]. Summing Step 2 over all times from t on gives the bound in (a). For the second part, K_l h = h if h does not depend on l; otherwise K_l h depends on the links of h and on links that share a plaquette with l.
 
 **Step 4, covariances.** Let rt < d(A,A'). Read the factors of Q^t from the right. If l is not among the links on which the function built so far depends, K_l leaves that function unchanged and is dropped. The factors that remain have l within distance rt of A, hence free and outside A', so K_l g = g. Each K_l with l free is self-adjoint also given H. Moving the remaining factors to g one at a time gives E[(Q^t f) g | H] = E[f g | H], hence Cov(f,g|H) = E[(Q^t f - E[f|H]) g | H], and (b) follows from (a). QED
 
@@ -105,17 +107,32 @@ where a_{l'}(t) is the sum over l in F of the mean of |d_{l'}(t)| for starts at 
 
     Cov(f,g) = E Cov(f, g | H) + Cov(f_1, g_1),
 
-the first term is at most C' N(f) sup|g| e^{-kt} for rt < d(A,A'), and f_1 and g_1 are local up to exponentially small errors in mean, by (a) applied to f and to g. So the decay of correlations of the theory is that of the law of the held links, for these functions.
+the first term is at most C' N(f) sup|g| e^{-kt} for rt < d(A,A'), and by (a) f_1 and g_1 are approximated in mean by Q^t f and Q^t g, local functions of held *and* free links. So the decay of correlations of the theory is that of the two functions f_1 and g_1 under the law of the held links. That f_1 is close to a local function of the held links alone is not shown.
 
 *What it does not give.* For decreasing sets of held links H_0, ..., H_n the same identity holds with n + 1 terms, but the theorem does not apply to the later terms as it stands. The law of the links of H_1 alone has no finite range. The functions f_j are local in mean only, with no bound on the supremum of their gradients, and the local approximation Q^t f depends on free links too: a local approximation by held links alone was not constructed. If instead all links outside H_2 are updated, the theorem applies with H = H_2 directly and H_1 is not needed; this is what the runs with two directions test. So a chain needs, for its third step, a different dynamics or a version of the theorem for laws whose range decays exponentially in mean.
 
 ### 3.1 What the referees changed
 
+- Neither saw that the hypothesis fails at these couplings, and neither did I. YM-GLUE16r did.
 - Both: the first version said that finitely many steps of this kind and clustering of the last coarse law would give a gap. That does not follow. Corollary 2 now states one step, and what is missing for a chain.
 - Both: the action is now the Wilson action, because the constants and the locality of a sweep were stated for it.
 - Gemini: the invariance of the gauge rule is stated, and Step 4 says how factors are dropped. Its objection to Step 2 uses another telescoping sum; in the one written here K - 1 acts on h itself, which Kimi confirms.
 - Kimi: the sum must include the held links. The program does that.
 - For related theorems on spin systems Gemini names Stroock and Zegarlinski and Martinelli and Olivieri (from its memory, not checked by me).
+
+### 3.2 Why the hypothesis fails, and what to prove instead
+
+*Why (YM-GLUE16r).* Let V be a set of coarse fields for which the mean difference grows like e^{gt}. Then A_H(t) >= m(V) c e^{gt}. The law m has a positive density, so m(V) > 0 as soon as V contains an open set. The measured growth for cancelling held links survives rotations of size .3 and .6 at the rates .090(3) and .036(3), and a tube of lateral side 8, 6 or 4 in a typical surrounding at the rates .078(3), .048(3) and .019(6). The probability of such a region is far too small to be seen in any run, and it does not depend on the volume. So the hypothesis fails uniformly in the volume, and it can hold only where contraction is uniform in the coarse field, as at strong coupling. Corollary 1 is not affected: without held links nothing is frozen.
+
+*The exceptional fields belong to the statement, not only to the proof.* If the held links on both sides of a layer are signs with flux -1 through every plaquette, the law of the layer has a continuous SO(3) symmetry (YM-GLUE11, section 2.4), and YM-GLUE11 measures order next to one such wall at beta = 6. For such a coarse field the conditional covariances themselves need not decay.
+
+*Proposal for the first step.* Coarsen direction 0. Given H the free links of an odd layer form a three-dimensional gauge theory with the weight exp(beta (sum of its plaquettes + sum over l of Re U_l W_l)), where W_l is the sum of the two held staples of l, and different layers are independent. Wanted:
+
+- (L1) a side n and a set of good coarse fields on a cube of side n such that, for good fields and *all* pairs of lateral boundary values, two copies of the cube can be coupled with so few disagreements in the core that the influence per block is below one;
+- (L2) the probability that all cubes of a set S are bad is at most z^|S| with a small z. The event concerns links near the cube only, so chessboard estimates for the Wilson measure are a candidate;
+- (L3) a static argument that turns (L1) and (L2) into decay of E|Cov(f,g|H)|. The number of disagreements in a bad cube is bounded, so it cannot amplify. Uniqueness for Gibbs fields in a random environment is a known problem of this kind (Bassalygo and Dobrushin, from memory, unverified).
+
+(L1) can be measured from above. Run two copies with the same coarse field and different boundary values, each update with the maximal coupling of the two one-link laws. The stationary pair is a coupling of the two laws of the cube, so its mean number of disagreements is an upper bound. This is the smallest finite problem on this route: a cube in three dimensions and not in four.
 
 ### 4. Predictions
 
@@ -134,14 +151,14 @@ the first term is at most C' N(f) sup|g| e^{-kt} for rt < d(A,A'), and f_1 and g
 
 ## Not done / not checked
 
-- The hypothesis of the Theorem asks for all times and all volumes. Measured are at most 80 sweeps and L up to 12.
+- The measurements cover at most 80 sweeps and L up to 16. They say nothing about rare coarse fields.
 - The law of the held links after one step was not examined. It has long tails that decay exponentially in mean only. Steps three and four of the first factor two need another kind of update, for example updates of a coarse link with the fine links integrated out.
 - Decimation is the simplest coarse variable, not necessarily the best. The mean half trace of the coarse plaquette is already .22 at 2.3898 for spacing two and .008 for spacing four, so coarse links fluctuate strongly.
-- Whether bad coarse fields are rare enough for a proof was not estimated. In the mean they are included with their weight.
-- The theorems of Halperin and the L^1 Poincare inequality are quoted from memory.
+- The probability of bad coarse fields was not estimated.
+- The L^1 Poincare inequality on the sphere is quoted from memory.
 
 ## Questions
 
-1. Can the hypothesis be proved for one direction at weak coupling, where YM-R516 to YM-R520 control the fine field around a smooth coarse field? The layers are three-dimensional and the free-field rate is large.
-2. Is there a finite version of the Theorem: a bound for one time T, with a mean over coarse fields and a supremum only over what a finite box cannot see?
-3. How does the law of the held links after two steps differ from a Wilson action, and does a collective update contract for it?
+1. Does (L1) hold at 2.3898 for typical coarse fields and cubes of side at most 6? If not, the first step has no finite criterion within reach.
+2. Do chessboard estimates give (L2) with a z that can be computed?
+3. How does the law of the held links after two steps differ from a Wilson action, and what replaces the layers in the second step?
