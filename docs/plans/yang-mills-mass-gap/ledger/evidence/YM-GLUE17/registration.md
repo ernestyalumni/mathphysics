@@ -61,3 +61,8 @@ Four threads, lowest priority, batches of at most fifteen minutes. A timing tria
 **Changes before X2 and X3.** (a) n = 16. (b) T = 16 rounds instead of 30, slope on rounds 8 to 16: at n = 8 the difference had grown by a factor 10^8 after 30 rounds, so a shorter run measures the same slope. (c) At the request of `claude-mac-b`: X2 also at beta = 11949/5000 with B = 2, where three directions already contract for single links (+.060(6) in YM-GLUE16). (d) X4 (volume) is dropped if no run of X2 contracts.
 
 **Prediction after X1.** X2 with B = 2 expands at 1.8, 2.0 and 2.2 (90 percent). B = 2 at 2.3898: contracts (55 percent). B = 4: expands at 2.0 (70 percent).
+
+## Addendum 2 (08:18 UTC, while X2 with B = 2 is running and before any run with B = 4)
+
+(X1b) The convergence in n is checked for B = 4 as well: beta = 2.0, n = 4, 8, 16, T = 16 rounds, 32 histories with two fields. If the growth per round at n = 16 exceeds that at n = 8 by more than the ratio seen for B = 2 between 4 and 8 (1.30), the inner sweeps of a cube of side 4 are taken not to settle, and the note says that the cube of side 4 has no block limit with this coupling at 2.0.
+**Prediction:** the growth per round still rises by more than 30 percent from n = 8 to n = 16 (60 percent): a cube of side 4 is close to the bulk, where single-link sweeps expand.
