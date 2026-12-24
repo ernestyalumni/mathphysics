@@ -105,6 +105,7 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 | `Modes.lean` | Covariant shifts on a family of boxes with the signs of the twist, plane waves (`sft_psi`, `ip_psi`), the determinant and a lower bound for a quadratic form that is diagonal on them (`det_modes`, `coer_modes`) |
 | `Quad.lean` | The quadratic form of the averaged action at a flat field with the gauge-fixing term (`TT`), its matrix on the plane waves = `KR` of Lemma 11 (`tk_gram`), hypotheses (B), (N) of Lemma 11 from the bounds of the rows (`sym_adm`), the two Gaussian integrals as products over the momenta (`gint_TT`, `gint_GG`), lower bounds (`TT_coer`, `GG_coer`). Imports `SymbolReal.lean` of YM-R110xa |
 | `Grid.lean` | The momenta of the boxes of (S², T) are the even momenta of the box of (S, T), each twice (`grid_split`); with Lemma 11 the quotient of the Gaussian integrals changes by at most `exp(.004)` (`ratio_le`) |
+| `Color.lean` | Colour vectors of the group as vector parts in the 36 copies (`iota`, `iota_norm`), curvature, adjoint action and chord in the copies (`curv_Phi`, `adj_Phi`, `chord_Phi`), the rotation `Ad g` and its distance from the identity (`Ad_near`) |
 | `HypothesisS.lean` | `tube_history`, `seed_history`: hypothesis (S) for the two groups; `tube_clauses`, `seed_clauses`: the same in the terms of the text |
 
 ## How to repeat the check
