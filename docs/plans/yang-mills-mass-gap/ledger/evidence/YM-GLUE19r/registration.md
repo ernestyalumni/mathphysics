@@ -57,3 +57,15 @@ Written after the validations and the scans S1 to S3 (`validate.txt`, `S123_beta
 **Rule, extended.** (K_2) is refuted at beta if for one field either the value of S5 or one G_tau, tau <= 4, is below 1/2 by three standard errors. Since five lags are read, a refutation by a lag must be repeated once with fresh random numbers at that lag alone.
 
 **Predictions.** (P6) The best field of S7 is the pattern (0,2), (0,3), (1,2), (1,3), with value .61 +- .03 at .9 and .55 +- .03 at 1.0 (60 percent). (P7) S8 lowers the value by less than .02 (65 percent). (P8) G_2 is below G_0 by .01 to .05 for the best field (50 percent); by more than .05 (20 percent). (P9) With lags, a field is refuted at 1.0 (35 percent) and at .9 (7 percent).
+
+## Addendum 2, December 24, 2026, 09:32 UTC: a larger space of trial functions
+
+Written before any run of addendum 1 (the annealing S4 still occupies the four threads) and before any run of the program text added for this addendum.
+
+**Basis B4.** The 128 link components and the 128 components of the conditional means M_l(U) = E_l U_l = A(|K_l|) K_l/|K_l|. Since h U_l = U_l - M_l, the span contains f and h f for every f of B1 (one step of the Lanczos method), and more. Matrices of the numerator: two link components, the closed form of B1; a link component and a mean, E[(U_l - M_l)^a M_l'^b], because h is self-adjoint; two means, (1/2) sum_j E[(M(U) - M(U^j)) (M(U) - M(U^j))^T], with U^j the configuration after link j is drawn again from its conditional law (the heat-bath update itself). Reported for each field: the value of B1, of the span of f and h f for the best f of B1, of the span of f_i and h f_i for the eight slowest f_i of B1, and of all of B4. Vectors from one run, values from an independent run, error over replicas.
+
+*Validation.* (V6) The block of a link component and a mean is estimated a second way, with the drawn link; the two estimates of <f, h (x.M)> agree within three standard errors for each field evaluated. (V7) At beta = 1 and V = 0 the value of B1 from this program text equals that of the scan (.8434(12)) within three standard errors.
+
+**Rule, extended.** A value of one of the four spaces below 1/2 by three standard errors refutes (K_2) at that coupling; it must be repeated once with fresh random numbers.
+
+**Predictions.** (P10) For the best field at 1.0, B4 is below B1 by .01 to .04 (55 percent), by more (15 percent). (P11) B4 and the lags together refute (K_2) at 1.0 (35 percent, as P9).

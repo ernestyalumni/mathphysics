@@ -13,6 +13,11 @@
 //   hyper_gap scan <beta> <sweeps> <replicas>                      families S1 to S3 of the registration, basis B1
 //   hyper_gap anneal <beta> <start: file or random> <seed> <moves> <sweeps> <out file>     S4, basis B1
 //   hyper_gap final <beta> <field file> <sweeps> <replicas> <seed>                         S5, basis B2
+//   hyper_gap table <beta> <sweeps> <replicas> <field files...>                            S7 (addendum 1), basis B1
+//   hyper_gap local <beta> <field file> <sweeps> <replicas> <out file>                     S8 (addendum 1), basis B1
+//   hyper_gap lag <beta> <field file or zero> <train sweeps> <unit times> <replicas> <seed>   L (addendum 1)
+//   hyper_gap lagcheck                                                                     V4, V5 (addendum 1)
+//   hyper_gap means <beta> <field file or zero> <sweeps> <replicas> <seed>                 basis B4 (addendum 2)
 // A field file has 32 lines of four numbers, links in the order: direction 0..3, then sites 0..15 with bit mu clear.
 //
 // Build: rustc -O hyper_gap.rs -o hyper_gap      (four threads at most; run with nice -n 19)
@@ -771,6 +776,503 @@ fn final_eval(beta: f64, file: &str, sweeps: usize, nrep: usize, seed: u64) {
     println!("    basis B2: train min {:.4}, test R {:.4} +- {:.4}   (R + 3 sigma = {:.4}; refutes (K_2) if below .5)", l2, m2, e2, m2 + 3.0 * e2);
 }
 
+// ---------------------------------------------------------------- addendum 1: table, local search, time lags
+
+fn table(beta: f64, sweeps: usize, nrep: usize, files: &[String]) {
+    let cx = Complex::hypercube();
+    println!("table at beta = {beta}, basis B1, {sweeps} sweeps per run, {nrep} replicas (train and test runs each)");
+    println!("{:<60} {:>10} {:>10} {:>8}", "field file", "train min", "test R", "+-");
+    for (i, f) in files.iter().enumerate() {
+        let v = read_field(f);
+        assert!(v.len() == cx.nl);
+        let (lam, mt, se) = replicas(&cx, &v, beta, false, sweeps, nrep, 90000 + 131 * i as u64);
+        let name = f.rsplit('/').next().unwrap();
+        println!("{:<60} {:>10.4} {:>10.4} {:>8.4}", name, lam, mt, se);
+    }
+}
+
+fn local(beta: f64, file: &str, sweeps: usize, nrep: usize, out: &str) {
+    let cx = Complex::hypercube();
+    let mut v = read_field(file);
+    let mut seed = 31337u64;
+    let mut eval = |v: &[Q]| {
+        seed += 7919;
+        let (_, m, e) = replicas(&cx, v, beta, false, sweeps, nrep, seed);
+        (m, e)
+    };
+    let (mut cur, mut ecur) = eval(&v);
+    println!("local search at beta = {beta} from {file}: start {:.4} +- {:.4}; {sweeps} sweeps, {nrep} replicas", cur, ecur);
+    let th = std::f64::consts::PI / 6.0;
+    for pass in 0..2 {
+        let mut accepted = 0;
+        for l in 0..cx.nl {
+            for trial in 0..7 {
+                let mut w = v.clone();
+                if trial == 0 {
+                    w[l] = scaled(w[l], 0.8);
+                } else {
+                    let a = (trial - 1) / 2;
+                    let sg = if trial % 2 == 1 { 1.0 } else { -1.0 };
+                    let mut r = [th.cos(), 0.0, 0.0, 0.0];
+                    r[1 + a] = sg * th.sin();
+                    w[l] = qmul(&w[l], &r);
+                }
+                let (val, e) = eval(&w);
+                if val - cur < -2.0 * (e * e + ecur * ecur).sqrt() {
+                    println!("  pass {pass} link {l} trial {trial}: {:.4} -> {:.4} +- {:.4}, accepted", cur, val, e);
+                    v = w;
+                    cur = val;
+                    ecur = e;
+                    accepted += 1;
+                }
+            }
+        }
+        println!("pass {pass}: {accepted} changes accepted, value {:.4} +- {:.4}", cur, ecur);
+    }
+    write_field(out, &v, &format!("local search at beta {beta} from {file}, last accepted value {:.4}", cur));
+    println!("field written to {out}");
+}
+
+/// Draw link l from its conditional law.
+fn heat_bath_link(cx: &Complex, u: &mut [Q], v: &[Q], beta: f64, l: usize, rng: &mut Rng) {
+    let k = cx.field(u, v, beta, l);
+    let kappa = dot(&k, &k).sqrt();
+    if kappa < 1e-12 {
+        u[l] = rng.haar();
+        return;
+    }
+    let c = [k[0] / kappa, k[1] / kappa, k[2] / kappa, k[3] / kappa];
+    let s = rng.tilt(kappa);
+    let n = rng.dir3();
+    let t = (1.0 - s * s).max(0.0).sqrt();
+    let mut x = qmul(&[s, t * n[0], t * n[1], t * n[2]], &c);
+    let z = dot(&x, &x).sqrt();
+    for e in x.iter_mut() {
+        *e /= z;
+    }
+    u[l] = x;
+}
+
+const NLAG: usize = 6;
+
+/// One replica of the lag measurement. Returns (closed-form quotient of the train vector on an independent run,
+/// 32 (1 - C(1)/C(0)) from single steps, G_0 .. G_4).
+fn lag_replica(cx: &Complex, v: &[Q], beta: f64, train_sweeps: usize, units: usize, seed: u64) -> Vec<f64> {
+    let nlinks = cx.nl as f64;
+    let train = run_chain(cx, v, beta, false, train_sweeps, seed.wrapping_mul(3).wrapping_add(1));
+    let nb = train.nb;
+    let (a1, c1) = train.matrices();
+    let (_, x) = geneig_min(&a1, &c1, nb);
+    let test = run_chain(cx, v, beta, false, train_sweeps, seed.wrapping_mul(3).wrapping_add(2));
+    let (a2, c2) = test.matrices();
+    let closed = quotient(&a2, &c2, &x, nb);
+    // time series with random choice of the link
+    let mut rng = Rng::new(seed.wrapping_mul(3).wrapping_add(3));
+    let mut u: Vec<Q> = (0..cx.nl).map(|_| rng.haar()).collect();
+    for _ in 0..500 {
+        cx.heat_bath_sweep(&mut u, v, beta, &mut rng);
+    }
+    let fval = |u: &[Q]| -> f64 { (0..cx.nl).map(|l| (0..4).map(|i| x[4 * l + i] * u[l][i]).sum::<f64>()).sum() };
+    let mut f = fval(&u);
+    let mut series = Vec::with_capacity(units);
+    let (mut s_f, mut s_ff, mut s_fg, mut ns) = (0.0, 0.0, 0.0, 0.0);
+    for t in 0..units {
+        for _ in 0..cx.nl {
+            let l = (rng.next() % cx.nl as u64) as usize;
+            let old = u[l];
+            heat_bath_link(cx, &mut u, v, beta, l, &mut rng);
+            let mut g = f;
+            for i in 0..4 {
+                g += x[4 * l + i] * (u[l][i] - old[i]);
+            }
+            s_f += 0.5 * (f + g);
+            s_ff += 0.5 * (f * f + g * g);
+            s_fg += f * g;
+            ns += 1.0;
+            f = g;
+        }
+        if t % 4096 == 0 {
+            f = fval(&u); // remove accumulated rounding
+        }
+        series.push(f);
+    }
+    let mean1 = s_f / ns;
+    let c0 = s_ff / ns - mean1 * mean1;
+    let c1s = s_fg / ns - mean1 * mean1;
+    let mut out = vec![closed, nlinks * (1.0 - c1s / c0)];
+    let n = series.len();
+    let mean = series.iter().sum::<f64>() / n as f64;
+    let cov: Vec<f64> = (0..NLAG).map(|tau| (0..n - tau).map(|t| (series[t] - mean) * (series[t + tau] - mean)).sum::<f64>() / (n - tau) as f64).collect();
+    for tau in 0..NLAG - 1 {
+        let r = cov[tau + 1] / cov[tau];
+        out.push(if r > 0.0 { nlinks * (1.0 - r.powf(1.0 / nlinks)) } else { f64::NAN });
+    }
+    out
+}
+
+fn lag_stats(cx: &Complex, v: &[Q], beta: f64, train_sweeps: usize, units: usize, nrep: usize, seed: u64) -> Vec<(f64, f64)> {
+    let mut rows: Vec<Vec<f64>> = Vec::new();
+    let mut r = 0;
+    while r < nrep {
+        let hs: Vec<_> = (r..(r + 4).min(nrep))
+            .map(|i| {
+                let (cx, v) = (cx.clone(), v.to_vec());
+                thread::spawn(move || lag_replica(&cx, &v, beta, train_sweeps, units, seed.wrapping_add(7001 * i as u64 + 5)))
+            })
+            .collect();
+        for h in hs {
+            rows.push(h.join().unwrap());
+        }
+        r += 4;
+    }
+    let n = rows.len() as f64;
+    (0..rows[0].len())
+        .map(|k| {
+            let m = rows.iter().map(|x| x[k]).sum::<f64>() / n;
+            (m, (rows.iter().map(|x| (x[k] - m).powi(2)).sum::<f64>() / (n - 1.0) / n).sqrt())
+        })
+        .collect()
+}
+
+fn lag(beta: f64, file: &str, train_sweeps: usize, units: usize, nrep: usize, seed: u64) {
+    let cx = Complex::hypercube();
+    let v = if file == "zero" { vec![[0.0; 4]; cx.nl] } else { read_field(file) };
+    let st = lag_stats(&cx, &v, beta, train_sweeps, units, nrep, seed);
+    println!("lag: {file} at beta = {beta}; vector from {train_sweeps} sweeps, {units} unit times per replica, {nrep} replicas, seed {seed}");
+    println!("    closed-form quotient of the vector          {:.4} +- {:.4}", st[0].0, st[0].1);
+    println!("    32 (1 - C(1)/C(0)) from single steps        {:.4} +- {:.4}", st[1].0, st[1].1);
+    for tau in 0..NLAG - 1 {
+        let (m, e) = st[2 + tau];
+        println!("    G_{tau} = {:.4} +- {:.4}    (G + 3 sigma = {:.4})", m, e, m + 3.0 * e);
+    }
+}
+
+fn lagcheck() {
+    let cx = Complex::hypercube();
+    let v0 = vec![[0.0; 4]; cx.nl];
+    let st = lag_stats(&cx, &v0, 0.0, 20000, 400000, 8, 11);
+    println!("V4. beta = 0, V = 0: closed form {:.4} +- {:.4}, single steps {:.4} +- {:.4}", st[0].0, st[0].1, st[1].0, st[1].1);
+    let mut ok = true;
+    for tau in 0..NLAG - 1 {
+        let (m, e) = st[2 + tau];
+        let pass = ((m - 1.0) / e).abs() <= 3.0;
+        ok &= pass;
+        println!("    G_{tau} = {:.4} +- {:.4} (exact 1): {}", m, e, if pass { "PASS" } else { "FAIL" });
+    }
+    println!("V4: {}", if ok { "PASS" } else { "FAIL" });
+    // V5: three fields of the scan at beta = 1
+    let aligned = vec![scaled(ONE, 2.0); cx.nl];
+    let one: Vec<bool> = (0..cx.plaq.len()).map(|p| p / 4 == 0).collect();
+    let s = signs_with_flux(&cx, &one).unwrap();
+    let signs: Vec<Q> = s.iter().map(|x| scaled(ONE, 3.0 * x)).collect();
+    let mut rng = Rng::new(99);
+    let random: Vec<Q> = (0..cx.nl).map(|_| scaled(rng.haar(), 3.0)).collect();
+    for (name, v) in [("aligned v = 2", aligned), ("signs, one orientation, v = 3", signs), ("random directions, |V| = 3", random)] {
+        let st = lag_stats(&cx, &v, 1.0, 50000, 400000, 8, 23);
+        let z = (st[0].0 - st[1].0) / (st[0].1 * st[0].1 + st[1].1 * st[1].1).sqrt();
+        println!("V5. {name}, beta = 1: closed form {:.4} +- {:.4}, single steps {:.4} +- {:.4}, difference {:+.2} standard errors: {}", st[0].0, st[0].1, st[1].0, st[1].1, z, if z.abs() <= 3.0 { "PASS" } else { "FAIL" });
+        print!("    ");
+        for tau in 0..NLAG - 1 {
+            print!("G_{tau} = {:.4}({:.0})  ", st[2 + tau].0, 1e4 * st[2 + tau].1);
+        }
+        println!();
+    }
+}
+
+// ---------------------------------------------------------------- addendum 2: basis B4 (links and their conditional means)
+
+/// Conditional mean of link l given the others: A(|K|) K/|K|.
+fn cond_mean(cx: &Complex, u: &[Q], v: &[Q], beta: f64, l: usize) -> Q {
+    let k = cx.field(u, v, beta, l);
+    let kappa = dot(&k, &k).sqrt();
+    if kappa < 1e-12 {
+        return [0.0; 4];
+    }
+    let (a, _, _) = moments(kappa);
+    scaled(k, a / kappa)
+}
+
+/// Sums for basis B4: phi = (U, M), 8 nl functions. a_um_rs is a second estimate of the block <U, h M> by drawing
+/// the link again, kept as a check of the estimator used for the block <M, h M>.
+struct Acc4 {
+    nb: usize,
+    n: f64,
+    s1: Vec<f64>,
+    s2: Vec<f64>,
+    a: Vec<f64>,
+    a_um_rs: Vec<f64>,
+}
+
+fn run_chain4(cx: &Complex, v: &[Q], beta: f64, sweeps: usize, seed: u64) -> Acc4 {
+    let nl = cx.nl;
+    let nh = 4 * nl;
+    let nb = 8 * nl;
+    let nbrs: Vec<Vec<usize>> = (0..nl)
+        .map(|j| {
+            let mut w: Vec<usize> = Vec::new();
+            for &(p, _) in &cx.inc[j] {
+                for &(l, _) in &cx.plaq[p] {
+                    if l != j && !w.contains(&l) {
+                        w.push(l);
+                    }
+                }
+            }
+            w
+        })
+        .collect();
+    let mut rng = Rng::new(seed);
+    let mut u: Vec<Q> = (0..nl).map(|_| rng.haar()).collect();
+    for _ in 0..300 {
+        cx.heat_bath_sweep(&mut u, v, beta, &mut rng);
+    }
+    let mut acc = Acc4 { nb, n: 0.0, s1: vec![0.0; nb], s2: vec![0.0; nb * nb], a: vec![0.0; nb * nb], a_um_rs: vec![0.0; nh * nh] };
+    let mut phi = vec![0.0; nb];
+    let mut dm: Vec<Q> = Vec::with_capacity(16);
+    for _ in 0..sweeps {
+        for j in 0..nl {
+            dm.clear();
+            for &l in &nbrs[j] {
+                dm.push(cond_mean(cx, &u, v, beta, l));
+            }
+            let old = u[j];
+            heat_bath_link(cx, &mut u, v, beta, j, &mut rng);
+            for (i, &l) in nbrs[j].iter().enumerate() {
+                let m = cond_mean(cx, &u, v, beta, l);
+                for c in 0..4 {
+                    dm[i][c] = m[c] - dm[i][c];
+                }
+            }
+            for (i1, &l1) in nbrs[j].iter().enumerate() {
+                for c1 in 0..4 {
+                    let x = 0.5 * dm[i1][c1];
+                    let row = (nh + 4 * l1 + c1) * nb + nh;
+                    for (i2, &l2) in nbrs[j].iter().enumerate() {
+                        for c2 in 0..4 {
+                            acc.a[row + 4 * l2 + c2] += x * dm[i2][c2];
+                        }
+                    }
+                }
+            }
+            for c1 in 0..4 {
+                let x = 0.5 * (u[j][c1] - old[c1]);
+                for (i2, &l2) in nbrs[j].iter().enumerate() {
+                    for c2 in 0..4 {
+                        acc.a_um_rs[(4 * j + c1) * nh + 4 * l2 + c2] += x * dm[i2][c2];
+                    }
+                }
+            }
+        }
+        // equal-time part
+        for l in 0..nl {
+            let k = cx.field(&u, v, beta, l);
+            let kappa = dot(&k, &k).sqrt();
+            let (a, mpar, mperp) = moments(kappa);
+            let c = if kappa > 1e-12 { [k[0] / kappa, k[1] / kappa, k[2] / kappa, k[3] / kappa] } else { ONE };
+            for i in 0..4 {
+                phi[4 * l + i] = u[l][i];
+                phi[nh + 4 * l + i] = if kappa > 1e-12 { a * c[i] } else { 0.0 };
+                for j in 0..4 {
+                    acc.a[(4 * l + i) * nb + 4 * l + j] += (mpar - mperp) * c[i] * c[j] + if i == j { mperp } else { 0.0 };
+                }
+            }
+        }
+        acc.n += 1.0;
+        for i in 0..nb {
+            acc.s1[i] += phi[i];
+            let pi = phi[i];
+            let row = &mut acc.s2[i * nb..(i + 1) * nb];
+            for j in i..nb {
+                row[j] += pi * phi[j];
+            }
+        }
+        for i in 0..nh {
+            let d = phi[i] - phi[nh + i];
+            let row = &mut acc.a[i * nb + nh..(i + 1) * nb];
+            for j in 0..nh {
+                row[j] += d * phi[nh + j];
+            }
+        }
+    }
+    acc
+}
+
+impl Acc4 {
+    /// (numerator matrix, covariance matrix), both symmetric, nb x nb.
+    fn matrices(&self) -> (Vec<f64>, Vec<f64>) {
+        let nb = self.nb;
+        let nh = nb / 2;
+        let mut c = vec![0.0; nb * nb];
+        let mut a = vec![0.0; nb * nb];
+        for i in 0..nb {
+            for j in 0..nb {
+                let (lo, hi) = if i <= j { (i, j) } else { (j, i) };
+                c[i * nb + j] = self.s2[lo * nb + hi] / self.n - self.s1[i] * self.s1[j] / (self.n * self.n);
+            }
+        }
+        for i in 0..nh {
+            for j in 0..nh {
+                a[i * nb + j] = self.a[i * nb + j] / self.n; // block U U: closed form, symmetric
+                let um = self.a[i * nb + nh + j] / self.n; // block U M
+                a[i * nb + nh + j] = um;
+                a[(nh + j) * nb + i] = um;
+                a[(nh + i) * nb + nh + j] = 0.5 * (self.a[(nh + i) * nb + nh + j] + self.a[(nh + j) * nb + nh + i]) / self.n;
+            }
+        }
+        (a, c)
+    }
+}
+
+/// Restriction of an nb x nb matrix to the span of the rows of t (k x nb).
+fn restrict(m: &[f64], nb: usize, t: &[Vec<f64>]) -> Vec<f64> {
+    let k = t.len();
+    let mt: Vec<Vec<f64>> = t.iter().map(|row| (0..nb).map(|i| (0..nb).map(|j| m[i * nb + j] * row[j]).sum()).collect()).collect();
+    let mut out = vec![0.0; k * k];
+    for a in 0..k {
+        for b in 0..k {
+            out[a * k + b] = (0..nb).map(|i| t[a][i] * mt[b][i]).sum();
+        }
+    }
+    out
+}
+
+/// The kk slowest vectors of the pencil (a, c), by repeated deflation is avoided: all eigenvectors from one solve.
+fn geneig_lowest(a: &[f64], c: &[f64], n: usize, kk: usize) -> Vec<Vec<f64>> {
+    let l = cholesky(c, n);
+    let mut y = vec![0.0; n * n];
+    for col in 0..n {
+        for i in 0..n {
+            let mut s = a[i * n + col];
+            for k in 0..i {
+                s -= l[i * n + k] * y[k * n + col];
+            }
+            y[i * n + col] = s / l[i * n + i];
+        }
+    }
+    let mut m = vec![0.0; n * n];
+    for row in 0..n {
+        for j in 0..n {
+            let mut s = y[row * n + j];
+            for k in 0..j {
+                s -= m[row * n + k] * l[j * n + k];
+            }
+            m[row * n + j] = s / l[j * n + j];
+        }
+    }
+    for i in 0..n {
+        for j in (i + 1)..n {
+            let s = 0.5 * (m[i * n + j] + m[j * n + i]);
+            m[i * n + j] = s;
+            m[j * n + i] = s;
+        }
+    }
+    let v = jacobi(&mut m, n);
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_by(|&p, &q| m[p * n + p].partial_cmp(&m[q * n + q]).unwrap());
+    order[..kk]
+        .iter()
+        .map(|&b| {
+            let w: Vec<f64> = (0..n).map(|k| v[k * n + b]).collect();
+            let mut x = vec![0.0; n];
+            for i in (0..n).rev() {
+                let mut s = w[i];
+                for k in (i + 1)..n {
+                    s -= l[k * n + i] * x[k];
+                }
+                x[i] = s / l[i * n + i];
+            }
+            x
+        })
+        .collect()
+}
+
+/// One replica: test quotients of train vectors for (B1; span{f, hf}; span of f_i, h f_i for the 8 slowest f_i; all of B4),
+/// then the two estimates of <f, h (x.M)> for the check.
+fn means_replica(cx: &Complex, v: &[Q], beta: f64, sweeps: usize, seed: u64) -> Vec<f64> {
+    let train = run_chain4(cx, v, beta, sweeps, seed.wrapping_mul(5).wrapping_add(1));
+    let test = run_chain4(cx, v, beta, sweeps, seed.wrapping_mul(5).wrapping_add(2));
+    let nb = train.nb;
+    let nh = nb / 2;
+    let (a1, c1) = train.matrices();
+    let (a2, c2) = test.matrices();
+    let sub = |m: &[f64]| -> Vec<f64> { (0..nh * nh).map(|k| m[(k / nh) * nb + k % nh]).collect() };
+    let (a1u, c1u) = (sub(&a1), sub(&c1));
+    let slow = geneig_lowest(&a1u, &c1u, nh, 8);
+    let embed = |x: &[f64], with_m: bool| -> Vec<f64> {
+        let mut r = vec![0.0; nb];
+        for i in 0..nh {
+            r[i] = x[i];
+            if with_m {
+                r[nh + i] = -x[i];
+            }
+        }
+        r
+    };
+    let mut out = Vec::new();
+    // B1
+    out.push(quotient(&a2, &c2, &embed(&slow[0], false), nb));
+    // Krylov spaces
+    for kk in [1usize, 8] {
+        let mut t: Vec<Vec<f64>> = Vec::new();
+        for x in &slow[..kk] {
+            t.push(embed(x, false));
+            t.push(embed(x, true));
+        }
+        let (ar, cr) = (restrict(&a1, nb, &t), restrict(&c1, nb, &t));
+        let (_, y) = geneig_min(&ar, &cr, 2 * kk);
+        let full: Vec<f64> = (0..nb).map(|i| (0..2 * kk).map(|a| y[a] * t[a][i]).sum()).collect();
+        out.push(quotient(&a2, &c2, &full, nb));
+    }
+    // all of B4
+    let (_, x4) = geneig_min(&a1, &c1, nb);
+    out.push(quotient(&a2, &c2, &x4, nb));
+    // check of the estimator with a drawn link: <f, h (x.M)> in two ways on the test run
+    let x = &slow[0];
+    let (mut direct, mut redrawn) = (0.0, 0.0);
+    for i in 0..nh {
+        for j in 0..nh {
+            direct += x[i] * a2[i * nb + nh + j] * x[j];
+            redrawn += x[i] * 0.5 * (test.a_um_rs[i * nh + j] + test.a_um_rs[j * nh + i]) / test.n * x[j];
+        }
+    }
+    let norm: f64 = (0..nh).map(|i| (0..nh).map(|j| x[i] * c2[i * nb + j] * x[j]).sum::<f64>()).sum();
+    out.push(direct / norm);
+    out.push(redrawn / norm);
+    out.push((direct - redrawn) / norm);
+    out
+}
+
+fn means(beta: f64, file: &str, sweeps: usize, nrep: usize, seed: u64) {
+    let cx = Complex::hypercube();
+    let v = if file == "zero" { vec![[0.0; 4]; cx.nl] } else { read_field(file) };
+    let mut rows: Vec<Vec<f64>> = Vec::new();
+    let mut r = 0;
+    while r < nrep {
+        let hs: Vec<_> = (r..(r + 4).min(nrep))
+            .map(|i| {
+                let (cx, v) = (cx.clone(), v.clone());
+                thread::spawn(move || means_replica(&cx, &v, beta, sweeps, seed.wrapping_add(9001 * i as u64 + 3)))
+            })
+            .collect();
+        for h in hs {
+            rows.push(h.join().unwrap());
+        }
+        r += 4;
+    }
+    let n = rows.len() as f64;
+    let st: Vec<(f64, f64)> = (0..rows[0].len())
+        .map(|k| {
+            let m = rows.iter().map(|x| x[k]).sum::<f64>() / n;
+            (m, (rows.iter().map(|x| (x[k] - m).powi(2)).sum::<f64>() / (n - 1.0) / n).sqrt())
+        })
+        .collect();
+    println!("means: {file} at beta = {beta}; {sweeps} sweeps per run, {nrep} replicas, seed {seed}; vectors from one run, values from another");
+    let names = ["B1 (link components)", "span of f and h f, f the best of B1", "span of f_i and h f_i, 8 slowest of B1", "B4 (link components and conditional means)"];
+    for k in 0..4 {
+        println!("    {:<46} {:.4} +- {:.4}    (value + 3 sigma = {:.4})", names[k], st[k].0, st[k].1, st[k].0 + 3.0 * st[k].1);
+    }
+    println!("    check <f, h (x.M)>/<f,f>: direct {:.5} +- {:.5}, with a drawn link {:.5} +- {:.5}, difference {:+.5} +- {:.5}", st[4].0, st[4].1, st[5].0, st[5].1, st[6].0, st[6].1);
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let p = |i: usize| a[i].parse::<f64>().unwrap();
@@ -780,6 +1282,11 @@ fn main() {
         Some("scan") => scan(p(2), n(3), n(4)),
         Some("anneal") => anneal(p(2), &a[3], n(4) as u64, n(5), n(6), &a[7]),
         Some("final") => final_eval(p(2), &a[3], n(4), n(5), n(6) as u64),
+        Some("table") => table(p(2), n(3), n(4), &a[5..]),
+        Some("local") => local(p(2), &a[3], n(4), n(5), &a[6]),
+        Some("lag") => lag(p(2), &a[3], n(4), n(5), n(6), n(7) as u64),
+        Some("lagcheck") => lagcheck(),
+        Some("means") => means(p(2), &a[3], n(4), n(5), n(6) as u64),
         _ => println!("usage: validate | scan <beta> <sweeps> <replicas> | anneal <beta> <file or random> <seed> <moves> <sweeps> <out> | final <beta> <file> <sweeps> <replicas> <seed>"),
     }
 }
