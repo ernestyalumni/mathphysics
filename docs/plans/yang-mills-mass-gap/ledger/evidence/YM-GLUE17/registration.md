@@ -51,3 +51,13 @@ I have no strong expectation. For a linear system, block and single-site relaxat
 ## Limits
 
 Four threads, lowest priority, batches of at most fifteen minutes. A timing trial that prints no slope is allowed before the runs. No rule changes after the first run; added runs get an addendum before they start.
+
+## Addendum 1 (08:17 UTC, after X0 and X1 were read and before X2, X3)
+
+**X0.** The committed output of run 8 of YM-GLUE16 was made with one thread; the random streams depend on the number of threads. With one thread the block program reproduces it digit for digit (`X0_one_thread.txt`). With four threads it equals a fresh run of the unchanged `one_step.rs` with four threads digit for digit (`X0_four_threads.txt`, `X0_one_step_four_threads.txt`). My prediction 1 was made for four threads and failed as stated; the program is validated.
+
+**X1** (B = 2, beta = 2.0, two tilings, per round): growth .114(4), .228(5), .384(7), .499(8) for n = 1, 2, 4, 8 (single histories). The rates at n = 4 and 8 differ by ten standard errors, so by the registered rule n = 16 is added and X2, X3 use n = 16. Prediction 2 failed.
+
+**Changes before X2 and X3.** (a) n = 16. (b) T = 16 rounds instead of 30, slope on rounds 8 to 16: at n = 8 the difference had grown by a factor 10^8 after 30 rounds, so a shorter run measures the same slope. (c) At the request of `claude-mac-b`: X2 also at beta = 11949/5000 with B = 2, where three directions already contract for single links (+.060(6) in YM-GLUE16). (d) X4 (volume) is dropped if no run of X2 contracts.
+
+**Prediction after X1.** X2 with B = 2 expands at 1.8, 2.0 and 2.2 (90 percent). B = 2 at 2.3898: contracts (55 percent). B = 4: expands at 2.0 (70 percent).
