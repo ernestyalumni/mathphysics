@@ -102,3 +102,11 @@ Written after runs 9 to 11. The O(4) model on L^2 is asymptotically free and has
 Written after run 12. Contracting by the rule at beta = 1.0, 1.4, 1.8, 2.0; undecided at 2.2. The product k xi^2 is .47, .52, .50 for the first three and then falls to .20 and -.05, so the prediction of a constant value fails for beta >= 2.0. The correlation length had no error; it is now estimated from the four chains.
 (13) beta = 2.2 repeated with three new seeds and pooled with run 12, as the rule asks; beta = 2.0 with one new seed and 64 histories; (14) beta = 2.4, L = 192, T = 2000, at least 16 histories.
 **Prediction.** k xi^2 below .2 at 2.2 and 2.4. Expanding at 2.4: confidence 50 percent.
+
+## Sixth registration: how many sweeps at strong coupling, for the worst of five starts?
+
+Written after run 14. Purpose: to judge whether a certified gap beyond beta = .62 can come from R_T < 1 with this coupling (route 2 of YM-SYN2). The box of Theorem 1 of YM-GLUE4 has side 4rT + 8 with r = 8.
+(15) L = 6, T = 16, beta = .4, .6, .8, 1.0; starts: thermal, cold, Haar random, random signs, thermal with a flat center sheet; 64 histories with 4 fields each.
+**Quantity.** T_1(beta) = the first T for which A(T) plus three standard errors is below one for all five starts. The five starts are examples, so T_1 is a lower estimate of the T that a proof needs.
+**Rule.** "Out of reach for a direct certificate" if T_1 >= 2 at beta = .8, since the box then has a side of at least 72.
+**Prediction.** T_1 = 3, 5, 8, 14 at the four couplings.
