@@ -1,0 +1,32 @@
+modules with imports read: 37657
+closure of YM.MergeProof.North.Bardo: 5256
+closure of YM.MergeProof.Noel: 5284 (28 beyond Bardo)
+closure of Comparators.Existence.Solution: 9997 (4741 beyond Bardo)
+
+content                                       module                                             Bardo  Noel   existence
+uniform bound on insertions (Wcmain)          YM.Extraction.Center                               yes    yes    yes      
+proof of Wcmain (centered)                    YM.Extra.MULTISOURCE_BOUNDS.Application            yes    yes    yes      
+chessboard norm (rootTest)                    YM.Cells.Tiling                                    yes    yes    yes      
+chessboard theorem (tiles)                    YM.Cells.Chess                                     yes    yes    yes      
+tiling centered at a site                     YM.Cells.Packing                                   yes    yes    yes      
+order of the limits (late, upper)             YM.Extraction.Orders                               yes    yes    yes      
+lattice moments of tokens (numeric)           YM.Extraction.LatticeFamily                        yes    yes    yes      
+weak comparison (CompleteWeak, sponsored)     YM.MergeProof.East.Gran                            yes    yes    yes      
+Granular, realizes_stations                   YM.Next.UV_STRESS.Granular                         yes    yes    yes      
+Balances                                      YM.Next.UV_STRESS.Glide                            yes    yes    yes      
+Wheel, inspection, Spots                      YM.Next.UV_STRESS.Fringe                           yes    yes    yes      
+Station, Admissible, Stations                 YM.Next.UV_STRESS.Station                          yes    yes    yes      
+free table (standard)                         YM.Cells.Corrected                                 yes    yes    yes      
+transfer of a token (TransferData.Based)      YM.Source.Insertion                                yes    yes    yes      
+family, tokens, Makes                         YM.Source.Construction                             yes    yes    yes      
+Chateau.reception                             YM.MergeProof.Almandine                            yes    yes    yes      
+Velour                                        YM.MergeProof.North.Bonus                          yes    yes    yes      
+himalayas                                     YM.MergeProof.North.Bardo                          yes    yes    yes      
+noel                                          YM.MergeProof.Noel                                 no     yes    yes      
+first extension (short-distance jets)         YM.Pert.FirstTarget                                no     no     yes      
+Maxwell limit of the public statement         YangMills.WilsonProof.SampledCoordinates           no     no     yes      
+unpatched file with a changed statement       YM.MS.Color.Only                                   no     no     no       
+unpatched file with a changed statement       YM.MS.Color.Triple                                 no     no     no       
+unpatched file with a changed statement       YM.RegulatorIR.Pupil.Earned                        no     no     no       
+unpatched file with a changed statement       YM.RG08.Rudder.Loop.Console                        no     no     yes      
+unpatched file with a changed statement       YM.MSbar.Chord.Beds                                no     no     no       
