@@ -6,8 +6,7 @@ import Ratios
 there is a coupling `β₁` such that every selected history of `sheetGroup` with these constants, with `b ≥ β₁` and with
 such a period satisfies the estimates `Coarse` on its coarsest lattice, for every depth `N`.
 
-This file contains only the definition, so that the proof (Section 6 of the text) and the assembly (`Main.lean`) can both
-import it.
+This file contains only the definition.  The proof (Section 6 of the text) and the assembly (`Main.lean`) both use it.
 -/
 set_option autoImplicit false
 noncomputable section

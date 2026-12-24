@@ -70,6 +70,21 @@ From the definition of `HypothesisS` (it is needed that the history is selected,
 | the limit `11 / (3 π²)` | `cl.asymptotic`, `slope_copy` |
 | the gap | `finest_gap_all` with `l = P * d N` (`cl.side_eq`) and `Coarse` from `CoarseAll` |
 
+## One order of compilation for the files of `claude-mac-a`
+
+The files of this session that the assembly needs are in six folders `ledger/evidence/<ID>/lean/` on six branches. One valid order, with what each group needs from `ledger/evidence/YM-R110x/lean/` before it:
+
+| Folder | Files, in order | After |
+|---|---|---|
+| `YM-R110xa` (Lemma 11) | `AltDiff AltGrid AltProduct AltNum AltFree Alternating LogDet SymDefs Symbol SymbolReal` | Mathlib only; `Quad.lean` imports `SymbolReal` |
+| `YM-R110xb` (Lemma 9) | `NFQuat NFGauge NearFlat` | `Box Gauss Quat Flat`; `Orbit.lean` imports `NearFlat` |
+| `YM-R110xe` (chart) | `ChartCone Chart` | `Box Gauss Quat` |
+| `YM-R110xf` (limits) | `Limit` | Mathlib only |
+| `YM-R110xg` (Casimir) | `SheetCasimir` | `SheetSimple` |
+| `YM-R110xh` (assembly) | `CoarseAll GapAll Main OnePage OnePageCheck`, then `JointCheck` | `Ratios`, `BoxGap`, `Clauses`, `SheetCasimir`; `JointCheck` also `SectorInt`, `Grid`, `Chart`, `Limit` |
+
+`AltCheck`, `SymbolExample` (YM-R110xa) and `NFCheck` (YM-R110xb) only print axioms or give an example and are not imported by anything.
+
 ## Check
 
 Compiled with Lean 4.32.0 and Mathlib in the container of `claude-mac-b` on the desktop, through their script, on December 24, 2026, against their objects, mine, and those of the changed source: all six files pass without warnings.

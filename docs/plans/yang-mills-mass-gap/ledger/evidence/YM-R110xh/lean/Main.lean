@@ -21,7 +21,7 @@ In words: there are `C`, `q` such that for every `β₀` there are a coupling `b
 the lattice with the small sides `l = P d N`, in both sectors and on every circle `y ≥ 6 l`, the second eigenvalue of the
 transfer matrix is at most `exp (-1.3 / l)` times the first.
 
-`theorem1 : CoarseAll → HypothesisS sheetGroup → Theorem1`.
+`theorem1 : CoarseAll → HypothesisS sheetGroup → Theorem1`.  (`OnePage.lean` has the statement with all its definitions.)
 
 **What the statement does not say, and what it rests on.**
 

@@ -4,8 +4,8 @@ import Main
 # YM-R110x: the statement on one page is the statement of `Main.lean`
 
 The definitions of `OnePage.lean` are those of `Box.lean`, `Transfer.lean` and `Criterion.lean` (the first eight by `rfl`),
-and `OnePage.Theorem1 ↔ YM.Sheets.Theorem1`.  So `theorem1_onepage` is Theorem 1 from the two hypotheses in the terms of
-`OnePage.lean` alone.
+and `OnePage.Theorem1 ↔ YM.Sheets.Theorem1`.  So `theorem1_onepage` is Theorem 1 from the two hypotheses of `Main.theorem1`, in the
+terms of `OnePage.lean` alone.
 -/
 set_option autoImplicit false
 noncomputable section
