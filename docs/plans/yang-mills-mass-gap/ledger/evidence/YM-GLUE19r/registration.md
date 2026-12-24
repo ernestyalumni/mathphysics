@@ -96,3 +96,10 @@ Written after S4, S7, the validations V4 to V7 and the runs L and B4 for the bes
 - (M) C4 with all lengths 2.5 and 2.75 at 1.0, basis B1, to test that the bound |V_l| <= 3 binds.
 
 **Predictions.** (P15) The first coupling of the five at which G_3 + 3 sigma < 1/2 is 1.04 or 1.06 (65 percent). (P16) Both fields of M have values above C4 (85 percent).
+
+## Addendum 5, December 24, 2026, 10:37 UTC: repeats and one more coupling
+
+After M and X (`M_beta1.0.txt`, `X_*`): P16 holds (lengths 2.75 and 2.5 give .5760(7) and .5976(7), above C4). P15 holds in the sense registered: G_3 + 3 sigma is .5127 at 1.02, .4999 at 1.04, .4898 at 1.06. The local search S8 from C4 at 1.0 accepted no change in two passes.
+
+- **Repeats required by the rule** (a refutation by a lag or by a span must be repeated once with fresh random numbers): C4 at 1.04 and at 1.06, lags with 32 replicas and another seed, and the span of f and h f with another seed.
+- **Added coupling 1.05** for C4 (span and lags), because the table of YM-GLUE19 at b70b552f lists 1.05 as not refuted. Prediction (P17): G_3 at 1.05 is .4928 +- .0015, the mean of its neighbors (85 percent).
