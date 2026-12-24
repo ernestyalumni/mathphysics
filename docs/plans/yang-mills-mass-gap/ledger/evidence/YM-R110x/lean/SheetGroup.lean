@@ -9,9 +9,10 @@ import Box
 `± |x + y⟩ ⊗ u_c |j⟩`, where `c` is the copy of the label `x + y`.  The sign is `(-1)^(th x y)`; it makes `q₁` anticommute
 with `T^6` and `q₃` with `q₄` (up to signs that depend only on the copy, and those belong to `SU(2)^Copy`).
 
-The text uses the tensor product with `ℂ² ⊗ ℂ²` instead of the (twisted) regular representation of the finite part; the
-normalized trace on the identity component is the same.  Here every element outside the identity component moves all
-labels, so its trace is zero for a trivial reason.
+The text describes the same group on `ℂ^Copy ⊗ ℂ² ⊗ (ℂ² ⊗ ℂ²)`, with `σ₃`, `σ₁` for the q's, instead of the (twisted) regular
+representation of the finite part; the relations of the generators and the normalized trace agree.  (With quaternion units
+for the q's, as in `TubeGroup.lean`, one gets a different group: there `q² = -1`, here `q² = 1`.)  Here every element
+outside the identity component moves all labels, so its trace is zero for a trivial reason.
 
 * `Phi_mul`: the product in coordinates;  `Phi_surj`, `Phi_inj`;  `comp`: the homomorphism to the components;
 * `price_Phi`: formula (3) of the text;  `sheetGroup_simple`: the hypothesis on the group in the patched source.

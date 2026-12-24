@@ -30,6 +30,8 @@ C denotes constants that do not depend on the bar, the cutoff and the period, un
 
 ### 1. The group
 
+*(Added December 24, 2026.) The Lean files about Theorem 1 of the text use `sheetGroup`. It has real matrices with square 1 in place of the quaternion units below, and it is not isomorphic to the group of this section (YM-R110xd, `groups.py`). The proofs below use only the commutators of the generators, which are the same. The text now describes `sheetGroup`.*
+
 Let i, j be quaternion units as 2 x 2 matrices (i^2 = j^2 = -1, ij = -ji), and on C^2 x C^2
 
 q_1 = i x 1, q_2 = j x 1, q_3 = 1 x i, q_4 = 1 x j.

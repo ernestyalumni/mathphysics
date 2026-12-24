@@ -1,0 +1,32 @@
+text with sigma matrices: 15 of 15 relations agree with Lean
+  S^6      text +1                                     Lean +1                                     same
+  T^12     text +1                                     Lean +1                                     same
+  q1^2     text +1                                     Lean +1                                     same
+  q3^2     text +1                                     Lean +1                                     same
+  q4^2     text +1                                     Lean +1                                     same
+  [S,T]    text +1                                     Lean +1                                     same
+  [S,q1]   text +1                                     Lean +1                                     same
+  [S,q3]   text +1                                     Lean +1                                     same
+  [S,q4]   text +1                                     Lean +1                                     same
+  [T,q1]   text -1 on the copies with c2 in [0]        Lean -1 on the copies with c2 in [0]        same
+  [T,q3]   text +1                                     Lean +1                                     same
+  [T,q4]   text +1                                     Lean +1                                     same
+  [q1,q3]  text +1                                     Lean +1                                     same
+  [q1,q4]  text +1                                     Lean +1                                     same
+  [q3,q4]  text -1                                     Lean -1                                     same
+text with quaternion matrices: 11 of 15 relations agree with Lean
+  S^6      text +1                                     Lean +1                                     same
+  T^12     text -1                                     Lean +1                                     DIFFERENT
+  q1^2     text -1                                     Lean +1                                     DIFFERENT
+  q3^2     text -1                                     Lean +1                                     DIFFERENT
+  q4^2     text -1                                     Lean +1                                     DIFFERENT
+  [S,T]    text +1                                     Lean +1                                     same
+  [S,q1]   text +1                                     Lean +1                                     same
+  [S,q3]   text +1                                     Lean +1                                     same
+  [S,q4]   text +1                                     Lean +1                                     same
+  [T,q1]   text -1 on the copies with c2 in [0]        Lean -1 on the copies with c2 in [0]        same
+  [T,q3]   text +1                                     Lean +1                                     same
+  [T,q4]   text +1                                     Lean +1                                     same
+  [q1,q3]  text +1                                     Lean +1                                     same
+  [q1,q4]  text +1                                     Lean +1                                     same
+  [q3,q4]  text -1                                     Lean -1                                     same
