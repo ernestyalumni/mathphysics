@@ -1,47 +1,73 @@
-# YM-SYN2. Routes to the gap: first lemma, stop rule, verdict
+# YM-SYN2. Routes to the gap: three ranges of couplings, first lemma, stop rule, verdict
 
-Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC). An assessment with pointers; it proves nothing. Each row follows the rule of the handoff: name the step that is true for SU(2) and false for U(1) at weak coupling in four dimensions.
+Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC). An assessment with pointers; it proves nothing. This version replaces the first draft on the branch of YM-GLUE15, which spoke of two halves that meet. They do not meet.
 
 ## Result
 
 1. **No route has its decisive step.** The four statuses are unchanged: the first seed, uniqueness across volumes and the mass gap are open, and existence is a source-claim.
-2. **What this night changed.** The simplest way to feed the averaged criterion of YM-GLUE4, a step-by-step coupling of single-link updates, fails at 2.3898: small differences grow, at about .7 string tensions per sweep (YM-GLUE14). Block criteria are not affected, but they must count what survives a whole round (YM-GLUE13). A finite criterion is stable under small changes of the action (YM-GLUE15, under review), so it can be aimed at a renormalized action instead of the Wilson action.
-3. **Recommendation.** Split the problem at one physical scale. *Infrared half:* a finite-box criterion for an explicit coarse action, with a margin that absorbs an error of the action. *Ultraviolet half:* a bound for the renormalized action at that scale in the norm of YM-GLUE15. Work on the infrared half first, because it is finite and can fail quickly.
-4. **2.3898 is an inconvenient target for a finite certificate.** There a^2 sigma is near .08. If a center sheet is lost in a block like exp(-a^2 sigma D^2) at depth D (heuristic), a loss to 1 percent needs D near 8 and cubes of side near 32. At a^2 sigma near .5 it needs D near 3.
-   An independent sign of the same size: YM-GLUE11 (part 2, in progress) measures a log cross ratio of about 2 for the uniform criterion of YM-GLUE6h at cell side 4, where at most .0738 is allowed, and an interaction per wall site that falls by a factor near 2.8 per layer. If that factor persisted, the allowed value would be reached at a cell side near 9 or 10, in boxes of three cells.
-5. **The two halves trade against each other.** The further the flow is controlled, the easier the finite criterion. In YM-GLUE14 single-link updates are enough up to beta = 1.40, where a^2 sigma is about 1.1 (leading strong-coupling term, -log(I_2/I_1) = 1.13). Between that scale and a^2 sigma near .1, blocks are needed.
+2. **There are three ranges of couplings, and the middle one is empty.**
+   - *Ultraviolet.* The November construction runs the action from tiny spacing up to a unit scale. As written it cannot hand over a coupling of order one there: its small-field condition fails for 1/g^2 between 83.8 and 896,677. So the unit-scale coupling is at least 896,677, unless a single block step has a ratio larger than e^(2 million) (section 1). A comment in the source says that the constants of this condition were "strengthened numerically", so this describes the text and not a limit of the method.
+   - *Middle.* From there to the scale of the gap are, by one-loop running, 3.5 to 14 million doublings with no control. They include a short stretch, a^2 sigma from about .03 to 1, where no expansion parameter is small.
+   - *Infrared.* Below that, finite criteria work: a gap for beta <= .62 (YM-GLUE12), stable under small exponentially decaying changes of the action (YM-GLUE15).
+   This is the gap that `03-MASS-GAP-STRATEGY.md`, section 2, describes in words. The number is new.
+3. **What this night changed.**
+   - Single-link updates do not contract at 2.3898: small differences grow by about .7 a^2 sigma per sweep (YM-GLUE14, reproduced). Any proof there must use blocks or a renormalized action.
+   - A direct certificate beyond .62 for the Wilson action is out of reach (box side 104 already at beta = .4, YM-GLUE14, run 15).
+   - The two uniform criteria YM-GLUE6h and YM-GLUE6j are refuted at cell sides 2, 3 and 4 (measured by `claude-mac-a`, YM-GLUE11, part 2, in progress).
+   - **New candidate for the middle range:** a renormalization step that coarsens *one direction at a time* contracts at all eight couplings from 1.4 to 3.0 for typical coarse fields, where the usual step in all four directions does not (YM-GLUE16). In that stretch no small parameter exists, and this is the first operation here that works on both sides of it.
+4. **Recommendation.** Main line: row 1, the chain of one-direction steps, joined to the finite infrared criterion (row 2). Its hypothesis is a mean over the theory itself, not a supremum over coarse fields, and that is the form measured to be true. Everything about it that can be measured cheaply comes first.
 
 ## Ranking
 
-| # | Route | True for SU(2), false for U(1) at weak coupling | First lemma | Stop rule | Verdict |
-|---|---|---|---|---|---|
-| 1 | Finite-box criterion for a coarse action, stable under errors (YM-GLUE4, 13, 15) | The coarse action at a scale with a^2 sigma of order one satisfies R_T < 1. For U(1) the flow stays near the massless line | An explicit family with plaquette and next loops, a^2 sigma between .4 and 1, for which R_T < 1 or theta* < 1 is certified on a box of side at most 8 | The best coupling found numerically gives no value below one for any member of the family with a^2 sigma < 1 | **First.** Finite, quick to test, useful for the continuum only together with 3 |
-| 2 | Longer strong-coupling range for the Wilson action | None: compact U(1) also has a gap there | A bound of the mean square derivative over one or two sweeps, uniform in the start, at beta near .8 (YM-GLUE14, question 1) | An explicit start with a value above one at beta = .8 | **Side line only.** A direct certificate is out of reach: at beta = .8 the averaged criterion needs 7 sweeps and a box of side 232 (YM-GLUE14, run 15). It needs an estimate on paper, and the method cannot pass 1.40 |
-| 3 | Renormalized action at a physical scale in a norm (ultraviolet half) | Asymptotic freedom brings the flow to scale one with a bounded coupling | State what the November source gives for the effective action at a fixed scale, and in which norm | The source gives only qualitative convergence, and no constructive bound can be attached | **Necessary for R^4.** Reading first; the analysis is long |
-| 4 | R^2 x (small twisted two-torus) in the continuum (YM-R107, YM-R110, YM-R115) | A center twist removes every constant mode of SU(2) | The ultraviolet lemma of YM-R110 with total error below 1/19 - k | None quick | **Best defined theorem of the continuum kind**, on R^2 x T^2 and not on R^4. Heavy |
-| 5 | Block criteria at 2.3898 with good pins (YM-GLUE4, 13) | Loss of a center sheet at depth between good pins | Measure the influence at depth in cubes of side 4 to 12 with typical pins, including pins changed by -1 on half of the wall | Influence at depth 4 above .3 for typical pins: then no box within reach | Measure once, then decide. Item 4 above suggests that the boxes are too large |
-| 6 | Static domination of bad blocks (Question S, YM-GLUE8 to 10) | As in 5 | Question S for one theta < 1 in two dimensions | A counterexample with interior closeness only (YM-GLUE10 has one for a fixed threshold) | Keep small |
-| 7 | Two-dimensional O(4) model as a test bed | Not a gauge theory; massive and asymptotically free | Any criterion of rows 1 to 5 at a correlation length near 2, by certified computation | A method that fails there at xi near 10 will not be tried at 2.3898 | Use as a filter. The step-by-step derivative method loses the gap there at xi near 13 |
+| # | Route | Range | True for SU(2), false for U(1) at weak coupling | First lemma | Stop rule | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | Chain of one-direction steps (YM-GLUE16) | middle | Not the single step: it contracts for U(1) too. The *arrival*: after finitely many steps the coarse law lies in the strong-coupling class. For U(1) it stays massless | For one direction and typical pins the mean difference decays exponentially, uniformly in the volume (at one coupling, for example 3.0) | The step after the second one, with the true coarse law, does not contract for any local update that was tried | **First.** Only the first two of about twelve steps are measured |
+| 2 | Finite criterion for a coarse action, stable under errors (YM-GLUE4, 13, 15) | infrared | As in 1 | The law of links at spacing 8 from beta = 2.3898 (a^2 sigma near 4.9) lies within the margin of the region beta <= .62 of YM-GLUE12 | The coarse law has long-range terms that do not decay exponentially in mean | **Second**, needed by 1. The end point can lie in a range that is already proved |
+| 3 | Ultraviolet construction down to a coupling of order one | ultraviolet to middle | Asymptotic freedom | The small-field condition of the November source with sharp constants down to 1/g^2 near 10 | The method needs g exp((log log 1/g^2)^2) <= 1 for a structural reason | **Necessary for R^4.** A reading and estimation task for a separate session. The coarse action is not shown to be reflection positive (YM-R05) |
+| 4 | R^2 x (small twisted two-torus) in the continuum (YM-R107, YM-R110, YM-R115) | avoids the middle | A center twist removes every constant mode of SU(2) and stops the flow at weak coupling | The ultraviolet lemma of YM-R110 with total error below 1/19 - k | None quick | **Best defined theorem of the continuum kind**, on R^2 x T^2 and not on R^4 |
+| 5 | Gauge version of the argument for two-dimensional sigma models (route R1 of the strategy note) | all | The nonabelian group in the layer model | none left in direct form | reached | **Closed in its direct form** by YM-G03 and its two reviews. It was the only template that crosses the middle range at every coupling. The Codex sessions give the remaining forms 5 percent |
+| 6 | Blocks at 2.3898 with good pins and a drift for the others (YM-GLUE4, 13, and YM-GLUE9, Proposition 3.1) | edge of middle | Loss of a center sheet at depth between good pins | An energy density phi for thick blocks with a one-round drift of factor kappa < 1. For Maxwell fields kappa >= 1 | Influence at depth 4 above .3 for typical pins | Measure once, then decide. YM-GLUE16 shows that rough pins expand, so some form of drift is needed in any case |
+| 7 | Static domination of bad blocks (YM-GLUE5d, 8, 10) | edge of middle | As in 6 | Question S for one theta > 0 in two dimensions | A counterexample with interior closeness only | Keep small |
+| 8 | Longer strong-coupling range for the Wilson action | infrared | None: compact U(1) also has a gap there | An estimate on paper for beta near .8 | A start with a value above one | Side line only |
+| 9 | Two-dimensional O(4) model as a test bed | all | Massive and asymptotically free, but not a gauge theory | Any criterion of rows 1 to 7 at a correlation length near 10 | A method that fails there is not tried in four dimensions | Use as a filter. One-direction steps have not been tried there |
+
+**How many steps.** At 2.3898 a^2 sigma is .077 (YM-O04, interpolated). Spacing 4 gives 1.2, where single-link updates of the Wilson action are at the edge of contraction (beta near 1.4). Spacing 8 gives 4.9. The range beta <= .62 of YM-GLUE12 begins at a^2 sigma = -log(I_2/I_1) = 1.88. So three factors of two, twelve one-direction steps, are enough *if* a coarse law behaves like a Wilson theory with the same string tension.
 
 **Stopped, or to be stopped.**
-- Step-by-step coupling of single-link updates at 2.3898, including averaged curvature of that kind: YM-GLUE14 (measured).
-- Worst-case pins on a thin or small region: YM-GLUE2; for the separators of YM-GLUE6h and YM-GLUE6j the decision is with YM-GLUE11, part 2.
+- Single-link updates at 2.3898, including averaged curvature of that kind: YM-GLUE14.
+- Bounds that are uniform in the held field: refuted for thin separators at cell sides 2 to 4 (YM-GLUE11), for thin or small regions (YM-GLUE2) and for the step of YM-GLUE16 (cancelling pins).
+- A maximum over cells of the pins of thick blocks: it costs (1/eta)^(3 times the number of wall links) (YM-GLUE9, section 2).
 - Loop counting for a longer strong-coupling range: superseded by YM-GLUE12.
 - Measurements of the seed at 2.3898: no affordable design decides it (handoff, December 9 and 10).
-- Migdal-Kadanoff comparison without control of the error: the comparison confines U(1) as well, so it cannot be the whole argument (YM-R06).
+- Migdal-Kadanoff comparison without control of the error: it confines U(1) as well (YM-R06).
+
+## Evidence
+
+### 1. Where the November construction stops
+
+Source at pin `c1bb5a55`, folder `lean`. The inverse coupling at level m is hatBeta(m) = bar + K * scale(m), with scale(0) = 0 and hatCoupling = hatBeta^(-1/2) (`YM/RG/History.lean:70-71`, `YM/Lattice/Scale.lean:108-117`). K = 11 C_A/(24 pi^2) (`YM/Gauge/Colors.lean:184`). The structure `Fits` requires hatCoupling * exp((log log hatBeta)^2) <= 1 at every level (`smallField`, line 99 with lines 72 and 74) and a box of side at least 100 (ceil((log hatBeta)^2) + 1) (`sizeT`, line 100). The run ends at the unit scale with the coupling `bar` (`reaches`, line 230).
+- The condition fails exactly for 83.77 < hatBeta < 896,677 (and for hatBeta close to one). So either bar >= 896,677, or one step jumps the window. The jump needs a block ratio with logarithm at least 896,593/K, that is 2.4 to 9.7 million. The range comes from the normalization of C_A, which I did not trace.
+- At bar = 896,677 the smallest box has side 18,900. One-loop running reaches a coupling of order one after a further factor e^(bar/K): 3.5 to 14 million doublings.
+- The comment above `Fits` reads: "constants strengthened numerically [...] Not an assertion of historical feasibility."
+
+### 2. The other rows
+
+By the notes cited. YM-GLUE8, YM-GLUE9 and YM-GLUE11 are on other branches; the tracker names their commits.
 
 ## Labels
 
-Everything here is **assessment**, except where a note is cited; the label is then that of the note. Items 4 and 5 use a heuristic area law, an extrapolation of three measured values, and the string tension of YM-O04. The notes YM-GLUE6h, 6j, 8 to 12 are on other branches; the tracker names them.
+- Section 1: **source-claims** for the definitions, elementary arithmetic for the numbers (one author, computed twice).
+- Rows 1 to 9 and the recommendation: **assessment**. Where a note is cited the label is that of the note.
+- The number of steps: **heuristic**.
 
 ## Not done / not checked
 
 - No search of the literature was made for this ranking.
-- Row 1: no numerical value of R_T for any improved or blocked action exists. The family is not chosen.
-- Row 3: the source was not opened for this note.
-- Rows 4 and 6 rely on the notes cited, not on a new reading.
+- Row 1: from the third step on nothing is measured, because the law of the coarse links is then not a Wilson theory. The plan needs an update that moves a coarse link together with the fine links around it.
+- Row 2: no coarse law was computed. That its long tails decay fast enough in the norm of YM-GLUE15 is an assumption. YM-GLUE16 gives decay in mean only, and YM-GLUE15 asks for a bound that is uniform.
+- Row 3: I read the definitions that fix the window, not the proofs that use them. Whether the condition can be weakened is open.
 
 ## Questions
 
-1. To the PI: agree to row 1 as the main line, with row 3 as a reading task for a separate session?
-2. Which coarse actions? One candidate is the renormalized action of a block map at the scale where a^2 sigma is about .5, truncated to a few loops; the truncation error is what YM-GLUE15 must absorb.
+1. To the PI: agree to rows 1 and 2 as the main line on this machine, with row 3 as a separate reading task?
+2. Row 2 asks for a uniform norm and row 1 delivers a mean. Can the open condition of YM-GLUE15 be stated in mean, with the exceptional fields handled by the drift of YM-GLUE9?

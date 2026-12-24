@@ -1,0 +1,58 @@
+You are a referee for a short mathematical note on lattice gauge theory. Your task is to find an error. Rederive every step yourself; do not trust the text. For each item below give a verdict (correct / correct with a stated repair / wrong) with your own derivation or a counterexample. Be concrete and brief.
+
+BACKGROUND. SU(2) lattice gauge theory on a finite periodic lattice in four dimensions. Links are unit quaternions (points of the three-sphere). m is the Gibbs measure with density exp(beta * sum over plaquettes of the half trace) with respect to product Haar measure (more generally a smooth gauge-invariant finite-range action). For one link u, given all others, the law is proportional to exp(<u,K>) times Haar measure, with K = beta times the sum of six staples, |K| <= 6 beta.
+TRANSPORT. If the other links change in a direction d (one tangent vector at every link), the conditional law of the link u changes. b = b_l(u; U, d) is a vector field on the three-sphere, linear in d and bounded, with: integral of <grad h, b> against the conditional law = derivative in direction d of the conditional expectation of h, for every smooth function h of the link (h itself not depending on the other links). When the link l is redrawn, the new value of d at l is b(u), and d at the other links is unchanged. A gauge direction is d_l = phi_x U_l - U_l phi_y for a link l from x to y, with phi purely imaginary quaternions at the sites.
+SCHEDULE. A sweep updates the free links in eight half-steps (direction of the link, parity of the site x); links in one half-step do not share a plaquette.
+HELD LINKS. A link (x, mu) is held if x_nu is even for every nu in a set of coarsened directions other than mu. Held links are never updated.
+
+QUESTIONS.
+1. Formula (1), including the subtraction of gauge directions at any time and the presence of held links on which d may become nonzero after a gauge rotation.
+2. Step 1: the factor 2, the exchange of sums, the count of 64 classes, the use of the invariance of m.
+3. Step 2: the telescoping sum, the L^1 contraction, the uniform L^1 Poincare inequality for the laws exp(<u,K>).
+4. Step 3: the limit and its identification with the conditional expectation given the held links; the locality statement.
+5. Step 4: is it legitimate to move the operators onto g, conditionally on H? Is anything needed about g, for example gauge invariance?
+6. Corollary 1 for no held links: does clustering at rate k/r follow for all local gauge-invariant observables? Is anything missing about the supremum over starts?
+7. Corollary 2.
+8. Is any hypothesis missing or stronger than needed? Is the result known in a similar form (name it only if you are sure)?
+
+TEXT.
+
+### 3. What the decay of the mean implies
+
+*Setting.* A finite torus, SU(2) on the links, m with a smooth, gauge-invariant action of finite range that is invariant under translations by two units. H is the set of held links, F the set of the other links. K_l h is the conditional expectation of h under m given all links except l. One sweep is Q = K_{l_1} ... K_{l_N} over the free links in the order of the updates. The function Q h depends only on links within distance r of those of h.
+Let b be the transport velocity of YM-GLUE14. For smooth gauge-invariant h, a start U and a tangent vector v at one link
+
+    D_v (Q^t h)(U) = E[ sum over l' of < grad_{l'} h(U_t), d_{l'}(t) > ],   d(0) = v.          (1)
+
+For one update this is the definition of b. Gauge directions may be subtracted from d at any time, because Q^s h is gauge invariant as a function of the held and free links together.
+A_H(t) is the mean of the sum over l' of |d_{l'}(t)|, over U_0 with law m, a uniform free link l, a uniform unit vector v at l, and the noise. This is the quantity measured above.
+
+**Theorem.** Suppose A_H(t) <= C e^{-kt} for all t >= 0. Let f be a smooth gauge-invariant function of the links in A, N(f) the sum over l of sup|grad_l f|, and g a bounded function of the links in A'. There is C', which depends on C, k and beta only, with
+
+- (a) E_m |E[f|H] - Q^t f| <= C' N(f) e^{-kt}, and Q^t f depends only on links within distance rt of A;
+- (b) E_m |Cov(f, g | H)| <= C' N(f) sup|g| e^{-kt} for every t with rt < d(A,A').
+
+So if C and k do not depend on the torus, conditional covariances decay in mean at the rate k/r per lattice unit, uniformly in the volume.
+
+*Proof.* **Step 1, mean gradient.** The mean of |<w,v>| over unit vectors v in three dimensions is |w|/2. So (1) gives
+
+    sum over l in F of E_m |grad_l Q^t f| <= 2 sum over l' of sup|grad_{l'} f| a_{l'}(t),
+
+where a_{l'}(t) is the sum over l in F of the mean of |d_{l'}(t)| for starts at l. The mean of a_{l'}(t) over all links l' of the torus is at most A_H(t). Translations by two units preserve m, H and the order of the half-steps, so there are at most 64 classes of links l' and a_{l'}(t) <= 64 A_H(t). The sum is at most 128 C N(f) e^{-kt}.
+
+**Step 2, one more sweep changes little.** Q h - h is the sum over j of K_{l_1} ... K_{l_{j-1}} (K_{l_j} - 1) h, and every K is a contraction in L^1(m). The law of one link given the others has a density proportional to e^{<u,K>} on the three-sphere with |K| <= 6 beta. These laws satisfy an L^1 Poincare inequality with a common constant, so E_m |(K_l - 1) h| <= c(beta) E_m |grad_l h|. With Step 1
+
+    E_m |Q^{t+1} f - Q^t f| <= 128 c(beta) C N(f) e^{-kt}.
+
+**Step 3, limit.** Q is a product of orthogonal projections in L^2(m). By the theorem of von Neumann and Halperin Q^s f converges in L^2 to the projection of f on the intersection of their ranges. The density of m is positive, so the intersection consists of the functions of the held links, and the limit is E[f|H]. Summing Step 2 over all times from t on gives the bound in (a). For the second part, K_l h = h if h does not depend on l; otherwise K_l h depends on the links of h and on links that share a plaquette with l.
+
+**Step 4, covariances.** Let rt < d(A,A'). The factors of Q^t that act on f in a nontrivial way are K_l with l free and outside A'. Each is a conditional expectation, self-adjoint also given H, and K_l g = g. So E[(Q^t f) g | H] = E[f g | H], hence Cov(f,g|H) = E[(Q^t f - E[f|H]) g | H], and (b) follows from (a). QED
+
+**Corollary 1 (no held links).** If the mean difference A(t) of YM-GLUE14 for *thermal starts* decays like e^{-kt} for all times, uniformly in the volume, then the theory clusters at the rate k/r. The supremum over all starts in Theorem 1 of YM-GLUE4 can be exchanged for a mean over the theory itself. The price: with a supremum one time T is enough, because the bound can be iterated. A mean cannot be iterated, so all times are needed, and the condition is no longer a finite one.
+
+**Corollary 2 (a chain of steps).** Let H_0 (all links), H_1, ..., H_n be decreasing sets of links and f_j = E[f|H_j]. The law of total covariance, used n times, gives
+
+    Cov(f,g) = sum over j < n of E Cov(f_j, g_j | H_{j+1}) + Cov(f_n, g_n).
+
+Under the hypothesis of the Theorem for H_1 the first term is exponentially small in the distance. So the decay of correlations of the theory is that of the law of the held links, for the functions f_1 and g_1, which are local up to exponentially small errors in mean. A proof of a gap at a given coupling would follow from finitely many steps of this kind and clustering of the last coarse law.
+

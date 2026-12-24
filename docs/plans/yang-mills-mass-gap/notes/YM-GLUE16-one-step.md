@@ -70,15 +70,15 @@ Rate k per sweep on the second half of the T range, positive if differences die 
 
 ### 3. What the decay of the mean implies
 
-*Setting.* A finite torus, SU(2) on the links, m with a smooth, gauge-invariant action of finite range that is invariant under translations by two units. H is the set of held links, F the set of the other links. K_l h is the conditional expectation of h under m given all links except l. One sweep is Q = K_{l_1} ... K_{l_N} over the free links in the order of the updates. The function Q h depends only on links within distance r of those of h.
+*Setting.* A finite torus with an even number of sites in each direction, SU(2) on the links, m with the Wilson action (another smooth gauge-invariant action of finite range changes only the constants). H is the set of held links, F the set of the other links. K_l h is the conditional expectation of h under m given all links except l. One sweep is Q = K_{l_1} ... K_{l_N} over the free links; the first update is the leftmost factor, so E[h(U_1)|U_0] = (Q h)(U_0). A half-step moves the dependence by links that share a plaquette, so Q h depends only on links within distance r of those of h, with r at most 8.
 Let b be the transport velocity of YM-GLUE14. For smooth gauge-invariant h, a start U and a tangent vector v at one link
 
     D_v (Q^t h)(U) = E[ sum over l' of < grad_{l'} h(U_t), d_{l'}(t) > ],   d(0) = v.          (1)
 
-For one update this is the definition of b. Gauge directions may be subtracted from d at any time, because Q^s h is gauge invariant as a function of the held and free links together.
+For one update this is the definition of b. Gauge directions may be subtracted from d at any time, because Q^s h is gauge invariant as a function of the held and free links together. The rule for the subtraction may be taken invariant under translations by two units: conjugating any rule with a uniformly random translation of this kind leaves the mean A_H(t) below unchanged.
 A_H(t) is the mean of the sum over l' of |d_{l'}(t)|, over U_0 with law m, a uniform free link l, a uniform unit vector v at l, and the noise. This is the quantity measured above.
 
-**Theorem.** Suppose A_H(t) <= C e^{-kt} for all t >= 0. Let f be a smooth gauge-invariant function of the links in A, N(f) the sum over l of sup|grad_l f|, and g a bounded function of the links in A'. There is C', which depends on C, k and beta only, with
+**Theorem.** Suppose A_H(t) <= C e^{-kt} for all t >= 0, with k > 0. Let f be a smooth gauge-invariant function of the links in A, N(f) the sum over l of sup|grad_l f|, and g a bounded function of the links in A'. There is C', which depends on C, k and beta only, with
 
 - (a) E_m |E[f|H] - Q^t f| <= C' N(f) e^{-kt}, and Q^t f depends only on links within distance rt of A;
 - (b) E_m |Cov(f, g | H)| <= C' N(f) sup|g| e^{-kt} for every t with rt < d(A,A').
@@ -89,23 +89,25 @@ So if C and k do not depend on the torus, conditional covariances decay in mean 
 
     sum over l in F of E_m |grad_l Q^t f| <= 2 sum over l' of sup|grad_{l'} f| a_{l'}(t),
 
-where a_{l'}(t) is the sum over l in F of the mean of |d_{l'}(t)| for starts at l. The mean of a_{l'}(t) over all links l' of the torus is at most A_H(t). Translations by two units preserve m, H and the order of the half-steps, so there are at most 64 classes of links l' and a_{l'}(t) <= 64 A_H(t). The sum is at most 128 C N(f) e^{-kt}.
+where a_{l'}(t) is the sum over l in F of the mean of |d_{l'}(t)| for starts at l. The mean of a_{l'}(t) over all links l' of the torus is at most A_H(t). Translations by two units preserve m, H, the order of the half-steps and the gauge rule, so a_{l'}(t) is constant on each of the 64 classes of links l', all of the same size, and a_{l'}(t) <= 64 A_H(t). The sum is at most 128 C N(f) e^{-kt}.
 
-**Step 2, one more sweep changes little.** Q h - h is the sum over j of K_{l_1} ... K_{l_{j-1}} (K_{l_j} - 1) h, and every K is a contraction in L^1(m). The law of one link given the others has a density proportional to e^{<u,K>} on the three-sphere with |K| <= 6 beta. These laws satisfy an L^1 Poincare inequality with a common constant, so E_m |(K_l - 1) h| <= c(beta) E_m |grad_l h|. With Step 1
+**Step 2, one more sweep changes little.** Q h - h is the sum over j of K_{l_1} ... K_{l_{j-1}} (K_{l_j} - 1) h, a telescoping sum in which K_{l_j} - 1 acts on h itself, and every K is a contraction in L^1(m). The law of one link given the others has a density proportional to e^{<u,K>} on the three-sphere with |K| <= 6 beta. These laws satisfy an L^1 Poincare inequality with a common constant, so E_m |(K_l - 1) h| <= c(beta) E_m |grad_l h|. With Step 1
 
     E_m |Q^{t+1} f - Q^t f| <= 128 c(beta) C N(f) e^{-kt}.
 
 **Step 3, limit.** Q is a product of orthogonal projections in L^2(m). By the theorem of von Neumann and Halperin Q^s f converges in L^2 to the projection of f on the intersection of their ranges. The density of m is positive, so the intersection consists of the functions of the held links, and the limit is E[f|H]. Summing Step 2 over all times from t on gives the bound in (a). For the second part, K_l h = h if h does not depend on l; otherwise K_l h depends on the links of h and on links that share a plaquette with l.
 
-**Step 4, covariances.** Let rt < d(A,A'). The factors of Q^t that act on f in a nontrivial way are K_l with l free and outside A'. Each is a conditional expectation, self-adjoint also given H, and K_l g = g. So E[(Q^t f) g | H] = E[f g | H], hence Cov(f,g|H) = E[(Q^t f - E[f|H]) g | H], and (b) follows from (a). QED
+**Step 4, covariances.** Let rt < d(A,A'). Read the factors of Q^t from the right. If l is not among the links on which the function built so far depends, K_l leaves that function unchanged and is dropped. The factors that remain have l within distance rt of A, hence free and outside A', so K_l g = g. Each K_l with l free is self-adjoint also given H. Moving the remaining factors to g one at a time gives E[(Q^t f) g | H] = E[f g | H], hence Cov(f,g|H) = E[(Q^t f - E[f|H]) g | H], and (b) follows from (a). QED
 
 **Corollary 1 (no held links).** If the mean difference A(t) of YM-GLUE14 for *thermal starts* decays like e^{-kt} for all times, uniformly in the volume, then the theory clusters at the rate k/r. The supremum over all starts in Theorem 1 of YM-GLUE4 can be exchanged for a mean over the theory itself. The price: with a supremum one time T is enough, because the bound can be iterated. A mean cannot be iterated, so all times are needed, and the condition is no longer a finite one.
 
-**Corollary 2 (a chain of steps).** Let H_0 (all links), H_1, ..., H_n be decreasing sets of links and f_j = E[f|H_j]. The law of total covariance, used n times, gives
+**Corollary 2 (one step).** Let H be held links as in the Theorem, and let f and g be smooth, gauge invariant and local, on A and A'. With f_1 = E[f|H] and g_1 = E[g|H],
 
-    Cov(f,g) = sum over j < n of E Cov(f_j, g_j | H_{j+1}) + Cov(f_n, g_n).
+    Cov(f,g) = E Cov(f, g | H) + Cov(f_1, g_1),
 
-Under the hypothesis of the Theorem for H_1 the first term is exponentially small in the distance. So the decay of correlations of the theory is that of the law of the held links, for the functions f_1 and g_1, which are local up to exponentially small errors in mean. A proof of a gap at a given coupling would follow from finitely many steps of this kind and clustering of the last coarse law.
+the first term is at most C' N(f) sup|g| e^{-kt} for rt < d(A,A'), and f_1 and g_1 are local up to exponentially small errors in mean, by (a) applied to f and to g. So the decay of correlations of the theory is that of the law of the held links, for these functions.
+
+*What it does not give.* For decreasing sets of held links H_0, ..., H_n the same identity holds with n + 1 terms, but the theorem does not apply to the later terms as it stands. The law of the links of H_1 alone has no finite range, and the functions f_j are only local in mean, with no bound on the supremum of their gradients. If instead all links outside H_2 are updated, the theorem applies with H = H_2 directly and H_1 is not needed; this is what the runs with two directions test. So a chain needs, for its third step, a different dynamics or a version of the theorem for laws whose range decays exponentially in mean.
 
 ### 4. Predictions
 
