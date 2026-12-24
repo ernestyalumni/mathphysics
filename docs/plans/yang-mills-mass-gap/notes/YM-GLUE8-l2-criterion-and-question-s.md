@@ -80,17 +80,26 @@ a nearest-neighbor pair specification with strictly positive factors on a standa
 
 *Proof.* The mean of 1 - g_v is delta, so {g_v <= 1/2} has mass at most 2 delta. For b, b' in A_v the two sets of zeta have masses above 1/2 and intersect in a set of positive mass. For zeta in it, gamma^0(da) = psi_0(da) psi_v(a,b) F_zeta(a)/c(b,zeta) and the same with b', where F_zeta = prod_{w != v} psi_w( . , zeta_w) > 0. Divide. QED
 
-**Theorem 2.2 (structure).** Let delta < 1/(2K+1). Put B_v = S \ A_v and B = union of the B_v, so p := gamma^0(B) <= 2K delta. There are pair factors psi~_v, differing from psi_v by factors of the form F(a) H(b), such that
+**Theorem 2.2 (structure).** Let delta < 1/(2K+1). Put B_v = S \ A_v and B = union of the B_v, so p := gamma^0(B) <= 2K delta. There are pair factors psi~_v, differing from psi_v by factors of the form F(a) H(b) and by a change on a set of pairs of gamma^0 x gamma^0-measure zero, such that
 
     m(dx) = Z^{-1} prod_u gamma^0(dx_u) prod_{bonds (u,u+v)} psi~_v(x_u, x_{u+v}),      psi~_v(a,b) = 1 unless a in B_{-v} and b in B_v.      (2.1)
 
-*Proof.* Fix references b_v in A_v and a_v in A_{-v} and put psi~_v(a,b) = psi_v(a,b) psi_v(a_v,b_v) / (psi_v(a,b_v) psi_v(a_v,b)). For b in A_v the lemma gives psi_v(a,b)/psi_v(a,b_v) = psi_v(a_v,b)/psi_v(a_v,b_v), so psi~_v = 1. For a in A_{-v} apply the lemma to the direction -v and the same bond. The removed factors are functions of one end point, so m has the form (2.1) with some single-site measure lambda in place of gamma^0.
-The set of good pins with eta_v in A_v for every v has gamma^0-mass at least 1 - (2K+1) delta > 0; for such pins pi( . | eta) is proportional to lambda and equals gamma^0. QED
+*Proof.* "Almost every" refers to gamma^0 and its products; for a countable alphabet read "every". Bonds are counted once, in the D positive directions v, and psi~_{-v}(b,a) = psi~_v(a,b).
+*Step 1.* For b, b' in A_v let k_v(b,b') be the constant of Lemma 2.1. It is measurable: k_v = tan of the gamma^0-mean of arctan(psi_v(a,b)/psi_v(a,b')). The set of (a,b,b') in S x A_v x A_v with psi_v(a,b) != k_v(b,b') psi_v(a,b') is measurable and its section at each (b,b') is null. By Fubini there is b_v in A_v such that
+
+    psi_v(a,b) = Phi_v(a) H_v(b) for almost every (a,b) in S x A_v,      Phi_v(a) = psi_v(a,b_v),   H_v(b) = k_v(b,b_v).
+
+*Step 2.* The same for the direction -v and the same bond gives a_v in A_{-v} with psi_v(a,b) = F_v(a) Psi_v(b) for almost every (a,b) in A_{-v} x S, where Psi_v(b) = psi_v(a_v,b).
+*Step 3.* On A_{-v} x A_v, which has positive mass, Phi_v(a)/F_v(a) = Psi_v(b)/H_v(b) almost everywhere. A function of a that equals a function of b almost everywhere on a product is almost everywhere a constant, q_v > 0. Extend F_v by Phi_v/q_v off A_{-v} and H_v by Psi_v/q_v off A_v, and put psi~_v(a,b) = psi_v(a,b)/(q_v F_v(a) H_v(b)). By step 1 and Phi_v = q_v F_v, psi~_v = 1 almost everywhere on S x A_v; by step 2 and Psi_v = q_v H_v, the same on A_{-v} x S.
+*Step 4.* Set psi~_v = 1 on the null subset of these two sets where it is not 1. This changes the density of m with respect to a product measure on a null set, so m is unchanged, and m has the form (2.1) with lambda(da) = psi_0(da) prod_v F_v(a) H_v(a) in place of gamma^0.
+*Step 5.* The good pins with eta_v in A_v for every v have gamma^0-mass at least 1 - (2K+1) delta > 0. For almost every one of them the conditional law pi( . | eta) is proportional to lambda(da) prod_v psi~_v(a, eta_v) = lambda(da), and it equals gamma^0. So lambda is proportional to gamma^0. QED
+
+Lemma 2.3 and Theorem 2.4 below use only the form (2.1) of m and YM-GLUE5, Corollary 4.2, which refers to the original specification and the original good set. So a version of the pair density suffices.
 
 **Consequences.** Call a site *exceptional* if x_u is in B, and let E(x) be the set of exceptional sites. (a) Only bonds with two exceptional end points carry an interaction. (b) Given E, the values off E are independent with law gamma^0( . | S \ B), and the values on different connected components of E are independent. (c) The law of E is a gas of clusters with a hard core and positive weights: P(E) = Z^{-1} (1-p)^{|complement of E|} prod_C W(C), W(C) = integral over B^C of prod gamma^0 prod_{bonds in C} psi~.
 So the classes of YM-GLUE5, Proposition 4.4, are labeled by local clusters, for every delta < 1/(2K+1), and the class function is prod_{bonds in E} psi~. The hard-core lattice gas is the case B = {1}, psi~(1,1) = 0 (as a limit); there delta < 1/(2K+1) fails at large activity, as it must.
 
-*Label.* Lemma 2.1 and Theorem 2.2: **conjectured** (paper proofs, unreviewed). For an uncountable alphabet the statements hold almost everywhere and the choice of versions is not written out.
+*Label.* Lemma 2.1 and Theorem 2.2: **conjectured**. A reader of another model family accepted them with one required change (tracker item 13, comment 2908): the reference points of the first proof of Theorem 2.2 were null sets for a continuous alphabet. Steps 1-5 above make that change; the new text is unreviewed.
 
 ### 2.2 Domination of the exceptional sites, and decay
 
@@ -103,9 +112,9 @@ Summing min(z^{|N|}, p^{|J|}) <= max(z,p)^{|A'|/2} over the 2^{|A'|} sets N give
 
 **Theorem 2.4 (decay).** Under the hypotheses of Theorem 2.2, for bounded f, g that depend on the sites of Lambda_1 and Lambda_2,
 
-    |Cov_m(f,g)| <= (1/2) osc(f) osc(g) |boundary of Lambda_1| (2D)^{-1} (4D z_1)^n,      n = dist(Lambda_1, Lambda_2) - 1,
+    |Cov_m(f,g)| <= (1/2) osc(f) osc(g) |boundary of Lambda_1| (2D)^{-1} (4D z_1)^n,      n = dist(Lambda_1, Lambda_2) - 1 >= 1,
 
-in the graph distance, uniformly in the torus. *Proof.* Let X, X' be independent with law m, so that Cov(f,g) = (1/2) E (f(X) - f(X'))(g(X) - g(X')). Let E* = E(X) union E(X'), and let Gamma be the union of the connected components of Lambda_1 union E* that meet Lambda_1. The sites adjacent to Gamma are exceptional in neither copy.
+in the graph distance, uniformly in the torus. Adjacent or overlapping supports (n <= 0) are not covered. *Proof.* Let X, X' be independent with law m, so that Cov(f,g) = (1/2) E (f(X) - f(X'))(g(X) - g(X')). Let E* = E(X) union E(X'), and let Gamma be the union of the connected components of Lambda_1 union E* that meet Lambda_1. The sites adjacent to Gamma are exceptional in neither copy.
 The event {Gamma = gamma} depends on E* within gamma and its neighbors only. On it, a bond with two exceptional end points of one copy lies inside gamma or has no end point in gamma, so by (2.1) the density of the pair is F(X_gamma) F'(X outside gamma) F(X'_gamma) F'(X' outside gamma). Exchanging X and X' on gamma therefore preserves the law of the pair on this event, and it preserves the event, since E* is unchanged.
 If gamma does not meet Lambda_2 the exchange changes the sign of f(X) - f(X') and leaves g(X) - g(X'), so the event contributes zero. Otherwise Lambda_1 union E* contains a path from Lambda_1 to Lambda_2, hence E* contains a self-avoiding path of n sites that starts next to Lambda_1. For a given path pi, P(pi in E*) <= sum over N in pi of P(N in E(X)) P(pi \ N in E(X')) <= (2 z_1)^n, and there are at most |boundary of Lambda_1| (2D)^{n-1} paths. QED
 
@@ -125,7 +134,7 @@ Then every self-adjoint transfer matrix of m, in any lattice direction and at ev
 
 *Sharper Lemma 2.3 (found by the reviewer).* The event {all sites of N are bad} depends on sites of the other parity only, so on E_J it is independent of X_J, and P(E contains A', bad set = N) <= z^{|N|} p^{|J|}. Summing over N gives P(E contains A) <= (z + p)^{|A|/2}, that is z_1 = (z + p)^{1/2}. Corollary 2.5 then holds for z < 1/(96 D^3), with gap at least (1/2) log(1/z) - const. Label: **conjectured**, rederived by me; the statements of 2.2 with z_1 = (4 max(z,p))^{1/4} remain valid and weaker.
 
-*Review.* YM-GLUE8r accepts Lemma 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4 and Corollary 2.5 (same model family as the author; a cross-family reading is still needed).
+*Review.* YM-GLUE8r accepts Lemma 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4 and Corollary 2.5 (same model family as the author). A cross-family reader (Kimi K3.1 Pro, reported in comment 2908) accepts Lemma 2.1, Lemma 2.3, Theorem 2.4 for n >= 1 and the bound z < 1/(4500 D^5) at b6ca165eb, and required the change now made in Theorem 2.2. Winding clusters and period 2 were checked there and are harmless.
 
 ## Resume here
 
