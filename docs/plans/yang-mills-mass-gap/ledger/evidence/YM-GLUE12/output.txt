@@ -1,0 +1,13 @@
+Program ym_glue12_three_link.rs (sha256 e6d54057352fc824...), arguments T V0 gap. Eight threads. December 24, 2026 (UTC).
+T 0.60 V0 0.26 gap 0.01: covariance boxes 283368, field boxes 354, CERTIFIED (8.1 s)
+T 0.62 V0 0.257 gap 0.001: covariance boxes 1075012, field boxes 9927, CERTIFIED (30.0 s)
+T 0.63 V0 0.257 gap 0.001: covariance boxes 418041, field boxes 155285, not certified (21.1 s)
+T 0.64 V0 0.257 gap 0.0001: covariance boxes 81521, field boxes 44765, not certified (4.5 s)
+T 0.62 V0 0.254 gap 0.001: stopped after 60 s without a result
+The first line was produced with a stricter range assertion on T (T >= 0.55); nothing else in the program differed.
+These were exploratory runs, not registered in advance.
+
+Program ym_glue12_perfect_links.rs
+plaquettes with a count other than one: 0 of 384
+links not covered exactly once by the four translates: 0 of 64
+direction constant along each line: true
