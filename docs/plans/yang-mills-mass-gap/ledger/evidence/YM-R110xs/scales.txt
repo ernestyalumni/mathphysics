@@ -1,0 +1,17 @@
+threshold <= 1 exactly for bar <= 83.8 and for bar >= 8.967e+05; its largest value in between is 1.391
+
+bar        cover  smallest period  monitor     threshold  allowance  forced allowance  V*forced (V = period^4)
+ 8.97e+05    188            18900       946.9      1.000   2.83e-07         1.949e-02    2.49e+15
+    1e+06    191            19200       987.1      0.987   2.51e-07         1.886e-02    2.56e+15
+    1e+08    340            34100        4858      0.486   1.58e-09         4.249e-03    5.74e+15
+    1e+12    764            76500    6.08e+04      0.061   6.31e-14         1.171e-04    4.01e+15
+    1e+24   3054           305500    9.79e+06      0.000   3.98e-27         1.372e-11    1.19e+11
+    1e+32   5430           543100    1.07e+08      0.000   6.31e-36         2.993e-18    2.60e+05
+    1e+40   8484           848500    7.66e+08      0.000   1.00e-44         1.048e-26    5.43e-03
+
+blocks, from logCost and columns >= 1: log L >= J^2 log 2; for J = 4 this is L >= 65536 (odd, so 65537)
+constructed histories, support exponent 104 at the first stage: log L_0 >= 16 log 106 = 74.62, L_0 >= 2.54e+32
+
+SU(2)      slope   0.372; smallest step of the coupling    3.4; first step of a constructed history    23; coupling per copy at the smallest bar  8.97e+05
+16 copies  slope   5.944; smallest step of the coupling   65.2; first step of a constructed history   439; coupling per copy at the smallest bar   5.6e+04
+36 copies  slope  13.374; smallest step of the coupling  147.6; first step of a constructed history   993; coupling per copy at the smallest bar  2.49e+04
