@@ -29,7 +29,7 @@ Theorem 1 of YM-GLUE4 gives a gap if two runs of a heat bath that start with one
 ### 1. Method
 
 See the registration for the formulas. The velocity b of the drawn link solves div(rho b) = -d(rho) for the exact single-link law, with the least E|b|^2; it stays bounded when the staples cancel. After every half-step a gauge direction lowers the sum of squares of the difference. The cost is the sum over links of its length.
-"Quenched" is the mean over histories of the slope of log n1(T) on the second half of the T range. It is less sensitive to rare large values than the slope of log A(T), and it is the smaller growth rate of the two in every expanding run except one, where they agree.
+"Quenched" is the mean over histories of the slope of log n1(T) on the second half of the T range. It is less sensitive to rare large values than the slope of log A(T). The two agree within errors, except at 2.3898 with L = 8, where a few histories with very large values dominate A(T).
 
 Checks: transport identities 2e-7; conservation law of the Maxwell limit, deviation 9e-4; mean plaquette .6271 at 2.3898 (YM-GLUE2: .6276) and .2430 at beta = 1.0 (one-plaquette value I_2/I_1 = .2402 plus a positive correction of order beta^5); a pure gauge difference is removed to 1e-15; finite difference of two full runs over one sweep, 5e-6.
 
@@ -74,7 +74,7 @@ Weight exp(beta sum s.s'), same single-site law, same transport, no gauge. For a
 | 2.2 | 144 | about 13 | .0000(2), four seeds | 0 | undecided |
 | 2.4 | 192 | 29(4) | -.0003(2) | -.2(2) | undecided |
 
-At 2.2 a free field would give .003, so its rate is excluded. The correlation length at 2.2 is poorly determined: the four seeds gave 14.3, 4.7(5.5), 9.8(9.0) and 12.5(3.1); "about 13" also uses the trend of the other rows. Single histories show bursts in which the difference grows by a factor of 100 and more.
+At 2.2 a free field would give .003, so its rate is excluded. The correlation length at 2.2 is poorly determined: the four seeds gave 14.3, 4.7(5.5), 9.8(9.0) and 12.5(3.1); "about 13" also uses the trend of the other rows. The fluctuations are large: at T = 1200 the average of A over 16 histories was 14, 44, 1.4 and 1.3 for the four seeds.
 
 ### 4. Predictions and outcome
 
@@ -105,7 +105,7 @@ rustc -O --edition 2021 -C target-cpu=native docs/plans/yang-mills-mass-gap/ledg
 - No second program and no outside reader. The check with finite differences uses the same formula for b.
 - Langevin dynamics with parallel transport, the setting of the averaged curvature criteria, was not run. The agreement of two couplings at 2.3898 suggests the same sign there; this is not a measurement.
 - No coupling of whole blocks, and no coupling that looks several steps ahead.
-- The mechanism of the growth was not studied. In the O(4) model it comes in bursts; whether these are single small lumps of the field was not checked.
+- The mechanism of the growth was not studied. In the O(4) model near the continuum a few histories dominate the average; whether single small lumps of the field cause this was not checked.
 - Growth of small differences in classical Yang-Mills dynamics is known from the 1990s (from memory, unverified). I did not search the literature for the heat-bath case and claim no priority.
 
 ## Questions
