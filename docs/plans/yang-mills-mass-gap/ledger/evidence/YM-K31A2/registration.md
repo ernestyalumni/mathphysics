@@ -14,10 +14,15 @@ norm to satisfy `0<=lambda<=6`, the conditional law to reduce to
 Require `c_0=c_*=1` by continuous limit at beta zero and the large-beta asymptotic
 `c_* ~ sqrt(pi/2) K^(3/2) exp(-2K)`.
 
-For coupling, require `(1-c)^T` only for the isolated one-defect frozen schedule, and
-`(1-c^N)^T` only for complete sequential all-link sweeps with absorbing identical coupling.
-Reject any claim that one late local success removes disjoint gauge-invariant disagreements or
-that fixed-`T` full-sweep bounds are volume-uniform.
+For coupling, distinguish binary disagreement probability from expected raw or gauge-quotient
+Hamming cost. In the isolated one-defect schedule with identical frozen other links, require the
+two conditional rows to coincide and the optimal post-update cost to vanish. The optional
+common-Haar/residual coupling has the weaker, suboptimal bound `(1-c)^T`; it is not an (E)
+escape test. For complete sequential all-link sweeps with absorbing identical coupling, require
+binary failure at most `(1-c^N)^T` and expected raw Hamming at most `N(1-c^N)^T` (or the actual
+terminal support diameter in place of `N`). Reject any claim that one late local success removes
+disjoint gauge-invariant disagreements, that the frozen example changes bad pins, or that
+fixed-`T` full-sweep bounds are volume-uniform.
 
 ## Reduction status
 
@@ -31,5 +36,22 @@ produced.
 Lane D returned **ACCEPT** with no replacements. It independently checked the six-staple
 quaternion reduction, Bessel normalization and expansion, monotonicity and aligned-staple
 sharpness, both minorants, all exact constants, both coupling schedules, the modulo-gauge
-obstruction, and the fixed-time volume loss. This closes the native single-link minorant
-question only; thick-block propagation remains open. Cross-family review remains pending.
+obstruction, and the fixed-time volume loss. That same-family review missed the distinction
+between binary failure probability and expected Hamming `R_T`, and incorrectly accepted the
+frozen-environment example as bad-pin escape.
+
+## Cross-family correction, 2026-12-24
+
+Codex review (tracker comment 2731) accepted the sharp constant but rejected those two coupling
+interpretations. The corrected note now proves `R_{ell,T}=0` after the first update in the
+identical frozen schedule, labels the common-Haar/residual bound as suboptimal and unrelated to
+(E), and replaces the full-sweep formula by
+
+\[
+ \Pr(\text{no all-success})\le(1-c^N)^T,\qquad
+ \mathbb E H_g\le\mathbb E H\le N(1-c^N)^T.
+\]
+
+It also states the `c^{-N} log N` requirement for expected cost below one and withdraws generic
+`R_1<1`. The native density result is unchanged. The next native question is Doeblin mixing of
+the actual pinned interior law followed by a uniform newly-generated-good-pin estimate.
