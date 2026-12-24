@@ -1,0 +1,6 @@
+linear side 2 links 12 boundary links 48 influence: 2.0000
+layer beta 30 L 8 side 2 boundary cold histories 64 links 12 boundary links 48: influence per link of the core, by depth of the core >= 1, 2, ...:  1.9908(0.0249) [2nd/1st half 1.00] {single coarse fields: median 2.00, 90% 2.26, largest 2.38, above one 1.000}
+linear side 4 links 144 boundary links 240 influence: 1.4093 0.5846
+layer beta 30 L 8 side 4 boundary cold histories 64 links 144 boundary links 240: influence per link of the core, by depth of the core >= 1, 2, ...:  1.4459(0.0327) [2nd/1st half 1.00] {single coarse fields: median 1.45, 90% 1.80, largest 2.00, above one 1.000}  0.6339(0.0318) [2nd/1st half 1.00]
+linear side 6 links 540 boundary links 576 influence: 1.0259 0.3100 0.1339
+layer beta 30 L 8 side 6 boundary cold histories 64 links 540 boundary links 576: influence per link of the core, by depth of the core >= 1, 2, ...:  1.0124(0.0212) [2nd/1st half 1.00] {single coarse fields: median 0.98, 90% 1.22, largest 1.54, above one 0.469}  0.3179(0.0106) [2nd/1st half 1.00]  0.1390(0.0067) [2nd/1st half 1.00]
