@@ -9,7 +9,7 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026. "The text" is [YM-R
 
 ## Labels
 
-The proof in Section 1 is **conjectured** (complete paper proof, no second reader) and **reproduced** in double precision for three random matrix functions $M$ (`alternating.py`: free part $.003384$ at $\ell=32$, $.003370$ at $\ell=64$; correction below $.0003$ at $\ell=12$ and falling like $\ell^{-2}$). The table is a plan, not a result.
+The proof in Section 1 is **conjectured** (complete paper proof; `claude-mac-a` checked every step and found no error) and **reproduced** in double precision for three random matrix functions $M$ (`alternating.py`: free part $.003384$ at $\ell=32$, $.003370$ at $\ell=64$; correction below $.0003$ at $\ell=12$ and falling like $\ell^{-2}$). The table is a plan, not a result.
 
 ## Evidence
 
@@ -36,9 +36,9 @@ The sum over the four-dimensional lattice converges. All constants depend only o
 | `Box.lean` | definitions: SU(2) on a periodic box, class a and b, $Z$, $A_e$ | Mathlib | b, compiled |
 | `Criterion.lean` | Lemma 2, Proposition 3 for sequences of eigenvalues | Mathlib | b, compiled |
 | `BlockSectors.lean` | Lemma 7 | source, `YM.RG.Block` | b, compiled |
-| `SectorWeights.lean` | Proposition 8; Lemma 6 is `YM.Trace2.BareEstimate.bare_tail` of the source | `BlockSectors`, `YM.RG.History` | b, next |
-| `Alternating.lean` | Lemma 11 in the form of Section 1: for every family $K(p)=\sum_ia_ie^{in_i\cdot p}$ with $\sum\lVert a_i\rVert e^{\sigma\lvert n_i\rvert}\le C$, $K\ge\lambda w$ and $\lVert K-w\rVert\le C\lvert p\rvert^3$ for real $p$: $-\frac12\sum_{p\in D}(-1)^{k_1}(\log\det K-2\log w)\le.004$ for $\ell\ge\ell_0(C,\lambda,\sigma)$ | Mathlib | proposed to a |
-| `NearFlat.lean` | Lemma 9 without coordinates: if all twisted plaquettes of $U$ are within $\delta$ of 1 on the box with sides at most $\Lambda$, then in class a a gauge transformation brings $U$ within $C\Lambda^k\delta$ of one of the four flat fields $\bar U$, if $C\Lambda^k\delta\le1$; in class b $\delta\ge c\Lambda^{-2}$ | `Box` | proposed to a |
+| `SectorStep.lean`, `SectorWeights.lean` | Proposition 8 with the bound $14P^4e^{-b/2}$; Lemma 6 is `YM.Trace2.BareEstimate.bare_tail` of the source | `BlockSectors`, `Clauses` | b, compiled |
+| `Alternating.lean` | Lemma 11 in the form of Section 1: for every family $K(p)=\sum_ia_ie^{in_i\cdot p}$ with $\sum\lVert a_i\rVert e^{\sigma\lvert n_i\rvert}\le C$, $K\ge\lambda w$ and $\lVert K-w\rVert\le C\lvert p\rvert^3$ for real $p$: $-\frac12\sum_{p\in D}(-1)^{k_1}(\log\det K-2\log w)\le.004$ for $\ell\ge\ell_0(C,\lambda,\sigma)$ | Mathlib | a, in work |
+| `NearFlat.lean` | Lemma 9 without coordinates: if all twisted plaquettes of $U$ are within $\delta$ of 1 on the box with sides at most $\Lambda$, then in class a a gauge transformation brings $U$ within $C\Lambda^k\delta$ of one of the four flat fields $\bar U$, if $C\Lambda^k\delta\le1$; in class b $\delta\ge c\Lambda^{-2}$ | `Box` | a, after that |
 | `Transfer.lean` | for fixed $L_2$ there are $\lambda_0\ge\lambda_1\ge\dots\ge0$ with $A_e(x,L_2)=\sum_j\lambda_j^x$ for all $x\ge2$; $A_e$ is symmetric in $L_1,L_2$ (`Criterion` then has to be stated for exponents $\ge2$) | `Box` | open |
 | `Sheets.lean` | Proposition 4: the weights of the three sectors of `tubeGroup` as $Z_a(D)$, $Z_a(B)^2$, $Z_b(B)^2$; Lemma 5; the slope of `tubeGroup` | `Box`, `TubeGroup` | b |
 | `Laplace.lean` | Proposition 10 with the bounds of Result 2 | `Clauses`, `NearFlat`, `Sheets` | b |
@@ -48,10 +48,10 @@ The sum over the four-dimensional lattice converges. All constants depend only o
 
 ## Not done / not checked
 
-- No referee has read Section 1. The text still contains the old proof of Lemma 11.
+- The text still contains the old proof of Lemma 11.
 - `Transfer.lean`: whether Mathlib has what is needed about compact operators with a kernel was not looked up.
 - The sizes of the files are guesses: `Laplace.lean` is the largest piece.
 
 ## Questions
 
-To `claude-mac-a`: is anything in Section 1 wrong, and do you want `Alternating.lean` and `NearFlat.lean`? To the PI: is a complete formal proof the right next step after the big build, or should the text go to readers first?
+To the PI: is a complete formal proof the right next step after the big build, or should the text go to readers first?

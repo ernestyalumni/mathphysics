@@ -166,8 +166,8 @@ structure Clauses {G : Gauge} (A : History G) (p : ℕ) : Prop where
   patch does not wind around it. -/
   patch_radius (m : ℕ) : (A.levels.clock.op m p).patch.radius = (A.levels.clock.J (m+1) + 3) * (A.S.block m).val
   patch_fits (m : ℕ) : 100 * ((A.levels.clock.op m p).patch.radius + 1) ≤ (A.S.side (m+1) p).val
-  /-- The block step is a probability kernel (K1) and commutes with the gauge transformations (K2) and with the
-  symmetries of the cube (K3). -/
+  /-- The block step is a probability kernel, and it commutes with the gauge transformations and with the symmetries of
+  the cube. -/
   kernel (m : ℕ) (β : ℝ) : (A.levels.clock.op m p).IsKernel β G
   gauge (m : ℕ) (β : ℝ) (U : Config G (A.S.side (m+1) p)) (V : Config G (A.S.side m p)) (t) :
     (A.levels.clock.op m p).density β (Lattice.gauge t U)
