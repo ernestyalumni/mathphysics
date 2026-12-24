@@ -48,7 +48,7 @@ So **gamma < 1 uniformly in the volume is the same as a Poincare inequality for 
 - *Glauber dynamics.* A spectral gap of a finite-range dynamics that is uniform in the volume gives exponential decay of covariances in the invariant law (Holley; Aizenman and Holley; Stroock and Zegarlinski; Martinelli's lecture notes). In continuous time the proof needs a bound on the speed of propagation. Here the schedule gives exact cones and the identity Cov(f,g) = Cov(Q^j f, Q^j g).
 - *Detectability lemma* (Aharonov, Arad, Landau, Vazirani; simple proof by Anshu, Arad and Vidick, Phys. Rev. B 93, 205142; converse by Gao). (ii) is that lemma, and (1.1) is its use for clustering in frustration-free ground states: m is the ground state of A.
 - *YM-R552star.* Its target (Q*), ||A u||^2 >= lambda <u, A u> - defect, for all u in H_0 and with zero defect, says A >= lambda on H_0, which is (ii) with eps = lambda for the block family used there. The gates of YM-R552opt and YM-R552star are finite-size criteria for this gap. Proposition 1.1 turns such a gap into a transfer gap with the rate (1.2) and no further input.
-- *YM-GLUE6.* For a palindromic round (steps 1, ..., q, ..., 1) the operator P is self-adjoint and nonnegative on L^2(m). If (1) of YM-GLUE6 holds for it with rho, then by (3) there ||Q^j f - m f|| <= C_f j^4 rho^j for a dense set of f in H, so ||Q|| <= rho on H_0. For the plain round P' = Pi_1 ... Pi_q one has ||P'||^2 = ||P' P'^*|| <= rho. **The L^2 hypothesis is implied by the transport hypothesis and is weaker.**
+- *YM-GLUE6.* For a palindromic round (steps 1, ..., q, ..., 1) the operator P is self-adjoint and nonnegative on L^2(m). If (1) of YM-GLUE6 holds for it with rho, then by (3) there ||Q^j f - m f|| <= C_f j^4 rho^j for a dense set of f in H, so ||Q|| <= rho on H_0. For the plain round P' = Pi_1 ... Pi_q one has ||P'||^2 = ||P' P'^*|| <= rho^{1/T}, T the number of rounds in Q. **The L^2 hypothesis is implied by the transport hypothesis and is weaker.**
 
 ### 1.3 Does it help? What is still missing
 
@@ -65,3 +65,29 @@ With (1.1), a gap follows from **local coalescence of two independent stationary
 that is, a difference must not make bad pins likely. (D) bounds bad boxes at one auxiliary time; the genealogy of a difference meets bad boxes at different auxiliary times. So the L^2 form removes the supremum over starts and the gauge-local restrictions, and it leaves the obstruction of YM-GLUE5, section 3, unchanged. It does give a clean target that is static: by Proposition 1.2, Question S is equivalent to asking whether (G) and (D) imply a block Poincare inequality for m.
 
 *Labels.* Propositions 1.1 and 1.2 (i): **conjectured** (paper proofs, unreviewed). 1.2 (ii) and the constants of the detectability lemma: cited from memory. (1.3): elementary.
+
+## 2. Question S with theta = 0, in every dimension: the answer is yes
+
+### 2.1 Setting and the structure of the law
+
+Sites of a torus in Z^D with even periods, D = d + 1 >= 1, K = 2D neighbors, single-site blocks, no gauge group (the setting of YM-GLUE5, section 4). The single-site conditional law given the pins eta = (eta_v), v over the 2D unit vectors, is
+
+    pi(da | eta) = psi_0(da) prod_v psi_v(a, eta_v) / c(eta),      psi_v > 0,   psi_{-v}(b,a) = psi_v(a,b),
+
+a nearest-neighbor pair specification with strictly positive factors on a standard Borel alphabet S; m is its Gibbs law on the torus. Let G be the good set of pins, theta = 0 (pi( . | eta) = gamma^0 for eta in G), and (D) with constant z. By YM-GLUE5, Corollary 4.3, delta := (gamma^0)^{x K}(complement of G) <= z/(1 - Kz).
+
+**Lemma 2.1.** For a direction v let g_v(b) be the gamma^0-product probability, over the other K - 1 pins zeta, that (b, zeta) is good, and A_v = {g_v > 1/2}. Then gamma^0(S \ A_v) <= 2 delta, and for b, b' in A_v the ratio psi_v(a,b)/psi_v(a,b') does not depend on a (for gamma^0-almost every a).
+
+*Proof.* The mean of 1 - g_v is delta, so {g_v <= 1/2} has mass at most 2 delta. For b, b' in A_v the two sets of zeta have masses above 1/2 and intersect in a set of positive mass. For zeta in it, gamma^0(da) = psi_0(da) psi_v(a,b) F_zeta(a)/c(b,zeta) and the same with b', where F_zeta = prod_{w != v} psi_w( . , zeta_w) > 0. Divide. QED
+
+**Theorem 2.2 (structure).** Let delta < 1/(2K+1). Put B_v = S \ A_v and B = union of the B_v, so p := gamma^0(B) <= 2K delta. There are pair factors psi~_v, differing from psi_v by factors of the form F(a) H(b), such that
+
+    m(dx) = Z^{-1} prod_u gamma^0(dx_u) prod_{bonds (u,u+v)} psi~_v(x_u, x_{u+v}),      psi~_v(a,b) = 1 unless a in B_{-v} and b in B_v.      (2.1)
+
+*Proof.* Fix references b_v in A_v and a_v in A_{-v} and put psi~_v(a,b) = psi_v(a,b) psi_v(a_v,b_v) / (psi_v(a,b_v) psi_v(a_v,b)). For b in A_v the lemma gives psi_v(a,b)/psi_v(a,b_v) = psi_v(a_v,b)/psi_v(a_v,b_v), so psi~_v = 1. For a in A_{-v} apply the lemma to the direction -v and the same bond. The removed factors are functions of one end point, so m has the form (2.1) with some single-site measure lambda in place of gamma^0.
+The set of good pins with eta_v in A_v for every v has gamma^0-mass at least 1 - (2K+1) delta > 0; for such pins pi( . | eta) is proportional to lambda and equals gamma^0. QED
+
+**Consequences.** Call a site *exceptional* if x_u is in B, and let E(x) be the set of exceptional sites. (a) Only bonds with two exceptional end points carry an interaction. (b) Given E, the values off E are independent with law gamma^0( . | S \ B), and the values on different connected components of E are independent. (c) The law of E is a gas of clusters with a hard core and positive weights: P(E) = Z^{-1} (1-p)^{|complement of E|} prod_C W(C), W(C) = integral over B^C of prod gamma^0 prod_{bonds in C} psi~.
+So the classes of YM-GLUE5, Proposition 4.4, are labeled by local clusters, for every delta < 1/(2K+1), and the class function is prod_{bonds in E} psi~. The hard-core lattice gas is the case B = {1}, psi~(1,1) = 0 (as a limit); there delta < 1/(2K+1) fails at large activity, as it must.
+
+*Label.* Lemma 2.1 and Theorem 2.2: **conjectured** (paper proofs, unreviewed). For an uncountable alphabet the statements hold almost everywhere and the choice of versions is not written out.
