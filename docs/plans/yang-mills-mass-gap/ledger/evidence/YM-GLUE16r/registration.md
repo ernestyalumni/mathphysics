@@ -35,3 +35,11 @@ Program: `patch_step.rs`, a copy of `one_step.rs` of YM-GLUE16 with one new kind
 - (V2) The spread of the single-history slopes in the author's output files gives the variance per sweep of the logarithm of the difference. In the Gaussian approximation the mean decays more slowly than the typical history by half that variance. This is computed from the committed files; no run.
 
 At most four threads, lowest priority, batches of at most fifteen minutes. No rule changes after the first run.
+
+## Addendum 1 (07:55 UTC, after runs G0 to G2c and V1 were read; before the runs below)
+
+Outcome so far by the rules: G0 validates the program (single-history slope .2725(89) against .2742(60)). G1a, G1b, G2a, G2b and G2c all **expand**. V1 gives .1406(14) at L = 16, inside the predicted range.
+
+(W) Coverage of the second program of YM-GLUE16 (`independent_one_step.rs`, unchanged), which the author ran for one direction at beta = 2.0 only: one direction, spacing two, L = 8, T = 40, 32 histories, at beta = 1.8 and 11949/5000. **Rule:** agreement with run 7 of the first program (single-history slopes .1520(22) and .2730(86)) within three combined standard errors. **Prediction:** agreement at both (80 percent).
+
+(G3) One more patch run to see how small a region suffices: L = 12, R = 2, delta = 0, T = 60, 32 histories with two fields. **Prediction:** does not expand (65 percent).
