@@ -2,10 +2,11 @@
 A free link becomes the mean of its six staples; links on lines of spacing b stay zero. The decay rate is
 read from the gauge-invariant norm |dA|, so no gauge step is needed. Same half-step order as one_step.rs."""
 import sys, numpy as np
-def rate(L, b, sweeps=60, seeds=4):
+def rate(L, b, sweeps=60, seeds=4, dirs=(0, 1, 2, 3)):
+    # dirs: the directions that are coarsened. (x, m) is held if x_n = 0 mod b for every n in dirs other than m.
     x = np.indices((L,)*4)                                   # coordinates, axis n = direction n
     even = x.sum(0) % 2 == 0
-    held = [np.all([x[n] % b == 0 for n in range(4) if n != m], axis=0) if b else np.zeros((L,)*4, bool) for m in range(4)]
+    held = [np.all([x[n] % b == 0 for n in dirs if n != m] + [np.ones((L,)*4, bool)], axis=0) if b else np.zeros((L,)*4, bool) for m in range(4)]
     up = lambda a, n: np.roll(a, -1, axis=n)
     dn = lambda a, n: np.roll(a, 1, axis=n)
     def F2(A):
@@ -31,3 +32,7 @@ def rate(L, b, sweeps=60, seeds=4):
 for b, L, T in ((2, 8, 200), (2, 12, 200), (4, 8, 1200), (4, 12, 600)):   # |dA| reaches the rounding floor of the gauge part near rate*T = 35
     k, e = rate(L, b, T, 2)
     print(f"b {b} L {L}: decay rate of the free field per sweep {k:.5f} (spread over starts {e:.5f})")
+print()
+for dirs, T in (((0,), 30), ((0, 1), 60), ((0, 1, 2), 120), ((0, 1, 2, 3), 200)):
+    k, e = rate(8, 2, T, 2, dirs)
+    print(f"b 2 L 8, directions coarsened {len(dirs)}: decay rate of the free field per sweep {k:.5f} (spread over starts {e:.5f})")

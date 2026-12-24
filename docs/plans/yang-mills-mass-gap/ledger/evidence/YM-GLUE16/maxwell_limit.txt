@@ -2,3 +2,8 @@ b 2 L 8: decay rate of the free field per sweep 0.12995 (spread over starts 0.00
 b 2 L 12: decay rate of the free field per sweep 0.13308 (spread over starts 0.00312)
 b 4 L 8: decay rate of the free field per sweep 0.01313 (spread over starts 0.00000)
 b 4 L 12: decay rate of the free field per sweep 0.01315 (spread over starts 0.00001)
+
+b 2 L 8, directions coarsened 1: decay rate of the free field per sweep 0.47252 (spread over starts 0.00463)
+b 2 L 8, directions coarsened 2: decay rate of the free field per sweep 0.42541 (spread over starts 0.03131)
+b 2 L 8, directions coarsened 3: decay rate of the free field per sweep 0.20169 (spread over starts 0.01292)
+b 2 L 8, directions coarsened 4: decay rate of the free field per sweep 0.12995 (spread over starts 0.00000)

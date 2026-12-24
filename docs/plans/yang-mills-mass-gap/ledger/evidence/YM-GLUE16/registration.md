@@ -54,3 +54,26 @@ Check for run 5: the rate of the free (Maxwell) field with held lines, from a se
 
 `one_step.rs` is `coupled_runs.rs` of YM-GLUE14 with 32 changed lines; all its checks were repeated (`check-output.txt`). One trial with beta = 1.8, b = 2, L = 8 and 4 histories was made to measure the speed. It gave k = -.090(2) and is not used, but it was seen before the runs: prediction 1 will probably fail.
 Free field with held lines, separate linear program (`maxwell_limit.py`): the rates are in `maxwell_limit.txt`.
+
+## Change to run 5
+
+Written after runs 1 to 3 and the first part of run 2. At beta = 10^4 the transport table of the run mode overflows and every slope is NaN. Run 5 is made at beta = 30 instead (cold start), where the correction to the free field should be a few percent.
+Run 2 at 11949/5000, L = 12 is undecided after the first seed (k = .0099(43)). As the rule asks, it is repeated with three new seeds (32, 33, 34) and pooled.
+The smallest k of run 1 is at beta = 2.0, so run 4 uses 2.0 and 11949/5000. Run 6 uses beta = 1.8, 11949/5000 and 3.0.
+
+## Second registration: one direction at a time
+
+Written after runs 1 to 5. Result so far by the rule: for spacing two the step contracts at beta <= 1.4 and beta >= 2.6, expands from 1.6 to 2.2, and is marginal at 11949/5000 (L = 8: +.017(5), contracting; L = 12, four seeds pooled: +.007(3), undecided). Prediction 1 failed. Random and frustrated coarse links make it expand also at 11949/5000.
+
+*Idea.* A step of factor two can be made one direction after the other. If only direction 0 is coarsened, every link in the layers x_0 even and every link of direction 0 is held. The free links form separate three-dimensional layers, each held from both sides. In the free field a difference then dies out at .47 per sweep, against .13 for four directions at once (`maxwell_limit.txt`). The program now takes the number of coarsened directions; run 1 at beta = 1.8 is reproduced exactly by the new version.
+
+**Runs**, L = 8, spacing two, 32 histories with two fields:
+(7) one direction, typical pins, beta = 1.4, 1.6, 1.8, 2.0, 2.2, 11949/5000, 2.6, 3.0; T = 40.
+(8) two and three directions, typical pins, beta = 1.8, 2.0, 2.2, 11949/5000; T = 60.
+(9) one direction, cancelling pins: held layers +1 and -1 in turn, direction 0 equal to 1. The two held staples of every free link cancel, so each free layer is a three-dimensional theory on its own. beta = 2.0, 11949/5000; T = 60.
+(10) one direction, random pins, the same two couplings; T = 60.
+Run 6 (second program) is made for one direction as well, at beta = 2.0.
+
+**Rule.** As before. *A step in one direction contracts at every coupling* for typical pins if k > 0 by three standard errors at all eight couplings.
+
+**Predictions.** (7) Yes, smallest k above .1. Confidence 85 percent. (8) Two directions contract at all four couplings: 60 percent. Three directions do not at 2.0: 70 percent. (9) Expands at both couplings: 60 percent. (10) Contracts at both: 55 percent.
