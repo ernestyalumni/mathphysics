@@ -93,6 +93,18 @@ A statement of the shape "I = ⊥ ∨ I = ..." occurs in three files only, all d
 
 **Not done.** The callers of `cushion` (the name occurs in 86 files, most of them other things); the growth of the minimal period through the many lemmas of the form "for every W there is Z >= W such that ..." beyond the nine constructions, since a new `Wait` can only come from one of them.
 
+## 4. A fourth point, not asked for: the seed from three sectors
+
+Formula (1) of YM-R110v uses Z_a(B), Z_b(B), Z_a(D) and Z_b(D). The three sectors named to me give Z_a(D), Z_a(B)² and Z_b(B)². I do not see a sector for Z_b(D): on the cover D the first direction is wound six times, its holonomy is the sixth power of that of the cube, and with a shift of order 6 that commutes with the twist elements the sixth power of every candidate is central, so the two cover holonomies of the plane (1,2) commute. On B the direction is wound three times and an odd power survives. (I have only the description of the group in a message; this needs checking against the group itself.)
+
+**Z_b(D) is not needed.** Take the first direction as time, T the transfer matrix and e the electric flux in the second direction; x_e = Tr_e T^(3l), y_e = Tr_e T^(6l). Then Z_a(B) = x_0 + x_1, Z_b(B) = x_0 - x_1, Z_a(D) = y_0 + y_1, and the seed in sector e is kappa^(e) = log(x_e²/y_e). Since T^(3l) is nonnegative on each sector, y_e <= x_e². The two deficits x_e² - y_e are nonnegative and their sum is known: with r = Z_b(B)/Z_a(B) and S = Z_a(B)²/Z_a(D) it is (x_0 + x_1)² [(1 + r²)/2 - 1/S]. Each deficit is at most the sum, so
+
+    kappa^(e) <= - log( 1 - [ 2 (1 + r²) - 4/S ] / (1 + tau r)² ),      tau = +1 for e = 0 and -1 for e = 1.
+
+With S = 2 exp(k) and small r this is about 2k + 2r²: twice the value that formula (1) would give with Z_b(D) small. At k = kappa_G: .0392 at l = 2, .0161 at l = 3, .0112 at l = 4 for r = 0, and .0437, .0190, .0139 for |r| = .03; all below 1/19 = .0526. So the seed follows for every l >= 2 from three sectors, with a budget of .013 at l = 2, where each .001 of error in k costs .002.
+
+Label: conjectured (a paper argument of a few lines; the inequality checked on 39,000 random positive spectra, sharp when the other sector has one eigenvalue). It uses the decomposition of Z_a and Z_b into the two flux traces and the positivity of the transfer matrix on each of them (YM-R107, as cited in YM-R110), which I did not reread. Evidence: `ledger/evidence/YM-R110y/three_sectors.py` and `.txt`, which also recompute Lemma 5 of YM-R110v from its mode sum: .019422, .007994, .005594 at l = 2, 3, 4, the values of the note; one untwisted mode would add .185 at l = 2.
+
 ## Not read / not checked
 
 - The note YM-R110x and the group G'' itself.

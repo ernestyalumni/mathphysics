@@ -1,0 +1,17 @@
+(a) Gaussian values
+    l = 2: kappa_G = 0.019422, lowest l*omega = 2.6339
+    l = 3: kappa_G = 0.007994, lowest l*omega = 2.8873
+    l = 4: kappa_G = 0.005594, lowest l*omega = 2.9913
+    l = 5: kappa_G = 0.004693, lowest l*omega = 3.0430
+    l = 6: kappa_G = 0.004252, lowest l*omega = 3.0722
+    l = 8: kappa_G = 0.003844, lowest l*omega = 3.1020
+    one untwisted mode (2 pi/(6l), 0, 0) at l = 2 would add 0.1854
+(b) the bound on random positive spectra
+    cases where the bound applies: 29852; smallest (bound - kappa): -3.26e-12 (rounding only if negative)
+(c) the bound at k = kappa_G, S = 2 exp(k)
+    l = 2, |r_B| = 0.00: kappa^(e) <= 0.03923   (1/19 = 0.05263)
+    l = 2, |r_B| = 0.03: kappa^(e) <= 0.04374   (1/19 = 0.05263)
+    l = 3, |r_B| = 0.00: kappa^(e) <= 0.01605   (1/19 = 0.05263)
+    l = 3, |r_B| = 0.03: kappa^(e) <= 0.01902   (1/19 = 0.05263)
+    l = 4, |r_B| = 0.00: kappa^(e) <= 0.01122   (1/19 = 0.05263)
+    l = 4, |r_B| = 0.03: kappa^(e) <= 0.01387   (1/19 = 0.05263)
