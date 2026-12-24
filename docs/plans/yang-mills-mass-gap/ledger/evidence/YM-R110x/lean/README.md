@@ -88,8 +88,8 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 
 ## How to repeat the check
 
-`python3 -I patch_source.py SOURCE_LEAN_DIR OUT` writes the 18 files and stops if a place is not found exactly once. `sched.py` compiles the chain up to `YM.MergeProof.North.Bardo` (5,256 modules) with the changed files in place of the originals, `run-own.sh NAME` one of my files. Everything runs in an offline container with the Lean version and the Mathlib objects of the source (Lean 4.32.0).
+`python3 -I patch_source.py SOURCE_LEAN_DIR OUT` writes the 18 files and stops if a place is not found exactly once. `sched.py` compiles the chain up to `YM.MergeProof.North.Bardo` (5,256 modules) with the changed files in place of the originals, `run-own.sh NAME` one of my files. Everything runs in an offline container with the Lean version and the Mathlib objects of the source (Lean 4.32.0). `norand.c` is preloaded in that container (`gcc -shared -fPIC -o norand.so norand.c -ldl`): it only gives the kernel the advice MADV_RANDOM for mapped object files, which keeps the memory in use under the limit of the container. The data that Lean reads and its checks are unchanged.
 
 ## Result
 
-LEAN-STATUS
+LEAN-STATUS (to be replaced when the build ends). Interim, December 24, 2026, 15:31 UTC: 2,490 of 5,256 modules have an object, no module has failed. `ShortHistory.lean` and `HypothesisS.lean` have not been compiled, so hypothesis (S) is not yet checked by Lean.
