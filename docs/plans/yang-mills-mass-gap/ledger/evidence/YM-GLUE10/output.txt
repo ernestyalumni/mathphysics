@@ -1,0 +1,14 @@
+D = 2, core half-width 2, outer half-width 192, mass 0
+  b =   6  rho = 0.32232067  corrected r = 0.32253288  r (b+1)^(D/2) = 2.25773  s = -
+  b =  12  rho = 0.17383228  corrected r = 0.17422797  r (b+1)^(D/2) = 2.26496  s = 0.9948
+  b =  24  rho = 0.08991012  corrected r = 0.09067404  r (b+1)^(D/2) = 2.26685  s = 0.9987
+  b =  48  rho = 0.04475630  corrected r = 0.04627246  r (b+1)^(D/2) = 2.26735  s = 0.9997
+D = 3, core half-width 1, outer half-width 40, mass 0
+  b =   4  rho = 0.13623315  corrected r = 0.13635686  r (b+1)^(D/2) = 1.52452  s = -
+  b =   8  rho = 0.05597605  corrected r = 0.05627446  r (b+1)^(D/2) = 1.51941  s = 1.5057
+  b =  16  rho = 0.02086462  corrected r = 0.02165056  r (b+1)^(D/2) = 1.51755  s = 1.5019
+D = 2, core half-width 2, outer half-width 192, mass 0.25
+  b =   6  rho = 0.16855778  corrected r = 0.16866875  r (b+1)^(D/2) = 1.18068  s = -
+  b =  12  rho = 0.03055282  corrected r = 0.03062236  r (b+1)^(D/2) = 0.39809  s = 2.7562
+  b =  24  rho = 0.00124841  corrected r = 0.00125902  r (b+1)^(D/2) = 0.03148  s = 4.8804
+  b =  48  rho = 0.00000257  corrected r = 0.00000265  r (b+1)^(D/2) = 0.00013  s = 9.1566
