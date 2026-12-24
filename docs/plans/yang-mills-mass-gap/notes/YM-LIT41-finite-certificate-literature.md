@@ -63,7 +63,7 @@ d is the space-time dimension. "Uniform" means independent of the spatial volume
 | Mihajlovic, Thms 18.1, 20.4 | uniform | SU(2), 4D | three-link block | <= 0.354, under imported Assumptions 17.1, 17.2 | gap >= 0.000597; that route fails for >= 0.3559 | interval certificate | b, c, e |
 | Bhattacharjee et al., Zenodo 23895262 (record only) | uniform | SU(2), SU(3), 4D | blocks | SU(2) <= 0.351 | gap; one-cube Dobrushin-Shlosman reduction | ball arithmetic, Lean | b, c, e |
 | Cohen, alphaXiv 2612 (summary page only) | uniform | SU(2), 4D | single links | < 0.1310308 | exact threshold of the TV Dobrushin criterion | computer-assisted, no human review | b, e |
-| OpenRSI issue 4256 (issue page only) | uniform | SU(2), 4D | finite volumes, pinned | <= 0.55 | heat-bath gap >= 1/100, uniqueness (not a transfer gap) | exact rationals, "AI-checked" | b, c, e |
+| OpenRSI issue 4256 (issue page only) | uniform | SU(2), 4D | finite volumes, pinned | <= 0.55 | heat-bath gap >= 1/100, uniqueness; its covariance bound (B.2) would also give a transfer gap >= .044 (YM-GLUE12, section 4) | exact rationals, "AI-checked" | b, c, e |
 | Shen-Zhu-Zhu, arXiv:2204.12737v1 | uniform | SU(N), any d | Z^d | 4D: < 1/12 | LSI, mass gap of correlations | analytic | e |
 | Cao-Nissim-Sheffield, arXiv:2509.04688v2 | uniform | U(N), SU(N), SO(2N) | tori | SU(2), 4D: < 1/6 | area law via slab sigma-model decay | analytic | b, e |
 | Romanov, ai.viXra 2610.0069v1 | uniform | SU(2), 3D | forest gauge | < 4/7 | gap >= -log(7 beta_W/4) | analytic, Lean counts | b, e |

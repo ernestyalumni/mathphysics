@@ -90,7 +90,7 @@ Larger clusters lower the threshold 5/6, since a pair of links then lies in more
 
 ## Not done
 
-- **No second reader, no second program.** The runs were exploratory and were not registered.
+- **No full second reading, no second program.** The runs were exploratory and were not registered. Kimi K3.1 Pro was given Lemma 2 with its proof and the bound for an integrated link, and answered "correct" without showing any step; this is weak support.
 - The character expansion used for V_0 has not been compared with a direct integration.
 - Chen's programs were read (`pin55.py`) or downloaded, and not run.
 - The torus, where the holonomies of the lines of S remain free.
