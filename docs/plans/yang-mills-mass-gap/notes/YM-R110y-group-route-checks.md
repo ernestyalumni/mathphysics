@@ -103,7 +103,7 @@ Formula (1) of YM-R110v uses Z_a(B), Z_b(B), Z_a(D) and Z_b(D). The three sector
 
 With S = 2 exp(k) and small r this is about 2k + 2r²: twice the value that formula (1) would give with Z_b(D) small. At k = kappa_G: .0392 at l = 2, .0161 at l = 3, .0112 at l = 4 for r = 0, and .0437, .0190, .0139 for |r| = .03; all below 1/19 = .0526. So the seed follows for every l >= 2 from three sectors, with a budget of .013 at l = 2, where each .001 of error in k costs .002.
 
-Label: conjectured (a paper argument of a few lines; the inequality checked on 39,000 random positive spectra, sharp when the other sector has one eigenvalue). It uses the decomposition of Z_a and Z_b into the two flux traces and the positivity of the transfer matrix on each of them (YM-R107, as cited in YM-R110), which I did not reread. Evidence: `ledger/evidence/YM-R110y/three_sectors.py` and `.txt`, which also recompute Lemma 5 of YM-R110v from its mode sum: .019422, .007994, .005594 at l = 2, 3, 4, the values of the note; one untwisted mode would add .185 at l = 2.
+Label: conjectured (a paper argument of a few lines; the inequality checked in the 29,852 of 40,000 random cases where its right side is defined, sharp when the other sector has one eigenvalue). It uses the decomposition of Z_a and Z_b into the two flux traces and the positivity of the transfer matrix on each of them (YM-R107, as cited in YM-R110), which I did not reread. Evidence: `ledger/evidence/YM-R110y/three_sectors.py` and `.txt`, which also recompute Lemma 5 of YM-R110v from its mode sum: .019422, .007994, .005594 at l = 2, 3, 4, the values of the note; one untwisted mode would add .185 at l = 2.
 
 ## Not read / not checked
 
