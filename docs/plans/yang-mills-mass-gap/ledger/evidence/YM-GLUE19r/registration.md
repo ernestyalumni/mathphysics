@@ -82,3 +82,17 @@ Written after S4, S7, the validations V4 to V7 and the runs L and B4 for the bes
 - (C1) For the remark that the pin on one link moves the gap little: C4 at 1.0 with the pin of link 0 replaced by zero, by its negative and by a perpendicular pin of length 3; and the zero field with one pin of length 3. Basis B1.
 
 **Predictions.** (P12) The best field of S9 is below C4 in B1 at 1.0 by .01 to .04 (55 percent); it is not below C4 (25 percent). (P13) Its G_3 at 1.0 is below .5 by three standard errors (25 percent). (P14) In C1 every value differs from its reference by less than .01 (80 percent).
+
+## Addendum 4, December 24, 2026, 10:10 UTC: an error in the scratch surrogate, and the crossing of C4
+
+**Error found.** S9 was measured: its eight fields have values .636 to .670 at 1.0 and .690 to .718 at .9, far above C4 (.5581, .6191). P12 failed. I then compared the quadratic form of the scratch program with finite differences of the action and found a wrong sign in its antisymmetric term (the term sin(theta) n.(y_i x y_j); it vanishes for sign patterns, which is why the count over sign patterns of addendum 1 was not affected). After the correction the form agrees with finite differences to 2e-8, and the same search from twelve random starts ends ten times at the value of C4, with a triple smallest eigenvalue, and twice at the value of the second pattern of S7. So the S9 fields came from a faulty program and say nothing; the corrected surrogate proposes no field beyond C4.
+
+**C1 was run** (`C1_beta1.0.txt`): P14 failed for C4, where one pin moves the value by .011 to .020; at zero field one pin of length 3 moves it by .0004(15).
+
+**Changes to runs not yet made.** S8 from the S9 field is run at 1.0 only, as a control of whether the local search descends from a poor field. S8 from C4 at 1.0 was started and stopped after its first line (to free the threads for the corrected surrogate) and is run again from the beginning.
+
+**Added runs.**
+- (X) C4 at beta = 1.02, 1.04, 1.06, 1.08, 1.10: the span of f and h f, and the lags, to bracket the coupling where its bound crosses 1/2. Rule as in addenda 1 and 2.
+- (M) C4 with all lengths 2.5 and 2.75 at 1.0, basis B1, to test that the bound |V_l| <= 3 binds.
+
+**Predictions.** (P15) The first coupling of the five at which G_3 + 3 sigma < 1/2 is 1.04 or 1.06 (65 percent). (P16) Both fields of M have values above C4 (85 percent).
