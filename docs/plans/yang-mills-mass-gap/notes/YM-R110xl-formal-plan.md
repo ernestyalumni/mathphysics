@@ -4,8 +4,8 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026. "The text" is [YM-R
 
 ## Result
 
-1. **All steps of the text can be written in Lean with what is at hand.** Each remaining paper proof is one file with a statement that does not depend on the others (table below). Two steps became easier today: Lemma 6 is already a theorem of the November source for every compact gauge group, and Lemma 11 has an elementary proof (Section 1), without zeros of analytic functions.
-2. **One-sided bounds are enough.** Lemma 5 needs only upper bounds for $k$ and $r$: $k\le.004$ and $r\le\frac1{1000}$ give $\kappa^{(e)}\le.00804$, $\frac{12}5\kappa^{(e)}\le.0193$, and the gap $1.3/\ell$ of Theorem 1 as before ($-\frac13\log.0193=1.315\dots$). So Section 6 has to give an upper bound for $Z_0(h_B)$, a lower bound for $Z_0(h_D)$ and a crude upper bound for $Z_0(h_b)$. The lower bound (c) for $h_B$ follows on the finest lattice from $Z_a(D)\le Z_a(B)^2$.
+1. **All steps of the text can be written in Lean with what is at hand.** Each paper proof is one file, or a few, with a statement that does not depend on the others (table below). State on December 24, 2026, 19:55 UTC: what is left are the estimates on the coarsest lattice (Section 6 of the text; Lemma 11 is done except for one step) and the existence of the histories (big build). Everything between these two and the gap is compiled: `finest_gap` in `BoxGap.lean`. Two steps became easier today: Lemma 6 is already a theorem of the November source for every compact gauge group, and Lemma 11 has an elementary proof (Section 1), without zeros of analytic functions.
+2. **One-sided bounds are enough.** Lemma 5 needs only upper bounds for $k$ and $r$: $k\le.004$ and $r\le\frac1{1000}$ give $\kappa^{(e)}\le.00804$, $\frac{12}5\kappa^{(e)}\le.0193$, and the gap $1.3/\ell$ of Theorem 1 as before ($-\frac13\log.0193=1.315\dots$). The Lean files use slightly larger numbers, to leave room for the errors of Laplace's method: $k\le.0041$ gives $\kappa^{(e)}\le.0084$ and $\frac{12}5\cdot.0084=.02016\le e^{-3.9}$, again the gap $1.3/\ell$. So Section 6 has to give an upper bound for $Z_0(h_B)$, a lower bound for $Z_0(h_D)$ and a crude upper bound for $Z_0(h_b)$. The lower bound (c) for $h_B$ follows on the finest lattice from $Z_a(D)\le Z_a(B)^2$.
 
 ## Labels
 
@@ -34,23 +34,25 @@ The sum over the four-dimensional lattice converges. All constants depend only o
 | File | Statement | Needs | Who, state |
 |---|---|---|---|
 | `Box.lean` | definitions: SU(2) on a periodic box, class a and b, $Z$, $A_e$ | Mathlib | b, compiled |
-| `Criterion.lean` | Lemma 2, Proposition 3 for sequences of eigenvalues | Mathlib | b, compiled |
+| `Criterion.lean` | Lemma 2, Proposition 3 for families of eigenvalues with summable squares, exponents $\ge2$ | Mathlib | b, compiled |
 | `BlockSectors.lean` | Lemma 7 | source, `YM.RG.Block` | b, compiled |
 | `SectorStep.lean`, `SectorWeights.lean` | Proposition 8 with the bound $14P^4e^{-b/2}$; Lemma 6 is `YM.Trace2.BareEstimate.bare_tail` of the source | `BlockSectors`, `Clauses` | b, compiled |
-| `Alternating.lean` | Lemma 11 in the form of Section 1: for every family $K(p)=\sum_ia_ie^{in_i\cdot p}$ with $\sum\lVert a_i\rVert e^{\sigma\lvert n_i\rvert}\le C$, $K\ge\lambda w$ and $\lVert K-w\rVert\le C\lvert p\rvert^3$ for real $p$: $-\frac12\sum_{p\in D}(-1)^{k_1}(\log\det K-2\log w)\le.004$ for $\ell\ge\ell_0(C,\lambda,\sigma)$ | Mathlib | a, in work |
+| `Alternating.lean` | Lemma 11 in the form of Section 1: for every family $K(p)=\sum_ia_ie^{in_i\cdot p}$ with $\sum\lVert a_i\rVert e^{\sigma\lvert n_i\rvert}\le C$, $K\ge\lambda w$ and $\lVert K-w\rVert\le C\lvert p\rvert^3$ for real $p$: $-\frac12\sum_{p\in D}(-1)^{k_1}(\log\det K-2\log w)\le.004$ for $\ell\ge\ell_0(C,\lambda,\sigma)$ | Mathlib | a; core compiled (`alternating_core` in YM-R110xa, for a family of functions $r$ that are analytic and at most $B\sqrt w$ in discs of radius $c\sqrt w$); the step from $K$ to $r$ is `LogDet.lean`, in work |
 | `NearFlat.lean` | Lemma 9 without coordinates: if all twisted plaquettes of $U$ are within $\delta$ of 1 on the box with sides at most $\Lambda$, then in class a a gauge transformation brings $U$ within $C\Lambda^k\delta$ of one of the four flat fields $\bar U$, if $C\Lambda^k\delta\le1$; in class b $\delta\ge c\Lambda^{-2}$ | `Box` | a, after that |
-| `Transfer.lean` | for fixed $L_2$ there are $\lambda_0\ge\lambda_1\ge\dots\ge0$ with $A_e(x,L_2)=\sum_j\lambda_j^x$ for all $x\ge2$; $A_e$ is symmetric in $L_1,L_2$ (`Criterion` then has to be stated for exponents $\ge2$) | `Box` | open |
-| `Sheets.lean` | Proposition 4: the weights of the three sectors of `tubeGroup` as $Z_a(D)$, $Z_a(B)^2$, $Z_b(B)^2$; Lemma 5; the slope of `tubeGroup` | `Box`, `TubeGroup` | b |
-| `Laplace.lean` | Proposition 10 with the bounds of Result 2 | `Clauses`, `NearFlat`, `Sheets` | b |
-| `Main.lean` | Theorem 1 | all, and `HypothesisS.lean` (big build) | b |
+| `TraceFormula.lean`, `Kernels.lean` | a bounded symmetric kernel of positive type has eigenvalues $\lambda_j\ge0$ with summable squares, and closed chains of $x\ge2$ kernels are $\sum_j\lambda_j^x$ (Mathlib has no theory of Hilbert–Schmidt operators; the file supplies what is needed) | Mathlib | b, compiled |
+| `Slices.lean`, `Transfer.lean` | for fixed $L_2\ge2$ and both sectors: eigenvalues $\lambda_j\ge0$ with $A_e(x,L_2)=\sum_j\lambda_j^x$ for all $x\ge2$ and a largest one that is not zero; $A_e$ is symmetric in $L_1,L_2$; $Z_a(2x,y)\le Z_a(x,y)^2$ | `Box`, `Criterion` | b, compiled |
+| `SheetGroup.lean`, `SheetHaar.lean`, `SheetSector.lean`, `SheetCover.lean`, `SheetBox.lean`, `SheetSimple.lean` | Proposition 4: the weights of the three sectors as $Z_a(D)$, $Z_a(B)^2$, $Z_b(B)^2$, for the group `sheetGroup` (the same 36 copies and components as in the text; the finite part acts by a twisted regular representation); its properties: simple in the sense of change A, slope above 9 + 1/16 | `Box`, `Copies` | b, compiled |
+| `Ratios.lean`, `BoxGap.lean` | Lemma 5; `finest_gap`: estimates on the coarsest lattice of a selected history give the gap $1.3/\ell$ in both sectors on its finest lattice, for every depth and every $L_2\ge6\ell$ | the rows above | b, compiled |
+| `Laplace.lean` | Proposition 10 with the bounds of Result 2 (structure `Coarse` in `Ratios.lean`) | `Clauses`, `NearFlat`, `LogDet`, `SheetBox` | b, open |
+| `Main.lean` | Theorem 1 | all, and `HypothesisS.lean` (big build) | b, open |
 
 *How Proposition 10 can be done without coordinates on the orbits.* Let $\Psi\ge0$ be gauge invariant, $\bar U$ flat, $\varphi(U)=\prod_{\rm links}\exp(-b\alpha\operatorname{price}(U\bar U^{-1}))$ and $f(U)=\int dg\,\varphi(U^g)$. Then $\int\Psi=\int\Psi\varphi/f$ over every gauge invariant set on which $f>0$. The integral on the right is concentrated near the one configuration $\bar U$. With $D$ the covariant difference, $f\approx|\mathrm{Stab}|\,(2\pi/b\alpha)^{\dim/2}\det(D^*D)^{-1/2}e^{-b\alpha|P_\perp A|^2/2}$, so the Gaussian integral that remains has the matrix $H+\alpha P_\parallel$, which is diagonal in momentum space. No spanning tree and no Jacobian of an orbit are needed.
 
 ## Not done / not checked
 
 - The text still contains the old proof of Lemma 11.
-- `Transfer.lean`: whether Mathlib has what is needed about compact operators with a kernel was not looked up.
-- The sizes of the files are guesses: `Laplace.lean` is the largest piece.
+- `Laplace.lean` is not started; it is the largest piece that is left.
+- No second person has read the Lean statements of the files compiled today. The definitions (`Box.lean`, `Abox` in `Transfer.lean`, `Coarse` in `Ratios.lean`) are what a reader has to compare with the text.
 
 ## Questions
 
