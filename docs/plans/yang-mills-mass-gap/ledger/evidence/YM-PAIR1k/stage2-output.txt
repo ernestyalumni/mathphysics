@@ -1,0 +1,16 @@
+a in [0.492086460156410, 0.492086460156417]  eps_N=2.277e-9  unit_weight_deviation=3.35e-13
+side 6.400000: left 2 accepted 0 dropped 0 corners 0 seconds 0
+side 3.200000: left 14 accepted 0 dropped 2 corners 0 seconds 0
+side 1.600000: left 38 accepted 24 dropped 52 corners 140 seconds 1
+side 0.800000: left 33 accepted 205 dropped 142 corners 468 seconds 4
+side 0.400000: left 32 accepted 361 dropped 218 corners 763 seconds 7
+side 0.200000: left 32 accepted 511 dropped 292 corners 1049 seconds 10
+side 0.100000: left 32 accepted 661 dropped 366 corners 1335 seconds 12
+side 0.050000: left 32 accepted 811 dropped 440 corners 1621 seconds 15
+side 0.025000: left 32 accepted 961 dropped 514 corners 1907 seconds 18
+side 0.012500: left 32 accepted 1111 dropped 588 corners 2193 seconds 20
+side 0.006250: left 30 accepted 1261 dropped 664 corners 2479 seconds 23
+side 0.003125: left 10 accepted 1409 dropped 746 corners 2731 seconds 26
+side 0.001563: left 0 accepted 1460 dropped 775 corners 2832 seconds 27
+stage2 accepted=1460 dropped=775 corners=2832 largest_cube_bound=0.492086447345 a_lower=0.492086460156410
+RESULT stage2 PASS
