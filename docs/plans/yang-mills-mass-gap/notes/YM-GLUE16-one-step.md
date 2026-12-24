@@ -20,7 +20,7 @@ To get from weak to strong coupling, a renormalization group integrates out fine
 |---|---|
 | Rate at 2.0 for one direction; rates at 1.8, 2.3898, 3.0 for four | **reproduced** by a second program (another model family, repaired and patched by me), within 1.6 combined standard errors |
 | All other rates | **measured**, one program |
-| Theorem of section 3 and its corollaries | **conjectured** (complete paper proof, one author) |
+| Theorem of section 3 and its corollaries | **conjectured** (complete paper proof). Kimi K3.1 Pro and Gemini 4 Argon rederived every step from the text of 5fde9145 and confirm the theorem and Corollary 1; their repairs are made (section 3.1) |
 | Number of steps needed | an assessment: it uses the string tension quoted in YM-O04 and assumes that a coarse theory behaves like a Wilson theory with the same string tension |
 
 ## Evidence
@@ -28,7 +28,7 @@ To get from weak to strong coupling, a renormalization group integrates out fine
 ### 1. Method
 
 A link (x, mu) is held if x_nu is even for every coarsened direction nu other than mu. With one coarsened direction these are all links in the layers x_0 even and all links of direction 0; the free links form separate three-dimensional layers, held from both sides. With four coarsened directions these are the lines of the lattice of spacing two; two consecutive links make one coarse link.
-Transport of the difference, gauge steps and cost are those of YM-GLUE14. Gauge rotations act on held links too, so the pair (held, free) is compared modulo gauge. *Typical* pins come from a thermal configuration of the whole system at the same beta and change between histories. A(T) is the mean of the sum of |d_l| after T sweeps, for a start of size one at a random free link.
+Transport of the difference, gauge steps and cost are those of YM-GLUE14. The sum of |d_l| runs over all links, held ones included, because a gauge step can move a difference onto a held link. The starting link is uniform among the free links. Gauge rotations act on held links too, so the pair (held, free) is compared modulo gauge. *Typical* pins come from a thermal configuration of the whole system at the same beta and change between histories. A(T) is the mean of the sum of |d_l| after T sweeps, for a start of size one at a random free link.
 
 Checks: all checks of YM-GLUE14 repeated. Free-field limit: at beta = 30 the rate for four directions is .1326(3), and a separate linear program gives .1300.
 
@@ -75,7 +75,7 @@ Let b be the transport velocity of YM-GLUE14. For smooth gauge-invariant h, a st
 
     D_v (Q^t h)(U) = E[ sum over l' of < grad_{l'} h(U_t), d_{l'}(t) > ],   d(0) = v.          (1)
 
-For one update this is the definition of b. Gauge directions may be subtracted from d at any time, because Q^s h is gauge invariant as a function of the held and free links together. The rule for the subtraction may be taken invariant under translations by two units: conjugating any rule with a uniformly random translation of this kind leaves the mean A_H(t) below unchanged.
+For one update this is the definition of b. Gauge directions may be subtracted from d at any time, because Q^s h is gauge invariant as a function of the held and free links together. The rule for the subtraction must be invariant under translations by two units. The rule of the program is: sites of one parity share no link, so the order within a parity class does not matter.
 A_H(t) is the mean of the sum over l' of |d_{l'}(t)|, over U_0 with law m, a uniform free link l, a uniform unit vector v at l, and the noise. This is the quantity measured above.
 
 **Theorem.** Suppose A_H(t) <= C e^{-kt} for all t >= 0, with k > 0. Let f be a smooth gauge-invariant function of the links in A, N(f) the sum over l of sup|grad_l f|, and g a bounded function of the links in A'. There is C', which depends on C, k and beta only, with
@@ -107,7 +107,15 @@ where a_{l'}(t) is the sum over l in F of the mean of |d_{l'}(t)| for starts at 
 
 the first term is at most C' N(f) sup|g| e^{-kt} for rt < d(A,A'), and f_1 and g_1 are local up to exponentially small errors in mean, by (a) applied to f and to g. So the decay of correlations of the theory is that of the law of the held links, for these functions.
 
-*What it does not give.* For decreasing sets of held links H_0, ..., H_n the same identity holds with n + 1 terms, but the theorem does not apply to the later terms as it stands. The law of the links of H_1 alone has no finite range, and the functions f_j are only local in mean, with no bound on the supremum of their gradients. If instead all links outside H_2 are updated, the theorem applies with H = H_2 directly and H_1 is not needed; this is what the runs with two directions test. So a chain needs, for its third step, a different dynamics or a version of the theorem for laws whose range decays exponentially in mean.
+*What it does not give.* For decreasing sets of held links H_0, ..., H_n the same identity holds with n + 1 terms, but the theorem does not apply to the later terms as it stands. The law of the links of H_1 alone has no finite range. The functions f_j are local in mean only, with no bound on the supremum of their gradients, and the local approximation Q^t f depends on free links too: a local approximation by held links alone was not constructed. If instead all links outside H_2 are updated, the theorem applies with H = H_2 directly and H_1 is not needed; this is what the runs with two directions test. So a chain needs, for its third step, a different dynamics or a version of the theorem for laws whose range decays exponentially in mean.
+
+### 3.1 What the referees changed
+
+- Both: the first version said that finitely many steps of this kind and clustering of the last coarse law would give a gap. That does not follow. Corollary 2 now states one step, and what is missing for a chain.
+- Both: the action is now the Wilson action, because the constants and the locality of a sweep were stated for it.
+- Gemini: the invariance of the gauge rule is stated, and Step 4 says how factors are dropped. Its objection to Step 2 uses another telescoping sum; in the one written here K - 1 acts on h itself, which Kimi confirms.
+- Kimi: the sum must include the held links. The program does that.
+- For related theorems on spin systems Gemini names Stroock and Zegarlinski and Martinelli and Olivieri (from its memory, not checked by me).
 
 ### 4. Predictions
 

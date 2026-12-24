@@ -63,7 +63,7 @@ By the notes cited. YM-GLUE8, YM-GLUE9 and YM-GLUE11 are on other branches; the 
 ## Not done / not checked
 
 - No search of the literature was made for this ranking.
-- Row 1: from the third step on nothing is measured, because the law of the coarse links is then not a Wilson theory. The plan needs an update that moves a coarse link together with the fine links around it.
+- Row 1: from the third step on nothing is measured, because the law of the coarse links is then not a Wilson theory. The plan needs an update that moves a coarse link together with the fine links around it. The theorem of YM-GLUE16 covers one step; for a chain it needs a version for laws whose range decays exponentially in mean.
 - Row 2: no coarse law was computed. That its long tails decay fast enough in the norm of YM-GLUE15 is an assumption. YM-GLUE16 gives decay in mean only, and YM-GLUE15 asks for a bound that is uniform.
 - Row 3: I read the definitions that fix the window, not the proofs that use them. Whether the condition can be weakened is open.
 
