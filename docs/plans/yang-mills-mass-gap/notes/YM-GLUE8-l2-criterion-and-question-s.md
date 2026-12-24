@@ -136,7 +136,25 @@ Then every self-adjoint transfer matrix of m, in any lattice direction and at ev
 
 *Review.* YM-GLUE8r accepts Lemma 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4 and Corollary 2.5 (same model family as the author). A cross-family reader (Kimi K3.1 Pro, reported in comment 2908) accepts Lemma 2.1, Lemma 2.3, Theorem 2.4 for n >= 1 and the bound z < 1/(4500 D^5) at b6ca165eb, and required the change now made in Theorem 2.2. Winding clusters and period 2 were checked there and are harmless.
 
+### 2.4 Weakly interacting vacuum values (supremum norm)
+
+Setting: m(dx) = Z^{-1} prod_u lambda(dx_u) prod_{bonds} psi_v(x_u, x_{u+v}) on a torus, psi_v > 0, B a measurable set of exceptional values, E(x) = {u : x_u in B}. Hypotheses:
+(W) 1 - eps <= psi_v(a,b) <= 1 + eps whenever a or b is not in B; (D_E) P(E contains A) <= z_1^{|A|} for every finite A. Here (D_E) is a hypothesis; for eps = 0 it follows from (D) by Lemma 2.3.
+
+**Proposition 2.6.** Let eps_1 = 2 eps/(1 + eps) and zeta = z_1 + 2D eps_1^{1/2}. For f, g as in Theorem 2.4 and n >= 1,
+
+    |Cov_m(f,g)| <= (1/2) osc(f) osc(g) |boundary of Lambda_1| (2D)^{-1} (4D zeta)^n.
+
+*Proof.* On a bond with an end point outside B write psi = (1 - eps) + r, 0 <= r <= 2 eps, and attach a variable n_b in {0,1} with weight 1 - eps for n_b = 0 and r for n_b = 1 (open). A bond with two exceptional end points keeps the weight psi and counts as open. The marginal on x is m, and given x the other bonds are open independently, each with probability r/psi <= eps_1.
+Call a site active if it is exceptional or an end point of an open bond. For two independent copies let Gamma be the union of the components of (Lambda_1 with the active sites of either copy) that meet Lambda_1. The sites adjacent to Gamma are vacuum in both copies and all their bonds are closed. So each bond between gamma and its neighbors has the constant weight 1 - eps in both copies, the joint weight factorizes, and the exchange of the copies on the sites and inner bonds of gamma preserves the law of the pair and the event {Gamma = gamma}, as in Theorem 2.4.
+A set N of sites is active in one copy with probability at most sum over N' in N of z_1^{|N'|} (2D)^{|N \ N'|} eps_1^{|N \ N'|/2} = zeta^{|N|}: each site of N \ N' chooses an open bond that is not between two exceptional sites, two sites share a bond at most, and given x these bonds are independent. The path count is that of Theorem 2.4. QED
+
+*Remarks.* (i) For eps > 0 the normal form (2.1) is false (Ising chain; comment 2908). Only the exchange survives. (ii) (W) gives rows over vacuum pins of diameter at most tanh(2D log((1+eps)/(1-eps))) in total variation, so this case is within YM-GLUE5d, which needs neither pair factors nor a product form of the good set; Proposition 2.6 is a short proof of a special case, with the crude condition 4D zeta < 1, that is eps below about 1/(128 D^4).
+(iii) The interaction between exceptional values is arbitrary; (D_E) replaces every bound on it. *Label:* **conjectured** (paper, unreviewed).
+
 ## Resume here
+
+*Update, December 24.* Section 2.4 is written, so item 2 below is done. Open: the remarks of item 1 as statements, item 3 (theta > 0 in total variation, d >= 1), Job 3.
 
 State on December 23, 2026, 4:55 pm PT. Written and committed: section 1 (Job 1, complete) and sections 2.1-2.2 (Question S for theta = 0 in every dimension: positive answer, Corollary 2.5). Planned next, in this order:
 
