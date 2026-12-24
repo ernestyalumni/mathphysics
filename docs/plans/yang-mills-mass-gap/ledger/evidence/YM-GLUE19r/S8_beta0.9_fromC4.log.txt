@@ -1,0 +1,4 @@
+local search at beta = 0.9 from S7_orient_08.txt: start 0.6221 +- 0.0011; 50000 sweeps, 8 replicas
+pass 0: 0 changes accepted, value 0.6221 +- 0.0011
+pass 1: 0 changes accepted, value 0.6221 +- 0.0011
+field written to S8_beta0.9_fromC4.txt

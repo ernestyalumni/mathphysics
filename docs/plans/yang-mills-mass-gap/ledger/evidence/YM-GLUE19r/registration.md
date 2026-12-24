@@ -103,3 +103,14 @@ After M and X (`M_beta1.0.txt`, `X_*`): P16 holds (lengths 2.75 and 2.5 give .57
 
 - **Repeats required by the rule** (a refutation by a lag or by a span must be repeated once with fresh random numbers): C4 at 1.04 and at 1.06, lags with 32 replicas and another seed, and the span of f and h f with another seed.
 - **Added coupling 1.05** for C4 (span and lags), because the table of YM-GLUE19 at b70b552f lists 1.05 as not refuted. Prediction (P17): G_3 at 1.05 is .4928 +- .0015, the mean of its neighbors (85 percent).
+
+## Addendum 6, December 24, 2026, 11:43 UTC: closing record
+
+All registered runs are done; the outputs are in this folder and `commands.md` lists the commands.
+
+- Repeats: 1.04 is **not** confirmed (G_3 = .4976(8), then .4992(6) with 32 replicas, G_3 + 3 sigma = .5009). 1.06 is confirmed (.4880(6), .4866(5); span .4930(4), .4928(3)). 1.05, added in addendum 5, is refuted and confirmed (.4926(6), .4933(4); span .4982(3), .4982(2)); P17 held.
+- S5: P2, P3 (first part) and P4 (first part) failed; no field of S1 to S4 is near C4.
+- S8: no change accepted from C4 at either coupling; the control from the S9 field descends from .6396(17) to .6280(10). P7 held.
+- S6: the stored pins of YM-GLUE19 are C4 up to a gauge transformation (holonomies of the pin directions); in my program they give .5920(3) and .5283(4) in the span of f and h f, against .592(4) and .535(2) of YM-GLUE19. P5 held.
+
+**Deviations from the registration.** (1) V2: the exact value was left unfinished in the text; it is 4. (2) S8 was to start from the best two fields of S7; before it ran I changed the second start to the best field of S9 (addendum 3), and after the error in the surrogate was found I ran that start at 1.0 only, as a control (addendum 4). (3) S8 from C4 at 1.0 was started, stopped after its first line and run again. (4) S5 was run for the ten best fields of S1 to S4 as registered and, in addition, for C4. (5) 1.08 and 1.10 were not repeated separately; the lags and the span are independent runs there and both are far below 1/2. (6) The fields S9 came from a scratch program with a wrong sign; they are kept and reported as such.

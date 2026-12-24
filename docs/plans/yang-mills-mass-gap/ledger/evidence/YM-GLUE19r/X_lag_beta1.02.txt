@@ -1,0 +1,8 @@
+lag: S7_orient_08.txt at beta = 1.02; vector from 200000 sweeps, 4000000 unit times per replica, 16 replicas, seed 41
+    closed-form quotient of the vector          0.5473 +- 0.0004
+    32 (1 - C(1)/C(0)) from single steps        0.5474 +- 0.0001
+    G_0 = 0.5297 +- 0.0002    (G + 3 sigma = 0.5303)
+    G_1 = 0.5150 +- 0.0003    (G + 3 sigma = 0.5159)
+    G_2 = 0.5116 +- 0.0004    (G + 3 sigma = 0.5130)
+    G_3 = 0.5106 +- 0.0007    (G + 3 sigma = 0.5127)
+    G_4 = 0.5098 +- 0.0012    (G + 3 sigma = 0.5133)

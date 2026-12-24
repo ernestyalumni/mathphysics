@@ -1,0 +1,33 @@
+S4_beta1.0_from12.txt at beta = 1: |V| from 2.383 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6176, test R 0.6189 +- 0.0005
+    basis B2: train min 0.6171, test R 0.6192 +- 0.0004   (R + 3 sigma = 0.6203; refutes (K_2) if below .5)
+S4_beta1.0_from15.txt at beta = 1: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6087, test R 0.6102 +- 0.0004
+    basis B2: train min 0.6079, test R 0.6100 +- 0.0004   (R + 3 sigma = 0.6113; refutes (K_2) if below .5)
+S4_beta1.0_from21.txt at beta = 1: |V| from 1.101 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6384, test R 0.6393 +- 0.0003
+    basis B2: train min 0.6382, test R 0.6387 +- 0.0004   (R + 3 sigma = 0.6398; refutes (K_2) if below .5)
+S4_beta1.0_random4.txt at beta = 1: |V| from 1.071 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6365, test R 0.6375 +- 0.0003
+    basis B2: train min 0.6359, test R 0.6366 +- 0.0003   (R + 3 sigma = 0.6374; refutes (K_2) if below .5)
+S4_beta1.0_random5.txt at beta = 1: |V| from 0.663 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6325, test R 0.6343 +- 0.0004
+    basis B2: train min 0.6324, test R 0.6331 +- 0.0003   (R + 3 sigma = 0.6340; refutes (K_2) if below .5)
+S4_beta1.0_random6.txt at beta = 1: |V| from 1.110 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6402, test R 0.6409 +- 0.0004
+    basis B2: train min 0.6394, test R 0.6395 +- 0.0003   (R + 3 sigma = 0.6403; refutes (K_2) if below .5)
+field_scan_beta1_12.txt at beta = 1: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6150, test R 0.6171 +- 0.0004
+    basis B2: train min 0.6152, test R 0.6170 +- 0.0002   (R + 3 sigma = 0.6176; refutes (K_2) if below .5)
+field_scan_beta1_15.txt at beta = 1: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6266, test R 0.6283 +- 0.0003
+    basis B2: train min 0.6261, test R 0.6285 +- 0.0002   (R + 3 sigma = 0.6291; refutes (K_2) if below .5)
+field_scan_beta1_21.txt at beta = 1: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6302, test R 0.6319 +- 0.0002
+    basis B2: train min 0.6290, test R 0.6305 +- 0.0003   (R + 3 sigma = 0.6314; refutes (K_2) if below .5)
+field_scan_beta1_20.txt at beta = 1: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6379, test R 0.6407 +- 0.0004
+    basis B2: train min 0.6379, test R 0.6410 +- 0.0004   (R + 3 sigma = 0.6420; refutes (K_2) if below .5)
+S7_orient_08.txt at beta = 1: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.5566, test R 0.5588 +- 0.0003
+    basis B2: train min 0.5572, test R 0.5588 +- 0.0004   (R + 3 sigma = 0.5600; refutes (K_2) if below .5)

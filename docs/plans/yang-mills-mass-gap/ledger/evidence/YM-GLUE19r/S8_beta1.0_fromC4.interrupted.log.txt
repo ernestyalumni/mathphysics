@@ -1,0 +1,1 @@
+local search at beta = 1 from S7_orient_08.txt: start 0.5615 +- 0.0010; 50000 sweeps, 8 replicas

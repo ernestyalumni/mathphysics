@@ -1,0 +1,43 @@
+anneal beta = 0.9, start field_scan_beta0.9_21.txt, seed 3, 2000 moves, 25000 sweeps per run, basis B1, common random numbers
+move 0: value 0.7037
+move 50: current 0.7343, best 0.6888, temperature 0.0189
+move 100: current 0.7062, best 0.6888, temperature 0.0178
+move 150: current 0.7275, best 0.6888, temperature 0.0168
+move 200: current 0.7118, best 0.6888, temperature 0.0159
+move 250: current 0.7291, best 0.6888, temperature 0.0150
+move 300: current 0.7120, best 0.6888, temperature 0.0142
+move 350: current 0.7190, best 0.6888, temperature 0.0134
+move 400: current 0.7291, best 0.6888, temperature 0.0126
+move 450: current 0.7272, best 0.6888, temperature 0.0119
+move 500: current 0.7319, best 0.6888, temperature 0.0112
+move 550: current 0.7137, best 0.6888, temperature 0.0106
+move 600: current 0.7070, best 0.6888, temperature 0.0100
+move 650: current 0.7139, best 0.6888, temperature 0.0095
+move 700: current 0.7451, best 0.6888, temperature 0.0089
+move 750: current 0.7243, best 0.6888, temperature 0.0084
+move 800: current 0.7071, best 0.6888, temperature 0.0080
+move 850: current 0.6963, best 0.6888, temperature 0.0075
+move 900: current 0.7100, best 0.6888, temperature 0.0071
+move 950: current 0.7140, best 0.6888, temperature 0.0067
+move 1000: current 0.7183, best 0.6888, temperature 0.0063
+move 1050: current 0.7080, best 0.6888, temperature 0.0060
+move 1100: current 0.7003, best 0.6888, temperature 0.0056
+move 1150: current 0.7067, best 0.6888, temperature 0.0053
+move 1200: current 0.6938, best 0.6888, temperature 0.0050
+move 1250: current 0.7048, best 0.6888, temperature 0.0047
+move 1300: current 0.6890, best 0.6888, temperature 0.0045
+move 1350: current 0.7011, best 0.6888, temperature 0.0042
+move 1400: current 0.7006, best 0.6888, temperature 0.0040
+move 1450: current 0.6905, best 0.6857, temperature 0.0038
+move 1500: current 0.6905, best 0.6857, temperature 0.0036
+move 1550: current 0.6961, best 0.6857, temperature 0.0034
+move 1600: current 0.6825, best 0.6825, temperature 0.0032
+move 1650: current 0.6825, best 0.6825, temperature 0.0030
+move 1700: current 0.6818, best 0.6818, temperature 0.0028
+move 1750: current 0.6818, best 0.6818, temperature 0.0027
+move 1800: current 0.6818, best 0.6818, temperature 0.0025
+move 1850: current 0.6881, best 0.6818, temperature 0.0024
+move 1900: current 0.6874, best 0.6818, temperature 0.0022
+move 1950: current 0.6780, best 0.6780, temperature 0.0021
+move 2000: current 0.6807, best 0.6780, temperature 0.0020
+best value with common random numbers 0.6780; field written to S4_beta0.9_from21.txt

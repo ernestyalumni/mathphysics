@@ -1,0 +1,11 @@
+table at beta = 0.9, basis B1, 100000 sweeps per run, 8 replicas (train and test runs each)
+field file                                                    train min     test R       +-
+S9_nonab_00.txt                                                  0.6981     0.7136   0.0008
+S9_nonab_01.txt                                                  0.6976     0.7149   0.0010
+S9_nonab_02.txt                                                  0.6772     0.6904   0.0010
+S9_nonab_03.txt                                                  0.6760     0.6895   0.0011
+S9_nonab_04.txt                                                  0.6941     0.7105   0.0016
+S9_nonab_05.txt                                                  0.7016     0.7180   0.0010
+S9_nonab_06.txt                                                  0.6910     0.7063   0.0016
+S9_nonab_07.txt                                                  0.6831     0.6962   0.0012
+S7_orient_08.txt                                                 0.6132     0.6191   0.0009

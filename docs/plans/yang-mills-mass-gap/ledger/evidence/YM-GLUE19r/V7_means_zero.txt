@@ -1,0 +1,6 @@
+means: zero at beta = 1; 200000 sweeps per run, 8 replicas, seed 1; vectors from one run, values from another
+    B1 (link components)                           0.8437 +- 0.0008    (value + 3 sigma = 0.8461)
+    span of f and h f, f the best of B1            0.7795 +- 0.0006    (value + 3 sigma = 0.7814)
+    span of f_i and h f_i, 8 slowest of B1         0.7793 +- 0.0006    (value + 3 sigma = 0.7813)
+    B4 (link components and conditional means)     0.7792 +- 0.0006    (value + 3 sigma = 0.7811)
+    check <f, h (x.M)>/<f,f>: direct -0.00033 +- 0.00019, with a drawn link 0.00007 +- 0.00011, difference -0.00040 +- 0.00024

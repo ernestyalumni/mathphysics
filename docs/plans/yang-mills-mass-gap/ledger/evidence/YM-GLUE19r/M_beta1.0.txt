@@ -1,0 +1,5 @@
+table at beta = 1, basis B1, 200000 sweeps per run, 8 replicas (train and test runs each)
+field file                                                    train min     test R       +-
+S7_orient_08.txt                                                 0.5537     0.5580   0.0008
+M_c4_len2.75.txt                                                 0.5724     0.5760   0.0007
+M_c4_len2.50.txt                                                 0.5914     0.5976   0.0007

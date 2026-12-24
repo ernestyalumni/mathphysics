@@ -1,0 +1,6 @@
+local search at beta = 1 from S9_nonab_03.txt: start 0.6396 +- 0.0017; 50000 sweeps, 8 replicas
+  pass 0 link 1 trial 5: 0.6396 -> 0.6325 +- 0.0016, accepted
+  pass 0 link 13 trial 2: 0.6325 -> 0.6280 +- 0.0010, accepted
+pass 0: 2 changes accepted, value 0.6280 +- 0.0010
+pass 1: 0 changes accepted, value 0.6280 +- 0.0010
+field written to S8_beta1.0_fromS9.txt

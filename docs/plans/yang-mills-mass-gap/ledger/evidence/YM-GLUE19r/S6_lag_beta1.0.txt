@@ -1,0 +1,8 @@
+lag: S6_author_beta1.0.txt at beta = 1; vector from 200000 sweeps, 4000000 unit times per replica, 16 replicas, seed 64
+    closed-form quotient of the vector          0.5609 +- 0.0006
+    32 (1 - C(1)/C(0)) from single steps        0.5607 +- 0.0001
+    G_0 = 0.5430 +- 0.0002    (G + 3 sigma = 0.5435)
+    G_1 = 0.5288 +- 0.0003    (G + 3 sigma = 0.5296)
+    G_2 = 0.5250 +- 0.0005    (G + 3 sigma = 0.5264)
+    G_3 = 0.5247 +- 0.0007    (G + 3 sigma = 0.5269)
+    G_4 = 0.5261 +- 0.0011    (G + 3 sigma = 0.5295)

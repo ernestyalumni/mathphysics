@@ -1,0 +1,13 @@
+V4. beta = 0, V = 0: closed form 1.0054 +- 0.0033, single steps 1.0000 +- 0.0010
+    G_0 = 0.9968 +- 0.0018 (exact 1): PASS
+    G_1 = 0.9988 +- 0.0025 (exact 1): PASS
+    G_2 = 0.9900 +- 0.0105 (exact 1): PASS
+    G_3 = 0.9924 +- 0.0296 (exact 1): PASS
+    G_4 = 1.1180 +- 0.0926 (exact 1): PASS
+V4: PASS
+V5. aligned v = 2, beta = 1: closed form 0.6769 +- 0.0024, single steps 0.6776 +- 0.0010, difference -0.28 standard errors: PASS
+    G_0 = 0.6543(9)  G_1 = 0.6368(21)  G_2 = 0.6328(23)  G_3 = 0.6340(32)  G_4 = 0.6370(106)  
+V5. signs, one orientation, v = 3, beta = 1: closed form 0.6186 +- 0.0014, single steps 0.6209 +- 0.0007, difference -1.45 standard errors: PASS
+    G_0 = 0.6010(6)  G_1 = 0.5845(16)  G_2 = 0.5769(28)  G_3 = 0.5732(30)  G_4 = 0.5669(65)  
+V5. random directions, |V| = 3, beta = 1: closed form 0.6260 +- 0.0012, single steps 0.6265 +- 0.0003, difference -0.41 standard errors: PASS
+    G_0 = 0.6060(9)  G_1 = 0.5870(15)  G_2 = 0.5812(24)  G_3 = 0.5823(68)  G_4 = 0.5838(96)  

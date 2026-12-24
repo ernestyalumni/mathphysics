@@ -1,0 +1,6 @@
+means: S7_orient_08.txt at beta = 1.04; 400000 sweeps per run, 8 replicas, seed 31; vectors from one run, values from another
+    B1 (link components)                           0.5356 +- 0.0005    (value + 3 sigma = 0.5371)
+    span of f and h f, f the best of B1            0.5040 +- 0.0002    (value + 3 sigma = 0.5047)
+    span of f_i and h f_i, 8 slowest of B1         0.5038 +- 0.0002    (value + 3 sigma = 0.5044)
+    B4 (link components and conditional means)     0.5151 +- 0.0034    (value + 3 sigma = 0.5254)
+    check <f, h (x.M)>/<f,f>: direct 0.19097 +- 0.00007, with a drawn link 0.19104 +- 0.00022, difference -0.00007 +- 0.00027

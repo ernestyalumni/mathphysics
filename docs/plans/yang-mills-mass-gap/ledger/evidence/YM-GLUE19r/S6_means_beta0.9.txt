@@ -1,0 +1,6 @@
+means: S6_author_beta0.9.txt at beta = 0.9; 400000 sweeps per run, 8 replicas, seed 61; vectors from one run, values from another
+    B1 (link components)                           0.6243 +- 0.0005    (value + 3 sigma = 0.6259)
+    span of f and h f, f the best of B1            0.5920 +- 0.0003    (value + 3 sigma = 0.5929)
+    span of f_i and h f_i, 8 slowest of B1         0.5919 +- 0.0005    (value + 3 sigma = 0.5933)
+    B4 (link components and conditional means)     0.6145 +- 0.0037    (value + 3 sigma = 0.6256)
+    check <f, h (x.M)>/<f,f>: direct 0.17628 +- 0.00016, with a drawn link 0.17660 +- 0.00015, difference -0.00033 +- 0.00027

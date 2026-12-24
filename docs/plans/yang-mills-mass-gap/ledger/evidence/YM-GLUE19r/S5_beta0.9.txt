@@ -1,0 +1,33 @@
+S4_beta0.9_from12.txt at beta = 0.9: |V| from 1.870 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6671, test R 0.6691 +- 0.0003
+    basis B2: train min 0.6676, test R 0.6682 +- 0.0003   (R + 3 sigma = 0.6690; refutes (K_2) if below .5)
+S4_beta0.9_from15.txt at beta = 0.9: |V| from 2.457 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6504, test R 0.6525 +- 0.0002
+    basis B2: train min 0.6509, test R 0.6520 +- 0.0005   (R + 3 sigma = 0.6533; refutes (K_2) if below .5)
+S4_beta0.9_from21.txt at beta = 0.9: |V| from 1.531 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6816, test R 0.6836 +- 0.0004
+    basis B2: train min 0.6818, test R 0.6821 +- 0.0003   (R + 3 sigma = 0.6832; refutes (K_2) if below .5)
+S4_beta0.9_random4.txt at beta = 0.9: |V| from 1.367 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6906, test R 0.6914 +- 0.0005
+    basis B2: train min 0.6885, test R 0.6900 +- 0.0003   (R + 3 sigma = 0.6907; refutes (K_2) if below .5)
+S4_beta0.9_random5.txt at beta = 0.9: |V| from 1.219 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6902, test R 0.6915 +- 0.0004
+    basis B2: train min 0.6899, test R 0.6905 +- 0.0003   (R + 3 sigma = 0.6914; refutes (K_2) if below .5)
+S4_beta0.9_random6.txt at beta = 0.9: |V| from 1.656 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6879, test R 0.6893 +- 0.0005
+    basis B2: train min 0.6863, test R 0.6867 +- 0.0005   (R + 3 sigma = 0.6880; refutes (K_2) if below .5)
+field_scan_beta0.9_12.txt at beta = 0.9: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6684, test R 0.6706 +- 0.0002
+    basis B2: train min 0.6685, test R 0.6703 +- 0.0003   (R + 3 sigma = 0.6713; refutes (K_2) if below .5)
+field_scan_beta0.9_15.txt at beta = 0.9: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6774, test R 0.6790 +- 0.0004
+    basis B2: train min 0.6773, test R 0.6798 +- 0.0005   (R + 3 sigma = 0.6811; refutes (K_2) if below .5)
+field_scan_beta0.9_21.txt at beta = 0.9: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6781, test R 0.6792 +- 0.0004
+    basis B2: train min 0.6765, test R 0.6769 +- 0.0004   (R + 3 sigma = 0.6780; refutes (K_2) if below .5)
+field_scan_beta0.9_20.txt at beta = 0.9: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6882, test R 0.6912 +- 0.0004
+    basis B2: train min 0.6878, test R 0.6914 +- 0.0004   (R + 3 sigma = 0.6926; refutes (K_2) if below .5)
+S7_orient_08.txt at beta = 0.9: |V| from 3.000 to 3.000; 1000000 sweeps, 8 replicas
+    basis B1: train min 0.6179, test R 0.6199 +- 0.0002
+    basis B2: train min 0.6178, test R 0.6196 +- 0.0003   (R + 3 sigma = 0.6206; refutes (K_2) if below .5)
