@@ -1,6 +1,6 @@
 # YM-GLUE14. Two coupled SU(2) runs: small differences grow above beta = 1.40
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Packet YM-GLUE14, branch `ym/YM-GLUE14-claude-mac-coupled-runs`, on top of YM-GLUE13. Registration `ledger/evidence/YM-GLUE14/registration.md`, committed before the program and extended five times, each time before the runs it describes.
+Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Packet YM-GLUE14, branch `ym/YM-GLUE14-claude-mac-coupled-runs`, on top of YM-GLUE13. Registration `ledger/evidence/YM-GLUE14/registration.md`, committed before the program and extended six times, each time before the runs it describes.
 
 ## Result
 
@@ -18,7 +18,8 @@ Theorem 1 of YM-GLUE4 gives a gap if two runs of a heat bath that start with one
 
 | Statement | Label |
 |---|---|
-| All rates and A(T) | **measured** (one program, double precision, statistical errors). No second program |
+| Rates at beta = 1.0, 1.2, 1.8, 2.3, 2.3898 (L = 8 and 12) | **reproduced**: two programs, the second written by another model family from a description of the model; six rates agree within one combined standard error (section 4) |
+| All other rates and A(T) | **measured** (one program, double precision, statistical errors) |
 | Sign change at 1.40 for this coupling | **measured**: contracting at 1.40 for L = 8, zero within one standard error for L = 12, expanding at 1.45 for both |
 | Growth proportional to the string tension | **measured** at three couplings; the string tensions are source-claims (Teper, as quoted in YM-O04), the value at 2.3898 is interpolated |
 | The coupling is a true coupling of the two runs | paper argument in the registration; the transport identities are checked by quadrature to 2e-7 |
@@ -112,9 +113,24 @@ rustc -O --edition 2021 -C target-cpu=native docs/plans/yang-mills-mass-gap/ledg
 ./coupled_runs o4 1.8 64 300 32 2 33
 ```
 
+### 4. Independent program
+
+`independent.rs` was written by Kimi K3.1 Pro from a description of the model, without sight of `coupled_runs.rs`. I read it line by line and repaired two defects, marked in the file: the four threads drew the same random stream shifted by one step, and the equation for B was discretized in a singular form. It solves the equations for g and B by Chebyshev collocation (mine uses integral formulas), samples the link in another way and uses one field per history. Its own quadrature test gives the transport identities to 2e-6. Registered before its runs (seventh registration).
+
+| beta | L | first program | independent program | difference in combined standard errors |
+|---|---|---|---|---|
+| 1.0 | 6 | +.3616(7) | +.3620(5) | .4 |
+| 1.2 | 8 | +.1533(4) | +.1529(2) | -.7 |
+| 1.8 | 8 | -.1507(13) | -.1507(7) | .0 |
+| 2.3 | 12 | -.0957(40) | -.0914(24) | .9 |
+| 2.3898 | 8 | -.0374(72) | -.0367(27) | .1 |
+| 2.3898 | 12 | -.0535(25) | -.0501(22) | 1.0 |
+
+By the registered rule the result is reproduced. Its mean plaquette at 2.3898 is .62738 (L = 12).
+
 ## Not done / not checked
 
-- No second program and no outside reader. The check with finite differences uses the same formula for b.
+- No outside reader of the argument. The second program was given the differential equations for b, so a mistake in them would be common to both; both programs test the transport identity by quadrature, which does not depend on the derivation. The check with finite differences uses the same formula for b.
 - Langevin dynamics with parallel transport, the setting of the averaged curvature criteria, was not run. The agreement of two couplings at 2.3898 suggests the same sign there; this is not a measurement.
 - No coupling of whole blocks, and no coupling that looks several steps ahead.
 - The mechanism of the growth was not studied. In the O(4) model near the continuum a few histories dominate the average; whether single small lumps of the field cause this was not checked.

@@ -1,0 +1,10 @@
+independent.rs beta 2.3 L 12 T 100 histories 32 seed 101
+slope mean 9.139984604281e-2
+slope standard error 2.369531672333e-3
+n(1) average 1.245123249517e1
+n(2) average 1.213050012048e1
+n(4) average 1.398549225224e1
+n(8) average 2.191349136809e1
+n(50) average 1.990723807546e3
+n(100) average 2.371954471102e5
+mean plaquette 6.021900415160e-1
