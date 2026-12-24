@@ -6,10 +6,10 @@ Lean 4.32.0 with Mathlib and the files `Box`, `Gauss`, `Quat`, `Flat` of `claude
 
 | File | Lines | Main statements |
 |---|---|---|
-| `NFQuat.lean` | 425 | `qt` (the quaternion of an element of SU(2)), the metric `dq` and its invariance, `one_sub_a0`, `one_add_a0`, `sqrt_one_sub_a0_mul`; `pair_lemma`, `center_lemma`, `comm_signs_far` |
-| `NFGauge.lean` | 571 | `gt`, `plaq_gt`, `Hyp`; `link_step`; `line_bound`; `stage`, `TreeFrom`, `exists_tree`; `nonwrap`, `wrap`, `corner_comm` |
-| `NearFlat.lean` | 440 | `holonomies`; **`near_flat`**, **`no_flat_b`**, **`stabilizer`** |
-| `NFCheck.lean` | 9 | `#print axioms`: `propext`, `Classical.choice`, `Quot.sound` |
+| `NFQuat.lean` | 437 | `qt` (the quaternion of an element of SU(2)), the metric `dq` and its invariance, `one_sub_a0`, `one_add_a0`, `sqrt_one_sub_a0_mul`; `pair_lemma`, `center_lemma`, `comm_signs_far` |
+| `NFGauge.lean` | 573 | `gt`, `plaq_gt`, `Hyp`; `link_step`; `line_bound`; `stage`, `TreeFrom`, `exists_tree`; `nonwrap`, `wrap`, `corner_comm` |
+| `NearFlat.lean` | 453 | `holonomies`; **`near_flat`**, **`no_flat_b`**, **`stabilizer`** |
+| `NFCheck.lean` | 10 | `#print axioms`: `propext`, `Classical.choice`, `Quot.sound` |
 
 No `sorry`, no axiom added, no `native_decide`.  Every file sets `maxHeartbeats 1000000`.
 
