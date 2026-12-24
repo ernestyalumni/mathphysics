@@ -1,5 +1,8 @@
-symmetry of F: 9.7e-14
-seeds used: 20
+symmetry of F, and traces of the twisted transfer matrices against traces with insertions: 1.7e-10
+seeds used: 20 (neutral), 58 (single charges)
 (a) largest ratio 0.5604
 (b) largest ratio 0.0817
+(c) largest ratio 0.9930
+(d) largest ratio 1.0000
+(e) largest ratio 0.0862
 PASS

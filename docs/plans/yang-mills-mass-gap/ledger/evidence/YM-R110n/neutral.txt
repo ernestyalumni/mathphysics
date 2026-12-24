@@ -1,4 +1,4 @@
-A. signs on the covers as stated for c = 3, 5, 7 and all eight classes
+A. signs on the covers of B and E as stated for c = 3, 5, 7 and all eight classes
 B. class j=0 k=(0,0): flat connections up to conjugation: 4
 B. class j=0 k=(0,1): flat connections up to conjugation: 4
 B. class j=0 k=(1,0): flat connections up to conjugation: 4
@@ -23,4 +23,18 @@ D.   c      K     kappa_inf     S_n(c)       rho_c    lower bound -log(rho_c)/c 
     51  10404   4.229e-68   3.725e-136   2.060e-134   6.0358   
    101  40804   3.592e-136   2.687e-272   1.486e-270   6.1515   
      2 pi = 6.2832
+E.   c      p_*         4 Q_*^2     S_a(c), color 1 = 2    color 3      -log(r_a)/c: color 1    color 3    (pi = 3.1416, sqrt2 pi = 4.4429)   upper bounds: color 1, color 3 (sin X, sin X_3)
+     5   3.916e-06   1.408e-09   1.951e-06             6.889e-09    2.3076                  3.4368      
+     7   8.568e-09   6.764e-15   4.283e-09             1.122e-12    2.5227                  3.7009    3.701  5.186
+     9   1.807e-11   3.010e-20   9.036e-12             1.755e-16    2.6467                  3.8521    3.378  4.770
+    11   3.722e-14   1.277e-25   1.861e-14             2.680e-20    2.7278                  3.9506    3.282  4.636
+    15   1.512e-19   2.106e-36   7.558e-20             5.978e-28    2.8280                  4.0717    3.215  4.545
+    21   1.162e-27   1.245e-52   5.811e-28             1.870e-39    2.9097                  4.1698    3.183  4.501
+    31   3.201e-41   9.443e-80   1.600e-41             1.150e-58    2.9783                  4.2516    3.165  4.476
+    51   2.115e-68   4.121e-134   1.057e-68             3.783e-97    3.0375                  4.3218      
+   101   1.796e-136   2.972e-270   8.979e-137             1.778e-193    3.0856                  4.3784      
+F. (2, 2, 2, 2) relative error 2.1e-15
+F. (3, 2, 2, 2) relative error 1.2e-15
+F. (2, 2, 3, 2) relative error 2.2e-15
+F. (2, 2, 2, 3) relative error 1.2e-15
 PASS
