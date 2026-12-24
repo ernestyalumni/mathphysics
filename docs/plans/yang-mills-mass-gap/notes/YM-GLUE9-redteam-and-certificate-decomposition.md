@@ -84,6 +84,21 @@ The dimer model of YM-GLUE8 (weight z^2, removal probability z^3 per update) has
 
 *Not done.* No phi is proposed for SU(2) at 11949/5000. The constants are those of Theorem 2 and are crude: a/(1-kappa) must be far below 1/(m q w). Whether a drift with kappa < 1 holds for an energy density phi on thick blocks is the open point; it is an inequality between expectations at one block scale, which is the kind of statement that item (b) of section 2 requires.
 
+### 3.3 Which input binds at beta = 2.3898: (G), before any phi (estimate)
+
+An answer to the question of tracker comment 2926, as an estimate and not a theorem. For every good set, c_W(l) is at least the total variation distance between the laws, given the pins z and given z with l changed, of any function of the block that is invariant under the gauge transformations at interior sites. The staple S_p of a plaquette through l whose other three links lie in W is such a function.
+If the rest of the block left S_p Haar distributed, a center flip of l would give the distance between the densities e^{+beta x} and e^{-beta x} on S^3,
+
+    L_1(beta)/I_1(beta) = .771 at beta = 2.39      (4 beta/(3 pi) for small beta),
+
+L_1 the modified Struve function. At typical pins the other plaquettes sharpen S_p and the distance is smaller. The single-link numbers on file (row sum 3.139 at typical pins, YM-GLUE2; 1.33 at flat pins for the box of six sites, YM-GLUE1) show that the response stays of order one. A good set removes pins; it does not make this response small.
+theta is the sum of c_W(l) over the blocks of a round that read l. In a tiling by cubes a link within one site of two (three) faces of its cube shares plaquettes with two (three) neighboring cubes, each updated once per round. So theta < 1 needs c_W(l) < 1/3 at such links, for every pair of good pins, pairs that differ by a center flip of l included. With shifted tilings a link near a face is read in about half of the steps, which is worse.
+
+*Conclusion.* In its one-step form with the plain count of links, (G) is the binding input at this coupling, whatever phi is; the drift governs escape only. What can contract is a cost that discounts links about to be overwritten: the backward weights of YM-GLUE7c, or a count restricted to cores. The factorization to aim at is therefore the backward recursion with its supremum restricted to the good pins {phi <= 1}, plus the drift for the bad ones.
+Proposition 3.0 shows that the restriction to good pins is needed. That Theorem 2 of YM-GLUE4 extends to weighted costs is not proved here; the genealogy count should go through with |W| max w in place of |W|.
+
+*Label.* Estimate. The value .771 is computed by hand from the series of L_1 and I_1; no program was run.
+
 *Labels.* Sections 1 and 2: review by one reader of another model family. Proposition 3.0: **conjectured** (paper, unreviewed); it concerns the form of the recursion as stated on the tracker, for aligned cube tilings, and YM-GLUE7c itself was not read. Proposition 3.1: **conjectured** (paper, unreviewed), a corollary of YM-GLUE4, Theorem 2, which is itself conjectured.
 
 ## Resume here
