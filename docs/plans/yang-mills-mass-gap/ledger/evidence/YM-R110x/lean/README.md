@@ -85,6 +85,7 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 | `ShortNumeric.lean`, `ShortPeriod.lean` | with change B the first period can be taken at most C (log bar)^q |
 | `ShortHistory.lean` | `small_kernel`; `short_history`: hypothesis (S) for every group with the new hypothesis |
 | `Clauses.lean` | `HypothesisS`, the hypothesis in the terms of the source; `Clauses` and `clauses_of_selected`: what Section 2 of the text says about a history, derived from the definition of a selected history; `HypothesisS.clauses`: the hypothesis in the terms of the text. Needs `YM.RG.History` and its imports only |
+| `Criterion.lean` | `all_circles`: Lemma 2 and Proposition 3 of the text, for sequences of eigenvalues. Needs Mathlib only |
 | `HypothesisS.lean` | `tube_history`, `seed_history`: hypothesis (S) for the two groups; `tube_clauses`, `seed_clauses`: the same in the terms of the text |
 
 ## How to repeat the check

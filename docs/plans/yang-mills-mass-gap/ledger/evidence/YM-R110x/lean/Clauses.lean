@@ -162,11 +162,28 @@ structure Clauses {G : Gauge} (A : History G) (p : ℕ) : Prop where
   den_zero : (A.S.denominator 0).val = 1
   den_succ (m : ℕ) : (A.S.denominator (m+1)).val = (A.S.denominator m).val * (A.S.block m).val
   blocks (m : ℕ) : Odd (A.S.block m).val ∧ 3 ≤ (A.S.block m).val
+  /-- The block step from level `m+1` to level `m`: the radius of its patch, which is short against the cube, so the
+  patch does not wind around it. -/
+  patch_radius (m : ℕ) : (A.levels.clock.op m p).patch.radius = (A.levels.clock.J (m+1) + 3) * (A.S.block m).val
+  patch_fits (m : ℕ) : 100 * ((A.levels.clock.op m p).patch.radius + 1) ≤ (A.S.side (m+1) p).val
+  /-- The block step is a probability kernel (K1) and commutes with the gauge transformations (K2) and with the
+  symmetries of the cube (K3). -/
+  kernel (m : ℕ) (β : ℝ) : (A.levels.clock.op m p).IsKernel β G
+  gauge (m : ℕ) (β : ℝ) (U : Config G (A.S.side (m+1) p)) (V : Config G (A.S.side m p)) (t) :
+    (A.levels.clock.op m p).density β (Lattice.gauge t U)
+      (Lattice.gauge (t ∘ (A.levels.clock.op m p).ratio.embed) V) = (A.levels.clock.op m p).density β U V
+  symmetric (m : ℕ) (β : ℝ) (U : Config G (A.S.side (m+1) p)) (V : Config G (A.S.side m p)) (s : Signed)
+      (b : Site (A.S.side m p)) :
+    (A.levels.clock.op m p).density β (pull s ((A.levels.clock.op m p).ratio.embed b) U) (pull s b V) =
+      (A.levels.clock.op m p).density β U V
   /-- (S1) -/
   finest (N : ℕ) : (A.rep N p N).eval = bare (A.β N p N)
   /-- (S2) -/
   steps (N m : ℕ) (h : m < N) :
     (A.rep N p m).eval = (A.levels.clock.op m p).push (A.β N p (m+1)) (A.rep N p (m+1)).eval
+  /-- the integral is the same at every level: the partition function of the Wilson action on the finest lattice -/
+  mass (N m : ℕ) (h : m ≤ N) :
+    (∫ U, (A.rep N p m).eval U ∂prior G (A.S.side m p)) = partition G (A.S.side N p) (A.β N p N)
   /-- (S3) -/
   coarsest (N : ℕ) : A.β N p 0 = A.levels.clock.bar
   coupling (N m : ℕ) (h : m < N) :
@@ -295,8 +312,14 @@ theorem clauses_of_selected (h : A.Selected) (p : ℕ) : Clauses A p := by
       den_zero := by simp
       den_succ := fun m => by simp [Schedule.denominator]
       blocks := fun m => ⟨A.S.block_odd m, A.S.block_large m⟩
+      patch_radius := fun m => rfl
+      patch_fits := fun m => A.levels.fits.fitsPatch m p
+      kernel := fun m β => A.levels.transition_mass m p β
+      gauge := fun m β U V t => (A.levels.blocks m p).gauge β U V t
+      symmetric := fun m β U V s b => (A.levels.blocks m p).symmetric β U V s b
       finest := fun N => (h.starts N p).2
       steps := fun N m hm => (h.steps N p m hm).1
+      mass := fun N m hm => History.partition_eq A h N p m hm
       coarsest := fun N => h.reaches N p
       coupling := fun N m hm => coupling_step h hm
       asymptotic := coupling_limit h p
