@@ -1,15 +1,21 @@
-"""YM-R110x: replace the hypothesis `Gauge.Simple` of the November source by the weaker "group-simple" one.
+"""YM-R110x: two changes of the November source, to be checked by compiling it again.
 
-usage: python3 -I patch_simple.py <directory lean of the source at the pin> <empty output directory>
+usage: python3 -I patch_source.py <directory lean of the source at the pin> <empty output directory>
 
-New meaning of `Gauge.Simple`: the Lie algebra is not abelian and has no proper nonzero ideal THAT THE
-WHOLE GROUP PRESERVES.  Eleven files change; each changed place is listed below and must occur exactly
-once in the pinned text.  Statements that change:
+Change A.  `Gauge.Simple` gets a weaker meaning ("group-simple"): the Lie algebra is not abelian and has no
+proper nonzero ideal THAT THE WHOLE GROUP PRESERVES.  Eleven files change.  Statements that change:
   Gauge/Lie.lean        the definition
   Gauge/Casimir.lean    Simple.ideals and invariant_scalar get one more hypothesis (invariance under the
                         group); three lemmas are added
   STRESS_FLUX/Color     bilinear_real gets the same hypothesis
-Everything else changes inside proofs.  Writes only the changed files, and prints their hashes.
+Everything else changes inside proofs.
+
+Change B.  The structure `Wait` (Price/Intent.lean) gets one more field, short : minLength = 0.  If the chain
+compiles with it, no lemma of the chain ever asks for a minimal period.  One lemma does, Over.clear; it and
+the two theorems that use it (Package.receive, IterationRecipe.issue) have no user and are cut out.
+
+Each changed place must occur exactly once in the pinned text.  Writes only the changed files and prints
+their hashes.
 """
 from hashlib import sha256
 from pathlib import Path
@@ -189,6 +195,39 @@ EDITS = {
     ],
 }
 
+# ---- change B ----
+EDITS_B = {
+    "YM/Price/Intent.lean": [
+        ("  minLength : ℕ\n",
+         "  minLength : ℕ\n  /-- YM-R110x: nothing in the chain asks for a minimal period. -/\n  short : minLength = 0\n"),
+    ],
+    "YM/Push/CORRECTED_COLUMNS/Stretch.lean": [
+        ("  minLength := U.minLength\n", "  minLength := U.minLength\n  short := U.short\n"),
+    ],
+    "YM/Next/RANK/Voucher.lean": [
+        ("    minLength := P.minLength\n", "    minLength := P.minLength\n    short := P.short\n"),
+    ],
+    "YM/Push/PRICE_COMPILER/Post.lean": [
+        ("  minLength := max a.minLength b.minLength\n",
+         "  minLength := max a.minLength b.minLength\n  short := by rw [a.short, b.short]; rfl\n"),
+        ("(w : ℕ → ℕ) (x : ℕ) : Wait Y where", "(w : ℕ → ℕ) (x : ℕ) (hx : x = 0 := by rfl) : Wait Y where"),
+        ("  minLength := x\n", "  minLength := x\n  short := hx\n"),
+    ],
+}
+# (file, first text of the part that is cut, text at which the file continues)
+CUTS_B = [
+    ("YM/Progress/JOINT_CALENDAR/Period.lean", "theorem Over.clear {s : Survey G}",
+     "/-- Basic family, y = fine hatBeta during the step"),
+    ("YM/Progress/JOINT_CALENDAR/Delivery.lean", "/-- Now with simultaneous phase-mesh exponential suppression payments",
+     "end YM.Progress.Joint"),
+    ("YM/Further/ITERATION_RECIPE_PRODUCER/Menu.lean", "theorem issue (hG : G.Simple) (hs : Package",
+     "end YM.Further.IterationRecipe"),
+]
+for name, edits in EDITS_B.items():
+    EDITS.setdefault(name, []).extend(edits)
+for name, *_ in CUTS_B:
+    EDITS.setdefault(name, [])
+
 for name, edits in EDITS.items():
     raw = (src / name).read_text(encoding="utf8")
     text = raw
@@ -196,6 +235,11 @@ for name, edits in EDITS.items():
         if text.count(old) != 1:
             sys.exit(f"{name}: expected exactly one occurrence, found {text.count(old)}:\n{old}")
         text = text.replace(old, new)
+    for file, start, end in CUTS_B:
+        if file == name:
+            if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+                sys.exit(f"{name}: cannot find the part to cut")
+            text = text[:text.index(start)] + text[text.index(end):]
     (out / name).parent.mkdir(parents=True, exist_ok=True)
     (out / name).write_text(text, encoding="utf8")
     print(sha256(raw.encode()).hexdigest()[:16], "->", sha256(text.encode()).hexdigest()[:16], len(edits), "edits", name)
