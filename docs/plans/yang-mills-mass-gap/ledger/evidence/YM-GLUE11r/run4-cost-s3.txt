@@ -1,1 +1,3 @@
 walls_check cost 3 3 15000 4 22
+cost s 3 distance 3 iters 15000 chains 4: plaquettes 216, m - m' = 2.2297, V = 31.1708, V' = 33.5774, bound 0.03839 +- 0.00060 (threshold 0.01266)
+   52 s

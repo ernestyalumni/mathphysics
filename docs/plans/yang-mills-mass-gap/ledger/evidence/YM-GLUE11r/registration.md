@@ -27,3 +27,8 @@ In the periodic form at h = 2 the difference of the means jumps from 11.5 to 44.
 At h = 2 the 24-node value agrees with the published one: no integration error, my prediction failed. Path theta with 16 nodes gives .2626(22), 4.6 combined standard errors below path tau with 24 nodes. Its integrand changes sign twice, so I suspect too few nodes. **Run 3b:** path theta with 48 nodes, other seed. Prediction: agrees with path tau within three combined standard errors (80 percent). If not, the disagreement is reported as open.
 
 **Run 6 (not in YM-GLUE11, listed there as not run).** Periodic form with lateral period 12 at h = 4 and 5, path tau, 12 nodes, 5000 iterations. It tests the caveat of section 2.2, that a state that winds the period 8 raises the interaction at larger distance. Prediction: at h = 4 within three combined standard errors of period 8 (70 percent); at h = 5 smaller than at period 8, not significant with these errors (60 percent). The program takes the lateral period as an optional part of the form argument; nothing else changed.
+
+## Second addendum, after run 3 at h = 2, 3, 4 and run 3b
+
+Path theta with 48 nodes gives .2742(12) at h = 2: the disagreement came from my 16 nodes. The six-point rule in tau, applied to my 24-node integrand (`quadrature.py`), is right within errors at h = 2 and 3 and low by 8 to 10 percent (+- 3) at h = 4, where the integrand has a narrow peak near tau = .47.
+**Run 7:** periodic form, lateral period 8, h = 5, path tau, 24 nodes, 10000 iterations, and h = 4 once more with 24 nodes and another seed. Prediction: at h = 5 the published .01086(46) is low by 5 to 20 percent (60 percent); the two runs at h = 4 agree. Run 6 at lateral period 12 is compared with these values and not with the six-point ones.
