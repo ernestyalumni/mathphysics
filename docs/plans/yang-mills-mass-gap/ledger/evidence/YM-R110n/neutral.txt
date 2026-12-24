@@ -37,4 +37,10 @@ F. (2, 2, 2, 2) relative error 2.1e-15
 F. (3, 2, 2, 2) relative error 1.2e-15
 F. (2, 2, 3, 2) relative error 2.2e-15
 F. (2, 2, 2, 3) relative error 1.2e-15
+F. variance of X_3(1), side 2: 0.062500
+F. variance of X_3(1), side 3: 0.055556
+F. variance of X_3(1), side 4: 0.053347
+F. variance of X_3(1), side 8: 0.051317
+F. variance of X_3(1), side 64: 0.050671
+   1/(2 pi^2) = 0.050661
 PASS

@@ -154,7 +154,17 @@ for L in ((2,2,2,2),(3,2,2,2),(2,2,3,2),(2,2,2,3)):
     X=np.array(list(itertools.product(*map(range,L)))); P=np.zeros((len(X),len(X)))
     for m1,m2,m3,m4 in itertools.product(*map(range,L)):
         p=np.array([2*np.pi*m1/L[0],2*np.pi*m2/L[1],2*np.pi*(m3+.5)/L[2],2*np.pi*(m4+.5)/L[3]]); v2=2-2*np.cos(p)
-        # sign +-1 of the loop at different starts: U0 is not translation invariant, a_0 changes sign with the closing links
         P+=np.cos(((X[:,None,:]-X[None,:,:])*p).sum(-1))*4*(1/v2[2]+1/v2[3])/v2.sum()/np.prod(L)
-    err=np.abs(np.abs(Cv)-np.abs(P)).max()/np.abs(P).max(); worst=max(worst,err); print("F.",L,"relative error %.1e"%err)
-assert worst<1e-6; print("PASS")
+    err=np.abs(Cv-P).max()/np.abs(P).max(); worst=max(worst,err); print("F.",L,"relative error %.1e"%err)
+assert worst<1e-6
+# normalization of X_3 for f = 1 on the cube of side n: n_P^2 sum_(x,y) w(x) w(y) Cov(x-y) = 1/(2 n^2 |v_3|^2) -> 1/(2 pi^2)
+for n in (2,3,4,8,64):
+    s=2*math.sin(math.pi/(2*n)); var=2*math.sin(math.pi/(2*n))**2/n**6*(1/n**4)*4*(n**4/4)**2*8/(s*s*2*s*s)
+    if n<=4:
+        r=np.arange(n); w=np.cos(np.pi*r/n); W=np.zeros((n,)*4)+np.multiply.outer(np.ones((n,n)),np.multiply.outer(w,w)); cov=0.
+        for m1,m2,m3,m4 in itertools.product(range(n),repeat=4):
+            p=[2*np.pi*m1/n,2*np.pi*m2/n,2*np.pi*(m3+.5)/n,2*np.pi*(m4+.5)/n]; v2=[2-2*math.cos(x) for x in p]
+            a=np.einsum('abcd,a,b,c,d->',W,*[np.exp(1j*x*r) for x in p]); cov+=abs(a)**2*4*(1/v2[2]+1/v2[3])/sum(v2)/n**4
+        assert abs(cov*2*math.sin(math.pi/(2*n))**2/n**6-var)<1e-12*var
+    print("F. variance of X_3(1), side %d: %.6f"%(n,var))
+print("   1/(2 pi^2) = %.6f"%(1/(2*math.pi**2))); print("PASS")
