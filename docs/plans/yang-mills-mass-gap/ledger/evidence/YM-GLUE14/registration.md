@@ -63,3 +63,11 @@ Slope k = minus the least-squares slope of log A(T) on the second half of the T 
 
 - *Contracting:* the hypothesis of Theorem 1 is plausible at this coupling with a simple local coupling, and the open point is the supremum over starts. The next step is then a search for bad starts.
 - *Expanding:* no infinitesimal coupling of this local kind proves the gap at this coupling. A coupling must then use the global structure of the laws (exact agreement as in (G) of YM-GLUE4), and R_T remains unknown.
+
+## Corrections before any run
+
+Written after the first test of the program and before any run of the table.
+
+1. *Check 2 was stated wrongly.* The half-steps act one after the other, so for one starting link the vector sum of d is not conserved: a link that is updated first loses its difference at once. What is conserved is the average over the starting links of one direction (YM-GLUE4, Proposition 4). The check now averages over the two parities of the starting site and compares with the unit matrix in the directions.
+   For the same reason A(T), which is an average over starting links, is at least one for the Maxwell field, and it is the right quantity for the rule.
+2. *Check 1.* The table is interpolated with four points in both variables, and the integral over the direction uses a Gauss rule.
