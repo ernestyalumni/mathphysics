@@ -1,0 +1,65 @@
+# YM-GLUE14. Registration: does the difference of two coupled SU(2) runs die out?
+
+Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Written before any program for this packet exists.
+
+## Question
+
+Theorem 1 of YM-GLUE4 gives a gap that is uniform in the volume if R_T < 1 for one T. R_T has never been evaluated for SU(2). This experiment estimates the same quantity from above for one explicit coupling and for typical starts, and for a few special starts. It cannot prove R_T < 1, because R_T is a supremum over all starts.
+
+## Setting
+
+SU(2) Wilson action on L^4 with periodic boundary conditions, weight exp(beta sum_p w_p), w_p the half trace. Links are unit vectors u in R^4. The law of a link given the others is proportional to exp(<u, K>), K = beta times the sum of the six conjugate staples, kappa = |K|, c = K/kappa.
+
+*Dynamics.* Single-link heat bath in eight half-steps (direction, parity of the site). A round is one sweep. No plaquette meets two links of a half-step. The range of a round is r = 8.
+
+*Coupling.* Infinitesimal. If K changes by dK, the drawn value u moves by the velocity b(u) that transports the law with the least mean square displacement. With P the projection on the tangent space at u, s = <u,c>, and dK = k1 c + k2, k2 orthogonal to c:
+
+    b = k1 B(s) P c + g(s) P k2 + g'(s) <u,k2> P c,
+    (1-s^2) g'' + (kappa (1-s^2) - 5 s) g' - (3 + kappa s) g = -1,   g regular on [-1,1],
+    B(s) (1-s^2)^(3/2) e^(kappa s) = integral over (-1,s) of (a - t)(1-t^2)^(1/2) e^(kappa t) dt,   a = I_2(kappa)/I_1(kappa).
+
+Integrated along a path between two starts this is a coupling of the two runs. A tangent field d (one tangent vector at every link) thus evolves linearly for given noise.
+After every half-step a gauge direction (phi_x U - U phi_y) is added to d that lowers the sum of squares (one overrelaxed sweep over the sites). This is allowed: the gauge transformation depends on the past only, and the cost is counted modulo gauge.
+
+*Quantity.* Start with |d| = 1 at one link and zero elsewhere. n1(T) = sum over the links of |d_l| after T sweeps, in the gauge just described, which is an upper bound of the sum modulo gauge. A(T) = mean of n1(T) over the noise, the link and the start. For distances on the group instead of the count of differing links this is remark (iv) after Theorem 1 of YM-GLUE4. If A(T) <= C e^{-kT} held for all starts, the gap would be at least k/8 per lattice unit.
+
+## Runs
+
+| Run | beta | L | Start | T |
+|---|---|---|---|---|
+| 1 | 11949/5000 | 8 | thermal | 160 |
+| 2 | 11949/5000 | 12 | thermal | 100 to 160, as time allows |
+| 3 | 2.2 and 2.5 | 8 | thermal | 160 |
+| 4 | 11949/5000 | 8 | cold; Haar random; random signs +-1; thermal with a flat center sheet | 100 |
+| 5 | 1.0 | 6 | thermal | 40 |
+
+At least 48 tangent fields for each thermal run (24 at L = 12) and 16 for each special start. Each program run about one to three minutes, four threads, lowest priority. If the error of the slope is too large for the rule, the same run is repeated with new seeds and pooled; no run is dropped.
+
+## Checks before the runs
+
+1. The velocity satisfies E[b . grad f] = Cov(f, <u,dK>) for f = <u,c>, <u,k2>, and two quadratic polynomials, by quadrature, relative error below 1e-6 for kappa between 0 and 6 beta.
+2. beta = 10^4 and cold start: the vector sum of d over the links of one direction is conserved (Maxwell), relative error below 1e-2 after 20 sweeps.
+3. Mean plaquette at 11949/5000 against the value in the repository, and at beta = 1.0 against the strong-coupling series.
+4. A pure gauge field d stays a pure gauge field: after the gauge step its sum of squares goes to zero.
+5. A finite difference: two runs whose starts differ by 1e-5 at one link, coupled with the finite map that is closest to b, agree with the tangent field to first order for one sweep.
+
+## Rule
+
+Slope k = minus the least-squares slope of log A(T) on the second half of the T range, error by bootstrap over the histories.
+
+- **contracting** if k > 0 by three standard errors and A at the largest T is below one;
+- **expanding** if k < 0 by three standard errors;
+- **undecided** otherwise.
+
+## Predictions
+
+1. Run 1: contracting, k between .01 and .1 per sweep. Confidence 60 percent. The other outcome is real: a link whose staples nearly cancel amplifies a change, and nothing known here excludes growth.
+2. Run 2: k agrees with run 1 within 30 percent.
+3. Run 3: k decreases with beta.
+4. Run 4: the same slope as run 1 in the second half, and A(T) at most ten times that of run 1.
+5. Run 5: contracting, k above .5.
+
+## What follows
+
+- *Contracting:* the hypothesis of Theorem 1 is plausible at this coupling with a simple local coupling, and the open point is the supremum over starts. The next step is then a search for bad starts.
+- *Expanding:* no infinitesimal coupling of this local kind proves the gap at this coupling. A coupling must then use the global structure of the laws (exact agreement as in (G) of YM-GLUE4), and R_T remains unknown.
