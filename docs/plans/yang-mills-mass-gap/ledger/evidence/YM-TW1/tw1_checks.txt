@@ -1,0 +1,26 @@
+A. kappa_G(3l; 6l, l, l), sides 3, 6, 1, 1 in units of the small torus
+   l =  1: 0.136610
+   l =  2: 0.019422
+   l =  4: 0.005594
+   l =  8: 0.003844
+   l = 16: 0.003479
+   l = 32: 0.003392
+   continuum: 0.003363   (cut 4: 0.003363)
+   threshold 1/19 = 0.052632, budget left in the continuum = 0.049269
+   other shapes, continuum: t = 2, u = 4: 0.068741;  t = 2.5, u = 5: 0.015190;  t = 4, u = 8: 0.000163
+B. l(b) = 100 (ceil((ln b)^2) + 1); sites of the box (6l, 6l, l, l);
+   regular part  sites * b^(-11/10);  forced part  sites * exp(-M^(1/5)), M = exp((ln ln b)^2)
+   b = 1e6     l = 1.920e4  log10 regular =     12.09  log10 forced =     16.97  log10 wrapping (exp(-l/100) per site) =    -64.70
+   b = 1e10    l = 5.320e4  log10 regular =      9.46  log10 forced =     17.35  log10 wrapping (exp(-l/100) per site) =   -210.58
+   b = 1e20    l = 2.122e5  log10 regular =      0.86  log10 forced =     14.70  log10 wrapping (exp(-l/100) per site) =   -898.71
+   b = 1e24    l = 3.055e5  log10 regular =     -2.90  log10 forced =     12.63  log10 wrapping (exp(-l/100) per site) =  -1303.27
+   b = 1e28    l = 4.158e5  log10 regular =     -6.77  log10 forced =     10.05  log10 wrapping (exp(-l/100) per site) =  -1781.76
+   b = 1e32    l = 5.431e5  log10 regular =    -10.70  log10 forced =      6.97  log10 wrapping (exp(-l/100) per site) =  -2334.16
+   b = 1e40    l = 8.485e5  log10 regular =    -18.73  log10 forced =     -0.71  log10 wrapping (exp(-l/100) per site) =  -3659.72
+   b = 1e100   l = 5.302e6  log10 regular =    -81.55  log10 forced =   -132.80  log10 wrapping (exp(-l/100) per site) = -22997.84
+   b = 1e1000  l = 5.302e8  log10 regular =  -1063.55  log10 forced = -69737.98  log10 wrapping (exp(-l/100) per site) = -2302549.46
+   b = 1e10000 l = 5.302e10  log10 regular = -10955.55  log10 forced = -251726172.20  log10 wrapping (exp(-l/100) per site) = -230258465.69
+C. coupling lost between the unit scale and the torus size, K ln l with K = 11*2/(24 pi^2) = 0.0929:
+   b = 1e6    K ln l = 0.916
+   b = 1e28   K ln l = 1.202
+   b = 1e100  K ln l = 1.438
