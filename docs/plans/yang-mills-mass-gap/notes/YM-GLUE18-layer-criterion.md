@@ -5,7 +5,7 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Statement (L1
 ## Result
 
 1. **The stop rule of YM-SYN2, row 1, is reached.** At side n <= 6 none of six types of boundary values has influence S_n below one. The values at n = 6 run from 1.78(3) to 7.7(2). By the rule registered before the runs, the first step is out of reach as a finite check of this form.
-2. **The reason is counting and not growth.** The product n S_n is constant from n = 8 on, because the whole cube responds to one boundary link with a finite total rho, and a cube has 4 (n+1)/n boundary links per n links. So the side at which a type passes is n* = n S_n:
+2. **The reason is counting and not growth.** The product n S_n is constant from n = 8 on, because the whole cube responds to one boundary link with a finite total rho, and a cube has 6 n (3n-2) boundary links on 3 n^2 (n-1) links, so S_n = rho * 2(3n-2)/(n(n-1)), about 6 rho/n. So the side at which a type passes is n* = n S_n:
 
    | Boundary values | n S_n at the largest n | rho | Passes at |
    |---|---|---|---|
