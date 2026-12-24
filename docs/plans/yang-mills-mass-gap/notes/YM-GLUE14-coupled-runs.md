@@ -106,7 +106,7 @@ rustc -O --edition 2021 -C target-cpu=native docs/plans/yang-mills-mass-gap/ledg
 - Langevin dynamics with parallel transport, the setting of the averaged curvature criteria, was not run. The agreement of two couplings at 2.3898 suggests the same sign there; this is not a measurement.
 - No coupling of whole blocks, and no coupling that looks several steps ahead.
 - The mechanism of the growth was not studied. In the O(4) model near the continuum a few histories dominate the average; whether single small lumps of the field cause this was not checked.
-- Growth of small differences in classical Yang-Mills dynamics is known from the 1990s (from memory, unverified). I did not search the literature for the heat-bath case and claim no priority.
+- *Earlier work, from one short search, extracts only.* Growth of small differences in the classical (deterministic) dynamics of SU(2) lattice gauge fields is well documented: "Deterministic chaos in non-Abelian lattice gauge theory" (Phys. Rev. Lett., 1992), Lyapunov spectra (hep-lat/9308001), and spectra with starts from Monte Carlo configurations for U(1) and SU(2) (hep-lat/0402014). The Bakry-Emery criterion for Langevin dynamics gives a gap at strong coupling, |beta| < 1/(16(d-1)) in the 't Hooft normalization (arXiv:2204.12737). The search found nothing on coupled heat-bath runs of a gauge theory. No priority is claimed.
 
 ## Questions
 
