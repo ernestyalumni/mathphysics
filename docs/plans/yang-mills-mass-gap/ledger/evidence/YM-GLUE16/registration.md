@@ -49,3 +49,8 @@ Check for run 5: the rate of the free (Maxwell) field with held lines, from a se
 - *Contracts:* for typical coarse fields one step is a finite problem in the averaged sense at every coupling, also where the whole system is not. The open points are then the supremum over starts and pins, the action after the first step, which is not Wilson's, and the composition of steps.
 - *Does not contract:* already one step needs updates of blocks or another choice of coarse variables.
 - Neither outcome separates SU(2) from U(1). A single step can work for both; what differs is where the flow goes.
+
+## Before the runs
+
+`one_step.rs` is `coupled_runs.rs` of YM-GLUE14 with 32 changed lines; all its checks were repeated (`check-output.txt`). One trial with beta = 1.8, b = 2, L = 8 and 4 histories was made to measure the speed. It gave k = -.090(2) and is not used, but it was seen before the runs: prediction 1 will probably fail.
+Free field with held lines, separate linear program (`maxwell_limit.py`): the rates are in `maxwell_limit.txt`.
