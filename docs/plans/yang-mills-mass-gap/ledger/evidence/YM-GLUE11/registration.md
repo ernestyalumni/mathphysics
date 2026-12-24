@@ -82,3 +82,19 @@ If a validation fails, the program is corrected and the validation repeated; no 
 
 At most four threads, `nice -n 19`, no single batch longer than about fifteen minutes. Sweep counts are fixed after a timing pilot that reads no observable of the production runs, and are recorded in the output. Seeds are fixed in the program. No parameter of a rule changes after the first production run.
 If a production run is repeated with more sweeps, both results are kept.
+
+## Addendum 1. Simulation 2b: the same bound for the cost of YM-GLUE6v
+
+Written at 07:22 UTC on December 24, after simulation 1, simulation 2 (s = 2 to 5) and the runs of simulation 3 at beta = 2.3898, 3 and one run at 4 had been read, and before any run of this addendum or any change of the program for it.
+
+**Why.** YM-GLUE6v (`c020530c5`) keeps the Wilson law of the separator and takes the supremum over mixtures of two configurations e, e' of the one-site exterior layer of the box. Simulation 2 does not test that quantity: there the pinned layer is the separator itself, one site closer to the source cell.
+
+**Quantity.** For a function phi of the links of the source cell let m_e, V_e be its mean and variance when the exterior layer is pinned to e and the separator is free. In the mixture of weight 1/2 on e and e' the explained variance of phi given the separator is at least (m_e - m_e')^2/4 and the residual variance is at most (V_e + V_e')/2, so by (2) of YM-GLUE6v its cost satisfies
+
+    q-bar >= (m_e - m_e')^2 / (2 (V_e + V_e')).
+
+**Geometry.** Open box of (3s + 2)^4 sites; the outermost site layer is pinned to e = T or e' = F (four-dimensional pattern); all other links are free; the source cell has side s and is at distance s + 1 from the pinned layer. phi is the sum of the plaquettes of the source cell, as in simulation 2. Runs: s = 2 (200000 iterations, 4 chains per input) and s = 3 (50000 iterations, 4 chains).
+
+**Rule M'.** As rule M with q-bar in place of q and the empty mask: refuted at s (measured) if the bound exceeds 1/79 by more than three standard errors; otherwise nothing is concluded.
+
+**Prediction.** From the shifts per plaquette seen in simulation 2 at distances 3 and 4 I expect the bound to be between .003 and .010 at both sizes, so below 1/79: no refutation of YM-GLUE6v by this bound (75 percent).
