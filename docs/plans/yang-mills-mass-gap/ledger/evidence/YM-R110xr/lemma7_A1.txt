@@ -1,0 +1,10 @@
+form A1: eigenvalues of M on 20000 random momenta in [0.509, 2.693], |M(0) - 1| = 2.2e-16
+A1 l=  2  k=0.006531  dev=+0.003168   eigenvalue check: 4.4e-15
+A1 l=  3  k=0.010239  dev=+0.006876   eigenvalue check: 4.4e-15
+A1 l=  4  k=0.007796  dev=+0.004433   eigenvalue check: 5.3e-15
+A1 l=  6  k=0.004730  dev=+0.001367   eigenvalue check: 5.3e-15
+A1 l=  8  k=0.003915  dev=+0.000552   eigenvalue check: 5.8e-15
+A1 l= 12  k=0.003541  dev=+0.000178
+A1 l= 16  k=0.003451  dev=+0.000088
+A1 l= 24  k=0.003398  dev=+0.000035
+A1 l= 32  k=0.003382  dev=+0.000019

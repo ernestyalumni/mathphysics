@@ -1,0 +1,10 @@
+form A4: eigenvalues of M on 20000 random momenta in [0.090, 7.300], |M(0) - 1| = 4.4e-16
+A4 l=  2  k=0.287531  dev=+0.284168   eigenvalue check: 8.9e-15
+A4 l=  3  k=0.140643  dev=+0.137280   eigenvalue check: 9.8e-15
+A4 l=  4  k=-0.027365  dev=-0.030728   eigenvalue check: 1.2e-14
+A4 l=  6  k=-0.020220  dev=-0.023583   eigenvalue check: 1.3e-14
+A4 l=  8  k=-0.006149  dev=-0.009512   eigenvalue check: 1.2e-14
+A4 l= 12  k=0.000885  dev=-0.002478
+A4 l= 16  k=0.002105  dev=-0.001258
+A4 l= 24  k=0.002844  dev=-0.000519
+A4 l= 32  k=0.003079  dev=-0.000284
