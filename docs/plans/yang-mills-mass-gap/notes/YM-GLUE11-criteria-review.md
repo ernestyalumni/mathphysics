@@ -1,5 +1,8 @@
 # YM-GLUE11. Review of YM-GLUE6h and YM-GLUE6j, and whether either criterion can hold at some cell size
 
+> **Review notice, December 24, 2026.** YM-GLUE11r (`claude-mac-b`, commit `6cdf4c78`, same model family) read the simulation program and found no error; a second program with its own lattice and sampler reproduces sixteen of the numbers below within 1.3 combined standard errors; section 2.4 (i), (ii) was rederived.
+> Two corrections, both to the periodic form of section 2.2 and both made there: the six-point rule is 9 to 10 percent low at h = 4, and the lateral period 8 flattens the decay at h = 5 and 6. The verdict is unchanged.
+
 Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026 (UTC). Packet YM-GLUE11, branch `ym/YM-GLUE11-claude-mac-criteria-review` from `87b579ab3`.
 Objects: YM-GLUE6h at `cd9215d3c` and YM-GLUE6j at `49c0cffc9`, both by a Codex session. The reviewer belongs to another model family than the author.
 SU(2) Wilson action, weight exp(beta sum_p w_p), w_p the half trace of the plaquette, beta = 11949/5000 = 2.3898 where a number is needed.
@@ -12,7 +15,7 @@ Neither note claims that its hypothesis holds at beta = 2.3898.
 
 **Part 2 (can either criterion hold at some cell size).** Not at a size at which anything can be checked. In one sentence: **neither criterion can serve as a certificate, because the tested quantity carries the surface of the cell as a factor and therefore falls below its threshold only at cells of about ten lattice spacings (uniform test) or more than four (moment test), where the tested box has thousands to millions of links and the test is still a worst case over boundary values.**
 
-1. **Uniform test of YM-GLUE6h, measured at 2.3898.** On a reachable mask (the slab) and for one explicit quadruple of pins the log cross ratio is 2.93 at s = 2, 2.23 at s = 3 and 1.84 to 2.15 at s = 4, each computed twice by independent runs. The criterion needs less than .0738. Per site of the source the value falls by the factors 4.4 and 2.8, and the surface of the source grows like s^3. Under the assumption most favorable to the criterion the value stays above the threshold up to s = 9 (extrapolated). Section 2.2.
+1. **Uniform test of YM-GLUE6h, measured at 2.3898.** On a reachable mask (the slab) and for one explicit quadruple of pins the log cross ratio is 2.93 at s = 2, 2.23 at s = 3 and 1.84 to 2.15 at s = 4, each computed twice by independent runs. The criterion needs less than .0738. Per site of the source the value falls by the factors 4.4 and 2.8, and the surface of the source grows like s^3. Under the assumption most favorable to the criterion the value stays above the threshold up to s = 9 (extrapolated; the same with the corrected decay factor of YM-GLUE11r). Section 2.2.
 2. **Moment test of YM-GLUE6j, measured at 2.3898.** On the mask without pinned cells the cost q is at least .092, .039 and .018 at s = 2, 3, 4. The criterion needs less than 1/79 = .0127. At s = 5 the bound is .006 and decides nothing. Section 2.3.
 3. **The variant YM-GLUE6v is not refuted by these measurements.** With its worst case over exteriors in place of separator inputs the same bound is .0087 at s = 2 and .0076 at s = 3, below 1/79. It is not shown to hold either, and for most masks its kernel is an integral over more than a thousand links. Section 2.3.
 4. **Large beta.** A wall of signs with flux -1 through every plaquette leaves the hidden links an SO(3) symmetry, and no maximizer of the action is invariant under it (a short paper proof, no second reader). At large beta the layer next to such a wall should then order, and the uniform test fail at every cell size (an argument, not a proof). Measured with four free layers: order at beta = 6, none at beta = 3, the onset near 4. Section 2.4.
@@ -32,7 +35,7 @@ Neither note claims that its hypothesis holds at beta = 2.3898.
 | The identity of section 2.1 and the lower bounds for q and for the cost of YM-GLUE6v in section 2.3 | paper derivations, **conjectured**, no second reader |
 | All numbers of sections 2.2, 2.3 and 2.4 (iv) | **measured**: Monte Carlo, one program, registered before it was written, no second reader of the program; statistical errors only |
 | The statements "fails at s = 2, 3, 4" | **measured** lower bounds for a supremum, by the registered rules U and M; not proofs |
-| "Cannot hold before s = 10" | **extrapolated** from the measured decay under a stated assumption |
+| "Cannot hold before s = 10" | **extrapolated** from the measured decay under a stated assumption; unchanged with the corrected decay factor of YM-GLUE11r |
 | Section 2.4 (i), (ii) | paper proofs, **conjectured**, no second reader |
 | Section 2.4 (iii), order at large beta and failure of the uniform test at every s | an argument; **not proved** |
 | Section 2.5 | estimates of orders of magnitude |
@@ -164,8 +167,10 @@ For a massless field there is no exponential and the quantity grows like s^2 (se
 The rate log(phi(h)/phi(h+1)) falls from 1.40 to 1.04, .79 and .53 and has not settled at h = 6.
 *Caveat.* At lateral period 8 a state that winds the period can be exchanged between two pinned walls, because pinned walls break the center symmetry of the lateral directions; with the string tension that the program quotes at beta = 2.4 (YM-O04: .0722 in lattice units, source-claims) its energy is about .5 in lattice units, half of what a scalar glueball is expected to have. The numbers at h = 5 and 6 may therefore overestimate the interaction in a wide box. I did not measure a second lateral period.
 
+*Corrections from YM-GLUE11r (`6cdf4c78`, measured there, not by me).* (1) With 24 nodes in tau instead of six the value at h = 4 and period 8 is .0258(4), not .0239(4): the integrand has a narrow peak near tau = .47 that falls between two of the six nodes. At h = 2 and 3 the six-point rule is accurate. The error makes the interaction look weaker. In the box form at s = 4 it would explain why the source side (1.835) lies below the separator side (2.15). (2) At lateral period 12 the interaction is .0226(7) at h = 4 and .0076(6) at h = 5, against .0258(4) and .0122(6) at period 8. So the caveat is real: the factor from h = 4 to 5 is 3.0(3), and the factors 2.20 and 1.71 of the table belong to the narrow box. The sentence "every factor measured at a larger distance is smaller" in the next paragraph is therefore wrong for a wide box.
+
 **Where the test could first hold (extrapolated, not measured).** Take the assumption most favorable to the criterion: beyond s = 4 the value per site keeps falling by the factor 2.8 per unit of s. This is the factor measured between distances 3 and 4 in both tables, and every factor measured at a larger distance is smaller. Then Delta_TF(s) = 1.87 (s/4)^3 2.8^(4-s), which is 1.30, .81, .46, .24, .12 at s = 5, ..., 9 and .061 at s = 10.
-So for this one quadruple the test fails up to s = 9 and can first hold at s = 10. With the factor 2.2 measured between h = 4 and 5 the first s is 13. The supremum over all pins and masks is at least the value for this quadruple.
+So for this one quadruple the test fails up to s = 9 and can first hold at s = 10. With the factor 2.2 measured between h = 4 and 5 at period 8 the first s would be 13; that factor is an effect of the narrow box (see the corrections above). With the factor 3.0(3) of period 12 the extrapolation gives .19, .088 and .040 at s = 8, 9, 10, so the first s is again 10. The supremum over all pins and masks is at least the value for this quadruple.
 At s = 10 the tested box has between 30 and 57 sites per axis, the hidden region of the slab mask with regular cells has about 800,000 links, and the test is a supremum over the values of some hundred thousand pinned links.
 
 ### 2.3 The moment test at 2.3898: measured on the empty mask
@@ -304,7 +309,7 @@ Deviations from the registration: (1) the box form of simulation 1 at s = 5 was 
 ## Not done, not checked
 
 - **Part 3** of the packet, by the rule of the packet (section 2.7 replaces it).
-- No second reader has read the simulation program. Its validations are V1 to V3 of section 2.8.
+- The simulation program has been read by one reader of the same model family (YM-GLUE11r), who also replicated sixteen numbers with a second program. No reader of another family.
 - Simulation 1 uses one quadruple of pins on one mask. Other quadruples can only raise the lower bound for the supremum. The box form at s = 5 and a second lateral period for the periodic form were not run; the caveat of section 2.2 stands.
 - Simulations 2 and 2b use the mask without pinned cells, one pair of inputs and one function. Masks with pinned neighbors, the 81st moment over pins, the correlation of the source with the free separator under one exterior (the other term of the cost of YM-GLUE6v) and the path sums of YM-GLUE6j were not simulated.
 - Section 2.4 (iii) is an argument. The order at large beta is measured on lattices of side at most 16 with four free layers, and is not proved.
