@@ -181,11 +181,14 @@ theorem short_history_tokens (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : P
 
 It would give, for the two groups of YM-R110x and with the same build, the three statements of Section 2 as part of the hypothesis. It does not make the thresholds of (L3) explicit.
 
+The complete file is `ledger/evidence/YM-R110u/lean/HypothesisSplus.lean` (added after the associate PI agreed to compile it): `short_history_tokens`, the definition `HypothesisSplus`, and `tube_history_tokens`, `seed_history_tokens` for the two groups. It imports `ShortHistory` and `TubeGroup` of YM-R110x. Its proof is the proof of `short_history` with three lines changed. **It has not been compiled.**
+
 ### 9. Files
 
 | File (`ledger/evidence/YM-R110u/`) | Content | Result |
 |---|---|---|
 | `closure.py`, `closure.txt` | import closures of `Bardo`, `Noel` and the existence theorem, from the import lines at the pin; membership of the files cited here | closure of `Bardo` 5,256 modules, of `Noel` 5,284, of the existence theorem 9,997; all files of Section 2 lie in the first |
+| `lean/HypothesisSplus.lean` | hypothesis (S$^+$) for the two groups of YM-R110x | **not compiled** |
 | `chain.py`, `chain.txt` | the sum of the numbers $\epsilon_r$ of Lemma 3 along the chain of Proposition 9 (a) of YM-R110t | at most $23.4\,\kappa_i^{1/2}$ for $\kappa_i\le.01$ |
 
 ### 10. Addendum: the thresholds, the error and the radius in the proof of the comparison
