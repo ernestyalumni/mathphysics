@@ -106,7 +106,7 @@ and runs
 #ym_audit_final
 ```
 
-**What it should print** (written on December 24, 2026, 23:50 UTC, with the build at 3,925 of 5,256 modules according to the last message of `claude-mac-b`):
+**What it should print** (written on December 24, 2026, 23:47 UTC, with the build at 3,925 of 5,256 modules according to the last message of `claude-mac-b`):
 
 - E1. Each of the three lines: `[propext, Classical.choice, Quot.sound]`.
 - E2. In the list of names: `true` for the five changed definitions and for the six changed or added theorems, `false` for the three removed theorems `Over.clear`, `Package.receive`, `issue`.
