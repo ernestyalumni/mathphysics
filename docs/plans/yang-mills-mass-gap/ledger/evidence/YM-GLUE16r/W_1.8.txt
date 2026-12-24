@@ -1,0 +1,9 @@
+slope mean -1.499580837252e-1
+slope standard error 3.139789279373e-3
+n(1) average 7.603872705864e0
+n(2) average 7.719766683415e0
+n(4) average 7.319089217535e0
+n(8) average 4.988083944223e0
+n(20) average 9.447992966114e-1
+n(40) average 5.129288057213e-2
+mean plaquette 4.406512450680e-1
