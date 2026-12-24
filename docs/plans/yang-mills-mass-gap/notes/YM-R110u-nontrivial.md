@@ -16,7 +16,7 @@ Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026. Packet YM-R110u, b
 3. **A lower bound at finite cutoff follows, for the observables of the source** (Proposition 1): for two insertions at a distance of the order $r_k$, with $r_k\to0$, the truncated correlation is bounded below by a constant that does not depend on the cutoff or on the period, for all large periods and then all large cutoffs. It does not follow for bounded functions of block fields, and not at a fixed distance on the last lattice.
 4. **The three statements are inside the patched build.** `himalayas`, the theorem with which the build of YM-R110x ends, has `CompleteWeak` in its conclusion, for the same history that `short_history` returns. The other two come from the clause `Chateau.reception` that `short_history` already opens. So a stronger hypothesis (S$^+$) can be exported without compiling one more file of the source (Section 8, a draft, not compiled).
 5. **Four things are lacking** before this gives "not trivial" in Proposition 9 (Section 4): the observables (insertions against block fields), the level (deep levels, not the last lattice), the period (a threshold that is not explicit, against the window of Theorem 9 of YM-R110x), and the state (the source has the mixture of all sectors on the torus of the period, which contains the tori of the size of the seed itself). The third is a defect of the statement, not of the proof: see Section 10.
-6. **One of the four can be removed here.** The volume estimate of YM-R110t does not need the sup norm (Lemma 2): the error is at most $\sqrt s$ times the square root of a reflected two-point function. With `Wcmain` this makes the insertions of the source admissible observables in Proposition 9 (Lemma 3, a sketch). Then "not trivial" could be stated for the fields of the source, and no bridge to block fields is needed (Section 6).
+6. **One of the four can be removed here.** The volume estimate of YM-R110t does not need the sup norm (Lemma 2): the error is at most $\sqrt s$ times the square root of a reflected two-point function. With it the volume error of Proposition 9 (a) is bounded by 16 reflected correlations on one torus (Lemma 3), and `Wcmain` bounds these for the insertions of the source (a sketch). Then "not trivial" could be stated for the fields of the source, and no bridge to block fields is needed (Section 6).
 7. **On the convexity remark.** In the limit theory $g(t)>0$ for all $t$ if and only if $g(0)>0$, so the question is exactly whether $[F]\notin\mathbb C\Omega$ for some $F$. The properties (K1) to (K3) cannot decide it: a pure gauge times noise has all of them, and its limit is trivial (Section 7).
 
 **What this is not.** It is not a proof that the limit is not trivial. Every statement about the source is a claim of the source; the build with the patch was not finished when this was written, and nothing here was compiled. Lemmas 2 and 3 are mine and have had no second reader.
@@ -25,7 +25,7 @@ Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026. Packet YM-R110u, b
 
 - Sections 1, 2 and 8, and the hypotheses of Proposition 1: **source-claims** (pin `c1bb5a5`; read as text, file and line given). For the groups of YM-R110x they are claims about the *patched* source, whose build is running on the desktop.
 - Proposition 1: **conjectured** (a short paper proof from the source-claims; it uses one standard fact on the free field that I did not check in the source).
-- Lemma 2: **conjectured** (complete paper proof). Lemma 3 and Section 6: **conjectured**, sketches with open steps that are named.
+- Lemmas 2 and 3: **conjectured** (complete paper proofs, in the setting of YM-R110t: positive transfer matrices with a simple largest eigenvalue). The passage from Lemma 3 to the norm of the source, and Section 6: **conjectured**, sketches with open steps that are named.
 - Which module lies in which import closure (`closure.txt`): **reproduced** (reading of import lines, no compilation).
 
 ## Evidence
@@ -124,9 +124,22 @@ since $R^n\le(T/\lambda)^n$ and $\hat S^*\hat S\ge0$. And $|\omega_\infty(F)|\le
 
 For bounded $F$, $D_n\le(1+s)\sup|F|^2$, and (b) is estimate (3) of YM-R110t with $\sqrt s$ in place of $s$. This loss is harmless: under the seed $s$ is as small as $(40\kappa)^{2^i}$. The gain is that the right side is a reflected two-point function on one torus. For $K$ copies the same proof works with $s^K$.
 
-**Lemma 3 (sketch).** Let $F$ live in a box with sides $w_i$, let $\theta_i$ be the reflection $x_i\to-x_i$, and for a set $I$ of directions let $F_I$ be the product of the $2^{|I|}$ reflected copies ($F_\emptyset=F$, $F_{I\cup\{i\}}=\overline{\theta_iF_I}\,F_I$; the order does not matter). Then on every torus $\omega(F_I)\ge0$ for $I\ne\emptyset$, and Lemma 2 says: for $i\in I$, $(1+s_i)\,\omega(F_I)$ does not increase in $L_i$; for $i\notin I$, the change of $\omega(F_I)$ from $L_i$ to $\infty$ is at most $(s_i^{1/2}+s_i)$ times the square root of $(1+s_i)\,\omega(F_{I\cup\{i\}})$ on the torus with $L_i+w_i$. An induction from $|I|=4$ down to $|I|=0$ then bounds $\omega_x(F_I)$ on **all** tori $x$ that are larger than a base torus $x_0$ in every direction, by the 16 numbers $\omega_{x_0}(F_I)$, as long as the $s_i$ stay below a fixed number. On the base torus the chessboard theorem bounds these numbers by products of the norms of 2.1, if $F$ is a product of tokens at distinct points of one grid (then one tiling has every token in the center of a cell).
+**Lemma 3.** *Let $F$ be a continuous function of the links in a box with sides $w_i$, $\theta_i$ the reflection $x_i\to-x_i$, and for a set $I$ of directions let $F_I$ be the product of the $2^{|I|}$ reflected copies: $F_\emptyset=F$ and $F_{I\cup\{i\}}=\overline{\theta_iF_I}\,F_I$ (the order does not matter, since the reflections commute). For a torus $x=(L_1,\dots,L_4)$ with $L_i\ge2w_i+1$ put $E_I(x)=\omega_x(F_I)$, which is $\ge0$ for $I\ne\emptyset$, and*
+$$N_x(F)=\max\Big(|E_\emptyset(x)|,\ \max_{I\ne\emptyset}E_I(x)^{2^{-|I|}}\Big).$$
+*Let $x'$ arise from $x$ by enlarging the side $i$, to any larger length or to $\infty$. Let $s=s_i(L_i-w_i)$ for the cross-section of $x$ and $\epsilon=(s^{1/2}+s)(1+(1+s)^{1/2})$. Then*
+$$N_{x'}(F)\le(1+\epsilon)\,N_x(F),\qquad|\omega_{x'}(F)-\omega_x(F)|\le\epsilon\,N_x(F).$$
 
-*Consequence (sketch).* Proposition 9 (a) of YM-R110t holds for such products of tokens, with $\sup|F|$ replaced by a constant times the product of the chessboard norms on the base torus, and $15\kappa_i$ by a constant times $\kappa_i^{1/2}$. The couplings of different volumes are still never compared: the norms are needed on one torus only. Not written out: the constants, and the passage from the mixture to one sector (for the positive quantities $\omega(F_I)$ a sector is bounded by the mixture divided by its weight, and the sector of 16 copies on the torus $P$ has weight at least $16^{-4}$ if no cover has a larger partition function than it; I checked this only for the rectangular covers and for one sheared cover).
+*Proof.* Let $i\in I$. Then $F_I=\overline{\theta_iB}\,B$ with $B=F_{I\setminus\{i\}}$, and Lemma 2 (a) in direction $i$ reads $(1+s_i(L_i'))E_I(x')\le(1+s_i(L_i))E_I(x)$. So $E_I(x')\le(1+s)E_I(x)$. Let $i\notin I$. Then $F_I$ lives in the slab $0\le x_i\le w_i$, and by Lemma 2 (a) $D_n(F_I)\le D_{L_i-2w_i}(F_I)=(1+s_i(L_i))\,E_{I\cup\{i\}}(x)$ for all $n\ge L_i-2w_i$. Lemma 2 (b) for the lengths $L_i$ and $L_i'$, with $x_\infty$ the torus with $L_i=\infty$, gives
+$$|E_I(x)-E_I(x_\infty)|\le(s^{1/2}+s)\,E_{I\cup\{i\}}(x)^{1/2},\qquad|E_I(x')-E_I(x_\infty)|\le(s^{1/2}+s)(1+s)^{1/2}E_{I\cup\{i\}}(x)^{1/2},$$
+because $s_i$ decreases in the length. Hence $|E_I(x')-E_I(x)|\le\epsilon\,E_{I\cup\{i\}}(x)^{1/2}\le\epsilon\,N_x^{2^{|I|}}$. With $E_I(x)\le N_x^{2^{|I|}}$, $s\le\epsilon$ and $(1+\epsilon)^{2^{-|I|}}\le1+\epsilon$, the two cases give the first claim; the case $I=\emptyset$ is the second. $\square$
+
+*Consequence.* Along a chain of tori $x_0,x_1,\dots,x_m$, each obtained from the one before by enlarging one side, with the numbers $\epsilon_r$ of the steps,
+$$N_{x_m}(F)\le\prod_r(1+\epsilon_r)\,N_{x_0}(F),\qquad|\omega_{x_m}(F)-\omega_{x_0}(F)|\le\Big(\prod_r(1+\epsilon_r)-1\Big)N_{x_0}(F).$$
+In the proof of Proposition 9 (a) of YM-R110t the chain starts at $(2M)^4$ and doubles one side at a time, and its numbers $s$ are at most $.54\,c_n$, then those of the next scale. So for $F$ in a box with sides below $M$
+$$|\omega_{(2M)^4}(F)-\omega_\infty(F)|\le\big(e^{C\kappa_i^{1/2}}-1\big)\,N_{(2M)^4}(F),$$
+with $C\le23.4$ for $\kappa_i\le.01$ and $C\to10.7$ for $\kappa_i\to0$ (`chain.py`). For $\kappa_0=.01$ the factor $e^{C\kappa_i^{1/2}}-1$ is 9.3, 1.9, .38, .045, .0011, $7\cdot10^{-7}$ for $i=0,\dots,5$, so the estimate is useful from $i=3$ on. This is Proposition 9 (a) with $15\kappa_i\sup|F|$ replaced by a multiple of $\kappa_i^{1/2}$ times 16 numbers on the **one** torus $(2M)^4$. The couplings of different volumes are still never compared.
+
+*From the numbers to the source's norm (sketch).* If the torus $x_0$ is one of the tori of the family, and $F$ is a product of tokens at distinct points of one grid, then one tiling has every token in the center of a cell, the functions $F_I$ are products of reflected copies in distinct cells, and the chessboard theorem (`tiles`) bounds $N_{x_0}(F)$ by the product of the norms of 2.1. Not written out: that the reflections of the box are those of the tiling, and the passage from the mixture of the whole group to one sector. For the positive quantities $E_I$ a sector is bounded by the mixture divided by its weight, and the sector of 16 copies on the torus $P$ has weight at least $16^{-4}$ if no cover has a larger partition function than it; I checked this only for the rectangular covers and for one sheared cover.
 
 ### 6. A route to "not trivial" on $\mathbb R^4$, and its open steps
 
@@ -136,7 +149,7 @@ With (S$^+$) of Section 8 for the group of 16 copies:
 2. *Not trivial.* Proposition 1 at one period beyond the threshold, and the volume estimate of Lemma 3, give a truncated two-point function of two tokens in $\omega_\infty$ (16 copies) that is at least $c/2$ for all large cutoffs.
 3. *One copy.* The tokens are polynomials in the links of the 16 copies. If the two-point function of a product state does not factorize, then for one copy the fields near the two points are not independent.
 
-Open in this route: (L3) and (L4) as they stand. Step 1 needs Lemma 3 written out. Step 3 is not worked out. And the result would be "not trivial" for the fields of the source at the couplings of one period; that this limit is the theory which the source constructs is not claimed (it is the same proviso as in YM-R110x after Theorem 9).
+Open in this route: (L4) as it stands, of (L3) what Section 10 leaves, and in step 1 the passage from Lemma 3 to the norm of the source. Step 3 is not worked out. And the result would be "not trivial" for the fields of the source at the couplings of one period; that this limit is the theory which the source constructs is not claimed (it is the same proviso as in YM-R110x after Theorem 9).
 
 For the route through block fields the open step is (L1)(b)(i).
 
@@ -173,6 +186,7 @@ It would give, for the two groups of YM-R110x and with the same build, the three
 | File (`ledger/evidence/YM-R110u/`) | Content | Result |
 |---|---|---|
 | `closure.py`, `closure.txt` | import closures of `Bardo`, `Noel` and the existence theorem, from the import lines at the pin; membership of the files cited here | closure of `Bardo` 5,256 modules, of `Noel` 5,284, of the existence theorem 9,997; all files of Section 2 lie in the first |
+| `chain.py`, `chain.txt` | the sum of the numbers $\epsilon_r$ of Lemma 3 along the chain of Proposition 9 (a) of YM-R110t | at most $23.4\,\kappa_i^{1/2}$ for $\kappa_i\le.01$ |
 
 ### 10. Addendum: the thresholds, the error and the radius in the proof of the comparison
 
@@ -195,7 +209,7 @@ This tends to 0 (`diminishes`, `:34-37`), but very slowly: the factor is .81 at 
 - Nothing was compiled. The draft of Section 8 may need changes; whether `Wcmain` and `CompleteWeak` hold for the patched groups is decided by the build on the desktop, and then only as statements of the patched source.
 - Of the proof of the comparison below `sponsored` (`East/Gran.lean:38`) I read `podium`, `w_right`, `sight` and the statement of `lava_v` (Section 10), not what lies below them (`earnings`, `Poised.supply`). The thresholds in the level $k$ are not explicit.
 - The free two-point function of the stress tensor was not looked up in the source.
-- Lemma 3, its consequence and Section 6 are sketches. Lemma 2 has a complete proof but no second reader.
+- Lemmas 2 and 3 have complete proofs but no second reader. The passage from Lemma 3 to the chessboard norm of the source and Section 6 are sketches. The constant after Lemma 3 uses the costs of the proof of Proposition 9 as they are stated there.
 - The count 9,997 for the existence closure is one less than the number used in YM-R110x. I did not find the reason.
 - The literature was not searched. Estimates of the kind of Lemma 2 with chessboard norms are standard in the work of Fröhlich, Israel, Lieb and Simon on reflection positivity (from memory, unverified).
 
