@@ -153,6 +153,12 @@ Read as text at `2024c06f` of `ym/YM-R110x-claude-mac-b-group`: `lean/Hypothesis
 - **Statement (1) of the note is in Lean for the 16-copy group and not for the 36-copy group.** `wreath_price_one` and `wreath_price_shift` (`Copies.lean:588–600`) say that the price is the mean over the copies on the identity component and 1 elsewhere. `TubeGroup.lean` has no statement about the trace or the price. For the 36-copy group (1) is a paper argument; I checked it: a nontrivial shift of Z_6² fixes no copy; an element that fixes all copies acts on the multiplicity space by a word in the q, the same on every copy up to a sign, and such a word has trace zero on C^4 unless it is ±1, in which case the element lies in SU(2)^36. The quotient has order 6 · 12 · 2 · 2 · 2 = 576 (T has order 12 modulo the identity component, because T^6 = q_2).
 - **What the build covers** (`README.md`): the chain up to `YM.MergeProof.North.Bardo`, which gives the histories. The theorems of the source on the continuum limit and on matching are not compiled with the patch. This is consistent with section 2.2: on this route there is no continuum theory yet, only the lattice theories and their histories.
 
+## 7. Added after the submission: the first proviso of section 2.4 is answered by the construction
+
+Section 2.4 asked whether a history has a period in the window where (4) can hold, since `Selected` says only that the periods increase. For the histories that are constructed the answer is yes. The schedule of the source's `Wait.engine` is period(k) = 4 (M + k + 1) (`YM/PhysicalNext/RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP/Pane/Divisors.lean:68, 117, 134`; YM-R25 found the same and says that the published existence theorem forgets the formula). `Wait.engine_short` of YM-R110x keeps it (`lean/ShortPeriod.lean:83, 129, 146, 162`). So every multiple of 4 from the first period on is a period.
+
+What remains of the proviso: `short_history` exports the bound for the first period and not the formula. If Theorem 9 is to be used with "a period in the window", the Lean statement should carry period(k) = 4 (M + k + 1), or at least "every multiple of 4 above the first period is a period", next to the bound for the first period. The proof has it; the statement drops it.
+
 ## Not done
 
 - No Lean. No reading of `TubeGroup.lean`, `Copies.lean`, `ShortPeriod.lean` beyond their statements.
