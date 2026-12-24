@@ -66,7 +66,9 @@ It rests on the trace inequality inf_c int_S (f-c)^2 e^{b.x} <= int_B |grad F|^2
 is positive and H, H + 1 + 2r - 2d and kH - 2d + d^2 are positive.
 
 *Proof.* The three pair projections of B have mutual correlation at most r, so sum ||D_i B||^2 >= (2 - 2r)||B||^2. With v_i = E(h_i | other links), V = sum v_i, t = sum ||v_i||^2 <= sum U_i x_i^2 and q = ||A||^2 - sum x_i^2 <= 2 sum_{i<j} c_ij x_i x_j one has sum ||D_i A||^2 = sum x_i^2 - t, the cross term is -<V,B>, and <V,A> = t + q.
-Conditioning on the third link gives 2<v_i,v_j> <= r(||v_i||^2 + ||v_j||^2) + (1-r)(c_il^2 x_i^2 + c_jl^2 x_j^2). Since B is orthogonal to A, <V,B>^2 <= (||V||^2 - <V,A>^2/||A||^2) ||B||^2. Complete the square, normalize sum x_i^2 = 1 and use (t+q)^2/(1+q) >= 2d(t+q) - d^2(1+q). QED
+Conditioning on the third link gives 2<v_i,v_j> <= r(||v_i||^2 + ||v_j||^2) + (1-r)(c_il^2 x_i^2 + c_jl^2 x_j^2). Since B is orthogonal to A, <V,B>^2 <= (||V||^2 - <V,A>^2/||A||^2) ||B||^2. Complete the square, normalize sum x_i^2 = 1 and use (t+q)^2/(1+q) >= 2d(t+q) - d^2(1+q), which holds for either sign of q since 1 + q = ||A||^2 > 0. If A = 0 the first estimate suffices. QED
+
+*Second reading.* Kimi K3.1 Pro was given the lemma and the four steps as claims and rederived each of them, with the computation shown: correct.
 
 **Certificate** (`ym_glue12_three_link.rs`, directed rounding of every operation). It bisects two parameter spaces until each box passes: the covariance bound V_0 over (alpha_1, alpha_2, |h|, angle), with the character expansion to degree 16 and a tail bound 2e-7, and the positivity of J over the three fields. It passes for (T, V_0, lambda) = (.60, .26, .01) and (.62, .257, .001). It does not pass at T = .63.
 
