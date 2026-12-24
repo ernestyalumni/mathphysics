@@ -1,0 +1,6 @@
+n 3: classes 4, uniform weights ratio 0.411 (threshold 0.3333)
+   rho 0.167: weights 0000:0.304 0001:0.437 0011:0.740 0111:1.000; ratio 0.639; threshold 0.1668, gap 0.1065, largest far count/corner count 0.70
+   rho 0.333: weights 0000:0.383 0001:0.510 0011:0.778 0111:1.000; ratio 0.583; threshold 0.1909, gap 0.1114, largest far count/corner count 0.71
+n 4: classes 8, uniform weights ratio 0.450 (threshold 0.2500)
+   rho 0.167: weights 0000:0.385 0001:0.422 0011:0.680 0111:1.000 1000:0.224 1001:0.395 1011:0.576 1111:0.873; ratio 0.702; threshold 0.1226, gap 0.0861, largest far count/corner count 0.81
+   rho 0.333: weights 0000:0.395 0001:0.443 0011:0.759 0111:1.000 1000:0.210 1001:0.396 1011:0.642 1111:0.906; ratio 0.699; threshold 0.1323, gap 0.0925, largest far count/corner count 0.81

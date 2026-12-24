@@ -1,0 +1,4 @@
+side 3 beta 1.1 threshold 0.333 start 0: random pins 0.708, after the search 1:0.5828(74) 2:0.5545(92) 3:0.5392(128)  [423 s]
+side 3 beta 1.2 threshold 0.333 start 0: random pins 0.637, after the search 1:0.4805(38) 2:0.4551(46) 3:0.4380(71)  [427 s]
+side 3 beta 1.3 threshold 0.333 start 0: random pins 0.609, after the search 1:0.3835(41) 2:0.3620(21) 3:0.3458(31)  [426 s]
+side 3 beta 1.4 threshold 0.333 start 0: random pins 0.541, after the search 1:0.3123(38) 2:0.2949(32) 3:0.2859(32)  [429 s]

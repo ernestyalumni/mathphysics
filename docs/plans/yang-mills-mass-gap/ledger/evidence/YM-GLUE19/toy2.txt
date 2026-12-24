@@ -1,0 +1,7 @@
+ring 6, box 2 (threshold 0.500), rare weight 0.1, J 0.2, J2 0.0: box gap worst 0.8118 mean 0.8181; all pins +0.6237; phi +0.6237; kappa +0.6300; ceiling +0.6300; gap of H 0.6363; lowest eigenvalue of (1) -2e-15
+ring 6, box 2 (threshold 0.500), rare weight 0.02, J 0.2, J2 3.0: box gap worst 0.3631 mean 0.8080; all pins -0.2737; phi -0.1247; kappa -0.0042; ceiling +0.2057; gap of H 0.5612; lowest eigenvalue of (1) -2e-15
+ring 6, box 2 (threshold 0.500), rare weight 0.002, J 0.2, J2 3.0: box gap worst 0.7319 mean 0.8102; all pins +0.4637; phi +0.6087; kappa +0.6134; ceiling +0.6136; gap of H 0.6204; lowest eigenvalue of (1) -9e-16
+ring 6, box 3 (threshold 0.333), rare weight 0.02, J 0.2, J2 3.0: box gap worst 0.3086 mean 0.7293; all pins -0.0371; phi +0.0764; kappa +0.1625; ceiling +0.3592; gap of H 0.5612; lowest eigenvalue of (1) 9e-16
+ring 6, box 3 (threshold 0.333), rare weight 0.002, J 0.2, J2 3.0: box gap worst 0.7289 mean 0.7316; all pins +0.5933; phi +0.5940; kappa +0.5960; ceiling +0.5960; gap of H 0.6204; lowest eigenvalue of (1) 4e-15
+ring 6, box 3 (threshold 0.333), rare weight 0.02, J 0.3, J2 4.0: box gap worst 0.1921 mean 0.4808; all pins -0.2119; phi -0.1989; kappa -0.1886; ceiling -0.1517; gap of H 0.0735; lowest eigenvalue of (1) 2e-15
+ring 6, box 3 (threshold 0.333), rare weight 0.01, J 0.2, J2 3.4: box gap worst 0.2793 mean 0.7310; all pins -0.0810; phi +0.0283; kappa +0.1224; ceiling +0.4128; gap of H 0.5960; lowest eigenvalue of (1) -4e-15

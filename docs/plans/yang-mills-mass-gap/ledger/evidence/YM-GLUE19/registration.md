@@ -43,3 +43,17 @@ YM-GLUE12 (range beta <= .62) is the same argument for the smallest box. Its box
 **Calibration.** YM-GLUE12 proves (one reader) a plaquette gap of at least .835 at .60 and .8335 at .62 in the gauge. A value of the search below that would be an error in one of the two programs.
 
 Predictions: plaquette in the gauge crosses between .62 and .70 (75 percent). In the gauge the hypercube crosses at a higher coupling than with all links free (60 percent). Side three crosses above the hypercube (70 percent).
+
+## Addendum 2, December 24, 2026, 10:00 UTC: record of runs made after addendum 1
+
+This text was written **after** the runs it lists. They are not registered, except that E and F were announced in addendum 1 and C in the first text.
+
+- **C** was made for n = 2 to 5 (not 6), with a search added to the five types of lateral pins.
+- **F** was made with all 216 links free and not in the gauge, because run E showed that the gauge makes the criterion weaker at every box. A first search with 10,000 configurations per step was useless for 832 trial functions (it stayed at the level of random pins) and was replaced by one with 12,000 units on each of four chains. Its output is not kept.
+- **G.** Four dimensions, n = 2, 3, 4, thermal pins at 11949/5000.
+- **H.** Four dimensions, n = 2, 3, 4, thermal pins at other couplings, lags up to 8.
+- **Long evaluation** (`final.py`) of all pin files at lags up to 6. Reason: the first runs of H showed that the values of boxes with n >= 3 fall by 15 to 25 percent between lag 2 and lag 8, so the values of runs C, E and F at lags 1 to 3 are upper bounds that are not sharp.
+- **Exact computations:** the drift form on a ring of six spins (`toy2.py`), the count of pins (`pins_count.py`), the Gaussian limit (`gauss.py`), weights (`weights.py`, `weights3.py`).
+
+The rule for "refuted" and "open" is that of the first text and is applied to the long evaluation where there is one.
+- `final.txt` leaves out the two pin files of the useless first search at side three (.9 and 1.0). In `runH.txt` the four lines for n = 4 with 14000 units are superseded by the lines with 40000 units at 2.0; the line for n = 5 has too few data for 8000 trial functions and is not used.

@@ -1,0 +1,12 @@
+four dimensions, n 2: links 32, gauge modes of interior sites 0 (expected 0), smallest other eigenvalue 0.5000, threshold 1/n 0.5000, n^2 g 2.00
+four dimensions, n 3: links 216, gauge modes of interior sites 1 (expected 1), smallest other eigenvalue 0.1371, threshold 1/n 0.3333, n^2 g 1.23
+four dimensions, n 4: links 768, gauge modes of interior sites 16 (expected 16), smallest other eigenvalue 0.1125, threshold 1/n 0.2500, n^2 g 1.80
+four dimensions, n 5: links 2000, gauge modes of interior sites 81 (expected 81), smallest other eigenvalue 0.0889, threshold 1/n 0.2000, n^2 g 2.22
+four dimensions, n 6: links 4320, gauge modes of interior sites 256 (expected 256), smallest other eigenvalue 0.0705, threshold 1/n 0.1667, n^2 g 2.54
+layer, n 2: links 12, with the held staples 0.6667, threshold 0.5000
+layer, n 3: links 54, with the held staples 0.3333, threshold 0.3333
+layer, n 4: links 144, with the held staples 0.3333, threshold 0.2500
+layer, n 6: links 540, with the held staples 0.3333, threshold 0.1667
+layer, n 8: links 1344, with the held staples 0.3333, threshold 0.1250
+layer, n 10: links 2700, with the held staples 0.3333, threshold 0.1000
+layer, n 14: links 7644, with the held staples 0.3333, threshold 0.0714

@@ -1,0 +1,4 @@
+n 2: links 32, pins 160, N0 8, N1 4, Y 151, largest M/(N1-N) 2.000 at displacement (1, 1, 0, 0, 3) (M 4, N 2)
+n 3: links 216, pins 648, N0 54, N1 36, Y 648, largest M/(N1-N) 3.000 at displacement (1, 0, 0, 0, 0) (M 27, N 27)
+n 4: links 768, pins 1664, N0 192, N1 144, Y 1664, largest M/(N1-N) 4.000 at displacement (1, 0, 0, 0, 0) (M 64, N 128)
+n 6: links 4320, pins 6048, N0 1080, N1 900, Y 6048, largest M/(N1-N) 6.000 at displacement (1, 0, 0, 0, 0) (M 216, N 864)
