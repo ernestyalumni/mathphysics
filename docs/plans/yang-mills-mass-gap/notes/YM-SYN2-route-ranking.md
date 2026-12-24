@@ -8,6 +8,8 @@ Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC).
 2. **What this night changed.** The simplest way to feed the averaged criterion of YM-GLUE4, a step-by-step coupling of single-link updates, fails at 2.3898: small differences grow, at about .7 string tensions per sweep (YM-GLUE14). Block criteria are not affected, but they must count what survives a whole round (YM-GLUE13). A finite criterion is stable under small changes of the action (YM-GLUE15, under review), so it can be aimed at a renormalized action instead of the Wilson action.
 3. **Recommendation.** Split the problem at one physical scale. *Infrared half:* a finite-box criterion for an explicit coarse action, with a margin that absorbs an error of the action. *Ultraviolet half:* a bound for the renormalized action at that scale in the norm of YM-GLUE15. Work on the infrared half first, because it is finite and can fail quickly.
 4. **2.3898 is an inconvenient target for a finite certificate.** There a^2 sigma is near .08. If a center sheet is lost in a block like exp(-a^2 sigma D^2) at depth D (heuristic), a loss to 1 percent needs D near 8 and cubes of side near 32. At a^2 sigma near .5 it needs D near 3.
+   An independent sign of the same size: YM-GLUE11 (part 2, in progress) measures a log cross ratio of about 2 for the uniform criterion of YM-GLUE6h at cell side 4, where at most .0738 is allowed, and an interaction per wall site that falls by a factor near 2.8 per layer. If that factor persisted, the allowed value would be reached at a cell side near 9 or 10, in boxes of three cells.
+5. **The two halves trade against each other.** The further the flow is controlled, the easier the finite criterion. In YM-GLUE14 single-link updates are enough up to beta = 1.40, where a^2 sigma is about 1.1 (leading strong-coupling term, -log(I_2/I_1) = 1.13). Between that scale and a^2 sigma near .1, blocks are needed.
 
 ## Ranking
 
@@ -17,7 +19,7 @@ Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC).
 | 2 | Longer strong-coupling range for the Wilson action | None: compact U(1) also has a gap there | A bound of the mean square derivative over one or two sweeps, uniform in the start, at beta near .8 (YM-GLUE14, question 1) | An explicit start with a value above one at beta = .8 | **Second, as a side line.** Likely to give a theorem beyond .62; the method cannot pass 1.40 |
 | 3 | Renormalized action at a physical scale in a norm (ultraviolet half) | Asymptotic freedom brings the flow to scale one with a bounded coupling | State what the November source gives for the effective action at a fixed scale, and in which norm | The source gives only qualitative convergence, and no constructive bound can be attached | **Necessary for R^4.** Reading first; the analysis is long |
 | 4 | R^2 x (small twisted two-torus) in the continuum (YM-R107, YM-R110, YM-R115) | A center twist removes every constant mode of SU(2) | The ultraviolet lemma of YM-R110 with total error below 1/19 - k | None quick | **Best defined theorem of the continuum kind**, on R^2 x T^2 and not on R^4. Heavy |
-| 5 | Block criteria at 2.3898 with good pins (YM-GLUE4, 13) | Loss of a center sheet at depth between good pins | Measure the influence at depth in cubes of side 4 to 12 with typical pins, including pins changed by -1 on half of the wall | Influence at depth 4 above .3 for typical pins: then no box within reach | Measure once, then decide. The estimate in item 4 above suggests that the boxes are too large |
+| 5 | Block criteria at 2.3898 with good pins (YM-GLUE4, 13) | Loss of a center sheet at depth between good pins | Measure the influence at depth in cubes of side 4 to 12 with typical pins, including pins changed by -1 on half of the wall | Influence at depth 4 above .3 for typical pins: then no box within reach | Measure once, then decide. Item 4 above suggests that the boxes are too large |
 | 6 | Static domination of bad blocks (Question S, YM-GLUE8 to 10) | As in 5 | Question S for one theta < 1 in two dimensions | A counterexample with interior closeness only (YM-GLUE10 has one for a fixed threshold) | Keep small |
 | 7 | Two-dimensional O(4) model as a test bed | Not a gauge theory; massive and asymptotically free | Any criterion of rows 1 to 5 at a correlation length near 2, by certified computation | A method that fails there at xi near 10 will not be tried at 2.3898 | Use as a filter. The step-by-step derivative method loses the gap there at xi near 13 |
 
@@ -30,7 +32,7 @@ Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC).
 
 ## Labels
 
-Everything here is **assessment**, except where a note is cited; the label is then that of the note. Item 4 uses a heuristic area law and the string tension of YM-O04.
+Everything here is **assessment**, except where a note is cited; the label is then that of the note. Items 4 and 5 use a heuristic area law, an extrapolation of three measured values, and the string tension of YM-O04. The notes YM-GLUE6h, 6j, 8 to 12 are on other branches; the tracker names them.
 
 ## Not done / not checked
 
