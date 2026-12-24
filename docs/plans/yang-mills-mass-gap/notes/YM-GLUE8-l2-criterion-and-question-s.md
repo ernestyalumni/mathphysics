@@ -91,3 +91,30 @@ The set of good pins with eta_v in A_v for every v has gamma^0-mass at least 1 -
 So the classes of YM-GLUE5, Proposition 4.4, are labeled by local clusters, for every delta < 1/(2K+1), and the class function is prod_{bonds in E} psi~. The hard-core lattice gas is the case B = {1}, psi~(1,1) = 0 (as a limit); there delta < 1/(2K+1) fails at large activity, as it must.
 
 *Label.* Lemma 2.1 and Theorem 2.2: **conjectured** (paper proofs, unreviewed). For an uncountable alphabet the statements hold almost everywhere and the choice of versions is not written out.
+
+### 2.2 Domination of the exceptional sites, and decay
+
+**Lemma 2.3.** Under the hypotheses of Theorem 2.2, for every finite set A of sites,
+
+    P(E contains A) <= z_1^{|A|},      z_1 = (4 max(z, p))^{1/4}.
+
+*Proof.* Let A' be the sites of A of one parity, |A'| >= |A|/2; they are pairwise non-adjacent. Decompose by the set N of sites of A' whose pins are bad, and let J = A' \ N. The event is contained in {all sites of N are bad}, of probability at most z^{|N|} by (D). It is also contained in {all sites of J have good pins, and X_u in B for u in J}, of probability at most p^{|J|}, because on the first of these events X_J is i.i.d. gamma^0 and independent of the other variables (YM-GLUE5, Corollary 4.2).
+Summing min(z^{|N|}, p^{|J|}) <= max(z,p)^{|A'|/2} over the 2^{|A'|} sets N gives (4 max(z,p))^{|A'|/2}. QED
+
+**Theorem 2.4 (decay).** Under the hypotheses of Theorem 2.2, for bounded f, g that depend on the sites of Lambda_1 and Lambda_2,
+
+    |Cov_m(f,g)| <= (1/2) osc(f) osc(g) |boundary of Lambda_1| (2D)^{-1} (4D z_1)^n,      n = dist(Lambda_1, Lambda_2) - 1,
+
+in the graph distance, uniformly in the torus. *Proof.* Let X, X' be independent with law m, so that Cov(f,g) = (1/2) E (f(X) - f(X'))(g(X) - g(X')). Let E* = E(X) union E(X'), and let Gamma be the union of the connected components of Lambda_1 union E* that meet Lambda_1. The sites adjacent to Gamma are exceptional in neither copy.
+The event {Gamma = gamma} depends on E* within gamma and its neighbors only. On it, a bond with two exceptional end points of one copy lies inside gamma or has no end point in gamma, so by (2.1) the density of the pair is F(X_gamma) F'(X outside gamma) F(X'_gamma) F'(X' outside gamma). Exchanging X and X' on gamma therefore preserves the law of the pair on this event, and it preserves the event, since E* is unchanged.
+If gamma does not meet Lambda_2 the exchange changes the sign of f(X) - f(X') and leaves g(X) - g(X'), so the event contributes zero. Otherwise Lambda_1 union E* contains a path from Lambda_1 to Lambda_2, hence E* contains a self-avoiding path of n sites that starts next to Lambda_1. For a given path pi, P(pi in E*) <= sum over N in pi of P(N in E(X)) P(pi \ N in E(X')) <= (2 z_1)^n, and there are at most |boundary of Lambda_1| (2D)^{n-1} paths. QED
+
+**Corollary 2.5 (Question S, theta = 0).** Let the specification be as in 2.1, with theta = 0 and (D), and
+
+    4D z_1 < 1,      for which z < 1/(4500 D^5) suffices.
+
+Then every self-adjoint transfer matrix of m, in any lattice direction and at every spatial volume, has all its spectrum off the vacuum in the disk of radius 4D z_1. The gap is at least log(1/(4D z_1)) >= (1/4) log(1/z) - log(8 D^{5/4}) - (small). The constants depend on z and D only, not on the alphabet, on psi or on the volume.
+
+*Proof.* For slice functions f and g at time distance t the theorem gives |<f Omega, T^t g Omega> - <f><g>| <= C V_s (4D z_1)^{t-1}, for all t; the functions f Omega are dense. With p <= 2K delta <= 4Dz/(1 - 2Dz) one has 4 max(z,p) <= 16.1 D z for z < 1/(4500 D^5), and (4D)^4 16.1 D z < 1. QED
+
+*Labels.* Lemma 2.3, Theorem 2.4, Corollary 2.5: **conjectured** (paper proofs, unreviewed; no computation). Scope: single-site blocks, nearest-neighbor pair factors, strictly positive, no gauge group, theta = 0 exactly. Nothing here concerns SU(2).
