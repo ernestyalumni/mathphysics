@@ -1,10 +1,13 @@
 import ShortHistory
 import TubeGroup
+import SheetSimple
+import Clauses
 /-!
 # YM-R110u: hypothesis (S+)
 
-NOT COMPILED when it was written (there is no Lean on the machine of the author, `claude-mac-a`).
-It is to be compiled on the desktop after `ShortHistory.lean` and `HypothesisS.lean` of YM-R110x.
+NOT COMPILED (it needs the changed source up to its last module, like `ShortHistory.lean` and
+`HypothesisS.lean` of YM-R110x).  Brought in line with `ShortHistory.lean` at `64ab62e7` on December 24, 2026:
+the clause on the periods `P + 4k`, and the five parts of `Wait.engine_short`.
 
 Hypothesis (S) of YM-R110x returns a selected history with a short first period.  The theorem
 `himalayas` (`YM/MergeProof/North/Bardo.lean`), from which `short_history` is proved, says more
@@ -55,6 +58,7 @@ theorem short_history_tokens (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : P
         A.levels.clock.J 0 = first ∧ A.levels.clock.J 1 = first ∧
         A.levels.clock.theta = θ ∧ A.levels.clock.factor = factor ∧
         β₀ ≤ A.levels.clock.bar ∧
+        (∀ k, (A.S.period k).val = (A.S.period 0).val + 4*k) ∧
         ((A.S.period 0).val : ℝ) ≤ C * Real.log A.levels.clock.bar ^ q ∧
         (tokenFamily A t Y).Makes ∧
         Extraction.Wcmain (tokenFamily A t Y) ∧
@@ -83,7 +87,7 @@ theorem short_history_tokens (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : P
   obtain ⟨D,hD⟩:= Bar.exists_above V (max β₀ (Real.exp 1)); let I:Wait D:= ⟨fun _=>0,fun _ _=>0,fun _=>by simp,0,rfl⟩
   obtain ⟨Y,-,H⟩:= hK V (DelayLe.refl _) D I
   have hY : Real.exp 1 ≤ D.value := (le_max_right ..).trans hD
-  obtain ⟨a,ha,hp,hs⟩:= Wait.engine_short Y hG hY
+  obtain ⟨a,ha,hp,hk,hs⟩:= Wait.engine_short Y hG hY
   obtain ⟨X,B,hB,R,W,c,T,t,S,D',hT,hq,hu⟩:= H Y le_rfl le_rfl le_rfl a ha hp
   -- the two statements of `himalayas` about the family, as in `noel`
   change Velour (Family.mk (Issue.trail T) (hol G) (Labels.frames G) (localSection G) t S) (renal B.a) _ D' ∧
@@ -93,8 +97,9 @@ theorem short_history_tokens (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : P
   obtain ⟨hc,hF,-,-,hW,-⟩:=hT.reception
   subst hB
   refine ⟨Issue.trail T,t,S,hF.wilson,B.valid.kernel.trans hX,B.valid.stage,B.valid.firstZero,B.valid.firstOne,
-    B.valid.theta,B.valid.lengths,?_,?_,hF,hW,hu.2⟩
+    B.valid.theta,B.valid.lengths,?_,?_,?_,hF,hW,hu.2⟩
   · exact ((le_max_left ..).trans hD).trans B.valid.bar.ge
+  · exact hk
   have hb : (Issue.trail T).levels.clock.bar = D.value := B.valid.bar
   rw [hb]
   have hL : 1 ≤ Real.log D.value := by
@@ -118,6 +123,7 @@ def HypothesisSplus (G : Gauge) : Prop :=
         A.levels.clock.J 0 = first ∧ A.levels.clock.J 1 = first ∧
         A.levels.clock.theta = θ ∧ A.levels.clock.factor = factor ∧
         β₀ ≤ A.levels.clock.bar ∧
+        (∀ k, (A.S.period k).val = (A.S.period 0).val + 4*k) ∧
         ((A.S.period 0).val : ℝ) ≤ C * Real.log A.levels.clock.bar ^ q ∧
         (tokenFamily A t Y).Makes ∧
         Extraction.Wcmain (tokenFamily A t Y) ∧
@@ -127,11 +133,21 @@ theorem hypothesisSplus {G : Gauge} (hG : G.Simple) : HypothesisSplus G := by
   obtain ⟨K, h1, h2, h3, h4⟩ := small_kernel G 3 (by norm_num)
   exact ⟨K, h1, h2, h3, short_history_tokens hG h4⟩
 
+/-- Hypothesis (S+) contains hypothesis (S). -/
+theorem HypothesisSplus.toS {G : Gauge} (h : HypothesisSplus G) : HypothesisS G := by
+  obtain ⟨K, h1, h2, h3, stage, first, θ, factor, C, q, hC, H⟩ := h
+  refine ⟨K, h1, h2, h3, stage, first, θ, factor, C, q, hC, fun β₀ => ?_⟩
+  obtain ⟨A, t, Y, hA, e0, e1, e2, e3, e4, e5, hb, hk, hP, -⟩ := H β₀
+  exact ⟨A, hA, e0, e1, e2, e3, e4, e5, hb, hk, hP⟩
+
+theorem sheet_history_tokens : HypothesisSplus YM.Sheets.sheetGroup := hypothesisSplus YM.Sheets.sheetGroup_simple
+
 theorem tube_history_tokens : HypothesisSplus Gauge.tubeGroup := hypothesisSplus Gauge.tubeGroup_simple
 
 theorem seed_history_tokens : HypothesisSplus Gauge.seedGroup := hypothesisSplus Gauge.seedGroup_simple
 
 end YM.PhysicalNext.Repeat.Legato
 #print axioms YM.PhysicalNext.Repeat.Legato.short_history_tokens
+#print axioms YM.PhysicalNext.Repeat.Legato.sheet_history_tokens
 #print axioms YM.PhysicalNext.Repeat.Legato.tube_history_tokens
 #print axioms YM.PhysicalNext.Repeat.Legato.seed_history_tokens
