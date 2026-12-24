@@ -1,5 +1,7 @@
 # Source repositories
 
+Papers and code repositories that were examined and judged, useful or not, are recorded in [LITERATURE-VERDICTS.md](LITERATURE-VERDICTS.md). Look there before reading a new source, and add an entry afterwards.
+
 Seven public repositories are the inputs of this program. They are **read-only**. Agents cite them as `<short name>@<pin>:<path>:<line>`.
 
 The pins of `YM` and `OAIMATH` were advanced on December 4, 2026, and `LEAN2` and `SUBM` were added on the same day. Citations made at the former pins (`YM@55ba9fc`, `OAIMATH@4eaee87`) remain valid, since those commits are ancestors of the new ones; the two-dimensional O(n) papers are unchanged between the two `OAIMATH` pins.
