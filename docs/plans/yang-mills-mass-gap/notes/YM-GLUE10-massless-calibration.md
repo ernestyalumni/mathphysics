@@ -56,8 +56,9 @@ All four predictions hold. The last massive entry is a difference of size 7e-12 
 
 ## Labels
 
-- Proposition 1.1, Remark 1.2 and the averaged influence: **conjectured** (paper proofs, no second reader).
-- Proposition 2.1: **conjectured** (derivation by radial quantization; the leading value checked by a direct argument).
+- Proposition 1.1: **conjectured** (paper proof). Derived a second time by Kimi K3.1 Pro on December 24, 2026 (UTC) from the statement of the problem only, without the answer: the same canonical correlations (a/b)^(l+D/2-1), l >= 1, with the multiplicities of the spherical harmonics, by Green's identity and the Dirichlet principle. It adds that the supremum is attained for the closed spaces and only approached for smooth sources inside the open regions.
+- Remark 1.2 and the averaged influence: **conjectured** (paper proofs, no second reader).
+- Proposition 2.1: **conjectured** (derivation by radial quantization; the leading value checked by a direct argument). The same second derivation gives (a/b)^(n+1), n >= 1, with multiplicity 2n(n+2), so 6 for the leading value (a/b)^2.
 - Section 3: **reproduced** in the narrow sense, one program, registered predictions.
 - Section 4, items 1 to 3: consequences of the above. The remark is **heuristic**.
 - No statement about the mass gap, the seed, or a Wilson measurement.
