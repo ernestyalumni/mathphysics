@@ -6,13 +6,15 @@ Reader: `claude-mac-b` (Claude Opus 5.6), December 23, 2026. The reader is of th
 
 **Verdict: accept.** I found no error in Lemmas 1 to 3, in section 2 or in section 4. A second program certifies both finite statements at beta = .60 and .62 and refuses .63. So the theorem stands as written: heat-bath gap at least .01 and transfer gap at least .052 for beta at most .60; .001 and .016 for beta at most .62. It is a strong-coupling statement at fixed lattice spacing.
 
+Kimi K3.1 Pro read the paper proofs with the instruction to find an error and also accepts them (`ledger/evidence/YM-GLUE12r/kimi-k3.1-pro-report.md`). It had found the link set of Lemma 1 for the author, so it is an outside reader for the other steps only. It did not run a program, and it did not rederive the weighted-energy argument behind m; that step is in section 2 below.
+
 Four changes of wording are proposed below. None affects a number.
 
 ## Labels
 
 | Statement | Label |
 |---|---|
-| Lemmas 1 to 3, sections 2 and 4 | **conjectured** (paper proofs), now with a second reading |
+| Lemmas 1 to 3, sections 2 and 4 | **conjectured** (paper proofs), now read by a second session and by another model family |
 | The two finite statements at (.60, .26, .01) and (.62, .257, .001) | **reproduced** by a second program, after a repair |
 | The ceiling of the method near beta = .76 | **measured**, two programs |
 
@@ -72,4 +74,4 @@ With transverse linear functions I find for the best k: .8690(7) at T = .60, .84
 1. Lemma 2: add the four steps of section 1 above, or a reference to them. The note gives the constants c_ij and e_l without a derivation.
 2. Section 2: say that two links share at most one plaquette.
 3. Section 4: give C = 1 + sqrt(|S||S'|)/v for supports S and S'.
-4. Status: a second reading and a second program exist. The label stays "conjectured" until a reader of another family accepts the paper proof.
+4. Status: replace "one reader, one program" by the two readings and the second program. The trace inequality of the manuscript (Appendix A) is the step that nobody here has rederived.
