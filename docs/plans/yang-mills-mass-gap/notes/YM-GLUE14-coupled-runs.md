@@ -1,6 +1,6 @@
 # YM-GLUE14. Two coupled SU(2) runs: small differences grow above beta = 1.40
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Packet YM-GLUE14, branch `ym/YM-GLUE14-claude-mac-coupled-runs`, on top of YM-GLUE13. Registration `ledger/evidence/YM-GLUE14/registration.md`, committed before the program and extended four times, each time before the runs it describes.
+Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Packet YM-GLUE14, branch `ym/YM-GLUE14-claude-mac-coupled-runs`, on top of YM-GLUE13. Registration `ledger/evidence/YM-GLUE14/registration.md`, committed before the program and extended five times, each time before the runs it describes.
 
 ## Result
 
@@ -12,7 +12,7 @@ Theorem 1 of YM-GLUE4 gives a gap if two runs of a heat bath that start with one
 
 **What this means.** A proof of the gap at 2.3898 cannot rest on a bound of the expected derivative along a single-link heat bath, coupled step by step in one of these ways. This includes the version of the one-step curvature criteria that is averaged over many sweeps.
 **What it does not mean.** It is not a statement that R_T >= 1 or that there is no gap. R_T allows every coupling of the two histories, also one that lets different noise lead to the same field. For large blocks that is what (G) of YM-GLUE4 and (G\*) of YM-GLUE13 ask for: exact agreement at depth in a block.
-**Room at strong coupling.** One-step criteria reach beta = .62 (YM-GLUE12) and are limited to about .76. The average over many sweeps is not excluded up to 1.40.
+**Strong coupling.** One-step criteria reach beta = .62 (YM-GLUE12) and are limited to about .76. The average over many sweeps is not excluded up to 1.40, but a direct certificate is out of reach: at beta = .8 the difference falls below its initial size only after 7 sweeps, which means a box of side 232 in YM-GLUE4.
 
 ## Labels
 
@@ -61,6 +61,17 @@ Rate k > 0 means that the difference dies out. Errors are one standard error.
 
 *Special starts* at 2.3898, L = 8, T = 100: cold -.026(4), Haar random -.046(4), random signs -.036(5), thermal with a flat center sheet -.036(5), against -.037(7) for thermal starts. After 48 sweeps A is 3, 8,200, 15,500 and 77 in this order, against about 130 for thermal starts.
 
+*Sweeps needed at strong coupling* (L = 6, run 15). First T for which A(T) plus three standard errors is below one, for five starts (thermal, cold, Haar random, random signs, flat center sheet):
+
+| beta | A(1), thermal / signs | first T, smallest and largest over the starts | side 4rT + 8 of the box |
+|---|---|---|---|
+| .4 | 4.4 / 4.5 | 3 / 3 | 104 |
+| .6 | 5.7 / 6.4 | 4 / 4 | 136 |
+| .8 | 8.1 / 8.9 | 6 / 7 | 232 |
+| 1.0 | 10.1 / 11.3 | 9 / 12 | 392 |
+
+The start hardly matters in this range. By the registered rule a direct certificate is out of reach.
+
 ### 3. O(4) model in two dimensions
 
 Weight exp(beta sum s.s'), same single-site law, same transport, no gauge. For a free field k = 1/(2 xi^2) per sweep.
@@ -92,6 +103,7 @@ At 2.2 a free field would give .003, so its rate is excluded. The correlation le
 | Rotation grows faster | holds at 1.8, not at 2.3898 |
 | O(4): contracting at five couplings, constant k xi^2 (60 percent) | **failed** for beta >= 2.0 |
 | O(4): k xi^2 < .2 at 2.2 and 2.4 | holds |
+| Sweeps needed at beta = .4, .6, .8, 1.0: 3, 5, 8, 14 | 3, 4, 7, 12 |
 
 ```sh
 rustc -O --edition 2021 -C target-cpu=native docs/plans/yang-mills-mass-gap/ledger/evidence/YM-GLUE14/coupled_runs.rs -o coupled_runs
