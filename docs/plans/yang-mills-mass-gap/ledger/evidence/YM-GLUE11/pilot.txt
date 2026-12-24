@@ -1,0 +1,14 @@
+pilot cross box s = 2: 256 free links, 0.0000 s per iteration on one thread
+pilot cross box s = 3: 2744 free links, 0.0004 s per iteration on one thread
+pilot cross box s = 4: 12000 free links, 0.0017 s per iteration on one thread
+pilot cross box s = 5: 35152 free links, 0.0050 s per iteration on one thread
+pilot cross per h = 2: 2048 free links, 0.0003 s per iteration on one thread
+pilot cross per h = 4: 6144 free links, 0.0009 s per iteration on one thread
+pilot cross per h = 6: 10240 free links, 0.0015 s per iteration on one thread
+pilot cost s = 2: 1024 free links, 0.0001 s per iteration on one thread
+pilot cost s = 3: 9604 free links, 0.0014 s per iteration on one thread
+pilot cost s = 4: 40000 free links, 0.0057 s per iteration on one thread
+pilot cost s = 5: 114244 free links, 0.0163 s per iteration on one thread
+pilot wall L = 8, h = 4: 7680 free links, 0.0011 s per iteration on one thread
+pilot wall L = 12, h = 4: 25920 free links, 0.0037 s per iteration on one thread
+pilot wall L = 16, h = 4: 61440 free links, 0.0087 s per iteration on one thread

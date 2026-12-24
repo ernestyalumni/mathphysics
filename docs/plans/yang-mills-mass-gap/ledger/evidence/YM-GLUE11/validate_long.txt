@@ -1,0 +1,6 @@
+V1. Periodic 6^4, beta = 2.3898, no pins: mean plaquette, new program against the wilson module (40000 iterations per chain, 4 chains)
+    new program  0.629037 +- 0.000038
+    wilson module 0.629080 +- 0.000039
+    difference -0.79 standard errors: PASS
+V2. beta = 0, box of 4 x 6^3 with a pinned wall: plaquettes of the action
+    mean -0.000446 +- 0.000425 (expected 0); mean square 0.249868 +- 0.000273 (expected .25): PASS

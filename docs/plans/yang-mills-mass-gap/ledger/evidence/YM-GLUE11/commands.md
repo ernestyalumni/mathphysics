@@ -1,0 +1,15 @@
+# YM-GLUE11. Commands of the simulations
+
+Program: `Rust/lattice-gauge/examples/ym_glue11_walls.rs`, built with `cargo build --release --example ym_glue11_walls` (target directory outside the repository), run with `nice -n 19` on at most four threads. Registration: `registration.md` (commit `7a238e8e`). All times UTC, December 24, 2026.
+
+| Output file | Command (arguments of the example) | Started |
+|---|---|---|
+| `validate.txt` | `validate` (first run, 3000 iterations per chain) | 05:49 |
+| `validate_long.txt` | `validate 40000` (same test with more iterations, run because the first difference was 2.3 standard errors) | 05:50 |
+| `pilot.txt` | `pilot ...` for every geometry (timing only) | 05:51 |
+| `sim1_box_s2_source.txt` | `cross box 2 source 1000000` | 05:52 |
+| `sim1_box_s2_separator.txt` | `cross box 2 separator 1000000` | 05:54 |
+| `sim1_box_s3_source.txt` | `cross box 3 source 300000` | 05:56 |
+| `sim1_box_s3_separator.txt` | `cross box 3 separator 300000` | 06:02 |
+
+The first validation run was made with the program before the optional argument of `validate` was added; nothing else in the program changed between that run and the commit of the program.
