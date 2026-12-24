@@ -1,0 +1,7 @@
+D=2 n=2 N=4: boxes per link 2 (formula 2), per adjacent pair [1] (formula 1), largest for other pairs 0, neighbors 6, threshold 0.5000
+D=2 n=3 N=6: boxes per link 6 (formula 6), per adjacent pair [4] (formula 4), largest for other pairs 3, neighbors 6, threshold 0.3333
+D=3 n=2 N=4: boxes per link 4 (formula 4), per adjacent pair [2] (formula 2), largest for other pairs 1, neighbors 12, threshold 0.5000
+D=3 n=3 N=6: boxes per link 18 (formula 18), per adjacent pair [12] (formula 12), largest for other pairs 9, neighbors 12, threshold 0.3333
+D=3 n=4 N=8: boxes per link 48 (formula 48), per adjacent pair [36] (formula 36), largest for other pairs 32, neighbors 12, threshold 0.2500
+D=4 n=2 N=4: boxes per link 8 (formula 8), per adjacent pair [4] (formula 4), largest for other pairs 2, neighbors 18, threshold 0.5000
+D=4 n=3 N=6: boxes per link 54 (formula 54), per adjacent pair [36] (formula 36), largest for other pairs 27, neighbors 18, threshold 0.3333

@@ -1,0 +1,10 @@
+one plaquette, no field: exact 2-sqrt(1+3c^2)
+  beta 1.0: exact 0.9169; upper bounds by lag 1:0.9279(0.0016) 2:0.9191(0.0024) 4:0.8975(0.0176) 8:0.7616(0.3673); common noise 0.5380(0.0061)
+  beta 2.3898: exact 0.6861; upper bounds by lag 1:0.7052(0.0027) 2:0.6960(0.0030) 4:0.6909(0.0067) 8:0.6597(0.0455); common noise 0.2708(0.0021)
+  beta 5.0: exact 0.4024; upper bounds by lag 1:0.4254(0.0016) 2:0.4143(0.0010) 4:0.4084(0.0015) 8:0.3978(0.0074); common noise 0.1128(0.0013)
+aligned field, weak coupling: exact lowest eigenvalue of the Gaussian model
+  D 4 n 2 held field 0: exact 0.5000; upper bounds 1:0.5072(0.0038) 2:0.5035(0.0035) 4:0.5100(0.0065); common noise 0.4201(0.0067)
+  D 3 n 2 held field 2: exact 0.6667; upper bounds 1:0.6795(0.0046) 2:0.6702(0.0044) 4:0.6886(0.0247); common noise 0.5609(0.0135)
+  D 3 n 4 held field 2: exact 0.3333; upper bounds 1:0.3544(0.0019) 2:0.3511(0.0021) 4:0.3518(0.0036); common noise 0.3448(0.0018)
+Gaussian model, aligned pins, four dimensions, n and n*gap: 2:0.5000,1.000 3:0.0000,0.000 4:-0.0000,-0.000
+Gaussian model, layer with held field 2, n and n*gap: 2:0.6667,1.333 3:0.3333,1.000 4:0.3333,1.333 5:0.3333,1.667 6:0.3333,2.000
