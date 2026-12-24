@@ -134,7 +134,7 @@ fn check() {
 }
 /// O(4) model on L^2, weight exp(beta sum s.s'): the same single-site law with K = beta times the sum of the four neighbors. No gauge.
 fn o4(beta: f64, l: usize, tmax: usize, hist: usize, nv: usize, seed: u64) {
-    let tb = std::sync::Arc::new(Table::new(4.0*beta)); let v = l*l; let nb = |x: usize| { let (a, b) = (x%l, x/l); [(a+1)%l+b*l, (a+l-1)%l+b*l, a+(b+1)%l*l, a+(b+l-1)%l*l] };
+    let tb = std::sync::Arc::new(Table::new(4.0*beta)); let v = l*l; let nb = move |x: usize| { let (a, b) = (x%l, x/l); [(a+1)%l+b*l, (a+l-1)%l+b*l, a+(b+1)%l*l, a+(b+l-1)%l*l] };
     let hs: Vec<_> = (0..4usize).map(|t| { let tb = tb.clone(); thread::spawn(move || { let mut rng = Rng::new(seed*1000+t as u64); let mut s = vec![[1.0, 0.0, 0.0, 0.0]; v]; let mut d: Vec<Vec<Q>> = vec![]; let (mut chi, mut f, mut m) = (0.0, 0.0, 0.0); let mut out: Vec<Vec<f64>> = vec![];
         let order: Vec<usize> = (0..v).filter(|x| (x%l+x/l)%2 == 0).chain((0..v).filter(|x| (x%l+x/l)%2 == 1)).collect();
         let sweep = |s: &mut Vec<Q>, d: &mut Vec<Vec<Q>>, rng: &mut Rng| for &x in &order { let n = nb(x); let mut w = [0.0; 4]; for y in n { axpy(&mut w, 1.0, &s[y]); } let r = dot(&w, &w).sqrt(); let c = if r > 1e-12 { [w[0]/r, w[1]/r, w[2]/r, w[3]/r] } else { [1.0, 0.0, 0.0, 0.0] }; let kappa = beta*r; let a = rng.s(kappa); let e = rng.dir(); let q = (1.0-a*a).max(0.0).sqrt();
