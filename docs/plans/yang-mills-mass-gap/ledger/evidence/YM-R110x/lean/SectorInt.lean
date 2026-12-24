@@ -38,7 +38,7 @@ theorem ht_ex' {r β : ℝ} {y : Gf P L ℝ} (hy : y ∈ cube _ r) : ht r β (ex
   rw [ht_of (ex'_small hy), co_ex']
 
 /-- **Upper bound for the integral.** -/
-theorem upper (hch : Chart c0) {β r lam Λ : ℝ} (hβ : 0 < β) (hlam : 0 < lam) (hlam1 : lam ≤ 1) (hΛ0 : 0 < Λ)
+theorem upper (hch : HaarChart c0) {β r lam Λ : ℝ} (hβ : 0 < β) (hlam : 0 < lam) (hlam1 : lam ≤ 1) (hΛ0 : 0 < Λ)
     (hΛ : ∀ i, (L i : ℝ) ≤ Λ) (R : Rows) {F : Fd P L → ℝ} (hFm : Measurable F) (hF0 : ∀ V, 0 ≤ F V) {M : ℝ} (hFM : ∀ V, F V ≤ M)
     (hFg : ∀ τ V, F (gV τ V) = F V) {a K : ℝ} (hK0 : 0 ≤ K) (ha : ∀ V, F V ≠ 0 → a ≤ avg r β V)
     (hK : ∀ s, ∀ E ∈ small (Lk P L) r, F (mulF E (flatF s)) ≤ K * Real.exp (-β * (sq2 (TT R lam (co E)) - sq2 (dst (co E))))) :
@@ -87,7 +87,7 @@ theorem upper (hch : Chart c0) {β r lam Λ : ℝ} (hβ : 0 < β) (hlam : 0 < la
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, flats_card]
 
 /-- **Lower bound for the integral.** -/
-theorem lower (hch : Chart c0) {β r lam Λ : ℝ} (hβ : 0 < β) (hlam : 0 < lam) (hlam1 : lam ≤ 1) (hΛ0 : 0 < Λ)
+theorem lower (hch : HaarChart c0) {β r lam Λ : ℝ} (hβ : 0 < β) (hlam : 0 < lam) (hlam1 : lam ≤ 1) (hΛ0 : 0 < Λ)
     (hΛ : ∀ i, (L i : ℝ) ≤ Λ) (R : Rows) {F : Fd P L → ℝ} (hFm : Measurable F) (hF0 : ∀ V, 0 ≤ F V) {M : ℝ} (hFM : ∀ V, F V ≤ M)
     (hFg : ∀ τ V, F (gV τ V) = F V) {A K : ℝ} (hK0 : 0 ≤ K) (r0 : 0 ≤ r) (hA : ∀ V : Fd P L, avg r β V ≤ A)
     (hK : ∀ s, ∀ E ∈ small (Lk P L) r, K * Real.exp (-β * (sq2 (TT R lam (co E)) - sq2 (dst (co E)))) ≤ F (mulF E (flatF s))) :

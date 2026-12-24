@@ -1,9 +1,10 @@
 import Expand
 import NearFlat
+import Chart
 /-!
 # YM-R110x, for Section 6: gauge transformations near a flat field
 
-* `small ι r`: the fields whose coordinates are at most `r`;
+* `small ι r` (`Chart.lean`): the fields whose coordinates are at most `r`;
 * `gV_mulF`, `gE_near`: a gauge transformation with the coordinates `ξ` changes the coordinates `y` of a field near a flat
   field to `y - grd ξ`, up to a quadratic error;  `dst_near`: the effect on the gauge-fixing term;
 * `sgnV`: the constant central gauge transformations on the boxes;
@@ -17,9 +18,6 @@ namespace YMR110x
 open YM (Signed)
 open YM.Lattice (Step Walk PlaqAxes square posDir negDir)
 open scoped BigOperators
-
-/-- The fields near 1. -/
-def small (ι : Type) (r : ℝ) : Set (ι → SU2) := {V | ∀ i, 0 < a0 (V i) ∧ ∀ a, |gn (V i) a| ≤ r}
 
 section
 variable {P : Type} {L : Fin 4 → ℕ}

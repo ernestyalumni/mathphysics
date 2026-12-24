@@ -133,7 +133,7 @@ theorem orb_int (r : ℝ) {β : ℝ} (hβ : 0 ≤ β) (s : P → Fin 2 → Bool)
 variable [DecidableEq P]
 
 /-- **Lower bound for the average near a flat field.** -/
-theorem avg_ge (hch : Chart c0) {β r r₁ r₂ Λ : ℝ} (hβ : 0 < β) (hΛ0 : 0 < Λ) (hΛ : ∀ i, (L i : ℝ) ≤ Λ) (p1 : 0 ≤ r₁) (p2 : 0 ≤ r₂)
+theorem avg_ge (hch : HaarChart c0) {β r r₁ r₂ Λ : ℝ} (hβ : 0 < β) (hΛ0 : 0 < Λ) (hΛ : ∀ i, (L i : ℝ) ≤ Λ) (p1 : 0 ≤ r₁) (p2 : 0 ≤ r₂)
     (h40 : r₁ + r₂ ≤ 1/40) (hr : 4 * (r₁ + r₂) ≤ r)
     (hx : Fintype.card (Vx P L × Fin 3) * (8 * r₂) ^ 2 ≤ (4 / Λ ^ 2) ^ 2 * (r₁ / 2) ^ 2)
     (s : P → Fin 2 → Bool) {E : Fd P L} (hE : E ∈ small (Lk P L) r₂) :
@@ -195,7 +195,7 @@ theorem avg_ge (hch : Chart c0) {β r r₁ r₂ Λ : ℝ} (hβ : 0 < β) (hΛ0 :
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left a4 (Real.exp_pos _).le) (by positivity)
 
 /-- **Upper bound for the average.** -/
-theorem avg_le (hch : Chart c0) {Cn : ℝ} {k : ℕ} (hS : ∀ (L : Fin 4 → ℕ) [∀ i, NeZero (L i)] (Λ : ℕ), (∀ i, L i ≤ Λ) →
+theorem avg_le (hch : HaarChart c0) {Cn : ℝ} {k : ℕ} (hS : ∀ (L : Fin 4 → ℕ) [∀ i, NeZero (L i)] (Λ : ℕ), (∀ i, L i ≤ Λ) →
       ∀ (t : Box L → SU2) (s s' : Fin 2 → Bool) (δ : ℝ), 0 ≤ δ →
         (∀ x i, 1 - a0 (t x * flat s (x, i) * (t (x + e i))⁻¹ * (flat s' (x, i))⁻¹) ≤ δ ^ 2) → Cn * Λ ^ k * δ ≤ 1 →
           s = s' ∧ ((∀ x, 1 - a0 (t x) ≤ (Cn * Λ ^ k * δ) ^ 2) ∨ ∀ x, 1 - a0 (mone * t x) ≤ (Cn * Λ ^ k * δ) ^ 2))

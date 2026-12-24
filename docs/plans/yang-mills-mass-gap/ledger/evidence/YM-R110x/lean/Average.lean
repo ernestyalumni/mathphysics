@@ -7,7 +7,7 @@ fields.  `avg r β V`: the sum over the flat fields `V₀` and the mean over the
 `V^τ V₀⁻¹`.
 
 * `avg_unfold`: for a gauge invariant function `Ψ`, `∫ Ψ avg = ∑_s ∫ Ψ(E V₀) ht E dE`;
-* `chart_le`, `chart_ge`: integrals over the fields near 1 in coordinates (from the statement `Chart` about Haar measure);
+* `chart_le`, `chart_ge`: integrals over the fields near 1 in coordinates (from `chart_integral`);
 * `signs_sum`: the constant central transformations give the factor `2 ^ (number of boxes)`.
 -/
 set_option autoImplicit false
@@ -18,9 +18,13 @@ open MeasureTheory Set
 open scoped BigOperators
 
 /-- The Haar measure of SU(2) in the coordinates `gn` near 1 has the density `c0 / (1 + |y|²)²`. -/
-def Chart (c0 : ℝ) : Prop := 0 < c0 ∧ ∀ (ι : Type) [Fintype ι] (F : (ι → SU2) → ℝ) (r : ℝ), Measurable F →
+def HaarChart (c0 : ℝ) : Prop := 0 < c0 ∧ ∀ (ι : Type) [Fintype ι] (F : (ι → SU2) → ℝ) (r : ℝ), Measurable F →
   ∫ V in small ι r, F V ∂(Measure.pi fun _ : ι => haar) = ∫ y in {y : ι × Fin 3 → ℝ | ∀ j, |y j| ≤ r},
     (∏ i, c0 / (1 + sq2 fun a => y (i, a)) ^ 2) * F fun i => nn fun a => y (i, a)
+
+theorem haarChart : ∃ c0 : ℝ, HaarChart c0 := by
+  obtain ⟨c0, h0, h⟩ := chart_integral
+  exact ⟨c0, h0, fun ι _ F r hF => h ι F hF r⟩
 
 /-- The cube of side `2 r`. -/
 def cube (κ : Type) (r : ℝ) : Set (κ → ℝ) := {y | ∀ j, |y j| ≤ r}
@@ -49,7 +53,7 @@ theorem ex'_small {ι : Type} {r : ℝ} {y : ι × Fin 3 → ℝ} (h : y ∈ cub
 theorem gn_ex' {ι : Type} (y : ι × Fin 3 → ℝ) (i : ι) (a : Fin 3) : gn (ex' y i) a = y (i, a) := by unfold ex'; rw [gn_nn]
 
 section ChartBounds
-variable {c0 : ℝ} (hch : Chart c0) {ι : Type} [Fintype ι] {F : (ι → SU2) → ℝ} {G : (ι × Fin 3 → ℝ) → ℝ} {r M : ℝ}
+variable {c0 : ℝ} (hch : HaarChart c0) {ι : Type} [Fintype ι] {F : (ι → SU2) → ℝ} {G : (ι × Fin 3 → ℝ) → ℝ} {r M : ℝ}
 include hch
 
 theorem chart_le (hF : Measurable F) (hF0 : ∀ V, 0 ≤ F V) (hG : Integrable G) (hG0 : ∀ y, 0 ≤ G y)
