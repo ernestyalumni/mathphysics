@@ -1,13 +1,8 @@
 # YM-GLUE4. Averaged gluing: a one-box criterion in which bad exteriors are redrawn
 
-> **Notice, December 23, 2026: the proofs of Theorems 1 and 2 below are incomplete.** Two independent Codex readers found the gaps and proposed repairs, with which they accept both theorems as conditional statements. The repairs are being checked by a further reader and are not yet in the text. They are:
-> - *Theorem 1, geometry.* The local box must contain the backward ancestors of the cone and also those of the terminal links that a gauge transformation on the edge of F_l can change. With distances measured between the initial sites of links, all of this lies within 2rT + 2 of l, and periods of at least 4rT + 8 suffice.
-> - *Theorem 1, coupling.* The coupling of the box is extended to the torus by disintegration over the finitely many common variables that the cone and the terminal cost use.
-> - *Theorem 1, exceptional links.* N_0 is the set of links within 2rT + 1 of slice 0 in time. It is proportional to the spatial volume; the comparison with S_0 is to be dropped. The case R_T = 0 is separate. The rate log(1/R_T)/(rT+1) is unchanged.
-> - *Theorem 2.* The second copy must be kept as a true run of the dynamics together with a gauge-adjusted representative, and the gauge must be reset at a common update, so that (E) applies given the past and the common history agrees exactly.
-> - **Remark (i) after Theorem 1, R_(T+T') <= R_T R_(T'), is withdrawn**, with the line "Bootstrap" of the table in section 4: the final gauge transformation can create differences outside a smaller cone. No theorem uses it.
->
-> No bound R_T < 1, and neither (G) nor (E), is known for SU(2) outside strong coupling.
+> **Rewritten on December 23, 2026** by `claude-pi-20261216` after two Codex readings and YM-GLUE5, section 1. The first version had gaps in the proofs of Theorems 1 and 2.
+> Theorem 1 is now deduced from the transport criterion of YM-GLUE6 (Codex); the cost, the box and the cone are defined as YM-GLUE5 asks; Theorem 2 has a coupling that keeps the second copy as a true run of the dynamics. Remark (i) after Theorem 1 (R_(T+T') <= R_T R_(T')) and what depended on it are removed.
+> Sections 4 to 7 are changed only where they used these points. No bound R_T < 1, and neither (G) nor (E), is known for SU(2) outside strong coupling.
 
 Author: `claude-opus56-g4` (Claude Opus 5.6), December 22, 2026. Packet YM-GLUE4, branch `ym/YM-GLUE4-claude-opus56-g4` from ffe1b2f7d.
 SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range action and, for the spectral step, a positive transfer matrix.
@@ -15,7 +10,7 @@ SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range
 ## Result
 
 1. **Theorem 1 (one box, redrawn exteriors).** Run T rounds of a block heat bath from two configurations that differ at one link. Let R_T be the largest expected number of links, modulo gauge, at which
-   they still differ, over all starting configurations of one box of side about 4rT (r is the range of a round). **If R_T < 1 for one T, the transfer matrix has a gap at least log(1/R_T)/(rT+1),
+   they still differ, over all starting configurations of one box of side about 4rT (r is the range of a round). **If R_T < 1 for one T, the transfer matrix has a gap at least log(1/R_T)/(rT),
    uniformly in the volume.** Bad exteriors are allowed at the start. They count only with the probability that they survive T rounds.
 2. **Theorem 2 (good pins and escape).** R_T tends to 0 exponentially if (G) the influence sum between *good* pins of one block is theta, (E) from *every* start the pins of a block are bad after S steps
    with probability at most tau, and theta + 2 tau q w < 1, with explicit geometric constants q and w.
@@ -32,7 +27,8 @@ SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range
 
 | Statement | Label |
 |---|---|
-| Theorems 1, 2; Propositions 3, 4, 5 | **conjectured** (complete paper proofs, no independent review) |
+| Theorems 1, 2 | **conjectured** (complete paper proofs). The repaired arguments were accepted by Codex and by Claude (YM-GLUE5, section 1; YM-GLUE6s); the present wording has had no second reader |
+| Propositions 3, 4, 5 | **conjectured** (complete paper proofs, no independent review) |
 | Chain B, weighted form (section 6) | **conjectured** (paper proof at fixed mesh) |
 | Chain C fails | sketch, for blocks of fixed physical length in the continuum chain |
 | Model D at D = 1, L <= 6 | computed, double precision, one program, registered at 1cf7ac794; all four predictions held |
@@ -42,8 +38,7 @@ SU(2) Wilson action on Z^4; the proofs use a compact gauge group, a finite-range
 
 **Earlier work.** The idea of Theorem 1 is classical. Dobrushin and Shlosman (1985) gave the constructive one-box condition. Maes and Shlosman, Comm. Math. Phys. 135 (1991) 233, estimate the dependence on the initial condition over
 finite space-time volumes, and by their abstract this can succeed where the static condition fails. Close relatives are Aizenman and Holley (1987), Martinelli and Olivieri (1994), path coupling (Bubley and Dyer 1997), Dyer, Sinclair, Vigoda and Weitz (2004), and
-disagreement percolation (van den Berg and Maes 1994). The weights in section 6 follow Harris, in the form of Hairer and Mattingly. Apart from search extracts these are cited from memory. Added here: the distance modulo gauge, the passage to the transfer matrix with one slice reweighted, the good-pin form,
-and model D. I claim no priority. The rare-mode model of Proposition 3 is that of YM-R552rareq, section 3.
+disagreement percolation (van den Berg and Maes 1994). The weights in section 6 follow Harris, in the form of Hairer and Mattingly. Apart from search extracts these are cited from memory. Added here: the distance modulo gauge, the good-pin form and model D. The passage to the transfer matrix through disjoint sets of seeds is Codex's (YM-GLUE6). I claim no priority. The rare-mode model of Proposition 3 is that of YM-R552rareq, section 3.
 
 ## 1. Setting
 
@@ -54,41 +49,49 @@ each from its conditional Wilson law gamma_W( . | z), z the pins on dW (the link
 - P is gauge covariant: if U has the law P(U_0, .), then gU has the law P(gU_0, .).
 - If two copies differ on a set Delta and blocks with equal pins get equal outcomes, then after step k they differ at most within distance 1 + diam W_k of Delta. Put r = sum_k (1 + diam W_k) (maximum norm).
 
-*History and cone.* The history of T rounds is the list of all outcomes. The **cone** of a link l is the set of block updates whose pins can depend on the starting value at l. The updates outside the cone do not depend on those inside.
-Their outcomes, the **common part**, have a law that depends only on the start off l. Everything that enters the updates in the cone is determined by the start within distance 2rT + 1 of l. Call this box Q_l, and let F_l be the links within rT of l.
+*History and cone.* Write R = rT and h_j = 1 + diam of the blocks of step j, R_j = h_1 + ... + h_j. Links are located by their initial sites. The history of T rounds is the list of all outcomes. The **cone** of a link l is structural, that is, fixed by the schedule: start with D_0 = {l}; a block update belongs to the cone if its pins meet the
+reachable set D_{j-1}; D_j consists of the outputs of the cone blocks of step j and of the links of D_{j-1} that are not updated. So D_j lies within R_j of l. The updates outside the cone do not depend on those inside. Their outcomes, the **common part**, have a law that does not depend on the starting value at l.
 
-**Definition.** U^{l,u} is U with the value u at l. For configurations that agree off F_l let delta(Y,Y') = inf_g #{e : Y_e != (gY')_e}, g over gauge transformations supported at sites of F_l. Then
+Let F_l be the links within R of l, V(F_l) their end points, and F_l^+ the links that touch V(F_l). All of F_l^+ lies within R + 1 of l. The backward ancestors of the cone blocks and of the links of F_l^+, with their whole blocks and pins, lie within 2R + 1 of l and have end points within 2R + 2. Call this box Q_l. It embeds in every torus with periods at least 4R + 8.
+
+**Definition.** U^{l,u} is U with the value u at l. For configurations Y, Y' that agree off F_l let
+
+    delta(Y,Y') = inf_g #{e in F_l^+ : Y_e != (gY')_e},   g over gauge transformations supported on V(F_l),
 
     R_T = max_l sup_{U,u} inf_pi E_pi delta(Y_T, Y'_T),
 
-pi over the couplings of the two T-round histories, from U and from U^{l,u}, that have the same common part.
+pi over the couplings of the two T-round histories, from U and from U^{l,u}, that have the same common part. The cost counts the collar F_l^+, so a mismatch that g creates next to F_l is charged.
 
 R_T is a number attached to the one box Q_l. The exterior of the cone is not frozen: it is redrawn and enters through its law. T = 1 with a frozen exterior is the condition of Dobrushin-Shlosman type in YM-GLUE1.
 
 ## 2. Theorem 1
 
-**Theorem 1.** Let R_T < 1 for some T. On every torus whose periods are multiples of l_0 and at least 4rT + 8, the transfer matrix in any lattice direction, on gauge-invariant functions, has a gap at least log(1/R_T)/(rT+1).
+**Theorem 1.** Let R_T < 1 for some T. On all tori whose periods are multiples of l_0 and at least 4rT + 8, the transfer matrix in any lattice direction, on gauge-invariant functions, has a gap at least log(1/R_T)/(rT), uniformly in the volume. For R_T = 0 the transfer matrix vanishes off the vacuum.
 
-*Proof.* Let h = rT + 1 and 0 < a < log(1/R_T)/h. Let t(e) >= 0 be the smallest time distance of an end point of e to slice 0, w_e = exp(a t(e)), and
+*Proof.* Let Q be T rounds on the torus, d(U,V) = inf_g #{e : U_e != (gV)_e} with g over all gauge transformations, W_d its transport cost, and
 
-    d(U,U') = inf_g sum_e w_e 1{U_e != (gU')_e},
+    rho = sup W_d(Q(U,.), Q(U^{l,u},.)),   over U, l, u.
 
-over all gauge transformations of the torus. This is a pseudometric with d(gU,U') = d(U,U'). Let W_d be its transport cost. Let P~ be T rounds without the blocks that contain a link of slice 0.
+*Step 1: rho <= R_T.* The cone blocks and the cost delta read finitely many common variables B, all in Q_l. The common part C is autonomous, and its restriction to Q_l has the same law on the torus as in the box. Given C, the law of the cone histories depends on C only through B. So a coupling of the box is extended by drawing C on the torus and the two cone histories
+from the box coupling conditioned on B. Its cost is unchanged. Off F_l the two results agree and g acts trivially off F_l^+, so delta is an upper bound of d. (All spaces are compact and metrizable and the kernels are continuous; conditional laws and nearly optimal couplings can be chosen measurably.)
 
-*One link.* Q_l embeds in the torus. A coupling of the cone updates given the common part near the cone extends to the torus, because the common part is autonomous and the cone sees it only inside Q_l. If no link of slice 0 lies within
-2rT of l, no block is missing near the cone, and links of F_l have weight at most e^{ah} w_l. So the laws of T rounds from U and U^{l,u} have cost at most e^{ah} R_T w_l. For the other links, a set N_0 with |N_0| <= C |S_0|, the cost is at most a constant K' that depends on a and T only.
+*Step 2: contraction.* Q is covariant and d(U,gV) = d(U,V). Take g that is optimal for (U,V) and change U into gV one link at a time. The triangle inequality for W_d gives W_d(Q^j(U,.), Q^j(V,.)) <= rho^j d(U,V) for all U, V.
 
-*Contraction.* Given U, U', choose a nearly optimal g and pass from U to gU' by changing one link at a time. With covariance and the triangle inequality, for any laws nu, nu',
+*Step 3: local functions.* Let f be bounded, gauge invariant and a function of the links of a set S. Q^j f depends only on the start in the set A_j(S) of links within jR of S. Given U and V, let V' be V on A_j(S) and U elsewhere, so Q^j f(V') = Q^j f(V) and d(U,V') <= |A_j(S)|. If f differs at two configurations their distance is at least one. Hence
 
-    W_d(nu P~, nu' P~) <= e^{ah} R_T W_d(nu,nu') + D_0,       D_0 = |N_0| K'.
+    osc(Q^j f) <= osc(f) |A_j(S)| rho^j.
 
-*Comparison.* Let G >= 0 be a function of slice 0 with mean one. Both m and Gm are invariant under P~. W_d is finite on a finite torus, so W_d(Gm,m) <= D := D_0/(1 - e^{ah} R_T). D depends on the spatial volume but not on the time period.
+*Step 4: covariance.* Realize each block draw as a function of its pins and an independent seed. If S and S' are more than 2jR apart on both arcs of every direction, then for a given start f and g, evaluated after j applications of Q, depend on disjoint sets of seeds. So Q^j(fg) = Q^j f Q^j g. Since m is invariant under Q for f, g and fg,
 
-*Spectrum.* Let f be a bounded gauge-invariant function of slice t. If f(U) != f(U'), then for every g some link of slice t differs, so d(U,U') >= e^{at}. Hence |E(G f) - E f| <= 2 ||f|| D e^{-at}. Take G proportional to 1 + f_0 with |f_0| <= 1/2, and let the time period tend to infinity:
-|Cov(f_0,f_t)| <= C(f) e^{-at}. The transfer matrix is positive, and bounded gauge-invariant functions times the vacuum are dense. The spectral theorem places its normalized spectrum outside the vacuum in [0, e^{-a}]. Let a tend to log(1/R_T)/h. QED
+    |Cov_m(f,g)| = |Cov_m(Q^j f, Q^j g)| <= (1/4) osc(f) osc(g) |A_j(S)| |A_j(S')| rho^{2j}.
 
-**Remarks.** (i) [**Withdrawn**, see the notice.] *One scale gives all multiples.* The same telescoping gives R_{T+T'} <= R_T R_{T'}, so R_{nT} <= R_T^n. This is the bootstrap from a scale to its multiples, without loss.
-(ii) *What is assumed.* If some coupling with common part satisfies P(link f differs after T rounds) <= C e^{-cT}, uniformly in the start, then R_T <= C |F_l| e^{-cT} -> 0. So uniform local forgetting of the start at an exponential rate implies R_T < 1 for some T. [The converse, claimed here before, used remark (i) and is **withdrawn**.] This forgetting is in general more than a transfer gap (chain C).
+*Step 5: spectrum.* Let f be a function of slice 0 and g its translate by t, with a time period of at least 2t and j = floor((t-1)/(2R)). At fixed spatial torus let the time period tend to infinity. The connected correlation in the vacuum is then at most C_f (1 + t)^c rho^{t/R}, with C_f and c depending on the spatial volume.
+The transfer matrix is positive with a simple vacuum, and bounded gauge-invariant functions times the vacuum are dense. So its normalized spectrum off the vacuum lies in [0, rho^{1/R}], and rho^{1/R} does not depend on the volume. QED
+
+Steps 2 to 5 are YM-GLUE6. No slice is frozen and no law is reweighted, in contrast to the first version.
+
+**Remarks.** (i) *Several scales.* rho is submultiplicative in the number of rounds, rho_{T+T'} <= rho_T rho_{T'}, by step 2. For R_T this is not known: the gauge transformation that is optimal at the end can create differences outside a smaller cone.
+(ii) *What is assumed.* If some coupling with common part satisfies P(link f differs after T rounds) <= C e^{-cT}, uniformly in the start, then R_T <= C |F_l^+| e^{-cT} -> 0. So uniform local forgetting of the start at an exponential rate implies R_T < 1 for some T. This forgetting is in general more than a transfer gap (chain C).
 (iii) *Locality.* The conclusion includes functions of winding loops. So R_T >= 1 whenever a slab with an ordered Polyakov loop has a period that is a multiple of l_0 and at least 4rT + 8. The box must exceed 1/T_c, as in YM-GLUE1, and T must grow as beta grows.
 (iv) The indicator may be replaced by a bounded distance rho on the group, with cost E sum rho / rho(U_l,u) and Lipschitz test functions.
 
@@ -110,8 +113,17 @@ Let v = S max_k(1 + diam W_k) + 1, and let w be the largest value over a link e 
 
 **Theorem 2.** If theta + 2 tau q w < 1, then R_T <= C x^{qT} for every x < 1 with x^{-q} theta + 2 tau q w x^{-(S+q)} < 1. Hence the conclusion of Theorem 1 holds, with gap at least q log(1/x)/r.
 
-*Proof.* Start from U and U^{l,u} and couple step by step: as in (G) if both pins are good, equal if the pins agree, arbitrarily otherwise. The second copy is a gauge transform of a run of the dynamics, since the law of the next gauge orbit depends on the present orbit only. So (E) applies to both copies.
-Let C_j be the expected number of links that are updated at step j and differ afterwards, and C_0 = 1. A link that differs just before step j was created at its last update i, or is the initial one, and j - i <= q. Until it is overwritten it is a pin of the blocks of at most one round, so its
+*Proof.* The coupling is built step by step and does not anticipate. Three configurations are kept: the first run Y, a second run Y'' of the same dynamics from U^{l,u}, and the representative Y' = gY'' with an accumulated gauge transformation g. The rule for g is that it differs from the identity only at sites all of whose links lie in the reachable set D_j.
+
+*Cone blocks.* At a cone block W draw a pair for the pins of Y and Y': as in (G) if both pins are good, equal if the pins agree, arbitrarily otherwise. In the case of (G) the second outcome carries a gauge transformation h supported at sites all of whose links lie in W; g becomes hg. Undoing the accumulated gauge gives the outcome of Y''.
+By covariance its law, given the whole past, is the heat-bath law at the pins of Y''. So Y'' is a true run of the dynamics, and since good sets are gauge invariant, (E) applies to it given the past.
+
+*Common blocks.* Let W be a block whose pins do not meet D_{j-1}, and let g differ from the identity at an end point x of a link of W. All links at x lie in D_{j-1}, and at least one of them is in W. If one were outside W, then, since any two links at x are connected through links at x that share plaquettes, some link at x outside W would share a plaquette with a link of W. It would be a pin of W in D_{j-1}, a contradiction.
+So all links at x lie in W. Draw the outcome of W equal for Y and Y'' and reset g to the identity at these sites. No link outside W changes. The common part therefore agrees exactly in Y and Y'', and the rule for g persists.
+
+At the end Y and Y'' form an admissible coupling, and the number of links at which Y and Y' differ bounds delta. The links at which they differ always lie in D_j.
+
+*Count.* Let C_j be the expected number of links that are updated at step j and at which Y and Y' differ afterwards, and C_0 = 1. A link that differs just before step j was created at its last update i, or is the initial one, and j - i <= q. Until it is overwritten it is a pin of the blocks of at most one round, so its
 expected number of children through good pins is at most theta. If W has a bad pin configuration in one of the copies and a differing pin, it contributes at most |W|. In that case some link within distance v of W differed S steps earlier. Condition on that time. By (E)
 the expected total contribution of bad pins at step j is at most 2 tau w m_{j-1-S}, with m_i the expected number of differing links after step i, and m_i <= sum_{i-q < i' <= i} C_{i'}. For the finitely many steps j <= S use the bound by the size of the cone. Therefore
 
@@ -135,8 +147,8 @@ Hence no theorem "good exteriors contract, and bad ones have stationary probabil
 | Stationary probability of bad pins | nothing | excluded (Proposition 3) |
 | Conditional escape, as (E2) of R552rare | probability of bad pins after S steps, from every start | works with (G): Theorem 2. Not covered by YM-GLUE2, which freezes the exterior during one update |
 | Dominated percolation of bad boxes, in space and update time | the same; (E) is the domination | the same theorem |
-| Dominated percolation in space only (chessboard bound on the static law) | domination by a product law | **open**, Question S in section 8 |
-| Bootstrap from one scale to a multiple | R_T itself | **withdrawn**: remark (i) is unproved |
+| Dominated percolation in space only (chessboard bound on the static law) | domination by a product law | Question S in section 8: yes in some cases, open in general |
+| Bootstrap from one scale to a multiple | rho_T | holds for rho_T, not known for R_T: remark (i) |
 
 For the single link (G) is not available at 2.3898: by YM-GLUE2 the row sum averaged over typical pins is 3.139 (numerical), so no good set of large probability gives theta < 1 in that metric. YM-GLUE1 finds a lower estimate 1.33 at flat pins for the box of six sites, in the geodesic metric. So (G) needs larger blocks or several rounds.
 
@@ -235,12 +247,15 @@ This is a quantum form of interior screening, for one block of fixed physical si
 ## 8. Weakest step, and what is not done
 
 - **Weakest step of the program:** (E) with a good set for which theta < 1. No evidence for SU(2) is offered, and theta < 1 includes the loss of center sheets inside one block. The box has side about 4rT + 8, and neither exact contraction nor a Bernstein cover reaches it.
-- Weakest step of the proofs: the extension of a coupling from Q_l to the torus through the common part (section 2, "One link"), and the claim in Theorem 2 that the gauge orbit of the second copy is a run of the dynamics.
-- No independent review, no second program for model D, no evaluation of R_T for SU(2). The constants of Theorem 2 are crude. Theorem 2 was not optimized for weights.
+- Weakest step of the proofs: the extension of a coupling from Q_l to the torus through the common part (Theorem 1, step 1), and the reset of the gauge at common blocks (Theorem 2).
+- No second reader of this wording, no second program for model D, no evaluation of R_T for SU(2). The constants of Theorem 2 are crude. Theorem 2 was not optimized for weights.
 
 **Question S (open).** Let good pins satisfy (G) with theta < 1, and let the *static* law satisfy P(all boxes of A are bad) <= z^{|A|} for every finite set A of space-time boxes, with z small. For reflection-positive laws the chessboard estimate gives this with z from a partition-function ratio. Is there a uniform gap, with constants depending on theta, z and the geometry only?
-Chain C should satisfy the hypothesis, and Proposition 3 does not refute it (there z >= e^{-a}). The Z_2 gauge theory at weak coupling should not refute it either: flux is rare, but center sheets persist between flux-free pins, so theta < 1 should fail. The proof of Theorem 2 fails at one point: a cluster of bad boxes has probability z^{|A|}, but nothing bounds the number of steps for which it survives, because blocks at its edge have partly bad pins. A positive answer would replace (E), a statement about all starts,
-by a bound on one constant. This would be the averaged criterion in its strongest form.
+Chain C does not satisfy the hypothesis (YM-GLUE5, section 4: at most one long-lived well can be good, and runs in a bad well are too likely), and Proposition 3 does not refute it (there z >= e^{-a}). The Z_2 gauge theory at weak coupling should not refute it either: flux is rare, but center sheets persist between flux-free pins, so theta < 1 should fail. The proof of Theorem 2 fails at one point: a cluster of bad boxes has probability z^{|A|}, but nothing bounds the number of steps for which it survives, because blocks at its edge have partly bad pins. A positive answer would replace (E), a statement about all starts,
+by a bound on one constant.
+
+*State of Question S on December 23, 2026* (other notes, all paper proofs). It is answered yes for theta = 0 in every dimension (YM-GLUE8, section 2), for conditional laws of all variables of a site or block that are close in total variation, with small constants (YM-GLUE5d), and for nearest-neighbor chains with any theta < 1 (YM-GLUE5e). It is open for theta < 1 in more dimensions.
+For Wilson blocks closeness of all variables fails, because the links next to the boundary of a block follow the pins (YM-GLUE5h). A version that asks for closeness in the interior only must have a threshold that decreases with the ratio of block to interior, since a massless field passes it with a fixed one (YM-GLUE10).
 
 ## 9. Computation
 
@@ -253,8 +268,7 @@ nice -n 19 ./model_d | cmp - docs/plans/yang-mills-mass-gap/ledger/evidence/YM-G
 
 ## Resume here
 
-1. **Review** Theorem 1 ("One link") and Theorem 2 (the count of children and the conditioning S steps back), then Proposition 5 (iii).
-2. **Question S.** Try first a proof with blocks that adapt to the bad cluster: explore from the boundary of a large box inward to the outermost closed shell of good pins, and resample its interior (this preserves the law). The missing estimate is healing from good pins on a shell of irregular shape. Or find a counterexample: a law with rare, dominated bad clusters whose
-   edges do not heal.
+1. **Review** the wording of Theorems 1 and 2 (first the extension over the common part and the gauge reset), then Proposition 5 (iii).
+2. **Question S** for blocks with closeness in the interior only: see the last paragraph of section 8.
 3. **The static depth estimate of section 7 for SU(2)**, first at strong coupling, where it should follow from finite-range expansions. That would be a first non-empty check of (G) and (E) for the gauge theory, including the constants q, w, S.
 4. Do not look for a pinned comparison uniform over all early pins as a consequence of an averaged criterion: Proposition 5 (iii) excludes the implication.
