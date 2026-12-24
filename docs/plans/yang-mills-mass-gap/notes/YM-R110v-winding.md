@@ -6,18 +6,18 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026 (UTC). Packet YM-R11
 
 YM-R110 asks that 2 d_B - d_D be small, where d_X compares the partition function of the box X with its Gaussian value, B = (3l, 6l; l, l), and D is its double. YM-R115 lists the ratio of the normalizations as a separate estimate (E4), and the common bare coupling as another (E1). Neither is separate if the renormalization is local:
 
-1. **Theorem 1.** The scalar of a block step is a sum over connected sets of blocks. The sets that do not wind around the torus cancel **exactly** in 2 c_B - c_D, because D contains each of them exactly twice as often as B. What is left falls exponentially in the side. So scalars of any size, such as the vacuum energy, do no harm.
+1. **Theorem 1.** Let the scalar of a block step be a sum over connected sets of blocks. The sets with fewer blocks than the shortest side cancel in 2 c_B - c_D, because D contains each of them exactly twice as often as B. What is left falls exponentially in the side. So the size of the scalars does not matter, for example of the vacuum energy. What matters is that the constants A and kappa of their local expansion are uniform.
 2. **Theorem 3 and Corollary 4.** On the last lattice an ordinary Laplace argument suffices, with errors that are powers of the side. For the Wilson action this makes Theorem 9 of YM-R107 quantitative: there is a constant C such that for all l >= 2 and **beta >= C l^27** the seed holds in both flux sectors, so in each flux sector the gap on Z^2 x (twisted Z_l^2) is at least .68/l. The constant from this proof is absurdly large (about 10^40 at l = 2).
 3. **Theorem 6 (reduction).** The lemma of YM-R110 follows from two properties of one construction, on four partition functions (B and D, with one and with both twists): (R1) its scalars are sums of local terms with exponential decay, and (R2) its last density has the usual upper bound and the usual expansion near the flat connections.
-4. **What is left** is therefore a theorem of the kind that the November source proves for periodic cubes, on rectangles and with the signs of the twist, plus the locality (R1) of its scalars. I have not checked that the source gives (R1). By YM-R110 it bounds the activities and keeps the scalars without a bound.
+4. **What is left** is therefore a theorem of the kind that the November source proves for periodic cubes, on rectangles and with the signs of the twist, plus the locality (R1) of its scalars. **The source does not give (R1)**: `claude-mac-a` read it for this question (YM-R110w, branch `ym/YM-R110w-claude-mac-a-scalar-reading`, c6ad8240) and answers no as a whole. The couplings on the two boxes are tuned separately, one determinant has only bounds, and one part of the scalar may depend on the torus. The successor packet YM-R110x takes a route that needs neither (R1) nor rectangles.
 
 The step that fails for U(1) is Lemma 2: with a center twist the flat connections of SU(2) are isolated up to gauge transformations. For U(1) the twist is not flat, and the photon has zero modes.
 
 ## Labels
 
-- Theorems 1, 3 and 6, Lemmas 2 and 5, Corollary 4: **conjectured** (complete paper proofs, no independent reader yet). Corollary 4 uses Theorem 8 and Proposition 4 of YM-R107.
+- Theorems 1, 3 and 6, Lemmas 2 and 5, Corollary 4: **conjectured** (complete paper proofs). Two hosted models read them in two rounds (`ledger/evidence/YM-R110v/`), no person has. Both accept Theorems 1 and 3, Lemmas 2 and 5 and Corollary 4 in the present form, and the algebra of Theorem 6. Both object that the hypotheses of Theorem 6 are not established, which is what this note says. Corollary 4 uses Theorem 8 and Proposition 4 of YM-R107.
 - That finite-size corrections of a convergent polymer expansion are exponentially small is classical (from memory, unverified). New is only its use for this lemma.
-- Statements about the November source: as read in YM-R110.
+- Statements about the November source: as read in YM-R110 and YM-R110w, and by me at the same pin for the remarks after Theorem 6. Source-claims.
 - Numbers in Lemma 5 and the tests: double precision.
 
 ## Evidence
@@ -62,7 +62,7 @@ Let eta <= 1/2. For quaternions a_0 of the commutator is 1 - 2|omega_mu x omega_
 Let rho_z be nonnegative gauge-invariant densities on the configurations of X, and t >= 3, v >= 0, c_0 > 0, C_0 constants such that
 
 - (A1) rho_z <= exp(v - c_0 t S_z) everywhere;
-- (A2) for class a, where D(U) <= 1: rho_a = exp(-t S + R) with |R| <= v, S >= c_0 S_a, and in the coordinates U_l = (sqrt(1-|y_l|^2), y_l) Gam_l one has |S - H(y)/2| <= C_0 |y|_max |y|^2 and H(y)/2 <= C_0 |y|^2, with a quadratic form H, the same for the four Gam.
+- (A2) for class a, where D(U) <= 1: rho_a = exp(-t S + R) with |R| <= v + C_0 |y|^2, S >= c_0 S_a, and in the coordinates U_l = (sqrt(1-|y_l|^2), y_l) Gam_l one has |S - H(y)/2| <= C_0 |y|_max |y|^2 and H(y)/2 <= C_0 |y|^2, with a quadratic form H, the same for the four Gam. (|y|_max is the largest component. The term C_0 |y|^2 in R allows corrections to the quadratic form of relative order 1/t, as one-loop terms are. The common H for the four Gam is natural: a center transformation in direction 1 or 2 maps one Gam to another, and it is a symmetry of the action and of every step built from closed paths that do not wind.)
 
 Let G_X(t) be the leading Laplace term of the integral of exp(-t S) over the four orbits. It is a constant that depends only on X, times t^(-9V/2) (det H)^(-1/2), with the determinant in the coordinates w below.
 
@@ -74,7 +74,7 @@ Let G_X(t) be the leading Laplace term of the integral of exp(-t S) over the fou
 
 *Far region.* Let r <= 1/2. Where |w|_max >= r or w is not defined, S_a >= r^2/(41 Lam^2), so the integral over this set is at most exp(v - c_0 t r^2/(41 Lam^2)). On the other hand H <= C gives G_X(t) >= e^(-C V) t^(-9V/2). With r^2 = C V Lam^2 log t/t the far region contributes at most e^v t^(-V) G_X(t).
 
-*Near region.* For |w|_max <= r, |t S - log(J/J(0)) - t H/2| <= (C t r + 2)|w|^2 <= eps t H/2 with eps = (C r + 2/t)/lam <= C V^(3/2) Lam^3 (log t/t)^(1/2). So the integral lies between e^(-v) (1+eps)^(-9V/2) (1 - P) G_X(t) and e^v (1-eps)^(-9V/2) G_X(t). Here P is the probability that a Gaussian vector with covariance at most 1/(2 lam t) has a component above r. It is at most 18 V exp(-lam t r^2) <= 18 V t^(-2) for a suitable constant in r^2. The logarithms are at most v + 9 V eps + 36 V t^(-2) + 2 t^(-V), which is at most v + E.
+*Near region.* It lies where D(U) <= 1, because r <= 1/2, so (A2) applies. For |w|_max <= r, |t S - log(J/J(0)) - t H/2| + C|w|^2 <= (C t r + C)|w|^2 <= eps t H/2 with eps = (C r + C/t)/lam <= C V^(3/2) Lam^3 (log t/t)^(1/2). The second term on the left is the quadratic part of R. So the integral lies between e^(-v) (1+eps)^(-9V/2) (1 - P) G_X(t) and e^v (1-eps)^(-9V/2) G_X(t). Here P occurs only in the lower bound. It is the probability that the Gaussian vector with weight exp(-(1+eps) t H/2), whose covariance is at most 1/(2 lam t), has a component above r. It is at most 18 V exp(-lam t r^2) <= 18 V t^(-2) for a suitable constant in r^2. The logarithms are at most v + 9 V eps + 36 V t^(-2) + 2 t^(-V), which is at most v + E.
 
 *Class b.* int rho_b <= exp(v - c_0 t/(8 Lam^2)) by Lemma 2, and int rho_a >= e^(-v-1) e^(-C V) t^(-9V/2). If E <= 1 with C_* large, then t/log t >= C V Lam^2, and the ratio is at most e^(2v)/t. QED
 
@@ -84,13 +84,13 @@ Let G_X(t) be the leading Laplace term of the integral of exp(-t S) over the fou
 
 **Lemma 5.** kappa_G(3l; 6l, l, l) <= .0195 for all l >= 2, and <= .0056 for l >= 4.
 
-*Proof.* kappa_G is a sum over modes of 2 log[(1+q)/(1-q)] with q = exp(-3 l omega(x/l)) and cosh omega(p) = 1 + sum_j (1 - cos p_j). For fixed x the product l omega(x/l) does not decrease with l as long as |p_j| <= pi. Indeed this is equivalent to sum_j p_j sin p_j <= omega sinh omega. It holds because p sin p <= 2(1 - cos p) (that is, tan y >= y) and omega sinh omega >= 2(cosh omega - 1) (that is, y >= tanh y). So for l >= 4 the modes with all |x_j| < 4 pi contribute at most their value at l = 4. For the others |p_j| <= pi gives omega >= .484 |p|, and they add at most 3e-6. The values at l = 2, 3, 4 are .01942, .00799, .00559 (`kg_all.txt`). QED
+*Proof.* By Theorem 8 of YM-R107, kappa_G is a sum of 2 log[(1+q)/(1-q)] (two polarizations) over the momenta p = x/l with x = (pi k/3, pi m_3, pi m_4), modulo 2 pi l, where **m_3 and m_4 are not both even**. The three classes of (m_3, m_4) are the three colors. Momenta with both even, such as p = (2 pi/(6 l), 0, 0), would each cost far more than 1/19, and the twist removes them. Here q = exp(-3 l omega(x/l)) and cosh omega(p) = 1 + sum_j (1 - cos p_j). For fixed x the product l omega(x/l) does not decrease with l as long as |p_j| <= pi. Indeed this is equivalent to sum_j p_j sin p_j <= omega sinh omega. It holds because p sin p <= 2(1 - cos p) (that is, tan y >= y) and omega sinh omega >= 2(cosh omega - 1) (that is, y >= tanh y). So for l >= 4 the modes with all |x_j| < 4 pi contribute at most their value at l = 4. For the others |p_j| <= pi gives omega >= .484 |p|, and they add at most 3e-6. The values at l = 2, 3, 4 are .01942, .00799, .00559 (`kg_all.txt`). QED
 
 ### 4. The reduction
 
 **Theorem 6.** Let l = L^k M and one bare coupling beta. Suppose that for X = B, D and both classes z
 
-- (R1) Z_z(X) = exp(sum_(j<k) c_j^z(X)) int rho_X^z, where c_j^z(X) is a scalar as in Theorem 1 on the torus X/L^j, with A and kappa independent of j, l, X, z, and with a function phi_j that does not depend on X and z;
+- (R1) Z_z(X) = exp(sum_(j<k) c_j^z(X)) int rho_X^z, where c_j^z(X) is a scalar as in Theorem 1 on the torus X/L^j, with A and kappa independent of j, l, X, z, and with a function phi_j that does not depend on X and z. (That one phi_j can serve both classes: move the signs into the boundary conditions. Then all four partition functions belong to one theory on Z^4, with fields that are periodic up to constant gauge transformations Om_mu, where Om_3 Om_4 = -Om_4 Om_3. A gauge covariant step that is local cannot see the Om_mu on a set that does not wind.);
 - (R2) rho_X^z satisfies (A1) and (A2) on the torus with M in place of l, with common t, c_0, C_0, v and a common form S;
 - (R3) the number k_* = 2 log G_B(t) - log G_D(t) - log 2 formed with S differs from kappa_G(3l; 6l, l, l) by at most u.
 
@@ -102,13 +102,15 @@ So the seed holds at this mesh if the right side is below .033, or below .046 fo
 
 *Proof.* Insert (R1) in (1). The scalars enter as 2 C^a(B) - C^a(D), at most eps_1 by Theorem 1. Theorem 3 on the last lattice replaces the integrals by G_B and G_D with errors 2(v+E) and v+E. r_X <= q by both theorems, and the last term of (1) is at most 6q. QED
 
-*Remarks.* (a) (R3) needs no estimate if S does not depend on beta and the representation also holds at fixed l for beta to infinity, with v to 0: then the limit of kappa^(e) is kappa_G on one side and k_* + O(eps_1) on the other, so u <= eps_1. (b) M may be a fixed number. It may also grow like a power of log t, as the size condition of the source requires (side at least 100((log beta)^2 + 1), YM-R110): E still tends to 0, since it is a power of M times (log t/t)^(1/2). (c) Bounds per site on the remainder, as in YM-R110, item 2, give v = 36 M^4 times the bound per site. The quoted ones (beta^(-11/10) and exp(-M^(1/5)) with M = exp((log log beta)^2)) are small enough. (d) The effective coupling at a level may depend on the box only through winding terms. This is what (H1) allows, and it replaces the item E1 of YM-R115. (e) Theorem 1 does not use the twist. For R^4 it also removes the scalars, but there the last integral has a coupling of order one, and Theorem 3 says nothing.
+*What the November source has in place of (R2)* (read at the pin). The density is exp(v V - action - E) times a gas (`YM/RG/History.lean:167-170`). Where every plaquette is within the threshold t_0 of 1, the gas is 1 (`YM/RG/Activities.lean:135`) and the quadratic part of the action is as in (A2). Where a plaquette exceeds t_0 the action grows only linearly (`YM/RG/PathActions.lean:205`), so (A1) is false as written. In its place the gas is at most 2 V exp(-m^(1/5)) there, by `KBound` (`YM/RG/Activities.lean:102`), with m = exp((log log beta)^2). In the proof of Theorem 3, (A1) is used only for the far region and for class b. Both uses survive as long as V log t is small against m^(1/5). YM-R110x carries this out.
+
+*Remarks.* (a) (R3) needs no estimate if S does not depend on beta and the representation also holds at fixed l for beta to infinity, with v to 0: then the limit of kappa^(e) is kappa_G on one side and k_* + O(eps_1) on the other, so u <= eps_1. (b) M may be a fixed number. It may also grow like a power of log t, as the size condition of the source requires (side at least 100((log beta)^2 + 1), YM-R110): E still tends to 0, since it is a power of M times (log t/t)^(1/2). (c) Bounds per site on the remainder, as in YM-R110, item 2, give v = 36 M^4 times the bound per site. The quoted ones (beta^(-11/10) and exp(-m^(1/5)) with m = exp((log log beta)^2)) are small enough. (d) The effective coupling at a level may depend on the box only through winding terms. This is what (H1) allows, and it replaces the item E1 of YM-R115. (e) Theorem 1 does not use the twist. For R^4 it also removes the scalars, but there the last integral has a coupling of order one, and Theorem 3 says nothing.
 
 **How YM-R115 changes.** E1 and E4 are contained in (R1). E2 and E3 become (A1) and (A2), on a last lattice whose side may be a fixed number. The budget is measured from kappa_G on the fine mesh (at most .0056 for l >= 4), not from the coarse value .0194.
 
 ## Not done / not checked
 
-- (R1) and (R2) are not proved for any construction. In particular I did not check whether the November source has local scalars with a part that does not depend on the period. YM-R110 reports a statement of this kind for a mixed second derivative (its item 5) and a prediction for the couplings that does not depend on the period (its item 3).
+- (R1) and (R2) are not proved for any construction. For the November source (R1) fails as a whole (YM-R110w). YM-R110 reports a comparison of periods for a mixed second derivative (its item 5) and a prediction for the couplings that does not depend on the period (its item 3).
 - The existence of a continuum limit on R^2 x T^2 is a separate question. The seed gives a gap that is uniform in the mesh.
 - The constants in Theorem 3 were not optimized. The power 27 is an artifact of the proof.
 - Lemma 2 was tested with random configurations, not with a search for the worst case.
@@ -116,6 +118,6 @@ So the seed holds at this mesh if the right side is below .033, or below .046 fo
 
 ## Questions
 
-1. To a reader of the source: is the scalar v of one step defined as a sum of activities at zero field, and is the activity of a set that does not wind the same function on every torus? If yes, (R1) follows from the bounds that are already there.
+1. To a reader of the source: is the scalar v of one step defined as a sum of activities at zero field, and is the activity of a set that does not wind the same function on every torus? If yes, (R1) follows from the bounds that are already there. *Answered by YM-R110w: no as a whole.*
 2. To the PI: is the plan "rectangles and signs in the November construction, then Theorem 6" acceptable as the definition of row 4 (c)?
-3. Does the November construction treat all blocks by local rules, or does it use the symmetry of the cube (YM-R110: signed permutations) in an essential way?
+3. Does the November construction treat all blocks by local rules, or does it use the symmetry of the cube (YM-R110: signed permutations) in an essential way? *My reading: the rules are local, but every torus is a cube (`YM/Lattice/Site.lean:17`), and the average over signed permutations is part of the definition of the action (`YM/RG/PathActions.lean:228`). YM-R110x keeps the cubes.*

@@ -1,0 +1,65 @@
+You are a referee for a short mathematical note on lattice gauge theory. In a first round your report was cut off after Theorem 3. You had found Theorem 1, Lemma 2 and Theorem 3 correct, and you called Lemma 5 wrong because of "a single low-momentum mode". The text of Lemma 5 had not said which momenta occur; it now does. Please judge only the following, and rederive each step yourself. Keep the whole answer under 900 words, verdict first for each item.
+
+A. Lemma 5: with the momenta now listed (m_3, m_4 not both even), are the three values and the bound for all l >= 4 right? Evaluate at least the leading terms for l = 2 by hand.
+B. Corollary 4: the power 27, the use of the limit beta to infinity, and the numbers .0295 < 1/19 and log(95/12)/(3l).
+C. Theorem 6 and remarks (a) to (e): does the reduction follow? Look for a hypothesis that hides the difficulty or that a renormalization group construction could not supply. In particular: is a common function phi_j for the boxes B and D and for both classes of signs reasonable, and is a common quadratic form H at the four flat connections reasonable?
+D. The strongest objection you can make to the claim "scalars of any size do no harm".
+
+BACKGROUND. SU(2) lattice gauge theory in four dimensions; links are unit quaternions. For the Wilson action with a center twist in the plane (3,4) on a fixed box the flat connections form four gauge orbits, the zero set is nondegenerate, and as beta tends to infinity kappa^(e) = 2 log A_e(L1,L2) - log A_e(2 L1,L2), with A_e = (Z_a + (-1)^e Z_b)/2, tends to kappa_G = -2 sum over colors and momenta of log tanh(L1 omega/2). If kappa^(e) <= 1/19 on the box (n, 2n; l, l), then in the sector e the two largest eigenvalues of the transfer matrix on every circle of length 2^(k+1) n satisfy (lambda_2/lambda_1)^n <= 12/95.
+
+TEXT.
+
+**Setting.** SU(2) as unit quaternions with the norm of R^4. X is a torus with sides L_1, L_2, L_3, L_4 >= 2, V sites, Lam = max L_i. The signs eps are -1 on one stack of plaquettes of the plane (3,4) (class a), and in addition on one stack of the plane (1,2) (class b). The stacks sit at the last coordinates (L_i - 1, L_j - 1). S_z(U) = sum_p (1 - eps_p a_0(U_p)) = delta^2/2 with delta^2 = sum_p |1 - eps_p U_p|^2. With r_X = Z_b(X)/Z_a(X) the cost in the sector e, with tau = (-1)^e, is
+
+kappa^(e) = 2 log Z_a(B) - log Z_a(D) - log 2 + log[(1 + tau r_B)^2/(1 + tau r_D)].   (1)
+
+A *polymer* is a finite connected set Y of sites (nearest neighbors), |Y| its number of sites. Let n be the shortest side of the torus X. Suppose the numbers phi_X(Y) satisfy, with constants A and kappa > 0 and a translation-invariant function phi of the finite connected subsets of Z^4,
+
+- (H1) for each x: the sum over Y containing x with |Y| < n of |phi_X(Y) - phi(Y^)| is at most A e^(-kappa n), where Y^ is the lift of Y to Z^4;
+- (H2) for each x: the sum over Y containing x of |phi_X(Y)| e^(kappa |Y|) is at most A.
+
+**Theorem 1.** Let c_X = sum_Y phi_X(Y). If D is a double of B and both have shortest side n, then |2 c_B - c_D| <= 4 A |D| e^(-kappa n). For two classes of signs on the same torus with the same phi, |c_X^a - c_X^b| <= 4 A |X| e^(-kappa n).
+
+**All levels together.** Let l = L^k M with L >= 2. At level j the box D has 36 n_j^4 sites with n_j = L^(k-j) M. If (H1) and (H2) hold for each j < k with the same A and kappa, and kappa L M >= 8, the scalars of all levels contribute at most
+
+eps_1 = 150 A (L M)^4 e^(-kappa L M),
+
+because the terms with n = L^i M fall by a factor of at least 180 from one i to the next. With A = kappa = 1 this is below .01 for L M >= 22. The number of levels does not matter.
+
+**Lemma 2.** Class a: S_a(U) >= D(U)^2/(32 Lam^2). Class b: S_b(U) >= 1/(8 Lam^2).
+
+Let rho_z be nonnegative gauge-invariant densities on the configurations of X, and t >= 3, v >= 0, c_0 > 0, C_0 constants such that
+
+- (A1) rho_z <= exp(v - c_0 t S_z) everywhere;
+- (A2) for class a, where D(U) <= 1: rho_a = exp(-t S + R) with |R| <= v, S >= c_0 S_a, and in the coordinates U_l = (sqrt(1-|y_l|^2), y_l) Gam_l one has |S - H(y)/2| <= C_0 |y|_max |y|^2 and H(y)/2 <= C_0 |y|^2, with a quadratic form H, the same for the four Gam. (|y|_max is the largest component.)
+
+Let G_X(t) be the leading Laplace term of the integral of exp(-t S) over the four orbits. It is a constant that depends only on X, times t^(-9V/2) (det H)^(-1/2), with the determinant in the coordinates w below.
+
+**Theorem 3.** There is C_* that depends only on c_0 and C_0 such that, if E = C_* V^(5/2) Lam^3 (log t/t)^(1/2) <= 1, then |log int rho_a - log G_X(t)| <= v + E and int rho_b / int rho_a <= e^(2v)/t.
+
+**Corollary 4.** There is an absolute constant C such that for l >= 2 and beta >= C l^27 the Wilson theory satisfies |kappa^(e) - kappa_G(3l; 6l, l, l)| <= .01 on B = (3l, 6l; l, l) for both e. Hence kappa^(e) <= .0295 < 1/19, and by Proposition 4 of YM-R107 the transfer matrix in each flux sector has a gap of at least log(95/12)/(3l) on all circles of length 3l 2^i, i >= 1.
+
+*Proof.* Theorem 3 with rho_z = exp(-beta S_z), t = beta, v = 0, c_0 = 1, on B and D: V <= 36 l^4, Lam = 6l, so E <= C l^13 (log beta/beta)^(1/2). The powers of t cancel in 2 log G_B - log G_D - log 2, which is therefore the limit of kappa^(e) for beta to infinity, that is kappa_G by Theorem 8 of YM-R107. Now use (1) and Lemma 5. QED
+
+**Lemma 5.** kappa_G(3l; 6l, l, l) <= .0195 for all l >= 2, and <= .0056 for l >= 4.
+
+*Proof.* By Theorem 8 of YM-R107, kappa_G is a sum of 2 log[(1+q)/(1-q)] (two polarizations) over the momenta p = x/l with x = (pi k/3, pi m_3, pi m_4), modulo 2 pi l, where **m_3 and m_4 are not both even**. The three classes of (m_3, m_4) are the three colors. Momenta with both even, such as p = (2 pi/(6 l), 0, 0), would each cost far more than 1/19, and the twist removes them. Here q = exp(-3 l omega(x/l)) and cosh omega(p) = 1 + sum_j (1 - cos p_j). For fixed x the product l omega(x/l) does not decrease with l as long as |p_j| <= pi. Indeed this is equivalent to sum_j p_j sin p_j <= omega sinh omega. It holds because p sin p <= 2(1 - cos p) (that is, tan y >= y) and omega sinh omega >= 2(cosh omega - 1) (that is, y >= tanh y). So for l >= 4 the modes with all |x_j| < 4 pi contribute at most their value at l = 4. For the others |p_j| <= pi gives omega >= .484 |p|, and they add at most 3e-6. The values at l = 2, 3, 4 are .01942, .00799, .00559 (`kg_all.txt`). QED
+
+### 4. The reduction
+
+**Theorem 6.** Let l = L^k M and one bare coupling beta. Suppose that for X = B, D and both classes z
+
+- (R1) Z_z(X) = exp(sum_(j<k) c_j^z(X)) int rho_X^z, where c_j^z(X) is a scalar as in Theorem 1 on the torus X/L^j, with A and kappa independent of j, l, X, z, and with a function phi_j that does not depend on X and z;
+- (R2) rho_X^z satisfies (A1) and (A2) on the torus with M in place of l, with common t, c_0, C_0, v and a common form S;
+- (R3) the number k_* = 2 log G_B(t) - log G_D(t) - log 2 formed with S differs from kappa_G(3l; 6l, l, l) by at most u.
+
+If kappa L M >= 8, E <= 1 and q = e^(eps_1 + 2v)/t <= 1/2, then for both sectors
+
+|kappa^(e) - kappa_G(3l; 6l, l, l)| <= eps_1 + u + 3(v + E) + 6 q.
+
+So the seed holds at this mesh if the right side is below .033, or below .046 for l >= 4.
+
+*Proof.* Insert (R1) in (1). The scalars enter as 2 C^a(B) - C^a(D), at most eps_1 by Theorem 1. Theorem 3 on the last lattice replaces the integrals by G_B and G_D with errors 2(v+E) and v+E. r_X <= q by both theorems, and the last term of (1) is at most 6q. QED
+
+*Remarks.* (a) (R3) needs no estimate if S does not depend on beta and the representation also holds at fixed l for beta to infinity, with v to 0: then the limit of kappa^(e) is kappa_G on one side and k_* + O(eps_1) on the other, so u <= eps_1. (b) M may be a fixed number. It may also grow like a power of log t, as the size condition of the source requires (side at least 100((log beta)^2 + 1), YM-R110): E still tends to 0, since it is a power of M times (log t/t)^(1/2). (c) Bounds per site on the remainder, as in YM-R110, item 2, give v = 36 M^4 times the bound per site. The quoted ones (beta^(-11/10) and exp(-M^(1/5)) with M = exp((log log beta)^2)) are small enough. (d) The effective coupling at a level may depend on the box only through winding terms. This is what (H1) allows, and it replaces the item E1 of YM-R115. (e) Theorem 1 does not use the twist. For R^4 it also removes the scalars, but there the last integral has a coupling of order one, and Theorem 3 says nothing.
+
