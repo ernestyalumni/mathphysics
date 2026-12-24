@@ -83,3 +83,8 @@ Written after runs 1 to 5 and before the runs below. Result of the first part by
 **Rule.** The sign change lies between the largest beta that is contracting and the smallest that is expanding, both by three standard errors of the quenched slope. "Scales" if lambda/(a^2 sigma), sigma the string tension, agrees within 40 percent between beta = 2.3, 2.3898 and 2.5, each at the largest L.
 
 **Predictions.** Sign change between 1.4 and 1.9. lambda/(a^2 sigma) between .4 and 1.0 at the three couplings, so the growth is an effect at the confinement scale and not a lattice artifact. Confidence 65 percent.
+
+## Third registration: robustness
+
+Written after runs 6 to 8. (9) The sign change: beta = 1.40 and 1.45 at L = 8 and 12, T = 100, as announced. (10) beta = 1.8 at L = 8 and 11949/5000 at L = 12 with four gauge relaxations per half-step instead of one. (11) The same two with another coupling: the drawn value is rotated in the plane of c and dK (g = s/kappa, g' = -1/kappa, an exact transport for the transverse part), which is close to common noise in the frame of c.
+**Predictions.** (9) The sign change lies between 1.40 and 1.45. (10) The quenched slope changes by less than 20 percent. (11) The growth is faster than with the least-squares transport.

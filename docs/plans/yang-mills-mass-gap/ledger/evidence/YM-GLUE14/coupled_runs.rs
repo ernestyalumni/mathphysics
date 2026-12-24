@@ -1,5 +1,5 @@
 //! YM-GLUE14. Tangent field of two coupled SU(2) heat-bath runs on L^4, modulo gauge. See registration.md.
-//! Usage: coupled_runs check | run <beta> <L> <start> <sweeps> <histories> <vectors> <seed> [threads]
+//! Usage: coupled_runs check | run <beta> <L> <start> <sweeps> <histories> <vectors> <seed> [threads] [relaxations per half-step] [rotation]
 //! start: thermal | cold | haar | signs | sheet
 use std::thread;
 type Q = [f64; 4];
@@ -56,7 +56,7 @@ struct Lat { l: usize, v: usize, up: Vec<[usize; 4]>, dn: Vec<[usize; 4]>, par: 
 impl Lat { fn new(l: usize) -> Lat { let v = l.pow(4); let p = [1, l, l*l, l*l*l]; let co = |x: usize, m: usize| x/p[m]%l; let up = (0..v).map(|x| { let mut r = [0; 4]; for m in 0..4 { r[m] = if co(x, m) == l-1 { x-(l-1)*p[m] } else { x+p[m] }; } r }).collect();
         let dn = (0..v).map(|x| { let mut r = [0; 4]; for m in 0..4 { r[m] = if co(x, m) == 0 { x+(l-1)*p[m] } else { x-p[m] }; } r }).collect(); let par: Vec<u8> = (0..v).map(|x| ((0..4).map(|m| co(x, m)).sum::<usize>()%2) as u8).collect();
         let sites = [(0..v).filter(|&x| par[x] == 0).collect(), (0..v).filter(|&x| par[x] == 1).collect()]; Lat { l, v, up, dn, par, sites } } }
-struct Run<'a> { la: &'a Lat, tb: &'a Table, beta: f64, u: Vec<Q>, d: Vec<Vec<Q>>, om: f64 }
+struct Run<'a> { la: &'a Lat, tb: &'a Table, beta: f64, u: Vec<Q>, d: Vec<Vec<Q>>, om: f64, nrel: usize, rot: bool }
 impl<'a> Run<'a> {
     /// One half-step: all links of direction m at sites of one parity. The noise is drawn from rng; gauge: relax after the step.
     fn half(&mut self, m: usize, par: usize, rng: &mut Rng, gauge: bool) {
@@ -69,8 +69,8 @@ impl<'a> Run<'a> {
                   if nv > 0 { let bc = mul(&b, &c); for (q, d) in dk.iter_mut().zip(&self.d) { axpy(q, 1.0, &mul(&conj(&d[4*y+n]), &bc)); axpy(q, 1.0, &mul(&a, &mul(&d[4*y+m], &c))); axpy(q, 1.0, &mul(&ab, &d[4*ym+n])); } } } }
             let r = dot(&w, &w).sqrt(); let c = if r > 1e-12 { [w[0]/r, w[1]/r, w[2]/r, w[3]/r] } else { [1.0, 0.0, 0.0, 0.0] }; let kappa = self.beta*r; let s = rng.s(kappa); let n = rng.dir(); let t = (1.0-s*s).max(0.0).sqrt();
             let mut nu = mul(&[s, t*n[0], t*n[1], t*n[2]], &c); let z = dot(&nu, &nu).sqrt(); for q in nu.iter_mut() { *q /= z; } let s = dot(&nu, &c); self.u[4*x+m] = nu;
-            if nv > 0 { let tt = self.tb.get(kappa, s.clamp(-1.0, 1.0)); for (q, d) in dk.iter_mut().zip(self.d.iter_mut()) { for e in q.iter_mut() { *e *= self.beta; } d[4*x+m] = velocity(&tt, &nu, &c, s, q); } } }
-        if gauge { self.relax(self.om); } }
+            if nv > 0 { let mut tt = self.tb.get(kappa, s.clamp(-1.0, 1.0)); if self.rot { tt[0] = s/kappa; tt[1] = -1.0/kappa; } for (q, d) in dk.iter_mut().zip(self.d.iter_mut()) { for e in q.iter_mut() { *e *= self.beta; } d[4*x+m] = velocity(&tt, &nu, &c, s, q); } } }
+        if gauge { for _ in 0..self.nrel { self.relax(self.om); } } }
     fn sweep(&mut self, rng: &mut Rng, gauge: bool) { for m in 0..4 { for p in 0..2 { self.half(m, p, rng, gauge); } } }
     /// One overrelaxed sweep that lowers the sum of squares along gauge directions phi_x U - U phi_y.
     fn relax(&mut self, om: f64) { let (la, u) = (self.la, &self.u); for d in self.d.iter_mut() { for p in 0..2 { for &x in &la.sites[p] { let mut f = [0.0; 4];
@@ -86,20 +86,20 @@ impl<'a> Run<'a> {
     fn plaquette(&self) -> f64 { let la = self.la; let mut s = 0.0; for x in 0..la.v { for m in 0..4 { for n in m+1..4 { let p = mul(&mul(&self.u[4*x+m], &self.u[4*la.up[x][m]+n]), &conj(&mul(&self.u[4*x+n], &self.u[4*la.up[x][n]+m]))); s += p[0]; } } } s/(6*la.v) as f64 }
     fn perturb(&mut self, nv: usize, rng: &mut Rng) { self.d = (0..nv).map(|_| { let mut d = vec![[0.0; 4]; 4*self.la.v]; let l = (rng.next()%(4*self.la.v) as u64) as usize; let n = rng.dir(); d[l] = mul(&[0.0, n[0], n[1], n[2]], &self.u[l]); d }).collect(); }
 }
-fn start<'a>(kind: &str, la: &'a Lat, tb: &'a Table, beta: f64, rng: &mut Rng) -> Run<'a> { let om = 2.0/(1.0+(std::f64::consts::PI/la.l as f64).sin()); let mut r = Run { la, tb, beta, u: vec![[1.0, 0.0, 0.0, 0.0]; 4*la.v], d: vec![], om };
+fn start<'a>(kind: &str, la: &'a Lat, tb: &'a Table, beta: f64, rng: &mut Rng) -> Run<'a> { let om = 2.0/(1.0+(std::f64::consts::PI/la.l as f64).sin()); let mut r = Run { la, tb, beta, u: vec![[1.0, 0.0, 0.0, 0.0]; 4*la.v], d: vec![], om, nrel: 1, rot: false };
     match kind { "cold" => {}, "haar" => for q in r.u.iter_mut() { *q = rng.haar(); }, "signs" => for q in r.u.iter_mut() { if rng.u() < 0.5 { q[0] = -1.0; } },
         _ => { if rng.u() < 0.5 { for q in r.u.iter_mut() { *q = rng.haar(); } } for _ in 0..200 { r.sweep(rng, false); } if kind == "sheet" { for x in 0..la.v { if x%la.l == 0 && x/la.l%la.l < la.l/2 { for q in r.u[4*x].iter_mut() { *q = -*q; } } } } } } r }
 fn slope(a: &[f64], from: usize) -> f64 { let n = (a.len()-from) as f64; let (mut x, mut y, mut xx, mut xy) = (0.0, 0.0, 0.0, 0.0); for t in from..a.len() { let (p, q) = (t as f64, a[t].ln()); x += p; y += q; xx += p*p; xy += p*q; } -(n*xy-x*y)/(n*xx-x*x) }
-fn run(beta: f64, l: usize, kind: String, tmax: usize, hist: usize, nv: usize, seed: u64, nth: usize) {
+fn run(beta: f64, l: usize, kind: String, tmax: usize, hist: usize, nv: usize, seed: u64, nth: usize, nrel: usize, rot: bool) {
     let la = std::sync::Arc::new(Lat::new(l)); let tb = std::sync::Arc::new(Table::new(6.0*beta)); let marks: Vec<usize> = [0, tmax/8, tmax/4, tmax/2, tmax].to_vec();
-    let hs: Vec<_> = (0..nth).map(|t| { let (la, tb, kind, marks) = (la.clone(), tb.clone(), kind.clone(), marks.clone()); thread::spawn(move || { let mut out = vec![]; let mut rng = Rng::new(seed*1000+t as u64); let mine = (0..hist).filter(|h| h%nth == t).count(); let mut r = start(&kind, &la, &tb, beta, &mut rng);
-        for h in 0..mine { if h > 0 && kind != "thermal" { r = start(&kind, &la, &tb, beta, &mut rng); } r.perturb(nv, &mut rng); let mut s = vec![[0.0; 3]; tmax+1]; let mut mn = vec![0.0; marks.len()];
+    let hs: Vec<_> = (0..nth).map(|t| { let (la, tb, kind, marks) = (la.clone(), tb.clone(), kind.clone(), marks.clone()); thread::spawn(move || { let mut out = vec![]; let mut rng = Rng::new(seed*1000+t as u64); let mine = (0..hist).filter(|h| h%nth == t).count(); let mut r = start(&kind, &la, &tb, beta, &mut rng); r.nrel = nrel; r.rot = rot;
+        for h in 0..mine { if h > 0 && kind != "thermal" { r = start(&kind, &la, &tb, beta, &mut rng); r.nrel = nrel; r.rot = rot; } r.perturb(nv, &mut rng); let mut s = vec![[0.0; 3]; tmax+1]; let mut mn = vec![0.0; marks.len()];
             for t in 0..=tmax { if t > 0 { r.sweep(&mut rng, true); } for v in 0..nv { let (a, b) = r.norms(v); s[t][0] += a/nv as f64; s[t][1] += b/nv as f64; } s[t][2] = r.plaquette(); if let Some(i) = marks.iter().position(|&m| m == t) { for v in 0..nv { mn[i] += r.n1min(v)/nv as f64; } } }
             out.push((s, mn)); } out }) }).collect();
     let all: Vec<(Vec<[f64; 3]>, Vec<f64>)> = hs.into_iter().flat_map(|h| h.join().unwrap()).collect(); let n = all.len(); let mean = |idx: &[usize], q: usize| -> Vec<f64> { (0..=tmax).map(|t| idx.iter().map(|&i| all[i].0[t][q]).sum::<f64>()/idx.len() as f64).collect() };
     let id: Vec<usize> = (0..n).collect(); let (a, b, p) = (mean(&id, 0), mean(&id, 1), mean(&id, 2)); let mut rng = Rng::new(99); let boots: Vec<Vec<f64>> = (0..400).map(|_| { let s: Vec<usize> = (0..n).map(|_| (rng.next()%n as u64) as usize).collect(); mean(&s, 0) }).collect();
     let sd = |v: Vec<f64>| { let m = v.iter().sum::<f64>()/v.len() as f64; (v.iter().map(|x| (x-m).powi(2)).sum::<f64>()/(v.len()-1) as f64).sqrt() }; let half = tmax/2;
-    println!("beta {beta} L {l} start {kind} sweeps {tmax} histories {n} vectors {nv} seed {seed}"); println!("   T        A(T)     error    mean l2   plaquette   largest history");
+    println!("beta {beta} L {l} start {kind} sweeps {tmax} histories {n} vectors {nv} seed {seed} relaxations {nrel}{}", if rot { " coupling: rotation" } else { "" }); println!("   T        A(T)     error    mean l2   plaquette   largest history");
     for t in 0..=tmax { if t <= 4 || t == 8 || t%(tmax/16).max(1) == 0 { println!("{t:4} {:11.5} {:9.5} {:10.6} {:10.6} {:12.5}", a[t], sd(boots.iter().map(|x| x[t]).collect()), b[t], p[t], all.iter().map(|h| h.0[t][0]).fold(0.0, f64::max)); } }
     for (i, m) in marks.iter().enumerate() { println!("T {m}: sum of |d| after reweighted gauge steps {:.5}", all.iter().map(|h| h.1[i]).sum::<f64>()/n as f64); }
     // a difference at a link that is updated before it is read is erased at once; such histories have no slope
@@ -131,4 +131,4 @@ fn check() {
     let (mut num, mut den) = (0.0, 0.0); for i in 0..4*la.v { let mut q = u2[i]; axpy(&mut q, -1.0, &r.u[i]); for e in q.iter_mut() { *e /= eps; } axpy(&mut q, -1.0, &r.d[0][i]); num += dot(&q, &q); den += dot(&r.d[0][i], &r.d[0][i]); } println!("5. finite difference after one sweep: relative error {:.1e}", (num/den).sqrt());
     let _ = la.par.len();
 }
-fn main() { let a: Vec<String> = std::env::args().collect(); if a.len() < 2 || a[1] == "check" { return check(); } let beta = if a[2] == "bench" { 11949.0/5000.0 } else { a[2].parse().unwrap() }; let n = |i: usize| a[i].parse::<usize>().unwrap(); run(beta, n(3), a[4].clone(), n(5), n(6), n(7), n(8) as u64, if a.len() > 9 { n(9) } else { 4 }); }
+fn main() { let a: Vec<String> = std::env::args().collect(); if a.len() < 2 || a[1] == "check" { return check(); } let beta = if a[2] == "bench" { 11949.0/5000.0 } else { a[2].parse().unwrap() }; let n = |i: usize| a[i].parse::<usize>().unwrap(); run(beta, n(3), a[4].clone(), n(5), n(6), n(7), n(8) as u64, if a.len() > 9 { n(9) } else { 4 }, if a.len() > 10 { n(10) } else { 1 }, a.len() > 11 && a[11] == "rotation"); }
