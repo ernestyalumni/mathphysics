@@ -146,6 +146,8 @@ Let the hypotheses hold at every cutoff $N$ with the same numbers, the scale $h$
 
 Propositions B and B$'$ say that the projection in (O) is not zero. With (O), $\omega_{\infty,y}(\overline{\theta F}\,\tau_tF)-|\omega_{\infty,y}(F)|^2\ge c\,e^{-tm_{\rm up}}$ for all $t$, and Proposition 9 (a) carries this to infinite volume if the box is large enough for its error $15\kappa_i$ to be below $c/2$.
 
+*How much (O) asks.* Let $g(t)$ be the truncated correlation above, so that $g(0)\le1$. If $g(t_0)\ge c$ for one $t_0>0$, then $\langle[F],1_{(0,E]}(H)[F]\rangle\ge c-e^{-t_0E}\ge c/2$ for a finite $E$. So (O) with *some* finite energy in place of $m_{\rm up}$ is the same as a truncated correlation of block fields at one positive distance that does not tend to zero, which is the statement wanted. (O) is therefore not a smaller statement than "not trivial"; it only names the place where the results of this note would enter: they say that the spectral subspace is not empty, and where it lies. A sufficient condition of another kind is a bound for an energy: a block vector $\psi=[F]-\omega(F)\Omega$ with $\|\psi\|^2\ge c_0$ and $\langle\psi,H\psi\rangle\le C\|\psi\|^2$, both uniformly in $N$, since then $g(t)\ge c_0e^{-Ct}$ by Jensen's inequality.
+
 *For the limit fields* the statements I know are those of YM-R110u: for the fields of the source, the uniform bound `Wcmain` and the comparison `CompleteWeak` with the free field, with the gaps listed there.
 
 ### 7. Tests
