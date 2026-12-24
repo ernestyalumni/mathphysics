@@ -1,0 +1,17 @@
+beta 1.8 boundary against: n=6 S=7.511(126) nS=45.1 rho=7.04; n=10 S=5.420(139) nS=54.2 rho=8.71
+beta 1.8 boundary thermal: n=6 S=4.282(86) nS=25.7 rho=4.01; n=10 S=3.221(85) nS=32.2 rho=5.18
+beta 2.0 boundary against: n=6 S=7.889(136) nS=47.3 rho=7.40; n=10 S=5.567(147) nS=55.7 rho=8.95
+beta 2.0 boundary thermal: n=6 S=3.335(65) nS=20.0 rho=3.13; n=10 S=2.532(71) nS=25.3 rho=4.07
+beta 2.2 boundary against: n=6 S=7.858(136) nS=47.1 rho=7.37; n=10 S=4.950(131) nS=49.5 rho=7.96
+beta 2.2 boundary thermal: n=6 S=2.424(49) nS=14.5 rho=2.27; n=10 S=1.626(36) nS=16.3 rho=2.61
+beta 2.3898 boundary against: n=4 S=10.643(192) nS=42.6 rho=6.39; n=6 S=7.725(158) nS=46.3 rho=7.24; n=8 S=5.610(130) nS=44.9 rho=7.14; n=10 S=4.401(114) nS=44.0 rho=7.07; n=14 S=3.178(85) nS=44.5 rho=7.23
+beta 2.3898 boundary along: n=4 S=2.221(33) nS=8.9 rho=1.33; n=6 S=1.776(29) nS=10.7 rho=1.66; n=8 S=1.399(35) nS=11.2 rho=1.78; n=10 S=1.155(23) nS=11.5 rho=1.86; n=14 S=0.860(20) nS=12.0 rho=1.96
+beta 2.3898 boundary eta: n=4 S=6.620(126) nS=26.5 rho=3.97; n=6 S=4.712(78) nS=28.3 rho=4.42; n=8 S=3.512(101) nS=28.1 rho=4.47; n=10 S=2.879(82) nS=28.8 rho=4.63
+beta 2.3898 boundary random: n=4 S=4.053(72) nS=16.2 rho=2.43; n=6 S=3.103(49) nS=18.6 rho=2.91; n=8 S=2.303(49) nS=18.4 rho=2.93; n=10 S=1.905(46) nS=19.1 rho=3.06
+beta 2.3898 boundary signs: n=4 S=4.706(99) nS=18.8 rho=2.82; n=6 S=3.650(68) nS=21.9 rho=3.42; n=8 S=2.688(68) nS=21.5 rho=3.42; n=10 S=2.196(54) nS=22.0 rho=3.53
+beta 2.3898 boundary thermal: n=2 S=2.779(30) nS=5.6 rho=0.69; n=3 S=2.639(43) nS=7.9 rho=1.13; n=4 S=2.335(38) nS=9.3 rho=1.40; n=5 S=1.963(31) nS=9.8 rho=1.51; n=6 S=1.800(33) nS=10.8 rho=1.69; n=8 S=1.486(24) nS=11.9 rho=1.89; n=10 S=1.191(21) nS=11.9 rho=1.91; n=14 S=0.894(20) nS=12.5 rho=2.03
+beta 3.0 boundary against: n=6 S=6.636(116) nS=39.8 rho=6.22; n=10 S=3.666(102) nS=36.7 rho=5.89
+beta 3.0 boundary thermal: n=6 S=1.476(24) nS=8.9 rho=1.38; n=10 S=0.936(23) nS=9.4 rho=1.50
+factor per layer at n=14, thermal: 2.49 2.71 2.77 2.66 2.40 1.88
+factor per layer at n=14, along: 2.49 2.64 2.62 2.53 2.29 1.87
+factor per layer at n=14, against: 2.79 2.91 2.86 2.68 2.33 1.80

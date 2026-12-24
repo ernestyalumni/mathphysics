@@ -1,0 +1,2 @@
+layer bench 16 14 thermal 64 8 61 40 40
+layer beta 2.3898 L 16 side 14 boundary thermal histories 64 links 7644 boundary links 3360: influence per link of the core, by depth of the core >= 1, 2, ...:  0.8937(0.0201) [2nd/1st half 1.00] {single coarse fields: median 0.87, 90% 1.09, largest 1.33, above one 0.266}  0.3591(0.0098) [2nd/1st half 1.01]  0.1326(0.0047) [2nd/1st half 1.02]  0.0479(0.0023) [2nd/1st half 1.01]  0.0180(0.0011) [2nd/1st half 1.00]  0.0075(0.0006) [2nd/1st half 0.99]  0.0040(0.0003) [2nd/1st half 1.00]
