@@ -96,3 +96,9 @@ Written after runs 9 to 11. The O(4) model on L^2 is asymptotically free and has
 *Why it is asked.* For O(N) with N large the tangent field feels a constant mass and must contract at the rate of xi^-2 (heuristic). If N = 4 contracts at every beta, the averaged derivative criterion is open in that model and the growth found above is special to the gauge theory. If it expands, the method fails already in the simpler model.
 **Prediction.** Contracting at all five couplings, with k xi^2 between .2 and 1.5 for beta >= 1.8. Confidence 60 percent.
 **Rule.** As above, with the quenched slope and three standard errors.
+
+## Fifth registration: O(4) closer to the continuum
+
+Written after run 12. Contracting by the rule at beta = 1.0, 1.4, 1.8, 2.0; undecided at 2.2. The product k xi^2 is .47, .52, .50 for the first three and then falls to .20 and -.05, so the prediction of a constant value fails for beta >= 2.0. The correlation length had no error; it is now estimated from the four chains.
+(13) beta = 2.2 repeated with three new seeds and pooled with run 12, as the rule asks; beta = 2.0 with one new seed and 64 histories; (14) beta = 2.4, L = 192, T = 2000, at least 16 histories.
+**Prediction.** k xi^2 below .2 at 2.2 and 2.4. Expanding at 2.4: confidence 50 percent.
