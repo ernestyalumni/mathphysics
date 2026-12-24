@@ -106,6 +106,8 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 | `Quad.lean` | The quadratic form of the averaged action at a flat field with the gauge-fixing term (`TT`), its matrix on the plane waves = `KR` of Lemma 11 (`tk_gram`), hypotheses (B), (N) of Lemma 11 from the bounds of the rows (`sym_adm`), the two Gaussian integrals as products over the momenta (`gint_TT`, `gint_GG`), lower bounds (`TT_coer`, `GG_coer`). Imports `SymbolReal.lean` of YM-R110xa |
 | `Grid.lean` | The momenta of the boxes of (S², T) are the even momenta of the box of (S, T), each twice (`grid_split`); with Lemma 11 the quotient of the Gaussian integrals changes by at most `exp(.004)` (`ratio_le`) |
 | `Color.lean` | Colour vectors of the group as vector parts in the 36 copies (`iota`, `iota_norm`), curvature, adjoint action and chord in the copies (`curv_Phi`, `adj_Phi`, `chord_Phi`), the rotation `Ad g` and its distance from the identity (`Ad_near`) |
+| `Lift.lean` | Transports, plaquettes and rows of the source's path action for a field on the covering boxes: `travel_cover`, `face_cover` (relative to a flat field), `ell_cover` |
+| `LiftSum.lean` | The flat fields of the boxes have trivial plaquettes (`flat_fla`), plaquettes of the group as means over the copies (`chord_cover`, `box_small`), gauge transformations (`gauge_cover`), the integral over a sector (`UV_integral`), the averaged action without large plaquettes as `b/72` times a sum over the boxes (`channels_near`), the cost of a large plaquette (`channels_far`) |
 | `HypothesisS.lean` | `tube_history`, `seed_history`: hypothesis (S) for the two groups; `tube_clauses`, `seed_clauses`: the same in the terms of the text |
 
 ## How to repeat the check
