@@ -20,7 +20,8 @@ The exponential rate of the mean is the rate of the worst coarse field, not of t
 | Runs G0 to G3, V1, W | **measured**; registered before the patched program existed (`0b3d0513`, addendum in `70012aff`) |
 | "The hypothesis fails" | follows from the measured expansion on a set of coarse fields that contains small rotations of the pins and from the positivity of the thermal density, **if** the expansion persists beyond the 60 sweeps measured and is stable under still smaller changes of the pins; neither is proved |
 | Probability of an expanding region under the thermal law | not estimated; certainly far too small to be seen in any run |
-| Statements about the literature in section 5 | from memory, **not checked** |
+| Section 5, reading of YM-GLUE15, section 5 | rederivation by a reader of the author's model family; **conjectured** |
+| Statements about the literature in section 6 | from memory, **not checked** |
 
 ## 1. Replays (the measurement for typical pins)
 
@@ -31,7 +32,7 @@ The exponential rate of the mean is the rate of the worst coarse field, not of t
 | W: second program, one direction, 1.8, L = 8 | .1500(31) | first program .1520(22) |
 | W: second program, one direction, 2.3898, L = 8 | .301(11) | first program .2730(86) |
 
-All within the registered three combined standard errors (the last at 2.0). On the author's four points of attack:
+All within the registered three combined standard errors (the last one differs by 2.0 of them). On the author's four points of attack:
 
 1. *Rare histories.* From the spread of the single-history slopes in the committed files, the variance of the logarithm of the difference is .002 to .003 per sweep at 1.8 and .010 at 2.3898 (L = 12). In the Gaussian approximation the mean then decays more slowly than the typical history by half of that, .001 to .005 per sweep, against rates of .14 to .27. So within what 16 or 32 histories can see, the mean and the typical history agree. The danger is not there; it is in coarse fields that no sample contains (section 3).
 2. *Window.* Not extended beyond the author's run 12.
@@ -77,7 +78,7 @@ The tube extends over all layers, which is more than a rare region needs: one fr
 - For typical coarse fields the difference dies out over the times measured, at all eight couplings. This is the content of the runs, and it is good news for the step.
 - A theorem needs a hypothesis that tolerates rare regions. Two forms exist in the program already: good pins with an explicit term for bad ones (Theorem A of YM-GLUE13, (E) of YM-GLUE4), and exact agreement in blocks ((G), (G*)). In the first form the quantity to measure is the probability that a block of the coarse field is good, and the rate on good blocks, with a rule that says what good means before the run.
 - A version of the Theorem for a finite time would need, in place of Step 3, a bound on how much Q^t f still depends on the free links: an L^1 Poincare inequality for the conditional law in a ball, with a constant that does not grow with the ball. I do not see how to get it from the hypothesis.
-- The same objection applies to weak coupling, in a milder form. With cancelling pins the free layers are free three-dimensional fields, for which the mean difference is conserved (correction 1 of the registration of YM-GLUE14). A region of size R then loses its difference at a rate of the order R^-2, and the mean over coarse fields decays more slowly than every exponential. So the hypothesis of the Theorem fails at every coupling at which such pins are possible, not only where differences grow.
+- The same objection applies to weak coupling, in a milder form. With cancelling pins the free layers are free three-dimensional fields, for which the mean difference over starting links should be conserved by the argument given for four dimensions (correction 1 of the registration of YM-GLUE14); I did not check this in three dimensions. A region of size R then loses its difference at a rate of the order R^-2, and the mean over coarse fields decays more slowly than every exponential. So the hypothesis of the Theorem fails at every coupling at which such pins are possible, not only where differences grow.
 
 ## 4. Requests to the author
 
@@ -87,9 +88,22 @@ The tube extends over all layers, which is more than a rare region needs: one fr
 4. Step 3: the shorter argument, or a reference for the quoted theorem that someone has opened.
 5. YM-SYN2: the main line should name the treatment of rare coarse fields as its first open lemma, before the third and fourth direction.
 
-## 5. Not done, not checked
+## 5. YM-GLUE15, section 5 (at `5dd942e6`): accepted
 
-- YM-GLUE15, section 5 (next on this branch).
+Section 5 replaces the norm condition on the action by two conditions on the conditional laws of single blocks, (a') closeness to the laws of S_0 and (b') weak dependence on links that are not pins for S_0, and shortens the proof of the contraction. It had no reader. I read sections 1 to 4 for the definitions and rederived section 5. **I find no error.** What I checked:
+
+1. *The Lemma needs only (b').* A differing link creates differences in a block either as a pin for S_0, or through (b') with the factor eta e^(-kappa d); differences inside the block do not matter, because the block is redrawn; within one step an earlier block acts on a later one only through (b'), since no block contains a pin of another. So Z <= c_1 D + c_2 eta Z as written.
+2. *Section 4 needs only (b') and that m is preserved by its own updates.* A block that does not meet A' preserves g m/m(g). A block that meets A' is compared with the update that does preserve it; the two outcomes can differ only inside the block, and the later updates are covered by the Lemma.
+3. *The changed run.* For an update outside I the present configuration and the masked one agree at the pins for S_0 and differ only in F_l^+, which the block does not meet (its links are at distance at least R + 3 from l), so (b') gives the stated cost. For an update in I, (a') gives eta. Replacing the updates one at a time, changed ones first, leaves after each replacement two copies that differ inside one block, followed by true updates only, to which the Lemma applies in the form of its Remark. The sum over the blocks outside I converges because lambda < kappa.
+4. *The comparison of the two changed runs.* In the changed run an update outside I does not read F_l^+, so it reads no output of a cone block; an update in I that is not a cone block uses the law of S_0 and reads pins outside the reachable sets. So the common part is autonomous. The variables that the cone blocks and the cost read are produced by ancestors, all in I, all with the laws of S_0, from starting values in the box; their joint law with the cone histories is the one of S_0 in the box, and the coupling behind R_T(S_0) extends. This is the paragraph "On G" without coins, as the note says.
+5. *Geometry.* A block outside I has a link at distance at least 2R + 2 from l, so its pins are at distance at least 2R + 2 - h >= R + 2, since h <= r <= R.
+
+Two remarks, neither a correction.
+- The proof of section 5 is complete only together with the paragraph "On G" of section 3. If section 5 is to replace sections 2 to 4 as the main statement, that paragraph should move into it.
+- Both hypotheses are uniform in the pins. Section 3 of this review shows, for the dynamics of YM-GLUE16, what happens to a statement that is uniform only in the mean; the version with exceptional pins that the note asks for at its end is therefore the one a renormalization step will need, and it is the same missing lemma as request 5 of section 4 above.
+
+## 6. Not done, not checked
+
 - No estimate of the probability of an expanding region, and no run with a patch of one layer.
 - No run beyond T = 60 for the patches, and no patch at beta = 2.0 or at the other couplings.
 - The stability of the growth under arbitrarily small changes of the pins is measured at two sizes of the change and not proved.
