@@ -15,7 +15,7 @@ The step that fails for U(1) is Lemma 2: with a center twist the flat connection
 
 ## Labels
 
-- Theorems 1, 3 and 6, Lemmas 2 and 5, Corollary 4: **conjectured** (complete paper proofs). Two hosted models read them in two rounds (`ledger/evidence/YM-R110v/`), no person has. Both accept Theorems 1 and 3, Lemmas 2 and 5 and Corollary 4 in the present form, and the algebra of Theorem 6. Both object that the hypotheses of Theorem 6 are not established, which is what this note says. Corollary 4 uses Theorem 8 and Proposition 4 of YM-R107.
+- Theorems 1, 3 and 6, Lemmas 2 and 5, Corollary 4: **conjectured** (complete paper proofs). Two hosted models read them in two rounds (`ledger/evidence/YM-R110v/`), no person has. Both accept Theorems 1 and 3, Lemmas 2 and 5 and Corollary 4, and the algebra of Theorem 6. After their second round the term C_0 |y|^2 was added to (A2), and two lines of the proof of Theorem 3 were adapted to it. No referee has seen that change. It is not used for Corollary 4 (there R = 0). Both object that the hypotheses of Theorem 6 are not established, which is what this note says. Corollary 4 uses Theorem 8 and Proposition 4 of YM-R107.
 - That finite-size corrections of a convergent polymer expansion are exponentially small is classical (from memory, unverified). New is only its use for this lemma.
 - Statements about the November source: as read in YM-R110 and YM-R110w, and by me at the same pin for the remarks after Theorem 6. Source-claims.
 - Numbers in Lemma 5 and the tests: double precision.
