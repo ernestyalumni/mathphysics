@@ -18,7 +18,7 @@ Theorem 2 of YM-GLUE4 gives a transfer gap if good pins have a total influence t
 
 | Statement | Label |
 |---|---|
-| Theorem A, Lemma B | **conjectured** (complete paper proofs, one author). They rest on the coupling of YM-GLUE4, Theorem 2, and on its Theorem 1 |
+| Theorem A, remark (ii), Lemma B | **conjectured** (complete paper proofs). Kimi K3.1 Pro and Gemini 4 Argon rederived them with the instruction to find an error and found none (`ledger/evidence/YM-GLUE13/`). They rest on the coupling of YM-GLUE4, Theorem 2, and on its Theorem 1 |
 | Table of section 4 | computed, double precision, one Rust program; a Python program with another order of the steps gives the same theta to three decimals |
 | theta* >= 1 for the massless field | proved in section 4 in two lines (paper) |
 
@@ -36,7 +36,7 @@ Schedule, cone, coupling modulo gauge, good sets, r, w and v are those of YM-GLU
 
 Equal pins give equal outcomes. This is (G) of YM-GLUE4 with its sum over f left open.
 
-**(E)** as in YM-GLUE4, with a delay S = s q. This is no restriction: (E) with a delay S implies (E) with every longer delay, by the Markov property.
+**(E)** as in YM-GLUE4, with a delay S = s q, s >= 1. This is no restriction: (E) with a delay S implies (E) with every longer delay, by the Markov property.
 
 *Matrices.* For the step k let M_k(f,l) = c_W(f,l) if f lies in a block W of step k and l is a pin of W; M_k(f,f) = 1 if f is not updated at step k; all other entries are zero. ||.|| is the largest column sum. Put
 
@@ -107,7 +107,7 @@ Scalar field on Z^d with inverse covariance m^2 - Laplacian, 2 cosh(1/xi) = 2 + 
 
 In two dimensions theta* falls below one between n = 4 and 8 for xi = 1 and between 8 and 12 for xi = 2 (.985 at n = 12).
 
-*Massless field.* The rows of M sum to one, because a constant is harmonic. So the average column sum is one and theta* >= 1 for every block and every schedule. The same holds for the Maxwell field modulo gauge (YM-GLUE4, Proposition 4).
+*Massless field.* The rows of M sum to one, because a constant is harmonic. On a torus that fits the schedule the average column sum equals the average row sum; by the period of the schedule the same average over one period cell holds on Z^d. So it is one, and theta* >= 1 for every block and every schedule. The same holds for the Maxwell field modulo gauge (YM-GLUE4, Proposition 4).
 
 ```sh
 rustc -O --edition 2021 -C target-cpu=native docs/plans/yang-mills-mass-gap/ledger/evidence/YM-GLUE13/round_matrix.rs -o round_matrix
