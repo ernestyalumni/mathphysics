@@ -1,0 +1,6 @@
+beta 0.8 start warm: Dirichlet quotient 0.637; lagged bounds 1:0.703(2) 2:0.692(5) 3:0.681(8); |V| mean 2.99, at the limit 0.91
+beta 0.8 start warm2: Dirichlet quotient 0.636; lagged bounds 1:0.679(3) 2:0.672(4) 3:0.665(4); |V| mean 2.99, at the limit 0.75
+beta 0.8 start random4: Dirichlet quotient 0.662; lagged bounds 1:0.732(4) 2:0.725(3) 3:0.717(5); |V| mean 2.97, at the limit 0.75
+beta 0.8 start random5: Dirichlet quotient 0.647; lagged bounds 1:0.699(3) 2:0.692(4) 3:0.685(5); |V| mean 2.99, at the limit 0.78
+beta 0.8 start random6: Dirichlet quotient 0.648; lagged bounds 1:0.697(2) 2:0.690(3) 3:0.686(5); |V| mean 2.97, at the limit 0.72
+beta 0.8: smallest 0.672 from warm2   [293 s]

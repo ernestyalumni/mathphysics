@@ -30,3 +30,16 @@ Seen before this text: the checks in `check.txt` (one plaquette, Gaussian limits
 - A: with V = 0 the value crosses 1/2 at beta = 1.3 +- .25 (60 percent).
 - B: the search finds pins at least 10 percent below the best of the five types (70 percent). (K_2) is open at beta = .8 (65 percent).
 - C: thermal pins pass at n = 4 (75 percent); all five types pass at one n <= 6 (35 percent).
+
+## Addendum 1, December 24, 2026, 09:20 UTC, after runs A and B
+
+Runs A and B: the five types leave (K_2) open up to 1.2; the search leaves it open at .8, .9 and 1.0 (smallest values .665(4), .592(4), .535(2)) and refutes it at 1.1 (.483(3)).
+
+YM-GLUE12 (range beta <= .62) is the same argument for the smallest box. Its box is one plaquette with three free links, in a gauge that sets one link of every plaquette to 1, with fields up to 5 and the threshold 5/6. The gauge also removes the interior gauge modes of boxes with n >= 3. So there is a ladder of boxes; `geo.py` counts the thresholds: plaquette 5/6, cube 2/3, hypercube 1/2, side three 1/3.
+
+- **E.** The search of run B for the plaquette, the cube and the hypercube, with all links free and in the gauge of YM-GLUE12, to bracket the coupling where the smallest gap crosses the threshold.
+- **F.** The box of side three in the gauge, if E shows a gain from the plaquette to the hypercube.
+
+**Calibration.** YM-GLUE12 proves (one reader) a plaquette gap of at least .835 at .60 and .8335 at .62 in the gauge. A value of the search below that would be an error in one of the two programs.
+
+Predictions: plaquette in the gauge crosses between .62 and .70 (75 percent). In the gauge the hypercube crosses at a higher coupling than with all links free (60 percent). Side three crosses above the hypercube (70 percent).

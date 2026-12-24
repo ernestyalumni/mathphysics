@@ -1,0 +1,5 @@
+box (2, 2, 1, 1) links 4 free in the gauge 3 largest field 5 threshold 0.8333 boxes per link, per adjacent pair, most for another pair (6, 1, 0)
+box (2, 2, 2, 1) links 12 free in the gauge 9 largest field 4 threshold 0.6667 boxes per link, per adjacent pair, most for another pair (12, 4, 1)
+box (2, 2, 2, 2) links 32 free in the gauge 24 largest field 3 threshold 0.5000 boxes per link, per adjacent pair, most for another pair (8, 4, 2)
+box (3, 3, 3, 3) links 216 free in the gauge 162 largest field 3 threshold 0.3333 boxes per link, per adjacent pair, most for another pair (54, 36, 27)
+hypercubes at the 16 positions of the gauge pattern: {(24, (6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6)): 16}
