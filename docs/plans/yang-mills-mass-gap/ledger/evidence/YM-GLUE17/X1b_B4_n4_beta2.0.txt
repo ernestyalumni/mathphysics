@@ -1,0 +1,27 @@
+held lines of spacing 2, directions coarsened 3, pins typical, mean coarse half trace 0.07671
+block updates: cubes of side 4, 4 inner sweeps, 2 tiling(s); T counts rounds; one round updates every free link 8 times
+beta 2 L 8 pins typical sweeps 16 histories 32 vectors 2 seed 204 relaxations 1
+   T        A(T)     error    mean l2   plaquette   largest history
+   0     1.00000   0.00000   0.076715   0.501556      1.00000
+   1    28.05728   2.74885   0.573174   0.500165     77.39649
+   2    60.21931   6.45891   0.879033   0.501713    164.66371
+   3   103.94038  11.83788   1.323913   0.501168    281.52222
+   4   177.63298  20.29823   2.139248   0.501532    464.37122
+   5   296.72681  35.53508   3.613148   0.500962    747.53544
+   6   477.75014  59.78589   5.520224   0.502165   1314.33798
+   7   770.40809 102.74310   9.034529   0.501455   2318.22188
+   8  1230.40075 163.23282  14.567463   0.500665   3745.57069
+   9  1929.81964 254.73270  22.195621   0.500772   5829.20281
+  10  3047.70643 401.33645  34.623463   0.501613   9155.91825
+  11  4733.78630 637.38031  54.214677   0.501290  14765.37360
+  12  7358.50542 935.85193  82.852289   0.501389  20923.45582
+  13 11538.59029 1436.53333 130.487852   0.501227  32660.34141
+  14 17759.79947 2198.45486 201.479487   0.501761  47885.03327
+  15 27484.47684 3343.23211 316.363716   0.501556  71874.72033
+  16 42395.97140 5259.32669 490.865994   0.501901 126514.63391
+T 0: sum of |d| after reweighted gauge steps 1.00000
+T 2: sum of |d| after reweighted gauge steps 55.80694
+T 4: sum of |d| after reweighted gauge steps 166.01111
+T 8: sum of |d| after reweighted gauge steps 1151.50878
+T 16: sum of |d| after reweighted gauge steps 39703.92100
+slope k (T >= 8) = -0.44239 +- 0.01093   quenched (mean of the slopes of single histories) -0.43843 +- 0.01054
