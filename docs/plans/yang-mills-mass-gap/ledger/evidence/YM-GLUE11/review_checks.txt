@@ -1,0 +1,52 @@
+YM-GLUE11 review checks for YM-GLUE6h (cd9215d3c) and YM-GLUE6j (49c0cffc9)
+A. Child counts of YM-GLUE6h, Section 3
+  ok    a cell has 80 neighbors at maximum distance one
+  ok    the row depends only on the number of nonzero coordinates of the incoming step
+  ok    M = (1 6 12 8 / 2 11 20 12 / 3 15 25 14 / 4 18 28 15) by enumeration
+        row sums (free neighbors when only the parent box is pinned): [27, 45, 57, 65]
+  ok    M w = (530, 872, 1092, 1233) for w = (10, 16, 20, 23)
+  ok    M w <= 55 w componentwise
+        largest ratio (M w)_i / w_i = 54.6000
+  ok    initial counts (8, 24, 32, 16) against w give 1472
+  ok    1472 / (10 * 55) < 3
+        Perron root of M = 54.239749 (floating point); right eigenvector [0.4295, 0.7070, 0.8856, 1.0000]
+        so the recursion closes for tanh(Delta/4) < 1/54.2397, that is Delta < 0.073755
+        and the stated sufficient value Delta <= 1/16 = 0.0625 gives 55 tanh(1/64) = 0.859305
+B. Separation claims of YM-GLUE6h Section 1 and YM-GLUE6j Section 1 on explicit lattices
+  ok    s = 2, widths in [2, 3]: 48 of 48 cases (3 sources, parent boxes, band, random masks) satisfy all separation claims
+        largest number of plaquettes meeting both C and I: 323 (bound 1536 s^3 = 12288)
+  ok    s = 3, widths in [3, 5]: 48 of 48 cases (3 sources, parent boxes, band, random masks) satisfy all separation claims
+        largest number of plaquettes meeting both C and I: 1346 (bound 1536 s^3 = 41472)
+C. YM-GLUE6h (8) at beta = 1/18, s = 32
+        right side of (8) = 1/32
+  ok    the right side of (8) equals 1/32 exactly
+        sinh^2(1/128) = 6.103640e-5; 1/16383 = 6.103888e-5
+  ok    sinh^2(1/128) <= 1/16383 (floating point)
+D. The variation bound of YM-GLUE6h, Section 2 (floating point)
+        Delta =  0.0100: scan maximum 0.002499995, tanh(Delta/4) = 0.002499995
+        Delta =  0.0625: scan maximum 0.015623729, tanh(Delta/4) = 0.015623729
+        Delta =  0.4000: scan maximum 0.099667995, tanh(Delta/4) = 0.099667995
+        Delta =  1.0000: scan maximum 0.244918662, tanh(Delta/4) = 0.244918662
+        Delta =  3.0000: scan maximum 0.635148952, tanh(Delta/4) = 0.635148952
+        Delta = 10.0000: scan maximum 0.986614297, tanh(Delta/4) = 0.986614298
+  ok    the maximum over the admissible range equals tanh(Delta/4)
+  ok    tanh(1/64) < 1/64, so Delta <= 1/16 gives lambda = 55/64
+        log(64/55) = 0.151550
+E. YM-GLUE6j
+  ok    first step at most 80 children, later steps at most 79 (the previous center is pinned)
+  ok    at most 624 other centers within two steps, so 625 colors by the greedy rule
+  ok    cells with equal residues modulo three are at distance at least three, so their one-step boxes are disjoint (81 colors)
+        two inputs: largest |r^2 - (1 - h)| over 4000 random channels = 4.441e-16
+  ok    r^2 = 1 - h for a binary prior
+        20000 random priors on 4000 random channels: largest r^2 - q/(1+q) = -4.420e-10
+  ok    inequality (4): r^2 <= q/(1+q) for every prior tried
+        largest q - sinh^2(Delta/4) = -2.669e-9
+  ok    inequality (5): q <= sinh^2(Delta/4)
+  ok    rows (eta, 1 - eta), (eta^2, 1 - eta^2): q <= eta/(1 - eta) although the log cross ratio diverges
+        symmetric channel with correlation sqrt(2/3): q = 2.000000000 at u = 0.500000
+  ok    that channel has q = 2, attained at u = 1/2
+        sinh^2(1/10) = 0.010033; 1/99 = 0.010101; 1/79 = 0.012658
+  ok    Delta_z <= 2/5 gives q <= 1/99 < 1/79
+        rates: log(99/79)/2 = 0.112836 per cell; log(16383/79)/64 = 0.083352 per site at s = 32
+        (1/79)^81 = 10^-153.7: the probability that pins with q >= 1 may have at most under (8)
+ALL CHECKS PASSED
