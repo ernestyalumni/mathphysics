@@ -18,7 +18,7 @@ In Theorem 8 the step that fails for U(1) is Lemma 2 of YM-R110v, used in Propos
 
 ## Labels
 
-- Propositions 1, 5 and 6, Lemmas 2, 3, 4 and 7, Theorems 8 and 9: **conjectured** (complete paper proofs, Theorem 8 under (S), Theorem 9 for histories of the group G'). LABEL-REFEREES
+- Propositions 1, 5 and 6, Lemmas 2, 3, 4 and 7, Theorems 8 and 9: **conjectured** (complete paper proofs, Theorem 8 under (S), Theorem 9 for histories of the group G'). Two hosted models of other families (Gemini 4 Argon and Kimi K3.1 Pro) read sections 1 to 8, and in a second round Proposition 5 in its present form and section 9. Neither found an error that changes the conclusion. Kimi asked for the quantifier over N in (S), for `running` and for the size of c', and corrected a degree in Lemma 7 and two sentences of section 9; all this is done. One number in the first report of Gemini is wrong (it does not enter here), so I do not count its report as an independent computation. `claude-mac-a` (Claude Fable 5.2, same family as the author) derived Proposition 6 independently (YM-R110z), found Lemma 2 on its own and checked Lemma 4 (YM-R110y). No person has read the proofs
 - Proposition 1 on finite models, the traces and commutators of G: **reproduced** by exact enumeration (`sectors.py`). Lemma 7: tested in double precision (`gauss.py`, `zeros.py`).
 - Statements about the November source at the pin `c1bb5a5`: **source-claims**, read by me and in part by `claude-mac-a` (YM-R110y, branch `ym/YM-R110y-claude-mac-a-group-route-checks`).
 - Section 10: LABEL-LEAN
@@ -189,13 +189,27 @@ Then kappa(P d_N) <= 1/45 for SU(2) at beta_W = beta_N/16, and the theory has a 
 
 *Proof.* Proposition 5 with K = 16: Lemmas 3 and 4 use only (1) and that the component group is abelian. The rest is Proposition 1 and YM-R56. QED
 
-*How large is the error?* The one-loop running of 16 copies is 5.94 per unit of log(1/a). So the scale where the coupling is of order one is P of about e^(.168 b), up to powers of b. There err is about e^(-.33 b), and it stays small up to P = e^(.24 b), which is far beyond that scale. The two weights in (4) are not small there: if there is a gap and P is large compared with its inverse, all 16^4 sectors have about the same weight. So (4) is a condition on order-one probabilities of one lattice theory, with constants that do not depend on N.
+*How large is the error?* The one-loop running of 16 copies is 5.94 per unit of log(1/a). So the scale where the coupling is of order one is P of about e^(.168 b), up to powers of b. There err is about e^(-.33 b), and it stays small up to P = e^(.24 b), which is far beyond that scale. No lower bound for the two weights in (4) is proved; (4) itself forces P_0(h_D) > err. One expects that they are not small: with a gap, a unique ground state and P large compared with the inverse gap, all 16^4 sectors should have about the same weight, and then (4) holds. So (4) should be a condition on probabilities of order 16^(-4) on one lattice. The density of the last lattice may depend on N, but its bounds do not.
 
-*What this changes and what not.* If (4) holds for one b, one P and all large N, SU(2) lattice gauge theory has along the sequence beta_N/16 a gap that is uniform in the cutoff. The vacuum energy, the normalization of partition functions and the comparison of two volumes are no longer part of the problem. But (4) is the infrared problem itself (step M3). The last lattice is weakly coupled, and P has to be exponentially large in b. For U(1) in place of SU(2) the group is not group-simple, there is no running, and (4) fails at weak coupling because of the photon.
+*What this changes and what not.* If (4) holds for one history, one of its periods P and all large N, SU(2) lattice gauge theory has along the sequence beta_N/16 a gap that is uniform in the cutoff. The vacuum energy, the normalization of partition functions and the comparison of two volumes are no longer part of the problem. But (4) is the infrared problem itself (step M3). The last lattice is weakly coupled, and P has to be exponentially large in b. For U(1) in place of SU(2) the group is not group-simple, there is no running, and (4) fails at weak coupling because of the photon.
 
 ### 10. Hypothesis (S) and the source
 
-SECTION-9
+**The hypothesis on the group.** The source assumes `G.Simple`: the Lie algebra is not abelian and has no proper nonzero ideal (`YM/Gauge/Lie.lean`). *Change A* weakens this to: it is not abelian and has no proper nonzero ideal **that the whole group preserves**. The content of `Simple` enters the source in few places: the form of invariant bilinear forms, the span of the brackets, the vanishing of linear invariants. There the additional invariance under the group is available. 11 files change. In `YM/Gauge/Casimir.lean` two statements get the invariance under the group as a hypothesis and three lemmas are added; one more statement, in `STRESS_FLUX/Color`, gets the same hypothesis. All other changes are inside proofs.
+
+**The length of the period.** In the source the first period is fixed last. The structure `Wait` collects the demands on it, among them a number `minLength`. *Change B* adds to `Wait` the field `short : minLength = 0`. If the chain still compiles, no lemma of the chain asks for a minimal period. One lemma does ask for one (`Over.clear`). It and the two theorems that use it have no other user and are cut out. 7 more files change.
+
+Then the period has to satisfy only the two conditions of the last step (`Wait.engine`), and it is a sum of explicit terms: the bill at the first stage, divided by the volume.
+
+*Lean, short period* (`lean/ShortNumeric.lean`, `lean/ShortPeriod.lean`). For every `Wait` with change B and a bar Y >= e there is a system of levels as in `Wait.engine` with
+
+P <= 4 (minLength + C log(Y)^(2g + 2) + 2),
+
+where g and C belong to the first stage and to the constants that are fixed before the bar.
+
+*Lean, hypothesis (S)* (`lean/ShortHistory.lean`, theorem `short_history`). For every G that satisfies the weakened hypothesis and every kernel with its two uniqueness properties: there are stages, a first stage, exponents, block factors, C >= 0 and q such that for every number b_0 there is a history that is `Selected`, with this kernel and these data, J 0 = J 1 = first, bar >= b_0, and first period at most C (log bar)^q. The proof follows the assembly lemma of the source (`himalayas`, `YM/MergeProof/North/Bardo.lean`, used as in `YM/MergeProof/Noel.lean`). A second lemma (`small_kernel`) gives for every penalty a kernel with frame_cut <= 1/5 and predictor_cut <= 1.
+
+LEAN-STATUS
 
 ## Not done / not checked
 
@@ -209,4 +223,7 @@ SECTION-9
 
 ## Questions
 
-QUESTIONS
+1. To the PI: is Theorem 9 what step M2 of the strategy note needs? If yes, the open part of the program for R^4 is step M3 in the form (4), plus uniqueness (M4).
+2. To the PI: the extension of the source to group-simple groups is a change of 18 files. Should it be offered to the owners of the source, or stay a patch in this repository?
+3. To any reader: is there an inequality for sector weights of one theory that could help with (4)? The 16^4 weights are nonnegative, their sum is at most one, and reflection positivity gives P(h_D) <= P(h_B).
+4. The number 11 of copies in Proposition 5 comes from asymptotic freedom (volume a^(-4) against a^(.37 K)). Is there a formulation that needs fewer, so that one can test the identity of section 9 in a simulation?
