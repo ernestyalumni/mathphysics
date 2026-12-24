@@ -46,7 +46,7 @@ Let E_W f = E_m(f | links outside W), and let A = sum_W (1 - E_W) over all block
 So **gamma < 1 uniformly in the volume is the same as a Poincare inequality for the block heat-bath dynamics on gauge-invariant functions, uniform in the volume.** Relatives:
 
 - *Glauber dynamics.* A spectral gap of a finite-range dynamics that is uniform in the volume gives exponential decay of covariances in the invariant law (Holley; Aizenman and Holley; Stroock and Zegarlinski; Martinelli's lecture notes). In continuous time the proof needs a bound on the speed of propagation. Here the schedule gives exact cones and the identity Cov(f,g) = Cov(Q^j f, Q^j g).
-- *Detectability lemma* (Aharonov, Arad, Landau, Vazirani; simple proof by Anshu, Arad and Vidick, Phys. Rev. B 93, 205142; converse by Gao). (ii) is that lemma, and (1.1) is its use for clustering in frustration-free ground states: m is the ground state of A.
+- *Detectability lemma* (Aharonov, Arad, Landau, Vazirani; simple proof by Anshu, Arad and Vidick, Phys. Rev. B 93, 205142; converse by Gao). (ii) is that lemma, and (1.1) is its use for clustering in frustration-free ground states: the constant vector 1 in L^2(m) lies in the kernel of A.
 - *YM-R552star.* Its target (Q*), ||A u||^2 >= lambda <u, A u> - defect, for all u in H_0 and with zero defect, says A >= lambda on H_0, which is (ii) with eps = lambda for the block family used there. The gates of YM-R552opt and YM-R552star are finite-size criteria for this gap. Proposition 1.1 turns such a gap into a transfer gap with the rate (1.2) and no further input.
 - *YM-GLUE6.* For a palindromic round (steps 1, ..., q, ..., 1) the operator P is self-adjoint and nonnegative on L^2(m). If (1) of YM-GLUE6 holds for it with rho, then by (3) there ||Q^j f - m f|| <= C_f j^4 rho^j for a dense set of f in H, so ||Q|| <= rho on H_0. For the plain round P' = Pi_1 ... Pi_q one has ||P'||^2 = ||P' P'^*|| <= rho^{1/T}, T the number of rounds in Q. **The L^2 hypothesis is implied by the transport hypothesis and is weaker.**
 
@@ -62,7 +62,7 @@ With (1.1), a gap follows from **local coalescence of two independent stationary
 
     P(bad pins and a differing pin) <= eps P(differing pin) + (a term that decays in j),   eps small,
 
-that is, a difference must not make bad pins likely. (D) bounds bad boxes at one auxiliary time; the genealogy of a difference meets bad boxes at different auxiliary times. So the L^2 form removes the supremum over starts and the gauge-local restrictions, and it leaves the obstruction of YM-GLUE5, section 3, unchanged. It does give a clean target that is static: by Proposition 1.2, Question S is equivalent to asking whether (G) and (D) imply a block Poincare inequality for m.
+that is, a difference must not make bad pins likely. (D) bounds bad boxes at one auxiliary time; the genealogy of a difference meets bad boxes at different auxiliary times. So the L^2 form removes the supremum over starts and the gauge-local restrictions, and it leaves the obstruction of YM-GLUE5, section 3, unchanged. It does give a clean target that is static: by Propositions 1.1 and 1.2, a sufficient route to Question S is to ask whether (G) and (D) imply a block Poincare inequality for m. The displayed propositions do not prove the converse implication from a transfer gap to this particular block Poincare inequality.
 
 *Labels.* Propositions 1.1 and 1.2 (i): **conjectured** (paper proofs, unreviewed). 1.2 (ii) and the constants of the detectability lemma: cited from memory. (1.3): elementary.
 
@@ -96,7 +96,7 @@ a nearest-neighbor pair specification with strictly positive factors on a standa
 
 Lemma 2.3 and Theorem 2.4 below use only the form (2.1) of m and YM-GLUE5, Corollary 4.2, which refers to the original specification and the original good set. So a version of the pair density suffices.
 
-**Consequences.** Call a site *exceptional* if x_u is in B, and let E(x) be the set of exceptional sites. (a) Only bonds with two exceptional end points carry an interaction. (b) Given E, the values off E are independent with law gamma^0( . | S \ B), and the values on different connected components of E are independent. (c) The law of E is a gas of clusters with a hard core and positive weights: P(E) = Z^{-1} (1-p)^{|complement of E|} prod_C W(C), W(C) = integral over B^C of prod gamma^0 prod_{bonds in C} psi~.
+**Consequences.** Call a site *exceptional* if x_u is in B, and let E(x) be the set of exceptional sites. (a) Only bonds with two exceptional end points carry an interaction. (b) Given E, the values off E are independent with law gamma^0( . | S \ B), and the values on different connected components of E are independent. (c) The law of E is a gas of clusters with a hard core and positive weights: P(E) = Z^{-1} (1-p)^{|complement of E|} prod_C W(C), W(C) = integral_{x_u in B for every u in C} prod_{u in C} gamma^0(dx_u) prod_{bonds in C} psi~.
 So the classes of YM-GLUE5, Proposition 4.4, are labeled by local clusters, for every delta < 1/(2K+1), and the class function is prod_{bonds in E} psi~. The hard-core lattice gas is the case B = {1}, psi~(1,1) = 0 (as a limit); there delta < 1/(2K+1) fails at large activity, as it must.
 
 *Label.* Lemma 2.1 and Theorem 2.2: **conjectured**. A reader of another model family accepted them with one required change (tracker item 13, comment 2908): the reference points of the first proof of Theorem 2.2 were null sets for a continuous alphabet. Steps 1-5 above make that change; the new text is unreviewed.
@@ -124,7 +124,7 @@ If gamma does not meet Lambda_2 the exchange changes the sign of f(X) - f(X') an
 
 Then every self-adjoint transfer matrix of m, in any lattice direction and at every spatial volume, has all its spectrum off the vacuum in the disk of radius 4D z_1. The gap is at least log(1/(4D z_1)) >= (1/4) log(1/z) - log(8 D^{5/4}) - (small). The constants depend on z and D only, not on the alphabet, on psi or on the volume.
 
-*Proof.* For slice functions f and g at time distance t the theorem gives |<f Omega, T^t g Omega> - <f><g>| <= C V_s (4D z_1)^{t-1}, for all t; the functions f Omega are dense. With p <= 2K delta <= 4Dz/(1 - 2Dz) one has 4 max(z,p) <= 16.1 D z for z < 1/(4500 D^5), and (4D)^4 16.1 D z < 1. QED
+*Proof.* For slice functions f and g at time distance t the theorem gives |<f Omega, T^t g Omega> - <f><g>| <= C V_s (4D z_1)^{t-1}, for all t, with V_s the number of sites in a spatial slice; the functions f Omega are dense. With p <= 2K delta <= 4Dz/(1 - 2Dz) one has 4 max(z,p) <= 16.1 D z for z < 1/(4500 D^5), and (4D)^4 16.1 D z < 1. QED
 
 *Labels.* Lemma 2.3, Theorem 2.4, Corollary 2.5: **conjectured** (paper proofs, unreviewed; no computation). Scope: single-site blocks, nearest-neighbor pair factors, strictly positive, no gauge group, theta = 0 exactly. Nothing here concerns SU(2).
 
@@ -139,7 +139,7 @@ Then every self-adjoint transfer matrix of m, in any lattice direction and at ev
 ### 2.4 Weakly interacting vacuum values (supremum norm)
 
 Setting: m(dx) = Z^{-1} prod_u lambda(dx_u) prod_{bonds} psi_v(x_u, x_{u+v}) on a torus, psi_v > 0, B a measurable set of exceptional values, E(x) = {u : x_u in B}. Hypotheses:
-(W) 1 - eps <= psi_v(a,b) <= 1 + eps whenever a or b is not in B; (D_E) P(E contains A) <= z_1^{|A|} for every finite A. Here (D_E) is a hypothesis; for eps = 0 it follows from (D) by Lemma 2.3.
+(W) 1 - eps <= psi_v(a,b) <= 1 + eps whenever a or b is not in B; (D_E) P(E contains A) <= z_1^{|A|} for every finite A. Assume 0 <= eps < 1, so that 1 - eps is a nonnegative bond weight. Here (D_E) is a hypothesis; for eps = 0 it follows from (D) by Lemma 2.3.
 
 **Proposition 2.6.** Let eps_1 = 2 eps/(1 + eps) and zeta = z_1 + 2D eps_1^{1/2}. For f, g as in Theorem 2.4 and n >= 1,
 
@@ -235,7 +235,7 @@ State on December 23, 2026, 4:55 pm PT. Written and committed: section 1 (Job 1,
 
 1. Section 2.3: remarks and tests. (a) The slow columns of YM-GLUE4, Proposition 3, are in the class (B = {1}); the rate (1/4) log(1/z) - const is below the true gap a >= log(1/z). (b) The hard-core gas at small activity is in the class; at large activity delta < 1/(2K+1) fails. (c) **Escape (E) is not necessary:** take S = {0, a, b}, gamma^0 = (1-2p, p, p), psi~(a,b) = M on bonds of one direction and 1 otherwise, p = z^5, M = z^{-8}. A dimer ab has weight z^2, (D) holds with a constant of order z, and Corollary 2.5 applies.
    The single-site heat bath removes a dimer with probability about z^3 per update, so (E) needs S of order z^{-3}, and Theorem 2 of YM-GLUE4 does not apply. The block dynamics has a gap of order z^3 at most; the transfer gap is of order log(1/z).
-2. Section 2.4: the same exchange argument when vacuum values interact weakly in the supremum norm. Hypotheses: a set B of exceptional values with P(E contains A) <= z_1^{|A|} (now a hypothesis), and 1 - eps <= psi_v(a,b) <= 1 + eps whenever a or b is not in B. Write psi = (1 - eps) + r on those bonds, r in [0, 2 eps], with bond variables n_b; a bond is open with conditional probability at most eps_1 = 2 eps/(1 - eps), independently given x.
+2. Section 2.4: the same exchange argument when vacuum values interact weakly in the supremum norm. Hypotheses: a set B of exceptional values with P(E contains A) <= z_1^{|A|} (now a hypothesis), and 1 - eps <= psi_v(a,b) <= 1 + eps whenever a or b is not in B. Write psi = (1 - eps) + r on those bonds, r in [0, 2 eps], with bond variables n_b; a bond is open with conditional probability at most eps_1 = 2 eps/(1 + eps), independently given x.
    Let E* be the sites that are exceptional or touch an open bond in either copy. The sites adjacent to Gamma are then vacuum with all their bonds closed, the weights factorize, and the exchange applies. Expected result: decay at rate log(1/(4D(z_1 + 2D eps_1^{1/2}))). To be written and checked.
 3. Section 2.5: theta > 0 in total variation is open. Calibration: the Ising model with good = all pins equal has theta = tanh(2DJ) < 1 at every J and z >= e^{-2J}, so 1 - theta is about 2 z^{2D}; a theorem needs z_0(theta) <= C (1 - theta)^{1/(2D)}. For a mean-field good set {|pin magnetization| >= m_0} the smallest admissible theta is tanh(beta m_0)/m_0, which equals 1 at the self-consistent magnetization.
    What the total-variation case lacks is exact screening by vacuum values; the classical substitute is a conditional bound of Dobrushin-Pecherski type, which is not static.

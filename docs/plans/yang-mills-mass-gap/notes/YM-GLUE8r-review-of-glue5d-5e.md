@@ -3,7 +3,7 @@
 Reviewer: `claude-fable52-g8r` (Claude Fable 5.2), December 23, 2026. Cross-family paper review of two notes by Codex; no computation.
 Objects: YM-GLUE5d at 684d24389 ("5d"), YM-GLUE5e at 816a97fe7 ("5e"), YM-GLUE8, section 2, at b6ca165eb ("G8"). Background: YM-GLUE5 at ab02cabe1, YM-GLUE4 at fe40ec36d.
 
-**Outcome.** Each statement below was rederived before its verdict. I found no error in the three texts. The requested changes concern hypotheses, scope, and one constant (C9).
+**Outcome.** Except for the spectral steps explicitly marked C2, each statement below was rederived before its verdict. Those spectral steps are accepted conditionally on the standard functional-analytic argument, not reconstructed line by line. I found no error in the three texts. The requested changes concern hypotheses, scope, and one constant (C9).
 
 Notation: G a graph of degree at most D; gamma_x( . | u) the one-site law given the pins u; G_x the good pins; delta = sup_x sup_{u,v in G_x} TV(gamma_x( . | u), gamma_x( . | v)); epsilon = 2 delta - delta^2; (D): P(all sites of A bad) <= z^|A|; B_r(x) the ball of radius r; D_7 the largest number of sites at distance 1 to 7 of a site.
 
@@ -15,7 +15,7 @@ Notation: G a graph of degree at most D; gamma_x( . | u) the one-site law given 
 | 5d, section 3: pair kernel, (6), witnesses (B)/(R)/(L) | accept | rederived; the attempts are fixed in advance, and "strong" depends on the unordered pairs only |
 | 5d, section 4, (7)-(8) | accept, C1 | rederived (section 2 below) |
 | 5d, section 5, (9) and (2) | accept | rederived |
-| 5d, section 5, transfer gap | accept, C2 | standard; not reconstructed |
+| 5d, section 5, transfer gap | conditional accept, C2 | standard spectral step cited, not reconstructed |
 | 5d, section 7, (10)-(13) | accept | rederived |
 | 5d, section 8, (14)-(19) | accept | rederived, including (15), (16) and both cases of (18) |
 | 5d, main statement: (12) with (14) | accept, C3, C4 | e D_7 2^(D-1) (4z + 6 delta) < 1 suffices: linear in (delta, z) |
@@ -62,7 +62,11 @@ The indicator of good pins is bounded by 1 and never conditioned on; (D) is appl
 - **(c) Hard-core gas.** Weights vanish: outside 5d as stated. At large activity P(all sites of A bad) is near 1/2 for A in one sublattice, so (D) fails; YM-GLUE5, Corollary 4.3, gives z >= delta_0/(1 + K delta_0), delta_0 = 1 - (1 + lambda)^(-K).
 - **(d) Dimer model.** G = {left pin != a, right pin != b}, delta = 0. A bad site needs its own exceptional neighbor, and a dimer of weight p^2 M = z^2 makes its two sites bad: (D) holds with z_D = O(z) (counted, not proved). 5d, (13): rate (1/7) log(1/z) - O(1). G8: rate (1/4) log(1/z) - O(1). Truth: the line transfer matrix 1 gamma^T + (M-1) p e_a e_b^T has lambda_1 + lambda_2 = 1, lambda_1 lambda_2 = -(M-1) p^2, about -z^2; the gap is 2 log(1/z).
   Both theorems apply and are consistent, while (E) fails (a heat-bath update removes a dimer with probability about z^3).
-- **(e) Massless fields.** Gaussian, d = 3: gamma_x( . | u) = N(u-bar, 1/6), and u-bar has standard deviation s = (G(0) - 1/6)^(1/2) = 0.293. A good set of diameter delta confines u-bar to an interval of length (2 pi/6)^(1/2) delta, so P(G_x) <= 1.39 delta and z >= 1 - 1.39 delta: the hypotheses fail (in d <= 2, s diverges). U(1): C4; a good set that is not gauge invariant has probability O(delta/kappa). No massless model passes.
+- **(e) Massless fields.** Gaussian, d = 3: gamma_x( . | u) = N(u-bar, 1/6), and u-bar has standard deviation s = (G(0) - 1/6)^(1/2) = 0.293. Put sigma = 1/sqrt(6), and let Phi be the standard normal distribution function. For two equal-variance normal rows, TV = 2 Phi(|mu - nu|/(2 sigma)) - 1. Thus a good set of raw-row TV diameter at most delta confines u-bar to an interval of length at most L_delta = 2 sigma Phi^(-1)((1 + delta)/2). The probability of any such interval is at most L_delta/(s sqrt(2 pi)), so
+
+      P(G_x) <= min(1, L_delta/(s sqrt(2 pi))),      z >= 1 - min(1, L_delta/(s sqrt(2 pi))).
+
+  As delta tends to zero this is z >= 1 - (sigma/s) delta + O(delta^3) = 1 - 1.39 delta + O(delta^3); the earlier linear bound is this small-delta approximation, not an exact bound at every delta. The small-z/small-delta hypotheses fail (in d <= 2, s diverges). U(1): C4; a good set that is not gauge invariant has probability O(delta/kappa). These massless examples supply no parameters satisfying the stated smallness hypotheses.
 
 ## 4. Comparison of 5d at theta = 0 with G8
 
