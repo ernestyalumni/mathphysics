@@ -72,3 +72,41 @@ A value of the search is an upper bound for one field. (K_2) at a coupling needs
 ## Part 2. Search
 
 (to be written)
+
+## Part 3. The drift form (statement sent by the author on December 24, after the registration)
+
+### 3.1 Statement
+
+Write N_1 for the number of boxes through a link and N_2 for the number through a pair of one plaquette (the author's N0 and N1), g_b for the gap of box b at its pins, a function of the links outside b, and for pairs without a common plaquette c(l,l') = 1 - N(l,l')/N_2 >= 0. Keeping what step 5 of section 1.2 drops,
+
+    ||H f||^2 >= sum_l E[ W_l |P_l f|^2 ] + sum_l <P_l f, L_l P_l f>,
+    W_l = (1/N_2) sum over the boxes b through l of (g_b - 1/n),      L_l = sum over l' without a common plaquette with l of c(l,l') P_l'.       (3.1)
+
+*Claim of the author.* Let g* > 1/n and V_l = (1/N_2) sum over b through l of (g* - g_b)_+. If for every l there is a bounded function phi_l with positive infimum and L_l phi_l >= (V_l - eps) phi_l almost surely, then gap(H) >= (n/(n-1)) (g* - 1/n) - eps.
+
+### 3.2 Verdict
+
+**Correct.** (3.1) is the identity of step 5 with h_b^2 >= g_b h_b used in each fiber and -N_1 + N_2 = -N_1/n. The inequality ||P_l' F||^2 >= E[F^2 (phi - E_l' phi)/phi] follows from the Cauchy-Schwarz inequality for E_l' as the author says, and W_l >= (n/(n-1)) (g* - 1/n) - V_l. Label: conjectured (paper proof, two readers, no formal check).
+
+### 3.3 What the hypothesis is
+
+1. *The form bound is all that is used.* The proof needs, for each l and all F,
+
+       <F, L_l F> + E[W_l F^2] >= kappa E[F^2],                                                   (3.2)
+
+   and gives gap(H) >= kappa. The function phi_l is one way to (3.2). L_l does not move l and the 18 links that share a plaquette with l, so (3.2) is a statement in each fiber over these 19 links: the smallest point of the spectrum of the Schrodinger-type operator L_l + W_l there is at least kappa. For n = 2 the rates c(l,l') are 1/2, 3/4 or 1.
+
+2. *A ceiling.* A function F of the 19 frozen links has P_l' F = 0 for every l' in L_l. So (3.2) forces
+
+       E[ W_l | l and its 18 neighbors ] >= kappa      for almost every value of the 19 links:
+
+   the mean, over the boxes through l, of the conditional mean gap must exceed 1/n. In particular the mean of the box gap over thermal pins must exceed 1/n. With the author's numbers the drift form can reach at most beta = 1.30 (n = 2), 1.58 (n = 3), 1.9 (n = 4). It replaces the worst pins by the typical ones, and no more.
+
+3. *No frozen configuration of the kind of YM-GLUE16r.* There the whole environment of a block was held and a rare environment governed all times. Here 19 links are held and W_l reads several hundred. For n = 2 the held links determine exactly one pin of each box through l, the pin on l itself (its three outside plaquettes consist of neighbors of l). Every other outside staple of the box contains a far link that is no neighbor of l, so it stays free. One pin of 32 moves the gap by a few thousandths (section 2.6, check C1). A trap would be a set of configurations with W_l < 0 which the heat bath of the far links leaves at a rate below |W_l|. Near beta = 1 a link whose six staples are all aligned keeps overlap A(6 beta) = .77 with its old value in one update, a staple of three such links .46, and the pins must have length near 3 on all links of the box to be bad (section 2). I see no such set. This is a physical argument and not a proof.
+
+4. *What decides its worth.* (K_n) needs g_b >= 1/n at all pins. The drift form reads g_b from below at **all** pins, through W_l or V_l, so it needs more information of the kind we do not have: every number of the searches is an upper bound. The second way to (3.2), a gap lambda of L_l in the fiber together with the mean and the variance of W_l,
+
+       (E W_l - kappa) (lambda + inf W_l - kappa) >= Var(W_l)    in each fiber,
+
+   is circular, because L_l is the heat bath of the same model with 19 links held. The circle can be turned into a continuity argument in beta at fixed finite volume (the gap is continuous in beta, and YM-GLUE12 starts it at .62) if "gap >= G_0 implies gap >= G_1 > G_0" holds uniformly in the volume. It would still need a rigorous lower bound for the gap of the box at typical pins.
+

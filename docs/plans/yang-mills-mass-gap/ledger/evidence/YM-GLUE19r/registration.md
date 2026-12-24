@@ -69,3 +69,16 @@ Written before any run of addendum 1 (the annealing S4 still occupies the four t
 **Rule, extended.** A value of one of the four spaces below 1/2 by three standard errors refutes (K_2) at that coupling; it must be repeated once with fresh random numbers.
 
 **Predictions.** (P10) For the best field at 1.0, B4 is below B1 by .01 to .04 (55 percent), by more (15 percent). (P11) B4 and the lags together refute (K_2) at 1.0 (35 percent, as P9).
+
+## Addendum 3, December 24, 2026, 10:03 UTC: fields with general directions from a surrogate, and a check for one pin
+
+Written after S4, S7, the validations V4 to V7 and the runs L and B4 for the best field of S7 (flux -1 through the planes (0,2), (0,3), (1,2), (1,3), called C4 below): at 1.0 its values are .5590(4) in B1, .5272(2) in the span of f and h f, and G_3 = .5211(8); at .9 they are .6199(4), .5881(2) and .5832(6). So C4 does not refute (K_2) at either coupling. Nothing below has been run with the program of this folder.
+
+**Why another family.** Around U_l = c_l a plaquette whose pins have holonomy angle theta couples the fluctuations of two of its links through the matrix cos(theta) + sin(theta) [n x .], which has norm one in the plane across the axis n. A sign pattern (theta = 0 or pi) reaches the full strength in each plaquette, and is limited by a conflict between the three plaquettes at a corner of a cube. Other angles lose a little in each plaquette and may gain in the conflict. A scratch search (hill climbing on the smallest eigenvalue of this quadratic form with a uniform coupling, twelve random starts) ends at .526 where C4 has .553.
+
+**Added runs.**
+- (S9) The eight best fields V_l = 3 c_l of that search: basis B1 at both couplings; for the best two at each coupling the span of f and h f, and the lags.
+- (S8, changed before it was run) The local search starts from C4 and from the best field of S9, in place of the best two of S7.
+- (C1) For the remark that the pin on one link moves the gap little: C4 at 1.0 with the pin of link 0 replaced by zero, by its negative and by a perpendicular pin of length 3; and the zero field with one pin of length 3. Basis B1.
+
+**Predictions.** (P12) The best field of S9 is below C4 in B1 at 1.0 by .01 to .04 (55 percent); it is not below C4 (25 percent). (P13) Its G_3 at 1.0 is below .5 by three standard errors (25 percent). (P14) In C1 every value differs from its reference by less than .01 (80 percent).
