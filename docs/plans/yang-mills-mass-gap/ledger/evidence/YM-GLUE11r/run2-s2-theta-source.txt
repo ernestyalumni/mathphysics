@@ -1,0 +1,4 @@
+walls_check cross box 2 source theta 12 60000 14
+cross box 2 source path theta nodes 12 iters 60000: Delta = 2.9532 +- 0.0183
+   difference of the means at the nodes: 0.009:-0.012 0.048:-0.080 0.115:-0.212 0.206:-0.372 0.316:-0.540 0.437:-0.688 0.563:-0.724 0.684:-0.542 0.794:-0.239 0.885:-0.080 0.952:-0.018 0.991:-0.006
+   16 s

@@ -1,7 +1,7 @@
 //! YM-GLUE11r: second program for the main numbers of YM-GLUE11. Written from `ledger/evidence/YM-GLUE11/registration.md`;
 //! no code shared with `ym_glue11_walls.rs`: own lattice, own staples, Creutz heat bath, xoshiro256++.
 //!   plaq <L> <iters> <seed>                                   periodic L^4 at beta*, mean half trace of the plaquette
-//!   cross <box|per> <s|h> <source|separator> <tau|theta> <nodes> <iters> <seed>
+//!   cross <box|per[lateral period, default 8]> <s|h> <source|separator> <tau|theta> <nodes> <iters> <seed>
 //!        tau: plaquettes of the changed links get the weight beta (2 tau - 1) (path of the registration)
 //!        theta: the changed links themselves are rotated from 1 to -1 through (cos theta, 0, 0, sin theta)
 //!   cost <s> <d> <iters> <chains> <seed>                      pinned layer at distance d from the source cell
@@ -63,9 +63,9 @@ fn gl(n: usize) -> Vec<(f64, f64)> { (0..n).map(|i| { let mut x = (PI*(i as f64+
 /// Signs with flux -1 through every plaquette of a layer with coordinates (a, b, c) = (y1, y2, y3).
 fn neg(m: usize, y: [usize; 4]) -> bool { match m { 2 => y[1]%2 == 1, 3 => (y[1]+y[2])%2 == 1, _ => false } }
 fn cross(form: &str, s: usize, side: &str, path: &str, nodes: usize, iters: usize, seed: u64) {
-    let (bx, side_src, theta) = (form == "box", side == "source", path == "theta"); let g = gl(nodes); let mut jobs: Vec<Box<dyn FnOnce() -> Vec<f64> + Send>> = vec![];
+    let (bx, side_src, theta) = (form == "box", side == "source", path == "theta"); let g = gl(nodes); let lp: usize = if bx { 0 } else { form[3..].parse().unwrap_or(8) }; let mut jobs: Vec<Box<dyn FnOnce() -> Vec<f64> + Send>> = vec![];
     for (i, nd) in g.iter().enumerate() { for other_f in [false, true] { let t = nd.0; jobs.push(Box::new(move || {
-        let l = if bx { 3*s } else { 8 }; let mut z = Sys::new([s+1, l, l, l], if bx { [false; 4] } else { [false, true, true, true] }); let mut chg = vec![];
+        let l = if bx { 3*s } else { lp }; let mut z = Sys::new([s+1, l, l, l], if bx { [false; 4] } else { [false, true, true, true] }); let mut chg = vec![];
         for x in 0..z.n { let y = z.co(x); let lat = (1..4).all(|j| !bx || (y[j] >= 1 && y[j] <= l-2)); let foot = (1..4).all(|j| !bx || (y[j] >= s && y[j] < 2*s));
             for m in 0..4 { z.free[4*x+m] = y[0] >= 1 && y[0] < s && lat; if m == 0 || !z.exists(x, m) || !neg(m, y) { continue; }
                 let (src, sep) = (y[0] == 0 && foot, y[0] == s); if (side_src && src) || (!side_src && sep) { chg.push((x, m)); } else if other_f && (src || sep) { z.u[4*x+m] = [-1.0, 0.0, 0.0, 0.0]; } } }
@@ -75,7 +75,7 @@ fn cross(form: &str, s: usize, side: &str, path: &str, nodes: usize, iters: usiz
         for k in 0..th+iters { z.iterate(BS, &mut r); if k >= th { v.push(if theta { chg.iter().map(|&(x, m)| dot(&cj(&dl), &z.staple(x, m))).sum::<f64>() } else { sp.iter().map(|&(x, a, b)| z.plaq(x, a, b)).sum::<f64>() }); } } v })); } }
     let o = par(jobs); let (mut a, mut e2) = (0.0, 0.0); let mut line = String::new();
     for (i, nd) in g.iter().enumerate() { let ((t, et), (f, ef)) = (err(&o[2*i]), err(&o[2*i+1])); let w = if theta { -PI*nd.1 } else { 2.0*nd.1 }; a += w*(t-f); e2 += w*w*(et*et+ef*ef); line += &format!(" {:.3}:{:.3}", nd.0, t-f); }
-    let (d, e) = (BS*a, BS*e2.sqrt()); print!("cross {form} {s} {side} path {path} nodes {nodes} iters {iters}: Delta = {d:.4} +- {e:.4}"); if !bx { print!("  per wall site {:.6} +- {:.6}", d/512.0, e/512.0); } println!("\n   difference of the means at the nodes:{line}");
+    let (d, e) = (BS*a, BS*e2.sqrt()); print!("cross {form} {s} {side} path {path} nodes {nodes} iters {iters}: Delta = {d:.4} +- {e:.4}"); if !bx { print!("  per wall site {:.6} +- {:.6}", d/(lp*lp*lp) as f64, e/(lp*lp*lp) as f64); } println!("\n   difference of the means at the nodes:{line}");
 }
 fn cost(s: usize, d: usize, iters: usize, chains: usize, seed: u64) {
     let n = s+2*d; let jobs: Vec<Box<dyn FnOnce() -> Vec<f64> + Send>> = (0..2*chains).map(|j| Box::new(move || { let f = j >= chains; let mut z = Sys::new([n; 4], [false; 4]);

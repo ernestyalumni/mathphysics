@@ -1,0 +1,3 @@
+walls_check plaq 6 40000 17
+plaq L 6 iters 40000: 0.629071 +- 0.000031
+   34 s

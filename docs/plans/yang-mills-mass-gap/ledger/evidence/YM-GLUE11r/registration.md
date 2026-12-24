@@ -21,3 +21,9 @@ In the periodic form at h = 2 the difference of the means jumps from 11.5 to 44.
 - A number is **reproduced** if it agrees within three combined standard errors. Prediction: runs 1, 2, 4, 5 and the 6-node values of run 3 are reproduced (90 percent).
 - The six-point rule has an **integration error** at h if the 24-node value differs from the published one by more than three combined standard errors. Prediction: yes at h = 2 (60 percent), by less than 10 percent.
 - If a factor phi(h)/phi(h+1) changes by more than 10 percent, the extrapolation of section 2.2 has to be redone. Prediction: no (75 percent).
+
+## Addendum, after runs 1, 2 (s = 2), 4 (s = 2), 5 and run 3 at h = 2
+
+At h = 2 the 24-node value agrees with the published one: no integration error, my prediction failed. Path theta with 16 nodes gives .2626(22), 4.6 combined standard errors below path tau with 24 nodes. Its integrand changes sign twice, so I suspect too few nodes. **Run 3b:** path theta with 48 nodes, other seed. Prediction: agrees with path tau within three combined standard errors (80 percent). If not, the disagreement is reported as open.
+
+**Run 6 (not in YM-GLUE11, listed there as not run).** Periodic form with lateral period 12 at h = 4 and 5, path tau, 12 nodes, 5000 iterations. It tests the caveat of section 2.2, that a state that winds the period 8 raises the interaction at larger distance. Prediction: at h = 4 within three combined standard errors of period 8 (70 percent); at h = 5 smaller than at period 8, not significant with these errors (60 percent). The program takes the lateral period as an optional part of the form argument; nothing else changed.

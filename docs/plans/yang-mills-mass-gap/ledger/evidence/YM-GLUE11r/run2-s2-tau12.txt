@@ -1,0 +1,4 @@
+walls_check cross box 2 source tau 12 60000 16
+cross box 2 source path tau nodes 12 iters 60000: Delta = 2.9427 +- 0.0130
+   difference of the means at the nodes: 0.009:0.750 0.048:0.794 0.115:0.831 0.206:0.908 0.316:0.846 0.437:0.744 0.563:0.590 0.684:0.454 0.794:0.346 0.885:0.297 0.952:0.261 0.991:0.253
+   16 s
