@@ -1,0 +1,6 @@
+seeds used: 16
+sym 2.254e-14
+P2a 9.161e-01
+P2b 9.868e-02
+P3 1.365e-04
+PASS

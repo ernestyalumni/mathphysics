@@ -1,0 +1,5 @@
+(2, 2, 2, 2) (1, 1) zero modes 48 relative error 1.0e-15
+(3, 2, 2, 2) (-1, 1) zero modes 72 relative error 1.3e-15
+(2, 3, 3, 2) (1, -1) zero modes 108 relative error 2.1e-15
+(2, 2, 2, 3) (1, 1) zero modes 72 relative error 2.7e-15
+PASS
