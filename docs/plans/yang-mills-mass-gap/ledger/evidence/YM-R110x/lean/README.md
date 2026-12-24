@@ -104,6 +104,7 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 | `Flat.lean` | The four flat fields `flat s` of the class a on a box, their plaquettes (`plaq_flat`), and the signs of the conjugation by their links (`signs_flat`) |
 | `Modes.lean` | Covariant shifts on a family of boxes with the signs of the twist, plane waves (`sft_psi`, `ip_psi`), the determinant and a lower bound for a quadratic form that is diagonal on them (`det_modes`, `coer_modes`) |
 | `Quad.lean` | The quadratic form of the averaged action at a flat field with the gauge-fixing term (`TT`), its matrix on the plane waves = `KR` of Lemma 11 (`tk_gram`), hypotheses (B), (N) of Lemma 11 from the bounds of the rows (`sym_adm`), the two Gaussian integrals as products over the momenta (`gint_TT`, `gint_GG`), lower bounds (`TT_coer`, `GG_coer`). Imports `SymbolReal.lean` of YM-R110xa |
+| `Grid.lean` | The momenta of the boxes of (S², T) are the even momenta of the box of (S, T), each twice (`grid_split`); with Lemma 11 the quotient of the Gaussian integrals changes by at most `exp(.004)` (`ratio_le`) |
 | `HypothesisS.lean` | `tube_history`, `seed_history`: hypothesis (S) for the two groups; `tube_clauses`, `seed_clauses`: the same in the terms of the text |
 
 ## How to repeat the check
