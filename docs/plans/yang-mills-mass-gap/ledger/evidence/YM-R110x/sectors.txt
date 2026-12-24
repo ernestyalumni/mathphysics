@@ -1,0 +1,28 @@
+Part 1: 36 copies, matrices on C^36 x C^4 (the factor C^2 of SU(2) left out)
+  [S1,T2] lies in {1,-1}^36, number of -1: 0
+  [S1,q1] lies in {1,-1}^36, number of -1: 0
+  [S1,q3] lies in {1,-1}^36, number of -1: 0
+  [S1,q4] lies in {1,-1}^36, number of -1: 0
+  [T2,q1] lies in {1,-1}^36, number of -1: 6
+  [T2,q3] lies in {1,-1}^36, number of -1: 0
+  [T2,q4] lies in {1,-1}^36, number of -1: 0
+  [q1,q3] lies in {1,-1}^36, number of -1: 0
+  [q1,q4] lies in {1,-1}^36, number of -1: 0
+  [q3,q4] lies in {1,-1}^36, number of -1: 36
+  T2^6 = q2 exactly; S1^6 = 1: True
+  576 component representatives; largest |block trace| over the nontrivial ones: 0.0e+00
+  twist of the plane (1,2) on the covering torus:
+    D (6l,6l), holonomies (S1, T2)        : [1]
+    2 x B (3l,6l), holonomies (S1^2, T2)   : [1]
+    2 x B (3l,6l), holonomies (S1^2 q1, T2): [-1]
+    direct product, D, (S1 q1, S2 q2)      : [1]
+    direct product, 2 x B, (S1^2 q1, S2 q2): [1]
+  twist of the plane (3,4): [-1]  planes (i,j), i = 1,2, j = 3,4, holonomies along the long sides: [1]
+Part 2: K = Q8, two copies, base torus 1 x 1, beta = 3.7
+  shift with square q2: |G| = 512, largest relative difference between enumeration and prediction over all 64 sectors: 3.4e-14
+    sectors (q1, T) and (1, T): Z = 0.069309, 0.099033; cover 1 x 2 with and without twist: 0.069309, 0.099033
+  shift with square 1 : |G| = 512, largest relative difference between enumeration and prediction over all 64 sectors: 3.4e-14
+    sectors (q1, T) and (1, T): Z = 0.099033, 0.099033; cover 1 x 2 with and without twist: 0.069309, 0.099033
+Part 3: K = {1,-1}, two copies, base torus 2 x 1, beta = 2.3
+  sectors (1,T), (q1,T): 0.1325515067, 0.0506333146; cover 2 x 2 without and with twist: 0.1325515067, 0.0506333146
+  weight of configurations with a defect plaquette: 0.008795 of 0.022481

@@ -1,0 +1,25 @@
+Wilson             entries of adj agree to 2e-12;  max |F-(p.p)^2|/|p|^5 at |p|=.1,.03,.01,.003: 0.01 0.00 0.00 0.00
+    |p_perp| = 0.03   zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.01   zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.003  zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.001  zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+random 1, d0=0.5   entries of adj agree to 6e-14;  max |F-(p.p)^2|/|p|^5 at |p|=.1,.03,.01,.003: 0.05 0.02 0.01 0.00
+    |p_perp| = 0.03   zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.01   zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.003  zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.001  zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+random 2, d0=0.2   entries of adj agree to 5e-13;  max |F-(p.p)^2|/|p|^5 at |p|=.1,.03,.01,.003: 0.09 0.03 0.01 0.00
+    |p_perp| = 0.03   zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.01   zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.003  zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.001  zeros with |z| <= 0.3: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+random 3, d0=0.1   entries of adj agree to 3e-13;  max |F-(p.p)^2|/|p|^5 at |p|=.1,.03,.01,.003: 0.67 0.27 0.06 0.02
+    |p_perp| = 0.03   zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.01   zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.003  zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.001  zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+random 4, d0=0.05  entries of adj agree to 5e-14;  max |F-(p.p)^2|/|p|^5 at |p|=.1,.03,.01,.003: 0.51 0.17 0.05 0.02
+    |p_perp| = 0.03   zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.01   zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.003  zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
+    |p_perp| = 0.001  zeros with |z| <= 0.1: 4;  within 1.0 r^1.5 of +i r: 2, of -i r: 2
