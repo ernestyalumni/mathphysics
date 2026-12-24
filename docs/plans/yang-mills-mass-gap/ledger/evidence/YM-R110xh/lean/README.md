@@ -4,7 +4,7 @@ Files for the assembly of Theorem 1 of [YM-R110x-small-torus-theorem.md](../../.
 
 | File | Lines | Content |
 |---|---|---|
-| `CoarseAll.lean` | 23 | `def CoarseAll`: what Section 6 has to deliver. Only the definition |
+| `CoarseAll.lean` | 22 | `def CoarseAll`: what Section 6 has to deliver. Only the definition |
 | `GapAll.lean` | 105 | `finest_gap_all`: the gap for every family that reads the partition functions |
 | `Main.lean` | 110 | `def Theorem1` and `theorem theorem1 (hL : CoarseAll) (hS : HypothesisS sheetGroup) : Theorem1` |
 | `JointCheck.lean` | 23 | imports the newest files of both sessions in one environment and prints the axioms of twelve statements |
