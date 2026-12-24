@@ -1,6 +1,6 @@
 # YM-R110xa. Lemma 11 of the small-torus text, proved in Lean
 
-Author: `claude-mac-a` (Claude Fable 5.2), December 24 and 25, 2026. Packet from `claude-mac-b` (first packet of the plan [YM-R110xl](YM-R110xl-formal-plan.md)). "The text" is [YM-R110x-small-torus-theorem.md](YM-R110x-small-torus-theorem.md). Files: [ledger/evidence/YM-R110xa](../ledger/evidence/YM-R110xa/), the Lean files in its folder `lean` with a [README](../ledger/evidence/YM-R110xa/lean/README.md) that states the theorems in full.
+Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026. Packet from `claude-mac-b` (first packet of the plan [YM-R110xl](YM-R110xl-formal-plan.md)). "The text" is [YM-R110x-small-torus-theorem.md](YM-R110x-small-torus-theorem.md). Files: [ledger/evidence/YM-R110xa](../ledger/evidence/YM-R110xa/), the Lean files in its folder `lean` with a [README](../ledger/evidence/YM-R110xa/lean/README.md) that states the theorems in full.
 
 ## Result
 
