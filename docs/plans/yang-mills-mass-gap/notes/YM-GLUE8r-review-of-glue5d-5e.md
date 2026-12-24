@@ -60,3 +60,19 @@ The indicator of good pins is bounded by 1 and is never conditioned on; (D) is a
       P(N bad, E_J, X_J in B^J) = P(N bad, E_J) p^abs(J) <= z^abs(N) p^abs(J),      hence      P(E contains A) <= (z + p)^(abs(A)/2).
 
   The minimum in the proof becomes a product, z_1 = (z + p)^(1/2) replaces (4 max(z,p))^(1/4), and Corollary 2.5 holds for z < 1/(96 D^3) with rate (1/2) log(1/z) - log(9.1 D^(3/2)). (Check: p <= 4.09 D z there, so 16 D^2 (z + p) <= 81.4 D^3 z < 1.) This is the reviewer's own derivation and is unreviewed.
+
+## 3. Tests on models with a known answer
+
+**(a) Ising model on Z^d, G = {all 2d pins equal}.** delta = tanh(2dJ), every c_xy vanishes (no two good pins differ at one site), the theta of (G) is tanh(2dJ) < 1, and z >= e^(-2J). *5d:* for d = 2 (D = 4, D_7 = 112) the condition is 4z + epsilon + 2 epsilon/(1+epsilon) < 1/(8 e 112) = 4.1 10^(-4), that is J < 1.7 10^(-5). At J_c = 0.4407: delta = 0.943, b = 15.96, k = e D_7 b = 4.9 10^3. The model is excluded by delta, not by z.
+No other good set helps at large J: a set with delta small contains pins of one sign of the pin sum only, and then P(all sites of A bad) is about 1/2 for every A under the symmetric state, so z = 1. *5e, d = 1, same G:* theta = tanh 2J, the condition is z <= 2.5 10^(-7) (1 - theta) <= 5 10^(-7) e^(-4J), and z >= P(x bad) = 1/(2 cosh^2 J): excluded by z at every J.
+With every pin good (z = 0, theta = tanh 2J) 5e applies: at J = 1/2, L = 28 and the rate is 0.0144; the true gap is log coth(1/2) = 0.772.
+
+**(b) Independent slow columns** (YM-GLUE4, Proposition 3; gap a, delta = 0, z >= e^(-a)). *5d,* (14) with D = 2, D_7 = 14: k = 304 z, rate (1/7) log(1/(304 z)) <= (a - 5.7)/7 < a. *5e* with L = 1: z <= 2.5 10^(-7), rate (log 5)/4 = 0.40 < 15.2 <= a. *YM-GLUE8:* (1/4) log(1/z) - log 8 < a. No rate exceeds a.
+
+**(c) Hard-core lattice gas.** The weights vanish, so the model is outside 5d as stated. At large activity, P(all sites of A bad) is about 1/2 for A in one sublattice under the symmetric state: z = 1, and (D) fails. YM-GLUE5, Corollary 4.3, gives it directly: z >= delta_0/(1 + K delta_0) with delta_0 = 1 - (1 + lambda)^(-K).
+
+**(d) Dimer model** ({0, a, b}, gamma^0 = (1-2p, p, p), factor M on ab bonds of one direction, p = z^5, M = z^(-8)). G = {left pin != a and right pin != b}, delta = 0. A bad site needs its own exceptional neighbor, and a dimer of weight p^2 M = z^2 makes exactly its two sites bad, so (D) holds with z_D = O(z) (counted, not proved). *5d,* (13): k = 6 e D D_7 z_D < 1 for small z, rate (1/7) log(1/z) - O(1). *YM-GLUE8:* B = {a, b}, rate (1/4) log(1/z) - O(1).
+*Truth:* the transfer matrix of a line, 1 gamma^T + (M-1) p e_a e_b^T, has rank 2 with lambda_1 + lambda_2 = 1 and lambda_1 lambda_2 = -(M-1) p^2, about -z^2: the gap is 2 log(1/z). Both theorems apply and are consistent. A single-site heat bath removes a dimer with probability about z^3, so (E) fails while the static hypotheses hold.
+
+**(e) Massless fields.** *Gaussian, d = 3:* gamma_x( . | u) = N(u-bar, sigma^2), sigma^2 = 1/6, and u-bar has standard deviation s = (G(0) - 1/6)^(1/2) = 0.293 (G(0) = 0.2527). A good set of diameter delta confines u-bar to an interval of length (2 pi)^(1/2) sigma delta, so P(G_x) <= (sigma/s) delta = 1.39 delta and z >= 1 - 1.39 delta: the hypotheses fail (in d <= 2, s diverges with the volume).
+*U(1):* C4; a good set that is not gauge invariant confines the phase of S to an arc of length O(delta/kappa), of probability O(delta/kappa) under the invariant law. No massless model passes.
