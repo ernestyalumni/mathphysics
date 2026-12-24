@@ -1,0 +1,29 @@
+Second program for section 3 of YM-GLUE12: written by Gemini 4 Argon from the formulas in prompt.txt, repaired by claude-mac-b.
+Changes (diff of the two files): the sign of the triple product in the 3x3 determinant, and two roundings.
+December 23, 2026. Arguments T V0 gap. The bisection starts from one box, so that in practice one thread works.
+
+original  0.60 0.26  0.01    S1 403055 boxes, depth 27, CERTIFIED    S2     23 boxes, depth  5, "CERTIFIED" (wrong sign: void)
+repaired  0.60 0.26  0.01    S1 403055 boxes, depth 27, CERTIFIED    S2    295 boxes, depth 14, CERTIFIED        11 s
+repaired  0.62 0.257 0.001   S1 1774129 boxes, depth 30, CERTIFIED   S2   9095 boxes, depth 23, CERTIFIED        48 s
+repaired  0.63 0.257 0.001   S1 2119477 boxes, depth 30, CERTIFIED   S2    101 boxes, depth 36, NOT CERTIFIED    57 s
+
+Floating samples (200000 points per statement): largest eigenvalue of statement 1, smallest eigenvalue of J in statement 2
+0.60 0.26   0.01     .251144    .005574
+0.62 0.257  0.001    .251170    .000720
+0.63 0.257  0.001    .251189   -.002713
+0.62 0.2513 0.0001   .251170    .001769
+0.625 0.2513 0.0001  .251175    .000062
+0.63 0.2513 0.0001   .251189   -.001639
+
+links.py (Lemma 1, written from the table)
+one S link per plaquette True | lines straight True | two S links at each site True | four translates partition the links True | no color repeats in a plaquette True
+
+ceiling.py (transverse linear functions, |a_i| = f 5T, 8 batches of 100000 samples; smallest over f = .5 .65 .8 .9 1)
+T       fields parallel      third field opposite
+0.60    .9253 +- .0004       .8690 +- .0007
+0.68    .9146 +- .0006       .8512 +- .0004
+0.70    .9119 +- .0006       .8451 +- .0006
+0.72    .9100 +- .0007       .8416 +- .0006
+0.74                         .8377 +- .0008
+0.76                         .8321 +- .0007
+0.78                         .8282 +- .0005

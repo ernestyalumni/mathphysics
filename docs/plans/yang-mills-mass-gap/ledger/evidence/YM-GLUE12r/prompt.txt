@@ -1,0 +1,30 @@
+Write one self-contained Rust program (std only, no crates, below 250 lines) that proves two finite statements with outward-rounded interval arithmetic and adaptive bisection. Another program exists; yours is an independent check, so work only from the formulas below, and say so if you think a formula is inconsistent.
+
+Command line: prog T V0 GAP, for example 0.60 0.26 0.01. Parse decimals outward (one ulp each side). Use f64 with next_down/next_up after every operation; never trust a libm function for a bound except sqrt with one ulp widening.
+
+Definitions (I_n = modified Bessel functions).
+ F(x) = I_2(x)/(x I_1(x)), F(0) = 1/4, decreasing for x >= 0. For a negative argument use F(0).
+ R(x) = x F(x), increasing.
+ R_n(x) = I_{n+1}(x)/I_1(x), increasing in x, R_0 = 1.
+ phi(x) = 2x/(1 + sqrt(1 - 4x)), increasing.
+ Evaluate by series: I_{n+1}(x)/I_1(x) = (x/2)^n A_n(x^2)/((n+1)! A_0(x^2)), A_n(w) = sum_{j>=0} w^j (n+1)!/(4^j j! (n+1+j)!), and F(x) = A_1(x^2)/(4 A_0(x^2)). Give a rigorous remainder. All arguments are below 3.8.
+ k = 1 - (1 - GAP)/6.
+
+STATEMENT 1 (covariance). For all a1, a2 in [0, 5T], rho in [0, T], c in [-1, 1]: with s = rho c, w = rho^2 and
+ K(s,w) = sum over n, j >= 0 and 0 <= l <= n/2 of R_n(a1) R_n(a2) (-1)^l (n+1) binom(n-l,l) / (4^{j+l} j! (n+1+j)!) * s^{n-2l} w^{j+l},
+ L = log K, the largest eigenvalue of the matrix L_ss y y^T + 2 L_sw (y h^T + h y^T) + 4 L_ww h h^T + 2 L_w I is at most V0, where h = rho e1, y = c e1 + sqrt(1-c^2) e2 in R^4. (Subscripts are partial derivatives in s and w.) Keep the terms with n + 2j <= 16; the rest contributes at most 2e-7 in absolute value to K and to each of its first and second partial derivatives. By symmetry assume a1 <= a2.
+
+STATEMENT 2 (quadratic form). For all fields al_0, al_1, al_2 in [0, 5T] there is a real d (your choice, it may depend on the box) such that the following holds. Put
+ f_i = F(al_i - T), U_i = phi(T^2 f_i V0), z_i = T sqrt(f_i/(1 - U_i)), r = max over pairs of sqrt(phi(T^2 f_i f_j)), H = 2 - k - 2r,
+ e_l = al_l * max(F(al_l - T) - F(al_l), F(al_l) - F(al_l + T)),
+ g(i,j;l) = z_i * al_l * f_l * sqrt( F(al_j - R(al_l) T) / (1 - 2 T e_l) ),
+ c_ij = min(g(i,j;l), g(j,i;l)), l the third index.
+ The numbers H, H + 1 + 2r - 2d and kH - 2d + d^2 are positive and the symmetric matrix J with
+ J_ii = H(1-k) - d^2 - (H + 1 + 2r - 2d) U_i - (1-r) * sum_{j != i} c_ij^2,  J_ij = -(kH - 2d + d^2) c_ij
+ is positive definite. (Upper bounds of f, U, z, r, c may be used in place of the values.) A good choice is d = (t+q)/(1+q) with t = (U_0+U_1+U_2)/3, q = (2/3)(c_01+c_02+c_12). By symmetry assume al_0 <= al_1 <= al_2.
+
+Also check, for the exclusion of a spurious root, that phi(T^2 * 0.25 * max(0.25, V0)) < exp(-4T) with a safe margin, and that 6T < 4.
+
+Bisect until every box passes; report failure with the offending box when a depth limit (about 45 for statement 1, 36 for statement 2) is reached. Interval evaluation of K and its derivatives over a box loses accuracy through dependency; if you use a sharper form (mean value form, monotonicity in a parameter), justify it in a comment. Use at most 4 threads (std::thread). A typical run needs some 10^6 to 10^7 boxes and must finish within about three minutes, so avoid allocation in the inner loop. Print: number of boxes for each statement, the largest depth, CERTIFIED or NOT CERTIFIED for each, and the run time. The program must also accept a fourth argument "float" that instead samples 200000 random points per statement in plain f64 and prints the largest eigenvalue found and the smallest eigenvalue of J found, as a sanity check.
+
+Answer with the program in one code block, then at most 150 words on anything suspicious in the formulas.
