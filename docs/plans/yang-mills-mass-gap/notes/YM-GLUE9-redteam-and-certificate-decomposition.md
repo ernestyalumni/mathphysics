@@ -61,7 +61,12 @@ Consider any certificate of the form
     w_n = 1,      w_{j-1}(l) = 1{l is not updated at stage j} w_j(l) + sum over the blocks W of stage j that read l of sup_z C_j(W, l, z),
 
 with C_j the w_j-weighted transport cost of the output of W under a change of the pin l at pins z, and the requirement max_l w_0(l) < 1 (the backward recursion of YM-GLUE7c). Model D of YM-GLUE4, section 5, with K = infinity, D >= 2 and cube blocks of side n: at the pins of its Proposition 5 (ii) a change of the pin l = (y,1) flips the n^D spins of one slice of the block with probability one.
-A link that is not updated again has weight at least 1, so sup_z C_j >= n^D in the last round and max_l w_0(l) >= n^D >= 4 for T = 1; for T > 1 the same supremum recurs in every round (sketch). The model has R_T <= C x^{qT} and a volume-uniform gap (Proposition 5 (i)). So no certificate of this form, with weights that do not depend on the configuration, certifies model D. What it loses is exactly what R_T keeps: bad pins are redrawn.
+Take a schedule in which the cubes of each step tile a time slab, with their bottom slices in one layer, and every site lies in one cube per round.
+
+**Proposition 3.0.** For every T >= 1 this recursion gives max_l w_0(l) >= n^D - (n-2)^D >= 4. *Proof.* Call a site of the bottom slice of a cube a face site if a spatial neighbor lies in the base of another cube. Claim: just after any update of its cube, a face site f has weight at least 1. In the last round this is w_n = 1, since weights do not decrease backward while a link is not updated. In an earlier round, f is read exactly once before its cube is updated again, by the neighboring cube W' across that face, and f is for W' a pin of the type (y,1).
+The supremum over the pins of W' includes the pins of Proposition 5 (ii), so the cost is at least the sum of the weights of the bottom slice of W' just after that update, which contains face sites of weight at least 1 by induction. Now let W be a cube of the first step and l a pin of type (y,1): w_0(l) is at least the sum of the weights of the bottom slice of W after step 1, at least the number n^D - (n-2)^D of its face sites. For T = 1 it is at least n^D. QED
+
+The model has R_T <= C x^{qT} and a volume-uniform gap (Proposition 5 (i)). So no certificate of this form, with weights that do not depend on the configuration, certifies model D. What it loses is exactly what R_T keeps: bad pins are redrawn.
 For the native single-link blocks YM-GLUE5c (3d15fd80a) excludes every threshold good set, and YM-K31A2 gives the floor c_0 = e^{-12 beta} = 3.5e-13, which is too small for a count over a cone.
 
 ### 3.2 A factorization: good-pin transport, a one-round drift, and arithmetic
@@ -79,10 +84,10 @@ The dimer model of YM-GLUE8 (weight z^2, removal probability z^3 per update) has
 
 *Not done.* No phi is proposed for SU(2) at 11949/5000. The constants are those of Theorem 2 and are crude: a/(1-kappa) must be far below 1/(m q w). Whether a drift with kappa < 1 holds for an energy density phi on thick blocks is the open point; it is an inequality between expectations at one block scale, which is the kind of statement that item (b) of section 2 requires.
 
-*Labels.* Sections 1 and 2: review by one reader of another model family. 3.1: sketch for T > 1. Proposition 3.1: **conjectured** (paper, unreviewed), a corollary of YM-GLUE4, Theorem 2, which is itself conjectured.
+*Labels.* Sections 1 and 2: review by one reader of another model family. Proposition 3.0: **conjectured** (paper, unreviewed); it concerns the form of the recursion as stated on the tracker, for aligned cube tilings, and YM-GLUE7c itself was not read. Proposition 3.1: **conjectured** (paper, unreviewed), a corollary of YM-GLUE4, Theorem 2, which is itself conjectured.
 
 ## Resume here
 
-1. 3.1: write the chain of blocks for T > 1 in model D, or restrict the statement to T = 1.
-2. 3.2: look for phi. Candidates: the plaquette energy summed over a cell, with the bound E( energy in W | pins ) <= (least energy of an extension of the pins) + c |W|/beta; the open step is to bound the least energy by kappa times the energy of the pins.
+1. 3.1: done for aligned cube tilings (Proposition 3.0). Open: overlapping blocks, and the costs of YM-GLUE7c as actually defined there (read 67186d28b).
+2. 3.2: look for phi. Advice of the acting PI (tracker item 13, comment 2926, a sketch): the plain action is not a useful phi, because the thermal action of order (block volume)/beta hides a coherent field at the block scale, and at beta = 2.3898 the largest plaquette action is only about 5.4 times its mean; the classical bound on minimizers is YM-R552rare, Proposition 3.2 (conjectured). **First decide whether any energy smeared at the block scale can satisfy the drift together with (G) on its good set; constants later.**
 3. Not examined: YM-GLUE7c (67186d28b) and YM-GLUE7t (c29c5d948) themselves; 3.1 uses only the form of the recursion as stated on the tracker.
