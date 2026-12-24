@@ -155,10 +155,11 @@ the first term is at most C' N(f) sup|g| e^{-kt} for rt < d(A,A'), and by (a) f_
 - The law of the held links after one step was not examined. It has long tails that decay exponentially in mean only. Steps three and four of the first factor two need another kind of update, for example updates of a coarse link with the fine links integrated out.
 - Decimation is the simplest coarse variable, not necessarily the best. The mean half trace of the coarse plaquette is already .22 at 2.3898 for spacing two and .008 for spacing four, so coarse links fluctuate strongly.
 - The probability of bad coarse fields was not estimated.
+- The random streams depend on the number of threads, and the headers of the outputs do not print it. By the review, run 8 at 1.8 was made with one thread. Repeat a run with the same number to get the same digits.
 - The L^1 Poincare inequality on the sphere is quoted from memory.
 
 ## Questions
 
-1. Does (L1) hold at 2.3898 for typical coarse fields and cubes of side at most 6? If not, the first step has no finite criterion within reach.
+1. Does (L1) hold at 2.3898 for typical coarse fields and cubes of side at most 6? If not, the first step has no finite criterion within reach. **Answered: no** (YM-GLUE18).
 2. Do chessboard estimates give (L2) with a z that can be computed?
 3. How does the law of the held links after two steps differ from a Wilson action, and what replaces the layers in the second step?

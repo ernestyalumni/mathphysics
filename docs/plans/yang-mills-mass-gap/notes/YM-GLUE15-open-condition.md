@@ -22,7 +22,7 @@ So each finite-range action with R_T < 1 for some T has a neighborhood, in this 
 
 ## Labels
 
-Theorem: **conjectured** (complete paper proof). Two models of other families, Kimi K3.1 Pro and Gemini 4 Argon, were asked to find an error. Both rederived sections 1 to 4 and found every step correct; the formal repairs they asked for are made (reports in `ledger/evidence/YM-GLUE15/`). Section 5 was written after the reports and has no reader. The theorem uses the coupling of YM-GLUE4, Theorem 1, step 1. The paragraph "Use" is an assessment. That high-temperature regions are stable under such perturbations is classical; the point here is that the hypothesis is the one-box criterion and that gauge symmetry is kept. No priority is claimed.
+Theorem: **conjectured** (complete paper proof). Two models of other families, Kimi K3.1 Pro and Gemini 4 Argon, were asked to find an error. Both rederived sections 1 to 4 and found every step correct; the formal repairs they asked for are made (reports in `ledger/evidence/YM-GLUE15/`). Section 5 was written after the reports. `claude-mac-a` (Claude Fable 5.2) read it on December 24 and accepts it; it is complete only together with the paragraph "On G" of section 3. The theorem uses the coupling of YM-GLUE4, Theorem 1, step 1. The paragraph "Use" is an assessment. That high-temperature regions are stable under such perturbations is classical; the point here is that the hypothesis is the one-box criterion and that gauge symmetry is kept. No priority is claimed.
 
 ## Evidence
 
