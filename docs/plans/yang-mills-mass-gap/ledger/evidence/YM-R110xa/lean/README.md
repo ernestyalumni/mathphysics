@@ -12,7 +12,11 @@ order (each file imports the earlier ones):
 | `AltFree.lean` | 430 | `point_bound` (near or far), `free_line`, `free_sum` |
 | `Alternating.lean` | 113 | `far_small`, **`alternating_core`** |
 | `LogDet.lean` | 560 | `det_differentiableAt`, `det_norm_le`, `lip_of_bound`, `det_one_add_sub_one_le`, `wc`, `wc_near`, `near_log`, `far_log`, `H_of_K`, **`alternating_K`** |
-| `AltCheck.lean` | 5 | `#print axioms` of the three main theorems: `propext`, `Classical.choice`, `Quot.sound` |
+| `SymDefs.lean` | 405 | `det_ge_of_psd`; the planes `Pl`, `sum_Pl`; `vc`, `vc'`, `dc`, `dc'`, `curl_identity`; `E`, `series_strip`, `series_diff` |
+| `Symbol.lean` | 718 | `Symbol`, `Symbol.Admissible`, `Rc`, `Rc'`, `Mc`, `Kc`; `Kc_per`, `Kc_strip`, `Kc_near`, `Kc_real_det` (K0 to K3); **`symbol_alternating`** |
+| `SymbolReal.lean` | 186 | `wR`, `vR`, `dR`, `RR`, `MR`, `KR` at real points; `KR_eq`, `Kc_decomp`, `KR_facts`; **`symbol_alternating_real`** |
+| `SymbolExample.lean` | 79 | `trivialSymbol_admissible`: the hypotheses can be met |
+| `AltCheck.lean` | 7 | `#print axioms` of the main theorems: `propext`, `Classical.choice`, `Quot.sound` |
 
 No `sorry`, no axiom added, no `native_decide`.  Every file starts with
 `set_option maxHeartbeats` (400000 or 1000000), so nothing can run without a limit even when the
@@ -44,6 +48,30 @@ for all `l ≥ l0`
         (-1)^k * (log (det K(…)(k π/(3l))).re - 2 log (wr …))) ≤ 0.004.
 
 `l0` depends only on the constants: the quantifier over `r`, resp. `K`, is inside.
+
+`symbol_alternating_real {σ lam C} (0 < σ) (0 < lam ≤ 1) (0 ≤ C)`: there is `l0` such that for
+every finite nonempty type `S` of channels and every `Y : Symbol S` (coefficients `Y.c s P k : ℝ`,
+target planes `Y.q s P k : Pl`, frequencies `Y.n s P k : Fin 4 → ℤ`) with
+
+- (B) for all `s`, `P`: `∑_k |c s P k| exp(σ ∑_i |n s P k i|)` is summable with sum at most `C`;
+- (N) for all `s`, `Q`, `Q'`: `(if Q = Q' then lam else 0) + ∑_P R0 s P Q * R0 s P Q' = if Q = Q' then 1 else 0`,
+  `R0 s P Q = ∑'_k if q s P k = Q then c s P k else 0`:
+
+for all `l ≥ l0`
+
+    -(1/2) * gridSum l (fun k2 m3 m4 => ∑ k ∈ range (6l),
+        (-1)^k * (log (det (Y.KR lam p)).re - 2 log (wR p))) ≤ 0.004,
+    p = ![k π/(3l), π k2/(3l), π m3/l, π m4/l].
+
+Here, for real `p : Fin 4 → ℝ`: `wR p = ∑_i (2 - 2 cos p_i)`, `vR p j = exp(i p_j) - 1`,
+`dR p P j = [j = P.2] v_{P.1} - [j = P.1] v_{P.2}` (`P = (P.1, P.2)`, `P.1 < P.2`),
+`RR s p P Q = ∑'_k if q s P k = Q then c s P k * exp(i ∑_i n_i p_i) else 0`,
+`MR lam p = lam • 1 + |S|⁻¹ • ∑_s (RR s p)ᴴ * RR s p`,
+`KR lam p = (dR p)ᴴ * MR lam p * dR p + vecMulVec (vR p) (star (vR p))`.
+
+`Symbol.KR_facts (0 ≤ lam ≤ 1) p`: `KR lam p - (lam * wR p) • 1` is positive semidefinite,
+`KR lam p` is Hermitian, `det (KR lam p)` has imaginary part `0` and real part at least
+`(lam * wR p)^4`.  No hypothesis on the symbol is needed for these.
 
 ## Notes on the library (Mathlib of December 2026), for whoever continues
 
