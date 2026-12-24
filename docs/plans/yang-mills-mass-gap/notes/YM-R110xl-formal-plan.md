@@ -4,7 +4,7 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026. "The text" is [YM-R
 
 ## Result
 
-1. **All steps of the text can be written in Lean with what is at hand.** Each paper proof is one file, or a few, with a statement that does not depend on the others (table below). State on December 24, 2026, 19:55 UTC: what is left are the estimates on the coarsest lattice (Section 6 of the text; Lemma 11 is done except for one step) and the existence of the histories (big build). Everything between these two and the gap is compiled: `finest_gap` in `BoxGap.lean`. Two steps became easier today: Lemma 6 is already a theorem of the November source for every compact gauge group, and Lemma 11 has an elementary proof (Section 1), without zeros of analytic functions.
+1. **All steps of the text can be written in Lean with what is at hand.** Each paper proof is one file, or a few, with a statement that does not depend on the others (table below). State on December 24, 2026, 19:51 UTC: what is left are the estimates on the coarsest lattice (Section 6 of the text; Lemma 11 is done except for one step) and the existence of the histories (big build). Everything between these two and the gap is compiled: `finest_gap` in `BoxGap.lean`. Two steps became easier today: Lemma 6 is already a theorem of the November source for every compact gauge group, and Lemma 11 has an elementary proof (Section 1), without zeros of analytic functions.
 2. **One-sided bounds are enough.** Lemma 5 needs only upper bounds for $k$ and $r$: $k\le.004$ and $r\le\frac1{1000}$ give $\kappa^{(e)}\le.00804$, $\frac{12}5\kappa^{(e)}\le.0193$, and the gap $1.3/\ell$ of Theorem 1 as before ($-\frac13\log.0193=1.315\dots$). The Lean files use slightly larger numbers, to leave room for the errors of Laplace's method: $k\le.0041$ gives $\kappa^{(e)}\le.0084$ and $\frac{12}5\cdot.0084=.02016\le e^{-3.9}$, again the gap $1.3/\ell$. So Section 6 has to give an upper bound for $Z_0(h_B)$, a lower bound for $Z_0(h_D)$ and a crude upper bound for $Z_0(h_b)$. The lower bound (c) for $h_B$ follows on the finest lattice from $Z_a(D)\le Z_a(B)^2$.
 
 ## Labels
@@ -51,7 +51,15 @@ The sum over the four-dimensional lattice converges. All constants depend only o
 ## Not done / not checked
 
 - The text still contains the old proof of Lemma 11.
-- `Laplace.lean` is not started; it is the largest piece that is left.
+- `Laplace.lean` is the largest piece that is left. Only its first independent file is compiled: `Gauss.lean` (Gaussian integrals: shift, tail, value through the determinant). The rest of this item is a design, not a proof.
+  - *Bounds that the source already has* (read, not used yet): `PathData.volume_price`, `PathData.base_nonneg`, `PathData.whole`, `volumeE` in `YM/Vac/Caps.lean`; `PathData.under` in `YM/Vac/Shelter.lean`; `channels_pull`, `additive_pull` in `YM/ProjectorNext/PROJECTOR_EQUIVARIANCE/Trails.lean`. The lemma `chop` in `YM/OPE/Compatible/Soup/Price.lean` bounds the action from below by $\tau\beta d^2$ minus a small term as soon as one plaquette has chord at least $d$, but only for fields of its class `Toss`. Its proof with `volume_price` in place of `price_loop` should give the same for every field, with the number of sites in the small term (not compiled).
+  - *Step 1.* Gauge invariance of the density on the coarsest lattice, by induction over the block steps; then `cover_integral` applies.
+  - *Step 2.* Fields with a large plaquette: exponentially small by the bound above.
+  - *Step 3.* No gauge fixing: average over the gauge group and the flips of the links around each flat field (Fubini and invariance of Haar measure).
+  - *Step 4.* Upper bound for the box B, with `NearFlat.lean`; lower bound for the box D, which needs no `NearFlat`.
+  - *Step 5.* Main terms by `Gauss.lean` and `LogDet.lean`; the constants of the chart cancel, because the two sectors have the same number of links and of sites.
+  - *Step 6.* Expansion of the action around the flat fields with errors that vanish as the coupling $b\to\infty$, since the period is at most a power of $\log b$.
+  - *Step 7.* The fields `b_le` and `error` of `Coarse`: `NearFlat.lean` excludes small fields in class b, and a crude lower bound for D is enough.
 - No second person has read the Lean statements of the files compiled today. The definitions (`Box.lean`, `Abox` in `Transfer.lean`, `Coarse` in `Ratios.lean`) are what a reader has to compare with the text.
 
 ## Questions
