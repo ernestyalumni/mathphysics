@@ -143,7 +143,8 @@ fn jacobi(n: usize, a: i64, b: i64, x: I) -> I {
 
 type V2 = [I; 2];
 fn norm2(v: &V2) -> I {
-    v[0].sqr() + v[1].sqr()
+    let s = v[0].sqr() + v[1].sqr();
+    I { lo: s.lo.max(0.0), hi: s.hi } // a sum of squares
 }
 
 /// Angular moments of w(X) = e^{b.X} / F(|d|^2 + beta^2 + 2 beta d.X) at every radial node.
