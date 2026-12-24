@@ -1,0 +1,1 @@
+O(4) d 2 beta 2.4 L 192 sweeps 2000 histories 16 vectors 2 seed 40: xi 29.447 +- 3.695 | A at T = 1, T/8, T/4, T/2, T: 1.0950 1.5249 2.1513 2.7605 3.8741 | slope k -0.00048 quenched -0.00028 +- 0.00022 | k xi^2 = -0.239 | histories expanding 8

@@ -1,0 +1,4 @@
+O(4) d 2 beta 2.2 L 144 sweeps 1200 histories 16 vectors 2 seed 36: xi 4.673 +- 5.453 | A at T = 1, T/8, T/4, T/2, T: 1.0644 8.7925 12.9302 34.0514 44.1659 | slope k 0.00007 quenched -0.00051 +- 0.00025 | k xi^2 = -0.011 | histories expanding 8
+O(4) d 2 beta 2.2 L 144 sweeps 1200 histories 16 vectors 2 seed 37: xi 9.810 +- 9.031 | A at T = 1, T/8, T/4, T/2, T: 0.8787 0.9056 0.9653 0.8736 1.3831 | slope k -0.00016 quenched 0.00057 +- 0.00033 | k xi^2 = 0.055 | histories expanding 4
+O(4) d 2 beta 2.2 L 144 sweeps 1200 histories 16 vectors 2 seed 38: xi 12.473 +- 3.127 | A at T = 1, T/8, T/4, T/2, T: 1.0334 2.2533 1.8633 1.4967 1.2505 | slope k -0.00010 quenched 0.00022 +- 0.00036 | k xi^2 = 0.034 | histories expanding 5
+O(4) d 2 beta 2 L 96 sweeps 600 histories 64 vectors 2 seed 39: xi 8.554 +- 0.772 | A at T = 1, T/8, T/4, T/2, T: 1.0395 1.4977 1.1789 0.7420 0.2585 | slope k 0.00345 quenched 0.00408 +- 0.00032 | k xi^2 = 0.298 | histories expanding 2
