@@ -71,3 +71,15 @@ Written after the first test of the program and before any run of the table.
 1. *Check 2 was stated wrongly.* The half-steps act one after the other, so for one starting link the vector sum of d is not conserved: a link that is updated first loses its difference at once. What is conserved is the average over the starting links of one direction (YM-GLUE4, Proposition 4). The check now averages over the two parities of the starting site and compares with the unit matrix in the directions.
    For the same reason A(T), which is an average over starting links, is at least one for the Maxwell field, and it is the right quantity for the rule.
 2. *Check 1.* The table is interpolated with four points in both variables, and the integral over the direction uses a Gauss rule.
+
+## Second registration: where does the sign change, and does the growth scale?
+
+Written after runs 1 to 5 and before the runs below. Result of the first part by the rule: contracting at beta = 1.0; expanding at 2.2 and at 2.3898 (L = 8 and 12); undecided at 2.5 (L = 8). Prediction 1 failed.
+
+**Runs.** (6) L = 8, T = 100, beta = 1.2, 1.4, 1.6, 1.8, 2.0; then two more values at spacing .05 around the sign change, at L = 8 and 12. (7) beta = 2.5 at L = 12 and 16, T = 160. (8) beta = 2.3 at L = 12, T = 100. At least 16 tangent fields each.
+
+**Quantities.** k as before; and the quenched slope, the mean over histories of the slope of log n1(T), which is less sensitive to rare large values. The growth rate is written lambda = -k (quenched).
+
+**Rule.** The sign change lies between the largest beta that is contracting and the smallest that is expanding, both by three standard errors of the quenched slope. "Scales" if lambda/(a^2 sigma), sigma the string tension, agrees within 40 percent between beta = 2.3, 2.3898 and 2.5, each at the largest L.
+
+**Predictions.** Sign change between 1.4 and 1.9. lambda/(a^2 sigma) between .4 and 1.0 at the three couplings, so the growth is an effect at the confinement scale and not a lattice artifact. Confidence 65 percent.

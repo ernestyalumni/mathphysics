@@ -36,7 +36,7 @@ fn column(k: f64, ns: usize) -> Vec<[f64; 3]> {
     (0..=ns).map(|j| { let s = 1.0-2.0*j as f64/ns as f64; let p = s.acos(); let x = p/h-0.5; let i = (x.max(1.0) as usize).min(n-3); let f = x-i as f64; // cubic interpolation of g at the four nodes i-1..i+2
         let l = [-f*(f-1.0)*(f-2.0)/6.0, (f+1.0)*(f-1.0)*(f-2.0)/2.0, -(f+1.0)*f*(f-2.0)/2.0, (f+1.0)*f*(f-1.0)/6.0]; let gv: f64 = (0..4).map(|m| l[m]*g[i+m-1]).sum();
         let dl = [-(3.0*f*f-6.0*f+2.0)/6.0, (3.0*f*f-4.0*f-1.0)/2.0, -(3.0*f*f-2.0*f-2.0)/2.0, (3.0*f*f-1.0)/6.0]; let gp: f64 = (0..4).map(|m| dl[m]*g[i+m-1]).sum::<f64>()/h;
-        let dg = if j < 3 { (1.0-(3.0+k*s)*gv)/(5.0*s) } else if j+3 > ns { ((3.0+k*s)*gv-1.0)/(-5.0*s) } else { -gp/p.sin() };
+        let dg = if j == 0 { (1.0-(3.0+k*s)*gv)/(5.0*s) } else if j == ns { ((3.0+k*s)*gv-1.0)/(-5.0*s) } else { -gp/p.sin() };
         let b = if j == 0 { (1.0-a)/3.0 } else if j == ns { (1.0+a)/3.0 } else { let y = p/h; let m = (y as usize).min(n-1); let fr = y-m as f64; let int = if s > a { -(left[m]+(left[m+1]-left[m])*fr) } else { right[m]+(right[m+1]-right[m])*fr }; int/(p.sin().powi(3)*(k*(s-1.0)).exp()) };
         [gv, dg, b] }).collect()
 }
@@ -102,7 +102,9 @@ fn run(beta: f64, l: usize, kind: String, tmax: usize, hist: usize, nv: usize, s
     println!("beta {beta} L {l} start {kind} sweeps {tmax} histories {n} vectors {nv} seed {seed}"); println!("   T        A(T)     error    mean l2   plaquette   largest history");
     for t in 0..=tmax { if t <= 4 || t == 8 || t%(tmax/16).max(1) == 0 { println!("{t:4} {:11.5} {:9.5} {:10.6} {:10.6} {:12.5}", a[t], sd(boots.iter().map(|x| x[t]).collect()), b[t], p[t], all.iter().map(|h| h.0[t][0]).fold(0.0, f64::max)); } }
     for (i, m) in marks.iter().enumerate() { println!("T {m}: sum of |d| after reweighted gauge steps {:.5}", all.iter().map(|h| h.1[i]).sum::<f64>()/n as f64); }
-    println!("slope k (T >= {half}) = {:.5} +- {:.5}   quenched (mean of logs) {:.5}", slope(&a, half), sd(boots.iter().map(|x| slope(x, half)).collect()), all.iter().map(|h| slope(&h.0.iter().map(|x| x[0]).collect::<Vec<_>>(), half)).sum::<f64>()/n as f64);
+    // a difference at a link that is updated before it is read is erased at once; such histories have no slope
+    let ql: Vec<f64> = all.iter().filter(|h| h.0[tmax][0] > 0.0).map(|h| slope(&h.0.iter().map(|x| x[0]).collect::<Vec<_>>(), half)).collect(); let nq = ql.len(); let qm = ql.iter().sum::<f64>()/nq as f64;
+    println!("slope k (T >= {half}) = {:.5} +- {:.5}   quenched (mean of the slopes of single histories) {qm:.5} +- {:.5}", slope(&a, half), sd(boots.iter().map(|x| slope(x, half)).collect()), sd(ql.clone())/(nq as f64).sqrt());
 }
 fn check() {
     // 1. velocity against covariances, by quadrature over s and the direction (n1 = cos of the angle to k2)

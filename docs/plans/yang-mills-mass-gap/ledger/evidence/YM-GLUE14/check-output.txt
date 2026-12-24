@@ -1,4 +1,4 @@
-1. velocity: largest relative errors for <u,k2>, s<u,k2>, s, s^2: 1.8e-5 2.1e-5 1.2e-7 1.8e-7
+1. velocity: largest relative errors for <u,k2>, s<u,k2>, s, s^2: 6.0e-8 9.5e-8 1.2e-7 1.8e-7
 2. Maxwell: vector sums averaged over the parity of the starting link, largest deviation from the unit matrix 9.1e-4; mean sum of |d| 1.7549 (at least 1)
 3. beta 2.3898: mean plaquette 0.62711
 3. beta 1: mean plaquette 0.24302
