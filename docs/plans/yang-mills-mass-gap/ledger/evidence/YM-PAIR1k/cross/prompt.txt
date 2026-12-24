@@ -1,0 +1,14 @@
+Independent check requested. Please derive everything yourself; do not assume that the claim is true.
+
+Setting. X and Y are random unit vectors in R^4 with joint density, with respect to the product of uniform measures on S^3 x S^3, proportional to exp(b.X + d.Y + beta X.Y), beta = 11949/5000 = 2.3898, b and d fixed vectors in R^4. The maximal correlation rho(b,d) is the supremum of the correlation of f(X) and g(Y) over square-integrable f, g; equivalently the second singular value of the integral operator with kernel p(x,y)/sqrt(p1(x) p2(y)), p1 and p2 the marginal densities.
+
+Claim under test. rho(b,d) <= a := I_2(beta)/I_1(beta) = 0.49208646... for all b, d, with equality only at b = d = 0.
+
+Task 1. Write a self-contained Python 3 program (numpy and scipy only, below 120 lines) that computes rho(b,d) to about 1e-8 by a method of your own choice, for b = (r,0,0,0), d = (u,v,0,0). Do not discretize the unit disk with a polar tensor grid and do not use harmonic polynomials on the disk with a 45-degree polynomial quadrature argument; those methods were used already. Any other route is fine, for example a basis of products of Gegenbauer or Chebyshev functions, a different parametrization of S^3, or a Nystrom method on S^3 itself. Handle the rotations that fix the plane of b and d correctly: the second singular value can lie in the invariant sector or in the first non-invariant sector, and you must take the larger. The program must read triples "r u v" from standard input, one per line, and print "r u v rho" with 12 digits. It must run in at most a few seconds per triple.
+
+Task 2. Red team the following chain of reasoning in at most 300 words; say for each item whether it is correct and, if not, give the error.
+(i) log rho(b,d) + (|b|^2 + |d|^2)/8 is convex in (b,d) in R^8. Proof: rho is the operator norm of the exterior square of S = M_L K M_R, K(x,y) = exp(beta x.y), L = exp((b.x - F(d + beta x))/2), R = exp((d.y - F(b + beta y))/2), F(h) = log E exp(h.U), U uniform on S^3; the Hessian of F lies between 0 and 1/4; interpolate the logarithms of the multipliers affinely in a complex parameter and use the three-lines theorem.
+(ii) If rho <= U_c at the eight corners of a cube of side h in the three coordinates (r,u,v), then rho <= max U_c exp(3 h^2/32) in the cube.
+(iii) If e^{s y} is convex in y, weights q_i >= 0 sum to one, y_i in [0,1], then exp(M sum q_i y_i) <= 1 + (e^M - 1) sum q_i y_i.
+
+Answer with Task 2 first, then the program in one code block.

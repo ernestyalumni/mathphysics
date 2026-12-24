@@ -1,0 +1,14 @@
+sign change of the coefficient at beta = 6.133404235219649
+beta 2.3898 a 0.492086460156 rho(0)-a 2.2e-16  formula -0.009841  program -0.009841
+beta 4.0000 a 0.658047267359 rho(0)-a 0.0e+00  formula -0.002251  program -0.002252
+beta 5.0000 a 0.719340581364 rho(0)-a 3.3e-16  formula -0.000699  program -0.000699
+beta 6.0000 a 0.762726075749 rho(0)-a 7.8e-16  formula -0.000051  program -0.000051
+beta 6.1334 a 0.767549318099 rho(0)-a 4.4e-16  formula -0.000000  program -0.000000
+beta 6.3000 a 0.773310957933 rho(0)-a -2.2e-16  formula +0.000055  program +0.000055
+beta 7.0000 a 0.794745138968 rho(0)-a -1.1e-16  formula +0.000213  program +0.000213
+beta 8.0000 a 0.819249410356 rho(0)-a 1.1e-16  formula +0.000311  program +0.000311
+beta 12.0000 a 0.877849128569 rho(0)-a 7.8e-16  formula +0.000292  program +0.000292
+beta 8.0 |b|=|d|= 4.0 antiparallel rho 0.821002055  zero field 0.819249410
+beta 8.0 |b|=|d|= 4.0 antiparallel rho 0.821002055  zero field 0.819249410
+beta 12.0 |b|=|d|= 6.0 antiparallel rho 0.883716881  zero field 0.877849129
+beta 12.0 |b|=|d|= 6.0 antiparallel rho 0.883716881  zero field 0.877849129
