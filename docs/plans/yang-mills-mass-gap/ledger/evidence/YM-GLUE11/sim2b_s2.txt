@@ -1,0 +1,9 @@
+Simulation 2b, empty mask, s = 2: box of 8^4 sites, pinned layer at distance 3 from the source cell, beta = 2.3898
+  4 chains per separator input, 20200 + 200000 iterations each
+  plaquettes inside the source cell: 24; with an anchor on its outer layer: 24
+  phi_1 (all plaquettes of the cell): mean T 15.2071 +- 0.0022, mean F 14.8879 +- 0.0019, variances 2.8078, 3.0787, tau_int 0.6, 0.6
+      q_lb = 0.008655 +- 0.000174   (q_lb - 3 sigma = +0.008133; threshold 1/79 = 0.012658)
+  phi_2 (outer layer of the cell): mean T 15.2071 +- 0.0022, mean F 14.8879 +- 0.0019, variances 2.8078, 3.0787, tau_int 0.6, 0.6
+      q_lb = 0.008655 +- 0.000174   (q_lb - 3 sigma = +0.008133; threshold 1/79 = 0.012658)
+  larger of the two: q_lb = 0.008655 +- 0.000174
+  wall time 308 s

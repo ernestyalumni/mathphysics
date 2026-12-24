@@ -5,7 +5,7 @@
 //!   pilot <mode args>              timing only: seconds per iteration, no observable printed
 //!   cross box <s> <side> <iters>   simulation 1, box form; side = source | separator
 //!   cross per <h> <side> <iters>   simulation 1, periodic form with lateral period 8
-//!   cost <s> <iters> <chains>      simulation 2
+//!   cost <s> <iters> <chains> [d]  simulation 2 (d = s, the default) and 2b (d = s + 1)
 //!   wall <T|F> <beta> <L> <h> <iters> <chains>   simulation 3
 //!
 //! Action: beta * sum over plaquettes with at least one free link of c_p * (half trace), c_p = 1
@@ -443,8 +443,10 @@ fn cross(form: Form, side: Side, iters: usize) {
 
 // ------------------------------------------------------------------ simulation 2
 
-fn build_cost(s: usize, frustrated: bool, replica: u32) -> (Box4, Vec<u32>, Vec<u32>) {
-    let n = 3 * s;
+/// Open box of (s + 2 d)^4 sites with the outermost site layer pinned; the source cell of side s
+/// is at distance d from the pinned layer. d = s is simulation 2, d = s + 1 simulation 2b.
+fn build_cost(s: usize, d: usize, frustrated: bool, replica: u32) -> (Box4, Vec<u32>, Vec<u32>) {
+    let n = s + 2 * d;
     let mut b = Box4::new([n; 4], [false; 4], BETA_STAR, SEED + 20, replica);
     let nsites = n * n * n * n;
     for site in 0..nsites {
@@ -459,8 +461,8 @@ fn build_cost(s: usize, frustrated: bool, replica: u32) -> (Box4, Vec<u32>, Vec<
     }
     b.finalize();
     // Plaquettes whose four links are anchored in the source cell; second list: an anchor on its outer layer.
-    let in_cell = |x: [usize; 4]| x.iter().all(|c| *c >= s && *c <= 2 * s - 1);
-    let on_layer = |x: [usize; 4]| x.iter().any(|c| *c == s || *c == 2 * s - 1);
+    let in_cell = |x: [usize; 4]| x.iter().all(|c| *c >= d && *c <= d + s - 1);
+    let on_layer = |x: [usize; 4]| x.iter().any(|c| *c == d || *c == d + s - 1);
     let (mut all, mut surface) = (Vec::new(), Vec::new());
     for site in 0..nsites {
         let x = b.coords(site);
@@ -478,9 +480,9 @@ fn build_cost(s: usize, frustrated: bool, replica: u32) -> (Box4, Vec<u32>, Vec<
     (b, all, surface)
 }
 
-fn cost(s: usize, iters: usize, chains: usize) {
+fn cost(s: usize, iters: usize, chains: usize, d: usize) {
     let therm = iters / 10 + 200;
-    println!("Simulation 2, empty mask, s = {s}: box of {}^4 sites, beta = {BETA_STAR}", 3 * s);
+    println!("Simulation {}, empty mask, s = {s}: box of {}^4 sites, pinned layer at distance {d} from the source cell, beta = {BETA_STAR}", if d == s { "2" } else { "2b" }, s + 2 * d);
     println!("  {chains} chains per separator input, {therm} + {iters} iterations each");
     let start = Instant::now();
     let mut jobs: Vec<Box<dyn FnOnce() -> (usize, usize, Vec<f64>, Vec<f64>) + Send>> = Vec::new();
@@ -488,7 +490,7 @@ fn cost(s: usize, iters: usize, chains: usize) {
         for chain in 0..chains {
             let replica = (chain + if frustrated { 1000 } else { 0 }) as u32;
             jobs.push(Box::new(move || {
-                let (mut b, all, surface) = build_cost(s, frustrated, replica);
+                let (mut b, all, surface) = build_cost(s, d, frustrated, replica);
                 let (mut s1, mut s2) = (Vec::with_capacity(iters), Vec::with_capacity(iters));
                 for i in 0..therm + iters {
                     b.iterate();
@@ -689,7 +691,7 @@ fn pilot(args: &[String]) {
     let (mut b, what) = match args[0].as_str() {
         "cross" if args[1] == "box" => (build_cross(Form::BoxForm { s: args[2].parse().unwrap() }, Side::Source, 0.3, false, 9000).0, format!("cross box s = {}", args[2])),
         "cross" => (build_cross(Form::Periodic { h: args[2].parse().unwrap(), l: 8 }, Side::Source, 0.3, false, 9000).0, format!("cross per h = {}", args[2])),
-        "cost" => (build_cost(args[1].parse().unwrap(), false, 9000).0, format!("cost s = {}", args[1])),
+        "cost" => (build_cost(args[1].parse().unwrap(), args[1].parse().unwrap(), false, 9000).0, format!("cost s = {}", args[1])),
         "wall" => (build_wall(true, BETA_STAR, args[1].parse().unwrap(), args[2].parse().unwrap(), 9000), format!("wall L = {}, h = {}", args[1], args[2])),
         _ => panic!("unknown pilot"),
     };
@@ -703,7 +705,7 @@ fn pilot(args: &[String]) {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let usage = "usage: validate | pilot <mode args> | cross box <s> <source|separator> <iters> | cross per <h> <source|separator> <iters> | cost <s> <iters> <chains> | wall <T|F> <beta> <L> <h> <iters> <chains>";
+    let usage = "usage: validate [iters] | pilot <mode args> | cross box <s> <source|separator> <iters> | cross per <h> <source|separator> <iters> | cost <s> <iters> <chains> [d] | wall <T|F> <beta> <L> <h> <iters> <chains>";
     match args.first().map(|s| s.as_str()) {
         Some("validate") => validate(args.get(1).map(|v| v.parse().unwrap()).unwrap_or(3000)),
         Some("pilot") => pilot(&args[1..]),
@@ -713,7 +715,10 @@ fn main() {
             let form = if args[1] == "box" { Form::BoxForm { s: n } } else { Form::Periodic { h: n, l: 8 } };
             cross(form, side, args[4].parse().unwrap());
         }
-        Some("cost") => cost(args[1].parse().unwrap(), args[2].parse().unwrap(), args[3].parse().unwrap()),
+        Some("cost") => {
+            let s: usize = args[1].parse().unwrap();
+            cost(s, args[2].parse().unwrap(), args[3].parse().unwrap(), args.get(4).map(|v| v.parse().unwrap()).unwrap_or(s));
+        }
         Some("wall") => wall(args[1] == "F", args[2].parse().unwrap(), args[3].parse().unwrap(), args[4].parse().unwrap(), args[5].parse().unwrap(), args[6].parse().unwrap()),
         _ => println!("{usage}"),
     }
