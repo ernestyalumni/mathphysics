@@ -53,3 +53,34 @@ The indicator of good pins is bounded by 1 and never conditioned on; (D) is appl
       P(N bad, E_J, X_J in B^J) = P(N bad, E_J) p^abs(J) <= z^abs(N) p^abs(J),      P(E contains A) <= (z + p)^(abs(A)/2).
 
   So z_1 = (z + p)^(1/2), and Corollary 2.5 holds for z < 1/(96 D^3) (then p <= 4.09 D z and 16 D^2 (z + p) < 1), with rate (1/2) log(1/z) - log(9.1 D^(3/2)).
+
+## 3. Tests on models with a known answer
+
+- **(a) Ising, Z^d, G = {all 2d pins equal}.** delta = tanh(2dJ), every c_xy vanishes, the theta of (G) is tanh(2dJ) < 1, z >= e^(-2J). *5d,* d = 2 (D = 4, D_7 = 112): the condition 4z + epsilon + 2 epsilon/(1+epsilon) < 1/(8 e 112) = 4.1 10^(-4) holds only for J < 1.7 10^(-5); at J_c = 0.4407, delta = 0.943, b = 15.96, e D_7 b = 4.9 10^3. Excluded by delta. A good set with small delta has pins of one sign only, and then P(all sites of A bad) is near 1/2 for every A, so z is near 1.
+  *5e,* d = 1: the condition z <= 2.5 10^(-7) (1-theta) <= 5 10^(-7) e^(-4J) contradicts z >= P(x bad) = 1/(2 cosh^2 J): excluded by z at every J. With every pin good (z = 0, theta = tanh 2J) 5e applies; at J = 1/2, L = 28, rate 0.0144, true gap log coth(1/2) = 0.772.
+- **(b) Independent slow columns** (gap a, delta = 0, z >= e^(-a)). 5d, (14), D = 2, D_7 = 14: rate (1/7) log(1/(304 z)) <= (a - 5.7)/7. 5e, L = 1: z <= 2.5 10^(-7), rate (log 5)/4 = 0.40 < 15.2 <= a. G8: (1/4) log(1/z) - log 8 < a. No rate exceeds a.
+- **(c) Hard-core gas.** Weights vanish: outside 5d as stated. At large activity P(all sites of A bad) is near 1/2 for A in one sublattice, so (D) fails; YM-GLUE5, Corollary 4.3, gives z >= delta_0/(1 + K delta_0), delta_0 = 1 - (1 + lambda)^(-K).
+- **(d) Dimer model.** G = {left pin != a, right pin != b}, delta = 0. A bad site needs its own exceptional neighbor, and a dimer of weight p^2 M = z^2 makes its two sites bad: (D) holds with z_D = O(z) (counted, not proved). 5d, (13): rate (1/7) log(1/z) - O(1). G8: rate (1/4) log(1/z) - O(1). Truth: the line transfer matrix 1 gamma^T + (M-1) p e_a e_b^T has lambda_1 + lambda_2 = 1, lambda_1 lambda_2 = -(M-1) p^2, about -z^2; the gap is 2 log(1/z).
+  Both theorems apply and are consistent, while (E) fails (a heat-bath update removes a dimer with probability about z^3).
+- **(e) Massless fields.** Gaussian, d = 3: gamma_x( . | u) = N(u-bar, 1/6), and u-bar has standard deviation s = (G(0) - 1/6)^(1/2) = 0.293. A good set of diameter delta confines u-bar to an interval of length (2 pi/6)^(1/2) delta, so P(G_x) <= 1.39 delta and z >= 1 - 1.39 delta: the hypotheses fail (in d <= 2, s diverges). U(1): C4; a good set that is not gauge invariant has probability O(delta/kappa). No massless model passes.
+
+## 4. Comparison of 5d at theta = 0 with G8
+
+Both are correct and use one mechanism: two independent copies are exchanged inside a random cluster determined by exchange-invariant data (G8: components of Lambda_1 united with the exceptional sites of both copies; 5d: open components of the sign model). 5d is strictly more general (any bounded degree, many-body potentials, site-dependent G_x and rows, delta > 0).
+G8 needs homogeneous pair factors on a bipartite torus and theta = 0 exactly, and gives in return the normal form (2.1) and the polymer gas. Thresholds on z:
+
+| Lattice (D_7) | G8, Cor. 2.5 | 5d, (13), a = 0 | 5d, (14) | G8 with C9 |
+|---|---|---|---|---|
+| Z^1 (14) | 2.2 10^(-4) | 2.2 10^(-3) | 3.3 10^(-3) | 1.0 10^(-2) |
+| Z^2 (112) | 6.9 10^(-6) | 1.4 10^(-4) | 1.0 10^(-4) | 1.3 10^(-3) |
+| Z^4 (2240) | 2.2 10^(-7) | 3.4 10^(-6) | 3.2 10^(-7) | 1.6 10^(-4) |
+| rate / log(1/z) | 1/4 | 1/7 | 1/7 | 1/2 |
+
+As written the thresholds agree within a factor 20. The 1/7 and D_7 of 5d come from the separation of centers, which G8 avoids because (2.1) confines the interaction to exceptional pairs. Neither reaches arbitrary theta < 1 above dimension one; by test (a) any threshold z_0(theta) must vanish as theta tends to 1.
+
+## 5. Weakest point of this review
+
+1. One reader, on paper. The step carrying the most weight, C1 (i)-(iii), was checked by tracking which coordinates each operation reads and writes; the measure-theoretic version for continuous alphabets was not written.
+2. The constants of (D) in tests (a) and (d) are counts, not proofs; D_7 was computed by hand.
+3. The spectral steps were accepted as standard. The literature attribution in 5d was not checked.
+4. C9 and the bound of C4 are mine and unreviewed.
