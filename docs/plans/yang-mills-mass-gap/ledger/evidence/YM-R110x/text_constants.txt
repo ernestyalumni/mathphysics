@@ -1,10 +1,12 @@
 ok  Lemma 2: delta/p, p <= 1/9                                 0.501126 <= 0.502
 ok  Lemma 2: delta^2 e^p / p^2                                 0.281619 <= 0.282
 ok  Lemma 2: p(2t)/p^2                                         0.564984 <= 0.58
+ok  Lemma 2: s/p = delta/(1-delta)/p                           0.531655 <= 0.54
 ok  Prop 3: 2 + .58 kappa                                      2.030526 <= 2.031
 ok  Prop 3: 2.031/19 against 1/9                               0.106895 <= 0.1111111111111111
 ok  Prop 3: .58*2.031^2                                        2.392477 <= 2.4
-ok  Prop 3: (e^k-1)/k * 5/12 at 1/19                           0.427827 <= 1
+ok  Prop 3, all circles: 2 + 2 (.54)^2 kappa                   2.030695 <= 2.031
+ok  Prop 3, all circles: .54*2.031*5/12                        0.456975 <= 1
 ok  gap: -log(12/5*.007)/3                                     1.362125 >= 1.3
 ok  Lemma 7: 4 + 1/(1-m)^2                                     5.041233 <= 5.05
 ok  Lemma 7: 5.05 e^2                                          0.202000 <= 0.21
@@ -22,6 +24,8 @@ ok  coordinates: 2 arcsin(D/2)/D, D <= sqrt 2                  1.110721 <= 1.12
 ok  Prop 10: sqrt(32*36*108)                                   352.726523 <= 360
 ok  Prop 10: e + e(e-1)                                        7.389056 <= 8
     size of b: log b = 573.0, b = 10^248.8
+    size of b with lambda' = 1/16: log b = 676.2, b = 10^293.7
+    size of b with lambda' = 1/32: log b = 704.1, b = 10^305.8
     kappa_infinity = 0.0033628, bound on kappa(e) = 0.006737
 ok  Section 8: bound on kappa(e)                               0.006737 <= 0.007
     cost of the momentum (pi/3,0,0) without the twist = 0.1730

@@ -16,7 +16,7 @@ The signs are 't Hooft twists. In *class a*, $\varepsilon_p=-1$ on one stack of 
 $$Z_a=\operatorname{Tr}T^{L_1},\qquad Z_b=\operatorname{Tr}CT^{L_1},\qquad A_e:=\tfrac12\big(Z_a+(-1)^eZ_b\big)=\operatorname{Tr}(P_eT)^{L_1}. \tag{1}$$
 $P_e$ projects on the states with $e$ units of electric flux in direction 2. Let $\lambda_1^{(e)}\ge\lambda_2^{(e)}\ge\dots$ be the eigenvalues of $P_eT$.
 
-**Theorem 1.** *Assume Hypothesis (S) of Section 2 for the group $G$ of Section 4. Then there are constants $C_S,q$ and arbitrarily large numbers $b$ (the coupling at the scale of the small torus) with the following property. There is an integer $P$ with $100((\log b)^2+1)\le P\le C_S(\log b)^q$, and for every $N=1,2,3,\dots$ there are an integer $d_N\ge3^N$ and a coupling $\beta_N\ge b+13\log d_N$, such that for SU(2) at $\beta_W=\beta_N/36$ with small sides $\ell=Pd_N$, for both $e$ and for all $L_2=3\ell\,2^i$, $i\ge1$,*
+**Theorem 1.** *Assume Hypothesis (S) of Section 2 for the group $G$ of Section 4. Then there are constants $C_S,q$ and arbitrarily large numbers $b$ (the coupling at the scale of the small torus) with the following property. There is an integer $P$ with $100((\log b)^2+1)\le P\le C_S(\log b)^q$, and for every $N=1,2,3,\dots$ there are an integer $d_N\ge3^N$ and a coupling $\beta_N\ge b+13\log d_N$, such that for SU(2) at $\beta_W=\beta_N/36$ with small sides $\ell=Pd_N$, for both $e$ and for all $L_2\ge6\ell$,*
 $$\log\frac{\lambda_1^{(e)}}{\lambda_2^{(e)}}\ \ge\ \frac{1.3}{\ell}.$$
 *Moreover $\beta_W/\log d_N\to\frac{11}{3\pi^2}$ for $N\to\infty$.*
 
@@ -25,8 +25,8 @@ Read $1/d_N$ as the lattice spacing. Then the small torus has the fixed side $P$
 **What the theorem does not say.**
 
 - *The gap is not dynamical.* The twist gives every gluon a momentum of at least $\pi/\ell$ in the small directions. So perturbation theory also gives a gap of order $1/\ell$. The content is that the bound holds for the full lattice theory, uniformly in the cutoff.
-- *The torus is very small.* At its scale the coupling is $b$. The proof needs $b$ of about $10^{250}$ even if all its constants were one (Section 6). Nothing here reaches a torus of the size of the correlation length.
-- *Nothing is said about $\mathbb R^4$*, about the existence of a continuum limit, or about a string tension.
+- *The torus is very small.* At its scale the coupling is $b$. The proof needs $b$ of about $10^{250}$ even if all its constants were one (Section 6). Nothing here reaches a torus of the size of the correlation length. The definitions of the source also force long steps between the scales: every $L_m$ is at least $65537$, so $d_N\ge65537^N$ (YM-R110xs).
+- *Nothing is said about $\mathbb R^4$* or about a string tension. The theorem itself is about lattices. That a continuum limit with the same gap exists along a subsequence of cutoffs is a consequence, proved in the note [YM-R110t](YM-R110t-continuum-limit.md).
 
 **Where SU(2) enters.** For U(1) the statement is false, because the photon has modes without momentum in the small directions. The proof fails for U(1) at Lemma 9: a center twist isolates the flat connections of SU(2), and it does not do so for U(1). Hypothesis (S) also fails for abelian groups.
 
@@ -77,13 +77,17 @@ The source bounds $E$ per site; sum over the $V$ sites. It writes $g$ as a sum o
 
 ## 3. The criterion
 
-**Lemma 2.** *Let $S\ne0$ be nonnegative and trace class, $Z(t)=\operatorname{Tr}S^t$, $p(t)=2\log Z(t)-\log Z(2t)$. Then $p(t)\ge0$, the two largest eigenvalues satisfy $(\lambda_2/\lambda_1)^t\le e^{p(t)}-1$, and $p(2t)\le.58\,p(t)^2$ if $p(t)\le\frac19$.*
+**Lemma 2.** *Let $S\ne0$ be nonnegative and trace class, $Z(t)=\operatorname{Tr}S^t$, $p(t)=2\log Z(t)-\log Z(2t)$. Then $p(t)\ge0$, the two largest eigenvalues satisfy $(\lambda_2/\lambda_1)^t\le s(t):=\lambda_1^{-t}Z(t)-1\le e^{p(t)}-1$, and if $p(t)\le\frac19$, then $p(2t)\le.58\,p(t)^2$ and $s(t)\le.54\,p(t)$.*
 
-*Proof.* Let $x_1\ge x_2\ge\dots$ be the eigenvalues of $S^t/Z(t)$ and $p=p(t)$. Then $\sum x_i=1$ and $\sum x_i^2=e^{-p}$, so $x_1\ge e^{-p}$ and $x_2/x_1\le(1-x_1)/x_1\le e^p-1$. Put $\delta=1-x_1\le1-e^{-p}$. Since $\sum_{i\ge2}x_i^2\le\delta^2$, we have $(1-\delta)^2+\delta^2\ge e^{-p}$. For $p\le\frac19$ this gives $\delta\le.502\,p$. The normalized eigenvalues of $S^{2t}$ are $y_i=x_i^2e^p$. So $1-y_1\le\delta^2e^p\le.282\,p^2$ and $p(2t)=-\log\sum y_i^2\le-2\log y_1\le.58\,p^2$. $\square$
+*Proof.* Let $x_1\ge x_2\ge\dots$ be the eigenvalues of $S^t/Z(t)$ and $p=p(t)$. Then $\sum x_i=1$ and $\sum x_i^2=e^{-p}$, so $x_1\ge e^{-p}$ and $x_2/x_1\le s(t)=(1-x_1)/x_1\le e^p-1$. Put $\delta=1-x_1\le1-e^{-p}$. Since $\sum_{i\ge2}x_i^2\le\delta^2$, we have $(1-\delta)^2+\delta^2\ge e^{-p}$. For $p\le\frac19$ this gives $\delta\le.502\,p$, and $s(t)=\delta/(1-\delta)\le.54\,p$. The normalized eigenvalues of $S^{2t}$ are $y_i=x_i^2e^p$. So $1-y_1\le\delta^2e^p\le.282\,p^2$ and $p(2t)=-\log\sum y_i^2\le-2\log y_1\le.58\,p^2$. $\square$
 
-**Proposition 3.** *Let $\kappa^{(e)}=2\log A_e(3\ell,6\ell)-\log A_e(6\ell,6\ell)$. If $\kappa^{(e)}\le\frac1{19}$, then $(\lambda^{(e)}_2/\lambda^{(e)}_1)^{3\ell}\le\frac{12}5\kappa^{(e)}$ on every circle $L_2=3\ell\,2^i$, $i\ge1$.*
+**Proposition 3.** *Let $\kappa^{(e)}=2\log A_e(3\ell,6\ell)-\log A_e(6\ell,6\ell)$. If $\kappa^{(e)}\le\frac1{19}$, then $(\lambda^{(e)}_2/\lambda^{(e)}_1)^{3\ell}\le\frac{12}5\kappa^{(e)}$ on every circle $L_2\ge6\ell$.*
 
-*Proof.* Write $n=3\ell$ and $F(L_1,L_2)=\log A_e(L_1,L_2)$. Exchanging the directions 1 and 2 preserves both stacks. So $F$ is symmetric, and $A_e(L_1,L_2)$ is also the trace of the $L_2$-th power of a nonnegative operator (the same operator $P_eT$, on a slice of length $L_1$). Let $p_1(x,y)=2F(x,y)-F(2x,y)$ and $p_2(x,y)=2F(x,y)-F(x,2y)$. Lemma 2 applies to both. Put $\kappa=p_1(n,2n)$. By symmetry $p_2(2n,n)=\kappa$, so $p_2(2n,2n)\le.58\,\kappa^2$. Inserting the definitions gives $p_1(n,4n)=2p_1(n,2n)-2p_2(n,2n)+p_2(2n,2n)\le2\kappa+.58\kappa^2\le2.031\,\kappa<\frac19$. Lemma 2 once more: $p_1(2n,4n)\le.58\,(2.031\,\kappa)^2\le\frac{12}5\kappa^2$. The same argument with $2^in$ in place of $n$ gives $\kappa_{i+1}\le\frac{12}5\kappa_i^2$ for $\kappa_i:=p_1(2^in,2^{i+1}n)$. By induction $\kappa_i\le\frac5{12}Q^{2^i}$ with $Q=\frac{12}5\kappa$. On the circle of length $2^{i+1}n$ Lemma 2 with $t=2^in$ gives $(\lambda_2/\lambda_1)^{2^in}\le e^{\kappa_i}-1\le Q^{2^i}$. Take the root. $\square$
+*Proof.* Write $n=3\ell$ and $F(L_1,L_2)=\log A_e(L_1,L_2)$. Exchanging the directions 1 and 2 preserves both stacks. So $F$ is symmetric, and $A_e(L_1,L_2)$ is also the trace of the $L_2$-th power of a nonnegative operator (the same operator $P_eT$, on a slice of length $L_1$). Let $p_1(x,y)=2F(x,y)-F(2x,y)$ and $p_2(x,y)=2F(x,y)-F(x,2y)$. Lemma 2 applies to both. Put $\kappa=p_1(n,2n)$. By symmetry $p_2(2n,n)=\kappa$, so $p_2(2n,2n)\le.58\,\kappa^2$. Inserting the definitions gives $p_1(n,4n)=2p_1(n,2n)-2p_2(n,2n)+p_2(2n,2n)\le2\kappa+.58\kappa^2\le2.031\,\kappa<\frac19$. Lemma 2 once more: $p_1(2n,4n)\le.58\,(2.031\,\kappa)^2\le\frac{12}5\kappa^2$. The same argument with $2^in$ in place of $n$ gives $\kappa_{i+1}\le\frac{12}5\kappa_i^2$ for $\kappa_i:=p_1(2^in,2^{i+1}n)$. By induction $\kappa_i\le\frac5{12}Q^{2^i}\le\frac1{19}$ with $Q=\frac{12}5\kappa$.
+
+Now let $y\ge2n$ be any length, and choose $M=2^in$ with $2M\le y\le4M$. Let $\lambda(x)$ be the largest eigenvalue of $P_eT$ on a slice of length $x$, and $s(t;x)$ the number $s(t)$ of Lemma 2 for this operator. It decreases in $t$, and $s(2t;x)\le s(t;x)^2$. Reading the box with the time in direction 2 we have $A_e(x,y)=\lambda(x)^y(1+s(y;x))$. So for all $y$
+$$p_1(M,y)=\gamma\,y+2\log(1+s(y;M))-\log(1+s(y;2M)),\qquad\gamma=2\log\lambda(M)-\log\lambda(2M).$$
+Since $p_1\ge0$ for all $y$, $\gamma\ge0$. For $y=2M$ the equation reads $2M\gamma+2\log(1+s(2M;M))=\kappa_i+\log(1+s(2M;2M))$. For $2M\le y\le4M$ we have $\gamma y\le2\cdot2M\gamma$ and $s(y;M)\le s(2M;M)$. Hence $p_1(M,y)\le2\kappa_i+2s(2M;2M)\le2\kappa_i+2(.54\,\kappa_i)^2\le2.031\,\kappa_i<\frac19$. Here $s(2M;2M)\le s(M;2M)^2$, and Lemma 2 applies to $s(M;2M)$ because $p_1(M,2M)=\kappa_i$. Now with the time in direction 1 again, on the circle of length $y$, Lemma 2 gives $(\lambda_2/\lambda_1)^M\le.54\cdot2.031\,\kappa_i\le Q^{2^i}$. Take the root. $\square$
 
 So for Theorem 1 it is enough to show $\kappa^{(e)}\le.007$ for both $e$, because $\frac{12}5\cdot.007<.017$ and $-\log(.017)/3>1.3$.
 
@@ -167,7 +171,7 @@ By (2) $P$ is at most a power of $\log b$, and $\mu$ grows faster than every pow
 
 (v) *Conclusion.* $H\le C|w|^2$ gives $c'\mathcal G\ge\exp(-CP^4\log b)$. This is much larger than $e^{-\lambda'\mu^2}$. So the large plaquettes are negligible in (a), and (b) and (c) follow. All constants were fixed before $b$ and do not depend on $N$. $\square$
 
-*How large must $b$ be?* The exponent $CP^4\log b$ in (v) is $162\,P^4\log b$ from the powers of $b$ alone ($324V$ Gaussian variables). With the smallest $P$ allowed by (2) it is below $\mu^2$ only if $\log b$ is above about 570. With $\lambda'=\frac1{16}$, which is an upper bound for this constant in the source, it is below $\lambda'\mu^2$ only if $\log b$ is above about 676, that is $b>10^{293}$.
+*How large must $b$ be?* The exponent $CP^4\log b$ in (v) is $162\,P^4\log b$ from the powers of $b$ alone ($324V$ Gaussian variables). With the smallest $P$ allowed by (2) it is below $\mu^2$ only if $\log b$ is above about 570. With $\lambda'=\frac1{16}$, which is an upper bound for this constant in the source, it is below $\lambda'\mu^2$ only if $\log b$ is above about 676, that is $b>10^{293}$. The histories that the source constructs have $\lambda'\le\frac1{32}$, and then $\log b$ must be above about 704.
 
 ## 7. The Gaussian cost
 
@@ -201,5 +205,5 @@ FORMAL-TABLE
 
 - [OS] K. Osterwalder, E. Seiler, Ann. Phys. 110 (1978) 440. [FILS] J. Fröhlich, R. Israel, E. H. Lieb, B. Simon, Commun. Math. Phys. 62 (1978) 1. The places were looked up; the statements are quoted from memory.
 - The November source: the public Lean development at the pin `c1bb5a5566b2bad9d593980d470439f815895317`; described in [01-WHAT-OPENAI-PROVED.md](../01-WHAT-OPENAI-PROVED.md). All statements about it are source-claims.
-- Section 3: YM-R107 and YM-R56 (the recurrence was checked by Lean in an abstract form). Lemma 9: YM-R110v. Sections 4 to 8: YM-R110x. Independent derivation of Proposition 10: YM-R110z. Checks of Section 5 and an independent proof of Lemma 5: YM-R110y.
+- Section 3: YM-R107 and YM-R56 (the recurrence was checked by Lean in an abstract form); the step from dyadic to all circles is Proposition 2 of YM-R110t. Lemma 9: YM-R110v. Sections 4 to 8: YM-R110x. Independent derivation of Proposition 10: YM-R110z. Checks of Section 5 and an independent proof of Lemma 5: YM-R110y.
 - That sectors of a theory with gauged permutations are theories on covering spaces is a known idea (symmetric orbifolds; from memory, unverified). We do not know of an earlier use for a comparison of boxes in lattice gauge theory. The literature was not searched systematically.

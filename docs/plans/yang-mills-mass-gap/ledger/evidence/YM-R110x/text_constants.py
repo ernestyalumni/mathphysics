@@ -10,11 +10,13 @@ g = [i/1e5 for i in range(1, 11112)]
 ck("Lemma 2: delta/p, p <= 1/9", max((1-math.sqrt(2*math.exp(-p)-1))/2/p for p in g), .502)
 ck("Lemma 2: delta^2 e^p / p^2", .502**2*math.exp(1/9), .282)
 ck("Lemma 2: p(2t)/p^2", max(-2*math.log(1-.282*p*p)/p/p for p in g), .58)
+ck("Lemma 2: s/p = delta/(1-delta)/p", .502/(1-.502/9), .54)
 # Proposition 3
 ck("Prop 3: 2 + .58 kappa", 2+.58/19, 2.031)
 ck("Prop 3: 2.031/19 against 1/9", 2.031/19, 1/9)
 ck("Prop 3: .58*2.031^2", .58*2.031**2, 12/5)
-ck("Prop 3: (e^k-1)/k * 5/12 at 1/19", (math.exp(1/19)-1)*19*5/12, 1)
+ck("Prop 3, all circles: 2 + 2 (.54)^2 kappa", 2+2*.54**2/19, 2.031)
+ck("Prop 3, all circles: .54*2.031*5/12", .54*2.031*5/12, 1)
 ck("gap: -log(12/5*.007)/3", -math.log(12/5*.007)/3, 1.3, up=False)
 # Lemma 7
 e = .2; m = e*e/2
@@ -41,6 +43,13 @@ ck("Prop 10: e + e(e-1)", math.e+math.e*(math.e-1), 8)
 # size of b: 2x^2 = 9x + log(162e8), x = log log b
 x = (9+math.sqrt(81+8*math.log(162e8)))/4
 print(f"    size of b: log b = {math.exp(x):.1f}, b = 10^{math.exp(x)/math.log(10):.1f}")
+for lam in (16, 32):                       # 162 P^4 log b = lambda' mu^2 with P = 100 ((log b)^2 + 1)
+    lo, hi = 100., 1e5
+    for _ in range(100):
+        y = (lo+hi)/2
+        if -math.log(lam)+2*math.log(y)**2 > math.log(162)+4*math.log(100*(y*y+1))+math.log(y): hi = y
+        else: lo = y
+    print(f"    size of b with lambda' = 1/{lam}: log b = {hi:.1f}, b = 10^{hi/math.log(10):.1f}")
 # Lemma 11 and Section 8
 s = 0.
 for m2 in range(-60, 61):
