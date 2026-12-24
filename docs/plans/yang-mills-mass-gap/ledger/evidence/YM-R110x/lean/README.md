@@ -40,7 +40,7 @@ Why: it is the definition, transported; the user has to show the invariance.
 
 Why: on su(2)^K there are K independent forms that the Lie algebra leaves invariant, but only one (up to a factor) that the group leaves invariant.
 
-**4. `bilinear_real`** (`YM/Push/STRESS_FLUX/Color.lean`): the same hypothesis `hg`, for the same reason. It is used in two places. In both the invariance under the group was already at hand.
+**4. `bilinear_real`** (`YM/Push/STRESS_FLUX/Color.lean`): the same hypothesis `hg`, for the same reason. In the chain it is used in two files. In both the invariance under the group was already at hand.
 
 **Three lemmas are added** in `YM/Gauge/Casimir.lean`: `groupSimple_adjoint_ad` (the group acts by automorphisms of the bracket), `Simple.ideals_of_brackets` (a subspace that contains all brackets is everything; no invariance has to be shown), `minusKilling_group` (the Killing form is invariant under the group).
 
@@ -56,6 +56,8 @@ Why: on su(2)^K there are K independent forms that the Lie algebra leaves invari
 | `YM/Next/MAXWELL/Simple.lean` | brackets span; the form was already invariant under the group |
 | `YM/UVNext/FREE_STRESS_CERTIFICATE/Color.lean` | the same |
 | `YangMills/WilsonProof/NativeSupport/YM/Extra/WEAK_SCALING_ACTLAW/Color.lean` | the same |
+
+**What the patch does not cover.** It is made for the chain up to `YM.MergeProof.North.Bardo`. Five files outside this chain also use a changed statement and would need the same kind of change: `YM/MS/Color/Only.lean`, `YM/MS/Color/Triple.lean`, `YM/RegulatorIR/Pupil/Earned.lean`, `YM/RG08/Rudder/Loop/Console.lean`, `YM/MSbar/Chord/Beds.lean`. The theorems of the source on the continuum limit and on matching with perturbation theory are not compiled with the patch.
 
 ## Change B: the first period may be short
 
