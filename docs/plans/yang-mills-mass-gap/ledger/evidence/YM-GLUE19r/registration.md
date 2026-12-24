@@ -35,3 +35,25 @@ Paper. I check the operator inequality (counts of boxes through a link and throu
 **Predictions.** (P1) In S1 the smallest value is at v = 3 at both couplings (55 percent). (P2) The annealing ends at least 3 percent below the best of S1 to S3 (60 percent). (P3) The best value of S5 at .9 is between .55 and .62 (60 percent), and no field refutes (K_2) at .9 (80 percent). (P4) At 1.0 the best value is between .50 and .56 (55 percent); a field below 1/2 by three standard errors is found (25 percent). (P5) S6: my values for the pins of YM-GLUE19 agree with its values within 5 percent (70 percent).
 
 Four threads, lowest priority, batches of at most fifteen minutes. Rules do not change after the first run; added runs get an addendum first.
+
+## Addendum 1, December 24, 2026, 09:17 UTC: fields of signs by orientation, a local search, and time lags
+
+Written after the validations and the scans S1 to S3 (`validate.txt`, `S123_beta0.9.txt`, `S123_beta1.0.txt`) and while the annealing S4 runs (its first lines show the walk leaving its start upward: the registered temperature is high for differences of a few hundredths. S4 is reported as registered.) Nothing below has been run.
+
+**Correction to V2.** The registered text left the exact value unfinished. It is 4: for one plaquette without field, the variance of w over one link and the variance of w are both the variance of the cosine of a link in the field beta. The program compared with 4.
+
+**What the scans showed.** With all fields of length 3, signs with flux -1 through the four plaquettes of one orientation gave .6730(10) at .9 and .6189(11) at 1.0, against .7227(9) and .7174(12) for aligned fields. A reading (not evidence): around the state U_l = s_l the plaquettes with flux -1 enter the quadratic form with the opposite sign, so a field that circulates around them is soft. A rough mean-field count over all 2^17 patterns of flux (scratch programs, not kept as evidence) ranks first the pattern with flux -1 through the planes (0,2), (0,3), (1,2), (1,3).
+
+**Added runs.**
+- (S7) Fields V_l = 3 s_l with flux -1 through all plaquettes of a set of orientations, one set for each of the 11 classes of graphs on the four directions; and the first twenty classes of the mean-field ranking. Basis B1, as in S1 to S3.
+- (S8) Local search without derivatives from the best two fields of S7 at each coupling: for each link in turn, seven trial changes of its field (length times .8; rotation by 30 degrees toward i, j, k and back), each accepted if it lowers the value by more than two standard errors of the difference; two passes.
+- (L) **Time lags.** K = 1 - h/32 is the step "choose one of the 32 links at random and draw it from its conditional law"; it is self-adjoint and nonnegative. For f of mean zero and C(m) = <f, K^m f>, the ratio C(m+32)/C(m) is at most (1 - gap/32)^32, so
+
+      G_tau = 32 ( 1 - ( C(32 (tau+1)) / C(32 tau) )^(1/32) )  >=  gap(h_V)     for every tau >= 0.
+
+  f is the best vector of basis B1 from one run; the C(m) come from independent runs with random choice of the link, and the error from independent replicas. Lags tau = 0 to 4.
+  *Validation.* (V4) beta = 0: G_tau = 1 at every lag, within three standard errors. (V5) For three fields of the scan, 32 (1 - C(1)/C(0)) from the time series equals the closed-form value of the same vector within three standard errors.
+
+**Rule, extended.** (K_2) is refuted at beta if for one field either the value of S5 or one G_tau, tau <= 4, is below 1/2 by three standard errors. Since five lags are read, a refutation by a lag must be repeated once with fresh random numbers at that lag alone.
+
+**Predictions.** (P6) The best field of S7 is the pattern (0,2), (0,3), (1,2), (1,3), with value .61 +- .03 at .9 and .55 +- .03 at 1.0 (60 percent). (P7) S8 lowers the value by less than .02 (65 percent). (P8) G_2 is below G_0 by .01 to .05 for the best field (50 percent); by more than .05 (20 percent). (P9) With lags, a field is refuted at 1.0 (35 percent) and at .9 (7 percent).

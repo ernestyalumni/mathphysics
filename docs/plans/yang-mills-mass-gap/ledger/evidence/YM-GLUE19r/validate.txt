@@ -1,0 +1,5 @@
+hypercube: 32 links, 24 plaquettes; plaquettes through a link: {3}
+V1. beta = 0, V = 0, basis B1: smallest train eigenvalue 0.8625, test quotient 1.0037 +- 0.0025 (exact 1): PASS
+    quotient of one plaquette function at beta = 0: 4.0003 (exact 4)
+V2. one plaquette, beta = 1.3: quotient of w 4.0183 +- 0.0097 (exact 4; A = 0.30429, A' = 0.20521): PASS
+V3. hypercube, V = 0, beta = 1: mean plaquette heat bath 0.24158 +- 0.00012, Metropolis 0.24138 +- 0.00044, difference +0.44 standard errors: PASS

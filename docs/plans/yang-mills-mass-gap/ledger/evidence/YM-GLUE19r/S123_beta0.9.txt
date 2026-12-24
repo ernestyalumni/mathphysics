@@ -1,0 +1,24 @@
+scan at beta = 0.9, basis B1, 100000 sweeps per run, 8 replicas (train and test runs each)
+field                                                                   train min     test R       +-
+S1 aligned v = 0                                                           0.8111     0.8696   0.0011
+S1 aligned v = 0.5                                                         0.8113     0.8670   0.0010
+S1 aligned v = 1                                                           0.7898     0.8186   0.0011
+S1 aligned v = 1.5                                                         0.7420     0.7549   0.0007
+S1 aligned v = 2                                                           0.7053     0.7179   0.0016
+S1 aligned v = 2.5                                                         0.6974     0.7076   0.0014
+S1 aligned v = 3                                                           0.7087     0.7227   0.0009
+S2 signs, flux -1 through every plaquette, v = 1                           0.8003     0.8436   0.0015
+S2 signs, flux -1 through every plaquette, v = 2                           0.7482     0.7752   0.0011
+S2 signs, flux -1 through every plaquette, v = 3                           0.7012     0.7197   0.0007
+S2 signs, flux -1 through the plaquettes of one orientation, v = 1         0.7986     0.8405   0.0011
+S2 signs, flux -1 through the plaquettes of one orientation, v = 2         0.7290     0.7435   0.0013
+S2 signs, flux -1 through the plaquettes of one orientation, v = 3         0.6633     0.6730   0.0010
+S2 signs, flux -1 through a random set of plaquettes, v = 1                0.7991     0.8415   0.0023
+S2 signs, flux -1 through a random set of plaquettes, v = 2                0.7310     0.7516   0.0010
+S2 signs, flux -1 through a random set of plaquettes, v = 3                0.6723     0.6837   0.0009
+S3 V = v q_mu (1, i, j, k by direction), v = 1                             0.8010     0.8455   0.0019
+S3 random directions, |V| = 1                                              0.7979     0.8414   0.0010
+S3 V = v q_mu (1, i, j, k by direction), v = 2                             0.7382     0.7560   0.0012
+S3 random directions, |V| = 2                                              0.7263     0.7397   0.0011
+S3 V = v q_mu (1, i, j, k by direction), v = 3                             0.6797     0.6954   0.0007
+S3 random directions, |V| = 3                                              0.6756     0.6846   0.0009
