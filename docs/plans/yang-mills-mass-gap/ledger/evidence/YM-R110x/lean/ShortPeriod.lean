@@ -162,7 +162,7 @@ theorem Wait.engine_short (hY : Real.exp 1 ≤ Y.value) : ∃ a : Levels G, Paid
   change ((4*(M+0+1) : ℕ) : ℝ) ≤ _
   have hM : (M : ℝ) ≤ B.minLength + (shortConst W * Real.log Y.value ^ (2*W.growth p.first+2) + 1) := by
     have h2 := (Nat.ceil_lt_add_one hC).le
-    have h1 : ((range (n+1)).sup q : ℝ) ≤ ⌈shortConst W * Real.log Y.value ^ (2*W.growth p.first+2)⌉₊ := by
+    have h1 : (((range (n+1)).sup q : ℕ) : ℝ) ≤ ⌈shortConst W * Real.log Y.value ^ (2*W.growth p.first+2)⌉₊ := by
       exact_mod_cast hsup
     change ((B.minLength + (range (n+1)).sup q : ℕ) : ℝ) ≤ _
     push_cast

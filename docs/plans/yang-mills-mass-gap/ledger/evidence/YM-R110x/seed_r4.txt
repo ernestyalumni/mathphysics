@@ -1,0 +1,6 @@
+largest |trace| of a nontrivial shift: 0.0
+copies reached from copy 0: 16
+l = 1, holonomies (S_1,S_2,S_3,S_4): 1 torus/tori with sides [2, 2, 2, 2]: 16 x action of G' 99.0348004233, Wilson action on the cover 99.0348004233, difference -1.4e-14, after a gauge transformation -1.4e-14, largest entry outside the blocks 0.0e+00
+l = 1, holonomies (1,S_2,S_3,S_4): 2 torus/tori with sides [1, 2, 2, 2]: 16 x action of G' 101.6404522834, Wilson action on the cover 101.6404522834, difference 2.8e-14, after a gauge transformation 0.0e+00, largest entry outside the blocks 0.0e+00
+l = 2, holonomies (S_1,S_2,S_3,S_4): 1 torus/tori with sides [4, 4, 4, 4]: 16 x action of G' 1547.8086378296, Wilson action on the cover 1547.8086378296, difference 3.4e-12, after a gauge transformation 3.2e-12, largest entry outside the blocks 0.0e+00
+l = 2, holonomies (1,S_2,S_3,S_4): 2 torus/tori with sides [2, 4, 4, 4]: 16 x action of G' 1546.8640095184, Wilson action on the cover 1546.8640095184, difference -4.5e-13, after a gauge transformation -4.5e-13, largest entry outside the blocks 0.0e+00
