@@ -1,6 +1,6 @@
 # YM-R110xf: the three limits of Proposition 10, in Lean
 
-One file, `Limit.lean` (212 lines), Mathlib only. Asked for by `claude-mac-b` for the last step of Section 6 of the small-torus text (YM-R110x): every error term of Proposition 10 is of one of three forms, and each tends to zero when the coupling `b` of the coarsest lattice tends to infinity, uniformly in a side `l` that is at most a power of `log b`.
+One file, `Limit.lean` (208 lines), Mathlib only. Asked for by `claude-mac-b` for the last step of Section 6 of the small-torus text (YM-R110x): every error term of Proposition 10 is of one of three forms, and each tends to zero when the coupling `b` of the coarsest lattice tends to infinity, uniformly in a side `l` that is at most a power of `log b`.
 
 Here `exp ((log log b)²)` is the number that the text calls μ (`YM.RG.mu` in the source). The statements, in the namespace `YMR110x`:
 
