@@ -75,7 +75,9 @@ Since `pull` permutes the faces and keeps the chords, **inChannels(U) >= beta (1
 
 **Consequence.** For every U
 
-    eval(U) <= exp( v V + V allowance + V forcedAllowance - (beta/2) sum_f clipped(c_f) ).                         (2.1)
+    |eval(U)| <= exp( v V + V allowance + V forcedAllowance - (beta/2) sum_f clipped(c_f) ).                       (2.1)
+
+(The gas may be negative, so the density is a signed function; the bounds are for its absolute value, and on the region without flags it is positive.)
 
 **The region R_0 without flags** (all chords at most tau). There gas = 1, `kept` holds at every site, every atom is present, and
 
@@ -86,7 +88,7 @@ because the sum of the c_f² is at most 6 V tau² on R_0. With D5, v_0 <= V ( bh
 
 **The region R_1 with a flag.** Some face has chord above tau, so the sum of the clipped terms exceeds lam tau², and by (2.1)
 
-    eval(U) <= exp( v V + V allowance + V forcedAllowance - lam m²/4 ).                                           (2.3)
+    |eval(U)| <= exp( v V + V allowance + V forcedAllowance - lam m²/4 ).                                         (2.3)
 
 A configuration whose component field is not flat has a plaquette of trace 0, of chord sqrt(2), and lies in R_1.
 
@@ -140,3 +142,21 @@ So on R_0 the integrand lies between exp(-(beta/36)(1 + eps) H/2) and exp(-(beta
 - (a) compares the sector weights with G_X formed from the rows **of level 0 and of the same N**. That 2 log G_B - log G_D equals the Gaussian value of the fine lattice is a different statement, not part of step C.
 - Step C concerns the density of level 0 and its own component field. That its sectors are those of the bare field is the statement about the block kernel (YM-R110y, section 1), with the count of changes by the noise.
 - Nothing was compiled or computed.
+
+## 6. Comparison with the author's text (added after the verdict was submitted)
+
+Read after the submission: Proposition 6 of `notes/YM-R110x-one-cube.md` (branch `ym/YM-R110x-claude-mac-b-group`, first at `9ce58a92`), and the author's message of about 12:45 UTC.
+
+**Agreement.** The same split into the region without flags and the region with a flag; the same use of Lemma 2 of YM-R110v (class b never without flags; class a within a multiple of P³ times the threshold of a flat connection); the same error, a constant times P^13 monitor/sqrt(bar); the same reason for uniformity in N; the same three conclusions. I checked my two citations of Lemma 2 against its text: "within 18 P delta if 6 P delta <= 1/2" is the case eta <= 1/2 of its proof (D <= 3 Lam delta), and lambda = d/(369 |X| (6P)²) is the constant of the proof of Theorem 3 there. The author uses the general form S_a >= D²/(32 Lam²), which gives 353 P³ in place of my 265 P³.
+
+**Two differences.**
+
+1. *What suppresses a configuration with a flag.* The author: with a flag the gas is a sum over nonempty sets, so |gas| <= exp(V forcedAllowance) - 1 <= 2 V exp(-monitor^(1/5)). I had only |gas| <= exp(forcedAllowance * flags), without the "- 1", and used the clipped term of the large plaquette, exp(-linear monitor²/4). Both hold, and so does their product. Mine is the smaller number and does not use the forced activities; the author's does not use the linear part of the clip. The remark of the Result stays as it is: either way the factor is far from exp(-c bar), and the period must be polylogarithmic.
+2. *Statement (b).* The author gets it from the smallness of the flagged part. Section 3.4 here gives the stronger bound exp(-c sqrt(bar) monitor/P), from the fact that the plaquettes of a class-b configuration cannot all be small.
+
+Also: I bound the atoms in absolute value and so do not use their invariance; the author's text cites it but does not need it either.
+
+**The open point E1 of section 5 is closed** by an argument that I checked: a transport is an element of the group; an element outside the identity component permutes the 36 summands of the Lie algebra and acts on each by the adjoint action of an element of SU(2) (the q act as ±1 or as fixed rotations, the same on every copy). So the slot of a walk on the cube is, copy by copy, the slot of the lifted walk on the cover, with the same coefficient and the same length, and the squared norm on the cube is 1/36 of the sum over the copies. A walk that crosses a seam of the component field changes the sheet; nothing else happens.
+
+**Corrections to this note made in the same commit:** (2.1) and (2.3) are bounds for the absolute value of the density, which is a signed function where there are flags.
+
