@@ -41,6 +41,10 @@ Differences, none of which weakens the statement:
 
 After that the statement rests on: Lean's kernel and the three axioms; the correctness of the comparison in Section 1 above; and the definitions of `Box.lean`, `Abox` and `Reads`, which are short.
 
-## 4. A check of all files together
+## 4. The statement on one page
+
+For a reader who wants to see what is claimed without opening several files, `OnePage.lean` repeats every definition that the statement uses, apart from Mathlib's, in about 60 lines: SU(2), its Haar measure, half the trace, the periodic box, the field, the plaquette, the twist, the action, the partition function, the sector, the spectrum, and the theorem. `OnePageCheck.lean` proves that these are the definitions of the other files and that `OnePage.Theorem1 ↔ YM.Sheets.Theorem1`. After the two hypotheses are theorems, what a reader has to trust is this page, Mathlib, and Lean's kernel.
+
+## 5. A check of all files together
 
 `JointCheck.lean` imports the newest files of both sessions in one environment (see the README). No name is declared twice, and the twelve main statements depend on `propext`, `Classical.choice`, `Quot.sound` only.

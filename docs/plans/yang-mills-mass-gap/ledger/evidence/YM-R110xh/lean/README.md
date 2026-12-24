@@ -8,8 +8,10 @@ Files for the assembly of Theorem 1 of [YM-R110x-small-torus-theorem.md](../../.
 | `GapAll.lean` | 105 | `finest_gap_all`: the gap for every family that reads the partition functions |
 | `Main.lean` | 110 | `def Theorem1` and `theorem theorem1 (hL : CoarseAll) (hS : HypothesisS sheetGroup) : Theorem1` |
 | `JointCheck.lean` | 23 | imports the newest files of both sessions in one environment and prints the axioms of twelve statements |
+| `OnePage.lean` | 99 | the statement with every definition it uses, apart from Mathlib's, on one page (imports `Box.lean` only) |
+| `OnePageCheck.lean` | 39 | `OnePage.Theorem1 ↔ YM.Sheets.Theorem1`, and `theorem1_onepage` |
 
-Order of compilation: `CoarseAll GapAll Main` (after `Ratios`, `BoxGap`, `SheetCasimir`, `Clauses`).
+Order of compilation: `CoarseAll GapAll Main OnePage OnePageCheck` (after `Ratios`, `BoxGap`, `SheetCasimir`, `Clauses`).
 
 ## The statement
 
@@ -36,6 +38,17 @@ What a reader has to know to read it:
 
 `β N` is the Wilson coupling of SU(2) itself (the text's $\beta_W=\beta_N/36$).
 
+## The statement on one page
+
+`OnePage.lean` repeats, in the namespace `OnePage`, the definitions that the statement uses and nothing else: `SU2`, `haar`, `a0`, `Box`, `Field`, `e`, `plaq`, `sign`, `action`, `Z`, `bx`, `Abox`, `Reads`, `Theorem1` (about 60 lines of definitions with comments). It imports `Box.lean` only, for the instances that make SU(2) a compact group with a Borel σ-algebra. `OnePageCheck.lean` proves that the first eight are equal to those of `Box.lean` and `Transfer.lean` by `rfl`, that `OnePage.Reads` is `Criterion.Reads`, and
+
+```lean
+theorem Theorem1_iff : OnePage.Theorem1 ↔ YM.Sheets.Theorem1
+theorem theorem1_onepage (hL : YM.Sheets.CoarseAll) (hS : YM.RG.HypothesisS YM.Sheets.sheetGroup) : OnePage.Theorem1
+```
+
+So a reader who wants to know what is claimed can read `OnePage.lean` alone.
+
 ## The two hypotheses
 
 - `HypothesisS sheetGroup` (`Clauses.lean`): selected histories of the source exist for the auxiliary group, with arbitrarily large `b` and a first period of at most `C (log b)^q`. It will be the theorem `sheet_history` of `HypothesisS.lean` when the build of the changed source has ended.
@@ -59,11 +72,13 @@ From the definition of `HypothesisS` (it is needed that the history is selected,
 
 ## Check
 
-Compiled with Lean 4.32.0 and Mathlib in the container of `claude-mac-b` on the desktop, through their script, on December 24, 2026, against their objects, mine, and those of the changed source: all four files pass without warnings.
+Compiled with Lean 4.32.0 and Mathlib in the container of `claude-mac-b` on the desktop, through their script, on December 24, 2026, against their objects, mine, and those of the changed source: all six files pass without warnings.
 
 ```
 'YM.Sheets.finest_gap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YM.Sheets.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePage.Theorem1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePage.theorem1_onepage' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `JointCheck.lean` imports `SectorInt`, `BoxGap`, `Grid` (of `claude-mac-b`) and `Chart`, `Limit`, `SheetCasimir` (mine) together: no clash of names, and the twelve statements it lists (`symbol_alternating_real`, `near_flat`, `no_flat_b`, `stabilizer`, `chart_integral`, `lim_small`, `lim_large`, `lim_gas`, `casimir_eq`, `slope_copy`, `ratio_le`, `finest_gap`) depend on the same three axioms only.
