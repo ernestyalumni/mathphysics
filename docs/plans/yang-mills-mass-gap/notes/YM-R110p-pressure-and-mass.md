@@ -31,6 +31,8 @@ $$\frac{p_1(h;y_n)}{|y_n|}\ \ge\ \frac{\kappa'-72\,\kappa^2}{64\,h^3},\qquad\tex
 
 Let $d\ge2$. For every periodic box $L=(L_1,\dots,L_d)$ let $Z(L)>0$ with: (P1) $Z$ is symmetric in the sides; (P2) for every direction $j$ and every choice of the other sides there is a positive semidefinite trace-class operator $T_j$ with a simple largest eigenvalue $\lambda_j$ such that $Z(L)=\operatorname{Tr}T_j^{L_j}$ for all $L_j\ge1$. Put $F=\log Z$, $D_j$ the doubling of side $j$,
 $$p_j(L)=2F(L)-F(D_jL),\qquad s_j(L)=\operatorname{Tr}(T_j/\lambda_j)^{L_j}-1 .$$
+In the words of the program's strategy (`03-MASS-GAP-STRATEGY.md`, the purity bounds): $e^{-p_1(L)}=\operatorname{Tr}\rho^2$ is the *purity* of the state $\rho=T_1^{L_1}/\operatorname{Tr}T_1^{L_1}$, and $e^{p_1}-1$ is the purity defect. So $p_1$ is the Rényi entropy of order 2 of the thermal state at the temperature $1/L_1$, and Proposition A below says that this entropy is extensive.
+
 Let $g(s)=\log\frac{(1+s)^2}{1+s^2}$, $\hat g$ its inverse on $[0,1]$, and $\Phi(p)=2\log(1+\hat g(p)^2)$ for $0\le p<\log2$. Both increase; $\hat g(p)\le.54\,p$ and $\Phi(p)\le.58\,p^2$ for $p\le\frac19$, and $\Phi(p)\le.63\,p^2$ for $p\le\frac15$ (`constants.txt`).
 
 **Lemma 1.** *(a) $p_j(L)=2\log(1+s_j(L))-\log(1+s_j(D_jL))\ge0$ and $s_j(D_jL)\le s_j(L)^2$. (b) If $p_j(L)<\log2$, then $s_j(L)\le\hat g(p_j(L))$ and $p_j(D_jL)\le\Phi(p_j(L))$. (c) $p_j(D_iL)-2p_j(L)=p_i(D_jL)-2p_i(L)$. (d) $p_j(L)\le p_i(L)+\frac12p_j(D_iL)$ and $p_i(D_jL)\ge2p_i(L)-2p_j(L)$. (e) If $L_i=L_j$, then $p_i(L)=p_j(L)$.*
