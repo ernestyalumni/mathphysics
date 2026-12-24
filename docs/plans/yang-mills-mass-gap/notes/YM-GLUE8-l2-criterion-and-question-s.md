@@ -119,6 +119,14 @@ Then every self-adjoint transfer matrix of m, in any lattice direction and at ev
 
 *Labels.* Lemma 2.3, Theorem 2.4, Corollary 2.5: **conjectured** (paper proofs, unreviewed; no computation). Scope: single-site blocks, nearest-neighbor pair factors, strictly positive, no gauge group, theta = 0 exactly. Nothing here concerns SU(2).
 
+### 2.3 After review (YM-GLUE8r, e751463eb), and priority
+
+*Priority.* YM-GLUE5d (Codex, ec8208dc1, 17:01 UTC on December 23) proves the theta = 0 case, and a range of small positive influence, on graphs of bounded degree with general positive clique weights. It precedes sections 2.1-2.2, which were written without knowledge of it and use the same exchange of two copies. What section 2 adds is the normal form (2.1): interaction only between exceptional values.
+
+*Sharper Lemma 2.3 (found by the reviewer).* The event {all sites of N are bad} depends on sites of the other parity only, so on E_J it is independent of X_J, and P(E contains A', bad set = N) <= z^{|N|} p^{|J|}. Summing over N gives P(E contains A) <= (z + p)^{|A|/2}, that is z_1 = (z + p)^{1/2}. Corollary 2.5 then holds for z < 1/(96 D^3), with gap at least (1/2) log(1/z) - const. Label: **conjectured**, rederived by me; the statements of 2.2 with z_1 = (4 max(z,p))^{1/4} remain valid and weaker.
+
+*Review.* YM-GLUE8r accepts Lemma 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4 and Corollary 2.5 (same model family as the author; a cross-family reading is still needed).
+
 ## Resume here
 
 State on December 23, 2026, 4:55 pm PT. Written and committed: section 1 (Job 1, complete) and sections 2.1-2.2 (Question S for theta = 0 in every dimension: positive answer, Corollary 2.5). Planned next, in this order:
