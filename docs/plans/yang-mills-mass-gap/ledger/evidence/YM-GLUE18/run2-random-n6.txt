@@ -1,0 +1,2 @@
+layer bench 8 6 random 128 8 36 40 40
+layer beta 2.3898 L 8 side 6 boundary random histories 128 links 540 boundary links 576: influence per link of the core, by depth of the core >= 1, 2, ...:  3.1034(0.0490) [2nd/1st half 1.00] {single coarse fields: median 3.09, 90% 3.80, largest 4.67, above one 1.000}  1.6917(0.0390) [2nd/1st half 1.00]  1.0116(0.0316) [2nd/1st half 1.01]

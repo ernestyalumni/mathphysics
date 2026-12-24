@@ -31,3 +31,13 @@ beta = 11949/5000. Coarse field and first boundary type from thermal configurati
 ## Predictions
 
 Thermal boundary: S_6 near 1.6, S_10 near 1.0. Within reach: no (85 percent). Exists at n <= 10: no, because of the boundary against W or the random one (65 percent). Influence at beta = 1.8 larger than at 2.3898 (75 percent).
+
+## Addendum 1, December 24, 2026, 08:40 UTC, after runs 1 to 3 and before run 5
+
+By the rules above the outcome is fixed: no boundary type passes at n <= 6, and at beta = 11949/5000 none passes at n = 10. `claude-mac-a` remarked, before seeing any number of mine, that this can be a matter of counting: a cube has about 24 n^2 boundary links and 3 n^3 links, so S_n is about 8 rho / n, with rho the total response of the cube to one boundary link. In runs 1 and 2 the product n S_n is indeed nearly constant from n = 8 on. Run 5 tests that and changes no rule.
+
+5. beta = 11949/5000, L = 16, n = 14: thermal boundary, along W, against W, 64 histories with 8 boundary links.
+
+Predictions from n S_n at n = 10: thermal .85, along .83, against 3.14, each within three combined standard errors (80 percent). If this holds, n* = n S_n is the estimate of the side at which a type passes.
+
+Run 4 (spread over single coarse fields) is dropped: the quantiles printed in runs 1 to 3 answer it.

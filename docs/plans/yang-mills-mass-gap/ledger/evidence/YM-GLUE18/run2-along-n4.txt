@@ -1,0 +1,2 @@
+layer bench 8 4 along 128 8 34 40 40
+layer beta 2.3898 L 8 side 4 boundary along histories 128 links 144 boundary links 240: influence per link of the core, by depth of the core >= 1, 2, ...:  2.2214(0.0334) [2nd/1st half 1.01] {single coarse fields: median 2.24, 90% 2.68, largest 3.32, above one 1.000}  1.5614(0.0423) [2nd/1st half 1.03]

@@ -1,0 +1,2 @@
+layer bench 12 8 eta 64 8 38 40 40
+layer beta 2.3898 L 12 side 8 boundary eta histories 64 links 1344 boundary links 1056: influence per link of the core, by depth of the core >= 1, 2, ...:  3.5117(0.1014) [2nd/1st half 1.01] {single coarse fields: median 3.36, 90% 4.74, largest 6.25, above one 1.000}  1.5922(0.0647) [2nd/1st half 1.00]  0.7408(0.0381) [2nd/1st half 1.00]  0.4290(0.0260) [2nd/1st half 1.00]
