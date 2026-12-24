@@ -561,7 +561,7 @@ struct History {
 #[allow(clippy::too_many_arguments)]
 fn run_worker(
     worker: usize, begin: usize, end: usize, beta: f64, t_max: usize, seed: u64,
-    top: &Topology, table: &OdeTable, times: &[usize], spacing: usize,
+    top: &Topology, table: &OdeTable, times: &[usize], spacing: usize, directions: usize,
 ) -> Vec<History> {
     if begin == end { return Vec::new(); }
     // Repaired by the reviewer: the original seeds differed by the increment of the
@@ -586,7 +586,7 @@ fn run_worker(
     let held: Vec<bool> = (0..links.len()).map(|e| {
         let (mut z, mu) = (e / 4, e % 4);
         let mut ok = true;
-        for nu in 0..4 { let c = z % top.l; z /= top.l; if nu != mu && c % spacing != 0 { ok = false; } }
+        for nu in 0..4 { let c = z % top.l; z /= top.l; if nu < directions && nu != mu && c % spacing != 0 { ok = false; } }
         ok
     }).collect();
     for history in begin..end {
@@ -776,8 +776,8 @@ fn main() {
         run_tests();
         return;
     }
-    if args.len() != 7 {
-        eprintln!("usage: program <beta> <L> <T> <H> <seed> <spacing>, or program test");
+    if args.len() != 8 {
+        eprintln!("usage: program <beta> <L> <T> <H> <seed> <spacing> <directions>, or program test");
         return;
     }
 
@@ -787,6 +787,7 @@ fn main() {
     let histories: usize = args[4].parse().expect("invalid H");
     let seed: u64 = args[5].parse().expect("invalid seed");
     let spacing: usize = args[6].parse().expect("invalid spacing");
+    let directions: usize = args[7].parse().expect("invalid number of directions");
     if !beta.is_finite() || beta < 0.0 || l < 2 || t_max == 0 || histories == 0 {
         eprintln!("require beta>=0, L>=2, T>=1, H>=1");
         return;
@@ -810,7 +811,7 @@ fn main() {
             let times_ref = &times;
             handles.push(scope.spawn(move || {
                 run_worker(worker, begin, end, beta, t_max, seed,
-                           top_ref, table_ref, times_ref, spacing)
+                           top_ref, table_ref, times_ref, spacing, directions)
             }));
         }
         for handle in handles {

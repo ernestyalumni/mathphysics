@@ -77,3 +77,9 @@ Run 6 (second program) is made for one direction as well, at beta = 2.0.
 **Rule.** As before. *A step in one direction contracts at every coupling* for typical pins if k > 0 by three standard errors at all eight couplings.
 
 **Predictions.** (7) Yes, smallest k above .1. Confidence 85 percent. (8) Two directions contract at all four couplings: 60 percent. Three directions do not at 2.0: 70 percent. (9) Expands at both couplings: 60 percent. (10) Contracts at both: 55 percent.
+
+## Third registration: volume, and the plain average
+
+Written after runs 6 to 10. One direction contracts at all eight couplings (smallest k = .152(2) at 1.8). The theorem written for the note needs the decay of the plain average A(T), not of the mean logarithm; the output files contain both. From here on both are reported, and a statement about decay must hold for both.
+(11) One direction, typical pins, L = 12, T = 40, 16 histories with two fields, beta = 1.8, 2.0, 11949/5000. (12) The same at beta = 1.8 with T = 80, L = 8, 32 histories, to see that the decay goes on.
+**Prediction.** Within three combined standard errors of L = 8; (12) the same slope on the later window. Confidence 85 percent.

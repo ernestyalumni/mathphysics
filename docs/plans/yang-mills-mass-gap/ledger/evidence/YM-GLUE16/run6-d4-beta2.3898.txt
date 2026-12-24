@@ -1,0 +1,10 @@
+independent_one_step.rs beta 2.3898 L 8 T 60 histories 64 seed 101 spacing 2 directions 4
+slope mean -2.696808037841e-2
+slope standard error 3.414229550061e-3
+n(1) average 8.620223858691e0
+n(2) average 7.635678950255e0
+n(4) average 6.260693600898e0
+n(8) average 5.015057464353e0
+n(30) average 5.115123010848e0
+n(60) average 5.916664846118e0
+mean plaquette 6.276310122793e-1
