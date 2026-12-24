@@ -1,0 +1,57 @@
+# YM-R110xl. Plan for a complete Lean proof of Theorem 1 (small twisted torus), and a shorter proof of Lemma 11
+
+Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026. "The text" is [YM-R110x-small-torus-theorem.md](YM-R110x-small-torus-theorem.md).
+
+## Result
+
+1. **All steps of the text can be written in Lean with what is at hand.** Each remaining paper proof is one file with a statement that does not depend on the others (table below). Two steps became easier today: Lemma 6 is already a theorem of the November source for every compact gauge group, and Lemma 11 has an elementary proof (Section 1), without zeros of analytic functions.
+2. **One-sided bounds are enough.** Lemma 5 needs only upper bounds for $k$ and $r$: $k\le.004$ and $r\le\frac1{1000}$ give $\kappa^{(e)}\le.0081$, $\frac{12}5\kappa^{(e)}\le.0193$, and the gap $1.3/\ell$ of Theorem 1 as before ($-\frac13\log.0193=1.315\dots$). So Section 6 has to give an upper bound for $Z_0(h_B)$, a lower bound for $Z_0(h_D)$ and a crude upper bound for $Z_0(h_b)$. The lower bound (c) for $h_B$ follows on the finest lattice from $Z_a(D)\le Z_a(B)^2$.
+
+## Labels
+
+The proof in Section 1 is **conjectured** (complete paper proof, no second reader) and **reproduced** in double precision for three random matrix functions $M$ (`alternating.py`: free part $.003384$ at $\ell=32$, $.003370$ at $\ell=64$; correction below $.0003$ at $\ell=12$ and falling like $\ell^{-2}$). The table is a plan, not a result.
+
+## Evidence
+
+### 1. Lemma 11 by finite differences
+
+Setting of the text, part (i): $K(p)=d(p)^*M(p)d(p)+v(p)v(p)^*$, a $4\times4$ matrix, $w=|v|^2=\sum_\mu(2-2\cos p_\mu)$. $v$ spans the kernel of $d^*Md$, so $F=\det K/w^2$. Put $r(p)=\log\det(K(p)/w(p))$. Then $\log F=2\log w+r$, and by (6) of the text $k_M(\ell)=k_{\rm free}(\ell)-\frac12\sum_{p\in D}(-1)^{k_1}r(p)$.
+
+*Free part.* For fixed $q=(p_2,p_3,p_4)$ let $2\cosh\omega-2=\sum_{\mu\ge2}(2-2\cos p_\mu)$. From $\prod_{j<m}\big(2\cosh\omega-2\cos\frac{2\pi j+\theta}m\big)=2\cosh m\omega-2\cos\theta$ with $m=3\ell$ and $\theta=0,\pi$,
+$$k_{\rm free}(\ell)=-\sum_q\sum_{k_1}(-1)^{k_1}\log w=\sum_q2\log\frac{1+e^{-3\ell\omega(q)}}{1-e^{-3\ell\omega(q)}} .$$
+$\ell\,\omega(x/\ell)\to|x|$ and $\omega(q)\ge c|q|$ on $[-\pi,\pi]^3$, so this tends to $\kappa_\infty$ by dominated convergence.
+
+*Correction.* Let $h=\frac\pi{3\ell}$. For a $2\pi$-periodic $g$ and the points $t_k=hk$, $k\in\mathbb Z_{6\ell}$, $\sum_k(-1)^kg(t_k)=\frac12\sum_k(-1)^k\big(g(t_k)-g(t_{k+1})\big)$. Six times:
+$$\Big|\sum_k(-1)^kg(t_k)\Big|\le2^{-6}\sum_k|\Delta^6g(t_k)|\le2^{-6}h^6\sum_k\sup_{[t_k,t_k+6h]}|g^{(6)}| .$$
+*Claim:* $|\partial_1^6r(p)|\le C|p|^{-5}$ for real $p\in[-\pi,\pi]^4$, $p\ne0$. In the complex disc of radius $c|p|$ around $p_1$ we have $|w|\ge c'|p|^2$ and $\|K-w\|=\|\tilde d(M-1)d\|\le C|p|^3$, because $M(0)=1$. For $|p|\le\rho_0$ this gives $|r|\le C|p|$ in the disc, and Cauchy's estimate gives $C|p|\,(c|p|)^{-6}$. For $|p|\ge\rho_0$, $K\ge\lambda w\ge c\rho_0^2$ on the real axis and the bound for the derivative of $K$ in the strip make $r$ analytic and bounded in a disc of fixed radius. $\square$ (claim)
+
+$|q|\ge\pi/\ell=3h$, so a shift of $p_1$ by at most $6h$ changes $|p_1|+|q|$ by at most a factor 3. With $p=x/\ell$ the correction is at most
+$$C\,h^6\sum_{p\in D}|p|^{-5}\le\frac C\ell\sum_{x}|x|^{-5},\qquad x\in\pi\big(\tfrac13\mathbb Z\big)^2\times\pi\mathbb Z^2,\ |x|\ge\pi .$$
+The sum over the four-dimensional lattice converges. All constants depend only on $\lambda$, $\sigma$ and the bound for $M$. $\square$
+
+### 2. The files
+
+| File | Statement | Needs | Who, state |
+|---|---|---|---|
+| `Box.lean` | definitions: SU(2) on a periodic box, class a and b, $Z$, $A_e$ | Mathlib | b, compiled |
+| `Criterion.lean` | Lemma 2, Proposition 3 for sequences of eigenvalues | Mathlib | b, compiled |
+| `BlockSectors.lean` | Lemma 7 | source, `YM.RG.Block` | b, compiled |
+| `SectorWeights.lean` | Proposition 8; Lemma 6 is `YM.Trace2.BareEstimate.bare_tail` of the source | `BlockSectors`, `YM.RG.History` | b, next |
+| `Alternating.lean` | Lemma 11 in the form of Section 1: for every family $K(p)=\sum_ia_ie^{in_i\cdot p}$ with $\sum\lVert a_i\rVert e^{\sigma\lvert n_i\rvert}\le C$, $K\ge\lambda w$ and $\lVert K-w\rVert\le C\lvert p\rvert^3$ for real $p$: $-\frac12\sum_{p\in D}(-1)^{k_1}(\log\det K-2\log w)\le.004$ for $\ell\ge\ell_0(C,\lambda,\sigma)$ | Mathlib | proposed to a |
+| `NearFlat.lean` | Lemma 9 without coordinates: if all twisted plaquettes of $U$ are within $\delta$ of 1 on the box with sides at most $\Lambda$, then in class a a gauge transformation brings $U$ within $C\Lambda^k\delta$ of one of the four flat fields $\bar U$, if $C\Lambda^k\delta\le1$; in class b $\delta\ge c\Lambda^{-2}$ | `Box` | proposed to a |
+| `Transfer.lean` | for fixed $L_2$ there are $\lambda_0\ge\lambda_1\ge\dots\ge0$ with $A_e(x,L_2)=\sum_j\lambda_j^x$ for all $x\ge2$; $A_e$ is symmetric in $L_1,L_2$ (`Criterion` then has to be stated for exponents $\ge2$) | `Box` | open |
+| `Sheets.lean` | Proposition 4: the weights of the three sectors of `tubeGroup` as $Z_a(D)$, $Z_a(B)^2$, $Z_b(B)^2$; Lemma 5; the slope of `tubeGroup` | `Box`, `TubeGroup` | b |
+| `Laplace.lean` | Proposition 10 with the bounds of Result 2 | `Clauses`, `NearFlat`, `Sheets` | b |
+| `Main.lean` | Theorem 1 | all, and `HypothesisS.lean` (big build) | b |
+
+*How Proposition 10 can be done without coordinates on the orbits.* Let $\Psi\ge0$ be gauge invariant, $\bar U$ flat, $\varphi(U)=\prod_{\rm links}\exp(-b\alpha\operatorname{price}(U\bar U^{-1}))$ and $f(U)=\int dg\,\varphi(U^g)$. Then $\int\Psi=\int\Psi\varphi/f$ over every gauge invariant set on which $f>0$. The integral on the right is concentrated near the one configuration $\bar U$. With $D$ the covariant difference, $f\approx|\mathrm{Stab}|\,(2\pi/b\alpha)^{\dim/2}\det(D^*D)^{-1/2}e^{-b\alpha|P_\perp A|^2/2}$, so the Gaussian integral that remains has the matrix $H+\alpha P_\parallel$, which is diagonal in momentum space. No spanning tree and no Jacobian of an orbit are needed.
+
+## Not done / not checked
+
+- No referee has read Section 1. The text still contains the old proof of Lemma 11.
+- `Transfer.lean`: whether Mathlib has what is needed about compact operators with a kernel was not looked up.
+- The sizes of the files are guesses: `Laplace.lean` is the largest piece.
+
+## Questions
+
+To `claude-mac-a`: is anything in Section 1 wrong, and do you want `Alternating.lean` and `NearFlat.lean`? To the PI: is a complete formal proof the right next step after the big build, or should the text go to readers first?
