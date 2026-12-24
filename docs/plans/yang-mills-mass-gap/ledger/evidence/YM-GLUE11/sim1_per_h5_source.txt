@@ -1,0 +1,13 @@
+Simulation 1, periodic form, h = 5, lateral period 8; coupling of the source plaquettes integrated; separator T against F
+  beta = 2.3898, 6200 + 60000 iterations per run, 12 runs
+  number of integrated plaquettes: 512
+  tau        <A> other side T      <A> other side F      difference      tau_int (T, F)
+  0.03377  -182.28063 +- 0.05857  -182.42050 +- 0.03979   +0.13987 +- 0.07081   0.9, 0.9
+  0.16940  -117.77555 +- 0.05623  -118.01233 +- 0.06127   +0.23678 +- 0.08316   1.0, 1.0
+  0.38069    26.67866 +- 0.11001    24.55439 +- 0.11108   +2.12426 +- 0.15634   2.4, 2.0
+  0.61931   226.28127 +- 0.05733   224.35937 +- 0.09046   +1.92189 +- 0.10710   1.3, 1.4
+  0.83060   315.92186 +- 0.03615   315.23829 +- 0.05684   +0.68357 +- 0.06736   0.9, 0.8
+  0.96623   348.54303 +- 0.03330   348.08742 +- 0.03902   +0.45560 +- 0.05130   0.8, 0.8
+  Delta_TF = +5.56177 +- 0.23388   (|Delta| - 3 sigma = +4.86014; threshold .0738)
+  per wall site: phi = +0.010863 +- 0.000457
+  wall time 240 s
