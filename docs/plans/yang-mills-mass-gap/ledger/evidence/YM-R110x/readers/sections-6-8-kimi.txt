@@ -1,0 +1,306 @@
+## 1. Lemma 9(ii): **CORRECT**
+
+The constant \(5\) and the condition \(\Lambda\delta<2\) are both right.
+
+On nonwrapping links both flat fields equal \(1\), so
+\[
+|\tau_x-\tau_{x+\mu}|\le\delta .
+\]
+Put \(t=\tau_0\). For the wrapping link in direction \(\mu\) on the axis, its initial point is at distance \(L_\mu-1\) from the origin. Hence
+\[
+|t\bar\Omega_\mu t^{-1}-\bar\Omega'_\mu|
+\le (L_\mu-1)\delta+\delta\le\Lambda\delta .
+\]
+For \(\mu=1,2\), different signs would make the left side equal to \(2\). Thus \(\Lambda\delta<2\) forces \(s_\mu=s'_\mu\).
+
+For \(\mu=3,4\), write \(t=a+\omega\), with \(\omega\) the vector part. The quaternion identity
+\[
+te_jt^{-1}-e_j=(te_j-e_jt)t^{-1}=2(\omega\times e_j)t^{-1}
+\]
+gives
+\[
+2|\omega\times e_j|\le\Lambda\delta,\qquad j=1,2.
+\]
+Since
+\[
+|\omega\times e_1|^2+|\omega\times e_2|^2\ge|\omega|^2,
+\]
+we obtain
+\[
+|\omega|^2\le 2\left(\frac{\Lambda\delta}{2}\right)^2,
+\qquad\text{so}\qquad
+|\omega|\le\frac{\Lambda\delta}{\sqrt2}.
+\]
+For the appropriate sign,
+\[
+|t\mp1|^2=2(1-|a|)\le2|\omega|^2,
+\]
+and therefore \(|t\mp1|\le\Lambda\delta\). Finally, every \(x\) can be joined to \(0\) by at most \(4\Lambda\) nonwrapping steps, giving
+\[
+|\tau_x\mp1|\le4\Lambda\delta+\Lambda\delta=5\Lambda\delta .
+\]
+No stronger hypothesis than \(\Lambda\delta<2\) is being used implicitly.
+
+## 2. Formula (7): **CORRECT**
+
+The required properties are:
+
+- \(\Psi\) is gauge invariant and vanishes on \(\{A=0\}\);
+- \(A\) is gauge invariant, by invariance of normalized Haar measure on the gauge group;
+- \(dU\) is invariant under \(U\mapsto U^{\tau^{-1}}\);
+- the usual integrability required for Fubini holds; in the application this follows from the positive lower bound proved for \(A\).
+
+Indeed, \(\Psi/A\) is gauge invariant, and
+\[
+\begin{aligned}
+\int\Psi\,dU
+&=\sum_{\bar U}\int d\tau\int dU\,
+ \frac{\Psi(U)}{A(U)}\,
+ h([U^\tau\bar U^{-1}])  \\
+&=\sum_{\bar U}\int dU\,
+ \frac{\Psi(U)}{A(U)}\,h([U\bar U^{-1}]).
+\end{aligned}
+\]
+The four flat fields are counted correctly. They are the four choices of \((s_1,s_2)\). Although \(A\) itself contains a sum over the same four fields, this does **not** produce sixteen terms after the substitution: the outer sum simply gives four terms, each with the full \(A\) in its denominator.
+
+## 3. Proposition 10(iv): **GAP**
+
+The constants, powers, and error budget are correct, but the lower bound literally invokes (7) outside its stated hypotheses. This is repairable; see the end of this item.
+
+### Upper-bound localization
+
+From Lemma 9(i), on a cover with \(\Lambda=6P\),
+\[
+\Delta^2\le32\Lambda^2S_a
+\le32(6P)^2(108P^4t_0^2)
+=124416P^6t_0^2 .
+\]
+Since \(\sqrt{124416}<360\), the choice
+\[
+r_0=360P^3t_0
+\]
+is sufficient.
+
+The equation \(D^*D\xi_0=D^*w\) gives
+\[
+|D\xi_0|\le|w|,
+\qquad
+|\xi_0|\le\frac{\Lambda}{2}|w|.
+\]
+Using \(|X|\le36P^4\) and \(|w|\le\sqrt{12|X|}\,\|w\|\), for \(\|w\|\le1.1r_0\),
+\[
+\|\xi_0\|
+\le|\xi_0|
+\le \frac{6P}{2}\sqrt{12\cdot36P^4}\,(1.1r_0)
+<69P^3r_0 .
+\]
+Thus a fixed sufficiently large \(C_1\) in
+\[
+r_1=C_1P^3r_0=360C_1P^6t_0
+\]
+does ensure \(\|\xi_0\|\le r_1/32\).
+
+For \(\|\xi-\xi_0\|\le r_1/16\), both \(\xi\) and \(w\) are \(O(r_1)\), and the gauge coordinate relation gives
+\[
+w^\tau=w-D\xi+O(r_1^2).
+\]
+Consequently the support condition \(\|w^\tau\|\le r_1\) holds, and
+\[
+D^*w^\tau=D^*D(\xi_0-\xi)+O(r_1^2).
+\]
+The squared-norm error is \(O(Vr_1^3)\), hence \(O(bVr_1^3)\) in the exponent. The Gaussian tail is negligible because
+\[
+|D^*D\xi|\ge\frac4{\Lambda^2}|\xi|.
+\]
+
+### Lower-bound localization, signs, and \(c_0\)
+
+With \(r=t_0/20\), if both \(U\) and \(U^\tau\) are within \(r\) of flat fields, the two flat fields differ by a gauge transformation with \(\delta\le Cr\). Since \(P t_0\to0\), Lemma 9(ii) applies for large \(b\). It gives:
+
+- the same flat field \(\bar U'=\bar U\);
+- \(\tau\) close to either \(+1\) or \(-1\);
+- \(\|[\pm\tau]\|\le CPr\) for one sign.
+
+These are the only two regions that contribute. They are disjoint for small \(r\), and \(-\tau\) has the same gauge action as \(\tau\). Thus the factor \(2\) is correct.
+
+The Haar powers are also correct:
+\[
+dU\sim c_0^{4|X|}\,dw,\qquad
+d\tau\sim c_0^{|X|}\,d\xi .
+\]
+Therefore each of the four terms has the prefactor
+\[
+\frac{c_0^{4|X|}}{2c_0^{|X|}}
+=\frac12c_0^{3|X|},
+\]
+and summing four terms gives
+\[
+2c_0^{3|X|}\frac{T_X}{O_X}=\mathcal G_X .
+\]
+
+### Error terms
+
+The displayed terms have the stated origins:
+
+- \(Vb^{-11/10}\): from \(E\);
+- \(V\mu^\theta t_0^2\): from the loop terms;
+- \(bVr_1^3\): the dominant nonlinear/Gaussian localization error;
+- \(V e^{-\mu^2/(CP^2)}\): from the Gaussian tail outside \(\|w\|\le t_0/20\), since
+  \[
+  \beta\frac{r^2}{\Lambda^2}\asymp \frac{\mu^2}{P^2}.
+  \]
+
+Other elementary errors are dominated by these. For example:
+
+- \(bVt_0^3=V\mu^3b^{-1/2}\);
+- the lower-bound \(\tau\)-localization can produce \(bVP^3t_0^3\), still dominated by \(bVr_1^3\);
+- Haar Jacobian errors such as \(Vr_1^2\) and \(VP^2t_0^2\) are absorbed by the displayed terms for large \(b\);
+- dimensional factors in Gaussian tail estimates are absorbed by slightly weakening the exponential constant.
+
+Finally,
+\[
+bVr_1^3
+=C\,bP^4(P^6t_0)^3
+=CP^{22}\mu^3b^{-1/2},
+\]
+so the main term is correct. The large-plaquette error is not missing from (5): (5) concerns the sector without large plaquettes; the comparison with \(e^{-\lambda'\mu^2}\) is made separately in part (v).
+
+### The actual gap
+
+For the lower bound, the same \(\Psi\)—the density restricted to configurations without large plaquettes—need not vanish where \(A=0\) when \(r=t_0/20\). Absence of large plaquettes only gives localization at scale \(r_0\), and \(r_0\gg r\). Thus (7) cannot literally be applied to that \(\Psi\).
+
+The repair is straightforward: apply (7) to \(\Psi\mathbf1_{\{A>0\}}\). Since \(\Psi\ge0\),
+\[
+\int\Psi\,dU\ge\int_{\{A>0\}}\Psi\,dU .
+\]
+Moreover, \(h([U\bar U^{-1}])>0\) implies \(A(U)>0\), so the indicator disappears from the resulting four integrals. The stated lower bound then follows without any additional error term.
+
+## 4. Lemma 11: **CORRECT**
+
+### (i) Constants and (6)
+
+For one momentum and one color,
+\[
+K(p)=d(p)^*M(p)d(p)+vv^*
+=w+d^*(M-1)d\ge\lambda w,
+\]
+and
+\[
+F(p)=\frac{\det K(p)}{w(p)^2}
+=w^2\det(K/w).
+\]
+The Gaussian integration gives
+\[
+\frac{T_X}{O_X}
+=(\pi/\beta)^{9|X|/2}\prod_pF(p)^{-1/2}.
+\]
+Because \(|D|=2|B|\), all site factors, powers of \(c_0\), and prefactors \(2\) cancel in \(k_M\). The even \(k_1\) are exactly the momenta of \(B\), yielding
+\[
+k_M(\ell)
+=-\frac12\sum_{p\in D}(-1)^{k_1}\log F(p),
+\]
+which is (6), including its sign.
+
+### (ii) Products and limit
+
+For \(M=1\), \(K=wI\), so \(F=w^2\). With \(n=3\ell\),
+\[
+\prod_{k_1\ {\rm even}}w=2\cosh(n\omega)-2,\qquad
+\prod_{k_1\ {\rm odd}}w=2\cosh(n\omega)+2 .
+\]
+Consequently the fixed-\(q\) contribution is
+\[
+\log\frac{2\cosh(n\omega)+2}{2\cosh(n\omega)-2}
+=2\log\frac{1+e^{-n\omega}}{1-e^{-n\omega}} .
+\]
+For \(q=x/\ell\),
+\[
+n\omega\longrightarrow3|x|,\qquad n\omega\ge c|x|,
+\]
+and the summand is dominated by a constant multiple of \(e^{-c|x|}\). Dominated convergence therefore gives exactly the stated lattice sum.
+
+For a numerical check, write
+\[
+r^2=\frac{m_2^2}{9}+m_3^2+m_4^2,\qquad n=9r^2,
+\]
+so \(3|x|=\pi\sqrt n\). Since each summand is \(4e^{-\pi\sqrt n}+O(e^{-3\pi\sqrt n})\), the first contributions are
+\[
+\begin{aligned}
+&16e^{-3\pi}=0.001291192281\ldots,\\
+&32e^{-\pi\sqrt{10}}=0.001551004702\ldots,\\
+&32e^{-\pi\sqrt{13}}=0.00038531958\ldots,\\
+&48e^{-\pi\sqrt{18}}=0.00007810568\ldots .
+\end{aligned}
+\]
+Continuing the same multiplicity enumeration over the integer lattice gives
+\[
+\boxed{\kappa_\infty=0.0033628\ldots}
+\]
+as claimed.
+
+### (iii) The correction
+
+On \(|z|\le c\sqrt{w(p)}\), for sufficiently small fixed \(c\),
+\[
+|d(p_1+z,q)|^2\le Cw(p),\qquad
+|w(p_1+z,q)|\ge\frac12w(p).
+\]
+For small \(w(p)\), \(M(0)=1\) implies \(|M-1|\le C\sqrt w\), hence \(K/w=I+O(\sqrt w)\) and \(|g|\le C\sqrt w\). For \(w\) bounded away from zero, one starts with \(\det(K/w)\ge\lambda^4\) on the real axis and chooses the disc small enough to keep the determinant in \(\operatorname{Re}\ge\lambda^4/2\). Thus the asserted analytic bound on \(g\) is justified.
+
+The difference identity has the correct sign:
+\[
+\sum_{k_1}(-1)^{k_1}\Delta f=-2\sum_{k_1}(-1)^{k_1}f.
+\]
+Iterating nine times gives
+\[
+\sum_p(-1)^{k_1}g(p)
+=-2^{-9}\sum_p(-1)^{k_1}\Delta^9g(p).
+\]
+Cauchy’s estimate applies when \(20h\le c\sqrt w\); in the complementary case the trivial finite-difference estimate suffices because \(h/\sqrt w\) is bounded below. This yields
+\[
+|\Delta^9g(p)|
+\le C\sqrt w\left(\frac h{\sqrt w}\right)^9 .
+\]
+Using \(\sqrt w\ge2|p|/\pi\) and \(h\asymp1/\ell\), the correction is bounded by
+\[
+\frac C\ell\sum_p|\ell p|^{-8}.
+\]
+The points \(\ell p\) belong to \(\frac\pi3\mathbb Z^4\), and the twist ensures \(|\ell p|\ge\pi\). The four-dimensional sum with exponent \(-8\) converges. Hence the correction is \(O(1/\ell)\), uniformly in \(M\).
+
+## 5. Section 8: **CORRECT**
+
+The asymptotics give
+\[
+e^k=(1+o(1))e^{\kappa_\infty},\qquad r\to0 .
+\]
+Also \(2e^{-\kappa_\infty}>1\), so Lemma 5 applies for sufficiently large \(b\), for either sign \(\tau\). Its limiting bound is
+\[
+-\log(2e^{-\kappa_\infty}-1).
+\]
+Numerically,
+\[
+2e^{-0.0033628}-1=0.9932856958\ldots,
+\]
+and therefore
+\[
+-\log(2e^{-\kappa_\infty}-1)=0.00673695\ldots .
+\]
+Thus \(\kappa^{(e)}\le0.007\) for sufficiently large \(b\), uniformly in \(N\).
+
+Proposition 3 then gives
+\[
+(\lambda_2^{(e)}/\lambda_1^{(e)})^{3\ell}
+\le\frac{12}{5}(0.007)=0.0168 .
+\]
+Hence
+\[
+\log\frac{\lambda_1^{(e)}}{\lambda_2^{(e)}}
+\ge\frac{-\log(0.0168)}{3\ell}
+=\frac{1.362125\ldots}{\ell}
+>\frac{1.3}{\ell}.
+\]
+The numerical claims are correct.
+
+## Most serious problem
+
+The only genuine defect I found is the **lower-bound application of (7) in Proposition 10(iv)**: the stated \(\Psi\) need not vanish on \(\{A=0\}\). It is a logical gap as written, but it is easily repaired by inserting \(\mathbf1_{\{A>0\}}\) as explained above; the constants, Gaussian factors, and error estimate (5) then remain unchanged.

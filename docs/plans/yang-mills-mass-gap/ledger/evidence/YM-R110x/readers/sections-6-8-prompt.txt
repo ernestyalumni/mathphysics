@@ -1,0 +1,12 @@
+You are the referee of a mathematics journal. Below is a paper, Sections 1 to 8. Sections 6, 7 and 8 are new. Check them line by line, with the definitions of Sections 1, 2 and 4. Be adversarial: I want errors, not praise.
+
+Do this in order.
+1. Lemma 9 (ii): verify every inequality, including the constant 5 and the condition Lambda*delta < 2.
+2. Formula (7): verify it, including which properties of Psi and A are used, and whether the four flat fields are counted correctly.
+3. Proposition 10 (iv), upper bound and lower bound: verify the size of xi_0, the choice of r_1, the claim about the tau that contribute, the factor 2 from the two signs, the powers of c_0, and every term of (5) including the main term P^22 mu^3 b^(-1/2). Is any error term missing?
+4. Lemma 11: verify (i) the constants and formula (6), (ii) the two product formulas and the limit, (iii) the claim about g on the disc, the identity with the ninth difference, the bound for the ninth difference in both cases, and the convergence of the sum in four dimensions. Compute kappa_infinity yourself.
+5. Section 8: do the numbers give kappa <= .007 and the gap 1.3/l?
+
+For every item answer CORRECT, ERROR (state the wrong step and what is right) or GAP (state what has to be added). Then list the most serious problem that you found, if there is one. Do not summarize the paper.
+
+[Sections 1 to 8 of notes/YM-R110x-small-torus-theorem.md as of commit 8fbdb78b followed]
