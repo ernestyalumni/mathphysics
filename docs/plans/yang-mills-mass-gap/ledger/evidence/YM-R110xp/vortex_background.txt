@@ -1,0 +1,9 @@
+e(1) = 1.7187964545, e(1+i) = 1.88e-16, e(i) = -1.7187964545
+largest error of the twisted boundary conditions of n: 1.3e-15
+Dirichlet energy per cell = 12.56637 (4 pi = 12.56637), int |d3n x d4n|^2 = 51.2513
+continuum action, linear profiles: minimum 12.2368 at v = 1.31, w = 1.50; self-dual value pi^2 = 9.8696
+lattice check, box (3n,6n;n,n), v = w = 1.25: value of the formula 12.4360
+  n =  4: S = 12.01545, largest plaquette 1-eps a0 = 6.4764e-2 (times n^4: 16.58)
+  n =  8: S = 12.33560, largest plaquette 1-eps a0 = 5.7601e-3 (times n^4: 23.59)
+  n = 12: S = 12.39187, largest plaquette 1-eps a0 = 1.1041e-3 (times n^4: 22.89)
+  n = 16: S = 12.41129, largest plaquette 1-eps a0 = 3.6059e-4 (times n^4: 23.63)
