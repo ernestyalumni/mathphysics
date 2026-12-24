@@ -1,0 +1,346 @@
+lean
+LICENSE
+NOTES.md
+NOTICE
+README.md
+SOURCES.sha256
+third_party_licenses
+THIRD_PARTY.md
+../LICENSE
+=== YangMills/WilsonProof/NativeSupport/YM/Extra/WEAK_SCALING_ACTLAW/Color.lean
+@@ -21,3 +21,3 @@
+   obtain ⟨x,y,hxy⟩ := h.nonabelian
+-  exact (h.ideals V (fun x y _ => he x y)).resolve_left (fun e => hxy ((Submodule.mem_bot ℝ).mp (e ▸ he x y)))
++  exact (h.ideals_of_brackets V (fun x y => he x y)).resolve_left (fun e => hxy ((Submodule.mem_bot ℝ).mp (e ▸ he x y)))
+ 
+@@ -58,3 +58,3 @@
+   have ht := adInvariant B hB
+-  apply invariant_scalar h _ _ ht
++  apply invariant_scalar h _ _ hB ht
+   intro x y; apply sub_eq_zero.mp
+=== YM/AnalyticBridge/VERIFIED_RESET_STEP/Projection.lean
+@@ -38,3 +38,3 @@
+     change logHessian f _ _ = _; rw [wedge_adj,wedge_adj,hessian_color hG hf]; rfl
+-  obtain ⟨t,ht⟩ := bilinear_real hG M (bilinear_infinitesimal M h)
++  obtain ⟨t,ht⟩ := bilinear_real hG M (bilinear_infinitesimal M h) h
+   change M x y = M (spike G) (spike G) * _; simp_rw [ht,real_inner_self_eq_norm_sq,spike_norm hG]; ring
+=== YM/Further/ITERATION_RECIPE_PRODUCER/Menu.lean
+@@ -98,25 +98,2 @@
+ 
+-theorem issue (hG : G.Simple) (hs : Package s K q e v P.l P.γ P.b) (hd : Designing K q)
+-    (hv : Rebuild.Open V (s.paper q v)) (H : QuantumCosts) (D : Rolls (s.paper q v)) (extraW : ℕ → ℕ → ℝ) :
+-    ∃ (B : Beam K D) (R : Radios K D), (∀ i j,extraW i j ≤ R.W i j) ∧
+-      ∀ (u : ℕ → ℕ → Postage) (m : ℕ → ℕ) (f : ℕ → Focus) (extra : ℕ → ℝ), (∀ i,0 < extra i) →
+-      ∃ T : Protection D,T.theta ≤ extra ∧
+-        ∀ (rate : ℕ → ℝ) (t : ℕ → ℕ) (F : Rebuild.Fuel D) (W₀ : Supply.Delays T), ∀ c d x,
+-          ∃ W : Supply.Delays T, Boost W₀ W ∧ Equip H V F W B R e u m f c d x ∧
+-          ∀ r : ℝ,∃ Y : Bar W,r ≤ Y.value ∧ ∀ J : Wait Y,
+-            ∃ I : Wait Y, Behind J I ∧ Billed I e f ∧ (∃ a : Levels G,Paid I a) ∧
+-              ∀ a : Levels G,Paid I a → Attenuated (B.price u) a rate t := by
+-  obtain ⟨B,R,hW,hR⟩ := hs.receive hd D extraW
+-  refine ⟨B,R,hW,fun u m f extra hx => ?_⟩
+-  obtain ⟨T,hT,h⟩ := hR u m f extra hx
+-  refine ⟨T,hT,fun rate t F W₀ c d x => ?_⟩
+-  obtain ⟨W,hw,hb⟩ := Begins.issue hG hv H F W₀
+-  obtain ⟨W',he,hL,hm,hd,hB,ht,hR,h⟩ := h rate t W c d x
+-  refine ⟨W',hw.chain he,⟨hb.later he,hL,hm,hd,hB,ht,hR⟩,fun r => ?_⟩
+-  obtain ⟨Y,hY,hy⟩ := h r
+-  refine ⟨Y,hY,fun J => ?_⟩
+-  obtain ⟨I,hI,hf,ha,h⟩ := hy J
+-  refine ⟨I,hI,hf,ha,fun a ha => ?_⟩
+-  obtain ⟨M,H,h⟩ := h a ha
+-  exact h.sized
+ end YM.Further.IterationRecipe
+=== YM/Gauge/Casimir.lean
+@@ -21,2 +21,15 @@
+ 
++/-- The group acts on the Lie algebra by automorphisms. -/
++theorem groupSimple_adjoint_ad (u : G.El) (x y : G.Color) :
++    G.adjoint u (G.ad x y) = G.ad (G.adjoint u x) (G.adjoint u y) := by
++  apply G.colorMat_injective
++  have hu : star (G.mat u) * G.mat u = 1 := G.mat_star_mul u
++  have key (A B : G.Mat) : G.mat u * (A * B) * star (G.mat u) =
++      (G.mat u * A * star (G.mat u)) * (G.mat u * B * star (G.mat u)) := by
++    calc G.mat u * (A * B) * star (G.mat u)
++        = G.mat u * A * 1 * B * star (G.mat u) := by simp only [mul_one, mul_assoc]
++      _ = G.mat u * A * (star (G.mat u) * G.mat u) * B * star (G.mat u) := by rw [hu]
++      _ = _ := by simp only [mul_assoc]
++  simp only [mat_adjoint, colorMat_ad, conjugate, mul_sub, sub_mul, key]
++
+ theorem Simple.nonabelian (h : G.Simple) : ∃ x y, G.ad x y ≠ 0 := by
+@@ -30,3 +43,4 @@
+ theorem Simple.ideals (h : G.Simple) (I : Submodule ℝ G.Color)
+-    (H : ∀ x y, y ∈ I → G.ad x y ∈ I) : I = ⊥ ∨ I = ⊤ := by
++    (H : ∀ x y, y ∈ I → G.ad x y ∈ I) (K : ∀ u y, y ∈ I → G.adjoint u y ∈ I) :
++    I = ⊥ ∨ I = ⊤ := by
+   have hle : I.map G.colorMat ≤ G.lie := by
+@@ -37,3 +51,6 @@
+     exact ⟨G.ad (G.projectColor X) c, H _ c hc, by rw [colorMat_ad, G.colorMat_project_self hX]⟩
+-  rcases h.2 _ hle hb with hbot | htop
++  have hg : ∀ u : G.El, ∀ y ∈ I.map G.colorMat, G.conjugate u y ∈ I.map G.colorMat := by
++    rintro u y ⟨c, hc, rfl⟩
++    exact ⟨G.adjoint u c, K u c hc, G.mat_adjoint u c⟩
++  rcases h.2 _ hle hb hg with hbot | htop
+   · left
+@@ -51,2 +68,23 @@
+ 
++/-- A subspace that contains all brackets is everything. No invariance has to be checked. -/
++theorem Simple.ideals_of_brackets (h : G.Simple) (I : Submodule ℝ G.Color)
++    (H : ∀ x y, G.ad x y ∈ I) : I = ⊥ ∨ I = ⊤ := by
++  right
++  have hw (x y) : G.ad x y ∈ Submodule.span ℝ {w : G.Color | ∃ x y : G.Color, G.ad x y = w} :=
++    Submodule.subset_span ⟨x, y, rfl⟩
++  have top : Submodule.span ℝ {w : G.Color | ∃ x y : G.Color, G.ad x y = w} = ⊤ := by
++    refine (h.ideals _ (fun x y _ => hw x y) (fun u y hy => ?_)).resolve_left ?_
++    · refine Submodule.span_induction (p := fun z _ => G.adjoint u z ∈
++        Submodule.span ℝ {w : G.Color | ∃ x y : G.Color, G.ad x y = w}) ?_ ?_ ?_ ?_ hy
++      · rintro _ ⟨a, b, rfl⟩; rw [groupSimple_adjoint_ad]; exact hw _ _
++      · rw [map_zero]; exact Submodule.zero_mem _
++      · intro a b _ _ ha hb; rw [map_add]; exact Submodule.add_mem _ ha hb
++      · intro t a _ ha; rw [map_smul]; exact Submodule.smul_mem _ t ha
++    · obtain ⟨x, y, hne⟩ := h.nonabelian
++      intro he
++      exact hne ((Submodule.mem_bot ℝ).mp (he ▸ hw x y))
++  rw [eq_top_iff, ← top, Submodule.span_le]
++  rintro _ ⟨x, y, rfl⟩
++  exact H x y
++
+ theorem Simple.nontrivial_color (h : G.Simple) : Nontrivial G.Color := by
+@@ -97,5 +135,27 @@
+ 
+-/-- Every real symmetric Lie-invariant form has this shape. -/
++/-- The Killing form is invariant under the whole group. -/
++theorem minusKilling_group (u : G.El) (x y : G.Color) :
++    G.minusKilling (G.adjoint u x) (G.adjoint u y) = G.minusKilling x y := by
++  let A : Module.End ℝ G.Color := G.adjoint u
++  let A' : Module.End ℝ G.Color := G.adjoint u⁻¹
++  have hinv : A' * A = 1 := by
++    apply LinearMap.ext; intro z
++    change G.adjoint u⁻¹ (G.adjoint u z) = z
++    rw [← G.adjoint_mul, inv_mul_cancel, G.adjoint_one]
++  have hcov (x : G.Color) : (G.ad (G.adjoint u x) : Module.End ℝ G.Color) = A * G.ad x * A' := by
++    apply LinearMap.ext; intro z
++    change G.ad (G.adjoint u x) z = G.adjoint u (G.ad x (G.adjoint u⁻¹ z))
++    rw [groupSimple_adjoint_ad, ← G.adjoint_mul, mul_inv_cancel, G.adjoint_one]
++  change - trace ℝ G.Color (G.ad (G.adjoint u x) * G.ad (G.adjoint u y)) =
++    - trace ℝ G.Color (G.ad x * G.ad y)
++  have e : (A * G.ad x * A') * (A * G.ad y * A') = A * (G.ad x * G.ad y * A') := by
++    calc (A * G.ad x * A') * (A * G.ad y * A')
++        = A * G.ad x * (A' * A) * G.ad y * A' := by simp only [mul_assoc]
++      _ = A * (G.ad x * G.ad y * A') := by rw [hinv]; simp only [mul_one, mul_assoc]
++  rw [hcov, hcov, e, LinearMap.trace_mul_comm, mul_assoc, hinv, mul_one]
++
++/-- Every real symmetric form that the group leaves invariant has this shape. -/
+ theorem invariant_scalar (h : G.Simple) (B : G.Color →ₗ[ℝ] G.Color →ₗ[ℝ] ℝ)
+     (hs : ∀ x y, B x y = B y x)
++    (hg : ∀ u x y, B (G.adjoint u x) (G.adjoint u y) = B x y)
+     (hi : ∀ x y z, B (G.ad x y) z = - B y (G.ad x z)) :
+@@ -116,8 +176,21 @@
+     rw [hA, hi, ad_skew, hA]
++  have inner_inv (u : G.El) (x y : G.Color) : ⟪G.adjoint u x, G.adjoint u y⟫_ℝ = ⟪x, y⟫_ℝ := by
++    rw [real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two,
++      real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two,
++      ← map_add, G.norm_adjoint, G.norm_adjoint, G.norm_adjoint]
++  have hgrp (u : G.El) (y : G.Color) : A (G.adjoint u y) = G.adjoint u (A y) := by
++    apply ext_inner_right ℝ
++    intro z
++    have hz : G.adjoint u (G.adjoint u⁻¹ z) = z := by
++      rw [← G.adjoint_mul, mul_inv_cancel, G.adjoint_one]
++    rw [← hz, hA, hg, inner_inv, hA]
+   have he : Module.End.eigenspace A c = ⊤ := by
+-    apply Or.resolve_left (h.ideals _ ?_)
++    apply Or.resolve_left (h.ideals _ ?_ ?_)
+     · exact Module.End.hasEigenvalue_of_hasEigenvector (ha.hasEigenvector_eigenvectorBasis rfl i)
+-    intro x y hy
+-    rw [Module.End.mem_eigenspace_iff] at hy ⊢
+-    rw [hall, hy, map_smul]
++    · intro x y hy
++      rw [Module.End.mem_eigenspace_iff] at hy ⊢
++      rw [hall, hy, map_smul]
++    · intro u y hy
++      rw [Module.End.mem_eigenspace_iff] at hy ⊢
++      rw [hgrp, hy, map_smul]
+   refine ⟨c, fun x y ↦ ?_⟩
+@@ -141,3 +214,3 @@
+     -trace ℝ G.Color (G.ad x * G.ad y) = G.casimir * ⟪x, y⟫_ℝ := by
+-  obtain ⟨c, hc⟩ := invariant_scalar h G.minusKilling minusKilling_symm minusKilling_invariant
++  obtain ⟨c, hc⟩ := invariant_scalar h G.minusKilling minusKilling_symm minusKilling_group minusKilling_invariant
+   haveI := h.nontrivial_color
+=== YM/Gauge/Lie.lean
+@@ -177,3 +177,3 @@
+ 
+-/-- Real simplicity with the nonabelian clause. -/
++/-- YM-R110x: nonabelian, and no proper nonzero ideal that the whole group preserves. -/
+ def Simple : Prop :=
+@@ -181,3 +181,3 @@
+   ∀ I : Submodule ℝ G.Mat, I ≤ G.lie → (∀ X ∈ G.lie, ∀ Y ∈ I, X*Y-Y*X ∈ I) →
+-    I = ⊥ ∨ I = G.lie
++    (∀ u : G.El, ∀ Y ∈ I, G.conjugate u Y ∈ I) → I = ⊥ ∨ I = G.lie
+ 
+=== YM/Next/MAXWELL/Simple.lean
+@@ -46,3 +46,3 @@
+   have ht (a b) : G.ad a b ∈ V := Submodule.subset_span ⟨_,_,rfl⟩
+-  apply (h.ideals V fun a b _ => ht a b).resolve_left; intro hv
++  apply (h.ideals_of_brackets V fun a b => ht a b).resolve_left; intro hv
+   obtain ⟨x,y,hxy⟩ := h.nonabelian
+@@ -72,3 +72,3 @@
+     exact eq_neg_of_add_eq_zero_left hr
+-  apply Gauge.invariant_scalar h B _ he
++  apply Gauge.invariant_scalar h B _ (fun u x y => H u x y) he
+   have hc (x y z) : B (G.ad x y) z=B x (G.ad y z) := by rw [skew_ad x y,map_neg,LinearMap.neg_apply,he,neg_neg]
+=== YM/Next/RANK/Voucher.lean
+@@ -105,2 +105,3 @@
+     minLength := P.minLength
++    short := P.short
+     readyHere := fun j => max (P.readyHere j) (v j)
+=== YM/Next/STATIONARY/Films/LeadingRay.lean
+@@ -407,3 +407,3 @@
+     ∃ k : ℝ, ∀ x y, iris s x y=k * inner ℝ x y := by
+-  apply Gauge.invariant_scalar hG _ (iris_dual s hp)
++  apply Gauge.invariant_scalar hG _ (iris_dual s hp) (iris_tones s hs)
+   intro u x y
+=== YM/Next/STATIONARY/Joint/OnShell.lean
+@@ -84,3 +84,4 @@
+     obtain ⟨a,y,ha⟩ := h.nonabelian; exact ha (ht a y (by simp only [hv,Submodule.mem_top]))
+-  have hs : P=⊥ := (h.ideals P (fun i j hj => by rw [ht _ _ hj]; exact P.zero_mem)).resolve_right hf
++  have hs : P=⊥ := (h.ideals P (fun i j hj => by rw [ht _ _ hj]; exact P.zero_mem)
++    (fun u j hj => by obtain ⟨b,rfl⟩ := Submodule.mem_span_singleton.mp hj; rw [map_smul,he]; exact hj)).resolve_right hf
+   exact Submodule.mem_bot ℝ |>.mp (hs ▸ (Submodule.subset_span (show x∈ ({x}:Set G.Color) from Set.mem_singleton _) : x∈P))
+@@ -98,3 +99,3 @@
+     refine he (Submodule.mem_bot ℝ |>.mp (h ▸ (show G.ad x y ∈ P from hp x y)))
+-  have hv := (h.ideals P (fun i j _ => (show G.ad i j∈P from hp i j))).resolve_left hh
++  have hv := (h.ideals_of_brackets P (fun i j => (show G.ad i j∈P from hp i j))).resolve_left hh
+   ext m; exact (show m∈P from hv.symm ▸ Submodule.mem_top)
+=== YM/Price/Intent.lean
+@@ -139,2 +139,4 @@
+   minLength : ℕ
++  /-- YM-R110x: nothing in the chain asks for a minimal period. -/
++  short : minLength = 0
+ 
+=== YM/Progress/JOINT_CALENDAR/Delivery.lean
+@@ -74,32 +74,2 @@
+ 
+-/-- Now with simultaneous phase-mesh exponential suppression payments at
+-the same quantifier order (post-L and post-P additional bills, *before*
+-Levels). `Invoices` not obtained here. Use this producer with `establish`
+-and `Desk.pay` or `joint_budget`; `design` ensures the width check below.
+-Subsequent numerical refinements allowed at the indicated entry binders.
+-Not a YU producer. -/
+-theorem Package.receive (h : Package s K q e v l γ b) (hq : Designing K q) (D : Rolls (s.paper q v)) (extraW : ℕ → ℕ → ℝ) :
+-    ∃ (B : Beam K D) (R : Radios K D), (∀ i j,extraW i j ≤ R.W i j) ∧
+-      ∀ (F : ℕ → ℕ → Postage) (m : ℕ → ℕ) (f : ℕ → Focus) (extra : ℕ → ℝ),
+-      (∀ i,0 < extra i) → ∃ T : Protection D,T.theta ≤ extra ∧
+-        ∀ (rate : ℕ → ℝ) (t : ℕ → ℕ) (V : Delays T), ∀ c d u,
+-          ∃ W : Delays T, Boost V W ∧ Loaded B W e F m f ∧ Extent d c W ∧ Routed e u W ∧ Bumper e W ∧
+-          Transmitting R W ∧ Testing.Ringing K R.W W ∧
+-          ∀ r : ℝ,∃ Y : Bar W,r ≤ Y.value ∧ ∀ J : Wait Y,
+-            ∃ I : Wait Y, Behind J I ∧ Billed I e f ∧ (∃ a : Levels G,Paid I a) ∧
+-              ∀ a : Levels G,Paid I a → ∃ M H : Horizon a,Wares B R F M H l rate t := by
+-  obtain ⟨B,R,hR,hB⟩ := h.afterL D extraW
+-  refine ⟨B,R,hR,fun F m f extra he => ?_⟩
+-  obtain ⟨T,hT,hE⟩ := hB F m f extra he
+-  refine ⟨T,hT,fun rate t V c d u => ?_⟩
+-  obtain ⟨z,hz,hZ⟩ := Attenuated.offer (B.price F) rate t
+-  obtain ⟨V₀,hh,H⟩ := hz.prepare V
+-  obtain ⟨W,hw,hL,hx,hu,hB,hr,hK,hy⟩ := hE V₀ c d u
+-  refine ⟨W,hh.chain hw,hL,hx,hu,hB,hr,hK,fun r => ?_⟩
+-  obtain ⟨Y,hY,hj⟩ := hy r
+-  refine ⟨Y,hY,fun J => ?_⟩
+-  obtain ⟨J',hh',hp⟩ := (H.later hw).clear hz J
+-  obtain ⟨I,hI,hb,ha⟩ := hj J'
+-  exact ⟨I, ⟨hh'.first.trans hI.first,hh'.win.trans hI.win,hh'.psize.trans hI.psize⟩,hb,ha,
+-    fun a HA => wares h hq HA hL.taxed hr (hZ HA (hp hI _ HA))⟩
+ end YM.Progress.Joint
+=== YM/Progress/JOINT_CALENDAR/Period.lean
+@@ -56,18 +56,2 @@
+ 
+-theorem Over.clear {s : Survey G} {q : Quote} {v} {D : Rolls (s.paper q v)} {Θ : Protection D} {u} (h : Doable u) {W : Delays Θ} (hg : Over u W) {Y : Bar W} (J : Wait Y) :
+-    ∃ I : Wait Y, Behind J I ∧ ∀ {K : Wait Y}, Behind I K → ∀ a : Levels G, Paid K a → Cleared a u := by
+-  obtain ⟨r,hr⟩ := h.reserve s.first Y.value
+-  let I : Wait Y := { J with minLength := max J.minLength r }
+-  refine ⟨I,⟨le_rfl,le_rfl,le_max_left ..⟩,fun hK a ha m n => ?_⟩
+-  have he : Real.exp (a.S.scale m) = (a.S.denominator m).val := by
+-    unfold Schedule.scale Schedule.a; rw [inv_inv,Real.exp_log (by positivity)]
+-  have hn : ((a.S.side m n).val:ℝ) = (a.S.period n).val * ((a.S.denominator m).val : ℝ) := by exact Nat.cast_mul ..
+-  have ht := a.fits.mono (show 0 ≤ m+1 by omega)
+-  rw [ha.bar,hn]
+-  rw [ha.firstZero] at ht; rcases ht.eq_or_lt with h|h
+-  · rw [← h]; have hh := hr _ (Shoot.scale_nn a m); rw [he] at hh
+-    exact hh.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast ((le_max_right ..).trans (hK.psize.trans (ha.periods n)) : r ≤ _)) (by positivity))
+-  have hh := hg _ _ _ (ha.paysHigher m h); rw [he] at hh
+-  exact hh.trans (le_mul_of_one_le_left (by positivity) (by exact_mod_cast (a.S.period n).property))
+-
+ /-- Basic family, y = fine hatBeta during the step, independent of p,
+=== YM/Push/CORRECTED_COLUMNS/Stretch.lean
+@@ -107,2 +107,3 @@
+   minLength := U.minLength
++  short := U.short
+ lemma paysEarlier (h : G.Simple) (U : Wait Y) {A} (H : Paid (seats h U) A) : Paid U A := by
+=== YM/Push/FINITE_DETECTION/NoLinear.lean
+@@ -34,3 +34,7 @@
+   have hI (z : G.Color) : z ∈ I ↔ ∀ x, G.ad x z = 0 := Submodule.mem_iInf _
+-  have hb : I = ⊥ := (h.ideals I (fun x z hz => ((hI z).mp hz x).symm ▸ I.zero_mem)).resolve_right (by
++  have hb : I = ⊥ := (h.ideals I (fun x z hz => ((hI z).mp hz x).symm ▸ I.zero_mem)
++      (fun u z hz => (hI _).mpr fun x => by
++        have e := YM.Gauge.groupSimple_adjoint_ad u (G.adjoint u⁻¹ x) z
++        rw [(hI z).mp hz, map_zero, ← G.adjoint_mul, mul_inv_cancel, G.adjoint_one] at e
++        exact e.symm)).resolve_right (by
+     obtain ⟨a,b,hab⟩ := h.nonabelian; exact fun he => hab ((hI b).mp (he.symm ▸ Submodule.mem_top) a))
+=== YM/Push/LOOP_COEFFICIENT/Color.lean
+@@ -36,3 +36,3 @@
+     (L : G.Color →ₗ[ℝ] V) (hi : ∀ x y, L (G.ad x y)=0) : L = 0 := by
+-  rcases h.ideals L.ker (fun x y _ => hi x y) with hbot|htop
++  rcases h.ideals_of_brackets L.ker (fun x y => hi x y) with hbot|htop
+   · obtain ⟨x,y,he⟩ := h.nonabelian
+@@ -75,3 +75,3 @@
+   have hk := orth_invariant B hi
+-  apply Gauge.invariant_scalar h _ _ hk
++  apply Gauge.invariant_scalar h _ _ hi hk
+   let C := B - B.flip
+=== YM/Push/PRICE_COMPILER/Post.lean
+@@ -175,2 +175,3 @@
+   minLength := max a.minLength b.minLength
++  short := by rw [a.short, b.short]; rfl
+ 
+@@ -180,3 +181,3 @@
+ arbitrary per-stage scale asks and global minLength. -/
+-def cushion (Y : Bar W) (f : ℕ → ℝ) (w : ℕ → ℕ) (x : ℕ) : Wait Y where
++def cushion (Y : Bar W) (f : ℕ → ℝ) (w : ℕ → ℕ) (x : ℕ) (hx : x = 0 := by rfl) : Wait Y where
+   readyHere := f
+@@ -185,2 +186,3 @@
+   minLength := x
++  short := hx
+ 
+=== YM/Push/STRESS_FLUX/Color.lean
+@@ -41,3 +41,3 @@
+ theorem linear_zero (H : G.Simple) (l : G.Color →ₗ[ℝ] V) (hl : ∀ x y, l (G.ad x y) = 0) : l = 0 := by
+-  obtain h|h := H.ideals (LinearMap.ker l) (fun x y _ => hl x y)
++  obtain h|h := H.ideals_of_brackets (LinearMap.ker l) (fun x y => hl x y)
+   · obtain ⟨x,y,hz⟩ := H.nonabelian
+@@ -68,3 +68,4 @@
+ lemma bilinear_real (H : G.Simple) (B : G.Color →ₗ[ℝ] G.Color →ₗ[ℝ] ℝ)
+-    (hi : ∀ x y z, B (G.ad x y) z = - B y (G.ad x z)) : ∃ c : ℝ, ∀ x y, B x y = c * ⟪x,y⟫_ℝ := by
++    (hi : ∀ x y z, B (G.ad x y) z = - B y (G.ad x z))
++    (hg : ∀ g x y, B (G.adjoint g x) (G.adjoint g y) = B x y) : ∃ c : ℝ, ∀ x y, B x y = c * ⟪x,y⟫_ℝ := by
+   let A := B - B.flip
+@@ -74,3 +75,3 @@
+   have he (x y z : G.Color) : A (G.ad x y) z = 0 := by linarith [hI x y z,hW x z y,hI z x y,hW z y x,hI y z x,hW y x z]
+-  apply invariant_scalar H B (fun x y => sub_eq_zero.mp ?_) hi
++  apply invariant_scalar H B (fun x y => sub_eq_zero.mp ?_) hg hi
+   exact LinearMap.congr_fun (linear_zero H (A.flip y) (fun _ _ => he _ _ _)) x
+@@ -85,3 +86,3 @@
+       change l (B (G.ad u v) w) = - l (B v (G.ad u w)); rw [bilinear_infinitesimal B h,map_neg]
+-    obtain ⟨c,hc⟩ := bilinear_real H A hi
++    obtain ⟨c,hc⟩ := bilinear_real H A hi (fun g u v => congrArg l (h g u v))
+     change A x y = _ * A e e
+=== YM/UVNext/FREE_STRESS_CERTIFICATE/Color.lean
+@@ -41,3 +41,3 @@
+   have hw (x y) : G.ad x y ∈ brackets G := Submodule.subset_span ⟨x,y,rfl⟩
+-  apply Or.resolve_left (h.ideals _ (fun x y _ => hw x y))
++  apply Or.resolve_left (h.ideals_of_brackets _ (fun x y => hw x y))
+   obtain ⟨x,y,hne⟩ := h.nonabelian
+@@ -89,3 +89,3 @@
+     (by intro x y; simp)
+-  apply Gauge.invariant_scalar h B (fun x y => ?_) hl
++  apply Gauge.invariant_scalar h B (fun x y => ?_) hi hl
+   exact LinearMap.congr_fun (LinearMap.congr_fun (show B = B.flip from sub_eq_zero.mp he) x) y
