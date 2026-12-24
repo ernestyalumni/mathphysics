@@ -6,7 +6,7 @@ import ShortPeriod
 The statement that the note YM-R110x calls (S), for the source with changes A and B of `patch_source.py`:
 for every kernel with its two uniqueness properties there are constants, fixed before the bar, such that
 for arbitrarily large bars there is a selected history whose first period is at most a constant times a power
-of the logarithm of the bar.  The proof follows `noel` (`YM/MergeProof/Noel.lean`) and uses `himalayas`.
+of the logarithm of the bar, and whose periods are all multiples of 4 from the first one on.  The proof follows `noel` (`YM/MergeProof/Noel.lean`) and uses `himalayas`.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -43,6 +43,7 @@ theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p
         A.levels.clock.J 0 = first ∧ A.levels.clock.J 1 = first ∧
         A.levels.clock.theta = θ ∧ A.levels.clock.factor = factor ∧
         β₀ ≤ A.levels.clock.bar ∧
+        (∀ k, (A.S.period k).val = (A.S.period 0).val + 4*k) ∧
         ((A.S.period 0).val : ℝ) ≤ C * Real.log A.levels.clock.bar ^ q := by
   let v: Orders:= ⟨4,fun i=>6+i,fun i=>2+i,fun i=>100+i⟩
   have hE (i:ℕ): 100 ≤ v.supportExp i:= by change (100:ℝ) ≤ 100+i; simp
@@ -68,13 +69,14 @@ theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p
   obtain ⟨D,hD⟩:= Bar.exists_above V (max β₀ (Real.exp 1)); let I:Wait D:= ⟨fun _=>0,fun _ _=>0,fun _=>by simp,0,rfl⟩
   obtain ⟨Y,-,H⟩:= hK V (DelayLe.refl _) D I
   have hY : Real.exp 1 ≤ D.value := (le_max_right ..).trans hD
-  obtain ⟨a,ha,hp,hs⟩:= Wait.engine_short Y hG hY
+  obtain ⟨a,ha,hp,hk,hs⟩:= Wait.engine_short Y hG hY
   obtain ⟨X,B,hB,R,W,c,T,t,S,D',hT,hq,hu⟩:= H Y le_rfl le_rfl le_rfl a ha hp
   obtain ⟨hc,hF,-⟩:=hT.reception
   subst hB
   refine ⟨Issue.trail T,hF.wilson,B.valid.kernel.trans hX,B.valid.stage,B.valid.firstZero,B.valid.firstOne,
-    B.valid.theta,B.valid.lengths,?_,?_⟩
+    B.valid.theta,B.valid.lengths,?_,?_,?_⟩
   · exact ((le_max_left ..).trans hD).trans B.valid.bar.ge
+  · exact hk
   have hb : (Issue.trail T).levels.clock.bar = D.value := B.valid.bar
   rw [hb]
   have hL : 1 ≤ Real.log D.value := by

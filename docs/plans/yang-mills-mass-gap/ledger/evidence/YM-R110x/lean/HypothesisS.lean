@@ -21,6 +21,7 @@ def HypothesisS (G : Gauge) : Prop :=
         A.levels.clock.J 0 = first ∧ A.levels.clock.J 1 = first ∧
         A.levels.clock.theta = θ ∧ A.levels.clock.factor = factor ∧
         β₀ ≤ A.levels.clock.bar ∧
+        (∀ k, (A.S.period k).val = (A.S.period 0).val + 4*k) ∧
         ((A.S.period 0).val : ℝ) ≤ C * Real.log A.levels.clock.bar ^ q
 
 theorem hypothesisS {G : Gauge} (hG : G.Simple) : HypothesisS G := by

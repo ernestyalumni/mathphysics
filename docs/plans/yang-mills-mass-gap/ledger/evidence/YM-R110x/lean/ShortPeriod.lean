@@ -6,8 +6,8 @@ import ShortNumeric
 `Wait.engine` (`Pane/Divisors.lean`) takes the period 4 (M + i + 1) with M = minimal length + the largest
 bill of the first plateau, in sites.  A step at logarithmic scale s has P e^s sites per side, so it is enough
 that P exceeds bill/e^s.  With this M the first period is at most a constant times a power of the logarithm
-of the bar.  The constant is fixed before the bar.  The proof is that of `Wait.engine`; only M and the first
-case of `vol` differ.
+of the bar.  The constant is fixed before the bar.  The periods are all multiples of 4 from the first one on.
+The proof is that of `Wait.engine`; only M and the first case of `vol` differ.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -30,6 +30,7 @@ variable (B : Wait Y) (hh : G.Simple)
 include hh B
 
 theorem Wait.engine_short (hY : Real.exp 1 ≤ Y.value) : ∃ a : Levels G, Paid B a ∧ AsDivisors a.S ∧
+    (∀ k, (a.S.period k).val = (a.S.period 0).val + 4*k) ∧
     ((a.S.period 0).val : ℝ) ≤
       4*(B.minLength + shortConst W * Real.log Y.value ^ (2*W.growth p.first+2) + 2) := by
   have h (j : ℕ) : p.first < p.first+(j+1) := by omega
@@ -119,7 +120,7 @@ theorem Wait.engine_short (hY : Real.exp 1 ≤ Y.value) : ∃ a : Levels G, Paid
         change Real.log ((A.schedule.block i).val:ℝ)/ A.schedule.scale i ≤ ((A.J (i+1):ℝ))⁻¹
         rw [e,div_le_iff₀ h.2.2.1]; exact h.2.2.2.1 }
   refine ⟨⟨A,hb,A.blocks_go p.has⟩, ⟨rfl,rfl,rfl,by change p.first+E.J 0=_; rw [E.starts,Nat.add_zero],
-    by change p.first+E.J 1=_; rw [E.one,Nat.add_zero],rfl,rfl,?_,?_,?_,fun m i => (vol m i).1,?_⟩,?_,?_⟩
+    by change p.first+E.J 1=_; rw [E.one,Nat.add_zero],rfl,rfl,?_,?_,?_,fun m i => (vol m i).1,?_⟩,?_,?_,?_⟩
   · intro m; change W.betaEntry (A.J (m+1)) ≤ A.hatBeta m
     by_cases he : E.J (m+1)=0
     · have hx : A.J (m+1)=p.first := by change p.first+E.J (m+1)=_; rw [he,Nat.add_zero]
@@ -145,6 +146,7 @@ theorem Wait.engine_short (hY : Real.exp 1 ≤ Y.value) : ∃ a : Levels G, Paid
     refine ⟨p,by unfold p; omega,?_⟩
     change c.val ∣ 4*(M+p+1)
     rw [show M+p+1=c.val*(M+z+1) by unfold p; omega]; exact dvd_mul_of_dvd_right (dvd_mul_right ..) _
+  · intro k; change 4*(M+k+1) = 4*(M+0+1)+4*k; omega
   -- the bound for the first period
   have hsl := (Gauge.slopeConstant_pos hh).le
   have hr : 0 ≤ Real.log ((w.L p.first).val:ℝ) :=
