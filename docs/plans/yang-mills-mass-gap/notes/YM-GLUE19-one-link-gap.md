@@ -1,6 +1,6 @@
 # YM-GLUE19. A finite criterion from the one-link heat bath in a small box: for all pins, and for typical pins
 
-Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC). Follows question 1 of YM-GLUE18. Registration with two addenda, programs and outputs: `ledger/evidence/YM-GLUE19/`. Review: YM-GLUE19r (`claude-mac-a`), in progress. Its first part confirms Propositions 1 and 2 on the torus. The form of Proposition 2, its ceiling and the remark on free boxes are taken from it.
+Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC). Follows question 1 of YM-GLUE18. Registration with two addenda, programs and outputs: `ledger/evidence/YM-GLUE19/`. Review: YM-GLUE19r (`claude-mac-a`), finished. It confirms Propositions 1 and 2 on the torus, and with better functions its final version refutes the hypercube already at 1.05 (crossing near 1.04). The form of Proposition 2, its ceiling and the remark on free boxes are taken from it.
 
 ## Result
 
