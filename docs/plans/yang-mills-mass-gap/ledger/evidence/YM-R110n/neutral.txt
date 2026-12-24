@@ -1,0 +1,26 @@
+A. signs on the covers as stated for c = 3, 5, 7 and all eight classes
+B. class j=0 k=(0,0): flat connections up to conjugation: 4
+B. class j=0 k=(0,1): flat connections up to conjugation: 4
+B. class j=0 k=(1,0): flat connections up to conjugation: 4
+B. class j=0 k=(1,1): flat connections up to conjugation: 4
+B. class j=1 k=(0,0): flat connections up to conjugation: 0
+B. class j=1 k=(0,1): flat connections up to conjugation: 0
+B. class j=1 k=(1,0): flat connections up to conjugation: 0
+B. class j=1 k=(1,1): flat connections up to conjugation: 0
+C. c = 3, log(G_(B,k)/G_B); limit -(kappa_a+kappa_b): {(1, 0): '-0.001720', (0, 1): '-0.001720', (1, 1): '-0.003285'}
+   l =  2: {(1, 0): '-0.010507', (0, 1): '-0.010507', (1, 1): '-0.017830'}
+   l =  4: {(1, 0): '-0.002901', (0, 1): '-0.002901', (1, 1): '-0.005385'}
+   l =  8: {(1, 0): '-0.001973', (0, 1): '-0.001973', (1, 1): '-0.003742'}
+   l = 16: {(1, 0): '-0.001781', (0, 1): '-0.001781', (1, 1): '-0.003395'}
+D.   c      K     kappa_inf     S_n(c)       rho_c    lower bound -log(rho_c)/c   upper bound for cos X (t1,t2)
+     5    100   7.817e-06   1.272e-11   7.040e-10   4.2148   
+     7    196   1.713e-08   6.114e-17   3.382e-15   4.7601   8.658 (0.25, 0.50)
+     9    324   3.614e-11   2.721e-22   1.505e-20   5.0714   7.272 (1.00, 1.25)
+    11    484   7.445e-14   1.154e-27   6.385e-26   5.2739   6.867 (1.50, 2.00)
+    15    900   3.023e-19   1.904e-38   1.053e-36   5.5228   6.586 (3.25, 3.50)
+    21   1764   2.324e-27   1.125e-54   6.224e-53   5.7242   6.453 (5.75, 6.25)
+    31   3844   6.402e-41   8.537e-82   4.721e-80   5.8921   6.379 (10.25, 10.75)
+    51  10404   4.229e-68   3.725e-136   2.060e-134   6.0358   
+   101  40804   3.592e-136   2.687e-272   1.486e-270   6.1515   
+     2 pi = 6.2832
+PASS

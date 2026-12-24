@@ -1,0 +1,5 @@
+symmetry of F: 9.7e-14
+seeds used: 20
+(a) largest ratio 0.5604
+(b) largest ratio 0.0817
+PASS
