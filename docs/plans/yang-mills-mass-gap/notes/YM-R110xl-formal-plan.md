@@ -5,11 +5,11 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026. "The text" is [YM-R
 ## Result
 
 1. **All steps of the text can be written in Lean with what is at hand.** Each remaining paper proof is one file with a statement that does not depend on the others (table below). Two steps became easier today: Lemma 6 is already a theorem of the November source for every compact gauge group, and Lemma 11 has an elementary proof (Section 1), without zeros of analytic functions.
-2. **One-sided bounds are enough.** Lemma 5 needs only upper bounds for $k$ and $r$: $k\le.004$ and $r\le\frac1{1000}$ give $\kappa^{(e)}\le.0081$, $\frac{12}5\kappa^{(e)}\le.0193$, and the gap $1.3/\ell$ of Theorem 1 as before ($-\frac13\log.0193=1.315\dots$). So Section 6 has to give an upper bound for $Z_0(h_B)$, a lower bound for $Z_0(h_D)$ and a crude upper bound for $Z_0(h_b)$. The lower bound (c) for $h_B$ follows on the finest lattice from $Z_a(D)\le Z_a(B)^2$.
+2. **One-sided bounds are enough.** Lemma 5 needs only upper bounds for $k$ and $r$: $k\le.004$ and $r\le\frac1{1000}$ give $\kappa^{(e)}\le.00804$, $\frac{12}5\kappa^{(e)}\le.0193$, and the gap $1.3/\ell$ of Theorem 1 as before ($-\frac13\log.0193=1.315\dots$). So Section 6 has to give an upper bound for $Z_0(h_B)$, a lower bound for $Z_0(h_D)$ and a crude upper bound for $Z_0(h_b)$. The lower bound (c) for $h_B$ follows on the finest lattice from $Z_a(D)\le Z_a(B)^2$.
 
 ## Labels
 
-The proof in Section 1 is **conjectured** (complete paper proof; `claude-mac-a` checked every step and found no error) and **reproduced** in double precision for three random matrix functions $M$ (`alternating.py`: free part $.003384$ at $\ell=32$, $.003370$ at $\ell=64$; correction below $.0003$ at $\ell=12$ and falling like $\ell^{-2}$). The table is a plan, not a result.
+The proof in Section 1 is **conjectured** (complete paper proof; `claude-mac-a` checked every step and found no error) and **reproduced** in double precision for three random matrix functions $M$ (`alternating.py`: free part $.0033915$ at $\ell=32$, $.0033700$ at $\ell=64$; correction below $.0003$ at $\ell=12$ and falling like $\ell^{-2}$). The table is a plan, not a result.
 
 ## Evidence
 

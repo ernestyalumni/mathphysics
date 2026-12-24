@@ -1,3 +1,10 @@
+"""YM-R110xl, Section 1: test of the new proof of Lemma 11 (finite differences).
+
+k_M(l) = free part + correction.  The free part is the sum of 2 log((1+x)/(1-x)), x = exp(-3 l omega(q)), over the
+three momenta q of class b.  The correction is -(1/2) sum (-1)^k1 r(p), r = log det(K/w), here for three random matrix
+functions M with M(0) = 1, M >= 1/2.  Prediction: the free part tends to kappa_infinity = .00336..., the correction
+falls at least like 1/l.  Output: alternating.txt.  Usage: nice -n 19 python3 alternating.py
+"""
 import numpy as np, warnings
 warnings.filterwarnings('ignore')
 np.seterr(all='ignore')
