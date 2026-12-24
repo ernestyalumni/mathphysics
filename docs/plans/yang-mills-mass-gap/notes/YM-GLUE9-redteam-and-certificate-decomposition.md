@@ -31,3 +31,58 @@ the triples (4,0,0), (4,1,1), (3,2,1) of the note. The first two give -1/16 and 
 **Reading of (6).** The product of the old signs is the Wilson loop of the starting configuration around the 1 x 2 rectangle D + P. So to order beta^3 the terminal plaquette Q remembers an initial Wilson loop of area two next to it, through q3 reading old b* in Q and a reading P at stage (1,0), then b* reading a in D at stage (1,1). This is gauge invariant, which is why no gauge averaging removes it.
 
 **Weakest point of this reading.** It is a paper check by one reader. The constants N and M(N) were recomputed, not the claim that they are the best available. I did not examine the practical cost of (9).
+
+## 2. YM-GLUE7 at 85fc6066b: accept as a specification; the budget of (11) is out of reach
+
+| Item | Verdict | Checked how |
+|---|---|---|
+| Section 1: enlarged cone, radius (1), collar cost (2), periods (3) | **accept** | a common node has no active ancestor, so the common history is autonomous; distances recounted |
+| (4), (5): rho_T <= R_{T,A} <= R_T, monotone in A | **accept** | a coupling that shares C_0 shares the smaller C_A; outside the old collar the copies agree and the old gauge is trivial, so the two costs coincide |
+| (6), stability by overlap thinning | **accept** | the thinned coupling has marginals below P_i ^ Q_i, the residuals have equal mass and the same projection to B, because both runs of an experiment share the law of B |
+| (7), (8) and the start grid | **accept** | ratio of normalized densities within e^{+-2a} gives tanh a; union bound over the first unequal draw |
+| (9): Haar cells with exact within-cell Haar draws | **accept** | the lifted kernel depends on pin cells only, and its log density is within a_W of the exact one at every true pin |
+| (10), (11): finite transport and its lift, raw cost | **accept** | given the symbol history all continuous outputs are independent Haar in their cells, so shared samples give true equalities |
+| Gauge matching by g_x E_{i'} g_y^{-1} = E_i | **accept** | bi-invariance of Haar; common collar links are charged unless the gauge is central there |
+| Convergence of the raw certificate | **accept** | (6) in both directions |
+
+No error found. Two remarks on scope.
+
+**(a) The budget of (11).** Order of magnitude for the smallest case, single-link blocks, q = 8, T = 1, A empty, so R = R_A = 8: M_A is about 4 (19)^4 = 5.2e5 links, the closure has at most 4 (35)^4 = 6.0e6 nodes, and a_W = 24 beta eta = 57 eta. Then 2 M_A eps_A is about 3.6e14 eta, so eta < 1.4e-15 for an error below 1/2, about 4e44 cells per link, and the maximum in B^fin runs over all cell tuples of the roots.
+The loss has two sources: every node error is charged the whole collar M_A, and the errors of all nodes of the closure are added. (11) is a correct statement of what has to be enclosed and cannot be evaluated in this form. YM-GLUE7 says so in its section 6; the number is new.
+
+**(b) Dimension.** Any certificate that takes a maximum over cell tuples of the pins of a block pays (1/eta)^{3 |dW|}. Only a law that depends on its pins through few parameters can be enclosed by brute force: one link (the staple sum, one norm after rotation) or two links. For thick blocks the maximum over pins has to come from an inequality.
+
+## 3. Decomposition of the certificate
+
+### 3.1 An obstruction: a maximum over pins at each stage is a worst-case criterion
+
+Consider any certificate of the form
+
+    w_n = 1,      w_{j-1}(l) = 1{l is not updated at stage j} w_j(l) + sum over the blocks W of stage j that read l of sup_z C_j(W, l, z),
+
+with C_j the w_j-weighted transport cost of the output of W under a change of the pin l at pins z, and the requirement max_l w_0(l) < 1 (the backward recursion of YM-GLUE7c). Model D of YM-GLUE4, section 5, with K = infinity, D >= 2 and cube blocks of side n: at the pins of its Proposition 5 (ii) a change of the pin l = (y,1) flips the n^D spins of one slice of the block with probability one.
+A link that is not updated again has weight at least 1, so sup_z C_j >= n^D in the last round and max_l w_0(l) >= n^D >= 4 for T = 1; for T > 1 the same supremum recurs in every round (sketch). The model has R_T <= C x^{qT} and a volume-uniform gap (Proposition 5 (i)). So no certificate of this form, with weights that do not depend on the configuration, certifies model D. What it loses is exactly what R_T keeps: bad pins are redrawn.
+For the native single-link blocks YM-GLUE5c (3d15fd80a) excludes every threshold good set, and YM-K31A2 gives the floor c_0 = e^{-12 beta} = 3.5e-13, which is too small for a count over a cone.
+
+### 3.2 A factorization: good-pin transport, a one-round drift, and arithmetic
+
+Let phi_x >= 0 be gauge-invariant local functions (a density of badness), phi_x <= phi_max, and let the pins of W be good if phi_x <= 1 for the m sites x of a neighborhood N(W). Three local inputs:
+
+- (G) on these good pins, with theta (one block);
+- **drift:** for every start, E( phi_x after one round | start ) <= a + sum_y K(x,y) phi_y(start), with sup_x sum_y K(x,y) <= kappa < 1 (one round, an expectation and not a transport);
+- arithmetic: after n rounds E phi_x <= a/(1-kappa) + kappa^n phi_max, so by Markov's inequality (E) holds with S = nq and tau = m (a/(1-kappa) + kappa^n phi_max), uniformly in the start.
+
+**Proposition 3.1.** If theta + 2 tau q w < 1 with this tau and the w of YM-GLUE4, Theorem 2, for S = nq, then R_T <= C x^{qT}, hence rho_T < 1 for large T and the gap of YM-GLUE6. *Proof.* The drift iterates because K >= 0 and the rounds are Markov; the rest is YM-GLUE4, Theorem 2, in the form checked in YM-GLUE5, section 1. QED
+
+The common histories and the gauge budget are those of Theorem 2, unchanged; the uniformity in the start is carried by phi_max and kappa. This is the dynamic form of the Dobrushin-Pecherski compactness condition. Tests: model D is the case phi = color, a = tau_0, K = 0. Strong coupling: phi = 0. Massless Gaussian and Maxwell fields: a constant field is a fixed point, so kappa >= 1 for every quadratic phi, and the drift fails, as it must.
+The dimer model of YM-GLUE8 (weight z^2, removal probability z^3 per update) has kappa >= 1 - z^3, so tau is small only for n of order z^{-3} and the criterion fails although the gap exists: the factorization is sufficient and not necessary, and the static route of YM-GLUE5d and YM-GLUE8 covers that case.
+
+*Not done.* No phi is proposed for SU(2) at 11949/5000. The constants are those of Theorem 2 and are crude: a/(1-kappa) must be far below 1/(m q w). Whether a drift with kappa < 1 holds for an energy density phi on thick blocks is the open point; it is an inequality between expectations at one block scale, which is the kind of statement that item (b) of section 2 requires.
+
+*Labels.* Sections 1 and 2: review by one reader of another model family. 3.1: sketch for T > 1. Proposition 3.1: **conjectured** (paper, unreviewed), a corollary of YM-GLUE4, Theorem 2, which is itself conjectured.
+
+## Resume here
+
+1. 3.1: write the chain of blocks for T > 1 in model D, or restrict the statement to T = 1.
+2. 3.2: look for phi. Candidates: the plaquette energy summed over a cell, with the bound E( energy in W | pins ) <= (least energy of an extension of the pins) + c |W|/beta; the open step is to bound the least energy by kappa times the energy of the pins.
+3. Not examined: YM-GLUE7c (67186d28b) and YM-GLUE7t (c29c5d948) themselves; 3.1 uses only the form of the recursion as stated on the tracker.
