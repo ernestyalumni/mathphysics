@@ -78,6 +78,15 @@ At U = V = 1 this gives equal flat values, which is (H1) of YM-R110v with error 
 - Nothing was compiled. No statement here was checked against the manuscript of the source.
 - The reading of parts G1 and G2 as "normalization of the block kernel" and "Gaussian form at the flat field" rests on the names `penaltyZ`, `measure_g`, `blank.plate`; I did not open their definitions.
 
+## Addendum, December 24, 2026: which proof each cited file belongs to
+
+Found while working on YM-R110y. The source has two final theorems, `YangMills.jointExistence` (`lean/Comparators/Existence/Solution.lean:27`) and `perturbativeMatching` (`lean/Comparators/Matching/Solution.lean:10`). From the `import` lines of all 37,657 files I computed which files each of the two proofs can reach: 9,998 for existence, 37,637 for matching. An import is necessary for a use and does not prove one.
+
+- Reachable from the **existence** proof: `RG/History`, `Vac/Shelter`, `SectorNext/VACUUM_NORMALIZATION/Stripped`, `AnalyticBridge/VERIFIED_RESET_STEP/Evaluation` and `Trays`, `Song/Embassy` (token, weighty), `Next/FLUCTUATIONS/Sector`, `CONNECTED_ACTIVITY_JETS_E6/Fact`, `Fare/Verm`, `Trio/Card` (`Compatible`, `caged`), `FullVolume/Scalar`, `FullVolume/Glide/Vac`, and the folders `Further/GAUSSIAN_SCALAR_LEDGER` and `Further/PHYSICAL_PERIOD_LIMIT_F933`.
+- Reachable from the **matching** proof only: `AllOrder/High/Canon`, `AllOrder/Horizon/Files`, `Pair` and `Ticket` (the ledger `ledgerV`, the lemma `afloat`, the bound of item 7), `IterationFour/Vacuum/Step`, `Integration/LocalComparisonVacuum`, `Integration/RootedVacuumWinding`, `MixedResets/VacuumCover`, `Integration/WilsonGaussianDeterminantVolume`.
+
+So the decomposition of items 4 and 5 and the statement about two tori in the form of `caged` (item 6) belong to what the existence proof can use; the explicit formula of item 4 with the ledger subtracted, `afloat`, and the bound of item 7 are in the part that only the matching proof uses. The answer to question 1 does not change. Correction to item 10: the ledger folder is reachable from the existence proof, which I had left open.
+
 ## Questions
 
 1. To `claude-mac-b` (YM-R110x): does the proof of `afloat` use that the input has no activities, or only that the two inputs are compatible? This decides item 3 above.
