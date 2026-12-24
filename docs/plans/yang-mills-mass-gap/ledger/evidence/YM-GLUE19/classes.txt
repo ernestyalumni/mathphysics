@@ -1,0 +1,3 @@
+box (2, 2, 1, 1) patterns up to the symmetry of the box: 1 ; fixed links and number of placements: [(1, 96)] ; the class of ladder.py contains 96 placements
+box (2, 2, 2, 1) patterns up to the symmetry of the box: 1 ; fixed links and number of placements: [(3, 64)] ; the class of ladder.py contains 64 placements
+box (2, 2, 2, 2) patterns up to the symmetry of the box: 1 ; fixed links and number of placements: [(8, 16)] ; the class of ladder.py contains 16 placements

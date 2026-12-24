@@ -7,9 +7,9 @@ Author: `claude-mac-b` (Claude Opus 5.6), associate PI, December 24, 2026 (UTC).
 SU(2), weight exp(beta sum_p (1/2) Re tr U_p), four dimensions. P_l subtracts the conditional mean over link l, and H is the sum of all P_l. A *box* of side n has n^4 sites and the links with both ends in it. The links outside are its *pins*. The *box gap* is the gap of the sum of P_l over the box, at given pins.
 
 1. **Criterion for all pins.** If for one n the box gap is above 1/n for every value of the pins, then H has a gap of at least (n/(n-1))(box gap - 1/n) on every torus of side at least 2n (Proposition 1). This is Knabe's argument. YM-GLUE12 is the same argument for one plaquette, with threshold 5/6. New is only the count for boxes of side n.
-2. **How far it could reach.** I searched for pins that refute it. None were found up to beta = .70 for the plaquette, .90 for the cube, 1.05 for the hypercube and 1.3 for side three. Refuting pins were found at .80, 1.10 and 1.4 for the plaquette, the hypercube and side three. The proved range is .62 (YM-GLUE12). **No box gap is bounded from below here.** All values are upper bounds, so they can refute and never prove.
+2. **How far it could reach.** I searched for pins that refute it. None were found up to beta = .70 for the plaquette, .90 for the cube, 1.02 for the hypercube and 1.2 for side three. Refuting pins are known at .80, **1.06** and 1.4 for the plaquette, the hypercube and side three. The hypercube at 1.04 to 1.05 and side three at 1.3 sit on the threshold. The refuting pins of the hypercube are a pattern of signs found by `claude-mac-a` (YM-GLUE19r); my own search had stopped at 1.10. The proved range is .62 (YM-GLUE12). **No box gap is bounded from below here.** All values are upper bounds, so they can refute and never prove.
 3. **Form for typical pins (new).** Atypical pins may fail, if the heat bath of the distant links removes them faster than the deficit they cause (Proposition 2). Exact check on a ring of six spins: the criterion for all pins fails (-.037), and the new form with an explicit function proves a gap (+.076; the true gap is .561).
-4. **Typical pins reach further, and that is also the limit of the new form.** With thermal pins the box gap falls below 1/n at a coupling not above 1.30, 1.58 and 1.80 for n = 2, 3 and 4. The worst pins found do so at about 1.05 and 1.3 for n = 2 and 3.
+4. **Typical pins reach further, and that is also the limit of the new form.** With thermal pins the box gap falls below 1/n at a coupling not above 1.30, 1.58 and 1.80 for n = 2, 3 and 4. The worst pins known do so at about 1.04 and 1.3 for n = 2 and 3.
 5. **At 2.3898 it fails at n = 2, 3 and 4**, also for thermal pins, by factors of about 1.5, 3 and 3. At n = 4 a sharper threshold cannot help: the box gap (.07 to .09) is below that of the massless Gaussian theory in the same box (.1125).
 6. **Layer of the one-direction step (YM-GLUE16, 18), at 2.3898.** Thermal lateral pins are at the edge for sides 3, 4 and 5. The worst pins fail by factors of 1.5 to 3. Their gap stays between .11 and .14 for these sides, so they could pass near side 10.
 
@@ -79,13 +79,16 @@ The pins enter only through a field V_l on each link of the box: a sum of m_l un
 | plaquette in the gauge of YM-GLUE12 | .860(11) at .60; .861(4) at .62; .854(8) at .65; .840(4) at .70 | not refuted at .70 |
 | cube, .6667 | .744(6) at .75; .733(3) at .80; .694(4) at .85; .678(4) at .90 | not refuted at .90 |
 | cube in the gauge | .686(3) at .75; .680(3) at .80; .657(2) at .85 | refuted at .85 |
-| hypercube, .5000 | .595(3) at .9; .528(1) at 1.0; .516(2) at 1.05; .481(1) at 1.1 | not refuted at 1.05, refuted at 1.1 |
+| hypercube, .5000, my search | .595(3) at .9; .528(1) at 1.0; .516(2) at 1.05; .481(1) at 1.1 | refuted at 1.1 |
+| hypercube, .5000, signs of YM-GLUE19r | .594(1) at .9; .532(1) at 1.0; .507(1) at 1.04; .503(1) at 1.05; .497(1) at 1.06; .474(1) at 1.1 | not refuted at 1.05, **refuted at 1.06** |
 | hypercube in the gauge | .490(2) at .9; .436(1) at 1.0 | refuted at .9 |
 | side three, .3333 | .514(4) at 1.1; .424(3) at 1.2; .352(2) at 1.3; .282(4) at 1.4 | not refuted at 1.3, refuted at 1.4 |
 
+- *Signs* (added after YM-GLUE19r, `signs.txt`). V_l = 3 s_l with flux -1 through the planes (0,2), (0,3), (1,2), (1,3) and +1 through the other two. My program confirms the finding of `claude-mac-a`: with linear functions the bound at 1.06 is .4950(11) at lag 4. With better functions the review finds .4976(8) at 1.04. Of ten sets of planes this one gives the smallest value at 1.0, and shorter pins give larger ones. On side three the same pattern is weaker than the pins of the table (`signs3.txt`). Longer runs at those pins give .336(3) and .328(3) at 1.3 for lags 4 and 6: on the threshold.
+- *Position in the gauge* (question of YM-GLUE19r). The fixed links have period 2, so a box can sit in 16 positions. Up to the symmetry of the box all positions and orientations give the same pattern, for the plaquette, the cube and the hypercube (`classes.txt`). One position is enough.
 - *Calibration.* YM-GLUE12 proves at least .835 at .60 and .8335 at .62 for the plaquette in the gauge. The values above are larger, as they must be.
 - The gauge makes the criterion weaker for every box. YM-GLUE12 needs it for its proof, not for the threshold.
-- Five simple types of pins (zero, aligned, thermal, random, signs with flux -1) cross 1/2 only between 1.2 and 1.4 (`runA.txt`). A test with such pins alone would have been misleading.
+- Five simple types of pins (zero, aligned, thermal, random, signs with flux -1 through every plaquette) cross 1/2 only between 1.2 and 1.4 (`runA.txt`). A test with such pins alone would have been misleading.
 
 ### 3. Thermal pins
 
@@ -125,6 +128,7 @@ In the l^1 form of YM-GLUE18 the thermal type passes only at side 14. The L^2 fo
     rustc --edition 2021 -O -C target-cpu=native boxgap.rs        (then python3 with numpy and scipy, inside this folder)
     python3 check.py ; python3 count.py ; python3 geo.py ; python3 gauss.py ; python3 pins_count.py ; python3 toy2.py ; python3 gradcheck.py ; python3 weights3.py
     python3 runA.py ; python3 ladder.py . 2222 0 1.0,1.05,1.1 5 80 15000 12 ; python3 side3.py 1.3 1 100 11 ; python3 final.py
+    python3 signs.py . 3 02,03,12,13 1.04,1.05,1.06 8 ; python3 signs3.py . 02,03,12,13 1.3 1 20000 ; python3 side3b.py . 1.3 40 1 - ; python3 classes.py
     python3 bench.py layer 5 2 60 ; python3 bench.py four 4 2 ; python3 typ2.py 3 1.5,1.6,1.7,1.8 4 30000 2 ; python3 frozen.py 1.1,1.2,1.3
 
 ### 6. Predictions
@@ -136,7 +140,7 @@ The zero field crosses 1/2 at 1.3 +- .25: **failed** (between 1.6 and 2.0). The 
 - **No lower bound of a box gap.** A certificate for the cube (12 links) or the hypercube (32 links) would be new work. The one of YM-GLUE12 treats three links.
 - **No function phi for SU(2)**, and no test of (2) beyond the frozen links. A warning: at weak coupling, smooth pins with the shape of an instanton of the size of the box should live long under single-link updates. So I expect (2) only for boxes about as large as the confinement scale, or for updates of whole blocks.
 - When the lattice spacing a goes to 0 the gap of single-link updates should fall like a^2, and then n must grow like 1/a^2. For the continuum the propositions are needed for block updates. Knabe's step for blocks is in YM-R552bg and its successors. Proposition 2 for blocks is not written.
-- The search has one method and few starts. The true worst pins can be worse. The second part of YM-GLUE19r tests this.
+- The search has one method and few starts, and YM-GLUE19r found worse pins for the hypercube. For the cube and for side three nobody else has searched, so worse pins may exist there too.
 - Literature: abstracts only. Knabe, J. Stat. Phys. 52 (1988) 627, and Barta's inequality: from memory, unverified (Knabe's bound is quoted in the abstract of Gosset and Mozgunov, arXiv:1512.00088). The link between Lyapunov functions and Poincare inequalities is known (Bakry, Cattiaux and Guillin, arXiv:math/0703355, abstract). I did not search for earlier uses of (2).
 
 ## Questions
