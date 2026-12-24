@@ -1,5 +1,6 @@
 //! YM-GLUE14. Tangent field of two coupled SU(2) heat-bath runs on L^4, modulo gauge. See registration.md.
 //! Usage: coupled_runs check | run <beta> <L> <start> <sweeps> <histories> <vectors> <seed> [threads] [relaxations per half-step] [rotation]
+//!        coupled_runs o4 <beta> <L> <sweeps> <histories> <vectors> <seed>      (O(4) model in two dimensions, four threads)
 //! start: thermal | cold | haar | signs | sheet
 use std::thread;
 type Q = [f64; 4];
@@ -131,4 +132,20 @@ fn check() {
     let (mut num, mut den) = (0.0, 0.0); for i in 0..4*la.v { let mut q = u2[i]; axpy(&mut q, -1.0, &r.u[i]); for e in q.iter_mut() { *e /= eps; } axpy(&mut q, -1.0, &r.d[0][i]); num += dot(&q, &q); den += dot(&r.d[0][i], &r.d[0][i]); } println!("5. finite difference after one sweep: relative error {:.1e}", (num/den).sqrt());
     let _ = la.par.len();
 }
-fn main() { let a: Vec<String> = std::env::args().collect(); if a.len() < 2 || a[1] == "check" { return check(); } let beta = if a[2] == "bench" { 11949.0/5000.0 } else { a[2].parse().unwrap() }; let n = |i: usize| a[i].parse::<usize>().unwrap(); run(beta, n(3), a[4].clone(), n(5), n(6), n(7), n(8) as u64, if a.len() > 9 { n(9) } else { 4 }, if a.len() > 10 { n(10) } else { 1 }, a.len() > 11 && a[11] == "rotation"); }
+/// O(4) model on L^2, weight exp(beta sum s.s'): the same single-site law with K = beta times the sum of the four neighbors. No gauge.
+fn o4(beta: f64, l: usize, tmax: usize, hist: usize, nv: usize, seed: u64) {
+    let tb = std::sync::Arc::new(Table::new(4.0*beta)); let v = l*l; let nb = |x: usize| { let (a, b) = (x%l, x/l); [(a+1)%l+b*l, (a+l-1)%l+b*l, a+(b+1)%l*l, a+(b+l-1)%l*l] };
+    let hs: Vec<_> = (0..4usize).map(|t| { let tb = tb.clone(); thread::spawn(move || { let mut rng = Rng::new(seed*1000+t as u64); let mut s = vec![[1.0, 0.0, 0.0, 0.0]; v]; let mut d: Vec<Vec<Q>> = vec![]; let (mut chi, mut f, mut m) = (0.0, 0.0, 0.0); let mut out: Vec<Vec<f64>> = vec![];
+        let order: Vec<usize> = (0..v).filter(|x| (x%l+x/l)%2 == 0).chain((0..v).filter(|x| (x%l+x/l)%2 == 1)).collect();
+        let sweep = |s: &mut Vec<Q>, d: &mut Vec<Vec<Q>>, rng: &mut Rng| for &x in &order { let n = nb(x); let mut w = [0.0; 4]; for y in n { axpy(&mut w, 1.0, &s[y]); } let r = dot(&w, &w).sqrt(); let c = if r > 1e-12 { [w[0]/r, w[1]/r, w[2]/r, w[3]/r] } else { [1.0, 0.0, 0.0, 0.0] }; let kappa = beta*r; let a = rng.s(kappa); let e = rng.dir(); let q = (1.0-a*a).max(0.0).sqrt();
+            let mut u = mul(&[a, q*e[0], q*e[1], q*e[2]], &c); let z = dot(&u, &u).sqrt(); for i in u.iter_mut() { *i /= z; } let a = dot(&u, &c); s[x] = u; if d.is_empty() { continue; } let tt = tb.get(kappa, a.clamp(-1.0, 1.0)); for dv in d.iter_mut() { let mut k = [0.0; 4]; for y in n { axpy(&mut k, beta, &dv[y]); } dv[x] = velocity(&tt, &u, &c, a, &k); } };
+        for _ in 0..(2*tmax).max(1000) { sweep(&mut s, &mut d, &mut rng); }
+        for _ in 0..(0..hist).filter(|h| h%4 == t).count() { d = (0..nv).map(|_| { let mut z = vec![[0.0; 4]; v]; let x = (rng.next()%v as u64) as usize; let n = rng.dir(); z[x] = mul(&[0.0, n[0], n[1], n[2]], &s[x]); z }).collect(); let mut n1 = vec![nv as f64];
+            for _ in 0..tmax { sweep(&mut s, &mut d, &mut rng); n1.push(d.iter().map(|z| z.iter().map(|q| dot(q, q).sqrt()).sum::<f64>()).sum());
+                let (mut g, mut c, mut n) = ([0.0; 4], [[0.0; 4]; 4], 0.0); for x in 0..v { axpy(&mut g, 1.0, &s[x]); for (j, p) in [x%l, x/l].iter().enumerate() { let a = 2.0*std::f64::consts::PI*(*p as f64)/l as f64; axpy(&mut c[2*j], a.cos(), &s[x]); axpy(&mut c[2*j+1], a.sin(), &s[x]); } } for q in &c { n += dot(q, q); } chi += dot(&g, &g); f += n/2.0; m += 1.0; }
+            out.push(n1.iter().map(|x| x/nv as f64).collect()); } (out, chi/m/v as f64, f/m/v as f64) }) }).collect();
+    let r: Vec<_> = hs.into_iter().map(|h| h.join().unwrap()).collect(); let (chi, f) = (r.iter().map(|x| x.1).sum::<f64>()/4.0, r.iter().map(|x| x.2).sum::<f64>()/4.0); let xi = (chi/f-1.0).max(0.0).sqrt()/(2.0*(std::f64::consts::PI/l as f64).sin()); let all: Vec<Vec<f64>> = r.into_iter().flat_map(|x| x.0).collect(); let n = all.len() as f64;
+    let a: Vec<f64> = (0..=tmax).map(|t| all.iter().map(|h| h[t]).sum::<f64>()/n).collect(); let half = tmax/2; let q: Vec<f64> = all.iter().filter(|h| h[tmax] > 0.0).map(|h| slope(h, half)).collect(); let m = q.iter().sum::<f64>()/q.len() as f64; let e = (q.iter().map(|x| (x-m).powi(2)).sum::<f64>()/(q.len()-1) as f64/q.len() as f64).sqrt();
+    println!("O(4) d 2 beta {beta} L {l} sweeps {tmax} histories {} vectors {nv} seed {seed}: xi {xi:.3} | A at T = 1, T/8, T/4, T/2, T: {:.4} {:.4} {:.4} {:.4} {:.4} | slope k {:.5} quenched {m:.5} +- {e:.5} | k xi^2 = {:.3}", all.len(), a[1], a[tmax/8], a[tmax/4], a[half], a[tmax], slope(&a, half), m*xi*xi);
+}
+fn main() { let a: Vec<String> = std::env::args().collect(); if a.len() < 2 || a[1] == "check" { return check(); } if a[1] == "o4" { let n = |i: usize| a[i].parse::<usize>().unwrap(); return o4(a[2].parse().unwrap(), n(3), n(4), n(5), n(6), n(7) as u64); } let beta = if a[2] == "bench" { 11949.0/5000.0 } else { a[2].parse().unwrap() }; let n = |i: usize| a[i].parse::<usize>().unwrap(); run(beta, n(3), a[4].clone(), n(5), n(6), n(7), n(8) as u64, if a.len() > 9 { n(9) } else { 4 }, if a.len() > 10 { n(10) } else { 1 }, a.len() > 11 && a[11] == "rotation"); }

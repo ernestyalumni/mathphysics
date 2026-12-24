@@ -88,3 +88,11 @@ Written after runs 1 to 5 and before the runs below. Result of the first part by
 
 Written after runs 6 to 8. (9) The sign change: beta = 1.40 and 1.45 at L = 8 and 12, T = 100, as announced. (10) beta = 1.8 at L = 8 and 11949/5000 at L = 12 with four gauge relaxations per half-step instead of one. (11) The same two with another coupling: the drawn value is rotated in the plane of c and dK (g = s/kappa, g' = -1/kappa, an exact transport for the transverse part), which is close to common noise in the frame of c.
 **Predictions.** (9) The sign change lies between 1.40 and 1.45. (10) The quenched slope changes by less than 20 percent. (11) The growth is faster than with the least-squares transport.
+
+## Fourth registration: the O(4) model in two dimensions
+
+Written after runs 9 to 11. The O(4) model on L^2 is asymptotically free and has a mass gap by all numerical evidence, and its single-site law is the law of a link here. So the same transport applies, without gauge directions.
+(12) beta = 1.0, 1.4, 1.8, 2.0, 2.2 with L about eight times the correlation length xi (second-moment definition, measured in the same run), T a few times xi^2.
+*Why it is asked.* For O(N) with N large the tangent field feels a constant mass and must contract at the rate of xi^-2 (heuristic). If N = 4 contracts at every beta, the averaged derivative criterion is open in that model and the growth found above is special to the gauge theory. If it expands, the method fails already in the simpler model.
+**Prediction.** Contracting at all five couplings, with k xi^2 between .2 and 1.5 for beta >= 1.8. Confidence 60 percent.
+**Rule.** As above, with the quenched slope and three standard errors.
