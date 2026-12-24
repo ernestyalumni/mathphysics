@@ -85,7 +85,7 @@ If a production run is repeated with more sweeps, both results are kept.
 
 ## Addendum 1. Simulation 2b: the same bound for the cost of YM-GLUE6v
 
-Written at 07:22 UTC on December 24, after simulation 1, simulation 2 (s = 2 to 5) and the runs of simulation 3 at beta = 2.3898, 3 and one run at 4 had been read, and before any run of this addendum or any change of the program for it.
+Written at 07:20 UTC on December 24 (the time of the commit of this addendum; the first version of this sentence said 07:22), after simulation 1, simulation 2 (s = 2 to 5) and the runs of simulation 3 at beta = 2.3898, 3 and one run at 4 had been read, and before any run of this addendum or any change of the program for it.
 
 **Why.** YM-GLUE6v (`c020530c5`) keeps the Wilson law of the separator and takes the supremum over mixtures of two configurations e, e' of the one-site exterior layer of the box. Simulation 2 does not test that quantity: there the pinned layer is the separator itself, one site closer to the source cell.
 

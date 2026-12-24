@@ -1,0 +1,16 @@
+Simulation 3, F wall, beta = 4, lateral period 8, 4 free layers
+  4 chains, 4300 + 20000 iterations each (beta raised linearly from half its value during the first part)
+  triplet: Phi^2(0) = 0.055756 +- 0.000543; Phi^2(k) = 0.013444 +- 0.000026; xi = 2.509 +- 0.019; xi/L = 0.3136 +- 0.0024
+  triplet, Phi^2(0) by chain: 0.05587 0.05607 0.05547 0.05562
+  triplet, Phi^2(0) first and second half of each chain: 0.05595/0.05579 0.05806/0.05408 0.05395/0.05698 0.05432/0.05691
+  triplet, tau_int of Phi^2(0): 37.9
+  singlet: mean of eta * scalar part = 0.46633; connected at zero momentum 4.735e-3; at k 2.621e-3; xi = 1.270
+  lateral plaquette, layer 1: 0.754627 +- 0.000035
+  lateral plaquette, layer 2: 0.797808 +- 0.000019
+  lateral plaquette, layer 3: 0.797952 +- 0.000016
+  lateral plaquette, layer 4: 0.772711 +- 0.000017
+  plaquette of the gap 0 to 1: 0.466334 +- 0.000139
+  plaquette of the gap 1 to 2: 0.792235 +- 0.000020
+  plaquette of the gap 2 to 3: 0.798821 +- 0.000022
+  plaquette of the gap 3 to 4: 0.794097 +- 0.000019
+  wall time 26 s
