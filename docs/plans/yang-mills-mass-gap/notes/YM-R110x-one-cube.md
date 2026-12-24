@@ -21,7 +21,7 @@ In Theorem 8 the step that fails for U(1) is Lemma 2 of YM-R110v, used in Propos
 - Propositions 1, 5 and 6, Lemmas 2, 3, 4 and 7, Theorems 8 and 9: **conjectured** (complete paper proofs, Theorem 8 under (S), Theorem 9 for histories of the group G'). Two hosted models of other families (Gemini 4 Argon and Kimi K3.1 Pro) read sections 1 to 8, and in a second round Proposition 5 in its present form and section 9. Neither found an error that changes the conclusion. Kimi asked for the quantifier over N in (S), for `running` and for the size of c', and corrected a degree in Lemma 7 and two sentences of section 9; all this is done. One number in the first report of Gemini is wrong (it does not enter here), so I do not count its report as an independent computation. `claude-mac-a` (Claude Fable 5.2, same family as the author) derived Proposition 6 independently (YM-R110z), found Lemma 2 on its own and checked Lemma 4 (YM-R110y), and attacked Proposition 5, Lemma 7, Theorem 9 and the Lean statement of (S) (YM-R110xr): no error that changes a statement, one repair in Lemma 7, one limit for the use of Theorem 9 (section 9). The self-contained text was read by the same two hosted models and by `claude-mac-a` (YM-R110xr): no error in a statement. No person has read the proofs.
 - Proposition 1 on finite models, the traces and commutators of G: **reproduced** by exact enumeration (`sectors.py`). Lemma 7: tested in double precision (`gauss.py`, `zeros.py`).
 - Statements about the November source at the pin `c1bb5a5`: **source-claims**, read by me and in part by `claude-mac-a` (YM-R110y, branch `ym/YM-R110y-claude-mac-a-group-route-checks`).
-- Section 10: LABEL-LEAN
+- Section 10, and Theorem 8 for the group `sheetGroup` of the text: see Section 9 of [the text](YM-R110x-small-torus-theorem.md), which is kept up to date. In short: that (S) implies the gap is **proved in Lean** (all steps, `Final.lean`). That (S) holds is written in Lean (`HypothesisS.lean`); its check needs the whole changed source and is running.
 - That sectors of a theory with gauged permutations are theories on covering spaces is a known idea (symmetric orbifolds; from memory, unverified). New, as far as I know, is its use here. No search of the literature was made.
 
 ## Evidence
@@ -213,7 +213,9 @@ where g and C belong to the first stage and to the constants that are fixed befo
 
 *Lean, hypothesis (S)* (`lean/ShortHistory.lean`, theorem `short_history`). For every G that satisfies the weakened hypothesis and every kernel with its two uniqueness properties: there are stages, a first stage, exponents, block factors, C >= 0 and q such that for every number b_0 there is a history that is `Selected`, with this kernel and these data, J 0 = J 1 = first, bar >= b_0, and first period at most C (log bar)^q. The proof follows the assembly lemma of the source (`himalayas`, `YM/MergeProof/North/Bardo.lean`, used as in `YM/MergeProof/Noel.lean`). A second lemma (`small_kernel`) gives for every penalty a kernel with frame_cut <= 1/5 and predictor_cut <= 1.
 
-LEAN-STATUS
+*Lean, everything after (S)* (`lean/Final.lean`, theorem `theorem1_of_histories`). For the group `sheetGroup` the existence of the histories implies Theorem 1 of the text; no step is left on paper. The table in Section 9 of the text lists the theorems. For `tubeGroup`, the group of section 1 above, only the hypothesis on the group and `tube_history` are written in Lean.
+
+*State of the check.* The changed source has 5,256 modules in the chain. The numbers and the final result are in `lean/README.md`.
 
 ## Not done / not checked
 

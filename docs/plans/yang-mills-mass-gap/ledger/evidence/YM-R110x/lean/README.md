@@ -126,4 +126,4 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 
 ## Result
 
-LEAN-STATUS (to be replaced when the build ends). Interim, December 24, 2026, 15:31 UTC: 2,490 of 5,256 modules have an object, no module has failed. `ShortHistory.lean` and `HypothesisS.lean` have not been compiled, so hypothesis (S) is not yet checked by Lean.
+LEAN-STATUS (to be replaced when the build ends). Interim, December 24, 2026, 23:24 UTC: 3,929 of 5,256 modules have an object, no module has failed. All files in this folder are compiled except `ShortHistory.lean` and `HypothesisS.lean`, which need the last modules of the chain. So Theorem 1 follows from hypothesis (S) in Lean, and hypothesis (S) is not yet checked.
