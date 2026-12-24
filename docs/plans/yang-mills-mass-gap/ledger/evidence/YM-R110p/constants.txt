@@ -29,3 +29,35 @@ Proposition B (two dimensions), t_i = 2^(-ceil(i/2)):
     i = 5: 0.0016
     i = 6: 0.0000
     i = 7: 0.0000
+
+Proposition B' (four dimensions): Gamma(kappa)/kappa and the bracket of step 2
+  kappa = 1e-02: Gamma/kappa = 24.530, (ghat + Gamma/8)/kappa = 3.569, omega_hat/(11 zeta)^(r/2) for r = 4, 8, 16: 0.139, 0.108, 0.057
+  kappa = 1e-03: Gamma/kappa = 24.050, (ghat + Gamma/8)/kappa = 3.507, omega_hat/(11 zeta)^(r/2) for r = 4, 8, 16: 0.118, 0.064, 0.019
+  kappa = 1e-05: Gamma/kappa = 24.001, (ghat + Gamma/8)/kappa = 3.500, omega_hat/(11 zeta)^(r/2) for r = 4, 8, 16: 0.116, 0.061, 0.017
+  kappa = 1e-08: Gamma/kappa = 24.000, (ghat + Gamma/8)/kappa = 3.500, omega_hat/(11 zeta)^(r/2) for r = 4, 8, 16: 0.116, 0.061, 0.017
+  the recursion with h = 1 (entries: mhat_i / m_low for i = 2..9; 'fails' = lower bound not positive):
+    kappa   r   m_low mhat_1/m_low   mhat_i/m_low
+    1e-05   4   7.824         1.05    1.321  1.753  2.085 fails   (closed form 5.91, r/2 = 2)
+    1e-05   4   7.824         1.50    2.221 fails   (closed form 11.31, r/2 = 2)
+    1e-05   4   7.824         2.50   fails   (closed form 23.31, r/2 = 2)
+    1e-05   8   7.824         1.05    1.595  2.433  3.037  3.778  4.211 fails   (closed form 8.06, r/2 = 4)
+    1e-05   8   7.824         1.50    2.495  4.233 fails   (closed form 13.46, r/2 = 4)
+    1e-05   8   7.824         2.50    4.495 fails   (closed form 25.46, r/2 = 4)
+    1e-05  16   7.824         1.05    1.932  3.240  4.156  5.293  5.952  6.682  7.074  7.485   (closed form 10.21, r/2 = 8)
+    1e-05  16   7.824         1.50    2.832  5.040  6.556  8.493 fails   (closed form 15.61, r/2 = 8)
+    1e-05  16   7.824         2.50    4.832  9.040 fails   (closed form 27.61, r/2 = 8)
+    1e-05  32   7.824         1.05    3.007  5.523  7.245  9.433 10.693 12.105 12.861 13.659   (closed form 12.36, r/2 = 16)
+    1e-05  32   7.824         1.50    3.907  7.323  9.645 12.633 14.350 16.285 fails   (closed form 17.76, r/2 = 16)
+    1e-05  32   7.824         2.50    5.907 11.323 14.978 19.744 fails   (closed form 29.76, r/2 = 16)
+    1e-07   4  12.429         1.05    1.239  1.547  1.780  2.065 fails   (closed form 4.31, r/2 = 2)
+    1e-07   4  12.429         1.50    2.139 fails   (closed form 9.71, r/2 = 2)
+    1e-07   4  12.429         2.50   fails   (closed form 21.71, r/2 = 2)
+    1e-07   8  12.429         1.05    1.406  1.965  2.365  2.860  3.149  3.467  3.638  3.817   (closed form 5.67, r/2 = 4)
+    1e-07   8  12.429         1.50    2.306  3.765  4.765 fails   (closed form 11.07, r/2 = 4)
+    1e-07   8  12.429         2.50    4.306 fails   (closed form 23.07, r/2 = 4)
+    1e-07  16  12.429         1.05    1.574  2.384  2.952  3.656  4.064  4.517  4.759  5.014   (closed form 7.02, r/2 = 8)
+    1e-07  16  12.429         1.50    2.474  4.184  5.352  6.856  7.722  8.696 fails   (closed form 12.42, r/2 = 8)
+    1e-07  16  12.429         2.50    4.474  8.184 fails   (closed form 24.42, r/2 = 8)
+    1e-07  32  12.429         1.05    1.744  2.809  3.546  4.462  4.992  5.579  5.894  6.225   (closed form 8.38, r/2 = 16)
+    1e-07  32  12.429         1.50    2.644  4.609  5.946  7.662  8.649  9.759 10.353 10.981   (closed form 13.78, r/2 = 16)
+    1e-07  32  12.429         2.50    4.644  8.609 11.280 14.773 16.776 fails   (closed form 25.78, r/2 = 16)

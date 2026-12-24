@@ -53,3 +53,98 @@ for i in range(1, 8):
     r, kap = 19 / 6, 1 / 19
     Q = 2.4 * kap
     print(f"    i = {i}: {(r / t[i]) * .58 * Q ** (2 ** (i - j)) / 2.4:.4f}")
+
+
+# ---------------------------------------------------------------- Proposition B' (four dimensions)
+LOG2 = math.log(2.0)
+
+
+def lghat(lp):
+    if lp < -30:
+        return lp - LOG2
+    q = math.expm1(math.exp(lp))
+    return math.log(q / (1 + math.sqrt(1 - q * q)))
+
+
+def lPhi(lp):
+    g = lghat(lp)
+    return LOG2 + 2 * g if g < -15 else math.log(2 * math.log1p(math.exp(2 * g)))
+
+
+def ladd(*v):
+    m = max(v)
+    return m + math.log(sum(math.exp(x - m) for x in v))
+
+
+def first_round(lk):
+    """logs of kappa_1, kappa_2, kappa_3 and of the bounds for pi, xi, zeta, from log kappa (Lemma 3)."""
+    l1 = ladd(LOG2 + lk, lPhi(lk))
+    l2 = ladd(LOG2 + l1, lPhi(l1))
+    l3 = ladd(LOG2 + l2, lPhi(l2))
+    pi = ladd(lk, lPhi(lk) - LOG2)
+    xi = ladd(l1, lPhi(l1) - LOG2)
+    zeta = ladd(l2, lPhi(l2) - LOG2)
+    return l1, l2, l3, pi, xi, zeta
+
+
+def lomega(lk, k):
+    """log(4 a_k + 2 b_k + d_k): the costs of the round that starts at the cube of side 2^(k+1) M (Lemma 2)."""
+    d = first_round(lk)[5]
+    a = b = None
+    for _ in range(k):
+        g = ladd(LOG2 + d, lPhi(d))
+        a, b, d = lPhi(d), lPhi(g), lPhi(ladd(LOG2 + g, lPhi(g)))
+    return ladd(math.log(4) + a, LOG2 + b, d)
+
+
+def lGamma(lk):
+    l1, l2, l3, pi, xi, zeta = first_round(lk)
+    return ladd(math.log(4) + ladd(pi, lghat(l1)), LOG2 + ladd(xi, lghat(l2)), ladd(zeta, lghat(l3)))
+
+
+def recursion4(kappa, r, hm1, steps=9):
+    """h = 1.  Returns m_low and the list mhat_2, mhat_3, ...; stops when the lower bound is not positive."""
+    lq = math.log(40 * kappa)
+    lkap = lambda j: 2 ** j * lq - math.log(40)
+    k = int(round(math.log2(r))) - 1
+    mhat, out = hm1, []
+    for i in range(1, steps):
+        M = 2 ** i
+        j = (i + 1) // 2
+        t, ip = 2.0 ** -j, i - j
+        lS = -M * mhat
+        lom = lomega(lkap(i), k)
+        if lS > -30:
+            low = math.expm1(8 * math.log1p(math.exp(lS)) - math.exp(lom))
+            llow = math.log(low) if low > 0 else None
+        else:
+            z = 8.0 - math.exp(min(lom - lS, 50.0))
+            llow = lS + math.log(z) if z > 0 else None
+        if llow is None:
+            out.append(None)
+            break
+        a = int(round(math.log2(r / t)))
+        terms = [lghat(lkap(ip))] + [-(n + 1) * math.log(8) - n * LOG2 + lGamma(lkap(ip + n)) for n in range(a)]
+        lB = 3 * math.log(r / t) + ladd(*terms)
+        lU = lB if lB < -30 else math.log(math.expm1(math.exp(lB)))
+        mhat = (lU - llow) / ((1 - t) * M)
+        out.append(mhat)
+    return -lq, out
+
+
+print("\nProposition B' (four dimensions): Gamma(kappa)/kappa and the bracket of step 2")
+for kappa in (1e-2, 1e-3, 1e-5, 1e-8):
+    lk = math.log(kappa)
+    print(f"  kappa = {kappa:.0e}: Gamma/kappa = {math.exp(lGamma(lk) - lk):.3f}, (ghat + Gamma/8)/kappa = {math.exp(ladd(lghat(lk), lGamma(lk) - math.log(8)) - lk):.3f},"
+          f" omega_hat/(11 zeta)^(r/2) for r = 4, 8, 16: "
+          + ", ".join(f"{math.exp(lomega(lk, kk) - (2 ** kk) * (math.log(11) + first_round(lk)[5])):.3f}" for kk in (1, 2, 3)))
+print("  the recursion with h = 1 (entries: mhat_i / m_low for i = 2..9; 'fails' = lower bound not positive):")
+print(f"  {'kappa':>7} {'r':>3} {'m_low':>7} {'mhat_1/m_low':>12}   mhat_i/m_low")
+for kappa in (1e-5, 1e-7):
+    for r in (4, 8, 16, 32):
+        for f in (1.05, 1.5, 2.5):
+            mlow = -math.log(40 * kappa)
+            ml, out = recursion4(kappa, r, f * mlow)
+            row = " ".join("fails" if v is None else f"{v / ml:6.3f}" for v in out)
+            closed = 1 + 12 * (f - 1) + 24.3 * math.log(r) / ml
+            print(f"  {kappa:7.0e} {r:3d} {ml:7.3f} {f:12.2f}   {row}   (closed form {closed:.2f}, r/2 = {r // 2})")

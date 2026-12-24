@@ -12,16 +12,16 @@ YM-R110t, Proposition 9, gives from the seed a continuum limit of SU(2) on $\mat
 $$\frac{p_1(h;y_n)}{|y_n|}\ \ge\ \frac{\kappa'-72\,\kappa^2}{64\,h^3},\qquad\text{hence}\qquad\frac{\log\operatorname{Tr}(T/\lambda)^h}{|y_n|}\ \ge\ \frac{\kappa'-72\,\kappa^2}{128\,h^3}.$$
    So the pressure at the temperature $1/h$ is positive in infinite volume as soon as $\kappa'>72\kappa^2$; one expects $\kappa'\approx8\kappa$. The **extended seed** is therefore one more number: a lower bound for $\kappa'$, the cost of doubling the time at the cube $(4h)^3$.
 2. *The rule that was proposed for this step is not available, and is not needed.* "The cost of doubling one spatial side at most doubles when another spatial side is doubled" followed in YM-R110t from an exchange symmetry between a short and a long side. For two spatial sides of equal length the identity behind it is empty. What is true: every spatial cost is at most the time cost plus a second-order term, and from the second round of doublings on all spatial costs are of second order in one number of the first round (Lemmas 2 and 3). The condition "$p_2\le\kappa/4$" of the first plan is neither needed nor sufficient in four dimensions; with one spatial direction it is the same as a lower bound for $p_1(h,4h)$.
-3. *Mass from above (Proposition B, complete in two dimensions).* The gap $E_1(y)$ of the transfer matrix in the volume $y$ satisfies $e^{hE_1(y)}\le s(h;y)/s(2h;y)$, so an upper bound for the mass needs a **lower** bound for a trace at a second time. With the gap seed at the scale $h$, one such bound at the scale $2h$ in a box of aspect ratio $r$, and $r$ larger than about the ratio of the two mass bounds, a recursion over the scales gives $m_{\rm low}\le E_1(y)\le m_{\rm up}$ for all volumes $y=2^nrh$, with explicit constants. In four dimensions the same three steps go through with the calculus of Lemma 2 (a sketch, Section 4); there $r\ge4$ and the condition reads $m<\frac r2m_{\rm low}$ up to a constant.
+3. *Mass from above (Propositions B and B$'$).* The gap $E_1(y)$ of the transfer matrix in the volume $y$ satisfies $e^{hE_1(y)}\le s(h;y)/s(2h;y)$, so an upper bound for the mass needs a **lower** bound for a trace at a second time. With the gap seed at the scale $h$, one such bound at the scale $2h$ in a box of aspect ratio $r$, and $r$ larger than about the ratio of the two mass bounds, a recursion over the scales gives $m_{\rm low}\le E_1(y)\le m_{\rm up}$ for all volumes $y=2^nrh$, with explicit constants. This is Proposition B, with one spatial direction, where every step was tested. In four dimensions the same three steps go through with the calculus of Lemma 2 (Proposition B$'$, Section 4, a paper proof without a test); there $r\ge4$ and the condition reads $m<\frac r2m_{\rm low}$ up to a constant.
 4. *Limits (Section 5).* All bounds are uniform in the cutoff if the two seeds are. So along a subsequence of cutoffs the measures of states $\sum_ke^{-hE_k}\delta_{e^{-hE_k}}$ in a fixed box converge to a nonzero measure whose support has its top in $[e^{-hm_{\rm up}},e^{-hm_{\rm low}}]$.
 
 **(B) For the limit fields.** *None of this shows $\mathcal H\ne\mathbb C\Omega$ for the Hilbert space of block fields of Proposition 9 (b).* I see no argument that independence of the block fields across every plane forces $p_1=0$, and at the level of the properties used so far there is a counterexample: two independent subsystems, the block fields built from one of them (Section 6). What is missing is one inequality, (O) in Section 6: a block vector of some fixed level has a component of fixed size in the spectral subspace of energies up to $m_{\rm up}$, uniformly in the cutoff. For the limit fields the only statements I know are those of YM-R110u (`Wcmain`, `CompleteWeak`, for the fields of the source).
 
-**What this is not.** No proof that the limit of Proposition 9 is not trivial, and no proof of the extended seed: both seeds are hypotheses on ratios of partition functions on a few boxes (step M3 stays open). Proposition B is proved in two dimensions only.
+**What this is not.** No proof that the limit of Proposition 9 is not trivial, and no proof of the extended seed: both seeds are hypotheses on ratios of partition functions on a few boxes (step M3 stays open). Proposition B$'$ has no test and no second reader.
 
 ## Labels
 
-- Lemmas 1 to 3, Proposition A, Proposition B (two dimensions): **conjectured** (complete paper proofs from four properties of $F$; no second reader except that `claude-mac-b` rederived Lemmas 2 and 3 and the losses of the second round). Section 4 and Section 5: **conjectured**, sketches.
+- Lemmas 1 to 3, Propositions A, B and B$'$: **conjectured** (complete paper proofs from four properties of $F$; no second reader except that `claude-mac-b` rederived Lemmas 2 and 3 and the losses of the second round). Section 5: **conjectured**, a sketch.
 - The tests of Section 7: **reproduced** in double precision on solvable models. They test the algebra, not Yang–Mills theory.
 - That Wilson's lattice gauge theory has the four properties (positive transfer matrix with a simple largest eigenvalue in every direction, symmetry of $F$): taken over from YM-R110t and the text of YM-R110x.
 
@@ -96,14 +96,37 @@ hence $u_i\le11.991\,u_1+(8.104\log r+1.069)/h$ for all $i$ (`constants.txt`; $1
 
 *Remarks.* (i) The volume $2rh$ itself: $E_1(2rh)\le2\hat m_1-m_{\rm low}+\log(.268\,r)/h$ by (1) with the times $h$ and $2h$. (ii) The closed form is crude. In the tests the recursion (2) itself closes in all 15 cases with $r=8$, with $\hat m_i/E_1$ rising from between 1.02 and 1.14 after the first step to between 1.6 and 3.9, while the closed-form condition holds only in those with $hm_{\rm low}$ large. For $r=2$ the recursion fails after a few steps in 14 of 15 cases, as "$\hat m_i\le rm_{\rm low}$" predicts (Section 7, part B+). (iii) The schedule $t_i$ can be chosen better (any $t_i$ with $\sum t_i<\infty$ and $2^it_i\to\infty$ fast enough); I kept the one of the first plan. (iv) Where the hypotheses come from: $\kappa(h)$ is the seed; $s(2h;2rh)\ge e^{-2h\hat m_1}$ follows from a lower bound for $p_1(2h,4h)$ by step 1, with the loss $2\hat g(\kappa(h))^4$ per doubling; so it is one more lower bound of the kind of $\kappa'$, at the scale $2h$.
 
-### 4. Four dimensions: what changes in Proposition B
+### 4. The mass from above in four dimensions
 
-The three steps are the same, with cubes $(rM)^3$ in place of circles. I did not write the proof out; the differences are these.
+Now $d=4$ again, $y=(y_2,y_3,y_4)$, and $s(x;y)$, $\ell$, $E_1(y)$ are as in Section 3; (1) holds as it stands. Let $\kappa(M)=p_1(M;2M,2M,2M)$.
 
-- *Step 1.* $\ell(M;D_jy)\ge2\ell(M;y)-p_j(M;y)$, and the spatial costs at the time $M$ are those of Lemma 2 with $x=M$ and the seed $\kappa(M)$ at that scale. In the first round they are of the order of $\kappa(M)$ itself, which is the size of $\ell(M;(2M)^3)$; so the recursion must run on cubes of side $rM$ with $r\ge4$. For the round that starts at the side $rM$ the costs are at most of the order $(37\,\kappa(M))^{r/2}$, since $d_k\le9.3\,d_{k-1}^2$ in Lemma 2 and $d_0\le4\kappa(M)$ up to second order. With $\kappa(2^ih)\le\frac1{40}(40\kappa)^{2^i}$ of Proposition 9 this is $e^{-\frac r2Mm_{\rm low}}$ with $m_{\rm low}=\log(1/(40\kappa))/h$. **So the condition is $\hat m_i<\frac r2m_{\rm low}$ up to a constant, not $\hat m_i<rm_{\rm low}$.**
-- *Step 2.* $\ell(M';D_jy)\le2\ell(M';y)+M'\gamma_j(y)$, and $x\gamma_j(y)\le p_j(x;y)+\ell(x;D_jy)$ for every $x$; with $x$ half the shortest side, both terms are bounded by Lemma 3 at that scale. The result is $\ell(M';(2rM)^3)\le C(r/t)^3\kappa(M')$.
-- *Step 3* is unchanged, with $\log(C(r/t)^3)$ in place of $\log(.536\,r/t)$.
-- The input is a lower bound for $s(2h;(2rh)^3)$, which follows as in Proposition A from a lower bound for $p_1(2h;(8h)^3)$ or, with larger constants, from Proposition A at the scale $2h$.
+*The gap seed.* Let $\kappa(h)\le\frac1{100}$ and $m_{\rm low}=\log(1/(40\kappa(h)))/h$. By Proposition 9 of YM-R110t and its proof, $\kappa(2^jh)\le\hat\kappa_j:=\frac1{40}(40\kappa(h))^{2^j}$ and $E_1((2^{j+1}h)^3)\ge m_{\rm low}$.
+
+*Two functions.* For a number $\kappa$ let $\kappa_1,\kappa_2$ and the bounds $\bar\pi,\bar\xi,\bar\zeta$ be those of Lemma 3, $\kappa_3=2\kappa_2+\Phi(\kappa_2)$, and
+$$\Gamma(\kappa)=4\big(\bar\pi+\hat g(\kappa_1)\big)+2\big(\bar\xi+\hat g(\kappa_2)\big)+\bar\zeta+\hat g(\kappa_3),\qquad\Omega_k(\kappa)=4a_k+2b_k+d_k,$$
+where $(a_k,b_k,d_k)$ are the numbers of Lemma 2 after $k$ iterations from $d_0=\bar\zeta$. For $\kappa\le\frac1{100}$: $\Gamma(\kappa)\le24.6\,\kappa$, $\hat g(\kappa)+\frac18\Gamma(\kappa)\le3.57\,\kappa$ and $\Omega_k(\kappa)\le.14\,(11\bar\zeta)^{2^k}$ for $k=1,2,3$ (`constants.txt`; in general $d_k\le11\,d_{k-1}^2$ as long as $d_{k-1}\le.02$).
+
+*The recursion.* Let $r=2^{k+1}\ge4$, $M_i=2^ih$, $S_i=s(M_i;(rM_i)^3)$, and $t_i$, $i'$, $a_i$ as in Section 3. Given $\hat m_i$ put $\hat S_i=e^{-M_i\hat m_i}$ and
+$$\hat\omega_i=\Omega_k(\hat\kappa_i),\qquad\hat L_i=(1+\hat S_i)^8e^{-\hat\omega_i}-1,\qquad\hat B_i=\Big(\frac r{t_i}\Big)^3\Big[\hat g(\hat\kappa_{i'})+\frac18\sum_{n=0}^{a_i-1}16^{-n}\,\Gamma(\hat\kappa_{i'+n})\Big],$$
+$$\hat m_{i+1}=\frac{\log(e^{\hat B_i}-1)-\log\hat L_i}{(1-t_i)\,M_i}\qquad\text{if }\hat L_i>0 .\tag{2$'$}$$
+
+**Proposition B$'$.** *Let $\kappa(h)\le\frac1{100}$, $r=2^{k+1}\ge4$ and $\hat m_1\ge m_{\rm low}$ with $s(2h;(2rh)^3)\ge e^{-2h\hat m_1}$. As long as $\hat L_1,\dots,\hat L_i>0$,*
+$$m_{\rm low}\le E_1\big((2^{i+1}rh)^3\big)\le\hat m_{i+1}\qquad\text{and}\qquad s\big(2^{i+1}h;(2^{i+1}rh)^3\big)\ge e^{-2^{i+1}h\,\hat m_{i+1}} .$$
+*If moreover $r^3\kappa(h)\le\frac1{500}$ and*
+$$\tfrac r2\Big(m_{\rm low}-\frac{.07}h\Big)\ \ge\ m_{\rm up}:=m_{\rm low}+12\,(\hat m_1-m_{\rm low})+\frac{24.3\log r}h,$$
+*then $\hat L_i>0$ for all $i$, and $E_1((2^nrh)^3)\le m_{\rm up}$ for all $n\ge2$.*
+
+*Proof.* Induction with $S_i\ge\hat S_i$; write $M=M_i$, $t=t_i$, $M'=tM$.
+
+*Step 1.* As in Section 3, $\ell(M;D_jy)\ge2\ell(M;y)-p_j(M;y)$ for every $y$ and $j$. Double the three sides of the cube $(rM)^3$ in turn. This is the round of Lemma 2 at the time $x=M$ that starts at the cube of side $2^{k+1}M$, so its costs are $a_k,b_k,d_k$, computed from $d_0\le\bar\zeta(\kappa(M))$ (Lemma 3 at the scale $M$). Hence $\ell(M;(2rM)^3)\ge8\,\ell(M;(rM)^3)-\Omega_k(\kappa(M))$ and $s(M;(2rM)^3)\ge(1+S_i)^8e^{-\hat\omega_i}-1\ge\hat L_i$.
+
+*Step 2.* For every $x$, $y$ and $j$, $\ell(x;D_jy)\le2\ell(x;y)+x\gamma_j(y)$ with $\gamma_j(y)=2\log\lambda(y)-\log\lambda(D_jy)\ge0$, and $x'\gamma_j(y)\le p_j(x';y)+\ell(x';D_jy)$ for every $x'$. Let $c_n=(2^{n+1}M')^3$, $X=2^nM'$, and let $y^0=c_n$, $y^1$, $y^2$, $c_{n+1}$ be the boxes of one round. With $x'=X$ the boxes $(X;y^0)$, $(X;y^1)$, $(X;y^2)$ are $L^0,L^1,L^2$ of Lemma 3 at the scale $X$. So $X\gamma_2(y^0)\le\bar\pi+\hat g(\kappa_1)$, $X\gamma_3(y^1)\le\bar\xi+\hat g(\kappa_2)$ and $X\gamma_4(y^2)\le\bar\zeta+\hat g(\kappa_3)$, all at $\kappa=\kappa(X)$; the last one uses $p_1(X;(4X)^3)\le\kappa_3$ (Proposition A). Three doublings give $\ell(M';c_{n+1})\le8\,\ell(M';c_n)+2^{-n}\Gamma(\kappa(2^nM'))$. With $\ell(M';c_0)\le\hat g(\kappa(M'))$ and $(2rM)^3=c_{a_i}$ this is $\ell(M';(2rM)^3)\le\hat B_i$.
+
+*Step 3* is as in Section 3: $E_1((2rM)^3)\le\hat m_{i+1}$ by (1), and $S_{i+1}\ge e^{-2ME_1}\ge\hat S_{i+1}$.
+
+*The closed form.* $11\,\bar\zeta(\hat\kappa_i)\le1.13\,(40\kappa(h))^{2^i}$ for $i\ge1$, so $\hat\omega_i\le.14\cdot1.13^{r/2}e^{-\frac r2Mm_{\rm low}}\le\hat S_i$ if $\hat m_i\le\frac r2(m_{\rm low}-.07/h)$. Then $\hat L_i\ge8\hat S_i-3.3\,\hat\omega_i\ge4\hat S_i$, because $\hat S_i\le(40\kappa(h))^2\le.16$. If $r^3\kappa(h)\le\frac1{500}$, then $\hat B_i\le3.57\,(r/t)^3\hat\kappa_{i'}\le.2$ for all $i$, so $e^{\hat B_i}-1\le.1\,(r/t)^3e^{-tMm_{\rm low}}$. With $u_i=\hat m_i-m_{\rm low}$, (2$'$) gives $u_{i+1}\le(u_i+\log(.025\,(r/t_i)^3)/M_i)/(1-t_i)$, and hence $u_i\le11.991\,u_1+(24.3\log r-11.5)/h$ with the sums of Section 3 (`constants.txt`). $\square$
+
+*Remarks.* (i) **The condition is $\hat m_i<\frac r2m_{\rm low}$ up to a constant, not $\hat m_i<rm_{\rm low}$ as with one spatial direction,** because the costs of the volume step are of the order $(11\bar\zeta)^{r/2}$. In the arithmetic of (2$'$) for sample values (`constants.txt`) the recursion stops exactly where $\hat m_i$ passes $\frac r2m_{\rm low}$: for $\kappa(h)=10^{-7}$ and $\hat m_1=1.05\,m_{\rm low}$ it closes for $r=8,16,32$ with $\hat m_i\le3.8,\ 5.0,\ 6.2$ times $m_{\rm low}$ and fails for $r=4$. (ii) The terms $\log(C(r/t)^3)/M$ make the bound for the mass larger than in two dimensions; $m_{\rm up}/m_{\rm low}$ is close to 1 only if $hm_{\rm low}$ is large against $24\log r$. This is a property of the estimate. (iii) $r^3\kappa(h)\le\frac1{500}$ with $r\ge4$ means $\kappa(h)\le3\cdot10^{-5}$; by the recursion of the seed this is reached three scales after $\kappa\le\frac1{100}$. (iv) The input $s(2h;(2rh)^3)\ge e^{-2h\hat m_1}$ follows from Proposition A at the scale $2h$, that is from a lower bound for $p_1(2h;8h,8h,8h)$, since $\ell\ge\frac12p_1$. (v) There is no model with three spatial directions within reach of an exact test, so this proposition has a paper proof and the arithmetic of its recursion only.
 
 ### 5. Limits
 
@@ -121,7 +144,7 @@ Let the hypotheses hold at every cutoff $N$ with the same numbers, the scale $h$
 
 > **(O)** There are a level $m$, a box $y$, a slab and $c>0$ such that for every cutoff $N$ there is a gauge-invariant function $F$ of $V_m$ in the slab, $|F|\le1$, with $\ \big\langle[F],\,1_{(0,\,m_{\rm up}]}(H_{N,y})\,[F]\big\rangle\ge c$.
 
-Proposition B says that the projection in (O) is not zero. With (O), $\omega_{\infty,y}(\overline{\theta F}\,\tau_tF)-|\omega_{\infty,y}(F)|^2\ge c\,e^{-tm_{\rm up}}$ for all $t$, and Proposition 9 (a) carries this to infinite volume if the box is large enough for its error $15\kappa_i$ to be below $c/2$.
+Propositions B and B$'$ say that the projection in (O) is not zero. With (O), $\omega_{\infty,y}(\overline{\theta F}\,\tau_tF)-|\omega_{\infty,y}(F)|^2\ge c\,e^{-tm_{\rm up}}$ for all $t$, and Proposition 9 (a) carries this to infinite volume if the box is large enough for its error $15\kappa_i$ to be below $c/2$.
 
 *For the limit fields* the statements I know are those of YM-R110u: for the fields of the source, the uniform bound `Wcmain` and the comparison `CompleteWeak` with the free field, with the gaps listed there.
 
@@ -137,7 +160,7 @@ All programs are in `ledger/evidence/YM-R110p/`. The inequalities under test are
 | part B+ (not registered) | the recursion (2) with its own bounds only, started with the true trace at the scale $2h$ | closes in 15 of 15 cases for $r=8$, 10 of 15 for $r=4$, 1 of 15 for $r=2$; final $\hat m/E_1$ between 1.6 and 3.9 |
 | `small_models.py` | Ising, Potts, Ashkin–Teller on small tori: symmetry of $F$, rule (b) in 893 cases, part A where it fits | symmetry to $10^{-13}$; rule (b) saturated (ratio 1.000000); only one pair fits part A |
 | `ising3d.py` | Ising model in three dimensions, time $h=1,2$, spatial sides up to 16, slices of 16 spins by orbits: the rules for two spatial directions (Lemmas 2 and 3 in three dimensions) | all hold in 184 cases; $c_3(2,0)\le2b+\Phi(b)$ and the pressure step saturated within $5\cdot10^{-6}$; $\xi/\pi$ between 1.73 and 2.00; 120 comparisons of $F$ computed in two ways agree to $1.5\cdot10^{-14}$ |
-| `constants.py` | $\Phi$, $\Lambda/\kappa^2$, the constants of Proposition B | Section 2 and 3 |
+| `constants.py` | $\Phi$, $\Lambda/\kappa^2$, the constants of Propositions B and B$'$, and the recursion (2$'$) for sample values | Sections 2 to 4 |
 
 *Predictions.* Q1 (validation below $10^{-10}$): holds. Q2 (every inequality within $10^{-9}$): holds; the largest excess over 1 is $2.3\cdot10^{-10}$, in saturated inequalities, and the smallest margin of (A-3) is $-1.4\cdot10^{-11}$ relative, where the term that is dropped is far below the precision. Q3 (the one-step bound within a factor 20 of the gap): holds, the factor is at most 1.131. Q4 ($p_2(h,2h)\le\kappa^2$ for the Ising model): holds, the ratio is at most .136. Q5 ($\xi/\pi\in[1.5,2.5]$ for $\beta\le.05$ at $h=1$): holds, 1.998 and 1.991.
 
@@ -150,7 +173,7 @@ All programs are in `ledger/evidence/YM-R110p/`. The inequalities under test are
 
 ## Not done, not checked
 
-- Proposition B in four dimensions is a sketch (Section 4). So is the upper bound for the pressure.
+- The upper bound for the pressure is not written out. Proposition B$'$ was written after the first version of this note (`3698f68d`); it has no numerical test.
 - No test has three spatial directions; Lemma 2 itself (the cost $d'$ of the third side) is checked on paper only, by me and by `claude-mac-b`.
 - That the hypotheses hold for SU(2) at any coupling is open; it is part of step M3. The tests are on models with a mass in lattice units of order one.
 - (O) is open, and I did not look for it in the source.
