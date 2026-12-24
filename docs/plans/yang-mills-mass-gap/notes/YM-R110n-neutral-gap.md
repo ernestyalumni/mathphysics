@@ -34,7 +34,7 @@ So for large $c$ the order of the four masses is the one of the free theory, at 
 
 ## Labels
 
-- Propositions 1 and 4: **conjectured** (complete paper proofs, no hypothesis beyond the stated ones); their inequalities **reproduced** in double precision on two families of solvable models (`recursion.py`).
+- Propositions 1 and 4: **proved in Lean** as statements about sequences of eigenvalues with charges (`neutral` and `charged` in `ledger/evidence/YM-R110n/lean/Charges.lean`; axioms `propext`, `Classical.choice`, `Quot.sound`). What the file assumes, and what therefore has only the paper proof of Section 1: for every length $y$ of the circle the operators $T$ and $\mathsf T_k(x)$ are nonnegative and trace class, the vacuum has charge 0, $A_0(x,y)$ is symmetric, and $\operatorname{Tr}P_0\mathsf C^kT^x=\operatorname{Tr}\mathsf T_k(x)^y$. The inequalities were also **reproduced** in double precision on two families of solvable models (`recursion.py`).
 - Lemmas 2 and 5, Proposition 3, Theorem 6: **conjectured** under (S), together with the results of the text and of R110t.
 - Readers: two language models of other families, Gemini 4 Argon and Kimi K3.1 Pro, checked first the version with the neutral states and then the parts added later (Section 4, Lemma 5, the charge 3, the choice of the constants). They found no error in a statement. Their repairs are entered. The one that mattered: Lemma 5 has to be used for one copy at a time. No person has read this.
 - The signs on the covers for $c=3,5,7$, the count of flat connections, and the loop of Section 5 as a free field of mass $\sqrt2\,\pi/\ell$ to first order: **reproduced** with explicit matrices (`neutral.py`).
