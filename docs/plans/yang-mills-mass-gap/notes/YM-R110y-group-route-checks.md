@@ -15,7 +15,7 @@ Nothing here says that the route works. It says that these three points do not s
 ## Labels
 
 - Statements about the source: **source-claims**, files opened in this session in the public repository at the pin `c1bb5a5566b2bad9d593980d470439f815895317`, `lean/YM/` unless a path starts with `lean/`. Nothing compiled.
-- "Reachable" means: in the transitive closure of the `import` lines (computed from the first 6,000 bytes of each of the 37,657 files; Mathlib imports dropped). An import is necessary for a use and does not prove one.
+- "Reachable" means: in the transitive closure of the `import` lines (computed from the first 6,000 bytes of each of the 37,657 files; Mathlib imports dropped). An import is necessary for a use and does not prove one. The script and its output are `ledger/evidence/YM-R110y/import_graph.py` and `import_graph.txt`; the script needs only a fetch of the public repository at the pin and runs in 15 seconds.
 - "Used nowhere", "only place": by text search over all files, with the patterns named below. A use through a name I did not think of would escape it.
 - The arguments of section 1 are paper arguments of mine (conjectured, no second reader). They use two facts about G'' that I took from `claude-mac-b` and did not check: trace 0 off the identity component, and an abelian component group.
 

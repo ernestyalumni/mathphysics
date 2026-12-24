@@ -1,0 +1,116 @@
+lean files: 37657
+modules that nothing imports: ['Comparators.Existence.Challenge', 'Comparators.Existence.Solution', 'Comparators.Matching.Challenge', 'Comparators.Matching.Solution', 'YM.RG3.Script.Gates']
+reachable from the existence proof (Comparators.Existence.Solution): 9998
+reachable from the matching proof  (Comparators.Matching.Solution): 37637
+
+files with a connected-space instance hypothesis: 21
+   YM.Integration.WilsonPositionScaleLawColorActor                        existence: False matching: True
+   YM.Integration.WilsonPositionScaleLawColorCocycle                      existence: False matching: True
+   YM.Integration.WilsonPositionScaleLawColorOriented                     existence: False matching: True
+   YM.Integration.WilsonPositionScaleLawColorPhysical                     existence: False matching: True
+   YM.Integration.WilsonPositionScaleLawColorReading                      existence: False matching: True
+   YM.Integration.WilsonPositionScaleLawTraceCampus                       existence: False matching: True
+   YM.Integration.WilsonSurveyedColorAppointed                            existence: False matching: True
+   YM.Integration.WilsonSurveyedColorMeasuredAlbum                        existence: False matching: True
+   YM.Integration.WilsonSurveyedColorNamedBasis                           existence: False matching: True
+   YM.Integration.WilsonSurveyedColorNamedTour                            existence: False matching: True
+   YM.Integration.WilsonSurveyedColorNominated                            existence: False matching: True
+   YM.Integration.WilsonSurveyedColorNominatedOPE                         existence: False matching: True
+   YM.Integration.WilsonSurveyedColorNominatedSection                     existence: False matching: True
+   YM.Integration.WilsonSurveyedColorNormalizers                          existence: False matching: True
+   YM.Integration.WilsonSurveyedColorScore                                existence: False matching: True
+   YM.Integration.WilsonSurveyedColorVacuumBook                           existence: False matching: True
+   YM.Integration.WilsonSurveyedColorVacuumKernel                         existence: False matching: True
+   YM.Integration.WilsonSurveyedColorVacuumPublic                         existence: False matching: True
+   YM.Integration.WilsonSurveyedColorVacuumService                        existence: False matching: True
+   YM.Integration.WilsonSurveyedColorVacuumTour                           existence: False matching: True
+   YM.Shift.Swap                                                          existence: True  matching: True
+
+uses of Simple.ideals
+   YM.Gauge.Casimir                                                                       existence: True  matching: True
+   YM.MS.Color.Only                                                                       existence: False matching: True
+   YM.Next.MAXWELL.Simple                                                                 existence: True  matching: True
+   YM.Next.STATIONARY.Joint.OnShell                                                       existence: True  matching: True
+   YM.Push.FINITE_DETECTION.NoLinear                                                      existence: True  matching: True
+   YM.Push.LOOP_COEFFICIENT.Color                                                         existence: True  matching: True
+   YM.Push.STRESS_FLUX.Color                                                              existence: True  matching: True
+   YM.UVNext.FREE_STRESS_CERTIFICATE.Color                                                existence: True  matching: True
+   YangMills.WilsonProof.NativeSupport.YM.Extra.WEAK_SCALING_ACTLAW.Color                 existence: True  matching: True
+
+uses of invariant_scalar
+   YM.Gauge.Casimir                                                                       existence: True  matching: True
+   YM.MS.Color.Triple                                                                     existence: False matching: True
+   YM.Next.MAXWELL.Simple                                                                 existence: True  matching: True
+   YM.Next.STATIONARY.Films.LeadingRay                                                    existence: True  matching: True
+   YM.Push.LOOP_COEFFICIENT.Color                                                         existence: True  matching: True
+   YM.Push.STRESS_FLUX.Color                                                              existence: True  matching: True
+   YM.RG08.Rudder.Loop.Console                                                            existence: True  matching: True
+   YM.RegulatorIR.Pupil.Earned                                                            existence: False matching: True
+   YM.UVNext.FREE_STRESS_CERTIFICATE.Color                                                existence: True  matching: True
+   YangMills.WilsonProof.NativeSupport.YM.Extra.WEAK_SCALING_ACTLAW.Color                 existence: True  matching: True
+
+constructions of minLength
+   YM.Next.RANK.Voucher                                                                   existence: True  matching: True
+   YM.OPE.Coverage.Curtain                                                                existence: False matching: True
+   YM.OPE.Coverage.Tour                                                                   existence: False matching: True
+   YM.Progress.JOINT_CALENDAR.Period                                                      existence: True  matching: True
+   YM.Push.CORRECTED_COLUMNS.Stretch                                                      existence: True  matching: True
+   YM.Push.PRICE_COMPILER.Post                                                            existence: True  matching: True
+   YM.RG12.Common.Advance                                                                 existence: False matching: True
+   YM.SharpGram.Dense.Cover                                                               existence: True  matching: True
+
+block kernel (YM-R110y, section 1)
+   YM.RG.Patch                                                                            existence: True  matching: True
+   YM.RG.Block                                                                            existence: True  matching: True
+   YM.Branch.Uniform                                                                      existence: True  matching: True
+   YM.Branch.Synchronize                                                                  existence: True  matching: True
+   YM.Branch.Center                                                                       existence: True  matching: True
+   YM.Gauge.MatrixGroup                                                                   existence: True  matching: True
+   YM.Gauge.Lie                                                                           existence: True  matching: True
+   YM.Gauge.Chart                                                                         existence: True  matching: True
+
+period chain (YM-R110y, section 3)
+   YM.Progress.JOINT_CALENDAR.Delivery                                                    existence: True  matching: True
+   YM.Further.ITERATION_RECIPE_PRODUCER.Menu                                              existence: True  matching: True
+   YM.Further.ITERATION_RECIPE_PRODUCER.Paper                                             existence: True  matching: True
+   YM.Further.ITERATION_RECIPE_PRODUCER.Author                                            existence: True  matching: True
+
+files cited in YM-R110w
+   YM.RG.History                                                                          existence: True  matching: True
+   YM.Vac.Shelter                                                                         existence: True  matching: True
+   YM.SectorNext.VACUUM_NORMALIZATION.Stripped                                            existence: True  matching: True
+   YM.AnalyticBridge.VERIFIED_RESET_STEP.Evaluation                                       existence: True  matching: True
+   YM.AnalyticBridge.VERIFIED_RESET_STEP.Trays                                            existence: True  matching: True
+   YM.PhysicalNext.RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP.Song.Embassy                existence: True  matching: True
+   YM.Next.FLUCTUATIONS.Sector                                                            existence: True  matching: True
+   YM.AnalyticNext.CONNECTED_ACTIVITY_JETS_E6.Fact                                        existence: True  matching: True
+   YM.PhysicalNext.RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP.Fare.Verm                   existence: True  matching: True
+   YM.PhysicalNext.RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP.Trio.Card                   existence: True  matching: True
+   YM.FullVolume.Scalar                                                                   existence: True  matching: True
+   YM.FullVolume.Glide.Vac                                                                existence: True  matching: True
+   YM.Further.GAUSSIAN_SCALAR_LEDGER.Columns                                              existence: True  matching: True
+   YM.Further.GAUSSIAN_SCALAR_LEDGER.Local                                                existence: True  matching: True
+   YM.Further.GAUSSIAN_SCALAR_LEDGER.LogWindow                                            existence: True  matching: True
+   YM.Further.PHYSICAL_PERIOD_LIMIT_F933.Macrame                                          existence: True  matching: True
+   YM.AllOrder.High.Canon                                                                 existence: False matching: True
+   YM.AllOrder.Horizon.Files                                                              existence: False matching: True
+   YM.AllOrder.Horizon.Pair                                                               existence: False matching: True
+   YM.AllOrder.Horizon.Ticket                                                             existence: False matching: True
+   YM.IterationFour.Vacuum.Step                                                           existence: False matching: True
+   YM.Integration.LocalComparisonVacuum                                                   existence: False matching: True
+   YM.Integration.RootedVacuumWinding                                                     existence: False matching: True
+   YM.Integration.FVA1Physical.MixedResets.VacuumCover                                    existence: False matching: True
+   YM.Integration.WilsonGaussianDeterminantVolume                                         existence: False matching: True
+
+a shortest import path from the existence proof to YM.Further.ITERATION_RECIPE_PRODUCER.Menu:
+    Comparators.Existence.Solution
+    Solution.PointReturns
+    YM.FullVolume.Profiles
+    YM.FullVolume.Literal
+    YM.FullVolume.Moneys
+    YM.FullVolume.Lit
+    YM.MergeProof.Powder
+    YM.PhysicalNext.AFTERNOON_INTERACTING_RANK_COMPARISON.Soft.Star
+    YM.Further.ITERATION_RECIPE_PRODUCER.Author
+    YM.Further.ITERATION_RECIPE_PRODUCER.Paper
+    YM.Further.ITERATION_RECIPE_PRODUCER.Menu
