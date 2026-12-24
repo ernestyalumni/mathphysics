@@ -1,0 +1,31 @@
+== W_tube (TubeGroup.lean, quaternion units)
+   order of the group: 36864
+   least common multiple of the orders of the elements: 24
+   number of elements of each order: {1: 1, 2: 1279, 3: 98, 4: 768, 6: 10142, 8: 2048, 12: 6144, 24: 16384}
+   order of S: 6   order of T: 24   T^12 = -1 (as a scalar; None = not a scalar)
+   T^6 is a scalar: None
+   q1^2 = -1   q3^2 = -1   q4^2 = -1
+   sign elements: 64;  all depend on c2 only: True
+== W_sheet (SheetGroup.lean)
+   order of the group: 36864
+   least common multiple of the orders of the elements: 12
+   number of elements of each order: {1: 1, 2: 1279, 3: 98, 4: 2816, 6: 10142, 12: 22528}
+   order of S: 6   order of T: 12   T^12 = 1 (as a scalar; None = not a scalar)
+   T^6 is a scalar: None
+   q1^2 = 1   q3^2 = 1   q4^2 = 1
+   sign elements: 64;  all depend on c2 only: True
+== W_pauli (as W_tube with sigma_3, sigma_1)
+   order of the group: 36864
+   least common multiple of the orders of the elements: 12
+   number of elements of each order: {1: 1, 2: 1279, 3: 98, 4: 2816, 6: 10142, 12: 22528}
+   order of S: 6   order of T: 12   T^12 = 1 (as a scalar; None = not a scalar)
+   T^6 is a scalar: None
+   q1^2 = 1   q3^2 = 1   q4^2 = 1
+   sign elements: 64;  all depend on c2 only: True
+== correspondence W_pauli -> W_sheet (S, T, q1, q3, q4 to S, T, q1, q3, q4)
+   well defined on all products with generators: True  (conflicts: 0 of 184320)
+   elements: 36864   distinct images: 36864   injective: True
+   sign elements on either side: 64;  each goes to the same function of the copies: True
+   every element moves the copies by the same translation on both sides: True
+== correspondence W_tube -> W_sheet (S, T, q1, q3, q4 to S, T, q1, q3, q4)
+   well defined on all products with generators: False  (conflicts: 51528 of 184320)
