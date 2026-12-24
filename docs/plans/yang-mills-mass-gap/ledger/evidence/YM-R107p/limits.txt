@@ -1,0 +1,12 @@
+shape (2l,4l;l,l)
+  kappa_G: l = 16 0.070555, limit from four fits 0.068730 to 0.068748
+  kappa_1: l = 16 0.011287, limit from four fits 0.012345 to 0.012808
+  coupling beta at which kappa_G + kappa_1/beta = 1/19: kappa_G is above 1/19
+shape (3l,6l;l,l)
+  kappa_G: l = 16 0.003479, limit from four fits 0.003362 to 0.003363
+  kappa_1: l = 16 0.000918, limit from four fits 0.000969 to 0.000995
+  coupling beta at which kappa_G + kappa_1/beta = 1/19: l=2: 0.165  l=3: 0.038  l=4: 0.020  l=5: 0.017  l=6: 0.016  l=7: 0.016  l=8: 0.017  l=10: 0.017  l=12: 0.018  l=14: 0.018  l=16: 0.019
+shape (4l,8l;l,l)
+  kappa_G: l = 16 0.000171, limit from four fits 0.000163 to 0.000164
+  kappa_1: l = 16 0.000062, limit from four fits 0.000064 to 0.000066
+  coupling beta at which kappa_G + kappa_1/beta = 1/19: l=1: 0.707  l=2: 0.014  l=3: 0.003  l=4: 0.002  l=5: 0.001  l=6: 0.001  l=7: 0.001  l=8: 0.001  l=10: 0.001  l=12: 0.001  l=14: 0.001  l=16: 0.001
