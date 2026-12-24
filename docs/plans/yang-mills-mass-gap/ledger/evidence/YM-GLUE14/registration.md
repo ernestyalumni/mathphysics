@@ -110,3 +110,11 @@ Written after run 14. Purpose: to judge whether a certified gap beyond beta = .6
 **Quantity.** T_1(beta) = the first T for which A(T) plus three standard errors is below one for all five starts. The five starts are examples, so T_1 is a lower estimate of the T that a proof needs.
 **Rule.** "Out of reach for a direct certificate" if T_1 >= 2 at beta = .8, since the box then has a side of at least 72.
 **Prediction.** T_1 = 3, 5, 8, 14 at the four couplings.
+
+## Seventh registration: an independent program
+
+Written after run 15 and after the built-in tests of the new program, before any run below. `independent.rs` was written by Kimi K3.1 Pro from a description of the model; it never saw `coupled_runs.rs`. I read it line by line and made two repairs, both marked in the file: the four threads drew the same random stream shifted by one step, and the equation for B was discretized in a singular form. Otherwise its methods differ from mine: collocation in Chebyshev points instead of integral formulas, another sampler for the link, bilinear interpolation, another generator, one field per history.
+A trial with beta = 1.2, L = 8, T = 20 and 8 histories was made to measure the speed. It is not used.
+(16) T as in the earlier runs: beta = 1.0 (L = 6, T = 40), 1.2 and 1.8 (L = 8, T = 100), 11949/5000 (L = 8, T = 160, and L = 12, T = 100), 2.3 (L = 12, T = 100). 64 histories at L = 6 and 8, 32 at L = 12. Seed 101.
+**Rule.** The earlier result is **reproduced** if every quenched slope agrees within three combined standard errors and has the same sign by three standard errors of its own.
+**Prediction.** Reproduced. Confidence 85 percent.
