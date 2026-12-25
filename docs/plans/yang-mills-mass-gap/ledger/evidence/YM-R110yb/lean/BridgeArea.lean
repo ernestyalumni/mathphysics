@@ -10,6 +10,8 @@ So the energy of the flux per length, `fluxE y / y`, hardly changes from one cir
 * `flux_all_abs`: the same bound in both directions, so `fluxE y / y` is a Cauchy sequence;
 * **`tension_ex`**: so there is a number `σ`, the string tension of the box, with `|fluxE y - σ y| ≤ (11/8) exp (-y/l) / y` for all integers
   `y ≥ 6 l`.  (It may be zero.)
+* `flux_upper`, `tension_upper`: `σ ≤ 1 / (2000 l^2)`, if the partition functions of the two sectors on the box `(3 l, 6 l)` differ by a
+  factor of at most `1001 / 999`;
 * **`area_of_one`**: an energy of at least `e / l` on the circle `t = 3 2^i l` gives `fluxE y ≥ (e / (6 2^i)) y / l^2` on every circle `y ≥ t`,
   if `(11/8) exp (-3 2^i) ≤ e`.
 -/
@@ -166,6 +168,66 @@ theorem area_of_one (hl : 1 ≤ l) (k0 : cost (Abox l 1 β) (3*l) (6*l) ≤ 84/1
   refine le_trans (le_of_eq ?_) t4
   ring
 
+/-- **An upper bound for the energy of the flux on the circle `6 l`.** -/
+theorem flux_upper (hl : 1 ≤ l) (k1 : cost (Abox l (-1) β) (3*l) (6*l) ≤ 84/10000)
+    (hb : Abox l 1 β (3*l) (6*l) ≤ 1001/999 * Abox l (-1) β (3*l) (6*l)) : fluxE h0 h1 (6*l) ≤ 11/5000 * (1/(l:ℝ)) := by
+  have hl0 : (0:ℝ) < l := by exact_mod_cast hl
+  have h3 : 2 ≤ 3*l := by omega
+  have h6 : 2 ≤ 6*l := by omega
+  obtain ⟨ι, lam, top, r0⟩ := h0.spec (6*l) h6
+  obtain ⟨κ, mu, top', r1⟩ := h1.spec (6*l) h6
+  have pos : ∀ {ι : Type} {lam : ι → ℝ} {top : ι} {W : ℕ → ℕ → ℝ}, Reads W (6*l) lam top → 0 < W (3*l) (6*l) := fun r => by
+    rw [r.2 _ h3, tr_eq r.1 h3]
+    exact mul_pos (pow_pos r.1.top_pos _) (by linarith [exc_nonneg r.1 (3*l)])
+  have e0 := r0.log_eq h3
+  have e1 := r1.log_eq h3
+  have p0 : 0 ≤ log (1 + exc lam top (3*l)) := log_nonneg (by linarith [exc_nonneg r0.1 (3*l)])
+  have p1 : log (1 + exc mu top' (3*l)) ≤ 27/50 * (84/10000) := by
+    have a1 := r1.exc_le h3 (k1.trans (by norm_num))
+    have a2 := log_le_sub_one_of_pos (show 0 < 1 + exc mu top' (3*l) by linarith [exc_nonneg r1.1 (3*l)])
+    linarith
+  have p2 : log (Abox l 1 β (3*l) (6*l)) ≤ 2/999 + log (Abox l (-1) β (3*l) (6*l)) := by
+    have a1 := log_le_log (pos r0) hb
+    rw [log_mul (by norm_num) (pos r1).ne'] at a1
+    have a2 := log_le_sub_one_of_pos (show (0:ℝ) < 1001/999 by norm_num)
+    linarith
+  rw [fluxE_eq, h0.topv_eq h6 r0, h1.topv_eq h6 r1]
+  have h7 : ((3*l : ℕ) : ℝ) * (log (lam top) - log (mu top')) ≤ 33/5000 := by rw [mul_sub]; linarith
+  have h8 : log (lam top) - log (mu top') ≤ 33/5000 / ((3*l : ℕ) : ℝ) := by
+    rw [le_div_iff₀ (by push_cast; positivity), mul_comm]; exact h7
+  refine h8.trans (le_of_eq ?_)
+  push_cast
+  field_simp
+  norm_num
+
+theorem exp_neg_six : exp (-6) ≤ 1/400 := by
+  have h : (400:ℝ) ≤ exp 6 := by
+    have e : exp 6 = exp 1 ^ 6 := by rw [← exp_nat_mul]; norm_num
+    rw [e]
+    calc (400:ℝ) ≤ (2.718:ℝ)^6 := by norm_num
+      _ ≤ exp 1 ^ 6 := pow_le_pow_left₀ (by norm_num) (by linarith [exp_one_gt_d9]) 6
+  rw [exp_neg, one_div]
+  exact inv_anti₀ (by norm_num) h
+
+/-- **The string tension is at most `1 / (2000 l²)`.** -/
+theorem tension_upper (hl : 1 ≤ l) {σ : ℝ} (hσ : |fluxE h0 h1 (6*l) - σ * ((6*l : ℕ) : ℝ)| ≤ 11/8 * exp (-(((6*l : ℕ) : ℝ)/l)) / ((6*l : ℕ) : ℝ))
+    (hE : fluxE h0 h1 (6*l) ≤ 11/5000 * (1/(l:ℝ))) : σ ≤ 1 / (2000 * (l:ℝ)^2) := by
+  have hl0 : (0:ℝ) < l := by exact_mod_cast hl
+  have e0 : ((6*l : ℕ) : ℝ) = 6 * l := by push_cast; ring
+  have e1 : 6 * (l:ℝ) / l = 6 := mul_div_cancel_right₀ _ hl0.ne'
+  rw [e0, e1] at hσ
+  have h1 := (abs_le.1 hσ).1
+  have h2 : 11/8 * exp (-6) / (6 * (l:ℝ)) ≤ 11/8 * (1/400) / (6 * (l:ℝ)) :=
+    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left exp_neg_six (by norm_num)) (by positivity)
+  have h3 : 11/8 * (1/400) / (6 * (l:ℝ)) = 11/19200 * (1/(l:ℝ)) := by field_simp; norm_num
+  have h4 : σ * (6 * l) ≤ 3/1000 * (1/(l:ℝ)) := by
+    have : 0 < 1/(l:ℝ) := by positivity
+    linarith
+  have h5 : σ ≤ 3/1000 * (1/(l:ℝ)) / (6 * l) := by rwa [le_div_iff₀ (by positivity)]
+  refine h5.trans (le_of_eq ?_)
+  field_simp
+  norm_num
+
 /-- For every positive number `x` there is an `i` for which the exponential in `area_of_one` and the number `flDelta i` are at most `x`. -/
 theorem index_ex {x : ℝ} (hx : 0 < x) : ∃ i, 1 ≤ i ∧ flDelta i ≤ x ∧ 11/8 * exp (-(3 * 2^i)) ≤ x := by
   obtain ⟨n, hn⟩ := exists_nat_gt (1/x)
@@ -198,4 +260,5 @@ end YMR110x.Det
 #print axioms YMR110x.Det.flux_all_abs
 #print axioms YMR110x.Det.tension_ex
 #print axioms YMR110x.Det.area_of_one
+#print axioms YMR110x.Det.tension_upper
 #print axioms YMR110x.Det.index_ex
