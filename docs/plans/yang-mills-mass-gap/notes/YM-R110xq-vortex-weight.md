@@ -47,7 +47,7 @@ Let C₁ be a constant with chords ≤ ½√C₁/n². The window
 
     C₁ b/μ² ≤ V_m ≤ b/(log b)²                                                                          (2)
 
-has the ratio μ²/(C₁(log b)²) of its ends. This grows faster than every power of log b, while V_{m+1}/V_m = L⁴ is fixed. V₀ = P⁴ is below the window. So for large b there is a level m* with V_{m*} in (2), up to constants, and d_{m*} ≤ b. Its coupling is β_{m*} = b + O(log b).
+has the ratio μ²/(C₁(log b)²) of its ends. This grows faster than every power of log b, while V_{m+1}/V_m = L⁴ is fixed. V₀ = P⁴ is below the window. So for large b there is a level m* with V_{m*} in (2), and d_{m*} ≤ b. Its coupling is β_{m*} = b + O(log b).
 
 *Case N ≥ m\*.* Write m = m*, n = P d_m, V = V_m.
 
