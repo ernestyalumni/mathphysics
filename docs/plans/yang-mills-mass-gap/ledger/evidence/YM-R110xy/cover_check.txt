@@ -1,0 +1,12 @@
+k =  4  holds  (S^2, T, q3, q4): two covers in class a
+k =  4  holds  (S^2 R1, T R2, q3, q4): two covers in class b
+k =  6  holds  (S^2, T, q3, q4): two covers in class a
+k =  6  holds  (S^2 R1, T R2, q3, q4): two covers in class b
+k =  8  holds  (S^2, T, q3, q4): two covers in class a
+k =  8  holds  (S^2 R1, T R2, q3, q4): two covers in class b
+k = 10  holds  (S^2, T, q3, q4): two covers in class a
+k = 10  holds  (S^2 R1, T R2, q3, q4): two covers in class b
+k = 12  holds  (S^2, T, q3, q4): two covers in class a
+k = 12  holds  (S^2 R1, T R2, q3, q4): two covers in class b
+k = 14  holds  (S^2, T, q3, q4): two covers in class a
+k = 14  holds  (S^2 R1, T R2, q3, q4): two covers in class b
