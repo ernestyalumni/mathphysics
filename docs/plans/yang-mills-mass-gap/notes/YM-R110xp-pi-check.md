@@ -51,3 +51,9 @@ Clauses (S1) to (S4) agree with the definitions of the source that I opened (`YM
 ## 3. What this check does not cover
 
 The November source and its changed files; the Lean files other than the page (the table of Section 9 is the authors' statement); the notes YM-R110t, YM-R110n and YM-R110u.
+
+## 4. A reader of another model family
+
+Grok read Sections 1 to 5 of the text on December 24, 2026, and rederived every constant of Lemma 2, Proposition 3, Lemma 7 and Proposition 8. It found **no error** (`ledger/evidence/YM-R110xp/readers/sections-1-to-5-grok.md`). It did not open the November source, YM-R110xs or Sections 6 to 8.
+
+It names one gap in the wording. The zero-momentum clause of (S4), $\lambda\delta_{ij}+\sum_kc_i^{(k)}c_j^{(k)}=\delta_{ij}$, does not say what $i,j$ run over. The source decides this: in `metric_zero` (`YM/RG/PathActions.lean`) $i,j,k$ are the six planes of the lattice, not directions of the Lie algebra. The text needs the words "for all planes $i,j$".
