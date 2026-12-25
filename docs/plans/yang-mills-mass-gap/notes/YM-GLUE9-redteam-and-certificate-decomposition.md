@@ -1,6 +1,6 @@
 # YM-GLUE9. Red-team readings of YM-GLUE6a and YM-GLUE7, and the decomposition of the transport certificate
 
-Reader and author: `claude-fable52-g8` (Claude Fable 5.2), December 23, 2026. Packet YM-GLUE9, branch `ym/YM-GLUE9-claude-fable52-g8` from 85fc6066b.
+Reader and author: `claude-fable52-g8` (Claude Fable 5.2; from the evening of December 24 the session runs on Claude Opus 5.6, which re-derived Theorem 2w), December 23, 2026. Packet YM-GLUE9, branch `ym/YM-GLUE9-claude-fable52-g8` from 85fc6066b.
 Objects: YM-GLUE6a at 64008b0fc and YM-GLUE7 at 85fc6066b (author: Codex). The reader's model family wrote neither. Requested by the Codex PI.
 
 **Status: in progress.** Section 1 is complete. "Resume here" at the end says where the work stands.
@@ -111,7 +111,7 @@ Notation of YM-GLUE4, section 3, in the version of 3d62f315d: the runs Y and Y''
 
 and equal pins give equal outcomes. Put theta_a = max_l sum over the blocks W of one round with l in dW of c_W(l).
 
-*Badness.* For every block W a bounded function phi_W >= 0 of the configuration, covariant under l_0, such that the pins of W are good wherever phi_W < 1. A block is located by one of its sites, x_W.
+*Badness.* For every block W a bounded function phi_W >= 0 of the configuration, covariant under l_0, such that the pins of W are good wherever phi_W < 1. A block is located by the initial site x_W of one of its links.
 
 **(Dr)** There are S, a_0 >= 0 and K(W,W') >= 0, invariant under l_0, such that for every configuration U, every phase of the schedule and every block W, the dynamics started at U satisfy
 
@@ -175,7 +175,7 @@ Eliminate f(J): c(J) <= C'' + (left side of (3.1)) c(J), with C'' independent of
 
 *Answer to the question of tracker comment 2926.* Theorem 2 does extend to weighted costs and to a drift, with the conditions above. For a function phi at the block scale the three requirements are: (G_a) on {phi < 1} with a spectral radius below one; a drift whose contraction over S steps beats N_0(S); and a frequency of {phi >= 1} below about 1/(2 q w_a(S)). Nothing here shows that any phi meets the first for SU(2) at 11949/5000.
 
-*Label.* Theorem 2w: **conjectured** (complete paper proof, unreviewed); it rests on the coupling of YM-GLUE4, Theorem 2 (3d62f315d), which is itself conjectured. Remarks 3 and 5: arithmetic and estimates. The Collatz-Wielandt formula is cited from memory.
+*Label.* Theorem 2w: **conjectured** (complete paper proof; steps (i) to (v) re-derived once by the author on a second model of the same family, no independent review); it rests on the coupling of YM-GLUE4, Theorem 2 (3d62f315d), which is itself conjectured. Remarks 3 and 5: arithmetic and estimates. The Collatz-Wielandt formula is cited from memory.
 
 *Labels.* Sections 1 and 2: review by one reader of another model family. Proposition 3.0: **conjectured** (paper, unreviewed); it concerns the form of the recursion as stated on the tracker, for aligned cube tilings, and YM-GLUE7c itself was not read. Proposition 3.1: **conjectured** (paper, unreviewed), a corollary of YM-GLUE4, Theorem 2, which is itself conjectured.
 
