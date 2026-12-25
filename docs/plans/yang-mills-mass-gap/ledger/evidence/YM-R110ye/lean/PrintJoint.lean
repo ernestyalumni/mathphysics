@@ -41,4 +41,6 @@ finds in the output what the page says, does not have to look at any proof.
 #print OnePage.unwrap
 #print OnePage.segment
 #print OnePage.wloop
+#print YMR110x.SU2
+#print YMR110x.instMeasurableSpaceSubtypeMatrixFinOfNatNatComplexMemSubmonoidSU2
 #print axioms OnePage.TheoremJointPi
