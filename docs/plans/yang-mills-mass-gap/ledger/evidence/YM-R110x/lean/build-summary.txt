@@ -1,0 +1,49 @@
+# Build of the changed source, summary of its log (all times UTC)
+
+Compiler: Lean 4.32.0, one thread per module, limits: maxHeartbeats=0, maxRecDepth=4096. No option for the kernel or for axioms.
+
+Starts:
+- Thu Dec 24 12:12:57 UTC 2026 jobs 2 (compiled level by level)
+- Thu Dec 24 12:29:55 UTC 2026 jobs 4 (compiled level by level)
+- 12-24T12:34:20: 386 of 5256 modules have an object, 4 processes
+- 12-24T14:53:52: 2182 of 5256 modules have an object, 2 processes
+- 12-24T15:07:29: 2206 of 5256 modules have an object, 4 processes
+- 12-24T16:42:09: 2765 of 5256 modules have an object, 2 processes
+- 12-24T17:39:17: 2767 of 5256 modules have an object, 2 processes
+- 12-25T03:24:24: 4833 of 5256 modules have an object, 2 processes
+- 12-25T03:29:29: 4844 of 5256 modules have an object, 2 processes
+- 12-25T03:37:28: 4875 of 5256 modules have an object, 2 processes
+
+Changed files of the source, with the time of the last successful compilation:
+- YM.AnalyticBridge.VERIFIED_RESET_STEP.Projection: 12-24T12:54:15
+- YM.Further.ITERATION_RECIPE_PRODUCER.Menu: 12-24T12:49:19
+- YM.Gauge.Casimir: compiled before the log had this line
+- YM.Gauge.Lie: compiled before the log had this line
+- YM.Next.MAXWELL.Simple: compiled before the log had this line
+- YM.Next.RANK.Voucher: 12-24T12:48:19
+- YM.Next.STATIONARY.Films.LeadingRay: 12-24T13:02:35
+- YM.Next.STATIONARY.Joint.OnShell: 12-24T12:52:57
+- YM.Planned.PRIMARY_INTEGRAL_295.Lumos: compiled before the log had this line
+- YM.Price.Intent: compiled before the log had this line
+- YM.Progress.JOINT_CALENDAR.Delivery: 12-24T12:47:28
+- YM.Progress.JOINT_CALENDAR.Period: 12-24T12:45:04
+- YM.Push.CORRECTED_COLUMNS.Stretch: compiled before the log had this line
+- YM.Push.FINITE_DETECTION.NoLinear: 12-24T12:47:09
+- YM.Push.LOOP_COEFFICIENT.Color: 12-24T12:48:35
+- YM.Push.PRICE_COMPILER.Post: 12-24T12:40:44
+- YM.Push.STRESS_FLUX.Color: 12-24T12:43:45
+- YM.UVNext.FREE_STRESS_CERTIFICATE.Color: compiled before the log had this line
+- YangMills.WilsonProof.NativeSupport.YM.Extra.WEAK_SCALING_ACTLAW.Color: 12-24T12:43:04
+(19 files)
+
+Lines with FAIL. No log of these runs contains an error of Lean. The first three: the machine ran out of memory, and the operating system stopped the
+processes; the modules passed when they were repeated after the starts at 16:42 and 17:39. Lumos: stopped by the memory limit, compiled with change C (README.md).
+- 12-24T16:33:35 FAIL YM.PhysicalNext.RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP.Baffle.Cases
+- 12-24T16:34:11 FAIL YM.PhysicalNext.RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP.Cadre.Sprung
+- 12-24T16:34:31 FAIL YM.Next.STATIONARY.OneLoop.Weights
+- 12-25T00:31:06 FAIL YM.Planned.PRIMARY_INTEGRAL_295.Lumos
+- 12-25T03:25:26 FAIL YM.Planned.PRIMARY_INTEGRAL_295.Lumos status 9
+- 12-25T03:30:58 FAIL YM.Planned.PRIMARY_INTEGRAL_295.Lumos status 9
+
+Last line:
+12-25T06:10:33 === end: 5256 of 5256 modules have an object, 0 failed, 0 not tried; logs with an error: 0, logs that mention sorry: 0

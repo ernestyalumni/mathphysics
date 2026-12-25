@@ -215,7 +215,7 @@ where g and C belong to the first stage and to the constants that are fixed befo
 
 *Lean, everything after (S)* (`lean/Final.lean`, theorem `theorem1_of_histories`). For the group `sheetGroup` the existence of the histories implies Theorem 1 of the text; no step is left on paper. The table in Section 9 of the text lists the theorems. For `tubeGroup`, the group of section 1 above, only the hypothesis on the group and `tube_history` are written in Lean.
 
-*State of the check.* The changed source has 5,256 modules in the chain. The numbers and the final result are in `lean/README.md`.
+*State of the check (December 25, 2026, 08:15 UTC).* Finished. The changed source has 5,256 modules in the chain; all are compiled, and `sheet_history`, `tube_history` and `seed_history` are proved. The numbers are in `lean/README.md`.
 
 ## Not done / not checked
 

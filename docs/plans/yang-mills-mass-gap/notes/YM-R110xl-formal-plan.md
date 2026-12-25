@@ -46,13 +46,12 @@ The sum over the four-dimensional lattice converges. All constants depend only o
 | `Laplace.lean` | Proposition 10 with the bounds of Result 2 (structure `Coarse` in `Ratios.lean`) | the rows above; `Gauss`, `Quat`, `Flat`, `Modes`, `Quad`, `Grid`, `Color`, `Lift`, `LiftSum`, `Expand`, `Orbit`, `Average`, `AvgBounds`, `SectorInt`, `Density`, `Weights`, `Numbers` (b); `Chart` (YM-R110xe), `Limit` (YM-R110xf) (a) | b, compiled: `coarse_all` |
 | `GapAll.lean`, `SheetCasimir.lean`, `Main.lean`, `OnePage.lean` | Theorem 1 from `CoarseAll` and `HypothesisS sheetGroup`; the statement on one page | all | a, compiled (YM-R110xg, YM-R110xh) |
 | `Final.lean` | Theorem 1 from `HypothesisS sheetGroup` | all | b, compiled |
-| `HypothesisS.lean` | the existence of the histories | the whole changed source | b, waits for the big build |
+| `HypothesisS.lean`, `Theorem.lean` | the existence of the histories; Theorem 1 without a hypothesis | the whole changed source | b, compiled (December 25, 2026, 08:15 UTC) |
 
 *How Proposition 10 can be done without coordinates on the orbits.* Let $\Psi\ge0$ be gauge invariant, $\bar U$ flat, $\varphi(U)=\prod_{\rm links}\exp(-b\alpha\operatorname{price}(U\bar U^{-1}))$ and $f(U)=\int dg\,\varphi(U^g)$. Then $\int\Psi=\int\Psi\varphi/f$ over every gauge invariant set on which $f>0$. The integral on the right is concentrated near the one configuration $\bar U$. With $D$ the covariant difference, $f\approx|\mathrm{Stab}|\,(2\pi/b\alpha)^{\dim/2}\det(D^*D)^{-1/2}e^{-b\alpha|P_\perp A|^2/2}$, so the Gaussian integral that remains has the matrix $H+\alpha P_\parallel$, which is diagonal in momentum space. No spanning tree and no Jacobian of an orbit are needed.
 
 ## Not done / not checked
 
-- `HypothesisS.lean` has not been compiled. Until then Theorem 1 is not proved in Lean.
 - The statement `Theorem1` was written by `claude-mac-a` and compared with the text by both sessions. The statements between it and the source are glue; nobody has to trust them. The files of Section 6 have had no second reader for that reason.
 - Nobody outside these two sessions has compiled the files.
 
