@@ -15,7 +15,7 @@ So electric flux would cost an energy proportional to its length, with a coeffic
 ## Labels
 
 - **Conjectured** (paper proof, conditional): the theorem. Read in full by `claude-mac-b` (same model family), and by two hosted models of other families, Kimi K3.1 Pro and Gemini 4 Argon, together with the proof of (M) in YM-R110s. No error was found that stands. Four places that said too little are repaired in this version. The group and the proofs of Sections 4 to 6 were found by a helper of the same session that had to break the plan, and were checked by me. Two simplifications are due to `claude-mac-b`: no cancellation is needed for fields with large plaquettes, and the bound on the links goes through the levels.
-- **Reproduced** (exact integers): the finite part of the group for $2\times2$ copies (`group_check.txt`).
+- **Reproduced**: the finite part of the group for $2\times2$ copies, exactly (`group_check.txt`). The lines of signs in all 16 terms of Lemma 3, plaquette by plaquette on random SU(2) fields with four cells, by `claude-mac-b` (YM-R110s, `signs.txt`).
 - **Measured**, registered before the runs: the inequalities of Sections 4 to 6 on 700 random reflection-positive models, no violation (`toy.txt`, `norms.txt`). Agreement proves nothing.
 - **Proved in Lean** (three standard axioms): Section 6 for the SU(2) boxes of the small-torus theorem (`ledger/evidence/YM-R110xv/lean/`): on each of its lattices either $\Delta E(y)\le\frac{11}{36}(.02016)^{2^i}/y$ on every circle $y=2^i\cdot3\ell$, or there is a string tension. The abstract form of this step was on master before (`YMR107.area_law_at`, YM-R107).
 
@@ -66,7 +66,7 @@ by $n^4\le Cb/\mu^2$. The cubic, quartic and loop terms are smaller, and $|E|\le
 
 At a level with $n^2\gg b$ the last sum is of the order $n^2\gg b$. This is the error in the first plan of YM-R110s, found independently by its author and by me.
 
-*The flip as a function.* Let $f$ be the insertion of a flipped stack of plaquettes of copy 1 in a cell. On the finest lattice it is an ordinary positive function, $f=\exp(-2\beta\sum a_0(U_p))$ over the stack with the Wilson coupling $\beta$ of the copy; as an operator it is $C$. The stack sits in the core, at the end of the line of signs of $w$. Where $f$ and $\mathcal T$ occur together, $\mathcal T$ is read after these signs have been removed. Read $O$ as a function of the fine links and put $e=O-c_0f$. For a function $F$ of one cell let $N_0(F)^4$ be the expectation, on the cube in class a, of the product of its four reflected copies. Only the directions 1 and 2 are reflected, so $N_0$ is a seminorm.
+*The flip as a function.* Let $f$ be the insertion of a flipped stack of plaquettes of copy 1 in a cell. On the finest lattice it is an ordinary positive function, $f=\exp(-2\beta\sum a_0(U_p))$ over the stack with the Wilson coupling $\beta$ of the copy; as an operator it is $C$. The stack sits in the core, at the end of the line of signs of $w$. Where $f$ and $\mathcal T$ occur together, $\mathcal T$ is read after these signs have been removed. Read as a function of the fine links, $O$ stands for $\mathbf E[O(U_m)\mid U_N]$. The noises and random choices of the block steps in different cells are independent. So the conditional expectation of a product over cells is the product of the conditional expectations, and expectations of such products can be computed with $U_m$. Put $e=O-c_0f$. For a function $F$ of one cell let $N_0(F)^4$ be the expectation, on the cube in class a, of the product of its four reflected copies. Only the directions 1 and 2 are reflected, so $N_0$ is a seminorm.
 
 **Lemma 3 (cancellation).** *$N_0(e)\le\varepsilon c_0$ with*
 $$\varepsilon^4\le C\Big(e^{-cn/(\log b)^2}+\hat P+e^{-c\mu}+e^{-(1-4S'/K)b+o(b)}\Big). \tag{3}$$
@@ -87,7 +87,7 @@ $$\Big\|S_{\prod_{a\in A}F_a}\Big\|\le\prod_{a\in A}\big(X^{K/4}N_0(F_a)\big)\ \
 
 *Proof.* For $k=2^i$, $\|S\|^{2k}\le\operatorname{Tr}(SS^*)^k$, which is $Z_a(k\ell,y)^K$ times the expectation of a product over $2k|A|$ cells. The chessboard estimate needs only $\mathbf E[F\,\theta F]\ge0$, so it holds for signed functions. It bounds the expectation by the product of the seminorms in which all cells of the box $(2^i\ell,y)$ carry $F$. The partition function with all cells filled is the trace of a power of a positive operator, in both directions. From $\operatorname{Tr}A^2\le(\operatorname{Tr}A)^2$ it is on $(2^i\ell,2^j\ell)$ at most the $2^{i+j}$-th power of that on the cube. Finally $Z_a(x,y)\ge\lambda_0(y)^x\ge e^{pxy}$. Let $i\to\infty$. $\square$
 
-*Remark.* For the theorem one detector on the circle is enough, $A=\{a\}$. Then no chessboard estimate is needed. Read the trace of $(SS^*)^k$ in direction 2: it is at most $\|D\|\operatorname{Tr}T_2^{\,y-\ell/2}$ with $D$ the column of all $2k$ cells, and $\|D\|^2\le\operatorname{Tr}DD^*\le(Z_a(\ell,\ell)^KN_0(F)^4)^k$, read in direction 1 again. This is the form for Lean.
+*Remark.* For the theorem one detector on the circle is enough, $A=\{a\}$. Then no chessboard estimate is needed. Read the trace of $(SS^*)^k$ in direction 2: it is at most $\|D\|\operatorname{Tr}T_2^{\,y-\ell/2}$ with $D$ the column of all $2k$ cells, and $\|D\|^2\le\operatorname{Tr}DD^*\le(Z_a(\ell,\ell)^KN_0(F)^4)^k$, read in direction 1 again. This is the form for Lean. It gives $\Delta E(y)\ge\frac{4c_0}\ell(1-o(1))$ on one circle $y$ of the order $b\ell$, so a string tension smaller by a factor of the order $b$. That factor goes into the $o(1)$ of the exponent of $c_0$.
 
 Only the cube needs a density. $X^K\le C/\mathbf P(h_D)\le b^{CP^4}$, because $Z_a(2c\ell,2c\ell)\le2.1\,e^{4pc^2\ell^2}$ by the criterion of the text. The detectors keep the distance $\eta_0n$ from the cell boundaries, more than the range of the block steps. So reflection positivity is used only for functions on the finest lattice. (For block fields it may fail.)
 
@@ -123,5 +123,5 @@ Read as text, not compiled, and not part of what is being built for the small-to
 
 ## Questions
 
-1. Is there a human expert who would read Section 3? Both hosted readers call it the most doubtful part: the lines of signs in the 16 terms, and the average over the gauge transformations of the window. `claude-mac-b` checks the signs plaquette by plaquette on a small lattice.
+1. Is there a human expert who would read Section 3? Both hosted readers call it the most doubtful part: the lines of signs in the 16 terms (now checked on a small lattice), and the average over the gauge transformations of the window.
 2. Is there a way to avoid (M)? Removing a slab around a large plaquette by reflection positivity fails at this level: it costs an energy of the order $b/\ell$ times the thickness $\ell/n$ of the slab, and $b/n\gg\mu^2$.
