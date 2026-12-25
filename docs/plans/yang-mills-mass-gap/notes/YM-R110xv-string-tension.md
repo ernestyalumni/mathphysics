@@ -10,6 +10,10 @@ Let $T(y)$ be the transfer matrix of SU(2) on the circle $y$ times the small twi
 $$\Delta E(y)\ \ge\ \frac{8c_0\,y}{\ell^2}(1-o(1))\quad(y=2^j\ell\le\ell/(4c_0)),\qquad\sigma:=\lim_{j\to\infty}\frac{\Delta E(2^j\ell)}{2^j\ell}\ \ge\ \frac{8c_0}{\ell^2}(1-o(1)),$$
 *with $c_0=\exp(-(S'+o(1))\,b/K)$ and $S'\le27.4$. The $o(1)$ are for $b\to\infty$ and uniform in $N$.*
 
+**Corollary (Wilson loops).** *On the box $(L,L;\ell,\ell)$ in class a, $L=2^{j}\cdot3\ell$, let $W(R\times T)$ be half the trace around a rectangle in the plane $(1,2)$. For $1\le T\le L$, $1\le R\le L/2$*
+$$\langle W(R\times T)\rangle\ \le\ 9^{T/L}\exp\Big(-RT\,\frac{\Delta E(L)}L\Big).$$
+This is Theorem 10 of YM-R107 (paper proof, accepted with corrections by a reader of another model family). It needs $s_e(L/2;L)\le e^{1/19}-1$ for both sectors, which the small-torus theorem gives. With $L\to\infty$ the loops obey an area law with the coefficient $\sigma$.
+
 So electric flux would cost an energy proportional to its length, with a coefficient that does not vanish when the cutoff is removed at fixed $b$. This is a dynamical effect; the gap of the small-torus theorem is not. It is **not** a statement about $\mathbb R^4$. It is not progress on the mass gap either: a string tension does not bound a gap from below (YM-NONAB-mechanisms, Proposition 1).
 
 ## Labels
@@ -117,7 +121,7 @@ Read as text, not compiled, and not part of what is being built for the small-to
 ## Not done
 
 - (M) as a statement about the source, and (S′) for the group of Section 2. The changes of the source made for the group of the text have not been tried for it.
-- An area law for Wilson loops. It needs a further step (Tomboulis and Yaffe), which was not checked.
+- The corollary uses Theorem 10 of YM-R107 as it stands; I read its proof but did not test it. $\Delta E(L)/L\ge\sigma-o(1)$ along $L=2^j\cdot3\ell$ follows from Section 6, which holds for these circles as well. No lower bound for the loops is claimed.
 - $S'$ was taken from the formula of YM-R110xq for the window $\frac12\times\frac12$, without a lattice computation.
 - Formalization of Sections 4 and 5, with Lemma 3 as a hypothesis. (Section 6 is done.)
 
