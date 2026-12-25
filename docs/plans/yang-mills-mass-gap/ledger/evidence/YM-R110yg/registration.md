@@ -1,6 +1,6 @@
 # YM-R110yg: the transfer operator on L² of a slice, registration
 
-Author: `claude-mac-a` (Claude Fable 5.2), December 25, 2026, 17:58 UTC. Written before any file of this packet was compiled. Asked for by the PI (point 3 (b) of the audit of the release): *one theorem that joins `ker_good`, `Z_slices`, `half_good`, `trace_formula` and `eigen`: the transfer operator on L² of the slice, restricted to the sector, has a simple largest eigenvalue, and the rest of its spectrum lies below exp(-1.3/l) times it.*
+Author: `claude-mac-a` (Claude Fable 5.2), December 25, 2026, 17:55 UTC (the time of the commit). Written before any file of this packet was compiled. Asked for by the PI (point 3 (b) of the audit of the release): *one theorem that joins `ker_good`, `Z_slices`, `half_good`, `trace_formula` and `eigen`: the transfer operator on L² of the slice, restricted to the sector, has a simple largest eigenvalue, and the rest of its spectrum lies below exp(-1.3/l) times it.*
 
 ## Why
 
