@@ -98,6 +98,28 @@ Given I there are at most 7^D K_0 v_1 (2L)^D b_0 blocks near it. Each copy has t
 
 With kappa = lambda/2^{D+4} the three probabilities add up to at most e^{-M} + e^{-kappa M} + 2 e^{-M} <= 4 e^{-kappa M}. Together with (3) this proves Theorem 1, with c = kappa/(6L) and C a function of the same constants. QED
 
+## 5. Lattice gauge theories: agreement modulo gauge
+
+The variables are the links of a torus, U_l in a compact group, with Haar measure as reference and gauge-invariant factors of finite range (the Wilson action). A gauge transformation g acts by (gU)_l = g_x U_l g_y^{-1} for l = (x,y), and m_Lambda( . | gs) is the image under g of m_Lambda( . | s). Write int(Lambda) for the set of sites all of whose links lie in Lambda.
+
+- **(G')** Good sets are gauge invariant. For any two good pins xi, xi' of B there are x with the law m_B( . | xi), x' with the law m_B( . | xi') and a gauge transformation h that is trivial off int(B), such that E #{l in B : x_l != (h x')_l} is at most the sum of c_B(y) over the y in dB with xi_y != xi'_y. The constant theta is defined as in (G).
+
+This is (G) of YM-GLUE4. (D) is unchanged.
+
+**Theorem 2.** Theorem 1 holds with (G') in place of (G), for bounded gauge-invariant f and g and with the same constants. Hence, for the Wilson action, the transfer matrix in any lattice direction, on gauge-invariant functions, has a gap at least c, uniformly in the volume.
+
+*Proof.* Only Lemma 1 and the bookkeeping of the second copy change.
+
+*Lemma 1 modulo gauge.* Consider triples (x, x', h): x with the law m_Lambda( . | s), x' with the law m_Lambda( . | s'), h a gauge transformation trivial off int(Lambda). Put y = h x', with the values s' off Lambda, which h does not change, and rho(l) = P(x_l != y_l). Take a triple that minimizes sum_l rho(l); it exists by compactness. For B in J redraw as follows.
+Draw (u, u', h_B) as in (G') for the pins of x and y if both are good, u = u' and h_B = 1 if these pins agree, and u, u' independent and h_B = 1 otherwise. Replace x by u on B, x' by h^{-1} u' on B, and h by h_B h. Given x' off B and h, the law of h^{-1} u' is the image under h^{-1} of the block law at the pins (h x')_{dB}, which is the block law at the pins x'_{dB}. So the new x' has the law m_Lambda( . | s').
+The new y equals h_B u' on B and the old y off B, because h_B is trivial off int(B). So the comparison of Lemma 1 applies and gives (1).
+
+*The second copy.* Let X' be the second copy. Keep a gauge transformation g, a function of the past, and store the values of gX'; "the copies agree at l" means X_l = (gX')_l. At the start g = 1. Suppose that, given the past, gX' has on Lambda the law m_Lambda( . | s'). In a trial draw a triple (x, x', h) from Lemma 1, for X and gX' on Lambda. Let N be the set of new variables and h_N the restriction of h to the end points of the links of N (trivial elsewhere).
+Reveal x on N, x' on N and h_N, and replace g by h_N g. Now forget the rest of the triple, that is, let gX' (old g) have on the new Lambda its conditional law given the values s' and x'_N. By covariance h_N g X' then has the law m( . | s', (h_N x')_N) there, and (h_N x')_N = (h x')_N. The values off the old Lambda do not change, since their end points are not in int(Lambda). So the assumption on g holds again.
+A test is the same with h = 1. At each step the new values of X' have their conditional law given the revealed ones, because g is known. So X' has the law m, and (i) holds. Good sets are gauge invariant, so beta_B(s') is the conditional probability that the pins of B are bad in X'. Facts (ii) and (iii), Lemma 2 and section 4 are unchanged. At the end X and gX' agree near A', and g(X') there is replaced by a gauge transform, on which gauge-invariant functions have the same value.
+
+*Gap.* Let f be a bounded gauge-invariant function of the links of one time slice. At fixed spatial torus the covariance of f and its translate by t is at most C_f e^{-ct} for every time period at least 2t. Let the period tend to infinity. The functions f times the vacuum are dense, so the normalized transfer matrix has its spectrum off the vacuum in [0, e^{-c}]. QED
+
 ## Resume here
 
 Sections 1 to 4 are written (December 24, 2026): the proof of Theorem 1 for fields without gauge symmetry. To do, in this order: the version modulo gauge, the frozen environment (lemma (L3) of YM-GLUE16), the transfer gap, attempts to break the proof, a reader of another family.
