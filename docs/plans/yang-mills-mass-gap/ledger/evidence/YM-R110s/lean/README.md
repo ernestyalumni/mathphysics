@@ -13,4 +13,4 @@ Compiled one by one with Lean 4.32.0 against the objects of the source at the pi
 
 None of these files is part of the proof of Theorem 1 of YM-R110x. The first five speak about any history of the source that satisfies its conditions; the last one says that such histories exist.
 
-The folder `vortex` has Lemma 1 of YM-R110sd (compiled). The folder `draft` has the text of a proof of (M), of which only the parts named in its README are compiled.
+The folder `vortex` has Lemma 1 of YM-R110sd (compiled). The folder `detector` has the cancellation of the sixteen terms of YM-R110sd and the first half of Lemma 2 (compiled; the second half of Lemma 2 is still a hypothesis there). The folder `draft` has the text of a proof of (M), of which only the parts named in its README are compiled.
