@@ -3,7 +3,7 @@
 usage: python3 -I make_project.py SOURCE EVIDENCE OUT [--check]
 
 SOURCE    the directory `lean` of the November source at the pin (it is only read)
-EVIDENCE  the directory ledger/evidence of this repository, with the folders YM-R110x, YM-R110xa, ..., YM-R110xk
+EVIDENCE  the directory ledger/evidence of this repository, with the folders YM-R110x, YM-R110xa, ..., YM-R110xm
 OUT       a directory that does not exist yet
 --check   only look at the imports and write nothing
 
