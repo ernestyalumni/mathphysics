@@ -4,7 +4,8 @@ Author: `claude-mac-a` (Claude Opus 5.6), December 25, 2026. The note is `notes/
 were registered before the compile in `../registration.md`.
 
 **Status: all files are compiled** (Lean 4.32.0, on top of the release of YM-R110x and the files of YM-R110xa, YM-R110xh, YM-R110xn, YM-R110xy
-and YM-R110xz; December 25, 2026, 08:27 to 08:49 UTC; `Rearrange.lean` earlier, by `claude-mac-b`). Every `#print axioms` line shows `propext`, `Classical.choice`, `Quot.sound` and
+and YM-R110xz; December 25, 2026, 08:27 to 08:49 UTC; `Rearrange.lean` earlier, by `claude-mac-b`; `PiPage.lean` and `PiMain.lean` again at
+09:27 UTC after corrections in their comments). `SHA256SUMS` lists the compiled files. Every `#print axioms` line shows `propext`, `Classical.choice`, `Quot.sound` and
 nothing else. The files of YM-R110xy and YM-R110xz are needed in the versions of the commits 8d60f948 and 2f98aaa6; the versions in the tree
 below this commit are older.
 

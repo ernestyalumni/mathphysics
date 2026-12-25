@@ -97,7 +97,7 @@ theorem mass_of_history {m₀ m₁ p q : ℕ} [NeZero m₀] [NeZero m₁] (hp : 
     rw [Nat.cast_mul] at hr''
     exact hmass ε hε ι' lam' top' hr''
 
-/-- **The lowest mass from both sides on every lattice**, for the circle `6 p l`, with `72 p q` copies. -/
+/-- **The lowest mass from both sides on every lattice of the sequences**, for the circle `6 p l`, with `72 p q` copies. -/
 theorem theorem_mass (p q : ℕ) (hp : 0 < p) (hq : 0 < q) (hpq : 101 * p * Real.exp (-(3 * Real.pi * q)) ≤ 1/9) :
     TheoremMass (72 * p * q) p (Real.pi - (4 + Real.log p) / (6 * q)) (Real.pi + (4 + Real.log p) / (3 * q)) := by
   haveI : NeZero (12*q) := ⟨by omega⟩
@@ -138,7 +138,8 @@ theorem cond_one {q : ℕ} (hq : 0 < q) : 101 * ((1:ℕ):ℝ) * Real.exp (-(3 * 
   push_cast
   linarith
 
-/-- **The circle `6 l`**: `|m l - π| ≤ 4/(3q)` in both sectors, on every lattice, for every `q ≥ 1`, with `72 q` copies. -/
+/-- **The circle `6 l`**: `|m l - π| ≤ 4/(3q)` in both sectors, on every lattice of the sequences, for every `q ≥ 1`, with
+`72 q` copies. -/
 theorem theorem_mass_six (q : ℕ) (hq : 0 < q) : TheoremMass (72 * q) 1 (Real.pi - 4 / (3 * q)) (Real.pi + 4 / (3 * q)) := by
   have h := theorem_mass 1 q one_pos hq (cond_one hq)
   rw [Nat.cast_one, Real.log_one, add_zero, Nat.mul_one] at h
@@ -147,7 +148,7 @@ theorem theorem_mass_six (q : ℕ) (hq : 0 < q) : TheoremMass (72 * q) 1 (Real.p
   have h1 : (4:ℝ) / (6 * q) ≤ 4 / (3 * q) := div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith)
   linarith
 
-/-- **The lowest mass is as close to `π / l` as one likes, on every lattice.** -/
+/-- **The lowest mass is as close to `π / l` as one likes, on every lattice of the sequences.** -/
 theorem theorem_pi : TheoremPi := by
   intro p hp η hη
   obtain ⟨n, hn⟩ := exists_nat_ge ((4 + Real.log p) / (3 * η))

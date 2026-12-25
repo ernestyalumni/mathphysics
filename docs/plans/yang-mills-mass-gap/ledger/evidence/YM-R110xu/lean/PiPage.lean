@@ -9,17 +9,18 @@ both sides, on one circle, by numbers that do not depend on the cutoff `N`.
 * `MassBetween l β y a b`: on the circle of length `y`, in both sectors `ε` of electric flux, the spectrum of the transfer matrix exists,
   every eigenvalue except the largest one is at most `exp (-a / l)` times the largest one, and one of them is at least `exp (-b / l)` times
   the largest one.  So the lowest mass `m` of the sector satisfies `a ≤ m l ≤ b`.
-* `TheoremMass K p a b`: the small-torus theorem with these two bounds, `6 p l` being the length of the circle.  `K` is a number that is
-  chosen before all others; the coupling at the coarsest lattice is `b₀ / K`, and `b₀` can be as large as one likes.
+* `TheoremMass K p a b`: the small-torus theorem with these two bounds, `6 p l` being the length of the circle.  The coupling at the
+  coarsest lattice is `b₀ / K`, and `b₀` can be as large as one likes.  `K` is the number of copies of SU(2) in the proof; in the statement
+  it only sets the scale of `b₀` in the conditions on `P`.
 * `TheoremPi`: for every length `p` and every `η > 0` there is a `K` for which the lowest mass is between `(π - η) / l` and `(π + η) / l`
-  on every lattice.
+  on every lattice of the sequences.
 
 **What the statement does not say.**
 * The two small directions stay a torus of side `l` with a twist.  The number `π` is the momentum that this twist forces on the lightest
   gluon, `(π / l)` for the lattice units used here; it is not a dynamical mass.  It is not a statement about `ℝ⁴`.
-* `K` depends on `η`, and the smallest possible `b₀` depends on `K`.  Nothing is claimed for `η → 0` at a fixed coupling.
+* In the proof `K` and the smallest possible `b₀` depend on `η`.  Nothing is claimed for `η → 0` at a fixed coupling.
 * The mass in the sector `ε = -1` is measured from the largest eigenvalue of that sector.
-* The upper bound is for one circle, `6 p l`.
+* Both bounds are for one circle, `6 p l`, at a time: another `p` has another sequence of lattices.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -44,7 +45,7 @@ def TheoremMass (K p : ℕ) (a b : ℝ) : Prop :=
     Tendsto (fun N => β N / Real.log (d N)) atTop (𝓝 (11 / (3 * Real.pi ^ 2))) ∧
     ∀ N : ℕ, OneBox (P * d N) (β N) ∧ MassBetween (P * d N) (β N) (6 * p * (P * d N)) a b
 
-/-- **The lowest mass is as close to `π / l` as one likes, on every lattice.** -/
+/-- **The lowest mass is as close to `π / l` as one likes, on every lattice of the sequences.** -/
 def TheoremPi : Prop :=
   ∀ p : ℕ, 0 < p → ∀ η : ℝ, 0 < η → ∃ K : ℕ, 72 ≤ K ∧ TheoremMass K p (Real.pi - η) (Real.pi + η)
 
