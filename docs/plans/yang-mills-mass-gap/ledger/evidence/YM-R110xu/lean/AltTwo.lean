@@ -606,7 +606,9 @@ theorem free_lower {l p q P Q : ℕ} (hP : P = p * l) (hQ : Q = q * l) (hl : 0 <
       ≤ -gridTwo P l (fun k2 m3 m4 => ∑ k ∈ range (6 * Q), (-1 : ℝ) ^ k
         * Real.log (wr ((k : ℝ) * (π / (3 * Q))) (π * k2 / (3 * P)) (π * m3 / l) (π * m4 / l))) := by
   have hP0 : 0 < P := by rw [hP]; exact Nat.mul_pos hp hl
-  rw [← neg_one_mul, ← gridTwo_const_mul]
+  have e0 : ∀ F : ℕ → ℕ → ℕ → ℝ, -gridTwo P l F = gridTwo P l (fun k2 m3 m4 => -1 * F k2 m3 m4) := fun F => by
+    rw [gridTwo_const_mul, neg_one_mul]
+  rw [e0]
   have pt : ∀ k2 m3 m4 : ℕ, m3 < 2 * l → m4 < 2 * l → (0 < m3 ∨ 0 < m4) →
       4 / ((Uof (W3 (π * k2 / (3 * P)) (π * m3 / l) (π * m4 / l)) ^ (3 * l)) ^ q + 1)
         ≤ -1 * ∑ k ∈ range (6 * Q), (-1 : ℝ) ^ k
