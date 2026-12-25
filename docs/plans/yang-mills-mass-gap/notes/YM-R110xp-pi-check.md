@@ -57,3 +57,13 @@ The November source and its changed files; the Lean files other than the page (t
 Grok read Sections 1 to 5 of the text on December 24, 2026, and rederived every constant of Lemma 2, Proposition 3, Lemma 7 and Proposition 8. It found **no error** (`ledger/evidence/YM-R110xp/readers/sections-1-to-5-grok.md`). It did not open the November source, YM-R110xs or Sections 6 to 8.
 
 It names one gap in the wording. The zero-momentum clause of (S4), $\lambda\delta_{ij}+\sum_kc_i^{(k)}c_j^{(k)}=\delta_{ij}$, does not say what $i,j$ run over. The source decides this: in `metric_zero` (`YM/RG/PathActions.lean`) $i,j,k$ are the six planes of the lattice, not directions of the Lie algebra. The text needs the words "for all planes $i,j$".
+
+## 5. Two readers of other families on Sections 6 to 8
+
+Grok and Kimi K3.1 Pro read Sections 6 to 8 on December 24, 2026, each without the other's answer (`ledger/evidence/YM-R110xp/readers/sections-6-to-8-grok.md`, `sections-6-to-8-kimi.md`). **Both confirm every constant and every conclusion, including** $\kappa_\infty=.0033628$, $\kappa^{(e)}\le.007$ **and the gap** $1.3/\ell$. With Section 4 the whole proof of Theorem 1 from (S) has now been read by at least one other family. Neither opened the November source.
+
+Three remarks on the text. I checked the arguments below myself.
+
+1. **Lemma 9 (i), both readers: "the stacks are not met" is stated without an argument.** It is true. Decompose the loop of a tree path and one link into rectangles in the planes $(\mu,\nu)$, one for each transverse step of the tree. The step runs from $y_\nu+1$ to $y_\nu$ with $0\le y_\nu\le x_\nu-1\le L_\nu-2$. So no plaquette of the surface has $y_\nu=L_\nu-1$, and all stacks lie there. This holds for a link that does not wrap and for the closed line in direction $\mu$ that is shifted to the origin. The text should say this.
+2. **Lemma 9 (i), Grok: the constant .67 was "not recovered".** Kimi derives .6507, and I get .650: $\omega_\mu\times\omega_4=y_1\,\omega_\mu\times e_1+y_2\,\omega_\mu\times e_2$ with $|y_1|\le\eta/2$ and $y_2\ge.968$. The constant is right.
+3. **Proposition 10 (iv), Grok: $|\xi_0|\le\frac\Lambda2|w|$ is stated without proof.** From $D^*D\xi_0=D^*w$ follows $|D\xi_0|\le|w|$, and $D^*D\ge4/\Lambda^2$ gives $|\xi_0|\le\frac\Lambda2|D\xi_0|$ in the $\ell^2$ norm. The norm at one site is not larger. One line in the text is enough.
