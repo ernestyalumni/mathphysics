@@ -8,8 +8,8 @@ import InfiniteNum
 * `om l β F`: the limit of the states of `F` on the boxes `(n, n)`.
 * `om_spec`: `|state l β x y F - om l β F| ≤ 3 a exp (-(13/40) min (x, y) / l)` for a function of the links in `rect u v` with
   the bound `a`, as soon as `min (x, y) ≥ 6 l` and `≥ 4 max (u, v)`.
-* `om_move`, `om_turn`, `om_le`: `om` does not change under translations and under the exchange of the long directions, and it
-  is bounded by the bound of the function.
+* `om_move`, `om_turn`: `om` does not change under translations and under the exchange of the long directions.  (`om_le` in
+  `InfiniteDecay.lean`: it is bounded by the bound of the function.)
 -/
 set_option autoImplicit false
 noncomputable section

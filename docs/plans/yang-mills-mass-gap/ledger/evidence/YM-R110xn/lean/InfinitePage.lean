@@ -12,7 +12,7 @@ of each other, and the limit is a probability measure on the gauge fields of `�
   `0 ≤ z 0 ≤ u`, `0 ≤ z 1 ≤ v` of the long plane (at any place of the small torus).
 * `OneBox l β`: one inequality between the partition functions of the two boxes `(3l, 6l, l, l)` and `(6l, 6l, l, l)`, for each of
   the two sectors of electric flux.  It is what the proof of the small-torus theorem gives on each of its lattices, and it
-  implies the gap on every circle (`InfiniteCheck.theorem1_of_box`).
+  implies the gap on every circle (`theorem1_of_box` in `InfiniteMain.lean`).
 * `PlaneState l β μ`: the probability measure `μ` is invariant under the translations of the long plane, and it is the limit of
   the states on the boxes `(x, y, l, l)`, with the error `3 a exp (-(13/40) min (x, y) / l)` for a function with the bound `a`.
 * `Decorrelates l μ w`: two functions that depend on rectangles, separated by `r` steps in one of the two long directions, are

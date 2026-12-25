@@ -61,9 +61,8 @@ theorem int_first (w : ℕ) (n : ℕ) (h : w ≤ n) : ∀ (φ : Fin n → X → 
     have e4 : ¬ ((Fin.last n : Fin (n+1)) : ℕ) < w := by rw [Fin.val_last]; omega
     rw [if_neg e4]
     simp only [Fin.val_castSucc]
-    have e : ∀ i : Fin w, (Fin.castLE h i).castSucc = Fin.castLE (Nat.le_succ_of_le h) i := fun i => rfl
-    simp only [e]
-    ring
+    refine (mul_left_comm _ _ _).trans (congrArg₂ (· * ·) ?_ (mul_comm _ _))
+    rfl
 end First
 
 variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {K : Ω → Ω → ℝ} {C : ℝ}
