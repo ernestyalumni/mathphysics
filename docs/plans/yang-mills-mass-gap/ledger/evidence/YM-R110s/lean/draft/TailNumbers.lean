@@ -87,7 +87,7 @@ theorem power_small (k j : ℕ) {α ε : ℝ} (hα : 0 < α) (hε : 0 < ε) :
         exact mul_le_mul (pow_le_pow_left₀ (zero_le_one.trans (mm_one _)) m1 k) (pow_le_pow_left₀ (by linarith) m2 j)
           (pow_nonneg (by linarith) j) (pow_nonneg (Real.exp_pos _).le k)
     _ = Real.exp ((k:ℝ) * (v+1)^2 + j * (2*v) - α * u) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
+        rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]; exact congrArg Real.exp (by ring)
     _ ≤ Real.exp (Real.log ε) := Real.exp_le_exp.2 (by linarith)
     _ = ε := Real.exp_log hε
 

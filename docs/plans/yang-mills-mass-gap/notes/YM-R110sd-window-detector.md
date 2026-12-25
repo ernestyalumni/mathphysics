@@ -13,7 +13,8 @@ It is a statement about the string tension on the small torus. It says nothing a
 
 ## Labels
 
-- **Conjectured**: a paper proof, conditional on (S′) and (M). One other session of the same model family has read it line by line and found no error; that is not an independent review. Nothing in it is in Lean.
+- **Conjectured**: a paper proof, conditional on (S′) and (M). One other session of the same model family has read it line by line and found no error; that is not an independent review.
+- **Proved in Lean**: Lemma 1 in the form that Section 3 needs, with an absolute constant in the place of $S'$ (`vortex`, folder `ledger/evidence/YM-R110s/lean/vortex/`), and (S′) for every level (`levels_of_simple`). Nothing else of this note is in Lean.
 - **Reproduced**, with predictions in the headers of the programs, written before the first runs (`ledger/evidence/YM-R110s/detector/`):
   - `insert_vortex.rs`: the insertion of Section 2 on random SU(2) fields with small plaquettes in a random gauge, $n=8,12,16,24$. Outside the core $X''=\pm X$ to rounding, with the sign only on $\Gamma$. The action of the vortex is 27.02, 27.25, 27.32, 27.37; the formula of YM-R110xq gives 27.41 for the map used here ($D=12.711$, $Q=49.94$). The action of the result minus that of the given field differs from the flat case by at most .07.
   - `curvature_formula.rs`: formula (3), $n=8$ to $32$. For flat $X$ the error is at most $31/n^3$. With $n^2\tau$ up to .7 it grows by at most $.71\,\tau$, and this factor does not grow with $n$. The sum of $|D_eF''|^2$ is at most $230/n$.

@@ -1,6 +1,6 @@
 # Lean files of YM-R110s
 
-Compiled one by one with Lean 4.32.0 against the objects of the source at the pin of YM-R110x and against `Clauses.lean` and `SectorWeights.lean` of YM-R110x. All except the last one print the axioms propext, Classical.choice, Quot.sound and nothing else. **The last one is not compiled yet**: it needs the last modules of the build of YM-R110x.
+Compiled one by one with Lean 4.32.0 against the objects of the source at the pin of YM-R110x and against `Clauses.lean` and `SectorWeights.lean` of YM-R110x. All print the axioms propext, Classical.choice, Quot.sound and nothing else.
 
 | File | Content |
 |---|---|
@@ -9,6 +9,8 @@ Compiled one by one with Lean 4.32.0 against the objects of the source at the pi
 | `SectorFlow.lean` | Equation (1) of YM-R110xv. The density of the finest level, restricted to a sector H and pushed down to level m, differs in L^1 from the density of level m restricted to H by at most 14 P^4 exp(-(1-eta) bar) times the partition function (`flow_sector`). So for a bounded measurable function of the field of level m it does not matter at which level the sector is read (`flow_test`) |
 | `LevelClauses.lean` | Hypothesis (S') of YM-R110xq and YM-R110xv as a Lean statement. `LevelClauses A N p m`: the form of the density of level m, with b_m in the bounds, together with the localization clauses (L2), (L3), (L4) of YM-R110xv; (L1) is `Clauses.patch_radius` of YM-R110x, and (L0) is a consequence of `Clauses.symmetric`. `level_clauses`: every selected history satisfies it at every level m <= N. `HypothesisLevels G e`: hypothesis (S) with a first stage that lasts up to the logarithmic scale e(bar). `HypothesisLevels.levels`: the same in the terms of the notes, with all constants chosen before the bar |
 | `PushCoupling.lean` | `push_coupling`: one block step at two couplings beta, beta' and two densities g <= exp(D) g'. The logarithm of the pushed density at a point grows by at most D + abs(beta - beta')/beta' (number of coarse links times `shellBill` beta' + log M), if the integral of g' is at most M times its pushed value at this point. Nothing else about the densities enters, and there is no cluster expansion. This is part (b) of (C5) |
-| `HypothesisLevels.lean` | **Not compiled yet.** `levels_of_simple`: (S') holds for every group with the changed hypothesis `Simple`, for every function e. `sheet_levels`: for the group of the small-torus theorem, with e(x) = 2 log x, that is for all levels m with d_(m-1) < bar^2 |
+| `HypothesisLevels.lean` | `levels_of_simple`: (S') holds for every group with the changed hypothesis `Simple`, for every function e. `sheet_levels`: for the group of the small-torus theorem, with e(x) = 2 log x, that is for all levels m with d_(m-1) < bar^2 |
 
-None of these files is part of the proof of Theorem 1 of YM-R110x. The first five speak about any history of the source that satisfies its conditions; whether such a history exists for a given group is the hypothesis (S) or (S').
+None of these files is part of the proof of Theorem 1 of YM-R110x. The first five speak about any history of the source that satisfies its conditions; the last one says that such histories exist.
+
+The folder `vortex` has Lemma 1 of YM-R110sd (compiled). The folder `draft` has the text of a proof of (M), of which only the parts named in its README are compiled.
