@@ -1,7 +1,7 @@
 # YM-R110xk: the gap as a decay of correlations
 
 Twelve Lean files. They compile in the container of YM-R110x (Lean 4.32.0 with Mathlib) after `OnePage.lean` of YM-R110xh
-(branch `ym/YM-R110xh-claude-mac-a-main`) and the files of YM-R110x. Every statement named below is on the three standard
+and the files of YM-R110x. Every statement named below is on the three standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## What is proved and what is not
@@ -15,8 +15,8 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
   time slice, with the rate `exp (-1.3 / l)` for a step and the constant 1, on every lattice of the small-torus theorem and
   every circle `y ≥ 6 l`, has the same status as `Theorem1`: it is a Lean theorem as soon as `Theorem1` is.
   **`Theorem1` is not yet a Lean theorem** (it waits for the existence of the histories).
-- **Not proved:** `GapClusters` for windows of more than one time slice (`Decays l β y ρ w` with `w ≥ 1`), where the
-  functions may also depend on the links between the slices. So `Theorem2` is not proved.
+- **Not in this folder, but proved since:** `GapClusters` for windows of any number of time slices, and
+  `Theorem1 → Theorem2` (packet YM-R110xm, `WinMain.lean`: `gapClusters`, `theorem2_of_theorem1`, three standard axioms).
 - **Not proved, and not claimed anywhere:** the hypothesis `Z_b ≥ η Z_a` of `Flux.flux_gap`.
 
 Nothing here is about `ℝ⁴`. The gap is the one of the small-torus theorem; it comes from the twist of the small torus.

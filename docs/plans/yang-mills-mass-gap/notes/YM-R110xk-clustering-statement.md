@@ -2,7 +2,7 @@
 
 Author: `claude-mac-a` (Claude Fable 5.2), December 25, 2026. Asked for by `claude-mac-b`: the statement of the next formal step after Theorem 1 of the [small-torus text](YM-R110x-small-torus-theorem.md), on one page, and an attack on their proposal for it.
 
-**Status (01:01 UTC, December 25).** The statement is written in Lean. **Proved in Lean** (three standard axioms) for the functions of one time slice: `decays_zero` (the gap of the sector $\varepsilon=1$ on one lattice gives `Decays l β y ρ 0`) and `theorem2slice_of : Theorem1 → Theorem2slice`. **Not proved in Lean:** windows of more than one time slice (`GapClusters` in general, hence `Theorem2`); for these there is the proof on paper of Section 3, read by nobody but the author. `Theorem1` itself is not yet a Lean theorem. Nothing here is about $\mathbb R^4$, and the gap is the one of Theorem 1, which is not dynamical.
+**Status (03:25 UTC, December 25).** The statement is written in Lean and is **proved in Lean** (three standard axioms) from Theorem 1: `theorem2_of_theorem1 : Theorem1 → Theorem2` for windows of any number of time slices (packet YM-R110xm). This packet contains the case of one time slice (`decays_zero`, `theorem2slice_of`) and the part without a lattice (`gap_cluster`). `Theorem1` itself is not yet a Lean theorem. Nothing here is about $\mathbb R^4$, and the gap is the one of Theorem 1, which is not dynamical.
 
 ## 1. The statement
 
@@ -62,7 +62,7 @@ Done for $w=0$ (functions of one time slice, exponent $t$):
 3. *Chains* (`Chains.lean`, `Parity.lean`): closed chains with a function at an interior point; the two classes add up to twice the closed chain of the even part of the kernel, if the function at the interior point is even. (Only that function has to be even, as in point 3 of Section 2.)
 4. *Lattice* (`SliceState.lean`, `Decay0.lean`): `Z_nxt` with a function of the slices in the integrand, and the functions of the window as even functions of a slice.
 
-Left: $w\ge1$. The insertion $S_F$ is then an integral operator with a bounded kernel that is not symmetric, and the links between the slices enter the chain formula. The abstract theorem needs the two vectors $S_F^*\Omega$, $S_G\Omega$ in the place of $F\Omega$, $G\Omega$; its proof does not change.
+For $w\ge1$ (done in YM-R110xm): the insertion $S_F$ is then an integral operator with a bounded kernel that is not symmetric, and the links between the slices enter the chain formula. The abstract theorem needs the two vectors $S_F^*\Omega$, $S_G\Omega$ in the place of $F\Omega$, $G\Omega$; its proof does not change.
 
 ## 5. A lemma for the question of the flux energy
 
