@@ -1,12 +1,12 @@
 # YM-R110xq. The small torus keeps its size: a two-sided bound for the center vortex, uniform in the cutoff
 
-Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Setting and notation of `YM-R110x-small-torus-theorem.md`. **Status: conjectured** (paper proof). A hosted model of another family (Kimi K3.1 Pro) derived the action of Section 2 and both twists without seeing the result, and checked steps (i) to (v) of Section 3 in an abstract form. It found no error (`ledger/evidence/YM-R110xp/readers/`). Nobody else has read the use of (S⁺), the upper bound or Section 4. This version replaces the one of a9dd37e7e, which needed longer tori than the small-torus theorem.
+Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Setting and notation of `YM-R110x-small-torus-theorem.md`. **Status: conjectured** (paper proof). A hosted model of another family (Kimi K3.1 Pro) derived the action of Section 2 and both twists without seeing the result, and checked steps (i) to (v) of Section 3 in an abstract form. It found no error (`ledger/evidence/YM-R110xp/readers/`). Nobody else has read the use of (S′), the upper bound or Section 4. This version replaces the one of a9dd37e7e, which needed longer tori than the small-torus theorem.
 
 ## Result
 
 Let B = (3ℓ, 6ℓ; ℓ, ℓ), and let Z_a, Z_b be the partition functions with the twist of the small torus, without and with a center vortex through the plane (1,2). Put β₀ = b/36, the Wilson coupling on the coarsest lattice.
 
-**Proposition.** Assume (S⁺) (Section 1). For every ε > 0 and all large b of the sequence, for the tori ℓ = P d_N and the couplings β_N of the small-torus theorem and for **every** cutoff N,
+**Proposition.** Assume (S′) (Section 1). For every ε > 0 and all large b of the sequence, for the tori ℓ = P d_N and the couplings β_N of the small-torus theorem and for **every** cutoff N,
 
     exp(−(s + ε) β₀)  ≤  Z_b(B)/Z_a(B)  ≤  exp(−λ′μ²/3),      s = 12.45,  μ = exp((log log b)²).        (1)
 
@@ -18,12 +18,12 @@ If the box carries a self-dual field of charge 1/2, then s = π² = 9.87, the va
 
 ## 1. The hypothesis
 
-(S⁺) is (S) with two additions.
+(S′) is (S) with two additions.
 
 - (a) The density has the form (S4) at **every** level m ≤ N with d_m ≤ b, not only at m = 0. There b in front of the action is β_m, and b in μ, t₀ and in the bounds is b_m = b + s_G log d_m. V is V_m = P⁴d_m⁴. The constants are the same.
 - (b) L_m = L for all these levels, with L fixed before b.
 
-*Origin.* In the source the form of the density is a clause for every level m ≤ N (`Selected.represents`, `YM/RG/History.lean:227`). The constants belong to the stage J(m) (`Calendar.params`). The stage stays the first one as long as log d_m is below a number `scaleEntry` that may be chosen after b (`Delays`, `YM/Price/Intent.lean:117`; `Paid.paysHigher`; the bound is part of `Wait.engine_short`). With `scaleEntry` at least 2 log b both additions hold. The formal existence statement does not export this yet. It should need a few lines in `ShortHistory.lean`; nobody has tried.
+*Origin.* In the source the form of the density is a clause for every level m ≤ N (`Selected.represents`, `YM/RG/History.lean:227`). The constants belong to the stage J(m) (`Calendar.params`). The stage stays the first one as long as log d_m is below a number `scaleEntry` that may be chosen after b (`Delays`, `YM/Price/Intent.lean:117`; `Paid.paysHigher`; the bound is part of `Wait.engine_short`). With `scaleEntry` at least 2 log b both additions hold. The formal existence statement `short_history` already exports `Selected`, with the form of the density at every level. It does not export how long the first stage lasts. That should need a few lines; nobody has tried. (The stronger hypothesis (S⁺) of YM-R110u is a different one: it concerns the insertions of the source.)
 
 ## 2. A field with both twists and action below 12.45
 
@@ -77,7 +77,7 @@ because the excited states add at most exp(−4x/(3ℓ)) (proof of Proposition 3
 
 By (3) boxes with x/ℓ ≥ 10β₀ would be enough, if the lower bound (1) also holds for them. Its proof has then to be localized near the vortex, because the volume of the box is no longer small against b. This looks possible, since outside the vortex the field is flat. The real obstacle is (S). In the present method the number of copies is the area of the box in units of ℓ², and it is fixed **before** b. One of the following would remove it:
 
-- **(L)** hypothesis (S⁺) for a fixed number of copies on tori with one or two long sides (k₁P, k₂P, P, P), with constants that do not depend on k₁, k₂ ≤ b. The estimates of the source are local, so this is plausible. But its lattice type has one side for all four directions (`YM/Lattice/Site.lean:18-19`).
+- **(L)** hypothesis (S′) for a fixed number of copies on tori with one or two long sides (k₁P, k₂P, P, P), with constants that do not depend on k₁, k₂ ≤ b. The estimates of the source are local, so this is plausible. But its lattice type has one side for all four directions (`YM/Lattice/Site.lean:18-19`).
 - **(K)** the constants of the source with an explicit dependence on the number K of copies, good enough for K of order √b.
 
 The goal would be a theorem on confinement: an energy of electric flux of order exp(−(s + ε)β₀)/(β₀ℓ), and then an area law, on ℤ² × (small twisted torus), uniformly in the cutoff. This would be a dynamical effect, which the gap of the small-torus theorem is not. It would still not be a statement about ℝ⁴.
