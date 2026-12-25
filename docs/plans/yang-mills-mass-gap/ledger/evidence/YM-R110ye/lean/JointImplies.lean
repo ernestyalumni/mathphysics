@@ -6,6 +6,7 @@ import LoopPage
 
 From the pages alone, without the proof of the theorem:
 
+* `coupling_low`: the two bounds of the coupling contain the lower bound of the older pages;
 * `joint_tension`, `joint_loops`, `jointPi_all`: the joint statement implies `TheoremStringTensionAll` (YM-R110yb) and `TheoremAreaLaw`
   (YM-R110yc);
 * `limit_level`: the limit has a level above the lowest one, at an energy between `a` and `b`, in both sectors and on every circle of
@@ -23,12 +24,26 @@ open Filter Topology MeasureTheory
 theorem OnLattice.side {a b : ℝ} {l : ℕ} {β σ : ℝ} {μ : Measure ZField} (h : OnLattice a b l β σ μ) : (0:ℝ) < (l : ℝ) ^ 2 :=
   pow_pos (Nat.cast_pos.2 (tensionBox_side h.flux)) 2
 
+/-- The two bounds of the coupling contain the lower bound with `13/36` of the older pages, because `13/36 < 11 / (3 π²) - 10⁻⁶`. -/
+theorem coupling_low {b β : ℝ} {N d : ℕ} (hd : 3 ^ N ≤ d) (h : |β - b - 11 / (3 * Real.pi ^ 2) * Real.log d| ≤ Real.log d / 10 ^ 6) :
+    b + 13 / 36 * Real.log d ≤ β := by
+  have p2 : Real.pi ^ 2 < 10 := by nlinarith [Real.pi_lt_d2, Real.pi_gt_three]
+  have p4 : (11 : ℝ) / 30 ≤ 11 / (3 * Real.pi ^ 2) := by
+    rw [div_le_div_iff₀ (by norm_num) (by positivity)]
+    linarith
+  have d1 : (1 : ℝ) ≤ d := by exact_mod_cast (Nat.one_le_pow N 3 (by norm_num)).trans hd
+  have h3 : 0 ≤ Real.log (d : ℝ) := Real.log_nonneg d1
+  have h4 := mul_le_mul_of_nonneg_right p4 h3
+  have h5 := (abs_le.1 h).1
+  linarith
+
 /-- The joint statement contains the one about the string tension on all lattices. -/
 theorem joint_tension {a b u D : ℝ} (hu : u ≤ 1 / 2000) (h : TheoremJoint a b u D) : TheoremStringTensionAll := by
   obtain ⟨C, k, H⟩ := h
   refine ⟨C, k, fun β₀ => ?_⟩
-  obtain ⟨P, d, β, σ, μ, h1, h2, h3, ⟨s, hs, h4⟩, -⟩ := H β₀
-  refine ⟨P, d, β, h1, fun N => (h2 N).box, s, hs, fun N => ⟨σ N, ?_, ?_, (h2 N).flux⟩⟩
+  obtain ⟨P, d, β, σ, μ, ⟨k1, k2, k3, k4, k5, k6, k7⟩, h2, h3, ⟨s, hs, h4⟩, -⟩ := H β₀
+  refine ⟨P, d, β, ⟨k1, k2, k3, k4, k5, fun N => coupling_low (k5 N) (k6 N), k7⟩, fun N => (h2 N).box, s, hs,
+    fun N => ⟨σ N, ?_, ?_, (h2 N).flux⟩⟩
   · rw [div_le_iff₀ (h2 N).side]
     exact h4 N
   · rw [← div_div, le_div_iff₀ (h2 N).side]
@@ -38,8 +53,9 @@ theorem joint_tension {a b u D : ℝ} (hu : u ≤ 1 / 2000) (h : TheoremJoint a 
 theorem joint_loops {a b u D : ℝ} (hu : u ≤ 1 / 2000) (h : TheoremJoint a b u D) : TheoremAreaLaw := by
   obtain ⟨C, k, H⟩ := h
   refine ⟨C, k, fun β₀ => ?_⟩
-  obtain ⟨P, d, β, σ, μ, h1, h2, h3, ⟨s, hs, h4⟩, -⟩ := H β₀
-  refine ⟨P, d, β, h1, fun N => (h2 N).box, s, hs, fun N => ⟨σ N, μ N, ?_, ?_, (h2 N).flux, (h2 N).plane, (h2 N).loops⟩⟩
+  obtain ⟨P, d, β, σ, μ, ⟨k1, k2, k3, k4, k5, k6, k7⟩, h2, h3, ⟨s, hs, h4⟩, -⟩ := H β₀
+  refine ⟨P, d, β, ⟨k1, k2, k3, k4, k5, fun N => coupling_low (k5 N) (k6 N), k7⟩, fun N => (h2 N).box, s, hs,
+    fun N => ⟨σ N, μ N, ?_, ?_, (h2 N).flux, (h2 N).plane, (h2 N).loops⟩⟩
   · rw [div_le_iff₀ (h2 N).side]
     exact h4 N
   · rw [← div_div, le_div_iff₀ (h2 N).side]
@@ -104,6 +120,7 @@ theorem limit_flux_grows {a b : ℝ} {l : ℕ → ℕ} {β σ : ℕ → ℝ} {s 
   linarith
 
 end OnePage
+#print axioms OnePage.coupling_low
 #print axioms OnePage.joint_tension
 #print axioms OnePage.joint_loops
 #print axioms OnePage.jointPi_all

@@ -13,8 +13,9 @@ measured in units of `l`, energies in units of `1 / l`.
 * `OnLattice a b l β σ μ`: everything that is said about **one** lattice; each line has its own comment.
 * `InTheLimit a b l β σ s e`: everything that is said about the limit of zero spacing.
 * `TheoremJoint a b u D`: there are sequences of lattices, with arbitrarily weak bare coupling `β 0` of the coarsest lattice, on **each** of which
-  `OnLattice` holds.  In units of `1 / l²` the string tensions are at most `u`, they have one positive lower bound, and from some lattice on they
-  are at least `exp (-D β 0)`.  For each such sequence there is a subsequence with the limit, and its string tension `s` is at least
+  `OnLattice` holds.  The coupling of each lattice follows the leading law of asymptotic freedom, up to `10⁻⁶` of the logarithm of its side.
+  In units of `1 / l²` the string tensions are at most `u`, they have one positive lower bound, and from some lattice on they are at least
+  `exp (-D β 0)`.  For each such sequence there is a subsequence with the limit, and its string tension `s` is at least
   `exp (-D β 0)` and at most `u`: **it is not zero**.
 * `TheoremJointPi`: there is a constant `D` for which this holds with `a = π - η`, `b = π + η`, `u = η`, for every `η > 0`.  So in units of the
   side `l` the lowest mass is as close to `π` and the string tension as close to zero as one likes, but the string tension is at least
@@ -23,7 +24,14 @@ measured in units of `l`, energies in units of `1 / l`.
 **What the statement does not say.**
 * The two short directions stay a torus of side 1 with a twist.  It is not a statement about `ℝ⁴`.
 * The gap comes from the twist: `π` is the momentum that it forces on the lightest gluon.  It is not a dynamical mass.
-* An area law in this geometry is not special to a group that is not abelian: free photons on the same torus have one.
+* An area law in this geometry is not special to a group that is not abelian: free photons on the same torus have one, with `σ l² = g² / 2`, which
+  stays positive when the spacing goes to zero.  For SU(2) the bare coupling has to go to zero with the spacing; the lower bound of `σ l²` survives
+  because the coupling runs.
+* For Wilson loops of a fixed size in units of `l` the area law says nothing new when the spacing goes to zero: the links of the loop alone give
+  more.  Its content is loops of any size on each lattice, with one lower bound of `σ l²` for all lattices.
+* "Lengths in units of `l`" is a choice of units.  The couplings are fixed only up to `10⁻⁶ log (d N)`, so in units of the scale of the strong
+  interaction the side `l` is fixed only up to a small power of `d N`.
+* No operator occurs in the statement.  Its "eigenvalues" are families of numbers whose power sums are the partition functions (`Reads`).
 * The limit is taken along a subsequence.  That all subsequences have the same limit is not proved.
 * In the limit it is a statement about energies, not about fields: there is no state and there are no Wilson loops in the limit.
 * `exp (-D β 0)` goes to zero when the coupling gets weaker, and `D` is far from the best constant.  That the string tension is exponentially
@@ -39,8 +47,9 @@ state on the infinite long plane. -/
 structure OnLattice (a b : ℝ) (l : ℕ) (β σ : ℝ) (μ : Measure ZField) : Prop where
   /-- One inequality between the partition functions of two boxes.  `gap` and `decay` follow from it. -/
   box : OneBox l β
-  /-- **The gap.**  In both sectors `ε` of electric flux and on every circle `y ≥ 6 l` the spectrum of the transfer matrix exists, and every
-  eigenvalue except the largest is at most `exp (-1.3 / l)` times the largest: every mass is at least `1.3 / l`. -/
+  /-- **The gap.**  In both sectors `ε` of electric flux and on every circle `y ≥ 6 l` there is a family of numbers `≥ 0` whose power sums are the
+  partition functions (in the proof: the eigenvalues of the transfer matrix), and in every such family all numbers except the largest are at most
+  `exp (-1.3 / l)` times the largest: every mass is at least `1.3 / l`. -/
   gap : ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → ∀ y : ℕ, 6 * l ≤ y →
     (∃ (ι : Type) (lam : ι → ℝ) (top : ι), Reads (Abox l ε β) y lam top) ∧
       ∀ (ι : Type) (lam : ι → ℝ) (top : ι), Reads (Abox l ε β) y lam top → ∀ j, j ≠ top → lam j ≤ Real.exp (-(13/10) / l) * lam top
@@ -50,9 +59,9 @@ structure OnLattice (a b : ℝ) (l : ℕ) (β σ : ℝ) (μ : Measure ZField) : 
   flux : TensionBox l β σ
   /-- `μ` is the limit of the states on the boxes when both long sides go to infinity. -/
   plane : PlaneState l β μ
-  /-- **Decay of correlations** on the infinite long plane, with the rate `1.3 / l`. -/
+  /-- **Decay of correlations** on the infinite long plane, with the rate `1.3 / l`, for bounded functions of the links of two rectangles. -/
   decay : ∀ w : ℕ, Decorrelates l μ w
-  /-- **Area law** for the rectangular Wilson loops of the infinite long plane, with the same number `σ`. -/
+  /-- **Area law** for the rectangular Wilson loops of any size in the infinite long plane, with the same number `σ`. -/
   loops : AreaLaw μ σ
 
 /-- **The energy of one unit of electric flux in the limit** is `e` on the circle of `j` units: for all readings of the two spectra the numbers
@@ -77,11 +86,13 @@ structure InTheLimit (a b : ℝ) (l : ℕ → ℕ) (β σ : ℕ → ℝ) (s : �
   linear : ∀ j : ℕ, 6 ≤ j → |e j - s * j| ≤ 11 / 8 * Real.exp (-(j : ℝ)) / j
 
 /-- **The small twisted torus**, on every lattice of a sequence and in the limit of zero spacing.  `P * d N` is the side of the small torus in
-units of the spacing of the lattice `N`; the couplings grow as asymptotic freedom says. -/
+units of the spacing of the lattice `N`.  **On every lattice** the coupling `β N` is `β 0 + 11 / (3 π²) log (d N)`, up to `10⁻⁶ log (d N)`:
+the leading law of asymptotic freedom. -/
 def TheoremJoint (a b u D : ℝ) : Prop :=
   ∃ (C : ℝ) (k : ℕ), ∀ β₀ : ℝ, ∃ (P : ℕ) (d : ℕ → ℕ) (β σ : ℕ → ℝ) (μ : ℕ → Measure ZField),
     (β₀ ≤ β 0 ∧ 100 * (Real.log (β 0) ^ 2 + 1) ≤ (P : ℝ) ∧ (P : ℝ) ≤ C * Real.log (β 0) ^ k ∧
-      d 0 = 1 ∧ (∀ N, 3 ^ N ≤ d N) ∧ (∀ N, β 0 + 13 / 36 * Real.log (d N) ≤ β N) ∧
+      d 0 = 1 ∧ (∀ N, 3 ^ N ≤ d N) ∧
+      (∀ N, |β N - β 0 - 11 / (3 * Real.pi ^ 2) * Real.log (d N)| ≤ Real.log (d N) / 10 ^ 6) ∧
       Tendsto (fun N => β N / Real.log (d N)) atTop (𝓝 (11 / (3 * Real.pi ^ 2)))) ∧
     (∀ N, OnLattice a b (P * d N) (β N) (σ N) (μ N)) ∧
     (∀ N, σ N * ((P * d N : ℕ) : ℝ) ^ 2 ≤ u) ∧

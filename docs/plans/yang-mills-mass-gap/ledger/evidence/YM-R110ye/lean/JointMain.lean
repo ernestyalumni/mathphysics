@@ -1,5 +1,6 @@
 import JointLimit
 import JointLattice
+import CouplingSize
 import CirclesAll
 import StringTension
 import TensionSize
@@ -11,6 +12,7 @@ import TensionSmall
   gives one history with all properties of `OnePage.TheoremJoint`: the gap and the lowest mass on all circles of 1, 2, 3, … units
   (`pair_circles_all`, YM-R110yf); the string tension on every lattice (`tension_at_level`, `tension_box`, `tension_pos`, `tension_all`,
   YM-R110yb), and its size: at least `exp (-(4 C' + 1) β 0) / l²` (`TensionSize.lean`) and at most `exp (-p) / l²` (`TensionSmall.lean`);
+  the coupling of every lattice from both sides (`CouplingSize.lean`);
   the infinite plane with the decay of correlations and the area law (`JointLattice.lean`).  `joint_limit` carries them over to the limit of
   zero spacing.
 * **`theorem_joint`**, **`theorem_joint_pi : OnePage.TheoremJointPi`**: without a hypothesis (`window_holds`, YM-R110sd).
@@ -176,8 +178,16 @@ theorem joint_of_window {m₀ m₁ p r : ℕ} [NeZero m₀] [NeZero m₁] [NeZer
     obtain ⟨σ'', r1, -, r3⟩ := hfar N hm
     rw [OnePage.tensionBox_unique (hone N) (q3 N) r3]
     exact (div_le_iff₀ (l2 N)).1 ((div_le_div_of_nonneg_right hsize (l2 N).le).trans r1)
-  exact ⟨(A.S.period 0).val, fun N => (A.S.denominator N).val, fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ), σ', μ, history_clauses hK36 A F b0,
-    hμ, hu, hs0, hm1, joint_limit (l := fun N => (A.S.period 0).val * (A.S.denominator N).val)
+  -- the coupling of every lattice
+  have hK6 : 62500 ≤ m₀ * m₁ := by
+    have r1 : 1 ≤ r := Nat.one_le_iff_ne_zero.2 (NeZero.ne r)
+    have p2 : 16 * 16 ≤ p * p := Nat.mul_le_mul hp hp
+    calc 62500 ≤ 576 * (16 * 16) * 1 := by norm_num
+      _ ≤ 576 * (p * p) * r := Nat.mul_le_mul (Nat.mul_le_mul_left _ p2) r1
+      _ = m₀ * m₁ := by rw [h₀, h₁]; ring
+  obtain ⟨k1, k2, k3, k4, k5, -, k7⟩ := history_clauses hK36 A F b0
+  exact ⟨(A.S.period 0).val, fun N => (A.S.denominator N).val, fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ), σ', μ,
+    ⟨k1, k2, k3, k4, k5, fun N => coupling_window hK6 F.selected N, k7⟩, hμ, hu, hs0, hm1, joint_limit (l := fun N => (A.S.period 0).val * (A.S.denominator N).val)
       (β := fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ)) hl hβ hμ hu hs0 hm1⟩
 
 /-- **All results for one sequence of lattices and for its limit**, without a hypothesis.  `Pv` is an absolute constant. -/
