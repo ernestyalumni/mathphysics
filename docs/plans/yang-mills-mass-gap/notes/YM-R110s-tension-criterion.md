@@ -1,6 +1,6 @@
 # YM-R110s. Large plaquettes are negligible at every level, also if the signs of the cluster weights are ignored
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026, fourth version. Notation of `YM-R110x-small-torus-theorem.md` ("the text"), of YM-R110xq and of YM-R110xv. The first version was called "A criterion for a string tension"; its Section 3 was wrong. The third version had a gap in the proof of (C5), which is closed here with a weaker bound. Both are described in Section 2.
+Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026, fifth version (the fourth with four points of wording from its second reader). Notation of `YM-R110x-small-torus-theorem.md` ("the text"), of YM-R110xq and of YM-R110xv. The first version was called "A criterion for a string tension"; its Section 3 was wrong. The third version had a gap in the proof of (C5), which is closed here with a weaker bound. Both are described in Section 2.
 
 ## Result
 
@@ -46,7 +46,7 @@ Repair: use the level of YM-R110xq, the lowest one with n^4 = V_m >= C b/mu^2. T
 - **(C2)** For every site x the sum over the labels i with x in the support of e^{c cover(i)} s_i is at most exp(-g mu_j^2). Here g > 0 depends on the first stage only.
 - **(C3)** The pairs (E, K) form a real linear space with a norm. One block step maps every pair of norm below a fixed number r, with a coupling in the band [5/8, 7/4] times the running coupling, to a pair of norm at most r/8 at the next coarser level. It represents the push of the density exactly, whether or not the density is positive. The coupling changes by a constant plus an error of at most beta^(-.08). The norm of the K part is measured against exp(-mu_j^(1/5)).
 - **(C4)** If (E, K) belongs to this space, so does (E, Khat) with Khat_i(U) = q s_i 1{support_i ∩ X(U) = inventory_i} for every constant q.
-- **(C5)** v_{j-1} = L^4 v_j + u_j(beta_j) + z with |z| <= beta^(-11/10)/32. Here u_j(beta) belongs to the empty pair: V_{j-1} u_j(beta) is the logarithm of the pushed density at the flat field, if the density before the step is exp(-beta I) on the fields without a large plaquette and 0 on all others. For two couplings in the band, |u_j(beta) - u_j(beta')| <= C(L) mu_j^2 |beta - beta'|/beta'.
+- **(C5)** This holds for every pair to which (C3) applies, and for the pair of the true density. v_{j-1} = L^4 v_j + u_j(beta_j) + z with |z| <= beta^(-11/10)/32, where beta is the running coupling of the coarser level j-1. Here u_j(beta) belongs to the empty pair: V_{j-1} u_j(beta) is the logarithm of the pushed density at the flat field, if the density before the step is exp(-beta I) on the fields without a large plaquette and 0 on all others. For two couplings in the band, |u_j(beta) - u_j(beta')| <= C(L) mu_j^2 |beta - beta'|/beta'. The constant C(L) is fixed by the first stage, as in (C1).
 
 *Where this comes from.* All five points were read off the Lean source at the pin of the text; they are **source-claims**, not theorems of this repository.
 
@@ -61,7 +61,7 @@ Repair: use the level of YM-R110xq, the lowest one with n^4 = V_m >= C b/mu^2. T
 
 *Proof of (C5).* Two comparisons.
 
-(a) *Two pairs at the same coupling.* In the source v_{j-1} - L^4 v_j = w - k - r. The number w (`weighty`) is a Gaussian factor and k (`barony` at the flat field) the kinetic part. Neither depends on the pair (E, K): for w this is the definition, and k is equal to the same quantity in a reference volume that is fixed by the coupling (`caged`). The number r is the sum of the regular terms at the flat field per site, |r| <= `forecastE` <= beta^(-11/10)/64. So a pair and the empty pair differ by at most beta^(-11/10)/32.
+(a) *Two pairs at the same coupling.* In the source v_{j-1} = w - k - r. The number w (`weighty`) is L^4 v_j plus a Gaussian factor, and k (`barony` at the flat field) is the kinetic part. Neither depends on the pair (E, K) at a given v_j and beta_j: for w this is the definition, and k is equal to the same quantity in a reference volume that is fixed by the coupling (`caged`). The number r is the sum of the regular terms at the flat field per site, |r| <= `forecastE` <= beta^(-11/10)/64 with the running coupling beta of level j-1. The source asks here for a coupling in the band and for its bounds on the pair (`Item`, `Price`), not for a norm below r. So a pair and the empty pair differ by at most beta^(-11/10)/32.
 
 (b) *The empty pair at two couplings.* Let g_beta be the density of the empty pair, S_beta the kernel of the step and F(beta) = integral of S_beta(U, flat) g_beta(U) dU. On a field without a large plaquette the action is affine in the coupling with a slope of at most C V_j mu_j^2/beta. So g_beta <= exp(D) g_beta' with D = C V_j mu_j^2 |beta - beta'|/beta. The kernel is Z_pen(beta)^(-n) times a mean of exp(-beta c(U)) with c >= 0, where n = 4 V_{j-1} is the number of coarse links. If the integral of g_beta' is at most M F(beta'), then
 
@@ -96,11 +96,11 @@ Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 - (C4), the step "at least one factor q" and the fact that the sum over covers is a function of X alone: **proved in Lean** for the definitions of the source.
 - (C1), (C2), (C3) and part (a) of (C5): **source-claim**, read in the text of the source, not compiled here for this group.
 - The inequality in part (b) of (C5): **proved in Lean** for the kernel of the source. Its use for (C5) is on paper.
-- Constants: only their existence is used. No size of b* is given.
+- Constants: only their existence is used. No size of b* is given. It is larger than the size 10^290 in the text: the error in step (4) contains mu^2 (log b) b^(-.08), and this falls below 1 only at log b of about 1,400.
 
 ## Evidence
 
-`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems. In the same folder, also compiled: `SectorWeightsSharp.lean`, Proposition 8 of the text at every level, with an exponent as close to 1 as wanted; `SectorFlow.lean`, the same for bounded functions of the field of level m, which is equation (1) of YM-R110xv; `LevelClauses.lean`, hypothesis (S) at every level in the terms of the notes; `PushCoupling.lean`, one block step at two couplings. `HypothesisLevels.lean` (that the hypothesis holds for the group of the text) is written and waits for the build.
+`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems. In the same folder, also compiled: `SectorWeightsSharp.lean`, Proposition 8 of the text at every level, with an exponent as close to 1 as wanted; `SectorFlow.lean`, the same for bounded functions of the field of level m, which is equation (1) of YM-R110xv; `LevelClauses.lean`, hypothesis (S) at every level in the terms of the notes; `PushCoupling.lean`, one block step at two couplings. `HypothesisLevels.lean` (that the hypothesis holds for the group of the text) is written and waits for the build. The folder `draft` holds Proposition (M) as Lean text in seven files. **Nothing in it is compiled**, so it is a plan and no evidence.
 
 `ledger/evidence/YM-R110s/lemmas_toy.rs` and `lemmas_toy.txt`: Lemma 1 in 2,032 random cases, Lemma 2 in 2,729 cases with a right side above 1e-13, PASS. The test is about small positive matrices with a Z_2 symmetry, not about a gauge theory.
 
@@ -110,7 +110,7 @@ Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 
 ## Not done / not checked
 
-- No person has read this note. **The readings listed here were of the third version, and none of them saw the gap in (C5). The new proof of (C5) has had no second reader.** Another session of the same model family rederived Section 4 and compared (C2) and (C3) with the source as text, without finding an error (YM-R110sr; that reader knew the plan). `claude-mac-a` accepts the use of (M); two hosted models read Section 4 without finding an error.
+- No person has read this note. **The readings listed next were of the third version, and none of them saw the gap in (C5).** `claude-mac-a` then compared the new proof (parts (a) and (b) and step (4)) with the source, by reading: no error, four points of wording, all entered. It has had no reader outside this model family. Another session of the same model family rederived Section 4 and compared (C2) and (C3) with the source as text, without finding an error (YM-R110sr; that reader knew the plan). `claude-mac-a` accepts the use of (M); two hosted models read Section 4 without finding an error.
 - (C1), (C2), (C3) and (C5) were compared with the source by reading, not by a Lean proof. The modules behind (C3) (`Pressure.lean` and 160 more) are not part of our build. That the majorant lies in the linear space `Shed` of `Friends.lean` follows from `majorant_valid` and `majorantMoves` by its definition; this last line is not in Lean.
 - The first stage must contain all levels j <= m. This follows from `short_history_levels` in the Lean files of YM-R110x, which is written and not yet compiled.
 - How much of the source (C3) needs for a group with the changed hypothesis `Simple`: the closure of `Pressure.lean` has 161 modules (13,340 lines) that are not in our build. 33 of them mention `Simple`, always as a hypothesis that is passed on; none uses a statement that our changes of the source alter or remove. Counted twice, by two sessions, from the text. So the text needs no edit there; nothing is compiled.
