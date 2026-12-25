@@ -56,9 +56,9 @@ theorem gap_cluster [MeasurableSpace.CountablyGenerated Ω] (h : GoodKernel μ k
     ∃ (f g : ℝ) (cc : ℕ → ℝ),
       Tendsto (fun n => loopW μ k F n / loop μ k n) atTop (𝓝 f) ∧
       Tendsto (fun n => loopW μ k G n / loop μ k n) atTop (𝓝 g) ∧
-      (∀ t : ℕ, Tendsto (fun n => ins μ k (fun _ => 1) G t n / loop μ k (n + t)) atTop (𝓝 g)) ∧
+      (∀ t : ℕ, Tendsto (fun n => loopFG μ k (fun _ => 1) G t n / loop μ k (n + t)) atTop (𝓝 g)) ∧
       Tendsto (fun n => loopW μ k (fun u => F u * G u) n / loop μ k n) atTop (𝓝 (cc 0)) ∧
-      (∀ t : ℕ, Tendsto (fun n => ins μ k F G t n / loop μ k (n + t)) atTop (𝓝 (cc (t+1)))) ∧
+      (∀ t : ℕ, Tendsto (fun n => loopFG μ k F G t n / loop μ k (n + t)) atTop (𝓝 (cc (t+1)))) ∧
       ∀ t : ℕ, |cc t - f * g| ≤ a * c * ρ ^ t := by
   haveI : Nonempty Ω := nonempty_of_isProbabilityMeasure μ
   have ha0 : 0 ≤ a := (abs_nonneg _).trans (ha (Classical.arbitrary Ω))
@@ -115,13 +115,13 @@ theorem gap_cluster [MeasurableSpace.CountablyGenerated Ω] (h : GoodKernel μ k
     rwa [mul_div_cancel_left₀ _ hB2] at h2
   -- two functions
   have two : ∀ {H : Ω → ℝ} {d : ℝ} (hH : StronglyMeasurable H) (hd : ∀ u, |H u| ≤ d) (t : ℕ),
-      Tendsto (fun n => ins μ k H G t n / loop μ k (n + t)) atTop
+      Tendsto (fun n => loopFG μ k H G t n / loop μ k (n + t)) atTop
         (𝓝 (⟪mulL hH hd (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ / lam top ^ (t+1))) := by
     intro H d hH hd t
-    have hN : ∀ n, |ins μ k H G t n - lam top ^ n *
+    have hN : ∀ n, |loopFG μ k H G t n - lam top ^ n *
         (lam top * ⟪mulL hH hd (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ)| ≤ d * c * C^(t+2) * (ρ * lam top)^n := by
       intro n
-      have h1 := h.ins_near b lam hb hpos top hρ0 hg hH hd hG hc t n
+      have h1 := h.loopFG_near b lam hb hpos top hρ0 hg hH hd hG hc t n
       have e1 : lam top ^ (n+1) * ⟪mulL hH hd (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ =
           lam top ^ n * (lam top * ⟪mulL hH hd (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ) := by ring
       rwa [e1] at h1

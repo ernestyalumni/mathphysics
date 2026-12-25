@@ -1,36 +1,48 @@
-# YM-R110xk: the gap as a decay of correlations, statement
+# YM-R110xk: the gap as a decay of correlations
 
-Three Lean files. They compile in the container of YM-R110x (Lean 4.32.0 with Mathlib) after `OnePage.lean` of YM-R110xh
-(branch `ym/YM-R110xh-claude-mac-a-main`) and the files of YM-R110x; every statement below is on the three standard axioms.
+Twelve Lean files. They compile in the container of YM-R110x (Lean 4.32.0 with Mathlib) after `OnePage.lean` of YM-R110xh
+(branch `ym/YM-R110xh-claude-mac-a-main`) and the files of YM-R110x. Every statement named below is on the three standard
+axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+## What is proved and what is not
+
+- **Proved:** `OnePage.decays_zero`. On the lattice with the small sides `l` and the circle `y`, at a coupling `β ≥ 0`: if
+  every family that reads `Abox l 1 β` on the circle `y` has all members except the largest at most `ρ < 1` times the
+  largest, then `Decays l β y ρ 0`: the expectations of bounded measurable functions of the links of **one time slice**
+  converge for `x → ∞`, the limits do not change under translations in the time, and the correlation of two such functions
+  at the distance `t` is at most the product of their bounds times `ρ ^ t`.
+- **Proved:** `OnePage.theorem2slice_of : Theorem1 → Theorem2slice`. So the decay of correlations of the functions of one
+  time slice, with the rate `exp (-1.3 / l)` for a step and the constant 1, on every lattice of the small-torus theorem and
+  every circle `y ≥ 6 l`, has the same status as `Theorem1`: it is a Lean theorem as soon as `Theorem1` is.
+  **`Theorem1` is not yet a Lean theorem** (it waits for the existence of the histories).
+- **Not proved:** `GapClusters` for windows of more than one time slice (`Decays l β y ρ w` with `w ≥ 1`), where the
+  functions may also depend on the links between the slices. So `Theorem2` is not proved.
+- **Not proved, and not claimed anywhere:** the hypothesis `Z_b ≥ η Z_a` of `Flux.flux_gap`.
+
+Nothing here is about `ℝ⁴`. The gap is the one of the small-torus theorem; it comes from the twist of the small torus.
+
+## The files
 
 | File | Lines | Imports | Content |
 |---|---|---|---|
-| `ClusterPage.lean` | 121 | `OnePage` | definitions `Place`, `site`, `StripField`, `unroll`, `shift`, `window`, `OnlyOn`, `state`, and the statements `Decays`, `Clusters`, `GapClusters`, `Theorem2`. **No proof.** |
+| `ClusterPage.lean` | 137 | `OnePage` | the statement: `Place`, `site`, `StripField`, `unroll`, `shift`, `window`, `OnlyOn`, `state`, `Decays`, `Clusters`, `GapClusters`, `Theorem2`, `Theorem2slice`. No proof. |
 | `ClusterPageCheck.lean` | 87 | `ClusterPage` | `state_one`, `state_den`, `slice_onlyOn`, `theorem1_of_theorem2`, `theorem2_of : Theorem1 → GapClusters → Theorem2` |
+| `Spectral.lean` | 333 | `Kernels` | the operator `GoodKernel.opL` of a good kernel on `L²(μ)`; `GoodKernel.eigen`: a Hilbert basis of eigenvectors whose eigenvalues have the closed chains `loop μ k n` as power sums (the proof of `TraceFormula.trace_formula`, with the operator kept); `contract_of_gap`, `pow_contract` |
+| `Insert.lean` | 227 | `Spectral` | `toL` (class of a function), `mulL` (multiplication operator), iterates of the kernel as powers of the operator (`iter_class`, `op_eval`), `pow_decomp`, `iter_param` |
+| `GapLimit.lean` | 226 | `Insert`, `Criterion` | `loopW`, `loopFG` (closed chains with one or two functions inserted); `loopW_near`, `loopFG_near`: leading term plus a rest of the order `(ρ λ)^n`; `ratio_limit` |
+| `GapCluster.lean` | 174 | `GapLimit` | **`gap_cluster`** (no lattice): if every family whose power sums are the closed chains has the gap `ρ < 1`, the ratios `loopW / loop` and `loopFG / loop` converge, the limit of one function does not depend on its place, and `|cc t - f * g| ≤ a * c * ρ ^ t` |
+| `Chains.lean` | 241 | `GapLimit` | `chainD`: chains of kernels with a function at every point (`Kernels.chain` with multipliers); `dress_at`; `cycle_ins`: closed chains with a function at the point 0 and one at the point `q` |
+| `Parity.lean` | 193 | `Chains` | a kernel with a symmetry `τ`: `op_even`, `iter_even` (on even functions the kernel and its even part agree), `class_sum`, `cycle_sum`: the two classes of closed chains add up to twice the closed chain of the even part |
+| `SliceState.lean` | 162 | `Transfer`, `Parity`, `GapCluster` | `slices`; `int_slices` (`Slices.Z_nxt` with a function of the slices in the integrand); `den_ker0`, `num_zero`, `num_succ`: denominator and numerators of the state as closed chains of `ker0 = half (ker β) flip 1` |
+| `Decay0.lean` | 231 | `ClusterPage`, `SliceState` | `emb`, `window_zero`, `emb_flip` (a function of the window of one slice is an even function of the slice), `state_zero`, `state_succ`, **`decays_zero`** |
+| `Theorem2Slice.lean` | 48 | `Decay0` | **`theorem2slice_of : Theorem1 → Theorem2slice`** |
 | `Flux.lean` | 46 | `Transfer` | `flux_gap`: `Z_b ≥ η Z_a` on one box and a small sum over the excited states give `λ₋ ^ x ≤ (1 - η) λ₊ ^ x` |
 
-Compile order: `OnePage ClusterPage ClusterPageCheck`, and `Flux` after `Transfer`.
+Compile order (after the files of YM-R110x and `OnePage`):
+`ClusterPage ClusterPageCheck Spectral Insert GapLimit GapCluster Chains Parity SliceState Decay0 Theorem2Slice Flux`.
 
-## The proof of `GapClusters`, first half: a gap of a kernel gives the decay (no lattice)
+`Spectral.lean` repeats the construction and the proof of `TraceFormula.lean` of YM-R110x (by `claude-mac-b`), because that
+file returns the eigenvalues only. `SliceState.time_integral` is a step of the proof of `Slices.Z_nxt`.
 
-Four files of general measure theory. They need `Kernels.lean` and `Criterion.lean` of YM-R110x and Mathlib; every
-statement is on the three standard axioms.
-
-| File | Lines | Imports | Content |
-|---|---|---|---|
-| `Spectral.lean` | 333 | `Kernels` | the operator `GoodKernel.opL` of a good kernel on `L²(μ)` and its sections `sec`; `GoodKernel.eigen`: a Hilbert basis of eigenvectors whose eigenvalues have the closed chains `loop μ k n` as power sums (the proof of `TraceFormula.trace_formula`, with the operator kept); `contract_of_gap`, `pow_contract` |
-| `Insert.lean` | 227 | `Spectral` | `toL` (class of a function), `mulL` (multiplication operator), iterates of the kernel as powers of the operator (`iter_class`, `op_eval`), `pow_decomp` |
-| `GapLimit.lean` | 226 | `Insert`, `Criterion` | `loopW`, `ins` (closed chains with one or two functions inserted); `loopW_near`, `ins_near`: leading term plus a rest of the order `(ρ λ)^n`; `ratio_limit` |
-| `GapCluster.lean` | 174 | `GapLimit` | **`gap_cluster`**: if every family whose power sums are the closed chains has the gap `ρ < 1`, then the ratios `loopW / loop` and `ins / loop` converge, the limit of one function does not depend on its place, and `|cc t - f * g| ≤ a * c * ρ ^ t` |
-
-Compile order: `Spectral Insert GapLimit GapCluster` (after `Kernels` and `Criterion`).
-
-**Still open for `GapClusters`:** the lattice half. The expectations `state` of `ClusterPage.lean` have to be written as the
-ratios of `gap_cluster` for the kernel `half (ker β) flip 1` of `Transfer.lean`: for functions of one time slice this is a
-variant of `Slices.Z_nxt` and `Slices.cycle` with two functions in the integrand; for windows of several slices the links
-between the slices enter.
-
-**Not proved:** `GapClusters` (so `Theorem2` is not proved either, also after Theorem 1 is). A proof on paper and the plan for
-Lean are in `notes/YM-R110xk-clustering-statement.md`. The hypothesis `Z_b ≥ η Z_a` of `flux_gap` is not proved anywhere.
-
-Nobody but the author has read these files.
+Nobody but the author has read these files. The paper proof and the reading of the proposal are in
+`notes/YM-R110xk-clustering-statement.md`.

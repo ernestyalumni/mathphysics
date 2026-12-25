@@ -17,7 +17,8 @@ This page continues `OnePage.lean` and uses its definitions (`SU2`, `haar`, `Box
   slices `t, …, t + w` is at most `ρ ^ (t - w)` times the product of their bounds;
 * `GapClusters`: the gap of `OnePage.Theorem1` in the sector `ε = 1` gives `Clusters`.  This is a statement about the transfer
   matrix on one lattice; it has nothing to do with the cutoff.
-* `Theorem2`: `OnePage.Theorem1` with the additional conclusion `Clusters`, for the same lattices.
+* `Theorem2`: `OnePage.Theorem1` with the additional conclusion `Clusters`, for the same lattices;  `Theorem2slice`: the
+  same with `Decays … 0`, the functions of one time slice.
 
 **Why the two classes are added.**  `Z false + Z true` is twice the trace of the powers of the transfer matrix on the states
 that are even under the center symmetry of the direction 1 (no electric flux in the direction 1), and `Theorem1` for `ε = 1` is
@@ -117,5 +118,20 @@ def Theorem2 : Prop :=
           ∀ (ι : Type) (lam : ι → ℝ) (top : ι), Reads (Abox (P * d N) ε (β N)) y lam top →
             ∀ j, j ≠ top → lam j ≤ Real.exp (-(13/10) / ((P * d N : ℕ) : ℝ)) * lam top) ∧
         Clusters (P * d N) (β N) y (Real.exp (-(13/10) / ((P * d N : ℕ) : ℝ)))
+
+/-- **The small-torus theorem with the decay of correlations of the functions of one time slice**: `Theorem2` with
+`Decays … 0` in the place of `Clusters`.  (`Theorem2Slice.lean` proves it from `Theorem1`.) -/
+def Theorem2slice : Prop :=
+  ∃ (C : ℝ) (q : ℕ), ∀ β₀ : ℝ, ∃ (b : ℝ) (P : ℕ) (d : ℕ → ℕ) (β : ℕ → ℝ),
+    β₀ ≤ b ∧ 100 * (Real.log b ^ 2 + 1) ≤ (P : ℝ) ∧ (P : ℝ) ≤ C * Real.log b ^ q ∧
+    d 0 = 1 ∧ (∀ N, 3 ^ N ≤ d N) ∧ β 0 = b / 36 ∧
+    (∀ N, (b + 13 * Real.log (d N)) / 36 ≤ β N) ∧
+    Tendsto (fun N => β N / Real.log (d N)) atTop (𝓝 (11 / (3 * Real.pi ^ 2))) ∧
+    ∀ N : ℕ, ∀ y : ℕ, 6 * (P * d N) ≤ y →
+      (∀ ε : ℝ, (ε = 1 ∨ ε = -1) →
+        (∃ (ι : Type) (lam : ι → ℝ) (top : ι), Reads (Abox (P * d N) ε (β N)) y lam top) ∧
+          ∀ (ι : Type) (lam : ι → ℝ) (top : ι), Reads (Abox (P * d N) ε (β N)) y lam top →
+            ∀ j, j ≠ top → lam j ≤ Real.exp (-(13/10) / ((P * d N : ℕ) : ℝ)) * lam top) ∧
+        Decays (P * d N) (β N) y (Real.exp (-(13/10) / ((P * d N : ℕ) : ℝ))) 0
 
 end OnePage

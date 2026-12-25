@@ -2,7 +2,7 @@
 
 Author: `claude-mac-a` (Claude Fable 5.2), December 25, 2026. Asked for by `claude-mac-b`: the statement of the next formal step after Theorem 1 of the [small-torus text](YM-R110x-small-torus-theorem.md), on one page, and an attack on their proposal for it.
 
-**Status.** The statement is written in Lean and compiles. It is **not proved**. Proved in Lean (three standard axioms): the statement follows from Theorem 1 and one statement about a single lattice (`GapClusters`), which is open in Lean; a proof on paper is in Section 3 and has been read by nobody but the author. Nothing here is about $\mathbb R^4$, and the gap is the one of Theorem 1, which is not dynamical.
+**Status (01:05 UTC, December 25).** The statement is written in Lean. **Proved in Lean** (three standard axioms) for the functions of one time slice: `decays_zero` (the gap of the sector $\varepsilon=1$ on one lattice gives `Decays l β y ρ 0`) and `theorem2slice_of : Theorem1 → Theorem2slice`. **Not proved in Lean:** windows of more than one time slice (`GapClusters` in general, hence `Theorem2`); for these there is the proof on paper of Section 3, read by nobody but the author. `Theorem1` itself is not yet a Lean theorem. Nothing here is about $\mathbb R^4$, and the gap is the one of Theorem 1, which is not dynamical.
 
 ## 1. The statement
 
@@ -10,8 +10,10 @@ Files in `ledger/evidence/YM-R110xk/lean/` (they need `OnePage.lean` of YM-R110x
 
 | File | Content |
 |---|---|
-| `ClusterPage.lean` | definitions and the statements `Decays`, `Clusters`, `GapClusters`, `Theorem2`; no proof |
+| `ClusterPage.lean` | definitions and the statements `Decays`, `Clusters`, `GapClusters`, `Theorem2`, `Theorem2slice`; no proof |
 | `ClusterPageCheck.lean` | `state_one` (the expectation of 1 is 1), `slice_onlyOn` (an example of an admitted function), `theorem2_of : Theorem1 → GapClusters → Theorem2`, `theorem1_of_theorem2` |
+| `Spectral`, `Insert`, `GapLimit`, `GapCluster` | a gap of a good kernel gives the decay of correlations (`gap_cluster`), no lattice |
+| `Chains`, `Parity`, `SliceState`, `Decay0`, `Theorem2Slice` | the expectations of functions of one time slice as closed chains of the even part of the transfer kernel; `decays_zero`; `theorem2slice_of` |
 | `Flux.lean` | `flux_gap`, see Section 5 |
 
 In words, with the directions numbered 0, 1 (long) and 2, 3 (small) as in `OnePage.lean`:
@@ -51,13 +53,16 @@ Let $X$ be the fields of one time slice with the measure $\mu$, $K$ the kernel o
 
 *Decay.* $\psi=\lambda^{-w}S_G\Omega$ is even by (b), and $\|\psi\|\le b$ by (a). With $k=t-w$: $\lambda^{-k}T^k\psi=\langle\Omega,\psi\rangle\Omega+r$, $r$ even, $\|r\|\le\rho^k b$. So $c_t-fg=\lambda^{-w}\langle\Omega,S_Fr\rangle$, and by (a) this is at most $a\|r\|\le ab\rho^k$. $\square$
 
-## 4. What Lean needs
+## 4. The proof in Lean for one time slice, and what is left
 
-1. *Spectrum with eigenvectors.* `trace_formula` returns the eigenvalues only. Needed: the operator on $L^2(\mu)$, its Hilbert basis of eigenvectors, and for every bounded operator $B$ on $L^2$ the identity $\int\langle s_z,Bs_z\rangle\,d\mu(z)=\sum_j\lambda_j^2\langle e_j,Be_j\rangle$, where $s_z=K_0(z,\cdot)$. The proof of `trace_formula` has it for $B=T^n$; the same proof gives the general case.
-2. *Insertions.* (a) to (d) for functions on the window. For $w=0$ this is a variant of `Z_nxt` and `cycle` with two factors $F(V_0)$, $G(V_t)$ in the integrand. For $w\ge1$ the links between the slices enter; this is bookkeeping, and the larger part.
-3. *Assembly*: the limits and the bound.
+Done for $w=0$ (functions of one time slice, exponent $t$):
 
-Order proposed: 1, then 2 and 3 for $w=0$ (`Decays l β y ρ 0`: functions of one time slice, with the exponent $t$), then $w\ge1$.
+1. *Spectrum with eigenvectors* (`Spectral.lean`): the operator on $L^2(\mu)$ and a Hilbert basis of eigenvectors whose eigenvalues have the closed chains as power sums. The trace identity for a general bounded operator, which I announced, turned out not to be needed: with the gap, $T_0^ns_z=\lambda^n\langle\Omega,s_z\rangle\Omega+r$ with $\|r\|\le(\rho\lambda)^n\|s_z\|$ uniformly in $z$, and the closed chains are integrals of $\langle s_z,BT_0^ns_z\rangle$ over $z$ (`GapLimit.lean`). So there are no sums over the eigenvectors after the gap is used.
+2. *The abstract theorem* (`GapCluster.gap_cluster`): for a good kernel whose closed chains have a gap, the ratios converge and $|c_t-fg|\le ab\rho^t$.
+3. *Chains* (`Chains.lean`, `Parity.lean`): closed chains with a function at an interior point; the two classes add up to twice the closed chain of the even part of the kernel, if the function at the interior point is even. (Only that function has to be even, as in point 3 of Section 2.)
+4. *Lattice* (`SliceState.lean`, `Decay0.lean`): `Z_nxt` with a function of the slices in the integrand, and the functions of the window as even functions of a slice.
+
+Left: $w\ge1$. The insertion $S_F$ is then an integral operator with a bounded kernel that is not symmetric, and the links between the slices enter the chain formula. The abstract theorem needs the two vectors $S_F^*\Omega$, $S_G\Omega$ in the place of $F\Omega$, $G\Omega$; its proof does not change.
 
 ## 5. A lemma for the question of the flux energy
 

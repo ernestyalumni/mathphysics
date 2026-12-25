@@ -6,11 +6,11 @@ import Criterion
 General measure theory, no lattice.  `μ` is a probability measure, `k` a good kernel.
 
 * `loopW μ k F n`: closed chains of `n+2` kernels with the function `F` at one point (`loop` is the case `F = 1`);
-  `ins μ k F G t n`: closed chains with `F` at one point, `G` at the point `t+1` steps later, and `n+1` steps back.
-* `loopW_near`, `ins_near`: with a Hilbert basis of eigenvectors and a gap `ρ` below the eigenvalue `lam top`, both are their
+  `loopFG μ k F G t n`: closed chains with `F` at one point, `G` at the point `t+1` steps later, and `n+1` steps back.
+* `loopW_near`, `loopFG_near`: with a Hilbert basis of eigenvectors and a gap `ρ` below the eigenvalue `lam top`, both are their
   leading terms up to a constant times `(ρ * lam top)^n`.
 * `gap_cluster`: if every family of numbers whose power sums are the closed chains `loop μ k n` has the gap `ρ < 1`, then
-  the ratios `loopW / loop` and `ins / loop` converge for `n → ∞`, the limit for one function does not depend on the place,
+  the ratios `loopW / loop` and `loopFG / loop` converge for `n → ∞`, the limit for one function does not depend on the place,
   and the limits satisfy `|c t - f * g| ≤ a * b * ρ ^ t`.
 -/
 set_option autoImplicit false
@@ -27,7 +27,7 @@ def loopW (μ : Measure Ω) (k : Ω → Ω → ℝ) (F : Ω → ℝ) (n : ℕ) :
   ∫ u, F u * ((op μ k)^[n+1] fun w => k w u) u ∂μ
 
 /-- Closed chains with `F` at one point, `G` at the point `t+1` steps later, and `n+1` steps back. -/
-def ins (μ : Measure Ω) (k : Ω → Ω → ℝ) (F G : Ω → ℝ) (t n : ℕ) : ℝ :=
+def loopFG (μ : Measure Ω) (k : Ω → Ω → ℝ) (F G : Ω → ℝ) (t n : ℕ) : ℝ :=
   ∫ u, F u * ((op μ k)^[t+1] fun w => G w * ((op μ k)^[n] fun w' => k w' u) w) u ∂μ
 
 omit [IsProbabilityMeasure μ] in
@@ -66,7 +66,7 @@ include h
 theorem diag_eq (u : Ω) (n : ℕ) : ((op μ k)^[n+1] fun w => k w u) u = ⟪h.sec u, (h.opL^n) (h.sec u)⟫_ℝ := by
   rw [Function.iterate_succ_apply', h.op_eval (h.iter_BM (h.col_BM u) n).memLp, h.iter_class (h.col_BM u) n, h.sec_class]
 
-theorem ins_point {G : Ω → ℝ} {c : ℝ} (hG : StronglyMeasurable G) (hc : ∀ u, |G u| ≤ c) (u : Ω) (t n : ℕ) :
+theorem loopFG_point {G : Ω → ℝ} {c : ℝ} (hG : StronglyMeasurable G) (hc : ∀ u, |G u| ≤ c) (u : Ω) (t n : ℕ) :
     ((op μ k)^[t+1] fun w => G w * ((op μ k)^[n] fun w' => k w' u) w) u =
       ⟪h.sec u, (h.opL^t) (mulL hG hc ((h.opL^n) (h.sec u)))⟫_ℝ := by
   have hφ := h.iter_BM (h.col_BM u) n
@@ -147,9 +147,9 @@ theorem loopW_near {F : Ω → ℝ} {a : ℝ} (hF : StronglyMeasurable F) (ha : 
   rw [e3]
   exact abs_integral_le hXY
 
-theorem ins_near {F G : Ω → ℝ} {a c : ℝ} (hF : StronglyMeasurable F) (ha : ∀ u, |F u| ≤ a)
+theorem loopFG_near {F G : Ω → ℝ} {a c : ℝ} (hF : StronglyMeasurable F) (ha : ∀ u, |F u| ≤ a)
     (hG : StronglyMeasurable G) (hc : ∀ u, |G u| ≤ c) (t n : ℕ) :
-    |ins μ k F G t n - lam top ^ (n+1) * ⟪mulL hF ha (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ| ≤
+    |loopFG μ k F G t n - lam top ^ (n+1) * ⟪mulL hF ha (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ| ≤
       a * c * C^(t+2) * (ρ * lam top)^n := by
   haveI : Nonempty Ω := nonempty_of_isProbabilityMeasure μ
   have ha0 : 0 ≤ a := (abs_nonneg _).trans (ha (Classical.arbitrary Ω))
@@ -191,7 +191,7 @@ theorem ins_near {F G : Ω → ℝ} {a c : ℝ} (hF : StronglyMeasurable F) (ha 
     have hsu : ⟪b top, h.sec u⟫_ℝ = s u := real_inner_comm _ _
     have e1 : A u = s u * lam top ^ n * q u + ⟪h.sec u, (h.opL^t) (mulL hG hc r)⟫_ℝ := by
       change ((op μ k)^[t+1] fun w => G w * ((op μ k)^[n] fun w' => k w' u) w) u = _
-      rw [h.ins_point hG hc u t n, e, map_add, map_smul, map_add, map_smul, inner_add_right, real_inner_smul_right, hsu]
+      rw [h.loopFG_point hG hc u t n, e, map_add, map_smul, map_add, map_smul, inner_add_right, real_inner_smul_right, hsu]
     have e2 : X u - Y u = F u * ⟪h.sec u, (h.opL^t) (mulL hG hc r)⟫_ℝ := by
       change F u * A u - F u * (s u * lam top ^ n * q u) = _
       rw [e1]; ring
@@ -212,7 +212,7 @@ theorem ins_near {F G : Ω → ℝ} {a c : ℝ} (hF : StronglyMeasurable F) (ha 
     filter_upwards [h.eig_ae (b top) (lam top) (hb top), h.opL_ae ψ] with u hu hv
     change F u * (⟪h.sec u, b top⟫_ℝ * lam top ^ n * ⟪h.sec u, ψ⟫_ℝ) = _
     rw [hu, hv]; ring
-  have e3 : ins μ k F G t n - lam top ^ (n+1) * ⟪mulL hF ha (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ =
+  have e3 : loopFG μ k F G t n - lam top ^ (n+1) * ⟪mulL hF ha (b top), (h.opL^(t+1)) (mulL hG hc (b top))⟫_ℝ =
       ∫ u, (X u - Y u) ∂μ := by
     rw [integral_sub hX hY, hYi]; rfl
   rw [e3]
@@ -222,5 +222,5 @@ end GoodKernel
 
 end YMR110x
 #print axioms YMR110x.GoodKernel.loopW_near
-#print axioms YMR110x.GoodKernel.ins_near
+#print axioms YMR110x.GoodKernel.loopFG_near
 #print axioms YMR110x.ratio_limit
