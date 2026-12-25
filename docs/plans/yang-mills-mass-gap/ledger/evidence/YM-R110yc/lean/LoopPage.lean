@@ -11,7 +11,14 @@ long plane.  The loops are the rectangles in the long plane (directions 0 and 1)
 What the statement does **not** say:
 
 * The two small directions stay a torus of side `l` with a twist.  Nothing is said about `ℝ⁴`.
-* An area law in this geometry is not special to a group that is not abelian: with the gauge group U(1) one also has it on every lattice.
+* It is not confinement.  An area law in this geometry is not special to a group that is not abelian: free photons on the same torus have one
+  too, with `σ l² = g² / 2`, because the flux cannot spread.  (Known, not proved here.)
+* **For loops of a fixed size in units of `l` the bound says nothing new when the lattice spacing is small.**  The integral over the links of
+  the loop alone, with all other links fixed, gives for large `β` the bound `exp (-(R + T - 2) / (2 β))` for the absolute value of the
+  expectation (a standard estimate, not proved here).  Because `σ ≤ 1 / (2000 l²)`, this is the stronger bound as long as
+  `2 ≤ min R T ≤ 1000 l² / β`.  In the sequences of the theorem `l / β` grows without a bound, so every loop of a fixed size in units of `l`
+  is of this kind from some cutoff on.  The content of the area law is the bound for the larger loops: loops of unbounded size on each
+  lattice, with one number `s` for all cutoffs (`TheoremAreaLaw`).
 * It is an upper bound for the expectation.  No lower bound is claimed, so it is not said that `σ` is the exact rate of the decay.
 * Only the fundamental representation (`a0` is half the trace) and only flat rectangles.
 -/
