@@ -7,7 +7,7 @@ import TensionPage
 
 * `flux_le`, `tension_le`: from one rectangle `(x, y)`: if the twisted sector has at most `d` times the weight of the other one, and the
   cost in the sector with flux is at most `k`, then `σ x y ≤ 4 d + k + (11/8) (x/y) exp (-y/l)`;
-* **`pair_tension_low`**: for the group with the copies `ZMod (12 p) × ZMod (48 p)`: on every lattice of a selected history with a large bar and a short
+* **`pair_tension_low`**: for the group with the copies `ZMod (12 p) × ZMod (48 p s)`: on every lattice of a selected history with a large bar and a short
   period the string tension is at most `exp (-p) / l²`.
 -/
 set_option autoImplicit false
@@ -83,23 +83,23 @@ theorem low_num {p l σ : ℝ} (hp : 16 ≤ p) (hl : 0 < l)
   have a6 : 813 * E ≤ 288 * p^2 * E := mul_le_mul_of_nonneg_right a5 E0.le
   exact le_of_mul_le_mul_left (a4.trans a6) (by positivity)
 
-/-- **The string tension is at most `exp (-p) / l²`**, on every lattice of a history.  The copies are `ZMod (12 p) × ZMod (48 p)`. -/
-theorem pair_tension_low {m₀ m₁ p : ℕ} [NeZero m₀] [NeZero m₁] (hp : 16 ≤ p) (h₀ : m₀ = 12 * p) (h₁ : m₁ = 48 * p) (Cl : Clip)
+/-- **The string tension is at most `exp (-p) / l²`**, on every lattice of a history.  The copies are `ZMod (12 p) × ZMod (48 p s)`. -/
+theorem pair_tension_low {m₀ m₁ p s : ℕ} [NeZero m₀] [NeZero m₁] [NeZero s] (hp : 16 ≤ p) (h₀ : m₀ = 12 * p) (h₁ : m₁ = 48 * p * s) (Cl : Clip)
     {σ c θ₀ : ℝ} (Cq : ℝ) (k : ℕ) (hσ : 0 < σ) (hc : 0 < c) (hθ : θ₀ ≤ 1/4) (hd : Cl.direct ≤ 1) :
     ∃ β₁ : ℝ, ∀ (A : History (pairGroup (ZMod m₀ × ZMod m₁))) (i : ℕ), First A Cl σ c θ₀ Cq k i → β₁ ≤ A.levels.clock.bar →
-      ∀ N : ℕ, ∀ s : ℝ, OnePage.TensionBox (A.S.side N i).val (A.β N i N / ((m₀ * m₁ : ℕ) : ℝ)) s →
-        s ≤ Real.exp (-p) / ((A.S.side N i).val : ℝ)^2 := by
+      ∀ N : ℕ, ∀ τ : ℝ, OnePage.TensionBox (A.S.side N i).val (A.β N i N / ((m₀ * m₁ : ℕ) : ℝ)) τ →
+        τ ≤ Real.exp (-p) / ((A.S.side N i).val : ℝ)^2 := by
   have p16 : (16:ℝ) ≤ p := by exact_mod_cast hp
   haveI : NeZero (1:ℕ) := ⟨one_ne_zero⟩
   haveI : NeZero (6*p) := ⟨by omega⟩
   haveI : NeZero (12*p) := ⟨by omega⟩
   haveI : NeZero (48*p) := ⟨by omega⟩
-  obtain ⟨β₁, H1⟩ := pair_sharp (m₀ := m₀) (m₁ := m₁) (a := 6*p) (b' := 12*p) (c' := 48*p) (r := 1) (s := 1) (p := 8*p) (q := 2*p)
-    (by omega) (by omega) (by ring) (by ring) (by ring) (by rw [h₀]; ring) (by rw [h₀]; ring) (by rw [h₁]; ring) Cl Cq k hσ hc hθ hd
+  obtain ⟨β₁, H1⟩ := pair_sharp (m₀ := m₀) (m₁ := m₁) (a := 6*p) (b' := 12*p) (c' := 48*p) (r := 1) (s := s) (p := 8*p) (q := 2*p)
+    (by omega) (by omega) (by ring) (by ring) (by ring) (by rw [h₀]; ring) (by rw [h₀]; ring) h₁ Cl Cq k hσ hc hθ hd
     (Real.exp_pos (-(p:ℝ)))
-  obtain ⟨β₂, H2⟩ := pair_cost (m₀ := m₀) (m₁ := m₁) (r := 1) (s := 1) (p := 8*p) (q := 2*p) (by omega) (by omega) (by rw [h₀]; ring)
+  obtain ⟨β₂, H2⟩ := pair_cost (m₀ := m₀) (m₁ := m₁) (r := 1) (s := s) (p := 8*p) (q := 2*p) (by omega) (by omega) (by rw [h₀]; ring)
     (by rw [h₁]; ring) Cl Cq k hσ hc hθ hd
-  refine ⟨max β₁ β₂, fun A i F hb N s T => ?_⟩
+  refine ⟨max β₁ β₂, fun A i F hb N τ T => ?_⟩
   obtain ⟨l, el⟩ : ∃ l : ℕ, l = (A.S.side N i).val := ⟨_, rfl⟩
   haveI hl : NeZero l := ⟨by rw [el]; exact (A.S.side N i).ne_zero⟩
   obtain ⟨S, -, -, -, h2, -⟩ := H1 A i F ((le_max_left _ _).trans hb) N l el

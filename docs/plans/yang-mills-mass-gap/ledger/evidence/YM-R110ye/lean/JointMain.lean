@@ -1,18 +1,18 @@
 import JointLimit
-import CirclesMain
+import JointLattice
+import CirclesAll
 import StringTension
 import TensionSize
 import TensionSmall
-import LoopMain
-import InfiniteOne
 /-!
 # YM-R110ye: the small twisted torus, all results for one sequence of lattices and for its limit, the proof
 
-* `joint_of_window`: `HypothesisWindow m₀ m₁ C'` with `m₀ = 12 q`, `m₁ = 48 q`, `q ≥ 16`, `4 C' < m₀ m₁` gives one history with all properties
-  of `OnePage.OnLattices`: the gap and the lowest mass on all long circles (`pair_circles`, YM-R110ya), and the string tension
-  on every lattice (`tension_at_level`, `tension_box`, `tension_pos`, `tension_all`, YM-R110yb), with the area law (`area_law`, YM-R110yc) and its size: at least
-  `exp (-(4 C' + 1) β 0) / l²` (`TensionSize.lean`) and at most `exp (-q) / l²` (`TensionSmall.lean`).  `joint_limit` carries them over to the
-  limit of zero spacing.
+* `joint_of_window`: `HypothesisWindow m₀ m₁ C'` with `m₀ = 12 p`, `m₁ = 48 p r`, `p ≥ 16`, `4 C' < m₀ m₁`, and `m₁` a multiple of 1, 2, …, 48 p - 1
+  gives one history with all properties of `OnePage.TheoremJoint`: the gap and the lowest mass on all circles of 1, 2, 3, … units
+  (`pair_circles_all`, YM-R110yf); the string tension on every lattice (`tension_at_level`, `tension_box`, `tension_pos`, `tension_all`,
+  YM-R110yb), and its size: at least `exp (-(4 C' + 1) β 0) / l²` (`TensionSize.lean`) and at most `exp (-p) / l²` (`TensionSmall.lean`);
+  the infinite plane with the decay of correlations and the area law (`JointLattice.lean`).  `joint_limit` carries them over to the limit of
+  zero spacing.
 * **`theorem_joint`**, **`theorem_joint_pi : OnePage.TheoremJointPi`**: without a hypothesis (`window_holds`, YM-R110sd).
 
 What the statements do not say is written on the page `JointPage.lean`.  They are not about `ℝ⁴`.
@@ -24,26 +24,23 @@ set_option linter.unusedSectionVars false
 noncomputable section
 
 namespace OnePage
+open MeasureTheory
 
-theorem OnLattices.mono {c : ℕ} {a b u a' b' u' S : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (h : OnLattices c a b u S l β) (ha : a' ≤ a) (hb : b ≤ b')
-    (hu : u ≤ u') : OnLattices c a' b' u' S l β := by
-  obtain ⟨h1, h2, ⟨s, hs, h3⟩, h4⟩ := h
-  refine ⟨h1, fun N y hy => YM.Pairs.MassBetween.mono (h2 N y hy) ha hb, ⟨s, hs, fun N => ?_⟩, h4⟩
-  obtain ⟨σ, μ, q1, q2, q3⟩ := h3 N
-  exact ⟨σ, μ, q1, q2.trans (div_le_div_of_nonneg_right hu (sq_nonneg _)), q3⟩
+theorem OnLattice.mono {a b a' b' : ℝ} {l : ℕ} {β σ : ℝ} {μ : Measure ZField} (h : OnLattice a b l β σ μ) (ha : a' ≤ a) (hb : b ≤ b') :
+    OnLattice a' b' l β σ μ :=
+  { h with mass := fun j hj => YM.Pairs.MassBetween.mono (h.mass j hj) ha hb }
 
-theorem InTheLimit.mono {c : ℕ} {a b u a' b' u' S : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (h : InTheLimit c a b u S l β) (ha : a' ≤ a) (hb : b ≤ b')
-    (hu : u ≤ u') : InTheLimit c a' b' u' S l β := by
-  obtain ⟨h1, h2, s, e, q1, q2, q3, q4⟩ := h
-  exact ⟨h1, fun ε hε j hj r hr => ⟨(Real.exp_le_exp.2 (neg_le_neg hb)).trans (h2 ε hε j hj r hr).1,
-    (h2 ε hε j hj r hr).2.trans (Real.exp_le_exp.2 (neg_le_neg ha))⟩, s, e, q1, q2, q3.trans hu, q4⟩
+theorem InTheLimit.mono {a b a' b' : ℝ} {l : ℕ → ℕ} {β σ : ℕ → ℝ} {s : ℝ} {e : ℕ → ℝ} (h : InTheLimit a b l β σ s e) (ha : a' ≤ a) (hb : b ≤ b') :
+    InTheLimit a' b' l β σ s e :=
+  { h with first := fun ε hε j hj r hr => ⟨(Real.exp_le_exp.2 (neg_le_neg hb)).trans (h.first ε hε j hj r hr).1,
+      (h.first ε hε j hj r hr).2.trans (Real.exp_le_exp.2 (neg_le_neg ha))⟩ }
 
-theorem TheoremJoint.mono {c : ℕ} {a b u a' b' u' D : ℝ} (h : TheoremJoint c a b u D) (ha : a' ≤ a) (hb : b ≤ b') (hu : u ≤ u') :
-    TheoremJoint c a' b' u' D := by
+theorem TheoremJoint.mono {a b u a' b' u' D : ℝ} (h : TheoremJoint a b u D) (ha : a' ≤ a) (hb : b ≤ b') (hu : u ≤ u') :
+    TheoremJoint a' b' u' D := by
   obtain ⟨C, k, H⟩ := h
   refine ⟨C, k, fun β₀ => ?_⟩
-  obtain ⟨P, d, β, h1, h2, φ, hφ, h3⟩ := H β₀
-  exact ⟨P, d, β, h1, h2.mono ha hb hu, φ, hφ, h3.mono ha hb hu⟩
+  obtain ⟨P, d, β, σ, μ, h1, h2, h3, h4, h5, φ, s, e, hφ, g1, g2, g3⟩ := H β₀
+  exact ⟨P, d, β, σ, μ, h1, fun N => (h2 N).mono ha hb, fun N => (h3 N).trans hu, h4, h5, φ, s, e, hφ, g1, g2.trans hu, g3.mono ha hb⟩
 
 end OnePage
 
@@ -52,18 +49,19 @@ open Lattice Wilson RG Cells MeasureTheory Set Filter Function Sectors Topology
 open YM.Pairs (Lab pairGroup comp pat First)
 open YMR110x (Z bx Z_pos Abox Abox_eq Strip Reads cost fluxE flDelta mm)
 open YMR110x.Det (tension_ex area_of_one flux_upper tension_upper)
-open OnePage (OneBox TensionBox OnLattices TheoremJoint TheoremJointPi joint_limit)
+open OnePage (OneBox TensionBox MassBetween TheoremJoint TheoremJointPi joint_limit)
 
 /-- **All results for one sequence of lattices and for its limit**, from the window hypothesis. -/
-theorem joint_of_window {m₀ m₁ p : ℕ} [NeZero m₀] [NeZero m₁] (hp : 16 ≤ p) (h₀ : m₀ = 12 * p) (h₁ : m₁ = 48 * p) {C' : ℝ} (hC0 : 0 ≤ C')
-    (hC1 : 4 * C' < m₀ * m₁) (HW : HypothesisWindow m₀ m₁ C') :
-    TheoremJoint (48 * p) (Real.pi - Real.log (243 * p) / (3 * p)) (Real.pi + (2 * Real.log p + 14) / p) (Real.exp (-p)) (4 * C' + 1) := by
+theorem joint_of_window {m₀ m₁ p r : ℕ} [NeZero m₀] [NeZero m₁] [NeZero r] (hp : 16 ≤ p) (h₀ : m₀ = 12 * p) (h₁ : m₁ = 48 * p * r)
+    (hdiv : ∀ j : ℕ, 1 ≤ j → j < 48 * p → j ∣ m₁) {C' : ℝ} (hC0 : 0 ≤ C') (hC1 : 4 * C' < m₀ * m₁) (HW : HypothesisWindow m₀ m₁ C') :
+    TheoremJoint (Real.pi - Real.log (243 * p) / (3 * p)) (Real.pi + (2 * Real.log p + 14) / p) (Real.exp (-p)) (4 * C' + 1) := by
+  haveI : NeZero p := ⟨by omega⟩
   haveI : NeZero (2 * p) := ⟨by omega⟩
-  haveI : NeZero (8 * p) := ⟨by omega⟩
+  haveI : NeZero (8 * p * r) := ⟨Nat.mul_ne_zero (by omega) (NeZero.ne r)⟩
   have e₀ : m₀ = 6 * (2 * p) := by rw [h₀]; ring
-  have e₁ : m₁ = 6 * (8 * p) := by rw [h₁]; ring
+  have e₁ : m₁ = 6 * (8 * p * r) := by rw [h₁]; ring
   obtain ⟨Cl, σ, c, θ₀, Cq, q, j₀, L₀, hσ, hc, hθ, hd, H⟩ := HW
-  obtain ⟨β₁, hβ₁⟩ := YM.Pairs.pair_circles hp h₀ h₁ Cl Cq q hσ hc hθ hd
+  obtain ⟨β₁, hβ₁⟩ := YM.Pairs.pair_circles_all hp h₀ h₁ hdiv Cl Cq q hσ hc hθ hd
   obtain ⟨δ, β₂, hδ, hβ₂⟩ := tension_at_level e₀ e₁ Cl Cq q j₀ L₀ hσ hc hθ hd hC0 hC1
   obtain ⟨β₃, hβ₃⟩ := YM.Pairs.pair_finest e₀ e₁ Cl Cq q hσ hc hθ hd
   obtain ⟨β₅, hβ₅⟩ := YM.Pairs.pair_tension_low hp h₀ h₁ Cl Cq q hσ hc hθ hd
@@ -149,69 +147,75 @@ theorem joint_of_window {m₀ m₁ p : ℕ} [NeZero m₀] [NeZero m₁] (hp : 16
     (β := fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ)) (m := m + 1) (s := cNum A m C' (m₀ * m₁) / (m₀ * m₁) / (6 * 2^i))
     hone hpos (div_pos (div_pos hc0 hκ) (by positivity)) hfar
   obtain ⟨s, hs, hall⟩ := hall
-  have hlat : OnLattices (48 * p) (Real.pi - Real.log (243 * p) / (3 * p)) (Real.pi + (2 * Real.log p + 14) / p) (Real.exp (-p))
-      (Real.exp (-((4 * C' + 1) * (A.β 0 0 0 / ((m₀ * m₁ : ℕ) : ℝ)))))
-      (fun N => (A.S.period 0).val * (A.S.denominator N).val) (fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ)) := by
-    refine ⟨fun N => ?_, fun N y hy => ?_, ⟨s, hs, fun N => ?_⟩, m + 1, fun N hm σ' hσ' => ?_⟩
-    · have h := (hβ₁ A 0 F b1 N).1
-      rw [← side N] at h
-      exact h
-    · have h := (hβ₁ A 0 F b1 N).2 y
-      rw [← side N] at h
-      exact h hy
-    · -- the string tension, and with it the area law on the infinite plane (YM-R110yc)
-      obtain ⟨σ', q1, -, q3⟩ := hall N
-      have hl : (A.S.period 0).val * (A.S.denominator N).val ≠ 0 := Nat.one_le_iff_ne_zero.1 (hone N)
-      have hβ : 0 ≤ A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ) := div_nonneg (YM.Pairs.coupling_nonneg F.selected N 0) (Nat.cast_nonneg _)
-      have hb1 : OneBox ((A.S.period 0).val * (A.S.denominator N).val) (A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ)) := by
-        have h := (hβ₁ A 0 F b1 N).1
-        rw [← side N] at h
-        exact h
-      obtain ⟨μ, hμ, -⟩ := OnePage.box_plane _ _ hl hβ hb1
-      exact ⟨σ', μ, q1, hlow N σ' q3, q3, hμ, OnePage.area_law hl hβ hb1 q3 hμ⟩
-    · -- the size: the string tension is one number
-      obtain ⟨σ'', q1, -, q3⟩ := hfar N hm
-      rw [OnePage.tensionBox_unique (hone N) hσ' q3]
-      exact (div_le_div_of_nonneg_right hsize (sq_nonneg _)).trans q1
-  exact ⟨(A.S.period 0).val, fun N => (A.S.denominator N).val, fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ), history_clauses hK36 A F b0, hlat,
-    joint_limit (fun N => Nat.mul_ne_zero (A.S.period 0).ne_zero (A.S.denominator N).ne_zero)
-      (fun N => div_nonneg (YM.Pairs.coupling_nonneg F.selected N 0) (Nat.cast_nonneg _)) hlat⟩
+  choose σ' q1 _ q3 using hall
+  have hl : ∀ N, (A.S.period 0).val * (A.S.denominator N).val ≠ 0 := fun N => Nat.one_le_iff_ne_zero.1 (hone N)
+  have hβ : ∀ N, 0 ≤ A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ) := fun N =>
+    div_nonneg (YM.Pairs.coupling_nonneg F.selected N 0) (Nat.cast_nonneg _)
+  have hbox : ∀ N, OneBox ((A.S.period 0).val * (A.S.denominator N).val) (A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ)) := fun N => by
+    have h := (hβ₁ A 0 F b1 N).1
+    rw [← side N] at h
+    exact h
+  have hmass : ∀ N j : ℕ, 1 ≤ j → MassBetween ((A.S.period 0).val * (A.S.denominator N).val) (A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ))
+      (j * ((A.S.period 0).val * (A.S.denominator N).val)) (Real.pi - Real.log (243 * p) / (3 * p))
+      (Real.pi + (2 * Real.log p + 14) / p) := fun N j hj => by
+    have h := (hβ₁ A 0 F b1 N).2.2 j hj
+    rw [← side N] at h
+    exact h
+  -- the state on the infinite plane, with the decay of correlations and the area law
+  choose μ hμ using fun N => OnePage.onLattice_of (hl N) (hβ N) (hbox N) (hmass N) (q3 N)
+  -- the size of the string tension in units of the short side
+  have l2 : ∀ N, (0:ℝ) < (((A.S.period 0).val * (A.S.denominator N).val : ℕ) : ℝ) ^ 2 := fun N =>
+    pow_pos (Nat.cast_pos.2 (Nat.pos_of_ne_zero (hl N))) 2
+  have hu : ∀ N, σ' N * (((A.S.period 0).val * (A.S.denominator N).val : ℕ) : ℝ) ^ 2 ≤ Real.exp (-p) := fun N =>
+    (le_div_iff₀ (l2 N)).1 (hlow N (σ' N) (q3 N))
+  have hs0 : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ N, s₀ ≤ σ' N * (((A.S.period 0).val * (A.S.denominator N).val : ℕ) : ℝ) ^ 2 :=
+    ⟨s, hs, fun N => (div_le_iff₀ (l2 N)).1 (q1 N)⟩
+  have hm1 : ∃ m' : ℕ, ∀ N, m' ≤ N → Real.exp (-((4 * C' + 1) * (A.β 0 0 0 / ((m₀ * m₁ : ℕ) : ℝ)))) ≤
+      σ' N * (((A.S.period 0).val * (A.S.denominator N).val : ℕ) : ℝ) ^ 2 := by
+    refine ⟨m + 1, fun N hm => ?_⟩
+    obtain ⟨σ'', r1, -, r3⟩ := hfar N hm
+    rw [OnePage.tensionBox_unique (hone N) (q3 N) r3]
+    exact (div_le_iff₀ (l2 N)).1 ((div_le_div_of_nonneg_right hsize (l2 N).le).trans r1)
+  exact ⟨(A.S.period 0).val, fun N => (A.S.denominator N).val, fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ), σ', μ, history_clauses hK36 A F b0,
+    hμ, hu, hs0, hm1, joint_limit (l := fun N => (A.S.period 0).val * (A.S.denominator N).val)
+      (β := fun N => A.β N 0 N / ((m₀ * m₁ : ℕ) : ℝ)) hl hβ hμ hu hs0 hm1⟩
 
 /-- **All results for one sequence of lattices and for its limit**, without a hypothesis.  `Pv` is an absolute constant. -/
-theorem theorem_joint (p : ℕ) (hp : 16 ≤ p) (hv : YMR110sd.Pv ≤ p) :
-    TheoremJoint (48 * p) (Real.pi - Real.log (243 * p) / (3 * p)) (Real.pi + (2 * Real.log p + 14) / p) (Real.exp (-p))
+theorem theorem_joint (p : ℕ) (hp : 16 ≤ p) :
+    TheoremJoint (Real.pi - Real.log (243 * p) / (3 * p)) (Real.pi + (2 * Real.log p + 14) / p) (Real.exp (-p))
       (4 * (20 * YMR110sd.Pv ^ 2) + 1) := by
+  obtain ⟨n, hn⟩ := exists_nat_ge (YMR110sd.Pv ^ 2)
+  obtain ⟨f, hf⟩ : ∃ f : ℕ, f = Nat.factorial (48 * p) := ⟨_, rfl⟩
+  have f0 : f ≠ 0 := by rw [hf]; exact Nat.factorial_ne_zero _
   haveI : NeZero (12 * p) := ⟨by omega⟩
-  haveI : NeZero (48 * p) := ⟨by omega⟩
-  have P1 := YMR110sd.Pv_one
-  refine joint_of_window (m₀ := 12 * p) (m₁ := 48 * p) hp rfl rfl (C' := 20 * YMR110sd.Pv ^ 2) (by positivity) ?_ (YMR110sd.window_holds _ _)
-  have h1 : YMR110sd.Pv ^ 2 ≤ (p:ℝ) ^ 2 := pow_le_pow_left₀ (by linarith) hv 2
-  have h2 : (0:ℝ) < (p:ℝ) ^ 2 := pow_pos (by linarith) 2
-  have h3 : ((12 * p : ℕ) : ℝ) * ((48 * p : ℕ) : ℝ) = 576 * (p:ℝ) ^ 2 := by push_cast; ring
-  rw [h3]
-  linarith
+  haveI : NeZero (f * (n + 1)) := ⟨Nat.mul_ne_zero f0 (Nat.succ_ne_zero n)⟩
+  haveI : NeZero (48 * p * (f * (n + 1))) := ⟨Nat.mul_ne_zero (by omega) (NeZero.ne _)⟩
+  refine joint_of_window (m₀ := 12 * p) (m₁ := 48 * p * (f * (n + 1))) hp rfl rfl (fun j h1 hj => ?_) (C' := 20 * YMR110sd.Pv ^ 2)
+    (by positivity) ?_ (YMR110sd.window_holds _ _)
+  · rw [hf]
+    exact Dvd.dvd.mul_left (Dvd.dvd.mul_right (Nat.dvd_factorial h1 hj.le) _) _
+  · have h1 : 1 ≤ p * p * f := Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (Nat.mul_ne_zero (by omega) (by omega)) f0)
+    have h2 : 80 * (n + 1) ≤ 12 * p * (48 * p * (f * (n + 1))) := by
+      calc 80 * (n + 1) ≤ 576 * (n + 1) * 1 := by omega
+        _ ≤ 576 * (n + 1) * (p * p * f) := Nat.mul_le_mul_left _ h1
+        _ = 12 * p * (48 * p * (f * (n + 1))) := by ring
+    have h3 : (80:ℝ) * ((n:ℝ) + 1) ≤ ((12 * p : ℕ) : ℝ) * ((48 * p * (f * (n + 1)) : ℕ) : ℝ) := by exact_mod_cast h2
+    linarith
 
 /-- **The small twisted torus**: on every lattice of a sequence and in the limit of zero spacing, the lowest mass is as close to `π` as one
-likes on all long circles, and the string tension is as small as one likes, but at least `exp (-D β 0)`. -/
+likes on all circles of 1, 2, 3, … units, and the string tension is as small as one likes, but at least `exp (-D β 0)`. -/
 theorem theorem_joint_pi : TheoremJointPi := by
   refine ⟨4 * (20 * YMR110sd.Pv ^ 2) + 1, fun η hη => ?_⟩
   obtain ⟨m₀, hm₀⟩ := exists_nat_ge (18 / η)
-  have P1 := YMR110sd.Pv_one
-  obtain ⟨n, hn⟩ := exists_nat_ge (Real.sqrt YMR110sd.Pv)
-  obtain ⟨m, hm⟩ : ∃ m : ℕ, m = max m₀ (max n 4) := ⟨_, rfl⟩
-  have m4 : 4 ≤ m := by rw [hm]; exact (le_max_right _ _).trans (le_max_right _ _)
+  obtain ⟨m, hm⟩ : ∃ m : ℕ, m = max m₀ 4 := ⟨_, rfl⟩
+  have m4 : 4 ≤ m := by rw [hm]; exact le_max_right _ _
   have m4r : (4:ℝ) ≤ m := by exact_mod_cast m4
-  have mn : (n:ℝ) ≤ m := by rw [hm]; exact_mod_cast (le_max_left _ _).trans (le_max_right _ _)
   have m1 : 18 / η ≤ m := hm₀.trans (by rw [hm]; exact_mod_cast le_max_left _ _)
   have m2 : 18 ≤ η * m := by rw [div_le_iff₀ hη] at m1; linarith
   have q16 : 16 ≤ m^2 := by
     calc 16 = 4^2 := by norm_num
       _ ≤ m^2 := Nat.pow_le_pow_left m4 2
   have mr : ((m^2 : ℕ) : ℝ) = (m:ℝ)^2 := by push_cast; rfl
-  have hv : YMR110sd.Pv ≤ ((m^2 : ℕ) : ℝ) := by
-    rw [mr]
-    calc YMR110sd.Pv = Real.sqrt YMR110sd.Pv ^ 2 := (Real.sq_sqrt (by linarith)).symm
-      _ ≤ (m:ℝ)^2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) (hn.trans mn) 2
   have lm : Real.log (m:ℝ) ≤ m - 1 := Real.log_le_sub_one_of_pos (by linarith)
   have lq : Real.log ((m^2 : ℕ) : ℝ) = 2 * Real.log m := by rw [mr, Real.log_pow]; norm_num
   have l243 : Real.log (243 * ((m^2 : ℕ) : ℝ)) = Real.log 243 + 2 * Real.log m := by
@@ -231,7 +235,7 @@ theorem theorem_joint_pi : TheoremJointPi := by
     have a2 : 0 < η⁻¹ := inv_pos.2 hη
     have a3 : (m:ℝ) ≤ (m:ℝ)^2 := by nlinarith
     linarith [Real.add_one_le_exp ((m:ℝ)^2)]
-  exact ⟨48 * m^2, (theorem_joint (m^2) q16 hv).mono (by linarith) (by linarith) h3⟩
+  exact (theorem_joint (m^2) q16).mono (by linarith) (by linarith) h3
 
 end YM.Bridge
 #print axioms YM.Bridge.joint_of_window
