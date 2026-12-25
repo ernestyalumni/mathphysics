@@ -13,7 +13,7 @@ It is a statement about the string tension on the small torus. It says nothing a
 
 ## Labels
 
-- **Conjectured**: a paper proof, conditional on (S′) and (M). Nobody but its author has read it, and nothing in it is in Lean.
+- **Conjectured**: a paper proof, conditional on (S′) and (M). One other session of the same model family has read it line by line and found no error; that is not an independent review. Nothing in it is in Lean.
 - **Reproduced**, with predictions in the headers of the programs, written before the first runs (`ledger/evidence/YM-R110s/detector/`):
   - `insert_vortex.rs`: the insertion of Section 2 on random SU(2) fields with small plaquettes in a random gauge, $n=8,12,16,24$. Outside the core $X''=\pm X$ to rounding, with the sign only on $\Gamma$. The action of the vortex is 27.02, 27.25, 27.32, 27.37; the formula of YM-R110xq gives 27.41 for the map used here ($D=12.711$, $Q=49.94$). The action of the result minus that of the given field differs from the flat case by at most .07.
   - `curvature_formula.rs`: formula (3), $n=8$ to $32$. For flat $X$ the error is at most $31/n^3$. With $n^2\tau$ up to .7 it grows by at most $.71\,\tau$, and this factor does not grow with $n$. The sum of $|D_eF''|^2$ is at most $230/n$.
@@ -30,7 +30,7 @@ The coupling in $I$ at this level is $b+O(\log b)$; I write $b$ for it. (If $N<m
 
 *Signs.* $\Gamma$ is a line of links of direction 1 with a fixed $x_1=c_1$, in copy 1, from the core to the upper boundary of the cell (for all $x_3,x_4$). $\omega^\Gamma$ is $\omega$ with the factor $-1$ on these links. Since $-1$ is central, the map commutes with gauge transformations.
 
-*Terms.* Expand $|J_p|^2$ into pairs of paths. Then $I+E$ is a sum of terms, each with a support. Let $A(V,\omega)$ be the sum of the terms that contain a link of $W$ and whose support, with $p$, keeps the distance $\frac12\eta n$ from the outside of $W^+$, all with $\chi=1$. If no plaquette in $W^+$ is large, these terms occur in $\rho_m$ exactly so, by (L2), (L3) and the rule for products. The other terms that contain a link of $W$ I call *joined*. They have a support of diameter at least $\frac12\eta n$.
+*Terms.* Expand $|J_p|^2$ into pairs of paths. Then $I+E$ is a sum of terms, each with a support. Each term is gauge invariant by itself. For the pairs of paths this is clear; for the $E_i$ and $K_i$ it is a property of the source (`Regular.symmetry`, `RG/Masks.lean:155-158`; `ForcedFamily.sym`, `RG/Activities.lean:78`) that (L3) and (L4) of YM-R110xv should contain. So a term sees the signs on a set of lines only through a closed loop that crosses it an odd number of times. Let $A(V,\omega)$ be the sum of the terms that contain a link of $W$ and whose support, with $p$, keeps the distance $\frac12\eta n$ from the outside of $W^+$, all with $\chi=1$. If no plaquette in $W^+$ is large, these terms occur in $\rho_m$ exactly so, by (L2), (L3) and the rule for products. The other terms that contain a link of $W$ I call *joined*. They have a support of diameter at least $\frac12\eta n$.
 
 ### 1. The detector
 
@@ -73,9 +73,9 @@ Differences of $\alpha$ do not occur in (3). They are only $O(n\tau)$ and not $O
 
 *Proof.* *Lower bound for $z^-$.* Let $z(\omega)>0$. Take a field $U\in\mathcal T$ with the outside $\omega$ and replace its copy 1, $X$, by the $X''$ of Lemma 1 with $\tau=\sqrt K\,t_*$. By (a) the new field $U''$ has the outside $\omega^\Gamma$. By (b) its chords are at most $CK^{-1/2}(n^{-2}+\tau)+t_*\le\frac14t_0$, if $C_1$ was taken large.
 
-The quadratic part of $A$ is a quadratic form $q_A$ in the curvature $F$ of all copies, with $|F|^2=\frac1K\sum_j|F_j|^2$. Transports are isometries and shifts are isometries of $\ell^2$, so $\|J F\|\le\sum_k|c_k|\,\|F\|\le C\|F\|$. Write $F(U'')=F^\circ+R$ with $F^\circ$ from Lemma 1 in copy 1. $\|R\|^2\le CVt_*^2=CV\mu/b\to0$ by (0), and $\|F^\circ\|\le C$. So $q_A$ of the two differs by $o(1)$. For $F^\circ$ the pairs of paths that are missing in $A$ lead from the core to the outside and have the weight $e^{-\sigma\eta n}$. In the full form, for each of the 384 symmetries,
+The coupling $b$ is part of $I$, so the quadratic part of $A$ is $b\,q_A(F)$ with a quadratic form $q_A$ in the curvature $F$ of all copies, with $|F|^2=\frac1K\sum_j|F_j|^2$. Transports are isometries and shifts are isometries of $\ell^2$, so $\|J F\|\le\sum_k|c_k|\,\|F\|\le C\|F\|$. Write $F(U'')=F^\circ+R$ with $F^\circ$ from Lemma 1 in copy 1. $\|R\|^2\le CVt_*^2=CV\mu/b\to0$ by (0), and $\|F^\circ\|\le C$. So $q_A$ of the two differs by $o(1)$. For $F^\circ$ the pairs of paths that are missing in $A$ lead from the core to the outside and have the weight $e^{-\sigma\eta n}$. In the full form, for each of the 384 symmetries,
 $$\Big\|J F^\circ-\sum_ic_iF^\circ_i\Big\|\le\sum_k|c_k||\gamma_k|\max_e\|D_eF^\circ\|\to0 ,$$
-and with constant coefficients the form is $\frac12\|F^\circ\|^2$ by the normalization at momentum zero (third clause of (S4)). So the quadratic part of $bA$ is at most $\frac b2\|F^\circ\|^2+o(b)=\frac bK(S'+o(1))$. The cubic and quartic terms are at most $CbV(n^{-2}+t_*)^3=o(b)$, the loop terms at most $C\mu^\theta V(n^{-2}+t_*)^2=o(b)$, and $|E|\le Vb^{-11/10}$.
+and with constant coefficients the form is $\frac12\|F^\circ\|^2$ by the normalization at momentum zero (third clause of (S4)). So the quadratic part of $A$ is at most $\frac b2\|F^\circ\|^2+o(b)=\frac bK(S'+o(1))$. (That $q_A\ge0$ is not used.) The cubic and quartic terms are at most $CbV(n^{-2}+t_*)^3=o(b)$, the loop terms at most $C\mu^\theta V(n^{-2}+t_*)^2=o(b)$, and $|E|\le Vb^{-11/10}$.
 
 Now let all links in $W$ of all copies move by at most $b^{-1}$. The chords stay below $\frac12t_0$, and $A$ changes by at most $CbV(n^{-2}+t_*)b^{-1}+CV/b=o(b)$. The set of these fields has the measure $e^{-CV\log b}=e^{-o(b)}$. So $z^-(\omega)\ge\exp(-(S'+o(1))b/K)$.
 
@@ -83,13 +83,13 @@ Now let all links in $W$ of all copies move by at most $b^{-1}$. The chords stay
 
 ### 4. The cancellation
 
-*Proof of the Lemma.* Let $f_i$ be the flip of a stack of fine plaquettes of copy 1 in the core of cell $i$, at the end of $\Gamma_i$, and $F_i=f_i\,1_{\mathcal T_i}$ with $\mathcal T_i$ read after the signs on $\Gamma_i$ have been removed, as in YM-R110xv. $N_0$ is a seminorm, and
+*Proof of the Lemma.* Let $f_i$ be the flip of a stack of fine plaquettes of copy 1 in the core of cell $i$, at the end of $\Gamma_i$, and $F_i=f_i\,1_{\mathcal T_i}$ with $\mathcal T_i$ read after the signs on $\Gamma_i$ have been removed, as in YM-R110xv. $F_i$ is a function of one cell: $\Gamma_i$ may be cut at the boundary of the cell, because by (L1) the field of level $m$ in $W_i^+$ does not see the links there. $N_0$ is a seminorm, and
 $$N_0(O-c_0f)\le N_0(O-c_0F)+c_0N_0(f1_{\mathcal T^c}).$$
 *The second norm.* Its fourth power is the probability in class a that $\mathcal T^c$ holds in four windows, because four flips cancel. This is at most the probability that some chord of level $m$ exceeds $t_*$, and that is at most $e^{-c\mu}$: part (i) of the proof of Lemma 1 of YM-R110xv, for the one level $j=m$.
 
 *The first norm.* Expand $\mathbf E_a\prod_{i=1}^4(O_i-c_0F_i)$ into 16 terms, one for each set $\mathcal A$ of cells with $O$. Join the four cores by a tree of lines of signs that contains the $\Gamma_i$ and meets no other point of the windows $W_i^+$. Remove the signs of the flips by a change of the fine links. The term belongs to the sector $h_a$ if $|\mathcal A|$ is even and to $h_b$ if it is odd, and by (1) of YM-R110xv it can be computed at level $m$. Its error, relative to $c_0^4$, is $e^{-(1-4S'/K)b+o(b)}$. There move the signs onto the lines of $\mathcal A$. The integrand is now
 $$\prod_{i\in\mathcal A}O_i(V_i,\omega_i^{\Gamma_i})\prod_{i\notin\mathcal A}1_{\mathcal T_i}(V_i,\omega_i)\;\rho_m ,$$
-where $\omega$ is an ordinary field of class a outside the four $W_i$. Up to the joined terms, and up to terms outside the windows whose support *winds around* a window and so may see the sign, $\rho_m$ is $\prod_ie^{-A(V_i,\cdot)}$ times a function $R$ of $\omega$ that is the same for all $\mathcal A$. By (1) the integral over the $V_i$ is $c_0^{|\mathcal A|}\prod_iz(\omega_i)$. So the 16 terms are $(-1)^{4-|\mathcal A|}c_0^4$ times the same integral, and they cancel.
+where $\omega$ is an ordinary field of class a outside the four $W_i$, also if $|\mathcal A|$ is odd; then the odd twist sits in the lines. Up to the joined terms, and up to terms outside the windows whose support *winds* around a window, or around the direction 1 or 2 of the cube, and so may see the sign, $\rho_m$ is $\prod_ie^{-A(V_i,\cdot)}$ times a function $R$ of $\omega$ that is the same for all $\mathcal A$. By (1) the integral over the $V_i$ is $c_0^{|\mathcal A|}\prod_iz(\omega_i)$. So the 16 terms are $(-1)^{4-|\mathcal A|}c_0^4$ times the same integral, and they cancel.
 
 The joined and the winding terms have a support of diameter at least $\frac12\eta n$. In $I$ they are together at most $CbVe^{-\sigma\eta n/2}$, in $E$ at most $Ve^{-c\eta n/(\log b)^2}$ by (L3). For a field without a large plaquette this is the first term of $\varepsilon^4$. If there are large plaquettes, they lie outside all $W_i$ in every term, and the flagged set depends on $\omega$ only and not on the signs. Replace every $|K_i|$ by $s_i$. Then every term is at most $2c_0^4\hat P$, by (1) and (M). $\square$
 
@@ -102,7 +102,7 @@ The joined and the winding terms have a support of diameter at least $\frac12\et
 
 ## Not done / not checked
 
-- Nobody has read this version. The first version was an outline.
+- `claude-mac-a` has read this version line by line and rederived it, without finding an error; four remarks on the wording are entered. It is a model of the same family, so this is not an independent review. No person has read it.
 - (M), equation (1) of YM-R110xv, the chessboard estimate at level $m$ and (S′) for the group are used as before.
 - The terms that wind around a window are not mentioned in YM-R110xv. They are as small as the joined terms, so its result does not change.
 - The tests cover Section 2 only.
