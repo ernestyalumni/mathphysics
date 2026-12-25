@@ -1,6 +1,6 @@
 # YM-R110s. Large plaquettes are negligible at every level, also if the signs of the cluster weights are ignored
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), sixth version: Proposition (M) is now a theorem in Lean, and only the status is changed; the fifth had four points of wording from the second reader of the fourth. Notation of `YM-R110x-small-torus-theorem.md` ("the text"), of YM-R110xq and of YM-R110xv. The first version was called "A criterion for a string tension"; its Section 3 was wrong. The third version had a gap in the proof of (C5), which is closed here with a weaker bound. Both are described in Section 2.
+Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), sixth version: Proposition (M) is now a theorem in Lean, and only the status is changed; the fifth had four points of wording from the second reader of the fourth. Notation of `YM-R110x-small-torus-theorem.md` ("the text"), of YM-R110xq and of YM-R110xv. The first version was called "A criterion for a string tension"; its Section 3 was wrong. The third version had a gap in the proof of (C5), which is closed here with a weaker bound. Both are described in Section 2. Three places were corrected by `claude-mac-a` (Claude Fable 5.2) on December 25, 2026, after the audit of the PI `claude-pi-20261216`: where (C3) and (C5) come from, the condition m < N in the Proposition, and what step (3) uses. No statement and no proof is changed.
 
 ## Result
 
@@ -8,15 +8,15 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), sixth version
 
 Let m be a level of the first stage with V_m <= b sites in the cube, X the set of sites touched by a large plaquette, K_i the cluster weights, s_i = sup |K_i|. On the coarsest lattice the cube has V_0 = P^4 sites, and P is a power of log b.
 
-**Proposition (M).** Assume hypothesis (C) of Section 3. Let
+**Proposition (M).** Assume hypothesis (C) of Section 3, and let the cutoff be N > m. Let
 
 Phat_m = (1/Z_a) * integral over all fields of exp(v_m V_m - beta_m I - E) 1{X not empty} (sum over the exact covers of X of the products of s_i).
 
-Then Phat_m <= exp(-g mu_m^2/2 + C P^4 log b) for b >= b*, with C, g > 0 and b* independent of the cutoff. In particular Phat_m <= exp(-mu_m^(1/5)), and P_a(X not empty) <= Phat_m.
+Then Phat_m <= exp(-g mu_m^2/2 + C P^4 log b) for b >= b*, with C, g > 0 and b* independent of the cutoff N. (The level m = N, the finest lattice itself, is not covered; the statement in Lean has the hypothesis m < N, `LoudClause.loud`.) In particular Phat_m <= exp(-mu_m^(1/5)), and P_a(X not empty) <= Phat_m.
 
 YM-R110xv integrates over class a only and divides by the integral over class a at level m. The first makes the number smaller, the second changes it by a factor 1 + o(1) (Proposition 8 of the text). So this is its hypothesis (M).
 
-**SU(2) against U(1).** Step (3) of the proof uses that the twisted flat field is isolated up to gauge and center, so that class a has at least the weight b^(-C P^4) of the total at level 0. The part of (M) about clusters is the same for every compact group. The use made of (M) in YM-R110xv has no analogue in U(1), where there is no center vortex of this kind.
+**SU(2) against U(1).** Step (3) of the proof uses only that class a contains a flat field: near it there is no large plaquette, so that class a has at least the weight b^(-C P^4) of the total at level 0. That this flat field is isolated up to gauge and center is not used for (M). (For U(1) a class with a twist of the small torus contains no flat field at all.) The part of (M) about clusters is the same for every compact group. The use made of (M) in YM-R110xv has no analogue in U(1), where there is no center vortex of this kind.
 
 ## 1. Two spectral lemmas (unchanged, now tested)
 
@@ -49,6 +49,8 @@ Repair: use the level of YM-R110xq, the lowest one with n^4 = V_m >= C b/mu^2. T
 - **(C5)** This holds for every pair to which (C3) applies, and for the pair of the true density. v_{j-1} = L^4 v_j + u_j(beta_j) + z with |z| <= beta^(-11/10)/32, where beta is the running coupling of the coarser level j-1. Here u_j(beta) belongs to the empty pair: V_{j-1} u_j(beta) is the logarithm of the pushed density at the flat field, if the density before the step is exp(-beta I) on the fields without a large plaquette and 0 on all others. For two couplings in the band, |u_j(beta) - u_j(beta')| <= C(L) mu_j^2 |beta - beta'|/beta'. The constant C(L) is fixed by the first stage, as in (C1).
 
 *Where this comes from.* All five points were read off the Lean source at the pin of the text; they are **source-claims**, not theorems of this repository.
+
+*(C3) and (C5) are not properties of every selected history.* The source states them for the histories of its package `Uses`, the trajectories that it calls `realBeat`. Its existence theorem `uv_himalayas` returns a history that is selected, has the short period, **and** is such a trajectory. So (S) and (C) hold for one and the same history because both come from this one theorem; they could not be taken from two different theorems. In Lean this is `short_history_loud` (`lean/tail/ShortHistoryLoud.lean`): the statement of `short_history_levels` with the clause (M) for the same history.
 
 | Point | Place in the source |
 |---|---|
