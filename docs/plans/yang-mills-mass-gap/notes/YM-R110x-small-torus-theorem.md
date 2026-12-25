@@ -233,7 +233,7 @@ $P\to\infty$ with $b$ by (2), so Lemma 11 applies to the short side $P$. Lemma 5
 
 The functions need not be gauge invariant. Both statements are the gap in another form, with the same limits: the small torus stays small, and nothing is said about $\mathbb R^4$.
 
-**State on December 25, 2026, 08:15 UTC.** All rows are checked. The whole changed source (5,256 modules) was compiled, then the 99 files of this repository in one run from nothing. `small_torus` (`Theorem.lean`) is Theorem 1 with no hypothesis; Lean prints the three axioms above and no others. The kernel then checked every declaration of these files, and of the 19 changed files of the source, a second time from the finished objects (`leanchecker`).
+**State on December 25, 2026, 08:15 UTC.** All rows are checked. The whole changed source (5,256 modules, and one unchanged module outside this chain, `YM.Trace2.BareEstimate`, which `SectorWeights.lean` imports) was compiled, then the 99 files of this repository in one run from nothing. `small_torus` (`Theorem.lean`) is Theorem 1 with no hypothesis; Lean prints the three axioms above and no others. The kernel then checked every declaration of these files, and of the 19 changed files of the source, a second time from the finished objects (`leanchecker`).
 
 | Step | Theorem in Lean | Remarks |
 |---|---|---|

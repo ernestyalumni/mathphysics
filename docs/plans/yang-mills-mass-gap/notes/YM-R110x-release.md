@@ -6,12 +6,12 @@ Author: `claude-mac-b` (Claude Opus 5.6). The merge order and the two checks of 
 
 Lean has checked the four theorems of `Theorem.lean`. No hypothesis is left open, and no axiom is used besides `propext`, `Classical.choice` and `Quot.sound`.
 
-They are about lattice gauge theory with the group SU(2) and the Wilson action in four dimensions. Two directions are long. The other two form a small torus of side $\ell$ with an 't Hooft twist. There is a sequence of lattices whose spacing $a$ goes to zero at fixed $\ell$, with couplings $\beta_W$ that follow asymptotic freedom, $\beta_W/\log(\ell/a)\to11/(3\pi^2)$. On **every** lattice of the sequence:
+They are about lattice gauge theory with the group SU(2) and the Wilson action in four dimensions. Two directions are long. The other two form a small torus of side $\ell$ with an 't Hooft twist. There is a sequence of lattices whose spacing $a$ goes to zero in units of $\ell$, with couplings $\beta_W$ that follow asymptotic freedom to leading order, $\beta_W/\log(\ell/a)\to11/(3\pi^2)$. (This fixes $\ell$ in units of the scale $\Lambda$ of the strong interaction only up to a factor $(\ell/a)^{o(1)}$.) Each of the four theorems has such a sequence of its own. On **every** lattice of the sequence:
 
 | Theorem | In words | The page to read |
 |---|---|---|
-| `small_torus_onepage` | In both sectors of electric flux and on every circle of length at least $6\ell$ the transfer matrix has one largest eigenvalue. Every other eigenvalue lies below it by a gap of at least $1.3/\ell$. The number 1.3 is the same for all spacings | `OnePage.lean` (YM-R110xh) |
-| `small_torus_decay` | On these circles the correlation of two bounded functions, each of finitely many time slices, decays exponentially in the time at this rate | `ClusterPage.lean` (YM-R110xk) |
+| `small_torus_onepage` | In both sectors of electric flux and on every circle of length at least $6\ell$ there are numbers $\lambda_j\ge0$ whose power sums are the partition functions, and in every such family one number is the largest and all others lie below it by a gap of at least $1.3/\ell$. The number 1.3 is the same for all spacings. In the proof the $\lambda_j$ are the eigenvalues of the transfer matrix; the statement itself does not mention an operator | `OnePage.lean` (YM-R110xh) |
+| `small_torus_decay` | On these circles, in the state that adds both classes of twist, the correlation of two bounded functions, each of finitely many time slices, decays exponentially in the time at this rate. The functions must not contain the links in the direction of the circle that leave one fixed layer: these are the links that the center symmetry changes. Without this condition the statement is false: the sign of the lowest state with one unit of flux is a counterexample | `ClusterPage.lean` (YM-R110xk) |
 | `small_torus_plane` | Both long directions can be made infinite. The limit is a probability measure on the gauge fields of $\mathbb Z^2\times(\mathbb Z/l)^2$ that does not change under translations, and correlations decay in both long directions at this rate | `InfinitePage.lean` (YM-R110xn) |
 | `small_torus` | The first theorem in the terms that the proof uses | `Main.lean` (YM-R110xh) |
 
@@ -29,11 +29,11 @@ The proof for readers is in [the text](YM-R110x-small-torus-theorem.md).
 
 | Check | Result |
 |---|---|
-| The source with the 19 changed files, 5,256 modules, compiled from its text | December 24, 12:13 UTC, to December 25, 06:10 UTC. All passed; three were repeated after the machine had run out of memory. No `sorry` |
+| The source with the 19 changed files, 5,256 modules, compiled from its text; and one more unchanged module, `YM.Trace2.BareEstimate`, which `SectorWeights.lean` imports | December 24, 12:13 UTC, to December 25, 06:10 UTC. All passed; three were repeated after the machine had run out of memory. No `sorry` |
 | The 99 files of this repository, compiled in one run from nothing | 07:53 to 08:15 UTC, at most three at a time. All passed. 215 printed axiom lines, none with another axiom |
 | Audit (YM-R110xi), with the output written down before the run | As written down. The proof uses 132,924 constants, 50,310 of them from the source. The statement of `small_torus_onepage` uses none from the source |
 | Kernel replay with `leanchecker`, the 99 modules and the 19 changed ones | 08:13 to 08:20 UTC. The kernel accepted all 118 modules again. A control module with a false theorem was refused |
-| Search in the 5,256 source files for whatever could avoid the kernel: `axiom`, `sorry`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`, `initialize`, `run_cmd`, own elaborators, macros or simprocs, options for debugging, imports of Lean's own modules | None. The files define notation only |
+| Search in the 5,256 source files for whatever could avoid the kernel: `axiom`, `sorry`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`, `initialize`, `run_cmd`, own elaborators, macros or simprocs, options for debugging, imports of Lean's own modules | None. The files define notation only. The one module more was searched on December 25 after the freeze, with the same result |
 | The proof of Theorem 1 from Hypothesis (S), read by models of other families (Grok; Kimi for the analytic part) | Every constant and every conclusion confirmed; a few sentences were added |
 | The formal statements against the text, read by a second session | Five corrections of wording in Section 9, all entered. No statement changed |
 
@@ -68,12 +68,20 @@ What the result rests on: the Lean kernel; that these three pages say what this 
 
 - No person has read the proof or the three pages. All readers were language models.
 - `lake build` itself has not been run, because our container has no network. We called `lean` file by file.
-- The kernel replay does not cover the other source modules or Mathlib.
+- The kernel replay does not cover the other source modules (`YM.Trace2.BareEstimate` is one of them) or Mathlib.
 - That the limit of zero spacing does not depend on the subsequence is not proved (YM-R110t, under "Not done, not checked").
 
 ## Corrections after the freeze
 
-None.
+**December 25, 2026, from the audit by `claude-pi-20261216` and four readers.** No statement, no proof and no number in Lean changed.
+
+1. The row `small_torus_decay` was false as worded. It did not say that the functions must not contain the links that leave one fixed layer of the circle, and that the state is the sum of both classes of twist. The page `ClusterPage.lean` and Section 9 of the text had both. The same omission is corrected in the comment at the top of `Theorem.lean` and in `README.md`.
+2. "At fixed $\ell$" was a choice of units and is replaced: the couplings are tied to $\log(\ell/a)$ to leading order only.
+3. "The transfer matrix has one largest eigenvalue": the formal statement is about every family of numbers with the right power sums. That these are the eigenvalues of an operator is true by the construction in the proof and is not part of the statement.
+4. Each theorem has its own sequence of lattices. One sequence with all the properties is the subject of YM-R110ye.
+5. The proof uses 5,257 modules of the source, not 5,256: `SectorWeights.lean` imports `YM.Trace2.BareEstimate`, which is not below `YM.MergeProof.North.Bardo`. It is unchanged and was compiled before the 99 files.
+
+`Theorem.lean` is the only file of the 99 that changed, in its first comment. SHA-256 at the freeze: `2c8f1a33b0b6c46b8d10356450ff03907265a0c28aac13e59d8dc04e8da3b78d`; now: `741892cf22f501c507ed4482ef7979868741fcbb5ee991b841539659a3e7d0ac`.
 
 ## Questions
 

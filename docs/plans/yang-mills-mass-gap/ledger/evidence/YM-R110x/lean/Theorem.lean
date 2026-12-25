@@ -11,8 +11,10 @@ the changed November source.  This file only puts the two together.  Its axioms 
 `small_torus` is the statement of `Main.lean`, `small_torus_onepage` the same statement in the terms of `OnePage.lean`.  It is
 about SU(2) lattice gauge theory on `ℤ² × (small torus with an 't Hooft twist)`.  It is not a statement about `ℝ⁴`.
 
-`small_torus_decay` adds the decay of the correlations in the time, for bounded functions of any number of time slices (the statement
-is in `ClusterPage.lean` of YM-R110xk, the proof from the gap in `WinMain.lean` of YM-R110xm).
+`small_torus_decay` adds the decay of the correlations in the time, in the sum of the two classes of twist, for bounded functions of any
+number of time slices that do not contain the links of the direction 1 which leave the layer `x₁ = -1` (`window`; these are the links
+that the center symmetry changes, and without this condition it would be false).  The statement is in `ClusterPage.lean` of YM-R110xk, the
+proof from the gap in `WinMain.lean` of YM-R110xm.
 
 `small_torus_plane` is the same on the infinite long plane: on every lattice of the theorem the states on the boxes `(x, y, l, l)`
 have a limit for `x, y → ∞`, a probability measure that is invariant under the translations of the long plane, and its correlations
