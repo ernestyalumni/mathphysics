@@ -17,3 +17,19 @@ Lean 4.32.0 accepts the files below against the objects of YM-R110x, YM-R110s, Y
 It is a theorem about SU(2) on (two long directions) x (a small torus with a twist). It is not a statement about four long directions. See the note `YM-R110ye-one-sequence.md`.
 
 **Three versions of the statement.** The first (2d2343a2) had no explicit size of the string tension and no Wilson loops. The second (34105b50, 9a8021b8) had both. The third says two things directly that the second only implied (the gap on every circle, the decay of correlations on the infinite plane), says that the string tension of the limit is the limit of the string tensions, and bounds the lowest mass on all circles of 1, 2, 3, ... units instead of the very long ones only.
+
+## The audit against the expectation
+
+`AuditJoint.out.txt` is the output of `AuditJoint.lean` in the full compile of December 25, 2026 (below). The expected result is in the header of `AuditJoint.lean`, written before the run with the third version. Everything agreed:
+
+| | statement `OnePage.TheoremJointPi` | proof `YM.Bridge.theorem_joint_pi` |
+|---|---|---|
+| constants | 4,772 | 140,568 |
+| of the source | 0 | 53,312 in 3,186 of its modules |
+| of our own files | 66 in nine files | 5,333 in 211 files |
+| axioms | `Classical.choice`, `Quot.sound` | `propext`, `Classical.choice`, `Quot.sound` |
+| opaque constants of the source or of ours | none | none |
+
+The nine files a person has to read are `Box`, `OnePage`, `PiPage`, `TensionPage`, `ClusterPage`, `InfinitePage`, `LoopPage`, `LimitPage`, `JointPage`. The proof uses two declarations of the source that this program changed (`YM.Gauge.Simple`, `YM.RG.Supply.Wait`), and six theorems that were proved again for the changed declarations; see YM-R110x.
+
+**Full compile.** The 230 files behind `theorem_joint_pi`, `string_tension_holds` and `circles_all` were compiled from an empty folder on December 25, 2026, 11:26 to 13:08 UTC, in dependency order, against the objects of the changed source and of the pinned Mathlib: 230 of 230 pass, no job was killed. The files print 521 lines on axioms; 519 name the three standard axioms, two name `Classical.choice` and `Quot.sound` only.
