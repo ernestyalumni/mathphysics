@@ -1,6 +1,6 @@
 # YM-R110xe: Haar measure of SU(2) in the gnomonic chart, in Lean
 
-Two files for Section 6 of the small-torus text (YM-R110x). They need `Box.lean`, `Gauss.lean` and `Quat.lean` of `ledger/evidence/YM-R110x/lean/` (branch `ym/YM-R110x-claude-mac-b-group`, read at `2df1747d`; the three files are unchanged since `adc24d1f`) and Mathlib, nothing else.
+Two files for Section 6 of the small-torus text (YM-R110x). They need `Box.lean`, `Gauss.lean` and `Quat.lean` of `ledger/evidence/YM-R110x/lean/` (read at `2df1747d`; the three files are unchanged since `adc24d1f`) and Mathlib, nothing else.
 
 | File | Lines | Content |
 |---|---|---|
