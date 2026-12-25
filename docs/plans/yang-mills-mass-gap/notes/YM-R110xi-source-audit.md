@@ -61,6 +61,8 @@ The words "admit", "stop" and "partial" occur in the chain as English words in c
 
 For the text. All 18 files of `source.diff`; "proof" means that no statement of the file changes.
 
+*Added at 04:00 UTC, December 25.* `source.diff` now has a 19th file, `YM/Planned/PRIMARY_INTEGRAL_295/Lumos.lean` (at `63770b77`): **proof**. In the lemma `blaze` the last line of the proof is replaced by five lines. The original needs more than 7 GB of memory, because Lean compares two forms of the same statement by unfolding. The statement of `blaze` does not change. I compared the two versions of `source.diff` line by line: the changes in the other 18 files are the same as before, so the table below stays right. The list of changed modules in `AuditCone.lean` does not contain this file; it changes no definition, so the expected output does not change.
+
 | File | Kind of change | What |
 |---|---|---|
 | `YM/Gauge/Lie.lean` | **definition** | `Simple`: the clause on ideals is asked only for ideals that the whole group preserves. Weaker; every group that satisfied the old definition satisfies the new one |
