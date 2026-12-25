@@ -35,4 +35,4 @@ Run of December 25, 2026, registered before it in `REGISTRATION.md` (commit 8483
 
 ## After the run
 
-`../lean/JointOperator.lean` was written later. It puts the operator theorem of YM-R110yg onto the lattices of the joint theorem. It is not in `files.txt`. It compiled on December 25, 2026, with the three standard axioms. Its pass through the kernel checker belongs to YM-R110yg.
+`../lean/JointOperator.lean` was written later. It puts the operator theorem of YM-R110yg onto the lattices of the joint theorem. It is not in `files.txt`. It compiled on December 25, 2026, with the three standard axioms. On the same day (23:23 to 23:27 UTC) it was compiled once more from the commit `0e5b9be0`, together with the seven files of YM-R110yg from the commit `8613ffb0`, into an empty folder and against the objects of the registered run: 8 of 8. `leanchecker` then refused a module with a false theorem and passed the eight modules.
