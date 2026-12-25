@@ -1,0 +1,79 @@
+1. **CORRECT.** Since \(e_2=0\) and \(e_3=-e_1\), the half-period addition formulae give
+\[
+\wp(z+1)=e_1+\frac{2e_1^2}{\wp(z)-e_1},\qquad
+\wp(z+i)=-e_1+\frac{2e_1^2}{\wp(z)+e_1},
+\]
+hence exactly the two displayed Möbius transformations. Both have order two; their fixed points are \(1\pm\sqrt2\) and \(-1\pm\sqrt2\), whose stereographic rotation axes are orthogonal. Their SU(2) lifts therefore have commutator \(-1\), giving the \((3,4)\) twist. The cut in direction 1 together with the central sign change of \(\Omega\) around direction 2 gives the \((1,2)\) twist; no other central discontinuity is introduced.
+
+2. **CORRECT.** Write \(B=\Omega^{-1}d\Omega\) and \(A=sB\). Then
+\[
+F=ds\wedge B+(s^2-s)B\wedge B,\qquad
+\int_0^v(s')^2dx_1=\frac1v,\quad \int_0^v(s-s^2)^2dx_1=\frac v{30}.
+\]
+For linear \(\theta\), \(\int\sin^2\theta\,dx_2=w/2\) and \(\int\sin^4\theta\,dx_2=3w/8\); combining these gives precisely the displayed \(S(v,w)\). Thus \(S=A(w)/(2v)+vB(w)/15\), with the obvious \(A,B\), and minimization gives \(v^2=15A/(2B)\), \(S_{\min}(w)=2\sqrt{AB/30}\). Numerically \(w\simeq1.5004,\ v\simeq1.3079,\ S\simeq12.237\), while \(S(1.25,1.25)=12.43599\). The normalization is indeed the continuum limit of \(\sum(1-\varepsilon a_0)\).
+
+3. **CORRECT.** Since \(P^4\) is polylogarithmic while \(b/\mu^2=b^{1-o(1)}\), initially \(V_0<C_1b/\mu^2\). The window has ratio \(\mu^2/(C_1(\log b)^2)\to\infty\), eventually exceeding the fixed ratio \(L^4\), so the geometric sequence \(V_m\) cannot jump over it. Moreover
+\[
+P^4d_{m_*}^4=V_{m_*}\le \frac b{(\log b)^2}
+\]
+gives \(d_{m_*}\le b^{1/4}\) for large \(b\). Hence \(\log d_{m_*}=O(\log b)\), \(\beta_{m_*}=b+O(\log b)\), and the level is below the stage change allowed by (S′).
+
+4. **CORRECT**, with a small wording repair. From (2),
+\[
+\operatorname{chord}\le \frac{\sqrt{C_1}}{2n^2}\le \frac{t_0}{2}
+ =\left(\frac12+o(1)\right)t_m,
+\]
+not literally \(\le t_m/2\) unless one slightly enlarges \(C_1\) in the window. A link perturbation \(O(b^{-1/2})\) changes a plaquette chord by \(O(b^{-1/2})=o(t_m)\), since \(t_m\sim\mu b^{-1/2}\). Thus every chord remains below \(t_m\), so there is no large plaquette and \(g=1\). Also
+\[
+|E|\le Vb^{-11/10}\le b^{-1/10}(\log b)^{-2}\to0 .
+\]
+
+5. **CORRECT.** The zero-momentum normalization and \(\sum_p\operatorname{chord}^2=S_z/18\) give
+\[
+I_{\rm quad}=\frac{\beta_m}{2}\sum_p\operatorname{chord}^2(1+O(n^{-1}))
+=\frac{\beta_m}{36}S_z(1+o(1)).
+\]
+Here \(S_z=2S+o(1)\), because the cover consists of two copies of \(B\), and \(\beta_m-b=O(\log b)\). The cubic/quartic terms are \(o(b)\), and the loop term \(O(\mu^\theta)\) is also \(o(b)\). For tube radius \(\delta=b^{-1/2}\), the linear and quadratic fluctuation terms are respectively \(O(b\delta\sqrt V)\) and \(O(b\delta^2V)\), yielding the stated bound. Both are \(o(b)\), since \(\sqrt{bV}\le b/\log b\) and \(V\le b/(\log b)^2\). Numerically \(2S/36=0.690888\ldots<0.6917\).
+
+6. **CORRECT.** A tube of radius \(b^{-1/2}\) in \(O(V)\) link variables has Haar measure at least \(\exp(-CV\log b)\), including the fixed discrete-component factors; this is at least \(\exp(-Cb/\log b)=\exp(-o(b))\). For normalization,
+\[
+\log(Ve^{-\mu_m^{1/5}})
+\le \log b-\mu_m^{1/5}+O(\log\log b)\to-\infty ,
+\]
+because \(\mu_m^{1/5}/\log b\to\infty\). Thus \(Vw\le1\), \(|E|\le1\), and the level-\(m\) analogue of Proposition 10(i) does give \(Z_{\rm tot}\le8\). Division by this normalization therefore costs only a constant in the exponent.
+
+7. **CORRECT.** The bad-event estimates in Proposition 8 can be summed only over levels \(m,\ldots,N\), and are bounded by the same full-level sum, so
+\[
+|P_m(h)-P_N(h)|\le CP^4b^{216}e^{-b}=e^{-b+o(b)} .
+\]
+This is negligible compared with \(P_m(h_b)\ge e^{-(0.6917+o(1))b}\). Finally,
+\[
+r^2=\frac{P_N(h_b)}{P_N(h_B)}\ge P_N(h_b),
+\]
+because \(P_N(h_B)\le1\). Taking the square root gives \(r\ge\exp(-(S+o(1))\beta_0)\), and \(S<12.45\) absorbs the \(o(1)\) into any prescribed \(\varepsilon\).
+
+8. **CORRECT.** If \(N<m_*\), monotonicity gives \(V_N<V_{m_*}\le b/(\log b)^2\), and \(d_N<d_{m_*}\) implies \(\beta_N=b+O(\log b)\). At level \(N\) the density is exactly Wilson, so nonnegativity of the action gives full integral \(\le1\). The same cover, continuum-action, tube-action, and tube-volume estimates apply, with \(n\ge P\to\infty\); all errors are \(o(b)\). No appeal to Proposition 8 is needed in this case.
+
+9. **CORRECT.** Put \(\delta=CP^4b^{216}e^{-b}\). Since \(P_0(h_B)\ge e^{-CP^4\log b}\), one has \(\delta/P_0(h_B)=e^{-b+o(b)}\), negligible even relative to \(e^{-\frac34\lambda'\mu^2}\), because \(\mu^2=o(b)\). Proposition 8 therefore yields
+\[
+r_N^2\le
+\frac{P_0(h_b)+\delta}{P_0(h_B)-\delta}
+\le e^{-\frac34\lambda'\mu^2(1-o(1))}
+\le e^{-\frac23\lambda'\mu^2}.
+\]
+Also \(P^4\log b=o(\mu^2)\). Taking the square root gives the stated upper bound \(r_N\le e^{-\lambda'\mu^2/3}\).
+
+10. **CORRECT**, but the excitation estimate uses sharper numbers than the bare \(1.3/\ell\) gap. Writing \(A_e(x)=\lambda_e^x(1+\eta_e(x))\) gives
+\[
+x\Delta=2\operatorname{artanh}r-\log(1+\eta_0)+\log(1+\eta_1)
+\ge2r-\eta_0(x).
+\]
+In the regime used here, \(\kappa\to0.006611\ldots\), so Proposition 3 gives \(\eta_0(3\ell)\le.54\kappa<e^{-4}\) and \(\rho=\lambda_2/\lambda_1\) satisfies \(\log(1/\rho)\ge1.381\ldots/\ell>4/(3\ell)\). Consequently
+\[
+\eta_0(x)\le\eta_0(3\ell)\rho^{x-3\ell}\le e^{-4x/(3\ell)} .
+\]
+For fixed \(x/\ell\), the available lower bound \(2r\ge2e^{-s\beta_0}\) is far smaller than the fixed excitation error, so these fixed-box estimates cannot exclude \(\Delta=0\). The final “cannot” should be read as a statement about these estimates, not as a general no-go theorem.
+
+11. **WRONG** in its interpretation, although the interval arithmetic is correct. If \(B_{b'}:=\lambda'\mu(b')^2/3>(s+\varepsilon)b/36=:A_b\), then \(e^{-B_{b'}}<e^{-A_b}\), so the enclosing interval for \(b'\) lies strictly below that for \(b\); the corresponding \(r\)-observables therefore remain separated uniformly in \(N\). But (1) does **not** estimate \(\ell\Lambda\), and nondegeneracy of one fixed-aspect-ratio partition-function ratio does not by itself exclude a shrinking torus or a free theory. Nor does separation of observables on different tori by itself distinguish two full continuum theories. Repair: claim only that \(r\) does not degenerate to \(0\) or \(1\) and that these particular observables stay separated; a size assertion requires an additional scale or degeneration argument.
+
+**Most doubtful step:** the inference in “What it adds” that the two-sided bound itself proves the physical torus size remains fixed and excludes a free limit. **Best test:** compute \(Z_b/Z_a\) in a free theory on fixed-aspect-ratio tori while varying the overall physical size. If that ratio also remains bounded away from \(0\) and \(1\), the proposed inference from nondegeneracy to size-fixing is decisively false.

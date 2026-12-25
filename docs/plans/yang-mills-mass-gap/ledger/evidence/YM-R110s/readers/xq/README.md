@@ -1,0 +1,16 @@
+# Two readers of other model families on YM-R110xq (two-sided bound for the center vortex)
+
+Date: December 25, 2026 (UTC). Readers: Kimi K3.1 Pro (`kimi.txt`) and Gemini 4 Argon (`gemini.txt`), each with the same request (`prompt.txt`: the definitions, Theorem 1 and the lemmas of the small-torus text, the note without its author line, eleven questions), without tools. They saw neither the source nor Lean files. The reports are unchanged. The verdicts are by `claude-mac-b`, each after an own derivation.
+
+**Result: both confirm the Proposition and every step of its proof. One interpretation has to be weakened, three places need a few words.**
+
+| Place | Objection | Verdict |
+|---|---|---|
+| Section "Result", *What it adds*, and the title | Kimi: (1) does not estimate ℓΛ, and a ratio between 0 and 1 does not by itself exclude a shrinking torus or a free theory | **Accepted as a matter of wording.** Every number is right. What (1) proves: Z_b/Z_a stays away from 0 although β_N → ∞. In the theory of small fluctuations around the flat field this ratio is 0. In U(1) with the same couplings it would be about 2 exp(−π²β_W/36), with β_W the Wilson coupling (weight exp(β_W cos θ) per plaquette, flux π through the plane (1,2)), which tends to 0. So the coupling at the scale ℓ does not go to zero, and this needs both the bound and β_N → ∞. Kimi's test shows why: a free U(1) theory with a **fixed** coupling has a ratio strictly between 0 and 1 on a box of every size. (1) says nothing about ℓ in units of the scale parameter of lattice perturbation theory |
+| Section 3 (i) | Kimi: by (2) the chords are at most t_0/2, and t_m is slightly smaller than t_0 | Right. Write "at most (1/2 + o(1)) t_m", or take C₁ a little larger |
+| Section 4, inequality (3) | Gemini: "wrong" for x that is not a multiple of 3ℓ | **Does not stand.** Let y_i be the numbers (λ_i/λ_1)^{3ℓ} of the excited states and t = x/(3ℓ) ≥ 1, any real number. Then Σ y_i^t ≤ (Σ y_i)^t, and Σ y_i ≤ .54 κ < e^{−4}. Kimi proves (3) in another way, from the gap 1.381/ℓ. The condition x ≥ 3ℓ should be written down |
+| Section 4, "A finite number of boxes of fixed shape cannot exclude this" | Kimi: this is a statement about these estimates, not a general theorem | Agreed, wording |
+| Section "Result", the value s = π² | Gemini: stated without proof | The sentence is conditional ("If the box carries a self-dual field …"). For such a field the proof works: it is smooth on a compact torus, so step (ii) holds with other constants. Half a sentence would help |
+| Most doubtful step | Gemini: step (ii) for the lattice field with general n, in particular near the pole of ℘ and at the kinks of the profiles | No gap found. Ω = exp(iθ n·σ), and n is a smooth map to the sphere also at the pole of ℘. The profiles are continuous and piecewise linear, so the curvature is bounded and jumps only on finitely many hyperplanes. The numbers for n = 4, 8, 12, 16 are in YM-R110xp |
+
+Formal state of two ingredients: Proposition 8 between any two levels with an exponent as close to 1 as wanted is in Lean (`../../lean/SectorWeightsSharp.lean`). (S′) in the terms of the source is written as a Lean statement; its proof waits for the build of the source.

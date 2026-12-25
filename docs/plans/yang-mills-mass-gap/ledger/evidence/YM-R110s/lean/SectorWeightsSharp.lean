@@ -50,31 +50,16 @@ theorem large_beta_eta (G : Gauge) {η : ℝ} (hη : 0 < η) :
   change 16 * (8 * 6 + 4 * D * (Real.log 4 + Real.log β / 2)) ≤ η * β
   linarith
 
-variable {A : History G}
-
-/-- From level `k` down to level `m`. -/
-theorem P_sum_from (hA : A.Selected) (hπ : ∀ u, π u ≠ 1 → G.price u = 1) (hC : A.levels.clock.kernel.frame_cut ≤ 1/5)
-    (hD : A.levels.clock.kernel.predictor_cut ≤ 1) {N p : ℕ} (H : Set (Axis → Γ)) {m k : ℕ} (hmk : m ≤ k) (hk : k ≤ N) :
-    P π A N p k H - ∑ j ∈ Finset.Ico m k,
-      4 * ((A.S.side j p).val : ℝ)^4 * leak (A.levels.clock.op j p) G (A.β N p (j+1)) ≤ P π A N p m H := by
-  induction k, hmk using Nat.le_induction with
-  | base => simp
-  | succ k hmk ih =>
-    have h1 := ih (by omega)
-    have h2 := P_step (π := π) hA hπ hC hD (p := p) (Nat.lt_of_succ_le hk) H
-    rw [Finset.sum_Ico_succ_top hmk]
-    linarith
-
-/-- **Proposition 8 at every level, with the exponent `1 - η`.** -/
-theorem sectors_keep_level (hπ : ∀ u, π u ≠ 1 → G.price u = 1) (hs : 9 ≤ G.slopeConstant - 1/16)
+/-- The two error terms of Proposition 8: the noise of all steps together, and the finest lattice. -/
+theorem level_bounds (hπ : ∀ u, π u ≠ 1 → G.price u = 1) (hs : 9 ≤ G.slopeConstant - 1/16)
     {η : ℝ} (hη : 0 < η) (hη' : η ≤ 1/2) :
-    ∃ B : ℝ, ∀ A : History G, A.Selected → A.levels.clock.kernel.penalty = 3 →
-      A.levels.clock.kernel.frame_cut ≤ 1/5 → A.levels.clock.kernel.predictor_cut ≤ 1 → B ≤ A.levels.clock.bar →
-      ∀ (N p m : ℕ) (H : Set (Axis → Γ)), m ≤ N →
-        |P π A N p m H - P π A N p N H| ≤
-          14 * ((A.S.period p).val : ℝ)^4 * Real.exp (-((1 - η) * A.levels.clock.bar)) := by
+    ∃ B : ℝ, ∀ A : History G, A.Selected → A.levels.clock.kernel.penalty = 3 → B ≤ A.levels.clock.bar → ∀ N p : ℕ,
+      (∑ m ∈ Finset.range N, 4 * ((A.S.side m p).val : ℝ)^4 * leak (A.levels.clock.op m p) G (A.β N p (m+1)) ≤
+        8 * ((A.S.period p).val : ℝ)^4 * Real.exp (-((1 - η) * A.levels.clock.bar))) ∧
+      (law G (A.S.side N p) (A.β N p N)).real {U | FlatAt π U}ᶜ ≤
+        6 * ((A.S.period p).val : ℝ)^4 * Real.exp (-((1 - η) * A.levels.clock.bar)) := by
   obtain ⟨B, hB2, hB⟩ := large_beta_eta G hη
-  refine ⟨B, fun A hA hp hC hD hb N p m₀ H hm₀ => ?_⟩
+  refine ⟨B, fun A hA hp hb N p => ?_⟩
   set b := A.levels.clock.bar with hbd
   set V : ℝ := ((A.S.period p).val : ℝ)^4 with hV
   have hV0 : 0 ≤ V := by positivity
@@ -143,11 +128,6 @@ theorem sectors_keep_level (hπ : ∀ u, π u ≠ 1 → G.price u = 1) (hs : 9 �
     calc 4 * V * e * ∑ m ∈ Finset.range N, (1/2:ℝ)^m
         ≤ 4 * V * e * 2 := mul_le_mul_of_nonneg_left h2 (by positivity)
       _ = _ := by ring
-  have hpart : ∑ m ∈ Finset.Ico m₀ N, 4 * ((A.S.side m p).val : ℝ)^4 *
-      leak (A.levels.clock.op m p) G (A.β N p (m+1)) ≤ 8 * V * e := by
-    refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg ?_ fun j _ _ => ?_) hnoise
-    · intro j hj; exact Finset.mem_range.2 (Finset.mem_Ico.1 hj).2
-    · exact mul_nonneg (by positivity) (leak_nonneg _ _)
   -- the finest lattice
   have hfine : (law G (A.S.side N p) (A.β N p N)).real {U | FlatAt π U}ᶜ ≤ 6 * V * e := by
     have h4 : 4 ∣ (A.S.side N p).val := by
@@ -172,11 +152,48 @@ theorem sectors_keep_level (hπ : ∀ u, π u ≠ 1 → G.price u = 1) (hs : 9 �
           rw [hside N]
           exact mul_le_mul_of_nonneg_left h3 (by have := dpos N; positivity)
       _ = 6 * V * e := by have := (dpos N).ne'; field_simp
+  exact ⟨hnoise, hfine⟩
+
+variable {A : History G}
+
+/-- From level `k` down to level `m`. -/
+theorem P_sum_from (hA : A.Selected) (hπ : ∀ u, π u ≠ 1 → G.price u = 1) (hC : A.levels.clock.kernel.frame_cut ≤ 1/5)
+    (hD : A.levels.clock.kernel.predictor_cut ≤ 1) {N p : ℕ} (H : Set (Axis → Γ)) {m k : ℕ} (hmk : m ≤ k) (hk : k ≤ N) :
+    P π A N p k H - ∑ j ∈ Finset.Ico m k,
+      4 * ((A.S.side j p).val : ℝ)^4 * leak (A.levels.clock.op j p) G (A.β N p (j+1)) ≤ P π A N p m H := by
+  induction k, hmk using Nat.le_induction with
+  | base => simp
+  | succ k hmk ih =>
+    have h1 := ih (by omega)
+    have h2 := P_step (π := π) hA hπ hC hD (p := p) (Nat.lt_of_succ_le hk) H
+    rw [Finset.sum_Ico_succ_top hmk]
+    linarith
+
+/-- The noise of the steps from level `N` down to level `m` is at most that of all steps. -/
+theorem part_le (A : History G) {N p m : ℕ} :
+    ∑ j ∈ Finset.Ico m N, 4 * ((A.S.side j p).val : ℝ)^4 * leak (A.levels.clock.op j p) G (A.β N p (j+1)) ≤
+      ∑ j ∈ Finset.range N, 4 * ((A.S.side j p).val : ℝ)^4 * leak (A.levels.clock.op j p) G (A.β N p (j+1)) := by
+  refine Finset.sum_le_sum_of_subset_of_nonneg ?_ fun j _ _ => ?_
+  · intro j hj; exact Finset.mem_range.2 (Finset.mem_Ico.1 hj).2
+  · exact mul_nonneg (by positivity) (leak_nonneg _ _)
+
+/-- **Proposition 8 at every level, with the exponent `1 - η`.** -/
+theorem sectors_keep_level (hπ : ∀ u, π u ≠ 1 → G.price u = 1) (hs : 9 ≤ G.slopeConstant - 1/16)
+    {η : ℝ} (hη : 0 < η) (hη' : η ≤ 1/2) :
+    ∃ B : ℝ, ∀ A : History G, A.Selected → A.levels.clock.kernel.penalty = 3 →
+      A.levels.clock.kernel.frame_cut ≤ 1/5 → A.levels.clock.kernel.predictor_cut ≤ 1 → B ≤ A.levels.clock.bar →
+      ∀ (N p m : ℕ) (H : Set (Axis → Γ)), m ≤ N →
+        |P π A N p m H - P π A N p N H| ≤
+          14 * ((A.S.period p).val : ℝ)^4 * Real.exp (-((1 - η) * A.levels.clock.bar)) := by
+  obtain ⟨B, hB⟩ := level_bounds (π := π) hπ hs hη hη'
+  refine ⟨B, fun A hA hp hC hD hb N p m₀ H hm₀ => ?_⟩
+  obtain ⟨hnoise, hfine⟩ := hB A hA hp hb N p
+  have hpart := (part_le (G := G) A (N := N) (p := p) (m := m₀)).trans hnoise
   have k1 := P_sum_from (π := π) hA hπ hC hD (p := p) H hm₀ (le_refl N)
   have k2 := P_sum_from (π := π) hA hπ hC hD (p := p) Hᶜ hm₀ (le_refl N)
   have k3 := P_compl (π := π) hA hπ (p := p) hm₀ H
   have k4 := P_compl_finest (π := π) hA hπ N p H
-  have k5 : 0 ≤ V * e := by positivity
+  have k5 : 0 ≤ ((A.S.period p).val : ℝ)^4 * Real.exp (-((1 - η) * A.levels.clock.bar)) := by positivity
   rw [abs_le]
   constructor <;> linarith
 
@@ -193,5 +210,6 @@ theorem sectors_keep_three_quarters (hπ : ∀ u, π u ≠ 1 → G.price u = 1) 
   norm_num at h1 ⊢
   exact h1
 end YM.Sectors
+#print axioms YM.Sectors.level_bounds
 #print axioms YM.Sectors.sectors_keep_level
 #print axioms YM.Sectors.sectors_keep_three_quarters

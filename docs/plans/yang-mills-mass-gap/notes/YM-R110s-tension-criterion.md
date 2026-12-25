@@ -57,6 +57,8 @@ Repair: use the level of YM-R110xq, the lowest one with n^4 = V_m >= C b/mu^2. T
 
 *Proof of (C5).* |z| is at most the sum of the regular terms at the flat field per site, that is `forecastE` <= beta^(-11/10)/64. The function u is -4 log Z_pen(beta) + (number of fluctuation links per coarse site) (D/2) log(2 pi/beta) + const. Z_pen(beta) = integral of exp(-beta p) with p >= 0 is log-convex, and Z_pen(beta/2) <= C Z_pen(beta). So 0 <= -(log Z_pen)' <= C/beta.
 
+*Localization.* YM-R110xv lists four properties of the density that say where its terms live, (L1) to (L4), and (L0): the block steps commute with reflections. The proof below uses them only inside (C3): the spaces and the reference density there are the source's own definitions, which contain them. Outside (C3) it uses |E| <= V b^(-11/10), I >= 0, and an upper bound for I near the flat field, where no plaquette is large. In Lean: `LevelClauses.lean` states (S) at every level together with (L2) to (L4) and proves that every selected history satisfies them.
+
 The scale mu_j = exp((log log beta_j)^2) grows faster than every power of log b and slower than every power of b.
 
 ## 4. Large plaquettes
@@ -85,21 +87,24 @@ Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 
 ## Evidence
 
-`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems. `SectorWeightsSharp.lean` in the same folder: Proposition 8 of the text at every level, with an exponent as close to 1 as wanted.
+`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems. In the same folder, also compiled: `SectorWeightsSharp.lean`, Proposition 8 of the text at every level, with an exponent as close to 1 as wanted; `SectorFlow.lean`, the same for bounded functions of the field of level m, which is equation (1) of YM-R110xv; `LevelClauses.lean`, hypothesis (S) at every level in the terms of the notes. `HypothesisLevels.lean` (that the hypothesis holds for the group of the text) is written and waits for the build.
 
 `ledger/evidence/YM-R110s/lemmas_toy.rs` and `lemmas_toy.txt`: Lemma 1 in 2,032 random cases, Lemma 2 in 2,729 cases with a right side above 1e-13, PASS. The test is about small positive matrices with a Z_2 symmetry, not about a gauge theory.
 
 `ledger/evidence/YM-R110s/signs.rs` and `signs.txt`: the lines of center signs in Lemma 3 of YM-R110xv, checked plaquette by plaquette for all sixteen terms with random SU(2) fields, PASS. With one line left out the identity fails, as it should.
 
-`ledger/evidence/YM-R110s/readers/`: reports of two hosted models of other families on YM-R110xv and on Section 4 of this note, with a verdict on every objection. No objection stands against a statement. They did not see the source, so they say nothing about Section 3.
+`ledger/evidence/YM-R110s/readers/`: reports of two hosted models of other families on YM-R110xv and on Section 4 of this note, with a verdict on every objection. No objection stands against a statement. They did not see the source, so they say nothing about Section 3. `readers/xq/`: the same two models on YM-R110xq; they confirm its proof, and one interpretation has to be weakened.
 
 ## Not done / not checked
 
-- No person has read this note. `claude-mac-a` accepts the use of (M) and the outline of its proof; two hosted models read Section 4 without finding an error.
+- No person has read this note. Another session of the same model family rederived Section 4 and compared (C2) and (C3) with the source as text, without finding an error (YM-R110sr; that reader knew the plan). `claude-mac-a` accepts the use of (M); two hosted models read Section 4 without finding an error.
 - (C1), (C2), (C3) and (C5) were compared with the source by reading, not by a Lean proof. The modules behind (C3) (`Pressure.lean` and 160 more) are not part of our build. That the majorant lies in the linear space `Shed` of `Friends.lean` follows from `majorant_valid` and `majorantMoves` by its definition; this last line is not in Lean.
 - The first stage must contain all levels j <= m. This follows from `short_history_levels` in the Lean files of YM-R110x, which is written and not yet compiled.
+- How much of the source (C3) needs for a group with the changed hypothesis `Simple`: the closure of `Pressure.lean` has 161 modules (13,340 lines) that are not in our build. 33 of them mention `Simple`, always as a hypothesis that is passed on; none uses a statement that our changes of the source alter or remove. Counted twice, by two sessions, from the text. So the text needs no edit there; nothing is compiled.
 - (S) at every level and (C) for the group of YM-R110xv.
 
 ## Questions
 
-Is the band for the coupling in (C3) really the only condition on the coupling of an input that does not come from the Wilson action?
+1. Can (C3) be compiled for the group of YM-R110xv? This is the largest open point of the string tension on the small torus.
+
+The earlier question, whether the band is the only condition on the coupling in (C3), is answered by YM-R110sr: yes. `accounted` asks for a coupling in [1/2, 2] times the running one and a norm of at most 1; `earns` and `repeated_gain` for [5/8, 7/4] and a norm below 2^(-17). No positivity is asked for.

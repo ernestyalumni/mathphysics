@@ -1,0 +1,229 @@
+You are asked to referee a proof in constructive lattice gauge theory. Your task is to FIND ERRORS, not to summarize and not to praise. The results are conditional on Hypothesis (S) or (S'), which may be used without proof. It is not claimed that anything here is a statement about R^4.
+
+PART A. DEFINITIONS AND FACTS from another paper ("the text"). They were refereed separately. You may use them without proof; mention an error only if you see one.
+
+**The lattice theory.** Let $U$ be a configuration of SU(2) matrices on the links of a periodic lattice with sides $(L_1,L_2,\ell,\ell)$. Put $a_0(u)=\frac12\operatorname{tr}u$ and, with normalized Haar measure on each link,
+$$Z_\varepsilon=\int dU\,\exp\Big(\beta_W\sum_p\varepsilon_p\,a_0(U_p)\Big),\qquad \varepsilon_p=\pm1 .$$
+The signs are 't Hooft twists. In *class a*, $\varepsilon_p=-1$ on one stack of plaquettes of the plane $(3,4)$: one plaquette for every $(x_1,x_2)$. In *class b* there is in addition a stack of the plane $(1,2)$. The position of a stack does not matter, and two stacks of the same plane cancel (change the sign of the links between them).
+
+**Flux sectors.** Take direction 1 as time. Let $T$ be the transfer matrix on the slices $\mathbb Z_{L_2}\times\mathbb Z_\ell^2$ with the twist of class a, and let $C$ be the center symmetry of direction 2: it changes the sign of the links that leave $x_2=0$ in direction 2. $T=W^{1/2}KW^{1/2}$, where $W>0$ is the weight of the plaquettes inside a slice, with their signs, and $K$ comes from the plaquettes with a link in direction 1, which have no sign. The function $e^{\beta a_0}$ has positive character coefficients, so $T$ is nonnegative and trace class. $C$ commutes with $T$, because every plaquette contains none or two of these links. Inserting $C$ in the trace produces a stack of the plane $(1,2)$. So with $P_e=\frac12(1+(-1)^eC)$, $e=0,1$,
+$$Z_a=\operatorname{Tr}T^{L_1},\qquad Z_b=\operatorname{Tr}CT^{L_1},\qquad A_e:=\tfrac12\big(Z_a+(-1)^eZ_b\big)=\operatorname{Tr}(P_eT)^{L_1}. \tag{1}$$
+$P_e$ projects on the states with $e$ units of electric flux in direction 2. Let $\lambda_1^{(e)}\ge\lambda_2^{(e)}\ge\dots$ be the eigenvalues of $P_eT$.
+
+**Theorem 1.** *Assume Hypothesis (S) of Section 2 for the group $G$ of Section 4. Then there are constants $C_S,q$ and arbitrarily large numbers $b$ (the coupling at the scale of the small torus) with the following property. There is an integer $P$ with $100((\log b)^2+1)\le P\le C_S(\log b)^q$, and for every $N\ge0$ there are an integer $d_N\ge3^N$ and a coupling $\beta_N\ge b+13\log d_N$, such that for SU(2) at $\beta_W=\beta_N/36$ with small sides $\ell=Pd_N$, for both $e$ and for all $L_2\ge6\ell$,*
+$$\log\frac{\lambda_1^{(e)}}{\lambda_2^{(e)}}\ \ge\ \frac{1.3}{\ell}.$$
+*Moreover $\beta_W/\log d_N\to\frac{11}{3\pi^2}$ for $N\to\infty$.*
+
+Read $1/d_N$ as the lattice spacing. Then the small torus has the fixed side $P$, the coupling follows the law of asymptotic freedom to leading order, and the gap is at least $1.3/P$ for **every** cutoff, on circles $L_2$ of unbounded length. (The unit of length is that of the coarsest lattice of the construction, on which the coupling is always $b$. In units of the scale parameter of lattice perturbation theory (S) fixes the side only up to a factor $d_N^{o(1)}$.)
+
+
+## 2. The hypothesis
+
+Let $G\subset U(d)$ be a closed group and $G_0$ its identity component. Put
+$$\operatorname{price}(g)=1-\tfrac1d\operatorname{Re}\operatorname{tr}g,\qquad \operatorname{chord}(g)=d^{-1/2}\|g-1\|_{HS},\qquad \operatorname{chord}^2=2\operatorname{price}.$$
+Let $L_0,L_1,\dots\ge3$ be odd integers, $d_0=1$, $d_{m+1}=L_md_m$, and let $\Lambda_m$ be the periodic cube of side $Pd_m$. Level $N$ is the finest lattice, level 0 the coarsest.
+
+**One block step** maps a configuration $U$ on $\Lambda_{m+1}$ to a random one on $\Lambda_m$. Let $L=L_m$. The coarse site $x$ sits at the fine site $Lx$. Its *patch* is a box of fine sites $Lx+r$ around it, whose radius is at most $\frac1{100}$ of the side of $\Lambda_{m+1}$, so it does not wind around the torus. Fix constants $\operatorname{pen}>0$, $\epsilon_1$, $\epsilon_2$ and $\epsilon_3$.
+
+1. *Frames.* Every coarse site $x$ gets a function $h_x$ from its patch to $G$ with $h_x(0)=1$. Let $h^0$ be the transport from the center along standard routes. If $\operatorname{chord}(h^0(r)\,U_{r\to r'}\,h^0(r')^{-1})<\epsilon_1$ for all pairs and all standard routes, then $h_x$ is a minimizer of the *score*, the mean of $\operatorname{price}(h(r)U_{r\to r'}h(r')^{-1})$ over all ordered pairs $(r,r')$ and all routes. If not, $h_x(r)$ is the transport from the center to $r$ through a point $r_0$ of the patch, along routes with one order of the axes. The point and the order are random, with equal weights, among those pairs that satisfy a certain inequality with the constant $\epsilon_3$. The proofs below hold for every choice of them.
+2. *Prediction.* For the coarse bond from $x$ to $x+\mu$ and each $r$ let $Y(r)$ be $h_x(r)$, times the transport along the straight line of $L$ links from $Lx+r$, times $h_{x+\mu}(r)^{-1}$. The prediction $Q$ is a minimizer of $\sum_rw(r)\operatorname{price}(Y(r)Q^{-1})$ if the minimum is below $\epsilon_2$, and $Y(r)$ with a random $r$ of the law $w$ if not. The weights $w\ge0$ have sum 1.
+3. *Noise.* The coarse link is $vQ$. The $v$ are independent with density proportional to $\exp(-\beta_{m+1}\operatorname{pen}\operatorname{price}(v))$.
+
+The step is a probability kernel. It commutes with gauge transformations and with the symmetries of the cube.
+
+**Hypothesis (S)** for $G$. Let $\operatorname{pen}=3$. There are constants $\epsilon_1\le\frac15$, $\epsilon_2\le1$, $\epsilon_3>0$, $\lambda\in(0,1]$, $\lambda'\in(0,\frac\lambda{16})$, $\sigma>0$, $\theta\in(0,\frac14]$, $C_S$ and $q$, such that for arbitrarily large $b$ there are integers $L_m$ as above and an integer $P$, divisible by 4, with
+$$100\,((\log b)^2+1)\le P\le C_S(\log b)^q, \tag{2}$$
+and for **every** $N$ couplings $\beta_0=b,\beta_1,\dots,\beta_N$ and probability densities $\rho_m$, $0\le m\le N$, for configurations of $G$ on $\Lambda_m$ with respect to Haar measure, such that:
+
+- (S1) $\rho_N$ is proportional to $\exp(-\beta_N\sum_p\operatorname{price}(U_p))$.
+- (S2) $\rho_m$ is the image of $\rho_{m+1}$ under the block step.
+- (S3) $|\beta_{m+1}-\beta_m-s_G\log L_m|\le\frac1{16}\log L_m$, and $\beta_N/\log d_N\to s_G$ for $N\to\infty$. Here $s_G$ is the one-loop slope of $G$.
+- (S4) *Form of the last density.* Let $V=P^4$, $\mu=\exp((\log\log b)^2)$, $t_0=\mu b^{-1/2}$. Call a plaquette *large* if its chord exceeds $t_0$. Then $\rho_0=\text{const}\cdot e^{-I-E}g$, where:
+  - $I$ is the mean over the 384 symmetries of the lattice that fix the origin of
+$$b\sum_p\Big(\phi(\operatorname{chord}U_p)+\tfrac12\chi_p|J_p|^2\Big)+b\,(\text{cubic}+\text{quartic})+\text{loop}.$$
+    $\phi(s)=\lambda s^2/2$ for $s\le t_0$ and $\phi(s)=\lambda't_0s$ for $s>t_0$. $\chi_p\in\{0,1\}$, and $\chi_p=1$ if there is no large plaquette. $J_p=\sum_kc_k\operatorname{Ad}(U_{\gamma_k})F(U_{p_k})$ is a sum over paths $\gamma_k$ that start at the corner of $p$ and end at the corner of a plaquette $p_k$. $F(u)$ is the projection of $u$ to the Lie algebra. The $c_k$ and $\gamma_k$ depend only on the plane of $p$. The cubic, quartic and loop terms are sums over the sites of products of three, four and two factors $\operatorname{Ad}(U_\gamma)F(U_{p'})$ with invariant coefficients. A product counts only if its support does not touch a large plaquette.
+  - The sums of the absolute values of all coefficients, with weight $e^{\sigma\cdot\text{length}}$, are at most $C_S$ for $J$ and for the cubic and quartic terms, and at most $2\mu^\theta$ for the loop terms.
+  - The quadratic part of $I/b$ is at momentum zero the standard one: $\lambda\delta_{ij}+\sum_kc^{(k)}_ic^{(k)}_j=\delta_{ij}$, where $c^{(k)}_i$ is the sum of the coefficients in $J$ for plane $k$ that lead to plaquettes in plane $i$.
+  - $|E|\le b^{-11/10}V$. If there is no large plaquette, then $g=1$. If there is one, then $|g|\le e^{Vw}-1$ with $w=\exp(-\mu^{1/5})$; there $g$ may be negative.
+
+All constants are chosen **before** $b$. The $c_k$ may depend on $b$ and $N$, the bounds do not. In what follows $C$ denotes constants of this kind.
+
+
+## 3. The criterion
+
+**Lemma 2.** *Let $S\ne0$ be nonnegative and trace class, $Z(t)=\operatorname{Tr}S^t$, $p(t)=2\log Z(t)-\log Z(2t)$. Then $p(t)\ge0$, the two largest eigenvalues satisfy $(\lambda_2/\lambda_1)^t\le s(t):=\lambda_1^{-t}Z(t)-1\le e^{p(t)}-1$, and if $p(t)\le\frac19$, then $p(2t)\le.58\,p(t)^2$ and $s(t)\le.54\,p(t)$.*
+
+*Proof.* Let $x_1\ge x_2\ge\dots$ be the eigenvalues of $S^t/Z(t)$ and $p=p(t)$. Then $\sum x_i=1$ and $\sum x_i^2=e^{-p}$, so $x_1\ge e^{-p}$ and $x_2/x_1\le s(t)=(1-x_1)/x_1\le e^p-1$. Put $\delta=1-x_1\le1-e^{-p}$. Since $\sum_{i\ge2}x_i^2\le\delta^2$, we have $(1-\delta)^2+\delta^2\ge e^{-p}$. For $p\le\frac19$ this gives $\delta\le.502\,p$, and $s(t)=\delta/(1-\delta)\le.54\,p$. The normalized eigenvalues of $S^{2t}$ are $y_i=x_i^2e^p$. So $1-y_1\le\delta^2e^p\le.282\,p^2$ and $p(2t)=-\log\sum y_i^2\le-2\log y_1\le.58\,p^2$. $\square$
+
+**Proposition 3.** *Let $\kappa^{(e)}=2\log A_e(3\ell,6\ell)-\log A_e(6\ell,6\ell)$. If $\kappa^{(e)}\le\frac1{19}$, then $(\lambda^{(e)}_2/\lambda^{(e)}_1)^{3\ell}\le\frac{12}5\kappa^{(e)}$ on every circle $L_2\ge6\ell$.*
+
+*Proof.* Write $n=3\ell$ and $F(L_1,L_2)=\log A_e(L_1,L_2)$. Exchanging the directions 1 and 2 preserves both stacks. So $F$ is symmetric, and $A_e(L_1,L_2)$ is also the trace of the $L_2$-th power of a nonnegative operator (the same operator $P_eT$, on a slice of length $L_1$). Let $p_1(x,y)=2F(x,y)-F(2x,y)$ and $p_2(x,y)=2F(x,y)-F(x,2y)$. Lemma 2 applies to both. Put $\kappa=p_1(n,2n)$. By symmetry $p_2(2n,n)=\kappa$, so $p_2(2n,2n)\le.58\,\kappa^2$. Inserting the definitions gives $p_1(n,4n)=2p_1(n,2n)-2p_2(n,2n)+p_2(2n,2n)\le2\kappa+.58\kappa^2\le2.031\,\kappa<\frac19$. Lemma 2 once more: $p_1(2n,4n)\le.58\,(2.031\,\kappa)^2\le\frac{12}5\kappa^2$. The same argument with $2^in$ in place of $n$ gives $\kappa_{i+1}\le\frac{12}5\kappa_i^2$ for $\kappa_i:=p_1(2^in,2^{i+1}n)$. By induction $\kappa_i\le\frac5{12}Q^{2^i}\le\frac1{19}$ with $Q=\frac{12}5\kappa$.
+
+Now let $y\ge2n$ be any length, and choose $M=2^in$ with $2M\le y\le4M$. Let $\lambda(x)$ be the largest eigenvalue of $P_eT$ on a slice of length $x$, and $s(t;x)$ the number $s(t)$ of Lemma 2 for this operator. It decreases in $t$, and $s(2t;x)\le s(t;x)^2$. Reading the box with the time in direction 2 we have $A_e(x,y)=\lambda(x)^y(1+s(y;x))$. So for all $y$
+$$p_1(M,y)=\gamma\,y+2\log(1+s(y;M))-\log(1+s(y;2M)),\qquad\gamma=2\log\lambda(M)-\log\lambda(2M).$$
+Since $p_1\ge0$ for all $y$, $\gamma\ge0$. For $y=2M$ the equation reads $2M\gamma+2\log(1+s(2M;M))=\kappa_i+\log(1+s(2M;2M))$. For $2M\le y\le4M$ we have $\gamma y\le2\cdot2M\gamma$ and $s(y;M)\le s(2M;M)$. Hence $p_1(M,y)\le2\kappa_i+2s(2M;2M)\le2\kappa_i+2(.54\,\kappa_i)^2\le2.031\,\kappa_i<\frac19$. Here $s(2M;2M)\le s(M;2M)^2$, and Lemma 2 applies to $s(M;2M)$ because $p_1(M,2M)=\kappa_i$. Now with the time in direction 1 again, on the circle of length $y$, Lemma 2 gives $(\lambda_2/\lambda_1)^M\le.54\cdot2.031\,\kappa_i\le Q^{2^i}$. Take the root. $\square$
+
+
+## 4. One theory on one cube
+
+Let $\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, and on $\mathbb C^2\otimes\mathbb C^2$ let $q_1=\sigma_3\otimes1$, $q_2=\sigma_1\otimes1$, $q_3=1\otimes\sigma_3$, $q_4=1\otimes\sigma_1$. Their squares are 1, $q_1$ anticommutes with $q_2$ and $q_3$ with $q_4$; all other pairs commute. The group $G$ acts on $\mathbb C^{36}\otimes\mathbb C^2\otimes(\mathbb C^2\otimes\mathbb C^2)$, of dimension 288. The basis of $\mathbb C^{36}$ is labeled by *copies* $c=(c_1,c_2)\in\mathbb Z_6^2$. $G$ is generated by
+
+- $u=(u_c)\in SU(2)^{36}$, which acts on copy $c$ as $u_c\otimes1$;
+- $S$, which moves copy $(c_1,c_2)$ to $(c_1+1,c_2)$;
+- $T$, which moves copy $(c_1,c_2)$ to $(c_1,c_2+1)$, with the factor $q_2$ if $c_2=5$;
+- $q_1,q_3,q_4$, which act in the same way on every copy.
+
+So $S^6=1$ and $T^6=q_2$. The commutators of $S,T,q_1,q_3,q_4$ are signs in each copy. These signs lie in $SU(2)^{36}$. Hence $G_0=SU(2)^{36}$, and $\Gamma=G/G_0$ is abelian of order $6\cdot12\cdot2^3=576$. An element outside $G_0$ either moves all copies or acts in every copy as a product of at least one $q$. In both cases it has trace zero on the whole space $\mathbb C^{288}$. So
+$$\operatorname{price}(g)=\tfrac1{36}\sum_c(1-a_0(u_c))\ \text{ on }G_0,\qquad \operatorname{price}(g)=1,\ \operatorname{chord}(g)=\sqrt2\ \text{ outside }G_0. \tag{3}$$
+The Wilson action of $G$ at $\beta$ is that of 36 copies of SU(2) at $\beta_W=\beta/36$, and the slope is $s_G=36\cdot\frac{11}{3\pi^2}$.
+
+For a configuration of $G$ on the periodic cube of side $\ell$ let $\gamma$ be the field of components, with values in $\Gamma$. It is *flat* if every plaquette lies in $G_0$. Then it has holonomies $h\in\Gamma^4$. Let $Z(h)$ be the integral of $\exp(-\beta\sum\operatorname{price})$ over the configurations with flat $\gamma$ and holonomies $h$. Let $B=(3\ell,6\ell;\ell,\ell)$ and $D=(6\ell,6\ell;\ell,\ell)$.
+
+**Proposition 4.** *With one constant $c$, for $\beta_W=\beta/36$,*
+$$Z(S,T,q_3,q_4)=c\,Z_a(D),\qquad Z(S^2,T,q_3,q_4)=c\,Z_a(B)^2,\qquad Z(S^2q_1,T,q_3,q_4)=c\,Z_b(B)^2 .$$
+
+*Proof.* $\Gamma$ is abelian, so the flat fields with holonomies $h$ are one orbit of the gauge transformations with values in $\Gamma$. The number of elements and the Haar weight of each do not depend on $h$. In the standard representative $\gamma=1$, except on the links in direction $\mu$ that close the period, where $\gamma=h_\mu$. There $g=u$ or $g=uh_\mu$ with $u\in G_0$. The $h_\mu$ act on the copies by translations of $\mathbb Z_6^2$. Glue the 36 copies of the cube along these translations. The $u$ then form one SU(2) field on a covering torus. For $(S,T,q_3,q_4)$ the cover is connected with sides $(6\ell,6\ell,\ell,\ell)$. For the other two it consists of two tori ($c_1$ even or odd) with sides $(3\ell,6\ell,\ell,\ell)$. The $q$ commute with all $u$. So a plaquette of the cover is the product of its four $u$, times a sign. The class of the signs in a plane is the commutator of the holonomies along the sides of the cover. In the plane $(3,4)$ this is the commutator of $q_3$ and $q_4$: $-1$. In the plane $(1,2)$ it is that of $S^6=1$ and $T^6=q_2$ in the first two cases: $+1$. In the third case it is that of $(S^2q_1)^3=q_1$ and $q_2$: $-1$. (There are three stacks on this cover, which count as one.) In the other planes it is $+1$. By (3) the weight is the Wilson weight on the cover. The constants from $a_0$ against $1-a_0$ agree, because all covers have the same volume. $\square$
+
+**Lemma 5.** *Let $k=2\log Z_a(B)-\log Z_a(D)-\log2$, $r=Z_b(B)/Z_a(B)>0$, $\tau=(-1)^e$. If $2e^{-k}>(1+r)^2$, then*
+$$\kappa^{(e)}\le\log\frac{(1+\tau r)^2}{2e^{-k}-(1-\tau r)^2}.$$
+
+*Proof.* $\operatorname{Tr}X^2\le(\operatorname{Tr}X)^2$ for $X\ge0$, so by (1) $A_{1-e}(D)\le A_{1-e}(B)^2=\frac14Z_a(B)^2(1-\tau r)^2$. Also $Z_a(D)=\frac12Z_a(B)^2e^{-k}$. So $A_e(D)=Z_a(D)-A_{1-e}(D)\ge\frac14Z_a(B)^2\big(2e^{-k}-(1-\tau r)^2\big)$, while $A_e(B)^2=\frac14Z_a(B)^2(1+\tau r)^2$. $\square$
+
+So we need $k$ and $r$ at the cutoff $N$. By Proposition 4 they are ratios of probabilities of sectors of one theory:
+$$\frac{P_N(h_B)}{P_N(h_D)}=2e^{k},\qquad\frac{P_N(h_b)}{P_N(h_B)}=r^2, \tag{4}$$
+where $h_D,h_B,h_b$ are the three holonomies of Proposition 4, $P_m(h)$ is the probability under $\rho_m$ that $\gamma$ is flat with holonomies $h$, and $\ell=Pd_N$.
+
+
+## 5. The sectors keep their weights
+
+**Proposition 8.** *For $b\ge C$, all $N$ and all $h$: $\ |P_0(h)-P_N(h)|\le C P^4b^{216}e^{-b}$.*
+
+*Proof.* If $\gamma$ is flat at level $N$ and no noise lies outside $G_0$, then by Lemma 7 $\gamma$ is flat at all levels with the same holonomies. So it is enough to bound the probability of the two bad events. By (S3) $\beta_m\ge b+s\log d_m$ with $s=s_G-\frac1{16}>13$. Lemma 6 bounds the first by $CP^4d_N^4\beta_N^{216}e^{-\beta_N}$. The function $x^{216}e^{-x}$ decreases for $x\ge216$. So this is at most $CP^4b^{216}e^{-b}$ times $d_N^{4-s}(1+\frac sb\log d_N)^{216}$, which is at most 1 for $b\ge C$. For the second, one noise lies outside $G_0$ with probability at most $C(\beta\operatorname{pen})^{54}e^{-\beta\operatorname{pen}}$ with $\beta=\beta_{m+1}$, by (3) and the volume of a ball of radius $(\beta\operatorname{pen})^{-1/2}$. There are $4P^4d_m^4$ links. Since $\operatorname{pen}=3$ and $d_{m+1}\ge3d_m$, the sum over all levels is at most $CP^4b^{54}e^{-3b}$. $\square$
+
+
+## 6. The last lattice (level 0)
+
+**Proposition 10.** *Let $Z_0(h)$ be the integral of $e^{-I-E}g$ over the configurations on $\Lambda_0$ with flat $\gamma$ and holonomies $h$, and $Z_{\rm tot}$ the full integral. For $b\to\infty$, uniformly in $N$: (a) $Z_0(h_B)/Z_0(h_D)=(1+o(1))\,\mathcal G_B^2/\mathcal G_D$; (b) $Z_0(h_b)/Z_0(h_B)\to0$; (c) $Z_0(h)/Z_{\rm tot}\ge\exp(-CP^4\log b)$ for $h=h_B,h_D$.*
+
+*Here, for the torus $X=B$ or $D$ with $P$ in place of $\ell$, and with $\beta=\frac b{72}$,*
+$$\mathcal G_X=2\,c_0^{3|X|}\,\frac{T_X}{O_X},\qquad T_X=\int_{\mathbb R^{12|X|}}e^{-\beta(H(w)+|D^*w|^2)}dw,\qquad O_X=\int_{\mathbb R^{3|X|}}e^{-\beta|D^*D\xi|^2}d\xi .$$
+*$H$ is the quadratic part of $2S_a$ at a flat field, with a matrix $M(p)$ in the plane indices inserted at momentum $p$: $M=\lambda+$ the mean over the lattice symmetries of $R(p)^*R(p)$, where $R(p)$ is the Fourier transform of the coefficients $c_k$ of $J$.*
+
+*Proof.* (i) *Bounds everywhere.* Let $\Sigma$ be the sum of $\operatorname{chord}(U_p)^2$ over the plaquettes that are not large. $|F(u)|\le\operatorname{chord}(u)$. So by the budgets the cubic and quartic terms are at most $Cbt_0\Sigma$ and the loop terms at most $C\mu^\theta\Sigma$. For large $b$ both are small against $b\lambda\Sigma/2$. Hence $I\ge0$, and $I\ge\lambda'\mu^2$ if there is a large plaquette. With $|E|\le1$ and $Vw\le1$ the configurations with a large plaquette contribute at most $8e^{-\lambda'\mu^2}$ to any of the integrals, and $Z_{\rm tot}\le8$.
+
+(ii) *No large plaquette.* Then all chords are below $\sqrt2$, so $\gamma$ is flat by (3). As in Proposition 4 the integral over a sector is a constant $c'$, the same for all $h$, times an integral over an SU(2) field on the cover. The transports in $J$ and in the other terms lie in $G$. The factors outside $G_0$ only permute the copies, because the $q$ commute with all $u$. So on the cover every term is the same expression in the SU(2) field, also for paths that wind around the cube. By (3) $\sum_p\operatorname{chord}^2=S_z/18$, with $S_z$ the action on the whole cover. So $S_z\le108\,Vt_0^2$.
+
+
+[The rest of the proof of Proposition 10 is a Laplace expansion around the flat fields.]
+
+## 7.
+
+**Lemma 11.** *$k_M(\ell)\to\kappa_\infty=.0033\ldots$ for $\ell\to\infty$, uniformly in all $M$ with these bounds, where*
+$$\kappa_\infty=\sum_x2\log\frac{1+e^{-3|x|}}{1-e^{-3|x|}},\qquad x=\pi\big(\tfrac{m_2}3,m_3,m_4\big),\ m\in\mathbb Z^3,\ (m_3,m_4)\ \text{not both even}.$$
+
+
+
+PART B. THE TEXT TO BE REFEREED: "The small torus keeps its size: a two-sided bound for the center vortex, uniform in the cutoff"
+
+# YM-R110xq. The small torus keeps its size: a two-sided bound for the center vortex, uniform in the cutoff
+
+
+## Result
+
+Let B = (3ℓ, 6ℓ; ℓ, ℓ), and let Z_a, Z_b be the partition functions with the twist of the small torus, without and with a center vortex through the plane (1,2). Put β₀ = b/36, the Wilson coupling on the coarsest lattice.
+
+**Proposition.** Assume (S′) (Section 1). For every ε > 0 and all large b of the sequence, for the tori ℓ = P d_N and the couplings β_N of the small-torus theorem and for **every** cutoff N,
+
+    exp(−(s + ε) β₀)  ≤  Z_b(B)/Z_a(B)  ≤  exp(−λ′μ²/3),      s = 12.45,  μ = exp((log log b)²).        (1)
+
+If the box carries a self-dual field of charge 1/2, then s = π² = 9.87, the value of semiclassics.
+
+*What it adds to the small-torus theorem.* The theorem fixes the couplings by β_W/log d_N → 11/(3π²). In units of the lattice scale parameter this fixes the side of the torus only up to a factor d_N^{o(1)}. So a reader can ask whether the torus shrinks to zero when the cutoff is removed, and whether the gap 1.3/ℓ is then only the gap of a free theory. By (1) this does not happen: a gauge invariant quantity of the lattice theory at the scale ℓ stays between two positive numbers for every N. For b′ with λ′μ(b′)²/3 > (s + ε)b/36 the two ranges are disjoint. So the theories that belong to b and b′ stay different when N → ∞.
+
+*Flux.* Let A₀, A₁ be the partition functions with zero and one unit of electric flux in direction 2. Then log(A₀/A₁) = 2 artanh(Z_b/Z_a) ≥ 2 exp(−(s + ε)β₀). On this box electric flux costs a strictly positive free energy for every cutoff. This is not visible at any order of perturbation theory. It is **not** a string tension (Section 4).
+
+## 1. The hypothesis
+
+(S′) is (S) with two additions.
+
+- (a) The density has the form (S4) at **every** level m ≤ N with d_m ≤ b, not only at m = 0. There b in front of the action is β_m, and b in μ, t₀ and in the bounds is b_m = b + s_G log d_m. V is V_m = P⁴d_m⁴. The constants are the same.
+- (b) L_m = L for all these levels, with L fixed before b.
+
+*Origin.* In the source the form of the density is a clause for every level m ≤ N (`Selected.represents`, `YM/RG/History.lean:227`). The constants belong to the stage J(m) (`Calendar.params`). The stage stays the first one as long as log d_m is below a number `scaleEntry` that may be chosen after b (`Delays`, `YM/Price/Intent.lean:117`; `Paid.paysHigher`; the bound is part of `Wait.engine_short`). With `scaleEntry` at least 2 log b both additions hold. The formal existence statement `short_history` already exports `Selected`, with the form of the density at every level. It does not export how long the first stage lasts. That should need a few lines; nobody has tried. (The stronger hypothesis (S⁺) of YM-R110u is a different one: it concerns the insertions of the source.)
+
+## 2. A field with both twists and action below 12.45
+
+Put ℓ = 1 and z = y₃ + i y₄. Let ℘ be the Weierstrass function with periods 2 and 2i, e₁ = ℘(1), f = ℘(z)/e₁, and let n(y) ∈ S² be the stereographic image of f. The shifts z → z + 1 and z → z + i act on f by (f+1)/(f−1) and −(f−1)/(f+1), that is on n as rotations by π about two orthogonal axes. Thus n obeys the twisted boundary conditions of the small torus. Put
+
+    Ω(x₂, y) = exp(iθ(x₂) n(y)·σ),      θ from 0 at x₂ = 0 to π at x₂ ≥ w.
+
+Ω is a gauge transformation with Ω = 1 at one end and Ω = −1 at the other. Let the field be s(x₁) times the pure gauge field of Ω, with s from 0 to 1 on [0, v]. After x₁ = v it is a pure gauge field, and transforming it to zero puts Ω⁻¹ on the links that cross x₁ = v. Going once around direction 2, Ω changes its sign. This is the twist of the plane (1,2).
+
+For linear profiles, with D = ∫|∇n|² = 4π and Q = ∫|∂₃n × ∂₄n|² = 51.25 over the cell, the action Σ(1 − εa₀) tends for lattice spacing to zero to
+
+    S(v, w) = ½[ (π²/w + wD/2)/v + (2v/15)( π²D/(2w) + (3w/8)Q ) ],
+
+with minimum 12.24 at v = 1.31, w = 1.50. The lattice field was built with v = w = 1.25 on (3n, 6n; n, n): S = 12.015, 12.336, 12.392, 12.411 for n = 4, 8, 12, 16, against 12.436 from the formula. The largest plaquette has 1 − εa₀ ≤ 24/n⁴ in these four cases (`ledger/evidence/YM-R110xp/vortex_background.rs`, `.txt`).
+
+## 3. Proof
+
+*Which level.* The field of Section 2 on a lattice with short side n has chords of order 1/n². On the coarsest lattice n = P is a power of log b, and these chords are much larger than the threshold t₀. So the vortex is a large field there, and (S4) gives no lower bound for the density. We read the weight of the sector at a finer level instead, where the vortex is a small field.
+
+Let C₁ be a constant with chords ≤ ½√C₁/n². The window
+
+    C₁ b/μ² ≤ V_m ≤ b/(log b)²                                                                          (2)
+
+has the ratio μ²/(C₁(log b)²) of its ends. This grows faster than every power of log b, while V_{m+1}/V_m = L⁴ is fixed. V₀ = P⁴ is below the window. So for large b there is a level m* with V_{m*} in (2), and d_{m*} ≤ b. Its coupling is β_{m*} = b + O(log b).
+
+*Case N ≥ m\*.* Write m = m*, n = P d_m, V = V_m.
+
+(i) By Proposition 4 of the text the sector h_b is Z_b(B)², two copies of B. Take the field of Section 2 on both. By (2) its chords are at most t_m/2, where t_m = μ_m b_m^{−1/2}. If every link is moved by at most b^{−1/2}, the chords stay below t_m, since μ → ∞. So in this tube there is no large plaquette, g = 1, and |E| ≤ V b^{−11/10} → 0.
+
+(ii) *Action.* The field is piecewise smooth on the scale n, with |F| ≤ C/n² and covariant derivatives at most C/n³ away from finitely many hyperplanes. By the exponential weights J_p = Σ_j c_j F_j + O(n^{−3}), except near these hyperplanes, where the error is O(n^{−2}) on a fraction O(1/n) of the sites. With the normalization λδ_ij + Σ_k c_i c_j = δ_ij the quadratic part of I is β_m Σ_p ½ chord² (1 + O(1/n)) = (b/36)·2S·(1 + o(1)). The cubic and quartic terms are O(b n^{−2}), the loop terms O(μ^θ). In the tube the action changes by at most C(b^{1/2}V^{1/2} + V) = o(b). So I ≤ (2S/36 + o(1)) b in the tube.
+
+(iii) *Volume of the tube.* It is at least exp(−CV log b) ≥ exp(−Cb/log b), including the factor for the component field.
+
+(iv) *Normalization.* Part (i) of the proof of Proposition 10 holds at level m, because V·exp(−μ_m^{1/5}) ≤ 1: I ≥ 0, |E| ≤ 1, and |g| ≤ e − 1 for fields with a large plaquette. So the full integral is at most 8, and P_m(h_b) ≥ exp(−(2S/36 + o(1)) b), where 2S/36 ≤ .6917.
+
+(v) *All finer lattices.* The proof of Proposition 8 gives |P_m(h) − P_N(h)| ≤ CP⁴b²¹⁶e^{−b} for every m ≤ N. This is negligible, because .6917 < 1. By (4) of the text (Z_b/Z_a)² = P_N(h_b)/P_N(h_B) ≥ P_N(h_b). Take the root.
+
+*Case N < m\*.* Then V_N ≤ b/(log b)², and the Wilson action on the lattice N itself can be used. There is no threshold. The action is nonnegative, so the full integral is at most 1. (ii) and (iii) hold with β_N in place of β_m, and N ≥ 0 gives n ≥ P → ∞. This is the lower bound in (1).
+
+*Upper bound.* By Proposition 10, P₀(h_b)/P₀(h_B) ≤ 8 exp(−λ′μ² + CP⁴ log b) ≤ exp(−¾λ′μ²). By Proposition 8 the same holds at level N, with 2/3 in place of ¾. Take the root. ∎
+
+*Remark on (v).* The bound e^{−b} of the paper is needed. The formal version of Proposition 8 has e^{−b/2}, which is enough for the small-torus theorem and not enough here; e^{−.7 b} would do.
+
+## 4. Why this is not a string tension, and what is missing
+
+Let λ₀ > λ₁ be the largest eigenvalues of the transfer matrix in the two flux sectors on the circle 6ℓ. A string tension needs a lower bound for log(λ₀/λ₁) that is uniform in the cutoff and grows with the length of the circle. On a box of time extent x, with r = Z_b/Z_a,
+
+    x log(λ₀/λ₁) ≥ 2r − exp(−4 x/(3ℓ)),                                                                  (3)
+
+because the excited states add at most exp(−4x/(3ℓ)) (proof of Proposition 3). On the box B the error is e^{−4}, and r may be as small as e^{−sβ₀}. If log(λ₀/λ₁) were zero, r > 0 could still come from the excited states alone. A finite number of boxes of fixed shape cannot exclude this.
+
+By (3) boxes with x/ℓ ≥ 10β₀ would be enough, if the lower bound (1) also holds for them. Its proof has then to be localized near the vortex, because the volume of the box is no longer small against b. This looks possible, since outside the vortex the field is flat. The real obstacle is (S). In the present method the number of copies is the area of the box in units of ℓ², and it is fixed **before** b. One of the following would remove it:
+
+- **(L)** hypothesis (S′) for a fixed number of copies on tori with one or two long sides (k₁P, k₂P, P, P), with constants that do not depend on k₁, k₂ ≤ b. The estimates of the source are local, so this is plausible. But its lattice type has one side for all four directions (`YM/Lattice/Site.lean:18-19`).
+- **(K)** the constants of the source with an explicit dependence on the number K of copies, good enough for K of order √b.
+
+The goal would be a theorem on confinement: an energy of electric flux of order exp(−(s + ε)β₀)/(β₀ℓ), and then an area law, on ℤ² × (small twisted torus), uniformly in the cutoff. This would be a dynamical effect, which the gap of the small-torus theorem is not. It would still not be a statement about ℝ⁴.
+
+
+PART C. QUESTIONS ON PART B
+1. Section 2: is n(y) with f = wp(z)/wp(1) equivariant as claimed under the two shifts? Do the shifts act as rotations by pi about two orthogonal axes, and does this give exactly the twist -1 in the plane (3,4)? Does the change of sign of Omega give the twist -1 in the plane (1,2), and no further twist in the other planes?
+2. Section 2: derive S(v,w) for linear profiles, with D = 4 pi and Q as given. Is the action normalized as the sum over plaquettes of (1 - eps a_0), and is the minimum about 12.24?
+3. Section 3: is there a level m* in the window (2), and is it below the first change of the constants?
+4. Step (i): are there no large plaquettes in the tube, and is |E| small?
+5. Step (ii): is the quadratic part of I on this field (b/36) * 2S * (1 + o(1))? Check the factor 2S/36 against K = 36 copies and two copies of the box B, and the size of the fluctuation terms C(b^{1/2} V^{1/2} + V).
+6. Step (iii) and (iv): volume of the tube and the upper bound 8 for the full integral at level m.
+7. Step (v): Proposition 8 between the levels m and N, and the use of (4) of the text.
+8. The case N < m*.
+9. The upper bound in (1).
+10. Section 4: inequality (3), and the claim that a finite number of boxes of fixed shape cannot give a string tension.
+11. Is anything in the section "Result" claimed that the proof does not give (for example that the ranges for b and b' are disjoint, and what follows from it)?
+
+RULES FOR YOUR ANSWER
+- Go through the questions in order. For each write CORRECT, WRONG or UNCLEAR first, then your own derivation or the exact place of the gap in at most ten lines.
+- Redo every estimate yourself; do not trust the text. If you withdraw an objection while writing, delete it and give the final verdict only.
+- An objection counts only if you say which sentence is false or does not follow, and what would repair it.
+- At the end name the single most doubtful step and the test that would most likely break it.
