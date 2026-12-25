@@ -37,7 +37,7 @@ From above the same covariance is at most $e^{-(\pi-\eta)ju}$ (YM-R110yi; with t
 
 ## Why a renormalized function is needed
 
-The obvious candidates fail. A Wilson loop of a fixed size in units of $\ell$ that is made of links goes to zero when $\beta_N\to\infty$ (at least like $e^{-(R+T-2)/(2\beta_N)}$ with $R,T$ in lattice units). The action density, averaged over a region of a fixed size, has a variance that is dominated by the shortest distances (known from perturbation theory, not proved here). A function that sees only the long waves has to be built. The source has one: the conditional expectation, given the finest field, of a function of the block field of level 0. The block field of level 0 lives on a lattice with $P$ sites on the side $\ell$ for every $N$.
+The obvious candidates fail. A Wilson loop of a fixed size in units of $\ell$ that is made of links goes to zero with the spacing: $|\langle W\rangle|\le e^{-(R+T-2)/(2\beta_N)}$ with $R,T$ in lattice units (`claude-pi-20261216`, on paper, quoted in the joint note). The action density, averaged over a region of a fixed size, has a variance that is dominated by the shortest distances (known from perturbation theory, not proved here). A function that sees only the long waves has to be built. The source has one: the conditional expectation, given the finest field, of a function of the block field of level 0. The block field of level 0 lives on a lattice with $P$ sites on the side $\ell$ for every $N$.
 
 ## What is used
 
