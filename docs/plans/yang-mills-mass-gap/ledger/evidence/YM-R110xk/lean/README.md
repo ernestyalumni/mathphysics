@@ -21,6 +21,16 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Nothing here is about `ℝ⁴`. The gap is the one of the small-torus theorem; it comes from the twist of the small torus.
 
+**The functions.** In all statements the functions depend only on the links of `window`: the links with both ends in the given time slices,
+*without* the links of the direction 1 that leave the layer `x₁ = -1`, and the expectations are those of `state`, the sum of the two classes of
+twist. Without this restriction the statement is false: a function that is odd under the center symmetry of the direction 1 has a correlation
+that decays only with the energy of one unit of electric flux.
+
+**Correction of comments.** December 25, 2026, 13:33 UTC: the header of `ClusterPage.lean` and the comment of `Theorem2` now say this in words (it
+was in the definition `window` and in the paragraph "Why the two classes are added" before). No Lean code was changed: after removing all
+comments the old and the new version are the same text (checked by a script). SHA-256 of the version that was compiled:
+`fbbe13e53743106cd1ed03dcb95bdc0581a5f251d1a26f05e960ec4a63d79b46`; of the corrected version: `b8f8acb04531956bce42665f7dc8144a54d117393babb81b14474ddc5fbe5f83`. The corrected file was not compiled by the author.
+
 ## The files
 
 | File | Lines | Imports | Content |

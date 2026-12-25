@@ -11,10 +11,12 @@ This page continues `OnePage.lean` and uses its definitions (`SU2`, `haar`, `Box
 * `StripField y l`, `unroll`, `shift`: a field on the box is read as a field on the strip `ℤ × ZMod y × ZMod l × ZMod l` that
   is periodic in the time, so that one function `F` of a field on the strip is a function on every box, and can be moved in
   the time;
-* `window y l w`: the links on which the functions may depend;
+* `window y l w`: the links on which the functions may depend: the links with both ends in the time slices `0, …, w`, **without** the
+  links of the direction 1 that leave the layer `x₁ = -1`;
 * `Decays l β y ρ w`, and `Clusters l β y ρ` for all `w`: the limits `x → ∞` of the expectations exist, they do not change if
   a function is moved in the time, and the correlation of a function in the time slices `0, …, w` with a function in the
-  slices `t, …, t + w` is at most `ρ ^ (t - w)` times the product of their bounds;
+  slices `t, …, t + w` is at most `ρ ^ (t - w)` times the product of their bounds.  Both functions depend only on the links of
+  `window`, and the expectations are those of `state`;
 * `GapClusters`: the gap of `OnePage.Theorem1` in the sector `ε = 1` gives `Clusters`.  This is a statement about the transfer
   matrix on one lattice; it has nothing to do with the cutoff.
 * `Theorem2`: `OnePage.Theorem1` with the additional conclusion `Clusters`, for the same lattices;  `Theorem2slice`: the
@@ -28,6 +30,12 @@ With the class `false` alone the expectations at a finite `x` contain the odd st
 difference of the largest eigenvalues of the two sectors, for which there is no bound from below here (it would be a string
 tension).  (In the limit `x → ∞` the class `false` alone has the same limits, because the kernel of the transfer matrix is
 strictly positive, so that its largest eigenvalue belongs to an even state.  This is not used and not proved here.)
+
+**The restriction on the links is needed.**  Let `F = G` be a function of one time slice that is odd under the center symmetry
+of the direction 1, for example the sign of the lowest state of the sector `ε = -1`.  Its expectations vanish, and its
+correlation decays only like `exp (-E t)`, where `E` is the energy of one unit of electric flux on the circle `y`.  This energy
+can be far below `1.3 / l`.  Such a function depends on the links that `window` leaves out.  (An example of the PI of this
+program; it is not proved here.)
 
 **What the statement does not say.**  It is the gap of `Theorem1` in another form, and has the same limits: the sides `l` of
 the small torus stay small, and the gap is not dynamical.  It is a statement about the direction 0 for every circle `y ≥ 6 l`;
@@ -105,7 +113,8 @@ def GapClusters : Prop :=
 
 /-- **The small-torus theorem with the decay of correlations.**  The statement of `Theorem1`, and in addition: on every one
 of its lattices and every circle `y ≥ 6 l` the correlations decay in the time with the rate `exp (-1.3 / l)` for a step, with
-the constant 1. -/
+the constant 1.  This is for the expectations of `state` (the sum of the two classes of twist) and for the functions that depend
+only on the links of `window`: not on the links of the direction 1 that leave the layer `x₁ = -1`. -/
 def Theorem2 : Prop :=
   ∃ (C : ℝ) (q : ℕ), ∀ β₀ : ℝ, ∃ (b : ℝ) (P : ℕ) (d : ℕ → ℕ) (β : ℕ → ℝ),
     β₀ ≤ b ∧ 100 * (Real.log b ^ 2 + 1) ≤ (P : ℝ) ∧ (P : ℝ) ≤ C * Real.log b ^ q ∧
