@@ -17,12 +17,14 @@ The other files that are needed, in the versions of these commits: `PairGroup` a
 
 ```lean
 def TensionBox (l : ℕ) (β σ : ℝ) : Prop :=
-  ∀ (y : ℕ) (ι₀ ι₁ : Type) (a₀ : ι₀ → ℝ) (t₀ : ι₀) (a₁ : ι₁ → ℝ) (t₁ : ι₁), 6 * l ≤ y →
-    Reads (Abox l 1 β) y a₀ t₀ → Reads (Abox l (-1) β) y a₁ t₁ →
-      |Real.log (a₀ t₀ / a₁ t₁) - σ * y| ≤ 11 / 8 * Real.exp (-((y : ℝ) / l)) / y
+  ∀ y : ℕ, 6 * l ≤ y →
+    (∀ ε : ℝ, (ε = 1 ∨ ε = -1) → ∃ (ι : Type) (a : ι → ℝ) (t : ι), Reads (Abox l ε β) y a t) ∧
+      ∀ (ι₀ ι₁ : Type) (a₀ : ι₀ → ℝ) (t₀ : ι₀) (a₁ : ι₁ → ℝ) (t₁ : ι₁),
+        Reads (Abox l 1 β) y a₀ t₀ → Reads (Abox l (-1) β) y a₁ t₁ →
+          |Real.log (a₀ t₀ / a₁ t₁) - σ * y| ≤ 11 / 8 * Real.exp (-((y : ℝ) / l)) / y
 
 def TheoremTension : Prop :=
-  Lattices fun l β => OneBox l β ∧ ∃ σ : ℝ, 0 ≤ σ ∧ σ ≤ 1 / (2000 * (l : ℝ) ^ 2) ∧ TensionBox l β σ
+  Lattices fun l β => OneBox l β ∧ ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / (2000 * (l : ℝ) ^ 2) ∧ TensionBox l β σ
 
 def TheoremStringTension : Prop := ...   -- the same with  s / l ^ 2 ≤ σ  for all depths N ≥ m, with one number s > 0
 ```
@@ -31,6 +33,8 @@ What is proved:
 
 ```lean
 theorem theorem_tension : TheoremTension                                                     -- BridgeNumber.lean, no hypothesis
+
+theorem tensionBox_unique (hl : 1 ≤ l) (h : TensionBox l β σ) (h' : TensionBox l β σ') : σ = σ'  -- TensionCheck.lean
 
 theorem string_tension (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) {C' : ℝ} (hC0 : 0 ≤ C')         -- BridgeFinal.lean
     (hC1 : 4 * C' < m₀ * m₁) (HW : HypothesisWindow m₀ m₁ C') : TheoremStringTension
@@ -43,7 +47,8 @@ theorem string_tension (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) {C' : �
 
 | File | Lines | Imports | Content |
 |---|---|---|---|
-| `TensionPage.lean` | 56 | `CirclesPage` | the statements |
+| `TensionPage.lean` | 63 | `CirclesPage` | the statements |
+| `TensionCheck.lean` | 61 | `TensionPage` | `tensionBox_unique`, `tensionBox_lim`: the definition determines `σ`; from the page alone |
 | `DetMean.lean` | 448 | `DetTension` | `detector_mean`: one detector on the circle, without a marked copy |
 | `BridgeLocal.lean` | 255 | `SectorFlow` and the source | conditional expectations of functions of a coarser level; `sector_bk` |
 | `BridgeGeom.lean` | 215 | `BridgeLocal` | the four windows; `bk_four`: the expectation of the product is the product |
@@ -59,17 +64,19 @@ theorem string_tension (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) {C' : �
 | `BridgeRare.lean` | 447 | `PairCoarse`, `RareNumbers` and the source | **`rare_rest`**: fields with a large plaquette are rare at a level of the first stage |
 | `BridgeTension.lean` | 305 | `BridgeErr`, `BridgeMain`, `BridgeProb` | `tension_of_window`: the energy of the flux on one circle and its doublings |
 | `BridgeArea.lean` | 264 | `BridgeErr` | `tension_ex`, `area_of_one`, `tension_upper`: from one circle to all longer ones, and the number `σ` |
-| `BridgeFinal.lean` | 280 | `BridgeTension`, `BridgeArea`, `BridgeRare`, `CirclesMain`, `TensionPage` | `HypothesisWindow`; **`string_tension`** |
-| `BridgeNumber.lean` | 91 | `BridgeFinal`, `PairJoin` | **`theorem_tension`** |
+| `BridgeFinal.lean` | 288 | `BridgeTension`, `BridgeArea`, `BridgeRare`, `CirclesMain`, `TensionPage` | `HypothesisWindow`; **`string_tension`** |
+| `BridgeNumber.lean` | 117 | `BridgeFinal`, `PairJoin` | `flux_low`: a detector without error on one lattice; `tension_pos`; **`theorem_tension`** |
 | `LevelChoice.lean` | 280 | `RareNumbers`, `PairCoarse` | `level_choice`: the level `m` for which `HypothesisWindow` is meant |
 
 Compile order: `DetMean BridgeLocal BridgeGeom BridgeFields BridgeSigns BridgeMain BridgeErr AltAny SymAny GridAny BridgeProb RareNumbers
-BridgeRare BridgeTension TensionPage BridgeArea BridgeFinal BridgeNumber LevelChoice`.
+BridgeRare BridgeTension TensionPage TensionCheck BridgeArea BridgeFinal BridgeNumber LevelChoice`.
 
 ## What is not proved here
 
-- `HypothesisWindow`, and so the lower bound `s / l ^ 2 ≤ σ`. `theorem_tension` allows `σ = 0`.
-- Any numerical value of `s`, or of the least coupling for which the sequences exist.
+- `HypothesisWindow`, and so the lower bound `s / l ^ 2 ≤ σ` for all cutoffs. The lower bound for `σ` in `theorem_tension` is of the order
+  `exp (-2 β l ^ 2)`, with `l` in lattice units, and goes to zero very fast with the cutoff.
+- Any numerical value of `s`, or of the least coupling for which the sequences exist. `s` depends on the sequence; it is not claimed that it
+  stays above a positive number when the coupling of the coarsest lattice goes to infinity.
 - That the string tension in units of `l` converges when the cutoff goes to infinity.
 - Nothing is about `ℝ⁴`. The two short directions stay a torus of side `l` with a twist, and in this geometry the energy of electric flux grows
   linearly also for the gauge group U(1).

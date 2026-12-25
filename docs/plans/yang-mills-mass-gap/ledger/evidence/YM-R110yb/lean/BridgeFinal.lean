@@ -163,13 +163,21 @@ theorem tension_box {l i : ℕ} {β e : ℝ} (hl : 1 ≤ l) (hi : 1 ≤ i) (h0 :
   have k1 := hk (-1) (Or.inr rfl)
   obtain ⟨σ, hσ, H⟩ := tension_ex h0 h1 hl k0 k1
   refine ⟨σ, ge_of_tendsto hσ ((eventually_ge_atTop (2^i * (3*l))).mono fun y hy => ?_),
-    tension_upper h0 h1 hl (H (6*l) le_rfl) (flux_upper h0 h1 hl k1 hn), fun y ι₀ ι₁ a₀ t₀ a₁ t₁ hy r0 r1 => ?_⟩
+    tension_upper h0 h1 hl (H (6*l) le_rfl) (flux_upper h0 h1 hl k1 hn),
+    fun y hy => ⟨fun ε hε => ?_, fun ι₀ ι₁ a₀ t₀ a₁ t₁ r0 r1 => ?_⟩⟩
   · have hy0 : (0:ℝ) < y := by
       have h2 : 1 ≤ 2^i * (3*l) := Nat.mul_pos (Nat.two_pow_pos i) (by omega)
       exact_mod_cast (show 0 < y by omega)
     rw [le_div_iff₀ hy0]
     refine le_trans (le_of_eq ?_) (area_of_one h0 h1 hl k0 k1 hi he h hy)
     ring
+  · -- the spectrum exists in both sectors
+    have hy2 : 2 ≤ y := by omega
+    rcases hε with rfl | rfl
+    · obtain ⟨ι, a, t, h2⟩ := h0.spec y hy2
+      exact ⟨ι, a, t, (OnePage.reads_iff _ _ _ _).2 h2⟩
+    · obtain ⟨ι, a, t, h2⟩ := h1.spec y hy2
+      exact ⟨ι, a, t, (OnePage.reads_iff _ _ _ _).2 h2⟩
   · have hy2 : 2 ≤ y := by omega
     have r0' : Reads (Abox l 1 β) y a₀ t₀ := (OnePage.reads_iff _ _ _ _).1 r0
     have r1' : Reads (Abox l (-1) β) y a₁ t₁ := (OnePage.reads_iff _ _ _ _).1 r1

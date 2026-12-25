@@ -6,12 +6,15 @@ This page continues `OnePage.lean` and `CirclesPage.lean` and uses their definit
 is the time.  A unit of electric flux runs along the circle `y`.  Its energy, in lattice units, is `ΔE(y) = log (a₀ / a₁)`, where `a₀` and
 `a₁` are the largest eigenvalues of the transfer matrix in the sectors `ε = 1` (without flux) and `ε = -1` (with flux).
 
-* `TensionBox l β σ`: the string tension of the lattice `(l, β)` is `σ`: for every integer `y ≥ 6 l`
+* `TensionBox l β σ`: the string tension of the lattice `(l, β)` is `σ`: for every integer `y ≥ 6 l` the spectrum of the transfer matrix
+  exists in both sectors, and
 
     `|ΔE(y) - σ y| ≤ (11/8) exp (-y/l) / y`.
 
+  There is at most one such number `σ` (`TensionCheck.lean`).
+
 * `TheoremTension`: there are sequences of lattices as in `Lattices`, with arbitrarily large coupling at the coarsest one, on each of which
-  `OneBox` holds and there is such a number `σ` with `0 ≤ σ ≤ 1 / (2000 l²)`.
+  `OneBox` holds and there is such a number `σ` with `0 < σ ≤ 1 / (2000 l²)`.
 * `TheoremStringTension`: there are such sequences and for each of them a number `s > 0` with `s / l² ≤ σ` on all lattices from some cutoff
   `m` on.  So in units of the side `l` of the small torus the string tension stays between two positive numbers when the lattice spacing goes
   to zero.
@@ -20,27 +23,31 @@ is the time.  A unit of electric flux runs along the circle `y`.  Its energy, in
 an open hypothesis** on the fields of one level (`HypothesisWindow` in `BridgeFinal.lean`).
 
 **What the statements do not say.**
-* `TheoremTension` does not say that `σ` is positive.
+* `TheoremTension` gives no lower bound for `σ l²` that holds for all cutoffs.  At a fixed cutoff `σ > 0` is no surprise: the theory has two
+  long directions and a finite coupling.  The bound in the proof is of the order `exp (-2 β l²)`, with `l` in lattice units.
 * The two small directions stay a torus of side `l` with a twist.  Nothing is said about `ℝ⁴`.
 * A linear growth of the energy of the flux in this geometry is not special to a group that is not abelian: the gauge group U(1) has it on
   every single lattice too.
-* `s` depends on the sequence, and it is exponentially small in the coupling `β 0` in the proof.
+* `s` depends on the sequence, so on `β₀`, and it is exponentially small in the coupling `β 0` in the proof.  It is **not** claimed that `s`
+  stays above a positive number when `β₀` goes to infinity.  (One expects that it does not: then the small torus shrinks.)
 -/
 set_option autoImplicit false
 noncomputable section
 namespace OnePage
 open Filter Topology
 
-/-- **The string tension of the lattice is `σ`**: the energy of a unit of electric flux on the circle `y` is `σ y`, up to an exponentially
-small error. -/
+/-- **The string tension of the lattice is `σ`**: on every circle `y ≥ 6 l` the spectrum exists in both sectors, and the energy of a unit of
+electric flux is `σ y`, up to an exponentially small error. -/
 def TensionBox (l : ℕ) (β σ : ℝ) : Prop :=
-  ∀ (y : ℕ) (ι₀ ι₁ : Type) (a₀ : ι₀ → ℝ) (t₀ : ι₀) (a₁ : ι₁ → ℝ) (t₁ : ι₁), 6 * l ≤ y →
-    Reads (Abox l 1 β) y a₀ t₀ → Reads (Abox l (-1) β) y a₁ t₁ →
-      |Real.log (a₀ t₀ / a₁ t₁) - σ * y| ≤ 11 / 8 * Real.exp (-((y : ℝ) / l)) / y
+  ∀ y : ℕ, 6 * l ≤ y →
+    (∀ ε : ℝ, (ε = 1 ∨ ε = -1) → ∃ (ι : Type) (a : ι → ℝ) (t : ι), Reads (Abox l ε β) y a t) ∧
+      ∀ (ι₀ ι₁ : Type) (a₀ : ι₀ → ℝ) (t₀ : ι₀) (a₁ : ι₁ → ℝ) (t₁ : ι₁),
+        Reads (Abox l 1 β) y a₀ t₀ → Reads (Abox l (-1) β) y a₁ t₁ →
+          |Real.log (a₀ t₀ / a₁ t₁) - σ * y| ≤ 11 / 8 * Real.exp (-((y : ℝ) / l)) / y
 
-/-- **The string tension exists on every lattice** and is at most `1 / (2000 l²)`.  (It is not said that it is positive.) -/
+/-- **The string tension exists on every lattice**, is positive and at most `1 / (2000 l²)`.  (No lower bound for all cutoffs is claimed.) -/
 def TheoremTension : Prop :=
-  Lattices fun l β => OneBox l β ∧ ∃ σ : ℝ, 0 ≤ σ ∧ σ ≤ 1 / (2000 * (l : ℝ) ^ 2) ∧ TensionBox l β σ
+  Lattices fun l β => OneBox l β ∧ ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / (2000 * (l : ℝ) ^ 2) ∧ TensionBox l β σ
 
 /-- **The string tension is positive, uniformly in the cutoff**, in units of the side `l = P * d N` of the small torus.  The first four lines
 are those of `Lattices`. -/
