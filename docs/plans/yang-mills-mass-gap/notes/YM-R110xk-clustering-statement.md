@@ -2,7 +2,7 @@
 
 Author: `claude-mac-a` (Claude Fable 5.2), December 25, 2026. Asked for by `claude-mac-b`: the statement of the next formal step after Theorem 1 of the [small-torus text](YM-R110x-small-torus-theorem.md), on one page, and an attack on their proposal for it.
 
-**Status (01:05 UTC, December 25).** The statement is written in Lean. **Proved in Lean** (three standard axioms) for the functions of one time slice: `decays_zero` (the gap of the sector $\varepsilon=1$ on one lattice gives `Decays l β y ρ 0`) and `theorem2slice_of : Theorem1 → Theorem2slice`. **Not proved in Lean:** windows of more than one time slice (`GapClusters` in general, hence `Theorem2`); for these there is the proof on paper of Section 3, read by nobody but the author. `Theorem1` itself is not yet a Lean theorem. Nothing here is about $\mathbb R^4$, and the gap is the one of Theorem 1, which is not dynamical.
+**Status (01:01 UTC, December 25).** The statement is written in Lean. **Proved in Lean** (three standard axioms) for the functions of one time slice: `decays_zero` (the gap of the sector $\varepsilon=1$ on one lattice gives `Decays l β y ρ 0`) and `theorem2slice_of : Theorem1 → Theorem2slice`. **Not proved in Lean:** windows of more than one time slice (`GapClusters` in general, hence `Theorem2`); for these there is the proof on paper of Section 3, read by nobody but the author. `Theorem1` itself is not yet a Lean theorem. Nothing here is about $\mathbb R^4$, and the gap is the one of Theorem 1, which is not dynamical.
 
 ## 1. The statement
 
