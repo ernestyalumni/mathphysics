@@ -129,7 +129,7 @@ Written at 11:08 UTC on 2026-12-25, before the change is compiled. The associate
 
 ## Part 9: all lattices of a sequence
 
-Written at 11:42 UTC on 2026-12-25, **after** the compile (11:38 UTC). The rule is to register first; I did not do so here. The part has no numbers and no rule of decision, so nothing could be adjusted afterwards, but it does not count as registered.
+Written between 11:39 and 11:41 UTC on 2026-12-25, **after** the compile (11:38 UTC). The rule is to register first; I did not do so here. The part has no numbers and no rule of decision, so nothing could be adjusted afterwards, but it does not count as registered.
 
 (J1) The number $m$ in `TheoremStringTension` is not needed: there is one $s>0$ for all $N$. *Proof.* On each lattice $N<m$ the string tension is positive by (G1), and finitely many positive numbers have a positive minimum. It does not follow from the statement alone; it uses the two numbers that the proof has on every lattice.
 
