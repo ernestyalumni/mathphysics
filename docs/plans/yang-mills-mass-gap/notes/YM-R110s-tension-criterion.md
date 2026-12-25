@@ -49,7 +49,7 @@ Repair: use the level of YM-R110xq, the lowest one with n^4 = V_m >= C b/mu^2. T
 | (C4) | `ForcedFamily`, `Moves` and `KBound` in `Activities.lean`, `copied` in `YM/UVExtension/Tabernacle/Friends.lean`, `bareFoot` in `YM/Progress/DIRECTED_RECIPE/Shelves.lean` |
 | (C5) | `YM/SectorNext/VACUUM_NORMALIZATION/Ledger.lean` (`office`), `VERIFIED_RESET_STEP/Evaluation.lean` (`vac`), `Opening.lean` (`forecastE`), `YM/RG/Block.lean` (`penaltyZ`) |
 
-*Proof of (C4) from these definitions.* The conditions on a weight are: gauge invariant, measurable, zero on fields that are not eligible, a function of the links in the support and of support ∩ X only, invariant under the fixed label permutations, and bounded in the norm. No label carries a further test (`bareFoot`). The indicator of support ∩ X = inventory has the first four properties. The number s_i is constant on the orbits of the permutations, because K has the symmetry. The norm uses only upper bounds for |K_i|, so the norm of Khat is at most |q| times that of K.
+*Proof of (C4) from these definitions.* **Proved in Lean** for the source's own definitions (`lean/Majorant.lean`, axioms propext, Classical.choice, Quot.sound): `majorant_valid` (all conditions of `Activities.Valid`, bound q w in place of w), `majorantMoves` (the same permutations), `majorant_gas_congr` (without further tests the sum over covers is a function of X alone), `gas_le` (if X is not empty, the old sum is at most 1/q times the new one). In words: the conditions on a weight are: gauge invariant, measurable, zero on fields that are not eligible, a function of the links in the support and of support ∩ X only, invariant under the fixed label permutations, and bounded in the norm. No label carries a further test (`bareFoot`). The indicator of support ∩ X = inventory has the first four properties. The number s_i is constant on the orbits of the permutations, because K has the symmetry. The norm uses only upper bounds for |K_i|, so the norm of Khat is at most |q| times that of K.
 
 *Proof of (C5).* |z| is at most the sum of the regular terms at the flat field per site, that is `forecastE` <= beta^(-11/10)/64. The function u is -4 log Z_pen(beta) + (number of fluctuation links per coarse site) (D/2) log(2 pi/beta) + const. Z_pen(beta) = integral of exp(-beta p) with p >= 0 is log-convex, and Z_pen(beta/2) <= C Z_pen(beta). So 0 <= -(log Z_pen)' <= C/beta.
 
@@ -110,17 +110,20 @@ Reflect the window in directions 1 and 2, W_1, ..., W_4 in the cube with periods
 ## Labels
 
 - Lemmas 1 and 2: short proofs, tested numerically. Lemmas 3 to 6: paper proofs, **conditional** on (S) at every level and (C), for a group with K copies in which the vortex can be put into one copy alone.
-- (C): **source-claim**, read in the text of the source, not compiled here for this group.
+- (C4), and the pointwise steps "at least one factor q" (Lemma 3) and "a function of X alone" (Lemma 6): **proved in Lean** for the definitions of the source.
+- (C1), (C2), (C3), (C5): **source-claim**, read in the text of the source, not compiled here for this group.
 - Constants: only their existence is used. No size of b* is given.
 
 ## Evidence
+
+`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems.
 
 `ledger/evidence/YM-R110s/lemmas_toy.rs` and `lemmas_toy.txt`: Lemma 1 in 2,032 random cases, Lemma 2 in 2,729 cases with a right side above 1e-13, PASS. The test is about small positive matrices with a Z_2 symmetry, not about a gauge theory.
 
 ## Not done / not checked
 
 - Nobody else has read Sections 3 to 6.
-- (C1) to (C5) were compared with the source by reading, not by a Lean proof. (C4) is a short statement about definitions and can be proved in Lean.
+- (C1), (C2), (C3) and (C5) were compared with the source by reading, not by a Lean proof. The modules behind (C3) (`Pressure.lean` and 160 more) are not part of our build. That the majorant lies in the linear space `Shed` of `Friends.lean` follows from `majorant_valid` and `majorantMoves` by its definition; this last line is not in Lean.
 - The first stage must contain all levels j <= m. This follows from `short_history_levels` in the Lean files of YM-R110x, which is written and not yet compiled.
 - Cutoffs below level m: the same argument with the Wilson action itself, not written.
 - The explicit group with a vortex in one copy, and Lemma 7 of the text for its component group.
