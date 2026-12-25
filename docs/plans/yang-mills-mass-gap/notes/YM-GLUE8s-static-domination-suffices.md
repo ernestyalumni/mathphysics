@@ -120,6 +120,49 @@ A test is the same with h = 1. At each step the new values of X' have their cond
 
 *Gap.* Let f be a bounded gauge-invariant function of the links of one time slice. At fixed spatial torus the covariance of f and its translate by t is at most C_f e^{-ct} for every time period at least 2t. Let the period tend to infinity. The functions f times the vacuum are dense, so the normalized transfer matrix has its spectrum off the vacuum in [0, e^{-c}]. QED
 
+## 6. A finite-size criterion in which rare boundary values are excused
+
+In sections 2 to 4 the condition (G) serves only to bound the failure probability of a trial. One can assume that bound for one box, and then the constants do not depend on the box.
+
+*Setting.* The field of section 1, with interaction range at most L; no blocks. Cells and coarse distance as in section 3. For a cell Q let K_1(Q) be the union of the cells at coarse distance at most 1 from Q, and Sh(Q) the union of those at coarse distance exactly 2. For a union S of cells of K_1(Q) other than Q, the conditional law on K_1(Q) minus S, given the values sigma on S and xi off K_1(Q), reads xi on Sh(Q) only. Write p_{Q,S}( . | sigma, xi) for its marginal on Q.
+For every Q and S let a measurable set of values (sigma, xi) on S and Sh(Q) be called good. Let E_Q be the event that for some S the values of the field on S and Sh(Q) are not good.
+
+- **(F)** || p_{Q,S}( . | sigma, xi) - p_{Q,S}( . | sigma, xi') || <= delta for all Q and S and all good (sigma, xi), (sigma, xi') with the same sigma, in total variation.
+- **(D_E)** m( E_Q for all Q in N ) <= z^|N| for every set N of cells with mutual coarse distances at least 5.
+
+**Theorem 3.** Let delta < 1/(4 e^3 5^D). There are z_0 > 0, c > 0 and C, which depend on D and delta only, such that (F) and (D_E) with z <= z_0 imply, for every L, every torus and every such field,
+
+    |Cov_m(f,g)| <= C^{|A|+1} osc(f) osc(g) e^{-c dist(A,A')/L}.
+
+*Proof.* Choose lambda with delta + 2 lambda <= 1/(4 e^3 5^D). Explore with whole cells: Lambda is the union of the cells that are not revealed, and the copies differ on cells of I only. Start with the cells that meet A. At each step let Q be the first cell that is not treated and has coarse distance exactly 2 from I. If m_Lambda(E_Q | s) > lambda or m_Lambda(E_Q | s') > lambda, *test* Q: reveal all cells at coarse distance at most 2 from Q and add them to I (at most 5^D cells).
+Otherwise make a *trial*: reveal Q by a maximal coupling of the two conditional laws, and add Q to I if the copies differ. In a trial let S be the union of the revealed cells of K_1(Q). They have coarse distance at least 1 from I, so the copies agree on them; let sigma be the common value.
+The conditional law of x_Q in the first copy is the mean of p_{Q,S}( . | sigma, xi) over the conditional law of xi, and (sigma, xi) is good with probability at least 1 - lambda; the same for the second copy. By (F) the two laws have distance at most delta + 2 lambda, so a trial fails with probability at most 1/(4 e^3 5^D).
+Facts (i) to (iii) of section 3 hold as before. In the count of section 4 a step adds at most 5^D cells to I, at coarse distance at most 4 from I. So M <= 5^D T_1 + T_f, and T_2 <= 5^D K_0 with K_0 = |A| + M + 5^D <= 2M. Case (a) has probability at most e^{-M}. In case (b), with h_1 = ceil(M/(2 * 5^D)), the bound is e^{-lambda h_1/8}.
+In case (c) one copy has at least lambda h_1/4 distinct tested cells with the event E_Q, among them at least h_2 >= lambda h_1/(4 * 9^D) with mutual coarse distances at least 5, all at coarse distance 2 from an earlier I. The probability is at most 2 * 2^{2 * 9^D K_0} z^{h_2}. Take z_0 with 2^{4 * 9^D} z_0^{lambda/(8 * 45^D)} = e^{-1}. QED
+
+**Remarks.**
+1. *Gauge theories.* (F) modulo gauge: for good (sigma, xi), (sigma, xi') there are x, x' with the two conditional laws on K_1(Q) minus S and a gauge transformation h, trivial off int(K_1(Q) minus S), with P( x_Q != (h x')_Q ) <= delta. The bookkeeping of section 5 applies. So Theorem 3 holds for gauge-invariant f and g, and it gives a gap at least c/L.
+2. *The threshold.* With the sharper count T_f >= (1-u) M, T_2 <= (5^D - 3^D) K_0 and a Chernoff bound, every delta < 1/(5^D - 3^D) is admitted; that is 1/544 in D = 4.
+3. *A canonical good set.* Let p_{Q,S}( . | sigma) be the conditional law of x_Q given sigma on S, under m, and call (sigma, xi) good if || p_{Q,S}( . | sigma, xi) - p_{Q,S}( . | sigma) || <= delta/2. Then (F) holds by the triangle inequality, and the whole hypothesis is (D_E): the event that the boundary at distance L influences Q by more than delta/2 is dominated by a product law with a small constant.
+   For a single cell this is an estimate in mean under m: m(E_Q) <= sum over S of (2/delta) E_m || p_{Q,S}( . | x_S, x_Sh) - p_{Q,S}( . | x_S) ||. The domination over many cells is a further condition, and it cannot be dropped (YM-GLUE4, Proposition 3).
+4. *Relatives.* With no bad values (z = 0) this is a criterion of the type of Dobrushin and Shlosman, for boxes from which any set of neighbor cells has been removed. The sets S are needed: a condition for full boxes only does not control the field next to a revealed cell.
+
+## 7. A frozen environment: the lemma (L3) of YM-GLUE16
+
+Let omega be an environment with law nu, and for each omega let m_omega be a field as in section 1, with the same V and BB. Now "B is good" is an event of omega.
+
+- **(L1'')** For good B, (G) holds for all pins xi, xi' of B, with c_B(y) that may depend on omega and theta < 1 uniformly in omega, where the sum that defines theta runs over the good blocks.
+- **(L2)** nu( all B in N are bad ) <= z^|N| for every N in BB.
+
+**Theorem 4.** There are z_0 > 0, c > 0 and C, which depend on theta and the geometry only, such that z <= z_0 implies E_nu |Cov_{m_omega}(f,g)| <= C^{|A|+1} sup osc(f) sup osc(g) e^{-c dist(A,A')}, for f and g that may depend on omega.
+
+*Proof.* Fix omega. In Lemma 1 let eta_B = 0 for good blocks and for blocks whose pins are off Lambda with s = s' on them, and eta_B = 1 otherwise. In the exploration a block of J is alarmed if it is bad, has a pin in Lambda and satisfies dist(B,Q) <= L/2 + n_*. Then Lemma 2 holds with lambda = 0. In section 4, case (a) is unchanged, uniformly in omega.
+In the other case T_1 >= h_1 = ceil(M/2^{D+1}), so omega has at least h_1 bad blocks near a set I of at most 2M cells. By (L2) this has nu-probability at most 2^{2 * 7^D (1 + v_1 b_0 (2L)^D) M} z^{h_1}. QED
+
+*What this changes in YM-GLUE8q.* The step that was missing there, a grouping of the bad blocks into regions with collars on every scale, is not needed. The exploration never looks at the bad set as a whole; it starts afresh at each difference. Theorem 4 of YM-GLUE8q remains valid as a statement for fixed omega.
+
+*The form with a core.* (L1) of YM-GLUE16 counts the differences in the core of a cube only. Then the right form is (F) of section 6 for fixed omega, with "good" an event of omega near Q: the two laws are close on the core cell Q for every set S of neighbor cells that are held at equal values. The condition for the full cube (S empty) alone is not enough for this proof. YM-GLUE18 measured the full cube.
+
 ## Resume here
 
 Sections 1 to 4 are written (December 24, 2026): the proof of Theorem 1 for fields without gauge symmetry. To do, in this order: the version modulo gauge, the frozen environment (lemma (L3) of YM-GLUE16), the transfer gap, attempts to break the proof, a reader of another family.
