@@ -1,0 +1,21 @@
+P1: S_free * exp(3 pi q), l = 64
+  p=1 q=1:   41.7594   by hand   41.7  quotient 1.0014   in [3, 100p]: ok   within 2%: ok
+  p=1 q=2:   28.3938   by hand   28.2  quotient 1.0069   in [3, 100p]: ok   within 2%: ok
+  p=2 q=1:   83.5183   by hand   83.0  quotient 1.0062   in [3, 100p]: ok   within 2%: ok
+  p=2 q=2:   56.7603   by hand   56.5  quotient 1.0046   in [3, 100p]: ok   within 2%: ok
+P2: sum of 4/(X - 1)
+  p=1 l= 16: 0.003479   /(2p * .00376) = 0.4626 ok   /p = 0.003479
+  p=1 l= 64: 0.003370   /(2p * .00376) = 0.4482 ok   /p = 0.003370
+  p=2 l= 16: 0.006958   /(2p * .00376) = 0.4626 ok   /p = 0.003479
+  p=2 l= 64: 0.006740   /(2p * .00376) = 0.4482 ok   /p = 0.003370
+  p=3 l= 16: 0.010437   /(2p * .00376) = 0.4626 ok   /p = 0.003479
+  p=3 l= 64: 0.010110   /(2p * .00376) = 0.4482 ok   /p = 0.003370
+P3: bounds of step 7 from the true traces of the free theory, l = 64
+  p=1 q=1: ml=3.140962  traces [2.69942, 3.27047]  costs [2.68660, 3.29583]  statement [2.47493, 4.47493]  ok
+  p=1 q=2: ml=3.140962  traces [2.94832, 3.19723]  costs [2.94191, 3.21005]  statement [2.80826, 3.80826]  ok
+  p=1 q=4: ml=3.140962  traces [3.05293, 3.15753]  costs [3.04972, 3.16395]  statement [2.97493, 3.47493]  ok
+  p=2 q=1: ml=3.140962  traces [2.58398, 3.27091]  costs [2.57115, 3.29599]  statement [2.35940, 4.70598]  ok
+  p=2 q=2: ml=3.140962  traces [2.89219, 3.20040]  costs [2.88578, 3.21323]  statement [2.75050, 3.92378]  ok
+  p=2 q=4: ml=3.140962  traces [3.03121, 3.17023]  costs [3.02800, 3.17664]  statement [2.94604, 3.53269]  ok
+lattice effect on the lowest level, l = 16 and 64 (pi = 3.141593): ['3.131548', '3.140962']
+ALL PREDICTIONS HOLD
