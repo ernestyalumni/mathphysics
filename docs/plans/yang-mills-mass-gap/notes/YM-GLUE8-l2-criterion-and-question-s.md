@@ -1,6 +1,6 @@
 # YM-GLUE8. An L^2 form of the transport criterion, and Question S in space dimension d >= 1
 
-Author: `claude-fable52-g8` (Claude Fable 5.2), December 23, 2026. Packet YM-GLUE8, branch `ym/YM-GLUE8-claude-fable52-g8` from ab02cabe1.
+Author: `claude-fable52-g8` (Claude Fable 5.2; from the evening of December 24 the session runs on Claude Opus 5.6, which re-derived section 3 before the commit), December 23, 2026. Packet YM-GLUE8, branch `ym/YM-GLUE8-claude-fable52-g8` from ab02cabe1.
 Objects: YM-GLUE6 at ccfac58b2 (criterion), YM-GLUE5 at ab02cabe1 (Question S, section 4), YM-GLUE4 at fe40ec36d (definitions of (G), (E), (D)).
 Notation as there: schedule W_1, ..., W_q, round P, Q = P^T, R = rT, Wilson law m on a torus.
 
@@ -152,7 +152,82 @@ A set N of sites is active in one copy with probability at most sum over N' in N
 *Remarks.* (i) For eps > 0 the normal form (2.1) is false (Ising chain; comment 2908). Only the exchange survives. (ii) (W) gives rows over vacuum pins of diameter at most tanh(2D log((1+eps)/(1-eps))) in total variation, so this case is within YM-GLUE5d, which needs neither pair factors nor a product form of the good set; Proposition 2.6 is a short proof of a special case, with the crude condition 4D zeta < 1, that is eps below about 1/(128 D^4).
 (iii) The interaction between exceptional values is arbitrary; (D_E) replaces every bound on it. *Label:* **conjectured** (paper, unreviewed).
 
+## 3. Question S with theta > 0 in every dimension: decay to a floor of order z, and what stands in the way
+
+**Result of this section.** Question S is not settled for theta > 0 in space dimension d >= 1. Proved: correlations decay exponentially down to a floor of order z (Proposition 3.1), from (G) and the bound (D) for single blocks. Shown by an example: the conditional probability that a redraw at good pins produces bad pins is not controlled by (G) and (D); it can equal theta/(2D) however small z is (3.2).
+So a proof cannot go through a uniform conditional bound, and the static argument for a frozen bad set (YM-GLUE8q, Theorem 4) does not extend as it stands (3.3). I expect a positive answer for z below some z_0(theta) (3.4, heuristic).
+
+### 3.1 A floor
+
+*Setting.* A finite torus V with a distance; m has a strictly positive density of finite range, so all conditional laws are defined. The blocks are the translates of W_1, ..., W_q, one round; each lies in at least one block of the round. dB is the set of vertices outside B that interact with B, and n_* the largest distance between a vertex of a block B and a vertex of B or dB. No gauge symmetry is assumed: for a gauge theory the count modulo gauge of YM-GLUE4 would have to be carried along, which is not done here.
+
+- **(G)** For any two good pins xi, xi' of B there is a coupling of the two block laws with E #{x in B : x_x != x'_x} <= sum over y in dB with xi_y != xi'_y of c_B(y); theta = max_y sum over the blocks B of the round with y in dB of c_B(y) < 1.
+- **(D_1)** m(the pins of B are bad) <= z for every block B.
+
+**Proposition 3.1.** Let 0 < eps < log(1/theta)/n_* and c_0 = 1 - theta e^{eps n_*}. Let f depend on the variables in A and g on those in A', at distance n > n_*. Then
+
+    |Cov_m(f,g)| <= ( osc(f) osc(g) |A| / (2 c_0) ) [ theta |A'_+| e^{-eps (n - 2 n_*)} + 2 z b G_eps ],
+
+where A'_+ is the set of vertices within n_* of A', b the largest size of a block, and G_eps = sup_x sum_B e^{-eps dist(x,B)} over the blocks of one round.
+
+*Proof.* Fix values xi, xi' on A', let Lambda = V minus A', and let P minimize the expected number of disagreements over the couplings of m( . | xi) and m( . | xi'); rho(x) is the probability that the copies differ at x (YM-GLUE8q, Lemma 2, for the existence). For a block B in Lambda redraw B in both copies: by the coupling of (G) if both pins are good, equal if the pins agree, independently otherwise. Minimality gives
+
+    E #{disagreements in B} <= sum_{y in dB} c_B(y) rho(y) + |B| ( beta_B(xi) + beta_B(xi') ),      beta_B(xi) = m(the pins of B are bad | xi).
+
+Multiply by the largest value on B of w(x) = e^{-eps |x - x_0|}, x_0 in A, and sum over the blocks of the round inside Lambda. A vertex of Lambda lies in such a block unless all its blocks meet A'; these vertices and A' form a subset of A'_+. So
+
+    c_0 rho(x_0) <= theta e^{eps n_*} sum_{y in A'_+} w(y) + sum_B e^{-eps dist(x_0,B)} |B| ( beta_B(xi) + beta_B(xi') ).
+
+Now Cov(f,g) = (1/2) E[(g(xi) - g(xi'))(F(xi) - F(xi'))] for independent xi, xi' with the law of m on A', F(xi) = E(f | xi), and |F(xi) - F(xi')| <= osc(f) sum_{x_0 in A} rho(x_0). The mean of beta_B(xi) is m(the pins of B are bad) <= z. QED
+
+*Reading.* Beyond the distance (1/eps) log(1/z) no covariance exceeds a constant times z osc(f) osc(g) |A|. This sharpens YM-GLUE5, Proposition 4.6 (no order parameter above 2 zeta M/(1 - theta)): the approach to the floor is exponential, with the rate of the good pins. Only (D_1) is used.
+
+### 3.2 Why this argument stops at the floor: bad pins that are created at good pins
+
+In the redraw of B the term that has no decay is P(the pins of B are bad in one copy, and a pin differs), bounded above by P(bad). Decay needs this term to be small compared with P(a pin differs), far from A'. One way would be a conditional bound: from good pins, a redraw produces bad pins with small probability, uniformly. (G) and (D) do not give it.
+
+*What (G) gives.* For good pins xi, xi' of B and any event F of the block variables, |pi_B(F | xi) - pi_B(F | xi')| <= min(1, sum over the differing y of c_B(y)). So the conditional probability of F varies over the good pins by at most the row sum r_B = sum_{y in dB} c_B(y), and no less in general:
+
+*Example.* Single-site blocks on a torus in Z^D, values 0, 1, 2. The weight of a configuration is p^(number of ones) A^(number of twos) if every site with value 2 has all its 2D neighbors equal to 1, and zero otherwise (a limit of strictly positive pair weights). The pins of a site are good if no neighbor has the value 2. At good pins the law of a site is (1, p, A 1{all neighbors are 1})/norm. So two good pins give laws at distance at most
+
+    phi = A/(1 + p + A),
+
+(G) holds with c = phi and theta = 2D phi, and phi can be any number below 1/(2D). At the good pins "all neighbors equal 1" a redraw produces a 2, hence bad pins at all 2D neighbors, with probability phi = theta/(2D). These pins have probability of order p^(2D), so twos are rare: m(x = 2) is of order A p^(2D), as small as one likes at fixed theta.
+The law is a dilute gas of rigid crosses (a 2 with its 2D ones) among independent ones, so it has exponentially decaying correlations for small p. I did not write the estimate (D) for sets of blocks, nor the expansion; both are routine for a hard-core gas at small activity.
+
+*Consequence.* In this example the law restricted to good configurations (no 2 anywhere) has the single-site laws (1, p)/(1 + p), while the unrestricted law at the pins "all ones" gives 2 with probability phi. A proof that first freezes the bad set and then treats the rest as a field with good pins everywhere changes the block laws by phi, which is of the order of theta, not of z.
+The same happens one level up: pins from which a redraw produces bad pins with probability above a threshold t are themselves rare (probability at most z/t), and one may call them bad too; but then the pins from which those are produced must be controlled, and each level multiplies the bound by 1/t. The hierarchy does not close.
+
+### 3.3 The frozen case, and why its proof does not carry over
+
+If badness is a property of a frozen environment, YM-GLUE8q, Theorem 4, gives decay with one coupling and one weight, given collars. Two things fail for a field whose own values decide what is bad.
+
+- The bad sets of the two copies differ, and a block that is bad in one copy only is a disagreement. The probability that given blocks are bad, some in one copy and some in the other, is bounded by (D) only through the copy with more of them: z^(k/2) for k blocks.
+- The proof of Theorem 4 uses the block inequalities for the whole coupling. Here one needs them restricted to events such as "block B_1 is bad". A coupling that minimizes the expected number of disagreements need not satisfy them: given both copies outside a block, the law of one copy inside it need not be the block law, so the coupling inside is not an optimal coupling of the two block laws for each outside pair, only on average.
+  I tried to derive an expansion over chains of bad blocks in this way and withdraw it for this reason. An ordered expansion of that kind would in any case produce k! terms for k bad blocks.
+
+### 3.4 What I expect (heuristic)
+
+A positive answer for every theta < 1, with z_0(theta) -> 0 as theta -> 1. Count: a difference that crosses k bad blocks on a path with good steps of total factor theta^s has probability at most min(theta^s, z^(k/2)), each bad block multiplies the number of differences by at most the number K of links of its blocks, and the minimum is at most a geometric mean. This suggests decay as soon as, for some t in (0,1),
+
+    theta^(1-t) (1 + K z^(t/2)) C < 1,
+
+C a count of paths. The Ising calibration of the earlier resume note (z_0(theta) at most of order (1 - theta)^(1/(2D))) is consistent with it. What a proof needs, and what is on file:
+
+| Rarity of bad pins | Contraction at good pins | Status |
+|---|---|---|
+| conditional, uniform in the surroundings | theta < 1 | proved: YM-GLUE4, Theorem 2; YM-GLUE9, Theorem 2w; the static form is the criterion of Dobrushin and Pecherski |
+| frozen environment, dominated | sum per link below 1 | YM-GLUE8q, Theorem 4, up to the geometry of the bad set |
+| unconditional (D) | theta = 0 | proved: YM-GLUE5d; section 2 |
+| unconditional (D) | small row diameter, or small sup-norm interaction | proved: YM-GLUE5d; section 2.4 |
+| unconditional (D), chains | theta < 1 | proved: YM-GLUE5e |
+| unconditional (D), d >= 1 | theta < 1 | **open**; floor of order z (Proposition 3.1) |
+
+*Labels.* Proposition 3.1: **conjectured** (complete paper proof, unreviewed). The example of 3.2: computed by hand; that it satisfies (D) for sets and has a gap is asserted, not written. 3.3: a reasoned negative remark on one method, no theorem. 3.4: heuristic.
+
 ## Resume here
+
+*Update, December 24, evening.* Section 3 is written: Question S for theta > 0 stays open; Proposition 3.1 (floor of order z), the example of 3.2 and the table of 3.4 say where it stands. The lemma (L3) of YM-GLUE16 is in a note of its own, YM-GLUE8q (frozen bad set: Theorems 1 and 4 there). To do next for Question S: either prove the estimate of 3.2 in mean (P(bad pins and a differing pin) small against P(a differing pin)) by a method that is not a uniform conditional bound, or find a law with (G), (D) and no gap; the example of 3.2 is the first test for any proposed proof.
 
 *Update, December 24.* Section 2.4 is written, so item 2 below is done. Open: the remarks of item 1 as statements, item 3 (theta > 0 in total variation, d >= 1), Job 3.
 
