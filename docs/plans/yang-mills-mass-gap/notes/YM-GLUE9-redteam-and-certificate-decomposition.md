@@ -95,14 +95,93 @@ L_1 the modified Struve function. At typical pins the other plaquettes sharpen S
 theta is the sum of c_W(l) over the blocks of a round that read l. In a tiling by cubes a link within one site of two (three) faces of its cube shares plaquettes with two (three) neighboring cubes, each updated once per round. So theta < 1 needs c_W(l) < 1/3 at such links, for every pair of good pins, pairs that differ by a center flip of l included. With shifted tilings a link near a face is read in about half of the steps, which is worse.
 
 *Conclusion.* In its one-step form with the plain count of links, (G) is the binding input at this coupling, whatever phi is; the drift governs escape only. What can contract is a cost that discounts links about to be overwritten: the backward weights of YM-GLUE7c, or a count restricted to cores. The factorization to aim at is therefore the backward recursion with its supremum restricted to the good pins {phi <= 1}, plus the drift for the bad ones.
-Proposition 3.0 shows that the restriction to good pins is needed. That Theorem 2 of YM-GLUE4 extends to weighted costs is not proved here; the genealogy count should go through with |W| max w in place of |W|.
+Proposition 3.0 shows that the restriction to good pins is needed. That Theorem 2 of YM-GLUE4 extends to weighted costs is proved in 3.4 (Theorem 2w).
 
 *Label.* Estimate. The value .771 is computed by hand from the series of L_1 and I_1; no program was run.
+
+### 3.4 Theorem 2 of YM-GLUE4 with weights on the links and a drift in place of (E)
+
+Notation of YM-GLUE4, section 3, in the version of 3d62f315d: the runs Y and Y'', the representative Y' = gY'', the reachable sets D_j, steps j = 1, 2, ... The hypotheses change in three places.
+
+*Weights.* a(e) >= 1 on the links, invariant under translations by l_0; a(A) is the sum of a over a set A.
+
+**(G_a)** For any two good pins z, z' of W there is a coupling modulo gauge with
+
+    E sum_{f in W} a(f) 1{Y_f != Y'_f} <= sum over the links l with z_l != z'_l of a(l) c_W(l),
+
+and equal pins give equal outcomes. Put theta_a = max_l sum over the blocks W of one round with l in dW of c_W(l).
+
+*Badness.* For every block W a bounded function phi_W >= 0 of the configuration, covariant under l_0, such that the pins of W are good wherever phi_W < 1. A block is located by one of its sites, x_W.
+
+**(Dr)** There are S, a_0 >= 0 and K(W,W') >= 0, invariant under l_0, such that for every configuration U, every phase of the schedule and every block W, the dynamics started at U satisfy
+
+    E phi_W(Y_S) <= a_0 + sum_{W'} K(W,W') phi_{W'}(U).
+
+For gamma > 0 put kappa_gamma = sup_{W'} sum_W K(W,W') e^{gamma |x_W - x_W'|} and G_gamma = sup_e sum_W e^{-gamma |x_W - e|}, the sums over the block translates of all classes.
+
+*Constants.* h = max_k (1 + diam W_k), d = max_k diam W_k, v_0 = S h and v = v_0 + 1 (the v of YM-GLUE4). N_0 is the largest number of links within distance v_0 of a link. w_a is the largest value, over a link e and a class k, of the sum of a(W) over the translates W of W_k within distance v of e.
+
+**Theorem 2w.** Assume (G_a) and (Dr), and put b = N_0 kappa_gamma e^{gamma v_0}. If b < 1 and
+
+    theta_a + 2 a_0 q w_a (1 + eps) < 1,      eps = N_0 G_gamma kappa_gamma e^{gamma (v+d)} / (1 - b),
+
+then R_T <= C x^{qT} for every x < 1 with b x^{-S} < 1 and
+
+    x^{-q} theta_a + 2 a_0 q w_a x^{-(S+q)} [ 1 + N_0 G_gamma kappa_gamma e^{gamma (v+d)} x^{-S} / (1 - b x^{-S}) ] < 1,          (3.1)
+
+and the conclusion of Theorem 1 of YM-GLUE4 holds with gap at least q log(1/x)/r. The constant C depends on sup phi; the conditions do not.
+
+*Proof.* The coupling is that of YM-GLUE4, Theorem 2, with the coupling of (G_a) at the cone blocks whose pins are good in both runs. It does not anticipate, Y and Y'' are runs of the dynamics given the past, and the set Delta_j of links at which Y and Y' differ after step j lies in D_j. Put
+
+    C_j = E sum of a(e) over the links of Delta_j updated at step j,    C_0 = a(l),    m_j = E a(Delta_j),
+    Phi_j = E sum_{e in Delta_j} phibar_e(j),      phibar_e(j) = sum_W e^{-gamma |x_W - e|} ( phi_W(Y_j) + phi_W(Y''_j) ).
+
+(i) A link of Delta_i was created at one of the steps i-q+1, ..., i, or it is l. So m_i <= sum_{i-q < i' <= i} C_{i'}, and sum_{i <= J} x^{-i} m_i <= q x^{-(q-1)} sum_{j <= J} x^{-j} C_j.
+
+(ii) *Good pins.* Until it is overwritten, a link e of Delta is a pin of the blocks of at most one round. By (G_a) the expected weight of its children through blocks with good pins is at most theta_a a(e). With the factors x^{-j} the total is at most x^{-q} theta_a sum_j x^{-j} C_j.
+
+(iii) *Bad pins.* A cone block W of step j whose pins meet Delta_{j-1} and are bad in Y or in Y'' contributes at most a(W). Bad pins have phi_W >= 1, so the indicator of this event is at most 1{dW meets Delta_{j-1}} (phi_W(Y_{j-1}) + phi_W(Y''_{j-1})). If dW meets Delta_{j-1} and j > S + 1, some e_0 in Delta_{j-1-S} lies within v of W, as in YM-GLUE4. Condition on the past at step j-1-S and apply (Dr) to both runs.
+For W within v of e_0 one has |x_W - e_0| <= v + d, hence K(W,W') <= kappa_gamma e^{gamma (v+d)} e^{-gamma |x_{W'} - e_0|}. Since a >= 1, the number of links of Delta is at most a(Delta). So the expected contribution B_j of bad pins at step j satisfies
+
+    B_j <= 2 a_0 w_a m_{j-1-S} + w_a kappa_gamma e^{gamma (v+d)} Phi_{j-1-S}.
+
+(iv) *The weighted badness.* A link e of Delta_j lies within v_0 of some e_0 in Delta_{j-S}. By (Dr), and because sum_W K(W,W') e^{-gamma |x_W - e|} <= kappa_gamma e^{-gamma |x_{W'} - e|} <= kappa_gamma e^{gamma v_0} e^{-gamma |x_{W'} - e_0|},
+
+    E( phibar_e(j) | past at j-S ) <= 2 a_0 G_gamma + kappa_gamma e^{gamma v_0} phibar_{e_0}(j-S).
+
+Sum over the at most N_0 links e within v_0 of e_0, without the indicator of e in Delta_j:
+
+    Phi_j <= N_0 [ 2 a_0 G_gamma m_{j-S} + kappa_gamma e^{gamma v_0} Phi_{j-S} ]      (j >= S).
+
+(v) Let c(J) and f(J) be the sums of x^{-j} C_j and of x^{-j} Phi_j over j <= J. The steps j <= S + 1 contribute constants, because the cone is finite and phi is bounded. From (iv) and (i), f(J) <= F' + b x^{-S} f(J) + 2 a_0 N_0 G_gamma q x^{-(S+q-1)} c(J). From (ii), (iii) and (i),
+
+    c(J) <= C' + x^{-q} theta_a c(J) + 2 a_0 q w_a x^{-(S+q)} c(J) + w_a kappa_gamma e^{gamma (v+d)} x^{-(S+1)} f(J).
+
+Eliminate f(J): c(J) <= C'' + (left side of (3.1)) c(J), with C'' independent of J. So C_j <= C''' x^j and m_{qT} <= C x^{qT}. Since a >= 1, the number of links of Delta_{qT} bounds delta, and m_{qT} bounds R_T. QED
+
+**Remarks.**
+1. *Theorem 2 of YM-GLUE4 is the case* a = 1, phi_W = indicator of bad pins, K = 0, a_0 = tau. Then b = 0, eps = 0, and the condition is theta + 2 tau q w < 1.
+2. *Model D.* phi = c_{x,t-1} + c_{x,t+1}, S = q, K = 0, a_0 = 2 tau_0: the constants of YM-GLUE4, Proposition 5 (i).
+3. *What the drift buys.* Proposition 3.1 passes through tau = m (a/(1-kappa) + kappa^n phi_max). Here sup phi does not enter the conditions. What is needed is b < 1: over S steps the drift must contract by more than the number N_0 of links that a difference can reach in S steps.
+   For S = nq the constant kappa_gamma is at most the n-th power of that of one round, and N_0 grows like n^4, so b < 1 holds for large n as soon as one round has kappa_gamma < 1.
+4. *What the weights buy.* Let (G) hold entry by entry: P(Y_f != Y'_f) <= sum_l c_W(l,f) 1{z_l != z'_l}. Then (G_a) holds with c_W(l) = sum_{f in W} a(f) c_W(l,f)/a(l), and theta_a = max_l (M a)_l / a_l for the matrix M(l,f) = sum over the blocks W of one round with l in dW of c_W(l,f), folded onto a period cell.
+   The infimum over a > 0 is the spectral radius of M (Collatz-Wielandt). So the requirement of 3.3, c_W(l) < 1/3 at the links read by three cubes, relaxes to a spectral radius below one. The pairs of good pins that differ by a center flip are still included.
+5. *What neither buys.* a_0 is at least the probability that S steps from a start with phi = 0 near W produce bad pins of W, which is of the order of the stationary probability of bad pins. So the theorem needs, roughly,
+
+       m(bad pins of W) < (1 - theta_a)/(2 q w_a),
+
+   and w_a is at least the number of links of one class within v = S h + 1 of a link. For h = 5, q = 5 and S = q there are 4 * 53^4 = 3.2e7 links within v of a link, so the bound is of order 1e-8 or smaller. With K != 0 it is far worse, because b < 1 forces large S: for kappa_gamma = 1/2 per round and h = 5, q = 5 one needs about 50 rounds (4 (50 n + 1)^4 2^(-n) < 1 from n = 47 on).
+   This factor comes from the union bounds over the cone in (iii) and (iv), where potential and not actual descendants are counted. I see no way to remove it within this proof: the event "a pin differs" and the event "the pins are bad" are separated only by conditioning S steps back.
+
+*Answer to the question of tracker comment 2926.* Theorem 2 does extend to weighted costs and to a drift, with the conditions above. For a function phi at the block scale the three requirements are: (G_a) on {phi < 1} with a spectral radius below one; a drift whose contraction over S steps beats N_0(S); and a frequency of {phi >= 1} below about 1/(2 q w_a(S)). Nothing here shows that any phi meets the first for SU(2) at 11949/5000.
+
+*Label.* Theorem 2w: **conjectured** (complete paper proof, unreviewed); it rests on the coupling of YM-GLUE4, Theorem 2 (3d62f315d), which is itself conjectured. Remarks 3 and 5: arithmetic and estimates. The Collatz-Wielandt formula is cited from memory.
 
 *Labels.* Sections 1 and 2: review by one reader of another model family. Proposition 3.0: **conjectured** (paper, unreviewed); it concerns the form of the recursion as stated on the tracker, for aligned cube tilings, and YM-GLUE7c itself was not read. Proposition 3.1: **conjectured** (paper, unreviewed), a corollary of YM-GLUE4, Theorem 2, which is itself conjectured.
 
 ## Resume here
 
+0. **Update of December 24, evening.** Section 3.4 is new: Theorem 2w, the extension of YM-GLUE4, Theorem 2, to weighted link counts and to a drift in place of (E), with a complete proof. It needs a review by another family, together with Theorem 2 itself. Next step if this line is kept: a sharper count in steps (iii) and (iv) that tracks actual descendants, since the union bound over the cone is what makes the admissible frequency of bad pins so small.
 1. 3.1: done for aligned cube tilings (Proposition 3.0). Open: overlapping blocks, and the costs of YM-GLUE7c as actually defined there (read 67186d28b).
 2. 3.2: look for phi. Advice of the acting PI (tracker item 13, comment 2926, a sketch): the plain action is not a useful phi, because the thermal action of order (block volume)/beta hides a coherent field at the block scale, and at beta = 2.3898 the largest plaquette action is only about 5.4 times its mean; the classical bound on minimizers is YM-R552rare, Proposition 3.2 (conjectured). **First decide whether any energy smeared at the block scale can satisfy the drift together with (G) on its good set; constants later.**
 3. Not examined: YM-GLUE7c (67186d28b) and YM-GLUE7t (c29c5d948) themselves; 3.1 uses only the form of the recursion as stated on the tracker.
