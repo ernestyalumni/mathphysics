@@ -2,13 +2,13 @@
 
 Lean 4.32.0 accepts all files below against the objects of the source at the pin of YM-R110x. Each prints the axioms `propext`, `Classical.choice`, `Quot.sound` and no other.
 
-**What is proved.** `string_tension_holds : OnePage.TheoremStringTension` (`StringTension.lean`). The statement is on the page `TensionPage.lean` of YM-R110yb, with everything it does not say. In short: there are sequences of lattices with arbitrarily weak bare coupling, on which SU(2) on (two long directions) x (small torus with a twist) has the gap of YM-R110x **and** a string tension between `s / l^2` and `1 / (2000 l^2)` at every cutoff from some depth on, with one number `s > 0` for each sequence. No hypothesis is left open.
+**What is proved.** `string_tension_holds : OnePage.TheoremStringTension` (`StringTension.lean`). The statement is on the page `TensionPage.lean` of YM-R110yb, with everything it does not say. In short: there are sequences of lattices with arbitrarily weak bare coupling, on which SU(2) on (two long directions) x (small torus with a twist) has the gap of YM-R110x **and** a string tension between `s / l^2` and `1 / (2000 l^2)`, with one number `s > 0` for each sequence. In this statement the lower bound holds from some cutoff on; `TheoremStringTensionAll` of YM-R110yb has it on every lattice of the sequence. YM-R110ye joins it to the lowest mass and to the limit of zero spacing. No hypothesis is left open. What the statement and the proof depend on: folder `../audit`.
 
 **What this is not.**
 
 * It is not a statement about four long directions, and it is not the mass gap on R^4.
 * **An area law in this geometry is not special to SU(2).** Free U(1) photons on the same torus have one, because their flux cannot spread. In SU(2) with the twist it comes from vortices, and it is exponentially small.
-* `s` depends on the sequence. The constants are finite, but of no practical size: the proof uses rectangles of more than `80 Pv^2`, about `10^85`, cells of the small torus. The cause is the crude constant of the vortex in `vortex/VortexField.lean`, not the method.
+* `s` depends on the sequence. It is a positive number and nothing more. The constants are finite, but of no practical size: the proof uses rectangles of more than `80 Pv^2`, about `10^85`, cells of the small torus. The cause is the crude constant of the vortex in `vortex/VortexField.lean`, not the method.
 
 **The steps.**
 

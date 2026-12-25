@@ -19,3 +19,11 @@ Three folders, all compiled:
 * `vortex`: Lemma 1 of YM-R110sd, a vortex on a given field with small plaquettes.
 * `tail`: Proposition (M), the fields with a large plaquette with every cluster weight replaced by its supremum, uniformly in the cutoff.
 * `detector`: Lemma 2 of YM-R110sd, the cancellation of the sixteen terms, and their sum for a real history. Its last file proves the statement `OnePage.TheoremStringTension` of YM-R110yb without an open hypothesis.
+* `audit`: what the statement and the proof of `string_tension_holds` depend on. `AuditTension.lean` has the expected result in its header, written and committed before the first run; `AuditTension.out.txt` is the output of that run.
+
+**The audit against the expectation.**
+
+1. *Statement:* as expected. The axioms are `Classical.choice` and `Quot.sound`; no constant of the November source; no opaque constant outside Lean and Mathlib. Our own constants come from `Box`, `OnePage`, `InfinitePage` and `TensionPage` only. This list of 34 names is what a person has to read.
+2. *Proof:* as expected. The axioms are `propext`, `Classical.choice` and `Quot.sound`; no opaque constant outside Lean and Mathlib; 53,314 constants of the source in 3,183 of its modules (the existence of the histories alone needs 50,281 in 2,951).
+3. *Changed definitions of the source:* `YM.Gauge.Simple` and `YM.RG.Supply.Wait` occur in the proof, the same two as in the release of YM-R110x; none occurs in the statement. The header says "the four others" for the rest of the list of five; only one of these four occurs, here and in the release.
+4. *`trivial_controls`:* compiled. From the statement alone it follows that spectra exist on every circle of length at least `6 l` in both sectors, and that the two largest eigenvalues differ on all long circles.

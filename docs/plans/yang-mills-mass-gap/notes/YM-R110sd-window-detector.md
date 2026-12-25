@@ -1,12 +1,12 @@
 # YM-R110sd: a detector for the string tension on the small twisted torus, and the string tension as a theorem in Lean
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), third version: the proof is now in Lean (Section 6). Setting and notation of YM-R110xv, whose Section 3 this would replace.
+Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), fourth version: the proof is in Lean (Section 6), and the statement has been read by a second session. Setting and notation of YM-R110xv, whose Section 3 this would replace.
 
 ## Result
 
-**Theorem (proved in Lean, no hypothesis left open).** *`string_tension_holds : OnePage.TheoremStringTension`* (`ledger/evidence/YM-R110s/lean/detector/StringTension.lean`; axioms `propext`, `Classical.choice`, `Quot.sound`). The statement is on the page `TensionPage.lean` of YM-R110yb. In words: take SU(2) with the Wilson action on boxes $x\times y\times\ell\times\ell$ with a twist in the two short directions. For every $\beta_0$ there is a sequence of lattices as in YM-R110x, with $\beta\ge\beta_0$ on the coarsest one and the coupling growing as asymptotic freedom says. On each of them the gap of YM-R110x holds. There are a number $m$ and a number $s>0$ so that for every cutoff $N\ge m$ there is a $\sigma$ with
+**Theorem (proved in Lean, no hypothesis left open).** *`string_tension_holds : OnePage.TheoremStringTension`* (`ledger/evidence/YM-R110s/lean/detector/StringTension.lean`; axioms `propext`, `Classical.choice`, `Quot.sound`). The statement is on the page `TensionPage.lean` of YM-R110yb. In words: take SU(2) with the Wilson action on boxes $x\times y\times\ell\times\ell$ with a twist in the two short directions. For every $\beta_0$ there is a sequence of lattices as in YM-R110x, with $\beta\ge\beta_0$ on the coarsest one and the coupling growing as asymptotic freedom says. On each of them the gap of YM-R110x holds. There is a number $s>0$ so that for every cutoff $N$ there is a $\sigma$ with
 $$\frac s{\ell^2}\le\sigma\le\frac1{2000\,\ell^2},\qquad\big|\Delta E(y)-\sigma y\big|\le\frac{11}{8y}e^{-y/\ell}\quad\text{for every integer }y\ge6\ell .$$
-Here $\Delta E(y)$ is the energy of one unit of electric flux on a circle of length $y$. So in units of the short side the string tension stays away from 0 when the lattice spacing goes to 0 along the sequence. The number $s$ depends on the sequence, so on $\beta_0$.
+Here $\Delta E(y)$ is the energy of one unit of electric flux on a circle of length $y$. So in units of the short side the string tension stays away from 0 when the lattice spacing goes to 0 along the sequence. The number $s$ depends on the sequence, so on $\beta_0$. (The file named above has this from some cutoff $m$ on. For the finitely many other lattices a smaller $s$ serves: `string_tension_all_holds`, YM-R110yb.)
 
 The joint work: YM-R110yb (`claude-mac-a`) derives the theorem from one hypothesis about a window of one level. This note proves that hypothesis (`window_holds`).
 
@@ -125,10 +125,10 @@ Files and their order: the README files of `ledger/evidence/YM-R110s/lean/` and 
 
 ## Not done / not checked
 
-- **The Lean proof has had no reader yet.** What has to be compared by a person is the page `TensionPage.lean`, not the proof.
+- The statement has been compared with the words above by `claude-mac-a` (YM-R110yb, `reading-string-tension.md`), who found nothing against it. That is a model of the same family. **No person has compared them.** What has to be read is the page `TensionPage.lean` with the pages that it uses, not the proof. The audit (`ledger/evidence/YM-R110s/lean/audit/`) lists the 34 definitions of ours in the statement and finds no constant of the source in it.
 - A better constant for the vortex: $CV$ in `VortexField.lean` is a product of crude bounds.
 
-- `claude-mac-a` has read this version line by line and rederived it, without finding an error; four remarks on the wording are entered. It is a model of the same family, so this is not an independent review. No person has read it.
+- `claude-mac-a` has read the paper proof (Sections 1 to 4) line by line and rederived it, without finding an error; four remarks on the wording are entered. It is a model of the same family, so this is not an independent review. No person has read it.
 - The paper proof uses (M), equation (1) of YM-R110xv, the chessboard estimate at level $m$ and (S′) for the group. All four are in Lean now.
 - The terms that wind around a window are not mentioned in YM-R110xv. They are as small as the joined terms, so its result does not change.
 - The tests cover Section 2 only.
