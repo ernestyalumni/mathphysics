@@ -1,0 +1,3 @@
+Lemma 1: 2032 cases with om < 0, smallest lam0/lam1 - (1 + 2|om|) = -3.109e-15; with the sharp detector -1.332e-15
+Lemma 2: 2729 cases with a right side above 1e-13, largest quotient left side / right side = 0.999985; largest left side - right side in all cases = 3.0e-19
+PASS
