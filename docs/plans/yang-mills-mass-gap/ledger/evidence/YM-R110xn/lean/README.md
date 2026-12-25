@@ -28,7 +28,7 @@ spacing is taken: there is one measure for every lattice of the theorem.
 
 ## The files
 
-3204 lines in 17 files.
+3204 lines in 17 files, and one check file.
 
 | File | Lines | Imports | Content |
 |---|---|---|---|
@@ -49,15 +49,16 @@ spacing is taken: there is one measure for every lattice of the theorem.
 | `InfiniteJoin.lean` | 20 | `InfiniteFinal`, `InfiniteOne` | **`theorem3`**, **`theorem3_of_history`** |
 | `InfinitePlain.lean` | 192 | `Laplace` | `noPath`, `plainClip`, `channels_small`, `channels_large`, `bare_dens`: the Wilson weight itself has the properties `Dens` of Section 6 |
 | `InfiniteExample.lean` | 169 | `InfiniteOne`, `InfiniteMain`, `InfinitePlain` | `weak_box`, **`weak_plane`**, **`exists_plane`**: lattices on which the hypothesis holds |
+| `XnCheck.lean` | 46 | `InfiniteJoin`, `InfiniteExample` | a check by the session that ordered the packet: `xn_plain`, `weak_plane` in elementary terms for two functions of one link each, and the axioms of all main theorems |
 
 ## Compile order
 
 After the files of YM-R110x (with `Laplace`), `SheetCasimir` (YM-R110xg), `OnePage CoarseAll GapAll` (YM-R110xh), `Spectra` (YM-R110xj), the files
 of YM-R110xk and those of YM-R110xm:
 
-`InfinitePage InfiniteNum InfiniteBox InfiniteShift InfiniteChain InfiniteLinks InfiniteWindow InfiniteLimit InfiniteMeasure InfiniteDecay InfiniteCheck InfiniteOne InfiniteMain InfiniteFinal InfiniteJoin InfinitePlain InfiniteExample`
+`InfinitePage InfiniteNum InfiniteBox InfiniteShift InfiniteChain InfiniteLinks InfiniteWindow InfiniteLimit InfiniteMeasure InfiniteDecay InfiniteCheck InfiniteOne InfiniteMain InfiniteFinal InfiniteJoin InfinitePlain InfiniteExample XnCheck`
 
 `InfinitePage` to `InfiniteOne`, with everything they import, need only Mathlib and no file of the November source. `InfiniteMain`, `InfiniteFinal`, `InfiniteJoin`, `InfinitePlain` and `InfiniteExample` need its library,
 because `History`, `HypothesisS` and the sheet group are defined there. The statement of `weak_plane` does not mention them; its proof does.
 
-Nobody but the author has read these files.
+The session that ordered the packet has read the statement page and the main files. Nobody else has read them.
