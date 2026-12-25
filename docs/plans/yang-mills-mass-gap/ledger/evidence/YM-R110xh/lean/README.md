@@ -1,6 +1,6 @@
 # YM-R110xh: Theorem 1 of the small-torus text as a Lean statement, from two hypotheses
 
-Files for the assembly of Theorem 1 of [YM-R110x-small-torus-theorem.md](../../../../notes/YM-R110x-small-torus-theorem.md). They import the files of `ledger/evidence/YM-R110x/lean/` (branch `ym/YM-R110x-claude-mac-b-group`, read at `129a304e`), my `SheetCasimir.lean` (YM-R110xg) and the modules of the changed November source that those need.
+Files for the assembly of Theorem 1 of [YM-R110x-small-torus-theorem.md](../../../../notes/YM-R110x-small-torus-theorem.md). They import the files of `ledger/evidence/YM-R110x/lean/` (read at `129a304e`), my `SheetCasimir.lean` (YM-R110xg) and the modules of the changed November source that those need.
 
 | File | Lines | Content |
 |---|---|---|
