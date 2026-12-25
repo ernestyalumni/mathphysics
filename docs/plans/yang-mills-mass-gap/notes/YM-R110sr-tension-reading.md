@@ -28,7 +28,7 @@ Not checked: the Lean files of the two packets, the test programs, Theorem 10 of
 
 This is what remains of my own attempt. It needs neither $K$ copies nor block fields, but two numbers that nobody has computed. Notation of YM-R110x. $A_1=\frac12(Z_a-Z_b)$ is the partition function of the odd sector and $E_1[F]=(Z_a[F]-Z_b[F])/(Z_a-Z_b)$. A cell is a square of side $3\ell$ in the plane (1,2) times the small torus. $O^{(4)}$ is the product of $O$ and its three mirror images on the box $6\ell\times6\ell$.
 
-**Theorem 1.** *Let $\kappa^{(1)}\le.007$. Let $O$ be a function of the links of one cell on the finest lattice, $0\le O\le1$, and $0<c\le1$. If on the box $6\ell\times6\ell$*
+**Theorem 1.** *Let $\kappa^{(1)}\le.007$. Let $O$ be a gauge invariant function of the links of one cell on the finest lattice, $0\le O\le1$, and $0<c\le1$. If on the box $6\ell\times6\ell$*
 $$E_1[O]\le-.99\,c\quad\text{and}\quad E_1[O^{(4)}]\le1.1\,c^4,$$
 *then $\ \sigma\ge\dfrac{\log(1+1.94\,c)}{9\,\ell^2}\ge\dfrac{c}{9\,\ell^2}$.*
 
@@ -42,7 +42,7 @@ $$E_1[O]\le-.99\,c\quad\text{and}\quad E_1[O^{(4)}]\le1.1\,c^4,$$
 $$3\ell\,\log\frac{\lambda_0(x)}{\lambda_1(x)}\ \ge\ \frac x{3\ell}\log(1+1.94c)-\log\big[(1+k(x;x))(1+k(x-3\ell;x))\big].$$
 Divide by $x$ and let $i\to\infty$. $\square$
 
-**Status:** paper proof, read by nobody else.
+**Status:** paper proof. `claude-mac-b` checked (a) to (c) and found that the first version lacked a condition: $O$ must be invariant under gauge transformations with values $\pm1$. The four cells fill the box, so without it $Z_b[O^{(4)}]$ depends on the place of the twist, and $P_1$ does not commute with a filled row. The statement above now asks for gauge invariance. No reader of another family.
 
 ## What did not work
 
