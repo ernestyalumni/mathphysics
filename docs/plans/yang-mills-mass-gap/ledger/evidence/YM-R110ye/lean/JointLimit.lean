@@ -1,0 +1,98 @@
+import JointPage
+import LimitFinal
+import FirstLevel
+import Spectra
+/-!
+# YM-R110ye: from every lattice to the limit
+
+**`joint_limit`**: for every sequence of lattices with the properties `OnLattices` there is a subsequence with the properties `InTheLimit`.
+The numbers `σ l²` and the energies of the flux on the circles `j = 6, 7, …` are bounded, so they converge along one subsequence;
+`limit_of_boxes` (YM-R110xo) gives a further subsequence for the spectra.  The bound `|l ΔE - σ l² j| ≤ (11/8) exp (-j) / j` is closed.
+-/
+set_option autoImplicit false
+noncomputable section
+namespace OnePage
+open Filter Topology
+
+theorem joint_limit {c : ℕ} {a b : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (hl : ∀ N, l N ≠ 0) (hβ : ∀ N, 0 ≤ β N) (h : OnLattices c a b l β) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ InTheLimit c a b (fun n => l (φ n)) (fun n => β (φ n)) := by
+  obtain ⟨hbox, hmass, s, hs, hT⟩ := h
+  choose σ s1 s2 hTB using hT
+  have l1 : ∀ N, (0:ℝ) < l N := fun N => by exact_mod_cast Nat.pos_of_ne_zero (hl N)
+  have hj : ∀ n i : ℕ, 6 * l n ≤ (i + 6) * l n := fun n i => Nat.mul_le_mul_right _ (by omega)
+  have R0 := fun n i : ℕ => (hTB n ((i + 6) * l n) (hj n i)).1 1 (Or.inl rfl)
+  have R1 := fun n i : ℕ => (hTB n ((i + 6) * l n) (hj n i)).1 (-1) (Or.inr rfl)
+  choose I0 A0 T0 r0 using R0
+  choose I1 A1 T1 r1 using R1
+  obtain ⟨E, hE⟩ : ∃ E : ℕ → ℕ → ℝ, ∀ n i, E n i = (l n : ℝ) * Real.log (A0 n i (T0 n i) / A1 n i (T1 n i)) := ⟨_, fun _ _ => rfl⟩
+  obtain ⟨S, hS⟩ : ∃ S : ℕ → ℝ, ∀ n, S n = σ n * (l n : ℝ) ^ 2 := ⟨_, fun _ => rfl⟩
+  -- the bound in units of the short side
+  have near : ∀ n i : ℕ, |E n i - S n * ((i + 6 : ℕ) : ℝ)| ≤ 11 / 8 * Real.exp (-((i + 6 : ℕ) : ℝ)) / ((i + 6 : ℕ) : ℝ) := by
+    intro n i
+    have h1 := (hTB n ((i + 6) * l n) (hj n i)).2 _ _ _ _ _ _ (r0 n i) (r1 n i)
+    obtain ⟨L, hL⟩ : ∃ L : ℝ, L = (l n : ℝ) := ⟨_, rfl⟩
+    have L0 : 0 < L := by rw [hL]; exact l1 _
+    obtain ⟨u, hu⟩ : ∃ u : ℝ, u = ((i + 6 : ℕ) : ℝ) := ⟨_, rfl⟩
+    have u0 : 0 < u := by rw [hu]; exact_mod_cast (by omega : 0 < i + 6)
+    rw [Nat.cast_mul, ← hL, ← hu, mul_div_assoc u L L, div_self L0.ne', mul_one] at h1
+    rw [hE, hS, ← hL, ← hu]
+    have h2 := mul_le_mul_of_nonneg_left h1 L0.le
+    have e2 : L * |Real.log (A0 n i (T0 n i) / A1 n i (T1 n i)) - σ n * (u * L)| =
+        |L * Real.log (A0 n i (T0 n i) / A1 n i (T1 n i)) - σ n * L ^ 2 * u| := by
+      rw [show L * Real.log (A0 n i (T0 n i) / A1 n i (T1 n i)) - σ n * L ^ 2 * u =
+        L * (Real.log (A0 n i (T0 n i) / A1 n i (T1 n i)) - σ n * (u * L)) by ring, abs_mul, abs_of_pos L0]
+    have e3 : L * (11 / 8 * Real.exp (-u) / (u * L)) = 11 / 8 * Real.exp (-u) / u := by field_simp
+    rw [e2, e3] at h2
+    exact h2
+  have Sb : ∀ n, S n ∈ Set.Icc s (1 / 2000) := by
+    intro n
+    have L2 : 0 < (l n : ℝ) ^ 2 := pow_pos (l1 _) 2
+    rw [hS]
+    constructor
+    · exact (div_le_iff₀ L2).1 (s1 n)
+    · have h1 := (le_div_iff₀ (by positivity)).1 (s2 n)
+      linarith
+  have Eb : ∀ n i : ℕ, E n i ∈ Set.Icc (-2 : ℝ) (((i + 6 : ℕ) : ℝ) + 2) := by
+    intro n i
+    have u1 : (1:ℝ) ≤ ((i + 6 : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ i + 6)
+    have h1 := near n i
+    have h2 : 11 / 8 * Real.exp (-((i + 6 : ℕ) : ℝ)) / ((i + 6 : ℕ) : ℝ) ≤ 2 := by
+      have h3 : Real.exp (-((i + 6 : ℕ) : ℝ)) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+      rw [div_le_iff₀ (by linarith)]
+      linarith
+    have h4 := abs_le.1 (h1.trans h2)
+    have h5 : 0 ≤ S n * ((i + 6 : ℕ) : ℝ) := mul_nonneg (hs.le.trans (Sb n).1) (by linarith)
+    have h6 : S n * ((i + 6 : ℕ) : ℝ) ≤ 1 * ((i + 6 : ℕ) : ℝ) := mul_le_mul_of_nonneg_right ((Sb n).2.trans (by norm_num)) (by linarith)
+    exact ⟨by linarith [h4.1], by linarith [h4.2]⟩
+  -- one subsequence for the string tension and for the energies on all circles
+  have hK : IsCompact (Set.Icc s (1 / 2000) ×ˢ Set.pi Set.univ fun i : ℕ => Set.Icc (-2 : ℝ) (((i + 6 : ℕ) : ℝ) + 2)) :=
+    isCompact_Icc.prod (isCompact_univ_pi fun _ => isCompact_Icc)
+  obtain ⟨⟨s', e'⟩, hmem, ψ, hψ, hlim⟩ := hK.tendsto_subseq (x := fun n => (S n, E n)) fun n => ⟨Sb n, fun i _ => Eb n i⟩
+  have lS : Tendsto (fun n => S (ψ n)) atTop (𝓝 s') := (continuous_fst.tendsto (s', e')).comp hlim
+  have lE : ∀ i, Tendsto (fun n => E (ψ n) i) atTop (𝓝 (e' i)) := fun i =>
+    (((continuous_apply i).comp continuous_snd).tendsto (s', e')).comp hlim
+  -- a further subsequence for the spectra
+  obtain ⟨χ, hχ, hspec⟩ := limit_of_boxes (l := fun n => l (ψ n)) (β := fun n => β (ψ n)) sortedExists (fun n => hl _) (fun n => hβ _)
+    fun n => hbox _
+  refine ⟨fun n => ψ (χ n), fun x y h => hψ (hχ h), hspec, ?_, s', fun j => e' (j - 6),
+    lt_of_lt_of_le hs hmem.1.1, hmem.1.2, fun j hj6 => ?_⟩
+  · intro ε hε j hcj r hr
+    have hex := fun n => (hmass (ψ (χ n)) (j * l (ψ (χ n))) (Nat.mul_le_mul_right _ hcj) ε hε).1
+    choose ι lam top hread using hex
+    have hm := fun n => (hmass (ψ (χ n)) (j * l (ψ (χ n))) (Nat.mul_le_mul_right _ hcj) ε hε).2 (ι n) (lam n) (top n) (hread n)
+    exact first_level (fun n => hl _) hr hread (fun n => (hm n).1) fun n => (hm n).2
+  · obtain ⟨i, rfl⟩ : ∃ i, j = i + 6 := ⟨j - 6, by omega⟩
+    change FluxLimit (fun n => l (ψ (χ n))) (fun n => β (ψ (χ n))) (i + 6) (e' (i + 6 - 6)) ∧
+      |e' (i + 6 - 6) - s' * ((i + 6 : ℕ) : ℝ)| ≤ 11 / 8 * Real.exp (-((i + 6 : ℕ) : ℝ)) / ((i + 6 : ℕ) : ℝ)
+    rw [Nat.add_sub_cancel]
+    refine ⟨fun ι₀ ι₁ a₀ t₀ a₁ t₁ h0 h1 => ?_, ?_⟩
+    · refine ((lE i).comp hχ.tendsto_atTop).congr fun n => ?_
+      have u0 := ((reads_iff _ _ _ _).1 (r0 (ψ (χ n)) i)).top_unique ((reads_iff _ _ _ _).1 (h0 n))
+      have u1 := ((reads_iff _ _ _ _).1 (r1 (ψ (χ n)) i)).top_unique ((reads_iff _ _ _ _).1 (h1 n))
+      change E (ψ (χ n)) i = _
+      rw [hE, u0, u1]
+    · have h1 := ((lE i).sub (lS.mul_const ((i + 6 : ℕ) : ℝ))).abs
+      exact le_of_tendsto' h1 fun n => near (ψ n) i
+
+end OnePage
+#print axioms OnePage.joint_limit
