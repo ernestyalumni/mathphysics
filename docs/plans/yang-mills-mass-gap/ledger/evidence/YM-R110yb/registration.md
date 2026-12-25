@@ -41,3 +41,22 @@ $$0\le I_4(e_2)\le c_0^4\,\max_B\frac1{K_C}\int_{S_B}(1-\hat T(U))\,e^{-\beta_NE
 (B4) $I_4(1)=Z(\ell,\ell)^\kappa$, and $Z(\ell,\ell)\,\lambda_0(2y-\ell)^\ell/\lambda_0(y)^{2\ell}\le X$ for all $y\ge3\ell$, with a constant $X$, if the partition functions of finitely many boxes are comparable. So the relative errors are at most $c_0(2\varepsilon X^\kappa/p_0)^{1/4}$, and part 1 gives a string tension.
 
 *Not part of this packet:* the construction of $\Phi,T$ and the cancellation at level $m$ (`claude-mac-b`).
+
+## Part 3: the relative errors, large plaquettes, and the theorem
+
+Written before any compile of this part. It replaces (B3) and (B4) by a shorter way: the box $(6\ell,6\ell)$ takes the place of the small box, so that nothing has to be known about the circle $\ell$.
+
+*Setting.* As in part 2, with $C=\mathbb Z_{6q_0}\times\mathbb Z_{6q_1}$, $r=q_0q_1$, $\kappa=36r$ copies. $Z_a(x,y)$ is the SU(2) partition function of the box $(x,y,\ell,\ell)$ of class a at the coupling $\beta_N/\kappa$, $A(x,y)=\frac12(Z_a+Z_b)$. $h_D$ is the sector with $r$ boxes $(6\ell,6\ell)$, all of class a, and $p_D$ its probability on the finest lattice. By `rect_D` (YM-R110xz) $p_DZ=K_C\,Z_a(6\ell,6\ell)^r$.
+
+(C1) If the criterion of the small-torus theorem holds (`cost (3l) (6l) ≤ .0084`), then for $y\ge6\ell$
+$$A(6\ell,6\ell)^r\,\frac{\lambda_0(2y-\ell)^{\kappa\ell}}{\lambda_0(y)^{2\kappa\ell}}\ \le\ e^{r/100}.$$
+So $I\le\delta A(6\ell,6\ell)^r$ gives a relative error of at most $(\delta e^{r/100})^{1/4}$. *Proof.* $\kappa\ell^2=36r\ell^2$, so both sides have the same volume. The free energies per site of the circles $6\ell$, $y$, $2y-\ell$ agree up to $O(e^{-6})/\ell^2$ (`Levels.upper`, `Levels.lower`, YM-R110ya).
+
+(C2) For every $k$ large enough and every large bar, $p_D\ge\exp(-(\log\mathrm{bar})^k)$ for every $N$. *Proof.* The same bound on the coarsest lattice is in the proof of `coarse_error` (YM-R110xz), and `sectors_keep` carries it to level $N$.
+
+(C3) Let $m\le N$ be a level of the first stage with $\mathrm{bar}^{1/8}\le n\le\mathrm{bar}^{1/4}$, $n$ the side of its lattice, $b=\hat\beta_m$, $\mu=\exp((\log\log b)^2)$, $t_*=\sqrt{\mu/b}$. For every $k$ and every large bar, the weight of the fields of level $m$ with a plaquette of chord above $t_*$ is at most $\exp(-(\log\mathrm{bar})^k)Z$. *Proof.* The source's estimate `YM.OPE.Therm.away` for blocks of a side between a power of $\log b$ and its double.
+
+(C4) *Theorem (conditional).* Let $C'\ge0$ with $4C'<\kappa$, $c_0=e^{-C'b/\kappa}$. Suppose that at a level $m$ as in (C3) there are functions $\Phi,T$ as in part 2, with $T=1$ on all fields without a chord above $t_*$, such that the sum over the sectors in (B1), taken at level $m$, is at most $\varepsilon c_0^4Z$ with $\varepsilon\le\exp(-(\log\mathrm{bar})^k)$, $k$ as in (C2) plus one. Then for all large bar, for every $N\ge m$, for all $i$ with $\frac{11}{24}(.02016)^{2^i}\le c_0/\kappa$ and all $j$
+$$\Delta E(2^j\cdot2^i\cdot3\ell)\ \ge\ 2^j\,\frac{c_0}{\kappa\ell},\qquad\text{so the string tension is at least }\frac{c_0}{3\cdot2^i\kappa\,\ell^2}.$$
+
+*Prediction.* All four hold as stated. The place where I expect trouble is (C3): the constants of `away` (the treasury, the room of a block) must be bounded for a large bar at a fixed stage, while the source bounds them for a large level.
