@@ -106,3 +106,13 @@ Written at 11:01 UTC on 2026-12-25, before any compile of this part. Asked for b
 *Proof.* Take the least $m$ with the first inequality. It exists because $n_m\ge3^m$. $m\ne0$, because the period is at most a power of $\log x$. The inequality fails at $m-1$, so $d_{m-1}^2<2Q\sqrt{b_{m-1}}$ and $d_{m-1}<x$. So the block factor of this step is $L$, and $d_m\le Lx<x^2$. One step changes $n^2$ by $L^2$ and $\mu(b)$ by at most $e^2$, so $B=2e^2QL^2$ is enough. The rest follows from $x\le b_m\le2x$ and $1\ll\mu(b)\ll x^{1/8}$.
 
 *Prediction.* Holds as stated.
+
+## Part 7: the string tension of a single lattice is positive
+
+Written at 11:05 UTC on 2026-12-25, before any compile of this part.
+
+(G1) On every lattice of `TheoremTension` one has $\sigma>0$, without an open hypothesis. *Proof.* Use the detector of YM-R110xw for one copy with $O=c\,f$, $f=\exp(-2\beta\sum a_0(U_p))$ the flip of one stack of $\ell^2$ plaquettes and $c=e^{-2\beta\ell^2}$. Then $0\le O\le1$ and the error $O-cf$ is zero. So $\Delta E(y)\ge\frac2\ell\log(1+2c)$ for all $y>\ell/2$, and the step from one circle to all circles (part 5) gives $\sigma\ge\frac{e}{6\cdot2^i\ell^2}$ with $e=2\log(1+2c)$ and $2^i$ of the order $\log(1/e)$.
+
+This bound is far from uniform in the cutoff: $\ell$ is counted in lattice units, so $c$ goes to zero like $e^{-2\beta_N\ell_N^2}$. It only says that at a fixed cutoff the theory, which has two long directions, confines like every two-dimensional gauge theory with a finite coupling. What (W) adds is the uniformity.
+
+*Prediction.* Holds as stated.
