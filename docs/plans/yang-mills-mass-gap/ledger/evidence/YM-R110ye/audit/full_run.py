@@ -95,7 +95,7 @@ def check(files, out):
         p = Path(out, m + '.log')
         if not p.exists() or not Path(out, m + '.olean').exists(): bad.append((m, 'no log or no object')); continue
         n += 1; t = p.read_text()
-        for x in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t):
+        for x in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", t):
             lines += 1; a = {y.strip() for y in x.group(2).split(',') if y.strip()}
             if not a <= OK: bad.append((m, x.group(1), sorted(a)))
         none += len(re.findall('does not depend on any axioms', t))

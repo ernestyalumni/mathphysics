@@ -1,0 +1,238 @@
+def OnePage.TheoremJointPi : Prop :=
+∃ D, ∀ (η : ℝ), 0 < η → OnePage.TheoremJoint (Real.pi - η) (Real.pi + η) η D
+def OnePage.TheoremJoint : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun a b u D =>
+  ∃ C k,
+    ∀ (β₀ : ℝ),
+      ∃ P d β σ μ,
+        (β₀ ≤ β 0 ∧
+            100 * (Real.log (β 0) ^ 2 + 1) ≤ ↑P ∧
+              ↑P ≤ C * Real.log (β 0) ^ k ∧
+                d 0 = 1 ∧
+                  (∀ (N : ℕ), 3 ^ N ≤ d N) ∧
+                    (∀ (N : ℕ), |β N - β 0 - 11 / (3 * Real.pi ^ 2) * Real.log ↑(d N)| ≤ Real.log ↑(d N) / 10 ^ 6) ∧
+                      Filter.Tendsto (fun N => β N / Real.log ↑(d N)) Filter.atTop (nhds (11 / (3 * Real.pi ^ 2)))) ∧
+          (∀ (N : ℕ), OnePage.OnLattice a b (P * d N) (β N) (σ N) (μ N)) ∧
+            (∀ (N : ℕ), σ N * ↑(P * d N) ^ 2 ≤ u) ∧
+              (∃ s₀, 0 < s₀ ∧ ∀ (N : ℕ), s₀ ≤ σ N * ↑(P * d N) ^ 2) ∧
+                (∃ m, ∀ (N : ℕ), m ≤ N → Real.exp (-(D * β 0)) ≤ σ N * ↑(P * d N) ^ 2) ∧
+                  ∃ φ s e,
+                    StrictMono φ ∧
+                      Real.exp (-(D * β 0)) ≤ s ∧
+                        s ≤ u ∧ OnePage.InTheLimit a b (fun n => P * d (φ n)) (fun n => β (φ n)) (fun n => σ (φ n)) s e
+structure OnePage.OnLattice (a b : ℝ) (l : ℕ) (β σ : ℝ) (μ : MeasureTheory.Measure OnePage.ZField) : Prop
+number of parameters: 6
+fields:
+  OnePage.OnLattice.box : OnePage.OneBox l β
+  OnePage.OnLattice.gap : ∀ (ε : ℝ),
+      ε = 1 ∨ ε = -1 →
+        ∀ (y : ℕ),
+          6 * l ≤ y →
+            (∃ ι lam top, OnePage.Reads (OnePage.Abox l ε β) y lam top) ∧
+              ∀ (ι : Type) (lam : ι → ℝ) (top : ι),
+                OnePage.Reads (OnePage.Abox l ε β) y lam top →
+                  ∀ (j : ι), j ≠ top → lam j ≤ Real.exp (-(13 / 10) / ↑l) * lam top
+  OnePage.OnLattice.mass : ∀ (j : ℕ), 1 ≤ j → OnePage.MassBetween l β (j * l) a b
+  OnePage.OnLattice.flux : OnePage.TensionBox l β σ
+  OnePage.OnLattice.plane : OnePage.PlaneState l β μ
+  OnePage.OnLattice.decay : ∀ (w : ℕ), OnePage.Decorrelates l μ w
+  OnePage.OnLattice.loops : OnePage.AreaLaw μ σ
+constructor:
+  OnePage.OnLattice.mk {a b : ℝ} {l : ℕ} {β σ : ℝ} {μ : MeasureTheory.Measure OnePage.ZField} (box : OnePage.OneBox l β)
+    (gap :
+      ∀ (ε : ℝ),
+        ε = 1 ∨ ε = -1 →
+          ∀ (y : ℕ),
+            6 * l ≤ y →
+              (∃ ι lam top, OnePage.Reads (OnePage.Abox l ε β) y lam top) ∧
+                ∀ (ι : Type) (lam : ι → ℝ) (top : ι),
+                  OnePage.Reads (OnePage.Abox l ε β) y lam top →
+                    ∀ (j : ι), j ≠ top → lam j ≤ Real.exp (-(13 / 10) / ↑l) * lam top)
+    (mass : ∀ (j : ℕ), 1 ≤ j → OnePage.MassBetween l β (j * l) a b) (flux : OnePage.TensionBox l β σ)
+    (plane : OnePage.PlaneState l β μ) (decay : ∀ (w : ℕ), OnePage.Decorrelates l μ w) (loops : OnePage.AreaLaw μ σ) :
+    OnePage.OnLattice a b l β σ μ
+structure OnePage.InTheLimit (a b : ℝ) (l : ℕ → ℕ) (β σ : ℕ → ℝ) (s : ℝ) (e : ℕ → ℝ) : Prop
+number of parameters: 7
+fields:
+  OnePage.InTheLimit.spectrum : OnePage.SpectrumLimit l β
+  OnePage.InTheLimit.first : ∀ (ε : ℝ),
+      ε = 1 ∨ ε = -1 →
+        ∀ (j : ℕ), 6 ≤ j → ∀ (r : ℕ → ℝ), OnePage.LimitAt l β ε j r → Real.exp (-b) ≤ r 0 ∧ r 0 ≤ Real.exp (-a)
+  OnePage.InTheLimit.tension : Filter.Tendsto (fun n => σ n * ↑(l n) ^ 2) Filter.atTop (nhds s)
+  OnePage.InTheLimit.flux : ∀ (j : ℕ), 6 ≤ j → OnePage.FluxLimit l β j (e j)
+  OnePage.InTheLimit.linear : ∀ (j : ℕ), 6 ≤ j → |e j - s * ↑j| ≤ 11 / 8 * Real.exp (-↑j) / ↑j
+constructor:
+  OnePage.InTheLimit.mk {a b : ℝ} {l : ℕ → ℕ} {β σ : ℕ → ℝ} {s : ℝ} {e : ℕ → ℝ} (spectrum : OnePage.SpectrumLimit l β)
+    (first :
+      ∀ (ε : ℝ),
+        ε = 1 ∨ ε = -1 →
+          ∀ (j : ℕ), 6 ≤ j → ∀ (r : ℕ → ℝ), OnePage.LimitAt l β ε j r → Real.exp (-b) ≤ r 0 ∧ r 0 ≤ Real.exp (-a))
+    (tension : Filter.Tendsto (fun n => σ n * ↑(l n) ^ 2) Filter.atTop (nhds s))
+    (flux : ∀ (j : ℕ), 6 ≤ j → OnePage.FluxLimit l β j (e j))
+    (linear : ∀ (j : ℕ), 6 ≤ j → |e j - s * ↑j| ≤ 11 / 8 * Real.exp (-↑j) / ↑j) : OnePage.InTheLimit a b l β σ s e
+def OnePage.FluxLimit : (ℕ → ℕ) → (ℕ → ℝ) → ℕ → ℝ → Prop :=
+fun l β j e =>
+  ∀ (ι₀ ι₁ : ℕ → Type) (a₀ : (n : ℕ) → ι₀ n → ℝ) (t₀ : (n : ℕ) → ι₀ n) (a₁ : (n : ℕ) → ι₁ n → ℝ) (t₁ : (n : ℕ) → ι₁ n),
+    (∀ (n : ℕ), OnePage.Reads (OnePage.Abox (l n) 1 (β n)) (j * l n) (a₀ n) (t₀ n)) →
+      (∀ (n : ℕ), OnePage.Reads (OnePage.Abox (l n) (-1) (β n)) (j * l n) (a₁ n) (t₁ n)) →
+        Filter.Tendsto (fun n => ↑(l n) * Real.log (a₀ n (t₀ n) / a₁ n (t₁ n))) Filter.atTop (nhds e)
+def OnePage.OneBox : ℕ → ℝ → Prop :=
+fun l β =>
+  ∀ (ε : ℝ),
+    ε = 1 ∨ ε = -1 →
+      0 < OnePage.Abox l ε β (3 * l) (6 * l) ∧
+        OnePage.Abox l ε β (3 * l) (6 * l) ^ 2 ≤ Real.exp (84 / 10000) * OnePage.Abox l ε β (6 * l) (6 * l)
+def OnePage.Reads : (ℕ → ℕ → ℝ) → ℕ → {ι : Type} → (ι → ℝ) → ι → Prop :=
+fun F y {ι} lam top =>
+  (0 < lam top ∧ (∀ (j : ι), 0 ≤ lam j) ∧ (∀ (j : ι), lam j ≤ lam top) ∧ Summable fun j => lam j ^ 2) ∧
+    ∀ (x : ℕ), 2 ≤ x → F x y = ∑' (j : ι), lam j ^ x
+def OnePage.MassBetween : ℕ → ℝ → ℕ → ℝ → ℝ → Prop :=
+fun l β y a b =>
+  ∀ (ε : ℝ),
+    ε = 1 ∨ ε = -1 →
+      (∃ ι lam top, OnePage.Reads (OnePage.Abox l ε β) y lam top) ∧
+        ∀ (ι : Type) (lam : ι → ℝ) (top : ι),
+          OnePage.Reads (OnePage.Abox l ε β) y lam top →
+            (∀ (j : ι), j ≠ top → lam j ≤ Real.exp (-a / ↑l) * lam top) ∧
+              ∃ j, j ≠ top ∧ Real.exp (-b / ↑l) * lam top ≤ lam j
+def OnePage.TensionBox : ℕ → ℝ → ℝ → Prop :=
+fun l β σ =>
+  ∀ (y : ℕ),
+    6 * l ≤ y →
+      (∀ (ε : ℝ), ε = 1 ∨ ε = -1 → ∃ ι a t, OnePage.Reads (OnePage.Abox l ε β) y a t) ∧
+        ∀ (ι₀ ι₁ : Type) (a₀ : ι₀ → ℝ) (t₀ : ι₀) (a₁ : ι₁ → ℝ) (t₁ : ι₁),
+          OnePage.Reads (OnePage.Abox l 1 β) y a₀ t₀ →
+            OnePage.Reads (OnePage.Abox l (-1) β) y a₁ t₁ →
+              |Real.log (a₀ t₀ / a₁ t₁) - σ * ↑y| ≤ 11 / 8 * Real.exp (-(↑y / ↑l)) / ↑y
+structure OnePage.PlaneState (l : ℕ) (β : ℝ) (μ : MeasureTheory.Measure OnePage.ZField) : Prop
+number of parameters: 3
+fields:
+  OnePage.PlaneState.prob : MeasureTheory.IsProbabilityMeasure μ
+  OnePage.PlaneState.inv : ∀ (t s : ℤ), MeasureTheory.Measure.map (OnePage.move t s) μ = μ
+  OnePage.PlaneState.limit : ∀ (u v : ℕ) (F : OnePage.ZField → ℝ) (a : ℝ),
+      Measurable F →
+        (∀ (U : OnePage.ZField), |F U| ≤ a) →
+          OnePage.On u v F →
+            ∀ (x y : ℕ),
+              6 * l ≤ min x y →
+                4 * max u v ≤ min x y →
+                  |(OnePage.state l β x y fun U => F (OnePage.unwrap U)) - ∫ (U : OnePage.ZField), F U ∂μ| ≤
+                    3 * a * Real.exp (-(13 / 40) * ↑(min x y) / ↑l)
+constructor:
+  OnePage.PlaneState.mk {l : ℕ} {β : ℝ} {μ : MeasureTheory.Measure OnePage.ZField}
+    (prob : MeasureTheory.IsProbabilityMeasure μ)
+    (inv : ∀ (t s : ℤ), MeasureTheory.Measure.map (OnePage.move t s) μ = μ)
+    (limit :
+      ∀ (u v : ℕ) (F : OnePage.ZField → ℝ) (a : ℝ),
+        Measurable F →
+          (∀ (U : OnePage.ZField), |F U| ≤ a) →
+            OnePage.On u v F →
+              ∀ (x y : ℕ),
+                6 * l ≤ min x y →
+                  4 * max u v ≤ min x y →
+                    |(OnePage.state l β x y fun U => F (OnePage.unwrap U)) - ∫ (U : OnePage.ZField), F U ∂μ| ≤
+                      3 * a * Real.exp (-(13 / 40) * ↑(min x y) / ↑l)) :
+    OnePage.PlaneState l β μ
+def OnePage.Decorrelates : ℕ → MeasureTheory.Measure OnePage.ZField → ℕ → Prop :=
+fun l μ w =>
+  ∀ (u v : ℕ) (F G : OnePage.ZField → ℝ) (a b : ℝ),
+    Measurable F →
+      Measurable G →
+        (∀ (U : OnePage.ZField), |F U| ≤ a) →
+          (∀ (U : OnePage.ZField), |G U| ≤ b) →
+            OnePage.On u v F →
+              OnePage.On u v G →
+                ∀ (t s : ℤ) (r : ℕ),
+                  u ≤ w ∧ ↑u + ↑r ≤ |t| ∨ v ≤ w ∧ ↑v + ↑r ≤ |s| →
+                    |∫ (U : OnePage.ZField), F U * G (OnePage.move t s U) ∂μ -
+                          (∫ (U : OnePage.ZField), F U ∂μ) * ∫ (U : OnePage.ZField), G U ∂μ| ≤
+                      a * b * Real.exp (-(13 / 10) * ↑r / ↑l)
+def OnePage.AreaLaw : MeasureTheory.Measure OnePage.ZField → ℝ → Prop :=
+fun μ σ => ∀ (z : Fin 4 → ℤ) (R T : ℕ), |∫ (U : OnePage.ZField), OnePage.wloop z R T U ∂μ| ≤ Real.exp (-(σ * (↑R * ↑T)))
+def OnePage.SpectrumLimit : (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun l β =>
+  ∀ (ε : ℝ),
+    ε = 1 ∨ ε = -1 →
+      ∀ (j : ℕ),
+        6 ≤ j →
+          (∃ ι lam top, ∀ (n : ℕ), OnePage.Reads (OnePage.Abox (l n) ε (β n)) (j * l n) (lam n) (top n)) ∧
+            ∃ r, OnePage.LimitAt l β ε j r
+def OnePage.LimitAt : (ℕ → ℕ) → (ℕ → ℝ) → ℝ → ℕ → (ℕ → ℝ) → Prop :=
+fun l β ε j r =>
+  Antitone r ∧
+    (∀ (k : ℕ), 0 ≤ r k) ∧
+      (∀ (k : ℕ), r k ≤ Real.exp (-(13 / 10))) ∧
+        ∀ (t : ℝ),
+          3 < t →
+            (Summable fun k => r k ^ t) ∧
+              ∀ (x : ℕ → ℕ),
+                Filter.Tendsto (fun n => ↑(x n) / ↑(l n)) Filter.atTop (nhds t) →
+                  ∀ (ι : ℕ → Type) (lam : (n : ℕ) → ι n → ℝ) (top : (n : ℕ) → ι n),
+                    (∀ (n : ℕ), OnePage.Reads (OnePage.Abox (l n) ε (β n)) (j * l n) (lam n) (top n)) →
+                      Filter.Tendsto (fun n => OnePage.Abox (l n) ε (β n) (x n) (j * l n) / lam n (top n) ^ x n)
+                        Filter.atTop (nhds (1 + ∑' (k : ℕ), r k ^ t))
+def OnePage.Abox : ℕ → ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun l ε β x y =>
+  if h : x ≠ 0 ∧ y ≠ 0 ∧ l ≠ 0 then (OnePage.Z (OnePage.bx x y l) false β + ε * OnePage.Z (OnePage.bx x y l) true β) / 2
+  else 0
+def OnePage.Z : (L : Fin 4 → ℕ) → [∀ (i : Fin 4), NeZero (L i)] → Bool → ℝ → ℝ :=
+fun L [∀ (i : Fin 4), NeZero (L i)] b β =>
+  ∫ (U : OnePage.Field L), Real.exp (-β * OnePage.action b U) ∂MeasureTheory.Measure.pi fun x => OnePage.haar
+def OnePage.state : (l : ℕ) → ℝ → (x y : ℕ) → (OnePage.Field (OnePage.bx x y l) → ℝ) → ℝ :=
+fun l β x y F =>
+  if h : x ≠ 0 ∧ y ≠ 0 ∧ l ≠ 0 then
+    ((∫ (U : OnePage.Field (OnePage.bx x y l)),
+          F U * Real.exp (-β * OnePage.action false U) ∂MeasureTheory.Measure.pi fun x => OnePage.haar) +
+        ∫ (U : OnePage.Field (OnePage.bx x y l)),
+          F U * Real.exp (-β * OnePage.action true U) ∂MeasureTheory.Measure.pi fun x => OnePage.haar) /
+      (OnePage.Z (OnePage.bx x y l) false β + OnePage.Z (OnePage.bx x y l) true β)
+  else 0
+def OnePage.action : {L : Fin 4 → ℕ} → [∀ (i : Fin 4), NeZero (L i)] → Bool → OnePage.Field L → ℝ :=
+fun {L} [∀ (i : Fin 4), NeZero (L i)] b U =>
+  ∑ x, ∑ i, ∑ j, if i < j then 1 - OnePage.sign b x i j * OnePage.a0 (OnePage.plaq U x i j) else 0
+def OnePage.sign : {L : Fin 4 → ℕ} → Bool → OnePage.Box L → Fin 4 → Fin 4 → ℝ :=
+fun {L} b x i j =>
+  if i = 2 ∧ j = 3 ∧ x 2 = -1 ∧ x 3 = -1 ∨ b = true ∧ i = 0 ∧ j = 1 ∧ x 0 = -1 ∧ x 1 = -1 then -1 else 1
+def OnePage.plaq : {L : Fin 4 → ℕ} → OnePage.Field L → OnePage.Box L → Fin 4 → Fin 4 → ↥OnePage.SU2 :=
+fun {L} U x i j => U (x, i) * U (x + OnePage.e i, j) * (U (x + OnePage.e j, i))⁻¹ * (U (x, j))⁻¹
+def OnePage.haar : MeasureTheory.Measure ↥OnePage.SU2 :=
+MeasureTheory.Measure.haarMeasure ⊤
+def OnePage.a0 : ↥OnePage.SU2 → ℝ :=
+fun u => (↑u).trace.re / 2
+@[reducible] def OnePage.SU2 : Submonoid (Matrix (Fin 2) (Fin 2) ℂ) :=
+Matrix.specialUnitaryGroup (Fin 2) ℂ
+@[reducible] def OnePage.Field : (Fin 4 → ℕ) → Type :=
+fun L => OnePage.Box L × Fin 4 → ↥OnePage.SU2
+@[reducible] def OnePage.Box : (Fin 4 → ℕ) → Type :=
+fun L => (i : Fin 4) → ZMod (L i)
+def OnePage.bx : ℕ → ℕ → ℕ → Fin 4 → ℕ :=
+fun x y l => ![x, y, l, l]
+def OnePage.e : {L : Fin 4 → ℕ} → Fin 4 → OnePage.Box L :=
+fun {L} i => Pi.single i 1
+@[reducible] def OnePage.ZField : Type :=
+(Fin 4 → ℤ) × Fin 4 → ↥OnePage.SU2
+def OnePage.On : ℕ → ℕ → (OnePage.ZField → ℝ) → Prop :=
+fun u v F => ∀ (U U' : OnePage.ZField), (∀ q ∈ OnePage.rect u v, U q = U' q) → F U = F U'
+def OnePage.rect : ℕ → ℕ → Set ((Fin 4 → ℤ) × Fin 4) :=
+fun u v =>
+  {q |
+    0 ≤ q.1 0 ∧ (if q.2 = 0 then q.1 0 + 1 else q.1 0) ≤ ↑u ∧ 0 ≤ q.1 1 ∧ (if q.2 = 1 then q.1 1 + 1 else q.1 1) ≤ ↑v}
+def OnePage.move : ℤ → ℤ → OnePage.ZField → OnePage.ZField :=
+fun t s U q => U (q.1 + ![t, s, 0, 0], q.2)
+def OnePage.go : (Fin 4 → ℤ) → Fin 4 → ℕ → Fin 4 → ℤ :=
+fun z i n j => if j = i then z j + ↑n else z j
+def OnePage.unwrap : {L : Fin 4 → ℕ} → OnePage.Field L → OnePage.ZField :=
+fun {L} U q => U (fun i => ↑(q.1 i), q.2)
+def OnePage.segment : OnePage.ZField → (Fin 4 → ℤ) → Fin 4 → ℕ → ↥OnePage.SU2 :=
+fun U z i x => Nat.brecOn x (OnePage.segment._f U z i)
+def OnePage.wloop : (Fin 4 → ℤ) → ℕ → ℕ → OnePage.ZField → ℝ :=
+fun z R T U =>
+  OnePage.a0
+    (OnePage.segment U z 0 R * OnePage.segment U (OnePage.go z 0 R) 1 T * (OnePage.segment U (OnePage.go z 1 T) 0 R)⁻¹ *
+      (OnePage.segment U z 1 T)⁻¹)
+@[reducible] def YMR110x.SU2 : Submonoid (Matrix (Fin 2) (Fin 2) ℂ) :=
+Matrix.specialUnitaryGroup (Fin 2) ℂ
+@[implicit_reducible] def YMR110x.instMeasurableSpaceSubtypeMatrixFinOfNatNatComplexMemSubmonoidSU2 : MeasurableSpace
+  ↥YMR110x.SU2 :=
+borel ↥YMR110x.SU2
+'OnePage.TheoremJointPi' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,7 +6,7 @@
 'OnePage.limit_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnePage.limit_flux_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
 STATEMENT of OnePage.TheoremJointPi
-  constants: 4772; from the source: 0, in 0 of its modules; from our own files: 66
+  constants: 4771; from the source: 0, in 0 of its modules; from our own files: 65
   axioms: [Classical.choice, Quot.sound]
   opaque constants: 19; of the source or of our own files: []
   changed declarations of the source: []; changed theorems: []
@@ -46,7 +46,6 @@ STATEMENT of OnePage.TheoremJointPi
  OnePage.TheoremJoint._proof_2,
  OnePage.TheoremJoint._proof_3,
  OnePage.TheoremJoint._proof_4,
- OnePage.TheoremJoint._proof_5,
  OnePage.TheoremJointPi,
  OnePage.Z,
  OnePage.ZField,
@@ -78,7 +77,7 @@ STATEMENT of OnePage.TheoremJointPi
  YMR110x.instIsTopologicalGroupSubtypeMatrixFinOfNatNatComplexMemSubmonoidSU2,
  YMR110x.instMeasurableSpaceSubtypeMatrixFinOfNatNatComplexMemSubmonoidSU2]
 PROOF of YM.Bridge.theorem_joint_pi
-  constants: 140568; from the source: 53312, in 3186 of its modules; from our own files: 5333
+  constants: 140570; from the source: 53312, in 3182 of its modules; from our own files: 5335
   axioms: [Classical.choice, Quot.sound, propext]
   opaque constants: 58; of the source or of our own files: []
   changed declarations of the source: [YM.Gauge.Simple,
@@ -88,7 +87,7 @@ PROOF of YM.Bridge.theorem_joint_pi
  YM.Gauge.invariant_scalar,
  YM.Gauge.minusKilling_group,
  YM.StressFlux.bilinear_real]
-  our own files: 211: [ActionBounds,
+  our own files: 212: [ActionBounds,
  AltAny,
  AltCirc,
  AltDiff,
@@ -127,6 +126,7 @@ PROOF of YM.Bridge.theorem_joint_pi
  Copies,
  CopyCasimir,
  CostNum,
+ CouplingSize,
  Criterion,
  CutAction,
  Decay0,
