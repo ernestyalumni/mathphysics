@@ -4,11 +4,16 @@ import BridgeRare
 import CirclesMain
 import TensionPage
 /-!
-# YM-R110yb: the conditional theorem on the string tension
+# YM-R110yb: the string tension from a statement on one window of one level
+
+**Status.**  The hypothesis `HypothesisWindow` of this file was open when the file was written.  It is proved since (`window_holds` in
+`StringTension.lean` of YM-R110sd, by `claude-mac-b`).  So the conclusion of `string_tension` holds without an open hypothesis
+(`string_tension_holds`, in the same file).
 
 `κ = m₀ m₁` copies of SU(2), `m₀ = 6 q₀`, `m₁ = 6 q₁`, and `c₀ = exp (-C' b / κ)`, where `b` is the inverse coupling of level `m`.
 
-* `WindowAt`: **what is still open.**  Two functions `Φ`, `T` of the window of level `m` with values in `[0, 1]`, `T = 1` on every field without
+* `WindowAt`: **the statement on the window**, for one history, one level and one depth: two functions `Φ`, `T` of the window of level `m`
+  with values in `[0, 1]`, `T = 1` on every field without
   a large plaquette, for which the sum over the sectors `four` is at most `c₀^4 (ε₁ M + ε₂ Z)`.  (YM-R110sd describes `Φ` and `T`.)
 * `tension_at_level`: `WindowAt` at a level of the first stage, whose lattice has a side between `bar^(1/8)` and `bar^(1/4)`, gives a string
   tension on the finest lattice, for every depth.  The weight of `1 - T` is no longer a hypothesis (`BridgeRare.lean`).
@@ -17,9 +22,9 @@ import TensionPage
 * **`string_tension`**: `HypothesisWindow m₀ m₁ C'` with `4 C' < m₀ m₁` implies `OnePage.TheoremStringTension` (`TensionPage.lean`): sequences
   of lattices with a string tension between `s / l^2` and `1 / (2000 l^2)`, with one number `s > 0` for all cutoffs `N ≥ m`.
 
-**What the statements do not say.**  `HypothesisWindow` is not proved here.  The two short directions stay a torus of side `l` with a twist, and
-nothing is said about `ℝ⁴`.  The energy of the flux is that of the box with two short directions; a linear growth of it does not need a group
-that is not abelian.
+**What the statements do not say.**  `HypothesisWindow` is not proved in this file.  The two short directions stay a torus of side `l` with a
+twist, and nothing is said about `ℝ⁴`.  The energy of the flux is that of the box with two short directions; a linear growth of it does not
+need a group that is not abelian.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -33,12 +38,12 @@ open YMR110x (Z bx Z_pos Abox Abox_eq Strip Reads cost fluxE flDelta mm)
 open YMR110x.Det (tension_ex area_of_one index_ex flux_upper tension_upper)
 open OnePage (OneBox TensionBox TheoremStringTension)
 
-/-! ### The open hypothesis -/
+/-! ### The hypothesis on the window -/
 
 /-- The number `c₀ = exp (-C' b / κ)`, `b` the inverse coupling of level `m`. -/
 def cNum {G : Gauge} (A : History G) (m : ℕ) (C' κ : ℝ) : ℝ := Real.exp (-(C' * A.levels.clock.hatBeta m / κ))
 
-/-- **What is still open**, for one history, one level `m` and one depth `N`. -/
+/-- **The statement on the window**, for one history, one level `m` and one depth `N`. -/
 def WindowAt {C : Type} [AddCommGroup C] [Fintype C] [DecidableEq C] (A : History (pairGroup C)) (N p m : ℕ) (c₀ ε₁ ε₂ : ℝ) : Prop :=
   ∃ (w : ℕ) (Φ T : Config (pairGroup C) (A.S.side m p) → ℝ), 30 * (A.levels.clock.J m + 5) + 1 ≤ w ∧
     Interior (win (A.S.side m p) w (false, false)) (cx Φ) ∧ Interior (win (A.S.side m p) w (false, false)) (cx T) ∧
@@ -49,7 +54,8 @@ def WindowAt {C : Type} [AddCommGroup C] [Fintype C] [DecidableEq C] (A : Histor
       ∂prior (pairGroup C) (A.S.side m p)) ≤ M) →
         |four (A.rep N p m).eval Φ T c₀| ≤ c₀^4 * (ε₁ * M + ε₂ * partition (pairGroup C) (A.S.side N p) (A.β N p N))
 
-/-- **The open hypothesis.**  The constants of the first stage are chosen first.  Then, for every `δ > 0`, every `k` and arbitrarily large
+/-- **The hypothesis on the window** (proved in YM-R110sd).  The constants of the first stage are chosen first.  Then, for every `δ > 0`,
+every `k` and arbitrarily large
 bars, there are a history and a level `m` of its first stage with `WindowAt` for all depths `N > m`, with the errors `δ` and
 `exp (-(log bar)^k)`. -/
 def HypothesisWindow (m₀ m₁ : ℕ) [NeZero m₀] [NeZero m₁] (C' : ℝ) : Prop :=
@@ -246,7 +252,7 @@ section Rect
 variable {m₀ m₁ q₀ q₁ : ℕ} [NeZero m₀] [NeZero m₁] [NeZero q₀] [NeZero q₁]
 
 /-- **The conditional theorem on the string tension.**  For the group with `m₀ m₁` copies of SU(2), `m₀ = 6 q₀`, `m₁ = 6 q₁`, and a number
-`C'` with `4 C' < m₀ m₁`: the open hypothesis on the window implies that there are sequences of lattices with a string tension of at least
+`C'` with `4 C' < m₀ m₁`: the hypothesis on the window implies that there are sequences of lattices with a string tension of at least
 `s / l^2` and at most `1 / (2000 l^2)` on all lattices from some depth on, with one number `s > 0`. -/
 theorem string_tension (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) {C' : ℝ} (hC0 : 0 ≤ C') (hC1 : 4 * C' < m₀ * m₁)
     (HW : HypothesisWindow m₀ m₁ C') : TheoremStringTension := by

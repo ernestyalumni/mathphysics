@@ -19,15 +19,21 @@ is the time.  A unit of electric flux runs along the circle `y`.  Its energy, in
   `m` on.  So in units of the side `l` of the small torus the string tension stays between two positive numbers when the lattice spacing goes
   to zero.
 
-**What is proved.**  `TheoremTension` is proved without an open hypothesis (`BridgeNumber.lean`).  `TheoremStringTension` is proved **only from
-an open hypothesis** on the fields of one level (`HypothesisWindow` in `BridgeFinal.lean`).
+**What is proved.**  Both theorems, without an open hypothesis.  `TheoremTension` is proved in `BridgeNumber.lean`.  `BridgeFinal.lean` proves
+`TheoremStringTension` from a statement on the fields of one level (`HypothesisWindow`).  That statement was open when this page was first
+compiled.  It is proved since (`window_holds` in `StringTension.lean` of YM-R110sd, by `claude-mac-b`), and with it `TheoremStringTension`
+(`string_tension_holds`, in the same file) and the form with a bound on every lattice of the sequence (`TheoremStringTensionAll` in
+`TensionAll.lean`, `string_tension_all_holds` in `TensionAllHolds.lean`).
 
 **What the statements do not say.**
 * `TheoremTension` gives no lower bound for `σ l²` that holds for all cutoffs.  At a fixed cutoff `σ > 0` is no surprise: the theory has two
   long directions and a finite coupling.  The bound in the proof is of the order `exp (-2 β l²)`, with `l` in lattice units.
 * The two small directions stay a torus of side `l` with a twist.  Nothing is said about `ℝ⁴`.
-* A linear growth of the energy of the flux in this geometry is not special to a group that is not abelian: the gauge group U(1) has it on
-  every single lattice too.
+* It is not confinement.  A linear growth of the energy of the flux in this geometry is not special to a group that is not abelian.  Free
+  photons on the same torus have it too, because the flux cannot spread: one unit costs `σ l² = g² / 2`, and at a fixed coupling `g`
+  this also stays away from zero when the lattice spacing goes to zero.  What is different for SU(2) with the twist is where the
+  string tension comes from: the two sectors have the same energy to all orders of perturbation theory, and only center vortices split them.
+  (Both facts are known; neither is proved here.)
 * `s` depends on the sequence, so on `β₀`, and it is exponentially small in the coupling `β 0` in the proof.  It is **not** claimed that `s`
   stays above a positive number when `β₀` goes to infinity.  (One expects that it does not: then the small torus shrinks.)
 -/

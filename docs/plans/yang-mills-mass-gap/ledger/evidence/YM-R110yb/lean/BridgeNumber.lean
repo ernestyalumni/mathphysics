@@ -13,7 +13,8 @@ for all integers `y ≥ 6 l`, with a number `0 < σ ≤ 1 / (2000 l^2)` that dep
 * **`theorem_tension : OnePage.TheoremTension`**: the statement for sequences of lattices.
 
 **No lower bound for `σ l²` that holds for all cutoffs.**  The bound of this file goes to zero very fast when `l`, counted in lattice units, grows.
-For a uniform bound one needs `HypothesisWindow` (`BridgeFinal.lean`), which is open.
+A uniform bound follows from `HypothesisWindow` (`BridgeFinal.lean`).  That statement was open when this file was written; it is proved
+since in YM-R110sd, see `TensionAll.lean` and `TensionAllHolds.lean`.
 -/
 set_option autoImplicit false
 noncomputable section

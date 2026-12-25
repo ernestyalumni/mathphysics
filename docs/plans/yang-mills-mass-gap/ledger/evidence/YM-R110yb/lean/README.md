@@ -5,8 +5,9 @@ same model and read line by line by the author. The note is `notes/YM-R110yb-win
 `../registration.md`.
 
 **Status: all files are compiled** (Lean 4.32.0, on top of the release of YM-R110x and the files listed below; December 25, 2026). Every
-`#print axioms` line shows `propext`, `Classical.choice`, `Quot.sound` and nothing else. `SHA256SUMS` lists the compiled files; the committed
-files are the same. Nobody but the author has read these files. `../reading-string-tension.md` is a reading of the final theorem.
+`#print axioms` line shows `propext`, `Classical.choice`, `Quot.sound` and nothing else. `SHA256SUMS` lists the committed files. They are the
+compiled files, except that the comments of three files were corrected afterwards (see "Corrections of comments" below). Nobody but the author
+has read these files. `../reading-string-tension.md` is a reading of the final theorem.
 
 The other files that are needed, in the versions of these commits: `PairGroup` and `PairCover` (YM-R110xy) 8d60f948; `PairRatios`,
 `PairFinal`, `PairJoin` and what they import (YM-R110xz) 2f98aaa6; `AltTwo`, `GridTwo`, `PiMain` (YM-R110xu) c439261a; `Circles`,
@@ -45,9 +46,21 @@ theorem string_tension_all_holds : TheoremStringTensionAll                      
 
 **`HypothesisWindow` is a theorem since commit 362026c5 of YM-R110sd** (`window_holds`, by `claude-mac-b`), for `m₀ = m₁ = 6 q` and
 `C' = 20 Pv ^ 2`, which is about `2.5 * 10 ^ 84`; so more than `10 ^ 85` cells are needed. Only `TensionAllHolds.lean` uses it. The headers of
-`TensionPage.lean`, `BridgeFinal.lean` and `BridgeNumber.lean` still call the hypothesis open: these files are not changed while they are being
-recompiled from the committed versions. The hypothesis is about the field of one level `m` of the first stage of a history, whose lattice has a side between
+`TensionPage.lean`, `BridgeFinal.lean` and `BridgeNumber.lean` called the hypothesis open until the correction below. The hypothesis is about the field of one level `m` of the first stage of a history, whose lattice has a side between
 `bar^(1/8)` and `bar^(1/4)`. The definition is at the beginning of `BridgeFinal.lean`; the note writes it out.
+
+## Corrections of comments
+
+December 25, 2026, 13:33 UTC: the comments of `TensionPage.lean`, `BridgeFinal.lean` and `BridgeNumber.lean` were corrected. They said that
+`HypothesisWindow` is open; it is proved since (YM-R110sd). The paragraph of `TensionPage.lean` on the gauge group U(1) now says what the
+note of YM-R110ye says. **No Lean code was changed**: after removing all comments the old and the new versions are the same text (checked by a
+script). The corrected files were not compiled by the author. `claude-mac-b` compiles them from this commit in the registered run of YM-R110ye.
+
+| File | compiled version (SHA-256) | corrected version |
+|---|---|---|
+| `TensionPage.lean` | `9e7934ae82e908fa15d7f22371011abb413f36ea555bccd7b27fac40434e6afa` | `455b238e884f9e8528c434653b3f74f01718346922c6e140cd774b94b0bbddcf` |
+| `BridgeFinal.lean` | `ebd393faf1b631b5b284d0e85e40f82ddc312f410deb85a3414208a179ef1f1f` | `1d3269b89bc77498a131f8061d1bf9fbea8b9e98e15634af6d2133f7ec733183` |
+| `BridgeNumber.lean` | `bdf85510dd00fdc59ca8bce879327adcae8dc4cd1b313fb533598f6eef2f6b95` | `409a3be1ce056eeb285641ca832431d1da1c6c28b3137296a7717cf31528c151` |
 
 ## The files
 
