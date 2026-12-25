@@ -1,0 +1,11 @@
+lower ends -log(rho_c)/c and -log(r_a)/c, before the limit b -> infinity is relaxed
+c     charge 1   charge 2   charge 3   charge 0   largest entry of kappa^E_k
+3     1.832      1.832      2.751      2.982      1.72e-3
+5     2.308      2.308      3.437      4.215      3.92e-6
+7     2.523      2.523      3.701      4.760      8.57e-9
+15    2.828      2.828      4.072      5.523      1.51e-19
+31    2.978      2.978      4.252      5.892      3.20e-41
+101   3.086      3.086      4.378      6.152      1.80e-136
+limits 3.142      3.142      4.443      6.283
+
+recursion: worst ratio new/claimed: neutral 0.702, charged 0.942 (must be <= 1)

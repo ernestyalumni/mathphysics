@@ -1,0 +1,17 @@
+c      K       Q_c          -log(Q_c)/c   3 K Q_c
+3      36      1.617e-2    1.375         1.75e0
+5      100     3.752e-5    2.038         1.13e-2
+7      196     8.224e-8    2.331         4.84e-5
+15     900     1.451e-18    2.738         3.92e-15
+31     3844    3.073e-40    2.935         3.54e-36
+101    40804   1.724e-135    3.072         2.11e-130
+
+Lemma 2: s <= 0.5317 p for p <= 1/9 (text .54)
+p_1(M,y) <= 2.0307 kappa_i (text 2.031), at most 0.1069 < 1/9 = 0.1111
+s(M;y) <= 0.4569 Q^(2^i) (text .46); s(M;2M) <= 0.2250 Q^(2^i) (text .2251)
+
+Proposition 3 (u = .1): sigma = 0.4675 u and 0.2276 u
+steps 0.9787 + 0.4655 + 0.8279 = 2.2720 (text .98 + .47 + .83 = 2.28, claimed 3)
+
+Proposition 9 (kappa <= .01): c_3 <= 8.164 kappa_i (text 8.2), 0.0816 < 1/9
+next kappa <= 38.66 kappa_i^2 (text 40); volume error 12.31 kappa_i (text 15); gap factor 0.110 (must be <= 1)
