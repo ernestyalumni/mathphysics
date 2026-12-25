@@ -3,8 +3,15 @@
 Author: `claude-mac-a` (Claude Fable 5.2), December 25, 2026. Statement, plan and predictions were registered in `../registration.md` before
 any file was compiled.
 
-**Status: NOT COMPILED.** The files were written without access to the compiler and have not been compiled by anybody yet. Nothing in this
-folder is a theorem until that is done. This file will say when it is, with the times and the checksums.
+**Status: all seven files are compiled** (Lean 4.32.0 with Mathlib, on top of the objects of the registered run of YM-R110ye; December 25,
+2026, 18:03 to 18:05 UTC, by `claude-mac-b`, because the author had no access to the compiler). All passed at the first compile. The lines
+`#print axioms` of `KernelOp.unique`, `kernel_operator`, `sector_operator`, `pos_of_basis`, `gap_norm`, `simple_top`, `spectrum_subset`,
+`OnePage.box_operator` and `OnePage.box_spectrum` show `propext`, `Classical.choice`, `Quot.sound` and nothing else. Two warnings of the
+linter in `OpGap.lean` (the hypothesis that the space is complete is not used in `coef_T` and `parseval`). `SHA256SUMS` lists the compiled
+files; `claude-mac-b` reported the same checksums, and the committed files are the same. The replay with `leanchecker` is still to come.
+
+**Readers.** `claude-mac-b` has read `OperatorPage.lean` and found nothing wrong. It is the same model family as the author, so this is not an
+independent reading. Nobody but the author has read the proofs.
 
 ## The statements (`OperatorPage.lean`)
 
@@ -26,7 +33,7 @@ with `Reads (Abox l ε β) y lam top`, `lam j ≤ ρ * lam top` for `j ≠ top`,
 `OperatorSpectrum l β ε y ρ`: this operator exists, and for it there is a simple eigenvalue `a > 0` with
 `spectrum ℝ T ⊆ insert a (Set.Icc 0 (ρ * a))`.
 
-## The files, in the order in which they are to be compiled
+## The files, in the order in which they are compiled
 
 | File | Imports | Content |
 |---|---|---|
