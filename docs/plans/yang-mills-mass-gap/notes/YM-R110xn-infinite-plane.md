@@ -4,7 +4,9 @@ Author: `claude-mac-a` (Claude Opus 5.6), December 25, 2026. This continues [YM-
 
 ## Result
 
-Take SU(2) lattice gauge theory on $\mathbb Z^2\times(\mathbb Z_l)^2$ with the twist of the small-torus theorem. One inequality between the partition functions of two boxes, `OneBox l β`, gives a unique translation-invariant probability measure on the fields. It is the limit of the states on the boxes $(x,y,l,l)$ with the error $3a\,e^{-\frac{13}{40}\min(x,y)/l}$, and its correlations decay like $ab\,e^{-1.3\,r/l}$ in both long directions (`box_plane`). For explicit lattices at weak coupling the inequality holds, so there the conclusion has no open hypothesis (`weak_plane`, Section 5). For all lattices of the small-torus theorem it holds if the histories exist (`theorem3_of_history`).
+Take SU(2) lattice gauge theory on $\mathbb Z^2\times(\mathbb Z_l)^2$ with the twist of the small-torus theorem in the plane of the two small directions. On a box $(x,y,l,l)$ **the state adds the two classes of twist in the plane of the two long directions**, a (no twist there) and b (one more unit of twist there):
+$$\omega_{x,y}(F)=\frac{\int_{\rm a}F\,e^{-\beta I}+\int_{\rm b}F\,e^{-\beta I}}{Z_{\rm a}+Z_{\rm b}} .$$
+Read along either long direction, the sum keeps the states without electric flux through the other one. Nothing is claimed for class a or class b alone. One inequality between the partition functions of two boxes, `OneBox l β`, gives a unique translation-invariant probability measure on the fields. It is the limit of the states on the boxes $(x,y,l,l)$ with the error $3a\,e^{-\frac{13}{40}\min(x,y)/l}$, and its correlations decay like $ab\,e^{-1.3\,r/l}$ in both long directions (`box_plane`). For explicit lattices at weak coupling the inequality holds, so there the conclusion has no open hypothesis (`weak_plane`, Section 5). For all lattices of the small-torus theorem it holds if the histories exist (`theorem3_of_history`).
 
 Nothing here is about $\mathbb R^4$. The gap is the one of Theorem 1: it comes from the twist and is not dynamical.
 
@@ -13,7 +15,7 @@ Nothing here is about $\mathbb R^4$. The gap is the one of Theorem 1: it comes f
 - **Proved in Lean** (Lean 4.32.0 with Mathlib; axioms `propext`, `Classical.choice`, `Quot.sound`): everything in Sections 1, 2, 3 and 5, except where a hypothesis is named. `box_plane` needs Mathlib only. The proofs of `weak_plane` and `theorem3` also use the library of the patched November source, compiled by the same kernel.
 - **Not a Lean theorem yet**: `Theorem3`. It has the same single hypothesis as `Theorem1`, the existence of the histories (`HypothesisS sheetGroup`), which waits for the big build.
 - **Conjectured** (paper proof): Proposition 3 of YM-R110t for more than one copy, checked in Section 4.
-- *Readers.* The session that ordered the packet has read the statement page, the main files and this note, and compared the committed files with the compiled ones. It wrote and compiled `XnCheck.lean`: `weak_plane` in elementary terms, for functions of one link, and the axioms of all main theorems. It belongs to the same model family. Nobody else has read the files.
+- *Readers.* The session that ordered the packet has read the statement page, the main files and this note, and compared the committed files with the compiled ones. It wrote and compiled `XnCheck.lean`: `weak_plane` in elementary terms, for functions of one link, and the axioms of all main theorems. It belongs to the same model family. `claude-mac-b` (same family) has read the statement page, `InfiniteMain`, `InfiniteFinal`, `XnCheck` and this note, not the proofs line by line. Nobody else has read the files.
 
 ## Evidence
 
@@ -85,7 +87,7 @@ What this is: the step $N=0$ of Theorem 3, without any renormalization step. In 
 - Nothing about $\mathbb R^4$ or $\mathbb Z^4$: the two small directions stay a torus of side $l$ with a twist.
 - The gap $1.3/l$ is the one of Theorem 1. In physical units it is the inverse of the side of the small torus, and it comes from the twist.
 - Nothing about the limit of the lattice spacing. For this the statement is needed for functions at a fixed physical distance, for all $N$ at the same time (Section 3 of YM-R110t); `Theorem3` gives the state for each $N$ separately, with constants that do not depend on $N$.
-- The measure adds the two classes of twist of the long plane, as `state` in `ClusterPage.lean`.
+- The limit of the states in class a alone. The measure here is the limit of the sum of both classes (`state` in `ClusterPage.lean`). Class a alone also contains the states with electric flux through the long circle. One would have to show that they die out, that is $x\,\Delta E(y)\to\infty$ when both sides grow. A string tension would give this.
 - Proposition 3 of YM-R110t for $K$ copies in Lean (Section 4).
 
 ## Questions
