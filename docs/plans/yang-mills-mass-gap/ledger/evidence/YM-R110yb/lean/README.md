@@ -1,0 +1,75 @@
+# YM-R110yb: from one window of one lattice to a string tension on all finer lattices
+
+Author: `claude-mac-a` (Claude Opus 5.6), December 25, 2026. `BridgeRare.lean` and `RareNumbers.lean` were written by a helper agent of the
+same model and read line by line by the author. The note is `notes/YM-R110yb-window-to-string-tension.md`; the statements were registered in
+`../registration.md`.
+
+**Status: all files are compiled** (Lean 4.32.0, on top of the release of YM-R110x and the files listed below; December 25, 2026). Every
+`#print axioms` line shows `propext`, `Classical.choice`, `Quot.sound` and nothing else. `SHA256SUMS` lists the compiled files; the committed
+files are the same. Nobody but the author has read these files.
+
+The other files that are needed, in the versions of these commits: `PairGroup` and `PairCover` (YM-R110xy) 8d60f948; `PairRatios`,
+`PairFinal`, `PairJoin` and what they import (YM-R110xz) 2f98aaa6; `AltTwo`, `GridTwo`, `PiMain` (YM-R110xu) c439261a; `Circles`,
+`CirclesPage`, `CirclesMain` (YM-R110ya) 77118331; `Tension`, `Spectra` (YM-R110xv, YM-R110xj) 22a0e6e1 and 45302ed0; the detector files
+(YM-R110xw) 147801c5; `InfiniteDecay` (YM-R110xn) 97ef9c05; `GapAll` (YM-R110xh) 8710dccc; `SectorFlow` (YM-R110s) f4815501.
+
+## The statements (`TensionPage.lean`)
+
+```lean
+def TensionBox (l : ℕ) (β σ : ℝ) : Prop :=
+  ∀ (y : ℕ) (ι₀ ι₁ : Type) (a₀ : ι₀ → ℝ) (t₀ : ι₀) (a₁ : ι₁ → ℝ) (t₁ : ι₁), 6 * l ≤ y →
+    Reads (Abox l 1 β) y a₀ t₀ → Reads (Abox l (-1) β) y a₁ t₁ →
+      |Real.log (a₀ t₀ / a₁ t₁) - σ * y| ≤ 11 / 8 * Real.exp (-((y : ℝ) / l)) / y
+
+def TheoremTension : Prop :=
+  Lattices fun l β => OneBox l β ∧ ∃ σ : ℝ, 0 ≤ σ ∧ σ ≤ 1 / (2000 * (l : ℝ) ^ 2) ∧ TensionBox l β σ
+
+def TheoremStringTension : Prop := ...   -- the same with  s / l ^ 2 ≤ σ  for all depths N ≥ m, with one number s > 0
+```
+
+What is proved:
+
+```lean
+theorem theorem_tension : TheoremTension                                                     -- BridgeNumber.lean, no hypothesis
+
+theorem string_tension (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) {C' : ℝ} (hC0 : 0 ≤ C')         -- BridgeFinal.lean
+    (hC1 : 4 * C' < m₀ * m₁) (HW : HypothesisWindow m₀ m₁ C') : TheoremStringTension
+```
+
+**`HypothesisWindow` is open.** It is about the field of one level `m` of the first stage of a history, whose lattice has a side between
+`bar^(1/8)` and `bar^(1/4)`. The definition is at the beginning of `BridgeFinal.lean`; the note writes it out.
+
+## The files
+
+| File | Lines | Imports | Content |
+|---|---|---|---|
+| `TensionPage.lean` | 56 | `CirclesPage` | the statements |
+| `DetMean.lean` | 448 | `DetTension` | `detector_mean`: one detector on the circle, without a marked copy |
+| `BridgeLocal.lean` | 255 | `SectorFlow` and the source | conditional expectations of functions of a coarser level; `sector_bk` |
+| `BridgeGeom.lean` | 215 | `BridgeLocal` | the four windows; `bk_four`: the expectation of the product is the product |
+| `BridgeFields.lean` | 351 | `BridgeGeom`, `DetMean`, `PairCover` | a sector as an integral over the fields of the detector; `mirror_read` |
+| `BridgeSigns.lean` | 478 | `BridgeFields` | `sector_four`: flipped stacks are a change of the sector |
+| `BridgeMain.lean` | 442 | `BridgeSigns` | **`bridge`**: the integrals of the detector as sums over sectors of the field of level `m` |
+| `BridgeErr.lean` | 209 | `DetMean`, `Circles` | `box_bound`, `relErr_bound`, `tension_of_small`: the relative errors against `r` boxes `(6l, 6l)` |
+| `AltAny.lean` | 598 | `AltTwo` and others | `any_core`: `j` short circles against one circle of `j` times the length, for every length |
+| `SymAny.lean` | 105 | `AltAny` and others | `symbol_any`: the same for the quadratic form of an admissible symbol |
+| `GridAny.lean` | 83 | `SymAny`, `GridTwo`, `PairQuo` | `quo_any`: the quotient of the Gaussian integrals |
+| `BridgeProb.lean` | 384 | `PairRatios`, `GridAny` | **`trivial_le`**, `prob_low`: the sector without holonomy against the sector of long boxes, on the finest lattice |
+| `RareNumbers.lean` | 72 | `Numbers` | growth of `exp ((log log b)²)` |
+| `BridgeRare.lean` | 447 | `PairCoarse`, `RareNumbers` and the source | **`rare_rest`**: fields with a large plaquette are rare at a level of the first stage |
+| `BridgeTension.lean` | 305 | `BridgeErr`, `BridgeMain`, `BridgeProb` | `tension_of_window`: the energy of the flux on one circle and its doublings |
+| `BridgeArea.lean` | 264 | `BridgeErr` | `tension_ex`, `area_of_one`, `tension_upper`: from one circle to all longer ones, and the number `σ` |
+| `BridgeFinal.lean` | 280 | `BridgeTension`, `BridgeArea`, `BridgeRare`, `CirclesMain`, `TensionPage` | `HypothesisWindow`; **`string_tension`** |
+| `BridgeNumber.lean` | 91 | `BridgeFinal`, `PairJoin` | **`theorem_tension`** |
+| `LevelChoice.lean` | 280 | `RareNumbers`, `PairCoarse` | `level_choice`: the level `m` for which `HypothesisWindow` is meant |
+
+Compile order: `DetMean BridgeLocal BridgeGeom BridgeFields BridgeSigns BridgeMain BridgeErr AltAny SymAny GridAny BridgeProb RareNumbers
+BridgeRare BridgeTension TensionPage BridgeArea BridgeFinal BridgeNumber LevelChoice`.
+
+## What is not proved here
+
+- `HypothesisWindow`, and so the lower bound `s / l ^ 2 ≤ σ`. `theorem_tension` allows `σ = 0`.
+- Any numerical value of `s`, or of the least coupling for which the sequences exist.
+- That the string tension in units of `l` converges when the cutoff goes to infinity.
+- Nothing is about `ℝ⁴`. The two short directions stay a torus of side `l` with a twist, and in this geometry the energy of electric flux grows
+  linearly also for the gauge group U(1).
