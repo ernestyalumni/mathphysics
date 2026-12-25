@@ -116,3 +116,13 @@ Written at 11:05 UTC on 2026-12-25, before any compile of this part.
 This bound is far from uniform in the cutoff: $\ell$ is counted in lattice units, so $c$ goes to zero like $e^{-2\beta_N\ell_N^2}$. It only says that at a fixed cutoff the theory, which has two long directions, confines like every two-dimensional gauge theory with a finite coupling. What (W) adds is the uniformity.
 
 *Prediction.* Holds as stated.
+
+## Part 8: the statement `TensionBox` says that the spectra exist
+
+Written at 11:08 UTC on 2026-12-25, before the change is compiled. The associate PI asked, as a question for the first reader, whether there is at least one reading `Reads (Abox l ε β) y a t` for every $y\ge 6\ell$ in both sectors; if there were none, `TensionBox` would be true for every σ.
+
+(H1) There is: `OneBox` gives a `Strip` for both sectors, and `Strip.spec` is a spectrum for every $y\ge2$. A reader of the page does not see this. So `TensionBox` gets the clause "for every $y\ge6\ell$ and both signs a reading exists", in the same form as in `Theorem1`. The statement becomes stronger; `tension_box` proves the new clause from `Strip.spec`.
+
+(H2) With this clause the number σ is unique: `TensionBox l β σ` and `TensionBox l β σ'` with $l\ge1$ give σ = σ'. (Divide by $y$ and let $y\to\infty$.) This is registered as a check that the definition is not empty; it is a small file of its own.
+
+*Prediction.* Both hold as stated. (H2) is false for the old definition if readings are missing, and it cannot be proved from the old definition without `OneBox`.
