@@ -2,11 +2,9 @@
 
 Author: `claude-mac-a` (Claude Opus 5.6), December 25, 2026. The note is `notes/YM-R110xz-pair-gap.md`.
 
-**Status: written, not compiled.** No file of this folder has been compiled. The text below says what the files are meant to prove. Nothing
-here may be cited as proved in Lean before the files have compiled with the three standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`). Names and signatures were checked by reading the sources and with a word index of the compiled files, and
-the ported proofs were compared line by line with their compiled originals. The new parts have no original and were only read again:
-`PairHypothesis`, `PairJoin`, `quo_pow`, `quo_ratio`, `num_BK`, `ratio_pow`, `prod_oneb`, `Theorem1S`.
+**Status: all 13 files are compiled** (Lean 4.32.0, on top of the objects of the release of YM-R110x and the files of YM-R110xh, YM-R110xn and
+YM-R110xy; December 25, 2026, 08:26 to 08:44 UTC). Every `#print axioms` line shows `propext`, `Classical.choice`, `Quot.sound` and nothing
+else. The only change against the text that was committed before the compile is one missing import in `PairRatios.lean` (`PairSlope`).
 
 `C` is a finite abelian group that numbers the copies of SU(2), `K = card C`, and `pairGroup C` is the group of YM-R110xy. The theorems about
 boxes are for `C = ZMod m₀ × ZMod m₁` with `m₀ = 6 q₀`, `m₁ = 6 q₁`, so `K = 36 q₀ q₁`. The use is `q₀ = q₁ = 2`, `K = 144`.
@@ -33,6 +31,10 @@ theorem pair_finest (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) (Cl : Clip
 
 theorem theorem1_pairs (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) (hS : HypothesisS (pairGroup (ZMod m₀ × ZMod m₁))) :
     Theorem1K (m₀ * m₁)
+
+theorem theorem1_all (q₀ q₁ : ℕ) [NeZero q₀] [NeZero q₁] : Theorem1S (6 * q₀ * (6 * q₁))
+
+theorem theorem1_144 : Theorem1K 144
 ```
 
 `pair_core` (`PairLaplace.lean`) has the weights of the sectors on the coarsest lattice for every cover `(δ, tr)` with `C1`, `C3`. For a density
@@ -53,26 +55,27 @@ sharper in one clause: `b / K + (13/36) log (d N) ≤ β N` in place of `(b + 13
 
 | File | Lines | Imports | Content | Status |
 |---|---|---|---|---|
-| `PairHypothesis.lean` | 29 | `HypothesisS`, `PairSlope` | **`pair_history`**, `pair_history_144`: hypothesis (S) for `pairGroup C` from the changed source | written, not compiled |
-| `PairColor.lean` | 123 | `PairGroup`, `CopyCasimir`, `Color` | `iota`, `iota_norm`, `curv_Phi`, `adj_Phi`, `chord_Phi`: colors, curvature and chord of the group in terms of the copies | written, not compiled |
-| `PairLift.lean` | 210 | `PairColor`, `PairCover`, `Lift` | `travel_cover`, `face_cover`, `ell_cover`: transports, plaquettes and rows on the covering boxes | written, not compiled |
-| `PairLiftSum.lean` | 187 | `PairLift`, `LiftSum` | `box_small`, `gauge_cover`, `UV_integral`, `channels_near`: the integral over a sector and the averaged action on the boxes | written, not compiled |
-| `PairDensity.lean` | 272 | `PairLiftSum`, `Density` | `Dens`, `dens_of`, `dens_le` for EVERY gauge group; `dens_near`, `flat_of_calm`, `no_calm_b` for `pairGroup C` | written, not compiled |
-| `PairWeights.lean` | 225 | `PairDensity`, `Weights` | `WW_up`, `WW_low`, `WW_far`: the weight of a sector from both sides | written, not compiled |
-| `PairNumbers.lean` | 357 | `Numbers` | `NumsK`, **`nums_evK`**: the errors are small at weak coupling, for any number `K` of copies | written, not compiled |
-| `PairQuo.lean` | 162 | `PairRect`, `Laplace` | `quo_pow`: the Gaussian quotient factorizes over the components; `quo_low`; `quo_ratio`: `ratio_le` to the power `q₀ q₁` | written, not compiled |
-| `PairLaplace.lean` | 368 | `PairQuo`, `PairWeights`, `PairNumbers` | `Weak`; **`pair_core`**, `pair_up`, `pair_low`, `pair_far`, `pair_rough`, `pair_small`; **`pair_rect`** | written, not compiled |
-| `PairCoarse.lean` | 251 | `PairLaplace` | `KK_low`, `First`, `first_stage`, `weak_of`, **`coarse_every`**, **`coarse_pairs`**: the coarsest lattice of the histories | written, not compiled |
-| `PairRatios.lean` | 230 | `PairCoarse`, `GapAll` | `ratio_pow`, `finest_step`, **`pair_finest`**, **`pair_gap`**: the finest lattice, for every depth | written, not compiled |
-| `PairFinal.lean` | 149 | `PairRatios`, `InfiniteMain` | `Theorem1K`, `Theorem1S`, `pair_box`, `theorem1_sharp`, **`theorem1_pairs`** | written, not compiled |
-| `PairJoin.lean` | 24 | `PairFinal`, `PairHypothesis` | `theorem1_all`, `theorem1_144 : Theorem1K 144`, without a hypothesis | written, not compiled |
+| `PairHypothesis.lean` | 29 | `HypothesisS`, `PairSlope` | **`pair_history`**, `pair_history_144`: hypothesis (S) for `pairGroup C` from the changed source | compiled |
+| `PairColor.lean` | 123 | `PairGroup`, `CopyCasimir`, `Color` | `iota`, `iota_norm`, `curv_Phi`, `adj_Phi`, `chord_Phi`: colors, curvature and chord of the group in terms of the copies | compiled |
+| `PairLift.lean` | 210 | `PairColor`, `PairCover`, `Lift` | `travel_cover`, `face_cover`, `ell_cover`: transports, plaquettes and rows on the covering boxes | compiled |
+| `PairLiftSum.lean` | 187 | `PairLift`, `LiftSum` | `box_small`, `gauge_cover`, `UV_integral`, `channels_near`: the integral over a sector and the averaged action on the boxes | compiled |
+| `PairDensity.lean` | 272 | `PairLiftSum`, `Density` | `Dens`, `dens_of`, `dens_le` for EVERY gauge group; `dens_near`, `flat_of_calm`, `no_calm_b` for `pairGroup C` | compiled |
+| `PairWeights.lean` | 225 | `PairDensity`, `Weights` | `WW_up`, `WW_low`, `WW_far`: the weight of a sector from both sides | compiled |
+| `PairNumbers.lean` | 357 | `Numbers` | `NumsK`, **`nums_evK`**: the errors are small at weak coupling, for any number `K` of copies | compiled |
+| `PairQuo.lean` | 162 | `PairRect`, `Laplace` | `quo_pow`: the Gaussian quotient factorizes over the components; `quo_low`; `quo_ratio`: `ratio_le` to the power `q₀ q₁` | compiled |
+| `PairLaplace.lean` | 368 | `PairQuo`, `PairWeights`, `PairNumbers` | `Weak`; **`pair_core`**, `pair_up`, `pair_low`, `pair_far`, `pair_rough`, `pair_small`; **`pair_rect`** | compiled |
+| `PairCoarse.lean` | 251 | `PairLaplace` | `KK_low`, `First`, `first_stage`, `weak_of`, **`coarse_every`**, **`coarse_pairs`**: the coarsest lattice of the histories | compiled |
+| `PairRatios.lean` | 231 | `PairCoarse`, `PairSlope`, `GapAll` | `ratio_pow`, `finest_step`, **`pair_finest`**, **`pair_gap`**: the finest lattice, for every depth | compiled |
+| `PairFinal.lean` | 149 | `PairRatios`, `InfiniteMain` | `Theorem1K`, `Theorem1S`, `pair_box`, `theorem1_sharp`, **`theorem1_pairs`** | compiled |
+| `PairJoin.lean` | 24 | `PairFinal`, `PairHypothesis` | `theorem1_all`, `theorem1_144 : Theorem1K 144`, without a hypothesis | compiled |
 
-Compile order, after the files of YM-R110x, YM-R110xh, YM-R110xn and YM-R110xy: first `PairHypothesis` alone, because the port has no use if it
-fails; then `PairColor PairLift PairLiftSum PairDensity PairWeights PairNumbers PairQuo PairLaplace PairCoarse PairRatios PairFinal PairJoin`.
+Compile order, after the files of YM-R110x, YM-R110xh, YM-R110xn and YM-R110xy: `PairHypothesis PairColor PairLift PairLiftSum PairDensity
+PairWeights PairNumbers PairQuo PairLaplace PairCoarse PairRatios PairFinal PairJoin`, about 9 minutes together.
+They need the files of YM-R110xy in the version of its commit 8d60f948 (the version in the tree below this commit is older).
 
 ## What is not proved
 
-- Everything in this folder is a text that still has to compile.
-- `pair_history` and `theorem1_144` also need the changed November source to be built completely (`HypothesisS.lean`).
 - The string tension of YM-R110xv is not here. `coarse_every` is the estimate for the trivial cover that its proof uses.
+- `pair_history` rests on the changed November source (`HypothesisS.lean` and the objects of the release of YM-R110x). No person has read the
+  statements.
 - Nothing is about `ℝ⁴`. The two small directions are a torus with a twist, and the gap comes from this twist.

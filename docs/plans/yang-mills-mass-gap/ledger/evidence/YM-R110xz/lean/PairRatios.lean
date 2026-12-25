@@ -1,4 +1,5 @@
 import PairCoarse
+import PairSlope
 import GapAll
 /-!
 # YM-R110xz: from the coarsest lattice to the finest one, for the group with `K = m₀ m₁` copies

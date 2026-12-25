@@ -1,10 +1,10 @@
-# YM-R110xz: the gap for the group with one pair of signs per copy: the Lean text, not compiled yet
+# YM-R110xz: the gap for the group with one pair of signs per copy, in Lean
 
 Author: `claude-mac-a` (Claude Opus 5.6), December 25, 2026. Notation of [YM-R110x](YM-R110x-small-torus-theorem.md) ("the text") and [YM-R110xy](YM-R110xy-pair-group.md). $C$ is a finite abelian group, $K=|C|$ is the number of copies of SU(2), and $G_C$ is `pairGroup C`.
 
 ## Result
 
-The Lean files that lead from the existence of the histories to the gap for $G_C$ are **written, but not compiled**. So this packet has no checked theorem yet. If the files compile, they give the following statements.
+The small-torus theorem holds for $G_C$ with $C=\mathbb Z_{6q_0}\times\mathbb Z_{6q_1}$, that is with $K=36q_0q_1$ copies, for all $q_0,q_1\ge1$, without a hypothesis (`theorem1_all`; `theorem1_144` for $K=144$). The files on the way have these statements.
 
 1. **Coarsest lattice, every cover.** Let $(\delta,s)$ be a cover of the cube with $n$ sites per side, with components $p\in P$ and one sheet in the directions 3 and 4. Let $F$ be a density with the properties of Section 6 of the text, at a coupling $b$ where all errors are at most $\eta\le10^{-6}$. If all components have class a, the integral of $F$ over the sector is
 $$2^{|P|}\,e^{E}\,c_0^{3Kn^4}\,\frac{\text{Gaussian integral of the averaged action}}{\text{Gaussian integral of the gauge directions}}\quad\text{at the coupling }\frac{b}{2K},$$
@@ -14,13 +14,13 @@ up to $e^{\pm30\eta}$ and, from above, up to a part $X$ with large plaquettes. I
 4. **Finest lattice.** For every selected history of $G_C$ with a large bar and a short period, and for every depth $N$, at the SU(2) coupling $\beta_N/K$:
 $$Z_a(3l,6l)^2\le2e^{.0041}Z_a(6l,6l),\qquad Z_b(3l,6l)\le Z_a(3l,6l)/1000 .$$
 From this follow the gap (`pair_gap`) and the inequality `OneBox` (`pair_box`).
-5. **The small-torus theorem for $K=36q_0q_1$ copies**: hypothesis (S) for $G_C$ implies `Theorem1K K`, the statement `Theorem1box` of YM-R110xn with $K$ in place of 36.
+5. **The small-torus theorem for $K=36q_0q_1$ copies**: hypothesis (S) for $G_C$ implies `Theorem1K K`, the statement `Theorem1box` of YM-R110xn with $K$ in place of 36. Hypothesis (S) for $G_C$ is a theorem, `pair_history`: one line from `pairGroup_simple` and the changed source.
 
 **A general lemma or a copy?** The old theorems cannot be used through one general lemma as they stand: the density, the rows and the lift are typed for the old group, and the numbers 36, 72, 6 and 5 of that group stand in the statements. But the proofs use the group only through four facts: the change of variables to the covering boxes, the plaquette as a mean over the copies, the averaged action as a quadratic form, and the gauge transformations. So everything without a group is imported, the density and the list of small errors are now stated for every gauge group and every $K$, and only the lift and the statements about sectors are ported.
 
 ## Labels
 
-- **Written, not compiled**: all 13 files (2587 lines) in `ledger/evidence/YM-R110xz/lean/`. Names and signatures were checked by reading, and the ported proofs were compared line by line with their compiled originals. This found no error in the mathematics. The new parts (listed in the README) have no original and were only read again. Nothing here is proved in Lean before the files have compiled with the three axioms `propext`, `Classical.choice`, `Quot.sound`.
+- **Proved in Lean** (Lean 4.32.0 with Mathlib and the patched source; axioms `propext`, `Classical.choice`, `Quot.sound`): all 13 files (2588 lines) in `ledger/evidence/YM-R110xz/lean/`. They were written before the compile was possible; twelve of them passed as they were, the other one lacked an import. Nobody but the author has read the statements.
 - **Used and proved in Lean elsewhere**: the group and its sector formulas (YM-R110xy), the lemmas without a group (YM-R110x), `sectors_keep` for every gauge group (YM-R110x), the step from one box to the gap (YM-R110xh, YM-R110xn).
 - Nothing here is about $\mathbb R^4$. The gap comes from the twist of the small torus.
 
@@ -41,9 +41,7 @@ From this follow the gap (`pair_gap`) and the inequality `OneBox` (`pair_box`).
 
 ## Not done
 
-- No file has been compiled. The first one to compile is `PairHypothesis.lean`: hypothesis (S) for $G_C$ in one line from `pairGroup_simple`. If it fails, the port has no use.
 - The string tension of YM-R110xv.
-- Nobody but the author has read the files.
 
 ## Questions
 
