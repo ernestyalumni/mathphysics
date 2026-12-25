@@ -1,15 +1,15 @@
 # YM-GLUE8s. Static domination of bad pins suffices: Question S for every theta < 1, in every dimension
 
-Author: `claude-fable52-g8` (Claude Opus 5.6), December 24, 2026. Branch `ym/YM-GLUE8-claude-fable52-g8`. Paper only; no program was run.
+Author: `claude-fable52-g8` (sections 1 to 8 written on Claude Opus 5.6, December 24, 2026; revised on Claude Fable 5.2, December 25, after the readings named in section 8). Branch `ym/YM-GLUE8-claude-fable52-g8`. Paper only; no program was run.
 Question S is stated in YM-GLUE4, section 8. It was open for 0 < theta < 1 in more than one dimension (YM-GLUE8, section 3).
 
-**Status: complete first version, not reviewed.** "Resume here" at the end says what is to be done.
+**Status: read on paper by two readers, one of another model family; a Lean proof of Theorem 3 is in work elsewhere.** See the labels at the end of section 8. "Resume here" says what is to be done.
 
 ## Result
 
 1. **Question S has the answer yes (Theorem 1).** If the influence sum between good pins is theta < 1 and P(all blocks of N have bad pins) <= z^|N| for the stationary law, then covariances decay exponentially, uniformly in the volume, as soon as z <= z_0. The constants z_0 and the rate depend on theta and the geometry of the blocks only. The dimension is arbitrary.
 2. **Lattice gauge theories (Theorem 2).** The same holds for agreement modulo gauge, that is, with hypothesis (G) of YM-GLUE4. So in Theorem 2 of YM-GLUE4 the escape hypothesis (E), a statement about every start, can be replaced by static domination, a statement about the Wilson measure alone.
-3. **A one-box criterion that excuses rare boundary values (Theorem 3).** If in a box of three cells per side the boundary values influence the central cell by at most delta < 1/(5^D - 3^D) (1/544 in D = 4), except for boundary values that are dominated by a product law with constant z <= z_0(D, delta), there is a gap. Here z_0 does not depend on the size of the cells.
+3. **A one-box criterion that excuses rare boundary values (Theorem 3).** If in a box of three cells per side the boundary values influence the central cell by at most delta < 1/(5^D - 3^D) (1/544 in D = 4), except for boundary values that are dominated by a product law with constant z <= z_0(D, delta), there is a gap. Here z_0 does not depend on the size of the cells. This is a statement at one fixed coupling. Nothing follows for the continuum limit unless the criterion holds with cells of bounded physical size as the spacing goes to 0, and that is not examined.
 4. **The lemma (L3) of YM-GLUE16 (Theorem 4).** It holds in the counting form for a frozen environment. The multiscale grouping of bad blocks that YM-GLUE8q left open is not needed.
 5. **Not given.** Neither (G) with theta < 1 nor the domination is shown for SU(2) outside strong coupling. The constants are qualitative: for single sites in D = 4 and theta = 1/2 the proof gives log(1/z_0) of order 1e45, and in Theorem 3 of order 1e17 (section 8). Nothing here concerns the continuum limit.
 
@@ -62,18 +62,21 @@ because the pins differ and are bad in one copy with probability at most eta_B. 
 *Step.* Let Y be the set of cells at coarse distance exactly 2 from I that are not treated. If Y is empty, stop. Otherwise let Q be the first cell of Y in a fixed order. A block B in J is *alarmed* if dist(B,Q) <= L/2 + n_*, some pin of B is in Lambda, and beta_B(s) > lambda or beta_B(s') > lambda.
 
 - *Test.* If there is an alarmed block, take the first one, B. Remove dB, and reveal the new variables by any coupling of the two conditional laws. Add to I all cells that meet dB; there are at most 2^D.
-- *Trial.* If there is none, remove Q and reveal the new variables by the coupling of Lemma 1. Q is now treated. If the copies differ at one of the new variables, the trial *fails*, and Q is added to I.
+- *Trial.* If there is none, take the coupling of Lemma 1 for the current J, Lambda, s and s', before Q is removed. Then remove Q and give the new variables, in both copies, the values they have under this coupling; the rest of the coupling is discarded. Q is now treated. If the copies differ at one of the new variables, the trial *fails*, and Q is added to I.
 
 *Three facts.*
 
-(i) Given the past, the new values of the first copy have the law m_Lambda( . | s), and those of the second m_Lambda( . | s'). So, completed at the end from the conditional laws, each copy has the law m, and the two copies are independent on A.
+(i) *Each copy has the law m.* Let F_t be the past after t steps: the revealed values of both copies and all choices made. The rule that selects step t+1 is a function of F_t. Given F_t, the new values of the first copy have the law that m_Lambda( . | s) gives to the new variables, with the Lambda and s of time t, whatever coupling is used; those of the second copy have the law given by m_Lambda( . | s'). At the end the remaining variables of each copy are drawn from its conditional law.
+The number of steps is bounded. By induction backward from the last step, the completed first copy has, given F_t, the law m_Lambda( . | s) on the Lambda of time t: if this holds at time t+1, then given F_t the new values have the marginal law and the rest has the conditional law given them, and these compose to m_Lambda( . | s).
+At t = 0 this says: given the two initial values x_A and x'_A, the first completed copy has the law m( . | x_A) and the second m( . | x'_A). The initial values are independent with the law of m on A. So each copy has the law m. Formula (3) uses the conditional statement.
 
 (ii) Every revealed variable at which the copies differ lies within n_* of a cell of I. This holds at the start and after each test and each trial.
 
-(iii) The exploration stops: a trial treats a new cell, and a block that was tested has all its pins off Lambda and is never alarmed again. When it stops, all cells at coarse distance 2 from I are treated, so no variable of Lambda lies in them. They separate the part Lambda_out of Lambda at coarse distance at least 3 from I from the rest of Lambda, and by (ii) s = s' on dLambda_out.
+(iii) The exploration stops: a trial treats a new cell, and a block that was tested has all its pins off Lambda and is never alarmed again. When it stops, all cells at coarse distance 2 from I are treated, so no variable of Lambda lies in them. Let Lambda_out be the set of all variables of Lambda in cells at coarse distance at least 3 from I. The rest of Lambda lies in cells at coarse distance at most 1 from I. Two such cells have coarse distance at least 2, so their distance is at least L + 1 > n_*, and no factor joins variables at a distance above n_*. So no factor joins Lambda_out to the rest of Lambda.
+The variables of dLambda_out are revealed, and they lie in cells at coarse distance at least 2 from I, so by (ii) s = s' on dLambda_out.
 So the two conditional laws on Lambda_out are equal, and they are independent of the rest. Draw Lambda_out equal in both copies. Then the copies agree on every cell at coarse distance at least 2 from the final I.
 
-**Lemma 2 (trials).** Let eps = log(1/theta)/(2 n_*), so that c_0 = 1 - theta^{1/2}, and G(eps) = sup_x sum_{y in V} e^{-eps |x - y|}. Given the past, a trial fails with probability at most
+**Lemma 2 (trials).** If theta = 0, put 1/2 in the place of theta from here on; the proofs use only that the sums in (G) are at most theta. Let eps = log(1/theta)/(2 n_*), so that c_0 = 1 - theta^{1/2}, and G(eps) = sup_x sum_{y in V} e^{-eps |x - y|}. Given the past, a trial fails with probability at most
 
     delta(L,lambda) = v_1 (3L)^D c_0^{-1} [ (1 + b b_0) G(eps/2) e^{-eps (L/4 - n_*)} + 2 lambda b b_0 G(eps) ].          (2)
 
@@ -100,7 +103,7 @@ the second because each treated cell was at coarse distance 2 from I and is trea
 (c) *T_1 >= h_1, and at least lambda h_1/2 of these blocks have bad pins in the copy that gave the alarm.* Then in one of the two copies at least h_2 := ceil(lambda h_1/4) distinct blocks have bad pins, and all of them meet cells at coarse distance at most 3 from I. The set I is obtained from the cells that meet A by adding cells at coarse distance at most 3 from earlier ones. Such a set with at most K_0 cells is determined by a binary word of length 7^D K_0 (for each cell of I, in the order of a search from A, the list of its neighbors that belong to I).
 Given I there are at most 7^D K_0 v_1 (2L)^D b_0 blocks near it. Each copy has the law m, so by (D) the probability is at most 2 * 2^{7^D (1 + v_1 b_0 (2L)^D) K_0} z^{h_2}.
 
-*Choice of constants.* First take L >= 8 n_* and then lambda <= 1 with 4 e 5^D delta(L,lambda) <= e^{-2}. This is possible because eps > 0 depends on theta and n_* only, so the first term of (2) tends to 0 as L grows, and the second is linear in lambda. Then take z_0 with
+*Choice of constants.* First take L >= 8 n_* so large that the first term of (2), with its prefactor, is at most e^{-2}/(8 e 5^D). This is possible because eps > 0 depends on theta and n_* only, so that term tends to 0 as L grows. Then take lambda <= 1 so small that the second term is at most the same number; it is linear in lambda. Then 4 e 5^D delta(L,lambda) <= e^{-2}. Then take z_0 with
 
     2^{2 * 7^D (1 + v_1 b_0 (2L)^D)} z_0^{lambda/2^{D+3}} = e^{-1}.          (4)
 
@@ -108,25 +111,25 @@ With kappa = lambda/2^{D+4} the three probabilities add up to at most e^{-M} + e
 
 ## 5. Lattice gauge theories: agreement modulo gauge
 
-The variables are the links of a torus, U_l in a compact group, with Haar measure as reference and gauge-invariant factors of finite range (the Wilson action). A gauge transformation g acts by (gU)_l = g_x U_l g_y^{-1} for l = (x,y), and m_Lambda( . | gs) is the image under g of m_Lambda( . | s). Write int(Lambda) for the set of sites all of whose links lie in Lambda.
+The variables are the links of a torus, U_l in a compact group, with Haar measure as reference and gauge-invariant factors of finite range (the Wilson action). A gauge transformation g acts by (gU)_l = g_x U_l g_y^{-1} for l = (x,y). Write int(B) for the set of sites all of whose links lie in B.
 
 - **(G')** Good sets are gauge invariant. For any two good pins xi, xi' of B there are x with the law m_B( . | xi), x' with the law m_B( . | xi') and a gauge transformation h that is trivial off int(B), such that E #{l in B : x_l != (h x')_l} is at most the sum of c_B(y) over the y in dB with xi_y != xi'_y. The constant theta is defined as in (G).
 
 This is (G) of YM-GLUE4. (D) is unchanged.
 
-**Theorem 2.** Theorem 1 holds with (G') in place of (G), for bounded gauge-invariant f and g and with the same constants. Hence, for the Wilson action, the transfer matrix in any lattice direction, on gauge-invariant functions, has a gap at least c, uniformly in the volume.
+**Lemma 3 ((G') implies (G)).** Let (x, x', h) be as in (G'), and let k have the Haar law on the compact group of the gauge transformations that are trivial off int(B), independent of (x, x', h). Then (kx, khx') is a coupling of m_B( . | xi) and m_B( . | xi'), and it differs at the same links as x and hx'. So (G) holds with the same c_B(y).
 
-*Proof.* Only Lemma 1 and the bookkeeping of the second copy change.
+*Proof.* A transformation that is trivial off int(B) moves no link outside B, hence no pin, and it preserves the block laws, because the reference measure is Haar and the factors are gauge invariant. So kx has the law m_B( . | xi). Given (x', h) the transformation kh again has the Haar law, so it is independent of x', and khx' has the law m_B( . | xi'). Finally (kx)_l = (khx')_l exactly when x_l = (hx')_l, since both sides carry the same k. QED
 
-*Lemma 1 modulo gauge.* Consider triples (x, x', h): x with the law m_Lambda( . | s), x' with the law m_Lambda( . | s'), h a gauge transformation trivial off int(Lambda). Put y = h x', with the values s' off Lambda, which h does not change, and rho(l) = P(x_l != y_l). Take a triple that minimizes sum_l rho(l); it exists by compactness. For B in J redraw as follows.
-Draw (u, u', h_B) as in (G') for the pins of x and y if both are good, u = u' and h_B = 1 if these pins agree, and u, u' independent and h_B = 1 otherwise. Replace x by u on B, x' by h^{-1} u' on B, and h by h_B h. Given x' off B and h, the law of h^{-1} u' is the image under h^{-1} of the block law at the pins (h x')_{dB}, which is the block law at the pins x'_{dB}. So the new x' has the law m_Lambda( . | s').
-The new y equals h_B u' on B and the old y off B, because h_B is trivial off int(B). So the comparison of Lemma 1 applies and gives (1).
+The converse is trivial (h = 1). So for gauge-invariant good sets a count modulo gauge transformations inside the block is the same hypothesis as a plain count.
 
-*The second copy.* Let X' be the second copy. Keep a gauge transformation g, a function of the past, and store the values of gX'; "the copies agree at l" means X_l = (gX')_l. At the start g = 1. Suppose that, given the past, gX' has on Lambda the law m_Lambda( . | s'). In a trial draw a triple (x, x', h) from Lemma 1, for X and gX' on Lambda. Let N be the set of new variables and h_N the restriction of h to the end points of the links of N (trivial elsewhere).
-Reveal x on N, x' on N and h_N, and replace g by h_N g. Now forget the rest of the triple, that is, let gX' (old g) have on the new Lambda its conditional law given the values s' and x'_N. By covariance h_N g X' then has the law m( . | s', (h_N x')_N) there, and (h_N x')_N = (h x')_N. The values off the old Lambda do not change, since their end points are not in int(Lambda). So the assumption on g holds again.
-A test is the same with h = 1. At each step the new values of X' have their conditional law given the revealed ones, because g is known. So X' has the law m, and (i) holds. Good sets are gauge invariant, so beta_B(s') is the conditional probability that the pins of B are bad in X'. Facts (ii) and (iii), Lemma 2 and section 4 are unchanged. At the end X and gX' agree near A', and g(X') there is replaced by a gauge transform, on which gauge-invariant functions have the same value.
+**Theorem 2.** For the Wilson action, (G') and (D) with z <= z_0 give the bound of Theorem 1, with the same constants. Hence the transfer matrix in any lattice direction, on gauge-invariant functions, has a gap at least c, uniformly in the volume.
 
-*Gap.* Let f be a bounded gauge-invariant function of the links of one time slice. At fixed spatial torus the covariance of f and its translate by t is at most C_f e^{-ct} for every time period at least 2t. Let the period tend to infinity. The functions f times the vacuum are dense, so the normalized transfer matrix has its spectrum off the vacuum in [0, e^{-c}]. QED
+*Proof.* Lemma 3 and Theorem 1 give the bound. *Gap.* Let f be a bounded gauge-invariant function of the links of one time slice. At fixed spatial torus the covariance of f and its translate by t is at most C_f e^{-ct} for every time period at least 2t. Let the period tend to infinity. The functions f times the vacuum are dense, so the normalized transfer matrix has its spectrum off the vacuum in [0, e^{-c}]. QED
+
+*Remarks.* (i) Lemma 3 is due to `claude-mac-b` (tracker item 13, comment 3044); the acting PI checked it (comment 3048), and so did I. The first version of this section (commit 01dab2030) proved Theorem 2 directly, by carrying a gauge transformation of the second copy through the exploration. That proof was read without objection and is no longer needed.
+(ii) The bound holds for all bounded f and g, gauge invariant or not. This is consistent: for supports that share no site, Cov(f,g) is the covariance of the averages of f and of g over the gauge transformations at the sites of their supports, and these averages are gauge invariant.
+(iii) What (G') demands is unchanged: it includes pairs of good pins that differ by a gauge transformation of the surroundings, for example a center sheet that crosses the block (YM-GLUE4, section 3).
 
 ## 6. A finite-size criterion in which rare boundary values are excused
 
@@ -149,7 +152,7 @@ Facts (i) to (iii) of section 3 hold as before. In the count of section 4 a step
 In case (c) one copy has at least lambda h_1/4 distinct tested cells with the event E_Q, among them at least h_2 >= lambda h_1/(4 * 9^D) with mutual coarse distances at least 5, all at coarse distance 2 from an earlier I. The probability is at most 2 * 2^{2 * 9^D K_0} z^{h_2}. Take z_0 with 2^{4 * 9^D} z_0^{lambda/(8 * 45^D)} = e^{-1}. QED
 
 **Remarks.**
-1. *Gauge theories.* (F) modulo gauge: for good (sigma, xi), (sigma, xi') there are x, x' with the two conditional laws on K_1(Q) minus S and a gauge transformation h, trivial off int(K_1(Q) minus S), with P( x_Q != (h x')_Q ) <= delta. The bookkeeping of section 5 applies. So Theorem 3 holds for gauge-invariant f and g, and it gives a gap at least c/L.
+1. *Gauge theories.* (F) modulo gauge: for good (sigma, xi), (sigma, xi') there are x, x' with the two conditional laws on K_1(Q) minus S and a gauge transformation h, trivial off int(K_1(Q) minus S), with P( x_Q != (h x')_Q ) <= delta. With an independent Haar-distributed transformation k as in Lemma 3, (kx, khx') is a plain coupling with the same property, so (F) itself holds. Theorem 3 then gives a gap at least c/L.
 2. *The threshold.* With the sharper count T_f >= (1-u) M, T_2 <= (5^D - 3^D) K_0 and a Chernoff bound, every delta < 1/(5^D - 3^D) is admitted; that is 1/544 in D = 4.
 3. *A canonical good set.* Let p_{Q,S}( . | sigma) be the conditional law of x_Q given sigma on S, under m, and call (sigma, xi) good if || p_{Q,S}( . | sigma, xi) - p_{Q,S}( . | sigma) || <= delta/2. Then (F) holds by the triangle inequality, and the whole hypothesis is (D_E): the event that the boundary at distance L influences Q by more than delta/2 is dominated by a product law with a small constant.
    For a single cell this is an estimate in mean under m: m(E_Q) <= sum over S of (2/delta) E_m || p_{Q,S}( . | x_S, x_Sh) - p_{Q,S}( . | x_S) ||. The domination over many cells is a further condition, and it cannot be dropped (YM-GLUE4, Proposition 3).
@@ -198,7 +201,13 @@ So Theorem 1 settles the principle, and it is of no use with a measured z. Theor
 
 *Earlier work* (from memory, unverified). The exploration is that of disagreement percolation (van den Berg and Maes 1994) with cells in place of sites. Mixing in the presence of rare bad regions is treated by multiscale and graded cluster expansions (Frohlich and Imbrie 1984; Bertini, Cirillo and Olivieri, about 2004) and, with a conditional hypothesis, by Dobrushin and Pecherski (1983). I do not know a statement with unconditional domination of bad boundary values, and I claim no priority.
 
-*Labels.* Lemmas 1 and 2, Theorems 1 to 4: **conjectured** (complete paper proofs by one author, unreviewed). The numbers of this section: arithmetic. The remarks on known cases: checks by hand.
+*Labels.* Lemmas 1 and 2, Theorems 1 to 3: **conjectured** (complete paper proofs). Readings so far, all of commit 01dab2030 (tracker item 13, comments 3043 to 3045):
+- the acting PI, same model family as the author, line by line: no error found in Theorems 1, 2 and 3;
+- Kimi K3.1 Pro, another model family, on self-contained statements: sections 1 to 4 "correct with repairs", no false inequality (the five repairs of wording are made in this version: fact (i) written out, the definition of Lambda_out, the order of operations in a trial, the choice of L, the case theta = 0); Theorem 3 and its remark 2 correct;
+- `claude-mac-b`, same family: no gap found in Theorem 3; a Lean proof of Theorem 3 is in work (packet YM-GLUE8L), by another argument (a supermartingale bound in place of the joint process).
+
+Theorem 4: **conjectured**, unreviewed. Lemma 3: three readers of one family. The numbers of this section: arithmetic. The remarks on known cases: checks by hand.
+*Literature.* A web search by another agent (reported in comment 3045, not verified by me) found no earlier version; closest are Dobrushin and Pechersky (1983), who need a conditional moment bound at every boundary value, and the multiscale work on outer disorder named above. No priority is claimed.
 
 ## Resume here
 
