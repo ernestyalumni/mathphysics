@@ -10,13 +10,14 @@ Read for this note, in the Mac mini clone (branches not pushed): YM-GLUE16 and Y
    This is the form of strong coupling. For single links of the layer at 11949/5000 the oscillation is close to 1, and for cubes it is close to 1 because neighboring cubes touch.
 3. **In the form of (L1), "a bad cube cannot amplify" needs a correction (section 2).** (L1) bounds an expected number of disagreements, with a total alpha < 1 per link that is close to 1. In that recursion a bad cube with K boundary links multiplies the probability of a disagreement by up to K, and the factor is attained. It is bounded, so the claim of YM-GLUE16, section 3.2, survives in a weaker form: a bad region is harmless if it has a collar of good cubes.
 4. **A bad region with a collar is screened (Lemma 2, Proposition 3; complete proofs).** If the good cubes cover a collar of width M around an arbitrary region and M exceeds (2/eps) log(C (surface of the collar + size of the region)), with eps < log(1/alpha)/(block diameter), then for every pair of boundary values the two laws can be coupled so that the region and half of its collar agree, except with small probability.
-5. **Not done: the combination over all bad regions.** It needs the bad regions and their collars to be separated on every scale, and an estimate of that event from (L2). This is the standard multiscale step for disordered systems; I did not write it.
+5. **Many bad regions at once (Theorem 4; complete proof).** If the bad regions have pairwise disjoint collars of width at least twice their diameter plus a logarithm, one coupling gives exponential decay at a quarter of the rate, for every pair of boundary values. Bad cubes without such a collar act as sources.
+   **Not done:** the estimate, from (L2), of the probability that the bad cubes near two given sets can be grouped in this way on every scale. This is a statement about the bad set alone, with no field in it.
 6. **Numbers, if (L1) held as measured.** YM-GLUE18 finds alpha = .894 at side 14 for thermal boundary values. The criterion then certifies a decay rate of at most log(1/alpha)/15 = .0075 per lattice spacing, against a measured factor of 2.5 to 2.9 per spacing. With a certified rate of half that bound a collar is about 14,000 spacings wide, and (L2) is needed with z far below 1e-10. With the measured rate it would be about 30 spacings.
 7. **(L3) is one of two terms.** Cov(f,g) = E Cov(f,g | H) + Cov(E(f|H), E(g|H)). The second term is the same question for the law of the held links, one scale up (YM-GLUE16, Corollary 2).
 
 ## Labels
 
-- Theorem 1, Lemma 2, Proposition 3: **conjectured** (complete paper proofs, unreviewed).
+- Theorem 1, Lemma 2, Proposition 3, Theorem 4: **conjectured** (complete paper proofs, unreviewed).
 - Section 2, the factor K: an example, computed by hand.
 - Item 5: not done. Item 6: arithmetic on the numbers of YM-GLUE18; the collar widths are estimates.
 - Literature: Bassalygo and Dobrushin, Theory Probab. Appl. 31 (1986) 572-589, checked by search (title and pages). All other references are from memory and unverified.
@@ -97,10 +98,38 @@ Gamma contains every vertex adjacent to I = {d <= M/2 - 1} that is not in I, sin
 
 *Reading.* The bad region Z_0 and the deficient layers enter through their sizes only, with the factor e^{-eps M/2}. For M above (2/eps) log(C times the three sizes), boundary values that differ reach the bad region with small probability, so its factor K of section 2 is paid. The collar must be logarithmic in the size of the region and in its own surface.
 
+**Theorem 4 (many regions, one coupling).** Let xi, xi' be values outside Lambda and D_0 as in Lemma 2. Let Z_0^(1), ..., Z_0^(m) be sets of vertices with diameters delta_j and distance functions d_j, let M_j be even, and assume that the sets Lambda_j = {d_j <= M_j} are pairwise disjoint and lie in Lambda. Let s_eps be computed with all good blocks inside Lambda, and assume s_eps >= c_0 > 0 on Lambda outside Z = Z_d together with the sets {d_j <= r_0}, where r_0 < M_j/2 and Z_d meets no Lambda_j.
+Let 0 < eps' <= eps/4 and, for every j,
+
+    M_j >= 2 delta_j + (8/eps) log( 2 kappa_max e^{eps (n_* + r_0)} |{d_j < M_j/2}| / c_0 ).          (2)
+
+Then there is a coupling of mu^xi_Lambda and mu^xi'_Lambda such that for every x_0 in Lambda outside Z and outside all sets {d_j < M_j/2}
+
+    rho(x_0) <= (2 kappa_max e^{eps n_*} / c_0) [ sum_{y in D_0} e^{-eps' |y - x_0|} + sum_{x in Z_d} e^{-eps' |x - x_0|} ].
+
+So bad regions with collars as in (2) cost nothing but the rate: eps' instead of eps. Bad vertices without a collar (the set Z_d) act as sources, like the boundary values.
+
+*Proof.* Let P minimize the expected number of disagreements, sum_{x in Lambda} rho(x), over the couplings.
+(a) For a good block B in Lambda the redraw of Lemma 2 and minimality give E #{disagreements in B} <= sum_{y in dB} k_B(y) rho(y). Hence sum_{x in B} w(x) rho(x) <= e^{eps n_*} sum_{y in dB} w(y) k_B(y) rho(y) for every w of rate eps, and the first inequality of Lemma 2 holds for this one coupling and all such w at once.
+(b) For a region I in Lambda, redraw I in both copies given the rest: equal if the copies agree on dI, independently otherwise. Minimality gives sum_{x in I} rho(x) <= |I| P(the copies differ on dI) <= |I| sum_{y in dI} rho(y).
+(c) Put I_j = {d_j <= M_j/2 - 1}, Gamma_j = {d_j = M_j/2} (for integer distances; otherwise as in Proposition 3), and
+
+    W(x) = exp( - eps' |x - x_0| - (eps - eps') sum_j (M_j/2 - d_j(x))_+ ).
+
+The terms of the sum are 1-Lipschitz and have disjoint supports, and a point where the j-th term equals t has distance at least t from the other supports. So the sum is 1-Lipschitz and W has rate eps. By (a),
+
+    c_0 sum_{x in Lambda minus Z} W rho <= e^{eps n_*} kappa_max [ sum_{D_0} W + sum_{Z_d} W + sum_j sum_{d_j <= r_0} W rho ].
+
+For x with d_j(x) <= r_0 and y in Gamma_j, |x - y| <= delta_j + M_j, so W(x)/W(y) <= exp( eps' (delta_j + M_j) - (eps - eps')(M_j/2 - r_0) ) <= exp( (eps/4) delta_j - (eps/8) M_j + eps r_0 ). With (b) for I_j, whose boundary lies in Gamma_j,
+
+    sum_{d_j <= r_0} W rho <= max_{d_j <= r_0} W * |I_j| sum_{Gamma_j} rho <= |I_j| e^{(eps/4) delta_j - (eps/8) M_j + eps r_0} sum_{Gamma_j} W rho <= ( c_0 e^{-eps n_*} / (2 kappa_max) ) sum_{Gamma_j} W rho
+
+by (2). The Gamma_j are disjoint and lie in Lambda minus Z. So (c_0/2) sum_{Lambda minus Z} W rho <= e^{eps n_*} kappa_max [ sum_{D_0} W + sum_{Z_d} W ]. Finally W(x_0) = 1 and W <= e^{-eps' |x - x_0|}. QED
+
 ## 4. What is not done, and the numbers
 
-- **The combination.** A theorem for (L3) in this form needs: every bad region with a collar as in Proposition 3; regions whose collars meet are merged, and the merged region needs a wider collar; the event that a point lies in a region of scale k must have probability decaying fast in k, from (L2); then the screened regions enter a global version of Lemma 2 as blocks of their own.
-  I expect this to work for z below a threshold that depends on alpha and on the block, as in the multiscale expansions for disordered systems (Frohlich and Imbrie 1984; von Dreifus, Klein and Perez 1995). I did not write it, and one point is not routine: a screened region, used as a block, returns up to (1 + K e^{-eps M}) kappa_max / c_0 disagreements per boundary vertex to its collar, so it has to be used with several collar widths to keep the surplus positive.
+- **The geometry of the bad set.** By Theorem 4, (L3) in this form follows from a statement about the bad cubes alone: except with probability exponentially small in the distance n of the two supports, the bad cubes within about n of them can be grouped into regions with pairwise disjoint collars as in (2); regions whose collars meet are merged, and the merged region needs a wider collar. Then E |Cov| <= C e^{-eps' n} plus that probability.
+  With one fixed collar width M and clusters of bounded size this is a count of clusters, at most (C M^d z)^s for size s, and it gives the decay up to a distance that is doubly exponential in M. For all distances the collar must grow with the logarithm of the cluster, on every scale, as in the multiscale expansions for disordered systems (Frohlich and Imbrie 1984; von Dreifus, Klein and Perez 1995). I did not write this step.
 - **Rates.** Lemma 2 certifies the rate eps < log(1/alpha)/n_*. For alpha = .894 and n_* = 15 this is .0075 per lattice spacing. The measured decay of the influence inside the cube is a factor 2.5 to 2.9 per spacing (YM-GLUE18, item 3), a rate near 1. The certified rate is smaller by a factor of about 130.
 - **Collars.** At eps equal to the bound, c_0 vanishes. Take half of it, eps = .0037: then kappa_max/c_0 = .894/(1 - .945) = 16, and M = (2/eps) log(16 |dLambda|) solves to about 14,000 spacings (the surface of the collar is then about 1e10 links), that is, 1,000 cubes of side 14. A cube is usable only if no bad cube lies within 1,000 cubes, so z must be far below (2,000)^(-3) = 1e-10.
   With the measured rate the same formula gives about 30 spacings, two cubes, and z below about 1e-3 would do. The difference is the cost of certifying decay by a count per cube.
@@ -109,6 +138,6 @@ Gamma contains every vertex adjacent to I = {d <= M/2 - 1} that is not in I, sin
 
 ## Resume here
 
-1. If row 1 or row 6 is taken up again: write the combination of section 4, first for regions that are separated by more than their collars (no merging), then the multiscale step.
+1. If row 1 or row 6 is taken up again: write the geometric step of section 4, first with one collar width (clusters of bounded size, distances up to a bound), then on every scale. Theorem 4 needs a second reader first, in particular steps (b) and (c).
 2. Check the references that are cited from memory: van den Berg and Maes (Ann. Probab. 22, 1994); Gielis and Maes (J. Stat. Phys. 81, 1995); Cesi, Maes and Martinelli (Comm. Math. Phys. 188, 1997); Frohlich and Imbrie (Comm. Math. Phys. 96, 1984); von Dreifus, Klein and Perez (Comm. Math. Phys. 170, 1995); Dobrushin and Shlosman (1985).
 3. Theorem 1 and Lemma 2 use the environment only through the kernels at fixed omega. Question S of YM-GLUE4 differs: there badness is a property of the field itself. See YM-GLUE8, section 3.
