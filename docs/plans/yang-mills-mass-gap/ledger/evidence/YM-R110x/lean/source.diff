@@ -1,12 +1,3 @@
-lean
-LICENSE
-NOTES.md
-NOTICE
-README.md
-SOURCES.sha256
-third_party_licenses
-THIRD_PARTY.md
-../LICENSE
 === YangMills/WilsonProof/NativeSupport/YM/Extra/WEAK_SCALING_ACTLAW/Color.lean
 @@ -21,3 +21,3 @@
    obtain ⟨x,y,hxy⟩ := h.nonabelian

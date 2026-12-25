@@ -25,6 +25,7 @@ Read $1/d_N$ as the lattice spacing. Then the small torus has the fixed side $P$
 **What the theorem does not say.**
 
 - *The gap is not dynamical.* The twist gives every gluon a momentum of at least $\pi/\ell$ in the small directions. So perturbation theory also gives a gap of order $1/\ell$. The content is that the bound holds for the full lattice theory, uniformly in the cutoff.
+- *The gap is inside each flux sector.* Theorem 1 compares levels with the same $e$. It gives no lower bound for the distance $|\log(\lambda_1^{(0)}/\lambda_1^{(1)})|$ between the lowest levels of the two sectors. This distance is a tunneling effect, and it is expected to be exponentially small in $b$.
 - *The torus is very small.* At its scale the coupling is $b$. The proof below needs $b$ above $10^{480}$ even if all its constants were one, and better estimates of the errors would not bring it below $10^{290}$ (Section 6). Nothing here reaches a torus of the size of the correlation length. The definitions of the source also force long steps between the scales: every $L_m$ is at least $65537$, so $d_N\ge65537^N$ (YM-R110xs).
 - *Nothing is said about $\mathbb R^4$* or about a string tension. The theorem itself is about lattices. That a continuum limit with the same gap exists along a subsequence of cutoffs is a consequence, proved in the note [YM-R110t](YM-R110t-continuum-limit.md).
 
@@ -242,7 +243,9 @@ $P\to\infty$ with $b$ by (2), so Lemma 11 applies to the short side $P$. Lemma 5
 | **Section 8** | `finest_gap` (`BoxGap.lean`), `finest_gap_all` (`GapAll.lean` [YM-R110xh]), `theorem1` (`Main.lean` [YM-R110xh]) | With $k\le.0041$ and $r\le.001$ Lemma 5 gives $\kappa^{(e)}\le.0084$, and $\frac{12}5\cdot.0084<e^{-3.9}$ |
 | the law for $\beta_W$ | `casimir_eq`, `slope_eq` (`SheetCasimir.lean` [YM-R110xg]): $s_G=132/\pi^2=36\cdot\frac{11}{3\pi^2}$ | The Casimir number of $G$ is computed from the source's definition |
 
-*Readers of this version.* Two hosted models of other families (Gemini 4 Argon, Kimi K3.1 Pro) checked Sections 6 to 8 line by line (`ledger/evidence/YM-R110x/readers/`). Kimi found one gap: the lower bound in Proposition 10 divided by $A$, which can vanish. It is repaired; the formal proof does not divide. Neither found an error in a statement or in a constant.
+*Readers of this version.* Two hosted models of other families (Gemini 4 Argon, Kimi K3.1 Pro) checked Sections 6 to 8 line by line (`ledger/evidence/YM-R110x/readers/`). Kimi found one gap: the lower bound in Proposition 10 divided by $A$, which can vanish. It is repaired; the formal proof does not divide. Neither found an error in a statement or in a constant. A second session of the author's model family rederived an earlier version of the proof line by line, without finding an error, and compared `OnePage.lean` with Section 1 definition by definition (YM-R110xp).
+
+*The changes of the source.* Two definitions change, the hypothesis on the gauge group (`Simple`) and the list of demands on the period (`Wait`). The table of all 18 changed files is Section 4 of the note YM-R110xi. A reader of the source should know two consequences. Every theorem of the source with the hypothesis `Simple` now has a weaker hypothesis. Every statement about a `Wait` now speaks about waits with `minLength = 0`. The build proves each of these theorems again.
 
 What rests on trust, once the starred row is checked: the Lean kernel; the definitions on the page `OnePage.lean`; and that the files are what they claim to be, which anyone can test by compiling them (`README.md`). The November source is then used as a library whose proofs are compiled again. Its definitions do not occur in the statement of Theorem 1.
 

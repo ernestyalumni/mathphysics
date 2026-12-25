@@ -1,6 +1,6 @@
 # YM-R110x: two changes of the November source, and what Lean checks with them
 
-The source is the public Lean development of November 2026 at the pin `c1bb5a5566b2bad9d593980d470439f815895317`. It is not edited. `patch_source.py` reads it and writes 18 changed files into another folder; the check then compiles the source with these files in place of the originals. The complete difference is in `source.diff` (346 lines). It stays a patch in this repository. Whether it is offered to the owners of the source is for the owner of this repository to decide.
+The source is the public Lean development of November 2026 at the pin `c1bb5a5566b2bad9d593980d470439f815895317`. It is not edited. `patch_source.py` reads it and writes 18 changed files into another folder; the check then compiles the source with these files in place of the originals. The complete difference is in `source.diff` (337 lines). It stays a patch in this repository. Whether it is offered to the owners of the source is for the owner of this repository to decide.
 
 ## Change A: the hypothesis on the gauge group
 
