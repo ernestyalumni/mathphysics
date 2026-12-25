@@ -20,7 +20,7 @@ From this follow the gap (`pair_gap`) and the inequality `OneBox` (`pair_box`).
 
 ## Labels
 
-- **Written, not compiled**: all 13 files (2586 lines) in `ledger/evidence/YM-R110xz/lean/`. Names and signatures were checked by reading. Nothing here is proved in Lean before the files have compiled with the three axioms `propext`, `Classical.choice`, `Quot.sound`.
+- **Written, not compiled**: all 13 files (2587 lines) in `ledger/evidence/YM-R110xz/lean/`. Names and signatures were checked by reading, and the ported proofs were compared line by line with their compiled originals. This found no error in the mathematics. The new parts (listed in the README) have no original and were only read again. Nothing here is proved in Lean before the files have compiled with the three axioms `propext`, `Classical.choice`, `Quot.sound`.
 - **Used and proved in Lean elsewhere**: the group and its sector formulas (YM-R110xy), the lemmas without a group (YM-R110x), `sectors_keep` for every gauge group (YM-R110x), the step from one box to the gap (YM-R110xh, YM-R110xn).
 - Nothing here is about $\mathbb R^4$. The gap comes from the twist of the small torus.
 

@@ -130,7 +130,7 @@ theorem cen_of_flat (h1 : C1 δ tr) (h3 : C3 δ) (s : P → Fin 2 → Bool) : Ce
   obtain ⟨⟨z, c⟩, hzc⟩ := (chi n δ).surjective y
   obtain ⟨a, τ, -, H⟩ := travel_cover (n := n) (B := fun _ : P => 0) h1 (rot σ (square Q.1.1 Q.1.2)) z
   have h4 := H (flatF s)
-  rw [fla_rot (flat_fla h1 h3 (fun _ => rfl) s) σ Q z] at h4
+  rw [fla_rot (flat_fla (B := fun _ : P => 0) h1 h3 (fun _ => rfl) s) σ Q z] at h4
   have h5 : cen (τ c) * tv (flatF s) (chi n δ (z, c)) (rot σ (square Q.1.1 Q.1.2)) = 1 :=
     congrFun (Phi_inj (h4.symm.trans Phi_one.symm)).2 c
   rw [hzc] at h5

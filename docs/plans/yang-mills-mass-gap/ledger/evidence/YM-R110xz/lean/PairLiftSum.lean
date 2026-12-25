@@ -72,7 +72,8 @@ theorem box_small (h1 : C1 δ tr) (h3 : C3 δ) {V : Fd P (LL n k)} {t : ℝ}
       (Fintype.card C : ℝ) / 2 * t ^ 2 := by
   obtain ⟨⟨z, c⟩, hzc⟩ := (chi n δ).surjective (p, x)
   have hK := card_pos' C
-  have e1 : (Fintype.card C : ℝ) / 2 * (2 / Fintype.card C) = 1 := by field_simp
+  have e1 : (Fintype.card C : ℝ) / 2 * (2 / Fintype.card C) = 1 := by
+    rw [← mul_div_assoc, div_mul_cancel₀ _ (two_ne_zero : (2 : ℝ) ≠ 0), div_self hK.ne']
   have h4 := hV (z, ⟨(i, j), hij⟩)
   have h5 : (pairGroup C).chord (faceValue (UV δ tr B V) (z, ⟨(i, j), hij⟩)) ^ 2 ≤ t ^ 2 :=
     pow_le_pow_left₀ ((pairGroup C).chord_nonneg _) h4 2
@@ -89,7 +90,7 @@ theorem box_small (h1 : C1 δ tr) (h3 : C3 δ) {V : Fd P (LL n k)} {t : ℝ}
 theorem gauge_cover (h1 : C1 δ tr) (τ : Vx P (LL n k) → Q) (V : Fd P (LL n k)) :
     UV δ tr B (gV τ V) = Lattice.gauge (fun z => Phi (fun c => τ (chi n δ (z, c))) 1) (UV δ tr B V) := by
   funext ⟨z, i⟩
-  change Phi _ (std n (cov δ tr B) (z, i)) = Phi _ 1 * Phi _ (std n (cov δ tr B) (z, i)) * (Phi _ 1)⁻¹
+  change Phi _ (std n (cov δ tr B) (z, i)) = Phi _ (1 : Lab C) * Phi _ (std n (cov δ tr B) (z, i)) * (Phi _ (1 : Lab C))⁻¹
   rw [Phi_inv0, Phi_mul, Phi_mul, one_mul (std n (cov δ tr B) (z, i)), mul_one (std n (cov δ tr B) (z, i))]
   congr 1
   funext c
