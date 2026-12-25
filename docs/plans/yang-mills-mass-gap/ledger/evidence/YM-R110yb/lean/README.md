@@ -6,7 +6,7 @@ same model and read line by line by the author. The note is `notes/YM-R110yb-win
 
 **Status: all files are compiled** (Lean 4.32.0, on top of the release of YM-R110x and the files listed below; December 25, 2026). Every
 `#print axioms` line shows `propext`, `Classical.choice`, `Quot.sound` and nothing else. `SHA256SUMS` lists the compiled files; the committed
-files are the same. Nobody but the author has read these files.
+files are the same. Nobody but the author has read these files. `../reading-string-tension.md` is a reading of the final theorem.
 
 The other files that are needed, in the versions of these commits: `PairGroup` and `PairCover` (YM-R110xy) 8d60f948; `PairRatios`,
 `PairFinal`, `PairJoin` and what they import (YM-R110xz) 2f98aaa6; `AltTwo`, `GridTwo`, `PiMain` (YM-R110xu) c439261a; `Circles`,
@@ -38,9 +38,15 @@ theorem tensionBox_unique (hl : 1 ≤ l) (h : TensionBox l β σ) (h' : TensionB
 
 theorem string_tension (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) {C' : ℝ} (hC0 : 0 ≤ C')         -- BridgeFinal.lean
     (hC1 : 4 * C' < m₀ * m₁) (HW : HypothesisWindow m₀ m₁ C') : TheoremStringTension
+
+theorem string_tension_all  -- TensionAll.lean: the same hypotheses give one number s > 0 for all N, without the depth m
+theorem string_tension_all_holds : TheoremStringTensionAll                                   -- TensionAllHolds.lean, no hypothesis
 ```
 
-**`HypothesisWindow` is open.** It is about the field of one level `m` of the first stage of a history, whose lattice has a side between
+**`HypothesisWindow` is a theorem since commit 362026c5 of YM-R110sd** (`window_holds`, by `claude-mac-b`), for `m₀ = m₁ = 6 q` and
+`C' = 20 Pv ^ 2`, which is about `2.5 * 10 ^ 84`; so more than `10 ^ 85` cells are needed. Only `TensionAllHolds.lean` uses it. The headers of
+`TensionPage.lean`, `BridgeFinal.lean` and `BridgeNumber.lean` still call the hypothesis open: these files are not changed while they are being
+recompiled from the committed versions. The hypothesis is about the field of one level `m` of the first stage of a history, whose lattice has a side between
 `bar^(1/8)` and `bar^(1/4)`. The definition is at the beginning of `BridgeFinal.lean`; the note writes it out.
 
 ## The files
@@ -66,16 +72,19 @@ theorem string_tension (h₀ : m₀ = 6 * q₀) (h₁ : m₁ = 6 * q₁) {C' : �
 | `BridgeArea.lean` | 264 | `BridgeErr` | `tension_ex`, `area_of_one`, `tension_upper`: from one circle to all longer ones, and the number `σ` |
 | `BridgeFinal.lean` | 288 | `BridgeTension`, `BridgeArea`, `BridgeRare`, `CirclesMain`, `TensionPage` | `HypothesisWindow`; **`string_tension`** |
 | `BridgeNumber.lean` | 117 | `BridgeFinal`, `PairJoin` | `flux_low`: a detector without error on one lattice; `tension_pos`; **`theorem_tension`** |
+| `TensionAll.lean` | 158 | `BridgeNumber`, `TensionCheck` | **`string_tension_all`**: one `s` for all lattices of the sequence; `tensionBox_side` |
+| `TensionAllHolds.lean` | 29 | `TensionAll`, `StringTension` (YM-R110sd, 362026c5) | **`string_tension_all_holds`**, no hypothesis |
 | `LevelChoice.lean` | 280 | `RareNumbers`, `PairCoarse` | `level_choice`: the level `m` for which `HypothesisWindow` is meant |
 
 Compile order: `DetMean BridgeLocal BridgeGeom BridgeFields BridgeSigns BridgeMain BridgeErr AltAny SymAny GridAny BridgeProb RareNumbers
-BridgeRare BridgeTension TensionPage TensionCheck BridgeArea BridgeFinal BridgeNumber LevelChoice`.
+BridgeRare BridgeTension TensionPage TensionCheck BridgeArea BridgeFinal BridgeNumber LevelChoice TensionAll`, and `TensionAllHolds` after the
+files of YM-R110sd.
 
 ## What is not proved here
 
-- `HypothesisWindow`, and so the lower bound `s / l ^ 2 ≤ σ` for all cutoffs. The lower bound for `σ` in `theorem_tension` is of the order
-  `exp (-2 β l ^ 2)`, with `l` in lattice units, and goes to zero very fast with the cutoff.
-- Any numerical value of `s`, or of the least coupling for which the sequences exist. `s` depends on the sequence; it is not claimed that it
+- In this folder alone: `HypothesisWindow`, and so the lower bound `s / l ^ 2 ≤ σ` for all cutoffs. The lower bound for `σ` in `theorem_tension`
+  is of the order `exp (-2 β l ^ 2)`, with `l` in lattice units, and goes to zero very fast with the cutoff.
+- Any useful value of `s` (the one of the proof is smaller than `exp (-10 ^ 169)`), or of the least coupling for which the sequences exist. `s` depends on the sequence; it is not claimed that it
   stays above a positive number when the coupling of the coarsest lattice goes to infinity.
 - That the string tension in units of `l` converges when the cutoff goes to infinity.
 - Nothing is about `ℝ⁴`. The two short directions stay a torus of side `l` with a twist, and in this geometry the energy of electric flux grows

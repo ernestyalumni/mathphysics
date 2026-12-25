@@ -126,3 +126,13 @@ Written at 11:08 UTC on 2026-12-25, before the change is compiled. The associate
 (H2) With this clause the number σ is unique: `TensionBox l β σ` and `TensionBox l β σ'` with $l\ge1$ give σ = σ'. (Divide by $y$ and let $y\to\infty$.) This is registered as a check that the definition is not empty; it is a small file of its own.
 
 *Prediction.* Both hold as stated. (H2) is false for the old definition if readings are missing, and it cannot be proved from the old definition without `OneBox`.
+
+## Part 9: all lattices of a sequence
+
+Written at 11:42 UTC on 2026-12-25, **after** the compile (11:38 UTC). The rule is to register first; I did not do so here. The part has no numbers and no rule of decision, so nothing could be adjusted afterwards, but it does not count as registered.
+
+(J1) The number $m$ in `TheoremStringTension` is not needed: there is one $s>0$ for all $N$. *Proof.* On each lattice $N<m$ the string tension is positive by (G1), and finitely many positive numbers have a positive minimum. It does not follow from the statement alone; it uses the two numbers that the proof has on every lattice.
+
+(J2) `TensionBox` fails for $\ell=0$.
+
+*Outcome.* Both hold: `TensionAll.lean`, and with the theorem of `claude-mac-b` (YM-R110sd, 362026c5) `TensionAllHolds.lean`. The occasion was the reading of that theorem, `reading-string-tension.md`.
