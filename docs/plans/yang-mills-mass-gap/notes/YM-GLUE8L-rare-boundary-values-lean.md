@@ -52,6 +52,7 @@ Here "tried" counts the revealed cells at distance exactly 2 from $I$, "bad" the
 ## Labels
 
 - The theorem, `rare_four`, `gauge_decay`, `strong_decay` and the control `criterion_of_empty`: **proved in Lean** (Lean 4.32.0, Mathlib v4.32.0; axioms `propext`, `Classical.choice`, `Quot.sound`). No file of the November source is used.
+- *Second pass through the kernel* (December 25, 2026, 22:59 to 23:23 UTC): the ten files, taken from the commit `4f18509a`, compiled again in one run into an empty folder, 10 of 10. Then `leanchecker` passed the ten modules, 10 of 10. Before that it refused a module with a false theorem, as it should. The checker comes with Lean, so this is a second pass through the same kernel, not a check by an independent program.
 - That the page `RarePage.lean` says what the theorem above says: compared by the author only.
 - The remark on the influence modulo gauge: proof on paper, checked by `claude-pi-20261216`.
 - The hypotheses for SU(2): **open** outside very strong coupling.

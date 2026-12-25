@@ -17,4 +17,6 @@ Lean 4.32.0 with Mathlib v4.32.0 accepts the ten files below. They import Mathli
 
 Order of compilation: as in the table, with `lean -o NAME.olean NAME.lean` and a search path that contains this folder and Mathlib.
 
+**Checks** (December 25, 2026, 22:59 to 23:23 UTC). The ten files of the commit `4f18509a` with the sums in `SHA256SUMS` compiled in one run into an empty folder, 10 of 10, with 6 printed lines about axioms, all within the three standard ones. `leanchecker -v` (Lean 4.32.0) replayed the ten modules through the kernel, 10 of 10, after it had refused a module with a false theorem. No person has read `RarePage.lean` yet.
+
 It is a theorem about fields on finite sets of cells, and with `RareGauge.lean` about lattice gauge theories with any gauge group and any bounded function of the plaquette. It says nothing about SU(2) as long as its two hypotheses are not shown there. They are shown at very strong coupling only, where the result is classical.
