@@ -1,6 +1,6 @@
 # YM-R110xg: the Casimir number of `sheetGroup` is 288, in Lean
 
-One file, `SheetCasimir.lean` (146 lines). It imports `SheetSimple.lean` of `ledger/evidence/YM-R110x/lean/` (branch `ym/YM-R110x-claude-mac-b-group`, read at `129a304e`) and through it `Copies.lean`, `SheetGroup.lean` and the modules `YM.Gauge.*` of the changed November source.
+One file, `SheetCasimir.lean` (146 lines). It imports `SheetSimple.lean` of `ledger/evidence/YM-R110x/lean/` (read at `129a304e`) and through it `Copies.lean`, `SheetGroup.lean` and the modules `YM.Gauge.*` of the changed November source.
 
 ## Why
 
