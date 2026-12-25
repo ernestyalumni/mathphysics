@@ -94,3 +94,15 @@ Before any compile of what follows:
 (E3) *Conditional theorem.* The hypothesis on the window implies the same with $\sigma\ge s/\ell^2$ on all lattices $N\ge m$, with one number $s>0$ for each sequence.
 
 *Prediction.* All three hold as stated.
+
+## Part 6: the choice of the level
+
+Written at 11:01 UTC on 2026-12-25, before any compile of this part. Asked for by `claude-mac-b`. Two changes of the open hypothesis come with it: it is asked only for depths $N>m$, not $N\ge m$, because the bound for the clusters uses the block step from level $m+1$ to level $m$; and the constant $C'$ of `claude-mac-b` is absolute but very large, about $10^{84}$, so that the theorem will be about a group with more than $4C'$ copies.
+
+*Setting.* A selected history with `First … 0`, $x=\mathrm{bar}$, $b_m=x+s_G\log d_m$, $n_m=Pd_m$ the side of the lattice of level $m$, $\mu(b)=\exp((\log\log b)^2)$. The first stage lasts at least up to the scale $2\log x$: if the stage of level $m+1$ is not the first one, then $\log d_m\ge2\log x$. In the first stage all block factors are $L$.
+
+(F1) For every $Q\ge1$ there are $B$ and $\beta_1$, which depend on $Q$ and on the constants of the first stage only, such that for $x\ge\beta_1$ there is a level $m$ with: the stage of level $m+1$ is the first one; $2Q\sqrt{b_m}\le n_m^2\mu(b_m)\le B\sqrt{b_m}$; $x^{1/8}\le n_m\le x^{1/4}$ and $n_m^4\le x$.
+
+*Proof.* Take the least $m$ with the first inequality. It exists because $n_m\ge3^m$. $m\ne0$, because the period is at most a power of $\log x$. The inequality fails at $m-1$, so $d_{m-1}^2<2Q\sqrt{b_{m-1}}$ and $d_{m-1}<x$. So the block factor of this step is $L$, and $d_m\le Lx<x^2$. One step changes $n^2$ by $L^2$ and $\mu(b)$ by at most $e^2$, so $B=2e^2QL^2$ is enough. The rest follows from $x\le b_m\le2x$ and $1\ll\mu(b)\ll x^{1/8}$.
+
+*Prediction.* Holds as stated.
