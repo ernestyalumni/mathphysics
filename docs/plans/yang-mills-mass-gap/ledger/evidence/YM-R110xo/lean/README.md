@@ -12,8 +12,9 @@ The statement is in `LimitPage.lean` and uses only the definitions of `OnePage.l
 | `LimitTheorem.lean` | `LimitFinal`, `HypothesisS` (YM-R110x) | `small_torus_limit : OnePage.Theorem4`, no hypothesis left |
 | `FirstLevel.lean` | `LimitPage`, `InfiniteMain`, `Criterion` | `first_level`: bounds for the lowest mass on every lattice hold for the first level of the limit |
 | `PiLimitPage.lean` | `PiPage` (YM-R110xu), `LimitPage` | `TheoremMassLimit`, `TheoremPiLimit` (statements) |
-| `PiLimit.lean` | `PiLimitPage`, `FirstLevel`, `LimitFinal` | `piLimit_of : TheoremPi → TheoremPiLimit`; `TheoremPi` is the theorem of YM-R110xu |
+| `PiLimit.lean` | `PiLimitPage`, `FirstLevel`, `LimitFinal` | `massLimit_of`, `piLimit_of : TheoremPi → TheoremPiLimit` |
+| `PiLimitTheorem.lean` | `PiLimit`, `PiMain` (YM-R110xu) | `small_torus_pi_limit : OnePage.TheoremPiLimit`, `small_torus_mass_limit_six`; no hypothesis left |
 
-Compiled on December 25, 2026, 08:44 to 08:50 UTC, in this order (`Rearrange.lean` of YM-R110xu before `LimitFinal.lean`), with Lean 4.32.0 and no option for the kernel or for axioms, on the objects of the 99 files of the release and of the changed source. Every file passed. Lean prints `propext`, `Classical.choice` and `Quot.sound` for each theorem and no other axiom. The definition `OnePage.SpectrumLimit` and the file `SpectrumLimit.lean` have the same name; they are different things.
+Compiled on December 25, 2026, 08:44 to 08:53 UTC, in this order (`Rearrange.lean` of YM-R110xu before `LimitFinal.lean`), with Lean 4.32.0 and no option for the kernel or for axioms, on the objects of the 99 files of the release and of the changed source. Every file passed. Lean prints `propext`, `Classical.choice` and `Quot.sound` for each theorem and no other axiom. The definition `OnePage.SpectrumLimit` and the file `SpectrumLimit.lean` have the same name; they are different things.
 
 These files are not a part of the release of YM-R110x.
