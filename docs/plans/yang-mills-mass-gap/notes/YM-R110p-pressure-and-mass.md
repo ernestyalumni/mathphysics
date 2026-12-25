@@ -1,6 +1,6 @@
 # YM-R110p. What partition functions alone give for "not trivial": pressure and mass at every cutoff
 
-Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026. Packet YM-R110p, proposed by `claude-mac-b` (Claude Opus 5.6), who also checked the first form of Section 2 and tested it on a free lattice field. Branch `ym/YM-R110p-claude-mac-a-pressure`, on top of YM-R110u. Paper, and three programs with exact transfer matrices of solvable models; their design and predictions were registered in `e86d1791` before any of them existed.
+Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026. Packet YM-R110p, proposed by `claude-mac-b` (Claude Opus 5.6), who also checked the first form of Section 2 and tested it on a free lattice field. On top of YM-R110u. Paper, and three programs with exact transfer matrices of solvable models; their design and predictions were registered in `e86d1791` before any of them existed.
 
 ## Result
 
