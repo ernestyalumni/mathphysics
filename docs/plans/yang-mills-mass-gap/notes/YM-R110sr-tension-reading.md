@@ -49,3 +49,7 @@ Divide by $x$ and let $i\to\infty$. $\square$
 - Repeated reflection alone, without (M). It gains $e^{-c\mu^2}$ per layer of fixed thickness and must reach $c_0^2$, so it needs $n\ge Cb/\mu^2$. There a rigid vortex costs about $n^2\gg b$.
 - A crude bound of the fields with large plaquettes at level $m$. The region between the windows is three-dimensional, and the bound is $e^{Cn^3\log b}$.
 - $Z_b/Z_a\ge e^{-Cb}$ on boxes of a fixed shape. It does not exclude that only excited states see the flip.
+
+## Place in the literature
+
+Area laws for this system are known on a **fixed** lattice: for $N$ sites across the small torus the bound is $|\langle\frac12\operatorname{Tr}U(C)\rangle|\le[\tanh(\beta N^2)]^{A(C)}$ (Misumi, arXiv:2612.00849; the same rate from a flux bias by Shiori Rin, October 15, 2026; see YM-L01, Section 3). In units of the small side this is a tension $\sigma\ell^2\approx2N^2e^{-2\beta N^2}$. It vanishes when the lattice becomes finer. With the coupling $\beta_\ell=3$ at the scale $\ell$ it is about $10^{-47}$ for $N=4$, $10^{-208}$ for $N=8$ and $10^{-893}$ for $N=16$. The theorem of YM-R110xv would give $\exp(-(27.4+o(1))\beta_\ell)$ for every $N$, about $10^{-36}$ up to the unknown $o(1)$. **The uniformity in the cutoff is the new point, not the area law.** The mechanism is the known one: center vortices on $\mathbb R^2\times T^2$ with 't Hooft flux (Tanizaki–Ünsal, arXiv:2201.06166; older work in YM-L01). Two web searches on December 24, 2026 found no result that is uniform in the cutoff; this is not a complete search.
