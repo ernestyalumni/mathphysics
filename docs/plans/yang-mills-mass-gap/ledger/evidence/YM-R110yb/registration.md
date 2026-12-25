@@ -80,3 +80,17 @@ $$P(S_B)\le P(S_0)\le C_\kappa\,p_D .$$
 *Proof.* The first inequality is $Z_b\le Z_a$ (reflection positivity). For the second one: from $S_0$ to the sector of $6r$ boxes $(6,1)$ on the coarsest lattice by (P2) with $c=1$; from there to the sector of $6r$ boxes $(1,6)$ on the finest lattice, where the two have the same weight, because the directions 0 and 1 can be exchanged; from there to $h_D$ on the coarsest lattice by (P2) with $c=6$. The error of `sectors_keep` is at most $10^{-8}$ of each of these sectors (`coarse_every`).
 
 *Prediction.* (P1) to (P3) hold as stated, with a very large constant $K$. No numerical input is needed.
+
+## Part 5: the string tension as a number, and the statements on one page
+
+Written at 10:54 UTC on 2026-12-25. *Already compiled without a registration* (10:45 to 10:52 UTC): `BridgeArea.lean`, the step from one circle to all longer circles. For every strip of boxes with `cost (3l) (6l) ≤ .0084` in both sectors there is a number $\sigma$ with $|\Delta E(y)-\sigma y|\le\frac{11}8e^{-y/\ell}/y$ for all integers $y\ge6\ell$ (from `Levels.upper` and `Levels.lower` of YM-R110ya), and an energy of at least $e/\ell$ on the circle $3\cdot2^i\ell$ gives $\sigma\ge e/(6\cdot2^i\ell^2)$ if $\frac{11}8e^{-3\cdot2^i}\le e$. So (C4) holds for all circles and with a string tension that is a number; the price is a factor 2.
+
+Before any compile of what follows:
+
+(E1) *Upper bound.* On every lattice of `pair_finest` one has $\sigma\le\frac1{2000\,\ell^2}$. *Proof.* $Z_b\le Z_a/1000$ on the box $(3\ell,6\ell)$ gives $A_+\le\frac{1001}{999}A_-$. The excited part of the sector with flux is at most $\frac{27}{50}\cdot.0084$. So $3\ell\,\Delta E(6\ell)\le.0066$, and $6\ell\sigma\le\Delta E(6\ell)+\frac{11}8e^{-6}/(6\ell)$.
+
+(E2) *Theorem without an open hypothesis.* There are sequences of lattices as in `Lattices` (YM-R110ya) on each of which there is a number $0\le\sigma\le\frac1{2000\ell^2}$ with the bound above for $\Delta E(y)$, $y\ge6\ell$. It is not claimed that $\sigma>0$.
+
+(E3) *Conditional theorem.* The hypothesis on the window implies the same with $\sigma\ge s/\ell^2$ on all lattices $N\ge m$, with one number $s>0$ for each sequence.
+
+*Prediction.* All three hold as stated.
