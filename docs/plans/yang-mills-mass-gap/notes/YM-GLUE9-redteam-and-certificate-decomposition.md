@@ -71,10 +71,10 @@ For the native single-link blocks YM-GLUE5c (3d15fd80a) excludes every threshold
 
 ### 3.2 A factorization: good-pin transport, a one-round drift, and arithmetic
 
-Let phi_x >= 0 be gauge-invariant local functions (a density of badness), phi_x <= phi_max < infinity, and let the pins of W be good if phi_x <= 1 for the m sites x of a neighborhood N(W); for these x the function phi_x depends on the pins of W only. Three local inputs:
+Let phi_x >= 0 be gauge-invariant local functions (a density of badness), phi_x <= phi_max < infinity, and let the pins of W be good if phi_x <= 1 for every site x of a neighborhood N(W). Put m = sup_W |N(W)| < infinity; for these x the function phi_x depends on the pins of W only. Three local inputs:
 
 - (G) on these good pins, with theta (one block);
-- **drift:** for every step k of the schedule and every start, E( phi_x after the q steps k+1, ..., k+q (mod q) | start ) <= a + sum_y K(x,y) phi_y(start), with the same a and the same K(x,y) >= 0, sup_x sum_y K(x,y) <= kappa < 1 (one round begun at any step; an expectation and not a transport). The shifts are needed: (E) speaks of the S steps before an update of W, and W may belong to any step of the round;
+- **drift:** for every step k of the schedule and every start, E( phi_x after the q steps k+1, ..., k+q (mod q) | start ) <= a + sum_y K(x,y) phi_y(start), with the same a and the same K(x,y) >= 0, sup_x sum_y K(x,y) <= kappa < 1 (one round begun at any step; an expectation and not a transport). For this derivation with the fixed horizon S = nq and the displayed tau, the shifts are needed: (E) speaks of the S steps before an update of W, and W may belong to any step of the round. Other arguments could instead supply separate partial-round control;
 - arithmetic: after n such rounds E phi_x <= a/(1-kappa) + kappa^n phi_max, so by Markov's inequality (E) holds with S = nq and tau = m (a/(1-kappa) + kappa^n phi_max), uniformly in the start.
 
 **Proposition 3.1.** If theta + 2 tau q w < 1 with this tau and the w of YM-GLUE4, Theorem 2, for S = nq, then R_T <= C x^{qT}, hence rho_T < 1 for large T and the gap of YM-GLUE6. *Proof.* The drift iterates because K >= 0 and the rounds are Markov; the rest is YM-GLUE4, Theorem 2, in the form checked in YM-GLUE5, section 1. QED
