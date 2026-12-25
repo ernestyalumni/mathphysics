@@ -1,28 +1,20 @@
 import InfiniteFinal
-import InfiniteCheck
-import WinMain
+import InfiniteOne
 /-!
-# YM-R110x: the infinite plane, for functions of any finite number of links
+# YM-R110x: the small-torus theorem on the infinite plane
 
-`WinMain.lean` (YM-R110xm) proves `GapClusters`.  So the decay of correlations on the plane holds for all functions of a
-rectangle of any size:
-
-* **`box_plane : BoxPlane`**: a statement about one lattice.  One inequality between the partition functions of the boxes
-  `(3l, 6l, l, l)` and `(6l, 6l, l, l)`, in both sectors of flux, gives the state on `ℤ² × (ZMod l)²`: a unique probability
-  measure that is invariant under translations, is the limit of the states on the boxes with an explicit rate, and whose
-  correlations decay like `exp (-1.3 r / l)`.  No renormalization group is in it, and nothing of the source.
-* `theorem3 : Theorem1box → Theorem3`, `theorem3_of_history : HypothesisS sheetGroup → Theorem3`.
+* `theorem3 : Theorem1box → Theorem3`: the small-torus theorem in the form of one inequality on one box gives the state on the
+  infinite plane and the decay of its correlations, on every lattice of the theorem.
+* `theorem3_of_history : HypothesisS sheetGroup → Theorem3`: so `Theorem3` has the same single hypothesis as `Theorem1`, the
+  existence of the histories.  This hypothesis is not proved here.
 -/
 set_option autoImplicit false
 namespace OnePage
-
-theorem box_plane : BoxPlane := box_plane_of gapClusters
 
 theorem theorem3 (h : Theorem1box) : Theorem3 := theorem3_of h gapClusters
 
 theorem theorem3_of_history (h : YM.RG.HypothesisS YM.Sheets.sheetGroup) : Theorem3 := theorem3_of_histories h gapClusters
 
 end OnePage
-#print axioms OnePage.box_plane
 #print axioms OnePage.theorem3
 #print axioms OnePage.theorem3_of_history
