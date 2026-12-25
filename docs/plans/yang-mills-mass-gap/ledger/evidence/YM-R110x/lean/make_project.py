@@ -3,7 +3,7 @@
 usage: python3 -I make_project.py SOURCE EVIDENCE OUT [--check]
 
 SOURCE    the directory `lean` of the November source at the pin (it is only read)
-EVIDENCE  the directory ledger/evidence of this repository, with the folders YM-R110x, YM-R110xa, ..., YM-R110xh
+EVIDENCE  the directory ledger/evidence of this repository, with the folders YM-R110x, YM-R110xa, ..., YM-R110xk
 OUT       a directory that does not exist yet
 --check   only look at the imports and write nothing
 
@@ -14,7 +14,8 @@ library in lakefile.toml.  Then, with the network for the first two steps:
     lake exe cache get          # compiled Mathlib
     lake build TorusGap         # about 5,300 modules; with 8 cores plan for several hours, and for 4 GB per process
 
-The last file is Theorem.lean.  It prints the axioms of the theorem.
+There are two last files.  Theorem.lean prints the axioms of the theorem.  AuditFinal.lean (YM-R110xi) prints them again and
+lists which changed declarations of the source the proof uses.
 """
 from pathlib import Path
 import re, shutil, subprocess, sys
@@ -23,7 +24,7 @@ args = [a for a in sys.argv[1:] if a != '--check']
 check = '--check' in sys.argv
 source, evidence, out = (Path(a) for a in args)
 here = Path(__file__).resolve().parent
-ROOT = 'Theorem'
+ROOTS = ('Theorem', 'AuditFinal')
 LIBS = ('Mathlib', 'Lean', 'Batteries', 'Aesop', 'Init', 'Std', 'Qq', 'ProofWidgets', 'Plausible')
 
 # our files, by module name
@@ -53,7 +54,8 @@ def visit(name, chain=()):
         else:
             missing.add((name, m))
     used.add(name); order.append(name)
-visit(ROOT)
+for root in ROOTS:
+    visit(root)
 if missing:
     sys.exit('imports that were not found: ' + ', '.join(f'{b} (in {a})' for a, b in sorted(missing)))
 print(f'{len(order)} files of this repository, in this order:', *order)
@@ -81,5 +83,5 @@ shutil.rmtree(patch)
 for name in order:
     shutil.copy2(ours[name], out / 'TorusGap' / f'{name}.lean')
 with open(out / 'lakefile.toml', 'a') as f:
-    f.write(f'\n[[lean_lib]]\nname = "TorusGap"\nsrcDir = "TorusGap"\nroots = ["{ROOT}"]\n')
+    f.write(f'\n[[lean_lib]]\nname = "TorusGap"\nsrcDir = "TorusGap"\nroots = {str(list(ROOTS)).replace(chr(39), chr(34))}\n')
 print(f'project written to {out}: {n} changed files of the source, {len(order)} files in TorusGap')
