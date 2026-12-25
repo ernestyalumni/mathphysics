@@ -1,0 +1,9 @@
+# python3 window_action.py 8 600 wall
+n = 8, window 4 x 4, free links 2688
+start (wall): S = 87.4926, largest 1 - eps a0 = 0.2929
+sweep  150: S = 26.41583, largest = 0.02719, n^4 * largest = 111.4
+sweep  300: S = 26.41583, largest = 0.02719, n^4 * largest = 111.4
+sweep  450: S = 26.41583, largest = 0.02719, n^4 * largest = 111.4
+sweep  590: S = 26.41583, largest = 0.02719, n^4 * largest = 111.4
+sweep  600: S = 26.41583, largest = 0.02719, n^4 * largest = 111.4
+seconds: 3

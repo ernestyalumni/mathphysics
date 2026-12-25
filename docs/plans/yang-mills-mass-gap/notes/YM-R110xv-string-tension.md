@@ -20,7 +20,7 @@ So electric flux would cost an energy proportional to its length, with a coeffic
 
 - **Conjectured** (paper proof, conditional): the theorem. Read in full by `claude-mac-b` (same model family), and by two hosted models of other families, Kimi K3.1 Pro and Gemini 4 Argon, together with the proof of (M) in YM-R110s. No error was found that stands. Five places that said too little are repaired in this version. The group and the proofs of Sections 4 to 6 were found by a helper of the same session that had to break the plan, and were checked by me. Two simplifications are due to `claude-mac-b`: no cancellation is needed for fields with large plaquettes, and the bound on the links goes through the levels.
 - **Reproduced**: the finite part of the group for $2\times2$ copies, exactly (`group_check.txt`). The lines of signs in all 16 terms of Lemma 3, plaquette by plaquette on random SU(2) fields with four cells, by `claude-mac-b` (YM-R110s, `signs.txt`).
-- **Measured**, registered before the runs: the inequalities of Sections 4 to 6 on 700 random reflection-positive models, no violation (`toy.txt`, `norms.txt`). Agreement proves nothing.
+- **Measured**, registered before the runs: the inequalities of Sections 4 to 6 on 700 random reflection-positive models, no violation (`toy.txt`, `norms.txt`). Agreement proves nothing. The least lattice action of a vortex in the window $\frac\ell2\times\frac\ell2$, by relaxation: 26.42, 26.54, 26.58 for $n=8,12,16$, extrapolated 26.6, against 27.3 for the trial field (`window_*.txt`; a first series of runs failed because of a stationary start and is kept). So $K=100$ is not enough and $K=196$ is.
 - **Proved in Lean** (three standard axioms): Section 6 for the SU(2) boxes of the small-torus theorem (`ledger/evidence/YM-R110xv/lean/`): on each of its lattices either $\Delta E(y)\le\frac{11}{36}(.02016)^{2^i}/y$ on every circle $y=2^i\cdot3\ell$, or there is a string tension. The abstract form of this step was on master before (`YMR107.area_law_at`, YM-R107).
 
 ## Evidence
@@ -122,7 +122,6 @@ Read as text, not compiled, and not part of what is being built for the small-to
 
 - (M) as a statement about the source, and (S′) for the group of Section 2. The changes of the source made for the group of the text have not been tried for it.
 - The corollary uses Theorem 10 of YM-R107 as it stands; I read its proof but did not test it. No lower bound for the loops is claimed.
-- $S'$ was taken from the formula of YM-R110xq for the window $\frac12\times\frac12$, without a lattice computation.
 - Formalization of Sections 4 and 5, with Lemma 3 as a hypothesis. (Section 6 is done.)
 
 ## Questions
