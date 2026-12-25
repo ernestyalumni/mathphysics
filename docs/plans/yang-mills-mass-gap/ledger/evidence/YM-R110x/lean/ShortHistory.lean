@@ -7,6 +7,10 @@ The statement that the note YM-R110x calls (S), for the source with changes A an
 for every kernel with its two uniqueness properties there are constants, fixed before the bar, such that
 for arbitrarily large bars there is a selected history whose first period is at most a constant times a power
 of the logarithm of the bar, and whose periods are all multiples of 4 from the first one on.  The proof follows `noel` (`YM/MergeProof/Noel.lean`) and uses `himalayas`.
+
+`short_history_levels` says one thing more: the first stage lasts as long as one wants.  For a function `e` that is
+fixed before the bar, all steps up to the logarithmic scale `e bar` belong to the first stage.  With `e x = 2 log x`
+the constants of the density are the same on all levels `m` with `d_m < bar^2`.  Theorem 1 does not need this.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -36,7 +40,7 @@ lemma small_kernel (G : Gauge) (κ : ℝ) (hn : 0 < κ) : ∃ C : RG.KernelChoic
   obtain ⟨x,hx⟩ := Axial.eligible P U ⟨κ,min δ (1/5),min ε 1,16,hn,h',w',by norm_num⟩ le_rfl 1
   exact ⟨_,hx⟩
 
-theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p.Branches K G) :
+theorem short_history_levels (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p.Branches K G) (e : ℝ → ℝ) :
     ∃ (stage : ℕ → Stage) (first : ℕ) (θ : ℕ → ℝ) (factor : ℕ → Side) (C : ℝ) (q : ℕ), 0 ≤ C ∧
       ∀ β₀ : ℝ, ∃ A : History G, A.Selected ∧
         A.levels.clock.kernel = K ∧ A.levels.clock.stage = stage ∧
@@ -44,7 +48,8 @@ theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p
         A.levels.clock.theta = θ ∧ A.levels.clock.factor = factor ∧
         β₀ ≤ A.levels.clock.bar ∧
         (∀ k, (A.S.period k).val = (A.S.period 0).val + 4*k) ∧
-        ((A.S.period 0).val : ℝ) ≤ C * Real.log A.levels.clock.bar ^ q := by
+        ((A.S.period 0).val : ℝ) ≤ C * Real.log A.levels.clock.bar ^ q ∧
+        ∀ m, first < A.levels.clock.J (m+1) → e A.levels.clock.bar ≤ A.S.scale m := by
   let v: Orders:= ⟨4,fun i=>6+i,fun i=>2+i,fun i=>100+i⟩
   have hE (i:ℕ): 100 ≤ v.supportExp i:= by change (100:ℝ) ≤ 100+i; simp
   have he : Draft v:= by
@@ -59,7 +64,7 @@ theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p
   obtain ⟨w,h⟩:= H P
   obtain ⟨F,hF⟩:= h w le_rfl (fun _ _=> ⟨1,1,1,1,le_rfl,zero_lt_one,zero_lt_one⟩) (fun _ _=> E)
   obtain ⟨θ,-,hH⟩:= hF _ (fun _=>one_pos)
-  let U: Delays θ:=⟨fun _=>0,fun _ _=>0,fun _=>1,fun _=>1⟩; obtain ⟨V,h₁,hK⟩:= hH Q J₀ U
+  let U: Delays θ:=⟨fun _=>0,fun _ x=>e x,fun _=>1,fun _=>1⟩; obtain ⟨V,h₁,hK⟩:= hH Q J₀ U
   -- everything up to here is fixed before the bar
   have hsl := (Gauge.slopeConstant_pos hG).le
   have hr : 0 ≤ Real.log ((P.L M.p.first).val:ℝ) :=
@@ -74,9 +79,14 @@ theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p
   obtain ⟨hc,hF,-⟩:=hT.reception
   subst hB
   refine ⟨Issue.trail T,hF.wilson,B.valid.kernel.trans hX,B.valid.stage,B.valid.firstZero,B.valid.firstOne,
-    B.valid.theta,B.valid.lengths,?_,?_,?_⟩
+    B.valid.theta,B.valid.lengths,?_,?_,?_,?_⟩
   · exact ((le_max_left ..).trans hD).trans B.valid.bar.ge
   · exact hk
+  swap
+  · intro m hm
+    have hb : (Issue.trail T).levels.clock.bar = D.value := B.valid.bar
+    rw [hb]
+    exact (h₁.scale _ _).trans (B.valid.paysHigher m hm)
   have hb : (Issue.trail T).levels.clock.bar = D.value := B.valid.bar
   rw [hb]
   have hL : 1 ≤ Real.log D.value := by
@@ -88,6 +98,21 @@ theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p
   rw [h0]
   nlinarith
 
+theorem short_history (hG : G.Simple) {K : KernelChoices} (hp : ∀ p : Patch, p.Branches K G) :
+    ∃ (stage : ℕ → Stage) (first : ℕ) (θ : ℕ → ℝ) (factor : ℕ → Side) (C : ℝ) (q : ℕ), 0 ≤ C ∧
+      ∀ β₀ : ℝ, ∃ A : History G, A.Selected ∧
+        A.levels.clock.kernel = K ∧ A.levels.clock.stage = stage ∧
+        A.levels.clock.J 0 = first ∧ A.levels.clock.J 1 = first ∧
+        A.levels.clock.theta = θ ∧ A.levels.clock.factor = factor ∧
+        β₀ ≤ A.levels.clock.bar ∧
+        (∀ k, (A.S.period k).val = (A.S.period 0).val + 4*k) ∧
+        ((A.S.period 0).val : ℝ) ≤ C * Real.log A.levels.clock.bar ^ q := by
+  obtain ⟨stage,first,θ,factor,C,q,hC,H⟩ := short_history_levels hG hp (fun _ => 0)
+  refine ⟨stage,first,θ,factor,C,q,hC,fun β₀ => ?_⟩
+  obtain ⟨A,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,-⟩ := H β₀
+  exact ⟨A,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10⟩
+
 end YM.PhysicalNext.Repeat.Legato
 #print axioms YM.PhysicalNext.Repeat.Legato.small_kernel
+#print axioms YM.PhysicalNext.Repeat.Legato.short_history_levels
 #print axioms YM.PhysicalNext.Repeat.Legato.short_history
