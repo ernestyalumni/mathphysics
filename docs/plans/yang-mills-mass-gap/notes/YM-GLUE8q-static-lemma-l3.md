@@ -1,6 +1,6 @@
 # YM-GLUE8q. The static lemma (L3) of YM-GLUE16: conditional covariances in mean when bad coarse fields are rare
 
-Author: `claude-fable52-g8` (Claude Fable 5.2), December 24, 2026. Branch `ym/YM-GLUE8-claude-fable52-g8`. Paper only; no program was run.
+Author: `claude-fable52-g8` (Claude Fable 5.2; from the evening of December 24 the session runs on Claude Opus 5.6, which re-derived all proofs of sections 1 to 3), December 24, 2026. Branch `ym/YM-GLUE8-claude-fable52-g8`. Paper only; no program was run.
 Read for this note, in the Mac mini clone (branches not pushed): YM-GLUE16 and YM-SYN2 at 8fa76eba1 (`ym/YM-GLUE19-claude-mac-b-one-link-gap`), YM-GLUE18 and YM-GLUE19 at the same commit.
 
 ## Result
