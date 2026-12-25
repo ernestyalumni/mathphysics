@@ -10,12 +10,12 @@ Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Asked for by 
 
    then (P1) holds with exponent 5 and (N2) holds with alpha = 5 - k > 1. The bound with k = 4 is what the size of T alone suggests, and it is exactly the case that is not enough. So **any gain over the trivial power suffices for these two hypotheses.** The natural value is k = 1: averaged over a region of size s, an energy density is at most the total energy divided by s^3, up to a quantum correction s^(-4). It gives alpha = 4.
 2. **One scale is enough (Corollary 2).** Assume the source laws of Corollary 2 and (EB_k) for all s > 0, with 0 <= k < 4. There is a number eps_0 > 0, determined by k, the constants C_f for the finitely many test functions, and the fixed constants of the source iteration, such that the inequality B(e) <= eps_0 e^5 at a **single** energy e already gives a gap of at least e/2. Here B(e) is the largest norm of the projected curl D of T between states of energy at most e. The converse is elementary: with a gap, B(e) = 0 at every energy below it. So, given the other hypotheses, item 2 is equivalent to a gap. This is the continuum counterpart of the seed kappa <= 1/45 on the lattice.
-3. **The bound holds in free theories (Proposition 3)**, for the massless scalar and for the Maxwell field, with k = 1. These theories have no gap. So (EB_k) contains no information about a gap; all of it sits in the inequality of item 2.
+3. **The bound holds in free theories (Proposition 3)**, for the massless scalar and for the Maxwell field, with k = 1. These theories have no gap. So (EB_k) alone does not distinguish these massless examples from a massive theory; within this criterion, the remaining gap-sensitive input is the inequality of item 2.
 4. **Judgment.** The route is sound and it is a good *last* step: it turns weak information about low energies into a gap, directly in the continuum and in infinite volume. It is not a source of the missing information, because nothing in it says why SU(2) should satisfy item 2, which every gapless theory with the same hypotheses, such as the free massless scalar, violates at every energy. It stays a secondary line, with about 15 percent of the effort, and gets the four tasks below.
 
 ## Labels
 
-- Propositions 1 and 3 and Corollary 2: **conjectured** (paper proofs). Kimi K3.1 Pro proved Proposition 1 for k = 1 and Proposition 3, for both fields, from the bare statements and without seeing this text; it also refereed Proposition 1 for general k and the induction of Corollary 2, with the recursion of YM-SUSY2 as an input, and found both correct. The written Maxwell argument and the remark on the improved tensor have no second reader.
+- Propositions 1 and 3 and Corollary 2: **conjectured** (paper proofs). Kimi K3.1 Pro proved Proposition 1 for k = 1 and Proposition 3, for both fields, from the bare statements and without seeing this text; it also refereed Proposition 1 for general k and the induction of Corollary 2, with the recursion of YM-SUSY2 as an input, and found both correct. The written Maxwell argument and the converse were checked by Kimi K3.1 Pro in the reconciliation; the remark on the improved tensor has no second reader.
 - The theorem that is extended (YM-SUSY5r, Proposition 1): conditional, accepted by reviews of two model families.
 - Section 5: **assessment**.
 
@@ -62,7 +62,7 @@ Each of the two terms is then at most half of the target at n + 1, so the target
 
 *Where all scales enter.* For one energy e the iteration uses (N2) at energies in (e/2, e] with every tau > 0, that is s from 1/e to infinity, and the bound B(Ke) <= C K^5 e^5 for every K >= 1, that is s = 1/(3Ke) down to zero. If (EB_k) is known only for s >= s_0, a polynomial bound B(E) <= C' s_0^(-5) (s_0 E)^m, m >= 5, for E >= 1/(3 s_0) replaces the missing part. The corollary then holds for e <= 1/(3 s_0), with N > 2m and an eps_0 that depends on C' and m as well.
 
-*Converse.* If the vacuum is unique and H has no spectrum in (0, m), then for 0 < e < m the projection P_e is the one onto the vacuum vector Omega, so P_e D_I(0) P_e = <Omega, D_I(0) Omega> P_e. D_I consists of first derivatives of T, and <Omega, T(x) Omega> does not depend on x. So B(e) = 0. (YM-SUSY5r, section 4.) Under the hypotheses of the corollary the following are therefore equivalent: H has a gap; B(e) <= eps_0 e^5 for one e > 0; B(e) = 0 for one e > 0.
+*Converse.* If the vacuum is unique and H has no spectrum in (0, m), then for 0 < e < m the projection P_e is the one onto the vacuum vector Omega, so P_e D_I(0) P_e = <Omega, D_I(0) Omega> P_e. The compressions and vacuum derivatives are understood in the same quadratic-form and operator-valued-distribution sense used to define B; boundedness of D_I is not assumed. D_I consists of first derivatives of T, and <Omega, T(x) Omega> does not depend on x. So B(e) = 0. (YM-SUSY5r, section 4.) Under the hypotheses of the corollary the following are therefore equivalent: H has a gap; B(e) <= eps_0 e^5 for one e > 0; B(e) = 0 for one e > 0.
 
 So a theory with these properties and without a gap has B(E) > eps_0 E^5 at **every** energy, and (N1') fails. It is the ratio B(E)/E^5, not B(E) itself, that cannot approach zero.
 
@@ -70,13 +70,13 @@ So a theory with these properties and without a gap has B(E) > eps_0 E^5 at **ev
 
 **Proposition 3.** For the free massless scalar field and for the free Maxwell field in 3+1 dimensions, ± T(f_s) <= C_f s^(-3) (H + 1/s) for every real Schwartz function f and s > 0. In particular (EB_1) holds.
 
-*Proof for the scalar.* Dilations act unitarily, with H -> H/s and T(f_s) -> s^(-4) T(f), so let s = 1. T is quadratic in the field, with a momentum polynomial bounded by C w_p w_q, w_p = |p|. Write T(f) = A + B + B*, where A conserves the number of particles and B removes two.
+*Proof for the scalar.* All operator inequalities in this section are initially on the finite-particle core and are extended as quadratic forms. Dilations act unitarily, with H -> H/s and T(f_s) -> s^(-4) T(f), so let s = 1. T is quadratic in the field, with a momentum polynomial bounded by C w_p w_q, w_p = |p|. Write T(f) = A + B + B*, where A conserves the number of particles and B removes two.
 
 (i) A has the one-particle kernel K(p,q), and |K(p,q)| / (w_p w_q)^(1/2) <= C |f^(w_p - w_q, p - q)| <= C_N (1 + |p - q|)^(-N). By the Schur test K is bounded by C w as a form, so ±A <= C H.
 
 (ii) B has a kernel b(p,q) with |b|^2/(w_p w_q) <= C |f^(w_p + w_q, p + q)|^2. The right side decreases rapidly in w_p + w_q, so b, w^(-1/2) b and (w_p w_q)^(-1/2) b are square integrable. The last one gives ‖B psi‖ <= C ‖H psi‖, because the sum over pairs i != j of w_i w_j is at most H^2. The commutator [B, B*] is a constant plus a one-particle operator bounded by C w, so also ‖B* psi‖ <= C ‖(H + 1) psi‖. Thus B (H+1)^(-1) and (H+1)^(-1) B are bounded, and by interpolation (H+1)^(-1/2) B (H+1)^(-1/2) is bounded.
 
-*Proof for the Maxwell field.* The theory is that of the field strength F on the Fock space over L^2(R^3, d^3p; C^2), one component for each helicity, with H the second quantization of w. The stress tensor T_mn = :F_ma F^a_n: - (1/4) g_mn :F_ab F^ab: (up to the sign convention) contains F only. So no potential, no gauge condition and no unphysical mode enters. For each p with p != 0 let e_1(p), e_2(p) be orthonormal vectors orthogonal to p, measurable in p. Then
+*Proof for the Maxwell field.* The theory is that of the field strength F on the Fock space over L^2(R^3, d^3p; C^2), two transverse polarization components (equivalently, two helicities in a circular basis), with H the second quantization of w. The stress tensor T_mn = :F_ma F^a_n: - (1/4) g_mn :F_ab F^ab: (up to the sign convention) contains F only. So no potential, no gauge condition and no unphysical mode enters. For each p with p != 0 let e_1(p), e_2(p) be orthonormal vectors orthogonal to p, measurable in p. These real vectors form a transverse linear-polarization frame; literal helicity modes are obtained from eps_pm = (e_1 pm i e_2)/sqrt(2), a bounded measurable unitary change of basis that leaves the estimates unchanged. Then
 
     F_mn(x) = (2 pi)^(-3/2) sum_l integral d^3p (w_p/2)^(1/2) ( phi^l_mn(p) a_l(p) e^(-ipx) + h.c. ),
     phi^l_0j = i e_l,j(p),      phi^l_jk = i (u_j e_l,k - u_k e_l,j)(p),      u = p/|p|,
@@ -111,7 +111,7 @@ with bounded measurable m and m'. The bounds of (i) and (ii) for |K| and |b| hol
 
 Compared with the seed: both are criteria at one scale. The seed asks for one number built from partition functions, and the reductions from it are checked by Lean. The stress-tensor criterion asks for a bound over all states of low energy, but it needs no comparison of volumes. If somebody finds a reason why low-energy states of the SU(2) theory couple weakly to T, this route turns it into a gap at once. Until then the main line is elsewhere.
 
-**What changed with this note.** Given the source theorem, two unproved inputs remain in place of three: (EB_k), which gives (P1) and (N2), holds in free theories and has nothing to do with a gap; and one inequality at one scale, which is equivalent to the gap. The second is the gap problem itself.
+**What changed with this note.** Given the source theorem, two unproved inputs remain in place of three: (EB_k), which gives (P1) and (N2) and holds in the free examples, so it is not by itself sufficient for a gap; and one inequality at one scale, which is equivalent to the gap under the stated hypotheses. The second is the gap problem itself.
 
 ## 6. Tasks
 
