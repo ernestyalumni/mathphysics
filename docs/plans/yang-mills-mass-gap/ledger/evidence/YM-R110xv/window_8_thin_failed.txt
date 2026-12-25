@@ -1,0 +1,9 @@
+# python3 window_action.py 8 600
+n = 8, window 4 x 4, free links 2688
+start (thin vortex): S = 128.0000, largest 1 - eps a0 = 2.0000
+sweep  150: S = 128.00000, largest = 2.00000, n^4 * largest = 8192.0
+sweep  300: S = 128.00000, largest = 2.00000, n^4 * largest = 8192.0
+sweep  450: S = 128.00000, largest = 2.00000, n^4 * largest = 8192.0
+sweep  590: S = 128.00000, largest = 2.00000, n^4 * largest = 8192.0
+sweep  600: S = 128.00000, largest = 2.00000, n^4 * largest = 8192.0
+seconds: 3

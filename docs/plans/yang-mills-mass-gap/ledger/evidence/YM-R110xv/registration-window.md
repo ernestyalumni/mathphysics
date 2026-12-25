@@ -19,3 +19,13 @@ relaxation of all links inside the window to a minimum of sum (1 - eps a0). One 
 **Rule.** The note then quotes the value for n = 16 and a fit S(n) = S' + a/n^2 through n = 12 and 16 as a measured number, not as a
 bound. If W2 fails, the condition on K in the note is wrong and has to be changed. If the fit gives S' < 24, the note says that
 K = 100 (c = 5) would be enough. A minimum found by relaxation is an upper bound for the least action on that lattice.
+
+## Amendment (written after the first runs and before the second ones)
+
+**The first runs failed at W1.** Nothing moved: S = 2 n^2 for n = 8, 12, 16 (`window_*_thin_failed.txt`). The thin vortex is a stationary
+point of the lattice action: at every link the sum of the staples is a positive multiple of the link itself. The start was badly chosen;
+the runs say nothing about S'.
+
+**New start** (`wall`): the direction-2 links at x2 = m/2 are exp(i pi g(x1) v(y).s) with g from 0 to 1 across the window and a unit vector
+v(y) that has the twisted boundary conditions of the small torus. Runs: `8 600 wall`, `12 600 wall`, `16 700 wall`. The predictions W1 to
+W3 and the rule stay the same. Additional prediction W4: the start value is below 2 n^2.
