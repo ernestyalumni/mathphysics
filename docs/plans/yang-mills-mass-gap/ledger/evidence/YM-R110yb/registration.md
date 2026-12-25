@@ -60,3 +60,23 @@ So $I\le\delta A(6\ell,6\ell)^r$ gives a relative error of at most $(\delta e^{r
 $$\Delta E(2^j\cdot2^i\cdot3\ell)\ \ge\ 2^j\,\frac{c_0}{\kappa\ell},\qquad\text{so the string tension is at least }\frac{c_0}{3\cdot2^i\kappa\,\ell^2}.$$
 
 *Prediction.* All four hold as stated. The place where I expect trouble is (C3): the constants of `away` (the treasury, the room of a block) must be bounded for a large bar at a fixed stage, while the source bounds them for a large level.
+
+## Part 4: the sector without holonomy against the sector of long boxes
+
+Written at 10:16 UTC on 2026-12-25, before any compile of this part.
+
+*Why.* `claude-mac-b` reports that a part of the error in (B1) at level $m$ is only a small power of $1/b$ (the remainder of the action and its truncation), relative to the weight of one sector $S_B$. The other part, from fields with a large plaquette, is at most $e^{-\mu^{1/5}}Z$. So (C4) is changed: its hypothesis is now
+$$\Big|\sum\text{ over the sectors in (B1), at level }m\Big|\ \le\ c_0^4\Big(\varepsilon_1\max_B\int_{S_B}\rho_m+\varepsilon_2Z\Big),\qquad \int_{S_B}(1-T)\rho_m\le\varepsilon_2Z,$$
+with $\varepsilon_1\le\delta(\kappa)$, a number, and $\varepsilon_2\le\exp(-(\log\mathrm{bar})^k)$. The first part must not be divided by $p_D$. For this $S_B$ and the sector $h_D$ of $r$ boxes $(6\ell,6\ell)$ have to be compared up to a constant.
+
+(P1) *A sum over momenta.* Let $F(p)=\log\det K(p)-2\log w(p)$ be the function of `symbol_two` (YM-R110xu), and let $S(j,c)$ be the sum of $F$ over the momenta of the box $(jn,cn,n,n)$ with its three colors. For all $\sigma,\lambda,C$ and every $c\ge1$ there is $K$ such that for all $n,j\ge1$ and all symbols with these constants
+$$|j\,S(1,c)-S(j,c)|\le K\,j .$$
+*Proof.* On one line of the grid the alternating sum over $2m$ points is at most $K_0u$ for every multiple $m$ of $n$, with a weight $u$ of the transverse momentum whose sum over the grid is bounded (`corr_point`, `alt_log_sum`, `grid_point_bound`, all of them for an arbitrary number of points). The sum over $m$ points is half the sum over $2m$ points plus half of the alternating sum. So the sums over $2^in$ points, divided by $2^i$, differ from the first one by at most $K_0u$. The same holds for $2^ijn$ points. For $i\to\infty$ both are Riemann sums of the same continuous function.
+
+(P2) So the quotients of the Gaussian integrals satisfy $q(1,c)^j\le e^{Kj/2}q(j,c)$.
+
+(P3) *Sectors.* There is a number $C_\kappa$ such that for every history as in `pair_finest` with a large bar, for every $N$ and every $B$, on the finest lattice
+$$P(S_B)\le P(S_0)\le C_\kappa\,p_D .$$
+*Proof.* The first inequality is $Z_b\le Z_a$ (reflection positivity). For the second one: from $S_0$ to the sector of $6r$ boxes $(6,1)$ on the coarsest lattice by (P2) with $c=1$; from there to the sector of $6r$ boxes $(1,6)$ on the finest lattice, where the two have the same weight, because the directions 0 and 1 can be exchanged; from there to $h_D$ on the coarsest lattice by (P2) with $c=6$. The error of `sectors_keep` is at most $10^{-8}$ of each of these sectors (`coarse_every`).
+
+*Prediction.* (P1) to (P3) hold as stated, with a very large constant $K$. No numerical input is needed.
