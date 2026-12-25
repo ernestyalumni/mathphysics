@@ -67,7 +67,7 @@ The scale mu_j = exp((log log beta_j)^2) grows faster than every power of log b 
 
 (2) Apply (C3) at the levels j, j-1, ..., 1. The integral does not change. The couplings stay in the band, since there are at most C log b steps with an error b^(-.08) each. At level 0 there are V_0 = P^4 sites, I >= 0, |E| <= V_0 b^(-11/10), and the sum over the covers is at most exp(V_0 exp(-mu_0^(1/5))). So Zhat <= 2 exp(vhat_0 V_0).
 
-(3) The same steps for the true density give rho_0. It is nonnegative, and on the ball of radius b^(-1/2) around the flat field of class a there is no large plaquette and beta_0 I + |E| <= C V_0. So class a has at least the weight exp(v_0 V_0) b^(-C V_0) at level 0. By Proposition 8 of the text the classes of level 0 and of the cutoff agree up to C P^4 b^216 e^(-b) times the total weight, and this is much smaller. So Z_a >= (1/2) exp(v_0 V_0) b^(-C V_0).
+(3) The same steps for the true density give rho_0. It is nonnegative, and on the ball of radius b^(-1/2) around the flat field of class a there is no large plaquette and beta_0 I + |E| <= C V_0. So class a has at least the weight exp(v_0 V_0) b^(-C V_0) at level 0. By Proposition 8 of the text the classes of level 0 and of the cutoff agree up to C P^4 b^(6K) e^(-b) times the total weight for a group with K copies, and this is much smaller. (In Lean, at every level and with e^(-(1-eta) b) for any eta > 0: `lean/SectorWeightsSharp.lean`.) So Z_a >= (1/2) exp(v_0 V_0) b^(-C V_0).
 
 (4) By (C5) vhat_0 V_0 - v_0 V_0 is at most the sum over the levels i < j of V_i (b^(-11/10)/16 + C(L) b^(-1) C (log b) b^(-.08)) <= 2 b (b^(-1.1) + C' (log b) b^(-1.08)), which tends to 0.
 
@@ -85,7 +85,7 @@ Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 
 ## Evidence
 
-`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems.
+`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems. `SectorWeightsSharp.lean` in the same folder: Proposition 8 of the text at every level, with an exponent as close to 1 as wanted.
 
 `ledger/evidence/YM-R110s/lemmas_toy.rs` and `lemmas_toy.txt`: Lemma 1 in 2,032 random cases, Lemma 2 in 2,729 cases with a right side above 1e-13, PASS. The test is about small positive matrices with a Z_2 symmetry, not about a gauge theory.
 
