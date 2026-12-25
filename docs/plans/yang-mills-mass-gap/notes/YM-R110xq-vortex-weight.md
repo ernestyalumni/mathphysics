@@ -14,7 +14,7 @@ and for **every** cutoff N, with β₀ = b/36 the Wilson coupling on the coarses
 
     Z_b(B)/Z_a(B) ≥ exp(−(s + ε) β₀),      s = 12.45.                                     (2)
 
-So the free energy of the vortex is at most (s + ε)β₀, uniformly in the cutoff. The same holds for every box (k₁l, k₂l; l, l) with k₁ ≥ 3, k₂ ≥ 6 and fixed k₁k₂, with the matching number of copies. If the box carries a self-dual field of charge 1/2, then s = π² = 9.87, which is the value of semiclassics.
+So the free energy of the vortex is at most (s + ε)β₀, uniformly in the cutoff. The same holds for every fixed box (k₁l, k₂l; l, l) with k₁ ≥ 3, k₂ ≥ 6, under (S′) for the matching number of copies. If the box carries a self-dual field of charge 1/2, then s = π² = 9.87, which is the value of semiclassics.
 
 *Consequence.* Let A₀, A₁ be the partition functions with zero and one unit of electric flux in direction 2. Then −log(A₁/A₀) = 2 artanh(Z_b/Z_a) ≥ 2 exp(−(s + ε)β₀). On this box electric flux costs a strictly positive free energy, and the cost does not vanish when the cutoff is removed. It is not of any order in perturbation theory. It is **not** yet a string tension (Section 3).
 
@@ -38,7 +38,7 @@ with minimum 12.24 at v = 1.31, w = 1.50. The lattice field was built with v = w
 
 Let V = P⁴. By Proposition 4 of the text the sector h_b is Z_b(B)², two copies of B. Take the field of Section 1 with n = P on both.
 
-(i) *It is a small field.* The normalized chord of every plaquette is at most 7/P² ≤ t₀/2 for large b, because t₀ = μ b^(−1/2) and P⁴ ≥ b/μ. The same holds with t₀ in place of t₀/2 in the tube where every link is moved by at most b^(−1/2). So there is no large plaquette in the tube, g = 1, and |E| ≤ V b^(−11/10) → 0.
+(i) *It is a small field.* The normalized chord of every plaquette is at most C/P² (C = 7 in the four computed cases). This is at most t₀/2 for large b, because t₀ = μ b^(−1/2) and P⁴ ≥ b/μ. If every link is moved by at most b^(−1/2), the chords stay below t₀, since μ → ∞. So there is no large plaquette in the tube, g = 1, and |E| ≤ V b^(−11/10) → 0.
 
 (ii) *Its action.* The field is piecewise smooth on the scale P, with |F| ≤ C/P² and covariant derivatives at most C/P³ away from finitely many hyperplanes. By the exponential weights J_p = Σ_j c_j F_j + O(P^(−3)), except near these hyperplanes, where the error is O(P^(−2)) on a fraction O(1/P) of the sites. With the normalization λδ_ij + Σ_k c_i c_j = δ_ij the quadratic part of I is bΣ_p ½ chord² (1 + O(1/P)) = (b/36)·2S·(1 + O(1/P)). The cubic and quartic terms are O(bP^(−2)), the loop terms O(μ^θ). In the tube the action changes by at most C(b^(1/2) V^(1/2) + V) = o(b). So I ≤ (2S/36 + o(1)) b in the tube.
 
@@ -58,11 +58,11 @@ Let λ₀ > λ₁ be the largest eigenvalues of the transfer matrix in the two f
 
 and (2) makes the left side only as large as e^(−sβ₀). To read off λ₀/λ₁ the excited states must be smaller than that, which needs x/l of order β₀.
 
-A second way counts sign changes of the Polyakov loop along the time direction. One vortex gives one change. Two changes cost twice the action, up to the attraction of a vortex and an antivortex at distance x. On the lattice of coupling b this attraction is of order b e^(−πx/l), so x/l must be of order log b.
+A second way counts sign changes of the Polyakov loop along the time direction. The probability of two changes must be small against the probability of one. Both are exponentially small in b, so the least actions of such fields must be known up to O(1/b). The finite length of the box changes them by a relative amount of order e^(−πx/l), through the periodic images of a vortex or through an antivortex. So x/l must be of order log b.
 
 In both cases the box must become longer when b grows. In the present method the number of copies is the area of the box, and it is fixed **before** b, since the constants of (S) depend on the group. So the method cannot reach this as it stands. One of the following would do:
 
 - **(L)** hypothesis (S) for SU(2) or for a fixed number of copies on tori with two long sides (k₁P, k₂P, P, P), with constants that do not depend on k₁, k₂ ≤ (log b)². The estimates of the source are local, so this is plausible; but its lattice type has one side for all four directions (`YM/Lattice/Site.lean:18-19`).
-- **(K)** the source's constants with an explicit dependence on the number K of copies that is good enough for K of order (log b)⁴.
+- **(K)** the source's constants with an explicit dependence on the number K of copies that is good enough for K of order (log b)².
 
 With (L) or (K) the goal would be a theorem on confinement: an area law and an energy gap between the flux sectors on ℤ² × (small twisted torus), of order exp(−π²β₀) in units of 1/l², uniformly in the cutoff. This would be a dynamical effect, which the gap of the small-torus theorem is not. It would still not be a statement about ℝ⁴.
