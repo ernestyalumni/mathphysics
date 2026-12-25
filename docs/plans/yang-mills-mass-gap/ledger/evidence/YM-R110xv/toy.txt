@@ -1,0 +1,8 @@
+# python3 toy.py 400 20261226
+models: 400
+exact identity 2 log l0(y) - log l0(2y) = (1/y) log[(1+s(y;2y))/(1+s(2y;y))]: largest deviation 5.00e-15
+dE(2y) - 2 dE(y) + (1/y) log(1+s(y;2y)) >= 0: smallest value 3.205e-08
+bound (c) for log(l0/l1): smallest margin 1.931e-05
+chessboard and passage to larger boxes, signed functions: smallest margin (log) 1.195e-01
+operator norm of one signed insertion <= kap0 N0 l0: smallest margin (log) 1.743e-01
+small u: true/(2 c0 M) mean 1.616, bound/(2 c0 M) mean 0.998, eta mean 0.0014, max 0.0026

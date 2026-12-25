@@ -1,0 +1,6 @@
+# python3 group_check.py
+holds   S, T permute the pairs
+holds   squares are 1
+holds   commutator of the pair c: -1 on copy c, +1 on the others
+holds   elements of different pairs commute
+holds   trace 0 in every copy for all 1020 nontrivial products, also times S, T, ST
