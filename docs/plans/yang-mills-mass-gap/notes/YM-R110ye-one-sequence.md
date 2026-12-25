@@ -50,7 +50,7 @@ Files in `ledger/evidence/YM-R110ye/lean/`, each compiled with Lean 4.32.0 on to
 | `TensionSmall.lean` | The upper bound: `tension_le` (from one rectangle), **`pair_tension_low`** ($\sigma\le e^{-p}$ with the copies $12p\times48p$) |
 | `JointLimit.lean` | `joint_limit`: every sequence of lattices with the properties 1 to 3 has a subsequence with the properties 4 to 6 |
 | `JointMain.lean` | `joint_of_window`: one history of the source has the properties 1 to 3. **`theorem_joint_pi`** |
-| `JointCheck.lean` | From the page alone: the statement contains the earlier ones (`joint_circles`, `joint_tension`, `joint_loops`, `jointPi_all`); the energies of the flux and the string tension of the limit are determined (`fluxLimit_unique`, `limit_tension_unique`); the energy of the flux in the limit is not bounded (`limit_flux_grows`) |
+| `JointImplies.lean` | From the page alone: the statement contains the earlier ones (`joint_circles`, `joint_tension`, `joint_loops`, `jointPi_all`); the energies of the flux and the string tension of the limit are determined (`fluxLimit_unique`, `limit_tension_unique`); the energy of the flux in the limit is not bounded (`limit_flux_grows`) |
 | `AuditJoint.lean` | What the statement and the proof depend on, with the expected result written down before the first run |
 
 **The proof in four steps.**

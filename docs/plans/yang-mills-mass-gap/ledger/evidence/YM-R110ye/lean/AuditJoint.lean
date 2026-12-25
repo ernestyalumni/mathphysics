@@ -1,5 +1,5 @@
 import JointMain
-import JointCheck
+import JointImplies
 import AuditTension
 /-!
 # YM-R110ye: what the joint statement and its proof depend on
