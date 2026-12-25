@@ -1,0 +1,16 @@
+Compute the following from scratch. Show each step. At most 800 words.
+
+Setting. SU(2) gauge fields in R^4 with coordinates (x1,x2,y3,y4). Let n: R^2 -> S^2 be a smooth map of (y3,y4) such that n(y3+1,y4) = R1 n(y3,y4) and n(y3,y4+1) = R2 n(y3,y4), where R1, R2 are the rotations by the angle pi about two orthogonal axes. Over the unit cell let D = int |grad n|^2 and Q = int |d3 n x d4 n|^2. Let sigma be the Pauli matrices and
+  Omega(x2,y) = exp(i theta(x2) n(y).sigma),
+where theta rises linearly from 0 at x2 = 0 to pi at x2 = w, and is constant outside [0,w]. Let A0_mu = Omega^{-1} d_mu Omega (mu = 2,3,4) be the corresponding pure gauge potential, with field strength F = dA + A wedge A = 0. Let s(x1) rise linearly from 0 at x1 = 0 to 1 at x1 = v, constant outside. The field is
+  A_1 = 0,  A_mu = s(x1) A0_mu  (mu = 2,3,4).
+
+(a) Show that F_{1 mu} = s'(x1) A0_mu, and F_{mu nu} = (s^2 - s) [A0_mu, A0_nu] for mu, nu in {2,3,4}. Check the sign.
+
+(b) Compute |A0_2|^2, |A0_3|^2 + |A0_4|^2 and the squares of the commutators [A0_2, A0_j] and [A0_3, A0_4] in terms of theta, theta', grad n, d3 n x d4 n. Use the norm for which the action density of a plaquette of side a is 1 - (1/2) tr U_p = (a^4/2) |F|^2 + ..., where |X|^2 = -(1/2) tr X^2 for X in su(2) (so |i n.sigma| = 1 for a unit vector n).
+
+(c) Integrate over x1, x2 and the cell. Result: the action S = sum over the six planes of int (1/2)|F|^2 as a function of v, w, D, Q.
+
+(d) Put D = 4 pi, Q = 51.25. Find the minimum of S over v, w > 0 numerically, and the value at v = w = 1.25. Compare with pi^2 = 9.87.
+
+(e) For x1 >= v the field is pure gauge with the gauge function Omega, which is not periodic up to a constant: Omega = 1 for x2 <= 0 and Omega = -1 for x2 >= w. Suppose the coordinates x1 and x2 are now closed to circles of length L1 > v and L2 > w. Explain why the resulting SU(2)/Z2 bundle has a nontrivial 't Hooft twist in the plane (1,2), and what the twist in the plane (3,4) is.

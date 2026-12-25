@@ -1,0 +1,18 @@
+You are the referee of a mathematics journal. Below is a hypothesis and a proof. Look for a wrong step or a missing assumption. Go through the steps (i) to (v) in order. For each answer CORRECT, ERROR or GAP, with the reason. Show the estimates. At most 900 words.
+
+HYPOTHESIS. There are integers P (a multiple of 4, a power of log b in size) and L >= 3 odd, periodic cubes C_m of side P L^m, m = 0,...,N, and probability densities rho_m for lattice gauge fields on C_m with a compact gauge group G. L and all constants C, lambda, theta, sigma are fixed before b, and b is large. rho_N is the Wilson density const*exp(-beta_N sum_p price(U_p)). rho_m is the image of rho_{m+1} under a probability kernel. beta_m = b + O(m), where O(m) is bounded by C m. Put V_m = (P L^m)^4, mu = exp((log log b)^2), t = mu b^(-1/2). G has a finite group of components Gamma, and price(g) = 1 for g outside the identity component G0. For g in G0 price(g) = chord(g)^2/2.
+For L^m <= b the density has the form rho_m = const * exp(-I - E) * g, where
+ - |E| <= b^(-11/10) V_m;
+ - if every plaquette has chord <= t, then g = 1; if not, then |g| <= exp(V_m exp(-mu^(1/5))) - 1;
+ - I >= 0. If every plaquette has chord <= t, then I = beta_m sum_p [ (lambda/2) chord(U_p)^2 + (1/2)|J_p|^2 ] + cubic + quartic + loop terms. J_p is a linear combination of parallel transported field strengths F(U_q) of plaquettes q near p, with coefficients that decay like exp(-sigma*distance). The normalization is such that for a constant field strength the quadratic part equals beta_m sum_p chord^2/2. The cubic and quartic terms are bounded by C b sum_p chord^3, the loop terms by C mu^theta sum_p chord^2, theta <= 1/4.
+Sectors: if all plaquettes of a field on C_m lie in G0, its component field is flat and has a holonomy h in Gamma^4. P_m(h) is the probability under rho_m of the sector h. It is known that |P_m(h) - P_N(h)| <= C P^4 b^216 exp(-b) for every m <= N.
+
+CLAIM. Suppose that for one h there is, for every n = P L^m, a smooth (up to finitely many hyperplanes) field on the cube of side n in the sector h with field strength |F| <= C1/n^2, covariant derivatives <= C1/n^3, and sum_p price = S0 + o(1) for n to infinity, with S0 < 1. Then for every eps > 0, all large b and ALL N: P_N(h) >= exp(-(S0 + eps) b).
+
+PROOF. (i) There is a level m* with C2 b/mu^2 <= V_{m*} <= b/(log b)^2, because the ratio of the two ends grows faster than every power of log b, while V_{m+1}/V_m = L^4 is fixed. Suppose first N >= m*, and let m = m*. By the lower end of the window the chords of the given field are <= t/2. Move every link by at most b^(-1/2) (the tube). The chords stay below t, so g = 1 in the tube, and |E| -> 0.
+(ii) In the tube I <= (S0 + o(1)) b: the quadratic part is beta_m S0 (1 + O(1/n)); the cubic and quartic terms are O(b/n^2); the loop terms are O(mu^theta); moving the links changes I by at most C(b^(1/2) V^(1/2) + V).
+(iii) The Haar volume of the tube is at least exp(-C V log b) >= exp(-C b/log b).
+(iv) The integral of exp(-I-E) g over all fields is at most 8, because I >= 0. Hence P_m(h) >= exp(-(S0 + o(1)) b).
+(v) P_N(h) >= P_m(h) - C P^4 b^216 exp(-b), and S0 < 1. If N < m*, then V_N <= b/(log b)^2, and the same estimate is made directly with the Wilson density rho_N, for which there is no condition on the chords.
+
+QUESTIONS besides the steps: Is the constant in front of exp(-I-E)g treated correctly? Is it a problem that g may be negative for fields with a large chord? Is the bound for the change of I in the tube right for the long-range terms J_p? Where would the proof fail for m = 0?

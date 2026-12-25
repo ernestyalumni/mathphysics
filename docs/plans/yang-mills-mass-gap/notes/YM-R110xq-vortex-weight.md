@@ -1,6 +1,6 @@
 # YM-R110xq. The small torus keeps its size: a two-sided bound for the center vortex, uniform in the cutoff
 
-Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Setting and notation of `YM-R110x-small-torus-theorem.md`. **Status: conjectured** (paper proof, no second reader). This version replaces the one of a9dd37e7e, which needed longer tori than the small-torus theorem.
+Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Setting and notation of `YM-R110x-small-torus-theorem.md`. **Status: conjectured** (paper proof). A hosted model of another family (Kimi K3.1 Pro) derived the action of Section 2 and both twists without seeing the result, and checked steps (i) to (v) of Section 3 in an abstract form. It found no error (`ledger/evidence/YM-R110xp/readers/`). Nobody else has read the use of (S⁺), the upper bound or Section 4. This version replaces the one of a9dd37e7e, which needed longer tori than the small-torus theorem.
 
 ## Result
 
@@ -57,7 +57,7 @@ has the ratio μ²/(C₁(log b)²) of its ends. This grows faster than every pow
 
 (iii) *Volume of the tube.* It is at least exp(−CV log b) ≥ exp(−Cb/log b), including the factor for the component field.
 
-(iv) *Normalization.* Part (i) of the proof of Proposition 10 holds at level m, because V·exp(−μ_m^{1/5}) ≤ 1. So the full integral is at most 8, and P_m(h_b) ≥ exp(−(2S/36 + o(1)) b), where 2S/36 ≤ .6917.
+(iv) *Normalization.* Part (i) of the proof of Proposition 10 holds at level m, because V·exp(−μ_m^{1/5}) ≤ 1: I ≥ 0, |E| ≤ 1, and |g| ≤ e − 1 for fields with a large plaquette. So the full integral is at most 8, and P_m(h_b) ≥ exp(−(2S/36 + o(1)) b), where 2S/36 ≤ .6917.
 
 (v) *All finer lattices.* The proof of Proposition 8 gives |P_m(h) − P_N(h)| ≤ CP⁴b²¹⁶e^{−b} for every m ≤ N. This is negligible, because .6917 < 1. By (4) of the text (Z_b/Z_a)² = P_N(h_b)/P_N(h_B) ≥ P_N(h_b). Take the root.
 
