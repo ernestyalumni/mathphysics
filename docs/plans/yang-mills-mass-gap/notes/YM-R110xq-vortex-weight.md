@@ -1,6 +1,6 @@
-# YM-R110xq. The small torus keeps its size: a two-sided bound for the center vortex, uniform in the cutoff
+# YM-R110xq. A two-sided bound for the center vortex on the small torus, uniform in the cutoff
 
-Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Setting and notation of `YM-R110x-small-torus-theorem.md`. **Status: conjectured** (paper proof). A hosted model of another family (Kimi K3.1 Pro) derived the action of Section 2 and both twists without seeing the result, and checked steps (i) to (v) of Section 3 in an abstract form. It found no error (`ledger/evidence/YM-R110xp/readers/`). Nobody else has read the use of (S′), the upper bound or Section 4. This version replaces the one of a9dd37e7e, which needed longer tori than the small-torus theorem.
+Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Setting and notation of `YM-R110x-small-torus-theorem.md`. **Status: conjectured** (paper proof). A hosted model of another family (Kimi K3.1 Pro) derived the action of Section 2 and both twists without seeing the result, and checked steps (i) to (v) of Section 3 in an abstract form. It found no error (`ledger/evidence/YM-R110xp/readers/`). Afterwards Kimi K3.1 Pro and Gemini 4 Argon read the whole note for `claude-mac-b` and confirmed the Proposition and all steps (`readers/xq` in the evidence of YM-R110s). *Correction of December 24, 11:50 pm PST.* The first version was called "The small torus keeps its size" and drew a conclusion that (1) does not support. Kimi and `claude-mac-b` found this. The title and the paragraph "What it adds" are new; the Proposition and its proof are unchanged except for two small precisions.
 
 ## Result
 
@@ -12,7 +12,9 @@ Let B = (3ℓ, 6ℓ; ℓ, ℓ), and let Z_a, Z_b be the partition functions with
 
 If the box carries a self-dual field of charge 1/2, then s = π² = 9.87, the value of semiclassics.
 
-*What it adds to the small-torus theorem.* The theorem fixes the couplings by β_W/log d_N → 11/(3π²). In units of the lattice scale parameter this fixes the side of the torus only up to a factor d_N^{o(1)}. So a reader can ask whether the torus shrinks to zero when the cutoff is removed, and whether the gap 1.3/ℓ is then only the gap of a free theory. By (1) this does not happen: a gauge invariant quantity of the lattice theory at the scale ℓ stays between two positive numbers for every N. For b′ with λ′μ(b′)²/3 > (s + ε)b/36 the two ranges are disjoint. So the theories that belong to b and b′ stay different when N → ∞.
+*What it adds to the small-torus theorem.* The theorem lets the Wilson coupling β_W go to infinity with the cutoff. One might then expect the weight of the vortex to vanish in the limit. In a U(1) theory with the same couplings it does: the cheapest flux through the plane (1,2) of B costs π²β_W/36, and Z_b/Z_a goes to 0 like 2 exp(−π²β_W/36). By (1) this does not happen for SU(2). The ratio stays between two positive numbers for every N, so at the scale ℓ the limit still distinguishes the two sectors. For b′ with λ′μ(b′)²/3 > (s + ε)b/36 the two ranges are disjoint. So the theories that belong to b and b′ stay different when N → ∞.
+
+*What it does not say.* It is no estimate of ℓΛ, where Λ is the scale parameter of the lattice coupling. The theorem fixes the couplings by β_W/log d_N → 11/(3π²), which determines ℓΛ only up to a factor d_N^{o(1)}, and (1) does not improve this. It does not compare ℓ with any other length of the theory on ℝ⁴ either.
 
 *Flux.* Let A₀, A₁ be the partition functions with zero and one unit of electric flux in direction 2. Then log(A₀/A₁) = 2 artanh(Z_b/Z_a) ≥ 2 exp(−(s + ε)β₀). On this box electric flux costs a strictly positive free energy for every cutoff. This is not visible at any order of perturbation theory. It is **not** a string tension (Section 4).
 
@@ -51,7 +53,7 @@ has the ratio μ²/(C₁(log b)²) of its ends. This grows faster than every pow
 
 *Case N ≥ m\*.* Write m = m*, n = P d_m, V = V_m.
 
-(i) By Proposition 4 of the text the sector h_b is Z_b(B)², two copies of B. Take the field of Section 2 on both. By (2) its chords are at most t_m/2, where t_m = μ_m b_m^{−1/2}. If every link is moved by at most b^{−1/2}, the chords stay below t_m, since μ → ∞. So in this tube there is no large plaquette, g = 1, and |E| ≤ V b^{−11/10} → 0.
+(i) By Proposition 4 of the text the sector h_b is Z_b(B)², two copies of B. Take the field of Section 2 on both. By (2) its chords are at most (½ + o(1)) t_m, where t_m = μ_m b_m^{−1/2}. If every link is moved by at most b^{−1/2}, the chords stay below t_m, since μ → ∞. So in this tube there is no large plaquette, g = 1, and |E| ≤ V b^{−11/10} → 0.
 
 (ii) *Action.* The field is piecewise smooth on the scale n, with |F| ≤ C/n² and covariant derivatives at most C/n³ away from finitely many hyperplanes. By the exponential weights J_p = Σ_j c_j F_j + O(n^{−3}), except near these hyperplanes, where the error is O(n^{−2}) on a fraction O(1/n) of the sites. With the normalization λδ_ij + Σ_k c_i c_j = δ_ij the quadratic part of I is β_m Σ_p ½ chord² (1 + O(1/n)) = (b/36)·2S·(1 + o(1)). The cubic and quartic terms are O(b n^{−2}), the loop terms O(μ^θ). In the tube the action changes by at most C(b^{1/2}V^{1/2} + V) = o(b). So I ≤ (2S/36 + o(1)) b in the tube.
 
@@ -69,7 +71,9 @@ has the ratio μ²/(C₁(log b)²) of its ends. This grows faster than every pow
 
 ## 4. Why this is not a string tension, and what is missing
 
-Let λ₀ > λ₁ be the largest eigenvalues of the transfer matrix in the two flux sectors on the circle 6ℓ. A string tension needs a lower bound for log(λ₀/λ₁) that is uniform in the cutoff and grows with the length of the circle. On a box of time extent x, with r = Z_b/Z_a,
+*Added later the same day.* YM-R110xv, YM-R110s and YM-R110sd now give a string tension, conditional on (S′) and on the block step for general cluster weights. They do not use long tori with their own density: they insert a detector of the flux on the small box and use the chessboard estimate. This section is kept as the record of the obstacle that they avoid.
+
+Let λ₀ > λ₁ be the largest eigenvalues of the transfer matrix in the two flux sectors on the circle 6ℓ. A string tension needs a lower bound for log(λ₀/λ₁) that is uniform in the cutoff and grows with the length of the circle. On a box of time extent x ≥ 3ℓ, with r = Z_b/Z_a,
 
     x log(λ₀/λ₁) ≥ 2r − exp(−4 x/(3ℓ)),                                                                  (3)
 
