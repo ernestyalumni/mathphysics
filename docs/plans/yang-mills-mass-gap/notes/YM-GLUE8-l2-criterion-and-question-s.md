@@ -41,7 +41,7 @@ Let E_W f = E_m(f | links outside W), and let A = sum_W (1 - E_W) over all block
 
 **Proposition 1.2.** (i) If ||P|| <= gamma < 1 on H_0, then Var_m(f) <= q (1-gamma)^{-2} sum_W m(Var_W f) for f in H. (ii) If Var_m(f) <= eps^{-1} sum_W m(Var_W f) for f in H, then ||P||^2 <= 1/(1 + eps/g^2) on H_0, with g the largest number of blocks of a round that share a plaquette with, or meet, a given block.
 
-*Proof.* (i) f - P f = sum_k Pi_1 ... Pi_{k-1} (1 - Pi_k) f, so (1-gamma) ||f|| <= sum_k ||(1 - Pi_k) f|| for f in H_0, and ||(1-Pi_k) f||^2 = m(Var(f | complement of step k)) <= sum over the blocks W of step k of m(Var_W f), because the blocks of a step are conditionally independent (tensorization of the variance). (ii) is the detectability lemma for the frustration-free operator A, whose terms are projections and each fail to commute with at most g others; P is the product of all 1 - (1 - E_W) in the order of the schedule, and the lemma holds for every order. QED
+*Proof.* (i) f - P f = sum_k Pi_1 ... Pi_{k-1} (1 - Pi_k) f, so (1-gamma) ||f|| <= sum_k ||(1 - Pi_k) f|| for f in H_0, and ||(1-Pi_k) f||^2 = m(Var(f | complement of step k)) <= sum over the blocks W of step k of m(Var_W f), because the blocks of a step are conditionally independent (tensorization of the variance). If only ||P^M|| <= gamma < 1 is known, as for Q^{j_0} with M = T j_0, write f - P^M f = sum_{i<M} P^i (1 - P) f; the same proof gives (i) with M^2 q in place of q. (ii) is the detectability lemma for the frustration-free operator A, whose terms are projections and each fail to commute with at most g others; P is the product of all 1 - (1 - E_W) in the order of the schedule, and the lemma holds for every order. QED
 
 So **gamma < 1 uniformly in the volume is the same as a Poincare inequality for the block heat-bath dynamics on gauge-invariant functions, uniform in the volume.** Relatives:
 
@@ -139,7 +139,7 @@ Then every self-adjoint transfer matrix of m, in any lattice direction and at ev
 ### 2.4 Weakly interacting vacuum values (supremum norm)
 
 Setting: m(dx) = Z^{-1} prod_u lambda(dx_u) prod_{bonds} psi_v(x_u, x_{u+v}) on a torus, psi_v > 0, B a measurable set of exceptional values, E(x) = {u : x_u in B}. Hypotheses:
-(W) 1 - eps <= psi_v(a,b) <= 1 + eps whenever a or b is not in B; (D_E) P(E contains A) <= z_1^{|A|} for every finite A. Assume 0 <= eps < 1, so that 1 - eps is a nonnegative bond weight. Here (D_E) is a hypothesis; for eps = 0 it follows from (D) by Lemma 2.3.
+(W) 1 - eps <= psi_v(a,b) <= 1 + eps whenever a or b is not in B; (D_E) P(E contains A) <= z_1^{|A|} for every finite A. Assume 0 <= eps < 1, so that 1 - eps is a positive bond weight. Here (D_E) is a hypothesis; for eps = 0 it follows from (D) by Lemma 2.3.
 
 **Proposition 2.6.** Let eps_1 = 2 eps/(1 + eps) and zeta = z_1 + 2D eps_1^{1/2}. For f, g as in Theorem 2.4 and n >= 1,
 

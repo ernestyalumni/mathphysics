@@ -20,7 +20,7 @@ Notation: G a graph of degree at most D; gamma_x( . | u) the one-site law given 
 | 5d, section 8, (14)-(19) | accept | rederived, including (15), (16) and both cases of (18) |
 | 5d, main statement: (12) with (14) | accept, C3, C4 | e D_7 2^(D-1) (4z + 6 delta) < 1 suffices: linear in (delta, z) |
 | 5e, (1) and (2) | accept | rederived; E prod b_Omega_i = E prod B_Omega_i is exact |
-| 5e, section 3, chain theorem, (3)-(4) | accept, C5 | rederived; b_c <= 0.1984 |
+| 5e, section 3, chain theorem, (3)-(4) | accept, C5; its spectral step conditional, C2 | rederived except the spectral step; b_c <= 0.1984 |
 | 5e, section 4, hidden collar | accept as an obstruction to exact finite range only (C6) | det W = (2 sinh 2K_0)^2 (2 sinh 2J)^(n-1) > 0 |
 | 5e, section 4, independent columns | accept | the row parameters differ by 2 rho^L/(1 + rho^(2L)) |
 | 5e, section 5, (5)-(7) | accept, C7 | rederived |
@@ -62,11 +62,11 @@ The indicator of good pins is bounded by 1 and never conditioned on; (D) is appl
 - **(c) Hard-core gas.** Weights vanish: outside 5d as stated. At large activity P(all sites of A bad) is near 1/2 for A in one sublattice, so (D) fails; YM-GLUE5, Corollary 4.3, gives z >= delta_0/(1 + K delta_0), delta_0 = 1 - (1 + lambda)^(-K).
 - **(d) Dimer model.** G = {left pin != a, right pin != b}, delta = 0. A bad site needs its own exceptional neighbor, and a dimer of weight p^2 M = z^2 makes its two sites bad: (D) holds with z_D = O(z) (counted, not proved). 5d, (13): rate (1/7) log(1/z) - O(1). G8: rate (1/4) log(1/z) - O(1). Truth: the line transfer matrix 1 gamma^T + (M-1) p e_a e_b^T has lambda_1 + lambda_2 = 1, lambda_1 lambda_2 = -(M-1) p^2, about -z^2; the gap is 2 log(1/z).
   Both theorems apply and are consistent, while (E) fails (a heat-bath update removes a dimer with probability about z^3).
-- **(e) Massless fields.** Gaussian, d = 3: gamma_x( . | u) = N(u-bar, 1/6), and u-bar has standard deviation s = (G(0) - 1/6)^(1/2) = 0.293. Put sigma = 1/sqrt(6), and let Phi be the standard normal distribution function. For two equal-variance normal rows, TV = 2 Phi(|mu - nu|/(2 sigma)) - 1. Thus a good set of raw-row TV diameter at most delta confines u-bar to an interval of length at most L_delta = 2 sigma Phi^(-1)((1 + delta)/2). The probability of any such interval is at most L_delta/(s sqrt(2 pi)), so
+- **(e) Massless fields.** Gaussian, d = 3: gamma_x( . | u) = N(u-bar, 1/6), and u-bar has standard deviation s = (G(0) - 1/6)^(1/2) = 0.293. Put sigma = 1/sqrt(6), and let Phi be the standard normal distribution function. For two equal-variance normal rows, TV = 2 Phi(|mu - nu|/(2 sigma)) - 1. Thus a good set of raw-row TV diameter at most delta confines u-bar to an interval of length at most 2 sigma q, q = Phi^(-1)((1 + delta)/2). Among intervals of a given length the centered one has the largest probability under N(0, s^2). The function 2 Phi(x) - 1 is concave for x >= 0 and vanishes at 0, and sigma/s > 1. So for every delta in [0, 1)
 
-      P(G_x) <= min(1, L_delta/(s sqrt(2 pi))),      z >= 1 - min(1, L_delta/(s sqrt(2 pi))).
+      P(G_x) <= 2 Phi((sigma/s) q) - 1 <= (sigma/s) (2 Phi(q) - 1) = (sigma/s) delta,      sigma/s = 1.3916...,      z >= 1 - 1.392 delta.
 
-  As delta tends to zero this is z >= 1 - (sigma/s) delta + O(delta^3) = 1 - 1.39 delta + O(delta^3); the earlier linear bound is this small-delta approximation, not an exact bound at every delta. The small-z/small-delta hypotheses fail (in d <= 2, s diverges). U(1): C4; a good set that is not gauge invariant has probability O(delta/kappa). These massless examples supply no parameters satisfying the stated smallness hypotheses.
+  (The first version gave the length of the interval as (2 pi/6)^(1/2) delta. That is only its leading term for small delta, but the bound drawn from it is right for every delta.) Hence 4z + epsilon + 2 epsilon/(1 + epsilon) > 1.8 for every delta (the minimum is near delta = 0.72), while 5d needs this number below 1/(e D_7 2^(D-1)). G8 needs theta = 0, which makes the good set a null set, so z = 1. So the hypotheses fail (in d <= 2, s diverges). U(1): C4; a good set that is not gauge invariant has probability O(delta/kappa). These massless examples supply no parameters satisfying the stated smallness hypotheses.
 
 ## 4. Comparison of 5d at theta = 0 with G8
 
