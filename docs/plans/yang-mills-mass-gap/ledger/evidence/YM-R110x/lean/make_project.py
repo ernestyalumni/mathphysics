@@ -7,7 +7,7 @@ EVIDENCE  the directory ledger/evidence of this repository, with the folders YM-
 OUT       a directory that does not exist yet
 --check   only look at the imports and write nothing
 
-The project is a copy of the source with the 18 files of `patch_source.py` changed, one more directory `TorusGap` and one more
+The project is a copy of the source with the 19 files of `patch_source.py` changed, one more directory `TorusGap` and one more
 library in lakefile.toml.  Then, with the network for the first two steps:
 
     cd OUT
@@ -77,7 +77,7 @@ for f in patch.rglob('*.lean'):
     target = out / f.relative_to(patch)
     assert target.is_file(), target
     shutil.copy2(f, target); n += 1
-assert n == 18, n
+assert n == 19, n
 shutil.rmtree(patch)
 (out / 'TorusGap').mkdir()
 for name in order:

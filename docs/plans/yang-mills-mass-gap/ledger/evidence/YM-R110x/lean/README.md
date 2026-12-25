@@ -1,6 +1,6 @@
-# YM-R110x: two changes of the November source, and what Lean checks with them
+# YM-R110x: two changes of the November source, one shorter proof, and what Lean checks with them
 
-The source is the public Lean development of November 2026 at the pin `c1bb5a5566b2bad9d593980d470439f815895317`. It is not edited. `patch_source.py` reads it and writes 18 changed files into another folder; the check then compiles the source with these files in place of the originals. The complete difference is in `source.diff` (337 lines). It stays a patch in this repository. Whether it is offered to the owners of the source is for the owner of this repository to decide.
+The source is the public Lean development of November 2026 at the pin `c1bb5a5566b2bad9d593980d470439f815895317`. It is not edited. `patch_source.py` reads it and writes 19 changed files into another folder; the check then compiles the source with these files in place of the originals. The complete difference is in `source.diff` (347 lines). It stays a patch in this repository. Whether it is offered to the owners of the source is for the owner of this repository to decide.
 
 ## Change A: the hypothesis on the gauge group
 
@@ -75,6 +75,10 @@ short : minLength = 0
 
 In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Post.lean` a `Wait` is built from others; there the new field is passed on. Statements of the form "for every `Wait` there is a later one" now speak about waits with `minLength = 0` on both sides. The statement on which the theorem below rests (`himalayas`) is such a statement, and its conclusion about histories does not mention `Wait`.
 
+## Change C: one shorter proof
+
+`YM/Planned/PRIMARY_INTEGRAL_295/Lumos.lean`, last step of the lemma `blaze`. The statement is unchanged, and no other file changes. The step compares two forms of the same statement (they differ in how the Gaussian measure and a linear map are written). The original proof lets Lean find this by unfolding definitions. With our memory it did not end: the process was stopped at 7.2 GB. The new lines compare the parts one by one and need 0.4 GB. The original proof is not wrong; it is too large for the machine on which we compile.
+
 ## My own files
 
 | File | Content |
@@ -123,7 +127,7 @@ In `CORRECTED_COLUMNS/Stretch.lean`, `RANK/Voucher.lean` and `PRICE_COMPILER/Pos
 
 ## How to repeat the check
 
-**With Lake, by anybody.** `python3 -I make_project.py SOURCE EVIDENCE OUT` puts the source at the pin with the 18 changed files, and the 83 files of this repository that the theorem needs (this folder and `YM-R110xa`, `xb`, `xe`, `xf`, `xg`, `xh`, `xi`, `xk`, `xm`), into one Lake project. Then `lake exe cache get` and `lake build TorusGap`. There are two last modules: `Theorem.lean` prints the axioms, and `AuditFinal.lean` (YM-R110xi) prints them again and lists the changed declarations of the source that the proof uses. With `--check` the script only looks at the imports. Lake itself has not been run on this project: our container has no network, so the check below calls `lean` directly.
+**With Lake, by anybody.** `python3 -I make_project.py SOURCE EVIDENCE OUT` puts the source at the pin with the 19 changed files, and the 83 files of this repository that the theorem needs (this folder and `YM-R110xa`, `xb`, `xe`, `xf`, `xg`, `xh`, `xi`, `xk`, `xm`), into one Lake project. Then `lake exe cache get` and `lake build TorusGap`. There are two last modules: `Theorem.lean` prints the axioms, and `AuditFinal.lean` (YM-R110xi) prints them again and lists the changed declarations of the source that the proof uses. With `--check` the script only looks at the imports. Lake itself has not been run on this project: our container has no network, so the check below calls `lean` directly.
 
 **What we did.** `sched.py` (started by `start-sched.sh`) compiles the chain up to `YM.MergeProof.North.Bardo` (5,256 modules) with the changed files in place of the originals, in an offline container with the Lean version and the Mathlib objects of the source (Lean 4.32.0). Lean gets no option for the kernel or for axioms. Then the 83 files are compiled in one go, from nothing, in the order that `make_project.py` prints.
 

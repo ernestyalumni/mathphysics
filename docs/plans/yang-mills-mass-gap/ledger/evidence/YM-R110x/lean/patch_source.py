@@ -1,4 +1,4 @@
-"""YM-R110x: two changes of the November source, to be checked by compiling it again.
+"""YM-R110x: two changes of the November source, and one shorter proof, to be checked by compiling it again.
 
 usage: python3 -I patch_source.py <directory lean of the source at the pin> <empty output directory>
 
@@ -13,6 +13,10 @@ Everything else changes inside proofs.
 Change B.  The structure `Wait` (Price/Intent.lean) gets one more field, short : minLength = 0.  If the chain
 compiles with it, no lemma of the chain ever asks for a minimal period.  One lemma does, Over.clear; it and
 the two theorems that use it (Package.receive, IterationRecipe.issue) have no user and are cut out.
+
+Change C.  One proof, no statement.  In Lumos.lean the last step of the lemma `blaze` compares two forms of the same
+statement by unfolding, and Lean needs more than 7 GB of memory for it.  Five lines do the same step with 0.4 GB.
+The original proof is not wrong; it is too large for the machine on which we compile.
 
 Each changed place must occur exactly once in the pinned text.  Writes only the changed files and prints
 their hashes.
@@ -223,8 +227,19 @@ CUTS_B = [
     ("YM/Further/ITERATION_RECIPE_PRODUCER/Menu.lean", "theorem issue (hG : G.Simple) (hs : Package",
      "end YM.Further.IterationRecipe"),
 ]
-for name, edits in EDITS_B.items():
-    EDITS.setdefault(name, []).extend(edits)
+# ---- change C ----
+EDITS_C = {
+    "YM/Planned/PRIMARY_INTEGRAL_295/Lumos.lean": [
+        ("   exact ⟨stock (ι:=P.Index) (u:=P.vapor z) h hx (compactMap (ι:=P.Index) "
+         "(A:=(harp P.clan).paint (flatten (S:=S) z)) hp.character),hx⟩\n",
+         "   have hs := stock (ι:=P.Index) h hx (compactMap (ι:=P.Index) "
+         "(A:=(harp P.clan).paint (flatten (S:=S) z)) hp.character)\n"
+         "   refine ⟨?_,hx⟩\n   convert hs using 2\n   unfold Torch.vapor\n   congr!\n"),
+    ],
+}
+for more in (EDITS_B, EDITS_C):
+    for name, edits in more.items():
+        EDITS.setdefault(name, []).extend(edits)
 for name, *_ in CUTS_B:
     EDITS.setdefault(name, [])
 

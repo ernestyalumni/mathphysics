@@ -202,6 +202,16 @@
 -  have hv := (h.ideals P (fun i j _ => (show G.ad i j∈P from hp i j))).resolve_left hh
 +  have hv := (h.ideals_of_brackets P (fun i j => (show G.ad i j∈P from hp i j))).resolve_left hh
    ext m; exact (show m∈P from hv.symm ▸ Submodule.mem_top)
+=== YM/Planned/PRIMARY_INTEGRAL_295/Lumos.lean
+@@ -40,3 +40,7 @@
+    have hx:(P.staged V).PosSemidef:= litPlate (ι:=P.Index) (A:=(harp P.clan).paint (flatten (S:=S) z)⁻¹) h hp.bounce.character
+-   exact ⟨stock (ι:=P.Index) (u:=P.vapor z) h hx (compactMap (ι:=P.Index) (A:=(harp P.clan).paint (flatten (S:=S) z)) hp.character),hx⟩
++   have hs := stock (ι:=P.Index) h hx (compactMap (ι:=P.Index) (A:=(harp P.clan).paint (flatten (S:=S) z)) hp.character)
++   refine ⟨?_,hx⟩
++   convert hs using 2
++   unfold Torch.vapor
++   congr!
+ 
 === YM/Price/Intent.lean
 @@ -139,2 +139,4 @@
    minLength : ℕ
