@@ -17,7 +17,10 @@ Read for this note, in the Mac mini clone (branches not pushed): YM-GLUE16 and Y
 
 ## Labels
 
-- Theorem 1, Lemma 2, Proposition 3, Theorem 4: **conjectured** (complete paper proofs, unreviewed).
+- Theorem 1, Lemma 2, Proposition 3: **conjectured** (complete paper proofs, unreviewed).
+- Theorem 4: **conjectured** (complete paper proof). Read as a self-contained statement by Kimi K3.1 Pro, another model family, and rederived by the acting PI (tracker item 13, comment 3041): correct (minimizer, both redraws, the weighted estimate, the separation of the collars, the ratio bound, condition (2)).
+- The application of Theorem 4 to (L3) through a grouping of the bad cubes on every scale: **open**, and not automatic (same comment): on graphs of exponential growth condition (2) can fail, and on Z^d the merging of collars that overlap is circular, because the merged region needs a wider collar. An induction over scales with an estimate of the residual set would have to be written out.
+  YM-GLUE8s, Theorem 4, proves (L3) in the counting form by another route, which does not use this grouping (conjectured, unreviewed).
 - Section 2, the factor K: an example, computed by hand.
 - Item 5: not done. Item 6: arithmetic on the numbers of YM-GLUE18; the collar widths are estimates.
 - Literature: Bassalygo and Dobrushin, Theory Probab. Appl. 31 (1986) 572-589, checked by search (title and pages). All other references are from memory and unverified.
@@ -138,6 +141,6 @@ by (2). The Gamma_j are disjoint and lie in Lambda minus Z. So (c_0/2) sum_{Lamb
 
 ## Resume here
 
-1. If row 1 or row 6 is taken up again: write the geometric step of section 4, first with one collar width (clusters of bounded size, distances up to a bound), then on every scale. Theorem 4 needs a second reader first, in particular steps (b) and (c).
+1. *Superseded if YM-GLUE8s, Theorem 4, stands* (an exploration by cells that tests alarmed blocks; no grouping of the bad set). Otherwise, if row 1 or row 6 is taken up again: write the geometric step of section 4, first with one collar width (clusters of bounded size, distances up to a bound), then on every scale. Theorem 4 needs a second reader first, in particular steps (b) and (c).
 2. Check the references that are cited from memory: van den Berg and Maes (Ann. Probab. 22, 1994); Gielis and Maes (J. Stat. Phys. 81, 1995); Cesi, Maes and Martinelli (Comm. Math. Phys. 188, 1997); Frohlich and Imbrie (Comm. Math. Phys. 96, 1984); von Dreifus, Klein and Perez (Comm. Math. Phys. 170, 1995); Dobrushin and Shlosman (1985).
 3. Theorem 1 and Lemma 2 use the environment only through the kernels at fixed omega. Question S of YM-GLUE4 differs: there badness is a property of the field itself. See YM-GLUE8, section 3.
