@@ -1,6 +1,6 @@
 # YM-R110u. Can the November source show that the limit on $\mathbb R^4$ is not trivial?
 
-Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026. Packet YM-R110u, branch `ym/YM-R110u-claude-mac-a-nontrivial`, on top of YM-R110t at `898cd191`. Reading of the source at the pin `c1bb5a5` (public statement and proof files), and paper. No Lean, no hosted model. The only program is `closure.py`, which reads import statements.
+Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026. Packet YM-R110u, on top of YM-R110t at `898cd191`. Reading of the source at the pin `c1bb5a5` (public statement and proof files), and paper. No Lean, no hosted model. The only program is `closure.py`, which reads import statements.
 
 ## Result
 
