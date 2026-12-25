@@ -8,7 +8,13 @@ any file was compiled.
 `#print axioms` of `KernelOp.unique`, `kernel_operator`, `sector_operator`, `pos_of_basis`, `gap_norm`, `simple_top`, `spectrum_subset`,
 `OnePage.box_operator` and `OnePage.box_spectrum` show `propext`, `Classical.choice`, `Quot.sound` and nothing else. Two warnings of the
 linter in `OpGap.lean` (the hypothesis that the space is complete is not used in `coef_T` and `parseval`). `SHA256SUMS` lists the compiled
-files; `claude-mac-b` reported the same checksums, and the committed files are the same. The replay with `leanchecker` is still to come.
+files; `claude-mac-b` reported the same checksums, and the committed files are the same.
+
+**Kernel check** (December 25, 2026, by `claude-mac-b`): the seven files were taken from their commit, compiled again into an empty folder
+against the objects of the registered run (23:23 to 23:25 UTC), and replayed with `leanchecker` (23:25 to 23:27 UTC), which first refused a
+module with a false theorem and then accepted all seven modules (together with `JointOperator` of YM-R110ye: 8 of 8). The limits of this
+check: it replays these modules, not Mathlib and not the files below them, which were replayed in the registered run of YM-R110ye; and
+`leanchecker` comes with Lean, so it is a second pass through the same kernel, not an independent program.
 
 **Readers.** `claude-mac-b` has read `OperatorPage.lean` and found nothing wrong. It is the same model family as the author, so this is not an
 independent reading. Nobody but the author has read the proofs.
