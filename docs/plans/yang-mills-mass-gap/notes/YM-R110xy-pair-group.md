@@ -8,13 +8,13 @@ Let $C$ be any finite abelian group. Its elements number $K=|C|$ copies of SU(2)
 
 1. **Price.** On $SU(2)^C$ the price is the mean of the SU(2) prices of the copies. On every other component it is 1.
 2. **One coupling.** $G_C$ satisfies the hypothesis `Simple` of the patched source. Its one-loop slope is $K\cdot\frac{11}{3\pi^2}$, so each copy has the slope of SU(2).
-3. **Sectors.** Fix four commuting holonomies $h$ *at the origin*. Let $\operatorname{std}(h)$ be the field of components with $h_i$ on the links of direction $i$ that close the period and 1 on all others. For every integrable gauge invariant $F$, the integral of $F$ over the sector $h$ is $K_n$ times its integral over the fields of the copies with the components $\operatorname{std}(h)$. The constant $K_n>0$ does not depend on $h$. (If the $h_i$ do not commute, the sector is empty.)
+3. **Sectors.** Fix four commuting holonomies $h$ *at the origin*. Let $\operatorname{std}(h)$ be the field of components with $h_i$ on the links of direction $i$ that close the period and 1 on all others. For every integrable $F$ that is invariant under the gauge transformations that are 1 at the origin (`sector_formula₀`), the integral of $F$ over the sector $h$ is $K_n$ times its integral over the fields of the copies with the components $\operatorname{std}(h)$. The constant $K_n>0$ does not depend on $h$. (If the $h_i$ do not commute, the sector is empty.)
 4. **Every pattern of twists.** Let translations of the copies cut them into rectangular boxes $p\in P$: the translation of direction $i$ keeps the box and raises only the $i$-th coordinate in it, by one. Let there be one sheet in the directions 3 and 4. For **every** choice of a class (a or b) for each box there are commuting holonomies whose sector has the weight
 $$K_n\prod_{p\in P}Z_{\text{class of }p}(k_1n,k_2n;n,n)\quad\text{at the coupling }\beta/K .$$
 
 With no translation, every copy is a box of its own. So one copy alone can be in class b and all others in class a, as YM-R110xv needs. For $C=\mathbb Z_{k_1q_1}\times\mathbb Z_{k_2q_2}$ there are $q_1q_2$ boxes with the sides $(k_1n,k_2n;n,n)$, for any factorization and any classes. So all covers and classes of the text and of YM-R110t are included. (Covers by tilted boxes are not.)
 
-*The holonomies in Lean.* The first one is the translation of direction 1 times the $r_1^a$ of one column of copies in each box of class b. The second one is the translation of direction 2 times the $r_2^a$ of one row of copies **in every box**, also in class a. So for boxes in class a these are not literally the holonomies named in YM-R110xv, where class a has no $r_2^a$. The weight is the same, because it depends only on the translations and on the sign at the corner of each box, and $r_2^a$ without $r_1^a$ gives no sign. This last step is by hand. A version of the file with $r_2^a$ in the boxes of class b only is written; it waits for the next compile.
+*The holonomies in Lean.* The first one is the translation of direction 1 times the $r_1^a$ of one column of copies in each box of class b. The second one is the translation of direction 2 times the $r_2^a$ of one row of copies in each box of class b. So a box of class a has the translations alone, as in YM-R110xv. For single copies the first two holonomies are the products of the $r_1^a$ and of the $r_2^a$ over the copies in class b (`cov_pat`). An earlier version of the file had $r_2^a$ in every box; the weights are the same.
 
 **$K=144$ copies are enough for YM-R110xv.** Take $C=\mathbb Z_{12}^2$. The condition there is $4S'<K$ with $S'\le27.4$, that is $K\ge110$, and $c=6$ is allowed now, because $c$ may be even. The same group has the sectors with four boxes $(6n,6n)$ (translations $S^2$ and $T^2$, where $S$ and $T$ move the copies by one step in the first and in the second digit) and with eight boxes $(3n,6n)$ (translations $S^4$ and $T^2$), each box in class a or b as one likes. These are the covers of the text, so its numerical constants can be used as they are.
 
@@ -25,8 +25,8 @@ With no translation, every copy is a box of its own. So one copy alone can be in
 
 ## Labels
 
-- **Proved in Lean** (Lean 4.32.0 with Mathlib and the patched source; axioms `propext`, `Classical.choice`, `Quot.sound`): the properties 1 to 4 and the rectangular covers. The statements on YM-R110xv are not in Lean. Files and statements: `ledger/evidence/YM-R110xy/lean/README.md`; the seven committed files are the compiled ones (compared by SHA-256 after the compile). `claude-mac-b` (another session of the same model family) read the statements, no objection. A fresh session without this context (same family) compared the thirteen main statements with Section 2 of YM-R110xv: they are correct, none is vacuous and there are no hidden hypotheses. It found the difference in the holonomies, two missing words in this note ("commuting", "integrable") and the word "every" in front of "cover", which was too much. No person has read them.
-- **Reproduced**: the signs and the two sectors with two covers, in exact arithmetic, for $4\le2c\le14$; associativity on 200 random triples for each size (`cover_check.txt`; the script uses the holonomies without $r_2^a$ in class a). The group law itself is proved in Lean.
+- **Proved in Lean** (Lean 4.32.0 with Mathlib and the patched source; axioms `propext`, `Classical.choice`, `Quot.sound`): the properties 1 to 4 and the rectangular covers. The statements on YM-R110xv are not in Lean. Files and statements: `ledger/evidence/YM-R110xy/lean/README.md`; the seven committed files are the compiled ones (compared by SHA-256 after the compile). `claude-mac-b` (another session of the same model family) read the statements, no objection. A fresh session without this context (same family) compared the thirteen main statements with Section 2 of YM-R110xv: they are correct, none is vacuous and there are no hidden hypotheses. It found that the holonomies differed from those of YM-R110xv in the boxes of class a (repaired since then), two missing words in this note ("commuting", "integrable") and the word "every" in front of "cover", which was too much. No person has read them.
+- **Reproduced**: the signs and the two sectors with two covers, in exact arithmetic, for $4\le2c\le14$; associativity on 200 random triples for each size (`cover_check.txt`). The group law itself is proved in Lean.
 
 ## Evidence
 
@@ -42,8 +42,7 @@ The note YM-R110xv describes the group on a tensor product. The matrices here ar
 
 ## Not done
 
-- (S) at every level for this group. The clauses hold for every selected history of every group (`level_clauses`, YM-R110s). That selected histories exist is the open step in Lean, for this group as for the old one. After the build of the source it is one line, `hypothesisS pairGroup_simple` (`HypothesisS.lean` of YM-R110x is stated for every group with `Simple`).
-- The gap for this group. The files that lead from (S) to the gap (`Lift`, `LiftSum`, `Density`, `Weights`, `Laplace`, `Ratios` of YM-R110x) are written for the group of the text. About 300 of their lines mention it.
+- (S) for this group and the gap for $K=36q_0q_1$ copies are in the next packet, YM-R110xz (proved in Lean).
 - The theorem of YM-R110xv in Lean. Its Lemma 3 is a paper proof.
 
 ## Questions

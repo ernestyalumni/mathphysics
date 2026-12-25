@@ -6,8 +6,8 @@ import Mathlib.GroupTheory.NoncommPiCoprod
 `Γ` is any group, `h` four commuting elements.  `std n h` is the standard flat field with the holonomies `h`: `h i` on the links
 in direction `i` that close the period, 1 on all others.
 
-* `flat_iff`: a configuration has a flat field of components with the holonomies `h` *at the origin* iff its field of components
-  is `gauge g (std n h)` for some `g` with `g 0 = 1`;
+* `good_of_gauge`, `gauge_of_good`: a configuration has a flat field of components with the holonomies `h` *at the origin* iff its
+  field of components is `gauge g (std n h)` for some `g` with `g 0 = 1`;
 * `gauge_unique`: this `g` is unique.
 
 So no conjugacy classes are needed: with the holonomies fixed at the origin, a sector consists of `|Γ|^(V-1)` pieces, whatever

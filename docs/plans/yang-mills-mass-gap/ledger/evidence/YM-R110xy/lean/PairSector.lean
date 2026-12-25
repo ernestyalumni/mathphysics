@@ -175,8 +175,8 @@ theorem Fib_disjoint {x y : Links (Per n) (Lab C)} (h : x ≠ y) : Disjoint (Fib
   intro U h1 h2
   exact h (funext fun e => (h1 e).symm.trans (h2 e))
 
-theorem gauge_fib (F : Config (pairGroup C) n → ℝ) (hg : ∀ t U, F (Lattice.gauge t U) = F U) (x : Links (Per n) (Lab C))
-    (g : Site n → Lab C) :
+theorem gauge_fib (F : Config (pairGroup C) n → ℝ) (hg : ∀ t, t 0 = 1 → ∀ U, F (Lattice.gauge t U) = F U)
+    (x : Links (Per n) (Lab C)) (g : Site n → Lab C) (g0 : g 0 = 1) :
     (∫ U in Fib (Lattice.gauge g x), F U ∂prior (pairGroup C) n) = ∫ U in Fib x, F U ∂prior (pairGroup C) n := by
   let t : Site n → (pairGroup C).El := fun z => Phi (fun _ => 1) (g z)
   have hc : Continuous (Lattice.gauge t : Config (pairGroup C) n → Config (pairGroup C) n) :=
@@ -197,7 +197,8 @@ theorem gauge_fib (F : Config (pairGroup C) n → ℝ) (hg : ∀ t U, F (Lattice
   have h1 := (prior_gauge t).setIntegral_preimage_emb he F (Fib (Lattice.gauge g x))
   rw [hp] at h1
   rw [← h1]
-  exact integral_congr_ae (Filter.Eventually.of_forall fun U => hg t U)
+  have t0 : t 0 = 1 := by change Phi (fun _ => 1) (g 0) = 1; rw [g0]; exact Phi_one
+  exact integral_congr_ae (Filter.Eventually.of_forall fun U => hg t t0 U)
 
 open scoped Classical in
 variable (C n) in
@@ -224,9 +225,11 @@ theorem good_eq {h : Axis → Lab C} (hc : ∀ i j, h i * h j = h j * h i) :
     obtain ⟨h1, h2⟩ := good_of_gauge (comp C) hc g0 hU
     exact ⟨h1, funext h2⟩
 
-/-- **The weight of a sector in coordinates.** -/
-theorem sector_formula {F : Config (pairGroup C) n → ℝ} (hF : Integrable F (prior (pairGroup C) n))
-    (hg : ∀ t U, F (Lattice.gauge t U) = F U) {h : Axis → Lab C} (hc : ∀ i j, h i * h j = h j * h i) :
+/-- **The weight of a sector in coordinates**, for functions that are invariant under the gauge transformations that are 1 at the
+origin.  A function of the fields of one copy is of this kind; it need not be invariant under a translation of the copies at the
+origin, which renames them. -/
+theorem sector_formula₀ {F : Config (pairGroup C) n → ℝ} (hF : Integrable F (prior (pairGroup C) n))
+    (hg : ∀ t, t 0 = 1 → ∀ U, F (Lattice.gauge t U) = F U) {h : Axis → Lab C} (hc : ∀ i j, h i * h j = h j * h i) :
     (∫ U in Good (comp C) n {h}, F U ∂prior (pairGroup C) n) = KK C n * ∫ u, F (Conf (std n h) u) ∂nus C n := by
   classical
   have hm : ∀ g ∈ Gs C n, MeasurableSet (Fib (Lattice.gauge g (std n h))) := fun g _ => Fib_meas _
@@ -238,9 +241,17 @@ theorem sector_formula {F : Config (pairGroup C) n → ℝ} (hF : Integrable F (
     exact gauge_unique e1 e2 h1
   rw [good_eq hc, integral_biUnion_finset _ hm hd fun g _ => hF.integrableOn]
   have h1 : ∀ g ∈ Gs C n, (∫ U in Fib (Lattice.gauge g (std n h)), F U ∂prior (pairGroup C) n) =
-      (k0 C n).toReal * ∫ u, F (Conf (std n h) u) ∂nus C n := fun g _ => by rw [gauge_fib F hg, fib_integral]
+      (k0 C n).toReal * ∫ u, F (Conf (std n h) u) ∂nus C n := fun g hg1 => by
+    rw [gauge_fib F hg _ g (by simpa [Gs] using hg1), fib_integral]
   rw [Finset.sum_congr rfl h1, Finset.sum_const, nsmul_eq_mul, KK]
   ring
+
+/-- The same for gauge invariant functions. -/
+theorem sector_formula {F : Config (pairGroup C) n → ℝ} (hF : Integrable F (prior (pairGroup C) n))
+    (hg : ∀ t U, F (Lattice.gauge t U) = F U) {h : Axis → Lab C} (hc : ∀ i j, h i * h j = h j * h i) :
+    (∫ U in Good (comp C) n {h}, F U ∂prior (pairGroup C) n) = KK C n * ∫ u, F (Conf (std n h) u) ∂nus C n :=
+  sector_formula₀ hF (fun t _ U => hg t U) hc
 end YM.Pairs
 #print axioms YM.Pairs.haar_comp
+#print axioms YM.Pairs.sector_formula₀
 #print axioms YM.Pairs.sector_formula

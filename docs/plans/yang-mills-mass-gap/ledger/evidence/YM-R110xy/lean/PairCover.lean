@@ -48,7 +48,7 @@ def C3 : Prop := ∀ c : C, (δ c).2 2 = -1 ∧ (δ c).2 3 = -1
 /-- The holonomies: the translations `s`, the pairs that put the component `p` into the class `B p`, and `q₃`, `q₄`. -/
 def cov : Axis → Lab C
   | 0 => ⟨s 0, fun c => if (δ c).2 0 = -1 then B (δ c).1 else 0, 0, 0, 0⟩
-  | 1 => ⟨s 1, 0, fun c => if (δ c).2 1 = -1 then 1 else 0, 0, 0⟩
+  | 1 => ⟨s 1, 0, fun c => if (δ c).2 1 = -1 then B (δ c).1 else 0, 0, 0⟩
   | 2 => ⟨s 2, 0, 0, 1, 0⟩
   | 3 => ⟨s 3, 0, 0, 0, 1⟩
 
@@ -62,7 +62,7 @@ theorem digit (h1 : C1 δ s) (c : C) {i j : Axis} (h : j ≠ i) : (δ (c - s i))
 theorem cov_comm (h1 : C1 δ s) (i j : Axis) : cov δ s B i * cov δ s B j = cov δ s B j * cov δ s B i := by
   have p1 : ∀ (i : Axis) (c : C), (cov δ s B i).p1 c = if i = 0 then (if (δ c).2 0 = -1 then B (δ c).1 else 0) else 0 := by
     intro i c; fin_cases i <;> rfl
-  have p2 : ∀ (i : Axis) (c : C), (cov δ s B i).p2 c = if i = 1 then (if (δ c).2 1 = -1 then 1 else 0) else 0 := by
+  have p2 : ∀ (i : Axis) (c : C), (cov δ s B i).p2 c = if i = 1 then (if (δ c).2 1 = -1 then B (δ c).1 else 0) else 0 := by
     intro i c; fin_cases i <;> rfl
   ext c
   · rw [mul_s, mul_s, add_comm]
@@ -75,8 +75,8 @@ theorem cov_comm (h1 : C1 δ s) (i j : Axis) : cov δ s B i * cov δ s B j = cov
   · rw [mul_p2, mul_p2, p2, p2, p2, p2, cov_s, cov_s]
     by_cases hi : i = 1 <;> by_cases hj : j = 1
     · rw [hi, hj]
-    · rw [if_pos hi, if_neg hj, if_neg hj, if_pos hi, digit h1 c (Ne.symm hj), add_comm]
-    · rw [if_neg hi, if_pos hj, if_pos hj, if_neg hi, digit h1 c (Ne.symm hi), add_comm]
+    · rw [if_pos hi, if_neg hj, if_neg hj, if_pos hi, digit h1 c (Ne.symm hj), (h1 c j).1, add_comm]
+    · rw [if_neg hi, if_pos hj, if_pos hj, if_neg hi, digit h1 c (Ne.symm hi), (h1 c i).1, add_comm]
     · rw [if_neg hi, if_neg hj, if_neg hj, if_neg hi]
   · rw [mul_t3, mul_t3, add_comm]
   · rw [mul_t4, mul_t4, add_comm]
@@ -90,15 +90,17 @@ def corner (h : Axis → Lab C) (c : C) (i j : Axis) : ZMod 2 := om (h i) (h j) 
 theorem corner_12 (h1 : C1 δ s) (c : C) : corner (cov δ s B) c 0 1 =
     if (δ c).2 0 = -1 ∧ (δ c).2 1 = -1 then B (δ c).1 else 0 := by
   have e01 : (δ (c - s 0)).2 1 = (δ c).2 1 := digit h1 c (by decide)
+  have sq : ∀ b : ZMod 2, b * b = b := by decide
   have e : corner (cov δ s B) c 0 1 =
-      (if (δ c).2 0 = -1 then B (δ c).1 else (0 : ZMod 2)) * (if (δ (c - s 0)).2 1 = -1 then (1 : ZMod 2) else 0) := by
+      (if (δ c).2 0 = -1 then B (δ c).1 else (0 : ZMod 2)) *
+        (if (δ (c - s 0)).2 1 = -1 then B (δ (c - s 0)).1 else (0 : ZMod 2)) := by
     change (0 * 0 + (if (δ c).2 0 = -1 then B (δ c).1 else (0 : ZMod 2)) *
-      (if (δ (c - s 0)).2 1 = -1 then (1 : ZMod 2) else 0)) + (0 * 0 + 0 * (0 : ZMod 2)) = _
+      (if (δ (c - s 0)).2 1 = -1 then B (δ (c - s 0)).1 else (0 : ZMod 2))) + (0 * 0 + 0 * (0 : ZMod 2)) = _
     ring
-  rw [e, e01]
+  rw [e, e01, (h1 c 0).1]
   by_cases a : (δ c).2 0 = -1
   · by_cases a' : (δ c).2 1 = -1
-    · rw [if_pos a, if_pos a', if_pos (And.intro a a'), mul_one]
+    · rw [if_pos a, if_pos a', if_pos (And.intro a a'), sq]
     · have h : ¬((δ c).2 0 = -1 ∧ (δ c).2 1 = -1) := fun h => a' h.2
       rw [if_neg a', if_neg h, mul_zero]
   · have h : ¬((δ c).2 0 = -1 ∧ (δ c).2 1 = -1) := fun h => a h.1
@@ -412,11 +414,29 @@ def d1 : C ≃ C × (∀ i, ZMod (k1 i)) where
 theorem c1_1 : C1 (d1 C) (fun _ => 0) := fun c i => ⟨by rw [sub_zero], fun j => ones1 j _ _⟩
 theorem c3_1 : C3 (d1 C) := fun _ => ⟨ones1 2 _ _, ones1 3 _ _⟩
 
-/-- **Every pattern of twists.**  For every set `A` of copies there are commuting holonomies for which the copies are
-independent, those in `A` in class b and all others in class a. -/
+/-- Without translations the holonomies are the products of the pairs of the copies in `A`, and `q₃`, `q₄`. -/
+theorem cov_pat (A : C → ZMod 2) : cov (d1 C) (fun _ => 0) A = pat A := by
+  have h : ∀ (c : C) (i : Fin 4), (d1 C c).2 i = -1 := fun c i => ones1 i _ _
+  have e0 : cov (d1 C) (fun _ => 0) A 0 = pat A 0 := by
+    change (⟨0, fun c => if (d1 C c).2 0 = -1 then A (d1 C c).1 else 0, 0, 0, 0⟩ : Lab C) = ⟨0, A, 0, 0, 0⟩
+    exact congrArg (fun f => (⟨0, f, 0, 0, 0⟩ : Lab C)) (funext fun c => if_pos (h c 0))
+  have e1 : cov (d1 C) (fun _ => 0) A 1 = pat A 1 := by
+    change (⟨0, 0, fun c => if (d1 C c).2 1 = -1 then A (d1 C c).1 else 0, 0, 0⟩ : Lab C) = ⟨0, 0, A, 0, 0⟩
+    exact congrArg (fun f => (⟨0, 0, f, 0, 0⟩ : Lab C)) (funext fun c => if_pos (h c 1))
+  funext i
+  fin_cases i
+  · exact e0
+  · exact e1
+  · rfl
+  · rfl
+
+/-- **Every pattern of twists.**  For every set `A` of copies the holonomies `pat A` give independent copies, those in `A` in
+class b and all others in class a. -/
 theorem pat_formula (A : C → ZMod 2) (n : Side) (β : ℝ) :
-    (∫ U in Good (comp C) n {cov (d1 C) (fun _ => 0) A}, bare β U ∂prior (pairGroup C) n) =
-      KK C n * ∏ c, Z (LL n k1) (cls (A c)) (β / Fintype.card C) := cover_formula c1_1 c3_1 β
+    (∫ U in Good (comp C) n {pat A}, bare β U ∂prior (pairGroup C) n) =
+      KK C n * ∏ c, Z (LL n k1) (cls (A c)) (β / Fintype.card C) := by
+  rw [← cov_pat A]
+  exact cover_formula c1_1 c3_1 β
 end YM.Pairs
 #print axioms YM.Pairs.cover_integral
 #print axioms YM.Pairs.cover_formula
