@@ -63,13 +63,13 @@ The scale mu_j = exp((log log beta_j)^2) grows faster than every power of log b 
 
 *Proof of the Proposition.* Write j for the level; the same bound holds at every level j <= m of the first stage.
 
-(1) Put q = exp(g mu_j^2/2) and Khat_i = q s_i 1{eligible}. By (C2) and (C4) the norm of its K part is at most exp(-g mu_j^2/2 + mu_j^(1/5)), which tends to 0. So (E, Khat) has norm below r. Let rho_hat be its density with the same v_j and beta_j, and Zhat its integral over all fields. If X is not empty, every cover has at least one label, hence at least one factor q >= 1. Therefore Phat_j <= Zhat / (q Z_a).
+(1) Put q = exp(g mu_j^2/2) and Khat_i = q s_i 1{eligible}. By (C2) and (C4) the norm of its K part is at most exp(-g mu_j^2/2 + mu_j^(1/5)), which tends to 0. So (E, Khat) has norm below r. Let rho_hat be its density with the same v_j and beta_j, and Zhat its integral over all fields. All its terms are nonnegative. If X is not empty, every cover has at least one label, hence at least one factor q >= 1. Therefore Phat_j <= Zhat / (q Z_a).
 
 (2) Apply (C3) at the levels j, j-1, ..., 1. The integral does not change. The couplings stay in the band, since there are at most C log b steps with an error b^(-.08) each. At level 0 there are V_0 = P^4 sites, I >= 0, |E| <= V_0 b^(-11/10), and the sum over the covers is at most exp(V_0 exp(-mu_0^(1/5))). So Zhat <= 2 exp(vhat_0 V_0).
 
 (3) The same steps for the true density give rho_0. It is nonnegative, and on the ball of radius b^(-1/2) around the flat field of class a there is no large plaquette and beta_0 I + |E| <= C V_0. So class a has at least the weight exp(v_0 V_0) b^(-C V_0) at level 0. By Proposition 8 of the text the classes of level 0 and of the cutoff agree up to C P^4 b^(6K) e^(-b) times the total weight for a group with K copies, and this is much smaller. (In Lean, at every level and with e^(-(1-eta) b) for any eta > 0: `lean/SectorWeightsSharp.lean`.) So Z_a >= (1/2) exp(v_0 V_0) b^(-C V_0).
 
-(4) By (C5) vhat_0 V_0 - v_0 V_0 is at most the sum over the levels i < j of V_i (b^(-11/10)/16 + C(L) b^(-1) C (log b) b^(-.08)) <= 2 b (b^(-1.1) + C' (log b) b^(-1.08)), which tends to 0.
+(4) The two flows start with the same coupling at level j. By (C3) their couplings differ by at most C (log b) b^(-.08) at every lower level. So by (C5) vhat_0 V_0 - v_0 V_0 is at most the sum over the levels i < j of V_i (b^(-11/10)/16 + C(L) b^(-1) C (log b) b^(-.08)) <= 2 b (b^(-1.1) + C' (log b) b^(-1.08)), which tends to 0.
 
 Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 
@@ -89,9 +89,13 @@ Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 
 `ledger/evidence/YM-R110s/lemmas_toy.rs` and `lemmas_toy.txt`: Lemma 1 in 2,032 random cases, Lemma 2 in 2,729 cases with a right side above 1e-13, PASS. The test is about small positive matrices with a Z_2 symmetry, not about a gauge theory.
 
+`ledger/evidence/YM-R110s/signs.rs` and `signs.txt`: the lines of center signs in Lemma 3 of YM-R110xv, checked plaquette by plaquette for all sixteen terms with random SU(2) fields, PASS. With one line left out the identity fails, as it should.
+
+`ledger/evidence/YM-R110s/readers/`: reports of two hosted models of other families on YM-R110xv and on Section 4 of this note, with a verdict on every objection. No objection stands against a statement. They did not see the source, so they say nothing about Section 3.
+
 ## Not done / not checked
 
-- `claude-mac-a` accepts the use of (M) and the outline of its proof. Nobody else has read Sections 3 and 4 in detail.
+- No person has read this note. `claude-mac-a` accepts the use of (M) and the outline of its proof; two hosted models read Section 4 without finding an error.
 - (C1), (C2), (C3) and (C5) were compared with the source by reading, not by a Lean proof. The modules behind (C3) (`Pressure.lean` and 160 more) are not part of our build. That the majorant lies in the linear space `Shed` of `Friends.lean` follows from `majorant_valid` and `majorantMoves` by its definition; this last line is not in Lean.
 - The first stage must contain all levels j <= m. This follows from `short_history_levels` in the Lean files of YM-R110x, which is written and not yet compiled.
 - (S) at every level and (C) for the group of YM-R110xv.

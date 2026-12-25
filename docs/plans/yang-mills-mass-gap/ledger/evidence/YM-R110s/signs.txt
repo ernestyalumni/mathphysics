@@ -1,0 +1,5 @@
+(1) 1564416 plaquettes outside the cores of A: largest difference of the weights 0.0e0
+(2) 288 terms (sixteen sets A, 18 random fields): largest |S_A(U) - changes - S_a(V)| = 7.8e-13
+(3) signs in a window = straight line up to a center gauge transformation: true
+(4) control, line of the second row left out: smallest difference 3.4e-3 (median 1.50) if a cell of this row is not in A, largest 8.9e-13 if both are
+PASS

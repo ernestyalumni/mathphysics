@@ -1,0 +1,50 @@
+1. **CORRECT for the two requested claims, but there is a false side remark.** In copy 1, \([r_1^1,r_2^1]=-1\), while in every other copy the two factors act on different tensor factors and commute; since \([q_3,q_4]=-1\) in every copy, this gives copy 1 in class b and the others in class a. A word in the new generators either reduces to scalar \(F_a\)-factors in every copy, hence lies in \(G_0\), or retains a traceless Pauli factor in some copy, so its trace vanishes; multiplication by the old generators does not remove the relevant traceless/off-diagonal block. However, for \(a\ne b\), \([r_1^a,r_2^b]=-1\) in copy \(b\), so “elements of different pairs commute” is false literally in \(G\), though harmless for the particular sector used here.
+
+2. **CORRECT.** On the finest lattice one uses the positive Wilson measure of all sectors, for which reflection positivity and the chessboard estimate are available; a reflected bad block costs \(cbt_*^2=c\mu\), up to normalization costs of only \(O(\log b)\) per site. Thus a single event has probability at most \(\exp[-c\mu+O(P^4L^{4k}\log b)]\), including the exceptional first levels. The union bound and conditioning on class a add only \(O(\log b)\) and \(O(P^4\log b)\), respectively, because \(\mathbf P(h_a)^{-1}\le b^{CP^4}\); all these terms are \(o(\mu)\). The sector comparison at intermediate levels changes this probability by at most \(b^{O(1)}e^{-b}\), which is also negligible compared with \(e^{-c\mu}\).
+
+3. **CORRECT.** At level 0 the small-plaquette bound and \(P^2t_*\to0\) give the initial linkwise approximation with error \(O(P^2t_*)\). In the induction, the old error enters only through the already-controlled coarse block transport, while routes inside and between blocks add at most \(CL^2\) plaquette errors and one noise; hence there is no multiplicative loss in \(\kappa_j\). Therefore \(\kappa_{j+1}\le\kappa_j+CL^2\), and since \(m=O(\log b)\),
+\[
+\kappa_m\le C(P^2+L^2m)\le C(P^2+L^2\log b).
+\]
+
+4. **WRONG as written, but repairable; the displayed error sums themselves are correct.** Indeed, using \(n^4\le Cb/\mu^2\),
+\[
+bn^2t_*=O(b\mu^{-1/2}),\quad
+bn^3\kappa t_*^2=O(b^{3/4}\kappa\mu^{-1/2}),\quad
+bn\kappa t_*=O(b^{3/4}\kappa),
+\]
+and \(bn^2\log n\,\kappa^2t_*^2=O(b^{1/2}\kappa^2\log n)\), all \(o(b)\); moreover \(\kappa t_*/t_0=\kappa/\sqrt\mu\to0\). The unjustified statement is \(O\le1\): on \(\{h(X)=1\}\), \(h/N=1/N\), and the stated estimate only gives \(N^{-1}\le e^{CV\log b}\), while the positive \(o(b/K)\) part of \(\Delta A\) has not been controlled against the choice of \(c_0\). This is repaired by making \(c_0\) smaller by the appropriate \(e^{-o(b)}\) margin, absorbing both \(N^{-1}\) and the upper bound for \(\Delta A\); such a choice still satisfies \(c_0=\exp[-(S'+o(1))b/K]\).
+
+5. **CORRECT, once the preceding normalization of \(c_0\) is made.** In the absence of large plaquettes, substitution in the \(O\)-cells, Haar invariance, and averaging \(h/N\) over gauges leave one flip in every cell—either the explicit \(f\)-flip or the vortex flip—and therefore the same integral; the coefficients sum to \(\sum_{A}(-1)^{4-|A|}=(1-1)^4=0\). The sign lines are removable center-link transformations whose remaining plaquette changes are confined to the cores, so only terms crossing the margin remain, with the stated exponential suppression. In the “Some” case, after \(|K_i|\) is replaced by \(s_i\), the remaining factor is \(\sum_{\text{exact covers of }X}\prod_i s_i\), which depends on the field only through the flagged set \(X\), and that set is unchanged by the substitution. Consequently every term can be bounded absolutely through \(\hat P\), with the common factor \(c_0^4\) already outside; no comparison of an individual \(K_i\) with \(c_0\) is needed. The sector-comparison error is \(c_0^{-4}b^{6K}e^{-b}=e^{-(1-4S'/K)b+o(b)}\), which is small because \(4S'<K\).
+
+6. **CORRECT, including the exponents.** For real signed \(F\), reflection positivity gives \(\mathbf E[F\,\theta F]\ge0\), so the chessboard argument and the trace bounds apply to \(SS^*\), despite the sign of \(F\). If \(R=4xy/\ell^2\) is the number of cells, the completely filled cube has weight \(Z_a(\ell,\ell)^K N_0(F)^4\), and after the \(2k\)-th root each insertion contributes
+\[
+Z_a(\ell,\ell)^{K/4}N_0(F)\,Z_a(x,y)^{-K/R}
+\longrightarrow X^{K/4}N_0(F),
+\]
+because \(Z_a(x,y)^{1/R}\to e^{p\ell^2/4}\). The remaining empty partition function contributes \(e^{Kpxy/(2k)}\), which, with \(x=k\ell\) and \(\log\lambda_0(y)/y\ge p\), gives exactly \(\lambda_0(y)^{Kw}\), where \(2kw=k\ell\).
+
+7. **CORRECT, conditional on the repaired \(0\le O\le1\).** The term without any \(e_a\) is \((1+2c_0)^M(\lambda_1\lambda_0^{K-1})^w\), since \(C\Omega=-\Omega\) and \(C\) commutes with the transfer matrix. In terms containing \(e\)'s, each remaining factor \(1-2c_0f_a=1-2c_0C\) has norm \(1+2c_0\), even when other cell insertions occur between these operators. Summing over nonempty subsets of cells therefore gives
+\[
+\big[(1+2c_0+2c_0\eta)^M-(1+2c_0)^M\big]\lambda_0^{Kw},
+\]
+and comparison with \(\|S_s\|\le\lambda_0^{Kw}\) yields (5). The subsequent numerical simplification follows from \(2c_0M=4c_0y/\ell\le1\), with the difference term bounded by approximately \(3\eta\log(1+2c_0)^M\).
+
+8. **UNCLEAR: one inequality used for the flux sector is not justified in the text.** The identity follows correctly by equating the two readings of \(Z_e(y,2y)\), but its displayed “\(\ge0\)” is equivalent to \(\lambda_e(2y)\le\lambda_e(y)^2\), i.e. superadditivity of \(-\log\lambda_e\), and only the \(e=0\) version was stated earlier. The doubling argument uses precisely this unproved sign for \(e=1\); without it one obtains instead
+\[
+\Delta E(2y)\ge2\Delta E(y)-\frac{s_0(y;2y)+s_1(2y;y)}{y},
+\]
+so the step is repaired either by proving flux-sector superadditivity or by supplying the analogous exponential bound for \(s_1\). Once that is done, the final step is correct: the future doubling errors are dominated by \(s_0(y;2y)/y^2\), and choosing \(y/\ell\gtrsim2\log(1/c_0)\) makes this \(o(c_0/\ell^2)\), while \(y\) is still far below \(\ell/c_0\).
+
+9. **CORRECT apart from the polynomial exponent in the sector error.** Every nonempty exact cover has at least one label, so replacing the activities by \(q s_i\) multiplies every cover by at least \(q\), giving \(\widehat P_j\le\widehat Z/(qZ_a)\); positivity of a probability density is irrelevant because (C3) asserts exact, linear push-forward even for signed densities. At level 0, \(I\ge0\), the bound on \(E\), Haar normalization, and the cluster-norm bound give \(\widehat Z\le2e^{\widehat v_0V_0}\), while the flat-field ball gives \(Z_a\ge\frac12e^{v_0V_0}b^{-CV_0}\) after sector comparison. That comparison should use \(b^{6K}e^{-b}\), not the unexplained \(b^{216}e^{-b}\), but the polynomial change is immaterial for fixed \(K\). Finally, unrolling (C5) gives a difference bounded by
+\[
+\sum_{i<j}V_i\!\left(O(\beta_i^{-11/10})+
+O\!\big((\log b)\beta_i^{-1.08}\big)\right),
+\]
+which is \(o(1)\) by the geometric decrease of \(V_i\) and \(V_m=O(b/\mu^2)\), so the vacuum-constant exponentials indeed cancel to \(1+o(1)\).
+
+10. **UNCLEAR as written, but there is no irreparable order-of-constants problem.** The order is otherwise consistent: \(c,K\) and then \(G\) are fixed before \(L,C_1\) and \(b\), so \(b^{6K}=e^{o(b)}\), while \(P^4\log b=o(\mu^{1/5})\); all of these constants may depend on \(K\) but not on \(N\). The branch \(N<m\) cannot literally repeat Lemma 2’s assertion that \(\nu X\) has no large plaquette, since only \(V_N\le Cb/\mu^2\) is available and \(n^2t_0\) need not be bounded below. That branch needs a separate, simpler justification using the strict locality of the Wilson action and the absence of clusters and nonlocal boundary terms; then the small-chord quadratic regime is unnecessary, and \(n\ge P\to\infty\) still makes the vortex action uniform in \(N\). With this clarification, and with \(b^{216}\) replaced by \(b^{6K}\), the estimates can be chosen uniform in the cutoff.
+
+**Most doubtful step:** the exact sixteen-term cancellation in Lemma 3, especially the removal of the center-sign lines and the assertion that all sector changes and integration domains coincide.
+
+**Most useful test:** implement the substitution symbolically on a minimal four-cell periodic lattice, first with a purely local Wilson action and explicit \(\mathbb Z_2\) center signs, and compute all sixteen unnormalized integrals after the Haar change of variables. Include the complete sign lines and check every plaquette outside the cores, rather than only plaquettes inside the windows. A residual difference that is not exponentially suppressed would survive at order \(c_0^4\), prevent \(N_0(e)/c_0\) from becoming small, and directly invalidate Proposition 5.
