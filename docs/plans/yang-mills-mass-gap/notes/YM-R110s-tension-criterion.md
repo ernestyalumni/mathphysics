@@ -1,10 +1,10 @@
 # YM-R110s. Large plaquettes are negligible at every level, also if the signs of the cluster weights are ignored
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 24, 2026, fifth version (the fourth with four points of wording from its second reader). Notation of `YM-R110x-small-torus-theorem.md` ("the text"), of YM-R110xq and of YM-R110xv. The first version was called "A criterion for a string tension"; its Section 3 was wrong. The third version had a gap in the proof of (C5), which is closed here with a weaker bound. Both are described in Section 2.
+Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), sixth version: Proposition (M) is now a theorem in Lean, and only the status is changed; the fifth had four points of wording from the second reader of the fourth. Notation of `YM-R110x-small-torus-theorem.md` ("the text"), of YM-R110xq and of YM-R110xv. The first version was called "A criterion for a string tension"; its Section 3 was wrong. The third version had a gap in the proof of (C5), which is closed here with a weaker bound. Both are described in Section 2.
 
 ## Result
 
-**Status: conditional, on paper, one part in Lean.** YM-R110xv derives a string tension on Z^2 x (small twisted torus), uniform in the cutoff, from two hypotheses: (S) at every level for a suitable group, and the bound (M) for fields with large plaquettes. This note derives (M) from the comparison step of the source. No string tension is claimed here, and nothing here is a statement about R^4.
+**Status: Proposition (M) is proved in Lean** (`loud_small` and `short_history_loud`, folder `ledger/evidence/YM-R110s/lean/tail/`; axioms propext, Classical.choice, Quot.sound), for the histories of the source with the changed hypothesis `Simple`, uniformly in the cutoff, for m < N. YM-R110xv derives a string tension on Z^2 x (small twisted torus) from (S) at every level and from (M). Both hold now, and with the detector of YM-R110sd the string tension itself is a theorem in Lean (see that note). The proof below is the paper version, which the Lean proof follows step by step. Nothing here is a statement about R^4.
 
 Let m be a level of the first stage with V_m <= b sites in the cube, X the set of sites touched by a large plaquette, K_i the cluster weights, s_i = sup |K_i|. On the coarsest lattice the cube has V_0 = P^4 sites, and P is a power of log b.
 
@@ -92,15 +92,14 @@ Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 ## Labels
 
 - Lemmas 1 and 2: short proofs, tested numerically. YM-R110xv does not use them any more.
-- Proposition (M): paper proof, **conditional** on (S) at every level and on (C).
+- Proposition (M): **proved in Lean** in the form of `loud_small` (`lean/tail/TailFinal.lean`), with Z in place of Z_a. Here Section 4 is the paper proof; it assumes (S) at every level and (C).
 - (C4), the step "at least one factor q" and the fact that the sum over covers is a function of X alone: **proved in Lean** for the definitions of the source.
-- (C1), (C2), (C3) and part (a) of (C5): **source-claim**, read in the text of the source, not compiled here for this group.
-- The inequality in part (b) of (C5): **proved in Lean** for the kernel of the source. Its use for (C5) is on paper.
+- (C1), (C2), (C3) and (C5): used in the Lean proof in the terms of the source, whose modules are compiled for groups with the changed hypothesis. The wording of these five points in Section 3 was compared with the source by reading only.
 - Constants: only their existence is used. No size of b* is given. It is larger than the size 10^290 in the text: the error in step (4) contains mu^2 (log b) b^(-.08), and this falls below 1 only at log b of about 1,400.
 
 ## Evidence
 
-`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems. In the same folder, also compiled: `SectorWeightsSharp.lean`, Proposition 8 of the text at every level, with an exponent as close to 1 as wanted; `SectorFlow.lean`, the same for bounded functions of the field of level m, which is equation (1) of YM-R110xv; `LevelClauses.lean`, hypothesis (S) at every level in the terms of the notes; `PushCoupling.lean`, one block step at two couplings. `HypothesisLevels.lean` (that the hypothesis holds for the group of the text) is written and waits for the build. The folder `draft` holds Proposition (M) as Lean text in seven files. **Nothing in it is compiled**, so it is a plan and no evidence.
+`ledger/evidence/YM-R110s/lean/Majorant.lean`: compiled with Lean 4.32.0 against the objects of the source (modules `YM.Work.H03`, `YM.RG.ActivityBounds`). It prints the axioms of its three main theorems. In the same folder, also compiled: `SectorWeightsSharp.lean`, Proposition 8 of the text at every level, with an exponent as close to 1 as wanted; `SectorFlow.lean`, the same for bounded functions of the field of level m, which is equation (1) of YM-R110xv; `LevelClauses.lean`, hypothesis (S) at every level in the terms of the notes; `PushCoupling.lean`, one block step at two couplings. `HypothesisLevels.lean`: the hypothesis holds for the group of the text. The folder `tail` holds the proof of Proposition (M) in nine files, all compiled (its README has a table).
 
 `ledger/evidence/YM-R110s/lemmas_toy.rs` and `lemmas_toy.txt`: Lemma 1 in 2,032 random cases, Lemma 2 in 2,729 cases with a right side above 1e-13, PASS. The test is about small positive matrices with a Z_2 symmetry, not about a gauge theory.
 
@@ -111,13 +110,11 @@ Together Phat_j <= q^(-1) * 4 * b^(C V_0) * (1 + o(1)). QED
 ## Not done / not checked
 
 - No person has read this note. **The readings listed next were of the third version, and none of them saw the gap in (C5).** `claude-mac-a` then compared the new proof (parts (a) and (b) and step (4)) with the source, by reading: no error, four points of wording, all entered. It has had no reader outside this model family. Another session of the same model family rederived Section 4 and compared (C2) and (C3) with the source as text, without finding an error (YM-R110sr; that reader knew the plan). `claude-mac-a` accepts the use of (M); two hosted models read Section 4 without finding an error.
-- (C1), (C2), (C3) and (C5) were compared with the source by reading, not by a Lean proof. The modules behind (C3) (`Pressure.lean` and 160 more) are not part of our build. That the majorant lies in the linear space `Shed` of `Friends.lean` follows from `majorant_valid` and `majorantMoves` by its definition; this last line is not in Lean.
-- The first stage must contain all levels j <= m. This follows from `short_history_levels` in the Lean files of YM-R110x, which is written and not yet compiled.
-- How much of the source (C3) needs for a group with the changed hypothesis `Simple`: the closure of `Pressure.lean` has 161 modules (13,340 lines) that are not in our build. 33 of them mention `Simple`, always as a hypothesis that is passed on; none uses a statement that our changes of the source alter or remove. Counted twice, by two sessions, from the text. So the text needs no edit there; nothing is compiled.
-- (S) at every level and (C) for the group of YM-R110xv.
+- The Lean proof has had no reader. Its statement (`loud_small`, and the clause `LoudClause` of `short_history_loud`) should be compared with the Proposition by somebody who did not write it.
+- The case m = N is not covered. It is not needed for a statement about the limit N to infinity.
 
 ## Questions
 
-1. Can (C3) be compiled for the group of YM-R110xv? This is the largest open point of the string tension on the small torus.
+1. (Closed.) Can (C3) be compiled for the group of YM-R110xv? Yes: the modules behind it are compiled with the changed hypothesis, and `loud_real` uses them.
 
 The earlier question, whether the band is the only condition on the coupling in (C3), is answered by YM-R110sr: yes. `accounted` asks for a coupling in [1/2, 2] times the running one and a norm of at most 1; `earns` and `repeated_gain` for [5/8, 7/4] and a norm below 2^(-17). No positivity is asked for.

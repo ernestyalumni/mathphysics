@@ -122,15 +122,15 @@ theorem majorant_valid (hq : 0 ≤ q) (H : A.Valid p δ w) : (majorant A p q).Va
   boundE := H.boundE
   boundK := majorant_bound hq H.boundK
 
-/-- **Only the flagged sites enter.** Without further tests the cluster sum of the majorant is a
+/-- **Only the flagged sites enter.** If the further tests depend only on the flagged sites, the cluster sum of the majorant is a
 function of the set of flagged sites. -/
-theorem majorant_gas_congr (ht : ∀ i U, (A.forced i).extraTest U) {U V : Config G n}
+theorem majorant_gas_congr {U V : Config G n} (ht : ∀ i, (A.forced i).extraTest U ↔ (A.forced i).extraTest V)
     (h : flags p.threshold U = flags p.threshold V) :
     (majorant A p q).gas p U = (majorant A p q).gas p V := by
   have he (i : ℕ) : (A.forced i).eligible p.threshold U ↔ (A.forced i).eligible p.threshold V := by
     unfold ForcedAddress.eligible
     rw [h]
-    exact and_congr_right fun _ => ⟨fun _ => ht i V, fun _ => ht i U⟩
+    exact and_congr_right fun _ => ht i
   have hK (i : ℕ) : (majorant A p q).K i U = (majorant A p q).K i V := if_congr (he i) rfl rfl
   have ha (b : Finset ℕ) : (majorant A p q).admissible p U b ↔ (majorant A p q).admissible p V b := by
     unfold Activities.admissible; rw [h]

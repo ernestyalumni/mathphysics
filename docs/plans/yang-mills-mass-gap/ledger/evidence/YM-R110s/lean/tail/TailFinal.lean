@@ -54,9 +54,9 @@ theorem vol_step (i : ℕ) : 2 * vol a n i ≤ vol a n (i+1) := by
   linarith
 
 theorem vol_mono {i j : ℕ} (h : i ≤ j) : vol a n i ≤ vol a n j := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih => exact ih.trans (by linarith [vol_step a n _, vol_pos a n _])
+  induction j, h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ k _ ih => exact ih.trans (by linarith [vol_step a n k, vol_pos a n k])
 
 theorem vol_sum (m : ℕ) : ∑ i ∈ Finset.range m, vol a n (i+1) ≤ 2 * vol a n m := by
   induction m with
@@ -284,7 +284,7 @@ theorem startErr_small (hP : vol a n 0 ≤ C₀ * (1 + Real.log y) ^ q) (hC : 0 
     calc 16 * √(a.clock.hatBeta 0) ≤ 32 * y := by linarith
       _ ≤ _ := mul_le_mul_of_nonneg_right e5 y0.le
   have e6 : (bonds (a.S.side 0 n) : ℝ) = 4 * vol a n 0 := by
-    unfold bonds vol; simp [Edge, Axis, mul_comm]
+    unfold YM.Sectors.Coupling.bonds vol; simp [Edge, Axis, mul_comm]
   have d1 : (0:ℝ) ≤ Module.finrank ℝ G.Mat := Nat.cast_nonneg _
   have f1 : startErr a n ≤ vol a n 0 * (const1 G St * (1 + Real.log y)) := by
     unfold startErr
@@ -414,7 +414,7 @@ theorem steps_small : ∑ i ∈ Finset.range m, stepErr a n m i ≤ 1 := by
       nlinarith [mul_nonneg κ0 l0, mul_nonneg N0 l0]
     have q4 := levelCost_small hy hσ hS hV H hi0
     have q5 : d / (a.clock.hatBeta (i+1) / 2) ≤ d / (y/2) := div_le_div_of_nonneg_left d0 (by linarith) (by linarith)
-    have q6 : (bonds (a.S.side i n) : ℝ) = 4 * vol a n i := by unfold bonds vol; simp [Edge, Axis, mul_comm]
+    have q6 : (bonds (a.S.side i n) : ℝ) = 4 * vol a n i := by unfold YM.Sectors.Coupling.bonds vol; simp [Edge, Axis, mul_comm]
     have q7 : 0 ≤ d / (y/2) := div_nonneg d0 (by linarith)
     have q8 : 0 ≤ 4 * (const3 G κ * (1 + Real.log y)) + 3 := by positivity
     unfold stepErr driftErr
@@ -472,6 +472,7 @@ variable {X:Metals G} {D:Rolls X.p} {A : Alloy X D} {R:Factor A} {hG:G.Simple}
 variable (S:Uses R hG) (N n:ℕ) {b : ℝ} (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {m q : ℕ} (hm : m < N)
   {St : Stage} {κ C₀ g y : ℝ}
 
+include hb hm in
 /-- **(M), uniform in the cutoff `N`.**  The conditions on the bar `y` are in `LargeBar`; by `largeBar` they hold for all large `y`. -/
 theorem loud_small (hg : 0 < g) (hC : 0 ≤ C₀) (hy : A.B.a.clock.bar = y) (hS : ∀ i, i ≤ m → A.B.a.params i = St)
     (hκ : A.B.a.clock.kernel.penalty = κ) (hpost : A.post.g (A.B.a.clock.J (m+1)) = g)
@@ -521,7 +522,18 @@ theorem loud_small (hg : 0 < g) (hC : 0 ≤ C₀) (hy : A.B.a.clock.bar = y) (hS
   have hW : driftSum A.B.a m ≤ A.B.a.clock.bar / 32 := by
     rw [hy]; linarith [(driftSum_small hy hσ hV H).2, H.drift0]
   have h1 : Return.forcing A.B m ≤ UVExtension.Camp.soft * A.B.a.clock.forcedAllowance m := by
-    rw [f1, f2]; apply Real.exp_le_exp.2; nlinarith
+    rw [f1, f2]; apply Real.exp_le_exp.2
+    have a5 : 0 ≤ g * M^2 := by positivity
+    have b1 : 1 - Real.log UVExtension.Camp.soft ≤ g/8 * M^2 := a1.trans a3
+    have b2 : p ≤ g/8 * M^2 := p1.trans a4
+    have b3 : -g * M^2 = -(g * M^2) := neg_mul _ _
+    have b4 : g/8 * M^2 = (g * M^2)/8 := by ring
+    rw [b4] at b1 b2
+    rw [b3]
+    -- the logarithm as a letter: a step of `linarith` rewrites the number `soft` in some of the inequalities only
+    obtain ⟨L, hL⟩ : ∃ L, L = Real.log UVExtension.Camp.soft := ⟨_, rfl⟩
+    rw [← hL] at b1 ⊢
+    linarith only [b1, b2, a5]
   have key := loud_real S N n hb hm hW h1
   refine key.trans ?_
   rw [← mul_assoc]

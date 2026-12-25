@@ -74,7 +74,7 @@ theorem read_sum : |∑' i, (Item.song R H W k J).logRead i 1| ≤ Q# * Time.for
     exact hz
   exact (tsum_of_norm_bounded hb.2.1.hasSum ht).trans hb.2.2
 
-include hm h in
+include hm h H in
 set_option maxHeartbeats 800000 in
 /-- The kinetic part at the flat field does not depend on the pair. -/
 theorem barony_eq (i : Stars) : Meadow.barony (W.tiers i ⟨P₁.beta,J.aisle⟩) Chi.canonical k α 0 1 =
@@ -86,7 +86,7 @@ theorem barony_eq (i : Stars) : Meadow.barony (W.tiers i ⟨P₁.beta,J.aisle⟩
   have hY:= Roof.volumic (n:=n) (m:=m) A s.terms|>.2
   let hM:= Match.same_area (H:=H) (J:=J.atH) J.related.path J.related.reg J.related.forced
   let hπ:P₁.path=A.B.kin.path N (m+1):= J.atH.laws.intake.received.1
-  have key := Trio.caged R.shape A (A.B.a.S.oneStep m n).exact_size (fun i=>Rain.panes R.target A m i) F (fun i=>W.tiers i w0) J.aisle hπ h s.chip t.conducts.income.grow.1 hm t.jewels hz hi hD hY (fun i=> (Trio.highChair (Rain.lint R.target A m) (radiusB x) i).1) hA J.related.path hM rfl
+  have key := Trio.caged (n := k) R.shape A (A.B.a.S.oneStep m n).exact_size (fun i=>Rain.panes R.target A m i) F (fun i=>W.tiers i w0) J.aisle hπ h s.chip t.conducts.income.grow.1 hm t.jewels hz hi hD hY (fun i=> (Trio.highChair (Rain.lint R.target A m) (radiusB x) i).1) hA J.related.path hM rfl
   exact key.forks i 0 0 1 1 (flat_ok _ _) (flat_ok _ _) (fun _ _ _=>rfl)
 
 /-- The Gaussian factor depends on the coupling and the vacuum energy only. -/
@@ -95,7 +95,7 @@ theorem weighty_eq (hβ : P₁.beta = P₂.beta) (hv : P₁.v = P₂.v) (O: Retu
   unfold Song.weighty Song.token
   rw [hβ, hv]
 
-include hm h h' he T hG in
+include hm h h' he T hG J J' in
 /-- **Two pairs at the same coupling.** -/
 theorem rate_diff (hβ : P₁.beta = P₂.beta) (hv : P₁.v = P₂.v) :
     |flatRate A.B.a m n P₁ - flatRate A.B.a m n P₂| ≤ 2 * Time.forecastE A.B.a m := by
@@ -110,13 +110,14 @@ theorem rate_diff (hβ : P₁.beta = P₂.beta) (hv : P₁.v = P₂.v) :
     exact congrArg (fun w : lands A m => Meadow.barony (W.tiers 0 w) Chi.canonical k α 0 1) (Subtype.ext hβ)
   have k2 : τ R k J O = τ R k J' O := by
     unfold τ
-    rw [weighty_eq R H k J J' hβ hv O, k1]
+    rw [weighty_eq R J J' hβ hv O, k1]
   rw [e1, e2, Collection.vac, Collection.vac, k2]
   obtain ⟨a, ha⟩ : ∃ a, a = ∑' i, (Item.song R H W k J).logRead i 1 := ⟨_, rfl⟩
   obtain ⟨b, hb⟩ : ∃ b, b = ∑' i, (Item.song R H W k J').logRead i 1 := ⟨_, rfl⟩
   rw [← ha] at b1 ⊢
   rw [← hb] at b2 ⊢
   have e3 : τ R k J' O - a / Q# - (τ R k J' O - b / Q#) = (b - a) / Q# := by ring
+  change |τ R k J' O - a / Q# - (τ R k J' O - b / Q#)| ≤ _
   rw [e3, abs_div, abs_of_pos q0, div_le_iff₀ q0]
   have h1 := abs_le.1 b1
   have h2 := abs_le.1 b2

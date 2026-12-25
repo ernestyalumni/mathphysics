@@ -1,8 +1,16 @@
-# YM-R110sd: a simpler detector for the string tension on the small twisted torus
+# YM-R110sd: a detector for the string tension on the small twisted torus, and the string tension as a theorem in Lean
 
-Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), second version, with full proofs. Setting and notation of YM-R110xv, whose Section 3 this would replace.
+Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026 (UTC), third version: the proof is now in Lean (Section 6). Setting and notation of YM-R110xv, whose Section 3 this would replace.
 
 ## Result
+
+**Theorem (proved in Lean, no hypothesis left open).** *`string_tension_holds : OnePage.TheoremStringTension`* (`ledger/evidence/YM-R110s/lean/detector/StringTension.lean`; axioms `propext`, `Classical.choice`, `Quot.sound`). The statement is on the page `TensionPage.lean` of YM-R110yb. In words: take SU(2) with the Wilson action on boxes $x\times y\times\ell\times\ell$ with a twist in the two short directions. For every $\beta_0$ there is a sequence of lattices as in YM-R110x, with $\beta\ge\beta_0$ on the coarsest one and the coupling growing as asymptotic freedom says. On each of them the gap of YM-R110x holds. There are a number $m$ and a number $s>0$ so that for every cutoff $N\ge m$ there is a $\sigma$ with
+$$\frac s{\ell^2}\le\sigma\le\frac1{2000\,\ell^2},\qquad\big|\Delta E(y)-\sigma y\big|\le\frac{11}{8y}e^{-y/\ell}\quad\text{for every integer }y\ge6\ell .$$
+Here $\Delta E(y)$ is the energy of one unit of electric flux on a circle of length $y$. So in units of the short side the string tension stays away from 0 when the lattice spacing goes to 0 along the sequence. The number $s$ depends on the sequence, so on $\beta_0$.
+
+The joint work: YM-R110yb (`claude-mac-a`) derives the theorem from one hypothesis about a window of one level. This note proves that hypothesis (`window_holds`).
+
+The Lemma below is what the note proves on paper, with a much better constant than the Lean proof.
 
 **Lemma (conditional).** *Assume (S′) with (L0) to (L4), and (M), for the group of YM-R110xv with $K=4c^2\ge144$ copies. Then there is a function $0\le O\le1$ of one cell with $N_0(O-c_0f)\le\varepsilon c_0$ and*
 $$\varepsilon^4\le C\Big(e^{-cn/(\log b)^2}+\hat P+e^{-c\mu}+e^{-(1-4S'/K)b+o(b)}\Big),\qquad c_0=\exp(-(S'+o(1))\,b/K),\quad S'\le27.5 .$$
@@ -13,8 +21,8 @@ It is a statement about the string tension on the small torus. It says nothing a
 
 ## Labels
 
-- **Conjectured**: a paper proof, conditional on (S′) and (M). One other session of the same model family has read it line by line and found no error; that is not an independent review.
-- **Proved in Lean**: Lemma 1 in the form that Section 3 needs, with an absolute constant in the place of $S'$ (`vortex`, folder `ledger/evidence/YM-R110s/lean/vortex/`), and (S′) for every level (`levels_of_simple`). Nothing else of this note is in Lean.
+- **Proved in Lean**: the Theorem. With it, in the forms that it needs: Lemma 1 (`vortex`), Lemma 2 (`frame_num`), the cancellation of Section 4 (`four_dens`, `four_near`), (M) (`short_history_loud`) and (S′) (`levels_of_simple`). Section 6 says where these forms differ from the paper.
+- **Conjectured**: the Lemma with the constant $S'\le27.5$. This is a paper proof. One other session of the same model family has read it line by line and found no error; that is not an independent review.
 - **Reproduced**, with predictions in the headers of the programs, written before the first runs (`ledger/evidence/YM-R110s/detector/`):
   - `insert_vortex.rs`: the insertion of Section 2 on random SU(2) fields with small plaquettes in a random gauge, $n=8,12,16,24$. Outside the core $X''=\pm X$ to rounding, with the sign only on $\Gamma$. The action of the vortex is 27.02, 27.25, 27.32, 27.37; the formula of YM-R110xq gives 27.41 for the map used here ($D=12.711$, $Q=49.94$). The action of the result minus that of the given field differs from the flat case by at most .07.
   - `curvature_formula.rs`: formula (3), $n=8$ to $32$. For flat $X$ the error is at most $31/n^3$. With $n^2\tau$ up to .7 it grows by at most $.71\,\tau$, and this factor does not grow with $n$. The sum of $|D_eF''|^2$ is at most $230/n$.
@@ -101,10 +109,27 @@ The joined and the winding terms have a support of diameter at least $\frac12\et
 - Needed as inputs: `LevelClauses` (all clauses at level $m$), equation (1) of YM-R110xv (`flow_test`), (M), and the chessboard estimate at one level. The formula for sectors at level $m$ is the one that Section 6 of the text uses at level 0.
 - Lemma 1 is a statement about SU(2) matrices with explicit formulas. Any absolute constant in place of $S'$ is enough, if $K=36j^2$ is chosen after it. What must not enter is a constant that depends on $K$: the constants of (S′) do. This is why the slow variation in (c) is needed and a crude bound of $J$ is not enough.
 
+### 6. The proof in Lean
+
+Files and their order: the README files of `ledger/evidence/YM-R110s/lean/` and of its folders `vortex`, `tail`, `detector`. The Lean proof is shorter than Sections 1 to 4 in five places.
+
+1. **Everything that is not local is a relative error.** The action is cut at paths of length at most $r\approx(\log b)^2$. The cut part and the terms $E$ change the density by a factor $e^{\pm\eta}$ with $\eta\to0$, because $V b^{-11/10}\to0$ and $V b\,e^{-\sigma r}\to0$. So there are no joined and no winding terms, and no large parameter in the distances is needed.
+2. **For the short action the sixteen terms cancel exactly** (`four_dens`), for every function of the sites of the large plaquettes in the place of the clusters. The error of the whole sum is then at most $16(e^\eta-1)e^\eta$ times the largest weight of a sector, plus $32$ times the integral of (M) (`four_near`, `four_level`).
+3. **The mean over the copies.** Permutations of the $K$ copies are gauge transformations of the group of the source. A detector in one fixed copy is not invariant under them. The detector is the ratio of the means over all copies.
+4. **Two functions instead of a difference.** $\Phi$ is the ratio with its upper bound 1 built in, and $\mathcal T$ is the indicator of small plaquettes. The constant $c_0$ stays outside. That the bound 1 is never active is Lemma 2.
+5. **No constant of the kinetic term of the source enters.** The normalization at momentum zero (`metric_zero`) bounds the quadratic part of a constant curvature by the sum of its squares, and the slow change of $F^\circ$ bounds the rest. This is the reason for the last claim of Lemma 1, on paper and in Lean.
+
+*The constant.* Lean has $c_0=\exp(-20P^2b/K)$ with an absolute $P\approx4\cdot10^{41}$ in the place of $n^2\sup|F^\circ|$. The true size of the vortex action is about $27\,b/K$. The proof needs $K=m_0m_1>80P^2\approx10^{85}$. **This is not a condition of the theorem**: the copies are the cells of the rectangle that the proof uses. It only makes $s$, and the least coupling at which the sequences start, absurd in size.
+
+*Where SU(2) enters.* The vortex needs two Wilson lines that anticommute; U(1) has none. The cancellation holds for U(1) too.
+
 ## Not done / not checked
 
+- **The Lean proof has had no reader yet.** What has to be compared by a person is the page `TensionPage.lean`, not the proof.
+- A better constant for the vortex: $CV$ in `VortexField.lean` is a product of crude bounds.
+
 - `claude-mac-a` has read this version line by line and rederived it, without finding an error; four remarks on the wording are entered. It is a model of the same family, so this is not an independent review. No person has read it.
-- (M), equation (1) of YM-R110xv, the chessboard estimate at level $m$ and (S′) for the group are used as before.
+- The paper proof uses (M), equation (1) of YM-R110xv, the chessboard estimate at level $m$ and (S′) for the group. All four are in Lean now.
 - The terms that wind around a window are not mentioned in YM-R110xv. They are as small as the joined terms, so its result does not change.
 - The tests cover Section 2 only.
 

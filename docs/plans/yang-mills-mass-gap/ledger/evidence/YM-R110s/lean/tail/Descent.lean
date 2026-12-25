@@ -61,6 +61,10 @@ theorem eval_shift (x : Render S i N n) (β s s' : ℝ) (U : Config G ((a!).S.si
   change Real.exp (s * vol a! n i - _ - _) * _ = Real.exp _ * (Real.exp (s' * vol a! n i - _ - _) * _)
   rw [← mul_assoc, ← Real.exp_add]
   congr 2
+  change s * vol a! n i - (enact x β s').path.inChannels (enact x β s').clip (enact x β s').p (enact x β s').beta U -
+    (enact x β s').activities.additive (enact x β s').p U = (s - s') * vol a! n i + (s' * vol a! n i -
+      (enact x β s').path.inChannels (enact x β s').clip (enact x β s').p (enact x β s').beta U -
+        (enact x β s').activities.additive (enact x β s').p U)
   ring
 
 theorem integrable_enact (hi : i ≤ N) {x : Render S i N n} (hx : Favored x) (β s : ℝ) :
@@ -74,7 +78,7 @@ end one
 section step
 variable {S N n} {i : ℕ} (hi : i < N) {x x' : Render S (i+1) N n} {β β' : ℝ}
   (hk : UVExtension.Lamppost.InsideB (hat S (i+1)) β) (hx : Favored x) (hx' : Favored x')
-include hk hx
+include hi hk hx
 
 theorem run_eval (s : ℝ) : (run hi x β s).eval = ((a!).clock.op i n).push β (enact x β s).eval :=
   (accounted hi x s (favor_box hk hx)).1
@@ -93,7 +97,7 @@ theorem push_flat (s : ℝ) : ((a!).clock.op i n).push β (enact x β s).eval 1 
 theorem push_flat_pos (s : ℝ) : 0 < ((a!).clock.op i n).push β (enact x β s).eval 1 := by
   rw [push_flat hi hk hx s]; exact Real.exp_pos _
 
-omit hk hx in
+omit hi hk hx in
 theorem flatRate_log (s : ℝ) : vol a! n i * flatRate a! i n (enact x β s) =
     Real.log (((a!).clock.op i n).push β (enact x β s).eval 1) := by
   have h0 := (vol_pos a! n i).ne'
@@ -251,8 +255,17 @@ theorem rate_blank (hk : UVExtension.Lamppost.InsideB (hat S (i+1)) β) (hk' : U
       have h20 : (0:ℝ) ≤ YM.Sectors.Coupling.bonds ((a!).S.side i n) := Nat.cast_nonneg _
       exact add_nonneg (mul_nonneg h20 h17) (mul_nonneg h18 (add_nonneg k1 h19))
     · exact div_nonneg d0 (by change 1 < (a!).clock.hatBeta (i+1) at hY; linarith)
+  have key' : Real.log (((a!).clock.op i n).push β (enact (0 : Render S (i+1) N n) β s).eval 1) -
+      Real.log (((a!).clock.op i n).push β' (enact (0 : Render S (i+1) N n) β' s).eval 1) ≤
+      |β - β'| * (vol a! n (i+1) *
+        YM.Sectors.Coupling.slopeBudget ((a!).params (i+1)).clip ((a!).params (i+1)).paths ((a!).budget (i+1)).threshold) +
+      |β - β'| / β' * (YM.Sectors.Coupling.bonds ((a!).S.side i n) *
+        SectorNext.Vacuum.shellBill G ((a!).clock.op i n) β' + vol a! n i *
+          ((enact (course hi (0 : Render S (i+1) N n) β') (β' + surge hi (0 : Render S (i+1) N n) β')
+            (flatRate a! i n (enact (0 : Render S (i+1) N n) β' s))).exCost ((a!).params i).paths ((a!).clock.loopCap i)
+              ((a!).clock.allowance i) + (a!).clock.forcedAllowance i)) := key
   unfold driftErr
-  linarith [key, t1, t2]
+  linarith [key', t1, t2]
 end empty
 
 /-! ## The real history -/
@@ -265,34 +278,33 @@ def realS (i : ℕ) : ℝ := (S.fits N n).Sail (S.cart N n) S.grove.coins b i
 
 theorem real_beat (i : ℕ) : S.realBeat b N n i = enact (realX S N n b i) (realB S N n b i) (realS S N n b i) := rfl
 
-variable {b} (hb : (b:ℂ) ∈ UVExtension.Camp.Broad a!)
-include hb
+variable {b}
 
-theorem real_shot : (S.fits N n).Shot (realX S N n b) (realB S N n b) (realS S N n b) :=
+theorem real_shot (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) : (S.fits N n).Shot (realX S N n b) (realB S N n b) (realS S N n b) :=
   ((S.fits N n).acts (S.cart N n) (S.token N n) S.grove.coins hb).1
 
-theorem real_credit {i : ℕ} (hi : i ≤ N) : credit S (realX S N n b i) ≤ UVExtension.Camp.soft := by
+theorem real_credit (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i ≤ N) : credit S (realX S N n b i) ≤ UVExtension.Camp.soft := by
   have h := ((S.fits N n).riversV (S.cart N n) S.grove.coins i hi).2 b hb
   rw [((S.fits N n).really (S.cart N n) (S.token N n) S.grove.coins hb i hi).2] at h
   exact h
 
-theorem real_favored {i : ℕ} (hi : i ≤ N) : Favored (realX S N n b i) := favored_of (real_credit S N n hb hi)
+theorem real_favored (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i ≤ N) : Favored (realX S N n b i) := favored_of (real_credit S N n hb hi)
 
-theorem real_step {i : ℕ} (hi : i < N) : enact (realX S N n b i) (realB S N n b i) (realS S N n b i) =
+theorem real_step (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i < N) : enact (realX S N n b i) (realB S N n b i) (realS S N n b i) =
     run hi (realX S N n b (i+1)) (realB S N n b (i+1)) (realS S N n b (i+1)) := by
   have hs := real_shot S N n hb
   exact (hs.passes i hi).trans (operated hi _ _ (hs.alive (i+1) hi)).symm
 
-theorem real_down {i : ℕ} (hi : i < N) : realB S N n b i =
+theorem real_down (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i < N) : realB S N n b i =
     realB S N n b (i+1) + surge hi (realX S N n b (i+1)) (realB S N n b (i+1)) :=
   congrArg RG.Rep.beta (real_step S N n hb hi)
 
-theorem real_rate {i : ℕ} (hi : i < N) : realS S N n b i =
+theorem real_rate (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i < N) : realS S N n b i =
     flatRate a! i n (enact (realX S N n b (i+1)) (realB S N n b (i+1)) (realS S N n b (i+1))) :=
   congrArg RG.Rep.v (real_step S N n hb hi)
 
 /-- The real coupling stays next to the planned one. -/
-theorem real_plan {i : ℕ} (hi : i ≤ N) : |realB S N n b i - UVExtension.Camp.slope a! (A.B.kin.alpha N) i| ≤
+theorem real_plan (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i ≤ N) : |realB S N n b i - UVExtension.Camp.slope a! (A.B.kin.alpha N) i| ≤
     UVExtension.Camp.pulse a! i * UVExtension.Camp.rad := by
   have hp := UVExtension.Camp.pulse_pos a! i
   have h := ((S.fits N n).really (S.cart N n) (S.token N n) S.grove.coins hb i hi).1
@@ -308,7 +320,7 @@ theorem real_plan {i : ℕ} (hi : i ≤ N) : |realB S N n b i - UVExtension.Camp
   exact (norm_le_pi_norm _ _).trans (mem_closedBall_zero_iff.mp ((S.fits N n).glint (S.cart N n) S.grove.coins b hb))
 
 /-- Couplings next to the real one are inside the band in which the comparison step holds. -/
-theorem near_inside {i : ℕ} (hi : i ≤ N) {β d : ℝ} (hd : d ≤ (a!).clock.bar / 32) (h : |β - realB S N n b i| ≤ d) :
+theorem near_inside (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i ≤ N) {β d : ℝ} (hd : d ≤ (a!).clock.bar / 32) (h : |β - realB S N n b i| ≤ d) :
     UVExtension.Lamppost.InsideB (hat S i) β := by
   have h1 := real_plan S N n hb hi
   have h2 := UVExtension.Camp.traces a! (RG.Shoot.Drifting.pay A.B.valid) (N := N) (β := UVExtension.Camp.slope a! (A.B.kin.alpha N))
@@ -335,10 +347,10 @@ theorem near_inside {i : ℕ} (hi : i ≤ N) {β d : ℝ} (hd : d ≤ (a!).clock
   rw [e]
   constructor <;> linarith [k.1, k.2, k1.1, k1.2, k2.1, k2.2]
 
-theorem real_inside {i : ℕ} (hi : i ≤ N) : UVExtension.Lamppost.InsideB (hat S i) (realB S N n b i) :=
+theorem real_inside (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i ≤ N) : UVExtension.Lamppost.InsideB (hat S i) (realB S N n b i) :=
   near_inside S N n hb hi (d := 0) (by have := (a!).clock.bar_pos; positivity) (by rw [sub_self, abs_zero])
 
-theorem real_nonneg {i : ℕ} (hi : i ≤ N) : ∀ U, 0 ≤ (enact (realX S N n b i) (realB S N n b i) (realS S N n b i)).eval U := by
+theorem real_nonneg (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i ≤ N) : ∀ U, 0 ≤ (enact (realX S N n b i) (realB S N n b i) (realS S N n b i)).eval U := by
   induction hi using Nat.decreasingInduction with
   | self =>
     intro U
@@ -350,7 +362,7 @@ theorem real_nonneg {i : ℕ} (hi : i ≤ N) : ∀ U, 0 ≤ (enact (realX S N n 
     rw [real_step S N n hb hi, run_eval hi (real_inside S N n hb hi) (real_favored S N n hb hi)]
     exact integral_nonneg fun V => mul_nonneg (StepData.density_positive ..) (ih V)
 
-theorem real_total {i : ℕ} (hi : i ≤ N) : total (realX S N n b i) (realB S N n b i) (realS S N n b i) =
+theorem real_total (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {i : ℕ} (hi : i ≤ N) : total (realX S N n b i) (realB S N n b i) (realS S N n b i) =
     total (realX S N n b 0) (realB S N n b 0) (realS S N n b 0) := by
   induction i with
   | zero => rfl
@@ -363,7 +375,7 @@ end real
 
 /-! ## The induction -/
 section main
-variable {b : ℝ} (hb : (b:ℂ) ∈ UVExtension.Camp.Broad a!) {m : ℕ} (hm : m ≤ N)
+variable {b : ℝ}
 
 /-- The sum of the errors of the couplings. -/
 def driftSum (a : Levels G) (m : ℕ) : ℝ := ∑ k ∈ Finset.range m, 2 * UVExtension.Camp.worth a (k+1)
@@ -386,95 +398,94 @@ theorem coupling_small (a : Levels G) (i : ℕ) : 0 < a.clock.hatCoupling i ∧ 
   change a.clock.hatCoupling i ≤ a.clock.hatCoupling i * a.clock.monitor i
   exact le_mul_of_one_le_right h0.le (Real.one_le_exp (sq_nonneg _))
 
-include hb hm
+/-- The errors of the couplings are positive. -/
+theorem worth_nonneg (k : ℕ) : 0 ≤ UVExtension.Camp.worth a! k := (UVExtension.Camp.worth_pos a! k).le
 
-/-- **The integral of any density that starts next to a real one.** -/
-theorem descent (hW : driftSum a! m ≤ (a!).clock.bar / 32) (x : Render S m N n) (hx : credit S x ≤ UVExtension.Camp.soft) :
-    total x (realB S N n b m) (realS S N n b m) ≤
-      Real.exp (startErr a! n + ∑ i ∈ Finset.range m, stepErr a! n m i) * ∫ U, (S.realBeat b N n m).eval U ∂(prior G ((a!).S.side m n)) := by
-  let w : ℕ → ℝ := UVExtension.Camp.worth a!
-  have hw : ∀ k, 0 ≤ w k := fun k => (UVExtension.Camp.worth_pos a! k).le
-  have hr : ∀ i, YM.Sectors.Descent.room w m i ≤ (a!).clock.bar / 32 := fun i => (YM.Sectors.Descent.room_le hw m i).trans hW
-  have inside : ∀ i, i ≤ m → ∀ β, |β - realB S N n b i| ≤ YM.Sectors.Descent.room w m i →
-      UVExtension.Lamppost.InsideB (hat S i) β := fun i hi β h => near_inside S N n hb (hi.trans hm) (hr i) h
-  -- the coupling stays near the real one
-  have hδ : ∀ i (h : i < m) (y : Render S (i+1) N n) (β : ℝ), credit S y ≤ UVExtension.Camp.soft →
-      |β - realB S N n b (i+1)| ≤ YM.Sectors.Descent.room w m (i+1) →
-      |β + surge (h.trans_le hm) y β - realB S N n b i| ≤ YM.Sectors.Descent.room w m i := by
-    intro i h y β hy hβ
-    rw [real_down S N n hb (h.trans_le hm)]
-    exact YM.Sectors.Descent.room_step hβ (earns (h.trans_le hm) y (inside (i+1) h β hβ) (favored_of hy)).2
-      (earns (h.trans_le hm) (realX S N n b (i+1)) (real_inside S N n hb (h.trans_le hm))
-        (real_favored S N n hb (h.trans_le hm))).2
-  have key := YM.Sectors.Descent.descend (m := m) (X := fun i => Render S i N n) (fun i y => credit S y ≤ UVExtension.Camp.soft)
-    (fun i y β s => total y β s) (fun i h y β => course (h.trans_le hm) y β) (fun i h y β => surge (h.trans_le hm) y β)
-    (fun i _ y β s => flatRate a! i n (enact y β s)) (vol a! n) (realB S N n b) (realS S N n b)
-    (YM.Sectors.Descent.room w m) (stepErr a! n m) (total (realX S N n b 0) (realB S N n b 0) (realS S N n b 0)) (startErr a! n)
-    hδ
-    (fun i h y β hy hβ => (earns (h.trans_le hm) y (inside (i+1) h β hβ) (favored_of hy)).1)
-    (fun i h y β s hy hβ => total_run (h.trans_le hm) (inside (i+1) h β hβ) (favored_of hy) s)
-    ?_ (integral_nonneg fun U => real_nonneg S N n hb (Nat.zero_le N) U) ?_ m le_rfl x (realB S N n b m) (realS S N n b m) hx
-    (by rw [sub_self, abs_zero, YM.Sectors.Descent.room_top])
-  · rw [sub_self, mul_zero, zero_add, ← real_total S N n hb hm] at key
-    exact key
-  · -- the vacuum energies
-    intro i h y β s hy hβ
-    have hi := h.trans_le hm
-    have q1 := inside (i+1) h β hβ
-    have q2 := real_inside S N n hb hi
-    have f1 := favored_of hy
-    have f2 := real_favored S N n hb hi
-    have z : Favored (0 : Render S (i+1) N n) := favored_zero
-    have p1 := abs_le.1 (rate_pair hi q1 f1 z (realS S N n b (i+1)))
-    have p2 := abs_le.1 (rate_pair hi q2 z f2 (realS S N n b (i+1)))
-    have h0 : credit S (0 : Render S (i+1) N n) ≤ UVExtension.Camp.soft := by
-      rw [credit_zero]; norm_num [UVExtension.Camp.soft, UVExtension.Oriel.rim]
-    have l1 := inside i h.le _ (hδ i h 0 (realB S N n b (i+1)) h0
-      (by rw [sub_self, abs_zero]; exact YM.Sectors.Descent.room_nonneg hw h))
-    have p3 := rate_blank hi q1 q2 (hβ.trans (YM.Sectors.Descent.room_le hw m (i+1))) l1 (realS S N n b (i+1))
-    have p4 := rate_shift hi q1 f1 s (realS S N n b (i+1))
-    have v0 := (vol_pos a! n i).le
-    have r1 := mul_le_mul_of_nonneg_left p1.2 v0
-    have r2 := mul_le_mul_of_nonneg_left p2.2 v0
-    rw [real_rate S N n hb hi]
-    unfold stepErr driftSum
-    linarith
-  · -- level 0
-    intro y β s hy hβ
-    have q1 := inside 0 (Nat.zero_le m) β hβ
-    have q2 := real_inside S N n hb (Nat.zero_le N)
-    have f1 := favored_of hy
-    have f2 := real_favored S N n hb (Nat.zero_le N)
-    have hY : 1 < (a!).clock.hatBeta 0 := (a!).fits.delayed 0
-    have g1 : 0 ≤ β := by have := q1.1; change 5/8 * (a!).clock.hatBeta 0 ≤ β at this; linarith
-    have g2 : β ≤ 2 * (a!).clock.hatBeta 0 := by have := q1.2; change β ≤ 7/4 * (a!).clock.hatBeta 0 at this; linarith
-    have g3 : 0 ≤ realB S N n b 0 := by have := q2.1; change 5/8 * (a!).clock.hatBeta 0 ≤ _ at this; linarith
-    have g4 : realB S N n b 0 ≤ 2 * (a!).clock.hatBeta 0 := by
-      have := q2.2; change _ ≤ 7/4 * (a!).clock.hatBeta 0 at this; linarith
-    have hf := (UVExtension.Dales.fundedP 0 a!).2.le
-    have u1 := YM.Sectors.Coupling.mass_le (lawful (Nat.zero_le N) f1 β s) hf g1
-    have u2 := (enact (realX S N n b 0) (realB S N n b 0) (realS S N n b 0)).denominator
-      (lawful (Nat.zero_le N) f2 _ _) g3 ((a!).clock.hatCoupling 0) (coupling_small a! 0).1 (coupling_small a! 0).2
-      (real_nonneg S N n hb (Nat.zero_le N))
-    have c1 := (cost_le S (Nat.zero_le N) y g1 g2 s).2
-    have c2 := (cost_le S (Nat.zero_le N) (realX S N n b 0) g3 g4 (realS S N n b 0)).2
-    have v0 := (vol_pos a! n 0).le
-    have b0 : 0 ≤ baseBudget ((a!).params 0).clip ((a!).params 0).paths ((a!).clock.hatCoupling 0) := by
-      have := ((a!).params 0).clip.quadratic_pos; unfold baseBudget; positivity
-    refine u1.trans ?_
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left u2 (Real.exp_pos _).le)
-    rw [← Real.exp_add]
-    apply Real.exp_le_exp.2
-    rw [enact_scalar, enact_scalar]
-    have m1 := mul_le_mul_of_nonneg_left c1 v0
-    have m2 := mul_le_mul_of_nonneg_left c2 v0
-    have m3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right g4 b0) v0
-    have m4 := mul_nonneg v0 hf
-    change s * vol a! n 0 + vol a! n 0 * _ ≤ vol a! n 0 * (s - _) + startErr a! n + (_ * vol a! n 0 - vol a! n 0 * (_ + _ *
-      baseBudget ((a!).params 0).clip ((a!).params 0).paths ((a!).clock.hatCoupling 0)) - _ * _ * _)
-    unfold startErr
-    linarith
+/-- A coupling next to the real one lies in the allowed interval. -/
+theorem slack_inside (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {m i : ℕ} (hi : i ≤ N) (hW : driftSum a! m ≤ (a!).clock.bar / 32) {β : ℝ}
+    (h : |β - realB S N n b i| ≤ YM.Sectors.Descent.room (UVExtension.Camp.worth a!) m i) : UVExtension.Lamppost.InsideB (hat S i) β :=
+  near_inside S N n hb hi ((YM.Sectors.Descent.room_le (worth_nonneg (A := A)) m i).trans hW) h
+
+/-- One step does not lead out of the room. -/
+theorem slack_step (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {m i : ℕ} (hW : driftSum a! m ≤ (a!).clock.bar / 32) (hi : i < N)
+    (y : Render S (i+1) N n) (β : ℝ) (hy : credit S y ≤ UVExtension.Camp.soft)
+    (hβ : |β - realB S N n b (i+1)| ≤ YM.Sectors.Descent.room (UVExtension.Camp.worth a!) m (i+1)) :
+    |β + surge hi y β - realB S N n b i| ≤ YM.Sectors.Descent.room (UVExtension.Camp.worth a!) m i := by
+  rw [real_down S N n hb hi]
+  exact YM.Sectors.Descent.room_step hβ (earns hi y (slack_inside S N n hb (Nat.succ_le_of_lt hi) hW hβ) (favored_of hy)).2
+    (earns hi (realX S N n b (i+1)) (real_inside S N n hb hi) (real_favored S N n hb hi)).2
+
+/-- The vacuum energies of one step. -/
+theorem vac_step (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {m i : ℕ} (hW : driftSum a! m ≤ (a!).clock.bar / 32) (hi : i < N) (him : i < m)
+    (y : Render S (i+1) N n) (β s : ℝ) (hy : credit S y ≤ UVExtension.Camp.soft)
+    (hβ : |β - realB S N n b (i+1)| ≤ YM.Sectors.Descent.room (UVExtension.Camp.worth a!) m (i+1)) :
+    vol a! n i * (flatRate a! i n (enact y β s) - realS S N n b i) ≤
+      vol a! n (i+1) * (s - realS S N n b (i+1)) + stepErr a! n m i := by
+  have q1 := slack_inside S N n hb (Nat.succ_le_of_lt hi) hW hβ
+  have q2 := real_inside S N n hb hi
+  have f1 := favored_of hy
+  have f2 := real_favored S N n hb hi
+  have z : Favored (0 : Render S (i+1) N n) := favored_zero
+  have p1 := (abs_le.1 (rate_pair hi q1 f1 z (realS S N n b (i+1)))).2
+  have p2 := (abs_le.1 (rate_pair hi q2 z f2 (realS S N n b (i+1)))).2
+  have h0 : credit S (0 : Render S (i+1) N n) ≤ UVExtension.Camp.soft := by
+    rw [credit_zero]; norm_num [UVExtension.Camp.soft, UVExtension.Oriel.rim]
+  have h1 : |realB S N n b (i+1) - realB S N n b (i+1)| ≤ YM.Sectors.Descent.room (UVExtension.Camp.worth a!) m (i+1) := by
+    rw [sub_self, abs_zero]; exact YM.Sectors.Descent.room_nonneg (worth_nonneg (A := A)) him
+  have l1 := slack_inside S N n hb hi.le hW (slack_step S N n hb hW hi 0 (realB S N n b (i+1)) h0 h1)
+  have p3 := rate_blank hi q1 q2 (hβ.trans (YM.Sectors.Descent.room_le (worth_nonneg (A := A)) m (i+1))) l1 (realS S N n b (i+1))
+  have p4 := rate_shift hi q1 f1 s (realS S N n b (i+1))
+  have v0 := (vol_pos a! n i).le
+  have r1 := mul_le_mul_of_nonneg_left p1 v0
+  have r2 := mul_le_mul_of_nonneg_left p2 v0
+  rw [real_rate S N n hb hi]
+  have e : stepErr a! n m i = vol a! n i * (4 * Time.forecastE a! i) +
+      driftErr a! n (∑ k ∈ Finset.range m, 2 * UVExtension.Camp.worth a! (k+1)) i := rfl
+  rw [e]
+  linarith only [r1, r2, p3, p4]
+
+/-- The integral at level `0`. -/
+theorem base_step (hb : (b:ℂ) ∈ UVExtension.Camp.Broad A.B.a) {m : ℕ} (hW : driftSum a! m ≤ (a!).clock.bar / 32)
+    (y : Render S 0 N n) (β s : ℝ) (hy : credit S y ≤ UVExtension.Camp.soft)
+    (hβ : |β - realB S N n b 0| ≤ YM.Sectors.Descent.room (UVExtension.Camp.worth a!) m 0) :
+    total y β s ≤ Real.exp (vol a! n 0 * (s - realS S N n b 0) + startErr a! n) *
+      total (realX S N n b 0) (realB S N n b 0) (realS S N n b 0) := by
+  have q1 := slack_inside S N n hb (Nat.zero_le N) hW hβ
+  have q2 := real_inside S N n hb (Nat.zero_le N)
+  have f1 := favored_of hy
+  have f2 := real_favored S N n hb (Nat.zero_le N)
+  have hY : 1 < (a!).clock.hatBeta 0 := (a!).fits.delayed 0
+  have g1 : 0 ≤ β := by have := q1.1; change 5/8 * (a!).clock.hatBeta 0 ≤ β at this; linarith
+  have g2 : β ≤ 2 * (a!).clock.hatBeta 0 := by have := q1.2; change β ≤ 7/4 * (a!).clock.hatBeta 0 at this; linarith
+  have g3 : 0 ≤ realB S N n b 0 := by have := q2.1; change 5/8 * (a!).clock.hatBeta 0 ≤ _ at this; linarith
+  have g4 : realB S N n b 0 ≤ 2 * (a!).clock.hatBeta 0 := by
+    have := q2.2; change _ ≤ 7/4 * (a!).clock.hatBeta 0 at this; linarith
+  have hf := (UVExtension.Dales.fundedP 0 a!).2.le
+  have u1 := YM.Sectors.Coupling.mass_le (lawful (Nat.zero_le N) f1 β s) hf g1
+  have u2 := (enact (realX S N n b 0) (realB S N n b 0) (realS S N n b 0)).denominator
+    (lawful (Nat.zero_le N) f2 _ _) g3 ((a!).clock.hatCoupling 0) (coupling_small a! 0).1 (coupling_small a! 0).2
+    (real_nonneg S N n hb (Nat.zero_le N))
+  have c1 := (cost_le S (Nat.zero_le N) y g1 g2 s).2
+  have c2 := (cost_le S (Nat.zero_le N) (realX S N n b 0) g3 g4 (realS S N n b 0)).2
+  have v0 := (vol_pos a! n 0).le
+  have b0 : 0 ≤ baseBudget ((a!).params 0).clip ((a!).params 0).paths ((a!).clock.hatCoupling 0) := by
+    have := ((a!).params 0).clip.quadratic_pos; unfold baseBudget; positivity
+  refine u1.trans ?_
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left u2 (Real.exp_pos _).le)
+  rw [← Real.exp_add]
+  apply Real.exp_le_exp.2
+  rw [enact_scalar, enact_scalar]
+  have m1 := mul_le_mul_of_nonneg_left c1 v0
+  have m2 := mul_le_mul_of_nonneg_left c2 v0
+  have m3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right g4 b0) v0
+  have m4 := mul_nonneg v0 hf
+  change s * vol a! n 0 + vol a! n 0 * _ ≤ vol a! n 0 * (s - _) + startErr a! n + (_ * vol a! n 0 - vol a! n 0 * (_ + realB S N n b 0 *
+    baseBudget ((a!).params 0).clip ((a!).params 0).paths ((a!).clock.hatCoupling 0)) -
+      (YM.Sectors.Coupling.bonds ((a!).S.side 0 n) : ℝ) * (Module.finrank ℝ G.Mat : ℝ) * Real.log (16 / (a!).clock.hatCoupling 0))
+  unfold startErr
+  linarith only [m1, m2, m3, m4]
 
 end main
 end YM.RGComparison.Core16.Unmarked
-#print axioms YM.RGComparison.Core16.Unmarked.descent
+#print axioms YM.RGComparison.Core16.Unmarked.vac_step
+#print axioms YM.RGComparison.Core16.Unmarked.base_step
