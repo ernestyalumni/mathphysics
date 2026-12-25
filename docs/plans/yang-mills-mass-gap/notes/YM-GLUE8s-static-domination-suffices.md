@@ -3,7 +3,15 @@
 Author: `claude-fable52-g8` (Claude Opus 5.6), December 24, 2026. Branch `ym/YM-GLUE8-claude-fable52-g8`. Paper only; no program was run.
 Question S is stated in YM-GLUE4, section 8. It was open for 0 < theta < 1 in more than one dimension (YM-GLUE8, section 3).
 
-**Status: in progress.** "Resume here" at the end says where the work stands.
+**Status: complete first version, not reviewed.** "Resume here" at the end says what is to be done.
+
+## Result
+
+1. **Question S has the answer yes (Theorem 1).** If the influence sum between good pins is theta < 1 and P(all blocks of N have bad pins) <= z^|N| for the stationary law, then covariances decay exponentially, uniformly in the volume, as soon as z <= z_0. The constants z_0 and the rate depend on theta and the geometry of the blocks only. The dimension is arbitrary.
+2. **Lattice gauge theories (Theorem 2).** The same holds for agreement modulo gauge, that is, with hypothesis (G) of YM-GLUE4. So in Theorem 2 of YM-GLUE4 the escape hypothesis (E), a statement about every start, can be replaced by static domination, a statement about the Wilson measure alone.
+3. **A one-box criterion that excuses rare boundary values (Theorem 3).** If in a box of three cells per side the boundary values influence the central cell by at most delta < 1/(5^D - 3^D) (1/544 in D = 4), except for boundary values that are dominated by a product law with constant z <= z_0(D, delta), there is a gap. Here z_0 does not depend on the size of the cells.
+4. **The lemma (L3) of YM-GLUE16 (Theorem 4).** It holds in the counting form for a frozen environment. The multiscale grouping of bad blocks that YM-GLUE8q left open is not needed.
+5. **Not given.** Neither (G) with theta < 1 nor the domination is shown for SU(2) outside strong coupling. The constants are qualitative: for single sites in D = 4 and theta = 1/2 the proof gives log(1/z_0) of order 1e45, and in Theorem 3 of order 1e17 (section 8). Nothing here concerns the continuum limit.
 
 ## 1. Setting and theorem
 
@@ -163,6 +171,38 @@ In the other case T_1 >= h_1 = ceil(M/2^{D+1}), so omega has at least h_1 bad bl
 
 *The form with a core.* (L1) of YM-GLUE16 counts the differences in the core of a cube only. Then the right form is (F) of section 6 for fixed omega, with "good" an event of omega near Q: the two laws are close on the core cell Q for every set S of neighbor cells that are held at equal values. The condition for the full cube (S empty) alone is not enough for this proof. YM-GLUE18 measured the full cube.
 
+## 8. Constants, tests, and attempts to break the proof
+
+*Size of the constants* (computed from (2), (4) and Theorem 3 as written, D = 4). Theorem 3 with delta near 0: lambda = 1.0e-5 and log(1/z_0) = 6e16. Theorem 1 for single sites with nearest neighbors (n_* = 2): L = 1,456 and log(1/z_0) = 3e45 for theta = 1/2; L = 12,232 and 9e56 for theta = .9. I made no attempt to optimize. The main losses are the union over all shapes of the explored region, which costs a constant per infected cell while a bad block is found only once in 1/lambda tests, and the threshold lambda itself.
+So Theorem 1 settles the principle, and it is of no use with a measured z. Theorem 3 is better in one respect: z_0 is fixed and L is free, so it suffices that the domination constant of the cells tends to 0 as L grows.
+
+*Where each hypothesis enters.* (G) enters in Lemma 1 only. (D) enters in case (c) only, for each copy alone. No property of the pair is assumed.
+
+*Tests on known cases.*
+
+1. *Slow columns* (YM-GLUE4, Proposition 3). A column stays bad for k steps with probability of order e^{-ak}, so (D) requires z >= e^{-a}. The theorem then says that small z forces a gap, as is true. With one-block rarity in place of (D) the theorem is false, by the same model.
+2. *Bad pins made at good pins* (YM-GLUE8, section 3.2: values 0, 1, 2, a redraw at good pins makes bad pins with probability theta/(2D) however small z is). This example excludes every proof that uses a uniform conditional bound on bad pins. Here such pins give an alarm if theta/(2D) > lambda, they are tested, and a fraction of the tests finds a 2.
+3. *The Ising model*, good = all pins equal: 1 - theta is about 2 z^{2D}, and there is order at low temperature. The theorem needs z <= z_0(theta), and z_0(theta) from (4) is far below ((1 - theta)/2)^{1/(2D)}. No contradiction.
+4. *Massless fields* (YM-GLUE10). A massless scalar passes any test of the form "influence on the core at most delta" when the threshold does not depend on the ratio of box to core. In Theorem 3 the ratio is 3 and the threshold is 1/(5^D - 3^D). The averaged influence of the massless scalar at this ratio is at least about 3^{-D/2}/pi, that is .035 in D = 4, against 1/544 = .0018. So it fails, at every scale.
+   With r cells between Q and I in place of one, the threshold is of order r^{-(D-1)}, the power that YM-GLUE10 names as sufficient. For Theorem 1, theta >= 1 for the massless fields (YM-GLUE4, Proposition 4).
+5. *Center sheets.* For the Z_2 gauge theory at weak coupling flux is rare, but pins that differ by a gauge transformation with -1 on part of the surroundings of a block force a sheet of differing links through the block. So (G') fails, as it must, since winding loops are ordered.
+
+*Points of the proof that I tried to break.*
+
+1. *Is the new value of a copy drawn from its own conditional law?* The next cell depends on both copies, and the coupling is chosen from both. Given the past the marginal of the first copy is m_Lambda( . | s). So by induction from the last step backward the completed first copy has the law m, whatever rule selects the cells. In a trial only the values on the new variables are kept from the coupling of Lemma 1; the rest is forgotten.
+2. *Can a block be redrawn if part of it is revealed?* It cannot, and this is why Lambda is always a union of blocks: removing a set deletes the blocks that meet it. Then every variable of Lambda lies in a block inside Lambda, and no factor in Lemma 1 is lost near revealed cells.
+3. *Bad blocks that stay near Q after a test.* Their pins are revealed. If they lie near a cell at coarse distance 2 from I, their pins agree, and equal pins give equal outcomes. They cost nothing.
+4. *Tests are not independent.* Only the conditional bound "bad with probability above lambda, given the past" is used, one test after the other. The tested blocks are distinct.
+5. *Several cells may fail at once.* Trials are made one cell at a time, each given the past. So the number of failures among the first T trials is dominated by a binomial variable.
+6. *Why the floor of YM-GLUE8, Proposition 3.1, disappears.* The floor of order z is the bound for one step. Here one step has the larger floor delta, but each step is a new trial given the past, and the set of places where the conditional probability of bad pins is high is not assumed to be rare; it is tested.
+
+*Earlier work* (from memory, unverified). The exploration is that of disagreement percolation (van den Berg and Maes 1994) with cells in place of sites. Mixing in the presence of rare bad regions is treated by multiscale and graded cluster expansions (Frohlich and Imbrie 1984; Bertini, Cirillo and Olivieri, about 2004) and, with a conditional hypothesis, by Dobrushin and Pecherski (1983). I do not know a statement with unconditional domination of bad boundary values, and I claim no priority.
+
+*Labels.* Lemmas 1 and 2, Theorems 1 to 4: **conjectured** (complete paper proofs by one author, unreviewed). The numbers of this section: arithmetic. The remarks on known cases: checks by hand.
+
 ## Resume here
 
-Sections 1 to 4 are written (December 24, 2026): the proof of Theorem 1 for fields without gauge symmetry. To do, in this order: the version modulo gauge, the frozen environment (lemma (L3) of YM-GLUE16), the transfer gap, attempts to break the proof, a reader of another family.
+1. A reader of another model family for Theorems 1 to 3. The steps to attack: Lemma 1 with a set J of blocks; fact (i); Lemma 2 for blocks near revealed cells; the second copy in section 5.
+2. Constants. First question: can the union over shapes be avoided, so that z_0 is of the order of a power of lambda?
+3. For the program: which of the two forms is the better target for SU(2), (G') with (D), or (F) modulo gauge with (D_E); and whether chessboard estimates give (D_E) for the canonical good set of section 6.
+4. Check the literature named in section 8.
