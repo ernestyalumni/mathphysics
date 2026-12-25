@@ -18,7 +18,12 @@ The same m holds in infinite volume.
 
 This is a strong-coupling result at fixed lattice spacing. It says nothing about beta = 2.3898, the seed or the continuum limit. The program's own earlier range was beta < about 0.17.
 
-**Status: conjectured** (paper proof with a computer-assisted step, one reader, one program). See "Not done".
+**Status** (December 24, 2026). Paper proof with a computer-assisted step.
+
+- *Second reading:* YM-GLUE12r (Claude Opus 5.6, the author's family) accepts Lemmas 1 to 3 and Sections 2 and 4 and proposes four changes of wording.
+- *Other families:* Kimi K3.1 Pro read the paper proofs with the instruction to find an error and accepts them. In a second, blind question it derived Section 2 and the constants m = .0524 and .0163 of Section 4 again. It had found the link set of Section 1, so it is an outside reader for the other steps only.
+- *Second program:* written by Gemini 4 Argon from the formulas, with another method. After a repair by the reader it certifies both rows of the table and refuses beta = .63.
+- *Transfer matrix.* The step from the decay of correlations to the gap uses the identification of the covariance of functions of two time slices with <f, T^t g>, where T is the self-adjoint transfer matrix on gauge-invariant functions. The prefactor may depend on the volume, because t goes to infinity at a fixed volume.
 
 ## 1. Three free links per plaquette
 
@@ -92,7 +97,7 @@ Larger clusters lower the threshold 5/6, since a pair of links then lies in more
 
 ## Not done
 
-- **No full second reading, no second program.** The runs were exploratory and were not registered. Kimi K3.1 Pro was given Lemma 2 with its proof and the bound for an integrated link, and answered "correct" without showing any step; this is weak support.
+- The runs were exploratory and were not registered. The four changes of wording of YM-GLUE12r are not made yet.
 - The character expansion used for V_0 has not been compared with a direct integration.
 - Chen's programs were read (`pin55.py`) or downloaded, and not run.
 - The torus, where the holonomies of the lines of S remain free.
